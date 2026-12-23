@@ -58,7 +58,7 @@
       var s = P.slot[name]; if (!s) {
         if (!free.length) { var old = null; for (var k in P.slot) if (!P.slot[k].use && (!old || P.slot[k].at < P.slot[old].at)) old = k; if (!old) throw new Error('rooms: no room for picture ' + name); free.push(P.slot[old].i); delete P.slot[old]; }
         s = P.slot[name] = { i: free.pop(), use: 0 }; var u = DIR + 'tex/' + kind + name + '.';
-        s.ok = Promise.all([bmp(u + size + '.webp?v=' + VERSION).then(function (b) { return job(function () { put(P.uA.value, s.i, size, b); }); }), nsize ? bmp(u + nsize + '.nr.webp?v=' + VERSION).then(function (b) { return job(function () { put(P.uB.value, s.i, nsize, b); }); }) : 0]);
+        s.ok = Promise.all([bmp(u + size + '.webp?v=' + VERSION).then(function (b) { return job(function () { put(P.uA.value, s.i, size, b); }, 'picture'); }), nsize ? bmp(u + nsize + '.nr.webp?v=' + VERSION).then(function (b) { return job(function () { put(P.uB.value, s.i, nsize, b); }, 'relief'); }) : 0]);
       }
       s.use++; s.at = ++stamp; return s;
     };
@@ -70,8 +70,8 @@
   function withTex(t, fn, kind) { var r = R.renderer, gl = r.getContext(), k = kind || gl.TEXTURE_2D_ARRAY; r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(k, r.properties.get(t).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); fn(gl, k); r.state.unbindTexture(); }
   function put(t, layer, N, px) { withTex(t, function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, N, N, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }); if (px.close) px.close(); }
   // work that has to be done on the main thread, a little in each picture
-  var jobs = []; function job(fn) { return new Promise(function (ok, no) { jobs.push([fn, ok, no]); }); }
-  function work(ms) { var end = performance.now() + ms; while (jobs.length) { var j = jobs.shift(); try { j[1](j[0]()); } catch (e) { j[2](e); } if (performance.now() > end) return; } }
+  var jobs = []; function job(fn, nm) { return new Promise(function (ok, no) { jobs.push([fn, ok, no, nm]); }); }   // (X.log: a list that each job's name and time go into, for tests/rooms-cost.js)
+  function work(ms) { var end = performance.now() + ms; while (jobs.length) { var j = jobs.shift(), t0 = performance.now(); try { j[1](j[0]()); } catch (e) { j[2](e); } if (X.log) X.log.push([j[3] || '?', performance.now() - t0]); if (performance.now() > end) return; } }
 
   // ------------------------------------------------------------------ materials
   // uRmL: how bright lamps A, lamps B, daylight (rgb in uRmD) are now · uRmO: the plane of the street front, for the sun that falls in · uSurf: a surface's mean colour and its layer
@@ -187,6 +187,13 @@
   function mendBox1(w) { var c = w.cut; w.cut = null; if (!c || !c.t.boxes) return; var i = c.t.boxes.indexOf(c.n[0]); RP.W.drop(c.n); c.t.boxes = c.t.boxes.filter(function (b) { return c.n.indexOf(b) < 0; }); if (i >= 0) c.t.boxes.push(RP.W.addBox(c.b)); }
 
   // ------------------------------------------------------------------ a room comes in
+  // a big picture goes to the graphics card a strip at a time: each strip is decoded off the main thread, and handing it over is a job of its own
+  function strips(r, p, k, srgb, on) {
+    var a = p.A[k], u = new Uint8Array(p.buf, a[0], a[1]), d = new DataView(p.buf, a[0]), x = String.fromCharCode(u[12], u[13], u[14], u[15]) === 'VP8X', w = x ? 1 + (u[24] | u[25] << 8 | u[26] << 16) : d.getUint16(26, true) & 16383, h = x ? 1 + (u[27] | u[28] << 8 | u[29] << 16) : d.getUint16(28, true) & 16383, b = new Blob([u], { type: 'image/webp' }), t, n = Math.ceil(w * h / 270000), H = Math.ceil(h / n), L = [];
+    return job(function () { on(); t = new T.DataTexture(null, w, h, T.RGBAFormat); t.magFilter = T.LinearFilter; t.minFilter = srgb ? T.LinearMipmapLinearFilter : T.LinearFilter; t.generateMipmaps = srgb; if (srgb) t.encoding = T.sRGBEncoding; t.anisotropy = srgb ? (R.aniso || 4) : 1; t.source.dataReady = false; t.needsUpdate = true; R.renderer.initTexture(t); r.tex.push(t); }, k + ' room').then(function () {
+      for (var y = 0; y < h; y += H) L.push(function (y) { return createImageBitmap(b, 0, y, w, Math.min(H, h - y), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).then(function (im) { return job(function () { try { on(); } catch (e) { im.close(); throw e; } withTex(t, function (gl) { gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, w, im.height, gl.RGBA, gl.UNSIGNED_BYTE, im); }, R.renderer.getContext().TEXTURE_2D); im.close(); }, k + ' strip'); }); }(y));
+      return Promise.all(L); }).then(function () { return srgb ? job(function () { on(); withTex(t, function (gl, q) { gl.generateMipmap(q); }, R.renderer.getContext().TEXTURE_2D); }, k + ' mips') : 0; }).then(function () { return t; });
+  }
   function half(v) { return T.DataUtils.toHalfFloat(v); }
   var cache = {};   // packs that are unpacked: pack → { n: rooms using it, p: promise of { head, buf } }
   function pack(name) {
@@ -194,13 +201,11 @@
       var n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, A = {}; h.a.forEach(function (a) { A[a[0]] = [o + a[1], a[2]]; }); return { head: h, buf: b, A: A };
     }) }; c.n++; return c.p;
   }
-  function unpack(p, k, stride, names) {   // corners laid side by side → one array for each attribute (a word each, position two)
-    var a = p.A[k], n = a[1] / (stride * 4), src = new Uint32Array(p.buf, a[0], a[1] / 4), out = {}, i, j;
-    names.forEach(function (nm, q) { var d = out[nm] = new Uint32Array(q ? n : n * 2); if (!q) for (i = 0, j = 0; i < n; i++, j += stride) { d[i * 2] = src[j]; d[i * 2 + 1] = src[j + 1]; } else for (i = 0, j = q + 1; i < n; i++, j += stride) d[i] = src[j]; }); return out;
-  }
-  function geo(p, k, names, fmt) {
-    if (!p.A[k][1]) return null; var u = unpack(p, k, names.length + 1, names), g = { attr: {}, idx: null }, idx = new Uint32Array(p.buf, p.A[k + 'i'][0], p.A[k + 'i'][1] / 4), n = u.aP.length / 2;
-    names.forEach(function (nm) { var f = fmt[nm]; g.attr[nm] = new T.BufferAttribute(new f[0](u[nm].buffer), f[1], f[2]); }); g.idx = new T.BufferAttribute(n < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 1); return g;
+  function geo(p, k, names, fmt, on) {   // corners laid side by side → one array for each attribute (a word each, position two); a job each, so that no picture waits long
+    if (!p.A[k][1]) return Promise.resolve(null); var a = p.A[k], stride = names.length + 1, n = a[1] / (stride * 4), src = new Uint32Array(p.buf, a[0], a[1] / 4), g = { attr: {}, idx: null };
+    return Promise.all(names.map(function (nm, q) { return job(function () {
+      on(); var d = new Uint32Array(q ? n : n * 2), i, j, f = fmt[nm]; if (!q) for (i = 0, j = 0; i < n; i++, j += stride) { d[i * 2] = src[j]; d[i * 2 + 1] = src[j + 1]; } else for (i = 0, j = q + 1; i < n; i++, j += stride) d[i] = src[j];
+      g.attr[nm] = new T.BufferAttribute(new f[0](d.buffer), f[1], f[2]); }, 'geo ' + k + ' ' + nm); }).concat(job(function () { on(); var idx = new Uint32Array(p.buf, p.A[k + 'i'][0], p.A[k + 'i'][1] / 4); g.idx = new T.BufferAttribute(n < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 1); }, 'geo ' + k + ' index'))).then(function () { return g; });
   }
   var FS = { aP: [Int16Array, 4, false], aN: [Int8Array, 4, true], aUV: [Int16Array, 2, false], aLm: [Uint16Array, 2, true], aT: [Uint8Array, 4, true] }, FV = { aP: FS.aP, aN: FS.aN, aUV: FS.aLm, aT: FS.aT, aA: FS.aT, aB: FS.aT };
   function mesh(r, g, range, mat, name) {
@@ -212,15 +217,13 @@
     r.ok = pack(r.pack).then(function (q) {
       on(); p = q; H = r.head = p.head; if (!r.set) { r.x = H.at[0]; r.z = H.at[1]; r.yaw = H.at[2]; r.set = true; } r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.geos = []; r.mats = []; r.tex = [];
       var su = H.surf.map(function (s) { return pools.s.take(s[0]); }), sh = H.sheets.map(function (s) { return pools.p.take(s); }); r.took = true;
-      var lm = new Blob([new Uint8Array(p.buf, p.A.lmw[0], p.A.lmw[1])], { type: 'image/webp' }), pr = new Blob([new Uint8Array(p.buf, p.A.shw[0], p.A.shw[1])], { type: 'image/webp' }), o = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
-      return Promise.all([createImageBitmap(lm, o), createImageBitmap(pr, o)].concat(su.map(function (s) { return s.ok; }), sh.map(function (s) { return s.ok; }))).then(function (v) { r.su = su; r.sh = sh; return v; });
+      return Promise.all([strips(r, p, 'lmw', false, on), strips(r, p, 'shw', true, on)].concat(su.map(function (s) { return s.ok; }), sh.map(function (s) { return s.ok; }))).then(function (v) { r.su = su; r.sh = sh; return v; });
     }).then(function (v) {
-      on(); return job(function () { on(); pools.s.mips(); }).then(function () { return job(function () { on(); pools.p.mips(); }); }).then(function () { return job(function () {
-        on(); var t = function (im, srgb, mip) { var x = new T.Texture(im); x.flipY = false; x.generateMipmaps = !!mip; x.minFilter = mip ? T.LinearMipmapLinearFilter : T.LinearFilter; x.magFilter = T.LinearFilter; if (srgb) x.encoding = T.sRGBEncoding; x.anisotropy = mip ? (R.aniso || 4) : 1; x.needsUpdate = true; R.renderer.initTexture(x); r.tex.push(x); return x; }; r.lm = t(v[0], false, false); r.print = t(v[1], true, true); }); });
+      on(); r.lm = v[0]; r.print = v[1]; return job(function () { on(); pools.s.mips(); }, 'mips s').then(function () { return job(function () { on(); pools.p.mips(); }, 'mips p'); });
     }).then(function () {
       var kinds = [['S', FS, ['aP', 'aN', 'aUV', 'aLm', 'aT']], ['K', FS], ['O', FS], ['P', FS], ['D', FS], ['V', FV, ['aP', 'aN', 'aUV', 'aT', 'aA', 'aB']]]; r.g = {}; var c = Promise.resolve();
-      kinds.forEach(function (k) { c = c.then(function () { return job(function () { on(); r.g[k[0]] = geo(p, k[0], k[2] || kinds[0][2], k[1]); }); }); }); return c;
-    }).then(function () { return job(function () { on(); build(r, p); }); }).then(function () { return job(function () { on(); stand(r); }); }).catch(function (e) { if (e === 'gone') return; r.st = 'broken'; r.why = String(e && e.stack || e); if (RP.sys.errors.length < 60) RP.sys.errors.push('room ' + r.id + ': ' + r.why); console.error('[room ' + r.id + ']', e); });
+      kinds.forEach(function (k) { c = c.then(function () { return geo(p, k[0], k[2] || kinds[0][2], k[1], on).then(function (g) { on(); r.g[k[0]] = g; }); }); }); return c;
+    }).then(function () { return job(function () { on(); build(r, p); }, 'build'); }).then(function () { return Promise.all('01234567'.split('').map(function () { return job(function () { on(); mixLight(r); }, 'mirror'); })); }).then(function () { return job(function () { on(); while (r.mix.at < SL) mixLight(r); stand(r); }, 'stand'); }).catch(function (e) { if (e === 'gone') return; r.st = 'broken'; r.why = String(e && e.stack || e); if (RP.sys.errors.length < 60) RP.sys.errors.push('room ' + r.id + ': ' + r.why); console.error('[room ' + r.id + ']', e); });
   }
   function build(r, p) {
     var H = r.head, G = r.root = new T.Group(), i, k; r.fronts = H.fronts || [{ x: 0, z: 0, yaw: 0, w: H.hole.w, h: H.hole.h }]; if (r.fronts[1]) { var f1 = r.fronts[1], nx = -Math.sin(f1.yaw), nz = -Math.cos(f1.yaw); r.side = [nx, nz, f1.x * nx + f1.z * nz]; } G.name = 'room ' + r.id; G.matrixAutoUpdate = false; G.matrix.makeRotationY(r.yaw); G.matrix.setPosition(r.x, FLOOR + 0.01, r.z);
@@ -251,7 +254,7 @@
     if (H.roof && R.q.shadow) H.roof.p.forEach(function (q) {   // it only casts a shadow: no sun through the seam between wall and ceiling
       var sg = new T.ShapeGeometry(new T.Shape(q.map(function (v) { return new T.Vector2(v[0], v[1]); }))), m = new T.Mesh(sg, new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide })); sg.rotateX(Math.PI / 2); m.position.y = H.roof.y; m.castShadow = true; m.kind = 'S'; m.renderOrder = -5; r.geos.push(sg); r.mats.push(m.material); r.meshes.push(m); G.add(m); });
     r.points = {}; H.points.forEach(function (q) { var a = r.at(q.x, q.y, q.z); r.points[q.name] = Object.assign({}, q, { x: a.x, y: a.y, z: a.z, yaw: M.angNorm ? M.angNorm(q.yaw + r.yaw) : q.yaw + r.yaw }); });
-    G.visible = false; r.g = null; R.scene.add(G); G.updateMatrixWorld(true); r.mix = null; mixLight(r);
+    G.visible = false; r.g = null; R.scene.add(G); G.updateMatrixWorld(true); r.mix = null;
   }
   function tiles(r) { var L = []; r.walls.forEach(function (w) { if (L.indexOf(w.t) < 0) L.push(w.t); }); return L; }
   function stand(r) {   // the wall opens, and there it is
@@ -268,25 +271,31 @@
   }
 
   // ------------------------------------------------------------------ how bright it is
-  var volOf = null, volB = null;
   function daylight(o) { var c = RP.CityLight.U.uSkyC.value; o.set(c[0], c[1], c[2]).multiplyScalar(X.K.day); return o; }
-  // the mirror picture and the light grid, mixed from the lamps that are on and the daylight there is
-  function mixLight(r) {
-    var a = r.la * X.K.lamp, b = r.lb * X.K.lamp, d = E.uRmD.value, key = [a, b, d.x, d.y, d.z].map(function (v) { return v.toFixed(2); }).join(), i, k; if (r.mix === key) return; r.mix = key;
-    var e = r.env, out = r.envT.image.data, n = 128 * 64, sum = 0, w = 0, D = [d.x, d.y, d.z]; if (!EX) { EX = new Float32Array(256); for (i = 0; i < 256; i++) EX[i] = Math.pow(2, i - 128) / 255; }
-    for (i = 0; i < n; i++) { var ea = EX[e[i * 4 + 3]] * a, eb = EX[e[(n + i) * 4 + 3]] * b, ed = EX[e[(2 * n + i) * 4 + 3]]; for (k = 0; k < 3; k++) { var v = e[i * 4 + k] * ea + e[(n + i) * 4 + k] * eb + e[(2 * n + i) * 4 + k] * ed * D[k]; out[i * 4 + k] = half(Math.min(v, 60)); if (v < 2) { sum += v; w++; } } out[i * 4 + 3] = 15360; }
-    r.envT.needsUpdate = true; r.boxU.value[11] = sum / Math.max(1, w) * 1.9;   // (about the light on a middling wall, for how much a spot in shade mirrors)
-    if (volOf === r) volOf = null;
+  // the mirror picture and the light grid, mixed from the lamps that are on and the daylight there is. The daylight never stands still, so this is done
+  // again only when it has moved by a fiftieth or so, and a slice in each picture: nobody sees which one it came in
+  var EX = null, SL = 8, ROWS = 8192 / SL;
+  function levels(r) { var d = E.uRmD.value; return [r.la * X.K.lamp, r.lb * X.K.lamp, d.x, d.y, d.z]; }
+  function moved(a, b) { if (!a) return true; for (var i = 0; i < 5; i++) if (Math.abs(a[i] - b[i]) > 0.004 + 0.02 * Math.max(a[i], b[i])) return true; return false; }
+  function mixLight(r, all) {
+    var m = r.mix; if (!m || m.at === SL) { var v = levels(r); if (m && !moved(m.v, v)) return false; m = r.mix = { v: v, at: 0, sum: 0, w: 0 }; }
+    do {
+      var a = m.v[0], b = m.v[1], D = [m.v[2], m.v[3], m.v[4]], e = r.env, out = r.envT.image.data, n = 8192, i, k; if (!EX) { EX = new Float32Array(256); for (i = 0; i < 256; i++) EX[i] = Math.pow(2, i - 128) / 255; }
+      for (i = m.at * ROWS; i < (m.at + 1) * ROWS; i++) { var ea = EX[e[i * 4 + 3]] * a, eb = EX[e[(n + i) * 4 + 3]] * b, ed = EX[e[(2 * n + i) * 4 + 3]]; for (k = 0; k < 3; k++) { var c = e[i * 4 + k] * ea + e[(n + i) * 4 + k] * eb + e[(2 * n + i) * 4 + k] * ed * D[k]; out[i * 4 + k] = half(Math.min(c, 60)); if (c < 2) { m.sum += c; m.w++; } } out[i * 4 + 3] = 15360; }
+    } while (++m.at < SL && all);
+    if (m.at === SL) { r.envT.needsUpdate = true; r.boxU.value[11] = m.sum / Math.max(1, m.w) * 1.9; }   // (about the light on a middling wall, for how much a spot in shade mirrors)
+    return true;
   }
-  var EX = null;
-  function useVol(r) {   // the grid of the room that is nearest goes on the graphics card
-    if (volOf === r) return; volOf = r; var u = U.uRm.value; if (!r) { u[7] = 0; return; } var n = r.head.vol.n, N = r.volN, s = r.vol, m = r.head.vol.m / 16129, a = r.la * X.K.lamp * m, b = r.lb * X.K.lamp * m, d = E.uRmD.value, D = [d.x * m, d.y * m, d.z * m]; if (!volB || volB.length < N * 4) volB = new Uint16Array(N * 4);
-    var sq = function (v) { return v < 0 ? -v * v : v * v; };
-    for (var ch = 0; ch < 3; ch++) {
-      for (var q = 0; q < 4; q++) { var oa = (ch * 4 + q) * N, ob = ((ch + 3) * 4 + q) * N, od = (24 + q) * N, dc = D[ch]; for (var i = 0; i < N; i++) volB[i * 4 + q] = half(sq(s[oa + i]) * a + sq(s[ob + i]) * b + sq(s[od + i]) * dc); }
-      withTex(U.tRmVol.value, function (gl, k) { gl.pixelStorei(gl.UNPACK_ALIGNMENT, 2); gl.texSubImage3D(k, 0, 0, 0, ch * VZ, n[0], n[1], n[2], gl.RGBA, gl.HALF_FLOAT, volB.subarray(0, N * 4)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); }, R.renderer.getContext().TEXTURE_3D);
-    }
-    u.set([r.x, r.z, r.c, r.s, r.vlo[0], r.vlo[1], r.vlo[2], 1, r.vhi[0], r.vhi[1], r.vhi[2], 0, n[0] / VX, n[1] / VY, n[2] / (VZ * 3), 0, 1 / VX, 1 / VY, 1 / (VZ * 3), 0].concat(r.side, 0));
+  var volOf = null, volB = null, vj = null;
+  function useVol(r) {   // the grid of the room that is nearest goes on the graphics card: three colours of four numbers each, one of the twelve in a picture
+    var u = U.uRm.value; if (!r) { u[7] = 0; volOf = vj = null; return; }
+    var n = r.head.vol.n; if (volOf !== r) {   // (where the room lies, at once: its mirrors need that. u[7]: whether the grid is in, for people)
+      volOf = r; vj = null; u.set([r.x, r.z, r.c, r.s, r.vlo[0], r.vlo[1], r.vlo[2], 0, r.vhi[0], r.vhi[1], r.vhi[2], 0, n[0] / VX, n[1] / VY, n[2] / (VZ * 3), 0, 1 / VX, 1 / VY, 1 / (VZ * 3), 0].concat(r.side, 0)); }
+    if (!vj || vj.at === 12) { var v = levels(r); if (vj && !moved(vj.v, v)) return; vj = { v: v, at: 0 }; }
+    var N = r.volN, s = r.vol, m = r.head.vol.m / 16129, a = vj.v[0] * m, b = vj.v[1] * m, ch = vj.at / 4 | 0, q = vj.at % 4, dc = vj.v[2 + ch] * m, oa = (ch * 4 + q) * N, ob = ((ch + 3) * 4 + q) * N, od = (24 + q) * N; if (!volB || volB.length < N * 4) volB = new Uint16Array(N * 4);
+    for (var i = 0; i < N; i++) { var A = s[oa + i], B = s[ob + i], C = s[od + i]; volB[i * 4 + q] = half((A < 0 ? -A * A : A * A) * a + (B < 0 ? -B * B : B * B) * b + (C < 0 ? -C * C : C * C) * dc); }
+    if (q === 3) withTex(U.tRmVol.value, function (gl, k) { gl.pixelStorei(gl.UNPACK_ALIGNMENT, 2); gl.texSubImage3D(k, 0, 0, 0, ch * VZ, n[0], n[1], n[2], gl.RGBA, gl.HALF_FLOAT, volB.subarray(0, N * 4)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); }, R.renderer.getContext().TEXTURE_3D);
+    if (++vj.at === 12) u[7] = 1; else if (X.now || RP.G.loading) useVol(r);
   }
   function lightInit() {
     var t = new T.Data3DTexture(null, VX, VY, VZ * 3); t.format = T.RGBAFormat; t.type = T.HalfFloatType; t.minFilter = t.magFilter = T.LinearFilter; t.wrapS = t.wrapT = t.wrapR = T.ClampToEdgeWrapping; t.generateMipmaps = false; t.source.dataReady = false; t.needsUpdate = true; R.renderer.initTexture(t); t.isTexture = false; U.tRmVol.value = t;
@@ -336,6 +345,7 @@
   X.of = function (x, z, y) { for (var i = 0; i < X.list.length; i++) if (X.list[i].st === 'in' && X.list[i].has(x, z, y)) return X.list[i]; return null; };
   // 'garage.plan' -> the point's { x, y, z, yaw, kind } in the world, or null while nobody has been near enough for the room to be known
   X.spot = function (name) { var i = String(name).indexOf('.'), r = i > 0 && X.all[name.slice(0, i)]; return r && r.points[name.slice(i + 1)] || null; };
+  X.at = function (x, y, z) { return X.of(x, z, y); };   // the room this spot is in, or null
   X.ready = function (id) { return !!X.all[id] && X.all[id].st === 'in'; };
   X.busy = function () { return X.list.some(function (r) { return r.st === 'coming'; }) || jobs.length > 0; };
 
@@ -346,14 +356,14 @@
     clear: function () { X.here = null; },
     step: function (dt) {
       for (var i = 0; i < X.list.length; i++) { var r = X.list[i]; if (r.st !== 'in') continue; for (var j = 0; j < r.partL.length; j++) r.partL[j].step(dt); if (r.def.step) r.def.step(r, dt); }
-      var p = RP.G.player; if (p) { var h = X.of(p.pos.x, p.pos.z, p.pos.y); if (h !== X.here) { if (X.here) RP.emit('room', X.here.id, false); X.here = h; if (h) RP.emit('room', h.id, true); } }
+      var p = RP.G.player; if (p) { var h = X.of(p.pos.x, p.pos.z, p.pos.y); if (h !== X.here) { X.here = h; p.room = h ? h.id : null; RP.emit('room', p.room); } }
     },
     frame: function (dt, sdt, on) {
       var f = RP.G.focus, i, r, best = null, bd = 60; if (!f) return;
       if (--tick < 0) {
         tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (r.st === 'far' && r.d < NEAR && t && t.walls) come(r); else if ((r.st === 'in' || r.st === 'coming' || r.st === 'broken') && r.d > FAR) go(r); }
       }
-      if (jobs.length) work(RP.G.loading || X.now ? 400 : 3); daylight(E.uRmD.value);
+      if (jobs.length) work(RP.G.loading || X.now ? 400 : 1.5); daylight(E.uRmD.value);
       for (i = 0; i < X.list.length; i++) {
         r = X.list[i]; if (r.st !== 'in') continue; r.d = Math.hypot(f.x - r.x, f.z - r.z); if (r.d < bd) { bd = r.d; best = r; }
         if (r.la !== r.ta || r.lb !== r.tb) { var k = (r.lv || 1e9) * dt; r.la = M.clamp(r.ta, r.la - k, r.la + k); r.lb = M.clamp(r.tb, r.lb - k, r.lb + k); }
