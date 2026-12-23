@@ -242,6 +242,7 @@
       sets/marina
       sets/landings
       sets/westpads
+      sets/sights
       sets/under
       sets/wedding
       city/yards
