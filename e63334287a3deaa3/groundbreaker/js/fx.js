@@ -208,6 +208,8 @@
   F.wind = new T.Vector3(2.2, 0, 1.1);
   // ================================================================== recipes
   var amt = function (n) { n *= R.q.fx; return Math.floor(n) + (Math.random() < n % 1 ? 1 : 0); }, i;
+  // the drawn star where a blow lands (render.js draws it over the picture for a few frames)
+  F.burst = function (at, k) { if (!GB.settings.flashes) return; var v = new T.Vector3().copy(at).project(R.camera); if (v.z > 1) return; R.burst.set(v.x * .5 + .5, v.y * .5 + .5, (.55 + .75 * k) * M.clamp(9 / Math.max(5, R.camera.position.distanceTo(at)), .35, 1.2), Math.floor(Math.random() * 90)); R.burstT = .05 + .05 * k; };
   F.glow = function (x, y, z, size, col, life, grow) { p({ x: x, y: y, z: z, life: life || 0.12, s0: size, s1: size * (grow || 1.4), r: col[0], g: col[1], b: col[2], tile: GLOW }); };
   F.sparks = function (x, y, z, nx, ny, nz, n, o) { // hot metal: gold by default, falls and bounces
     o = o || {}; var c = o.col || [9, 4.4, 1.3], sp = o.speed || 9, sprd = o.spread == null ? 0.7 : o.spread; n = amt(n || 12); var fl = o.floor == null ? (GB.W && GB.W.bounds ? GB.W.floor(x, y + 0.5, z).y : -999) : o.floor;
@@ -251,10 +253,10 @@
   F.lists = function () { return { trails: trails.length, bolts: bolts.length, cones: cones.length, halos: halos.length, holds: holds.length }; };
   // dt: the game's own seconds since the last frame (0 when held) · real: the player's
   F.update = function (dt, real) {
-    time += dt; F.time.value = time; F.fogD.value = R.fog.density;
+    time += dt; F.time.value = time; if (R.burstT > 0) { R.burstT -= real == null ? dt : real; if (R.burstT <= 0) R.burst.z = 0; } F.fogD.value = R.fog.density;
     rN = 0; rI = 0; GB.emit('ribbons', dt); drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; }
     drawCones(); drawHalos(); drawBlobs(); driveLights(dt);
-    if (pHi >= 0) { PB.clearUpdateRanges(); if (!pWrap) PB.addUpdateRange(pLo, pHi - pLo + S); PB.needsUpdate = true; pLo = 1e9; pHi = -1; pWrap = false; }
+    if (pHi >= 0) { PB.clearUpdateRanges(); if (!pWrap && !GB.test) PB.addUpdateRange(pLo, pHi - pLo + S); PB.needsUpdate = true; pLo = 1e9; pHi = -1; pWrap = false; }
     var u = PM.material.uniforms, a = R.atmos; if (a) {
       u.uSun.value.copy(R.sun.color).multiplyScalar(a.sunI * 0.42); u.uAmb.value.copy(R.hemi.color).multiplyScalar(R.hemi.intensity * 0.5); u.uAmb.value.r += R.hemi.groundColor.r * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.g += R.hemi.groundColor.g * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.b += R.hemi.groundColor.b * R.hemi.intensity * 0.12 + 0.01;
       u.uSunV.value.copy(R.sunDir).transformDirection(R.camera.matrixWorldInverse); u.uWind.value.copy(F.wind).multiplyScalar(0.8); RSM.material.uniforms.uSun.value.copy(u.uSun.value); RSM.material.uniforms.uAmb.value.copy(u.uAmb.value);

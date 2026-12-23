@@ -20,7 +20,7 @@
     o = o || {}; var actor = GB.Chars.spawn('ines', {}); actor.isPlayer = true; actor.noHabits = true; GB.R.scene.add(actor.root); actor.fists = { l: 0, r: 0 };
     var P = { kind: 'ines', actor: actor, pos: new V3(), pp: new V3(), vel: new V3(), cpos: new V3(), c: null, v: new V3(), dir: new V3(0, 0, 1), spd: 0, mode: 'ground', yaw: 0, hp: H.hp, hpMax: H.hp, hitR: .55, radius: H.radius, bank: 0, fast: 0, height: 0, dead: false, frozen: false, safe: 0, lagK: .022, mid: HIP,
       can: Object.assign({}, o.can || ALL), skill: o.skill == null ? 1 : o.skill, str: 1, tear: o.tear || 0, hurtMark: 0, rises: 0, risesLeft: 4, held: null, riseK: 0, clapT: 0, dodgeT: 0, hurtT: 9, combo: 0, broken: 0 }; P.c = P.cpos;
-    var S = P.S = { coil: -1, atk: null, hay: -1, fireT: 0, lift: 0, stun: 0, dash: 0, dashD: new V3(), dashS: 0, chase: null, chaseT: 0, hard: 0, soft: 9, turn: 0, boomed: false, furrow: 0, bob: Math.random() * 9, slamV: 0, launchT: 0, fallT: 0, last: null, lastT: 9, chain: 0, combT: 9, wob: Math.random() * 9, throwT: 9, upT: 9, air: 0 };
+    var S = P.S = { coil: -1, atk: null, hay: -1, fireT: 0, lift: 0, stun: 0, dash: 0, dashD: new V3(), dashS: 0, chase: null, chaseT: 0, hard: 0, soft: 9, turn: 0, boomed: false, furrow: 0, bob: Math.random() * 9, slamV: 0, launchT: 0, fallT: 0, last: null, lastT: 9, chain: 0, combT: 9, buf: 0, wob: Math.random() * 9, throwT: 9, upT: 9, air: 0 };
     var acc = new V3(), pv = new V3(), sx = { x: 0, v: 0 }, sz = { x: 0, v: 0 }, sb = { x: 0, v: 0 }, flyK = 0, boostK = 0, brakeK = 0, riseK = 0, bodyYaw = 0, rollA = 0, knockA = 0, tilt = new Q4(), PO = GB.Poses.P, AN = GB.Anim;
     var hands = actor.handAt = { l: { p: new V3(), w: 0, q: new Q4(), qw: 0, pole: new V3() }, r: { p: new V3(), w: 0, q: new Q4(), qw: 0, pole: new V3() } };
 
@@ -134,12 +134,13 @@
     function mark(f) { S.last = f; S.lastT = 0; }
 
     // ---------------------------------------------------------------- fists, hands
+    function after() { var f = S.last; if (!(P.can.chase && f && f.alive && S.lastT < 2.6 && f.flungT > 0 && f.c.distanceTo(P.cpos) > 6 && S.chain < 4)) return false; S.atk = null; S.buf = 0; chase(f); return true; }
     function fight(dt, on, hit) {
       if (P.held) { holding(dt, on, hit); return; } if (P.carry) { return; }
-      if (S.atk && !S.atk.go) { var a = S.atk; a.t += dt; if (!a.done && a.t >= a.hit) { a.done = true; strike(a); } if (a.t >= a.dur) S.atk = null; else if (a.done && a.t > a.hit + .06 && hit('fire') && a.kind !== 'hay') { S.atk = null; punch(); } return; }
+      if (S.atk && !S.atk.go) { var a = S.atk; a.t += dt; if (!a.done && a.t >= a.hit) { a.done = true; strike(a); } if (a.t >= a.dur) S.atk = null; else if (hit('fire')) S.buf = .3; if (S.buf > 0) { S.buf -= dt; if (a.done && a.t > a.hit + .06) { if (after()) return; if (a.kind !== 'hay' && a.kind !== 'clap') { S.buf = 0; S.atk = null; punch(); } } } return; }
       if (S.chase || S.hard > .2) return;
       if (P.can.punch) {
-        if (hit('fire')) { var f = S.last; S.fireT = 0; if (P.can.chase && f && f.alive && S.lastT < 2.6 && f.flungT > 0 && f.c.distanceTo(P.cpos) > 9 && S.chain < 4) { chase(f); return; } S.armed = true; }
+        if (hit('fire') || S.buf > 0) { S.fireT = 0; if (after()) return; if (!S.buf || on('fire')) S.armed = true; S.buf = 0; }
         if (S.armed) { if (on('fire')) { S.fireT += dt; if (P.can.hay && S.fireT > .2 && S.hay < 0) { S.hay = 0; A().play('coil'); } } else { S.armed = false; if (S.hay >= 0) { hay(M.sat(S.hay / H.hayT)); S.hay = -1; } else if (P.mode !== 'fly' || P.spd < 60) punch(); } }
         if (S.hay >= 0) { S.hay = Math.min(H.hayT * 1.3, S.hay + dt); if (S.hay > H.hayT * .9) { if (Math.random() < dt * 30) F.puff(P.cpos.x, P.cpos.y, P.cpos.z, 1, { s0: .3, s1: 1.3, col: [1, .95, .9], a: .4, life: .3 }); Cam.shake(dt * .5); } }
       }

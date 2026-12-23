@@ -25,7 +25,7 @@
     'float bx(float x, float a, float b, float w){ return smoothstep(a - w, a + w, x) * (1.0 - smoothstep(b - w, b + w, x)); }',
     'float wBox(vec2 p, vec2 a, vec2 b, vec2 w){ return bx(p.x, a.x, b.x, w.x) * bx(p.y, a.y, b.y, w.y); }',
     'vec3 glassC(vec2 id, vec2 p, float sd){ float h = h1(id + sd); float st = step(0.5, fract((p.x + p.y * 0.8 + h * 3.0) * 0.55)); vec3 g = mix(vec3(0.075, 0.20, 0.29), vec3(0.20, 0.42, 0.52), st * 0.75); if (h > 0.80) g = mix(vec3(0.85, 0.74, 0.55), vec3(0.72, 0.42, 0.33), step(0.92, h)); return g; }'].join('\n');
-  var ALB = ['float kind = floor(vF.w + 0.5), sty = floor(vF.z), sd = fract(vF.z) * 97.0; vec3 wall = diffuseColor.rgb;',
+  var ALB = ['float kind = floor(vF.w + 0.5), sty = floor(vF.z), sd = floor(fract(vF.z) * 97.0 + 0.5); vec3 wall = diffuseColor.rgb;',
     'if (kind < 0.5) { vec2 q = vec2(vF.x / 4.0, vF.y / 3.6), id = floor(q), p = fract(q), w = max(fwidth(q), vec2(1e-4)); float far = smoothstep(0.22, 0.6, max(w.x, w.y)); vec3 c = wall; float avg = 0.38;',
     ' vec3 dark = wall * vec3(0.55, 0.50, 0.68), lite = min(wall * 1.18 + 0.03, vec3(1.0)); vec3 gl = glassC(id, p * vec2(4.0, 3.6), sd);',
     // a shop, along the street

@@ -37,7 +37,7 @@
   C.move = function (p, v, dt, o) {
     var sp = v.length(), L = sp * dt, n = Math.max(1, Math.ceil(L / .45)), h = dt / n, R = R0; R.n = 0; R.into = 0; R.box = null; R.sea = false;
     for (var i = 0; i < n; i++) {
-      sp = v.length(); if (o.breakV && sp > o.breakV) { _bp.copy(p).addScaledVector(v, h + (o.r * .5 + .3) / sp); var k = GB.City.breach(_bp, o.br || 1.3, v); if (k) { R.n += k; v.multiplyScalar(Math.max(.25, 1 - k * (o.cost || 2.2) / sp)); } }
+      sp = v.length(); if (o.breakV && sp > (GB.City.inside && GB.City.inside(p) ? o.breakV * .4 : o.breakV)) { _bp.copy(p).addScaledVector(v, h + (o.r * .5 + .3) / sp); var k = GB.City.breach(_bp, o.br || 1.3, v); if (k) { R.n += k; v.multiplyScalar(Math.max(.45, 1 - k * (o.cost || 2.2) / sp)); } }
       p.addScaledVector(v, h); W.touch(p, o.r, tc); if (tc.n) { var into = -(v.x * tc.x + v.y * tc.y + v.z * tc.z); if (into > 0) { var b = 1 + (o.bounce || 0); v.x += tc.x * into * b; v.y += tc.y * into * b; v.z += tc.z * into * b; if (into > R.into) { R.into = into; R.x = tc.x; R.y = tc.y; R.z = tc.z; R.box = tc.box; } } }
     }
     if (GB.Water && GB.Water.on) { var s = GB.Water.height(p.x, p.z) + (o.float == null ? .6 : o.float); if (p.y < s) { var dn = -v.y; if (dn > 0) { v.y = dn > 20 ? dn * .25 : 0; v.x *= .985; v.z *= .985; } if (dn > R.into) { R.into = dn; R.x = 0; R.y = 1; R.z = 0; } R.sea = true; p.y = s; } }
@@ -53,6 +53,7 @@
   // a blow lands: what everyone sees and feels of it. k: 0 a jab .. 1 a haymaker
   C.smack = function (at, dir, k) {
     F.ring(at.x, at.y, at.z, .2, 1.8 + 6 * k, .16 + .16 * k, [1.6, 1.5, 1.3], { n: dir, a: .9 }); F.chips(at.x, at.y, at.z, dir.x, dir.y, dir.z, 6 + 14 * k, [1, .95, .8], { speed: 9 + 16 * k, size: .7 + k }); if (k > .5) { F.ring(at.x, at.y, at.z, .3, 13 * k, .34, [.95, .97, 1.05], { n: dir, a: .5, delay: .03 }); F.puff(at.x, at.y, at.z, 5, { s0: .5, s1: 3.5, speed: 6, col: [.95, .92, .88], a: .55, life: .5 }); }
+    if (k > .3) { F.burst(at, k); }
     GB.hitstop(.035 + .085 * k); GB.Cam.shake(.14 + .5 * k); GB.Cam.punch(-1.5 - 3 * k); GB.haptic(k > .5 ? 'boom' : 'hit', .8 + k * .5); if (GB.Audio) { GB.Audio.at(k > .72 ? 'hitHay' : k > .3 ? 'hitL' : 'hitS', at, { k: 2 + 3 * k, rate: M.rnd(.94, 1.06) }); }
   };
 
