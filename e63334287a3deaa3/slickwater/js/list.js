@@ -146,6 +146,7 @@
       city/landmarks/mideast-small
       city/landmarks/mideast-reg
       city/landmarks/mideast-tudor
+      city/landmarks/mideast-first
       city/landmarks/walls`,
 
     sound: `

@@ -355,5 +355,12 @@
 {"area": "midtown east", "name": "Amster Yard, the garden", "at": [1280, 1.8, -360, 60, 10]},
 {"area": "midtown east", "name": "125 East 38th, at Lexington", "at": [1048, 1.8, 562, 310, 16]},
 {"area": "midtown east", "name": "Fifth and 57th, west side", "at": [588, 1.8, -930, 290, 12]},
+{"area": "midtown east", "name": "First Avenue and 54th, the white corner house", "at": [1650, 2.6, -873, 65, 12]},
+{"area": "midtown east", "name": "First Avenue and 55th, the grey house with quoins", "at": [1650, 2.6, -967, 65, 12]},
+{"area": "midtown east", "name": "First Avenue below 56th, white and brown", "at": [1649, 2.6, -1006, 65, 12]},
+{"area": "midtown east", "name": "First Avenue and 57th, the tan row", "at": [1648, 2.6, -1052, 65, 12]},
+{"area": "midtown east", "name": "First Avenue and 58th, the brick arcade", "at": [1654, 2.6, -1106, 80, 4]},
+{"area": "midtown east", "name": "First Avenue and 59th, the market under the bridge", "at": [1647, 2.6, -1129, 65, 8]},
+{"area": "midtown east", "name": "Under the bridge's upper road", "at": [1716, 12.8, -1178, 90, 2]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

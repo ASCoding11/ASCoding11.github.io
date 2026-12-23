@@ -53,3 +53,9 @@ What is ours: the pattern in the Villard Houses' court (the report does not desc
 The Landmarks Preservation Commission's designation reports print the City's own black-and-white photographs. We looked at them to count windows and to see which part stands where, and drew every part again in our own shapes; no photograph was traced or used as a picture in the game. Buildings: 570 Lexington Avenue (1985), 651 Fifth Avenue, the Graybar Building, the Windsor, Tudor and Prospect Towers (Tudor City, LP-1579: the river walls of the last two were left blank against the stockyards), 125 East 38th Street (Murray Hill, LP-2102, photograph of 2001) and Amster Yard, 211 to 215 East 49th Street (1966, text only).
 
 What is ours: colours (the photographs have none), the plants, beds, benches, windows and garden walls of Amster Yard, the number of window columns on the blank river walls, the carving everywhere, and the shops.
+
+## First Avenue's east side, 53rd Street to the bridge (street photographs)
+
+Looked at to see what stands there (material, colour, floors, windows, what the ground floor is): 27 street photographs of 6 June 2015 by the contributor `cquest` on Panoramax (panoramax.xyz), licence CC BY-SA 4.0. No photograph is in the game, none was traced and no texture was made from one; every wall is drawn again in our own shapes, on the City's outlines.
+
+What is ours: all shop names (the photographs' shops and brands are not in the game), the shops' goods, the pattern of the pierced tile and the shield on the bridge's piers, the exact number of window columns where a tree or a scaffold hid them, the ground floor of the white house at 54th (behind a scaffold in 2015), the whole ground floor of the grey house at 55th (boarded up in 2015), and the north side of the market hall, drawn like the south side. The road over First Avenue is lower in our map than the real one, so the great arch is flatter.
