@@ -24,6 +24,7 @@
       'Land back on the runway at any time to refuel, rearm and patch up.'
     ],
     loadout: { bombs: 0, rockets: 4 },
+    par: 540,
     medals: [
       { text: 'Keep the base above 75%', ok: () => integrity() > 0.75 },
       { text: 'Shoot down 10 aircraft yourself', ok: s => s.kills >= 10 },

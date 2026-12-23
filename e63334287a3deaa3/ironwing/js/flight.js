@@ -40,13 +40,13 @@
   // put the aircraft somewhere: spot = { deck, lx, lz, heading } on a deck, or { pos, dir, speed } in the air
   P.place = function (spot) {
     P.alive = true; P.hp = F.hp; P.state = 'fly'; P.arrest = false; P.landed = false; P.catT = 0; P.stalled = false; P.deadT = 0; P.w.p = P.w.r = P.w.y = 0;
-    P.ammo = T.guns.ammo; P.bombs = P.loadout.bombs; P.rockets = P.loadout.rockets;
+    P.ammo = T.guns.ammo; P.bombs = P.loadout.bombs; P.rockets = P.loadout.rockets; P.landingAt = null; IW.debrief.clear();
     if (spot.deck) {
-      const d = spot.deck; P.deck = d; P.grounded = true; P.gear = P.gearWant = 1; P.flaps = P.flapsWant = 0.5; P.throttle = 0; P.rpm = 0.25; P.launched = true; P.flapsIn = false;
+      const d = spot.deck; P.deck = d; P.grounded = true; P.gear = P.gearWant = 1; P.flaps = P.flapsWant = 0.5; P.throttle = 0; P.rpm = 0.25; P.launched = P.tookOff = true; P.flapsIn = false;
       P.pos.copy(d.toWorld(spot.lx || 0, d.y + F.gearH, spot.lz)); P.vel.copy(d.vel);
       P.q.setFromAxisAngle(new V3(0, 1, 0), d.heading + (spot.yaw || 0)); tq.setFromAxisAngle(new V3(1, 0, 0), -(F.sit == null ? 6 : F.sit) * deg); P.q.multiply(tq);
     } else {
-      P.deck = null; P.grounded = false; P.gear = P.gearWant = 0; P.flaps = P.flapsWant = 0; P.launched = P.flapsIn = false; P.throttle = 0.8; P.rpm = 0.8;
+      P.deck = null; P.grounded = false; P.gear = P.gearWant = 0; P.flaps = P.flapsWant = 0; P.launched = P.tookOff = P.flapsIn = false; P.throttle = 0.8; P.rpm = 0.8;
       P.pos.copy(spot.pos); const d = spot.dir.clone().normalize();
       P.q.setFromUnitVectors(new V3(0, 0, 1), d); P.vel.copy(d).multiplyScalar(spot.speed || 120);
     }
@@ -79,9 +79,9 @@
     if (I.pressed('gear')) {
       // a weight-on-wheels interlock: the gear will not come up on (or just above) a deck or the ground
       if (P.gearWant > 0.5 && P.low()) IW.hud.toast('Climb first: the gear stays down near the ground');
-      else { P.gearWant = P.gearWant > 0.5 ? 0 : 1; if (P.gearWant) { if (P.flapsWant < 0.5) P.flapsWant = 0.5; } else { P.launched = false; P.flapsIn = P.flapsWant > 0; } IW.audio.clunk(); IW.hud.toast(P.gearWant ? 'Gear down' : 'Gear up'); }
+      else { P.gearWant = P.gearWant > 0.5 ? 0 : 1; if (P.gearWant) { P.tookOff = false; if (P.flapsWant < 0.5) P.flapsWant = 0.5; } else { P.launched = false; P.flapsIn = P.flapsWant > 0; } IW.audio.clunk(); IW.hud.toast(P.gearWant ? 'Gear down' : 'Gear up'); }
     }
-    if (I.pressed('flaps')) { P.flapsIn = false; P.flapsWant = P.flapsWant > 0.6 ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? IW.t('Flaps {n}%', { n: Math.round(P.flapsWant * 100) }) : 'Flaps up'); }
+    if (I.pressed('flaps')) { const first = P.tookOff && !P.grounded; if (first) P.tookOff = false; P.flapsIn = false; P.flapsWant = P.flapsWant > (first ? 0.2 : 0.6) ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? IW.t('Flaps {n}%', { n: Math.round(P.flapsWant * 100) }) : 'Flaps up'); }
     let roll = (k('rollR') - k('rollL')) + (k('rollR2') - k('rollL2')), pitch = k('pitchUp') - k('pitchDown'), yaw = k('yawR') - k('yawL');
     const manual = roll !== 0 || pitch !== 0;
     const st = I.stick;
@@ -227,7 +227,7 @@
     P.gear = IW.clamp(P.gear + Math.sign(P.gearWant - P.gear) * dt / F.gearTime, 0, 1); if (Math.abs(P.gear - P.gearWant) < 0.01) P.gear = P.gearWant;
     // the flaps go with the gear: they come in by themselves after the wheels, once you are fast enough, and are half out again with the
     // gear down. F still sets them by hand. (Left out, as they were after every launch, they cost 70 km/h, and a phone has no flaps button.)
-    if (P.flapsIn && P.gear === 0 && P.speed > F.rotateSpeed * 1.7) { P.flapsIn = false; P.flapsWant = 0; IW.hud.toast('Flaps up'); }
+    if (P.flapsIn && P.gear === 0 && P.speed > F.rotateSpeed * 1.7) { P.flapsIn = P.tookOff = false; P.flapsWant = 0; IW.hud.toast('Flaps up'); }
     P.flaps += IW.clamp(P.flapsWant - P.flaps, -dt * 0.5, dt * 0.5);
     P.rpm = IW.damp(P.rpm, 0.22 + P.throttle * 0.78, F.spool || 1.6, dt);
     P.ctl.flaps = P.flaps; P.ctl.gear = P.gear;
@@ -334,6 +334,7 @@
   }
   function crash(why) {
     if (!P.alive) return;
+    P.landingAt = P.finalDeck();      // (coming in to land? the failed screen's advice asks)
     P.alive = false; P.state = 'dead'; P.hp = 0; P.grounded = false; cutFade(0);
     const sea = IW.world.landAt(P.pos.x, P.pos.z) < 0;
     IW.fx.explode(P.pos, 1.6, sea ? 'air' : 'ground'); IW.fx.debris(P.pos, P.vel, 5, 0.8, 'air');
@@ -342,9 +343,9 @@
     IW.emit('playerDown', why);
   }
   P.crash = crash;
-  P.damage = function (amt, from) {
+  P.damage = function (amt, from, how) {
     if (!P.alive || P.state === 'autoland' && amt < 0) return;
-    const k = IW.diff().dmgTaken; P.hp -= amt * k; IW.mission.stats.damage += amt * k;
+    const k = IW.diff().dmgTaken; P.hp -= amt * k; IW.mission.stats.damage += amt * k; IW.debrief.hit(amt * k, from, how);
     IW.hud.hurt(Math.min(1, amt * k / 12), from); IW.audio.hurt();
     if (P.hp <= 0) shotDown();
   };
