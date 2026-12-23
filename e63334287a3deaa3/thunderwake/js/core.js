@@ -37,7 +37,8 @@
   TW.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(TW.save)); } catch (e) {} };
 
   TW.DIFF = { easy: { hurt: 0.55, hp: 0.8, acc: 0.65, react: 1.45 }, normal: { hurt: 1, hp: 1, acc: 1, react: 1 }, hard: { hurt: 1.5, hp: 1.25, acc: 1.3, react: 0.72 } };
-  TW.diff = function () { return TW.DIFF[TW.settings.difficulty] || TW.DIFF.normal; };
+  var kind = {}; TW.falls = 0;   // each time the player goes down at one save point, hits there hurt a little less (menu.js counts)
+  TW.diff = function () { var d = TW.DIFF[TW.settings.difficulty] || TW.DIFF.normal; for (var k in d) kind[k] = d[k]; kind.hurt = d.hurt * Math.max(.45, Math.pow(.87, TW.falls)); return kind; };
 
   // ------------------------------------------------------------------ haptics: phones buzz (Android), pads rumble
   var HAP = { tick: [7, 0, 0.25], hit: [14, 0.15, 0.4], fire: [8, 0.05, 0.25], hurt: [45, 0.75, 0.5], boom: [[70, 30, 55], 1, 0.8], land: [40, 0.9, 0.3], beam: [60, 0.7, 0.7], weld: [30, 0.1, 0.5], hammer: [24, 0.8, 0.3] }, hapT = 0;

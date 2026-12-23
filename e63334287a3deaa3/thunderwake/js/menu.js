@@ -37,12 +37,12 @@
   function time(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
 
   N.play = function (id, cp) {
-    if (busy) return; busy = true; var mk = TW.Levels[id]; if (!mk) { busy = false; return; } if (TW.Audio && TW.Audio.init) TW.Audio.init(); show(null); N.id = id; N.cp = cp || 0; TW.resetLines(); if (TW.Hud) { TW.Hud.show(false); TW.Hud.clear(); } TW.In.lock(); curtain(1, typeof id === 'number' ? id : '', N.NAME[id] || N.CH[id][0]); bar(0);
+    if (busy) return; if (!again) TW.falls = 0; busy = true; var mk = TW.Levels[id]; if (!mk) { busy = false; return; } if (TW.Audio && TW.Audio.init) TW.Audio.init(); show(null); N.id = id; N.cp = cp || 0; TW.resetLines(); if (TW.Hud) { TW.Hud.show(false); TW.Hud.clear(); } TW.In.lock(); curtain(1, typeof id === 'number' ? id : '', N.NAME[id] || N.CH[id][0]); bar(0);
     if (typeof id === 'number') { TW.save.cpc = id; TW.save.cp = cp || 0; TW.writeSave(); } t0 = cp && N.time ? t0 : 0; N.time = cp ? N.time || 0 : 0; G.cine = false; G.noPause = false;
     return TW.Main.start(mk(), { cp: cp || 0 }, bar).then(function () { busy = false; curtain(0); if (TW.Hud) TW.Hud.show(true); }).catch(oops);
   };
-  N.checkpoint = function (i) { if (typeof N.id === 'number') { TW.save.cpc = N.id; TW.save.cp = i; TW.writeSave(); } N.cp = i; if (TW.Hud && i) TW.Hud.toast('Saved', 1); };
-  N.retry = function () { N.play(N.id, N.cp || 0); };
+  N.checkpoint = function (i) { if (i !== N.cp) TW.falls = 0; if (typeof N.id === 'number') { TW.save.cpc = N.id; TW.save.cp = i; TW.writeSave(); } N.cp = i; if (TW.Hud && i) TW.Hud.toast('Saved', 1); };
+  var again = false; N.retry = function () { again = true; N.play(N.id, N.cp || 0); again = false; };
   function oops(e) { console.error(e && e.stack || e); busy = false; curtain(0); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('That did not load'))); b.appendChild(h('p', '', txt('Check the connection and try again.'))); b.appendChild(btn('Try again', function () { location.reload(); }, 'go')); show('oops', b); }
   function curtain(on, n, name) { load.classList.toggle('on', !!on); if (on) { load.querySelector('small').textContent = n ? TW.T('Chapter {n}', { n: n }) : ''; load.querySelector('b').textContent = name ? TW.T(name) : ''; } }
   function bar(k) { load.querySelector('i').style.transform = 'scaleX(' + Math.max(.02, Math.min(1, k)) + ')'; } N.bar = bar; N.curtain = curtain;
@@ -71,5 +71,5 @@
     if (typeof id === 'number' && id < 5) b.appendChild(btn('Next chapter', function () { TW.In.lock(); N.play(id + 1); }, 'go', N.CH[id + 1][0])); b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); N.back = null; show('end', b); A('goal');
   };
   // down: a breath of black, then back at the last safe place
-  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (TW.Hud) TW.Hud.card('', line || 'Down', 2.6); TW.G.noPause = true; var s = TW.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
+  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; TW.falls++; N.time = (N.time || 0) + G.time; if (TW.Hud) TW.Hud.card('', line || 'Down', 2.6); TW.G.noPause = true; var s = TW.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
 })();

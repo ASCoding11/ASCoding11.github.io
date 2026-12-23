@@ -4,7 +4,7 @@
  *
  *   j = K.beat({ every: seconds, win: seconds, act: 'fire', text, n: how many good ones, tick(k), good(i, off), bad(why, i), lead(i) })
  *   yield j.until()          · j.good, j.miss, j.stop(), j.every can change while it goes
- *   K.castNet(from, dir)     a thrown net: it opens, comes down, and holds whoever is under it
+ *   K.castNet(from, dir, o)  a thrown net: it opens, comes down, and holds whoever is under it. o.over: metres it passes over things for
  *   K.carry({ mesh, y, slow, breath, down(), up() })   something heavy between people: walk, and set it down before the arms give out
  */
 (function () {
@@ -47,9 +47,9 @@
     var m = new T.LineSegments(netG.clone(), netM); m.frustumCulled = false; return m;
   }
   K.castNet = function (from, dir, o) {
-    o = Object.assign({ R: 2.6, speed: 14, hold: 5.5 }, o); var m = netMesh(), b = m.geometry.attributes.position, rest = b.array.slice(), n = { m: m, t: 0, p: from.clone(), v: dir.clone().multiplyScalar(o.speed), down: false, got: [] }; n.v.y += 4.4; TW.R.scene.add(m); nets.push(n); A('whooshB', from, { rate: .8 });
+    from = from.clone(); o = Object.assign({ R: 2.6, speed: 14, hold: 5.5 }, o); var m = netMesh(), b = m.geometry.attributes.position, rest = b.array.slice(), n = { m: m, t: 0, p: from.clone(), v: dir.clone().multiplyScalar(o.speed), down: false, got: [] }; n.v.y += 4.4; TW.R.scene.add(m); nets.push(n); A('whooshB', from, { rate: .8 });
     n.step = function (dt) {
-      n.t += dt; if (!n.down) { n.v.y -= 15 * dt; n.p.addScaledVector(n.v, dt); var g = W.floor(n.p.x, n.p.y + .5, n.p.z, {}).y; if (n.p.y < g + .25) { n.p.y = g + .05; n.down = true; n.dt = 0; land(); } } else n.dt += dt;
+      n.t += dt; if (!n.down) { n.v.y -= 15 * dt; n.p.addScaledVector(n.v, dt); var g = Math.hypot(n.p.x - from.x, n.p.z - from.z) < (o.over || 0) ? W.terrainH(n.p.x, n.p.z) : W.floor(n.p.x, n.p.y + .5, n.p.z, {}).y; if (n.p.y < g + .25) { n.p.y = g + .05; n.down = true; n.dt = 0; land(); } } else n.dt += dt;
       var k = M.smooth(M.sat(n.t / .5)) * o.R, i, x, z, r, y; for (i = 0; i < b.count; i++) { x = rest[i * 3]; z = rest[i * 3 + 2]; r = Math.hypot(x, z); x = n.p.x + x * k; z = n.p.z + z * k; var an = Math.atan2(rest[i * 3 + 2], rest[i * 3]); y = n.down ? 0 : n.p.y - r * r * (.45 + .22 * Math.sin(n.t * 9 + an * 3)) + .1 * Math.sin(an * 5 + n.t * 7) * r; if (n.down) { y = W.terrainH(x, z); y = Math.max(y, n.p.y - .4) + .06; for (var q = 0; q < n.got.length; q++) { var f = n.got[q], e = Math.hypot(f.pos.x - x, f.pos.z - z); if (e < 1.1) y = Math.max(y, f.pos.y + 1.5 * (1 - e * e / 1.21) * Math.max(.45, 1)); } } b.setXYZ(i, x, y, z); } b.needsUpdate = true;
       if (n.down && n.dt > (n.got.length ? o.hold : 1.4)) { n.dead = true; }
     };
