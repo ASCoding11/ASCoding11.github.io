@@ -79,7 +79,7 @@ void main() {
     float st = step(0.9962, h) * smoothstep(0.34, 0.0, length(fp)) * (0.55 + 0.45 * sin(uTime * (1.5 + 4.0 * fract(h * 91.0)) + h * 600.0));
     c += st * uStars * mix(vec3(1.0, 0.82, 0.66), vec3(0.72, 0.84, 1.0), fract(h * 37.0)) * (0.5 + 2.5 * fract(h * 13.0)) * smoothstep(0.0, 0.12, d.y); }
   float moon = smoothstep(0.99968, 0.99978, m);
-  if (moon > 0.0) { vec3 q = normalize(d - uMoonP) ; float sea = texture2D(uCl, (d.xz - uMoonP.xz) * 9.0 + 0.3).g; c = mix(c, uMoonC * (0.62 + 0.38 * smoothstep(0.35, 0.6, sea)), moon); }
+  if (moon > 0.0) { vec3 q = normalize(d - uMoonP) ; float sea = texture2D(uCl, (d.xz - uMoonP.xz) * 9.0 + 0.3).g; vec3 mc = uMoonC * (0.62 + 0.38 * smoothstep(0.35, 0.6, sea)); c = mix(c, max(mc, c + mc * 0.22), moon); }   // never darker than the sky behind it: by day it is a pale disc
   c += uMoonC * pow(m, 900.0) * 0.06;
   vec3 sunDisc = uSunC * smoothstep(0.99990, 0.99996, s) * 70.0;
   if (d.y > 0.004) {

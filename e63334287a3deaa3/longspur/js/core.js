@@ -34,7 +34,7 @@ LS.PAL = { paper: '#efe6d2', paper2: '#d9ccb0', ink: '#1d1712', ink2: '#3a2e23',
 
 // ---------- feel numbers ----------
 LS.TUNING = {
-  day: { length: 1800, start: 6.6 },                       // seconds for a full day; the hour a new game opens at
+  day: { length: 1800, start: 7.4 },                       // seconds for a full day; the hour a new game opens at
   player: { walk: 1.7, jog: 3.6, sprint: 6.3, crouch: 1.25, aim: 1.5, accel: 16, turn: 11, jump: 4.4, gravity: 16, radius: 0.34, height: 1.8,
     stamina: 100, sprintCost: 10, staminaBack: 16, staminaWait: 1.1, hp: 100, hpBack: 3, hpWait: 7, slope: 0.95 /* tan of the steepest slope you can climb */ },
   horse: { gaits: [0, 1.75, 4.4, 8.0, 13.4], accel: 4.2, brake: 8.5, turn: [2.6, 2.3, 1.8, 1.25, 0.82] /* rad/s at each gait */, radius: 0.62,
