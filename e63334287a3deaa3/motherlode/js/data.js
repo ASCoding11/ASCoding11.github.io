@@ -180,7 +180,9 @@
   };
   D.POWER_ORDER = ['crew', 'head', 'shine', 'gear', 'arm', 'deal', 'night'];
   // Cashing in is "worth it" (the game points at it) once it would multiply the Star bonus by at least this much.
-  D.STAR_READY = 1.5;
+  // The first time it waits for STAR_FIRST: a new player only has the first shafts of Sunny Hollow to do again, and measured
+  // over the first hours, cashing in at x1.5 there reaches the second mine about 9 minutes later than at x2.
+  D.STAR_READY = 1.5; D.STAR_FIRST = 2;
 
   // Goals, one at a time, in this order; each pays `pay` seconds of current income (at least `min`).
   // point: what the bouncing hand points at while the goal is open. Once the list is done, goals become "Earn $X".
