@@ -13,7 +13,7 @@
   function kind(i, j) { if (i === 5 && j === 3) return 'plaza'; if (i === 1 && j === 2) return 'yard'; if (i === 3 && j === 7 || i === 7 && j === 1) return 'park'; if (i === 4 && j === 6) return 'lantern'; if (j < 3) return 'old'; if (i < 3) return 'brick'; if (i >= 5 && i <= 8 && j >= 4 && j <= 7) return 'tall'; return j > 7 ? (i < 6 ? 'brick' : 'mid') : 'mid'; }
   N.build = function (l, o) {
     o = o || {}; GB.City.reset(); GB.Bits.reset(); var R = M.rng(21), root = l.root, geos = [], blocks;
-    function solid(x, y0, y1, z, hx, hz, c, more) { geos.push([bx(hx * 2, y1 - y0, hz * 2), at(x, (y0 + y1) / 2, z), c]); W.addBox(Object.assign({ x: x, z: z, hx: hx, hz: hz, y0: y0, y1: y1, mat: 'stone' }, more || {})); } N.solid = solid;
+    function solid(x, y0, y1, z, hx, hz, c, more) { geos.push([bx(hx * 2, y1 - y0, hz * 2), at(x, (y0 + y1) / 2, z), c]); W.addBox(Object.assign({ x: x, z: z, hx: hx, hz: hz, y0: y0, y1: y1, mat: 'stone' }, more || {})); } N.solid = solid; N.deco = function (g, m, c) { geos.push([g, m, c]); };
     var lay = { x0: N.x0, z0: N.z0, nx: 10, nz: 10, seed: 21, cars: o.cars == null ? 2 : o.cars, trees: o.trees == null ? .42 : o.trees, sea: N.sea, size: 1900, kind: function (i, j) { var k = kind(i, j); if (o.skip && o.skip[i + ',' + j]) return 'none'; if (k === 'yard') return function () {}; if (k === 'lantern') return function (x, z, r) { lantern(x, z, r, o); }; return k; } };
     blocks = GB.Town.lay(lay); blocks.forEach(function (b) { if (typeof b.kind === 'function') b.g = 0; });
     // Gran's house: four floors in the old town, a flat roof with a table on it
@@ -33,9 +33,10 @@
     solid(-88, -8, 8.4, -930, 90, 70, [.72, .58, .42]); hill(-150, -960, 90, 60, [.36, .54, .27]); solid(-60, 8.4, 40, -950, 4, 4, [.95, .92, .84]); geos.push([bx(9, 1.2, 9), at(-60, 40.4, -950), [.85, .28, .18]], [bx(5, 4.5, 5), at(-60, 43, -950), [.95, .82, .45]], [new T.ConeGeometry(4.4, 4, 6), at(-60, 47, -950), [.85, .28, .18]]);
     // the sea front: a low wall and awnings
     for (var i = 0; i < 24; i++) { var x = -390 + i * 34; if (Math.abs(x + 88) < 20) continue; if (i % 3 === 0) { geos.push([bx(6, .2, 5), at(x, 3, -352, .08), CAR(i)], [bx(.12, 3, .12), at(x - 2.6, 1.5, -354.2), [.9, .88, .8]], [bx(.12, 3, .12), at(x + 2.6, 1.5, -354.2), [.9, .88, .8]], [bx(5, 1, 1.4), at(x, .5, -350.4), [.72, .42, .26]]); } }
-    N.g = GB.Town.ground(root, lay); N.g.geometry.dispose(); var gp = new T.PlaneGeometry(3800, 2600); gp.rotateX(-Math.PI / 2); N.g.geometry = gp; N.g.position.set(0, 0, N.sea + 1300); var gg = GB.Bits.geo(geos), me = new T.Mesh(gg, GB.Ink.vcol()); me.castShadow = me.receiveShadow = true; me.name = 'town'; root.add(me); quay(root);
-    (o.clear || []).forEach(function (q) { GB.Bits.cars.forEach(function (c) { if (Math.hypot(c.p.x - q[0], c.p.z - q[1]) < q[2]) { c.gone = true; if (c.box) c.box.gone = 1; c.p.y = -20; } }); });
-    (o.before || function () {})(l, solid); GB.City.build(root); GB.Bits.build(root); return N;
+      (o.clear || []).forEach(function (q) { GB.Bits.cars.forEach(function (c) { if (Math.hypot(c.p.x - q[0], c.p.z - q[1]) < q[2]) { c.gone = true; if (c.box) c.box.gone = 1; c.p.y = -20; } }); });
+    (o.before || function () {})(l, solid); N.g = GB.Town.ground(root, lay); N.g.geometry.dispose(); var gp = new T.PlaneGeometry(3800, 2600); gp.rotateX(-Math.PI / 2); N.g.geometry = gp; N.g.position.set(0, 0, N.sea + 1300); var gg = GB.Bits.geo(geos), me = new T.Mesh(gg, GB.Ink.vcol()); me.castShadow = me.receiveShadow = true; me.name = 'town'; root.add(me); quay(root);
+    
+     GB.City.build(root); GB.Bits.build(root); return N;
   };
   function CAR(i) { return GB.Town.CARS[i % 8]; }
   function quay(root) { var g = new T.PlaneGeometry(3800, 14, 1, 1); g.rotateX(-Math.PI / 2 + .19); var m = new T.Mesh(g, GB.Ink.plain('#e6c98c')); m.position.set(0, -1.33, N.sea - 6.8); m.receiveShadow = true; root.add(m); }

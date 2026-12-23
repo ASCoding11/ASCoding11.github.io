@@ -22,7 +22,7 @@ def tidy(x, loud):
 def main():
     os.makedirs(CACHE, exist_ok=True); L = lines(); k = None; banks = {}
     for i, l in L.items():
-        who = l[0]; say = l[2] if len(l) > 2 else l[1]; c = CAST[who]; p = 2 ** (c[2] / 12); key = hashlib.sha1(json.dumps([say, c[0], c[1], c[2]]).encode()).hexdigest()[:20]; f = os.path.join(CACHE, key + '.npy')
+        who = l[0]; say = l[2] if len(l) > 2 else l[1]; c = CAST[{'salas': 'man'}.get(who, who)]; p = 2 ** (c[2] / 12); key = hashlib.sha1(json.dumps([say, c[0], c[1], c[2]]).encode()).hexdigest()[:20]; f = os.path.join(CACHE, key + '.npy')
         if not os.path.exists(f):
             if k is None: k = Kokoro(os.path.join(TTS, 'kokoro.onnx'), os.path.join(TTS, 'voices.bin'))
             v = sum(k.get_voice_style(n) * w for n, w in c[0]); x, sr = k.create(say, voice=v, speed=c[1] / p, lang='en-gb'); x = resample(np.asarray(x, np.float32), p) if p != 1 else np.asarray(x, np.float32); np.save(f, x); print(i, who, round(len(x) / sr, 2), flush=True)

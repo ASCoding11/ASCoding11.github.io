@@ -141,7 +141,7 @@
       if (S.chase || S.hard > .2) return;
       if (P.can.punch) {
         if (hit('fire') || S.buf > 0) { S.fireT = 0; if (after()) return; if (!S.buf || on('fire')) S.armed = true; S.buf = 0; }
-        if (S.armed) { if (on('fire')) { S.fireT += dt; if (P.can.hay && S.fireT > .2 && S.hay < 0) { S.hay = 0; A().play('coil'); } } else { S.armed = false; if (S.hay >= 0) { hay(M.sat(S.hay / H.hayT)); S.hay = -1; } else if (P.mode !== 'fly' || P.spd < 60) punch(); } }
+        if (S.armed) { if (on('fire')) { S.fireT += dt; if (P.can.hay && S.fireT > .2 && S.hay < 0) { S.hay = 0; A().play('coil'); } } else { S.armed = false; if (S.hay >= 0) { hay(M.sat(S.hay / H.hayT)); S.hay = -1; GB.emit('haymaker'); } else if (P.mode !== 'fly' || P.spd < 60) punch(); } }
         if (S.hay >= 0) { S.hay = Math.min(H.hayT * 1.3, S.hay + dt); if (S.hay > H.hayT * .9) { if (Math.random() < dt * 30) F.puff(P.cpos.x, P.cpos.y, P.cpos.z, 1, { s0: .3, s1: 1.3, col: [1, .95, .9], a: .4, life: .3 }); Cam.shake(dt * .5); } }
       }
       if (hit('aim') && P.can.grab) { var c = B.nearCar(P.cpos, 6.5), e = C.pick(P, 4.5, 1.2, function (f) { return f.stagT > 0 || f.light; }); if (e) grabFoe(e); else if (c) grabCar(c); else { GB.emit('noGrab'); } }

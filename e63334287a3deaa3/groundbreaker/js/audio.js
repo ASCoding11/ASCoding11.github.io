@@ -30,7 +30,8 @@
   function note(id, buf, vol, rate, delay, out, wet, loop) { var s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g); g.connect(out); if (wet) { var w = ctx.createGain(); w.gain.value = wet; g.connect(w); w.connect(A.send); s._w = w; } if (loop) { var e = idx.sfx[id]; s.loop = true; s.loopStart = e[3] || 0; s.loopEnd = e[4] || buf.duration; } s.start(ctx.currentTime + (delay || 0), loop ? s.loopStart : 0); live++; s.onended = function () { live--; try { g.disconnect(); if (s._w) s._w.disconnect(); if (s._p) s._p.disconnect(); } catch (e) {} }; s._g = g; return s; }
   // many of a sound have a few takes: name, name_2, name_3
   function take(n) { var e = idx && idx.sfx, k = 1; if (!e) return null; if (!e[n]) return null; while (e[n + '_' + (k + 1)]) k++; if (k === 1) return n; var i = 1 + Math.floor(Math.random() * k); if (i === last[n + '#']) i = i % k + 1; last[n + '#'] = i; return i === 1 ? n : n + '_' + i; }
-  function ok(n, gap) { if (!A.ready || held || live > 46) return false; var t = ctx.currentTime; if (last[n] && t - last[n] < gap) return false; last[n] = t; return true; }
+  A.mute = false;   // Hush: nothing in the whole street makes a sound but the tapping
+  function ok(n, gap) { if (A.mute && !/^(tap|quiet|bead|heart)/.test(n)) return false; if (!A.ready || held || live > 46) return false; var t = ctx.currentTime; if (last[n] && t - last[n] < gap) return false; last[n] = t; return true; }
   A.play = function (n, o) { o = o || {}; if (!ok(n, .03)) return null; var id = take(n), b = id && get(id); if (!b) { miss(n); return null; } return note(id, b, (o.vol == null ? 1 : o.vol) * (idx.sfx[id][5] || 1), o.rate || 1, o.delay, bus.sfx, wetOf(n)); };
   function wetOf(n) { return /^(ui|lock|paint|empty|goal|coil$)/.test(n) ? 0 : /^(boom|thunder|slam|ram|sonic|heavy|beam|whistle)/.test(n) ? .6 : .3; }
   A.at = function (n, p, o) {
@@ -45,7 +46,7 @@
   A.loopAt = function (n, pos, v) { var L = A.loop(n, { pos: pos }); L.vol = v == null ? 1 : v; return L; };
   function stepLoops(dt) {
     for (var i = loops.length - 1; i >= 0; i--) {
-      var L = loops[i], v = L.dead ? 0 : L.vol; if (L.pos) { var d = Math.hypot(L.pos.x - lp.x, L.pos.y - lp.y, L.pos.z - lp.z), g = 5 / (5 + Math.max(0, d - 2)); v *= g * g * 1.2; } L.v = M.damp(L.v, v, L.dead ? 7 : 9, dt); L.r = M.damp(L.r, L.rate, 9, dt);
+      var L = loops[i], v = L.dead || A.mute ? 0 : L.vol; if (L.pos) { var d = Math.hypot(L.pos.x - lp.x, L.pos.y - lp.y, L.pos.z - lp.z), g = 5 / (5 + Math.max(0, d - 2)); v *= g * g * 1.2; } L.v = M.damp(L.v, v, L.dead ? 7 : 9, dt); L.r = M.damp(L.r, L.rate, 9, dt);
       if (L.v > .004 && !L.src) { var b = get(L.n); if (b) { L.src = note(L.n, b, 0, L.r, 0, bus[L.bus], L.bus === 'amb' ? 0 : .12, true); if (L.pos && ctx.createStereoPanner) { L.pan = ctx.createStereoPanner(); L.src._g.disconnect(); L.src._g.connect(L.pan); L.pan.connect(bus[L.bus]); } } else miss(L.n); }
       if (L.src) { L.src._g.gain.setTargetAtTime(L.v * (idx.sfx[L.n][5] || 1), ctx.currentTime, .025); L.src.playbackRate.setTargetAtTime(L.r, ctx.currentTime, .025); if (L.pan) { var q = Math.max(1, d); L.pan.pan.setTargetAtTime(M.clamp(((L.pos.x - lp.x) * lr.x + (L.pos.z - lp.z) * lr.z) / q * .8, -.8, .8), ctx.currentTime, .05); } if (L.v < .003) { try { L.src.stop(); } catch (e) {} L.src = null; L.pan = null; } } if (L.dead && !L.src) loops.splice(i, 1);
     }
@@ -71,6 +72,6 @@
   A.frame = function (real) {
     if (!A.ok) return; var c = GB.R.camera; lp.copy(c.position); lr.set(1, 0, 0).applyQuaternion(c.quaternion); duck = M.damp(duck, GB.talking ? .52 : 1, 5, real); var t = ctx.currentTime, slow = GB.G.scale < .8 && !GB.G.paused ? .55 : 1; bus.music.gain.setTargetAtTime(Math.pow(GB.settings.music * .92, 2) * duck, t, .05); bus.sfx.gain.setTargetAtTime((GB.talking ? .8 : 1) * slow, t, .06); bus.amb.gain.setTargetAtTime(GB.talking ? .7 : 1, t, .08); if (mus) mus.hot.gain.setTargetAtTime(heat, t, .5); if (A.ready) stepLoops(real);
   };
-  A.clear = function () { loops.forEach(function (l) { l.dead = true; if (l.src) { try { l.src.stop(); } catch (e) {} l.src = null; } }); loops.length = 0; how = {}; heat = 0; };
+  A.clear = function () { A.mute = false; loops.forEach(function (l) { l.dead = true; if (l.src) { try { l.src.stop(); } catch (e) {} l.src = null; } }); loops.length = 0; how = {}; heat = 0; };
   A.info = function () { return { ok: A.ok, ready: A.ready, state: ctx && ctx.state, live: live, loops: loops.map(function (l) { return l.n + ' ' + l.v.toFixed(2); }), music: mus && mus.n, missed: Object.keys(missed) }; };
 })();
