@@ -119,11 +119,11 @@ def houses(man=None):
     keep = unary_union([man.buffer(6), box(1850, -3400, 2320, -150)])
     for tx, tz in sorted(map(tuple, T)):
         if not keep.intersects(box(tx * 256, tz * 256, tx * 256 + 256, tz * 256 + 256)): continue
-        t = tile.load(tx, tz); ry = rv = 0; rs = []
+        t = tile.load(tx, tz); ry = rv = ri = 0; rs = []; I = t['rI'].reshape(-1)
         for b in range(len(t['bI'])):
             nr = int(t['bC'][b][1]); g = []; top = 0
             for k in range(nr):
-                n = int(t['rC'][ry + k][0]); m = int(t['rC'][ry + k][1]); g.append(t['rX'][rv:rv + n] / 64.); top = max(top, float(t['rY'].reshape(-1)[ry + k]) / 64); rv += n
+                n = int(t['rC'][ry + k][0]); m = int(t['rC'][ry + k][1]); g.append(tile.ring(t['rX'][rv:rv + n] / 64., I[ri:ri + m])); ri += m; top = max(top, float(t['rY'].reshape(-1)[ry + k]) / 64); rv += n
             ry += nr; u = unary_union([Polygon(p).buffer(0.05, join_style=2) for p in g if len(p) > 2]).buffer(-0.05, join_style=2).simplify(0.6)
             for p in polys(u):
                 if p.area < 12 or not keep.contains(affinity.translate(p, tx * 256 + 128, tz * 256 + 128).representative_point()): continue

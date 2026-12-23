@@ -36,7 +36,7 @@
       sh.vertexShader = 'attribute vec4 _mat; uniform vec3 uAt; varying vec3 vP; varying float vEye;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vP = position - uAt; vEye = _mat.z; transformed += objectNormal * 0.0058;');
       sh.fragmentShader = 'uniform vec3 uE; varying vec3 vP; varying float vEye;\n' + sh.fragmentShader.replace('#include <map_fragment>', 'if (vEye > 0.6 || !(' + CUT[kind] + ')) discard; { float a = atan(vP.x, vP.z) * 90.0, kn = sin(a * 3.0) * 0.5 + 0.5, far = clamp(1.0 - fwidth(a * 3.0) * 0.4, 0.0, 1.0); diffuseColor.rgb *= mix(0.86, 0.62 + 0.48 * kn, far) * (0.94 + 0.06 * sin(vP.y * 2400.0) * far); }');   // (a rib knit)
     };
-    m.customProgramCacheKey = function () { return 'gb-mask-' + kind; }; return (MASKS[k] = m);
+    m.customProgramCacheKey = function () { return 'gb-mask-' + kind; }; RP.Through.on(m); return (MASKS[k] = m);
   }
   function mask(a, kind, hex) {
     var mat = maskMat(kind, hex, a.body), out = [];

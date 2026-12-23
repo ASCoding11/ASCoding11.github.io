@@ -537,6 +537,7 @@
 {"area": "midtown east", "name": "Green glass on Fifth at 56th", "at": [560, 1.7, -885, 120, 30]},
 {"area": "midtown east", "name": "Fifth and 57th, east side", "at": [572, 1.7, -970, 45, 28]},
 {"area": "downtown", "name": "Wagner Park: the pavilion of red vaults over its lawn", "at": [405, 2.4, 6500, 40, 3]},
+{"area": "villages", "name": "Seventh Avenue South and Christopher Street, the red cigar shop", "at": [28, 1.8, 3079, 232, 8]},
 {"area": "villages", "name": "Washington Square Village, the garden between the slabs", "at": [738, 3.9, 3408, 2, 4]},
 {"area": "downtown", "name": "One York Street, glass between two old lofts", "at": [530, 1.7, 4350, 245, 22]},
 {"area": "chelsea", "name": "Sixth Avenue at 24th, stone and glass", "at": [285, 1.7, 1648, 290, 12]},

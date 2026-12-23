@@ -2,7 +2,7 @@
 stand on the ground beside or behind it. It rewrites the lines of villagerows.js, villageblocksdata.js, villageplain.js, villageplainwest.js and villagedata.js where they are: outline,
 height, storeys, street sides, higher parts, and as a new last field the lower ones (js/city/landmarks/villageshapes.js builds them). Style, colour, address and shops stay. RUN IT AFTER rows.py, blocks.py, plain.py or build.py, or when the
 tiles have changed; again and again does no harm:   python3 -B tools/landmarks/villages/shapes.py [--dry]
-A line changes only if the new shape is clearly nearer to the measured roofs than the old: the share of the ground on which we are off by more than 2 m and 12 %."""
+A line changes only if the new shape is clearly nearer to the measured roofs than the old: the share of the ground on which we are off by more than 1.6 m and 5.5 %."""
 import json, os, re, sys, collections, numpy as np, shapely, shapely.geometry as sg
 from shapely import affinity
 H0 = os.path.dirname(os.path.abspath(__file__)); G0 = os.path.join(H0, '..', '..', '..'); sys.path[:0] = [os.path.join(H0, '..')]; from tile import bld
@@ -13,8 +13,9 @@ geoms = lambda g: [p for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygo
 grow = lambda g, d: g.buffer(d, join_style=2, mitre_limit=2)
 def ring(g, s=.5, most=24):
     for d in (s, .8, 1.2, 1.8, 2.5):
-        p = sg.polygon.orient(sg.Polygon(g.exterior).simplify(d), 1); c = list(p.exterior.coords)[:-1]
-        if len(c) <= most: break
+        p = max(geoms(grow(grow(sg.Polygon(g.exterior).simplify(d), -.25), .25)) or [sg.Polygon(g.exterior)], key=lambda v: v.area)   # (without needles)
+        p = sg.polygon.orient(sg.Polygon([(round(x, 1), round(z, 1)) for x, z in p.exterior.coords]).simplify(.12), 1); c = list(p.exterior.coords)[:-1]
+        if len(c) <= most and p.is_valid: break
     return [round(float(v), 1) for q in c for v in q]
 poly = lambda P: sg.Polygon(list(zip(P[::2], P[1::2]))).buffer(0)
 def edge(P, i): n = len(P) // 2; j = (i + 1) % n; return np.array([P[i * 2], P[i * 2 + 1]]), np.array([P[j * 2], P[j * 2 + 1]])
@@ -28,10 +29,11 @@ def solid(g):   # no holes: a court is opened by cutting the body in two through
         d = d / np.hypot(*d) * 400; e = np.array([-d[1], d[0]]); o = np.array(c.centroid.coords[0]); q = sg.Polygon(p.exterior, [r.exterior.coords for r in h])
         for s in (1, -1): out += solid(q.intersection(sg.Polygon([o - d, o + d, o + d + e * s, o - d + e * s])))
     return out
-def whole(p):   # (a roof round a court is one line, in and out through a slit: buffer(0) loses half of such a one)
-    g = sg.Polygon(p)
-    if g.is_valid: return g
-    a, b = g.buffer(0), shapely.union_all(geoms(shapely.make_valid(g)) or [sg.Polygon()]); return min((a, b), key=lambda v: abs(v.area - g.area))
+def whole(p):   # (tile.py gives a roof with holes its rings: p.outer, p.holes; a hole that turns like the outside is a piece by itself)
+    A = lambda r: float((r[:, 0] * np.roll(r[:, 1], -1) - np.roll(r[:, 0], -1) * r[:, 1]).sum()); o = p.outer; g = shapely.make_valid(sg.Polygon(o))
+    for h in getattr(p, 'holes', ()):
+        if len(h) > 2: v = shapely.make_valid(sg.Polygon(h)); g = g.union(v) if A(h) * A(o) > 0 else g.difference(v)
+    return shapely.union_all(geoms(g)) if geoms(g) else sg.Polygon()
 def levels(q):
     L = [(float(y), whole(p)) for y, p in q[4] if len(p) > 2]; return [(y, g) for y, g in L if g.area > .5]
 def field(parts, X, Z):   # height over each of the points
@@ -112,7 +114,7 @@ def redo(r):
     L = levels(q)
     if not L: return r
     foot = shapely.union_all([grow(g, .05) for y, g in L] + [poly(P)]); x0, z0, x1, z1 = foot.bounds; X, Z = map(np.ravel, np.meshgrid(np.arange(x0 + .4, x1, .8), np.arange(z0 + .4, z1, .8))); m = shapely.contains_xy(foot, X, Z); X, Z = X[m], Z[m]
-    T = field(L, X, Z); T[T < 2.2] = 0; off = lambda A: float((np.abs(field(A, X, Z) - T) > np.maximum(2, .12 * T)).mean()) if len(X) else 0
+    T = field(L, X, Z); T[T < 2.2] = 0; off = lambda A: float((np.abs(field(A, X, Z) - T) > np.maximum(1.6, .055 * T)).mean()) if len(X) else 0
     o = off([(r[4], poly(P))] + [(w[0], poly(w[1])) for w in lows] + [(y, poly(p)) for y, p in ups]); before += o * foot.area; area += foot.area; had = float(np.hypot(*(F[0][1] - F[0][0]))); best = None; lost = False
     for turn, reach in ((0, 1.6), (1, 1.6), (2, 1.6), (3, 1.6), (0, 7), (1, 7)):
         N = shape(q, F, turn)
@@ -157,4 +159,4 @@ for f in FILES:
             if s is not r: l = m[1] + m[2] + json.dumps(s, separators=(',', ':'), ensure_ascii=False) + t[i:]
         out.append(l)
     if not DRY: open(J + f + '.js', 'w').write('\n'.join(out))
-print(dict(st)); print('off by more than 2 m and 12 %%: %.1f %% of their ground before, %.1f %% after' % (100 * before / area, 100 * after / area))
+print(dict(st)); print('off by more than 1.6 m and 5.5 %%: %.1f %% of their ground before, %.1f %% after' % (100 * before / area, 100 * after / area))

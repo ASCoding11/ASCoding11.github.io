@@ -4,7 +4,7 @@
    python3 -B plans.py id x z [id x z ...] [-t tolerance] [-s least step]     a line for each:  id: { c: [x, z], l: [[y0, y1, [outline], [court]...]...] }
    Points are decimetres from c, the building's middle as RP.City.cut wants it. js/city/landmarks/fidi.js (mass) builds walls and roofs from it."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tile import load
+from tile import load, ring
 import numpy as np
 from shapely.geometry import Polygon, Point
 from shapely.ops import unary_union
@@ -13,10 +13,10 @@ def all_in(tx, tz):
     if (tx, tz) in T: return T[tx, tz]
     try: t = load(tx, tz)
     except FileNotFoundError: T[tx, tz] = []; return []
-    ox, oz = tx * 256 + 128, tz * 256 + 128; at = ry = rv = 0; R = []
+    ox, oz = tx * 256 + 128, tz * 256 + 128; at = ry = rv = ri = 0; R = []; I = t['rI'].reshape(-1)
     for b in range(len(t['bI'])):
         nw, nr = t['bC'][b][0], t['bC'][b][1]; W = t['wX'][at:at + nw] / 64. + [ox, oz, ox, oz]; at += nw; ys = t['rY'].reshape(-1)[ry:ry + nr] / 64.; roofs = []
-        for k in range(nr): n = t['rC'][ry + k][0]; roofs.append((float(ys[k]), t['rX'][rv:rv + n] / 64. + [ox, oz])); rv += n
+        for k in range(nr): n, m = t['rC'][ry + k]; roofs.append((float(ys[k]), ring(t['rX'][rv:rv + n] / 64. + [ox, oz], I[ri:ri + m]))); rv += n; ri += m
         ry += nr
         if nw: R.append(dict(k=(tx, tz, b), c=t['bX'][b] / 64. + [ox, oz], top=t['bH'][b][1] / 64., style=int(t['bI'][b][0]), roofs=roofs))
     for q in R:
