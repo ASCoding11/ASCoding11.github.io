@@ -223,6 +223,11 @@
       }
       if (!w) return; var pa = w[0], awn = false; if (sg && sg[1] === 'a') pa = 0.95; if (area === 'fifth' || area === 'mad') pa = Math.max(pa, 0.3); if (K === 'deli' && (area === 'les' || area === 'eastv' || area === 'har')) pa = 0.85; if (china) pa *= 0.5;
       if (iron) { pa *= 0.3; if (sg && s.k > 2) { var ih = Math.min(0.36, (sw - 0.7) / (8 * wide + 0.4)); if (ih > 0.12) sign(mid, 0.03, f.gh - 0.70, ih * 8 * wide + 0.4, 0.38, 0.05, 0, line(s, ih), ironCols(iron.c), s.hours); } }   // its name on the iron beam over the columns
+      // SoHo's banners: cloth between two poles, over the sidewalk, the name running down it
+      if (iron && sg && wide < 0.6 && f.H > 12 && /clothes|boutique|shoes|gallery|furniture|cosmetics|leather|optician/.test(K) && q(14) < 0.5) {
+        var fu = u0 + (q(15) < 0.5 ? 0.35 : sw - 0.35), fh2 = Math.min(0.5, 3.2 / (8 * wide + 0.5)), fl = fh2 * (8 * wide + 0.5), fy = f.gh + 0.45, pole = [[46, 47, 47], [46, 47, 47], [46, 47, 47]], bare = [0, 0, -1, 0, 1, 1];
+        if (fh2 > 0.2 && Math.abs(fu - f.L / 2) > 2.3 && used.every(function (e) { return Math.abs(e - fu) > 3; }) && clear(fu, 1.3, 0.2)) { used.push(fu); sign(fu, 0.62, fy, 0.72, fl, 0.03, 1, upright(s.s, s.style === 7 ? 0 : s.style & 7, fh2, Math.floor(s.s / 128)), cols, s.hours, PI / 2); [fy - 0.03, fy + fl].forEach(function (y) { sign(fu, 0.52, y, 1.04, 0.035, 0.035, 1, bare, pole, s.hours, PI / 2); }); }
+      }
       // ---- an awning. With its name on the slope it hangs where the board was; a dear shop has plain canvas over the glass and keeps its letters
       if (q(2) < pa && sw > 2 && f.gh > 3 && clear(mid, 1.3, sw * 0.4)) {
         var plain = s.posh || s.mode === 2 && q(3) < 0.6 || !sg, top = plain ? sy0 + 0.04 : sy1 + 0.04, drop = plain ? 0.85 : Math.max(sH + 0.28, 1.0), v = 0.22, dep = plain ? 0.95 : 1.05 + q(4) * 0.35; if (top - drop < 2.25) drop = top - 2.25;
