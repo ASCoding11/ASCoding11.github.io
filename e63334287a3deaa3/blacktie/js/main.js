@@ -288,15 +288,23 @@
     document.querySelectorAll('.ctl [data-ic]').forEach(function (s) { if (!s.firstChild) s.innerHTML = RP.HUD.icon(s.getAttribute('data-ic')); });
   }
   var setFrom = 'title', qWant = null;
+  var AA_NOTE = {
+    assistFull: 'Aiming at a guard locks on and follows them. Look away to let go; flick to switch to the next one.',
+    assistPartial: 'Aiming at a guard brings the crosshair onto them, then the view is all yours.',
+    freeAssist: 'Never moves your view to a guard when you aim. It only steadies the last bit of the way onto them.',
+    free: 'No help at all: every shot goes exactly where you point.'
+  };
+  function aaNote() { $('aaNote').textContent = RP.t(AA_NOTE[RP.settings.targeting] || ''); }
   function openSettings(from) {
     setFrom = from; qWant = null; showScreen('settings');
     var S = RP.settings, f = $('setForm');
-    f.quality.value = R.qname; f.targeting.value = S.targeting; f.difficulty.value = S.difficulty;
+    f.quality.value = R.qname; f.targeting.value = S.targeting; aaNote(); f.difficulty.value = S.difficulty;
     f.sens.value = S.sens; f.volume.value = S.volume; f.music.value = S.music; f.invertY.checked = S.invertY; f.blood.checked = S.blood; f.camShake.checked = S.camShake; f.vibrate.checked = S.vibrate !== false; f.fov.value = S.fov || 0; f.aimSens.value = S.aimSens || 1; f.subtitles.checked = S.subtitles !== false;
     f.onchange = function (e) {
       var t = e.target;
       if (t.name === 'quality') { qWant = t.value; $('qNote').hidden = qWant === R.qname; return; }   // applied by Done (the page reloads)
       if (t.type === 'checkbox') S[t.name] = t.checked; else if (t.type === 'range') S[t.name] = parseFloat(t.value); else S[t.name] = t.value;
+      if (t.name === 'targeting') aaNote();
       if (t.name === 'volume') RP.Audio.setVolume(S.volume);
       if (t.name === 'music') RP.Music.setVolume();
       RP.saveSettings();
