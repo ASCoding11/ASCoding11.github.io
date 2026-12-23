@@ -166,9 +166,9 @@
   F.kinds = ['plane', 'locust', 'pear', 'oak', 'ginkgo', 'cherry'];
   function trees() {
     var ln = LINES[RP.R.qname], names = [], jobs = [];
-    F.kinds.concat(['elm']).forEach(function (k) { [[k, KIND[k]], [k + '1', young(KIND[k])]].forEach(function (e) { if (e[0] === 'elm1') return; jobs.push(function () {
+    F.kinds.concat(['elm']).forEach(function (k) { [[k, KIND[k]], [k + '1', young(KIND[k])]].forEach(function (e) { if (e[0] === 'elm1') return; names.push(e[0]); jobs.push(function () {
       var K = e[1], c = 0.5 * K.H, s = Math.pow(K.H / 14, 0.7), lv = [0, 1, 2, 3].map(function (l) { return [[P.leaf, ln[l] ? grow(e[0], K, l) : new Geo()]]; });
-      var m = P.model(e[0], { levels: lv, lines: ln.map(function (v, i) { return i === 3 ? v : v * s; }), rad: Math.max(K.H * 0.55, K.w * 1.12), cy: c, cast: RP.R.qname === 'high' ? 1 : 2, wide: 3 }); m.H = K.H; m.w = K.w; m.r = K.r; names.push(e[0]);
+      P.model(e[0], { levels: lv, lines: ln.map(function (v, i) { return i === 3 ? v : v * s; }), rad: Math.max(K.H * 0.55, K.w * 1.12), cy: c, cast: RP.R.qname === 'high' ? 1 : 2, wide: 3, H: K.H, w: K.w, r: K.r });
     }); }); });
     F.treeNames = names; return jobs;
   }
@@ -240,7 +240,9 @@
     P.model('guard', { levels: [guard(false, 0), guard(false, 1)], lines: [16 * k, 48 * k], rad: 1.3, cy: 0.25, cast: 0 }); P.model('guardHoop', { levels: [guard(true, 0), guard(true, 1)], lines: [16 * k, 48 * k], rad: 1.3, cy: 0.25, cast: 1 });
   }
 
-  F.jobs = function () { return trees().concat([small, pits]); };
+  // (plants: what the worker does, grow.js, and the page only if there is none. grown: what came from it)
+  F.plants = function () { return trees().concat([small]); };
+  F.jobs = function (grown) { var l = F.plants(); return (grown ? [function () { grown.forEach(function (m) { m.o.levels = m.o.levels.map(function (a) { return a.map(function (g) { return [P.leaf, g]; }); }); P.model(m.name, m.o); }); }] : l).concat([pits]); };
   F.wideSun = P.wideSun;   // (render.js calls it when the sun's wide shadow map moves)
   F.grow = grow; F.Crown = Crown; F.wood = wood; F.bush = bush; F.hash = hh;
   F.init = function () { P.farU.uLine.value = LINES[RP.R.qname][3]; RP.City.on('tile', tile); RP.City.on('drop', function (t) { P.drop('tree ' + t.k); P.farDrop(t.k); }); };

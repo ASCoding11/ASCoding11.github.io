@@ -59,8 +59,8 @@
   ];
   F.prints = function () {
     P.print('print', scaled(sheet));
-    ['ads', 'ads2', 'ads3', 'ads4'].forEach(function (n, i) { P.print(n, scaled(function (c) { [0, 1].forEach(function (k) { c.save(); c.beginPath(); c.rect(k * 256, 0, 256, 512); c.clip(); c.translate(k * 256, 0); AD[i * 2 + k](c); c.restore(); }); })); });
-    P.printed();
+    // (the posters wait until the loading screen has nothing else to do: 12 ms each)
+    ['ads', 'ads2', 'ads3', 'ads4'].forEach(function (n, i) { P.later(function () { P.print(n, scaled(function (c) { [0, 1].forEach(function (k) { c.save(); c.beginPath(); c.rect(k * 256, 0, 256, 512); c.clip(); c.translate(k * 256, 0); AD[i * 2 + k](c); c.restore(); }); }));  if (i === 3) P.printed(); }); });
   };
   // a green street name blade, or a stop's name with the routes that call there (its colours are the real lines')
   var LINE = { 1: '#d8292f', 2: '#d8292f', 3: '#d8292f', 4: '#00863a', 5: '#00863a', 6: '#00863a', 7: '#a8329a', A: '#0a3fa0', C: '#0a3fa0', E: '#0a3fa0', B: '#f26a21', D: '#f26a21', F: '#f26a21', M: '#f26a21', G: '#6cbe45', J: '#8c5a2a', Z: '#8c5a2a', L: '#9a9c9f', N: '#f7c81e', Q: '#f7c81e', R: '#f7c81e', W: '#f7c81e', S: '#70757a' };
