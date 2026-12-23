@@ -81,6 +81,7 @@
     state = 'play'; document.body.classList.add('playing'); IW.input.clear(); acc = 0; IW.touchUI.reset();
     $('fade').style.opacity = 0;
     if (M.opening) { const s = M.opening; M.opening = null; IW.hud.say(s[0], s[1], s[2]); }      // the line said while the mission was being set up
+    IW.camera.reset(); IW.input.settle(250);      // play begins looking straight ahead, whatever the mouse or a finger did before it
     if (!IW.touch) IW.input.requestLock();
   }
   app.pause = function () {
