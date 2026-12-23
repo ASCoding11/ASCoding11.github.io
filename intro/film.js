@@ -256,10 +256,11 @@
     var hadFocus = D.activeElement;
     root.tabIndex = -1; try { root.focus({ preventScroll: true }); } catch (e) {}
 
-    var T = null, renderer = null, eng = null, raf = 0, finished = false, workers = [];
+    var T = null, renderer = null, eng = null, raf = 0, finished = false, workers = [], giveUp = 0;
     function finish(why) {
       if (finished) return; finished = true; st.stopped = true;
       if (raf) cancelAnimationFrame(raf);
+      clearInterval(giveUp);
       D.removeEventListener('keydown', onKey, true);
       workers.forEach(function (w) { try { w.terminate(); } catch (e) {} });
       if (opts.onEnding) { try { opts.onEnding(why); } catch (e) {} }
@@ -281,7 +282,10 @@
     st.finish = finish;
 
     (function boot() {
-      var giveUp = setTimeout(function () { if (!eng || !eng.started) finish('slow'); }, dev ? 600000 : (opts.patience || (opts.force ? 90 : 20)) * 1000);   // asked for by name, it is given longer to load
+      // how long loading may take before the page is shown instead; asked for by name, the film is given longer.
+      // Only time with the tab in view counts: a tab in the background doesn't draw, so it can't finish loading.
+      var left = dev ? 600 : (opts.patience || (opts.force ? 90 : 20));
+      giveUp = setInterval(function () { if (D.hidden) return; left -= 0.5; if (left <= 0) { clearInterval(giveUp); if (!eng || !eng.started) finish('slow'); } }, 500);
       var ownThree = !(W.THREE && W.THREE.WebGLRenderer);   // loaded for the film alone: taken away again afterwards
       st.ownThree = ownThree;
       Promise.resolve().then(function () { return W.THREE && W.THREE.WebGLRenderer ? null : script(THREE_SRC); })
@@ -293,8 +297,8 @@
           eng = new Engine();
           return eng.load();
         })
-        .then(function () { clearTimeout(giveUp); if (!st.stopped) eng.start(); })
-        .catch(function (err) { clearTimeout(giveUp); var msg = String(err && err.message ? err.message : err); if (W.console) console.warn('intro film:', msg); finish(/too slow|no graphics card/.test(msg) ? 'slow' : 'fail'); });
+        .then(function () { clearInterval(giveUp); if (!st.stopped) eng.start(); })
+        .catch(function (err) { clearInterval(giveUp); var msg = String(err && err.message ? err.message : err); if (W.console) console.warn('intro film:', msg); finish(/too slow|no graphics card/.test(msg) ? 'slow' : 'fail'); });
     })();
 
     /* ---------- the engine: everything that needs three.js ---------- */

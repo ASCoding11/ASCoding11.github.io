@@ -71,15 +71,19 @@
     }catch(e){return false}
   }
   if(!wanted())return;
-  // marked as seen before anything loads, so a browser that can't cope with it is never asked twice
-  try{localStorage.setItem('as:intro',V)}catch(e){if(!forced)return}
   w.__introOn=true;r.classList.add('intro-on');
   var over=false;
   function end(){if(over)return;over=true;w.__introOn=false;r.classList.remove('intro-on');try{w.dispatchEvent(new Event('intro:end'))}catch(e){}}
-  var s=d.createElement('script');s.src='/intro/film.js?v=1';s.async=true;
-  s.onload=function(){if(w.ASIntro)w.ASIntro.play({patience:forced?90:12,force:forced,onEnding:end,onDone:end});else end()};
-  s.onerror=end;d.head.appendChild(s);
-  setTimeout(function(){if(!w.ASIntro)end()},8000);   // the film's own file never came: open the page
+  function start(){
+    // marked as seen before anything loads, so a browser that can't cope with it is never asked twice
+    try{localStorage.setItem('as:intro',V)}catch(e){if(!forced){end();return}}
+    var s=d.createElement('script');s.src='/intro/film.js?v=1';s.async=true;
+    s.onload=function(){if(w.ASIntro)w.ASIntro.play({patience:forced?90:12,force:forced,onEnding:end,onDone:end});else end()};
+    s.onerror=end;d.head.appendChild(s);
+    setTimeout(function(){if(!w.ASIntro)end()},8000);   // the film's own file never came: open the page
+  }
+  // opened in a background tab: the film waits under its cover until the tab is looked at
+  if(d.hidden)d.addEventListener('visibilitychange',function f(){if(!d.hidden){d.removeEventListener('visibilitychange',f);start()}});else start();
 })();</script>
 <link rel="stylesheet" href="site.css">
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
