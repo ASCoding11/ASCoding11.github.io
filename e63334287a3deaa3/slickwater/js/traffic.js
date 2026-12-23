@@ -366,6 +366,7 @@
   };
   var PAINT = { cab: ['#f0b01e', '#eeb127', '#f2b522'], cabSuv: ['#f0b01e', '#eeb127'], black: ['#0d0e10', '#121315'], van: ['#e9e9e6', '#dcdcd8', '#c9ccce', '#3f5a78'], truck: ['#e9e9e6', '#d8d3c8'], any: ['#17181b', '#1b1c1f', '#e8e8e6', '#dfe0e0', '#8d9298', '#a4a8ac', '#5b6067', '#5b6067', '#2a3345', '#6d1f22', '#33413a', '#8c7f6a'] };
   var has = {}; function kind(k) { if (has[k] !== undefined) return has[k]; var T = RP.Vehicles.TYPES, l = KIND[k]; for (var i = 0; i < l.length; i++) if (T[l[i]]) return (has[k] = l[i]); return (has[k] = null); }
+  X.kind = kind; X.paint = function (k, ty, r) { var P = PAINT[k] || (ty.livery ? ty.cols : PAINT.any); return P[Math.floor(r * P.length)]; };
   X.MIX = {
     midtown: { cab: 24, cabSuv: 10, sedan: 14, suv: 14, black: 12, big: 6, van: 7, truck: 5, hatch: 3, bus: 3, minivan: 2, pickup: 1, sport: 1, moto: 1 },
     uptown: { cab: 15, cabSuv: 7, sedan: 20, suv: 20, black: 14, big: 9, van: 4, truck: 3, hatch: 4, bus: 3, minivan: 4, sport: 2 },
