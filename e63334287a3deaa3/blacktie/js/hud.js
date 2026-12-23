@@ -372,7 +372,8 @@
     txt(e.wThrowN, tn); cls(e.wThrow, 'none', !tn);
     var active = RP.G.time - H.lastAction < 6 || p.aiming || A.level > 0 || H.nameT > 0 || p.reload;
     H.fade = M.approach(H.fade, active ? 1 : 0, active ? 6 : 1.2, dt); css(e.br, 'opacity', H.fade.toFixed(2));
-    if (RP.touch) fightButtons(!!d.melee, !!(d.melee && RP.AI.squad.brawl));
+    var brawl = !!(d.melee && RP.AI.squad.brawl); if (H._bw !== brawl) { H._bw = brawl; document.body.classList.toggle('brawl', brawl); }
+    if (RP.touch) fightButtons(!!d.melee, brawl);
     // ---- map and ring; faint while aiming, when your back is over that corner
     if (!RP.touch) css(e.bl, 'opacity', (1 - 0.62 * p.aimW).toFixed(2));
     drawMap(p, dt); cls(e.stealthTag, 'on', p.stealth);
@@ -387,7 +388,7 @@
       if (lob) pr = t(p.lob.me ? 'Too close to you' : 'Let go to throw') + keyCap('reload') + t('Put it away');
       else if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
       else if (H.interact) pr = keyCap('interact') + esc(H.interact);
-      else if (d.melee && RP.AI.squad.brawl && RP.G.time - RP.AI.squad.brawl < 5) pr = keyCap('fire') + t('Strike') + keyCap('jump') + t('Dodge');
+      else if (brawl && RP.G.time - RP.AI.squad.brawl < 5) pr = keyCap('fire') + t('Strike') + keyCap('jump') + t('Dodge');
       else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + t('Leave cover') + (p.cover && p.cover.low ? keyCap('jump') + t('Vault') : '');
       else if (!d.melee && !p.reload && inv.mag === 0 && inv.reserve > 0) pr = keyCap('reload') + t('Reload');
       if (pr && H._pr !== pr) { H._pr = pr; e.prompt.innerHTML = pr; }

@@ -240,7 +240,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #speed i{display:block;height:4px;width:120px;margin:8px 0 0 auto;background:rgba(8,12,22,.55);border-radius:2px;overflow:hidden} #speed u{display:block;height:100%;background:var(--ink);transform-origin:left} #speed.bad u{background:var(--danger)}
 #feed{position:absolute;right:var(--r);bottom:calc(var(--b) + 168px);text-align:right;font:500 15px/1.5 var(--f-ui)} #feed div{animation:slip .2s} #feed .out{opacity:0;transition:opacity .4s} @keyframes slip{from{opacity:0;transform:translateX(14px)}}
 body.driving #feed{bottom:calc(var(--b) + 232px)} body.driving #card{opacity:0;transition:none}
-#callout{position:absolute;left:0;right:0;top:min(64%,calc(50% + 56px));text-align:center;font:600 18px/1.2 var(--f-ui);opacity:0;transition:opacity .2s} #callout.on{opacity:1}
+#callout{position:absolute;left:0;right:0;top:min(64%,calc(50% + 56px));text-align:center;font:600 18px/1.2 var(--f-ui);opacity:0;transition:opacity .2s} #callout.on{opacity:1} body.brawl:not(.touch) #callout{top:36%}
 #prompt{display:flex;justify-content:center;align-items:center;gap:9px;font:600 17px/1 var(--f-ui);opacity:0;transition:opacity .15s} #prompt.on{opacity:1}
 #prompt kbd{background:rgba(8,12,22,.72);font-size:15px;padding:4px 9px;border-color:rgba(246,241,231,.55)} #prompt kbd.pad{border-radius:50%;min-width:30px;text-align:center;padding:6px 4px} #prompt kbd:not(:first-child){margin-left:16px}
 #subs{width:min(680px,46vw);min-height:62px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;text-align:center;font:500 17px/1.4 var(--f-ui)}

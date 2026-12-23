@@ -275,10 +275,10 @@
     groundSnap(p, dt);
     // how steeply the ground rises just ahead (rise over run), smoothed so a kerb doesn't count
     p.grade = M.damp(p.grade || 0, mag > 0.05 ? (W.ground(p.pos.x + p.lastDir.x * 0.3, p.pos.z + p.lastDir.z * 0.3, p.pos.y + 0.05, TU.stepUp + 0.05).y - p.pos.y) / 0.3 : 0, 8, dt);
-    // Space: roll (aiming + direction), dodge (fist fight), vault / climb / jump
+    // Space: roll (aiming + direction), dodge (fist fight, not at a run), vault / climb / jump
     if (I.pressed('jump')) {
       if (p.aiming && mag > 0.3 && p.rollCd <= 0 && !d.melee) startRoll(p, wish);
-      else if (d.melee && (p.guardT > 0 || p.aiming || RP.AI.squad.brawl)) { if (p.dodgeCd <= 0) startDodge(p, mag > 0.3 ? wish : fwdOf(p.yaw + Math.PI)); }
+      else if (d.melee && !p.sprinting && (p.guardT > 0 || p.aiming || RP.AI.squad.brawl)) { if (p.dodgeCd <= 0) startDodge(p, mag > 0.3 ? wish : fwdOf(p.yaw + Math.PI)); }   // (at a run he is getting away: over the wall, not a step aside)
       else traverseOrJump(p, mag > 0.2 ? wish : fwdOf(p.yaw));
     }
     // Q: cover
