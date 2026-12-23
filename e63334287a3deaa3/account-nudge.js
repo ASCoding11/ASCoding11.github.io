@@ -120,6 +120,7 @@
     'school:v1',   // Your school (school.js): the school the player picked
     'school:req',  // ...and the school they asked us to add, if theirs wasn't listed
     'school:row',  // ...and the chosen university's name and place, so it shows without loading the list
+    'school:show', // ...and the school they agreed to show on the School board, so every device says the same about it
     'lang:v1',     // English / Español (lang.js)
     'wallet:v1', 'cosmetics:v1',   // coins and the locker (wallet.js, cosmetics.js), switched off for now
     // Rumble Karts

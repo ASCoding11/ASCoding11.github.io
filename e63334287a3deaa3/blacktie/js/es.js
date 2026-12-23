@@ -23,6 +23,14 @@
     'Story missions': 'Misiones', 'Free roam': 'Modo libre', 'Settings': 'Ajustes', 'Controls': 'Controles', 'Back Room': 'Back Room', 'Back': 'Volver', 'Done': 'Listo',
     'Continue: {title}': 'Continuar: {title}',
 
+    // ---------------- extra goals (goals.js) ----------------
+    'Extra goals': 'Metas extra', 'Extra goal': 'Meta extra', 'New': 'Nueva', 'Achieved': 'Cumplida', 'Possible': 'Posible', 'Lost': 'Perdida', 'Goal earned: {g}': 'Meta cumplida: {g}', 'Goal lost: {g}': 'Meta perdida: {g}',
+    'Stand among the party guests unseen.': 'Mézclate con los invitados sin que te vean.', 'Stand among the party guests unseen, before you take the ledger.': 'Mézclate con los invitados sin que te vean, antes de tomar el libro de cuentas.', 'Leave with the ledger without taking down a guard.': 'Sal con el libro de cuentas sin derribar a ningún guardia.', 'Raise the alarm, then lose them before you leave.': 'Haz saltar la alarma y piérdelos antes de salir.',
+    'Fire no gun but a pistol.': 'No dispares más que pistolas.', 'Knock down two guards with one grenade.': 'Tumba a dos guardias con una sola granada.', 'Take down three guards by hand, up close.': 'Derriba a tres guardias cuerpo a cuerpo.',
+    'Reach the sea without firing a shot.': 'Llega al mar sin disparar ni un tiro.', 'Shoot down the helicopter.': 'Derriba el helicóptero.', 'Drive into the next town in a Halcyon saloon.': 'Llega al pueblo vecino en un sedán de Halcyon.',
+    'Take down guards with six kinds of weapon.': 'Derriba guardias con seis tipos de arma.', 'Clear the villa of guards without an alarm.': 'Deja la villa sin guardias y sin alarma.',
+    'Finish without a dent in the car.': 'Termina sin una sola abolladura.', 'Hold three waves without first aid or armour.': 'Resiste tres oleadas sin botiquines ni blindaje.', 'Get all three cases without an alarm.': 'Consigue los tres maletines sin alarma.',
+
     // ---------------- missions and jobs: the list ----------------
     'Missions': 'Misiones', 'Mission {n}': 'Misión {n}', 'Open world': 'Mundo abierto', 'Jobs': 'Trabajos', 'Job': 'Trabajo', 'Play them again for a better medal': 'Repítelos para conseguir una medalla mejor',
     'Completed': 'Completada', 'Ghost': 'Fantasma', 'Best {v}': 'Récord {v}', 'Next medal: {v}': 'Próxima medalla: {v}',
