@@ -17,7 +17,7 @@
 (function () {
   'use strict';
   var A = RP.Audio = { ok: false, indoor: 0, place: 'street', missing: {}, dropped: 0 };
-  var ctx, master, world, music, buses = {}, noiseBuf, L = { x: 0, y: 0, z: 0 }, live = [], packs = {}, index = null, clips = {}, last = {}, spaces = {}, space = null, roomKind = null, small = false;
+  var ctx, master, world, music, under, under2, talking = false, buses = {}, noiseBuf, L = { x: 0, y: 0, z: 0 }, live = [], packs = {}, index = null, clips = {}, last = {}, spaces = {}, space = null, roomKind = null, small = false;
   var MIX = { guns: 1.9, fx: 0.9, steps: 1, cars: 0.8, amb: 0.7, voice: 1, ui: 0.7 };
   var MAX = 44;                                          // sounds at once; the least important, quietest one gives way
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -41,8 +41,8 @@
     comp.threshold.value = -9; comp.knee.value = 4; comp.ratio.value = 20; comp.attack.value = 0.002; comp.release.value = 0.16; back.gain.value = 0.62;
     for (var i = 0; i < n; i++) { var x = (i / (n - 1) * 2 - 1), a = Math.abs(x); cv[i] = (a < 0.7 ? a : 0.7 + 0.27 * Math.tanh((a - 0.7) / 0.27)) * (x < 0 ? -1 : 1); }
     clip.curve = cv; master.connect(comp); comp.connect(back); back.connect(clip); clip.connect(ctx.destination);
-    A.master = master; world = ctx.createGain(); world.connect(master); music = A.music = ctx.createGain(); music.connect(master);      // js/music.js and js/radio.js play into A.music
-    for (var k in MIX) { buses[k] = ctx.createGain(); buses[k].gain.value = MIX[k]; buses[k].connect(k === 'voice' || k === 'ui' ? master : world); }
+    A.master = master; world = ctx.createGain(); world.connect(master); music = A.music = ctx.createGain(); under = ctx.createGain(); music.connect(under); under.connect(master); under2 = ctx.createGain(); under2.connect(world); talking = false;      // js/music.js and js/radio.js play into A.music
+    for (var k in MIX) { buses[k] = ctx.createGain(); buses[k].gain.value = MIX[k]; buses[k].connect(k === 'voice' || k === 'ui' ? master : k === 'amb' || k === 'cars' ? under2 : world); }
     A.bus = buses; A.sfxBus = ctx.createGain(); A.sfxBus.connect(buses.cars);        // (sfxBus: the old engine's way in; js/motor.js turns it down)
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); var d = noiseBuf.getChannelData(0); for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     A.ok = true; A.t0 = -9; A._tail = null; go(A.place);
@@ -51,6 +51,10 @@
   A.dip = function (k, s) {                              // what is loud pushes the rest down for a moment, as an ear does
     if (!A.ok) return; var t = ctx.currentTime; [buses.amb, music].forEach(function (g) { var v = g === music ? 1 : MIX.amb; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v * k, t, 0.015); g.gain.setTargetAtTime(v, t + (s || 0.25), 0.45); });
   };
+
+  // while somebody in the story speaks (js/talk.js says so), music, traffic and the city step back; they come back over about a second
+  A.duck = function (on) { on = !!on; if (!A.ok || on === talking) return; talking = on; var t = ctx.currentTime; under.gain.setTargetAtTime(on ? 0.3 : 1, t, on ? 0.06 : 0.4); under2.gain.setTargetAtTime(on ? 0.6 : 1, t, on ? 0.08 : 0.4); };
+  A.duck.gain = function () { return under.gain.value; }; if (RP.on) RP.on('speech', A.duck);
 
   // ------------------------------------------------------------------ packs
   // one at a time, the ones needed first; index.json says where each clip starts. A click at 0.05 s in each file shows how much
@@ -61,7 +65,7 @@
     var list = want || ORDER, p = wait; list.forEach(function (n) { p = p.then(function () { return pack(n); }).then(function () { if (n === 'foley') A.ready = true; }); }); return p;
   };
   // (the city is hours of quiet recordings: they are kept at 32 kHz everywhere, 24 on a phone; the guns and steps at the full rate, 32 on a phone)
-  function decoder(n) { var hz = /^(foley|hits|guns|tails)$/.test(n) ? (small ? 32000 : 0) : small ? 24000 : 32000; if (!hz || !window.OfflineAudioContext) return ctx; try { return decs[hz] || (decs[hz] = new OfflineAudioContext(1, 1, hz)); } catch (e) { return ctx; } }
+  function decoder(n) { var hz = /^(foley|hits|guns|tails|score|stings)$/.test(n) ? (small ? (n === 'score' ? 24000 : 32000) : n === 'score' ? 32000 : 0) : small ? 24000 : 32000; if (!hz || !window.OfflineAudioContext) return ctx; try { return decs[hz] || (decs[hz] = new OfflineAudioContext(1, 1, hz)); } catch (e) { return ctx; } }
   function pack(n) {
     if (packs[n] || !index[n]) return packs[n]; var D = decoder(n);
     return packs[n] = fetch(base + n + '.mp3?v=' + (index[n].v || 1)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (b) {
@@ -73,7 +77,7 @@
   }
   var decs = {};
   A.free = function (n) { if (!packs[n] || !index[n]) return; for (var m in index[n].clips) delete clips[m]; delete packs[n]; };       // let a pack go (it comes back when it is asked for)
-  A.has = function (name) { return !!clips[name]; }; A.clips = clips;
+  A.has = function (name) { return !!clips[name]; }; A.clips = clips; A.base = base; A.index = function () { return index; };
   function choose(name) {
     var c = clips[name]; if (!c) { A.missing[name] = (A.missing[name] || 0) + 1; return null; }
     var i = Math.floor(Math.random() * c.length); if (c.length > 1 && i === last[name]) i = (i + 1 + Math.floor(Math.random() * (c.length - 1))) % c.length; last[name] = i; return c[i];
@@ -92,7 +96,7 @@
   function walled(pos, d) { if (d < 2 || d > 120 || !RP.W || !RP.W.los) return false; try { return !RP.W.los(L.x, L.y, L.z, pos.x, pos.y + 0.4, pos.z); } catch (e) { return false; } }
   // the way out for a sound at pos (null: at your ears): what to connect it into
   function out(pos, gain, rev, o) {
-    o = o || {}; var g = ctx.createGain(), end = g, b = buses[o.bus || 'fx']; g.gain.value = gain == null ? 1 : gain;
+    o = o || {}; var g = ctx.createGain(), end = g, b = o.out || buses[o.bus || 'fx']; g.gain.value = gain == null ? 1 : gain;
     var lp = o.lp || 0, d = pos ? dist(pos) : 0; if (pos && o.wall !== false && walled(pos, d)) { g.gain.value *= 0.55; lp = Math.min(lp || 9e9, 1100); }
     if (pos && d > 30) lp = Math.min(lp || 9e9, 20000 / (1 + (d - 30) / 45));                    // air takes the top off
     if (lp && lp < 16000) { var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; f.Q.value = 0.4; end.connect(f); end = f; }
