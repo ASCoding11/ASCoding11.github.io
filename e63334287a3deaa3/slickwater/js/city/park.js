@@ -3,6 +3,8 @@
  * outcrops of schist, the parks' own lamps and benches, and blades of grass round you.
  *
  *   K.wood(x, z)     how thick the trees stand there, 0 open lawn to 1 the Ramble. The one place to change where the woods are
+ *   K.OFF            [x0, z0, x1, z1] each: places somebody else plants (parks.js). Nothing of ours stands there but the blades of grass.
+ *                    Add to it as the file loads, before the first tile comes in
  *   K.trees(t, S)    called by trees.js with a tile and its set of trees
  *   The rest of a tile comes a little at a time (K.MS milliseconds a frame), the nearest tile first; solid boxes with 'near' and 'far'.
  *   Grass: one draw of a square of cells that travels with you; the graphics card places every blade from its cell's own number and a
@@ -10,7 +12,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, P = RP.Pool, F = RP.Flora, S = RP.Shape, M = RP.M, L = P.LAYER, Geo = P.Geo, TAU = Math.PI * 2, K = RP.Park = { MS: 1 }, hh = F.hash;
+  var T = THREE, P = RP.Pool, F = RP.Flora, S = RP.Shape, M = RP.M, L = P.LAYER, Geo = P.Geo, TAU = Math.PI * 2, K = RP.Park = { MS: 1, OFF: [] }, hh = F.hash;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smooth(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
   function vn(x, z, k) { var i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (hh(i, j, k) * (1 - u) + hh(i + 1, j, k) * u) * (1 - v) + (hh(i, j + 1, k) * (1 - u) + hh(i + 1, j + 1, k) * u) * v; }
@@ -28,7 +30,8 @@
   // the ground, by the tile in hand alone (its neighbours may not be there yet, and things must stand the same every time)
   var TT = null; function kd(x, z) { var t = TT; return t.kinds[clamp(Math.floor((z - t.z0) * 2), 0, 511) * 512 + clamp(Math.floor((x - t.x0) * 2), 0, 511)]; }
   function lawnAt(x, z) { return kd(x, z) === 4; }
-  function grass(x, z) { var t = TT; return x >= t.x0 && z >= t.z0 && x < t.x0 + 256 && z < t.z0 + 256 && lawnAt(x, z); }   // (and inside the tile)
+  function grass(x, z) { var t = TT; return x >= t.x0 && z >= t.z0 && x < t.x0 + 256 && z < t.z0 + 256 && lawnAt(x, z) && !off(x, z); }   // (and inside the tile)
+  function off(x, z) { for (var i = 0; i < K.OFF.length; i++) { var o = K.OFF[i]; if (x > o[0] && x < o[2] && z > o[1] && z < o[3]) return true; } return false; }
   function round(x, z, r, n) { for (var a = 0; a < n; a++) if (!lawnAt(x + Math.sin(a * TAU / n) * r, z + Math.cos(a * TAU / n) * r)) return false; return true; }
   function doors(t) { var o = [], k; for (k in RP.PLACES || {}) { var p = RP.PLACES[k], d = p.door || [p.x, p.z]; if (d[0] > t.x0 - 6 && d[0] < t.x0 + 262 && d[1] > t.z0 - 6 && d[1] < t.z0 + 262) o.push(d); } return o; }
   var MIX = [['oak', 0.27], ['elm', 0.45], ['plane', 0.60], ['pear', 0.72], ['locust', 0.84], ['cherry', 0.93], ['ginkgo', 1]];
