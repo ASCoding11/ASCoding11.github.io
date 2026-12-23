@@ -368,8 +368,8 @@
 
   // ------------------------------------------------------------------ all of them
   L.add = function (id, o) { if (L.by[id]) console.warn('landmark ' + id + ' twice'); o.id = id; o.file = here(); o.near = o.near || 260; L.list.push(o); L.by[id] = o; return o; };
-  // (of a shell the corners and the triangles stay: tops.js, night.js and compose() read them)
-  function mesh(k, cast) { var m = new T.Mesh(k.geometry(cast ? null : ['position', 'index']), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
+  // (of a shell the corners and the triangles stay: tops.js, night.js and compose() read them; and of a detail with o.opens: js/rooms.js opens its front for a room)
+  function mesh(k, cast, keep) { var m = new T.Mesh(k.geometry(cast && !keep ? null : ['position', 'index']), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
   L.uFar = uFar;
   // a number for the shader's list of who is seen from near; only those with parts for the distance (k.far) need one, taken when the first is drawn; local ones give it back
   var free = []; for (var fi = 0; fi < MAXN - 1; fi++) free.push(MAXN - 2 - fi);
@@ -434,7 +434,7 @@
       if (k.n) { q.mesh = mesh(k); thin(q.mesh, q.list); q.mesh.name = 'landmarks at ' + q.k; } q.cells = cells(q.list); L.cells = L.cells.concat(q.cells); q.state = 2; job = null; return;
     }
     if (job.n < job.F.length) { try { k.at(); k.flood = null; job.F[job.n].call(o, k); } catch (e) { console.error('landmark ' + o.id, e); } job.n++; return; }
-    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true); else o.detail = null; near(o.i, true); o.dtris = k.X.length / 3; job = null;
+    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true, o.opens); else o.detail = null; near(o.i, true); o.dtris = k.X.length / 3; job = null;
   }
   L.frame = function () {
     var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null, sq = null, sd = 1e9;
