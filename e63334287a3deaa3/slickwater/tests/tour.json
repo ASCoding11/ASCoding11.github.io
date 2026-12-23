@@ -342,5 +342,11 @@
 {"area": "soho", "name": "Broadway at Prince Street", "at": [912, 1.7, 3765, 184, 10]},
 {"area": "soho", "name": "Crosby Street", "at": [985, 1.7, 3870, 184, 14]},
 {"area": "soho", "name": "SoHo's roofs and water tanks", "at": [720, 60, 4120, 20, -14]},
+{"area": "midtown east", "name": "French Building, Fifth at 45th", "at": [578, 1.8, -28, 90, 6]},
+{"area": "midtown east", "name": "Fuller Building, 57th Street", "at": [771, 1.8, -958, 0, 10]},
+{"area": "midtown east", "name": "570 Lexington's show windows", "at": [1056, 1.8, -458, 270, 6]},
+{"area": "midtown east", "name": "Bronze tower's plaza, Park at 53rd", "at": [912, 3, -585, 110, -2]},
+{"area": "midtown east", "name": "Park Avenue lobbies, 48th Street", "at": [907, 1.8, -245, 60, 5]},
+{"area": "midtown east", "name": "Third Avenue, 48th to 55th", "at": [1212, 14, -200, 0, 0]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
