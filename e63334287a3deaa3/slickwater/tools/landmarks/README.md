@@ -64,3 +64,5 @@ Mistakes already made:
 - **Flat bands on a wall** must lie clear of it (0.1 to 0.3 m), or they flicker from afar or vanish on a curve.
 - **`k.box` with `plain: true`** unless you want windows in a pillar.
 - **Beauty in the wrong place.** The outline, the colour, the rhythm of the windows and the one odd thing decide whether a New Yorker knows it. The door handles don't.
+
+More tools: `wallgaps.py` finds roof edges in the tiles with no wall under them (see its first lines). `mideastrows.py` makes `js/city/landmarks/mideast-rows.js`, the East Side's town houses, from three downloads; run it again when the tiles change, like `villages/rows.py`.
