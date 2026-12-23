@@ -2357,6 +2357,39 @@
 },
 {
 "area": "villages",
+"name": "Bleecker and MacDougal, the cafes",
+"at": [
+367,
+1.7,
+3430,
+75,
+10
+]
+},
+{
+"area": "villages",
+"name": "Bowery, the lamp shops",
+"at": [
+1424,
+1.7,
+4060,
+20,
+6
+]
+},
+{
+"area": "villages",
+"name": "7 Hudson Square",
+"at": [
+248.8,
+1.7,
+3975.6,
+339,
+20
+]
+},
+{
+"area": "villages",
 "name": "St Marks Place",
 "at": [
 1345,
