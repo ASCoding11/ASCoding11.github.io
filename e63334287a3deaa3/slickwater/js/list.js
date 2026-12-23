@@ -145,7 +145,9 @@
       ragdoll
       wear
       motion
-      crowd`,
+      crowd
+      idlers
+      dogs`,
 
     cars: `
       cars

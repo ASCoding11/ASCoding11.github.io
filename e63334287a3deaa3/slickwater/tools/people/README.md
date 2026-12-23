@@ -42,3 +42,6 @@ skeleton. Bump `MOVES_VERSION` in `js/chars.js` after a rebuild. See them: `test
 bakes it into `assets/people/roles.*` on our own skeleton, so a player never downloads MotionKit; then bump `ROLES_VERSION` in `js/chars.js`.
 `node kit.js try /tmp/x "my_walk armSwing=40"` tries one, `node kit.js audit` measures. Look at them: `node tests/strip.js out.jpg
 '{"rows":[["jonah.walk","jonah"]]}'`. Who has which role is in `js/motion.js` (`ROLE`, `LOOK`). What was compared and chosen is in `MOVES.md`.
+
+Who sits, waits, leans or plays chess is decided in `js/idlers.js`, from the benches, stoops and shelters the streets have drawn; dogs on a lead are
+made and moved in `js/dogs.js` (no model file). Both say at the top how other parts use them. Check: `node tests/play.js tests/idlers-check.js`.
