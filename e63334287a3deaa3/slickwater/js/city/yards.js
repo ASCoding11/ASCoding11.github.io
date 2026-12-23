@@ -1,0 +1,262 @@
+/*
+ * What stands on the city's open ground (RP.Yards): empty lots, car parks, gardens, building sites, back yards, the grounds of the big estates,
+ * courts, playgrounds, ball fields, piers. The finder (tools/yards/find.js) has cut all open ground into rectangles once and for all
+ * (assets/yards/lots.json); here each of them is given a use, by its class, its size, what lies on its four sides, how tall the
+ * city is round it, and a number of its own, so it is the same every time and never quite like the next one.
+ *
+ *   RP.Yards.at(x, z)          { kind, x, z, yaw, w, d } of the lot there, or null (kinds: the names in USE below)
+ *   RP.Yards.list('site', x, z, r)   those of a kind round a place, for the tiles that are in
+ *
+ * Two steps, so that no frame is held up. When a tile comes in, every rectangle is planned at once (cheap: numbers in lists). Cars,
+ * trees, street lamps and benches go straight into the tile's own props, before the parts that draw them look: the cars are real ones (js/parked.js)
+ * and the lamps light the ground (js/night.js). Everything else becomes orders for one Lot (js/sets/kit.js) a tile, carried out a few a frame.
+ *
+ * In a plan the lot's own frame is used: x across, z towards the front (the street, where it has one), 0, 0 in the middle; w wide, d deep.
+ */
+(function () {
+  'use strict';
+  var Y = RP.Yard, P = RP.Pool, C = RP.City, U = RP.Yards = { tiles: {} }, DATA = null, KEEP = [], PI = Math.PI, HP = PI / 2;
+  var FLAT = { 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 16: 1, 17: 1 };
+  function sin(a) { return Math.sin(a); } function hash(a, b) { var s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); }
+
+  // ------------------------------------------------------------------ a plan
+  function Plan(t, r) {   // r: [class, x, z, yaw, hx, hz, sides], turned so that a street is in front if there is one
+    var s = [r[6] & 3, r[6] >> 2 & 3, r[6] >> 4 & 3, r[6] >> 6 & 3], best = 3, i, hx = r[4], hz = r[5]; for (i = 0; i < 4; i++) if ((s[i] === 1 ? 4 : s[i] === 0 ? 1 : 0) + (i > 1 ? hx : hz) / 200 > (s[best] === 1 ? 4 : s[best] === 0 ? 1 : 0) + (best > 1 ? hx : hz) / 200) best = i;
+    this.t = t; this.cls = r[0]; this.x = r[1]; this.z = r[2]; this.yaw = r[3] + [-HP, HP, PI, 0][best]; this.w = (best > 1 ? hx : hz) * 2; this.d = (best > 1 ? hz : hx) * 2; this.F = s[best]; this.B = s[best ^ 1]; var q = [[3, 2], [2, 3], [1, 0], [0, 1]][best]; this.R = s[q[0]]; this.L = s[q[1]];
+    this.estate = !!(r[6] & 256); this.wet = !!(r[6] & 512); this.tall = (r[6] >> 10 & 15) * 6; this.area = this.w * this.d; this.c = Math.cos(this.yaw); this.s = Math.sin(this.yaw); this.seed = hash(this.x, this.z); this.n = 0; this.K = []; this.O = [];
+  }
+  var Q = Plan.prototype;
+  Q.rnd = function () { this.n++; return hash(this.n * 1.37 + this.x * 0.71, this.z * 0.913 + this.n * 0.11); };
+  Q.pick = function (a) { return a[Math.floor(this.rnd() * a.length)]; };
+  Q.wx = function (x, z) { return this.x + x * this.c + z * this.s; }; Q.wz = function (x, z) { return this.z + z * this.c - x * this.s; };
+  // is there room: nothing of the city's there, nothing of ours, no place a mission needs, and open ground under it
+  Q.free = function (x, z, r) {
+    var X = this.wx(x, z), Z = this.wz(x, z), i, o, k; for (i = 0; i < this.O.length; i += 3) { o = this.O; if (Math.hypot(o[i] - X, o[i + 1] - Z) < o[i + 2] + r) return false; }
+    for (i = 0; i < KEEP.length; i += 2) if (Math.abs(KEEP[i] - X) < 5 + r && Math.abs(KEEP[i + 1] - Z) < 5 + r) return false;
+    for (i = 0; i < 5; i++) { k = kindAt(this.t, X + (i === 1 ? r : i === 2 ? -r : 0) * 0.7, Z + (i === 3 ? r : i === 4 ? -r : 0) * 0.7); if (k > 17 || k < 3 || !FLAT[k]) return false; } return true;
+  };
+  function kindAt(t, x, z) { var i = Math.floor((x - t.x0) * 2), j = Math.floor((z - t.z0) * 2); if (i < 0 || j < 0 || i > 511 || j > 511) return C.kind(x, z) === 255 && !C.at(x, z) ? 3 : C.kind(x, z); return t.h[(j >> 1) * 256 + (i >> 1)] > 64 ? 254 : t.kinds[j * 512 + i]; }
+  Q.take = function (x, z, r) { this.O.push(this.wx(x, z), this.wz(x, z), r); };
+  Q.put = function (m, x, z, yaw, r, o) { if (r && !this.free(x, z, r)) return false; if (r) this.take(x, z, r); this.K.push(['add', m, x, z, yaw || 0, o]); return true; };
+  ['net', 'paint', 'slab', 'line', 'sign', 'fence', 'solid', 'lamp', 'car'].forEach(function (f) { Q[f] = function () { if (this.kept && (f === 'fence' || f === 'solid' || f === 'net')) return; this.K.push([f].concat([].slice.call(arguments))); }; });
+  // under a bridge or an elevated road
+  Q.roofed = function (x, z) { var D = RP.Roads && RP.Roads.deck, y; if (!D) return false; y = RP.Roads.deck(this.wx(x, z), this.wz(x, z), 40); return y != null && y > 2.5; };
+  // things the city itself draws: into the tile's props
+  Q.prop = function (k, x, z, yaw, a, b, y) { var X = this.wx(x, z), Z = this.wz(x, z), t = this.t; if (X < t.x0 || Z < t.z0 || X >= t.x0 + 256 || Z >= t.z0 + 256) return false; (t.more[k] = t.more[k] || []).push(X, y == null ? C.floor(X, Z) : y, Z, RP.M.wrap(this.yaw + (yaw || 0)), a || 0, b || 0); return true; };
+  Q.tree = function (x, z, big) { if (this.roofed(x, z) || !this.free(x, z, 1.4)) return; this.take(x, z, 1.4); this.prop(0, x, z, this.rnd() * 6, this.pick([0, 0, 1, 1, 2, 3, 4, 5]), 2 + this.rnd() * (big || 5)); };
+  Q.streetlamp = function (x, z, yaw) { if (this.roofed(x, z) || !this.free(x, z, 0.5)) return; this.take(x, z, 0.5); this.prop(2, x, z, yaw, this.lampKind == null ? 0 : this.lampKind, 0); };
+  Q.bench = function (x, z, yaw) { if (this.free(x, z, 0.8)) { this.take(x, z, 0.8); this.prop(13, x, z, yaw, 0, 0); } };
+  Q.parked = function (x, z, yaw) { if (!this.free(x, z, 1.6)) return false; this.prop(3, x, z, yaw, 0, 0); return true; };
+  // grass and weeds along the edges and here and there
+  Q.weeds = function (n, all) { for (var i = 0; i < n; i++) { var a = this.rnd(), b = this.rnd(), e = this.rnd(), x = (a - 0.5) * this.w * 0.96, z = (b - 0.5) * this.d * 0.96; if (e > (all || 0.3)) { if (this.rnd() * (this.w + this.d) < this.w) z = (this.F === 1 || this.rnd() < 0.5 ? -1 : 1) * (this.d / 2 - this.rnd() * 0.7); else x = (this.rnd() < 0.5 ? -1 : 1) * (this.w / 2 - this.rnd() * 0.7); } if (this.free(x, z, 0.15)) this.K.push(['add', this.rnd() < 0.08 ? 'bush' : 'tuft', x, z, this.rnd() * 6, { s: 0.6 + this.rnd() * 1.1, y: -0.12 }]); } };
+  Q.dirtEdge = function (c) { var w = this.w, d = this.d; if (this.B) this.paint('dirt', 0, -d / 2 + 0.7, w, 1.7, 0, { c: c || '#6d6454' }); if (this.L) this.paint('dirt', -w / 2 + 0.7, 0, 1.7, d, 0, { c: c || '#6d6454' }); if (this.R) this.paint('dirt', w / 2 - 0.7, 0, 1.7, d, 0, { c: c || '#6d6454' }); };
+  // walls of the houses beside: a mural, or a few tags. (the wall is looked for when it is built)
+  Q.walls = function (mural) { var self = this; [['L', -this.w / 2, 0, -HP, this.d], ['R', this.w / 2, 0, HP, this.d], ['B', 0, -this.d / 2, PI, this.w]].forEach(function (s) { if (self[s[0]] !== 2 || s[4] < 7) return; if (self.rnd() < mural) self.K.push(['mural', s[1], s[2], s[3], Math.min(s[4] * 0.85, 14), 'mural' + (1 + Math.floor(self.rnd() * 4))]); else for (var i = 0; i < 2; i++) { var e = (self.rnd() - 0.5) * s[4] * 0.8; self.K.push(['mural', s[1] + (s[1] ? 0 : e), s[2] + (s[1] ? e : 0), s[3], 1.8 + self.rnd() * 1.3, 'tag' + (1 + Math.floor(self.rnd() * 2)), 0.5 + self.rnd() * 0.5]); } }); };
+  // a fence round it, open where a building stands already; gate: how wide the way in is (at gx along the front)
+  Q.around = function (o, gate, gx) { var w = this.w / 2 - 0.12, d = this.d / 2 - 0.12, g = gate ? [[w + gx - gate / 2, w + gx + gate / 2]] : null; if (this.F !== 2) this.fence([[-w, d], [w, d]], Object.assign({}, o, { gaps: g })); if (this.L !== 2) this.fence([[-w, -d], [-w, d]], o); if (this.R !== 2) this.fence([[w, d], [w, -d]], o); if (this.B !== 2) this.fence([[w, -d], [-w, -d]], o); };
+  // a low iron fence: a net and its box
+  Q.iron = function (x0, z0, x1, z1, h) { if (this.kept) return; var L = Math.hypot(x1 - x0, z1 - z0), yaw = Math.atan2(-(z1 - z0), x1 - x0); if (L < 0.6) return; this.net('iron', x0, 0, z0, yaw, L, h || 0.95, { tint: '#23272a' }); this.solid({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, hx: L / 2, hz: 0.04, y1: h || 0.95, yaw: yaw, mat: 'metal', see: true, thru: true }); };
+  // a railing at the water
+  Q.rail = function (x0, z0, x1, z1) { if (this.kept) return; var L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 2.4)), yaw = Math.atan2(-(z1 - z0), x1 - x0), i; for (i = 0; i < n; i++) this.K.push(['add', 'quayrail', x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n, yaw, { s: L / n / 2.4, sy: 1 }]); this.solid({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, hx: L / 2, hz: 0.05, y1: 1.12, yaw: yaw, mat: 'metal', see: true, thru: true }); };
+  Q.water = function (fn) { var w = this.w / 2, d = this.d / 2; if (this.F === 3) fn.call(this, -w, d - 0.3, w, d - 0.3, 0, 1); if (this.B === 3) fn.call(this, w, -d + 0.3, -w, -d + 0.3, 0, -1); if (this.L === 3) fn.call(this, -w + 0.3, -d, -w + 0.3, d, -1, 0); if (this.R === 3) fn.call(this, w - 0.3, d, w - 0.3, -d, 1, 0); };
+
+  // ------------------------------------------------------------------ the uses
+  var USE = U.USE = {}, RUST = ['#7a4a32', '#38586e', '#8c2f26', '#566b46', '#8d8f8c', '#b5742c'];
+
+  // car parks: rows at right angles to an aisle, painted bays, real cars in most of them
+  USE.parking = function (f) {
+    var along = f.w >= f.d, A = along ? f.w : f.d, V = along ? f.d : f.w, T = along ? 0 : HP, full = 0.35 + 0.55 * f.seed, rows = [], i, j, m, self = f, PB = 2.65;
+    function at(u, v) { return along ? [u, v] : [v, u]; }
+    f.slab(f.seed < 0.5 ? 'patchy' : 'asphalt', 0, 0, f.w, f.d, 0, { c: f.seed < 0.5 ? '#a19e97' : '#8b8b89' });
+    if (V < 5.6) rows.push([0, 0, true]); else if (V < 11) rows.push([(along ? f.B : f.L) === 2 || (along ? f.F === 1 : f.R === 1) ? -V / 2 + 2.7 : V / 2 - 2.7, 1]); else if (V < 15.6) rows.push([-V / 2 + 2.7, 1]); else { m = Math.floor((V + 0.6) / 16); for (i = 0; i < m; i++) { var c = -V / 2 + (i + 0.5) * V / m, e = V / m / 2; rows.push([m > 1 && i ? c - e + 2.6 : -V / 2 + 2.7, 1], [m > 1 && i < m - 1 ? c + e - 2.6 : V / 2 - 2.7, -1]); } }
+    var ends = f.F === 1 && !along ? 5.5 : 0, n = Math.floor((A - 1 - ends) / PB), u0 = -A / 2 + 0.5 + ((A - 1 - ends) - n * PB) / 2;
+    rows.forEach(function (r, k) {
+      if (r[2]) { var nn = Math.floor((A - 1) / 6.2); for (i = 0; i < nn; i++) { var p = at(-A / 2 + 0.5 + (i + 0.5) * 6.2, r[0]); if (self.rnd() < full) self.parked(p[0], p[1], along ? HP : 0); } p = at(0, r[0]); self.paint('bays', p[0], p[1], 2.4, nn * 6.2, along ? HP : 0, { p: 6.2, wear: 0.45, c: '#d8d3c2' }); return; }
+      var q = at(u0 + n * PB / 2, r[0]); self.paint('bays', q[0], q[1], 5.0, n * PB, along ? HP : 0, { p: PB, wear: 0.35 + 0.3 * self.seed, c: self.seed > 0.75 ? '#e2b53a' : '#dedacb' });
+      for (i = 0; i < n; i++) { p = at(u0 + (i + 0.5) * PB, r[0]); var edge = Math.abs(r[0]) > V / 2 - 3, face = (along ? (r[1] > 0 ? 0 : PI) : (r[1] > 0 ? HP : -HP)); if (self.rnd() < full && self.parked(p[0] + (along ? 0 : (self.rnd() - 0.5) * 0.4), p[1] + (along ? (self.rnd() - 0.5) * 0.4 : 0), face + (self.rnd() < 0.7 ? PI : 0))) { if (self.rnd() < 0.2) self.paint('oil', p[0], p[1], 1.3, 1.7, 0, { p: 0.5 }); } else { if (self.rnd() < 0.6) self.paint('oil', p[0], p[1], 1.4, 1.9, 0, { p: 0.7 }); if (self.rnd() < 0.05) self.put('coney', p[0], p[1], 0, 0.4); }
+        if (edge) { var b = at(u0 + (i + 0.5) * PB, r[0] - r[1] * 2.15); if (self.free(b[0], b[1], 0.2)) self.K.push(['add', 'wheelstop', b[0], b[1], along ? 0 : HP]); } }
+    });
+    if (V > 11) { var aisle = rows.length > 1 ? (rows[0][0] + rows[1][0]) / 2 : V / 2 - 3.2; for (i = -1; i < 2; i += 2) { var pt = at(i * A * 0.24, aisle + i * 1.4); f.sign('arrow', pt[0], 0.014, pt[1], 0.75, 1.75, along ? i * HP : (i > 0 ? PI : 0), { flat: true, wear: 0.4 }); } }
+    f.paint('cracks', 0, 0, f.w * 0.9, f.d * 0.9, 0, { p: 0.5 }); f.dirtEdge(); if (f.area > 260) f.paint('patch', (f.rnd() - 0.5) * f.w * 0.5, (f.rnd() - 0.5) * f.d * 0.5, 4 + f.rnd() * 4, 3 + f.rnd() * 3, 0.03, { c: '#6d6c69' });
+    if (f.F === 1 && f.area > 220 && V > 11) { var bx = f.w / 2 - 1.7; if (f.put('booth', bx, f.d / 2 - 1.7, PI, 1.5) || f.put('booth', -bx, f.d / 2 - 1.7, PI, 1.5)) { } if (f.put('signpost', -f.w / 2 + 1.5, f.d / 2 - 0.6, 0, 0.5)) { f.sign('park', -f.w / 2 + 1.5, 1.8, f.d / 2 - 0.56, 2.0, 1.8, 0); f.sign('park', -f.w / 2 + 1.5, 1.8, f.d / 2 - 0.64, 2.0, 1.8, PI); } }
+    if (f.area > 420) { f.streetlamp(-f.w / 2 + 0.7, 0, HP); f.streetlamp(f.w / 2 - 0.7, 0, -HP); if (A > 45) { [-1, 1].forEach(function (s) { var p = at(s * A * 0.33, -V / 2 + 0.5); f.streetlamp(p[0], p[1], along ? 0 : HP); }); } }
+    f.weeds(Math.min(26, f.area / 30), 0.05); f.walls(f.F === 1 ? 0.4 : 0.1);
+  };
+
+  // an empty lot behind chain link: dirt, weeds, what people have thrown over
+  USE.vacant = function (f) {
+    var i, n; f.slab('dirt', 0, 0, f.w, f.d, 0, { c: f.seed < 0.5 ? '#b0a38c' : '#a59c8c' }); f.paint('gravel', (f.rnd() - 0.5) * f.w * 0.3, 0, f.w * 0.7, f.d * 0.8, f.rnd(), { c: '#a39d90' }); if (f.rnd() < 0.6) f.slab('concrete', (f.rnd() - 0.5) * f.w * 0.4, (f.rnd() - 0.5) * f.d * 0.4, f.w * 0.4, f.d * 0.35, 0.02, { c: '#9b968c', y: 0.02, wear: 0.4 });
+    f.paint('tyres', f.w * 0.1, f.d * 0.1, 2.6, f.d * 0.7, 0.1, { p: 1.6 }); f.around({ h: 2.44, top: f.seed > 0.7 ? 'razor' : null, tint: '#94938d' }, f.seed < 0.3 ? 3.2 : 0, f.w * 0.15);
+    var J = [['tyreheap', 1.4], ['pallets', 0.9], ['heap', 1.8], ['drum', 0.4], ['crate', 0.7], ['bags', 0.8], ['planks', 1.2], ['block', 0.8], ['skip', 2.2], ['tyres', 0.5], ['pallet', 0.7]]; n = 6 + Math.min(16, f.area / 32); for (i = 0; i < n; i++) { var j = f.pick(J), e = f.rnd() < 0.7, x = (f.rnd() - 0.5) * (f.w - 3), z = e ? -f.d / 2 + 1.6 + f.rnd() * f.d * 0.25 : (f.rnd() - 0.5) * (f.d - 3); f.put(j[0], x, z, f.rnd() * 6, j[1], j[0] === 'skip' ? { tint: f.pick(RUST) } : j[0] === 'heap' ? { tint: f.pick(['#8d8171', '#7d7a74', '#a3957c']) } : null); }
+    if (f.rnd() < 0.35 && f.area > 160) { x = (f.rnd() - 0.5) * (f.w - 5); z = -f.d * 0.1; if (f.free(x, z, 2)) { f.take(x, z, 2.2); f.car(f.pick(['van', 'saloon', 'wagon']), x, z, f.rnd() * 6, f.pick(['#8c8274', '#6b5a4c', '#5d6a6e'])); } }
+    n = f.rnd() < 0.7 ? 1 + f.area / 180 : 0; for (i = 0; i < n; i++) f.tree((f.rnd() - 0.5) * (f.w - 3), -f.d / 2 + 1.5 + f.rnd() * f.d * 0.4, 3); f.weeds(Math.min(80, f.area / 5), 0.6); f.walls(0.65); if (f.F === 1) f.sign('keepout', -f.w * 0.25, 1.3, f.d / 2 - 0.06, 0.75, 0.5, 0);
+  };
+
+  // a garden its neighbours keep: beds, a shed, a table, a path from the gate
+  USE.garden = function (f) {
+    var i, j, x, z; f.slab('lawn', 0, 0, f.w, f.d, 0, { c: '#5f7139' }); f.slab('dirt', 0, 0, 1.7, f.d, 0, { c: '#a08c6c', y: 0.012 }); f.around({ h: 1.8, tint: '#3c5a46' }, 1.8, 0);
+    for (i = -1; i < 2; i += 2) for (z = -f.d / 2 + 4; z < f.d / 2 - 2; z += 2.6) for (x = 2.5; x < f.w / 2 - 1.4; x += 3.3) if (f.rnd() < 0.62 && f.put('planter', i * x, z, 0, 1.0, { tint: '#ffffff' })) { var b = f.pick(['bedPink', 'bedWhite', 'bedYellow', 'bedRed', 'tuft', 'tuft', 'bush']); for (j = -1; j < 2; j += 2) f.K.push(['add', b, i * x + j * 0.55, z, f.rnd() * 6, { y: 0.25, s: 0.55 + f.rnd() * 0.3 }]); }
+    f.put('shed', -f.w / 2 + 1.9, -f.d / 2 + 1.6, 0, 1.4, { tint: f.pick(['#7f9a8a', '#a3563f', '#6f87a3', '#c2a25c']) }); f.put('picnic', f.w / 2 - 2.2, -f.d / 2 + 2.2, 0.3, 1.3); f.put('bench', 0, 0, 0, 0); f.K.pop(); f.tree(f.w * 0.3, -f.d * 0.25, 4); f.tree(-f.w * 0.3, f.d * 0.2, 4); f.weeds(Math.min(40, f.area / 9), 0.5); f.walls(0.75); f.sign('garden', Math.min(2.2, f.w / 2 - 1), 0.5, f.d / 2 - 0.06, 1.3, 1.17, 0);
+    for (i = 0; i < f.w / 2.4; i++) f.K.push(['add', 'bush', -f.w / 2 + 1 + i * 2.4, -f.d / 2 + 0.6, i, { s: 0.7 + f.rnd() * 0.4 }]);
+  };
+
+  // a building going up
+  USE.site = function (f) {
+    var nx = Math.min(6, Math.floor((f.w - 4) / 6)), nz = Math.min(5, Math.floor((f.d - 7) / 6)), i, j, k, up = nx * nz > 1 ? 2 + Math.floor(f.rnd() * Math.min(7, 2 + f.tall / 8)) : 1, w = f.w / 2, d = f.d / 2, z0 = -d + 1 + nz * 3, tint = f.pick(['#2f6a55', '#2c4f7c', '#3a6b8c', '#7a3a32']), gx = w - 4.5;
+    f.slab('dirt', 0, 0, f.w, f.d, 0, { c: '#b0a28a' }); f.paint('gravel', 0, d - 3, f.w * 0.95, 6, 0, { c: '#9a958a' }); f.paint('tyres', gx, d - 5, 3, 10, 0, { p: 1.8 }); f.paint('tyres', gx - 3, d - 4, 3, 9, 0.7, { p: 1.8 });
+    // the hoarding, bills on it
+    function run(x0, z0, x1, z1, gap, bills) { var L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 2.43)), yaw = Math.atan2(-(z1 - z0), x1 - x0); for (i = 0; i < n; i++) { var u = (i + 0.5) / n, x = x0 + (x1 - x0) * u; if (gap && Math.abs(x - gx) < 2.9) continue; f.K.push(['add', 'hoarding', x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n, yaw, { s: L / n / 2.43, sy: 1, tint: tint }]); if (bills && i % 3 === 1 && f.rnd() < 0.7) f.sign('bills', x, 0.55, z0 + 0.035, 2.3 * 1.4, 1.0, 0, { wear: 0.25 }); } }
+    if (f.F !== 2) run(-w, d - 0.1, w, d - 0.1, true, true); if (f.L !== 2) run(-w + 0.1, -d, -w + 0.1, d); if (f.R !== 2) run(w - 0.1, d, w - 0.1, -d); if (f.B !== 2) run(w, -d + 0.1, -w, -d + 0.1); f.sign('site', -w + 2.2, 0.45, d - 0.06, 2.0, 1.8, 0);
+    for (i = 0; i < nx; i++) for (j = 0; j < nz; j++) { var x = (i - (nx - 1) / 2) * 6 - 1, z = z0 + (j - (nz - 1) / 2) * 6, top = up - (hash(i + f.x, j + f.z) < 0.3 && up > 1 ? 1 : 0); if (!f.free(x, z, 2.6)) continue; f.take(x, z, 2.9); for (k = 0; k < top; k++) f.K.push(['add', k === top - 1 ? 'frametop' : 'frame', x, z, 0, { y: k * 3.41 }]); }
+    var fz = z0 + nz * 3 + 0.15; if (nz) for (i = 0; i < nx * 6 / 2.1 - 1; i++) for (k = 0; k < Math.min(up * 1.7, 9); k++) if (hash(i, k + f.x) < 0.94) f.K.push(['add', 'scaffold', -nx * 3 - 1 + i * 2.1, fz, 0, { y: k * 2 }]); if (nz && nx > 1) f.net('debris', -nx * 3 - 1, 0.3, fz + 1.25, 0, nx * 3, Math.min(up * 3.4, 18), { tint: f.pick(['#2f7d4f', '#d0d3d4', '#c96a2a']), bulge: 1 });
+    if (f.area > 700 && f.rnd() < 0.75) f.put('crane', -w + 3, d - 4.2, f.rnd() * 6, 2.3); f.put('digger', gx - 4.5, d - 4.5, 2 + f.rnd() * 2, 2.3); [['pipes', 1.7], ['rebar', 1.6], ['bricks', 0.8], ['bricks', 0.8], ['mixer', 0.6], ['loo', 0.8], ['skip', 2.2], ['planks', 1.2], ['genset', 1.4], ['heap', 1.9], ['pallets', 0.9], ['waterwall', 1], ['barrel', 0.5]].forEach(function (m) { for (k = 0; k < 4; k++) if (f.put(m[0], (f.rnd() - 0.5) * (f.w - 4), fz + 1.8 + f.rnd() * Math.max(1, d - fz - 3), m[1] > 1.3 ? HP + (f.rnd() - 0.5) * 0.5 : f.rnd() * 6, m[1], m[0] === 'skip' ? { tint: f.pick(RUST) } : m[0] === 'heap' ? { tint: '#8a7455' } : m[0] === 'bricks' ? { tint: f.pick(['#ffffff', '#d8c8b0']) } : null)) break; }); f.put('lighttower', -w + 1.6, fz + 2.2, 0.6, 1);
+  };
+
+  // materials, containers, trucks: where the city is low, and by the water
+  USE.works = function (f) {
+    var i, w = f.w / 2, d = f.d / 2, x, z; f.slab('patchy', 0, 0, f.w, f.d, 0, { c: '#a5a199' }); f.paint('cracks', 0, 0, f.w * 0.9, f.d * 0.9, 0, { p: 0.5 }); f.paint('tyres', 0, 0, 3, f.d * 0.8, 0.05, { p: 1.8 }); f.paint('gravel', w * 0.4, -d * 0.3, f.w * 0.4, f.d * 0.4, 0.2, { c: '#8a8578' });
+    f.around({ h: 2.44, top: 'barb', cloth: f.rnd() < 0.3 ? '#2f4f3c' : null }, 6, 0);
+    for (i = 0; i * 2.75 < f.w - 5 && f.area > 260; i++) { x = -w + 2.2 + i * 2.75; if (f.rnd() < 0.62 && f.free(x, -d + 4, 1.2) && f.free(x, -d + 6.2, 1.2)) { var big = f.d > 22 && f.rnd() < 0.4; z = -d + (big ? 6.8 : 3.9); f.take(x, z, 1.35); f.take(x, z + 2, 1.35); f.K.push(['add', big ? 'can40' : 'can20', x, z, HP, { tint: f.pick(RUST) }]); if (f.rnd() < 0.35) f.K.push(['add', big ? 'can40' : 'can20', x, z, HP, { y: 2.6, tint: f.pick(RUST) }]); } }
+    var J = [['pallets', 0.9], ['pallets', 0.9], ['pipes', 1.7], ['drum', 0.4], ['drum', 0.4], ['stacker', 1.7], ['genset', 1.4], ['heap', 1.9], ['tyreheap', 1.4], ['planks', 1.2], ['bricks', 0.8], ['skip', 2.2], ['crate', 0.7], ['block', 0.8], ['jersey', 1.5]]; for (i = 0; i < Math.min(22, 3 + f.area / 60); i++) { var j = f.pick(J), s = f.rnd() < 0.5 ? -1 : 1; f.put(j[0], s * (w - 1.8 - f.rnd() * w * 0.45), (f.rnd() - 0.5) * (f.d - 4), f.rnd() < 0.5 ? 0 : HP, j[1], j[0] === 'skip' ? { tint: f.pick(RUST) } : j[0] === 'heap' ? { tint: f.pick(['#8d8171', '#7d7a74', '#a3957c']) } : null); }
+    for (i = 0; i < Math.min(9, f.area / 220); i++) if (f.rnd() < 0.7) f.parked(w - 3.2, -d * 0.5 + i * 2.9, HP + (f.rnd() - 0.5) * 0.12); f.streetlamp(-w + 0.8, 0, HP); if (f.area > 700) f.streetlamp(w - 0.8, d * 0.4, -HP); f.dirtEdge(); f.weeds(Math.min(40, f.area / 25), 0.05); f.walls(0.15);
+  };
+
+  // behind the houses: a yard to each, board fences between them, everybody's things
+  USE.backyards = function (f) {
+    var along = f.w >= f.d, A = along ? f.w : f.d, V = along ? f.d : f.w, n = Math.max(1, Math.round(A / 6.4)), st = A / n, i, j; function at(u, v) { return along ? [u, v] : [v, u]; }
+    for (i = 0; i < n; i++) {
+      var u = -A / 2 + (i + 0.5) * st, k = f.rnd(), p = at(u, 0), sw = along ? st : V, sd = along ? V : st; if (k < 0.42) f.slab('lawn', p[0], p[1], sw, sd, 0, { c: f.pick(['#5f7139', '#6b7440', '#566b35']) }); else f.slab(f.pick(['pavers', 'concrete', 'brickold', 'concrete']), p[0], p[1], sw, sd, 0, { c: f.pick(['#a39a8c', '#98948b', '#8f7f72']) });
+      if (i) { var m = Math.max(1, Math.round((V - 0.4) / 2.4)), l = (V - 0.4) / m; for (j = 0; j < m; j++) { p = at(u - st / 2, -V / 2 + 0.2 + (along ? j + 1 : j) * l); if (f.free(p[0], p[1], 0.2)) f.K.push(['add', 'woodfence', p[0], p[1], along ? HP : 0, { s: l / 2.4, sy: 1, tint: f.seed < 0.5 ? '#ffffff' : '#d8c9b2' }]); } if (!along) for (j = 0; j < m; j++) { } }
+      function put(mn, a, b, r, o) { var q = at(u + a * (st / 2 - r - 0.2), b * (V / 2 - r - 0.2)); return f.put(mn, q[0], q[1], f.pick([0, HP, PI, 0.2]), r, o); }
+      if (f.rnd() < 0.28 && st > 4 && V > 6) put('shed', f.rnd() < 0.5 ? -1 : 1, -1, 1.3, { tint: f.pick(['#7f9a8a', '#a3563f', '#6f87a3', '#b8a888']) }); if (f.rnd() < 0.4) put('picnic', 0, f.rnd() - 0.5, 1.2); else if (f.rnd() < 0.5) { put('chair', 0.2, 0.1, 0.35); put('chair', -0.4, 0.2, 0.35); } if (f.rnd() < 0.4) put('grill', 0.7, 0.5, 0.35);
+      if (f.rnd() < 0.35 && V > 7) { p = at(u, 0.1 * V); f.K.push(['add', 'washing', p[0], p[1], along ? HP : 0, { s: Math.min(1, V / 7.5) }]); } if (f.rnd() < 0.5) put('planter', -0.9, 0.2, 0.9); if (f.rnd() < 0.3) put('bags', 0.9, 0.9, 0.6); if (f.rnd() < 0.5) { p = at(u + (f.rnd() - 0.5) * 2, (f.rnd() - 0.5) * V * 0.5); f.tree(p[0], p[1], 5); }
+      for (j = 0; j < 4; j++) { p = at(u + (f.rnd() - 0.5) * st * 0.9, (f.rnd() < 0.5 ? -1 : 1) * (V / 2 - 0.6)); if (f.rnd() < 0.7 && f.free(p[0], p[1], 0.3)) f.K.push(['add', f.pick(['bush', 'bush', 'tuft', 'bedPink', 'ivybed']), p[0], p[1], f.rnd() * 6, { s: 0.6 + f.rnd() * 0.5 }]); }
+    }
+  };
+
+  // paved ground between tall houses: planters, somewhere to sit, a tree or two
+  USE.court = function (f) {
+    var w = f.w / 2, d = f.d / 2, i, n; f.slab(f.pick(f.tall > 40 ? ['pavers', 'stone', 'pavers', 'ashlar'] : ['pavers', 'hex', 'concrete']), 0, 0, f.w, f.d, 0, { c: f.pick(['#bdb9b1', '#b3b0aa', '#b8b1a5', '#a9a7a3']) });
+    if (f.d > 7 && f.w > 7) { n = Math.floor(f.w / 7); for (i = 0; i < n; i++) { var x = -w + (i + 0.5) * f.w / n; if (!f.free(x, 0, 1.4)) continue; f.K.push(['add', 'planter', x, 0, 0, { s: 1.25, sy: 1.5 }]); f.take(x, 0, 1.3); if (f.rnd() < 0.5) f.K.push(['add', 'bush', x - 0.6, 0, i, { y: 0.4, s: 0.75 }], ['add', 'bush', x + 0.6, 0, i * 2, { y: 0.4, s: 0.7 }]); else f.prop(0, x, 0, i, f.pick([1, 4, 5]), 2 + f.rnd() * 3); f.bench(x, 2.0, 0); if (f.rnd() < 0.5) f.bench(x, -2.0, PI); } }
+    else for (i = 0; i < Math.max(f.w, f.d) / 9; i++) { var u = (f.rnd() - 0.5) * 0.9; f.put('planter', f.w > f.d ? u * f.w : -w + 0.9, f.w > f.d ? -d + 0.9 : u * f.d, f.w > f.d ? 0 : HP, 0.9); }
+    if (f.area > 300) f.streetlamp(-w + 1, -d + 1, 0.8); if (f.B === 2 && f.F !== 1) { f.put('dumpster', w - 1.6, -d + 1.1, 0, 1.0, { tint: '#2f5a45' }); f.put('bags', w - 3.6, -d + 0.9, 0, 0.6); }
+  };
+
+  // the front of a house, a narrow strip along the street
+  USE.front = function (f) {
+    var w = f.w / 2, d = f.d / 2, i; if (f.tall > 30 || f.seed < 0.25) { if (f.w > 14) for (i = 0; i < f.w / 11; i++) f.put('planter', -w + 3 + i * 11, d - 1.1, 0, 1.2, { sy: 1.4 }) && f.K.push(['add', 'bush', -w + 2.5 + i * 11, d - 1.1, i, { y: 0.35, s: 0.7 }], ['add', 'bush', -w + 3.6 + i * 11, d - 1.1, i, { y: 0.35, s: 0.75 }]); return; }
+    // little gardens behind iron, a way to each door
+    var n = Math.max(1, Math.round(f.w / 6.2)), st = f.w / n; for (i = 0; i < n; i++) { var x = -w + (i + 0.2) * st, L = st * 0.62; if (!f.free(x + L / 2, 0, 0.6) || !f.free(x + 0.3, d - 0.5, 0.2)) continue; f.slab('lawn', x + L / 2, -0.15, L, f.d - 0.6, 0, { c: '#5a6b36' }); f.iron(x, d - 0.45, x + L, d - 0.45); f.iron(x, -d + 0.2, x, d - 0.45); f.iron(x + L, d - 0.45, x + L, -d + 0.2); for (var j = 0; j < 3; j++) f.K.push(['add', f.pick(['bush', 'bush', 'bedPink', 'bedWhite', 'ivybed', 'tuft']), x + 0.5 + f.rnd() * (L - 1), (f.rnd() - 0.6) * f.d * 0.5, f.rnd() * 6, { s: 0.5 + f.rnd() * 0.5 }]); }
+  };
+
+  // the grounds between an estate's towers: lawns behind a low rail, trees, benches along the paths
+  USE.estate = function (f) {
+    var w = f.w / 2 - 1, d = f.d / 2 - 1, i, n; if (w < 2 || d < 2) return; f.slab('lawn', 0, 0, w * 2, d * 2, 0, { c: f.pick(['#5f7139', '#667238', '#5a6d38']) }); f.paint('dirt', (f.rnd() - 0.5) * w, (f.rnd() - 0.5) * d, w * 0.8, d * 0.6, 0.3, { c: '#8b7c62', p: 1 });
+    f.iron(-w, d, w, d, 0.5); f.iron(w, d, w, -d, 0.5); f.iron(w, -d, -w, -d, 0.5); f.iron(-w, -d, -w, d, 0.5);
+    n = Math.min(12, 1 + f.area / 85); for (i = 0; i < n; i++) f.tree((f.rnd() - 0.5) * (w * 2 - 2), (f.rnd() - 0.5) * (d * 2 - 2), 9); for (i = 0; i < Math.min(10, f.area / 60); i++) { var x = (f.rnd() - 0.5) * w * 1.8, z = (f.rnd() < 0.5 ? -1 : 1) * (d - 0.7); if (f.free(x, z, 0.4)) f.K.push(['add', f.pick(['bush', 'bush', 'tuft', 'bedYellow']), x, z, f.rnd() * 6, { s: 0.6 + f.rnd() * 0.5 }]); }
+    if (f.w > 14) { f.bench(-w * 0.4, d + 0.55, 0); f.bench(w * 0.4, d + 0.55, 0); } if (f.area > 900) f.streetlamp(0, d + 0.6, 0);
+  };
+
+  // courts for basketball, tennis and handball; side by side where there's room
+  USE.court10 = function (f) {
+    var along = f.w >= f.d, A = along ? f.w : f.d, V = along ? f.d : f.w, T = along ? HP : 0, k = f.rnd(), i; function at(u, v) { return along ? [u, v] : [v, u]; }
+    var C1 = ['#3f6b57', '#4a6f8c', '#8c4a3a', '#5b7a52', '#6b6f73'], C2 = ['#2f5548', '#2f4f6b', '#a86a42', '#7c4038', '#55585c'], base = f.pick(C1), key = f.pick(C2); f.slab('asphalt', 0, 0, f.w, f.d, 0, { c: base }); f.paint('cracks', 0, 0, f.w * 0.9, f.d * 0.9, 0, { p: 0.4 });
+    var tennis = A >= 27 && V >= 13 && k < 0.42, n, p;
+    if (tennis) { n = Math.max(1, Math.floor(A / 17)); var side = A / n >= 13 && V >= 27; if (!side) n = Math.max(1, Math.floor(V / 14)); for (i = 0; i < n; i++) { var o = side ? at(-A / 2 + (i + 0.5) * A / n, 0) : at(0, -V / 2 + (i + 0.5) * V / n), y = side ? T - HP : T; f.paint('tennis', o[0], o[1], 13, 26, y, { c: '#3f7a5e' }); var cx = Math.cos(y), sx = Math.sin(y); f.net('tennis', o[0] - cx * 6.4, 0, o[1] + sx * 6.4, y, 12.8, 1.0, { bulge: 1 }); f.solid({ x: o[0], z: o[1], hx: 6.4, hz: 0.04, y1: 0.95, yaw: y, mat: 'cloth', see: true, thru: true }); [-1, 1].forEach(function (s) { f.K.push(['add', 'netpost', o[0] + s * cx * 6.4, o[1] - s * sx * 6.4, 0]); }); } }
+    else if (A >= 16 && V >= 8.5) { n = Math.max(1, Math.floor(A / 16) >= 2 && V >= 24 ? Math.floor(A / 16.5) : 1); var cross = n > 1, wv = cross ? A / n : V; for (i = 0; i < n; i++) { p = cross ? at(-A / 2 + (i + 0.5) * wv, 0) : [0, 0]; var len = Math.min(28.6, (cross ? V : A) - 0.8), wid = Math.min(15.2, wv - 0.8), ya = cross ? T - HP : T; f.paint('hoops', p[0], p[1], wid, len, ya, { c: key, p: 1 + Math.floor(f.rnd() * 3) }); [-1, 1].forEach(function (s) { var z = s * (len / 2 - 0.65); f.put('hoop', p[0] + sin(ya) * z, p[1] + Math.cos(ya) * z, ya + (s > 0 ? PI : 0), 0.15); }); } }
+    else { p = at(-A / 2 + 0.8, 0); f.put('handwall', p[0], p[1], T, 0.2); var q = at(-A / 2 + 1 + 5.4, 0); f.paint('handball', q[0], q[1], 6.6, 10.8, T + PI, {}); }
+    var gw = Math.min(2.4, f.w * 0.3); if (!f.kept) f.K.push(['fence', [[-f.w / 2 - 0.4, f.d / 2 + 0.4], [f.w / 2 + 0.4, f.d / 2 + 0.4], [f.w / 2 + 0.4, -f.d / 2 - 0.4], [-f.w / 2 - 0.4, -f.d / 2 - 0.4], [-f.w / 2 - 0.4, f.d / 2 + 0.4]], { h: 3.4, tint: '#6f7a74', gaps: [[2, 2 + gw + 1.4], [f.w + f.d + 2, f.w + f.d + 5]] }]);
+    f.sign('court', f.w / 2 - 2.2, 1.2, f.d / 2 + 0.46, 1.1, 0.92, 0); for (i = 0; i < 2; i++) { p = at((i ? 1 : -1) * A * 0.2, V / 2 - 0.45); if (V > 14.6 || !tennis) f.put('ybench', p[0], p[1], along ? PI : -HP, 0.5); } if (f.area > 300) { p = at(0, V / 2 + 1.3); f.streetlamp(p[0], p[1], along ? PI : -HP); }
+  };
+
+  // a strip too narrow for a game: the dogs have it
+  USE.dogrun = function (f) {
+    var along = f.w >= f.d, A = (along ? f.w : f.d) / 2, V = (along ? f.d : f.w) / 2, i, w = f.w / 2, d = f.d / 2; function at(u, v) { return along ? [u, v] : [v, u]; } f.slab('dirt', 0, 0, f.w, f.d, 0, { c: '#b5a68c' }); f.paint('gravel', 0, 0, f.w * 0.9, f.d * 0.9, 0, { c: '#a89c86' });
+    f.fence([[-w, d], [w, d], [w, -d], [-w, -d], [-w, d]], { h: 1.5, tint: '#2b302e', gaps: [[1.5, 3]] }); for (i = -A + 4; i < A - 2; i += 8) { var p = at(i, -V + 0.9), q = at(i + 4, V - 1.2); f.put('ybench', p[0], p[1], along ? 0 : HP, 0.8); f.tree(q[0], q[1], 8); } p = at(A * 0.3, 0); f.put('pipes', p[0], p[1], along ? HP : 0, 1.7); p = at(-A * 0.35, 0); f.put('tyres', p[0], p[1], 0, 0.6); f.sign('dogs', -w + 4.2, 0.35, d + 0.05, 0.95, 0.8, 0);
+  };
+
+  USE.playground = function (f) {
+    var w = f.w / 2, d = f.d / 2, i, c = f.pick(['#3f7fa0', '#a8563c', '#4f8a62', '#7a5f93']); f.slab('asphalt', 0, 0, f.w, f.d, 0, { c: '#6d7376' }); f.slab('stucco', -f.w * 0.12, 0, f.w * 0.7, f.d * 0.8, 0, { c: c, y: 0.014 }); f.paint('ring', -f.w * 0.12, 0, Math.min(f.w * 0.6, f.d * 0.7), Math.min(f.w * 0.6, f.d * 0.7), 0, { c: '#efe3c0', p: 0.35 }); f.paint('ring', -f.w * 0.12, 0, Math.min(f.w * 0.4, f.d * 0.45), Math.min(f.w * 0.4, f.d * 0.45), 0, { c: '#e6b422', p: 0.35 });
+    f.iron(-w, d, -1, d, 1.2); f.iron(1, d, w, d, 1.2); f.iron(w, d, w, -d, 1.2); f.iron(w, -d, -w, -d, 1.2); f.iron(-w, -d, -w, d, 1.2); var big = f.w > 13 && f.d > 11; if (big || f.w > 10) f.put('climber', -f.w * 0.2, -f.d * 0.1, f.w > f.d ? 0 : HP, 3); if (f.area > 160) f.put('swings', f.w > f.d ? f.w * 0.28 : 0, f.w > f.d ? 0 : f.d * 0.3, f.w > f.d ? HP : 0, 2.6); if (f.area > 500) { f.put('climber', f.w * 0.12, f.d * 0.3, 0.4, 3); f.put('sprinkler', -f.w * 0.36, f.d * 0.32, 0.4, 1.4); f.paint('oil', -f.w * 0.36, f.d * 0.32, 5, 5, 0, { p: 0.2 }); }
+    for (i = 0; i < 3 + f.area / 150; i++) f.put('springer', (f.rnd() - 0.5) * f.w * 0.8, (f.rnd() - 0.5) * f.d * 0.8, f.rnd() * 6, 0.9); for (i = 0; i < f.w / 7; i++) f.put('ybench', -w + 3 + i * 5, -d + 0.8, 0, 0.8); f.put('chess', w - 1.6, d - 1.8, 0.4, 1.1); f.put('chess', w - 1.6, -d + 2.4, 0, 1.1); f.tree(w - 1.4, 0, 8); f.tree(-w + 1.4, -d + 1.6, 8); if (f.area > 200) f.streetlamp(w - 0.8, d - 0.8, -2.3);
+  };
+
+  // turf: lines, goals, a stand; dirt: the diamond's infield, its backstop
+  USE.field = function (f) {
+    var along = f.w >= f.d, A = (along ? f.w : f.d) - 3, V = (along ? f.d : f.w) - 3, T = along ? HP : 0, a = A / 2, v = V / 2, o = { c: '#eceade', wear: 0.12 }; function at(u, q) { return along ? [u, q] : [q, u]; } function ln(u0, v0, u1, v1) { var p = at(u0, v0), q = at(u1, v1); f.line(p[0], p[1], q[0], q[1], 0.12, o); } if (V < 14) return;
+    ln(-a, -v, a, -v); ln(-a, v, a, v); ln(-a, -v, -a, v); ln(a, -v, a, v); ln(0, -v, 0, v); f.paint('ring', 0, 0, Math.min(18, V * 0.4), Math.min(18, V * 0.4), 0, { c: '#eceade', p: 0.12, wear: 0.12 }); var bx = Math.min(12, A * 0.17), by = Math.min(15, V * 0.3); [-1, 1].forEach(function (s) { ln(s * a, -by, s * (a - bx), -by); ln(s * a, by, s * (a - bx), by); ln(s * (a - bx), -by, s * (a - bx), by); var p = at(s * (a + 0.1), 0), y = along ? -s * HP : (s > 0 ? PI : 0); f.K.push(['add', 'goal', p[0], p[1], y]); f.net('goal', p[0] - Math.cos(y) * 2.45 - sin(y) * 1.5, 0.02, p[1] + sin(y) * 2.45 - Math.cos(y) * 1.5, y, 4.9, 1.3, { tint: '#e8e8e4' }); f.solid({ x: p[0] - sin(y) * 1.4, z: p[1] - Math.cos(y) * 1.4, hx: 2.4, hz: 0.05, y1: 1.4, yaw: y, mat: 'cloth', see: true, thru: true }); });
+    if (f.area > 1800) { var b = at(-A * 0.18, -v - 2.2), c = at(A * 0.18, -v - 2.2); f.put('bleacher', b[0], b[1], along ? 0 : HP, 2); f.put('bleacher', c[0], c[1], along ? 0 : HP, 2); [-1, 1].forEach(function (s) { var p = at(s * A * 0.3, v + 1.4); f.put('mast', p[0], p[1], along ? PI : -HP, 0.5); }); }
+  };
+  USE.diamond = function (f) {
+    var w = f.w / 2, d = f.d / 2, i, r = Math.min(9.7, Math.min(w, d) * 0.62); f.paint('gravel', 0, 0, r * 0.9, r * 0.9, 0.78, { c: '#a08a66' }); [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(function (p, i) { f.slab('stucco', p[0] * r, p[1] * r, 0.42, 0.42, PI / 4, { c: '#efece2', y: 0.03 }); }); f.line(0, -r, r, 0, 0.09, { c: '#ece8da' }); f.line(0, -r, -r, 0, 0.09, { c: '#ece8da' });
+    f.fence([[-7, -r + 1.5], [-3.5, -r - 3.6], [3.5, -r - 3.6], [7, -r + 1.5]], { h: 4.6, tint: '#7e8580' }); f.put('bleacher', -7.5, -r - 2.5, 0.75, 1.5); f.put('ybench', 9, -r + 3, -HP, 0.8);
+  };
+
+  // piers and the paved edge of the river: a railing, benches that look at it, lamps, trees in boxes, things for ships
+  USE.quay = function (f) {
+    var i; if (f.cls === 3) f.slab(f.seed < 0.5 ? 'pavers' : 'concrete', 0, 0, f.w, f.d, 0, { c: '#a29c90' });
+    f.water(function (x0, z0, x1, z1, ox, oz) { var L = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / L, uz = (z1 - z0) / L, n; this.rail(x0, z0, x1, z1); var out = Math.atan2(ox, oz); for (n = 4; n < L - 3; n += 9) this.bench(x0 + ux * n - ox * 2, z0 + uz * n - oz * 2, out); for (n = 8; n < L - 2; n += 24) this.streetlamp(x0 + ux * n - ox * 1.1, z0 + uz * n - oz * 1.1, out + PI); for (n = 14; n < L - 2; n += 30) { this.put('cleat', x0 + ux * n - ox * 0.7, z0 + uz * n - oz * 0.7, 0, 0.3); this.put('ring', x0 + ux * (n + 3) - ox * 0.45, z0 + uz * (n + 3) - oz * 0.45, out + PI, 0.3); } });
+    for (i = 0; i < Math.min(12, f.area / 130); i++) { var x = (f.rnd() - 0.5) * (f.w - 5), z = (f.rnd() - 0.5) * (f.d - 5); if (f.free(x, z, 1.5)) { f.take(x, z, 1.5); f.K.push(['add', 'planter', x, z, 0, { s: 1.2, sy: 1.5 }]); if (f.rnd() < 0.6) f.prop(0, x, z, i, f.pick([1, 1, 5]), 2 + f.rnd() * 3); else f.K.push(['add', 'bush', x - 0.5, z, i, { y: 0.4, s: 0.8 }], ['add', 'bush', x + 0.6, z, i, { y: 0.4, s: 0.7 }]); } }
+  };
+
+  function use(f) {
+    var k = f.seed, narrow = Math.min(f.w, f.d), sides = (f.L === 2) + (f.R === 2) + (f.B === 2);
+    switch (f.cls) {
+      case 7: return 'parking'; case 10: return Math.min(f.w, f.d) < 8.5 && Math.max(f.w, f.d) > 19 ? 'dogrun' : 'court10'; case 13: return 'playground'; case 12: return 'field'; case 11: return 'diamond'; case 9: case 17: return 'quay';
+      case 3:
+        if (f.roofed(0, 0)) return f.F === 1 && f.area > 120 ? (k < 0.5 ? 'parking' : 'works') : null;
+        if (f.estate) return narrow > 8 ? 'estate' : null; if (f.L === 3 || f.R === 3 || f.B === 3 || f.F === 3) return f.tall > 25 || k < 0.6 ? 'quay' : 'works';
+        if (f.F === 1) {
+          if (f.d < 7.5 || f.w < 7 && sides < 2) return 'front'; if (f.tall > 36) return f.area > 500 && k < 0.12 ? 'site' : f.area > 300 && k > 0.88 ? 'parking' : 'court';
+          if (f.w < 6.5 || f.d < 11) return 'front'; if (f.area > 330 && k < 0.13) return 'site'; if (f.area < 1500 && sides) return k < 0.36 ? 'vacant' : k < 0.58 ? 'garden' : k < 0.86 ? 'parking' : 'works'; return k < 0.3 ? (f.area < 1300 ? 'vacant' : 'works') : k < 0.7 ? 'parking' : f.tall < 20 ? 'works' : 'court';
+        }
+        if (f.tall > 36) return 'court'; if (f.area > 900) return f.tall < 14 ? 'works' : k < 0.5 ? 'parking' : 'court'; return sides || f.F === 2 ? 'backyards' : k < 0.5 ? 'backyards' : 'court';
+    } return null;
+  }
+
+  // ------------------------------------------------------------------ a tile: plan it at once
+  function spoken(x, z, r) {   // somebody else's ground: a mission's set, a landmark, a place with a name
+    if (RP.Sets && RP.Sets.has(x, z, r)) return true; var L = RP.LM && RP.LM.list || RP.Landmarks && RP.Landmarks.list || [], i; for (i = 0; i < L.length; i++) if (Math.hypot(L[i].x - x, L[i].z - z) < (L[i].r || 34) + r * 0.6 && !/Bridge|highLine/.test(L[i].id)) return true; return false;
+  }
+  function tileIn(t) {
+    var A = DATA && DATA[t.k], t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
+    for (i = 0; i < A.length; i += 7) {
+      f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); if (spoken(f.x, f.z, Math.min(f.w, f.d) / 2)) continue; k = use(f); if (!k) continue;
+      // a place a mission needs is in it, or at its edge: nothing that shuts it off
+      for (j = 0; j < KEEP.length; j += 2) { var kx = KEEP[j] - f.x, kz = KEEP[j + 1] - f.z; if (Math.abs(kx * f.c - kz * f.s) < f.w / 2 + 3 && Math.abs(kx * f.s + kz * f.c) < f.d / 2 + 3) { f.kept = true; if (/site|vacant|works|garden|estate|backyards|front/.test(k)) k = 'court'; break; } } f.kind = k;
+      // what the city has put there already
+      var R = Math.hypot(f.w, f.d) / 2 + 2; for (j in t.props) { var B = t.props[j]; if (+j === 17 || +j > 17 && +j < 23) continue; if (+j === 3 && (k === 'parking')) { for (var q = 0, m = []; q < B.length; q += 6) { var dx = B[q] - f.x, dz = B[q + 2] - f.z, lx = dx * f.c - dz * f.s, lz = dx * f.s + dz * f.c; if (Math.abs(lx) < f.w / 2 + 0.5 && Math.abs(lz) < f.d / 2 + 0.5) continue; for (var e = 0; e < 6; e++) m.push(B[q + e]); } if (m.length < B.length) t.props[j] = B = new Float32Array(m); } for (q = 0; q < B.length; q += 6) if (Math.abs(B[q] - f.x) < R && Math.abs(B[q + 2] - f.z) < R) f.O.push(B[q], B[q + 2], +j === 3 ? 2.2 : 0.7); }
+      try { USE[k](f); } catch (e2) { console.error('yard ' + k, e2); continue; } o.plans.push(f);
+    }
+    for (k in t.more) { B = t.props[k]; var M = t.more[k], G = new Float32Array((B ? B.length : 0) + M.length); if (B) G.set(B); G.set(M, B ? B.length : 0); t.props[k] = G; } t.more = null; o.ms = performance.now() - t0; o.bms = o.dms = 0; if (!o.plans.length) delete U.tiles[t.k];
+  }
+  // where a wall stands in front of (x, z), looking along (dx, dz): its distance and how high it goes
+  var _w = [0, 0, 0];
+  function wall(t, x, z, dx, dz, far) {
+    if (!t.wallBuf) return 0; var I = t._wI || (t._wI = new Int16Array(t.wallBuf)), V = new Uint16Array(t.wallBuf), ox = x - t.x0 - 128, oz = z - t.z0 - 128, best = far; for (var o = 0; o < I.length; o += 16) { var ax = I[o] / 64 - ox, az = I[o + 1] / 64 - oz, ex = I[o + 2] / 64 - I[o] / 64, ez = I[o + 3] / 64 - I[o + 1] / 64, D = dx * ez - dz * ex; if (Math.abs(D) < 1e-6 || V[o + 4] / 64 > 1) continue; var s = (ax * ez - az * ex) / D, u = (ax * dz - az * dx) / D; if (s > -2 && s < best && u >= 0 && u <= 1) { best = s; _w[0] = V[o + 5] / 64; _w[1] = ex; _w[2] = ez; } } return best < far ? best : null;
+  }
+  function mural(L, f, c) {
+    var x = c[1], z = c[2], yaw = c[3], w = c[4], X = f.wx(x, z), Z = f.wz(x, z), dir = f.yaw + yaw, dx = sin(dir), dz = Math.cos(dir), tx = dz, tz = -dx, a = wall(f.t, X - tx * w * 0.42, Z - tz * w * 0.42, dx, dz, 3), ha = _w[0], b, hb; if (a == null) return; b = wall(f.t, X + tx * w * 0.42, Z + tz * w * 0.42, dx, dz, 3); hb = _w[0]; if (b == null || Math.abs(a - b) > 0.12) return;
+    var h = w / Y.picShape[c[5]], room = Math.min(ha, hb) - 0.5; if (room < 2.2) return; if (h > room) { w *= room / h; h = room; } var m = (a + b) / 2 - 0.05, s = yaw; (U.murals = U.murals || []).length < 200 && U.murals.push({ x: X + dx * m, z: Z + dz * m, dx: dx, dz: dz, w: w, pic: c[5] }); L.sign(c[5], x + sin(s) * m, c[6] || (h > 3 ? 0.4 : 0.8), z + Math.cos(s) * m, w, h, yaw + PI - Math.atan2(b - a, w * 0.84), { wear: 0.28, c: '#e2ddd3' });
+  }
+
+  // ------------------------------------------------------------------ then build it, a little a frame, nearest first
+  function build(o, end) {
+    while (o.at < o.plans.length) { var f = o.plans[o.at], K = f.K; if (!o.cmd) o.L.frame(f.x, f.z, f.yaw); while (o.cmd < K.length) { var c = K[o.cmd++]; if (c[0] === 'mural') mural(o.L, f, c); else o.L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); if ((o.cmd & 7) === 0 && performance.now() > end) return false; } f.K = null; f.O = null; o.cmd = 0; o.at++; } return true;
+  }
+  U.busy = 0;
+  function frame() {
+    var k, o, best = null, bd = 1e9, f = RP.G.focus || RP.R.camera.position, t0 = performance.now(), n = 0; for (k in U.tiles) { o = U.tiles[k]; if (o.done) continue; n++; var d = Math.hypot(o.t.x0 + 128 - f.x, o.t.z0 + 128 - f.z); if (d < bd) { bd = d; best = o; } } U.busy = n; if (!best) return;
+    var ok = build(best, t0 + (U.fast ? 60 : 2)); best.bms += performance.now() - t0; if (!ok) return; if (performance.now() - t0 > 1 && !U.fast) return; best.done = true; var t1 = performance.now(); best.L.done(); best.dms = performance.now() - t1; if (best.t.near) best.L.near(true);
+  }
+  function drop(t) { var o = U.tiles[t.k]; if (!o) return; if (o.done) o.L.drop(); delete U.tiles[t.k]; }
+  C.on('tile', tileIn); C.on('drop', drop); C.on('near', function (t) { var o = U.tiles[t.k]; if (o && o.done) o.L.near(true); }); C.on('far', function (t) { var o = U.tiles[t.k]; if (o && o.done) o.L.near(false); });
+  U.list = function (kind, x, z, r) { var out = []; for (var k in U.tiles) U.tiles[k].plans.forEach(function (f) { if ((!kind || f.kind === kind) && Math.hypot(f.x - x, f.z - z) < r) out.push(f); }); return out; };
+  U.at = function (x, z) { var t = C.at(x, z), o = t && U.tiles[t.k]; if (o) for (var i = 0; i < o.plans.length; i++) { var f = o.plans[i], dx = x - f.x, dz = z - f.z; if (Math.abs(dx * f.c - dz * f.s) < f.w / 2 && Math.abs(dx * f.s + dz * f.c) < f.d / 2) return f; } return null; };
+  RP.sys.add('yards', {
+    order: 5,   // (its list has to be there before the first tile is)
+    load: function () { return fetch('assets/yards/lots.json?v=1').then(function (r) { return r.json(); }).then(function (d) { DATA = d; KEEP = d.keep || []; delete d.keep; }); },
+    start: function () { for (var k in U.tiles) if (U.tiles[k].done) U.tiles[k].L.reset(); },
+    frame: frame
+  });
+})();
