@@ -9,7 +9,9 @@
  *
  *   RP.Props.hit(x, z, r, speed, dx, dz, y)  something of radius r passes x, z at speed (m/s) going dx, dz: what gives way flies, falls
  *                     or bursts. Returns null, or { drag: how much of the speed it takes (0 to 1), mat, solid: true when it stays }
- *                     and emits 'broke' { kind, x, y, z, mat }. y: only things that reach that high (bullets)
+ *                     and emits 'broke' { kind, pos, by, mat }. y: a bullet at that height; by: who did it.
+ *                     Every step the cars in RP.Vehicles.list are tried by themselves (v.v, v.yaw, v.pos, v.ty; a car with v.props = true
+ *                     does it on its own). A box of ours in RP.W has box.shot(x, y, z, dx, dz, by), to be called when a bullet strikes it
  *   RP.Props.lamps(t)  the street lamps of a tile: Float32Array of x, y, z, kind (0 cobra head, 1 crook) — y is the light itself
  *   RP.Props.corners(n)  the corners of junction n (a number): [{ x, z, i, j: its two streets (index in n.e), dx, dz: outward }]
  *   RP.Props.fx.puff(...)  steam, water, dust (see below)
@@ -94,7 +96,7 @@
     each(21, function (x, y, z, yaw) { add('stack', x, y, z, yaw, 0.85 + hh(x, z, 2) * 0.3); });
     each(22, function (x, y, z, yaw) { add('dish', x, y, z, yaw); });
     extras(t, near, add, R);
-    P.put('prop ' + t.k, S); solids(t, S, P.sets['tree ' + t.k]); t.stLamps = new Float32Array(t.stLamps); nameAt = 0;
+    P.put('prop ' + t.k, S); if (t.near) solids(t, S, P.sets['tree ' + t.k]); t.stLamps = new Float32Array(t.stLamps); nameAt = 0;
   }
   function bike(S, x, y, z, yaw, c, lean) { return S.add('bike', x, y, z, yaw, 1, 1, P.tint(c[0], c[1], c[2]), 2000 + lean, yaw); }
   B.lamps = function (t) { return t.stLamps; };
@@ -144,16 +146,17 @@
   function free(t, x, z, r) { var ok = true; [1, 4, 5, 6, 7, 8, 9, 10, 15, 2, 0].forEach(function (k) { var A = t.props[k]; if (A && ok) for (var i = 0; i < A.length; i += 6) if (Math.hypot(A[i] - x, A[i + 2] - z) < (k === 7 || k === 6 || k === 5 ? r + 1.6 : k ? r : 1.6)) { ok = false; break; } }); return ok; }
 
   // ------------------------------------------------------------------ walls to bump into
-  // Boxes in RP.W for what is solid, trees' trunks too: made with the tile, or as soon as there is a world to put them in
+  // Boxes in RP.W for what is solid, trees' trunks too: while the tile's walls are in as well (collide.js: 'near', 'far')
   function solids(t, S, trees) {
-    if (!RP.W || !RP.W.grid) { t.stWait = true; return; } t.stWait = false; var L = t.stBoxes = [], a = S.a, i, w;
-    function box(s, i, x, y, z, hx, hz, h, yaw, mat, o) { var b = RP.W.addBox(Object.assign({ x: x, z: z, y0: y, y1: y + h, hx: hx, hz: hz, yaw: yaw, mat: mat, kind: 'street' }, o || {})); b.st = s; b.sti = i; L.push(b); return b; }
+    if (t.stBoxes || !S) return; var L = t.stBoxes = [], a = S.a, i, w;
+    function box(s, i, x, y, z, hx, hz, h, yaw, mat, o) { var b = RP.W.addBox(Object.assign({ x: x, z: z, y0: y, y1: y + h, hx: hx, hz: hz, yaw: yaw, mat: mat, kind: 'street' }, o || {})); b.st = s; b.sti = i; b.shot = shot; L.push(b); return b; }
     for (i = 0; i < S.n; i++) { w = i * N; var m = P.models[a[w + 7]].name, q = SOLID[m], s = a[w + 4]; if (a[w + 4] <= 0) continue; if (q) box(S, i, a[w], a[w + 1], a[w + 2], q[0] * s, q[1] * s, q[2] * a[w + 5], a[w + 3], q[3], { cover: q[2] > 1 && q[0] > 0.3, see: q[2] < 1 });
       else if (m === 'shelter') { var c = Math.cos(a[w + 3]), n = Math.sin(a[w + 3]); box(S, i, a[w] - n * 0.7, a[w + 1], a[w + 2] - c * 0.7, 2.15, 0.05, 2.5, a[w + 3], 'glass', { see: true }); box(S, i, a[w] + c * 2.15 - n * 0.15, a[w + 1], a[w + 2] - n * 2.15 - c * 0.15, 0.07, 0.6, 2.4, a[w + 3], 'metal'); }
       else if (m === 'subway') { c = Math.cos(a[w + 3]); n = Math.sin(a[w + 3]); box(S, i, a[w] + n * 0.05, a[w + 1], a[w + 2] + c * 0.05, 0.88, 2.15, 1.2, a[w + 3], 'metal', { see: true }); } }
     if (trees) for (i = 0; i < trees.n; i++) { w = i * N; m = P.models[trees.a[w + 7]]; if (m.far < 0) continue; var r = Math.max(0.09, m.r * trees.a[w + 4]); box(trees, i, trees.a[w], trees.a[w + 1], trees.a[w + 2], r, r, 5, 0, 'wood'); }
   }
-  function drop(t) { P.drop('prop ' + t.k); if (t.stBoxes) RP.W.drop(t.stBoxes); t.stBoxes = null; }
+  function far(t) { if (t.stBoxes) RP.W.drop(t.stBoxes); t.stBoxes = null; }
+  function drop(t) { far(t); P.drop('prop ' + t.k); }
 
   // ------------------------------------------------------------------ names: sixty-four at a time, those nearest you
   var nameAt = 0, slotOf = {}, slotBy = new Array(65).fill(''), used = new Array(65).fill(0), turn = 0;
@@ -200,7 +203,7 @@
   function gone(s, i) { s.a[i * N + 4] = 0; P.dirty(); }
   function unbox(s, i) { for (var k in RP.City.tiles) { var t = RP.City.tiles[k]; if (!t.stBoxes) continue; for (var j = t.stBoxes.length - 1; j >= 0; j--) { var b = t.stBoxes[j]; if (b.st === s && b.sti === i) { RP.W.drop(b); t.stBoxes.splice(j, 1); } } } }
   var REACH = { shelter: 2.4, news2: 0.95, news1: 0.7, bench: 1, parkbench: 1.1, cart1: 1.5, cart0: 0.95, bags1: 1, bags2: 0.9, bags0: 0.7, bike: 0.5, guard: 1.1, guardHoop: 1.1, planter1: 0.5, planter0: 0.45, planter2: 0.45, link: 0.4 };
-  B.hit = function (x, z, r, speed, dx, dz, y) {
+  B.hit = function (x, z, r, speed, dx, dz, y, by) {
     var out = null, L = []; P.near(x, z, r + 2.5, function (s, i, d) { var m = P.models[s.a[i * N + 7]], b = BREAK[m.name]; if (s.key === 'loose' || !b || s.a[i * N + 4] <= 0 || s.a[i * N + 8] > 1900 && m.name !== 'bike') return; if (d > r + (REACH[m.name] || 0.25) || y != null && y > s.a[i * N + 1] + m.cy * 2.1) return; L.push([s, i, m.name, b]); });
     var dl = Math.hypot(dx || 0, dz || 0) || 1; dx = (dx || 0) / dl; dz = (dz || 0) / dl;
     L.forEach(function (q) {
@@ -213,14 +216,20 @@
       else if (b[0] === 'glass') { var g = P.id.shelterBare; if (a[w + 7] === g) return; a[w + 7] = g; P.dirty(); for (k = 0; k < 10; k++) fx.puff(1, X + (hh(X, k, 3) - 0.5) * 4, Y + 0.6 + hh(Z, k, 4) * 1.6, Z, dx * 2, 0.4, dz * 2, 0.7, 0.05, 0, 9.8, 1); }
       else gone(s, i);
       unbox(s, i); if (b[3] !== 'cloth') for (k = 0; k < 2; k++) fx.puff(2, X, Y + 0.3, Z, px * 2, 0.6, pz * 2, 0.8, 0.25, 0.7, 0, 1);
-      RP.emit('broke', { kind: name, x: X, y: Y, z: Z, mat: b[3] }); out = out || { drag: 0, mat: b[3], solid: false }; out.drag = Math.min(0.85, out.drag + b[2]); out.mat = b[3];
+      RP.emit('broke', { kind: name, pos: new THREE.Vector3(X, Y, Z), by: by || null, mat: b[3] }); out = out || { drag: 0, mat: b[3], solid: false }; out.drag = Math.min(0.85, out.drag + b[2]); out.mat = b[3];
     });
     return out;
   };
   function topple(a, w, yaw, slow, rest) { var L = throwIt(a, w, 0, 0, 0, 0, 0); L.fall = slow; L.va = 0.5 / slow; L.end = rest; LS.a[L.o + 9] = yaw; L.vx = L.vz = 0; }
+  function shot(x, y, z, dx, dz, by) { return B.hit(x, z, 0.12, 30, dx, dz, y, by); }
+  // cars: a circle at whichever end goes first, before the car itself bumps into the boxes (cars step after us)
+  function cars() {
+    var L = RP.Vehicles && RP.Vehicles.list; if (!L) return;
+    for (var i = 0; i < L.length; i++) { var v = L[i], q = v.v || 0, sp = Math.abs(q); if (sp < 1.4 || v.props || !v.ty || v.ty.water || v.pos.y > 1.5) continue; var s = Math.sin(v.yaw), c = Math.cos(v.yaw), d = q < 0 ? -1 : 1, e = v.ty.len / 2 - v.ty.wid / 2 + 0.25 + sp / 60, r = B.hit(v.pos.x + s * d * e, v.pos.z + c * d * e, v.ty.wid / 2 + 0.1, sp, s * d, c * d, null, v.driver || null); if (r && r.drag) v.v = q * (1 - r.drag); }
+  }
   B.moving = function () { return loose.length; };
   B.step = function (dt) {
-    var i, k, a = LS && LS.a;
+    var i, k; cars(); var a = LS && LS.a;
     if (loose.length) { P.dirty(); for (i = loose.length - 1; i >= 0; i--) {
       var L = loose[i], o = L.o; if (L.fall) { L.va += Math.sin(Math.max(0.12, L.lean)) * 9 / L.fall * dt; L.lean += L.va * dt; if (L.lean >= L.end) { L.lean = L.end; if (L.va > 0.7) { L.va *= -0.18; } else { a[o + 8] = 2000 + L.lean; loose.splice(i, 1); continue; } } a[o + 8] = 2000 + Math.max(0.02, L.lean); continue; }
       L.vy -= 9.8 * dt; a[o] += L.vx * dt; a[o + 1] += L.vy * dt; a[o + 2] += L.vz * dt; a[o + 3] += L.spin * dt; L.lean += L.tip * dt;
@@ -235,10 +244,9 @@
   var steamAt = 0, _l = new THREE.Vector3();
   B.frame = function (dt, sdt) {
     now += dt; var R = RP.R, e = P.eyeU.value, C = RP.City, k, t, i; nameAt -= dt; if (nameAt <= 0) { nameAt = 0.5; names(e.x, e.z); }
-    if (RP.W && RP.W.grid) for (k in C.tiles) if (C.tiles[k].stWait) { t = C.tiles[k]; solids(t, P.sets['prop ' + k], P.sets['tree ' + k]); break; }
     if ((steamAt -= dt) < 0) { steamAt = 0.22; for (k in C.tiles) { t = C.tiles[k]; if (t.stSteam) for (i = 0; i < t.stSteam.length; i += 3) if (Math.hypot(t.stSteam[i] - e.x, t.stSteam[i + 2] - e.z) < 220) fx.puff(0, t.stSteam[i], t.stSteam[i + 1], t.stSteam[i + 2], 0.5 + Math.random() * 0.5, 1.7 + Math.random() * 0.6, 0.3 + Math.random() * 0.3, 4.2, 0.24, 0.55, -0.05, 0.9); } }
     if (!fMesh) return; fMesh.visible = (fx.until || 0) > now; fx.mat.uniforms.uT.value = now; if (fA.dirt) { fA.dirt = false; fA.needsUpdate = fB.needsUpdate = fC.needsUpdate = true; }
     var s = R.sun, h = R.hemi || R.amb, n = RP.night || 0; _l.set(1, 1, 1).multiplyScalar(0.12 + 0.5 * (1 - n)); if (s && s.color) _l.multiply(new THREE.Vector3(0.6 + s.color.r * 0.4, 0.6 + s.color.g * 0.4, 0.6 + s.color.b * 0.4)); fx.mat.uniforms.uL.value.copy(_l);
   };
-  B.init = function () { hh = RP.Flora.hash; RP.City.on('tile', tile); RP.City.on('drop', drop); };
+  B.init = function () { hh = RP.Flora.hash; RP.City.on('tile', tile); RP.City.on('drop', drop); RP.City.on('near', function (t) { solids(t, P.sets['prop ' + t.k], P.sets['tree ' + t.k]); }); RP.City.on('far', far); };
 })();
