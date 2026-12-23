@@ -146,6 +146,28 @@
     }
     r.setRenderTarget(old); r.autoClear = ac;
   }
+  // Famous buildings stand in front of one another and of the ordinary ones, and each has a long shader. So those near you are drawn twice, like the
+  // walls (facade.js): first only how far away they are, then the picture, once a pixel. At Times Square that is a third of the frame. The screens
+  // there come before the walls they hang on. Called once a frame; a landmark that goes takes its twin with it
+  var first = null, box = new T.Box3();
+  L.first = function () {
+    var M = RP.Landmarks, i, m, f, c = R.camera.position; if (!M || !M.root || !M.mat) return;
+    if (!first) {
+      var own = { uniforms: {}, vertexShader: '', fragmentShader: '' }; M.mat.onBeforeCompile(own);   // (the list of who is seen from near is theirs)
+      first = L.firstMat = new T.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2, fog: false }); first.side = M.mat.side; first.customProgramCacheKey = function () { return 'gb-landmark-first'; };
+      var n = own.uniforms.uNear.value.length / 4; first.onBeforeCompile = function (s) {
+        s.uniforms.uNear = own.uniforms.uNear; s.uniforms.uFarP = own.uniforms.uFarP;
+        s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aS; uniform vec4 uNear[' + n + ']; uniform float uFarP;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (mod(floor(aS.w * 0.5), 2.0) > 0.5 && uNear[int(aS.z + 0.5) / 4][int(aS.z + 0.5) % 4] > 0.5) transformed = vec3(0.0, -50.0, 0.0);').replace('#include <project_vertex>', '#include <project_vertex>\n' + M.SQUEEZE);
+      };
+    }
+    for (i = 0; i < M.root.children.length; i++) {
+      m = M.root.children[i]; if (m.material !== M.mat || m.name === 'landmarks memorial') continue; f = m.userData.first;   // (the memorial's pit is cut out of the ground first of all: fidi.js)
+      if (!f) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); f = m.userData.first = new T.Mesh(m.geometry, first); f.matrixAutoUpdate = false; f.renderOrder = -5; f.name = 'landmarks first'; m.add(f); }
+      f.visible = box.copy(m.geometry.boundingBox).distanceToPoint(c) < 220;
+    }
+    if (RP.Screens && RP.Screens.mesh) RP.Screens.mesh.renderOrder = -2;
+  };
   // the light of the moment, for what the shaders work out themselves (mirrored streets, rooms): called by RP.Sky.update
   L.light = function (sun, up) {
     var D = R.sunDir, c = sun.color, k = sun.intensity, U = L.U, d = U.uSunDir.value, s = U.uSunC.value, u = U.uSkyC.value;

@@ -14,6 +14,6 @@
     load: function () { return Promise.all([RP.Scans.load(), RP.Scans.loadRooms(), RP.Facade.load(), RP.Sky.load(), RP.Ground.load()]); },
     init: function () { RP.Facade.init(); RP.Ground.init(); RP.Night.init(); RP.Sky.update(0); },
     step: function (dt) { var was = Math.floor(K.h); K.h += dt * K.rate; if (K.h >= 24) { K.h -= 24; K.day++; } if (Math.floor(K.h) !== was) RP.emit('hour', Math.floor(K.h)); },
-    frame: function (dt) { RP.windU.value += dt; RP.wetU.value = RP.Weather.wet; RP.Ground.time.value = RP.windU.value; RP.Ground.gutters(RP.CityLight.now); RP.Sky.update(dt); }
+    frame: function (dt) { RP.windU.value += dt; RP.wetU.value = RP.Weather.wet; RP.Ground.time.value = RP.windU.value; RP.Ground.gutters(RP.CityLight.now); RP.CityLight.first(); RP.Sky.update(dt); }
   });
 })();
