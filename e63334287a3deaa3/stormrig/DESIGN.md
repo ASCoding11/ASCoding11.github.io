@@ -130,6 +130,11 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Weapons are made to be seen from behind.** The arm that fires is out to the side, clear of the helmet, and the flash at the hand is a small star with
   needles, not a ball of light. The Big Light's camera stands well to the side (`beam` in cam.js); the beam widens on its way, lights the sea it
   runs over (`along`) and boils it where it goes in. The last blow against the Breakwater is seen from beside the hero (`BW.fromSide`): the beam is locked on the lamp by then.
+* **Foam is a picture of foam** (`assets/fx/foam.webp`, made by `tools/fx/foam.py`: two and a half million flecks carried about by welling water, which pile up into
+  streaks, nets and torn patches). The sea lays it over itself in three sizes and takes the strongest, each stronger in its own places, never the average: averaged, any
+  picture turns into the same even net. Close up the fine one tears holes into the others. No milky film over clean water, or it reads as plastic.
+* **Splashes are thrown water**, not puffs: `F.splash` (a person is about .3, a boat 2) and `F.surge` (the giant's) are a crown, a jet that hangs and falls, drops, mist and a patch of foam
+  that stays. Their picture stands up the way it flies.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands.
 * **Lamps in the mine throw shadows** on Medium and High (`R.lampShadow`), one lamp at a time, because each means drawing the rock in its beam once more. In
   chapter 2 it is the Kettle's own. In chapter 1 it is the lamp of whichever guard is nearest (`SR.Guard.lamp`), so when he looks at Kit, Kit is lit and
