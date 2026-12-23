@@ -181,6 +181,7 @@
       combat
       shore
       inside
+      escape
       player
       camera
       ai
