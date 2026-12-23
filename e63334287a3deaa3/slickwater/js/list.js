@@ -204,6 +204,7 @@
       sets/under
       sets/wedding
       city/yards
+      city/rooftops
       city/edges
       city/play
       es/yards`,
