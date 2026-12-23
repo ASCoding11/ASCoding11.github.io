@@ -22,7 +22,7 @@ The City counted its street trees in 2015: 25,000 below 59th Street, their kind 
 3. `crowns.py` finds the crowns: high enough, green, with leaves that let light through, not a house. A counted street tree takes the crown over it; every other top is a tree of its own.
 4. `alltrees.py` makes the list: 54,000 crowns; 700 that are gone since are left out; small ones the count or a park's map knows and the photographs still show green come in, and 1,100 young ones on the sidewalks.
    A tree nobody has named gets a kind that fits its height, its shape and its place (back yards here are mostly tree of heaven, which has the locust's feathered leaf).
-5. `tools/city/treesbin.py` writes them to `assets/city/trees.bin` (54,000 trees, 266 KB). The streets, the yards and the parks all draw from it (`js/city/worker.js`, `js/city/parks.js`).
+5. `tools/city/treesbin.py` writes them to `assets/city/trees.bin` (53,000 trees, 263 KB; a crown that leans out over the roadway is given a trunk at the curb, and what grows on the High Line or on roofs is left out). The streets, the yards and the parks all draw from it (`js/city/worker.js`, `js/city/parks.js`).
 
 Checked by eye against the photographs at five places, from Turtle Bay's gardens to Seward Park. What it can't do: tell a tree from the one that grew into it, or see a tree under a bigger one.
 

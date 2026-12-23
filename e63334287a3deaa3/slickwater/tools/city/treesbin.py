@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-assets/city/trees.bin: every tree south of 59th Street as it stands: place, kind, height, how wide its crown is.   python3 -B tools/city/treesbin.py <trees.npy>
+assets/city/trees.bin: every tree south of 59th Street as it stands: place, kind, height, how wide its crown is.   python3 -B tools/city/treesbin.py <trees.npy> <folder>
+(<folder>: the ground as a picture: node -e "require('./tools/yards/ground')('<folder>')")
 
 Where they come from: the public laser scan of New York of 2017 (NOAA data set 9306, see tools/photos/scan.py) shows every crown with its
 height; infrared aerial photographs of 2022 to 2025 (NAIP) show which are still green and what has been planted since; the City's count of
@@ -40,7 +41,37 @@ def parky(x, z):
     return False
 
 
-T = np.load(sys.argv[1]); out = b''; n = own = old = k = 0
+def settled(T, folder):
+    """The scan knows where a crown is, not its trunk: over a street crowns lean out, up to six metres. A tree whose middle lies over the roadway stands at the nearest place
+    beside it; what grows up on the High Line, in the river or on a roof is left out (those draw their own), and of two that end up as one the taller stays."""
+    from scipy.ndimage import distance_transform_edt; from scipy.spatial import cKDTree; import re
+    g = json.loads(open(folder + '/ground.json').read(120).split(',"props"')[0] + '}'); K = np.fromfile(folder + '/ground.bin', np.uint8).reshape(g['H'], g['W']); gx, gz = g['X0'], g['Z0']; j0 = int(NORTH - gz) - 40; K = K[j0:]
+    ok = np.isin(K, [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17]); D, (J, I) = distance_transform_edt(~ok, return_indices=True); out = []; c = dict(moved=0, line=0, roof=0, far=0, twice=0)
+    HL = [list(map(float, q.split(','))) for q in re.findall(r'\[(-?[\d.]+, -?[\d.]+, [\d.]+)\]', re.search(r'L\.highLine = \[(.*?)\];', open(ROOT + 'js/city/landmarks/uptown.js').read(), re.S)[1])]
+    def on(x, z):
+        for a, b in zip(HL, HL[1:]):
+            dx, dz = b[0] - a[0], b[1] - a[1]; t = min(1., max(0., ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz)))
+            if math.hypot(x - a[0] - t * dx, z - a[1] - t * dz) < a[2] + t * (b[2] - a[2]) + .3: return True
+        return False
+    for t in T:
+        x, z = float(t[0]), float(t[1]); i, j = int(x - gx), int(z - gz) - j0
+        if not (0 <= i < g['W'] and 0 <= j < len(K)): continue
+        k, d = K[j, i], D[j, i]
+        if -960 < x < -780 and on(x, z): c['line'] += 1; continue
+        if d == 0 or parky(x, z): out.append(np.array(t)); continue
+        if k not in (0, 2) and d > 2.3: c['roof'] += 1; continue
+        if d > 8: c['far'] += 1; continue
+        a, b = I[j, i] + gx + .5, J[j, i] + j0 + gz + .5; l = math.hypot(a - x, b - z) or 1.; t = np.array(t); t[0], t[1] = a + (a - x) / l * .5, b + (b - z) / l * .5
+        if not ok[int(t[1] - gz) - j0, int(t[0] - gx)]: t[0], t[1] = a, b
+        c['moved'] += 1; out.append(t)
+    out = np.array(out); q = cKDTree(out[:, :2]); gone = set()
+    for a, b in sorted(q.query_pairs(2.)):
+        if a in gone or b in gone: continue
+        gone.add(a if out[a, 2] < out[b, 2] else b); c['twice'] += 1
+    print(len(T), 'trees:', c); return out[[i for i in range(len(out)) if i not in gone]]
+
+
+T = settled(np.load(sys.argv[1]), sys.argv[2]); out = b''; n = own = old = k = 0
 for f in sorted(glob.glob(ROOT + 'assets/city/t/*.bin')):
     tx, tz = map(int, os.path.basename(f)[:-4].split('_')); x0, z0 = tx * 256, tz * 256
     if z0 + 256 <= NORTH or z0 + 256 > Z1 or x0 + 256 > X1 or x0 < X0 - 60: continue
