@@ -139,7 +139,7 @@
       if (o.driver) { o.mine = true; o.away = 0; continue; }
       // one left standing in the road is gone after 10 s out of sight (one you have driven keeps until you are well away)
       o.away = visible(o.pos.x, o.pos.y, o.pos.z) || o.pos.distanceTo(p.pos) < (o.mine ? 90 : 25) ? 0 : (o.away || 0) + dt;
-      if (o.away > 10) { RP.Vehicles.remove(o); TR.left.splice(i, 1); continue; }
+      if (o.away > (timed() ? 2 : 10)) { RP.Vehicles.remove(o); TR.left.splice(i, 1); continue; }
       if (o.pos.distanceTo(p.pos) > 220 && !visible(o.pos.x, o.pos.y, o.pos.z)) { RP.Vehicles.remove(o); TR.left.splice(i, 1); }
     }
     // arrive: ahead of or behind the player along the road, out of sight
@@ -175,6 +175,16 @@
     t.who = who;
     return gap;
   }
+  // is anybody driving toward this car in the other lane, near enough to meet while it is out there? (the player from further off: they come fast)
+  function oncoming(v, t, blk) {
+    var P = RP.G.player, mine = P && P.vehicle;
+    return RP.Vehicles.list.some(function (o) {
+      if (o === v || o === blk || o.ty.water || o.dead || Math.abs(o.v) < 1 || Math.abs(o.pos.y - v.pos.y) > 12) return false;
+      var far = o === mine ? 150 : 80; if (Math.hypot(o.pos.x - v.pos.x, o.pos.z - v.pos.z) > far) return false;
+      var s = sOf(o.pos.x, o.pos.z), d = (s - t.s) * t.dir;
+      return d > -4 && d < far && Math.cos(o.yaw - at(s, _q).yaw) * t.dir * Math.sign(o.v) < -0.2;
+    });
+  }
   TR.step = function (v, dt) {
     var t = v.traffic, V = RP.Vehicles, p = RP.G.player;
     t.s = sOf(v.pos.x, v.pos.z, segOf(t.s) - 2, segOf(t.s) + 2);
@@ -186,6 +196,7 @@
       if (Math.abs(v.v) < 1.2) { TR.eject(v, t.from); return; }
       seat(v, t, dt); return;
     }
+    if (t.knockT > 0) { t.knockT -= dt; V.drive(v, dt, Math.abs(v.v) > 0.5 ? -Math.sign(v.v) : 0, 0, Math.abs(v.v) < 3); v.hit = 0; seat(v, t, dt); return; }
     // lane target: a point ahead along the road, further at speed
     // overtaking a car stopped in the lane (abandoned or parked): out into the other lane until past it
     t.passT = Math.max(0, (t.passT || 0) - dt);
@@ -201,8 +212,13 @@
     var blk = t.who ? t.whoObj : null;
     if (gap < 10 && blk && blk.ty && Math.abs(blk.v) < 0.5 && t.passT <= 0) {
       t.blockT = (t.blockT || 0) + dt;
-      if (t.blockT > (blk.traffic ? 5 : 2)) { t.passing = blk; t.passT = 6; t.blockT = 0; t.backT = gap < 2 ? 1.1 : 0; }
+      if (t.blockT > (blk.traffic ? 5 : 2) && !oncoming(v, t, blk)) { t.passing = blk; t.passT = 6; t.blockT = 0; t.backT = gap < 2 ? 1.1 : 0; }
     } else if (t.passT <= 0) t.blockT = 0;
+    // somebody comes the other way after all, and we are not beside it yet: back in and wait
+    if (t.passT > 0 && t.passing && (t.lookT = (t.lookT || 0) - dt) <= 0) {
+      t.lookT = 0.25; var px = t.passing.pos.x - v.pos.x, pz = t.passing.pos.z - v.pos.z;
+      if (px * Math.sin(v.yaw) + pz * Math.cos(v.yaw) > v.ty.len / 2 + t.passing.ty.len / 2 && oncoming(v, t, t.passing)) { t.passT = 0; t.passing = null; t.blockT = 0; }
+    }
     if (t.passT > 0) want = Math.min(want, 7);
     if (t.backT > 0) {
       t.backT -= dt;
@@ -218,7 +234,7 @@
     V.drive(v, dt, thr, M.clamp(err * 2.4, -1, 1), want < 0.3 && sp < 0.6);
     V.hitPeople(v);
     // a hard knock (the player's car, a wall) or a long hold-up: an annoyed driver gives up and leaves the car
-    if (v.hit > 6) { t.panic = 1; t.from = v.pos.clone(); }
+    if (v.hit > 6) TR.hit(v, v.pos.clone(), true);
     v.hit = 0;
     t.stuck = sp < 0.5 && gap === Infinity ? t.stuck + dt : 0;
     if (t.stuck > 8 && !visible(v.pos.x, v.pos.y, v.pos.z)) { despawn(v); return; }
@@ -246,5 +262,11 @@
     a.root.rotation.y = v.ryaw;
   };
   // a bullet in the bodywork: the driver panics
-  TR.hit = function (v, from) { if (v.traffic) { v.traffic.panic = 1; v.traffic.from = from; } };
+  // (a ram in a driving job: they brake for a moment and drive on, so no empty car is left across a timed run)
+  TR.hit = function (v, from, ram) {
+    var t = v.traffic; if (!t) return;
+    if (ram && timed()) { t.knockT = 1; return; }
+    t.panic = 1; t.from = from;
+  };
+  function timed() { var m = RP.G.mission; return !!(m && m.def.ride); }
 })();

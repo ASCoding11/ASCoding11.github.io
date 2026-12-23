@@ -48,19 +48,35 @@ const HELP = () => {
     end() { t.step(80); const s = document.querySelector('.screen:not([hidden])'); return { screen: s && s.id, title: document.getElementById('resTitle').textContent, rows: document.getElementById('resRows').innerText.replace(/\s+/g, ' '), next: document.getElementById('resNext').hidden ? '' : document.getElementById('resNext').textContent }; }
   };
 };
-const race = async (b, id, o, max) => {
-  const p = await page(b); await p.evaluate(HELP);
+const race = async (b, id, o, max, seed) => {
+  // (a seed makes the traffic the same every time)
+  const p = await page(b, seed ? { init: s => { Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }, arg: seed } : {}); await p.evaluate(HELP);
   const r = await p.evaluate(([id, o, max]) => {
     const t = window.__RP__; t.start(id); const m = RP.G.mission, P = RP.G.player, q = { gates: m.gates.length }; RP._noDraw = true; if (m.def.water) J.walk(31, 52, 1.6, () => RP.Vehicles.near(P), 60 * 30, [[34, 52]]); J.enter(); q.in = !!P.vehicle; t.step(3); q.step = m.step; if (!P.vehicle) return Object.assign(q, { near: RP.Vehicles.list.map(v => [v.type, +v.pos.distanceTo(P.pos).toFixed(1), +(v.pos.y - P.pos.y).toFixed(1)]).sort((a, b) => a[1] - b[1]).slice(0, 3) });
     const g = m.gates.map(g => [g.x, g.z]), v = P.vehicle, line = m.def.water ? [[v.pos.x, v.pos.z]].concat(g, [[g[g.length - 1][0] * 2 - g[g.length - 2][0], g[g.length - 1][1] * 2 - g[g.length - 2][1]]]) : RP.map.driveLine.filter(a => a[0] > v.pos.x - 20 || a[1] < -90).map(a => [a[0], a[1]]);
     q.ticks = J.drive(line, max, o); q.gi = m.gi; q.jam = (J.jam || []).slice(0, 6); q.at = [v.pos.x, v.pos.z, v.hp].map(Math.round); q.clock = document.getElementById('clock').textContent; RP._noDraw = false; q.end = J.end(); q.rec = RP.save.done[id]; q.stored = JSON.parse(localStorage.getItem('blacktie:save') || '{}').done; return q;
   }, [id, o, max]);
-  console.log(id, JSON.stringify(r)); ok(r.in && r.step === 1, id + ': the ride is there and starts the clock', r);
+  console.log(id, seed || '', JSON.stringify(r)); await p.context().close(); ok(r.in && r.step === 1, id + ': the ride is there and starts the clock', r);
   ok(r.gi === r.gates && r.end && r.end.screen === 'results' && r.end.title === 'Job done' && r.end.next === 'Jobs', id + ': finished through every gate', r); ok(r.rec && r.rec.done && r.rec.best > 5 && r.stored[id].best === r.rec.best, id + ': the time is saved', r.rec); return r;
 };
 run({
   async sprint(b) { await race(b, 'job-sprint', { look: 7, gain: 0.35, gainS: 3, grip: 10 }, 60 * 90); },
-  async high(b) { await race(b, 'job-high', { look: 4.5, gain: 0.22, gainS: 3, grip: 6, traffic: true }, 60 * 170); },
+  // (ten evenings of traffic; SEEDS=n for another number)
+  async high(b) { for (let s = 1; s <= +(process.env.SEEDS || 10); s++) await race(b, 'job-high', { look: 4.5, gain: 0.22, gainS: 3, grip: 6, traffic: true }, 60 * 170, s); },
+  // a car or launch that is wrecked, under water or left behind ends the job at once, says why and offers another go
+  async wreck(b) {
+    for (const [id, how, why] of [['job-sprint', 'shot', 'The car is wrecked.'], ['job-high', 'shot', 'The car is wrecked.'], ['job-launch', 'shot', 'The launch is wrecked.'], ['job-cases', 'shot', 'The launch is wrecked.'], ['job-sprint', 'before', 'The car is wrecked.'], ['job-sprint', 'sea', 'The car went into the water.'], ['job-high', 'left', 'You left the car behind.']]) {
+      const p = await page(b); await p.evaluate(HELP);
+      const r = await p.evaluate(([id, how]) => {
+        const t = window.__RP__, P = () => RP.G.player, q = {}; t.start(id); RP._noDraw = true; RP.G.guards.forEach(g => { g.hp = 0; g.alive = false; });
+        if (id === 'job-launch') J.walk(31, 52, 1.6, () => RP.Vehicles.near(P()), 60 * 30, [[34, 52]]); if (how !== 'before' && id !== 'job-cases') { J.enter(); t.step(60); q.in = !!P().vehicle; } else q.in = true;
+        const v = P().vehicle || RP.Vehicles.list.filter(v => !!v.ty.water === (id === 'job-cases')).sort((a, b) => a.pos.distanceTo(P().pos) - b.pos.distanceTo(P().pos))[0]; q.type = v.type;
+        if (how === 'sea') { v.pos.set(70, -2, 110); v.vy = 0; } else if (how === 'left') { J.tap('interact'); if (P().vehicle) J.tap('enter'); q.out = !P().vehicle; t.step(60 * 6); q.sub = document.getElementById('objective').innerText.replace(/\s+/g, ' '); t.step(60 * 9); } else for (let i = 0; i < 40 && !v.dead; i++) v.box.onHit({ x: v.pos.x, y: v.pos.y + 0.3, z: v.pos.z }, null, { dmg: 40 });
+        q.alive = P().alive; q.saved = !!RP.save.done[id]; t.step(180); RP._noDraw = false; q.over = RP.G.over; q.end = J.end(); q.first = document.querySelector('#results .row .btn:not([hidden])').textContent; document.getElementById('resRetry').click(); t.step(5); q.again = [RP.G.running, RP.G.over, RP.G.mission.step, RP.Vehicles.list.some(v => v.dead)]; return q;
+      }, [id, how]);
+      const n = id + ' ' + how; ok(r.in && r.alive, n + ': set up', r); ok(r.over && r.end.screen === 'results' && r.end.title === 'Job failed' && r.end.rows.includes(why) && !r.saved, n + ': ends within three seconds and says why', r); ok(r.first === 'Try again' && r.again.join() === 'true,false,0,false', n + ': Try again comes first and works', r); if (how === 'left') ok(/Get back in the car: 1?\d s/.test(r.sub), n + ': a countdown first', r.sub); await p.context().close();
+    }
+  },
   async launch(b) { await race(b, 'job-launch', { look: 8, gain: 0.5, gainS: 2.4, grip: 6 }, 60 * 170); },
   async hold(b) {
     // a save from before the jobs: the missions keep their results, and a wave held is kept even if you quit

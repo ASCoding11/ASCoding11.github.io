@@ -94,7 +94,7 @@
     'Find the three cases': 'Busca los tres maletines', 'In any order. The marker leads to the nearest.': 'En cualquier orden. El marcador te lleva al más cercano.', '{n} of 3': '{n} de 3', 'Leave on the launch': 'Vete en la lancha', 'It is at the pier': 'Está en el muelle',
 
     // ---------------- results and pause ----------------
-    'Mission complete': 'Misión completada', 'Mission failed': 'Misión fallida', 'Job done': 'Trabajo hecho', 'Job failed': 'Trabajo fallido', 'Yes': 'Sí', 'No': 'No',
+    'Mission complete': 'Misión completada', 'Mission failed': 'Misión fallida', 'Job done': 'Trabajo hecho', 'Job failed': 'Trabajo fallido', 'Try again': 'Intentar otra vez', 'The car is wrecked.': 'El auto quedó destrozado.', 'The car went into the water.': 'El auto cayó al agua.', 'The launch is wrecked.': 'La lancha quedó destrozada.', 'You left the car behind.': 'Dejaste el auto atrás.', 'You left the launch behind.': 'Dejaste la lancha atrás.', 'Get back in the car: {n} s': 'Vuelve al auto: {n} s', 'Get back in the launch: {n} s': 'Vuelve a la lancha: {n} s', 'Yes': 'Sí', 'No': 'No',
     'Play again': 'Jugar otra vez', 'Retry': 'Reintentar', 'Retry from checkpoint': 'Reintentar desde el punto de control', 'Next mission': 'Siguiente misión', 'Title': 'Inicio',
     'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart from checkpoint': 'Volver al punto de control', 'Quit to title': 'Salir al inicio', 'Checkpoint': 'Punto de control',
 

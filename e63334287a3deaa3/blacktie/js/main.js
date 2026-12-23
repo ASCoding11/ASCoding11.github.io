@@ -129,7 +129,9 @@
   });
   RP.on('guardDown', function (g, info) { if (info && info.takedown) Run.stats.takedowns++; });
   RP.on('playerDead', function () { RP.after(2.6, function () { finish(false); }); });
-  function finish(won) {
+  // a job that can't be finished any more ends there and then: why is one line for the results
+  Run.fail = function (why) { finish(false, why); };
+  function finish(won, why) {
     if (G.over) return;
     G.over = true; if (won) forget();
     var mm = G.mission, d = mm.def;
@@ -143,8 +145,10 @@
     $('resName').textContent = d.title;
     $('resRows').innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + (r[1] === true ? 'Yes' : r[1] === false ? 'No' : r[1]) + '</b></div>'; }).join('');
     if (!won && !d.job && d.tips) { var tp = d.tips[Run.tip = ((Run.tip == null ? -1 : Run.tip) + 1) % d.tips.length]; $('resRows').innerHTML = '<p class="tip">' + RP.t(tp) + '</p>'; }
+    if (why) $('resRows').innerHTML = '<p class="tip">' + RP.t(why) + '</p>' + $('resRows').innerHTML;
     if (RP.Locker) RP.Locker.finished(won, d, mm, !mm.from, $('resRows').parentNode);
-    $('resRetry').textContent = won ? 'Play again' : (Run.cp ? 'Retry from checkpoint' : 'Retry');
+    $('resRetry').textContent = won ? 'Play again' : (Run.cp ? 'Retry from checkpoint' : d.job ? 'Try again' : 'Retry');
+    $('resNext').parentNode.insertBefore($(won ? 'resNext' : 'resRetry'), $(won ? 'resRetry' : 'resNext'));   // (the one you most likely want comes first)
     $('resRetry').onclick = function () { Run.start(mm.id, won ? 0 : (Run.cp || 0)); };
     // after the last mission, a job or free roam there are always the jobs to go on to
     var nx = won && !d.free && !d.job ? nextMission(d.id) : null; $('resNext').hidden = !won && !d.job; $('resNext').textContent = nx ? 'Next mission' : 'Jobs'; $('resNext').classList.toggle('primary', won); $('resRetry').classList.toggle('primary', !won);

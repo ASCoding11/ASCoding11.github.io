@@ -2,7 +2,7 @@
  * Jobs (RP.Jobs): short pieces of work on the Amalfi map to play again for a better medal. Each is registered like a
  * mission (missions.js) with `job: true` and also has: kind (the line over its name), score(m) (seconds, to a tenth, or
  * a count when `more` is set), medals [gold, silver, bronze], lost (the results heading when it ends badly) and clear()
- * (takes its own scenery away). The best is kept in the save beside the missions': done[id] = { done, best }.
+ * (takes its own scenery away) and ride ('car' or 'boat': what it can't be finished without; see watch). The best is kept in the save beside the missions': done[id] = { done, best }.
  */
 (function () {
   'use strict';
@@ -36,8 +36,27 @@
   function clear() { own.forEach(function (o) { RP.R.scene.remove(o); }); own = []; }
   function add(o) { RP.R.scene.add(o); own.push(o); return o; }
   function job(d) {
+    if (d.ride) d.steps.forEach(function (s) { var was = s.check; s.check = function (m, dt) { var done = was(m, dt); if (!done) watch(m, dt); return done; }; });
     d.job = true; d.clear = clear; d.rate = d.rate || rate; d.score = d.score || score; d.reinforce = d.reinforce || false;
     RP.missions.register(d);
+  }
+
+  // What a job is done in (`ride`: 'car' or 'boat') must stay usable: once it is wrecked, under water or left behind, the
+  // job can't be finished, so it ends there with the reason and Try again, instead of running on with a dead engine.
+  var LEFT = 15;                                        // seconds on foot, once the clock runs, before the ride counts as left
+  function pier() { return RP.Vehicles.list.filter(function (v) { return v.ty.water; }); }
+  function watch(m, dt) {
+    var P = RP.G.player, boat = m.def.ride === 'boat', v; if (!P.alive || RP.G.over) return;
+    var inside = !!P.vehicle && !!P.vehicle.ty.water === boat; if (inside) m.mine = P.vehicle;
+    v = m.mine; if (!v && boat) { var all = pier(); v = all.filter(function (b) { return !b.dead; })[0] || all[0]; }
+    m.goneT = v && v.dead ? (m.goneT || 0) + dt : 0;      // (a moment to see what happened)
+    if (m.goneT > 0.9) return RP.Run.fail(boat ? 'The launch is wrecked.' : v.flooded ? 'The car went into the water.' : 'The car is wrecked.');
+    if (m.t0 == null || m.def.id === 'job-cases') return;
+    var st = m.def.steps[m.step], foot = inside ? 0 : (m.foot || 0) + dt, n = Math.ceil(LEFT - foot); m.foot = foot;
+    if (foot > LEFT) return RP.Run.fail(boat ? 'You left the launch behind.' : 'You left the car behind.');
+    if (foot > 1.5 && n !== m.footN) { m.footN = n; RP.HUD.objective(st.text, RP.t(boat ? 'Get back in the launch: {n} s' : 'Get back in the car: {n} s', { n: n })); }
+    if (!foot && m.footN) { m.footN = 0; RP.HUD.objective(st.text, st.sub); }
+    if (foot > 1.5 && v) RP.G.objPos = (RP.G.objPos || new T.Vector3()).set(v.pos.x, v.pos.y + 1.4, v.pos.z);
   }
 
   // ------------------------------------------------------------------ gates: two posts across the way, the next one gold
@@ -60,12 +79,12 @@
   function light(m) { m.gates.forEach(function (g, i) { g.o.visible = i >= m.gi && i < m.gi + 3; g.o.userData.paint.forEach(function (p) { p.material = i === m.gi ? MAT.next : MAT.later; }); }); }
   // one step for the whole run: through every gate in order
   function gates(m, dt, count) {
-    var p = RP.G.player, g = m.gates[m.gi]; tick(m); if (!m.water) RP.missions.stranded(m, dt);
+    var p = RP.G.player, g = m.gates[m.gi]; tick(m);
     if (Math.hypot(g.x - p.pos.x, g.z - p.pos.z) < g.r && Math.abs(g.y - p.pos.y) < 5) {
       m.gi++; if (m.gi >= m.gates.length) return true;
       RP.Audio.ui('ok'); light(m); g = m.gates[m.gi]; RP.HUD.objective(m.def.steps[m.step].text, RP.t(count, { n: m.gi, m: m.gates.length }));
     }
-    if (!m.spare) RP.G.objPos = (RP.G.objPos || new T.Vector3()).set(g.x, g.y + 1.6, g.z);
+    RP.G.objPos = (RP.G.objPos || new T.Vector3()).set(g.x, g.y + 1.6, g.z);
     return false;
   }
   function begin(m) { m.t0 = RP.G.time; m.gi = 0; light(m); RP.Audio.ui('objective'); }
@@ -76,18 +95,18 @@
   }
   function roadGate(m, r) { m.gates.push({ x: r.x, z: r.z, y: r.y, r: 6.5, o: gate(r.x, r.z, r.y, r.yaw, 4, false) }); }
   // the car on the road, and the player a step from its door
-  function car(x) {
+  function car(m, x) {
     var r = road(x); r.x -= Math.cos(r.yaw) * 1.7; r.z += Math.sin(r.yaw) * 1.7;   // (in the right-hand lane)
-    RP.Vehicles.spawn('spider', r.x, r.z, r.yaw, '#1c2a3f', r.y); var p = RP.G.player, X = r.x + Math.cos(r.yaw) * 2.2 - Math.sin(r.yaw) * 0.6, Z = r.z - Math.sin(r.yaw) * 2.2 - Math.cos(r.yaw) * 0.6;
+    m.mine = RP.Vehicles.spawn('spider', r.x, r.z, r.yaw, '#1c2a3f', r.y); var p = RP.G.player, X = r.x + Math.cos(r.yaw) * 2.2 - Math.sin(r.yaw) * 0.6, Z = r.z - Math.sin(r.yaw) * 2.2 - Math.cos(r.yaw) * 0.6;
     p.pos.set(X, W.ground(X, Z, r.y + 1).y, Z); p.yaw = r.yaw; RP.Cam.reset(p);
   }
   var DRIVE = { keys: 'E by the door. W and S drive, A and D steer, Space is the handbrake. The clock starts when you get in.', pad: 'Y by the door. The left stick drives and steers, A is the handbrake. The clock starts when you get in.', touch: 'Tap Drive by the door. The left thumb steers; Go and Brake are on the right. The clock starts when you get in.' };
 
   job({
-    id: 'job-sprint', kind: 'Road run', title: 'Harbour Sprint', where: 'Amalfi to the viaduct', atmos: 'afternoon',
+    id: 'job-sprint', kind: 'Road run', title: 'Harbour Sprint', where: 'Amalfi to the viaduct', ride: 'car', atmos: 'afternoon',
     blurb: 'An empty road, a Brezza Spider and nobody chasing you. Climb from the waterfront, through the first tunnel and past the belvedere, and stop the clock at the viaduct.',
     start: { x: 46, z: 21, y: 3.6, yaw: Math.PI / 2 }, alert: false, loadout: { corsa: 30, _start: 'corsa' }, medals: [34, 41, 55],
-    setup: function (m) { m.gates = []; car(50); [100, 170, 240, 310, 380, 450, 520, 590, 660, 730, 800, 862].forEach(function (x) { roadGate(m, road(x)); }); m.gi = 0; light(m); },
+    setup: function (m) { m.gates = []; car(m, 50); [100, 170, 240, 310, 380, 450, 520, 590, 660, 730, 800, 862].forEach(function (x) { roadGate(m, road(x)); }); m.gi = 0; light(m); },
     steps: [
       { text: 'Get in the Spider', sub: DRIVE, at: V(50, 19.3, 4), check: function () { return !!RP.G.player.vehicle; } },
       { text: 'Drive through every gate', sub: 'The gold flags are next', enter: begin, check: function (m, dt) { return gates(m, dt, '{n} of {m} gates'); } }
@@ -95,11 +114,11 @@
   });
 
   job({
-    id: 'job-high', kind: 'Road run', title: 'The High Road', where: 'Viaduct to the far piazzetta', atmos: 'golden', traffic: true,
+    id: 'job-high', kind: 'Road run', title: 'The High Road', where: 'Viaduct to the far piazzetta', ride: 'car', atmos: 'golden', traffic: true,
     blurb: 'Over the viaduct, through the second tunnel and down the hairpins into the next town, in the evening traffic.',
     start: { x: 880, z: 18, y: 32, yaw: Math.PI / 2 }, alert: false, loadout: { corsa: 30, _start: 'corsa' }, medals: [56, 68, 90],
     setup: function (m) {
-      m.gates = []; car(884); [950, 1020, 1090, 1160, 1230, 1310].forEach(function (x) { roadGate(m, road(x)); });
+      m.gates = []; car(m, 884); [950, 1020, 1090, 1160, 1230, 1310].forEach(function (x) { roadGate(m, road(x)); });
       // the street down into the town turns back on itself: every so many points of the line instead of by x
       var L = RP.map.driveLine, i0 = 0, d = 0; while (i0 < L.length && L[i0][0] <= 1376) i0++;
       for (var i = i0 + 1; i < L.length; i++) { d += Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]); if (d > 62 && i < L.length - 4 || i === L.length - 1) { d = 0; roadGate(m, { x: L[i][0], z: L[i][1], y: L[i][2], yaw: Math.atan2(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]) }); } }
@@ -112,7 +131,7 @@
   });
 
   job({
-    id: 'job-launch', kind: 'Boat run', title: 'Launch Circuit', where: 'Amalfi harbour and bay', atmos: 'afternoon', water: true,
+    id: 'job-launch', kind: 'Boat run', title: 'Launch Circuit', where: 'Amalfi harbour and bay', ride: 'boat', atmos: 'afternoon', water: true,
     blurb: 'Take the launch from the pier, out round the buoys in the bay and back past the harbour mouth. The hull slides: turn early.',
     start: { x: 33.2, z: 43, y: 2.2, yaw: 0 }, alert: false, loadout: { corsa: 30, _start: 'corsa' }, medals: [60, 70, 95],
     setup: function (m) {
@@ -160,7 +179,7 @@
 
   // ------------------------------------------------------------------ three cases, in any order, and away by sea
   job({
-    id: 'job-cases', kind: 'Recovery', title: 'Three Cases', where: 'Pier, upper street and villa road', atmos: 'afternoon', armour: 50, reinforce: true,
+    id: 'job-cases', kind: 'Recovery', title: 'Three Cases', where: 'Pier, upper street and villa road', ride: 'boat', atmos: 'afternoon', armour: 50, reinforce: true,
     blurb: 'Halcyon has split the money between three cases: one on the pier, one up the main street and one below the villa. Get all three in any order, quietly or not, then leave on the launch.',
     start: { x: -4, z: 16, y: 2.6, yaw: Math.PI }, alert: true, loadout: { corsa: 90, vespa: 192, breaker: 30, frag: 2, smoke: 3, _start: 'corsa' }, medals: [200, 260, 360],
     setup: function (m) {
