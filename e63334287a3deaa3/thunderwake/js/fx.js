@@ -58,7 +58,7 @@
         '  else if (vK.x < 2.5) { float h = clamp(tx.r * 1.25 * (1.0 - vK.y * vK.z) - vK.y * 0.35 + (n2.y * 0.12), 0.0, 1.0); vec3 fire = vec3(7.0, 2.1, 0.42) * h * h + vec3(5.0, 4.2, 2.6) * h * h * h * h; float sm = 1.0 - smoothstep(0.02, 0.5, h); rgb = fire * (1.0 - f) + vC.rgb * (uAmb + uSun * li) * sm; a = mix(0.35, 1.0, sm); rgb *= d; rgb = mix(rgb, hazeC(vD) * a * d, f * sm); gl_FragColor = vec4(rgb, a * d);', OUT, ' return; }',
         '  else { rgb = vC.rgb * (uAmb + uSun * clamp(li * 1.3, 0.0, 1.0)); a = smoothstep(0.3, 0.6, tx.r) * step(0.01, vC.a); } rgb = mix(rgb, hazeC(vD), f) * a; }',
         ' gl_FragColor = vec4(rgb, a);', OUT, '}'].join('\n') }));
-    PM = new T.Mesh(g, m); PM.frustumCulled = false; PM.renderOrder = 20; R.scene.add(PM);
+    PM = new T.Mesh(g, m); PM.frustumCulled = false; PM.renderOrder = 20; R.scene.add(PM); PM.onAfterRender = function () { pLo = 1e9; pHi = -1; pWrap = false; };   // only once they have reached the graphics card: a step is not always drawn
   }
   // p({ x, y, z, vx, vy, vz, life, s0, s1, r, g, b, a, drag, grav, tile, mode, look, rot, spin, stretch, fade, floor, wind, cool })
   function p(o) {
@@ -270,7 +270,7 @@
     time += dt; F.time.value = time; F.fogD.value = R.fog.density;
     rN = 0; rI = 0; TW.emit('ribbons', dt); drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; }
     drawCones(); drawHalos(); drawBlobs(); driveLights(dt); driveRain(dt, real == null ? dt : real);
-    if (pHi >= 0) { PB.clearUpdateRanges(); if (!pWrap) PB.addUpdateRange(pLo, pHi - pLo + S); PB.needsUpdate = true; pLo = 1e9; pHi = -1; pWrap = false; }
+    if (pHi >= 0) { PB.clearUpdateRanges(); if (!pWrap) PB.addUpdateRange(pLo, pHi - pLo + S); PB.needsUpdate = true; }
     var u = PM.material.uniforms, a = R.atmos; if (a) {
       u.uSun.value.copy(R.sun.color).multiplyScalar(a.sunI * 0.42); u.uAmb.value.copy(R.hemi.color).multiplyScalar(R.hemi.intensity * 0.5); u.uAmb.value.r += R.hemi.groundColor.r * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.g += R.hemi.groundColor.g * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.b += R.hemi.groundColor.b * R.hemi.intensity * 0.12 + 0.01;
       u.uSunV.value.copy(R.sunDir).transformDirection(R.camera.matrixWorldInverse); u.uWind.value.copy(F.wind).multiplyScalar(0.8); RSM.material.uniforms.uSun.value.copy(u.uSun.value); RSM.material.uniforms.uAmb.value.copy(u.uAmb.value);

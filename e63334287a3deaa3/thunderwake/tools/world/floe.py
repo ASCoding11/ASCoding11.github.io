@@ -6,26 +6,37 @@ R0 = 36.
 def height(x, z):
     q = np.hypot(x, z) + 2.6 * ns(x, z, 14, 1) + 1.0 * ns(x, z, 5, 2); ridge = (1 - np.abs(ns(x, z, 26, 3, 3))) ** 6; far = sstep(46, 62, q); h = .34 + .10 * ns(x, z, 8, 4) + ridge * (1.2 + 4.2 * far) * sstep(41, 50, q)
     berg = np.maximum(0, ns(x, z, 120, 9, 4) - .28) * 95 * sstep(120, 260, np.hypot(x, z)); return np.where(q < R0, -12., h + berg)
-def cover(x, z, h, ny): return 0 * x, 0 * x, np.clip(.72 + .5 * ns(x, z, 9, 5) + .3 * ns(x, z, 3, 6), 0, 1) * (h > -2)
+def cover(x, z, h, ny): return 0 * x, 0 * x, 0 * x + 1.
 L = Land('floe', (-64, -64, 64, 64), height, cover, far=900, farcell=20., grass=(.8, .85, .9))
 SN, BL = tone(1.5, .96, 1., 1.05), tone(1.0, .62, .9, 1.12)
 
-# ---------------------------------------------------------------- the plates: hexagons with a crack between them
-A = 3.62; HX = [(math.sin(i * math.pi / 3) * (A - .05), math.cos(i * math.pi / 3) * (A - .05)) for i in range(6)]
-def rim(k, y, j=0): return [(p[0] * k, y, p[1] * k) for p in HX]
-def plate():
-    top = poly([(p[0] * .975, p[1] * .975) for p in HX], .95, SNOW, SN); edge = loft([rim(.975, .95), rim(1., .88), rim(1., .55), rim(.96, .25), rim(.86, 0)], ICE, BL, closed=True, sharp=50); return join([top, edge])
-L.proto('plate', plate(), math.sqrt(3) * A / 2 + .01, 1.5 * A / 2 + .01, .95, mat='ice', kind='plate')
-k = 0
-for j in range(-9, 10):
-    for i in range(-8, 9):
-        x, z = (i + (.5 if j % 2 else 0)) * math.sqrt(3) * A, j * 1.5 * A
-        if math.hypot(x, z) < R0 + 6.4: L.inst('plate', x, z, 0, 1, -.60); k += 1
+# ---------------------------------------------------------------- the plates: broken floes. A dozen shapes that fit each other, laid like paving
+from scipy.spatial import Voronoi
+PX, PZ, NX, NZ = 26.4, 19.2, 4, 3; g = np.random.default_rng(12)
+seeds = np.array([((i + .5 + (.34 if j % 2 else -.1)) * PX / NX + g.uniform(-1.5, 1.5), (j + .5) * PZ / NZ + g.uniform(-1.4, 1.4)) for j in range(NZ) for i in range(NX)])
+vo = Voronoi(np.concatenate([seeds + [a * PX, b * PZ] for a in range(-2, 3) for b in range(-2, 3)])); n0 = 12 * NX * NZ
+def worn(P, r):   # corners knocked off, edges chipped
+    Q = []
+    for i in range(len(P)):
+        a, b, c = P[i - 1], P[i], P[(i + 1) % len(P)]; u, w = a - b, c - b; lu, lw = np.linalg.norm(u), np.linalg.norm(w); Q += [b + u / lu * min(.5, lu * .25), b + w / lw * min(.5, lw * .25)]
+        nn = np.array([w[1], -w[0]]) / lw; lw > 2.2 and Q.append(b + w * r.uniform(.4, .6) - nn * r.uniform(-.02, .16) * np.sign(nn @ b) )
+    return np.array(Q)
+MID = []; k = 0
+for t in range(NX * NZ):
+    P = vo.vertices[vo.regions[vo.point_region[n0 + t]]]; c = (P.max(0) + P.min(0)) / 2; P = P - c; P = P[np.argsort(np.arctan2(P[:, 0], P[:, 1]))]; d = np.linalg.norm(P, axis=1)[:, None]; P = worn(P * (1 - .05 / d), np.random.default_rng(t)); bare = t % 5 == 3
+    rim = lambda k_, y, j=0: [(p[0] * k_, y + j * math.sin(p[0] * 3 + p[1] * 5), p[1] * k_) for p in P]; hx, hz = P.max(0)
+    edge = loft([rim(.88, .95), rim(.965, .945, .012), rim(.995, .89, .02), rim(1., .55), rim(.96, .25), rim(.86, 0)], ICE, BL, closed=True, caps=False, sharp=50); top = poly([(p[0] * .885, p[1] * .885) for p in P], .952, ICE if bare else SNOW, tone(1.15, .72, .92, 1.05) if bare else SN)
+    L.proto('plate%d' % t, join([top, edge]), hx * .93, hz * .93, .95, mat='ice', kind='plate%d' % t); MID.append(c)
+for t, c in enumerate(MID):
+    for a in range(-3, 3):
+        for b in range(-3, 4):
+            x, z = c[0] + a * PX, c[1] + b * PZ
+            if math.hypot(x, z) < R0 + 7: L.inst('plate%d' % t, x, z, 0, 1, -.60); k += 1
 say('plates', k)
 
 # ---------------------------------------------------------------- the flight's own pieces, kept out of sight
 def sheet(w, h, seed, nx=16, ny=13, lean=.0, deep=5.5):   # a cliff of ice along Z, facing +X, the foot in the sea
-    Z, Y = np.meshgrid(np.linspace(-w / 2, w / 2, nx), np.linspace(-4, h, ny)); e = np.minimum(1, (w / 2 - np.abs(Z)) / (w * .10)); X = deep * (ns(Z + seed * 71, Y * .55, 13, seed) + .55 * ns(Z + seed * 31, Y * .5, 5, seed + 3)) * e + lean * np.maximum(0, Y) + 1.6 * np.round(ns(Z, Y * 0 + seed, 17, seed + 5) * 2) * e
+    Z, Y = np.meshgrid(np.linspace(w / 2, -w / 2, nx), np.linspace(-4, h, ny)); e = np.minimum(1, (w / 2 - np.abs(Z)) / (w * .10)); X = deep * (ns(Z + seed * 71, Y * .55, 13, seed) + .55 * ns(Z + seed * 31, Y * .5, 5, seed + 3)) * e + lean * np.maximum(0, Y) + 1.6 * np.round(ns(Z, Y * 0 + seed, 17, seed + 5) * 2) * e
     P = np.stack([X, Y + 3 * ns(Z, Y * 0, 15, seed + 8) * (Y > 0) * e * (Y / h), Z], -1); back = P[-1] + np.array([-9., 1.5, 0]); P = np.concatenate([P, back[None]]); return loft([p for p in P], ICE, SN, closed=False, sharp=28, uvs=.55)
 def topped(m, k=.8): c = m.c.copy(); u = m.n[:, 1] > .5; c[u] = SN; l = m.l.copy(); l[u] = SNOW; lo = m.v[:, 1]; c[~u] *= (np.clip(.62 + lo[~u] / 60, .55, 1.0) ** .5)[:, None]; return m.copy(c=np.clip(c, 0, 1), l=l)
 def seen(m, s=1): return m

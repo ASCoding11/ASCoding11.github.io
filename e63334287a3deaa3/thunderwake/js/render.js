@@ -212,6 +212,10 @@
     squall: { beams: .5, sun: [-0.6, 0.35, 0.4], sunCol: '#d6c7a4', sunI: 1.5, zenith: '#1e2a3a', horizon: '#93998c', ground: '#171e25', hemiSky: '#8ba2bf', hemiGround: '#39424c', hemiI: 0.95, fog: '#66737c', fogD: 0.0011, fogH: 420, haze: 0.9,
       cloud: { cov: 0.26, soft: 0.42, scale: 1.25, k: 1, lit: [0.62, 0.62, 0.6], dark: [0.07, 0.09, 0.125] }, ceil: [420, 0.75], rain: 0.6, wet: 1, sea: { swell: 2.4, deep: '#0a1f29', shallow: '#2f5a5c', foam: 1.4 }, env: 0.9,
       look: { exp: 1.32, lift: 1.35, sat: 1.05, cool: [-0.018, 0.004, 0.036], warm: [1.07, 1.0, 0.88], con: 1.1, vig: 0.32, bloom: 0.15, glow: 0.95 } },
+    // up in it: slate overhead, one low band of light a long way off
+    thunder: { beams: .5, sun: [-0.75, 0.10, 0.62], sunCol: '#8f775a', sunI: 1.0, zenith: '#070b12', horizon: '#565d5a', ground: '#0e141a', hemiSky: '#7d94b4', hemiGround: '#2c353f', hemiI: 0.95, fog: '#39444f', fogD: 0.0021, fogH: 260, haze: 0.45,
+      cloud: { cov: -0.25, soft: 0.55, scale: 2.6, k: 1, lit: [0.075, 0.088, 0.108], dark: [0.010, 0.014, 0.022] }, ceil: [240, 0.55], rain: 0.8, wet: 1, sea: { swell: 2.6, deep: '#07161e', shallow: '#274c50', foam: 0.9 }, env: 0.8,
+      look: { exp: 1.4, lift: 1.45, sat: 1.08, cool: [-0.02, 0.003, 0.036], warm: [1.1, 1.0, 0.86], con: 1.1, vig: 0.36, bloom: 0.17, glow: 1.0 } },
     // dawn on the ice
     whiteout: { beams: .1, sun: [0.75, 0.16, 0.45], sunCol: '#ffd9b4', sunI: 2.5, zenith: '#7fa0c0', horizon: '#f2ddcc', ground: '#a8b4be', hemiSky: '#c4d6ea', hemiGround: '#a6b0ba', hemiI: 1.0, fog: '#dcd8d6', fogD: 0.0022, fogH: 120, haze: 1.3,
       cloud: { cov: 0.45, soft: 0.3, scale: 0.8, k: 0.9, lit: [1.4, 1.2, 1.08], dark: [0.56, 0.58, 0.66] }, ceil: [700, 0.9], rain: 0, wet: 0.1, sea: { swell: 0.25, deep: '#12303f', shallow: '#6fa4ac', foam: 0.7 }, env: 1,

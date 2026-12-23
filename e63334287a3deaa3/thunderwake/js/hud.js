@@ -24,7 +24,7 @@
     TW.on('hit', function (f, d) { hitT = 0; hitK = Math.min(1.5, .7 + d / 90); }); TW.on('ko', function () { killT = 0; }); TW.on('hurt', function (d, h) { if (h && h.dir) dmg.push({ x: h.dir.x, z: h.dir.z, t: 0, k: Math.min(1, .35 + d / 40) }); }); TW.on('charge', function () { chT = 0; }); TW.on('noCharge', function () { noT = 0; }); TW.on('beltFull', function () { fullT = 0; }); TW.on('begin', function () { dmg.length = 0; hpShow = 1; });
   };
   H.show = function (on) { H.on = on; if (root) root.classList.toggle('on', on); };
-  H.clear = function () { H.marks = {}; boss = null; el.bossn.textContent = ''; H.goal(null); H.tip(null); el.toasts.innerHTML = ''; el.card.classList.remove('on'); H.bars(false); H.sub(null); gau = prs = null; H.count = null; H.over = null; H.foes = true; };
+  H.clear = function () { H.marks = {}; boss = null; root && root.classList.remove('boss'); el.bossn.textContent = ''; H.goal(null); H.tip(null); el.toasts.innerHTML = ''; el.card.classList.remove('on'); H.bars(false); H.sub(null); gau = prs = null; H.count = null; H.over = null; H.foes = true; };
   H.gauge = function (o) { gau = o; }; H.press = function (a, s, k) { H.pressing = a; H.pressText = s; H.pressK = k; prs = a ? { a: a, s: s, k: k == null ? 0 : k, t: prs && prs.a === a ? prs.t : 0 } : null; };
   H.goal = function (s, n) { var G_ = el.goal; if (!G_) return; if (!s) { G_.classList.remove('on'); H.goalText = null; return; } if (s !== H.goalText) { G_.classList.remove('new'); void G_.offsetWidth; G_.classList.add('new'); if (TW.Audio) TW.Audio.play('goal', { vol: .5 }); } H.goalText = s; G_.classList.add('on'); G_.querySelector('b').textContent = TW.T(s); G_.querySelector('span').textContent = n ? n.n + ' / ' + n.of : ''; };
   H.mark = function (id, pos, o) { H.marks[id] = Object.assign({ pos: pos, t: 0, k: 0 }, o); }; H.unmark = function (id) { delete H.marks[id]; };
@@ -32,7 +32,7 @@
   H.toast = function (s, small) { var d = document.createElement('div'); d.textContent = TW.T(s); if (small) d.className = 'sm'; el.toasts.appendChild(d); while (el.toasts.children.length > 3) el.toasts.firstChild.remove(); setTimeout(function () { d.classList.add('out'); }, 2100); setTimeout(function () { d.remove(); }, 2700); };
   var cardT = 0; H.card = function (a, b, sec, c) { var e = el.card; e.children[0].textContent = TW.T(a || ''); e.children[1].textContent = TW.T(b || ''); e.children[2].textContent = TW.T(c || ''); e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); cardT = sec || 4; };
   H.sub = function (who, text, col) { var e = el.subs; if (!e) return; if (!who && !text) { e.classList.remove('on'); return; } if (!TW.settings.subtitles) return; e.children[0].textContent = who || ''; e.children[0].style.color = col || GOLD; e.children[1].textContent = text; e.classList.add('on'); };
-  H.boss = function (f, name) { boss = f; bossHp = 1; el.bossn.textContent = f ? TW.T(name || '') : ''; };
+  H.boss = function (f, name) { boss = f; root.classList.toggle('boss', !!f); bossHp = 1; el.bossn.textContent = f ? TW.T(name || '') : ''; };
   H.job = function (on) { if (root) root.classList.toggle('job', !!on); };
   H.bars = function (on) { if (root) root.classList.toggle('cine', !!on); };
 
@@ -75,7 +75,7 @@
     var p = [x - 7 * U, y, x, y - h / 2 - 2 * U, x + w, y - h / 2 - 2 * U, x + w + 7 * U, y, x + w, y + h / 2 + 2 * U, x, y + h / 2 + 2 * U]; col(INK, .62 * a); poly(p, true); col(IV, .20 * a); poly(p, false, 1.2 * U);
     if (k2 > k) { col(RED, .8 * a); g.fillRect(x, y - h / 2, w * k2, h); } col(c, .95 * a); g.fillRect(x, y - h / 2, w * k, h); col(INK, .75 * a); for (var i = 1; i < n; i++) { var q = x + w * i / n; line(q, y - h / 2, q - (i % 2 ? h * .5 : -h * .5), y + h / 2, 1.5 * U); }
   }
-  function bossbar(real) { var w = Math.min(W * .44, 560), x = W / 2 - w / 2, y = 46 * U, k = M.sat(boss.hpK != null ? (typeof boss.hpK === 'function' ? boss.hpK() : boss.hpK) : boss.hp / boss.hpMax); bossHp = M.damp(bossHp, k, 3, real); stave(x, y, w, 8 * U, 16, k, bossHp, IV, H.k); }
+  function bossbar(real) { var w = Math.min(W * .44, 560), x = W / 2 - w / 2, y = Math.max(46 * U, 41), k = M.sat(boss.hpK != null ? (typeof boss.hpK === 'function' ? boss.hpK() : boss.hpK) : boss.hp / boss.hpMax); bossHp = M.damp(bossHp, k, 3, real); stave(x, y, w, 8 * U, 16, k, bossHp, IV, H.k); }
 
   // ---------------------------------------------------------------- his own: bottom left
   function pend(x, y, s, f, hot, a) { // one hammer pendant, hung from its ring
