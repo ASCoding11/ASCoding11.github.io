@@ -30,11 +30,11 @@
   const mine = () => save.own[save.car], credits = () => { $('crN').textContent = F(save.cr); };
 
   /* ---------- the picture ---------- */
-  const cv = $('cv'), coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches, LITE = 'drift:lite', qual = () => { if (save.set.q != null) return save.set.q; try { return localStorage.getItem(LITE) === '1' ? 0 : 1; } catch (e) { return 1; } }; let R = null, W = null, smoke = null, marks = null, GAR = null, Q = qual();
-  try { R = new T.WebGLRenderer({ canvas: cv, antialias: Q > 0, powerPreference: 'high-performance' }); } catch (e) { $('loadT').textContent = X('This game needs 3D graphics, and this browser has them turned off.'); return; }
-  R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.shadowMap.enabled = Q > 0; R.shadowMap.type = T.PCFSoftShadowMap;
-  const cam = new T.PerspectiveCamera(60, 1, 0.25, 1500); let vw = 1, vh = 1, lo = 1;
-  function size() { vw = innerWidth; vh = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio || 1, [1, 1.5, 2][Q]) * lo); R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.updateProjectionMatrix(); free = null; }
+  let cv = $('cv'); const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches, LITE = 'drift:lite', qual = () => { if (save.set.q != null) return save.set.q; try { return localStorage.getItem(LITE) ? 0 : 1; } catch (e) { return 1; } }; let R = null, W = null, smoke = null, marks = null, GAR = null, Q = qual();
+  function renderer(canvas) { const r = new T.WebGLRenderer({ canvas, antialias: Q > 0, powerPreference: 'high-performance' }); r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.shadowMap.enabled = Q > 0; r.shadowMap.type = T.PCFSoftShadowMap; return r; }
+  try { R = renderer(cv); } catch (e) { $('loadT').textContent = X('This game needs 3D graphics, and this browser has them turned off.'); return; }
+  const cam = new T.PerspectiveCamera(60, 1, 0.25, 1500); let vw = 1, vh = 1, lo = 1; /* our own cut in resolution, on top of autores.js */ try { const v = parseFloat(localStorage.getItem(LITE)); if (save.set.q == null && v >= 0.5 && v < 1) lo = v; } catch (e) { }
+  function size() { vw = innerWidth; vh = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio || 1, [1, 1.5, 2][Q]) * Math.min(1, Math.max(lo, 0.5 / (window.AutoRes ? AutoRes.scale : 1)))); /* the two together never go under half */ R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.updateProjectionMatrix(); free = null; }
   addEventListener('resize', size);
 
   /* ---------- controls ---------- */
@@ -85,7 +85,7 @@
       if (mode === 'run' || mode === 'daily') G.dur = RUN; if (mode === 'battle') { G.dur = BATTLE; G.seed = 'solo' + Date.now(); G.ease = Math.min(1, 0.4 + 0.15 * save.st.wins); /* the bots score less until you have won a few */ addBots(G.seed, 0, 5, BATTLE); } if (mode === 'free') { G.seed = 'free' + Date.now(); addBots(G.seed, 0, 2, 240); }
       grid(0); if (mode === 'learn') { roomy(); } if (G.dur && !G.net) { G.phase = 'count'; G.t = -3.2; }
       const b = document.body.classList; b.add('playing'); b.remove('inmenu'); b.toggle('learning', mode === 'learn'); b.toggle('net', G.net); b.toggle('battle', G.battle); b.toggle('autogas', !!save.set.gas); hudInit(); snapCam(); if (mode === 'learn') lesson(0); frameOnce(); $('load').hidden = true; cv.focus({ preventScroll: true });
-    } catch (e) { console.error(e); $('load').hidden = true; menu('home'); toast(X('That didn’t load. Try again.')); } finally { busy = false; }
+    } catch (e) { console.error(e); $('load').hidden = true; menu('home'); toast(X('That didn’t load. Try again.')); } finally { busy = false; rest = 1; last = performance.now(); }
   }
   function stop() { if (!G) return; Snd.quiet(); if (G.view) G.view.dispose(); for (const o of G.cars.values()) o.view.dispose(); G = null; $('tags').textContent = ''; document.body.classList.remove('playing', 'learning', 'net', 'battle'); }
   function grid(slot) { const q = W.env.start(slot); DR.place(G.c, q.x, q.z, q.h, W.env); Object.assign(G.c, { px: q.x, pz: q.z, ph: q.h, py: G.c.y }); G.S.cd = {}; }
@@ -102,12 +102,30 @@
   let last = 0, hidden = 0;
   // a computer that can't keep up gets thinner smoke (down to a third), and gets it back when there is room again
   let thin = 1, avg = 1 / 60; function ease(dt) { if (!G || document.hidden) return; avg += (dt - avg) * Math.min(1, dt * 0.8); if (avg > 1 / 42) thin = Math.max(0.33, thin - dt * 0.12); else if (avg < 1 / 54) thin = Math.min(1, thin + dt * 0.04); }
-  // still slow after autores.js has dropped the resolution: turn Low graphics on here and now, and remember it for next time.
-  // Only when the player has never picked a graphics setting of their own
-  let slow = 0; function light(dt) { if (!G || document.hidden) return; const ar = window.AutoRes ? AutoRes.scale : 1; if (lo < 1 && ar < 1) { lo = 1; size(); } /* never both: half is as low as it goes */ slow = avg > 1 / 30 ? slow + dt : Math.max(0, slow - dt * 2); if (slow < 3) return; slow = 0;
-    if (Q === 0 || save.set.q != null) { if (avg > 1 / 20 && lo > 0.6 && ar === 1) { lo -= 0.2; size(); } return; } // autores.js skips frames slower than a quarter of a second, so the very slowest computers are looked after here
-    Q = 0; try { localStorage.setItem(LITE, '1'); } catch (e) { } W.sun.castShadow = false; size(); segs(); GAR = null; toast(X('Low graphics are on, to keep it smooth. Change it in Settings.'), 3500); }
-  function loop(now) { requestAnimationFrame(loop); const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; readPad(); if (!R || busy) return; ease(dt); light(dt); if (G) tick(dt); else if (GAR) { GAR.update(dt, vw, vh, freeBox(), scr === 'gar' && gar.tab === 'look' && gar.wheel ? 'wheel' : 'body'); R.toneMappingExposure = 0.95; R.render(GAR.scene, GAR.cam); } }
+  // A computer that can't keep up. Watched on the title screen too, so it is usually settled before the first drive. real is the
+  // true time between frames: autores.js skips anything over a quarter of a second, so the slowest computers are looked after
+  // here. First Low graphics, all of it, straight away; then less resolution. A graphics setting the player picked is kept.
+  let slow = 0, quick = 0, real = 1 / 60, rest = 1, ares = 1, kept = 0;
+  function light(dt) {
+    const ar = window.AutoRes ? AutoRes.scale : 1; if (ar !== ares) { ares = ar; if (lo < 1) size(); } if (document.hidden || dt > 1.5) return; if (rest > 0) { rest -= dt; return; } // (the first moments after loading are always slow)
+    real += (dt - real) * Math.min(1, dt * 2); slow = real > 1 / 30 ? slow + dt : Math.max(0, slow - dt * 2); quick = real < 1 / 55 ? quick + dt : 0;
+    if (lo < 1 && quick > 12 && performance.now() > kept) { lo = Math.min(1, lo + 0.1); quick = 0; keep(); size(); return; }
+    if (slow < (real > 1 / 15 ? 1.2 : 3)) return; slow = 0;
+    if (Q > 0 && save.set.q == null) { if (real > 1 / 15) lo = real > 1 / 8 ? 0.5 : 0.65; Q = 0; keep(); segs(); relight().then(() => toast(X('Low graphics are on, to keep it smooth. Change it in Settings.'), 3500)); return; }
+    if (real > 1 / 24 && lo > 0.5) { lo = Math.max(0.5, lo - (real > 1 / 12 ? 0.3 : 0.15)); kept = performance.now() + 60000; keep(); size(); }
+  }
+  const keep = () => { if (save.set.q == null) try { localStorage.setItem(LITE, String(lo)); } catch (e) { } };
+  // set the picture up again from scratch: edge smoothing can only be chosen when a canvas is new. Whatever is on screen carries on after
+  async function relight() {
+    if (busy) return; busy = true; const inG = !!G; $('loadT').textContent = X('Making it run smoother…'); $('load').hidden = false; Snd.quiet(); await frame();
+    try {
+      const c = cv.cloneNode(false), r = renderer(c), old = cv, oldR = R; if (GAR) { GAR.dispose(); GAR = null; } R = r; cv = c; old.replaceWith(c); canvasOn(); size();
+      if (W) { const id = W.id.replace(/\*/g, ''); W.id += '*'; if (inG) { await goTo(id); if (G) { W.scene.add(G.view.g); for (const o of G.cars.values()) W.scene.add(o.view.g); } } else { smoke.dispose(); marks.dispose(); W.dispose(); W = smoke = marks = null; } }
+      if (!G) { GAR = new Garage(R, Q); GAR.show(gar.prev && gar.prev.car || save.car, gar.prev && gar.prev.car ? null : mine().look); }
+      oldR.dispose(); try { oldR.forceContextLoss(); } catch (e) { }
+    } catch (e) { console.error(e); size(); } finally { busy = false; rest = 1; real = 1 / 60; slow = 0; last = performance.now(); $('load').hidden = true; if (G) { snapCam(); frameOnce(); cv.focus({ preventScroll: true }); } }
+  }
+  function loop(now) { requestAnimationFrame(loop); const raw = Math.max(0, (now - last) / 1000), dt = Math.min(0.1, raw); last = now; readPad(); if (!R || busy) return; ease(dt); light(raw); if (busy) return; if (G) tick(dt); else if (GAR) { GAR.update(dt, vw, vh, freeBox(), scr === 'gar' && gar.tab === 'look' && gar.wheel ? 'wheel' : 'body'); R.toneMappingExposure = 0.95; R.render(GAR.scene, GAR.cam); } }
   const frameOnce = () => { if (G) tick(1 / 60); };
   function tick(dt) {
     const held = scr && !G.net; if (G.net) netRound(); if (!G) return; if (!held) {
@@ -298,7 +316,8 @@
       sw('Paint', 'paint', CarLook.PAINTS); op('Stripes', 'style', CarLook.STYLES); if (pv.style) sw('Second colour', 'two', ['#f4f4f2', '#15171c', '#ff5a1f', '#f2c230', '#35d6a4', '#2b6fd6', '#ef6aa0', '#c8102e']); op('Body kit', 'kit', CarLook.KITS); op('Wheels', 'rim', CarLook.RIMS); sw('Wheel colour', 'rimc', CarLook.RIMC); op('Smoke', 'smoke', CarLook.SMOKES.map((s) => [s[0], s[1], s[2]])); }
     B.scrollTop = top;
   }
-  { let x = 0, on = null; cv.addEventListener('pointerdown', (e) => { if (!G && GAR) { on = e.pointerId; x = e.clientX; GAR.drag = true; try { cv.setPointerCapture(on); } catch (q) { } } }); cv.addEventListener('pointermove', (e) => { if (e.pointerId === on && GAR) { const d = e.clientX - x; x = e.clientX; GAR.a += d * 0.009; GAR.v = clamp(d * 0.3, -3, 3); } }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(n, () => { on = null; if (GAR) GAR.drag = false; }); }
+  function canvasOn() { const cv = $('cv'); let x = 0, on = null; cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (cv.isConnected) toast(X('The graphics stopped. Reload the page to carry on.'), 1e6); }); cv.addEventListener('pointerdown', (e) => { if (!G && GAR) { on = e.pointerId; x = e.clientX; GAR.drag = true; try { cv.setPointerCapture(on); } catch (q) { } } }); cv.addEventListener('pointermove', (e) => { if (e.pointerId === on && GAR) { const d = e.clientX - x; x = e.clientX; GAR.a += d * 0.009; GAR.v = clamp(d * 0.3, -3, 3); } }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(n, () => { on = null; if (GAR) GAR.drag = false; }); }
+  canvasOn();
 
   /* ---------- settings ---------- */
   function segs() { const S = save.set; for (const [id, v] of [['sCam', S.cam], ['sKmh', S.kmh], ['sQ', Q]]) for (const b of $(id).children) b.setAttribute('aria-pressed', +b.dataset.v === +v); $('sHelp').value = Math.round(S.help * 100); $('sHelpV').textContent = Math.round(S.help * 100) + '%'; $('sVol').value = S.mute ? 0 : Math.round(S.vol * 100); $('sVolV').textContent = $('sVol').value + '%'; $('sGas').checked = !!S.gas; }
@@ -306,7 +325,7 @@
   $('sHelp').oninput = () => { save.set.help = $('sHelp').value / 100; store(); segs(); }; $('sVol').oninput = () => { save.set.vol = $('sVol').value / 100; save.set.mute = save.set.vol === 0; store(); Snd.set(save.set.vol, save.set.mute); segs(); };
   $('sGas').onchange = () => { save.set.gas = $('sGas').checked; store(); document.body.classList.toggle('autogas', save.set.gas); }; const segOn = (id, f) => $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { f(b.dataset.v); Snd.ui(); } });
   $('sUnlR').hidden = !window.DRIFT_PREVIEW; $('sUnl').checked = UNL; $('sUnl').onchange = () => setUnlock($('sUnl').checked);
-  segOn('sCam', (v) => setCam(+v)); segOn('sKmh', (v) => { save.set.kmh = +v; store(); segs(); if (G) $('spdU').textContent = +v ? 'km/h' : 'mph'; }); segOn('sQ', (v) => { save.set.q = +v; store(); if (+v !== Q) { Q = +v; segs(); R.shadowMap.enabled = Q > 0; size(); GAR = null; if (G) { toast(X('Graphics change when you next pick a place.')); W && (W.id = W.id + '*'); } else { GAR = new Garage(R, Q); GAR.show(save.car, mine().look); if (W) W.id += '*'; } } }); segOn('modeSeg', (v) => { mode = v; places(); });
+  segOn('sCam', (v) => setCam(+v)); segOn('sKmh', (v) => { save.set.kmh = +v; store(); segs(); if (G) $('spdU').textContent = +v ? 'km/h' : 'mph'; }); segOn('sQ', (v) => { save.set.q = +v; store(); if (+v !== Q) { Q = +v; lo = 1; segs(); relight(); } }); segOn('modeSeg', (v) => { mode = v; places(); });
 
   let tt = 0; function toast(t, ms) { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => { e.hidden = true; }, ms || 2600); }
   const on = (id, f) => { $(id).addEventListener('click', f); }, ui = (f) => () => { Snd.start(); Snd.ui(); f(); };
@@ -318,10 +337,9 @@
   $('garT').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { gar.tab = b.dataset.t; if (gar.prev) { gar.prev = null; GAR.show(save.car, mine().look); } Snd.ui(); garage(); } });
   document.addEventListener('backroom:lang', () => { if (scr === 'home') home(); if (scr === 'pick') places(); if (scr === 'gar') garage(true); if (G) { hudInit(); if (G.ls) lesson(G.ls.i); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.net && !scr) pause(); last = performance.now(); });
-  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); toast(X('The graphics stopped. Reload the page to carry on.'), 1e6); });
 
   /* ---------- go ---------- */
   document.body.classList.toggle('autogas', !!save.set.gas); Snd.set(save.set.vol, save.set.mute); size(); segs(); credits(); menu('home'); $('load').hidden = true; last = performance.now(); requestAnimationFrame(loop);
   { const h = /^#(df-[a-z0-9-]+)$/i.exec(location.hash); if (h) { show('net'); $('name').value = save.name; $('room').value = Net.cleanRoom(h[1]); note('You have an invite. Put your name in and join.'); const f = ui(() => online('battle', code())); $('nRoomB').textContent = 'Join the room'; $('nRoomF').hidden = true; } }
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.DBG = { get G() { return G; }, get W() { return W; }, R, cam, get save() { return save; }, store, drive, menu, show, finish: () => { G.t = G.dur; }, tick, full: () => { thin = 1; avg = 1 / 60; slow = 0; }, get smoke() { return smoke; }, INP, get GAR() { return GAR; } };
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.DBG = { get G() { return G; }, get W() { return W; }, get R() { return R; }, get lo() { return lo; }, get Q() { return Q; }, relight, cam, get save() { return save; }, store, drive, menu, show, finish: () => { G.t = G.dur; }, tick, full: () => { thin = 1; avg = real = 1 / 60; slow = 0; rest = 1e9; }, get smoke() { return smoke; }, INP, get GAR() { return GAR; } };
 })();

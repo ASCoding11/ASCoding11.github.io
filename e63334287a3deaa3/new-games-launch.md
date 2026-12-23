@@ -58,5 +58,35 @@ entry, invite code on the phone page, `preview.jpg` and thumbnail are already in
      { k: 'wins', l: 'Online battles won (all time)', chip: 'Battles won', f: 'n', u: 'win', rate: 1 / 150 },
      { k: 'runs', l: 'Runs finished (all time)', chip: 'Runs', f: 'n', u: 'run', rate: 1 / 100 }] },
    ```
-7. `play/games.json` (then `python3 .claude/scripts/gen_play_pages.py`), a What's new `kind: "game"` entry in `news/`, and
+7. `play/games.json` (then `python3 .claude/scripts/gen_play_pages.py`), the What's new entry below as `news/slide-squad.json`, and
    take the preview notes out of `README.md` and `.claude/agents/slide-squad.md`, and its button off the admin page.
+
+   ```json
+   {
+     "kind": "game",
+     "title": "Slide Squad: throw it sideways and hold it",
+     "games": [
+       "Slide Squad:drift"
+     ],
+     "img": "m/thumbs/drift.jpg",
+     "tags": [
+       "Slide Squad"
+     ],
+     "items": [
+       "Drift ten different cars, link the corners and bank your points before you spin.",
+       "Six places to slide, from a neon city after the rain to a frozen lake.",
+       "Medals on every track, a new daily slide, and a lesson that gets you sideways in minutes.",
+       "Three-minute battles or relaxed rooms for up to 8 online, or take on bots.",
+       "Earn credits by driving, then buy cars, parts, paint and coloured smoke."
+     ],
+     "es": {
+       "Slide Squad: throw it sideways and hold it": "Slide Squad: ponlo de lado y aguanta",
+       "Slide Squad": "Slide Squad",
+       "Drift ten different cars, link the corners and bank your points before you spin.": "Derrapa con diez coches distintos, enlaza las curvas y guarda tus puntos antes de hacer un trompo.",
+       "Six places to slide, from a neon city after the rain to a frozen lake.": "Seis lugares para derrapar, desde una ciudad de neón después de la lluvia hasta un lago helado.",
+       "Medals on every track, a new daily slide, and a lesson that gets you sideways in minutes.": "Medallas en cada pista, un derrape nuevo cada día y una lección que te pone de lado en minutos.",
+       "Three-minute battles or relaxed rooms for up to 8 online, or take on bots.": "Batallas de tres minutos o salas tranquilas para hasta 8 en línea, o contra bots.",
+       "Earn credits by driving, then buy cars, parts, paint and coloured smoke.": "Gana créditos conduciendo y compra coches, piezas, pintura y humo de colores."
+     }
+   }
+   ```

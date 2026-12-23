@@ -26,7 +26,7 @@ const PH = CC.PH = {
   spin: 7.4, spinV: 9.4,              // rad/s on flat and off vert
   coyote: 0.13, buffer: 0.16,
   grindReach: 1.5, grindMin: 7.2,
-  linkT: 0.22                         // how long after touching down a manual still links the combo
+  linkT: 0.34                         // how long after touching down a manual still links the combo
 };
 
 // ---------- tricks ----------
@@ -142,7 +142,7 @@ class Skater {
     const u = this.w.under(x, y + 2, z, 30);
     this.p = [x, u ? u.y : y, z]; this.n = u ? u.n.slice() : [0, 1, 0]; this.f = [Math.sin(h), 0, Math.cos(h)]; this.v = [0, 0, 0]; this.orth();
     this.st = 'ground'; this.T = u ? u.T : null; this.t = 0; this.spin = 0; this.om = 0; this.sw = false; this.vert = -1; this.crouch = 0; this.chg = 0;
-    this.flip = null; this.grab = null; this.man = null; this.rev = 0; this.link = 0; this.bal = 0; this.bv = 0; this.balT = 0; this.rail = null; this.lastRail = -1; this.lastRailT = 9; this.lip = null;
+    this.flip = null; this.grab = null; this.man = null; this.rev = 0; this.link = 0; this.bal = 0; this.bv = 0; this.balT = 0; this.rail = null; this.lastRail = -1; this.lastRailT = 9; this.slipped = false; this.lip = null;
     this.prev = this.prev || {}; this.buf = { ollie: 9, flip: 9, grab: 9, grind: 9, manual: 9, special: 9 }; this.air = 0; this.airTricks = []; this.airPts = 0; this.combo = null; this.safe = [this.p[0], this.p[1], this.p[2], h]; this.safeT = 0; this.since = 0; this.offT = 9; this.stuck = 0; this.wallT = 9; this.landT = 9; this.hard = 0;
   }
   orth() { const f = this.f, n = this.n, d = f[0] * n[0] + f[1] * n[1] + f[2] * n[2]; f[0] -= n[0] * d; f[1] -= n[1] * d; f[2] -= n[2] * d; const l = Math.hypot(f[0], f[1], f[2]); if (l > 1e-5) { f[0] /= l; f[1] /= l; f[2] /= l; } else { f[0] = n[1]; f[1] = -n[0]; f[2] = 0; const m = Math.hypot(f[0], f[1]) || 1; f[0] /= m; f[1] /= m; } }
@@ -177,6 +177,7 @@ class Skater {
     const b = this.buf, P = this.prev, w = this.w; this.steps++; this.t += DT; this.since += DT;
     for (const k in b) { b[k] += DT; if (I[k] && !P[k]) b[k] = 0; }
     this.rel = !!P.ollie && !I.ollie; this.I = I;
+    if (!I.grind) this.slipped = false;
     this.lastRailT += DT; this.wallT += DT; this.landT += DT; this.offT += DT;
     if (this.st === 'ground') this.ground(I); else if (this.st === 'air') this.fly(I); else if (this.st === 'grind') this.grind(I); else if (this.st === 'lip') this.lipT(I); else this.down(I);
     for (const k in b) P[k] = !!I[k];
@@ -215,7 +216,7 @@ class Skater {
     ns = Math.min(ns, PH.max); v[0] = f[0] * ns; v[1] = f[1] * ns; v[2] = f[2] * ns; sp = ns;
 
     // the lip: a stall or a grind along the coping, straight from the ramp
-    if (this.T && this.T.kind === 1 && (I.grind && this.buf.grind < 0.5) && this.tryCoping(I)) return;
+    if (this.T && this.T.kind === 1 && !this.slipped && (I.grind && this.buf.grind < 0.5) && this.tryCoping(I)) return;
     // jump
     if (this.rel) { this.jump(I); return; }
 
@@ -326,7 +327,7 @@ class Skater {
     this.spin += this.om * DT;
     this.tricks(I);
     if (this.st !== 'air') return;
-    if ((I.grind || this.buf.grind < 0.25) && this.tryGrind(I)) return;
+    if (!this.slipped && (I.grind || this.buf.grind < 0.25) && this.tryGrind(I)) return;
     // walls in the air: slide off, or get helped up if the edge is only just too high
     const hs = Math.hypot(v[0], v[2]);
     if (this.vert < 0 && hs > 0.4) for (const up of [0.12, 0.8]) {
@@ -431,7 +432,10 @@ class Skater {
     this.rs += this.dir * this.rv * DT; this.gdist += this.rv * DT; this.ge.time += DT; this.addPts(this.ge, DT * 190 * (1 + this.rv / 14) * (this.ge.k === 'sig' ? 2.5 : 1));
     const off = !r.closed && (this.rs <= 0 || this.rs >= r.len); a = w.at(r, this.rs); this.p[0] = a.x; this.p[1] = a.y; this.p[2] = a.z; this.v = [a.tx * this.dir * this.rv, a.ty * this.dir * this.rv, a.tz * this.dir * this.rv]; this.f = [a.tx * this.dir, a.ty * this.dir, a.tz * this.dir]; this.n = [0, 1, 0]; this.orth();
     for (const g of w.gaps) if (g.rail === r.id && this.gdist >= g.len) this.gap(g);
-    if (this.balance(I, I.x, 1)) { this.v[1] += 1; this.leaveRail(I); this.bail('grind'); return; }
+    if (this.balance(I, I.x, r.kind === 'coping' ? 0.88 : 1)) {
+      // Coping can go on for ever, so with only a trick or two at stake, losing it there just drops you back into the ramp.
+      if (r.kind === 'coping' && this.combo && this.combo.list.length <= 2) { this.emit('slip'); this.slipped = true; /* let go and press again to catch another */ this.leaveRail(I); return; }
+      this.v[1] += 1; this.leaveRail(I); this.bail('grind'); return; }
     if (this.rel) { const pop = this.popV(); this.leaveRail(I); this.v[1] = Math.max(0, this.v[1]) + pop * 0.94; this.v[0] += I.x ? this.f[2] * -I.x * 1.6 : 0; this.v[2] += I.x ? this.f[0] * I.x * 1.6 : 0; if (this.vert >= 0) this.v0 = Math.max(0.5, this.v[1]); this.emit('ollie', { k: 0.7, rail: 1 }); this.chg = 0; return; }
     if (off) { this.leaveRail(I); this.v[1] += 1.7; this.emit('railend'); }
   }
