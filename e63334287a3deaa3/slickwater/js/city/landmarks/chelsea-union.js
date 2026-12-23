@@ -33,7 +33,7 @@
   S('cedLampW', { kind: 4, tex: 'stucco', wall: '#ffe2a6', sp: '#6f6a5e', glow: 0.55, grit: 0.4 });
 
   // ------------------------------------------------------------------ Zeckendorf Towers (1987): four red towers, each with a lit pyramid
-  S('zk', { kind: 1, bay: 3.6, fh: 2.95, w: 2.2, h: 1.75, sill: 0.75, n: 2, mw: 0.08, dep: 0.15, px: 1, py: 1, tex: 'brick', wall: '#8b5341', mu: '#d5d3cb', bn: 0, bl: 0.5, e: 1.2, rough: 0.85 }); S('zkP', { kind: 0 }, 'zk'); S('zkS', { kind: 0, tex: 'stucco', wall: '#b9ae9c' }, 'zk'); S('zkB', { kind: 1, bay: 7.2, fh: 4.4, w: 5.4, h: 2.9, sill: 0.8, n: 4, py: 2 }, 'zk'); S('zkArch', { kind: 5, bay: 7.2, fh: 6.4, w: 5.2, h: 5.6, sill: 0.4, n: 1, px: 4, py: 3 }, 'zk');
+  S('zk', { kind: 1, bay: 3.6, fh: 2.95, w: 2.2, h: 1.75, sill: 0.75, n: 2, mw: 0.08, dep: 0.15, px: 1, py: 1, tex: 'brick', wall: '#7c5042', mu: '#bfbdb5', bn: 0, bl: 0.5, e: 1.2, rough: 0.85 }); S('zkP', { kind: 0 }, 'zk'); S('zkS', { kind: 0, tex: 'stucco', wall: '#b9ae9c' }, 'zk'); S('zkB', { kind: 1, bay: 7.2, fh: 4.4, w: 5.4, h: 2.9, sill: 0.8, n: 4, py: 2 }, 'zk'); S('zkArch', { kind: 5, bay: 7.2, fh: 6.4, w: 5.2, h: 5.6, sill: 0.4, n: 1, px: 4, py: 3 }, 'zk');
   S('zkPyr', { kind: 1, bay: 1.9, fh: 1.9, w: 1.7, h: 1.7, sill: 0.1, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: '#c9ccc8', mu: '#d8dad6', gl: '#e4e6da', f0: 0.12, e: 0, bl: 0, lit: 0, grit: 0.2 });
   L.add('zeckendorf', {
     x: 983, z: 2409, near: 220, high: 80, cut: [[992.1, 2408.3, 4]],
@@ -62,14 +62,14 @@
       k.box(900.9, 2476, 15.6, 9.6, 7.4, 37.8, 'us1Br', { top: 'gravel' }); k.at(900.9, 2471.1, PI); var i, a, n = 19; for (i = 0; i < n; i++) { a = PI * (i + 0.5) / n; var c = Math.cos(a), s = Math.sin(a), r0 = 3.0, r1 = i % 2 ? 6.6 : 7.4, w = 0.2; k.quad([c * r0 + s * w, 20 + s * r0 - c * w, 0.12], [c * r1, 20 + s * r1, 0.12], [c * r1 - s * 0.05, 20 + s * r1 + c * 0.05, 0.12], [c * r0 - s * w, 20 + s * r0 + c * w, 0.12], 'us1Gold', { n: [0, 0, 1] }); }
       D.disc(k, 0, 20, 0.16, 2.3, 'us1Gold', 24); for (i = 0; i < 6; i++) k.box(0, 0.12, 13.4 - i * 1.6, 0.18, 18.2 - i * 1.7, 18.5 - i * 1.7, 'us1Gold', { plain: true }); k.tube([[0, 20, 0.2], [2.6, 30.6, 2.6]], [0.26, 0.05], 6, 'steel');
       // the clock: hours, minutes, seconds and then the same again, counted down to midnight
-      k.at(925.5, 2471.55, PI); D.text(k, '184207051753', 0, 17.2, 0.1, 1.75, 'us1D', { t: 1.15, wide: 0.72, gap: 3 }); k.at();
+      k.at(925.5, 2471.55, PI); k.box(0, 0, 26, 0.12, 16.7, 19.5, 'black', { under: true }); D.text(k, '184207051753', 0, 17.2, 0.12, 1.75, 'us1D', { t: 1.15, wide: 0.72, gap: 3 }); k.at();
       k.solid(910, 2484, 31, 12.4, 0, 26); k.solid(934, 2515, 33, 19, 0, 26);
     },
     detail: function (k) { k.at(910, 2471.8, PI); [[-22, 'neonB'], [-6, 'neonR'], [10, 'neonW']].forEach(function (s, i) { k.box(s[0], 0.3, 12, 0.5, 4.8, 6.4, 'black', { under: true }); D.text(k, ['RACK & RUIN', 'DWAYNE READ', 'BEST BYE'][i], s[0], 5.15, 0.6, 0.9, s[1], { t: 1.1 }); }); }
   });
 
   // ------------------------------------------------------------------ Tammany Hall (1929), its new glass dome like a turtle's shell (2020)
-  S('tam', { kind: 1, bay: 4.1, fh: 5.6, w: 1.5, h: 3.1, sill: 1.2, n: 1, dep: 0.25, px: 3, py: 4, fr: 0.07, tex: 'brick', wall: '#9d6552', mu: '#ded9cc', bl: 0.2, e: 1.4 }); S('tamP', { kind: 0 }, 'tam'); S('tamS', { kind: 0, tex: 'stucco', wall: '#c2baa9', jh: 0.9, jw: 1.8, rough: 0.7 }); S('tamSP', { jh: 0, jw: 0 }, 'tamS'); S('tamBase', { kind: 5, bay: 4.1, fh: 5.4, w: 2.4, h: 4.3, sill: 0.3, n: 1, dep: 0.4, px: 2, py: 3, tex: 'stucco', wall: '#c2baa9', mu: '#30332f', jh: 0.7, bl: 0, lit: 4, e: 1.2 });
+  S('tam', { kind: 1, bay: 4.1, fh: 5.6, w: 1.5, h: 3.1, sill: 1.2, n: 1, dep: 0.25, px: 3, py: 4, fr: 0.07, tex: 'brick', wall: '#88594a', mu: '#ded9cc', bl: 0.2, e: 1.4 }); S('tamP', { kind: 0 }, 'tam'); S('tamS', { kind: 0, tex: 'stucco', wall: '#c2baa9', jh: 0.9, jw: 1.8, rough: 0.7 }); S('tamSP', { jh: 0, jw: 0 }, 'tamS'); S('tamBase', { kind: 5, bay: 4.1, fh: 5.4, w: 2.4, h: 4.3, sill: 0.3, n: 1, dep: 0.4, px: 2, py: 3, tex: 'stucco', wall: '#c2baa9', mu: '#30332f', jh: 0.7, bl: 0, lit: 4, e: 1.2 });
   S('tamGl', { kind: 1, bay: 2, fh: 1.7, w: 1.92, h: 1.62, sill: 0.04, n: 1, dep: 0.02, px: 2, py: 1, fr: 0.05, tex: 'stucco', wall: '#5b6064', mu: '#4a4f53', gl: '#cddbe4', f0: 0.25, bl: 0, e: 0, lit: 1.6, grit: 0.1 });
   L.add('tammany', {
     x: 932, z: 2234, local: true, near: 200, cut: [[932.7, 2238.8, 3]],
@@ -105,7 +105,7 @@
   S('dekArc', { kind: 5, bay: 1.75, fh: 4.6, w: 1.1, h: 3.6, sill: 0.5, py: 3, e: 0.1 }, 'dek'); S('tile', { kind: 2, bay: 0.3, fh: 0.34, h: 0.05, w: 1, mw: 0.05, tex: 'stucco', wall: '#8e4c34', sp: '#5a2f22', mu: '#7a4230', rough: 0.8, e: 0 });
 
   // ------------------------------------------------------------------ the Century Building (1881), the red one at the top of the square, a bookshop
-  S('cen', { kind: 1, bay: 2.75, fh: 4.5, w: 1.6, h: 2.9, sill: 0.8, n: 1, dep: 0.3, px: 1, py: 2, tex: 'brick', wall: '#93483a', mu: '#e0d8c8', bn: 1, bh: 0.4, sp: '#c9a893', bl: 0.3, e: 0.9 }); S('cenP', { kind: 0, bn: 0 }, 'cen'); S('cenS', { kind: 0, tex: 'stucco', wall: '#c3a490', rough: 0.75 }); S('cenIron', { kind: 1, bay: 5.4, fh: 5.6, w: 4.9, h: 4.6, sill: 0.4, n: 3, mw: 0.16, px: 1, py: 1, dep: 0.4, tex: 'stucco', wall: '#24392e', mu: '#24392e', bl: 0, lit: 5, e: 0.3 }); S('cenG', { kind: 0, tex: 'stucco', wall: '#24392e', rough: 0.5 });
+  S('cen', { kind: 1, bay: 2.75, fh: 4.5, w: 1.6, h: 2.9, sill: 0.8, n: 1, dep: 0.3, px: 1, py: 2, tex: 'brick', wall: '#7d4336', mu: '#cfc7b7', bn: 1, bh: 0.4, sp: '#c9a893', bl: 0.3, e: 0.9 }); S('cenP', { kind: 0, bn: 0 }, 'cen'); S('cenS', { kind: 0, tex: 'stucco', wall: '#a88e7d', rough: 0.75 }); S('cenIron', { kind: 1, bay: 5.4, fh: 5.6, w: 4.9, h: 4.6, sill: 0.4, n: 3, mw: 0.16, px: 1, py: 1, dep: 0.4, tex: 'stucco', wall: '#24392e', mu: '#24392e', bl: 0, lit: 5, e: 0.3 }); S('cenG', { kind: 0, tex: 'stucco', wall: '#24392e', rough: 0.5 });
   L.add('east17_33', {
     x: 833, z: 2176, local: true, near: 200, cut: [[825.2, 2180.1, 3]],
     shell: function (k) {
