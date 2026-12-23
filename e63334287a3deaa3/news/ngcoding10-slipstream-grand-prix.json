@@ -1,0 +1,23 @@
+{
+  "kind": "feature",
+  "title": "Slipstream: Grand Prix weekends, a championship and pit stops",
+  "cover": "Championship mode added!",
+  "tags": ["Slipstream"],
+  "items": [
+    "Grand Prix weekend: two qualifying laps on an empty track set your place on the grid, then you race for the win.",
+    "Championship: 5, 10 or all 26 circuits, points for the top ten, driver and team tables, and a champion at the end. It saves after every race.",
+    "Races of 10 laps or more bring soft, medium and hard tyres that wear out, and one pit stop in a real pit lane. Bots have their own plans.",
+    "Move before the lights go out and it costs you 5 seconds. Blue and yellow flags warn you about faster and slower cars.",
+    "New driving help: a racing line that turns red where to brake, brake help and steering help. Find the switches in the menu and on the pause screen."
+  ],
+  "es": {
+    "Slipstream: Grand Prix weekends, a championship and pit stops": "Slipstream: fines de semana de Gran Premio, campeonato y paradas en boxes",
+    "Championship mode added!": "¡Llega el modo campeonato!",
+    "Slipstream": "Slipstream",
+    "Grand Prix weekend: two qualifying laps on an empty track set your place on the grid, then you race for the win.": "Fin de semana de Gran Premio: dos vueltas de clasificación con la pista vacía deciden tu lugar en la parrilla y luego corres por la victoria.",
+    "Championship: 5, 10 or all 26 circuits, points for the top ten, driver and team tables, and a champion at the end. It saves after every race.": "Campeonato: 5, 10 o los 26 circuitos, puntos para los diez primeros, tablas de pilotos y equipos, y un campeón al final. Se guarda después de cada carrera.",
+    "Races of 10 laps or more bring soft, medium and hard tyres that wear out, and one pit stop in a real pit lane. Bots have their own plans.": "Las carreras de 10 vueltas o más traen neumáticos blandos, medios y duros que se gastan, y una parada en una calle de boxes de verdad. Los bots tienen sus propios planes.",
+    "Move before the lights go out and it costs you 5 seconds. Blue and yellow flags warn you about faster and slower cars.": "Si te mueves antes de que se apaguen las luces, te cuesta 5 segundos. Las banderas azul y amarilla te avisan de autos más rápidos y más lentos.",
+    "New driving help: a racing line that turns red where to brake, brake help and steering help. Find the switches in the menu and on the pause screen.": "Nuevas ayudas al conducir: una trazada que se pone roja donde hay que frenar, ayuda de freno y ayuda de dirección. Los botones están en el menú y en la pantalla de pausa."
+  }
+}
