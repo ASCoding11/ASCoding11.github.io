@@ -129,6 +129,7 @@
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/chelsea-own
+      city/landmarks/villagesmarks
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
@@ -239,10 +240,12 @@
       sets/ships
       sets/marina
       sets/landings
+      sets/westpads
       sets/under
       sets/wedding
       city/yards
       city/rooftops
+      city/riverside
       city/edges
       city/play
       es/yards`,

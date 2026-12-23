@@ -219,6 +219,7 @@
     for (i = f.wall; i < f.wall + f.n; i++) if (B[i * 32 + 23] & 32) esc = true;
     var walk = RP.Dining && RP.Dining.walk ? seats(t, f, X0, Z0) : null, up = f.gh + 0.5, china = CHINA[area] || f.areas[1] === 'ct', kt = area === 'kt', used = [], held = [], mk = area === 'stm' && X0 > 1243 && X0 < 1377, fifth = f.areas.indexOf('fifth') >= 0, mad = f.areas.indexOf('mad') >= 0;   // mk: St Mark's from Third to Second, where villagesmore.js hangs its own upright signs and puts out its own racks
       // held: where something stands along the front
+    var gaps = iron && iron.gap || []; gaps.forEach(function (g) { held.push([(g[0] + g[1]) / 2, g[1] - g[0]]); });   // (the building's own entrance)
     if (iron) glass(f, X0, Z0, yaw, out, held); if (f.cellar) held.push([1.25, 1.7]);   // (V.cellar, villagehouse.js: steel doors in the sidewalk)
     function at(u, o) { return [X0 + f.dx * u + f.nx * o, Z0 + f.dz * u + f.nz * o]; }
     function sign(u, o, y, w, h, d, ty, cell, cols, hrs, turn, dice) { var p = at(u, o); out.s.push(p[0], y, p[1], yaw + (turn || 0), w, h, d, ty, cell[0], cell[1], cell[2], cell[3], cell[4], cell[5], hrs[0], hrs[1], pk(cols[0]), pk(cols[1]), pk(cols[2]), dice || 0); }
@@ -228,6 +229,7 @@
     if (iron && iron.loft) board(f, sign, line);
     f.shops.forEach(function (s, k) {
       var K = s.K.name, w = WANT[K], u0 = s.at * f.cw, sw = s.c * f.cw, F0 = s.F.p, q = function (i) { return S.rnd(f.id * 53 + k * 19 + 5, i); }, cols = [s.ground, s.ink, s.second]; if (!s.k || K === 'door' || K === 'empty' || K === 'lobby') return;
+      var lost = gaps.reduce(function (m, g) { return Math.max(m, Math.min(u0 + sw, g[1]) - Math.max(u0, g[0])); }, 0); if (lost > sw * 0.5) return;
       var pier = Math.min(F0[0], sw * 0.16), sy1 = f.gh - 0.18, sH = Math.min(s.signH, f.gh * 0.27), sy0 = sy1 - sH, mid = u0 + sw / 2, sg = s.s >= 0 ? S.head().signs[s.s] : null, wide = sg ? sg[3] / 512 : 0;
       if (shed) {   // the name again on the scaffold's front
         if (sg && sw > 3 && q(1) < 0.8) { var hh = Math.min(0.72, sw * 0.8 / (8 * wide + 0.6)); sign(mid, 2.75, 3.27, hh * 8 * wide + 0.35, hh * 1.05, 0.03, 0, line(s, hh * 0.92), cols, s.hours); } return;
@@ -240,7 +242,7 @@
         if (fh2 > 0.2 && Math.abs(fu - f.L / 2) > 2.3 && used.every(function (e) { return Math.abs(e - fu) > 3; }) && clear(fu, 1.3, 0.2)) { used.push(fu); sign(fu, 0.62, fy, 0.72, fl, 0.03, 1, upright(s.s, s.style === 7 ? 0 : s.style & 7, fh2, Math.floor(s.s / 128)), cols, s.hours, PI / 2); [fy - 0.03, fy + fl].forEach(function (y) { sign(fu, 0.52, y, 1.04, 0.035, 0.035, 1, bare, pole, s.hours, PI / 2); }); }
       }
       // ---- an awning. With its name on the slope it hangs where the board was; a dear shop has plain canvas over the glass and keeps its letters
-      if (q(2) < pa && sw > 2 && f.gh > 3 && clear(mid, 1.3, sw * 0.4)) {
+      if (q(2) < pa && sw > 2 && lost < 0.3 && f.gh > 3 && clear(mid, 1.3, sw * 0.4)) {
         var plain = (s.posh || s.mode === 2 && q(3) < 0.6) && !(mad && sg && sy0 < 2.85) || !sg, top = plain ? sy0 + 0.04 : sy1 + 0.04, drop = plain ? 0.85 : Math.max(sH + 0.28, 1.0), v = 0.22, dep = plain ? 0.95 : 1.05 + q(4) * 0.35; if (top - drop < 2.25) drop = top - 2.25;
         if (drop > 0.6) {
           awn = true; var cv = plain ? s.front && q(5) < 0.6 ? s.front : CANVAS[Math.floor(q(6) * 8)] : s.ground, sl = Math.sqrt((drop - v) * (drop - v) + dep * dep), aw = sw - (plain ? 2 * pier : 0.12), lh = plain || !sg ? 0.2 : Math.min(sl * 0.78, aw * 0.92 / (8 * wide)), inkV = plain && sg, light = (cv[0] + cv[1] + cv[2]) / 3 > 120;
@@ -318,6 +320,7 @@
     var I = f.iron, bw = (f.L - 2 * I.e) / I.n, w = bw * 0.84, i, c = parseInt(PAINT[I.c] || PAINT.cream, 16), y0 = 0.1 * f.gh, gh = 0.74 * f.gh, v; if (I.loft) { w = bw - 1.4; y0 = 0.5; gh = I.top - 1.4; }
     for (i = 0; i < I.n; i++) {
       var u = I.e + (i + 0.5) * bw, s = shopAt(f, u), k = s.K.name, plain = !s.k || k === 'door' || k === 'lobby' || k === 'garage', o = 0.015;
+      if (I.gap && I.gap.some(function (g) { return u > g[0] && u < g[1]; })) continue;
       if (I.loft) { v = I.loft[i]; if (v.k === 'gate') continue; held.push([v.k === 'door' ? u : u - (bw - 1) / 2 + 0.1 + (v.d + 0.5) * (bw - 1.2) / Math.max(2, Math.round((bw - 1) / 1.75)), 1.8]); if (v.k === 'door') continue; c = parseInt(LOFT[v.c], 16); o = 0.05; }
       else if ((i + I.d) % 3 === 1 || I.n < 3 && i === I.n - 1) held.push([u, 2.0]);   // (villagekit.js puts a door and an iron step there)
       out.g.push(X0 + f.dx * u + f.nx * o, y0, Z0 + f.dz * u + f.nz * o, yaw, w, gh, plain ? 0.5 : u - w / 2 - s.at * f.cw, Math.max(bw, plain ? 4 : s.c * f.cw), plain ? 32 + Math.floor(S.rnd(f.id, 71) * 4) : s.room, plain ? 0 : s.posh && s.K.disp === 23 ? 24 : s.K.disp, s.r, k === 'empty' ? 1 : 0, plain ? 7 : s.hours[0], plain ? 23 : s.hours[1], c, S.rnd(f.id * 7 + i, 72));
