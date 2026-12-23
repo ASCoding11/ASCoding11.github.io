@@ -5,7 +5,7 @@
  */
 RP.Talk.write('closing-time', `
 == open story
-odell: Friday. Nine o'clock. I rang them, same as always.
+odell: Friday. Nine o'clock. I called them, same as always.
   > Viernes. Nueve en punto. Los llamé, igual que siempre.
 mara: And?
   > ¿Y?
@@ -54,7 +54,7 @@ mara: They deserve it.
 {?!bearhome} jonah: Clothes. And a different wardrobe's door.
   > Ropa. Y la puerta de otro ropero.
 == soup chat
-nell: I've got forty litres on. Leek and potato.
+nell: I've got ten gallons on. Leek and potato.
   > Tengo cuarenta litros al fuego. Poro y papa.
 mara: Is it hot?
   > ¿Está caliente?

@@ -28,7 +28,7 @@
 
   K.mission({
     id: 'the-quiet-room', num: 16, title: 'The Quiet Room', kind: 'heist', who: 'jonah', giver: 'mara', at: 'diner', needs: ['the-viewing'], pay: 0,
-    blurb: 'Ten past four in the morning. Two locks, nine metres apart, turned together. Walter built a door that only opens for two people.',
+    blurb: 'Ten past four in the morning. Two locks, thirty feet apart, turned together. Walter built a door that only opens for two people.',
     setup: function (mm) { mm.m = mem(); mm.plan = mm.from >= 9 ? 'dn' + mm.m.down : 'up' + mm.m.up; mm.slips = 0; mm.letgo = 0; mm.loads = 0; mm.deeds = 0; mm.cash = 0; if (mm.from >= 9) { mm.deeds = mm.m.deeds || 40; mm.cash = mm.m.cash || 0; mm.letgo = mm.m.letgo || 0; } flags(mm); },
     clear: function () { A.clear(); K.dark(0); RP.emit('music', 'on'); },
     steps: [
@@ -42,7 +42,7 @@
           [['kitup', KITUP[mm.m.up]], ['kitdown', KITDN[mm.m.down]]].forEach(function (q) { var at = K.curb(q[1][0]); K.mark(mm, q[0], at, q[1][1]); });
         },
         check: function (mm, dt) {
-          if (mm.said.drive) K.fill(mm, dt, 20, mm.said.drive3 ? 'drive4' : mm.said.drive2 ? 'drive3' : 'drive2');
+          if (mm.said.drive) K.fill(mm, dt, 20, mm.said.drive5 ? 'drive6' : mm.said.drive4 ? 'drive5' : mm.said.drive3 ? 'drive4' : mm.said.drive2 ? 'drive3' : 'drive2');
           [['kitup', KITUP[mm.m.up]], ['kitdown', KITDN[mm.m.down]]].forEach(function (q) { if (!mm.m.kit[q[0]] && K.near(K.curb(q[1][0]), 14) && K.speed() < 3 && mm.said.drive) { mm.m.kit[q[0]] = 1; K.unmark(mm, q[0]); RP.emit('take', q[0]); K.say(mm, q[0]); } });
           return mm.said.drive && K.near(K.curb(H), 14) && K.speed() < 2;
         },
@@ -71,8 +71,8 @@
           mm.h += Math.sign(mm.goalH - mm.h) * Math.min(Math.abs(mm.goalH - mm.h), dt * 3); A.ride(mm.h); A.tilt(mm.gust ? Math.sin(mm.wind * 5) * 0.5 : 0); K.meter(mm.gust ? 'Wind' : 'Still', mm.gust ? 1 : 1 - mm.wind / 6.5, mm.gust);
           if (mm.turns < 8 || mm.goalH - mm.h > 0.1 || !mm.said.out1) return false; K.meter(null); return true;
         } },
-      { id: 'upfront', plan: 'upfront', text: 'Get to the lift', at: function () { return street(8, 9); }, checkpoint: true,
-        enter: function (mm) { out(mm); K.lock(false); K.be('jonah', street(-14, 6)); K.person(mm, 'mara', street(-15, 7)); squad(mm, 'g', 7 - (mm.m.why === 'block' ? 2 : 1) - (mm.m.kit.kitup ? 2 : 0), 3); K.both(mm, true); K.say(mm, 'front1'); K.use(mm, 'lift', street(8, 9), 'Call the lift', 1.2, function () { mm.called = true; K.say(mm, 'front2'); }, function () { return K.up(mm, 'g') === 0; }); },
+      { id: 'upfront', plan: 'upfront', text: 'Get to the elevator', at: function () { return street(8, 9); }, checkpoint: true,
+        enter: function (mm) { out(mm); K.lock(false); K.be('jonah', street(-14, 6)); K.person(mm, 'mara', street(-15, 7)); squad(mm, 'g', 7 - (mm.m.why === 'block' ? 2 : 1) - (mm.m.kit.kitup ? 2 : 0), 3); K.both(mm, true); K.say(mm, 'front1'); K.use(mm, 'lift', street(8, 9), 'Call the elevator', 1.2, function () { mm.called = true; K.say(mm, 'front2'); }, function () { return K.up(mm, 'g') === 0; }); },
         check: function (mm, dt) { K.along(mm, K.who() === 'jonah' ? 'mara' : 'jonah', dt, 3); if (!mm.said.front2) return false; K.both(mm, false); return true; } },
 
       // ---------------------------------------------------------------- the top

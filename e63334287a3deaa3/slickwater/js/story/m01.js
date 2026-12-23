@@ -40,7 +40,7 @@
           if (!mm.shook && (t.dead || mm.farT > 2.5 || mm.truckT > 75)) { mm.shook = true; K.halt(t); T.hush(); K.say(mm, 'truckdone'); } return !!mm.said.truckdone;       // (after 75 s Pete manages it by himself)
         }, fail: wreck },
 
-      { id: 'patrol', text: 'Get away from City Patrol', sub: 'They are looking for a grey coupe. Get out of sight, or wash her on Allen Street.', at: null, checkpoint: true,
+      { id: 'patrol', text: 'Get away from City Patrol', sub: 'They are looking for a gray coupe. Get out of sight, or wash her on Allen Street.', at: null, checkpoint: true,
         enter: function (mm) {
           back(mm, GATE); mm.washing = false; mm.hint = mm.t + 40; K.wanted({ level: 1, easy: true, car: { kind: 'coupe', color: DUST } }); K.say(mm, 'patrol'); K.mark(mm, 'wash', WASH, 'Car wash', 'wash');
         },
@@ -52,7 +52,7 @@
           if (mm.washing || K.heat() > 0) return false; K.unmark(mm, 'wash'); if (!mm.washed) K.say(mm, 'lost'); return true;
         }, fail: wreck },
 
-      leg({ id: 'hall', text: 'Drive the way Walter wrote down', sub: { keys: 'First down Broadway, past City Hall. It says to hoot: H.', pad: 'First down Broadway, past City Hall. It says to hoot.', touch: 'First down Broadway, past City Hall. It says to hoot.' }, at: HALL, from: WASH,
+      leg({ id: 'hall', text: 'Drive the way Walter wrote down', sub: { keys: 'First down Broadway, past City Hall. It says to honk: H.', pad: 'First down Broadway, past City Hall. It says to honk.', touch: 'First down Broadway, past City Hall. It says to honk.' }, at: HALL, from: WASH,
         talk: function (mm, dt) { K.once(mm, 'plan'); K.fill(mm, dt, 9, mm.said.clock ? 'hands' : mm.said.streets ? 'clock' : 'streets'); },
         done: function (mm, dt) {
           var d = mm.cars.duchess; if (!K.in(d)) return false; if (K.near(HALL, 130) && hoots) mm.hooted = true; if (!K.near(HALL, 26) && !(mm.by && !K.near(HALL, 60))) return false; mm.by = true;
@@ -62,7 +62,7 @@
 
       leg({ id: 'trinity', text: 'Straight down Broadway', sub: 'Past Trinity Church. Hats off.', at: TRINITY, from: HALL, talk: function (mm, dt) { K.fill(mm, dt, 8, 'broadway'); } }),
 
-      leg({ id: 'south', text: 'Round to the Seaport', sub: 'Bowling Green, then the river.', at: SOUTH, from: TRINITY, talk: function (mm, dt) { K.once(mm, 'church'); K.fill(mm, dt, 7, mm.said.loan ? 'five' : 'loan'); } }),
+      leg({ id: 'south', text: 'Around to the Seaport', sub: 'Bowling Green, then the river.', at: SOUTH, from: TRINITY, talk: function (mm, dt) { K.once(mm, 'church'); K.fill(mm, dt, 7, mm.said.loan ? 'five' : 'loan'); } }),
 
       leg({ id: 'river', text: 'Up South Street', sub: 'Under the raised road, with the windows down.', at: SLIP, from: SOUTH, talk: function (mm, dt) { K.once(mm, 'fish'); K.fill(mm, dt, 5, 'shut'); } }),
 
