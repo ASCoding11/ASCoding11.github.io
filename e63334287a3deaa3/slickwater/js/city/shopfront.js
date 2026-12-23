@@ -190,7 +190,7 @@
     var V = RP.Villages; if (!V || !V.IRON) return;
     if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g || 5, e: o.e || 0.42 }); }); }
     irons.forEach(function (h) {
-      var mx = (h.x + h.x1) / 2 - t.x0 - 128, mz = (h.z + h.z1) / 2 - t.z0 - 128, L = Math.hypot(h.x1 - h.x, h.z1 - h.z), f = null, best = 3; if (Math.abs(mx) > 150 || Math.abs(mz) > 150) return;
+      var mx = (h.x + h.x1) / 2 - t.x0 - 128, mz = (h.z + h.z1) / 2 - t.z0 - 128, L = Math.hypot(h.x1 - h.x, h.z1 - h.z), f = null, best = 3; if (Math.abs(mx) > 200 || Math.abs(mz) > 200) return;
       D.f.forEach(function (q) { var d = Math.hypot(q.x - mx, q.z - mz) + Math.abs(q.L - L) * 0.5; if (d < best) { best = d; f = q; } }); if (!f) return;
       var dx = (h.x1 - h.x) / L, dz = (h.z1 - h.z) / L; t.fronts.push({ x: h.x - t.x0 - 128, z: h.z - t.z0 - 128, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: h.g, H: h.H, b: -1, si: 2, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: [], id: f.id, wall: -1, n: 0, iron: { n: h.n, e: h.e, d: h.d, c: h.c } });
     });
@@ -199,7 +199,7 @@
   // the front of the list that runs from a to b (its left and right end, seen from outside): { f, t: its tile's key }, or null
   S.near = function (a, b) {
     if (!tiles) return null; var x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, L = Math.hypot(b[0] - a[0], b[1] - a[1]), i = Math.floor(x / 256), j = Math.floor(z / 256), best = 2.5, r = null, p, q, k;
-    for (p = -1; p < 2; p++) for (q = -1; q < 2; q++) { k = (i + p) + '_' + (j + q); if (!tiles[k]) continue; var mx = x - (i + p) * 256 - 128, mz = z - (j + q) * 256 - 128; if (Math.abs(mx) > 150 || Math.abs(mz) > 150) continue; for (var F = tiles[k].f, m = 0; m < F.length; m++) { var f = F[m], ax = f.x - mx, az = f.z - mz; if (ax > 2.5 || ax < -2.5 || az > 2.5 || az < -2.5) continue; var d = Math.sqrt(ax * ax + az * az) + Math.abs(f.L - L) * 0.5; if (d < best) { best = d; r = { f: f, t: k }; } } }
+    for (p = -1; p < 2; p++) for (q = -1; q < 2; q++) { k = (i + p) + '_' + (j + q); if (!tiles[k]) continue; var mx = x - (i + p) * 256 - 128, mz = z - (j + q) * 256 - 128; if (Math.abs(mx) > 200 || Math.abs(mz) > 200) continue; for (var F = tiles[k].f, m = 0; m < F.length; m++) { var f = F[m], ax = f.x - mx, az = f.z - mz; if (ax > 2.5 || ax < -2.5 || az > 2.5 || az < -2.5) continue; var d = Math.sqrt(ax * ax + az * az) + Math.abs(f.L - L) * 0.5; if (d < best) { best = d; r = { f: f, t: k }; } } }
     return r;
   };
   // The same for the old houses (V.ROWS, villagehouse.js): they leave their street floor open, and it is put back here as a wall of the tile, V.G metres high, in one of

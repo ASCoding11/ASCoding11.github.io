@@ -2,6 +2,7 @@
  * What is painted on the road (RP.Paint): red bus lanes, green bike lanes with their buffers, words, bicycles and turn arrows, block by
  * block as the City's records have them (assets/streets/paint.json, tools/streets/paint.py). A street with such lanes is divided
  * anew from curb to curb: RP.Roads' lanes move over (e.f, e.r), and so do the cars parked beside them.
+ * After paint.py, tools/city/lanes.py must run again: it moves the lanes that still lie beside their road, on highways too.
  *
  * It draws nothing of its own: a tile's paint (RP.Ground.marks) is taken apart as the tile comes in, the lines that no longer hold are
  * left out, and one mesh with everything goes back in its place, so it costs no draw call. The kinds from 20 on are drawn here.
@@ -17,21 +18,21 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=2').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=3').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
 
   A.init = function () {
     var R = RP.Roads, D = A.data; if (!R.E.length) return;
     if (D) D.R.forEach(function (q) {
-      var e = R.E[q[0]], m; if (!e || e.kind !== 'street') return; m = R.at(e, e.L / 2, 0, _a); if (Math.hypot(m.x - q[1] / 10, m.z - q[2] / 10) > 3 || e.f.length > 0 !== q[3].length > 0 || e.r.length > 0 !== q[4].length > 0) { A.lost = (A.lost || 0) + 1; return; }   // (roads.json was made anew: make this anew too)
+      var e = R.E[q[0]], m; if (!e || e.kind === 'deck' || e.kind === 'park') return; m = R.at(e, e.L / 2, 0, _a); if (Math.hypot(m.x - q[1] / 10, m.z - q[2] / 10) > 3 || e.f.length > 0 !== q[3].length > 0 || e.r.length > 0 !== q[4].length > 0) { A.lost = (A.lost || 0) + 1; return; }   // (roads.json was made anew: make this anew too)
       var c = function (v) { return v / 100; }, o = sec[e.i] = { pl: q[5] / 100, pr: q[6] / 100, B: q[7].map(function (b) { return [b[0], b[1] / 100, b[2] / 100, b[3]]; }), was: e.park };
       e.f = q[3].map(c); e.r = q[4].map(c); e.park = (o.pl ? 1 : 0) | (o.pr ? 2 : 0); var all = e.f.concat(e.r); e.wl = Math.max(e.wl, 1.4 - Math.min.apply(null, all)); e.wr = Math.max(e.wr, 1.4 + Math.max.apply(null, all)); e.w = e.wl + e.wr; e.kl = e.kr = 0.3; A.n++;   // (a street whose lanes were moved to where its roadway is)
       if (o.pl) e.kl = e.wl + o.pl + 1.18; if (o.pr) e.kr = e.wr - o.pr + 1.18;
       o.B.forEach(function (b) { if (b[0] < 20 || b[0] === 27) return; if (b[1] - b[2] / 2 < -e.wl + 3.3) e.kl = Math.max(e.kl, e.wl + b[1] + b[2] / 2); if (b[1] + b[2] / 2 > e.wr - 3.3) e.kr = Math.max(e.kr, e.wr - b[1] + b[2] / 2); });
     });
     R.E.forEach(function (e) {
-      if (e.kind !== 'street') return; var x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, i; for (i = 0; i < e.P.length; i += 2) { x0 = Math.min(x0, e.P[i]); x1 = Math.max(x1, e.P[i]); z0 = Math.min(z0, e.P[i + 1]); z1 = Math.max(z1, e.P[i + 1]); }
+      if (e.kind !== 'street' && !sec[e.i]) return; var x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, i; for (i = 0; i < e.P.length; i += 2) { x0 = Math.min(x0, e.P[i]); x1 = Math.max(x1, e.P[i]); z0 = Math.min(z0, e.P[i + 1]); z1 = Math.max(z1, e.P[i + 1]); }
       e.box = [x0 - 20, z0 - 20, x1 + 20, z1 + 20]; if (!sec[e.i] && Math.max(e.f.length, e.r.length) < 3) return;
       for (var x = Math.floor((x0 - 16) / TILE); x <= Math.floor((x1 + 16) / TILE); x++) for (var z = Math.floor((z0 - 16) / TILE); z <= Math.floor((z1 + 16) / TILE); z++) { var k = x + '_' + z, l = lots.get(k); if (!l) lots.set(k, l = []); l.push(e); }
     });
