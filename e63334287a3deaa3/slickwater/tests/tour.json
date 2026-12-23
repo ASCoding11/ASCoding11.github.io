@@ -493,5 +493,11 @@
 {"area": "downtown", "name": "The savings bank on Church Street", "at": [655, 1.7, 5672, 35, 14]},
 {"area": "downtown", "name": "The round corner on Greenwich Street at Chambers", "at": [355, 1.7, 5075, 125, 16]},
 {"area": "lower east side", "name": "Grand and Ludlow, the high school", "at": [1870, 40, 4170, 28, -14]},
+{"area": "midtown east", "name": "44th Street, looking east from Third", "at": [1270, 1.8, 75, 90, 8]},
+{"area": "midtown east", "name": "Park at 56th, looking west", "at": [890, 1.8, -890, 250, 22]},
+{"area": "midtown east", "name": "Park at 54th, white office steps", "at": [890, 1.8, -760, 280, 20]},
+{"area": "midtown east", "name": "45th Street from above Second", "at": [1420, 45, -10, 100, 5]},
+{"area": "midtown east", "name": "52nd Street, brown brick by the river", "at": [1700, 70, -560, 170, 5]},
+{"area": "midtown east", "name": "Turtle Bay towers from 46th", "at": [1330, 60, -100, 60, 10]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
