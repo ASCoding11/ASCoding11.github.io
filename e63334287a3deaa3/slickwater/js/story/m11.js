@@ -7,6 +7,8 @@
   var K = RP.Story, T = RP.Talk, H = 'cityHall', DARK = 10, BRIGHT = 5, TRAIN = 15, NEXT = { x: 1010, z: 5480 };       // NEXT: where the tunnel comes up
   var GUARDS = [[11, 5], [19, 8], [27, 5], [36, 8], [44, 5.5]];
   function sp(n, f, r) { return K.spot('station.' + n, H, f, r); }
+  // up in the street, on the square east of City Hall: the stairs are the real ones of the open station (js/rooms/station.js comes up there too)
+  var UP = { stairs: { x: 1031, y: 0.15, z: 5272, yaw: 3.1 }, grating: { x: 1009, y: 0.15, z: 5284, yaw: 1.6 }, train: { x: 1036, y: 0.15, z: 5280, yaw: 1.6 }, jonah: { x: 1003, y: 0.15, z: 5303, yaw: 0.6 }, top0: { x: 1028, y: 0.15, z: 5278, yaw: -0.9 }, top1: { x: 1035, y: 0.15, z: 5275, yaw: 1.2 } };
   // the lamps: 'on' (ask when you like), 'dark' for ten seconds, 'trip': too bright, and nobody can ask
   function lamps(mm, how) {
     mm.lamp = how; mm.lampT = how === 'dark' ? DARK : how === 'trip' ? BRIGHT : 0; mm.warned = mm.moan = false; K.dark(how === 'dark' ? 0.8 : how === 'trip' ? -0.25 : 0.25); RP.emit('lamps', how);
@@ -26,17 +28,17 @@
   function fenn(mm, at) { return K.person(mm, 'fenn', at); }
 
   K.mission({
-    id: 'last-stop', num: 11, title: 'Last Stop', kind: 'story', who: 'mara', giver: 'fenn', at: 'cityHall', needs: ['dust-to-dust'], pay: 6000,
+    id: 'last-stop', num: 11, title: 'Last Stop', kind: 'story', who: 'mara', giver: 'fenn', at: 'parkRow', needs: ['dust-to-dust'], pay: 6000,
     people: ['fenn', 'nym15', 'nym20', 'sentry'],
     blurb: "Fenn went to read Hale's meter in the oldest closed station in the city. Bastion went too. Fenn is in a closet.",
     setup: function (mm) { K.be('mara'); mm.seen = false; mm.try = 1; if (RP.Clock) RP.Clock.set(22.5); },
     clear: function () { K.dark(0); },
     steps: [
-      { id: 'down', text: 'Get down to the closed station', sub: 'There is more than one way in.', at: function () { return sp('stairs', 6, 5); },
+      { id: 'down', text: 'Get down to the closed station', sub: 'There is more than one way in.', at: function () { return UP.stairs; },
         enter: function (mm) {
-          K.person(mm, 'jonah', sp('outside', 1, 6)); K.guard(mm, 'top0', sp('stairs0', 9, 4.5)); K.guard(mm, 'top1', sp('stairs1', 9, 7)); K.say(mm, 'open', { then: function () { K.say(mm, 'grate'); } });
-          K.use(mm, 'stairs', sp('stairs', 6, 5), 'Go down the stairs', 0, function () { down(mm, 'stairs'); }); K.use(mm, 'grating', sp('grating', -14, 9), 'Lift the grating', 2.5, function () { down(mm, 'grating'); });
-          K.use(mm, 'train', sp('train', -34, 5), 'Stay on the last train', 1.2, function () { down(mm, 'train'); });
+          K.person(mm, 'jonah', UP.jonah); K.guard(mm, 'top0', UP.top0); K.guard(mm, 'top1', UP.top1); K.say(mm, 'open', { then: function () { K.say(mm, 'grate'); } });
+          K.use(mm, 'stairs', UP.stairs, 'Go down the stairs', 0, function () { down(mm, 'stairs'); }); K.use(mm, 'grating', UP.grating, 'Lift the grating', 2.5, function () { down(mm, 'grating'); });
+          K.use(mm, 'train', UP.train, 'Stay on the last train', 1.2, function () { down(mm, 'train'); });
         },
         check: function (mm, dt) { K.along(mm, 'jonah', dt, 2.4); if (!mm.way && mm.said.grate) K.fill(mm, dt, 9, 'round'); watch(mm); return !!mm.in; } },
 
