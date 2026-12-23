@@ -114,7 +114,13 @@
     R.vol = { tVolA: { value: one([0, 0, 0, 0]) }, tVolB: { value: one([128, 128, 128, 0]) }, uVolO: { value: new T.Vector4(0, 0, 0, 0) }, uVolS: { value: new T.Vector3(1, 1, 1) }, uVolK: { value: 1 } }; R._vol0 = [R.vol.tVolA.value, R.vol.tVolB.value];
   }
   // v: { a, b: Uint8Array RGBA (colour, square-root coded, 1 = 4 units of light; direction), nx, ny, nz, x, y, z (corner), cell }
+  // how bright the baked light is at a point (0 dark .. 1 under a lamp): what the guards see by
+  R.lightAt = function (x, y, z) {
+    var v = R.volData; if (!v) return 1; var fx = M.clamp((x - v.x) / v.cell - .5, 0, v.nx - 1.001), fy = M.clamp((y - v.y) / v.cell - .5, 0, v.ny - 1.001), fz = M.clamp((z - v.z) / v.cell - .5, 0, v.nz - 1.001), i = fx | 0, j = fy | 0, k = fz | 0, a = fx - i, b = fy - j, c = fz - k, s = 0;
+    for (var n = 0; n < 8; n++) { var w = (n & 1 ? a : 1 - a) * (n & 2 ? b : 1 - b) * (n & 4 ? c : 1 - c); if (w < 1e-4) continue; var o = ((k + (n >> 2)) * v.nx * v.ny + (j + (n >> 1 & 1)) * v.nx + i + (n & 1)) * 4, l = v.a[o] * .3 + v.a[o + 1] * .55 + v.a[o + 2] * .15; s += w * l; } return s / 255;
+  };
   R.setVolume = function (v) {
+    R.volData = v || null;
     var U = R.vol; if (U.tVolA.value !== R._vol0[0]) { U.tVolA.value.dispose(); U.tVolB.value.dispose(); }
     if (!v) { U.tVolA.value = R._vol0[0]; U.tVolB.value = R._vol0[1]; U.uVolO.value.w = 0; return; }
     [['tVolA', v.a], ['tVolB', v.b]].forEach(function (p) { var t = new T.Data3DTexture(p[1], v.nx, v.ny, v.nz); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.minFilter = t.magFilter = T.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; U[p[0]].value = t; });

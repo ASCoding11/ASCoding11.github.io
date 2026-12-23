@@ -1002,7 +1002,7 @@
       s = FS[i]; var h = FP[s], bl = b['ball_' + s].getWorldPosition(_v2).add(_ft[s]).sub(b['foot_' + s].getWorldPosition(_v));
       var vel = Math.hypot(bl.x - h.a.x, bl.z - h.a.z) / dt; h.a.copy(bl);
       if (moving > 0.05 && !snap && bl.y - ry < 0.075 * this.hs && vel < 0.4 * sp + 0.12) {
-        if (!h.on) { h.on = true; h.p.copy(bl).add(h.o); }
+        if (!h.on) { h.on = true; h.p.copy(bl).add(h.o); if (this.onStep && this._lastStep !== s) { this._lastStep = s; this.onStep(s, bl, sp); } }
         h.o.subVectors(h.p, bl); h.o.y = 0;
         if (h.o.lengthSq() > 0.032) { h.o.setLength(0.178); h.on = false; }    // left too far behind: let it go
       } else { h.on = false; h.o.multiplyScalar(snap ? 0 : Math.exp(-14 * dt)); }

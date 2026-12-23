@@ -72,6 +72,8 @@
       rag.o[j].addScaledVector(imp, -k / 60);
     });
   };
+  // drawn along by something that has hold of it: every joint goes at v (k: how completely)
+  Rg.drag = function (actor, v, k) { var rag = actor.rag; if (!rag) return; rag.still = 0; rag.t = Math.min(rag.t, 1); J.forEach(function (j) { _a.copy(rag.p[j]).addScaledVector(v, -1 / 60); rag.o[j].lerp(_a, k); }); };
   var _nb = [];
   function collide(p, o, rad) {
     var g = W.ground(p.x, p.z, p.y + 0.3, 0.6), sea = SR.Water ? SR.Water.height(p.x, p.z) - 0.12 : -1e9;
