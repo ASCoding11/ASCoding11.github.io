@@ -153,7 +153,7 @@
       goal('Out of the way'); SR.Hud.tip('Hold {fire} to ram. Three in a row, and the third one throws them', 9, SR.In.tried('fire'), true);
       // two come at it, and two think better of it, until there is another thing to try on them
       var two = [c, d], t0 = 0; two.forEach(function (m) { m.o.hush = true; }); yield function (dt) { t0 += dt; two.forEach(function (m) { if (m.alive && !m.rag) m.turnTo(P.pos.x, P.pos.z); }); return !a.alive && !b.alive || !c.alive || !d.alive || t0 > 14; }; two.forEach(function (m) { m.o.hush = false; });
-      SR.Hud.tip('{melee} puts both fists on the floor', 8, SR.In.tried('melee'), true); yield function () { return four.every(function (m) { return !m.alive; }); };
+      SR.Hud.tip('{melee}: both fists on the floor. It takes steam, and every blow that lands puts some back', 10, SR.In.tried('melee'), true); yield function () { return four.every(function (m) { return !m.alive; }); };
       if (SR.Audio) SR.Audio.through('mor', 'pipe'); say('c2_04'); say('c2_05'); yield .3; [[10.6, 8.4, 5.0, 1.2], [9.4, 9.6, 5.6, 2.8]].forEach(function (q) { man('hand', q[0], q[1], { hush: true, yaw: Math.PI }).go(q[2], q[3], 4.4, .3); });   // two come running round the corner to see
       yield .3;
       var g = L.dyn.gate, q = sturdy(L.solid.gate, 2, { dent: function (k) { shudder(g, 1.6); g.position.x = 1.75 + .16 * k; g.rotation.z = -.05 * k; }, go: function (d) { fly('gate', P1.copy(d).multiplyScalar(17).setY(4.5), { ws: 2.6 }); men.forEach(function (m) { m.o.hush = false; }); } });
@@ -171,7 +171,7 @@
     // ---- back up the haulage way, and they come from both ends at once
     function* cells(cp) {
       if (cp === 2) { crew([[29.6, -23.4, -HPI], [30.6, -21.6, -HPI], [29.0, -21.2, -HPI]]); [den, jago, tam].forEach(follow); } say('c2_14'); goal('Take them to the iron door', vec(10, 1.7, 36.6));
-      var a = squad([['hand', 9.2, 3.2], ['hand', 10.8, 5.0], ['hand', 7.6, 2.0], ['hand', 9.6, 7.5], ['stoker', 10.4, 10.5], ['lampman', 9.6, 13.5]], true); yield function () { return P.pos.z > -13.5 && P.pos.x < 13 || a.up; }; a.wake(); P.steam = Math.max(P.steam, .55); SR.after(1.2, function () { P.give('boil'); SR.Hud.tip('{beam} opens every valve at once. Use it when they are all round you', 9, SR.In.tried('beam'), true); }); yield a.to(1); yield near(10, 30, 7); SR.Menu.checkpoint(3);
+      var a = squad([['hand', 9.2, 3.2], ['hand', 10.8, 5.0], ['hand', 7.6, 2.0], ['hand', 9.6, 7.5], ['stoker', 10.4, 10.5], ['lampman', 9.6, 13.5]], true); yield function () { return P.pos.z > -13.5 && P.pos.x < 13 || a.up; }; a.wake(); P.steam = Math.max(P.steam, .55); SR.after(1.2, function () { P.give('boil'); SR.Hud.tip('{beam} opens every valve at once. It clears the room, and it mends you', 9, SR.In.tried('beam'), true); }); yield a.to(1); yield near(10, 30, 7); SR.Menu.checkpoint(3);
     }
 
     // ---- "It's a foot thick." "So am I."

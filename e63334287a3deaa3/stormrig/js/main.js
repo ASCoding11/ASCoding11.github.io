@@ -64,6 +64,7 @@
   function pause() { return new Promise(function (ok) { setTimeout(ok, 30); }); }
   H.pause = function (on) { G.paused = on; if (!on) { SR.In.reset(); SR.In.lock(); } SR.emit('pause', on); };
   // the picture to black and back (0..1 over seconds of real time). A level that starts in black, after a fall, comes up by itself unless it asks for something else
-  SR.fade = function (to, dur) { H.asked = true; var u = R.post && R.post.fin.uniforms.uFade, el = document.getElementById('fade'), f = { done: false }, from = H.fadeV || 0, t = 0; if (H._fade) H._fade(); H._fade = SR.on('drawn', function (real) { t += real; var k = Math.min(1, t / (dur || .5)); H.fadeV = from + (to - from) * k; if (el) el.style.opacity = H.fadeV; if (k >= 1) { f.done = true; if (H._fade) { H._fade(); H._fade = null; } } }); return f; };
+  SR.fade = function (to, dur) { H.asked = true; var u = R.post && R.post.fin.uniforms.uFade, el = document.getElementById('fade'), f = { done: false }, from = H.fadeV || 0, t = 0; if (H._fade) { H._fade(); H._f.done = true; } H._f = f;   // (whoever waited for the one before need not wait for ever)
+     H._fade = SR.on('drawn', function (real) { t += real; var k = Math.min(1, t / (dur || .5)); H.fadeV = from + (to - from) * k; if (el) el.style.opacity = H.fadeV; if (k >= 1) { f.done = true; if (H._fade) { H._fade(); H._fade = null; } } }); return f; };
   var d0 = R.draw; R.draw = function (dt) { SR.emit('drawn', dt); d0(dt); };
 })();

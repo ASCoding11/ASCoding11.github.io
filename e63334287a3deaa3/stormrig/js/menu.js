@@ -52,7 +52,7 @@
 
   // fresh: from the opening on, seen or not (js/levels/opening.js); 'only': just that, and back to the title, with the story's own place kept
   N.play = function (id, cp, fresh) {
-    if (busy) return; busy = true; N.fresh = fresh || false; var mk = SR.Levels[id]; if (!mk) { busy = false; return; } if (SR.Audio && SR.Audio.init) SR.Audio.init(); show(null); N.id = id; N.cp = cp || 0; SR.resetLines(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.lock(); var lv = mk(); home(false);
+    if (busy) return; busy = true; N.fresh = fresh || false; var mk = SR.Levels[id]; if (!mk) { busy = false; return; } if (N.tried === 1) N.tried = 2; else { N.tried = 0; N.seen = {}; N.downs = 0; } if (SR.Audio && SR.Audio.init) SR.Audio.init(); show(null); N.id = id; N.cp = cp || 0; SR.resetLines(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.lock(); var lv = mk(); home(false);
     if (typeof id === 'number' && fresh !== 'only') { SR.save.cpc = id; SR.save.cp = cp || 0; SR.writeSave(); } t0 = cp && N.time ? t0 : 0; N.time = cp ? N.time || 0 : 0; N.kos = cp ? N.kos || 0 : 0; G.cine = false; G.noPause = false;
     return enter(id, lv, cp || 0);
   };
@@ -75,7 +75,8 @@
   // slow computer got here before the story did
   SR.on('playerDown', SR.again); SR.on('caught', SR.again);
   var fell = 0; SR.on('playerDown', function () { var L = G.level, iv = setInterval(function () { if (G.level !== L || !G.player || !G.player.dead || N.failing || busy) return clearInterval(iv); if (G.time - fell > 9) { clearInterval(iv); console.warn('stormrig: nobody came for the player'); N.fail('The rig is down'); } }, 400); fell = G.time; });
-  N.retry = function () { N.play(N.id, N.cp || 0, N.fresh); };
+  // tried: back at a save point after a failure. The scenes that were already seen from here (N.seen) pass by at once
+  N.retry = function () { N.tried = 1; N.play(N.id, N.cp || 0, N.fresh); };
   function oops(e) { console.error(e && e.stack || e); busy = false; N.back = null; SR.In.unlock(); if (SR.Wait.up()) return SR.Wait.fail('That did not load. Check the connection and try again.'); curtain(0); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('That did not load'))); b.appendChild(h('p', '', txt('Check the connection and try again.'))); b.appendChild(btn('Try again', function () { location.reload(); }, 'go')); show('oops', b); }
   function curtain(on, n, name) { if (!on) SR.Wait.done(); load.classList.toggle('on', !!on); if (on) { load.querySelector('small').textContent = n ? SR.T('Chapter {n}', { n: n }) : ''; load.querySelector('b').textContent = name ? SR.T(name) : ''; } }
   function bar(k) { SR.Wait.part(k); load.querySelector('i').style.transform = 'scaleX(' + Math.max(.02, Math.min(1, k)) + ')'; } N.bar = bar; N.curtain = curtain;
@@ -106,5 +107,5 @@
     if (typeof id === 'number' && id < 5) b.appendChild(btn('Next chapter', function () { SR.In.lock(); N.play(id + 1); }, 'go', N.CH[id + 1][0])); b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); N.back = null; show('end', b); A('goal');
   };
   // down: a breath of black, then back at the last safe place
-  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (SR.Hud) { SR.Hud.lost(true); SR.Hud.card('', line || 'The rig is down', 2.6); } SR.G.noPause = true; var s = SR.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
+  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (SR.Hud) { SR.Hud.lost(true); SR.Hud.card('', line || 'The rig is down', 2.6); } SR.G.noPause = true; SR.stopScripts('story'); var s = SR.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
 })();

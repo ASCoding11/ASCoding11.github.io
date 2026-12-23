@@ -7,7 +7,9 @@ var ob=window.Bot;window.__bot=function(dt){dt=dt||Z;var P=SR.G.player,G=SR.G,f=
  function clear(p){var q=v.subVectors(p,P.cpos),L=q.length();q.divideScalar(L);return !SR.W.ray(P.cpos.x,P.cpos.y,P.cpos.z,q.x,q.y,q.z,Math.max(1,L-24),{noWater:true});}
  function go(p,near){p=q.copy(p);v.subVectors(p,P.cpos);var L=v.length();if(L<near)return true;var hi=0;if(L>40&&!clear(p)){hi=Math.max(26,L*.12);}p.y+=hi;look(p,5);v.subVectors(p,P.cpos).normalize();var off=P.mode==='fly'?P.dir.angleTo(v):0;f.stick=[0,1];if(off<1.1)f.sprint=1;return false;}
  var X=G.level.peek?G.level.peek():{};
- if(/harbour crew|Reach the|false light|holding it|Get home|Penny Light|Climb/.test(g)&&p){go(p,1);if(/Climb/.test(g)){f.jump=1;}}
+ // at the launch: bolts whenever the sight is on her, sprats now and then, and (Pil.arms = 2) the Big Light. Pil.arms = 0 only follows
+ if(/false light/.test(g)&&p&&Pil.arms!==0&&X.boat){go(p,1);var bf=X.boat.foe,d0=v.subVectors(bf.c,P.cpos).length();if(d0<260){var e=look(bf.c,8);if(e<.09)f.fire=1;if(e<.2&&P.spratT<=0){sp+=dt;if(sp<.7)f.sprat=1;else if(sp>.8)sp=0;}if(Pil.arms===2&&e<.05&&P.charge>=1&&d0<180)f.beam=1;}}
+ else if(/harbour crew|Reach the|false light|holding it|Get home|Penny Light|Climb/.test(g)&&p){go(p,1);if(/Climb/.test(g)){f.jump=1;}}
  else if(/Catch them/.test(g)&&p){look(p,5);f.stick=[0,1];f.sprint=1;}
  else if(/Mark all/.test(g)){var a=X.men.filter(function(m){return m.alive&&P.locks.indexOf(m)<0;});if(a.length&&P.locks.length<6){look(a[0].aim,9);f.sprat=1;}else if(P.locks.length>=6){sp+=dt;if(sp<.3)f.sprat=1;}}
  else if(/Hold her off|Everything we have/.test(g)&&X.hold){f.sprint=1;var h=X.hold,fw=SR.Cam.fwd,r=SR.Cam.right,y=X.ferry.yaw,e=M.clamp((h.s-h.u)*.7*Pil.sk,-1,1),fx=Math.sin(y)*e,fz=Math.cos(y)*e;f.stick=[fx*r.x+fz*r.z,fx*fw.x+fz*fw.z];}
@@ -15,5 +17,5 @@ var ob=window.Bot;window.__bot=function(dt){dt=dt||Z;var P=SR.G.player,G=SR.G,f=
  else if(/lens stand/.test(g)&&p){SR.Cam.yaw=Math.atan2(p.x-P.pos.x,p.z-P.pos.z);f.stick=[0,1];if(Math.hypot(p.x-P.pos.x,p.z-P.pos.z)<1.7){f.use=(t%.6)<.2?1:0;f.stick=[0,0];}}
  else if(/Fill it up|Hold the storm|Catch/.test(g)){f.storm=1;}
  else if(/square/.test(g)&&p){go(p,20);}
- else if(/square|gunboats/.test(g)){SR.In.fake=Ace.step(dt);return;}
+ else if(/square|gunboats|second wave/.test(g)){SR.In.fake=Ace.step(dt);return;}
  SR.In.fake=f;};return 1;})()

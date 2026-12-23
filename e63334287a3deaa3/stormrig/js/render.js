@@ -42,6 +42,7 @@
     R.scene.add(sun); R.scene.add(sun.target);
     R.hemi = new T.HemisphereLight(0xbfd8ff, 0x8a7a62, 0.55); R.scene.add(R.hemi);
     R.rimU = { value: new T.Color(0.2, 0.24, 0.3) };
+    R.farU = { value: 0 }; R.foeU = { value: new T.Vector4(0, 0, 0, 0) };   // people far off at night, paler than what is behind them (ATMOS men), and whoever is under the crosshair (see js/chars.js)
     R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);
     patchFog(); if (R.q.shadow) patchShadowEdge();
     R.noise = noiseTex(R.q.small ? 256 : 512); buildVolume(); buildSky();
@@ -201,11 +202,11 @@
       cloud: { cov: 0.5, soft: 0.22, scale: 1, k: 0.95, lit: [1.7, 1.16, 0.72], dark: [0.26, 0.27, 0.36] }, ceil: [620, 0.95], rain: 0, wet: 0.25, sea: { swell: 0.75, deep: '#0d3040', shallow: '#2f7f7c', foam: 0.8 }, env: 1,
       look: { exp: 1.02, lift: 1.3, sat: 1.1, cool: [-0.016, 0.003, 0.028], warm: [1.07, 1.0, 0.9], con: 1.08, vig: 0.3, bloom: 0.12, glow: 1.1 } },
     // the raid: storm at dusk. Slate blue, a sulphur break low in the west, every lamp a warm hole in it
-    storm: { disc: 0, beams: .6, sun: [-0.66, 0.24, 0.42], sunCol: '#c99c5c', sunI: 1.05, zenith: '#0e1622', horizon: '#74613a', ground: '#0a0f14', hemiSky: '#6a84aa', hemiGround: '#262e38', hemiI: 1.0, fog: '#26313b', fogD: 0.0008, fogH: 220, haze: 0.34,
+    storm: { disc: 0, men: 1, beams: .6, sun: [-0.66, 0.24, 0.42], sunCol: '#c99c5c', sunI: 1.05, zenith: '#0e1622', horizon: '#74613a', ground: '#0a0f14', hemiSky: '#6a84aa', hemiGround: '#262e38', hemiI: 1.0, fog: '#26313b', fogD: 0.0008, fogH: 220, haze: 0.34,
       cloud: { cov: 0.09, soft: 0.45, scale: 1.25, k: 1, lit: [0.125, 0.14, 0.17], dark: [0.013, 0.019, 0.031] }, ceil: [430, 0.8], rain: 0.85, wet: 1, sea: { swell: 1.9, deep: '#0a1d26', shallow: '#2a4f50', foam: 1.3 }, env: 0.9,
       look: { exp: 1.32, lift: 1.12, sat: 1.08, cool: [-0.018, 0.004, 0.036], warm: [1.08, 1.0, 0.88], con: 1.1, vig: 0.36, bloom: 0.16, glow: 0.9 } },
     // inside the storm: walls of cloud all round and one tall well of pale light down the middle
-    eye: { disc: 0, beams: .5, sun: [0.18, 0.93, 0.3], sunCol: '#e8e6c6', sunI: 1.9, zenith: '#56707a', horizon: '#3d4a50', ground: '#10171c', hemiSky: '#9fb6b8', hemiGround: '#2c3a40', hemiI: 0.9, fog: '#5f6f73', fogD: 0.00125, fogH: 300, haze: 0.7,
+    eye: { disc: 0, men: .5, beams: .5, sun: [0.18, 0.93, 0.3], sunCol: '#e8e6c6', sunI: 1.9, zenith: '#56707a', horizon: '#3d4a50', ground: '#10171c', hemiSky: '#9fb6b8', hemiGround: '#2c3a40', hemiI: 0.9, fog: '#5f6f73', fogD: 0.00125, fogH: 300, haze: 0.7,
       cloud: { cov: 0.18, soft: 0.45, scale: 1.1, k: 1, lit: [0.62, 0.66, 0.6], dark: [0.05, 0.065, 0.085] }, ceil: [520, 0.35], rain: 0.02, wet: 0.9, sea: { swell: 1.25, deep: '#08191f', shallow: '#2c5352', foam: 0.75 }, env: 0.95,
       look: { exp: 1.3, lift: 1.3, sat: 1.04, cool: [-0.016, 0.008, 0.03], warm: [1.05, 1.01, 0.9], con: 1.1, vig: 0.34, bloom: 0.16, glow: 0.95 } },
     // in the wall of it: nothing to see but the next thing coming at you
@@ -231,7 +232,7 @@
     var u = R.skyU; u.uSunDir.value.copy(R.sunDir); u.uZenith.value.copy(SR.col(a.zenith)); u.uHorizon.value.copy(SR.col(a.horizon)); u.uSunCol.value.copy(SR.col(a.sunCol)); if (a.inside) u.uSunCol.value.setScalar(0); u.uGround.value.copy(SR.col(a.ground)); u.uHaze.value = a.haze;
     var cu = R.cloudU, cl = a.cloud; cu.uCloud.value.set(cl.cov, cl.soft, cl.scale, cl.k); cu.uCloudLit.value.fromArray(cl.lit); cu.uCloudDark.value.fromArray(cl.dark); cu.uCeil.value.set(a.ceil[0], a.ceil[1], 0, 0); cu.uDisc.value = a.disc;
     R.sun.color.copy(SR.col(a.sunCol)); R.sun.intensity = R.sunI = a.sunI; R.sun.visible = a.sunI > 0; R.hemi.color.copy(SR.col(a.hemiSky)); R.hemi.groundColor.copy(SR.col(a.hemiGround)); R.hemi.intensity = R.hemiI = a.hemiI;
-    R.fog.color.copy(SR.col(a.fog)); R.fog.density = a.fogD; R.rimU.value.copy(R.hemi.color).multiplyScalar(a.hemiI * 0.34); R.wet.value = a.wet;
+    R.fog.color.copy(SR.col(a.fog)); R.fog.density = a.fogD; R.rimU.value.copy(R.hemi.color).multiplyScalar(a.hemiI * 0.34); R.farU.value = a.men || 0; R.wet.value = a.wet;
     var f = R.fogU.value, z = u.uZenith.value, hz = u.uHorizon.value, sc = u.uSunCol.value;
     f[0] = z.r; f[1] = z.g; f[2] = z.b; f[3] = hz.r; f[4] = hz.g; f[5] = hz.b; f[6] = sc.r * a.haze; f[7] = sc.g * a.haze; f[8] = sc.b * a.haze; f[9] = R.sunDir.x; f[10] = R.sunDir.y; f[11] = R.sunDir.z; f[12] = 0; f[13] = 1 / a.fogH; f[14] = 0;
     R.renderer.toneMappingExposure = a.look.exp * 0.86; if (R.post) R.post.look(a.look); R.sky.visible = !a.inside;
@@ -341,8 +342,10 @@
     P.blit = function (mat, target) { P.quad.material = mat; R.renderer.setRenderTarget(target); R.renderer.render(P.scene, P.cam); };
   }
   var _bs = new T.Vector2();
+  // who is under the crosshair, as the eye sees it: a place, and how strongly the edge glows
+  var _mk = new T.Vector3(); function marked(dt) { var f = SR.Combat && SR.Combat.aim.foe, u = R.foeU.value, on = f && f.alive && f.a && f.c && !SR.G.cine; if (on) { R.camera.updateMatrixWorld(); _mk.copy(f.c).applyMatrix4(R.camera.matrixWorldInverse); u.x = _mk.x; u.y = _mk.y; u.z = _mk.z; } u.w = M.approach(u.w, on ? 1 : 0, 9, dt); }
   R.draw = function (dt) {
-    var r = R.renderer, P = R.post, i; r.info.reset(); R.frame++; R.time += dt; R.flash.multiplyScalar(Math.exp(-dt * 9)); R.cloudU.uCloudT.value += dt; lightning(dt);
+    var r = R.renderer, P = R.post, i; r.info.reset(); R.frame++; R.time += dt; R.flash.multiplyScalar(Math.exp(-dt * 9)); R.cloudU.uCloudT.value += dt; lightning(dt); marked(dt);
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       var bs = r.getDrawingBufferSize(_bs), w = Math.max(4, bs.x | 0), h = Math.max(4, bs.y | 0); if (w !== P.w || h !== P.h) P.size(w, h);

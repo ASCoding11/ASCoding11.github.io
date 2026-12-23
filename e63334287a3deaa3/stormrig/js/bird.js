@@ -115,11 +115,13 @@
     function stick(dt) { var g = W.ground(P.pos.x, P.pos.z, P.pos.y, .5); if (P.pos.y - g.y > .55) { setMode('air'); P.vel.y = 0; } else P.pos.y = P.pos.y < g.y ? M.damp(P.pos.y, g.y, 22, dt) : Math.max(g.y, P.pos.y - 9 * dt); P.height = 0; if (SR.Water && SR.Water.on && P.pos.y < SR.Water.level - .2) { setMode('air'); P.vel.y = 6; } }
     function setAir(dt) { P.v.copy(P.pos).sub(P.pp).divideScalar(dt); if (P.mode !== 'air' && P.mode !== 'ground') P.height = P.pos.y - W.floor(P.pos.x, P.pos.y + .3, P.pos.z, fl).y; }
     function burst(d) { var j = suit.jet; ['l', 'r', 'bl', 'br'].forEach(function (k) { F.glow(j[k].x, j[k].y, j[k].z, .5, [1.1, 2.2, 4.6], .1, 1.9); }); F.ring(P.cpos.x, P.cpos.y, P.cpos.z, .3, 3.2, .28, [.9, 1.3, 2.2], { n: d, a: .6 }); }
+    // what flying into things costs: never the last of the hull, and nothing on Easy
+    function smack(d, h) { if (P.god || P.safe > 0 || SR.settings.difficulty === 'easy') return; d = Math.min(d, P.hp - 12); if (d > 1) P.hurt(d, { kind: 'crash', dir: v2.set(h.x, h.y, h.z).clone(), at: P.cpos.clone(), force: 0 }); }
     function crash(h, dt) {
-      var k = h.into, p = mid; if (h.water) { S.skim = .12; if (k > 26) { F.splash(P.pos.x, SR.Water.height(P.pos.x, P.pos.z), P.pos.z, 3); Cam.shake(.4); A().play('splashL'); P.spd *= .55; } P.dir.y = Math.max(P.dir.y, .02); P.dir.normalize(); return; }
+      var k = h.into, p = mid; if (h.water) { S.skim = .12; if (k > 26) { var hard = M.sat((k - 45) / 45); F.splash(P.pos.x, SR.Water.height(P.pos.x, P.pos.z), P.pos.z, 3 + 2.5 * hard); Cam.shake(.4 + .4 * hard); A().play('splashL'); P.spd *= .55 - .2 * hard; if (hard > 0) { SR.hitstop(.05 * hard); smack(4 + 14 * hard, h); } } P.dir.y = Math.max(P.dir.y, .02); P.dir.normalize(); return; }
       var x = p.x - h.x * P.radius, y = p.y - h.y * P.radius, z = p.z - h.z * P.radius; if (h.box && h.box.smash && P.spd > 24) { h.box.smash(P); P.spd *= .92; return; }
       if (k > 34 && P.mode === 'fly' && k > P.spd * .62) { // flat into it: the suit takes it, the wall does not
-        if (h.y > .75) { P.vel.set(P.dir.x * 6, -k, P.dir.z * 6); touchdown(k); return; } P.spd = 0; P.vel.set(h.x, h.y, h.z).multiplyScalar(9); P.vel.y += 3; setMode('air'); S.stun = .42; F.sparks(x, y, z, h.x, h.y, h.z, 30, { speed: 13 }); F.puff(x, y, z, 10, { s0: .6, s1: 3.4, speed: 4, col: [.4, .38, .35] }); F.chips(x, y, z, h.x, h.y, h.z, 16, [.18, .17, .15], { speed: 9 }); F.mark(x, y, z, h.x, h.y, h.z, 3.2, .1, 40); Cam.shake(.7); Cam.kick(.06, 0, .05); A().play('landH'); SR.haptic('boom', .8); return; }
+        if (h.y > .75) { P.vel.set(P.dir.x * 6, -k, P.dir.z * 6); touchdown(k); return; } P.spd = 0; P.vel.set(h.x, h.y, h.z).multiplyScalar(9); P.vel.y += 3; setMode('air'); S.stun = .42; F.sparks(x, y, z, h.x, h.y, h.z, 30, { speed: 13 }); F.puff(x, y, z, 10, { s0: .6, s1: 3.4, speed: 4, col: [.4, .38, .35] }); F.chips(x, y, z, h.x, h.y, h.z, 16, [.18, .17, .15], { speed: 9 }); F.mark(x, y, z, h.x, h.y, h.z, 3.2, .1, 40); Cam.shake(.7); Cam.kick(.06, 0, .05); A().play('landH'); SR.haptic('boom', .8); if (k > 45) { SR.hitstop(.05); smack(6 + (k - 45) * .3, h); } return; }
       if (P.mode === 'fly') { v0.set(h.x, h.y, h.z); var into = -P.dir.dot(v0); if (into > 0) { P.dir.addScaledVector(v0, into + .04).normalize(); P.spd *= 1 - Math.min(.5, into) * .5; } }
       if (k > 3 && Math.random() < .7) { F.sparks(x, y, z, h.x, h.y, h.z, 4 + k * .3, { speed: 7 }); if (Math.random() < .3) A().play('scrape', { vol: .5 }); Cam.shake(Math.min(.12, k * .008)); }
     }
@@ -207,7 +209,7 @@
     P.knock = function (v, stun) { S.lunge = null; S.dashT = 0; S.coil = -1; S.painting = false; if (grounded()) P.pos.y += .1; if (P.mode !== 'air') setMode('air'); P.vel.copy(v); S.liftT = .2; S.stun = stun || .35; };
     // it flew into something that moves: n is the way out
     P.bump = function (n, into) { mid.copy(P.pos); mid.y += HIP; if (into > 5) crash({ into: into, x: n.x, y: n.y, z: n.z }, SR.STEP); };
-    P.revive = function () { P.dead = false; P.hp = P.hpMax; P.charge = Math.max(P.charge, 1.5); P.safe = 2; S.fell = false; };
+    P.revive = function () { P.dead = false; P.hp = P.hpMax; P.safe = 2; S.fell = false; };
 
     // ================================================================ how it looks, every frame
     var fwdN = new V3(), trail = {}, streakT = 0, jetCol = [1.2, 2.5, 6], wind = null, jets = null, coilS = null, beamS = null;

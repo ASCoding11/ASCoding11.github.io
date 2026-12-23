@@ -106,7 +106,7 @@
       var m = coil(), c = g.localToWorld(vec(Math.sin(q[2]) * (q[1] + 1.9), q[0], Math.cos(q[2]) * (q[1] + 1.9))), k = { t: t, j: j, m: m, c: c, alive: true, h: F.halo({ pos: c, s: 3.2, far: .010, max: 9, col: [1.5, 2.9, 6], k: 1, flick: .22 }) }, f = k.f = { kind: 'coil', c: c, aim: c, pos: c, vel: vec(0, 0, 0), r: 1.75, half: 1.5, hp: 125 * SR.diff().hp, alive: true, lockMax: 4, team: 'wreckers' }; f.hpMax = f.hp; m.position.copy(c); m.rotation.y = g.rotation.y + q[2]; L.root.add(m); G.foes.push(f); t.coils.push(k);
       f.hurt = function (d, h) { if (!f.alive) return; f.hp -= d; f.hurtT = 0; if (d > 20) F.arcs(c.x, c.y, c.z, 2, 4); if (f.hp <= 0) gone(k, h); };
     });
-    t.left = function () { return t.coils.filter(function (k) { return k.alive; }).length; };
+    t.left = function () { return t.coils.filter(function (k) { return k.alive; }).length; }; t.mend = function (n) { t.coils.forEach(function (k) { if (k.alive) k.f.hp += (k.f.hpMax - k.f.hp) * n; }); };
     function gone(k, h) {
       if (!k.alive) return; k.alive = k.f.alive = false; k.f.gone = true; F.drop(k.h); G.foes = G.foes.filter(function (f) { return f !== k.f; }); var c = k.c, P = G.player, d = h && h.dir || O; F.boom(c, 5, { noMark: true }); F.arcs(c.x, c.y, c.z, 4, 9); F.ring(c.x, c.y, c.z, 1, 13, .4, [1.5, 2.8, 6], { face: true, a: .7 }); F.light(c, 80, .4, [.6, .8, 1], 60); for (var i = 0; i < 3; i++) F.bolt(c, P1.set(c.x + M.rnd(-12, 12), c.y + M.rnd(-6, 14), c.z + M.rnd(-12, 12)), { w: .3, life: .35, fork: 2, k: 1.2 }); at('cellBurst', c, { k: 4 }); SR.hitstop(.07); Cam.quake(c, 12); if (P && P.charge != null) P.charge = Math.min(P.chargeMax, P.charge + .3);
       SR.Foes.toss(k.m, vec(k.c.x - t.mid.x, 0, k.c.z - t.mid.z).normalize().multiplyScalar(9).add(P0.set(d.x * 4, 9, d.z * 4)), 9, { r: 1.2, ws: 3 }); if (t.left()) F.bolt(c, t.crown, { w: .5, life: .4, fork: 3, k: 1.3 }); SR.emit('coil', t, t.left()); if (!t.left()) t.fall();
@@ -162,13 +162,13 @@
     function once(id, o) { if (said[id]) return; said[id] = 1; say(id, o || { soft: 1 }); }
     function up() { return towers.filter(function (t) { return t.alive; }); }
 
-    // down, and straight back up: nothing they have broken is mended
+    // down, and back up. The giant and the masts have had time to mend a little, and somebody has sent for more wisps
     function* down() {
-      stat.down++; SR.Hud.tip(null); SR.Hud.card('', 'The rig is down', 2.2); say(stat.down % 2 ? 'x_down1' : 'x_down2', { soft: 1 }); G.noPause = true; yield 1.0; if (!P.dead) { G.noPause = false; return; } SR.fade(1, .9); yield 1.15; P.revive(); P.S.stun = 0; P.frozen = false; P.vel.set(0, 0, 0); C.missiles.length = 0;
+      stat.down++; SR.Hud.tip(null); SR.Hud.card('', 'The rig is down', 2.2); say(stat.down % 2 ? 'x_down1' : 'x_down2', { soft: 1 }); G.noPause = true; yield 1.0; if (!P.dead) { G.noPause = false; return; } if (K.toll(P)) return; SR.fade(1, .9); yield 1.15; P.revive(); P.S.stun = 0; P.frozen = false; P.vel.set(0, 0, 0); C.missiles.length = 0;
       if (tube) { road.s = Math.max(0, road.best - 260); road.best = road.s; junk.live.slice().forEach(junk.drop); posts.list.length = 0; next = 1.6; bolt = 3; road.at(road.s, P1, P2); put(P1.x, P1.y - .95, P1.z, Math.atan2(P2.x, P2.z)); P.vel.copy(P2).multiplyScalar(40); }
       else if (where === 'sea') { strikes.list.length = 0; put(P.pos.x - 60, 40, P.pos.z + 130, 2.69); Cam.snap(Math.atan2(WC.x - P.pos.x, WC.z - P.pos.z), 0); }
       else if (b && b.stage !== 'dead') { var a = b.yaw + (Math.random() < .5 ? 1 : -1) * .9; strikes.list.length = 0; if (b.stage === 'last') { b.strikes.length = b.waves.length = 0; b.mt = 0; b.L.m = 'seek'; } else b.again(); put(b.pos.x + Math.sin(a) * 118, 34, b.pos.z + Math.cos(a) * 118, a + PI); }
-      else { var x = P.pos.x - WC.x, z = P.pos.z - WC.z, d = Math.hypot(x, z) || 1; strikes.list.length = 0; put(WC.x + x / d * 236, 46, WC.z + z / d * 236, Math.atan2(-x, -z)); }
+      else { var x = P.pos.x - WC.x, z = P.pos.z - WC.z, d = Math.hypot(x, z) || 1; strikes.list.length = 0; towers.forEach(function (t) { if (t.alive) t.mend(.5); }); if (up().length) wisps(3, 150, 70, -1150, 60); put(WC.x + x / d * 236, 46, WC.z + z / d * 236, Math.atan2(-x, -z)); }
       P.safe = 3; P.stormT = 0; G.noPause = false; SR.fade(0, .5);
     }
 
@@ -313,7 +313,7 @@
         mor = SR.Foes.friend('morwenna', -297.35, 4.6, 81.35, { yaw: .75, say: 'mor' }); mor.watch = function () { return P2.set(-296.2, 6, 82.3); }; L.doors(1); shot(vec(-299.0, 6.25, 82.6), head(mor, -.04), 34); yield 1.1; say('c5_34'); yield 2.4;
         P.dark = 0; P.actor.root.visible = true; P.frozen = false; put(-150, 26, -30, 1.25); P.god = true; P.auto = { x: 0, y: 1, sprint: 1 }; Cam.snap(1.25, .0); P.vel.set(Math.sin(1.25) * 70, 0, Math.cos(1.25) * 70); shot(function () { return P0.set(P.cpos.x - 7.5, P.cpos.y + 1.6, P.cpos.z - 6).clone(); }, function () { return P1.set(P.cpos.x + 9, P.cpos.y + 1.4, P.cpos.z + 4); }, 56); snd('sonic', { vol: .5 }); yield 3.6; shot(vec(P.cpos.x + 150, 15, P.cpos.z + 44), function () { return P.cpos; }, 40); yield 2.1; SR.Hud.card('', 'Stormrig', 5); yield 2.2; SR.fade(1, 1.4); yield 1.5;
       });
-      SR.fade(1, .02); P.auto = null; P.frozen = true; P.god = true; yield .4; SR.Menu.done([['Out cold, sunk or in pieces', stat.ko], ['Shot out of the wind', stat.junk], ['Times down', stat.down]]);
+      SR.fade(1, .02); P.auto = null; P.frozen = true; P.god = true; yield .4; SR.Menu.done([['Out cold, sunk or in pieces', stat.ko], ['Shot out of the wind', stat.junk], ['Times down', stat.down + (SR.Menu.downs || 0)]]);
     }
 
     // ================================================================ every step, every frame

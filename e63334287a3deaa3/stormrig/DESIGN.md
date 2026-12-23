@@ -40,7 +40,7 @@ targets), the **Big Light** (the chest lens at full power: a huge beam), a punch
 
 1. **Wheal Sorrow.** On foot. Wake at the bench where the Wreckers make you mend their Storm Engine. Four parts to steal
    (boiler plate, winch, diving helmet, pressure bottle) past guards with lamps; light is what gives you away. Between
-   thefts, an **inspection**: be back at the bench looking busy. Each part is fitted by hand: hammer, weld, plumb, boil.
+   thefts, an **inspection**: shut the crawl and be back at the bench looking busy, or the plate has to be stolen again. Each part is fitted by hand: hammer, weld, plumb, boil.
    Being seen is never death: you are marched back to the bench.
 2. **Boiling Point.** The Kettle wakes. Break out, free the prisoners, hold the lift while they go up, fight the
    **Hermit** (a crane-crab living in a shipping container), then the sea comes in: one shot of steam up the shaft into the
@@ -128,8 +128,19 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Each time you go down, it gets a little easier there.** Between the same two save points every knock-out (or being caught) takes 12% off what
   hits you, up to four times (8% on Hard), and guards notice you that much later: `SR.ease()` in core.js. It is never mentioned. The Kettle cannot
   step aside, so its plates take most of a flame, a bullet or a wrench (`PLATE` in kettle.js), and Hard raises what hits it by 25%, not 50%.
-  Measured with a test player that never dodges, on its first try: at the lift it holds every time on Normal and on Hard (lowest hull on Hard 33 to
-  165 of 300); the Hermit knocks it out 2 times in 8 on Normal and every time on Hard. Those are a machine's numbers: nobody has played it with these yet.
+  Measured with a test player that never dodges, on its first try: at the lift it holds every time on Normal and on Hard (lowest hull on Hard 78 to
+  169 of 300); the Hermit knocks it out 1 time in 6 on Normal and every other time on Hard. Those are a machine's numbers: nobody has played it with these yet.
+* **Losing costs something, and less than a restart.** In the bird a knock-out takes one charge and gives the other side a breath (`more` in
+  `K.downs`): three more men up from the quay in the square, the gunboats and the storm masts half mended, the launch's boiler a bit. On Patrol a
+  timed lamp loses a third of its time. On Hard you are back at the save point (`K.toll`), and a Patrol lamp is lost. The chase can be lost (more
+  than 400 m behind for a second: `gone()` in harbour.js) and won early (the launch's boiler has hit points of its own). In the mine the foreman
+  takes the plate back if the crawl is open or the bench is empty when he comes. Flying flat into rock, or into the sea at speed, hurts a little.
+* **Nothing is watched twice.** After a failure the scenes already seen from that save point pass by at once (`SR.Menu.seen`, in `scene()` in mine.js).
+* **People talk while you work.** No scene longer than about 40 s before the end of the story: the first minute at home is a shot, a walk to the microphone, a scene, and then the
+  plan told on the way to the press; after the lamp is lit Kit stands on the gallery for a few seconds with the player's own eyes.
+* **Steam is what the Kettle fights with.** 3.5 a second by itself, 7 for every blow that lands. The slam costs 15, a ram 14, Boil Over 45. Boil Over
+  (130 within 9 m, and 60 back on the hull) is the reward for hitting people, not something that is simply there again.
+* **Gunboats fire together.** A horn, half a second, then nine shells from three hulls: hear it, and be somewhere else.
 * **Nobody has to search for the last man.** When a fight in the mine stands still for six seconds with one or two left, they get a red mark
   (`to` in boil.js; in the air `K.marks` does it).
 * **Nobody turns up out of thin air.** Whoever is in a room or a street is there before the player can see it: squads are made asleep (`squad(l, true)`

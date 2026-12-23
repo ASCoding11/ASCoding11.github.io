@@ -17,7 +17,9 @@
     foot: { sneak: 2.1, walk: 2.6, run: 4.9, accel: 11, decel: 14, turn: 10, jump: 5.4 },
     // the Kettle: a tonne and a half of boiler. Slow to start, slower to stop, and nothing on two legs stops it
     kettle: { walk: 2.4, run: 4.4, charge: 11.5, accel: 5.5, decel: 8, turn: 5.2, hp: 300, radius: 0.62, jump: 7.5,
-      punch: 60, slam: 80, slamR: 6.5, rivet: 14, rivetRate: 9, steamRegen: 7, boil: 45, boilR: 8, chargeCost: 14, hookLen: 26 },
+      punch: 60, slam: 80, slamR: 6.5, rivet: 14, rivetRate: 9, hookLen: 26,
+      // steam, in per cent: a little comes back by itself, most of it from blows that land (perHit). A slam, a charge and Boil Over live on it
+      steamRegen: 3.5, perHit: 7, slamCost: 15, chargeCost: 14, boil: 45, boilDmg: 130, boilR: 9, boilMend: 60 },
     // Kittiwake: flies
     fly: { run: 6.6, sprint: 9.5, accel: 26, hover: 15, hoverAim: 9, rise: 11, sink: 13, hoverK: 3.4,
       cruise: 46, boost: 88, dive: 118, ramp: 1.7,       // m/s, and the seconds from cruise to full boost

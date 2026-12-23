@@ -29,7 +29,7 @@
       ['storm', 'storm', 'Catch', 166, 192, 58, { show: function (P) { return P.can.storm !== false && G.level && G.level.storm && !near(); }, k: function (P) { return 1 - Math.max(0, P.stormT) / SR.TUNING.fly.stormT; }, hot: function (P) { return P.stormT <= 0 && P.charge < 1 || P.pull; } }], USE ],
     kettle: [
       ['fire', 'fist', 'Ram', 70, 74, 94, { show: can('punch') }], ['aim', 'rivet', 'Rivets', 160, 48, 66, { show: can('rivet'), k: function (P) { return P.S.jam > 0 ? 0 : 1 - P.heat; } }], ['sprat', 'hook', 'Hook', 156, 124, 62, { show: can('hook'), k: function (P) { return 1 - Math.max(0, P.S.hookCool) / 1.4; } }],
-      ['beam', 'steam', 'Boil', 98, 174, 64, { show: can('boil'), k: function (P) { return P.steam / .45; }, hot: function (P) { return P.steam > .97; } }], ['melee', 'slam', 'Slam', 36, 160, 56, { show: can('slam') }], ['jump', 'hop', 'Hop', 36, 224, 54, { show: can('hop') }], USE ],
+      ['beam', 'steam', 'Boil', 98, 174, 64, { show: can('boil'), k: function (P) { return P.steam / .45; }, hot: function (P) { return P.steam > .97; } }], ['melee', 'slam', 'Slam', 36, 160, 56, { show: can('slam'), k: function (P) { return P.steam / .15; } }], ['jump', 'hop', 'Hop', 36, 224, 54, { show: can('hop') }], USE ],
     foot: [
       ['crouch', 'duck', 'Duck', 62, 66, 76, { label: function (P) { return P.crouch ? 'Stand' : 'Duck'; } }], ['fire', 'toss', 'Throw', 146, 48, 62, { show: function (P) { return P.canThrow && !P.carrying; } }], ['jump', 'roll', 'Roll', 60, 146, 56, { show: function (P) { return !P.carrying; } }], ['use', 'use', 'Use', 134, 124, 74, { show: near, hot: near }] ],
     job: [ ['fire', 'press', 'Press', 84, 88, 112, { show: function () { var k = SR.Build.cur.kind; return k !== 'wind' && k !== 'lens'; } }] ],
