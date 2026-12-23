@@ -26,6 +26,7 @@ When adding a game:
 - A game that takes about two seconds or more to start on a school laptop opens with the shared loading screen, `../loadscreen.js`: two lines at the start of `<body>` with the game's own picture, colours, controls and tips, then `LoadScreen.step()` and `LoadScreen.done()` as it starts (how to at the top of the file). A quicker game doesn't need one.
 - 3D games using three.js load `../autores.js` straight after `three.min.js`, so they drop resolution automatically on slow laptops (see `README.md`).
 - The shared model maker, `../modelkit.js`, makes people, crowds and props for 3D games, and `../carkit.js` on top of it makes cars (see `.claude/skills/game-models/SKILL.md`); look there before building a character out of boxes and capsules.
+- In a new 3D game, anyone who walks, runs, jumps, fights or dances moves with `../motionkit/` (see `.claude/skills/character-animation/SKILL.md`). Give each game its own character text, tuned in Motion Lab (ascoding11.com/motion-lab), so no two games jump or punch the same way.
 - Don't change Firebase security rules or the Firebase config. If a game needs storage the current rules don't allow, say so in the pull request instead.
 - If the game shows ads, follow the existing `AD_SLOT` pattern and leave `AD_SLOT` empty; Arjun fills it in, and load `/adrefresh.js` in the `<head>`. Mark in-game touch buttons that aren't inside `#touch` with `data-no-ad-refresh`, so tapping them during play never reloads an ad.
 - Add its name (lower case, dashes) and its folder to the `GO` list at the top of `404.html`, so typing ascoding11.com/<name> opens it (see Typed game addresses in `README.md`).
@@ -38,7 +39,7 @@ When renaming a game, keep its folder and saved data as they are, and add its pr
 
 ## Skills
 
-`.claude/skills/` has this repo's own skills (game-graphics, game-models, game-performance, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
+`.claude/skills/` has this repo's own skills (character-animation, game-graphics, game-models, game-performance, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
 
 ## Rules
 
