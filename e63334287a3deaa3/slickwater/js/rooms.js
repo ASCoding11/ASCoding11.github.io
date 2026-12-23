@@ -161,7 +161,8 @@
   function findWall(r, h) {   // the wall that front h of the room stands in
     var at = r.at(h.x, 0, h.z), px = at.x, pz = at.z, yaw = r.yaw + h.yaw;
     var C = RP.City, t = C.at(px - Math.sin(yaw) * 0.5, pz - Math.cos(yaw) * 0.5), best = null, k, bd = 0.5; if (!t) return null; var ox, oz, fx = Math.sin(yaw), fz = Math.cos(yaw), try_ = [t];
-    [[-20, 0], [20, 0], [0, -20], [0, 20], [-60, 0], [60, 0], [0, -60], [0, 60]].forEach(function (d) { var u = C.at(px + d[0], pz + d[1]); if (u && try_.indexOf(u) < 0) try_.push(u); });
+    [[-20, 0], [20, 0], [0, -20], [0, 20], [-60, 0], [60, 0], [0, -60], [0, 60]].forEach(function (d) { var u = C.at(px + d[0], pz + d[1]); if (u && try_.indexOf(u) < 0) try_.push(u); }); var own = C.building(r.x + r.s * 4, r.z + r.c * 4); if (own && own.t && try_.indexOf(own.t) < 0) try_.push(own.t);   // (a long shed: its walls belong to a tile further off)
+   
     try_.forEach(function (t) {
       if (!t.wallBuf) return; var I = new Int16Array(t.wallBuf), Y = new Uint16Array(t.wallBuf), n = I.length / 16; ox = t.x0 + 128; oz = t.z0 + 128;
       for (k = 0; k < n; k++) { var o = k * 16; if (Y[o + 4] > 40) continue; var x0 = ox + I[o] / 64, z0 = oz + I[o + 1] / 64, dx = I[o + 2] / 64 - I[o] / 64, dz = I[o + 3] / 64 - I[o + 1] / 64, L = Math.hypot(dx, dz); if (L < h.w - 0.1) continue; dx /= L; dz /= L; var s = (px - x0) * dx + (pz - z0) * dz, e = Math.abs((px - x0) * dz - (pz - z0) * dx); if (s < 0 || s > L || Math.abs(dx * fx + dz * fz) > 0.02 || e > bd) continue; bd = e; best = { h: h, t: t, k: k, s: s, L: L, x0: x0, z0: z0, dx: dx, dz: dz }; }
@@ -483,7 +484,8 @@
     frame: function (dt, sdt, on) {
       var f = RP.G.focus, i, r, best = null, bd = 60; if (!f) return;
       if (--tick < 0) {
-        tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (r.st === 'in') houses(r); if (r.st === 'far' && r.d < NEAR && t && t.walls && r.def.corner && t.own && !RP.City.building(r.x + r.s * 2, r.z + r.c * 2)) r.st = 'none';   // (a hand-made house stands there now: it has a front of its own)
+        tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (t && !t.walls) t = (RP.City.building(r.x + r.s * 4, r.z + r.c * 4) || {}).t || t; if (r.st === 'in') houses(r);   // (its street may lie in a tile without a house)
+        if (r.st === 'far' && r.d < NEAR && t && t.walls && r.def.corner && t.own && !RP.City.building(r.x + r.s * 2, r.z + r.c * 2)) r.st = 'none';   // (a hand-made house stands there now: it has a front of its own)
         else if (r.st === 'far' && r.d < NEAR && t && t.walls && (!r.def.lazy || r.asked2 || r.def.lazy())) come(r); else if (r.st === 'in' && r.d < FAR) openWall(r); else if ((r.st === 'in' || r.st === 'coming' || r.st === 'broken') && r.d > FAR) { r.asked2 = false; go(r); } }
       }
       if (jobs.length) work(RP.G.loading || X.now ? 400 : hurry(f)); daylight(E.uRmD.value);

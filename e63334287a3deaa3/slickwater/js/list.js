@@ -286,6 +286,8 @@
       rooms/corner
       rooms/gallery
       rooms/seaport
+      rooms/office
+      rooms/pier
       rooms/nine
       rooms/stacks
       es/rooms`,
