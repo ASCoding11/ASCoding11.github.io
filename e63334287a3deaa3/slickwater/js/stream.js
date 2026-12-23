@@ -223,6 +223,10 @@
       RP(0, a0, eave, c0); RP(1, a0, eave, c1); RP(2, a0, h, cm); RE(3, -1, 0, 0);
       RP(0, a1, eave, c0); RP(1, a1, eave, c1); RP(2, a1, h, cm); RE(3, 1, 0, 0);
     }
+    if (soffit && !hip && o > 0) {       // the underside where the roof reaches past a gable, or the sky shows between the wall and its boards
+      mix(roofCol, K.ink, 0.35);
+      for (let e = 0; e < 2; e++) for (let v = 0; v < 2; v++) { const p = e ? a1 : a0 - o, q = p + o, c = v ? c1 + o : c0 - o; RP(0, p, ye, c); RP(1, q, ye, c); RP(2, q, h, cm); RP(3, p, h, cm); RE(4, 0, -1, v ? -0.5 : 0.5); }
+    }
     if (soffit) { mix(roofCol, K.ink, 0.35); RP(0, a0 - o, ye, c0 - o); RP(1, a1 + o, ye, c0 - o); RP(2, a1 + o, ye, c1 + o); RP(3, a0 - o, ye, c1 + o); RE(4, 0, -1, 0); }
     swap = false; ovr = ov0;
   }

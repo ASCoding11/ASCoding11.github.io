@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slipstream: the skyline shows up": "Slipstream: aparecen los edificios",
+    "Slipstream": "Slipstream",
+    "Twelve circuits, Monaco, Singapore and Baku among them, now have a skyline of buildings beyond the barriers. It was missing before.": "Doce circuitos, entre ellos Mónaco, Singapur y Bakú, ahora tienen una línea de edificios detrás de las barreras. Antes faltaba.",
     "Quarry: new creatures, miners and a hand for your tools": "Quarry: nuevas criaturas, mineros y una mano para tus herramientas",
     "New creatures and miners": "Nuevas criaturas y mineros",
     "Quarry": "Quarry",
