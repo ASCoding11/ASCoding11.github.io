@@ -153,12 +153,15 @@
   }
   function shut(x, y, z) { for (var j = -1; j < 2; j++) for (var i = -1; i < 2; i++) if (solid(x + i * GAP, z + j * GAP)) return true; return y > world.ceiling(x, z) - 0.14 || y < 0.16; }       // nine points: a wall is one cell thick and four corners can straddle it
   function tall(x, y, z) { var g = 0.14, i, j; for (j = -1; j < 2; j++) for (i = -1; i < 2; i++) if (MAP.high[MAP.cj(z + j * g) * MAP.W + MAP.ci(x + i * g)] > y - 0.12) return true; return false; }
+  function lone() { return side === 'guard' && job && !job.net && job.state === 'on'; }
   function boom(dx, dy, dz) {
     var d, x, y, z, wallD = reach; for (d = 0; d <= reach + 1e-6; d += 0.06) { x = cam.x + dx * d; y = HEAD + dy * d; z = cam.z + dz * d; if (shut(x, y, z)) { wallD = Math.max(0, d - 0.06); break; } }
     for (d = wallD; d > 0.24 && tall(cam.x + dx * d, HEAD + dy * d, cam.z + dz * d); d -= 0.08);
-    return { wall: wallD, want: Math.max(0, d) };
+    // a guard on their own has to see who is there: the camera comes in front of a plant or a case that stands in between, unless that is right behind them
+    var w = Math.max(0, d), e; if (lone()) for (e = 1.1; e < w; e += 0.08) if (tall(cam.x + dx * e, HEAD + dy * e, cam.z + dz * e)) { w = e - 0.1; break; }
+    return { wall: wallD, want: w };
   }
-  var clear = WP.Figure.clear;                                        // what stands between the camera and the player is cut away round them (js/figure.js, clear)
+  var thin = 1, clear = WP.Figure.clear;                                        // what stands between the camera and the player is cut away round them (js/figure.js, clear)
   function aim(dt) {
     if (free) { world.lift(-1); clear.w = 0;                                       // tests and screenshots: from anywhere to anywhere, or straight down on a stretch of floor
       if (free.from) { camera.position.set(free.from[0], free.from[1], free.from[2]); tgt.set(free.to[0], free.to[1], free.to[2]); camera.lookAt(tgt); camera.updateMatrixWorld(); world.see(free.all ? null : camera, here); }
@@ -171,7 +174,8 @@
     // squeezed against a wall, it rises to look over the player's head instead of into their back
     var px = cam.x + dx * far, pz = cam.z + dz * far, squeeze = clamp((1.9 - far) / 1.4, 0, 1), up = Math.min(squeeze * 0.55, Math.max(0, world.ceiling(px, pz) - 0.16 - HEAD - dy * far));
     camera.position.set(px, HEAD + dy * far + up, pz); tgt.set(cam.x - dx * 2.2, HEAD - dy * 2.2 + up - squeeze * 0.85, cam.z - dz * 2.2); camera.lookAt(tgt); camera.updateMatrixWorld();
-    var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1); me.root.visible = a > 0.02; me.mesh.material.opacity = a; if (me.ink) me.ink.material.opacity = a; ghost.visible = a > 0.9;
+    var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1), through = lone() ? Math.min(job.hands ? 0.4 : 1, 0.4 + 0.6 * clamp((far - 1.1) / 0.5, 0, 1)) : 1; thin += (through - thin) * (dt === undefined ? 1 : 1 - Math.exp(-dt * 9)); a *= thin;       // and their own back and cap go see-through when they would hide somebody
+    me.root.visible = a > 0.02; me.mesh.material.opacity = a; if (me.ink) me.ink.material.opacity = a; ghost.visible = a > 0.9;
     world.lift(behind(px, camera.position.y, pz), dt); world.see(camera, here); clear.set(cam.x, MIDDLE, cam.z, 1); crowd.draw(dt || 0, camera, false, cam, dt === undefined);
   }
 
