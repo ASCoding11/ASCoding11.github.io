@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var L = RP.Landmarks, V = RP.Villages, S = L.style, D = L.D, PI = Math.PI, N = ['SEAM & SONS', 'THE BUTTON EXCHANGE', 'ZIPPER CENTRAL', 'COAT TALES', 'HEM & HAW', 'THE LINING BUILDING', 'BOLT & BOBBIN', 'PLEAT STREET', 'SLEEVES UNLIMITED', 'DARTS & CRAFTS', 'THE CUTTING ROOM', 'SELVEDGE HOUSE'];
-  S('mkRoll', { kind: 2, bay: 0, fh: 0.14, h: 0.04, mw: 0, wall: '#6f716c', sp: '#50524e', tex: 'stucco', grit: 0.8, e: 0 }); S('mkDeck', { kind: 0, tex: 'stucco', wall: '#6c6963', rough: 0.95 }); S('mkBump', { kind: 0, tex: 'stucco', wall: '#c9a227', rough: 0.9 });
+  S('mkK', { kind: 1, bay: 4.2, fh: 4, w: 1.5, h: 1.9, sill: 1, n: 1, mw: 0, px: 3, py: 4, fr: 0.045, dep: 0.16, tex: 'brick', wall: '#a3937b', mu: '#34352f', bl: 0.4, lit: 0.9, e: 1.6, rough: 0.85 }); S('mkRoll', { kind: 2, bay: 0, fh: 0.14, h: 0.04, mw: 0, wall: '#6f716c', sp: '#50524e', tex: 'stucco', grit: 0.8, e: 0 }); S('mkDeck', { kind: 0, tex: 'stucco', wall: '#6c6963', rough: 0.95, top: 1 }); S('mkBump', { kind: 0, tex: 'stucco', wall: '#c9a227', rough: 0.9 });
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   function mid(P) { var A = 0, x = 0, z = 0, n = P.length / 2, i, j, c; for (i = 0; i < n; i++) { j = (i + 1) % n; c = P[i * 2] * P[j * 2 + 1] - P[j * 2] * P[i * 2 + 1]; A += c; x += (P[i * 2] + P[j * 2]) * c; z += (P[i * 2 + 1] + P[j * 2 + 1]) * c; } return [x / 3 / A, z / 3 / A]; }
   // the row as V.loft wants it: the lowest part only (what stands on it is drawn here, so its own roof stays empty)
@@ -19,17 +19,17 @@
   }
   V.GRAND = V.GRAND || [];
   V.CAKES.forEach(function (c, ci) {
-    var r = loft(c), G = [r], h = hash(c[0]), w = 'lf' + c[5], tr = /lime|marble|grey/.test(c[5]) ? w : c[5] === 'buff' ? 'lfterra' : 'lflime', T = c[9], top = T.length ? T[T.length - 1][1] : c[4], home = /^[RDH]/.test(c[6]), fh = home ? 3.3 : 3.7;
+    var r = loft(c), G = [r], h = hash(c[0]), w = 'lf' + c[5], rear = /tan|marble|grey/.test(c[5]) ? 'mkK' : w + 'K', tr = /lime|marble|grey/.test(c[5]) ? w : c[5] === 'buff' ? 'lfterra' : 'lflime', T = c[9], top = T.length ? T[T.length - 1][1] : c[4], home = /^[RDH]/.test(c[6]), fh = home ? 3.3 : 3.7;
     var bays = V.loft.fronts(r); bays.forEach(function (o) { o.r = r; o.G = G; V.GRAND.push(o); });
     L.add('cake' + ci, {
       local: top < 95, rows: G, x: c[1], z: c[2], near: 110, high: 50, cut: [[c[1], c[2], 0.8]],
       shell: function (k) {
-        V.loft.shell(k, r); k.at(); (c[10] || []).forEach(function (q) { V.hard(k, q[1], 0, q[0]); var P = q[1], n = P.length / 2; q[2].forEach(function (i) { var j = (i + 1) % n; k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], 0, q[0], w + 'K', { fl: Math.max(1, Math.round(q[0] / 3.85)) }); }); k.cap(P, q[0], 'mkDeck'); });
+        V.loft.shell(k, r); k.at(); (c[10] || []).forEach(function (q) { V.hard(k, q[1], 0, q[0]); var P = q[1], n = P.length / 2; q[2].forEach(function (i) { var j = (i + 1) % n; k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], 0, q[0], rear, { fl: Math.max(1, Math.round(q[0] / 3.85)) }); }); k.cap(P, q[0], 'mkDeck'); });
         T.forEach(function (t, ti) {
           var P = t[2], n = P.length / 2, i, y0 = t[0], y1 = t[1], small = Math.abs(L.area(P)) < 90, fl = Math.max(1, Math.round((y1 - y0) / fh)); V.hard(k, P, y0, y1);
           for (i = 0; i < n; i++) {
             var j = (i + 1) % n, l = Math.hypot(P[j * 2] - P[i * 2], P[j * 2 + 1] - P[i * 2 + 1]), f = t[3].indexOf(i) >= 0, m = Math.max(1, Math.round((l - 0.8) / 2.7));
-            if (l < 1.4 || small) k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], y0, y1, w + 'P', { fl: 1 }); else k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], y0, y1, w + (f ? h % 2 ? 'N' : 'S' : 'K'), { n: f ? m : Math.max(1, Math.round(l / 4.2)), fl: fl });
+            if (l < 1.4 || small) k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], y0, y1, w + 'P', { fl: 1 }); else k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], y0, y1, f ? w + (h % 2 ? 'N' : 'S') : rear, { n: f ? m : Math.max(1, Math.round(l / 4.2)), fl: fl });
           }
           k.cap(P, y1, 'mkDeck'); k.parapet(P, y1, small ? 0.4 : 1, (ti % 2 ? w : tr) + 'P', 0.3);
         });
