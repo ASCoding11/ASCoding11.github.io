@@ -92,6 +92,8 @@
 
   // paint and brick a city has breathed on: less colour, a little darker
   function aged(hex, k) { var c = RP.col(hex), l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return { r: (l + (c.r - l) * k) * 0.9, g: (l + (c.g - l) * k) * 0.9, b: (l + (c.b - l) * k) * 0.9 }; }
+  // red and orange walls: the colours in the lists come off sunlit photographs. Weathered brick with its mortar has a good third as much blue as red, seldom less; what goes beyond that is halved and more
+  function calm(c) { if (c.r <= c.g || c.g < c.b * 0.95) return c; var s = 1 - c.b / c.r, k, l; if (s < 0.56) return c; k = (0.56 + (s - 0.56) * 0.4) / s; l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return { r: l + (c.r - l) * k, g: l + (c.g - l) * k, b: l + (c.b - l) * k }; }
   // the table the shader reads (tSt): a row a form · from COMP on what a form is put together from · TRADES: the rooms behind the shop signs · MATS: the materials
   var W = 32, H = 256, COMP = F.COMP = 64, TRADES = F.TRADES = 128, MATS = F.MATS = 140;
   function table() {
@@ -107,7 +109,7 @@
     });
     M.list.forEach(function (m, j) {
       var L = S.id[m.tex], r = MATS + j; put(r, 0, [L, 1 / S.L[L][1], m.jw, m.jh]); put(r, 1, [1 / S.L[L][2], 1 / S.L[L][3], 1 / S.L[L][4], 1 / S.L[L][5]]); put(r, 2, [m.rough, m.metal, m.f0, 0]);
-      c = RP.col(m.wall); if (!m.f0) c.b *= 0.90; put(r, 3, [c.r, c.g, c.b]);   // (the sky puts that blue back on brick and stone)
+      c = RP.col(m.wall); if (!m.f0) { c.b *= 0.90; c = calm(c); } put(r, 3, [c.r, c.g, c.b]);   // (the sky puts that blue back on brick and stone)
       for (k = 0; k < 4; k++) { c = RP.col(m.trim[k % m.trim.length]); put(r, 4 + k, [c.r, c.g, c.b]); c = RP.col(m.dark[k % m.dark.length]); put(r, 8 + k, [c.r, c.g, c.b]); }
     });
     var t = F.U.tSt.value = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
@@ -268,6 +270,8 @@
     '  if (brick && P3.x < 4.0) { vec2 c = vec2(u * 0.17 + vA.z, y * 0.29), i = floor(c), f = fract(c); float r = h21(i + seed), a = step(0.10 + 0.3 * h21(i + 3.0), f.x) * step(f.x, 0.95 - 0.35 * h21(i + 5.0)) * step(0.12 + 0.3 * h21(i + 7.0), f.y) * step(f.y, 0.95 - 0.3 * h21(i + 9.0)); if (r < 0.16 * age + 0.03) wall *= mix(vec3(1.0), r < 0.09 ? vec3(1.20, 1.16, 1.12) : vec3(0.80, 0.79, 0.82), a); }',
     '#ifdef RELIEF', '  float run = stain(vec2(u * 0.41 + vA.z * 0.7, y * 0.013 + 0.3), max(w.x * 0.41, w.y * 0.013));', '#else', '  float run = streak;', '#endif',
     '  { wall *= 1.0 - age * 0.42 * smoothstep(1.0, 0.62, run); float up = y + (big - 1.0) * 1.6; if (foot) wall *= mix(vec3(1.0 - 0.45 * age, 1.0 - 0.47 * age, 1.0 - 0.50 * age), vec3(1.0), smoothstep(-0.1, 1.5, up)); }',
+    // the backs and party walls: nobody cleans them, so they weather in big patches; and the lower down, the more of their light has the yard or the neighbours in its way
+    '  if (!front) { wall *= clamp(0.93 + (big - 1.0) * 1.9 + (run - 1.0) * 1.2, 0.74, 1.10); fOcc *= mix(0.66, 1.0, smoothstep(-2.0, 24.0, y)); }',
     '  float corH = P6.x > 0.5 && (wf & 64) != 0 ? P6.y : 0.0, corTop = top;',
     '  SHOPFIND float base = P5.z;',
     // glass towers, each its own rhythm (unless its flag 8 says to do as the table does): 1 wide panes, 2 bands of panels, 3 uprights
