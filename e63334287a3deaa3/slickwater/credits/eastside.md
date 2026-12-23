@@ -28,6 +28,9 @@
 - **Stuyvesant Town and Peter Cooper Village** (`STUY` in `chelsea-east.js`, written by `tools/landmarks/eastside/stuy.py`): roofs, lower wings and lift houses from the tiles; three arms of Peter Cooper Village put back from the older
   outline at the scan's height. One low piece of about 300 m2 at First Avenue (240 First) is still missing.
 - **Bellevue** (same file): heights of the 1973 tower (95 m, was 103), the brick pavilions and the low yard buildings from the tiles; the plan of the pavilions is still simplified to rectangles.
+- **Con Edison's tower** (`chelsea-union.js`), **Baruch's vertical campus** (`chelsea-more.js`), **the two copper towers and St. George's** (`chelsea-east.js`), **145 East 39th** (`mideast-reg.js`): plan and heights corrected to the scan or the tiles
+  made from it; their looks are by whoever made them. New on Con Edison: the colonnade 14 m high at the corner (its height and plan are measured, the columns are from memory) and the storey set back on the wings.
+  Checked and left as they were, a few metres off: the Tudor City towers (3 m too high) and Washington Irving's school (3 m too low).
 - **Storeys of the bigger houses:** 444 were tried, about a quarter gave a clear reading; 46 houses got another storey height, street floor or number of window rows from it (some postwar houses had up to three rows too few).
   Everywhere else the storeys are still worked out from the City's number of floors and the height of the roof.
 - **Storeys of the low houses** (`tools/city/fixes/eastside.json`): 347 ordinary houses on the avenues and side streets get the height of their ground floor and storeys as measured. The number of storeys follows the City's
