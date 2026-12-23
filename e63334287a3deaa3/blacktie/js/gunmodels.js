@@ -9,8 +9,10 @@
  *
  * Contract: barrel along +Z, up +Y, +X the gun's LEFT (its right side, where the shells come out, is -X), the origin in the
  * middle of the right hand's grip; userData.muzzle, .gripL (left hand, long guns), .eject, .mag (the magazine, a group, for
- * reloads; its userData.c is where the hand takes it), .oneHand, .len. Three levels of detail (GM.setFar): 0 in the hand
- * (two to four meshes), 1 a few metres off and 2 far away (one mesh each).
+ * reloads), .parts (what else moves, each a group about its own pivot: slide, drum, pump, brk (barrels that break open),
+ * bolt), .load (how it is loaded and where the hand goes for it: see LOAD in chars.js), .oneHand, .len. Three levels of
+ * detail (GM.setFar): 0 in the hand (two to six meshes), 1 a few metres off and 2 far away (one mesh each, nothing moves).
+ * GM.round(kind): a round in the fingers.
  */
 (function () {
   'use strict';
@@ -274,17 +276,18 @@
     for (i = 0; i < 3; i++) p.push(hole(21, 2, 5, 0, 14.6, 88 + i * 16, { fine: true }));
     p.push(both(function (x) { return block(2, 4.4, 24, x * 12.6, 25.4, 18, { k: 2.2, fine: true }); }), pin(3, -13, 13, 23, 50, { k: 1.8, fine: true }));   // slide stop, take-down pin
     var m = [loft([[-18, -20, 16, 9.4, 5], [86, -21, 16, 9.4, 5]], { rx: 106, n: 12, sub: 1, k: 1.4 }), loft([[87.4, -28, 21, 14.2, 3.4], [88.4, -30, 24, 15, 3.4], [94, -31, 25, 15, 3.4], [96, -29, 23, 13.6, 3.4]], { rx: 106, n: 14, sub: 1, k: 0.8 })];
-    return { p: { blued: s, poly: p }, mag: { blued: m }, o: { muzzle: [0, 45, 162], eject: [-16, 56, 52], take: [0, -116, -34], oneHand: true, len: 0.2 } };
+    return { p: { poly: p }, sub: { slide: { p: { blued: s } } }, mag: { blued: m }, o: { muzzle: [0, 45, 162], eject: [-16, 56, 52], oneHand: true, len: 0.2 }, load: { how: 'pistol', take: [0, -118, -34], act: [2, 58, -22], pull: [0, 0, -27], hold: 'over' } };
   };
   // big revolver: fluted cylinder in a solid frame, a rib and a full lug along the barrel, a round walnut grip
   B.bastion = function () {
-    var s = [], w = [], i;
-    s.push(slab([[-32, 12, 6], [-42, 34, 8], [-38, 56, 8], [-24, 66, 6], [54, 66, 2], [56, 15, 3], [14, 11, 6]], 21, { b: 3.5 }));
-    if (L) s.push(rod(21, -9, 36, 40)); else {
+    var s = [], w = [], d = [], i;
+    s.push(slab([[-32, 12, 6], [-42, 34, 8], [-38, 56, 8], [-24, 66, 6], [54, 66, 2], [56, 15, 3], [14, 11, 6]], 21, { b: L ? 3.5 : 2.6, holes: L ? null : [[[-11.5, 18.5, 2], [-11.5, 61, 2], [39.5, 61, 2], [39.5, 18.5, 2]]] }));
+    if (L) d.push(rod(21, -9, 36, 40)); else {
       // the cylinder: six flutes and six chambers
       var cs = new T.Shape(), n = 60; for (i = 0; i <= n; i++) { var a = i / n * 6.283185, r = (21.8 - 4.4 * Math.pow(Math.max(0, Math.cos(a * 6)), 5)) * MM; if (i) cs.lineTo(Math.cos(a) * r, Math.sin(a) * r); else cs.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
-      s.push(fin(new T.ExtrudeGeometry(cs, { depth: 0.027, bevelEnabled: true, bevelThickness: 0.0015, bevelSize: 0.0012, bevelOffset: -0.0012, bevelSegments: 1 }), { at: [0, 40, 8], k: 1.35 }), rod(21.8, -9, 9, 40, { n: 30, k: 1.35 }));
-      for (i = 0; i < 6; i++) { var b = (i + 0.5) / 6 * 6.283185; s.push(rod(4.6, 36.8, 37.4, 40 + Math.sin(b) * 14, { x: Math.cos(b) * 14, n: 8, k: 0.02 })); }
+      d.push(fin(new T.ExtrudeGeometry(cs, { depth: 0.027, bevelEnabled: true, bevelThickness: 0.0015, bevelSize: 0.0012, bevelOffset: -0.0012, bevelSegments: 1 }), { at: [0, 40, 8], k: 1.35 }), rod(21.8, -9, 9, 40, { n: 30, k: 1.35 }));
+      for (i = 0; i < 6; i++) { var b = (i + 0.5) / 6 * 6.283185; [36.8, -9.6].forEach(function (z) { d.push(rod(4.6, z, z + 0.6, 40 + Math.sin(b) * 14, { x: Math.cos(b) * 14, n: 8, k: 0.02 })); }); }
+      d.push(rod(3, 37, 74, 40, { n: 8, k: 1.4 }), block(6, 25, 4, 4, 30, 39, { k: 1.1 }));                                     // the rod that clears it, the arm it swings on
     }
     s.push(loft([[50, 21, 64, 9, 3.6], [64, 21, 64, 9.2, 3.2], [186, 26, 64, 8.8, 3], [198, 31, 63, 8.4, 2.8], [203, 37, 61, 7.2, 2.6]], { n: 18, sub: 2 }), slab([[46, 58, 1], [46, 69.5, 1], [190, 70, 3], [197, 60, 2]], 8, { b: 1 }));
     for (i = 0; i < 4; i++) s.push(hole(9, 3.6, 20, 0, 64, 76 + i * 30, { fine: true }));                                       // the vented rib
@@ -293,7 +296,7 @@
     s.push.apply(s, guard(8, 62, 14, 25));
     w.push(loft([[-26, -21, 22, 11.5, 3], [-10, -20, 21, 13.4, 2.6], [8, -21, 17, 15, 2.4], [28, -22, 14.5, 16, 2.3], [48, -24, 15.5, 16.8, 2.3], [68, -28, 18, 17.8, 2.4], [82, -30, 19.5, 18, 2.5], [88, -26, 16, 15, 2.5]], { rx: 110, n: 16, sub: 3 }));
     w.push(pin(4.2, -16.4, 16.4, -20, -8, { k: 1.8, n: 12, fine: true }));
-    return { p: { steel: s, wood: w }, o: { muzzle: [0, 50, 204], eject: [-20, 50, 10], oneHand: true, len: 0.26 } };
+    return { p: { steel: s, wood: w }, sub: { drum: { at: [9, 20, 14], p: { steel: d } } }, o: { muzzle: [0, 50, 204], eject: [-20, 50, 10], oneHand: true, len: 0.26 }, load: { how: 'drum', act: [30, 38, 14], round: 'loader', seat: [0, 40, -9], port: [0, 40, -30] } };
   };
   // compact SMG: a tube of a receiver, a slotted jacket round the barrel, a long curved magazine, a wire stock
   B.vespa = function () {
@@ -314,7 +317,7 @@
     p.push(slab([[-60, 26, 1], [-64, 10, 7], [-28, 3, 5], [76, 3, 3], [80, -20, 3], [122, -22, 3], [126, 10, 4], [128, 26, 1]], 29, { b: 2.5 }), slab([[78, -17, 1], [79, -25, 2], [124, -27, 2], [124, -19, 1]], 33, { b: 1.4 }), grip(4, 18));
     p.push(loft([[128, 2, 30, 19, 3], [134, -6, 32, 22.5, 3], [160, -8, 33, 23.5, 2.8], [196, -6, 32, 23, 2.8], [206, 2, 30, 19, 2.8]], { sub: 2 }));
     p.push.apply(p, guard(23, 77, 4, 23));
-    return { p: { blued: s, poly: p }, mag: { blued: mag(0, 101, 176, 33, 34, 21) }, o: { muzzle: [0, 42, 300], gripL: [0, 5, 165], eject: [-26, 48, 66], take: [0, -140, 118], len: 0.6 } };
+    return { p: { blued: s, poly: p }, mag: { blued: mag(0, 101, 176, 33, 34, 21) }, o: { muzzle: [0, 42, 300], gripL: [0, 5, 165], eject: [-26, 48, 66], len: 0.6 }, load: { how: 'mag', take: [0, -128, 116], act: [40, 50, 158], pull: [0, 0, -66], hold: 'side' } };
   };
   // carbine: two-part receiver, a long vented handguard under a full rail, a red dot sight, a sliding butt
   B.tern = function () {
@@ -338,7 +341,7 @@
     // the sight: a tube on a riser, its lamp dial and cap, the lens with a tint of green
     s.push(block(24, 11, 46, 0, 75, 28), block(12, 14, 34, 0, 84, 28), turn([[2, 0], [2, 15], [-6, 15.5], [-6, 18.4], [2, 19], [5, 17.6], [52, 17.6], [55, 19.4], [66, 19.4], [66, 16.4], [56, 15.4], [56, 0]], 101, { n: 18, k: 0.8 }), post(7.5, 118, 127, 0, 28, { fine: true }), pin(9, -31, -16, 101, 30, { k: 0.9 }));
     g.push(rod(15.4, 1.2, 2.6, 101, { n: 16 }), rod(15.6, 55, 57, 101, { n: 16 }));
-    return { p: { blued: s, poly: p, glass: g }, mag: { poly: mag(-2, 119, 172, 60, 40, 23) }, o: { muzzle: [0, 42, 516], gripL: [0, 18, 300], eject: [-24, 46, 66], take: [0, -136, 140], len: 0.86 } };
+    return { p: { blued: s, poly: p, glass: g }, mag: { poly: mag(-2, 119, 172, 60, 40, 23) }, o: { muzzle: [0, 42, 516], gripL: [0, 18, 300], eject: [-24, 46, 66], len: 0.86 }, load: { how: 'mag', take: [0, -126, 134], act: [52, 44, 50], pull: [-26, 0, 0], hold: 'side' } };
   };
   // battle rifle: tan furniture, a deep handguard, a straight magazine, a long barrel with a brake, a low-power scope
   B.gale = function () {
@@ -354,7 +357,7 @@
     p.push(grip(6, 20));
     p.push(loft([[-106, 10, 63, 17, 3.4], [-112, 4, 65, 19.5, 3.3], [-150, -2, 63, 19.6, 3], [-220, -18, 61, 20.4, 2.9], [-310, -42, 62, 21.4, 2.9], [-388, -62, 63, 22, 3]], { n: 18, sub: 3 }), loft([[-364, 56, 68, 13, 3], [-352, 56, 78, 16.4, 3], [-250, 56, 78, 16.4, 3], [-236, 56, 66, 13, 3]], { n: 14, sub: 2 }));
     d.push(loft([[-388.6, -64, 64.5, 22.6, 3], [-404, -66, 64, 22.4, 3], [-410, -60, 58, 18.5, 3]], { sub: 2, k: 0.7 })); d.push.apply(d, guard(24, 86, 5, 25)); d.push(block(6, 16, 6, 0, -34, -262, { fine: true }));
-    return { p: { blued: s, tan: p, poly: d, glass: sc[1] }, mag: { blued: mag(-2, 126, 128, 70, 9, 26) }, o: { muzzle: [0, 42, 601], gripL: [0, 28, 318], eject: [-26, 48, 74], take: [0, -108, 130], len: 1.0 } };
+    return { p: { blued: s, tan: p, poly: d, glass: sc[1] }, mag: { blued: mag(-2, 126, 128, 70, 9, 26) }, o: { muzzle: [0, 42, 601], gripL: [0, 28, 318], eject: [-26, 48, 74], len: 1.0 }, load: { how: 'mag', take: [0, -96, 130], act: [40, 55, 128], pull: [0, 0, -60], hold: 'side' } };
   };
   // pump shotgun: a milled receiver, a ribbed barrel over the magazine tube, walnut furniture
   B.breaker = function () {
@@ -367,29 +370,31 @@
     // the pump: a fat walnut sleeve with cut grooves
     if (!L) for (i = 0; i < 9; i++) { z = 246 + i * 12; rows.push([z, -1, 48.6, 23.8, 2.6], [z + 0.6, 1.2, 46.6, 21.8, 2.6], [z + 4.4, 1.2, 46.6, 21.8, 2.6], [z + 5, -1, 48.6, 23.8, 2.6]); }
     rows.push([364, -1, 48.6, 23.6, 2.6], [378, 2, 47, 21.6, 2.6], [384, 7, 44, 17, 2.6]);
-    w.push(loft(rows, { sub: 1 }), sport(2));
+    w.push(sport(2));
     s.push.apply(s, guard(26, 84, 9, 25));
-    return { p: { blued: s, wood: w, poly: d }, o: { muzzle: [0, 51, 640], gripL: [0, 8, 298], eject: [-26, 48, 118], len: 1.05 } };
+    return { p: { blued: s, wood: w, poly: d }, sub: { pump: { p: { wood: [loft(rows, { sub: 1 })] } } }, o: { muzzle: [0, 51, 640], gripL: [0, 8, 298], eject: [-26, 48, 118], len: 1.05 }, load: { how: 'shell', round: 'shell', seat: [0, 20, 124], port: [0, 15, 150], push: [10, -52, -40] } };
   };
   // side-by-side shotgun: a bright engraved action, two barrels under one rib, two triggers, a brass butt plate's glint
   B.twinbore = function () {
-    var s = [], b = [], w = [], d = pad(-370, -77, 37.5, 21.8, 12);
+    var s = [], b = [], d = pad(-370, -77, 37.5, 21.8, 12);
     s.push(slab([[14, 12, 6], [2, 32, 10], [5, 54, 9], [22, 66, 10], [96, 66, 3], [112, 40, 6], [110, 14, 6], [40, 9, 5]], 49, { b: 8 }), slab([[26, 20, 8], [22, 38, 10], [30, 54, 8], [84, 54, 8], [96, 38, 8], [90, 20, 8]], 50.6, { b: 0.8, k: 0.62, fine: true }), slab([[31, 24, 7], [28, 38, 8], [35, 50, 7], [80, 50, 7], [90, 38, 7], [85, 24, 7]], 51.4, { b: 0.8, k: 1.1, fine: true }));
     s.push(pin(5, -25.6, 25.6, 24, 100, { k: 0.6, n: 12, fine: true }), slab([[-12, 62, 2], [-14, 70, 3], [18, 72, 3], [22, 64, 2]], 9, { x: -3 }));                                  // the hinge, the lever on top
     s.push(band([[26, 11], [27, -9], [35, -16], [70, -17], [84, -8], [88, 11]], 3, 10), band([[46, 12], [43, 1], [48, -9]], 3.4, 5, { fine: true }), band([[62, 12], [59, 1], [64, -9]], 3.4, 5, { fine: true }));
     [12.6, -12.6].forEach(function (x) { b.push(turn([[104, 15], [150, 14], [260, 12.6], [636, 11.6], [636, 9.6], [600, 9.6]], 50, { x: x, n: 16 }), rod(9.6, 618, 619, 50, { x: x, k: 0.02 })); });
     b.push(slab([[104, 58, 1], [104, 65, 1], [634, 62.5, 1], [634, 56, 1]], 9, { b: 1 }), block(7, 6, 500, 0, 41, 380), ball(2.8, 0, 65, 630, { k: 10, fine: true }));
-    w.push(sport(0), loft([[112, 16, 46, 23, 3], [120, 11, 48, 26, 2.8], [190, 12, 48, 26, 2.8], [270, 18, 47, 23, 2.7], [292, 24, 46, 17, 2.5], [297, 30, 45, 10, 2.4]], { n: 18, sub: 3 }));
-    return { p: { steel: s, blued: b, wood: w, poly: d }, o: { muzzle: [0, 50, 636], gripL: [0, 12, 205], eject: [0, 60, 100], len: 1.05 } };
+    b.push(block(44, 34, 2, 0, 48, 103.4, { k: 1.4 }), rod(9.2, 102, 103, 50, { x: 12.6, k: 0.02 }), rod(9.2, 102, 103, 50, { x: -12.6, k: 0.02 }));                                       // the breech ends, seen when it is open
+    var f = loft([[112, 16, 46, 23, 3], [120, 11, 48, 26, 2.8], [190, 12, 48, 26, 2.8], [270, 18, 47, 23, 2.7], [292, 24, 46, 17, 2.5], [297, 30, 45, 10, 2.4]], { n: 18, sub: 3 });
+    return { p: { steel: s, wood: [sport(0)], poly: d }, sub: { brk: { at: [0, 24, 100], p: { blued: b, wood: [f] } } }, o: { muzzle: [0, 50, 636], gripL: [0, 12, 205], eject: [0, 60, 100], len: 1.05 }, load: { how: 'break', open: 36, round: 'shells', seat: [0, 50, 105], port: [0, 58, 84], push: [0, 14, -70] } };
   };
   // bolt-action rifle for long range: a heavy fluted barrel, a thumb-hole stock with a raised cheek piece, a big scope, a bipod
   B.longreach = function () {
     var s = [], p = [], d = [], i, sc = scope(-124, 236, 118, 17, 66);
-    s.push(turn([[-84, 0], [-84, 9], [-80, 12.5], [-64, 14.5], [-62, 17.5], [150, 17.5], [152, 15.5], [196, 14], [690, 11], [691, 9.6], [698, 9.6], [699, 15.4], [704, 17], [752, 17], [760, 14], [760, 6], [735, 6]], 47, { n: 18 }), rod(6, 746, 747, 47, { k: 0.02, fine: true }));
+    s.push(turn([[-62, 9], [-62, 17.5], [150, 17.5], [152, 15.5], [196, 14], [690, 11], [691, 9.6], [698, 9.6], [699, 15.4], [704, 17], [752, 17], [760, 14], [760, 6], [735, 6]], 47, { n: 18 }), rod(6, 746, 747, 47, { k: 0.02, fine: true }));
     s.push(hole(3, 14, 64, -16.4, 50, 76, { k: 0.02 }), block(4, 10, 58, -16, 50, 76, { k: 1.8, c: 2, fine: true }));
     for (i = 0; i < 3; i++) s.push(hole(35, 9, 8, 0, 47, 713 + i * 14, { fine: true }));
     [11, -11].forEach(function (x) { s.push(hole(2, 4, 330, x * 1.1, 47, 400, { k: 0.25, fine: true })); });
-    s.push(wire([[-14, 46, -40], [-30, 41, -41], [-46, 27, -43], [-56, 14, -44]], 4.6, { k: 1.7 }), ball(9.4, -58, 9, -44.5, { k: 1.2 }));                                                // the bolt handle, on the right
+    // the bolt: its cap behind the receiver, its bright body inside, its handle on the right
+    var bt = [turn([[-84, 0], [-84, 9], [-80, 12.5], [-64, 14.5], [-62, 14.5], [-62, 0]], 47, { n: 18 }), rod(8.6, -62, 34, 47, { n: 12, k: 2.4, fine: true }), wire([[-14, 46, -70], [-30, 41, -71], [-46, 27, -73], [-56, 14, -74]], 4.6, { k: 1.7 }), ball(9.4, -58, 9, -74.5, { k: 1.2 })];
     s.push.apply(s, rail(-58, 146, 63)); s.push.apply(s, sc[0]);
     // the stock, in one piece: fore-end, a grip with a hole for the thumb behind it, the butt
     var hg = [[-72, 8, 40, 19, 3.4], [-56, 3, 42, 22.5, 3.4], [90, 2, 42, 25, 3.3], [260, 4, 42, 25.4, 3.2], [380, 10, 41, 22.4, 3], [408, 16, 39, 18, 2.8], [414, 22, 36, 13, 2.6]]; p.push(loft(hg, { n: 18, sub: 3 }));
@@ -402,7 +407,7 @@
     // the bipod, folded forward under the barrel
     d.push(block(38, 14, 20, 0, 4, 388));
     [1, -1].forEach(function (x) { d.push(wire([[x * 15, 4, 390], [x * 17, 8, 470], [x * 19, 12, 560]], 4.6, { k: 1.6 }), wire([[x * 17.4, 9, 486], [x * 19, 12, 566]], 6, { k: 0.8 }), ball(8, x * 19, 12, 570, { k: 0.8 })); });
-    return { p: { blued: s, green: p, poly: d, glass: sc[1] }, mag: { blued: mag(2, 118, 56, 76, 2, 25) }, o: { muzzle: [0, 47, 760], gripL: [0, 2, 300], eject: [-26, 50, 76], take: [0, -52, 118], len: 1.2 } };
+    return { p: { blued: s, green: p, poly: d, glass: sc[1] }, sub: { bolt: { at: [0, 47, 0], p: { blued: bt } } }, mag: { blued: mag(2, 118, 56, 76, 2, 25) }, o: { muzzle: [0, 47, 760], gripL: [0, 2, 300], eject: [-26, 50, 76], len: 1.2 }, load: { how: 'mag', take: [0, -50, 118], knob: [-58, 9, -74.5] } };
   };
   // light machine gun: a square receiver under a hinged cover, a belt from a green box, a shrouded barrel, a folded bipod
   B.mauler = function () {
@@ -423,26 +428,26 @@
     p.push(loft([[-118, 2, 70, 21, 3.6], [-124, -2, 73, 24, 3.4], [-180, -10, 71, 23, 3], [-280, -38, 70, 23, 3], [-380, -64, 71, 24, 3]], { n: 18, sub: 3 }), loft([[-380.6, -66, 73, 24.6, 3], [-398, -68, 72, 24.4, 3], [-405, -60, 64, 20, 3]], { sub: 2, k: 0.65 }), block(30, 7, 60, 0, 76, -352));
     p.push.apply(p, guard(22, 78, -3, 23));
     s.push(block(48, 16, 20, 0, 10, 470)); [1, -1].forEach(function (x) { s.push(wire([[x * 26, 8, 470], [x * 31, 4, 390], [x * 32, 0, 286]], 5), ball(8, x * 32, -1, 282)); });
-    return { p: { blued: s, poly: p, brass: c }, mag: { green: a }, o: { muzzle: [0, 46, 660], gripL: [0, 14, 330], eject: [-32, 38, 60], take: [42, -100, 128], len: 1.1 } };
+    return { p: { blued: s, poly: p }, mag: { green: a, brass: c }, o: { muzzle: [0, 46, 660], gripL: [0, 14, 330], eject: [-32, 38, 60], len: 1.1 }, load: { how: 'belt', take: [44, -100, 128], act: [4, 124, 104], pull: [0, -24, 0], hold: 'over' } };
   };
   // break-open grenade launcher: one short fat barrel, a ladder sight, tan furniture
   B.thumper = function () {
-    var s = [], p = [], d = [], i, z, rows = [[106, 4, 54, 24, 2.8], [116, -6, 58, 32, 2.7]];
+    var s = [], p = [], d = [], b = [], i, z, rows = [[106, 4, 54, 24, 2.8], [116, -6, 58, 32, 2.7]];
     s.push(slab([[16, 12, 6], [4, 30, 10], [4, 58, 12], [22, 84, 14], [58, 92, 6], [64, 60, 2], [64, 12, 6]], 44, { b: 5 }), pin(7, -24, 24, 20, 58, { n: 12, k: 1.3 }));
-    s.push(turn([[58, 27], [62, 31], [84, 31], [86, 28.5], [330, 28], [332, 31], [350, 31], [354, 29], [354, 21.5], [300, 21.5]], 62, { n: 22 }), rod(21.5, 318, 319, 62, { n: 16, k: 0.02 }));
+    b.push(rod(21, 56, 57.6, 62, { n: 16, k: 0.02 }), turn([[58, 21], [58, 27], [62, 31], [84, 31], [86, 28.5], [330, 28], [332, 31], [350, 31], [354, 29], [354, 21.5], [300, 21.5]], 62, { n: 22 }), rod(21.5, 318, 319, 62, { n: 16, k: 0.02 }));
     // the ladder sight, up; the post at the muzzle; the thumb lever
-    s.push(block(20, 9, 26, 0, 93, 128)); [1, -1].forEach(function (x) { s.push(block(3.4, 62, 4, x * 12.4, 124, 132)); }); [104, 124, 153.4].forEach(function (y, i) { s.push(block(27, 3.6, 4, 0, y, 132, { k: i === 1 ? 2 : 1 })); });
-    s.push(slab([[326, 90], [331, 112, 1], [337, 112, 1], [344, 90]], 5), slab([[-6, 78, 2], [-10, 87, 3], [20, 92, 3], [26, 84, 2]], 9));
+    b.push(block(20, 9, 26, 0, 93, 128)); [1, -1].forEach(function (x) { b.push(block(3.4, 62, 4, x * 12.4, 124, 132)); }); [104, 124, 153.4].forEach(function (y, i) { b.push(block(27, 3.6, 4, 0, y, 132, { k: i === 1 ? 2 : 1 })); });
+    b.push(slab([[326, 90], [331, 112, 1], [337, 112, 1], [344, 90]], 5)); s.push(slab([[-6, 78, 2], [-10, 87, 3], [20, 92, 3], [26, 84, 2]], 9));
     if (!L) for (i = 0; i < 7; i++) { z = 134 + i * 15; rows.push([z, -7, 58, 32.6, 2.7], [z + 0.6, -4.6, 56, 30.2, 2.7], [z + 6, -4.6, 56, 30.2, 2.7], [z + 6.6, -7, 58, 32.6, 2.7]); }
-    rows.push([246, -5, 58, 31.6, 2.7], [258, 6, 54, 24, 2.7]); p.push(loft(rows, { sub: 1, n: 18 }));
+    rows.push([246, -5, 58, 31.6, 2.7], [258, 6, 54, 24, 2.7]); var f = loft(rows, { sub: 1, n: 18 });
     // the stock: a grip through the hand, the butt with a deep comb
     p.push(loft([[24, 10, 62, 15, 3.4], [16, -6, 60, 17, 2.8], [8, -32, 57, 17.6, 2.5], [0, -54, 53, 18, 2.4], [-12, -70, 48, 18.2, 2.3], [-28, -76, 44, 18, 2.3], [-39, -70, 42, 17.4, 2.3], [-46, -52, 41.5, 17, 2.3], [-58, -34, 42.5, 17.4, 2.4], [-84, -26, 46, 19.4, 2.5], [-130, -32, 49, 22, 2.6], [-220, -52, 48, 24, 2.7], [-318, -72, 46, 25, 2.8]], { n: 18, sub: 3 }));
     d.push(loft([[-318.6, -74, 47.4, 25.6, 2.8], [-342, -76, 47, 25.4, 2.8], [-351, -68, 39, 20.5, 2.8]], { sub: 2, k: 0.7 }), hole(52, 4, 1.4, 0, 0, -330, { fine: true })); d.push.apply(d, guard(26, 84, 10, 27));
-    return { p: { blued: s, tan: p, poly: d }, o: { muzzle: [0, 62, 354], gripL: [0, 2, 196], eject: [0, 80, 70], len: 0.7 } };
+    return { p: { blued: s, tan: p, poly: d }, sub: { brk: { at: [0, 20, 58], p: { blued: b, tan: [f] } } }, o: { muzzle: [0, 62, 354], gripL: [0, 2, 196], eject: [0, 80, 70], len: 0.7 }, load: { how: 'break', open: 44, round: 'gl', seat: [0, 62, 60], port: [0, 66, 44], push: [0, 10, -76] } };
   };
   // shoulder-fired rocket launcher: a green tube with a bell at the back, a padded rest, two grips, an optical sight on its left
   B.hornet = function () {
-    var s = [], p = [], g = [], k = [];
+    var s = [], p = [], g = [], k = [], w = [turn([[262, 0], [262, 16], [470, 16], [500, 40], [560, 41], [600, 36], [650, 20], [676, 7], [680, 0]], 88, { n: 18 }), turn([[552, 41.2], [552, 42], [562, 42], [562, 40.6]], 88, { n: 18, k: 3, fine: true })];
     s.push(turn([[-352, 0], [-352, 34], [-352, 49], [-340, 50], [488, 50], [490, 56], [496, 58], [540, 58], [544, 55], [544, 47], [470, 45], [470, 0]], 88, { n: 24 }));
     k.push(turn([[-372, 20], [-420, 41], [-420, 58], [-414, 60], [-408, 58], [-372, 51], [-346, 51.6]], 88, { n: 24, k: 1.2 }), rod(20, -374, -372, 88, { k: 0.02 }), rod(45, 470, 471, 88, { n: 20, k: 0.05 }));
     [[-240, 1], [96, 1], [330, 1]].forEach(function (q) { k.push(turn([[q[0], 49], [q[0], 53], [q[0] + 16, 53], [q[0] + 16, 49]], 88, { n: 24 })); });
@@ -455,7 +460,7 @@
     k.push(block(26, 26, 40, 44, 118, 20), block(46, 62, 118, 66, 146, 34, { c: 5 }), block(38, 8, 60, 66, 180, 26)); k.push(turn([[-62, 0], [-62, 17], [-56, 18], [-34, 14], [-24, 14]], 146, { x: 66, n: 14, k: 0.5 }));
     k.push(turn([[92, 21], [108, 21], [108, 18], [98, 18]], 148, { x: 66, n: 16 })); g.push(rod(18, 97, 99, 148, { x: 66, n: 16 }), rod(12, -63, -62, 146, { x: 66, n: 12 }));
     k.push(wire([[0, 138, 214], [0, 156, 228], [0, 158, 262], [0, 156, 296], [0, 138, 310]], 4.4));
-    return { p: { green: s, poly: p, blued: k, glass: g }, o: { muzzle: [0, 88, 544], gripL: [0, 4, 262], eject: [0, 88, -400], len: 1.0 } };
+    return { p: { green: s, poly: p, blued: k, glass: g }, mag: { tan: w }, o: { muzzle: [0, 88, 544], gripL: [0, 4, 262], eject: [0, 88, -400], len: 1.0 }, load: { how: 'rocket', take: [0, 88, 590] } };
   };
 
   // ------------------------------------------------------------------ melee and throwables
@@ -509,23 +514,38 @@
   // Every gun of a kind is made once and shares its shapes (never dispose them): one of its own for each would cost time at
   // every shot of a fight that brings somebody new, and stay on the graphics card after it
   var MADE = {};
+  function vec(a) { return new T.Vector3().fromArray(a).multiplyScalar(MM); }
   function make(id) {
-    var M = mats(), r = { mesh: [], mag: [] }, d;
-    function far(l) { L = l; var s = [], q = B[id](); [q.p, q.mag || {}].forEach(function (set) { for (var k in set) s.push([set[k], WORN[k], k === 'wood' ? RP.col('#5b3b26') : M[k].color]); }); return merge(s); }
-    L = 0; d = B[id](); r.o = d.o;
-    for (var k in d.p) r.mesh.push([merge([[d.p[k], WORN[k]]]), k]);
-    for (k in d.mag || {}) r.mag.push([merge([[d.mag[k], WORN[k]]]), k]);
+    var M = mats(), r = { mesh: [], mag: [], sub: {} }, d;
+    function far(l) { L = l; var s = [], q = B[id](), all = [q.p, q.mag || {}]; for (var n in q.sub) all.push(q.sub[n].p); all.forEach(function (set) { for (var k in set) s.push([set[k], WORN[k], k === 'wood' ? RP.col('#5b3b26') : M[k].color]); }); return merge(s); }
+    function near(set) { var out = []; for (var k in set) out.push([merge([[set[k], WORN[k]]]), k]); return out; }
+    L = 0; d = B[id](); r.o = d.o; r.mesh = near(d.p); r.mag = near(d.mag);
+    for (var n in d.sub) { var at = vec(d.sub[n].at || [0, 0, 0]); r.sub[n] = { at: at, mesh: near(d.sub[n].p) }; r.sub[n].mesh.forEach(function (q) { q[0].translate(-at.x, -at.y, -at.z); }); }
+    if (d.load) { r.load = { how: d.load.how, hold: d.load.hold, round: d.load.round, open: (d.load.open || 0) * D }; ['take', 'act', 'pull', 'port', 'push', 'seat', 'knob'].forEach(function (k) { if (d.load[k]) r.load[k] = vec(d.load[k]); }); }
     r.far = far(1); r.far2 = far(2); L = 0; return (MADE[id] = r);
   }
+  // rounds put in by hand, one mesh each: the base at the origin, the nose along +z
+  var RED = '#8f2a20', ROUNDS = {}, ROUND = {
+    shell: function (x) { return [[[turn([[0, 0], [0, 11], [2.4, 11], [2.6, 9.9], [15, 9.9], [15, 0]], 0, { x: x || 0, n: 12 })], 0.2, '#c79a45'], [[turn([[15, 0], [15, 9.6], [60, 9.6], [64, 7.6], [64, 0]], 0, { x: x || 0, n: 12 })], 0.2, RED]]; },
+    shells: function () { return ROUND.shell(12.6).concat(ROUND.shell(-12.6)); },
+    gl: function () { return [[[turn([[0, 0], [0, 21.4], [3, 21.4], [3.4, 19.8], [44, 19.8], [44, 0]], 0, { n: 18 })], 0.2, '#a6abb0'], [[turn([[44, 20], [62, 20], [80, 16], [92, 9], [97, 0]], 0, { n: 18 })], 0.2, '#8d7430']]; },
+    loader: function () {
+      var a = [], i, t; for (i = 0; i < 6; i++) { t = (i + 0.5) / 6 * 6.283185; a.push(turn([[0, 0], [0, 6.6], [1.8, 6.6], [2, 5.7], [30, 5.7], [36, 4.4], [41, 1.6], [42, 0]], Math.sin(t) * 14, { x: Math.cos(t) * 14, n: 8 })); }
+      return [[a, 0.2, '#c79a45'], [[turn([[-22, 0], [-22, 9], [-8, 9], [-7, 20], [-0.6, 20], [-0.6, 0]], 0, { n: 14 })], 0.3, '#2b2d30']];
+    }
+  };
+  GM.round = function (kind) {
+    var g = ROUNDS[kind]; if (!g) { L = 0; g = ROUNDS[kind] = merge(ROUND[kind]().map(function (q) { return [q[0], q[1], RP.col(q[2])]; })); }
+    var m = new T.Mesh(g, RP.farMat()); m.castShadow = true; m.name = 'round'; return m;
+  };
   GM.build = function (id) {
     if (!B[id]) return null;
     var r = MADE[id] || make(id), M = mats(), o = r.o, g = new T.Group(), u = g.userData, m;
     function mesh(to, q) { m = new T.Mesh(q[0], M[q[1]]); m.castShadow = true; to.add(m); }
     r.mesh.forEach(function (q) { mesh(g, q); });
-    if (r.mag.length) {
-      u.mag = new T.Group(); u.mag.name = 'mag'; r.mag.forEach(function (q) { mesh(u.mag, q); }); g.add(u.mag);
-      if (o.take) u.mag.userData.c = new T.Vector3().fromArray(o.take).multiplyScalar(MM);
-    }
+    if (r.mag.length) { u.mag = new T.Group(); u.mag.name = 'mag'; r.mag.forEach(function (q) { mesh(u.mag, q); }); g.add(u.mag); }
+    u.parts = {}; for (var n in r.sub) { var s = u.parts[n] = new T.Group(); s.name = 'part'; s.userData.at = r.sub[n].at; s.position.copy(s.userData.at); r.sub[n].mesh.forEach(function (q) { mesh(s, q); }); g.add(s); }
+    u.load = r.load;
     function point(name, p) { var e = new T.Object3D(); e.name = name; e.position.fromArray(p).multiplyScalar(MM); g.add(e); return e; }
     u.muzzle = point('muzzle', o.muzzle); u.eject = point('eject', o.eject || [-20, 50, 50]); if (o.gripL) u.gripL = point('gripL', o.gripL);
     [['far', r.far], ['far2', r.far2]].forEach(function (f) { m = new T.Mesh(f[1], RP.farMat()); m.name = f[0]; m.castShadow = false; m.visible = false; g.add(m); u[f[0]] = m; });
@@ -535,7 +555,7 @@
   GM.setFar = function (g, lvl) {
     lvl = lvl === true ? 1 : lvl === false ? 0 : lvl; var u = g.userData;
     if (!u.far || u._far === lvl) return; u._far = lvl;
-    g.children.forEach(function (c) { if (c === u.far) c.visible = lvl === 1; else if (c === u.far2) c.visible = lvl === 2; else if (c.isMesh || c.name === 'mag') c.visible = lvl === 0; });
+    g.children.forEach(function (c) { if (c === u.far) c.visible = lvl === 1; else if (c === u.far2) c.visible = lvl === 2; else if (c.name === 'round') c.visible = false; else if (c.isMesh || c.name === 'mag' || c.name === 'part') c.visible = lvl === 0; });
   };
   GM.ids = Object.keys(B);
 })();

@@ -729,7 +729,10 @@
     // weight: the view is pushed back a touch, and the phone or pad kicks with it
     RP.Cam.punch(d.suppressed ? 0.3 : (big ? 2.2 : d.auto ? 0.55 : 1.1) * (p.aiming ? 0.7 : 1));
     RP.haptic(big ? 'fireBig' : 'fire', d.auto ? 0.8 : 1);
-    if (d.rtype !== 'shell' && d.rtype !== 'break' && d.rtype !== 'revolver' && !d.proj) RP.FX.shell(p.model ? p.model.userData.eject.getWorldPosition(new T.Vector3()) : mz, dir, new T.Vector3(-dir.z, 0, dir.x).negate());
+    // the case: at once, or when the bolt or the pump is drawn back (barrels that break open and a drum keep theirs until then: chars.js)
+    var out = d.pump ? 0.42 : d.bolt ? 0.32 : d.rtype === 'break' || d.rtype === 'revolver' || d.proj ? -1 : 0, od = dir.clone(), oo = d.pump ? { k: 2.3, c: 1 } : d.bolt ? { k: 1.7 } : null;
+    var eject = function () { if (p.cur === d.id && p.model) RP.FX.eject(p.model, od, oo, p.vel && p.vel.x, p.vel && p.vel.z); };
+    if (out > 0) RP.after(out, eject); else if (!out) eject();
     // recoil: the first rounds of a burst climb hard, then the muzzle settles into a smaller, weaving pattern
     // (a learnable spray, not noise); a pause of a quarter second starts a new burst with a new weave
     var nowT = RP.G.time || 0;
@@ -742,23 +745,23 @@
     RP.Cam.shake(d.auto ? 0.07 + d.recoil[0] * 0.03 : 0.16 + d.recoil[0] * 0.045);   // a jolt with every shot, bigger for the hard hitters
     p.bloom = Math.min(6, p.bloom + d.recoil[0] * 0.5);
     p.actor.playUpper(p.aiming && /pistol/.test(d.cat) ? 'firePistol' : d.oneHand ? 'firePistol' : (p.stealth ? 'fireCrouch' : 'fire'), { fade: 0.03, speed: 1.4 });
-    if (d.pump) { RP.after(0.25, function () { RP.Audio.mech('pump', p.pos); }); p.fireCd = Math.max(p.fireCd, d.pump); }
+    if (d.pump) { RP.after(0.25, function () { if (p.cur === d.id) pump(p); }); p.fireCd = Math.max(p.fireCd, d.pump); }
     if (d.bolt) { RP.after(0.3, function () { RP.Audio.mech('bolt', p.pos); }); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
     if (inv.reserve > 0 && (d.proj || inv.mag === 0)) RP.after(d.proj ? 0.3 : 0.2, function () { if (p.cur !== d.id || p.swap || p.reload || !p.alive) return; if (p.sprinting || p.lob) p.reloadDue = p.cur; else startReload(p); });
     RP.emit('shot', p);
   }
-  // reload: per type. Events are fractions of the reload time.
+  function pump(p) { RP.Audio.mech('pump', p.pos); p.actor.playUpper('pump'); }
+  // reload: per type. Events are fractions of the reload time (the hands go by the same ones: LOAD in chars.js)
   function startReload(p) {
     var d = def(p), inv = p.inv[p.cur]; if (!d.mag || inv.mag >= d.mag || inv.reserve <= 0 || p.reload) return;
     var r = p.reload = { type: d.rtype, t: 0, dur: d.reload, ev: 0, heavy: d.rtype === 'belt' };
-    if (r.type === 'shell') { r.per = d.reload; p.actor.move('shellLoad', { speed: 0.48 / r.per }); }
-    else if (r.type === 'revolver') r.dur = d.reload;   // the hands are driven by the actor's reload path (chars.js)
+    if (r.type === 'shell') r.per = d.reload;
     p.sprintNew = false; p.reloadDue = null;
     RP.emit('reload', p);
   }
   // give up a reload half way: rounds already in stay in (shell by shell, or once the magazine is), the rest wait in the pocket
   function stopReload(p) {
-    p.reload = null; p.actor.endMove('shellLoad');
+    p.reload = null;
     if (p.inv[p.cur].mag === 0) p.reloadDue = p.cur;
   }
   function stepReload(p, dt) {
@@ -767,8 +770,7 @@
     if (r.type === 'shell') {
       if (r.t >= r.per) {
         inv.mag++; inv.reserve--; RP.Audio.mech('shell', p.pos); r.t = 0;
-        if (inv.mag >= d.mag || inv.reserve <= 0) { p.reload = null; RP.Audio.mech('pump', p.pos); return; }
-        p.actor.move('shellLoad', { speed: 0.48 / r.per });
+        if (inv.mag >= d.mag || inv.reserve <= 0) { p.reload = null; pump(p); return; }
       }
       return;
     }
@@ -1036,6 +1038,7 @@
     }
     if (!(cv && p.cover.blind) && a.moveOf('blindFire')) a.endMove('blindFire');
     a.weaponAim = aimingPose ? 1 : 0; a.weaponPitch = RP.Cam.pitch;
+    var iv = p.inv[p.cur]; a.empty = !!(iv && def(p).mag && iv.mag <= 0);
     a.reloadU = p.reload && !p.swap ? (p.reload.type === 'shell' ? p.reload.t / p.reload.per : p.reload.t / p.reload.dur) : -1;
     a.airborne = p.state === 'air' || p.state === 'vault' || p.state === 'climb' || p.state === 'roll';
     // braking: letting go of the stick at a run plants a foot and leans back

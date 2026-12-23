@@ -32,7 +32,7 @@ run({
           heard.length = 0; t.press('sprint', true); t.step(2);
           if (P.reload || !P.sprinting) say(k, 'still reloading'); if (rounds().join() !== mid.join()) say(k, 'rounds changed', mid, rounds());
           t.step(40); const a = P.actor, m = P.model.userData.mag;
-          if (a.reloadU !== -1 || a._we.reload > 0.02) say(k, 'hands still at it', a._we.reload); if (a.moveOf('shellLoad')) say(k, 'still pushing shells in');
+          if (a.reloadU !== -1 || a._we.reload > 0.02) say(k, 'hands still at it', a._we.reload); const r = P.model.userData.rnd; if (r && r.visible) say(k, 'a round still in the hand');
           if (m && (m.userData.out || !m.visible || m.position.length() > 1e-6)) say(k, 'magazine not in the gun'); const noise = heard.filter(s => s !== 'clink'); if (noise.length) say(k, 'sounds', noise); if (document.getElementById('wLoad').style.transform !== 'scaleX(0)') say(k, 'the HUD still counts', document.getElementById('wLoad').style.transform);   // (clink: the magazine already dropped, landing)
           if (rounds().join() !== mid.join()) say(k, 'rounds changed later');
           // the sprint ends: an empty gun loads itself, one with rounds in it fires, and can be reloaded

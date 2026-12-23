@@ -515,19 +515,20 @@
     RP.Combat.fire(g, eye, dir, d, { spread: gun.spread || 0.3, dmgMul: gun.dmg || F.dmg, muzzle: mz });
     RP.FX.muzzle(mz, dir, d.dmg > 50 || !!d.pellets); RP.Audio.shot(d.snd, mz.clone(), { by: g });
     g.actor.playUpper(d.oneHand ? 'firePistol' : 'fire', { fade: 0.03, speed: 1.3 });
-    if (d.pump) RP.after(0.35, function () { if (g.alive) RP.Audio.mech('pump', g.pos); });
-    if (Math.random() < 0.25) RP.FX.shell(mz, dir, new T.Vector3(-dir.z, 0, dir.x));
+    g.actor.empty = g.mag <= 0;
+    if (d.pump) RP.after(0.35, function () { if (g.alive && g.model) { RP.Audio.mech('pump', g.pos); g.actor.playUpper('pump'); RP.FX.eject(g.model, dir, { k: 2.3, c: 1 }); } });
+    else if (dP < 25 && d.rtype !== 'break' && !d.proj) RP.FX.eject(g.model, dir);
   }
   function reloading(g, dt, safe) {
     if (g.reloadT > 0) {
-      g.reloadT -= dt; g.actor.reloadU = 1 - Math.max(0, g.reloadT) / g.reloadT0;
-      if (!g.magIn && g.reloadT < g.reloadT0 * 0.38) { g.magIn = true; RP.Audio.mech('magIn', g.pos); }
-      if (g.reloadT <= 0) { g.mag = g.def.mag; g.actor.reloadU = -1; }
+      var was = g.actor.reloadU, one = g.def.rtype === 'shell'; g.reloadT -= dt; var u = 1 - Math.max(0, g.reloadT) / g.reloadT0; g.actor.reloadU = one ? u * 4 % 1 : u;
+      if (one ? g.actor.reloadU < was : !g.magIn && u > 0.62) { g.magIn = true; RP.Audio.mech(one ? 'shell' : 'magIn', g.pos); }
+      if (g.reloadT <= 0) { g.mag = g.def.mag; g.actor.reloadU = -1; g.actor.empty = false; if (g.def.pump) { RP.Audio.mech('pump', g.pos); g.actor.playUpper('pump'); } }
       return true;
     }
     if (g.mag > 0 && !(safe && g.mag < g.def.mag * 0.35) || g.slung) return false;
     if (!safe && g.act !== 'open' && g.act !== 'push') return false;         // (he gets behind something first)
-    g.reloadT = g.reloadT0 = Math.max(1.3, g.def.rtype === 'shell' ? 2.6 : g.def.reload * 1.15); g.magIn = false; g.burst = 0; dropToken(g); RP.Audio.mech('magOut', g.pos); if (Math.random() < 0.5) say(g, 'reload');
+    g.reloadT = g.reloadT0 = Math.max(1.3, g.def.rtype === 'shell' ? 2.6 : g.def.reload * 1.15); g.magIn = false; g.burst = 0; dropToken(g); if (g.def.rtype !== 'shell') RP.Audio.mech('magOut', g.pos); if (Math.random() < 0.5) say(g, 'reload');
     return true;
   }
 

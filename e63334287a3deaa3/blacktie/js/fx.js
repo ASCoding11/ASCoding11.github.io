@@ -275,8 +275,8 @@
     makeTracers(); makeLob(); var i;
     // shells
     var sg = new T.CylinderGeometry(0.005, 0.005, 0.022, 6); sg.rotateZ(Math.PI / 2);
-    F.shellMesh = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ color: RP.col('#c9a040'), metalness: 1, roughness: 0.3 }), 60);
-    F.shellMesh.count = 0; F.shellMesh.frustumCulled = false; R.scene.add(F.shellMesh); F.shells = [];
+    F.shellMesh = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ metalness: 0.75, roughness: 0.32 }), 60);
+    F.shellMesh.count = 0; F.shellMesh.frustumCulled = false; F.shellMesh.setColorAt(0, CASE[0]); R.scene.add(F.shellMesh); F.shells = [];
     // point lights: muzzle flashes and explosions; lamps at dusk (fixed counts per quality)
     F.flashLights = [];
     var nf = R.qname === 'low' ? 1 : 2;
@@ -387,9 +387,16 @@
     best.l.position.copy(pos); best.t = 0; best.max = dur; best.i0 = intensity; best.l.intensity = intensity;
     best.l.color.copy(colHex ? RP.col(colHex) : RP.col('#ffc27a'));
   };
-  F.shell = function (pos, dir, side) {
+  // a spent case. o: k (times a rifle's), c (0 brass, 1 a shotgun's red, 2 grey)
+  var CASE = ['#c9a040', '#a2392c', '#8f9499'].map(function (h) { return RP.col(h).clone(); }), _ej = new T.Vector3();
+  F.shell = function (pos, v, o) {
     if (F.shells.length >= 60) F.shells.shift();
-    F.shells.push({ p: pos.clone(), v: new T.Vector3(side.x * 2.2 + dir.x * 0.3, 2.2 + Math.random(), side.z * 2.2 + dir.z * 0.3), r: new T.Euler(Math.random() * 3, Math.random() * 3, 0), w: rnd(10, 25), t: 0, floor: RP.W.ground(pos.x, pos.z, pos.y).y, bounced: 0 });
+    F.shells.push({ p: pos.clone(), v: v.clone(), r: new T.Euler(Math.random() * 3, Math.random() * 3, 0), w: rnd(10, 25), t: 0, floor: RP.W.ground(pos.x, pos.z, pos.y).y, bounced: 0, k: o && o.k || 1, c: o && o.c || 0 });
+  };
+  // out of a gun's port (model), to its right, while it fires along dir and moves at vx, vz
+  F.eject = function (model, dir, o, vx, vz) {
+    var e = model && model.userData.eject; if (!e) return; var l = Math.hypot(dir.x, dir.z) || 1, s = rnd(1.7, 2.6);
+    F.shell(e.getWorldPosition(_ej), new T.Vector3(-dir.z / l * s + dir.x * 0.3 + (vx || 0), rnd(1.6, 2.6), dir.x / l * s + dir.z * 0.3 + (vz || 0)), o);
   };
   F.explosion = function (pos, radius) {
     var k = radius / 6;
@@ -432,11 +439,11 @@
       var s = F.shells[i]; s.t += dt; if (s.t > 4) continue;
       if (s.bounced < 3) {
         s.v.y -= 9.8 * dt; s.p.addScaledVector(s.v, dt); s.r.x += s.w * dt; s.r.y += s.w * 0.6 * dt;
-        if (s.p.y < s.floor + 0.004) { s.p.y = s.floor + 0.004; s.v.y *= -0.35; s.v.x *= 0.5; s.v.z *= 0.5; s.w *= 0.5; s.bounced++; if (s.bounced === 1 && Math.random() < 0.5) RP.Audio.mech('brass', s.p); }
+        if (s.p.y < s.floor + 0.004 * s.k) { s.p.y = s.floor + 0.004 * s.k; s.v.y *= -0.35; s.v.x *= 0.5; s.v.z *= 0.5; s.w *= 0.5; s.bounced++; if (s.bounced === 1 && Math.random() < 0.5) RP.Audio.mech('brass', s.p); }
       }
-      _q.setFromEuler(s.r); _e.compose(s.p, _q, new T.Vector3(1, 1, 1)); F.shellMesh.setMatrixAt(n++, _e);
+      _q.setFromEuler(s.r); _e.compose(s.p, _q, _bsv.setScalar(s.k)); F.shellMesh.setColorAt(n, CASE[s.c]); F.shellMesh.setMatrixAt(n++, _e);
     }
-    F.shellMesh.count = n; F.shellMesh.instanceMatrix.needsUpdate = true;
+    F.shellMesh.count = n; F.shellMesh.instanceMatrix.needsUpdate = true; if (n) F.shellMesh.instanceColor.needsUpdate = true;
     // smoke clouds: keep emitting big slow puffs
     for (i = F.smokes.length - 1; i >= 0; i--) {
       var c = F.smokes[i]; c.t += dt; if (c.t > c.dur) { F.smokes.splice(i, 1); continue; }
