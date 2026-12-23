@@ -22,7 +22,7 @@ globalThis.self = globalThis.window = globalThis;
 for (const id of places) {
   globalThis.EX = {}; require(path.join(dir, id, 'place.js')); const place = globalThis.EX.place, P = JSON.parse(read(`explore/${id}/place.json`)), page = read(`explore/${id}/index.html`);
   assert.equal(place.id, id);
-  for (const f of ['ground.bin', 'sky.bin', 'preview.jpg', 'preview-640.webp', 'preview-1280.webp', ...(place.sets || [])]) assert.ok(fs.existsSync(path.join(dir, id, f)), `${id}/${f} is missing`);
+  for (const f of ['ground.bin', 'sky.bin', 'preview.jpg', 'preview-640.webp', 'preview-1280.webp', ...(place.sets || []), ...(place.far ? ['far.json', 'far.webp'] : []), ...(place.statues ? ['statues.bin'] : [])]) assert.ok(fs.existsSync(path.join(dir, id, f)), `${id}/${f} is missing`);
   const [nx, ny, step] = P.grid, [x0, x1, y0, y1] = P.world, ground = zlib.gunzipSync(fs.readFileSync(path.join(dir, id, 'ground.bin')));
   assert.ok(ground.length >= nx * ny * 2, `${id}: ground.bin is shorter than its grid`); assert.ok(Math.abs((nx - 1) * step - (x1 - x0)) <= step && Math.abs((ny - 1) * step - (y1 - y0)) <= step, `${id}: the ground's grid doesn't cover the map`);
   assert.equal(P.trees.length % 4, 0); assert.ok(P.trees.every(Number.isFinite));
@@ -31,9 +31,13 @@ for (const id of places) {
   for (const s of place.sights) {
     assert.ok(!seen.has(s.id), `${id}: two sights are called ${s.id}`); seen.add(s.id);
     assert.ok(s.name && s.by && s.text.length > 40, `${id}/${s.id}: needs a name, a line under it and its story`);
-    assert.ok(within(s.go, 0), `${id}/${s.id}: you arrive off the map`); const b = indoors(P, s.go[0], s.go[1]); assert.ok(!b, `${id}/${s.id}: you arrive inside ${b && (b.n || 'a building')}`);
+    assert.ok(within(s.go, 0), `${id}/${s.id}: you arrive off the map`); const b = s.go[4] === undefined && indoors(P, s.go[0], s.go[1]); assert.ok(!b, `${id}/${s.id}: you arrive inside ${b && (b.n || 'a building')}`);
     assert.ok(Math.hypot(s.x - s.go[0], s.y - s.go[1]) < 110, `${id}/${s.id}: you arrive too far from it`);
     if (s.fly) for (const p of s.fly.from) assert.ok(within(p, 60) && p[2] > 1, `${id}/${s.id}: its flight leaves the map or the air`);
+  }
+  for (const l of place.lifts || []) {   // doors that lead up or down inside something tall
+    assert.ok(l.at.length === 4 && l.at.every(Number.isFinite) && within(l.at, 0), `${id}: a lift stands off the map`);
+    for (const t of l.to) assert.ok(typeof t[0] === 'string' && t.length === 6 && t.slice(1).every(Number.isFinite) && within(t.slice(1), 0) && place.lifts.some(m => Math.hypot(m.at[0] - t[1], m.at[1] - t[2]) < m.at[2] && Math.abs(m.at[3] - t[5]) < 2), `${id}: the lift to ${t[0]} leaves you where there is no way back`);
   }
   assert.ok(!indoors(P, place.start[0], place.start[1]), `${id}: the walk starts inside a building`);
 

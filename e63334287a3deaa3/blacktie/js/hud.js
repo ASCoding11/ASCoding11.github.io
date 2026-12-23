@@ -89,7 +89,7 @@
   // ------------------------------------------------------------------ set-up
   H.init = function () {
     var e = H.el = {};
-    ['hud', 'cross', 'hitmark', 'dmgDir', 'aware', 'awS1', 'awS2', 'nades', 'tl', 'objective', 'objMark', 'alert', 'card', 'bl', 'minimap', 'stealthTag', 'feed', 'br', 'wName', 'wIcon', 'wAmmo', 'wMag', 'wRes', 'wThrow', 'wThrowI', 'wThrowN', 'wLoad', 'speed', 'prompt', 'subs', 'callout', 'wheel', 'hurt', 'tUse'].forEach(function (id) { e[id] = $(id); });
+    ['hud', 'cross', 'hitmark', 'dmgDir', 'aware', 'heads', 'nades', 'tl', 'objective', 'objMark', 'alert', 'card', 'bl', 'minimap', 'stealthTag', 'feed', 'br', 'wName', 'wIcon', 'wAmmo', 'wMag', 'wRes', 'wThrow', 'wThrowI', 'wThrowN', 'wLoad', 'speed', 'prompt', 'subs', 'callout', 'wheel', 'hurt', 'tUse'].forEach(function (id) { e[id] = $(id); });
     H.mm = e.minimap.getContext('2d');
     window.addEventListener('resize', measure); measure();
     // the hit marker pops (scales in, then fades): white for a hit, gold for a head shot, red for the last one
@@ -128,7 +128,7 @@
   }
   // canvas size for the map, and the corners the objective marker steps round
   function measure() {
-    H._rects = null;
+    H._rects = H._subRect = null;
     var cv = H.el.minimap, c = parseFloat(getComputedStyle(cv).width) || 160, k = (RP.uiScale || 1) * Math.min(2, window.devicePixelRatio || 1), S = Math.round(c * k);
     if (cv.width !== S) cv.width = cv.height = S;
     H.mmK = S / c;
@@ -140,7 +140,7 @@
     H.obj = { text: '', sub: '', hintT: 0, swapT: 0, next: null };
     ['on', 'new', 'done', 'calm'].forEach(function (c) { cls(e.objective, c, false); });
     cls(e.card, 'on', false); cls(e.callout, 'on', false); cls(e.alert, 'on', false);
-    H.cardT = H.callT = H.lostT = 0; H.calls = []; H._al = 0; H.interact = null; H.hurtK = 0; H._wKey = null; H.lastAction = 0; H.hpLag = null; H.span = null;
+    H.cardT = H.callT = H.lostT = 0; H.calls = []; H._al = 0; H.interact = null; H.hurtK = 0; H._wKey = null; H.lastAction = 0; H.hpLag = null; H.span = null; H.awT = -9;
     H.wheelPick = {}; if (H.wheelOn) H.closeWheel(false);
   };
 
@@ -172,6 +172,7 @@
     cls(c, 'on', true); H.cardT = secs || 5;
   };
   function renderSubs() {
+    H._subRect = null;
     H.el.subs.innerHTML = H.subs.map(function (s) {
       var i = s.text.indexOf(': '), who = i > 0 && i < 18 ? s.text.slice(0, i) : '';
       return '<div>' + (who ? '<b>' + esc(again(who)) + '</b>' + esc(again(s.text.slice(i + 2))) : esc(again(s.text))) + '</div>';
@@ -353,6 +354,7 @@
       var pr = '';
       if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
       else if (H.interact) pr = keyCap('interact') + esc(H.interact);
+      else if (d.melee && RP.AI.squad.brawl) pr = keyCap('fire') + t('Strike') + keyCap('jump') + t('Dodge');
       else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + t('Leave cover') + (p.cover && p.cover.low ? keyCap('jump') + t('Vault') : '');
       else if (!d.melee && !p.reload && inv.mag === 0 && inv.reserve > 0) pr = keyCap('reload') + t('Reload');
       if (pr && H._pr !== pr) { H._pr = pr; e.prompt.innerHTML = pr; }
@@ -370,7 +372,7 @@
     var ch = false;
     for (i = H.subs.length - 1; i >= 0; i--) { H.subs[i].t -= dt; if (H.subs[i].t <= 0) { H.subs.splice(i, 1); ch = true; } }
     if (ch) renderSubs();
-    alertRow(A, dt); marker(p); awareness(p, A); grenades(p);
+    alertRow(A, dt); marker(p); awareness(p); heads(p); grenades(p);
     // ---- what is under the crosshair (for the red one)
     H._xt = (H._xt || 0) + dt;
     if (showX && H._xt > 0.1) {
@@ -381,7 +383,7 @@
       H.blocked = false;
       if (p.model && p.model.userData.muzzle && !d.proj) {
         var ap = RP.Cam.aimPoint(r, 300), mz = p.model.userData.muzzle.getWorldPosition(_mz), L = ap.distanceTo(mz);
-        if (L > 1.5) { var dv = _md.subVectors(ap, mz).divideScalar(L), wh = RP.W.ray(mz.x, mz.y, mz.z, dv.x, dv.y, dv.z, L - 0.6, { noWater: true }); H.blocked = !!(wh && wh.t < 40); }
+        if (L > 1.5) { var dv = _md.subVectors(ap, mz).divideScalar(L), wh = RP.W.ray(mz.x, mz.y, mz.z, dv.x, dv.y, dv.z, L - 0.6, RP.Combat.yours); H.blocked = !!(wh && wh.t < 40); }
       }
     }
   };
@@ -395,6 +397,7 @@
   }
   // Where the objective is: a gold diamond over it with the distance; off screen it waits at the edge with a pointer the
   // way to go, stepping round whatever is in the corners. Hidden once you are there and through a scope, faint while aiming.
+  function room(r) { var ui = RP.uiScale || 1; return [r.left - 22 * ui, r.top - 30 * ui, r.right + 22 * ui, r.bottom + 16 * ui]; }   // the diamond has its distance under it
   function marker(p) {
     var ob = RP.G.objPos, om = H.el.objMark, on = false;
     if (ob && p.alive && !RP.G.over && !RP.Cam.scoped) {
@@ -411,11 +414,13 @@
         var x = sw / 2 + ox, y = sh / 2 + oy;
         if (H._inCar !== !!p.vehicle) { H._inCar = !!p.vehicle; H._rects = null; }
         if (!H._rects) {   // measured once per window size and objective
-          H._rects = (RP.touch ? ['tl', 'bl', 'tWheel', 'tPause'] : ['tl', 'bl', 'br']).concat(p.vehicle ? 'speed' : []).map(function (id) { var r = $(id).getBoundingClientRect(); return [r.left - 16, r.top - 16, r.right + 16, r.bottom + 34]; });
+          H._rects = (RP.touch ? ['tl', 'bl', 'tWheel', 'tPause'] : ['tl', 'bl', 'br']).concat(p.vehicle ? 'speed' : []).map(function (id) { var r = $(id).getBoundingClientRect(); return room(r); });
           if (RP.touch) { var bk = 246 * (parseFloat(getComputedStyle(document.body).getPropertyValue('--k')) || 1); H._rects.push([sw - bk, sh - bk, sw + 99, sh + 99]); }   // the thumb's buttons
         }
-        for (var i = 0; i < H._rects.length; i++) {
-          var q = H._rects[i]; if (x < q[0] || x > q[2] || y < q[1] || y > q[3]) continue;
+        // and round the words somebody is saying, whenever they change
+        if (!H._subRect) { var sb = H.el.subs, s0 = sb.firstChild, u = [1e9, 0, 0, 0]; for (; s0; s0 = s0.nextSibling) { var sr = s0.getBoundingClientRect(); u = [Math.min(u[0], sr.left), u[1] || sr.top, Math.max(u[2], sr.right), sr.bottom]; } H._subRect = room({ left: u[0], top: u[1], right: u[2], bottom: u[3] }); }
+        for (var i = 0; i <= H._rects.length; i++) {
+          var q = H._rects[i] || H._subRect; if (x < q[0] || x > q[2] || y < q[1] || y > q[3]) continue;
           var up = y - q[1], dn = q[3] - y, lf = x - q[0], rt = q[2] - x; if (q[1] < mg) up = 1e9; if (q[3] > sh - mg) dn = 1e9; if (q[0] < mg) lf = 1e9; if (q[2] > sw - mg) rt = 1e9;
           var m = Math.min(up, dn, lf, rt); if (m === up) y = q[1]; else if (m === dn) y = q[3]; else if (m === lf) x = q[0]; else x = q[2];
         }
@@ -426,16 +431,48 @@
     }
     cls(om, 'on', on);
   }
-  // the guard nearest to noticing you: an eye on a ring round the middle, on the side they are on, filling as they grow sure
-  function awareness(p, A) {
-    var aw = 0, ag = null, e = H.el; RP.G.guards.forEach(function (g) { if (g.alive && g.state !== 'combat' && g.aware > aw) { aw = g.aware; ag = g; } });
-    var on = aw > 0.05 && A.level === 0 && ag;
-    css(e.aware, 'opacity', on ? Math.min(1, 0.35 + aw * 1.2).toFixed(2) : '0');
-    if (!on) return;
-    var k = Math.min(1, aw).toFixed(3), aa = Math.atan2(ag.pos.x - p.pos.x, ag.pos.z - p.pos.z) - RP.Cam.yaw;
-    css(e.aware, '--a', (-aa * DEG).toFixed(1) + 'deg');
-    if (H._awk !== k) { H._awk = k; e.awS1.setAttribute('offset', k); e.awS2.setAttribute('offset', k); }
-    cls(e.aware, 'hot', aw > 0.75);
+  // those nearest to noticing you, three at most: an eye on a ring round the middle, on the side each is on, filling as he grows
+  // sure. (Somebody already out looking for you starts from sure enough: his eye fills from there.)
+  // On a phone they stand in a row above the crosshair, make way for a line shown there, and a small screen puts the goal's
+  // small print away meanwhile (class noticed): the two would lie on top of each other.
+  var _aw = [], _at = [];
+  function apart(v, gap) { for (var k = 0; k < 2; k++) for (var i = 0; i < _at.length; i++) if (Math.abs(v - _at[i]) < gap) v = _at[i] + (v < _at[i] ? -gap : gap); _at.push(v); return v; }   // (two eyes never on top of each other)
+  function awareness(p) {
+    var box = H.el.aware, n = 0; _aw.length = _at.length = 0;
+    if (p.alive && !RP.G.over && !(RP.touch && H.callT > 0)) RP.G.guards.forEach(function (g) { if (!g.alive || g.down || g.ghost || g.state === 'combat') return; g._k = g.state === 'search' ? (g.aware - 0.3) / 0.7 : g.aware; if (g._k > 0.05) _aw.push(g); });
+    if (_aw.length > 1) _aw.sort(function (a, b) { return b._k - a._k; });
+    for (; n < 3 && n < _aw.length; n++) {
+      var g = _aw[n], d = box.children[n], k = Math.min(1, g._k).toFixed(2);
+      if (!d) {
+        d = document.createElement('div'); box.appendChild(d);
+        d.innerHTML = '<b></b><svg viewBox="0 0 44 28" width="44" height="28"><defs><linearGradient id="awG' + n + '" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8c547"/><stop offset="0" stop-color="rgba(16,22,36,.6)"/></linearGradient></defs><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z" fill="url(#awG' + n + ')" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="14" r="4.4" fill="#fff"/></svg>';
+        d._s = d.getElementsByTagName('stop');
+      }
+      css(d, 'opacity', (Math.min(1, 0.35 + g._k * 1.2) * (n ? 0.8 : 1)).toFixed(2)); 
+      var a = -M.wrap(Math.atan2(g.pos.x - p.pos.x, g.pos.z - p.pos.z) - RP.Cam.yaw);
+      if (RP.touch) { css(d, '--x', apart(Math.sin(a) * 84, 44).toFixed(0) + 'px'); css(d, '--p', (a * DEG).toFixed(1) + 'deg'); } else css(d, '--a', apart(a * DEG, 22).toFixed(1) + 'deg');
+      if (d._k !== k) { d._k = k; d._s[0].setAttribute('offset', k); d._s[1].setAttribute('offset', k); }
+      cls(d, 'hot', g._k > 0.75);
+    }
+    if (n) H.awT = RP.G.time; cls(H.el.hud, 'noticed', H.awT >= 0 && Math.abs(RP.G.time - H.awT) < 0.8);
+    for (; n < box.children.length; n++) css(box.children[n], 'opacity', '0');
+  }
+  // over the head of a guard in view: what he is about to do that you can still do something about
+  function heads(p) {
+    var box = H.el.heads, n = 0, cam = RP.R.camera, ui = RP.uiScale || 1, L = RP.G.guards;
+    if (p.alive && !RP.G.over && !RP.Cam.scoped) for (var i = 0; i < L.length && n < 5; i++) {
+      var g = L[i]; if (!g.alive || g.down || g.ghost) continue;
+      var blow = g.blow && !g.blow.done ? M.clamp(g.blow.t / g.blow.h, 0, 1) : -1, call = g.callT > 0, ask = g.state === 'suspicious';
+      if ((blow < 0 && !call && !ask) || g.pos.distanceTo(p.pos) > 45) continue;
+      g.actor.head(_om); _om.y += blow < 0 ? 0.3 : 0.05; _om.applyMatrix4(cam.matrixWorldInverse); if (_om.z > -0.3) continue;
+      _om.applyMatrix4(cam.projectionMatrix); if (Math.abs(_om.x) > 1 || Math.abs(_om.y) > 0.96) continue;
+      var d = box.children[n]; if (!d) { d = document.createElement('div'); d.innerHTML = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="18"/></svg><b></b>'; box.appendChild(d); }
+      n++; css(d, 'transform', 'translate(' + ((_om.x * 0.5 + 0.5) * window.innerWidth / ui).toFixed(1) + 'px,' + ((0.5 - _om.y * 0.5) * window.innerHeight / ui).toFixed(1) + 'px)');
+      cls(d, 'blow', blow >= 0); cls(d, 'call', blow < 0 && call); css(d, 'opacity', '1');
+      if (blow >= 0) css(d.firstChild, 'transform', 'scale(' + (1.7 - blow * 0.95).toFixed(2) + ')');
+      else { css(d.firstChild, 'transform', 'rotate(-90deg)'); txt(d.lastChild, call ? '!' : '?'); if (call) css(d.firstChild.lastChild, 'stroke-dashoffset', (113.1 * (1 - M.clamp(g.callT / (g.callT0 || 1.6), 0, 1))).toFixed(1)); }
+    }
+    for (; n < box.children.length; n++) css(box.children[n], 'opacity', '0');
   }
   // a live grenade near enough to hurt: an icon the way it lies, blinking faster as its fuse runs down
   function grenades(p) {

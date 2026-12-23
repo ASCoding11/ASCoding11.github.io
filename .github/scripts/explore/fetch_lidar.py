@@ -1,8 +1,9 @@
-# fetch_lidar.py SURVEY PLACE_lidar.npz lon0 lat0 x0 x1 y0 y1 : step 2. Downloads the laser points in a box round lon0,lat0 (metres
+# fetch_lidar.py SURVEY PLACE_lidar.npz lon0 lat0 x0 x1 y0 y1 [depth] : step 2. Downloads the laser points in a box round lon0,lat0 (metres
 # east and north of it) from the US Geological Survey's public store (usgs.entwine.io lists the surveys; the data is public domain).
+# With a depth it takes only the coarsest levels: enough for the land far beyond the edge (far.py).
 import sys,json,math,io,numpy as np,laspy,urllib.request,ssl,time
 from concurrent.futures import ThreadPoolExecutor
-name,out=sys.argv[1:3]; lon0,lat0,x0,x1,y0,y1=[float(v) for v in sys.argv[3:9]]
+name,out=sys.argv[1:3]; lon0,lat0,x0,x1,y0,y1=[float(v) for v in sys.argv[3:9]]; deep=int(sys.argv[9]) if len(sys.argv)>9 else 99
 U=f'https://s3-us-west-2.amazonaws.com/usgs-lidar-public/{name}/'
 R=6378137.0; mx=R*math.radians(lon0); my=R*math.log(math.tan(math.pi/4+math.radians(lat0)/2)); k=1/math.cos(math.radians(lat0))
 bx=[mx+x0*k,mx+x1*k,my+y0*k,my+y1*k]
@@ -20,7 +21,7 @@ def walk(rootkey):
     h=json.loads(get('ept-hierarchy/%d-%d-%d-%d.json'%rootkey)); sub=[]
     for ks,c in h.items():
         key=tuple(int(v) for v in ks.split('-'))
-        if not hit(key): continue
+        if not hit(key) or key[0]>deep: continue
         if c==-1:
             if key!=rootkey: sub.append(key)
         elif c>0: nodes[key]=c

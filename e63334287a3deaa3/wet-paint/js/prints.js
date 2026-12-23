@@ -15,7 +15,7 @@
 (function () {
   'use strict';
   if (window.WP_LOCKED) return;
-  var T = THREE, WP = window.WP, MAX = 160, FADE = 15, WET = 34, STEP = 0.4, SIDE = 0.1, L = 0.2, W = 0.1, Y = 0.036;
+  var T = THREE, WP = window.WP, MAX = 160, FADE = 15, WET = 34, STEP = 0.4, SIDE = 0.1, L = 0.2, W = 0.1, Y = 0.036, BIG = 1.35, BIG_UNDER = 560;      // BIG: on a phone held upright they would be too small to notice
   // one shoe, heel at the bottom: a light middle in the paint's colour and a dark rim, so that it stands out by brightness alone, on a dark floor and on a light one, for somebody who can't tell the colours apart
   function shape() {
     var c = document.createElement('canvas'), g; c.width = 64; c.height = 128; g = c.getContext('2d'); [['#1c1216', 0], ['#ffffff', 10]].forEach(function (q) { g.fillStyle = q[0]; g.beginPath(); g.ellipse(32, 42, 28 - q[1], 40 - q[1], 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(32, 106, 21 - q[1], 20 - q[1], 0, 0, 7); g.fill(); }); return new T.CanvasTexture(c);
@@ -30,9 +30,9 @@
       list.push({ x: x, z: z, fx: fx, fz: fz, age: 0, who: p, c: s.c, k: Math.min(1, s.left / 8) });
     }
     function draw() {
-      var n = list.length, i, j, q, a, b; mesh.visible = n > 0; geo.setDrawRange(0, n * 6); if (!n) return;
+      var n = list.length, i, j, q, a, b, big = window.innerWidth < BIG_UNDER ? BIG : 1; mesh.visible = n > 0; geo.setDrawRange(0, n * 6); if (!n) return;
       for (i = 0; i < n; i++) {
-        q = list[i]; for (j = 0; j < 4; j++) { a = j === 1 || j === 2 ? W : -W; b = j > 1 ? L : -L; pos[i * 12 + j * 3] = q.x + q.fx * b + q.fz * a; pos[i * 12 + j * 3 + 1] = Y; pos[i * 12 + j * 3 + 2] = q.z + q.fz * b - q.fx * a; col[i * 16 + j * 4] = q.c.r; col[i * 16 + j * 4 + 1] = q.c.g; col[i * 16 + j * 4 + 2] = q.c.b; col[i * 16 + j * 4 + 3] = 0.95 * q.k * Math.min(1, (1 - q.age / FADE) * 1.6); }
+        q = list[i]; for (j = 0; j < 4; j++) { a = (j === 1 || j === 2 ? W : -W) * big; b = (j > 1 ? L : -L) * big; pos[i * 12 + j * 3] = q.x + q.fx * b + q.fz * a; pos[i * 12 + j * 3 + 1] = Y; pos[i * 12 + j * 3 + 2] = q.z + q.fz * b - q.fx * a; col[i * 16 + j * 4] = q.c.r; col[i * 16 + j * 4 + 1] = q.c.g; col[i * 16 + j * 4 + 2] = q.c.b; col[i * 16 + j * 4 + 3] = 0.95 * q.k * Math.min(1, (1 - q.age / FADE) * 1.6); }
       }
       geo.attributes.position.needsUpdate = geo.attributes.color.needsUpdate = true;
     }

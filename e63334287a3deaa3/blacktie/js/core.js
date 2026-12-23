@@ -42,9 +42,10 @@
     dodgeTime: 0.38, dodgeSpeed: 5.2, dodgeCooldown: 0.55,
     // health
     maxHealth: 100, maxArmour: 100,
-    regenTo: 0.5,              // regenerates up to half health only
+    regenTo: 0.5,              // regenerates up to half health only while anybody is fighting you
     regenDelay: 5,             // s after the last hit
     regenRate: 6,              // hp/s
+    calmDelay: 3, calmRate: 16,   // with nobody fighting you: all of it, and faster
     // camera
     camDist: 3.1, camHeight: 1.62, camShoulder: 0.62, camFov: 62,
     aimDist: 1.55, aimShoulder: 0.58, aimFov: 46, aimHeight: 1.7,   // (high enough to look over the arms at the gun)
@@ -130,7 +131,7 @@
   RP.DIFF = {
     easy:   { react: 1.5, acc: 0.6, aggr: 0.7, hp: 0.8, aware: 0.75, dmgTaken: 0.6 },
     normal: { react: 1.0, acc: 1.0, aggr: 1.0, hp: 1.0, aware: 1.0, dmgTaken: 1.0 },
-    hard:   { react: 0.7, acc: 1.3, aggr: 1.3, hp: 1.2, aware: 1.25, dmgTaken: 1.35 }
+    hard:   { react: 0.75, acc: 1.2, aggr: 1.3, hp: 1, aware: 1.25, dmgTaken: 1.2 }
   };
   RP.diff = function () { return RP.DIFF[RP.settings.difficulty] || RP.DIFF.normal; };
 

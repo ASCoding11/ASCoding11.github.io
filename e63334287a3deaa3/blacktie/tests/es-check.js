@@ -94,7 +94,7 @@ async function tour(b, size, name) {
   // pause, both ends of a mission, a job's end
   await p.evaluate(() => { const t = window.__RP__; RP.HUD.closeWheel(false); t.start('chase'); t.step(20); t.press('pause', true); t.step(1); t.press('pause', false); }); await look('pause', true);
   await p.evaluate(() => { document.getElementById('pMap').click(); }); await look('map', true); await p.evaluate(() => document.getElementById('mapBack').click());
-  await p.evaluate(() => { const t = window.__RP__; document.getElementById('pQuit').click(); t.start('villa'); const m = RP.G.mission; m.step = 2; RP.G.player.pos.set(-178, 3, 84); t.step(80); }); await look('results', true);
+  await p.evaluate(() => { const t = window.__RP__; document.getElementById('pQuit').click(); document.getElementById('pYes').click(); t.start('villa'); const m = RP.G.mission; m.step = 2; RP.G.player.pos.set(-178, 3, 84); t.step(80); }); await look('results', true);
   await p.evaluate(() => { const t = window.__RP__; t.start('piazza'); RP.emit('playerDead'); t.step(180); }); await look('failed', true);
   await p.evaluate(() => { const t = window.__RP__; t.start('job-hold'); RP.G.mission.held = 6; RP.emit('playerDead'); t.step(180); }); await look('job over', true);
   // the Locker: each look of each kind
@@ -110,7 +110,7 @@ run({
     // ---- the code: what is given to RP.t, to the HUD and to the page, and every other string that reads like a sentence
     const found = new Map(), lit = "'(?:[^'\\\\\\n]|\\\\.)*'", say = s => (0, eval)(s);
     const NOT = /^(Escape|Space|Enter|Tab|Barlow|Arrow|Key[A-Z]|Digit|Shift(Left|Right)|Control|Alt|Bracket|Minus|Equal|Mouse\d|Spine|Head$|Hair$|Upper|Lower|Not|Bad|BUTTON|SELECT|A$|M\d|THREE|Chest$|(Door|Car) gun$)/;   // (keys, bones, and two guns nobody is told the name of)
-    ['main', 'hud', 'map', 'jobs', 'goals', 'missions', 'ai', 'items', 'vehicles', 'heli', 'player', 'combat', 'weapons'].forEach(f => {
+    ['main', 'hud', 'map', 'jobs', 'goals', 'missions', 'ai', 'guards', 'items', 'vehicles', 'heli', 'player', 'combat', 'weapons'].forEach(f => {
       const t = fs.readFileSync(path.join(JS, f + '.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/.*$/gm, '$1'); let m;
       const put = s => { s = s.replace(/^Radio:\s*/, '').trim(); if (/[A-Za-z]{2}/.test(s)) found.set(s, f); };
       for (const re of [new RegExp('\\b(?:RP\\.)?t\\((?:[\\w.!= ()|]+\\? )?(' + lit + ')(?: : (' + lit + '))?', 'g'), new RegExp("emit\\('(?:sub|toast|callout)', (" + lit + ')', 'g'), new RegExp('textContent = (' + lit + ')', 'g'), new RegExp('interactable\\((' + lit + ')', 'g')]) while ((m = re.exec(t))) [m[1], m[2]].forEach(s => { if (s) put(say(s)); });
@@ -149,7 +149,7 @@ run({
     const keys = await p.evaluate(() => { const B = l => document.querySelector('#settings [data-l=' + l + ']'), go = k => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, bubbles: true, cancelable: true })); B('en').focus(); go('ArrowRight'); const o = [document.activeElement === B('es'), document.documentElement.lang]; go('ArrowDown'); return o.concat(document.activeElement.name || document.activeElement.className); });
     ok(keys[0] && keys[1] === 'es' && keys[2] === 'quality', 'arrows change the language, down goes on to the next setting', keys);
     // played in Spanish: the save has ids and numbers in it, no words
-    const saved = await p.evaluate(() => { const t = window.__RP__; document.getElementById('setBack').click(); document.getElementById('pQuit').click(); t.start('job-hold'); RP.G.mission.held = 6; RP.Run.record(RP.G.mission.def, 6); RP.emit('playerDead'); t.step(180); const md = RP.Jobs.medal(RP.G.mission.def, 6); t.start('villa'); RP.G.player.pos.set(-171, 20.4, 8); t.step(4); RP.saveSettings(); const o = []; [localStorage, sessionStorage].forEach(S => { for (let i = 0; i < S.length; i++) o.push(S.key(i) + '=' + S.getItem(S.key(i))); }); return [md, o.filter(x => /^blacktie/.test(x))]; });
+    const saved = await p.evaluate(() => { const t = window.__RP__; document.getElementById('setBack').click(); document.getElementById('pQuit').click(); document.getElementById('pYes').click(); t.start('job-hold'); RP.G.mission.held = 6; RP.Run.record(RP.G.mission.def, 6); RP.emit('playerDead'); t.step(180); const md = RP.Jobs.medal(RP.G.mission.def, 6); t.start('villa'); RP.G.player.pos.set(-171, 20.4, 8); t.step(4); RP.saveSettings(); const o = []; [localStorage, sessionStorage].forEach(S => { for (let i = 0; i < S.length; i++) o.push(S.key(i) + '=' + S.getItem(S.key(i))); }); return [md, o.filter(x => /^blacktie/.test(x))]; });
     ok(saved[0] === 'Silver' && saved[1].length >= 3 && !saved[1].some(x => /[áéíóúñ¡¿]|Oro|Plata|Bronce|Luz|Fantasma/i.test(x)), 'nothing translated is saved', saved);
     await p.context().close();
   },

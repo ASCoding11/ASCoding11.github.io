@@ -15,17 +15,19 @@
     const put = (i, j, v) => { const k = i * 100003 + j, a = hash.get(k); if (a) a.push(v); else hash.set(k, [v]); };
     for (let n = 0; n < solid.length; n += 4) { const x0 = solid[n], y0 = solid[n + 1], x1 = solid[n + 2], y1 = solid[n + 3], a = Math.floor(Math.min(x0, x1) / HASH - 0.1), b = Math.floor(Math.max(x0, x1) / HASH + 0.1), c = Math.floor(Math.min(y0, y1) / HASH - 0.1), d = Math.floor(Math.max(y0, y1) / HASH + 0.1); for (let i = a; i <= b; i++) for (let j = c; j <= d; j++) put(i, j, n); }
     const trees = W.trees.list.slice(0, W.trees.surveyed); trees.forEach((e, i) => { if (e.k !== 3) put(Math.floor(e.x / HASH), Math.floor(-e.z / HASH), -1 - i); });
-    function push(x, y) {   // out of whatever is being walked into
+    const solidH = W.built.solidH;
+    function push(x, y, z) {   // out of whatever is being walked into; z: how high the feet are
+      const f = z === undefined ? h : z;
       for (let pass = 0; pass < 3; pass++) {
         let hit = false; const ci = Math.floor(x / HASH), cj = Math.floor(y / HASH);
         for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) { const a = hash.get(i * 100003 + j); if (!a) continue; for (const n of a) {
-          let px, py, r = BODY; if (n < 0) { const e = trees[-1 - n]; px = e.x; py = -e.z; r += 0.3 * e.sw; } else { const x0 = solid[n], y0 = solid[n + 1], dx = solid[n + 2] - x0, dy = solid[n + 3] - y0, t = clamp(((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy || 1), 0, 1); px = x0 + dx * t; py = y0 + dy * t; }
+          let px, py, r = BODY; if (n < 0) { const e = trees[-1 - n]; px = e.x; py = -e.z; r += 0.3 * e.sw; } else { if (solidH && (f + 1.5 < solidH[n / 2] || f + 0.45 > solidH[n / 2 + 1])) continue; const x0 = solid[n], y0 = solid[n + 1], dx = solid[n + 2] - x0, dy = solid[n + 3] - y0, t = clamp(((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy || 1), 0, 1); px = x0 + dx * t; py = y0 + dy * t; }
           const ex = x - px, ey = y - py, d = Math.hypot(ex, ey); if (d >= r || d < 1e-6) continue; x = px + ex / d * r; y = py + ey / d * r; hit = true;
         } } if (!hit) break;
       }
       return [x, y];
     }
-    A.put = (x, y, yaw, pitch) => { flight = null; [A.x, A.y] = push(x, y); A.yaw = tyaw = yaw; A.pitch = tpitch = pitch || 0; h = W.floor(A.x, A.y); A.z = h + EYE; vx = vy = vz = 0; A.fly = false; place(); };
+    A.put = (x, y, yaw, pitch, z) => { flight = null; h = W.floor(x, y, z); [A.x, A.y] = push(x, y); A.yaw = tyaw = yaw; A.pitch = tpitch = pitch || 0; h = W.floor(A.x, A.y, z); A.z = h + EYE; vx = vy = vz = 0; A.fly = false; place(); };
     const place = () => { cam.position.set(A.x, A.z, -A.y); cam.rotation.set(A.pitch, -A.yaw, 0); };
     // a slow flight along a few points, each [x, y, height above the ground] looking at another, for looking at a sight
     A.glide = (from, at, secs, done) => { flight = { p: from.map(q => new G.THREE.Vector3(q[0], W.ground(q[0], q[1]) + q[2], -q[1])), a: at.map(q => new G.THREE.Vector3(q[0], W.ground(q[0], q[1]) + q[2], -q[1])), t: 0, secs, done }; flight.cp = new G.THREE.CatmullRomCurve3(flight.p, false, 'centripetal'); flight.ca = flight.a.length > 1 ? new G.THREE.CatmullRomCurve3(flight.a, false, 'centripetal') : null; };
@@ -36,7 +38,7 @@
     const typing = e => e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
     const kd = e => { if (typing(e) || e.ctrlKey || e.metaKey || e.altKey) return; const k = code[e.code]; if (k && A.on) { keys[k] = true; e.preventDefault(); } if (A.on && e.code === 'KeyF' && !e.repeat) A.toggleFly(); }, ku = e => { const k = code[e.code]; if (k) keys[k] = false; }, clear = () => { for (const k in keys) keys[k] = false; touch.mx = touch.my = 0; };
     D.addEventListener('keydown', kd); D.addEventListener('keyup', ku); G.addEventListener('blur', clear);
-    A.toggleFly = () => { A.fly = !A.fly; vz = A.fly ? 5 : 0; opts.onFly && opts.onFly(A.fly); };
+    A.toggleFly = () => { A.fly = !A.fly; if (!A.fly) h = W.floor(A.x, A.y, A.z - EYE + 0.4); vz = A.fly ? 5 : 0; opts.onFly && opts.onFly(A.fly); };
     const turn = (dx, dy, k) => { tyaw += dx * k * A.sens; tpitch = clamp(tpitch - dy * k * A.sens, -1.5, 1.5); };
     let drag = null;
     stage.addEventListener('click', () => { if (A.on && !A.touch && D.pointerLockElement !== stage && stage.requestPointerLock) { const p = stage.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } });
@@ -53,7 +55,7 @@
     A.press = (k, v) => { keys[k] = v; }; A.face = (yaw, pitch) => { A.yaw = tyaw = yaw; if (pitch !== undefined) A.pitch = tpitch = pitch; };
 
     A.step = dt => {
-      if (flight) { const f = flight; f.t = Math.min(1, f.t + dt / f.secs); const e = f.t * f.t * (3 - 2 * f.t), p = f.cp.getPoint(e), a = f.ca ? f.ca.getPoint(e) : f.a[0]; const dx = a.x - p.x, dy = a.y - p.y, dz = a.z - p.z; A.x = p.x; A.y = -p.z; A.z = p.y; A.yaw = tyaw = Math.atan2(dx, -dz); A.pitch = tpitch = Math.atan2(dy, Math.hypot(dx, dz)); place(); if (f.t >= 1) { flight = null; h = W.floor(A.x, A.y); if (f.done) f.done(); } return; }
+      if (flight) { const f = flight; f.t = Math.min(1, f.t + dt / f.secs); const e = f.t * f.t * (3 - 2 * f.t), p = f.cp.getPoint(e), a = f.ca ? f.ca.getPoint(e) : f.a[0]; const dx = a.x - p.x, dy = a.y - p.y, dz = a.z - p.z; A.x = p.x; A.y = -p.z; A.z = p.y; A.yaw = tyaw = Math.atan2(dx, -dz); A.pitch = tpitch = Math.atan2(dy, Math.hypot(dx, dz)); place(); if (f.t >= 1) { flight = null; h = W.floor(A.x, A.y, A.z - EYE); if (f.done) f.done(); } return; }
       let f = 0, s = 0, u = 0, run = keys.run || touch.run; if (A.on) { f = (keys.f ? 1 : 0) - (keys.b ? 1 : 0) + touch.my; s = (keys.r ? 1 : 0) - (keys.l ? 1 : 0) + touch.mx; u = (keys.up ? 1 : 0) - (keys.dn ? 1 : 0); tyaw += ((keys.tr ? 1 : 0) - (keys.tl ? 1 : 0)) * dt * 1.7; }
       const pads = A.on && navigator.getGamepads ? navigator.getGamepads() : []; for (const p of pads) if (p && p.connected && p.axes.length > 3) { const z = v => Math.abs(v) < 0.16 ? 0 : v; s += z(p.axes[0]); f -= z(p.axes[1]); tyaw += z(p.axes[2]) * dt * 2.4; tpitch = clamp(tpitch - z(p.axes[3]) * dt * 1.8, -1.5, 1.5); if (p.buttons[7] && p.buttons[7].pressed) run = true; if (A.fly) u += (p.buttons[0] && p.buttons[0].pressed ? 1 : 0) - (p.buttons[1] && p.buttons[1].pressed ? 1 : 0); break; }
       const l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l; }
@@ -63,13 +65,14 @@
         const w = W.place.world; A.x = clamp(A.x, w[0] - 60, w[1] + 60); A.y = clamp(A.y, w[2] - 60, w[3] + 60); A.z = clamp(A.z, W.ground(A.x, A.y) + 1.2, W.ground(A.x, A.y) + 260); A.speed = 0;
       } else {
         const v = run ? 6.4 : 2.15, a = 1 - Math.exp(-dt * 9); vx += ((sy * f + cy * s) * v - vx) * a; vy += ((cy * f - sy * s) * v - vy) * a; const x0 = A.x, y0 = A.y, n = Math.max(1, Math.ceil(Math.hypot(vx, vy) * dt / 0.25)); for (let i = 0; i < n; i++) [A.x, A.y] = push(A.x + vx * dt / n, A.y + vy * dt / n);
-        const w = W.place.world; A.x = clamp(A.x, w[0] + 12, w[1] - 12); A.y = clamp(A.y, w[2] + 12, w[3] - 12); const moved = Math.hypot(A.x - x0, A.y - y0); A.speed = dt > 0 ? moved / dt : 0; A.dist += moved; h += (W.floor(A.x, A.y) - h) * (1 - Math.exp(-dt * 14)); bob += moved * (run ? 1.9 : 3.3);
+        if (W.deep(A.x, A.y) && !W.deep(x0, y0)) { A.x = x0; A.y = y0; vx = vy = 0; }
+        const w = W.place.world; A.x = clamp(A.x, w[0] + 12, w[1] - 12); A.y = clamp(A.y, w[2] + 12, w[3] - 12); const moved = Math.hypot(A.x - x0, A.y - y0); A.speed = dt > 0 ? moved / dt : 0; A.dist += moved; h += (W.floor(A.x, A.y, h) - h) * (1 - Math.exp(-dt * 14)); bob += moved * (run ? 1.9 : 3.3);
         const b = A.still ? 0 : Math.min(1, A.speed / 2) * (run ? 0.034 : 0.02), goal = h + EYE + Math.sin(bob * 2) * b; A.z = A.z > goal + 0.6 ? A.z - Math.min(A.z - goal, dt * 26) : goal; if (Math.floor(bob / Math.PI) !== A.stepNo) { A.stepNo = Math.floor(bob / Math.PI); if (A.speed > 0.4 && opts.onStep) opts.onStep(A.x, A.y, run); }
       }
       if (Math.abs(cam.fov - A.fov) > 0.05) { cam.fov += (A.fov - cam.fov) * Math.min(1, dt * 12); cam.updateProjectionMatrix(); }
       place();
     };
-    A.collide = push;
+    A.collide = push; A.feet = () => A.fly ? A.z - EYE : h;
     A.dispose = () => { D.removeEventListener('keydown', kd); D.removeEventListener('keyup', ku); };
   };
 })(window);

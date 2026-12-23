@@ -75,6 +75,15 @@
     return add({ kind: kind, g: g, rest: true, t: 0 });
   };
 
+  // every other man in body armour leaves a plate of it beside him (a quarter of a full set): a reason to go forward
+  var plates = 0;
+  RP.on('guardDown', function (g) {
+    if (!g.ty || !(g.ty.armour > 0) || plates++ % 2) return;
+    var L = IT.list.filter(function (it) { return it.amount && !it.gone; }), x = g.pos.x, z = g.pos.z, y = g.pos.y; if (L.length > 5) remove(L[0]);
+    for (var k = 0; k < 8; k++) { var a = g.yaw + 1.57 + k * 0.785, st = W.navOk(g.pos.x + Math.sin(a) * 0.9, g.pos.z + Math.cos(a) * 0.9) && W.ground(g.pos.x + Math.sin(a) * 0.9, g.pos.z + Math.cos(a) * 0.9, g.pos.y + 0.6); if (st && Math.abs(st.y - g.pos.y) < 0.5) { x = g.pos.x + Math.sin(a) * 0.9; z = g.pos.z + Math.cos(a) * 0.9; y = st.y; break; } }
+    var it = IT.pickup('armour', x, z, y); it.amount = 25; it.g.scale.setScalar(0.72);
+  });
+
   // ---- inventory rules
   IT.slotOf = function (p, cat) {
     for (var id in p.inv) { var d = WP.DEFS[id]; if (d && d.cat === cat && !d.unarmed) return id; }
@@ -103,9 +112,11 @@
     if (it.mods) e.mods = it.mods;
     RP.emit('toast', RP.t('Picked up {w}', { w: RP.t(d.name) })); RP.Audio.mech('holster', p.pos);
     remove(it);
-    // grab it from the ground
-    if (p.actor && p.state === 'move') { p.actor.move('pickup'); p.pickT = 0.55; }
-    if (p.cur === 'fists' && d.cat !== 'throw') RP.Player.equip(p, it.id);
+    // grab it from the ground; in the middle of a fist fight it only goes into the kit (a gun lying where a man fell used to
+    // jump into your hands and end the fight)
+    var fight = RP.AI.squad && RP.AI.squad.brawl;
+    if (p.actor && p.state === 'move' && !fight) { p.actor.move('pickup'); p.pickT = 0.55; }
+    if (p.cur === 'fists' && d.cat !== 'throw' && !fight) RP.Player.equip(p, it.id);
     if (d.cat === 'throw') p.throwId = it.id;
     RP.emit('inventory', p);
   }
@@ -140,7 +151,7 @@
       if (!d.rest) {
         d.vy -= GRAV * dt; d.g.position.y += d.vy * dt; d.g.rotation.x += d.sx * dt;
         var gy = W.ground(d.g.position.x, d.g.position.z, d.g.position.y + 0.4).y + 0.02;
-        if (d.g.position.y <= gy) { d.g.position.y = gy; d.rest = true; d.g.rotation.set(Math.PI / 2, d.g.rotation.y, 0); RP.Audio.mech && RP.Audio.mech('shell', d.g.position); }
+        if (d.g.position.y <= gy) { d.g.position.y = gy; d.rest = true; d.g.rotation.set(Math.PI / 2, d.g.rotation.y, 0); RP.Audio.mech('clink', d.g.position); }
       }
       if (d.t > 20) { d.g.parent && d.g.parent.remove(d.g); d.gone = true; }
     }
@@ -208,7 +219,7 @@
       remove(it); return;
     }
     if (it.kind === 'health') { if (p.hp >= TU.maxHealth) return; p.hp = Math.min(TU.maxHealth, p.hp + 50); RP.emit('toast', '+ Health'); }
-    if (it.kind === 'armour') { if (p.armour >= TU.maxArmour) return; p.armour = TU.maxArmour; RP.emit('toast', '+ Armour'); }
+    if (it.kind === 'armour') { if (p.armour >= TU.maxArmour) return; p.armour = Math.min(TU.maxArmour, p.armour + (it.amount || TU.maxArmour)); RP.emit('toast', '+ Armour'); }
     if (it.kind === 'ammo') { Object.keys(p.inv).forEach(function (id) { var d = WP.DEFS[id]; if (d.reserve && d.cat !== 'throw') p.inv[id].reserve = Math.min(d.reserve * 2, p.inv[id].reserve + Math.ceil(d.mag * 2)); }); RP.emit('toast', '+ Ammo'); }
     RP.Audio.ui('ok'); remove(it);
   }
@@ -223,7 +234,7 @@
     var lie = gy + 0.03;
     if (g.position.y <= lie) {
       g.position.y = lie;
-      if (Math.abs(v.y) > 1.2) { v.y = -v.y * 0.25; v.x *= 0.5; v.z *= 0.5; it.spin.multiplyScalar(0.4); RP.Audio.step && RP.Audio.step('metal', g.position, 0.5); }
+      if (Math.abs(v.y) > 1.2) { v.y = -v.y * 0.25; v.x *= 0.5; v.z *= 0.5; it.spin.multiplyScalar(0.4); RP.Audio.mech('clink', g.position, 0.6); }
       else {
         v.set(0, 0, 0); it.spin.set(0, 0, 0);
         // lie on the side the gun is turned towards
