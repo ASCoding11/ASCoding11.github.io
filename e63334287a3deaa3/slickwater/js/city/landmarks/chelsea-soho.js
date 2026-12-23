@@ -43,8 +43,8 @@
   function body(k, r) {
     var F = r[9].filter(function (v, i) { return i % 2 === 0; }), P = r[3], n = P.length / 2, i, w = r[5] === 'i' ? null : 'sh' + r[6], H = r[4]; k.at(); V.body(k, P, H, { fronts: F, par: 0.35, s: w ? w + 'P' : undefined });
     for (i = 0; i < n; i++) if (F.indexOf(i) < 0) { var j = (i + 1) % n, a = P[i * 2], b = P[i * 2 + 1], c = P[j * 2], d = P[j * 2 + 1], q = Math.hypot(c - a, d - b), e = 0.03; if (q > 9) k.wall(a + (d - b) / q * e, b - (c - a) / q * e, c + (d - b) / q * e, d - (c - a) / q * e, 1, H - 0.5, (w || 'shdeep') + 'K', { fl: r[8] }); }
-    r[11].forEach(function (u) { k.prism(u[1], H, u[0], 'shdeepP'); k.cap(u[1], u[0], 'vTar'); });
-    if (r[8] > 4 && hash(r[0]) % 4 === 0) { var x = 0, z = 0; for (i = 0; i < n; i++) { x += P[i * 2] / n; z += P[i * 2 + 1] / n; } if (n === 4 && !r[11].length) D.tank(k, x, z, H + 0.1, 1.6); }
+    r[11].forEach(function (u) { k.prism(u[1], u[2] === 0 ? 0 : Math.max(H, u[2]) - 0.1, u[0], (w || 'shdeep') + (u[2] === 0 && u[0] > 6.5 ? 'K' : 'P'), { fl: Math.max(1, Math.round(u[0] / 4.2)) }); k.cap(u[1], u[0], 'vTar'); });   // (foot 0: a lower wing behind the house)
+    if (r[8] > 4 && hash(r[0]) % 4 === 0) { var x = 0, z = 0; for (i = 0; i < n; i++) { x += P[i * 2] / n; z += P[i * 2 + 1] / n; } if (n === 4 && !r[11].some(function (u) { return u[2] !== 0; })) D.tank(k, x, z, H + 0.1, 1.6); }
   }
   function shell(k, r) {
     if (r[5] === 'l') return V.loft.shell(k, loft(r)); body(k, r);

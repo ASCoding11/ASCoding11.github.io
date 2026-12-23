@@ -135,7 +135,7 @@
   L.add('mall33', {
     x: 197, z: 1002, local: true, near: 200, high: 40, cut: [[172.8, 1002.4, 4], [190.3, 1037.3, 2]],
     shell: function (k) {
-      var B = [135.6, 971.4, 251, 971.4, 257.7, 984, 257.7, 1032, 135.6, 1032]; k.prism(B, 0, 7.4, 'mlShop', { fl: 1 }); k.prism(B, 7.4, 47.4, 'ml'); k.cap(B, 47.4, 'gravel'); [7.2, 47].forEach(function (y) { D.band(k, B, y, 'mlP', 0.4); }); k.prism([143.2, 978.6, 235.9, 978.6, 235.9, 1024.7, 143.2, 1024.7], 47.4, 54, 'mlP', { top: 'gravel' }); k.box(215, 1001, 28, 13, 54, 55.4, 'poGlass');
+      var B = [135.6, 971.4, 251, 971.4, 257.7, 984, 257.7, 1032, 135.6, 1032]; k.prism(B, 0, 7.4, 'mlShop', { fl: 1 }); k.prism(B, 7.4, 47.4, 'ml'); k.cap(B, 47.4, 'gravel'); [7.2, 47].forEach(function (y) { D.band(k, B, y, 'mlP', 0.4); }); k.prism([137.2, 974, 252, 974, 252, 1029.6, 137.2, 1029.6], 47.4, 51.7, 'mlP', { top: 'gravel' }); k.prism([143.2, 978.6, 235.9, 978.6, 235.9, 1024.7, 143.2, 1024.7], 51.7, 58, 'mlP', { top: 'gravel' }); k.box(215, 1001, 28, 13, 58, 59.4, 'poGlass');
       k.at(257.7, 1002, PI / 2); k.box(0, 0.35, 22, 0.8, 10, 44, 'ml', { e: 0 }); [-11, 11].forEach(function (x) { k.box(x, 0.7, 0.5, 1.2, 7.4, 49, 'neonB', { plain: true }); }); D.text(k, 'MALL', 13.4, 45, 1, 5, 'neonB', { up: true, t: 1, gap: 1 }); k.box(13.4, 0.5, 5, 0.8, 18.6, 46.4, 'black', { plain: true }); k.at();
       k.box(191.2, 1040.2, 4.8, 17.4, 14, 25, 'copper', { top: 'copper', under: true }); k.solid(196.6, 1001.7, 61, 30.3, 0, 47);   // the old copper bridge over 32nd Street
     },
