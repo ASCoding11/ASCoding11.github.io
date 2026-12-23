@@ -228,7 +228,7 @@
   // may c go in at the end of lane c.q[i]? dist: metres from the bumper to the stop line
   function ask(c, i, dist) {
     var p = c.q[i], k = c.q[i + 1], got = [], j = i, m; if (!k) return 'exit';
-    for (m = 0; m < p.cars.length; m++) { var f = p.cars[m]; if (f !== c && (i || f.s > c.s) && !f.holds.length) return 'queue'; }      // (first those in front)
+    for (m = 0; m < p.cars.length; m++) { var f = p.cars[m]; if (f !== c && (i || f.s > c.s) && !f.holds.length && !(Math.abs(f.lat - c.lat) > 2.3)) return 'queue'; }      // (first those in front)
     if (p.ctl === 'lights' && !snug(c, p) && c.fear <= 0 && !c.v.siren && !(c.shoo > 0)) { var s = R().signal(p.node, p.e, G.time); if (s === 'stop') return 'light'; if (s === 'amber' && dist > c.sp * c.sp / (2 * 3.4)) return 'light'; }
     if (p.ctl === 'stop' && !p.tight && c.fear <= 0 && c.halted !== p) { if (dist < 1.6 && c.sp < 0.5) { c.halted = p; } return 'stop'; }
     // junctions that belong together are taken in one go
@@ -263,17 +263,18 @@
     c.at = why; if (c.go > 0) { c.go -= dt; if (q[1] && c.p.kind !== 1 && !c.p.plain) { enter(c, q[1]); why = ''; a = Math.max(a, 1); } }
     // what is in the way
     var range = 9 + v * 2.6, to = c.lt; scan(c, to, range, null); var hg = hit.g, hv = hit.v, ho = hit.o; c.gap = hg; c.lead = hv; c.before = ho;
-    if (ho) { var b = idm(c, hg, hv, ho.man ? 1.7 : A.gap); if (b < a) { a = b; if (v < 2) why = ho.car && ho.car.st === 0 && !ho.car.task ? 'queue' : 'block'; } }
+    if (ho) { var b = idm(c, hg, hv, ho.man ? 1.7 : !ho.car && hv < 0.3 && ho.ref && !ho.ref.driver && c.p.kind !== 1 && c.p.stop - c.s > 14 ? 6.5 : A.gap); if (b < a) { a = b; if (v < 2) why = ho.car && ho.car.st === 0 && !ho.car.task ? 'queue' : 'block'; } }
     // something that stands there and isn't waiting for anything: round it
     if (ho && hv < 0.6 && hg < 22 && (!ho.car || ho.car.task || ho.car.st || ho.car.why === 'block') && !(why === 'light')) {
       c.block += dt; if (c.block > A.honk && v < 1.5 && (c.honkT -= dt) <= 0 && ho.car !== c) { honk(c, ho.man ? 0.2 : 0.45); c.honkT = rnd(2.5, 7); }
       if (c.task && !c.task.on && c.block > 4) { c.task = null; c.lt = 0; }   // (its place is taken: never mind)
       if (!c.task && (!ho.man || c.block > A.dodge * 1.6) && !(c.p.kind === 1)) if (!shift(c, -1, true) && !shift(c, 1, true) && c.block > (ho.car && !ho.car.task ? 5 : 0.8)) around(c, ho);
     } else if (!ho || hv > 1) { c.block = Math.max(0, c.block - dt * 2); }
-    if (c.lt && !c.task && c.give <= 0) { scan(c, 0, 9 + c.hl, null); if (!hit.o && c.p.kind !== 1) c.lt = 0; }
-    if (c.give > 0 && !c.p.kind) { c.lt = Math.min(1.3, edge(c, 1)); } 
+    var hm = home(c); if (c.lt !== hm && !c.task && (c.give <= 0 || hm)) { scan(c, hm, 9 + c.hl, null); if (!hit.o && c.p.kind !== 1) c.lt = hm; }
+    if (c.give > 0 && !c.p.kind && !hm) { c.lt = Math.min(1.3, edge(c, 1)); } 
     // a slower car ahead, or a lane that suits them better: change
-    if (c.p.kind !== 1 && !c.task && c.p.of > 1 && Math.abs(c.lat) < 0.4 && (c.swapT -= dt) < 0) { c.swapT = rnd(2, 5); if (ho && hv < c.top * 0.7 && hg < 28 && why !== 'light' && c.p.stop - c.s > 30 || Math.random() < 0.05) if (!shift(c, Math.random() < 0.5 ? -1 : 1)) c.swapT = 1; }
+    if (c.kind === 'bus' && c.p.kind !== 1 && !c.task) { if (c.p.rank < c.p.of - 1 && Math.abs(c.lat) < 0.4 && (c.swapT -= dt) < 0) c.swapT = shift(c, 1) ? 4 : 1; }   // (a bus belongs by the kerb)
+    else if (c.p.kind !== 1 && !c.task && c.p.of > 1 && Math.abs(c.lat) < 0.4 && (c.swapT -= dt) < 0) { c.swapT = rnd(2, 5); if (ho && hv < c.top * 0.7 && hg < 28 && why !== 'light' && c.p.stop - c.s > 30 || Math.random() < 0.05) if (!shift(c, Math.random() < 0.5 ? -1 : 1)) c.swapT = 1; }
     if (c.task) a = Math.min(a, chore(c, dt));
     c.held = Math.abs(c.lt - c.lat) > 0.05 && beside(c, c.lt > c.lat ? 1 : -1);
     // standing about: whose fault it is, and since when
@@ -316,6 +317,11 @@
   function honk(c, len) { c.v.honk = G.time; if (RP.Audio && RP.Audio.horn && c.near < 90) RP.Audio.horn(c.v.pos, len, Math.random() < 0.3); }
 
   // ------------------------------------------------------------------ cabs that pull over, vans that stop to unload
+  // where a car keeps within its lane when nothing is in the way, metres to the right: 0, but a bus takes the bus lane beside the lane by the kerb
+  function red(p) {
+    if (p.red != null) return p.red; p.red = 0; var o = p.kind === 0 && p.rank === p.of - 1 && RP.Paint && RP.Paint.of(p.e); if (o) o.B.forEach(function (b) { if ((b[0] === 20 || b[0] === 25) && b[3] === p.dir) { var d = b[1] * p.dir - p.off; if (d > 1.5 && d < 5.5) p.red = d; } }); return p.red;
+  }
+  function home(c) { if (c.kind !== 'bus') return 0; var p = c.p, k = c.q[1]; if (p.kind === 1) return p.turn > -0.45 && p.turn < 0.45 ? red(p.to) : 0; return k && Math.abs(k.turn) > 0.45 && p.stop - c.s < 45 ? 0 : red(p); }
   function chore(c, dt) {
     var t = c.task, g = t.s - c.s; if (c.p !== t.p) { c.task = null; c.lt = 0; return A.acc; } if (g < 26) c.lt = t.lat; if (g > 0.4 && !t.on) return barrier(c, g);
     if (c.sp < 0.3) { t.on = true; t.t -= dt; if (t.then) { t.then(c); t.then = null; } if (t.t <= 0) { c.task = null; c.lt = 0; c.swapT = 1; } } return -3;
@@ -335,7 +341,7 @@
     while (c.s > c.p.L && c.q.length > 1) { gone(c.p, c); c.s -= c.p.L; c.q.shift(); c.last = c.p; c.p = c.q[0]; c.p.cars.push(c); c.lat *= 1; if (c.p.kind !== 1) { c.halted = null; c.lineT = 1e9; } if (c.task && c.task.p !== c.p) { c.task = null; c.lt = 0; } }
     if (c.s > c.p.L) { c.s = c.p.L; c.sp = 0; }
     if (c.holds.length && c.s > c.hl + 0.3) { for (var i = c.holds.length - 1; i >= 0; i--) if (c.q.indexOf(c.holds[i]) < 0) free(c, c.holds[i]); }
-    var r = (0.05 + 0.3 * ds / Math.max(dt, 1e-3)) * dt, l0 = c.lat; if (c.p.kind === 1 && c.lt) c.lt = 0; if (c.sp > 0.15 && !c.held) c.lat += M.clamp(c.lt - c.lat, -Math.min(r, 1.9 * dt), Math.min(r, 1.9 * dt)); place(c, dt, ds, ds > 1e-4 ? (c.lat - l0) / ds : 0);
+    var r = (0.05 + 0.3 * ds / Math.max(dt, 1e-3)) * dt, l0 = c.lat; if (c.p.kind === 1) c.lt = home(c); if (c.sp > 0.15 && !c.held) c.lat += M.clamp(c.lt - c.lat, -Math.min(r, 1.9 * dt), Math.min(r, 1.9 * dt)); place(c, dt, ds, ds > 1e-4 ? (c.lat - l0) / ds : 0);
   }
   var _q = { x: 0, y: 0, z: 0, yaw: 0, slope: 0 };
   function NEW() { return !!RP.Vehicles.place; }                 // (the Cars part's vehicles: v.rail, v.owner, V.place)
@@ -432,7 +438,7 @@
   X.want = function () { var f = G.focus, h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), n = A.many[RP.R && RP.R.qname || 'medium'] || 36; if (RP.touch) n = Math.min(n, 18); var a = X.district(f.x, f.z), r = X.rest(); if (r) d *= h > 5 && h < 10 ? 0.6 : r === 2 ? 0.85 : 0.95; if (r && a === 'finance') d *= 0.55; return Math.round(n * d * AREA[a] * X.density / 1.1); };
   function choose(p) {
     var a = X.district(p.X[0], p.Z[0]), m = X.MIX[p.e.kind === 'highway' || p.e.kind === 'deck' ? 'fast' : a], t = 0, k, h = hour(), r = X.rest(); var w = {};
-    for (k in m) if (kind(k) && !(RP.Cars && RP.Cars.has && !RP.Cars.has(kind(k)))) { w[k] = m[k]; if ((k === 'bus' || k === 'tour') && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; w[k] *= moment(k, a, h, r); if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
+    for (k in m) if (kind(k) && !(RP.Cars && RP.Cars.has && !RP.Cars.has(kind(k)))) { w[k] = m[k]; if ((k === 'bus' || k === 'tour') && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; if (k === 'bus') w[k] *= p.rank === p.of - 1 ? p.of : 0; w[k] *= moment(k, a, h, r); if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
   }
   // is the spot on the screen? 0 not, 1 it is. Buildings hide what is behind them
   var cam = { x: 0, y: 1.7, z: 0, fx: 0, fz: -1, tan: 1.2, flat: false };

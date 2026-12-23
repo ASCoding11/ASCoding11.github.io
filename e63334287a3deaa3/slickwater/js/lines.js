@@ -62,7 +62,7 @@
   }
   X.init = function () {
     tex = new T.DataTexture(data, W, H * ROWS, T.RedFormat, T.UnsignedByteType); tex.minFilter = T.LinearMipmapLinearFilter; tex.magFilter = T.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = 4; tex.unpackAlignment = 1; tex.needsUpdate = true;
-    var m = new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); m.name = 'bus boards'; m.customProgramCacheKey = function () { return 'gb-lines'; };
+    var m = new T.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); m.name = 'bus boards'; m.customProgramCacheKey = function () { return 'gb-lines'; };
     m.onBeforeCompile = function (s) {
       s.uniforms.uT = { value: tex }; s.uniforms.uOn = X.on; s.vertexShader = 'attribute float aRow; varying vec2 vB; flat varying float vR;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vB = uv; vR = aRow; { vec3 o = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz; transformed += normal * clamp(0.006 + (distance(o, cameraPosition) - 14.0) * 0.0016, 0.006, 0.045); }');
       s.fragmentShader = 'uniform sampler2D uT; uniform float uOn; varying vec2 vB; flat varying float vR;\n' + s.fragmentShader.replace('#include <color_fragment>', [
