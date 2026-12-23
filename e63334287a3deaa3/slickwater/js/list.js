@@ -46,6 +46,7 @@
       city/subway
       city/paint
       city/props
+      city/dining
       city/fronts
       city/park
       city/medians
@@ -69,7 +70,9 @@
       city/parks/memorial
       city/parks/through
       city/parks/piers
-      city/parks/eastriver`,
+      city/parks/eastriver
+      city/parks/hills
+      city/parks/upper`,
 
     landmarks: `
       city/landmarks
@@ -117,9 +120,15 @@
       city/landmarks/chelsealofts
       city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
+      city/landmarks/sohofronts
+      city/landmarks/chelsea-soho
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
+      city/landmarks/villagesown
+      city/landmarks/villagesleftdata
+      city/landmarks/villagesleft
+      city/landmarks/chelsea-own
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
@@ -133,12 +142,15 @@
       city/landmarks/mideast-towersdata
       city/landmarks/mideast-towers
       city/landmarks/mideast-small
+      city/landmarks/mideast-reg
+      city/landmarks/mideast-tudor
       city/landmarks/walls`,
 
     sound: `
       audio
       citysound
       placesound
+      passers
       motor
       music
       radio
@@ -176,6 +188,7 @@
       combat
       shore
       inside
+      escape
       player
       camera
       ai
@@ -204,6 +217,7 @@
       rooms/loan
       rooms/records
       rooms/law
+      rooms/tailor
       es/rooms`,
 
     yards: `
@@ -225,6 +239,7 @@
       sets/under
       sets/wedding
       city/yards
+      city/rooftops
       city/edges
       city/play
       es/yards`,
@@ -256,8 +271,12 @@
       story/lines/sights
       story/lines/bounties
       story/lines/favours
+      story/lines/strangers
       story/kit
+      story/points
       story/tower
+      story/tram
+      story/cctv
       story/m01
       story/m02
       story/m03
@@ -282,6 +301,7 @@
       story/sights
       story/bounties
       story/favours
+      story/strangers
       story/street
       story/recap
       es/story`,

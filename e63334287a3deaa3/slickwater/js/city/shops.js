@@ -197,19 +197,29 @@
     TALL = h.tall.map(function (t, i) { return { i: i, kinds: String(t[0]).split(','), areas: String(t[1]).split(','), style: S.STYLE[t[2]], c: t[3].map(S.hex), w: t[4] }; });
   }
   function upstairs(kind, area, d) {   // a sign for a trade one flight up
-    var h = S.head(), l = h.ups[kind]; if (!l) { l = hand[kind] && (hand[kind][area] || hand[kind]['*']); return l ? l[Math.floor(d * l.length)] : null; }
+    var h = S.head(), l = h.own && h.own[area] && h.own[area][kind] || h.ups[kind]; if (!l || !l.length) {   // (names in Hangul only in Koreatown)
+      l = hand[kind] && (hand[kind][area] || hand[kind]['*']); return l ? l[Math.floor(d * l.length)] : null; }
     var id = l[Math.floor(d * l.length)], g = h.signs[id], c = g[2].map(S.hex); return { s: id, style: S.STYLE[g[1]], small: g[4], ground: c[0], ink: c[1], second: c[2] || c[1], hours: kind === 'karaoke' ? [14, 28] : [9, 20] };
   }
   var WORDS = { tsq: 0.5, hk: 0.3, j47: 0.55, '34': 0.35, garment: 0.15, whole: 0.3, stm: 0 };
   var TALL = null, ALIAS = { cafe: 'coffee', deli: 'bodega', shoes: 'shoes', super: 'supermarket', roast: 'roastmeat', rest: 'italian', gourmet: 'steak' };
   function pk(c) { return c[0] + c[1] * 256 + c[2] * 65536; }
 
+  var EAT = /^(rest|cafe|bar|pizza|diner|chinese|korean|sushi|fast|indian|bakery|roast|juice|deli)$/;
+  // which shops of a front have tables on the sidewalk by the City's licences (RP.Dining.walk): the points are some metres off, so each goes to the nearest place to eat
+  function seats(t, f, X0, Z0) {
+    var o = {}, i, j; if (!t.walk) { t.walk = []; for (i = -1; i < 2; i++) for (j = -1; j < 2; j++) RP.Dining.walk({ x0: t.x0 + i * 256, z0: t.z0 + j * 256 }).forEach(function (p) { if (p.x > t.x0 - 12 && p.x < t.x0 + 268 && p.z > t.z0 - 12 && p.z < t.z0 + 268) t.walk.push(p); }); }
+    t.walk.forEach(function (p) {
+      var a = p.x - X0, b = p.z - Z0, u = a * f.dx + b * f.dz, n = a * f.nx + b * f.nz, best = 9, k = -1; if (n > 4 || n < -4 || u < -3 || u > f.L + 3) return;
+      f.shops.forEach(function (s, m) { if (!s.k || !EAT.test(s.K.name)) return; var d = Math.max(0, s.at * f.cw - u, u - (s.at + s.c) * f.cw); if (d < best) { best = d; k = m; } }); if (k >= 0) o[k] = 1;
+    }); return o;
+  }
   function work(t, f, out) {   // one front: its signs into out.s, its things into out.th
     var n = f.shops.length, r = function (i) { return S.rnd(f.id * 53 + 977, i); }, X0 = t.x0 + 128 + f.x, Z0 = t.z0 + 128 + f.z, yaw = Math.atan2(f.nx, f.nz), area = f.areas[0], B = new Uint8Array(t.wallBuf), wf = f.wall * 32, iron = f.iron, sd = iron ? 0 : B[wf + 18], fh = iron ? 4 : B[wf + 20] * 0.02 + 2, C = RP.City, shed = !iron && f.H > 16 && f.L > 7 && !(B[wf + 19] & 128) && RP.Fronts.shed(t, f.b, sd), i, esc = false;
     for (i = f.wall; i < f.wall + f.n; i++) if (B[i * 32 + 23] & 32) esc = true;
-    var up = f.gh + 0.5, china = CHINA[area] || f.areas[1] === 'ct', kt = area === 'kt', used = [], held = [], mk = area === 'stm' && X0 > 1243 && X0 < 1377;   // mk: St Mark's from Third to Second, where villagesmore.js hangs its own upright signs and puts out its own racks
+    var walk = RP.Dining && RP.Dining.walk ? seats(t, f, X0, Z0) : null, up = f.gh + 0.5, china = CHINA[area] || f.areas[1] === 'ct', kt = area === 'kt', used = [], held = [], mk = area === 'stm' && X0 > 1243 && X0 < 1377, fifth = f.areas.indexOf('fifth') >= 0, mad = f.areas.indexOf('mad') >= 0;   // mk: St Mark's from Third to Second, where villagesmore.js hangs its own upright signs and puts out its own racks
       // held: where something stands along the front
-    if (iron) glass(f, X0, Z0, yaw, out, held);
+    if (iron) glass(f, X0, Z0, yaw, out, held); if (f.cellar) held.push([1.25, 1.7]);   // (V.cellar, villagehouse.js: steel doors in the sidewalk)
     function at(u, o) { return [X0 + f.dx * u + f.nx * o, Z0 + f.dz * u + f.nz * o]; }
     function sign(u, o, y, w, h, d, ty, cell, cols, hrs, turn, dice) { var p = at(u, o); out.s.push(p[0], y, p[1], yaw + (turn || 0), w, h, d, ty, cell[0], cell[1], cell[2], cell[3], cell[4], cell[5], hrs[0], hrs[1], pk(cols[0]), pk(cols[1]), pk(cols[2]), dice || 0); }
     function clear(u, d, w) { for (var a = -1; a <= 1; a++) for (var k = 0.7; k <= d + 0.01; k += 0.6) { var p = at(u + a * w, k), v = C.kind(p[0], p[1]); if (k < 1 && RP.Rooms && RP.Rooms.front(p[0], p[1]) || v !== 1 && v !== 6 && v !== 3 && !(v === 255 && k < 1) || k > 1.1 && C.height(p[0], p[1]) > 1) return false; } return true; }
@@ -221,16 +231,16 @@
       if (shed) {   // the name again on the scaffold's front
         if (sg && sw > 3 && q(1) < 0.8) { var hh = Math.min(0.72, sw * 0.8 / (8 * wide + 0.6)); sign(mid, 2.75, 3.27, hh * 8 * wide + 0.35, hh * 1.05, 0.03, 0, line(s, hh * 0.92), cols, s.hours); } return;
       }
-      if (!w) return; var pa = w[0], awn = false; if (sg && sg[1] === 'a') pa = 0.95; if (area === 'fifth' || area === 'mad') pa = Math.max(pa, 0.3); if (K === 'deli' && (area === 'les' || area === 'eastv' || area === 'har')) pa = 0.85; if (china) pa *= 0.5;
+      if (!w) return; var pa = w[0], awn = false; if (sg && sg[1] === 'a') pa = 0.95; if (fifth) pa = Math.max(pa, 0.3); if (mad) pa = Math.max(pa, 0.8); if (K === 'deli' && (area === 'les' || area === 'eastv' || area === 'har')) pa = 0.85; if (china) pa *= 0.5;
       if (iron) { pa *= 0.3; if (sg && s.k > 2) { var ih = Math.min(0.36, (sw - 0.7) / (8 * wide + 0.4)); if (ih > 0.12) sign(mid, 0.03, f.gh - 0.70, ih * 8 * wide + 0.4, 0.38, 0.05, 0, line(s, ih), ironCols(iron.c), s.hours); } }   // its name on the iron beam over the columns
-      // SoHo's banners: cloth between two poles, over the sidewalk, the name running down it
-      if (iron && sg && wide < 0.9 && f.H > 12 && /clothes|boutique|shoes|gallery|furniture|cosmetics|leather|optician/.test(K) && q(14) < 0.5) {
+      // SoHo's banners, and those of Fifth and Madison: cloth between two poles, over the sidewalk, the name running down it
+      if ((iron || fifth || mad && q(16) < 0.6) && !esc && sg && wide < 0.9 && f.H > 12 && /clothes|boutique|shoes|gallery|furniture|cosmetics|leather|optician/.test(K) && q(14) < 0.5) {
         var fu = u0 + (q(15) < 0.5 ? 0.35 : sw - 0.35), fh2 = Math.min(0.5, 3.2 / (8 * wide + 0.5)), fl = fh2 * (8 * wide + 0.5), fy = f.gh + 0.45, pole = [[46, 47, 47], [46, 47, 47], [46, 47, 47]], bare = [0, 0, -1, 0, 1, 1];
         if (fh2 > 0.2 && Math.abs(fu - f.L / 2) > 2.3 && used.every(function (e) { return Math.abs(e - fu) > 3; }) && clear(fu, 1.3, 0.2)) { used.push(fu); sign(fu, 0.62, fy, 0.72, fl, 0.03, 1, upright(s.s, s.style === 7 ? 0 : s.style & 7, fh2, Math.floor(s.s / 128)), cols, s.hours, PI / 2); [fy - 0.03, fy + fl].forEach(function (y) { sign(fu, 0.52, y, 1.04, 0.035, 0.035, 1, bare, pole, s.hours, PI / 2); }); }
       }
       // ---- an awning. With its name on the slope it hangs where the board was; a dear shop has plain canvas over the glass and keeps its letters
       if (q(2) < pa && sw > 2 && f.gh > 3 && clear(mid, 1.3, sw * 0.4)) {
-        var plain = s.posh || s.mode === 2 && q(3) < 0.6 || !sg, top = plain ? sy0 + 0.04 : sy1 + 0.04, drop = plain ? 0.85 : Math.max(sH + 0.28, 1.0), v = 0.22, dep = plain ? 0.95 : 1.05 + q(4) * 0.35; if (top - drop < 2.25) drop = top - 2.25;
+        var plain = (s.posh || s.mode === 2 && q(3) < 0.6) && !(mad && sg && sy0 < 2.85) || !sg, top = plain ? sy0 + 0.04 : sy1 + 0.04, drop = plain ? 0.85 : Math.max(sH + 0.28, 1.0), v = 0.22, dep = plain ? 0.95 : 1.05 + q(4) * 0.35; if (top - drop < 2.25) drop = top - 2.25;
         if (drop > 0.6) {
           awn = true; var cv = plain ? s.front && q(5) < 0.6 ? s.front : CANVAS[Math.floor(q(6) * 8)] : s.ground, sl = Math.sqrt((drop - v) * (drop - v) + dep * dep), aw = sw - (plain ? 2 * pier : 0.12), lh = plain || !sg ? 0.2 : Math.min(sl * 0.78, aw * 0.92 / (8 * wide)), inkV = plain && sg, light = (cv[0] + cv[1] + cv[2]) / 3 > 120;
           var cell = sg ? line(s, inkV ? Math.min(0.17, aw * 0.8 / (8 * wide)) : lh) : [0, 0, -1, 0, 1, 1]; cell[3] = cell[3] - s.style + (plain ? 0 : sg[1] === 'a' || s.style === 1 ? 1 : 0); if (plain) cell[3] &= 31;
@@ -248,10 +258,11 @@
       if (K === 'chinese' && china && q(12) < 0.45 && !awn) [0.18, 0.82].forEach(function (e) { var p = at(u0 + sw * e, 0); out.th.push({ m: 'slantern', x: p[0], y: sy0 + 0.1, z: p[1] }); });
       if (area === 'meat' && !awn && f.H < 26 && q(13) < 0.75) { var c0 = Math.max(1, Math.floor(sw / 3)); for (i = 0; i < c0; i++) { var e = mid + (i - (c0 - 1) / 2) * 3; if (clear(e, 2.6, 1.3)) { var pp = at(e, 0); out.th.push({ m: 'ssteel', x: pp[0], y: Math.max(2.75, sy0 - 0.04), z: pp[1], s: 1 }); } } }
       // ---- what is put out in front, between the door and the shop's ends
+      var cafe = walk && walk[k];
       var door = u0 + pier + 0.55 + s.door * Math.max(0, sw - 2 * pier - 1.1), zones = [[u0 + pier + 0.05, door - 0.65], [door + 0.65, u0 + sw - pier - 0.05]].sort(function (a, b) { return (b[1] - b[0]) - (a[1] - a[0]); });
-      (area === 'can' && STALLS[K] ? w[2].concat(CANAL) : w[2]).forEach(function (g, gi) {
-        var pr = g[1]; if (K === 'clothes' && !CHEAP[area]) return; if (s.posh && /rack|box|ice|fruit/.test(g[0])) pr *= 0.2; if (g[0] === 'stable1' && (area === 'li' || area === 'vil')) pr = 0.85; if (mk && g[0] !== 'bike' && !/easel/.test(g[0])) return; if (q(20 + gi) > pr) return;
-        var got = false, ov = /stall/.test(g[0]) ? pier : 0; zones.forEach(function (z, zi) {   // (a stall may stand in front of the piers too)
+      (cafe ? [[/cafe|bakery|pizza|juice|deli/.test(K) ? 'stable0' : 'stable1', 1, 1.7, 1.1, 1]].concat(w[2].filter(function (g) { return !/stable/.test(g[0]); })) : area === 'can' && STALLS[K] ? w[2].concat(CANAL) : (mad || fifth) && s.posh && !w[2].length && q(17) < 0.4 ? [['shedge', 1, 1.3, 0.5]] : w[2]).forEach(function (g, gi) {
+        var pr = g[1]; if (walk && /stable/.test(g[0]) && !cafe) pr = 0; if (K === 'clothes' && !CHEAP[area]) return; if (s.posh && /rack|box|ice|fruit/.test(g[0])) pr *= 0.2; if (g[0] === 'shedge' && (mad || fifth)) pr = 0.7; if (g[0] === 'stable1' && (area === 'li' || area === 'vil') && !walk) pr = 0.85; if (mk && g[0] !== 'bike' && !/easel/.test(g[0])) return; if (q(20 + gi) > pr) return;
+        var got = false, ov = /stall/.test(g[0]) ? pier : cafe && /stable/.test(g[0]) ? pier + 0.35 : 0; zones.forEach(function (z, zi) {   // (a stall or a licensed table may stand in front of the piers too)
           while (z[1] - z[0] + ov >= g[2] && (g[4] || !got)) {
             var over = Math.max(0, g[2] - (z[1] - z[0])), u = z[0] + g[2] / 2 - (zi === 0 && z[0] < mid && z[1] < door ? over : 0); z[0] += g[2] + 0.06; if (held.some(function (e) { return Math.abs(e[0] - u) < (e[1] + g[2]) / 2; })) continue; if (!clear(u, g[3] + 1.0, g[2] / 2)) break; var p = at(u, 0.03), m = g[0], id = Math.floor(z[0] * 7) + zi * 3;
             if (m === 'sfruit') m += (id % 3); else if (m === 'sflow') m += (id % 2);

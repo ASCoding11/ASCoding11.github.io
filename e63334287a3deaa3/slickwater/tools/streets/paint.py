@@ -10,7 +10,9 @@ the City's own survey. Elsewhere a one-way street's bike lane goes on the left o
   i: piece of street, x z: its middle (dm, to check that i still means the same), f r: its new lanes, pl pr: the middle of the parked cars on the left and right
   (0: none), all in cm to the right of its middle seen from a to b (as RP.Roads), bands: [kind, middle, width, way] with way 1: read by those who go from a to b, -1 from b to a, 0 both
   kinds: 0 white line, 1 dashed white, 2 double yellow, 17 wear, 20 red bus lane, 21 green bike lane, 22 buffer with stripes (the way says which way they lean),
-  23 bike lane without colour, 24 two-way green bike lane, 25 bus lane without colour, 27 bikes and cars share this lane"""
+  23 bike lane without colour, 24 two-way green bike lane, 25 bus lane without colour, 27 bikes and cars share this lane
+Then run tools/city/lanes.py: it moves the lanes that still lie beside their road (a middle line on a median) and writes them into both files.
+"""
 import collections, json, os, sys, urllib.parse, urllib.request
 import numpy as np, shapely, shapely.geometry as sg
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'city')); G = os.path.join(H, '..', '..', 'assets')

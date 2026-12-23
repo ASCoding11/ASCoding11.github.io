@@ -21,6 +21,7 @@
 
   K.mission({
     id: 'borrowed-time', num: 1, title: 'Borrowed Time', kind: 'story', who: 'jonah', giver: 'odell', at: 'pier36', needs: [], pay: 400,
+    people: ['nell', 'nym22', 'odell'],
     blurb: "It is Walter's funeral, and he wanted one last ride in his own car. His car is in the tow pound.",
     setup: function (mm) { mm.dirt = 0; mm.touched = false; lady(mm); K.person(mm, 'pete', PETE, 'guard', { calm: false }); },
     steps: [

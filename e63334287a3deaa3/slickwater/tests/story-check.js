@@ -6,7 +6,7 @@
  * What it can't tell: whether it's fun, whether walls are in the way, how guards fight. Play that.
  */
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), dir = path.join(__dirname, '..'), want = process.argv[2], loud = process.argv.includes('-v');
-const IDS = ['borrowed-time', 'lunch-rush', 'wedding-cake', 'slow-tail', 'golden-gull', 'shopping-list', 'keep-it-running', 'evidence', 'forty-seven', 'dust-to-dust', 'last-stop', 'safe-deposit', 'three-stories', 'closing-time', 'the-viewing', 'the-quiet-room', 'race-pete', 'race-river', 'race-dov', 'race-all', 'bounty-soup', 'bounty-chairs', 'bounty-umbrellas', 'bounty-tenor', 'favour-stamp', 'favour-tow', 'favour-door'];
+const IDS = ['borrowed-time', 'lunch-rush', 'wedding-cake', 'slow-tail', 'golden-gull', 'shopping-list', 'keep-it-running', 'evidence', 'forty-seven', 'dust-to-dust', 'last-stop', 'safe-deposit', 'three-stories', 'closing-time', 'the-viewing', 'the-quiet-room', 'race-pete', 'race-river', 'race-dov', 'race-all', 'bounty-soup', 'bounty-chairs', 'bounty-umbrellas', 'bounty-tenor', 'favour-stamp', 'favour-tow', 'favour-door', 'stranger-pages', 'stranger-corner', 'stranger-space', 'stranger-crown', 'stranger-kneel'];
 if (!want) {
   Promise.all(IDS.map(id => new Promise(ok => { let s = ''; const c = spawn(process.execPath, [__filename, id]); c.stdout.on('data', d => s += d); c.stderr.on('data', d => s += d); c.on('close', code => { console.log(s.trim()); ok(code); }); }))).then(r => { console.log(r.some(Boolean) ? 'FAILED' : 'all well'); process.exit(r.some(Boolean) ? 1 : 0); });
   return;
@@ -19,14 +19,15 @@ global.fetch = f => { const p = path.join(dir, f.split('?')[0]); return Promise.
 const load = f => (0, eval)(fs.readFileSync(path.join(dir, 'js', f + '.js'), 'utf8') + '\n//# sourceURL=' + f + '.js'); ['core', 'sys', 'places', 'city/roads'].forEach(load);
 if (process.env.GARAGE) { const g = process.env.GARAGE.split(',').map(Number); RP.PLACES.garage = { x: g[0], z: g[1], door: [g[2], g[3], g[4]], name: 'Garage' }; }   // GARAGE=x,z,doorx,doorz,yaw: what if it moves there
 const vec = (x, y, z) => ({ x, y, z, set(a, b, c) { this.x = a; this.y = b; this.z = c; return this; } }), G = RP.G; let said = [];
-RP.R = { scene: { add() {}, remove() {} } }; RP.In = { move: { x: 0, y: 0 }, keys: {}, down(a) { return !!this.keys[a]; }, pressed() { return false; } }; RP.HUD = { line: true, choice: true, meter() {} }; RP.Player = { give(p, id) { p.gun = id; } };
+RP.R = { scene: { add() {}, remove() {} } }; RP.In = { move: { x: 0, y: 0 }, keys: {}, down(a) { return !!this.keys[a]; }, pressed() { return false; } }; RP.HUD = { count() {}, line: true, choice: true, meter() {} }; RP.Player = { give(p, id) { p.gun = id; } };
 RP.Vehicles = {
   TYPES: { city: {} }, list: [], spawn(type, x, z, yaw, color, y) { const v = { type, pos: vec(x, y || 0, z), vel: vec(0, 0, 0), yaw, v: 0, hp: 100, color, dead: false, driver: null }; this.list.push(v); return v; }, remove(v) { this.list.splice(this.list.indexOf(v), 1); if (G.player.car === v) this.exit(G.player); },
   enter(p, v) { p.car = v; v.driver = p; return true; }, exit(p) { if (p.car) { p.car.driver = null; p.car = null; } }, paint(v, c) { v.color = c; }
 };
 const man = (team, at) => ({ team, actor: { dispose() {} }, pos: vec(at.x, at.y || 0, at.z), yaw: at.yaw || 0, alive: true, state: 'idle', hp: 100 });
-RP.AI = { spawnCiv(at) { const e = man('civ', at); G.ents.push(e); return e; }, spawnGuard(t, at) { const e = man('guard', at); G.ents.push(e); return e; }, alertGuard() {} }; G.guards = []; G.civilians = [];
-RP.writeSave = () => {}; load('talk'); fs.readdirSync(path.join(dir, 'js/story/lines')).forEach(f => load('story/lines/' + f.slice(0, -3))); load('story/kit'); load('story/tower'); fs.readdirSync(path.join(dir, 'js/story')).filter(f => /^(m\d+|races|sights|bounties|favours)\.js$/.test(f)).forEach(f => load('story/' + f.slice(0, -3)));
+const CAST = new Set(), NAMED = ['odell', 'nell', 'dov', 'fenn', 'hale', 'marlow', 'sentry', 'enforcer', 'marksman', 'elite', 'patrol', 'robber'];   // (bodies that have to be fetched)
+RP.AI = { spawnCiv(at, o) { if (o && o.body) CAST.add(o.body); else if (o && NAMED.includes(o.kind)) CAST.add(o.kind); const e = man('civ', at); G.ents.push(e); return e; }, spawnGuard(t, at, o) { if (NAMED.includes(t)) CAST.add(t); const e = man('guard', at); G.ents.push(e); return e; }, alertGuard() {} }; G.guards = []; G.civilians = [];
+RP.writeSave = () => {}; load('talk'); fs.readdirSync(path.join(dir, 'js/story/lines')).forEach(f => load('story/lines/' + f.slice(0, -3))); load('story/kit'); load('story/tower'); load('story/tram'); fs.readdirSync(path.join(dir, 'js/story')).filter(f => /^(m\d+|races|sights|bounties|favours|strangers)\.js$/.test(f)).forEach(f => load('story/' + f.slice(0, -3)));
 const K = RP.Story, T = RP.Talk, DT = 1 / 30; RP.on('line', l => { if (l) said.push(l); });
 function cars(dt) { for (const v of RP.Vehicles.list) { const c = v.ctl; if (!c) continue; if (c.brake > 0) v.v -= Math.sign(v.v) * Math.min(Math.abs(v.v), 9 * c.brake * dt); v.v += (c.throttle || 0) * 5 * dt; v.v *= 1 - 0.02 * dt; const r = Math.min(1.1, 7 / Math.max(4, Math.abs(v.v))); v.yaw += (c.steer || 0) * r * Math.min(1, Math.abs(v.v) / 3) * Math.sign(v.v || 1) * dt; v.vel.x = Math.sin(v.yaw) * v.v; v.vel.z = Math.cos(v.yaw) * v.v; v.pos.x += v.vel.x * dt; v.pos.z += v.vel.z * dt; v.pos.y = RP.Roads.deck(v.pos.x, v.pos.z, (v.pos.y || 0) + 1) || 0; } const p = G.player; if (p.car) { p.pos.set(p.car.pos.x, 0, p.car.pos.z); p.vel.set(p.car.vel.x, 0, p.car.vel.z); p.yaw = p.car.yaw; } }
 require('./story-bot.js'); const Bot = STORYBOT({ G, K, T, RP, DT }), { BOT, PICK } = Bot;
@@ -65,5 +66,6 @@ function play(id, from, o) {
     if (id === 'the-quiet-room') [['up the outside, down the shaft', [1, 1, 1]], ['front and front', [2, 2, 2]]].forEach(x => { const w = play(id, 0, { pick: x[1] }); if (w.bad) bad.push(x[0] + ': ' + w.bad); else out.push('   ' + x[0] + ': ' + Math.round(w.t) + ' s, ' + w.medals.join(' ')); });
     if (id === 'the-viewing') [['says what she thinks', [2, 2]]].forEach(x => { const w = play(id, 0, { pick: x[1] }); if (w.bad) bad.push(x[0] + ': ' + w.bad); else out.push('   ' + x[0] + ': ' + Math.round(w.t) + ' s, ' + w.medals.join(' ')); });
     if (id === 'slow-tail') { const w = play(id, 5, { pick: [0, 2] }); out.push('   a bad Pete: ' + (w.bad || w.medals)); } }
+  { const have = def.people || [], miss = [...CAST].filter(k => !have.includes(k)); if (miss.length && !process.env.CAST) bad.push("people: [...] in K.mission lacks '" + miss.join("', '") + "'"); if (process.env.CAST) console.log('CAST ' + id + ' ' + [...CAST].sort().join(' ')); }
   console.log((bad.length ? 'FAIL ' : 'ok   ') + out.join('\n') + (bad.length ? '\n   ' + bad.join('\n   ') : '') + '\n   checked in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s'); process.exit(bad.length ? 1 : 0);
 })();

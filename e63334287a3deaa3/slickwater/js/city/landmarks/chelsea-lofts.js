@@ -20,12 +20,12 @@
     S(n + 'B', { bay: 5.4, fh: 4.4, w: 4.3, h: 3.4, sill: 0.5, n: 3, py: 2, dep: 0.45, bl: 0.2 }, n); S(n + 'G', { bay: 5.4, fh: 5, w: 4.4, h: 3.5, sill: 0.55, n: 1, px: 3, py: 1, dep: 0.5, bl: 0, lit: 3 }, n);
     S(n + 'P', { kind: 0 }, n); S(n + 'R', { kind: 0, jh: 0.62, jw: 1.2 }, n); S(n + 'K', { bay: 4.2, w: 1.5, h: 1.9, sill: 1, n: 1, mw: 0, px: 3, py: 4, fr: 0.045, dep: 0.16, tex: 'brick', wall: c === 'buff' || c === 'terra' || c === 'lime' ? '#8a7a68' : '#6d544a', e: 1.6 }, n);
   });
-  var NAMES = ["BIG RUG CO", "TILE & ERROR", "SOFA SO GOOD", "THE LAMP POST", "BUTTON KING", "FELT FINE", "GRAND PIANOS", "ZIP & SONS", "NICE CHAIRS", "FLOUR HOUSE", "RIBBONS", "KNOBS", "LOFT & FOUND", "GYM NAUSEUM", "PAPER MOON", "OAT CUISINE", "BOLTS & BOLTS", "FRAME OF MIND", "PRESSED JUICE", "SALAD DAYS", "TYPE & CO", "CAMERA SHY"], ART = ['GALLERY 9', 'WHITE CUBE-ISH', 'NOTHING HERE', 'UNTITLED', 'ROOM 24', 'BLANK & SONS', 'WET PAINT', 'DO NOT TOUCH'], PT = ['black', 'green', 'red', 'navy', 'wood', 'cream', 'teal', 'grey'], AW = ['Black', 'Green', 'Navy', 'Wine', 'Red'];
+  var NAMES = ["BIG RUG CO", "TILE & ERROR", "SOFA SO GOOD", "THE LAMP POST", "BUTTON KING", "FELT FINE", "GRAND PIANOS", "ZIP & SONS", "NICE CHAIRS", "FLOUR HOUSE", "RIBBONS", "KNOBS", "LOFT & FOUND", "GYM NAUSEUM", "PAPER MOON", "OAT CUISINE", "BOLTS & BOLTS", "FRAME OF MIND", "PRESSED JUICE", "SALAD DAYS", "TYPE & CO", "CAMERA SHY"], MEAT = ['NOT A BUTCHER', 'THE LAST HOOK', 'VERY SMALL BAGS', 'ONE BLACK DRESS', 'PRIME RIBBON', 'MOSTLY SHOES', 'COLD ROOM', 'OYSTER HOUR', 'THE ROPE LINE', 'EXPENSIVE JEANS', 'MEAT CUTE', 'TINY LAMPS', 'RARE & CO', 'THE CUTTING ROOM FLOOR'], ART = ['GALLERY 9', 'BLANK STARES', 'NOTHING HERE', 'UNTITLED', 'ROOM 24', 'BLANK & SONS', 'WET PAINT', 'DO NOT TOUCH'], PT = ['black', 'green', 'red', 'navy', 'wood', 'cream', 'teal', 'grey'], AW = ['Black', 'Green', 'Navy', 'Wine', 'Red'];
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   // the parts of a building: heights of base, shaft and top, and what each is made of
   function parts(r) {
-    if (r.q) return r.q; var o = LOOK[r[0]] || {}, H = r[4], c = o.c || r[5], t = o.t || r[6], st = o.st || r[7], h = hash(r[0]), hc = { beaux: 1.7, round: 1.2, gothic: 0.6, plain: 0.5, iron: 1.4 }[t], g = st > 4 ? 5 : 4.6, f = (H - hc - g) / (st - 1), nt = st > 7 ? 2 : st > 3 ? 1 : 0, nb = st > 5 && t !== 'plain' ? 1 : 0;
-    return (r.q = { H: H, c: c, t: t, st: st, h: h, hc: hc, g: g, f: f, nt: nt, nb: nb, y1: g + nb * f, y2: H - hc - nt * f, tr: TRIM[c], west: r[1] < -500, sty: o.sty || (t === 'plain' ? 'F' : t === 'gothic' ? 'N' : t === 'round' ? 'V' : ['', '', 'S', 'V'][h % 4]) });
+    if (r.q) return r.q; var o = LOOK[r[0]] || {}, H = r[4], c = o.c || r[5], t = o.t || r[6], st = o.st || r[7], h = hash(r[0]), hc = { beaux: 1.7, round: 1.2, gothic: 0.6, plain: 0.5, iron: 1.4 }[t], g = st === 1 ? H - hc : Math.min(st > 4 ? 5 : 4.6, st < 4 ? (H - hc) * (st < 3 ? 0.56 : 0.42) : 9), f = st === 1 ? 1 : (H - hc - g) / (st - 1), nt = st > 7 ? 2 : st > 3 ? 1 : 0, nb = st > 5 && t !== 'plain' ? 1 : 0;
+    return (r.q = { H: H, c: c, t: t, st: st, h: h, hc: hc, g: g, f: f, nt: nt, nb: nb, y1: g + nb * f, y2: H - hc - nt * f, tr: TRIM[c], west: r[1] < -500, meat: !!r[10], sty: o.sty || (t === 'plain' ? 'F' : t === 'gothic' ? 'N' : t === 'round' ? 'V' : ['', '', 'S', 'V'][h % 4]) });
   }
   // the street sides next to each other are one front: their corners, right to left as seen from the street
   function runs(r) {
@@ -41,16 +41,23 @@
       if (q.t === 'iron') { V.iron(k, { a: s[0], b: s[1], H: q.H, st: q.st, g: q.g, n: Math.max(2, Math.round(len / 2.6)), c: ['cream', 'white', 'grey', 'tan'][q.h % 4], t: ['c', 'p', 'v'][q.h % 3], k: 4, h: 1.4 }, false); return; }
       var m = Math.max(1, Math.round((len - 1.4) / 5.4)), W = function (y0, y1, st, o) { k.wall(len, 0, 0, 0, y0, y1, st, o); };
       W(0, q.g, (q.nb ? tr : w) + 'G', { n: m, fl: 1 }); if (q.nb) W(q.g, q.y1, tr + 'B', { n: m, fl: 1 }); var ns = Math.round((q.y2 - q.y1) / q.f); if (ns > 0) W(q.y1, q.y2, w + q.sty, { n: /[SN]/.test(q.sty) ? m * 2 : m, fl: ns });
-      if (q.nt) W(q.y2, q.H - q.hc, (q.t === 'beaux' ? tr : w) + (q.t === 'beaux' || q.t === 'round' ? 'A' : q.sty), { n: q.t === 'plain' ? m : m * 2, fl: q.nt }); W(q.H - q.hc, q.H, (q.t === 'beaux' ? tr : w) + 'P');
+      if (q.nt) W(q.y2, q.H - q.hc, (q.t === 'beaux' ? tr : w) + (q.t === 'beaux' || q.t === 'round' ? 'A' : q.sty), { n: q.t === 'plain' ? m : m * 2, fl: q.nt }); W(q.H - q.hc, q.H, (q.t === 'beaux' ? tr : w) + 'P'); if (q.meat) awning(k, len, q, false);
     }); k.at(); if (q.t === 'iron') return up(k, r, q, w);
     runs(r).forEach(function (u) {
       var o = { open: u.open }; if (q.t === 'beaux') { D.crown(k, u.P, q.H - q.hc + 0.2, tr + 'P', Math.min(1.5, 0.7 + q.H * 0.014), o); D.band(k, u.P, q.y1 - 0.3, tr + 'P', 0.34, o); if (q.nt) D.band(k, u.P, q.y2 - 0.3, tr + 'P', 0.3, o); }
-      else if (q.t === 'round') { D.crown(k, u.P, q.H - q.hc + 0.1, w + 'P', 0.8, o); D.band(k, u.P, q.y1 - 0.3, tr + 'P', 0.3, o); } else D.band(k, u.P, q.H - 0.5, tr + 'P', 0.18, o); D.band(k, u.P, q.g - 0.35, tr + 'P', 0.24, o);
+      else if (q.t === 'round') { D.crown(k, u.P, q.H - q.hc + 0.1, w + 'P', 0.8, o); D.band(k, u.P, q.y1 - 0.3, tr + 'P', 0.3, o); } else D.band(k, u.P, q.H - 0.5, tr + 'P', 0.18, o);
     }); up(k, r, q, w);
   }
+  // the meatpackers' awning: a flat iron roof over the whole sidewalk, hung on rods from the wall, with a deep ribbed edge and the rail the meat went along under it
+  function awning(k, len, q, near) {
+    var y = Math.min(q.g - 0.35, 4.1), z = 3.3, a = 0.15, b = len - 0.15, n = Math.max(2, Math.round(len / 3.4)), i, x; if (len < 5) return;
+    if (!near) { k.quad([a, y, z], [b, y, z], [b, y + 0.12, 0], [a, y + 0.12, 0], 'mpTop', P0); k.quad([b, y - 0.1, z], [a, y - 0.1, z], [a, y - 0.02, 0], [b, y - 0.02, 0], 'mpUnder', P0); k.quad([a, y - 0.42, z], [b, y - 0.42, z], [b, y + 0.06, z], [a, y + 0.06, z], 'mpEdge'); [[a, -1], [b, 1]].forEach(function (e) { k.poly([[e[0], y - 0.42, z], [e[0], y + 0.06, z], [e[0], y + 0.12, 0], [e[0], y - 0.1, 0]], 'mpEdge', { n: [e[1], 0, 0] }); }); return; }
+    for (i = 0; i <= n; i++) { x = a + 0.1 + (b - a - 0.2) * i / n; k.box(x, z / 2, 0.09, z, y - 0.24, y - 0.08, 'vIron', { plain: true, under: true }); if (y + 1.9 < q.H - 0.3) k.tube([[x, y + 1.9, 0.02], [x, y + 0.05, z - 0.35]], 0.022, 3, 'vIron'); } [1.1, 2.3].forEach(function (d) { k.box(len / 2, d, b - a, 0.05, y - 0.36, y - 0.24, 'vSteel', { plain: true, under: true }); });
+  }
+  S('mpTop', { kind: 2, bay: 0, fh: 0.6, h: 0.04, mw: 0, wall: '#54524c', sp: '#3d3b37', tex: 'stucco', grit: 1, e: 0 }); S('mpUnder', { kind: 0, tex: 'stucco', wall: '#4b4e4c', grit: 0.9 }); S('mpEdge', { kind: 2, bay: 0.22, fh: 50, h: 0, w: 0, mw: 0.09, wall: '#6a6d69', sp: '#6a6d69', mu: '#4a4d4a', tex: 'stucco', grit: 0.9, e: 0 });
   function up(k, r, q, w) {   // what stands on the roof, and a tank where there is none
     var P = r[3], x = 0, z = 0, n = P.length / 2, i; r[9].forEach(function (u) { k.prism(u[1], q.H, u[0], L.area(u[1]) > 120 ? w : w + 'P', { fl: Math.max(1, Math.round((u[0] - q.H) / 4)) }); k.cap(u[1], u[0], 'vTar'); });
-    r[9].some(function (u) { var c = L.area(u[1]); if (c < 30 || c > 160 || q.h % 2) return false; D.tank(k, (u[1][0] + u[1][4]) / 2, (u[1][1] + u[1][5]) / 2, u[0], 1.6); return true; }); if (r[9].length || q.h % 3 === 0 || q.H < 20) return; for (i = 0; i < n; i++) { x += P[i * 2] / n; z += P[i * 2 + 1] / n; } if (inside(P, x, z)) D.tank(k, x, z, q.H + 0.1, 1.7);
+    r[9].some(function (u) { var c = L.area(u[1]); if (c < 30 || c > 160 || q.h % 2) return false; D.tank(k, (u[1][0] + u[1][4]) / 2, (u[1][1] + u[1][5]) / 2, u[0], 1.6); return true; }); if (r[9].length || q.h % 3 || q.H < 20) return; for (i = 0; i < n; i++) { x += P[i * 2] / n; z += P[i * 2 + 1] / n; } if (inside(P, x, z)) D.tank(k, x, z, q.H + 0.1, 1.7);
   }
   function inside(P, x, z) { var c = false, n = P.length / 2, i, j; for (i = 0, j = n - 1; i < n; j = i++) if ((P[i * 2 + 1] > z) !== (P[j * 2 + 1] > z) && x < (P[j * 2] - P[i * 2]) * (z - P[i * 2 + 1]) / (P[j * 2 + 1] - P[i * 2 + 1]) + P[i * 2]) c = !c; return c; }
   function detail(k, r) {
@@ -59,7 +66,7 @@
         var ni = Math.max(2, Math.round(len / 2.6)), ic = 'i' + ['cream', 'white', 'grey', 'tan'][q.h % 4] + 'P', b, wi = (len - 0.84) / ni; for (b = 0; b <= ni; b++) { x = 0.42 + b * wi; V.slab(k, x - 0.22, x + 0.22, 0.1, q.g - 0.7, 0.24, ic, { top: false }); if (len * q.st < 250 || b % 2 === 0) V.slab(k, x - 0.15, x + 0.15, q.g, q.H - 1.4, 0.18, ic, { top: false }); } return;
       }
       if (q.t === 'iron') { V.iron(k, { a: s[0], b: s[1], H: q.H, st: q.st, g: q.g, n: Math.max(2, Math.round(len / 2.6)), c: ['cream', 'white', 'grey', 'tan'][q.h % 4], t: ['c', 'p', 'v'][q.h % 3], k: 4, h: 1.4 }, true); return; }
-      if (len < 4) return; var m = Math.max(1, Math.round((len - 1.4) / 5.4)), bw = (len - 1.4) / m, a, base = q.nb ? tr : w, X = function (a) { return 0.7 + a * bw; };
+      if (len < 4) return; if (q.meat) awning(k, len, q, true); V.run(k, 0, len, q.g - 0.35, V.belt(0.42, 0.26), tr + 'P'); var m = Math.max(1, Math.round((len - 1.4) / 5.4)), bw = (len - 1.4) / m, a, base = q.nb ? tr : w, X = function (a) { return 0.7 + a * bw; };
       for (a = 0; a <= m; a++) {
         x = Math.max(0.42, Math.min(len - 0.42, X(a))); V.slab(k, x - 0.42, x + 0.42, 0.1, q.g - 0.4, 0.2, base + 'P'); V.slab(k, x - 0.5, x + 0.5, 0.1, 0.8, 0.28, base + 'P');
         if (q.nb) V.slab(k, x - 0.38, x + 0.38, q.g + 0.1, q.y1 - 0.4, 0.16, base + 'P');
@@ -70,12 +77,13 @@
       var door = m > 1 ? (q.h + i) % m : -1; for (a = 0; a < m; a++) {
         var x0 = X(a) + 0.5, x1 = X(a + 1) - 0.5, mid = (x0 + x1) / 2, h = q.h + a * 7 + i * 3;
         if (a === door) { V.slab(k, mid - 1.5, mid - 1.1, 0.1, 3.5, 0.34, tr + 'P'); V.slab(k, mid + 1.1, mid + 1.5, 0.1, 3.5, 0.34, tr + 'P'); V.slab(k, mid - 1.75, mid + 1.75, 3.5, 4.0, 0.5, tr + 'P', { under: true }); k.quad([mid - 1.1, 0.15, 0.06], [mid + 1.1, 0.15, 0.06], [mid + 1.1, 3.5, 0.06], [mid - 1.1, 3.5, 0.06], 'vDoor'); var num = /^\d+/.exec(r[0]); if (num) V.text(k, num[0], mid, 3.6, 0.28, 0.52, 'vBlack', { w: 1 }); if (h % 2) { V.lantern(k, mid - 1.3, 2.5, 0.5, 0.42); V.lantern(k, mid + 1.3, 2.5, 0.5, 0.42); } continue; }
-        if (q.west ? h % 3 === 0 : h % 5 === 4) { k.quad([x0, 0.15, 0.05], [x1, 0.15, 0.05], [x1, 3.6, 0.05], [x0, 3.6, 0.05], 'lfGate'); continue; }
-        var nm = q.west ? ART : NAMES, name = nm[(q.h + no++ * 5) % nm.length]; var pc = q.west ? ['grey', 'black', 'white'][h % 3] : PT[h % PT.length]; k.wall(x1, 0.05, x0, 0.05, 0, q.g - 0.45, 's' + pc + 'G', { n: Math.max(2, Math.round((x1 - x0) / 1.75)), fl: 1 }); V.shop(k, x0, x1, q.g - 0.45, { c: pc, name: name, d: h % 2, aw: null }, true); if (!q.west && h % 3 === 0) V.awning(k, x0 + 0.1, x1 - 0.1, q.g - 1.4, 1.15, 'aw' + AW[h % AW.length], { h: 0.6 });
+        if (q.meat ? h % 7 === 3 : q.west ? h % 3 === 0 : h % 5 === 4) { k.quad([x0, 0.15, 0.05], [x1, 0.15, 0.05], [x1, 3.6, 0.05], [x0, 3.6, 0.05], 'lfGate'); continue; }
+        var nm = q.meat ? MEAT : q.west ? ART : NAMES, name = nm[(q.h + no++ * 5) % nm.length]; var pc = q.west ? ['grey', 'black', 'white'][h % 3] : PT[h % PT.length]; k.wall(x1, 0.05, x0, 0.05, 0, q.g - 0.45, 's' + pc + 'G', { n: Math.max(2, Math.round((x1 - x0) / 1.75)), fl: 1 }); V.shop(k, x0, x1, q.g - 0.45, { c: pc, name: name, d: h % 2, aw: null }, true); if (!q.west && h % 3 === 0) V.awning(k, x0 + 0.1, x1 - 0.1, q.g - 1.4, 1.15, 'aw' + AW[h % AW.length], { h: 0.6 });
       }
     }); k.at();
   }
   S('lfGate', { kind: 2, bay: 0, fh: 0.12, h: 0.03, mw: 0, wall: '#6d706e', sp: '#4b4e4d', tex: 'stucco', grit: 0.8, e: 0 });
+  V.loft = { shell: shell, detail: detail };   // (SoHo's tall lofts too: chelsea-soho.js)
   V.GRAND = V.GRAND || []; V.CHLOFTS.forEach(function (G) { G.forEach(function (r) { var q = parts(r); if (q.t === 'iron') r[8].forEach(function (i) {   // (what is between their columns: shopfront.js)
     var s = V.side(r[3], i), l = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]); if (l > 2.6) V.GRAND.push({ a: s[0], b: s[1], H: q.H, g: q.g, n: Math.max(2, Math.round(l / 2.6)), c: ['cream', 'white', 'grey', 'tan'][q.h % 4] }); }); }); });
   V.CHLOFTS.forEach(function (G, gi) {

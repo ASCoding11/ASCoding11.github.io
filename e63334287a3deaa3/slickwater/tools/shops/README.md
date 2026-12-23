@@ -18,7 +18,16 @@ Needs numpy and pyproj. If the tiles are made again, fronts are matched by where
 a street floor without shops until steps 2 and 4 are run again.
 
 Buildings made by hand (landmarks) are left out of the tiles, so a front there has no wall to show its shops on. SoHo's iron fronts (`V.IRON`, `V.GRAND`) are the exception:
-`js/city/shopfront.js` gives them back their shops and `js/city/shops.js` draws the glass between the columns. The rows of houses in the Villages don't have that yet.
+
+The old houses of the Villages (`V.ROWS`, `js/city/landmarks/villagehouse.js`) are the other one: `V.realShops()` finds each house's front in shops.bin, the house then leaves its street floor open, and `houses()` in `shopfront.js` puts the tile's own shopfront there. A house up a high stoop stays a home; the corners in `V.CORNERS` and `V.NAMED` keep the shops drawn for them.
+
+Curry Row (E 6th St, south side): the records of today have few Indian restaurants left there; `build.py` makes three in four of its restaurants Indian, because that is what the block is known for.
+
+Chinatown: a Korean restaurant of the records becomes a Chinese one, and names in Hangul hang only in Koreatown (`own` in the list's head: names one flight up that belong to one neighbourhood).
+
+Sidewalk cafes: `assets/streets/dining.json` (made by `tools/streets/dining.py`; without it `<work>/streets/dining.json`) says where the City has licensed tables. The place to eat nearest to
+each comes first on its front, and where the records know none within 7 m, a restaurant is put there. `js/city/shops.js` (`seats`) then stands tables there and nowhere else; without `RP.Dining` it throws dice as before.
+`js/city/shopfront.js` gives them back their shops and `js/city/shops.js` draws the glass between the columns.
 
 What the data can't tell: the register's column for the kind of business is scrambled (its "educational services" are shops), so it is only used for how many shops a lot has and
 which are empty; the kind comes from the restaurant list and Overture. Where nothing is known, a front that has a shop gets what is usual there.

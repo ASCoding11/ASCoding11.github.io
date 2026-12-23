@@ -101,12 +101,12 @@
     var tm = [
       'vec3 CustomToneMapping( vec3 color ) {',
       '\tvec3 x = color * toneMappingExposure; float l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tx *= mix( 1.12, 1.0, smoothstep( 0.012, 0.09, l0 ) ); x = max( mix( vec3( l0 ), x, 1.08 ), 0.0 );',
+      '\tx *= mix( 1.35, 1.0, smoothstep( 0.012, 0.09, l0 ) ); x = max( mix( vec3( l0 ), x, 1.08 ), 0.0 );',
       '\tfloat m = max( x.r, max( x.g, x.b ) ); vec4 y = vec4( x, m ), k = clamp( ( y * ( 2.51 * y + 0.03 ) ) / ( y * ( 2.43 * y + 0.59 ) + 0.14 ), 0.0, 1.0 );',
       '\tvec3 c = mix( k.rgb, x / max( m, 1e-5 ) * k.a, 0.4 ); float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
       '\tc = mix( vec3( l ), c, 1.0 - 0.22 * smoothstep( 0.6, 1.0, l ) ); c += vec3( -0.003, 0.002, 0.008 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
       '\tc *= mix( vec3( 1.0 ), vec3( 1.04, 1.0, 0.95 ), smoothstep( 0.45, 1.0, l ) );',
-      '\tc = clamp( ( sqrt( max( c, 0.0 ) ) - 0.5 ) * 1.1 + 0.5, 0.0, 1.0 ); c *= c;',   // (the contrast, on the picture as seen: a square root stands in for the screen's curve)
+      '\tc = clamp( ( sqrt( max( c, 0.0 ) ) - 0.5 ) * 1.05 + 0.5, 0.0, 1.0 ); c *= c;',   // (the contrast, on the picture as seen: a square root stands in for the screen's curve)
       '\treturn clamp( c, 0.0, 1.0 );',
       '}'].join('\n');
     var tp = T.ShaderChunk.tonemapping_pars_fragment, ti = tp.indexOf('vec3 CustomToneMapping'), te = ti >= 0 ? tp.indexOf('}', ti) : -1;
@@ -168,8 +168,8 @@
     [-9, { exp: 1.05, lift: 1.35, sat: 1.06, cool: [-0.002, 0.002, 0.010], warm: [1.03, 1.0, 0.96], con: 1.08, vig: 0.26, bloom: 0.2, glow: 1.0, hue: 0.45 }],
     [-4, { exp: 1.18, lift: 1.15, sat: 1.08, cool: [-0.004, 0.001, 0.014], warm: [1.04, 1.0, 0.95], con: 1.08, vig: 0.26, bloom: 0.18, glow: 1.1, hue: 0.45 }],
     [1, { exp: 1.08, lift: 1.15, sat: 1.08, cool: [-0.004, 0.002, 0.012], warm: [1.05, 1.0, 0.93], con: 1.08, vig: 0.24, bloom: 0.14, glow: 1.4, hue: 0.45 }],
-    [12, { exp: 0.92, lift: 1.1, sat: 1.08, cool: [-0.004, 0.002, 0.010], warm: [1.04, 1.0, 0.95], con: 1.1, vig: 0.22, bloom: 0.12, glow: 1.5, hue: 0.4 }],
-    [35, { exp: 0.86, lift: 1.1, sat: 1.08, cool: [-0.002, 0.002, 0.006], warm: [1.03, 1.0, 0.96], con: 1.1, vig: 0.2, bloom: 0.1, glow: 1.6, hue: 0.35 }]
+    [12, { exp: 0.92, lift: 1.3, sat: 1.08, cool: [-0.004, 0.002, 0.010], warm: [1.04, 1.0, 0.95], con: 1.05, vig: 0.22, bloom: 0.12, glow: 1.5, hue: 0.4 }],
+    [35, { exp: 0.86, lift: 1.4, sat: 1.08, cool: [-0.002, 0.002, 0.006], warm: [1.03, 1.0, 0.96], con: 1.035, vig: 0.2, bloom: 0.1, glow: 1.6, hue: 0.35 }]
   ];
   var _look = { cool: [0, 0, 0], warm: [1, 1, 1] };
   R.look = _look;
@@ -422,7 +422,7 @@
   R.warm = function () {
     var hidden = [];
     R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } });
-    try { R.renderer.compile(R.scene, R.camera); R.draw(0); } catch (e) { console.warn(e); }
+    try { R.renderer.compile(R.scene, R.camera); R.draw(0); RP.CityLight.leafCheck(); } catch (e) { console.warn(e); }
     hidden.forEach(function (o) { o.visible = false; });
   };
 })();

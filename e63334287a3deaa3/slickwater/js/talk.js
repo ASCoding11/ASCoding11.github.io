@@ -37,7 +37,7 @@
 (function () {
   'use strict';
   var T = RP.Talk = { S: {}, as: {}, run: null, wait: [], heard: {}, last: {}, flags: {}, now: null, hold: 0, t: 0, errors: [], choice: null, voices: {}, bufs: {} };
-  T.NAMES = { buyer: 'Customer', mara: 'Mara', jonah: 'Jonah', odell: 'Odell', nell: 'Nell', dov: 'Dov', fenn: 'Fenn', hale: 'Hale', marlow: 'Marlow', stroud: 'Stroud', walter: 'Walter', pete: 'Pete', cole: 'Cole', philippa: 'Philippa', bestman: 'Best man', guard: 'Guard', clerk: 'Clerk', desk: 'Receptionist', guest: 'Guest', scanner: 'Patrol radio', bastion: 'Bastion radio', officer: 'Officer', gus: 'Gus', boyle: 'Boyle', pike: 'Pike', crew: 'Crew', news: 'News', host: 'Host', fare: 'Passenger', auctioneer: 'Auctioneer', seller: 'Seller', captain: 'Captain', someone: 'Someone', leonard: 'Leonard', skip: 'Skip', ray: 'Ray', enzo: 'Enzo', finch: 'Finch', cyril: 'Cyril' };
+  T.NAMES = { buyer: 'Customer', mara: 'Mara', jonah: 'Jonah', odell: 'Odell', nell: 'Nell', dov: 'Dov', fenn: 'Fenn', hale: 'Hale', marlow: 'Marlow', stroud: 'Stroud', walter: 'Walter', pete: 'Pete', cole: 'Cole', philippa: 'Philippa', bestman: 'Best man', guard: 'Guard', clerk: 'Clerk', desk: 'Receptionist', guest: 'Guest', scanner: 'Patrol radio', bastion: 'Bastion radio', officer: 'Officer', gus: 'Gus', boyle: 'Boyle', pike: 'Pike', crew: 'Crew', news: 'News', host: 'Host', fare: 'Passenger', auctioneer: 'Auctioneer', seller: 'Seller', captain: 'Captain', someone: 'Someone', leonard: 'Leonard', skip: 'Skip', ray: 'Ray', enzo: 'Enzo', finch: 'Finch', cyril: 'Cyril', bernard: 'Bernard', milton: 'Milton', alma: 'Alma', lou: 'Lou', stan: 'Stan', theo: 'Theo', ruth: 'Ruth' };
   var PRIO = { bark: 0, chat: 1, story: 2 }, VIA = { phone: 1, radio: 1, loud: 1, tape: 1 };
   var FAR = 20;                       // m: further than this a person can't be heard; the scene waits for you
   var READ = 15.5, LEAST = 1.15;      // letters a second to read by, and the shortest line, s
@@ -203,20 +203,24 @@
 
   // ------------------------------------------------------------------ voices
   function lang() { return window.BackRoomLang && BackRoomLang.get && BackRoomLang.get() === 'es' ? 'es' : 'en'; }
+  // A mission's lines are one mp3 of frames that are all alike (voice.py: 32 kbit/s, 24 kHz: 96 bytes for 24 ms, and no header), kept as it came, 1 to 2 MB. Each line is
+  // cut out and unpacked when it is said: unpacked whole, a mission would be 90 MB.
+  var FB = 96, FT = 0.024, LATE = 1105 / 24000;
   T.ready = function (mission) {
     var g = lang(), id = g + '/' + mission; if (T.bufs[id]) return T.bufs[id].p;
     var rec = T.bufs[id] = { b: null }, base = 'assets/story/voice/', list = T.voices[g] || (T.voices[g] = fetch(base + g + '.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }));
-    return (rec.p = list.then(function (V) { var v = V[mission], A = RP.Audio; if (!v || !A || !A.ctx) { if (v) delete T.bufs[id]; return false; } return fetch(base + v.file).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return A.ctx.decodeAudioData(b); }).then(function (b) { rec.b = b; rec.at = v.at; return true; }); }).catch(function (e) { console.warn('[talk] voices of ' + mission + ': ' + e); return false; }));
+    return (rec.p = list.then(function (V) { var v = V[mission], A = RP.Audio; if (!v || !A || !A.ctx) { if (v) delete T.bufs[id]; return false; } return fetch(base + v.file).then(function (r) { return r.arrayBuffer(); }).then(function (b) { rec.b = b; rec.at = v.at; return true; }); }).catch(function (e) { console.warn('[talk] voices of ' + mission + ': ' + e); return false; }));
   };
   function voice(mission, l) { var r = T.bufs[lang() + '/' + mission], a = r && r.b && r.at[T.hash(l.who, l.en)]; return a && RP.settings.voices !== false ? { b: r.b, from: a[0], dur: a[1] } : null; }
   function sound(v, l) {
     var A = RP.Audio, c = A && A.ctx; if (!c || !A.master) return null;
-    var s = c.createBufferSource(), g = c.createGain(), end = s, f; s.buffer = v.b; g.gain.value = l.via ? 0.9 : 1;
+    var s = c.createBufferSource(), g = c.createGain(), end = s, f, off = false, a = Math.max(0, Math.floor(v.from / FT) - 2); g.gain.value = l.via ? 0.9 : 1;
     function filter(type, hz, q) { f = c.createBiquadFilter(); f.type = type; f.frequency.value = hz; f.Q.value = q || 0.7; end.connect(f); end = f; }
     if (l.via === 'phone') { filter('highpass', 380); filter('lowpass', 3300); } else if (l.via === 'radio') { filter('highpass', 520); filter('lowpass', 2700, 1.2); } else if (l.via === 'loud') { filter('bandpass', 1300, 0.9); } else if (l.via === 'tape') { filter('highpass', 160); filter('lowpass', 3000); }
     end.connect(g); var w = l.via ? null : where(l.who), p = RP.G.player;
     if (w && p && p.who !== l.who && !(p.car && T.as[l.who].car === p.car)) { var n = c.createPanner(); n.panningModel = 'equalpower'; n.refDistance = 5; n.rolloffFactor = 0.7; n.positionX.value = w.x; n.positionY.value = (w.y || 0) + 1.6; n.positionZ.value = w.z; g.connect(n); n.connect(A.master); } else g.connect(A.master);
-    s.start(0, v.from, v.dur); return s;
+    c.decodeAudioData(v.b.slice(a * FB, Math.ceil((v.from + v.dur + LATE) / FT + 2) * FB)).then(function (b) { if (off) return; s.buffer = b; s.start(0, v.from - a * FT + LATE, v.dur + 0.03); }).catch(function (e) { console.warn('[talk] ' + e); });
+    return { stop: function () { off = true; if (s.buffer) s.stop(); } };
   }
 
   // ------------------------------------------------------------------ the world cuts in
@@ -224,5 +228,5 @@
     var p = RP.G.player; if (!p || !e || !p.car || e.v !== p.car || !(e.dv > 5)) return; var r = T.run;
     if (r && r.prio && T.now) { cut(); T.run = null; T.wait.unshift(r); T.bark('crash'); if (!T.run) T.run = T.wait.shift(); T.hold = 0.35; } else T.bark('crash');
   });
-  RP.sys.add('talk', { order: 85, clear: function () { T.hush(); T.as = {}; T.flags = {}; }, step: T.step, frame: function () { pad(); var c = T.choice; if (c && c.time && el && el.style.display === 'block') el.firstChild.firstChild.style.width = Math.max(0, c.left / c.time * 100) + '%'; } });
+  RP.sys.add('talk', { order: 85, start: function () { RP.after(8, function () { ['any', 'calls', 'errands', 'sights', 'orders', 'boxes'].forEach(T.ready); }); }, clear: function () { T.hush(); T.as = {}; T.flags = {}; }, step: T.step, frame: function () { pad(); var c = T.choice; if (c && c.time && el && el.style.display === 'block') el.firstChild.firstChild.style.width = Math.max(0, c.left / c.time * 100) + '%'; } });
 })();

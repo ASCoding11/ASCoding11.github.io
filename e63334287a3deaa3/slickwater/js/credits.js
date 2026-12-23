@@ -6,10 +6,13 @@
  */
 (function () {
   'use strict';
-  var BY3 = ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/'], BY4 = ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'], CC0 = ['CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'], MIT = ['MIT', ''], OFL = ['SIL OFL 1.1', ''], FREE = ['', ''];
+  var BY3 = ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/'], BY4 = ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'], CC0 = ['CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'], MIT = ['MIT', ''], OFL = ['SIL OFL 1.1', ''], FREE = ['', ''], PD = ['Public Domain', ''], AP2 = ['Apache 2.0', 'https://www.apache.org/licenses/LICENSE-2.0'];
   var C = RP.Credits = { LIST: [
     ['The city', 'New York\u2019s own public records. The city and the state did not make this game and do not endorse it.', [
-      ['Buildings, streets, trees, parks', 'NYC Open Data', FREE, 'https://opendata.cityofnewyork.us/'],
+      ['Buildings, streets, trees, parks', 'NYC Open Data: 3D Building Model, Building Footprints, Planimetric Database, Street Centerline, Street Tree Census, Parks Properties', FREE, 'https://opendata.cityofnewyork.us/'],
+      ['What each house is, how old and how high', 'NYC Open Data: Primary Land Use Tax Lot Output (Department of City Planning), Department of Buildings permits and facade inspections', FREE, 'https://opendata.cityofnewyork.us/'],
+      ['Who drew the old buildings', 'New York City Landmarks Preservation Commission: Individual Landmarks and Historic District Building Database', FREE, 'https://data.cityofnewyork.us/d/gpmc-yuvp'],
+      ['Roofs and yards, seen from the air', 'New York State GIS Program Office, orthoimagery', FREE, 'https://gis.ny.gov/'],
       ['Subway lines, stops and entrances', 'State of New York, data.ny.gov (MTA)', FREE, 'https://data.ny.gov/'],
       ['Paths, lawns and benches in the parks', '\u00A9 OpenStreetMap contributors', ['ODbL 1.0', 'https://opendatacommons.org/licenses/odbl/1-0/'], 'https://www.openstreetmap.org/copyright'],
       ['Which kinds of shop stand where', 'Overture Maps Foundation, Places', ['CDLA Permissive 2.0', 'https://cdla.dev/permissive-2-0/'], 'https://overturemaps.org/'],
@@ -19,9 +22,17 @@
       ['Under a bridge', '\u201CUnder the Williamsburg Bridge\u201D, Carlo Patrao', BY3, 'https://archive.org/details/aporee_39183_44758'],
       ['Fountains', '\u201CThe Fountain Beauty, NYPL\u201D, Carlo Patrao', BY3, 'https://archive.org/details/aporee_56099_64139'],
       ['Fountains', '\u201CAvenue of the Americas Fountain\u201D, Carlo Patrao', BY3, 'https://archive.org/details/aporee_58234_66787'],
+      ['A street market', '\u201CStreet Vendors at Canal Street\u201D, Carlo Patrao', BY3, 'https://archive.org/details/aporee_53316_60922'],
+      ['A kitchen', '\u201CA Restaurant in Chinatown\u201D, Carlo Patrao', BY3, 'https://archive.org/details/aporee_45099_51239'],
+      ['Lunch hour', '\u201CMidtown Walk\u201D, Carlo Patrao', BY3, 'https://archive.org/details/aporee_57942_66363'],
+      ['A highway', '\u201CFDR Drive\u201D, Carlo Patrao', BY3, 'https://archive.org/details/aporee_56095_64135'],
+      ['A street before sunrise', '\u201CEarly morning Stanton St\u201D, mrogalsky', BY3, 'https://archive.org/details/aporee_31474_36164'],
       ['New York, recorded in the street', 'radio aporee ::: maps: Piotrek Zyla, Peter Stets, Carlo Patrao, David Pitt, Dia Dipasupil and others', ['Public Domain', ''], 'https://aporee.org/maps/'],
       ['Guns', 'The Free Firearm Sound Library, Ben Jaszczak and others', CC0, 'https://opengameart.org/content/the-free-firearm-sound-library'],
-      ['Film sound libraries', 'University of Southern California, kept by the Internet Archive', CC0, 'https://archive.org/search?query=SSE_Library']]],
+      ['Film sound libraries', 'University of Southern California, kept by the Internet Archive', CC0, 'https://archive.org/search?query=SSE_Library'],
+      ['Instruments', 'University of Iowa Electronic Music Studios', FREE, 'https://theremin.music.uiowa.edu/MIS.html'],
+      ['Drums', 'Patrick Callan', PD, 'https://archive.org/details/HeatDish'],
+      ['Voices: made by a computer, not meant to sound like any real person', 'Kokoro-82M, hexgrad', AP2, 'https://huggingface.co/hexgrad/Kokoro-82M']]],
     ['People', 'Nobody in the game is meant to look like a real person.', [
       ['Faces', 'Synthetic Identity Faces, willalexm (changed)', BY4, 'https://huggingface.co/datasets/willalexm/synthetic-identity-faces'],
       ['Bodies, clothes and movement', 'Microsoft Rocketbox, \u00A9 2020 Microsoft Corporation', MIT, 'https://github.com/microsoft/Microsoft-Rocketbox'],
@@ -39,7 +50,7 @@
   function link(text, url) { return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(text) + '</a>' : esc(text); }
   C.draw = function () {
     document.getElementById('credBody').innerHTML = C.LIST.map(function (s) {
-      return '<section><h3>' + esc(RP.t(s[0])) + '</h3>' + (s[1] ? '<p>' + esc(RP.t(s[1])) + '</p>' : '') + (s[2].length ? '<dl>' + s[2].map(function (q) { return '<dt>' + esc(RP.t(q[0])) + '</dt><dd>' + link(q[1], q[3]) + (q[2][0] ? ' <small>' + link(q[2][0], q[2][1]) + '</small>' : '') + '</dd>'; }).join('') + '</dl>' : '') + '</section>';
+      return '<section><h3>' + esc(RP.t(s[0])) + '</h3>' + (s[1] ? '<p>' + esc(RP.t(s[1])) + '</p>' : '') + (s[2].length ? '<dl>' + s[2].map(function (q) { return '<dt>' + esc(RP.t(q[0])) + '</dt><dd>' + link(q[1], q[3]) + (q[2][0] ? ' <small>' + link(RP.t(q[2][0]), q[2][1]) + '</small>' : '') + '</dd>'; }).join('') + '</dl>' : '') + '</section>';
     }).join('');
   };
   document.addEventListener('backroom:lang', function () { var e = document.getElementById('credits'); if (e && !e.hidden) C.draw(); });

@@ -32,8 +32,11 @@
   function side(e, sd) { var k = e.i * 2 + (sd > 0 ? 1 : 0), w = sides.get(k); if (!w) sides.set(k, w = { e: e, sd: sd, r: [], half: sd > 0 ? e.wr : e.wl, okT: -1e9, ok: false }); return w; }
   // from how far to how far beyond the curb one can walk at s (metres), measured from the city's own ground, every five metres
   function range(w, s) {
-    var i = Math.max(0, Math.round(s / 5)), r = w.r[i]; if (r) return r; var a = -1, b = -1, d; for (d = 0.5; d < 13; d += 0.5) { R().at(w.e, Math.min(w.e.L, i * 5), w.sd * (w.half + d), _o); var ok = WALK[kindAt(_o.x, _o.z)]; if (ok) { if (a < 0) a = d; b = d; } else if (a >= 0) break; else if (d > 4) break; if (d > 7 && kindAt(_o.x, _o.z) !== 6) break; }
-    if (a < 0) r = null; else { var wide = b - a; r = wide > 2.9 ? [a + 1.5, b - 0.45] : wide > 1.2 ? [a + 0.55, b - 0.4] : [a + wide / 2, a + wide / 2]; if (r[1] < r[0]) r[1] = r[0] = (r[0] + r[1]) / 2; r[2] = wide; }
+    var i = Math.max(0, Math.round(s / 5)), r = w.r[i]; if (r) return r; var a = -1, n = 0, wide = 0, first = -1, d, j, k, ok;
+    for (d = 0.5; d < 13; d += 0.5) {   // the widest way that's open all along, five metres either way: tree beds lie in the middle of some sidewalks
+      ok = true; for (j = -4; j < 5 && ok; j++) { R().at(w.e, M.clamp(i * 5 + j * 1.25, 0, w.e.L), w.sd * (w.half + d), _o); k = kindAt(_o.x, _o.z); if (!WALK[k]) ok = false; }
+      if (ok) { if (first < 0) first = d; n++; if ((n - 1) * 0.5 > wide || a < 0) { wide = (n - 1) * 0.5; a = d - wide; } } else { n = 0; if (k !== 11 && first >= 0 || d > 4 && first < 0) break; } if (d > 7 && k !== 6 && k !== 11) break; }
+    if (a < 0) r = null; else { var b = a + wide, in0 = a > first ? 0.45 : 1.5; r = wide > 2.9 ? [a + in0, b - 0.45] : wide > 1.2 ? [a + Math.min(in0, 0.55), b - 0.4] : [a + wide / 2, a + wide / 2]; if (r[1] < r[0]) r[1] = r[0] = (r[0] + r[1]) / 2; r[2] = wide; }
     r = r || [0.9, 0.9, 0]; if (!RP.City || !RP.City.at || RP.City.at(_o.x, _o.z)) w.r[i] = r; return r;
   }
   function good(w) { if (w.okT > G.time - 20) return w.ok; var e = w.e; R().at(e, e.L / 2, 0, _o); w.ok = false; if (RP.City && RP.City.at && !RP.City.at(_o.x, _o.z)) return false; w.okT = G.time; if (e.kind !== 'street' && e.kind !== 'park' || e.deck || e.far || e.L < 5) return false; var n = 0, k = 0; for (var s = 3; s < e.L; s += Math.max(5, e.L / 4)) { k++; if (range(w, s)[2] >= 1) n++; } return (w.ok = n / k > 0.7); }
@@ -124,7 +127,7 @@
     if (d > 0.05) turn(m, Math.atan2(dx / d + m.px, dz / d + m.pz), dt, m.speed > 3 ? 9 : 6);
     var s = m.speed * dt, x = p.x + Math.sin(m.yaw) * s, z = p.z + Math.cos(m.yaw) * s; x += m.px * dt * 0.7; z += m.pz * dt * 0.7;
     if (m.actor && wall(x, z, m.y)) {
-      if (!wall(p.x, p.z, m.y)) { m.stuck += dt; var c = Math.cos(m.yaw), sn = Math.sin(m.yaw), g = m.go || (m.go = Math.random() < 0.5 ? 1 : -1), nx = p.x + c * g * s, nz = p.z - sn * g * s; if (!wall(nx, nz, m.y)) { x = nx; z = nz; } else { x = p.x; z = p.z; m.go = -g; } if (m.stuck > 1.5) { m.f = Math.random(); if (m.stuck > 4) { m.stuck = 0; m.dir = -m.dir; if (m.w && !m.q.length) aim(m); } } }
+      if (!wall(p.x, p.z, m.y)) { m.stuck += dt; var c = Math.cos(m.yaw), sn = Math.sin(m.yaw), g = m.go || (m.go = Math.random() < 0.5 ? 1 : -1), nx = p.x + c * g * s, nz = p.z - sn * g * s; if (!wall(nx, nz, m.y)) { x = nx; z = nz; } else { x = p.x; z = p.z; m.go = -g; } if (m.stuck > 1.5) { m.f = Math.random(); if (m.stuck > 4) { m.lost = (m.lost || 0) + 1; m.stuck = 0; m.dir = -m.dir; if (m.w && !m.q.length) aim(m); } } }
     } else if (m.stuck > 0) m.stuck = Math.max(0, m.stuck - dt * 0.7);
     m.moved += Math.hypot(x - p.x, z - p.z); p.x = x; p.z = z; settle(m, dt);
   }
@@ -238,7 +241,7 @@
   function scene() {
     var k = district(), h = hour(), r = rest(), am = h > 6.5 && h < 9.8, pm = h > 16.3 && h < 19, rush = !r && (am || pm), late = h > 21 || h < 5, dawn = h >= 4.5 && h < 7.5;
     S.suit = r ? 0.3 : late || dawn ? 0.5 : 1; S.work = dawn ? 3 : r ? 0.5 : h > 16 ? 0.7 : 1.2; S.med = 1; S.sport = dawn ? 4 : h < 10 ? 1.8 : late ? 0.3 : 0.9; S.pair = 0.2; S.stand = 0.12; S.film = 0; S.pace = 1; S.flow = 0;
-    if (k === 'finance') { S.suit *= r ? 1 : 4.5; S.pair = r ? 0.3 : 0.14; S.film = r ? 0.4 : 0.12; if (rush) S.flow = am ? 0.45 : -0.45; }
+    if (k === 'finance') { S.suit *= r ? 1 : 7.5; S.pair = r ? 0.3 : 0.14; S.film = r ? 0.4 : 0.12; if (rush) S.flow = am ? 0.45 : -0.45; }
     else if (k === 'midtown') { S.suit *= rush ? 2.4 : 1.1; S.pair = 0.24; S.stand = late ? 0.14 : 0.17; S.film = late && h < 5 ? 0 : 0.35; if (rush) S.flow = am ? 0.2 : -0.2; }
     else if (k === 'uptown') { S.suit *= 1.3; S.med = 3; S.sport *= 1.8; S.pair = 0.24; S.stand = 0.08; }
     else if (k === 'china') { S.suit *= 0.4; S.work *= 1.6; S.pair = 0.26; S.stand = 0.2; S.film = 0.12; }
@@ -246,7 +249,7 @@
     if (rush) { S.pace = 1.12; S.stand *= 0.6; S.pair *= 0.7; } else if (r) { S.pace = 0.92; S.pair += 0.08; } if (h >= 2.5 && h < 5) { S.stand = 0.06; S.film = 0; } if (X.quiet(G.focus.x, G.focus.z)) { S.pace = 0.82; S.film = 0; S.stand = Math.max(S.stand, 0.2); }
   }
   function wears() { var B = RP.Chars.KINDS.guest, t = 0, i, w; for (i = 0; i < B.length; i++) t += S[WEAR[B[i]]] || 1; t *= Math.random(); for (i = 0; i < B.length; i++) { w = S[WEAR[B[i]]] || 1; if ((t -= w) <= 0) return B[i]; } return B[0]; }
-  X.want = function () { var h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), k = district(), n = A.many[qn()] || 84; if (RP.touch) n = Math.min(n, 26); if (h > 20 || h < 5) d *= NIGHT[k] || 1; var r = rest(); if (r) d *= h > 5 && h < 10 ? 0.5 : k === 'finance' ? 0.4 : k === 'village' || k === 'china' ? 1.12 : 1; if (RP.Weather && RP.Weather.wet > 0.4) d *= 0.65; return Math.round(n * d * (AREA[k] || 0.7) * X.density); };
+  X.want = function () { var h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), k = district(), n = A.many[qn()] || 84; if (RP.touch) n = Math.min(n, 26); if (h > 20 || h < 5) d *= NIGHT[k] || 1; var r = rest(); if (r) d *= h > 5 && h < 10 ? 0.5 : k === 'finance' ? 0.4 : k === 'village' || k === 'china' ? 1.12 : 1; if (RP.Weather && RP.Weather.wet > 0.4) d *= 0.65; var F = G.focus, ts = RP.touch ? 0 : M.clamp(1.8 - Math.hypot((F.x + 8) * 1.6, F.z + 40) / 130, 0, 1); return Math.min(212, Math.round(n * d * (AREA[k] || 0.7) * X.density * (1 + 0.45 * ts))); };   // (Times Square is the fullest place there is; js/crowd.js draws 224 at most)
   var walks = [], sum = 0, wx = 1e9, wz = 1e9, todo = null, nx = [], ns = 0, wT = 0, comeT = 0, tick = 0, goI = 0; X.shops = 1;
   function round() { scene(); wx = G.focus.x; wz = G.focus.z; todo = R().near(wx, wz, (A.far[qn()] || 90) + 5); nx = []; ns = 0; }
   function more(n) { while (todo && n-- > 0) { var h = todo.pop(); if (!h) { walks = nx; sum = ns; todo = null; return; } for (var sd = -1; sd < 2; sd += 2) { var w = side(h.e, sd); if (!good(w) || h.e.L < 14) continue; var q = h.e.L * (h.e.w > 14 ? 1.7 : 1) * Math.min(1.6, range(w, h.e.L / 2)[2] / 3) * (h.d < 45 ? 1.8 : 1); ns += q; nx.push({ w: w, q: q }); } } }
@@ -301,7 +304,12 @@
   X.start = function () { var C = RP.Crowd, k; bodyT = G.time + 6; if (C && C.update && RP.R && RP.R.camera) for (k = 0; k < 40 && C.ready() < 6; k++) C.update(0.13);   // (behind the loading picture: the first six bodies)
     pool.forEach(function (a) { a.dispose(); }); pool.length = 0; lent = 0; round(); more(1e9); back = 0; var n = X.want(), i; for (i = 0; i < 4000 && L.length < n; i++) come(true); for (i = 0; i < L.length; i++) going(L[i]); fresh = L.length < n * 0.9 ? 6 : 0; if (RP.Chars && RP.R && RP.R.scene) { madeT = 0; for (i = 0; i < 20; i++) { madeT = 0; dressing(); } } };
   X.clear = function () { while (L.length) drop(L.length - 1); pool.forEach(function (a) { a.dispose(); }); pool.length = 0; lent = 0; X.road.length = 0; X.density = 1; walks = []; todo = null; wx = lx = 1e9; fresh = 0; sides.clear(); fast.length = 0; };
-  X.step = function (dt) {
+  // a park writes its beds and paths into the ground when it comes (js/city/parks.js): measure the sidewalks again then, and now and then
+  var again = 0, seenParks = -1;
+  function remeasure(dt) { if ((again += dt) < 1) return; lost(); var n = 0, i = 1, B = RP.Parks && RP.Parks.by, k; for (k in B) { if (B[k].state >= 2) n += i; i++; } if (n === seenParks && again < 30) return; if (n !== seenParks) for (i = L.length - 1; i >= 0; i--) if (!L[i].keep && L[i].state !== 'down' && kindAt(L[i].pos.x, L[i].pos.z) === 11) drop(i);   // (its beds and fences came up round them)
+    again = 0; seenParks = n; sides.forEach(function (w) { w.r = []; }); }
+  function lost() { for (var i = L.length - 1; i >= 0; i--) if (L[i].lost > 1 && !L[i].keep && (!L[i].seen && L[i].near > 12 || L[i].near > 50)) drop(i); }   // caught behind a fence, and nobody is looking
+  X.step = function (dt) { remeasure(dt);
     tick++; jumped(dt); var i; X.shops = hour() > 9 && hour() < 21 ? 1 : 0.25; if (tick % 4 === 0) crowd(); cars(dt); X.road.length = 0;
     for (i = L.length - 1; i >= 0; i--) { var m = L[i]; if (!m) continue; if (m.warn && G.time - m.warnT > 0.5) m.warn = 0; if (m.px == null) { m.px = 0; m.pz = 0; } stepOne(m, dt); if (m.waits) cabs(m, dt); if (!m.gone && (m.state === 'cross' || m.y < 0.08) && m.state !== 'act') X.road.push(m); }
     for (i = 0; i < 3 && L.length; i++) { goI = (goI + 1) % L.length; if (going(L[goI])) drop(goI); else { m = L[goI]; if (m.h && !m.actor && !m.seen && m.near > 25 && m.hn < 30 && !m.keep && RP.Crowd.ready() > m.hn + 2) { RP.Crowd.remove(m.h); m.h = null; look(m); } } }

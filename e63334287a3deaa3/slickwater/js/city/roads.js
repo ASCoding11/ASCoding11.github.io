@@ -29,7 +29,7 @@
 (function () {
   'use strict';
   var M = RP.M, R = RP.Roads = { E: [], N: [], decks: [] }, CELL = 64, cells = new Map(), deckCells = new Set();
-  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 1;   // the straight bits: piece, start, direction, metres along, length
+  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 4;   // the straight bits: piece, start, direction, metres along, length
   R.load = function () { return fetch('assets/city/roads.json?v=' + VERSION).then(function (r) { return r.json(); }).then(read); };
   function read(D) {
     var i, j, k, n = D.N.length / 4, seg = 0; R.names = D.names; R.decks = D.decks;
@@ -116,7 +116,8 @@
     if (!b) return null; R.at(b.e, b.s, b.off, b); if (b.dir < 0) b.yaw += Math.PI; return b;
   };
   function named(h) { return h.e.name && h.e.name !== 'Alley' && h.e.name !== 'Unnamed St'; }
-  R.name = function (x, z) { var L = R.near(x, z, 45), i, b = null, bs = 1e9; for (i = 0; i < L.length; i++) { var s = L[i].d - L[i].e.w * 0.5; if (named(L[i]) && s < bs) { bs = s; b = L[i]; } } return b ? b.e.name : ''; };
+  // (y: how high you are, if it matters: under a bridge you are on the street below it)
+  R.name = function (x, z, y) { var L = R.near(x, z, 45), i, b = null, bs = 1e9; for (i = 0; i < L.length; i++) { var h = L[i], s = h.d - h.e.w * 0.5; if (named(h) && s < bs && !(y != null && Math.abs((h.e.Y ? R.at(h.e, h.s, 0, _d).y : 0) - y) > 5)) { bs = s; b = h; } } return b ? b.e.name : ''; };
   R.corner = function (x, z) {
     var a = R.name(x, z), L = R.near(x, z, 160), i, j, b = '', bs = 1e9; if (!a) return '';
     for (i = 0; i < L.length; i++) if (L[i].e.name === a) [L[i].e.a, L[i].e.b].forEach(function (n) { n = R.N[n]; var d = Math.hypot(n.x - x, n.z - z); if (d >= bs) return; for (j = 0; j < n.e.length; j++) { var o = R.E[n.e[j]]; if (o.name && o.name !== a && o.kind !== 'ramp' && named({ e: o })) { bs = d; b = o.name; } } });

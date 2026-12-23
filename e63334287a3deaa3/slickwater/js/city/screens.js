@@ -209,10 +209,22 @@
   }
 
   // ------------------------------------------------------------------ the pictures
-  // They wait until the title is up (RP.sys.later), then come when you are within 1400 m; within 500 m of the square they go before everything else.
-  var state = 0, tex = null, SIZE = 1024, queue = [], open = false, asked = false, came = [];
+  // small.webp, all the sheets at a quarter of their size (tools/screens/small.js), comes before the title: every screen shows its picture from the
+  // first moment, a little soft, and again whenever the real sheets are put away.
+  // Those wait until the title is up (RP.sys.later), then come when you are within 1400 m; within 500 m of the square they go before everything else.
+  var state = 0, tex = null, SIZE = 1024, queue = [], open = false, asked = false, came = [], first = null, small = null;
   function away() { var f = RP.G.focus || R.camera.position; return Math.hypot(f.x, f.z); }
-  S.load = function () { RP.sys.later('screens', function () { open = true; if (!mesh || state || away() > 1400) return; load(); return new Promise(function (ok) { came.push(ok); }); }, 4); };
+  S.load = function () {
+    RP.sys.later('screens', function () { open = true; if (!mesh || state || away() > 1400) return; load(); return new Promise(function (ok) { came.push(ok); }); }, 4);
+    return fetch('assets/screens/small.webp?v=3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); }).then(function (im) { first = im; }).catch(function (e) { console.warn('screens', e); });
+  };
+  function preview() {   // (first: the sheets side by side, 512 each; the words are drawn on it like on the real ones)
+    var n = TICK + 1, c = document.createElement('canvas'), g, a = new Uint8Array(512 * 512 * 4 * n), l; c.width = 512; c.height = 512; g = c.getContext('2d', { willReadFrequently: true });
+    for (l = 0; l < n; l++) { g.clearRect(0, 0, 512, 512); g.drawImage(first, -512 * l, 0); a.set(g.getImageData(0, 0, 512, 512).data, 512 * 512 * 4 * l); } if (first.close) first.close(); first = null;
+    small = new T.DataArrayTexture(a, 512, 512, n); small.format = T.RGBAFormat; small.type = T.UnsignedByteType; small.minFilter = T.LinearMipmapLinearFilter; small.magFilter = T.LinearFilter; small.generateMipmaps = true; small.encoding = T.sRGBEncoding; small.needsUpdate = true;
+    R.renderer.initTexture(small); var z = SIZE; tex = small; SIZE = 512; words(true); withTex(function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); tex = null; SIZE = z; rest();
+  }
+  function rest() { Un.tSc.value = small || blank; Un.uHas.value = small ? 1 : 0; }   // what shows while the real sheets are not there
   function arrived() { came.splice(0).forEach(function (f) { f(); }); }
   function withTex(fn) { var r = R.renderer, gl = r.getContext(); r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(tex).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); fn(gl); r.state.unbindTexture(); }
   function load() {
@@ -227,7 +239,7 @@
     if (M.more) fetch(base + 'more.webp?v=3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE * 384 / 2048, resizeQuality: 'high' }, opt)); }).then(function (im) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, SIZE * 1664 / 2048, TICK, SIZE, SIZE * 384 / 2048, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); }); done(); }); }).catch(lost);
   }
   function band(gl, im, l, y, h) { gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, y, l, SIZE, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); }
-  function drop() { arrived(); queue.length = 0; if (tex) tex.dispose(); tex = null; Un.tSc.value = blank; Un.uHas.value = 0; state = 0; }
+  function drop() { arrived(); queue.length = 0; if (tex) tex.dispose(); tex = null; rest(); state = 0; }
   // the lines of words, drawn on a sheet of their own
   var said = '', clock = '', blank;
   function headlines() { if (saying) return [saying.t]; var d = (RP.save && RP.save.story || {}).done || {}, a = [], b = []; S.NEWS.forEach(function (n) { if (!n[0]) a.push(n[1]); else if (d[n[0]]) b.push(n[1]); }); b = extra.concat(b.slice(-3).reverse()); var o = []; a.forEach(function (x, i) { if (b.length && i % 3 === 0) o.push(b[(i / 3) % b.length]); o.push(x); }); return o; }
@@ -296,7 +308,7 @@
       if (p.length) { var q = M.at['p:' + p[0]], z = RP.col('#' + [5, 6, 7].map(function (j) { return ('0' + q[j].toString(16)).slice(-2); }).join('')); m = [z.r * 0.6 + c.r * 0.5, z.g * 0.6 + c.g * 0.5, z.b * 0.6 + c.b * 0.5]; } else m = [c.r, c.g, c.b]; d.avg = m.map(function (x) { return x * 1.35 + 0.06; });
     }); Un.tAd.value = f32(a, 6, n);
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(N), 4, true)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(U), 2)); g.setAttribute('aI', new T.BufferAttribute(new Uint16Array(A), 1)); g.setIndex(X); g.computeBoundingSphere(); S.tris = X.length / 3; P = N = U = A = X = null;
-    mesh = S.mesh = new T.Mesh(g, material()); mesh.name = 'screens'; mesh.matrixAutoUpdate = false; mesh.receiveShadow = true; R.scene.add(mesh); gather();
+    mesh = S.mesh = new T.Mesh(g, material()); mesh.name = 'screens'; mesh.matrixAutoUpdate = false; mesh.receiveShadow = true; R.scene.add(mesh); gather(); if (first) preview();
   };
   S.frame = function (dt) {
     if (!mesh) return; var f = RP.G.focus || R.camera.position, d = Math.hypot(f.x, f.z), t = performance.now();

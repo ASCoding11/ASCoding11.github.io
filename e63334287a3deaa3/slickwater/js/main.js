@@ -117,7 +117,7 @@
   Game.saved = saved; Game.hour = function () { return you().h; };
   // ------------------------------------------------------------------ the title: a slow look up Broadway
   var VIEW = { x: 2, y: 17, z: 78, tx: -14, ty: 27, tz: -150 }, menuT = 0;
-  function titlePlace() { RP.Clock.set(18.6); look(VIEW.x, VIEW.y, VIEW.z); }
+  function titlePlace() { RP.Clock.set(21.05);   /* dusk: the sky still violet, the screens and windows lit */ look(VIEW.x, VIEW.y, VIEW.z); }
   function menuCamera(dt) {
     menuT += dt; var c = R.camera, a = menuT * 0.02; c.position.set(VIEW.x + Math.sin(a) * 9, VIEW.y + Math.sin(a * 0.7) * 5, VIEW.z + Math.cos(a) * 14); c.fov = 46; c.updateProjectionMatrix(); c.lookAt(VIEW.tx, VIEW.ty, VIEW.tz); c.updateMatrixWorld();
   }
@@ -218,7 +218,7 @@
     }).then(function () {
       S.run('init'); RP.Menu.build(); G.focus = focus; titlePlace(); G.loading = true; menuCamera(0); requestAnimationFrame(loop); L.step('Putting up the buildings'); return L.painted();
     }).then(function () {
-      return wait(focus.x, focus.z, function () { L.part(RP.City.share()); });
+      return wait(focus.x, focus.z, function () { L.part(0.9 * RP.City.share()); });   // (the last tenth: the famous houses' fronts, and the first picture)
     }).then(function () {
       G.loading = false; RP.buildMs = performance.now() - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
       showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) { S.rest(); return up; } if ($('ls')) $('ls').style.display = 'none';
