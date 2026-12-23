@@ -19,6 +19,10 @@
  *                 comes a 'gameshop:wear' event with { id } on document: a game that puts the look on itself calls
  *                 preventDefault() on it, and its locker stays shut.)
  *   data-items    what this game's item ids start with (cosmetics.js '<prefix>-<slot>'), for any() below: "bb-decal bb-trail"
+ *   data-looks    the game's own locker.js, where its looks are drawn on ../lockerkit.js (and any file it needs before it, with
+ *                 a space between, such as "../lookfx.js locker.js"). The catalogue file, the kit and that
+ *                 file are fetched, in this order, only for someone who may see the Locker (the captains, a test with
+ *                 ?locker=1, everyone once payments open), so nobody else's game opens any slower for it
  *   data-gate     the name the game's locker asks captains.js about, may(open, '<name>'): while the shop is open that is also
  *                 true for a player who has won something of this game, and captains.js's onChange tells the game to look again
  *
@@ -48,7 +52,7 @@
 (function () {
   'use strict';
   if (window.GameShop) return;
-  var OPEN = false, LIVE = [];   // written by shop/tools/server-data.js from wallet.js PAYMENTS and shop/catalog/: don't edit by hand
+  var OPEN = false, LIVE = ['rollaway'];   // written by shop/tools/server-data.js from wallet.js PAYMENTS and shop/catalog/: don't edit by hand
   var me = document.currentScript, D = (me && me.dataset) || {}, GAME = D.game || '';
   var BASE = '/e63334287a3deaa3/', CACHE = 'gameshop:v1';
   var API = /(^|\.)ascoding11\.com$/.test(location.hostname) ? '/api/' : 'https://ascoding11.com/api/';
@@ -203,7 +207,13 @@
 
   if (!GAME) return;                                    // the shop page itself: only OPEN and LIVE are wanted there
   var css = document.createElement('style'); css.textContent = 'html.gs-player .gs-cap{display:none!important}#gameShopBtn{cursor:pointer}'; document.head.appendChild(css);
-  function sync() { refresh(); place(); }
+  function sync() { refresh(); place(); looks(); }
+  var looked = false;
+  function looks() {
+    if (looked || !D.looks || !(on() || (K().test && K().test('locker', GAME + ':locker')))) return;
+    looked = true;
+    [BASE + 'shop/catalog/' + GAME + '.js', BASE + 'lockerkit.js'].concat(D.looks.split(' ')).forEach(function (src) { var s = document.createElement('script'); s.async = false; s.src = src; document.head.appendChild(s); });
+  }
   function start() {
     var k = K(); if (!k) return;
     k.ready.then(sync); k.onChange(sync); if (k.onAccount) k.onAccount(sync);

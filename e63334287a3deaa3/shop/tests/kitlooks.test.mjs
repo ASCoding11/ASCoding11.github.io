@@ -1,0 +1,75 @@
+// The Lockers built on ../../lockerkit.js that ../../gameshop.js fetches (data-looks on a game's tag), in a real browser:
+//   python3 -m http.server 8962   (from the repo root, in another terminal; PORT=... for another port)
+//   node e63334287a3deaa3/shop/tests/kitlooks.test.mjs [game ...]      SHOTS=<folder> keeps a picture sheet of every look
+// For each game, three pages side by side:
+//   player  someone who may not see it: no Locker, none of its files fetched, no error
+//   looks   every look has a name, a rarity, a description and Spanish for all of it, and draws something of its own in the
+//           preview; wearing any of them changes no number the game plays by (SAME below, the game's own test hooks);
+//           the Locker and its button fit a computer, a phone and a phone held sideways
+//   won     with the shop open: nothing can be worn that wasn't won, and the shop's "Wear it" puts on what was
+import { createRequire } from 'node:module'; import { execFileSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const BASE = 'http://localhost:' + (process.env.PORT || 8962), BR = path.resolve(import.meta.dirname, '../..'), only = process.argv.slice(2);
+const GAMES = fs.readdirSync(BR).filter(d => { try { return / data-looks="/.test(fs.readFileSync(BR + '/' + d + '/index.html', 'utf8')); } catch { return false; } }).filter(d => !only.length || only.includes(d));
+
+// How to get a game ready and to its title screen, and what must come out the same whatever is worn. Each runs in the page.
+const HOOK = {
+  rollaway: { ready: () => !!window.__ra, title: () => { save.how = true; __ra.freeze(false); G.paused = false; showOverlay('menu'); renderMenu(); },
+    same: () => { __ra.freeze(false); __ra.startRun(false, 77); __ra.bot(true); G.snapAt = 900; G.snap = null; __ra.run(9, 30, false); return G.snap + ' ' + P.R; } }
+};
+let bad = 0, good = 0; const ok = (c, what, extra) => { if (c) good++; else { bad++; console.log('not ok   ' + what + (extra === undefined ? '' : ' ' + JSON.stringify(extra).slice(0, 400))); } };
+function lib(url) { const f = path.join(os.tmpdir(), 'gameshop-test-' + url.replace(/\W+/g, '_')); if (!fs.existsSync(f)) execFileSync('curl', ['-sSf', '-o', f, url]); return { path: f, contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*' } }; }
+async function visit(browser, game, o) {
+  const ctx = await browser.newContext({ viewport: { width: o.w || 1280, height: o.h || 800 }, locale: o.locale || 'en-US' }), p = await ctx.newPage(); p.asked = [];
+  p.on('pageerror', e => ok(false, game + ': page error', String(e.stack || e).slice(0, 300))); p.on('console', m => { if (m.type() === 'error' && !/Failed to load|net::/.test(m.text())) ok(false, game + ': console error', m.text().slice(0, 300)); }); p.on('request', q => p.asked.push(q.url()));
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => { const u = r.request().url(); return /three(\.js|@)/.test(u) && /\.js$/.test(u) ? r.fulfill(lib(u)) : r.abort(); });
+  if (o.open) await p.addInitScript(() => { window.__gameshopOpen = true; });
+  await p.goto(BASE + '/e63334287a3deaa3/' + game + '/' + (o.query || '')); await p.waitForFunction(HOOK[game].ready, null, { timeout: 40000 }); return p;
+}
+const PART = {
+  async player(b, game) {
+    const p = await visit(b, game, {}); await p.waitForFunction(() => window.GameShop && window.__captains, null, { timeout: 20000 }); await p.waitForTimeout(1500);
+    ok(!p.asked.some(u => /lockerkit|lookfx|\/locker\.js|shop\/catalog|cosmetics\.js|wallet\.js/.test(u)), game + ': a player fetches none of it', p.asked.filter(u => /lock|look|catalog|cosm|wallet/.test(u)));
+    ok(await p.evaluate(g => !window.__lockers && !document.querySelector('.lk') && !/\blocker\b/i.test(document.body.innerText), game), game + ': a player sees no Locker');
+  },
+  async looks(b, game) {
+    const H = HOOK[game], p = await visit(b, game, { query: '?locker=1', locale: 'es-MX' }); await p.waitForFunction(g => window.__lockers && __lockers[g], game, { timeout: 20000 }); await p.evaluate(H.title);
+    const words = await p.evaluate(g => { const K = __lockers[g], no = [], es = K.cfg.es || {}, say = t => { if (!t || !es[t]) no.push(t); }; K.cfg.slots.forEach(s => { [s.label, s.plain, s.plainDesc].forEach(say); K.items[s.id].forEach(i => { if (!i.rarity) no.push(i.name + ' has no rarity'); say(i.name); say(i.desc); }); if (!K.items[s.id].length) no.push(s.id + ' is empty'); }); return no; }, game);
+    ok(!words.length, game + ': every look has its words, in Spanish too', words);
+    const plain = await p.evaluate(H.same), n = await p.evaluate(g => { const K = __lockers[g], a = {}; K.cfg.slots.forEach(s => { a[s.id] = K.items[s.id].map(i => i.no); }); return a; }, game), most = Math.max(...Object.values(n).map(a => a.length));
+    for (const i of [0, Math.floor(most / 2), most - 1]) { await p.evaluate(([g, n, i]) => { for (const s in n) __lockers[g].wear(s, n[s][Math.min(i, n[s].length - 1)]); }, [game, n, i]); const now = await p.evaluate(H.same); ok(now === plain, game + ': looks change nothing the game plays by', [plain, now]); }
+    await p.evaluate(([g, n]) => { for (const s in n) __lockers[g].wear(s, 0); }, [game, n]); await p.evaluate(H.title);
+    // its thumbnails, as the Locker itself draws them
+    await p.evaluate(g => __lockers[g].open(), game); const sheet = [];
+    for (const s of Object.keys(n)) {
+      await p.evaluate(([g, s]) => __lockers[g].pick(s, 0), [game, s]); await p.waitForTimeout(250); await p.waitForFunction(g => !__lockers[g].busyThumbs(), game, { timeout: 30000 });
+      const r = await p.evaluate(() => { const c = [...document.querySelectorAll('.lk-grid canvas')].map(x => { const y = document.createElement('canvas'), g = y.getContext('2d'); y.width = x.width; y.height = x.height; g.fillStyle = '#241a48'; g.fillRect(0, 0, y.width, y.height); g.drawImage(x, 0, 0); return y; }), d = c.map(x => x.getContext('2d').getImageData(0, 0, x.width, x.height).data); return { urls: c.map(x => x.toDataURL()), names: [...document.querySelectorAll('.lk-grid button')].map(b => b.innerText.split('\n')[0]), near: d.map((a, i) => { let least = 1e9, who = -1; d.forEach((e, j) => { if (i === j) return; let k = 0; for (let q = 0; q < a.length; q += 4) if (Math.abs(a[q] - e[q]) + Math.abs(a[q + 1] - e[q + 1]) + Math.abs(a[q + 2] - e[q + 2]) + Math.abs(a[q + 3] - e[q + 3]) > 40) k++; if (k < least) { least = k; who = j; } }); return [least, who]; }) }; });
+      ok(r.near.length === n[s].length + 1, `${game} ${s}: a tile for every look`, [r.near.length, n[s].length]); r.near.forEach((x, i) => ok(x[0] > 60, `${game} ${s}: "${r.names[i]}" looks different from "${r.names[x[1]]}"`, x[0])); r.urls.forEach((u, i) => sheet.push([u, r.names[i], !i]));
+    }
+    if (process.env.SHOTS) { const q = await p.context().newPage(); await q.setViewportSize({ width: 1330, height: 300 }); await q.setContent('<body style="margin:8px;background:#1b1b26;font:12px sans-serif;color:#eee">' + sheet.map(x => (x[2] ? '<br clear=all><hr>' : '') + `<div style="float:left;width:164px;margin:2px"><img width=160 src="${x[0]}"><br>${x[1]}</div>`).join('')); await q.screenshot({ path: path.join(process.env.SHOTS, 'looks-' + game + '.png'), fullPage: true }); await q.close(); }
+    await p.evaluate(g => __lockers[g].close(), game);
+    for (const [w, h] of [[1366, 768], [390, 844], [844, 390], [360, 640]]) {
+      await p.setViewportSize({ width: w, height: h }); await p.evaluate(H.title); await p.waitForTimeout(250); const at = `${game} ${w}x${h}`;
+      const m = await p.evaluate(g => { const b = __lockers[g].button(); if (!b) return 'no button'; b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); return { in: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, top: b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)), tall: r.height }; }, game);
+      ok(m.in && m.top && m.tall >= 30, at + ': the Locker button is there to press', m); if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `title-${game}-${w}.png`) });
+      await p.evaluate(g => __lockers[g].button().click(), game); await p.waitForTimeout(350);
+      const o = await p.evaluate(() => { const c = document.querySelector('.lk-card'); if (!c || !c.getClientRects().length) return 'not open'; const out = [...c.querySelectorAll('button')].filter(b => !b.closest('.lk-grid')).filter(b => { const r = b.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1; }).map(b => b.textContent), g = document.querySelector('.lk-grid').getBoundingClientRect(); return { out, wide: document.documentElement.scrollWidth > innerWidth + 1, tiles: g.height }; });
+      ok(o.out && !o.out.length && !o.wide && o.tiles > 90, at + ': the Locker fits', o); if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `locker-${game}-${w}.png`) });
+      await p.keyboard.press('Escape'); await p.waitForTimeout(150); ok(await p.evaluate(g => !__lockers[g].isOpen(), game), at + ': Escape closes it');
+    }
+  },
+  async won(b, game) {
+    const p = await visit(b, game, { open: true, query: '?cosmetics=1' }); await p.waitForFunction(g => window.__lockers && __lockers[g], game, { timeout: 20000 }); const K = f => p.evaluate(f, game);
+    await p.waitForFunction(g => __lockers[g].on(), game, { timeout: 20000 }).catch(() => {}); ok(await K(g => __lockers[g].on()), game + ': the Locker is there once the shop is open');
+    const [slot, no, id, tag] = await K(g => { const k = __lockers[g], s = k.cfg.slots[0], i = k.items[s.id][1]; return [s.id, i.no, i.id, s.key + i.no]; });
+    ok(await p.evaluate(([g, s, n]) => { __lockers[g].wear(s, n); return __lockers[g].wire() === ''; }, [game, slot, no]), game + ': a look that isn’t owned can’t be worn');
+    await p.context().route('https://ascoding11.com/api/owned*', r => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ players: { winner1: [id] } }) }));
+    await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(id => GameShop.can(id), id, { timeout: 10000 }).catch(() => {});
+    await p.evaluate(id => document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id }, cancelable: true })), id);
+    ok(await K(g => __lockers[g].wire()) === tag, game + ': a look just won is put on from the shop', await K(g => __lockers[g].wire()));
+  }
+};
+const parts = (process.env.PART || 'player looks won').split(' '), jobs = GAMES.flatMap(g => parts.map(n => [g, n])), t0 = Date.now();
+if (!GAMES.length) { console.log('no such game'); process.exit(1); }
+await Promise.all([0, 1, 2].map(async () => { let j; while ((j = jobs.shift())) { const [g, n] = j, b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); if (!HOOK[g]) ok(false, g + ' has no HOOK here'); else try { await PART[n](b, g); } catch (e) { ok(false, g + ' ' + n + ' stopped', String(e.stack || e).slice(0, 500)); } await b.close(); console.log(`${g} ${n}: done, ${Math.round((Date.now() - t0) / 1000)} s`); } }));
+console.log(`${good} passed, ${bad} failed`); process.exit(bad ? 1 : 0);

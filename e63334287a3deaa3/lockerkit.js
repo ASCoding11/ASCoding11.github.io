@@ -208,7 +208,7 @@
     }
     // the item names' prices and what is owned: fetched only for someone who may see the Locker, or once the shop is live
     function wake() {
-      if (free() || def.live) load1();
+      if (free() || (def.live && (!window.GameShop || GameShop.OPEN))) load1();   // (nothing to buy or own while payments are off)
       refresh();
     }
     var woke = null;
@@ -378,7 +378,7 @@
     sync(); setTimeout(wake, 0);
 
     var kit = { on: on, worn: worn, wire: function () { return wireOf(worn()); }, parse: parse, wireOf: wireOf, wear: wear, count: count, best: best, counter: counter, won: won, lost: dropNote, sync: sync, open: open, close: close, items: ORDER, cfg: cfg, live: !!def.live };
-    if (navigator.webdriver) { (window.__lockers = window.__lockers || {})[cfg.game] = kit; Object.assign(kit, { pick: pick, isOpen: isOpen, owns: owns, state: function () { return JSON.parse(JSON.stringify(S)); }, busyThumbs: function () { return queue.length; }, turn: function (y) { yaw = y; spin = false; } }); }
+    if (navigator.webdriver) { (window.__lockers = window.__lockers || {})[cfg.game] = kit; Object.assign(kit, { pick: pick, isOpen: isOpen, owns: owns, state: function () { return JSON.parse(JSON.stringify(S)); }, busyThumbs: function () { return queue.length; }, button: function () { return btn; }, turn: function (y) { yaw = y; spin = false; } }); }
     return kit;
   }
   window.BackRoomLockerKit = { create: create, FIRST_EARNED: FIRST_EARNED };
