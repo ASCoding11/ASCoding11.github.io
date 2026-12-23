@@ -69,6 +69,17 @@ for r in load('ovt.json'):
     if not q: lost['Overture places with no front'] += 1; continue
     up = bool(UP.search(a or '')); w = r['confidence'] * 1.6 - K[k][3] * 0.8 - (1.4 if up else 0) + (0.4 if r.get('brand') else 0)
     q[0].cand.append((w, k, q[1], word((r.get('names') or {}).get('primary')), 'u' if up else 'o', no)); used['Overture places'] += 1
+# the City's list of sidewalk cafes (tools/streets/dining.py: x, z on the building line, yaw, 1 = in the road, width, length): behind the tables is a place to eat
+FOOD = {'rest', 'cafe', 'bar', 'pizza', 'diner', 'chinese', 'korean', 'sushi', 'fast', 'indian', 'bakery', 'roast', 'juice', 'deli'}; DINE = next((p for p in (ROOT + '/assets/streets/dining.json', W + '/streets/dining.json') if os.path.exists(p)), None)
+if DINE:
+    P6 = json.load(open(DINE))['P']
+    for i in range(0, len(P6), 6):
+        if P6[i + 3] == 1: continue
+        q = nearest(P6[i] / 10, P6[i + 1] / 10, None)
+        if not q: lost['sidewalk cafes with no front'] += 1; continue
+        f, at = q; near = [j for j, c in enumerate(f.cand) if K[c[1]][0] in FOOD and c[4] != 'u' and abs(c[2] - at) < 7]
+        if near: j = max(near, key=lambda j: f.cand[j][0] - abs(f.cand[j][2] - at) * 0.2); f.cand[j] = (4.0,) + tuple(f.cand[j][1:]); used['sidewalk cafes, the restaurant known'] += 1
+        else: f.cand.append((3.5, 'american', at, '', 'r', None)); used['sidewalk cafes, a restaurant put behind'] += 1
 BYNO = {(f.name, c[5]): (f, c[2]) for f in FR for c in f.cand if c[5]}
 for r in load('store.json'):
     if 'latitude' not in r: continue
@@ -151,6 +162,7 @@ def lay(f, i):
     ar = area(f, LAT[i], LON[i]); sd = h(round(f.x * 4), round(f.z * 4), 7); seed = int(sd * 1e9); f.ar = ar; typ = next((TYPICAL[a] for a in ar if a in TYPICAL), TYPICAL['*']).split()
     if f.stoop or f.L < 2.6 or f.gh < 2.5: return None
     yr = max([r[0] for r in f.reg] or [0]); rows = [r for r in f.reg if r[0] == yr]; nr = len(rows); vac = sum(r[1] for r in rows); foc = next((FOCUS[a] for a in ar if a in FOCUS), set()); dear = {'soho', 'nolita', 'fifth', 'mad'} & set(ar); row = 'curry' in ar and f.nz < -0.5; c = sorted([tuple(q[:1]) + ('boutique',) + tuple(q[2:]) if dear and q[1] in ('dollar', 'wholesale') or 'mad' in ar and q[1] == 'clothes' else tuple(q[:1]) + ('indian',) + tuple(q[2:]) if row and K[q[1]][0] in ('rest', 'chinese', 'fast', 'sushi') and h(round(q[2]), sd, 41) < 0.75 else q for q in f.cand], key=lambda q: -q[0] - (0.6 if q[1] in foc else 0)); got = []; up = []
+    if 'ct' in ar: c = [q[:1] + ('chinese',) + q[2:] if q[1] == 'korean' else q for q in c]   # (Chinatown as people know it)
     for q in c:
         if any((q[3] and g[3] and (q[3] in g[3] or g[3] in q[3])) or (q[4] != 'r' and K[g[1]][0] == K[q[1]][0] and abs(g[2] - q[2]) < 6 and q[1] != 'jewelry') for g in got): continue
         if q[4] == 'u' or K[q[1]][3] == 2 or q[0] < 0.7: up.append(q); continue
@@ -224,7 +236,7 @@ def main():
         # signs that stand out or hang upstairs: the tall ones of the trades here, and trades one flight up
         res[i] = (rec, q[1])
     for i in sorted(res): OUT[(FR[i].tx, FR[i].tz)].append((FR[i],) + res[i])
-    J = dict(looks=LOOKS, areas=AREAS, cell=CELL, signs=[[s['words'], s['style'], s['col'], s['w'], 1 if s['small'] else 0, s.get('sq', -1)] for s in SF], tall=[[s['kinds'], s['areas'], s['style'], s['col'], s['w']] for s in ST], kinds=list(K), ups={k: BYKIND[k] for k in K if K[k][3]})
+    J = dict(looks=LOOKS, areas=AREAS, cell=CELL, signs=[[s['words'], s['style'], s['col'], s['w'], 1 if s['small'] else 0, s.get('sq', -1)] for s in SF], tall=[[s['kinds'], s['areas'], s['style'], s['col'], s['w']] for s in ST], kinds=list(K), ups={k: [i for i in BYKIND[k] if '*' in SF[i]['areas']] for k in K if K[k][3]}, own={a: {k: l for k in K if K[k][3] for l in [[i for i in BYKIND[k] if a in SF[i]['areas']]] if l} for a in ('kt', 'ct', 'li', 'stm', 'curry', 'j47')})
     b = bytearray(); head = json.dumps(J, separators=(',', ':'), ensure_ascii=False).encode(); b += struct.pack('<I', len(head)) + head; b += b'\0' * (-len(b) % 4); keys = list(K)
     b += struct.pack('<I', len(OUT)); nf = 0
     # a tile: i8 x, i8 z, u16 fronts; a front: i16 x2 the middle (1/8 m from the tile's), u16 length (1/8 m), u8 x2 its areas, u8 shops, u8 trades upstairs; a shop: u8 look, u8 cells, u16 sign (0 none)

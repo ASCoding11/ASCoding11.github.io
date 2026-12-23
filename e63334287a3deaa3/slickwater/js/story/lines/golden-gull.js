@@ -528,9 +528,57 @@ scanner: Say again, detective?
 marlow radio: I know who it is. I arrested her six years ago. She was polite about it.
   > Ya sé quién es. La arresté hace seis años. Fue muy educada.
 
+== totram story
+odell phone: Not the garage. They've had a look at the garage. Come to the tram.
+  > Al taller no. Ya le echaron un ojo al taller. Vengan al teleférico.
+jonah: The TRAM tram? Over the river?
+  > ¿El teleférico? ¿El que cruza el río?
+odell phone: Nobody follows you onto a tram. Where would they stand?
+  > Nadie te sigue a un teleférico. ¿Dónde se pararía?
+
+== chat6 chat
+mara: How do we get a gull onto a tram?
+  > ¿Cómo subimos una gaviota a un teleférico?
+jonah: In New York? You carry it on.
+  > ¿En Nueva York? Cargándola.
+mara: ... Under a coat.
+  > ... Debajo de un abrigo.
+jonah: You carry it on, and you look tired.
+  > La cargas, y pones cara de cansado.
+
+== chat7 chat
+mara: Forty years, and you've never been on it?
+  > ¿Cuarenta años y nunca te has subido?
+odell phone: I drive a tow truck. I like things where I can reach them.
+  > Manejo una grúa. Me gusta tener las cosas al alcance de la mano.
+[wait 1.2]
+nell phone: He's scared of heights.
+  > Le dan miedo las alturas.
+odell phone: I'm not scared of HEIGHTS. Heights stay where they are.
+  > No me dan miedo las ALTURAS. Las alturas no se mueven.
+
 == end story
-odell: Hello, you ugly thing.
-  > Hola, fea.
+[wait 1.5]
+odell: All my life in this city, and I've never been on it.
+  > Toda la vida en esta ciudad y nunca me había subido.
+nell: You said it was for tourists.
+  > Decías que era para turistas.
+odell: It IS for tourists. Look at it.
+  > ES para turistas. Mira nada más.
+[wait 1.6]
+odell: ... It's pretty good.
+  > ... Está bastante bien.
+nell: I brought Walter. He always said he'd ride it the day the car broke down.
+  > Traje a Walter. Siempre dijo que se subiría el día que se descompusiera el coche.
+odell: The car never broke down.
+  > El coche nunca se descompuso.
+[wait 1.8]
+jonah: Is it supposed to swing like that?
+  > ¿Es normal que se columpie así?
+mara: Don't ask it questions.
+  > No le hagas preguntas.
+odell: All right. Hand her over. Hello, you ugly thing.
+  > Bueno. Pásamela. Hola, fea.
 nell: He means the gull, Jonah.
   > Se lo dice a la gaviota, Jonah.
 [wait 0.8]
@@ -545,8 +593,18 @@ nell: Why's everyone looking at the tin?
   > ¿Por qué todos miran la lata?
 jonah: Force of habit.
   > Costumbre.
-{?bear} odell: And why is there a bear in my garage?
-  > ¿Y por qué hay un oso en mi garaje?
-{?bear} mara: He had an itch.
-  > Le picaba la nariz.
+{?bear} odell: And who let the bear on?
+  > ¿Y quién dejó subir al oso?
+{?bear} mara: He had exact change.
+  > Traía cambio exacto.
+[wait 1]
+jonah: What do we do when we get there?
+  > ¿Qué hacemos cuando lleguemos?
+odell: Ride back.
+  > Regresar.
+mara: That's the whole plan?
+  > ¿Ese es todo el plan?
+odell: That's everybody's plan.
+  > Es el plan de todo el mundo.
+[wait 1.4]
 `);

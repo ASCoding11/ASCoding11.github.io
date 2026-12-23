@@ -71,13 +71,17 @@
   X.PLAZAS = [];
   plaza('bryant', 390, 321, 72, 48, 26, 20, true); plaza('sixth', 236, -390, 34, 95, 26, 10); plaza('herald', 258, 825, 30, 62, 20, 8); plaza('greeley', 291, 990, 30, 58, 16, 6);
   plaza('unionsouth', 800, 2425, 62, 52, 24, 14); plaza('madisonsouth', 625, 1750, 58, 55, 22, 8); plaza('timessq', -8, -60, 32, 72, 32, 15); plaza('timessq2', -4, 80, 30, 68, 28, 12); plaza('washington', 565, 3116, 58, 55, 22, 14);
+  // is a street's sidewalk right here, with nothing in between?
+  function curb(p) {
+    var l = RP.Roads.near(p.x, p.z, 16), i, e, a = {}, d; for (i = 0; i < l.length; i++) { e = l[i].e; if (e.kind !== 'street' || e.deck) continue; d = l[i].side > 0 ? e.wr : e.wl; if (l[i].d > d + 7) continue; RP.Roads.at(e, l[i].s, (l[i].side > 0 ? 1 : -1) * (d + 2.5), a); var n = Math.ceil(Math.hypot(a.x - p.x, a.z - p.z)), j, k; for (j = 1; j < n; j++) { k = RP.City.kind(p.x + (a.x - p.x) * j / n, p.z + (a.z - p.z) * j / n); if (k === 11 || k === 4) break; } if (j >= n) return true; } return false;
+  }
   function still(o, p) { if (open(p.x, p.z, o)) return true; p.to.forEach(function (q) { q.to.splice(q.to.indexOf(p), 1); }); p.to.length = 0; o.P.splice(o.P.indexOf(p), 1); return false; }   // (tables and planters come later than the ground)
   function from(o) { var F = G.focus, i, p; for (i = 0; i < 6; i++) { p = o.P[Math.floor(Math.random() * o.P.length)]; if (p && p.to.length && Math.hypot(p.x - F.x, p.z - F.z) < 95 && still(o, p)) return { x: p.x, z: p.z, yaw: Math.random() * 6.28, pose: 'idle', at: p }; } return null; }
   function stroll(m) {   // on to the next point, seldom back
     var s = m.spot, p = s.p.at, b = null, bs = -9, i; s.legs = (s.legs || 0) + 1; for (i = p.to.length - 1; i >= 0; i--) { var q = p.to[i]; if (!still(s.o, q)) continue; var w = Math.atan2(q.x - p.x, q.z - p.z), k = (s.w == null ? 0 : Math.cos(w - s.w)) + Math.random() * 0.7; if (k > bs) { bs = k; b = q; s.w2 = w; } }
     if (b && !clear(p, b, s.o)) { p.to.splice(p.to.indexOf(b), 1); i = b.to.indexOf(p); if (i >= 0) b.to.splice(i, 1); if (p.to.length) { s.legs--; stroll(m); return; } b = null; }   // (something stands there by now)
-    if (b && s.legs > 14 && s.legs < 60) { i = RP.City.kind(p.x, p.z); if (i !== 1 && i !== 6) { if (!m.seen && m.near > 25) { forget(m); RP.Peds.remove(m); return; } i = 0; } else b = null; }   // on their way out they stay on the paths as far as the sidewalk
-    if (!b || s.legs > 59) { leave(m, true); return; } s.w = s.w2; s.p.at = b; RP.Peds.go(m, b.x + (Math.random() - 0.5) * 0.4, b.z + (Math.random() - 0.5) * 0.4, m.top * 0.95, function (k, there) { if (k.spot) { if (there) stroll(k); else { k.state = 'act'; k.until = 1e9; leave(k); } } });
+    if (b && s.legs > 14 && s.legs < 60) { if (!curb(p)) { if (!m.seen && m.near > 25) { forget(m); RP.Peds.remove(m); return; } } else b = null; }   // on their way out they stay on the paths as far as the sidewalk
+    if (!b || s.legs > 59) { if (curb(p)) leave(m, true); else if (!m.seen && m.near > 25) { forget(m); RP.Peds.remove(m); } else { m.state = 'act'; m.until = 1e9; m.pose = 'text'; s.left = s.t + 20; } return; } s.w = s.w2; s.p.at = b; RP.Peds.go(m, b.x + (Math.random() - 0.5) * 0.4, b.z + (Math.random() - 0.5) * 0.4, m.top * 0.95, function (k, there) { if (k.spot) { if (there) stroll(k); else { k.state = 'act'; k.until = 1e9; leave(k); } } });
   }
 
   // the benches and chairs of the parks near you: some sit there, the more the finer the hour
@@ -102,7 +106,7 @@
   function take(o, i, p, m) { m.keep = m.extra = m.wild = true; m.spot = { o: o, i: i, p: p, sx: p.sx, sz: p.sz, t: 0, left: 40 + Math.random() * 160 }; o.m.push(m); men.push(m); if (loose(o)) lows++; }
   function forget(m) { var s = m.spot; if (!s) return; var i = s.o.m.indexOf(m); if (i >= 0) s.o.m.splice(i, 1); if (loose(s.o)) lows--; i = men.indexOf(m); if (i >= 0) men.splice(i, 1); m.spot = null; m.extra = false; m.fy = null; }
   function leave(m, out) {
-    var i, j, o, q, b = null, bd = 14, d, k = RP.City.kind(m.pos.x, m.pos.z); if (!out && !m.gone && m.state === 'act' && m.fear <= 0 && k !== 1 && k !== 6) for (i = 0; i < X.PLAZAS.length; i++) {   // up from a bench: by the paths
+    var i, j, o, q, b = null, bd = 14, d; if (!out && !m.gone && m.state === 'act' && m.fear <= 0 && !curb(m.pos)) for (i = 0; i < X.PLAZAS.length; i++) {   // up from a bench: by the paths
       o = X.PLAZAS[i]; if (Math.abs(m.pos.x - o.x) > o.hx || Math.abs(m.pos.z - o.z) > o.hz) continue; for (j = 0; j < o.P.length; j++) { q = o.P[j]; d = Math.hypot(q.x - m.pos.x, q.z - m.pos.z); if (d < bd && q.to.length && free(m.pos, q)) { bd = d; b = q; } }
       if (b) { forget(m); take(o, 0, { x: b.x, z: b.z, yaw: 0, pose: 'idle', at: b }, m); m.spot.legs = 10; walkTo(m, m.spot.p); return; }
       if (!X.off) { if (!m.seen && m.near > 20) { forget(m); RP.Peds.remove(m); } else m.spot.t = 0; return; }   // (no way out but through the flowers: not now)
@@ -110,7 +114,7 @@
     forget(m); if (!m.gone && (m.state === 'act' || m.state === 'to')) RP.Peds.release(m); else m.keep = m.wild = false; }
   // somebody who walks by anyway, not far, for a place that is in view
   function passer(p) { var L = RP.Peds.list, b = null, bd = 24; for (var i = 0; i < L.length; i++) { var m = L[i]; if (m.keep || m.state !== 'go' || m.mate || m.lead || m.call || m.scene || m.fear > 0) continue; var d = Math.hypot(m.pos.x - p.x, m.pos.z - p.z); if (d < bd) { bd = d; b = m; } } return b && free(b.pos, p) ? b : null; }
-  function free(a, b) { var d = Math.hypot(b.x - a.x, b.z - a.z), n = Math.ceil(d / 0.7), i; for (i = 1; i < n; i++) { var x = a.x + (b.x - a.x) * i / n, z = a.z + (b.z - a.z) * i / n; if (road(x, z) || W.blocked(x, W.ground(x, z, 3).y + 0.4, z, 0.3, 1.1)) return false; } return true; }
+  function free(a, b) { var d = Math.hypot(b.x - a.x, b.z - a.z), n = Math.ceil(d / 0.7), i; for (i = 1; i < n; i++) { var x = a.x + (b.x - a.x) * i / n, z = a.z + (b.z - a.z) * i / n; if (road(x, z) || RP.City.kind(x, z) === 11 && RP.City.kind(b.x, b.z) !== 11 || W.blocked(x, W.ground(x, z, 3).y + 0.4, z, 0.3, 1.1)) return false; } return true; }
   function walkTo(m, p) { RP.Peds.go(m, p.x, p.z, 1.25, function (k, there) { if (!k.spot) return; if (there) settle(k, p); else { k.spot.p = p; k.state = 'act'; k.until = 1e9; leave(k); } }); }
   function loose(o) { return o.many || o.walk || o.low; }
   function room(o) { var w = RP.Peds.want(), all = Math.round(w * 0.66) - men.length; return loose(o) ? Math.min(all, Math.round(w * 0.36) - lows) : Math.min(all, Math.round(w * 0.55) - men.length + lows); }   // (lines and steps, and plazas and benches, each have a share; a third at least walk down the street)
@@ -136,7 +140,7 @@
       var F = G.focus, P = RP.Peds, i, o, m; if (!P || !P.list) return; if (Math.hypot(F.x - lx, F.z - lz) > 60) fresh = 5; lx = F.x; lz = F.z; fresh -= dt; if ((T -= dt) > 0) return; T = fresh > 4.2 ? 0 : 0.12; X.n = men.length;
       for (i = men.length - 1; i >= 0; i--) {   // frightened, hit, gone, or a long time there: on with their own lives
         m = men[i]; var s = m.spot, d = Math.hypot(m.pos.x - F.x, m.pos.z - F.z); if (m.gone) { forget(m); continue; } if (m.state !== 'act' && m.state !== 'to') { leave(m); continue; }
-        if (d > OUT || (s.o.many || s.o.walk) && d > 85 && !m.seen) { forget(m); P.remove(m); continue; } s.t += 0.12; if (d < 70 && !s.ok && m.state === 'act') { s.ok = true; if (s.p.y == null && W.blocked(m.pos.x, m.pos.y + 0.35, m.pos.z, 0.2, 1.1)) { if (m.seen) leave(m); else { forget(m); P.remove(m); } continue; } } if (X.off || !s.o.line && s.t > s.left && m.state === 'act') { if (m.seen || d < 30) { if (d < 60) leave(m); else s.t = 0; } else s.t = 0; }
+        if (d > OUT || (s.o.many || s.o.walk) && d > 85 && !m.seen) { forget(m); P.remove(m); continue; } s.t += 0.12; if (d < 80 && s.t > (s.ok || 0) && m.state === 'act') { s.ok = s.t + 4; if (s.p.y == null && W.blocked(m.pos.x, m.pos.y + 0.35, m.pos.z, 0.2, 1.1)) { if (m.seen) leave(m); else { forget(m); P.remove(m); } continue; } } if (X.off || !s.o.line && s.t > s.left && m.state === 'act') { if (m.seen || d < 30) { if (d < 60) leave(m); else s.t = 0; } else s.t = 0; }
       }
       if (X.off) return; var h = hour(), r = rest(), tries = fresh > 0 ? 40 : 2, t0 = performance.now();
       if (fresh > 0) for (i = 0; i < X.LIST.length; i++) { o = X.LIST[i]; if (o.many || o.walk || o.low || !here(o)) continue; while (performance.now() - t0 < 2.5 && fill(o, X.want(o, h, r))); }   // you have just come: the lines and the steps first

@@ -10,5 +10,5 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
   if (more) { const d = Buffer.from(more.split(',')[1], 'base64'); t += d.length; fs.writeFileSync(path.join(root, 'assets/screens/more.webp'), d); }
   const A = D.ads.filter(a => a.name).concat(D.text).map(a => ({ id: a.id, c: a.c[0], c2: a.c[1], pics: M['p:' + a.id] ? [a.id].concat(a.reel || []) : [] }));
   fs.writeFileSync(path.join(root, 'js/city/screens-map.js'), '/* Where everything lies on the sheets of assets/screens/: made by tools/screens/make.js, do not edit. [layer, x, y, w, h, average colour] in pixels of 2048. */\nRP.ScreenMap = { layers: ' + O.length + ', more: ' + (more ? 1 : 0) + ',\n  at: ' + JSON.stringify(M).replace(/\],/g, '],\n    ') + ',\n  ads: ' + JSON.stringify(A).replace(/\},/g, '},\n    ') + ' };\n');
-  console.log(O.length + ' sheets, ' + (t / 1e6).toFixed(2) + ' MB, ' + A.length + ' adverts'); await b.close(); s.close();
+  console.log(O.length + ' sheets, ' + (t / 1e6).toFixed(2) + ' MB, ' + A.length + ' adverts'); await b.close(); s.close(); await require('./small.js')();
 })();
