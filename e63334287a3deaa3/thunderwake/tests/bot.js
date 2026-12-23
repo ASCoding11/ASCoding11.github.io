@@ -13,11 +13,14 @@ window.Bot = (function () {
   function aimAt(p, dt, k) { var C = TW.Cam, e = C.pos, dx = p.x - e.x, dz = p.z - e.z, dy = p.y - e.y; C.yaw = M.dampAngle(C.yaw, Math.atan2(dx, dz), k || 10, dt); C.pitch = M.damp(C.pitch, M.clamp(Math.atan2(dy, Math.hypot(dx, dz)), -.6, .7), k || 10, dt); return Math.abs(M.wrap(Math.atan2(dx, dz) - C.yaw)); }
   window.__bot = function (dt) {
     var P = TW.G.player, G = TW.G, In = TW.In, f = {}, c, i; B.t += dt; In.fake = f; if (!P || !B.on) return; if (G.cine) { if (B.skip) f.jump = 1; return; } if (P.dead) return; if (B.look && B.look(dt, f)) return; c = P.can; var h = P.flyer(), pulse = B.t % .3 < .15;
-    if (TW.Hud.pressing) { if (pulse) f[TW.Hud.pressing] = 1; }
+    var job = TW.Kit.job && TW.Kit.job(), car = TW.Kit.carrying && TW.Kit.carrying(); if (job) { if (B.letGo && B.letGo()) { f.dodge = 1; return; } if (Math.abs(job.t - job.every) < .05) f[job.o.act] = 1; return; }
+    if (car) { if (!car.up && car.b > .9 && Math.hypot(P.pos.x - car.at.x, P.pos.z - car.at.z) < 3.8 || car.up && car.b < .2) { if (pulse) f.use = 1; } if (!car.up) return; }
+    else if (TW.Hud.pressing) { if (TW.Hud.pressText === 'Answer') { } else if (TW.Hud.pressText === 'Catch it') { if (B.catchAt && B.catchAt()) f.aim = 1; return; } else if (pulse) f[TW.Hud.pressing] = 1; }
     if (P.frozen) return; if (TW.Use.near) { f.use = 1; return; }
     var best = null, bd = 1e9, n = 0; G.foes.forEach(function (q) { if (!q.alive || q.ghost || q.untouch || q.o && q.o.hush || q.hush) return; var d = q.near ? q.near(P.cpos) : q.c.distanceTo(P.cpos); if (d < 5) n++; if (d < bd) { bd = d; best = q; } });
     for (i = 0; i < TW.Combat.shots.length; i++) { var s = TW.Combat.shots[i]; if (s.mine === false && s.p.distanceTo(P.cpos) < 14 && c.whirl && P.home() && P.hammer && P.hammer.n > .1 && s.d.dot(P.cpos.clone().sub(s.p)) > 0) { f.whirl = 1; } }
     if (h && !P.home()) { B.out = (B.out || 0) + dt; if (h.o.keep && c.throw && (h.st === 'stuck' || h.st === 'pin' && bd < 4 || B.out > 1.1) && pulse) f.aim = 1; } else B.out = 0;
+    if (h && !h.o.keep && !P.home() && h.st !== 'out' && h.p && h.p.distanceTo(P.pos) < 30) { walk(P, f, h.p.x, h.p.z, .5); if (best && bd < 2.6 && pulse) f.fire = 1; return; }
     if (c.belt && P.belt >= 1 && best) f.belt = 1;
     if (best && bd < 60) {
       var a = best.aim || best.c, off = aimAt(a, dt), reach = 2.6; B.cd = (B.cd || 0) - dt; if (f.whirl) { return; }

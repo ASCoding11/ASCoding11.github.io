@@ -27,7 +27,7 @@
     function next(k) { j.t = -(o.rest || 0) + (k || 0) * j.every; j.i++; hit = led = false; }
     j.until = function () { return function () { return !j.on; }; }; L = j; return j;
   };
-  var L = null; K.job = function () { return L; };
+  var L = null; K.job = function () { return L; }; K.carrying = function () { return carry; };
 
   // ------------------------------------------------------------------ the net
   var netG = null, netM = null, nets = [];
