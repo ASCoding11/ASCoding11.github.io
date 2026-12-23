@@ -265,7 +265,7 @@
 {"area": "downtown", "name": "The Cary Building, Reade Street", "at": [634, 1.7, 5019, 153, 20]},
 {"area": "downtown", "name": "The Equitable's arch on Broadway", "at": [762, 1.7, 5838, 92, 20]},
 {"area": "downtown", "name": "100 Broadway, the porch of columns", "at": [773, 1.7, 5893, 85, 18]},
-{"area": "downtown", "name": "71 and 65 Broadway from the churchyard corner", "at": [778, 1.7, 5975, 240, 28]}
+{"area": "downtown", "name": "71 and 65 Broadway from the churchyard corner", "at": [778, 1.7, 5975, 240, 28]},
 {"area": "midtown east", "name": "Grand Central from 42nd and Park", "at": [866, 1.7, 250, 28, 22]},
 {"area": "midtown east", "name": "Grand Central and the Chrysler, from Vanderbilt", "at": [832, 1.7, 240, 60, 18]},
 {"area": "villages", "name": "The old Essex Street market", "at": [1903, 1.7, 3845, 75, 8]},
@@ -274,5 +274,9 @@
 {"area": "midtown east", "name": "The Shelton, 49th and Lexington", "at": [1048, 1.7, -330, 140, 14]},
 {"area": "midtown east", "name": "The Armenian cathedral, Second Avenue at 34th", "at": [1412, 1.7, 863, 30, 14]},
 {"area": "chelsea", "name": "The college's old building, 23rd and Lexington", "at": [1036, 1.7, 1741, 135, 24]},
-{"end": "add your views above this line, one a line, each with a comma"}
+{"end": "add your views above this line, one a line, each with a comma"},
+{"area": "downtown", "name": "1 Broadway from Bowling Green", "at": [768, 1.7, 6325, 285, 24]},
+{"area": "downtown", "name": "The synagogue in Pike Street", "at": [1874, 1.7, 4600, 40, 18]},
+{"area": "downtown", "name": "Church of Sea and Land, Market and Henry", "at": [1762, 1.7, 4690, 215, 16]},
+{"area": "downtown", "name": "Chatham Square library", "at": [1579, 1.7, 4755, 144, 28]}
 ]
