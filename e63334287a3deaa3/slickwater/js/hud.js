@@ -124,7 +124,7 @@
   // the HUD is data-noi18n (much of it is written every frame), so it says its own words again when the language changes
   function words() {
     var e = H.el, o = H.obj, p = RP.G.player;
-    txt(e.stealthTag, t('Sneaking')); txt(e.objective.children[0], t('New objective')); txt(e.objective.children[1], again(o.text)); txt(e.objective.children[2], again(o.sub)); H._rects = null;
+    txt(e.stealthTag, t('Sneaking')); txt(e.objective.children[0], t(H.obj && H.obj.lead ? 'Next job' : 'New objective')); txt(e.objective.children[1], again(o.text)); txt(e.objective.children[2], again(o.sub)); H._rects = null;
     (H.cardWas || []).forEach(function (w, i) { txt(e.card.children[i], again(w)); });
     renderSubs(); if (H.callWas) txt(e.callout, again(H.callWas)); Array.prototype.forEach.call(e.feed.children, function (d) { d.textContent = again(d._k) + (d._n > 1 ? '  x' + d._n : ''); });
     if (H.interact) H.interact = again(H.interact); here(); H._pr = null; H._cl = null; H._spd = null; H._way = null; Object.keys(H.metre || {}).forEach(function (k) { H.metre[k].el.firstChild.textContent = again(k); });
@@ -150,8 +150,8 @@
   // ------------------------------------------------------------------ words
   // A hint can be written once for everyone, or as { keys, pad, touch } when what you press is part of it
   H.say = function (s) { if (!s || typeof s === 'string') return s || ''; return (RP.In.lastDevice === 'touch' || RP.touch && RP.In.lastDevice !== 'pad' ? s.touch : RP.In.lastDevice === 'pad' ? s.pad : s.keys) || s.keys || ''; };
-  function setObjective(text, sub) {
-    var o = H.obj, e = H.el.objective, raw = sub; sub = H.say(raw);
+  function setObjective(text, sub, lead) {
+    var o = H.obj, e = H.el.objective, raw = sub; sub = H.say(raw); o.lead = !!lead; txt(e.children[0], t(lead ? 'Next job' : 'New objective'));
     o.text = text; o.raw = raw; o.sub = sub; o.next = null; o.hintT = 9;
     txt(e.children[1], again(text)); txt(e.children[2], again(sub));
     cls(e, 'done', false); cls(e, 'calm', false); cls(e, 'on', !!text); cls(e, 'new', !!text); H._rects = null;
@@ -162,15 +162,22 @@
       if (o.next) o.next.sub = raw; else if (sub !== o.sub) { o.raw = raw; o.sub = sub; txt(e.children[2], again(sub)); o.hintT = Math.max(o.hintT, 5); cls(e, 'calm', false); }
       return;
     }
-    if (o.text && text) { o.next = { text: text, sub: raw }; o.swapT = 1; cls(e, 'done', true); cls(e, 'new', false); cls(e, 'calm', true); }   // tick the old one first
+    if (o.text && text && !o.lead) { o.next = { text: text, sub: raw }; o.swapT = 1; cls(e, 'done', true); cls(e, 'new', false); cls(e, 'calm', true); }   // tick the old one first
     else setObjective(text, raw);
   };
+  // between jobs: what the way on the small map leads to, once, a little after a job (or after coming back to the game)
+  function lead(dt) {
+    var o = H.obj, R = RP.Marks.route, m; if (RP.Run.cur) { H.leadT = 0; return; }
+    if (o.lead && o.text && (o.hintT <= 0 || !R || R.indexOf('job.'))) { o.text = o.sub = o.raw = ''; o.hintT = 0; cls(H.el.objective, 'on', false); return; }
+    if (!(H.leadT > 0) || (H.leadT -= dt) > 0) return; m = R && !R.indexOf('job.') && RP.Marks.all[R]; if (!m || o.text) return;
+    setObjective(m.name, 'Follow the orange way, or look around first: it will wait.', true);
+  }
   // the keyboard put down for a gamepad (or back): a hint that names a button names the new one
   function newDevice() {
     H._dev = RP.In.lastDevice; var o = H.obj; if (!o.raw || typeof o.raw === 'string') return;
     o.sub = H.say(o.raw); txt(H.el.objective.children[2], again(o.sub)); o.hintT = Math.max(o.hintT, 6); cls(H.el.objective, 'calm', false);
   }
-  var ended = ''; RP.on('mission', function (id, what) { ended = what === 'done' ? id : ''; });
+  var ended = ''; RP.on('mission', function (id, what) { ended = what === 'done' ? id : ''; if (what === 'done' || what === 'quit') H.leadT = 11; });
   H.card = function (kicker, title, place, secs) {
     var c = H.el.card; H.cardWas = [kicker || '', title || '', place || '']; H.cardWas.forEach(function (w, i) { txt(c.children[i], again(w)); });
     c.children[3].innerHTML = ended ? RP.Menu.medals(ended) : ''; cls(c, 'done', !!ended); ended = '';   // (a job that is done shows its medals, at the wheel as well)
@@ -401,7 +408,8 @@
     var o = H.obj;
     if (H._dev !== RP.In.lastDevice) newDevice();
     if (o.swapT > 0) { o.swapT -= dt; if (o.swapT <= 0 && o.next) setObjective(o.next.text, o.next.sub); }
-    else if (o.hintT > 0) { o.hintT -= dt; if (o.hintT <= 4.5) cls(e.objective, 'new', false); if (o.hintT <= 0) cls(e.objective, 'calm', true); }
+    else if (o.hintT > 0) { o.hintT -= dt; if (o.hintT <= 4.5 && !o.lead) cls(e.objective, 'new', false); if (o.hintT <= 0 && !o.lead) cls(e.objective, 'calm', true); }
+    lead(dt);
     if (H.countT > 0 && (H.countT -= dt) <= 0) cls(e.count, 'on', false);
     if (H.cardT > 0) { H.cardT -= dt; if (H.cardT <= 0) cls(e.card, 'on', false); }
     if (H.callT > 0) H.callT -= dt;
@@ -559,7 +567,7 @@
     // marks: on the map when it reaches them; the goal, your own mark and whatever asks for it wait on the ring
     var K = RP.Marks, id; for (id in K.all) if (id !== K.route) mark(K.all[id], false); if (K.route && K.all[K.route]) mark(K.all[K.route], true); else if (RP.G.objPos) mark({ id: 'obj', icon: 'goal', x: RP.G.objPos.x, z: RP.G.objPos.z }, true);
     function mark(o, goal) {
-      var a = K.where(o); if (!a || o.near && Math.hypot(a.x - at.x, a.z - at.z) > o.near) return; var x = X(a.x, a.z) - C, y = Y(a.x, a.z) - C, d = Math.hypot(x, y), lim = R - 1 * k, out = d > lim - 5 * k; if (out) { if (!goal && !o.edge) return; x *= lim / d; y *= lim / d; } var lk = RP.Map.look(o); RP.Icons.mark(c, o.icon, C + x, C + y, (goal ? 9 : 7.8) * k * (RP.touch ? 0.84 : 1), lk);
+      var own = RP.Run.cur && RP.Run.cur.marks && RP.Run.cur.marks.indexOf(o.id) >= 0, a = K.where(o); if (!a || o.near && Math.hypot(a.x - at.x, a.z - at.z) > o.near) return; var x = X(a.x, a.z) - C, y = Y(a.x, a.z) - C, d = Math.hypot(x, y), lim = R - 1 * k, out = d > lim - 5 * k; if (out) { if (!goal && !o.edge && !own) return; x *= lim / d; y *= lim / d; } var lk = RP.Map.look(o); if (own && !o.color) lk.back = '#ffcf8f'; RP.Icons.mark(c, o.icon, C + x, C + y, (goal ? 9 : 7.8) * k * (RP.touch ? 0.84 : 1), lk);   // (own: a second place the job talks about)
     }
     tri(c, C, by, (RP.touch ? 7.5 : 8.5) * k, -(p.yaw - yaw), '#fff', true);
     // ---- the dial round it
@@ -575,5 +583,5 @@
     c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(0, -r); c.lineTo(r * 0.75, r * 0.85); if (notch) c.lineTo(0, r * 0.4); c.lineTo(-r * 0.75, r * 0.85); c.closePath();
     c.lineWidth = r * 0.3; c.strokeStyle = 'rgba(12,16,20,.9)'; c.stroke(); c.fillStyle = col; c.fill(); c.restore();
   }
-  RP.sys.add('hud', { order: 90, init: function () { H.init(); }, start: function () { txt(H.el.purse.children[0], money(RP.Cash.n)); hereWas = ''; H.hpT = 4; H._hp = null; }, frame: function (dt, sdt, on) { if (!on) H.warmIcons(); else if (sdt && RP.G.player) H.update(dt, RP.G.player); } });
+  RP.sys.add('hud', { order: 90, init: function () { H.init(); }, start: function () { txt(H.el.purse.children[0], money(RP.Cash.n)); hereWas = ''; H.hpT = 4; H.leadT = 7; H._hp = null; }, frame: function (dt, sdt, on) { if (!on) H.warmIcons(); else if (sdt && RP.G.player) H.update(dt, RP.G.player); } });
 })();
