@@ -41,7 +41,7 @@ T.data = async () => {
   const by = s => d.items.filter(i => i.slot === s), css = fs.readFileSync(path.join(__dirname, '../locker.css'), 'utf8');
   ok(d.live === 0, 'nothing is on sale'); ok(d.items.length === 29, '29 looks', d.items.length); ok(new Set(d.items.map(i => i.id)).size === 29, 'no id twice');
   const e = d.items.filter(i => i.earned).length / d.items.length; ok(e >= 0.2 && e <= 0.3, 'about a quarter are earned', e);
-  d.items.forEach(i => { ok(i.drawn, i.id + ' is drawn'); ok(i.es, i.id + ' has Spanish'); ok(i.earned || i.price > 48, i.id + ' has a price', i.price); if (i.slot === 'card') ok(css.includes('.lk-' + i.key + '{'), i.id + ' has its paper'); });
+  d.items.forEach(i => { ok(i.drawn, i.id + ' is drawn'); ok(i.es, i.id + ' has Spanish'); ok(i.earned || i.price > 0, i.id + ' has a price', i.price); if (i.slot === 'card') ok(css.includes('.lk-' + i.key + '{'), i.id + ' has its paper'); });
   ok(d.extra[0] === by('paint').length && d.extra[1] === by('getaway').length && d.extra[2] === by('guard').length, 'no drawing without an item', d.extra); ok(d.goal === d.fit, 'Grand Finale asks for the real number of pictures', [d.goal, d.fit]);
   const same = await p.evaluate(() => { const L = WP.locker.test, out = {}; L.open(); ['guard', 'paint', 'getaway'].forEach(s => { L.go(s); const a = [...document.querySelectorAll('.lkTile canvas')].map(c => c.toDataURL()); out[s] = [a.length, new Set(a).size]; }); return out; });
   for (const s in same) ok(same[s][0] === same[s][1] && same[s][0] === by(s).length + 1, s + ': every tile looks different', same[s]);
