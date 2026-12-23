@@ -10,5 +10,14 @@ if (window.BackRoomLang && BackRoomLang.add) BackRoomLang.add({
   'Fizzwell recalls one can. It was very good': 'Fizzwell retira una lata. Estaba muy buena',
   'Study: average New Yorker walks faster than study': 'Estudio: el neoyorquino medio camina más rápido que el estudio',
   'Lost: one trombone, 45th Street. Found: some peace': 'Perdido: un trombón, calle 45. Encontrado: un poco de paz',
-  'Police baffled. Witnesses describe "two people, very polite"': 'La policía, desconcertada. Los testigos hablan de "dos personas muy educadas"'
+  'Tow pound loses one car. "It was very dusty", says pound': 'El depósito pierde un auto. "Tenía mucho polvo", dice el depósito',
+  'Three offices agree: best soup they never ordered': 'Tres oficinas coinciden: la mejor sopa que nunca pidieron',
+  'Wedding off. Bride said to be opening a bakery': 'Se cancela la boda. Dicen que la novia abre una pastelería',
+  'Bastion van missing. Bastion "would rather not say"': 'Falta una camioneta de Bastion. Bastion "prefiere no comentar"',
+  'Golden gull leaves auction early. Nobody saw it fly': 'La gaviota dorada deja la subasta temprano. Nadie la vio volar',
+  'Taxi, rubbish truck and armoured van all gone in one day': 'Un taxi, un camión de basura y un blindado, robados el mismo día',
+  'Accountant resigns through third-floor window. By chair': 'Un contador renuncia por la ventana del tercer piso. Con una silla',
+  'Police station missing one notebook and one police car': 'A una comisaría le faltan un cuaderno y una patrulla',
+  'The wedding ring robbery: happy couple sought on 47th Street': 'El robo de los anillos: buscan a una feliz pareja en la calle 47',
+  'Rubbish robbed. City asks why': 'Roban la basura. La ciudad pregunta por qué'
 });

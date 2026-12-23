@@ -5,7 +5,7 @@
  * All screens are one mesh and one shader: each shows a list of its own from the sheet assets/landmarks/ads.webp, moves within a picture,
  * changes to the next in one of four ways and is made of LED dots when you stand close. At night a second mesh lays their light on the ground.
  *
- *   RP.Screens.news(text)          puts a headline on the news screens and at the front of the tickers (translated with RP.t before)
+ *   RP.Screens.news(text)          puts a headline (English; its Spanish in js/es/landmarks.js) on the news screens and at the front of the tickers
  *   RP.Screens.say(text, seconds)  one line across all the news screens at once, for a mission
  *   RP.Screens.show(cell | null)   every screen shows one picture of the sheet (0 to 11 wide, 12 to 15 big, 16 to 23 tall), or its own list again
  *
@@ -138,14 +138,28 @@
   var BASE = ['Alternate side parking suspended. Drivers remain suspicious', 'Pigeon rides the 7 train to Flushing, pays full fare', 'Hale Meridian tower "ahead of schedule", says man who owns the schedule', 'Weather: some, later more', 'City Patrol asks public to stop applauding getaways', 'Mayor opens bench. Bench immediately taken', 'Fizzwell recalls one can. It was very good', 'Study: average New Yorker walks faster than study', 'Lost: one trombone, 45th Street. Found: some peace'];
   function wrap(c, s, w) { var L = [], l = ''; s.split(' ').forEach(function (a) { if (l && c.measureText(l + ' ' + a).width > w) { L.push(l); l = a; } else l = l ? l + ' ' + a : a; }); if (l) L.push(l); return L; }
   function paint(big) {
-    var c = cN.getContext('2d'), h = big || old[0] || RP.t(BASE[Math.floor(rnd() * BASE.length)]), g = c.createLinearGradient(0, 0, 0, 256), f = 46, l; g.addColorStop(0, '#0b2c6b'); g.addColorStop(1, '#051334'); c.fillStyle = g; c.fillRect(0, 0, 512, 256); c.fillStyle = '#d5152c'; c.fillRect(0, 0, 512, 50); c.fillStyle = '#fff'; c.font = '800 27px Archivo, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(RP.t('CITY DESK'), 18, 27); c.textAlign = 'right'; c.font = '700 20px Archivo, sans-serif'; c.fillText(RP.t(big ? 'BREAKING' : 'LIVE'), 494, 27);
+    var c = cN.getContext('2d'), h = RP.t(big || old[0] || BASE[Math.floor(rnd() * BASE.length)]), g = c.createLinearGradient(0, 0, 0, 256), f = 46, l; g.addColorStop(0, '#0b2c6b'); g.addColorStop(1, '#051334'); c.fillStyle = g; c.fillRect(0, 0, 512, 256); c.fillStyle = '#d5152c'; c.fillRect(0, 0, 512, 50); c.fillStyle = '#fff'; c.font = '800 27px Archivo, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(RP.t('CITY DESK'), 18, 27); c.textAlign = 'right'; c.font = '700 20px Archivo, sans-serif'; c.fillText(RP.t(big ? 'BREAKING' : 'LIVE'), 494, 27);
     do { c.font = '700 ' + f + 'px Archivo, sans-serif'; l = wrap(c, h, 470); f -= 3; } while (l.length * (f + 7) > 176 && f > 16); c.textAlign = 'left'; l.forEach(function (s, i) { c.fillText(s, 20, 146 + (i - (l.length - 1) / 2) * (f + 7)); }); c.fillStyle = '#ffd23f'; c.fillRect(0, 246, 512, 10); tNews.value.needsUpdate = true;
   }
-  function tick() { var c = cT.getContext('2d'), x = 0, i = 0, J = old.concat(BASE.map(function (s) { return RP.t(s); })); c.fillStyle = '#050302'; c.fillRect(0, 0, 2048, 64); c.font = '700 42px Archivo, sans-serif'; c.textBaseline = 'middle'; while (x < 2048 && i < 40) { var s = J[i % J.length].toUpperCase(), w = c.measureText(s).width; if (x + w > 1990) { if (!i) { c.fillStyle = '#ffab2e'; c.fillText(s, x, 34, 1960); } break; } c.fillStyle = i < old.length ? '#ff5a3c' : '#ffab2e'; c.fillText(s, x, 34); c.fillStyle = '#4fd08a'; c.fillRect(x + w + 26, 24, 16, 16); x += w + 68; i++; } tTick.value.needsUpdate = true; }
-  S.news = function (s) { old.unshift(s); old.length = Math.min(old.length, 3); if (cN) { paint(); tick(); } };
+  function tick() { var c = cT.getContext('2d'), x = 0, i = 0, J = old.concat(BASE).map(function (s) { return RP.t(s); }); c.fillStyle = '#050302'; c.fillRect(0, 0, 2048, 64); c.font = '700 42px Archivo, sans-serif'; c.textBaseline = 'middle'; while (x < 2048 && i < 40) { var s = J[i % J.length].toUpperCase(), w = c.measureText(s).width; if (x + w > 1990) { if (!i) { c.fillStyle = '#ffab2e'; c.fillText(s, x, 34, 1960); } break; } c.fillStyle = i < old.length ? '#ff5a3c' : '#ffab2e'; c.fillText(s, x, 34); c.fillStyle = '#4fd08a'; c.fillRect(x + w + 26, 24, 16, 16); x += w + 68; i++; } tTick.value.needsUpdate = true; }
+  S.news = function (s) { old = [s].concat(old.filter(function (o) { return o !== s; })); old.length = Math.min(old.length, 3); if (cN) { paint(); tick(); } };
+  S.last = function () { return old[0] || ''; };
   S.say = function (s, sec) { if (!cN) return; paint(s); uSay.value = 1; sayTill = uT.value + (sec || 8); };
   S.show = function (c) { uShow.value = c == null ? -1 : c; };
-  RP.on('mission', function (m) { if (m && (m.done || m.won)) S.news(RP.t('Police baffled. Witnesses describe "two people, very polite"')); });
+// what you did, as the papers have it (js/story/BIBLE.md: one line after each mission); the last three stay on the tickers
+  var DID = {
+    'borrowed-time': 'Tow pound loses one car. "It was very dusty", says pound',
+    'lunch-rush': 'Three offices agree: best soup they never ordered',
+    'wedding-cake': 'Wedding off. Bride said to be opening a bakery',
+    'slow-tail': 'Bastion van missing. Bastion "would rather not say"',
+    'golden-gull': 'Golden gull leaves auction early. Nobody saw it fly',
+    'shopping-list': 'Taxi, rubbish truck and armoured van all gone in one day',
+    'keep-it-running': 'Accountant resigns through third-floor window. By chair',
+    'evidence': 'Police station missing one notebook and one police car',
+    'forty-seven': 'The wedding ring robbery: happy couple sought on 47th Street',
+    'dust-to-dust': 'Rubbish robbed. City asks why'
+  };
+  RP.on('mission', function (id, how) { if (how === 'done' && DID[id]) S.news(DID[id]); });
 
   function load() {
     var low = R.qname === 'low', o = { imageOrientation: 'flipY' }; if (low) { o.resizeWidth = o.resizeHeight = 1024; o.resizeQuality = 'high'; }
@@ -173,9 +187,11 @@
     var a = canvas(512, 256), b = canvas(2048, 64, true); cN = a[0]; tNews.value = a[1]; cT = b[0]; tTick.value = b[1]; paint(); tick(); if (document.fonts && document.fonts.load) document.fonts.load('700 40px Archivo').then(function () { paint(); tick(); }, function () {}); meshes();
   }
   L.before = (L.before || []).concat(build);
+  document.addEventListener('backroom:lang', function () { if (cN) { paint(); tick(); } });
   var last = 0;
   RP.sys.add('screens', { order: 13, frame: function (dt, sdt) {
     var f = RP.G.focus; if (!S.mesh || !f) return; var d = Math.max(0, Math.hypot(f.x + 40, f.z + 160) - 420); S.mesh.visible = d < 1700; S.wash.visible = d < 200 && RP.nightU.value > 0.02; if (d < 600 && !S.asked) { S.asked = true; load(); }
+    if (d < 600 && !S.read && RP.Run && RP.Run.done) { S.read = true; if (!old.length) { old = Object.keys(DID).filter(RP.Run.done).slice(-3).reverse(); tick(); paint(); } }   // (a saved game: its own news)
     if (!S.mesh.visible) return; uT.value += sdt == null ? dt || 0.016 : sdt; if (uSay.value && uT.value > sayTill) { uSay.value = 0; paint(); } if (uT.value - last > 14) { last = uT.value; if (!uSay.value) { var keep = old; if (rnd() < 0.5) old = []; paint(); old = keep; } }
   } });
 })();
