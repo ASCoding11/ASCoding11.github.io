@@ -27,10 +27,11 @@
   M.alarm = (t) => { const P = MO.player; MO.enemies.shout(t.x, t.z, 200, P.pos.x, P.pos.z); MO.audio.play('alarm', { x: t.x + 20, y: 4, z: t.z - 20, vol: 0.8 }); MO.hud.wave(T('Reinforcements')); MO.audio.play('objective', { vol: 0.7, delay: 1.2 }); };
   M.fail = (line) => { if (M.state !== 'play' && M.state !== 'intro') return; failLine = line; MO.player.god = false; MO.player.damage(9999, MO.player.pos.x, MO.player.pos.z); };
   /* (a mark reads its target's place as it draws, so it follows a target that moves: mission 7's tanks) */
+  const LATER = 24;      // m: a target whose turn has not come (t.later, its mission's say) has no marker until you are this near; it is on the map all along, and can be done early as ever
   function setObjective() {
     const o = D().objective(M), tg = MO.level.targets;
     MO.hud.objective(T('Objective'), T(exitOn ? (D().exitTitle || o.title) : o.title), o.done || 0, o.total || 0, o.count ? T(o.count) : '');
-    MO.hud.setMarks(tg.map((t) => ({ get x() { return t.x; }, get z() { return t.z; }, y: t.my, label: T(t.label), opt: t.optional, get hide() { return t.planted || (t.hidden && t.hidden(M)); } }))
+    MO.hud.setMarks(tg.map((t) => ({ get x() { return t.x; }, get z() { return t.z; }, y: t.my, label: T(t.label), opt: t.optional, get hide() { return t.planted || (t.hidden && t.hidden(M)) || (t.later && t.later(M) && Math.hypot(t.x - MO.player.pos.x, t.z - MO.player.pos.z) > LATER); } }))
       .concat([{ x: MO.level.exit.x, z: MO.level.exit.z, y: 1.8, label: T(D().exitLabel || 'Exit'), exit: true, get hide() { return !exitOn; } }])
       .concat(D().marks ? D().marks(M) : []));       // a mission's own markers (a supply point)
   }
