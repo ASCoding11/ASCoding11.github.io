@@ -75,7 +75,7 @@
     var p = [x - 7 * U, y, x, y - h / 2 - 2 * U, x + w, y - h / 2 - 2 * U, x + w + 7 * U, y, x + w, y + h / 2 + 2 * U, x, y + h / 2 + 2 * U]; col(INK, .62 * a); poly(p, true); col(IV, .20 * a); poly(p, false, 1.2 * U);
     if (k2 > k) { col(RED, .8 * a); g.fillRect(x, y - h / 2, w * k2, h); } col(c, .95 * a); g.fillRect(x, y - h / 2, w * k, h); col(INK, .75 * a); for (var i = 1; i < n; i++) { var q = x + w * i / n; line(q, y - h / 2, q - (i % 2 ? h * .5 : -h * .5), y + h / 2, 1.5 * U); }
   }
-  function bossbar(real) { var w = Math.min(W * .44, 560), x = W / 2 - w / 2, y = Math.max(46 * U, 41), k = M.sat(boss.hpK != null ? (typeof boss.hpK === 'function' ? boss.hpK() : boss.hpK) : boss.hp / boss.hpMax); bossHp = M.damp(bossHp, k, 3, real); stave(x, y, w, 8 * U, 16, k, bossHp, IV, H.k); }
+  function bossbar(real) { var w = Math.min(W * .44, 560), x = W / 2 - w / 2, y = Math.max(46 * U, 41), k = M.sat(boss.hpK != null ? (typeof boss.hpK === 'function' ? boss.hpK() : boss.hpK) : boss.hp / (boss.hpMax || boss.max)); bossHp = M.damp(bossHp, k, 3, real); stave(x, y, w, 8 * U, 16, k, bossHp, IV, H.k); }
 
   // ---------------------------------------------------------------- his own: bottom left
   function pend(x, y, s, f, hot, a) { // one hammer pendant, hung from its ring

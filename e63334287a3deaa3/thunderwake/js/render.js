@@ -200,6 +200,10 @@
     drowned: { beams: 1, sun: [0.3, 0.7, -0.4], sunCol: '#9fb8a8', sunI: 0.35, zenith: '#131c1c', horizon: '#33453f', ground: '#0c1210', hemiSky: '#7d9a8c', hemiGround: '#26302a', hemiI: 0.5, fog: '#2b3b36', fogD: 0.021, fogH: 34, haze: 0.1,
       cloud: { cov: 0.1, soft: 0.4, scale: 1.0, k: 1, lit: [0.12, 0.16, 0.14], dark: [0.04, 0.055, 0.05] }, ceil: [160, 0.6], rain: 0, wet: 0.8, sea: { swell: 0.3, deep: '#08161a', shallow: '#1f3d38', foam: 0.5 }, env: 0.6,
       look: { exp: 1.5, lift: 1.45, sat: 1.02, cool: [-0.012, 0.012, 0.012], warm: [1.1, 1.0, 0.82], con: 1.06, vig: 0.4, bloom: 0.2, glow: 0.95 } },
+    // the bottom of the sea: no sky at all, only what the hammer lights
+    deep: { still: true, beams: .5, flashK: 0.001, sun: [0.3, 0.9, -0.2], sunCol: '#6fa89c', sunI: 0.5, zenith: '#0a1a1d', horizon: '#0b1e20', ground: '#050a0b', hemiSky: '#5f9a90', hemiGround: '#16241f', hemiI: 0.42, fog: '#0b1e20', fogD: 0.05, fogH: 400, haze: 0, inside: true,
+      cloud: { cov: 1, soft: 0.4, scale: 1.0, k: 0, lit: [0, 0, 0], dark: [0, 0, 0] }, ceil: [160, 0.6], rain: 0, wet: 1, sea: { swell: 0.2, deep: '#08161a', shallow: '#1f3d38', foam: 0 }, env: 0.35,
+      look: { exp: 1.4, lift: 1.4, sat: 1.05, cool: [-0.012, 0.012, 0.018], warm: [1.0, 1.02, 0.95], con: 1.08, vig: 0.5, bloom: 0.2, glow: 1.0 } },
     // inside Thrym's hill: ember red low down, ice blue high up
     mound: { beams: .9, flashK: .5, sun: [0.2, 0.9, 0.3], sunCol: '#9cc4e6', sunI: 0, zenith: '#04070c', horizon: '#0a1016', ground: '#050304', hemiSky: '#54718c', hemiGround: '#3a2418', hemiI: 0.30, fog: '#141a22', fogD: 0.008, fogH: 60, haze: 0, inside: true,
       cloud: { cov: 0.9, soft: 0.1, scale: 1, k: 0, lit: [0, 0, 0], dark: [0, 0, 0] }, ceil: [600, 1], rain: 0, wet: 0.35, sea: { swell: 0.02, deep: '#06181b', shallow: '#0e3a3a', foam: 0 }, env: 0.6,
@@ -221,8 +225,8 @@
       cloud: { cov: 0.45, soft: 0.3, scale: 0.8, k: 0.9, lit: [1.4, 1.2, 1.08], dark: [0.56, 0.58, 0.66] }, ceil: [700, 0.9], rain: 0, wet: 0.1, sea: { swell: 0.25, deep: '#12303f', shallow: '#6fa4ac', foam: 0.7 }, env: 1,
       look: { exp: 0.84, lift: 1.2, sat: 1.04, cool: [-0.01, 0.002, 0.02], warm: [1.04, 1.0, 0.95], con: 1.08, vig: 0.26, bloom: 0.1, glow: 1.1 } },
     // black noon: the sun put out, a copper ring round the edge of the sky
-    noon: { beams: .7, sun: [0.3, 0.32, 0.85], sunCol: '#e09a5c', sunI: 1.5, zenith: '#0c1118', horizon: '#a8643a', ground: '#0d0f12', hemiSky: '#6d7f98', hemiGround: '#3a2c24', hemiI: 0.8, fog: '#4a413e', fogD: 0.0013, fogH: 260, haze: 1.0,
-      cloud: { cov: 0.2, soft: 0.42, scale: 1.2, k: 1, lit: [0.62, 0.38, 0.24], dark: [0.035, 0.04, 0.055] }, ceil: [360, 0.6], rain: 0.5, wet: 1, sea: { swell: 1.7, deep: '#08141a', shallow: '#2d4a44', foam: 1.4 }, env: 0.85,
+    noon: { beams: .7, sun: [0.8, 0.36, 0.42], sunCol: '#8f6a4c', sunI: 2.1, zenith: '#07090e', horizon: '#7c4526', ground: '#0d0f12', hemiSky: '#8094b4', hemiGround: '#3a2c24', hemiI: 0.8, fog: '#3a302c', fogD: 0.0015, fogH: 260, haze: 0.2,
+      cloud: { cov: -0.22, soft: 0.5, scale: 2.0, k: 1, lit: [0.12, 0.085, 0.070], dark: [0.010, 0.012, 0.019] }, ceil: [360, 0.6], rain: 0.5, wet: 1, sea: { swell: 1.7, deep: '#08141a', shallow: '#2d4a44', foam: 1.4 }, env: 0.85,
       look: { exp: 1.45, lift: 1.4, sat: 1.06, cool: [-0.018, 0.002, 0.034], warm: [1.1, 0.99, 0.86], con: 1.1, vig: 0.36, bloom: 0.17, glow: 0.95 } },
     // the first plain sunshine in the game
     after: { beams: 0, sun: [0.45, 0.62, 0.35], sunCol: '#fff1d8', sunI: 3.0, zenith: '#4f86bd', horizon: '#cfe0e8', ground: '#5d6a58', hemiSky: '#bcd2ea', hemiGround: '#84806a', hemiI: 0.95, fog: '#c8d8de', fogD: 0.0005, fogH: 200, haze: 0.7,
@@ -265,6 +269,7 @@
   function lightning(dt) {
     var b = R.skyU.uBolt.value, w = 0;
     for (var i = R.bolts.length - 1; i >= 0; i--) { var l = R.bolts[i]; l.t += dt; var v = 0; for (var j = 0; j < 4; j++) { var q = l.t - l.s[j]; if (q >= 0) v += l.a[j] * Math.exp(-q * (TW.settings.flashes ? 13 : 5)); } v *= l.k; if (v > w) { w = v; b.x = l.d.x; b.y = l.d.y; b.z = l.d.z; } if (l.t > 0.9) R.bolts.splice(i, 1); }
+    if (R.atmos && R.atmos.still) w = 0;   // no lightning reaches here
     b.w = w; R.fogU.value[12] = w * 0.55; if (R.atmos) { R.hemi.intensity = R.hemiI + w * 1.5; }
     R.boltK = w;
   }
