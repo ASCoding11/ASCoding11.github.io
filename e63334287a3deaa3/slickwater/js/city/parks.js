@@ -24,7 +24,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 10, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
+  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 11, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
   K.add = function (id, o) { K.own[id] = Object.assign(K.own[id] || {}, o); };
 
   // ------------------------------------------------------------------ what lies there
@@ -273,7 +273,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
       var x = b[0] + h[0] / 100, z = b[1] + h[1] / 100, w = h[2] / 50, d = h[3] / 50, yaw = h[4] / 57.2958, y = p.y(x, z), H = h[5] / 10, i; if (!h[6]) { K.shed(k, x, z, yaw, w, d, Math.max(2.9, H), y, { roof: Math.min(w, d) > 2.5 ? 'hip' : '', wall: 'pkGreen', awn: w > 3 ? 'pkCream' : '', counter: w > 3 }); return; }
       if (w < 4.5) { K.shed(k, x, z, yaw, w, d, 2.9, y, { wall: 'pkSteel', top: 'pkSteel' }); return; }
       k.at(x, z, yaw, y); k.box(0, 0, w + 0.16, d + 0.16, -0.2, 0.7, 'pkGranite', { plain: true }); k.box(0, 0, w, d, 0.7, H, 'pkBrick', { plain: true, top: null }); k.box(0, 0, w + 0.2, d + 0.2, H - 0.32, H, 'limeP', { plain: true, under: true }); [-1, 1].forEach(function (e) { k.box(e * w * 0.3, d / 2 + 0.03, 1.3, 0.12, 0, 2.5, 'limeP', { plain: true }); k.box(e * w * 0.3, d / 2 + 0.08, 0.95, 0.1, 0, 2.15, 'pkGreen', { plain: true }); });
-      for (i = -1; i < 2; i++) [-1, 1].forEach(function (e) { if (e < 0 || !i) k.box(i * w * 0.27, e * (d / 2 + 0.03), 0.9, 0.1, 1.9, 2.8, 'pkWin', { plain: true }); });
+      for (i = -1; i < 2; i++) [-1, 1].forEach(function (e) { if (e < 0 || !i) k.box(i * w * 0.27, e * (d / 2 + 0.03), 0.9, 0.1, 1.9, 2.8, 'pkPane', { plain: true }); });
       var e = 0.45, W = w / 2 + e, D = d / 2 + e, R = Math.max(0, W - D), T2 = H + D * 0.55, c = [[-W, H, -D], [W, H, -D], [W, H, D], [-W, H, D]], r = [[-R, T2, 0], [R, T2, 0]], s = 'pkSlate'; K.face(k, [c[3], c[2], r[1], r[0]], s, [0, 1, 1]); K.face(k, [c[1], c[0], r[0], r[1]], s, [0, 1, -1]); K.face(k, [c[2], c[1], r[1]], s, [1, 1, 0]); K.face(k, [c[0], c[3], r[0]], s, [-1, 1, 0]); K.face(k, c, 'limeP', [0, -1, 0]); k.at(); k.solid(x, z, w / 2, d / 2, y - 0.3, y + H, yaw);
     });
     (p.hand || []).forEach(function (h) { k.box(h[0][0], h[0][1], h[2] * 2, 0.32, h[3] - 0.2, h[3] + 4.9, 'pkConc', { yaw: h[1], plain: true }); k.solid(h[0][0], h[0][1], h[2], 0.16, h[3] - 0.2, h[3] + 4.9, h[1]); });   // (a wall to play handball against)
