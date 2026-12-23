@@ -57,7 +57,7 @@
   var who = null, shape, me, ghost, wears = null;
   try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
   if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'milo';
-  var RADIUS, HEAD, side = 'thief', as_ = null, WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
+  var RADIUS, HEAD, side = 'thief', as_ = null, WALK = WP.PACE, RUN = 3.3, AFTER = 3.5;      // walking, the player moves exactly like the crowd
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
   var blobM = new T.MeshBasicMaterial({ transparent: true, depthWrite: false }), blob = new T.Mesh(new T.PlaneGeometry(1, 1), blobM);
   function become(as, look) {                         // look: an online thief is dressed as whichever visitor the round says
@@ -283,7 +283,7 @@
     });
   }
   function step(dt) {
-    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card) || mapOpen, m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q, fast = job && job.net && side === 'guard' ? job.net.RUN : RUN;       // online, a guard is a little quicker than a thief who runs
+    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card) || mapOpen, m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q, fast = job && side === 'guard' ? job.net ? job.net.RUN : AFTER : RUN;       // online, a guard is a little quicker than a thief who runs
     clock += dt; if (keys.ql || keys.qr) look((keys.qr ? 1 : 0) - (keys.ql ? 1 : 0), 0, 2.1 * dt);
     if (m > 0) { ix /= m; iz /= m; speed = keys.run ? fast : WALK; }
     else if (stick.on && !still) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = m > 0.86 ? fast : WALK * clamp(m / 0.7, 0.35, 1); } }
