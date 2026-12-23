@@ -58,10 +58,11 @@
     return name;
   };
   var tS = { value: null }, uNear = { value: new Uint32Array(MAXN / 32) }, uFar = { value: 4000 };
+  // the table the shader reads: 1,024 looks a column of 16 texels (a phone's largest picture may be 4,096 high)
   function table() {
-    var W = 16, H = Math.max(256, rows.length), A = new Float32Array(W * H * 4), S = RP.Scans;
+    var W = 16 * Math.max(1, Math.ceil(rows.length / 1024)), H = 1024, A = new Float32Array(W * H * 4), S = RP.Scans;
     rows.forEach(function (s, j) {
-      if (S.id[s.tex] == null) { console.error('landmarks: ' + s.file + ' asks for a surface that is not there: ' + s.tex); s.tex = 'stucco'; } var q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = (j * W + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, a) { var c = RP.col(h); put(i, c.r, c.g, c.b, a); };
+      if (S.id[s.tex] == null) { console.error('landmarks: ' + s.file + ' asks for a surface that is not there: ' + s.tex); s.tex = 'stucco'; } var q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = ((j & 1023) * W + (j >> 10) * 16 + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, a) { var c = RP.col(h); put(i, c.r, c.g, c.b, a); };
       put(0, s.bay, s.fh, s.w, s.h); put(1, s.sill, s.dep, s.kind, s.span); put(2, s.px, s.py, s.fr, s.n); put(3, q, 1 / l[1], s.rough, s.metal); put(4, s.f0, s.bl, s.lit, s.mw); put(5, s.jw, s.jh, s.grit, s.glow); put(6, 1 / l[2], 1 / l[3], 1 / l[4], 1 / l[5]); put(7, s.bn, s.bh, s.tiny, 0);
       col(8, s.wall); col(9, s.sp); col(10, s.mu); col(11, s.gl);
     });
@@ -301,9 +302,9 @@
     'vec3 scan(vec2 uv, float layer, vec3 inv){ vec3 c = texture(uSA, vec3(uv, layer)).rgb * inv; return mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.45); }'].join('\n');
   var FM = [
     '{',
-    '  int si = int(vS.x + 0.5), fg = int(vS.w + 0.5); float seed = vS.y;',
-    '  vec4 A0 = texelFetch(tSt, ivec2(0, si), 0), A1 = texelFetch(tSt, ivec2(1, si), 0), A2 = texelFetch(tSt, ivec2(2, si), 0), A3 = texelFetch(tSt, ivec2(3, si), 0), A4 = texelFetch(tSt, ivec2(4, si), 0), A5 = texelFetch(tSt, ivec2(5, si), 0), A6 = texelFetch(tSt, ivec2(6, si), 0), A7 = texelFetch(tSt, ivec2(7, si), 0);',
-    '  vec3 cW = texelFetch(tSt, ivec2(8, si), 0).rgb, cS = texelFetch(tSt, ivec2(9, si), 0).rgb, cM = texelFetch(tSt, ivec2(10, si), 0).rgb, cG = texelFetch(tSt, ivec2(11, si), 0).rgb;',
+    '  int si = int(vS.x + 0.5), sx = (si >> 10) * 16, sy = si & 1023, fg = int(vS.w + 0.5); float seed = vS.y;',
+    '  vec4 A0 = texelFetch(tSt, ivec2(sx + 0, sy), 0), A1 = texelFetch(tSt, ivec2(sx + 1, sy), 0), A2 = texelFetch(tSt, ivec2(sx + 2, sy), 0), A3 = texelFetch(tSt, ivec2(sx + 3, sy), 0), A4 = texelFetch(tSt, ivec2(sx + 4, sy), 0), A5 = texelFetch(tSt, ivec2(sx + 5, sy), 0), A6 = texelFetch(tSt, ivec2(sx + 6, sy), 0), A7 = texelFetch(tSt, ivec2(sx + 7, sy), 0);',
+    '  vec3 cW = texelFetch(tSt, ivec2(sx + 8, sy), 0).rgb, cS = texelFetch(tSt, ivec2(sx + 9, sy), 0).rgb, cM = texelFetch(tSt, ivec2(sx + 10, sy), 0).rgb, cG = texelFetch(tSt, ivec2(sx + 11, sy), 0).rgb;',
     '  float u = vUm.x, y = vUm.y, kind = A1.z;',
     '  vec3 N = normalize(vNw); if (!gl_FrontFacing) N = -N; vec3 Tn = abs(N.y) > 0.995 ? vec3(1.0, 0.0, 0.0) : normalize(vec3(N.z, 0.0, -N.x)), Bn = cross(N, Tn), P = cameraPosition + vFogDir, V = -vFogDir; float dist = length(V); V /= dist; fN0 = N;',
     '  vec2 w = max(vec2(length(vec2(dFdx(u), dFdy(u))), length(vec2(dFdx(y), dFdy(y)))), vec2(1e-4));',
@@ -312,7 +313,7 @@
     '  float grime = mix(1.0, (0.76 + 0.24 * big) * (0.82 + 0.18 * streak), A5.z); vec3 wall = cW * tex * grime; fRough = A3.z; vec2 nt = vec2(0.0);',
     '#ifdef RELIEF', '  { vec4 nb = texture(uSB, vec3(uv, A3.x)); nt = (nb.rg * 2.0 - 1.0) * A5.z * 0.9; fRough = mix(A3.z, clamp(A3.z * nb.b * A6.w, 0.05, 1.0), A5.z); }', '#endif',
     '  if (A5.y > 0.0) { float row = floor(y / A5.y), ux = u + (A5.x > 0.0 ? fract(row * 0.5) * A5.x : 0.0), j = grid(y, A5.y, 0.016, w.y); if (A5.x > 0.0) j = max(j, grid(ux, A5.x, 0.016, w.x)); wall *= (1.0 - 0.42 * j) * mix(1.0, 0.93 + 0.14 * h21(vec2(A5.x > 0.0 ? floor(ux / A5.x) : 0.0, row) + seed), smoothstep(0.6, 0.15, w.y)); }',
-    '  bool open = (fg & 1) == 0 && gl_FrontFacing; float wGlass = 0.0; vec3 cGlass = vec3(0.0), nG = N, gT = vec3(1.0); fN = N;',
+    '  bool open = (fg & 1) == 0 && gl_FrontFacing; float wGlass = 0.0; vec3 cGlass = vec3(0.0), cBl = vec3(0.0), nG = N, gT = vec3(1.0); fN = N;',
     '  if (kind == 6.0) { float a = u * 6.2832, k = smoothstep(0.6, 0.2, w.x); nt.x += cos(a) * 0.55 * k; wall *= 1.0 - 0.28 * (0.5 - 0.5 * sin(a)) * k - 0.14 * (1.0 - k); }',
     '  if (kind == 2.0 && open) { float g = grid(y, A0.y, A0.w, w.y); wall = mix(wall, cS * tex, g); nt.y += (cov(mod(y, A0.y), 0.0, A0.w * 0.5, w.y) - 0.3) * 0.5; if (A0.x > 0.0) wall = mix(wall, cM, grid(u, A0.x, A4.w, w.x)); }',
     '  if (kind == 4.0) { fEmi += cW * A5.w * uNight; wall = cS; }',
@@ -337,7 +338,9 @@
     '      if (w.x < 0.14 && far < 0.5) { float rw = max(bay, 3.0); ins = room(vec2(clamp(q.x + rw * 0.5, 0.01, rw - 0.01), clamp(oy, 0.01, fh - 0.01)), vec3(-v.x, -v.y, v.z), vec3(rw, fh, 4.5), bi * 3.1 + fl * 17.0 + seed, step(h21(vec2(bi, fl) * 1.3 + seed + 4.0), uLitWin * A4.z)); } else',
     '#endif',
     '      ins += mix(vec3(1.0, 0.70, 0.40), vec3(0.85, 0.92, 1.0), step(0.75, h21(id + 7.7))) * occ * 0.30;',
-    '      float drop = pk < A4.y ? 0.15 + 0.85 * ph * ph : 0.0, bl = mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far); vec3 cB = mix(vec3(0.62, 0.59, 0.52), vec3(0.50, 0.47, 0.42), h21(id + 2.0)); ins = mix(ins, cB * (uSkyC * 0.30 + vec3(1.0, 0.75, 0.48) * occ * 0.55), bl);',
+    // blinds and shades (facade.js): people's homes have more of them, white, cream or dark; offices one kind for the whole house
+    '      bool home = A4.y >= 0.4 && ow * wh < 6.5; vec2 ro = vec2(floor(id.x / 3.0), fl), of = home ? vec2(ph, pk) : vec2(h21(ro * 1.9 + seed + 41.0), h21(ro * 2.9 + seed + 43.0)); float drop = of.y < (home ? min(A4.y * 1.3, 0.82) : A4.y) ? 0.12 + 0.88 * (home ? of.x : of.x * of.x) : 0.0, thr = max(0.3, 1.0 - 2.2 * A4.x), bl = mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
+    '      vec3 cB = home ? (cz < 0.62 ? vec3(0.74, 0.73, 0.69) : cz < 0.86 ? vec3(0.64, 0.58, 0.46) : vec3(0.36, 0.36, 0.35)) : mix(vec3(0.66, 0.66, 0.63), vec3(0.58, 0.53, 0.44), step(0.5, h11(seed + 23.0))) * (0.84 + 0.16 * cz); ins = mix(ins, cB * vec3(1.0, 0.75, 0.48) * occ * 0.55, bl); cBl = cB * bl * thr * thr;',
     '      vec2 pn = max(A2.xy, vec2(1.0)), pane = floor(g / (gs / pn)) + id * 5.0; vec2 tip = (vec2(h21(pane + seed), h21(pane.yx + seed + 9.0)) - 0.5) * 0.035; nG = normalize(N + Tn * (tip.x + 0.008 * sin(g.x * 2.4 + ph * 6.0)) + Bn * (tip.y + 0.008 * sin(g.y * 1.9 + pk * 6.0)));',
     '      vec3 rev = wall * 0.85, inside = mix(rev, mix(back, cM * 0.9, win * f), inP); float sl = 0.0; if (sk > 0.0) { vec2 s = vec2(strip ? q.x : ox, oy) + sn.xy * sk * dep; sl = strip ? cov(s.x, -ww * 0.5, ww * 0.5, w.x + 0.01) : cov(s.x, -ow * 0.5, ow * 0.5, w.x + 0.01) * cov(s.y, y0, y1, w.y + 0.01); } sl = mix(sl, 0.8, far);',
     '      wall = mix(wall, inside, op); fRough = mix(fRough, 0.5, op); fMetal = mix(fMetal, 0.0, op); nt *= 1.0 - op; wGlass = gl * op; cGlass = ins; gT = cG;',
@@ -346,7 +349,7 @@
     '  }',
     '  fN = normalize(fN + (Tn * nt.x + Bn * nt.y)); fCol = wall * (1.0 - wGlass);',
     '  fEmi += fCol * vL.rgb * vL.a * uNight * 0.5;',
-    '  if (wGlass > 0.002) { float c = clamp(dot(V, nG), 0.0, 1.0), Fr = A4.x + (1.0 - A4.x) * pow(1.0 - c, 5.0); vec3 m = cityMirror(P, reflect(-V, nG), 0.0); fEmi += wGlass * (Fr * m * gT + (1.0 - Fr) * cGlass * mix(vec3(1.0), gT, 0.5)); }',
+    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = A4.x + (1.0 - A4.x) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gT, 0.5); vec3 m = cityMirror(P, reflect(-V, nG), 0.0); fEmi += wGlass * (Fr * m * gT + (1.0 - Fr) * cGlass * mix(vec3(1.0), gT, 0.5)); }',
     '  diffuseColor.rgb = fCol;',
     '}'].join('\n');
   function material() {
