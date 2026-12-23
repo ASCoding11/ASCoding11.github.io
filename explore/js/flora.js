@@ -83,12 +83,12 @@
   }
   // a cypress: a spindle of short sprays that all point up and a little out, thick enough that no light comes through
   function cypress(K, b, o, seed, lod) {
-    const R = K.RNG(seed), H = o.h, wide = f => o.r * Math.pow(Math.sin(Math.PI * Math.min(1, 0.16 + 0.84 * f)), 0.75) * (1 - 0.42 * f), rings = []; for (let i = 0; i <= 3; i++) rings.push({ p: [0, i / 3 * H * 0.9, 0], r: 0.075 * (1 - i / 3.4) }); b.set('bark'); b.tint(0.75); b.loft(rings, lod ? 5 : 8, { capEnd: true }); b.set('leaf');
-    const n = lod > 1 ? 120 : lod ? 420 : 1500, k = lod > 1 ? 2.2 : lod ? 1.3 : 0.8;
+    const R = K.RNG(seed), H = o.h, wide = f => o.r * Math.pow(Math.sin(Math.PI * Math.min(1, 0.16 + 0.84 * f)), 0.75) * (1 - 0.42 * f) * (f > 0.55 ? 1 - 0.8 * Math.pow((f - 0.55) / 0.45, 2) : 1), rings = []; for (let i = 0; i <= 3; i++) rings.push({ p: [0, i / 3 * H * 0.9, 0], r: 0.075 * (1 - i / 3.4) }); b.set('bark'); b.tint(0.75); b.loft(rings, lod ? 5 : 8, { capEnd: true }); b.set('leaf');
+    const n = lod > 1 ? 130 : lod ? 620 : 2900, k = lod > 1 ? 2.1 : lod ? 1.1 : 0.62;
     for (let i = 0; i < n; i++) {
-      const f = Math.pow((i + R()) / n, 0.86) * 0.95, a = i * 2.39996 + R() * 0.4, r = wide(f), y = H * (0.045 + 0.90 * f), l = (0.42 + 0.16 * R()) * k * (1 - 0.35 * f), w = 0.125 * k, lean = 0.34 + 0.25 * R() - 0.2 * f, c = Math.cos(a), s = Math.sin(a), r0 = r * (0.62 + 0.24 * R()), sh = 0.55 + 0.45 * R(), cell = Math.floor(R() * 4), cu = (cell % 2) * 0.5, cv = Math.floor(cell / 2) * 0.5, t = (R() - 0.5) * 0.9;
+      const f = Math.pow((i + R()) / n, 0.86) * 0.95, a = i * 2.39996 + R() * 0.4, r = wide(f), y = H * (0.045 + 0.90 * f), l = (0.40 + 0.22 * R()) * k * (1 - 0.25 * f), w = 0.115 * k * (1 - 0.55 * f * f * f), lean = 0.34 + 0.25 * R() - 0.2 * f, c = Math.cos(a), s = Math.sin(a), r0 = r * (0.60 + 0.30 * R()), sh = (0.50 + 0.50 * R()) * (0.80 + 0.20 * Math.sin(a * 2 + Math.sin(f * 11 + seed) * 1.6)), cell = Math.floor(R() * 4), cu = (cell % 2) * 0.5, cv = Math.floor(cell / 2) * 0.5, t = (R() - 0.5) * 0.9;
       const r1 = r0 + Math.sin(lean) * l, y1 = y + Math.cos(lean) * l, x0 = c * r0, z0 = s * r0, x1 = c * r1 - s * t * 0.1, z1 = s * r1 + c * t * 0.1, ux = -s * w, uz = c * w, nr = [c * 0.86, 0.42, s * 0.86], P = (q, x, yy, z, u, v) => b.vert(x + ux * q, yy, z + uz * q, nr[0] - s * q * 0.35, nr[1], nr[2] + c * q * 0.35, cu + u, cv + v);
-      b.tint(0.42 * sh); P(-0.8, x0, y, z0, 0, 0); P(0.8, x0, y, z0, 0.5, 0); b.tint(sh); P(1, x1, y1, z1, 0.5, 0.5); b.tint(0.42 * sh); P(-0.8, x0, y, z0, 0, 0); b.tint(sh); P(1, x1, y1, z1, 0.5, 0.5); P(-1, x1, y1, z1, 0, 0.5);
+      b.tint(0.42 * sh); P(-0.8, x0, y, z0, 0, 0); P(0.8, x0, y, z0, 0.5, 0); b.tint(sh); P(0.6, x1, y1, z1, 0.5, 0.5); b.tint(0.42 * sh); P(-0.8, x0, y, z0, 0, 0); b.tint(sh); P(0.6, x1, y1, z1, 0.5, 0.5); P(-0.6, x1, y1, z1, 0, 0.5);
     }
     b.tint(1);
   }

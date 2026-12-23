@@ -1,6 +1,6 @@
 // letters_taj.mjs QURAN.json FONT.woff2 OUT.webp : the writing on the Taj Mahal, set once here so that a visitor's browser needs no Arabic
 // font. QURAN.json is quran.json from the npm package quran-json, the font is Amiri Quran (@fontsource/amiri-quran, SIL Open Font
-// License). Each band is a strip of plain ink on nothing, HH dots high; the list of strips it prints goes into explore/taj-mahal/art.js.
+// License). quran-json is CC BY-SA 4.0, so OUT.webp is too. Each band is a strip of plain ink on nothing, HH dots high; the list of strips it prints goes into explore/taj-mahal/art.js.
 import { createRequire } from 'module'; import fs from 'fs'; import { execFileSync } from 'child_process';
 const { chromium } = createRequire(import.meta.url)('playwright'), [, , QF, FF, OUT] = process.argv, Q = JSON.parse(fs.readFileSync(QF)), HH = 116, W = 4096;
 // name: chapter, first verse, then how long each strip is (metres) for a band B metres high; the verses run on from strip to strip
