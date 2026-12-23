@@ -129,7 +129,7 @@
   var g, from, stamp, mark = 0, heap = [], hk = [];
   function push(n, f) { var i = heap.length; heap.push(n); hk.push(f); while (i) { var p = (i - 1) >> 1; if (hk[p] <= f) break; heap[i] = heap[p]; hk[i] = hk[p]; i = p; } heap[i] = n; hk[i] = f; }
   function pop() { var n = heap[0], m = heap.pop(), f = hk.pop(), i = 0, l = heap.length; if (l) { for (;;) { var c = i * 2 + 1; if (c >= l) break; if (c + 1 < l && hk[c + 1] < hk[c]) c++; if (hk[c] >= f) break; heap[i] = heap[c]; hk[i] = hk[c]; i = c; } heap[i] = m; hk[i] = f; } return n; }
-  function cost(e, dir, part) { var ok = dir > 0 ? e.f.length : e.r.length, v = e.kind === 'highway' || e.kind === 'deck' ? 22 : e.w > 14 ? 14 : 10.5; return (part == null ? 1 : part) * (ok ? e.L / v : e.L / 3) * (e.kind === 'park' || !e.ok ? 4 : 1) + (ok ? 1.5 : 75) + (e.ok || part != null ? 0 : e.far ? 4000 : 90); }
+  function cost(e, dir, part) { var ok = dir > 0 ? e.f.length : e.r.length, v = e.kind === 'highway' || e.kind === 'deck' ? 22 : e.w > 14 ? 14 : 10.5; return (part == null ? 1 : part) * (ok ? e.L / v : e.L / 3) * (e.kind === 'park' || !e.ok ? 4 : 1) + (ok ? 1.5 : 75) + (e.ok || part != null ? 0 : 90); }
   R.route = function (x0, z0, x1, z1, y0, y1) {
     var A = R.snap(x0, z0, null, null, y0), B = R.snap(x1, z1, null, null, y1), n = R.N.length, i; if (!A || !B) return null;
     if (!g) { g = new Float32Array(n); from = new Int32Array(n); stamp = new Int32Array(n); }
@@ -143,7 +143,7 @@
       if (k === B.e.a && g[k] + endB < best) { best = g[k] + endB; bn = k; bd = 1; } if (k === B.e.b && g[k] + endA < best) { best = g[k] + endA; bn = k; bd = -1; }
       var nd = T[k];
       for (i = 0; i < nd.e.length; i++) {
-        var e = R.E[nd.e[i]], dir = e.a === k ? 1 : -1, to = dir > 0 ? e.b : e.a, c = g[k] + cost(e, dir); if (stamp[to] === mark && c >= g[to] - 1e-4) continue;
+        var e = R.E[nd.e[i]]; if (e.far || e.shut) continue; var dir = e.a === k ? 1 : -1, to = dir > 0 ? e.b : e.a, c = g[k] + cost(e, dir); if (stamp[to] === mark && c >= g[to] - 1e-4) continue;
         stamp[to] = mark; g[to] = c; from[to] = e.i * 2 + (dir > 0 ? 0 : 1); push(to, c + h(to));
       }
     }

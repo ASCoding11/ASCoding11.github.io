@@ -8,3 +8,7 @@
 **Run both again, in this order, after adding a `V.cut(...)` and every time the city's tiles are made anew**: a landmark leaves out the plain building by its middle, and that middle moves with the tiles. Without it a plain building stands inside ours.
 
 Only the textures of `RP.TEX` exist (brick, brickbuff, brickold, concrete, planks, stone, stucco, tar): one unknown name in one style switches every landmark of the city off.
+
+Solid: a building that is left out of the tiles takes its walls with it. `V.hard` (villagekit.js) puts a box or walls in for each hand-made one; `V.harden()` at the end of
+the last file does it for every prism and big box of a landmark with a cut. `node tests/play.js tests/villages-solid.js` tries all of them from inside, in 16 directions.
+After a rebuild of the tiles run `iron.py` again too, not only `build.py` and `rows.py`: its list names buildings by their number in the tile.

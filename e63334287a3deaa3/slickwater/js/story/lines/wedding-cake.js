@@ -311,7 +311,7 @@ jonah: Stand up, chair cousin!
   > ¡De pie, primo de las sillas!
 [do room 16]
 == more~3
-jonah: I'd like to read a poem. I haven't got one. Imagine it.
+jonah: I'd like to read a poem. I don't have one. Imagine it.
   > Quisiera leer un poema. No traigo. Imagínenlo.
 [do room 14]
 
@@ -322,7 +322,7 @@ guest: You're not wearing a tie.
   > No traes corbata.
 [do room 18]
 == more~5
-jonah: Prentiss, what's your favourite thing about Philippa? Quick!
+jonah: Prentiss, what's your favorite thing about Philippa? Quick!
   > Prentiss, ¿qué es lo que más te gusta de Philippa? ¡Rápido!
 cole: Her... organisation.
   > Su... organización.
@@ -406,7 +406,7 @@ mara: Forty buildings. All with one L.
   > Cuarenta edificios. Todos con una sola ele.
 jonah: And what's this? It's a catalogue.
   > ¿Y esto? Es un catálogo.
-mara: An auction. He's put a ring round lot forty-seven. "A gilded gull."
+mara: An auction. He's put a circle around lot forty-seven. "A gilded gull."
   > Una subasta. Marcó el lote cuarenta y siete. "Una gaviota dorada".
 [wait 0.8]
 odell phone: Say that again.
@@ -426,7 +426,7 @@ mara: I had it. I had my hand on it.
   > Lo tenía. Lo tenía en la mano.
 jonah: What did you get?
   > ¿Qué sacaste?
-mara: This. It was sticking out. It's a catalogue. He's put a ring round a seagull.
+mara: This. It was sticking out. It's a catalogue. He's put a circle around a seagull.
   > Esto. Sobresalía. Es un catálogo. Marcó una gaviota.
 [wait 0.8]
 odell phone: What sort of seagull?

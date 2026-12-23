@@ -7,6 +7,7 @@ Looked at and read, never copied into the game (everything is drawn by our own c
 - The houses of the historic districts: the commission's building records of individual landmarks and historic districts (NYC Open Data, gpmc-yuvp): address, date, style, kind, material. Windows across, storeys, trim, brick shades and shops are estimated.
 - Judson Memorial Church, Jefferson Market, Washington Square North, Grace Church, St Mark's in the Bowery, Cooper Union, the Astor Library, Colonnade Row, the police headquarters, the Tenement Museum: photographs in the Library of Congress (Detroit Publishing Company, Historic American Buildings Survey, Carol M. Highsmith Archive; no known restrictions).
 - The other buildings: outlines and heights from the city's model, looks from written descriptions and general knowledge, not checked against a photograph.
+- Beyond the lists (St George's, St Brigid's, St Anthony's, the Bowery mission, the Prince Street post office, the cinema, the chemist's, the lights on Mulberry Street, the meat market's canopies, the gate of the Mews): from general knowledge, on the city's outlines where there is a building.
 - Haughwout Building, Bayard-Condict Building and others: photographs of the Historic American Buildings Survey and of the Detroit Publishing Company, Library of Congress (no known restrictions).
 
 The sculpture before the Mercer Street towers is our own, of the size of the one that stands there; the figure on the roof of 250 East Houston Street likewise.

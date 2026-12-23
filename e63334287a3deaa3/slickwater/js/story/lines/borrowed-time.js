@@ -44,7 +44,7 @@ jonah: Sorry about the fence! Send it to Odell!
 
 # --- the Bastion truck
 == truck chat
-pete loud: Attention, green— grey— attention, car! This is a verbal warning!
+pete loud: Attention, green— gray— attention, car! This is a verbal warning!
   > ¡Atención, auto verde... gris... atención, auto! ¡Esto es una advertencia verbal!
 jonah: Who gives them the microphone?
   > ¿Quién les da el micrófono?
@@ -74,24 +74,24 @@ jonah: Take care of yourself, buddy.
 
 # --- City Patrol
 == patrol story
-scanner radio: All cars, stolen vehicle on South Street. An old coupe. Grey.
+scanner radio: All cars, stolen vehicle on South Street. An old coupe. Gray.
   > A todas las unidades, vehículo robado en South Street. Un cupé viejo. Gris.
-jonah: Grey?
+jonah: Gray?
   > ¿Gris?
-odell phone: She's not grey. That's a month of dust.
+odell phone: She's not gray. That's a month of dust.
   > No es gris. Es un mes de polvo.
 odell phone: Get out of their sight and stay out. Or give her a wash.
   > Sal de su vista y quédate fuera. O dale una lavada.
 [do hint]
 
 == patrol~2 chat
-scanner radio: Old grey coupe, last seen on the East Side.
+scanner radio: Old gray coupe, last seen on the East Side.
   > Cupé gris viejo, visto por última vez en el lado este.
-jonah: Still grey. Good.
+jonah: Still gray. Good.
   > Sigue gris. Qué bien.
 
 == seen bark any cool=16
-scanner radio: That's it! That's the grey coupe!
+scanner radio: That's it! That's the gray coupe!
   > ¡Ese es! ¡Ese es el cupé gris!
 == seen~2
 scanner radio: I have eyes on the old car. It's moving very well for its age.
@@ -111,7 +111,7 @@ jonah: Windows up. Dad, close your eyes.
 [wait 2.2]
 jonah: Oh, there you are. I forgot you were green.
   > Ah, ahí estás. Se me había olvidado que eras verde.
-scanner radio: Any car: have you seen a grey coupe?
+scanner radio: Any car: have you seen a gray coupe?
   > A cualquier unidad: ¿han visto un cupé gris?
 scanner radio: Negative. Only a green one. Nice green one.
   > Negativo. Solo uno verde. Bonito, el verde.
@@ -144,11 +144,11 @@ odell phone: Your father wrote down the way he wants to go. Drive it once. Warm 
   > Tu padre dejó escrito por dónde quiere ir. Haz el recorrido una vez. Que se caliente.
 jonah: He planned his own traffic?
   > ¿Planeó su propio tráfico?
-odell phone: "One. Broadway, past City Hall. Hoot."
+odell phone: "One. Broadway, past City Hall. Honk."
   > «Uno. Broadway, frente al Ayuntamiento. Toca la bocina.»
-jonah: Hoot why?
+jonah: Honk why?
   > ¿Para qué?
-odell phone: It just says hoot.
+odell phone: It just says honk.
   > Solo dice que la toques.
 
 == clock story
@@ -176,13 +176,13 @@ odell phone: I taught you ten to two. Your father taught you five to one.
   > ¿Ese fuiste tú?
 {?hooted} jonah: That was him.
   > Ese fue él.
-{?!hooted} jonah: There. I hooted. A policeman waved.
+{?!hooted} jonah: There. I honked. A policeman waved.
   > Listo. Toqué la bocina. Un policía me saludó.
-odell phone: They fined him in there once. Forty dollars. He's hooted ever since.
+odell phone: They fined him in there once. Forty dollars. He's honked ever since.
   > Ahí adentro lo multaron una vez. Cuarenta dólares. Desde entonces tocaba la bocina.
 jonah: What for?
   > ¿Por qué lo multaron?
-odell phone: Hooting.
+odell phone: Honking.
   > Por tocar la bocina.
 
 == broadway chat
@@ -194,9 +194,9 @@ jonah: That's not a direction. That's just how he drove.
 == church story
 odell phone: "Three. Trinity Church. Take off your hat."
   > «Tres. La iglesia de la Trinidad. Quítate el sombrero.»
-jonah: I haven't got a hat.
+jonah: I don't have a hat.
   > No tengo sombrero.
-odell phone: "If you haven't got a hat, borrow one."
+odell phone: "If you don't have a hat, borrow one."
   > «Si no tienes sombrero, toma uno prestado.»
 [wait 1]
 jonah: He knew it'd be me driving.
@@ -213,7 +213,7 @@ odell phone: Somebody who wants a garage. We've got till the end of the month.
   > Alguien que quiere un taller. Tenemos hasta fin de mes.
 jonah: To do what?
   > ¿Para qué?
-odell phone: To be somebody else's car park.
+odell phone: To be somebody else's parking lot.
   > Para ser el estacionamiento de otro.
 
 == five chat
