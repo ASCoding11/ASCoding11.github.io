@@ -139,6 +139,9 @@ CHAIN = {s['words'] for s in SF if sum(q['words'] == s['words'] for q in SF) > 1
 OUT = collections.defaultdict(list); stat = collections.Counter(); kinds = collections.Counter(); LOOKS = [l.split()[0] for l in re.search(r"KINDS = \[(.*?)\]\.map", open(ROOT + '/js/city/shopfront.js').read(), re.S)[1].replace("'", '').replace(',', '').split('\n') if l.strip()]
 def look(k): return LOOKS.index(k)
 BUSY = set('ct can li kt j47 stm curry flo soho nolita tsq fifth mad 34 eastv les vil garment bow'.split())
+# streets where every ground floor is a shop, whatever the data has missed
+def always(f, ar, la):
+    a = set(ar); return f.name == 'broadway' and 40.7185 < la < 40.7480 or 'soho' in a and f.name in ('princest', 'springst', 'wbroadway', 'greenest', 'woosterst', 'mercerst', 'broomest', 'grandst') or a & {'can', 'j47', 'li'} != set() or f.name in ('mottst', 'baxterst', 'bayardst', 'elizabethst') and 'ct' in a or f.name == '5av' and 40.7365 < la < 40.7640
 def lay(f, i):
     ar = area(f, LAT[i], LON[i]); sd = h(round(f.x * 4), round(f.z * 4), 7); seed = int(sd * 1e9); f.ar = ar; typ = next((TYPICAL[a] for a in ar if a in TYPICAL), TYPICAL['*']).split()
     if f.stoop or f.L < 2.6 or f.gh < 2.5: return None
@@ -148,7 +151,7 @@ def lay(f, i):
         if q[4] == 'u' or K[q[1]][3] == 2 or q[0] < 0.7: up.append(q); continue
         got.append(q)
     room = f.L - (1.55 if f.L < 11 and f.nf > 2 and f.L > 5.5 else 0)
-    if not nr and not f.flag and not [q for q in got if q[0] > 1.05]: return None
+    if not nr and not f.flag and not always(f, ar, LAT[i]) and not [q for q in got if q[0] > 1.05]: return None
     most = max(1, int(room / 3.0)); n = nr if nr else min(len(got), max(1, round(f.L / 6.5))) or 1
     if nr and len(got) > n: n = min(len(got), n + 1 if f.L / (n + 1) > 4.5 else n)   # (the register misses some)
     if 'ct' in ar or 'can' in ar or 'j47' in ar: n = max(n, min(int(room / 5.0), len(got)))
@@ -172,7 +175,7 @@ def lay(f, i):
     if k < 1.3 or f.L < 14:   # share what is left
         for j in range(left): w[int(h(seed, j, 9) * len(w))] += 1
         left = 0
-    if left > 3 and f.flag and BUSY & set(ar):   # a shopping street has no blank walls: wider shops, then more of what is usual
+    if left > 3 and (f.flag or always(f, ar, LAT[i])) and BUSY & set(ar):   # a shopping street has no blank walls: wider shops, then more of what is usual
         for j in range(len(w)):
             g = min(left, int(w[j] * 0.7)); w[j] += g; left -= g
         while left > 2:

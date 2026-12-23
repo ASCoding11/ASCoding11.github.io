@@ -30,7 +30,7 @@
         });
         Q.forEach(function (o, i) { if (i % 11 === 5) { var c = mid(o), s = i % 2 ? 1 : -1, x = pt(o, c + s * 1.35); Lm.push(x[0], TOP + 0.9, x[1], 1); } if (sort(o[1]) === 3 && i % 2) { x = pt(o, -o[4] + 2.6); S.add('pkwire2', x[0], TOP, x[1], i); } });
       },
-      build: Q.map(function (o, a) { return a % 24 ? null : a; }).filter(function (a) { return a !== null; }).map(function (a0) { return function (k) { for (var i = a0; i + 1 < Q.length && i < a0 + 24; i++) {   // kerbs of steel, rails and sleepers, the parapet
+      build: Q.map(function (o, a) { return a % 24 ? null : a; }).filter(function (a) { return a !== null; }).map(function (a0) { return function (k, pk) { for (var i = a0; i + 1 < Q.length && i < a0 + 24; i++) {   // kerbs of steel, rails and sleepers, the parapet
         var o = Q[i], e = Q[i + 1], kd = sort(o[1]), yaw = Math.atan2(e[0] - o[0], e[1] - o[1]), l = Math.hypot(e[0] - o[0], e[1] - o[1]), W = function (c, w, y0, y1, s, len) { var p = pt(o, c), q = pt(e, c); k.box((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, w, (len || l) + 0.04, y0, y1, s, { yaw: yaw, plain: true }); };
         [-1, 1].forEach(function (s) {
           W(s * (o[4] - 0.22), 0.09, TOP + 1.02, TOP + 1.08, 'pkTeak'); W(s * (o[4] - 0.22), 0.03, TOP + 0.36, TOP + 0.39, 'pkIron'); W(s * (o[4] - 0.22), 0.03, TOP + 0.7, TOP + 0.73, 'pkIron'); var p = pt(o, s * (o[4] - 0.22)); k.box(p[0], p[1], 0.05, 0.09, TOP, TOP + 1.02, 'pkIron', { yaw: yaw, plain: true }); k.solid((p[0] + pt(e, s * (e[4] - 0.22))[0]) / 2, (p[1] + pt(e, s * (e[4] - 0.22))[1]) / 2, 0.06, l / 2 + 0.05, TOP, TOP + 1.08, yaw);
@@ -39,7 +39,7 @@
         });
         if (i % 7 === 3 && kd !== 3) {   // a bench that grows out of the walk
           var s = i % 2 ? 1 : -1, c = mid(o) + s * 1.12, p = pt(o, c), X = Math.sin(yaw), Z = Math.cos(yaw), P = function (d, y, w) { return [p[0] + X * d + Z * w, TOP + y, p[1] + Z * d - X * w]; }, t; for (t = -1; t < 2; t++) { var w0 = t * 0.17 - 0.075, w1 = w0 + 0.15; K.face(k, [P(-2.3, 0.02, w0), P(-1.2, 0.42, w0), P(-1.2, 0.42, w1), P(-2.3, 0.02, w1)], 'pkConc', [-X * 0.3, 1, -Z * 0.3]); K.face(k, [P(-2.3, 0.0, s > 0 ? w0 : w1), P(-1.2, 0.42, s > 0 ? w0 : w1), P(-1.2, 0.33, s > 0 ? w0 : w1)], 'pkConc', [-s * Z, 0, s * X], true); }
-          var q = P(0.1, 0, 0); k.box(q[0], q[2], 0.5, 2.6, TOP + 0.36, TOP + 0.44, 'pkTeak', { yaw: yaw, plain: true, under: true }); q = P(1.2, 0, 0); k.box(q[0], q[2], 0.44, 0.08, TOP, TOP + 0.36, 'pkIron', { yaw: yaw, plain: true }); k.solid(P(0, 0, 0)[0], P(0, 0, 0)[2], 0.26, 1.4, TOP, TOP + 0.44, yaw); K.seats.push([p[0], TOP, p[1], yaw - s * Math.PI / 2]);
+          var q = P(0.1, 0, 0); k.box(q[0], q[2], 0.5, 2.6, TOP + 0.36, TOP + 0.44, 'pkTeak', { yaw: yaw, plain: true, under: true }); q = P(1.2, 0, 0); k.box(q[0], q[2], 0.44, 0.08, TOP, TOP + 0.36, 'pkIron', { yaw: yaw, plain: true }); k.solid(P(0, 0, 0)[0], P(0, 0, 0)[2], 0.26, 1.4, TOP, TOP + 0.44, yaw); pk.kitSeats.push([p[0], TOP, p[1], yaw - s * Math.PI / 2]);
         }
       } }; }).concat(Q.some(function (o) { return Math.abs(o[1] - 2290) < 2; }) ? [window10] : [], Q.some(function (o) { return Math.abs(o[1] - 2575) < 2; }) ? [sundeck] : []) });
   })(i);

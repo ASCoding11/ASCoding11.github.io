@@ -13,4 +13,7 @@ In order of doubt:
 6. **The score.** Do changes land on the beat, and is the fight music tiring after five minutes?
 7. **Guns**, your own pistol above all: enough weight? And bullets into stone, wood and earth, which are laid together from other recordings.
 8. **The city.** Walk Times Square at 6 pm and at 4 am, the Village, Central Park, the river. Does any background repeat noticeably?
-9. **Cars.** Changing gear, and cars that pass you at speed.
+9. **Places** (`tests/sound.html`, "Places"). Do these sound like the place, and not like a tape of something else: Trinity's bell at noon, the train on the Williamsburg Bridge from the pavement below, the ferry's horn from the Battery (it is a fog horn from Los Angeles, slowed), gulls at the Seaport, the fountain in Washington Square (recorded at the Library), chess (made in code)? Is the drummer in Times Square fun or tiresome after a minute?
+10. **Rooms.** Do a big marble hall, a reading room, a station, a garage and a church sound different with your eyes shut?
+11. **Helicopter and boat.** Weight when climbing; the slap when it drops; does it drown the radio?
+12. **Cars.** Changing gear, and cars that pass you at speed.

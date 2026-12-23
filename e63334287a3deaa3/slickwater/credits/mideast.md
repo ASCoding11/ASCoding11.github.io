@@ -17,3 +17,5 @@ Fronts checked against the designation reports of the New York City Landmarks Pr
 - The tram's cabins hang still.
 - Interiors are not built, apart from what can be seen through a window or a court.
 - Town houses: address, outline, height and, in the historic districts, date and material are the City's. Which have a stoop, their door, trim and often their colour are chance.
+
+The other towers (`js/city/landmarks/mideast-towers.js`): outlines from the City's 3D Building Model, dates and floors from PLUTO; the hotels on Lexington, the club on Vanderbilt Avenue, 125 Park, 400 Madison, 500 Park, 465 Park and 18 East 41st also from their designation reports.

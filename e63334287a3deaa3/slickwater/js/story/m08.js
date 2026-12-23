@@ -63,7 +63,7 @@
         enter: function (mm) { K.fade(function () { out(mm); K.be('jonah', sp('cell', 9, 7)); K.lock(true); K.face(K.person(mm, 'mara', sp('bars', 10.4, 7))); K.say(mm, 'cell', { do: { unlock: function () { RP.emit('door', 'precinct.cell', true); } }, then: function () { mm.free = true; } }); }); },
         check: function (mm) { if (!mm.free) return false; K.lock(false); return true; } },
 
-      { id: 'out', text: 'Drive out. Politely', sub: 'You are Ed. You are bored.', at: null, checkpoint: true,
+      { id: 'out', sights: false, text: 'Drive out. Politely', sub: 'You are Ed. You are bored.', at: null, checkpoint: true,
         enter: function (mm) {
           out(mm); K.lock(false); mm.blown = false; mm.t0 = 0; var c = K.curb(P), v = cruiser(mm, c); K.put(v, c); if (mm.retry || K.off(v) > 60) K.be('jonah', sp('ramp', -4, 5)); T.as.mara = v; v.car = v; K.say(mm, 'garage');
           for (var i = 0; i < 3; i++) K.face(K.person(mm, i ? 'officer' + i : 'officer', sp('gate' + i, 12 + i * 14, 4.8), 'officer'));

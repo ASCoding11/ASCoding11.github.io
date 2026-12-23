@@ -48,7 +48,7 @@
         enter: function (mm) {
           mm.riding = false; delete T.as.mara; if (mm.retry) K.be('jonah', plaza(0, 0)); K.meter(null); if (mm.cake < 0.45) T.set('ruined');
           K.person(mm, 'cole', plaza(30, 0), 'guest'); K.person(mm, 'philippa', plaza(30, 1.4), 'guest'); K.person(mm, 'guest', plaza(37, 5), 'guest'); K.person(mm, 'mara', plaza(20, 6));
-          for (var i = 0; i < 22; i++) K.person(mm, 'g' + i, { x: K.at(TABLE).x - 9 + (i % 8) * 2.5, z: K.at(TABLE).z + 40 + (i >> 3) * 2.2, yaw: Math.PI }, 'guest');
+          for (var i = 0; i < 22; i++) K.person(mm, 'g' + i, { x: K.at(TABLE).x - 9 + (i % 8) * 2.5, z: K.at(TABLE).z + 38.4 + (i >> 3) * 1.4, yaw: Math.PI }, 'guest');
           K.say(mm, 'arrive'); K.use(mm, 'cake', plaza(34, 4), 'Put the cake down', 1.2, function () { mm.down = true; });
         },
         check: function (mm) { return mm.down; } },

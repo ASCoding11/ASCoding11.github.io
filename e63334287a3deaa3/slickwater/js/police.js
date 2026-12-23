@@ -140,7 +140,7 @@
       var g2 = Math.hypot(tx - c.pos.x, tz - c.pos.z); want = c.sees && !veh && d < 1.25 || g2 < 0.5 ? 0 : A.run + X.level * 0.08; if (want) walk(c, tx, tz, want, dt); else { c.speed = M.approach(c.speed, 0, 14, dt); turnTo(c, p.pos, dt); }
       if (c.sees && d < 40 && G.time > shoutT) { shoutT = G.time + rnd(6, 10); RP.Audio.bark && RP.Audio.bark(c.pos); RP.emit('sub', RP.t('Officer: ') + RP.t(pick(veh ? STOP : ON)), 2); }
     } else {                                                                   // looking round, each their own way
-      if (!c.look || c.look <= 0 && dist(c.pos, c.goal) < 1.5 || c.pt > 25) { c.look = rnd(1, 3); c.pt = 0; var w = X.where || c.pos, q = rnd(0, PI * 2), rr = Math.sqrt(Math.random()) * Math.min(55, X.where ? X.where.r : 30), h = R().near(w.x + Math.sin(q) * rr, w.z + Math.cos(q) * rr, 40)[0]; if (h) R().at(h.e, h.s, Math.random() < 0.5 ? h.e.wr + 2 : -h.e.wl - 2, c.goal); }
+      if (!c.look || c.look <= 0 && dist(c.pos, c.goal) < 1.5 || c.pt > 25) { var w = X.where || c.pos, new1 = X.where && c.went !== X.where.t; if (new1) c.went = X.where.t; c.look = rnd(1, 3); c.pt = 0; var q = rnd(0, PI * 2), rr = new1 ? rnd(0, 6) : Math.sqrt(Math.random()) * Math.min(55, X.where ? X.where.r : 30), h = R().near(w.x + Math.sin(q) * rr, w.z + Math.cos(q) * rr, 40)[0]; if (h) R().at(h.e, h.s, (new1 ? h.side > 0 : Math.random() < 0.5) ? h.e.wr + 2 : -h.e.wl - 2, c.goal); }
       c.pt += dt; if (dist(c.pos, c.goal) > 1.4) walk(c, c.goal.x, c.goal.z, 2.4, dt); else { c.look -= dt; c.speed = M.approach(c.speed, 0, 8, dt); c.yaw += Math.sin(c.t * 1.3) * dt * 1.4; }
     }
   }
@@ -152,7 +152,8 @@
   function walk(c, tx, tz, sp, dt, face) {
     var d = Math.hypot(tx - c.pos.x, tz - c.pos.z), gx = tx, gz = tz; c.rp = (c.rp || 0) - dt;
     if (d > 2 && W.path && W.nav) { if (c.rp < 0 && pathN < 1) { c.rp = 0.7 + Math.random() * 0.4; pathN++; var free = d < 14 && W.los(c.pos.x, c.pos.y + 0.5, c.pos.z, tx, c.pos.y + 0.5, tz); c.path = free ? null : W.path(c.pos.x, c.pos.z, tx, tz, 2500, c.pos.y); c.pi = 1; } if (c.path && c.pi < c.path.length) { gx = c.path[c.pi].x; gz = c.path[c.pi].z; if (Math.hypot(gx - c.pos.x, gz - c.pos.z) < 0.6) { c.pi++; } } }
-    var yaw = Math.atan2(gx - c.pos.x, gz - c.pos.z); for (var i = 0; i < X.cops.length; i++) { var o = X.cops[i]; if (o === c) continue; var ox = c.pos.x - o.pos.x, oz = c.pos.z - o.pos.z, q = ox * ox + oz * oz; if (q < 1.4 && q > 0.001) { q = Math.sqrt(q); step(c, ox / q * (1.2 - q) * dt * 1.5, oz / q * (1.2 - q) * dt * 1.5); } }
+    var yaw = Math.atan2(gx - c.pos.x, gz - c.pos.z); if ((c.wt = (c.wt || 0) + dt) > 0.8) { if (c.wx != null && c.wt < 1 && Math.hypot(c.pos.x - c.wx, c.pos.z - c.wz) < sp * 0.2) { c.side2 = -(c.side2 || 1); c.dodge = 0.9; c.pins = (c.pins || 0) + 1; } else if (!(c.dodge > 0)) c.pins = 0; c.wt = 0; c.wx = c.pos.x; c.wz = c.pos.z; } if (c.dodge > 0) { c.dodge -= dt; yaw += c.side2 * (c.pins > 2 ? 2.2 : 1.4); }
+    for (var i = 0; i < X.cops.length; i++) { var o = X.cops[i]; if (o === c) continue; var ox = c.pos.x - o.pos.x, oz = c.pos.z - o.pos.z, q = ox * ox + oz * oz; if (q < 1.4 && q > 0.001) { q = Math.sqrt(q); step(c, ox / q * (1.2 - q) * dt * 1.5, oz / q * (1.2 - q) * dt * 1.5); } }
     c.speed = M.approach(c.speed, sp, 9, dt); c.my = yaw; if (face) turnTo(c, face, dt); else c.yaw = M.dampAngle(c.yaw, yaw, 9, dt); var h = face ? yaw : c.yaw; step(c, Math.sin(h) * c.speed * dt, Math.cos(h) * c.speed * dt); if (c.stuck > 1) { c.stuck = 0; c.rp = 0; c.path = null; step(c, rnd(-0.5, 0.5), rnd(-0.5, 0.5)); }
   }
   var pathN = 0, _z = new T.Vector3(), _w = new T.Vector3();
@@ -230,7 +231,7 @@
   // where a patrol car may go: the streets, a shut bridge as far as the cut, and the ramps up to it that the traffic stays off
   var up = null; function may(e) { if (e.cut || e.far) return false; if (e.ok || e.shut) return true; if (!up) { up = {}; (R().cuts || []).forEach(function (c) { R().N[c.e.a].e.forEach(function (i) { if (R().E[i].kind === 'ramp') up[i] = 1; }); }); } return !!up[e.i]; }
   var _y = { x: 0, y: 0, z: 0, yaw: 0 };
-  function line(e, s0, s1, P) { var d = s1 > s0 ? 1 : -1, off = middle(e, d), lo = Math.min(e.da || 0, e.L * 0.4), hi = e.L - Math.min(e.db || 0, e.L * 0.4), n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / 16)), i, s; for (i = 0; i <= n; i++) { s = M.clamp(s0 + (s1 - s0) * i / n, lo, hi); R().at(e, s, off, _a); var k = P.length; if (Math.hypot(_a.x - P[k - 2], _a.z - P[k - 1]) > 2.5) P.push(_a.x, _a.z); } return P; }
+  function line(e, s0, s1, P) { var d = s1 > s0 ? 1 : -1; if (P.length === 2) s0 += d * Math.min(9, Math.abs(s1 - s0) * 0.5); var off = middle(e, d), lo = Math.min(e.da || 0, e.L * 0.4), hi = e.L - Math.min(e.db || 0, e.L * 0.4), n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / 16)), i, s; for (i = 0; i <= n; i++) { s = M.clamp(s0 + (s1 - s0) * i / n, lo, hi); R().at(e, s, off, _a); var k = P.length; if (Math.hypot(_a.x - P[k - 2], _a.z - P[k - 1]) > 2.5) P.push(_a.x, _a.z); } return P; }
   X.way = way;
   // along the streets to (tx, tz), or straight at it when they can see it
   function steer(u, tx, tz, want, direct, dt, sp) {
@@ -257,16 +258,21 @@
     if (direct && bend > 1.5 && sp > 5 && u.v.v > 0) { c.steer = Math.sign(w); c.hand = 1; c.throttle = 0.3; c.brake = 0; return; }   // (you went past: round on the handbrake)
     c.steer = M.clamp(w * 1.9 + dodge * 0.55, -1, 1); c.throttle = want > sp ? Math.min(1, (want - sp) * 0.5 + 0.12) : 0; c.brake = want < sp - 0.8 ? Math.min(1, (sp - want) * 0.25) : 0;
   }
+  // to another place altogether. Vehicles.place is for a car that goes a little further each step: it takes the turn since the last one for spin, and the wheels keep the ground they had
+  function setDown(v, x, y, z, yaw, sp) {
+    v.yaw = yaw; RP.Vehicles.place(v, x, y, z, yaw, sp); v.w = v.steer = v.vy = v.vp = v.vr = v.roll = 0; var s = Math.sin(yaw), c = Math.cos(yaw), tw = v.ty.two ? 0 : v.ty.track / 2, zb = v.ty.wb / 2;
+    for (var i = 0; i < 4; i++) { var a = i & 1 ? -tw : tw, b = i < 2 ? zb : -zb; v.gnd[i] = W.ground(x + a * c + b * s, z - a * s + b * c, y + 0.9).y; v.gv[i] = 0; } v.pitch = Math.atan2((v.gnd[2] + v.gnd[3] - v.gnd[0] - v.gnd[1]) / 2, v.ty.wb); v.pos.y = (v.gnd[0] + v.gnd[1] + v.gnd[2] + v.gnd[3]) / 4;
+  }
   // caught in a jam where nobody can see it: it goes on from a free place further along its own way. Never in view, never near you, never out of view into view
   function hop(u) {
     var v = u.v, Q = u.P, p = P().pos, i, k, L = RP.Vehicles.list; if (sees(v.pos) || dist(v.pos, p) < 55 || (u.hopT || 0) > G.time) return false; u.hopT = G.time + 0.5;
     for (i = u.i; i < Math.min(Q.length - 2, u.i + 14); i += 2) {
       _p.x = Q[i]; _p.z = Q[i + 1]; var far = Math.hypot(_p.x - v.pos.x, _p.z - v.pos.z); if (far < 9 || far < (u.late || 0) * 0.7) continue; if (far > 90 || dist(_p, p) < 55 || !RP.Collide.ready(_p.x, _p.z)) break; _p.y = W.ground(_p.x, _p.z, v.pos.y + 1.5).y; if (Math.abs(_p.y - v.pos.y) > 2.5 || sees(_p) || W.blocked(_p.x, _p.y + 0.4, _p.z, 1.4, 1)) continue;
       for (k = 0; k < L.length; k++) if (L[k] !== v && Math.hypot(L[k].pos.x - _p.x, L[k].pos.z - _p.z) < 7) break; if (k < L.length) continue;
-      var yaw = Math.atan2(Q[i + 2] - Q[i], Q[i + 3] - Q[i + 1]); RP.Vehicles.place(v, _p.x, _p.y, _p.z, yaw, 8); v.vx = Math.sin(yaw) * 8; v.vz = Math.cos(yaw) * 8; u.i = i + 2; u.stuck = u.back = u.sh = 0; u.tries = 0; u.ax = null; u.late = Math.max(0, (u.late || 0) - far); X.hops++; return true;
+      var yaw = Math.atan2(Q[i + 2] - Q[i], Q[i + 3] - Q[i + 1]); setDown(v, _p.x, _p.y, _p.z, yaw, 8); u.i = i + 2; u.stuck = u.back = u.sh = 0; u.tries = 0; u.ax = null; u.late = Math.max(0, (u.late || 0) - far); X.hops++; return true;
     } return false;
   }
-  X.hops = 0;
+  X.hops = 0; X.heli = null;
   var routeN = 0;
   // for somebody else's chase (js/events.js): a record for a car, and its driving. false: the car is gone
   X.pilot = function (v) { return { v: v, crew: [], i: 2, back: 0, stuck: 0, P: null }; };
@@ -286,16 +292,21 @@
   // ------------------------------------------------------------------ the light from above (level 5)
   var heli = null;
   function fly(dt) {
-    if (!heli) { if (X.level < 5 || G.time < heliT || easy) return; var g = new T.Group(), dk = new T.MeshStandardMaterial({ color: '#1a2540', roughness: 0.45, metalness: 0.4 }), wh = new T.MeshStandardMaterial({ color: '#e9ecef', roughness: 0.5 }), gl = new T.MeshStandardMaterial({ color: '#0c1118', roughness: 0.1, metalness: 0.7 }), a = new T.Mesh(new T.SphereGeometry(1, 20, 14), dk), b = new T.Mesh(new T.SphereGeometry(1, 18, 12), gl), t = new T.Mesh(new T.CylinderGeometry(0.13, 0.36, 4.6, 10), dk), f = new T.Mesh(new T.BoxGeometry(0.08, 1.1, 0.7), wh), st = new T.Mesh(new T.CylinderGeometry(0.985, 0.985, 0.26, 24, 1, true), wh); a.scale.set(0.85, 0.92, 1.9); b.scale.set(0.76, 0.72, 0.95); b.position.set(0, 0.06, 1.12); t.rotation.x = PI / 2 + 0.05; t.position.set(0, 0.3, -3.6); f.position.set(0, 0.85, -5.8); st.scale.set(0.87, 1, 1.9); st.position.y = -0.05; g.add(a, b, t, f, st); [-1, 1].forEach(function (s) { var k = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 3.4, 6), dk); k.rotation.x = PI / 2; k.position.set(s * 0.85, -1.25, 0.1); g.add(k); [-0.7, 0.8].forEach(function (q) { var l = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 0.75, 5), dk); l.position.set(s * 0.7, -0.95, q); l.rotation.z = s * 0.4; g.add(l); }); });
-      var ro = new T.Group(), disc = new T.Mesh(new T.CircleGeometry(4.6, 40), new T.MeshBasicMaterial({ color: '#0a0d12', transparent: true, opacity: 0.16, side: T.DoubleSide, depthWrite: false })); disc.rotation.x = -PI / 2; ro.add(disc); for (var i = 0; i < 2; i++) { var bl = new T.Mesh(new T.BoxGeometry(9.2, 0.03, 0.2), dk); bl.rotation.y = i * PI / 2; ro.add(bl); } ro.position.y = 1.15; g.add(ro); var beam = new T.Mesh(new T.ConeGeometry(1, 1, 28, 1, true), new T.MeshBasicMaterial({ color: '#dfe9ff', transparent: true, opacity: 0.05, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending, fog: false })); beam.geometry.translate(0, -0.5, 0); RP.R.scene.add(beam); RP.R.scene.add(g); var q = P().pos, an = rnd(0, PI * 2); heli = { g: g, ro: ro, beam: beam, x: q.x + Math.sin(an) * 260, z: q.z + Math.cos(an) * 260, y: 75, a: an, sx: q.x, sz: q.z, vx: 0, vz: 0, out: false, t: 0 }; say('Air unit overhead.'); }
+    if (!heli) {
+      if (X.level < 5 || G.time < heliT || easy) return; var K = RP.Cars, car = K && K.kinds.heli ? K.add('heli', '#14264a', 4100) : null; if (!car) { heliT = G.time + 5; return; }
+      var beam = new T.Mesh(new T.ConeGeometry(1, 1, 28, 1, true), new T.MeshBasicMaterial({ color: '#dfe9ff', transparent: true, opacity: 0.05, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending, fog: false })); beam.geometry.translate(0, -0.5, 0); RP.R.scene.add(beam);
+      K.person(car, 1); var q = P().pos, an = rnd(0, PI * 2); heli = X.heli = { car: car, beam: beam, x: q.x + Math.sin(an) * 260, z: q.z + Math.cos(an) * 260, y: 75, a: an, sx: q.x, sz: q.z, vx: 0, vz: 0, yaw: an + PI, pitch: 0, roll: 0, turn: 0, out: false, t: 0 }; say('Air unit overhead.'); }
     var h = heli, p = P(), w = X.where || p.pos, tx, tz; h.t += dt; h.a += dt * 0.16; if (X.level < 4) h.out = true; if (h.out) { tx = h.x + Math.sin(h.a) * 400; tz = h.z + 400; } else { tx = w.x + Math.sin(h.a) * 34; tz = w.z + Math.cos(h.a) * 34; } var ax = M.clamp((tx - h.x) * 0.35 - h.vx, -9, 9), az = M.clamp((tz - h.z) * 0.35 - h.vz, -9, 9), m = Math.hypot(h.vx, h.vz); h.vx += ax * dt; h.vz += az * dt; if (m > 38) { h.vx *= 38 / m; h.vz *= 38 / m; } h.x += h.vx * dt; h.z += h.vz * dt; h.y = M.damp(h.y, 62 + Math.sin(h.t * 0.5) * 3, 1, dt);
     if (h.out && Math.hypot(h.x - p.pos.x, h.z - p.pos.z) > 330) { grounded(); return; }
     // the light swings after you, a second behind; hidden from above (a roof, a bridge, trees) it goes round the place it lost you
     var c = p.vehicle ? p.vehicle.pos : p.pos, up = W.los(h.x, h.y - 2, h.z, c.x, c.y + 1.7, c.z); h.sees = up && !h.out && Math.hypot(h.sx - c.x, h.sz - c.z) < 9; var gx = up && (X.seen || h.sees) ? c.x : w.x + Math.sin(h.t * 0.7) * Math.min(38, w.r || 38) * 0.6, gz = up && (X.seen || h.sees) ? c.z : w.z + Math.cos(h.t * 0.53) * Math.min(38, w.r || 38) * 0.6; h.sx = M.damp(h.sx, gx, 1.5, dt); h.sz = M.damp(h.sz, gz, 1.5, dt); if (h.sees && (fits(12) > 0 || X.seen)) { X.air = G.time; }
   }
   var heliT = 0;
-  function grounded() { if (!heli) return; RP.R.scene.remove(heli.g); RP.R.scene.remove(heli.beam); heli = null; heliT = G.time + 25; }
-  function flyFrame(dt) { var h = heli; if (!h) return; h.g.position.set(h.x, h.y, h.z); h.g.rotation.order = 'YXZ'; h.g.rotation.y = M.dampAngle(h.g.rotation.y, Math.atan2(h.sx - h.x, h.sz - h.z), 1.4, dt); var s = Math.sin(h.g.rotation.y), c = Math.cos(h.g.rotation.y); h.g.rotation.x = M.damp(h.g.rotation.x, M.clamp((h.vx * s + h.vz * c) * 0.012, -0.25, 0.25), 3, dt); h.g.rotation.z = M.damp(h.g.rotation.z, M.clamp(-(h.vx * c - h.vz * s) * 0.012, -0.25, 0.25), 3, dt); h.ro.rotation.y += dt * 38; var L = Math.hypot(h.x - h.sx, h.y, h.z - h.sz), b = h.beam, nt = RP.night || 0; b.visible = nt > 0.15; b.position.set(h.x, h.y - 1, h.z); b.scale.set(6, L, 6); b.quaternion.setFromUnitVectors(_z.set(0, -1, 0), _w.set(h.sx - h.x, -h.y, h.sz - h.z).normalize()); b.material.opacity = 0.05 * nt; if (RP.Night && RP.Night.spot) RP.Night.spot(h.sx, 4, h.sz, 9, 5 * nt, 5.4 * nt, 6.4 * nt); }
+  function grounded() { if (!heli) return; RP.Cars.free(heli.car); RP.R.scene.remove(heli.beam); heli.beam.geometry.dispose(); heli.beam.material.dispose(); heli = X.heli = null; heliT = G.time + 25; }
+  function flyFrame(dt) {
+    var h = heli, K = RP.Cars; if (!h) return; h.yaw = M.dampAngle(h.yaw, Math.atan2(h.sx - h.x, h.sz - h.z), 1.4, dt); var s = Math.sin(h.yaw), c = Math.cos(h.yaw); h.pitch = M.damp(h.pitch, M.clamp((h.vx * s + h.vz * c) * 0.012, -0.25, 0.25), 3, dt); h.roll = M.damp(h.roll, M.clamp(-(h.vx * c - h.vz * s) * 0.012, -0.25, 0.25), 3, dt); h.turn = (h.turn + dt * 38) % 628.32;
+    var e = RP.R.camera.position, bl = h.t * 1.1 % 1 < 0.12 ? 1 : 0; K.lod(h.car, Math.min(3, K.lodAt(Math.hypot(h.x - e.x, h.y - e.y, h.z - e.z), h.car.lvl))); K.wheels(h.car, 0, h.turn); K.put(h.car, h.x, h.y, h.z, h.yaw, h.pitch, h.roll); K.lamps(h.car, { head: 1, red: bl, blue: 1 - bl });
+    var L = Math.hypot(h.x - h.sx, h.y, h.z - h.sz), b = h.beam, nt = RP.night || 0; b.visible = nt > 0.15; b.position.set(h.x, h.y - 1, h.z); b.scale.set(6, L, 6); b.quaternion.setFromUnitVectors(_z.set(0, -1, 0), _w.set(h.sx - h.x, -h.y, h.sz - h.z).normalize()); b.material.opacity = 0.05 * nt; if (RP.Night && RP.Night.spot) RP.Night.spot(h.sx, 4, h.sz, 9, 5 * nt, 5.4 * nt, 6.4 * nt); }
 
   // ------------------------------------------------------------------ do they see you?
   function look(o, x, y, z, yaw, r, cone, dt) {
@@ -304,7 +315,7 @@
   }
   function watch(dt) {
     var p = P(), any = false, i, best = 1e9; if (!p || !p.alive) { X.seen = false; return; }
-    for (i = 0; i < X.cops.length; i++) { var c = X.cops[i]; if (c.hp <= 0 || c.state === 'down' || c.state === 'leave') { c.sees = false; continue; } if ((c.think -= dt) < 0) { c.think = 0.2; look(c, c.pos.x, c.pos.y + 1.62, c.pos.z, c.yaw, A.sight, 0.35, 0.2); } if (c.sees) { any = true; best = Math.min(best, c.dNow); } }
+    for (i = 0; i < X.cops.length; i++) { var c = X.cops[i]; if (c.hp <= 0 || c.state === 'down' || c.state === 'leave') { c.sees = false; continue; } if ((c.think -= dt) < 0) { c.think = 0.2; look(c, c.pos.x, c.pos.y + 1.62, c.pos.z, c.yaw + (c.sees ? 0 : Math.sin(c.t * 1.2 + c.id) * 0.9), A.sight, 0.35, 0.2); } if (c.sees) { any = true; best = Math.min(best, c.dNow); } }
     for (i = 0; i < X.units.length; i++) { var u = X.units[i]; if (u.out || u.role === 'leave') { u.sees = false; continue; } if ((u.think -= dt) < 0) { u.think = 0.2; look(u, u.v.pos.x, u.v.pos.y + u.v.ty.h + 0.15, u.v.pos.z, u.v.yaw, A.carSight * (P().vehicle ? X.seen ? 1.7 : K.car && X.level > 2 ? 1.4 : 1 : 1), 0.25, 0.2); } if (u.sees) { any = true; best = Math.min(best, u.dNow); } }
     if (heli && G.time - (X.air || -9) < 0.3 && X.level) any = true; var was = X.seen; X.seen = any && X.level > 0; if (X.seen) { at(p.pos.x, p.pos.z); if (best < 1e8 && (seenT += dt) > 0.6) { seenT = 0; learn(best, true); } if (!was && G.time - toldT > 12) { toldT = G.time; say('I see them. {p}.', { p: place(p.pos) }); } }
   }
