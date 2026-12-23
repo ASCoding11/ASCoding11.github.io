@@ -1,0 +1,11 @@
+<!doctype html><meta name="robots" content="noindex"><title>phone test</title><body style="margin:0;background:#555;font:14px sans-serif;color:#fff">
+<div style="display:flex;gap:20px;padding:10px"><iframe id=a width=390 height=844 style="border:0" src="/"></iframe><iframe id=b width=360 height=844 style="border:0" src="/"></iframe><iframe id=c width=390 height=844 style="border:0" src="/intro/"></iframe><pre id=o style="width:330px;white-space:pre-wrap"></pre></div>
+<script>
+var fs=['a','b','c'].map(function(i){return document.getElementById(i)}),n=0,seen={};
+function q(f){return new URLSearchParams(location.search).get(f)}
+setInterval(function(){n++;o.textContent=n+'s\n'+fs.map(function(f){var w=f.contentWindow,d=w.document;
+ if(n==4&&!q('top')){var e=d.querySelector('.hm-film');if(e)e.scrollIntoView({block:'center'})}
+ var film=!!d.querySelector('#as-intro'),mp4=w.performance.getEntriesByType('resource').filter(function(r){return /\.mp4/.test(r.name)}).length;
+ if(film)seen[f.id]=1;var v=d.querySelector('#as-intro video');
+ return f.id+': player up '+film+', ever '+!!seen[f.id]+', video requests '+mp4+(v?', t='+v.currentTime.toFixed(1)+' muted='+v.muted:'')+', sideways overflow '+(d.documentElement.scrollWidth-w.innerWidth)}).join('\n')},1000);
+</script>
