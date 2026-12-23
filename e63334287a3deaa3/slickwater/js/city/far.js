@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, R = RP.R, C = RP.City, X = RP.Far = { list: [], ready: false, walls: 0 }, SQ = 1024, VERSION = 1, asked = false, LOW, high = 0;
+  var T = THREE, R = RP.R, C = RP.City, X = RP.Far = { list: [], ready: false, walls: 0 }, SQ = 1024, VERSION = 1, asked = false, alone = 0, LOW, high = 0;
   // the lowest building still drawn (m) in a square that begins so far away (m)
   var LOWS = { low: [[1100, 15], [2200, 28], [4500, 45], [1e9, 62]], medium: [[1700, 8], [3200, 18], [5500, 32], [1e9, 46]], high: [[2600, 0], [5000, 14], [1e9, 28]] };
   function lowest(d) { for (var i = 0; ; i++) if (d < LOW[i][0]) return Math.round(LOW[i][1] * (1 - 0.7 * high)); }
@@ -40,8 +40,9 @@
   RP.sys.add('far', {
     order: 13,
     init: function () { LOW = LOWS[R.qname] || LOWS.medium; C.on('tile', changed); C.on('drop', changed); },
-    frame: function () {
-      var c = R.camera.position, i, s, n = 0, k; if (!asked) { if (C.count && !C.missing) { asked = true; C.work({ far: new URL('assets/city/far.bin?v=' + VERSION, document.baseURI).href }, add); } return; }
+    frame: function (dt) {
+      var c = R.camera.position, i, s, n = 0, k; if (!asked) { if (C.count && !C.missing || !C.missing && (alone += dt || 0) > 4) {   // (out on the water there are no tiles to wait for)
+        asked = true; C.work({ far: new URL('assets/city/far.bin?v=' + VERSION, document.baseURI).href }, add); } return; }
       high = Math.min(1, Math.max(0, (c.y - 40) / 160)); high = Math.round(high * 4) / 4;
       k = Object.keys(C.cuts).length + ''; if (k !== cutKey) { cutKey = k; X.again(); }
       X.walls = 0;
