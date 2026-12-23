@@ -41,7 +41,7 @@
 
       { id: 'there', text: 'Go to the address you made up', at: function () { return trap(); }, checkpoint: true,
         enter: function (mm) { K.lock(false); if (RP.Clock) RP.Clock.set(21); var v = own(mm); if (mm.retry) { K.be('mara', sp('door', 0, 5)); K.put(v, K.curb('diner')); } },
-        check: function (mm, dt) { if (K.car0()) K.fill(mm, dt, 11, ['drive1', 'drive2', 'drive3', 'drive4'].filter(function (n) { return !mm.said[n]; })[0] || 'drive4'); if (!K.near(trap(), 60)) return false; return true; } },
+        check: function (mm, dt) { if (K.car0()) K.fill(mm, dt, mm.said.drive2 ? 20 : 13, ['drive1', 'drive2', 'drive5', 'drive3', 'drive4'].filter(function (n) { return !mm.said[n]; })[0] || 'drive4'); if (!K.near(trap(), 60)) return false; return true; } },
 
       { id: 'phone', text: "Get the captain's phone", sub: 'Take it, talk it out of him, or neither.', at: function () { return post(4, 5); }, checkpoint: true,
         enter: function (mm) {
@@ -52,7 +52,7 @@
           K.use(mm, 'ask', function () { return c.pos; }, 'Talk to the captain', 0, function () { K.unuse(mm, 'steal'); K.lock(true); K.face(c); T.hush(); K.say(mm, 'talk1', { do: DO, then: function () { K.lock(false); } }); }, function () { return up() && c.state !== 'combat' && !behind(c); });
           K.use(mm, 'pick', function () { return c.pos; }, 'Pick up the phone', 0.6, function () { mm.phone = 'fight'; K.unuse(mm, 'ask'); K.unuse(mm, 'steal'); }, function () { return !up(); });
         },
-        check: function (mm) { if (!mm.phone && K.near(post(4, 5), 22)) K.once(mm, 'waiting'); return !!mm.phone && !T.busy(2); } },
+        check: function (mm, dt) { var c = mm.men.captain; if (!mm.phone && K.near(post(4, 5), 30)) { K.once(mm, 'waiting'); if (c && c.alive && !c.ko && c.state !== 'combat' && mm.said.waiting) K.fill(mm, dt, 9, mm.said.wait2 ? 'wait3' : 'wait2'); } return !!mm.phone && !T.busy(2); } },
 
       { id: 'calls', text: 'Read the calls', sub: 'Away from here first.', at: null, checkpoint: true,
         enter: function (mm) { K.lock(false); ['steal', 'ask', 'pick'].forEach(function (u) { K.unuse(mm, u); }); if (mm.retry) K.be('mara', post(-60, 5)); },
