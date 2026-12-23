@@ -193,6 +193,7 @@
     'Out of breath.': 'Sin aliento.', 'No arrows.': 'Sin flechas.',
     'You are up in the branches. Wolves can\'t reach you here.': 'Estás entre las ramas. Aquí los lobos no te alcanzan.',
     'You are not tired enough to sleep.': 'Todavía no tienes sueño.',
+    '{food}: check the logbook first, some wild food is deadly. Eat again to eat it.': '{food}: mira antes el cuaderno, hay comida silvestre mortal. Pulsa comer otra vez para comerlo.',
     'You have nothing to eat.': 'No tienes nada para comer.', 'You have no bandages.': 'No tienes vendas.', 'You have no charcoal root.': 'No tienes raíz de carbón.',
     'You are not hurt.': 'No tienes heridas.',
     '{food} — that was poisonous. Find charcoal root, fast.': '{food}: era venenoso. Busca raíz de carbón, rápido.',
