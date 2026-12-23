@@ -297,5 +297,7 @@
 {"area": "midtown east", "name": "The Town House, 38th Street from Park", "at": [900, 60, 520, 125, 0]},
 {"area": "midtown east", "name": "The little church in its garden, 35th Street", "at": [990, 1.7, 785, 195, 8]},
 {"area": "downtown", "name": "The Equitable's arch on Broadway", "at": [762, 1.7, 5838, 92, 20]},
+{"area": "downtown", "name": "100 Broadway, the porch of columns", "at": [773, 1.7, 5893, 85, 18]},
+{"area": "downtown", "name": "71 and 65 Broadway from the churchyard corner", "at": [778, 1.7, 5975, 240, 28]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
