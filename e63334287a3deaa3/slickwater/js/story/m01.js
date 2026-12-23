@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk, DUST = '#77756f', GREEN = '#1f3d2e';
-  var CAR = { x: 2690, z: 4600, yaw: Math.PI }, GATE = { x: 2652, z: 4622, r: 8 }, PETE = { x: 2682, z: 4612, yaw: 0.6 }, WASH = 'carWash';
+  var CAR = { x: 2693.7, z: 4605.7, yaw: -2.509 }, GATE = { x: 2664.2, z: 4565.4, yaw: -2.509, r: 8 }, PETE = { x: 2688.5, z: 4604, yaw: 1.23 }, WASH = 'carWash';
   function lady(mm) { var v = K.car(mm, 'duchess', 'duchess', CAR, mm.washed ? GREEN : DUST); v.tough = 0.9; return v; }   // (the first drive of the game: nobody should lose it to a taxi)
   function wreck(mm) { var d = mm.cars.duchess; return d && d.dead ? "You wrecked your father's hearse" : mm.left > 40 ? 'You left the Duchess behind' : null; }
   // away from her for long: she's not a bicycle
@@ -26,7 +26,7 @@
 
       { id: 'truck', text: 'Lose the Bastion truck', sub: 'It is heavy and slow. Any sharp corner beats it.', checkpoint: true,
         enter: function (mm) {
-          back(mm, GATE); mm.truckT = 0; var t = K.car(mm, 'truck', 'bastionTruck', { x: 2662, z: 4632, yaw: -2.4 }, '#8d9094'); K.drive(mm, t, { to: function () { return RP.G.player; }, near: 9, speed: 17, wild: 0.35 }); K.say(mm, 'truck');
+          back(mm, GATE); mm.truckT = 0; var t = K.car(mm, 'truck', 'bastionTruck', { x: 2685.6, z: 4591.8, yaw: -2.509 }, '#8d9094'); K.drive(mm, t, { to: function () { return RP.G.player; }, near: 9, speed: 17, wild: 0.35 }); K.say(mm, 'truck');
         },
         check: function (mm, dt) {
           var t = mm.cars.truck; mind(mm, dt); mm.truckT += dt; if (mm.truckT > 12) K.bark('ram'); mm.farT = K.off(t) > 110 ? (mm.farT || 0) + dt : 0;

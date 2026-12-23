@@ -312,7 +312,7 @@
     });
     mat.customProgramCacheKey = function () { return 'gb-dome'; };
     S.dome = new T.Mesh(new T.SphereGeometry(1, 32, 16), mat);
-    S.dome.scale.setScalar(1000); S.dome.frustumCulled = false; S.dome.renderOrder = -10;
+    S.dome.scale.setScalar(1000); S.dome.frustumCulled = false; S.dome.renderOrder = 20;   // last of the solid things: its shader only runs where nothing stands before the sky
     R.scene.add(S.dome);
     // three only lights a material from the surroundings when it is given a reflection map: a tiny empty one, never read
     var pm = new T.PMREMGenerator(r), es = new T.Scene(); es.background = new T.Color(0); S.rt = pm.fromScene(es, 0, 0.1, 10, { size: 16 }); pm.dispose(); R.scene.environment = S.rt.texture; R.scene.environmentIntensity = 1;

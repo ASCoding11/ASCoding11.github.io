@@ -33,6 +33,7 @@
     var at = STREET ? { x: STREET[0], z: STREET[1], yaw: Math.PI - STREET[2] * Math.PI / 180 } : { x: 0, z: 0, yaw: 0 };
     RP.G.focus = { x: at.x, y: 0, z: at.z, vx: 0, vz: 0 };
     if (!STREET) ['city', 'roads', 'collide'].forEach(function (k) { var o = RP.sys.get(k); if (o) o.off = true, o.load = null; });
+    if (!P.get('crowd')) RP.Chars.only = (P.get('who') || '').split(',');
     return Promise.all([RP.sys.load(), RP.Chars.load()]).then(function () {
       if (RP.Chars.loadLate) return RP.Chars.loadLate();
     }).then(function () {
@@ -53,6 +54,13 @@
       if (P.get('pose')) RP.Faces.pose = Object.fromEntries(P.get('pose').split(',').map(function (s) { s = s.split(':'); return [s[0], +s[1]]; }));
       if (P.get('look')) ppl.forEach(function (a) { a.lookAt(R.camera.position); });
       R.camera.far = STREET ? 4000 : 200; R.camera.near = 0.08; R.camera.fov = n('fov', 30); R.camera.updateProjectionMatrix(); act();
+      // crowd=100: that many people walking up and down behind (js/crowd.js) · pairs=1: each of `who` again beside them, as the crowd draws them
+      var CR = [], ncr = n('crowd', 0), fw = new T.Vector3(0, 0, -1).applyAxisAngle(new T.Vector3(0, 1, 0), at.yaw), rt = new T.Vector3(1, 0, 0).applyAxisAngle(new T.Vector3(0, 1, 0), at.yaw), rn = function (k) { k = Math.sin(k * 12.9898) * 43758.5453; return k - Math.floor(k); };
+      if ((ncr || P.get('pairs')) && RP.Crowd) {
+        for (var z = 0; z < 60 * 8; z++) RP.Crowd.update(0.13); ncr = Math.min(ncr, RP.Crowd.MAX - 10);
+        for (z = 0; z < ncr; z++) { var dd = 3 + 85 * Math.pow(z / ncr, 0.9), ss = (rn(z + 1) - 0.5) * 15, bk = rn(z + 7) < 0.5, hh = RP.Crowd.add({ x: at.x + fw.x * dd + rt.x * ss, z: at.z + fw.z * dd + rt.z * ss, y: STREET ? RP.City.floor(at.x, at.z) || 0 : 0, yaw: at.yaw + (bk ? 0 : Math.PI), speed: 1 + rn(z + 3) * 0.6, act: rn(z + 9) < 0.1 ? 'phone' : rn(z + 9) < 0.18 ? 'chat' : 'walk' }); if (hh) { hh.sg = bk ? -1 : 1; CR.push(hh); } }
+        if (P.get('pairs')) ppl.forEach(function (a) { a.root.updateMatrixWorld(true); var v = a.root.getWorldPosition(new T.Vector3()).addScaledVector(rt, gap * 0.5), h = RP.Crowd.add({ x: v.x, y: v.y, z: v.z, yaw: at.yaw, act: 'stand', body: a.body, tint: 0 }); if (h) { h.far = true; h.size = 1; h.pr = true; CR.push(h); } });
+      }
       var info = document.getElementById('i'), look = new T.Vector3(), last = performance.now(), test = !!P.get('test');
       (function frame() {
         requestAnimationFrame(frame); var now = performance.now(), dt = test ? 1 / 30 : Math.min(0.1, (now - last) / 1000); last = now;
@@ -60,9 +68,10 @@
         look.set(cam.z * gap, cam.y, 0).applyAxisAngle(new T.Vector3(0, 1, 0), at.yaw).add(row.position);
         R.camera.position.set(cam.z * gap, cam.y, cam.x).applyAxisAngle(new T.Vector3(0, 1, 0), at.yaw).add(row.position); R.camera.lookAt(look); R.camera.updateMatrixWorld();
         for (var k = 0, t0 = performance.now(); k < (test && !still ? 24 : 1); k++) ppl.forEach(function (a) { a.root.rotation.y = at.yaw + cam.yaw * Math.PI / 180; a.root.position.y = base; a.update(dt); }); t0 = performance.now() - t0;
+        CR.forEach(function (h) { if (h.pr) { h.act = DO[cam.pitch] === 'walk' ? 'walk' : 'stand'; h.speed = 1.35; h.pos.y = base; h.yaw = at.yaw + cam.yaw * Math.PI / 180; } else if (h.act === 'walk') h.pos.addScaledVector(fw, h.sg * h.speed * dt); });
         RP.sys.run('frame', dt, dt, false); if (STREET && test && RP.City.missing) { window.__miss = RP.City.missing; return; }
         RP.Sky.dome.position.copy(R.camera.position); RP.Sky.dome.scale.setScalar(R.camera.far * 0.9); R.followSun(R.camera.position); R.draw(dt);
-        info.textContent = (P.get('who') || 'agent') + ' | ' + (DO[cam.pitch] || '') + ' | calls ' + R.stats.calls + ' tris ' + (R.stats.tris / 1000 | 0) + 'k people ' + t0.toFixed(1) + ' ms';
+        info.textContent = (P.get('who') || 'agent') + ' | ' + (DO[cam.pitch] || '') + ' | calls ' + R.stats.calls + ' tris ' + (R.stats.tris / 1000 | 0) + 'k ' + (CR.length ? 'crowd ' + RP.Crowd.near + '+' + RP.Crowd.drawn + ' ' : '') + 'people ' + t0.toFixed(1) + ' ms';
         if (++still > 3) window.__ready = true;
       })();
     });

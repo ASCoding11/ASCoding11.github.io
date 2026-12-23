@@ -43,7 +43,7 @@
   C.reset = function (p) { C.yaw = p.yaw; C.pitch = -0.1; first = true; C.auto = C.pref; C.side = C.pref; C.dip = 0; C.lock = null; C.recP = C.recY = 0; C.kickP = C.kickY = 0; };
   // recoil: the view climbs with each shot; 65 % of the climb is given back a moment after the last shot (so a burst
   // settles back near where it started), 35 % stays for the player to pull down
-  C.kick = function (dp, dy) { C.kickP += dp; C.kickY += dy; C.recP = (C.recP || 0) + dp * 0.65; C.recY = (C.recY || 0) + dy * 0.65; C.recHold = 0.09; };
+  C.kick = function (dp, dy) { C.kickP += dp; C.kickY += dy; C.recP = (C.recP || 0) + dp * 0.7; C.recY = (C.recY || 0) + dy * 0.7; C.recHold = 0.1; };
   C.shake = function (k) { if (RP.settings.camShake) C.shakeK = Math.min(1.5, C.shakeK + k); };
   // a shot pushes the view back a touch (degrees of field of view, gone in a tenth of a second): weight, not shake
   C.punch = function (deg) { C.fovK = Math.min(5, (C.fovK || 0) + deg); };
@@ -125,11 +125,14 @@
       else if (best && mode === 'freeAssist') C.snapT = { c: best.c, t: 0.12 };
     }
     C._wasAim = p.aiming;
+    C.flickT = Math.max(0, (C.flickT || 0) - dt);
+    // somebody has just gone down: a quick look to one side goes on to the nearest one there
+    if (C.flickT > 0 && !C.lock && p.aiming && mode !== 'freeAssist') { var fl = I.look.x / Math.max(dt, 1e-3); if (Math.abs(fl) > 5) { var fb = null, fd = 1.2; list.forEach(function (t) { if (Math.sign(t.sx) === Math.sign(fl) && Math.abs(t.sx) > 0.06 && Math.abs(t.sx) < fd) { fd = Math.abs(t.sx); fb = t; } }); if (fb) { C.lock = { g: fb.g, t: 0 }; C.flickT = 0; } } }
     if (C.snapT) { aimAt(C.snapT.c, 22, dt); C.snapT.t -= dt; if (C.snapT.t <= 0) C.snapT = null; }
     if (C.lock) {
       var g = C.lock.g, ok = g.alive && list.some(function (t) { return t.g === g; });
       if (!ok) { C.lock = null; return; }
-      C.lock.t += dt;
+      C.lock.t += dt; if (C.lock.t > 2.25) { C.lock = null; return; }   // it lets go by itself: aim again (or flick) for a new one
       // flick to switch: a quick look movement picks the next target on that side
       var flick = I.look.x / Math.max(dt, 1e-3);
       if (Math.abs(flick) > 6 && C.lock.t > 0.2) {
@@ -215,8 +218,7 @@
     } else C._still = 0;
     assist(p, dt);
     // recoil kicks the view up; it recovers
-    C.pitch += C.kickP * Math.min(1, dt * 30); C.yaw += C.kickY * Math.min(1, dt * 30);
-    C.kickP *= Math.exp(-dt * 30); C.kickY *= Math.exp(-dt * 30);
+    var kk = 1 - Math.exp(-dt * 30), kp = C.kickP * kk, ky = C.kickY * kk; C.pitch += kp; C.yaw += ky; C.kickP -= kp; C.kickY -= ky;   // (adds up to the kick itself at any frame rate)
     if (C.recHold > 0) C.recHold -= dt;
     else if (C.recP || C.recY) { var rk = 1 - Math.exp(-dt * 6.5), rp = (C.recP || 0) * rk, ry = (C.recY || 0) * rk; C.pitch -= rp; C.yaw -= ry; C.recP -= rp; C.recY -= ry; if (Math.abs(C.recP) < 1e-5) C.recP = 0; if (Math.abs(C.recY) < 1e-5) C.recY = 0; }
     C.pitch = M.clamp(C.pitch, -1.35, 1.2);

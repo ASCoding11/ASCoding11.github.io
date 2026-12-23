@@ -13,3 +13,11 @@ Needs Python with numpy, scipy, Pillow, OpenCV and MediaPipe, plus the MakeHuman
 ## Why this way
 
 Looked at side by side: Rocketbox as it comes has good bodies and cloth but faceted, waxy heads with strips for hair; ready MakeHuman hair looks like a wig. Rocketbox bodies with fitted photographic heads came out clearly ahead at 1.5 m, for about 0.8 MB a person. Whole MakeHuman bodies were not tried on the turntable.
+
+## The crowd
+
+`who.py` has three lists: the cast, `NY` (44 New Yorkers) and `FORCE` (City Patrol, the Bastion's guards, robbers). The last two are
+`lite`: a 512 px face, about 40% of the head's triangles, fewer hair cards. Faces are chosen for even light; what light from one side is left is
+taken out in `skin.py`. `plate()` paints out lettering on uniforms and puts the game's own invented names there: look for new lettering
+whenever a uniform is added. In the game `js/crowd.js` draws everyone who isn't near from the `LOD1` and `LOD2` meshes of the same files,
+so nothing more has to be made for it. See them: `tests/people.html?street=les&crowd=100` and `?who=nym02,nyf07&pairs=1`.
