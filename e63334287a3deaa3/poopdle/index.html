@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="poopdle" data-board-in="#lbHold" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="poopdle" data-name="Poopdle" data-after="#lbBtn" data-icon defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Poopdle: the daily word ladder to POOP. Same dark navy look, fonts, top bar, pills and modals as Deepword and the daily geography games. */
 :root{
@@ -42,6 +43,7 @@ button:disabled{opacity:.45;cursor:default}
 .ico{width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:420px){#top h1 span{display:none}}
+@media (max-width:430px){#top:has(#gameShopBtn) #back{font-size:0;padding:8px 13px}#top:has(#gameShopBtn) #back::before{content:'‹';font-size:15px}}   /* room for the name beside the Shop button */
 @media (max-width:380px){#top h1{font-size:19px}}
 
 #game{position:fixed;left:0;right:0;bottom:0;top:var(--top);display:flex;flex-direction:column;padding:0 max(0px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px,env(safe-area-inset-left,0px))}

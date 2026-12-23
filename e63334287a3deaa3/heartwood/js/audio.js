@@ -63,6 +63,7 @@
       }
     },
     sawBite: function () { if (sawNode) { sawNode.o.frequency.setTargetAtTime(70, now(), 0.02); sawNode.o.frequency.setTargetAtTime(92, now() + 0.12, 0.05); } },
+    knock: function () { if (!ctx) return; var t = now(); tone(sfx, t, 420 + Math.random() * 40, 0.06, 'triangle', 0.3, 0.002, 210); noise(sfx, t, 0.04, 'bandpass', 2600, 3, 0.2); },   // a hammer on a nail
     creak: function () {
       if (!ctx) return; var t = now();
       var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(80, t); o.frequency.linearRampToValueAtTime(55, t + 0.9);

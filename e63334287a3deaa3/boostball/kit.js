@@ -2215,13 +2215,14 @@ function clearGoal(){if(mainStage)mainStage.stop()}
 // With the cosmetics switch on, you wear what your locker there owns and the choice is saved in that locker.
 // With only the garage switch on (as it is for a captain), every item is free and the choice is saved here as
 // boostball-kit ({slot: item id}).
+const TR=(s,v)=>window.BackRoomLang?BackRoomLang.t(s,v):s.replace(/\{(\w+)\}/g,(m,k)=>v&&v[k]!=null?v[k]:m);
 const CAT=()=>window.BackRoomCosmetics&&window.BackRoomCosmetics.gameItems?window.BackRoomCosmetics:null;
 const LISTS=[DECALS,TRAILS,GOALS,TOPPERS,HATS,WHEELS,ENGINES],TABS=['Decal','Boost trail','Goal explosion','Topper','Hat','Wheels','Engine'];
 // an exclusive gift (GOALS[22] Carbon Star, GOALS[44] Cloudburst, GOALS[45] Event Horizon, GOALS[46] Herman, GOALS[47]
 // Sandworm, GOALS[48] Doomfire) is listed only for a player
 // who has it (G.giftOk: its owner, a captain, or the test switch), labelled with whom it was made for (G.giftFor)
 const giftOf=(slot,no)=>{const d=LISTS[slot]&&LISTS[slot][no];return d&&d.gift||''};
-const shown=(slot,no)=>{const g=giftOf(slot,no);return !g||!!(G.giftOk&&G.giftOk(g))};
+const shown=(slot,no)=>{const g=giftOf(slot,no);return g?!!(G.giftOk&&G.giftOk(g)):G.cosOn()||!window.GameShop||GameShop.has(SLOTS[slot],no)};   // while the shop is open, only what this player has won (../gameshop.js)
 function items(slot){
   const C=CAT(),L=C?C.gameItems('boostball',SLOTS[slot]).filter(it=>has(slot,it.no)&&shown(slot,it.no)):[];
   if(L.length||!LISTS[slot])return L;
@@ -2241,6 +2242,8 @@ function wear(slot,it){
   else{const o=saved();if(it)o[SLOTS[slot]]=it.id;else delete o[SLOTS[slot]];G.store.set('kit',JSON.stringify(o))}
   G.setKit(mine());paintMenu();
 }
+// "Wear it" in the shop, just after a drop (index.html, gameshop:wear): put it on, with its tab open. True once it is known
+function wearId(id){for(let s=0;s<SLOTS.length;s++){const it=items(s).find(x=>x.id===id);if(it&&owns(it)){tab=s;note='';wear(s,it);const b=document.getElementById('kit');if(b)b.scrollIntoView({block:'center'});return true}}return false}
 function botKit(){const r=(L,p)=>{if(Math.random()>=p)return 0;let i;do{i=1+Math.floor(Math.random()*(L.length-1))}while(!L[i]||L[i].gift);return i};   /* never a gift, nor a number this file does not know */return G.kitOf([r(DECALS,.7),r(TRAILS,.7),r(GOALS,.8),r(TOPPERS,.3),r(HATS,.3),r(WHEELS,.4)])}
 let tab=0,note='',swKey='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2260,15 +2263,16 @@ function menu(){
     '@media (max-width:420px){#kit .kit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}';
   document.head.appendChild(st);
   const box=document.createElement('div');box.id='kit';
-  box.innerHTML='<div class="label">Kit <span style="text-transform:none;letter-spacing:0">· not public yet</span></div><div class="kit-tabs" role="tablist" aria-label="Kit">'+TABS.map((t,i)=>'<button type="button" role="tab" data-tab="'+i+'">'+t+'</button>').join('')+
+  box.innerHTML='<div class="label">Kit <span class="gs-cap" style="text-transform:none;letter-spacing:0">· not public yet</span></div><div class="kit-tabs" role="tablist" aria-label="Kit">'+TABS.map((t,i)=>'<button type="button" role="tab" data-tab="'+i+'">'+t+'</button>').join('')+
     '</div><div class="kit-grid" id="kitGrid" role="group"></div><div class="kit-foot"><p class="note" id="kitNote"></p><button type="button" id="kitPreview" hidden>Preview</button></div>';
   sw.after(box);
   box.addEventListener('click',e=>{
     const t=e.target.closest('[data-tab]');if(t){tab=+t.dataset.tab;note='';paintMenu();G.sfx('click');return}
     if(e.target.closest('#kitPreview')){preview(cur[2]);return}
+    if(e.target.closest('#kitShop')){if(window.GameShop)GameShop.open('game');return}
     const b=e.target.closest('[data-no]');if(!b)return;
     const no=+b.dataset.no,it=no?items(tab).find(x=>x.no===no):null;
-    if(it&&!owns(it)){note='<b>'+esc(it.name)+'</b> is not in your locker yet. <a href="/e63334287a3deaa3/shop/'+(/[?&]cosmetics=1/.test(location.search)?'?cosmetics=1':'')+'" style="color:var(--blue-2)">Shop</a>';paintMenu();return}
+    if(it&&!owns(it)){const od=CAT().odds(it.id);note='<b>'+esc(it.name)+'</b> is not in your locker yet. '+(od?esc(TR('{p}% chance in {drop}.',{p:od.pct,drop:od.name}))+' ':'')+'<button type="button" id="kitShop" style="color:var(--blue-2);background:none;border:0;padding:6px 4px;font:inherit;text-decoration:underline;cursor:pointer">'+esc(TR('Open the shop'))+'</button>';paintMenu();return}
     note='';wear(tab,it);G.sfx('click');if(tab===2&&it)preview(it.no);
   });
   document.addEventListener('backroom:cosmetics',()=>{G.setKit(mine());paintMenu()});
@@ -2331,7 +2335,7 @@ function garageFrame(Gr,dt){
   return false;
 }
 
-return{has,dress,wheel,release,trail,goal,warmGoal,warmed,get stage(){return mainStage},update,clearGoal,garageFrame,mine,menu,botKit,preview,engine,TOPPERS,HATS,WHEELS,ENGINES,
+return{has,dress,wheel,release,trail,goal,warmGoal,warmed,get stage(){return mainStage},update,clearGoal,garageFrame,mine,wearId,menu,botKit,preview,engine,TOPPERS,HATS,WHEELS,ENGINES,
   DECALS,TRAILS,GOALS,CELL,paintDecal,decalSwatch,sheet,get stage(){return mainStage},get sprites(){return mainSpr},get pv(){return pv},get cur(){return cur},setTab(i){tab=i;paintMenu()},
   counts:()=>LISTS.map(L=>L.length-1)};
 };

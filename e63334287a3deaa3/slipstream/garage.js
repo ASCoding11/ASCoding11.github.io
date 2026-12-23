@@ -57,7 +57,7 @@ const FREE=()=>!C.on();              // the shop is not open: every item is free
 function kit(){const o=store.get('kit',null),k={};if(o&&typeof o==='object')for(const s in NAMES){const it=BY_ID[o[s]];if(it&&it.slot===s&&KEY[it.id])k[s]=it.id}return k}
 const worn=()=>{if(!X.on)return {};if(FREE())return kit();const e=C.gameEquipped(GAME),o={};for(const s in e)o[s]=e[s].id;return o};   // slot -> item id
 const owns=it=>FREE()||it.give==='free'||C.owned().items.indexOf(it.id)>=0;
-const packOf=it=>C.PACKS.find(p=>p.kind==='items'&&p.contents.items.indexOf(it.id)>=0)||null;
+const oddsOf=it=>it.give?null:C.odds(it.id);   // the drop that can give it, and the chance (../cosmetics.js); nothing is sold on its own
 function wear(it){
   if(FREE()){const k=kit();k[it.slot]=it.id;store.set('kit',k);return true}
   if(it.give==='free')C.grant(it.id);return C.equip(it.id);   // free items go into the locker the first time they are worn
@@ -919,9 +919,9 @@ function itemsHtml(tab){
     if(tab!=='extras')h+='<button type="button" class="gi'+(!e[slot]?' on':'')+(G.sel==='none:'+slot?' sel':'')+'" data-none="'+slot+'"><canvas data-th="none:'+slot+'" width="192" height="96" style="width:96px;height:48px"></canvas><b>'+(slot==='livery'?'Team colours':slot==='helmet'?'Plain helmet':'None')+'</b><small>&nbsp;</small><em>'+(!e[slot]?'Wearing':'Free')+'</em></button>';
     for(const it of C.gameItems(GAME,slot).sort((a,b)=>(a.give==='earned')-(b.give==='earned'))){
       if(!KEY[it.id])continue;
-      const has=owns(it),on=e[slot]===it.id,r=rarity(it),pk=packOf(it);
+      const has=owns(it),on=e[slot]===it.id,r=rarity(it),od=oddsOf(it);
       h+='<button type="button" class="gi'+(on?' on':'')+(G.sel===it.id?' sel':'')+'" data-id="'+it.id+'"><canvas data-th="'+KEY[it.id]+'" width="192" height="96" style="width:96px;height:48px"></canvas><b>'+esc(it.name.replace(/ (helmet|livery|tyre smoke)$/,''))+'</b>'+
-        '<small style="color:'+r.color+'">'+r.name+'</small><em>'+(on?'Wearing':has?(it.give||FREE()?'Free':'Owned'):it.give?'Locked':pk?esc(pk.name)+' pack':'')+'</em></button>';
+        '<small style="color:'+r.color+'">'+r.name+'</small><em>'+(on?'Wearing':has?(it.give||FREE()?'Free':'Owned'):it.give?'Locked':od?od.pct+'%':'')+'</em></button>';
     }
   }
   return h+'</div>';
@@ -930,14 +930,14 @@ function renderAct(){
   const a=G.act,id=G.sel,it=BY_ID[id];
   if(G.tab==='sticker'){const s=myLook().st;a.innerHTML='<div></div><button type="button" class="ghost" data-act="st-remove"'+(s?'':' disabled')+'>Remove</button><button type="button" class="cta" data-act="st-save">Save sticker</button>';return}
   if(!it){a.innerHTML=G.tab==='sponsor'?'':'<div>Pick one to try it on the car.</div>';return}
-  const on=worn()[it.slot]===id,has=owns(it),w=wallet(),bal=w?w.balance():0,pk=packOf(it),fm=m=>w?w.format(m,true):String(m);   // whole mangos, like pack prices
+  const on=worn()[it.slot]===id,has=owns(it),w=wallet(),od=oddsOf(it);
   let btn='',txt=it.desc;
   if(on)btn='<button type="button" class="ghost" data-act="off">Take off</button>';
   else if(has)btn='<button type="button" class="cta" data-act="wear">Wear</button>';
   else if(it.give)txt='Finish '+it.name.replace(/ livery$/,'')+'\'s challenges (Sponsor tab) to unlock it.';
-  else if(pk){ // sold the way the shop sells everything: in a pack
-    txt='In the '+pk.name+' pack ('+pk.contents.items.length+' items). '+(bal<pk.price?'You have '+fm(bal)+' emeralds.':'');
-    btn='<button type="button" class="cta" data-act="buy"'+(bal<pk.price?' disabled':'')+'>Buy pack · '+fm(pk.price)+' emeralds</button>'}
+  else if(od){ // it comes out of a drop, opened in the shop over the game (../gameshop.js)
+    txt=T('{p}% chance in {drop}, {n} to open.',{p:od.pct,drop:od.name,n:w?w.format(od.price):''});
+    if(window.GameShop&&GameShop.on())btn='<button type="button" class="cta" data-act="shop">'+T('Open the shop')+'</button>'}
   a.innerHTML='<div><b>'+esc(it.name)+'</b>'+esc(txt)+'</div>'+btn;
 }
 function onBodyClick(e){
@@ -976,11 +976,8 @@ function onActClick(e){
   }
   if(act==='st-remove'){setSticker(null);G.draft.t='';$('gsText').value='';m.className='msg';m.textContent='Sticker removed.';renderAct();refreshPv();return}
   const it=BY_ID[G.sel];if(!it)return;
-  if(act==='buy'){const pk=packOf(it),r=pk?C.buy(pk.id):{ok:false};
-    // the server wallet (wallet.js PAYMENTS.enabled): buy() answers with a promise
-    if(r&&typeof r.then==='function'){r.then(x=>{if(x&&x.ok)wear(it);mine=null;G.tryOn={};showBalance();keepScroll(render);refreshPv()});return}
-    if(!r.ok){renderAct();return}wear(it)}
-  else if(act==='wear')wear(it);
+  if(act==='shop'){GameShop.open('game');return}
+  if(act==='wear')wear(it);
   else if(act==='off')takeOff(it.id);
   mine=null;G.tryOn={};showBalance();keepScroll(render);refreshPv();
 }
