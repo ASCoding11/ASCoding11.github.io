@@ -6,7 +6,7 @@
   'use strict';
   var K = RP.Story, T = RP.Talk, A = 'auction', VAN = '#e4e6e8';
   var PICS = [['lift', 'Service elevator', 0, 5], ['sky', 'Skylight', 6, 7], ['desk', "Guards' desk", -5, 5], ['list', 'Sale list', -9, 5], ['gull', 'Lot 47', 10, 6]];
-  var ERRAND = { loud: { x: 1560, z: -1950 }, clever: { x: 1240, z: -1720 }, quiet: { x: 1420, z: -2300 } };
+  var ERRAND = { loud: { x: 1560, z: -1950 }, clever: { x: 1257, z: -1706 }, quiet: { x: 1420, z: -2300 } };
   var CLOCK = 90, SWAP = 48, QUICK = 28, WALK = 2.7, CREEP = 2.2, NERVE = 3, CLEAR = 900;       // s before Patrol; s for the swap, and if Hale smells it; m/s that looks like walking; that keeps the floor quiet; how much of Hale's nerve must go; m away
   var DAY = { loud: 13, clever: 15, quiet: 1 };
   function mem() { return RP.part('story', { flags: {} }).gull || (RP.part('story', { flags: {} }).gull = { plan: null, pics: {} }); }

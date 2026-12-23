@@ -62,7 +62,7 @@
   K.at = function (p) { if (typeof p === 'function') p = p(); if (typeof p !== 'string') return p; var o = inRoom(p) || RP.PLACES[p]; if (!o) throw new Error('no place ' + p); return o; };
   K.to = function (p) { p = K.at(p); var h = here(); return Math.hypot(h.x - p.x, h.z - p.z); };
   // what my scenes call a place, and what the room calls it
-  var SAME = { 'diner.nell': 'diner.counter', 'diner.jonah': 'diner.booth2', 'diner.odell': 'diner.till', 'diner.dov': 'diner.booth2', 'diner.door': 'diner.in', 'garage.jonah': 'garage.crew1', 'garage.dov': 'garage.crew0', 'garage.car': 'garage.mara', 'garage.seat': 'garage.odell', 'garage.door': 'garage.in', 'garage.duchess': 'garage.bay1' };
+  var SAME = { 'shop.clever': 'tailor.fitting', 'shop.tailor': 'tailor.seller', 'diner.nell': 'diner.counter', 'diner.jonah': 'diner.booth2', 'diner.odell': 'diner.till', 'diner.dov': 'diner.booth2', 'diner.door': 'diner.in', 'garage.jonah': 'garage.crew1', 'garage.dov': 'garage.crew0', 'garage.car': 'garage.mara', 'garage.seat': 'garage.odell', 'garage.door': 'garage.in', 'garage.duchess': 'garage.bay1' };
   // a spot inside a room (RP.Rooms), or, while there is no such room, f metres along and r metres right of the street in front of `base`
   // K.more: places my scenes add to a room, in its own metres [x (to the left as you walk in), y, z, yaw]. K.POINTS (points.js): the room's own, known before it has come in.
   K.more = {}; function inRoom(name) {

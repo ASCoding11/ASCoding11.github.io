@@ -1,5 +1,5 @@
 /*
- * 6. Shopping List (BIBLE.md): Walter's list for the job he never did. A taxi with Gus in it, the rubbish truck, the armoured van. And milk, which nobody reminds you of twice.
+ * 6. Shopping List (BIBLE.md): Walter's list for the job he never did. A taxi with Gus in it, the rubbish truck, the armored van. And milk, which nobody reminds you of twice.
  * Two hide in the lock-up under the viaduct, the van in the garage; then nobody has to drive back.
  */
 (function () {

@@ -234,10 +234,10 @@ Odell unscrews the base. A small flat key. Number 219. No name on it. Everyone l
 
 *Walter kept a list for the job he never did. It's in his handwriting. "Taxi. Something armoured. Rubbish truck. Milk."*
 
-**Places:** in this order, the last with a cut to it, or it's twelve kilometres of driving. The taxi: outside Nell's. The armoured van: a Bastion yard on East 14th Street, by the power station (`bastionYard`). The rubbish truck: working its round a few streets from Nell's (which is why the tin ends up in it in mission 10). **People:** Gus, a fare who won't get out.
+**Places:** in this order, the last with a cut to it, or it's twelve kilometres of driving. The taxi: outside Nell's. The armored van: a Bastion yard on East 14th Street, by the power station (`bastionYard`). The rubbish truck: working its round a few streets from Nell's (which is why the tin ends up in it in mission 10). **People:** Gus, a fare who won't get out.
 
 - **The taxi** has a passenger, Gus, who's late for the airport and has views. Drop him, drive with him, or ask his opinion: he's a retired bridge inspector, and what he says about the raised road by the river is true in mission 12.
-- **The armoured van** is behind a fence with six guards. Drive in and out, sneak and hot-wire it, or phone Bastion as Bastion and have it delivered (Fenn; only if you own the big radio from 4).
+- **The armored van** is behind a fence with six guards. Drive in and out, sneak and hot-wire it, or phone Bastion as Bastion and have it delivered (Fenn; only if you own the big radio from 4).
 - **The rubbish truck** is moving, slowly, with a crew who'll swap it for lunch from Nell's. You can also simply take it, and then they're cross, and the crew comes back in 10.
 - **The milk** is milk. Any shop. If you forget it, Odell notices, and there's no medal.
 
@@ -299,7 +299,7 @@ No clock. The taxi and the truck go to Odell's lock-up under the viaduct, the va
 | | **Loud** | **Clever** | **Quiet** |
 |---|---|---|---|
 | Plan | The rubbish truck through the front at noon | Dov as an insurance inspector: Pike must hand over his false stones to be counted | Down through the ceiling from the workshop, 4 a.m. |
-| What it's made of | the truck from 6 | the armoured van from 6, Bastion's form nine | the taxi from 6, waiting, light off |
+| What it's made of | the truck from 6 | the armored van from 6, Bastion's form nine | the taxi from 6, waiting, light off |
 | Time inside | 60 s, 90 s with Fenn on the alarm | until Pike rings the real company; Dov's nerves are the clock | until the baker starts work underneath, at 4:40 |
 
 *Bring* **Fenn** (more time), **Dov** (knows which stones are real: fewer, worth more) or **Odell** (a better getaway car, waiting where you chose). Only one. The others comment.
@@ -526,7 +526,7 @@ Messages arrive when quiet. Nobody rings twice about the same thing. Nobody ever
 | Part | Needed first (missions 1 to 4) | Later |
 |---|---|---|
 | **Rooms** | the tow pound (yard, two gates, a hut); garage; diner; a loan office of two rooms; a records office (public counter, stacks, an alley with a fire escape); a law office with lift and lobby; the noodle-shop roof and stairs; Pier 36 van yard | auction house (4 floors); precinct (desk, interview room, cells, evidence cage, car park); Lustre House with workshop above and bakery beside; the closed curved station; bank with vault and coal hatch; Meridian lobby, 40, 94, crown and the outside cradle |
-| **Cars** | **the Duchess**: old long coupe, dark green, cream roof, *a clock on the dash at 4:10*, a back seat; Bastion truck and van (grey, white stripe); cake van; wedding car with cans; delivery e-bike | taxi with a passenger; armoured van; rubbish truck you can stand in the back of; dull white pickup; hatchback; Patrol car you can drive |
+| **Cars** | **the Duchess**: old long coupe, dark green, cream roof, *a clock on the dash at 4:10*, a back seat; Bastion truck and van (grey, white stripe); cake van; wedding car with cans; delivery e-bike | taxi with a passenger; armored van; rubbish truck you can stand in the back of; dull white pickup; hatchback; Patrol car you can drive |
 | **People** | the cast; Pete (30, round, hopeful); Prentiss Cole (40, groom); Philippa (35, bride); a guard, two clerks, a receptionist, 20 to 40 wedding guests | Stroud (49, grey crop, always a clipboard); Sylvan Pike (60, thin); Sgt Boyle; Gus (70, cap); rubbish crew of 3 |
 | **Motions** | asleep-looking under the dash; belt on a tin; carry a lunch bag, a cake tier; speak into a microphone; pick a lock kneeling; sit at a table and talk | hands on a two-handed key and hold; carry something heavy; throw soup; read aloud from a clipboard; faint |
 | **Things** | coffee tin, briefcase with chain, lunch bags, microphone, cake (4 tiers, 5 states of ruin) | the gull; keys (small flat, long steel); notebook; the bear; grey deed boxes; fire extinguisher |
