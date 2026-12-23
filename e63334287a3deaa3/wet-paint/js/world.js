@@ -173,7 +173,7 @@
   }
   var GLOW = { wash: [0.002, 0.002, 0.498, 0.998], pool: [0.502, 0.502, 0.998, 0.998], sun: [0.502, 0.002, 0.998, 0.498] };
   // light is laid over what is under it as a screen (glowMat, below: it can near white but never pass it); rooms with a pale floor or pale walls still take less
-  var FLOORGLOW = { cafe: 0.75, shop: 0.7, modern: 0.6, hall: 0.8, cloak: 0.8, court: 0.6, antiq: 0.8, corridor: 0.5, dock: 0.5, stores: 0.5, security: 0.6, studio: 0.6, staff: 0.6 }, WALLGLOW = { modern: 0.5, hall: 0.75, court: 0.75, studio: 0.4 };
+  var FLOORGLOW = { cafe: 0.75, shop: 0.7, modern: 0.6, hall: 0.8, cloak: 0.8, court: 0.6, antiq: 0.8, corridor: 0.5, dock: 0.5, stores: 0.5, security: 0.6, studio: 0.6, staff: 0.6 }, WALLGLOW = { studio: 0.6 };
   function Glow(id) { this.floor = FLOORGLOW[id] || 1; this.wall = WALLGLOW[id] || 1; this.p = []; this.c = []; this.uv = []; this.i = []; }
   Glow.prototype.quad = function (kind, q, hex, k) {
     if (kind !== 'wash') k *= this.floor; else k *= this.wall;
@@ -347,7 +347,7 @@
         if (!opt.unlit) {
           var gw = w + fw + 0.55, gt = Y1 + (F.screen ? 0.12 : 0.55), gb = Math.max(0.05, Y0 - 0.55); if (F.screen) gt = Math.min(gt, F.screen.h);
           var g0 = a - gw, g1 = a + gw; if (F.screen) { g0 = Math.max(g0, 0); g1 = Math.min(g1, F.L); }                                 // no light past the end of a screen: there is no wall there
-          o.glow.quad('wash', [on(F, g0, gb, 0.009), on(F, g1, gb, 0.009), on(F, g1, gt, 0.009), on(F, g0, gt, 0.009)], '#ffdc9c', 0.34);
+          o.glow.quad('wash', [on(F, g0, gb, 0.009), on(F, g1, gb, 0.009), on(F, g1, gt, 0.009), on(F, g0, gt, 0.009)], '#ffd98f', 0.58);
           o.glow.quad('pool', [on(F, a - gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 0.1), on(F, a - gw * 0.9, 0.034, 0.1)], '#ffcf86', 0.18);
           var K = o.kit, lamp = F.screen ? 'arm' : o.style.lamp, lw = Math.min(0.9, d.w * 0.42), H = MAP.room[roomId].h, xi;
           K.push(F.ox, 0, F.oz, F.ry); 
@@ -411,7 +411,7 @@
         g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o.floor.p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(o.floor.uv, 2)); g.setAttribute('color', new T.Float32BufferAttribute(o.floor.c, 3)); g.setIndex(o.floor.i);
         m = floorMats[o.R.floor] || (floorMats[o.R.floor] = new T.MeshBasicMaterial({ map: floorTexture(o.R.floor), vertexColors: true })); add(o, new T.Mesh(g, m), 'floor', o.floor.i.length / 3);
       }
-      if (o.kit.tris()) { m = o.kit.mesh(null, o.style.tint); add(o, m, 'things', o.kit.tris()); stats.propTris += o.kit.tris(); stats.meshes++; }
+      if (o.kit.tris()) { m = o.kit.mesh(null, o.style.tint, o.from); add(o, m, 'things', o.kit.tris()); stats.propTris += o.kit.tris(); stats.meshes++; }
       if (o.glass.tris()) add(o, o.glass.mesh('glass'), 'glass', o.glass.tris());
       if (o.glow.i.length) { g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o.glow.p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(o.glow.c, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(o.glow.uv, 2)); g.setIndex(o.glow.i); m = new T.Mesh(g, glowMat); m.renderOrder = 2; add(o, m, 'glow', o.glow.i.length / 3); }
       scene.add(o.group);

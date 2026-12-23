@@ -27,7 +27,7 @@ const HELP = () => {
         const e = wrap(Math.atan2(g[0] - v.pos.x, g[1] - v.pos.z) - v.yaw);
         for (let d = 1; d < 10 + v.v * v.v / 18; d += 3) { const a = at(d), b = at(d + 4), c = at(d + 8), w = Math.abs(wrap(Math.atan2(c[0] - b[0], c[1] - b[1]) - Math.atan2(b[0] - a[0], b[1] - a[1]))) / 4; const lim = Math.sqrt(o.grip / Math.max(w, 1e-3)), can = Math.sqrt(lim * lim + 2 * 9 * d); if (v.v > can) bend = 1; }
         // wedged: back out with the wheel the other way, like anyone would
-        still = Math.abs(v.v) < 1.5 ? still + 1 : 0; if (still > 50) { (J.jam = J.jam || []).push([v.pos.x, v.pos.z].map(a => a.toFixed(1)).join() + ' yaw ' + v.yaw.toFixed(1) + ' aim ' + g.map(a => a.toFixed(1)) + ' near ' + RP.Vehicles.list.filter(o => o !== v && o.pos.distanceTo(v.pos) < 8).map(o => [o.type, !!o.traffic, o.pos.x.toFixed(1), o.pos.z.toFixed(1), o.v.toFixed(1), o.yaw.toFixed(1)].join()).join('/')); still = 0; back = 55; } const s = Math.max(-1, Math.min(1, -e * o.gainS));
+        still = back <= 0 && Math.abs(v.v) < 1.5 ? still + 1 : 0; if (still > 50) { (J.jam = J.jam || []).push([v.pos.x, v.pos.z].map(a => a.toFixed(1)).join() + ' yaw ' + v.yaw.toFixed(1) + ' aim ' + g.map(a => a.toFixed(1)) + ' near ' + RP.Vehicles.list.filter(o => o !== v && o.pos.distanceTo(v.pos) < 8).map(o => [o.type, !!o.traffic, o.pos.x.toFixed(1), o.pos.z.toFixed(1), o.v.toFixed(1), o.yaw.toFixed(1)].join()).join('/')); still = 0; back = 55; } const s = Math.max(-1, Math.min(1, -e * o.gainS));
         if (back > 0) { back--; t.move(-s, -1); } else t.move(s, bend ? -1 : 1); t.step(1);
       }
       t.move(0, 0); return n;

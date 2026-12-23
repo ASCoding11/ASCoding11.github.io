@@ -512,6 +512,7 @@
     if (G.freeCam) { const f = G.freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); camera.fov = f[6] || 40; camera.updateProjectionMatrix(); if (M.me) M.me.hidden = false; }
     const menu = M.phase === 'menu';
     HK.Sky.update(menu ? 45 : Math.max(0, M.time()), camera.position);
+    if (!menu && heroK > 0.01) { const w = M.byId(M.winner); if (w) HK.Sky.winner(heroK * heroK * (3 - 2 * heroK), w.pos, camera.position.x - w.pos.x, camera.position.z - w.pos.z); }
     HK.Arena.draw(camera.position, dt);
     HK.FX.fogView(menu ? null : M.zone, camera.position);
     const now = performance.now() / 1000;
@@ -535,6 +536,8 @@
     }
     HK.Sfx.listener(camera.position.x, camera.position.y, camera.position.z, viewYaw);
     HK.Sfx.tick(dt, HK.Sky.night, !menu);
+    // the music: none on the menu; it tightens over the last half minute before the fog moves and while it does (its own tune for a win)
+    const zn = M.zone; HK.Sfx.score(M.phase === 'play' && zn ? (zn.shrinking ? 1 : zn.nextIn > 0 ? clamp(1 - zn.nextIn / 30, 0, 1) : 0) : M.phase === 'count' ? 0 : -1);
   }
 
   // ------------------------------------------------------------------ test hooks (?test)

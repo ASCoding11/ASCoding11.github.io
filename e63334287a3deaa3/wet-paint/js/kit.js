@@ -148,25 +148,26 @@
     this.i.push(a[0], a[1], a[2], a[0], a[2], a[3]); return this;
   };
   Kit.prototype.tris = function () { return this.i.length / 3; };
-  Kit.prototype.geometry = function () {
-    var g = new T.BufferGeometry(), nv = this.p.length / 3;
+  Kit.prototype.geometry = function (from) {
+    var g = new T.BufferGeometry(), nv = this.p.length / 3, l, k;
     g.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3));
     g.setAttribute('color', new T.Float32BufferAttribute(this.c, 3));
     g.setIndex(nv > 65535 ? new T.Uint32BufferAttribute(this.i, 1) : new T.Uint16BufferAttribute(this.i, 1));
+    if (from !== undefined) { l = new Uint8Array(nv); for (k = from; k < this.i.length; k++) l[this.i[k]] = 1; g.setAttribute('loose', new T.BufferAttribute(l, 1)); }
     g.computeBoundingSphere(); g.computeBoundingBox();
     return g;
   };
 
   var mats = {}, glass = null;
-  function matOf(tint) { tint = tint || '#ffffff'; return mats[tint] || (mats[tint] = WP.Figure.soft({ vertexColors: true, gloss: 0.12, color: new T.Color(tint).convertSRGBToLinear() })); }
-  // mesh('glass'): one see-through mesh (display cases)
-  Kit.prototype.mesh = function (kind, tint) {
-    var g = this.geometry(), grp = new T.Group(), m;
+  function matOf(tint, clear) { tint = tint || '#ffffff'; var k = tint + (clear ? '+' : ''); return mats[k] || (mats[k] = WP.Figure.soft({ vertexColors: true, gloss: 0.12, clear: clear, color: new T.Color(tint).convertSRGBToLinear() })); }
+  // mesh('glass'): one see-through mesh (display cases). from: what was drawn from that corner on may be cut away in front of the player (Fig.soft, clear)
+  Kit.prototype.mesh = function (kind, tint, from) {
+    var g = this.geometry(from), grp = new T.Group(), m;
     if (kind === 'glass') {
       glass = glass || new T.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.2, depthWrite: false });
       m = new T.Mesh(g, glass); m.renderOrder = 4; grp.add(m); return grp;
     }
-    grp.add(new T.Mesh(g, matOf(tint))); return grp;
+    grp.add(new T.Mesh(g, matOf(tint, from !== undefined))); return grp;
   };
   // heights(under, from, fn): fn(x0, z0, x1, z1, top) for every triangle that starts below `under` metres (skipping the first `from` corners), so the camera knows what is tall
   Kit.prototype.heights = function (under, from, fn) {
