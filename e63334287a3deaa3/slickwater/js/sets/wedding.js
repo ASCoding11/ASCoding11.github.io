@@ -28,7 +28,7 @@
   function build() {
     var A = RP.PLACES.washingtonArch, L = Y.lot('wedding', { x: A.x, z: A.z, yaw: 0 }), i, j, k;
     L.slab('stucco', -0.25, 38, 1.7, 17, 0, { c: '#efe9dc', y: 0.012 });
-    for (j = 0; j < 3; j++) for (i = 0; i < 8; i++) { var x = -9 + i * 2.5, z = 40 + j * 2.2 + 0.72; L.add('wchair', x, z, PI + (L.rnd() - 0.5) * 0.12); if (i !== 3) for (k = 1; k < 4; k++) if (i < 7 && L.rnd() < 0.93) L.add('wchair', x + k * 0.63, z, PI + (L.rnd() - 0.5) * 0.1); }
+    for (j = 0; j < 3; j++) for (i = 0; i < 8; i++) { var x = -9 + i * 2.5, z = 38.4 + j * 1.4 + 0.72; L.add('wchair', x, z, PI + (L.rnd() - 0.5) * 0.12); if (i !== 3) for (k = 1; k < 4; k++) if (i < 7 && L.rnd() < 0.93) L.add('wchair', x + k * 0.63, z, PI + (L.rnd() - 0.5) * 0.1); }
     [36.5, 39.4, 41.7, 43.9, 46].forEach(function (z) { [-1.25, 0.75].forEach(function (x) { L.add('wpole', x + (x > 0 ? -0.05 : 0.05), z + 0.02, 0); }); });
     L.add('wtop', 3.5, 32.95, 0); L.add('wcase', 3.0, 32.38, 0.1); L.add('wmic', -3, 28.55, 0); L.add('wspeaker', -8.5, 29, 0.35); L.add('wspeaker', 9.8, 29, -0.35);
     [[-13, 33], [-15.6, 37], [-13, 41], [13, 33.5], [15.6, 37.4], [13, 41.4]].forEach(function (p, i) { L.add('wround', p[0], p[1], i); for (var k = 0; k < 6; k++) { var a = i + k * PI / 3; if (L.rnd() < 0.9) L.add('wchair', p[0] + Math.sin(a) * 1.18, p[1] + Math.cos(a) * 1.18, a + PI + (L.rnd() - 0.5) * 0.3); } });

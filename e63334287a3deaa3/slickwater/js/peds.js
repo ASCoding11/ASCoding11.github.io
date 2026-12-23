@@ -36,7 +36,7 @@
     if (a < 0) r = null; else { var wide = b - a; r = wide > 2.9 ? [a + 1.5, b - 0.45] : wide > 1.2 ? [a + 0.55, b - 0.4] : [a + wide / 2, a + wide / 2]; if (r[1] < r[0]) r[1] = r[0] = (r[0] + r[1]) / 2; r[2] = wide; }
     r = r || [0.9, 0.9, 0]; if (!RP.City || !RP.City.at || RP.City.at(_o.x, _o.z)) w.r[i] = r; return r;
   }
-  function good(w) { if (w.okT > G.time - 20) return w.ok; var e = w.e; R().at(e, e.L / 2, 0, _o); w.ok = false; if (RP.City && RP.City.at && !RP.City.at(_o.x, _o.z)) return false; w.okT = G.time; if (e.kind !== 'street' && e.kind !== 'park' || e.deck || e.L < 5) return false; var n = 0, k = 0; for (var s = 3; s < e.L; s += Math.max(5, e.L / 4)) { k++; if (range(w, s)[2] >= 1) n++; } return (w.ok = n / k > 0.7); }
+  function good(w) { if (w.okT > G.time - 20) return w.ok; var e = w.e; R().at(e, e.L / 2, 0, _o); w.ok = false; if (RP.City && RP.City.at && !RP.City.at(_o.x, _o.z)) return false; w.okT = G.time; if (e.kind !== 'street' && e.kind !== 'park' || e.deck || e.far || e.L < 5) return false; var n = 0, k = 0; for (var s = 3; s < e.L; s += Math.max(5, e.L / 4)) { k++; if (range(w, s)[2] >= 1) n++; } return (w.ok = n / k > 0.7); }
   function at(w, s, f, out) { var i = M.clamp(s / 5, 0, w.e.L / 5), a = range(w, Math.floor(i) * 5), b = range(w, Math.ceil(i) * 5), t = i - Math.floor(i), lo = a[0] + (b[0] - a[0]) * t, hi = a[1] + (b[1] - a[1]) * t; return R().at(w.e, M.clamp(s, 0, w.e.L), w.sd * (w.half + lo + (hi - lo) * f), out); }
   // the streets that meet at a junction, in order round it (each next one is to the right of the one before, as seen going out)
   function ring(n) {
@@ -233,6 +233,8 @@
   // S: how likely each of them is, how many come in twos, how many stand about, how many of those are looking through a phone at the sights,
   // how fast they go, and which way the stream runs (1 downtown, -1 uptown). Made again every few seconds
   var S = { suit: 1, work: 1, med: 1, sport: 1, pair: 0.2, stand: 0.12, film: 0, pace: 1, flow: 0 }, sT = 0; X.mix = S;
+  // round the World Trade Center memorial it is quiet: people walk slowly, or stand; nobody poses, no scenes in the street (events.js)
+  X.quiet = function (x, z) { return Math.abs(x - 450) < 150 && Math.abs(z - 5642) < 170; };
   function scene() {
     var k = district(), h = hour(), r = rest(), am = h > 6.5 && h < 9.8, pm = h > 16.3 && h < 19, rush = !r && (am || pm), late = h > 21 || h < 5, dawn = h >= 4.5 && h < 7.5;
     S.suit = r ? 0.3 : late || dawn ? 0.5 : 1; S.work = dawn ? 3 : r ? 0.5 : h > 16 ? 0.7 : 1.2; S.med = 1; S.sport = dawn ? 4 : h < 10 ? 1.8 : late ? 0.3 : 0.9; S.pair = 0.2; S.stand = 0.12; S.film = 0; S.pace = 1; S.flow = 0;
@@ -241,7 +243,7 @@
     else if (k === 'uptown') { S.suit *= 1.3; S.med = 3; S.sport *= 1.8; S.pair = 0.24; S.stand = 0.08; }
     else if (k === 'china') { S.suit *= 0.4; S.work *= 1.6; S.pair = 0.26; S.stand = 0.2; S.film = 0.12; }
     else if (k === 'village') { S.suit *= 0.5; S.pair = h > 18 || h < 3 || r ? 0.36 : 0.24; S.stand = h > 18 && h < 24 ? 0.18 : 0.13; }
-    if (rush) { S.pace = 1.12; S.stand *= 0.6; S.pair *= 0.7; } else if (r) { S.pace = 0.92; S.pair += 0.08; } if (h >= 2.5 && h < 5) { S.stand = 0.06; S.film = 0; }
+    if (rush) { S.pace = 1.12; S.stand *= 0.6; S.pair *= 0.7; } else if (r) { S.pace = 0.92; S.pair += 0.08; } if (h >= 2.5 && h < 5) { S.stand = 0.06; S.film = 0; } if (X.quiet(G.focus.x, G.focus.z)) { S.pace = 0.82; S.film = 0; S.stand = Math.max(S.stand, 0.2); }
   }
   function wears() { var B = RP.Chars.KINDS.guest, t = 0, i, w; for (i = 0; i < B.length; i++) t += S[WEAR[B[i]]] || 1; t *= Math.random(); for (i = 0; i < B.length; i++) { w = S[WEAR[B[i]]] || 1; if ((t -= w) <= 0) return B[i]; } return B[0]; }
   X.want = function () { var h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), k = district(), n = A.many[qn()] || 84; if (RP.touch) n = Math.min(n, 26); if (h > 20 || h < 5) d *= NIGHT[k] || 1; var r = rest(); if (r) d *= h > 5 && h < 10 ? 0.5 : k === 'finance' ? 0.4 : k === 'village' || k === 'china' ? 1.12 : 1; if (RP.Weather && RP.Weather.wet > 0.4) d *= 0.65; return Math.round(n * d * (AREA[k] || 0.7) * X.density); };
@@ -249,11 +251,14 @@
   function round() { scene(); wx = G.focus.x; wz = G.focus.z; todo = R().near(wx, wz, (A.far[qn()] || 90) + 5); nx = []; ns = 0; }
   function more(n) { while (todo && n-- > 0) { var h = todo.pop(); if (!h) { walks = nx; sum = ns; todo = null; return; } for (var sd = -1; sd < 2; sd += 2) { var w = side(h.e, sd); if (!good(w) || h.e.L < 14) continue; var q = h.e.L * (h.e.w > 14 ? 1.7 : 1) * Math.min(1.6, range(w, h.e.L / 2)[2] / 3) * (h.d < 45 ? 1.8 : 1); ns += q; nx.push({ w: w, q: q }); } } }
   var _c = { x: 0, y: 0, z: 0, yaw: 0 }, back = 0;   // (back: how many are out of your sight; a good third of them, so that the street behind you is alive too)
-  function behind() { back = 0; for (var i = 0; i < L.length; i++) if (!L[i].seen) back++; }
+  function behind() { back = 0; for (var i = 0; i < L.length; i++) if (!L[i].seen) back++; stage(); }
+  // the piece of street you are looking at: whoever comes out of your sight comes toward it, or the street empties while you stand there
+  var gx = 0, gz = 0; function stage() { var C = RP.R && RP.R.camera, F = G.focus; if (!C) { gx = F.x; gz = F.z; return; } var e = C.matrixWorld.elements, l = Math.hypot(e[8], e[10]) || 1; gx = F.x - e[8] / l * 28; gz = F.z - e[10] / l * 28; }
+  function leaving(m) { return Math.sin(m.yaw) * (gx - m.pos.x) + Math.cos(m.yaw) * (gz - m.pos.z) < 0; }
   function come(fill) {
     if (!walks.length) return null; var t = Math.random() * sum, i = 0; while (i < walks.length - 1 && (t -= walks[i].q) > 0) i++; var w = walks[i].w, s = rnd(3, w.e.L - 3), f = Math.random(), F = G.focus, far = A.far[qn()] || 90; at(w, s, f, _c); if (range(w, s)[2] < 1 || !WALK[kindAt(_c.x, _c.z)]) return null; var d = Math.hypot(_c.x - F.x, _c.z - F.z); if (d > far || d < 5) return null;
-    if (!fill) { var see = RP.Traffic && RP.Traffic.sees ? RP.Traffic.sees(_c.x, 1.4, _c.z) : d < 60; if (see ? d < far * 0.66 : d < 18 || back > X.want() * 0.4) return null; } else if (back > X.want() * 0.36 && RP.Traffic && RP.Traffic.sees && !RP.Traffic.sees(_c.x, 1.4, _c.z)) return null; for (i = 0; i < L.length; i++) if (Math.abs(L[i].pos.x - _c.x) + Math.abs(L[i].pos.z - _c.z) < 1.6) return null;
-    var m = make(_c.x, _c.z, _c.yaw), q = _c.yaw; m.w = w; m.s = s; m.f = f; m.dir = Math.random() < 0.5 + S.flow * Math.cos(q) ? 1 : -1; m.top *= S.pace; m.yaw = q + (m.dir > 0 ? 0 : PI); m.speed = m.top; m.near = d; m.seen = fill && RP.Traffic && RP.Traffic.sees ? RP.Traffic.sees(m.pos.x, 1.4, m.pos.z) : d > (A.far[qn()] || 90) * 0.66; if (!m.seen) back++; m.y = m.pos.y; L.push(m); X.came++; aim(m); var r = Math.random();
+    if (!fill) { var see = RP.Traffic && RP.Traffic.sees ? RP.Traffic.sees(_c.x, 1.4, _c.z) : d < 60; if (see ? d < far * 0.66 : d < 18 || back > X.want() * 0.5) return null; } else if (back > X.want() * 0.36 && RP.Traffic && RP.Traffic.sees && !RP.Traffic.sees(_c.x, 1.4, _c.z)) return null; for (i = 0; i < L.length; i++) if (Math.abs(L[i].pos.x - _c.x) + Math.abs(L[i].pos.z - _c.z) < 1.6) return null;
+    var m = make(_c.x, _c.z, _c.yaw), q = _c.yaw; m.w = w; m.s = s; m.f = f; m.dir = !fill && Math.random() < 0.8 ? (Math.sin(q) * (gx - _c.x) + Math.cos(q) * (gz - _c.z) > 0 ? 1 : -1) : Math.random() < 0.5 + S.flow * Math.cos(q) ? 1 : -1; m.top *= S.pace; m.yaw = q + (m.dir > 0 ? 0 : PI); m.speed = m.top; m.near = d; m.seen = fill && RP.Traffic && RP.Traffic.sees ? RP.Traffic.sees(m.pos.x, 1.4, m.pos.z) : d > (A.far[qn()] || 90) * 0.66; if (!m.seen) back++; m.y = m.pos.y; L.push(m); X.came++; aim(m); var r = Math.random();
     if (r < S.pair) { var n = make(_c.x, _c.z, m.yaw); n.f = f; n.w = w; n.s = s; n.side = Math.random() < 0.5 ? 0.72 : -0.72; n.pos.x -= Math.cos(m.yaw) * n.side; n.pos.z += Math.sin(m.yaw) * n.side; n.near = d; if (WALK[kindAt(n.pos.x, n.pos.z)]) { if (Math.random() < 0.45) { m.state = n.state = 'act'; m.pose = 'talk'; n.pose = m.pose === 'talk' && Math.random() < 0.5 ? 'listen' : 'talk'; m.speed = n.speed = 0; m.until = n.until = rnd(15, 70); m.face = n.pos; n.face = m.pos; m.yaw = Math.atan2(n.pos.x - m.pos.x, n.pos.z - m.pos.z); n.yaw = m.yaw + PI; } else { n.lead = m; m.mate = n; n.top = m.top = Math.min(m.top, 1.35); n.speed = m.speed; n.state = 'mate'; } L.push(n); X.came++; } }
     else if (r < S.pair + S.stand) { r = (r - S.pair) / S.stand; m.state = 'act'; m.pose = r < 0.58 ? 'text' : r < 0.75 ? 'phone' : 'idle'; if (Math.random() < S.film) m.pose = 'text'; m.until = rnd(8, 60); m.speed = 0; m.f = Math.random() < 0.7 ? 1 : 0; at(w, s, m.f, _c); m.pos.x = _c.x; m.pos.z = _c.z; m.yaw = _c.yaw + w.sd * PI / 2 * (m.f ? 1 : -1) + rnd(-0.6, 0.6); if (m.f) m.yaw = _c.yaw + w.sd * PI / 2 + rnd(-0.7, 0.7); }
     return m;
@@ -274,7 +279,7 @@
   X.angry = function (m, secs, at) { mad(m, secs, at); }; X.flee = run; X.down = knock; X.join = join; X.side = side; X.at = at; X.good = good;
 
   function going(m) {
-    var F = G.focus, far = A.far[qn()] || 90, d = Math.hypot(m.pos.x - F.x, m.pos.z - F.z); m.near = d; m.seen = !RP.Traffic || !RP.Traffic.sees || RP.Traffic.sees(m.pos.x, m.y + 1.3, m.pos.z); if (m.keep) return false; m.off = m.seen ? 0 : m.off + L.length / 60 / 3; if (m.waits || m.call) return false; return d > far * 1.18 || m.off > 5 && d > far * 0.8 || m.off > 6 && d > 35 && (back > X.want() * 0.5 || L.length > X.want() + 2);
+    var F = G.focus, far = A.far[qn()] || 90, d = Math.hypot(m.pos.x - F.x, m.pos.z - F.z); m.near = d; m.seen = !RP.Traffic || !RP.Traffic.sees || RP.Traffic.sees(m.pos.x, m.y + 1.3, m.pos.z); if (m.keep) return false; m.off = m.seen ? 0 : m.off + L.length / 60 / 3; if (m.waits || m.call) return false; return d > far * 1.18 || m.off > 5 && d > far * 0.8 || m.off > 6 && d > 35 && (back > X.want() * 0.55 || L.length > X.want() + 2) || m.off > 3 && d > 25 && back > X.want() * 0.36 && leaving(m);
   }
   // everybody keeps out of everybody's way: a push to the side, to the right when they come straight at each other
   function crowd() {

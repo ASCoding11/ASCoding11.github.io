@@ -1,0 +1,82 @@
+/*
+ * The loft, store and office buildings of Ladies' Mile, Madison Square North and the gallery streets of West Chelsea: each from its record in the landmark
+ * commission's data (chelsealofts.js, made by tools/landmarks/chelsea-lofts.py). A front has three parts, as they were built from about 1880 to 1930:
+ * a base of two floors (show windows and signs below), a plain shaft, and a top of one or two floors with arches under a deep cornice.
+ *   beaux   stone base, wide windows in threes, arches and a heavy cornice at the top     round   brick with arches at the top of tall piers, a corbelled cornice
+ *   gothic  thin piers that run up through the roof line, dark panels between floors      plain   brick or concrete piers, steel sash from pier to pier, no cornice
+ *   iron    a front of cast iron (the Villages' V.iron)
+ * LOOK corrects by address what the record does not say.
+ */
+(function () {
+  'use strict';
+  var L = RP.Landmarks, S = L.style, V = RP.Villages, D = L.D, P0 = { plain: true }, LOOK = {};
+  var WALL = { lime: ['stone', '#b3a994'], marble: ['stone', '#c4c0b4'], terra: ['stucco', '#bfb49c'], buff: ['brickbuff', '#a59473'], tan: ['brickbuff', '#8a785f'], red: ['brick', '#7d5548'], deep: ['brick', '#5f4640'], brown: ['stone', '#6b5546'], grey: ['concrete', '#99978f'] };
+  var TRIM = { lime: 'lime', marble: 'marble', terra: 'terra', buff: 'terra', tan: 'lime', red: 'lime', deep: 'brown', brown: 'brown', grey: 'grey' };
+  Object.keys(WALL).forEach(function (c) {
+    var n = 'lf' + c, w = WALL[c], f = /red|deep|brown/.test(c) ? '#26302b' : '#34352f';
+    S(n, { kind: 1, bay: 5.4, fh: 4, w: 4.3, h: 2.55, sill: 0.8, n: 3, mw: 0.2, dep: 0.36, px: 1, py: 2, fr: 0.07, tex: w[0], wall: w[1], mu: f, bl: 0.4, lit: 0.9, e: 0.7, rough: 0.85 });
+    S(n + 'S', { bay: 3.1, w: 2.0, n: 2, mw: 0.16 }, n); S(n + 'V', { span: 1, sp: '#4b4a44', w: 4.5, h: 2.7 }, n); S(n + 'N', { bay: 2.7, w: 1.9, n: 2, mw: 0.1, span: 1, sp: '#5a5850', h: 2.6 }, n);
+    S(n + 'A', { kind: 5, bay: 2.7, w: 1.8, h: 3.2, sill: 0.5, n: 1, px: 2 }, n); S(n + 'F', { w: 4.7, h: 3.1, sill: 0.5, n: 1, px: 6, py: 4, fr: 0.045, mw: 0.1, bl: 0.12 }, n);
+    S(n + 'B', { bay: 5.4, fh: 4.4, w: 4.3, h: 3.4, sill: 0.5, n: 3, py: 2, dep: 0.45, bl: 0.2 }, n); S(n + 'G', { bay: 5.4, fh: 5, w: 4.4, h: 3.5, sill: 0.55, n: 1, px: 3, py: 1, dep: 0.5, bl: 0, lit: 3 }, n);
+    S(n + 'P', { kind: 0 }, n); S(n + 'R', { kind: 0, jh: 0.62, jw: 1.2 }, n); S(n + 'K', { bay: 4.2, w: 1.5, h: 1.9, sill: 1, n: 1, mw: 0, px: 3, py: 4, fr: 0.045, dep: 0.16, tex: 'brick', wall: c === 'buff' || c === 'terra' || c === 'lime' ? '#8a7a68' : '#6d544a', e: 1.6 }, n);
+  });
+  var NAMES = ["BIG RUG CO", "TILE & ERROR", "SOFA SO GOOD", "THE LAMP POST", "BUTTON KING", "FELT FINE", "GRAND PIANOS", "ZIP & SONS", "NICE CHAIRS", "FLOUR HOUSE", "RIBBONS", "KNOBS", "LOFT & FOUND", "GYM NAUSEUM", "PAPER MOON", "OAT CUISINE", "BOLTS & BOLTS", "FRAME OF MIND", "PRESSED JUICE", "SALAD DAYS", "TYPE & CO", "CAMERA SHY"], ART = ['GALLERY 9', 'WHITE CUBE-ISH', 'NOTHING HERE', 'UNTITLED', 'ROOM 24', 'BLANK & SONS', 'WET PAINT', 'DO NOT TOUCH'], PT = ['black', 'green', 'red', 'navy', 'wood', 'cream', 'teal', 'grey'], AW = ['Black', 'Green', 'Navy', 'Wine', 'Red'];
+  function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+  // the parts of a building: heights of base, shaft and top, and what each is made of
+  function parts(r) {
+    if (r.q) return r.q; var o = LOOK[r[0]] || {}, H = r[4], c = o.c || r[5], t = o.t || r[6], st = o.st || r[7], h = hash(r[0]), hc = { beaux: 1.7, round: 1.2, gothic: 0.6, plain: 0.5, iron: 1.4 }[t], g = st > 4 ? 5 : 4.6, f = (H - hc - g) / (st - 1), nt = st > 7 ? 2 : st > 3 ? 1 : 0, nb = st > 5 && t !== 'plain' ? 1 : 0;
+    return (r.q = { H: H, c: c, t: t, st: st, h: h, hc: hc, g: g, f: f, nt: nt, nb: nb, y1: g + nb * f, y2: H - hc - nt * f, tr: TRIM[c], west: r[1] < -500, sty: o.sty || (t === 'plain' ? 'F' : t === 'gothic' ? 'N' : t === 'round' ? 'V' : ['', '', 'S', 'V'][h % 4]) });
+  }
+  // the street sides next to each other are one front: their corners, right to left as seen from the street
+  function runs(r) {
+    if (r.runs) return r.runs; var P = r[3], n = P.length / 2, F = r[8], used = {}, out = []; if (F.length === n) return (r.runs = [{ P: P, open: false }]);
+    F.forEach(function (i) { if (used[i] || F.indexOf((i + n - 1) % n) >= 0) return; var Q = [P[i * 2], P[i * 2 + 1]], j = i; while (F.indexOf(j) >= 0 && !used[j]) { used[j] = 1; j = (j + 1) % n; Q.push(P[j * 2], P[j * 2 + 1]); } out.push({ P: Q, open: true }); }); return (r.runs = out);
+  }
+  function edges(r, fn) { r[8].forEach(function (i) { var s = V.side(r[3], i), len = V.front(k0, s[0], s[1]); if (len > 1.2) fn(len, i, s); }); k0.at(); } var k0 = null;
+  function shell(k, r) {
+    var q = parts(r), P = r[3], n = P.length / 2, w = 'lf' + q.c, tr = 'lf' + q.tr, i; k.at(); V.body(k, P, q.H, { fronts: r[8], par: q.t === 'plain' || q.t === 'gothic' ? 0.9 : 0.4, s: w + 'P' });
+    // light in the walls at the back and over the neighbours
+    for (i = 0; i < n; i++) if (r[8].indexOf(i) < 0) { var j = (i + 1) % n, a = P[i * 2], b = P[i * 2 + 1], c = P[j * 2], d = P[j * 2 + 1], l = Math.hypot(c - a, d - b), e = 0.03; if (l < 9) continue; k.wall(a + (d - b) / l * e, b - (c - a) / l * e, c + (d - b) / l * e, d - (c - a) / l * e, 1, q.H - 0.6, w + 'K', { fl: q.st }); }
+    k0 = k; edges(r, function (len, i, s) {
+      if (q.t === 'iron') { V.iron(k, { a: s[0], b: s[1], H: q.H, st: q.st, g: q.g, n: Math.max(2, Math.round(len / 2.6)), c: ['cream', 'white', 'grey', 'tan'][q.h % 4], t: ['c', 'p', 'v'][q.h % 3], k: 4, h: 1.4 }, false); return; }
+      var m = Math.max(1, Math.round((len - 1.4) / 5.4)), W = function (y0, y1, st, o) { k.wall(len, 0, 0, 0, y0, y1, st, o); };
+      W(0, q.g, (q.nb ? tr : w) + 'G', { n: m, fl: 1 }); if (q.nb) W(q.g, q.y1, tr + 'B', { n: m, fl: 1 }); var ns = Math.round((q.y2 - q.y1) / q.f); if (ns > 0) W(q.y1, q.y2, w + q.sty, { n: /[SN]/.test(q.sty) ? m * 2 : m, fl: ns });
+      if (q.nt) W(q.y2, q.H - q.hc, (q.t === 'beaux' ? tr : w) + (q.t === 'beaux' || q.t === 'round' ? 'A' : q.sty), { n: q.t === 'plain' ? m : m * 2, fl: q.nt }); W(q.H - q.hc, q.H, (q.t === 'beaux' ? tr : w) + 'P');
+    }); k.at(); if (q.t === 'iron') return up(k, r, q, w);
+    runs(r).forEach(function (u) {
+      var o = { open: u.open }; if (q.t === 'beaux') { D.crown(k, u.P, q.H - q.hc + 0.2, tr + 'P', Math.min(1.5, 0.7 + q.H * 0.014), o); D.band(k, u.P, q.y1 - 0.3, tr + 'P', 0.34, o); if (q.nt) D.band(k, u.P, q.y2 - 0.3, tr + 'P', 0.3, o); }
+      else if (q.t === 'round') { D.crown(k, u.P, q.H - q.hc + 0.1, w + 'P', 0.8, o); D.band(k, u.P, q.y1 - 0.3, tr + 'P', 0.3, o); } else D.band(k, u.P, q.H - 0.5, tr + 'P', 0.18, o); D.band(k, u.P, q.g - 0.35, tr + 'P', 0.24, o);
+    }); up(k, r, q, w);
+  }
+  function up(k, r, q, w) {   // what stands on the roof, and a tank where there is none
+    var P = r[3], x = 0, z = 0, n = P.length / 2, i; r[9].forEach(function (u) { k.prism(u[1], q.H, u[0], L.area(u[1]) > 120 ? w : w + 'P', { fl: Math.max(1, Math.round((u[0] - q.H) / 4)) }); k.cap(u[1], u[0], 'vTar'); });
+    r[9].some(function (u) { var c = L.area(u[1]); if (c < 30 || c > 160 || q.h % 2) return false; D.tank(k, (u[1][0] + u[1][4]) / 2, (u[1][1] + u[1][5]) / 2, u[0], 1.6); return true; }); if (r[9].length || q.h % 3 === 0 || q.H < 20) return; for (i = 0; i < n; i++) { x += P[i * 2] / n; z += P[i * 2 + 1] / n; } if (inside(P, x, z)) D.tank(k, x, z, q.H + 0.1, 1.7);
+  }
+  function inside(P, x, z) { var c = false, n = P.length / 2, i, j; for (i = 0, j = n - 1; i < n; j = i++) if ((P[i * 2 + 1] > z) !== (P[j * 2 + 1] > z) && x < (P[j * 2] - P[i * 2]) * (z - P[i * 2 + 1]) / (P[j * 2 + 1] - P[i * 2 + 1]) + P[i * 2]) c = !c; return c; }
+  function detail(k, r) {
+    var q = parts(r), tr = 'lf' + q.tr, w = 'lf' + q.c, no = 0; k.at(); k0 = k; edges(r, function (len, i, s) {
+      var x; if (q.t === 'iron' && len * q.st > 60) {   // a wide one: only its columns, or it would take as much as ten others
+        var ni = Math.max(2, Math.round(len / 2.6)), ic = 'i' + ['cream', 'white', 'grey', 'tan'][q.h % 4] + 'P', b, wi = (len - 0.84) / ni; for (b = 0; b <= ni; b++) { x = 0.42 + b * wi; V.slab(k, x - 0.22, x + 0.22, 0.1, q.g - 0.7, 0.24, ic, { top: false }); if (len * q.st < 250 || b % 2 === 0) V.slab(k, x - 0.15, x + 0.15, q.g, q.H - 1.4, 0.18, ic, { top: false }); } return;
+      }
+      if (q.t === 'iron') { V.iron(k, { a: s[0], b: s[1], H: q.H, st: q.st, g: q.g, n: Math.max(2, Math.round(len / 2.6)), c: ['cream', 'white', 'grey', 'tan'][q.h % 4], t: ['c', 'p', 'v'][q.h % 3], k: 4, h: 1.4 }, true); return; }
+      if (len < 4) return; var m = Math.max(1, Math.round((len - 1.4) / 5.4)), bw = (len - 1.4) / m, a, base = q.nb ? tr : w, X = function (a) { return 0.7 + a * bw; };
+      for (a = 0; a <= m; a++) {
+        x = Math.max(0.42, Math.min(len - 0.42, X(a))); V.slab(k, x - 0.42, x + 0.42, 0.1, q.g - 0.4, 0.2, base + 'P'); V.slab(k, x - 0.5, x + 0.5, 0.1, 0.8, 0.28, base + 'P');
+        if (q.nb) V.slab(k, x - 0.38, x + 0.38, q.g + 0.1, q.y1 - 0.4, 0.16, base + 'P');
+        if (q.t === 'gothic') V.slab(k, x - 0.3, x + 0.3, q.y1, q.H + 1.3, 0.3, w + 'P'); else if (q.t === 'plain' || q.t === 'round') V.slab(k, x - 0.34, x + 0.34, q.y1, q.H - q.hc - (q.t === 'round' ? q.nt * q.f : 0), 0.18, w + 'P');
+      }
+      if (q.t === 'beaux' || q.t === 'round') { var c = Math.max(2, Math.round(len / 1.35)), ch = q.H - q.hc + 0.15; for (a = 0; a < c; a++) { x = (a + 0.5) * len / c; V.slab(k, x - 0.13, x + 0.13, ch, ch + 0.75, q.t === 'beaux' ? 0.7 : 0.4, (q.t === 'beaux' ? tr : w) + 'P', { under: true, top: false }); } }
+      // the street floor: a door to the lofts in one bay, shops in the others
+      var door = m > 1 ? (q.h + i) % m : -1; for (a = 0; a < m; a++) {
+        var x0 = X(a) + 0.5, x1 = X(a + 1) - 0.5, mid = (x0 + x1) / 2, h = q.h + a * 7 + i * 3;
+        if (a === door) { V.slab(k, mid - 1.5, mid - 1.1, 0.1, 3.5, 0.34, tr + 'P'); V.slab(k, mid + 1.1, mid + 1.5, 0.1, 3.5, 0.34, tr + 'P'); V.slab(k, mid - 1.75, mid + 1.75, 3.5, 4.0, 0.5, tr + 'P', { under: true }); k.quad([mid - 1.1, 0.15, 0.06], [mid + 1.1, 0.15, 0.06], [mid + 1.1, 3.5, 0.06], [mid - 1.1, 3.5, 0.06], 'vDoor'); var num = /^\d+/.exec(r[0]); if (num) V.text(k, num[0], mid, 3.6, 0.28, 0.52, 'vBlack', { w: 1 }); if (h % 2) { V.lantern(k, mid - 1.3, 2.5, 0.5, 0.42); V.lantern(k, mid + 1.3, 2.5, 0.5, 0.42); } continue; }
+        if (q.west ? h % 3 === 0 : h % 5 === 4) { k.quad([x0, 0.15, 0.05], [x1, 0.15, 0.05], [x1, 3.6, 0.05], [x0, 3.6, 0.05], 'lfGate'); continue; }
+        var nm = q.west ? ART : NAMES, name = nm[(q.h + no++ * 5) % nm.length]; var pc = q.west ? ['grey', 'black', 'white'][h % 3] : PT[h % PT.length]; k.wall(x1, 0.05, x0, 0.05, 0, q.g - 0.45, 's' + pc + 'G', { n: Math.max(2, Math.round((x1 - x0) / 1.75)), fl: 1 }); V.shop(k, x0, x1, q.g - 0.45, { c: pc, name: name, d: h % 2, aw: null }, true); if (!q.west && h % 3 === 0) V.awning(k, x0 + 0.1, x1 - 0.1, q.g - 1.4, 1.15, 'aw' + AW[h % AW.length], { h: 0.6 });
+      }
+    }); k.at();
+  }
+  S('lfGate', { kind: 2, bay: 0, fh: 0.12, h: 0.03, mw: 0, wall: '#6d706e', sp: '#4b4e4d', tex: 'stucco', grit: 0.8, e: 0 });
+  V.CHLOFTS.forEach(function (G, gi) {
+    var c = G[0]; L.add('lofts' + gi, { local: true, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });
+  });
+})();

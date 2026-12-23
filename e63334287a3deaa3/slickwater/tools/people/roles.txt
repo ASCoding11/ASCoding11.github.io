@@ -1,0 +1,94 @@
+# How everybody in Grand Burglary moves: one character each, in MotionKit's words (.claude/skills/character-animation, references/sliders.md).
+# 50 is the capture itself; only what differs is written. Change a number, then:
+#     node tools/people/kit.js build      and bump ROLES_VERSION in js/chars.js
+# my_<name> is one of our own captures (assets/people/moves, ../blacktie/assets/anim) put through the same sliders. A name ending in F is the women's.
+# The realistic ones stay within about 35 to 65: past that a person turns into a drawing of one.
+
+# ---- every way of moving that all of them share, with the feet put back on the ground: the same captures as before, nothing else changed
+character: plain
+walk: my_walk
+walk F: my_walkF
+jog: my_jog
+run F: my_runF
+sprint: my_sprint
+flee: my_flee
+flee F: my_fleeF
+brisk: my_brisk
+brisk F: my_briskF
+cool: my_cool
+cool F: my_coolF
+stroll: my_stroll
+stroll F: my_strollF
+slow: my_slow
+slow F: my_slowF
+hurtRun: my_hurtRun
+walk B: my_walkB
+aim F: my_aimF
+aim B: my_aimB
+aim Run: my_aimRun
+aim Br: my_aimBr
+aim L: my_aimL
+aim R: my_aimR
+aim Lr: my_aimLr
+aim Rr: my_aimRr
+crouch Run: my_crouchRun
+crouch L: my_crouchL
+crouch R: my_crouchR
+
+# ---- light, quick, precise: small steps under a quiet head, arms close, weight on the toes
+character: mara
+all moves: head=34 armsOut=46 hipSway=46
+standing: my_idleF stance=46 lean=52
+walk: my_briskF stride=46 bounce=54 armSwing=44 lift=54 lean=51
+run: my_runF lean=54 lift=55 elbows=58 armSwing=46
+sprint: my_fleeF lean=54 elbows=55
+running jump: my_leap twist=40 bend=40 [arms=my_runF]
+punches: my_jab snap=58 | my_cross snap=58 | my_hook snap=55 | my_uppercut snap=55
+
+# ---- heavier, unhurried: low, wide, the shoulders carry the arms
+character: jonah
+# (weight holds the arms out too: armsOut takes that back)
+all moves: weight=66 armsOut=45
+standing: my_idle stance=56 lean=48 weight=50 armsOut=47
+walk: my_walk hipSway=62 bounce=46 armSwing=48 stance=57 twist=62 lean=48 speed=45
+run: run bounce=46 armSwing=52 stance=52 impact=56 armsOut=40
+sprint: my_sprint impact=55 armsOut=40 armSwing=46
+running jump: runJump armSwing=30 armsOut=48 weight=50 [from=0.6 to=1.15 zero=1 air=1]
+punches: my_jab snap=46 weight=56 armsOut=48 | my_cross power=58 follow=54 weight=56 armsOut=49 | my_hook power=57 weight=56 armsOut=49 | haymaker power=54 follow=30 weight=56 armsOut=49 [to=0.95]
+
+# ---- the Bastion's guards: stiff, trained; the body still over the legs
+character: guard
+all moves: head=22 twist=28 hipSway=30 bend=26
+standing: my_idle stance=60 lean=47 armsOut=51
+walk: my_walk armSwing=36 bounce=42 armsOut=51 elbows=47 lean=48
+run: run armSwing=42 bounce=42 elbows=56
+
+# ---- City Patrol: at home on their own street, arms kept clear of the belt
+character: patrol
+all moves: armsOut=56 head=42
+standing: my_wait stance=58 lean=47 armsOut=53
+walk: my_cool armSwing=42 lean=47 stance=54 speed=52
+run: my_jog armSwing=46 bounce=46
+
+# ---- passers-by
+character: office
+walk: my_brisk lean=54 stride=54 armSwing=56 speed=53 look=49
+walk F: my_briskF lean=54 stride=54 armSwing=54 speed=53 look=49
+character: tourist
+walk: my_walk speed=45 look=56 head=60 twist=58 stride=42 armSwing=44
+walk F: my_walkF speed=46 look=56 head=60 twist=58 stride=42 armSwing=44
+character: robber
+punches: streetPunch snap=54 | streetPunch power=60 follow=58 | haymaker wild=20
+character: old
+all moves: lean=59 bend=40 look=52 head=46
+standing: my_idle stance=54 low=8 elbows=60
+standing F: my_idleF stance=54 low=8 elbows=60
+walk: my_walk speed=46 stride=33 lift=36 armSwing=34 twist=34 elbows=62 stance=56 low=7 bounce=40
+walk F: my_walkF speed=48 stride=35 lift=36 armSwing=34 twist=34 elbows=62 stance=55 low=7 bounce=40
+character: young
+walk: my_cool bounce=62 armSwing=60 twist=60 hipSway=56 look=46 overlap=14 loose=6
+walk F: my_coolF bounce=62 armSwing=58 twist=58 look=46 overlap=14 loose=6
+
+# ---- new ones that everybody can use
+character: any
+breathe: idleBreathe lean=60 bend=90

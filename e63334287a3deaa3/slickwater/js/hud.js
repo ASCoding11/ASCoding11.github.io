@@ -109,7 +109,7 @@
     RP.on('line', function (l) { H.lineNow = l; if (l) H.subs = []; renderSubs(); });
     RP.on('choice', choice);
     RP.on('toast', feed);
-    RP.on('callout', callout);
+    RP.on('callout', callout); H.el.count = document.getElementById('count');
     RP.on('hurt', function (p, info) {
       H.lastAction = RP.G.time; H.hurtK = Math.min(0.75, (H.hurtK || 0) + 0.4);
       if (info && info.from && info.from.pos) { var a = Math.atan2(info.from.pos.x - p.pos.x, info.from.pos.z - p.pos.z) - RP.Cam.yaw; H.dmgArc(a); }
@@ -137,7 +137,7 @@
   function fit(cv) { var w = parseFloat(getComputedStyle(cv).width) || 160, h = parseFloat(getComputedStyle(cv).height) || 120, k = (RP.uiScale || 1) * Math.min(2, window.devicePixelRatio || 1); w = Math.round(w * k); h = Math.round(h * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return k; }
   function measure() { H._rects = null; H.mmK = fit(H.el.minimap); H.spK = fit(H.el.speed); H._spd = null; patch.s = 0; }
   // a mission starts (or starts again): nothing of the last one stays on screen
-  H.reset = function () {
+  H.reset = function () { H.countT = 0; if (H.el.count) H.el.count.classList.remove('on');
     var e = H.el;
     H.subs = []; renderSubs(); e.feed.textContent = ''; e.dmgDir.textContent = '';
     H.obj = { text: '', sub: '', hintT: 0, swapT: 0, next: null }; H.lineNow = null; renderSubs(); H.meter(null); H.hereT = 0; H.cashT = 0; H.heatT = 0; choice(null); cls(e.dip, 'on', false);
@@ -196,6 +196,10 @@
   };
   H.fade = function (fn) {
     var d = H.el.dip; if (RP.test && !RP.live) { if (fn) fn(); return; } cls(d, 'on', true); clearTimeout(H._dip); H._dip = setTimeout(function () { try { if (fn) fn(); } finally { H._dip = setTimeout(function () { cls(d, 'on', false); }, 160); } }, 420);
+  };
+  // ---- the start of a race, big and in the middle: RP.HUD.count(3), (2), (1), then (0) for Go!
+  H.count = function (n) {
+    var e = H.el.count; if (!e) return; n = Math.max(0, Math.round(n)); e.textContent = n ? String(n) : RP.t('Go!'); e.classList.toggle('go', !n); e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); H.countT = n ? 1.05 : 0.9; RP.Audio.ui(n ? 'tick' : 'objective');
   };
   // ---- where you are, when it changes; money, when it changes
   var hereWas = '';
@@ -398,6 +402,7 @@
     if (H._dev !== RP.In.lastDevice) newDevice();
     if (o.swapT > 0) { o.swapT -= dt; if (o.swapT <= 0 && o.next) setObjective(o.next.text, o.next.sub); }
     else if (o.hintT > 0) { o.hintT -= dt; if (o.hintT <= 4.5) cls(e.objective, 'new', false); if (o.hintT <= 0) cls(e.objective, 'calm', true); }
+    if (H.countT > 0 && (H.countT -= dt) <= 0) cls(e.count, 'on', false);
     if (H.cardT > 0) { H.cardT -= dt; if (H.cardT <= 0) cls(e.card, 'on', false); }
     if (H.callT > 0) H.callT -= dt;
     if (H.calls.length && !(H.callT > 0.7)) callout(H.calls.shift()); else if (H.callT <= 0) cls(e.callout, 'on', false);
@@ -415,7 +420,7 @@
       H.blocked = false;
       if (p.model && p.model.userData.muzzle && !d.proj) {
         var ap = RP.Cam.aimPoint(r, 300), mz = p.model.userData.muzzle.getWorldPosition(_mz), L = ap.distanceTo(mz);
-        if (L > 1.5) { var dv = _md.subVectors(ap, mz).divideScalar(L), wh = RP.W.ray(mz.x, mz.y, mz.z, dv.x, dv.y, dv.z, L - 0.6, { noWater: true }); H.blocked = !!(wh && wh.t < 40); }
+        if (L > 1.5) { var dv = _md.subVectors(ap, mz).divideScalar(L), wh = RP.W.ray(mz.x, mz.y, mz.z, dv.x, dv.y, dv.z, L - 0.6, { noWater: true, skip: RP.W.SHOT.skip }); H.blocked = !!(wh && wh.t < 40); }
       }
     }
   };
@@ -437,7 +442,7 @@
   }
   // beside the map: the next turn and how far, else the street you came into
   function beside(p, dt) {
-    var S = RP.Gps, n = p.vehicle && !p.vehicle.ty.water && S.way && S.next, w = H.el.way, dir, far; if (H.hereT > 0) H.hereT -= dt; if (H.cashT > 0) H.cashT -= dt; if (H.cashT0 > 0) H.cashT0 -= dt; cls(H.el.purse, 'on', H.cashT > 0); cls(H.el.purse.children[1], 'on', H.cashT0 > 0);
+    var S = RP.Gps, n = p.vehicle && !p.vehicle.ty.water && !p.vehicle.ty.air && S.way && S.next, w = H.el.way, dir, far; if (H.hereT > 0) H.hereT -= dt; if (H.cashT > 0) H.cashT -= dt; if (H.cashT0 > 0) H.cashT0 -= dt; cls(H.el.purse, 'on', H.cashT > 0); cls(H.el.purse.children[1], 'on', H.cashT0 > 0);
     var end = p.vehicle && S.way && !n; if (n || end) { dir = n ? n.d > 900 ? 'straight' : n.dir : 'goal'; far = H.dist(n ? n.d : S.left); var key = dir + far + (n && n.name); if (H._way !== key) { H._way = key; if (w._d !== dir) { w._d = dir; w.children[0].innerHTML = RP.Icons.svg(dir); } txt(w.children[1], far); txt(w.children[2], n ? n.name || '' : ''); } cls(w, 'near', n && n.d < 60); }
     cls(w, 'on', n || end); cls(H.el.here, 'on', H.hereT > 0 && p.alive);
   }
@@ -499,12 +504,13 @@
   }
   // the speed: a dial of ticks, lit up to where you are; the car's health is a small car under it once it matters
   function speed(v) {
-    var cv = H.el.speed; cls(cv, 'on', !!v); if (!v) return; var mi = H.miles(), kn = v.ty.water, n = Math.round(Math.abs(v.v) * (kn ? 1.944 : mi ? 2.237 : 3.6)), hp = M.clamp(v.hp / (v.ty.hp || v.hpMax || 100), 0, 1), bad = hp < 0.35 ? 2 : hp < 0.65 ? 1 : 0, key = n + '|' + bad + (mi ? 'm' : 'k') + (kn ? 'n' : ''); if (H._spd === key) return; H._spd = key;
+    var cv = H.el.speed; cls(cv, 'on', !!v); if (!v) return; var mi = H.miles(), kn = v.ty.water, up = v.ty.air ? M.clamp(v.high || 0, 0, 999) : -1, hi = up < 0 ? '' : up < 0.3 ? t('On the ground') : mi ? t('{n} ft up', { n: up < 12 ? Math.round(up * 3.281) : Math.round(up * 0.3281) * 10 }) : t('{n} m up', { n: up < 20 ? Math.round(up) : Math.round(up / 5) * 5 }), n = Math.round(Math.abs(v.v) * (kn ? 1.944 : mi ? 2.237 : 3.6)), hp = M.clamp(v.hp / (v.ty.hp || v.hpMax || 100), 0, 1), bad = hp < 0.35 ? 2 : hp < 0.65 ? 1 : 0, key = n + '|' + bad + (mi ? 'm' : 'k') + (kn ? 'n' : '') + hi; if (H._spd === key) return; H._spd = key;
     var c = H.sp, k = H.spK * cv.width / (H.spK * 168), W = 168, i, top = kn ? 60 : mi ? 120 : 200, N = 48, a0 = Math.PI * 0.86, sw = Math.PI * 1.28; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, 140); var X = 84, Y = 82, on = M.clamp(n / top, 0, 1) * N;
     var gr = c.createRadialGradient(X, Y, 20, X, Y, 82); gr.addColorStop(0, 'rgba(12,17,22,.62)'); gr.addColorStop(0.8, 'rgba(12,17,22,.5)'); gr.addColorStop(1, 'rgba(12,17,22,0)'); c.fillStyle = gr; c.fillRect(0, 0, W, 140);
     for (var pass = 0; pass < 2; pass++) { c.beginPath(); for (i = 0; i <= N; i++) { if ((i <= on && n > 0) !== !!pass) continue; var a = a0 + sw * i / N, r = i % 8 ? 66 : 62; c.moveTo(X + Math.cos(a) * r, Y + Math.sin(a) * r); c.lineTo(X + Math.cos(a) * 73, Y + Math.sin(a) * 73); } c.lineWidth = 2.2; c.strokeStyle = pass ? '#eef0ec' : 'rgba(238,240,236,.34)'; c.stroke(); }
     c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#eef0ec'; c.font = '600 50px Jost, sans-serif'; c.fillText(n, X, Y + 13); c.font = '500 14px "Hanken Grotesk", sans-serif'; c.fillStyle = 'rgba(238,240,236,.85)'; c.fillText(t(kn ? 'kn' : mi ? 'mph' : 'km/h'), X, Y + 32);
-    if (bad) { c.save(); c.translate(X - 11, Y + 34); c.scale(22 / 24, 22 / 24); c.fillStyle = bad > 1 ? '#ff4b45' : '#ff9a3c'; c.fill(new Path2D(RP.Icons.F.car), 'evenodd'); c.restore(); }
+    if (hi) { c.font = '600 15px "Hanken Grotesk", sans-serif'; c.fillStyle = '#ffd9ae'; c.fillText(hi, X, Y + 53); }
+    if (bad) { c.save(); c.translate(X - 11 + (hi ? 56 : 0), Y + 34); c.scale(22 / 24, 22 / 24); c.fillStyle = bad > 1 ? '#ff4b45' : '#ff9a3c'; c.fill(new Path2D(RP.Icons.F.car), 'evenodd'); c.restore(); }
   }
 
   // ------------------------------------------------------------------ the map

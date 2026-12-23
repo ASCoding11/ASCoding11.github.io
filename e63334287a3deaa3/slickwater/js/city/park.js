@@ -5,6 +5,8 @@
  *   K.wood(x, z)     how thick the trees stand there, 0 open lawn to 1 the Ramble. The one place to change where the woods are
  *   K.OFF            [x0, z0, x1, z1] each: places somebody else plants (parks.js). Nothing of ours stands there but the blades of grass.
  *                    Add to it as the file loads, before the first tile comes in
+ *   K.PLANT          [kind, x, z, height] each: single trees where a place needs them just so (two rows beside a flight of steps). The same rule:
+ *                    a building that must be seen keeps the lawn before it in OFF and puts its own trees here, in js/city/landmarks/*.js
  *   K.trees(t, S)    called by trees.js with a tile and its set of trees
  *   The rest of a tile comes a little at a time (K.MS milliseconds a frame), the nearest tile first; solid boxes with 'near' and 'far'.
  *   Grass: one draw of a square of cells that travels with you; the graphics card places every blade from its cell's own number and a
@@ -12,7 +14,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, P = RP.Pool, F = RP.Flora, S = RP.Shape, M = RP.M, L = P.LAYER, Geo = P.Geo, TAU = Math.PI * 2, K = RP.Park = { MS: 1, OFF: [] }, hh = F.hash;
+  var T = THREE, P = RP.Pool, F = RP.Flora, S = RP.Shape, M = RP.M, L = P.LAYER, Geo = P.Geo, TAU = Math.PI * 2, K = RP.Park = { MS: 1, OFF: [], PLANT: [] }, hh = F.hash;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smooth(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
   function vn(x, z, k) { var i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (hh(i, j, k) * (1 - u) + hh(i + 1, j, k) * u) * (1 - v) + (hh(i, j + 1, k) * (1 - u) + hh(i + 1, j + 1, k) * u) * v; }
@@ -51,8 +53,9 @@
       var ball = false; for (k = 0; k < 8 && !ball; k++) { var q = kd(x + Math.sin(k * 0.785) * 24, z + Math.cos(k * 0.785) * 24); if (q === 11 || q === 10) ball = true; } if (ball) continue;
       for (k = 0; k < D.length; k++) if (Math.hypot(D[k][0] - x, D[k][1] - z) < 5) { ball = true; break; } if (ball) continue;
       var r = hh(X, Z, 84), n = 0; while (r > MIX[n][1]) n++; var nm = MIX[n][0], Kd = F.KIND[nm], a = hh(X, Z, 85), H = Kd.H * (a < 0.22 ? 0.4 + a : 0.74 + 0.42 * a);
-      F.addTree(S, nm, x, 0.13, z, hh(X, Z, 86) * TAU, H, 0.94, 'w'); 
+      F.addTree(S, nm, x, 0.13, z, hh(X, Z, 86) * TAU, H, 0.94, 'w');
     }
+    K.PLANT.forEach(function (p) { if (Math.floor(p[1] / 256) === t.tx && Math.floor(p[2] / 256) === t.tz) F.addTree(S, p[0], p[1], p[4] || 0.2, p[2], hh(p[1], p[2], 87) * TAU, p[3], 1, 'w'); });
   };
 
   // ------------------------------------------------------------------ models
@@ -142,7 +145,7 @@
   // ------------------------------------------------------------------ blades of grass
   var G = K.grass = { on: false, mesh: null }, MN = 128, MC = 0.5, mask, mx = 1e9, mz = 1e9, any = false, U = { uO: { value: new T.Vector4() }, uE: { value: new T.Vector4() }, uM: { value: null }, uMO: { value: new T.Vector2() }, uWind: RP.windU, uHero: { value: new T.Vector3(0, -99, 0) } };
   function lawn() {
-    var q = RP.R.qname; if (q === 'low') return; var c = 0.16, n = q === 'high' ? 230 : 150, g = new T.InstancedBufferGeometry(), v = [], i, id = new Float32Array(n * n);
+    var q = RP.R.qname; if (q === 'low' || RP.Grass) return;   /* (city/grass.js mows the lawns now) */ var c = 0.16, n = q === 'high' ? 230 : 150, g = new T.InstancedBufferGeometry(), v = [], i, id = new Float32Array(n * n);
     for (i = 0; i < 3; i++) v.push(-1, 0, i, 1, 0, i, 0, 1, i); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(new Float32Array(27), 3)); for (i = 0; i < n * n; i++) id[i] = i; g.setAttribute('aI', new T.InstancedBufferAttribute(id, 1)); g.instanceCount = n * n;
     mask = new T.DataTexture(new Uint8Array(MN * MN), MN, MN, T.RedFormat); mask.minFilter = mask.magFilter = T.LinearFilter; mask.wrapS = mask.wrapT = T.ClampToEdgeWrapping; mask.unpackAlignment = 1; mask.needsUpdate = true; U.uM.value = mask;
     var m = new T.MeshLambertMaterial({ side: T.DoubleSide, depthWrite: false }); m.name = 'streets-grass';   // (no depth: else the shading of corners sees a dark one round every blade; so drawn after all else)

@@ -6,9 +6,10 @@ The buildings from the Battery to Canal Street (`js/city/landmarks/fidi.js`, `ci
 |---|---|---|
 | Outlines and heights | New York City's 3D building model and building footprints (NYC Open Data), printed by `tools/landmarks/plans.py` | public, see `city.md` |
 | Streets, sidewalks and squares they stand on | NYC Open Data, through the game's own city tiles (`tools/landmarks/ground.py`) | public, see `city.md` |
-| How four fronts look: 25 Broadway, 26 Broadway, 48 Wall Street and the Custom House | read and looked at in the Landmarks Preservation Commission's designation reports LP-1928, LP-1930, LP-2025 and LP-0020 | reference only: nothing is copied from them |
+| How these fronts look: 25 and 26 Broadway, 48 and 14 Wall Street, the Custom House, the Potter Building, Delmonico's, 70 Pine Street | read and looked at in the Landmarks Preservation Commission's designation reports LP-1928, 1930, 2025, 1949, 0020, 1948, 1944, 2441 | reference only: nothing is copied from them |
+| Some 590 stores, lofts, warehouses and counting houses of Tribeca, the Seaport, Stone Street and the Fraunces Tavern block: address, date, style, material | NYC Landmarks Preservation Commission, Individual Landmark and Historic District Building Database (NYC Open Data, gpmc-yuvp) | public data; joined to our outlines by `tools/landmarks/downtown/rows.py` |
 
-Everything else (windows, columns, crowns, the falling water, lettering, night light) is made in code. No photograph, scan or model of a building is in the game, and nothing from Google. The other fronts were made from general knowledge and have **not** been compared with a report or a photograph yet (LP-0040, LP-0079, LP-1936 and LP-2029 were only skimmed).
+Everything else (windows, columns, crowns, the falling water, lettering, night light) is made in code. No photograph, scan or model of a building is in the game, and nothing from Google. The other fronts were made from general knowledge and have **not** been compared with a report or a photograph yet (LP-0040, 0079, 1935, 1936, 1941, 2024, 2029 and 2194 were read in part and showed nothing wrong; 120 Broadway still lacks its great arched doorways).
 
 ## Ours, not real
 
@@ -21,3 +22,14 @@ Everything else (windows, columns, crowns, the falling water, lettering, night l
 - Many inside details, back walls and rooftop machines are left out or guessed.
 - The open arcade under the south end of the Municipal Building is closed in the game.
 - Independence Plaza, the federal building and 375 Pearl Street are plain masses with the right outline, height and rhythm of windows.
+
+## The protected landmarks of `downtownmarks.js`
+
+Which buildings are protected, their dates and architects: NYC Landmarks Preservation Commission, *Individual Landmark Sites* (`buis-pvji`) and
+*Individual Landmarks and Historic District Building Database* (`gpmc-yuvp`), NYC Open Data. Outlines and heights: the city's building footprints, as everywhere in the game.
+The fronts were drawn after the descriptions in the commission's designation reports LP-1243 (Liberty Tower), 2056 (Whitehall), 1999 (21 West Street), 2038 (American Tract
+Society), 1937 (Bennett), 1753 (Broadway-Chambers), 2191 (Morse), 2031 (Times, 41 Park Row), 1751 (Home Life and Postal Telegraph), 1927 (Bowling Green Offices), 1942 (Beaver),
+2431 (Mutual Reserve), 1951 (56-58 Pine), 0077 (Evening Post), 1955 (American Bank Note), 2515 (Curb Exchange), 1943 (Seligman), 1759 (Ahrens), 2178 (Keuffel & Esser), 2432
+(Rogers, Peet), 0962 (Excelsior), 1950 (Down Town Association), 1224 (Cary), 0076 (Lawyers' Association), 0087 (Engine 31), 1719 (Engine 7), 0829 (Battery Park Control House),
+0078 (St Peter's), 0092 (St James), 0055 (John Street Methodist) and 2167 (St George's Syrian). Only the facts were used; exact measures, window counts and shades are estimates.
+Drawn from the database alone, without a report: Mariners' Temple, the First Precinct, the Dickey house and 94 Greenwich Street.

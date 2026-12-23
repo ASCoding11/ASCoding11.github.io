@@ -43,7 +43,7 @@ def mat(t, c):
     if N == 'bare_rock': return 'rock', 2
     if N == 'wood': return 'wood_', 2
     if U in ('grass', 'recreation_ground', 'meadow', 'village_green') or N == 'grassland': return s if s in ('turf',) else 'lawn', 2
-    if L == 'pitch': return s if s in ('turf', 'track', 'lawn') else 'court', 2
+    if L == 'pitch': return 'conc' if t.get('sport') == 'skateboard' else s if s in ('turf', 'track', 'lawn', 'sand') else 'court', 2
     if L == 'dog_park': return s or 'gravel', 2
     if L == 'playground': return s if s and s != 'pave' else 'play', 1
     if N in ('sand', 'beach'): return 'gravel' if c.get('sandIsGravel') else 'sand', 2
@@ -92,6 +92,11 @@ def main():
             elif q in rel: o += [poly(m) for m in so.polygonize([sg.LineString(m) for m in rel[q][0]])] if not all(np.allclose(m[0], m[-1]) for m in rel[q][0]) else [poly(m) for m in rel[q][0]]
         for q in c.get('box', []): o.append(sg.box(*q))
         for q in c.get('poly', []): o.append(poly(np.array(q, float).reshape(-1, 2)))
+        TW = None
+        if c.get('blocks'):                    # an estate: its blocks and towers as the City has them (blocks.py)
+            BJ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blocks.json')))[c['blocks']]
+            ring = lambda b: sg.Polygon(np.array(b[0]).reshape(-1, 2), [np.array(h).reshape(-1, 2) for h in b[1:]]).buffer(0)
+            o += [ring(b) for b in BJ['blocks']]; TW = so.unary_union([ring(b) for b in BJ['towers']]).buffer(1.3, join_style='mitre')
         O = so.unary_union(o)
         if c.get('clip'): O = O.intersection(sg.box(*c['clip']))
         for q in c.get('minus', []): O = O.difference(sg.box(*q))
@@ -143,6 +148,8 @@ def main():
             for w, t in walks:
                 k = float(t.get('width', '0').split(' ')[0].replace("'", '') or 0) if t.get('width', '0').replace('.', '').isdigit() else 0
                 L.append((8, 0, SURF.get(t.get('surface', ''), None) if t.get('surface') not in (None, 'paving_stones') else c.get('pave', 'hexa'), w.buffer((k or c['paths']) / 2).intersection(O)))
+        if TW is not None:                    # nothing of ours under a tower or against its wall
+            O = so.unary_union(polys(O.difference(TW))); L = [(a, b, m, q.intersection(O)) for a, b, m, q in L]; L = [e for e in L if not e[3].is_empty]
         L = [(a, b, c.get('mats', {}).get(m, m) or c.get('pave', 'hexa'), shapely.simplify(q, 0.05)) for a, b, m, q in L]; L.sort(key=lambda e: (e[0], e[1]))
         if c.get('over'): L = []              # (what the city has there stays; only rocks, walls and fences come on top)
         if c.get('base'): L.insert(0, (-1, 0, c['base'], O))
@@ -205,7 +212,7 @@ def main():
             F.append((kind, h, q))
         for k, h, g in c.get('lines', []): F.append((k, h, sg.LineString(np.array(g, float).reshape(-1, 2))))
         have = so.unary_union([q for k, h, q in F] or [sg.Polygon()]).buffer(0.9)
-        if c.get('river') and c.get('shore', 'rail'): F.append((c.get('shore', 'rail'), 1.1, LAND.buffer(-0.8, join_style='mitre').boundary.intersection(O.buffer(0.1)).difference(have.buffer(1))))
+        if c.get('river') and c.get('shore', 'rail'): F.append((c.get('shore', 'rail'), 1.1, LAND.buffer(-0.8, join_style='mitre').boundary.intersection(O.buffer(0.1)).difference(have.buffer(1)).difference(so.unary_union([sg.box(*q) for q in c.get('norail', [])]))))
         if c.get('edge') and not green.is_empty:
             k, h = c['edge']; e = shapely.simplify(green, 0.08).buffer(-0.12).boundary; e = e.difference(have)
             if c.get('edgeAll') is None: e = e.intersection(O.buffer(-0.5))
@@ -274,7 +281,7 @@ def main():
                 while j < L2 - 1:
                     p = q.interpolate(j); a, b = q.interpolate(j - 0.9), q.interpolate(j + 0.9); dx, dz = b.x - a.x, b.y - a.y; l = math.hypot(dx, dz) or 1; nx, nz = -dz / l, dx / l
                     if green.contains(sg.Point(p.x + nx * 0.8, p.y + nz * 0.8)): nx, nz = -nx, -nz
-                    if l > 1.7 and far(LP, p.x, p.y, 1.6) and far(B, p.x, p.y, 1.9) and j % 22 < 22 * c['benches'] and not green.contains(sg.Point(p.x + nx * 2.2, p.y + nz * 2.2)): bench(p.x, p.y, math.degrees(math.atan2(nx, nz)))
+                    if l > 1.7 and not any(q[0] < p.x < q[2] and q[1] < p.y < q[3] for q in c.get('nobench', [])) and far(LP, p.x, p.y, 1.6) and far(B, p.x, p.y, 1.9) and j % 22 < 22 * c['benches'] and not green.contains(sg.Point(p.x + nx * 2.2, p.y + nz * 2.2)): bench(p.x, p.y, math.degrees(math.atan2(nx, nz)))
                     j += 2.15
         if c.get('ring'):                      # a row of trees inside the edge
             for q in lines(O.buffer(-c.get('ringIn', 2.4)).boundary):

@@ -28,6 +28,7 @@ BackRoomLang.add({
   'Looking for a {c} near {p}.': 'Buscamos este coche cerca de {p}: {c}.',
   'Disturbance at {p}. Sending a car.': 'Jaleo en {p}. Mandamos un coche.',
   'No sign of them. Back to your beats.': 'Ni rastro. Vuelvan a su ronda.',
+  'Caller just saw it at {p}.': 'Una llamada acaba de verlo en {p}.',
   'Caller says it went past {p}, going fast.': 'Nos avisan de que ha pasado por {p} a toda velocidad.',
   'Roadblock at {p}.': 'Control en {p}.',
   'Air unit overhead.': 'Unidad aérea en posición.',

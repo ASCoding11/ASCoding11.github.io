@@ -33,8 +33,8 @@ window.SW_PREVIEW = true;
 <script>
 if (!window.SW_LOCKED) LoadScreen.open({
   game: 'slickwater', name: 'Grand Burglary', line: 'Two thieves, one debt, and all of Manhattan to take it from.',
-  art: 'load.webp', spot: '62% 50%', spotUp: '64% 50%',
-  tiny: '',
+  art: 'load.webp', spot: '80% 60%', spotUp: '98% 50%',   // the river from Brooklyn at 20:28, High; made by Light with tests/fly.html (x 2000, y 5, z 5650, yaw -83, pitch 11, fov 54)
+  tiny: 'data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASoYAA8APrVInkmnJCKhMAgA4BaJYwCsACDgtByAWFpX8DE4AP6xZlpu7wgvHLaSDeCeaYkclmbtkhuR8C8kLxkJ387XNc83IlozXuYQPRV49MVquiciQo+EZqD1C0woVH4pBZxX+YB1oE1S8nmSv68WC9WgyumCEQu5Mfb3FgVTqSgphsokdYCUABTz2gzVEZW3AAAA',
   kb: 9800, say: 'Fetching the city', steps: 2,
   keys: (function () {   // the player's own keys (Controls keeps the changed ones in slickwater:settings)
     var own = {}; try { own = (JSON.parse(localStorage.getItem('slickwater:settings')) || {}).keys || {}; } catch (e) {}
@@ -64,13 +64,14 @@ if (!window.SW_LOCKED) LoadScreen.open({
   <div id="aware"><b></b><svg viewBox="0 0 44 28" width="44" height="28"><defs><linearGradient id="awG" x1="0" y1="1" x2="0" y2="0"><stop id="awS1" offset="0" stop-color="#ffd9ae"/><stop id="awS2" offset="0" stop-color="rgba(16,21,27,.6)"/></linearGradient></defs><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z" fill="url(#awG)" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="14" r="4.4" fill="#fff"/></svg></div>
   <div id="objMark"><b></b><i></i><span></span></div>
   <div id="card" class="shade"><small></small><b></b><span></span><div id="cardMedals" data-noi18n></div></div>
+  <div id="place" class="shade"><b></b><span></span></div>
   <div id="bl"><canvas id="minimap" width="208" height="208"></canvas><div id="by"><div id="way"><i></i><b></b><span></span></div><div id="here"><b></b><span></span></div><div id="stealthTag">Sneaking</div></div></div>
   <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div><div id="clock" hidden> <small></small></div><div id="meters"></div></div>
   <div id="tr" class="shade"><div id="patrol"><div id="clues"></div><svg viewBox="0 0 84 46" width="84" height="46"><g></g></svg><b></b><small></small></div><div id="alert"><span></span><div class="pips"><i></i><i></i><i></i><i></i><i></i></div><div class="cool"><i></i></div></div><div id="purse"><b></b><small></small></div></div>
   <canvas id="speed" width="168" height="140"></canvas>
   <div id="feed"></div>
   <div id="br" class="shade"><div id="wName"></div><img id="wIcon" alt=""><div class="wrow"><div id="wThrow"><img id="wThrowI" alt=""><span id="wThrowN"></span></div><div id="wAmmo"><b id="wMag"></b><span id="wRes"></span></div></div><div id="wLoad"></div></div>
-  <div id="callout"></div><div id="prompt"></div><div id="choice" data-no-ad-refresh></div><div id="subs"></div>
+  <div id="count" data-noi18n aria-hidden="true"></div><div id="callout"></div><div id="prompt"></div><div id="choice" data-no-ad-refresh></div><div id="subs"></div>
 </div>
 <div id="ping" data-noi18n data-no-ad-refresh></div>
 <div id="hint" data-noi18n role="status"></div>
@@ -117,7 +118,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   <div><h1 class="wm" aria-label="Grand Burglary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -760 3701 1828" role="img" aria-label="Grand Burglary"><defs><mask id="gbd2" maskUnits="userSpaceOnUse" x="2184" y="-481" width="500" height="500"><circle cx="2434" cy="-231" r="241" fill="#fff"/><path d="M2469 -452L2463 -412M2503 -444L2491 -405M2536 -431L2517 -394M2566 -412L2542 -379M2592 -389L2541 -338M2615 -363L2582 -339M2634 -333L2597 -314M2647 -300L2608 -288M2655 -266L2615 -260M2658 -231L2586 -231M2655 -196L2615 -202M2647 -162L2608 -174M2634 -129L2597 -148M2615 -99L2582 -123M2592 -73L2541 -124M2566 -50L2542 -83M2536 -31L2517 -68M2503 -18L2491 -57M2469 -10L2463 -50M2434 -7L2434 -79M2399 -10L2405 -50M2365 -18L2377 -57M2332 -31L2351 -68M2302 -50L2326 -83M2276 -73L2327 -124M2253 -99L2286 -123M2234 -129L2271 -148M2221 -162L2260 -174M2213 -196L2253 -202M2210 -231L2282 -231M2213 -266L2253 -260M2221 -300L2260 -288M2234 -333L2271 -314M2253 -363L2286 -339M2276 -389L2327 -338M2302 -412L2326 -379M2332 -431L2351 -394M2365 -444L2377 -405M2399 -452L2405 -412" stroke="#000" stroke-width="13"/><circle cx="2434" cy="-231" r="120" fill="none" stroke="#000" stroke-width="12"/><path d="M2434 -380L2393 -477H2475Z" fill="#000"/></mask></defs><path class="w" fill="currentColor" d="M380 -260H581Q572 -228 555 -201Q538 -174 514 -153Q489 -132 455 -120Q421 -109 378 -109Q313 -109 262 -139Q210 -169 180 -224Q150 -278 150 -350Q150 -423 180 -476Q211 -529 263 -558Q315 -586 378 -586Q445 -586 492 -558Q538 -529 564 -483L686 -554Q654 -603 610 -638Q565 -674 508 -694Q450 -714 378 -714Q297 -714 228 -688Q159 -662 108 -614Q57 -566 28 -498Q0 -431 0 -350Q0 -269 28 -201Q55 -133 106 -84Q156 -35 224 -8Q293 19 374 19Q460 19 527 -12Q594 -43 640 -98Q685 -152 706 -223Q728 -294 725 -374H380ZM937 -460H810V0H937ZM1072 -325 1131 -435Q1117 -453 1094 -462Q1072 -471 1047 -471Q1011 -471 977 -446Q943 -420 922 -378Q901 -335 901 -280L937 -244Q937 -277 946 -300Q954 -324 971 -337Q988 -350 1012 -350Q1032 -350 1046 -344Q1059 -337 1072 -325ZM1276 -143Q1276 -163 1285 -176Q1294 -190 1313 -198Q1332 -205 1362 -205Q1399 -205 1432 -195Q1466 -185 1493 -165V-225Q1483 -237 1460 -250Q1437 -263 1404 -272Q1370 -281 1326 -281Q1240 -281 1193 -242Q1146 -203 1146 -136Q1146 -89 1168 -56Q1191 -24 1228 -7Q1265 10 1308 10Q1350 10 1388 -5Q1427 -20 1452 -50Q1476 -80 1476 -124L1460 -184Q1460 -151 1445 -128Q1430 -104 1406 -92Q1382 -79 1352 -79Q1331 -79 1314 -86Q1296 -94 1286 -108Q1276 -123 1276 -143ZM1226 -330Q1236 -337 1257 -347Q1278 -357 1307 -364Q1336 -371 1368 -371Q1389 -371 1406 -367Q1423 -363 1436 -354Q1448 -345 1454 -332Q1460 -318 1460 -299V0H1585V-326Q1585 -373 1559 -406Q1533 -438 1487 -455Q1441 -472 1382 -472Q1318 -472 1266 -454Q1214 -437 1178 -418ZM1982 -280V0H2116V-294Q2116 -377 2076 -424Q2036 -470 1954 -470Q1905 -470 1870 -450Q1836 -429 1815 -390V-460H1685V0H1815V-280Q1815 -309 1826 -330Q1837 -351 1858 -362Q1879 -374 1906 -374Q1946 -374 1964 -350Q1982 -326 1982 -280ZM2579 0V-780H2701V0ZM107 457H233Q303 457 356 438Q409 418 439 380Q469 342 469 289Q469 229 439 190Q409 151 356 132Q303 112 233 112H0V812H248Q326 812 385 791Q444 770 476 726Q509 682 509 613Q509 561 488 524Q466 487 429 464Q392 440 346 429Q299 418 248 418H107V496H235Q262 496 285 502Q308 507 326 520Q343 532 352 550Q362 569 362 595Q362 631 346 654Q329 677 300 688Q271 698 235 698H143V226H220Q267 226 294 247Q322 268 322 308Q322 334 310 353Q297 372 274 382Q251 392 220 392H107ZM733 632V352H599V646Q599 728 640 775Q680 822 762 822Q811 822 845 802Q879 781 901 742V812H1030V352H901V632Q901 661 890 682Q878 703 858 714Q837 726 809 726Q769 726 751 702Q733 677 733 632ZM1265 352H1138V812H1265ZM1400 487 1459 377Q1445 359 1422 350Q1400 341 1375 341Q1339 341 1305 366Q1271 392 1250 434Q1229 477 1229 532L1265 568Q1265 535 1274 512Q1282 488 1299 475Q1316 462 1340 462Q1360 462 1374 468Q1387 475 1400 487ZM1494 844Q1498 904 1526 950Q1555 997 1609 1022Q1663 1048 1743 1048Q1809 1048 1865 1022Q1921 997 1954 942Q1988 887 1988 802V352H1863V802Q1863 849 1846 880Q1828 911 1800 926Q1771 941 1739 941Q1704 941 1678 929Q1652 917 1637 896Q1622 874 1621 844ZM1485 578Q1485 654 1516 706Q1547 759 1598 786Q1649 813 1706 813Q1764 813 1808 786Q1853 758 1878 705Q1904 652 1904 578Q1904 503 1878 450Q1853 398 1808 370Q1764 342 1706 342Q1649 342 1598 369Q1547 396 1516 448Q1485 501 1485 578ZM1619 578Q1619 536 1636 508Q1653 479 1682 464Q1711 449 1744 449Q1766 449 1787 458Q1808 466 1826 482Q1843 498 1853 522Q1863 546 1863 578Q1863 620 1846 648Q1828 677 1800 692Q1773 706 1744 706Q1711 706 1682 691Q1653 676 1636 648Q1619 619 1619 578ZM2094 32V812H2224V32ZM2424 669Q2424 649 2433 636Q2442 622 2461 614Q2480 607 2510 607Q2547 607 2580 617Q2614 627 2641 647V587Q2631 575 2608 562Q2585 549 2552 540Q2518 531 2474 531Q2388 531 2341 570Q2294 609 2294 676Q2294 723 2316 756Q2339 788 2376 805Q2413 822 2456 822Q2498 822 2536 807Q2575 792 2600 762Q2624 732 2624 688L2608 628Q2608 661 2593 684Q2578 708 2554 720Q2530 733 2500 733Q2479 733 2462 726Q2444 718 2434 704Q2424 689 2424 669ZM2374 482Q2384 475 2405 465Q2426 455 2455 448Q2484 441 2516 441Q2537 441 2554 445Q2571 449 2584 458Q2596 467 2602 480Q2608 494 2608 513V812H2733V486Q2733 439 2707 406Q2681 374 2635 357Q2589 340 2530 340Q2466 340 2414 358Q2362 375 2326 394ZM2960 352H2833V812H2960ZM3095 487 3154 377Q3140 359 3118 350Q3095 341 3070 341Q3034 341 3000 366Q2966 392 2945 434Q2924 477 2924 532L2960 568Q2960 535 2968 512Q2977 488 2994 475Q3011 462 3035 462Q3055 462 3068 468Q3082 475 3095 487ZM3667 352H3532L3387 716L3451 718L3303 352H3159L3350 766L3234 1032H3367Z"/><circle class="w" fill="currentColor" cx="2434" cy="-231" r="241" mask="url(#gbd2)"/><path class="i" fill="#ff9a3c" d="M2434 -390L2403 -465H2465Z"/></svg></h1>
   <p>A garage, a debt and one unfinished job. Two people who haven't spoken in six years. The whole city to take it from.</p></div>
   <div class="menu">
-    <button class="btn primary" id="btnGoOn" hidden>Continue</button>
+    <button class="btn primary" id="btnGoOn" hidden>Continue</button><p id="goOnWhere" data-noi18n hidden></p>
     <button class="btn primary" id="btnPlay">New game</button>
     <button class="btn" id="btnMissions">Jobs</button>
     <button class="btn" id="btnSettings">Settings</button>
@@ -134,7 +135,8 @@ if (!window.SW_LOCKED) LoadScreen.open({
 <div class="screen" id="map" hidden><canvas id="mapView"></canvas>
   <div id="mapTop"><div><h2>Map</h2><p id="mapGoal" data-noi18n></p></div><input id="mapFind" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-noi18n><button class="btn" id="mapBack">Close</button></div>
   <div id="mapSide"><div id="mapFound" data-noi18n></div><div id="mapList" data-noi18n></div></div>
-  <div id="mapPick" data-noi18n hidden><b id="mpName"></b><div id="mpStops"></div><span id="mpMeta"></span><p id="mpLine"></p><button class="btn primary" id="mapWay"></button></div>
+  <div id="mapPick" data-noi18n hidden><img id="mpPic" alt="" hidden><b id="mpName"></b><div id="mpStops"></div><span id="mpMeta"></span><p id="mpLine"></p><ol id="mpTurns" hidden></ol><button class="btn primary" id="mapWay"></button></div>
+  <div id="mapPad" data-noi18n></div>
   <div id="mapZoom"><button class="btn" id="mapIn" aria-label="Zoom in">+</button><button class="btn" id="mapLess" aria-label="Zoom out">&minus;</button><button class="btn" id="mapYou" aria-label="Back to you"><svg viewBox="0 0 24 24"><path d="M12 4l7 16-7-4-7 4z"/></svg></button></div>
 </div>
 
@@ -142,14 +144,19 @@ if (!window.SW_LOCKED) LoadScreen.open({
   <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div>
   <div class="menu">
     <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button><button class="btn" id="pLeave">Leave the job</button>
-    <button class="btn" id="pMap">Map</button><button class="btn" id="pClothes" hidden>Clothes</button>
+    <button class="btn" id="pMap">Map</button><button class="btn" id="pClothes" hidden>Clothes</button><button class="btn" id="pCars" hidden>Your cars</button><button class="btn" id="pShop" hidden>Shop</button>
     <button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
   </div>
 </div></div>
 
-<div class="screen" id="wardrobe" hidden><div class="sheet">
-  <p id="wearWho" data-noi18n></p><h2>Clothes</h2><div id="wearRows" data-noi18n></div>
+<div class="screen dress" id="wardrobe" hidden><div class="sheet">
+  <p id="wearWho" data-noi18n></p><h2>Clothes</h2><div id="wearRows" class="wrows" data-noi18n></div>
   <div class="row"><button class="btn primary" id="wearDone">Done</button></div>
+</div></div>
+
+<div class="screen dress" id="mycars" hidden><div class="sheet">
+  <p id="carName" data-noi18n></p><h2>Your cars</h2><div id="carRows" class="wrows" data-noi18n></div><p id="carNote" data-noi18n></p>
+  <div class="row"><button class="btn primary" id="carKeep" hidden>Keep this car</button><button class="btn primary" id="carBring" hidden>Have it brought</button><button class="btn" id="carDone">Done</button><button class="btn" id="carDrop" data-noi18n hidden></button></div>
 </div></div>
 
 <div class="screen" id="results" hidden><div class="sheet">
@@ -181,6 +188,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
     <label for="sHd">On the screen</label><select id="sHd" name="hud"><option value="full">Everything</option><option value="quiet">Only what matters</option><option value="off">Nothing</option></select>
     <label class="kb" for="sHs">Size of words and signs</label><input class="kb" id="sHs" type="range" name="hudScale" min="0.8" max="1.5" step="0.05">
     <label for="sHi">Hints for new players</label><input id="sHi" type="checkbox" name="hints">
+    <label for="sNa">Names of places as you come to them</label><input id="sNa" type="checkbox" name="names">
     <label for="sMt">The small map turns with you</label><input id="sMt" type="checkbox" name="mapTurn">
     <label for="sWm">Arrows on the road</label><select id="sWm" name="wayMarks"><option value="turns">At turns</option><option value="all">All the way</option><option value="off">Off</option></select>
     <label for="sUn">Distances</label><select id="sUn" name="units"><option value="auto">Automatic</option><option value="mi">Miles</option><option value="km">Kilometres</option></select>
@@ -201,7 +209,13 @@ if (!window.SW_LOCKED) LoadScreen.open({
     <label class="tc" for="sTs">Size of the touch buttons</label><input class="tc" id="sTs" type="range" name="touchSize" min="0.85" max="1.2" step="0.05">
   </div>
   </form></div>
-  <div class="row"><button class="btn primary" id="setBack">Done</button></div>
+  <div class="row"><button class="btn primary" id="setBack">Done</button><button class="btn" id="btnCredits">Credits</button></div>
+</div></div>
+
+<div class="screen" id="credits" hidden><div class="sheet tall">
+  <h2>Credits</h2>
+  <div class="body" id="credBody" tabindex="0" data-noi18n></div>
+  <div class="row"><button class="btn primary" id="credBack">Back</button></div>
 </div></div>
 
 <div class="screen" id="controls" hidden><div class="sheet tall">
@@ -244,5 +258,6 @@ if (!window.SW_LOCKED) LoadScreen.open({
   });
 })();
 </script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="slickwater" data-name="Grand Burglary" data-items="sl-outfit sl-mask sl-paint sl-livery sl-horn" data-after="#btnControls" data-locker="#pClothes" defer></script> <!-- the shop, in the title's menu; Pause opens it too (js/locker.js) -->
 </body>
 </html>

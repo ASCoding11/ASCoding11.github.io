@@ -1,0 +1,130 @@
+# ---- things
+books|*|Dog-Eared Books|FOUR FLOORS, NO MAP|b|p|red/white/white
+books|*|Overdue Books|NEW & USED|y|p|darkgreen/gold/gold
+books|vil|Three Dead Poets|BOOKS|y|p|black/cream/red
+books|*|Spine & Dandy|BOOKSHOP|j|p|navy/white/white
+books|*|Margin Notes|BOOKSELLERS|y|c|darkgreen/white/white
+books|stm eastv vil|Forbidden Asteroid Comics|COMICS · TOYS · GAMES|u|p|yellow/red/blue
+records|*|Vinyl Countdown|RECORDS|k|n|black/orange/white
+records|vil eastv les stm|Needle & Groove|LPS · 45S|l|p|orange/black/black
+records|vil eastv les stm|Side B Records|BOUGHT & SOLD|s|p|yellow/black/red
+music|*|Ludlow Guitar Hospital|BUY · SELL · FRET|k|p|brown/yellow/yellow
+music|tsq mid|48th Street Brass & Strings|INSTRUMENTS|b|n|black/yellow/red
+music|*|Treble Makers|PIANOS|y|g|black/gold/gold
+toys|*|Hidden Harbor Toys & Games|PUZZLES|r|c|teal/white/yellow
+toys|*|Batteries Not Included|TOYS|r|c|red/yellow/white
+toys|*|Tilt & Bounce|TOYS|r|c|blue/white/yellow
+games|*|Pawn To King Four|CHESS CLUB & SHOP|y|p|black/cream/cream
+games|vil|Check & Mate Chess Parlor|PLAY 25¢ AN HOUR (IN 1972)|s|p|cream/black/red
+souvenir|*|N.Y. GIFTS & LUGGAGE|T-SHIRTS 5 FOR $25|a|b|yellow/red/blue
+souvenir|*|GIFTS|MAGNETS · SNOW GLOBES · HATS|a|n|white/red/blue
+souvenir|tsq mid|Big Apple Core Gifts|SOUVENIRS|l|b|red/white/green
+souvenir|tsq mid fidi|Greetings From Here|POSTCARDS · CAPS|p|b|blue/white/yellow
+souvenir|tsq mid|Broadway Leftovers|PLAYBILLS · POSTERS · MUGS|b|n|black/yellow/red
+gift|*|Prince Charming's Gifts|CARDS · CANDLES|t|p|white/maroon/maroon
+gift|*|Regift|THINGS|j|c|white/black/black
+gift|vil|Greenwich Lettering|CARDS · WRAP|y|p|navy/white/white
+furniture|*|Sofa So Good Enough|SOFAS|j|c|white/orange/orange
+furniture|*|Cedar & Pining|HOME|j|c|sage/white/white
+furniture|soho|Eames Dreams|MODERN FURNITURE|i|h|white/black/black
+furniture|soho nomad|Casa Troppo|MILANO|i|h|black/white/white
+furniture|*|Big Lou's Mattress Kingdom|SLEEP CHEAP|s|b|blue/yellow/yellow
+furniture|*|Futon On A Budget|SOFA BEDS|a|b|yellow/navy/red
+rugs|*|Royal Rugs|GOING OUT OF BUSINESS 31ST YEAR|f|p|maroon/gold/gold
+rugs|nomad|Tabriz & Tassel|ORIENTAL CARPETS|y|p|cream/maroon/maroon
+rugs|*|Magic Carpet Ride|WALL TO WALL|c|b|red/white/yellow
+home|*|The Dish On Dishes|KITCHENWARE|j|p|white/blue/blue
+home|*|Fishes Reddy|HOUSEWARES|r|c|red/white/white
+home|*|Tribeca Tile & Stone|BATH · KITCHEN|z|h|grey/black/black
+kitchenware home|*|Pan Handlers|COOKWARE|l|p|red/white/white
+antiques|*|Older Than You|ANTIQUES|y|p|darkgreen/gold/gold
+antiques|vil soho|Hudson & Dust|ANTIQUES|y|p|black/gold/gold
+antiques|*|Provenance Unknown|ART · ANTIQUES|z|g|maroon/gold/gold
+lighting|bow|Bowery Bright Lights|CHANDELIERS · LAMPS|c|n|black/yellow/white
+lighting|bow|New Generation Lighting & Fan|WHOLESALE|a|b|yellow/black/red
+lighting|bow|O'Watt Lighting|FIXTURES · BULBS|b|b|white/red/blue
+lighting|*|Let There Be Lamps|LIGHTING|j|h|black/cream/cream
+restaurantsupply|bow|Bowery Kitchen Kings|RESTAURANT EQUIPMENT|a|p|yellow/red/red
+restaurantsupply|bow|Everything But The Sink|SINKS ACROSS THE STREET|c|p|red/white/yellow
+restaurantsupply|bow|Balter & Batter Bakers Supply|MIXERS · OVENS · SCALES|b|p|blue/white/white
+restaurantsupply|bow|Chair Up!|TABLES · STOOLS · BOOTHS|o|p|darkgreen/yellow/yellow
+paint|*|Watching Paint Dry|PAINT · WALLPAPER|c|b|white/blue/orange
+art|*|Starving Artist Supply|PAINT · CANVAS|c|p|orange/black/white
+art|*|Pearl Diver Paints|5 FLOORS OF ART SUPPLIES|a|p|red/white/white
+frames|*|You've Been Framed|FRAMING|o|p|black/white/white
+frames|*|Chelsea Frame Of Mind|CUSTOM FRAMING|j|p|white/black/black
+gallery|chelsea|Untitled (Gallery)||i|v|white/black/black
+gallery|chelsea|Kessler Oduya||i|v|white/black/black
+gallery|chelsea|Odile Kranz||j|v|grey/black/black
+gallery|chelsea les soho|White Cubicle||j|v|white/black/black
+gallery|chelsea les soho|Hauser & Fifth||i|v|black/white/white
+gallery|*|Paint By Appointment|GALLERY|j|c|white/black/black
+gallery|*|Still Life With Rent|FINE ART|i|h|white/black/black
+gallery|les|Fuse Box Projects||b|v|white/red/red
+gallery|*|The Emperor's Canvas|CONTEMPORARY ART|i|v|white/black/black
+sports|*|Paragon-ish Sports|SINCE 1908|b|c|navy/white/red
+sports|*|Sweatpants & Ambition|ATHLETIC|c|c|black/white/white
+bikes|*|Avenue C-Sick Bikes|SALES · REPAIR|b|p|black/lime/lime
+bikes|*|Spokes & Mirrors|BICYCLES|o|p|red/white/white
+bikes|*|BIKE RENTALS|CENTRAL PARK TOURS|a|b|blue/yellow/white
+skate|*|Labour Of Love Skates|BOARDS|k|p|white/black/red
+party|*|Party On Down|BALLOONS · FAVORS|l|b|magenta/yellow/white
+thrift|*|Good Willow|THRIFT|m|c|blue/white/white
+travel|*|Anywhere But Here Travel|TICKETS · VISA|m|b|yellow/blue/red
+realestate|*|Closet With Window Realty|APARTMENTS|y|c|navy/white/white
+realestate|*|Cozy Means Small|REAL ESTATE|m|c|white/black/black
+realestate|*|Pied & Terre|RESIDENTIAL|q|h|black/white/white
+psychic|*|PSYCHIC|PALM · TAROT · 2ND FLOOR|t|n|purple/pink/yellow
+psychic|*|Madame Knows Already|READINGS $10|p|n|navy/pink/blue
+garage|*|PARK|24 HRS · ENTER|a|b|yellow/black/red
+garage|*|Sleepy Meter Parking|MAX 1 HOUR $41|c|b|blue/white/white
+garage|*|Tight Squeeze Parking|IN & OUT|c|b|yellow/red/black
+garage|*|PARKING|EARLY BIRD SPECIAL|a|b|red/white/white
+autobody|*|FLAT FIX|TIRES · BRAKES|a|p|yellow/red/black
+autobody|*|Tenth Avenue Auto Glass|INSPECTION|c|p|white/blue/red
+hotel|*|Hotel Pennsylvania 6|WE'VE MOVED|r|n|maroon/yellow/white
+hotel|*|The Knickerbocker Arms|HOTEL|z|h|black/gold/gold
+hotel|*|Hotel Halcyon|NEW YORK|i|h|black/white/white
+hotel|*|The Gansevoort Goose|HOTEL|q|h|navy/gold/gold
+hotel|*|Midtown Snug Inn|HOTEL|m|b|blue/white/white
+hotel|*|The Algernon|HOTEL|y|g|darkgreen/gold/gold
+hotel|bow les|The Late Sunrise|HOTEL · TRANSIENTS|b|n|black/red/yellow
+hotel|*|Hotel Minimal|ROOMS|j|h|white/black/black
+theatre|*|The Off-Off-Off Theatre|TONIGHT 8 PM|b|n|black/yellow/red
+theatre|vil eastv|Cherry Pit Lane|THEATRE|y|n|maroon/white/yellow
+cinema|*|Regal-ish Cinema|13 SCREENS|b|n|red/yellow/white
+comedy|vil tsq|The Comedy Basement|2 DRINK MINIMUM|b|n|black/red/yellow
+comedy|*|Laughing Stock Exchange|COMEDY|c|n|navy/yellow/white
+arcade|*|Quarter Life Arcade|GAMES|u|n|purple/blue/pink
+school|*|Little Apples Preschool|AGES 2 TO 5|r|b|white/red/green
+school|*|Broadway Bound Language School|ENGLISH · SPANISH · MANDARIN|m|b|navy/white/yellow
+school|*|Test Anxiety Prep|SAT · SHSAT|m|b|yellow/navy/navy
+church|*|IGLESIA LUZ DEL MUNDO NUEVO|DOMINGO 11 AM|z|p|white/blue/red
+church|*|Second Third Avenue Church|ALL WELCOME|z|p|cream/maroon/maroon
+church|ct can|華人基督教會|CHINESE GOSPEL CHURCH|S|p|white/red/red
+library|*|Reading Room No. 6|PUBLIC WELCOME|z|h|navy/white/white
+office|*|LOBBY||z|v|black/white/white
+office|*|SHARED DESKS & KOMBUCHA|COWORKING|m|c|black/white/yellow
+office|*|Borough Hall Annex|PERMITS · PATIENCE|o|p|white/navy/navy
+empty|*|FOR RENT|STORE · BASEMENT · CALL|a|p|white/red/red
+empty|*|RETAIL SPACE AVAILABLE|PRIME LOCATION|m|p|navy/white/white
+empty|*|SPACE FOR LEASE|2,000 SQ FT|m|p|white/black/red
+empty|*|LOST OUR LEASE|EVERYTHING MUST GO|a|p|yellow/red/red
+empty|*|COMING SOON|(SINCE LAST SPRING)|j|p|black/white/white
+butchermarket|meat|Gansevoort Veal & Lamb|WHOLESALE MEATS|b|p|white/red/red
+butchermarket|meat|Thirteenth Street Beef Trust|PURVEYORS|o|p|white/red/blue
+butchermarket|meat|Tallow & Daughters|PRIME CUTS|b|p|white/navy/red
+fish butchermarket|*|Pier Nine Seafood Co.|WHOLESALE|b|p|navy/white/white
+medical|*|Surgical Shoes & Supply|CANES · BRACES · SCRUBS|b|b|white/blue/red
+photo|*|One Hour (Or Two) Photo|FILM · DEVELOPING|r|b|yellow/red/red
+photo|*|Flatiron Camera Obscura|FILM · LENSES|b|c|black/white/white
+funeral|*|Late & Sons|FUNERAL HOME|y|g|black/gold/gold
+flagship|mid tsq fifth soho 34|Hudson Dry Goods Co.|FLAGSHIP|z|h|white/red/red
+flagship|mid tsq fifth 34|Mega-Mart Manhattan|FOUR FLOORS|c|c|red/white/white
+flagship|soho fifth|Pomme Frite Computer|COMPUTERS|j|h|white/grey/grey
+autobody|*|Meter Running Garage|TAXI REPAIRS · LEASES|b|p|yellow/black/black
+autobody|*|Hudson Bubbles Car Wash|HAND WASH · WAX|r|b|blue/white/yellow
+indian|curryhill|Gulab Jamun Junction|MITHAI · SWEETS · CHAI|Y|b|orange/white/yellow
+indian|curryhill|Basmati Blues|HALAL · TANDOOR|Y|b|darkgreen/yellow/white
+perfume wholesale|*|Sillage Village|PERFUME WHOLESALE|b|b|white/purple/magenta
+watches wholesale|*|Second Hand Second Hands|WATCHES · WHOLESALE ONLY|b|b|navy/yellow/white

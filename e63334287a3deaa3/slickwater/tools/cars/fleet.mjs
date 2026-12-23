@@ -12,5 +12,6 @@ import * as two from './kinds/two.mjs';
 import * as hero from './kinds/hero.mjs';
 import * as boats from './kinds/boats.mjs';
 import * as helis from './kinds/helis.mjs';
+import * as street from './kinds/street.mjs';
 import * as story from './kinds/story.mjs';
-export const KINDS = Object.assign({}, saloons.KINDS, suvs.KINDS, small.KINDS, big.KINDS, heavy.KINDS, two.KINDS, hero.KINDS, story.KINDS, boats.KINDS, helis.KINDS);
+export const KINDS = Object.assign({}, saloons.KINDS, suvs.KINDS, small.KINDS, big.KINDS, heavy.KINDS, two.KINDS, hero.KINDS, story.KINDS, street.KINDS, boats.KINDS, helis.KINDS);

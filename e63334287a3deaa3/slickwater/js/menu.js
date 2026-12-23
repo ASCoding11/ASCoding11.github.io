@@ -32,14 +32,16 @@
     if (el.tagName === 'SELECT') { var n = M.clamp(el.selectedIndex + d, 0, el.options.length - 1); if (n !== el.selectedIndex) { el.selectedIndex = n; el.dispatchEvent(new Event('change', { bubbles: true })); } return true; }
     if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; } return false;
   }
-  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #missionsBack, #setBack, #ctlBack, #mapBack, #pResume, #noteOk'); if (b) b.click(); }
-  var mp = { dir: '', t: 0, a: false, b: false };
+  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #carDone, #missionsBack, #credBack, #setBack, #ctlBack, #mapBack, #pResume, #noteOk'); if (b) b.click(); }
+  var mp = { dir: '', t: 0, a: false, b: false, x: false, y: false };
   function menuPad(dt) {
+    if (window.GameShop && window.GameShop.isOpen()) { var sp = RP.In.firstPad(); if (sp && sp.buttons[1] && sp.buttons[1].pressed) { mp.b = true; window.GameShop.close(); } return; }   // (the shop lies over everything: B closes it)
     if (!curScreen() || !navigator.getGamepads) return; var pads = navigator.getGamepads(), gp = null, i; for (i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) { gp = pads[i]; break; } if (!gp) return;
-    var B = function (n) { return !!(gp.buttons[n] && gp.buttons[n].pressed); }, ax = gp.axes[0] || 0, ay = gp.axes[1] || 0, dir = B(12) || ay < -0.6 ? 'u' : B(13) || ay > 0.6 ? 'd' : B(14) || ax < -0.6 ? 'l' : B(15) || ax > 0.6 ? 'r' : '', go = false;
+    var B = function (n) { return !!(gp.buttons[n] && gp.buttons[n].pressed); }, map = RP.Map && RP.Map.shown() && RP.Map.pad, ax = map ? 0 : gp.axes[0] || 0, ay = map ? 0 : gp.axes[1] || 0, dir = B(12) || ay < -0.6 ? 'u' : B(13) || ay > 0.6 ? 'd' : B(14) || ax < -0.6 ? 'l' : B(15) || ax > 0.6 ? 'r' : '', go = false;
     if (dir !== mp.dir) { mp.dir = dir; mp.t = 0.38; go = !!dir; } else if (dir) { mp.t -= dt; if (mp.t <= 0) { mp.t = 0.13; go = true; } }
-    if (go) { document.body.classList.add('padnav'); if (dir === 'u') moveFocus(-1); else if (dir === 'd') moveFocus(1); else if (!adjust(dir === 'r' ? 1 : -1)) moveFocus(dir === 'r' ? 1 : -1); }
-    var a = B(0), b = B(1); if (a && !mp.a && document.activeElement && document.activeElement !== document.body) { document.body.classList.add('padnav'); document.activeElement.click(); } if (b && !mp.b) goBack(); mp.a = a; mp.b = b;
+    if (go) { document.body.classList.add('padnav'); if (map && map(dir)) { /* the map's own list */ } else if (dir === 'u') moveFocus(-1); else if (dir === 'd') moveFocus(1); else if (!adjust(dir === 'r' ? 1 : -1)) moveFocus(dir === 'r' ? 1 : -1); }
+    var a = B(0), b = B(1), x = B(2), y = B(3); if (map) { if (x && !mp.x) { document.body.classList.add('padnav'); map('x'); } if (y && !mp.y) map('y'); if (a && !mp.a && map('a')) mp.a = a; if (b && !mp.b && map('b')) mp.b = b; } mp.x = x; mp.y = y;
+    if (a && !mp.a && document.activeElement && document.activeElement !== document.body) { document.body.classList.add('padnav'); document.activeElement.click(); } if (b && !mp.b) goBack(); mp.a = a; mp.b = b;
   }
   window.addEventListener('keydown', function (e) {
     if (!curScreen() || e.defaultPrevented) return; var el = document.activeElement, plain = !el || el === document.body || el.tagName === 'BUTTON' || el.tagName === 'A';
@@ -50,10 +52,15 @@
   // the full map: the game waits behind it, and Close goes back to where it was opened from
   var mapFrom = null;
   function openMap(from) { if (!G.running || G.over || G.loading) return; mapFrom = from; G.paused = true; Game().sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false); showScreen('map'); Game().unlock(); RP.Map.open(); }
-  function pauseText() { var o = RP.HUD.obj || {}, m = RP.Run.cur; $('pObj').textContent = o.text ? RP.again(o.text) : RP.Gps.corner(G.focus.x, G.focus.z); $('pHint').textContent = RP.again(o.sub || ''); $('pClothes').hidden = !(RP.Locker && RP.Locker.may()); $('pRestart').hidden = $('pLeave').hidden = !m; }
+  function pauseText() { var o = RP.HUD.obj || {}, m = RP.Run.cur; $('pObj').textContent = o.text ? RP.again(o.text) : RP.Gps.corner(G.focus.x, G.focus.z); $('pHint').textContent = RP.again(o.sub || ''); $('pClothes').hidden = !(RP.Locker && RP.Locker.may()); $('pCars').hidden = !(RP.MyCars && RP.MyCars.may()); $('pShop').hidden = !(RP.Locker && RP.Locker.shop()); $('pRestart').hidden = $('pLeave').hidden = !m; }
   // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
   document.addEventListener('backroom:lang', function () { offer(); listJobs(); if (G.running) pauseText(); });
-  function offer() { var on = Game().saved(); $('btnGoOn').hidden = !on; $('btnPlay').classList.toggle('primary', !on); $('btnPlay').textContent = RP.t('New game'); sure = false; }
+  function offer() { var on = Game().saved(); $('btnGoOn').hidden = !on; $('btnPlay').classList.toggle('primary', !on); $('btnPlay').textContent = RP.t('New game'); sure = false; var w = $('goOnWhere'); $('btnGoOn').after(w); $('btnPlay').classList.remove('sure'); w.textContent = on ? where() : ''; w.hidden = !on; }
+  // under Continue: who, where or in which job, how many jobs are done, the money
+  function where() {
+    var y = RP.save.you || {}, S = RP.save.story || {}, job = S.cur && RP.missions.list[S.cur.id], n = 0, all = RP.missions.order.length, z = RP.Gps.zone(y.x, y.z); for (var k in S.done || {}) if (RP.missions.list[k]) n++;
+    return [y.who === 'mara' ? 'Mara' : 'Jonah', job ? RP.t(job.title) : z && RP.t(z), RP.t('{n} of {m} jobs', { n: n, m: all }), '$' + RP.Cash.n.toLocaleString('en-US')].filter(Boolean).join(' · ');
+  }
   var sure = false;
   function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   // Jobs: the ones that have been done, to play again, and the one that waits; beside them the chosen one with what its medals ask for
@@ -80,7 +87,7 @@
   }
   function playJob() {
     var id = picked, at = id && RP.Run.place(RP.missions.list[id].at); if (!at) return; RP.Audio.init(); if (!G.running) { G.running = true; RP.Clock.set(Game().hour()); }
-    showScreen(null); G.paused = false; Game().lock(); Game().go(at, { fresh: true, then: function () { Game().sound(); RP.Run.start(id, 0); } });
+    showScreen(null); G.paused = false; Game().lock(); Game().go(at, { fresh: true, wait: RP.Run.cast(id), then: function () { Game().sound(); RP.Run.start(id, 0); } });
   }
   // the title's dial turns until the number of the line you are on stands under the mark
   var turned = 0;
@@ -89,7 +96,7 @@
     edges();
     offer(); listJobs();
     $('btnGoOn').onclick = function () { Game().play('load'); };
-    $('btnPlay').onclick = function () { if (Game().saved() && !sure) { sure = true; $('btnPlay').textContent = RP.t('Start over? Press again'); return; } Game().play('new'); };
+    $('btnPlay').onclick = function () { if (Game().saved() && !sure) { sure = true; $('btnPlay').textContent = RP.t('Start over? Press again'); $('goOnWhere').textContent = RP.t('Jobs and money go back to zero.'); $('btnPlay').after($('goOnWhere')); $('btnPlay').classList.add('sure'); return; } Game().play('new'); };
     $('btnMissions').onclick = function () { picked = null; listJobs(); showScreen('missions'); }; $('jobPlay').onclick = playJob;
     $('title').addEventListener('focusin', function (e) { dial(e.target); }); $('title').addEventListener('mouseover', function (e) { var b = e.target.closest('.menu .btn'); if (b) dial(b); }); $('title').querySelector('.menu').addEventListener('mouseleave', function () { dial(document.activeElement); }); $('missionsBack').onclick = function () { showScreen('title'); };
     $('btnSettings').onclick = function () { RP.Audio.init(); openSettings('title'); }; $('btnControls').onclick = function () { openControls('title'); };
@@ -98,6 +105,7 @@
     $('pQuit').onclick = function () { Game().keep(); Game().title(); };
     $('noteOk').onclick = function () { try { localStorage.setItem('slickwater:note', '2'); } catch (e) {} showScreen('title'); };
     if (RP.touch) { $('tPause').addEventListener('click', function () { Game().pause(true); }); $('tMap').addEventListener('click', function () { openMap(null); }); }
+    $('btnCredits').onclick = function () { RP.Credits.draw(); showScreen('credits'); $('credBody').scrollTop = 0; }; $('credBack').onclick = function () { showScreen('settings'); $('btnCredits').focus(); };
     $('setBack').onclick = function () { RP.saveSettings(); if (qWant && qWant !== RP.R.qname) { if (G.running) Game().keep(); RP.R.setQuality(qWant); return; } showScreen(setFrom); };
   }
   // the controls of the device in hand first, the others a tab away
@@ -119,7 +127,7 @@
   Mn.open = curScreen; Mn.back = goBack; Mn.pad = menuPad; Mn.map = openMap; Mn.pauseText = pauseText; Mn.offer = offer; Mn.build = buildMenus;
   // a list that goes on below its edge says so (the class fades it out there)
   function goesOn(el) { el.classList.toggle('more', el.scrollHeight - el.clientHeight - el.scrollTop > 6); }
-  function edges() { document.querySelectorAll('.sheet.tall>.body, #wearRows').forEach(function (el) { var f = function () { goesOn(el); }; el.addEventListener('scroll', f, { passive: true }); new ResizeObserver(f).observe(el); new MutationObserver(f).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }); }
+  function edges() { document.querySelectorAll('.sheet.tall>.body, .wrows').forEach(function (el) { var f = function () { goesOn(el); }; el.addEventListener('scroll', f, { passive: true }); new ResizeObserver(f).observe(el); new MutationObserver(f).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }); }
   // a finished job's medals, for the card in the street: what each is called, and whether you have it
   Mn.medals = function (id) { return ((RP.missions.list[id] || {}).medals || []).map(function (m) { return '<span' + (wonOf(id, m) ? ' class="on"' : '') + '>' + medal(wonOf(id, m)) + esc(RP.t(m.text).split(': ')[0]) + '</span>'; }).join(''); };
 
