@@ -117,7 +117,8 @@
 
   // ------------------------------------------------------------------ shops.bin: tiles[key] = { q: DataView, o: where its fronts begin, n }
   var tiles = null, head = null, view = null, U = S.U = { tShop: { value: null }, tSigns: { value: null } };
-  S.data = function () { return head; };
+  S.head = function () { return head; }; S.rnd = rnd; S.hex = hex;
+  S.every = function (fn) { for (var k in tiles) tiles[k].f.forEach(function (f) { f.shops.forEach(function (s) { fn(f, s); }); }); };   // all of them
   function front(t) {   // a tile's fronts, with every shop's place, width and dice: once a tile, from the bytes
     var o = t.o, n = t.n, i, j, l = [];
     for (i = 0; i < n; i++) {
