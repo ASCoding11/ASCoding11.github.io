@@ -113,6 +113,16 @@
   }
   S.land = function (x, z) { var i = Math.floor((x - X0) / PX), j = Math.floor((z - Z0) / PX); return !!(MASK && i >= 0 && j >= 0 && i < NX && j < NZ && MASK[j * NX + i]); };
 
+  // how the water leans at p: sl, the slope of the waves seen one by one; spread, of those too small to see; crest, how high (also for the lamps' streaks, night.js)
+  S.SLOPE = [
+    '  float spread = 0.0012; vec2 sl = vec2(0.0); vec4 w;',
+    '  w = texture2D(tWave, p * 0.0117 + uTime * vec2(-0.0031, -0.0062)); sl += w.xy * 0.034; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0012; float crest = w.a;',
+    '  w = texture2D(tWave, vec2(p.y, -p.x) * 0.043 + uTime * vec2(-0.017, 0.006)); sl += vec2(-w.y, w.x) * 0.052; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0027;',
+    '  #ifdef SEA_FINE',
+    '  w = texture2D(tWave, p.yx * 0.19 + uTime * vec2(-0.041, -0.052)); sl += w.yx * 0.062; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0038;',
+    '  #else', '  spread += 0.0038;', '  #endif'
+  ].join('\n');
+
   S.build = function () {
     var q = R.q.sea, seg = q === 2 ? 200 : q === 1 ? 140 : 12, g = new T.PlaneGeometry(2, 2, seg, seg), INNER = 420, OUTER = 9000, gi; g.rotateX(-Math.PI / 2);   // fine under the camera, out past the horizon
     var gp = g.attributes.position; for (gi = 0; gi < gp.count; gi++) { var ux = gp.getX(gi), uz = gp.getZ(gi); gp.setX(gi, ux * INNER + Math.pow(Math.abs(ux), 4) * ux * (OUTER - INNER)); gp.setZ(gi, uz * INNER + Math.pow(Math.abs(uz), 4) * uz * (OUTER - INNER)); }
@@ -121,7 +131,7 @@
     if (RP.Sky.roomU) u.uRooms = RP.Sky.roomU;
     var wv = WAVES.map(function (w) { return 'vec4(' + w.map(function (n) { return n.toFixed(3); }).join(',') + ')'; });
     S.mat = new T.ShaderMaterial({
-      uniforms: u, fog: true, defines: Object.assign({ MIRROR_N: q > 1 ? 6 : 4, MIRROR_K: q > 1 ? '1.9' : '2.5' }, q > 0 ? { SEA_FINE: '' } : {}),
+      uniforms: u, fog: true, defines: Object.assign({ MIRROR_N: q > 1 ? 8 : 6, MIRROR_K: q > 1 ? '1.8' : '2.2' }, q > 0 ? { SEA_FINE: '' } : {}),
       vertexShader: [
         'uniform float uTime; uniform float uSwell; varying vec3 vW; varying float vH;', '#include <fog_pars_vertex>', 'const vec4 WV[4] = vec4[4](' + wv.join(',') + ');',
         'void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vec3 p = w.xyz; float h = 0.0;',
@@ -140,12 +150,7 @@
         '    if (uNK.x > 0.0) { float w = max(length(dFdx(p)), length(dFdy(p))); vec2 c = floor(p / 27.0), d = p - (c + 0.5) * 27.0 - (fract(sin(vec2(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)))) * 4375.85) - 0.5) * 11.0; float k = mix(2.6 * exp(-dot(d, d) / 90.0) + 0.35, 1.0, smoothstep(5.0, 16.0, w)); lt += cityLamps(vec3(p.x, 0.0, p.y), vec3(0.0, 1.0, 0.0)) * mix(0.25, 1.0, street) * (1.0 - 0.85 * park) * k; }',
         '    gl_FragColor = vec4(g * lt, 1.0); }',
         '  else {',
-        '  float spread = 0.0012; vec2 sl = vec2(0.0); vec4 w;',
-        '  w = texture2D(tWave, p * 0.0117 + uTime * vec2(-0.0031, -0.0062)); sl += w.xy * 0.034; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0012; float crest = w.a;',
-        '  w = texture2D(tWave, vec2(p.y, -p.x) * 0.043 + uTime * vec2(-0.017, 0.006)); sl += vec2(-w.y, w.x) * 0.052; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0027;',
-        '  #ifdef SEA_FINE',
-        '  w = texture2D(tWave, p.yx * 0.19 + uTime * vec2(-0.041, -0.052)); sl += w.yx * 0.062; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0038;',
-        '  #else', '  spread += 0.0038;', '  #endif',
+        S.SLOPE,
         '  float wk = 0.0; if (uWake.w > 0.0) { vec2 q = (p - uWake.xy) / uWake.z + 0.5; if (q.x > 0.002 && q.x < 0.996 && q.y > 0.002 && q.y < 0.996) { vec4 c = texture2D(tWake, q); wk = c.r; sl += (vec2(texture2D(tWake, q + vec2(0.002, 0.0)).g, texture2D(tWake, q + vec2(0.0, 0.002)).g) - c.g) * 1.3; } }',
         '  vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y)); float rough = sqrt(spread);',
         '  vec3 Nv = normalize(N + vec3(V.x, 0.0, V.z) * rough * 1.1 * (1.0 - V.y)); float cv = max(dot(Nv, V), 0.02), fres = 0.02 + 0.98 * pow(1.0 - cv, 5.0 * exp(-2.0 * rough)) / (1.0 + 16.0 * pow(rough, 1.5));',
@@ -160,7 +165,7 @@
         '  if (wk > 0.01) { vec2 o = p + texture2D(tWave, p * 0.11).xy * 0.16; float n = min(net(o * 1.15), 0.06 + net(o * 2.9) * 0.8), op = wk * 0.62; n = (1.0 - smoothstep(op * 0.45, op + 0.07, n)) * smoothstep(0.01, 0.22, wk);',
         '    col = mix(col, lit * vec3(0.06, 0.12, 0.11), smoothstep(0.0, 0.8, wk) * 0.6); col = mix(col, lit * (0.42 + 0.20 * smoothstep(0.0, 0.55, net(o * 0.62 + 7.3)) + 0.10 * smoothstep(0.0, 0.5, net(o * 2.3 + 3.1))), n * 0.92); }',
         '  gl_FragColor = vec4(col, 1.0); }',
-        '#include <tonemapping_fragment>', '#include <colorspace_fragment>', '#include <fog_fragment>', '}'].join('\n')
+        '#include <tonemapping_fragment>', '#include <colorspace_fragment>', '#include <fog_fragment>', '  gl_FragColor.rgb = mix(gl_FragColor.rgb, hazeAt(-V), smoothstep(3500.0, 8600.0, dist)); }'].join('\n')
     });
     S.mat.name = 'river'; S.step = INNER * 2 / seg; var m = S.mesh = new T.Mesh(g, S.mat); m.frustumCulled = false; m.renderOrder = 2; m.position.y = RP.City.SEA; R.scene.add(m);   // (last of the solid things: most of it is under the city and never drawn)
   };
