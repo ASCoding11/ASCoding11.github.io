@@ -43,7 +43,7 @@
       [['bastionsix', -23, 1.3], ['bastionown', -5.6, 1.2], ['poundwarn', -36, 1.1], ['poundwarn', -1.6, 1.1]].forEach(function (p) { L.sign(p[0], p[1], 1.0, 8.88, p[2], 0, PI); var a = L.at(p[1], 9); L.hang(F1.filter(function (q) { return Math.hypot(q.b.x - a.x, q.b.z - a.z) < q.len * 0.51; })[0]); });
       // the canopy: its van is the mission's own
       L.slab('patchy', -14, 38, 7, 9, 0, { c: '#8b8d8c', wear: 0.2, y: 0.014 }); L.add('vanroof', -14, 38, 0); [-3.4, 3.4].forEach(function (x) { [-4.1, 0, 4.1].forEach(function (z) { L.solid({ x: -14 + x, z: 38 + z, hx: 0.17, hz: 0.17, y1: 3.9, mat: 'metal' }); }); }); L.solid({ x: -14, z: 38, hx: 3.65, hz: 4.55, y0: 3.8, y1: 4.12, mat: 'metal' });
-      [[-11.2, 41.9], [-16.8, 41.9]].forEach(function (p) { L.line(p[0], 34, p[0], 42.2, 0.1, { c: '#d9a92b', wear: 0.4 }); }); L.lamp(-14, 36, 0, 0, 3.7, 9, 0.9); L.lamp(-14, 40.5, 0, 0, 3.7, 8, 0.7);
+      [[-11.2, 41.9], [-16.8, 41.9]].forEach(function (p) { L.line(p[0], 34, p[0], 42.2, 0.1, { c: '#d9a92b', wear: 0.4 }); }); L.lamp(-14, 36, 0, 0, 3.7, 9, 0.9, true); L.lamp(-14, 40.5, 0, 0, 3.7, 8, 0.7, true);
       // Bastion's own cars along the east fence
       for (i = 0; i < 9; i++) { var z = 20 + i * 3.5; L.line(-42.6, z - 1.75, -37.2, z - 1.75, 0.1, { c: '#d8d3c2', wear: 0.5 }); if (i === 3 || i === 7) continue; L.car(i % 3 === 2 ? 'pickup' : i === 5 ? 'saloon' : 'van', -39.9, z, HP + (L.rnd() - 0.5) * 0.07, i === 5 ? '#2b2d30' : i % 2 ? '#c9ccce' : '#e4e6e8'); }
       // what you hide behind: from the hole to the canopy, and from the shed's gap to it
