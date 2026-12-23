@@ -39,7 +39,7 @@
     const sun = h => h - P.noon;   // from the clock on the wall to the sun's own time
     const url = s => P.dir + s;
     (async () => {
-      W = new EX.World({ canvas: view, quality: Q, dir: P.dir, three: EX.three, sets: (P.sets || []).map(url), lat: P.lat, hours: sun(ui.hours), decl: season.decl, season: season.id, paint: P.paint, prepare: P.prepare });
+      W = new EX.World({ canvas: view, quality: Q, dir: P.dir, three: EX.three, sets: (P.sets || []).map(url), lat: P.lat, hours: sun(ui.hours), decl: season.decl, season: season.id, paint: P.paint, prepare: P.prepare, place: P });
       await W.load(f => { bar.style.transform = `scaleX(${f.toFixed(3)})`; });
       A = new EX.Walk(W, stage, { stick: $('#stick'), knob: $('#knob'), onStep: (x, y, run) => snd.step(W.surface(x, y), run), onFly }); A.sens = set.sens; A.fov = set.fov; A.still = !set.sway;
       fit(); bar.style.transform = 'scaleX(.92)'; await new Promise(r => setTimeout(r, 30));

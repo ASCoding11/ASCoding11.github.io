@@ -175,9 +175,9 @@ print('ways',len(ways),'steps',len(steps),'passages',[(out[o].get('n'),out[o]['s
 for o,a,b in passes:
     if out[o]['s'] not in T.NOPASS: out[o].setdefault('ps',[]).append([*a,*b])
 for w in getattr(T,'WAYS',[]): ways.append(w)
-# areas
-areas=[]
-AR=dict(pitch='turf',grass='grass',park='grass',parking='asphalt',plaza='paved',pedestrian='paved',garden='bed',track='track',playground='bark',swimming_pool='water',pond='water',water='water',fountain='water',shrubbery='bed',bunker='sand',sand='sand',wood='wood',scrub='wood',construction='dirt',basin='water',reservoir='water',bridge=None)
+# areas; open water that a place's table gives a level to lies flat there, and the ground is shaped to meet it (below)
+areas=[]; big=[]
+AR=dict(pitch='turf',grass='grass',park='grass',parking='asphalt',plaza='paved',pedestrian='paved',garden='bed',track='track',playground='bark',swimming_pool='water',pond='water',water='water',river='water',reflecting_pool='water',fountain='water',shrubbery='bed',bunker='sand',sand='sand',wood='wood',scrub='wood',construction='dirt',basin='water',reservoir='water',bridge=None)
 for typ in('land_use','infrastructure','land','water'):
     for s in load(pl,typ):
         k=AR.get(s['class']); g=s['g']
@@ -185,7 +185,9 @@ for typ in('land_use','infrastructure','land','water'):
         g=g.buffer(0).intersection(Wb)
         for q in getattr(g,'geoms',[g]):
             if q.geom_type!='Polygon' or q.area<4: continue
+            if k=='water' and any(q.buffer(-0.5).contains(Point(x,y)) for x,y in getattr(T,'DRY',[])): continue
             q=q.simplify(0.25); areas.append(['grass' if k=='bed' and q.area>260 else k,[ [[R1(x),R1(y)] for x,y in rr.coords[:-1]] for rr in [q.exterior,*q.interiors]]])
+            if k=='water' and hasattr(T,'LEVEL'): z=T.LEVEL(q,ground,Z0); up=isinstance(z,tuple); z=z[0] if up else z; areas[-1]+=[R2(z)] if z is not None else []; big.append((q,z)) if z is not None and not up else None   # (level,) stands for a raised basin: the ground stays as it is
 areas=[a for i,a in enumerate(areas) if a not in areas[:i]]+T.AREAS   # some ponds are listed twice
 pts=[]
 for s in load(pl,'infrastructure'):
@@ -215,7 +217,21 @@ print([ (e.get('n'),[(t['h'],t['k']) for t in e['tw']]) for e in out if 'tw' in 
 # ground: 2 m grid, centimetres, row by row from the north, each number the change from the one before
 gs=2.0; nx=int((X1-X0)/gs)+1; ny=int((Y1-Y0)/gs)+1
 gx,gy=np.meshgrid(X0+np.arange(nx)*gs,Y1-np.arange(ny)*gs); smooth=nd.gaussian_filter(dem,1.0)
-Z=nd.map_coordinates(smooth,[(by1-gy)-0.5,(gx-bx0)-0.5],order=1,mode='nearest')-Z0; q=np.round(Z*100).astype(np.int32)
+Z=nd.map_coordinates(smooth,[(by1-gy)-0.5,(gx-bx0)-0.5],order=1,mode='nearest')-Z0
+def dist_in(g,P):   # metres inside (+) or outside (-) an outline, for the points of the grid near it
+    import shapely; shapely.prepare(g); d=shapely.distance(P,g.boundary); return np.where(shapely.contains(g,P),d,-d)
+import shapely
+def near_(g,m): x0,y0,x1,y1=g.bounds; return np.nonzero((gx>x0-m)&(gx<x1+m)&(gy>y0-m)&(gy<y1+m))
+for ring_,how in getattr(T,'FLAT',[]):   # building sites and the like: smoothed over, from the ground round them, or laid level
+    g=Polygon(ring_); I=near_(g,0); P=shapely.points(gx[I],gy[I]); m=shapely.contains(g,P); J=(I[0][m],I[1][m])
+    if how is not None: Z[J]=how(gx[J],gy[J],Z[J]) if callable(how) else how; continue
+    b_=np.array(g.buffer(2).exterior.segmentize(4).coords); h_=ground(b_[:,0],b_[:,1])-Z0; w=1/((gx[J][:,None]-b_[:,0])**2+(gy[J][:,None]-b_[:,1])**2)**1.5; Z[J]=(w*h_).sum(1)/w.sum(1)
+for pts,side,deep,foot in getattr(T,'RETAIN',{}).values():   # walls that hold up a bank (built in landmarks.js): the ground is let down to the wall's foot, from a little in front of it to `deep` metres behind it, and the wall's own cap covers the gap
+    l=LineString(pts); I=near_(l.buffer(deep+1),0); P=np.stack([gx[I],gy[I]],1); s_=shapely.line_locate_point(l,shapely.points(P)); a_=shapely.get_coordinates(shapely.line_interpolate_point(l,np.maximum(s_-0.05,0))); b_=shapely.get_coordinates(shapely.line_interpolate_point(l,np.minimum(s_+0.05,l.length))); t_=b_-a_; t_/=np.linalg.norm(t_,axis=1,keepdims=True)+1e-9; n_=np.stack([-t_[:,1],t_[:,0]],1)*side; q_=(a_+b_)/2; d_=((P-q_)*n_).sum(1); off=np.abs(((P-q_)*t_).sum(1)); m=(d_>-1.7)&(d_<deep)&(off<0.6)
+    J=(I[0][m],I[1][m]); Z[J]=(ground(q_[m,0]-n_[m,0]*3.2,q_[m,1]-n_[m,1]*3.2)-Z0) if foot is None else foot
+for g,z in big:
+    I=near_(g,8); d=dist_in(g,shapely.points(gx[I],gy[I])); h_=Z[I]; Z[I]=np.where(d>0,z-np.minimum(d*0.7,1.4),np.where(d>-6,np.clip(h_,z+np.minimum(-d*0.15,0.25),np.maximum(z+0.3,z-d*0.9)),h_))
+q=np.round(Z*100).astype(np.int32)
 dl=np.diff(np.concatenate([np.zeros((ny,1),int),q],1),axis=1); dl[:,0]=np.diff(np.concatenate([[0],q[:,0]])); assert abs(dl).max()<32767
 # sky seen from the ground on a 4 m grid (0-255)
 f=4; Dm=nd.maximum_filter(np.where(nd.binary_dilation(np.zeros_like(D,bool)),0,D),3)[::4,::4]; tz=nd.zoom(dem,2,order=1)[:H,:W][::4,::4]; full=np.clip(D,0,70)
@@ -233,7 +249,7 @@ svf/=16; mx,my=int((X1-X0)/4)+1,int((Y1-Y0)/4)+1
 gx,gy=np.meshgrid(X0+np.arange(mx)*4.0,Y1-np.arange(my)*4.0)
 sky=nd.map_coordinates(nd.gaussian_filter(svf,0.7),[(by1-gy)/csz-0.5,(gx-bx0)/csz-0.5],order=1,mode='nearest'); sky8=np.clip(np.round(sky*255),0,255).astype(np.uint8)
 open(f'{outdir}/ground.bin','wb').write(gzip.compress(dl.astype('<i2').tobytes(),9)); open(f'{outdir}/sky.bin','wb').write(gzip.compress(sky8.tobytes(),9))
-doc=dict(world=[X0,X1,Y0,Y1],grid=[nx,ny,gs],sky=[mx,my,4],buildings=out,ways=ways,steps=steps,areas=areas,points=pts,trees=[v for t in tr for v in t],shrubs=[v for t in shr for v in t])
+doc=dict(**(T.EXTRA(load) if hasattr(T,'EXTRA') else {}),world=[X0,X1,Y0,Y1],grid=[nx,ny,gs],sky=[mx,my,4],buildings=out,ways=ways,steps=steps,areas=areas,points=pts,trees=[v for t in tr for v in t],shrubs=[v for t in shr for v in t])
 js=json.dumps(doc,separators=(',',':'),ensure_ascii=False); open(f'{outdir}/place.json','w').write(js)
 import os
 print('place.json',len(js)//1024,'KB gz',len(gzip.compress(js.encode()))//1024,'ground',os.path.getsize(f'{outdir}/ground.bin')//1024,'sky',os.path.getsize(f'{outdir}/sky.bin')//1024)

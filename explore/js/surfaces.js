@@ -55,7 +55,8 @@
 
 
   // metres covered by one repeat of each surface
-  S.SIZES = { leaves: 3.1, glass: 0.9, pane: 1.2, lime: 2.4, trim: 1.6, sand: 2.5, schist: 2.2, slate: 2.4, tile: 2.4, lead: 1.5, wood: 1.2, paint: 1.0, iron: 1.0, bronze: 1.0, gold: 1.0, lawn: 5.0, pathC: 3.0, pathB: 2.6, bark: 1.5, brick: 1.6, brown: 2.4, concrete: 3.6, marble: 2.4, stucco: 2.6, clap: 1.6, shingle: 2.4, gravel: 2.0, granite: 3.0, panel: 3.0, asphalt: 4.0, mulch: 2.4, turf: 4.0, pave: 1.8 };
+  S.SIZES = { leaves: 3.1, glass: 0.9, pane: 1.2, lime: 2.4, trim: 1.6, sand: 2.5, schist: 2.2, slate: 2.4, tile: 2.4, lead: 1.5, wood: 1.2, paint: 1.0, iron: 1.0, bronze: 1.0, gold: 1.0, lawn: 5.0, pathC: 3.0, pathB: 2.6, bark: 1.5, brick: 1.6, brown: 2.4, concrete: 3.6, marble: 2.4, stucco: 2.6, clap: 1.6, shingle: 2.4, gravel: 2.0, granite: 3.0, panel: 3.0, asphalt: 4.0, mulch: 2.4, turf: 4.0, pave: 1.8,
+    yule: 6.4, smooth: 3.2, black: 1.6, names: 1.016, lattice: 3.0, rubble: 3.0, pale: 3.0, steel: 1.2 };
 
   // one entry per surface
   const SURF = {
@@ -225,6 +226,43 @@
       '  s.h = m * 0.0022 + gr * 0.0004; vec3 c = lin(vec3(0.83, 0.82, 0.79)) * (0.88 + 0.18 * n); c = mix(c, lin(vec3(0.60, 0.61, 0.62)), smoothstep(0.72, 0.92, v) * 0.35); c *= 1.0 - smoothstep(0.5, 0.86, st) * 0.09;',
       '  s.col = c * mix(0.7, 1.0, m); s.rough = 0.56 + 0.2 * gr; s.metal = 0.0; s.ao = mix(0.7, 1.0, m); return s; }'
     ],
+    // for places that ask for them (surfaces in place.js): a temple's great marble blocks, marble without a joint, polished
+    // black granite plain and engraved with row on row of names (only their look, no real ones), and a pierced bronze screen
+    yule: [
+      'Surf surf(vec2 uv){ Surf s; vec2 ed, sz; vec3 b = blocks(uv, 6.0, 3.0, 0.5, 0.0, ed, sz); float jd = min(ed.x, ed.y) * SIZE, m = smoothstep(0.0025, 0.007, jd), n = fbm(uv * 7.0 + b.z * 13.0, vec2(7.0)), v = ridge(vec2(uv.x * 6.0 + b.z * 7.0, uv.y * 9.0), vec2(6.0, 9.0)), gr = fbm(uv * 120.0, vec2(120.0)), st = fbm(uv * vec2(40.0, 3.0) + 9.0, vec2(40.0, 3.0)), lo = fbm(uv * 2.0 + 4.0, vec2(2.0));',
+      '  s.h = m * 0.004 + gr * 0.0005 + (b.z - 0.5) * 0.0012; vec3 c = lin(vec3(0.845, 0.835, 0.81)) * (0.88 + 0.16 * n) * (0.95 + 0.1 * b.z) * (0.92 + 0.16 * lo); c = mix(c, lin(vec3(0.62, 0.62, 0.61)), smoothstep(0.76, 0.95, v) * 0.28); c *= 1.0 - smoothstep(0.5, 0.86, st) * 0.07;',
+      '  s.col = c * mix(0.62, 1.0, m); s.rough = 0.72 + 0.16 * gr; s.metal = 0.0; s.ao = mix(0.7, 1.0, m); return s; }'
+    ],
+    smooth: [
+      'Surf surf(vec2 uv){ Surf s; float n = fbm(uv * 4.0, vec2(4.0)), v = ridge(vec2(uv.x * 3.0, uv.y * 4.0) + 2.0, vec2(3.0, 4.0)), gr = fbm(uv * 220.0, vec2(220.0)), st = fbm(uv * vec2(26.0, 2.0) + 5.0, vec2(26.0, 2.0)); s.h = gr * 0.0004;',
+      '  vec3 c = lin(vec3(0.85, 0.84, 0.815)) * (0.9 + 0.15 * n) * (0.97 + 0.06 * gr); c = mix(c, lin(vec3(0.66, 0.66, 0.66)), smoothstep(0.80, 0.96, v) * 0.22); c *= 1.0 - smoothstep(0.55, 0.9, st) * 0.07; s.col = c; s.rough = 0.55 + 0.16 * gr; s.metal = 0.0; s.ao = 1.0; return s; }'
+    ],
+    black: [
+      'Surf surf(vec2 uv){ Surf s; float sp = vn(uv * 500.0, vec2(500.0)), n = fbm(uv * 3.0, vec2(3.0)); s.h = n * 0.0004; vec3 c = vec3(0.0125, 0.0132, 0.0145) * (0.8 + 0.5 * n) + vec3(0.03) * smoothstep(0.8, 0.95, sp); s.col = c; s.rough = 0.10 + 0.05 * n; s.metal = 0.0; s.ao = 1.0; return s; }'
+    ],
+    names: [
+      'Surf surf(vec2 uv){ Surf s; float sp = vn(uv * 320.0, vec2(320.0)); vec3 c = vec3(0.0125, 0.0132, 0.0145) + vec3(0.02) * smoothstep(0.8, 0.95, sp); s.rough = 0.12; float R = 42.0, y = uv.y * R, r = floor(y), f = fract(y), x = uv.x * 78.0 + h21(vec2(r, 5.0)) * 9.0, id = floor(x);',
+      '  float g1 = floor((id + h21(vec2(r, 9.0)) * 15.0) / 15.0), word = step(0.07, h21(vec2(mod(id, 78.0), r + 40.0))) * step(1.5, mod(id + floor(h21(vec2(r, 9.0)) * 15.0), 15.0)); vec2 q = vec2(fract(x), (f - 0.2) / 0.56); float k = h21(vec2(mod(id, 78.0) * 3.0, r + 7.0)), k2 = h21(vec2(mod(id, 78.0) * 5.0, r + 17.0));',
+      '  float stem = step(abs(q.x - 0.26), 0.1), bar = step(abs(q.y - (k < 0.3 ? 0.92 : k < 0.6 ? 0.5 : 0.08)), 0.1) * step(0.16, q.x) * step(q.x, 0.8), st2 = step(abs(q.x - 0.72), 0.1) * step(0.45, k2), dg = step(abs(q.x - mix(0.26, 0.72, q.y)), 0.11) * step(k2, 0.3); float a = clamp(max(max(stem, bar), max(st2, dg)), 0.0, 1.0) * step(0.0, q.y) * step(q.y, 1.0) * word;',
+      '  float pj = min(uv.x, 1.0 - uv.x) * SIZE; a *= step(0.03, pj); float j = smoothstep(0.0008, 0.0022, pj); s.col = mix(c, lin(vec3(0.52, 0.52, 0.51)), a * 0.85) * mix(0.3, 1.0, j); s.rough = mix(s.rough, 0.85, a); s.h = -a * 0.0004 + j * 0.0008; s.metal = 0.0; s.ao = 1.0; return s; }'
+    ],
+    pale: [   // pale granite, a touch of pink in it, in big slabs
+      'Surf surf(vec2 uv){ Surf s; vec2 ed, sz; vec3 b = blocks(uv, 4.0, 2.0, 0.0, 0.0, ed, sz); float jd = min(ed.x, ed.y) * SIZE, m = smoothstep(0.002, 0.006, jd), sp = fbm3(uv * 150.0, vec2(150.0)), sp2 = fbm3(uv * 110.0 + 9.0, vec2(110.0)), n = fbm(uv * 4.0 + b.z * 5.0, vec2(4.0)), st = fbm(uv * vec2(9.0, 7.0) + 3.0, vec2(9.0, 7.0));',
+      '  s.h = m * 0.0035 + sp * 0.0004; vec3 c = lin(vec3(0.735, 0.695, 0.665)); c = mix(c, lin(vec3(0.84, 0.81, 0.79)), smoothstep(0.5, 0.8, sp) * 0.6); c = mix(c, lin(vec3(0.42, 0.39, 0.385)), smoothstep(0.62, 0.8, sp2) * 0.42); c *= (0.86 + 0.24 * n) * (0.93 + 0.13 * b.z) * mix(0.55, 1.0, m); c *= 1.0 - smoothstep(0.52, 0.85, st) * 0.14;',
+      '  s.col = c; s.rough = 0.80 + 0.12 * sp; s.metal = 0.0; s.ao = mix(0.65, 1.0, m); return s; }'
+    ],
+    steel: [   // cast steel, left out in the weather
+      'Surf surf(vec2 uv){ Surf s; float n = fbm(uv * 5.0, vec2(5.0)), gr = fbm(uv * 60.0, vec2(60.0)), st = fbm(uv * vec2(16.0, 2.0) + 3.0, vec2(16.0, 2.0)); s.h = gr * 0.0012 + n * 0.0006; s.col = vec3(0.50, 0.51, 0.52) * (0.78 + 0.34 * n) * (0.9 + 0.2 * gr) * (1.0 - 0.3 * smoothstep(0.5, 0.85, st)); s.rough = 0.46 + 0.2 * gr; s.metal = 0.72; s.ao = 0.8 + 0.2 * gr; return s; }'
+    ],
+    lattice: [
+      'float leafy(vec2 p, vec2 per){ vec2 i = floor(p), f = fract(p) - 0.5; float a = (h21(mod(i, per)) - 0.5) * 1.2 + 0.785; f = mat2(cos(a), -sin(a), sin(a), cos(a)) * f; return smoothstep(0.46, 0.30, length(f * vec2(1.0, 1.9))); }',
+      'Surf surf(vec2 uv){ Surf s; vec2 g = fract(uv * vec2(2.0, 2.0)), e2 = min(g, 1.0 - g) * SIZE / 2.0; float fr = 1.0 - smoothstep(0.028, 0.040, min(e2.x, e2.y)); float a = leafy(uv * vec2(18.0, 14.0), vec2(18.0, 14.0)), b = leafy(uv * vec2(14.0, 18.0) + 0.5, vec2(14.0, 18.0)), rg = 1.0 - smoothstep(0.03, 0.055, abs(length((g - 0.5) * vec2(1.0, 1.0)) - 0.30)), v = smoothstep(0.10, 0.04, abs(fract(g.x * 4.0 + sin(g.y * 12.566) * 0.35) - 0.5) - 0.02);',
+      '  float solid = clamp(max(max(a, b * 0.95), max(fr, max(rg, v * 0.9))), 0.0, 1.0), n = fbm(uv * 6.0, vec2(6.0)); s.h = solid * 0.012; vec3 c = lin(vec3(0.52, 0.375, 0.25)) * (0.8 + 0.4 * n); s.col = mix(vec3(0.012, 0.010, 0.009), c, solid); s.rough = mix(0.9, 0.42 + 0.14 * n, solid); s.metal = 0.55 * solid; s.ao = mix(0.35, 1.0, solid); return s; }'
+    ],
+    rubble: [
+      'Surf surf(vec2 uv){ Surf s; float a = fbm(uv * 6.0, vec2(6.0)), r1 = ridge(uv * vec2(5.0, 3.0), vec2(5.0, 3.0)), r2 = ridge(uv * vec2(14.0, 9.0) + 3.0, vec2(14.0, 9.0)), gr = vn(uv * 420.0, vec2(420.0)), sp = vn(uv * 300.0 + 9.0, vec2(300.0)); s.h = r1 * 0.05 + r2 * 0.018 + a * 0.02 + gr * 0.0012;',
+      '  vec3 c = mix(lin(vec3(0.72, 0.665, 0.60)), lin(vec3(0.83, 0.79, 0.73)), a) * (0.86 + 0.2 * gr) * (0.80 + 0.24 * r1); c = mix(c, lin(vec3(0.52, 0.47, 0.43)), smoothstep(0.82, 0.95, sp) * 0.5); s.col = c; s.rough = 0.9; s.metal = 0.0; s.ao = 0.72 + 0.28 * r1; return s; }'
+    ],
     stucco: [
       'Surf surf(vec2 uv){ Surf s; float n = fbm(uv * 4.0, vec2(4.0)), gr = fbm(uv * 160.0, vec2(160.0)), l = fbm(uv * 34.0, vec2(34.0)), st = fbm(uv * vec2(20.0, 2.0) + 2.0, vec2(20.0, 2.0)); s.h = gr * 0.0022 + l * 0.0018 + n * 0.001;',
       '  vec3 c = lin(vec3(0.86, 0.84, 0.79)) * (0.86 + 0.24 * n) * (0.92 + 0.14 * gr); c *= 1.0 - smoothstep(0.52, 0.85, st) * 0.15; s.col = c; s.rough = 0.93; s.metal = 0.0; s.ao = 0.85 + 0.15 * l; return s; }'
@@ -366,6 +404,10 @@
     aggregate:   { wall: 'concrete', roof: 'gravel', bay: 7.2, gf: 5.8, fh: 5.0, tint: [0.72, 0.66, 0.60], trim: [1, 1, 1], win: [['curtain', 4.4, 4.6, 0.2, 0, 0.5, 0.0, 0.0], ['alum', 1.2, 3.4, 0.8, 0, 0.6, 0.0, 0.0], ['alum', 1.2, 3.4, 0.8, 0, 0.6, 0.0, 0.0]] },
     garage:      { wall: 'concrete', roof: 'concrete', bay: 8.0, gf: 3.3, fh: 3.1, trim: [1, 1, 1], win: [['slot', 7.2, 1.75, 1.05, 0, 0.5, 0.0, 0.0], ['slot', 7.2, 1.55, 1.05, 0, 0.5, 0.0, 0.0], ['slot', 7.2, 1.55, 1.05, 0, 0.5, 0.0, 0.0]] },
     robertson:   { wall: 'marble', roof: 'gravel', bay: 4.2, gf: 9.0, fh: 4.0, trim: [1, 1, 1], win: [['curtain', 3.4, 7.8, 0.2, 0, 0.3, 0.0, 0.0], ['alum', 1.2, 2.4, 0.7, 0, 0.6, 0.0, 0.0], ['alum', 1.2, 2.4, 0.7, 0, 0.6, 0.0, 0.0]] },
+    federal:     { wall: 'marble', roof: 'gravel', bay: 4.3, gf: 5.4, fh: 4.7, tint: [0.93, 0.91, 0.87], trim: [1.0, 0.98, 0.94], win: [['sash22', 1.5, 3.1, 1.2, 0, 0.4, 0.24, 0.07], ['sash22', 1.5, 2.6, 0.95, 0, 0.4, 0.22, 0.07], ['sash22', 1.4, 1.6, 1.0, 0, 0.36, 0.2, 0.07]], band: 1 },
+    tilestucco:  { wall: 'stucco', roof: 'tile', bay: 4.0, gf: 4.8, fh: 4.0, tint: [0.96, 0.93, 0.86], trim: [1.0, 0.97, 0.9], win: [['fan', 1.5, 3.0, 0.8, 3, 0.3, 0.2, 0.06], ['sash66', 1.2, 2.0, 0.9, 0, 0.26, 0.16, 0.06], ['sash66', 1.2, 1.8, 0.9, 0, 0.26, 0.16, 0.06]] },
+    schisthouse: { wall: 'schist', roof: 'shingle', bay: 2.7, gf: 3.0, fh: 2.6, trim: [0.98, 0.96, 0.9], win: [['sash66', 0.95, 1.5, 0.85, 0, 0.24, 0.12, 0.06], ['sash66', 0.85, 1.1, 0.7, 0, 0.24, 0.12, 0.06], ['sash66', 0.85, 1.1, 0.7, 0, 0.24, 0.12, 0.06]] },
+    kiosk:       { wall: 'wood', roof: 'lead', bay: 3.0, gf: 3.4, fh: 3.0, tint: [0.62, 0.55, 0.46], trim: [0.4, 0.38, 0.34], win: [['shop', 2.3, 1.7, 1.0, 0, 0.12, 0.08, 0.0], ['case', 1.6, 1.2, 0.9, 0, 0.1, 0.1, 0.05], ['case', 1.6, 1.2, 0.9, 0, 0.1, 0.1, 0.05]] },
     temple:      { wall: 'marble', roof: 'lead', bay: 3.4, gf: 9.0, fh: 6.0, trim: [1, 1, 1], win: [['door', 1.7, 3.6, 0.3, 0, 0.3, 0.2, 0.0], ['sash66', 1.1, 2.1, 0.9, 0, 0.2, 0.16, 0.07], ['sash66', 1.1, 2.1, 0.9, 0, 0.2, 0.16, 0.07]] }
   };
   S.FA = FA;
@@ -618,13 +660,14 @@
   };
   // the ground: grass, with walks, roads and beds laid over it from the pictures of the map (uMapA, uMapB)
   const F_GROUND = [
-    'uniform sampler2D uMapA; uniform sampler2D uMapB; uniform sampler2D uMapL; uniform float uSize[NL]; uniform float uGL[8]; uniform vec3 uGrassT; uniform float uLeafy; uniform float uLeafL;',
+    'uniform sampler2D uMapA; uniform sampler2D uMapB; uniform sampler2D uMapL; uniform float uSize[NL]; uniform float uGL[8]; uniform vec3 uGrassT; uniform float uLeafy; uniform float uLeafL;\n#ifdef FARLAND\nuniform sampler2D uFarMap; uniform vec4 uFarBox;\n#endif',
     'float cov(float v){ return smoothstep(0.42, 0.58, v); }',
     'void gl2(int i, float k, vec2 dx, vec2 dy){ if (k <= 0.004) return; float L = uGL[i], z = uSize[int(L + 0.5)]; lay(L, vWPos.xz / z, dx / z, dy / z, k); }',
     'void ground(){ vec2 dx = dFdx(vWPos.xz), dy = dFdy(vWPos.xz); float dist = distance(vWPos, cameraPosition); vec2 q = (vWPos.xz - uWorld.xy) * uWorld.zw; vec4 a = vec4(0.0), b = vec4(0.0); if (q.x > 0.0 && q.y > 0.0 && q.x < 1.0 && q.y < 1.0) { a = texture2D(uMapA, q); b = texture2D(uMapB, q); b.a = texture2D(uMapL, q).r; }',
+    '#ifdef FARLAND\n  else { vec2 fq = (vWPos.xz - uFarBox.xy) * uFarBox.zw; vec3 fm = texture2D(uFarMap, fq).rgb; if (fm.b > 0.5 && fm.r < 0.3) discard; a.b = smoothstep(0.2, 0.55, fm.r); a.g = fm.g * 0.75; b.a = 0.2; }\n#endif',
     '  gEmis = 0.0; gSun = 1.0; float z = uSize[int(uGL[0] + 0.5)]; lay(uGL[0], vWPos.xz / z, dx / z, dy / z, 1.0);',
     '  if (dist > 9.0) { vec2 r2 = mat2(0.81, 0.59, -0.59, 0.81) * vWPos.xz / (z * 2.7); vec4 t = textureGrad(uCol, vec3(r2, uGL[0]), dx / z / 2.7, dy / z / 2.7); gCol = mix(gCol, t.rgb * t.rgb, 0.5 * smoothstep(9.0, 30.0, dist)); }',
-    '  if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) { gCol *= vec3(0.62, 0.56, 0.5); b.a = 0.75; } float mac = texture2D(uNoise, vWPos.xz * 0.012).r, mac2 = texture2D(uNoise, vWPos.xz * 0.05 + 0.3).g, mac3 = texture2D(uNoise, vWPos.xz * 0.21).b; gCol *= mix(0.76, 1.2, mac) * mix(0.88, 1.12, mac2) * uGrassT; gCol = mix(gCol, gCol * vec3(1.22, 1.05, 0.66), smoothstep(0.55, 0.8, mac2 * 0.6 + mac3 * 0.4) * 0.6);',
+    '  \n#ifndef FARLAND\n if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) { gCol *= vec3(0.62, 0.56, 0.5); b.a = 0.75; }\n#endif\n float mac = texture2D(uNoise, vWPos.xz * 0.012).r, mac2 = texture2D(uNoise, vWPos.xz * 0.05 + 0.3).g, mac3 = texture2D(uNoise, vWPos.xz * 0.21).b; gCol *= mix(0.76, 1.2, mac) * mix(0.88, 1.12, mac2) * uGrassT; gCol = mix(gCol, gCol * vec3(1.22, 1.05, 0.66), smoothstep(0.55, 0.8, mac2 * 0.6 + mac3 * 0.4) * 0.6);',
     '  float slope = 1.0 - smoothstep(0.80, 0.93, gWN.y); gCol = mix(gCol, gCol * vec3(0.8, 0.86, 0.75), slope);',
     // leaf fall under the trees (autumn): a scatter of small bright flecks, thicker where the map says a crown hangs over
     '  float lf = b.a * uLeafy; if (lf > 0.02) { float lz = uSize[int(uLeafL + 0.5)]; vec2 luv = vWPos.xz / lz; vec4 l1 = textureGrad(uCol, vec3(luv, uLeafL), dx / lz, dy / lz), l2 = textureGrad(uNrm, vec3(luv, uLeafL), dx / lz, dy / lz); float farK = smoothstep(12.0, 45.0, dist), th = 1.0 - lf * (0.55 + 0.75 * mac3) , m = mix(smoothstep(th, th + 0.04, l1.a), clamp(1.0 - th, 0.0, 0.85), farK); gCol = mix(gCol, l1.rgb * l1.rgb * 1.15, m); gN = mix(gN, l2.xy * 2.0 - 1.0, m); gRough = mix(gRough, 0.8, m); }',
@@ -635,6 +678,29 @@
     '  gl2(6, pave, dx, dy); gl2(2, conc, dx, dy); gl2(1, blue, dx, dy); if (asp > 0.0) { float kerb = asp * (1.0 - smoothstep(0.66, 0.74, a.b)); gl2(3, asp, dx, dy); gl2(2, kerb, dx, dy); gAO *= 1.0 - 0.45 * asp * smoothstep(0.66, 0.74, a.b) * (1.0 - smoothstep(0.74, 0.95, a.b)); }',
     '  float hard = max(max(pave, asp), max(conc, blue)); gCol *= mix(1.0, mix(0.84, 1.1, mac) * mix(0.93, 1.06, mac3), hard); if (hard > 0.0 && lf > 0.02) { float lz = uSize[int(uLeafL + 0.5)]; vec2 luv = vWPos.zx / lz * 1.07; vec4 l1 = textureGrad(uCol, vec3(luv, uLeafL), dx.yx / lz, dy.yx / lz); float th = 1.0 - lf * 0.36 * mac3, m = smoothstep(th, th + 0.02, l1.a) * hard * (1.0 - smoothstep(12.0, 40.0, dist) * 0.7); gCol = mix(gCol, l1.rgb * l1.rgb, m); }',
     '}'
+  ].join('\n');
+
+  /*
+   * Rooms: places under a roof, where the sky's light thins out with the distance from the way in, and floodlights that
+   * come on at dusk. place.js lists them: { box: [x0, x1, y0, y1] on the map or disc: [x, y, r], h: [low, high] heights,
+   * dark: how much sky is left at the back, way: [x, y] where the light comes in, reach: how fast it falls off (m),
+   * lamp: [x, y, height, strength, how far it carries] } or, for a flood, { disc, h, flood: [strength at the foot, share left at the top] }.
+   */
+  let ROOMS = [];
+  S.rooms = (three, list) => {
+    ROOMS = list || []; const V4 = three.Vector4, v = f => ({ value: ROOMS.map(r => new V4(...f(r))) }); if (!ROOMS.length) return;
+    U.uRmA = v(r => r.box ? [r.box[0], -r.box[3], r.box[1], -r.box[2]] : [r.disc[0], -r.disc[1], r.disc[2], 0]);
+    U.uRmB = v(r => [r.h[0], r.h[1], r.flood ? 1 : r.dark, r.reach || 8]);
+    U.uRmC = v(r => [r.way ? r.way[0] : 0, r.way ? -r.way[1] : 0, r.lamp ? r.lamp[4] : 1, (r.box ? 0 : 1) + (r.flood ? 2 : 0)]);
+    U.uRmD = v(r => r.flood ? [r.flood[1], 0, 0, r.flood[0]] : r.lamp ? [r.lamp[0], r.lamp[2], -r.lamp[1], r.lamp[3]] : [0, 0, 0, 0]);
+  };
+  // the same sum for where the visitor stands, so that the eye can open up
+  S.indoors = (x, y, z) => { let o = 1; ROOMS.forEach(r => { if (r.flood || y < r.h[0] || y > r.h[1]) return; const d = r.box ? Math.min(x - r.box[0], r.box[1] - x, -z - r.box[2], r.box[3] + z) : r.disc[2] - Math.hypot(x - r.disc[0], -z - r.disc[1]); if (d <= 0) return; const s = r.dark + (1 - r.dark) * Math.exp(-Math.hypot(x - r.way[0], -z - r.way[1]) / (r.reach || 8)); o = Math.min(o, 1 + (s - 1) * Math.min(1, d / 2)); }); return o; };
+  const F_ROOM = [
+    'uniform vec4 uRmA[NROOM]; uniform vec4 uRmB[NROOM]; uniform vec4 uRmC[NROOM]; uniform vec4 uRmD[NROOM]; float gRoom; vec3 gLamp;',
+    'void asRoom(vec3 p, vec3 n){ gRoom = 1.0; gLamp = vec3(0.0); for (int i = 0; i < NROOM; i++) { vec4 a = uRmA[i], b = uRmB[i], c = uRmC[i], e = uRmD[i]; if (p.y < b.x || p.y > b.y) continue; float d = mod(c.w, 2.0) > 0.5 ? a.z - distance(p.xz, a.xy) : min(min(p.x - a.x, a.z - p.x), min(p.z - a.y, a.w - p.z)); float k = smoothstep(0.0, 0.3, d); if (k <= 0.0) continue;',
+    '  if (c.w > 1.5) { gLamp += vec3(1.0, 0.86, 0.66) * k * e.w * uLit.z * uLit.z * mix(1.0, e.x, clamp((p.y - b.x) / (b.y - b.x), 0.0, 1.0)) * (0.55 + 0.45 * abs(n.x + n.z * 0.35)); continue; }',
+    '  gRoom *= mix(1.0, b.z + (1.0 - b.z) * exp(-distance(p.xz, c.xy) / b.w), k); vec3 l = e.xyz - p; float r = max(length(l), 0.3), nl = dot(n, l) / r * 0.5 + 0.5; gLamp += vec3(1.0, 0.83, 0.62) * k * e.w * nl * nl / (1.0 + r * r / (c.z * c.z)); } }'
   ].join('\n');
 
   function patch(mat, o) {
@@ -662,7 +728,7 @@
       v = rep(v, '#include <common>', '#include <common>\n' + decl);
       v = rep(v, '#include <begin_vertex>', '#include <begin_vertex>\n' + inst + body);
       v = rep(v, '#include <project_vertex>', '#include <project_vertex>\nvWPos = (mWI * vec4(transformed, 1.0)).xyz; ' + (o.worldN ? 'vWN = ' + o.worldN + ';' : 'vWN = mat3(mWI) * objectNormal;'));
-      let fd = `#define SH_TAPS ${Q > 1 ? 14 : Q > 0 ? 9 : 5}\n#define NL ${S.names.length}\n` + F_LIGHT + '\n';
+      let fd = `#define SH_TAPS ${Q > 1 ? 14 : Q > 0 ? 9 : 5}\n#define NL ${S.names.length}\n#define NROOM ${ROOMS.length}\n${S.farland ? '#define FARLAND\n' : ''}` + F_LIGHT + '\n' + (ROOMS.length ? F_ROOM + '\n' : '');
       if (o.mode) fd += F_STACK + '\n';
       if (o.mode === 'facade') fd += 'float h21v(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }\n' + F_FACADE() + '\n';
       if (o.mode === 'solid') fd += 'varying float vL; varying vec2 vQ; uniform float uSize[NL];\n';
@@ -693,8 +759,16 @@
       f = rep(f, '#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + (o.spec !== undefined ? 'reflectedLight.directSpecular *= ' + o.spec.toFixed(3) + ';' : ''));
       f = rep(f, '#include <aomap_fragment>', 'float gSky = asSky(vWPos, gWN); float amb = gAO * mix(0.3, 1.0, gSky) * uSkyLight; reflectedLight.indirectDiffuse *= amb; reflectedLight.indirectSpecular *= mix(gAO, 1.0, 0.3) * mix(0.28, 1.0, gSky) * uSkyLight' + (o.crown ? ' * 0.25' : '') + ';' +
         // still water mirrors the trees and walls round it, not the open sky, wherever the reflection leaves at a low angle: less of them out in the open
-        (o.wet ? ' { vec3 rr = reflect(normalize(vWPos - cameraPosition), inverseTransformDirection(normal, viewMatrix)); float op = smoothstep(0.45, 0.85, gSky), ln = (0.02 + 0.62 * texture2D(uNoise, normalize(rr.xz + 1e-4) * 0.27 + 0.5).x) * mix(1.0, 0.3, op); reflectedLight.indirectSpecular *= mix(mix(vec3(0.045, 0.05, 0.036), vec3(0.2, 0.21, 0.2), op), vec3(0.72), smoothstep(ln - 0.05, ln + 0.07, rr.y)); }' : ''));
+        (o.wet ? ' { vec3 rr = reflect(normalize(vWPos - cameraPosition), inverseTransformDirection(normal, viewMatrix)); float op = smoothstep(0.45, 0.85, gSky), ln = (0.02 + 0.62 * texture2D(uNoise, normalize(rr.xz + 1e-4) * 0.27 + 0.5).x) * mix(1.0, 0.3, op); reflectedLight.indirectSpecular *= mix(mix(vec3(0.045, 0.05, 0.036), vec3(0.2, 0.21, 0.2), op), vec3(0.72), smoothstep(ln - 0.05, ln + 0.07, rr.y)); }' : '') +
+        (ROOMS.length ? ' asRoom(vWPos, gWN); reflectedLight.indirectDiffuse = reflectedLight.indirectDiffuse * gRoom + diffuseColor.rgb * gLamp * gAO; reflectedLight.indirectSpecular *= gRoom;' : ''));
       let trans = 'totalEmissiveRadiance += 0.0;';
+      if (o.mirror) {   // look the reflection up in the picture drawn from under the water (vista.js); each ripple tilts it, and beyond the ripples you can make out it is drawn out downwards
+        Object.assign(sh.uniforms, o.mirror); f = rep(f, '#include <clipping_planes_pars_fragment>', '#include <clipping_planes_pars_fragment>\nuniform sampler2D uMir; uniform mat4 uMirM; uniform float uMirOn; uniform vec4 uMirP; varying float vCalm;'); v = v.replace('#include <common>', '#include <common>\nattribute float aCalm; varying float vCalm;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCalm = aCalm;');
+        trans = ['if (uMirOn > 0.5 && vCalm > 0.01) { vec3 vd = cameraPosition - vWPos; float ds = length(vd); vd /= ds; float am = mix(0.052, 0.013, smoothstep(0.4, 1.0, vCalm)), nv = max(vd.y, 0.004); vec2 aw = normalize(vd.xz + 1e-5);',
+          ' vec2 sl = vec2(0.0); vec2 wp = vWPos.xz; vec4 a1 = texture2D(uNoise, wp * 0.083 + uTime * vec2(0.012, 0.009)), a2 = texture2D(uNoise, wp * 0.31 - uTime * vec2(0.021, 0.027)), a3 = texture2D(uNoise, wp * 1.13 + uTime * vec2(0.06, -0.05)); float k3 = 1.0 - smoothstep(6.0, 40.0, ds), k2 = 1.0 - smoothstep(40.0, 200.0, ds); sl = (a1.xy - 0.5) * 0.9 + (a2.zw - 0.5) * 1.3 * k2 + (a3.xy - 0.5) * 1.7 * k3; float gust = 0.35 + 1.3 * smoothstep(0.35, 0.75, texture2D(uNoise, wp * 0.0045 + uTime * 0.0012).r); sl *= am * gust;',
+          ' vec4 mp = uMirM * vec4(vWPos, 1.0); vec2 mu = mp.xy / mp.w; float along = dot(sl, aw), side = dot(sl, vec2(-aw.y, aw.x)); vec2 of = vec2(side * nv * 2.0, along * 2.0) * uMirP.xy; float sp = am * gust * (1.5 - k2 * 0.5 - k3 * 0.6) * 1.1 * uMirP.y; float jt = ign(gl_FragCoord.xy) - 0.5; vec3 rc = vec3(0.0); for (int i = 0; i < 5; i++) { float g = (float(i) - 2.0 + jt) * 0.5; rc += texture2D(uMir, clamp(mu + of + vec2(0.0, g * sp), 0.002, 0.998)).rgb; } rc /= 5.0;',
+          ' float c5 = 1.0 - clamp(nv + abs(along) * 0.8, 0.0, 1.0), fr = 0.02 + 0.98 * pow(c5, 5.0); vec3 deep = mix(vec3(0.020, 0.030, 0.024), vec3(0.030, 0.040, 0.026), vCalm) * (uSunCol * 0.32 * gShade * max(uSunDir.y, 0.0) + reflectedLight.indirectDiffuse * 14.0 + 0.02); outgoingLight = deep * (1.0 - fr) + rc * fr + totalEmissiveRadiance; }'].join('\n');
+      }
       if (o.crown) trans = '{ vec3 vd = normalize(vWPos - cameraPosition); float bk = 0.22 + 0.78 * pow(max(dot(vd, uSunDir), 0.0), 3.0); outgoingLight += diffuseColor.rgb * uSunCol * gShade * bk * ' + o.crown.toFixed(2) + '; }';
       if (o.mode === 'facade') trans = 'outgoingLight += vec3(1.6, 0.98, 0.48) * uLit.g * gEmis;';
       if (o.mode === 'solid') trans = 'if (vColor.a < 0.99) outgoingLight += vec3(1.9, 1.1, 0.5) * uLit.b * (1.0 - vColor.a);';
@@ -703,7 +777,7 @@
       if (miss.length) console.warn('explore: material patch missed', miss);
       sh.vertexShader = v; sh.fragmentShader = f;
     };
-    mat.customProgramCacheKey = () => 'ex' + JSON.stringify([o.mode, o.fade ? 1 : 0, o.sway, o.ivy, o.crown, o.cut, o.edge, o.spec, o.bump, o.key, o.wet, o.worldN, o.vert ? o.vert[1].length : 0]);
+    mat.customProgramCacheKey = () => 'ex' + JSON.stringify([o.mode, o.fade ? 1 : 0, o.sway, o.ivy, o.crown, o.cut, o.edge, o.spec, o.bump, o.key, o.wet, o.mirror ? 1 : 0, o.worldN, o.vert ? o.vert[1].length : 0]);
     return mat;
   }
   S.patch = patch;
@@ -748,6 +822,6 @@
       uTab: { value: tt },
       uWCol: { value: w[0].texture }, uWNrm: { value: w[1].texture }, uTrimL: { value: S.layer.trim }
     };
-    S.gu = { uMapA: { value: null }, uMapB: { value: null }, uMapL: { value: null }, uGL: { value: ['lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'gravel'].map(n => S.layer[n] || 0) }, uGrassT: { value: new V3(1, 1, 1) }, uLeafy: { value: 1 }, uLeafL: { value: S.layer.leaves || 0 } };
+    S.gu = { uMapA: { value: null }, uMapB: { value: null }, uMapL: { value: null }, uGL: { value: ['lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'gravel'].map(n => S.layer[n] || 0) }, uGrassT: { value: new V3(1, 1, 1) }, uLeafy: { value: 1 }, uLeafL: { value: S.layer.leaves || 0 } }; Object.assign(S.gu, S.farland);
   };
 })(typeof self !== 'undefined' ? self : this);
