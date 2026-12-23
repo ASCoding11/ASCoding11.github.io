@@ -539,5 +539,12 @@
 {"area": "downtown", "name": "Wagner Park: the pavilion of red vaults over its lawn", "at": [405, 2.4, 6500, 40, 3]},
 {"area": "villages", "name": "Washington Square Village, the garden between the slabs", "at": [738, 3.9, 3408, 2, 4]},
 {"area": "downtown", "name": "One York Street, glass between two old lofts", "at": [530, 1.7, 4350, 245, 22]},
+{"area": "chelsea", "name": "Sixth Avenue at 24th, stone and glass", "at": [285, 1.7, 1648, 290, 12]},
+{"area": "chelsea", "name": "Sixth Avenue at 24th, red tower", "at": [262, 1.7, 1640, 75, 15]},
+{"area": "chelsea", "name": "Sixth Avenue at 26th, round balconies", "at": [265, 1.7, 1520, 40, 35]},
+{"area": "chelsea", "name": "Sixth Avenue at 27th, beige tower", "at": [330, 90, 1550, 315, -2]},
+{"area": "chelsea", "name": "Sixth Avenue at 28th, curved bay", "at": [262, 1.7, 1430, 50, 30]},
+{"area": "chelsea", "name": "Sixth Avenue at 30th, laced tower", "at": [130, 120, 1330, 50, 5]},
+{"area": "chelsea", "name": "Sixth Avenue's row of towers", "at": [290, 150, 1800, 358, -12]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
