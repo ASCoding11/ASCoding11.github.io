@@ -8,6 +8,7 @@
  *       body: left out, the one seen least near there. Move them yourself: h.pos (feet), h.yaw, h.speed (m/s), h.act:
  *       'walk' (stands still at speed 0; runs above 2.8), 'stand', 'chat', 'phone', 'text', 'cower', and any act of
  *                  js/motion.js: 'lean', 'leanText', 'sit', 'film', 'handsUp' (the others are only seen near you: far away they stand)
+ *       h.pack     the colour of the backpack they wear, or null (add() decides, or takes o.pack)
  *       h.carry    what they carry (js/motion.js), null for nothing; left out of add(), some have a coffee or a bag
  *       h.brolly   has an umbrella, and puts it up when it rains (left out: six in ten)
  *       h.style    how they walk (actor.gait)
@@ -166,9 +167,14 @@
   // who has what in their hands: a coffee, shopping, a case with a suit
   function shops(o) { return o.x > -60 && o.x < 640 && o.z > 3720 && o.z < 4560 || o.x > 380 && o.x < 640 && o.z > -900 && o.z < 200; }     // (SoHo and Fifth Avenue)
   function load(n, o) { var r = Math.random(); if (shops(o) && r > 0.35 && r < 0.6) return 'bag'; return r < 0.12 ? 'coffee' : r < 0.3 ? 'bag' : r < 0.35 ? (/suit|office/.test(RP.Motion.styleOf(n) || '') ? 'case' : 'duffel') : null; }
+  // and a backpack on some: students and visitors most of all, nobody at work or in a suit
+  var PACK = ['#23262c', '#2b3a55', '#5b2a2a', '#3f4a35', '#23262c', '#6a5a44', '#7a7f86'];
+  function packs(n, h) { if (RP.Chars.BODIES[n].job || h.style === 'office' || h.style === 'old' || h.carry === 'duffel' || h.carry === 'case' || h.carry === 'stroller') return null; return Math.random() < (h.style === 'young' ? 0.42 : h.style === 'tourist' ? 0.36 : 0.14) ? PACK[Math.floor(Math.random() * PACK.length)] : null; }
+  function worn(h) { return h.pack && h.act !== 'sit' && h.act !== 'lean' && h.act !== 'leanText' ? h.pack : null; }     // (not against a wall or the back of a bench)
   C.add = function (o) {
     if (!mesh || C.list.length >= C.MAX) return null; var n = o.body && SHAPE[o.body] ? o.body : pick(o.kind, o.x, o.z); if (!n) return null; count[n] = (count[n] || 0) + 1;
     var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? 1 + Math.floor(Math.random() * (C.TINTS.length - 1)) : 0, phase: Math.random(), carry: o.carry === undefined ? load(n, o) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || RP.Motion.styleOf(n), hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
+    h.pack = o.pack !== undefined ? o.pack : packs(n, h);
     h.id = mesh.addInstance(SHAPE[n].id[1]); h.lod = 1; mesh.setVisibleAt(h.id, false); h.seen = false; C.list.push(h);
     // somebody who sat here a moment ago (js/idlers.js): the same clothes, whatever anybody picks for them
     var g = C.again; if (g) { C.again = null; h.size = g.size; Object.defineProperty(h, 'tint', { get: function () { return g.tint; }, set: function () {} }); }
@@ -187,7 +193,7 @@
   var BUSY = { text: 1, phone: 1, film: 1, cower: 1, run: 1 };
   function holds(h) { var w = h.carry === 'stroller' ? 'stroller' : wet(h) ? 'umbrella' : h.carry || null; return w === 'coffee' && (BUSY[h.act] || h.speed > 2.8) ? null : w; }
   function hue(h, w) { var L = w === 'umbrella' ? HUES : RP.Motion.HOLD[w].colors; return L[h.hue % L.length]; }
-  function hold(h, a) { var w = a.rag || a.dead ? null : holds(h); if ((a._holds || null) !== w) a.carry(w, w ? hue(h, w) : null); if ((a._style || 'own') !== h.style) a.gait(h.style); }
+  function hold(h, a) { var w = a.rag || a.dead ? null : holds(h); if ((a._holds || null) !== w) a.carry(w, w ? hue(h, w) : null); if ((a._style || 'own') !== h.style) a.gait(h.style); if (a.backpack) a.backpack(worn(h)); }
   var HUES = ['#15171c', '#15171c', '#1c2740', '#5a1a20', '#20382c'], brollies = null, _c = new T.Color();
   function pose(h, dt) {
     var a = h.actor, go = h.act === 'walk' ? h.speed : 0; a.root.position.copy(h.pos); a.root.rotation.y = h.yaw;
@@ -221,7 +227,8 @@
       _m.compose(h.pos, _q.setFromAxisAngle(UP, h.yaw), _s.setScalar(S.h * h.size)); mesh.setMatrixAt(h.id, _m);
       var w = h.d < 110 ? holds(h) : null, F = w && h.d < (w === 'coffee' ? 40 : 75) && RP.Motion.FAR[w];
       if (w === 'stroller' && np < 24) { _s.set(0, 0, 0.4 * S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.setScalar(S.h * h.size)); prams.setMatrixAt(np, _m); prams.setColorAt(np++, _c.copy(RP.col(hue(h, w)))); }
-      else if (F && hand(S.sex, w === 'coffee' ? 'r' : 'l', f, _s)) { if (w === 'coffee') _s.y += F[3]; _s.multiplyScalar(S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.set(F[0], F[1], F[2])); things.setMatrixAt(nt, _m); things.setColorAt(nt++, _c.copy(RP.col(hue(h, w)))); }
+      else if (F && nt < C.MAX && hand(S.sex, w === 'coffee' ? 'r' : 'l', f, _s)) { if (w === 'coffee') _s.y += F[3]; _s.multiplyScalar(S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.set(F[0], F[1], F[2])); things.setMatrixAt(nt, _m); things.setColorAt(nt++, _c.copy(RP.col(hue(h, w)))); }
+      if (h.d < 75 && nt < C.MAX && worn(h)) { _s.set(0, 1.43, -0.17).multiplyScalar(S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.set(0.29, 0.38, 0.14)); things.setMatrixAt(nt, _m); things.setColorAt(nt++, _c.copy(RP.col(h.pack)).multiplyScalar(0.8)); }
       if (w === 'umbrella') { _s.set(0.17, 1.13, 0.2).applyQuaternion(_q).multiplyScalar(S.h * h.size).add(h.pos); _m.compose(_s, _q, _t.setScalar(1)); brollies.setMatrixAt(nb, _m); brollies.setColorAt(nb++, _c.copy(RP.col(HUES[h.hue]))); }
     }
     brollies.count = nb; brollies.visible = nb > 0; if (nb) { brollies.instanceMatrix.needsUpdate = true; brollies.instanceColor.needsUpdate = true; }

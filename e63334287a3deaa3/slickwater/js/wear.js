@@ -10,6 +10,7 @@
  *     glasses   'clear' or 'dark'
  *     color     '#hex' of the mask and the beanie or cap (dark grey if left out)
  *   actor.worn  what they have on now
+ *   actor.backpack('#hex')     a backpack, both straps over the shoulders (null: none). Made to measure for each body, the straps bend with the shirt under them
  */
 (function () {
   'use strict';
@@ -104,6 +105,48 @@
     frame = frame || new T.MeshStandardMaterial({ color: RP.col('#1c1714'), roughness: 0.35, metalness: 0.2 }); glass = glass || new T.MeshStandardMaterial({ color: RP.col('#dfe8ee'), roughness: 0.06, metalness: 0, transparent: true, opacity: 0.1, depthWrite: false, side: T.DoubleSide });
     return [onHead(a, new T.Mesh(GEO[k][0], frame), [1, 1, 0]), onHead(a, new T.Mesh(GEO[k][1], glass), [1, 0, 0])];
   }
+
+  // ------------------------------------------------------------------ a backpack, made to measure
+  // how the chest and the back run, in the rest pose, from the bone of the chest: columns of the body's own surface, 2 cm apart in height, at the middle and where the straps lie
+  var SX = 0.092, packMat = null;
+  function torso(name) {
+    var tpl = C.template(name), b = null, v = new T.Vector3(), o = { zb: [], sf: [], sb: [], top: 0, skin: [] }; tpl.updateMatrixWorld(true); tpl.traverse(function (q) { if (q.name === 'spine_03') b = q; }); var at = o.at = b.getWorldPosition(new T.Vector3());
+    var nk = null; tpl.traverse(function (q) { if (q.name === 'neck_01') nk = q; }); var ny = nk.getWorldPosition(new T.Vector3()).y - at.y; o.neck = ny;
+    tpl.traverse(function (m) {
+      if (!m.isSkinnedMesh || /^(Hair|Face|Eye|Mask)/.test(m.name) || m.userData.lods && !m.userData.lods[0]) return; var P = m.geometry.attributes.position; for (var i = 0; i < P.count; i++) {
+        v.fromBufferAttribute(P, i).applyMatrix4(m.bindMatrix).sub(at); var x = Math.abs(v.x), k = Math.round((v.y + 0.6) / 0.02); if (Math.abs(x - SX) < 0.05 && v.y < ny + 0.05 && v.y > -0.4) o.skin.push([v.x, v.y, v.z, m, i]); if (v.y > ny + 0.03 || v.y < -0.45) continue; if (x < 0.11) o.zb[k] = Math.min(o.zb[k] == null ? 9 : o.zb[k], v.z);
+        if (Math.abs(x - SX) < 0.022) { o.sf[k] = Math.max(o.sf[k] == null ? -9 : o.sf[k], v.z); o.sb[k] = Math.min(o.sb[k] == null ? 9 : o.sb[k], v.z); if (v.y < ny + 0.01) o.top = Math.max(o.top, v.y); }
+      }
+    }); return o;
+  }
+  function near(A, y, d) { var k = Math.round((y + 0.6) / 0.02), i; for (i = 0; i < 6; i++) { if (A[k - i] != null) return A[k - i]; if (A[k + i] != null) return A[k + i]; } return d; }
+  // a soft box: a ball pressed into one, a little fuller at the bottom
+  function soft(w, h, d, nx, ny, k) { var g = new T.SphereGeometry(1, nx, ny), p = g.attributes.position; for (var i = 0; i < p.count; i++) { var x = p.getX(i), y = p.getY(i), z = p.getZ(i), f = function (a) { return Math.sign(a) * Math.pow(Math.abs(a), k); }; p.setXYZ(i, f(x) * w / 2 * (1 - 0.07 * y), f(y) * h / 2, f(z) * d / 2 * (1 - 0.12 * y)); } g.computeVertexNormals(); return g; }
+  // (the highest within 3 cm: the shirt has few points, and must not come through between two of them)
+  function front(A, y, d) { return Math.max(near(A, y - 0.03, d), near(A, y - 0.015, d), near(A, y, d), near(A, y + 0.015, d), near(A, y + 0.03, d)); }
+  function packGeo(name) {
+    var k = name + 'pack'; if (GEO[k]) return GEO[k]; var o = torso(name), L = [], y1 = o.neck - 0.035, h = 0.42, zb = 9, y, g; for (y = y1 - h; y < y1; y += 0.02) zb = Math.min(zb, near(o.zb, y, -0.12)); zb += 0.012;
+    g = soft(0.29, h, 0.17, 16, 12, 0.5); g.translate(0, y1 - h / 2, zb - 0.085); L.push(paint(g, 1)); g = soft(0.23, h * 0.5, 0.075, 12, 8, 0.5); g.translate(0, y1 - h * 0.69, zb - 0.172); L.push(paint(g, 0.86));
+    g = new T.BoxGeometry(0.17, 0.006, 0.004); g.translate(0, y1 - h * 0.5, zb - 0.206); L.push(paint(g, 0.12)); g = new T.TorusGeometry(0.03, 0.006, 5, 10, Math.PI); g.translate(0, y1 - 0.004, zb - 0.05); L.push(paint(g, 0.3));
+    [-1, 1].forEach(function (s) {   // over the shoulder, down the chest, back under the arm
+      var P = [], t, V = [], i, top = o.top + 0.009, zm = (front(o.sf, o.top - 0.03, 0.03) + near(o.sb, o.top - 0.03, -0.08)) / 2;
+      P.push([SX, y1 - 0.05, near(o.sb, y1 - 0.05, -0.1) - 0.012]); P.push([SX, o.top - 0.022, near(o.sb, o.top - 0.022, -0.09) - 0.008]); P.push([SX, top, zm]); P.push([SX, o.top - 0.022, front(o.sf, o.top - 0.022, 0.02) + 0.009]);
+      for (t = 1; t < 5; t++) { y = o.top - 0.022 - t * 0.055; P.push([SX + t * 0.004, y, front(o.sf, y, 0.08) + 0.010]); } y -= 0.05; P.push([SX + 0.045, y, front(o.sf, y, 0.08) - 0.004]); P.push([SX + 0.075, y - 0.03, 0.0]); P.push([0.13, y - 0.05, zb - 0.03]);
+      var c = new T.CatmullRomCurve3(P.map(function (q) { return new T.Vector3(q[0] * s, q[1], q[2]); })), n = 22, a = c.getPoints(n), w = 0.021; for (i = 0; i < n; i++) { var A = a[i], B = a[i + 1], q = w * (i > n * 0.72 ? 0.5 : 1), r = w * (i + 1 > n * 0.72 ? 0.5 : 1); [[A, -q], [B, -r], [B, r], [A, -q], [B, r], [A, q]].forEach(function (e) { V.push(e[0].x + e[1], e[0].y, e[0].z); }); }
+      g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(V, 3)); g.computeVertexNormals(); L.push(paint(g, 0.42));
+    });
+    // the pack goes with the bone of the chest, each point of a strap with the nearest point of the shirt
+    var bag = L.slice(0, 4).reduce(function (n, q) { return n + q.attributes.position.count; }, 0), body = o.skin[0][3], sp = body.skeleton.bones.findIndex(function (q) { return q.name === 'spine_03'; }); g = join(L); var p = g.attributes.position, N = p.count, si = new Uint16Array(N * 4), sw = new Float32Array(N * 4), v = new T.Vector3(), inv = body.bindMatrix.clone().invert();
+    for (var j = 0; j < N; j++) {
+      if (j < bag) { si[j * 4] = sp; sw[j * 4] = 1; } else { var best = null, d = 9, X0 = p.getX(j), Y0 = p.getY(j), Z0 = p.getZ(j); o.skin.forEach(function (e) { var u = (e[0] - X0) * (e[0] - X0) + (e[1] - Y0) * (e[1] - Y0) + (e[2] - Z0) * (e[2] - Z0); if (u < d) { d = u; best = e; } }); var A0 = best[3].geometry.attributes.skinIndex, A1 = best[3].geometry.attributes.skinWeight, i0 = best[4], S0 = [A0.getX(i0), A0.getY(i0), A0.getZ(i0), A0.getW(i0)], W0 = [A1.getX(i0), A1.getY(i0), A1.getZ(i0), A1.getW(i0)], sum = W0[0] + W0[1] + W0[2] + W0[3] || 1; for (var e4 = 0; e4 < 4; e4++) { si[j * 4 + e4] = S0[e4]; sw[j * 4 + e4] = W0[e4] / sum; } }
+      v.fromBufferAttribute(p, j).add(o.at).applyMatrix4(inv); p.setXYZ(j, v.x, v.y, v.z);
+    }
+    g.setAttribute('skinIndex', new T.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.BufferAttribute(sw, 4)); return (GEO[k] = g);
+  }
+  AP.backpack = function (hex) {
+    if ((this._packHex || null) === (hex || null)) return; this._packHex = hex || null; if (this._pack) { this._pack.parent && this._pack.parent.remove(this._pack); this._pack = null; } if (!hex || !C.template(this.body) || !this.bones.spine_03) return; var on = null; this.model.traverse(function (q) { if (!on && q.isSkinnedMesh && !/^(Hair|Face|Eye|Mask|Pack)/.test(q.name)) on = q; }); if (!on) return;
+    packMat = packMat || {}; var g = packGeo(this.body), m = this._pack = new T.SkinnedMesh(g, packMat[hex] || (packMat[hex] = new T.MeshStandardMaterial({ color: RP.col(hex), vertexColors: true, roughness: 0.86, metalness: 0, side: T.DoubleSide }))); m.name = 'Pack'; m.bind(on.skeleton, on.bindMatrix); m.frustumCulled = false; m.position.copy(on.position); m.quaternion.copy(on.quaternion); m.scale.copy(on.scale); m.castShadow = m.receiveShadow = true; on.parent.add(m);
+  };
 
   // ------------------------------------------------------------------ on and off
   function off(a) { (a._worn || []).forEach(function (m) { if (m.parent) m.parent.remove(m); var i = a.meshes.indexOf(m); if (i >= 0) a.meshes.splice(i, 1); }); a._worn = []; a.meshes.forEach(function (m) { if (m._hair) { m.material = m._hair; m._hair = null; } }); }

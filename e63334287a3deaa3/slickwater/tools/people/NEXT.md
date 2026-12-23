@@ -54,9 +54,12 @@ takes pictures. Not good yet:
 
 - The front edge of a bob is a hard line, like a cap's; a few strands stray across the face at an angle. nyf02 and nyf12 have moles from their photographs. nyf06 has a streaky patch at the side of
   the neck. The neck is a little darker than the face. New faces: look at every side view first, a coloured light in one of them stays on the nose.
-- Kinds still missing: street cleaners, cooks on a break, people dressed for the cold, students with
-  backpacks, Hasidic and Muslim New Yorkers in their own dress (with care, not as a costume), wheelchairs and canes. All are adults of one or two builds.
+- Kinds still missing: street cleaners, cooks on a break, people dressed for the cold,
+  Hasidic and Muslim New Yorkers in their own dress (with care, not as a costume), wheelchairs and canes. All are adults of one or two builds.
 - `people-check`: "a walker from the crowd handed to the AI" failed in 2 of about 17 runs, cause unknown; it now prints who was near.
+
+- Backpacks (`actor.backpack` in `js/wear.js`, `h.pack` in `js/crowd.js`): about one walker in five, one shape in seven colours, measured to each body. Whoever sits or leans simply has none,
+  so it goes when they do and comes back after. From far away it is a plain box. Check: `tests/packs-check.js`.
 
 ## Speed
 
