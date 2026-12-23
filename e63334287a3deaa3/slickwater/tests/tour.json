@@ -511,5 +511,8 @@
 {"area": "lower east side", "name": "Broome Street, San Salvatore and Engine 55", "at": [1300, 1.7, 4086, 170, 16]},
 {"area": "lower east side", "name": "Forsyth Street, St Barbara", "at": [1632, 1.7, 4518, 78, 14]},
 {"area": "lower east side", "name": "Pitt Street, Our Lady of Sorrows", "at": [2356, 1.7, 3626, -105, 16]},
+{"area": "lower east side", "name": "Rutgers Street, St Teresa", "at": [2078, 26, 4478, -128, -4]},
+{"area": "lower east side", "name": "Stanton Street synagogue", "at": [2156, 1.7, 3613, -5, 14]},
+{"area": "lower east side", "name": "Hester and Elizabeth, the Italian School", "at": [1386, 1.7, 4350, 215, 28]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
