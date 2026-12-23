@@ -19,7 +19,7 @@
     hp: 520, gunner: 95, after: 7, again: 45,   // its health and its gunner's; seconds at alert 4 until it comes, and after a loss
     pace: { ahead: [29, 47], out: [18, 25], up: [2.5, 6.5], time: [5.5, 8.5] },   // metres ahead of the car, out from the road, above it; seconds between gun runs
     run: { from: 48, fast: 19, slow: 8.5, follow: 1.5, hold: 14, gap: 0.075, room: 7.5 },   // where the line of fire starts, how fast it comes and (near you) goes past, how fast it moves across after you (m/s) and from where on it no longer does; seconds between rounds; seconds of open road it wants ahead
-    meet: 76,   // metres beyond the tunnel's mouth
+    meet: 62,   // metres beyond the tunnel's mouth
     orbit: { r: 34, up: 24, turn: 0.24 }
   };
   var GUN = { name: 'Door gun', dmg: 9, range: [90, 220], minFrac: 0.6, snd: 'mg', cat: 'rifle' }, NOSE = { name: 'Nose gun', dmg: 8, range: [120, 260], minFrac: 0.7, snd: 'mg', cat: 'rifle' };
@@ -136,7 +136,7 @@
   function under(s) { for (var i = 0; i < 2; i++) if (s > TUNNELS[i][0] && s < TUNNELS[i][1]) return TUNNELS[i]; return null; }
   function spawn(p, at) {
     var g = build(), K = kit(), u = road(p), o = {}, pos;
-    if (at != null) { RP.Pursuit.road().at(at, 34, o); pos = new T.Vector3(o.x, o.y + 6, o.z); } else if (u) { RP.Pursuit.road().at(u.s + u.dir * 170, 200, o); pos = new T.Vector3(o.x, o.y + 26, o.z); } else pos = new T.Vector3(p.pos.x + 40, p.pos.y + 60, p.pos.z + 220);   // from over the sea
+    if (at != null) { RP.Pursuit.road().at(at, 30, o); pos = new T.Vector3(o.x, o.y + 7, o.z); } else if (u) { RP.Pursuit.road().at(u.s + u.dir * 170, 200, o); pos = new T.Vector3(o.x, o.y + 26, o.z); } else pos = new T.Vector3(p.pos.x + 40, p.pos.y + 60, p.pos.z + 220);   // from over the sea
     var h = H.h = { g: g, cone: new T.Mesh(K.cone, K.M.cone), pos: pos, vel: new T.Vector3(p.pos.x - pos.x, 0, p.pos.z - pos.z).setLength(30), ac: new T.Vector3(), up: new T.Vector3(0, 1, 0), yaw: 0, yr: 0, q: new T.Quaternion(), pq: new T.Quaternion(), ppos: pos.clone(), ang: Math.random() * 6.28, dirn: Math.random() < 0.5 ? 1 : -1,
       hp: TN.hp, maxHp: TN.hp, state: 'in', t: 0, T: rnd(0, 9), fireT: 3.4, burst: 0, tell: 0, flipT: 6, runT: 0.3, rot: 0, rev: 42, kick: 0 };
     h.yaw = Math.atan2(h.vel.x, h.vel.z); attitude(h); h.pq.copy(h.q); g.position.copy(pos); g.quaternion.copy(h.q); RP.R.scene.add(g); RP.R.scene.add(h.cone); h.cone.visible = false;
@@ -176,8 +176,9 @@
   function attitude(h) { h.q.setFromUnitVectors(UP, h.up).multiply(_q1.setFromAxisAngle(UP, h.yaw)); }
   function floorAt(x, z) { return Math.max(W.ground(x, z, 500).y, W.water); }
   // to _to, which itself moves at _tv. k: how keenly; most: the hardest it leans (m/s²)
-  function fly(h, dt, k, most, over) {
-    var here = floorAt(h.pos.x, h.pos.z), f = Math.max(here, floorAt(_to.x, _to.z)); for (var i = 1; i < 5; i++) f = Math.max(f, floorAt(h.pos.x + h.vel.x * i * 0.6, h.pos.z + h.vel.z * i * 0.6)); f += over; if (_to.y < f) _to.y = f;
+  // low: down over the road itself, whose cliffs stand clear of it (no looking ahead for ground to climb over)
+  function fly(h, dt, k, most, over, low) {
+    var here = floorAt(h.pos.x, h.pos.z), f = low ? floorAt(_to.x, _to.z) : Math.max(here, floorAt(_to.x, _to.z)); for (var i = 1; i < 5 && !low; i++) f = Math.max(f, floorAt(h.pos.x + h.vel.x * i * 0.6, h.pos.z + h.vel.z * i * 0.6)); f += over; if (_to.y < f) _to.y = f;
     // (as fast towards it as it can still stop in time, so it never sails past)
     var ex = _to.x - h.pos.x, ez = _to.z - h.pos.z, d = Math.hypot(ex, ez) || 0.01, go = Math.min(k * d, Math.sqrt(1.3 * most * d), 46) / d;
     _ac.set((_tv.x + ex * go - h.vel.x) * k * 4, 0, (_tv.z + ez * go - h.vel.z) * k * 4); var l = Math.hypot(_ac.x, _ac.z); if (l > most) { _ac.x *= most / l; _ac.z *= most / l; }
@@ -198,7 +199,7 @@
   }
   function attack(h, u, ph) { h.state = 'run'; h.t = 0; h.run = { ph: ph, t: 0, d: TN.run.from, n: u.n, shot: 0 }; h.burst = h.tell = 0; }
   function meet(h, p, u, dt) {
-    var R = RP.Pursuit.road(); R.at(h.at, 3.5, _o); _to.set(_o.x, _o.y + 10 + Math.sin(h.T * 0.9) * 0.4, _o.z); _tv.set(0, 0, 0); fly(h, dt, 0.9, 8, 8); R.at(h.mouth, 0, _o); turn(h, Math.atan2(_o.x - h.pos.x, _o.z - h.pos.z), dt);
+    var R = RP.Pursuit.road(); R.at(h.at, 3.5, _o); _to.set(_o.x, _o.y + 7.5 + Math.sin(h.T * 0.9) * 0.4, _o.z); _tv.set(0, 0, 0); fly(h, dt, 0.9, 8, 6, true); R.at(h.mouth, 0, _o); turn(h, Math.atan2(_o.x - h.pos.x, _o.z - h.pos.z), dt);
     if (!u || h.t > 14) h.state = 'pace'; else if (u.dir * (h.mouth - u.s) < 6) attack(h, u, 1);   // (or you are not coming)
   }
   // is there open road enough ahead of you for a gun run: no tunnel, no hairpins, not the end of it?
@@ -215,7 +216,7 @@
       if (r.t > 2.2) { h.state = 'pace'; h.runT = rest(); h.fireT = 1.6; } return;
     }
     // ahead of you and round to face you, then in over the road while its fire comes down it
-    var far = r.ph ? Math.max(12, 62 - r.t * 13) : 70, n = r.ph ? 5 : 14, up = r.ph ? 11.5 : 13; R.at(M.clamp(u.s + u.dir * far, R.s0 + 5, R.s1 - 5), n, _o); _to.set(_o.x, _o.y + up, _o.z); _tv.set(Math.sin(_o.h) * u.v, 0, Math.cos(_o.h) * u.v); fly(h, dt, r.ph ? 1 : 0.85, 11, 9); turn(h, toYou(h, p), dt);
+    var far = r.ph ? Math.max(14, 62 - r.t * 12) : 70, n = r.ph ? 5 : 14, up = r.ph ? 9 : 12; R.at(M.clamp(u.s + u.dir * far, R.s0 + 5, R.s1 - 5), n, _o); _to.set(_o.x, _o.y + up, _o.z); _tv.set(Math.sin(_o.h) * u.v, 0, Math.cos(_o.h) * u.v); fly(h, dt, r.ph ? 1 : 0.85, 11, r.ph ? 6 : 9, !!r.ph); turn(h, toYou(h, p), dt);
     if (!r.ph) { var ahead = u.dir * (RP.Pursuit.road().where(h.pos, null, _w).s - u.s); var gain = u.dir * (h.vel.x * Math.sin(u.h) + h.vel.z * Math.cos(u.h) - u.v); if (ahead > 48 && gain < 7 && Math.abs(M.wrap(toYou(h, p) - h.yaw)) < 0.5) { r.ph = 1; r.t = 0; r.n = u.n; r.d = Q.from; } else if (r.t > 7) { r.ph = 2; r.t = 0; } return; }
     r.d -= (r.d > 11 ? Q.fast : Q.slow) * dt; if (r.d > Q.hold) r.n = M.approach(r.n, u.n, Q.follow, dt); if (r.d < -5 || u.dir * (R.where(h.pos, null, _w).s - u.s) < 9) { r.ph = 2; r.t = 0; return; }   // (done, or it is over your head)
     r.shot -= dt; while (r.shot <= 0) {

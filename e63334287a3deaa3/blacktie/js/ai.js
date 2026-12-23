@@ -350,11 +350,11 @@
   AL.seen = function (pos) { AL.seenT = RP.G.time; AL.searchCentre = pos.clone(); };
   AL.event = function (kind) { if (!AL.enabled || AL.level === 0) return;   // (nobody knows yet: a kill nobody noticed raises nothing)
     AL.prog += kind === 'kill' ? 1 : 0.25; check(); };
-  function set(l, g) {
+  function set(l, g, own) {   // own: a mission that says it with a radio line of its own
     l = M.clamp(l, 0, 5); if (l === AL.level) return;
     var up = l > AL.level; AL.level = l;
     if (up) {
-      RP.Audio.radio(); RP.emit('sub', 'Radio: ' + RP.t(RADIO[Math.min(RADIO.length - 1, l - 1)], { p: RP.t(placeName(RP.G.player.pos)) }), 3);
+      RP.Audio.radio(); if (!own) RP.emit('sub', 'Radio: ' + RP.t(RADIO[Math.min(RADIO.length - 1, l - 1)], { p: RP.t(placeName(RP.G.player.pos)) }), 3);
       RP.Audio.ui('alert');
       if (l >= 3) RP.Audio.alarm(true);
       if (!groups()) AL.reinfT = (RP.G.mission.def.free ? 9 : 3) + Math.random() * 4; else if (l === 1 || !AL.groups && AL.reinfT <= 0) AL.reinfT = 20 + Math.random() * 8;   // (named groups are on the road for a while)

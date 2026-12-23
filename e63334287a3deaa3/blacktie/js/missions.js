@@ -192,10 +192,10 @@
         enter: function (m) { ensureCar(); },
         // (their helicopter is waiting where the first tunnel ends)
         check: function (m, dt) {
-          var x = RP.G.player.pos.x; if (!m.air && x > 298 && RP.G.player.vehicle) { m.air = true; m.alT = 0; RP.Alert.floor = 4; RP.Alert.set(4); RP.Heli.meet(); }
+          var x = RP.G.player.pos.x; if (!m.air && x > 298 && RP.G.player.vehicle) { m.air = true; m.alT = 0; RP.Alert.floor = 4; RP.Alert.set(4, null, true); RP.Heli.meet(); }
           pursuit(m, dt, x > 190 ? 2 : 1, m.air ? 4 : 2); return x > 440;
         } },
-      { text: 'Keep going: over the viaduct', sub: 'When the helicopter fires down the road, swerve out of its line', at: V(880, 16, 32), checkpoint: true,
+      { text: 'Keep going: over the viaduct', sub: 'Swerve when the helicopter fires down the road', at: V(880, 16, 32), checkpoint: true,
         enter: function (m) { ensureCar(); },
         check: function (m, dt) { pursuit(m, dt, 2, 4); return RP.G.player.pos.x > 870; } },
       { text: 'Through the second tunnel and down into the town', sub: 'Follow the street down to the piazzetta', at: V(1458, -56, 20), checkpoint: true,
