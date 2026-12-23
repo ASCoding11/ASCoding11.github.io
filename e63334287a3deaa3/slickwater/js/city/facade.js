@@ -56,7 +56,7 @@
   F.load = function () {   // the shop signs: colour, and in alpha how much of it lights up at night
     return new Promise(function (res) { new T.TextureLoader().load('assets/tex/signs.webp?v=1', function (t) { t.anisotropy = R.aniso || 4; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.premultiplyAlpha = false; F.U.tSigns.value = t; res(); }, undefined, function () { res(); }); });
   };
-  F.U = { tSt: { value: null }, tSigns: { value: null }, uNight: { value: 0 }, uLitWin: { value: 0 }, uWet: { value: 0 } };
+  F.U = { tSt: { value: null }, tSigns: { value: null }, uNight: RP.nightU, uLitWin: { value: 0 }, uWet: RP.wetU };
 
   // paint and brick a city has breathed on: less colour, a little darker
   function aged(hex, k) { var c = RP.col(hex), l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return { r: (l + (c.r - l) * k) * 0.9, g: (l + (c.g - l) * k) * 0.9, b: (l + (c.b - l) * k) * 0.9 }; }

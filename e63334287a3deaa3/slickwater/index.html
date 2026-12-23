@@ -19,14 +19,14 @@ window.SW_PREVIEW = true;
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
-<script src="js/es.js"></script> <!-- Grand Burglary's Spanish words -->
+<script src="old/js/es.js"></script> <!-- Grand Burglary's Spanish words -->
 <title>Grand Burglary</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<script>if (!window.SW_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="hud.css">');</script>
+<script>if (!window.SW_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="old/hud.css">');</script>
 <style>
 /* Slickwater. A full-bleed 3D view; hud.js builds the HUD and the menus inside #hud and #screens and styles them in
-   hud.css. The style brief is at the top of js/core.js. */
+   old/hud.css. The style brief is at the top of js/core.js. */
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#14202a;color:#f6f1e4}
 body{font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -55,7 +55,7 @@ else {
   var sys = ['stream', 'player', 'vehicle', 'traffic', 'peds', 'actors', 'heat', 'mission', 'missions/first', 'missions/road', 'missions/burglary', 'orders', 'garage', 'finds', 'audio', 'music', 'hints', 'hud'];
   var only = new URLSearchParams(location.search).get('only');
   if (only !== null) { only = only.split(','); sys = sys.filter(function (s) { return only.indexOf(s) >= 0 || only.indexOf(s.split('/')[0]) >= 0; }); }
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../carkit.js', '../scenery.js', 'js/core.js', 'js/city.js', 'js/sites.js', 'js/render.js', 'js/people.js', 'js/shapes.js', 'js/crowd.js', 'js/input.js'].concat(sys.map(function (s) { return 'js/' + s + '.js'; }), ['../captains.js', '../shop/catalog/slickwater.js', '../lockerkit.js', 'locker.js', 'js/main.js']);
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../carkit.js', '../scenery.js', 'old/js/core.js', 'old/js/city.js', 'old/js/sites.js', 'old/js/render.js', 'old/js/people.js', 'old/js/shapes.js', 'old/js/crowd.js', 'old/js/input.js'].concat(sys.map(function (s) { return 'old/js/' + s + '.js'; }), ['../captains.js', '../shop/catalog/slickwater.js', '../lockerkit.js', 'locker.js', 'old/js/main.js']);
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
 }
 </script>
