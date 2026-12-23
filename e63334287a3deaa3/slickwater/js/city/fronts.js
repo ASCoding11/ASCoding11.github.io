@@ -159,13 +159,13 @@
     }
     if (q.bf & 1 && q.wf & 16) {   // awnings over some shops, under their signs
       n = Math.max(1, Math.floor(q.L / 6.2 + 0.5)); var sw = q.L / n, sy0 = q.gh - 0.22 - Math.min(0.95, q.gh * 0.24); if (shed || sy0 < 2.85) return;
-      for (k = 0; k < n; k++) { var id = k * 13 + q.seed, r1 = h11(id), r2 = h11(id + 2.3), r = hh(k + q.sd, q.si + q.b, 5); if (r > 0.36 || r1 * 0.6 + r2 * 0.4 < 0.12 || sw < 2.6 || !at((k + 0.5) * sw)) continue; if (!clear(1.5, sw * 0.35)) continue; S.add(r < 0.13 ? 'awn1' : 'awn0', q.px, sy0, q.pz, q.yaw, (sw - 0.6) / 5, 1, CLOTH[Math.floor(r2 * 6.99)]); }
+      for (k = 0; k < n; k++) { var id = k * 13 + q.seed, r1 = h11(id), r2 = h11(id + 2.3), r = hh(k + q.sd, q.si + q.b, 5); if (r > 0.36 || r1 * 0.6 + r2 * 0.4 < 0.12 || sw < 2.6 || !at((k + 0.5) * sw)) continue; if (RP.Rooms && RP.Rooms.front(q.px, q.pz)) continue; if (!clear(1.5, sw * 0.35)) continue; S.add(r < 0.13 ? 'awn1' : 'awn0', q.px, sy0, q.pz, q.yaw, (sw - 0.6) / 5, 1, CLOTH[Math.floor(r2 * 6.99)]); }
       return;
     }
     // the front door
     var gb = s.base === 3 ? 3.1 : s.base === 4 ? 4.6 : s.base === 2 ? 3.3 : bw, main = q.wf & 12 || face === 1; n = Math.max(1, Math.floor((q.L - 0.8) / gb + 0.5)); sw = (q.L - 0.8) / n; if (!main || q.L <= 3.5) return;
     var dk = Math.floor(n * (s.base === 1 ? (h11(q.seed + 1) < 0.5 ? 0.02 : 0.98) : 0.5)), du = 0.4 + (dk + 0.5) * sw, here = at(du);
-    if (here && s.base === 2 && (q.si === 4 || q.si === 5) && !shed && hh(q.sd, q.b, 9) < 0.5 && clear(3.9, 1.3)) { S.add('canopy', q.px, 0.15, q.pz, q.yaw, 1, 1, CLOTH[Math.floor(hh(q.sd, q.b, 10) * 4)]); S.add('poles', q.px, 0.15, q.pz, q.yaw); [-1.1, 1.1].forEach(function (o) { solid(j, q.px + q.nx * 3.48 + q.dx * o, q.pz + q.nz * 3.48 + q.dz * o, 0.05, 0.05, 0.15, 2.5, q.yaw, 'metal'); }); }
+    if (here && s.base === 2 && (q.si === 4 || q.si === 5) && !shed && hh(q.sd, q.b, 9) < 0.5 && !(RP.Rooms && RP.Rooms.front(q.px, q.pz)) && clear(3.9, 1.3)) { S.add('canopy', q.px, 0.15, q.pz, q.yaw, 1, 1, CLOTH[Math.floor(hh(q.sd, q.b, 10) * 4)]); S.add('poles', q.px, 0.15, q.pz, q.yaw); [-1.1, 1.1].forEach(function (o) { solid(j, q.px + q.nx * 3.48 + q.dx * o, q.pz + q.nz * 3.48 + q.dz * o, 0.05, 0.05, 0.15, 2.5, q.yaw, 'metal'); }); }
     if (q.si === 1 && !shed) {   // a brownstone: steps to the door, a railing round the area in front
       if (here && clear(2.6, 0.8)) { S.add('steps', q.px, 0, q.pz, q.yaw, 1, 1, lin(s.trim[q.tint], 0.7, 0.85)); solid(j, q.px + q.nx * 0.42, q.pz + q.nz * 0.42, 0.85, 0.42, -0.2, 0.35, q.yaw, 'stone'); solid(j, q.px + q.nx * 1.04, q.pz + q.nz * 1.04, 0.85, 0.2, -0.2, 0.18, q.yaw, 'stone'); }
       n = Math.floor(q.wl / 1.2); for (k = 0; k < n; k++) { var sm = (q.wl - n * 1.2) / 2 + (k + 0.5) * 1.2; u = q.L - q.off - sm; if (Math.abs(u - du) < 1.42) continue; at(u); if (!clear(3.4, 0.5)) continue; S.add('railing', q.px + q.nx * 1.15, 0.15, q.pz + q.nz * 1.15, q.yaw); solid(j, q.px + q.nx * 1.15, q.pz + q.nz * 1.15, 0.6, 0.06, 0.1, 1.1, q.yaw, 'metal'); }

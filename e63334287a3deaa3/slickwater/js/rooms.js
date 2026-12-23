@@ -161,30 +161,38 @@
     });
     return best;
   }
+  function spans(H) { var p = 0; return H.map(function (w) { return [w.s - w.h.w / 2, w.s + w.h.w / 2, w.h.h]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (q) { q[0] = Math.max(p, q[0]); q[1] = p = Math.max(q[0], Math.min(H[0].L, q[1])); return q; }).filter(function (q) { return q[1] - q[0] > 0.05; }); }   // the holes in one wall, along it: from, to, height
   // every tile's walls, with a hole for each room of `X.list` that stands in it
   function cutTile(t) {
     if (!t || !t.wallBuf || !t.walls) return; var L = [], buf = t.wallBuf;
     X.list.forEach(function (r) { if (r.hole) r.walls.forEach(function (w) { if (w.t === t) L.push(w); }); });
     if (L.length) {
-      var src = new Uint8Array(t.wallBuf), extra = [], out = new Uint8Array(src.length + L.length * 64), at = src.length; out.set(src);
-      L.forEach(function (w) {
-        var h = w.h, a = Math.max(0, w.s - h.w / 2), b = Math.min(w.L, w.s + h.w / 2), top = Math.round((h.h + FLOOR) * 64), k = w.k * 32, base = src.slice(k, k + 32), g = function (from, to, fn) { var c = base.slice(), I = new Int16Array(c.buffer), Y = new Uint16Array(c.buffer), q = function (s, i) { return Math.round((i ? w.z0 + w.dz * s - t.z0 - 128 : w.x0 + w.dx * s - t.x0 - 128) * 64); }; if (from > 0) { I[0] = q(from, 0); I[1] = q(from, 1); } if (to < w.L) { I[2] = q(to, 0); I[3] = q(to, 1); } var run = Math.max(Y[7], Math.round(w.L * 64)); Y[7] = run; Y[6] = Y[6] + Math.round(from * 64); if (fn) fn(c, Y); return c; };
-        var P = []; if (a > 0.05) P.push(g(0, a)); if (w.L - b > 0.05) P.push(g(b, w.L)); P.push(g(a, b, function (c, Y) { Y[4] = top; })); out.set(P[0], k); for (var i = 1; i < P.length; i++) { out.set(P[i], at); at += 32; }
-      });
+      var src = new Uint8Array(t.wallBuf), extra = [], out = new Uint8Array(src.length + L.length * 96), at = src.length; out.set(src);
+      var by = {}; L.forEach(function (w) { (by[w.k] = by[w.k] || []).push(w); });
+      for (var K in by) (function (H) {
+        var w = H[0], k = w.k * 32, base = src.slice(k, k + 32), P = [], p = 0, g = function (from, to, top) { var c = base.slice(), I = new Int16Array(c.buffer), Y = new Uint16Array(c.buffer), q = function (s, i) { return Math.round((i ? w.z0 + w.dz * s - t.z0 - 128 : w.x0 + w.dx * s - t.x0 - 128) * 64); }; if (from > 0) { I[0] = q(from, 0); I[1] = q(from, 1); } if (to < w.L) { I[2] = q(to, 0); I[3] = q(to, 1); } Y[7] = Math.max(Y[7], Math.round(w.L * 64)); Y[6] = Y[6] + Math.round(from * 64); if (top) Y[4] = top; return c; };
+        spans(H).forEach(function (q) { if (q[0] - p > 0.05) P.push(g(p, q[0])); P.push(g(q[0], q[1], Math.round((q[2] + FLOOR) * 64))); p = q[1]; }); if (w.L - p > 0.05) P.push(g(p, w.L));
+        out.set(P[0], k); for (var i = 1; i < P.length; i++) { out.set(P[i], at); at += 32; }
+      })(by[K]);
       buf = out.buffer.slice(0, at);
     }
     var old = t.walls, m = RP.Facade.mesh(buf, old.geometry.boundingBox), i = t.meshes.indexOf(old); t.group.remove(old); t.group.add(m); t.group.updateMatrixWorld(true); t.meshes[i] = m; t.walls = m; m.visible = old.visible; var g0 = old.geometry; g0.deleteAttribute('position'); g0.index = null; g0.dispose();
   }
   // the same in what you bump into: the wall's box becomes the pieces beside and above the hole
   function cutBox(r) { r.walls.forEach(cutBox1); }
-  function cutBox1(w) {
-    var t = w.t; if (!t.near || !t.boxes || w.cut) return; var cx = w.x0 + w.dx * w.L / 2, cz = w.z0 + w.dz * w.L / 2, h = w.h, i, b;
-    for (i = 0; i < t.boxes.length; i++) { b = t.boxes[i]; if (Math.abs(b.hx - w.L / 2) < 0.05 && Math.hypot(b.x - cx, b.z - cz) < 0.3 && b.y0 < 0.5) break; } if (i === t.boxes.length) return;
-    var ox = b.x - cx, oz = b.z - cz, a = w.s - h.w / 2, e = w.s + h.w / 2, mk_ = function (s0, s1, y0, y1) { return RP.W.addBox({ x: w.x0 + w.dx * (s0 + s1) / 2 + ox, z: w.z0 + w.dz * (s0 + s1) / 2 + oz, hx: (s1 - s0) / 2, hz: b.hz, y0: y0, y1: y1, yaw: b.yaw, mat: b.mat, kind: 'building', face: true }); };
-    var N = []; if (a > 0.05) N.push(mk_(0, a, b.y0, b.y1)); if (w.L - e > 0.05) N.push(mk_(e, w.L, b.y0, b.y1)); N.push(mk_(a, e, h.h + FLOOR, b.y1)); RP.W.drop(b); t.boxes[i] = N[0]; for (var j = 1; j < N.length; j++) t.boxes.push(N[j]); w.cut = { t: t, b: b, n: N };
+  function cutBox1(w) {   // a wall with several rooms in it has one cut, w.cut, that they share
+    var t = w.t; if (!t.near || !t.boxes || w.cut) return; var cx = w.x0 + w.dx * w.L / 2, cz = w.z0 + w.dz * w.L / 2, i, b, c = null;
+    X.list.forEach(function (r) { r.walls.forEach(function (o) { if (o.cut && o.t === t && o.k === w.k && t.boxes.indexOf(o.cut.n[0]) >= 0) c = o.cut; }); });
+    if (!c) { for (i = 0; i < t.boxes.length; i++) { b = t.boxes[i]; if (Math.abs(b.hx - w.L / 2) < 0.05 && Math.hypot(b.x - cx, b.z - cz) < 0.3 && b.y0 < 0.5) break; } if (i === t.boxes.length) return; c = { t: t, b: b, n: [b], H: [], ox: b.x - cx, oz: b.z - cz }; }
+    c.H.push(w); w.cut = c; pieces(c);
+  }
+  function pieces(c) {
+    var t = c.t, b = c.b, w = c.H[0], N = [], p = 0, mk_ = function (s0, s1, y0) { N.push(RP.W.addBox({ x: w.x0 + w.dx * (s0 + s1) / 2 + c.ox, z: w.z0 + w.dz * (s0 + s1) / 2 + c.oz, hx: (s1 - s0) / 2, hz: b.hz, y0: y0, y1: b.y1, yaw: b.yaw, mat: b.mat, kind: 'building', face: true })); };
+    spans(c.H).forEach(function (q) { if (q[0] - p > 0.05) mk_(p, q[0], b.y0); mk_(q[0], q[1], q[2] + FLOOR); p = q[1]; }); if (w.L - p > 0.05) mk_(p, w.L, b.y0);
+    RP.W.drop(c.n); t.boxes = t.boxes.filter(function (o) { return c.n.indexOf(o) < 0; }).concat(N); c.n = N;
   }
   function mendBox(r) { r.walls.forEach(mendBox1); }
-  function mendBox1(w) { var c = w.cut; w.cut = null; if (!c || !c.t.boxes) return; var i = c.t.boxes.indexOf(c.n[0]); RP.W.drop(c.n); c.t.boxes = c.t.boxes.filter(function (b) { return c.n.indexOf(b) < 0; }); if (i >= 0) c.t.boxes.push(RP.W.addBox(c.b)); }
+  function mendBox1(w) { var c = w.cut; w.cut = null; if (!c) return; c.H = c.H.filter(function (o) { return o !== w; }); if (!c.t.boxes || c.t.boxes.indexOf(c.n[0]) < 0) return; if (c.H.length) return pieces(c); RP.W.drop(c.n); c.t.boxes = c.t.boxes.filter(function (b) { return c.n.indexOf(b) < 0; }); c.t.boxes.push(RP.W.addBox(c.b)); }
 
   // ------------------------------------------------------------------ a room comes in
   // a big picture goes to the graphics card a strip at a time: each strip is decoded off the main thread, and handing it over is a job of its own
@@ -324,8 +332,9 @@
     },
     gone: function () { if (this.id) RP.Use.del(this.id); },
     step: function (dt) {
-      var p = this, w = p.want || 0; if (p.t === w) return; var was = p.t, v = p.kind === 'roll' ? 0.42 : 2.1; p.t = w > p.t ? Math.min(w, p.t + dt * v) : Math.max(w, p.t - dt * v); var e = p.t * p.t * (3 - 2 * p.t);
+      var p = this, w = p.want || 0; if (p.t === w) return; var was = p.t, v = p.q.rate || (p.kind === 'roll' ? 0.42 : 2.1); p.t = w > p.t ? Math.min(w, p.t + dt * v) : Math.max(w, p.t - dt * v); var e = p.t * p.t * (3 - 2 * p.t);
       if (p.kind === 'door') p.turn((p.q.swing || 1.55) * (p.dir || 1) * e);
+      else if (p.kind === 'slide') { p.move(p.q.dx * e, 0, 0); if (p.t === w) RP.W.navStale = true; }
       else if (p.kind === 'roll') {   // up the track and along under the ceiling
         var ph = p.q.h / p.q.n, s = p.q.at[1] + p.t * p.q.h, top = p.q.h - 0.16, R0 = 0.42, L = R0 * Math.PI / 2, y, z, a; if (s < top) { y = s; z = 0; a = 0; } else if (s < top + L) { a = (s - top) / R0; y = top + Math.sin(a) * R0; z = (1 - Math.cos(a)) * R0; } else { a = Math.PI / 2; y = top + R0; z = R0 + s - top - L; }
         p.o = [0, y - p.q.at[1], z]; p.tl = a; p.lay(); if (p.gate) { p.gate.y0 = FLOOR + p.t * p.q.h; p.gate.off = p.t > 0.94; if ((p.t > 0.94) !== (was > 0.94)) RP.W.navStale = true; }
@@ -351,6 +360,8 @@
       X.list.forEach(function (r) { var s = S[r.pack]; if (!s) return; if (!r.set) { r.x = s.at[0]; r.z = s.at[1]; r.yaw = s.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; } r.box = s; if (r.st !== 'in') places(r, s.points); });
     });
   }
+  // is this stretch of a wall a room's own front? Then the street puts no awning, sign or stall there (js/city/)
+  X.front = function (x, z) { return X.list.some(function (r) { if (!r.box || Math.abs(x - r.x) + Math.abs(z - r.z) > 80) return false; var q = r.loc(x, z); return r.box.fronts.some(function (f) { var c = Math.cos(f.yaw), s = Math.sin(f.yaw), dx = q.x - f.x, dz = q.z - f.z; return Math.abs(dx * c - dz * s) < f.w / 2 && Math.abs(dx * s + dz * c) < 1.5; }); }); };
   // ms a frame for bringing rooms in: more as you come up to the door, and all of it if you are already where the floor should be (one long frame beats an empty shell)
   function hurry(f) { var k = 1.5; X.list.forEach(function (r) { if (r.st !== 'coming' || !r.box) return; var q = r.loc(f.x, f.z), b = r.box; if (q.x > b.lo[0] && q.x < b.hi[0] && q.z > -1 && q.z < b.hi[2]) k = 400; else if (r.d < 45 && k < 3) k = 3; }); return k; }
   // may somebody be put down here? Not in a room that is still coming, nor in the street before one (RP.Game.go waits for this, with the picture dark)
