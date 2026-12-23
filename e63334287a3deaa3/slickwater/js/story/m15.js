@@ -6,8 +6,9 @@
   'use strict';
   var K = RP.Story, T = RP.Talk, H = 'haleMeridian', AWAY = 13, NEED = 4, DARK = '#1d1f24';
   // id, the spot, stand-in f and r, the prompt
-  var THINGS = [['lift', 6, 6, 'Look at the elevators'], ['guards', 13, 8.5, 'Read the guards\' rota'], ['desk', 19, 6, 'Look at the desk'], ['power', 25, 9, 'Feel the cable'], ['stairs', 31, 6, 'Look at the service stairs'], ['next', 36, 9, 'Look in the cupboard'], ['cradle', 42, 6, 'Look at the cradle']];
+  var THINGS = [['lift', 6, 6, 'Look at the elevators'], ['guards', 13, 8.5, 'Read the guards\' schedule'], ['desk', 19, 6, 'Look at the desk'], ['power', 25, 9, 'Feel the cable'], ['stairs', 31, 6, 'Look at the service stairs'], ['next', 36, 9, 'Look in the closet'], ['cradle', 42, 6, 'Look at the cradle']];
   function sp(n, f, r) { return K.spot('tower.' + n, H, f, r); }
+  K.more.tower = { start: [0, 0, 6.6, 0], host: [1.3, 0, 8.8, 3.14], helper: [-1.6, 0, 7.6, 0.6] };   // (deep enough into the lobby for the camera to be inside as well)
   function mem() { var s = RP.part('story', { flags: {} }); return s.tower || (s.tower = { found: {} }); }
   function n(mm) { return Object.keys(mm.found).length; }
   var DO = { believe: function (v) { K.now.belief = Math.min(1, K.now.belief + v / 100); }, caught: function () { K.now.caught++; K.now.belief = Math.max(0, K.now.belief - 0.15); }, sayit: function () { K.now.saidit = true; T.set('said'); } };
@@ -37,9 +38,9 @@
       { id: 'round', text: 'Find out how the tower works', sub: 'Seven things. Four are enough. Not while he is looking.', at: null, checkpoint: true,
         enter: function (mm) {
           K.meter(null); T.hush(); mm.found = {}; mm.away = 0; mm.busy = false; K.halt(K.car0() || {}); K.fade(function () {
-            K.be('mara', sp('door', 0, 5)); K.person(mm, 'hale', sp('hale', 2.5, 6)); K.person(mm, 'dov', sp('dov', -1, 7)); K.face(mm.men.hale); K.say(mm, 'meet', { do: DO });
+            K.be('mara', sp('start', 0, 5)); K.person(mm, 'hale', sp('host', 2.5, 6)); K.person(mm, 'dov', sp('helper', -1, 7)); K.face(mm.men.hale); K.say(mm, 'meet', { do: DO });
             THINGS.forEach(function (q) { look(mm, q); K.mark(mm, q[0], sp(q[0], q[1], q[2]), q[3]); });
-            reason(mm, 'faint', 'Nod to Dov', 'faint', function () { return mm.men.dov ? mm.men.dov.pos : sp('dov', -1, 7); }); reason(mm, 'park', 'Telephone Jonah', 'park', sp('phone', 9.5, 10)); reason(mm, 'plumb', 'Ask about the plumbing', 'plumb', sp('pipes', 28, 3.4));
+            reason(mm, 'faint', 'Nod to Dov', 'faint', function () { return mm.men.dov ? mm.men.dov.pos : sp('dov', -1, 7); }); reason(mm, 'park', 'Call Jonah', 'park', sp('phone', 9.5, 10)); reason(mm, 'plumb', 'Ask about the plumbing', 'plumb', sp('pipes', 28, 3.4));
             K.use(mm, 'up', sp('lifts', 46, 7), 'Go up to the terrace', 0.6, function () { mm.up = true; }, function () { return n(mm) >= NEED && !T.busy(1); });
           });
         },

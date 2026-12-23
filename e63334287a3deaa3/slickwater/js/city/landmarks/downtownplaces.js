@@ -1,0 +1,63 @@
+/*
+ * Places Downtown that open photos of 2024 and 2025 showed to be bare in the game (who took them: credits/downtown.md; looked at only): the square
+ * in front of the school at Chambers and West Street, with its fields of light and dark slabs, planters and a long row of the bicycle share, and the
+ * painted wall round the ball court across the street. All paintings here are our own. V.mural also paints the sheds on the Trade Center's empty
+ * lot (fidi.js, wtc2low).
+ */
+(function () {
+  'use strict';
+  var L = RP.Landmarks, S = L.style, V = RP.Villages, K = RP.Parks, PI = Math.PI, TAU = PI * 2;
+  // the painters' tin: smooth (on a wall) and ribbed (on steel boxes)
+  var TIN = ['#2f6f9f', '#c9502f', '#d9a93a', '#2f8a80', '#c96f86', '#3b2f5a', '#d9d2bf', '#23262b'], N = TIN.length;
+  TIN.forEach(function (c, i) { S('muS' + i, { kind: 0, tex: 'stucco', wall: c, rough: 0.7, grit: 0.4 }); S('muR' + i, { wall: c }, 'dPaintA'); });
+
+  // a painting on the front of the frame k is at: from x0 to x1, y0 to y1, z metres out. set 'muS' or 'muR'
+  V.mural = function (k, x0, x1, y0, y1, z, set, r) {
+    var n = Math.max(1, Math.round((x1 - x0) / (3.2 + r() * 1.6) / Math.max(1, (y1 - y0) / 4.5))), w = (x1 - x0) / n, last = -1, i;
+    function p(P, c, d) { k.poly(P.map(function (q) { return [q[0], q[1], z + d * 0.015]; }), set + c, { n: [0, 0, 1] }); }
+    function round(cx, cy, rx, ry, a0, a1, m, c, d) { var P = [[cx, cy]], j; for (j = 0; j <= m; j++) { var a = a0 + (a1 - a0) * j / m; P.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); } if (a1 - a0 > 6.2) P.shift(), P.pop(); p(P, c, d); }
+    for (i = 0; i < n; i++) (function () {
+      var a = x0 + i * w, b = a + w, h = y1 - y0, m = (a + b) / 2, c = Math.floor(r() * N); if (c === last) c = (c + 3) % N; last = c;
+      var d = (c + 1 + Math.floor(r() * 3)) % N, e = (c + 4 + Math.floor(r() * 3)) % N, what = Math.floor(r() * 7), j, q, R = Math.min(w, h) / 2; p([[a, y0], [b, y0], [b, y1], [a, y1]], c, 0);
+      if (what === 0) for (j = 0; j < 4; j++) { q = w / 4; p([[a + j * q, y0], [a + (j + 0.5) * q, y0], [Math.min(b, a + (j + 1) * q), y1], [Math.min(b, a + (j + 0.5) * q), y1]], j % 2 ? d : e, 1); }                    // slanting bars
+      else if (what === 1) [1, 0.72, 0.46, 0.22].forEach(function (f, j) { round(m, y0, w / 2 * f, Math.min(h, w * 0.62) * f, 0, PI, 12, j % 2 ? c : j ? e : d, j + 1); });                                                // a sun coming up
+      else if (what === 2) for (j = 0; j < 3; j++) { q = [y0 + h * j / 3, y0 + h * (j + 1) / 3]; p([[a, q[0]], [m, q[0]], [a, q[1]]], d, 1); p([[m, q[0]], [b, q[0]], [m, q[1]]], e, 1); }                                 // triangles
+      else if (what === 3) { for (j = 0; j < 8; j++) { q = j * TAU / 8; round(m + Math.cos(q) * R * 0.62, y0 + h / 2 + Math.sin(q) * R * 0.62, R * 0.3, R * 0.3, 0, TAU, 8, j % 2 ? d : e, 1); } round(m, y0 + h / 2, R * 0.36, R * 0.36, 0, TAU, 10, 2, 2); }   // a flower
+      else if (what === 4) for (j = 0; j < 3; j++) for (q = 0; q < 6; q++) { var f = function (u) { return y0 + h * (0.72 - j * 0.24) + Math.sin(u * TAU / 6 * 1.0 + j * 1.3) * h * 0.09; }; p([[a + w * q / 6, y0], [a + w * (q + 1) / 6, y0], [a + w * (q + 1) / 6, f(q + 1)], [a + w * q / 6, f(q)]], [d, e, (d + 2) % N][j], j + 1); }   // the harbor
+      else if (what === 5) for (j = 0; j < 9; j++) round(a + w * (j % 3 + 0.5) / 3, y0 + h * (Math.floor(j / 3) + 0.5) / 3, R * 0.23, R * 0.23, 0, TAU, 8, j % 2 ? d : e, 1);                                              // dots
+      else { p([[a, y0 + h * 0.5], [m, y0 + h * 0.12], [b, y0 + h * 0.5], [m, y0 + h * 0.88]], d, 1); round(m, y0 + h / 2, R * 0.42, R * 0.42, 0, TAU, 12, 6, 2); round(m, y0 + h / 2, R * 0.2, R * 0.2, 0, TAU, 10, 7, 3); }   // an eye
+    })();
+  };
+
+  // ------------------------------------------------------------------ the school's square: u metres uptown from Chambers Street, v to the east, 0 at its edge towards West Street
+  var A = [136.5, 5057], U = [-0.33, -0.944]; function at(u, v) { return [A[0] + U[0] * u - U[1] * v, A[1] + U[1] * u + U[0] * v]; }
+  var G = [];
+  // fields of slabs: rows across, their seams swinging from side to side, light and dark by turns
+  (function () {
+    var i, j, D = 4.4, M = [-19, -14.2, -9.6, -5, -0.2]; function v(j, u) { return M[j] + (j && j < 4 ? Math.sin(u * 0.075 + j * 0.9) * 1.7 : 0); }
+    for (i = 0; i < 15; i++) for (j = 0; j < 4; j++) { var a = 4 + i * D, b = a + D, q = []; [[a, j], [a, j + 1], [b, j + 1], [b, j]].forEach(function (c) { q.push.apply(q, at(c[0], v(c[1], c[0]))); }); G.push([(i + j) % 2 ? 'pale' : 'blue', 0.012, q, true]); }
+    [[0.2, 'brick'], [2.1, 'pale']].forEach(function (s) { G.push([s[1], 0.012, [].concat(at(s[0], -19), at(s[0], -0.2), at(s[0] + 1.9, -0.2), at(s[0] + 1.9, -19)), true]); });
+  })();
+  if (K) K.add('hud14', {
+    ground: G,
+    things: function (S, p) {
+      var i, q, y, e = Math.atan2(-U[1], U[0]), hue = [0.0, 0.16, 0.30];   // e: looking east, away from the square
+      function put(m, q, w, sol) { y = p.y(q[0], q[1]); S.add(m, q[0], y, q[1], w, 1); if (sol) K.solid(p, { x: q[0], z: q[1], hx: sol[0], hz: sol[1], y0: y, y1: y + sol[2], yaw: w, mat: sol[3] }); }
+      // the bicycle share: forty docks in one row, most of them full
+      put('dockpost', at(8, -1.5), e, [0.4, 0.25, 2, 'metal']);
+      for (i = 0; i < 40; i++) { q = at(9.2 + i * 0.8, -1.5); put('dock', q, e); if (i % 7 !== 4 && i % 11 !== 9) { y = p.y(q[0], q[1]); S.add('bike', q[0] - Math.sin(e) * 0.72, y, q[1] - Math.cos(e) * 0.72, e, 1, 1, RP.Pool.tint(hue[0], hue[1], hue[2]), 2000, e); } }
+      q = at(9.2 + 19.5 * 0.8, -1.9); K.solid(p, { x: q[0], z: q[1], hx: 16, hz: 0.75, y0: 0, y1: 1.1, yaw: e, mat: 'metal' });
+      // low planters with small trees along the school
+      for (i = 0; i < 6; i++) { q = at(14 + i * 8.5, -17.2); RP.Flora.addTree(S, 'cherry', q[0], 0.6, q[1], i * 1.7, 4.6 + (i % 3) * 0.6, 1, ''); K.solid(p, { x: q[0], z: q[1], hx: 0.09, hz: 0.09, y0: 0, y1: 3, mat: 'wood' }); for (var j = -1; j < 2; j++) { var o = at(14 + i * 8.5 + j * 1.1, -17.2); S.add('tuft', o[0], 0.68, o[1], i + j, 0.9); } }
+    },
+    build: [function (k) { for (var i = 0; i < 6; i++) { var q = at(14 + i * 8.5, -17.2); k.at(q[0], q[1], Math.atan2(-U[1], U[0])); k.box(0, 0, 4.6, 1.9, 0, 0.62, 'pkPink', { plain: true }); k.box(0, 0, 4.1, 1.4, 0.62, 0.66, 'muSoil', { plain: true }); k.solid2(0, 0, 2.3, 0.95, 0, 0.62); } k.at(); }]
+  });
+  S('pkGranDk', { kind: 0, tex: 'stone', wall: '#5f5a53', rough: 0.55, jw: 1.5, jh: 0 }); S('muSoil', { kind: 0, tex: 'dirt', wall: '#4a4233', rough: 0.95 });
+
+  // ------------------------------------------------------------------ the ball court on the other side of West Street: a painted wall under its fence
+  L.add('courtMural', { x: 233, z: 5064, near: 110, local: true, shell: function (k) {
+    [[[207.4, 5063.2], [225.6, 5063.8]], [[229.2, 5063.95], [237.2, 5064.25]], [[237.2, 5064.25], [257.6, 5065.25]]].forEach(function (s) { var l = V.front(k, s[0], s[1]); k.box(l / 2, -0.25, l, 0.5, 0, 0.98, 'muS0', { plain: true }); k.solid2(l / 2, -0.25, l / 2, 0.25, 0, 0.98); }); k.at();
+  }, detail: function (k) {
+    [[[207.4, 5063.2], [225.6, 5063.8], 3], [[229.2, 5063.95], [237.2, 5064.25], 8], [[237.2, 5064.25], [257.6, 5065.25], 5]].forEach(function (s) { var l = V.front(k, s[0], s[1]); V.mural(k, 0, l, 0.03, 0.94, 0.02, 'muS', RP.M.rng(s[2])); V.slab(k, 0, l, 0.94, 1.02, 0.05, 'muS6'); }); k.at();
+  } });
+})();

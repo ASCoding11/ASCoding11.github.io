@@ -294,7 +294,7 @@ stan: ... Tell him the left point's glued.
 == split
 {?her} mara: He gets mornings. You get the lights.
   > Él, las mañanas. Tú, las luces.
-{?!her} jonah: What if he does mornings, and you do nights? She's got a torch. She's better at night!
+{?!her} jonah: What if he does mornings, and you do nights? She's got a flashlight. She's better at night!
   > ¿Y si él va en la mañana y tú en la noche? Trae antorcha. ¡De noche se ve mejor!
 stan: ... She IS better at night.
   > ... De noche SÍ se ve mejor.
@@ -323,7 +323,7 @@ lou: I ran... I ran the whole... whoo.
   > Que cuides el pico izquierdo.
 {?!split} lou: ... I broke that in 2011. I never told him.
   > ... La rompí en 2011. Nunca le dije.
-{?!split} lou: I'm going to go find him. Hold my torch.
+{?!split} lou: I'm going to go find him. Hold my flashlight.
   > Voy a buscarlo. Tenme la antorcha.
 {?!split her} mara: No.
   > No.
