@@ -8,7 +8,7 @@
 (function (G) {
   'use strict';
   const EX = G.EX = G.EX || {}, D = G.document;
-  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '5';   // raise with the ?v= numbers on the places' pages
+  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '6';   // raise with the ?v= numbers on the places' pages
   const ALL = ['lime', 'trim', 'sand', 'schist', 'slate', 'tile', 'lead', 'wood', 'paint', 'iron', 'bronze', 'gold', 'brick', 'brown', 'concrete', 'marble', 'stucco', 'clap', 'shingle', 'gravel', 'granite', 'panel', 'glass', 'pane', 'bark', 'lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'leaves'];
 
   const ringArea = r => { let a = 0; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; a += r[i][0] * q[1] - q[0] * r[i][1]; } return a / 2; };
@@ -52,7 +52,7 @@
       const three = new URL(opts.three, location.href).href, sets = (opts.sets || []).map(s => new URL(s, location.href).href + '?v=' + VER);
       let fa = 0, fb = 0; const both = () => step(0.1 + 0.55 * (fa * 0.75 + fb * 0.25));
       const jobs = Promise.all([work({ job: 'place', three, base: BASE, v: '?v=' + VER, names: SURFACES, sets, place: pj, ground, detail: Q, far: far && { b: far.b, br: far.br }, statues: stat }, f => { fa = f * 0.9; both(); }).then(r => { fa = 1; both(); return r; }), work({ job: 'trees', three, base: BASE, v: '?v=' + VER, detail: Q }).then(r => { fb = 1; both(); return r; })]);
-      S.rooms(T, PL.rooms); S.init(T, R, Q, SURFACES); if (PL.paving) S.gu.uPaveT.value.set(...PL.paving); mark('surfaces');
+      S.rooms(T, PL.rooms); S.walk = PL.walk || 'pave'; S.init(T, R, Q, SURFACES); if (PL.paving) S.gu.uPaveT.value.set(...PL.paving); mark('surfaces');
       U.uWorld.value = new T.Vector4(X0, -Y1, 1 / (X1 - X0), 1 / (Y1 - Y0));
       const sky = new T.DataTexture(new Uint8Array(sb), pj.sky[0], pj.sky[1], T.RedFormat, T.UnsignedByteType); sky.minFilter = sky.magFilter = T.LinearFilter; sky.unpackAlignment = 1; sky.needsUpdate = true; const sk = new Uint8Array(sb), smx = pj.sky[0], smy = pj.sky[1]; W.open = (x, y) => { const i = Math.round((x - X0) / 4), j = Math.round((Y1 - y) / 4); return i < 0 || j < 0 || i >= smx || j >= smy ? 1 : sk[j * smx + i] / 255; }; U.uSkyMap.value = sky;
       const hf = new Uint16Array(gx * gy); for (let i = 0; i < hf.length; i++) hf[i] = T.DataUtils.toHalfFloat(ground[i]); const ht = new T.DataTexture(hf, gx, gy, T.RedFormat, T.HalfFloatType); ht.minFilter = ht.magFilter = T.LinearFilter; ht.unpackAlignment = 2; ht.needsUpdate = true; U.uHgt.value = ht;
@@ -67,6 +67,7 @@
 
     /* ---------- buildings ---------- */
     const shMat = new T.MeshBasicMaterial({ side: T.DoubleSide, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1.6, polygonOffsetUnits: 3 });
+    let shLace = null;
     function addBuildings(built) {
       W.tris = 0; W.movers = {};   // what T.mover() made: drawn where place.js's live() puts it
       built.cells.forEach(c => {
@@ -74,7 +75,7 @@
           const o = c[q[0]]; if (!o) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(o.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(o.nrm, q[0] === 'walls' ? 4 : 4, true)); g.setAttribute('color', new T.BufferAttribute(o.col, 4, true));
           if (q[0] === 'walls') { g.setAttribute('aF', new T.BufferAttribute(o.f, 4)); g.setAttribute('aS', new T.BufferAttribute(o.s, 2)); } else { g.setAttribute('uv', new T.BufferAttribute(o.uv, 2)); g.setAttribute('aL', new T.BufferAttribute(o.layer, 1)); }
           g.setIndex(new T.BufferAttribute(o.idx, 1)); g.computeBoundingSphere(); W.tris += o.idx.length / 3; for (const k in g.attributes) g.attributes[k].onUpload(drop); g.index.onUpload(drop);
-          const m = new T.Mesh(g, S.material(c.id === 'clear' ? 'clear' : q[0] === 'solid' && c.id.startsWith('front:') ? 'front' : q[1])); m.matrixAutoUpdate = false; if (c.id === 'clear') m.renderOrder = 6; m.name = c.id + q[1]; W.scene.add(m); if (c.id.startsWith('move:')) { (W.movers[c.id.slice(5)] = W.movers[c.id.slice(5)] || []).push(m); return; } if (c.far) return; const s = new T.Mesh(g, shMat); s.matrixAutoUpdate = false; shScene.add(s);
+          const lace = c.id.startsWith('lace:'), m = new T.Mesh(g, S.material(c.id === 'clear' ? 'clear' : lace ? 'lace' : q[0] === 'solid' && c.id.startsWith('front:') ? 'front' : q[1])); m.matrixAutoUpdate = false; if (c.id === 'clear') m.renderOrder = 6; m.name = c.id + q[1]; W.scene.add(m); if (c.id.startsWith('move:')) { (W.movers[c.id.slice(5)] = W.movers[c.id.slice(5)] || []).push(m); return; } if (c.far) return; const s = new T.Mesh(g, lace ? shLace || (shLace = S.laceShade(T)) : shMat); s.matrixAutoUpdate = false; shScene.add(s);
         });
       });
     }
