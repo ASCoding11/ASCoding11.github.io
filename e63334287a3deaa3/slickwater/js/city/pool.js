@@ -22,7 +22,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, P = RP.Pool = {}, TAU = Math.PI * 2, DIR = 'assets/streets/', VERSION = 6, OFF = typeof document === 'undefined';   // OFF: we are in the worker (grow.js), which has no page and no graphics card
+  var T = THREE, P = RP.Pool = {}, TAU = Math.PI * 2, DIR = 'assets/streets/', VERSION = 7, OFF = typeof document === 'undefined';   // OFF: we are in the worker (grow.js), which has no page and no graphics card
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   // ------------------------------------------------------------------ pictures: one array, a layer each
@@ -51,37 +51,38 @@
   function cellOf(im, x, y, n) { cx.setTransform(1, 0, 0, -1, 0, PN); cx.clearRect(0, 0, PN, PN); cx.drawImage(im, x, y, n, n, 0, 0, PN, PN); return cx.getImageData(0, 0, PN, PN).data; }   // (upside down: v runs up)
   // The picture files, taken apart: out('A', layer, pixels) for colour, out('B', layer, pixels) for relief, and the far trees'
   // out('far', { w, h, c: [level, ...], n: [level, ...] }). Runs in the worker; in the page only where a worker can't
-  P.pictures = function (low, out) {
-    if (!cx || P.low !== low) size(low); var N = PN;
-    return Promise.all([picture(low ? 'leaves.low.webp' : 'leaves.2048.webp').then(function (I) {
-      var W = N * 4, i, k, px, rg, col;
+  // first: the small files, blown up, so that there is something to see at the title; the full ones come later (P.rest)
+  P.pictures = function (low, out, first) {
+    if (!cx || P.low !== low) size(low); var N = PN, full = low; low = low || first; var F = low ? 256 : 512;   // F: a cell in the file
+    return Promise.all([full && !first ? null : picture(low ? 'leaves.low.webp' : 'leaves.2048.webp').then(function (I) {
+      var W = F * 4, i, k, px, rg, col;
       for (i = 0; i < 16; i++) {
-        var x = i % 4 * N, y = Math.floor(i / 4) * N, cut = cellOf(I, x, y, N); px = new Uint8Array(N * N * 4);
-        if (!low) { col = cellOf(I, x, y + W, N); rg = new Uint8Array(N * N * 2); for (k = 0; k < N * N; k++) { rg[k * 2] = col[k * 4]; rg[k * 2 + 1] = col[k * 4 + 1]; } out('B', i, rg); }
-        col = cellOf(I, x, y + W * (low ? 1 : 2), N); for (k = 0; k < N * N; k++) { px[k * 4] = col[k * 4]; px[k * 4 + 1] = col[k * 4 + 1]; px[k * 4 + 2] = col[k * 4 + 2]; px[k * 4 + 3] = cut[k * 4]; } out('A', i, px);
+        var x = i % 4 * F, y = Math.floor(i / 4) * F, cut = cellOf(I, x, y, F); px = new Uint8Array(N * N * 4);
+        if (!low) { col = cellOf(I, x, y + W, F); rg = new Uint8Array(N * N * 2); for (k = 0; k < N * N; k++) { rg[k * 2] = col[k * 4]; rg[k * 2 + 1] = col[k * 4 + 1]; } out('B', i, rg); }
+        col = cellOf(I, x, y + W * (low ? 1 : 2), F); for (k = 0; k < N * N; k++) { px[k * 4] = col[k * 4]; px[k * 4 + 1] = col[k * 4 + 1]; px[k * 4 + 2] = col[k * 4 + 2]; px[k * 4 + 3] = cut[k * 4]; } out('A', i, px);
       }
-    }), picture(low ? 'surf.low.webp' : 'surf.512.webp').then(function (I) {
+    }), full && !first ? null : picture(low ? 'surf.low.webp' : 'surf.512.webp').then(function (I) {
       for (var i = 0; i < SURF; i++) {
-        out('A', 16 + i, new Uint8Array(cellOf(I, i * N, 0, N).buffer)); if (low) continue;
-        var col = cellOf(I, i * N, N, N), rg = new Uint8Array(N * N * 2); for (var k = 0; k < N * N; k++) { rg[k * 2] = col[k * 4]; rg[k * 2 + 1] = col[k * 4 + 1]; } out('B', 16 + i, rg);
+        out('A', 16 + i, new Uint8Array(cellOf(I, i * F, 0, F).buffer)); if (low) continue;
+        var col = cellOf(I, i * F, F, F), rg = new Uint8Array(N * N * 2); for (var k = 0; k < N * N; k++) { rg[k * 2] = col[k * 4]; rg[k * 2 + 1] = col[k * 4 + 1]; } out('B', 16 + i, rg);
       }
-    }), P.noFar ? null : picture('far.webp').then(function (I) { out('far', 0, farPics(I)); })]);
+    }), P.noFar ? null : picture(first ? 'far.low.webp' : 'far.webp').then(function (I) { out('far', 0, farPics(I, first ? CELL / 2 : CELL)); })]);
   };
   // far.webp: colour, direction and cut-out one above the other. Smaller pictures are made cell by cell, each with as much leaf left
   // as the full one has (a plain average would let a tree thin out, or fill in, with distance)
-  function farPics(I) {
+  function farPics(I, C) {
     var w = I.width, h = I.height / 3, c0 = canvas(w); c0.height = I.height; var x0 = c0.getContext('2d', { willReadFrequently: true }); x0.drawImage(I, 0, 0); var d = x0.getImageData(0, 0, w, h * 3).data, n = w * h, i, c = [new Uint8Array(n * 4)], nn = [new Uint8Array(d.buffer.slice(n * 4, n * 8))], m = n * 8;
     c[0].set(d.subarray(0, n * 4)); for (i = 0; i < n; i++) c[0][i * 4 + 3] = d[m + i * 4];
-    var C = CELL, W = w, H = h, cover = [], CUT = 102;
-    for (var l = 0; l < 6; l++) {
-      if (l) { c.push(half(c[l - 1], W, H, true)); nn.push(half(nn[l - 1], W, H)); W /= 2; H /= 2; C /= 2; }
+    var cell = C, W = w, H = h, cover = [], CUT = 102;
+    for (var l = 0; C >= 3; l++, C /= 2, W /= 2, H /= 2) {
+      if (l) { c.push(half(c[l - 1], W * 2, H * 2, true)); nn.push(half(nn[l - 1], W * 2, H * 2)); }
       for (var gy = 0, q = 0; gy < H; gy += C) for (var gx = 0; gx < W; gx += C, q++) {
         var a = c[l], hist = new Uint32Array(256), x, y; for (y = 0; y < C; y++) for (x = 0; x < C; x++) hist[a[((gy + y) * W + gx + x) * 4 + 3]]++;
         if (!l) { var s = 0; for (i = CUT; i < 256; i++) s += hist[i]; cover[q] = s / (C * C); continue; }
         var need = cover[q] * C * C, t = 255, sum = hist[255]; while (t > 1 && sum < need) sum += hist[--t]; var k = Math.min(3, CUT / t); if (Math.abs(k - 1) > 0.01) for (y = 0; y < C; y++) for (x = 0; x < C; x++) { i = ((gy + y) * W + gx + x) * 4 + 3; a[i] = Math.min(255, a[i] * k + 0.5); }
       }
     }
-    return { w: w, h: h, c: c, n: nn };
+    return { w: w, h: h, cell: cell, c: c, n: nn };
   }
   function half(a, w, h, cut) {   // (colours weigh as much as there is leaf in them)
     var W = w / 2, H = h / 2, o = new Uint8Array(W * H * 4);
@@ -91,15 +92,30 @@
   // The start: pictures and trees come from the worker, a piece at a time, while the page does other things
   P.load = function () {
     var low = RP.R.qname === 'low'; size(low); P.uA.value = make(PN, T.RGBAFormat, true); if (!low) P.uB.value = make(PN, T.RGFormat, false);
-    if (!low) { var rg = new Uint8Array(PN * PN * 2).fill(128); for (var i = 16 + SURF; i < NL; i++) put(P.uB.value, i, PN, rg, true); }
+    if (!low) { var rg = new Uint8Array(PN * PN * 2).fill(128); for (var i = 0; i < NL; i++) put(P.uB.value, i, PN, rg, true); }
     function out(k, i, px) { if (k === 'far') P.farPx = px; else put(k === 'A' ? P.uA.value : P.uB.value, i, PN, px, k === 'B'); }
+    RP.sys.later('street pictures', P.rest, 3);
+    return fetchAll(low, true, out).then(function (g) { if (!low) mips(P.uB.value); return g; });
+  };
+  function fetchAll(low, first, out) {
     return new Promise(function (ok, no) {
-      var w = null, grown = null; function here(e) { if (w) w.terminate(); w = null; console.warn('Streets: no worker (' + (e && e.message || e) + '), growing trees in the page'); P.pictures(low, out).then(function () { ok(null); }, no); }
+      var w = null, grown = null; function here(e) { if (w) w.terminate(); w = null; console.warn('Streets: no worker (' + (e && e.message || e) + '), done in the page'); P.pictures(low, out, first).then(function () { ok(null); }, no); }
       try { if (P.noWorker) throw 'switched off'; w = new Worker('js/city/grow.js?v=' + VERSION); } catch (e) { here(e); return; }
       w.onerror = function (e) { if (w) here(e); };
-      w.onmessage = function (e) { if (!w) return; var d = e.data; if (d.bad) return here(d.bad); if (d.models) grown = d.models; else if (d.done) { w.terminate(); w = null; P.helped = true; ok(grown); } else out(d.k, d.i, d.px); };
-      w.postMessage({ q: RP.R.qname, noFar: !!P.noFar });
-    }).then(function (g) { if (!low) mips(P.uB.value); return g; });
+      w.onmessage = function (e) { if (!w) return; var d = e.data; if (d.bad) return here(d.bad); if (d.models) grown = d.models; else if (d.done) { w.terminate(); w = null; if (first) P.helped = true; ok(grown); } else out(d.k, d.i, d.px); };
+      w.postMessage({ q: RP.R.qname, noFar: !!P.noFar, first: first });
+    });
+  }
+  // after the title: the full pictures, a layer every other frame or so once the game runs
+  P.rest = function () {
+    var low = P.low, l = []; return fetchAll(low, false, function (k, i, px) { l.push([k, i, px]); }).then(function () {
+      return new Promise(function (ok) {
+        (function one() {
+          var q = l.shift(); if (!q) { if (!low) { mips(P.uB.value); if (P.ready) mips(P.uA.value); } P.full = true; ok(); return; }
+          if (q[0] === 'far') { P.farPx = q[2]; if (farMesh) farTex(); } else put(q[0] === 'A' ? P.uA.value : P.uB.value, q[1], PN, q[2], q[0] === 'B'); if (P.ready) setTimeout(one, 40); else one();
+        })();
+      });
+    });
   };
   // P.print('ads', function (ctx, n) { ... draw on an n by n canvas ... }); P.printed() once after the last one
   P.print = function (name, fn) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, PN, PN); cx.save(); fn(cx, PN); cx.restore(); var d = cx.getImageData(0, 0, PN, PN).data, o = new Uint8Array(d.length), y; for (y = 0; y < PN; y++) o.set(d.subarray(y * PN * 4, (y + 1) * PN * 4), (PN - 1 - y) * PN * 4); put(P.uA.value, P.LAYER[name], PN, o); };
@@ -230,13 +246,15 @@
       uniforms(sh, P.leaf); sh.vertexShader = vert(sh.vertexShader, P.leaf);
       sh.fragmentShader = (low ? '' : '#define PLANT_N\n') + HEAD + '\n' + sh.fragmentShader
         .replace('#include <color_fragment>', ['dissolve();', LEAF, 'vec2 pT = vec2(0.0);',
-          'if (pM < 2) { diffuseColor.a = lA; if (pM == 0) lf.rgb = mix(vec3(dot(lf.rgb, vec3(0.3, 0.6, 0.1))), lf.rgb, 0.80) * vec3(1.06, 0.95, 0.98); diffuseColor.rgb *= lf.rgb * vC;', '#ifdef PLANT_N', 'pT = (textureGrad(uPB, pUV, pX, pY).xy * 2.0 - 1.0) * 0.8;', '#endif', '}',
+          'if (pM < 2) { diffuseColor.a = lA; if (pM == 0) lf.rgb = mix(vec3(dot(lf.rgb, vec3(0.3, 0.6, 0.1))), lf.rgb, 0.80) * vec3(1.06, 0.95, 0.98); diffuseColor.rgb *= lf.rgb * (pM == 0 ? vC * 0.80 + vec3(0.23, 0.26, 0.17) : vC);', '#ifdef PLANT_N', 'pT = (textureGrad(uPB, pUV, pX, pY).xy * 2.0 - 1.0) * 0.8;', '#endif', '}',
           'else { vec3 mean = pUV.z < 16.5 ? vec3(0.42, 0.40, 0.276) : pUV.z < 17.5 ? vec3(0.326, 0.296, 0.238) : pUV.z < 18.5 ? vec3(0.42, 0.337, 0.277) : vec3(0.42, 0.32, 0.246); diffuseColor.rgb *= vC * lf.rgb / mean;',
           '#ifdef PLANT_N', 'pT = (textureGrad(uPB, pUV, pX, pY).xy * 2.0 - 1.0) * 1.5; pT *= min(1.0, 0.9 / max(length(pT), 1e-3));', '#endif', '}',
           // whatever hangs right in front of the camera, or between it and the player, dissolves
           'if (pM < 2) { vec3 fp = -vViewPosition; float fd = length(fp), ft = dot(fp, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), fk = smoothstep(0.6, 1.8, fd);',
           '  if (ft < 0.9) fk = min(fk, mix(1.0, smoothstep(0.35, 0.95, length(fp - uFoc.xyz * clamp(ft, 0.0, 1.0))), uFoc.w)); if (fk < 1.0 && ign() > fk - 0.001) discard; }'].join('\n'))
         .replace('#include <normal_fragment_maps>', ['normal = normalize(vNormal);', '#ifdef PLANT_N', 'normal = pBump(normal, pT, vU.xy, -vViewPosition);', '#endif'].join('\n'))   // (a leaf is lit the same from both sides)
+        // the sky shines through a leaf from its other side, greener than it came: without this a crown is black from below and in the shade of a street
+        .replace('#include <lights_fragment_maps>', ['#include <lights_fragment_maps>', '#if defined( RE_IndirectDiffuse ) && defined( USE_FOG )', 'if (pM < 2) { vec3 lW = inverseTransformDirection(-geometryNormal, viewMatrix), lP = cameraPosition + vFogDir; irradiance += PI * skyLight(lW) * citySky(lP, lW) * vec3(0.60, 0.76, 0.26); }', '#endif'].join('\n'))
         .replace('#include <lights_fragment_end>', ['#include <lights_fragment_end>', '#if NUM_DIR_LIGHTS > 0', 'if (pM < 2) {', '  vec3 sL = directLight.direction, sC = directLight.color, eV = normalize(vViewPosition);',
           '  if (pM == 0) { float thr = max(0.0, -dot(normal, sL)); reflectedLight.directDiffuse += sC * BRDF_Lambert(diffuseColor.rgb * vec3(1.12, 1.0, 0.62)) * ((0.42 * thr + 0.06) * (1.0 + 1.1 * pow(max(0.0, -dot(eV, sL)), 3.0))); }',
           low ? '' : '  reflectedLight.directDiffuse += sC * (0.022 * pow(max(0.0, dot(normal, normalize(sL + eV))), 22.0));', '}', '#endif'].join('\n'));
@@ -389,10 +407,13 @@
     return [A, B].map(function (rt) { var px = new Uint8Array(W2 * H2 * 4); r.readRenderTargetPixels(rt, 0, 0, W2, H2, px); rt.dispose(); return px; });
   };
   P.farInit = function (names) {
-    var d = P.farPx, r = RP.R.renderer; if (!d) return; P.farPx = null; P.farRows = d.h / CELL; names.forEach(function (n, i) { P.models[P.id[n]].far = i; });
-    function tex(l) { var t = new T.DataTexture(l[0], d.w, d.h, T.RGBAFormat); t.mipmaps = l.map(function (a, i) { return { data: a, width: d.w >> i, height: d.h >> i }; }); t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; r.initTexture(t); t.mipmaps = []; t.image = { data: null, width: d.w, height: d.h }; return t; }
-    P.farU.tFC.value = tex(d.c); P.farU.tFN.value = tex(d.n); farMake();
+    if (!P.farPx) return; names.forEach(function (n, i) { P.models[P.id[n]].far = i; }); farTex(); farMake();
   };
+  function farTex() {
+    var d = P.farPx, r = RP.R.renderer, was = [P.farU.tFC.value, P.farU.tFN.value]; P.farPx = null; P.farRows = d.h / d.cell;
+    function tex(l) { var t = new T.DataTexture(l[0], d.w, d.h, T.RGBAFormat); t.mipmaps = l.map(function (a, i) { return { data: a, width: d.w >> i, height: d.h >> i }; }); t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; r.initTexture(t); t.mipmaps = []; t.image = { data: null, width: d.w, height: d.h }; return t; }
+    P.farU.tFC.value = tex(d.c); P.farU.tFN.value = tex(d.n); was.forEach(function (t) { if (t) t.dispose(); });
+  }
   function farMake() {
     var g = new T.InstancedBufferGeometry(), low = P.low; g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setAttribute('normal', new T.Float32BufferAttribute(new Float32Array(12), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = 0;
     var m = new T.MeshLambertMaterial({ side: T.DoubleSide, alphaTest: 0.4 }); m.name = 'streets-far'; if (RP.R.q.msaa) m.alphaToCoverage = true;

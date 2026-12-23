@@ -85,9 +85,31 @@ for x in D:
     if dorm: s = max(1 + shop, round((hm - hc - g0) / 2.95) + (1 if shop else 0))
     di = n // 2 if ten or n > 4 else 0 if hsh(sk + str(int(x['block']))) % 2 else n - 1; esc = 1 if ten and s >= 4 and h % 4 else 0; vine = 1 if not ten and not shop and h % 19 == 0 else 0; shut = 1 if t in ('fed', 'greek') and not shop and not ten and hm < 15 and h % 3 == 0 else 0
     sd = []
-    for f in F[1:3]:
-        if f[2] < 26: sd += [f[1], max(1, round((f[2] - .5) / 3.0))]
+    for f in F[1:6]:
+        if f[2] < 48: sd += [f[1], max(1, round((f[2] - .5) / 3.0))]
     out.append(dict(i=i, cut=cut, k=(int(B[i][7][0]), int(B[i][7][1])), s=sk, blk=x['block'], c=(float(p.centroid.x), float(p.centroid.y)), r=[addr.replace(' Street', '').replace(' Avenue', ' Av'), round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1), [round(float(v), 1) for q in P for v in q], round(hm, 1), c, t, n, s, bh, di, shop * 1 + dorm // 2 * 2 + esc * 4 + vine * 8 + shut * 16 + mans * 32, [F[0][1], *sd]]))
+# The Bowery from Houston to Grand Street: lamp shops and kitchen suppliers in low old houses, which the commission never listed. Every old house of ours
+# up to eight floors with its front on it that nobody has made yet; kind, material and floors are the City's records, as our tiles have them (style.py).
+FORMS = 'tenement,brownstone,cast iron,loft,prewar,limestone,deco,postwar,project,intl,punched,glass,condo,civic,church,industrial,school,theatre,taxpayer,ribbon,concrete,hotel,rowhouse,grid,esb,chrysler,wtc,new law,arched,stores,round arch,three-part,garment,daylight,stripe,slabs,bands,panels,firehouse,decks,deco brick,grand,new loft,bay fronts'.split(',')
+MATS = re.findall(r"^    '([a-z]+):", open(os.path.join(H, '..', '..', '..', 'js', 'city', 'walls.js')).read(), re.M)
+OLD = {'tenement': 'ten', 'brownstone': 'ital', 'cast iron': 'ital', 'loft': 'ren', 'prewar': 'ren', 'limestone': 'ren', 'industrial': 'neo', 'taxpayer': 'greek', 'rowhouse': 'fed', 'new law': 'ren', 'arched': 'queen', 'stores': 'neo', 'round arch': 'queen', 'three-part': 'ren', 'daylight': 'ren', 'grand': 'ren'}
+def colour(m):
+    for k, c in (('paintwhite|whitebrick|terrawhite|stuccowhite|ironwhite', 'white'), ('paintgrey|grey|zinc|concrete', 'grey'), ('dark$|black', 'dark'), ('pink', 'pink'), ('cream|limestone|beige|travertine|marble', 'cream'), ('orange|salmon', 'orange'), ('darkred|brownred|maroon', 'deep'), ('red', 'red'), ('brownstone|^brown|darkbrown', 'brown'), ('tan|lightbrown|ochre|sand', 'tan'), ('buff', 'buff')):
+        if re.search(k, m): return c
+    return 'red'
+for i in range(len(B)):
+    c = U[i].centroid if not U[i].is_empty else None
+    if c is None or i in own or i in seen or i in SPLIT or not (1200 < c.x < 1500 and 3500 < c.y < 4225): continue
+    full = big(U[i]); p = full.simplify(.5); P = ring(p); hm = float(B[i][6][0])
+    if not 8 < hm < 25 or len(P) > 24: continue
+    F = fronts(P, 'bowery')
+    if not F or F[0][0] or not 3.5 < F[0][2] < 24 or any(d.intersection(full).area > 4 for d in done): continue
+    I = B[i][5]; form = FORMS[int(I[0])]; mat = MATS[int(I[1]) - 8] if I[1] >= 8 else 'red'
+    if form not in OLD or re.search('glass|metal', mat): continue
+    seen.add(i); h = hsh('bowery%d' % round(c.y)); w = F[0][2]; t = OLD[form]; hc = {'fed': .4, 'greek': .75, 'ital': 1, 'neo': 1, 'queen': 1.1, 'ren': 1.35, 'ten': 1.1}[t]; n = min(14, max(2, round((w - .5) / (2.7 if form in ('loft', 'industrial', 'three-part', 'daylight') else 2.1)))); s = max(2, round((hm - hc - 3.7) / 3.2) + 1); s = int(I[6]) if I[6] > 1 and 2.5 < (hm - hc - 3.7) / (int(I[6]) - 1) < 5 else s; sd = []
+    for f in F[1:6]:
+        if f[2] < 48: sd += [f[1], max(1, round((f[2] - .5) / 3.0))]
+    out.append(dict(i=i, cut=False, k=(int(B[i][7][0]), int(B[i][7][1])), s='bowery', blk=str(int(c.y // 80)), c=(float(c.x), float(c.y)), r=['Bowery %s%d' % ('lamps ' if c.y > 3985 else 'kitchens ', round(c.y)), round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1), [round(float(v), 1) for q in P for v in q], round(hm, 1), colour(mat), t, n, s, 0, n // 2, 1 + (4 if form in ('tenement', 'new law', 'arched', 'loft') and s > 3 else 0), [F[0][1], *sd]]))
 # (a building that is cut up is left out of the tiles whole: every house of it must be there, or none)
 got = collections.Counter(o['i'] for o in out if o['cut']); bad = {i for i in got if got[i] < len(SHARE[i])}; why['part of a cut-up one'] = sum(got[i] for i in bad); print(len(got) - len(bad), 'outlines cut up into', sum(got.values()) - why['part of a cut-up one'], 'houses'); out = [o for o in out if not (o['cut'] and o['i'] in bad)]
 G = collections.defaultdict(list)

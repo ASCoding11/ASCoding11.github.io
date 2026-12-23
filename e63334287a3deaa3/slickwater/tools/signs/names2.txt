@@ -149,13 +149,13 @@ juice|*|Celery Of The Month|JUICE BAR|j|c|white/green/green
 bakery|*|La Rosa de Harina|PAN CALIENTE|p|p|pink/red/red
 bakery|*|Knead To Know|BREAD · PASTRY|j|p|white/black/black
 bakery|*|Crumbs Of Comfort|CAKES · PIES · COOKIES|t|p|mint/brown/brown
-bakery|vil|Magnolia-ish Cupcakes|THE LINE STARTS HERE|t|p|mint/brown/pink
+bakery|vil|Three Bite Cupcakes|TWO IF HUNGRY|t|p|mint/brown/pink
 bakery|*|Rye Not|BAKERY|s|p|cream/brown/brown
 candy|*|Sweet Sixteenth Street|CANDY · CHOCOLATE|p|c|pink/white/white
 candy|*|Cacao Meow|CHOCOLATIER|y|g|brown/gold/gold
-candy|les|Economical Candy Annex|SINCE 1937 · BY THE POUND|s|p|yellow/red/blue
+candy|les|Sticky Pockets Candy|SINCE 1931 · BY THE POUND|s|p|yellow/red/blue
 gourmet|*|Brie Encounter|CHEESE · CHARCUTERIE|y|p|navy/cream/cream
-gourmet|*|Dean & Delicious|FINE FOODS|z|p|white/black/black
+gourmet|*|Crumb & Caper|FINE FOODS|z|p|white/black/black
 butcher|*|Meat Cute|BUTCHER|s|p|white/red/red
 butcher|li eastv vil|Ottone & Figli|PORK STORE|f|p|red/white/green
 pickles gourmet|les|The Big Dill|SOUR · HALF SOUR · NEW|s|p|green/yellow/white

@@ -10,3 +10,7 @@ storeys, the shade of a brick or a stone where the record only says "brick" or "
     python3 -I -B tools/landmarks/downtown/rows.py <folder with lpc_*.json> cuts.json
 
 **Run it again after every new cut downtown and every time the city's tiles are made anew**: the middle of a building moves with the tiles.
+
+`fronts.py`: the outline of a building at every height and which of its walls look at a street, for `js/city/landmarks/downtownmarks.js` (`python3 -B fronts.py <id> <x> <z> ...`).
+
+`rows.py` also reads `lpc_Individual.json`: the records of `gpmc-yuvp` with `hist_dist='Individual Landmark'`, without lamp posts, bridges, churches, libraries and the houses other files draw.

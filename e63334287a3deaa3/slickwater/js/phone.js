@@ -40,7 +40,7 @@
   // the note beside the picture: who, the first words, and how to look
   var pingT = 0, pingTo = null;
   function ping(icon, who, text, app) {
-    var e = $('ping'); if (!e || P.up) { if (P.up) RP.Audio.ui('tick'); return; } pingTo = app; pingT = 7; e.innerHTML = '<i>' + RP.Icons.svg(icon) + '</i><b>' + esc(who) + '</b><span>' + esc(text) + '</span>' + (RP.touch ? '' : RP.HUD.keyCap('phone')); e.classList.add('on'); RP.Audio.ui('objective');
+    var e = $('ping'); if (!e || P.up) { if (P.up) RP.Audio.ui('tick'); return; } pingTo = app; pingT = 7; e.innerHTML = '<i>' + RP.Icons.svg(icon) + '</i><b>' + esc(who) + '</b><span>' + esc(text) + '</span>' + (RP.touch ? '' : RP.HUD.keyCap('phone')); e.classList.add('on'); RP.Audio.ui('message');
   }
 
   // ------------------------------------------------------------------ the people you can ring

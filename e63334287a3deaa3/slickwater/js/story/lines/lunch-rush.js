@@ -275,7 +275,7 @@ bastion radio: Lobby, we have a soup situation.
   > Recepción, tenemos una situación con una sopa.
 mara: Doctor Hydrant.
   > Doctor Hidrante.
-jonah: In my defence, it's a real word.
+jonah phone: In my defense, it's a real word.
   > En mi defensa, es una palabra que existe.
 [do hunt]
 
