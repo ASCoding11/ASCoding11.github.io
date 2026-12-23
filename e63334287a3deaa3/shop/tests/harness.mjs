@@ -51,6 +51,8 @@ const bal = (uid) => Number(fs.docs.get('wallets/' + uid).fields.balance.integer
 const errors = [];
 
 async function open(viewport, o) {
+  // Open to everyone means real payments (a made-up live key); the captains' preview is the Stripe sandbox, as on the site.
+  env.STRIPE_SECRET_KEY = o.paymentsOn ? FAKE_SK.replace('_test_', '_live_') : FAKE_SK;
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, hasTouch: viewport.width < 600, isMobile: viewport.width < 600 });
   // Nothing real: no database, no Google, no analytics, no fonts.
