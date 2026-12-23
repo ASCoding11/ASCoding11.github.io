@@ -48,3 +48,4 @@ The Seaport (js/city/landmarks/fultonstreet.js, downtownrows.js): Schermerhorn R
 
 The Commons (four buildings in downtownrows.js): African Burial Ground & The Commons Historic District, NYC Open Data gpmc-yuvp.
 Barclay-Vesey Building and 60 Hudson Street (downtowntowers.js): Landmarks Preservation Commission designation reports LP-1745 (1991) and LP-1749 (1991), texts, plans and photographs used as reference only.
+32 Sixth Avenue, 90 West Street and the Downtown Athletic Club (downtowntowers.js): designation reports LP-1747 (1991), LP-1984 (1998) and LP-2075 (2000), used as reference only.

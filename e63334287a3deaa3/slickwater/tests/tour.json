@@ -371,5 +371,8 @@
 {"area": "downtown", "name": "The walk under the arches of Vesey Street", "at": [330, 1.7, 5433.5, 95, 10]},
 {"area": "downtown", "name": "Barclay-Vesey Building from Washington Street", "at": [430, 2, 5404, 275, 14]},
 {"area": "tribeca", "name": "60 Hudson Street: the folded brick screen", "at": [410, 2, 4850, 85, 14]},
+{"area": "downtown", "name": "90 West Street", "at": [395, 2, 5850, 65, 26]},
+{"area": "downtown", "name": "The green roof of 90 West Street", "at": [370, 75, 5880, 55, 2]},
+{"area": "tribeca", "name": "32 Sixth Avenue", "at": [585, 2, 4478, 55, 18]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
