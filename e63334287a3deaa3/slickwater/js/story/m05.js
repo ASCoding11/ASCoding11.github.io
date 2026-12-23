@@ -56,7 +56,7 @@
         enter: function (mm) { K.be('jonah'); drop(mm); T.as.mara = van(mm); if (mm.retry) K.put(mm.cars.van, K.curb(ERRAND.loud)); K.sit(mm.cars.van); K.say(mm, 'ram'); },
         check: function (mm, dt) { if (mm.said.ram && K.speed() > 3) K.fill(mm, dt, 11, mm.said.ram1 ? 'ram2' : 'ram1'); if (!K.near(bay(), 9)) return false; RP.emit('broke', { kind: 'shutter', pos: bay(), by: mm.cars.van }); return true; },
         fail: function (mm) { return mm.cars.van.dead ? 'The van is done for' : null; } },
-      { id: 'grab', plan: 'loud', text: 'Get the gull from the third floor', sub: 'Ninety seconds before City Patrol.', at: function () { return K.now.have ? sp('lift', 0, 5) : sp('case', 14, 6); }, checkpoint: true,
+      { id: 'grab', plan: 'loud', text: 'Get the gull from the second floor', sub: 'Ninety seconds before City Patrol.', at: function () { return K.now.have ? sp('lift', 0, 5) : sp('case', 14, 6); }, checkpoint: true,
         enter: function (mm) {
           mm.clock = CLOCK; mm.have = mm.down = false; van(mm); if (mm.retry) K.put(mm.cars.van, bay()); K.halt(mm.cars.van); K.be('jonah', sp('bay', 1, 4.5)); crew(mm, 4); K.say(mm, 'inside');
           K.use(mm, 'case', sp('case', 14, 6), 'Take the gull', 1.2, function () { hands(mm); RP.emit('broke', { kind: 'glass', pos: sp('case', 14, 6), by: RP.G.player }); K.say(mm, 'gotloud'); });
