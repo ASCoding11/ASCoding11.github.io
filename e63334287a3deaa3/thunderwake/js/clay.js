@@ -2,8 +2,8 @@
  * Clay-Shin (TW.Clay): seven metres of river clay, made in a hurry and frightened of the fight it was made for. Model: tools/beasts/clay.py.
  *
  *   TW.Clay.load() -> Promise       f = TW.Clay({ x, z, y, yaw, idle })     adds itself to G.actors and G.foes (idle: only stands there until f.wake())
- *   f.parts: shinL, shinR (90 each; one breaks -> a knee goes down, both -> it stays down) · shield (160; a full throw pins it, the call back tears at it)
- *            heart (300; can only be hurt with the chest plate off: while it kneels, reels, or once the shield is gone)
+ *   f.parts: shinL, shinR (170 each; one breaks -> a knee goes down, both -> it stays down) · shield (260; a full throw pins it, the call back tears at it)
+ *            heart (520; can only be hurt with the chest plate off: while it kneels, reels, or once the shield is gone)
  *   f.attack('stomp' 'slam' 'sweep' 'throw' 'stumble') by hand · f.state · f.eye (Vector3, for cameras) · f.look(Vector3 | null)
  *   when the heart cracks it sits down with its hands over its head: TW.emit('clayDone', f). It stays there. f.shatter(dir) breaks it to pieces.
  *   events: clayPart(f, 'shinL' | 'shinR' | 'shield' | 'plate'), clayDone(f), clayShatter(f)
@@ -26,8 +26,9 @@
     var hc = new V3().fromArray(file.extra.heart).sub(this.at[this.ix.chest]); this.m = { shinL: part('shinL', B[this.ix.legL2]), shinR: part('shinR', B[this.ix.legR2]), plate: part('plate', B[this.ix.chest], hc), heart: part('heart', B[this.ix.chest], hc), shield: part('shield', this.root) }; this.hc = hc; TW.R.scene.add(this.root);
     this.W = J.map(function () { return new Q4(); }); this.P = J.map(function (j, i) { return me.at[i].clone(); });
     // ---- the parts that can be hurt
-    function P_(n, hp, r) { return { n: n, hp: hp, max: hp, r: r, alive: true, weak: true, c: new V3() }; } this.parts = { shinL: P_('shinL', 90, .78), shinR: P_('shinR', 90, .78), shield: P_('shield', 160, 1.2), heart: P_('heart', 300, .62) }; this.parts.heart.ghost = true;
-    this.body = { n: 'body', alive: true, c: new V3() }; this.c = new V3(); this.aim = this.c; this.eye = new V3(); this.r = 1.5; this.half = 2.6; this.bound = 6; this.bulk = function (p) { return p && p.n !== 'shield'; }; this.solid = false; this.alive = true; this.stops = true; this.vel = new V3(); this.pinT = 0; this.name = 'Clay-Shin'; this.boss = true; this.hp = 640; this.max = 640;
+    var K_ = TW.diff ? TW.diff().hp : 1;
+    function P_(n, hp, r) { return { n: n, hp: hp, max: hp, r: r, alive: true, weak: true, c: new V3() }; } this.parts = { shinL: P_('shinL', 170 * K_, .78), shinR: P_('shinR', 170 * K_, .78), shield: P_('shield', 260 * K_, 1.2), heart: P_('heart', 520 * K_, .62) }; this.parts.heart.ghost = true;
+    this.body = { n: 'body', alive: true, c: new V3() }; this.c = new V3(); this.aim = this.c; this.eye = new V3(); this.r = 1.5; this.half = 2.6; this.bound = 6; this.bulk = function (p) { return p && p.n !== 'shield'; }; this.solid = false; this.alive = true; this.stops = true; this.vel = new V3(); this.pinT = 0; this.name = 'Clay-Shin'; this.boss = true; this.max = this.hp = 1120 * K_;
     this.s = {}; this.t = Math.random() * 9; this.state = o.idle ? 'idle' : 'guard'; this.st = 0; this.cool = 1.6; this.at_ = null; this.did = {}; this.rings = []; this.cracks = []; this.shake = 0; this.fear = .3; this.nextW = 3; this.pp = this.pos.clone(); this.arc = 0; this.pa = 0; this.mv = 0;
     this.feet = [['L', 1], ['R', -1]].map(function (e) { var f = { n: e[0], s: e[1], x: 0, y: 0, z: 0, fx: 0, fz: 0, tx: 0, tz: 0, k: -1, lift: 0, pit: 0, o: null, ox: 0, oy: 0, oz: 0 }; me.home(f, a0); f.x = a0.x; f.z = a0.z; f.y = ground(f.x, f.z, me.pos.y); return f; });
     this.chunks = []; for (var i = 0; i < 30; i++) this.pose(1 / 60); G.foes.push(this); G.actors.push(this);
