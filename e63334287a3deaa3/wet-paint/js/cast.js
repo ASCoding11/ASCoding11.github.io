@@ -37,7 +37,7 @@
     check: '#d8453b', welly: '#3f8a52', orange: '#f0822e', violet: '#6a4bb0', teal: '#1f8f8a', tealDark: '#17716d', mint: '#bfe3d3',
     yellow: '#f6c52e', yellowDark: '#d9a51c', navy: '#2d3f6b', pink: '#f3a6b4', pinkPale: '#fbdfe0', flour: '#fffdf6', grey: '#8b8d97', greyDark: '#6d6f7a',
     tartan: '#b5303c', lilac: '#b7a0dc', lilacDark: '#967cc2', rose: '#e86a86', silver: '#d3d6dd', rubber: '#26282e', brown: '#4d3222', shirt: '#c6dae8', night: '#333947', nightDark: '#22262f', moss: '#6d7a45', mossDark: '#4b5631', earth: '#7d6547', sand: '#bfae80', jade: '#1e8a6e', jadeDark: '#14604c', chestnut: '#8a4a28', ginger: '#c96a2c', raven: '#231f29', copper: '#a8432a',
-    royal: '#2f6bd3', royalDark: '#2558b3', cape: '#d8342f', capeDark: '#a82427', sun: '#f4bf32',
+    sun: '#f4bf32',
     sky: '#58a9e8', jeans: '#3f5f94', jeansDark: '#324d7a', tomato: '#dc4f4a', tomatoDark: '#b93d3c', charcoal: '#474b57', chalk: '#f5f5f2', marl: '#c9ced6', harbour: '#34466f', trainer: '#fbfaf6', sole: '#e3e1da', hazel: '#8a5a35', soot: '#2a2528'
   };
   WP.CASTPAL = C;
