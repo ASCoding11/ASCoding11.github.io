@@ -131,10 +131,10 @@ let linked = store.get('linked', 0), coachT = 0;
 function coach(e) {
   if (linked >= 3 || (G.mode !== 'run' && G.mode !== 'free')) return;
   if (e.mult > 1) { linked++; store.set('linked', linked); coachT = 0; $('tip').hidden = true; if (linked < 3) toast(tr('Linked!'), tr('Two tricks, double points. Keep adding more.')); return; }
-  $('tip').innerHTML = `${tr('Hold {k} as you land to keep the combo going.', { k: key('manual', 'Manual') })}<small>${esc(tr('Then ollie into another trick. Each one raises the multiplier.'))}</small>`; coachT = 4.5;
+  $('tip').innerHTML = `${tr('Hold {k} as you land to keep the combo going.', { k: key('manual', 'Manual') })}<small>${esc(tr('Then ollie into another trick. Each one raises the multiplier.'))}</small>`; coachT = 4.5; $('tip').className = 'coach';
 }
 function startLesson() { G.lesson = { i: 0, n: 0 }; G.lt = 0; tip(); }
-function tip() { const q = STEPS[G.lesson.i], e = $('tip'); if (!q) return; e.hidden = false; e.innerHTML = `${q.t()}<small>${esc(tr(q.h))}${q.n > 1 ? ' ' + G.lesson.n + '/' + q.n : ''}</small>`; }
+function tip() { const q = STEPS[G.lesson.i], e = $('tip'); if (!q) return; e.className = ''; e.hidden = false; e.innerHTML = `${q.t()}<small>${esc(tr(q.h))}${q.n > 1 ? ' ' + G.lesson.n + '/' + q.n : ''}</small>`; }
 function lessonEvent(e) { const q = STEPS[G.lesson.i]; if (q && q.ev && q.ev(e)) { if (++G.lesson.n >= (q.n || 1)) stepDone(); else tip(); } }
 function stepDone() { CA.fx('goal'); G.lesson.i++; G.lesson.n = 0; G.lt = 0; if (G.lesson.i < STEPS.length) { toast(tr('Nice!')); tip(); } else { $('tip').hidden = true; PROG.l = 1; saveProg(); toast(tr('You can skate!'), tr('Every long combo is just those moves in a row.')); later(() => { if (G.mode === 'lesson') { G.s = null; clearSkaters(); hud(false); toMenu(); show('levels'); back = ['title']; } }, 3200); } }
 
