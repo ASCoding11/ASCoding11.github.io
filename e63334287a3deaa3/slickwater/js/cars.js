@@ -32,7 +32,8 @@
   var N, O, G, S, car, tCar, tMat, GEO = {}, free = [], used = [];
 
   // ------------------------------------------------------------------ files
-  // Before the title only what fills the first street; the rest one after the other (RP.sys.later 'car:<kind>'), what is seen most first. A car whose
+  // Before the title only what fills the first street; the rest one after the other (RP.sys.later 'car:<kind>'), what is seen most first,
+  // and five of them before the long jobs (the shop signs take a slow computer a minute and more, and the jobs wait for each other). A car whose
   // shapes are not there yet is shown as the kind most like it (LIKE), never as a box or a hole: h.want says what it should be, C.due(h) when it can be.
   // C.has(kind): it can be shown as itself.
   C.FIRST = ['cab', 'saloon', 'crossover', 'duchess'];
@@ -47,7 +48,7 @@
       C.kinds = F.kinds; C.mats = F.mats;
       function get(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; }); }
       return Promise.all(Object.keys(F.kinds).filter(function (k) {
-        if (all === true || C.FIRST.indexOf(k) >= 0) return true; var n = NEXT.indexOf(k); RP.sys.later('car:' + k, function () { return get(k).then(function () { if (C.ready) build(k); }); }, n < 0 ? 60 : 3 + n); return false;
+        if (all === true || C.FIRST.indexOf(k) >= 0) return true; var n = NEXT.indexOf(k); RP.sys.later('car:' + k, function () { return get(k).then(function () { if (C.ready) build(k); }); }, n < 0 ? 60 : n < 5 ? 0.5 + n / 10 : 3 + n); return false;
       }).map(get));
     });
   };
