@@ -40,7 +40,7 @@
   var FN = '"Helvetica Neue", Arial, sans-serif'; function text(c, s, x, y, size, col, max, w) { c.font = (w || 700) + ' ' + size + 'px ' + FN; c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y, max); }
   Y.pic('noboats', 200, 150, function (c, w, h) { c.fillStyle = '#efe9d8'; c.fillRect(0, 0, w, h); c.fillStyle = '#a3271d'; c.fillRect(0, 0, w, 40); text(c, 'NO BOATS TODAY', w / 2, 21, 21, '#efe9d8', 188); ['The river is closed.', 'Yes, all of it.', 'Try again tomorrow.'].forEach(function (s, i) { text(c, s, w / 2, 64 + i * 27, 18, '#222', 184, 600); }); });
   //            x, z, yaw out over the water, what its board says, with a boat or not
-  var ALL = { ferryWall: [1343.6, 6180, 1.196, 'WALL STREET', 1], ferry34: [1894, 1092, 1.898, 'EAST 34TH STREET', 1], ferry20: [2762.3, 2600, 1.93, 'EAST 20TH STREET', 0], ferryCove: [-109.7, 5290, -1.212, 'BATTERY PARK CITY', 1], ferry39: [-1556, -103, PI, 'WEST 39TH STREET', 1] };
+  var ALL = { ferryWall: [1343.6, 6180, 1.196, 'WALL STREET', 1], ferry34: [1823.9, 850, 1.598, 'EAST 34TH STREET', 1], ferry20: [2256.6, 1998, 2.248, 'EAST 20TH STREET', 0], ferryCove: [-109.7, 5290, -1.212, 'BATTERY PARK CITY', 1], ferry39: [-1502.4, 488, -PI / 2, 'WEST 39TH STREET', 1] };
   Object.keys(ALL).forEach(function (n, i) {
     var o = ALL[n]; Y.pic(n, 420, 52, function (c, w, h) { c.fillStyle = '#1d4d7c'; c.fillRect(0, 0, w, h); text(c, 'HARBOR FERRY', 98, 27, 23, '#f0eee6', 180); c.fillStyle = '#d9a21b'; c.fillRect(200, 9, 3, h - 18); text(c, o[3], 310, 27, 21, '#f0eee6', 200); });
     RP.Sets.define(n, { x: o[0], z: o[1], yaw: o[2], y: 0.15, r: 30, area: [[-5, -5], [5, -5], [5, 2], [-5, 2]], clear: [[-5, -4], [5, -4], [5, 1], [-5, 1]], spots: { quay: [0, -9, 0] },

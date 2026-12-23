@@ -10,7 +10,7 @@ a:211 CENTRAL PARK WEST|h|1|The Beresford|El Beresford|Three towers and lanterns
 a:300 CENTRAL PARK WEST|h|1|The Eldorado|El Eldorado|The northern pair of towers on the park, sharp as pencils.|La pareja de torres del norte del parque, afiladas como lápices.|1931|Margon & Holder
 a:15 CENTRAL PARK WEST|h|2|15 Central Park West||New limestone cut to look like old money.|Caliza nueva cortada para parecer dinero viejo.|2008|Robert A. M. Stern
 a:41 COLUMBUS AVENUE|o|2|The Automatic Garage|El garaje automático|Cars once rode up in lifts here and were parked by machine.|Aquí los autos subían en ascensor y los estacionaba una máquina.|1930|Jardine, Hill & Murdock
-a:33 CENTRAL PARK WEST|k|2|Ethical Culture School|Escuela de Cultura Ética|||1904|Carrère & Hastings
+a:33 CENTRAL PARK WEST|k|2|Ethical Culture School|Escuela de Cultura Ética|It began as a free school for workers' children.|Empezó como escuela gratuita para hijos de obreros.|1904|Carrère & Hastings
 a:51 CENTRAL PARK WEST|c|3|Holy Trinity Lutheran|Santísima Trinidad Luterana|||1903|
 a:77 CENTRAL PARK WEST|c|3|Second Church, 68th Street|Segunda Iglesia, calle 68|||1900|
 a:99 CENTRAL PARK WEST|c|2|Congregation Shearith Israel|Congregación Shearith Israel|The oldest Jewish congregation in the country, in its fifth home.|La congregación judía más antigua del país, en su quinta casa.|1897|Brunner & Tryon
@@ -37,7 +37,7 @@ a:310 RIVERSIDE DRIVE|h|1|The Master|El Master|A tower that gets lighter as it c
 a:351 RIVERSIDE DRIVE|h|2|Schinasi Mansion|Mansión Schinasi|A white marble box built on cigarettes.|Una caja de mármol blanco pagada con cigarrillos.|1909|William B. Tuthill
 a:346 WEST 89 STREET|h|2|Rice Mansion|Mansión Rice|One of the last villas on the Drive that still stands alone.|Una de las últimas villas del paseo que sigue sola.|1903|Herts & Tallant
 a:320 AMSTERDAM AVENUE|o|3|The old stable, 75th Street|El viejo establo, calle 75|||1890|
-a:200 WEST 75 STREET|e|2|The Golden Hall on Broadway|La sala dorada de Broadway||||
+a:200 WEST 75 STREET|e|2|The Golden Hall on Broadway|La sala dorada de Broadway|Golden ladies as tall as a house guard the stage.|Damas doradas, altas como una casa, cuidan el escenario.||
 a:2537 BROADWAY|e|2|The Stage under 95th Street|El escenario de la calle 95|Films, plays and book nights, partly under the pavement.|Cine, teatro y noches de libros, en parte bajo la acera.||
 a:2626 BROADWAY|e|2|The Tiled Movie House|El cine de los azulejos|Comedy and tragedy in colored tiles over the door. No film inside for years.|Comedia y tragedia en azulejos sobre la puerta. Hace años que no hay película.|1933|Boak & Paris
 a:2628 BROADWAY|h|3|Ariel towers|Torres Ariel|||2007|
@@ -45,7 +45,7 @@ a:881 AMSTERDAM AVENUE|l|2|The Turreted Hostel|El albergue de los torreones|Buil
 a:2710 BROADWAY|w|3|Old Broadway bank|Antiguo banco de Broadway||||
 a:200 AMSTERDAM AVENUE|h|2|200 Amsterdam||The neighbors went to court about how tall it is.|Los vecinos fueron a juicio por su altura.|2021|Elkus Manfredi
 a:50 WEST 66TH STREET|h|2|50 West 66th Street|50 de la calle 66 Oeste||||
-a:125 COLUMBUS AVENUE|c|2|The white temple by the opera|El templo blanco junto a la ópera||||
+a:125 COLUMBUS AVENUE|c|2|The white temple by the opera|El templo blanco junto a la ópera|An angel with a trumpet stands on the tower.|En la torre hay un ángel con una trompeta.||
 a:145 WEST 67 STREET|h|3|Tower on 67th Street|Torre de la calle 67||||
 a:444 AMSTERDAM AVENUE|k|3|St Agnes library|Biblioteca Santa Inés|||1906|Babb, Cook & Willard
 a:743 AMSTERDAM AVENUE|k|3|The old library, 96th Street|La antigua biblioteca, calle 96||||
@@ -57,22 +57,22 @@ a:945 MADISON AVENUE|o|1|The Upside-Down Museum|El museo al revés|Granite steps
 a:1048 5 AVENUE|m|1|Neue Galerie||Vienna, 1907, all gold, behind a very polite door.|Viena, 1907, toda de oro, tras una puerta muy educada.|1914|Carrère & Hastings
 a:1095 5 AVENUE|m|1|Cooper Hewitt|Cooper Hewitt|A design museum in the house of a man who gave his money away.|Un museo de diseño en la casa de un hombre que regaló su dinero.|1901|Babb, Cook & Willard
 a:1109 5 AVENUE|m|1|Jewish Museum|Museo Judío|A French castle on Fifth, now four thousand years of history.|Un castillo francés en la Quinta, hoy cuatro mil años de historia.|1908|C. P. H. Gilbert
-a:1085 5 AVENUE|c|2|Church of the Heavenly Rest|Iglesia del Descanso Celestial|||1929|Mayers, Murray & Phillip
+a:1085 5 AVENUE|c|2|Church of the Heavenly Rest|Iglesia del Descanso Celestial|A steel king's widow sold the corner on one condition: a church.|La viuda de un rey del acero vendió la esquina con una condición: una iglesia.|1929|Mayers, Murray & Phillip
 a:1220 5 AVENUE|m|1|Museum of the City of New York|Museo de la Ciudad de Nueva York|The whole city, folded small enough to walk through in an hour.|Toda la ciudad, doblada para recorrerla en una hora.|1930|Joseph H. Freedlander
 a:1230 5 AVENUE|m|1|El Museo del Barrio||Started in a classroom by parents and teachers.|Nació en un salón de clases, de padres y maestros.|1922|
 a:991 5 AVENUE|m|3|American Irish society|Sociedad irlandesa|||1901|
 a:972 5 AVENUE|m|2|The French bookshop mansion|La mansión de la librería francesa|A wedding present, and it has a ceiling full of stars.|Un regalo de bodas, y tiene un techo lleno de estrellas.|1906|Stanford White
 a:970 5 AVENUE|k|2|Duke Mansion|Mansión Duke|Tobacco money in the shape of a French town house. Students read art there now.|Dinero del tabaco con forma de palacete francés. Hoy estudian arte ahí.|1912|Horace Trumbauer
 a:998 5 AVENUE|h|2|998 Fifth Avenue|Quinta Avenida 998|The building that talked the rich out of their mansions.|El edificio que convenció a los ricos de dejar sus mansiones.|1912|McKim, Mead & White
-a:1009 5 AVENUE|h|2|Duke-Semans Mansion|Mansión Duke-Semans|||1901|Welch, Smith & Provot
+a:1009 5 AVENUE|h|2|Duke-Semans Mansion|Mansión Duke-Semans|One of the last great houses on the Avenue.|Una de las últimas grandes casas de la avenida.|1901|Welch, Smith & Provot
 a:940 5 AVENUE|o|3|940 Fifth Avenue|Quinta Avenida 940||||
 a:854 5 AVENUE|o|3|854 Fifth Avenue|Quinta Avenida 854|||1905|Warren & Wetmore
-a:805 5 AVENUE|o|2|Knickerbocker Club|Club Knickerbocker|||1915|Delano & Aldrich
+a:805 5 AVENUE|o|2|Knickerbocker Club|Club Knickerbocker|Founded by men who thought another club let in too many.|Lo fundaron señores que pensaban que otro club aceptaba a demasiados.|1915|Delano & Aldrich
 a:643 PARK AVENUE|e|1|Park Avenue Armory|Arsenal de Park Avenue|A drill hall as big as a train station. Now it drills actors.|Una sala de maniobras del tamaño de una estación. Hoy maniobran actores.|1880|Charles W. Clinton
 a:593 PARK AVENUE|c|3|Park Avenue church, 64th Street|Iglesia de Park Avenue, calle 64||||
 a:583 PARK AVENUE|e|3|The domed church, 63rd Street|La iglesia de la cúpula, calle 63|||1924|Delano & Aldrich
 a:680 PARK AVENUE|m|2|The Park Avenue four|Las cuatro de Park Avenue|Four brick houses in a row that agreed on what to wear.|Cuatro casas de ladrillo que se pusieron de acuerdo en qué vestir.|1911|McKim, Mead & White
-a:980 PARK AVENUE|c|2|St Ignatius Loyola|San Ignacio de Loyola|||1898|Schickel & Ditmars
+a:980 PARK AVENUE|c|2|St Ignatius Loyola|San Ignacio de Loyola|Its organ has some five thousand pipes.|Su órgano tiene unos cinco mil tubos.|1898|Schickel & Ditmars
 a:869 LEXINGTON AVENUE|c|2|St Vincent Ferrer|San Vicente Ferrer|Built big enough for everybody in the parish, then a bit bigger.|Hecha para que cupiera toda la parroquia, y luego un poco más.|1918|Bertram Goodhue
 a:163 EAST 67 STREET|c|2|Park East Synagogue|Sinagoga Park East|Two towers of different heights, both covered in patterns.|Dos torres de distinta altura, ambas llenas de adornos.|1890|Schneider & Herter
 a:157 EAST 67 STREET|g|3|Firehouse on 67th Street|Bomberos de la calle 67|||1886|Napoleon LeBrun & Sons
@@ -84,7 +84,7 @@ a:15 EAST 97 STREET|c|1|St Nicholas Cathedral|Catedral de San Nicolás|Five onio
 a:1711 3 AVENUE|c|1|Islamic Cultural Center|Centro Cultural Islámico|Turned a little off the street grid, so that it faces Mecca.|Girado un poco respecto a las calles, para mirar a La Meca.|1991|Skidmore, Owings & Merrill
 a:97 EAST END AVENUE|g|1|Gracie Mansion|Mansión Gracie|The mayor's house. Merchants watched their ships from the porch.|La casa del alcalde. Los comerciantes miraban sus barcos desde el porche.|1799|
 a:8 HENDERSON PLACE|h|2|Henderson Place|Henderson Place|Tiny houses with towers, for families of small means and big ideas.|Casitas con torres, para familias de poco dinero y grandes ideas.|1882|Lamb & Rich
-a:332 EAST 88 STREET|c|2|Church of the Holy Trinity|Iglesia de la Santísima Trinidad|||1897|Barney & Chapman
+a:332 EAST 88 STREET|c|2|Church of the Holy Trinity|Iglesia de la Santísima Trinidad|A country church with a garden, lost among the blocks.|Una iglesia de pueblo con jardín, perdida entre las cuadras.|1897|Barney & Chapman
 a:981 MADISON AVENUE|l|1|The Hotel with the Piano Bar|El hotel del piano bar|A green-capped tower. Downstairs somebody is always playing.|Una torre de punta verde. Abajo siempre hay alguien tocando.|1930|Bien & Prince
 a:140 EAST 63 STREET|h|1|The Hotel for Women|El hotel para mujeres|For decades no man got past the lobby. Many tried.|Durante décadas ningún hombre pasó del vestíbulo. Muchos lo intentaron.|1928|Murgatroyd & Ogden
 a:153 EAST 63 STREET|h|3|The Spanish house, 63rd Street|La casa española, calle 63|||1919|Frederick Sterner
@@ -120,17 +120,17 @@ l:gainsborough|h|2|Gainsborough Studios|Estudios Gainsborough|Painters' flats wi
 r4|g|3|Engine 23's firehouse|Bomberos, Engine 23|||| 
 r7|w|2|500 Park Avenue|Park Avenue 500|Eleven floors of glass that seem to weigh nothing.|Once pisos de vidrio que parecen no pesar nada.||
 r8|c|3|The apostles' church, 57th Street|La iglesia de los apóstoles, calle 57||||
-r9|w|2|1790 Broadway|||||
+r9|w|2|1790 Broadway||A tire company moved in when this was Automobile Row.|Una empresa de neumáticos llegó cuando esta era la calle de los autos.||
 r10|w|2|1780 Broadway||Tires were sold here, when Broadway was Automobile Row.|Aquí se vendían llantas, cuando Broadway era la calle del automóvil.||
 r12|k|2|The Art Students' building|El edificio de los estudiantes de arte|Half the famous painters of the century learned to draw a hand here.|Media pintura famosa del siglo aprendió aquí a dibujar una mano.||
-r14|o|2|Chalif's dancing school|La escuela de baile de Chalif|||| 
+r14|o|2|Chalif's dancing school|La escuela de baile de Chalif|Half the town learned to waltz up there.|Media ciudad aprendió a bailar vals allá arriba.|| 
 r18|o|3|The Hollander store|La tienda Hollander|||| 
 r19|w|2|Modulightor Building||A box of light and steel by a man who loved stairs without railings.|Una caja de luz y acero de un hombre que amaba las escaleras sin barandal.||
 r22|h|2|The Windermere|El Windermere|One of the first big flats. It advertised to women who worked.|Uno de los primeros edificios de pisos. Se anunciaba a mujeres que trabajaban.||
 r28|w|3|The carriage and motor showrooms|Las salas de carruajes y autos|||| 
 r29|o|3|Civil Engineers' society house|Casa de los ingenieros civiles|||| 
 r30|h|1|The Osborne|El Osborne|Walls four feet thick, so that musicians can live next door to musicians.|Muros de más de un metro, para que los músicos vivan junto a otros músicos.||
-r31|h|2|Rodin Studios|Estudios Rodin|||| 
+r31|h|2|Rodin Studios|Estudios Rodin|Built for painters. That is why the windows are so tall.|Hecho para pintores. Por eso las ventanas son tan altas.|| 
 r36|h|2|Ritz Tower|Torre Ritz|Once the tallest place in the city to live in.|En su día, la vivienda más alta de la ciudad.||
 r47|h|3|Rockefeller Apartments|Apartamentos Rockefeller|Round glass bays, turned to catch the sun.|Miradores redondos de vidrio, girados para atrapar el sol.||
 r51|h|3|Cunningham House|Casa Cunningham|||| 
@@ -154,7 +154,7 @@ r97|l|3|The Old Beverly|El viejo Beverly||||
 r98|o|2|Amster Yard|El patio Amster|A garden behind the houses that a decorator made for his friends.|Un jardín tras las casas que un decorador hizo para sus amigos.||
 r102|w|3|1230 Sixth|Sexta Avenida 1230||||
 r103|w|3|10 Rockefeller Plaza|||||
-r104|s|2|La Maison Francaise|||||
+r104|s|2|La Maison Francaise||France's side of the little gardens. Britain has the other.|El lado francés de los jardincitos. El otro es británico.||
 r105|o|2|Goelet Building||Green and white marble with not one curl on it.|Mármol verde y blanco sin un solo adorno curvo.||
 r107|l|2|The Magician's Hotel|El hotel del mago|A magician was once sealed in a box in the pool here. He got out.|A un mago lo sellaron en una caja en la piscina. Salió.||
 r120|e|3|The theater at 220 West 48th|El teatro del 220 de la 48 Oeste||||
@@ -173,10 +173,10 @@ r144|e|3|The theater at 226 West 46th|El teatro del 226 de la 46 Oeste||||
 r145|e|3|The theater with the roof that opened|El teatro del techo que se abría|On hot nights they rolled the roof back.|En noches de calor corrían el techo.||
 r146|s|2|The Shoe Seller's Statues|Las estatuas del zapatero|Four actresses in marble. The public voted for them.|Cuatro actrices de mármol. Las eligió el público.||
 r147|k|3|The old school on 46th Street|La vieja escuela de la calle 46|||| 
-r148|w|2|230 Park Avenue|Park Avenue 230||||
+r148|w|2|230 Park Avenue|Park Avenue 230|Cars drive right through it, on ramps around the station.|Los autos lo atraviesan, por rampas que rodean la estación.||
 r149|e|3|The theater like a Moorish palace, 45th Street|El teatro palacio moro, calle 45||||
 r156|e|3|The old theater, 44th Street|El viejo teatro, calle 44||||
-r157|o|2|Harvard Club|Club Harvard|||| 
+r157|o|2|Harvard Club|Club Harvard|Dressed in the red brick of the college it belongs to.|Vestido con el ladrillo rojo de la universidad a la que pertenece.|| 
 r159|k|2|The actors' studio|El estudio de los actores|A plain little church where actors learn to stop acting.|Una iglesita sencilla donde los actores aprenden a no actuar.||
 r165|w|1|The Old Newspaper Building|El viejo edificio del periódico|Paper rolls went in, the news came out, trucks all night long.|Entraban rollos de papel, salían noticias, camiones toda la noche.||
 r167|l|3|The actors' club hotel|El hotel del club de actores|||| 
@@ -184,20 +184,20 @@ r168|h|3|The Gerard|El Gerard||||
 r173|o|2|Bar Association|Colegio de Abogados|The city's lawyers, with a very good library.|Los abogados de la ciudad, con muy buena biblioteca.||
 r176|k|2|The Mechanics' library|La biblioteca de los mecánicos|A library for people who make things. It has a museum of locks.|Una biblioteca para gente que hace cosas. Tiene un museo de cerraduras.||
 r177|l|3|The Mansfield|El Mansfield|||| 
-r178|o|2|Yale Club|Club Yale|||| 
+r178|o|2|Yale Club|Club Yale|A club with its own bedrooms, a few steps from the station.|Un club con habitaciones, a pasos de la estación.|| 
 r180|k|3|Institute of Design, 44th Street|Instituto de Diseño, calle 44|||| 
 r181|h|3|Beaux-Arts Apartments|Apartamentos Beaux-Arts|||| 
 r183|e|1|The Town Hall||Suffragists built it so that everybody would hear equally well.|La hicieron las sufragistas para que todos oyeran igual de bien.||
 r185|g|3|Engine 65's firehouse|Bomberos, Engine 65|||| 
-r186|o|2|Century Association|Asociación Century|||| 
+r186|o|2|Century Association|Asociación Century|A club for artists and writers, in a palace borrowed from Verona.|Un club de artistas y escritores, en un palacio copiado de Verona.|| 
 r187|s|1|The Glass Bank|El banco de vidrio|The vault stood in the window, to show that there was nothing to hide.|La bóveda estaba en el escaparate, para mostrar que no había nada que ocultar.||
 r191|h|3|The Hermitage, Tudor City|El Hermitage, Tudor City|||| 
 r195|h|3|The Manor, Tudor City|El Manor, Tudor City|||| 
-r196|h|2|Prospect Tower|Torre Prospect|||| 
+r196|h|2|Prospect Tower|Torre Prospect|Few windows face the river. That side was slaughterhouses then.|Pocas ventanas dan al río. De ese lado estaban los mataderos.|| 
 r201|r|2|Park Avenue Viaduct|Viaducto de Park Avenue|The road that goes round a station by climbing it.|La calle que rodea una estación subiéndose a ella.||
 r203|c|3|Church of the Covenant|Iglesia del Pacto|||| 
 r204|h|3|Woodstock Tower|Torre Woodstock|||| 
-r211|w|2|Pershing Square Building|||||
+r211|w|2|Pershing Square Building||The subway runs through its basement.|El metro pasa por su sótano.||
 r216|l|3|The Tudor City hotel|El hotel de Tudor City||||
 r222|h|3|Tudor Tower|Torre Tudor|||| 
 # ---- 42nd to 34th Street
@@ -213,11 +213,11 @@ r263|o|1|De Lamar Mansion|Mansión De Lamar|A gold miner's palace, right across 
 r284|l|2|Mills Hotel No. 3|Hotel Mills n.º 3|Nearly two thousand tiny rooms, a few coins each.|Casi dos mil cuartitos, por unas monedas cada uno.||
 r285|w|3|Fashion Tower||Peacocks over the door, dressmakers behind it.|Pavos reales sobre la puerta y modistas detrás.||
 r286|w|1|Greenwich Savings Bank|Banco de Ahorros Greenwich|A Roman temple bent to fit two streets.|Un templo romano doblado para caber en dos calles.||
-r287|o|2|The silversmiths' building|El edificio de los plateros|||| 
+r287|o|2|The silversmiths' building|El edificio de los plateros|Silver spoons downstairs, silversmiths upstairs.|Abajo, cucharas de plata; arriba, plateros.|| 
 r288|c|3|The Incarnation's rectory|La rectoría de la Encarnación|||| 
 r324|m|2|Collectors Club|Club de Coleccionistas|A town house full of stamps, and people who can tell you about each one.|Una casa llena de sellos, y gente que sabe la historia de cada uno.||
 r337|c|3|Church of the New Jerusalem|Iglesia de la Nueva Jerusalén|||| 
-r342|h|2|Lanier House|Casa Lanier|||| 
+r342|h|2|Lanier House|Casa Lanier|A banker's house, so French it seems to have lost its way.|La casa de un banquero, tan francesa que parece perdida.|| 
 r352|w|2|Madison Belmont Building||Silk was sold behind these black iron gates.|Tras estas rejas negras se vendía seda.||
 r353|o|2|Estonian House|Casa de Estonia|Songs, food and gossip from a small country with a big choir.|Canciones, comida y chismes de un país pequeño con un gran coro.||
 # ---- 34th to 23rd Street
@@ -225,7 +225,7 @@ r357|l|3|The Aberdeen|El Aberdeen||||
 r358|o|3|The old Grolier Club|El antiguo Club Grolier|||| 
 r359|l|3|The St Louis|El St. Louis|||| 
 r360|w|1|2 Park Avenue|Park Avenue 2|Look up: the top floors burst into color.|Mira arriba: los últimos pisos estallan en color.||
-r361|l|2|The Wedding-Cake Hotel|El hotel pastel de bodas||||
+r361|l|2|The Wedding-Cake Hotel|El hotel pastel de bodas|Somebody could not stop icing it.|Alguien no pudo parar de ponerle crema.||
 r362|o|3|Lithuanian Alliance|Alianza Lituana|||| 
 r363|w|3|Furcraft Building||Animals look down from the front. It was the fur street.|Unos animales miran desde la fachada. Era la calle de las pieles.||
 r367|k|2|The old Colony Club|El antiguo Club Colony|The first club house women built for themselves here.|La primera casa club que las mujeres se hicieron aquí.||
@@ -261,14 +261,14 @@ r508|w|3|Zinn Building|||||
 r532|w|2|Masonic Hall|Gran Logia Masónica|A dozen lodge rooms, each done up in another style.|Una docena de salas, cada una en otro estilo.||
 r543|g|2|Asser Levy Baths|Baños Asser Levy|A Roman bath for people whose flats had no tub.|Un baño romano para gente sin bañera en casa.||
 r568|k|3|Muhlenberg library|Biblioteca Muhlenberg|||| 
-r588|w|2|The telegraph building, Fifth Avenue|El edificio del telégrafo, Quinta Avenida|||| 
+r588|w|2|The telegraph building, Fifth Avenue|El edificio del telégrafo, Quinta Avenida|Messages shot downtown from here through pipes, on puffs of air.|Desde aquí los mensajes iban al centro por tubos, a soplidos.|| 
 # ---- Chelsea and Ladies' Mile
 r608|h|3|L. Monette Apartments|Apartamentos L. Monette|||| 
 r620|h|3|Fleming House|Casa Fleming|||| 
 r624|h|2|Edwin Forrest House|Casa de Edwin Forrest|An actor's house. His quarrel with a rival ended in a riot.|La casa de un actor. Su pleito con un rival acabó en disturbios.||
 r661|h|3|London Towne House|||||
 r699|c|3|St Paul's German church|Iglesia alemana de San Pablo|||| 
-r703|w|2|Adams Dry Goods|Almacenes Adams|||| 
+r703|w|2|Adams Dry Goods|Almacenes Adams|One more palace from the days when Sixth Avenue was for shopping.|Otro palacio de cuando la Sexta Avenida era para ir de compras.|| 
 r723|w|3|Taylor Building|||||
 r725|w|3|Stern Brothers Annex|Anexo de Stern Brothers|||| 
 r727|w|3|Spinning Wheel Building|||||
@@ -277,7 +277,7 @@ r734|w|2|Sohmer Building||Piano makers put a gold dome on it, to be seen from th
 r735|w|2|153 Fifth Avenue|Quinta Avenida 153|A publisher's first palace, by his own brother-in-law.|El primer palacio de un editor, obra de su propio cuñado.||
 r737|w|2|Mortimer Building|||||
 r740|o|1|Church Missions House|Casa de las Misiones|A Flemish guild hall that landed on Park Avenue South.|Una casa gremial flamenca que aterrizó en Park Avenue South.||
-r855|c|2|Calvary Church|Iglesia del Calvario|||| 
+r855|c|2|Calvary Church|Iglesia del Calvario|It had two spires once. They proved too heavy to keep.|Tuvo dos agujas. Resultaron demasiado pesadas.|| 
 r742|h|3|Russell Sage Annex|Anexo Russell Sage|||| 
 r743|h|2|Russell Sage Foundation|Fundación Russell Sage|A widow gave a miser's fortune away here, down to the last cent.|Aquí una viuda regaló la fortuna de un avaro, hasta el último centavo.||
 r800|w|3|Hall Building|||||
@@ -320,7 +320,7 @@ r1015|h|2|18 Gramercy Park|||||
 r1023|h|3|The Irving, Gramercy Park|El Irving, Gramercy Park|||| 
 r1025|c|2|Brotherhood Synagogue|Sinagoga de la Hermandad|Quakers built it plain. The synagogue that followed left it so.|Los cuáqueros la hicieron sencilla. La sinagoga que llegó la dejó así.||
 r1029|o|3|The department store's stables|Los establos de los grandes almacenes|||| 
-r1032|o|2|Altman's first store|La primera tienda Altman|||| 
+r1032|o|2|Altman's first store|La primera tienda Altman|All cast iron. The firm outgrew it and moved to Fifth Avenue.|Todo de hierro. A la firma le quedó chico y se mudó a la Quinta Avenida.|| 
 r1034|w|3|Alexander Building|||||
 r1045|w|3|Siegel-Cooper annex|Anexo de Siegel-Cooper|||| 
 r1047|w|3|Cluett Building|||||
@@ -357,7 +357,7 @@ r1250|w|3|Judge Building||A joke magazine was made here. Its rival was not amuse
 r1254|w|3|Annin Building|||||
 r1255|w|3|Geraldine Building|||||
 r1257|w|3|Sterling Building|||||
-r1264|f|2|Bank of the Metropolis|Banco de la Metrópolis|||| 
+r1264|f|2|Bank of the Metropolis|Banco de la Metrópolis|A bank so narrow that it had to grow up.|Un banco tan angosto que tuvo que crecer hacia arriba.|| 
 r1272|h|3|The Fanwood|El Fanwood|||| 
 r1274|h|3|The Irving, 17th Street|El Irving, calle 17|||| 
 r1280|c|3|St George's Memorial House|Casa memorial de San Jorge|||| 
@@ -369,10 +369,10 @@ r1302|w|3|Knickerbocker Building|||||
 r1303|w|3|Kensington Building|||||
 r1304|h|3|The YWCA, 15th Street|La YWCA, calle 15|||| 
 r1308|e|2|Union Square Savings Bank|Banco de Ahorros de Union Square|From savings to shows: there is a stage where the counters were.|Del ahorro al espectáculo: hay un escenario donde estaban las ventanillas.||
-r1309|e|1|The Old Century clubhouse|La antigua casa del Century|||| 
+r1309|e|1|The Old Century clubhouse|La antigua casa del Century|The oldest clubhouse still standing in town.|La sede de club más antigua que queda en la ciudad.|| 
 r1311|c|3|Rainsford House|Casa Rainsford|||| 
 r1315|c|2|Friends' Meeting House|Casa de reunión de los cuáqueros|Quakers sit here in silence. It is harder than it looks.|Los cuáqueros se sientan aquí en silencio. Es más difícil de lo que parece.||
-r1319|k|2|The old Stuyvesant High|La antigua secundaria Stuyvesant|||| 
+r1319|k|2|The old Stuyvesant High|La antigua secundaria Stuyvesant|Some of the sharpest pupils in town climbed these stairs until 1992.|Algunos de los alumnos más listos subieron estas escaleras hasta 1992.|| 
 r1321|w|3|Gillen Building|||||
 r1324|o|3|Centennial Brewery|Cervecería Centennial|||| 
 r1333|s|1|New York Savings Bank|Caja de Ahorros de Nueva York|A copper dome on the corner. It has sold carpets and medicine since.|Una cúpula de cobre en la esquina. Desde entonces vendió alfombras y medicinas.||
@@ -381,12 +381,12 @@ r1336|w|2|Lincoln Building, Union Square|||||
 r1355|o|2|The domeless bank, 14th Street|El banco sin cúpula, calle 14|Two temples face each other across 14th Street. This is the other one.|Dos templos se miran a través de la calle 14. Este es el otro.||
 r1362|k|2|Jackson Square library|Biblioteca Jackson Square|The first here where you could take a book off the shelf yourself.|La primera de aquí donde uno mismo sacaba el libro del estante.||
 r1365|w|2|154 West 14th Street|154 de la calle 14 Oeste|A loft covered in blue and orange tiles, for no reason but joy.|Un edificio cubierto de azulejos azules y naranjas, por pura alegría.||
-r1367|h|2|The church on 13th Street|La iglesia de la calle 13|||| 
+r1367|h|2|The church on 13th Street|La iglesia de la calle 13|A church and a synagogue once shared it. Now it is homes.|Una iglesia y una sinagoga lo compartieron. Hoy son viviendas.|| 
 r1370|c|1|Salvation Army headquarters|Sede del Ejército de Salvación|Steps, shadows and a gate like an organ. A cathedral for a brass band.|Escalones, sombras y un portal como un órgano. Una catedral para una banda de metales.||
 r1373|w|3|The Star Store's annex|El anexo de la tienda de la estrella|||| 
 r1374|w|2|Baumann Brothers|Hermanos Baumann|||| 
 r1375|h|2|First German Baptist Church|Primera Iglesia Bautista Alemana|Baptists first, then Ukrainians with onion domes, then somebody's home.|Primero bautistas, luego ucranianos con cúpulas de cebolla, luego la casa de alguien.||
-r1376|c|2|Grace Chapel|Capilla de la Gracia|||| 
+r1376|c|2|Grace Chapel|Capilla de la Gracia|A bell tower that would look at home in Italy.|Un campanario que no desentonaría en Italia.|| 
 r1380|w|3|P. F. Collier & Son Building|||||
 # ---- the Village
 r1410|h|3|Jackson Studio Apartments|Estudios Jackson|||| 
@@ -412,7 +412,7 @@ r1667|o|1|Hawley House|Casa Hawley|The last brownstone palace on lower Fifth. Ar
 r1668|c|3|Synagogue on 11th Street|Sinagoga de la calle 11|||| 
 r1669|o|2|Police Athletic League|Liga Atlética de la Policía|A schoolhouse for girls, now for ball games.|Una escuela de niñas, hoy para jugar a la pelota.||
 r1670|w|3|817 Broadway|||||
-r1674|h|2|Elizabeth Home for Girls|Hogar Elizabeth para niñas|||| 
+r1674|h|2|Elizabeth Home for Girls|Hogar Elizabeth para niñas|A safe bed for girls who worked, when those were hard to find.|Una cama segura para muchachas que trabajaban, cuando costaba encontrarla.|| 
 r1675|c|3|Eleventh Street chapel|Capilla de la calle 11|||| 
 r1691|h|3|Horatio Gardens|||||
 r1716|h|3|The Cezanne|El Cezanne|||| 
@@ -426,7 +426,7 @@ r1961|h|2|The Grosvenor|El Grosvenor||||
 r1964|l|3|The Alabama|El Alabama|||| 
 r1967|l|3|The Van Rensselaer|El Van Rensselaer|||| 
 r1979|o|3|Grace Church Neighborhood House|Casa vecinal de Grace Church|||| 
-r1996|k|2|Tompkins Square library|Biblioteca Tompkins Square|||| 
+r1996|k|2|Tompkins Square library|Biblioteca Tompkins Square|One of dozens of libraries that a steel king paid for.|Una de las decenas de bibliotecas que pagó un rey del acero.|| 
 r1997|g|2|The bath house, 11th Street|La casa de baños, calle 11|Stone sea gods over the door. A photographer made it his studio later.|Dioses del mar sobre la puerta. Luego un fotógrafo puso ahí su estudio.||
 r2052|l|2|The Trowmart Inn|La posada Trowmart|A hotel for working girls. It hoped they would find husbands.|Un hotel para muchachas trabajadoras. Esperaba que hallaran marido.||
 r2058|k|3|The Bank Street School|La escuela de Bank Street|||| 
@@ -436,11 +436,11 @@ r2139|h|3|Mayfield Apartments|Apartamentos Mayfield||||
 r2202|h|3|Windsor Arms|||||
 r2203|h|3|The Criterion|El Criterion|||| 
 r2218|h|3|The John Alden|El John Alden|||| 
-r2258|h|1|24 Fifth Avenue|Quinta Avenida 24|||| 
+r2258|h|1|24 Fifth Avenue|Quinta Avenida 24|Opened as a hotel. People stayed.|Abrió como hotel. La gente se quedó.|| 
 r2279|h|3|The Mayfield|El Mayfield|||| 
 r2291|k|1|Stuyvesant-Fish House|Casa Stuyvesant-Fish|A wedding present on the one street here that runs true east to west.|Un regalo de bodas en la única calle de aquí que va de este a oeste de verdad.||
 r2321|c|2|St Nicholas of Myra|San Nicolás de Mira|||| 
-r2332|k|2|Public School 64|Escuela Pública 64|||| 
+r2332|k|2|Public School 64|Escuela Pública 64|Shaped like an H, so that every classroom gets light.|Tiene forma de H, para que haya luz en todas las aulas.|| 
 r2333|w|2|Wheatsworth Bakery|Panadería Wheatsworth|The last great factory of the East Village. It baked crackers.|La última gran fábrica del East Village. Horneaba galletas.||
 r2334|w|3|Devoe paint factory|Fábrica de pinturas Devoe|||| 
 r2374|h|3|The Ross Building|||||
@@ -456,14 +456,14 @@ r2502|s|1|The Old Chemist's|La vieja botica|Gas lamps, oak drawers, and an answe
 r2520|h|3|The Hampshire|El Hampshire|||| 
 r2524|h|3|The Portsmouth|El Portsmouth|||| 
 r2546|h|3|Brevoort Court|||||
-r2553|l|2|The Writers' Hotel, 8th Street|El hotel de los escritores, calle 8||||
-r2557|h|2|The Brevoort|El Brevoort|||| 
+r2553|l|2|The Writers' Hotel, 8th Street|El hotel de los escritores, calle 8|Writers without money lived here. Some are famous now.|Aquí vivieron escritores sin dinero. Algunos hoy son famosos.||
+r2557|h|2|The Brevoort|El Brevoort|Named after the grand hotel that stood here before it.|Se llama como el gran hotel que hubo aquí antes.|| 
 r2560|h|3|Brevoort East|||||
 r2562|k|1|Free Library and Reading Room|Biblioteca Libre y Sala de Lectura|The first free library in the city, a gift to German newcomers.|La primera biblioteca gratuita de la ciudad, regalo para los recién llegados de Alemania.||
 r2563|g|1|German Dispensary|Dispensario Alemán|Doctors for people without money. Great healers look down from the front.|Médicos para quien no tenía dinero. Grandes sanadores miran desde la fachada.||
 r2564|o|2|Tompkins Square Lodging House|Albergue de Tompkins Square|A bed and a school for newsboys. It has a turret like a toy castle.|Cama y escuela para niños voceadores. Tiene un torreón de juguete.||
 r2612|h|3|The Abingdon Arms|El Abingdon Arms|||| 
-r2684|c|2|Darech Amuno|||||
+r2684|c|2|Darech Amuno||A small synagogue tucked into a row of houses.|Una sinagoga pequeña, metida entre las casas.||
 r2725|f|1|The Sip-In Bar|El bar del trago de protesta|In 1966 three men ordered a drink and said they were gay. That was a protest.|En 1966 tres hombres pidieron un trago y dijeron que eran gays. Fue una protesta.||
 r2740|h|3|Switzer Home|Hogar Switzer|||| 
 r2746|w|3|The Fellows Building|||||
@@ -510,32 +510,32 @@ r3360|h|2|Washington Square Methodist|Iglesia Metodista de Washington Square|The
 r3362|h|2|Holley Chambers|||||
 l:brownBuilding|k|1|Brown Building|Edificio Brown|In 1911, 146 garment workers died here behind locked doors. The laws that keep workplaces safe began with them.|En 1911 murieron aquí 146 obreras y obreros tras puertas cerradas con llave. De ahí nacieron las leyes de seguridad en el trabajo.|1901|John Woolley
 r3383|w|2|36 Cooper Square||||| 
-r3455|h|1|Le Gendarme|||||
+r3455|h|1|Le Gendarme||A police station once. Now people pay a great deal to live in it.|Fue una comisaría. Hoy se paga mucho por vivir ahí.||
 r3506|h|3|The Buxton|El Buxton|||| 
 r3512|h|3|The Lyceum, Grove Street|El Lyceum, Grove Street|||| 
 r3545|o|2|Greenwich House|Casa Greenwich|Pottery, piano and help with the rent.|Cerámica, piano y ayuda con la renta.||
 r3594|w|3|340 Sixth Avenue|Sexta Avenida 340|||| 
 r3609|c|3|Parish house, West 4th Street|Casa parroquial, calle 4 Oeste|||| 
-r3614|k|2|Vanderbilt Hall|||||
+r3614|k|2|Vanderbilt Hall||Here the university teaches people how to argue.|Aquí la universidad enseña a discutir.||
 r3615|k|3|Hagop Kevorkian Center|Centro Hagop Kevorkian|||| 
 r3617|k|3|Judson Hall|||||
 r3619|k|3|Meyer Hall|||||
 r3620|k|3|Hebrew Union College|||||
 r3631|w|1|De Vinne Press Building||Heavy round arches for heavy printing presses.|Arcos macizos para prensas macizas.||
 r3640|o|3|Beethoven Hall|Salón Beethoven|A singing club, back when the street spoke German.|Un club de canto, cuando la calle hablaba alemán.||
-r3658|e|2|The Workshop on East 4th|El taller de la calle 4 Este||||
+r3658|e|2|The Workshop on East 4th|El taller de la calle 4 Este|A small stage. Some of its shows went on to Broadway.|Un escenario pequeño. Algunas de sus obras llegaron a Broadway.||
 r3680|h|3|72 Second Avenue|Segunda Avenida 72|||| 
 r3715|k|3|The old Public School 3|La antigua Escuela Pública 3|||| 
 r3719|h|1|Twin Peaks|Las Dos Puntas|A dull house until 1925, when an artist gave it two Alpine roofs.|Una casa sosa hasta 1925, cuando un artista le puso dos techos alpinos.||
 r3800|e|1|The Coffeehouse Theater|El teatro del café|Plays among the tables, hat passed round. Off-Off-Broadway began here.|Obras entre las mesas, sombrero al final. Aquí nació el Off-Off-Broadway.||
-r3832|e|2|The Church That Shows Films|La iglesia que da películas||||
+r3832|e|2|The Church That Shows Films|La iglesia que da películas|A church, then a theater, now a cinema.|Primero iglesia, luego teatro, hoy cine.||
 r3867|h|3|Fire Patrol No. 2|Patrulla de Incendios n.º 2|||| 
 r3883|w|1|Schermerhorn Building||Sandstone, terra cotta and tiny faces among the leaves.|Arenisca, terracota y caritas entre las hojas.||
 r3885|c|3|Mission of the Immaculate Virgin|Misión de la Virgen Inmaculada|||| 
 r3891|g|1|Engine 33's firehouse|Bomberos, Engine 33|One arch three floors high. The fire chief lived in it.|Un arco de tres pisos. Ahí vivía el jefe de bomberos.||
 r3906|e|3|Metropolitan Assembly Rooms|Salones Metropolitan|||| 
 r3909|e|2|The Gymnasts' Hall|La sala de los gimnastas|A German sports club; the first Yiddish play in the city was given here.|Un club deportivo alemán; aquí se dio la primera obra en yidis de la ciudad.||
-r3914|e|2|The Brass Players' Hall|La sala de los músicos|||| 
+r3914|e|2|The Brass Players' Hall|La sala de los músicos|Built by German orchestra players. Experimental theater moved in later.|Lo hicieron músicos de orquesta alemanes. Luego llegó el teatro experimental.|| 
 r3926|e|2|The old theater, Fourth Street and Second|El viejo teatro, calle 4 y Segunda|||| 
 r3933|k|3|The Music School Settlement|La escuela de música del barrio|||| 
 # ---- the far West Village
@@ -547,7 +547,7 @@ r3981|e|1|The Little Theater on the Bend|El teatrito de la curva|A brewery, then
 r4203|h|1|The Archive|El Archivo|Customs men opened crates here. Ten floors of brick arches.|Aquí los aduaneros abrían cajas. Diez pisos de arcos de ladrillo.||
 r4246|h|3|Vernon Studio Building|||||
 r4255|w|2|38 Seventh Avenue South|||||
-r4305|k|2|Little Red School House|La Casita Roja|||| 
+r4305|k|2|Little Red School House|La Casita Roja|Less drill, more doing, since the 1920s.|Menos repetir y más hacer, desde los años veinte.|| 
 r4343|h|2|Mills House No. 1|Casa Mills n.º 1|A palace for poor men at twenty cents a night.|Un palacio para hombres pobres, a veinte centavos la noche.||
 r4344|e|3|The Circle Theater, Bleecker|El teatro del círculo, Bleecker|||| 
 r4087|k|3|Sullivan Street Industrial School|Escuela Industrial de Sullivan Street|||| 
@@ -571,7 +571,7 @@ r4767|c|3|The old chancery, Mulberry Street|La antigua cancillería, Mulberry St
 r4769|h|2|Fourteenth Ward school|Escuela del Distrito 14|||| 
 r4778|k|3|Elisabeth Irwin High School|Secundaria Elisabeth Irwin|||| 
 r4888|c|1|The Bowery Mission|La Misión del Bowery|Soup, a bed and a red door, every night since 1879.|Sopa, cama y una puerta roja, cada noche desde 1879.||
-r4887|h|2|St Patrick's orphanage|El orfanato de San Patricio|||| 
+r4887|h|2|St Patrick's orphanage|El orfanato de San Patricio|Nuns ran it for well over a century.|Lo llevaron monjas durante más de un siglo.|| 
 r4899|h|3|Leontyne Price House|Casa de Leontyne Price|A great soprano's house.|La casa de una gran soprano.||
 r4931|o|1|The Activists' Firehouse|El cuartel de los activistas|Meetings all week, and on Saturday the biggest dance in town.|Reuniones toda la semana y el sábado el mejor baile de la ciudad.||
 r4956|w|1|Rouss Building||The owner had once been broke. He put that on a sign while it went up.|El dueño había estado en la ruina. Lo puso en un letrero durante la obra.||
@@ -580,20 +580,20 @@ r4999|w|3|Substation No. 2|Subestación n.º 2||||
 r5148|h|3|Minneola|||||
 r5312|w|1|Holland Plaza Building||A printers' factory cut like the prow of a ship.|Una fábrica de imprentas cortada como proa de barco.||
 r5300|w|2|Bowery Bank|Banco del Bowery|||| 
-r5365|w|2|Odd Fellows Hall|Sala de los Odd Fellows|||| 
+r5365|w|2|Odd Fellows Hall|Sala de los Odd Fellows|A secret society's hall, with handshakes of its own.|La sala de una sociedad secreta, con sus propios saludos.|| 
 # ---- Lower East Side
 r5141|c|1|Bialystoker Synagogue|Sinagoga Bialystoker|A stone church of 1826, with a painted zodiac inside.|Una iglesia de piedra de 1826, con un zodiaco pintado dentro.||
 r5214|g|2|Engine 55's firehouse|Bomberos, Engine 55|||| 
 r5215|c|1|Kehila Kadosha Janina|Kehila Kadosha Janina|The only synagogue of Greek Jews on this side of the world.|La única sinagoga de judíos griegos de este lado del mundo.||
-r5305|c|2|St Augustine's|San Agustín|||| 
-r5368|h|2|The Bialystoker Home|El Hogar Bialystoker|||| 
+r5305|c|2|St Augustine's|San Agustín|Upstairs are the cramped galleries where Black New Yorkers were made to sit.|Arriba están las galerías estrechas donde obligaban a sentarse a los neoyorquinos negros.|| 
+r5368|h|2|The Bialystoker Home|El Hogar Bialystoker|A home for the old, built by people from one city in Poland.|Un hogar para ancianos, hecho por gente de una sola ciudad de Polonia.|| 
 r5371|g|1|Henry Street Settlement|Casa Henry Street|A nurse moved in to help her neighbors in 1893. It never closed.|Una enfermera se mudó para ayudar a sus vecinos en 1893. Nunca cerró.||
 r5517|o|2|The dark movie palace, Canal Street|El palacio de cine a oscuras, Canal Street|Two thousand seats, and nobody has sat in them for decades.|Dos mil butacas, y nadie se sienta en ellas desde hace décadas.||
-r5663|c|2|Pike Street Synagogue|Sinagoga de Pike Street|||| 
+r5663|c|2|Pike Street Synagogue|Sinagoga de Pike Street|Built as a synagogue. A Buddhist temple came later.|Se hizo como sinagoga. Luego llegó un templo budista.|| 
 r5802|c|3|Church on Henry Street|Iglesia de Henry Street|||| 
-r5849|k|2|Chatham Square library|Biblioteca Chatham Square|||| 
+r5849|k|2|Chatham Square library|Biblioteca Chatham Square|Its Chinese shelves are about a hundred years old.|Sus estantes en chino tienen unos cien años.|| 
 r5901|c|2|Mariners' Temple|Templo de los Marineros|A Greek temple for sailors who needed a word before the sea.|Un templo griego para marineros que querían unas palabras antes del mar.||
-r5947|c|2|St James|Santiago|||| 
+r5947|c|2|St James|Santiago|The Irish of the old waterfront came here on Sundays.|Los irlandeses del viejo puerto venían aquí los domingos.|| 
 # ---- Tribeca, Civic Center
 r5373|h|1|Fleming Smith Warehouse|Almacén Fleming Smith|Stepped gables in yellow brick, with the builder's initials up top.|Frontones escalonados de ladrillo amarillo, con las iniciales del dueño arriba.||
 r5389|r|2|Holland Tunnel house|Casa del Túnel Holland|||| 
@@ -632,7 +632,7 @@ r5896|h|2|David S. Brown Store|Tienda de David S. Brown|A soap maker's striped f
 r5898|w|3|315 Broadway|||||
 r5900|w|2|319 Broadway||One of a pair called Thunder and Lightning. The other twin is gone.|Uno de un par llamado Trueno y Relámpago. El otro gemelo ya no está.||
 r5939|w|3|Hope Building|||||
-r5944|g|1|The Duane Street firehouse|Los bomberos de Duane Street|||| 
+r5944|g|1|The Duane Street firehouse|Los bomberos de Duane Street|A small palace for two fire companies.|Un pequeño palacio para dos compañías de bomberos.|| 
 r5945|w|2|Langdon Building|||||
 r5946|g|3|290 Broadway|||||
 r5951|h|3|De Raismes Building|||||
@@ -645,11 +645,11 @@ r5989|g|3|The Jones Building|||||
 r5991|o|3|The old firehouse, Chambers Street|El viejo cuartel de bomberos, Chambers Street|||| 
 # ---- round City Hall and the Seaport
 r6020|w|2|258 Broadway||A men's clothing store with a new idea: one price for everybody.|Una tienda de ropa con una idea nueva: el mismo precio para todos.||
-r6021|w|2|Postal Telegraph Building|||||
+r6021|w|2|Postal Telegraph Building||A telegraph company that dared to take on the giant down the street.|Una compañía de telégrafos que se atrevió con el gigante de la calle.||
 r6022|w|1|Home Life Building||A white tower with a steep roof, once among the tallest in town.|Una torre blanca de techo empinado, en su día de las más altas.||
 r6024|h|3|25 Park Place|||||
 r6028|k|1|41 Park Row||Newspaper Row. The night's news was shouted from these steps.|La calle de los periódicos. Las noticias se gritaban desde estos escalones.||
-r6029|h|2|Morse Building|||||
+r6029|h|2|Morse Building||Ten floors of brick were a wonder in 1880.|Diez pisos de ladrillo eran una maravilla en 1880.||
 r6030|h|1|American Tract Society Building||Winged figures hold up the roof, twenty floors above the traffic.|Unas figuras con alas sostienen el techo, a veinte pisos del tráfico.||
 r6033|c|1|St Peter's, Barclay Street|San Pedro, Barclay Street|The oldest Catholic parish in the state.|La parroquia católica más antigua del estado.||
 r6034|o|2|20 Vesey Street||Four stone figures lean out at the top, reading the city.|Cuatro figuras de piedra se asoman arriba, leyendo la ciudad.||
@@ -661,7 +661,7 @@ r6067|w|1|Bennett Building||Seven floors of iron and more added on. Newspapers, 
 r6085|w|1|Corbin Building||A thin wedge with a gold ceiling at the door. It leads down to the trains.|Una cuña delgada con techo dorado en la entrada. Por ahí se baja a los trenes.||
 r6086|h|3|Excelsior Power Company|Central eléctrica Excelsior|Coal went in, light came out.|Entraba carbón y salía luz.||
 r6087|h|3|Volunteer Hospital|Hospital Volunteer|||| 
-r6114|h|2|Meyer's Hotel|Hotel Meyer|||| 
+r6114|h|2|Meyer's Hotel|Hotel Meyer|Rooms for seamen, with the bar downstairs.|Cuartos para marineros, con el bar abajo.|| 
 r6115|c|1|John Street Church|Iglesia de John Street|The oldest Methodist parish in the country, tucked between towers.|La parroquia metodista más antigua del país, metida entre torres.||
 r6131|h|1|Liberty Tower|Torre Liberty|White tile and alligators near the top.|Azulejo blanco y caimanes cerca de la punta.||
 r6155|w|2|90 Maiden Lane|||||
@@ -673,19 +673,19 @@ r6166|m|2|48 Wall Street||The city's first bank had its seat here. An eagle sits
 r6168|o|3|Down Town Association|||||
 r6170|f|1|Little Syria's church|La iglesia de la Pequeña Siria|The last piece of the first Arab neighborhood in the country.|Lo último que queda del primer barrio árabe del país.||
 r6172|w|2|65 Broadway||Two towers in an H, with a stone eagle over the arch.|Dos torres en H, con un águila de piedra sobre el arco.||
-r6173|w|1|Empire Building|||||
+r6173|w|1|Empire Building||A wall of windows over the old churchyard.|Un muro de ventanas sobre el viejo cementerio.||
 r6177|e|1|55 Wall Street||An exchange, a custom house, a bank. Sixteen columns, then sixteen more.|Bolsa, aduana, banco. Dieciséis columnas y luego otras tantas.||
-r6179|h|2|Broad Exchange Building|||||
+r6179|h|2|Broad Exchange Building||One of the biggest office buildings in town when it opened.|Uno de los edificios de oficinas más grandes de la ciudad cuando abrió.||
 r6181|h|2|Beaver Building||Look for the beavers. Fur is where the money started.|Busca los castores. El dinero empezó con las pieles.||
 r6185|w|2|1 William Street||A round tower on a pointed corner.|Una torre redonda en una esquina en punta.||
 r6191|w|2|Bank Note Company|Compañía de Billetes|They printed money here, for half the world.|Aquí imprimían dinero, para medio mundo.||
 r6192|w|3|Block Hall|||||
 r6202|g|1|The First Precinct, Old Slip|La Primera Comisaría, Old Slip|A small stone palace for very large policemen.|Un palacete de piedra para policías muy grandes.||
-r6203|h|2|Whitehall Building|||||
+r6203|h|2|Whitehall Building||The weather service watched the sky from its roof.|El servicio meteorológico vigilaba el cielo desde su techo.||
 r6204|w|1|Bowling Green Offices||Egyptian and Greek at once, painted white.|Egipcio y griego a la vez, todo de blanco.||
 r6214|r|1|Battery Park Control House|Entrada al metro, Battery Park|One of the first ways down into the subway.|Una de las primeras bajadas al metro.||
 # ---- hand-made buildings and corners that are on no register, or have their report under another name
-l:unLibrary|k|2|UN Library|Biblioteca de la ONU|||1961|Harrison & Abramovitz
+l:unLibrary|k|2|UN Library|Biblioteca de la ONU|Next door they talk. In here it is written down.|Al lado hablan. Aquí queda por escrito.|1961|Harrison & Abramovitz
 l:vanderbiltPlaza|p|2|Vanderbilt Plaza|Plaza Vanderbilt|A street that lost its cars and got benches.|Una calle que perdió los autos y ganó bancas.||
 l:sniffenCourt|h|1|Sniffen Court|Patio Sniffen|Ten stables round a lane. You can look in, but the gate stays shut.|Diez establos en un callejón. Puedes mirar, pero la reja no se abre.|1864|
 l:mewsGate|h|1|Washington Mews||Horses lived here once. Now it is professors.|Antes vivían caballos. Ahora, profesores.||
@@ -696,7 +696,7 @@ l:guardianAngel|c|2|Guardian Angel|Ángel de la Guarda|The dockers' church, stri
 l:francisXavier|c|2|St Francis Xavier|San Francisco Javier|||1882|Patrick C. Keely
 l:holyCross|c|2|Holy Cross|Santa Cruz|The oldest building on 42nd Street.|El edificio más antiguo de la calle 42.|1870|Henry Engelbert
 l:stBrigid|c|2|St Brigid's|Santa Brígida|Built by Irish shipwrights, and the roof inside looks like a hull.|La hicieron carpinteros de barco irlandeses, y por dentro el techo parece un casco.|1849|Patrick C. Keely
-l:stGeorgeUkr|c|2|St George's Ukrainian church|San Jorge, iglesia ucraniana|||1977|Apollinare Osadca
+l:stGeorgeUkr|c|2|St George's Ukrainian church|San Jorge, iglesia ucraniana|A big dome for the Ukrainians of the East Village.|Una gran cúpula para los ucranianos del East Village.|1977|Apollinare Osadca
 l:stMarysGrand|c|2|St Mary's, Grand Street|Santa María, Grand Street|||1833|
 l:castlePolice|g|2|The castle precinct, 30th Street|La comisaría castillo, calle 30|A police station with battlements, in case of a siege.|Una comisaría con almenas, por si la sitian.|1908|R. Thomas Short
 l:fashionInstitute|k|2|Fashion institute|Instituto de la moda|Half the people here made what they are wearing.|La mitad de esta gente hizo la ropa que lleva puesta.||
@@ -704,38 +704,38 @@ l:baruch|k|2|Baruch College|||||
 l:curryHill|f|1|Curry Hill||Follow your nose down Lexington.|Sigue tu olfato por Lexington.||
 l:flowersNorthWest|s|1|The flower market|El mercado de flores|At six in the morning the pavement is a jungle.|A las seis de la mañana la acera es una selva.||
 l:wholesaleRow|s|2|Wholesale row, Broadway|Los mayoristas de Broadway|Hats, watches and umbrellas, by the dozen only.|Sombreros, relojes y paraguas, solo por docena.||
-l:littleGarden|p|2|The little garden, 29th Street|El jardincito, calle 29||||
+l:littleGarden|p|2|The little garden, 29th Street|El jardincito, calle 29|Step in from the street. It gets quiet at once.|Entra desde la calle. De pronto hay silencio.||
 l:taxiGarage|w|2|The taxi garage|El garaje de taxis|Where the yellow cabs sleep, two hours at a time.|Donde duermen los taxis amarillos, de dos en dos horas.||
 l:meatCanopyA|s|2|The meat market sheds|Los cobertizos del mercado de carne|Sides of beef hung from these rails. The hooks are still there.|De estos rieles colgaban reses. Los ganchos siguen ahí.||
 l:essexMarketOld|f|1|The old Essex market|El viejo mercado de Essex|Pushcarts got a roof, by order of the mayor.|Los carritos tuvieron techo, por orden del alcalde.|1940|
 l:chinaMott|f|2|Mott Street|Mott Street|Roast ducks in the windows and lanterns over the street.|Patos asados en las vitrinas y faroles sobre la calle.||
 l:chinaPell|f|1|Pell and Doyers Street|Pell y Doyers Street|Doyers has one sharp bend. Gangs used it, now it is noodles.|Doyers tiene una curva cerrada. La usaban las pandillas; hoy hay fideos.||
-l:mulberryLights1|f|2|Mulberry Street lights|Las luces de Mulberry Street||||
+l:mulberryLights1|f|2|Mulberry Street lights|Las luces de Mulberry Street|Arches of light over the street, as on a feast day.|Arcos de luces sobre la calle, como en día de fiesta.||
 l:stapleBridge|o|1|Staple Street skybridge|El puente de Staple Street|Two hospital houses joined in the air, over the shortest street around.|Dos casas de un hospital unidas en el aire, sobre una calle cortísima.|1907|
 l:villageHead|o|2|The Big Head, Bleecker|La gran cabeza, Bleecker|A folded face of concrete, thirty-six feet tall.|Un rostro plegado de concreto, de once metros.|1968|
 l:dickey|h|2|Dickey House|Casa Dickey|A bowed back wall from when merchants lived by the harbor.|Un muro curvo de cuando los comerciantes vivían junto al puerto.|1810|
 l:keuffel|h|3|Keuffel & Esser Building||Rulers and slide rules were sold here. A drawing compass is carved above.|Aquí se vendían reglas de cálculo. Arriba hay un compás tallado.|1893|De Lemos & Cordes
 l:broadway61|w|2|61 Broadway||||1914|Francis H. Kimball
 l:wall37|h|2|37 Wall Street||||1907|Francis H. Kimball
-l:wall60|w|2|60 Wall Street||||1989|Kevin Roche
+l:wall60|w|2|60 Wall Street||Its lobby was a garden of white pillars and palm trees.|Su vestíbulo era un jardín de columnas blancas y palmeras.|1989|Kevin Roche
 l:wall11|w|2|The Exchange's big annex|El gran anexo de la Bolsa|||1922|Trowbridge & Livingston
 l:fultonHall|r|1|Fulton Center|Centro Fulton|Nine subway lines under one eye of light.|Nueve líneas de metro bajo un ojo de luz.|2014|Grimshaw
 l:libertyPark|p|1|Liberty Park|Parque Liberty|A garden on a roof. The bronze sphere came through 2001, dented.|Un jardín en un techo. La esfera de bronce sobrevivió a 2001, abollada.||
-l:liner|r|1|The ocean liner|El transatlántico||||
-l:viaduct6_|r|2|East River Drive|East River Drive||||
+l:liner|r|1|The ocean liner|El transatlántico|A white wall of cabins, tied up for the night.|Un muro blanco de camarotes, amarrado por la noche.||
+l:viaduct6_|r|2|East River Drive|East River Drive|A highway on stilts beside the river.|Una autopista sobre patas, junto al río.||
 l:duffyWest|p|1|Duffy Square||A priest and a songwriter in bronze, with their backs to each other.|Un sacerdote y un compositor de bronce, de espaldas.||
 l:recruiting|g|1|The recruiting booth|El puesto de reclutamiento|The smallest office in Times Square has the biggest flag.|La oficina más chica de Times Square tiene la bandera más grande.|1999|
-l:patrolBooth|g|2|City Patrol booth|Puesto de City Patrol|||| 
+l:patrolBooth|g|2|City Patrol booth|Puesto de City Patrol|Two officers, one heater.|Dos agentes, una estufa.|| 
 l:manhattanPlaza|h|2|Manhattan Plaza||Homes for actors, dancers and stagehands. The lifts hum in tune.|Casas para actores, bailarines y tramoyistas. Los ascensores cantan afinados.|1977|David Todd
 l:theatreRow|e|2|Theater row, 42nd Street|La fila de teatros, calle 42|Small stages, big hopes.|Escenarios pequeños, sueños grandes.||
 l:paramountPlaza|w|2|1633 Broadway||||1971|Emery Roth & Sons
-l:broadway1717|l|2|The Tallest Hotel, Broadway|El hotel más alto, Broadway|||2013|Nobutaka Ashihara
+l:broadway1717|l|2|The Tallest Hotel, Broadway|El hotel más alto, Broadway|The tallest hotel in the country when it opened: 68 floors.|El hotel más alto del país cuando abrió: 68 pisos.|2013|Nobutaka Ashihara
 l:mima|h|2|MiMA||||2011|Arquitectonica
 l:atelier|h|3|635 West 42nd Street|635 de la calle 42 Oeste|||2007|Costas Kondylis
 l:heraldGlass|s|3|The glass store, Herald Square|La tienda de vidrio, Herald Square|||| 
 l:gemTower|s|2|Gem Tower|La Torre de las Gemas|Its front glitters. Everything upstairs does too.|La fachada brilla. Todo lo de arriba también.|2013|Skidmore, Owings & Merrill
-l:baccarat|l|2|The Crystal Hotel|El hotel de cristal|||2015|Skidmore, Owings & Merrill
-l:gotham|l|2|The Old Gotham|El viejo Gotham|||1905|Hiss & Weekes
+l:baccarat|l|2|The Crystal Hotel|El hotel de cristal|Its front is cut glass, like the lamps inside.|Su frente es de cristal tallado, como las lámparas de adentro.|2015|Skidmore, Owings & Merrill
+l:gotham|l|2|The Old Gotham|El viejo Gotham|It went broke early. Too near a church, it could not sell a drink.|Quebró pronto. Tan cerca de una iglesia, no podía vender ni una copa.|1905|Hiss & Weekes
 l:fifth712|w|2|712 Fifth Avenue|Quinta Avenida 712|A tower that hides behind three old fronts.|Una torre que se esconde tras tres fachadas viejas.|1990|Kohn Pedersen Fox
 l:fifth666|w|2|660 Fifth Avenue|Quinta Avenida 660|It changed its number and its skin.|Cambió de número y de piel.|1957|Carson & Lundin
 l:fifth647|s|2|The marble house, 647 Fifth|La casa de mármol, Quinta 647|Half of a pair called the Marble Twins.|La mitad de un par, los Gemelos de Mármol.|1905|Hunt & Hunt
@@ -750,10 +750,10 @@ l:s1177|w|2|1177 Sixth|Sexta Avenida 1177|||1992|Swanke Hayden Connell
 l:s1185|w|2|1185 Sixth|Sexta Avenida 1185|||1971|Emery Roth & Sons
 l:s1120|w|2|1120 Sixth|Sexta Avenida 1120|The Hippodrome stood here. An elephant vanished on its stage.|Aquí estaba el Hippodrome. En su escenario desapareció un elefante.||
 l:s1345|w|1|1345 Sixth|Sexta Avenida 1345|||1969|Emery Roth & Sons
-l:e53_100|h|2|100 East 53rd Street|100 de la calle 53 Este|||2018|Foster + Partners
+l:e53_100|h|2|100 East 53rd Street|100 de la calle 53 Este|Glass walls that ripple like a curtain.|Muros de vidrio que ondulan como una cortina.|2018|Foster + Partners
 l:e50_138|h|2|138 East 50th Street|138 de la calle 50 Este|||2019|Pelli Clarke Pelli
 l:e58_430|h|2|Sutton Tower|Torre Sutton|||2022|Thomas Juul-Hansen
-l:park520|h|2|520 Park Avenue|Park Avenue 520|||2018|Robert A. M. Stern
+l:park520|h|2|520 Park Avenue|Park Avenue 520|Limestone, as if it were 1928 and not 2018.|Piedra caliza, como si fuera 1928 y no 2018.|2018|Robert A. M. Stern
 l:park277|w|2|277 Park Avenue|Park Avenue 277|||1963|Emery Roth & Sons
 l:e57_252|h|2|252 East 57th Street|252 de la calle 57 Este|||2016|Skidmore, Owings & Merrill
 l:lex599|w|2|599 Lexington|Lexington 599|||1986|Edward Larrabee Barnes
@@ -761,7 +761,7 @@ l:second885|w|2|1 Dag Hammarskjold Plaza||||1972|Emery Roth & Sons
 l:park245|w|2|245 Park Avenue|Park Avenue 245|||1967|Shreve, Lamb & Harmon
 l:park101|w|2|101 Park Avenue|Park Avenue 101|Black glass turned on its corner. The movies love it.|Vidrio negro girado sobre su esquina. El cine lo adora.|1982|Eli Attia
 l:e49_12|w|3|12 East 49th Street|12 de la calle 49 Este|||1984|Skidmore, Owings & Merrill
-l:third919|w|2|919 Third Avenue|Tercera Avenida 919|||1971|Skidmore, Owings & Merrill
+l:third919|w|2|919 Third Avenue|Tercera Avenida 919|Built around one small brick bar that would not sell.|Construido alrededor de un barcito de ladrillo que no quiso vender.|1971|Skidmore, Owings & Merrill
 l:e40_10|w|2|10 East 40th Street|10 de la calle 40 Este|||1929|Ludlow & Peabody
 l:park299|w|2|299 Park Avenue|Park Avenue 299|||1967|Emery Roth & Sons
 l:third600|w|3|600 Third Avenue|Tercera Avenida 600|||1971|Emery Roth & Sons
@@ -826,7 +826,7 @@ l:e42_109|l|2|The Mirror Hotel|El hotel espejo|An old hotel, wrapped in mirrors 
 l:madison390|w|2|390 Madison Avenue|Avenida Madison 390||||
 l:park300|w|2|300 Park Avenue|Park Avenue 300|||1955|Emery Roth & Sons
 l:park237|w|2|237 Park Avenue|Park Avenue 237||||
-l:park500|w|2|The tower behind 500 Park|La torre detrás de Park Avenue 500|||1984|James Stewart Polshek
+l:park500|w|2|The tower behind 500 Park|La torre detrás de Park Avenue 500|Eleven floors of glass in front, a thin tower behind.|Once pisos de vidrio al frente y una torre delgada atrás.|1984|James Stewart Polshek
 l:e41_18|w|3|18 East 41st Street|18 de la calle 41 Este|||1914|George & Edward Blum
 l:brooklynFoot|o|1|The bridge's vaults|Las bóvedas del puente|Under the roadway they once kept wine, because it stays cool.|Bajo la calzada guardaban vino, porque siempre está fresco.|1883|John & Washington Roebling
 l:artSchool|k|2|School of Visual Arts|Escuela de Artes Visuales|||| 
