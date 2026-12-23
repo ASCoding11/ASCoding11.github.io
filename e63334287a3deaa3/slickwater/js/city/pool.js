@@ -256,7 +256,7 @@
       uniforms(sh, P.leaf); sh.vertexShader = vert(sh.vertexShader, P.leaf);
       sh.fragmentShader = (low ? '' : '#define PLANT_N\n') + HEAD + '\n' + sh.fragmentShader
         .replace('#include <color_fragment>', ['dissolve();', LEAF, 'vec2 pT = vec2(0.0);',
-          'if (pM < 2) { diffuseColor.a = lA; if (pM == 0) lf.rgb = mix(vec3(dot(lf.rgb, vec3(0.3, 0.6, 0.1))), lf.rgb, 0.80) * vec3(1.06, 0.95, 0.98); diffuseColor.rgb *= lf.rgb * (pM == 0 ? vC * 0.80 + vec3(0.23, 0.26, 0.17) : vC);', '#ifdef PLANT_N', 'pT = (textureGrad(uPB, pUV, pX, pY).xy * 2.0 - 1.0) * 0.8;', '#endif', '}',
+          'if (pM < 2) { diffuseColor.a = lA; if (pM == 0) lf.rgb = mix(vec3(dot(lf.rgb, vec3(0.3, 0.6, 0.1))), lf.rgb, 0.64) * vec3(1.19, 1.05, 1.04); diffuseColor.rgb *= lf.rgb * (pM == 0 ? vC * 0.80 + vec3(0.25, 0.26, 0.20) : vC);', '#ifdef PLANT_N', 'pT = (textureGrad(uPB, pUV, pX, pY).xy * 2.0 - 1.0) * 0.8;', '#endif', '}',
           'else { vec3 mean = pUV.z < 16.5 ? vec3(0.42, 0.40, 0.276) : pUV.z < 17.5 ? vec3(0.326, 0.296, 0.238) : pUV.z < 18.5 ? vec3(0.42, 0.337, 0.277) : vec3(0.42, 0.32, 0.246); diffuseColor.rgb *= vC * lf.rgb / mean;',
           '#ifdef PLANT_N', 'pT = (textureGrad(uPB, pUV, pX, pY).xy * 2.0 - 1.0) * 1.5; pT *= min(1.0, 0.9 / max(length(pT), 1e-3));', '#endif', '}',
           // whatever hangs right in front of the camera, or between it and the player, dissolves
@@ -264,9 +264,9 @@
           '  if (ft < 0.9) fk = min(fk, mix(1.0, smoothstep(0.35, 0.95, length(fp - uFoc.xyz * clamp(ft, 0.0, 1.0))), uFoc.w)); if (fk < 1.0 && ign() > fk - 0.001) discard; }'].join('\n'))
         .replace('#include <normal_fragment_maps>', ['normal = normalize(vNormal);', '#ifdef PLANT_N', 'normal = pBump(normal, pT, vU.xy, -vViewPosition);', '#endif'].join('\n'))   // (a leaf is lit the same from both sides)
         // the sky shines through a leaf from its other side, greener than it came: without this a crown is black from below and in the shade of a street
-        .replace('#include <lights_fragment_maps>', ['#include <lights_fragment_maps>', '#if defined( RE_IndirectDiffuse ) && defined( USE_FOG )', 'if (pM < 2) { vec3 lW = inverseTransformDirection(-geometryNormal, viewMatrix), lP = cameraPosition + vFogDir; irradiance += PI * skyLight(lW) * citySky(lP, lW) * vec3(0.60, 0.76, 0.26); }', '#endif'].join('\n'))
+        .replace('#include <lights_fragment_maps>', ['#include <lights_fragment_maps>', '#if defined( RE_IndirectDiffuse ) && defined( USE_FOG )', 'if (pM < 2) { vec3 lW = inverseTransformDirection(-geometryNormal, viewMatrix), lP = cameraPosition + vFogDir; irradiance += PI * skyLight(lW) * citySky(lP, lW) * vec3(0.66, 0.78, 0.40); }', '#endif'].join('\n'))
         .replace('#include <lights_fragment_end>', ['#include <lights_fragment_end>', '#if NUM_DIR_LIGHTS > 0', 'if (pM < 2) {', '  vec3 sL = directLight.direction, sC = directLight.color, eV = normalize(vViewPosition);',
-          '  if (pM == 0) { float thr = max(0.0, -dot(normal, sL)); reflectedLight.directDiffuse += sC * BRDF_Lambert(diffuseColor.rgb * vec3(1.12, 1.0, 0.62)) * ((0.42 * thr + 0.06) * (1.0 + 1.1 * pow(max(0.0, -dot(eV, sL)), 3.0))); }',
+          '  if (pM == 0) { float thr = max(0.0, -dot(normal, sL)); reflectedLight.directDiffuse += sC * BRDF_Lambert(diffuseColor.rgb * vec3(1.10, 1.0, 0.74)) * ((0.42 * thr + 0.06) * (1.0 + 1.1 * pow(max(0.0, -dot(eV, sL)), 3.0))); }',
           low ? '' : '  reflectedLight.directDiffuse += sC * (0.022 * pow(max(0.0, dot(normal, normalize(sL + eV))), 22.0));', '}', '#endif'].join('\n'));
     };
     m.customProgramCacheKey = function () { return 'gb-street-leaf' + (low ? 'L' : ''); }; return m;
@@ -403,7 +403,7 @@
     var r = RP.R.renderer, CL = CELL * X, W2 = CL * 16, H2 = CL * names.length, opt = { depthBuffer: true, generateMipmaps: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }, A = new T.WebGLRenderTarget(W2, H2, opt), B = new T.WebGLRenderTarget(W2, H2, opt), sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 200), old = r.getRenderTarget(), cc = r.getClearColor(new T.Color()), ca = r.getClearAlpha(), ac = r.autoClear;
     var u = {}, sh = { uniforms: u }; uniforms(sh, P.leaf); u.uMode = { value: 0 }; u.uWind = { value: 0 };
     var mat = new T.ShaderMaterial({ uniforms: u, side: T.DoubleSide, toneMapped: false, vertexShader: VERT(P.leaf.nq) + '\nvarying vec3 vN, vViewPosition; void main(){ getPart(); vN = gNw; vec4 q = modelViewMatrix * vec4(gP, 1.0); vViewPosition = -q.xyz; gl_Position = projectionMatrix * q; }',
-      fragmentShader: HEAD + '\nvarying vec3 vN, vViewPosition; uniform float uMode; void main(){\n' + LEAF + '\nif (pM < 2 && lf.a < 0.35) discard; if (pM == 0) lf.rgb = mix(vec3(dot(lf.rgb, vec3(0.3, 0.6, 0.1))), lf.rgb, 0.80) * vec3(1.06, 0.95, 0.98); vec3 c = lf.rgb * vC; if (pM >= 2) c = vC * 1.0; gl_FragColor = uMode < 0.5 ? vec4(sqrt(clamp(c, 0.0, 1.0)), 1.0) : vec4(normalize(vN) * 0.5 + 0.5, 1.0); }' });
+      fragmentShader: HEAD + '\nvarying vec3 vN, vViewPosition; uniform float uMode; void main(){\n' + LEAF + '\nif (pM < 2 && lf.a < 0.35) discard; if (pM == 0) lf.rgb = mix(vec3(dot(lf.rgb, vec3(0.3, 0.6, 0.1))), lf.rgb, 0.64) * vec3(1.19, 1.05, 1.04); vec3 c = lf.rgb * vC; if (pM >= 2) c = vC * 1.0; gl_FragColor = uMode < 0.5 ? vec4(sqrt(clamp(c, 0.0, 1.0)), 1.0) : vec4(normalize(vN) * 0.5 + 0.5, 1.0); }' });
     var mesh = P.leaf.mesh(mat); sc.add(mesh); sc.matrixWorldAutoUpdate = true; r.autoClear = false; r.setClearColor(0, 0);
     P.eyeU.value.set(0, 0, 0);
     [A, B].forEach(function (rt, mode) {
@@ -440,7 +440,7 @@
       s.fragmentShader = 'varying vec2 vQ; varying vec3 vT; varying vec2 vY; varying float vD; uniform sampler2D tFC; uniform sampler2D tFN;\n' + s.fragmentShader
         .replace('#include <color_fragment>', 'if (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) >= vD) discard; vec4 fc = texture2D(tFC, vQ); diffuseColor.rgb *= fc.rgb * fc.rgb * vT; diffuseColor.a = fc.a;')
         .replace('#include <normal_fragment_maps>', 'vec3 fn = texture2D(tFN, vQ).xyz * 2.0 - 1.0; fn = vec3(fn.x * vY.x + fn.z * vY.y, fn.y, fn.z * vY.x - fn.x * vY.y); normal = normalize((viewMatrix * vec4(fn, 0.0)).xyz);')
-        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS > 0\n{ vec3 sL = directLight.direction, eV = normalize(vViewPosition); float thr = max(0.0, -dot(normal, sL)); reflectedLight.directDiffuse += directLight.color * BRDF_Lambert(diffuseColor.rgb * vec3(1.12, 1.0, 0.62)) * ((0.42 * thr + 0.06) * (1.0 + 1.1 * pow(max(0.0, -dot(eV, sL)), 3.0))); }\n#endif');
+        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS > 0\n{ vec3 sL = directLight.direction, eV = normalize(vViewPosition); float thr = max(0.0, -dot(normal, sL)); reflectedLight.directDiffuse += directLight.color * BRDF_Lambert(diffuseColor.rgb * vec3(1.10, 1.0, 0.74)) * ((0.42 * thr + 0.06) * (1.0 + 1.1 * pow(max(0.0, -dot(eV, sL)), 3.0))); }\n#endif');
     };
     m.customProgramCacheKey = function () { return 'gb-street-far' + P.farRows; };
     P.farCy = new Float32Array(16); MODELS.forEach(function (q) { if (q.far >= 0) P.farCy[q.far] = q.cy; });
