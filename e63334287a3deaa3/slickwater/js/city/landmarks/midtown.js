@@ -202,6 +202,16 @@
     },
     detail: function (k) { k.at(1690, 128, -PI / 2); for (var i = -26; i < 27; i++) { k.flagpole(i * 5.4, 0.15, 4, 12); flag(k, i * 5.4, 10.4, 4, i * 5 + 3); } }
   });
+  // its library at the corner of 42nd Street (1961): white marble ends, glass along both sides, and on top a reading room under a roof that sags like a sail
+  L.add('unLibrary', {
+    x: 1796, z: 206, near: 150, local: true, cut: [[1780, 205.1, 3], [1756.5, 221.5, 2]],
+    shell: function (k) {
+      var B = [1741, 191.2, 1830, 191.2, 1830, 221.4, 1741, 221.4], C = [1762, 199, 1810, 199, 1810, 213.6, 1762, 213.6], i, n = 10, y = function (t) { return 17.4 + 1.9 * Math.pow(Math.abs(t - 0.5) * 2, 1.6); };
+      k.prism(B, 1.2, 13.4, 'unGlass', { fl: 3, each: function (i, x0, z0, x1, z1) { return Math.abs(x1 - x0) < 1 ? { s: 'marble', plain: true } : null; } }); k.prism(L.grow(B, 0.25), 0, 1.2, 'granite', { plain: true }); k.prism(L.grow(B, 0.3), 13.4, 14.3, 'marbleP', { plain: true, top: 'gravel' });
+      k.prism(C, 14.3, 17.4, 'unGlass', { fl: 1 }); for (i = 0; i < n; i++) { var a = i / n, b = (i + 1) / n, X = function (t) { return 1759.5 + 53 * t; }; k.poly([[X(a), y(a), 196.4], [X(b), y(b), 196.4], [X(b), y(b), 216.2], [X(a), y(a), 216.2]], 'marbleP', { n: [0, 1, 0] }); k.poly([[X(a), y(a) - 0.35, 216.2], [X(b), y(b) - 0.35, 216.2], [X(b), y(b) - 0.35, 196.4], [X(a), y(a) - 0.35, 196.4]], 'marbleP', { n: [0, -1, 0] }); [196.4, 216.2].forEach(function (z, s) { k.quad(s ? [X(a), y(a) - 0.35, z] : [X(b), y(b) - 0.35, z], s ? [X(b), y(b) - 0.35, z] : [X(a), y(a) - 0.35, z], s ? [X(b), y(b), z] : [X(a), y(a), z], s ? [X(a), y(a), z] : [X(b), y(b), z], 'marbleP'); }); }
+      k.solid(1785.5, 206.3, 44.5, 15.1, 0, 14.3);
+    }
+  });
   S('unGrand', { kind: 1, bay: 3.2, fh: 20, w: 2.6, h: 18, sill: 0.6, n: 1, dep: 0.5, px: 1, py: 8, fr: 0.08, span: 0, tex: 'stucco', wall: '#dcd7cb', mu: '#8d9690', bl: 0, lit: 2, e: 0.8, gl: '#cfe6dd' });
 
   // ------------------------------------------------------------------ Hale Meridian, 57th Street: ours by name; it stands for 111 West 57th (2021), 435 m on a foot 19 m wide.
