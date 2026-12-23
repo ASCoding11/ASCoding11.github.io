@@ -19,6 +19,7 @@
     P.setup(); o = o || {}; var d = defs[name], m = new T.Mesh(geos[name][o.far ? 1 : 0], o.mat || mat), u = m.userData; m.name = name; m.castShadow = true; m.receiveShadow = true;
     function pt(k) { if (!d[k]) return; var q = new T.Object3D(); q.position.fromArray(d[k]); m.add(q); u[k] = q; } pt('muzzle'); pt('gripL'); pt('tip'); if (d.butt) u.butt = d.butt; if (d.melee) u.melee = true; if (d.oneHand) u.oneHand = true; u.geos = geos[name]; return m;
   };
+  SR.R.later.push(function (L, add) { if ((L.rigs || []).indexOf('props') >= 0) add(P.make('carbine')); });
   P.far = function (m, far) { var g = m.userData.geos; if (g) m.geometry = g[far ? 1 : 0]; };
   P.geo = function (name, far) { P.setup(); return geos[name][far ? 1 : 0]; };
 })();

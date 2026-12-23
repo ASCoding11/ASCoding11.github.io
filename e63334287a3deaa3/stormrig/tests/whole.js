@@ -54,8 +54,8 @@ const state = () => {
   const save = { v: 1, ch: +A || 5, done: {}, best: { open: 1 }, livery: 0, cpc: 0, cp: 0 }; for (let i = 1; i < (+A || 6); i++) save.done[i] = { t: 600 };   // best.open: without the opening
   if (process.env.NIGHT) save.best.patrol = { nights: process.env.NIGHT - 1, lamps: 0, most: 0, runs: {} }; const set = { difficulty: process.env.DIFF || 'normal', flashes: process.env.FLASH !== '0' };
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: !!PHONE, isMobile: !!PHONE, storageState: { cookies: [], origins: [{ origin: ORIGIN, localStorage: [{ name: 'stormrig:save', value: JSON.stringify(save) }, { name: 'stormrig:settings', value: JSON.stringify(set) }] }] } }), page = await ctx.newPage(); let said = 0;
-  page.on('console', m => { if (m.type() !== 'log' && !/GL Driver Message|experimental SIMD|Failed to load resource/.test(m.text()) && said++ < 60) say('  ', m.text().slice(0, 500)); });
-  page.on('pageerror', e => { if (said++ < 60) say('ERROR', (e.stack || e.message).slice(0, 900)); });
+  page.on('console', m => { if (m.type() !== 'log' && !/GL Driver Message|experimental SIMD|Failed to load resource/.test(m.text()) && said++ < (process.env.HOOK ? 900 : 60)) say('  ', m.text().slice(0, 500)); });
+  page.on('pageerror', e => { if (said++ < (process.env.HOOK ? 900 : 60)) say('ERROR', (e.stack || e.message).slice(0, 900)); });
   page.on('response', r => { if (r.status() >= 400) say('MISSING', r.status(), r.url().slice(-90)); });
   await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.goto(ORIGIN + '/e63334287a3deaa3/stormrig/?test&q=' + Q + '&ch=' + A + (PHONE ? '&touch' : ''), { waitUntil: 'load' });

@@ -59,6 +59,7 @@
     return jobs.then(function () { C.info.loaded = true; if (SR.Poses && !SR.Poses.ready && TEMPLATES.kitsuit) SR.Poses.bake(TEMPLATES.kitsuit); return C; });
   };
   C.template = function (n) { return TEMPLATES[n]; };
+  SR.R.later.push(function (L, add) { ['kitsuit'].concat(L.people || []).forEach(function (n) { if (TEMPLATES[n]) add(TEMPLATES[n]); }); });
 
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
   var REF_PELVIS = 0.8961;
@@ -359,13 +360,21 @@
   // of it shows; seat: hips at the height a car seat puts them
   var FULL_META = { sitIdle: { upper: true, keep: true, seat: true }, hit: { keep: true, wMax: 0.8 } };
 
+  // Copying a body takes two or three milliseconds, and the Wreckers come five at a time. So a few wait ready (never drawn, never moved), and
+  // whenever one is taken another is made some frames later. C.spares({ hand: 5 }) says how many; the kinds a level has nobody of are forgotten
+  var spare = {}, want = {}, rest = 0;
+  C.spares = function (w) { want = w || {}; for (var n in spare) if (!want[n]) delete spare[n]; for (n in want) while (TEMPLATES[n] && (spare[n] = spare[n] || []).length < want[n]) spare[n].push(T.SkeletonUtils.clone(TEMPLATES[n])); };
+  function body(n) { rest = 12; var l = spare[n]; return l && l.length ? l.pop() : T.SkeletonUtils.clone(TEMPLATES[n]); }
+  SR.on('drawn', function () { if (--rest > 0) return; for (var n in want) if (spare[n] && spare[n].length < want[n]) { spare[n].push(T.SkeletonUtils.clone(TEMPLATES[n])); rest = 6; return; } rest = 30; });
+  SR.R.later.push(function (L) { var w = { hand: 5, lampman: 5, stoker: 2, foreman: 1 }, o = {}; (L.people || []).forEach(function (n) { if (w[n]) o[n] = w[n]; }); C.spares(o); });
+
   // ------------------------------------------------------------------ the actor
   function Actor(kind, opts) {
     opts = opts || {};
     var list = KINDS[kind] || [kind], name = opts.body || list[Math.floor(Math.random() * list.length)], def = BODIES[name], tpl = TEMPLATES[name];
     this.kind = kind; this.body = name; this.def = def;
     this.root = new T.Group();
-    var model = this.model = T.SkeletonUtils.clone(tpl);
+    var model = this.model = body(name);
     this.root.add(model);
     var bones = this.bones = {}, meshes = this.meshes = [], mats = {};
     model.traverse(function (o) {

@@ -393,25 +393,24 @@
     return y == null ? -1 : W.navSnap(x, z, maxR);
   };
   // A* on the grid; returns [{x,z,y}, ...] smoothed with line-of-walk checks, or null
-  var heap = [], gScore = null, came = null, closedS = null, stampA = 0;
+  var hf = new Float64Array(4096), hc = new Int32Array(4096), hn = 0, gScore = null, came = null, closedS = null, seenS = null, stampA = 0;
+  function push(c, f) { if (hn === hf.length) { var a = hf, b = hc; hf = new Float64Array(hn * 2); hf.set(a); hc = new Int32Array(hn * 2); hc.set(b); } var i = hn++; while (i > 0) { var p = (i - 1) >> 1; if (hf[p] <= f) break; hf[i] = hf[p]; hc[i] = hc[p]; i = p; } hf[i] = f; hc[i] = c; }
+  function pop() { var top = hc[0], f = hf[--hn], c = hc[hn], i = 0; for (;;) { var m = 2 * i + 1; if (m >= hn) break; if (m + 1 < hn && hf[m + 1] < hf[m]) m++; if (hf[m] >= f) break; hf[i] = hf[m]; hc[i] = hc[m]; i = m; } hf[i] = f; hc[i] = c; return top; }
+  var DX = [1, -1, 0, 0, 1, 1, -1, -1], DZ = [0, 0, 1, -1, 1, -1, 1, -1], DC = [1, 1, 1, 1, 1.414, 1.414, 1.414, 1.414];
   W.path = function (ax, az, bx, bz, maxNodes, ay) {
     var N = W.nav; if (!N) return null;
     var s = W.navSnap(ax, az, 4, ay), g = W.navSnap(bx, bz, 8);
     if (s < 0 || g < 0) return null;
     var n = N.nx * N.nz;
-    if (!gScore || gScore.length !== n) { gScore = new Float32Array(n); came = new Int32Array(n); closedS = new Uint32Array(n); }
+    if (!gScore || gScore.length !== n) { gScore = new Float32Array(n); came = new Int32Array(n); closedS = new Uint32Array(n); seenS = new Uint32Array(n); stampA = 0; }
     stampA++;
     var gx = g % N.nx, gz = (g / N.nx) | 0;
-    heap.length = 0;
+    hn = 0;
     function hfun(c) { var x = c % N.nx, z = (c / N.nx) | 0, dx = Math.abs(x - gx), dz = Math.abs(z - gz); return (dx + dz) + (1.414 - 2) * Math.min(dx, dz); }
-    function push(c, f) { heap.push([f, c]); var i = heap.length - 1; while (i > 0) { var p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; var t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; } }
-    function pop() { var top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; var i = 0; for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; var t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m; } } return top; }
-    var visit = new Map();
-    gScore[s] = 0; visit.set(s, stampA); came[s] = -1; push(s, hfun(s));
+    gScore[s] = 0; seenS[s] = stampA; came[s] = -1; push(s, hfun(s));
     var expanded = 0, found = false, max = maxNodes || 9000;
-    var DX = [1, -1, 0, 0, 1, 1, -1, -1], DZ = [0, 0, 1, -1, 1, -1, 1, -1], DC = [1, 1, 1, 1, 1.414, 1.414, 1.414, 1.414];
-    while (heap.length && expanded < max) {
-      var cur = pop()[1];
+    while (hn && expanded < max) {
+      var cur = pop();
       if (closedS[cur] === stampA) continue;
       closedS[cur] = stampA; expanded++;
       if (cur === g) { found = true; break; }
@@ -422,8 +421,8 @@
         if (!riseOk(cur, nc) || !edgeOk(cur, nc, k)) continue;
         if (k >= 4 && (!N.ok[cz * N.nx + x] || !N.ok[z * N.nx + cx])) continue;   // no corner cutting
         var ng = gScore[cur] + DC[k] + Math.max(0, N.h[nc] - ch) * 0.5;
-        if (visit.get(nc) === stampA && ng >= gScore[nc]) continue;
-        visit.set(nc, stampA); gScore[nc] = ng; came[nc] = cur; push(nc, ng + hfun(nc) * 1.05);
+        if (seenS[nc] === stampA && ng >= gScore[nc]) continue;
+        seenS[nc] = stampA; gScore[nc] = ng; came[nc] = cur; push(nc, ng + hfun(nc) * 1.05);
       }
     }
     if (!found) return null;

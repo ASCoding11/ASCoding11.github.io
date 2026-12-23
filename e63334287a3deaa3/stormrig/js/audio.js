@@ -42,6 +42,9 @@
   };
   var missed = {}; function miss(n) { if (missed[n] || !idx) return; missed[n] = 1; if (SR.test) console.log('no sound: ' + n); }
 
+  // a volume, a pitch or a side that follows something: told to the sound card only when it has really moved (every call waits for the sound's own thread)
+  function to(p, v, sec) { if (p._to !== undefined && Math.abs(v - p._to) <= .006 * Math.max(.05, Math.abs(v))) return; p._to = v; p.setTargetAtTime(v, ctx.currentTime, sec); }
+
   // ---------------------------------------------------------------- things that go on
   A.loop = function (n, o) { o = o || {}; var L = { n: n, vol: 0, rate: 1, v: 0, r: 1, src: null, pos: o.pos || null, bus: o.bus || 'sfx', set: function (v, r) { L.vol = v; if (r) L.rate = r; }, stop: function () { L.dead = true; } }; loops.push(L); return L; };
   A.loopAt = function (n, pos, v) { var L = A.loop(n, { pos: pos }); L.vol = v == null ? 1 : v; return L; };
@@ -49,7 +52,7 @@
     for (var i = loops.length - 1; i >= 0; i--) {
       var L = loops[i], v = L.dead ? 0 : L.vol; if (L.pos) { var d = Math.hypot(L.pos.x - lp.x, L.pos.y - lp.y, L.pos.z - lp.z), g = 5 / (5 + Math.max(0, d - 2)); v *= g * g * 1.2; } L.v = M.damp(L.v, v, L.dead ? 7 : 9, dt); L.r = M.damp(L.r, L.rate, 9, dt);
       if (L.v > .004 && !L.src) { var b = get(L.n); if (b) { L.src = note(L.n, b, 0, L.r, 0, bus[L.bus], L.bus === 'amb' ? 0 : .12, true); if (L.pos && ctx.createStereoPanner) { L.pan = ctx.createStereoPanner(); L.src._g.disconnect(); L.src._g.connect(L.pan); L.pan.connect(bus[L.bus]); } } else miss(L.n); }
-      if (L.src) { L.src._g.gain.setTargetAtTime(L.v * (idx.sfx[L.n][5] || 1), ctx.currentTime, .025); L.src.playbackRate.setTargetAtTime(L.r, ctx.currentTime, .025); if (L.pan) { var q = Math.max(1, d); L.pan.pan.setTargetAtTime(M.clamp(((L.pos.x - lp.x) * lr.x + (L.pos.z - lp.z) * lr.z) / q * .8, -.8, .8), ctx.currentTime, .05); } if (L.v < .003) { try { L.src.stop(); } catch (e) {} L.src = null; L.pan = null; } } if (L.dead && !L.src) loops.splice(i, 1);
+      if (L.src) { to(L.src._g.gain, L.v * (idx.sfx[L.n][5] || 1), .025); to(L.src.playbackRate, L.r, .025); if (L.pan) { var q = Math.max(1, d); to(L.pan.pan, M.clamp(((L.pos.x - lp.x) * lr.x + (L.pos.z - lp.z) * lr.z) / q * .8, -.8, .8), .05); } if (L.v < .003) { try { L.src.stop(); } catch (e) {} L.src = null; L.pan = null; } } if (L.dead && !L.src) loops.splice(i, 1);
     }
   }
 
@@ -71,7 +74,7 @@
 
   // ---------------------------------------------------------------- every frame
   A.frame = function (real) {
-    if (!A.ok) return; var c = SR.R.camera; lp.copy(c.position); lr.set(1, 0, 0).applyQuaternion(c.quaternion); duck = M.damp(duck, SR.talking ? .52 : 1, 5, real); var t = ctx.currentTime, slow = SR.G.scale < .8 && !SR.G.paused ? .55 : 1; bus.music.gain.setTargetAtTime(Math.pow(SR.settings.music * .92, 2) * duck, t, .05); bus.sfx.gain.setTargetAtTime((SR.talking ? .8 : 1) * slow, t, .06); bus.amb.gain.setTargetAtTime(SR.talking ? .7 : 1, t, .08); if (mus) mus.hot.gain.setTargetAtTime(heat, t, .5); if (A.ready) stepLoops(real);
+    if (!A.ok) return; var c = SR.R.camera; lp.copy(c.position); lr.set(1, 0, 0).applyQuaternion(c.quaternion); duck = M.damp(duck, SR.talking ? .52 : 1, 5, real); var slow = SR.G.scale < .8 && !SR.G.paused ? .55 : 1; to(bus.music.gain, Math.pow(SR.settings.music * .92, 2) * duck, .05); to(bus.sfx.gain, (SR.talking ? .8 : 1) * slow, .06); to(bus.amb.gain, SR.talking ? .7 : 1, .08); if (mus) to(mus.hot.gain, heat, .5); if (A.ready) stepLoops(real);
   };
   A.clear = function () { loops.forEach(function (l) { l.dead = true; if (l.src) { try { l.src.stop(); } catch (e) {} l.src = null; } }); loops.length = 0; how = {}; heat = 0; };
   A.info = function () { return { ok: A.ok, ready: A.ready, state: ctx && ctx.state, live: live, loops: loops.map(function (l) { return l.n + ' ' + l.v.toFixed(2); }), music: mus && mus.n, missed: Object.keys(missed) }; };

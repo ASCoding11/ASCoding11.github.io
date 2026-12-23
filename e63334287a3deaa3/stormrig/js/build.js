@@ -72,6 +72,15 @@
     TX = { c: mk(function (u, v) { var k = fl(u, v), n = M.fbm(u * 30, v * 30, 2) * .10; return [.30 - .13 * k + n, .285 - .13 * k + n, .275 - .12 * k + n]; }, true), r: mk(function (u, v) { var k = .45 + .35 * fl(u, v); return [0, k, 1]; }), h: mk(function (u, v) { var k = Math.pow(ed(u, v), .7) * (1 - .62 * fl(u, v)) * (.75 + .5 * M.fbm(u * 5 + 7, v * 5, 3)); return [Math.min(1, k * 1.1), Math.min(1, k * k * 1.05), Math.min(1, k * k * k)]; }, true) }; for (var q in TX) { TX[q].userData = { keep: true }; } return TX;
   }
 
+  // what the jobs are made of, one of each, for the shaders (SR.R.warm). lit: anything plain that a chapter makes; lots: many of it at once
+  function one(g, m, n) { var o = n ? new T.InstancedMesh(g, m, 1) : new T.Mesh(g, m); o.castShadow = true; return [o, function () { if (o.dispose) o.dispose(); g.dispose(); m.dispose(); }]; } function box() { return new T.BoxGeometry(.1, .1, .1); }
+  Object.assign(SR.R.makes, {
+    sheet: function (add) { var s = sheet(.1, .1, 1, 1); add(s, s.dispose); },
+    lit: function (add) { add.apply(null, one(box(), lit(new T.MeshStandardMaterial()))); }, lots: function (add) { add.apply(null, one(box(), lit(new T.MeshStandardMaterial()), 1)); },
+    weld: function (add) { var a = one(box(), new T.MeshBasicMaterial(), 1); a[0].setColorAt(0, new T.Color()); add.apply(null, a); add.apply(null, one(box(), new T.MeshBasicMaterial(), 1)); },
+    arms: function (add) { var g = box(); g.setAttribute('color', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3)); add.apply(null, one(g, lit(new T.MeshStandardMaterial({ vertexColors: true })), 1)); }
+  });
+
   // ---- hammer
   games.hammer = { tail: 1.5,
     start: function (g, P) {

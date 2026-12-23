@@ -84,7 +84,7 @@
 
   Lv[4] = function () {
     var P, boat = null, ferry = null, hold = null, hoot = null, men = [], boats = [], wisps = [], crew = [], strikes = K.strikes(), stat = { ko: 0, boats: 0, gap: 0 }, vane = null, mor = null, ket = null, lens = null, lantern = null, sheers = null, fleet = [], bw = null, night = 0, shell = [], wall = null;
-    var L = Lv._coast({ begin: begin, step: step, draw: draw, end: end, level: { atmos: 'storm', storm: true, people: ['morwenna', 'vane', 'tamsin', 'denzil', 'jago', 'hand', 'lampman', 'stoker', 'foreman'], rigs: ['kittiwake', 'kettle', 'wisp', 'gunboat', 'props', 'breakwater'] } });
+    var L = Lv._coast({ begin: begin, step: step, draw: draw, end: end, level: { atmos: 'storm', storm: true, people: ['morwenna', 'vane', 'tamsin', 'denzil', 'jago', 'hand', 'lampman', 'stoker', 'foreman'], rigs: ['kittiwake', 'kettle', 'wisp', 'gunboat', 'props', 'breakwater'], makes: ['lit', 'rock', 'glass', 'marigold', function (add) { add(lump()); }] } });
     var S = function (n) { return L.spots[n]; }, sp = function (n, up) { var s = S(n); return vec(s[0], s[1] + (up || 0), s[2]); };
 
     function begin() {
@@ -93,6 +93,7 @@
       ket = SR.Build.statue('kettle', k[0], k[1], k[2], k[3], { whole: true, pose: false }); ket.suit.want.port = 0;
       sheers = Sheers(L, 420, 703.8); if (cp > 0) { sheers.mode = 'set'; sheers.p.set(403, 3.2, 707.4); sheers.yaw = .2; sheers.open = 1; cageBox(); }
       if (cp < 5) { boat = Launch(L); boat.light.on = 1; }
+      wall = K.wall(L); wall.k = 0;   // (not yet: it stands there from the last scene on)
       P = G.player = SR.Bird(); all(true);
       if (cp === 0) P.place(150, 78, 20, .335); if (cp === 1) { P.place(410, 3.2, 708, .87); Cam.snap(.87, -.03); } if (cp === 2) { P.place(420, 3.2, 703, PI); Cam.snap(PI, 0); } if (cp === 3) { P.place(500, 34, 590, 2.1); Cam.snap(2.1, -.06); } if (cp === 4) { ferryAt(); ferry.put(S('ferrySafe')[0], S('ferrySafe')[2], S('ferrySafe')[3]); P.place(604, 16, 392, -.9); Cam.snap(-.75, -.05); }
       music(cp > 4 ? null : 'fight'); heat(0); SR.run(story(cp), 'story');
@@ -244,7 +245,7 @@
     // the bolt goes through Kit and into four hundred tonnes of ferry
     function arcOver() { var z = M.rnd(-20, 18); ferry.at(4.7, M.rnd(1, 2.6), z, P0); ferry.at(M.rnd(-2.6, 3.6), M.rnd(5, 9), z + M.rnd(-6, 6), P1); F.bolt(P0, P1, { w: .10, life: .13, k: 1.1, fork: 1 }); }
     // her cabin lights: they stutter, and come back, or do not
-    function lights(end) { SR.run(function* () { var k = SR.Rooms.k, calm = SR.settings.flashes === false; for (var i = 0; i < 12; i++) { k.value = calm ? M.lerp(1, end, i / 11) : Math.random() < .4 ? .12 : M.rnd(.5, 1.5) * (end || 1 - i / 12); yield .045 + Math.random() * .05; } k.value = end; }, 'lights'); }
+    function lights(end) { SR.run(function* () { var k = SR.Rooms.k, calm = SR.settings.flashes === false; for (var i = 0; i < 12; i++) { k.value = calm ? M.lerp(1, end, i / 11) : Math.random() < .4 ? .12 : M.rnd(.5, 1.5) * (end > .5 ? end : 1 - i / 12); yield .045 + Math.random() * .05; } k.value = end; }, 'lights'); }
     function bolted() { lights(1); SR.slow(.35, .7); for (var i = 0; i < 12; i++) arcOver(); ferry.lit.forEach(function (h) { h.k = 1.1; }); P0.copy(ferry.p).addScaledVector(LF, 9).setY(5); F.light(P0, 24, .35, [.65, .8, 1], 46); snd('lightningBig'); snd('ferryHorn', { rate: 1.05 }); snd('jetKick'); }
     function gauge(g, w, h, U) {
       var q = hold; if (!q || !ferry.hold) return; var n = Math.max(0, q.g), c = q.v > .2 ? '#ffc65c' : n < 11 ? '#ff5a3c' : '#f6eddc', x = w / 2, y = Math.max(92 * U, 84); g.globalAlpha = .62; g.fillStyle = '#0a0f16'; g.beginPath(); g.moveTo(x - 92 * U, y - 42 * U); g.lineTo(x + 92 * U, y - 42 * U); g.lineTo(x + 78 * U, y + 38 * U); g.lineTo(x - 78 * U, y + 38 * U); g.closePath(); g.fill(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = 8; g.globalAlpha = .92; g.fillStyle = '#a9dcec'; g.font = '600 ' + (16 * U) + 'px "Barlow Condensed","Arial Narrow",sans-serif'; g.fillText(SR.T('TO THE TEETH'), x, y - 26 * U); g.fillStyle = c; g.font = '800 ' + ((n < 11 && q.v < 0 ? 50 + 3 * Math.sin(q.t * 12) : 48) * U) + 'px "Barlow Condensed","Arial Narrow",sans-serif'; g.fillText(n.toFixed(n < 10 ? 1 : 0) + ' m', x, y + 8 * U); g.shadowBlur = 0;
@@ -347,7 +348,8 @@
       SR.fade(1, .01); if (bw) { bw.dispose(); bw = null; } F.drop(sweep); F.drop(fill); P.adrift = 0; power(false); if (hold1) F.drop(hold1); hold1 = null; dropLens(); fleet.forEach(function (b) { b.end(); }); fleet = []; whole(false); music(null, .5); P.actor.root.visible = true; if (SR.talking) yield function () { return !SR.talking; };
     }
     // the great lens was an inch thick. It comes down in lumps
-    function shard() { if (!shard.g) { var g = new T.TetrahedronGeometry(1, 0); g.userData.keep = true; shard.g = SR.Rig.bake([[g, 7, 0, 0, 0, 0, 0, 0, 0]]); shard.g.userData.keep = true; shard.m = SR.Rig.material({ key: 'g', dirt: 0, zones: { 7: { c: 0x9fc0b2, r: .05, k: 1, m: .1 } } }); shard.m.userData.keep = true; shard.m.userData.u.uGlow.value[0].set(1, .8, .5, .5); } var m = new T.Mesh(shard.g, shard.m), k = M.rnd(.05, .26), an = Math.random() * 6.28; m.scale.set(k, k * M.rnd(.3, .7), k * M.rnd(.8, 1.6)); m.position.set(C0.x + Math.sin(an) * 1.6, C0.y + M.rnd(-1, 1), C0.z + Math.cos(an) * 1.6); L.root.add(m); SR.Foes.toss(m, vec(Math.sin(an) * M.rnd(3, 13) + 4, M.rnd(1, 9), Math.cos(an) * M.rnd(3, 13) - 4), 6, { r: k * .5, ws: M.rnd(3, 9) }); }
+    function lump() { if (!shard.g) { var g = new T.TetrahedronGeometry(1, 0); g.userData.keep = true; shard.g = SR.Rig.bake([[g, 7, 0, 0, 0, 0, 0, 0, 0]]); shard.g.userData.keep = true; shard.m = SR.Rig.material({ key: 'g', dirt: 0, zones: { 7: { c: 0x9fc0b2, r: .05, k: 1, m: .1 } } }); shard.m.userData.keep = true; shard.m.userData.u.uGlow.value[0].set(1, .8, .5, .5); } return new T.Mesh(shard.g, shard.m); }
+    function shard() { var m = lump(), k = M.rnd(.05, .26), an = Math.random() * 6.28; m.scale.set(k, k * M.rnd(.3, .7), k * M.rnd(.8, 1.6)); m.position.set(C0.x + Math.sin(an) * 1.6, C0.y + M.rnd(-1, 1), C0.z + Math.cos(an) * 1.6); L.root.add(m); SR.Foes.toss(m, vec(Math.sin(an) * M.rnd(3, 13) + 4, M.rnd(1, 9), Math.cos(an) * M.rnd(3, 13) - 4), 6, { r: k * .5, ws: M.rnd(3, 9) }); }
 
     // ================================================================ 6  the boathouse
     var LX = -303.69, LZ = 76.6, KX = -299.2, KZ = 66.6;      // the lens stand, and where Morwenna got to with the winch
@@ -371,7 +373,7 @@
 
     // ---------------------------------------------------------------- and somewhere to fill it
     function* fill() {
-      if (!wall) wall = K.wall(L); all(false); P.can.fly = P.can.jump = P.can.dash = P.can.storm = true; P.sky = .0001; P.charge = .3; P.stormT = 1e6; L.storm = true; P.god = false; P.planted = false; music('fly', 2); heat(0); goal('Climb into the storm', vec(-300, 118, -30)); SR.Hud.tip('Hold {jump} to rise, {sprint} to fly', 6); var got = false; L.on('stormCatch', function () { got = true; });
+      wall.k = 1; all(false); P.can.fly = P.can.jump = P.can.dash = P.can.storm = true; P.sky = .0001; P.charge = .3; P.stormT = 1e6; L.storm = true; P.god = false; P.planted = false; music('fly', 2); heat(0); goal('Climb into the storm', vec(-300, 118, -30)); SR.Hud.tip('Hold {jump} to rise, {sprint} to fly', 6); var got = false; L.on('stormCatch', function () { got = true; });
       yield function () { return P.pos.y > 62; }; goal('Fill it up'); P.stormT = 0; SR.Hud.tip('Hold {storm}', 60, function () { return got; }); heat(1); yield function () { P.stormT = Math.min(P.stormT, .3); return got; }; goal(null);
       yield* scene(function* () {
         P.god = true; P.frozen = true; P.S.storm = 0; P.S.drink = 0; var p = P.cpos, a = Math.atan2(p.x + 300, p.z - 120) + .5; P.catchStorm(); P.S.stormT = .2; P.auto = { storm: 1 }; shot(function () { return P0.set(p.x + Math.sin(a) * 13, p.y - 5.5, p.z + Math.cos(a) * 13).clone(); }, function () { return P1.set(p.x, p.y + 2.2, p.z).clone(); }, 56); yield 1.0;
@@ -392,7 +394,7 @@
       if (ferry) { if (ferry.hold) holdStep(dt); else { if (ferry.drift) { ferry.gap = Math.max(30, ferry.gap - ferry.drift * dt); setGap(0); } if (ferry.away > 0) { ferry.away = M.damp(ferry.away, 0, .25, dt); ferry.p.addScaledVector(LF, -ferry.away * dt); } if (ferry.ahead) { ferry.spd = M.damp(ferry.spd || 0, ferry.ahead, .5, dt); ferry.p.x += Math.sin(ferry.yaw) * ferry.spd * dt; ferry.p.z += Math.cos(ferry.yaw) * ferry.spd * dt; if (ferry.p.x < S('ferrySafe')[0] - 60) ferry.ahead = .01; } ferry.step(dt); } }
     }
     function draw(L_, dt, real, al) {
-      al = al == null ? 1 : al; if (wall) wall.draw(dt); if (boat && boat.g.visible) { boat.draw(al); boat.lamp(dt); } else if (boat) boat.light.draw(dt);
+      al = al == null ? 1 : al; if (wall.k) wall.draw(dt); if (boat && boat.g.visible) { boat.draw(al); boat.lamp(dt); } else if (boat) boat.light.draw(dt);
       if (ferry) { ferry.draw(al); ferry.lit.forEach(function (h) { ferry.g.localToWorld(h.pos.set(4.0, 6.5, h.z)); h.k = M.damp(h.k, .5, 1.2, dt); }); }
       if (sheers) sheers.draw(al, dt); fleet.forEach(function (b) { b.draw(al); b.g.localToWorld(b.halo.pos.set(0, 5.4, .4)); }); if (P && P.led) P.led(); if (mor && mor.show) mor.show(); if (vane && vane.show) vane.show();
       if (lens) { if (lens.fist && bw) { bw.hand(bw.arms.l, P0); lens.position.copy(P0); } else if (P.reach) { lens.position.copy(P.reach.r.p); P1.copy(lens.position).add(P.suit.chestF); lens.lookAt(P1); } lens.halo.pos.copy(lens.position); }

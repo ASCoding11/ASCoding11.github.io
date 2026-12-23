@@ -283,6 +283,7 @@
     return P;
   };
   // a bull's-eye out of the Penny Light: steps cut in rings, a bite out of one edge, a crack across it, and a brass hoop bent for it a minute ago. It faces +Z
+  SR.R.makes.glass = function (add) { var m = SR.Bird.glass(); add(m, m.dispose); };
   SR.Bird.glass = function () {
     var R0 = .076, p = [[0, 0], [R0, 0], [R0, .011]], i, r = [.076, .064, .052, .040, .027]; for (i = 0; i < 4; i++) { p.push([r[i] - .0006, .0125], [r[i + 1] + .0012, .025 - i * .0012], [r[i + 1], .0128]); } p.push([.026, .021], [.020, .0262], [.011, .0295], [0, .0305]);
     var g = new T.LatheGeometry(p.map(function (q) { return new T.Vector2(q[0], q[1]); }), 48).toNonIndexed(), a = g.attributes.position, v = new V3(); for (i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); var th = Math.atan2(v.x, v.z), q = Math.hypot(v.x, v.z), lim = 1; if (th > .35 && th < 1.5) lim = .60 + .30 * Math.abs(Math.sin(th * 7.3)) + .10 * Math.sin(th * 23); if (q > R0 * lim) { v.x *= R0 * lim / q; v.z *= R0 * lim / q; } a.setXYZ(i, v.x, v.z, v.y); } g.computeVertexNormals();

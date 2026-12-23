@@ -14,7 +14,7 @@
 
   Lv[2] = function () {
     if (SR.Menu.cp >= 7) return Lv._crown();
-    var P, h = null, kos = 0, men = [], den, jago, tam, mor, riders = [], cage = null, bottles = [], sea = null, shaft = null, lampK = .28, L = Lv._mine({ begin: begin, step: step, draw: draw, end: end, level: { people: ['hand', 'lampman', 'stoker', 'foreman', 'morwenna', 'denzil', 'jago', 'tamsin'], rigs: ['kettle', 'props', 'hermit'] } });
+    var P, h = null, kos = 0, men = [], den, jago, tam, mor, riders = [], cage = null, bottles = [], sea = null, tide = null, shaft = null, lampK = .28, L = Lv._mine({ begin: begin, step: step, draw: draw, end: end, level: { people: ['hand', 'lampman', 'stoker', 'foreman', 'morwenna', 'denzil', 'jago', 'tamsin'], rigs: ['kettle', 'props', 'hermit'], makes: ['lit'] } });
 
     // ---------------------------------------------------------------- things that break
     // a moving part comes loose: from here on it turns about its middle, and it is not good to be in front of it
@@ -128,7 +128,7 @@
       P = G.player = SR.Kettle({}); var cp = L.opts.cp || 0, S = [[-7.4, 3.0, HPI], [3.4, 2, HPI], [26.4, -22.4, HPI], [10, 27, 0], [10, 40.6, 0], [10, 46, 0], [8, 50, 0]][cp] || [-7.4, 3, HPI]; P.place(S[0], null, S[1], S[2]); Cam.snap(S[2], -.06); P.actor.root.visible = true; SR.R.casts(P.actor.root, false); P.steam = .7; P.can.charge = cp > 0; P.can.rivet = P.can.hook = cp > 1; P.can.boil = cp > 2; W.buildCover(); crates();
       var sl = SR.R.lampShadow(new T.SpotLight(SR.col(0xffdfb4), 0, 30, .46, .85, .62)); L.root.add(sl); L.root.add(sl.target); L.sl = sl; if (!SR.R.q.small) P.lamp = F.spot = sl;
       L.on('playerDown', function () { SR.Menu.fail('The Kettle has gone cold', 2.4); }); L.on('ko', function (m) { if (m.D) kos++; }); L.dyn.boards.visible = L.dyn.boardsN.visible = L.dyn.boardsE.visible = true; ['plateA', 'winchA', 'helmetA'].forEach(function (n) { L.dyn[n].visible = false; });
-      if (cp >= 1) gone('gate', 'gate'); if (cp >= 2) gone('cell', 'cell'); if (cp >= 4) gone('irondoor', 'iron'); [[11.7, 13.2], [8.4, -9.5], [11.8, -16.8], [18.2, -23.8], [8.5, 24], [11.6, 29.6], [2.2, 52.6], [18.8, 55.2], [-2.6, 60.2], [22.6, 59.4], [5.6, 71.6], [16.4, 69.2]].forEach(function (b) { bottle(b[0], b[1]); }); L.dyn.bottleA.visible = false;
+      if (cp >= 1) gone('gate', 'gate'); if (cp >= 2) gone('cell', 'cell'); if (cp >= 4) gone('irondoor', 'iron'); [[11.7, 13.2], [8.4, -9.5], [11.8, -16.8], [18.2, -23.8], [8.5, 24], [11.6, 29.6], [2.2, 52.6], [18.8, 55.2], [-2.6, 60.2], [22.6, 59.4], [5.6, 71.6], [16.4, 69.2]].forEach(function (b) { bottle(b[0], b[1]); }); L.dyn.bottleA.visible = false; tide = water();
       if (SR.Audio) { SR.Audio.through('mor', cp >= 4 ? 'room' : 'pipe'); } SR.run(story(cp), 'story');
       var sh = L.spots.shaftTop; L.day = F.cone({ pos: vec(sh[0], 46, sh[2]), dir: vec(0, -1, 0), len: 50, spread: .046, col: [.5, .72, 1], k: .10 });
     }
@@ -210,10 +210,13 @@
     // small marks on the legs that are left
     function legs(on) { if (!h) return; h.legs.forEach(function (l) { var id = 'leg' + l.n; if (on && l.alive) SR.Hud.mark(id, l.lo.c, { kind: 'foe', near: 26 }); else SR.Hud.unmark(id); }); }
 
-    // ---- the sea is in
-    function flood(wall) {
+    // ---- the sea is in. Its water waits, unseen, from the start: the ripples on it take a moment to work out
+    function water() {
       var n = 128, d = new Uint8Array(n * n * 4), i, x, y, hh = new Float32Array(n * n), r = M.rng(5), wv = []; for (i = 0; i < 26; i++) { var a = r() * 6.283, f = 1 + Math.floor(r() * 9); wv.push([Math.round(Math.sin(a) * f), Math.round(Math.cos(a) * f), r() * 6.28, 1 / (1 + f * .5)]); } for (y = 0; y < n; y++) for (x = 0; x < n; x++) { var s = 0; wv.forEach(function (w) { s += w[3] * Math.sin((w[0] * x + w[1] * y) / n * 6.2832 + w[2]); }); hh[y * n + x] = s; } for (y = 0; y < n; y++) for (x = 0; x < n; x++) { i = (y * n + x) * 4; d[i] = 128 + M.clamp((hh[y * n + (x + n - 1) % n] - hh[y * n + (x + 1) % n]) * 60, -110, 110); d[i + 1] = 128 + M.clamp((hh[((y + n - 1) % n) * n + x] - hh[((y + 1) % n) * n + x]) * 60, -110, 110); d[i + 2] = 235; d[i + 3] = 255; }
-      var t = new T.DataTexture(d, n, n, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.repeat.set(16, 16); t.needsUpdate = true; var m = new T.MeshPhysicalMaterial({ color: SR.col(0x0d1f20), roughness: .08, metalness: 0, normalMap: t, normalScale: new T.Vector2(.5, .5), clearcoat: 1, clearcoatRoughness: .05 }); SR.Build.lit(m); var g = new T.Mesh(new T.PlaneGeometry(90, 90, 1, 1).rotateX(-HPI), m); g.position.set(10, -.3, 58); L.root.add(g); sea = { m: g, t: t, y: -.3, to: 1.15, wall: wall, k: 1 }; if (SR.Audio) sea.loop = SR.Audio.loopAt('flood', wall, 1);
+      var t = new T.DataTexture(d, n, n, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.repeat.set(16, 16); t.needsUpdate = true; var m = new T.MeshPhysicalMaterial({ color: SR.col(0x0d1f20), roughness: .08, metalness: 0, normalMap: t, normalScale: new T.Vector2(.5, .5), clearcoat: 1, clearcoatRoughness: .05 }); SR.Build.lit(m); var g = new T.Mesh(new T.PlaneGeometry(90, 90, 1, 1).rotateX(-HPI), m); g.position.set(10, -.3, 58); g.visible = false; L.root.add(g); return { m: g, t: t };
+    }
+    function flood(wall) {
+      tide.m.visible = true; sea = { m: tide.m, t: tide.t, y: -.3, to: 1.15, wall: wall, k: 1 }; if (SR.Audio) sea.loop = SR.Audio.loopAt('flood', wall, 1);
     }
     function* up() {
       if (!sea) { flood(vec(28.6, 4.2, 57.0)); sea.y = .3; lamps(.8); } if (SR.Audio) { SR.Audio.through('mor', 'horn'); SR.Audio.heat(.7); } say('c2_36'); say('c2_37'); goal('Get under the shaft', vec(10, 1.6, 63.5)); yield near(10, 63.5, 1.25); goal(null); P.frozen = true; P.god = true; for (var n in P.can) P.can[n] = false; P.place(10, null, 63.5, P.yaw); say('c2_38'); SR.Hud.tip('Hold {jump} to fill the boiler', 20); var k = 0, tk = 0; P.steam = 0;
@@ -239,7 +242,7 @@
       if (shaft && !L.shot) { L.shot = 1; Cam.cine = { pos: function () { return ST.set(10 - Math.sin(Cam.yaw) * 1.5, P.actor.root.position.y - 2.2, 63.5 - Math.cos(Cam.yaw) * 1.5); }, at: function () { return SA.set(10 + shaft.x * .6, P.actor.root.position.y + 5, 63.5 + shaft.z * .6); }, fov: 82, ease: .5 }; }
     }
     function legs2() { if (h.mode === 'down') return; }
-    function end() { if (L.day) F.drop(L.day); bottles.forEach(function (b) { b.g.removeFromParent(); }); bottles = []; if (shaft && shaft.loop) shaft.loop.stop(); }
+    function end() { if (L.day) F.drop(L.day); bottles.forEach(function (b) { b.g.removeFromParent(); }); bottles = []; if (tide) tide.t.dispose(); if (shaft && shaft.loop) shaft.loop.stop(); }
     L._t = { get h() { return h; }, get cage() { return cage; }, get sea() { return sea; }, get shaft() { return shaft; }, men: men };
     return L;
   };

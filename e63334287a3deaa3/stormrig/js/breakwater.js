@@ -273,9 +273,13 @@
 
   // ================================================================== how it looks
   // the chains its arms hang from: one mesh of links, laid along six sagging lines
-  BW.links = function () {
+  function links(n) {
     var g = Breakwater.lg || (Breakwater.lg = new T.TorusGeometry(.30, .10, 5, 9)); if (!g.userData.keep) { g.scale(.72, 1, 1); g.userData.keep = true; } var m = Breakwater.lm; if (!m) { m = Breakwater.lm = SR.Build.lit(new T.MeshStandardMaterial({ color: SR.col(0x4a4540), metalness: .75, roughness: .55 })); m.userData.keep = true; }
-    this.NL = 15; var r = this.lk = new T.InstancedMesh(g, m, this.NL * 6); r.instanceMatrix.setUsage(T.DynamicDrawUsage); r.frustumCulled = false; r.castShadow = true; R.scene.add(r); this.chain = { l: true, r: true };
+    var r = new T.InstancedMesh(g, m, n); r.instanceMatrix.setUsage(T.DynamicDrawUsage); r.frustumCulled = false; r.castShadow = true; return r;
+  }
+  R.later.push(function (L, add) { if ((L.rigs || []).indexOf('breakwater') < 0) return; var r = links(1); add(r, function () { r.dispose(); }); });
+  BW.links = function () {
+    this.NL = 15; R.scene.add(this.lk = links(this.NL * 6)); this.chain = { l: true, r: true };
     this.runs = []; ['l', 'r'].forEach(function (k) { var s = k === 'l' ? 1 : -1; this.runs.push([k, 'hull', V(.7 * s, 17.7, 2.7), 'shoulder_' + k, V(4.9 * s, 18.3, .6), .55], [k, 'bridge', V(2.3 * s, 20.4, -.6), 'shoulder_' + k, V(5.2 * s, 18.4, -.8), .35], [k, 'shoulder_' + k, V(5.9 * s, 18.2, .4), 'arm_' + k, V(8.2 * s, 11.1, 1.6), .9]); }, this);
   };
   var hide = new T.Matrix4().makeScale(0, 0, 0);

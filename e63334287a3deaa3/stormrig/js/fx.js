@@ -69,7 +69,7 @@
         ' vUv = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + q * 0.97 + 0.5) * 0.25; vR = vec2(c, sn); vD = (vec4(mv.xyz, 0.0) * viewMatrix).xyz; float nearK = smoothstep(0.25, 0.8 + s * 0.45, -mv.z);',
         ' float al = a2.w * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * pow(1.0 - u, look > 0.5 ? 1.15 : 1.5); vC = vec4(a2.rgb, al * (look > 0.5 || s > 1.2 ? nearK : 1.0)); vK = vec4(look, u, a5.w, mode < 0.5 && (look > 0.5 || s > 0.6) ? min(1.2, s * 0.35) : 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
       fragmentShader: ['uniform sampler2D tMap; uniform float uFire; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL;', HAZE, SEE,
-        'void main(){ vec3 tx = texture2D(tMap, vUv).rgb; float d = tx.r * vC.a; if (d < 0.004) discard; if (vK.w > 0.0) d *= clamp((solid() - 1.0 / gl_FragCoord.w) / vK.w, 0.0, 1.0); float f = hazeF(vD); vec3 rgb; float a;',
+        'void main(){ vec3 tx = texture2D(tMap, vUv).rgb; tx.r = max(0.0, tx.r * 1.024 - 0.024); float d = tx.r * vC.a; if (d < 0.002) discard; if (vK.w > 0.0) d *= clamp((solid() - 1.0 / gl_FragCoord.w) / vK.w, 0.0, 1.0); float f = hazeF(vD); vec3 rgb; float a;',
         ' if (vK.x < 0.5) { rgb = vC.rgb * d * (1.0 - f); a = 0.0; }',
         ' else { vec2 n2 = tx.gb * 2.0 - 1.0; n2 = vec2(vR.x * n2.x - vR.y * n2.y, vR.y * n2.x + vR.x * n2.y); float nz = sqrt(max(0.0, 1.0 - dot(n2, n2))); float li = clamp(dot(vec3(n2, nz), uSunV) * 0.6 + 0.4, 0.0, 1.0); vec3 lit = uAmb + uSun * li + vL * (0.5 + 0.5 * nz);',
         '  if (vK.x < 1.5) { rgb = vC.rgb * lit; a = d; }',

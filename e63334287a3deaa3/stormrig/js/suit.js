@@ -16,6 +16,7 @@
     opts = opts || {}; var z = name === 'kettle' ? KET : {}, lv = name === 'kittiwake' && S.LIVERY[opts.livery || 0]; if (lv && lv.shell != null) z = { 0: { c: lv.shell }, 2: { c: lv.trim }, 1: { c: lv.under } };
     var m = Rig.material({ coat: R.q.coat && name !== 'kettle', zones: z, dirt: name === 'kettle' ? .6 : .3, patch: R.light, key: 'v' }); m.userData.u.uWet = R.wet; return m;
   };
+  R.later.push(function (L, add) { ['kettle', 'kittiwake'].forEach(function (n) { if ((L.rigs || []).indexOf(n) < 0) return; var m = S.material(n), r = Rig.make(Rig.protos[n], m); add(r.group, function () { r.dispose(); m.dispose(); }); }); });
   // whoever is inside the Kettle is a size bigger than they were: shoulders and hips set out, and padded canvas under the plate
   var PUFF = { thigh: .046, calf: .036, upperarm: .034, lowerarm: .022, spine: .034, pelvis: .036, clavicle: .02 };
   S.bulk = function (actor, k) {
@@ -51,7 +52,8 @@
   function set(by, n, v) { var p = by[n]; if (p) p.turn = v; }
   SP.update = function (dt) {
     // seen from a way off, the plain model will do
-    if (this.a.isPlayer && this.rig.meshes.length > 1) { var cd = SR.R.camera.position.distanceTo(this.a.root.position), ln = cd > (this.far || 17) ? 1 : 0; if (ln !== this.lodN) this.lod(ln); }
+    // the plainer model far off; on Low always, but for close-ups: at that size only the rivets are missing, and it is a third of the triangles
+    if (this.a.isPlayer && this.rig.meshes.length > 1) { var cd = SR.R.camera.position.distanceTo(this.a.root.position), ln = cd > (this.far || (SR.R.qname === 'low' ? 2.4 : 17)) ? 1 : 0; if (ln !== this.lodN) this.lod(ln); }
     var by = this.rig.by, w = this.want, s = this.s, k; this.t += dt; this.stamp++; _inv.copy(this.a.root.matrixWorld).invert();
     for (k in s) { var c = SPR[this.name][k]; if (dt > 0) M.spring(s[k], w[k], c[0], c[1], Math.min(dt, 1 / 30)); }
     if (this.name === 'kittiwake') this.bird(by, s); else this.kettle(by, s, dt);

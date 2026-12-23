@@ -31,6 +31,7 @@
   R.init = function (canvas) {
     var name = R.qname = R.pick(); R.q = Q[name];
     var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: name === 'low' && !SR.touch, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: SR.test });
+    r.debug.checkShaderErrors = SR.test;   // asking whether a shader is all right waits until it is built: only the tests want to know
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping;
@@ -44,7 +45,8 @@
     R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);
     patchFog(); if (R.q.shadow) patchShadowEdge();
     R.noise = noiseTex(R.q.small ? 256 : 512); buildVolume(); buildSky();
-    R.pmrem = new T.PMREMGenerator(r);
+    // three.js filters what shiny things mirror at 256 pixels a side or more. 128 are plenty for worn metal, and a quarter of the work when the weather turns
+    R.pmrem = new T.PMREMGenerator(r); R.pmrem._setSize = function () { this._cubeSize = 128; };
     if (R.q.post) buildPost(); else lowToneMapping();
     R.resize();
     var later = function () { R.resize(); setTimeout(R.resize, 150); setTimeout(R.resize, 500); };
@@ -120,12 +122,14 @@
     for (var n = 0; n < 8; n++) { var w = (n & 1 ? a : 1 - a) * (n & 2 ? b : 1 - b) * (n & 4 ? c : 1 - c); if (w < 1e-4) continue; var o = ((k + (n >> 2)) * v.nx * v.ny + (j + (n >> 1 & 1)) * v.nx + i + (n & 1)) * 4, l = v.a[o] * .3 + v.a[o + 1] * .55 + v.a[o + 2] * .15; s += w * l; } return s / 255;
   };
   R.setVolume = function (v) {
-    R.volData = v || null;
-    var U = R.vol; if (U.tVolA.value !== R._vol0[0]) { U.tVolA.value.dispose(); U.tVolB.value.dispose(); }
-    if (!v) { U.tVolA.value = R._vol0[0]; U.tVolB.value = R._vol0[1]; U.uVolO.value.w = 0; return; }
-    [['tVolA', v.a], ['tVolB', v.b]].forEach(function (p) { var t = new T.Data3DTexture(p[1], v.nx, v.ny, v.nz); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.minFilter = t.magFilter = T.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; U[p[0]].value = t; });
-    U.uVolO.value.set(v.x, v.y, v.z, 1); U.uVolS.value.set(1 / (v.nx * v.cell), 1 / (v.ny * v.cell), 1 / (v.nz * v.cell));
+    R.volData = v || null; var U = R.vol, t = v ? R.volTex(v) : R._vol0; U.tVolA.value = t[0]; U.tVolB.value = t[1]; U.uVolO.value.w = 0;
+    if (v) { U.uVolO.value.set(v.x, v.y, v.z, 1); U.uVolS.value.set(1 / (v.nx * v.cell), 1 / (v.ny * v.cell), 1 / (v.nz * v.cell)); }
   };
+  // a place has several of these boxes. They stay on the card until it is left, so nothing is sent again at every door
+  var vols = []; R.volTex = function (v) {
+    if (!v.tex) { vols.push(v); v.tex = [v.a, v.b].map(function (d) { var t = new T.Data3DTexture(d, v.nx, v.ny, v.nz); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.minFilter = t.magFilter = T.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; return t; }); } return v.tex;
+  };
+  SR.on('levelClear', function () { R.setVolume(null); vols.forEach(function (v) { v.tex.forEach(function (t) { t.dispose(); }); v.tex = null; }); vols = []; });
   // wire a standard material's shader (inside onBeforeCompile) into the light volume and the wet of the rain
   R.light = function (sh) {
     if (sh.fragmentShader.indexOf('tVolA') >= 0) return;
@@ -218,18 +222,24 @@
     f[0] = z.r; f[1] = z.g; f[2] = z.b; f[3] = hz.r; f[4] = hz.g; f[5] = hz.b; f[6] = sc.r * a.haze; f[7] = sc.g * a.haze; f[8] = sc.b * a.haze; f[9] = R.sunDir.x; f[10] = R.sunDir.y; f[11] = R.sunDir.z; f[12] = 0; f[13] = 1 / a.fogH; f[14] = 0;
     R.renderer.toneMappingExposure = a.look.exp * 0.86; if (R.post) R.post.look(a.look); R.sky.visible = !a.inside;
   }
-  // what shiny things mirror. Outside, the sky; inside, darkness with a few warm lamps in it
-  R.makeEnv = function () {
-    var a = R.atmos, es = new T.Scene(), junk = [];
-    if (a.inside) {
+  // what shiny things mirror. Outside, the sky; inside, darkness with a few warm lamps in it. Both are little scenes that are made once and kept: thrown away
+  // each time, their shaders had to be built again at every change of weather
+  var envs = [];
+  function env(inside) {
+    var es = envs[+inside]; if (es) return es; es = envs[+inside] = new T.Scene();
+    if (inside) {
       var g = new T.SphereGeometry(20, 32, 16), m = new T.ShaderMaterial({ side: T.BackSide, vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
         fragmentShader: 'varying vec3 p; float b(vec3 d, vec3 c, float w){ return smoothstep(w, w + 0.05, dot(d, normalize(c))); }\nvoid main(){ vec3 d = normalize(p); vec3 c = mix(vec3(0.016,0.014,0.011), vec3(0.028,0.042,0.05), smoothstep(-0.4,0.8,d.y));\n c += vec3(5.0,2.9,1.1)*(b(d,vec3(0.7,0.55,0.5),0.965)+b(d,vec3(-0.8,0.4,0.2),0.975)+0.8*b(d,vec3(0.2,0.5,-0.9),0.97)); c += vec3(0.5,0.9,1.0)*0.7*b(d,vec3(-0.2,0.9,-0.4),0.9); gl_FragColor = vec4(c,1.0); }' });
-      es.add(new T.Mesh(g, m)); junk.push(g, m);
+      es.add(new T.Mesh(g, m));
     } else {
-      var em = R.sky.material.clone(); em.uniforms = Object.assign({}, R.skyU, R.cloudU, { uDisc: { value: 0.1 } }); var s2 = new T.Mesh(R.sky.geometry, em); s2.scale.setScalar(100); es.add(s2); junk.push(em);
+      var em = R.sky.material.clone(); em.uniforms = Object.assign({}, R.skyU, R.cloudU, { uDisc: { value: 0.1 } }); var s2 = new T.Mesh(R.sky.geometry, em); s2.scale.setScalar(100); es.add(s2);
     }
-    var b = R.skyU.uBolt.value.w; R.skyU.uBolt.value.w = 0; if (R.envRT) R.envRT.dispose(); R.envRT = R.pmrem.fromScene(es, 0.02); R.skyU.uBolt.value.w = b; junk.forEach(function (j) { j.dispose(); });
-    R.scene.environment = R.envRT.texture; if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = a.env;
+    return es;
+  }
+  function mirror(es) { var u = R.skyU.uBolt.value, b = u.w, t; u.w = 0; t = R.pmrem.fromScene(es, 0.02); u.w = b; return t; }
+  R.makeEnv = function () {
+    if (R.envRT) R.envRT.dispose(); R.envRT = mirror(env(!!R.atmos.inside));
+    R.scene.environment = R.envRT.texture; if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = R.atmos.env;
   };
 
   // ------------------------------------------------------------------ lightning: the whole sky flickers, brightest where it struck
@@ -328,11 +338,27 @@
       r.autoClear = false; for (i = LEVELS - 1; i > 0; i--) { P.up.uniforms.tA.value = P.bl[i].texture; P.up.uniforms.uPx.value.set(1 / P.bl[i].width, 1 / P.bl[i].height); P.blit(P.up, P.bl[i - 1]); } r.autoClear = true;
       var u = P.fin.uniforms; u.tA.value = P.hdr.texture; u.tB.value = P.bl[0].texture; u.uTime.value = (R.frame % 97) / 97; u.uHurt.value = R.hurt; u.uLow.value = R.low; u.uSpeed.value.z = R.speed * R.speedK * (SR.settings.shake ? 1 : 0.3); u.uCharge.value = R.charge; P.blit(P.fin, null);
     }
-    swapBack(); R.stats.calls = r.info.render.calls; R.stats.tris = r.info.render.triangles;
+    swapBack(); if (r.info.programs.length !== nKept) keep(); R.stats.calls = r.info.render.calls; R.stats.tris = r.info.render.triangles;
   };
-  // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
-  R.warm = function () {
-    var hidden = []; R.scene.traverse(function (o) { if (!o.visible && !o.userData.noWarm) { hidden.push(o); o.visible = true; } });
-    try { R.renderer.compile(R.scene, R.camera); R.draw(0); } catch (e) { console.warn(e); } hidden.forEach(function (o) { o.visible = false; });
+  // ------------------------------------------------------------------ before a chapter begins
+  // Everything it can show is drawn once behind the loading screen: what is there, also hidden or out of sight, and one of each thing that comes later
+  // (R.later). A shader built in the middle of a fight stops the picture for a tenth of a second or more on a school laptop, and the pictures of one
+  // person are eight megabytes. The lamps stay as they will be: with one more or one less every shader is a different one. tests/hitch.js checks it.
+  R.later = [];   // functions (level, add) that call add(object, free) for what the level makes as it goes; free is called once it has been drawn
+  R.makes = {};   // the same by name, f(add). A level lists what it needs: makes: ['sheet', 'marigold' (or a template of its place), function (add) { ... }]
+  R.warm = function (L) {
+    [false, true].forEach(function (k) { if (!envs[+k]) mirror(env(k)).dispose(); });
+    var r = R.renderer, S = R.scene, more = new T.Group(), free = [], undo = [], lit = new Set(); S.traverseVisible(function (o) { if (o.isLight) lit.add(o); });
+    function set(o, k, v) { if (o[k] !== v) { undo.push(o, k, o[k]); o[k] = v; } }
+    function add(o, end) { more.add(o); if (end) free.push(end); }
+    R.later.forEach(function (f) { f(L, add); }); (L.makes || []).forEach(function (n) { var f = typeof n === 'function' ? n : R.makes[n], t = L.lv && L.lv.tpl; if (f) f(add); else if (t && t[n]) add(t[n]); else console.warn('nothing makes ' + n); }); S.add(more);
+    S.traverse(function (o) { if (o.isLight) { if (!lit.has(o)) set(o, 'visible', false); else if (o.castShadow) o.shadow.needsUpdate = true; } else { set(o, 'visible', true); set(o, 'frustumCulled', false); } });
+    function end() { for (var i = undo.length - 3; i >= 0; i -= 3) undo[i][undo[i + 1]] = undo[i + 2]; S.remove(more); while (more.children.length) more.remove(more.children[0]); free.forEach(function (f) { f(); }); }
+    r.setRenderTarget(R.post ? R.post.hdr : null); var made = r.compileAsync(S, R.camera); r.setRenderTarget(null);   // (what a shader writes to is part of it)
+    made = Promise.race([made, new Promise(function (ok) { setTimeout(ok, 25000); })]);   // (it can never answer if the card has given up: the game begins all the same)
+    return made.then(function () { R.draw(0); keep(); end(); }, function (e) { console.warn(e); end(); });
   };
+  // Three.js throws a shader away with the last thing that wears it: the first machine of every wave had to build the same one again. These stay
+  // (those with a number for a name are written for one thing only and may go with it)
+  var kept = new WeakSet(), nKept = 0; function keep() { var l = R.renderer.info.programs; nKept = l.length; l.forEach(function (p) { if (!kept.has(p) && !/^\d/.test(p.cacheKey)) { kept.add(p); p.usedTimes++; } }); }
 })();

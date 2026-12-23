@@ -10,12 +10,15 @@
   var T = THREE, M = SR.M, G = SR.G, W = SR.W, F = SR.FX, C = SR.Combat, Rig = SR.Rig, V3 = T.Vector3, Q4 = T.Quaternion, M4 = T.Matrix4, I4 = new M4();
   var a0 = new V3(), a1 = new V3(), a2 = new V3(), a3 = new V3(), a4 = new V3(), a5 = new V3(), q0 = new Q4(), q1 = new Q4(), m0 = new M4(), m1 = new M4(), snd = function (n, p, o) { if (SR.Audio) SR.Audio.at(n, p, o); };
 
+  function paint(o) { var m = Rig.material({ coat: false, dirt: o.dirt == null ? .55 : o.dirt, zones: o.zones, key: 'm', patch: SR.R.light, env: .8 }); m.userData.u.uWet = SR.R.wet; return m; }
   function Machine(name, o) {
-    o = o || {}; var P = this.proto = Rig.protos[name]; this.name = name; this.scale = o.scale || 1; this.mat = Rig.material({ coat: false, dirt: o.dirt == null ? .55 : o.dirt, zones: o.zones, key: 'm', patch: SR.R.light, env: .8 }); this.mat.userData.u.uWet = SR.R.wet; this.rig = Rig.make(P, this.mat); this.by = this.rig.by; this.group = this.rig.group; this.group.scale.setScalar(this.scale); SR.R.scene.add(this.group);
+    o = o || {}; var P = this.proto = Rig.protos[name]; this.name = name; this.scale = o.scale || 1; this.mat = paint(o); this.rig = Rig.make(P, this.mat); this.by = this.rig.by; this.group = this.rig.group; this.group.scale.setScalar(this.scale); SR.R.scene.add(this.group);
     this.pos = new V3(); this.pp = new V3(); this.vel = new V3(); this.c = new V3(); this.aim = new V3(); this.yaw = 0; this.pyaw = 0; this.tilt = new Q4(); this.lift = 0; this.alive = true; this.parts = {}; this.solids = []; this.t = Math.random() * 9; this.flash = 0; this.rock = new V3(); var by = this.by, me = this; this.jf = function (j) { var p = by[j]; return p ? p.m : I4; }; this.rig.meshes.forEach(function (m) { m.frustumCulled = true; }); this.lodD = o.lod || 40;
     G.actors.push(this); if (!o.scenery) G.foes.push(this);
   }
   SR.Machine = Machine; var MP = Machine.prototype;
+  // one of each, and one of its plates by itself, for the shaders (SR.R.warm)
+  SR.R.later.push(function (L, add) { (L.rigs || []).forEach(function (n) { if (n === 'kettle' || n === 'kittiwake' || n === 'props') return; var P = Rig.protos[n], m = paint({}), r = Rig.make(P, m); add(r.group, function () { r.dispose(); m.dispose(); }); add(new T.Mesh(P.lods[P.lods.length - 1], m)); }); });
   // a plate that can be hit, and what it does: { hp, weak: damage multiplier, armour: least damage that counts, on: called when it breaks }
   MP.part = function (plate, o) { var p = this.by[plate], d = p.def; o = Object.assign({ name: plate, plate: p, k: 1, hp: 1e9, alive: true, mid: new V3().fromArray(d.mid), half: new V3().fromArray(d.size).multiplyScalar(.5), c: new V3() }, o); o.max = o.hp; if (o.box) { o.mid.fromArray(o.box, 0); o.half.fromArray(o.box, 3); } this.parts[o.name] = o; this.solids.push(o); return o; };
   MP.place = function (al) { // where it is drawn (and hit): between the last two steps
@@ -45,9 +48,18 @@
   MP.base = function (dt) { this.t += dt; this.pp.copy(this.pos); this.pyaw = this.yaw; this.flash = Math.max(0, this.flash - dt * 5); for (var k in this.parts) { var p = this.parts[k]; if (p.weak && p.alive) this.pt(p.plate.def.name, p.mid, p.c); } };
   MP.render = function (al, dt) { var d = SR.R.camera.position.distanceTo(this.group.position), l = d > this.lodD ? 1 : 0; if (l !== this.lodN) { this.lodN = l; this.rig.lod(l); } this.mat.userData.u.uFlash.value = this.flash * (this.flashK || 1); this.place(al); if (this.pose) this.pose(al, dt); this.rig.update(this.jf); if (!this.bs) { this.rig.meshes.forEach(function (m) { var g = m.geometry; if (!g.userData.wide) { g.computeBoundingSphere(); g.boundingSphere.radius *= 1.35; g.userData.wide = true; } m.boundingSphere = g.boundingSphere; }); this.bs = true; } };
   MP.dispose = function () { this.gone = true; if (this.bye) this.bye(); SR.R.scene.remove(this.group); this.rig.dispose(); this.mat.dispose(); };
-  // a plate comes off: it goes flying as its own mesh, cut from the model
-  var cuts = {}; MP.shed = function (plate, v, life, o) {
-    var q = this.by[plate], i, g = cuts[this.name + plate]; if (!q.on) return null; if (!g) { var src = this.proto.lods[this.proto.lods.length > 1 && !(o && o.fine) ? 1 : 0], A = src.attributes, ix = src.index, map = {}, idx = [], list = [], names = ['position', 'normal', 'uv', '_mat'], mid = q.def.mid; for (i = 0; i < ix.count; i++) { var e = ix.getX(i); if (A._mat.getW(e) !== q.i) continue; if (map[e] === undefined) { map[e] = list.length; list.push(e); } idx.push(map[e]); } g = cuts[this.name + plate] = new T.BufferGeometry(); names.forEach(function (k) { var s = A[k], z = s.itemSize, d = new (k === '_mat' ? Uint8Array : Float32Array)(list.length * z); for (var j = 0; j < list.length; j++) for (var c = 0; c < z; c++) d[j * z + c] = s.getComponent(list[j], c) - (k === 'position' ? mid[c] : 0); g.setAttribute(k, new T.BufferAttribute(d, z)); }); g.setIndex(idx); g.computeBoundingSphere(); g.userData.keep = true; }
+  // a plate comes off: it goes flying as its own mesh, cut from the model. A machine's plates are all cut behind the loading screen, because
+  // finding one means looking through the whole of it: 20 ms for the giant's arm, which is eight of them in one blow
+  var cuts = {}; function cut(P, l, only) { // l: from which of its two models. only: just this plate
+    var c = cuts[P.name + l] || (cuts[P.name + l] = {}), A = P.lods[l].attributes, ix = P.lods[l].index, of = {}, i, e, w, q; for (i = 0; i < ix.count; i++) { e = ix.getX(i); w = A._mat.getW(e); if (only != null && w !== only || c[w]) continue; q = of[w] || (of[w] = { at: new Map(), idx: [], list: [] }); var n = q.at.get(e); if (n === undefined) { q.at.set(e, n = q.list.length); q.list.push(e); } q.idx.push(n); }
+    Object.keys(of).forEach(function (w) {
+      var q = of[w], list = q.list, mid = P.plates[w].mid, g = c[w] = new T.BufferGeometry(); ['position', 'normal', 'uv', '_mat'].forEach(function (k) { var s = A[k], z = s.itemSize, d = new (k === '_mat' ? Uint8Array : Float32Array)(list.length * z); for (var j = 0; j < list.length; j++) for (var n = 0; n < z; n++) d[j * z + n] = s.getComponent(list[j], n) - (k === 'position' ? mid[n] : 0); g.setAttribute(k, new T.BufferAttribute(d, z)); });
+      g.setIndex(q.idx); g.computeBoundingSphere(); g.userData.keep = true;
+    }); return c;
+  }
+  SR.R.later.push(function (L) { (L.rigs || []).forEach(function (n) { var P = Rig.protos[n]; if (/^(wisp|gunboat|hermit|breakwater)$/.test(n) && P && !cuts[n + '1'] && P.lods.length > 1) cut(P, 1); }); });
+  MP.shed = function (plate, v, life, o) {
+    var q = this.by[plate], P = this.proto, l = P.lods.length > 1 && !(o && o.fine) ? 1 : 0; if (!q.on) return null; var c = cuts[P.name + l], g = c && c[q.i] || cut(P, l, q.i)[q.i] || cut(P, 0, q.i)[q.i];
     var m = new T.Mesh(g, this.mat); m.castShadow = true; m1.multiplyMatrices(this.group.matrixWorld, q.m).multiply(m0.makeTranslation(q.def.mid[0], q.def.mid[1], q.def.mid[2])); m1.decompose(m.position, m.quaternion, m.scale); SR.R.scene.add(m); q.on = false; return SR.Foes.toss(m, v, life || 9, Object.assign({ r: Math.max(.05, Math.min(q.def.size[0], q.def.size[1], q.def.size[2]) * .5 * this.scale), ws: M.rnd(1.5, 5) }, o));
   };
   // feet that stay where they are put and step when the body has moved on. legs: [{ foot: V3 now, home: fn(out), ... }]

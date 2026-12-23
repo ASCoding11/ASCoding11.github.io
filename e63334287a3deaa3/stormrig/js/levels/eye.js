@@ -36,7 +36,7 @@
       ' gl_FragColor = vec4( c, a * uK );', '#include <tonemapping_fragment>', '#include <colorspace_fragment>', '}'].join('\n'), vs = 'attribute vec2 aQ; varying vec2 vQ; varying vec3 vW; varying vec3 vN; void main(){ vQ = aQ; vW = position; vN = normal; gl_Position = projectionMatrix * viewMatrix * vec4( position, 1.0 ); }';
     function shell(r0, rags) {
       var end = road.len + (rags ? 0 : 110), n = Math.ceil(end / 11), m = 26, ps = [], nm = [], qs = [], ix = [], i, j; for (i = 0; i <= n; i++) { var s = end * i / n, over = Math.max(0, s - road.len); road.at(s, P1, P2); P1.addScaledVector(P2, over); P3.crossVectors(P2, UP).normalize(); P4.crossVectors(P3, P2).normalize(); for (j = 0; j <= m; j++) { var a = j / m * 6.2831853, b = (j % m) / m * 6.2831853, r = r0 * (1 + .13 * Math.sin(b * 3 + s * .021) + .09 * Math.sin(b * 2 - s * .037 + 1)) * Math.sqrt(Math.max(0, 1 - Math.pow(over / 110, 2))), cx = Math.cos(a), sy = Math.sin(a); ps.push(P1.x + (P3.x * cx + P4.x * sy) * r, P1.y + (P3.y * cx + P4.y * sy) * r, P1.z + (P3.z * cx + P4.z * sy) * r); nm.push(P3.x * cx + P4.x * sy, P3.y * cx + P4.y * sy, P3.z * cx + P4.z * sy); qs.push(s, j / m); } } for (i = n - 1; i >= 0; i--) for (j = 0; j < m; j++) { var k = i * (m + 1) + j; ix.push(k, k + 1, k + m + 1, k + 1, k + m + 2, k + m + 1); }
-      var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(ps, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nm, 3)); g.setAttribute('aQ', new T.Float32BufferAttribute(qs, 2)); g.setIndex(ix); var me = new T.Mesh(g, new T.ShaderMaterial({ uniforms: U, vertexShader: vs, fragmentShader: fs, defines: rags ? { RAGS: 1 } : {}, transparent: true, depthWrite: false, side: T.DoubleSide, fog: false })); me.renderOrder = rags ? -3 : -4; me.frustumCulled = false; L.root.add(me); return me;
+      var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(ps, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nm, 3)); g.setAttribute('aQ', new T.Float32BufferAttribute(qs, 2)); g.setIndex(ix); var me = new T.Mesh(g, new T.ShaderMaterial({ uniforms: U, vertexShader: vs, fragmentShader: fs, defines: rags ? { RAGS: 1 } : {}, transparent: true, depthWrite: false, side: T.DoubleSide, fog: false })); me.renderOrder = rags ? -3 : -4; me.frustumCulled = me.visible = false; L.root.add(me); return me;
     }
     var a = shell(60, false), b = R.q.detail ? shell(33, true) : null, next = .3, o = { k: 0, U: U }, gl = F.halo({ pos: road.at(road.len, vec(0, 0, 0)), s: 34, far: .05, max: 90, col: [1.0, 1.12, 1.08], k: 0 });
     // a flash somewhere in the cloud: how far along, which side, how strong
@@ -47,8 +47,8 @@
 
   // what the wind has picked up. It comes round the ring at you, turning over, with its lamps still lit
   var JUNK = { smack: { r: 7.2, k: 1.5, hp: 84, dmg: 30, n: 4, col: [.24, .15, .10], lamp: [5, 3.2, 1.2] }, buoy: { r: 3.0, k: 1.6, hp: 20, dmg: 14, n: 3, col: [.30, .10, .05], lamp: [5, .7, .4] }, punt: { r: 3.2, k: 1.6, hp: 20, dmg: 14, n: 3, col: [.26, .19, .12] }, sheet: { r: 2.6, k: 1.4, hp: 13, dmg: 11, n: 5, col: [.20, .15, .12] }, spar: { r: 3.8, k: 1.3, hp: 30, dmg: 18, n: 3, col: [.30, .21, .13] }, ship: { r: 15, k: 2.7, hp: 1e9, dmg: 46, n: 1, col: [.20, .20, .20], lamp: [6, 4.4, 2.2] } };
-  function Junk(L, road) {
-    var free = {}, live = [], o = { live: live, hits: 0, shot: 0, speed: 31 }, i, k;
+  function Junk(L) {
+    var road = null, free = {}, live = [], o = { live: live, hits: 0, shot: 0, speed: 31, on: function (r) { road = r; } }, i, k;
     function shape(kind, i) {
       if (kind === 'ship') return SR.Mat.make(L.lv, 'launch'); if (kind === 'smack') return SR.Mat.make(L.lv, 'smack' + i % 4); if (kind === 'buoy' || kind === 'punt') return SR.Mat.make(L.lv, kind);
       if (kind === 'sheet') { var p = [], j; for (j = -5; j <= 5; j++) p.push(box(.34, .05, 2.7, 9, j * .31, j % 2 ? .05 : -.05, 0, 0, 0, j % 2 ? .3 : -.3)); p.push(box(3.3, .10, .10, 10, 0, -.12, .9), box(3.3, .10, .10, 10, 0, -.12, -.9)); return made(p); }
@@ -138,7 +138,7 @@
   // ================================================================== 5  THE EYE
   K.tower = Tower;   // patrol has one of them running again
   Lv[5] = function () {
-    var P, wall = null, road = null, junk = null, posts = null, cloud = null, strikes = K.strikes(), towers = [], guards = [], b = null, fleet = [], glow = null, vane = null, crew = [], boat = null, where = 'sea', next = 0, bolt = 0, tubeT = 0, tube = false, stat = { ko: 0, down: 0, junk: 0, t0: 0 }, said = {}, shell = [], call = 0, last5 = 0;
+    var P, wall = null, road = null, junk = null, posts = null, cloud = null, spare = null, strikes = K.strikes(), towers = [], guards = [], b = null, fleet = [], glow = null, vane = null, crew = [], boat = null, where = 'sea', next = 0, bolt = 0, tubeT = 0, tube = false, stat = { ko: 0, down: 0, junk: 0, t0: 0 }, said = {}, shell = [], call = 0, last5 = 0;
     var L = Lv._coast({ begin: begin, step: step, draw: draw, end: end, nav: false, level: { atmos: 'storm', storm: true, people: ['kit', 'morwenna', 'vane', 'tamsin', 'denzil', 'jago', 'hand', 'lampman'], rigs: ['kittiwake', 'kettle', 'wisp', 'gunboat', 'props', 'breakwater'] } });
     var S = function (n) { return L.spots[n]; }, sp = function (n, up) { var s = S(n); return vec(s[0], s[1] + (up || 0), s[2]); };
 
@@ -148,9 +148,11 @@
       towers = [0, 1, 2].map(function (i) { return Tower(L, i); }); if (cp > 1) towers.forEach(function (t) { t.lie(); });
       P = G.player = SR.Bird(); P.wear(SR.Bird.glass()); all(true);
       if (cp === 0) { P.place(-330, 34, -160, 2.69); Cam.snap(2.69, -.04); } else { weather('eye', 0); inside(true); P.place(150, 50, -905, PI); Cam.snap(PI, -.05); where = 'eye'; }
+      if (cp === 0) { junk = Junk(L); posts = Pillars(); }
+      if (cp === 0) spare = Tunnel(L, { len: 30, at: function (s, p, d) { if (p) p.set(0, -90, s); if (d) d.set(0, 0, 1); return p; } });   // never seen: it keeps the shaders of the real one, which nobody knows the shape of yet
       music(cp ? null : 'eye'); heat(0); SR.run(story(cp), 'story');
     }
-    function end() { if (wall) wall.end(); if (junk) junk.end(); if (cloud) cloud.end(); towers.forEach(function (t) { t.end(); }); fleet.forEach(function (q) { q.end(); F.drop(q.halo); }); if (boat) boat.end(); shell.forEach(function (m) { m.removeFromParent(); }); W.ring = null; R.cloudU.uEye.value.w = 0; SR.Hud.extra = null; L.w = null; F.wind.set(6, 0, 3); }
+    function end() { if (wall) wall.end(); if (junk) junk.end(); if (cloud) cloud.end(); if (spare) spare.end(); towers.forEach(function (t) { t.end(); }); fleet.forEach(function (q) { q.end(); F.drop(q.halo); }); if (boat) boat.end(); shell.forEach(function (m) { m.removeFromParent(); }); W.ring = null; R.cloudU.uEye.value.w = 0; SR.Hud.extra = null; L.w = null; F.wind.set(6, 0, 3); }
     function all(on) { ['beam', 'sprat', 'storm', 'dash', 'fly', 'melee', 'fire', 'jump'].forEach(function (k) { P.can[k] = !!on; }); }
     function weather(n, sec) { if (sec) R.weather(n, sec); else R.setAtmos(n); }
     // the hole in the clouds over the middle, and the wind that keeps you in it
@@ -189,7 +191,7 @@
 
     // ================================================================ 0  in the wall of it
     function* through() {
-      road = Road(P.pos.x, P.pos.y + 1, P.pos.z); if (!junk) { junk = Junk(L, road); posts = Pillars(); } cloud = Tunnel(L, road); cloud.k = 1; posts.lit = function () { if (cloud) cloud.flick(road.s + 60, null, 1.6); }; hideSea(true); tube = true; where = 'wall'; tubeT = 0; next = 2.6; bolt = 7; if (glow) glow.k = 0; fleet.forEach(function (h) { h.g.visible = false; h.halo.k = 0; }); if (R.atmosName !== 'wall') weather('wall', .6); snd('stormWall'); snd('thunder'); Cam.shake(.6); if (SR.settings.flashes) R.flash.set(.16, .2, .28); for (var i = 0; i < 10; i++) billow(20 + i * 6, 1.2);
+      road = Road(P.pos.x, P.pos.y + 1, P.pos.z); junk.on(road); cloud = Tunnel(L, road); cloud.k = 1; posts.lit = function () { if (cloud) cloud.flick(road.s + 60, null, 1.6); }; hideSea(true); tube = true; where = 'wall'; tubeT = 0; next = 2.6; bolt = 7; if (glow) glow.k = 0; fleet.forEach(function (h) { h.g.visible = false; h.halo.k = 0; }); if (R.atmosName !== 'wall') weather('wall', .6); snd('stormWall'); snd('thunder'); Cam.shake(.6); if (SR.settings.flashes) R.flash.set(.16, .2, .28); for (var i = 0; i < 10; i++) billow(20 + i * 6, 1.2);
       goal('Fly into the wind', function () { return road.at(road.s + 170, P4); }, { near: 0 }); SR.Hud.tip('Hold {sprint}, and steer round what comes', 6); yield .9; say('c5_25', { soft: 1 }); junk.throw('smack', road.s + 300, P3.copy(road.off).multiplyScalar(.8).clone());
       yield function () { return road.s > road.len * .30; }; say('c5_26', { soft: 1 }); yield function () { return road.s > road.len * .58; }; say('c5_04', { soft: 1 }); yield function () { return road.s > road.len * .66 && road.s < road.len - 330; };
       // and then something that has no business being in the air at all

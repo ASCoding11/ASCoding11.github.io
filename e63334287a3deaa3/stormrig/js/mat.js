@@ -139,7 +139,7 @@
     return Promise.all([Mt.load(), fetch(u + '.json').then(function (r) { return r.json(); }), SR.Chars.decoder().then(function (d) { return new Promise(function (ok, no) { var l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(u + '.glb', ok, undefined, no); }); })]).then(function (a) {
       prog(.6); out.data = a[1]; var world = out.world = Mt.world(), rock = out.rockMat = Mt.rock({ cave: !!a[1].cave }), sh = R.q.shadow > 0;
       a[2].scene.updateMatrixWorld(true); a[2].scene.children.slice().forEach(function (o) {
-        var e = o.userData, m = o; if (!m.isMesh) return; m.material = e.kind === 'rock' ? rock : world; m.receiveShadow = true; m.castShadow = sh && (a[1].cave ? SR.R.q.detail > 1 || m.geometry.index.count < 6e4 : !!e.shadow) && !e.fine; m.matrixAutoUpdate = false; m.updateMatrix(); m.geometry.computeBoundingSphere();
+        var e = o.userData, m = o; if (!m.isMesh) return; m.material = e.kind === 'rock' ? rock : world; m.receiveShadow = true; m.castShadow = sh && !!(a[1].cave || e.shadow) && !e.fine; m.matrixAutoUpdate = false; m.updateMatrix(); m.geometry.computeBoundingSphere();
         if (e.kind === 'dyn') { var g = new T.Group(), id = m.name.replace(/^dyn_/, ''); g.name = id; g.position.fromArray(e.piv); g.rotation.y = e.yaw || 0; g.add(m); m.castShadow = sh; out.root.add(g); out.dyn[id] = g; } else { m.matrixWorld.copy(m.matrix); m.matrixWorldAutoUpdate = false; out.root.add(m); (e.kind === 'rock' ? out.rock : e.fine ? out.fine : out.still).push(m); } });
       var d = a[1]; return d.cave ? Mt.cave(name, d) : null;
     }).then(function () { prog(1); return out; });
@@ -232,6 +232,22 @@
         function box(im, k) { var o = new Uint8Array(v.nx * v.ny * v.nz * 4), s = new Uint8Array(im.data.buffer), w = im.width; for (k = 0; k < v.nz; k++) { var cx = (k / v.per | 0) * v.nx, cy = (k % v.per) * v.ny; for (var j = 0; j < v.ny; j++) { var a = ((cy + j) * w + cx) * 4; o.set(s.subarray(a, a + v.nx * 4), (k * v.ny + j) * v.nx * 4); } } return o; }
         v.a = box(p[0]); v.b = box(p[1]); if (p[2]) { var s = box(p[2]); for (var i = 0; i < s.length; i += 4) { v.a[i + 3] = s[i]; v.b[i + 3] = s[i + 1]; } } }); })); }).then(function () { prog(1); return out; });
   };
+  /*
+   * The mine: what the rock hides is not drawn. tools/world/see.js looked out from every spot of a grid and noted which pieces can be seen from there
+   * (data.see: `sets`, bits in base 36, and `run`, the grid as runs of set numbers; 0 = nobody can stand there). A piece is drawn if the camera's spot
+   * or the shadow lamp's sees it, and only what the lamp sees throws a shadow. Somewhere the list knows nothing about, everything is drawn.
+   */
+  Mt.seen = function (lv) {
+    var s = lv.data.see, by = {}, all = lv.rock.concat(lv.still, lv.fine); if (!s) return; all.forEach(function (m) { by[m.name] = m; }); var order = s.names.map(function (n) { return by[n]; });
+    if (order.some(function (m) { return !m; }) || order.length !== all.length) { console.warn('mine.json was made for another mine.glb: run tools/world/see.js'); return; }
+    var of = new Uint16Array(s.nx * s.nz), k = 0, i; for (i = 0; i < s.run.length; i += 2) { of.fill(s.run[i], k, k + s.run[i + 1]); k += s.run[i + 1]; }
+    lv.eye = { s: s, of: of, sets: [null].concat(s.sets.map(function (t) { return Uint32Array.from(t.split('.'), function (w) { return parseInt(w, 36); }); })), m: order, cast: order.map(function (m) { return m.castShadow; }), a: -1, b: -1 };
+  };
+  function spotOf(E, p) { var s = E.s, i = Math.floor((p.x - s.x0) / s.cell), j = Math.floor((p.z - s.z0) / s.cell); return i < 0 || j < 0 || i >= s.nx || j >= s.nz ? 0 : E.of[j * s.nx + i]; }
+  Mt.see = function (lv, p, lamp) {
+    var E = lv.eye; if (!E) return; var a = E.off ? 0 : spotOf(E, p), b = lamp ? spotOf(E, lamp) : -1; if (a === E.a && b === E.b) return; E.a = a; E.b = b;
+    var A = E.sets[a], B = b < 0 ? null : E.sets[b]; for (var i = 0, n = E.m.length; i < n; i++) { var w = i >> 5, q = 1 << (i & 31), lit = b >= 0 && (!B || !!(B[w] & q)); E.m[i].visible = !A || !!(A[w] & q) || lit; E.m[i].castShadow = E.cast[i] && (lit || b < 0); }
+  };
   // a copy of a template that looks after its own detail
   Mt.make = function (lv, id) { var g = lv.tpl[id].clone(); g.userData.lod = -1; lv.moving.push(g); return g; };
   var _mp = new T.Vector3(), LODK = { low: .62, medium: 1, high: 1.35 };
@@ -250,6 +266,7 @@
     var W_ = SR.Water; if (W_ && W_.on) for (i = 0; i < lv.boats.length; i++) { var b = lv.boats[i], q = b.userData.at, X = q[1], Z = q[2], dd = Math.hypot(X - p.x, Z - p.z); if (dd > 260 * k) continue; var L = q[0] === 'punt' ? 1.4 : 3.2, sn = Math.sin(q[3]), cs = Math.cos(q[3]), y0 = W_.height(X, Z), yf = W_.height(X + sn * L, Z + cs * L), yb = W_.height(X - sn * L, Z - cs * L), yr = W_.height(X + cs * 1.2, Z - sn * 1.2); b.position.y = (y0 * 2 + yf + yb) / 4; b.rotation.x = -Math.atan2(yf - yb, 2 * L) * .8; b.rotation.z = Math.atan2(yr - y0, 1.2) * .5 + Math.sin(W_.t * .9 + i * 1.7) * .02; }
     Mt.lights(lv, p);
   };
+  R.later.push(function (L) { var l = L.lv && L.lv.data.lights; if (l) l.forEach(function (v) { R.volTex(v).forEach(function (t) { R.renderer.initTexture(t); }); }); });
   // the lamplight box round the camera: inside the boathouse, or over the quay
   Mt.lights = function (lv, p) {
     var L = lv.data.lights, best = null, i; if (!L || !L.length) return; for (i = 0; i < L.length; i++) { var v = L[i], x1 = v.x + v.nx * v.cell, z1 = v.z + v.nz * v.cell, dx = Math.max(v.x - p.x, p.x - x1, 0), dz = Math.max(v.z - p.z, p.z - z1, 0), d = Math.hypot(dx, dz) - (v === lv.lit3 ? 40 : 0); if (d < 700 && (!best || d < best.d)) best = { v: v, d: d }; }
@@ -264,5 +281,5 @@
       function put(v, x, y, z, yaw, s) { var c = v.cell * s, own = yaw || v.at; W.addVol({ x0: x + v.lo[0] * s, y0: y + v.lo[1] * s, z0: z + v.lo[2] * s, cell: c, nx: v.n[0], ny: v.n[1], nz: v.n[2], d: v.d, k: d.vk * s, yaw: yaw, cx: own ? x : x + v.lo[0] * s + v.n[0] * c / 2, cz: own ? z : z + v.lo[2] * s + v.n[2] * c / 2 }); }
       lv.boxes = d.boxes.map(function (b) { return W.addBox(Object.assign({}, b)); }); (d.zones || []).forEach(function (z) { W.addZone(z); }); if (d.nav && lv.nav !== false) W.buildNav(1, d.nav); (SR.G.level && SR.G.level.root || R.scene).add(lv.root); Mt.lod(lv, R.camera); return;
     }
-    if (d.grids) { SR.W.cave = d.grids.cave; SR.W.setTerrain(d.grids.hf); R.setVolume(d.light); } lv.boxes = d.boxes.map(function (b) { return SR.W.addBox(Object.assign({}, b)); }); (SR.G.level && SR.G.level.root || R.scene).add(lv.root); };
+    if (d.grids) { Mt.seen(lv); SR.W.cave = d.grids.cave; SR.W.setTerrain(d.grids.hf); R.setVolume(d.light); } lv.boxes = d.boxes.map(function (b) { return SR.W.addBox(Object.assign({}, b)); }); (SR.G.level && SR.G.level.root || R.scene).add(lv.root); };
 })();

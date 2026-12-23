@@ -69,15 +69,18 @@ def lampat(x, y, z, k=1., col=WARM, r=9., hang=.0, show=True, **kw):
     if show: W.add(lampcage(1., col).at(x, y, z), *( [tube([(x, y, z), (x, y + hang, z)], .008, 4, PLATE, BLACK, caps=False)] if hang else []))
     W.lamp(x, y - .2, z, col, k, r, show=1 if show else 0, **kw)
 def props_along(path, w, h, every=3.8, start=1.6, skip=(), lag=.5):
-    P_ = np.array(path); S = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))]; k = 0
-    for s in np.arange(start, S[-1] - .6, every):
+    P_ = np.array(path); S = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))]; k = 0; at = [(float(np.interp(s, S, P_[:, 0])), float(np.interp(s, S, P_[:, 1]))) for s in np.arange(start, S[-1] - .6, every)]
+    held = lambda q: q < len(at) and not any(abs(at[q][0] - a) < c and abs(at[q][1] - b) < c for a, b, c in skip)   # boards overhead lie on two sets: none where the next one is missing
+    for no, s in enumerate(np.arange(start, S[-1] - .6, every)):
         x, z = np.interp(s, S, P_[:, 0]), np.interp(s, S, P_[:, 1]); e = .4; yaw = math.atan2(np.interp(s + e, S, P_[:, 0]) - np.interp(s - e, S, P_[:, 0]), np.interp(s + e, S, P_[:, 1]) - np.interp(s - e, S, P_[:, 1]))
         if any(abs(x - a) < c and abs(z - b) < c for a, b, c in skip): continue
         W.add(timberset(w, h).at(x, 0, z, yaw)); c, s_ = math.cos(yaw), math.sin(yaw)
         for q in (-1, 1): W.solid(x + c * q * (w / 2 + .02), z - s_ * q * (w / 2 + .02), -.2, h, .14, .14, yaw, mat='wood', nocol=0)
         if g.random() < lag:
             for q in np.arange(-w / 2 + .2, w / 2, .24):
-                if g.random() < .8: W.add(box(.20, .04, every + .3, PLANKS, tone(g.uniform(.5, .8), 1.05, .95, .82), bev=.006, grain=2).at(x + c * q + s_ * every / 2, h + .27 + g.normal() * .02, z - s_ * q + c * every / 2, yaw, g.normal() * .02, g.normal() * .06))
+                if g.random() < .8:
+                    b = box(.20, .04, every + .3, PLANKS, tone(g.uniform(.5, .8), 1.05, .95, .82), bev=.006, grain=2); dy, r1, r2 = g.normal() * .02, g.normal() * .02, g.normal() * .06
+                    if held(no + 1): ax, az = at[no + 1]; W.add(b.at((x + ax) / 2 + c * q, h + .27 + dy, (z + az) / 2 - s_ * q, math.atan2(ax - x, az - z), r1 * .3, r2))
         k += 1
 JUN = [(9.4, 2, 2.2), (10.6, 25, 2.2), (9.6, -2.8, 2.0), (10, -22.8, 2.2), (10, 36.6, 1.3)]
 props_along(HAUL, 3.7, 3.1, 3.9, 1.4, JUN); props_along([(1.4, 2), (7.6, 2)], 3.2, 2.85, 3.2, 1.2); props_along(curve([(-8, 25.6), (-1, 26.4), (8, 25.1)]), 2.9, 2.75, 3.6, 1.2); props_along(curve([(13, 24.5), (16, 24.6), (21.6, 25)]), 2.9, 2.75, 3.6, .8); props_along(curve([(12, -2.5), (15, -2), (22, -1)]), 2.8, 2.7, 3.6, 1.); props_along([(12.4, -22.5), (21.5, -22.5)], 2.8, 2.6, 3.6, 1.); props_along([(7.6, -24), (2, -24)], 2.7, 2.6, 3.2, 1.)
@@ -121,7 +124,7 @@ def boiler(): # a Cornish boiler lying on brick, fire doors toward +Z
     b += [cyl(.34, .5, seg=16, lay=PLATE, tint=tone(.8), bev=.03).at(0, 3.0, -2.0), pipe([(0, 3.4, -2.0), (0, 4.4, -2.0), (0, 4.4, -7.4)], .16, 12, RUST, tone(.8), flange=1.6), valve(.16).rot(rotX(-math.pi / 2)).at(.0, 3.75, -1.2), pipe([(0, 3.2, -1.2), (0, 3.72, -1.2)], .05), gauge(.13).at(0, 2.55, .06), pipe([(-1.0, 2.6, .05), (-1.0, 3.3, .05), (-.3, 3.3, -.4)], .03, 6, PAINT, BRASS)]; return join(b)
 for x, z in ((-20.6, 24.4), (-15.2, 24.4)): W.add(boiler().at(x, 0, z)); W.solid(x, z - 3.1, 0, 3.15, 1.75, 3.15, mat='metal'); W.lamp(x, 1.35, z + .75, (1, .30, .06), .95, 8.5, show=0, fire=1)
 W.spot('fire0', -20.6, 25.6, math.pi, 1.3); W.spot('fire1', -15.2, 25.6, math.pi, 1.3)
-coal = join([rock(g.uniform(.10, .26), i, GRAVEL, tone(.22)).at(*(lambda a, r_: (-22.4 + math.cos(a) * r_, max(0, .75 - r_ * .42), 30.0 + math.sin(a) * r_ * .7))(g.uniform(0, 6.28), 1.9 * math.sqrt(g.random()))) for i in range(150)]); W.add(coal, lathe([(1.9, -.05), (1.1, .45), (.0, .85)], 14, GRAVEL, tone(.2), sharp=90).scale([1, 1, .72]).at(-22.4, -.05, 30.0)); W.solid(-22.4, 30.0, 0, .55, 1.4, .95, mat='gravel')
+coal = join([rock(g.uniform(.10, .26), i, GRAVEL, tone(.22), n=1).at(*(lambda a, r_: (-22.4 + math.cos(a) * r_, max(0, .75 - r_ * .42), 30.0 + math.sin(a) * r_ * .7))(g.uniform(0, 6.28), 1.9 * math.sqrt(g.random()))) for i in range(150)]); W.add(coal, lathe([(1.9, -.05), (1.1, .45), (.0, .85)], 14, GRAVEL, tone(.2), sharp=90).scale([1, 1, .72]).at(-22.4, -.05, 30.0)); W.solid(-22.4, 30.0, 0, .55, 1.4, .95, mat='gravel')
 W.add(tub(load='ore').at(-18, 0, 30.4, 1.45), barrel().at(-9.6, 0, 30.9), barrel().at(-10.3, 0, 31.3), drum().at(-9.4, 0, 20.0)); b_solid(-18, 30.4, .85, 1.5, 1, 1.45, mat='metal'); W.solid(-9.95, 31.1, 0, .88, .62, .45, mat='wood'); W.solid(-9.4, 20.0, 0, .9, .3, .3, mat='metal')
 for x, z, yw in ((-24.2, 20, math.pi / 2), (-8.9, 29.2, -math.pi / 2), (-13.0, 31.9, math.pi), (-24.2, 27, math.pi / 2)): W.add(prism([(-.45, -.35), (.45, -.35), (.45, .35), (-.45, .35)], -.1, 5.2, BRICK).at(x, 0, z, yw)); W.solid(x, z, 0, 5.2, .45, .35, yw, mat='stone')
 def plates(n=3, w=.95, h=1.25): return join([join([box(w, h, .03, PLATE, tone(1.15), bev=.008)] + [cyl(.022, .02, .014, seg=6, lay=PLATE, tint=tone(1.3)).rot(rotX(math.pi / 2)).at(a * (w / 2 - .06), b, .012) for a in (-1, 1) for b in np.arange(-h / 2 + .08, h / 2, .16)]).rot(rotX(-.20 - .04 * i)).at(.10 * i, h / 2 * .97, .08 * i) for i in range(n)])
@@ -240,8 +243,8 @@ RT = np.column_stack([tr, np.full(len(v), .5), .5 + .5 * wetm]); rm = Mesh(v, n,
 def subset(M, tri, ao_): u, inv = np.unique(tri, return_inverse=True); return M.copy(**{a: getattr(M, a)[u] for a in ('v', 'n', 'uv', 'l', 'c', 'w', 'g')}, t=inv.reshape(-1, 3)), ao_[u]
 for k in np.unique(key): m, a = subset(rm, t[key == k], ao); W.rec('rock%d' % k, m, a, 'rock', simp=dict(k=.42, e=.055, n=.12))
 for fine in (False, True):
-    ms = [m for m, f, _ in W.parts if f == fine]; cells = {}
-    for m in ms: c = m.v.mean(0); cells.setdefault((int((c[0] + 40) // cell), int((c[2] + 40) // cell)), []).append(wrapuv(m))
+    ms = [m for m, f, _ in W.parts if f == fine]; cells = {}; cp = 9   # smaller than the rock's: what cannot be seen from where you stand is not drawn (see.js)
+    for m in ms: c = m.v.mean(0); cells.setdefault((int((c[0] + 40) // cp), int((c[2] + 40) // cp)), []).append(wrapuv(m))
     for (i, j), l in cells.items(): m = join(l); W.rec(('fine' if fine else 'prop') + '%d_%d' % (i, j), m, openness(RAY, m.v, m.n, 14 if QUICK else 36, 1.5, .012, t=m.t), 'fine' if fine else 'prop', fine=fine)
 for k, d in W.dyn.items(): m = wrapuv(join(d['ms'])); w = m.rot(rotY(d['yaw'])).at(*d['p']); W.rec('dyn_' + k, m, np.maximum(.35, openness(RAY, w.v, w.n, 24, 1.0, .015, t=w.t)), 'dyn', piv=d['p'], yaw=d['yaw'])
 W.write(RAW)

@@ -42,7 +42,7 @@
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
   function draw(al, dt, real) {
     var L = G.level, P = G.player, l = G.actors, i; if (SR.Rag) SR.Rag.blend(al); if (P) P.draw(al, dt, real); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (L.draw) L.draw(dt, real, al);
-    if (P) { SR.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 60 ? 104 : P.height > 14 ? 52 : 26); } if (SR.Water) SR.Water.update(dt); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); SR.FX.update(dt, real); if (SR.storyFrame) SR.storyFrame(G.paused ? 0 : real); if (SR.Audio) SR.Audio.frame(real); if (SR.Hud) SR.Hud.frame(real, dt); R.draw(real);
+    if (P) { SR.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 60 ? 104 : P.height > 14 ? 52 : 26); } if (SR.Water) SR.Water.update(dt); if (SR.W.nav) SR.W.navWarm(1); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); SR.FX.update(dt, real); if (SR.storyFrame) SR.storyFrame(G.paused ? 0 : real); if (SR.Audio) SR.Audio.frame(real); if (SR.Hud) SR.Hud.frame(real, dt); R.draw(real);
   }
   H.step = step; H.tick = tick; H.advance = function (s) { for (var t = 0; t < s - 1e-6; t += 1 / 60) { SR.In.update(1 / 60); tick(1 / 60); } };
   H.go = function () { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }; H.halt = function () { cancelAnimationFrame(raf); raf = 0; };
@@ -54,11 +54,13 @@
   };
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins
   H.start = function (L, opts, prog) {
-    prog = prog || function () {}; G.paused = true; H.clear(); G.level = L; L.opts = opts || {}; L.root = new T.Group(); R.scene.add(L.root); var a = 0, b = 0, c = 0, say = function () { prog(.05 + .4 * a + .2 * b + .25 * c); };
+    prog = prog || function () {}; hold(true); G.paused = true; H.clear(); G.level = L; L.opts = opts || {}; L.root = new T.Group(); R.scene.add(L.root); var a = 0, b = 0, c = 0, say = function () { prog(.05 + .4 * a + .2 * b + .25 * c); };
     return Promise.all([SR.Chars.load(['kitsuit'].concat(L.people || []), function (x) { a = x; say(); }), SR.Suit.load(L.rigs || [], function (x) { b = x; say(); }), L.assets ? L.assets(function (x) { c = x; say(); }) : null]).then(function () { a = b = c = 1; say(); return pause(); })
-      .then(function () { R.setAtmos(L.atmos || 'home'); SR.W.reset(L.bounds || { x0: -200, x1: 200, z0: -200, z1: 200 }); return L.build(L); }).then(function () { prog(.93); return pause(); }).then(function () { if (L.water) SR.Water.build(L.water); H.asked = false; if (L.begin) L.begin(L); if (!H.asked && H.fadeV > 0) SR.fade(0, .7); G.time = 0; acc = 0; G.hit = 0; G.slowT = 0; SR.In.reset(); draw(1, 1 / 60, 1 / 60); R.warm(); prog(1); return pause(); })
-      .then(function () { G.running = true; G.paused = false; H.go(); SR.emit('begin', L); return L; });
+      .then(function () { R.setAtmos(L.atmos || 'home'); SR.W.reset(L.bounds || { x0: -200, x1: 200, z0: -200, z1: 200 }); return L.build(L); }).then(function () { prog(.93); return pause(); }).then(function () { if (L.water) SR.Water.build(L.water); H.asked = false; if (L.begin) L.begin(L); if (!H.asked && H.fadeV > 0) SR.fade(0, .7); G.time = 0; acc = 0; G.hit = 0; G.slowT = 0; SR.In.reset(); draw(1, 1 / 60, 1 / 60); return R.warm(L); }).then(function () { prog(1); return pause(); })
+      .then(function () { G.running = true; G.paused = false; H.go(); SR.emit('begin', L); hold(false); return L; }, function (e) { hold(false); throw e; });
   };
+  // ../autores.js must not take the frames of loading for a slow computer, and begin every chapter blurred
+  function hold(on) { var a = window.AutoRes; if (a && a.hold) a.hold(on); }
   function pause() { return new Promise(function (ok) { setTimeout(ok, 30); }); }
   H.pause = function (on) { G.paused = on; if (!on) { SR.In.reset(); SR.In.lock(); } SR.emit('pause', on); };
   // the picture to black and back (0..1 over seconds of real time). A level that starts in black, after a fall, comes up by itself unless it asks for something else

@@ -96,7 +96,16 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Lamps in the mine throw shadows** on Medium and High (`R.lampShadow`), one lamp at a time, because each means drawing the rock in its beam once more. In
   chapter 2 it is the Kettle's own. In chapter 1 it is the lamp of whichever guard is nearest (`SR.Guard.lamp`), so when he looks at Kit, Kit is lit and
   the shadow behind shows it; it goes out on one man before it comes on on the next. On Low a guard's lamp is only its beam. The
-  Kettle does not throw a shadow in its own lamp, and on Medium the lift tower (55,000 triangles in one piece) throws none.
+  Kettle does not throw a shadow in its own lamp.
+* **Nothing is made in the middle of a fight.** The last thing before a chapter begins is `R.warm` (render.js): everything in the place is drawn once behind the
+  loading screen, also what is hidden, and one of each thing that only comes later. Those come from `R.later` (what every level needs: people, machines,
+  boats, light boxes) and from the level's own `makes: [...]` list, by name (`R.makes`) or as a function. **A new thing that appears during play goes into
+  one of the two**, or the picture stops while its shader is built. A few bodies wait ready (`C.spares` in chars.js), the plates that machines lose are cut out
+  at load (machine.js), and three.js may not throw a shader away with the last thing that wore it (`keep`). `tests/hitch.js` lists every shader built and
+  every picture sent to the card during play: the first list should be empty.
+* **What the rock hides is not drawn.** The mine is cut into pieces (rock 17 m across, things 9 m), and `tools/world/see.js` looks out from every spot of a
+  1.25 m grid and writes down which pieces can be seen from there (`see` in mine.json). `Mt.see` (mat.js) shows the pieces on the camera's list and on the
+  shadow lamp's, and only what the lamp can see throws a shadow. **After `mine.py` and `pack.mjs`, run `see.js` again**; without its list everything is drawn.
 * **Shadows are cast by simpler bodies.** While a light draws its shadows, people are swapped for their farthest model (`R.plainShadow`; under a thousand
   triangles against seven or eight thousand) and suits for their far one (rig.js). Close up the two cannot be told apart.
 * **The mine's rock has grain close up**: within about six metres the stone's own texture is laid over it once more, much finer (`gk` in mat.js), or the
