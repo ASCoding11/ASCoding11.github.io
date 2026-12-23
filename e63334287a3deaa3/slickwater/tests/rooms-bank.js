@@ -4,7 +4,7 @@ await ev(async () => { await __RP__.start('new'); RP.Rooms.now = true; const r =
 await ev(() => { window.SWING = n => { const r = RP.Rooms.all.bank; for (let i = 0; i < n; i++) { if (n > 4) { RP._noDraw = true; __RP__.step(1); } r.partL.forEach(q => q.step(1 / 60)); if (r.def.frame) r.def.frame(r, 1 / 60); } }; });   // doors move when a picture is drawn; the test draws few
 ok('the bank is there', await ev(() => RP.Rooms.all.bank.st === 'in'));
 const at = () => ev(() => { const p = RP.G.player, q = RP.Rooms.all.bank.loc(p.pos.x, p.pos.z); return [q.x, p.pos.y - .15, q.z].map(v => +v.toFixed(2)); });
-const open = n => ev(n => { RP.Rooms.all.bank.parts[n].open(1, RP.G.player); __RP__.sim(20); SWING(70); }, n);
+const open = n => ev(n => { RP.Rooms.all.bank.parts[n].open(1, RP.G.player.pos); __RP__.sim(20); SWING(70); }, n);
 const use = (id, sec) => ev(([id, sec]) => { __RP__.sim(5); const b = RP.Use.best && RP.Use.best.id; if (b !== id) return 'the prompt is ' + b; __RP__.press('interact', true); __RP__.sim(Math.max(2, Math.ceil(sec * 60) + 6)); __RP__.press('interact', false); __RP__.sim(3); return ''; }, [id, sec]);
 const walk = async (...pts) => { for (const [x, z] of pts) await ev(([x, z]) => { const r = RP.Rooms.all.bank, p = RP.G.player, a = r.at(x, 0, z); for (let i = 0; i < 480; i += 4) { const dx = a.x - p.pos.x, dz = a.z - p.pos.z; if (Math.hypot(dx, dz) < .3) break; RP.Cam.yaw = Math.atan2(dx, dz); __RP__.move(0, .8); (RP._noDraw = true, __RP__.step(4), SWING(4)); } __RP__.move(0, 0); __RP__.sim(6); }, [x, z]); return at(); };
 const cash = () => ev(() => RP.Cash.n); await shot('side');
