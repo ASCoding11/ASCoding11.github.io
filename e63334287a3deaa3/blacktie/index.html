@@ -398,8 +398,8 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
     <label for="sQ">Graphics</label><select id="sQ" name="quality"><option value="low">Low (Chromebooks, phones)</option><option value="medium">Medium</option><option value="high">High</option></select>
     <div class="note" id="qNote" hidden>The new graphics setting is applied when you press Done: the page reloads.</div>
     <label for="sD">Difficulty</label><select id="sD" name="difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
-    <label for="sT">Aim assist</label><select id="sT" name="targeting"><option value="assistFull">Full: locks on and follows</option><option value="assistPartial">Partial: snaps on, then lets go</option><option value="freeAssist">Light: slows over a target</option><option value="free">Off</option></select>
-    <div class="note">All but Off also help when you fire without aiming: shots near a guard go to them and the view drifts onto them. Flick the view while locked on to switch target.</div>
+    <label for="sT">Aim assist</label><select id="sT" name="targeting"><option value="assistFull">Full</option><option value="assistPartial">Partial</option><option value="freeAssist">Light</option><option value="free">Off</option></select>
+    <div class="note" id="aaNote"></div>
     <label for="sS">Look speed</label><input id="sS" type="range" name="sens" min="0.3" max="2.5" step="0.05">
     <label for="sA">Look speed while aiming</label><input id="sA" type="range" name="aimSens" min="0.3" max="2" step="0.05">
     <label for="sI">Invert look up and down</label><input id="sI" type="checkbox" name="invertY">
