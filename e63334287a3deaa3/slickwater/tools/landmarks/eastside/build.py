@@ -39,10 +39,15 @@ def tiers(P, tol, step, mn, same):
         e = f(q.exterior); h = [w for w in (f(i) for i in q.interiors if Polygon(i).area > 12) if len(w) >= 6]
         if len(e) >= 6: out.append([a, b, e] + ([h] if h else []))
     return out
+# smaller ones that have a face: churches, libraries, firehouses, a school ... (where they stand)
+PICK = [(1307.7, 1404.2), (1354, 1144.1), (1104.1, 1244.7), (1178.7, 1136), (1326.7, 1785.4), (1363.5, 1304.2), (1351.7, 427.3), (1154.3, 1807.1), (1131.4, 916.9), (1549.3, 2009.9), (1395.4, 2396.6), (863.3, 592.5), (858.3, 600.9), (1273, 1729.3), (1255.5, 1728.2), (1270.2, 1298.2), (1155.9, 2192.2), (1398.4, 1973.7), (1116.7, 1335.8)]
+def wanted(r):
+    v = r['H'] * r['A']; c = r['cls'][:1]
+    return v >= least or any(abs(r['x'] - x) < .2 and abs(r['z'] - z) < .2 for x, z in PICK) or v >= 8000 and c not in ('M', 'Y', 'P', 'J') and (r['yr'] >= 1918 or c and c in 'OHIWDR' and r['H'] > 24)
 db = pickle.load(open(sys.argv[1], 'rb')); sh = json.load(open(sys.argv[2])); least = float(sys.argv[3]) if len(sys.argv) > 3 else 22000
 used = collections.Counter(); out = []; names = {}
-for r, S in sorted(zip(db, sh), key=lambda a: (a[0]['z'], a[0]['x'])):
-    if r['by'] and not r['by'].startswith('es') or r['H'] * r['A'] < least: continue
+for r, S in sorted(zip(db, sh), key=lambda a: (a[0]['H'] * a[0]['A'] < least, a[0]['z'], a[0]['x'])):
+    if r['by'] and not r['by'].startswith('es') or not wanted(r): continue
     i = name(r['addr'] or 'x %d' % r['x']); used[i] += 1; i += '' if used[i] == 1 else 'abcdefghij'[used[i] - 1]
     if i in SKIP: continue
     if i == 'es38e9': r['P'] = [(h, p.difference(shapely.box(660, 480, 690, 518))) for h, p in r['P']]   # (its wing on 39th Street gave way to the hotel of 2018)

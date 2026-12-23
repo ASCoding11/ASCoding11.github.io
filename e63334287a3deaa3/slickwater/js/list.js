@@ -163,6 +163,7 @@
       city/landmarks/eastsidedata
       city/landmarks/eastside
       city/landmarks/eastsidetowers
+      city/landmarks/eastside-own
       city/landmarks/walls`,
 
     sound: `
