@@ -46,14 +46,14 @@
   var D = { bay: 3, fh: 3.6, w: 1.4, h: 1.8, sill: 0.8, n: 1, mw: 0.12, dep: 0.2, px: 1, py: 2, fr: 0.06, kind: 1, span: 0, tex: 'stone', rough: 0.8, metal: 0, jw: 0, jh: 0, bl: 0.4, f0: 0.08, lit: 0.8, bn: 0, bh: 0.3, e: 0.8, grit: 0.85,
     wall: '#c4baa7', sp: '#6d6c69', mu: '#8b8c8c', gl: '#ffffff', glow: 1, tiny: 0 };
   // A style belongs to the file it stands in: a name that another file uses already is kept beside it, seen by this file's landmarks (and by those of the
-  // files that share its first word: chelsea, chelsea-mile). So nobody repaints anybody else's buildings; the same name twice in one file is a mistake
+  // files that share its first word: chelsea, chelsea-mile). So nobody repaints anybody else's buildings; the same name twice in one file is a mistake (made from itself, S('a', { ... }, 'a'), it is a change)
   var rows = [], KIN = {}, OWN = {}; L.STYLES = 65536; L.twice = [];
   function here() { var c = document.currentScript; return c ? c.src.replace(/[?#].*$/, '').replace(/^.*\//, '').replace(/\.js$/, '') : ''; }
   function kin(f) { return f.replace(/-.*$/, '').replace(/(kit|data|s|\d)+$/, ''); }
   function scope(f) { if (!f) return L.S; var m = kin(f); return OWN[f] || (OWN[f] = Object.create(KIN[m] || (KIN[m] = Object.create(L.S)))); }
   L.style = function (name, o, from) {
     var f = here(), W = scope(f), was = W[name], s = { file: f }, b = from ? W[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k];
-    if (was && (!f || was.file === f)) { L.twice.push(name); console.warn('landmarks: ' + (f || 'one file') + ' has two styles called ' + name); s.i = was.i; rows[s.i] = s; } else { s.i = rows.length; rows.push(s); }
+    if (was && (!f || was.file === f)) { if (from !== name) { L.twice.push(name); console.warn('landmarks: ' + (f || 'one file') + ' has two styles called ' + name); } s.i = was.i; rows[s.i] = s; } else { s.i = rows.length; rows.push(s); }
     if (!f || !L.S[name] || L.S[name].file === f) L.S[name] = s; else { W[name] = s; if (kin(L.S[name].file) !== kin(f) && !Object.prototype.hasOwnProperty.call(KIN[kin(f)], name)) KIN[kin(f)][name] = s; }
     return name;
   };
@@ -61,7 +61,7 @@
   function table() {
     var W = 16, H = Math.max(256, rows.length), A = new Float32Array(W * H * 4), S = RP.Scans;
     rows.forEach(function (s, j) {
-      var q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = (j * W + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, a) { var c = RP.col(h); put(i, c.r, c.g, c.b, a); };
+      if (S.id[s.tex] == null) { console.error('landmarks: ' + s.file + ' asks for a surface that is not there: ' + s.tex); s.tex = 'stucco'; } var q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = (j * W + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, a) { var c = RP.col(h); put(i, c.r, c.g, c.b, a); };
       put(0, s.bay, s.fh, s.w, s.h); put(1, s.sill, s.dep, s.kind, s.span); put(2, s.px, s.py, s.fr, s.n); put(3, q, 1 / l[1], s.rough, s.metal); put(4, s.f0, s.bl, s.lit, s.mw); put(5, s.jw, s.jh, s.grit, s.glow); put(6, 1 / l[2], 1 / l[3], 1 / l[4], 1 / l[5]); put(7, s.bn, s.bh, s.tiny, 0);
       col(8, s.wall); col(9, s.sp); col(10, s.mu); col(11, s.gl);
     });
