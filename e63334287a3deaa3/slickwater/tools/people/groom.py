@@ -15,6 +15,7 @@ unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 STYLES = {
     'crop':   dict(comb='crown', top=.020, sides=.006, nape=.005, lift=.7, n=1100, w=.008, strip='short', layers=2),
     'short':  dict(comb='forward', top=.036, sides=.012, nape=.009, lift=.6, n=1150, w=.009, strip='short', layers=3),
+    'messy':  dict(comb='forward', top=.060, sides=.026, nape=.024, lift=.85, n=900, w=.012, strip='mid', layers=3, wave=.006),
     'part':   dict(comb='side', top=.075, sides=.018, nape=.013, lift=.42, n=900, w=.011, strip='mid', layers=3),
     'back':   dict(comb='back', top=.085, sides=.035, nape=.025, lift=.45, n=640, w=.014, strip='mid', layers=3),
     'tied':   dict(comb='tied', top=.16, sides=.15, nape=.12, lift=.10, n=620, w=.015, strip='long', layers=3, tail=.17),

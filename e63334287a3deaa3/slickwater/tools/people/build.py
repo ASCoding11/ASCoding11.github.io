@@ -52,13 +52,20 @@ def build(kind, spec, root, outdir):
     tj = np.argsort(-JW, 1)[:, :4]; tw = np.take_along_axis(JW, tj, 1); tw[tw < .004] = 0; tw /= tw.sum(1, keepdims=True); tj = np.where(tw > 0, tj, 0)
     # ---- the pictures
     td = os.path.join(folder, 'Textures'); files = {f.lower(): os.path.join(td, f) for f in os.listdir(td)}
-    def find(m, what): c = sorted((f for f in files if f.startswith(m.lower() + '_' + what)), key=len); return files[c[0]] if c else None
+    def find(m, what):
+        m = m.lower(); q = m.split('_'); c = sorted((f for f in files if f.startswith(m + '_' + what)), key=len) or (sorted(f for f in files if f.startswith('%s_%s_%s_%s' % (q[0], q[2], what, q[1]))) if len(q) == 3 else [])       # (f110_A_head: f110_head_color_a)
+        return files[c[0]] if c else None
     BS = spec.get('bs', 1024); EX = 256 * BS // 1024; full = {}
+    mats = [t for t in mats if find(t[1], 'color') or print('no picture for', t[1])]
     for i, m, p in mats:
         c = np.asarray(Image.open(find(m, 'color')).convert('RGBA')).astype(np.float32)
         for op in spec.get('ops', {}).get(p, []): c = op(c)
         full[p] = c
-    kt_ = T[me['tmat'] == hi_]; kept = kt_[(V[vt[kt_]][:, :, 1] < cut + .006).all(1)]; un = me['UV'][kept] if len(kept) else np.zeros((1, 3, 2)); u0, u1 = un.reshape(-1, 2).min(0) - .004, un.reshape(-1, 2).max(0) + .004
+    kt_ = T[me['tmat'] == hi_]
+    # (only the piece with the chin on it: the rest is the old head's hair)
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    w_ = vt[kt_]; _, pi = np.unique(np.round(V, 4), axis=0, return_inverse=True); g_ = pi.reshape(-1)[w_]; n_ = g_.max() + 1; _, lab = connected_components(coo_matrix((np.ones(len(g_) * 2), (np.r_[g_[:, 0], g_[:, 0]], np.r_[g_[:, 1], g_[:, 2]])), (n_, n_)), directed=False); skinp = ~np.isin(w_, np.nonzero(eye > .1)[0]).any(1); cd = np.linalg.norm(V[w_].mean(1) - (L[152] + [0, 0, -.005]), axis=1); cd[~skinp] = 9; kt_ = kt_[lab[g_[:, 0]] == lab[g_[cd.argmin(), 0]]]
+    kept = kt_[(V[vt[kt_]][:, :, 1] < cut + .006).all(1) & (V[vt[kt_]][:, :, 2].mean(1) > nk[2] - .062)]; un = me['UV'][kept] if len(kept) else np.zeros((1, 3, 2)); u0, u1 = un.reshape(-1, 2).min(0) - .004, un.reshape(-1, 2).max(0) + .004
     extra = [p for _, _, p in mats if p not in ('body', 'head')]; AW, AH = BS + HS, max(BS, HS) + EX; atlas = np.zeros((AH, AW, 3), np.float32) + 90; nrm = np.zeros((AH // 2, AW // 2, 3), np.uint8); nrm[...] = (128, 128, 255); rects = {'body': (0, 0, BS, BS), 'head': (0, BS, EX, EX)}
     for n_, p in enumerate(extra): rects[p] = (EX * (1 + 2 * n_), BS, EX, EX)
     # skin on the body: found by its colour and by which bones move it, and brought to the face's own colour
@@ -76,7 +83,11 @@ def build(kind, spec, root, outdir):
         c = full[p]; m = np.asarray(Image.fromarray((skins[p] * 255).astype(np.uint8)).resize(c.shape[1::-1], Image.BICUBIC)) / 255.; x = S.lin(c[..., :3]); g = (rf @ [.3, .6, .1]); lum = (x @ [.3, .6, .1]) / g; nr_ = np.asarray(Image.fromarray((near[p] * 255).astype(np.uint8)).resize(c.shape[1::-1], Image.BICUBIC)) / 255.; sg_ = c.shape[0] / 90; ml = np.maximum(ndimage.gaussian_filter(m, sg_), 1e-3); lo_ = np.maximum(ndimage.gaussian_filter(lum * m, sg_) / ml, .05); lum = np.maximum(lum, .02) / lo_ ** (.35 + .65 * nr_)      # the source's own broad shading goes, most of all where it meets the new neck
         new = goal * lum[..., None] ** .85 * (np.maximum(x, 1e-4) / np.maximum((x @ [.3, .6, .1])[..., None], 1e-4) / (rf / g)) ** (.35 * (1 - nr_[..., None])); c[..., :3] = S.srgb(x * (1 - m[..., None]) + new * m[..., None])
     def region(i, p):
-        t = T[me['tmat'] == i]; return kept if p == 'head' else t
+        t = T[me['tmat'] == i]
+        if p == 'body':                                                          # drop: badges and the like, by where they are on the picture (x0, y0, x1, y1 from the top left)
+            q_ = me['UV'][t]; c_ = np.c_[q_[:, :, 0].mean(1) % 1, 1 - q_[:, :, 1].mean(1) % 1]
+            for x0, y0, x1, y1 in spec.get('drop', []): k_ = ~((c_[:, 0] > x0) & (c_[:, 0] < x1) & (c_[:, 1] > y0) & (c_[:, 1] < y1)); t, c_ = t[k_], c_[k_]
+        return kept if p == 'head' else t
     parts = []
     for i, m, p in mats:
         x, y, wd, hg = rects[p]; t = region(i, p)

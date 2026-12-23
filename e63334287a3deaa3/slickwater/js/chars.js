@@ -67,15 +67,16 @@
   var BODIES = {
     // Grand Burglary's own people (tools/people): a body, a head made from an invented face, and the shapes that move it
     mara: { own: 1, fem: true }, jonah: { own: 1 },
-    agent: {}, sentry: {}, sentry2: {}, enforcer: {}, marksman: {}, elite: { shades: 1 },
+    odell: { own: 1, late: true }, nell: { own: 1, fem: true, late: true }, dov: { own: 1, late: true }, fenn: { own: 1, fem: true, late: true }, hale: { own: 1, late: true }, marlow: { own: 1, fem: true, late: true },
+    sentry: {}, sentry2: {}, enforcer: {}, marksman: {}, elite: { shades: 1 },
     civm1: { civ: true }, civm2: { civ: true }, civm3: { civ: true }, civf1: { civ: true, fem: true }, civf2: { civ: true, fem: true }, civf3: { civ: true, fem: true },
     // the villa's party (late: fetched once the menu is up, C.loadLate)
     partym1: { civ: true, late: true, tints: [null] }, partym2: { civ: true, late: true, tints: [null] }, waiter: { civ: true, late: true, tints: [null] },
     partyf1: { civ: true, fem: true, late: true, tints: ['#8a1424', '#0f5c49', '#23356e', '#d8b27a', '#2a2a30', '#b8a9c4'] }, partyf2: { civ: true, fem: true, late: true, tints: [null, '#b9c4d2', '#d08a7c', '#5f6468'] }
   };
   var KINDS = {
-    mara: ['mara'], jonah: ['jonah'],
-    agent: ['agent'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'],
+    mara: ['mara'], jonah: ['jonah'], odell: ['odell'], nell: ['nell'], dov: ['dov'], fenn: ['fenn'], hale: ['hale'], marlow: ['marlow'],
+    agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'],
     guest: ['civm1', 'civf1', 'civm2', 'civf2', 'civm3', 'civf3'],
     party: ['partym1', 'partyf1', 'partym2', 'partyf1', 'partyf2'], waiter: ['waiter']
   };
@@ -116,7 +117,9 @@
   // the bodies only one mission needs; until they are here (or if they never come) their kinds are played by the guests
   C.loadLate = function () {
     return C._late || (C._late = C.load().then(function () {
-      return Object.keys(BODIES).filter(function (n) { return BODIES[n].late; }).reduce(function (p, n) { return p.then(function () { return loadGLB(n, function () {}).then(function (g) { return template(n, g); }); }); }, Promise.resolve());
+      // four at a time; one that does not come is left out, and the rest go on
+      var q = Object.keys(BODIES).filter(function (n) { return BODIES[n].late; }), next = function () { var n = q.shift(); return n ? loadGLB(n, function () {}).then(function (g) { return template(n, g); }).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }).then(next) : null; };
+      return Promise.all([next(), next(), next(), next()]);
     }).catch(function () {}));
   };
 
