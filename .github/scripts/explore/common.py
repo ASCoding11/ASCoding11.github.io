@@ -17,6 +17,7 @@ PLACE={'pr':dict(name='princeton',lon=-74.6594,lat=40.3487),'ch':dict(name='chic
   'ei':dict(name='eiffel',lon=2.2944985,lat=48.8582605,up=314.24),      # up the map is north-west, along the line from the military school through the tower to the Trocadéro
   'gi':dict(name='giza',lon=31.134212,lat=29.979170),      # the middle of the Great Pyramid
   'ta':dict(name='taj',lon=78.0420990,lat=27.1750132,up=359.72)}      # the middle of the tomb; the whole complex is turned a quarter of a degree
+PLACE['ro']=dict(name='roma',lon=12.4923246,lat=41.8902448,up=19.71)      # the middle of the Colosseum, turned so that its long axis runs along x
 def load(pl,typ):
     q=PLACE[pl]; L=Loc(q['lon'],q['lat'],q.get('up',0)); r=pq.read_table(f"{q['name']}_{typ}.parquet").to_pylist()
     for x in r: x['g']=L.g(wkb.loads(x['geometry']))
