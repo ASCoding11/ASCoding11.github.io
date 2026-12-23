@@ -7,7 +7,7 @@
    (3:00), so the other two have to go on fast and you have to be well clear. A machine gun at the engine's end of the
    train looks straight down the lane the charges are in; the wagons and stacks along it are the cover. The truck that
    gets you out waits behind the engine shed, so the way out is through the shed (or round it), with the clock running
-   and the yard awake. All three set, you climb the coal stage by the north gate (a checkpoint) and watch the train go up;
+   and the yard awake. All three set, you climb the coal stage by the north gate and watch the train go up (the checkpoint);
    it takes the floodlights with it, men come running to the fire, and the truck is at the far end of the dark yard: past
    them low and quiet, or shooting, which brings more.
    The beats, as intended intensity from 0 to 1: gardens 0.1 (quiet) > getting into the yard 0.4 > the lanes 0.5 > the
