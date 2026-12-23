@@ -255,13 +255,14 @@ for e in E + WIDE:
     for end, n, da in ((0, q[0], e['da']), (1, q[1], e['db'])):
         if R['N'][n * 4 + 3] <= 0 or deg[n] < 3: continue
         l = e['l'] if end == 0 else shapely.reverse(e['l'])
-        for s in np.arange(max(da, 3) + 2, max(da, 3) + 9, .5):
+        big = e['i'] in wide                                             # (their islands can be less than a metre wide)
+        for s in np.arange(max(da, 3) + 2, max(da, 3) + (14 if big else 9), .5):
             if s > l.length * .45: break
             p, u, v = l.interpolate(s), l.interpolate(s - .5), l.interpolate(s + .5); dx, dz = v.x - u.x, v.y - u.y; h = np.hypot(dx, dz) or 1; nx, nz = -dz / h, dx / h; t = []
             for d in (-1, 1):                                            # out to the curb on each side, and is there a sidewalk behind it
                 o = 0
                 while o < 16 and ground(p.x + nx * o * d, p.y + nz * o * d) == 0: o += .25
-                t.append((o, ground(p.x + nx * (o + 1.2) * d, p.y + nz * (o + 1.2) * d) in (1, 2, 4, 6, 8)))
+                t.append((o, any(ground(p.x + nx * (o + b) * d, p.y + nz * (o + b) * d) in (1, 2, 4, 6, 8) for b in ((.3, .6, 1.2) if big else (1.2,)))))
             w = t[0][0] + t[1][0]
             if t[0][0] < .5 or t[1][0] < .5 or not (4 < w < 24) or not (t[0][1] and t[1][1]): continue
             a, b = (p.x - nx * t[0][0], p.y - nz * t[0][0]), (p.x + nx * t[1][0], p.y + nz * t[1][0]); c = sg.LineString([a, b])
