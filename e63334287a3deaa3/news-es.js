@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hunch: the leaderboard is back in reach": "Hunch: la clasificación vuelve a estar a mano",
+    "Hunch": "Hunch",
+    "Hunch's Leaderboard button was hidden behind the puzzle. It's now in your Statistics, which also open when you finish.": "El botón de la clasificación de Hunch estaba escondido detrás del puzle. Ahora está en tus Estadísticas, que también se abren al terminar.",
     "Blockstorm's loading screen now shows real progress": "La pantalla de carga de Blockstorm ahora muestra el progreso real",
     "Blockstorm": "Blockstorm",
     "While Blockstorm loads you see the controls, a tip and how much has really arrived.": "Mientras Blockstorm carga ves los controles, un consejo y cuánto ha llegado de verdad.",
