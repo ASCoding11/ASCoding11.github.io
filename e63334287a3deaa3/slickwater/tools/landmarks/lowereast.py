@@ -67,6 +67,11 @@ def fronts(P, sk):
     F.sort(key=lambda f: (f[0], -f[2])); return F
 ring = lambda p: np.array(sg.polygon.orient(p, 1).exterior.coords)[:-1]
 CUT = [c for c in J('cuts.json') if not c[3].startswith('le') and AREA.contains(sg.Point(c[0], c[1]))]
+# houses of the Villages' older rows down here whose roofs are far from the laser scan, further than the City's own model: ours take their place (lowereast.js, TAKE)
+ROOFS = json.load(open(G + 'tools/photos/heights.json'))
+TAKE = [(o['x'], o['z']) for o in ROOFS if re.match(r'rows\d', o['id'] or '') and o['share'] > .3 and o['share'] > o['city'] + .1 and o['z'] > 3440 and AREA.contains(sg.Point(o['x'], o['z']))]
+if os.path.exists(S + 'take.json'): TAKE = [tuple(v) for v in J('take.json')]
+json.dump(TAKE, open(S + 'take.json', 'w')); taken = lambda c: any(math.hypot(c[0] - x, c[1] - z) < 1.2 for x, z in TAKE); CUT = [c for c in CUT if not (re.match(r'rows\d', c[3]) and taken(c))]
 own = lambda c: any(math.hypot(q[0] - c[0], q[1] - c[1]) < max(q[2], 1.0) for q in CUT)
 FORMS = 'tenement,brownstone,cast iron,loft,prewar,limestone,deco,postwar,project,intl,punched,glass,condo,civic,church,industrial,school,theatre,taxpayer,ribbon,concrete,hotel,rowhouse,grid,esb,chrysler,wtc,new law,arched,stores,round arch,three-part,garment,daylight,stripe,slabs,bands,panels,firehouse,decks,deco brick,grand,new loft,bay fronts'.split(',')
 MATS = re.findall(r"^    '([a-z]+):", open(G + 'js/city/walls.js').read(), re.M)
@@ -120,6 +125,36 @@ def tint(g):
     q = {a: math.exp(np.mean(sorted(b)[-3:]) - l.max()) * USUAL[a] for a, b in v.items()}; t = sum(q.values()); a = max(q, key=q.get); return a, q[a] / t, bool(SR[k[0]][2]), q
 seenC = collections.Counter()
 CHURCH = {'206 1', '470 13', '164 37', '292 8', '344 60'}      # real ones: Baxter, Broome, Mott, Forsyth and Pitt Street (lowereastchurch.js has four of them)
+
+# ---- the tiers of every building as the laser scan of 2017 measured them: [height, outline]; so a house steps down to its wings and courts at the back
+TIER = [[(float(y), sg.Polygon(p).buffer(0)) for y, p in q[4] if len(p) > 2] for q in B]; TA = [(y, g) for t in TIER for y, g in t if g.area > .5]; TT = shapely.STRtree([g for y, g in TA])
+def at(pt): return max((TA[i][0] for i in TT.query(pt) if TA[i][1].contains(pt)), default=0.)     # how high it is there
+def pieces(g, least=12.):     # what is wide enough to build, without slivers
+    g = g.buffer(.3, join_style=2).buffer(-.9, join_style=2).buffer(.6, join_style=2); return [p for p in getattr(g, 'geoms', [g]) if p.area >= least]
+def plain(p, most=16):
+    for d in (.35, .7, 1.2):
+        a = ring(sg.Polygon(p.exterior).simplify(d))
+        if len(a) <= most: return a
+    return ring(p.minimum_rotated_rectangle)
+def steps(tier, whole, a, b):
+    """[height at the street, the outline that has it, [[from, to, outline] ...] of the rest], or None: it is as high all over"""
+    e = b - a; l = float(np.hypot(*e)); n = np.array([-e[1], e[0]]) / l; m = (a + b) / 2
+    if not whole.buffer(.3).contains(sg.Point(m + n * .8)): n = -n
+    strip = sg.Polygon([a + e / l * .3, b - e / l * .3, b - e / l * .3 + n * 5, a + e / l * .3 + n * 5]); near = [(g.intersection(strip).area, y) for y, g in tier]
+    if sum(v for v, y in near) < 5: return None
+    y0 = max(near, key=lambda q: sum(v for v, y in near if abs(y - q[1]) < 1.3))[1]; w = [(v, y) for v, y in near if abs(y - y0) < 1.3]; hf = sum(v * y for v, y in w) / sum(v for v, y in w)
+    same = [g for y, g in tier if y > hf - 1.6]; M = pieces(shapely.union_all([g.buffer(.06) for g in same]), 18.)
+    if not M: return None
+    M = max(M, key=lambda g: g.intersection(strip).area); rest = []
+    for lo, hi in [q for q in ((2.4, 5.5), (5.5, 9), (9, 13), (13, 17), (17, 21), (21, 26), (26, 34)) if q[0] < hf - 1.6] + [(hf + 1.6, hf + 4), (hf + 4, 60)]:
+        t = [(y, g) for y, g in tier if lo <= y < hi and (y < hf - 1.6 or lo > hf)]
+        if not t: continue
+        U1 = shapely.union_all([g.buffer(.06) for y, g in t])
+        for g in pieces(U1.intersection(M) if min(y for y, g in t) > hf else U1.difference(M)):
+            q = [(y, k.intersection(g).area) for y, k in t]; y = sum(v * r for v, r in q) / max(.01, sum(r for v, r in q))
+            if y > hf + 9 and g.area > 60: return None         # (a tower that stands back: not one of these houses)
+            rest.append([hf if y > hf else 0, y, g])
+    return hf, M, rest
 out = []; why = collections.Counter(); used = set()
 for i, q in enumerate(B):
     if U[i].is_empty or U[i].area < 22: why['tiny'] += 1; continue
@@ -133,7 +168,6 @@ for i, q in enumerate(B):
     if pray: form = 'tenement'
     if form not in OLD and not (f and form not in ('church', 'school', 'theatre', 'civic', 'firehouse')) or re.search('glass|metal|panel', mat): why['form ' + form] += 1; continue
     if not pray and not f and (year > 1945 or p.get('bldgclass', 'C')[0] in 'MWYPQEGU'): why['late or public'] += 1; continue
-    if not 6.5 < hm < 34: why['height'] += 1; continue
     addr = (p.get('address') or 'house %d' % c.x).title().replace(' Street', '').replace(' Avenue', ' Av'); sk = key(re.sub(r'^[\d\- /]+', '', p.get('address') or ''))
     full = big(U[i]); P = ring(full.simplify(.5)); F = fronts(P, sk)
     if (not F or F[0][0]) or len(P) > 24:
@@ -141,6 +175,13 @@ for i, q in enumerate(B):
         if full.area > .8 * r.area: P2 = ring(r); F2 = fronts(P2, sk); P, F = (P2, F2) if F2 else (P, F)
     if not F: why['no front'] += 1; continue
     if len(P) > 24: why['shape'] += 1; continue
+    more = []; k0 = steps(TIER[i], U[i], P[F[0][1]], P[(F[0][1] + 1) % len(P)])
+    if k0:
+        P1 = plain(k0[1], 20); m0 = (P[F[0][1]] + P[(F[0][1] + 1) % len(P)]) / 2; F1 = fronts(P1, sk); F1 = [v for v in F1 if v[3] == F[0][3]] and F1
+        near = [v for v in F1 or [] if v[3] == F[0][3] and v[2] > F[0][2] * .7 and np.hypot(*((P1[v[1]] + P1[(v[1] + 1) % len(P1)]) / 2 - m0)) < 2.5]
+        if near: hm, P, F, more = k0[0], P1, [near[0]] + [v for v in F1 if v is not near[0]], k0[2]; seenC['stepped'] += bool(more)
+        else: hm = k0[0] if abs(k0[0] - hm) > 1.5 else hm; seenC['front lost'] += 1
+    if not 6.5 < hm < 34: why['height'] += 1; continue
     w = F[0][2]
     if w > 46 or w < 3.2: why['wide' if w > 46 else 'narrow'] += 1; continue
     h = hsh(addr + str(int(c.x))); D = lambda *a: a[(h >> 4) % len(a)]; g = 3.7; e = {}
@@ -187,8 +228,15 @@ for i, q in enumerate(B):
         a, b = P[j], P[(j + 1) % len(P)]; l = float(np.hypot(*(b - a)))
         if l < 3: continue
         v = np.array([(b - a)[1], -(b - a)[0]]) / l; pt = sg.Point((a + b) / 2 + v * 1.5)
-        k = [t for t in T.query(pt) if U[t].contains(pt)]
-        if not k or max(float(B[t][6][0]) for t in k) < hm - 6: rear.append(j)
+        if at(pt) < hm - 6: rear.append(j)
+    if more:      # wings and courts at the back, houses on the roof: [from, to, outline, sides one can see]
+        e['b'] = []
+        for y0, y1, g in sorted(more, key=lambda q: -q[2].area)[:5]:
+            Q1 = plain(g, 12); see = []
+            for j in range(len(Q1)):
+                a, b = Q1[j], Q1[(j + 1) % len(Q1)]; l = float(np.hypot(*(b - a)))
+                if l > 2.6 and at(sg.Point((a + b) / 2 + np.array([(b - a)[1], -(b - a)[0]]) / l * 1.5)) < y1 - 4: see.append(j)
+            e['b'].append([round(float(y0), 1), round(float(y1), 1), [round(float(v), 1) for a in Q1 for v in a], see])
     if nm: e['nm'] = nm
     if f.get('yr'): e['yr'] = f['yr']
     out.append(dict(c=(c.x, c.y), s=F[0][3], blk=lot and lot.split()[0], w=n * fl, known=lot in TXT, r=[addr, round(float(q[1][0]), 1), round(float(q[1][1]), 1), [round(float(v), 1) for a in P for v in a], round(hm, 1), cc, fam, n, fl, 0, n // 2, 1, sides, hd, cn, fx, trim, y, rear, e]))
@@ -202,7 +250,23 @@ for g in GR.values():
         if cur and (len(cur) == 7 or w + o['w'] > 165 or abs(o['c'][0] - cur[-1]['c'][0]) + abs(o['c'][1] - cur[-1]['c'][1]) > 40): Q.append(cur); cur = []; w = 0
         cur.append(o); w += o['w']
     if cur: Q.append(cur)
+got = [[o['r'][1], o['r'][2]] for o in out if taken(o['r'][1:3])]; print('taken over from the older rows:', len(got), 'of', len(TAKE), [o['r'][0] for o in out if taken(o['r'][1:3])])
 f = open(G + 'js/city/landmarks/lowereastdata.js', 'w')
-f.write("/* Made by tools/landmarks/lowereast.py from the City's lots and 3D model and the National Register's nominations. Don't edit: hand corrections stand in lowereast.js (LE.FIX). */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline, height, wall, family, windows, storeys, 0, 0, 1, [front side, another side, its windows ..], window heads, cornice, extras, trim, year, sides on the yard, { nm: name in the cornice, yr: year in it }]\n  RP.LowerEast = { ROWS: [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ] };\n})();\n'); f.close()
+f.write("/* Made by tools/landmarks/lowereast.py from the City's lots and 3D model and the National Register's nominations. Don't edit: hand corrections stand in lowereast.js (LE.FIX). */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline, height, wall, family, windows, storeys, 0, 0, 1, [front side, another side, its windows ..], window heads, cornice, extras, trim, year, sides on the yard, { nm: name in the cornice, yr: year in it }]\n  RP.LowerEast = { ROWS: [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ], TAKE: ' + json.dumps(got) + ' };      // TAKE: houses taken over from the older rows\n})();\n'); f.close()
 for k in (5, 6, 13, 14, 16): print(collections.Counter(o['r'][k] for o in out).most_common())
-print(dict(seenC)); print(len(Q), 'groups', os.path.getsize(G + 'js/city/landmarks/lowereastdata.js') // 1024, 'KB'); print([o['r'][19] for o in out if o['r'][19]])
+
+def miss(f):      # how much of each house's ground is more than 2 m off the scan, seen from above
+    r = []
+    for o in out:
+        i = int(shapely.STRtree(U).nearest(sg.Point(o['r'][1], o['r'][2]))); bad = tot = 0
+        for y, g in TIER[i]:
+            q = g.representative_point(); tot += g.area; bad += g.area * (abs(f(o, q) - y) > 2)
+        r.append(bad / max(tot, 1))
+    return np.array(r)
+def ours(o, q):
+    v = o['r'][4] if sg.Polygon(np.array(o['r'][3]).reshape(-1, 2)).buffer(0).contains(q) else 0.
+    for y0, y1, g, s in o['r'][19].get('b', []):
+        if sg.Polygon(np.array(g).reshape(-1, 2)).buffer(0).contains(q): v = max(v, y1)
+    return v
+k = miss(ours); print('of the houses\' ground', round(100 * k.mean()), '% is over 2 m off the scan; houses with more than a third off:', int((k > .33).sum())); print('worst:', [(o['r'][0], round(float(v), 2)) for v, o in sorted(zip(k, out), key=lambda q: -q[0])[:12]])
+print(dict(seenC)); print(len(Q), 'groups', os.path.getsize(G + 'js/city/landmarks/lowereastdata.js') // 1024, 'KB'); 
