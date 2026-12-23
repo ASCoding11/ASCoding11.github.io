@@ -208,6 +208,7 @@
 .set-l { font-weight: 600; }
 .set-note { font-size: var(--fs) !important; color: var(--sw-paper) !important; margin: -6px 0 0 !important; padding: 6px 10px; background: rgba(var(--sw-sea-rgb), .35); }
 .seg { display: flex; gap: 4px; }
+.set-row .seg { flex-wrap: wrap; justify-content: flex-end; }
 .seg-b { width: auto; } .seg-b .face { min-height: 48px; padding: 0 14px; font-size: 15px; }
 .seg-b.on .face { background: var(--sw-accent); color: var(--sw-ink); }
 .tog { width: 92px; } .tog .face { min-height: 48px; justify-content: center; font-size: 15px; }

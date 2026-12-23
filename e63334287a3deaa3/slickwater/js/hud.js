@@ -211,7 +211,7 @@
       '<div class="krow"><span class="kset">' + kc(T('Shift'), true) + '</span><span>' + T('Run') + '</span></div>' +
       '<div class="krow"><span class="kset">' + kc('E') + '</span><span>' + T('Get in or out of a car') + '</span></div>' +
       '<div class="krow"><span class="kset">' + kc(T('Space'), true) + '</span><span>' + T('Handbrake') + '</span></div>' +
-      '<div class="krow"><span class="kset">' + kc('H') + kc('C') + '</span><span>' + T('Horn, camera near or far') + '</span></div>' +
+      '<div class="krow"><span class="kset">' + kc('H') + kc('C') + kc('R') + '</span><span>' + T('Horn, camera, radio') + '</span></div>' +
       '<div class="krow"><span class="kset">' + kc('M') + kc(T('Esc'), true) + '</span><span>' + T('City map, pause') + '</span></div></div>';
     mk('howto', '<div class="panel wide"><h2>' + T('How to play') + '</h2><div class="how-grid">' + (SW.touch ? touchHow : keysHow) +
       '<ul class="basics">' +
@@ -230,6 +230,8 @@
       '<p class="set-note lang-note" hidden>' + T('The new language applies when you reload the page.') + '</p>' : '') +
       '<label class="set-row"><span class="set-l">' + T('Look sensitivity') + '</span><span class="set-c"><input type="range" min="0.3" max="2.5" step="0.1" data-set="sens"><output class="num"></output></span></label>' +
       '<label class="set-row"><span class="set-l">' + T('Volume') + '</span><span class="set-c"><input type="range" min="0" max="1" step="0.05" data-set="vol"><output class="num"></output></span></label>' +
+      '<label class="set-row"><span class="set-l">' + T('Music') + '</span><span class="set-c"><input type="range" min="0" max="1" step="0.05" data-set="music"><output class="num"></output></span></label>' +
+      '<div class="set-row"><span class="set-l">' + T('Radio') + '</span>' + seg('radio', [['brine', 'Brine'], ['bilge', 'Bilge'], ['ferry', 'Ferry'], ['off', 'Off']]) + '</div>' +
       '<div class="set-row"><span class="set-l">' + T('Invert look up and down') + '</span><button type="button" class="tog" data-set="invertY" aria-pressed="false"><span class="face"></span></button></div>' +
       '<div class="set-row"><span class="set-l">' + T('Camera further back') + '</span><button type="button" class="tog" data-set="farCam" aria-pressed="false"><span class="face"></span></button></div>' +
       '<div class="set-row"><span class="set-l">' + T('Reduce motion and flashes') + '</span><button type="button" class="tog" data-set="reduceMotion" aria-pressed="false"><span class="face"></span></button></div>' +
@@ -294,7 +296,7 @@
   function syncSettings() {
     const st = SW.settings, s = S.settings; if (!s) return;
     s.querySelectorAll('.seg-b').forEach((b) => { const k = b.parentNode.getAttribute('data-set'), on = b.getAttribute('data-v') === (k === 'lang' ? BackRoomLang.get() : String(st[k])); b.setAttribute('aria-checked', on); b.classList.toggle('on', on); });
-    s.querySelectorAll('input[type=range]').forEach((r) => { const k = r.getAttribute('data-set'), v = num(st[k], k === 'vol' ? 0.8 : 1); r.value = v; r.nextSibling.textContent = k === 'vol' ? Math.round(v * 100) + '%' : v.toFixed(1) + '×'; });
+    s.querySelectorAll('input[type=range]').forEach((r) => { const k = r.getAttribute('data-set'), loud = k === 'vol' || k === 'music', v = num(st[k], loud ? 0.8 : 1); r.value = v; r.nextSibling.textContent = loud ? Math.round(v * 100) + '%' : v.toFixed(1) + '×'; });
     s.querySelectorAll('.tog').forEach((b) => { const on = !!st[b.getAttribute('data-set')]; b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? T('On') : T('Off'); });
     s.querySelector('.set-note').hidden = st.quality === loadedQuality; const ln = s.querySelector('.lang-note'); if (ln) ln.hidden = BackRoomLang.get() === loadedLang;
   }

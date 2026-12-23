@@ -64,7 +64,8 @@ These are targets to be replaced by measurements once the game runs on real hard
 | `SW.heat` | heat.js | `{ level, state, zone: {x, z, r}, seen, units, suppress(on), add(n, x, z, phonedIn), clear() }` |
 | `SW.missions`, `SW.mission` | mission.js | `SW.missions.register(def)`, `SW.mission.{ active, objective: {text, x, z, r} or null, start(id), fail(why), list }` |
 | `SW.hud` | hud.js | `{ toast(text, secs), prompt(text or null), banner(title, sub) }` |
-| `SW.audio` | audio.js | `{ play(name, opts) }` |
+| `SW.audio` | audio.js | `{ play(name, opts), out }`; `out` is where the music comes in |
+| `SW.music` | music.js | `{ now, mix, next(), wants() }`; reads the game, and nothing in the game reads it |
 
 ### The camera
 
@@ -293,6 +294,37 @@ traffic, and it is back in its bay at the pier or the garage after a new start, 
 What is worn shows on the player's own car only. Prices: paint 150 to 600, wheels 150 to 500, horns 100 to 400, cars 900 to
 3000. The Pip is a present after Borrowed Time.
 
+### Music (music.js)
+
+Played by code, no files, every tune written for this game. Five tunes, all in the notes of C major and A minor like audio.js's cues:
+
+| Tune | When | Pace |
+|---|---|---|
+| Radio Brine (`brine`) | radio: sunny surf with a whistled tune; the default | 108 |
+| The Bilge (`bilge`) | radio: dockside funk, brass | 98 |
+| Night Ferry (`ferry`) | radio: slow synths | 92 |
+| `job` | a job is on: marimba, finger snaps, a walking bass | 116 |
+| `chase` | HEAT above 0: searching or in pursuit, at heat 1 or 2, is four strengths of one tune (`MIX`) | 152 |
+
+- The station plays on the title screen, in the garage, on foot (no drums, softer) and driving. "Off" leaves only jobs and
+  chases with music. R changes it; on a phone it is in Settings, because the HUD has no room for another button at 667 x 375.
+  Changed during a job, the station takes that job's music over until the job ends.
+- A chase takes over on the next beat and gives way on a beat, with a short rest for the "you lost them" cue; other changes
+  wait for the bar. It calms down only after `easeT` out of their sight and plays at least `chaseMin`, so a patrol car losing and
+  finding you does not make it flap. Each tune goes on from its next section when it comes back, not from the top.
+- Job done, caught and knocked out: the band stops for audio.js's stinger and signs off after it (`END`).
+- It goes softer under cues, while someone's words are up and behind the map. Paused it is silent and keeps its place, except in
+  the garage and Settings. It comes in at `SW.audio.out`: under Volume and the compressor, past the gate that shuts the game's sounds
+  in a pause.
+- `section(id, i)` turns a tune into notes, eight bars at a time and always the same for the same `i`. To change a tune, edit
+  `SONGS` and run `tests/music-check.js notes`, which reads ten minutes of it: keys, chords, what rubs, how much comes back.
+- Oscillators are what it costs: waves in step are added into one wave form, and Low drops the room, the vibrato and the
+  second of each detuned pair. It makes nodes as it books notes (they end by themselves), the one exception to "no
+  allocation in `frame`". With Music or Volume at 0 it returns before doing anything.
+- Settings: `music` (0 to 1, default 0.7) and `radio` (`brine`, `bilge`, `ferry`, `off`). Anything else is read as the default.
+- Loudness (Volume 80%, Music 70%): stations -29 to -31 LUFS, a job -30, a chase -28, against about -24 for cruising,
+  -22.6 at full throttle and -17 with a siren close by. Measured, not heard.
+
 ### Words
 
 Every word goes through `SW.T`. `js/es.js` is the Spanish, loaded with the Back Room's lang.js in the `<head>`; missions
@@ -421,6 +453,6 @@ To add a look: add it to `LOOKS`, paint the parts that differ from person to per
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
 e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
-`mission`, `hud`, `audio`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+`mission`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
 drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
 after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.
