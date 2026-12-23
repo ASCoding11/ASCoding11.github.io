@@ -60,7 +60,7 @@
         },
         check: function (mm, dt) {
           if (!mm.there && K.speed() > 3) K.fill(mm, dt, 14, mm.said.drive ? 'drive2' : 'drive');
-          if (!mm.there && K.near(YARD, 75)) {
+          if (!mm.there && K.near(YARD, 100)) {
             T.hush();
             mm.there = true; K.say(mm, 'yard', { do: { gate: function () { mm.trick = true; RP.emit('door', 'yard', true); for (var k in mm.men) if (/^yard/.test(k)) mm.men[k].passive = true; }, alarm: function () { mm.alarm = true; for (var k in mm.men) if (/^yard/.test(k) && RP.AI.alertGuard) RP.AI.alertGuard(mm.men[k], RP.G.player.pos, false); } } });
           }

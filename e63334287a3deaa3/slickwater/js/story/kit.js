@@ -32,7 +32,7 @@
   // a mission: K.mission({...}) is RP.missions.register with the tidying done for you (setup, clear and the voices)
   K.mission = function (o) {
     var set = o.setup, clr = o.clear;
-    o.setup = function (mm) { mm.said = {}; mm.cars = {}; mm.men = {}; mm.uses = []; mm.marks = []; mm.t = 0; K.now = mm; T.ready(o.id); if (set) set(mm); };
+    o.setup = function (mm) { mm.said = {}; mm.cars = {}; mm.men = {}; mm.uses = []; mm.marks = []; mm.t = 0; K.now = mm; T.ready(o.id); if (!mm.step && G.player && G.player.cur && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); if (set) set(mm); };   // (nobody delivers soup with a pistol out)
     o.clear = function (mm) { if (clr) clr(mm || K.now); K.clear(mm || K.now); };
     // mm.retry: this step is the first of its run and not the mission's first, so the player comes from a checkpoint
     o.steps.forEach(function (s, i) {
@@ -70,7 +70,18 @@
   K.in = function (v) { return !!v && car() === v; };
   K.car0 = car;
   K.speed = function () { var v = car(); if (!v) return Math.hypot(G.player.vel.x, G.player.vel.z); return v.vel ? Math.hypot(v.vel.x, v.vel.z) : Math.abs(v.v || 0); };
-  K.sit = function (v) { var p = G.player; if (car() === v) return; if (car()) RP.Vehicles.exit(p); p.pos.set ? p.pos.set(v.pos.x, v.pos.y, v.pos.z) : 0; p.st = 1; RP.Vehicles.enter(p, v); };
+// somewhere else in the city: the streets there have to come in first (RP.Game.go, with the picture dark). Near by, or without the real game: at once
+  function trip(at, fn) {
+    var p = G.player, far = RP.Game && RP.Game.go && Math.hypot(here().x - at.x, here().z - at.z) > 110; if (K.going) { if (at) K.going.at = at; if (fn) K.going.fn = fn; return; }
+    if (!far) { if (at && p.pos.set) { if (car()) RP.Vehicles.exit(p); p.pos.set(at.x, at.y == null ? ground(at) : at.y, at.z); if (at.yaw != null) p.yaw = at.yaw; } if (fn) fn(); return; }
+    var mm = K.now, go = K.going = { at: at, fn: fn }; Promise.resolve().then(function hop() {                // (after this step's enter has said everything it wants)
+      var a = go.at; return RP.Game.go({ x: a.x, y: a.y, z: a.z, yaw: a.yaw }, { then: function () { if (K.now !== mm) { K.going = null; return; } if (go.at !== a && Math.hypot(go.at.x - a.x, go.at.z - a.z) > 110) return; settle(mm); K.going = null; if (go.fn) go.fn(); } }).then(function () { if (K.going === go) return hop(); });
+    });
+  }
+  function ground(at) { return RP.W && RP.W.ground ? RP.W.ground(at.x, at.z, 1.6).y : 0; }
+  // what was put there before the streets were in stands on them now
+  function settle(mm) { var k, o; for (k in mm.cars) { o = mm.cars[k]; o.pos.y = RP.W.ground(o.pos.x, o.pos.z, (o.pos.y || 0) + 1.6).y; if (o.g) o.g.position.y = o.pos.y; } for (k in mm.men) { o = mm.men[k]; o.pos.y = RP.W.ground(o.pos.x, o.pos.z, (o.pos.y || 0) + 1.6).y; } }
+  K.sit = function (v) { var p = G.player; if (car() === v && !K.going) return; trip({ x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw }, function () { if (car() && car() !== v) RP.Vehicles.exit(p); p.st = 1; if (p.state && p.state !== 'move' && !car() && RP.Player.setState) RP.Player.setState(p, 'move'); if (car() !== v) RP.Vehicles.enter(p, v); p.st = 1; }); };
   K.paint = function (v, c) { v.color = c; if (RP.Vehicles.paint) RP.Vehicles.paint(v, c); };
   // Whoever drives a mission's car. The way there comes from RP.Roads.route, asked again as the goal moves; steering looks a few metres ahead
   // along it; it slows for bends and for what stands in front. wild: how hard they take it (0 like a learner, 1 like the police).
@@ -97,9 +108,14 @@
     if (o.near && dist < o.near) want = 0; else if (o.near) want = Math.min(want, 2 + (dist - o.near) * 0.6);
     var ahead = blocked(v, fx, fz, 6 + sp * 0.9); if (ahead < 99) want = Math.min(want, Math.max(0, (ahead - 5.5) * 0.7));
     // stuck against something: back out with the wheel the other way, then go on
-    d.stuck = sp < 0.6 && want > 2 ? d.stuck + dt : 0; if (d.stuck > 2.2) { d.back = 1.5; d.stuck = 0; d.t = 0; } if (d.back > 0) { d.back -= dt; c.throttle = -0.7; c.brake = 0; c.steer = -Math.sign(w || 1); return; }
+    // (measured by where it gets to: a car pushing at a wall shakes, so its speed is never quite nothing)
+    if (d.ax == null || Math.hypot(x - d.ax, z - d.az) > 2.5) { if (d.ax != null && d.back <= 0) d.tries = Math.max(0, (d.tries || 0) - 0.25); d.ax = x; d.az = z; d.stuck = 0; } else if (want > 2) d.stuck += dt;
+    if (d.stuck > 2.4) { d.tries = (d.tries || 0) + 1; d.back = 1.6; d.stuck = 0; d.t = 0; if (d.tries > 3 && v !== car()) { d.tries = 0; d.back = 0; lift(v, P, d.i); } }
+    if (d.back > 0) { d.back -= dt; d.stuck = 0; c.throttle = -0.7; c.brake = 0; c.steer = -Math.sign(w || 1); return; }
     c.steer = Math.max(-1, Math.min(1, w * 1.9)); c.throttle = want > sp ? Math.min(1, (want - sp) * 0.5 + 0.12) : 0; c.brake = want < sp - 0.8 ? Math.min(1, (sp - want) * 0.25) : 0; c.hand = 0;
   }
+  // four goes and still there: back on the road, a little further along its way
+  function lift(v, P, i) { i = Math.min(i, P.length - 2); var o = RP.Roads && RP.Roads.snap(P[i], P[i + 1], v.yaw) || { x: P[i], z: P[i + 1], yaw: v.yaw }; if (i + 2 < P.length) o = { x: o.x, z: o.z, yaw: Math.atan2(P[i + 2] - P[i], P[i + 3] - P[i + 1]) }; K.put(v, o); }
   function wrap(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
   function blocked(v, fx, fz, far) {
     var L = RP.Vehicles.list, best = 99; for (var i = 0; i < L.length; i++) { var u = L[i]; if (u === v) continue; var dx = u.pos.x - v.pos.x, dz = u.pos.z - v.pos.z, f = dx * fx + dz * fz; if (f < 0 || f > far) continue; if (Math.abs(dx * fz - dz * fx) < 1.7) best = Math.min(best, f); } return best;
@@ -126,12 +142,14 @@
   K.unmark = function (mm, id) { id = mm.id + '.' + id; RP.Marks.del(id); var i = mm.marks.indexOf(id); if (i >= 0) mm.marks.splice(i, 1); };
   K.tip = function (en) { RP.emit('toast', en); };
   K.meter = function (name, v, warn) { K.metered = name ? [name, v, !!warn] : null; if (RP.HUD && RP.HUD.meter) RP.HUD.meter(name, v, warn); else bar(name, v, warn); };
-  K.fade = function (fn) { if (RP.HUD && RP.HUD.fade) RP.HUD.fade(fn); else fn(); };
+  K.fade = function (fn) {                                                                              // dark, fn, light again (Screens' own once RP.HUD.fade is a function)
+    if (RP.HUD && typeof RP.HUD.fade === 'function') return RP.HUD.fade(fn); var f = typeof document !== 'undefined' && document.getElementById && document.getElementById('fade'); if (f && f.classList) { f.classList.add('on'); RP.after(0.5, function () { f.classList.remove('on'); }); } fn();
+  };
   K.load = function (kg) { if (G.player) G.player.load = kg || 0; };                                    // what they carry: the action part makes them slower for it
   K.lock = function (on) { K.locked = !!on; if (G.player) G.player.locked = !!on; };
   var el = null; function bar(name, v, warn) {
     if (typeof document === 'undefined' || !document.body) return; if (!name) { if (el) el.style.display = 'none'; return; }
-    if (!el) { el = document.createElement('div'); el.setAttribute('data-noi18n', ''); el.style.cssText = 'position:fixed;left:50%;top:70px;transform:translateX(-50%);width:220px;z-index:25;color:#fff;font:600 13px system-ui,sans-serif;text-align:center;text-shadow:0 1px 2px #000;pointer-events:none'; el.innerHTML = '<span></span><div style="height:6px;margin-top:4px;background:#0008;border-radius:3px"><i style="display:block;height:6px;border-radius:3px"></i></div>'; document.body.appendChild(el); }
+    if (!el) { el = document.createElement('div'); el.setAttribute('data-noi18n', ''); el.style.cssText = 'position:fixed;left:50%;top:124px;transform:translateX(-50%);width:220px;z-index:25;color:#fff;font:600 13px system-ui,sans-serif;text-align:center;text-shadow:0 1px 2px #000;pointer-events:none'; el.innerHTML = '<span></span><div style="height:6px;margin-top:4px;background:#0008;border-radius:3px"><i style="display:block;height:6px;border-radius:3px"></i></div>'; document.body.appendChild(el); }
     el.style.display = 'block'; el.firstChild.textContent = RP.t(name); var i = el.lastChild.firstChild; i.style.width = Math.round(Math.max(0, Math.min(1, v)) * 100) + '%'; i.style.background = warn ? '#e2604a' : '#f2c14e';
   }
   // ------------------------------------------------------------------ City Patrol, or, until there is one, a circle to get out of
@@ -143,12 +161,12 @@
   K.wantedOff = function () { if (RP.Police) { if (RP.Police.clear) RP.Police.clear(); } else W.on = false; };
   // ------------------------------------------------------------------ the two of them
   K.who = function () { return G.player && G.player.who || 'jonah'; };
-  K.be = function (who, at) { if (at) at = K.at(at); if (K.who() === who && !at) return; if (RP.Switch) RP.Switch.to(who, at); else { var p = G.player; if (at) { if (car()) RP.Vehicles.exit(p); p.pos.set(at.x, at.y || 0, at.z); if (at.yaw != null) p.yaw = at.yaw; } p.who = who; RP.emit('switched', who); } delete T.as[who]; };
+  K.be = function (who, at) { if (at) at = K.at(at); if (K.who() === who && !at) return; if (RP.Switch) RP.Switch.to(who, at); else { var p = G.player; if (at) trip(at); p.who = who; RP.emit('switched', who); } delete T.as[who]; };
   K.both = function (mm, on) { K.may = !!on; if (RP.Switch && RP.Switch.allow) RP.Switch.allow(!!on); };
   RP.on('switched', function (w) { delete T.as[w]; });
 
   RP.sys.add('story', { order: 81, step: function (dt) {
-    var mm = K.now, i; if (!mm || !G.player) return; mm.t += dt; for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
+    var mm = K.now, i; if (!mm || !G.player || K.going) return; mm.t += dt; for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
     if (W.on) { W.t = K.near(W, W.r) ? 0 : W.t + dt; if (W.t > 3) W.on = false; }
   } });
 })();

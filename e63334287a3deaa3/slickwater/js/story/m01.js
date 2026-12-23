@@ -17,7 +17,7 @@
     blurb: "It is Walter's funeral, and he wanted one last ride in his own car. His car is in the tow pound.",
     setup: function (mm) { mm.dirt = 0; mm.touched = false; lady(mm); K.person(mm, 'pete', PETE, 'guard', { calm: false }); },
     steps: [
-      { id: 'out', text: 'Get the Duchess out of the pound', sub: { keys: 'W to go. The gate is closing: go through it, or through the fence.', pad: 'Right trigger to go. The gate is closing: go through it, or through the fence.', touch: 'Hold Go. The gate is closing: go through it, or through the fence.' }, at: GATE,
+      { id: 'out', text: 'Get the Duchess out of the pound', sub: { keys: 'Go! The gate is closing: go through it, or through the fence.', pad: 'Right trigger to go. The gate is closing: go through it, or through the fence.', touch: 'Hold Go. The gate is closing: go through it, or through the fence.' }, at: GATE,
         enter: function (mm) {
           K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; K.lock(false); K.bark('gate'); }; mm.go = go;
           K.say(mm, 'open', { do: { go: go, show: function () { mm.shown = true; RP.emit('scene', 'show'); }, catch: function () { RP.emit('scene', 'engine'); } }, then: go });
