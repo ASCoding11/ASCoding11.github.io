@@ -17,6 +17,7 @@
 
     light: `
       render
+      squeeze
       city/light
       sky
       scans
@@ -66,7 +67,9 @@
       city/parks/pocket
       city/parks/little
       city/parks/highline
+      city/parks/railyard
       city/parks/central
+      city/parks/zoo
       city/parks/memorial
       city/parks/through
       city/parks/piers
@@ -133,6 +136,7 @@
       city/landmarks/villagesleft
       city/landmarks/chelsea-own
       city/landmarks/villagesmarks
+      city/landmarks/villagesabc
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
@@ -141,6 +145,7 @@
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
       city/landmarks/downtownmore
+      city/landmarks/downtowntowers
       city/landmarks/fultonstreet
       city/landmarks/bridgefoot
       city/beyond
@@ -151,6 +156,8 @@
       city/landmarks/mideast-small
       city/landmarks/mideast-reg
       city/landmarks/mideast-tudor
+      city/landmarks/mideast-first
+      city/landmarks/mideast-lex2
       city/landmarks/walls`,
 
     sound: `
@@ -185,6 +192,8 @@
       cans
       transit
       stops
+      couriers
+      lines
       es/cars`,
 
     action: `
@@ -228,6 +237,7 @@
       rooms/tailor
       rooms/bodyshop
       rooms/hardware
+      rooms/station
       es/rooms`,
 
     yards: `
@@ -285,6 +295,7 @@
       story/lines/orders
       story/lines/races
       story/lines/sights
+      story/lines/road
       story/lines/bounties
       story/lines/favours
       story/lines/strangers

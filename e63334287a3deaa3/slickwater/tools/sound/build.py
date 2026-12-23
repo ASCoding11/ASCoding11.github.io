@@ -315,6 +315,27 @@ def setts():
             if r.random() < .22: c += .16 * np.sin(2 * np.pi * (2300 + 1500 * r.random()) * k) * np.exp(-k / .012)
             q = np.arange(at, at + m) % n; y[q, 0] += c * g * np.minimum(1, k / .0015)
     return y, n / SR
+def block():
+    """what tells one neighborhood from the next: a delivery bicycle's bell, a skateboard, a rack of coats pushed over a sidewalk, a jackhammer two blocks off, glasses at the tables outside"""
+    p = Pack('block', 1, '56k', hz=32000); r = np.random.default_rng(29)
+    for j in range(2): a = ring([(2350 + 260 * j, 1), (3010 + 260 * j, .6), (5480, .3)], .11, .5, j); p.add('bikebell', level(lay2(1.1, *[(a, .01 + i * .055 + (.34 if i > 3 else 0), 1 - .08 * i) for i in range(8 if j else 4)]), -21, -2, .2))
+    # a skateboard goes by: urethane on concrete, a click at every joint, and the tail knocked down
+    n = int(4.4 * SR); k = np.arange(n) / SR; y = filt(r.standard_normal((n, 1)), 'bandpass', (240, 2100))[:, 0]; y /= np.abs(y).max(); y *= (.6 + .4 * np.sin(2 * np.pi * 19 * k + 2 * np.sin(5 * k))); t = .3
+    while t < 3.6:
+        for d in (0, .085): c = np.sin(2 * np.pi * 310 * k[:2600]) * np.exp(-k[:2600] / .008) + ring([(1700, 1)], .004, 2600 / SR + .001)[:2600, 0] * .6; i = int((t + d) * SR); y[i:i + 2600] += c * .8
+        t += .36 + .02 * r.random()
+    p.add('skate', level((y * np.sin(np.pi * np.minimum(1, k / 4.3)) ** 1.3)[:, None], -22, -2, .4))
+    # a rolling rack: loose steel and four bad wheels
+    x = load(src('usc_doors/G31-01*')); z = ops(take(x, 1.0, 4.2, .6, 1.6), dict(hp=260, pitch=1.12)); n = len(z); k = np.arange(n) / SR; w = filt(r.standard_normal((n, 1)), 'bandpass', (150, 900)); z = z / np.abs(z).max() + w / np.abs(w).max() * (.35 * np.sin(np.pi * np.arange(n) / n) * (1 + .5 * np.sin(2 * np.pi * 7.3 * k)))[:, None]; p.add('rack', level(z, -22, -2, .4))
+    # a jackhammer: eighteen blows a second, in bursts, dulled by two blocks of houses
+    n = int(6 * SR); y = np.zeros((n, 1)); bl = lay2(.05, (air(.045, 700, 3000, .0005, .008, 3), 0, .5), (ring([(118, 1), (236, .5), (590, .4)], .012, .05), 0, 1))
+    for a, b in ((.1, 2.5), (3.0, 4.2), (4.5, 5.6)):
+        t = a
+        while t < b: i = int(t * SR); m = min(len(bl), n - i); y[i:i + m] += bl[:m] * (.8 + .3 * r.random()); t += 1 / 18 + r.normal(0, .001)
+    p.add('hammer', level(filt(conv(y, room('street')).mean(1, keepdims=True)[:n], 'lowpass', 1700), -23, -2, .4))
+    g = load(src('dc/GLASS*Shotglass*')); t = hits(g, 3, .5)
+    for j in range(3): c = take(g, t[j % len(t)], .5, .001, .4); p.add('glasses', level(lay2(1.0, (pitch(c, 1.15), 0, 1), (pitch(c, 1.32 + .08 * j), .05 + .03 * j, .5), *([(pitch(c, .95), .45, .35)] if j else [])), -25, -2, .2))
+    return p
 def shops():
     """what is heard in the shops one can go into, and in the tram's cabin: scissors, clippers, a spray gun, a till, a ratchet, a grinder, a compressor. None of it is on a recording free
     enough to use, so all but the metal, the hiss and the coins is made here"""
@@ -358,7 +379,7 @@ def rotor():
     r = np.random.default_rng(5)
     for j in range(4): n = int(.7 * SR); k = np.arange(n) / SR; th = np.sin(2 * np.pi * np.cumsum(62 + 60 * np.exp(-k / .05)) / SR) * np.exp(-k / .11); sp = filt(r.standard_normal((n, 1)), 'bandpass', (500, 5500))[:, 0] * np.minimum(1, k / .03) * np.exp(-k / .16); p.add('hull', level((th * (.8 + .1 * j) + sp * .5)[:, None], -16, -1.5, .1))
     return p
-PACKS = dict(shops=shops, **{k: functools.partial(places, k) for k in ('bridge', 'bells', 'water', 'town')}, rotor=rotor, things=things, cars=cars, guns=guns, tails=tails, hits=hits_, foley=foley, city=city, far=functools.partial(city, 'far'), **BEDS)
+PACKS = dict(shops=shops, block=block, **{k: functools.partial(places, k) for k in ('bridge', 'bells', 'water', 'town')}, rotor=rotor, things=things, cars=cars, guns=guns, tails=tails, hits=hits_, foley=foley, city=city, far=functools.partial(city, 'far'), **BEDS)
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); ix = os.path.join(OUT, 'index.json'); X = json.load(open(ix)) if os.path.exists(ix) else {}
     for k in sys.argv[2:] or PACKS:
