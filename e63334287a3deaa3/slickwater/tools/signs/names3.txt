@@ -12,7 +12,7 @@ hair|*|Hair Apparent|SALON|y|h|black/white/white
 hair|*|Dominican Blowout Queens|WASH & SET|p|b|purple/yellow/white
 hair|*|A Cut Above Houston|HAIR|m|c|grey/white/white
 barber|*|BARBER SHOP|HOT TOWEL SHAVE|b|p|white/navy/red
-barber|*|Astor's Nephew Barbers|10 CHAIRS NO WAITING|b|n|navy/white/red
+barber|*|Cousin Enzo Barbers|10 CHAIRS NO WAITING|b|n|navy/white/red
 barber|*|Fade Away|BARBERS|c|c|black/white/red
 barber|*|Boris & Sons & Boris|HAIRCUTS $20|c|b|red/white/yellow
 spa massage|*|Lotus Position Spa|FOOT RUB · BODY WORK|t|b|lilac/purple/purple
@@ -25,14 +25,14 @@ tattoo|stm eastv les|Permanent Regret Tattoo|NO REFUNDS|k|p|black/yellow/red
 tattoo|stm eastv les|Buzz Parlor|TATTOO|s|n|black/lime/pink
 gym|*|Atlas Stairs Gym|24/7|a|c|black/yellow/yellow
 gym|*|Sweat Equity|FITNESS|c|c|black/white/orange
-gym|*|Planet Fitless|NO JUDGMENT, SOME SWEAT|c|c|purple/yellow/yellow
+gym|*|Moderately Fit|SOME SWEAT INVOLVED|c|c|teal/white/yellow
 gym|*|Fourth Floor Walkup Gym|THE STAIRS ARE THE WARMUP|o|c|navy/white/lime
 yoga|*|Om Sweet Om|YOGA|j|p|white/purple/purple
 yoga|*|Pilates Of The Hudson|REFORMER STUDIO|j|c|white/black/black
 dance|*|Fifth Position Dance|CLASSES|r|b|magenta/white/white
 martial|*|Phoenix Avenue Karate|KIDS · ADULTS|s|b|white/red/black
-pharmacy|*|Dwyer Greene|PHARMACY & ALMOST EVERYTHING|c|c|red/white/white
-pharmacy|*|Dwyer Greene|PHARMACY & ALMOST EVERYTHING|c|c|white/red/blue
+pharmacy|*|Pillbox Corner|PHARMACY & ALMOST EVERYTHING|c|c|teal/white/white
+pharmacy|*|Pillbox Corner|PHARMACY & ALMOST EVERYTHING|c|c|white/teal/navy
 pharmacy|*|Wellgood Drug|DRUGSTORE · PHOTO|p|c|white/red/blue
 pharmacy|*|Night Owl Apothecary|OPEN 24 HRS|m|b|navy/white/white
 pharmacy|*|Knickerbocker Chemists|SINCE 1882|y|g|darkgreen/gold/gold
@@ -75,7 +75,7 @@ florist|*|Stems The Tide|FLORIST|j|h|black/white/white
 florist|flo|Twenty-Eighth Street Orchids|WHOLESALE · RETAIL|o|p|green/white/yellow
 florist|flo|Fern Gully & Sons|PLANTS · POTS · TREES|b|p|darkgreen/yellow/yellow
 florist|flo|Dutch Uncle Flowers|CUT FLOWERS · WHOLESALE|c|p|white/green/red
-florist|flo|Moss Bros. Floral Supply|RIBBON · VASES · MOSS|o|a|green/white/white
+florist|flo|Fuzzy Green Floral Supply|RIBBON · VASES · MOSS|o|a|green/white/white
 hardware|*|HARDWARE|PAINT · KEYS · PLUMBING|a|b|red/white/yellow
 hardware|*|Fourth Street Nuts & Bolts|KEYS · PAINT · TOOLS|o|p|darkgreen/cream/yellow
 hardware|*|Gramercy Screw Loose|HARDWARE SINCE 1921|b|p|navy/yellow/yellow
@@ -89,16 +89,16 @@ liquor|*|Spirits Of St. Marks|WINE · LIQUOR|z|n|navy/red/white
 liquor|*|Grape Expectations|WINE SHOP|y|p|maroon/cream/cream
 liquor|*|Rack & Rouen Wines|EST. REPEAL DAY|z|g|black/gold/gold
 liquor|*|The Bottle Neck|DISCOUNT LIQUORS|c|b|yellow/red/red
-supermarket|*|Gristle's|FOOD EMPORIUM|c|c|red/white/white
-supermarket|*|Gristle's|FOOD EMPORIUM|c|c|white/red/red
-supermarket|*|Associated-ish Supermarket|OPEN 7 DAYS|c|b|white/red/blue
+supermarket|*|Fennimore's|FOOD HALL|c|c|orange/white/white
+supermarket|*|Fennimore's|FOOD HALL|c|c|white/orange/orange
+supermarket|*|Crooked Cart Supermarket|OPEN 7 DAYS|c|b|white/darkgreen/red
 supermarket|*|Key To The City Foods|SUPERMARKET|s|b|yellow/red/red
-supermarket|*|D'Agostini's Cousin|MARKET|m|c|darkgreen/white/red
-supermarket|*|Trader Jacques|GROCERIES|k|c|maroon/white/white
-supermarket|*|Whole Paycheck|NATURAL GROCERS|r|c|darkgreen/white/white
+supermarket|*|Wobbly Wheel|MARKET|m|c|darkgreen/white/red
+supermarket|*|Cart Before Horse|GROCERIES|k|c|teal/white/white
+supermarket|*|Leafy Greenhorn|NATURAL GROCERS|r|c|white/darkgreen/darkgreen
 healthfood gourmet|*|Prana Drama Natural Foods|BULK · ORGANIC|r|p|green/cream/yellow
-bank|*|Pursuit Bank|ATM|m|c|blue/white/white
-bank|*|Pursuit Bank|ATM|m|c|blue/white/white
+bank|*|Hudson Mutual|ATM|m|c|blue/white/white
+bank|*|Hudson Mutual|ATM|m|c|blue/white/white
 bank|*|Citadella|BANKING|m|c|white/blue/red
 bank|*|Bank of Amerigo|FINANCIAL CENTER|m|c|white/navy/red
 bank|*|Loyalty Trust|CONVENIENT-ISH BANKING|m|c|green/white/white
@@ -108,15 +108,15 @@ checks|*|CHECK CASHING|BILLS · MONEY ORDERS · WIRE|a|n|yellow/red/blue
 checks|*|Crown Heights Of Cash|PAYDAY · BILLS|a|b|blue/yellow/yellow
 pawn|*|PAWN|WE BUY GOLD · DIAMONDS|a|n|yellow/black/red
 pawn|*|Uncle Three Balls Loans|INSTANT CASH|s|n|black/yellow/red
-phone|*|T-Minus Mobile|UNLIMITED-ISH|m|c|magenta/white/white
-phone|*|T-Minus Mobile|UNLIMITED-ISH|m|c|magenta/white/white
-phone|*|Horizon Wireless|CAN YOU HEAR US|m|c|white/red/black
+phone|*|Two Bars Mobile|ON A GOOD DAY|m|c|purple/white/white
+phone|*|Two Bars Mobile|ON A GOOD DAY|m|c|purple/white/white
+phone|*|Who's This Wireless|NEW PHONE|m|c|white/blue/black
 phone|*|Ma Bell's Kid|WIRELESS|m|c|white/blue/blue
 phone|*|Cracked Screen Rescue|PHONES FIXED|c|b|blue/white/yellow
 phone|*|WIRELESS|UNLOCK · REPAIR · SIM|a|b|orange/white/black
 electronics|*|Crazy Freddy's|PRICES CERTIFIABLE|a|b|red/yellow/white
 electronics|mid tsq|Fifth Avenue Camera & Video|TAX FREE-ISH|a|n|yellow/red/blue
-electronics|*|B & Aitch|PHOTO · AUDIO|b|c|darkgreen/white/yellow
+electronics|*|Shutter & Tripod|PHOTO · AUDIO|b|c|darkgreen/white/yellow
 electronics|can|Canal Hi-Fi Kingdom|SPEAKERS · PARTS|c|p|red/white/yellow
 appliance|*|New Deal Appliance|AC · FRIDGE · STOVE|c|b|blue/yellow/yellow
 print|*|COPIES · PRINT · SHIP|PASSPORT PHOTOS|a|b|blue/white/yellow
