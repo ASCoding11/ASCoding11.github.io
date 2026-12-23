@@ -39,7 +39,7 @@
     if (qm) name = qm[1];
     if (!Q[name]) name = RP.touch ? 'low' : 'medium';
     R.qname = name; R.q = Q[name];
-    var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: !!RP.test });
+    var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !R.q.post, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: !!RP.test });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding;

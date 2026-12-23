@@ -314,9 +314,11 @@
     };
     m.defines.SUN_PART = 'fSun'; m.defines.CITY_N = 'vec3(-vD.w, 0.0, vD.z)';
     var d = F.depth = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide });
-    d.customProgramCacheKey = function () { return 'gb-facade-dep'; };
-    d.onBeforeCompile = function (s) { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VHEAD).replace('#include <begin_vertex>', VBASE + '\n' + VPOS).replace('#include <beginnormal_vertex>', ''); };
+    d.customProgramCacheKey = function () { return 'gb-facade-dep'; }; F.first = new T.MeshBasicMaterial({ side: T.DoubleSide, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2, fog: false }); F.first.customProgramCacheKey = function () { return 'gb-facade-first'; };
+    F.first.onBeforeCompile = d.onBeforeCompile = function (s) { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VHEAD).replace('#include <begin_vertex>', VBASE + '\n' + VPOS).replace('#include <beginnormal_vertex>', ''); };
   };
+  // (the walls are drawn twice: first only how far away they are, which costs next to nothing, so that the long shader runs once a pixel
+  // and never for a wall that another one hides: a fifth to a third off the whole frame, tests/light-cost.js)
   // a mesh of walls: buf from the worker, 32 bytes each
   F.mesh = function (buf, box) {
     var g = new T.InstancedBufferGeometry(), n = buf.byteLength / 32; g.index = F.quad.index; g.setAttribute('position', F.quad.attributes.position); g.instanceCount = n;
@@ -324,6 +326,9 @@
     g.setAttribute('aSeg', new T.InterleavedBufferAttribute(i16, 4, 0)); g.setAttribute('aY', new T.InterleavedBufferAttribute(u16, 4, 4)); g.setAttribute('aS', new T.InterleavedBufferAttribute(u8, 4, 16));
     g.setAttribute('aF', new T.InterleavedBufferAttribute(u8, 4, 20)); g.setAttribute('aU', new T.InterleavedBufferAttribute(u16, 2, 12)); g.setAttribute('aE', new T.InterleavedBufferAttribute(u8, 4, 28));
     g.boundingBox = box; g.boundingSphere = box.getBoundingSphere(new T.Sphere());
-    var m = new T.Mesh(g, F.mat); m.customDepthMaterial = F.depth; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'walls'; return m;
+    var m = new T.Mesh(g, F.mat); m.customDepthMaterial = F.depth; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'walls';
+    if (box.max.x - box.min.x > 400) return m;   // (the far-off city, far.js: behind the tiles near you, which have hidden it already)
+    var f = new T.Mesh(g, F.first); f.matrixAutoUpdate = false; f.renderOrder = -5; f.name = 'walls first'; m.add(f);
+    return m;
   };
 })();
