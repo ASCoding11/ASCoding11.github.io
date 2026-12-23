@@ -92,7 +92,7 @@
     ] });
 
   // ------------------------------------------------------------------ 3: good until Tuesday
-  var BLOCK = { x: -690, z: -2662 }, GAP = 2.3, SWEEP = 90, RED = '#8c3b32';
+  var BLOCK = { x: -690, z: -2662 }, GAP = 2.8, SWEEP = 90, RED = '#8c3b32';
   function slot(f) { var c = K.curb(BLOCK); return { x: c.x + Math.sin(c.yaw) * f, y: c.y, z: c.z + Math.cos(c.yaw) * f, yaw: c.yaw }; }
   function lane(f, r) { var c = slot(f); return { x: c.x + Math.cos(c.yaw) * r, y: c.y, z: c.z - Math.sin(c.yaw) * r, yaw: c.yaw }; }
   function long(v) { return v.ty && v.ty.len || 4.4; }
@@ -115,7 +115,7 @@
         check: function (mm, dt) {
           var v = mm.cars.hers, s = slot(mm.at), dx = v.pos.x - s.x, dz = v.pos.z - s.z, a = Math.sin(s.yaw), c = Math.cos(s.yaw), f = dx * a + dz * c, r = Math.abs(dx * c - dz * a), w = Math.abs(Math.sin(v.yaw - s.yaw)), l = K.jolt(mm, dt);
           mm.left -= dt; K.meter('Until the sweeper', Math.max(0, mm.left / SWEEP), mm.left < 25); if (mm.left < 25) K.once(mm, 'late'); if (l) { mm.taps++; K.bark('tap'); } if (mm.left < SWEEP - 26) K.once(mm, 'talk1');
-          var still = K.speed() < 0.3, inside = Math.abs(f) < GAP / 2 + 0.35 && r < 0.55; if (still && inside && w > 0.13 && !T.busy()) K.bark('crooked'); mm.ok = still && inside && w < 0.13 && K.in(v) ? mm.ok + dt : 0; return mm.ok > 0.8;
+          var still = K.speed() < 0.3, inside = Math.abs(f) < GAP / 2 + 0.35 && r < 0.7; if (still && inside && w > 0.17 && !T.busy()) K.bark('crooked'); mm.ok = still && inside && w < 0.17 && K.in(v) ? mm.ok + dt : 0; return mm.ok > 0.8;
         },
         fail: function (mm) { return mm.left < 0 ? 'The sweeper has been. So has somebody from New Jersey' : mm.cars.hers && mm.cars.hers.dead ? 'Alma still has the space. She no longer has the car' : null; } },
       { id: 'end', text: '', at: null, enter: function (mm) { K.meter(null); K.halt(mm.cars.hers); K.lock(true); T.hush(); delete T.as.alma; K.face(K.person(mm, 'alma', on(slot(mm.at + 1), 0, 2.6))); K.say(mm, 'end', { then: function () { mm.over = true; } }); }, check: function (mm) { if (!mm.over) return false; K.lock(false); return true; } }
