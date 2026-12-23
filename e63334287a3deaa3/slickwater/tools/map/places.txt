@@ -419,3 +419,11 @@ washingtonArch|p||Arco de Washington|Once some artists climbed up and declared t
 woolworth|t||Edificio Woolworth|Paid for in cash, with coins from the five-and-dime.|Pagado al contado, con monedas de las tiendas de baratijas.
 worldTrade|t||One World Trade Center|1,776 feet to the tip. The number is no accident.|541 metros hasta la punta: 1.776 pies. El número no es casual.
 liberty|o||Estatua de la Libertad|She stands on her island, green since about 1920.|Está en su isla, verde desde hacia 1920.
+# not in known.json: two more columns say where (x | z, metres)
+musicHall|e|The Great Music Hall|El Gran Music Hall|Neon round the corner since 1932. Inside, a ceiling like a sunset.|Neón que da la vuelta a la esquina desde 1932. Dentro, un techo como un atardecer.|318|-430
+columbus|o|Columbus Monument|Monumento a Colón|All distances from New York are measured from this column.|Todas las distancias a Nueva York se miden desde esta columna.|-278|-1138
+mcgraw|w|The Blue-Green Tower|La Torre Verde Azulada|It fades into the sky toward the top. That was the idea, in 1931.|Hacia arriba se pierde en el cielo. Esa era la idea, en 1931.|-421|280
+bushTower|w|Bush Tower|Torre Bush|Thirty floors, fifty feet wide.|Treinta pisos y quince metros de ancho.|158|267
+park432|h|432 Park Avenue||Square, white and very thin. Two floors in every dozen are left open for the wind.|Cuadrada, blanca y delgadísima. Cada doce pisos, dos quedan abiertos para el viento.|812|-921
+restaurantRow|f|Restaurant Row|La calle de los restaurantes|One block, a kitchen in every house. Dinner is over by eight, when the curtain goes up.|Una cuadra, una cocina en cada casa. A las ocho ya cenaron todos: sube el telón.|-370|-87
+tallShip|r|The tall ship|El velero alto|Three masts, iron hull. She isn't going anywhere.|Tres mástiles y casco de hierro. Ya no va a ninguna parte.|1556|5834

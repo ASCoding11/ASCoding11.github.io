@@ -23,12 +23,23 @@
  * What it does to the street: the screens within 100 m are gathered in groups of 16 m, and every group lights the ground, the people
  * and the cars before it in the colour of what is on just now (RP.Night.spot). No advert flashes: changes take half a second or more.
  *
+ * For the light: RP.Screens.lights, up to 32 of { x, y, z, nx, nz, w, h, r, g, b } (middle, the way it faces, metres, linear colour times
+ * brightness): the big screens within 170 m that face you, the ones that matter most first; brought up to date four times a second. The
+ * objects are used again and again: read them, do not keep them.
+ *
+ * For a mission (words in English; their Spanish stands in the mission's own js/es file):
+ *   RP.Screens.say(text, seconds)      the running lines say only this (20 s); say('') stops it
+ *   RP.Screens.news(text)              one more headline among the others, until the page is left; what is to stay goes into NEWS below
+ *   RP.Screens.show(what, seconds, o)  every advert gives way to this one picture (12 s): an id of tools/screens/ads.json, or words of your
+ *                                      own, in o.c on o.c2 (white on night blue); show(null) stops it
+ *   RP.Screens.last()                  the newest headline, as it is written
+ *
  * The story shows up here: NEWS below follows RP.save.story, and after some missions an advert of its own joins every screen's round.
  */
 (function () {
   'use strict';
   var T = THREE, S = RP.Screens = { list: [], groups: [], on: 0, tris: 0 }, M = RP.ScreenMap, R = RP.R;
-  var KIND = { ad: 0, news: 1, stocks: 1, sign: 2, bulbs: 3, glow: 4, shops: 5, poster: 7, rim: 8 }, NW = 8, MAXS = 1024, TICK = M.layers, ROW = 64, NEWSROWS = 14;
+  var KIND = { ad: 0, news: 1, stocks: 1, sign: 2, bulbs: 3, glow: 4, shops: 5, poster: 7, rim: 8 }, NW = 8, MAXS = 1536, TICK = M.layers, ROW = 64, NEWSROWS = 14;
   var LISTS = S.LISTS = {
     big: ['fizz', 'express', 'nimbus', 'kerb', 'pigeon', 'burger', 'band', 'goat'],
     big2: ['band', 'hush', 'tide', 'toys', 'fluff', 'air', 'gloss', 'donut'],
@@ -101,7 +112,7 @@
   var VP = 'int si = int(aI + 0.5); vA = texelFetch(tSd, ivec2(0, si), 0); vB = texelFetch(tSd, ivec2(1, si), 0); vC = texelFetch(tSd, ivec2(4, si), 0); vD = texelFetch(tSd, ivec2(5, si), 0); vE = texelFetch(tSd, ivec2(6, si), 0); vF = texelFetch(tSd, ivec2(7, si), 0).xy; vQ = uv; vNo = normal; if (vA.z > 4.5 && vA.z < 5.5) vE.x = aI;' +
     ' if (vA.z < 0.5 || vA.z > 6.5) { float p = uT / vB.x + vA.w * 7.0, i = floor(p); int n = int(vB.z), a = int(mod(i, vB.z)), b = int(mod(i + 1.0, vB.z)); vE = vec4(texelFetch(tSd, ivec2(2 + a / 4, si), 0)[a % 4], texelFetch(tSd, ivec2(2 + b / 4, si), 0)[b % 4], fract(p), i); }';
   var FH = [
-    'uniform highp sampler2D tSd; uniform sampler2D tSigns; uniform highp sampler2D tAd; uniform highp sampler2DArray tSc; uniform float uT; uniform float uHas; uniform vec4 uGl; flat varying vec4 vA; flat varying vec4 vB; flat varying vec4 vC; flat varying vec4 vD; flat varying vec4 vE; flat varying vec2 vF; varying vec2 vQ; varying vec3 vNo;',
+    'uniform highp sampler2D tSd; uniform sampler2D tSigns; uniform highp sampler2D tAd; uniform highp sampler2DArray tSc; uniform float uT; uniform float uHas; uniform vec4 uGl; uniform vec4 uShow; flat varying vec4 vA; flat varying vec4 vB; flat varying vec4 vC; flat varying vec4 vD; flat varying vec4 vE; flat varying vec2 vF; varying vec2 vQ; varying vec3 vNo;',
     'vec3 scE; vec3 scD; float scR;',
     'float sh(float n){ return fract(sin(n * 127.1) * 43758.5453); }',
     // a piece of the sheets: q 0..1 over a box of b texels (of 2048), g: how q changes from pixel to pixel
@@ -126,6 +137,7 @@
     '}',
     // one advert on a screen (or a panel of it) r times as wide as high; t: 0..1 of its time, s: seconds
     'vec3 advert(int id, vec2 q, float r, float t, float s, vec4 g, float sd, vec2 fc){',
+    '  if (id > 999) { bool bent = fc.y < 0.95; vec2 z = vec2(min(bent ? fc.y : 1.0, 2.0 / r), 0.0); z.y = z.x * r * 0.5; vec2 e = (q - vec2(bent ? fc.x : 0.5, 0.5)) / z + 0.5; return sheet(vec3(' + TICK.toFixed(1) + ', 0.0, 1152.0), vec2(1024.0, 512.0), clamp(e, vec2(0.0), vec2(1.0)), vec4(g.xy / z, g.zw / z)).rgb; }',
     '  vec4 a0 = texelFetch(tAd, ivec2(0, id), 0), a1 = texelFetch(tAd, ivec2(1, id), 0), aw = texelFetch(tAd, ivec2(5, id), 0); vec3 gr = a0.rgb, c;',
     '  float np = a0.w; vec2 pc = vec2(0.5), pz = vec2(1.0), wc, wz; float fade = 0.0; bool flip = fract(sd * 5.0 + float(id) * 0.5) > 0.5;',
     '  if (r < 0.8) { float hw = min(r * 0.47, 0.42); pz.y = 1.0 - hw * 0.8; pc.y = 1.0 - pz.y * 0.5; wz = vec2(min(0.94, hw * 2.0 / r), 0.0); wz.y = wz.x * r * 0.5; wc = vec2(0.5, max(hw * 0.5, wz.y * 0.55)); fade = smoothstep(1.0 - pz.y + 0.14, 1.0 - pz.y, q.y); }',
@@ -146,8 +158,9 @@
     '    int id = int(vE.x + 0.5); float t = vE.z, s = t * vB.x;',
     // the change: the next one comes in over the last 0.7 seconds
     '    float d = clamp((s - vB.x + 0.7) / 0.7, 0.0, 1.0); float edge = 0.0; if (d > 0.0 && vB.z > 1.5) { float w = sh(vE.w + vA.w * 9.0), x = w < 0.3 ? q.x : w < 0.55 ? 1.0 - q.y : w < 0.75 ? abs(q.x - 0.5) * 2.0 : sh(dot(floor(q * vec2(12.0 * r, 12.0)), vec2(1.0, 57.0)) + vE.w); d = d * d * (3.0 - 2.0 * d); if (x < d * 1.02) { id = int(vE.y + 0.5); t = 0.0; s = 0.0; } }',
+    '    if (kind < 0.5 && uShow.y > 0.0 && (vQ.x + vQ.y * 0.25) / 1.25 < uShow.y * 1.01) { id = int(uShow.x + 0.5); t = uShow.z; s = uShow.w; }',
     '    if (kind > 6.5) { t = 0.5; s = 0.0; } vec2 fc = vC.y > 0.01 && vC.y < 0.99 ? vC.xy : vec2(0.5, 1.0);',
-    '    vec3 c = uHas > 0.5 ? advert(id, q, r, t, s, g, vA.w, fc) : texelFetch(tAd, ivec2(0, id), 0).rgb * 0.9 + 0.05;',
+    '    vec3 c = uHas > 0.5 ? advert(id, q, r, t, s, g, vA.w, fc) : (id > 999 ? vec3(0.05, 0.08, 0.2) : texelFetch(tAd, ivec2(0, id), 0).rgb * 0.9 + 0.05);',
     '    if (kind > 6.5) { scD = c * 0.8; scR = 0.4; scE = c * k * uNightK * 0.55; }',
     '    else { float led = smoothstep(0.010, 0.003, px); if (led > 0.0) { vec2 f = fract(m * 62.5) - 0.5; c *= mix(1.0, 1.45 * smoothstep(0.5, 0.25, length(f)), led); } scE = c * k * lamp * mix(0.55, 1.0, face); scD = vec3(0.02) + c * 0.05; }',
     '  } else if (kind < 1.5) {',
@@ -157,7 +170,7 @@
     '    if (uHas < 0.5) c = vec4(0.35, 0.2, 0.05, 1.0); float dots = mix(1.0, 1.6 * smoothstep(0.52, 0.30, length(f)), near); scE = c.rgb * dots * k * lamp * 1.25 + vec3(0.02, 0.012, 0.004) * dots * lamp; scD = vec3(0.015);',
     '  } else if (kind < 2.5) {',
     '    vec4 c = uHas > 0.5 ? sheet(vE.xyz, vF, q, g) : vec4(0.4, 0.3, 0.2, 1.0); if (vC.w > 0.5) { if (c.a < 0.5) discard; } c.rgb /= max(c.a, 0.02); if (vF.y > 200.0 && vC.w < 0.5) c.rgb = mix(vC.rgb, c.rgb, c.a); scD = c.rgb * 0.75; scR = 0.35; scE = c.rgb * k * (0.10 + 0.75 * uNightK);',
-    '    if (vE.x > ' + (TICK - 0.5).toFixed(1) + ') { scE = c.rgb * k * lamp * 1.2; scD = vec3(0.015); }',
+    '    if (vE.x > ' + (TICK - 0.5).toFixed(1) + ' && vE.z < 1660.0) { scE = c.rgb * k * lamp * 1.2; scD = vec3(0.015); }',
     '  } else if (kind < 3.5) {',
     '    float b = vB.w, w = px / b; vec2 f = fract(m / b) - 0.5, id = floor(m / b); float ph = fract((id.x + id.y) / 3.0 - floor(uT * 5.0) / 3.0), on = 0.45 + 0.55 * step(ph, 0.4), l = length(f), bulb = mix(smoothstep(0.30, 0.16, l), 0.22, smoothstep(0.35, 0.9, w)), halo = mix(exp(-l * l * 9.0), 0.3, smoothstep(0.35, 0.9, w)); on = mix(on, 0.67, smoothstep(0.5, 1.2, w));',
     '    scD = mix(vC.rgb, vec3(0.75, 0.70, 0.6), bulb); scR = 0.35; scE = (vec3(1.0, 0.78, 0.42) * bulb * 2.6 + vC.rgb * vec3(1.0, 0.75, 0.42) * halo * 1.1) * on * k * mix(0.25, 1.0, uNightK);',
@@ -166,7 +179,7 @@
     '  else { scD = vec3(0.022, 0.023, 0.026); scR = 0.5; }',
     '  diffuseColor.rgb = scD;',
     '}'].join('\n');
-  var Un = S.U = { tSd: { value: null }, tAd: { value: null }, tSc: { value: null }, uT: { value: 0 }, uHas: { value: 0 }, uGl: { value: new T.Vector4(0.95, 1.35, 0, 0) }, uNightK: RP.Facade.U.uNight }, sdA, adA, mesh, cv, cx;
+  var Un = S.U = { tSd: { value: null }, tAd: { value: null }, tSc: { value: null }, uT: { value: 0 }, uHas: { value: 0 }, uShow: { value: new T.Vector4() }, uGl: { value: new T.Vector4(0.95, 1.35, 0, 0) }, uNightK: RP.Facade.U.uNight }, sdA, adA, mesh, cv, cx;
   function material() {
     var hi = R.qname === 'high', lo = R.qname === 'low', m = new T.MeshStandardMaterial({ roughness: 0.5, metalness: 0 }); m.defines = { STANDARD: '', MIRROR_N: hi ? 7 : lo ? 0 : 5, MIRROR_K: hi ? '1.75' : '2.1' }; m.customProgramCacheKey = function () { return 'gb-screens'; };
     m.onBeforeCompile = function (s) {
@@ -181,33 +194,56 @@
     a.set([s.c.r, s.c.g, s.c.b, s.cut, s.c2.r, s.c2.g, s.c2.b, s.rows || 0, at[0], at[1], at[2], 0, at[3], at[4], 0, 0], o + 16);
   }
 
+  // ------------------------------------------------------------------ what a mission has to say
+  var saying = null, extra = [], shown = null, CARD = 18, CARDH = 8;
+  S.say = function (text, sec) { saying = text ? { t: String(text), end: now + (sec || 20) } : null; if (state === 2) words(); };
+  S.news = function (text) { if (!text) return; extra.unshift(String(text)); extra.length = Math.min(3, extra.length); if (state === 2) words(); };
+  S.last = function () { if (extra.length) return extra[0]; var d = (RP.save && RP.save.story || {}).done || {}, l = ''; S.NEWS.forEach(function (n) { if (n[0] && d[n[0]]) l = n[1]; }); return l; };
+  S.show = function (what, sec, o) {
+    if (!what) { if (shown) shown.end = Math.min(shown.end, now); return; } o = o || {}; var id = adOf[what], c;
+    if (id == null) { c = RP.col(o.c2 || '#0a1a44'); shown = { words: String(what), c: o.c || '#ffffff', c2: o.c2 || '#0a1a44', avg: [c.r * 1.2 + 0.12, c.g * 1.2 + 0.12, c.b * 1.2 + 0.12] }; id = 1000; } else shown = { avg: M.ads[id].avg };
+    shown.id = id; shown.t0 = now; shown.end = now + (sec || 12); if (state === 2) words();
+  };
+  function showing() {   // it wipes in and out over 0.8 seconds
+    var u = Un.uShow.value; if (!shown) { u.y = 0; return; } var a = Math.min(1, (now - shown.t0) / 0.8), b = 1 - (now - shown.end) / 0.8; if (b <= 0) { shown = null; u.y = 0; return; } u.x = shown.id; u.y = Math.min(a, b); u.z = Math.min(1, (now - shown.t0) / Math.max(1, shown.end - shown.t0)); u.w = now - shown.t0;
+  }
+
   // ------------------------------------------------------------------ the pictures
   var state = 0, tex = null, SIZE = 1024, queue = [];
   function withTex(fn) { var r = R.renderer, gl = r.getContext(); r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(tex).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); fn(gl); r.state.unbindTexture(); }
   function load() {
     state = 1; SIZE = R.qname === 'high' ? 2048 : R.qname === 'low' ? 1024 : 1536; tex = new T.DataArrayTexture(null, SIZE, SIZE, TICK + 1); tex.format = T.RGBAFormat; tex.type = T.UnsignedByteType; tex.wrapS = tex.wrapT = T.ClampToEdgeWrapping; tex.minFilter = T.LinearMipmapLinearFilter; tex.magFilter = T.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = R.aniso || 4; tex.encoding = T.sRGBEncoding; tex.source.dataReady = false; tex.needsUpdate = true; R.renderer.initTexture(tex);
-    var mine = tex, B = 8, h = SIZE / B, opt = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }, left = TICK, base = 'assets/screens/';
+    var mine = tex, B = 8, h = SIZE / B, opt = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }, left = TICK + (M.more ? 1 : 0), base = 'assets/screens/', done = function () { if (--left) return; queue.push(function () { if (tex !== mine) return; words(true); withTex(function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); Un.tSc.value = tex; Un.uHas.value = 1; state = 2; }); }, lost = function (e) { console.warn('screens', e); if (tex === mine) drop(); state = -1; };
     for (var l = 0; l < TICK; l++) (function (l) {
-      fetch(base + l + '.webp?v=1').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE, resizeQuality: 'high' }, opt)); }).then(function (im) {
-        for (var i = 0; i < B; i++) (function (i) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); band(gl, im, l, i * h, h); }); if (i === B - 1 && !--left) queue.push(function () { if (tex !== mine) return; words(true); withTex(function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); Un.tSc.value = tex; Un.uHas.value = 1; state = 2; }); }); })(i);
-      }).catch(function (e) { console.warn('screens ' + l, e); if (tex === mine) drop(); state = -1; });
+      fetch(base + l + '.webp?v=2').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE, resizeQuality: 'high' }, opt)); }).then(function (im) {
+        for (var i = 0; i < B; i++) (function (i) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); band(gl, im, l, i * h, h); }); if (i === B - 1) done(); }); })(i);
+      }).catch(lost);
     })(l);
+    // (more signs, in the foot of the words' layer)
+    if (M.more) fetch(base + 'more.webp?v=2').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE * 384 / 2048, resizeQuality: 'high' }, opt)); }).then(function (im) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, SIZE * 1664 / 2048, TICK, SIZE, SIZE * 384 / 2048, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); }); done(); }); }).catch(lost);
   }
   function band(gl, im, l, y, h) { gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, y, l, SIZE, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); }
   function drop() { queue.length = 0; if (tex) tex.dispose(); tex = null; Un.tSc.value = blank; Un.uHas.value = 0; state = 0; }
   // the lines of words, drawn on a sheet of their own
   var said = '', clock = '', blank;
-  function headlines() { var d = (RP.save && RP.save.story || {}).done || {}, a = [], b = []; S.NEWS.forEach(function (n) { if (!n[0]) a.push(n[1]); else if (d[n[0]]) b.push(n[1]); }); b = b.slice(-3).reverse(); var o = []; a.forEach(function (x, i) { if (b.length && i % 3 === 0) o.push(b[(i / 3) % b.length]); o.push(x); }); return o; }
+  function headlines() { if (saying) return [saying.t]; var d = (RP.save && RP.save.story || {}).done || {}, a = [], b = []; S.NEWS.forEach(function (n) { if (!n[0]) a.push(n[1]); else if (d[n[0]]) b.push(n[1]); }); b = extra.concat(b.slice(-3).reverse()); var o = []; a.forEach(function (x, i) { if (b.length && i % 3 === 0) o.push(b[(i / 3) % b.length]); o.push(x); }); return o; }
   function words(all) {
-    if (!cv) { cv = document.createElement('canvas'); cv.width = 2048; cv.height = 18 * ROW; cx = cv.getContext('2d', { willReadFrequently: true }); }
+    if (!cv) { cv = document.createElement('canvas'); cv.width = 2048; cv.height = (CARD + CARDH) * ROW; cx = cv.getContext('2d', { willReadFrequently: true }); }
     var H = headlines().map(function (h) { return RP.t(h); }), key = H.join('|') + RP.t('SUNDAY'), t = Math.floor(RP.Clock.h * 60), hh = Math.floor(t / 60) % 24, ck = (hh % 12 || 12) + ':' + ('0' + t % 60).slice(-2) + (hh < 12 ? ' AM' : ' PM'), W = 2048, i, x, r;
     cx.textBaseline = 'alphabetic';
-    var line = function (row, rows, parts) {   // [colour, words] one after another, over and over, to fill the rows
-      cx.fillStyle = '#000'; cx.fillRect(0, row * ROW, W, rows * ROW); cx.font = 'bold 54px "Arial Narrow", "Liberation Sans Narrow", Arial, "Liberation Sans", sans-serif'; var tot = 0, w = parts.map(function (p) { var q = cx.measureText(p[1]).width; tot += q; return q; }), n = Math.max(1, Math.floor(rows * W / tot)), pad = (rows * W - n * tot) / (n * parts.length); x = 0;
+    var line = function (row, rows, parts) {   // [colour, words] one after another, over and over, to fill the rows; what is too much for them is left out, two by two (words and what follows them)
+      cx.fillStyle = '#000'; cx.fillRect(0, row * ROW, W, rows * ROW); cx.font = 'bold 54px "Arial Narrow", "Liberation Sans Narrow", Arial, "Liberation Sans", sans-serif'; var tot = 0, w = parts.map(function (p) { var q = cx.measureText(p[1]).width; tot += q; return q; }), n, pad; while (tot > rows * W && parts.length > 2) { parts = parts.slice(0, -2); tot -= w[parts.length] + w[parts.length + 1]; } n = Math.max(1, Math.floor(rows * W / tot)), pad = Math.max(0, (rows * W - n * tot) / (n * parts.length)); x = 0;
       for (r = 0; r < n * parts.length; r++) { var p = parts[r % parts.length], ww = w[r % parts.length]; cx.fillStyle = p[0]; for (i = Math.floor(x / W); i <= Math.floor((x + ww) / W) && i < rows; i++) { cx.save(); cx.beginPath(); cx.rect(0, (row + i) * ROW, W, ROW); cx.clip(); cx.fillText(p[1], x - i * W, (row + i) * ROW + 51); cx.restore(); } x += ww + pad; }
     };
     if (all || key !== said) { said = key; var a = []; H.forEach(function (h, i) { a.push([i & 1 ? '#ffd9a0' : '#ffb030', h], ['#ff5a2a', '   ●   ']); }); line(0, NEWSROWS, a); var b = []; S.STOCKS.split('   ').forEach(function (s) { if (!s) return; b.push(['#fff0d0', s.replace(/ [+-].*/, ' ')], [/ -/.test(s) ? '#ff5040' : '#50ff80', s.replace(/.* ([+-])/, '$1') + '     ']); }); line(NEWSROWS, 2, b); up(0, 16); }
     if (all || ck !== clock) { clock = ck; cx.fillStyle = '#000'; cx.fillRect(0, 17 * ROW, W, ROW); cx.font = 'bold 56px "Arial Narrow", Arial, "Liberation Sans", sans-serif'; cx.textAlign = 'center'; cx.fillStyle = '#ffb030'; cx.fillText(ck, 256, 17 * ROW + 52); cx.fillStyle = '#e8f4ff'; cx.fillText(Math.round(RP.Weather && RP.Weather.rain > 0.1 ? 58 : 66 - Math.abs(hh - 15) * 0.9) + '°F', 896, 17 * ROW + 52); cx.textAlign = 'left'; up(17, 1); }
+    if (shown && shown.words && (all || !shown.drawn)) { shown.drawn = 1; card(RP.t(shown.words), shown.c, shown.c2); }
+  }
+  // words of a mission as a picture, 1024 x 512, as large as they fit
+  function card(text, c, c2) {
+    var w = text.split(/\s+/), y0 = CARD * ROW, size, lines, i, fit = function (z) { cx.font = 'bold ' + z + 'px "Arial Narrow", "Liberation Sans Narrow", Arial, "Liberation Sans", sans-serif'; lines = ['']; for (i = 0; i < w.length; i++) { var l = lines[lines.length - 1], n = l ? l + ' ' + w[i] : w[i]; if (l && cx.measureText(n).width > 960) lines.push(w[i]); else lines[lines.length - 1] = n; } return lines.length * z * 1.08 < 470 && lines.every(function (l) { return cx.measureText(l).width <= 960; }); };
+    for (size = 230; size > 40 && !fit(size); size -= 8);
+    cx.fillStyle = c2; cx.fillRect(0, y0, 2048, CARDH * ROW); cx.fillStyle = c; cx.textAlign = 'center'; cx.textBaseline = 'middle'; lines.forEach(function (l, i) { cx.fillText(l, 512, y0 + 256 + (i - (lines.length - 1) / 2) * size * 1.08); }); cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; up(CARD, CARDH);
   }
   function up(row, n) { var k = SIZE / 2048, c = document.createElement('canvas'), h = n * ROW * k; c.width = SIZE; c.height = h; var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(cv, 0, row * ROW, 2048, n * ROW, 0, 0, SIZE, h); withTex(function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, row * ROW * k, TICK, SIZE, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, c); if (state === 2) gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); }
 
@@ -223,7 +259,7 @@
     S.groups = Object.keys(G).map(function (k) { var g = G[k]; g.x /= g.a; g.z /= g.a; g.y = Math.max(4, g.y / g.a); g.r = Math.max(14, Math.min(40, 12 + Math.sqrt(g.a) * 1.25)); g.k = Math.min(1.9, Math.sqrt(g.a) * 0.085); if (g.wide) { g.r = 62; g.k = Math.min(1.1, Math.sqrt(g.a) * 0.018); g.s.sort(function (a, b) { return b[1] - a[1]; }); g.s.length = Math.min(8, g.s.length); g.a = g.s.reduce(function (t, q) { return t + q[1]; }, 0); } g.s.forEach(function (q) { q[1] /= g.a; }); return g; });
   }
   S.colour = function (s, t, o) {   // what a screen shines just now
-    if (s.kind === 0) { var p = t / s.t + s.seed * 7, a = M.ads[s.ads[Math.floor(p) % s.ads.length]]; o[0] = a.avg[0]; o[1] = a.avg[1]; o[2] = a.avg[2]; } else if (s.kind === 1) { o[0] = 0.75; o[1] = 0.42; o[2] = 0.12; } else if (s.kind === 5) { o[0] = 1; o[1] = 0.86; o[2] = 0.7; } else if (s.kind === 4) { o[0] = s.c.r; o[1] = s.c.g; o[2] = s.c.b; } else { o[0] = 1; o[1] = 0.74; o[2] = 0.42; } return o;
+    if (s.kind === 0 && shown && Un.uShow.value.y > 0.5) { o[0] = shown.avg[0]; o[1] = shown.avg[1]; o[2] = shown.avg[2]; } else if (s.kind === 0) { var p = t / s.t + s.seed * 7, a = M.ads[s.ads[Math.floor(p) % s.ads.length]]; o[0] = a.avg[0]; o[1] = a.avg[1]; o[2] = a.avg[2]; } else if (s.kind === 1) { o[0] = 0.75; o[1] = 0.42; o[2] = 0.12; } else if (s.kind === 5) { o[0] = 1; o[1] = 0.86; o[2] = 0.7; } else if (s.kind === 4) { o[0] = s.c.r; o[1] = s.c.g; o[2] = s.c.b; } else { o[0] = 1; o[1] = 0.74; o[2] = 0.42; } return o;
   };
   var _c = [0, 0, 0];
   function shine(dt) {
@@ -236,6 +272,15 @@
     }
   }
   S.pour = 1.8;
+  // the big ones round you, for js/city/light.js
+  var big = null, pool = [], near = []; S.lights = [];
+  function lights() {
+    if (!big) big = S.list.filter(function (s) { return s.x != null && (s.kind === 0 || s.kind === 4 || s.kind === 1 || s.kind === 2 && !s.cut) && s.w * s.h > (s.kind === 0 ? 14 : 24); });
+    var f = R.camera.position, i, o; near.length = 0;
+    for (i = 0; i < big.length; i++) { var s = big[i], dx = f.x - s.x, dy = f.y - (s.y0 + s.y1) / 2, dz = f.z - s.z, d2 = dx * dx + dy * dy + dz * dz, c = dx * s.nx + dz * s.nz; if (dx * dx + dz * dz > 28900 || c < -4) { s.lc = null; continue; } s.lw = s.w * s.h * s.k * (0.25 + 0.75 * Math.max(0, c) / Math.sqrt(d2 + 1)) / (d2 + 200); near.push(s); }
+    near.sort(function (a, b) { return b.lw - a.lw; }); S.lights.length = Math.min(32, near.length); var g = 0.95 + 0.4 * (RP.Night.k || 0);
+    for (i = 0; i < S.lights.length; i++) { s = near[i]; o = S.lights[i] = pool[i] || (pool[i] = {}); S.colour(s, now, _c); var l = s.lc, m = s.k * g, j; if (!l) l = s.lc = [_c[0] * m, _c[1] * m, _c[2] * m]; else for (j = 0; j < 3; j++) l[j] += (_c[j] * m - l[j]) * 0.6; o.x = s.x; o.y = (s.y0 + s.y1) / 2; o.z = s.z; o.nx = s.nx; o.nz = s.nz; o.w = s.w; o.h = s.h; o.r = l[0]; o.g = l[1]; o.b = l[2]; }
+  }
 
   // ------------------------------------------------------------------ in the game
   function story() { var d = (RP.save && RP.save.story || {}).done || {}, add = []; for (var k in S.JOIN) if (d[k]) add.push(adOf[S.JOIN[k]]); var key = add.join(); if (key === S.told) return; S.told = key; S.list.forEach(function (s) { if (s.kind !== 0 || !s.ids || s.o.own) return; s.ads = s.ids.slice(); add.forEach(function (a, i) { if (s.ads.length < NW) s.ads.push(a); else s.ads[(s.i + i * 3) % NW] = a; }); fill(s); }); Un.tSd.value.needsUpdate = true; }
@@ -251,7 +296,7 @@
   };
   S.frame = function (dt) {
     if (!mesh) return; var f = RP.G.focus || R.camera.position, d = Math.hypot(f.x, f.z), t = performance.now();
-    now += Math.min(0.1, dt || 0.016); if (now > 86400) now -= 86400; Un.uT.value = now;
+    now += Math.min(0.1, dt || 0.016); if (now > 86400) now -= 86400; Un.uT.value = now; showing(); if (saying && now > saying.end) { saying = null; if (state === 2) words(); } if (d > 1000) S.lights.length = 0; else if (R.frame % 15 === 3) lights();
     if (state === 0 && d < 1400) load(); else if (state === 2 && d > 2000 || state === 1 && d > 2200) drop(); if (state === -1 && d > 2000) state = 0;
     if (queue.length) { do queue.shift()(); while (queue.length && (RP.CityLight.now || performance.now() - t < 1.5)); }
     if (state === 2 && R.frame % 60 === 7) { words(); story(); } if (d < 1200) shine(dt || 0.016); if (S.ball && RP.Night.k > 0.05) RP.Night.glow(S.ball[0], S.ball[1], S.ball[2], 5, 0.75 + 0.25 * Math.sin(now * 0.7), 0.8, 1);

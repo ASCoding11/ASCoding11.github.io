@@ -3,7 +3,7 @@
 The recordings themselves are not in the repo (3 GB). credits/sound.md lists where each came from and get.py fetches them again.
 Each pack is a function; `one` takes a named moment, `many` finds the cleanest separate hits in a longer take.
 """
-import sys, os, json, glob, zlib, numpy as np
+import sys, os, json, glob, zlib, functools, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cut import *
 D = sys.argv[1].rstrip('/') + '/'; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/sound')
@@ -184,7 +184,99 @@ def cars():
         y = np.sin(2 * np.pi * ph); y = np.tanh(3 * y + .4); y = np.tile(y, 3)[:, None]; y = filt(filt(y, 'bandpass', (600, 3100), 2), 'highpass', 450, 1); y = y[n:2 * n]; p.add(name, level(wrap(y), -18, -2, .4), n / SR)
     siren('siren.wail', 4.6, 1, 640, 1420, .42); siren('siren.yelp', .34, 8, 680, 1380, .5)
     return p
-PACKS = dict(cars=cars, guns=guns, tails=tails, hits=hits_, foley=foley, city=city, **BEDS)
+def ring(f, dec, dur=None, seed=1):
+    """something small that rings: [Hz, loudness] of its parts, how long each lasts"""
+    n = int((dur or dec * 5) * SR); k = np.arange(n) / SR; r = np.random.default_rng(seed); y = sum(g * np.sin(2 * np.pi * h * k + r.random() * 6) * np.exp(-k / (dec * (f[0][0] / h) ** .6)) for h, g in f); y[:40] *= np.linspace(0, 1, 40); return y[:, None]
+def air(dur, lo, hi, up, down, seed=1):
+    """compressed air: noise in a band with a rise and a fall"""
+    n = int(dur * SR); k = np.arange(n) / SR; y = filt(np.random.default_rng(seed).standard_normal((n, 1)), 'bandpass', (lo, hi)); return y * (np.minimum(1, k / up) * np.exp(-np.maximum(0, k - up) / down))[:, None]
+def lay2(dur, *parts):
+    y = np.zeros((int(dur * SR), 1))
+    for w, at, g in parts: k = int(at * SR); m = min(len(w), len(y) - k); y[k:k + m] += w[:m] / np.abs(w).max() * g
+    return y
+def places(which):
+    """what single places sound like: recordings made there where there are any (the Williamsburg Bridge, the Library's fountain, Sixth Avenue's), others where not.
+    Four packs, so that only what is near has to be loaded: bridge, bells, water, town (js/citysound.js NEED says who needs which)"""
+    P4 = {k: Pack(k, 1, '64k' if k in ('bridge', 'bells') else '80k') for k in ('bridge', 'bells', 'water', 'town')}; HOME = dict(fountain='water', falls='water', lapping='water', gull='water', ferry='water', creak='water', halyard='water', bell='bells', peal='bells', train='bridge')
+    class p: add = staticmethod(lambda name, y, n=0: P4[which].add(name, y, n))
+    U = 'usc2/'; W = U + 'SSE_Library_'
+    mine = lambda name: HOME.get(name.split('.')[0], 'town') == which
+    def go(name, q, t, dur, lufs=-24, cross=1.2, **o):
+        if not mine(name): return
+        z, n = loop(ops(load(src(q)), dict(dict(hp=60), **o)), t, dur, cross); p.add(name, level(z, lufs, -2, 3), n)
+    def cut(name, q, t, dur, lufs=-18, fi=.02, fo=.4, **o): mine(name) and p.add(name, level(ops(take(load(src(q)), t, dur, fi, fo), dict(dict(hp=60), **o)), lufs, -1.5, .4))
+    go('fountain', NY + '56099*/*', 45, 13, hp=250); go('falls', NY + '58234*/*', 240, 12, hp=60); go('steam', W + 'WATER/STEAM*Steam_or_air*', 4, 6, hp=300); go('lapping', U + 'GOLD_TAPE_53*/G54-04*', 62, 15, hp=70)
+    # trains on the bridge overhead, from the pavement under the Williamsburg Bridge and from its path
+    B = NY + '39183*/*'; cut('train.bridge', B, 239, 32, -17, 4, 9); cut('train.bridge', B, 72, 36, -17, 6, 11);
+    A_ = U + 'GOLD_TAPE_19*/'; C = U + 'Red_Library_Bells*/'
+    for t in (8.7, 13.7, 22.7, 26.7): cut('bell', A_ + 'G19-15*', t, 4.4, -16, .004, 2.6, hp=90)
+    for t in (10.0, 24.0): cut('bell.small', A_ + 'G20-07*', t, 3.6, -17, .01, 2, hp=140)
+    cut('peal', C + 'R28-05*', 3, 21, -19, 2, 8, hp=120)
+    G = U + 'Red_Library_Animals_Birds/'; [cut('gull', G + q, t, d, -19, .02, .3, hp=700) for q, t, d in (('R01-71*', 1.4, 1.6), ('R01-71*', 3.4, 1.7), ('R04-46*', 1.4, 1.7), ('R04-48*', 5.4, 2.0), ('R04-48*', 7.9, 5.0))]
+    H = W + 'HORNS/*LA_Harbor*'; cut('ferry', H, 33.7, 3.6, -13, .05, .6, hp=80, pitch=.8); cut('ferry', H, 37.8, 3.2, -13, .05, .6, hp=80, pitch=.8)
+    go('hoof', U + 'GOLD_TAPE_38*/G38-10*', 40, 14, hp=90)
+    K_ = W + 'AMBIENCE/*playground*'; [cut('kids', K_, t, 8, -22, 1.2, 2.5, hp=200) for t in (22, 52, 80, 122)]
+    cut('creak', W + 'BOATS/*against_dock*', 1.4, 7, -21, .3, 1.5); [cut('creak', NY + '66536*/*', t, 5, -21, .8, 1.8) for t in (10, 34)]
+    R_ = U + 'Red_Library_Machines_1/R09-32*'; cut('rolldown', R_, 15.4, 8, -17, .02, 1); cut('rolldown', R_, 40, 9.5, -17, .3, .8)
+    # wire rope against a hollow mast; the ticking post at a crossing; a bus that lets itself down to the kerb
+    r = np.random.default_rng(11)
+    for j in range(3 if which == 'water' else 0): p.add('halyard', level(lay2(2.6, *[(ring([(1130 * (1 + .02 * j), 1), (2740, .5), (4310, .3), (6120, .15)], .16, seed=i), .1 + i * .33 + r.random() * .13, .4 + r.random() * .6) for i in range(5 + j)]), -21, -2, .2))
+    if which != 'town': return P4[which]
+    # a loose cover under a wheel: two knocks, the second as the back wheels go over
+    x = load(src('dc/METAL_IMPACT*Clang_03*')); t = hits(x, 1, .5)[0]; c = ops(take(x, t, .5, .001, .35), dict(pitch=.62, lp=2600)); c2 = pitch(c, 1.09)
+    for d in (.19, .27): p.add('manhole', level(lay2(.9, (c, 0, 1), (c2, d, .7), (c, d + .06, .2)), -17, -1.5, .1))
+    tock = lambda f: ring([(f, 1), (f * 2.7, .4)], .006, .06)
+    z = lay2(1.0, *[(tock(880), i / 8 + .004, 1) for i in range(8)]); p.add('walk.tick', level(np.concatenate([z[-5292:], z, z[:5292]]), -22, -2, .3), 1.0)
+    k = np.arange(int(.16 * SR)) / SR; bp = (np.sin(2 * np.pi * 1480 * k) * np.minimum(1, np.minimum(k, .16 - k) / .006))[:, None]
+    p.add('kneel', level(lay2(4.2, (air(.7, 900, 7000, .02, .16, 2), 0, .8), (bp, .55, .3), (bp, .95, .3), (bp, 1.35, .3), (bp, 1.75, .3), (air(2.6, 500, 5200, .25, .7, 3), .7, 1), (air(.3, 1500, 8000, .01, .05, 4), 3.4, .5)), -18, -2, .3))
+    # chess in the park: a weighted piece on a stone table, and the palm on the clock
+    for j in range(4): f = 420 + 90 * j; p.add('chess', level(lay2(.5, (ring([(f, 1), (f * 2.3, .6), (f * 4.1, .35)], .018, .14, j), 0, 1), (air(.05, 1200, 6000, .001, .008, j), 0, .5), (ring([(1900, 1), (3300, .6)], .008, .06, j), .24 + .03 * j, .5), (air(.05, 700, 3000, .001, .012, j + 9), .24 + .03 * j, .6)), -21, -2, .1))
+    # the drummers on upturned buckets in Times Square: our own eight bars, played with sticks on pails, a cajon and a tin
+    import band as Bd
+    Bd.INST = os.path.join(D, '../inst'); s = Bd.Song(116, .1, 4, .004); L = int(8 * 4 * 60 / 116 * SR); x = load(src('dc/METAL_IMPACT*Big_Metal_Pail*'), 2); pail = []
+    for t in hits(x, 4, .3): y = take(x, t, .3, .001, .25); pail.append(filt(y / np.abs(y).max(), 'highpass', 300))
+    for i in range(4): Bd._c[('pail', i)] = pail[i % len(pail)]
+    for b in range(16):
+        m = b % 8; s.beat('a', b, 'cajon', ['x..x..x...x..x..', 'x..x..x...x.xx..'][m % 2], .95); s.beat('b', b, 'snareR', '....x..o.o..x..o' if m not in (3, 7) else 'xoxxoxxoxoxxxxXX' if m == 7 else '....x..o.oxox.xx', .55, .3); s.beat('c', b, 'stick', 'xoxoxoxoxoxoxoxo', .4, -.4); s.beat('d', b, 'pail', '..x...x...x...x.' if m < 4 else 'x.oxo.x.x.oxo.x.', .42, -.2)
+        m in (3, 7) and s.beat('e', b, 'tomR', '........x.x.....', .7); m in (5, 7) and s.beat('e', b, 'tomL', '............x.xx', .8)
+    y = s.mix(dict(a=dict(db=-12, rev=.1), b=dict(db=-15, rev=.1), c=dict(db=-21, rev=.05), d=dict(db=-19, rev=.1), e=dict(db=-15, rev=.1)), -20, room=(.6, .5), length=2 * L / SR + .3).mean(1, keepdims=True); q = int(.12 * SR); p.add('buckets', level(y[L - q:2 * L + q], -20, -2, 3), L / SR)
+    # the car wash: a hose, and wet bristles going round
+    z, n = loop(ops(load(src(W + 'WATER/SPRAY*Fire_Hose*')), dict(hp=350)), 8, 8, 1); br, n2 = loop(ops(load(src(U + 'Red_Library_Foley*/R18-29*')), dict(hp=200)), 5, 8, 1); a = 1 + .55 * np.sin(2 * np.pi * np.arange(len(z)) / SR * 2)[:, None]; m = min(len(z), len(br)); y = z[:m] / np.abs(z).max() + br[:m] / np.abs(br).max() * a[:m] * .35; p.add('wash', level(y, -20, -2, 3), 8)
+    return P4[which]
+def things():
+    """small things people use: pages, a dripping pipe, a turnstile, a lift, locks, a phone, a radio set, a jeweller's glass case, an old alarm bell"""
+    p = Pack('things', 1, '96k'); U = 'usc2/'; W = U + 'SSE_Library_'; r = np.random.default_rng(21)
+    def put(name, y, lufs, win=.1): p.add(name, level(y, lufs, -1.5, win))
+    for j in range(4):   # a page turned: paper is a rush of small creases, louder as it goes over
+        n = int((.42 + .08 * j) * SR); k = np.arange(n) / n; c = np.convolve(r.random(n) ** 60, np.exp(-np.arange(300) / 60), 'same'); w = r.standard_normal(n) * (.25 + c / c.max()) * np.sin(np.pi * k) ** 1.4 * (1 + .8 * (np.abs(k - .62) < .07)); put('page', filt(w[:, None], 'bandpass', (1300, 7500)), -27)
+    for j in range(4): n = int(.12 * SR); k = np.arange(n) / SR; f = (820 + 190 * j) * (1 + 5 * k); put('drip', (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-k / .018) * np.minimum(1, k / .001))[:, None], -24)
+    many(p, 'chair', 'usc_doors/G31-10*', 2, .5, -26, hp=160, lp=3500)
+    # a turnstile: the beep, the bolt, the arm going round
+    bp = lambda f, d: (lambda k: (np.sin(2 * np.pi * f * k) * np.minimum(1, np.minimum(k, d - k) / .004))[:, None])(np.arange(int(d * SR)) / SR)
+    x = load(src('dc/METAL_IMPACT*Clang_01*')); cl = ops(take(x, hits(x, 1, .3)[0], .3, .001, .25), dict(lp=2600, hp=150)); put('turnstile', lay2(.95, (bp(1170, .11), 0, .3), (cl, .26, .9), (pitch(cl, 1.5), .42, .35), (pitch(cl, .8), .56, .7)), -21); put('swipe.bad', lay2(.6, (bp(930, .09), 0, .3), (bp(930, .09), .2, .3)), -24)
+    # three notes before somebody speaks over the hall's loudspeakers (nobody does)
+    put('chime', lay2(3.4, *[(ring([(f, 1), (f * 2, .35), (f * 3.01, .12)], .7, 2.2, i), i * .42, 1) for i, f in enumerate((783.99, 622.25, 698.46))]), -22, .4)
+    x = load(src(W + 'BELLS/*Glass_bell*')); t = hits(x, 1, 1.6, a=8)[0]; put('lift.ding', take(ops(x, dict(hp=300)), t, 1.7, .001, 1.1), -21); one(p, 'lift.doors', 'dc/MACHINES_ELEV*', [5.6, 9.6], 2.6, -22, .1, .8, hp=60)
+    many(p, 'pick', U + 'Red_Library_Doors/R09-44*', 5, .2, -27, gap=.3, hp=900); one(p, 'pick.open', U + 'Red_Library_Doors/R09-43*', 1.0, .9, -19, .002, .3, hp=90)
+    g = load(src('dc/GLASS*Shotglass*')); c = load(src('dc/GLASS*Coca_Cola*')); a = take(g, hits(g, 1, 1)[0], 1.0); b = take(c, hits(c, 1, 1)[0], 1.1); put('case.break', lay2(1.8, (pitch(a, .72), 0, 1), (pitch(b, 1.25), .012, .8), (pitch(a, 1.35), .35, .22), (pitch(b, 1.7), .62, .12)), -13)
+    z, n = loop(ops(load(src(W + 'ALARMS/*Old_style*')), dict(hp=180)), 1.6, 2.2, .4); p.add('alarm.bell', level(z, -16, -2, 1), n)
+    # a telephone that shivers on a table, one that has a message, and one that takes a picture
+    k = np.arange(int(.34 * SR)) / SR; m = np.sign(np.sin(2 * np.pi * 172 * k)) * .4 + np.sin(2 * np.pi * 344 * k) * .5; bz = filt((m * (1 + .4 * r.standard_normal(len(k))) * np.minimum(1, np.minimum(k / .03, (.34 - k) / .05)))[:, None], 'bandpass', (140, 2600)); put('phone.buzz', lay2(1.0, (bz, 0, 1), (bz, .48, 1)), -25)
+    put('phone.msg', lay2(.9, (ring([(1046.5, 1), (2093, .2), (4186, .06)], .13, .5), 0, .8), (ring([(1568, 1), (3136, .2)], .17, .7), .11, 1)), -25)
+    put('shutter', lay2(.3, (air(.03, 1800, 9000, .0008, .005, 5), 0, 1), (ring([(2100, 1), (3400, .6)], .006, .05), .002, .5), (air(.04, 900, 6000, .0008, .009, 6), .075, .8), (ring([(1300, 1), (2600, .4)], .008, .06), .077, .5)), -20)
+    for j in range(2): put('squelch', filt(air(.24 + .1 * j, 500, 3200, .003, .5, 7 + j) * np.linspace(1, .5, int((.24 + .1 * j) * SR))[:, None], 'highpass', 420), -25)
+    for j in range(3): n = int(1.1 * SR); y = r.standard_normal(n) * (.12 + (np.convolve(r.random(n) > .9992, np.exp(-np.arange(500) / 90), 'same') > .2) * r.random(n)); put('crackle', filt(take(y[:, None], 0, 1.1, .02, .3), 'bandpass', (500, 3300)), -29)
+    k = np.arange(int(3.12 * SR)) / SR; y = sum(g * np.sin(2 * np.pi * h * k) for h, g in ((120, 1), (240, .5), (360, .55), (600, .3), (1080, .2), (2040, .08))) * (1 + .05 * np.sin(2 * np.pi * 2 * k)); put('tube', y[:, None], -30, 1); p.i['tube'][0].append(2.5)      # a fluorescent tube that hums (goes round)
+    return p
+def rotor():
+    """a helicopter close by, the same from far off (only the blades' beat gets that far), and what you hear in the seat: the beat through the floor and the turbine's whine"""
+    p = Pack('rotor', 1, '80k'); Q = 'usc2/SSE_Library_AIRCRAFT/*hover*'; x = load(src(Q)); f = lambda name, y, t, d, lufs: (lambda z, n: p.add(name, level(z, lufs, -2, 1), n))(*loop(y, t, d, 1))
+    f('rotor.near', ops(x, dict(hp=40, low=(110, 3))), 41, 10, -18); f('rotor.far', ops(x, dict(hp=35, lp=420, low=(90, 5))), 24, 7, -20)
+    y = ops(load(src('usc_heli/G36-05*')), dict(hp=35, lp=900, low=(80, 4))); z, n = loop(y, 18, 10, 1); k = np.arange(len(z)) / SR; w = sum(g * np.sin(2 * np.pi * h * k + .15 * np.sin(2 * np.pi * .5 * k + h)) for h, g in ((1240, 1), (1870, .4), (2480, .5), (3720, .22), (5210, .1))); w = w[:, None] * .035 * np.abs(z).max(); p.add('rotor.in', level(z + w, -20, -2, 1), n)
+    r = np.random.default_rng(5)
+    for j in range(4): n = int(.7 * SR); k = np.arange(n) / SR; th = np.sin(2 * np.pi * np.cumsum(62 + 60 * np.exp(-k / .05)) / SR) * np.exp(-k / .11); sp = filt(r.standard_normal((n, 1)), 'bandpass', (500, 5500))[:, 0] * np.minimum(1, k / .03) * np.exp(-k / .16); p.add('hull', level((th * (.8 + .1 * j) + sp * .5)[:, None], -16, -1.5, .1))
+    return p
+PACKS = dict(**{k: functools.partial(places, k) for k in ('bridge', 'bells', 'water', 'town')}, rotor=rotor, things=things, cars=cars, guns=guns, tails=tails, hits=hits_, foley=foley, city=city, **BEDS)
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); ix = os.path.join(OUT, 'index.json'); X = json.load(open(ix)) if os.path.exists(ix) else {}
     for k in sys.argv[2:] or PACKS:

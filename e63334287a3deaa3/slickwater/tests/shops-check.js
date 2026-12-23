@@ -1,0 +1,34 @@
+/*
+ * Are the shops in order (js/city/shopfront.js, js/city/shops.js)? About a minute, with a server on the repo's root at PORT (8971):
+ *
+ *   node tests/shops-check.js [low|medium|high] [place ...]     a place: "Mott St & Bayard St, up, left, 14, 0" (as in fly.html)
+ *
+ * At each place it looks at everything the shops put out around it: every thing has a model, none stands in the road, a tree or a stoop, no two in one
+ * another, every sign has a picture on the sheets and hangs over the sidewalk, not the road; the fronts of the shop list are found again on the
+ * buildings; the pictures for the windows are there; and what RP.Shops.frame costs. It ends with "all good" or the list of what isn't.
+ */
+const { chromium } = require('playwright'); const Q = process.argv[2] || 'low';
+const PLACES = process.argv.length > 3 ? process.argv.slice(3) : ['Mott St & Bayard St, up, left, 14, 0', 'Orchard St & Rivington St, up, left, 14, 0', '8 Av & W 45 St, up, left, 14, 0', 'Mulberry St & Hester St, up, right, 14, 0', 'Lexington Av & E 28 St, up, left, 14, 0', 'W 28 St & 7 Av, east, left, 70, 0', 'Gansevoort St & Washington St, east, left, 14, 3'];
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 320, height: 200 } }), bad = [];
+  p.on('console', m => { if ((m.type() === 'error' || m.type() === 'warning') && !/GL Driver Message|GPU stall/.test(m.text())) bad.push(m.text().slice(0, 600)); }); p.on('pageerror', e => bad.push('PAGE ' + String(e.stack || e).slice(0, 600)));
+  await p.goto(`http://127.0.0.1:${process.env.PORT || 8971}/e63334287a3deaa3/slickwater/tests/fly.html?test=1&q=${Q}&reach=160&h=15&at=${encodeURIComponent(PLACES[0])}`);
+  await p.waitForFunction(() => window.RP && RP.Shops && RP.Shops.frame && RP.sys, null, { timeout: 60000 });
+  for (const at of PLACES) {
+    await p.waitForFunction(() => window.__go && RP.Roads && RP.Roads.N && RP.Roads.N.length, null, { timeout: 60000 }); await p.evaluate(a => window.__go({ at: a }), at);
+    try { await p.waitForFunction(() => window.__ready && !RP.Shops.busy() && RP.Shopfront.U.tWin.value, null, { timeout: 90000, polling: 300 }); } catch (e) { bad.push(at + ': not ready'); }
+    const r = await p.evaluate(() => {
+      const O = RP.Shops, S = RP.Shopfront, C = RP.City, P = RP.Pool, bad = [], n = { things: 0, signs: 0, fronts: 0 }, all = [], h = S.head();
+      for (const k in O.sets) {
+        const o = O.sets[k], t = o.t; n.fronts += t.fronts.length; n.shops = (n.shops || 0) + t.fronts.reduce((a, f) => a + f.shops.filter(s => s.k > 2).length, 0);
+        for (const q of o.th) { n.things++; if (P.id[q.m] == null) bad.push('no model ' + q.m); if (/lantern|steel|pole/.test(q.m)) continue; const back = q.a > 3 ? -0.4 : 0.5, v = C.kind(q.x + Math.sin(q.yaw) * back, q.z + Math.cos(q.yaw) * back); if (v !== 1 && v !== 3 && v !== 6) bad.push(q.m + ' on ground ' + v + ' at ' + q.x.toFixed(1) + ',' + q.z.toFixed(1)); if (q.b && q.m !== 'bike') all.push([q.x + Math.sin(q.yaw) * (q.b[3] || 0), q.z + Math.cos(q.yaw) * (q.b[3] || 0), Math.min(q.b[0], 0.6), q.m]); }
+        const s = o.signs || []; for (let i = 0; i < s.length; i += 20) { n.signs++; for (let j = 0; j < 20; j++) if (!isFinite(s[i + j])) { bad.push('a sign with NaN, number ' + j); break; } if (s[i + 1] < 2.1 && s[i + 7] < 2) bad.push('a sign at head height, ' + s[i + 1].toFixed(2) + ' at ' + s[i].toFixed(1) + ',' + s[i + 2].toFixed(1)); if (s[i + 10] > 5 || s[i + 8] >= 1 || s[i + 9] >= 1) bad.push('a sign off the sheets'); if (s[i + 7] === 1 && C.kind(s[i], s[i + 2]) === 0) bad.push('a sign over the road at ' + s[i].toFixed(1) + ',' + s[i + 2].toFixed(1)); }
+      }
+      for (let i = 0; i < all.length; i++) for (let j = 0; j < i; j++) if (Math.hypot(all[i][0] - all[j][0], all[i][1] - all[j][1]) < (all[i][2] + all[j][2]) * 0.8) bad.push(all[i][3] + ' in ' + all[j][3] + ' at ' + all[i][0].toFixed(1) + ',' + all[i][1].toFixed(1));
+      const e = P.eyeU.value, T = []; for (let i = 0; i < 40; i++) { e.x += 5; const a = performance.now(); O.frame(); T.push(performance.now() - a); } e.x -= 200; O.frame(); T.sort((a, b) => a - b);
+      return { n, bad: bad.slice(0, 12), count: bad.length, walk: 'walking 5 m a frame: middle ' + T[20].toFixed(2) + ' ms, worst ' + T[39].toFixed(2) + ' ms', shown: O.shown };
+    });
+    console.log((r.count ? 'BAD ' : 'ok  ') + at + ' ' + JSON.stringify(r.n) + ', ' + r.shown + ' signs drawn, ' + r.walk); if (r.count) bad.push(at + ': ' + r.count + '\n   ' + r.bad.join('\n   '));
+  }
+  await b.close(); console.log(bad.length ? 'NOT GOOD\n' + [...new Set(bad)].join('\n') : 'all good'); process.exit(bad.length ? 1 : 0);
+})();

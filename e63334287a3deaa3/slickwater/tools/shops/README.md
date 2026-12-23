@@ -1,0 +1,30 @@
+# Which shops stand where
+
+`build.py` makes `assets/city/shops.bin`: for every building front of the city its shops in order, each with a kind, a width and one of our own signs. The game reads it in
+`js/city/shopfront.js` (the start of that file says how the bytes become pictures on the walls).
+
+**Only the kind, the place and the size of a shop come from the data. No name does.** Names are ours: `tools/signs/names*.txt`.
+
+1. Put the open data in `<work>/dl/` (outside the repo; it is untrusted, so run Python with `-I` on it):
+   - `store.json`: Storefronts Reported Vacant or Not (NYC Open Data `92iy-9c3n`), Manhattan, the last three years
+   - `rest.json`: Restaurant Inspection Results (NYC Open Data `43nn-pn8j`), Manhattan, one row for each restaurant
+   - `ovt.json`: Overture Maps places (theme places, CDLA-Permissive 2.0) in Manhattan's box
+2. `python3 -B tools/shops/fronts.py <work>` finds every front that looks at a street in the game's own tiles (`fronts.json`). Run it again when the tiles change.
+3. `node tools/signs/make.js <work>/signs` (it also writes `signs.json`, which build.py needs), then `python3 -I tools/signs/pack.py <work>/signs assets/tex`.
+4. `python3 -B tools/shops/build.py <work> [part of a street's name]` writes the file; with a street it also prints that street, front by front.
+
+`kinds.py` says which words in the data mean which kind, which look a kind has, how wide shops are and what is usual in each neighbourhood.
+Needs numpy and pyproj. If the tiles are made again, fronts are matched by where they stand, so most shops stay; a front that moved more than a metre and a half shows
+a street floor without shops until steps 2 and 4 are run again.
+
+What the data can't tell: the register's column for the kind of business is scrambled (its "educational services" are shops), so it is only used for how many shops a lot has and
+which are empty; the kind comes from the restaurant list and Overture. Where nothing is known, a front that has a shop gets what is usual there.
+
+## The goods in the windows
+
+`windows.py` models 44 shop displays in code (no outside models, pictures or brands), renders them with Blender's Cycles and packs them:
+
+    python -I tools/shops/windows.py <work>/win [numbers ...]      # needs bpy, numpy, pillow; about 12 s a picture, DRY=1 only builds them
+    python -I tools/shops/windows.py <work>/win pack assets/tex    # windows.webp, windows.low.webp
+
+A picture is 3 m by 1.5; its number is the `display` of KINDS in `js/city/shopfront.js`, whose `S.WINDOW` puts it behind the glass. Check the lot with `node tests/shops-check.js`.

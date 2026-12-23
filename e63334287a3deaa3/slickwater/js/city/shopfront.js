@@ -1,45 +1,296 @@
 /*
- * The street floor of every ordinary building (RP.Shopfront): shop windows with their signs, house doors, lobbies, loading doors.
+ * The street floor of every ordinary building (RP.Shopfront): shops with their signs, house doors, lobbies, loading doors.
  *
- * It is the middle of the walls' shader (js/city/facade.js puts GLSL in where its main says GROUNDFLOOR), worked out per pixel in metres:
- *   in    u along the wall (m), y above the street, L the wall's length, gh height of the street floor, shop (is it a shop front), base (the style's
+ * Which shops: assets/city/shops.bin (tools/shops/build.py) has for every front of the city its shops in order, each with a look (KINDS), a width and
+ * one of our signs (tools/signs). S.load reads it into one small picture, tShop. When a tile comes in, S.tile finds its fronts again (a run of
+ * walls in one line, by where its middle is) and gives each wall two numbers, aShop: where the front's shops begin in that picture, and how many cells
+ * of about a metre and a half it has. A front that isn't found gets a street floor without shops.
+ *
+ *   tShop, 1024 wide: first the cells, a texel each [shop low, shop high, cells back to the shop's first, its cells], then the shops, 8 texels each (PACK)
+ *   tWin: 44 pictures of goods for the windows (tools/shops/windows.py), one for each `display`
+ *   tSigns: six sheets of distances to the edge of a letter (tools/signs/pack.py), so the letters stay sharp and can be lit, raised or made of neon
+ *
+ *   S.of(t)            a tile's fronts as this file sees them, for whatever else hangs there (shops.js, fronts.js, night.js):
+ *                      [{ x z: its left end from the tile's middle, dx dz: along it to the right, nx nz: out of it, L, gh, b, areas: [2], shops: [{ u, w, k: KINDS row, s: sign - 1, ... }], ups }]
+ *   S.open(k, r)       is a shop open now (k: its KINDS row, r: its own number, 0 to 1)
+ *   S.at(t, i)         the front of wall i of a tile, or null
+ *
+ * The rest is the middle of the walls' shader (js/city/facade.js puts GLSL in where its main says GROUNDFLOOR), worked out per pixel in metres:
+ *   in    u along the wall (m), y above the street, L the wall's length, gh height of the street floor, shop (is this a shop), sA (its cell), base (the style's
  *         street floor without shops), si style, seed, cW cT cD the building's wall, trim and dark colours, w the size of a pixel, v the way to the eye,
  *         sn the way to the sun, uHr the hour (night.js)
  *   out   wall, fRough, nt (relief), fMetal, fSun, fOcc, fEmi, wGlass and cGlass (glass and what is behind it), f0
  */
 (function () {
   'use strict';
-  var S = RP.Shopfront = {};
-  S.SIGNS = 'assets/tex/signs.webp?v=1';   // the shop signs, four across and 32 down (tools/signs); alpha: how much of it lights up at night
-  // which room (tools/tex/rooms.py) goes with which sign (tools/signs), four a row from the top: a letter for each, a = 0
-  S.TRADE = 'kacm tmkf jbtp cjcr lfma jakt kbcp aekj dkfk cmnj hpam kdkc ttpf mcaj skde nijf mnaj tlcf krld sqmf rhnt lfnl gjka njkd mcsn tjmc akgq aiko ckji kpte hsjm nkaj';
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 2;
+  // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
+  S.KINDS = [
+    'none a 0-24 d 0 - 0',
+    'door a 0-24 d 0 - 0',
+    'lobby GHIJ 0-24 l 0 - 0',
+    'garage m 0-24 c 0 - 0',
+    'empty o 0-0 aap 0 - 1',
+    'deli mj 0-24,6-24,6-25,7-23 aaxxo 1 28 3',
+    'pizza ad 10-26,11-24,11-23 axap 2 0 4',
+    'cafe af 7-19,7-20,6.5-21 pmai 3 1 2',
+    'diner bcd 0-24,6-25,7-23 aapx 3 28 1',
+    'bakery al 7-20,7-19,8-21 apax 4 25 4',
+    'bar bdgh 12-28,16-28,15-26 pppmr 5 7 3',
+    'rest cdab 11-24,12-23,17-24 rrpmia 5 8 2',
+    'chinese cia 10-23,11-24,10-22 axxa 6 23 4',
+    'korean cif 11-27,11-24,0-24 axma 6 23 2',
+    'sushi afc 12-23,12-24,17-23 pmrp 5 23 3',
+    'fast afi 8-22,10-23,10-24,7-21 aaaxm 3 24 3',
+    'roast ci 9-21,9-20 xxa 7 23 6',
+    'produce m 7-20,7-21,0-24 oox 8 - 9',
+    'fish m 8-19,8-18 oxo 9 12 9',
+    'butcher mi 8-19,7-18 axo 10 - 7',
+    'sweets faj 11-23,12-24,11-22 aapm 11 11 3',
+    'juice fj 8-20,8-21 aam 8 - 3',
+    'super m 7-24,0-24,7-23 aaxa 12 28 3',
+    'gourmet mlj 9-20,8-21 ppia 13 - 3',
+    'pharmacy kj 0-24,8-22,8-21 aaaa 14 21 2',
+    'bank gGk 9-18,9-17 bbag 0 29 0',
+    'nails nr 10-20,10-19.5 aaxa 15 - 5',
+    'hair nrl 10-20,9-19 apax 15 2 5',
+    'barber dn 9-20,9-19 papa 15 2 5',
+    'spa or 10-22,10-21 apx 0 - 4',
+    'laundry mk 7-22,6-23,0-24 axa 16 - 4',
+    'cleaner mj 7-19,7.5-18.5 axax 17 - 5',
+    'tailor jp 9-18.5,10-19 pxap 18 18 7',
+    'florist jl 8-20,7-18,9-19 opp 19 13 6',
+    'hardware mpj 8-19,8.5-18.5 xpxa 20 3 7',
+    'liquor mk 10-23,11-24,9-22 axpa 21 8 6',
+    'phone k 10-20,10-21 aaxx 22 - 7',
+    'clothes nj 10-20,10-21,11-19 aaxi 23 31 6',
+    'boutique nor 11-19,10-19,11-20 igmg 24 - 2',
+    'shoes nk 10-20,11-19 aipa 25 4 5',
+    'jewelry kn 10-18,9.5-17.5,10-19 axsa 26 19 8',
+    'optician kn 10-19,10-20 apma 27 6 4',
+    'gym os 6-23,5.5-22,0-24 agma 28 - 1',
+    'books jl 10-21,11-20,10-19 ppip 29 14 4',
+    'toys jn 10-20,11-19 apx 30 - 4',
+    'souvenir j 9-24,9-23,8-25 xoxa 31 30 5',
+    'electronics k 10-20,9-21 aaxx 22 - 7',
+    'furniture lnh 10-19,11-19 iaga 32 - 3',
+    'gallery qo 10-18,11-18 ggig 33 - 1',
+    'hotel HIE 0-24 slsm 0 - 0',
+    'office kGo 9-18,9-19,8-20 aaga 34 - 3',
+    'school or 8-17,8-18 ahha 34 - 1',
+    'clinic Go 9-18,8-19 aaga 34 5 2',
+    'church Hr 0-0,9-13 hh 0 - 0',
+    'fabric jm 9-18,9-17.5 xaxp 35 18 8',
+    'wholesale jm 9-18,9-17 xxax 31 - 9',
+    'lighting l 10-18,9.5-18 xaxa 36 - 7',
+    'supply mp 9-17,8.5-17.5 xoxa 37 - 8',
+    'tattoo gf 12-24,12-22 pmap 0 - 5',
+    'smoke km 10-26,9-24 aax 38 - 5',
+    'pets jm 9-20,10-19 apa 30 17 4',
+    'theatre Id 12-23.5,18-23 ttm 0 - 0',
+    'cosmetics ko 10-21,10-20 agim 39 - 3',
+    'leather j 10-19,10-18.5 xoxa 40 - 8',
+    'music jd 11-21,12-20 ppxa 41 15 5',
+    'antiques lh 11-18,12-18 ppi 42 - 5',
+    'sports mj 10-20,10-19 aapi 43 27 5',
+    'dollar m 9-21,9-20 xxao 31 - 6',
+    'herbs jm 9-19,9-20 xax 44 - 7',
+    'vintage jl 12-20,11-20 ppxi 40 22 5'
+  ].map(function (l) { var p = l.split(' '), n = function (c) { return c > 'Z' ? c.charCodeAt(0) - 97 : c.charCodeAt(0) - 65 + 26; }; return { name: p[0], rooms: p[1].split('').map(n), hours: p[2].split(',').map(function (h) { return h.split('-').map(Number); }), fronts: p[3], disp: +p[4], icon: p[5] === '-' ? 255 : +p[5], gate: +p[6] / 10 }; });
+  S.K = {}; S.KINDS.forEach(function (k, i) { S.K[k.name] = i; k.i = i; });
+  // pier signH kick pane transom mode what · the frames' colours · the front's own colours (-: the building's trim)
+  // mode: 0 a board from end to end, 1 a board as long as the words, 2 letters on the front itself, 3 words on the glass · what: 1 no glass (a market's open front), 2 panels under the windows, 4 a door cell, 8 a lobby, 16 a car entrance, 32 columns, 64 a theatre
+  var FRONTS = {
+    a: '.10 .78 .42 1.65 2.55 0 0 | alu alu dark bronze | dark grey alu', x: '.13 .95 .58 1.45 0 0 0 | alu alu dark | dark brown grey', p: '.24 .62 .74 1.15 2.45 0 2 | own own black | darkgreen maroon navy black teal red cream brown darkgreen black',
+    i: '.44 .72 .36 2.30 2.95 1 34 | own black | cream white grey black sage navy', g: '.34 .80 .04 2.90 0 2 0 | dark alu | -', s: '.72 .62 .50 2.40 0 2 0 | brass bronze | -', m: '.14 .58 .42 .98 2.40 0 0 | black black | black black dark',
+    o: '.12 .82 .00 9 0 0 1 | alu alu | dark grey', b: '.80 .80 .46 2.30 2.60 2 0 | bronze alu brass | -', r: '.22 .58 .40 .92 2.35 0 2 | own black brass | maroon black navy darkgreen brown red cream', l: '.50 .55 .00 1.30 2.60 2 8 | brass alu bronze black | -',
+    d: '.10 0 0 9 0 2 4 | own | black darkgreen maroon brown grey', c: '.30 .85 0 9 0 0 16 | alu | yellow white grey', h: '.45 .60 .90 1.60 2.60 1 2 | brown darkgreen | -', t: '.30 .95 .00 1.40 2.50 0 72 | brass black | black maroon'
+  };
+  var COL = S.COL = { red: 'b81c22', maroon: '5e1420', white: 'f4f1ea', cream: 'efe3c6', black: '111112', gold: 'd9b25a', green: '16803c', darkgreen: '15392b', seagreen: '1f8a7a', navy: '15264a', blue: '1c57b0', teal: '0f6d72', yellow: 'ffcf1a', mustard: 'c9952a', orange: 'ee6b1c', pink: 'f29cba', purple: '5b2a86', magenta: 'd0217e', lilac: 'd6c3ea', lime: '9ed32f', mint: 'bfe3cf', sage: '9fb09a', brown: '57351f', grey: '7f8387', silver: 'c9ccce', alu: '9a9da0', dark: '232527', bronze: '4a3a2a', brass: 'a8823c' };
+  function hex(n) { var v = parseInt(COL[n] || n, 16); return [v >> 16, v >> 8 & 255, v & 255]; }
+  for (var fk in FRONTS) { var q = FRONTS[fk].split(' | '); FRONTS[fk] = { p: q[0].split(' ').map(Number), frame: q[1].split(' '), own: q[2].split(' ') }; }
+  S.FRONTS = FRONTS;
+  var POSH = 'fifth mad soho nolita trib meat gram vil'.split(' '), FINE = { cafe: 'ipm', bakery: 'pip', rest: 'rirm', clothes: 'gigs', boutique: 'gsig', shoes: 'gisg', jewelry: 'ssps', cosmetics: 'gisg', furniture: 'igi', sweets: 'pim', bank: 'bs', optician: 'pim', gourmet: 'pip', bar: 'prpm', books: 'pip', office: 'gab', nails: 'ap', hair: 'pig' };   // (the same looks on dearer streets)
+  var ANY = [['red', 'white'], ['yellow', 'red'], ['blue', 'white'], ['green', 'white'], ['white', 'red'], ['darkgreen', 'yellow'], ['orange', 'white'], ['white', 'blue'], ['maroon', 'cream'], ['navy', 'yellow'], ['black', 'white'], ['teal', 'white']];   // a sign that only says what it is ("PIZZA") comes in all of these
+  S.STYLE = { p: 0, b: 1, c: 2, h: 3, n: 4, g: 5, a: 0, v: 7 };
+  function rnd(a, b) { var v = Math.imul(a | 0, 0x9E3779B1) ^ Math.imul((b | 0) + 0x7F4A, 0x85EBCA6B); v = Math.imul(v ^ v >>> 15, 0x2C1B3C6D); v = Math.imul(v ^ v >>> 12, 0x297A2D39); return ((v ^ v >>> 15) >>> 0) / 4294967296; }
+  S.rnd = rnd;
+
+  // ------------------------------------------------------------------ shops.bin: tiles[key] = { q: DataView, o: where its fronts begin, n }
+  var tiles = null, head = null, view = null, U = S.U = { tShop: { value: null }, tSigns: { value: null }, tWin: { value: null } };
+  S.head = function () { return head; }; S.rnd = rnd; S.hex = hex;
+  S.every = function (fn) { for (var k in tiles) tiles[k].f.forEach(function (f) { f.shops.forEach(function (s) { fn(f, s); }); }); };   // all of them
+  function front(t) {   // a tile's fronts, with every shop's place, width and dice: once a tile, from the bytes
+    var o = t.o, n = t.n, i, j, l = [];
+    for (i = 0; i < n; i++) {
+      var f = { x: view.getInt16(o, true) / 8, z: view.getInt16(o + 2, true) / 8, L: view.getUint16(o + 4, true) / 8, a: [view.getUint8(o + 6), view.getUint8(o + 7)], shops: [], ups: [], base: 0, nc: 0, id: t.id * 512 + i }, m = view.getUint8(o + 8), k = view.getUint8(o + 9); o += 10;
+      for (j = 0; j < m; j++, o += 4) { var c = view.getUint8(o + 1); f.shops.push({ k: view.getUint8(o), at: f.nc, c: c, s: view.getUint16(o + 2, true) - 1 }); f.nc += c; }
+      for (j = 0; j < k; j++, o++) f.ups.push(view.getUint8(o)); l.push(f);
+    }
+    t.end = o; return l;
+  }
+  var NEON = { bar: 0.8, diner: 0.7, pizza: 0.6, smoke: 0.6, rest: 0.4, deli: 0.35, fast: 0.4, tattoo: 0.8, liquor: 0.6, theatre: 0.5, souvenir: 0.3, garage: 0.3 }, TUBES = [[255, 46, 60], [255, 70, 150], [60, 200, 255], [255, 170, 40], [90, 255, 140], [255, 240, 215]];   // Eighth Avenue at night
+  function dress(f, s, j) {   // what a shop looks like: everything the shader and shops.js need, from its kind, its street and its dice
+    var K = S.KINDS[s.k], sd = f.id * 31 + j * 7, r = function (i) { return rnd(sd, i); }, a = f.a.map(function (i) { return i ? head.areas[i - 1] : ''; }), posh = POSH.indexOf(a[0]) >= 0 || POSH.indexOf(a[1]) >= 0, q = posh && r(1) < 0.75 && FINE[K.name] || K.fronts, ch = q[Math.floor(r(2) * q.length)], F = S.FRONTS[ch], p = F.p, sg = s.s >= 0 ? head.signs[s.s] : null, pick = function (l, i) { return l[Math.floor(r(i) * l.length)]; };
+    s.r = r(3); s.K = K; s.ch = ch; s.F = F; s.hours = pick(K.hours, 4); s.posh = posh; s.room = pick(K.rooms, 5); s.gate = r(6) < K.gate * (posh ? 0.35 : 1.15) ? (r(7) < 0.72 && !posh ? 1 : 2) : 0;
+    var own = pick(F.own, 8); s.front = own === '-' ? null : hex(own); var fr = pick(F.frame, 9); s.frame = hex(fr === 'own' ? (own === '-' ? 'dark' : own) : fr); s.style = 0; s.ground = s.front || [120, 116, 108]; s.ink = hex('black'); s.second = s.ink; s.small = 0; s.mode = p[5];
+    if (sg) {
+      var c = sg[2], cv = null; s.style = S.STYLE[sg[1]]; s.small = sg[4]; s.wide = sg[3];
+      if (/^[^a-z]*$/.test(sg[0]) && sg[0].length < 19 && s.style < 2 && r(10) < 0.7) cv = ANY[Math.floor(r(11) * ANY.length)];
+      var neon = (a[0] === 'tsq' || a[0] === 'hk') && s.style < 3 && r(17) < (NEON[K.name] || 0); if (neon) s.style = 4;
+      s.ground = hex(cv ? cv[0] : c[0]); s.ink = hex(cv ? cv[1] : c[1]); s.second = hex(cv ? cv[1] : c[2] || c[1]);
+      if (s.mode === 2 && s.style !== 7) s.mode = s.style === 1 || s.style === 0 ? 1 : 2;
+      if (neon) { s.ground = [16, 15, 20]; s.ink = TUBES[Math.floor(r(18) * TUBES.length)]; s.second = TUBES[Math.floor(r(19) * TUBES.length)]; }
+      if (s.style === 7) s.mode = 2; if ((s.style === 2 || s.style === 3) && r(12) < 0.45) s.mode = Math.max(s.mode, F.own[0] === '-' ? 2 : 0);
+      if (s.mode === 2) { var g = s.front || [150, 145, 136], l = function (c) { return c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11; }; if (Math.abs(l(g) - l(s.ink)) < 70) s.ink = hex(l(g) > 95 ? 'dark' : 'white'); s.second = s.ink; }
+      if (K.name === 'empty') { s.mode = 4; }
+    }
+    s.signH = p[1]; s.door = p[3] === 9 ? 0.5 : r(13) < 0.4 ? 0.5 : r(13) < 0.7 ? 0 : 1; if (s.c <= 2 && s.door === 0.5) s.door = r(14) < 0.5 ? 0 : 1; s.awn = 0; return s;
+  }
+  function pack(A, o, s) {
+    var F = s.F, p = F.p, k = S.K, put = function (i, a, b, c, d) { A[o + i * 4] = a; A[o + i * 4 + 1] = b; A[o + i * 4 + 2] = c; A[o + i * 4 + 3] = d; }, by = function (v) { return Math.max(0, Math.min(255, Math.round(v))); };
+    put(0, s.k, p[6] | (s.k === k.empty ? 128 : 0), s.room, s.posh && s.K.disp === 23 ? 24 : s.K.disp); put(1, s.s + 1 & 255, s.s + 1 >> 8 | s.mode << 3 | (s.small ? 64 : 0), s.style, by(s.r * 255)); put(2, s.ground[0], s.ground[1], s.ground[2], by(s.hours[1] * 8)); put(3, s.ink[0], s.ink[1], s.ink[2], by(s.hours[0] * 8));
+    put(4, s.second[0], s.second[1], s.second[2], by(s.signH * 100)); var f = s.front || [0, 0, 0]; put(5, f[0], f[1], f[2], by(p[0] * 100) + (s.front ? 0 : 100)); put(6, s.frame[0], s.frame[1], s.frame[2], by(p[2] * 100)); put(7, by(p[3] * 25), by(p[4] * 50), by(s.door * 255), (s.K.icon & 63) | s.gate << 6);
+    A[o + 1 * 4 + 1] = s.s + 1 >> 8 & 7 | s.mode << 3 | (s.small ? 64 : 0); A[o + 7 * 4 + 3] = (s.K.icon === 255 ? 63 : s.K.icon) | s.gate << 6;
+  }
+  function read(buf) {
+    view = new DataView(buf); var n = view.getUint32(0, true), o = 4 + n, i, j, l = [], cells = 0, shops = 0, W = 1024; o += -o & 3; head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))); tiles = {};
+    for (n = view.getUint32(o, true), o += 4, i = 0; i < n; i++) { var t = { o: o + 4, n: view.getUint16(o + 2, true), id: (view.getInt8(o) + 64) * 128 + view.getInt8(o + 1) + 64 }; tiles[view.getInt8(o) + '_' + view.getInt8(o + 1)] = t; t.f = front(t); o = t.end; t.f.forEach(function (f) { f.base = cells; cells += f.nc; f.first = shops; shops += f.shops.length; }); l.push(t); }
+    var H0 = Math.ceil(cells / W), H = H0 + Math.ceil(shops * 8 / W), A = new Uint8Array(W * H * 4); S.count = shops;
+    l.forEach(function (t) { t.f.forEach(function (f) { f.shops.forEach(function (s, j) { dress(f, s, j); var id = f.first + j, q; for (q = 0; q < s.c; q++) { var a = (f.base + s.at + q) * 4; A[a] = id & 255; A[a + 1] = id >> 8; A[a + 2] = q; A[a + 3] = s.c; } pack(A, (H0 * W + id * 8) * 4, s); }); }); });
+    var x = new T.DataTexture(A, W, H, T.RGBAFormat, T.UnsignedByteType); x.minFilter = x.magFilter = T.NearestFilter; x.generateMipmaps = false; x.unpackAlignment = 4; x.needsUpdate = true; U.tShop.value = x; S.ROW = H0;
+  }
+  // the sheets of letters: six layers, one byte a point
+  function sheets() {
+    var low = RP.R.qname === 'low', N = low ? 1024 : 2048, t = new T.DataArrayTexture(null, N, N, 6); t.format = T.RedFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, RP.R.aniso || 1); t.unpackAlignment = 1; t.source.dataReady = false; t.needsUpdate = true;
+    var r = RP.R.renderer, gl = r.getContext(), c = null, x, h = N / 8, S8 = [0, 1, 2, 3, 4, 5, 6, 7];
+    function up(i, k, o) { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, k * h, i, N, h, 1, gl.RED, gl.UNSIGNED_BYTE, o); r.state.unbindTexture(); }
+    function rest() { return new Promise(function (ok) { setTimeout(ok, 30); }); }
+    function slow(i, B) { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = URL.createObjectURL(B); }).then(function (im) {   // (a browser that can't cut pictures up in the background)
+      if (!c) { c = document.createElement('canvas'); c.width = N; c.height = h; x = c.getContext('2d', { willReadFrequently: true }); }
+      return S8.reduce(function (p, k) { return p.then(function () { x.drawImage(im, 0, k * h, N, h, 0, 0, N, h); var d = x.getImageData(0, 0, N, h).data, b = new Uint8Array(N * h), j; for (j = 0; j < b.length; j++) b[j] = d[j * 4]; up(i, k, b); return rest(); }); }, Promise.resolve()).then(function () { URL.revokeObjectURL(im.src); }); }); }
+    r.initTexture(t); var one = function (i) { return fetch('assets/tex/signs' + i + (low ? '.low' : '') + '.webp?v=' + VERSION).then(function (q) { if (!q.ok) throw new Error('signs' + i); return q.blob(); }).then(function (B) {   // decoded in the background, an eighth at a time
+      return S8.reduce(function (p, k) { return p.then(function () { return createImageBitmap(B, 0, k * h, N, h, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }).then(function (m) { up(i, k, m); m.close(); return rest(); }); }, Promise.resolve()).catch(function () { return slow(i, B); });
+    }); };
+    return [0, 1, 2, 3, 4, 5].reduce(function (p, i) { return p.then(function () { return one(i); }); }, Promise.resolve()).then(function () { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); U.tSigns.value = t; });
+  }
+  function bytes(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); if (typeof DecompressionStream === 'function') return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'js/city/inflate.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); }).then(function () { return r.arrayBuffer(); }).then(function (b) { return self.inflateGzip(new Uint8Array(b)).buffer; }); }); }
+  S.data = function () { return bytes('assets/city/shops.bin?v=' + VERSION).then(read).catch(function (e) { console.warn('shops', e); }); };   // which shops there are: before the first tile
+  S.load = function () { return sheets().catch(function (e) { console.warn('signs', e); }).then(goods).catch(function (e) { console.warn('windows', e); }); };   // the lettering: can come after the title (plain boards until then)
+
+  // ------------------------------------------------------------------ a tile's walls and their fronts
+  S.tile = function (t) {
+    if (!t.walls) return; var g = t.walls.geometry, B = t.wallBuf, n = B.byteLength / 32, A = new Float32Array(n * 2), I = new Int16Array(B), U16 = new Uint16Array(B), U8 = new Uint8Array(B), D = tiles && tiles[t.k], i, j; t.shopWall = null; t.fronts = [];
+    if (D) {
+      var G = {}, key = function (x, z) { return Math.round(x / 2) * 1000 + Math.round(z / 2); }; D.f.forEach(function (f) { var k = key(f.x, f.z); (G[k] = G[k] || []).push(f); }); var W = t.shopWall = new Int16Array(n).fill(-1);
+      for (i = 0; i < n; i = j) {   // a run: from a wall at 0 to the next one at 0
+        for (j = i + 1; j < n && U16[j * 16 + 12] > 0; j++); if (!(U8[i * 32 + 16 + 7] & 128) && !(U8[(j - 1) * 32 + 23] & 128)) continue; var a = i * 16, b = (j - 1) * 16, x0 = I[a] / 64, z0 = I[a + 1] / 64, x1 = I[b + 2] / 64, z1 = I[b + 3] / 64, x = (x0 + x1) / 2, z = (z0 + z1) / 2, L = U16[a + 13] / 64, f = null, best = 1.5, m, k, p, q;
+        for (p = -1; p < 2; p++) for (q = -1; q < 2; q++) { m = G[key(x + p * 2, z + q * 2)]; if (m) for (k = 0; k < m.length; k++) { var d = Math.hypot(m[k].x - x, m[k].z - z) + Math.abs(m[k].L - L); if (d < best && !m[k].used) { best = d; f = m[k]; } } }
+        if (!f) continue; var l = Math.hypot(x1 - x0, z1 - z0) || 1, dx = (x0 - x1) / l, dz = (z0 - z1) / l, o = { x: x1, z: z1, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: U8[i * 32 + 21] * 0.1, H: U16[a + 6] / 64, b: U8[i * 32 + 30], si: U8[i * 32 + 16], a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: f.ups, id: f.id, wall: i, n: j - i };
+        for (k = i; k < j; k++) { A[k * 2] = f.base; A[k * 2 + 1] = U8[k * 32 + 23] & 128 ? f.nc : 0; W[k] = t.fronts.length; } t.fronts.push(o);
+      }
+    }
+    g.setAttribute('aShop', new T.InstancedBufferAttribute(A, 2));
+  };
+  S.init = function () { RP.City.on('tile', S.tile); };   // (before anything else that listens for tiles)
+  S.of = function (t) { return t.fronts || []; };
+  S.at = function (t, i) { return t.shopWall && t.shopWall[i] >= 0 ? t.fronts[t.shopWall[i]] : null; };
+  // every shop's light on the sidewalk, for night.js: eight numbers each, in world metres
+  S.lights = function (t) {
+    var l = []; S.of(t).forEach(function (o) { o.shops.forEach(function (s) { var p = s.F.p[6]; if (!s.k || p & 4 || s.K.name === 'empty') return; var u = s.at * o.cw, x = t.x0 + 128 + o.x, z = t.z0 + 128 + o.z, v = u + s.c * o.cw; l.push(x + o.dx * u, z + o.dz * u, x + o.dx * v, z + o.dz * v, s.hours[0], s.hours[1], s.K.disp > 11 && s.K.disp < 32 ? 0.85 : s.r > 0.5 ? 0.8 : 0.1, p & 16 ? 0.35 : p & 8 ? 0.7 : 1); }); }); return l;
+  };
+  S.open = function (s) { var h = RP.Clock ? RP.Clock.h : 15, o = s.hours[0], c = s.hours[1]; return h >= o && h < c || h + 24 >= o && h + 24 < c; };
+  // where the glass, the door and the sign of a shop are, as the shader below has them (metres from the shop's left end, heights from the street)
+  S.lay = function (o, s, out) { var p = s.F.p, q = out || {}, w = s.c * o.cw; q.u = s.at * o.cw; q.w = w; q.pier = Math.min(p[0], w * 0.16); q.sy1 = o.gh - 0.18; q.signH = Math.min(s.signH, o.gh * 0.27); q.sy0 = q.sy1 - q.signH; q.kick = p[2]; q.door = q.pier + 0.55 + s.door * Math.max(0, w - 2 * q.pier - 1.1); q.panes = Math.max(1, Math.floor((w - 2 * q.pier) / p[3] + 0.3)); return q; };
+
+  S.HOURS = 'float shopHours(float t, float o, float c){ t += 12.0; return max(step(o, t) * step(t, c), step(o, t - 24.0) * step(t - 24.0, c)); }';   // t: hours since noon, o c: opens and closes
+  // the goods: 44 layers, cut out of one sheet (4 across) that is decoded in the background, a layer at a time
+  function goods() {
+    var low = RP.R.qname === 'low', w = low ? 256 : 512, h = w / 2, t = new T.DataArrayTexture(null, w, h, 44); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, RP.R.aniso || 1); t.source.dataReady = false; t.needsUpdate = true;
+    var r = RP.R.renderer, gl = r.getContext(), O = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }; r.initTexture(t);
+    function bind() { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); }
+    return fetch('assets/tex/windows' + (low ? '.low' : '') + '.webp?v=' + VERSION).then(function (q) { if (!q.ok) throw new Error('windows'); return q.blob(); }).then(function (B) { return createImageBitmap(B, O); }).then(function (all) {
+      var p = Promise.resolve(), one = function (i) { return createImageBitmap(all, i % 4 * w, (i >> 2) * h, w, h, O).then(function (m) { bind(); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, m); r.state.unbindTexture(); m.close(); return new Promise(function (ok) { setTimeout(ok, 15); }); }); };
+      for (var i = 0; i < 44; i++) p = p.then(one.bind(null, i)); return p.then(function () { all.close(); bind(); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); U.tWin.value = t; });
+    });
+  }
+  // what stands in the windows: a picture (3 m by 1.5) for each `display` of KINDS, on a plane WIN metres behind the glass, so it slides behind the frames as you walk by.
+  // A window narrower than the picture shows a part of it, a wide one shows it again and again; either side of the door is a window of its own.
+  S.WINDOW = [
+    '        if (sB.w > 0.5 && !lob && !papered && shut * step(gate, 1.5) < 0.5) { float wd = openF ? 0.10 : 0.42; vec2 g2 = q - v.xy / v.z * wd, seg = isDoor || openF ? vec2(pier, sw - pier) : g2.x < doorX ? vec2(pier, doorX - dw - 0.10) : vec2(doorX + dw + 0.10, sw - pier); float W = seg.y - seg.x, wn = max(1.0, floor(W / 3.0 + 0.4)), base = max(kick + 0.02, openF ? 0.12 : 0.34);',
+    '          vec2 wp = vec2(W < 3.0 ? (g2.x - seg.x + (3.0 - W) * floor(r2 * 2.99) * 0.5) / 3.0 : fract((g2.x - seg.x) / W * wn), (g2.y - base) / 1.5); if (wn > 2.5 && h11(floor((g2.x - seg.x) / W * wn) * 3.7 + a1.w) < 0.38) wp.y = 2.0; vec2 wk = vec2(W < 3.0 ? 0.33333 : wn / W, 0.66667); float inW2 = cov(g2.x, seg.x, seg.y, w.x) * step(0.55, W) * (1.0 - isD * (openF ? 0.0 : 1.0));',
+    '          vec3 day = uSkyC * 0.42 + 0.02, lit = day + lc * mix(0.05, mix(0.34, 1.05, uHr.y), open) * (0.75 + 0.35 * clamp(wp.y, 0.0, 1.0)); if (g2.y < base) cGlass = mix(cGlass, mix(vec3(0.62, 0.60, 0.55), mix(cS, vec3(0.30, 0.20, 0.12), 0.6), step(0.5, r1)) * lit * (0.55 + 0.45 * smoothstep(0.0, base, g2.y)), inW2);',
+    '          else if (wp.y < 1.0 && inW2 > 0.0 && !(sB.w == 26.0 && open < 0.5)) { vec3 wq = vec3(clamp(wp.x, 0.002, 0.998), 1.0 - wp.y, sB.w - 1.0); vec2 da = dX * wk * vec2(1.0, -1.0), db = dY * wk * vec2(1.0, -1.0); vec4 gd = textureGrad(tWin, wq, da, db); float sh = near > 0.0 ? textureGrad(tWin, wq + vec3(-0.012, -0.02, 0.0), da * 5.0, db * 5.0).a : gd.a; cGlass *= 1.0 - 0.45 * sh * inW2; cGlass = mix(cGlass, gd.rgb * lit, gd.a * inW2); } }'].join('\n');
+
+  S.HEAD = [
+    'uniform highp sampler2D tShop; uniform mediump sampler2DArray tSigns, tWin; flat varying vec2 vE;',
+    'vec4 shopT(float i){ return floor(texelFetch(tShop, ivec2(int(mod(i, 1024.0)), int(i / 1024.0)), 0) * 255.0 + 0.5); }',
+    // how far a point is inside a letter, in sheet points (64 to a sign's height); id: the sign, p: 0 to 1 across its cell and up
+    'float letter(float id, vec2 p, vec2 dx, vec2 dy){ vec2 c = vec2(mod(id, 4.0), mod(floor(id * 0.25), 32.0)), k = vec2(0.25, -0.03125); p = clamp(p, vec2(0.004, 0.02), vec2(0.996, 0.98)); return (textureGrad(tSigns, vec3((c.x + p.x) * 0.25, (c.y + 1.0 - p.y) * 0.03125, floor(id / 128.0)), dx * k, dy * k).r - 0.5) * 18.0; }',
+    'float icon(float id, vec2 p, vec2 dx, vec2 dy){ if (p.x < 0.0 || p.y < 0.0 || p.x > 1.0 || p.y > 1.0) return -9.0; vec2 k = vec2(0.0625, -0.0625); return (textureGrad(tSigns, vec3((mod(id, 16.0) + p.x) * 0.0625, 0.875 + (floor(id / 16.0) + 1.0 - p.y) * 0.0625, 5.0), dx * k, dy * k).r - 0.5) * 18.0; }',
+    'HOURS'].join('\n').replace('HOURS', S.HOURS);
+  // at the top of the walls' main, once `ground` and `foot` are known
+  S.FIND = 'bool shop = false; vec4 sA = vec4(0.0), sB = vec4(0.0); if (vE.y > 0.5 && foot && ground) { float ci = clamp(floor(u / L * vE.y), 0.0, vE.y - 1.0); sA = shopT(vE.x + ci); sB = shopT(SHOPROW * 1024.0 + (sA.x + sA.y * 256.0) * 8.0); shop = sB.x > 0.5; sA.z = ci - sA.z; }';
 
   S.GLSL = [
     '    float g = gh, sb = 0.0; bool side = L < 4.0;',
     '    if (shop) {',
-    '      float n = max(1.0, floor(L / 6.2 + 0.5)), sw = L / n, si2 = clamp(floor(u / sw), 0.0, n - 1.0), sx = u - si2 * sw, id = si2 * 13.0 + seed + vD.y * 0.0, r1 = h11(id), r2 = h11(id + 2.3), r3 = h11(id + 6.1);',
-    '      float pier = 0.32, signH = min(0.95, g * 0.24), sy1 = g - 0.22, sy0 = sy1 - signH, kick = 0.38 + 0.25 * r2, doorX = r3 < 0.5 ? pier + 0.7 : sw - pier - 0.7; if (r3 > 0.3 && r3 < 0.6) doorX = sw * 0.5;',
-    '      float inS = cov(sx, pier, sw - pier, w.x), dr = cov(sx, doorX - 0.5, doorX + 0.5, w.x) * cov(y, 0.0, 2.35, w.y);',
-    '      vec3 cS = mix(cD, mix(vec3(0.10, 0.10, 0.10), mix(vec3(0.35, 0.05, 0.04), vec3(0.03, 0.13, 0.09), r1), step(0.6, r2)), 0.7);',
-    '      wall = mix(wall, cT * tS * 0.95, 1.0 - inS);',                               // pilasters
-    '      vec3 sg = cS; float glow = 0.0, room4s = texelFetch(tSt, ivec2(int(r1 * 31.99), TRADES + int(r2 * 3.999)), 0).r;',
-    '#ifdef SIGNS',
-    '      { float row = floor(r1 * 31.99), col = floor(r2 * 3.999), asp = 7.6; float ks = min(1.0, (sw - 2.0 * pier) / (signH * asp * 0.96)); vec2 su = vec2((sx - sw * 0.5) / (signH * asp * ks) + 0.5, (y - (sy0 + sy1) * 0.5) / (signH * ks) + 0.5); if (abs(su.y - 0.5) > 0.45) su.x = 0.012; su = clamp(su, vec2(0.012, 0.04), vec2(0.988, 0.96)); vec2 k4 = vec2(1.0 / (signH * asp * 4.0), 1.0 / (signH * 32.0)) / ks; vec4 s = textureGrad(tSigns, vec2((col + su.x) * 0.25, 1.0 - (row + 1.0 - su.y) / 32.0), vec2(dFdx(u), dFdx(y)) * k4, vec2(dFdy(u), dFdy(y)) * k4); sg = s.rgb * s.rgb; glow = s.a; }',
-    '#endif',
-    '      float inB = inS * cov(y, sy0, sy1, w.y); vec3 front = mix(cS * 0.8 * (0.70 + 0.35 * big), sg, inB); { float e = inS * (line(y, sy1, 0.05, w.y) + line(y, sy0, 0.05, w.y)); front = mix(front, vec3(0.30, 0.30, 0.29), min(e, 1.0) * 0.8); } fRough = mix(fRough, 0.55, inS); nt *= 1.0 - inS; fMetal *= 1.0 - inS;',
-    '      float open = shopOpen(uHr.x, h11(id + 8.8), step(r2, 0.5)); fEmi += sg * inB * uHr.y * (0.28 + 2.2 * glow) * mix(0.35, 1.0, open);',
-    '      float dg = 0.22; vec2 q = vec2(sx, y) - v.xy / v.z * dg; float gx = cov(q.x, pier + 0.06, sw - pier - 0.06, w.x) * cov(sx, pier + 0.02, sw - pier - 0.02, w.x), gy = cov(q.y, kick, sy0 - 0.1, w.y);',
-    '      float dgl = cov(q.x, doorX - 0.4, doorX + 0.4, w.x) * cov(q.y, 0.25, 2.2, w.y), fr = max(line(q.x, doorX - 0.5, 0.08, w.x), line(q.x, doorX + 0.5, 0.08, w.x)) * cov(q.y, 0.0, sy0, w.y); float panes = max(1.0, floor((sw - 2.0 * pier) / 1.9)); fr = max(fr, grid(q.x - pier, (sw - 2.0 * pier) / panes, 0.05, w.x)); fr = max(fr, line(q.y, 2.45, 0.06, w.y));',
-    '      float glz = gx * mix(gy, dgl, cov(q.x, doorX - 0.5, doorX + 0.5, w.x) * step(q.y, 2.3)) * (1.0 - fr) * step(y, sy0);',
-    '      float shut = (1.0 - open) * step(0.45, h11(id + 5.2));',                              // some have the shutter down
-    '      if (shut > 0.5) { float s = inS * step(y, sy0); front = mix(front, (r1 < 0.6 ? vec3(0.27, 0.28, 0.28) : cS * 0.6 + 0.05) * (0.72 + 0.28 * sin(y * 78.0) * smoothstep(0.05, 0.015, w.y)) * (0.5 + 0.3 * big + 0.25 * streak) * (0.65 + 0.35 * smoothstep(0.0, 0.7, y)), s); if (near > 0.0 && h11(id + 12.0) < 0.55 * age + 0.2) front = over(front, paint(vec2(sx - sw * (0.38 + 0.24 * r2), y - 1.45), 2.1, h11(id + 14.0), dX, dY), s * 0.92 * near * (0.88 + 0.12 * sin(y * 78.0))); glz = 0.0; fRough = mix(fRough, 0.5, s); nt.y += s * 0.4 * cos(y * 78.0) * smoothstep(0.05, 0.015, w.y); }',
-    '      else if (near > 0.0) {',   // the panel under the window, the door's handle, stickers by the door
-    '        float pk = inS * cov(y, 0.0, kick - 0.06, w.y) * (1.0 - cov(sx, doorX - 0.5, doorX + 0.5, w.x)), pw = (sw - 2.0 * pier) / panes, px = abs(fract((sx - pier) / pw) - 0.5) * pw; float rim = max(line(px, pw * 0.5 - 0.11, 0.025, w.x) * cov(y, 0.09, kick - 0.13, w.y), (line(y, 0.09, 0.025, w.y) + line(y, kick - 0.13, 0.025, w.y)) * cov(px, -1.0, pw * 0.5 - 0.11, w.x)); front *= 1.0 - 0.55 * pk * rim * near; front *= 1.0 - 0.35 * pk * smoothstep(0.35, 0.0, y);',
-    '        float hd = line(q.x, doorX + (r3 < 0.5 ? 0.33 : -0.33), 0.035, w.x) * cov(q.y, 0.85, 1.35, w.y) * inS; front = mix(front, vec3(0.62, 0.61, 0.58), hd); glz *= 1.0 - hd; fRough = mix(fRough, 0.3, hd);',
-    '        if (h11(id + 16.0) < 0.3) { float side = r3 < 0.5 ? 1.0 : -1.0; vec4 st = mark((vec2((sx - doorX) * side - 0.52, y - 0.7)) / 0.55, vec2(3.0, 2.0), 1.0, dX / 0.55, dY / 0.55) * near * inS; front = over(front, st, 1.0); glz *= 1.0 - st.a; } }',
-    '      wall = mix(wall, front, inS); wGlass = glz * inS; f0 = 0.06; fOcc *= mix(1.0, 0.8, inS * step(y, sy0));',
-    '{ vec3 lc = mix(vec3(1.0, 0.80, 0.55), vec3(0.94, 0.97, 1.0), step(0.5, r2)); vec3 s = vec3(sw - 2.0 * pier, g, 6.5 + 2.0 * r3); cGlass = photo(vec2(clamp(q.x - pier, 0.02, s.x - 0.02), clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), s, room4s, r3 < 0.5 ? 1.0 : -1.0, lc * uHr.y * mix(0.14, 1.45, open)); }',
-    '      fSun *= mix(1.0, sk > 0.0 ? cov(y + sn.y * sk * dg * 0.0, 0.0, sy0 - sn.y * sk * dg, w.y + 0.02) : 1.0, inS * step(y, sy0));',
+    '      float q0 = SHOPROW * 1024.0 + (sA.x + sA.y * 256.0) * 8.0, cw = L / vE.y, sw = sA.w * cw, sx = u - sA.z * cw; vec4 a1 = shopT(q0 + 1.0), a2 = shopT(q0 + 2.0), a3 = shopT(q0 + 3.0), a4 = shopT(q0 + 4.0), a5 = shopT(q0 + 5.0), a6 = shopT(q0 + 6.0), a7 = shopT(q0 + 7.0);',
+    '      int fl0 = int(sB.y), mb = int(a1.y); float sid = a1.x + float(mb & 7) * 256.0 - 1.0, mode = float((mb >> 3) & 7), sty = a1.z, r1 = a1.w / 255.0, r2 = h11(a1.w + 7.3), r3 = h11(a1.w + 3.1); bool small = (mb & 64) != 0, isDoor = (fl0 & 4) != 0, lob = (fl0 & 8) != 0, car = (fl0 & 16) != 0, papered = (fl0 & 128) != 0, openF = (fl0 & 1) != 0, ownC = a5.w < 99.5;',
+    '      float pier = min(mod(a5.w, 100.0) * 0.01, sw * 0.16), signH = min(a4.w * 0.01, g * 0.27), sy1 = g - 0.18, sy0 = sy1 - signH, kick = a6.w * 0.01, trans = a7.y * 0.02, doorX = pier + 0.55 + a7.z / 255.0 * max(0.0, sw - 2.0 * pier - 1.1), inW = sw - 2.0 * pier, panes = max(1.0, floor(inW / (a7.x * 0.04) + 0.3)); if (trans > sy0 - 0.25) trans = 0.0;',
+    '      vec3 cG = a2.rgb / 255.0, cI = a3.rgb / 255.0, c2 = a4.rgb / 255.0, cF = a6.rgb / 255.0, cS = ownC ? a5.rgb / 255.0 : vec3(0.0); cG *= cG; cI *= cI; c2 *= c2; cF *= cF; cS *= cS; if (!ownC) cS = cT * tS; else cS *= (0.78 + 0.26 * big) * mix(1.0, 0.75 + 0.25 * smoothstep(0.0, 0.9, y), age);',
+    '      float open = shopHours(uHr.x, a3.w * 0.125, a2.w * 0.125), gate = floor(a7.w / 64.0), ic = mod(a7.w, 64.0), lampK = uHr.y * mix(0.07, 1.0, open);',
+    '      float inS = cov(sx, pier, sw - pier, w.x), below = cov(y, 0.0, sy0, w.y), dw = lob ? 1.0 : 0.5, dh = min(2.35, sy0 - 0.12);',
+    '      vec3 front = cS; float metalF = 0.0, roughF = ownC ? 0.5 : fRough, fp = 1.0 - inS;',
+    // the piers: the building's stone, or in a front of its own a pilaster with a base and a cap
+    '      vec3 pc = ownC && pier > 0.2 ? cS : cT * tS * 0.95; { float e = min(sx, sw - sx); if ((fl0 & 32) != 0) { float f = cov(e, 0.05, pier - 0.03, w.x) * cov(y, 0.35, sy0 - 0.22, w.y), r = clamp((e - pier * 0.5) / (pier * 0.5), -1.0, 1.0); nt.x += (1.0 - inS) * f * r * 0.9 * sign(sw * 0.5 - sx); pc *= 1.0 - 0.45 * max(line(y, 0.35, 0.05, w.y), line(y, sy0 - 0.22, 0.06, w.y)); } else pc *= 1.0 - 0.35 * line(e, pier, 0.03, w.x); }',
+    '      wall = mix(wall, pc, 1.0 - inS);',
+    // ---- the sign
+    '      float hS = signH * (small ? 0.97 : 0.90), my = (sy0 + sy1) * 0.5, inB = inS * cov(y, sy0, sy1, w.y), glow = 0.0; vec3 sg = cS * 0.9, em = vec3(0.0); float bw = 0.0;',
+    '      if (mode == 4.0) { hS = 0.34; my = min(1.75, sy0 - 0.4); inB = 0.0; } else if (mode == 3.0) { hS = 0.36; my = 1.62; }',
+    '      if (sid >= 0.0 && signH > 0.05) {',
+    '        float ks = min(1.0, inW * 0.95 / (hS * 7.6)), mx = sw * 0.5; vec2 k2 = vec2(1.0 / (hS * ks * 8.0), 1.0 / (hS * ks)); vec2 dA = vec2(dFdx(u), dFdx(y)), dB = vec2(dFdy(u), dFdy(y)), p = vec2(sx - mx, y - my) * k2 + 0.5; bool in1 = p.x > 0.0 && p.x < 1.0 && p.y > 0.0 && p.y < 1.0;',
+    '        float px = hS * ks / 64.0, d = in1 ? letter(sid, p, dA * k2, dB * k2) * px : -1.0, far1 = smoothstep(0.035, 0.10, w.y), ink = mix(clamp(d / max(w.y, w.x) + 0.5, 0.0, 1.0), in1 ? 0.30 * step(abs(p.x - 0.5), 0.36) * step(abs(p.y - 0.55), 0.32) : 0.0, far1), low2 = small ? step(p.y, 0.29) : 0.0; vec3 ci = mix(cI, c2, low2);',
+    '        float board = mode == 0.0 || mode == 3.0 ? inB : mode == 1.0 ? inB * cov(abs(sx - mx), -1.0, min(inW * 0.5, hS * ks * 4.0), w.x) : mode == 4.0 ? cov(abs(sx - mx), -1.0, hS * ks * 3.4, w.x) * cov(abs(y - my), -1.0, hS * ks * 0.72, w.y) : 0.0; bw = max(board, mode == 2.0 ? inB : 0.0); vec3 gr = mode == 2.0 ? cS : cG; float wear = 0.80 + 0.26 * big * (sty == 0.0 ? 1.0 : 0.5);',
+    '        if (sty == 1.0) { float rim = max(cov(abs(y - my), signH * 0.5 - 0.045, 9.0, w.y), 0.0) * step(0.5, board); sg = mix(gr, ci, ink); em = sg * (0.10 + 1.25 * lampK); sg = mix(sg, vec3(0.42), rim * 0.8); em *= 1.0 - rim; roughF = mix(roughF, 0.25, board); }',
+    '        else if (sty == 2.0) { vec2 po = v.xy / v.z * 0.075; float d2 = in1 ? letter(sid, p + po * k2, dA * k2, dB * k2) * px : -1.0, ret = clamp(d2 / max(w.y, w.x) + 0.5, 0.0, 1.0) * (1.0 - far1), sh = in1 ? smoothstep(-0.07, 0.01, letter(sid, p + vec2(0.0, 0.05) * k2, dA * k2, dB * k2) * px) : 0.0; sg = mix(gr * wear * (1.0 - 0.45 * sh * (1.0 - far1)), ci * 0.35, ret); sg = mix(sg, ci, ink); em = ci * ink * (0.06 + 1.9 * lampK) + ci * exp(min(d, 0.0) / 0.10) * 0.22 * lampK * float(in1); }',
+    '        else if (sty == 3.0) { float ha = in1 ? exp(min(d, 0.0) / 0.055) : 0.0; sg = mix(gr * wear, ci, ink); em = mix(vec3(1.0, 0.86, 0.62), vec3(0.95, 0.97, 1.0), step(0.6, r2)) * ha * (1.0 - ink) * 0.85 * lampK; float m = max(ci.r, max(ci.g, ci.b)); if (m > 0.25) metalF = ink * 0.5; }',
+    '        else if (sty == 4.0) { float tb = exp(-pow((d - 0.011) / max(0.0085, w.y * 0.5), 2.0)), gl = in1 ? exp(min(d, 0.0) / 0.07) : 0.0, on = mix(0.25, 1.0, open) * (0.30 + 0.70 * uHr.y); sg = mix(cG * 0.5, ci * 0.5, ink * 0.6); em = (ci * 2.6 + 0.25) * mix(tb, ink * 1.6, far1) * on + ci * gl * 0.30 * on; roughF = mix(roughF, 0.3, board); }',
+    '        else if (sty == 5.0) { float ol = clamp((d + 0.012) / w.y + 0.5, 0.0, 1.0) * (1.0 - far1); sg = mix(cG * 0.8, vec3(0.02), ol); sg = mix(sg, vec3(0.80, 0.56, 0.20) * (0.72 + 0.4 * smoothstep(0.2, 0.9, p.y)), ink); metalF = ink * 0.85 * (1.0 - far1); roughF = mix(roughF, 0.22, board); em = sg * 0.16 * lampK; }',
+    '        else { sg = mix(gr * wear, ci * (0.9 + 0.1 * big), ink * (1.0 - 0.25 * step(big, 0.45) * age)); em = sg * (mode == 2.0 ? 0.06 : 0.30) * lampK; }',
+    '        if (mode == 0.0 || mode == 1.0) { float e = board * max(line(y, sy1, 0.05, w.y), line(y, sy0, 0.05, w.y)); sg = mix(sg, cF, min(e, 1.0) * 0.8); em *= 1.0 - e; }',
+    '        if (mode == 1.0) { sg = mix(cS * 0.92, sg, board); em *= board; } if (mode == 3.0) bw = 0.0;',
+    '      } else { sg = cS * 0.95; bw = inB; }',
+    '      front = mix(front, sg, mode == 4.0 ? 0.0 : bw); if (ownC && (fl0 & 2) != 0) { float c = line(y, sy1 + 0.02, 0.10, w.y) + line(y, sy0 - 0.03, 0.06, w.y); front *= 1.0 - 0.3 * line(y, sy1 - 0.05, 0.03, w.y); nt.y += inS * c * 0.5; }',
+    '      fEmi += em * (mode == 4.0 ? 0.0 : inS * bw);',
+    // ---- the windows and the door, a hand's breadth back
+    '      float dg = openF || car ? 0.05 : (fl0 & 2) != 0 ? 0.20 : 0.13; vec2 q = vec2(sx, y) - v.xy / v.z * dg; float top2 = sy0 - 0.08, isD = cov(q.x, doorX - dw, doorX + dw, w.x) * step(q.y, dh + 0.06), glz, fr;',
+    '      float jamb = (1.0 - cov(q.x, pier, sw - pier, w.x)) * inS;',
+    '      if (isDoor) { float ow = min(1.0, sw - 0.3), x0 = sw * 0.5; vec3 cDr = cS; wall = mix(wall, cT * tS * 0.9, 1.0); float op = cov(abs(sx - x0), -1.0, ow * 0.5, w.x) * cov(y, 0.0, min(2.75, g - 0.4), w.y); fr = max(1.0 - cov(abs(q.x - x0), -1.0, ow * 0.5 - 0.1, w.x), 1.0 - cov(q.y, 0.05, min(2.65, g - 0.5), w.y)); fr = max(fr, line(q.y, 2.12, 0.1, w.y)); glz = r1 < 0.5 ? cov(abs(q.x - x0), -1.0, 0.2, w.x) * cov(q.y, 1.0, 1.9, w.y) : cov(abs(q.x - x0), -1.0, 0.32, w.x) * cov(q.y, 0.35, 1.95, w.y); glz = max(glz, cov(abs(q.x - x0), -1.0, 0.36, w.x) * cov(q.y, 2.2, min(2.58, g - 0.55), w.y));',
+    '        float hd = line(q.x, x0 + (r2 < 0.5 ? 0.38 : -0.38), 0.04, w.x) * line(q.y, 1.02, 0.12, w.y); front = mix(cDr * (0.8 + 0.2 * big), cT * tS * 0.6, max(jamb, 0.0)); front = mix(front, vec3(0.6, 0.52, 0.35), hd); inS = op; wGlass = glz * op * (1.0 - hd); wall = mix(wall, front, op); f0 = 0.06; fRough = mix(fRough, 0.45, op); nt *= 1.0 - op; fOcc *= mix(1.0, 0.6, op); cGlass = photo(vec2(clamp(q.x + 0.6, 0.05, 3.0), q.y), vec3(-v.x, -v.y, v.z), vec3(3.2, g, 6.0), 33.0, 1.0, vec3(1.0, 0.85, 0.62) * uHr.y * 0.6);',
+    '        if (near > 0.0) { wall = over(wall, mark(vec2((sx - x0 - ow * 0.5 - 0.17) / 0.26 + 0.5, (y - 1.42) / 0.36 + 0.5), vec2(0.0, 3.0), 1.0, dX / 0.26, dY / 0.36), near); } }',
+    '      else if (car) { float ox = cov(sx, pier, sw - pier, w.x), chev = step(0.5, fract((sx < sw * 0.5 ? sx + y : y - sx) / 0.5)); wall = mix(wall, mix(vec3(0.75, 0.52, 0.02), vec3(0.03), chev), (1.0 - ox) * step(y, 1.3)); wall = mix(wall, sg, bw); glz = ox * below; vec2 e2 = vec2(clamp(sx - pier, 0.02, inW - 0.02), clamp(y, 0.02, sy0)); float t2; vec3 rd = vec3(-v.x, -v.y, v.z), rs = vec3(inW, sy0 + 0.2, 16.0), hq = boxHit(e2, rd, rs, t2), hp = vec3(e2, 0.0) + rd * t2; bool cl = t2 == hq.y && rd.y > 0.0; float strip = cl ? step(abs(fract(hp.z / 4.0) - 0.5), 0.16) * step(abs(hp.x - inW * 0.5), 0.12) : 0.0;',
+    '        vec3 cc = (t2 == hq.y ? (cl ? vec3(0.30) : vec3(0.16, 0.155, 0.15)) : mix(vec3(0.55, 0.42, 0.05), vec3(0.42, 0.42, 0.40), step(1.1, hp.y))); cGlass = cc * (uSkyC * 0.55 * exp(-hp.z * 0.5) + vec3(0.9, 0.95, 0.85) * 0.16) + strip * vec3(1.0, 1.0, 0.9) * 0.9; wall *= 1.0 - glz; fEmi += cGlass * glz; wGlass = 0.0; fRough = mix(fRough, 0.8, ox); fMetal *= 1.0 - ox; nt *= 1.0 - ox; }',
+    '      else {',
+    '        float gx = cov(q.x, pier + 0.05, sw - pier - 0.05, w.x), pw = inW / panes, tr2 = trans > 0.0 ? line(q.y, trans, 0.07, w.y) : 0.0; fr = max(grid(q.x - pier, pw, (fl0 & 2) != 0 ? 0.075 : 0.05, w.x) * step(1.5, panes), tr2); if (openF) fr = 0.0; if (trans > 0.0 && (fl0 & 2) != 0) fr = max(fr, grid(q.x - pier, pw * 0.5, 0.045, w.x) * step(trans, q.y));',
+    '        glz = gx * cov(q.y, kick + 0.05, top2, w.y) * (1.0 - fr);',
+    '        if (!openF) { float df = max(line(abs(q.x - doorX), dw, 0.08, w.x), line(q.y, dh, 0.08, w.y)) * step(abs(q.x - doorX), dw + 0.06) * step(q.y, dh + 0.06); if (lob) df = max(df, line(q.x, doorX, 0.09, w.x) * step(q.y, dh)); float dgl = cov(abs(q.x - doorX), lob ? 0.05 : -1.0, dw - 0.09, w.x) * cov(q.y, (fl0 & 2) != 0 ? 0.55 : 0.18, dh - 0.09, w.y); glz = mix(glz, dgl, isD) * (1.0 - df); fr = max(fr * (1.0 - isD), df); }',
+    '        vec3 low3 = ownC ? cS * 0.92 : cF * 0.9 + cT * 0.1; if (kick > 0.1) { float pk = inS * cov(y, 0.0, kick, w.y) * (1.0 - isD), qx = abs(fract((sx - pier) / pw) - 0.5) * pw, rim = max(line(qx, pw * 0.5 - 0.11, 0.03, w.x) * cov(y, 0.10, kick - 0.10, w.y), (line(y, 0.10, 0.03, w.y) + line(y, kick - 0.10, 0.03, w.y)) * cov(qx, -1.0, pw * 0.5 - 0.11, w.x)); low3 *= 1.0 - 0.5 * pk * rim * ((fl0 & 2) != 0 ? 1.0 : 0.35); low3 *= 1.0 - 0.35 * smoothstep(0.3, 0.0, y); }',
+    '        vec3 fra = mix(cF * (0.86 + 0.2 * big), low3, cov(y, -1.0, kick, w.y) * (1.0 - isD)); front = mix(front, fra, below * inS); front = mix(front, front * 0.45, jamb * below); metalF = mix(metalF, ownC && (fl0 & 2) != 0 ? 0.0 : 0.35, below * inS * (1.0 - cov(y, -1.0, kick, w.y)));',
+    '        float hd = isD * line(abs(q.x - doorX), lob ? 0.12 : dw - 0.16, 0.035, w.x) * cov(q.y, 0.85, 1.4, w.y) * (lob ? 1.0 : step(0.0, (q.x - doorX) * (r3 < 0.5 ? 1.0 : -1.0))); front = mix(front, vec3(0.62, 0.61, 0.58), hd * near); glz *= 1.0 - hd * near;',
+    // the gate that comes down at night: slats with paint on them, or a grille you see through
+    '        float shut = gate > 0.5 && open < 0.5 ? 1.0 : 0.0; if (openF && open < 0.5) shut = 1.0; if (shut > 0.5) { float s = inS * step(y, sy0); if (gate < 1.5) { float sl = sin(y * 78.0) * smoothstep(0.05, 0.015, w.y); front = mix(front, (r1 < 0.6 ? vec3(0.25, 0.26, 0.26) : cS * 0.6 + 0.05) * (0.72 + 0.28 * sl) * (0.5 + 0.3 * big + 0.25 * streak) * (0.65 + 0.35 * smoothstep(0.0, 0.7, y)), s); if (near > 0.0 && r2 < 0.55 * age + 0.2) front = over(front, paint(vec2(sx - sw * (0.38 + 0.24 * r3), y - 1.45), min(2.1, sw * 0.7), h11(a1.w + 14.0), dX, dY), s * 0.92 * near * (0.88 + 0.12 * sl)); glz = 0.0; roughF = mix(roughF, 0.5, s); nt.y += s * 0.4 * cos(y * 78.0) * smoothstep(0.05, 0.015, w.y); }',
+    '          else { float ba = max(grid(sx, 0.11, 0.012, w.x), grid(y + 0.05 * step(0.5, fract(sx / 0.22)), 0.16, 0.012, w.y)); front = mix(front, vec3(0.24), ba * s); glz *= 1.0 - ba; } }',
+    '        wGlass = glz * inS; f0 = 0.05;',
+    '        vec3 lc = mix(vec3(1.0, 0.80, 0.55), vec3(0.94, 0.97, 1.0), step(0.5, sB.w > 11.5 && sB.w < 32.0 ? 0.6 : r2)), s3 = vec3(inW, g, lob ? 11.0 : 6.5 + 2.0 * r3); cGlass = photo(vec2(clamp(q.x - pier, 0.02, s3.x - 0.02), clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), s3, sB.z, r3 < 0.5 ? 1.0 : -1.0, lc * uHr.y * mix(0.10, 1.45, open));',
+    '        if (papered) { float n1 = big, seam = grid(sx + 0.3 * r2, 0.92, 0.012, w.x); vec3 pp = r1 < 0.55 ? vec3(0.40, 0.27, 0.15) : r1 < 0.8 ? vec3(0.62, 0.62, 0.58) : vec3(0.10); cGlass = pp * (0.75 + 0.3 * n1) * (1.0 - 0.3 * seam) * (uSkyC * 0.30 + 0.02); if (mode == 4.0) cGlass = mix(cGlass, sg * (uSkyC * 0.32 + 0.03), bw); }',
+    '#ifdef SHOPWIN', 'SHOPWINDOW', '#endif',
+    // on the glass: the trade's picture in white or gold, and OPEN in red and blue tubes
+    '        if (near > 0.0 && glz > 0.0 && !lob && !openF && !papered) { vec2 pi2 = vec2(q.x - doorX, q.y - 1.62) / 0.42 + 0.5; if (ic < 62.0 && r2 < 0.6) { float d = icon(ic, pi2, dX / 0.42, dY / 0.42) * 0.42 / 128.0, a = clamp(d / w.y + 0.5, 0.0, 1.0) * near; cGlass = mix(cGlass, (r1 < 0.4 ? vec3(0.65, 0.46, 0.16) : vec3(0.72)) * (uSkyC * 0.35 + 0.05), a * 0.9); }',
+    '          if (ownC && r3 < 0.26 && sw > 3.5) { float ox = doorX + (doorX < sw * 0.5 ? 1.0 : -1.0) * 1.25; vec2 po = vec2(q.x - ox, q.y - 1.95) / 0.52 + 0.5; float d = icon(28.0, po, dX / 0.52, dY / 0.52) * 0.52 / 128.0, tb = exp(-pow((d - 0.006) / max(0.006, w.y * 0.5), 2.0)), ov = abs(length((po - 0.5) * vec2(1.0, 1.7)) - 0.5) * 0.52, rg2 = exp(-pow(ov / max(0.008, w.y * 0.5), 2.0)); cGlass += (vec3(2.0, 0.10, 0.06) * tb + vec3(0.06, 0.20, 1.9) * rg2) * open * near * (0.45 + 0.55 * uHr.y); } }',
+    '        fSun *= mix(1.0, sk > 0.0 ? cov(y, 0.0, sy0 - sn.y * sk * dg, w.y + 0.02) : 1.0, inS * step(y, sy0));',
+    '        if (openF) { wGlass = 0.0; front *= 1.0 - glz; fEmi += cGlass * glz * inS; } if (hd * near > 0.01) roughF = mix(roughF, 0.3, hd);',
+    '        wall = mix(wall, front, inS * cov(y, -1.0, sy1 + 0.10, w.y)); { float m = inS * cov(y, -1.0, sy1 + 0.10, w.y); fRough = mix(fRough, roughF, m); fMetal = mix(fMetal, metalF, m); if (ownC || y < sy0) nt *= 1.0 - m * 0.9; } fOcc *= mix(1.0, 0.8, inS * step(y, sy0)); }',
     '    } else {',
     // a house with a stoop: its door and the tall windows of the parlour floor stand `rise` metres up, under them the basement's barred windows in rough stone
     '      float rise = (bf & 128) != 0 && base == 1.0 && (wf & 12) != 0 ? (si == 1 ? 1.55 : si == 22 ? 0.95 : 0.36) : 0.0, yS = y; bool under = rise > 0.0 && y < rise, parlour = rise > 0.8 && !under; if (under) g = rise; else { y -= rise; g -= rise; }',
