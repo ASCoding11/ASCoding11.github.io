@@ -353,6 +353,7 @@
     var h = W.ray(ax, ay, az, dx / L, dy / L, dz / L, L - 0.05, LOS);
     return !h;
   };
+  W.SHOT = { skip: function (b) { return b.thru; } };   // what a bullet and the aim ask with: chain link, railings and the bars of a gate (b.thru) don't stop them
   var LOS = { noWater: true, skip: skipSoft, res: {} };   // (its own result: a bullet's sound asks this while the bullet's hit is still being read)
   function skipSoft(b) { return b.see; }   // see-through boxes (railings, foliage) don't block sight
 

@@ -29,6 +29,7 @@
   var BOX = { hx: 1.0, hz: 1.05, h: 1.2, mat: 'metal', cover: true, under: true };
   mk.def('vmsclosed', board(['BRIDGE', 'CLOSED']), [20, 70, 420], { rad: 2.6, cy: 2, cast: 1 }, BOX);
   mk.def('vmsback', board(['TURN', 'BACK']), [20, 70, 420], { rad: 2.6, cy: 2, cast: 1 }, BOX);
+  mk.def('vmstunnel', board(['TUNNEL', 'CLOSED']), [20, 70, 420], { rad: 2.6, cy: 2, cast: 1 }, BOX);
   mk.def('vmsahead', board(['BRIDGE', 'CLOSED', 'TURN BACK']), [20, 70, 420], { rad: 2.6, cy: 2, cast: 1 }, BOX);
 
   // the fence that ends it: 3.6 m of steel bars in 2.4 m panels, points bent towards you

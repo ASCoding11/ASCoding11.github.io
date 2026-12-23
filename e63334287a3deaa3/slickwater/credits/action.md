@@ -11,6 +11,29 @@ No outside models, pictures or sounds: every gun, tool and mark is made in code 
 **Taken here:** 00X's aiming, whole. Frontline's recoil path, wander, give-back and barrel smoke. **Better than both:** the action moves (slide, pump, bolt, cylinder, tipping barrels), ammunition counts from the moment the magazine is in, empty guns lock open, the lock lets go after 2.25 s and flicks on after somebody falls.
 **Still worse than Frontline:** hands. They reach for the magazine, but the fingers do not work the bolt or the shells.
 
+### Compared again, part by part (December 2026)
+Read from the code of all three; pictures only of our own hits (before and after, on one wall). Nobody has felt the three side by side with a mouse in the hand.
+
+| | Agent 00X | WWII: Frontline | Here | Best |
+|---|---|---|---|---|
+| Recoil | climbs, then weaves on a sine; no way to learn it | a path to learn, scaled at random, 70% given back | Frontline's, with a path of its own for each gun | here and Frontline |
+| Picture at the shot | shake, which also moved the aim | roll, hard short knock, view pushed back | the same three now; the aim never moves | Frontline and here |
+| Sway | none | scope drifts with the breath, hold it for 4 s | now the same; less in cover, sneaking and on touch | Frontline and here |
+| Spread | cone and bloom, crosshair shows it | cone and heat | cone and bloom, crosshair shows it, still first shot is true | 00X and here |
+| Tracer | every round | one in three | now one in three for automatic guns | Frontline and here |
+| Bodies | stops in the first | goes on through, wound and mark on the wall | now goes on through at 55% (rifles, never into a bystander) | Frontline |
+| Hit on stone, wood, earth, metal, water | one puff and chips, and it all flies up | flash, jet, chips, puff that hangs, glow | now flash, jet, chips, puff, glow | Frontline by a little (chips by the scene's light) |
+| Glass | burst | crack and glitter | cracks, then the pane falls out | here |
+| Car | sparks | none to compare | dents, holes, windows, tyres | here |
+| Marks | one hole for everything | one per surface, lit in the crater | one per surface, on moving cars too | even |
+| Sound | made in code; late by distance, one tail a burst | made in code from layers, late by distance, dulled by it | recordings, late by distance, tail by street, park or room | here |
+| Reload | by timer, one length | staged by hand, longer when empty | staged, shorter with a round in, counts once the magazine is in | Frontline for the hands, here for the rules |
+| Hit reaction | flinch, stagger, thrown | by the part struck, with its own fall | flinch by direction, stagger, limp, gun shot from the hand | Frontline for the fall |
+| Aim help | whole set | little | 00X's | 00X and here |
+
+**What Agent 00X should take:** (1) a bug: `js/fx.js`, `F.impact`, `ny = h.ny || 1` turns an upright wall's 0 into 1, so everything a wall throws off flies up it: `h.ny == null ? 1 : h.ny`; (2) recoil with a path (`WP.path`, `js/weapons.js`) in place of the sine; (3) `C.jolt` in place of `C.shake` at each shot, and `C.aimRay` from the look, not the drawn camera, so shake stops moving rounds; (4) the layered hits (`flash`, `jet`, `hang` in `js/fx.js`); (5) one tracer in three; (6) breath in the scope (`breathe`, `js/camera.js`); (7) marks by surface and panes that fall out (`js/scars.js`); (8) a shorter reload with a round still in.
+**What WWII: Frontline should take:** (1) a reload counts only at its very end (`js/weapon.js`, `t >= rDur`): count it when the magazine is in, so one broken off after that keeps it (ours: `r.in`); (2) the tail of a shot by where you stand (street, open, room), not only the outdoor one; (3) panes that crack and then fall out.
+
 ## Fights (js/ai.js)
 Own code, no outside material. How they think: one squad a side with a shared last-seen place; at most two or three may fire; a shout before the first
 round and before any round from outside the picture; the first rounds miss, then the aim closes in while you stay in sight; cover and peeking spots come
