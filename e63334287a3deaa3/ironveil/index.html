@@ -183,8 +183,8 @@ body.touch #scope .sc-hint{bottom:auto;top:calc(var(--gt) + 84px);font-size:11px
 .h-tag{position:absolute;left:0;top:0;width:90px;margin-left:-45px;text-align:center;font-family:var(--f-ui);font-weight:500;font-size:11px;letter-spacing:.16em;color:#a9d6ff;text-transform:uppercase;will-change:transform}
 .h-mark.runner{color:#ff8a70;pointer-events:none;flex-direction:row-reverse;gap:4px}.h-mark.runner i{background:#e2503a;border-color:#e2503a}.h-mark.ping{color:#9fd3ff}.h-mark.ping i{border-color:#9fd3ff;border-radius:50%;transform:none}
 #h-nade{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;transition:opacity .1s}#h-nade.on{opacity:1}
-#h-nade i{position:absolute;left:-10px;top:-132px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:16px solid var(--danger);transform-origin:10px 132px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8));animation:nadep .5s ease-in-out infinite alternate}
-#h-nade b{position:absolute;left:-90px;width:180px;top:76px;text-align:center;font-family:var(--f-stencil);font-size:20px;letter-spacing:.1em;color:var(--danger);text-transform:uppercase}
+#h-nade i{position:absolute;left:-17px;top:-136px;width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-bottom:26px solid var(--danger);transform-origin:17px 136px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8));animation:nadep .5s ease-in-out infinite alternate}
+#h-nade b{position:absolute;left:0;transform:translateX(-50%);width:max-content;max-width:80vw;top:72px;padding:4px 14px;background:rgba(8,10,12,.82);border:1px solid var(--danger);text-align:center;font-family:var(--f-stencil);font-weight:400;font-size:24px;letter-spacing:.08em;color:#ff8a70;text-transform:uppercase}
 @keyframes nadep{from{border-bottom-color:var(--danger)}to{border-bottom-color:#ffd9a0}}
 #h-status{position:absolute;right:var(--gr);top:50%;transform:translateY(-50%);width:min(290px,70vw);background:var(--solid);border:1px solid var(--line);border-left:3px solid var(--brass);padding:14px 18px;opacity:0;transition:opacity .12s}#h-status.on{opacity:1}
 #h-status h3{font-family:var(--f-ui);font-weight:600;font-size:19px;letter-spacing:.08em;margin:0 0 10px;text-transform:uppercase;line-height:1.1}#h-status dl{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin:0;font-family:var(--f-text);font-weight:500;font-size:15px}#h-status dt{color:var(--dim);text-transform:uppercase;letter-spacing:.08em}#h-status dd{margin:0;text-align:right;font-family:var(--f-ui)}
@@ -224,6 +224,8 @@ html[lang=es] .tb:not(#t-fire):not(#t-swap){font-size:10px;letter-spacing:.02em}
 .lng{--panel:transparent;--accent:var(--brass);--accent-ink:#14110a}
 #t-swap{right:var(--gr);top:calc(var(--gt) + 50px);width:104px;height:48px;border-radius:6px;border-color:transparent;background:none;font-size:0}
 #t-map{right:calc(var(--gr) + 50px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.04em}
+body.touch #h-nade b{font-size:16px;white-space:nowrap;padding:3px 10px;top:62px}
+#t-board{display:none;right:calc(var(--gr) + 100px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.02em}body.mp.touch #t-board{display:block}@media (max-width:599px){#t-board{right:var(--gr);top:calc(var(--gt) + 250px)}}
 #t-steady{left:calc(var(--gl) + 18px);bottom:calc(var(--gb) + 168px);width:72px;height:72px;display:none;border-color:var(--brass);color:var(--brass)}#t-steady.show{display:block}
 /* touch screens: ammunition top right, the radar under the objective, health under the radar, the radio's band below */
 body.touch{--rs:112px}
@@ -406,6 +408,7 @@ body.touch .t-keys{display:none}
     <button class="tb" id="t-hit" data-no-ad-refresh>Hit</button>
     <button class="tb" id="t-swap" data-no-ad-refresh aria-label="Switch weapon">Swap</button>
     <button class="tb" id="t-map" data-no-ad-refresh>Map</button>
+    <button class="tb" id="t-board" data-no-ad-refresh>Table</button>
     <button class="tb" id="t-steady" data-no-ad-refresh>Steady</button>
     <button class="tb" id="t-pause" data-no-ad-refresh aria-label="Pause">II</button>
   </div>

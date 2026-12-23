@@ -20,12 +20,14 @@
     turn: 5.5,                      // how fast they come round to an aim (radians a second, at most)
     smg: { d: 22, gap: 0.13, burst: [3, 6], rest: [0.45, 1.0], hit: 0.62, fall: 42 },      // damage; seconds between rounds, rounds in a burst, between bursts; the chance to hit up close, and the distance at which it is about a third of that
     rifle: { d: 52, gap: 0.9, burst: [1, 2], rest: [0.8, 1.5], hit: 0.7, fall: 80 },
+    level: [{ hit: 0.6, react: 1.6 }, { hit: 1, react: 1 }, { hit: 1.3, react: 0.65 }],      // easy, regular, hard (round.lv): for the side with no player on it, and only while there is one
     regen: [6, 14]                  // seconds unhurt before health comes back, and how much a second
   };
   // (measured, someone standing still in the open: down in 3.5 s at 6 m, 6 s at 30 m, 10 s at 50 m with the Thompson; 4.5 to 6.5 s with the rifle)
   const NAMES = ['Reed', 'Walsh', 'Novak', 'Hayes', 'Doyle', 'Brandt', 'Quinn', 'Marsh'];      // 0 to 3 are side 0's, 4 to 7 side 1's
   const B = MP.bots = { list: [], on: () => { const r = X.round(); return !!(r && r.bt); }, name: (i) => 'Bot ' + NAMES[i] };
   const range = (a) => a[0] + R() * (a[1] - a[0]), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  let mans = [0, 0]; const lvOf = (b) => { const r = X.round(); return TB.level[r && !mans[b.tm] && mans[1 - b.tm] ? r.lv : 1] || TB.level[1]; };      // mans: the players on each side
   let sentAt = 0, mineT = -1e9, roundId = '';
 
   /* everybody a bot could fight, where he is now: the players from the room, you, and the other bots */
@@ -54,7 +56,7 @@
   function look(b, L) {
     let best = null, bd = 1e9; for (const m of L) { if (!m.up || m.tm === b.tm) continue; const dx = m.x - b.x, dz = m.z - b.z, d = Math.hypot(dx, dz), off = Math.abs(wrap(Math.atan2(-dx, -dz) - b.yaw));
       if (d > TB.see || (off > 1.25 && d > (m.sp > 4 ? TB.near * 1.6 : TB.near) && b.hurtT > 1.5)) continue; const w = m.uid === b.foe ? d * 0.65 : d; if (w >= bd || !clear(b, m)) continue; best = m; bd = w; }
-    if (best) { if (b.foe !== best.uid) { b.foe = best.uid; b.wait = range(TB.react); b.shots = 0; b.fireT = 0; } b.seenX = best.x; b.seenZ = best.z; b.seenT = MO.time; } else b.foe = '';
+    if (best) { if (b.foe !== best.uid) { b.foe = best.uid; b.wait = range(TB.react) * lvOf(b).react; b.shots = 0; b.fireT = 0; } b.seenX = best.x; b.seenZ = best.z; b.seenT = MO.time; } else b.foe = '';
     return best;
   }
   /* where to go when nobody is in sight: where he last saw one, or towards the nearest of the others (not straight to him: a little to one side) */
@@ -68,8 +70,9 @@
     if (W(x, z) || !W(b.x, b.z)) { b.x = x; b.z = z; } else if (W(x, b.z)) b.x = x; else if (W(b.x, z)) b.z = z; else return false; return true;
   }
   function turn(b, yaw, dt, k) { const a = wrap(yaw - b.yaw), m = TB.turn * (k || 1) * dt; b.yaw = wrap(b.yaw + clamp(a, -m, m)); return Math.abs(a); }
+  const sure = B.shot = (b, d) => { const G = b.gun ? TB.rifle : TB.smg; return Math.min(0.95, G.hit * lvOf(b).hit) * Math.exp(-d / G.fall); };      // his chance to hit a man standing still
   function shoot(b, m, d) {
-    const G = b.gun ? TB.rifle : TB.smg; let p = G.hit * Math.exp(-d / G.fall); if (m.sp > 3) p *= 0.65; if (m.low) p *= 0.75; if (b.sp > 1.5) p *= 0.7;
+    const G = b.gun ? TB.rifle : TB.smg; let p = sure(b, d); if (m.sp > 3) p *= 0.65; if (m.low) p *= 0.75; if (b.sp > 1.5) p *= 0.7;
     const hit = R() < p, y0 = eye(b) - 0.15, ty = m.y + (m.low ? 0.7 : 1.2), w = hit ? 0.12 : 0.35 + d * 0.022; let x = m.x + (R() - 0.5) * 2 * w, y = ty + (R() - 0.35) * 2 * w, z = m.z + (R() - 0.5) * 2 * w;
     if (!hit) { const k = 1 + 14 / Math.max(3, d); x = b.x + (x - b.x) * k; y = y0 + (y - y0) * k; z = b.z + (z - b.z) * k; if (Math.hypot(x - m.x, z - m.z) < 0.4) x += 0.6; }
     const l = Math.hypot(x - b.x, y - y0, z - b.z) || 1, H = {}; if (!hit && MO.phys.ray(b.x, y0, b.z, (x - b.x) / l, (y - y0) / l, (z - b.z) / l, l, H, true)) { x = H.x; y = H.y; z = H.z; }
@@ -106,7 +109,7 @@
   B.update = (dt) => {      // (B.hold: the tests stop their thinking with it)
     const r = X.round(); if (!B.on() || r.st !== 'play') { if (B.list.length) B.clear(); return; } if (r.id !== roundId) { B.list = []; roundId = r.id; }
     if (!Net.judge()) { if (B.list.length) { B.list = []; Net.upd({ b: null, bc: null }); } mineT = -1e9; return; } const now = performance.now(); if (now - mineT > 1000) { mineT = now; roster(); }
-    dt = Math.min(dt, 0.3); searched = false; const L = men(), n = Math.max(1, Math.ceil(dt / 0.05)); if (!B.hold) for (const b of B.list) for (let i = 0; i < n; i++) think(b, L, dt / n); publish(false);
+    dt = Math.min(dt, 0.3); searched = false; const L = men(); mans = [0, 0]; for (const m of L) if (!m.bot) mans[m.tm]++; const n = Math.max(1, Math.ceil(dt / 0.05)); if (!B.hold) for (const b of B.list) for (let i = 0; i < n; i++) think(b, L, dt / n); publish(false);
   };
   B.clear = () => { const had = B.list.length; B.list = []; roundId = ''; mineT = -1e9; if (had) Net.upd({ b: null, bc: null }); };
 })();
