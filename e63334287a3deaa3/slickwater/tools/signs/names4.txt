@@ -2,7 +2,7 @@
 clothes|*|Tuesday Trousers|EVERYDAY WEAR|c|c|navy/white/white
 clothes|*|Tuesday Trousers|EVERYDAY WEAR|c|c|white/navy/navy
 clothes|*|Threadbare Minimum|FASHION|l|c|white/teal/teal
-clothes|*|Zarafina|WOMAN · MAN · KIDS|z|c|white/black/black
+clothes|*|Two Left Sleeves|WOMAN · MAN · KIDS|z|c|white/black/black
 clothes|*|Birthday Outfit|WEAR IT ANYWAY|m|c|pink/white/white
 clothes|*|Loose Thread|JEANS|z|c|navy/white/white
 clothes|*|Hand Me Ups|FAMILY FASHION|b|c|navy/white/white

@@ -41,6 +41,7 @@
       city/pool
       city/shapes
       city/trees
+      city/notrees
       city/furniture
       city/subway
       city/paint
@@ -145,7 +146,9 @@
       ragdoll
       wear
       motion
-      crowd`,
+      crowd
+      idlers
+      dogs`,
 
     cars: `
       cars
@@ -156,6 +159,7 @@
       tops
       garage
       cans
+      transit
       es/cars`,
 
     action: `
@@ -176,6 +180,7 @@
     life: `
       traffic
       peds
+      spots
       police
       events
       es/life`,
@@ -204,6 +209,8 @@
       sets/tunnels
       sets/ships
       sets/marina
+      sets/landings
+      sets/under
       sets/wedding
       city/yards
       city/edges
@@ -236,6 +243,7 @@
       story/lines/races
       story/lines/sights
       story/lines/bounties
+      story/lines/favours
       story/kit
       story/tower
       story/m01
@@ -261,6 +269,7 @@
       story/races
       story/sights
       story/bounties
+      story/favours
       es/story`,
 
     screens: `

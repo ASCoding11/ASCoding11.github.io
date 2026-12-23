@@ -31,9 +31,9 @@ fenn radio: It's Fenn.
 [wait 0.6]
 fenn radio: That was a test. We both failed.
   > Era una prueba. Reprobamos los dos.
-fenn radio: I've got ears in three places. Bring him past each one and keep him there a bit.
+fenn radio: I've got ears in three places. Bring him past each one and keep him there a while.
   > Tengo oídos en tres lugares. Pásalo por cada uno y mantenlo ahí un ratito.
-jonah: How long's a bit?
+jonah: How long's a while?
   > ¿Cuánto es un ratito?
 fenn radio: Till I say. He talks to himself. It helps.
   > Hasta que yo diga. Habla solo. Eso ayuda.
