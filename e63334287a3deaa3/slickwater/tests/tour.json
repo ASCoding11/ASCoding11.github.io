@@ -349,5 +349,11 @@
 {"area": "midtown east", "name": "Third Avenue, 48th to 55th", "at": [1212, 14, -200, 0, 0]},
 {"area": "villages", "name": "St Mark's Place, shops above and below", "at": [1350, 1.7, 2928, 20, 10]},
 {"area": "downtown", "name": "The ferry terminal on Pier 11", "at": [1430, 20, 6215, -20, -18]},
+{"area": "midtown east", "name": "Tudor City's front on First Avenue", "at": [1660, 2, 330, 240, 14]},
+{"area": "midtown east", "name": "Tudor City, the blank river walls", "at": [1690, 3, 290, 280, 30]},
+{"area": "midtown east", "name": "Tudor City Place, the three towers", "at": [1572, 20, 300, 110, 25]},
+{"area": "midtown east", "name": "Amster Yard, the garden", "at": [1280, 1.8, -360, 60, 10]},
+{"area": "midtown east", "name": "125 East 38th, at Lexington", "at": [1048, 1.8, 562, 310, 16]},
+{"area": "midtown east", "name": "Fifth and 57th, west side", "at": [588, 1.8, -930, 290, 12]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
