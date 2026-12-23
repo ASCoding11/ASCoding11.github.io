@@ -23,6 +23,13 @@ if (only.includes('line')) {
   }, a));
   bad.slice(0, 20).forEach(b => log('  blocked', b)); ok('line ' + bad.length + ' of ' + n, !bad.length);
 }
+// places to sit (ONLY=seats): how many RP.Parks.seats has in each square, all of them with a floor under them
+if (process.env.ONLY && only.includes('seats')) {
+  const AT = { bryant: [370, 320], union: [810, 2340], madison: [660, 1650], washington: [600, 3230], circle: [-288, -1149], highline: [-876, 2000], stuy: [1760, 2095], penn: [-380, 1400], tompkins: [1870, 3000], greeley: [215, 910], father: [261, 3362], memorial: [430, 5630], bowling: [775, 6290] };
+  for (const n in AT) { const r = await ev(async ([x, z]) => {
+    await RP.Game.go({ x, y: 0, z, yaw: 0 }); for (let i = 0; i < 160 && (RP.Parks.busy || i < 16); i++) { __RP__.sim(2); await new Promise(f => setTimeout(f, 15)); } await new Promise(f => setTimeout(f, 250)); __RP__.sim(2);
+    const S = RP.Parks.seats; return [S.length, S.filter(s => s.length !== 4 || s.some(v => !isFinite(v)) || s[1] < 3 && Math.abs(RP.City.floor(s[0], s[2]) - s[1]) > 0.6).length]; }, AT[n]); log(n, r.join(' seats, no floor ')); ok('seats ' + n, r[0] > 0 && r[1] === 0); }
+}
 for (const n of only) {
   if (!WAYS[n]) continue;
   const [x, z, yaw, steps, good] = WAYS[n];

@@ -1,30 +1,22 @@
 # Sound: what comes next
 
 Written 23 December 2026, when the map took over. Sound stands as a first full version (see `tests/sound-listen.md` for what is doubtful). The order below is the order to work in.
-Room left: 30.7 MB of 35 is used. The 18 radio songs are 13 MB of that; the first thing to shrink if space is short.
+Room left: 34.3 MB of 35 is used. The 18 radio songs are 13 MB of that; the first thing to shrink if space is short.
 
-## 1. A sound of its own for each neighbourhood (`MANHATTAN.md`)
+## 1. Places: done, and what is missing
 
-Today `js/citysound.js` mixes the same beds everywhere, by how many people and cars a place has (`NYC`, 14 circles). Next: let a place name beds and events of its own.
+`js/placesound.js` and `assets/sound/places.json` (made by `tools/sound/places.py`): fountains and falls, 17 church towers that strike the hour, boats tied up, the ferry, gulls, chess, courts, playgrounds, a drummer, carriage horses, steam, manhole covers, kneeling buses, cabs, shutters, crossings, trains on the Manhattan and Williamsburg Bridges, the subway under the 2,900 real gratings. Rooms named central, library, station, garage, church or vault get their echo and background by themselves (`KNOWN` in `js/citysound.js`).
 
-| Place | Wanted | Have |
-|---|---|---|
-| Times Square | a roar of voices, the screens' own sound | `crowd`, `avenue`; no screens |
-| Seaport | ropes, gulls, wooden decks, ferry horn | `river` |
-| Chinatown | markets, crates, shutters, Cantonese voices only if a free recording is found, never imitated | `crowd` |
-| Hudson side | wind, halyards against masts | `wind`, `river` |
-| Churches | a bell on the hour, only where a church with a bell stands | nothing |
-| Subway gratings | the train only where a line really runs | `subway`; heard within 70 m of a station's stairs, not yet along the line under the gratings |
-| World Trade Center memorial | stays quiet | done: the city steps back there |
+- **Nobody is drawn** at the drummer's pitch, the courts, the playgrounds, the chess tables or on the bridge tracks. The first four are heard from some way off only, until somebody sets `RP.PlaceSound.seen.buckets = true` (kids, ball, chess).
+- A new place: add it to `places.py`. A new fountain: the same. Church positions come from `tools/landmarks/known.json`.
+- Not there: Times Square's screens have no sound; Chinatown has no market of its own (voices only from a free recording, never imitated).
 
-Nothing for Brooklyn or Queens beyond a far hum over the water: take their circles out of `NYC` and check that no event plays across the river. The circles are centred by eye; check them against the map.
+## 2. By name, for other parts
 
-## 2. Sounds other parts have asked for
-
-- Missing: train over a bridge, manhole clank under a car, crosswalk beep, roll-down shutter, phone buzz and message, lock pick, glass case, alarm bell of an old building, lift ding, ferry horn.
-- There already, ask for them by name with `RP.Audio.play`: `door.shop`, `lock`, `lift` (the machine, not the ding), `glass.big`, `caralarm`, `coins`. Cash is `RP.Audio.ui('cash')`. City Patrol chatter is `RP.Audio.say('radio.up1')` and its neighbours.
-- The scanner in mission 1: `js/talk.js` already narrows a line marked `via: 'radio'`, but adds no crackle or squelch. The treatment exists in Python (`walkie()` in `street.py`); it is needed in the page as a call that `talk.js` can ask for by name.
-- Rooms: `RP.emit('room', id, in)` and `RP.emit('door', room, part, open)` are not listened to. Give the garage and each other room its echo (`RP.Audio.roomIs`), its own bed (`RP.CitySound.room`), and its doors a sound.
+- `RP.Audio.play`: `page drip chair turnstile swipe.bad chime lift.ding lift.doors pick pick.open case.break phone.buzz phone.msg shutter squelch crackle kneel rolldown manhole`, and from before `door.shop lock lift glass.big caralarm coins`. `RP.Audio.ui('message')`, `ui('buzz')`, `ui('cash')`.
+- `RP.Audio.alarm(true)` is the old bell on the wall.
+- The set opens and closes with a squelch for the patrol's calls.
+- Doors: `RP.emit('door', room, part, open)` is heard by itself, by the part's `mat` (wood, metal, glass). A story line with `via: 'radio'` too: the set opens and closes.
 
 ## 3. The weakest things we have
 
