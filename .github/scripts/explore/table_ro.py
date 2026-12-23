@@ -26,7 +26,7 @@ VENUS=(-289,-141.5,-62,50); PLAT=8.0      # the platform of the Temple of Venus 
 MAXENTIUS=(-404,-314,6,100)
 def _venus(x,y,h):
     import numpy as np; return np.interp(x,[-289,-255],[8.4,PLAT])
-LAY=[(_r(*VENUS),_venus),(_r(-406,-312,2,101),2.6),(oval(-18.5),0.0),(arena(1.7),-6.1),(_r(152,262,40,82),-2.6)]      # the last: the gladiators' school, dug out below the street
+LAY=[(_r(*VENUS),_venus),(_r(-406,-312,2,101),2.6),(oval(-29),lambda x,y,d:d*(1-.25*(d>0))),(oval(-25),lambda x,y,d:d*(1-.5*(d>0))),(oval(-21.5),0.0),(arena(1.7),-6.1),(_r(152,262,40,82),-2.6)]      # the last: the gladiators' school, dug out below the street
 # ---- what each outline is
 def _in(q,b): return b[0]<q[0]<b[1] and b[2]<q[1]<b[3]
 RUINS=[(-480,-137,-300,62),(-150,-84,-92,46),(150,262,38,84),(95,340,120,300),(-420,-300,60,100)]

@@ -31,7 +31,7 @@
     }
     attic(T, b, k, W, v, rnd);
     // the number of the gate, cut over the arch and once painted red
-    const n = R.number(k); if (n) P.label(T, b, c, 7.75, 0.645, 1.7, 0.52, ROMAN(n), { col: '#7a4a38', px: 80, size: 0.44 });
+    const n = R.number(k); if (n) P.label(T, b, c, 7.75, 0.645, 2.0, 0.6, ROMAN(n), { col: '#3f1710', px: 80, size: 0.52 });
     b.pop();
     piers(T, k, 0, 2.7, ARCH);
     if (!blocked) for (const [lo, s] of [[10.5, 1]]) R.solid(T, k - 0.36, 1.35, k + 0.36, 1.35, lo, SILL[s] + 0.2);

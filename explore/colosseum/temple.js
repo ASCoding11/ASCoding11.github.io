@@ -23,6 +23,8 @@
     T.solidWalls.push([X1 + 1.55, Y0, X1 + 1.55, Y1, -5, H - 0.4]);
     // north and south: the ground climbs along them
     const run = (y, out) => { const n = 24; for (let i = 0; i < n; i++) { const a = lerp(X0 + 6, X1 + 1.5, i / n), c = lerp(X0 + 6, X1 + 1.5, (i + 1) / n), ga = g(a, y + out * 2.4) - 0.6, gc = g(c, y + out * 2.4) - 0.6, z = -(y + out * 0.4), q = out > 0 ? [[c, gc, z], [a, ga, z], [a, H + 0.35, z], [c, H + 0.35, z]] : [[a, ga, z], [c, gc, z], [c, H + 0.35, z], [a, H + 0.35, z]]; (i % 5 === 2 ? R.tufa : i % 7 === 3 ? R.rough : R.brick)(b, 0.82 + 0.12 * rnd()); b.quad(...[].concat(...q)); R.trav(b, 0.7); b.box(a, H + 0.35, Math.min(z, z + out * 1.2), c, H + 0.6, Math.max(z, z + out * 1.2) + 0.08, 'xX'); T.solidWalls.push([a, y + out * 0.45, c, y + out * 0.45, -5, H - 0.4]); } }; run(Y0, -1); run(Y1, 1);
+    // the ground on the map slopes off over the last few metres: the pavement goes level to the edge
+    (T.decks = T.decks || []).push({ p: [[[X0 + 12, Y0 + 0.3], [X1 + 1.2, Y0 + 0.3], [X1 + 1.2, Y1 - 0.3], [X0 + 12, Y1 - 0.3]]], h: H });
     // railings along the edge, open where the stairs come up
     const S = [[X1, Y0 + 6], [X1, Y1 - 6]]; R.rail(T, [[X0 + 14, Y0 + 0.4], [X1 + 1, Y0 + 0.4], [X1 + 1, S[0][1] - 2.4]], H, { b, gap: 2.4 }); R.rail(T, [[X1 + 1, S[0][1] + 2.4], [X1 + 1, S[1][1] - 2.4]], H, { b, gap: 2.4 }); R.rail(T, [[X1 + 1, S[1][1] + 2.4], [X1 + 1, Y1 - 0.4], [X0 + 6, Y1 - 0.4]], H, { b, gap: 2.4 });
     // the two stairs from the square
