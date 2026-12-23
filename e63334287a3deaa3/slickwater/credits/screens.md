@@ -24,4 +24,4 @@ Twelve posters of invented firms, drawn in code for this game (`tools/screens/ro
 
 ## The lines on the cards of `tools/map/more.txt`
 
-In our own words. The facts behind 86 of them (December 2026) were read in the introductions of the buildings' articles on Wikipedia; no text was taken. `tools/map/addresses.txt`: the well-known house numbers, written down by hand.
+In our own words. The facts behind 112 of them (December 2026) were read in the introductions of the buildings' articles on Wikipedia; no text was taken. `tools/map/addresses.txt`: the well-known house numbers, written down by hand.
