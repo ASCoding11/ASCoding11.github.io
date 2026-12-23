@@ -1,29 +1,29 @@
 /*
- * HUD (RP.HUD), rebuilt December 2026. The middle of the screen is for aiming: only the crosshair, hit feedback and the
- * pointers (a guard noticing you, a grenade, who hit you) go there. Everything else keeps to the edges, sits on a soft
- * shadow instead of in a box, shows when it changes and then goes quiet:
+ * HUD (RP.HUD). The middle of the screen is for aiming: only the crosshair, hit feedback and the pointers (a guard noticing you, a
+ * grenade, who hit you) go there. Everything else keeps to the edges, shows when it changes and then goes quiet. How it looks and
+ * why: assets/screens/STYLE.md.
  *
- *   objective   top left: the line stays, its hint goes after a few seconds (tap the line on a phone, or pause, to read
- *               it again); a finished one is ticked before the next slides in
- *   card        the mission's name and place, lower left, for the first few seconds
- *   map         bottom left (top left on phones), drawn as shapes so it stays sharp and turning with the view; the ring
- *               round it is health on the left (the notch is how far it comes back by itself) and armour on the right,
- *               with stamina inside
- *   weapon      bottom right: the gun's outline, drawn from the real model with its fitted parts, rounds, throwables
- *   alert       top right: pips while they are after you; once nobody can see you they blink, over a line that runs out
- *               as they give up
- *   feed        above the weapon: what you picked up (RP.emit('toast', text)); RP.emit('callout', text) goes under the
- *               crosshair instead, for things about what you just did. On a phone both take turns in that one place
- *   prompt, subtitles   lower middle
+ *   objective   top left: a line; its hint goes after a few seconds. Under it: H.meter(name, 0..1, warn); H.meter(null) takes them away
+ *   map         bottom left (top left on phones), js/map.js draws the city, js/gps.js knows the way. The ring round it is a dial: health
+ *               to the left, armour to the right (only when you wear any), breath at the bottom while you spend it. Beside it: the next
+ *               turn, then the street and district when they change
+ *   patrol      top right: how much City Patrol wants you (an arc of five) and what they know (RP.Police.clues, small pictures);
+ *               under it Halcyon's and other guards' alert, then money when it changes
+ *   weapon, speed   bottom right · feed: what you picked up · callout: under the crosshair, about what you just did
+ *   talk        lower middle, the speaker's name first, on a dark plate; choices over it (js/talk.js runs them)
  *   wheel       Tab: eight slices on a computer; on a phone, every weapon you carry as a card to tap
  *
- * Phones: the buttons are in index.html (#touch) and laid out there; H.buildTouch gives them their icons, moves the
- * weapon's outline and rounds into the weapon button, and shows the one contextual button (#tUse) with what it would do.
+ *   H.card(kicker, title, place, s) · H.objective(text, sub) · H.interact (what E would do) · H.fade(fn): the picture goes dark, fn, and back
+ *   H.dist(m) a distance in words · H.miles() · H.search() where they look for you { x, z, r } or null
+ * RP.Police.clues, when there are any: [{ kind: 'car' | 'clothes' | 'face' | 'gun' | 'plate' | 'mask', color: '#hex', sure: true }]; .area { x, z, r }.
+ *
+ * Phones: the buttons are in index.html (#touch); H.buildTouch gives them their icons, moves the weapon into the weapon button, and shows
+ * the one contextual button (#tUse) with what it would do.
  */
 (function () {
   'use strict';
   var T = THREE, M = RP.M, WP = RP.Weapons, TU = RP.TUNING, DEG = 180 / Math.PI;
-  var H = RP.HUD = { fade: 1, lastAction: 0, subs: [], calls: [], callT: 0, obj: { text: '', sub: '', hintT: 0, swapT: 0, next: null } };
+  var H = RP.HUD = { seen: 1, line: true, choice: true, lastAction: 0, subs: [], calls: [], callT: 0, obj: { text: '', sub: '', hintT: 0, swapT: 0, next: null } };
   var $ = function (id) { return document.getElementById(id); };
   var t = RP.t, again = RP.again;   // words: see core.js. What the HUD is given is English, or a sentence RP.t put together
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -32,25 +32,15 @@
   function cls(el, c, on) { on = !!on; var k = '_c_' + c; if (el[k] !== on) { el[k] = on; el.classList.toggle(c, on); } }
   function css(el, k, v) { if (el['_s_' + k] !== v) { el['_s_' + k] = v; el.style.setProperty(k, v); } }
 
-  // ------------------------------------------------------------------ icons
-  // line icons for the phone buttons (24 x 24)
-  var ICON = {
-    fire: '<path d="M8.5 20.5h7V10c0-3.4-1.6-5.9-3.5-7-1.9 1.1-3.5 3.6-3.5 7z"/><path d="M8.5 16.5h7"/>',
-    aim: '<circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/>',
-    jump: '<path d="M6 12.5l6-6 6 6M6 18.5l6-6 6 6"/>',
-    cover: '<path d="M3.5 20.5V5.5h7v15z"/><circle cx="16.7" cy="8.7" r="2.3"/><path d="M13.7 20.5v-4.7a3 3 0 0 1 6 0v4.7"/>',
-    reload: '<path d="M19 12a7 7 0 1 1-2.3-5.2"/><path d="M19.3 3.3v4.2h-4.2"/>',
-    melee: '<path d="M5.5 12V9.2a1.65 1.65 0 0 1 3.3 0V8.1a1.65 1.65 0 0 1 3.3 0v-.3a1.65 1.65 0 0 1 3.3 0v1.1a1.65 1.65 0 0 1 3.3 0v5.3c0 3-2.2 5.3-5.3 5.3h-2.5c-3.2 0-5.4-2.1-5.4-5.3V12h5.6a1.7 1.7 0 0 1 0 3.4H8.7"/>',
-    throw: '<circle cx="11.5" cy="15" r="5.7"/><path d="M9.6 9.5V6h3.8v3.5M13.4 7l3.4-2.4 1.9 4"/>',
-    sneak: '<path d="M3 12s3.3-5.8 9-5.8S21 12 21 12s-3.3 5.8-9 5.8S3 12 3 12z"/><circle cx="12" cy="12" r="2.5"/><path d="M4.5 19.5l15-15"/>',
-    go: '<path d="M6 15.5l6-7 6 7"/>',
-    stop: '<path d="M6 8.5l6 7 6-7"/>',
-    hand: '<circle cx="12" cy="12" r="8.5"/><path d="M10 16.5v-9h2.7a2.7 2.7 0 0 1 0 5.4H10"/>',
-    map: '<path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13"/>',
-    pause: '<path d="M9 6v12M15 6v12" stroke-width="2.6"/>',
-    fist: '<path d="M5.5 12V9.2a1.65 1.65 0 0 1 3.3 0V8.1a1.65 1.65 0 0 1 3.3 0v-.3a1.65 1.65 0 0 1 3.3 0v1.1a1.65 1.65 0 0 1 3.3 0v5.3c0 3-2.2 5.3-5.3 5.3h-2.5c-3.2 0-5.4-2.1-5.4-5.3V12h5.6a1.7 1.7 0 0 1 0 3.4H8.7"/>'
+  H.icon = RP.Icons.svg;
+
+  // ------------------------------------------------------------------ distances and speeds
+  H.miles = function () { var u = RP.settings.units; return u === 'mi' || u !== 'km' && !(window.BackRoomLang && BackRoomLang.get && BackRoomLang.get() === 'es'); };
+  H.dist = function (m) {
+    if (H.miles()) { var ft = m * 3.281; if (ft < 1000) return (ft < 100 ? Math.max(10, Math.round(ft / 10) * 10) : Math.round(ft / 50) * 50) + ' ft'; m /= 1609.3; return (m < 10 ? m.toFixed(1) : Math.round(m)) + ' mi'; }
+    if (m < 995) return (m < 100 ? Math.max(5, Math.round(m / 5) * 5) : Math.round(m / 50) * 50) + ' m'; m /= 1000; return (m < 10 ? m.toFixed(1) : Math.round(m)) + ' km';
   };
-  H.icon = function (n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[n] || '') + '</svg>'; };
+  H.search = function () { var q = RP.Police, A = RP.Alert; if (q && q.level > 0 && q.area) return q.area; return A.level > 0 && A.searchCentre ? { x: A.searchCentre.x, z: A.searchCentre.z, r: A.searchR } : null; };
 
   // A weapon's outline, side on, drawn once by the game's own renderer from the real model (with its fitted parts) and
   // kept as a picture. Long guns fill the width; smaller things keep some of their real size next to them.
@@ -58,7 +48,7 @@
   H.gunIcon = function (id, mods) {
     var on = mods ? Object.keys(mods).filter(function (k) { return mods[k]; }).sort() : [], key = id + ':' + on.join('+');
     if (guns[key] !== undefined) return guns[key];
-    if (id === 'fists') return (guns[key] = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 64 24" fill="none" stroke="#f6f1e7" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round">' + ICON.fist + '</svg>'));
+    if (id === 'fists') return (guns[key] = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 64 24" fill="none" stroke="#eef0ec" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + RP.Icons.L.fist + '"/></svg>'));
     var g = null; try { g = WP.model(id); } catch (e) {}
     if (!g) return (guns[key] = '');
     if (on.length) WP.dress(g, mods);
@@ -77,7 +67,7 @@
     r.readRenderTargetPixels(gi.rt, 0, 0, IW, IH, gi.px);
     r.setRenderTarget(was); r.setClearColor(gi.cc, ca); r.shadowMap.autoUpdate = auto; gi.sc.remove(g);
     var x = gi.cv.getContext('2d'), im = x.createImageData(IW, IH), d = im.data;
-    for (var j = 0; j < IH; j++) for (var i = 0; i < IW; i++) { var o = (j * IW + i) * 4; d[o] = 246; d[o + 1] = 241; d[o + 2] = 231; d[o + 3] = gi.px[((IH - 1 - j) * IW + i) * 4 + 3]; }
+    for (var j = 0; j < IH; j++) for (var i = 0; i < IW; i++) { var o = (j * IW + i) * 4; d[o] = 238; d[o + 1] = 240; d[o + 2] = 236; d[o + 3] = gi.px[((IH - 1 - j) * IW + i) * 4 + 3]; }
     x.putImageData(im, 0, 0);
     // drawn again a little smaller so its edge is smooth
     var cv = document.createElement('canvas'); cv.width = IW / 2; cv.height = IH / 2; var y = cv.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(gi.cv, 0, 0, IW / 2, IH / 2);
@@ -89,9 +79,9 @@
   // ------------------------------------------------------------------ set-up
   H.init = function () {
     var e = H.el = {};
-    ['hud', 'cross', 'hitmark', 'dmgDir', 'aware', 'awS1', 'awS2', 'nades', 'tl', 'objective', 'objMark', 'alert', 'card', 'bl', 'minimap', 'stealthTag', 'feed', 'br', 'wName', 'wIcon', 'wAmmo', 'wMag', 'wRes', 'wThrow', 'wThrowI', 'wThrowN', 'wLoad', 'speed', 'prompt', 'subs', 'callout', 'wheel', 'hurt', 'tUse'].forEach(function (id) { e[id] = $(id); });
-    H.mm = e.minimap.getContext('2d');
-    window.addEventListener('resize', measure); measure();
+    ['hud', 'cross', 'hitmark', 'dmgDir', 'aware', 'awS1', 'awS2', 'nades', 'tl', 'objective', 'objMark', 'alert', 'card', 'bl', 'minimap', 'stealthTag', 'feed', 'br', 'wName', 'wIcon', 'wAmmo', 'wMag', 'wRes', 'wThrow', 'wThrowI', 'wThrowN', 'wLoad', 'speed', 'prompt', 'subs', 'callout', 'wheel', 'hurt', 'tUse', 'by', 'way', 'here', 'meters', 'tr', 'patrol', 'clues', 'purse', 'choice', 'dip'].forEach(function (id) { e[id] = $(id); });
+    H.mm = e.minimap.getContext('2d'); H.sp = e.speed.getContext('2d');
+    window.addEventListener('resize', scale); scale(); prefs(); RP.on('setting', function () { scale(); prefs(); });
     // the hit marker pops (scales in, then fades): white for a hit, gold for a head shot, red for the last one
     RP.on('hitmark', function (k) {
       var hm = e.hitmark; hm.className = ''; void hm.offsetWidth; hm.className = 'on ' + k;
@@ -99,13 +89,12 @@
       RP.Audio.ui(k === 'kill' || k === 'head' ? k : 'hit'); RP.haptic(k === 'kill' || k === 'head' ? k : 'hit'); H.lastAction = RP.G.time;
     });
     RP.on('sub', function (text, dur) {
-      if (RP.settings.subtitles === false) return;
-      // two guards saying the same line at once show it once
-      for (var i = 0; i < H.subs.length; i++) if (H.subs[i].text === text) { H.subs[i].t = Math.max(H.subs[i].t, dur || 2.5); return; }
-      // two lines at a time; a phone has room for one, and there the radio isn't cut off by a shout
-      if (RP.touch && H.subs.length && /^Radio/.test(H.subs[0].text) && !/^Radio/.test(text)) return;
+      if (RP.settings.subtitles === false) return; for (var i = 0; i < H.subs.length; i++) if (H.subs[i].text === text) { H.subs[i].t = Math.max(H.subs[i].t, dur || 2.5); return; }   // two guards saying the same line at once show it once
+      if (H.lineNow && !/^Radio/.test(text)) return;                               // (somebody of the story is talking: shouts can be heard, not read)
       H.subs.push({ text: text, t: dur || 2.5 }); if (H.subs.length > (RP.touch ? 1 : 2)) H.subs.shift(); renderSubs();
     });
+    RP.on('line', function (l) { H.lineNow = l; if (l) H.subs = []; renderSubs(); });
+    RP.on('choice', choice);
     RP.on('toast', feed);
     RP.on('callout', callout);
     RP.on('hurt', function (p, info) {
@@ -113,7 +102,9 @@
       if (info && info.from && info.from.pos) { var a = Math.atan2(info.from.pos.x - p.pos.x, info.from.pos.z - p.pos.z) - RP.Cam.yaw; H.dmgArc(a); }
     });
     RP.on('shot', function () { H.lastAction = RP.G.time; });
-    buildWheel();
+    RP.on('street', here); RP.on('district', here); RP.on('cash', cash); RP.on('nocash', function () { cash(0); feed('Not enough money'); });
+    RP.on('heat', function (l, was) { H.heatT = 3; if (l > (was || 0)) RP.Audio.ui('objective'); });
+    buildPatrol(); buildWheel();
     if (RP.touch) H.buildTouch();
     words(); document.addEventListener('backroom:lang', words);
   };
@@ -123,21 +114,20 @@
     txt(e.stealthTag, t('Sneaking')); txt(e.objective.children[0], t('New objective')); txt(e.objective.children[1], again(o.text)); txt(e.objective.children[2], again(o.sub)); H._rects = null;
     (H.cardWas || []).forEach(function (w, i) { txt(e.card.children[i], again(w)); });
     renderSubs(); if (H.callWas) txt(e.callout, again(H.callWas)); Array.prototype.forEach.call(e.feed.children, function (d) { d.textContent = again(d._k) + (d._n > 1 ? '  x' + d._n : ''); });
-    if (H.interact) H.interact = again(H.interact);
+    if (H.interact) H.interact = again(H.interact); here(); H._pr = null; H._cl = null; H._spd = null; H._way = null; Object.keys(H.metre || {}).forEach(function (k) { H.metre[k].el.firstChild.textContent = again(k); });
     if (p && RP.G.running) { txt(e.wName, t(RP.Player.def(p).name)); H.update(0, p); }
   }
-  // canvas size for the map, and the corners the objective marker steps round
-  function measure() {
-    H._rects = null;
-    var cv = H.el.minimap, c = parseFloat(getComputedStyle(cv).width) || 160, k = (RP.uiScale || 1) * Math.min(2, window.devicePixelRatio || 1), S = Math.round(c * k);
-    if (cv.width !== S) cv.width = cv.height = S;
-    H.mmK = S / c;
-  }
+  // the size of everything: drawn for a window 900 px high, larger on higher ones (js/main.js), times what Settings say
+  function scale() { var s = M.clamp(window.innerHeight / 900, 1, 1.6), k = +RP.settings.hudScale || 1; RP.uiScale = RP.touch ? 1 : Math.min(s * k, window.innerWidth / 1100 * 1.25); document.documentElement.style.setProperty('--ui', RP.uiScale.toFixed(3)); measure(); }
+  function prefs() { var S = RP.settings, b = document.body; b.setAttribute('data-hud', S.hud || 'full'); b.setAttribute('data-sub', S.subSize || 'm'); b.classList.toggle('bare', S.subBack === false); H._way = H._spd = null; if (H.el.objective) H._rects = null; }
+  // the canvases' own pixels, and the corners the goal's marker steps round
+  function fit(cv) { var w = parseFloat(getComputedStyle(cv).width) || 160, h = parseFloat(getComputedStyle(cv).height) || 120, k = (RP.uiScale || 1) * Math.min(2, window.devicePixelRatio || 1); w = Math.round(w * k); h = Math.round(h * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return k; }
+  function measure() { H._rects = null; H.mmK = fit(H.el.minimap); H.spK = fit(H.el.speed); H._spd = null; patch.s = 0; }
   // a mission starts (or starts again): nothing of the last one stays on screen
   H.reset = function () {
     var e = H.el;
     H.subs = []; renderSubs(); e.feed.textContent = ''; e.dmgDir.textContent = '';
-    H.obj = { text: '', sub: '', hintT: 0, swapT: 0, next: null };
+    H.obj = { text: '', sub: '', hintT: 0, swapT: 0, next: null }; H.lineNow = null; renderSubs(); H.meter(null); H.hereT = 0; H.cashT = 0; H.heatT = 0; choice(null); cls(e.dip, 'on', false);
     ['on', 'new', 'done', 'calm'].forEach(function (c) { cls(e.objective, c, false); });
     cls(e.card, 'on', false); cls(e.callout, 'on', false); cls(e.alert, 'on', false);
     H.cardT = H.callT = H.lostT = 0; H.calls = []; H._al = 0; H.interact = null; H.hurtK = 0; H._wKey = null; H.lastAction = 0; H.hpLag = null; H.span = null;
@@ -172,11 +162,33 @@
     cls(c, 'on', true); H.cardT = secs || 5;
   };
   function renderSubs() {
-    H.el.subs.innerHTML = H.subs.map(function (s) {
-      var i = s.text.indexOf(': '), who = i > 0 && i < 18 ? s.text.slice(0, i) : '';
-      return '<div>' + (who ? '<b>' + esc(again(who)) + '</b>' + esc(again(s.text.slice(i + 2))) : esc(again(s.text))) + '</div>';
-    }).join('');
+    var l = H.lineNow, L = l && RP.settings.subtitles !== false ? [[l.name, l.text, l.via, l.who]] : H.subs.map(function (s) { var i = s.text.indexOf(': '), who = i > 0 && i < 18 ? s.text.slice(0, i) : ''; return [who && again(who), again(who ? s.text.slice(i + 2) : s.text)]; });
+    H.el.subs.innerHTML = L.map(function (s) { return '<div' + (s[3] === 'mara' || s[3] === 'jonah' ? ' class="' + s[3] + '"' : '') + '>' + (s[0] ? '<b>' + (s[2] && s[2] !== 'tape' ? RP.Icons.svg(s[2] === 'radio' ? 'horn' : 'phone') : '') + esc(s[0]) + '</b> ' : '') + '<span>' + esc(s[1]) + '</span></div>'; }).join('');
   }
+  // ---- an answer to give: 1 to 4, the cross of a gamepad, or a tap. js/talk.js counts the time and takes the keys
+  var CROSS = ['left', 'up', 'right', 'down'];
+  function choice(c) {
+    var b = H.el.choice; H.ask = c; cls(b, 'on', !!c); if (!c) return; var pad = RP.In.lastDevice === 'pad';
+    b.innerHTML = '<i' + (c.time ? '' : ' hidden') + '><u></u></i>' + c.opts.map(function (t, i) { return '<button type="button" data-no-ad-refresh>' + (RP.touch && !pad ? '' : '<kbd class="' + (pad ? 'pad ' + CROSS[i] : '') + '">' + (pad ? RP.Icons.svg('go') : i + 1) + '</kbd>') + '<span>' + esc(t) + '</span></button>'; }).join('');
+    Array.prototype.forEach.call(b.querySelectorAll('button'), function (q, i) { q.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); RP.Talk.pick(i); }); });
+  }
+  // ---- how much of something there is, or how long is left: a ruler of 24 ticks under the objective
+  H.meter = function (name, v, warn) {
+    var L = H.metre || (H.metre = {}), m, k; if (name == null) { for (k in L) L[k].el.remove(); H.metre = {}; return; }
+    if (v == null) { if (L[name]) { L[name].el.remove(); delete L[name]; } return; }
+    m = L[name]; if (!m) { m = L[name] = { el: document.createElement('div') }; m.el.innerHTML = '<span></span><i><u></u></i>'; m.el.firstChild.textContent = again(name); H.el.meters.appendChild(m.el); }
+    css(m.el.lastChild.firstChild, 'width', (Math.round(M.clamp(v, 0, 1) * 24) / 24 * 100).toFixed(2) + '%'); cls(m.el, 'warn', warn);
+  };
+  H.fade = function (fn) {
+    var d = H.el.dip; if (RP.test && !RP.live) { if (fn) fn(); return; } cls(d, 'on', true); clearTimeout(H._dip); H._dip = setTimeout(function () { try { if (fn) fn(); } finally { H._dip = setTimeout(function () { cls(d, 'on', false); }, 160); } }, 420);
+  };
+  // ---- where you are, when it changes; money, when it changes
+  var hereWas = '';
+  function here() {
+    var S = RP.Gps, h = H.el.here, d = S.district ? t(S.district) : '', a = S.street; if (!a && !d) return; txt(h.children[0], a || d); txt(h.children[1], a ? d : ''); if (a + d !== hereWas) { hereWas = a + d; H.hereT = 4.5; }
+  }
+  function money(n) { return (n < 0 ? '\u2212$' : '$') + Math.abs(n).toLocaleString('en-US'); }
+  function cash(n) { var b = H.el.purse; txt(b.children[0], money(RP.Cash.n)); H.cashT = 5; H.cashN = (H.cashT0 > 0 ? H.cashN || 0 : 0) + n; H.cashT0 = 3.2; txt(b.children[1], H.cashN ? (H.cashN > 0 ? '+' : '') + money(H.cashN) : ''); cls(b.children[1], 'out', H.cashN < 0); }
   function callout(text) { H.callWas = text; txt(H.el.callout, again(text)); cls(H.el.callout, 'on', true); H.callT = 1.8; }
   function feed(text) {
     if (RP.touch) { if (H.calls.indexOf(text) < 0 && H.calls.length < 4) H.calls.push(text); return; }   // a phone has one place for messages: they take turns there
@@ -189,8 +201,10 @@
     var d = document.createElement('div'); d.className = 'arc'; d.style.transform = 'rotate(' + (-a * DEG) + 'deg)';
     H.el.dmgDir.appendChild(d); setTimeout(function () { d.remove(); }, 1200);
   };
+  // the key or button for an action, as it is set now (js/input.js)
   var KEYS = { fire: 'Click', interact: 'E', enter: 'F', cover: 'Q', jump: 'Space', reload: 'R' }, PADS = { fire: 'RT', interact: 'Y', enter: 'Y', cover: 'RB', jump: 'A', reload: 'X' };
-  function keyCap(a) { return RP.In.lastDevice === 'pad' ? '<kbd class="pad">' + (PADS[a] || '') + '</kbd>' : '<kbd>' + t(KEYS[a] || '') + '</kbd>'; }
+  function keyCap(a) { var pad = RP.In.lastDevice === 'pad', n = RP.In.label ? RP.In.label(a, pad) : pad ? PADS[a] : KEYS[a]; return '<kbd' + (pad ? ' class="pad"' : '') + '>' + esc(t(n || '')) + '</kbd>'; }
+  H.keyCap = keyCap;
 
   // ------------------------------------------------------------------ the weapon wheel
   function owned(p, cat) { return WP.byCat(cat).filter(function (id) { return p.inv[id]; }); }
@@ -208,10 +222,10 @@
     WP.CATS.forEach(function (c, i) {
       var a = (i * 45 - 90) / DEG, p0 = polar(97, a - h), p1 = polar(97, a + h), p2 = polar(47, a + h * 0.97), p3 = polar(47, a - h * 0.97), m = polar(37.5, a);
       svg += '<path data-cat="' + c + '" d="M' + p0 + ' A97 97 0 0 1 ' + p1 + ' L' + p2 + ' A47 47 0 0 0 ' + p3 + ' Z"/>';
-      html += '<div class="ws" data-cat="' + c + '" style="left:' + (50 + +m[0]) + '%;top:' + (50 + +m[1]) + '%"><img alt=""><span></span><u></u></div>';
+      html += '<div class="ws" data-cat="' + c + '" style="left:' + (50 + m[0] * 0.943) + '%;top:' + (50 + m[1] * 0.943) + '%"><img alt=""><span></span><u></u></div>';
     });
-    w.innerHTML = '<div class="wring"><svg viewBox="-100 -100 200 200"><circle r="46.2" fill="rgba(10,15,28,.62)"/>' + svg + '</svg>' + html + '<div class="wmid"></div></div>';
-    H.wPaths = w.querySelectorAll('path'); H.wSlots = w.querySelectorAll('.ws'); H.wMid = w.querySelector('.wmid');
+    w.innerHTML = '<div class="wring"><svg viewBox="-106 -106 212 212"><circle r="46.2" class="hub"/>' + svg + '<circle class="tk" r="101" pathLength="100" stroke-dasharray=".18 .82" stroke-dashoffset=".09"/><g class="ix"><path d="M0 -99l-3.4 -6.500h6.800z"/></g></svg>' + html + '<div class="wmid"></div></div>';
+    H.wPaths = w.querySelectorAll('path'); H.wSlots = w.querySelectorAll('.ws'); H.wMid = w.querySelector('.wmid'); H.wIx = w.querySelector('.ix');
     H.wPaths.forEach(function (b) {   // a mouse that isn't captured can point and click
       b.addEventListener('mouseenter', function () { if (!RP.In.locked) H.wheelSel = b.getAttribute('data-cat'); });
       b.addEventListener('click', function () { H.wheelSel = b.getAttribute('data-cat'); H.closeWheel(true); });
@@ -240,7 +254,7 @@
     WP.CATS.forEach(function (c) {
       owned(p, c).forEach(function (id) {
         var on = id === p.cur || id === p.throwId, n = rounds(p, id);
-        html += '<button class="wcard' + (on ? ' sel' : '') + (WP.DEFS[id].cat === 'throw' && !p.inv[id].reserve ? ' empty' : '') + '" data-id="' + id + '" data-no-ad-refresh><img alt="" src="' + H.gunIcon(id, p.inv[id].mods) + '"><b>' + esc(WP.DEFS[id].name) + '</b><span>' + n + '</span></button>';
+        html += '<button class="wcard' + (on ? ' sel' : '') + (WP.DEFS[id].cat === 'throw' && !p.inv[id].reserve ? ' empty' : '') + '" data-id="' + id + '" data-no-ad-refresh><img alt="" src="' + H.gunIcon(id, p.inv[id].mods) + '"><b>' + esc(t(WP.DEFS[id].name)) + '</b><span>' + n + '</span></button>';
       });
     });
     g.innerHTML = html;
@@ -278,15 +292,15 @@
       if (!H.wheelPick[cat] || list.indexOf(H.wheelPick[cat]) < 0) H.wheelPick[cat] = list[0];
       var id = H.wheelPick[cat], src = id ? H.gunIcon(id, p.inv[id].mods) : '';
       if (s._src !== src) { s._src = src; s.firstChild.style.visibility = src ? '' : 'hidden'; if (src) s.firstChild.src = src; }
-      txt(s.children[1], id ? rounds(p, id) : WP.CAT_NAMES[cat]); txt(s.lastChild, list.length > 1 ? list.map(function (q) { return q === id ? '\u25cf' : '\u25cb'; }).join('') : '');
-      cls(s, 'empty', !id); cls(s, 'sel', sel); cls(H.wPaths[i], 'sel', sel); cls(H.wPaths[i], 'empty', !id);
+      txt(s.children[1], id ? rounds(p, id) : t(WP.CAT_NAMES[cat])); txt(s.lastChild, list.length > 1 ? list.map(function (q) { return q === id ? '\u25cf' : '\u25cb'; }).join('') : '');
+      cls(s, 'empty', !id); cls(s, 'sel', sel); cls(H.wPaths[i], 'sel', sel); cls(H.wPaths[i], 'empty', !id); if (sel) css(H.wIx, 'transform', 'rotate(' + i * 45 + 'deg)');
     }
     var pick = H.wheelPick[H.wheelSel], d = pick && (p.inv[pick].mods ? WP.eff(pick, p.inv[pick].mods) : WP.DEFS[pick]), html;
-    if (!d) html = '<small>' + esc(WP.CAT_NAMES[H.wheelSel]) + '</small><b>None</b>';
+    if (!d) html = '<small>' + esc(t(WP.CAT_NAMES[H.wheelSel])) + '</small><b>' + t('None') + '</b>';
     else {
       var bars = d.melee ? [['Damage', d.dmg / 50], ['Reach', d.reach / 1.8], ['Speed', d.speed / 1.3]] : d.cat === 'throw' ? [['Damage', d.dmg / 160], ['Radius', d.radius / 7]] :
         [['Damage', Math.min(1, d.dmg * (d.pellets || 1) / 120)], ['Fire rate', Math.min(1, d.rpm / 850)], ['Accuracy', 1 - Math.min(1, d.spread[1] / 5)], ['Range', Math.min(1, (d.range[1] || 120) / 250)]];
-      html = '<small>' + esc(WP.CAT_NAMES[d.cat]) + '</small><b>' + esc(d.name) + '</b>' + bars.map(function (b) { return '<div class="bar"><span>' + b[0] + '</span><i><u style="width:' + Math.round(M.clamp(b[1], 0.05, 1) * 100) + '%"></u></i></div>'; }).join('') + (owned(p, H.wheelSel).length > 1 ? '<em>Scroll for the next</em>' : '');
+      html = '<small>' + esc(t(WP.CAT_NAMES[d.cat])) + '</small><b>' + esc(t(d.name)) + '</b>' + bars.map(function (b) { return '<div class="bar"><span>' + t(b[0]) + '</span><i><u style="width:' + Math.round(M.clamp(b[1], 0.05, 1) * 100) + '%"></u></i></div>'; }).join('') + (owned(p, H.wheelSel).length > 1 ? '<em>' + t('Scroll for the next') + '</em>' : '');
     }
     if (H.wMid._h !== html) { H.wMid._h = html; H.wMid.innerHTML = html; }
   };
@@ -295,7 +309,7 @@
   H.buildTouch = function () {
     document.querySelectorAll('#touch [data-ic]').forEach(function (b) { b.innerHTML = H.icon(b.getAttribute('data-ic')) + (b.getAttribute('data-word') ? '<i>' + b.getAttribute('data-word') + '</i>' : ''); });
     var e = H.el, w = $('tWheel'); w.appendChild(e.wIcon); w.appendChild(e.wAmmo); w.appendChild(e.wLoad); $('tThrow').appendChild(e.wThrowN);
-    e.tl.appendChild(e.alert);
+    $('tl').appendChild(e.by);
     // a tap on the objective brings its hint back (the touch layer lies over it, so the tap is looked for there)
     $('touch').addEventListener('touchstart', function (ev) {
       var t = ev.changedTouches[0], r = e.objective.getBoundingClientRect();
@@ -339,12 +353,13 @@
     if (H._tw !== p.throwId) { H._tw = p.throwId; e.wThrowI.src = H.gunIcon(p.throwId); }
     txt(e.wThrowN, tn); cls(e.wThrow, 'none', !tn);
     var active = RP.G.time - H.lastAction < 6 || p.aiming || A.level > 0 || H.nameT > 0 || p.reload;
-    H.fade = M.approach(H.fade, active ? 1 : 0, active ? 6 : 1.2, dt); css(e.br, 'opacity', H.fade.toFixed(2));
+    H.seen = M.approach(H.seen, active ? 1 : 0, active ? 6 : 1.2, dt); css(e.br, 'opacity', H.seen.toFixed(2));
     // ---- map and ring; faint while aiming, when your back is over that corner
     if (!RP.touch) css(e.bl, 'opacity', (1 - 0.62 * p.aimW).toFixed(2));
-    drawMap(p, dt); cls(e.stealthTag, 'on', p.stealth);
+    drawMap(p, dt); beside(p, dt); patrol(dt); cls(e.stealthTag, 'on', p.stealth);
     if (H._drv !== !!p.vehicle) { H._drv = !!p.vehicle; document.body.classList.toggle('driving', H._drv); }
     speed(p.vehicle);
+    if (H.ask && H.ask.time) css(e.choice.firstChild.firstChild, 'width', (M.clamp(H.ask.left / H.ask.time, 0, 1) * 100).toFixed(1) + '%');
     // ---- prompts
     if (RP.touch) {
       if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');
@@ -352,7 +367,7 @@
     } else {
       var pr = '';
       if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
-      else if (H.interact) pr = keyCap('interact') + esc(H.interact);
+      else if (H.interact) { var hold = RP.Use.best && RP.Use.best.hold; pr = (hold ? '<i class="hold">' + keyCap('interact') + '</i>' : keyCap('interact')) + esc(H.interact); if (hold) css(e.prompt, '--h', M.clamp((RP.Use.held || 0) / hold, 0, 1).toFixed(3)); }
       else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + t('Leave cover') + (p.cover && p.cover.low ? keyCap('jump') + t('Vault') : '');
       else if (!d.melee && !p.reload && inv.mag === 0 && inv.reserve > 0) pr = keyCap('reload') + t('Reload');
       if (pr && H._pr !== pr) { H._pr = pr; e.prompt.innerHTML = pr; }
@@ -388,26 +403,40 @@
     var a = H.el.alert, l = A.level, hunt = l > 0 && A.coolT > 0.8;
     if (H._al > 0 && l === 0) H.lostT = 3; H._al = l; if (H.lostT > 0) H.lostT -= dt;
     cls(a, 'on', l > 0 || H.lostT > 0); cls(a, 'hunt', hunt); cls(a, 'lost', l === 0);
-    txt(a.children[0], t(l === 0 ? 'You lost them' : hunt ? 'Searching' : 'Alert'));
+    txt(a.children[0], t(l === 0 ? 'You lost them' : hunt ? 'Guards searching' : 'Guards on you'));
     var pips = a.children[1].children; for (var i = 0; i < 5; i++) cls(pips[i], 'on', i < l);
     css(a.children[2].firstChild, 'transform', 'scaleX(' + (hunt ? M.clamp(1 - A.coolT / (TU.alertCool[l] || 20), 0, 1) : l > 0 ? 1 : 0).toFixed(3) + ')');
+  }
+  // City Patrol: an arc of five blocks and the number, steady while an officer sees you, breathing while they look; and what they know
+  function buildPatrol() { var g = H.el.patrol.querySelector('g'), h = ''; for (var i = 0; i < 5; i++) { var a = Math.PI + (i + 0.07) * Math.PI / 5, b = Math.PI + (i + 0.93) * Math.PI / 5, f = function (r, q) { return (42 + r * Math.cos(q)).toFixed(1) + ' ' + (43 + r * Math.sin(q)).toFixed(1); }; h += '<path d="M' + f(39, a) + 'A39 39 0 0 1 ' + f(39, b) + 'L' + f(28, b) + 'A28 28 0 0 0 ' + f(28, a) + 'Z"/>'; } g.innerHTML = h; }
+  var CLUE = { car: 'Your car', clothes: 'Your clothes', face: 'Your face', gun: 'A gun', plate: 'Your plate', mask: 'A mask' };
+  function patrol(dt) {
+    var q = RP.Police, l = q && q.level || 0, b = H.el.patrol, i, C = q && q.clues || []; if (H.heatT > 0) H.heatT -= dt; cls(b, 'on', l > 0 || H.heatT > 0 || C.length > 0); if (!l && !C.length && !(H.heatT > 0)) return;
+    var P = b.querySelectorAll('path'); if (H._heat !== l) { H._heat = l; for (i = 0; i < 5; i++) P[i].classList.toggle('on', i < l); txt(b.children[2], l); } cls(b, 'look', l > 0 && !q.seen); txt(b.children[3], t(!l ? C.length ? 'They remember' : 'You got away' : q.seen ? 'City Patrol sees you' : 'City Patrol is looking'));
+    var key = C.map(function (c) { return c.kind + c.color + c.sure; }).join(); if (key !== H._cl) { H._cl = key; H.el.clues.innerHTML = C.map(function (c) { return '<span class="' + (c.sure === false ? 'half' : '') + '" title="' + esc(t(CLUE[c.kind] || '')) + '"' + (/^#[0-9a-f]{6}$/i.test(c.color || '') ? ' style="--c:' + c.color + '"' : '') + '>' + RP.Icons.svg(c.kind) + '</span>'; }).join(''); }
+  }
+  // beside the map: the next turn and how far, else the street you came into
+  function beside(p, dt) {
+    var S = RP.Gps, n = p.vehicle && S.way && S.next, w = H.el.way, dir, far; if (H.hereT > 0) H.hereT -= dt; if (H.cashT > 0) H.cashT -= dt; if (H.cashT0 > 0) H.cashT0 -= dt; cls(H.el.purse, 'on', H.cashT > 0); cls(H.el.purse.children[1], 'on', H.cashT0 > 0);
+    var end = p.vehicle && S.way && !n; if (n || end) { dir = n ? n.d > 900 ? 'straight' : n.dir : 'goal'; far = H.dist(n ? n.d : S.left); var key = dir + far + (n && n.name); if (H._way !== key) { H._way = key; if (w._d !== dir) { w._d = dir; w.children[0].innerHTML = RP.Icons.svg(dir); } txt(w.children[1], far); txt(w.children[2], n ? n.name || '' : ''); } cls(w, 'near', n && n.d < 60); }
+    cls(w, 'on', n || end); cls(H.el.here, 'on', H.hereT > 0 && p.alive);
   }
   // Where the objective is: a gold diamond over it with the distance; off screen it waits at the edge with a pointer the
   // way to go, stepping round whatever is in the corners. Hidden once you are there and through a scope, faint while aiming.
   function marker(p) {
-    var ob = RP.G.objPos, om = H.el.objMark, on = false;
+    var ob = RP.Gps.goal || RP.G.objPos, om = H.el.objMark, on = false;
     if (ob && p.alive && !RP.G.over && !RP.Cam.scoped) {
       var cam = RP.R.camera, ui = RP.uiScale || 1, sw = window.innerWidth, sh = window.innerHeight, mg = 40 * ui;
       var dist = Math.hypot(ob.x - p.pos.x, ob.y - p.pos.y, ob.z - p.pos.z);
       if (dist > 3) {
         on = true;
-        _om.set(ob.x, ob.y + 1.6, ob.z).applyMatrix4(cam.matrixWorldInverse);
+        _om.set(ob.x, ob.y + M.clamp(dist * 0.03, 1.6, 5), ob.z).applyMatrix4(cam.matrixWorldInverse);
         var behind = _om.z > -0.2, ox, oy;
         if (behind) { ox = _om.x * 1e4; oy = (Math.abs(_om.z) + 0.5) * 1e4; }   // behind you: on the bottom edge, to the side it lies
         else { _om.applyMatrix4(cam.projectionMatrix); ox = _om.x * 0.5 * sw; oy = -_om.y * 0.5 * sh; }
         var hx = sw / 2 - mg, hy = sh / 2 - mg, edge = behind || Math.abs(ox) > hx || Math.abs(oy) > hy;
         if (edge) { var kk = Math.min(hx / Math.max(1e-3, Math.abs(ox)), hy / Math.max(1e-3, Math.abs(oy))); ox *= kk; oy *= kk; }
-        var x = sw / 2 + ox, y = sh / 2 + oy;
+        var x = sw / 2 + ox, y = sh / 2 + oy; if (edge && RP.Gps.way && dist > 60) on = false;   // (the way there says it better)
         if (H._inCar !== !!p.vehicle) { H._inCar = !!p.vehicle; H._rects = null; }
         if (!H._rects) {   // measured once per window size and objective
           H._rects = (RP.touch ? ['tl', 'bl', 'tWheel', 'tPause'] : ['tl', 'bl', 'br']).concat(p.vehicle ? 'speed' : []).map(function (id) { var r = $(id).getBoundingClientRect(); return [r.left - 16, r.top - 16, r.right + 16, r.bottom + 34]; });
@@ -420,7 +449,7 @@
         }
         om.style.transform = 'translate(' + (x / ui).toFixed(1) + 'px,' + (y / ui).toFixed(1) + 'px)';
         css(om, '--r', Math.atan2(oy, ox).toFixed(2) + 'rad'); cls(om, 'edge', edge); cls(om, 'dim', p.aiming);
-        txt(om.lastChild, Math.round(dist) + ' m');
+        txt(om.lastChild, H.dist(dist));
       }
     }
     cls(om, 'on', on);
@@ -448,86 +477,77 @@
     }
     for (i = n; i < box.children.length; i++) css(box.children[i], 'opacity', '0');
   }
+  // the speed: a dial of ticks, lit up to where you are; the car's health is a small car under it once it matters
   function speed(v) {
-    var s = H.el.speed; cls(s, 'on', !!v); if (!v) return;
-    txt(s.children[0], v.ty.water ? Math.round(Math.abs(v.v) * 1.944) : Math.round(Math.abs(v.v) * 3.6)); txt(s.children[1], t(v.ty.water ? 'kn' : 'km/h'));
-    var hp = M.clamp(v.hp / (v.ty.hp || v.hpMax || 100), 0, 1); css(s.children[2].firstChild, 'transform', 'scaleX(' + (hp || 0).toFixed(2) + ')'); cls(s, 'bad', hp < 0.35);
+    var cv = H.el.speed; cls(cv, 'on', !!v); if (!v) return; var mi = H.miles(), kn = v.ty.water, n = Math.round(Math.abs(v.v) * (kn ? 1.944 : mi ? 2.237 : 3.6)), hp = M.clamp(v.hp / (v.ty.hp || v.hpMax || 100), 0, 1), bad = hp < 0.35 ? 2 : hp < 0.65 ? 1 : 0, key = n + '|' + bad + (mi ? 'm' : 'k') + (kn ? 'n' : ''); if (H._spd === key) return; H._spd = key;
+    var c = H.sp, k = H.spK * cv.width / (H.spK * 168), W = 168, i, top = kn ? 60 : mi ? 120 : 200, N = 48, a0 = Math.PI * 0.86, sw = Math.PI * 1.28; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, 140); var X = 84, Y = 82, on = M.clamp(n / top, 0, 1) * N;
+    var gr = c.createRadialGradient(X, Y, 20, X, Y, 82); gr.addColorStop(0, 'rgba(12,17,22,.62)'); gr.addColorStop(0.8, 'rgba(12,17,22,.5)'); gr.addColorStop(1, 'rgba(12,17,22,0)'); c.fillStyle = gr; c.fillRect(0, 0, W, 140);
+    for (var pass = 0; pass < 2; pass++) { c.beginPath(); for (i = 0; i <= N; i++) { if ((i <= on && n > 0) !== !!pass) continue; var a = a0 + sw * i / N, r = i % 8 ? 66 : 62; c.moveTo(X + Math.cos(a) * r, Y + Math.sin(a) * r); c.lineTo(X + Math.cos(a) * 73, Y + Math.sin(a) * 73); } c.lineWidth = 2.2; c.strokeStyle = pass ? '#eef0ec' : 'rgba(238,240,236,.34)'; c.stroke(); }
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#eef0ec'; c.font = '600 50px Jost, sans-serif'; c.fillText(n, X, Y + 13); c.font = '500 14px "Hanken Grotesk", sans-serif'; c.fillStyle = 'rgba(238,240,236,.85)'; c.fillText(t(kn ? 'kn' : mi ? 'mph' : 'km/h'), X, Y + 32);
+    if (bad) { c.save(); c.translate(X - 11, Y + 34); c.scale(22 / 24, 22 / 24); c.fillStyle = bad > 1 ? '#ff4b45' : '#ff9a3c'; c.fill(new Path2D(RP.Icons.F.car), 'evenodd'); c.restore(); }
   }
 
   // ------------------------------------------------------------------ the map
-  // Ground and sea are a small picture (mapkit.js, K.minimap); roads, squares and buildings are shapes in metres drawn
-  // over it each frame, so their edges are sharp at any size. The view widens in a car.
-  function arc(c, x, r, a0, a1, w, col, back) { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); c.arc(x, x, r, a0, a1, !!back); c.stroke(); }
+  // The city round you is painted north up on a sheet larger than the dial (js/map.js: RP.Plan) and only painted again when you come near
+  // its edge or drive so fast that the view widens; each picture turns the sheet under the dial.
+  var patch = { cv: document.createElement('canvas'), x: 0, z: 0, s: 0, half: 0, stamp: -1, t: 0 };
+  function sheet(at, s, half, dt) {
+    var q = patch, N = RP.touch ? 512 : 896, far = Math.max(Math.abs(at.x - q.x), Math.abs(at.z - q.z)); q.t += dt;
+    if (q.s && far + half * 1.05 < q.half && s / q.s < 1.12 && s / q.s > 0.6 && (q.stamp === RP.Plan.stamp || q.t < 0.7)) return q; q.t = 0;
+    if (q.cv.width !== N) q.cv.width = q.cv.height = N; q.s = Math.min(s, N / 2 / (half * 1.3)); q.half = N / 2 / q.s; q.x = at.x; q.z = at.z; q.stamp = RP.Plan.stamp; var c = q.cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = RP.Plan.INK[0]; c.fillRect(0, 0, N, N); c.setTransform(q.s, 0, 0, q.s, N / 2 - q.x * q.s, N / 2 - q.z * q.s);
+    RP.Plan.draw(c, q.x - q.half, q.z - q.half, q.x + q.half, q.z + q.half, q.s); return q;
+  }
+  // ticks of the ring between two angles: n of them, the first k in one colour, up to l in the second, the rest in the third
+  function ticks(c, C, r0, r1, a0, a1, n, k, l, w, A, B, D) {
+    for (var pass = 0; pass < 3; pass++) { var any = false; c.beginPath(); for (var i = 0; i < n; i++) { if ((i < k ? 0 : i < l ? 1 : 2) !== pass) continue; any = true; var a = a0 + (a1 - a0) * i / (n - 1), x = Math.cos(a), y = Math.sin(a), q = i % 5 ? r0 : r0 - (r1 - r0) * 0.35; c.moveTo(C + x * q, C + y * q); c.lineTo(C + x * r1, C + y * r1); } if (any) { c.lineWidth = w; c.strokeStyle = pass ? pass > 1 ? D : B : A; c.stroke(); } }
+  }
   function drawMap(p, dt) {
-    var c = H.mm, S = H.el.minimap.width, k = H.mmK, C = S / 2, mm = RP.map && RP.map.minimap; if (!mm) return;
-    var R = C - 9 * k, yaw = RP.Cam.yaw, cy = Math.cos(yaw), sy = Math.sin(yaw), at = p.rpos || p.pos;
-    var want = p.vehicle ? 150 + Math.min(110, Math.abs(p.vehicle.v) * 4) : 100; H.span = H.span == null ? want : M.damp(H.span, want, 2, dt);
-    var s = 2 * R / H.span, half = H.span / 2;
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, S, S); c.save();
-    c.beginPath(); c.arc(C, C, R, 0, 6.2832); c.clip(); c.fillStyle = '#14304a'; c.fillRect(0, 0, S, S);
+    var c = H.mm, S = H.el.minimap.width, k = H.mmK, C = S / 2; if (RP.settings.hud === 'off' || !RP.Plan.base) return;
+    var R = C - (RP.touch ? 13 : 17) * k, turn = RP.settings.mapTurn !== false, yaw = turn ? RP.Cam.yaw : Math.PI, cy = Math.cos(yaw), sy = Math.sin(yaw), at = p.rpos || p.pos, car = p.vehicle;
+    var want = car ? 190 + Math.min(230, Math.abs(car.v) * 8) : 130; H.span = H.span == null ? want : M.damp(H.span, want, 1.6, dt);
+    // in a car you look ahead: you are a little below the middle
+    H.low = M.damp(H.low || 0, car && turn ? 0.3 : 0, 2, dt); var s = 2 * R / H.span, half = H.span / 2, by = C + R * H.low, q = sheet(at, s, half * (1 + H.low), dt);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, S, S); c.beginPath(); c.arc(C, C, C, 0, 6.2832); c.fillStyle = 'rgba(12,17,22,.66)'; c.fill(); c.save();
+    c.beginPath(); c.arc(C, C, R, 0, 6.2832); c.clip(); c.fillStyle = RP.Plan.INK[0]; c.fillRect(0, 0, S, S);
     // the way you look is up: metres on the ground straight to pixels
-    c.setTransform(-cy * s, -sy * s, sy * s, -cy * s, C + (cy * at.x - sy * at.z) * s, C + (sy * at.x + cy * at.z) * s);
-    c.imageSmoothingEnabled = true; c.drawImage(mm.canvas, mm.x0, mm.z0, mm.w, mm.h);
-    c.lineCap = 'round'; c.lineJoin = 'round';
-    var i, j, r, x0 = at.x - half, x1 = at.x + half, z0 = at.z - half, z1 = at.z + half;
-    for (i = 0; i < mm.roads.length; i++) { r = mm.roads[i]; if (r.x1 < x0 || r.x0 > x1 || r.z1 < z0 || r.z0 > z1) continue; c.lineWidth = Math.max(r.w, 3); c.strokeStyle = r.main ? '#a9afb9' : '#8d95a3'; c.stroke(r.path); }
-    c.fillStyle = '#8d95a3'; mm.squares.forEach(function (q) { c.fillRect(q[0], q[1], q[2] - q[0], q[3] - q[1]); });
-    c.lineWidth = 1 / s;
-    for (i = Math.floor(x0 / mm.cell); i <= Math.floor(x1 / mm.cell); i++) for (j = Math.floor(z0 / mm.cell); j <= Math.floor(z1 / mm.cell); j++) {
-      var q = mm.cells[i + ',' + j]; if (!q) continue;
-      if (q.house) { c.fillStyle = '#4c566b'; c.fill(q.house); } if (q.mark) { c.fillStyle = '#b3965a'; c.fill(q.mark); }
-    }
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    function X(x, z) { return C + (-cy * (x - at.x) + sy * (z - at.z)) * s; } function Y(x, z) { return C - (sy * (x - at.x) + cy * (z - at.z)) * s; }
-    // where they are looking for you
-    var A = RP.Alert;
-    if (A.level > 0 && A.searchCentre) {
-      c.beginPath(); c.arc(X(A.searchCentre.x, A.searchCentre.z), Y(A.searchCentre.x, A.searchCentre.z), A.searchR * s, 0, 6.2832);
-      c.fillStyle = 'rgba(224,74,60,0.17)'; c.fill(); c.strokeStyle = 'rgba(240,110,96,0.75)'; c.lineWidth = 1.2 * k; c.stroke();
-    }
+    c.setTransform(-cy * s, -sy * s, sy * s, -cy * s, C + (cy * at.x - sy * at.z) * s, by + (sy * at.x + cy * at.z) * s); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(q.cv, q.x - q.half, q.z - q.half, q.half * 2, q.half * 2); RP.Plan.way(c, s, 5.5 * k); c.setTransform(1, 0, 0, 1, 0, 0);
+    function X(x, z) { return C + (-cy * (x - at.x) + sy * (z - at.z)) * s; } function Y(x, z) { return by - (sy * (x - at.x) + cy * (z - at.z)) * s; }
+    // where they are looking for you: guards red, City Patrol blue
+    var A = RP.Alert, z = H.search();
+    if (z) { var cop = RP.Police && RP.Police.level > 0 && RP.Police.area; c.beginPath(); c.arc(X(z.x, z.z), Y(z.x, z.z), z.r * s, 0, 6.2832); c.fillStyle = cop ? 'rgba(111,182,255,.2)' : 'rgba(255,75,69,.17)'; c.fill(); c.strokeStyle = cop ? '#6fb6ff' : 'rgba(255,110,100,.85)'; c.lineWidth = 1.4 * k; c.stroke(); }
     // first aid, armour and ammunition nearby
-    (RP.Items.list || []).forEach(function (it) {
-      if (it.gone || (it.kind !== 'health' && it.kind !== 'armour' && it.kind !== 'ammo')) return; var ip = it.g.position, x = X(ip.x, ip.z), y = Y(ip.x, ip.z), u = 3.1 * k;
-      if (Math.hypot(x - C, y - C) > R) return;
-      c.fillStyle = it.kind === 'health' ? '#8fd6a0' : it.kind === 'armour' ? '#7fb4ee' : '#e9dcb6';
+    var L = RP.Items.list || [], i; for (i = 0; i < L.length; i++) {
+      var it = L[i]; if (it.gone || (it.kind !== 'health' && it.kind !== 'armour' && it.kind !== 'ammo')) continue; var ip = it.g.position, x = X(ip.x, ip.z), y = Y(ip.x, ip.z), u = 3.2 * k; if (Math.hypot(x - C, y - C) > R) continue; c.fillStyle = it.kind === 'health' ? '#eef0ec' : it.kind === 'armour' ? '#8fc3ff' : '#ffcf8f';
       if (it.kind === 'health') { c.fillRect(x - u, y - u / 3, u * 2, u * 2 / 3); c.fillRect(x - u / 3, y - u, u * 2 / 3, u * 2); } else c.fillRect(x - u * 0.7, y - u * 0.7, u * 1.4, u * 1.4);
-    });
-    // Halcyon's cars, then their men: red once they are after you, pale (with the way they look) while they are calm. An
-    // arrow head up or down instead of a dot: on another floor
-    RP.Vehicles.list.forEach(function (v) { if (!v.ai || v.dead) return; tri(c, X(v.pos.x, v.pos.z), Y(v.pos.x, v.pos.z), 6 * k, -(v.yaw - yaw), '#ea5546'); });
-    RP.G.guards.forEach(function (g) {
-      if (!g.alive || g.ghost) return; var calm = g.state !== 'combat' && g.state !== 'search', gd = g.pos.distanceTo(p.pos); if (calm && gd > 50) return;
-      var x = X(g.pos.x, g.pos.z), y = Y(g.pos.x, g.pos.z), dy = g.pos.y - p.pos.y, col = g.state === 'combat' ? '#ea5546' : calm && g.state !== 'suspicious' ? '#ece6d8' : '#f0c94e';
-      if (calm) {
-        var ga = -(g.yaw - yaw) - Math.PI / 2, f = (g.ty.fov || 110) / 2 / DEG, l = 13 * s, gr = c.createRadialGradient(x, y, 0, x, y, l);
-        gr.addColorStop(0, 'rgba(240,232,210,0.42)'); gr.addColorStop(1, 'rgba(240,232,210,0)'); c.fillStyle = gr; c.beginPath(); c.moveTo(x, y); c.arc(x, y, l, ga - f, ga + f); c.closePath(); c.fill();
-      }
-      if (Math.abs(dy) > 3) tri(c, x, y, 4.6 * k, dy > 0 ? 0 : Math.PI, col); else { c.beginPath(); c.arc(x, y, 3.5 * k, 0, 6.2832); c.fillStyle = col; c.fill(); c.lineWidth = 1 * k; c.strokeStyle = 'rgba(8,12,22,0.8)'; c.stroke(); }
-    });
-    // the objective, held at the edge when it is further than the map reaches
-    var ob = RP.G.objPos;
-    if (ob) {
-      var ox = X(ob.x, ob.z) - C, oy = Y(ob.x, ob.z) - C, L = Math.hypot(ox, oy), lim = R - 8 * k; if (L > lim) { ox *= lim / L; oy *= lim / L; }
-      c.save(); c.translate(C + ox, C + oy); c.rotate(Math.PI / 4); c.fillStyle = '#f2c14e'; c.strokeStyle = '#10131c'; c.lineWidth = 1.5 * k; c.beginPath(); c.rect(-4.4 * k, -4.4 * k, 8.8 * k, 8.8 * k); c.stroke(); c.fill(); c.restore();
     }
-    tri(c, C, C, 7 * k, -(p.yaw - yaw), '#ffffff', true);
-    // north
-    var nx = -sy * (R - 9 * k), nz = -cy * (R - 9 * k);   // north is -z
-    c.fillStyle = 'rgba(246,241,231,0.85)'; c.font = '600 ' + (10 * k).toFixed(1) + 'px Barlow, system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', C + nx, C - nz);
+    // guards' cars, then guards: red once they are after you, pale (with the way they look) while they are calm. An arrow head up or down
+    // instead of a dot: on another floor
+    L = RP.Vehicles.list; for (i = 0; i < L.length; i++) { var v = L[i]; if (v.ai && !v.dead && !v.traffic) tri(c, X(v.pos.x, v.pos.z), Y(v.pos.x, v.pos.z), 6 * k, -(v.yaw - yaw), v.police ? '#6fb6ff' : '#ff4b45'); }
+    L = RP.G.guards; for (i = 0; i < L.length; i++) {
+      var g = L[i]; if (!g.alive || g.ghost) continue; var calm = g.state !== 'combat' && g.state !== 'search', gd = g.pos.distanceTo(p.pos); if (calm && gd > 50) continue; x = X(g.pos.x, g.pos.z); y = Y(g.pos.x, g.pos.z);
+      var dy = g.pos.y - p.pos.y, col = g.state === 'combat' ? '#ff4b45' : calm && g.state !== 'suspicious' ? '#d8dcd8' : '#ffcf8f';
+      if (calm) { var ga = -(g.yaw - yaw) - Math.PI / 2, f = (g.ty.fov || 110) / 2 / DEG, l = 13 * s; c.fillStyle = 'rgba(238,240,236,.2)'; c.beginPath(); c.moveTo(x, y); c.arc(x, y, l, ga - f, ga + f); c.closePath(); c.fill(); }
+      if (Math.abs(dy) > 3) tri(c, x, y, 4.8 * k, dy > 0 ? 0 : Math.PI, col); else { c.beginPath(); c.arc(x, y, 3.6 * k, 0, 6.2832); c.fillStyle = col; c.fill(); c.lineWidth = k; c.strokeStyle = 'rgba(12,16,20,.85)'; c.stroke(); }
+    }
     c.restore();
-    // ---- the ring
-    var up = 164 / DEG, b0 = 98 / DEG, rr = C - 4.2 * k, hp = M.clamp(p.hp / TU.maxHealth, 0, 1), ar = M.clamp(p.armour / TU.maxArmour, 0, 1), dark = 'rgba(8,12,22,0.62)';
-    H.hpLag = H.hpLag == null || H.hpLag < hp ? hp : M.approach(H.hpLag, hp, 0.5, dt);
-    c.lineCap = 'butt';
-    arc(c, C, rr, b0, b0 + up, 6.4 * k, dark); arc(c, C, rr, 82 / DEG, 82 / DEG - up, 6.4 * k, dark, true);
-    if (H.hpLag > hp) arc(c, C, rr, b0 + up * hp, b0 + up * H.hpLag, 4 * k, '#e04a3c');
-    if (hp > 0) arc(c, C, rr, b0, b0 + up * hp, 4 * k, hp < 0.35 ? (Math.sin(RP.G.time * 8) > 0 ? '#ff6a5a' : '#c93a2d') : '#8fd6a0');
-    if (ar > 0) arc(c, C, rr, 82 / DEG, 82 / DEG - up * ar, 4 * k, '#7fb4ee', true);
-    var nt = b0 + up * TU.regenTo; arc(c, C, rr, nt - 0.012, nt + 0.012, 6.4 * k, 'rgba(8,12,22,0.9)');
-    if (p.stamina < 0.98) arc(c, C, R - 3 * k, Math.PI / 2 + 0.9 * p.stamina, Math.PI / 2 - 0.9 * p.stamina, 2.4 * k, p.stamina < 0.2 ? '#f0c94e' : 'rgba(255,255,255,0.9)', true);
+    // marks: on the map when it reaches them; the goal, your own mark and whatever asks for it wait on the ring
+    var K = RP.Marks, id; for (id in K.all) if (id !== K.route) mark(K.all[id], false); if (K.route && K.all[K.route]) mark(K.all[K.route], true); else if (RP.G.objPos) mark({ id: 'obj', icon: 'goal', x: RP.G.objPos.x, z: RP.G.objPos.z }, true);
+    function mark(o, goal) {
+      var a = K.where(o); if (!a || o.near && Math.hypot(a.x - at.x, a.z - at.z) > o.near) return; var x = X(a.x, a.z) - C, y = Y(a.x, a.z) - C, d = Math.hypot(x, y), lim = R - 1 * k, out = d > lim - 5 * k; if (out) { if (!goal && !o.edge) return; x *= lim / d; y *= lim / d; } var lk = RP.Map.look(o); RP.Icons.mark(c, o.icon, C + x, C + y, (goal ? 9 : 7.8) * k * (RP.touch ? 0.84 : 1), lk);
+    }
+    tri(c, C, by, (RP.touch ? 7.5 : 8.5) * k, -(p.yaw - yaw), '#fff', true);
+    // ---- the dial round it
+    var hp = M.clamp(p.hp / TU.maxHealth, 0, 1), ar = M.clamp(p.armour / TU.maxArmour, 0, 1), r0 = C - 11 * k, r1 = C - 4 * k, low = hp < 0.35, was = H._hp; if (was != null && Math.abs(was - hp) > 0.004) H.hpT = 5; H._hp = hp; H.hpT = Math.max(0, (H.hpT || 0) - dt);
+    H.hpLag = H.hpLag == null || H.hpLag < hp ? hp : M.approach(H.hpLag, hp, 0.5, dt); var full = hp > 0.995 && !(H.hpT > 0), N = 36; c.lineCap = 'butt';
+    ticks(c, C, r0, r1, 104 / DEG, 256 / DEG, N, Math.ceil(hp * N - 0.01), Math.ceil(H.hpLag * N), 2.3 * k, low ? Math.sin(RP.G.time * 8) > 0 ? '#ff4b45' : '#c23530' : full ? 'rgba(238,240,236,.62)' : '#eef0ec', '#ff4b45', 'rgba(238,240,236,.2)');
+    if (ar > 0) ticks(c, C, r0, r1, 76 / DEG, -76 / DEG, N, Math.ceil(ar * N), 0, 2.3 * k, '#8fc3ff', '', 'rgba(143,195,255,.18)');
+    if (p.stamina < 0.98) { c.lineWidth = 2.6 * k; c.lineCap = 'round'; c.strokeStyle = p.stamina < 0.2 ? '#ff9a3c' : '#eef0ec'; c.beginPath(); c.arc(C, C, R - 4 * k, Math.PI / 2 - 0.85 * p.stamina, Math.PI / 2 + 0.85 * p.stamina); c.stroke(); }
+    // north, on the ring
+    var na = -Math.PI / 2 - Math.PI + yaw; c.fillStyle = '#0c1116'; c.beginPath(); c.arc(C + Math.cos(na) * (C - 8 * k), C + Math.sin(na) * (C - 8 * k), 7.6 * k, 0, 6.2832); c.fill(); c.fillStyle = '#ff9a3c'; c.font = '600 ' + (13 * k).toFixed(1) + 'px Jost, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', C + Math.cos(na) * (C - 8 * k), C + Math.sin(na) * (C - 8 * k) + 0.8 * k);
   }
   function tri(c, x, y, r, a, col, notch) {   // an arrow head pointing up, turned by a
     c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(0, -r); c.lineTo(r * 0.75, r * 0.85); if (notch) c.lineTo(0, r * 0.4); c.lineTo(-r * 0.75, r * 0.85); c.closePath();
-    c.lineWidth = r * 0.3; c.strokeStyle = 'rgba(8,12,22,0.85)'; c.stroke(); c.fillStyle = col; c.fill(); c.restore();
+    c.lineWidth = r * 0.3; c.strokeStyle = 'rgba(12,16,20,.9)'; c.stroke(); c.fillStyle = col; c.fill(); c.restore();
   }
+  RP.sys.add('hud', { order: 90, init: function () { H.init(); }, start: function () { txt(H.el.purse.children[0], money(RP.Cash.n)); hereWas = ''; H.hpT = 4; H._hp = null; }, frame: function (dt, sdt, on) { if (!on) H.warmIcons(); else if (sdt && RP.G.player) H.update(dt, RP.G.player); } });
 })();
