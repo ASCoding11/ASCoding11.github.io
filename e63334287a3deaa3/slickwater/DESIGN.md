@@ -160,6 +160,7 @@ New optional fields, each checked on load in core.js, so an older save simply la
 | `orders` | `{ n, best }`: orders delivered, most earned by one | orders.js |
 | `garage` | `{ owned: { slot: [n] }, worn: { slot: n } }` | garage.js |
 | `settings.farCam` | boolean | player.js |
+| `left` | `{ id, hot }`: the job going on now; gone once it ends, however it ends | mission.js |
 
 ### Filled lots (the end of city.js)
 The generator makes a plot a little square (a tree and two benches) two times in five, so some lots came out nearly bare. `FILL` lists six
@@ -231,8 +232,15 @@ Guards never touch or chase the player: being noticed is the failure, and the Ha
   it, get no later tips, and know the player only from half their usual distance until one of them has seen them.
 - `SW.mission.replay(id)`: a job again from the Jobs list (title and pause menus): a finished one, one that went wrong,
   or the one going on. Ends whatever is active, clears the heat, puts the player at the start (`SW.player.place`) with
-  their own car beside them and starts it. A finished job pays half (plus any bonus), so replays are for the time and
-  orders are for the money.
+  their own car beside them and starts it. A finished job pays half (plus any bonus), or `again: n` dollars where its def
+  says so (`SW.mission.againPay`): *The Golden Gull* 200 and *Evidence* 175, plus the whole "unseen" bonus, so a clean one
+  again is $400 or $425 and being seen costs half of it or more. At half pay they earned $8,000 to $9,000 an hour, far above
+  everything else; now it is about $6,000, still the best there is. hud.js reads the same numbers for the Jobs list and
+  the result card.
+- **A job cut short.** Caught or knocked out in the middle of one, the card offers "Try again" (`SW.mission.lost`,
+  `SW.mission.retry({ id, hot })`): the same job from its start at once, hot if it was hot, car orders and first tries too;
+  the fine is paid as before. A page closed in the middle leaves `save.left`; the title says which job and offers it
+  again, once: pressing Play, or starting any job, replaces it. There are no checkpoints.
 - `no`: a job's place in the list. `SW.missions.list` is sorted by it, whatever file it is in.
 - `SW.traffic.scripted(type, colour, nodes, opts)` is an ordinary traffic car with a list of crossroads to drive through
   (Fenn); `unscript(rec)` lets it go. `SW.hud.openSub(name)` pauses on one screen that closes back into the game.
@@ -265,7 +273,10 @@ called (heat 1) and the "unseen" bonus is gone, but the job goes on.
 
 **Hot runs.** A finished job marked `hot: true` can be played again *hot* from the Jobs list (`SW.mission.replay(id, true)`,
 `SW.mission.hot`, `canHot(def)`, `best(def, hot)`): heat 2 (`TUNING.mission.hotLevel`) from the first second, without the
-first-chase rules, for the full pay and bonus. Shaking the Patrol off early is fair play and the run stays hot; being caught
+first-chase rules, for the full pay and bonus. It starts as a call, not a sighting: the Patrol is told where the player stands, the
+caller watches them for `hotTip` seconds more, and then the units comb the streets round there. The scripted driver finished 7
+Shopping Lists and 7 Keep It Runnings in 40 when it was a sighting (10 s of tips, and the car known); with no watching at all it
+finished 24 and 18, as many Shopping Lists as an ordinary run. As it is: 15 and 15 in 40. Shaking the Patrol off early is fair play and the run stays hot; being caught
 fails it. Its best time is `SW.save.missions[id].hot` (seconds, there only once a hot run is finished; anything but a number
 above 0 is read as none); `best` stays the ordinary one. Hot: 1, 6 and 7. Not hot, tried with `hot: true` and a scripted
 driver: *Lunch Rush* (its clocks run on through the chase, unlike Shopping List's, and it is done in the slow free Pip: 1 go in 40, two
@@ -274,7 +285,7 @@ Fenn and run from the Patrol at once), *The Golden Gull* and *Evidence* (hiding 
 which is how the Patrol catches people). A new job says which it is in this list.
 
 **Car orders** (`car-order`, repeatable, needs 1): Odell names a type; any car of that type will do, taken any way.
-Pay is `min(600, 150 + 40 x orders done)` times the car's condition (half at worst), plus a quarter if it is quick.
+Pay is `min(600, 300 + 40 x orders done)` times the car's condition (half at worst), plus a quarter if it is quick.
 The marked car stays marked until it is out of reach; parked ones are preferred.
 
 ### The garage (garage.js)
@@ -379,7 +390,8 @@ These came out of building the systems and are part of the contract now.
   argument for a timer the player should not see.
 - **First-run tips** (`js/hints.js`): one plate, one tip at a time, each remembered in `SW.save.hints[id]`.
 - **Two camera distances**: C or the setting, `SW.settings.farCam`, times `TUNING.cam.far`.
-- **Damage.** `veh.health` under 50 smokes; under 30 the player's car loses power (`TUNING.vehicle.limp*`). The
+- **Damage.** `veh.health` under 50 smokes (soft puffs that face the camera, two triangles each, one draw call); at 0 the
+  speed plate says Wrecked and a line says so once a car; under 30 the player's car loses power (`TUNING.vehicle.limp*`). The
   Patrol's cars never slow down, so chases are as before.
 - **Light knocks.** The player's car closing at 2 to 5 m/s emits `veh:tap` (a warning); from 5 m/s it is a crime.
 - **Street furniture is solid** (lamp posts, traffic lights, benches are circles in `chunk.circles`), and the traffic
@@ -453,6 +465,6 @@ To add a look: add it to `LOOKS`, paint the parts that differ from person to per
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
 e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
-`mission`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+`mission`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). `again` holds what replays pay, "Try again" and jobs left unfinished. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
 drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
 after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.
