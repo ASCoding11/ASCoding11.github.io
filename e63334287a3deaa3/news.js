@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.167.3', title: 'Putt Putt: a clearer menu on sideways phones', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Play, Daily hole, Pass and play and Quick match all fit on the first screen, and the Ranked switch no longer sits on top of Play.']},
     {date: '2026-12-22', version: '2.167.2', title: 'Golf Tour: a tied online match is a tie', kind: 'fix',
      tags: ['Golf Tour'], items: [
       'Finish level at the top of an online match and it now says you tied for first, not that everybody won.',

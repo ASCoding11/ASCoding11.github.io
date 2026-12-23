@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Putt Putt: a clearer menu on sideways phones": "Putt Putt: un menú más claro con el móvil de lado",
+    "Putt Putt": "Putt Putt",
+    "Play, Daily hole, Pass and play and Quick match all fit on the first screen, and the Ranked switch no longer sits on top of Play.": "Jugar, Hoyo del día, Pasar y jugar y Partida rápida caben en la primera pantalla, y el selector de clasificatoria ya no tapa el botón de jugar.",
     "Golf Tour: a tied online match is a tie": "Golf Tour: un empate en línea es un empate",
     "Golf Tour": "Golf Tour",
     "Finish level at the top of an online match and it now says you tied for first, not that everybody won.": "Si terminas igualado en cabeza en una partida en línea, ahora dice que empataste en el primer puesto, no que ganaron todos.",
