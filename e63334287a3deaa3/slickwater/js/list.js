@@ -180,6 +180,7 @@
       garage
       cans
       transit
+      stops
       es/cars`,
 
     action: `
