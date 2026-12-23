@@ -34,14 +34,14 @@ The City's 3D model is from 2014 and simple: of 22,000 buildings south of 59th S
 
 1. `tanks.py` finds the water tanks: round, 3 to 6 m wide, with a pointed lid, standing free. 1,800 of them. Nearly all that stand in the open, about half where walls stand round them (the Garment District).
 2. The City's table of footprints lies 0.93 m beside everything else (its 3D model, the curbs and the scan agree to 10 cm): `foot.py` moves the outlines by `FOOT` in `tools/city/common.py` first. The East Side chat found it; before that,
-   the rebuilt houses stood 0.7 m inside their uptown neighbours. `blocks.py` cuts every footprint into flat blocks. A building's steps run along a few straight lines, nearly always parallel to its own walls: it finds those, cuts along them and joins what is level again. Down to a step of 1 m in
+   the rebuilt houses stood 0.7 m inside their uptown neighbours. `blocks.py` cuts every footprint into flat blocks. Along the outline the scan often shows the wall of the taller house next door: `mine()` takes what stands further in there. (Before that, 270 low houses had a blade of their neighbour on them, up to 200 m high.) A building's steps run along a few straight lines, nearly always parallel to its own walls: it finds those, cuts along them and joins what is level again. Down to a step of 1 m in
    depth and in height. `draw x z out.jpg` shows one beside the scan.
 3. `leafy.py`: in low houses with a tree over the back, what the laser met lowest counts, or the tree becomes a wing.
-4. `choose.py` lays the City's roofs and the blocks over the scan and takes the blocks only where they are clearly better: 9,486 buildings. What was being built in 2017, or stands there since, keeps the City's; so do buildings under a bridge (the laser met the deck) and those with a room you can go into, which was
-   made for the City's own wall (`under.py`).
+4. `choose.py` lays the City's roofs and the blocks over the scan and takes the blocks only where they are clearly better: 9,413 buildings. What was finished after May 2017 keeps the City's shape (`later()`: 345 buildings, by the year and height in the City's table, with two lists for where the table is wrong); so do buildings under a bridge (the laser met the deck) and those with a room you can go into, which was
+   made for the City's own wall (`under.py`). `spikes()` takes off what isn't part of a house: cranes, corners of the tower next door, trees over small houses.
 5. `pack.py` keeps them in `blocks.npz` (1.4 MB), so that the tiles can be made again without the scan: `pack.py <folder of tools/city>/shape.pkl back`, then `tools/city/stage2d.py` and `style.py` take them.
 
-After that 380 buildings have half of their roof more than 1.5 m off, and nearly half of those were put up since (there the scan is out of date, not the tiles). Of all roof area 21 % is more than 1.5 m off, before it was 43 %. Checked by eye against the scan for eight buildings, from a tower with an eighth-turn corner to a 7 m wide house. What it can't do:
+After that 600 buildings have half of their roof more than 1.5 m off, and more than half of those were put up since (there the scan is out of date, not the tiles). Of all roof area 22 % is more than 1.5 m off, before it was 44 %. Checked by eye against the scan for eight buildings, from a tower with an eighth-turn corner to a 7 m wide house. What it can't do:
 slanted and round roofs (they become steps), ledges narrower than a metre, anything under a roof or a tree.
 
 ## How the walls' colours were measured (`colour/`)

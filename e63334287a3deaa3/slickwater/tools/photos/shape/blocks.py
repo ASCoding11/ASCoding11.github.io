@@ -65,6 +65,13 @@ def join(a,b,force=True):   # two that share a wall, exactly
     if g.geom_type!='Polygon': g=a.union(b.buffer(.01,join_style='mitre'))
     return g if g.geom_type=='Polygon' else max(g.geoms,key=lambda t:t.area) if force else None
 def mitre(p,r): return p.buffer(r,join_style='mitre',mitre_limit=3.)
+def mine(T,M,deep=2.6):   # along the outline the scan often shows the wall of the taller house next door (its cells hold the highest point, and outlines are good to half a metre or so): there the height a little further in counts
+    d,(oj,oi)=distance_transform_edt(M,return_indices=True); core=M&(d*R>deep)
+    if core.sum()<30: core=M&(d*R>1.6)
+    if core.sum()<12: return T
+    ij=tuple(distance_transform_edt(~core,return_distances=False,return_indices=True)); inner=median_filter(T,3)[ij]; jj,ii=np.nonzero(M&~core); a,b=oj[jj,ii]-jj,oi[jj,ii]-ii; L=np.maximum(np.hypot(a,b),1e-6); far=np.zeros(len(jj))
+    for k in (1.,2.,3.): far=np.maximum(far,T[np.clip(np.round(oj[jj,ii]+a/L*k).astype(int),0,T.shape[0]-1),np.clip(np.round(oi[jj,ii]+b/L*k).astype(int),0,T.shape[1]-1)])
+    t=T[jj,ii]; n=inner[jj,ii]; hit=(t-n>2)&(far>=t-np.maximum(3,.08*t)); T=T.copy(); T[jj[hit],ii[hit]]=n[hit]; return T
 def sample(P,an,c,tanks=True):
     Q=affinity.rotate(P,-an,origin=c); x0,z0,x1,z1=Q.bounds; x0-=1.5;z0-=1.5;x1+=1.5;z1+=1.5; w,h=int((x1-x0)/R)+1,int((z1-z0)/R)+1
     if w*h>1500000: return None
@@ -80,6 +87,7 @@ def sample(P,an,c,tanks=True):
     if bad.any(): T=T[tuple(distance_transform_edt(bad,return_distances=False,return_indices=True))]
     M=shapely.contains_xy(Q,xx,zz)
     if M.sum()<20: return None
+    T=mine(T,M)
     F=T[tuple(distance_transform_edt(~M,return_distances=False,return_indices=True))]; F=grey_opening(F,(5,5)); F=grey_closing(F,(3,3)); F=median_filter(F,5); return Q,xx,zz,M,T,F,x0,z0
 def steps(F,M,most,least=5):   # where the roof jumps along a column: [(place in cells, how long * how high)]
     G=np.zeros_like(F); G[:,1:-1]=np.abs(F[:,2:]-F[:,:-2]); near=distance_transform_edt(M)>1.5; G[~near]=0; n=np.zeros_like(G,bool)
