@@ -149,7 +149,7 @@
       if (old || q.step === o.step && q.seen === o.seen) return;
       if (q.step === 3 && o.step === 2 && thief && q.by !== me) job.toast(fill('{name} has a painting. Cover for them!', { name: nameOf(q.by) }));
       if (q.step === 4 && o.step === 3 && !st.over) { job.toast(thief ? (st.w.filter(function (z) { return z.step === 4; }).length > 1 ? 'Two pictures are out of the building.' : 'One picture is out of the building.') : 'A picture has left the building.', !thief); WP.sound.play(thief ? 'swap' : 'lost'); }
-      if (q.seen && !o.seen) { job.toast('A fake has been noticed!', true); WP.sound.play('found'); }
+      if (q.seen && !o.seen) { job.noted(w.fake); WP.sound.play('found'); }
     });
     for (id in st.jail) {
       any = true; if (was.jail[id]) continue; b = R.bodies[id]; n = R.bodies[st.jail[id].by];
