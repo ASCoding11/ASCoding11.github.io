@@ -43,10 +43,10 @@
     return A._p;
   };
 
-  // more clips of the same kind for the same skeleton, beside those already here (js/motion.js)
-  A.more = function (url, ver) {
+  // more clips of the same kind for the same skeleton, beside those already here; one of the same name takes the old one's place, or with `keep` is left out (js/motion.js)
+  A.more = function (url, ver, keep) {
     return Promise.all([A._p, fetch(url + '.json?v=' + ver).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }), getBin(url + '.bin?v=' + ver)])
-      .then(function (r) { if (r[1].bones.join() !== A.bones.join()) throw new Error(url + ': another skeleton'); decode(r[1], r[2]); return A; });
+      .then(function (r) { if (r[1].bones.join() !== A.bones.join()) throw new Error(url + ': another skeleton'); if (keep) Object.keys(r[1].clips).forEach(function (n) { if (A.clips[n]) delete r[1].clips[n]; }); decode(r[1], r[2]); return A; });
   };
 
   function decode(j, buf) {
@@ -65,7 +65,7 @@
       for (f = 0; f < n; f++) for (i = 0; i < c.a.length; i++) { rotation(); q.set(R, (f * NB + c.a[i]) * 4); }
       for (i = 0; i < n * 3; i++, off += 2) p[i] = dv.getInt16(off, true) * ps;
       A.clips[name] = { name: name, n: n, dur: c.dur, loop: !!c.loop, q: q, p: p, speed: c.speed || 0, stride: c.stride ? Math.hypot(c.stride[0], c.stride[1]) : 0,
-        strideV: c.stride || null, contacts: c.contacts || null, rm: c.rm || null, hit: c.hit, head: c.head || null, lie: c.lie || null, path: c.path || null, src: c.src };
+        strideV: c.stride || null, contacts: c.contacts || null, rm: c.rm || null, hit: c.hit, hand: c.hand || null, head: c.head || null, lie: c.lie || null, path: c.path || null, src: c.src };
     });
     // which way the hips face in each frame (rad, + to the character's left): the strikes turn the hips into the blow
     var pi = A.idx.pelvis; if (pi == null) return;

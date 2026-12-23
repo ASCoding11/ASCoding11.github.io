@@ -11,6 +11,13 @@
  *   o.shop       { c: paint (V.PAINTS), name, ink, aw: awning, blade: words on a hanging sign, two: a second one beside it } a shop front instead of the ground floor
  *   o.dorm       how many dormers · o.esc fire stairs · o.shut shutters · o.six panes six over six · o.port columns at the door · o.vine ivy
  *
+
+ * TO USE IT FOR ANOTHER DISTRICT (functions and options here stay as they are):
+ *   V.houses('myRow', P, H, [{ a: [x, z], b: [x, z], n: 3, st: 4, c: 'brown', t: 'ital', bh: 1.8 }], { cut: [[x, z]], near: 90 })
+ *   P the outline (it goes to the roof at H), a and b the front's left and right end from the street, cut the points of the plain buildings it stands in for.
+ *   A second front with side: true for a corner. The file must load after villagekit.js and villagehouse.js; V.hard makes the walls solid.
+ *   Whole districts from the commission's records: tools/landmarks/villages/rows.py; V.rows() makes them all.
+ *
  * Its solid stoop and columns: V.houseSolid(k, o), once, in the shell.
  */
 (function () {
@@ -126,12 +133,21 @@
     if (f & 1) { var l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]); o.shop = V.NAMED[s] || { c: pick(PC, 5), name: pick(V.NAMES, 11), aw: h % 5 < 3 ? pick(AW, 13) : null, half: l > 6.6 ? 0.72 : 0, blade: h % 6 === 0 ? pick(['BAR', 'BOOKS', 'CAFE', 'PIZZA', 'TATTOO', 'TEA'], 17) : null, neon: h % 9 === 0 ? pick(['neonRed', 'neonPink', 'neonBlue', 'neonWarm'], 19) : null, warm: h % 7 === 0 }; }
     F.push(o); for (i = 1; i < r[12].length; i += 2) { e = V.side(r[3], r[12][i]); F.push(Object.assign({}, o, { a: e[0], b: e[1], n: r[12][i + 1], side: true, shop: o.shop, esc: false, vine: null, dorm: 0, ped: false, mans: 0, _l: null })); } return F;
   };
+  // what stands on a flat roof, in the front's frame: a chimney on the party wall, the head of the stairs, and on the tall tenements a wooden water tank on its legs. Only where the outline has room for it
+  V.roofBits = function (k, r, f, q) {
+    var l = V.front(k, f.a, f.b), m = k.m, H = f.H, on = function (x, z) { return V.inside(r[3], m[0] + x * m[2] + z * m[3], m[1] - x * m[3] + z * m[2]); }, fit = function (x, z, a, b) { return on(x - a, z - b) && on(x + a, z - b) && on(x + a, z + b) && on(x - a, z + b); }, h = Math.abs(Math.round(q * 10)), z = -5 - h % 4;
+    if (h % 3 && fit(0.6, z, 0.3, 0.6)) k.box(0.6, z, 0.6, 1.2, H, H + 1.5, 'vParty', P0);
+    if (f.st >= 4 && fit(l * 0.55, z - 1, 1, 1.5)) { k.box(l * 0.55, z - 1, 1.8, 2.8, H, H + 2.3, h % 2 ? 'vParty' : 'vBrickD', { plain: true, top: 'vTar' }); }
+    if (f.st >= 6 && h % 5 < 2 && l > 6.5 && fit(l * 0.3, z - 3.5, 1.5, 1.5)) { var x = l * 0.3, y = z - 3.5; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (e) { k.box(x + e[0], y + e[1], 0.14, 0.14, H, H + 2.6, 'vIron', P0); }); k.lathe(x, y, [[1.5, H + 2.5], [1.5, H + 5.4], [1.62, H + 5.4], [0, H + 6.5]], 10, 'vWood'); }
+  };
+  // the steel doors to a shop's cellar, let into the pavement
+  V.cellar = function (k, f) { var l = V.front(k, f.a, f.b); if (l < 5) return; V.slab(k, 0.5, 2.0, 0.15, 0.24, 1.75, 'vSteel', { z0: 0.3 }); V.slab(k, 1.235, 1.265, 0.2, 0.26, 1.75, 'vIron', { z0: 0.3 }); [1.05, 1.45].forEach(function (x) { V.slab(k, x - 0.02, x + 0.02, 0.24, 0.29, 1.15, 'vIron', { z0: 0.95 }); }); };
   V.rows = function () {
     V.ROWS.forEach(function (G, gi) {
       var c = G[0], all = null, fronts = function () { return all || (all = G.map(V.rowFront)); };
       L.add('rows' + gi, { local: true, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
-        shell: function (k) { G.forEach(function (r, i) { k.at(); var F = fronts()[i], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, r[3], F[0].H, { fronts: sides, par: F[0].dorm || F[0].mans ? 0 : 0.35, s: r[5] === 'brown' || i % 3 ? 'vParty' : 'h' + r[5] + 'P' }); F.forEach(function (f) { V.house(k, f, false); V.houseSolid(k, f); }); if (!F[0].dorm && !F[0].mans && i % 2) { k.at(); k.box((F[0].a[0] + F[0].b[0]) / 2 * 0.4 + r[1] * 0.6, (F[0].a[1] + F[0].b[1]) / 2 * 0.4 + r[2] * 0.6, 0.6, 1.2, F[0].H, F[0].H + 1.4, 'vParty', P0); } }); },
-        detail: G.map(function (r, i) { return function (k) { fronts()[i].forEach(function (f) { V.house(k, f, true); }); }; }) });
+        shell: function (k) { G.forEach(function (r, i) { k.at(); var F = fronts()[i], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, r[3], F[0].H, { fronts: sides, par: F[0].dorm || F[0].mans ? 0 : 0.35, s: r[5] === 'brown' || i % 3 ? 'vParty' : 'h' + r[5] + 'P' }); F.forEach(function (f) { V.house(k, f, false); V.houseSolid(k, f); }); if (!F[0].dorm && !F[0].mans) V.roofBits(k, r, F[0], c[1] + i); }); },
+        detail: G.map(function (r, i) { return function (k) { fronts()[i].forEach(function (f) { V.house(k, f, true); }); if (r[11] & 1 && r[1] * 10 % 3 < 1.6) V.cellar(k, fronts()[i][0]); }; }) });
     });
   };
 })();

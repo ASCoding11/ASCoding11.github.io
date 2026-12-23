@@ -41,6 +41,7 @@
     var R = [], s = s0, last = -1e9; function free(s) { var q = W.at(s); for (var o = -1; o <= 1; o += 0.5) { var p = W.p(q, o * W.hw), N = RP.Roads.near(p[0], p[2], 16); for (var i = 0; i < N.length; i++) if (!N[i].e.deck && N[i].d < N[i].e.w / 2 + 1) return false; } return true; }
     while (s <= s1) { if (W.at(s).y < low) { s += 3; continue; } if (s - last >= step && (free(s) || s - last > step * 2.6)) { R.push(s); last = s; s += step; } else s += 2; } return R;
   }
+  B.posts = posts;   // (where the stone arches of an approach stand: landmarks/bridgefoot.js)
   function solid(k, W, q, off, al, hx, hz, y0, y1) { k.solids.push({ x: q.x - q.tz * off + q.tx * al, z: q.z + q.tx * off + q.tz * al, hx: hx, hz: hz, y0: y0, y1: y1, yaw: q.yaw, mat: 'stone' }); }
   function beam(k, a, b, r, s) { k.tube([a, b], r, 4, s, { turn: PI / 4 }); }
 

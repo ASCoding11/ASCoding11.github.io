@@ -71,4 +71,5 @@ The small landmarks between them (mansions, stables, clubs, modern houses) are i
 
 More tools: `wallgaps.py` finds roof edges in the tiles with no wall under them (see its first lines). `mideastrows.py` makes `js/city/landmarks/mideast-rows.js`, the East Side's town houses, from three downloads; run it again when the tiles change, like `villages/rows.py`.
 
-`chelsea-rows.py <folder>` writes `js/city/landmarks/chelsearows.js`, the old houses between 14th and 34th Streets, the way `villages/rows.py` does for the Villages (`chelsea-cuts.js` tells it which buildings the chelsea landmarks already take). Run it again whenever the tiles are made anew.
+`chelsea-rows.py <folder>` writes `js/city/landmarks/chelsearows.js`, the old houses between 14th and 34th Streets, the way `villages/rows.py` does for the Villages (`chelsea-cuts.js` tells it which buildings the chelsea landmarks already take). Run it again whenever the tiles are made anew. `chelsea-lofts.py <big.json>` does the same for the lofts of Ladies' Mile, Madison Square North and West Chelsea (`chelsealofts.js`); run it after `chelsea-rows.py`.
+

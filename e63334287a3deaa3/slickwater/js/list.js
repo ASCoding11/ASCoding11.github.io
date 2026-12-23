@@ -15,27 +15,27 @@
 
     city: 'world city/city city/roads city/collide city/water city/far',
 
-    streets: 'city/pool city/shapes city/trees city/furniture city/subway city/props city/fronts city/park city/streets city/shops city/parks city/parks/things city/parks/bronze city/parks/play city/parks/bryant city/parks/union city/parks/madison city/parks/washington city/parks/corners city/parks/downtown city/parks/village city/parks/pocket city/parks/little city/parks/highline city/parks/central city/parks/memorial city/parks/through',
+    streets: 'city/pool city/shapes city/trees city/furniture city/subway city/paint city/props city/fronts city/park city/streets city/shops city/parks city/parks/things city/parks/bronze city/parks/play city/parks/bryant city/parks/union city/parks/madison city/parks/washington city/parks/corners city/parks/downtown city/parks/village city/parks/pocket city/parks/little city/parks/highline city/parks/central city/parks/memorial city/parks/through',
 
-    landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown city/bridges city/landmarks/midwest city/landmarks/midwest2 city/landmarks/midwest3 city/screens-map city/landmarks/timessquare city/screens city/landmarks/mideast-data es/timessquare city/landmarks/mideast city/landmarks/mideast-42 city/landmarks/mideast-5th city/landmarks/mideast-lex city/landmarks/chelsea city/landmarks/chelsea-union city/landmarks/chelsea-herald city/landmarks/chelsea-mile city/landmarks/chelsea-west city/landmarks/chelsea-east city/landmarks/chelsea-more city/landmarks/villagekit city/landmarks/villagehouse city/landmarks/villageparts city/landmarks/villagedata city/landmarks/villagerows city/landmarks/mideast-rows city/landmarks/villages city/landmarks/villageswest city/landmarks/villageseast city/landmarks/chelsearows city/landmarks/chelsea-houses city/landmarks/villagesmore city/landmarks/fidi city/landmarks/civic city/beyond es/landmarks city/landmarks/mideast-quiet city/landmarks/mideast-towersdata city/landmarks/mideast-towers city/landmarks/mideast-small city/landmarks/walls',
+    landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown city/bridges city/landmarks/midwest city/landmarks/midwest2 city/landmarks/midwest3 city/landmarks/midwest4 city/screens-map city/landmarks/timessquare city/screens city/landmarks/mideast-data es/timessquare city/landmarks/mideast city/landmarks/mideast-42 city/landmarks/mideast-5th city/landmarks/mideast-lex city/landmarks/chelsea city/landmarks/chelsea-union city/landmarks/chelsea-herald city/landmarks/chelsea-mile city/landmarks/chelsea-west city/landmarks/chelsea-east city/landmarks/chelsea-more city/landmarks/villagekit city/landmarks/villagehouse city/landmarks/villageparts city/landmarks/villagedata city/landmarks/villagerows city/landmarks/mideast-rows city/landmarks/villages city/landmarks/villageswest city/landmarks/villageseast city/landmarks/chelsearows city/landmarks/chelsea-houses city/landmarks/chelsealofts city/landmarks/chelsea-lofts city/landmarks/villagesmore city/landmarks/fidi city/landmarks/civic city/landmarks/downtownrows city/landmarks/downtownlofts city/landmarks/bridgefoot city/beyond es/landmarks city/landmarks/mideast-quiet city/landmarks/mideast-towersdata city/landmarks/mideast-towers city/landmarks/mideast-small city/landmarks/walls',
 
-    sound: 'audio citysound motor music radio es/sound',
+    sound: 'audio citysound placesound motor music radio es/sound',
 
     people: 'anim chars faces ragdoll wear motion crowd',
 
-    cars: 'cars vehicles parked boats helis es/cars',
+    cars: 'cars vehicles parked boats helis tops garage cans es/cars',
 
-    action: 'gunmodels weapons items fx scars combat shore player camera ai switch es/action',
+    action: 'gunmodels weapons items fx scars combat shore inside player camera ai switch es/action',
 
     life: 'traffic peds police events es/life',
 
     rooms: 'rooms rooms/rob rooms/garage rooms/diner rooms/deli rooms/jewel es/rooms',
 
-    yards: 'sets/kit sets/models sets/outdoor sets/plaza sets sets/pound sets/carwash sets/bastion sets/auction sets/roofs sets/bridges sets/wedding city/yards city/edges city/play es/yards',
+    yards: 'sets/kit sets/models sets/outdoor sets/plaza sets sets/pound sets/carwash sets/bastion sets/auction sets/roofs sets/bridges sets/tunnels sets/wedding city/yards city/edges city/play es/yards',
 
-    story: 'talk story/lines/any story/lines/borrowed-time story/lines/lunch-rush story/lines/wedding-cake story/lines/slow-tail story/lines/golden-gull story/lines/shopping-list story/lines/keep-it-running story/lines/evidence story/lines/forty-seven story/lines/dust-to-dust story/lines/last-stop story/lines/safe-deposit story/lines/three-stories story/lines/closing-time story/lines/the-viewing story/lines/the-quiet-room story/lines/calls story/lines/boxes story/lines/errands story/kit story/tower story/m01 story/m02 story/m03 story/m04 story/m05 story/m06 story/m07 story/m08 story/m09 story/m10 story/m11 story/m12 story/m13 story/m14 story/m15 story/m16 story/after story/boxes story/errands es/story',
+    story: 'talk story/lines/any story/lines/borrowed-time story/lines/lunch-rush story/lines/wedding-cake story/lines/slow-tail story/lines/golden-gull story/lines/shopping-list story/lines/keep-it-running story/lines/evidence story/lines/forty-seven story/lines/dust-to-dust story/lines/last-stop story/lines/safe-deposit story/lines/three-stories story/lines/closing-time story/lines/the-viewing story/lines/the-quiet-room story/lines/calls story/lines/boxes story/lines/errands story/lines/orders story/lines/races story/kit story/tower story/m01 story/m02 story/m03 story/m04 story/m05 story/m06 story/m07 story/m08 story/m09 story/m10 story/m11 story/m12 story/m13 story/m14 story/m15 story/m16 story/after story/boxes story/errands story/orders story/races es/story',
 
-    screens: 'prefs icons input gps atlas map hud phone menu locker hints es/screens',
+    screens: 'prefs icons input gps atlas map hud phone menu locker here hints es/screens',
 
     main: 'tex stand missions main'
   };
