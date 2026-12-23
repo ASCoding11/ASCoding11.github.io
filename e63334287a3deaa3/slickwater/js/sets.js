@@ -19,7 +19,7 @@
   S.get = function (n) { return S.all[n] || null; };
   function place(o, p) { var c = Math.cos(o.yaw), s = Math.sin(o.yaw); return { x: o.x + p[0] * c + p[1] * s, z: o.z + p[1] * c - p[0] * s, yaw: M.wrap(o.yaw + (p[2] || 0)) }; }
   S.place = place;
-  S.spot = function (n, k) { var o = S.all[n], p = o && o.spots && o.spots[k]; if (!p) return null; p = place(o, p); if (o.y > 1) p.y = o.y; return p; };   // (y only where it isn't the street)
+  S.spot = function (n, k) { var o = S.all[n], p = o && o.spots && o.spots[k]; if (!p) return null; var up = p[3] || 0; p = place(o, p); if (o.y > 1 || up) p.y = (o.y == null ? 0.15 : o.y) + up; return p; };   // (y only where it isn't the street)
   function local(o, x, z) { var c = Math.cos(o.yaw), s = Math.sin(o.yaw), dx = x - o.x, dz = z - o.z; return [dx * c - dz * s, dx * s + dz * c]; }
   S.local = local;
   S.has = function (x, z, m) {
