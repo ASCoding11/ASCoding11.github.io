@@ -27,7 +27,8 @@
       k.cornice(R, o.H - o.h, V.crown(o.h, 0.95), c + 'P', { open: true }); for (i = 1; i < o.st; i++) k.cornice(R, Y[i - 1] - 0.3, V.belt(0.42, i === 1 ? 0.5 : 0.3), c + 'P', { open: true });
     });
   };
-  function front(q, v, i, gi) { var e = V.side(q[3], v); return { a: e[0], b: e[1], H: q[4], st: q[5], g: q.g || 5, r: q.r, n: q[8][i + 1], t: q[6], c: q[7], d: gi + i, k: q[8][i + 1] > 5 ? 3 : 0, esc: !i && q[8][i + 1] > 2 && (q[3][0] * 3 | 0) % 3 === 0 }; }
+  // (305 Canal Street has no fire stairs: its body is slanted and stands over their landings)
+  function front(q, v, i, gi) { var e = V.side(q[3], v); return { a: e[0], b: e[1], H: q[4], st: q[5], g: q.g || 5, r: q.r, n: q[8][i + 1], t: q[6], c: q[7], d: gi + i, k: q[8][i + 1] > 5 ? 3 : 0, esc: !i && q[0] !== '305 Canal Street' && q[8][i + 1] > 2 && (q[3][0] * 3 | 0) % 3 === 0 }; }
   V.split(V.IRON, 'iron');
   V.IRON.forEach(function (G, gi) {
     var cx = G[0][1], cz = G[0][2], fronts = function (k, q, near) { q[8].forEach(function (v, i) { if (i % 2) return; var o = front(q, v, i, gi); o.open = V.openShops; V.iron(k, o, near); }); };
