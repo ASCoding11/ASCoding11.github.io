@@ -16,3 +16,5 @@ The cells of the leaf sheet, in order: plane, locust, pear, oak, ginkgo, cherry,
 `surf.py` prints the average colour of every surface. When one changes, copy its line into `P.MEAN` in `js/city/pool.js` and raise `VERSION` there, or barks and paint come out in the wrong colour.
 
 Where the woods of Central Park are, and how thick, is `RP.Park.wood(x, z)` in `js/city/park.js` (`LAWN` and `THICK` list the open lawns and the thickets).
+
+`python3 subway.py <folder>` (needs numpy, shapely and pyproj) downloads the State's and the City's records and writes `assets/streets/subway.json`; what the numbers mean stands at its top. Raise `?v=` in `js/city/subway.js` when it changes.

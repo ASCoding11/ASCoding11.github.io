@@ -29,11 +29,11 @@
       ['news0', 'news', 0, [10, 34, 120], 0.8, 0.6, 1], ['news1', 'news', 1, [10, 34, 120], 1, 0.6, 1], ['news2', 'news', 2, [10, 34, 120], 1.3, 0.6, 1], ['meter', 'meter', 0, [16, 90], 1, 0.8, 1], ['rack', 'rack', 0, [12, 70], 0.7, 0.5, 1], ['bike', 'bike', 0, [8, 22, 75], 1, 0.5, 1],
       ['bench', 'bench', 0, [12, 90], 1.2, 0.5, 1], ['parkbench', 'parkbench', 0, [12, 100], 1.3, 0.5, 1], ['planter0', 'planter', 0, [15, 90], 0.8, 0.3, 1], ['planter1', 'planter', 1, [15, 90], 0.8, 0.3, 1], ['planter2', 'planter', 2, [15, 90], 0.8, 0.3, 1],
       ['link', 'link', 0, [14, 45, 220], 1.7, 1.45, 1], ['signpole0', 'signpole', 0, [20, 110], 1.6, 1.5, 1], ['signpole1', 'signpole', 1, [20, 110], 1.6, 1.5, 1], ['signpole2', 'signpole', 2, [20, 110], 1.6, 1.5, 1], ['stop', 'stop', 0, [25, 130], 1.7, 1.6, 1],
-      ['shelter', 'shelter', 0, [16, 50, 230], 2.8, 1.3, 1], ['shelterBare', 'shelter', 1, [16, 50, 230], 2.8, 1.3, 1], ['newsstand', 'newsstand', 0, [16, 50, 230], 2.9, 1.3, 1], ['subway', 'subway', 0, [16, 48, 170], 3, 1.2, 1],
+      ['shelter', 'shelter', 0, [16, 50, 230], 2.8, 1.3, 1], ['shelterBare', 'shelter', 1, [16, 50, 230], 2.8, 1.3, 1], ['newsstand', 'newsstand', 0, [16, 50, 230], 2.9, 1.3, 1], ].concat([0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return ['subway' + i, 'subway', i, [16, 48, 190], 3.4, 1.2, 1]; }), [['lift', 'lift', 0, [16, 50, 220], 2.2, 1.6, 1], ['subdoor', 'subdoor', 0, [16, 60, 220], 2.2, 1.6, -1], ['kiosk', 'kiosk', 0, [22, 70, 320], 5.2, 2, 1], ['vault', 'vault', 0, [20, 60, 260], 4.8, 1.6, 1], ['grate1', 'grate', 1, [55], 1, 0, -1], ['grate4', 'grate', 4, [55], 3.1, 0, -1], ['hatch', 'hatch', 0, [60], 1.4, 0, -1],
       ['sigpost0', 'sigpost', 0, [22, 70, 300], 6.5, 3.5, 1], ['sigpost1', 'sigpost', 1, [22, 70, 300], 5.4, 3.5, 1], ['shortpost', 'shortpost', 0, [18, 110], 1.8, 1.6, 1], ['sighead', 'sighead', 0, [18, 60, 330], 0.8, 0, 1], ['pedhead', 'pedhead', 0, [16, 110], 0.4, 0.2, -1], ['blade', 'blade', 0, [30, 130], 1.1, 0.1, -1], ['oneway0', 'oneway', 0, [30, 110], 0.6, 0.2, -1], ['oneway1', 'oneway', 1, [30, 110], 0.6, 0.2, -1],
       ['bistro0', 'bistro', 0, [9, 26, 90], 1, 0.4, 1], ['bistro1', 'bistro', 1, [9, 26, 90], 1, 0.4, 1], ['bistro2', 'bistro', 2, [11, 34, 140], 1.5, 1.2, 1], ['bistro3', 'bistro', 3, [11, 34, 140], 1.5, 1.2, 1], ['granite', 'granite', 0, [14, 110], 0.7, 0.25, 1], ['dock', 'dock', 0, [12, 80], 0.6, 0.4, 1], ['dockpost', 'dockpost', 0, [16, 130], 1.2, 1, 1],
       ['cart0', 'cart', 0, [14, 45, 170], 1.8, 1.2, 1], ['cart1', 'cart', 1, [14, 45, 200], 2.2, 1.3, 1], ['steamstack', 'steamstack', 0, [14, 45, 260], 1.7, 1.4, 1], ['cone', 'cone', 0, [12, 70], 0.4, 0.35, 1], ['shed', 'shed', 0, [22, 70, 280], 2.9, 2, 1],
-      ['tank', 'tank', 0, [45, 120, 700], 4.2, 3.7, 1], ['cool', 'cool', 0, [30, 90, 420], 0.95, 0.5, 1], ['vent', 'vent', 0, [35, 200], 0.6, 0.5, -1], ['pipe', 'pipe', 0, [35, 160], 0.7, 0.6, -1], ['stack', 'stack', 0, [45, 320], 1.3, 1.1, 1], ['dish', 'dish', 0, [30, 170], 0.8, 0.8, -1], ['hvac', 'hvac', 0, [35, 320], 1.4, 0.7, 1]];
+      ['tank', 'tank', 0, [45, 120, 700], 4.2, 3.7, 1], ['cool', 'cool', 0, [30, 90, 420], 0.95, 0.5, 1], ['vent', 'vent', 0, [35, 200], 0.6, 0.5, -1], ['pipe', 'pipe', 0, [35, 160], 0.7, 0.6, -1], ['stack', 'stack', 0, [45, 320], 1.3, 1.1, 1], ['dish', 'dish', 0, [30, 170], 0.8, 0.8, -1], ['hvac', 'hvac', 0, [35, 320], 1.4, 0.7, 1]]);
     return [F.prints].concat(L.map(function (d) { return function () { P.model(d[0], { levels: J[d[1]](d[2]), lines: d[3].map(function (v) { return v * k; }), rad: d[4], cy: d[5], cast: q === 'low' ? -1 : d[6] }); }; }), function () { fxMake(); });
   };
 
@@ -67,7 +67,7 @@
   var SOLID = { bistro0: [0.33, 0.33, 0.74, 'metal'], bistro1: [0.33, 0.33, 0.74, 'metal'], bistro2: [0.33, 0.33, 0.74, 'metal'], bistro3: [0.33, 0.33, 0.74, 'metal'], granite: [0.6, 0.3, 0.5, 'stone'], dock: [0.4, 0.2, 0.75, 'metal'], dockpost: [0.4, 0.22, 2.1, 'metal'], hydrant: [0.17, 0.17, 0.9, 'metal'], lamp: [0.13, 0.13, 8.5, 'metal'], crook: [0.18, 0.18, 6, 'metal'], basket: [0.3, 0.3, 0.86, 'metal'], mailbox: [0.31, 0.31, 1.27, 'metal'], meter: [0.15, 0.12, 1.55, 'metal'], news0: [0.45, 0.2, 1.14, 'metal'], news1: [0.7, 0.2, 1.14, 'metal'], news2: [0.93, 0.2, 1.14, 'metal'],
     bench: [1.05, 0.26, 0.46, 'metal'], parkbench: [1.15, 0.28, 0.46, 'wood'], planter0: [0.45, 0.45, 0.6, 'stone'], planter1: [0.55, 0.25, 0.63, 'metal'], planter2: [0.45, 0.45, 0.6, 'stone'], link: [0.14, 0.43, 2.9, 'metal'], newsstand: [1.85, 0.9, 2.7, 'metal'], sigpost0: [0.17, 0.17, 5.8, 'metal'], sigpost1: [0.17, 0.17, 5.8, 'metal'], shortpost: [0.1, 0.1, 3.2, 'metal'], cart0: [0.95, 0.43, 1, 'metal'], cart1: [1.5, 0.8, 2.6, 'metal'], steamstack: [0.35, 0.35, 2.9, 'metal'], tank: [1.75, 1.75, 6, 'wood'], hvac: [1.05, 0.65, 1.3, 'metal'], stack: [0.48, 0.3, 1.8, 'stone'], cool: [0.5, 0.5, 0.9, 'metal'] };
   function tile(t) {
-    var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; t.stLamps = []; var lamps = [], busy = [];
+    var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; RP.Subway.tile(t); t.stLamps = []; var lamps = [], busy = [];
     function each(k, fn) { var A = T[k]; if (A) for (var i = 0; i < A.length; i += 6) fn(A[i], A[i + 1], A[i + 2], A[i + 3], A[i + 4], A[i + 5]); }
     function add(m, x, y, z, yaw, s, sy, tint, slot, way) { return S.add(m, x, y, z, yaw, s, sy, tint, slot, way); }
     // the junctions first: their posts carry the lamps that would stand next to them
@@ -81,7 +81,7 @@
     each(4, function (x, y, z, yaw) { add('basket', x, y, z, yaw + hh(x, z, 1) * 6, 1, 1, P.tint.apply(null, hh(x, z, 2) < 0.7 ? [1, 1, 1] : [0.8, 0.85, 0.9])); });
     each(5, function (x, y, z, yaw) { add('newsstand', x, y, z, yaw, 1, 1, null, Math.floor(hh(x, z, 1) * 8)); });
     each(6, function (x, y, z, yaw) { add('shelter', x, y, z, yaw, 1, 1, null, Math.floor(hh(x, z, 1) * 8)); });
-    each(7, function (x, y, z, yaw, v) { if (hh(x, z, 4) < 0.5) yaw += Math.PI; add('subway', x, y, z, yaw, 1, 1, null, 0, word(t.txt[v] || '|Subway')); });
+    RP.Subway.put(t, add, word);
     each(8, function (x, y, z, yaw) { add('mailbox', x, y, z, yaw); });
     each(9, function (x, y, z, yaw, v) { add('bags' + v % 3, x, y, z, yaw, 0.92 + hh(x, z, 1) * 0.2); });
     each(10, function (x, y, z, yaw, v) { add('news' + v % 3, x, y, z, yaw); });
@@ -175,7 +175,7 @@
     function box(s, i, x, y, z, hx, hz, h, yaw, mat, o) { var b = RP.W.addBox(Object.assign({ x: x, z: z, y0: y, y1: y + h, hx: hx, hz: hz, yaw: yaw, mat: mat, kind: 'street' }, o || {})); b.st = s; b.sti = i; b.shot = shot; L.push(b); return b; }
     for (i = 0; i < S.n; i++) { w = i * N; var m = P.models[a[w + 7]].name, q = SOLID[m], s = a[w + 4]; if (a[w + 4] <= 0) continue; if (q) box(S, i, a[w], a[w + 1], a[w + 2], q[0] * s, q[1] * s, q[2] * a[w + 5], a[w + 3], q[3], { cover: q[2] > 1 && q[0] > 0.3, see: q[2] < 1 });
       else if (m === 'shelter') { var c = Math.cos(a[w + 3]), n = Math.sin(a[w + 3]); box(S, i, a[w] - n * 0.7, a[w + 1], a[w + 2] - c * 0.7, 2.15, 0.05, 2.5, a[w + 3], 'glass', { see: true }); box(S, i, a[w] + c * 2.15 - n * 0.15, a[w + 1], a[w + 2] - n * 2.15 - c * 0.15, 0.07, 0.6, 2.4, a[w + 3], 'metal'); }
-      else if (m === 'subway') { c = Math.cos(a[w + 3]); n = Math.sin(a[w + 3]); box(S, i, a[w] + n * 0.05, a[w + 1], a[w + 2] + c * 0.05, 0.88, 2.15, 1.2, a[w + 3], 'metal', { see: true }); } }
+      else if ((q = RP.Subway.solid(m))) box(S, i, a[w] + Math.sin(a[w + 3]) * q[3], a[w + 1], a[w + 2] + Math.cos(a[w + 3]) * q[3], q[0], q[1], q[2], a[w + 3], 'metal', { see: q[2] < 2 }); }
     if (trees) for (i = 0; i < trees.n; i++) { w = i * N; m = P.models[trees.a[w + 7]]; if (m.far < 0) continue; var r = Math.max(0.09, m.r * trees.a[w + 4]); box(trees, i, trees.a[w], trees.a[w + 1], trees.a[w + 2], r, r, 5, 0, 'wood'); }
   }
   function far(t) { if (t.stBoxes) RP.W.drop(t.stBoxes); t.stBoxes = null; }
@@ -183,13 +183,14 @@
 
   // ------------------------------------------------------------------ names: sixty-four at a time, those nearest you
   var nameAt = 0, slotOf = {}, slotBy = new Array(65).fill(''), used = new Array(65).fill(0), turn = 0;
+  var isN = null;
   function names(x, z) {
-    var L = [], ib = P.id.blade, is = P.id.subway, ch = false; turn++;
-    P.near(x, z, 85, function (s, i, d) { var w = i * N, m = s.a[w + 7]; if (m === ib || m === is) L.push([d, s.a, w]); }); L.sort(function (a, b) { return a[0] - b[0]; });
+    var L = [], ib = P.id.blade, ch = false; turn++; if (!isN) { isN = {}; P.models.forEach(function (m, i) { if (RP.Subway.named.test(m.name)) isN[i] = 1; }); isN[ib] = 1; }
+    P.near(x, z, 85, function (s, i, d) { var w = i * N, m = s.a[w + 7]; if (isN[m]) L.push([d, s.a, w]); }); L.sort(function (a, b) { return a[0] - b[0]; });
     var made = 0; L.forEach(function (q) { var id = q[1][q[2] + 9], t = TX[id], k = slotOf[t]; if (!t) return; if (!k) { if (made >= 6) { nameAt = 0.05; return; } for (var i = 1, b = 1; i <= 64; i++) { if (!slotBy[i]) { b = i; break; } if (used[i] < used[b]) b = i; } if (used[b] === turn) return; if (slotBy[b]) delete slotOf[slotBy[b]]; slotBy[b] = t; slotOf[t] = k = b; P.word(k, F.word(t)); made++; } used[k] = turn; if (q[1][q[2] + 8] !== k) { q[1][q[2] + 8] = k; ch = true; } });
     if (made) P.word(); if (ch) P.dirty();
     // those that lost their place go blank
-    P.near(x, z, 260, function (s, i) { var w = i * N, m = s.a[w + 7]; if ((m === ib || m === is) && s.a[w + 8] && slotOf[TX[s.a[w + 9]]] !== s.a[w + 8]) s.a[w + 8] = 0; });
+    P.near(x, z, 260, function (s, i) { var w = i * N, m = s.a[w + 7]; if (isN[m] && s.a[w + 8] && slotOf[TX[s.a[w + 9]]] !== s.a[w + 8]) s.a[w + 8] = 0; });
   }
 
   // ------------------------------------------------------------------ steam, water, dust: soft puffs that turn to you, one draw

@@ -194,18 +194,18 @@
     '  return normalize(A * (t.x * k) + B * (t.y * k) + N * sqrt(max(0.15, 1.0 - dot(t, t)))); }'].join('\n');
   P.matU = { value: null }; P.sigU = { value: 0 };
   // which lamp is lit (roads.js, R.signal and R.walk, as a shader), and the stairs down to the subway: a flat opening through which
-  // you see steps, tiled walls and the light of the station (u: metres from its middle, v: metres from the top step)
+  // you see steps, tiled walls and the light of the station (u: metres from its middle, v: metres from the top step; the corner's colour holds half its width and a quarter of its length)
   var M0 = P.MID.sigR, MS = P.MID.stair, SIG = [
     'float sigOn(int m, float slot){ if (slot < 50.0 || slot > 1000.0) return 0.0; float c = floor(slot / 100.0), k = mod(uSig - (slot - c * 100.0), 90.0); bool one = c < 1.5;',
     '  if (m == ' + M0 + ') return one ? step(48.0, k) : 1.0 - step(50.0, k) * step(k, 88.0); if (m == ' + (M0 + 1) + ') return one ? step(45.0, k) * step(k, 48.0) : step(85.0, k) * step(k, 88.0); if (m == ' + (M0 + 2) + ') return one ? step(k, 45.0) : step(50.0, k) * step(k, 85.0);',
     '  float wk = one ? step(50.0, k) * step(k, 62.0) : step(k, 27.0), fl = one ? step(62.0, k) * step(k, 85.0) : step(27.0, k) * step(k, 45.0); if (m == ' + (M0 + 3) + ') return wk; return fl > 0.5 ? step(0.5, fract(k)) : 1.0 - wk; }',
-    'vec3 stairs(vec2 uv, vec3 P, vec3 N, out vec3 glow){',
+    'vec3 stairs(vec2 uv, vec2 size, vec3 P, vec3 N, out vec3 glow){',
     '  vec3 q0 = dFdx(P), q1 = dFdy(P); vec2 s0 = dFdx(uv), s1 = dFdy(uv); float det = s0.x * s1.y - s0.y * s1.x; det = abs(det) < 1e-12 ? 1e-12 : det; vec3 U = (q0 * s1.y - q1 * s0.y) / det, V = (q1 * s0.x - q0 * s1.x) / det, E = normalize(P);',
-    '  vec3 d = vec3(dot(E, U), dot(E, V), dot(E, N)), o = vec3(uv, 0.0); d.z = min(d.z, -0.01); float hw = 0.72, best = 1e3, t; vec3 c = vec3(0.04), h;',
-    '  t = ((d.x > 0.0 ? hw : -hw) - o.x) / d.x; if (t > 0.0) { h = o + d * t; best = t; vec2 g = vec2(h.y, h.z) / vec2(0.15, 0.075); g.x += 0.5 * mod(floor(g.y), 2.0); vec2 f = abs(fract(g) - 0.5); float jt = smoothstep(0.40, 0.5, max(f.x, f.y)) * clamp(1.0 - t * 0.12, 0.0, 1.0); c = mix(vec3(0.42, 0.41, 0.37), vec3(0.17), jt * 0.7); if (abs(h.z + h.y * 0.62 + 0.25) < 0.05) c = vec3(0.03, 0.14, 0.09); }',
+    '  vec3 d = vec3(dot(E, U), dot(E, V), dot(E, N)), o = vec3(uv, 0.0); d.z = min(d.z, -0.01); float hw = size.x, best = 1e3, t; vec3 c = vec3(0.04), h;',
+    '  t = ((d.x > 0.0 ? hw : -hw) - o.x) / d.x; if (t > 0.0) { h = o + d * t; best = t; vec2 g = vec2(h.y, h.z) / vec2(0.15, 0.075); g.x += 0.5 * mod(floor(g.y), 2.0); vec2 f = abs(fract(g) - 0.5); float jt = smoothstep(0.40, 0.5, max(f.x, f.y)) * clamp(1.0 - t * 0.12, 0.0, 1.0); c = mix(vec3(0.33, 0.32, 0.285), vec3(0.13), jt * 0.7); if (abs(h.z + h.y * 0.62 + 0.25) < 0.05) c = vec3(0.03, 0.14, 0.09); }',
     '  for (int i = 0; i < 15; i++) { float v = float(i) * 0.28, z1 = -float(i + 1) * 0.175; t = (v - o.y) / d.y; if (d.y > 0.0 ? false : (t > 0.0 && t < best)) { h = o + d * t; if (h.z < z1 + 0.175 && h.z > z1) { best = t; c = vec3(0.13, 0.125, 0.115); } }',
     '    t = z1 / d.z; if (t > 0.0 && t < best) { h = o + d * t; if (h.y >= v && (h.y < v + 0.28 || i == 14)) { best = t; c = h.y < v + 0.045 ? vec3(0.42, 0.33, 0.05) : vec3(0.21, 0.205, 0.19); } } }',
-    '  if (d.y > 0.0) { t = (4.2 - o.y) / d.y; h = o + d * t; if (t < best && h.z > -0.34) { best = t; c = vec3(0.17, 0.165, 0.15); } }',
+    '  if (d.y > 0.0) { t = (size.y * 4.0 - o.y) / d.y; h = o + d * t; if (t < best && h.z > -0.34) { best = t; c = vec3(0.17, 0.165, 0.15); } }',
     '  h = o + d * best; float dk = exp(h.z * 1.15 - 0.1); if (h.y > 4.0) dk *= exp(-(h.y - 4.0) * 0.4); glow = c * vec3(1.0, 0.93, 0.78) * (0.05 + 0.30 * smoothstep(-0.6, -2.6, h.z)); return c * dk; }'].join('\n');
   // short texts, sixty-four at a time (street names, stops): P.word(slot 1 to 64, fn(ctx, 256, 64)) draws one
   P.uN = { value: null }; var ncv, ncx;
@@ -263,7 +263,7 @@
           'else if (ly > 29.5) { float w = floor(vK.z + 0.5) - 1.0; vec2 nu = (uv + vec2(mod(w, 4.0), 15.0 - floor(w / 4.0))) * vec2(0.25, 0.0625); s = texture(uSignT, nu); if (w < -0.5 || w > 63.5) s = vec4(0.012, 0.11, 0.06, 1.0); }',
           'else { if (ly > 23.5 && ly < 27.5 && vK.z < 8.5) { float w = floor(vK.z + 0.5); uv.x += 0.5 * mod(w, 2.0); ly += floor(w * 0.5); } s = texture(uPA, vec3(uv, ly)); s.rgb /= pMean(ly); float wear = ly == 20.0 ? (gM.y > 0.5 ? 0.12 : 0.4) : 1.0; if (ly == 20.0) s.rgb = mix(vec3(1.0), s.rgb, wear);', '#ifdef RELIEF', 'gT = (texture(uPB, vec3(uv, ly)).xy * 2.0 - 1.0) * gM.z * (ly == 20.0 ? wear * 0.6 : 1.0);', '#endif', '}',
           glass ? '' : 'if (ly > 22.5 && ly < 38.5) s.rgb = mix(vec3(1.0), s.rgb, s.a);',   // (prints: where nothing is drawn, the thing's own colour)
-          'diffuseColor.rgb *= vC * s.rgb; gE = diffuseColor.rgb * (gM.w > 0.0 ? gM.w * uNightK : -gM.w); int mi = int(vU.w + 0.5); if (mi >= ' + M0 + ' && mi < ' + MS + ') { float on = sigOn(mi, vK.z); gE = diffuseColor.rgb * on * 2.2; diffuseColor.rgb *= 0.10; } else if (mi == ' + MS + ') diffuseColor.rgb = stairs(vU.xy, -vViewPosition, normalize(vNormal), gE);' + (glass ? ' float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.0); diffuseColor.a = clamp(0.16 + 0.6 * fr, 0.0, 1.0);' : ''), '}'].join('\n'))
+          'diffuseColor.rgb *= vC * s.rgb; gE = diffuseColor.rgb * (gM.w > 0.0 ? gM.w * uNightK : -gM.w); int mi = int(vU.w + 0.5); if (mi >= ' + M0 + ' && mi < ' + MS + ') { float on = sigOn(mi, vK.z); gE = diffuseColor.rgb * on * 2.2; diffuseColor.rgb *= 0.10; } else if (mi == ' + MS + ') diffuseColor.rgb = stairs(vU.xy, vC.xy, -vViewPosition, normalize(vNormal), gE);' + (glass ? ' float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.0); diffuseColor.a = clamp(0.16 + 0.6 * fr, 0.0, 1.0);' : ''), '}'].join('\n'))
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gM.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gM.y;')
         .replace('#include <normal_fragment_maps>', '#ifdef RELIEF\nif (gM.z > 0.0) { gT *= min(1.0, 0.9 / max(length(gT), 1e-3)); normal = pBump(normal, gT, vU.xy, -vViewPosition); }\n#endif')
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += gE;');

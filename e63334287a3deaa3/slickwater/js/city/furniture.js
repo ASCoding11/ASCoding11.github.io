@@ -58,7 +58,7 @@
     function (c) { rect(c, 0, 0, 256, 512, '#16323a'); c.fillStyle = '#e8d9b8'; c.beginPath(); c.arc(128, 220, 74, Math.PI, 0); c.lineTo(202, 330); c.lineTo(54, 330); c.fill(); rect(c, 92, 236, 72, 94, '#16323a'); c.fillStyle = '#e8d9b8'; c.beginPath(); c.arc(128, 276, 12, 0, TAU); c.fill(); rect(c, 123, 280, 10, 30, '#e8d9b8'); text(c, 'BASTION', 128, 70, 46, '#e8d9b8'); text(c, 'PRIVATE SECURITY', 128, 106, 18, '#e8d9b8'); text(c, 'We see you.', 128, 400, 28, '#fff', { w: 'normal' }); text(c, '(212) 555-0147', 128, 452, 18, '#e8d9b8'); }
   ];
   F.prints = function () {
-    P.print('print', scaled(sheet));
+    P.print('print', scaled(sheet)); P.print('spare', scaled(grating));
     // (the posters wait until the loading screen has nothing else to do: 12 ms each)
     ['ads', 'ads2', 'ads3', 'ads4'].forEach(function (n, i) { P.later(function () { P.print(n, scaled(function (c) { [0, 1].forEach(function (k) { c.save(); c.beginPath(); c.rect(k * 256, 0, 256, 512); c.clip(); c.translate(k * 256, 0); AD[i * 2 + k](c); c.restore(); }); }));  if (i === 3) P.printed(); }); });
   };
@@ -186,17 +186,78 @@
     });
   };
   // a stair down to the subway: -z is where it starts (you walk toward +z and down)
-  J.subway = function () {
+  // k: width 0 1.7 m, 1 2.3 m, 2 3 m · + 3 for a long one · + 6 with red lamps (only a way out). The steps go down from its open end at -z
+  F.STAIR = function (k) { return { w: [0.8, 1.1, 1.45][k % 3], z0: k % 6 > 2 ? -2.8 : -2.15, z1: k % 6 > 2 ? 2.7 : 2.05 }; };
+  J.subway = function (k) {
     return lv(3, function (g, l) {
-      var K = GREEN, w = 0.86, z0 = -2.15, z1 = 2.05, S1 = [0.27, 0.26, 0.245], i, y = 0.012, st = P.SCAN + RP.Scans.id.concrete;
-      S.panel(g, [-0.72, y, z1], [0.72, y, z1], [0.72, y, z0], [-0.72, y, z0], W, 'stair', L.paint, [0.72, 4.2, -0.72, 0]);
-      [-1, 1].forEach(function (s) { box(g, s * 0.8, 0, (z0 + z1) / 2, 0.16, 0.2, z1 - z0 + 0.1, S1, 'stone', { skip: 'b' }, st, 0.5); }); box(g, 0, 0, z1 + 0.08, 1.76, 0.2, 0.16, S1, 'stone', { skip: 'b' }, st, 0.5);
+      var D = F.STAIR(k), w = D.w, z0 = D.z0, z1 = D.z1, red = k > 5, K = GREEN, S1 = [0.27, 0.26, 0.245], i, y = 0.012, st = P.SCAN + RP.Scans.id.concrete;
+      S.panel(g, [-w + 0.08, y, z1], [w - 0.08, y, z1], [w - 0.08, y, z0], [-w + 0.08, y, z0], [w - 0.08, (z1 - z0) / 4, 0], 'stair', L.paint, [w - 0.08, z1 - z0, 0.08 - w, 0]);
+      [-1, 1].forEach(function (s) { box(g, s * w, 0, (z0 + z1) / 2, 0.16, 0.2, z1 - z0 + 0.1, S1, 'stone', { skip: 'b' }, st, 0.5); }); box(g, 0, 0, z1 + 0.08, w * 2 + 0.16, 0.2, 0.16, S1, 'stone', { skip: 'b' }, st, 0.5);
       function rail(x0, a0, x1, a1) { var L0 = Math.hypot(x1 - x0, a1 - a0), n = Math.round(L0 / (l ? 0.28 : 0.13)); [0.27, 1.12, 1.2].forEach(function (h, k) { if (l > 1 && k === 1) return; S.tube(g, [[x0, h, a0], [x1, h, a1]], k === 2 ? 0.026 : 0.014, l ? 3 : 5, K, 'paint'); }); if (l < 2) for (i = 1; i < n; i++) { var t = i / n; S.tube(g, [[x0 + (x1 - x0) * t, 0.2, a0 + (a1 - a0) * t], [x0 + (x1 - x0) * t, 1.12, a0 + (a1 - a0) * t]], 0.009, 3, K, 'paint'); } [[x0, a0], [x1, a1]].forEach(function (q) { box(g, q[0], 0.15, q[1], 0.07, 1.12, 0.07, K, 'paint', { skip: 'b' }); }); }
-      rail(-0.8, z0, -0.8, z1 + 0.08); rail(0.8, z0, 0.8, z1 + 0.08); rail(-0.8, z1 + 0.08, 0.8, z1 + 0.08);
-      [-0.8, 0.8].forEach(function (x) { S.lathe(g, x, z0, l ? [[0.045, 0.1], [0.045, 2.5]] : [[0.1, 0.1], [0.09, 0.35], [0.05, 0.42], [0.045, 2.42], [0.08, 2.46], [0.08, 2.52]], l ? 5 : 10, K, 'paint'); S.ball(g, x, 2.69, z0, 0.19, l > 1 ? 5 : l ? 8 : 14, l > 1 ? 3 : l ? 5 : 9, [0.75, 0.78, 0.72], 'glow'); S.lathe(g, x, z0, [[0.194, 2.69], [0.165, 2.795], [0.1, 2.862], [0.001, 2.89]], l ? 6 : 14, [0.02, 0.32, 0.11], 'glow', null, 1, { smooth: true }); });
-      two(g, 0, 1.92, z0, 1.5, 0.42, 0, [0, 0, 1, 1], L.names, 'gloss', W, 0.022); box(g, 0, 1.9, z0, 1.56, 0.46, 0.036, IRON, 'paint'); if (l < 2) { box(g, 0, 2.36, z0, 1.6, 0.05, 0.05, K, 'paint'); two(g, 0, 0.62, z1 + 0.08, 1.2, 0.32, 0, [0, 0, 1, 1], L.names, 'gloss', W, 0.03); }
+      rail(-w, z0, -w, z1 + 0.08); rail(w, z0, w, z1 + 0.08); rail(-w, z1 + 0.08, w, z1 + 0.08);
+      [-w, w].forEach(function (x) { S.lathe(g, x, z0, l ? [[0.045, 0.1], [0.045, 2.5]] : [[0.1, 0.1], [0.09, 0.35], [0.05, 0.42], [0.045, 2.42], [0.08, 2.46], [0.08, 2.52]], l ? 5 : 10, K, 'paint'); S.ball(g, x, 2.69, z0, 0.19, l > 1 ? 5 : l ? 8 : 14, l > 1 ? 3 : l ? 5 : 9, [0.75, 0.78, 0.72], 'glow'); S.lathe(g, x, z0, [[0.194, 2.69], [0.165, 2.795], [0.1, 2.862], [0.001, 2.89]], l ? 6 : 14, red ? [0.5, 0.02, 0.015] : [0.02, 0.32, 0.11], 'glow', null, 1, { smooth: true }); });
+      two(g, 0, 1.92, z0, 1.5, 0.42, 0, [0, 0, 1, 1], L.names, 'gloss', W, 0.022); box(g, 0, 1.9, z0, 1.56, 0.46, 0.036, IRON, 'paint'); if (l < 2) { box(g, 0, 2.36, z0, w * 2, 0.05, 0.05, K, 'paint'); two(g, 0, 0.62, z1 + 0.08, 1.2, 0.32, 0, [0, 0, 1, 1], L.names, 'gloss', W, 0.03); }
     });
   };
+  // the lift from the sidewalk: a cabin of steel and glass, its door at -z
+  J.lift = function () {
+    return lv(3, function (g, l, h) {
+      var c = STEEL, w = 2.0, d = 2.3, i, G = [0.16, 0.2, 0.2]; box(g, 0, 0, 0, w + 0.14, 0.12, d + 0.14, [0.27, 0.26, 0.245], 'stone', { skip: 'b' }); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { box(g, q[0] * (w / 2 - 0.05), 0.12, q[1] * (d / 2 - 0.05), 0.1, 2.75, 0.1, c, 'steel', { skip: 'tb' }); });
+      box(g, 0, 2.87, -0.12, w + 0.3, 0.42, d + 0.5, c, 'steel'); box(g, 0, 0.12, -d / 2 + 0.06, w - 0.2, 2.3, 0.05, [0.32, 0.33, 0.34], 'steel'); box(g, 0, 2.42, -d / 2 + 0.05, w - 0.2, 0.45, 0.06, c, 'steel');
+      two(g, 0, 2.89, -0.12, 1.5, 0.38, 0, [0, 0, 1, 1], L.names, 'gloss', W, d / 2 + 0.256); [-1, 1].forEach(function (s) { flat(g, s * (w / 2 + 0.156), 2.91, -0.12, 0.34, 0.34, s * Math.PI / 2, [0, 0, 1, 1], L.paint, 'glow', [0.02, 0.09, 0.4]); });
+      if (l > 1) { box(g, 0, 0.12, 0, w - 0.12, 2.75, d - 0.12, [0.1, 0.12, 0.13], 'gloss', { skip: 'tb' }); return; }
+      [-1, 1].forEach(function (s) { var x = s * w / 2 - s * 0.03; S.panel(h, s > 0 ? [x, 0.9, d / 2 - 0.1] : [x, 0.9, -d / 2 + 0.1], s > 0 ? [x, 0.9, -d / 2 + 0.1] : [x, 0.9, d / 2 - 0.1], s > 0 ? [x, 2.8, -d / 2 + 0.1] : [x, 2.8, d / 2 - 0.1], s > 0 ? [x, 2.8, d / 2 - 0.1] : [x, 2.8, -d / 2 + 0.1], G, 'glass', L.paint); box(g, x, 0.12, 0, 0.05, 0.75, d - 0.2, c, 'steel'); box(g, x, 1.82, 0, 0.05, 0.05, d - 0.2, c, 'steel'); });
+      S.panel(h, [-w / 2 + 0.1, 0.9, d / 2 - 0.03], [w / 2 - 0.1, 0.9, d / 2 - 0.03], [w / 2 - 0.1, 2.8, d / 2 - 0.03], [-w / 2 + 0.1, 2.8, d / 2 - 0.03], G, 'glass', L.paint); box(g, 0, 0.12, d / 2 - 0.03, w - 0.2, 0.75, 0.05, c, 'steel'); box(g, 0, 0.14, 0, w - 0.2, 0.02, d - 0.2, [0.05, 0.05, 0.05], 'dull');
+      if (!l) { box(g, 0, 0.14, -d / 2 + 0.03, 0.012, 2.26, 0.012, IRON, 'dull'); box(g, w / 2 - 0.05, 1.05, -d / 2 - 0.02, 0.09, 0.26, 0.04, [0.1, 0.1, 0.11], 'steel'); S.ball(g, w / 2 - 0.05, 1.2, -d / 2 - 0.045, 0.018, 6, 4, [0.95, 0.9, 0.7], 'glow'); [-0.62, 0.62].forEach(function (z) { flat(g, 0, 2.86, z, 1.4, 0.0, 0, [0, 0, 1, 1], L.paint, 'glow'); }); }
+    });
+  };
+  // a way down inside a building: a steel portal on its wall, light and steps behind, the station's name over it. Its back is at z = 0
+  J.subdoor = function () {
+    return lv(3, function (g, l) {
+      var c = [0.2, 0.205, 0.21], w = 2.6, H = 2.5; [-1, 1].forEach(function (s) { box(g, s * (w / 2 + 0.09), 0, 0.09, 0.18, H, 0.2, c, 'steel', { skip: 'b' }); }); box(g, 0, H, 0.12, w + 0.36, 0.62, 0.26, IRON, 'paint'); flat(g, 0, H + 0.03, 0.256, 2.2, 0.56, 0, [0, 0, 1, 1], L.names, 'gloss'); box(g, 0, H + 0.62, 0.14, w + 0.5, 0.05, 0.34, c, 'steel');
+      flat(g, 0, 0, 0.03, w, H, 0, [0, 0, 1, 1], L.paint, 'dark', [0.05, 0.05, 0.048]); if (l > 1) { flat(g, 0, 1.1, 0.034, w - 0.3, 1.2, 0, [0, 0, 1, 1], L.paint, 'screen', [0.2, 0.19, 0.16]); return; }
+      // what you see through it: white tiles either side, a lit ceiling, and the steps' edges sinking away
+      [-1, 1].forEach(function (s) { var a = [s * w / 2, 0, 0.034], b = [s * (w / 2 - 0.45), 0.0, 0.034], t = [s * (w / 2 - 0.45), H - 0.55, 0.034], u = [s * w / 2, H, 0.034]; S.panel(g, s < 0 ? a : b, s < 0 ? b : a, s < 0 ? t : u, s < 0 ? u : t, [0.26, 0.26, 0.235], 'screen', L.paint); });
+      S.panel(g, [-w / 2 + 0.45, H - 0.55, 0.036], [w / 2 - 0.45, H - 0.55, 0.036], [w / 2, H, 0.036], [-w / 2, H, 0.036], [0.5, 0.48, 0.41], 'screen', L.paint); for (var i = 0; i < 6; i++) flat(g, 0, 0.02 + i * 0.13 * (1 - i * 0.05), 0.038, w - 0.12 - i * 0.14, 0.045 - i * 0.004, 0, [0, 0, 1, 1], L.paint, 'screen', [0.42 - i * 0.05, 0.33 - i * 0.04, 0.06]);
+      if (!l) [-0.45, 0.45].forEach(function (x) { S.tube(g, [[x * 2.3, 0.95, 0.06], [x * 1.7, 0.55, 0.05]], 0.022, 5, STEEL, 'steel'); });
+    });
+  };
+  // Astor Place's cast iron kiosk, like those of 1904 (Library of Congress, det 4a12443): a hall under a dome of iron scales, open with a small
+  // porch at -z, and a glazed roof that comes down behind it over the steps
+  J.kiosk = function () {
+    return lv(3, function (g, l, h) {
+      var c = [0.035, 0.05, 0.042], w = 1.75, za = -3.6, zb = -0.3, zc = 2.6, zd = 4.1, H = 2.95, H2 = 1.75, i, s, G = [0.3, 0.33, 0.3]; S.panel(g, [-1.4, 0.02, 2.4], [1.4, 0.02, 2.4], [1.4, 0.02, -2.6], [-1.4, 0.02, -2.6], [1.4, 1.25, 0], 'stair', L.paint, [1.4, 5, -1.4, 0]);
+      [-1, 1].forEach(function (s) { var X = s * w; box(g, X, 0, (za + zd) / 2, 0.24, 0.24, zd - za + 0.2, [0.27, 0.26, 0.245], 'stone', { skip: 'b' }); box(g, X, 0.24, (za + zd) / 2, 0.1, 0.72, zd - za, c, 'paint', { skip: 'b' });
+        [za, zb].forEach(function (z) { box(g, X, 0.2, z, 0.2, H - 0.2, 0.2, c, 'paint', { skip: 'tb' }); }); [zc, zd].forEach(function (z) { box(g, X, 0.2, z, 0.16, H2 - 0.2, 0.16, c, 'paint', { skip: 'tb' }); });
+        function pane(z1, a1, b1, z2, a2, b2) { var A = [X, a1, z1], B = [X, a2, z2], C = [X, b2, z2], D = [X, b1, z1]; S.panel(h, s < 0 ? A : B, s < 0 ? B : A, s < 0 ? C : D, s < 0 ? D : C, G, 'glass', L.paint); } pane(za, 0.96, H - 0.3, zb, 0.96, H - 0.3); pane(zb, 0.96, H - 0.55, zc, 0.96, H2); pane(zc, 0.96, H2, zd, 0.96, H2);
+        S.tube(g, [[X, H - 0.5, zb], [X, H2 + 0.02, zc], [X, H2 + 0.02, zd]], 0.06, l ? 4 : 6, c, 'paint'); box(g, X, H - 0.32, (za + zb) / 2, 0.14, 0.32, zb - za, c, 'paint', { skip: 'b' });
+        if (l < 2) for (i = 1; i < 9; i++) { var z = za + (zd - za) * i / 9, top = z < zb ? H - 0.3 : z < zc ? H - 0.55 + (H2 - H + 0.55) * (z - zb) / (zc - zb) : H2; box(g, X, 0.9, z, 0.07, top - 0.9, 0.05, c, 'paint', { skip: 'tb' }); box(g, X + s * 0.055, 0.36, z - 0.42, 0.02, 0.46, 0.6, [0.05, 0.068, 0.058], 'paint'); } });
+      // the back, and its glass roof
+      box(g, 0, 0.24, zd, w * 2, 0.72, 0.1, c, 'paint'); S.panel(h, [-w, 0.96, zd], [w, 0.96, zd], [w, H2, zd], [-w, H2, zd], G, 'glass', L.paint); [[zb, H - 0.45, zc, H2 + 0.08], [zc, H2 + 0.08, zd + 0.1, H2 + 0.02]].forEach(function (q) { S.panel(g, [-w - 0.1, q[3], q[2]], [w + 0.1, q[3], q[2]], [w + 0.1, q[1], q[0]], [-w - 0.1, q[1], q[0]], [0.12, 0.14, 0.13], 'gloss', L.paint); S.panel(g, [w, q[3] - 0.02, q[2]], [-w, q[3] - 0.02, q[2]], [-w, q[1] - 0.02, q[0]], [w, q[1] - 0.02, q[0]], [0.2, 0.23, 0.215], 'dull', L.paint); if (l < 2) for (i = -3; i < 4; i++) S.tube(g, [[i * w / 3.5, q[1] + 0.02, q[0]], [i * w / 3.5, q[3] + 0.02, q[2]]], 0.022, 3, c, 'paint'); });
+      // the hall's front: name over the opening, the porch, two lamps
+      box(g, 0, H - 0.72, za, w * 2, 0.72, 0.16, c, 'paint'); two(g, 0, H - 0.6, za, 1.9, 0.48, 0, [0, 0, 1, 1], L.names, 'gloss', W, 0.086); S.panel(g, [w * 0.9, H - 0.75, za - 1.1], [-w * 0.9, H - 0.75, za - 1.1], [-w * 0.55, H - 0.38, za], [w * 0.55, H - 0.38, za], c, 'paint', L.paint); box(g, 0, H - 0.82, za - 0.55, w * 1.8, 0.07, 1.12, c, 'paint'); [-1, 1].forEach(function (s) { S.tube(g, [[s * w * 0.88, H - 1.5, za], [s * w * 0.88, H - 1.05, za - 0.25], [s * w * 0.88, H - 0.84, za - 0.95]], 0.03, l ? 3 : 6, c, 'paint'); S.ball(g, s * w * 0.6, H - 0.95, za - 0.8, 0.1, l ? 6 : 10, l ? 4 : 7, [0.95, 0.88, 0.7], 'lamp'); });
+      // cornice and dome: a round vault that closes to a crown at both ends
+      box(g, 0, H, (za + zb) / 2, w * 2 + 0.55, 0.12, zb - za + 0.55, c, 'paint'); box(g, 0, H + 0.12, (za + zb) / 2, w * 2 + 0.34, 0.14, zb - za + 0.34, [0.05, 0.068, 0.058], 'paint'); var nu = [44, 24, 8][l], nv = [14, 8, 3][l], R = [], j; for (j = 0; j <= nv; j++) { var t = j / nv * Math.PI / 2, r = Math.cos(t), y = H + 0.26 + Math.sin(t) * 0.95; R.push([]); for (i = 0; i <= nu; i++) { var a = i / nu * TAU, e = 0.42, cx = Math.cos(a), sx = Math.sin(a), px = Math.sign(cx) * Math.pow(Math.abs(cx), e), pz = Math.sign(sx) * Math.pow(Math.abs(sx), e), kx = (w + 0.12) * (r * 0.96 + 0.04), kz = ((zb - za) / 2 + 0.12) * (r * 0.8 + 0.2); R[j].push(g.v(px * kx, y, (za + zb) / 2 + pz * kz, px * r / w, Math.sin(t) + 0.15, pz * r / w, l < 2 && (i + j) % 2 ? [0.075, 0.105, 0.09] : [0.022, 0.034, 0.028], 1, i, j, L.paint, 'dull')); } } for (j = 0; j < nv; j++) for (i = 0; i < nu; i++) g.q(R[j][i + 1], R[j][i], R[j + 1][i], R[j + 1][i + 1]);
+      if (l < 2) { S.tube(g, [[0, H + 1.21, za + 1.35], [0, H + 1.21, zb - 1.35]], 0.05, 5, c, 'paint'); S.lathe(g, 0, (za + zb) / 2, [[0.12, H + 1.2], [0.05, H + 1.3], [0.08, H + 1.4], [0.001, H + 1.56]], 8, c, 'paint'); }
+    });
+  };
+  // an escalator under a vault of glass and steel, open at -z
+  J.vault = function () {
+    return lv(3, function (g, l, h) {
+      var w = 1.8, z0 = -4, z1 = 4, H = 2.3, n = [8, 6, 4][l], ribs = l ? 5 : 9, i, j, c = STEEL; S.panel(g, [-1.4, 0.014, 1.6], [1.4, 0.014, 1.6], [1.4, 0.014, -2.6], [-1.4, 0.014, -2.6], [1.4, 1.05, 0], 'stair', L.paint, [1.4, 4.2, -1.4, 0]);
+      function P0(u, z) { var a = Math.PI * u; return [-Math.cos(a) * w, 0.9 + Math.sin(a) * (H + 0.9 - (z - z0) / (z1 - z0) * 1.1 - 0.9) * 0.95 + (Math.sin(a) > 0.01 ? 0 : 0), z]; }
+      [-1, 1].forEach(function (s) { box(g, s * w, 0, 0, 0.18, 0.9, z1 - z0, [0.3, 0.29, 0.27], 'stone', { skip: 'b' }); }); box(g, 0, 0, z1, w * 2, 0.9, 0.18, [0.3, 0.29, 0.27], 'stone', { skip: 'b' });
+      for (i = 0; i < ribs; i++) { var z = z0 + (z1 - z0) * i / (ribs - 1), p = []; for (j = 0; j <= n; j++) p.push(P0(j / n, z)); S.tube(g, p, i ? 0.035 : 0.06, l ? 3 : 5, c, 'steel'); if (i && l < 2) for (j = 0; j < n; j++) { var zp = z0 + (z1 - z0) * (i - 1) / (ribs - 1); S.panel(h, P0(j / n, z), P0((j + 1) / n, z), P0((j + 1) / n, zp), P0(j / n, zp), [0.14, 0.18, 0.18], 'glass', L.paint); } }
+      if (l > 1) for (j = 0; j < n; j++) S.panel(h, P0(j / n, z1), P0((j + 1) / n, z1), P0((j + 1) / n, z0), P0(j / n, z0), [0.14, 0.18, 0.18], 'glass', L.paint); [0.25, 0.5, 0.75].forEach(function (u) { S.tube(g, [P0(u, z0), P0(u, z1)], 0.03, l ? 3 : 5, c, 'steel'); }); box(g, 0, 2.35, z0, 2.1, 0.5, 0.08, IRON, 'paint'); two(g, 0, 2.38, z0, 1.75, 0.44, 0, [0, 0, 1, 1], L.names, 'gloss', W, 0.044);
+    });
+  };
+  // the subway breathes through these: panels of steel grating let into the sidewalk, 1.2 by 1.5 m, one or four in a row (picture: 'spare')
+  J.grate = function (n) { return lv(1, function (g) { for (var i = 0; i < n; i++) { var z = (i - n / 2) * 1.5; S.panel(g, [-0.6, 0, z + 1.5], [0.6, 0, z + 1.5], [0.6, 0, z], [-0.6, 0, z], W, 'dull', L.spare, [0, 0, 1, 1]); } }); };
+  J.hatch = function () { return lv(1, function (g) { var y = 0, Y = [0.55, 0.36, 0.015]; S.panel(g, [-0.85, y, 1.1], [0.85, y, 1.1], [0.85, y, -1.1], [-0.85, y, -1.1], Y, 'paint', L.paint); [-1, 1].forEach(function (s) { S.panel(g, [s * 0.4 - 0.36, 0.003, 1.02], [s * 0.4 + 0.36, 0.003, 1.02], [s * 0.4 + 0.36, 0.003, -1.02], [s * 0.4 - 0.36, 0.003, -1.02], [0.2, 0.2, 0.2], 'galv', L.film); }); }); };
+  function grating(c) {
+    rect(c, 0, 0, 512, 512, '#77787a'); rect(c, 16, 14, 480, 484, '#17181a'); var i, R = M.rng(17); for (i = 0; i < 24; i++) { var x = 16 + i * 20; rect(c, x, 14, 8, 484, i % 6 ? '#808184' : '#8d8e90'); rect(c, x + 6, 14, 2, 484, '#5b5c5f'); } for (i = 0; i < 9; i++) rect(c, 16, 14 + i * 60, 480, 5, '#6d6e71'); rect(c, 0, 252, 512, 8, '#7d7e80');
+    c.globalAlpha = 0.28; for (i = 0; i < 40; i++) { c.fillStyle = R() < 0.6 ? '#3a2f26' : '#a09a90'; c.beginPath(); c.ellipse(R() * 512, R() * 512, 6 + R() * 40, 4 + R() * 26, R() * 3, 0, TAU); c.fill(); } c.globalAlpha = 1;   // (feet, gum, rust)
+  }
 
   // ------------------------------------------------------------------ signals and street names
   J.sigpost = function (k) { return lv(3, function (g, l) { var a = k ? 3.7 : 5.6, h = 5.75; S.lathe(g, 0, 0, l ? [[0.12, 0], [0.085, h]] : [[0.22, 0], [0.22, 0.03], [0.17, 0.07], [0.165, 0.5], [0.125, 0.58], [0.085, h], [0.001, h + 0.04]], l > 1 ? 4 : 8, GALV, 'galv', null, 1, { flat: true, turn: TAU / 16 }); S.tube(g, l > 1 ? [[0, 5.2, 0], [0, 5.75, a]] : [[0, 5.05, 0.06], [0, 5.35, 0.7], [0, 5.62, 1.9], [0, 5.75, a]], l > 1 ? 0.045 : [0.06, 0.055, 0.05, 0.04], l ? 4 : 7, GALV, 'galv'); if (!l) { S.tube(g, [[0, h - 0.02, 0.05], [0, 5.72, a * 0.72]], 0.01, 4, GALV, 'galv'); box(g, 0, 1.1, -0.15, 0.3, 0.55, 0.14, [0.3, 0.31, 0.31], 'galv'); } }); };

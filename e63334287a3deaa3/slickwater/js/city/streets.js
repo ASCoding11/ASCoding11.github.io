@@ -1,6 +1,6 @@
 /*
  * The Streets part put together (one system, 'streets'): loads the pictures, grows every model a little at a time behind the
- * loading screen, and keeps what is drawn up to date. See pool.js (drawing), trees.js, props.js, fronts.js, park.js.
+ * loading screen, and keeps what is drawn up to date. See pool.js (drawing), trees.js, props.js, subway.js, fronts.js, park.js.
  */
 (function () {
   'use strict';
@@ -8,7 +8,8 @@
   RP.sys.add('streets', {
     order: 12,
     load: function () {
-      return P.load().then(function (grown) {
+      return Promise.all([P.load(), RP.Subway.load()]).then(function (q) {
+        var grown = q[0];
         var jobs = RP.Flora.jobs(grown); [RP.Props, RP.Fronts, RP.Park].forEach(function (q) { if (q && q.jobs) jobs = jobs.concat(q.jobs()); });
         var i = 0, t0 = performance.now(); return (function next() { var t = performance.now(); while (i < jobs.length && performance.now() - t < 12) jobs[i++](); if (i < jobs.length) return tick().then(next); P.buildMs = performance.now() - t0; })();
       });
