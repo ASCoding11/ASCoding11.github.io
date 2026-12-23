@@ -333,7 +333,6 @@ jonah wall: Are we okay?
   > ¿Estamos bien?
 mara wall: We're okay.
   > Estamos bien.
-[do third]
 [wait 1.8]
 marlow wall: I'm glad. I really am.
   > Me alegro. De verdad.
@@ -343,7 +342,7 @@ jonah wall: Mara. Do that voice again.
 mara wall: That wasn't me.
   > Esa no fui yo.
 [do turn]
-[wait 0.8]
+[wait 1.4]
 marlow: It's got four corners, this place. I eat my lunch in that one.
   > Este lugar tiene cuatro esquinas. Yo almuerzo en esa.
 mara: How much did you hear?
