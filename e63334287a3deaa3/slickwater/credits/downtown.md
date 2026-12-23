@@ -6,8 +6,9 @@ The buildings from the Battery to Canal Street (`js/city/landmarks/fidi.js`, `ci
 |---|---|---|
 | Outlines and heights | New York City's 3D building model and building footprints (NYC Open Data), printed by `tools/landmarks/plans.py` | public, see `city.md` |
 | Streets, sidewalks and squares they stand on | NYC Open Data, through the game's own city tiles (`tools/landmarks/ground.py`) | public, see `city.md` |
+| How four fronts look: 25 Broadway, 26 Broadway, 48 Wall Street and the Custom House | read and looked at in the Landmarks Preservation Commission's designation reports LP-1928, LP-1930, LP-2025 and LP-0020 | reference only: nothing is copied from them |
 
-Everything else (windows, columns, crowns, the falling water, lettering, night light) is made in code. No photograph, scan or model of a building is used, and nothing from Google.
+Everything else (windows, columns, crowns, the falling water, lettering, night light) is made in code. No photograph, scan or model of a building is in the game, and nothing from Google. The other fronts were made from general knowledge and have **not** been compared with a report or a photograph yet (LP-0040, LP-0079, LP-1936 and LP-2029 were only skimmed).
 
 ## Ours, not real
 
@@ -18,4 +19,5 @@ Everything else (windows, columns, crowns, the falling water, lettering, night l
 ## Known to be simplified
 
 - Many inside details, back walls and rooftop machines are left out or guessed.
+- The open arcade under the south end of the Municipal Building is closed in the game.
 - Independence Plaza, the federal building and 375 Pearl Street are plain masses with the right outline, height and rhythm of windows.
