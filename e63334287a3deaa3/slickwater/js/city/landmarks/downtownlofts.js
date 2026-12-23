@@ -75,11 +75,12 @@
       var e = V.side(r[3], r[10][i]), n = r[10][i + 1], l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]), main = !i;
       if (kind === 'h') F.push({ a: e[0], b: e[1], H: r[4], c: r[7], t: r[6], n: n, st: r[8], bh: 0, door: 0, seed: h + i, side: !main && l < 9, dorm: main && r[9] & 1 ? 1 + (l > 8) : 0, depth: Math.min(11, Math.sqrt(Math.abs(L.area(r[3])))), tr: pick(['white', 'cream', 'black', 'green'], h >> 2), stone: 'tstone', esc: false, six: true,
         shop: { c: r[9] & 4 ? 'gran' : pick(['black', 'green', 'red', 'navy', 'wood'], h), name: main ? pick(PORT, (h >> 1) + i) : null, ink: r[9] & 4 ? 'vBlack' : null, aw: main && h % 3 === 0 ? pick(['Red', 'Green', 'Navy', 'Black'], h >> 5) : null } });
-      else if (kind === 'i') F.push({ a: e[0], b: e[1], H: r[4], st: r[8], g: 4.8, n: n, t: r[6], c: r[7], d: h, k: n > 5 ? 3 : 0, shop: 1 + h % 24, esc: main && h % 3 === 0, iron: true });
+      else if (kind === 'i') F.push({ a: e[0], b: e[1], H: r[4], st: r[8], g: 4.8, n: n, t: r[6], c: r[7], d: h, k: n > 5 ? 3 : 0, esc: main && h % 3 === 0, iron: true });
       else F.push({ a: e[0], b: e[1], H: r[4], st: r[8], n: n, t: r[6], c: r[7], arch: r[9] & 2, esc: main && r[9] & 8, side: !main, h: h });
     } return F;
   }
   function draw(k, r, o, near) { if (r[5] === 'h') { V.house(k, o, near); if (!near) V.houseSolid(k, o); } else if (r[5] === 'i') V.iron(k, o, near); else loft(k, o, near); }
+  V.GRAND = V.GRAND || []; V.LOFTS.forEach(function (G) { G.forEach(function (r) { if (r[5] === 'i') fronts(r).forEach(function (f) { V.GRAND.push(f); }); }); });   // (what is between their columns: shopfront.js)
   V.LOFTS.forEach(function (G, gi) {
     var all = null, fs = function () { return all || (all = G.map(fronts)); };
     L.add('dlofts' + gi, { local: true, x: G[0][1], z: G[0][2], near: 78, high: 30, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
