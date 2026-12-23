@@ -219,10 +219,12 @@
       sets/ships
       sets/marina
       sets/landings
+      sets/westpads
       sets/under
       sets/wedding
       city/yards
       city/rooftops
+      city/riverside
       city/edges
       city/play
       es/yards`,
