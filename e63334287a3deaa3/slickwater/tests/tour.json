@@ -366,11 +366,33 @@
 "area": "midtown east",
 "name": "Grand Central",
 "at": [
-897,
-1.7,
-330,
+894,
+10.7,
+300,
 0,
 14
+]
+},
+{
+"area": "midtown east",
+"name": "Grand Central from 42nd and Park",
+"at": [
+866,
+1.7,
+250,
+28,
+22
+]
+},
+{
+"area": "midtown east",
+"name": "Grand Central and the Chrysler, from Vanderbilt",
+"at": [
+832,
+1.7,
+240,
+60,
+18
 ]
 },
 {
