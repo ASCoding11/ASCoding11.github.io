@@ -155,6 +155,8 @@
     p.fireCd = Math.max(-0.5, p.fireCd - dt); p.dodgeCd = Math.max(0, p.dodgeCd - dt); p.rollCd = Math.max(0, p.rollCd - dt);
     p.counterT = Math.max(0, p.counterT - dt); p.comboT = Math.max(0, p.comboT - dt); p.guardT = Math.max(0, p.guardT - dt);
     p.suppressT = Math.max(0, (p.suppressT || 0) - dt * 0.8);
+    // sprintNew: a sprint asked for since the last reload began; holding on to an older one is not asking again (nor is a thumb trembling on the ring's edge)
+    if (I.down('sprint')) { if (I.pressed('sprint') && (I.lastDevice !== 'touch' || p.sprintOff > 0.25)) p.sprintNew = true; p.sprintOff = 0; } else { p.sprintNew = false; p.sprintOff = Math.min(9, (p.sprintOff == null ? 9 : p.sprintOff) + dt); }
     var d = def(p), busy = p.state !== 'move' && p.state !== 'cover' && p.state !== 'air';
     // ---- toggles
     if (I.pressed('stealth') && (p.state === 'move' || p.state === 'cover')) { p.stealth = !p.stealth; RP.emit('stealth', p.stealth); }
@@ -193,7 +195,8 @@
     if (RP.G.time - p.lastHit > TU.regenDelay && p.hp < TU.maxHealth * TU.regenTo) p.hp = Math.min(TU.maxHealth * TU.regenTo, p.hp + TU.regenRate * dt);
     p.recoilP = M.approach(p.recoilP, 0, (d.recover || 15) * D2R * (p.fireHeld ? 0.25 : 1), dt);
     p.recoilY = M.approach(p.recoilY, 0, (d.recover || 15) * D2R, dt);
-    p.bloom = M.approach(p.bloom, 0, 3, dt);
+    // (a gun that fires once a pull gets three quarters of it back by its next round, so a slow heavy one isn't thrown wider with every careful shot)
+    var bd = def(p); p.bloom = M.approach(p.bloom, 0, bd.recoil && !bd.auto ? Math.max(3, bd.recoil[0] * 0.5 * bd.rpm / 60 * 0.75) : 3, dt);
     p.hipT = Math.max(0, p.hipT - dt);
     var sp = p.speed;
     p.noise = p.stealth ? (sp > 0.3 ? TU.noiseStealth : 0) : sp > 5 ? TU.noiseSprint : sp > 2.5 ? TU.noiseJog : sp > 0.4 ? TU.noiseWalk : 0; p.noise *= p.quiet || 1;
@@ -205,7 +208,7 @@
     if (I.pressed('drop') && p.state === 'move' && !p.swap && !p.reload) RP.Items.playerDrop(p);
   };
 
-  function setState(p, s) { p.state = s; p.st = 0; p.leap = false; }
+  function setState(p, s) { p.state = s; p.st = 0; p.leap = false; p.dash = null; }
   // what the street hears of it (traffic, people, patrol): at most twice a second for each kind
   var crimeT = {};
   function crime(p, kind, victim, loud) {
@@ -243,23 +246,27 @@
   }
 
   // ---- locomotion (walk, jog, sprint, stealth, strafing when aiming)
+  // how fast a stick pushed so far goes: a slow walk at a touch, a walk at half way, a jog at the edge, smoothly (keys are the edge, or the walk key)
+  function pace(mag, slow, fast) { if (mag <= 0.02) return 0; return RP.In.down('walk') ? slow : mag < 0.5 ? slow * (0.5 + mag) : slow + (fast - slow) * (mag - 0.5) * 2; }
   function stepMove(p, dt) {
     var I = In(), d = def(p), wish = wishDir(_v), mag = Math.min(1, wish.length());
     if (mag > 0.01) wish.divideScalar(Math.max(mag, 1e-3));
+    if (p.dash) { if (dash(p, wish, mag, dt)) { if (p.state !== 'move') return; mag = 1; } }
     var strafe = p.aiming || p.hipT > 0 || (d.melee && p.guardT > 0 && p.lockT);
     // sprint: stamina, not while aiming or reloading heavy, not in stealth (stealth + sprint = stealth jog)
-    var wantSprint = I.down('sprint') && mag > 0.3 && !p.aiming && p.stamina > 0.02 && !p.melee;
-    if (wantSprint && p.reload) p.reload = null;   // sprinting cancels a reload (start it again after)
-    p.sprinting = wantSprint && !p.stealth;
+    // (sprinting and reloading use the same hands: whichever was asked for last goes first. A reload begun during a sprint slows it to a jog)
+    var wantSprint = (p.dash || I.down('sprint')) && mag > 0.3 && !p.aiming && p.stamina > 0.02 && !p.melee;
+    if (wantSprint && !p.stealth && p.reload && p.sprintNew) stopReload(p);
+    p.sprinting = wantSprint && !p.stealth && !p.reload;
     if (p.sprinting) p.stamina = Math.max(0, p.stamina - dt / TU.stamina * (1 + heavy(p) * 0.1));
     else p.stamina = Math.min(1, p.stamina + dt / TU.stamina * TU.staminaRegen);
     var target;
-    if (p.stealth) target = (wantSprint ? TU.stealthJog : TU.stealthWalk) * (mag > 0.55 && !I.down('walk') ? 1 : 0.7);
-    else if (p.aiming) target = (I.down('walk') || mag < 0.55 ? TU.aimWalk : TU.aimJog);
-    else if (p.sprinting) target = TU.sprint;
-    else target = I.down('walk') || mag < 0.55 ? TU.walk : TU.jog;
+    if (p.stealth) { target = wantSprint ? TU.stealthJog : TU.stealthWalk; target = pace(mag, target * 0.7, target); }
+    else if (p.aiming) target = pace(mag, TU.aimWalk, TU.aimJog);
+    else if (p.sprinting) target = TU.sprint * Math.max(0.8, mag);
+    else target = pace(mag, TU.walk, TU.jog);
     if (p.esc) target = Math.min(target, 2.6);   // the stairs of a fire escape are steep and as wide as you are
-    target *= (d.weight || 1) * mag / (1 + heavy(p) * 0.028);
+    target *= (d.weight || 1) / (1 + heavy(p) * 0.028);
     if (p.grade > 0.7) target *= M.clamp(1.35 - p.grade * 0.5, 0.55, 1);   // a steep climb (cliff steps, a scramble up a bank) is slower
     if (p.melee && p.melee.def && !p.melee.def.push) target *= 0.35;
     if (p.reload && p.reload.heavy) target = Math.min(target, TU.walk);
@@ -306,7 +313,7 @@
     // stepped out of tall cover to aim: letting go, still beside it, is a step back in
     if (p.stepOut) { if (Math.hypot(p.pos.x - p.stepOut.x, p.pos.z - p.stepOut.z) > 1) p.stepOut = null; else if (!p.aiming) { p.stepOut = null; if (mag < 0.2) tryCover(p); } }
     // Q: cover
-    if (I.pressed('cover')) { p.stepOut = null; tryCover(p); }
+    if (I.pressed('cover')) { p.stepOut = null; if (p.dash) p.dash = null; else tryCover(p); }
   }
 
   // ---- jump / vault / climb decision
@@ -511,8 +518,36 @@
   }
 
   // ---- cover
-  function tryCover(p) {
-    var cy = camYaw(), best = null;
+  // whoever is after you, the nearest
+  function foeOf(p) {
+    var foe = null, fd = 45; RP.G.guards.forEach(function (g) { if (!g.alive || g.ko || g.mate || g.state !== 'combat') return; var d = Math.hypot(g.pos.x - p.pos.x, g.pos.z - p.pos.z); if (d < fd) { fd = d; foe = g; } });
+    return foe;
+  }
+  // Nothing in arm's reach: run to the nearest spot that shields you from whoever is after you (nobody: the way you look or push the stick).
+  // Pushing the stick another way, aiming or Q again lets go of it
+  var DASH = 15, _dc = [];
+  function runToCover(p) {
+    var L = W.coverNear(p.pos.x, p.pos.z, DASH, _dc), foe = foeOf(p), w = wishDir(new T.Vector3()), look = w.length() > 0.3 ? Math.atan2(w.x, w.z) : camYaw(), list = [], i;
+    for (i = 0; i < L.length; i++) {
+      var c = L[i], dx = c.x - p.pos.x, dz = c.z - p.pos.z, d = Math.hypot(dx, dz), off = Math.abs(M.wrap(Math.atan2(dx, dz) - look)); if (c.taken || Math.abs(c.y - p.pos.y) > 1) continue;
+      if (foe) { var fx = foe.pos.x - c.x, fz = foe.pos.z - c.z, fl = Math.hypot(fx, fz); if (fl < 4 || (fx * c.dx + fz * c.dz) / fl < 0.5 || W.los(foe.pos.x, foe.pos.y + 1.5, foe.pos.z, c.x, c.y + 0.6, c.z)) continue; }
+      else if (off > 1.7) continue;
+      list.push([d + off * (w.length() > 0.3 ? 3 : 1.2), c]);
+    }
+    list.sort(function (a, b) { return a[0] - b[0]; });
+    for (i = 0; i < Math.min(4, list.length); i++) { c = list[i][1]; var P = W.path(p.pos.x, p.pos.z, c.x, c.z, 900, p.pos.y); if (!P || !P.length) continue; var len = 0, x = p.pos.x, z = p.pos.z; P.forEach(function (q) { len += Math.hypot(q.x - x, q.z - z); x = q.x; z = q.z; }); if (len > DASH * 1.4 || Math.hypot(x - c.x, z - c.z) > 1.6) continue; p.dash = { c: c, P: P, i: 0, t: 0, max: len / 3 + 1.2 }; return true; }
+    return false;
+  }
+  // one step of that run: turns the wish; false once it's over
+  function dash(p, wish, mag, dt) {
+    var D = p.dash, dx = D.c.x - p.pos.x, dz = D.c.z - p.pos.z, l; D.t += dt;
+    if (Math.hypot(dx, dz) < 0.9) { p.dash = null; tryCover(p, D.c.box); return p.state !== 'move'; }
+    var last = D.i >= D.P.length - 1 || Math.hypot(dx, dz) < 1.6, q = last ? D.c : D.P[D.i]; dx = q.x - p.pos.x; dz = q.z - p.pos.z; l = Math.hypot(dx, dz); if (!last && l < 0.7) D.i++;
+    if (D.t > D.max || p.aiming || D.t > 0.3 && mag > 0.3 && (wish.x * dx + wish.z * dz) / (l || 1) < 0.3) { p.dash = null; return false; }
+    wish.set(dx / (l || 1), 0, dz / (l || 1)); return true;
+  }
+  function tryCover(p, only) {
+    var cy = camYaw(), best = null, foe = only ? null : foeOf(p), fx = foe ? foe.pos.x - p.pos.x : 0, fz = foe ? foe.pos.z - p.pos.z : 0, fl = Math.hypot(fx, fz) || 1;
     var wish = wishDir(_v); var wl = wish.length();
     // search a fan of directions, preferring the camera's forward and the stick direction
     for (var i = 0; i < 16; i++) {
@@ -520,18 +555,20 @@
       var pref = 1 - Math.abs(M.wrap(a - cy)) / Math.PI * 0.5 + (wl > 0.2 ? dir.dot(wish.clone().normalize()) * 0.4 : 0);
       var l = W.near(p.pos.x, p.pos.z, 3.5, []);
       for (var k = 0; k < l.length; k++) {
-        var b = l[k]; if (b.nocol || b.see && b.kind !== 'balustrade') continue;
+        var b = l[k]; if (only && b !== only) continue; if (b.nocol || b.see && b.kind !== 'balustrade') continue;
         var h = rayBoxH(b, p.pos.x, p.pos.y + 0.6, p.pos.z, dir.x, dir.z, 3.2);
         if (!h) continue;
         var hit = p.pos.clone().addScaledVector(dir, h.t);
         var lx = W.toLocal(b, hit.x - h.nx * 0.05, hit.z - h.nz * 0.05, {});
         var top = W.topAt(b, M.clamp(lx.z, -b.hz, b.hz)) - p.pos.y;
         if (top < 0.75) continue;
-        var score = pref - h.t * 0.35;
-        if (!best || score > best.score) best = { score: score, box: b, nx: h.nx, nz: h.nz, t: h.t, hit: hit, top: top };
+        var score = pref - h.t * 0.35, safe = !foe || (h.nx * fx + h.nz * fz) / fl < -0.45 && (Math.abs(h.nx * b.c - h.nz * b.s) > 0.7 ? b.hz : b.hx) > 0.24 && !W.los(foe.pos.x, foe.pos.y + 1.5, foe.pos.z, hit.x + h.nx * 0.36, p.pos.y + 0.6, hit.z + h.nz * 0.36);
+        if (safe && foe) score += 10;   // it stands between you and whoever is shooting
+        if (!best || score > best.score) best = { score: score, safe: safe, box: b, nx: h.nx, nz: h.nz, t: h.t, hit: hit, top: top };
       }
     }
-    if (!best) { RP.emit('callout', 'No cover nearby'); return; }
+    if (!only && (!best || !best.safe) && runToCover(p)) return;
+    if (!best) { if (only) return; RP.emit('callout', 'No cover nearby'); return; }
     var c = p.cover = { box: best.box, n: new T.Vector3(best.nx, 0, best.nz), low: best.top < 1.45, top: best.top, side: 1, edge: 0, enterFrom: p.pos.clone(), entering: true, out: 0, peek: 0, blind: false };
     c.target = best.hit.clone().addScaledVector(c.n, p.radius + 0.06); c.target.y = p.pos.y;
     // face along the wall toward the camera's side
@@ -775,11 +812,12 @@
     // R with a full magazine (or nothing to load): melee with the gun
     if (I.pressed('melee') || (I.pressed('reload') && (inv.mag >= d.mag || inv.reserve <= 0))) { if (p.state === 'move') startMelee(p, true); return; }
     if (I.pressed('reload') && inv.mag < d.mag && inv.reserve > 0) startReload(p);
+    if (p.reloadDue && !p.sprinting) { if (p.reloadDue === p.cur && inv.mag === 0) startReload(p); p.reloadDue = null; }
     // reloading
     if (p.reload) {
       stepReload(p, dt);
       // shell-by-shell and single loads can be interrupted by firing
-      if (p.reload && I.pressed('fire') && (p.reload.type === 'shell') && inv.mag > 0) { p.reload = null; p.actor.endMove('shellLoad'); }
+      if (p.reload && I.pressed('fire') && (p.reload.type === 'shell') && inv.mag > 0) stopReload(p);
       else if (p.reload) return;
     }
     if (p.sprinting && I.down('fire')) { p.sprinting = false; }
@@ -861,15 +899,17 @@
     p.actor.playUpper(p.aiming && /pistol/.test(d.cat) ? 'firePistol' : d.oneHand ? 'firePistol' : (p.stealth ? 'fireCrouch' : 'fire'), { fade: 0.03, speed: 1.4 });
     if (d.pump) { RP.after(0.2, function () { RP.Audio.mech('pump', p.pos); if (p.cur === d.id) casing(p, d, p.pos); }); p.fireCd = Math.max(p.fireCd, d.pump); }
     if (d.bolt) { RP.after(0.3, function () { RP.Audio.mech('bolt', p.pos); }); RP.after(0.55, function () { if (p.cur === d.id) casing(p, d, p.pos); }); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
-    if (inv.mag === 0 && inv.reserve > 0) RP.after(d.pellets ? 0.45 : 0.25, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
+    if (inv.mag === 0 && inv.reserve > 0) RP.after(d.pellets ? 0.45 : 0.25, function () { if (p.cur !== d.id || p.reload || p.swap || !p.alive) return; if (p.sprinting) p.reloadDue = p.cur; else startReload(p); });
     RP.emit('shot', p); crime(p, d.taser || d.suppressed ? 'muffled' : 'shot', res && res.ent, d.taser ? 9 : d.suppressed ? 18 : 80);
   }
   // an empty case out of the port, to the right and up
   var _ej = new T.Vector3(), _er = new T.Vector3();
   function casing(p, d, at, drop) { var g = p.model, e = g && g.userData.eject; if (e) e.getWorldPosition(_ej); else _ej.copy(at); _er.set(-Math.cos(p.yaw), 0, Math.sin(p.yaw)); RP.FX.shell(_ej, _er, d.shell || 0, drop ? 0.12 : d.pump ? 0.8 : 1); }
   // reload: per type. Events are fractions of the reload time.
+  // give up a reload half way: what is in stays in; an empty gun goes on with it as soon as the sprint is over
+  function stopReload(p) { p.reload = null; p.actor.endMove('shellLoad'); if (p.inv[p.cur].mag === 0) p.reloadDue = p.cur; }
   function startReload(p) {
-    var d = def(p), inv = p.inv[p.cur]; if (!d.mag || inv.mag >= d.mag || inv.reserve <= 0 || p.reload) return;
+    var d = def(p), inv = p.inv[p.cur]; if (!d.mag || inv.mag >= d.mag || inv.reserve <= 0 || p.reload) return; p.sprintNew = false; p.reloadDue = null;
     var r = p.reload = { type: d.rtype, t: 0, dur: d.reload, ev: 0, in: false, empty: inv.mag === 0 };
     if (r.type === 'mag' && inv.mag > 0) r.dur *= 0.86;   // one still in the chamber: no need to work the slide
     if (r.type === 'shell') { r.per = d.reload; p.actor.move('shellLoad', { speed: 0.48 / r.per }); }

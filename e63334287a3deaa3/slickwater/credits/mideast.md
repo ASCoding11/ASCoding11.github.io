@@ -41,3 +41,15 @@ Outlines and heights from the City's building footprints; what the fronts look l
 What is ours, not the report's: the pattern of every coloured tile at 2 Park and the three little cities over the school's door; which ground floors are shops today; the number of windows across where the text does not give it. St Stephen's on 28th Street, the St. Louis Hotel, the savings bank's east wing and the tower behind the store by the cathedral were drawn mostly from their outlines and general descriptions: right in size and kind, not in every opening.
 
 Tudor City (Prospect Tower, Woodstock Tower, The Manor, Essex House, The Hermitage, Haddon Hall, Hardwicke Hall, Hatfield House, 333 and 337 East 41st, 336 to 340 East 43rd, the Church of the Covenant, the hotel at 304 East 42nd) and Murray Hill's last four (the Town House, 103 East 38th, 120 East 36th, the Church of the New Jerusalem) likewise, from reports LP-1579, LP-2102 and LP-2140. The shields and beasts are our own; the report names many more kinds than we draw. The names of the three houses on 41st Street's south side go by height and house number (the 15-floor one is the westernmost), which is the other way round from the City's list of points.
+
+## Fronts checked against the reports (second pass)
+
+Read again, sentence by sentence, against the Landmarks Preservation Commission's designation reports: the Fred F. French Building (five bays on Fifth, the entrance in the second from the north; twelve on 45th, the entrance in the eighth), the Fuller Building (eight bays on 57th, the entrance in the fourth, black granite to the sixth floor; four on Madison), the General Electric Building at 570 Lexington (its show windows, reeded jambs and gables) and the Seagram Building (pink granite, jets close together, the flagpole by the southern pool, ginkgos in ivy). Chanin, Lever House, the Daily News, Socony-Mobil and the Waldorf were read too, and changed little or not at all in this pass.
+
+What is ours: the pattern in the Villard Houses' court (the report does not describe it), the figures by the Fuller clock and the faces at 570 Lexington (our own, simpler shapes), what stands in the windows, the flags that are not the country's, and which floor of a lobby you see through its glass.
+
+## Fronts corrected after the reports' photographs (third pass)
+
+The Landmarks Preservation Commission's designation reports print the City's own black-and-white photographs. We looked at them to count windows and to see which part stands where, and drew every part again in our own shapes; no photograph was traced or used as a picture in the game. Buildings: 570 Lexington Avenue (1985), 651 Fifth Avenue, the Graybar Building, the Windsor, Tudor and Prospect Towers (Tudor City, LP-1579: the river walls of the last two were left blank against the stockyards), 125 East 38th Street (Murray Hill, LP-2102, photograph of 2001) and Amster Yard, 211 to 215 East 49th Street (1966, text only).
+
+What is ours: colours (the photographs have none), the plants, beds, benches, windows and garden walls of Amster Yard, the number of window columns on the blank river walls, the carving everywhere, and the shops.

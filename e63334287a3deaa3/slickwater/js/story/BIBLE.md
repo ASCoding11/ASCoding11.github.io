@@ -234,10 +234,10 @@ Odell unscrews the base. A small flat key. Number 219. No name on it. Everyone l
 
 *Walter kept a list for the job he never did. It's in his handwriting. "Taxi. Something armoured. Rubbish truck. Milk."*
 
-**Places:** in this order, the last with a cut to it, or it's twelve kilometres of driving. The taxi: outside Nell's. The armoured van: a Bastion yard on East 14th Street, by the power station (`bastionYard`). The rubbish truck: working its round a few streets from Nell's (which is why the tin ends up in it in mission 10). **People:** Gus, a fare who won't get out.
+**Places:** in this order, the last with a cut to it, or it's twelve kilometres of driving. The taxi: outside Nell's. The armored van: a Bastion yard on East 14th Street, by the power station (`bastionYard`). The rubbish truck: working its round a few streets from Nell's (which is why the tin ends up in it in mission 10). **People:** Gus, a fare who won't get out.
 
 - **The taxi** has a passenger, Gus, who's late for the airport and has views. Drop him, drive with him, or ask his opinion: he's a retired bridge inspector, and what he says about the raised road by the river is true in mission 12.
-- **The armoured van** is behind a fence with six guards. Drive in and out, sneak and hot-wire it, or phone Bastion as Bastion and have it delivered (Fenn; only if you own the big radio from 4).
+- **The armored van** is behind a fence with six guards. Drive in and out, sneak and hot-wire it, or phone Bastion as Bastion and have it delivered (Fenn; only if you own the big radio from 4).
 - **The rubbish truck** is moving, slowly, with a crew who'll swap it for lunch from Nell's. You can also simply take it, and then they're cross, and the crew comes back in 10.
 - **The milk** is milk. Any shop. If you forget it, Odell notices, and there's no medal.
 
@@ -299,7 +299,7 @@ No clock. The taxi and the truck go to Odell's lock-up under the viaduct, the va
 | | **Loud** | **Clever** | **Quiet** |
 |---|---|---|---|
 | Plan | The rubbish truck through the front at noon | Dov as an insurance inspector: Pike must hand over his false stones to be counted | Down through the ceiling from the workshop, 4 a.m. |
-| What it's made of | the truck from 6 | the armoured van from 6, Bastion's form nine | the taxi from 6, waiting, light off |
+| What it's made of | the truck from 6 | the armored van from 6, Bastion's form nine | the taxi from 6, waiting, light off |
 | Time inside | 60 s, 90 s with Fenn on the alarm | until Pike rings the real company; Dov's nerves are the clock | until the baker starts work underneath, at 4:40 |
 
 *Bring* **Fenn** (more time), **Dov** (knows which stones are real: fewer, worth more) or **Odell** (a better getaway car, waiting where you chose). Only one. The others comment.
@@ -513,6 +513,20 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 
 *Built so far:* cab fares (twelve) and Nell's deliveries (eight), both in `js/story/errands.js`, car orders (eleven, `js/story/orders.js`: Odell writes, you get into any car of that kind, the way to him shows), Walter's boxes, and four races (`js/story/races.js`: first to a place, any way you like; Fenn does the commentary). Nell's four bounties (`js/story/bounties.js`: one runs, slowly; one flees and signals; one sells the funeral's chairs; one comes if he may sing). Holding up a shop is the Rooms part's (`js/rooms/rob.js`). Whoever you are has something to say about 41 famous places (`js/story/sights.js`). Marlow's three favours (`js/story/favours.js`). Not yet: burglaries, views, the small things in the street.
 
+**Strangers** (`strangers.js`): five small things that only happen on one corner each. No mark on the map from far away: you see them within 85 yards, or you don't.
+
+| Where | Who | What you do |
+|---|---|---|
+| The plaza at the Flatiron | Bernard, a novel in his hands until a second ago | Catch eight pages between two gusts |
+| West 4th Street at West 10th | Milton, who has a map | Walk him to where West 4th meets West 12th |
+| West 78th Street | Alma, who parks | Parallel parking before the sweeper comes |
+| Times Square | Lou, one of two Statues of Liberty | Run after the other one, who has his crown |
+| Bow Bridge | Theo, who is about to propose | One picture, at the right knee |
+
+**Walter's postcards** (`cards.js`, from mission 2 on): he never left New York, and every year he sent Nell a postcard of New York from New York. Twelve places; you stand where he stood and take the same picture with your phone. The card shows in the corner while the camera is up, and a picture that is nearly right says which way to go. His words are always about the building; what he means is always about Nell. The order matters: jokes first, then the museum, and the diner last.
+
+**Mercy.** Every step that is lost gives more room the next time (`K.tries()` in `kit.js`): City Patrol starts looking later, with one unit fewer from the second loss on, the car shrugs off more, the tower has fewer guards, the others in a race are a little slower. Only real losses count, and once the step is behind you it is all as it was.
+
 ## 8. The city answers
 
 After each mission: one **call** (within two minutes, never while you're being chased), one **news** line on the radio and the screens in Times Square, one thing people in the street may **say**, and Nell's **bill**. Written per mission with the dialogue. The way you did it matters: loud, clever or quiet each gets its own.
@@ -526,7 +540,7 @@ Messages arrive when quiet. Nobody rings twice about the same thing. Nobody ever
 | Part | Needed first (missions 1 to 4) | Later |
 |---|---|---|
 | **Rooms** | the tow pound (yard, two gates, a hut); garage; diner; a loan office of two rooms; a records office (public counter, stacks, an alley with a fire escape); a law office with lift and lobby; the noodle-shop roof and stairs; Pier 36 van yard | auction house (4 floors); precinct (desk, interview room, cells, evidence cage, car park); Lustre House with workshop above and bakery beside; the closed curved station; bank with vault and coal hatch; Meridian lobby, 40, 94, crown and the outside cradle |
-| **Cars** | **the Duchess**: old long coupe, dark green, cream roof, *a clock on the dash at 4:10*, a back seat; Bastion truck and van (grey, white stripe); cake van; wedding car with cans; delivery e-bike | taxi with a passenger; armoured van; rubbish truck you can stand in the back of; dull white pickup; hatchback; Patrol car you can drive |
+| **Cars** | **the Duchess**: old long coupe, dark green, cream roof, *a clock on the dash at 4:10*, a back seat; Bastion truck and van (grey, white stripe); cake van; wedding car with cans; delivery e-bike | taxi with a passenger; armored van; rubbish truck you can stand in the back of; dull white pickup; hatchback; Patrol car you can drive |
 | **People** | the cast; Pete (30, round, hopeful); Prentiss Cole (40, groom); Philippa (35, bride); a guard, two clerks, a receptionist, 20 to 40 wedding guests | Stroud (49, grey crop, always a clipboard); Sylvan Pike (60, thin); Sgt Boyle; Gus (70, cap); rubbish crew of 3 |
 | **Motions** | asleep-looking under the dash; belt on a tin; carry a lunch bag, a cake tier; speak into a microphone; pick a lock kneeling; sit at a table and talk | hands on a two-handed key and hold; carry something heavy; throw soup; read aloud from a clipboard; faint |
 | **Things** | coffee tin, briefcase with chain, lunch bags, microphone, cake (4 tiers, 5 states of ruin) | the gull; keys (small flat, long steel); notebook; the bear; grey deed boxes; fire extinguisher |
@@ -559,6 +573,28 @@ If something here can't be built, the mission has to change, not wait: say so ea
 ## Why the bridges are shut
 
 Everything playable is on Manhattan, so the story has a reason, and it's Hale's. Every bridge has been shut "since Monday, for inspection". There is one inspector, Gus, and he was retired on the Friday before. A street beside a shut bridge costs half as much, and Hale is shopping. Gus says it in 6, Odell in 1 (on the way home, under one of them), Hale more or less admits it on his terrace in 15. After the end Gus gets his job back, and will open them as soon as he has looked at every rivet, so they stay shut.
+
+## A place everybody knows, from where nobody has seen it
+
+Every main mission should have one such moment. Honest state:
+
+| Mission | The moment | State |
+|---|---|---|
+| 1 Borrowed Time | The first drive, down the avenue to the river | A drive; nothing unusual yet |
+| 2 Lunch Rush | The lunch bike through Chinatown; the law office upstairs | No |
+| 3 The Wedding Cake | The bridge with the cake in the back | Halfway |
+| 4 Slow Tail | A noodle shop's roof at night | A roof, but nobody knows it. Proposal: the High Line at night, looking down on the van |
+| 5 The Golden Gull | The crew unscrews the gull in the tram over the East River | **Built** (`tram.js`) |
+| 6 Shopping List | None. Proposal: one item on the list hangs behind a clock face of Grand Central, and you fetch it from inside | Needs a room |
+| 7 Keep It Running | Hidden among the benches at the Seaport | Halfway |
+| 8 Evidence | In through the roof of the precinct | Built |
+| 9 Forty-Seven | Bryant Park, across from the library. Proposal: Dov does his check in the stacks underneath | Needs a room |
+| 10 Dust to Dust | The tape while driving | A moment, no place |
+| 11 Last Stop | The closed station | Waits for the room |
+| 12 Safe Deposit | A bank on Wall Street, and the river road | Built |
+| 13 Three Stories | Three streets through a camera | Built (`cctv.js`), small |
+| 14 Closing Time | The garage | On purpose: it is home |
+| 15, 16 The tower | The cradle outside at 1,250 feet | Built |
 
 ## 11. Real distances
 

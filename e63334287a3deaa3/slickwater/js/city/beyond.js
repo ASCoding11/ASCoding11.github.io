@@ -34,6 +34,7 @@
   function build(buf) {
     var d = new DataView(buf), nv = d.getUint32(0, true), ni = d.getUint32(4, true), n = d.getUint32(8, true), o = 12, i, s;
     var xz = new Int16Array(buf.slice(o, o += nv * 4)), hk = new Uint8Array(buf.slice(o, o += nv * 2)), idx = new Uint32Array(buf.slice(o, o += ni * 4)), P = new Int16Array(buf.slice(o, o += n * 4)), D = new Uint8Array(buf.slice(o, o += n * 4)), H = new Uint16Array(buf.slice(o, o += n * 4));
+    for (i = 0; i < n; i++) if (Math.hypot(P[i * 2] + 659, P[i * 2 + 1] - 9082) < 260) { D[i * 4] = D[i * 4 + 1] = 0; H[i * 2 + 1] = 0; }   // Liberty's own island is made by hand (downtown.js)
     var g = new T.BufferGeometry(), p = new Float32Array(nv * 3), k = new Float32Array(nv); for (i = 0; i < nv; i++) { p[i * 3] = xz[i * 2]; p[i * 3 + 1] = hk[i * 2]; p[i * 3 + 2] = xz[i * 2 + 1]; k[i] = hk[i * 2 + 1]; }
     g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('aK', new T.BufferAttribute(k, 1)); g.setIndex(new T.BufferAttribute(idx, 1)); g.computeVertexNormals();
     var m = B.land = new T.Mesh(g, mat(true)), root = B.root = new T.Group(); m.frustumCulled = false; m.name = 'beyond land'; root.name = 'beyond'; root.add(m);

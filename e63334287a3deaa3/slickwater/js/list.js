@@ -71,7 +71,8 @@
       city/parks/through
       city/parks/piers
       city/parks/eastriver
-      city/parks/hills`,
+      city/parks/hills
+      city/parks/upper`,
 
     landmarks: `
       city/landmarks
@@ -86,6 +87,7 @@
       city/landmarks/midwest3
       city/landmarks/midwest4
       city/landmarks/midwest5
+      city/landmarks/midwest6
       city/landmarks/plaza
       city/landmarks/roofs
       city/screens-map
@@ -116,19 +118,30 @@
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
+      city/landmarks/chelsealeft
       city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
+      city/landmarks/sohofronts
+      city/landmarks/chelsea-soho
+      city/landmarks/chelsea-soho2
+      city/landmarks/chelsea-left
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
       city/landmarks/villagesown
+      city/landmarks/villagesleftdata
+      city/landmarks/villagesleft
       city/landmarks/chelsea-own
+      city/landmarks/villagesmarks
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
       city/landmarks/downtownrows
+      city/landmarks/sohorows
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
+      city/landmarks/downtownmore
+      city/landmarks/fultonstreet
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -171,6 +184,7 @@
       garage
       cans
       transit
+      stops
       es/cars`,
 
     action: `
@@ -233,10 +247,13 @@
       sets/ships
       sets/marina
       sets/landings
+      sets/westpads
+      sets/sights
       sets/under
       sets/wedding
       city/yards
       city/rooftops
+      city/riverside
       city/edges
       city/play
       es/yards`,
@@ -244,6 +261,7 @@
     story: `
       talk
       story/lines/any
+      story/lines/cards
       story/lines/borrowed-time
       story/lines/lunch-rush
       story/lines/wedding-cake
@@ -268,9 +286,13 @@
       story/lines/sights
       story/lines/bounties
       story/lines/favours
+      story/lines/strangers
       story/kit
       story/points
       story/tower
+      story/tram
+      story/cards
+      story/cctv
       story/m01
       story/m02
       story/m03
@@ -295,6 +317,7 @@
       story/sights
       story/bounties
       story/favours
+      story/strangers
       story/street
       story/recap
       es/story`,
@@ -311,6 +334,7 @@
       menu
       locker
       mycars
+      roofads
       credits
       here
       hints

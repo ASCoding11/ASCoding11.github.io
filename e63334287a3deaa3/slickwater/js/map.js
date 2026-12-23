@@ -93,6 +93,7 @@
     if (x == null) { K.del('pin'); if (K.route === 'pin') K.goal(null); } else { K.del('pin'); K.add({ id: 'pin', x: x, z: z, icon: 'pin', name: name || 'Your mark', of: key || null, keep: true, edge: true, r: 9 }); if (key || !RP.Run || !RP.Run.cur || K.route !== 'goal') K.goal('pin'); }
     RP.Gps.again(); RP.emit('pin', x != null);
   };
+  function called(o) { var q = o.of && At.ready && At.places.find(function (p) { return p.key === o.of; }); return q ? At.words(q)[0] : RP.again(o.name || ''); }   // (a mark on a place has its name, in the language of now)
   function around(id) { if (!K.all[id]) return; K.goal(id); RP.Gps.again(); }
   function ui() { return w > 1000 && h > 620 && RP.uiScale || 1; }
   function limits() {
@@ -119,7 +120,7 @@
     } else if (slide) { view.x += slide.x * dt / view.s; view.z += slide.y * dt / view.s; var q = Math.exp(-4.2 * dt); slide.x *= q; slide.y *= q; if (Math.hypot(slide.x, slide.y) < 12) slide = null; limits(); ask(); }
   }
   function zoom(f, x, y) { if (x == null) { x = w / 2; y = h / 2; } var X = view.x + (x - w / 2) / view.s, Z = view.z + (y - h / 2) / view.s; view.s *= f; limits(); view.x = X - (x - w / 2) / view.s; view.z = Z - (y - h / 2) / view.s; limits(); ask(); }
-  Mp.PICS = 'battery belvedere bethesda bowBridge bryantPark chelseaPiers chrysler cityHall eastRiverPark empireState federalHall flatiron gallery garden grandCentral greatLawn guggenheim highLine hudsonYards intrepid jewelStreet koreatown liberty library lincolnCenter littleItaly madisonPark meatpacking memorial met metLife naturalHistory oculus reservoir rockefeller seaport sheepMeadow soho stMarks stPatricks stockExchange tompkins unitedNations washingtonArch woolworth worldTrade'.split(' ');   // (the famous places that have a small picture: tools/map/shots.py fills this in)
+  Mp.PICS = 'battery belvedere bethesda bowBridge bryantPark chelseaPiers chrysler cityHall eastRiverPark empireState federalHall flatiron gallery garden grandCentral greatLawn guggenheim haleMeridian highLine hudsonYards intrepid jewelStreet koreatown liberty library lincolnCenter littleItaly madisonPark meatpacking memorial met metLife naturalHistory oculus reservoir rockefeller seaport sheepMeadow soho stMarks stPatricks stockExchange tompkins unitedNations washingtonArch woolworth worldTrade'.split(' ');   // (the famous places that have a small picture: tools/map/shots.py fills this in)
   Mp.zoom = zoom; Mp.view = view; Mp.picked = function () { return pick; };
   Mp.go = function (x, z, s) { to = slide = null; view.x = x - (w > 760 ? 165 * ui() : 0) / (s || view.s); view.z = z; if (s) view.s = s; limits(); ask(); };
   Mp.open = function (id) {
@@ -138,7 +139,7 @@
   function list() {
     var L = marks().sort(function (a, b) { return (RANK[a.icon] == null ? 4 : RANK[a.icon]) - (RANK[b.icon] == null ? 4 : RANK[b.icon]) || away(a) - away(b); }), box = $('mapList'), had = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-id'); box.textContent = '';
     L.forEach(function (o) {
-      var b = document.createElement('button'), q = Mp.look(o); b.className = 'pl'; b.setAttribute('data-id', o.id); b.innerHTML = '<i style="background:' + q.back + ';color:' + q.ink + '">' + RP.Icons.svg(o.icon) + '</i><b></b><span></span>'; b.children[1].textContent = RP.again(o.name || ''); b.children[2].textContent = RP.HUD.dist(away(o)); b.setAttribute('aria-pressed', !!pick && pick.key === 'm' + o.id); b.onclick = function () { choose(o, true); }; box.appendChild(b); if (had === o.id) b.focus();
+      var b = document.createElement('button'), q = Mp.look(o); b.className = 'pl'; b.setAttribute('data-id', o.id); b.innerHTML = '<i style="background:' + q.back + ';color:' + q.ink + '">' + RP.Icons.svg(o.icon) + '</i><b></b><span></span>'; b.children[1].textContent = called(o); b.children[2].textContent = RP.HUD.dist(away(o)); b.setAttribute('aria-pressed', !!pick && pick.key === 'm' + o.id); b.onclick = function () { choose(o, true); }; box.appendChild(b); if (had === o.id) b.focus();
     });
     box.hidden = !L.length;
   }
@@ -150,9 +151,9 @@
   }
   function say() {
     var p = you(), g = RP.HUD.obj && RP.HUD.obj.text, b = $('mapPick'); $('mapGoal').textContent = g ? RP.again(g) : [RP.Gps.corner(p.x, p.z), t(RP.Gps.zone(p.x, p.z))].filter(Boolean).join(', ');
-    b.hidden = !pick; if (!pick) return; var o = pick, mk = o.mark, a = mk ? K.where(o.mark) || o.mark : o, words = mk ? [RP.again(o.mark.name || ''), ''] : At.words(o), pin = K.all.pin, far = RP.HUD.dist(Math.hypot(a.x - p.x, a.z - p.z)), cor = o.sort === 'b' || o.sort === 'a' ? '' : RP.Gps.corner(a.x, a.z), off = !At.reach(a.x, a.z);
-    var what = mk ? '' : At.what(o), zone = o.sort === 'n' ? '' : RP.Gps.zone(a.x, a.z); $('mpName').textContent = words[0]; $('mpMeta').textContent = [what, cor || (zone && t(zone)), far].filter(Boolean).join(' · ');
-    var line = $('mpLine'); line.textContent = words[1] || ''; line.hidden = !words[1]; var bl = $('mpStops'); bl.textContent = ''; bl.hidden = !o.lines; (o.lines || '').split('').forEach(function (l) { var i = document.createElement('i'), q = At.lineColor(l); i.textContent = l; i.style.background = q[0]; i.style.color = q[1]; bl.appendChild(i); });
+    b.hidden = !pick; if (!pick) return; var o = pick, mk = o.mark, a = mk ? K.where(o.mark) || o.mark : o, words = mk ? [called(o.mark), ''] : At.words(o), pin = K.all.pin, far = RP.HUD.dist(Math.hypot(a.x - p.x, a.z - p.z)), cor = o.sort === 'b' || o.sort === 'a' ? '' : RP.Gps.corner(a.x, a.z), off = !At.reach(a.x, a.z);
+    var what = mk ? '' : At.what(o), zone = o.sort === 'n' ? '' : RP.Gps.zone(a.x, a.z); $('mpName').textContent = words[0]; $('mpMeta').textContent = [what, !mk && o.use == null && At.address(o) || cor || (zone && t(zone)), far && String(far).replace(' ', '\u00A0')].filter(Boolean).join(' · ');
+    var line = $('mpLine'), fact = mk ? '' : At.facts(o); line.textContent = words[1] || ''; line.hidden = !words[1]; $('mpFact').textContent = fact; $('mpFact').hidden = !fact; var bl = $('mpStops'); bl.textContent = ''; bl.hidden = !o.lines; (o.lines || '').split('').forEach(function (l) { var i = document.createElement('i'), q = At.lineColor(l); i.textContent = l; i.style.background = q[0]; i.style.color = q[1]; bl.appendChild(i); });
     var pic = $('mpPic'), src = !mk && o.tier === 0 && Mp.PICS.indexOf(o.key) >= 0 ? 'assets/map/shots/' + o.key + '.webp' : ''; if (pic.getAttribute('src') !== src) { if (src) pic.src = src; else pic.removeAttribute('src'); } pic.hidden = !src;
     steps(mk ? K.route === mk.id && a : pin && pin.of === o.key && K.route === 'pin' && a);
     var mine = mk && mk.id === 'pin' || !mk && pin && pin.of === o.key, on = mk && K.route === mk.id, go = $('mapWay'); go.hidden = o.sort === 'y' || o.key === 'memorial' || !mk && off; go.textContent = t(mine ? 'Take it off' : on ? 'On the way there' : 'Take me there'); go.disabled = !!on && !mine; go.className = 'btn' + (mine ? '' : ' primary');
@@ -164,11 +165,12 @@
     if (!a || !h) return; if (w <= 760) { var top = $('mapPick').getBoundingClientRect().top, y = h / 2 + (a.z - view.z) * view.s; if (h > 480 && y > top - 40) { view.z += (y - ($('mapTop').offsetHeight + top) / 2) / view.s; limits(); } return; }
     if (h <= 480) return; var u = ui(), left = w - 500 * u, x = w / 2 + (a.x - view.x) * view.s; if (x > left - 40) { view.x += (x - (330 * u + left) / 2) / view.s; limits(); }
   }
-  function choose(o, go, s) { if (!o.key && o.id) o = { mark: o, key: 'm' + o.id }; pick = o; RP.Audio.ui('tick'); list(); say(); glide(6.5, function () { var a = o.mark ? K.where(o.mark) : o; if (go) Mp.go(a.x, a.z, s || Math.max(view.s, 0.8)); beside(a); }); ask(); }
+  function choose(o, go, s) { if (!o.mark && !At.told) At.near().then(function () { At.told = true; if (shown() && pick) { say(); ask(); } }); if (!o.key && o.id) o = { mark: o, key: 'm' + o.id }; pick = o; RP.Audio.ui('tick'); list(); say(); glide(6.5, function () { var a = o.mark ? K.where(o.mark) : o; if (go) Mp.go(a.x, a.z, s || Math.max(view.s, 0.8)); beside(a); }); ask(); }
   Mp.choose = choose;
   function hit(x, y) {
     var b = null, bd = 24, X = view.x + (x - w / 2) / view.s, Z = view.z + (y - h / 2) / view.s; marks().forEach(function (o) { var a = K.where(o), d = Math.hypot(w / 2 + (a.x - view.x) * view.s - x, h / 2 + (a.z - view.z) * view.s - y); if (d < bd) { bd = d; b = o; } });
     if (b) return choose(b); bd = 1e9; At.signs.forEach(function (q) { var d = Math.hypot(q.x - x, q.y - y); if (d < (q.r || 20) && d < bd) { bd = d; b = q.o; } }); if (b) return choose(b);
+    if (view.s > 0.85 && (b = At.ready && At.at(X, Z)) && !At.beyond(X, Z)) return choose(b);
     if (X < P.X0 || X > P.X1 || Z < P.Z0 || Z > P.Z1) return; if (!At.island(X, Z) || At.beyond(X, Z)) { pick = null; list(); say(); ask(); return; } Mp.pin(X, Z); choose(K.all.pin);
   }
 
@@ -177,6 +179,7 @@
   function known(p) { return At.places.filter(function (o) { return o.tier === 0 && At.reach(o.x, o.z); }).sort(function (a, b) { return Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z); }).slice(0, 16); }
   function clearFind() { var f = $('mapFind'); browse = false; f.value = ''; found = []; sel = -1; $('mapFound').textContent = ''; $('map').classList.remove('finding'); }
   function look() {
+    if (/^\s*\d/.test($('mapFind').value) && !look.near) { look.near = true; At.near().then(function () { if ($('mapFind').value.trim()) look(); }); }
     var f = $('mapFind'), box = $('mapFound'), p = you(), txt = f.value; found = txt.trim() ? At.find(txt, p.x, p.z) : browse && At.ready ? known(p) : []; sel = found.length ? 0 : -1; box.textContent = ''; $('map').classList.toggle('finding', !!txt.trim() || browse && !!found.length);
     if (!txt.trim() && found.length) { var hd = document.createElement('p'); hd.className = 'hd'; hd.textContent = t('Known places, nearest first'); box.appendChild(hd); }
     found.forEach(function (o, i) {
