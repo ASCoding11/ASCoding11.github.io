@@ -86,8 +86,9 @@
   function lockAt(t, sp, mu) { return Math.min(t.lock, t.wb * mu * G9 / Math.max(1, sp * sp) * 1.05 + 0.26 * t.turn); }
   // the ground under each wheel (front left, front right, rear left, rear right)
   function heights(v, now) {
-    var t = v.ty, c = Math.cos(v.yaw), s = Math.sin(v.yaw), tw = t.two ? 0 : t.track / 2, zb = t.wb / 2, i;
+    var t = v.ty, c = Math.cos(v.yaw), s = Math.sin(v.yaw), tw = t.two ? 0 : t.track / 2, zb = t.wb / 2, i, b = v.box, off = b && b.off; if (b) b.off = true;   // (its own bonnet is not ground)
     for (i = 0; i < 4; i++) { if (t.two && (i & 1)) { v.gnd[i] = v.gnd[i - 1]; v.gv[i] = v.gv[i - 1]; continue; } var x = i & 1 ? -tw : tw, z = i < 2 ? zb : -zb, h = W.ground(v.pos.x + x * c + z * s, v.pos.z - x * s + z * c, v.pos.y + 0.5, 0.35).y, o = v.gnd[i]; if (now) { v.gnd[i] = h; v.gv[i] = 0; } else { v.gnd[i] = o + M.clamp(h - o, -0.09, 0.055); v.gv[i] = (v.gnd[i] - o) * 60; } }   // (a tyre climbs a kerb over a few hundredths of a second)
+    if (b) b.off = off;
   }
   function springs(v, dt) {
     var t = v.ty, tw = t.two ? 0 : t.track / 2, zb = t.wb / 2, sum = 0, mp = 0, mr = 0, nf = 0, nr = 0;
@@ -271,7 +272,8 @@
   V.enter = function (p, v) {
     if (p.state !== 'move' || v.driver || p.st < 0.3) return false;   // (not on the frame you got out)
     if (v.owner && v.owner.eject) v.owner.eject(v, p); v.rail = false; v.asleep = false; v.still = 0; v.siren = 0; v.ind = 0;
-    if (p === RP.G.player) v.used = true; v.driver = p; v.ctl = { throttle: 0, brake: 0, steer: 0, hand: 0 }; p.vehicle = v; RP.Player.setState(p, 'drive'); v.box.see = true;   // (sight goes through the glass to the driver; bullets still hit the bodywork)
+    if (p === RP.G.player) { v.used = true; if (v.ty.water && RP.Cam) { RP.Cam.yaw = v.yaw; RP.Cam.pitch = -0.16; } }   // (a boat: look out over the bow, not back at the quay)
+    v.driver = p; v.ctl = { throttle: 0, brake: 0, steer: 0, hand: 0 }; p.vehicle = v; RP.Player.setState(p, 'drive'); v.box.see = true;   // (sight goes through the glass to the driver; bullets still hit the bodywork)
     p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = false; p.sprinting = false; var D = RP.Weapons && RP.Weapons.DEFS[p.cur];
     if (D && !(D.oneHand && !D.melee) && D.cat !== 'smg') RP.Player.equip(p, RP.Items.slotOf(p, 'pistol') || RP.Items.slotOf(p, 'smg') || 'fists', true);
     if (p.actor) p.actor.playFull('sitIdle', { fade: 0.2, loop: true, hold: true }); if (RP.Audio) RP.Audio.mech('close', p.pos); RP.emit('toast', v.ty.name); RP.emit('enter', v); return true;

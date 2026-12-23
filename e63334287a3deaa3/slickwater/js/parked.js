@@ -23,7 +23,8 @@
   function choose(r) { r *= sum; for (var i = 0; i < kinds.length; i++) { r -= MIX[kinds[i]]; if (r < 0) return kinds[i]; } return kinds[0]; }
   function tileIn(t) {
     var A = t.props && t.props[3]; if (!A || !kinds.length || all[t.k]) return; var n = A.length / 6, L = [];
-    for (var i = 0; i < n; i++) { var x = A[i * 6], z = A[i * 6 + 2], id = Math.round(x * 4) + '_' + Math.round(z * 4); if (taken[id]) continue; var r = hash(x, z), q = hash(z, x), k = choose(r), yaw = A[i * 6 + 3] + (q - 0.5) * 0.045; L.push({ x: x + (q - 0.5) * 0.16, y: A[i * 6 + 1], z: z + (r - 0.5) * 0.16, yaw: yaw, k: k, r: r, q: q, id: id, h: null, box: null, t: t.k, gone: false }); }
+    for (var i = 0; i < n; i++) { var x = A[i * 6], z = A[i * 6 + 2], id = Math.round(x * 4) + '_' + Math.round(z * 4); if (taken[id]) continue; var r = hash(x, z), q = hash(z, x), k = choose(r), yaw = A[i * 6 + 3] + (q - 0.5) * 0.045 + (k === 'scooter' ? 0.95 : 0);   // (a scooter stands at a slant to the kerb)
+      L.push({ x: x + (q - 0.5) * 0.16, y: A[i * 6 + 1], z: z + (r - 0.5) * 0.16, yaw: yaw, k: k, r: r, q: q, id: id, h: null, box: null, t: t.k, gone: false }); }
     all[t.k] = { t: t, L: L, at: 0 }; tiles.push(all[t.k]); P.n += L.length;
   }
   function tileOut(t) { var o = all[t.k]; if (!o) return; o.L.forEach(hide); tiles.splice(tiles.indexOf(o), 1); P.n -= o.L.length; delete all[t.k]; }
