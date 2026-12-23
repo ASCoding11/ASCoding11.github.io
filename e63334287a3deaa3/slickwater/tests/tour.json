@@ -443,5 +443,7 @@
 {"area": "downtown", "name": "2 Rector Street under its copper roof", "at": [690, 1.7, 6035, 325, 34]},
 {"area": "downtown", "name": "The savings bank on Church Street", "at": [655, 1.7, 5672, 35, 14]},
 {"area": "downtown", "name": "The round corner on Greenwich Street at Chambers", "at": [355, 1.7, 5075, 125, 16]},
+{"area": "downtown", "name": "Church Street at Vesey Street", "at": [640, 1.7, 5475, 35, 28]},
+{"area": "downtown", "name": "Lawns on the roofs of Barclay Street", "at": [560, 110, 5400, 310, -30]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
