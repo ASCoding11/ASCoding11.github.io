@@ -372,7 +372,7 @@
   }
   // the finest ground: room for PLACES chunks of it in one mesh. A chunk is given a place when it first comes near; when all are taken, the one
   // farthest from the camera makes room
-  var PLACES = 12, PV = 4485, PN = 25344;   // (65 x 65 corners and four skirts; 8192 triangles and theirs)
+  var PLACES = 12, PV = 4485, PN = 26112;   // (65 x 65 corners and four skirts of 65; 8192 triangles and 512 of the skirts)
   function groundFor(c) {
     var m = B.low.ground, P = [], N = [], C = [], I = [], g, i, p, far = null; gridPatch(P, N, C, I, c.x0, c.z0, CH, CH, B.range.steps[0], null, B.range.steps[0] * 1.2); if (!I.length) return null;
     if (!m) {

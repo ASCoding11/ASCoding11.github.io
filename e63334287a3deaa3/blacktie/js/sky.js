@@ -114,13 +114,13 @@
   S.roomU = { value: new Float32Array(64) }; S.inside = 0;
   S.ROOM_GLSL = [
     'uniform vec4 uRooms[16];',
-    // the light of the lamp before and the lamp behind, on a face that looks along n
+    // the light of the lamp before and the lamp behind, on a face that looks along n (they shine mostly down; the vault round them gets a sixth)
     'vec3 roomLamps(vec3 p, vec3 n){',
     '  if (uRooms[14].z < 0.5) return vec3(0.0);',
     '  for (int i = 0; i < 4; i++) { float sp = uRooms[15][i]; if (sp <= 0.0) continue; vec4 a = uRooms[i * 2], b = uRooms[i * 2 + 1]; vec2 d = p.xz - a.xy; vec2 l = vec2(d.x * a.z - d.y * a.w, d.x * a.w + d.y * a.z);',
     '    if (abs(l.x) < b.x && abs(l.y) < b.y && p.y > b.z && p.y < b.w) {',
     '      vec3 m = vec3(n.x * a.z - n.z * a.w, n.y, n.x * a.w + n.z * a.z); float f = fract((l.y + b.y - 0.4) / sp - 0.5), h = b.w - 0.65 - p.y, e = 0.0;',
-    '      for (int j = 0; j < 2; j++) { vec3 L = vec3(-l.x, h, (float(j) - f) * sp); float q = length(L); L /= q; e += (max(0.0, dot(m, L)) + 0.12) * clamp(L.y * 0.9 + 0.25, 0.0, 1.0) / (q * q + 2.0); }',
+    '      for (int j = 0; j < 2; j++) { vec3 L = vec3(-l.x, h, (float(j) - f) * sp); float q = length(L); L /= q; e += (max(0.0, dot(m, L)) + 0.12) * clamp(L.y * 0.9 + 0.5, 0.17, 1.0) / (q * q + 2.0); }',
     '      return vec3(1.0, 0.77, 0.48) * e * LAMP_K; } }',
     '  return vec3(0.0);',
     '}',
