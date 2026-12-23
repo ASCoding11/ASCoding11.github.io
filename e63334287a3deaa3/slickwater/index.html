@@ -13,51 +13,202 @@ window.SW_PREVIEW = true;
   if (!window.SW_PREVIEW) return;
   var ok = false;
   try { ok = sessionStorage.getItem('slickwater:preview') === '1' || localStorage.getItem('slickwater:preview') === '1'; } catch (e) {}
+  ok = ok || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // (development and tests)
   if (ok) { try { sessionStorage.setItem('slickwater:preview', '1'); } catch (e) {} return; }
   window.SW_LOCKED = true;
 })();
 </script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
-<script src="old/js/es.js"></script> <!-- Grand Burglary's Spanish words -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Grand Burglary</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<script>if (!window.SW_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="old/hud.css">');</script>
-<style>
-/* Slickwater. A full-bleed 3D view; hud.js builds the HUD and the menus inside #hud and #screens and styles them in
-   old/hud.css. The style brief is at the top of js/core.js. */
-*{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden;background:#14202a;color:#f6f1e4}
-body{font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
-#app{position:fixed;inset:0;overflow:hidden}
-#view{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
-#hud,#screens,#touch{position:absolute;inset:0;pointer-events:none}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@600;700&display=swap">
+<link rel="stylesheet" href="game.css">
 </head>
 <body>
-<div id="app" data-noi18n>
-  <canvas id="view" tabindex="0"></canvas>
-  <div id="hud"></div>
-  <div id="touch"></div>
-  <div id="screens"></div>
+<canvas id="view"></canvas>
+<div id="hud" data-noi18n hidden>
+  <div id="hurt"></div>
+  <div id="scope"></div>
+  <div id="cross"><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="hitmark"></div>
+  <div id="dmgDir"></div>
+  <div id="nades"></div>
+  <div id="aware"><b></b><svg viewBox="0 0 44 28" width="44" height="28"><defs><linearGradient id="awG" x1="0" y1="1" x2="0" y2="0"><stop id="awS1" offset="0" stop-color="#e8c547"/><stop id="awS2" offset="0" stop-color="rgba(16,22,36,.6)"/></linearGradient></defs><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z" fill="url(#awG)" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="14" r="4.4" fill="#fff"/></svg></div>
+  <div id="objMark"><b></b><i></i><span></span></div>
+  <div id="card" class="shade"><small></small><b></b><span></span></div>
+  <div id="bl"><canvas id="minimap" width="172" height="172"></canvas><div id="stealthTag">Sneaking</div></div>
+  <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div><div id="clock" hidden> <small></small></div></div>
+  <div id="alert"><span></span><div class="pips"><i></i><i></i><i></i><i></i><i></i></div><div class="cool"><i></i></div></div>
+  <div id="purse"><b></b><small></small></div>
+  <div id="speed"><b></b><span></span><i><u></u></i></div>
+  <div id="feed"></div>
+  <div id="br" class="shade"><div id="wName"></div><img id="wIcon" alt=""><div class="wrow"><div id="wThrow"><img id="wThrowI" alt=""><span id="wThrowN"></span></div><div id="wAmmo"><b id="wMag"></b><span id="wRes"></span></div></div><div id="wLoad"></div></div>
+  <div id="callout"></div><div id="prompt"></div><div id="subs"></div>
 </div>
-<div id="locked" style="display:none;position:fixed;inset:0;z-index:99;background:#14202a;color:#f6f1e4;font:17px/1.5 system-ui,sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px">
-  <div><p style="font-size:26px;font-weight:700;margin:0 0 10px">Not available yet</p><p style="margin:0 0 18px;opacity:.75">This game is still being made.</p><a href="/e63334287a3deaa3/" style="color:#ff7a59">Back to the Back Room</a></div>
+<div id="wheel" data-no-ad-refresh></div>
+<div id="touch" hidden>
+  <div id="tStick"><div id="tKnob"></div></div>
+  <button class="tb" id="tFire" data-act="fire" data-ic="fire" data-bare aria-label="Fire" data-no-ad-refresh></button>
+  <button class="tb" id="tAim" data-act="aim" data-ic="aim" data-word="Aim" aria-label="Aim" data-no-ad-refresh></button>
+  <button class="tb" id="tJump" data-act="jump" data-ic="jump" data-word="Jump" aria-label="Jump" data-no-ad-refresh></button>
+  <button class="tb" id="tCover" data-act="cover" data-ic="cover" data-word="Cover" aria-label="Cover" data-no-ad-refresh></button>
+  <button class="tb" id="tReload" data-act="reload" data-ic="reload" data-word="Reload" aria-label="Reload" data-no-ad-refresh></button>
+  <button class="tb" id="tMelee" data-act="melee" data-ic="melee" data-word="Hit" aria-label="Hit" data-no-ad-refresh></button>
+  <button class="tb" id="tThrow" data-act="throw" data-ic="throw" data-word="Throw" aria-label="Throw" data-no-ad-refresh></button>
+  <button class="tb" id="tStealth" data-act="stealth" data-ic="sneak" data-word="Sneak" aria-label="Sneak" data-no-ad-refresh></button>
+  <button class="tb" id="tGo" data-act="go" data-ic="go" data-word="Go" aria-label="Go" data-no-ad-refresh></button>
+  <button class="tb" id="tStop" data-act="stop" data-ic="stop" data-word="Brake" aria-label="Brake" data-no-ad-refresh></button>
+  <button class="tb" id="tHand" data-act="jump" data-ic="hand" data-word="Slide" aria-label="Slide" data-no-ad-refresh></button>
+  <button class="tb" id="tWheel" data-act="wheel" aria-label="Weapons" data-no-ad-refresh></button>
+  <button id="tUse" data-noi18n data-act="interact" data-no-ad-refresh></button>
+  <button id="tMap" data-tap aria-label="Map" data-no-ad-refresh><i data-ic="map"></i></button>
+  <button class="tb" id="tPause" data-tap data-ic="pause" data-bare aria-label="Pause" data-no-ad-refresh></button>
 </div>
+<div id="fps" hidden></div>
+<div id="fade"><p>The streets are on their way</p></div>
+
+<div id="swLocked" style="display:none;position:fixed;inset:0;z-index:99;place-items:center;background:#0d1220;color:#f6f1e7;font:600 18px system-ui,sans-serif;text-align:center;padding:24px"><div>Not available yet.<br><a href="/e63334287a3deaa3/" style="color:#f4c23c;font-weight:500;font-size:15px">Back to the Back Room</a></div></div>
+<div id="loading"><div class="in"><h1>Grand Burglary</h1><p id="loadText">Loading</p><div class="lbar"><div id="loadBar"></div></div></div></div>
+
+<div class="screen" id="note" hidden><div class="card">
+  <h2>Before you play</h2>
+  <p>Grand Burglary is a caper about two thieves in New York. There are car chases, break-ins and gunfights with a rich man's private guards; people fall down when they are hit, without blood or gore (a Blood setting exists and is off). Bystanders are never killed: they run, duck and complain.</p>
+  <p>The streets are the real ones, built from the City's own open map data. Every person, company, car and weapon is made up.</p>
+  <div class="row"><button class="btn primary" id="noteOk">Got it</button></div>
+</div></div>
+
+<div class="screen" id="title" hidden><div class="title">
+  <div><h1><em>New York, this summer</em><b>Grand<br>Burglary</b></h1>
+  <p>A garage, a debt and one unfinished job. Two people who haven't spoken in six years. The whole city to take it from.</p></div>
+  <div class="menu">
+    <button class="btn primary" id="btnGoOn" hidden>Continue</button>
+    <button class="btn primary" id="btnPlay">New game</button>
+    <button class="btn" id="btnMissions">Jobs done</button>
+    <button class="btn" id="btnSettings">Settings</button>
+    <button class="btn" id="btnControls">Controls</button>
+    <a class="btn" href="old/">The first version</a>
+    <a class="btn" href="/e63334287a3deaa3/">Back Room</a>
+  </div>
+</div></div>
+
+<div class="screen" id="missions" hidden><div class="wrap"><div class="shead"><button class="btn" id="missionsBack">Back</button><h2>Jobs</h2></div><div id="missionList"></div></div></div>
+
+<div class="screen" id="map" hidden><canvas id="mapView"></canvas>
+  <div id="mapTop"><div><h2>Map</h2><p id="mapGoal" data-noi18n></p></div><button class="btn primary" id="mapBack">Close</button></div>
+  <div id="mapZoom"><button class="btn" id="mapIn" aria-label="Zoom in">+</button><button class="btn" id="mapLess" aria-label="Zoom out">&minus;</button><button class="btn" id="mapYou" aria-label="Back to you"><svg viewBox="0 0 24 24"><path d="M12 4l7 16-7-4-7 4z"/></svg></button></div>
+  <div id="mapKey"><span><i class="you"></i>You</span><span><i class="goal"></i>Goal</span><span id="mapOut"><i class="out"></i>Way out</span><span><i class="now"></i>Guard in sight</span><span><i class="was"></i>Where you last saw one</span></div>
+</div>
+
+<div class="screen" id="pause" hidden><div class="card">
+  <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div>
+  <div class="menu">
+    <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button><button class="btn" id="pLeave">Leave the job</button>
+    <button class="btn" id="pMap">Map</button>
+    <button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
+  </div>
+</div></div>
+
+<div class="screen" id="results" hidden><div class="card" style="max-width:420px">
+  <div id="resTitle"></div><div id="resName"></div><div id="resRows"></div>
+  <div class="row"><button class="btn primary" id="resRetry">Try again</button><button class="btn" id="resNext">Leave the job</button></div>
+</div></div>
+
+<div class="screen" id="settings" hidden><div class="card tall">
+  <h2>Settings</h2>
+  <div class="body"><form id="setForm" class="set" onsubmit="return false">
+    <label>Language</label><div data-lang-toggle></div>
+    <label for="sQ">Graphics</label><select id="sQ" name="quality"><option value="low">Low (Chromebooks, phones)</option><option value="medium">Medium</option><option value="high">High</option></select>
+    <div class="note" id="qNote" hidden>The new graphics setting is applied when you press Done: the page reloads.</div>
+    <label for="sD">Difficulty</label><select id="sD" name="difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
+    <label for="sT">Aim assist</label><select id="sT" name="targeting"><option value="assistFull">Full: locks on and follows</option><option value="assistPartial">Partial: snaps on, then lets go</option><option value="freeAssist">Light: slows over a target</option><option value="free">Off</option></select>
+    <div class="note">All but Off also help when you fire without aiming: shots near a guard go to them and the view drifts onto them. Flick the view while locked on to switch target.</div>
+    <label for="sS">Look speed</label><input id="sS" type="range" name="sens" min="0.3" max="2.5" step="0.05">
+    <label for="sA">Look speed while aiming</label><input id="sA" type="range" name="aimSens" min="0.3" max="2" step="0.05">
+    <label for="sI">Invert look up and down</label><input id="sI" type="checkbox" name="invertY">
+    <label for="sF">Field of view</label><input id="sF" type="range" name="fov" min="-8" max="14" step="1">
+    <label for="sV">Volume</label><input id="sV" type="range" name="volume" min="0" max="1" step="0.05">
+    <label for="sM">Music</label><input id="sM" type="range" name="music" min="0" max="1" step="0.05">
+    <label for="sU">Subtitles</label><input id="sU" type="checkbox" name="subtitles">
+    <label for="sC">Camera shake</label><input id="sC" type="checkbox" name="camShake">
+    <label for="sH">Vibration</label><input id="sH" type="checkbox" name="vibrate">
+    <label for="sB">Blood effects</label><input id="sB" type="checkbox" name="blood">
+  </form></div>
+  <div class="row"><button class="btn primary" id="setBack">Done</button></div>
+</div></div>
+
+<div class="screen" id="controls" hidden><div class="card tall">
+  <h2>Controls</h2>
+  <div class="tabs" id="ctlTabs"><button class="btn" data-c="keys">Keyboard and mouse</button><button class="btn" data-c="pad">Controller</button><button class="btn" data-c="touch">Touch</button></div>
+  <div class="body">
+  <div class="ctl" data-c="keys">
+    <kbd>W A S D</kbd><span>Move. Tap W twice and hold it to sprint; hold Alt to walk</span>
+    <kbd>Mouse</kbd><span>Look. Aiming turns you the way you look</span>
+    <kbd>Right mouse or Shift</kbd><span>Aim while held. A quick tap of the right button keeps you aiming until the next one, so a trackpad works too</span>
+    <kbd>Left mouse</kbd><span>Fire. With fists or a melee weapon, strike</span>
+    <kbd>Space</kbd><span>Jump, vault, climb a ledge. Dodge in a fist fight, roll while aiming and moving</span>
+    <kbd>Ctrl or C</kbd><span>Sneak: slower and quieter. Come up behind a guard who hasn't seen you to take them down</span>
+    <kbd>Q</kbd><span>Take cover, leave cover. In cover, aim to lean out or fire blind without aiming</span>
+    <kbd>R</kbd><span>Reload. With a full magazine, hit with the gun</span>
+    <kbd>T</kbd><span>Hit with whatever is in your hands</span>
+    <kbd>G</kbd><span>Throw. With a sticky charge, G again sets it off</span>
+    <kbd>Tab</kbd><span>Hold for the weapon wheel: point at a slice, scroll for others in it, let go to take it. Time slows</span>
+    <kbd>X</kbd><span>Last weapon</span>
+    <kbd>B</kbd><span>Drop the weapon in your hands</span>
+    <kbd>E</kbd><span>Use, pick up, or swap for the gun on the ground</span>
+    <kbd>F</kbd><span>Get in or out of a car or boat. W and S drive, A and D steer, Space is the handbrake. Pistols and SMGs fire from the wheel</span>
+    <kbd>V</kbd><span>First person on or off</span>
+    <kbd>M</kbd><span>Map: streets, rooms, your goal and the guards you have seen</span>
+    <kbd>Esc</kbd><span>Pause</span>
+  </div>
+  <div class="ctl" data-c="pad" hidden>
+    <kbd>Left stick</kbd><span>Move. Click it to sprint</span>
+    <kbd>Right stick</kbd><span>Look. Click it to sneak</span>
+    <kbd>LT</kbd><span>Aim</span>
+    <kbd>RT</kbd><span>Fire, or strike</span>
+    <kbd>A</kbd><span>Jump, vault, climb. Dodge in a fist fight, roll while aiming and moving. Handbrake in a car</span>
+    <kbd>B</kbd><span>Hit with whatever is in your hands</span>
+    <kbd>X</kbd><span>Reload</span>
+    <kbd>Y</kbd><span>Use, pick up, get in or out</span>
+    <kbd>RB</kbd><span>Take cover, leave cover</span>
+    <kbd>LB</kbd><span>Hold for the weapon wheel</span>
+    <kbd>D-pad</kbd><span>Up: last weapon. Down: throw. Left: drop. Right: first person</span>
+    <kbd>Start</kbd><span>Pause. In menus, the d-pad moves, A chooses, B goes back</span>
+  </div>
+  <div class="ctl" data-c="touch" hidden>
+    <kbd>Left thumb</kbd><span>Move: the stick appears where you touch. Push past its ring to sprint</span>
+    <kbd>Right thumb</kbd><span>Drag to look. A drag that starts on Fire or Aim looks as well</span>
+    <span data-ic="fire"></span><span>Fire, or strike</span>
+    <span data-ic="aim"></span><span>Aim: tap on, tap off</span>
+    <span data-ic="jump"></span><span>Jump, vault, climb. Dodge in a fist fight, roll while aiming and moving</span>
+    <span data-ic="cover"></span><span>Take cover, leave cover</span>
+    <span data-ic="sneak"></span><span>Sneak: slower and quieter. Come up behind a guard who hasn't seen you to take them down</span>
+    <span data-ic="throw"></span><span>Throw what you carry</span>
+    <span data-ic="melee"></span><span>Hit with whatever is in your hands</span>
+    <span data-ic="reload"></span><span>Reload</span>
+    <span data-ic="map"></span><span>Tap the small map for the whole one</span>
+    <kbd>The gun</kbd><span>Tap it to see everything you carry</span>
+    <kbd>In a car</kbd><span>The left thumb steers; Go, Brake and Slide are on the right</span>
+  </div>
+  </div>
+  <div class="row"><button class="btn primary" id="ctlBack">Back</button></div>
+</div></div>
+
 <script>
-if (window.SW_LOCKED) { document.getElementById('app').remove(); document.getElementById('locked').style.display = 'flex'; }
-else {
-  /* Load order matters: core, the city data and the renderer first, then each system, then main.js, which boots.
-     ?only=stream,player loads just those systems (core, city, render, input and main always load): each system must
-     work with any of the others missing, so one can be tested alone. */
-  var sys = ['stream', 'player', 'vehicle', 'traffic', 'peds', 'actors', 'heat', 'mission', 'missions/first', 'missions/road', 'missions/burglary', 'orders', 'garage', 'finds', 'audio', 'music', 'hints', 'hud'];
-  var only = new URLSearchParams(location.search).get('only');
-  if (only !== null) { only = only.split(','); sys = sys.filter(function (s) { return only.indexOf(s) >= 0 || only.indexOf(s.split('/')[0]) >= 0; }); }
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../carkit.js', '../scenery.js', 'old/js/core.js', 'old/js/city.js', 'old/js/sites.js', 'old/js/render.js', 'old/js/people.js', 'old/js/shapes.js', 'old/js/crowd.js', 'old/js/input.js'].concat(sys.map(function (s) { return 'old/js/' + s + '.js'; }), ['../captains.js', '../shop/catalog/slickwater.js', '../lockerkit.js', 'locker.js', 'old/js/main.js']);
-  for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
-}
+/* js/list.js names the game's scripts, js/main.js starts it (DESIGN.md) */
+(function () {
+  if (window.SW_LOCKED) { document.getElementById('swLocked').style.display = 'grid'; document.getElementById('loading').hidden = true; return; }
+  if (window.matchMedia && matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
+  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/list.js'];
+  L.forEach(function (src) {
+    var s = document.createElement('script'); s.src = src; s.async = false;
+    if (src === 'js/list.js') { s.setAttribute('data-with', 'all'); s.onload = function () { SCRIPTS.then(function () { RP.Game.boot(); }, function (e) { document.getElementById('loadText').textContent = String(e.message || e); }); }; }
+    document.body.appendChild(s);
+  });
+})();
 </script>
 </body>
 </html>
