@@ -121,6 +121,7 @@
   // ------------------------------------------------------------------ the loop
   var acc = 0, last = 0, STEP = TU.step;
   function loop(now) { requestAnimationFrame(loop); var dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now; if (document.hidden || (RP.test && !RP.live)) return; tick(dt); }
+  var unseen = 0;
   function tick(dt) {
     var p, on, sdt = 0; RP.In.update(dt); RP.In.edges(); RP.Menu.pad(dt); p = G.player; on = G.running && !!p;
     if (on && !G.loading) {
@@ -133,11 +134,11 @@
       RP.HUD.stepWheel(p); sdt = dt * G.scale; if (G.hitstop > 0) { G.hitstop -= dt; sdt *= 0.05; }
       acc += sdt; var n = 0; while (acc >= STEP && n < 6) { keepPrev(); simStep(STEP); acc -= STEP; n++; } if (n >= 6) acc = 0; if (n > 0) RP.In.clearEdges(); blend(acc / STEP);
       p = G.player; if (p && !G.loading) { var at = p.rpos || p.pos, v = p.vehicle; focus.x = at.x; focus.y = at.y; focus.z = at.z; focus.vx = v ? Math.sin(v.yaw) * (v.v || 0) : p.vel.x; focus.vz = v ? Math.cos(v.yaw) * (v.v || 0) : p.vel.z; RP.Cam.update(dt, p); }
-      if ((keepT += dt) > 25 && !RP.Run.cur && p && p.alive && p.onGround && !p.vehicle && RP.Alert.level === 0) { keepT = 0; Game.keep(); }
+      if ((keepT += dt) > 25 && !RP.Run.cur && p && p.alive && p.onGround && !p.vehicle && RP.Alert.level === 0 && !(RP.Police && RP.Police.level)) { keepT = 0; Game.keep(); }
     } else { RP.In.clearEdges(); if (!on) menuCamera(dt); }
     S.run('frame', dt, sdt, on);
     var c = R.camera.position; if (RP.Sky.dome) { RP.Sky.dome.position.copy(c); if (RP.Sky.dome.scale.x < 50) RP.Sky.dome.scale.setScalar(R.camera.far * 0.9); }
-    R.followSun(on && p ? p.pos : c); if (!RP._noDraw) R.draw(dt); perf(dt);
+    R.followSun(on && p ? p.pos : c); if (G.loading ? ++unseen % 6 !== 3 : unseen = 0) return; if (!RP._noDraw) R.draw(dt); perf(dt);   // (behind the loading screen or the dark: one picture in six, so that the time goes into the streets)
   }
   // The simulation moves in fixed 60 Hz steps but pictures come when the screen asks for them, so drawing the newest step's positions
   // makes motion stutter. Instead each picture draws everybody part-way between the last two steps: keepPrev remembers where they were
@@ -192,7 +193,7 @@
     add('hud', { order: 90, init: function () { RP.HUD.init(); purse(); }, frame: function (dt, sdt, on) { if (!on) RP.HUD.warmIcons(); else if (sdt) RP.HUD.update(dt, P()); } });
     add('map', { order: 90, frame: function (dt, sdt, on) { if (on && sdt) RP.Map.watch(sdt); } });
     add('sound', { order: 91, start: function () { RP.Music.start(); }, clear: function () { RP.Audio.alarm(false); }, frame: function (dt, sdt, on) {
-      if (!on || !sdt) return; var p = P(); RP.Audio.indoor = !!W.indoor(p.pos.x, p.pos.y + 1, p.pos.z); RP.Audio.listen(R.camera); RP.Audio.ambient(0, RP.night < 0.5, RP.Alert.level > 0 ? 1 : 0); RP.Music.update(dt);
+      if (!on || !sdt) return; var p = P(); RP.Audio.indoor = !!W.indoor(p.pos.x, p.pos.y + 1, p.pos.z); RP.Audio.listen(R.camera); RP.Audio.ambient(0, RP.night < 0.5, RP.Alert.level > 0 || RP.Police && RP.Police.level ? 1 : 0); RP.Music.update(dt);
     } });
   }
   // money, top right: shown for a few seconds when it changes

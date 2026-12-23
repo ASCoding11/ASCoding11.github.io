@@ -1,7 +1,7 @@
 /* 4. Slow Tail. The worst tail in New York follows Jonah about, and Fenn listens. How to write: the top of js/talk.js. */
 RP.Talk.write('slow-tail', `
 == open story
-odell phone: Don't look round. Grey van, across the street. He's been there since breakfast.
+odell phone: Don't look around. Gray van, across the street. He's been there since breakfast.
   > No voltees. Camioneta gris, enfrente. Está ahí desde el desayuno.
 jonah: I'm not looking.
   > No estoy mirando.
@@ -137,7 +137,7 @@ odell phone: You don't have to use it. Your father never did. He had better hand
 [do gun]
 
 == stairs chat
-fenn radio: Four of them on the stairs. The fuse box is by the bins. So's the fire escape.
+fenn radio: Four of them on the stairs. The fuse box is by the trash cans. So's the fire escape.
   > Son cuatro en la escalera. La caja de fusibles está junto a la basura. La escalera de incendios también.
 fenn radio: Or the front door. If you're the front door type.
   > O la puerta principal. Si eres de los de la puerta principal.
@@ -184,7 +184,7 @@ fenn radio: I was looking at the radio.
 [wait 1.2]
 jonah: How do you know Odell?
   > ¿De dónde conoces a Odell?
-fenn radio: He fixed my mum's car and she couldn't pay. So he said I could answer his phone for a day.
+fenn radio: He fixed my mom's car and she couldn't pay. So he said I could answer his phone for a day.
   > Le arregló el carro a mi mamá y ella no podía pagar. Me dijo que contestara su teléfono un día.
 jonah: When was that?
   > ¿Cuándo fue eso?
@@ -203,6 +203,14 @@ jonah: Who was he reporting to?
   > ¿A quién le reportaba?
 fenn radio: I think he just liked it when somebody said goodnight.
   > Creo que le gustaba que alguien le dijera buenas noches.
+== drive3 chat
+jonah: What do you do when you're not doing this?
+  > ¿Y qué haces cuando no estás haciendo esto?
+fenn radio: This.
+  > Esto.
+[wait 1.4]
+fenn radio: I have a plant.
+  > Tengo una planta.
 
 == yard story
 jonah: Big gate. Six of them. Van's at the back.
@@ -262,7 +270,7 @@ jonah: Three breakfasts?
   > ¿Tres desayunos?
 fenn: I don't go out much.
   > No salgo mucho.
-nell: Leave them be. Eat your toast, love.
+nell: Leave them be. Eat your toast, hon.
   > No les molestes. Cómete el pan, tesoro.
 [wait 0.6]
 fenn: Your sister's nice.
