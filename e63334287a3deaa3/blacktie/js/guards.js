@@ -31,9 +31,9 @@
     think: 0.15, thinkFar: 0.5,          // s between looks; and for calm men a long way off
     see: { gain: 2.4, pow: 1.8, edge: 0.5, part: 0.6, night: 0.8, hotRange: 1.4, hotFov: 1.5, feel: 2.2, feelSneak: 1, gun: 1.4, wary: 1.5, fade: 0.14, wonder: 0.35, check: 0.7 },
     hear: { join: 27, wall: 0.55, floor: 0.6, step: 0.3, near: 8, err: 4 },
-    body: { range: 18, kneel: 1.9 },
+    body: { range: 14, night: 0.7, kneel: 1.9, sure: 16 },   // sure: a man seen going down this near is an alarm at once; further off somebody comes to look
     hunt: { easy: 7, normal: 5, hard: 3.2 },   // how long you can stay out of sight before one comes to look
-    call: 1.7, shout: 30, shoutIn: [0.35, 0.8], lose: 8, wary: 60,
+    call: 1.7, shout: 30, shoutIn: [0.35, 0.8], radio: 90, radioIn: [1, 3.5], lose: 8, wary: 60,
     fire: {
       tokens: { easy: 2, normal: 3, hard: 3 }, close: 8, hold: 3.5, rest: [0.8, 1.5], dmg: 0.62,
       heat: 0.45, miss: 0.3, from: 0.5,   // how fast their aim settles on you once they fire (a second), below which every round goes past, and what part of his best a man starts from
@@ -46,7 +46,7 @@
       corsa: { d: [6, 12, 20], burst: [2, 3], pause: [0.6, 1.1], gap: 0.24 }, bastion: { d: [6, 13, 24], burst: [1, 2], pause: [0.8, 1.3], gap: 0.6 }, longreach: { d: [15, 45, 90], burst: [1, 1], pause: [2.6, 3.6] }
     },
     // bold: nobody has shot at them for a while: hidden this much of the time, out this much longer, and a burst more
-    cover: { far: 24, flank: 30, keep: [9, 17], hide: [1, 2.4], out: [1.7, 2.9], near: 5, bold: { after: 2.5, hide: 0.4, out: 1.5, bursts: 1 } },
+    cover: { far: 24, flank: 30, keep: [9, 17], hide: [1, 2.4], out: [1.7, 2.9], near: 5, apart: 5, bold: { after: 2.5, hide: 0.4, out: 1.5, bursts: 1 } },
     run: 4.4, rush: 5.3, push: 2.9, step: 2.5,
     supp: { near: 1.2, add: 0.35, fall: 0.5, duck: 0.6 },
     nade: { range: [8, 26], camp: 5, wait: [13, 22], flee: 6 },
@@ -65,6 +65,8 @@
   // how good a shot he is from d metres: his best up close, half of it at the far end of what his gun is for, less beyond
   function atRange(gun, d) { var a = gun.d[1] * 0.6, b = gun.d[2]; return d <= a ? 1 : d <= b ? 1 - 0.5 * (d - a) / (b - a) : Math.max(0.16, 0.5 - 0.4 * (d - b) / b); }
   function gunOf(g) { return TN.guns[g.weapon] || TN.guns.tern; }
+  // how many may shoot at you at once; a mission may ask for fewer (def.shooters), except on Hard
+  function shooters() { var n = TN.fire.tokens[level()], m = RP.G.mission && RP.G.mission.def.shooters; return m && level() !== 'hard' ? Math.min(n, m) : n; }
   function level() { return RP.settings.difficulty === 'hard' || RP.settings.difficulty === 'easy' ? RP.settings.difficulty : 'normal'; }
 
   // ==================================================================================== what the squad knows
@@ -151,17 +153,17 @@
   }
   // a fight some way off: he looks up, runs to it, and is in it once he is near or sees you. (So the men of a place come as they can get
   // there, not all in one moment.)
-  function hurry(g, at) {
+  function hurry(g, at, line) {
     if (g.sus && g.sus.mode === 'run') { g.sus.x = at.x; g.sus.y = at.y; g.sus.z = at.z; return; }
     alarm(g, rnd(1.2, 2.2)); release(g); g.state = 'suspicious'; g.path = null; g.gaze = 0; g.stuckT = 0; g.aware = Math.max(g.aware, 0.5);
-    g.sus = { mode: 'run', x: at.x, y: at.y, z: at.z, t: rnd(0.6, 1.5) }; RP.emit('suspicious', g); if (Math.random() < 0.5) say(g, 'shots');
+    g.sus = { mode: 'run', x: at.x, y: at.y, z: at.z, t: rnd(0.6, 1.5) }; RP.emit('suspicious', g); if (line || Math.random() < 0.5) say(g, line || 'shots');
   }
   // one who may not leave his charges (the party on the villa's terrace): gun up, he watches that way from where he is until the fight
   // comes near him
-  function watch(g, at) {
+  function watch(g, at, line) {
     if (g.sus && g.sus.mode === 'watch') { g.sus.t = Math.max(g.sus.t, 9); return; }
     alarm(g, rnd(1.2, 2.2)); release(g); g.state = 'suspicious'; g.path = null; g.gaze = 0; g.stuckT = 0; g.wary = RP.G.time + 90;
-    g.sus = { mode: 'watch', x: at.x, y: at.y, z: at.z, t: 14 }; RP.emit('suspicious', g); say(g, 'shots');
+    g.sus = { mode: 'watch', x: at.x, y: at.y, z: at.z, t: 14 }; RP.emit('suspicious', g); say(g, line || 'shots');
   }
   // the player's rounds going past, or landing by him (combat.js calls this for each): L, how far the round went
   AI.nearMiss = function (o, d, L) {
@@ -205,6 +207,16 @@
       if (o.holds && !o.sees && o.pos.distanceTo(SQ.pos) > TN.hear.join) return watch(o, SQ.pos);
       rouse(o, o.ty.react * RP.diff().react * 0.5 + rnd(0.3, 0.8)); alarm(o, TN.call + rnd(0.5, 1.2));
     });
+  }
+  // the alarm goes out over the radio: within a few seconds everyone in the place knows of it. (They used to go on standing there, a comrade
+  // running off beside them, when a wall or two had kept the shots from their ears.)
+  RP.on('alert', function (l) {
+    var was = SQ.lvl || 0, at = RP.Alert.searchCentre || SQ.pos; SQ.lvl = l; if (!l || was) return;
+    RP.G.guards.forEach(function (o) { if (o.alive && !o.down && flat(o.pos, at) < TN.radio) o.toldT = rng(TN.radioIn); });
+  });
+  function told(g) {
+    if (!CALM[g.state] || (g.sus && !{ wonder: 1, go: 1, look: 1 }[g.sus.mode])) return;
+    if (SQ.on && !g.ty.stay && !g.holds) hurry(g, SQ.pos, 'going'); else watch(g, RP.Alert.searchCentre || SQ.pos, 'post');
   }
   // missions, cars and reinforcements put a man straight into the fight with this
   AI.alertGuard = function (g, pos, direct) {
@@ -275,7 +287,7 @@
     } else if (s.mode === 'kneel') {
       // beside a man on the ground: a moment to see he is out, then he calls it in and the search starts from here
       halt(g, dt); faceTo(g, s, dt, 4); g.crouch = 1; g.actor._up = 'holdRifle';
-      if (s.t <= 0) { g.crouch = 0; say(g, 'callin'); if (RP.Alert.level === 0) RP.Alert.set(1, g); var at = { x: s.x, y: s.y, z: s.z }; RP.G.guards.forEach(function (o) { if (o.alive && !o.down && o.state !== 'combat' && o.pos.distanceTo(g.pos) < TN.shout) searchFrom(o, at, 18); }); }
+      if (s.t <= 0) { g.crouch = 0; say(g, 'callin'); var at = { x: s.x, y: s.y, z: s.z }; if (RP.Alert.level === 0) { RP.Alert.searchCentre = new T.Vector3(s.x, s.y, s.z); RP.Alert.set(1, g); } RP.G.guards.forEach(function (o) { if (o.alive && !o.down && o.state !== 'combat' && o.pos.distanceTo(g.pos) < TN.shout) searchFrom(o, at, 18); }); }
     } else {
       peer(g, s, dt);
       if (s.t <= 0) { settle(g); g.wary = Math.max(g.wary || 0, RP.G.time + 25); if (Math.random() < 0.7) say(g, 'calm'); }
@@ -286,7 +298,7 @@
     var B = TN.body;
     for (var i = 0; i < RP.G.guards.length; i++) {
       var b = RP.G.guards[i]; if (b.alive || b.found || b.ghost || b === g || !(b.state === 'dead' || b.state === 'ko') || RP.G.time - b.downAt < 1.6) continue;
-      var d = b.pos.distanceTo(g.pos); if (d > B.range || Math.abs(b.pos.y - g.pos.y) > 5) continue;
+      var d = b.pos.distanceTo(g.pos); if (d > B.range * (RP.G.night ? B.night : 1) || Math.abs(b.pos.y - g.pos.y) > 5) continue;
       var at = b.actor.pelvis(_v); if (Math.abs(M.wrap(Math.atan2(at.x - g.pos.x, at.z - g.pos.z) - g.yaw - (g.gaze || 0))) / D2R > g.ty.fov / 2 && d > 2) continue;
       if (!W.los(g.pos.x, g.pos.y + 1.6, g.pos.z, at.x, at.y + 0.18, at.z)) continue;
       g.bodyT = (g.bodyT || 0) + per; if (g.bodyT < 0.25 + d * 0.05) return;    // further off it takes longer to see what that is
@@ -334,11 +346,11 @@
   AI.release = release;
   function takeToken(g) {
     if (g.token) return true;
-    var now = RP.G.time, max = TN.fire.tokens[level()]; if (SQ.brawl) max = 1;
+    var now = RP.G.time, max = shooters(); if (SQ.brawl) max = 1;
     if (SQ.tok < max && now >= (g.tokRest || 0) || g.close && !SQ.brawl) { g.token = true; g.tokT = now; SQ.tok++; return true; }
     SQ.asked = now; return false;
   }
-  function freeToken(g) { return g.token || g.close || (SQ.tok < TN.fire.tokens[level()] && RP.G.time >= (g.tokRest || 0)); }
+  function freeToken(g) { return g.token || g.close || (SQ.tok < shooters() && RP.G.time >= (g.tokRest || 0)); }
   function squad(p, dt) {
     var now = RP.G.time, i, g, any = false, near = 1e9;
     // their aim settles on you from the first round on, while anybody sees you, and is lost when nobody has for a moment
@@ -392,7 +404,7 @@
       if (flanker) { var a = Math.abs(M.wrap(Math.atan2(-vx, -vz) - SQ.ax)); s += a > 0.85 && a < 2.4 ? 2.6 : a > 0.5 ? 1 : 0; }
       if (hurt) s += Math.min(14, d) * 0.14;
       if (_top.length === 7 && s <= _top[6].s) continue;
-      var close = false; for (k = 0; k < SQ.men.length && !close; k++) { var o = SQ.men[k]; if (o === g || !o.spot) continue; var od = Math.hypot(o.spot.hx - c.x, o.spot.hz - c.z); if (od < 1.6) close = true; else if (od < 4) s -= 0.5; }
+      var close = false; for (k = 0; k < SQ.men.length && !close; k++) { var o = SQ.men[k]; if (o === g || !o.spot) continue; var od = Math.hypot(o.spot.hx - c.x, o.spot.hz - c.z); if (od < 1.6) close = true; else if (od < TN.cover.apart) s -= 0.4 + (TN.cover.apart - od) * 0.32; }   // (a bunch of men behind one crate is one grenade's work)
       if (close) continue;
       for (k = _top.length; k > 0 && _top[k - 1].s < s; k--); _top.splice(k, 0, { s: s, c: c }); if (_top.length > 7) _top.length = 7;
     }
@@ -417,6 +429,23 @@
     if (W.los(K.x, K.y + 1.5, K.z, hx, c.y + 1.2, hz) || W.blocked(px, c.y + 0.1, pz, 0.3, 1.5)) return null;
     if (Math.abs(W.ground(px, pz, c.y + 0.5, 0.9).y - c.y) > 0.45 || !W.los(px, c.y + 1.5, pz, K.x, K.y + 1.2, K.z)) return null;
     return { pt: c, low: false, hx: hx, hz: hz, px: px, pz: pz, y: c.y, kx: K.x, kz: K.z };
+  }
+  // is he where they think you are? (With a wall between you he isn't: two of them used to stand at the foot of it for a minute, a step away)
+  function there(g, r) { var K = SQ.pos; return flat(g.pos, K) < r && Math.abs(K.y - g.pos.y) < 1.6 && W.los(g.pos.x, g.pos.y + 1, g.pos.z, K.x, K.y + 1, K.z); }
+  // a step away and no way through: over a wall, or a long way round
+  function cutOff(g) {
+    var K = SQ.pos, way = W.path(g.pos.x, g.pos.z, K.x, K.z, 1500, g.pos.y), len = 0; if (!way || !way.length) return true;
+    for (var i = 1; i < way.length; i++) len += flat(way[i], way[i - 1]); return len > 8 || flat(way[way.length - 1], K) > 1.2;
+  }
+  function stakeOut(g) {
+    var K = SQ.pos, best = null, bs = 1e9;
+    for (var r = 5; r < 10; r += 2) for (var i = 0; i < 12; i++) {
+      var a = (i + r * 0.1) / 12 * Math.PI * 2, x = K.x + Math.sin(a) * r, z = K.z + Math.cos(a) * r, at = W.navOk(x, z) && W.standAt(x, z); if (!at || Math.abs(at.y - g.pos.y) > 1.5) continue;
+      var c = Math.hypot(x - g.pos.x, z - g.pos.z); if (c > bs || c > 14 || !W.los(x, at.y + 1.5, z, K.x, K.y + 1.7, K.z)) continue;
+      if (SQ.men.some(function (o) { return o !== g && (o.act === 'stake' && o.stake && Math.hypot(o.stake.x - x, o.stake.z - z) < 2.5 || Math.hypot(o.pos.x - x, o.pos.z - z) < 1.2); })) continue;
+      bs = c; best = { x: x, z: z, kx: K.x, kz: K.z };
+    }
+    return best;
   }
   function act(g, name) { g.act = name; g.actT = 0; g.stuckT = 0; }
   // what next: a place to fight from if there is one, else on toward you, or stand and fire
@@ -545,7 +574,7 @@
     open: function (g, p, dt, dP) {
       if (g.coverT <= 0) { choose(g); if (g.act !== 'open') return; }
       if (reloading(g, dt, false)) { side(g, p, dt, 1.6, -0.4); return; }
-      if (!g.sees) { if (g.actT > 0.8 && flat(g.pos, SQ.pos) > 2.5) return act(g, 'advance'); halt(g, dt); faceTo(g, SQ.pos, dt, 6); return; }
+      if (!g.sees) { if (g.actT > 0.8 && !there(g, 2.5)) return act(g, 'advance'); halt(g, dt); faceTo(g, SQ.pos, dt, 6); return; }
       var firing = takeToken(g); if (firing) trigger(g, p, dP);
       if (firing && g.burst > 0) { halt(g, dt, 12); faceTo(g, p.pos, dt, 9); } else side(g, p, dt, 1.5, dP < gunOf(g).d[0] ? -0.7 : dP > gunOf(g).d[1] ? 0.6 : 0);
     },
@@ -554,8 +583,16 @@
       if (g.sees) { act(g, 'open'); g.coverT = Math.min(g.coverT, 0.25); return; }
       if (g.coverT <= 0) { choose(g); if (g.act !== 'advance') return; }
       var d = flat(g.pos, SQ.pos), far = d > 16; g.running = true; g.actor._up = far ? 'sprintRifle' : 'holdRifle';
-      if (d < 2.2) { g.running = false; halt(g, dt); g.actor._up = 'aimIdle'; g.yaw += dt * 1.4; return; }
+      if (d < 3.5 && !there(g, 4) && !(g.stakeT > RP.G.time)) { g.stakeT = RP.G.time + 1.5; if (cutOff(g) && (g.stake = stakeOut(g))) { g.path = null; return act(g, 'stake'); } }
+      if (d < 2.2 && there(g, 2.2)) { g.running = false; halt(g, dt); g.actor._up = 'aimIdle'; g.yaw += dt * 1.4; return; }
       walk(g, SQ.pos.x, SQ.pos.z, far ? TN.rush : 3.4, dt); if (g.stuckT > 2) { g.stuckT = 0; g.path = null; act(g, 'open'); g.coverT = 0.3; }
+    },
+    // a wall between you: he has backed off to where he will see a head come up over it, and waits there with the gun raised
+    stake: function (g, p, dt) {
+      var s = g.stake;
+      if (g.sees || !s || g.actT > 9 || g.coverT < -12 || Math.hypot(SQ.pos.x - s.kx, SQ.pos.z - s.kz) > 2.5) { g.stake = null; g.stakeT = RP.G.time + 5; act(g, g.sees ? 'open' : 'advance'); g.coverT = rnd(0.6, 1.2); return; }
+      g.actor._up = 'aimIdle'; if (reloading(g, dt, true)) return;
+      if (Math.hypot(s.x - g.pos.x, s.z - g.pos.z) > 0.5 && g.stuckT < 1) walk(g, s.x, s.z, 2.4, dt, SQ.pos); else { halt(g, dt); faceTo(g, SQ.pos, dt, 6); }
     },
     // comes at you, firing as he walks
     push: function (g, p, dt, dP) {
@@ -568,8 +605,15 @@
   };
   // a step to one side, and nearer (+) or back (-)
   function side(g, p, dt, speed, ahead) {
-    g.strafeT -= dt; if (g.strafeT <= 0 || g.stuckT > 0.5) { g.strafeDir = g.stuckT > 0.5 ? -(g.strafeDir || 1) : Math.random() < 0.5 ? 1 : -1; g.strafeT = rnd(1, 2.4); g.stuckT = 0; }
     var K = g.sees ? p.pos : SQ.pos, dx = K.x - g.pos.x, dz = K.z - g.pos.z, d = Math.hypot(dx, dz) || 1; dx /= d; dz /= d;
+    g.strafeT -= dt;
+    if (g.strafeT <= 0 || g.stuckT > 0.5) {
+      g.strafeDir = g.stuckT > 0.5 ? -(g.strafeDir || 1) : Math.random() < 0.5 ? 1 : -1; g.strafeT = rnd(1, 2.4);
+      if (!(g.stuckT > 0.5)) for (var i = 0, near = TN.cover.apart; i < SQ.men.length; i++) {   // away from whoever stands closest, so they spread out
+        var o = SQ.men[i], ox = o.pos.x - g.pos.x, oz = o.pos.z - g.pos.z, od = Math.hypot(ox, oz); if (o !== g && od < near) { near = od; g.strafeDir = oz * dx - ox * dz > 0 ? -1 : 1; }
+      }
+      g.stuckT = 0;
+    }
     var mx = -dz * g.strafeDir + dx * ahead, mz = dx * g.strafeDir + dz * ahead, L = Math.hypot(mx, mz) || 1; mx /= L; mz /= L;
     if (!W.navOk(g.pos.x + mx * 0.9, g.pos.z + mz * 0.9)) { g.strafeDir = -g.strafeDir; halt(g, dt); } else moveBody(g, mx, mz, speed, dt, false);   // (not off the edge of a quay or a terrace)
     faceTo(g, K, dt, 8);
@@ -761,6 +805,8 @@
     RP.G.guards.forEach(function (o) {
       if (o === g || !o.alive || o.down) return; var d = o.pos.distanceTo(g.pos); if (d > 34) return;
       if (!witness(o, g, d)) { if (!quiet && d < 22 && o.state === 'combat' && Math.random() < 0.3) say(o, 'down'); return; }
+      // from further off a calm man isn't sure what he saw: he comes to look, and finds him
+      if (d > TN.body.sure && CALM[o.state] && !(o.wary > RP.G.time)) { o.aware = Math.max(o.aware, 0.8); notice(o, g.pos, 0.8, true); return; }
       g.found = true; if (o.state !== 'combat') { guess(p.pos, Math.min(6, flat(p.pos, o.pos) * 0.2)); rouse(o, o.ty.react * RP.diff().react * 0.8 + rnd(0, 0.3)); alarm(o, TN.call); say(o, 'down'); } else if (Math.random() < 0.35) say(o, 'down');
     });
   };
@@ -811,6 +857,7 @@
         if (g.act === 'hide') { parts(p); g.exposed = g.sees && W.los(_hd.x, _hd.y, _hd.z, g.pos.x, g.pos.y + (g.spot && g.spot.low ? 0.6 : 1.1), g.pos.z); }
       }
       if (g.shoutT > 0 && (g.shoutT -= dt) <= 0) shout(g);
+      if (g.toldT > 0 && (g.toldT -= dt) <= 0) told(g);
       if (g.callT > 0) { if (RP.Alert.level > 0) { g.callT = 0; g.react = Math.min(g.react, 0.4); } else if (!(g.stagger > 0) && p.alive && (g.callT -= dt) <= 0) { g.callT = 0; say(g, 'callin'); RP.Alert.spotted(g); g.shoutT = 0.25; } }
       // too long with the right to fire while others wait for it
       if (g.token && (g.state !== 'combat' || (now - g.tokT > TN.fire.hold && now - SQ.asked < 0.5 && g.burst <= 0))) dropToken(g);

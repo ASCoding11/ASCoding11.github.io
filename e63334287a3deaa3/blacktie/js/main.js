@@ -41,7 +41,7 @@
     var mm = G.mission;
     for (var k in m) if (typeof m[k] !== 'function' && !(k in mm)) mm[k] = m[k];
     // a checkpoint belongs to one run of one mission: a fresh start forgets it, a retry takes back what was true there
-    if (!fromStep) { Run.cp = 0; Run.cpPos = null; Run.cpS = null; Run.cpKit = null; }
+    if (!fromStep) { Run.cp = 0; Run.cpPos = null; Run.cpS = null; Run.cpKit = null; if (Run.falls.at !== id + ':0') Run.falls = { at: '', n: 0 }; }
     var was = fromStep ? Run.cpS : null;
     G.time = was ? was.time : 0; G.scale = 1; G.night = !!m.night; G.hitstop = 0; G.over = false;
     R.setAtmos(m.atmos);
@@ -55,6 +55,7 @@
     RP.Cam.reset(p);
     RP.Alert.reset(m.alert);
     m.setup(mm);
+    G.guards.forEach(function (g, i) { g.no = i; });   // (the men the mission posts: a checkpoint remembers which of them are down)
     if (was) { p.kills = was.kills; p.shots = was.shots; p.hits = was.hits; if (was.unseen != null) mm.unseen = was.unseen; }
     // cars and a launch to take (map data: RP.map.vehicles = [[type, x, z, yaw], ...]; a mission can add its own)
     ((RP.map && RP.map.vehicles) || [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, -Math.PI / 2], ['boat', 30, 52, Math.PI / 2]]).concat(m.vehicles || []).forEach(function (v) { RP.Vehicles.spawn(v[0], v[1], v[2], v[3], v[4]); });
@@ -66,7 +67,9 @@
       for (var i = 0; i < fromStep; i++) if (m.steps[i].enter) m.steps[i].enter(mm);
       if (Run.cpPos) { p.pos.copy(Run.cpPos); p.yaw = Run.cpYaw; RP.Cam.reset(p); }
       // guards spawned by earlier waves are gone at a checkpoint
-      if (mm.waveGuards) mm.waveGuards.forEach(function (list, wi) { if (wi < fromStep - 1) list.forEach(function (g) { g.hp = 0; g.alive = false; g.actor.root.visible = false; g.ghost = true; }); });
+      if (mm.waveGuards) mm.waveGuards.forEach(function (list, wi) { if (wi < fromStep - 1) list.forEach(gone); });
+      // and so are the posted ones you had dealt with, and the groups that had come for you
+      if (was && was.down) { G.guards.forEach(function (g) { if (g.no != null && was.down.indexOf(g.no) >= 0) gone(g); }); RP.Alert.groups = was.groups || 0; }
     }
     enterStep(mm);
     if (!fromStep) RP.HUD.card(m.free ? 'Free roam' : m.job ? 'Job' : RP.t('Mission {n}', { n: m.num }), m.title, m.where, 5.5);
@@ -76,11 +79,18 @@
     showScreen(null);
     if (!RP.test) lockPointer();
   };
+  function gone(g) { g.hp = 0; g.alive = false; g.actor.root.visible = false; g.ghost = true; }
+  // who is down at a checkpoint: of the posted men (by number), and how many of the mission's named groups are used up
+  function losses() {
+    var out = { down: [], groups: RP.Alert.groups || 0 };
+    G.guards.forEach(function (g) { if (g.no != null) { if (!g.alive) out.down.push(g.no); } else if (g.alive && g.group != null) out.groups = Math.min(out.groups, g.group); });
+    return out;
+  }
   function enterStep(mm) {
     var s = mm.def.steps[mm.step]; if (!s) return;
     RP.HUD.objective(s.text, s.sub);
     G.objPos = s.at ? new T.Vector3(s.at.x, s.at.y || 0, s.at.z) : null;
-    if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, eased: RP.Locker ? RP.Locker.eased() : true }; Run.cpKit = { armour: G.player.armour, mods: {} }; for (var w in G.player.inv) if (G.player.inv[w].mods) Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods); if (mm.step > 0) RP.emit('toast', 'Checkpoint'); if (G.running) keep(); }
+    if (s.checkpoint) { var lost = losses(); Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, down: lost.down, groups: lost.groups, eased: RP.Locker ? RP.Locker.eased() : true }; Run.cpKit = { armour: G.player.armour, mods: {} }; for (var w in G.player.inv) if (G.player.inv[w].mods) Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods); if (mm.step > 0) RP.emit('toast', 'Checkpoint'); if (G.running) keep(); }
     if (s.enter) s.enter(mm);
     if (mm.step > 0) RP.Audio.ui('objective');
   }
@@ -128,10 +138,14 @@
     if (Run.interact && p.pos.distanceTo(Run.interact.p) < Run.interact.r) { var f = Run.interact.fn; Run.interact = null; f(); }
   });
   RP.on('guardDown', function (g, info) { if (info && info.takedown) Run.stats.takedowns++; });
-  RP.on('playerDead', function () { RP.after(2.6, function () { finish(false); }); });
+  // Quiet help on Easy and Normal: fall at the same checkpoint again and again, and their hits hurt a little less each
+  // time. Not in a job, whose medals are the same for everyone
+  Run.falls = { at: '', n: 0 };
+  Run.mercy = function () { var m = G.mission; return !m || m.def.job || RP.settings.difficulty === 'hard' || Run.falls.at !== m.id + ':' + (Run.cp || 0) ? 1 : 1 - 0.12 * Math.min(4, Run.falls.n); };
+  RP.on('playerDead', function () { var at = G.mission.id + ':' + (Run.cp || 0); Run.falls = { at: at, n: Run.falls.at === at ? Run.falls.n + 1 : 1 }; RP.after(2.6, function () { finish(false); }); });
   function finish(won) {
     if (G.over) return;
-    G.over = true; if (won) forget();
+    G.over = true; if (won) { forget(); Run.falls = { at: '', n: 0 }; }
     var mm = G.mission, d = mm.def;
     if (won) {
       var rec = record(d, d.job ? d.score(mm) : Math.round(G.time));

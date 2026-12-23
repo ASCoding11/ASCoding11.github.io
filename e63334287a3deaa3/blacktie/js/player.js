@@ -861,7 +861,7 @@
   function takeDamage(p, amt, info) {
     if (!p.alive || p.godT > 0) return;
     if (p.state === 'roll' && info && info.bullet) amt *= 0.5;   // rolling is harder to hit cleanly
-    if (info && info.from && info.from !== p && !info.fall) amt *= RP.diff().dmgTaken;
+    if (info && info.from && info.from !== p && !info.fall) amt *= RP.diff().dmgTaken * RP.Run.mercy();
     // a melee attack during a dodge misses and opens a counter
     if (info && info.melee && p.state === 'dodge') { p.countered = true; p.counterT = 0.9; RP.emit('callout', 'Counter'); return; }
     if (p.armour > 0 && info && info.region === 'torso' && !info.fall) { var ab = Math.min(p.armour, amt * 0.66); p.armour -= ab; amt -= ab; }

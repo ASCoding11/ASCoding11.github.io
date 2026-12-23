@@ -403,11 +403,12 @@
       // vaults, stores in the others; south of it onto the lane of shops, then along the alley that climbs behind it
       var al = ROADS[16].pts, sy = function (x) { for (var q = 0; q < al.length - 2 && x > al[q + 1][0]; ) q++; return M.lerp(al[q][2], al[q + 1][2], M.clamp((x - al[q][0]) / (al[q + 1][0] - al[q][0]), 0, 1)); };
       var N = [26.3, -46.4], NE = [26.3, -29.8], g = 4.95, F, cr = C('#e6dfd1');
-      K.terraceFront([N, NE], yT, [{ g: g, n: 4, arch: ['gate', 'shop', 'shop', 'gate'], w: 2.4, h: 3.5, col: C('#4a5b48'), lamps: true }]);
-      K.terraceFront([[26.3, -10.2], [26.3, -5.9], [48.6, -5.9]], yT, [{ g: g, n: 1 }, { g: function (d) { return sy(26.3 + d); }, n: 5, arch: [null, 'blind', 'blind'], w: 2.4, h: 3.3, lamps: true }]);
+      // (its north end too, as far as the ground falls away beside it: without that wall one could walk off the edge and in under the paving)
+      K.terraceFront([[32.6, -46.4], N, NE], yT, [{ g: function (d) { return Math.min(W.terrainH(32.6 - d, -46.7), W.terrainH(32.6 - d, -46.2)) - 0.2; }, n: 2 }, { g: g, n: 4, arch: ['gate', 'shop', 'shop', 'gate'], w: 2.4, h: 3.5, col: C('#4a5b48'), lamps: true }]);
+      K.terraceFront([[26.3, -10.2], [26.3, -5.9], [52.6, -5.9]], yT, [{ g: g, n: 1 }, { g: function (d) { return Math.min(sy(26.3 + d), 12.2); }, n: 6, arch: [null, 'blind', 'blind'], w: 2.4, h: 3.3, lamps: true }]);
       K.retain([15, -46.3, g], [26.2, -46.3, g], 0, -1, 0, 3, true);
-      [[26.5, (N[1] + NE[1]) / 2, 0.56, 16.6], [26.5, -8.05, 0.56, 4.5], [37.4, -6.1, 22.4, 0.56]].forEach(function (q) { B.box('dressed', q[0], yT - 0.12, q[1], q[2], 0.15, q[3], 0, { col: cr, uvs: 2, ao: 0, cls: 'shell', bottom: true }); });
-      K.balustrade(26.52, -46.2, 26.52, -30.1, yT + 0.03, { noCover: true }); K.balustrade(26.52, -9.9, 26.52, -6.1, yT + 0.03, { noCover: true }); K.balustrade(26.9, -6.1, 47.9, -6.1, yT + 0.03, { noCover: true });
+      [[26.5, (N[1] + NE[1]) / 2, 0.56, 16.6], [26.5, -8.05, 0.56, 4.5], [39.4, -6.1, 26.4, 0.56], [29.75, -46.2, 6.5, 0.56]].forEach(function (q) { B.box('dressed', q[0], yT - 0.12, q[1], q[2], 0.15, q[3], 0, { col: cr, uvs: 2, ao: 0, cls: 'shell', bottom: true }); });
+      K.balustrade(26.52, -46.2, 26.52, -30.1, yT + 0.03, { noCover: true }); K.balustrade(26.52, -9.9, 26.52, -6.1, yT + 0.03, { noCover: true }); K.balustrade(26.9, -6.1, 51.2, -6.1, yT + 0.03, { noCover: true }); K.balustrade(26.9, -46.2, 31.9, -46.2, yT + 0.03, { noCover: true });
       // doors under the stair, a spout at the end of the lane
       F = K.faceFrame((sx0 + sx1) / 2, z1 + 0.8, 1, 0, 0, 0, 0, 1); F.fyaw = 0; K.stoneArch(F, 3.4, g, 2.0, 3.2, 'gate'); K.stoneArch(F, -0.7, g, 1.6, 2.4, 'gate'); K.wallLamp(F, 1.45, g + 1.9);
       F = K.faceFrame((sx0 + sx1) / 2, z0 - 0.8, 1, 0, 0, 0, 0, -1); F.fyaw = Math.PI; K.stoneArch(F, -3.4, g, 2.0, 3.2, 'gate', { col: C('#4a5b48') }); K.wallLamp(F, -1.4, g + 1.9);

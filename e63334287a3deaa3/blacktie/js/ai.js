@@ -30,6 +30,8 @@
     see: ['Who is that over there?', 'You there! Stay where you are.', 'Somebody by the {p}...'],
     hear: ['Did you hear that?', 'Something by the {p}...', 'Who\'s there?'],
     shots: ['Shots fired!', 'Somebody\'s shooting at us!', 'Where did that come from?'],
+    going: ['Copy, on my way!', 'Hold on, I\'m coming!'],
+    post: ['Copy. Watching this side.', 'Understood. Nobody gets past me.'],
     check: ['Going to take a look.', 'I\'ll check it out.', 'Hold on. Something moved.'],
     calm: ['Must have been nothing.', 'All quiet. Back to it.', 'Just the wind.'],
     lost: ['Lost visual.', 'Where did they go?', 'Spread out, find them.'],
@@ -292,7 +294,7 @@
   var AL = RP.Alert = { level: 0, prog: 0, seenT: -99, searchCentre: null, searchR: 0, coolT: 0, reinf: [], spawned: 0, enabled: true };
   AL.reset = function (enabled) { AL.level = AL.floor = 0;   // (floor: a chase keeps the alert up, and nobody on the radio says it is over)
     AL.prog = 0; AL.seenT = -99; AL.searchCentre = null; AL.searchR = 0; AL.spawned = AL.groups = 0; AL.enabled = enabled !== false; AL.reinfT = 0; RP.Audio.alarm(false); RP.emit('alert', 0); };
-  AL.spotted = function (g) { if (!AL.enabled) return; if (AL.level === 0) set(1, g); AL.seen(RP.G.player.pos); };
+  AL.spotted = function (g) { if (!AL.enabled) return; AL.seen(RP.G.player.pos); if (AL.level === 0) set(1, g); };
   AL.seen = function (pos) { AL.seenT = RP.G.time; AL.searchCentre = pos.clone(); };
   AL.event = function (kind) { if (!AL.enabled || AL.level === 0) return;   // (nobody knows yet: a kill nobody noticed raises nothing)
     AL.prog += kind === 'kill' ? 1 : 0.25; check(); };
@@ -346,7 +348,7 @@
     var team = groups() ? groups()[AL.groups] : level <= 1 ? ['sentry', 'sentry'] : level === 2 ? ['sentry', 'enforcer'] : level === 3 ? ['enforcer', 'shotgunner', 'enforcer'] : level === 4 ? ['elite', 'enforcer', 'elite'] : ['elite', 'gunner', 'elite', 'elite'];
     team.forEach(function (t, i) {
       var g = AI.spawnGuard(t, { x: s.x + (i % 2) * 1.5, z: s.z + Math.floor(i / 2) * 1.5, y: s.y, yaw: Math.atan2(p.pos.x - s.x, p.pos.z - s.z) });
-      AI.alertGuard(g, AL.searchCentre || p.pos, false); g.react = 0.5;
+      g.group = AL.groups; AI.alertGuard(g, AL.searchCentre || p.pos, false); g.react = 0.5;
       if (RP.Warm) RP.Warm(g);
     });
     AL.spawned += team.length; AL.groups++;

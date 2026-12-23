@@ -170,6 +170,7 @@
     'There they are!': '¡Ahí está!', 'Found them! By the {p}!': '¡Lo encontré! ¡Hacia {p}!', 'Got eyes on them again!': '¡Ya lo veo otra vez!',
     'Did you hear that?': '¿Oíste eso?', 'Something by the {p}...': 'Algo se movió hacia {p}...', 'Who\'s there?': '¿Quién está ahí?',
     'Shots fired!': '¡Disparos!', 'Somebody\'s shooting at us!': '¡Nos están disparando!', 'Where did that come from?': '¿De dónde vino eso?',
+    'Copy, on my way!': '¡Recibido, voy para allá!', 'Hold on, I\'m coming!': '¡Aguanta, ya voy!', 'Copy. Watching this side.': 'Recibido. Vigilo este lado.', 'Understood. Nobody gets past me.': 'Entendido. De aquí no pasa nadie.',
     'Going to take a look.': 'Voy a echar un vistazo.', 'I\'ll check it out.': 'Voy a ver qué es.', 'Hold on. Something moved.': 'Un momento. Algo se movió.',
     'Must have been nothing.': 'No habrá sido nada.', 'All quiet. Back to it.': 'Todo tranquilo. A lo nuestro.', 'Just the wind.': 'Solo era el viento.',
     'Lost visual.': 'Lo perdí de vista.', 'Where did they go?': '¿Adónde se fue?', 'Spread out, find them.': 'Sepárense y búsquenlo.',
