@@ -305,7 +305,7 @@
       RP.Audio.radio(); RP.emit('sub', 'Radio: ' + RP.t(RADIO[Math.min(RADIO.length - 1, l - 1)], { p: RP.t(placeName(RP.G.player.pos)) }), 3);
       RP.Audio.ui('alert');
       if (l >= 3) RP.Audio.alarm(true);
-      if (!groups()) AL.reinfT = 3 + Math.random() * 3; else if (l === 1 || !AL.groups && AL.reinfT <= 0) AL.reinfT = 20 + Math.random() * 8;   // (named groups are on the road for a while)
+      if (!groups()) AL.reinfT = (RP.G.mission.def.free ? 9 : 3) + Math.random() * 4; else if (l === 1 || !AL.groups && AL.reinfT <= 0) AL.reinfT = 20 + Math.random() * 8;   // (named groups are on the road for a while)
     } else {
       RP.Audio.radio(); RP.emit('sub', 'Radio: ' + RADIO_DOWN[Math.min(RADIO_DOWN.length - 1, Math.max(0, 2 - l))], 3);
       if (l < 3) RP.Audio.alarm(false);
@@ -316,8 +316,9 @@
   // a mission can name the groups that may come (reinforce: [['sentry', 'sentry'], …]), and those are all there are
   function groups() { var r = RP.G.mission && RP.G.mission.reinforce; return Array.isArray(r) ? r : null; }
   function most() { var r = groups(); return r ? r.length : RP.G.mission.reinforce === false ? 0 : 99; }
-  var NEED = [0, 2, 5, 9, 14];   // progress (kills, plus a little per few seconds of fighting) to reach tiers 2..5
-  function check() { for (var l = 4; l >= 1; l--) if (AL.prog >= NEED[l] && AL.level < l + 1) { set(l + 1); break; } }
+  // progress (kills, plus a little per few seconds of fighting) to reach tiers 2..5; free roam climbs more slowly
+  function need(l) { return (RP.G.mission && RP.G.mission.def.free ? [0, 3, 7, 12, 18] : [0, 2, 5, 9, 14])[l]; }
+  function check() { for (var l = 4; l >= 1; l--) if (AL.prog >= need(l) && AL.level < l + 1) { set(l + 1); break; } }
   AL.step = function (dt) {
     if (!AL.enabled || AL.level === 0) return;
     var p = RP.G.player, since = RP.G.time - AL.seenT;
@@ -330,25 +331,37 @@
     var hot = (AI.squad && AI.squad.on) || RP.G.guards.some(function (g) { return g.alive && g.sees; });
     if (hot) AL.coolT = 0;
     else AL.coolT += dt * (!outside ? 0.6 : AL.level > 1 ? 1.6 : 1);
-    if (AL.coolT > TU.alertCool[AL.level] && AL.level > AL.floor) { AL.coolT = 0; AL.prog = Math.min(AL.prog, NEED[Math.max(0, AL.level - 2)] || 0); set(AL.level - 1); }
+    if (AL.coolT > TU.alertCool[AL.level] && AL.level > AL.floor) { AL.coolT = 0; AL.prog = Math.min(AL.prog, need(Math.max(0, AL.level - 2)) || 0); set(AL.level - 1); }
     // reinforcements by tier
-    AL.reinfT -= dt;
+    AL.reinfT -= dt; var free = RP.G.mission && RP.G.mission.def.free;
     if (AL.reinfT <= 0 && RP.G.mission && AL.groups < most()) {
-      AL.reinfT = groups() ? 32 : 14 - AL.level;
-      var alive = RP.G.guards.filter(function (g) { return g.alive; }).length;
-      var cap = [0, 6, 8, 11, 13, 15][AL.level];
-      if (alive < cap) reinforce(AL.level);
+      AL.reinfT = groups() ? 32 : (free ? 24 : 14) - AL.level;
+      // (free roam has men all over the map: those a street away and not in this fight don't count, or nobody would ever come)
+      var men = RP.G.guards.filter(function (g) { return g.alive; }), cap = (free ? [0, 3, 4, 5, 7, 9] : [0, 6, 8, 11, 13, 15])[AL.level];
+      var here = free ? men.filter(function (g) { return g.state === 'combat' || g.state === 'search' || g.pos.distanceTo(p.pos) < 50; }) : men;
+      if (here.length < cap && men.length < 22) reinforce(AL.level);
     }
   };
+  // n walkable spots round a place that neither you nor the camera can see, a way from each to the place itself
+  function corner(s, n) {
+    var N = W.nav, p = RP.G.player.pos, cam = RP.R.camera.position, out = [], y0 = s.y != null ? s.y : W.ground(s.x, s.z, W.terrainH(s.x, s.z) + 1.4).y;
+    function seen(x, y, z) { return [1.7, 0.8].some(function (h) { return W.los(p.x, p.y + 1.6, p.z, x, y + h, z) || W.los(cam.x, cam.y, cam.z, x, y + h, z); }); }
+    for (var r = 0; r <= 10.5 && out.length < n; r += 1.5) for (var k = 0; k < (r ? 9 : 1) && out.length < n; k++) {
+      var a = k * 0.698 + r, x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r, c = W.navCell(x, z); if (c < 0 || !N.ok[c] || Math.abs(N.h[c] - y0) > 2.5) continue;
+      if (out.some(function (o) { return Math.hypot(o.x - x, o.z - z) < 1.4; }) || seen(x, N.h[c], z) || r > 2 && !W.path(x, z, s.x, s.z, 500, N.h[c])) continue;
+      out.push({ x: x, z: z, y: N.h[c] });
+    }
+    return out.length < n ? null : out;
+  }
   function reinforce(level) {
     var p = RP.G.player, spots = (RP.G.mission && RP.G.mission.spawns) || RP.map.spawns || [];
-    // a spawn point out of the player's sight, 35-80 m away
-    var cands = spots.filter(function (s) { var d = Math.hypot(s.x - p.pos.x, s.z - p.pos.z); return d > 30 && d < 90 && !W.los(p.pos.x, p.pos.y + 1.6, p.pos.z, s.x, (s.y || W.terrainH(s.x, s.z)) + 1.6, s.z); });
-    if (!cands.length) return;
-    var s = cands[Math.floor(Math.random() * cands.length)];
+    // a place 30-90 m away with room for them all round a corner: nobody is seen to appear
     var team = groups() ? groups()[AL.groups] : level <= 1 ? ['sentry', 'sentry'] : level === 2 ? ['sentry', 'enforcer'] : level === 3 ? ['enforcer', 'shotgunner', 'enforcer'] : level === 4 ? ['elite', 'enforcer', 'elite'] : ['elite', 'gunner', 'elite', 'elite'];
+    var cands = spots.filter(function (s) { var d = Math.hypot(s.x - p.pos.x, s.z - p.pos.z); return d > 30 && d < 90; }), at = null;
+    while (cands.length && !at) at = corner(cands.splice(Math.floor(Math.random() * cands.length), 1)[0], team.length);
+    if (!at) { AL.reinfT = 3; return; }
     team.forEach(function (t, i) {
-      var g = AI.spawnGuard(t, { x: s.x + (i % 2) * 1.5, z: s.z + Math.floor(i / 2) * 1.5, y: s.y, yaw: Math.atan2(p.pos.x - s.x, p.pos.z - s.z) });
+      var g = AI.spawnGuard(t, { x: at[i].x, z: at[i].z, y: at[i].y, yaw: Math.atan2(p.pos.x - at[i].x, p.pos.z - at[i].z) });
       g.group = AL.groups; AI.alertGuard(g, AL.searchCentre || p.pos, false); g.react = 0.5;
       if (RP.Warm) RP.Warm(g);
     });

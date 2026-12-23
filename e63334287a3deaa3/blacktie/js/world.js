@@ -322,7 +322,8 @@
           var top = topAt(b, M.clamp(_l.z, -b.hz, b.hz));
           // a paved floor laid over a hollow is stood on too, when there is no room for a person under it (the inner end of the
           // Porta della Marina read as a wall, so nobody could be sent through the gate)
-          if (inside && top > g && (top <= g + 0.45 || b.deck || b.kind === 'floor' && b.y0 < g + 1.7)) { g = top; ramp[j * nx + i] = b.ramp ? b.id + 1 : 0; }
+          // (a hedge is never a floor: where a bank rises to its top a guard's way led over it, and he walked against it)
+          if (inside && top > g && b.kind !== 'hedge' && (top <= g + 0.45 || b.deck || b.kind === 'floor' && b.y0 < g + 1.7)) { g = top; ramp[j * nx + i] = b.ramp ? b.id + 1 : 0; }
         }
       }
       for (k = 0; k < ln; k++) {
@@ -332,7 +333,7 @@
         // (both cell centres 0.5 m from it) still blocks (a balustrade on a whole-metre line used to be invisible)
         if (Math.abs(_l.x) > b.hx + (b.hx < 0.5 ? cell * 0.5 : 0.3) || Math.abs(_l.z) > b.hz + (b.hz < 0.5 ? cell * 0.5 : 0.3)) continue;
         top = topAt(b, M.clamp(_l.z, -b.hz, b.hz));
-        if (top > g + 0.45 && b.y0 < g + 1.7) { wall = true; break; }
+        if (top > g + (b.kind === 'hedge' ? 0.1 : 0.45) && b.y0 < g + 1.7) { wall = true; break; }
       }
       h[j * nx + i] = g;
       ok[j * nx + i] = wall || g < W.water + 0.05 ? 0 : 1;
