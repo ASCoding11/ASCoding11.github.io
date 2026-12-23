@@ -1,0 +1,47 @@
+list: y_sc_notanimal
+# Name a living thing that isn't an animal
+
+[said]
+tree
+flower
+grass
+--- 3
+plant
+mushroom
+bacteria
+cactus
+rose
+bush
+moss
+--- 10
+fungus
+seaweed
+germs
+algae
+oak tree
+sunflower
+vegetables
+fruit
+mold
+fern
+leaf
+tulip
+pine tree
+dandelion
+daisy
+vine
+palm tree
+tomato plant
+carrot
+apple tree
+--- 30
+
+[gem]
+yeast
+Venus flytrap
+amoeba
+lichen
+kelp
+slime mold
+bamboo
+plankton

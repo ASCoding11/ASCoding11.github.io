@@ -1,0 +1,47 @@
+list: y_nightsounds
+# Name an animal you might hear at night
+
+[said]
+Owl
+Cricket
+Dog
+--- 3
+Wolf
+Coyote
+Frog
+Cat
+Bat
+Raccoon
+Mosquito
+--- 10
+Fox
+Mouse
+Bird
+Cicada
+Bullfrog
+Rat
+Toad
+Bear
+Hyena
+Deer
+Lion
+Possum
+Great horned owl
+Katydid
+Tree frog
+Skunk
+Fly
+Horse
+Hamster
+Bug
+--- 30
+
+[gem]
+Whip-poor-will
+Loon
+Nightingale
+Spring peeper
+Mockingbird
+Bush baby
+Screech owl
+Tokay gecko

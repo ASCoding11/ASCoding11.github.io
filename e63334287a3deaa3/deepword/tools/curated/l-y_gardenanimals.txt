@@ -1,0 +1,47 @@
+list: y_gardenanimals
+# Name an animal you might find in a garden
+
+[said]
+Worm
+Rabbit
+Snail
+--- 3
+Bird
+Butterfly
+Bee
+Ant
+Caterpillar
+Squirrel
+Slug
+--- 10
+Ladybug
+Snake
+Mole
+Frog
+Spider
+Mouse
+Toad
+Groundhog
+Hedgehog
+Deer
+Robin
+Cat
+Grasshopper
+Beetle
+Gopher
+Lizard
+Hummingbird
+Dog
+Chipmunk
+Raccoon
+--- 30
+
+[gem]
+Praying mantis
+Aphid
+Earwig
+Centipede
+Lacewing
+Swallowtail caterpillar
+Pill bug
+Tomato hornworm

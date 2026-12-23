@@ -39,6 +39,7 @@
   { "@type": "CollectionPage", "name": "Productivity", "url": "https://ascoding11.github.io/productivity/" },
   { "@type": "WebApplication", "name": "Docket", "url": "https://ascoding11.github.io/docket/" },
   { "@type": "WebApplication", "name": "Prompted", "url": "https://ascoding11.github.io/prompted/" },
+  { "@type": "CollectionPage", "name": "Explore real places in 3D", "url": "https://ascoding11.github.io/explore/" },
   { "@type": "CollectionPage", "name": "Engineering Projects", "url": "https://ascoding11.github.io/engineering/" },
   { "@type": "WebApplication", "name": "Joukowsky Dynamics", "url": "https://ascoding11.github.io/Joukowsky-Dynamics/" },
   { "@type": "WebApplication", "name": "Tideline", "url": "https://ascoding11.github.io/Joukowsky-Dynamics/satellite/" }
@@ -75,6 +76,9 @@
     if(busy||w.__introOn)return;
     busy=true;
     var note=d.getElementById('intro-note');if(note)note.textContent='';
+    // someone who turned the narrator on last time: an iPhone only lets a page speak if it first speaks inside a tap,
+    // and the film itself is still loading when this one ends, so a word at no volume is said here and now
+    try{if(localStorage.getItem('as:intro:sound')==='1'&&w.speechSynthesis&&w.SpeechSynthesisUtterance){var u=new w.SpeechSynthesisUtterance(' ');u.volume=0;w.speechSynthesis.speak(u)}}catch(x){}
     function wind(){if(!w.__introOn)return;w.__introOn=false;try{w.dispatchEvent(new Event('intro:end'))}catch(x){}}
     function done(why){
       wind();busy=false;
@@ -541,6 +545,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
               <li><a href="boxed/" data-url="ascoding11.com/boxed"><span class="n">02</span><span class="t"><b>Boxed</b><span>AMC and AIME practice, alone or as a live round</span></span><span class="k">Math</span><span class="arr" aria-hidden="true">→</span></a></li>
               <li><a href="docket/" data-url="ascoding11.com/docket"><span class="n">03</span><span class="t"><b>Docket</b><span>Turns Canvas assignments into a study plan</span></span><span class="k">Planner</span><span class="arr" aria-hidden="true">→</span></a></li>
               <li><a href="prompted/" data-url="ascoding11.com/prompted"><span class="n">04</span><span class="t"><b>Prompted</b><span>Keeps track of college supplemental essays</span></span><span class="k">Essays</span><span class="arr" aria-hidden="true">→</span></a></li>
+              <li><a href="explore/" data-url="ascoding11.com/explore"><span class="n">05</span><span class="t"><b>Explore</b><span>Walk around Princeton and UChicago in 3D</span></span><span class="k">3D</span><span class="arr" aria-hidden="true">→</span></a></li>
             </ol>
             <p class="web-more"><a class="hm-link" href="projects/">All web projects <span aria-hidden="true">→</span></a><a class="hm-link" href="productivity/">Productivity tools <span aria-hidden="true">→</span></a></p>
           </div>
@@ -555,6 +560,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
                 <picture><source type="image/webp" data-srcset="boxed/preview-1280.webp 1280w, boxed/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="boxed/preview.jpg" alt=""></picture>
                 <picture><source type="image/webp" data-srcset="docket/preview-1280.webp 1280w, docket/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="docket/preview.jpg" alt="" style="object-position:center top"></picture>
                 <picture><source type="image/webp" data-srcset="prompted/preview-1280.webp 1280w, prompted/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="prompted/preview.jpg" alt=""></picture>
+                <picture><source type="image/webp" data-srcset="explore/princeton/preview-1280.webp 1280w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="explore/princeton/preview.jpg" alt=""></picture>
               </div>
             </div>
           </div>

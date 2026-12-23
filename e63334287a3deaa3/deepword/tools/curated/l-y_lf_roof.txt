@@ -1,0 +1,57 @@
+list: y_lf_roof
+# Name something you might see on a roof
+
+[said]
+Shingles
+Chimney
+Bird
+--- 3
+Santa
+Snow
+Leaves
+Satellite dish
+Solar panels
+Antenna
+Reindeer
+--- 10
+Ball
+Person
+Cat
+Squirrel
+Weather vane
+Roofer
+Frisbee
+Gutter
+Bird nest
+Helicopter
+Ladder
+Christmas lights
+Nails
+Skylight
+Water
+Sleigh
+Pool
+Garden
+Ice
+Moss
+--- 30
+
+[lure]
+Raccoon
+Air conditioner
+Branches
+Hail
+Water tower
+Kite
+Bird poop
+Vent
+
+[gem]
+Fiddler
+Lightning rod
+Snoopy
+Gargoyle
+Tennis ball
+Helipad
+Spider-Man
+Stork

@@ -1,0 +1,47 @@
+list: y_g_idmtwy
+# Name a city or town in Idaho, Montana or Wyoming
+
+[said]
+Boise
+Billings
+Jackson
+--- 3
+Cheyenne
+Missoula
+Bozeman
+Helena
+Cody
+Great Falls
+Casper
+--- 10
+Idaho Falls
+Butte
+Laramie
+Sun Valley
+Coeur d'Alene
+Pocatello
+Big Sky
+Whitefish
+Twin Falls
+Kalispell
+Nampa
+Moscow
+Sheridan
+Ketchum
+Gillette
+Meridian
+Lewiston
+Rexburg
+Rock Springs
+West Yellowstone
+--- 30
+
+[gem]
+Ten Sleep
+Thermopolis
+Red Lodge
+Sandpoint
+Wisdom
+Glendive
+Chugwater
+Driggs

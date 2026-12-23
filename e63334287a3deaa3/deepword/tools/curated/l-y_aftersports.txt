@@ -1,0 +1,47 @@
+list: y_aftersports
+# Name a snack or drink for after sports practice or at halftime
+
+[said]
+gatorade
+water
+orange slices
+--- 3
+granola bar
+protein bar
+banana
+fruit snacks
+powerade
+chips
+apple
+--- 10
+chocolate milk
+goldfish
+crackers
+string cheese
+popsicle
+trail mix
+pretzels
+juice
+beef jerky
+peanut butter
+sandwich
+smoothie
+grapes
+watermelon
+uncrustables
+capri sun
+yogurt
+pizza
+nuts
+body armor
+--- 30
+
+[gem]
+pickle juice
+coconut water
+energy chews
+bagel with peanut butter
+pedialyte
+hard boiled eggs
+dates
+electrolyte packets

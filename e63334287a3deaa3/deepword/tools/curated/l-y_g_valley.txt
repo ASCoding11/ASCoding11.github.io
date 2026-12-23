@@ -1,0 +1,39 @@
+list: y_g_valley
+# Name a valley
+
+[said]
+Death Valley
+Silicon Valley
+Napa Valley
+--- 3
+Yosemite Valley
+San Fernando Valley
+Monument Valley
+Valley of the Kings
+Shenandoah Valley
+Hudson Valley
+Loire Valley
+--- 10
+Simi Valley
+Sun Valley
+Central Valley
+Rift Valley
+Indus Valley
+Hunter Valley
+Lehigh Valley
+Jordan Valley
+Tennessee Valley
+Valley Forge
+Willamette Valley
+Coachella Valley
+Rhine Valley
+San Joaquin Valley
+Salinas Valley
+
+[gem]
+Hunza Valley
+Glen Coe
+Lauterbrunnen Valley
+Lamar Valley
+Kathmandu Valley
+Barossa Valley

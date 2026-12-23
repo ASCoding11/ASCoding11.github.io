@@ -1,0 +1,39 @@
+list: y_crabs
+# Name a kind of crab
+
+[said]
+Hermit crab
+King crab
+Horseshoe crab
+--- 3
+Blue crab
+Snow crab
+Dungeness crab
+Coconut crab
+Spider crab
+Stone crab
+Fiddler crab
+--- 10
+Ghost crab
+Rock crab
+Sand crab
+Red crab
+Shore crab
+Soft-shell crab
+Green crab
+Mud crab
+Land crab
+Decorator crab
+Porcelain crab
+Vampire crab
+Christmas Island red crab
+Mr. Krabs
+
+[gem]
+Boxer crab
+Yeti crab
+Halloween crab
+Sally Lightfoot crab
+Arrow crab
+Tasmanian giant crab
+Pea crab

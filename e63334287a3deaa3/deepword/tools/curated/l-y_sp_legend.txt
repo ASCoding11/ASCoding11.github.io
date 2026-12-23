@@ -1,0 +1,47 @@
+list: y_sp_legend
+# Name a sports legend from long ago, born before 1945
+
+[said]
+Babe Ruth
+Muhammad Ali
+Jackie Robinson
+--- 3
+Pelé
+Jesse Owens
+Hank Aaron
+Willie Mays
+Mickey Mantle
+Bill Russell
+Wilt Chamberlain
+--- 10
+Lou Gehrig
+Arthur Ashe
+Billie Jean King
+Joe DiMaggio
+Arnold Palmer
+Jack Nicklaus
+Yogi Berra
+Jim Thorpe
+Ted Williams
+Joe Namath
+Roberto Clemente
+Johnny Unitas
+Satchel Paige
+Jim Brown
+Ty Cobb
+Wilma Rudolph
+Althea Gibson
+Joe Frazier
+Sandy Koufax
+Gordie Howe
+--- 30
+
+[gem]
+Babe Didrikson Zaharias
+Rocky Marciano
+Knute Rockne
+Lev Yashin
+Rod Laver
+Honus Wagner
+Bobby Moore
+Paavo Nurmi

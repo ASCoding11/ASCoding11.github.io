@@ -1,0 +1,37 @@
+list: y_g_dam
+# Name a dam
+
+[said]
+Hoover Dam
+Three Gorges Dam
+Grand Coulee Dam
+--- 3
+Aswan Dam
+Glen Canyon Dam
+Itaipu
+Bonneville Dam
+Oroville Dam
+Kariba Dam
+Shasta Dam
+--- 10
+Hetch Hetchy
+Fort Peck Dam
+Roosevelt Dam
+Folsom Dam
+Grand Ethiopian Renaissance Dam
+The Dalles Dam
+Wilson Dam
+Norris Dam
+Mosul Dam
+Garrison Dam
+Tarbela Dam
+Guri Dam
+Mangla Dam
+Conowingo Dam
+
+[gem]
+Verzasca Dam
+Ataturk Dam
+Bhakra Dam
+Dworshak Dam
+Afsluitdijk

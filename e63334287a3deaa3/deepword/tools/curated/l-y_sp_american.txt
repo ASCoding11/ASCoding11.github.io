@@ -1,0 +1,44 @@
+list: y_sp_american
+# Name a sport that was invented in North America
+
+[said]
+basketball
+football
+baseball
+--- 3
+volleyball
+softball
+lacrosse
+skateboarding
+snowboarding
+pickleball
+nascar
+--- 10
+ultimate frisbee
+hockey
+kickball
+racquetball
+surfing
+rodeo
+cheerleading
+dodgeball
+wiffle ball
+bmx
+disc golf
+flag football
+mountain biking
+triathlon
+beach volleyball
+cornhole
+paintball
+roller derby
+windsurfing
+spikeball
+--- 30
+
+[gem]
+water skiing
+stickball
+barrel racing
+platform tennis
+ringette

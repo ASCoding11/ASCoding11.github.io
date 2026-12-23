@@ -1,0 +1,57 @@
+list: y_lf_souvenir
+# Name something you'd buy at a souvenir or gift shop
+
+[said]
+T-shirt
+Magnet
+Keychain
+--- 3
+Postcard
+Mug
+Snow globe
+Hat
+Stuffed animal
+Toys
+Necklace
+--- 10
+Shot glass
+Candy
+Bracelet
+Cup
+Sweatshirt
+Sticker
+Ornament
+Pen
+Books
+Poster
+Picture frame
+Socks
+Pictures
+Bag
+Card
+Pencil
+Water bottle
+Blanket
+Flag
+Seashells
+--- 30
+
+[lure]
+Patch
+Bobblehead
+Sunglasses
+Coloring book
+Miniature Eiffel Tower
+Candle
+Fudge
+Umbrella
+
+[gem]
+Squished penny
+Name license plate
+Snow globe with the city skyline
+Bag of rocks
+Hermit crab
+Collector spoon
+Mickey ears
+Saltwater taffy

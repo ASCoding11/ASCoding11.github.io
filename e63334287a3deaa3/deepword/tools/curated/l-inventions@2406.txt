@@ -1,0 +1,63 @@
+prompt: 2406 | Name an invention that starts with C
+
+[said]
+computer
+car
+camera
+--- 3
+clock
+cell phone
+cotton gin
+calculator
+couch
+chair
+can opener
+--- 10
+candle
+calendar
+compass
+crayon
+CD
+comb
+clothes
+crane
+chainsaw
+ceiling fan
+cannon
+cup
+coffee maker
+catapult
+copier
+chopsticks
+cards
+controller
+chocolate chip cookie
+credit card
+--- 30
+
+[gem]
+contact lenses
+cruise control
+clothespin
+cash register
+cat flap
+carabiner
+Crocs
+cereal
+
+[add]
+Christmas lights
+cake pan
+candy
+cello
+charger
+cologne
+cookie cutter
+cookware
+copper wire
+cork
+cruise ship
+cutlery
+cymbals
+coat
+checkers

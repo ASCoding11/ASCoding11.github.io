@@ -1,0 +1,56 @@
+list: y_lifen_b_appl
+# Name a brand of kitchen, laundry or vacuum machine (like Whirlpool)
+
+[said]
+Whirlpool
+Samsung
+LG
+--- 3
+GE
+KitchenAid
+Maytag
+Dyson
+Shark
+Bosch
+Keurig
+--- 10
+Frigidaire
+Kenmore
+Ninja
+Hoover
+Bissell
+Cuisinart
+Roomba
+Oster
+Hamilton Beach
+Mr. Coffee
+Electrolux
+Instant Pot
+Black & Decker
+Dirt Devil
+Panasonic
+Vitamix
+Sub-Zero
+Crock-Pot
+Viking
+Amana
+--- 30
+
+[lure]
+Traeger
+Blackstone
+Emerson
+Hisense
+Toastmaster
+Easy-Bake
+Weber
+
+[gem]
+Wolf
+NutriBullet
+Eureka
+Speed Queen
+Sunbeam
+Breville
+Kirby
+Oreck

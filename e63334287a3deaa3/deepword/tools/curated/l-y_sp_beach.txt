@@ -1,0 +1,44 @@
+list: y_sp_beach
+# Name a sport or game people play on a beach
+
+[said]
+volleyball
+frisbee
+soccer
+--- 3
+surfing
+swimming
+football
+building sandcastles
+tag
+catch
+paddle ball
+--- 10
+spikeball
+bodyboarding
+badminton
+beach tennis
+cornhole
+horseshoes
+cricket
+bocce
+tug of war
+kite flying
+ultimate frisbee
+running
+skimboarding
+ladder toss
+wiffle ball
+paddleboarding
+kitesurfing
+ring toss
+rugby
+hopscotch
+--- 30
+
+[gem]
+matkot
+footvolley
+land sailing
+beach flags
+frescobol

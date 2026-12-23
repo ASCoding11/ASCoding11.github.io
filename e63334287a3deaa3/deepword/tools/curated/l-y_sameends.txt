@@ -1,0 +1,31 @@
+list: y_sameends
+# Name an animal whose name starts and ends with the same letter
+
+[said]
+Eagle
+Alpaca
+Anaconda
+--- 3
+Sea bass
+Tit
+Rooster
+Roadrunner
+Raptor
+Racer
+Red deer
+--- 10
+Stegosaurus
+Hawkfish
+Spinosaurus
+River otter
+Reindeer
+
+[gem]
+Smallmouth bass
+Rottweiler
+Kodiak
+Tiger cat
+Egyptian goose
+Red snapper
+Tree rat
+Hogfish

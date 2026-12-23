@@ -1,0 +1,6 @@
+prompt: 1758 | Name a word with TEA hiding inside it (like sTEAk)
+
+[gem]
+protean
+teasel
+osteal

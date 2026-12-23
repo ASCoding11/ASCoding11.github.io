@@ -1,0 +1,47 @@
+list: y_sitdownchain
+# Name a sit-down restaurant chain
+
+[said]
+olive garden
+applebee's
+chili's
+--- 3
+texas roadhouse
+red lobster
+ihop
+denny's
+cracker barrel
+waffle house
+cheesecake factory
+--- 10
+outback
+red robin
+tgi fridays
+buffalo wild wings
+longhorn
+p.f. chang's
+golden corral
+benihana
+bob evans
+carrabba's
+first watch
+ruby tuesday
+dave & buster's
+cheddar's
+on the border
+perkins
+hard rock cafe
+logan's
+bj's
+yard house
+--- 30
+
+[gem]
+bonefish grill
+ruth's chris
+fogo de chao
+joe's crab shack
+friendly's
+bubba gump
+chuy's
+village inn

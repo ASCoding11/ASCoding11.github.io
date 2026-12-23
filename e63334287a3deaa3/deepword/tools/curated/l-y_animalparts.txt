@@ -1,0 +1,47 @@
+list: y_animalparts
+# Name a body part that some animals have but people don't
+
+[said]
+Tail
+Wings
+Claws
+--- 3
+Trunk
+Beak
+Horns
+Fins
+Paws
+Hooves
+Gills
+--- 10
+Fur
+Feathers
+Tusks
+Scales
+Antlers
+Snout
+Fangs
+Tentacles
+Whiskers
+Pouch
+Mane
+Shell
+Antennae
+Hump
+Stinger
+Talons
+Flippers
+Quills
+Webbed feet
+Blowhole
+--- 30
+
+[gem]
+Dorsal fin
+Spinnerets
+Wattle
+Gizzard
+Mandibles
+Swim bladder
+Exoskeleton
+Baleen

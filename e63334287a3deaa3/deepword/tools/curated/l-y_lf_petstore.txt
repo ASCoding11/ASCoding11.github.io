@@ -1,0 +1,52 @@
+list: y_lf_petstore
+# Name something you'd find at a pet store
+
+[said]
+Fish
+Dogs
+Cats
+--- 3
+Birds
+Hamsters
+Dog food
+Cages
+Leash
+Snakes
+Cat food
+--- 10
+Toys
+Lizards
+Collar
+Fish tanks
+Rabbits
+Guinea pigs
+Turtles
+Treats
+Mice
+Pet food
+Bowls
+Hermit crabs
+Crickets
+Fish food
+Ferrets
+Gecko
+Cat litter
+Dog beds
+Bones
+Litter box
+--- 30
+
+[lure]
+Tarantula
+Bearded dragon
+Frogs
+Scratching post
+Bird seed
+
+[gem]
+Mealworms
+Cuttlebone
+Hamster wheel
+Aquarium gravel
+Filter
+Sugar glider

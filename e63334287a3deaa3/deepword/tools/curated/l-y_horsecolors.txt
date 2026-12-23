@@ -1,0 +1,40 @@
+list: y_horsecolors
+# Name a horse color or a horse's markings
+
+[said]
+Black
+White
+Brown
+--- 3
+Chestnut
+Palomino
+Bay
+Gray
+Pinto
+Spotted
+Buckskin
+--- 10
+Dapple gray
+Roan
+Tan
+Black and white
+Star
+Blaze
+Dun
+Piebald
+Sorrel
+Red roan
+Cream
+Blue roan
+Socks
+White socks
+
+[gem]
+Grullo
+Cremello
+Snip
+Skewbald
+Champagne
+Overo
+Flea-bitten gray
+Perlino

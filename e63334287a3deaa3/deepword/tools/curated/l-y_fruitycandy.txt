@@ -1,0 +1,47 @@
+list: y_fruitycandy
+# Name a fruity, sour or gummy candy
+
+[said]
+skittles
+sour patch kids
+starburst
+--- 3
+gummy bears
+nerds
+swedish fish
+jolly ranchers
+airheads
+gummy worms
+laffy taffy
+--- 10
+warheads
+haribo
+nerds gummy clusters
+sweetarts
+twizzlers
+mike and ike
+smarties
+jelly beans
+ring pop
+fun dip
+trolli
+hi-chew
+push pop
+blow pops
+dum dums
+life savers
+dots
+sour patch watermelon
+runts
+lollipops
+--- 30
+
+[gem]
+now and later
+sour punch
+pixy stix
+bottle caps
+jujyfruits
+lemonheads
+chuckles
+spree

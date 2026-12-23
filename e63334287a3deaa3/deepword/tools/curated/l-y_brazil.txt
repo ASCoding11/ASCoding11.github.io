@@ -1,0 +1,38 @@
+list: y_brazil
+# Name a Brazilian food or dish
+
+[said]
+cheese bread
+steak
+feijoada
+--- 3
+acai bowl
+brigadeiro
+rice and beans
+barbecue
+coxinha
+beans
+mango
+--- 10
+bananas
+limeade
+sausage
+brazil nuts
+coffee
+coconut water
+passion fruit
+empanadas
+guava
+stroganoff
+hot dog
+flan
+farofa
+cassava
+fish stew
+
+[gem]
+acaraje
+quindim
+romeu e julieta
+vatapa
+beijinho

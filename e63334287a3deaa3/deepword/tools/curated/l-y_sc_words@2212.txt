@@ -1,0 +1,43 @@
+prompt: 2212 | Name a science word that starts with A
+
+[said]
+atom
+acid
+astronomy
+--- 3
+anatomy
+air
+atmosphere
+asteroid
+amoeba
+adaptation
+acceleration
+--- 10
+antibody
+algae
+aluminum
+artery
+astronaut
+antibiotic
+axis
+argon
+amplitude
+atomic mass
+atomic number
+alkali
+allele
+amber
+aorta
+amino acid
+altitude
+ammonia
+alloy
+asthma
+--- 30
+
+[gem]
+aurora
+anemometer
+aphelion
+arachnology
+Avogadro's number

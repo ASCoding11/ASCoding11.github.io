@@ -1,0 +1,45 @@
+list: y_g_islpac
+# Name an island in the Pacific Ocean
+
+[said]
+Hawaii
+Fiji
+Tahiti
+--- 3
+Bora Bora
+Guam
+Japan
+New Zealand
+Samoa
+Easter Island
+Maui
+--- 10
+Oahu
+Tonga
+Philippines
+Papua New Guinea
+Galapagos
+Kauai
+Tuvalu
+Palau
+Taiwan
+Vancouver Island
+Vanuatu
+Midway
+Wake Island
+Kiribati
+Tasmania
+Solomon Islands
+Catalina
+Cook Islands
+Nauru
+Marshall Islands
+--- 30
+
+[gem]
+Pitcairn
+Niue
+Clipperton Island
+Moorea
+Kiritimati
+Robinson Crusoe Island

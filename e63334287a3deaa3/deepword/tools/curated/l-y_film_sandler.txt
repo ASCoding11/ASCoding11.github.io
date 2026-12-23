@@ -1,0 +1,43 @@
+list: y_film_sandler
+# Name a movie with Adam Sandler, Will Ferrell or Ben Stiller in it
+
+[said]
+Grown Ups
+Happy Gilmore
+Hotel Transylvania
+--- 3
+Happy Gilmore 2
+Click
+The Waterboy
+50 First Dates
+Billy Madison
+Grown Ups 2
+Jack and Jill
+--- 10
+Pixels
+The Longest Yard
+Blended
+Murder Mystery
+Hubie Halloween
+Bedtime Stories
+Hotel Transylvania 2
+Leo
+Mr. Deeds
+Just Go with It
+The Wedding Singer
+Hustle
+Big Daddy
+Hotel Transylvania 3: Summer Vacation
+Murder Mystery 2
+Spaceman
+Anger Management
+You Are So Not Invited to My Bat Mitzvah
+The Ridiculous 6
+
+[gem]
+Spanglish
+The Week Of
+Reign Over Me
+Eight Crazy Nights
+Airheads
+Sandy Wexler

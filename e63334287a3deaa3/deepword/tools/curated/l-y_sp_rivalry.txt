@@ -1,0 +1,47 @@
+list: y_sp_rivalry
+# Name a famous sporting rivalry, like two teams or two players who always battle
+
+[said]
+Yankees vs Red Sox
+Lakers vs Celtics
+Messi vs Ronaldo
+--- 3
+El Clásico
+Ohio State vs Michigan
+Army vs Navy
+Packers vs Bears
+Alabama vs Auburn
+Cowboys vs Eagles
+Duke vs North Carolina
+--- 10
+Chiefs vs Raiders
+Steelers vs Ravens
+Dodgers vs Giants
+Cubs vs Cardinals
+Warriors vs Cavaliers
+Liverpool vs Manchester United
+Tom Brady vs Peyton Manning
+Magic Johnson vs Larry Bird
+Federer vs Nadal
+Celtic vs Rangers
+Argentina vs Brazil
+Arsenal vs Tottenham
+Ali vs Frazier
+USA vs Canada hockey
+Harvard vs Yale
+USA vs Mexico
+Bulls vs Pistons
+Man City vs Man United
+Chiefs vs Bills
+Hamilton vs Verstappen
+--- 30
+
+[gem]
+Borg vs McEnroe
+Red River Rivalry
+The Ashes
+Superclásico
+Backyard Brawl
+Senna vs Prost
+Civil War game
+Merseyside derby

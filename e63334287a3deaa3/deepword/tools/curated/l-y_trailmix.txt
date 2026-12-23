@@ -1,0 +1,39 @@
+list: y_trailmix
+# Name something you would find in trail mix
+
+[said]
+m&ms
+peanuts
+raisins
+--- 3
+almonds
+cashews
+pretzels
+chocolate chips
+nuts
+dried cranberries
+banana chips
+--- 10
+granola
+pecans
+walnuts
+sunflower seeds
+dried fruit
+pistachios
+dried mango
+cheerios
+pumpkin seeds
+marshmallows
+dried apricots
+reese's pieces
+chex
+coconut
+popcorn
+goldfish
+
+[gem]
+pepitas
+candied ginger
+carob chips
+goji berries
+sesame sticks

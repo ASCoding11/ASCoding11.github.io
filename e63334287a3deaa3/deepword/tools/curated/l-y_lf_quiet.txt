@@ -1,0 +1,57 @@
+list: y_lf_quiet
+# Name something that is quiet
+
+[said]
+Library
+Mouse
+Night
+--- 3
+Cat
+Sleeping baby
+Whisper
+Snail
+Classroom
+Church
+Ant
+--- 10
+Turtle
+Fish
+Bunny
+Butterfly
+Feather
+Snow
+Mime
+Bedroom
+Book
+Baby sleeping
+Sloth
+Owl
+Ninja
+Space
+Tree
+Cemetery
+Bird
+Hospital
+Ghost
+Early morning
+--- 30
+
+[lure]
+Spider
+Movie theater
+Phone on silent
+Wind
+Deer
+Giraffe
+Empty house
+Lullaby
+
+[gem]
+Electric car
+Golf crowd
+Librarian
+Silent movie
+Deaf person signing
+Submarine
+Quaker meeting
+Museum

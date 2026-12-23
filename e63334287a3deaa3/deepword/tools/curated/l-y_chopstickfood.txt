@@ -1,0 +1,46 @@
+list: y_chopstickfood
+# Name a food people eat with chopsticks
+
+[said]
+sushi
+noodles
+rice
+--- 3
+ramen
+dumplings
+lo mein
+orange chicken
+chicken
+egg rolls
+fried rice
+--- 10
+pho
+chow mein
+pad thai
+edamame
+sashimi
+stir fry
+udon
+popcorn
+shrimp
+california roll
+teriyaki chicken
+broccoli
+chips
+tofu
+fish
+kimchi
+spring rolls
+poke bowl
+general tso's chicken
+pork
+--- 30
+
+[gem]
+soba
+japchae
+tteokbokki
+kung pao chicken
+yakisoba
+takoyaki
+soup dumplings

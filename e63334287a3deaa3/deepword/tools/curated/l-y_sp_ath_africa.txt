@@ -1,0 +1,45 @@
+list: y_sp_ath_africa
+# Name an athlete from Kenya, Ethiopia or another African country who is not a soccer player
+
+[said]
+Eliud Kipchoge
+Joel Embiid
+Hakeem Olajuwon
+--- 3
+Letsile Tebogo
+Siya Kolisi
+Dikembe Mutombo
+Pascal Siakam
+Haile Gebrselassie
+Caster Semenya
+Israel Adesanya
+--- 10
+Chad le Clos
+Francis Ngannou
+Kipchoge Keino
+Joshua Cheptegei
+Faith Kipyegon
+Manute Bol
+Jonathan Kuminga
+Wayde van Niekerk
+David Rudisha
+Kelvin Kiptum
+Tatjana Smith
+Kamaru Usman
+Bismack Biyombo
+Kenenisa Bekele
+AB de Villiers
+Serge Ibaka
+Ons Jabeur
+Tirunesh Dibaba
+Gary Player
+
+[gem]
+Abebe Bikila
+Eric Moussambani
+Phiona Mutesi
+Jacob Kiplimo
+Christian Okoye
+Biniam Girmay
+Tegla Loroupe
+Kirsty Coventry

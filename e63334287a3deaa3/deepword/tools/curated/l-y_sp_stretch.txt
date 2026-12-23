@@ -1,0 +1,45 @@
+list: y_sp_stretch
+# Name a stretch or warm-up move
+
+[said]
+toe touch
+arm circles
+butterfly
+--- 3
+jumping jacks
+lunges
+splits
+hamstring stretch
+quad stretch
+neck rolls
+jogging
+--- 10
+high knees
+downward dog
+calf stretch
+shoulder stretch
+arm stretch
+side bends
+leg swings
+butt kicks
+sit and reach
+child's pose
+triceps stretch
+cobra
+touch the sky
+cat cow
+groin stretch
+hip circles
+torso twist
+wrist circles
+hurdler stretch
+running laps
+--- 30
+
+[gem]
+pigeon pose
+frankensteins
+world's greatest stretch
+carioca
+figure four stretch
+frog stretch

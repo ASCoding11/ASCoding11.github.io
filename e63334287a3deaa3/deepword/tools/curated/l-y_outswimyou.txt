@@ -1,0 +1,47 @@
+list: y_outswimyou
+# Name an animal that could out-swim you
+
+[said]
+Dolphin
+Shark
+Fish
+--- 3
+Seal
+Whale
+Penguin
+Otter
+Orca
+Sea lion
+Turtle
+--- 10
+Alligator
+Polar bear
+Tuna
+Duck
+Salmon
+Sailfish
+Swordfish
+Stingray
+Dog
+Hippo
+Octopus
+Squid
+Frog
+Walrus
+Beaver
+Eel
+Marlin
+Tiger
+Barracuda
+Snake
+--- 30
+
+[gem]
+Wahoo
+Platypus
+Manatee
+Mako shark
+Capybara
+Moose
+Cuttlefish
+Elephant

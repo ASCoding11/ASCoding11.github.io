@@ -1,0 +1,8 @@
+prompt: 1813 | Name a word that starts with UP (like UPSTAIRS)
+
+[gem]
+uptight
+upriver
+upwind
+upped
+upturned

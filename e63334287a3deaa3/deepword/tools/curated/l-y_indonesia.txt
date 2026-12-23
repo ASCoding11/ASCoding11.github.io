@@ -1,0 +1,38 @@
+list: y_indonesia
+# Name a food from Indonesia, Malaysia or Singapore
+
+[said]
+satay
+rice
+noodles
+--- 3
+indomie
+curry
+nasi lemak
+rendang
+laksa
+chicken rice
+peanut sauce
+--- 10
+roti
+coconut rice
+tempeh
+chili crab
+gado gado
+sambal
+singapore noodles
+durian
+pisang goreng
+bakso
+char kway teow
+spring rolls
+kaya toast
+milo
+soto
+
+[gem]
+martabak
+cendol
+nasi padang
+ais kacang
+bak kut teh

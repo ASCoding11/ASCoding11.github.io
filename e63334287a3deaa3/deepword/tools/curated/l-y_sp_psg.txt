@@ -1,0 +1,47 @@
+list: y_sp_psg
+# Name a player who has played for Paris Saint-Germain (PSG)
+
+[said]
+Lionel Messi
+Neymar
+Kylian Mbappé
+--- 3
+Zlatan Ibrahimović
+Ousmane Dembélé
+Ángel Di María
+Sergio Ramos
+Edinson Cavani
+Marco Verratti
+Gianluigi Donnarumma
+--- 10
+Marquinhos
+Thiago Silva
+Désiré Doué
+Vitinha
+David Beckham
+Keylor Navas
+Bradley Barcola
+Nuno Mendes
+Khvicha Kvaratskhelia
+Gonçalo Ramos
+Ronaldinho
+Mauro Icardi
+João Neves
+Randal Kolo Muani
+Gianluigi Buffon
+Carlos Soler
+Kingsley Coman
+Julian Draxler
+Leandro Paredes
+Lee Kang-in
+--- 30
+
+[gem]
+George Weah
+Jay-Jay Okocha
+Raí
+David Ginola
+Pauleta
+Nicolas Anelka
+Kevin Trapp
+Safet Sušić

@@ -1,0 +1,57 @@
+list: y_lf_houserule
+# Name a rule parents make
+
+[said]
+Go to bed
+Do your homework
+Clean your room
+--- 3
+No swearing
+Be home by dark
+Brush your teeth
+Eat your vegetables
+Do your chores
+No phones at the table
+No hitting
+--- 10
+No lying
+Say please and thank you
+Make your bed
+Be nice
+No yelling
+No running in the house
+Don't talk to strangers
+Limit screen time
+No TV
+Wash your hands
+Share
+Respect your elders
+No fighting
+Listen
+Take off your shoes
+No boys in your room
+Don't talk back
+Do the dishes
+No dessert until you eat dinner
+No phone
+--- 30
+
+[lure]
+Ask before you leave the table
+No food in your room
+Look both ways
+No dating until you're sixteen
+Wear a helmet
+Answer when I call
+Don't touch the stove
+Stay in the yard
+
+[gem]
+No jumping on the bed
+If you open it, close it
+One-bite rule
+No elbows on the table
+No sleepovers on school nights
+Knock before you come in
+Take your plate to the sink
+Wait thirty minutes to swim

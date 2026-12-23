@@ -1,0 +1,41 @@
+list: y_s_gaga
+# Name a Lady Gaga or Rihanna song
+
+[said]
+Poker Face
+Just Dance
+Bad Romance
+--- 3
+Umbrella
+Diamonds
+We Found Love
+Born This Way
+Shallow
+Die with a Smile
+Abracadabra
+--- 10
+Paparazzi
+Telephone
+Disturbia
+Don't Stop the Music
+Applause
+Work
+The Edge of Glory
+Rain on Me
+This Is What You Came For
+Lift Me Up
+SOS
+Stay
+Take a Bow
+Alejandro
+Pon de Replay
+Only Girl (In the World)
+Always Remember Us This Way
+Million Reasons
+
+[gem]
+You and I
+Marry the Night
+Shut Up and Drive
+Where Have You Been
+FourFiveSeconds

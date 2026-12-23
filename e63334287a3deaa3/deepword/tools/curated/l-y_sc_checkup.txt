@@ -1,0 +1,40 @@
+list: y_sc_checkup
+# Name something a doctor checks, does or uses at your checkup
+
+[said]
+heartbeat
+weight
+height
+--- 3
+blood pressure
+temperature
+ears
+eyes
+throat
+reflexes
+lungs
+--- 10
+mouth
+blood
+pulse
+hearing
+stomach
+knees
+teeth
+back
+nose
+skin
+tonsils
+bones
+neck
+tongue
+
+[gem]
+growth chart
+lymph nodes
+posture
+belly button
+oxygen level
+BMI
+allergies
+moles

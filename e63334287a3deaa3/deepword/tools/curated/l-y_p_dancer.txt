@@ -1,0 +1,45 @@
+list: y_p_dancer
+# Name a famous dancer, choreographer or someone known for great dance moves
+
+[said]
+Michael Jackson
+Beyoncé
+Usher
+--- 3
+Jennifer Lopez
+Shakira
+Misty Copeland
+Fred Astaire
+Ginger Rogers
+Maddie Ziegler
+JoJo Siwa
+--- 10
+Channing Tatum
+Derek Hough
+Julianne Hough
+Britney Spears
+Ciara
+Mikhail Baryshnikov
+Gene Kelly
+Janet Jackson
+Charli D'Amelio
+Paula Abdul
+MC Hammer
+James Brown
+Justin Timberlake
+Alvin Ailey
+Anna Pavlova
+BTS
+Bruno Mars
+Madonna
+Patrick Swayze
+Stephen tWitch Boss
+--- 30
+
+[gem]
+Josephine Baker
+Savion Glover
+Bill Bojangles Robinson
+Martha Graham
+Rudolf Nureyev
+Gregory Hines

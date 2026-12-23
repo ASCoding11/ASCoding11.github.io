@@ -1,0 +1,46 @@
+list: y_tableware
+# Name something on a restaurant table, or something you eat with or off
+
+[said]
+fork
+plate
+spoon
+--- 3
+napkin
+knife
+cup
+salt and pepper
+menu
+ketchup
+glass
+--- 10
+bowl
+straw
+water
+food
+candle
+tablecloth
+chopsticks
+silverware
+chips and salsa
+hot sauce
+bread
+flowers
+crayons
+mustard
+sugar
+kids menu
+placemat
+coaster
+check
+lemon
+--- 30
+
+[gem]
+spork
+salad fork
+lazy susan
+gravy boat
+butter knife
+soup spoon
+charger

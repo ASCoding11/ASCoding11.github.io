@@ -1,0 +1,47 @@
+list: y_sc_snowyday
+# Name something you might see outside on a snowy day
+
+[said]
+snowman
+snow
+snowball fight
+--- 3
+sled
+snowplow
+kids playing
+ice
+icicles
+snowflakes
+snow angel
+--- 10
+dog
+footprints
+trees
+skiing
+snow shovel
+coats
+bird
+cars
+gloves
+boots
+white ground
+squirrel
+igloo
+snow fort
+deer
+Christmas lights
+hat
+scarf
+frozen pond
+clouds
+--- 30
+
+[gem]
+cardinal
+snowmobile
+your breath
+salt truck
+animal tracks
+car stuck in a ditch
+mailbox buried in snow
+penguin

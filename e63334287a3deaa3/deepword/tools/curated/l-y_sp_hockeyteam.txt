@@ -1,0 +1,47 @@
+list: y_sp_hockeyteam
+# Name a hockey team that is not in the NHL
+
+[said]
+Hershey Bears
+Chicago Wolves
+Toronto Marlies
+--- 3
+Mighty Ducks
+Providence Bruins
+Milwaukee Admirals
+Ontario Reign
+Grand Rapids Griffins
+Coachella Valley Firebirds
+Rochester Americans
+--- 10
+Wilkes-Barre/Scranton Penguins
+Lehigh Valley Phantoms
+San Diego Gulls
+Charlotte Checkers
+Syracuse Crunch
+Texas Stars
+Iowa Wild
+London Knights
+Boston Fleet
+Minnesota Frost
+Savannah Ghost Pirates
+Orlando Solar Bears
+CSKA Moscow
+Bakersfield Condors
+Springfield Thunderbirds
+Utah Grizzlies
+Manitoba Moose
+Henderson Silver Knights
+Hartford Wolf Pack
+Calgary Hitmen
+--- 30
+
+[gem]
+Macon Whoopee
+Kalamazoo Wings
+Fort Wayne Komets
+Medicine Hat Tigers
+Flin Flon Bombers
+Moose Jaw Warriors
+Greenville Swamp Rabbits
+Jacksonville Icemen

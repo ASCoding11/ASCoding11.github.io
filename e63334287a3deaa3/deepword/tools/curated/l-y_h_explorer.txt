@@ -1,0 +1,42 @@
+list: y_h_explorer
+# Name a famous explorer or astronaut
+
+[said]
+Christopher Columbus
+Neil Armstrong
+Ferdinand Magellan
+--- 3
+Marco Polo
+Buzz Aldrin
+Meriwether Lewis
+William Clark
+Sally Ride
+Leif Erikson
+Hernán Cortés
+--- 10
+Ponce de León
+Sir Francis Drake
+Vasco da Gama
+John Glenn
+Jacques Cousteau
+Mae Jemison
+James Cook
+Francisco Pizarro
+Yuri Gagarin
+Amerigo Vespucci
+Ernest Shackleton
+Henry Hudson
+Sacagawea
+Edmund Hillary
+Robert Peary
+Daniel Boone
+Jacques Cartier
+Tim Peake
+
+[gem]
+Roald Amundsen
+Matthew Henson
+Valentina Tereshkova
+Zheng He
+Tenzing Norgay
+Ibn Battuta

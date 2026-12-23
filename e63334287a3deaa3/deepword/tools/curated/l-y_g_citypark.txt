@@ -1,0 +1,47 @@
+list: y_g_citypark
+# Name a famous city park or garden
+
+[said]
+Central Park
+Hyde Park
+Golden Gate Park
+--- 3
+Millennium Park
+Bryant Park
+Prospect Park
+Balboa Park
+Griffith Park
+Boston Common
+Kew Gardens
+--- 10
+Grant Park
+Washington Square Park
+Lincoln Park
+Regent's Park
+High Line
+Zilker Park
+Stanley Park
+Forest Park
+Battery Park
+Park Guell
+Luxembourg Gardens
+Tuileries
+New York Botanical Garden
+Brooklyn Botanic Garden
+Boston Public Garden
+Fairmount Park
+Piedmont Park
+Gardens by the Bay
+Riverside Park
+Tivoli Gardens
+--- 30
+
+[gem]
+Butchart Gardens
+Keukenhof
+Villa Borghese
+Englischer Garten
+Majorelle Garden
+Longwood Gardens
+Gorky Park
+Vigeland Park

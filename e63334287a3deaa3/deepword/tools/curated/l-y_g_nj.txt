@@ -1,0 +1,37 @@
+list: y_g_nj
+# Name a city or town in New Jersey
+
+[said]
+Newark
+Jersey City
+Trenton
+--- 3
+Atlantic City
+Princeton
+Hoboken
+Camden
+Paterson
+Edison
+Cherry Hill
+--- 10
+Elizabeth
+New Brunswick
+Asbury Park
+East Rutherford
+Morristown
+Cape May
+Toms River
+Hackensack
+Bayonne
+Seaside Heights
+Montclair
+Paramus
+Wildwood
+Wayne
+
+[gem]
+Ho-Ho-Kus
+Weehawken
+Secaucus
+Barnegat Light
+Piscataway

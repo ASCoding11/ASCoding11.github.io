@@ -1,0 +1,46 @@
+list: y_sp_soc_mexico
+# Name a soccer player from Mexico
+
+[said]
+Javier Hernández
+Guillermo Ochoa
+Hirving Lozano
+--- 3
+Santiago Giménez
+Raúl Jiménez
+Carlos Vela
+Edson Álvarez
+Hugo Sánchez
+Rafael Márquez
+Andrés Guardado
+--- 10
+Cuauhtémoc Blanco
+Jesús Corona
+Alexis Vega
+Jorge Campos
+Orbelín Pineda
+Julián Quiñones
+Oribe Peralta
+Giovani dos Santos
+Jonathan dos Santos
+Luis Chávez
+Gilberto Mora
+Héctor Herrera
+Henry Martín
+Diego Lainez
+Jorge Sánchez
+César Montes
+Johan Vásquez
+Roberto Alvarado
+Miguel Layún
+Héctor Moreno
+--- 30
+
+[gem]
+Luis Hernández
+Jared Borgetti
+Antonio Carbajal
+Claudio Suárez
+Charlyn Corral
+Pável Pardo
+Francisco Palencia

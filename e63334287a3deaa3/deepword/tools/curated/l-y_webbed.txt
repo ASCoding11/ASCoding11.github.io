@@ -1,0 +1,45 @@
+list: y_webbed
+# Name an animal with webbed feet
+
+[said]
+Duck
+Frog
+Penguin
+--- 3
+Goose
+Beaver
+Otter
+Platypus
+Swan
+Seagull
+Pelican
+--- 10
+Turtle
+Seal
+Toad
+Mallard
+Bird
+Flamingo
+Dog
+Sea lion
+Newfoundland
+Labrador retriever
+Alligator
+Puffin
+Lizard
+Capybara
+Duckling
+Bat
+Loon
+Polar bear
+Salamander
+
+[gem]
+Albatross
+Cormorant
+Blue-footed booby
+Muskrat
+Nutria
+Desman
+Web-footed gecko
+Water opossum

@@ -1,0 +1,47 @@
+list: y_sc_wildflowers
+# Name a wildflower, or a plant that pops up in a lawn uninvited
+
+[said]
+dandelion
+daisy
+clover
+--- 3
+poison ivy
+sunflower
+poppy
+buttercup
+crabgrass
+violet
+thistle
+--- 10
+black-eyed Susan
+bluebonnet
+milkweed
+lavender
+goldenrod
+ragweed
+four-leaf clover
+Queen Anne's lace
+grass
+honeysuckle
+bluebell
+nettle
+coneflower
+Indian paintbrush
+California poppy
+lupine
+primrose
+foxglove
+kudzu
+tumbleweed
+--- 30
+
+[gem]
+lady's slipper
+jack-in-the-pulpit
+chickweed
+Venus flytrap
+creeping Charlie
+Dutchman's breeches
+fireweed
+bindweed

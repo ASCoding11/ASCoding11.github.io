@@ -1,0 +1,52 @@
+list: y_lifen_pink
+# Name a shade of pink (like hot pink)
+
+[said]
+Hot pink
+Light pink
+Magenta
+--- 3
+Rose
+Salmon
+Fuchsia
+Bubblegum
+Coral
+Neon pink
+Dark pink
+--- 10
+Baby pink
+Pastel pink
+Blush
+Rose gold
+Bright pink
+Barbie pink
+Peach
+Flamingo
+Cherry blossom
+Cotton candy
+Pale pink
+Watermelon
+Dusty rose
+Dusty pink
+Carnation
+Strawberry
+Deep pink
+Mauve
+Raspberry
+Ballet pink
+--- 30
+
+[lure]
+Punch
+Lemonade
+Piggy pink
+
+[gem]
+Cerise
+Amaranth
+Shocking pink
+Puce
+Tickle me pink
+Mountbatten pink
+Persian pink
+Millennial pink

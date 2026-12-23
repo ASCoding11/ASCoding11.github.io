@@ -1,0 +1,47 @@
+list: y_aquariumanimals
+# Name an animal you might see at an aquarium
+
+[said]
+Shark
+Fish
+Dolphin
+--- 3
+Penguin
+Stingray
+Octopus
+Jellyfish
+Turtle
+Clownfish
+Seal
+--- 10
+Sea lion
+Otter
+Starfish
+Whale
+Crab
+Seahorse
+Eel
+Lobster
+Pufferfish
+Squid
+Whale shark
+Walrus
+Blue tang
+Electric eel
+Manatee
+Orca
+Manta ray
+Sea urchin
+Sea anemone
+Hammerhead shark
+--- 30
+
+[gem]
+Leafy seadragon
+Cuttlefish
+Axolotl
+Japanese spider crab
+Garden eel
+Archerfish
+Arapaima
+Lionfish

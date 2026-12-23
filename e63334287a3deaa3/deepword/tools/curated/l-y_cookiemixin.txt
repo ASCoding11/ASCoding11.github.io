@@ -1,0 +1,39 @@
+list: y_cookiemixin
+# Name something you put in cookies
+
+[said]
+chocolate chips
+sugar
+flour
+--- 3
+eggs
+butter
+m&ms
+oatmeal
+raisins
+vanilla
+peanut butter
+--- 10
+salt
+brown sugar
+milk
+baking soda
+sprinkles
+macadamia nuts
+white chocolate chips
+cinnamon
+baking powder
+walnuts
+oreos
+marshmallows
+chocolate
+caramel
+pecans
+love
+
+[gem]
+cream of tartar
+molasses
+browned butter
+espresso powder
+pretzels

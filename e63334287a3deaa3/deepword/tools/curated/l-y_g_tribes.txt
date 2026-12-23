@@ -1,0 +1,47 @@
+list: y_g_tribes
+# Name a Native American tribe or nation
+
+[said]
+Cherokee
+Navajo
+Sioux
+--- 3
+Apache
+Iroquois
+Cheyenne
+Comanche
+Choctaw
+Seminole
+Creek
+--- 10
+Mohawk
+Hopi
+Lakota
+Blackfoot
+Shawnee
+Pawnee
+Mohegan
+Wampanoag
+Chickasaw
+Crow
+Ute
+Shoshone
+Nez Perce
+Algonquin
+Lenape
+Chinook
+Powhatan
+Seneca
+Ojibwe
+Pueblo
+--- 30
+
+[gem]
+Tlingit
+Osage
+Narragansett
+Zuni
+Kwakiutl
+Haida
+Lumbee
+Tohono O'odham

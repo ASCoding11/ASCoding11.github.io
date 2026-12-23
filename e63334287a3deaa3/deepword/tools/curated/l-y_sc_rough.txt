@@ -1,0 +1,47 @@
+list: y_sc_rough
+# Name something bumpy, rough or scratchy
+
+[said]
+sandpaper
+road
+rock
+--- 3
+bark
+carpet
+concrete
+cactus
+brick
+skin
+sweater
+--- 10
+gravel
+pineapple
+sand
+toad
+alligator
+Lego
+basketball
+mountain
+cat's tongue
+orange
+pickle
+golf ball
+ground
+goosebumps
+beard
+pinecone
+wood
+lizard
+shell
+pimple
+--- 30
+
+[gem]
+braille
+strawberry
+bubble wrap
+nail file
+corduroy
+popcorn ceiling
+pumice stone
+toad skin

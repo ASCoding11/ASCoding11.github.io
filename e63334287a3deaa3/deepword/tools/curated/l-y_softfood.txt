@@ -1,0 +1,45 @@
+list: y_softfood
+# Name something soft to eat
+
+[said]
+bread
+marshmallows
+ice cream
+--- 3
+pudding
+mashed potatoes
+bananas
+yogurt
+cake
+jello
+cotton candy
+--- 10
+donuts
+pancakes
+cookies
+eggs
+rolls
+noodles
+rice
+cupcakes
+cheese
+avocado
+oatmeal
+muffins
+applesauce
+brownies
+mac and cheese
+tofu
+soup
+peaches
+cheesecake
+croissant
+--- 30
+
+[gem]
+angel food cake
+brie
+souffle
+brioche
+steamed buns
+ladyfingers

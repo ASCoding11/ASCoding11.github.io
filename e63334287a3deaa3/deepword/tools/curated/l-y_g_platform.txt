@@ -1,0 +1,45 @@
+list: y_g_platform
+# Name a jumping or platform video game, like Super Mario Bros.
+
+[said]
+Sonic the Hedgehog
+Donkey Kong
+Super Mario Odyssey
+--- 3
+Super Mario 64
+Crash Bandicoot
+Celeste
+Geometry Dash
+Kirby
+Rayman
+Super Mario World
+--- 10
+Super Mario Galaxy
+Mega Man
+Cuphead
+Hollow Knight
+Super Mario Maker
+New Super Mario Bros.
+Doodle Jump
+Spyro
+Subway Surfers
+Donkey Kong Country
+Super Mario Bros. Wonder
+LittleBigPlanet
+Yoshi's Island
+A Hat in Time
+Banjo-Kazooie
+Fireboy and Watergirl
+Only Up!
+Super Meat Boy
+Ratchet & Clank
+Astro Bot
+--- 30
+
+[gem]
+Pitfall!
+Shovel Knight
+Earthworm Jim
+Bubble Bobble
+Psychonauts
+Vib-Ribbon

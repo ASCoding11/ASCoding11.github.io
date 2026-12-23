@@ -1,0 +1,45 @@
+list: y_c_flyer
+# Name a character who can fly
+
+[said]
+Superman
+Peter Pan
+Tinker Bell
+--- 3
+Iron Man
+Dumbo
+Supergirl
+Thor
+Buzz Lightyear
+Harry Potter
+Santa Claus
+--- 10
+Rudolph
+Captain Marvel
+Aladdin
+Genie
+Toothless
+Mary Poppins
+Goku
+Pegasus
+Zazu
+Iago
+Falcon
+Tooth Fairy
+Cupid
+Charizard
+Hedwig
+Wicked Witch of the West
+Vision
+Green Lantern
+Astro Boy
+Dracula
+--- 30
+
+[gem]
+Mighty Mouse
+Kiki
+Icarus
+Falkor
+Woodstock
+Rocket J. Squirrel

@@ -1,0 +1,42 @@
+list: y_sc_techpeople
+# Name a famous person in computers, the internet or tech
+
+[said]
+Steve Jobs
+Bill Gates
+Elon Musk
+--- 3
+Mark Zuckerberg
+Jeff Bezos
+Alan Turing
+Tim Cook
+Steve Wozniak
+Sam Altman
+Larry Page
+--- 10
+Sergey Brin
+Ada Lovelace
+Tim Berners-Lee
+Jack Dorsey
+Satya Nadella
+Grace Hopper
+Sundar Pichai
+Jensen Huang
+Charles Babbage
+Katherine Johnson
+Evan Spiegel
+Markus Persson
+Paul Allen
+Steve Ballmer
+MrBeast
+Linus Sebastian
+
+[gem]
+Hedy Lamarr
+Margaret Hamilton
+Susan Wojcicki
+Linus Torvalds
+Vint Cerf
+Radia Perlman
+Tom Anderson
+Gabe Newell

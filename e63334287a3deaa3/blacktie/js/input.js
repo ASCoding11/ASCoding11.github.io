@@ -14,7 +14,7 @@
  * Keyboard and mouse (December 2026 layout):
  *   W A S D move · double-tap W to sprint (it lasts while W is held) · Alt walk
  *   Shift or the right mouse button aim (the right button also latches on a quick tap, so a trackpad can aim and click)
- *   Left mouse fire · Space jump/vault/roll · Ctrl or C stealth · Q cover · R reload · T melee · G throw · Tab wheel
+ *   Left mouse fire · Space jump/vault/roll · C or Ctrl stealth · Q cover · R reload · T melee · G throw · Tab wheel
  *   E use/swap · F vehicle · B drop · X previous weapon · V camera · M map · Esc or P pause
  * Gamepad (standard layout): left stick move, click it to sprint; right stick look, click it for stealth; LT aim,
  *   RT fire, A jump, B melee, X reload, Y use, LB wheel, RB cover, d-pad up previous / down throw / left drop /
@@ -66,13 +66,16 @@
   };
   I.assist = function () { return I.lastDevice !== 'kbm' || RP.settings.targeting !== 'free'; };
 
+  var ctrl = false;   // Ctrl is held
   function gameKey(e) {
     if (e.code === 'Tab' || e.code === 'Space' || e.code === 'AltLeft' || e.code === 'AltRight' || /Arrow|Control/.test(e.code)) e.preventDefault();
+    // sneaking on Ctrl, the other game keys are the browser's shortcuts (Ctrl+S, D, F, R): not while playing
+    else if (e.ctrlKey && RP.G.running && !RP.G.paused) e.preventDefault();
   }
   I.init = function (canvas) {
     I.canvas = canvas;
     window.addEventListener('keydown', function (e) {
-      var a = KEYS[e.code]; if (!a) return;
+      ctrl = e.ctrlKey; var a = KEYS[e.code]; if (!a) return;
       gameKey(e); I.lastDevice = 'kbm';
       if (RP.G.paused && a !== 'pause' && a !== 'map') return;
       if (e.repeat) return;
@@ -80,11 +83,11 @@
       keys[a] = true;
     });
     window.addEventListener('keyup', function (e) {
-      var a = KEYS[e.code]; if (!a) return;
+      ctrl = e.ctrlKey; var a = KEYS[e.code]; if (!a) return;
       keys[a] = false;
       if (e.code === 'KeyW' || e.code === 'ArrowUp') wUp();
     });
-    window.addEventListener('blur', function () { keys = {}; kbSprint = false; letGoOfAim(); });
+    window.addEventListener('blur', function () { keys = {}; ctrl = false; kbSprint = false; letGoOfAim(); });
     canvas.addEventListener('mousedown', function (e) {
       if (RP.touch && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
       if (!I.locked && !RP.G.paused && !RP.test && canvas.requestPointerLock) canvas.requestPointerLock();
@@ -101,6 +104,8 @@
       I.locked = document.pointerLockElement === canvas;
       if (!I.locked) { letGoOfAim(); kbSprint = false; if (!RP.G.paused && RP.G.running && !RP.test) RP.emit('wantPause'); }
     });
+    // Ctrl+W (sneaking forward on Ctrl) closes the tab and no page may stop that key: ask first, and only then
+    window.addEventListener('beforeunload', function (e) { if (ctrl && RP.G.running && !RP.G.paused) { e.preventDefault(); e.returnValue = ''; } });
     if (RP.touch) initTouch();
   };
   var wheelAcc = 0;

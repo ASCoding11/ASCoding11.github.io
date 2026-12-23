@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Explore real places in 3D – ASCoding</title>
+<meta name="description" content="Walk or fly around real places in your browser, built in 3D from public maps and laser surveys. Princeton and the University of Chicago are open. Free, no download or account needed.">
+<link rel="canonical" href="https://ascoding11.github.io/explore/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASCoding">
+<meta property="og:title" content="Explore real places in 3D">
+<meta property="og:description" content="Walk or fly around real places in your browser, built in 3D from public maps and laser surveys.">
+<meta property="og:url" content="https://ascoding11.github.io/explore/">
+<meta property="og:image" content="https://ascoding11.github.io/explore/princeton/preview.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Explore real places in 3D">
+<meta name="twitter:description" content="Walk or fly around real places in your browser, built in 3D from public maps and laser surveys.">
+<meta name="twitter:image" content="https://ascoding11.github.io/explore/princeton/preview.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Explore real places in 3D",
+ "url": "https://ascoding11.github.io/explore/",
+ "description": "Walk or fly around real places in your browser, built in 3D from public maps and laser surveys.",
+ "isPartOf": { "@type": "WebSite", "name": "ASCoding", "url": "https://ascoding11.github.io/" },
+ "hasPart": [
+  { "@type": "WebApplication", "name": "University of Chicago in 3D", "url": "https://ascoding11.github.io/explore/chicago/" },
+  { "@type": "WebApplication", "name": "Princeton University in 3D", "url": "https://ascoding11.github.io/explore/princeton/" }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css"> <!-- the home page's look, black like it (see README) -->
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/offline.js" defer></script>
+<script src="/prefetch.js" defer></script>
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="ASCoding">
+<meta name="application-name" content="ASCoding">
+<style>
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:44px 0 0;padding:0;list-style:none}
+.how b{display:block;margin:0 0 6px;font-weight:600;color:var(--ink)}
+.how span{color:var(--ink-2)}
+.made{max-width:68ch;margin:40px 0 0;color:var(--ink-2)}
+.made a{color:inherit;text-underline-offset:3px}
+@media (max-width:760px){.how{grid-template-columns:1fr;gap:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="wordmark" href="../">ASCoding</a>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../projects/">Web Development Projects</a><a href="../productivity/">Productivity</a><a href="../engineering/">Engineering Projects</a><a href="../marketplace/">Marketplace</a></nav>
+  </div>
+  <header>
+    <h1>Explore real places</h1>
+    <p class="intro">Walk or fly around real places in your browser. The buildings, paths and trees stand where they do in life, and you choose the hour and the season.</p>
+  </header>
+
+  <!-- To add a place, copy a whole <article class="project"> block (newest first), and add the place to sitemap.xml and to
+       hasPart above. How a place is made: explore/ in README.md. -->
+  <section aria-label="Places">
+    <div class="stack">
+    <article class="project">
+      <a class="shot" href="chicago/" aria-label="Open the University of Chicago in 3D">
+        <img src="chicago/preview.jpg" srcset="chicago/preview-640.webp 640w, chicago/preview-1280.webp 1280w, chicago/preview.jpg 1920w" sizes="(max-width:900px) calc(100vw - 40px), 1120px" alt="Harper Memorial Library in afternoon light: a long limestone front with tall pointed windows between two battlemented towers, a bronze statue on a granite pedestal before it, and trees in autumn colour." width="1920" height="1200">
+      </a>
+      <div class="body">
+        <h3>University of Chicago</h3>
+        <p>Limestone towers and red tile roofs in Hyde Park, from the Mansueto Library’s glass dome to the Law School’s pool. Go in under the gargoyles of Cobb Gate, cross the bridge over Botany Pond, or stand back on the Midway to see the two towers of Harper Library.</p>
+        <ul class="feats">
+          <li>About 800 buildings and 4,700 trees, placed from public surveys</li>
+          <li>21 sights to find, from Robie House to the spot of the first nuclear chain reaction</li>
+          <li>Any hour from dawn to night, in autumn, summer or spring</li>
+          <li>Keyboard and mouse, a game controller, or two thumbs on a phone</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="chicago/">Walk around UChicago</a>
+        </div>
+      </div>
+    </article>
+    <article class="project">
+      <a class="shot" href="princeton/" aria-label="Open Princeton University in 3D">
+        <img src="princeton/preview.jpg" srcset="princeton/preview-640.webp 640w, princeton/preview-1280.webp 1280w, princeton/preview.jpg 1920w" sizes="(max-width:900px) calc(100vw - 40px), 1120px" alt="Blair Arch at Princeton in late afternoon light: a stone tower over a pointed arch, a broad flight of steps, and trees in autumn colour." width="1920" height="1200" loading="lazy">
+      </a>
+      <div class="body">
+        <h3>Princeton University</h3>
+        <p>The whole campus on a clear autumn afternoon, from FitzRandolph Gate to the Graduate College. Climb the steps through Blair Arch, stand among the columns of Whig Hall, or fly up to the clock on Nassau Hall.</p>
+        <ul class="feats">
+          <li>More than 500 buildings and nearly 8,000 trees, placed from public surveys</li>
+          <li>18 sights to find, each with its story, or a tour that flies you to all of them</li>
+          <li>Any hour from dawn to night, in autumn, summer or spring</li>
+          <li>Keyboard and mouse, a game controller, or two thumbs on a phone</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="princeton/">Walk around Princeton</a>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section aria-label="How to get around">
+    <ul class="how">
+      <li><b>On a computer</b><span>W, A, S and D walk and the mouse looks. Hold Shift to run, press F to fly and M for the map.</span></li>
+      <li><b>On a phone</b><span>Your left thumb walks and your right thumb looks. Turn the phone sideways for a wider view.</span></li>
+      <li><b>If it feels slow</b><span>Open Settings and pick a lower detail. The page also eases off by itself on slower computers.</span></li>
+    </ul>
+    <p class="made">Monuments around the world are next. These are our own models, made from maps by <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and the <a href="https://overturemaps.org">Overture Maps Foundation</a> and laser surveys by the US Geological Survey. They aren’t made or endorsed by the places shown.</p>
+  </section>
+
+  <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../outreach/">Outreach</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
+</div>
+<script src="/analytics/tracker.js" data-site="games" defer></script>
+<script src="/account/account.js" defer></script>
+</body>
+</html>

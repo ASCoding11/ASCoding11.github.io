@@ -1,0 +1,41 @@
+prompt: 1151 | Name a country that grows coffee
+
+[said]
+Colombia
+Brazil
+Ethiopia
+--- 3
+Costa Rica
+Kenya
+Vietnam
+Guatemala
+Indonesia
+United States
+Mexico
+--- 10
+Peru
+Jamaica
+Honduras
+India
+Nicaragua
+Uganda
+Ecuador
+Venezuela
+Panama
+El Salvador
+Cuba
+Dominican Republic
+Tanzania
+Bolivia
+Rwanda
+Haiti
+Philippines
+China
+Ghana
+Ivory Coast
+--- 30
+
+[gem]
+Burundi
+Malawi
+East Timor

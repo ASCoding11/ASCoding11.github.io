@@ -1,0 +1,47 @@
+list: y_mcdonaldsitem
+# Name something on the menu at McDonald's, Wendy's or Burger King
+
+[said]
+french fries
+big mac
+chicken nuggets
+--- 3
+cheeseburger
+whopper
+frosty
+mcflurry
+happy meal
+hamburger
+quarter pounder
+--- 10
+chicken sandwich
+milkshake
+baconator
+apple pie
+soda
+filet-o-fish
+mcdouble
+hash brown
+egg mcmuffin
+salad
+chicken fries
+ice cream
+onion rings
+mcgriddle
+snack wrap
+water
+spicy nuggets
+hotcakes
+chili
+baked potato
+--- 30
+
+[gem]
+junior bacon cheeseburger
+impossible whopper
+shamrock shake
+dave's single
+asiago ranch chicken club
+big king
+cini minis
+arch deluxe

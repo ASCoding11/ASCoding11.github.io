@@ -1,0 +1,6 @@
+prompt: 1759 | Name a word with PAN hiding inside it (like comPANy)
+
+[gem]
+tympani
+panache
+hispanidad

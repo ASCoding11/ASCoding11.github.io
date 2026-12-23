@@ -1,0 +1,39 @@
+list: y_catcoats
+# Name a cat color or coat pattern (like tabby)
+
+[said]
+Tabby
+Calico
+Black
+--- 3
+Orange
+Tuxedo
+Tortoiseshell
+White
+Gray
+Siamese
+Striped
+--- 10
+Brown
+Spotted
+Orange tabby
+Cream
+Bicolor
+Brown tabby
+Gray tabby
+Blue
+Marbled
+Hairless
+Golden
+Tricolor
+Mackerel tabby
+
+[gem]
+Dilute calico
+Torbie
+Smoke
+Seal point
+Chinchilla
+Lilac point
+Van
+Ticked tabby

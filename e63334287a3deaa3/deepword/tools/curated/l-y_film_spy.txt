@@ -1,0 +1,41 @@
+list: y_film_spy
+# Name a spy or secret-agent movie
+
+[said]
+Spy Kids
+Mission: Impossible
+Cars 2
+--- 3
+Johnny English
+Agent Cody Banks
+Skyfall
+Get Smart
+Spies in Disguise
+No Time to Die
+Spy Kids 2: Island of Lost Dreams
+--- 10
+Casino Royale
+The Man from U.N.C.L.E.
+Cats & Dogs
+Central Intelligence
+The Spy Next Door
+Mission: Impossible – Fallout
+Spy
+The Bourne Identity
+GoldenEye
+Mr. & Mrs. Smith
+My Spy
+Knight and Day
+Goldfinger
+Black Widow
+Spy Kids 3-D: Game Over
+Bridge of Spies
+Totally Spies! The Movie
+
+[gem]
+Harriet the Spy
+North by Northwest
+Condorman
+If Looks Could Kill
+Stormbreaker
+Our Man Flint

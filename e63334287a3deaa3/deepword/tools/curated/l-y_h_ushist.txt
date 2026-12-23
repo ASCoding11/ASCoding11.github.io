@@ -1,0 +1,44 @@
+list: y_h_ushist
+# Name a famous person from American history
+
+[said]
+Martin Luther King Jr.
+George Washington
+Abraham Lincoln
+--- 3
+Rosa Parks
+Benjamin Franklin
+Thomas Jefferson
+Harriet Tubman
+Alexander Hamilton
+Paul Revere
+Betsy Ross
+--- 10
+Frederick Douglass
+Amelia Earhart
+Helen Keller
+Neil Armstrong
+Franklin D. Roosevelt
+Theodore Roosevelt
+John F. Kennedy
+Thomas Edison
+Susan B. Anthony
+Jackie Robinson
+Sacagawea
+Barack Obama
+Orville Wright
+Wilbur Wright
+Eleanor Roosevelt
+Ulysses S. Grant
+Henry Ford
+Davy Crockett
+John Adams
+Clara Barton
+--- 30
+
+[gem]
+Sojourner Truth
+Daniel Boone
+Sitting Bull
+Cesar Chavez
+Ruby Bridges

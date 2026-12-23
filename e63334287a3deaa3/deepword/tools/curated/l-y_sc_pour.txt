@@ -1,0 +1,47 @@
+list: y_sc_pour
+# Name something you can pour
+
+[said]
+water
+milk
+juice
+--- 3
+soda
+cereal
+syrup
+coffee
+sugar
+salt
+lemonade
+--- 10
+sand
+tea
+concrete
+oil
+ketchup
+soup
+gas
+honey
+ice
+paint
+orange juice
+gravy
+chocolate syrup
+hot chocolate
+sauce
+rice
+flour
+salad dressing
+dirt
+glue
+--- 30
+
+[gem]
+molasses
+dog food
+cat litter
+candle wax
+Gatorade dumped on a coach
+bubble bath
+milkshake
+pepper

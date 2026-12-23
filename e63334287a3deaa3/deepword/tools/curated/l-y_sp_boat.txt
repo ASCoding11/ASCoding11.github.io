@@ -1,0 +1,44 @@
+list: y_sp_boat
+# Name a sport that uses a boat, canoe or kayak
+
+[said]
+rowing
+sailing
+kayaking
+--- 3
+canoeing
+rafting
+yacht racing
+water skiing
+fishing
+wakeboarding
+dragon boat racing
+--- 10
+powerboat racing
+sculling
+tubing
+canoe polo
+kayak racing
+canoe slalom
+america's cup
+jet boat racing
+bass fishing
+whitewater kayaking
+canoe sprint
+sea kayaking
+paddling
+scuba diving
+parasailing
+wake surfing
+kneeboarding
+double sculls
+coxed eight
+gondola racing
+--- 30
+
+[gem]
+outrigger canoeing
+punting
+ice yachting
+gig rowing
+cardboard boat racing

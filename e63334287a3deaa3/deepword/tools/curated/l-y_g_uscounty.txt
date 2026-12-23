@@ -1,0 +1,45 @@
+list: y_g_uscounty
+# Name a US county
+
+[said]
+Orange County
+Los Angeles County
+Cook County
+--- 3
+Miami-Dade County
+Harris County
+Kings County
+Queens County
+Dallas County
+Montgomery County
+Washington County
+--- 10
+Broward County
+Suffolk County
+Nassau County
+Westchester County
+Fairfax County
+San Diego County
+Jefferson County
+Clark County
+Wayne County
+Jackson County
+King County
+Fulton County
+Bucks County
+Lincoln County
+Franklin County
+Bergen County
+Santa Clara County
+Maricopa County
+Prince George's County
+Riverside County
+--- 30
+
+[gem]
+Deaf Smith County
+Loving County
+Humboldt County
+Kalawao County
+Lac qui Parle County
+Yellow Medicine County

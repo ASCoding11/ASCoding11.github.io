@@ -1,0 +1,47 @@
+list: y_lf_nyedo
+# Name something people do on New Year's Eve
+
+[said]
+Watch the ball drop
+Watch fireworks
+Party
+--- 3
+Count down
+Stay up late
+Kiss
+Dance
+Eat
+Make resolutions
+Toast
+--- 10
+Celebrate
+Watch TV
+Hang out with friends
+Spend time with family
+Sing
+Blow noisemakers
+Yell happy new year
+Play games
+Sleep
+Cook
+Hug
+Throw confetti
+Wear party hats
+Dress up
+Take pictures
+Pop balloons
+Light sparklers
+Go to Times Square
+
+[lure]
+Watch a movie
+Drink sparkling cider
+Text friends
+Play board games
+
+[gem]
+Eat twelve grapes
+Bang pots and pans
+Polar bear plunge
+Walk around with a suitcase
+Break plates

@@ -1,0 +1,57 @@
+list: y_lf_red
+# Name something red
+
+[said]
+Apple
+Strawberry
+Fire truck
+--- 3
+Blood
+Rose
+Tomato
+Stop sign
+Cherry
+Heart
+Lipstick
+--- 10
+Car
+Ketchup
+Ladybug
+Cardinal
+Clifford
+Elmo
+Fire
+Stoplight
+Santa
+Crayon
+Watermelon
+Hot sauce
+Ruby
+Wagon
+Spider-Man
+Raspberry
+Pepper
+Mars
+Lobster
+Lava
+--- 30
+
+[lure]
+Sunburn
+Lightning McQueen
+Poppy
+Brick
+Coca-Cola can
+Crab
+Target logo
+Shirt
+
+[gem]
+Rudolph's nose
+Little Red Riding Hood
+Barn
+Red panda
+Clown nose
+Poison dart frog
+Netflix logo
+Beet

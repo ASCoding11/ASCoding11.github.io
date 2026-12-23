@@ -1,0 +1,34 @@
+list: y_g_egypt
+# Name a city or town in Egypt
+
+[said]
+Cairo
+Alexandria
+Giza
+--- 3
+Luxor
+Aswan
+Sharm El Sheikh
+Port Said
+Suez
+Hurghada
+Memphis
+--- 10
+Rosetta
+Dahab
+Damietta
+Ismailia
+Mansoura
+Asyut
+Tanta
+Siwa
+Minya
+Marsa Alam
+Edfu
+
+[gem]
+Mersa Matruh
+Saqqara
+Zagazig
+Kom Ombo
+Esna

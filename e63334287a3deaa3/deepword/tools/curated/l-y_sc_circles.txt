@@ -1,0 +1,47 @@
+list: y_sc_circles
+# Name something shaped like a circle
+
+[said]
+wheel
+clock
+pizza
+--- 3
+ball
+sun
+plate
+coin
+donut
+tire
+ring
+--- 10
+moon
+cookie
+button
+Earth
+pancake
+hula hoop
+CD
+frisbee
+steering wheel
+bowl
+orange
+lid
+eye
+bagel
+polka dot
+stop light
+watch
+letter O
+trampoline
+record
+--- 30
+
+[gem]
+manhole cover
+petri dish
+tambourine
+Saturn's rings
+Ferris wheel
+tree ring
+crop circle
+communion wafer

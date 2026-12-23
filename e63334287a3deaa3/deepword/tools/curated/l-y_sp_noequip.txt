@@ -1,0 +1,44 @@
+list: y_sp_noequip
+# Name a sport that needs almost no equipment
+
+[said]
+running
+soccer
+swimming
+--- 3
+tag
+wrestling
+track
+cross country
+sprinting
+hiking
+walking
+--- 10
+gymnastics
+karate
+yoga
+dance
+push-ups
+martial arts
+jumping
+long jump
+sumo
+parkour
+judo
+hide and seek
+marathon
+arm wrestling
+kabaddi
+cartwheels
+jogging
+race walking
+calisthenics
+tai chi
+--- 30
+
+[gem]
+thumb wrestling
+tug of war
+kho kho
+capoeira
+bodysurfing

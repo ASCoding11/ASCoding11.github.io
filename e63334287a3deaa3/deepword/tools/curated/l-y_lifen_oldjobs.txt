@@ -1,0 +1,52 @@
+list: y_lifen_oldjobs
+# Name an old-time job that hardly anyone does today (like milkman)
+
+[said]
+Milkman
+Blacksmith
+Knight
+--- 3
+Chimney sweep
+Cowboy
+Shoemaker
+Lamplighter
+Butler
+Maid
+Elevator operator
+--- 10
+Newspaper boy
+Telephone operator
+Gold miner
+Jester
+Ice man
+Typist
+Sheriff
+Tailor
+Pony Express rider
+Town crier
+Coal miner
+Candle maker
+Shepherd
+Butcher
+Carriage driver
+Video store clerk
+Lighthouse keeper
+Seamstress
+Farmer
+
+[lure]
+Alchemist
+Soda jerk
+Shoe shiner
+Telegraph operator
+Pirate
+
+[gem]
+Cooper
+Fletcher
+Pinsetter
+Haberdasher
+Rat catcher
+Knocker-upper
+Wheelwright
+Log driver

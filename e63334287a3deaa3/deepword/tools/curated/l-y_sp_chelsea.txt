@@ -1,0 +1,47 @@
+list: y_sp_chelsea
+# Name a player who has played for Chelsea
+
+[said]
+Cole Palmer
+Didier Drogba
+Eden Hazard
+--- 3
+Frank Lampard
+John Terry
+Christian Pulisic
+N'Golo Kanté
+Enzo Fernández
+Romelu Lukaku
+Kai Havertz
+--- 10
+Mason Mount
+Raheem Sterling
+Thiago Silva
+Petr Čech
+Moisés Caicedo
+Reece James
+Fernando Torres
+João Félix
+Nicolas Jackson
+Timo Werner
+Jorginho
+Diego Costa
+Olivier Giroud
+Pierre-Emerick Aubameyang
+Conor Gallagher
+Marc Cucurella
+Mateo Kovačić
+Antonio Rüdiger
+Sam Kerr
+Ashley Cole
+--- 30
+
+[gem]
+Gianfranco Zola
+Ruud Gullit
+Peter Osgood
+Hernán Crespo
+Claude Makélélé
+Gianluca Vialli
+Tore André Flo
+Juan Mata

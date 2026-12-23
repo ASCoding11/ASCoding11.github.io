@@ -1,0 +1,47 @@
+list: y_sc_measurable
+# Name something about a person, a place or a thing that you can measure
+
+[said]
+height
+weight
+length
+--- 3
+temperature
+distance
+time
+speed
+width
+age
+volume
+--- 10
+mass
+depth
+size
+heart rate
+area
+shoe size
+blood pressure
+foot
+waist
+rainfall
+wind speed
+perimeter
+flour
+density
+IQ
+energy
+pressure
+strength
+loudness
+arm
+--- 30
+
+[gem]
+humidity
+earthquake strength
+wingspan
+acidity
+brightness
+circumference
+horsepower
+altitude

@@ -1,0 +1,47 @@
+list: y_spaceanimals
+# Name an animal that has been to space, or one you can find in the stars (like a constellation)
+
+[said]
+Dog
+Monkey
+Chimpanzee
+--- 3
+Bear
+Lion
+Mouse
+Fruit fly
+Ram
+Crab
+Bull
+--- 10
+Scorpion
+Fish
+Goat
+Rat
+Cat
+Horse
+Spider
+Rabbit
+Frog
+Snake
+Ant
+Swan
+Eagle
+Turtle
+Tardigrade
+Dragon
+Jellyfish
+Bee
+Wolf
+Little bear
+--- 30
+
+[gem]
+Newt
+Squid
+Quail
+Guinea pig
+Giraffe
+Lizard
+Toucan
+Swordfish

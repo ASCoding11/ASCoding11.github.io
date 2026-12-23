@@ -1,0 +1,46 @@
+list: y_appliance
+# Name a kitchen appliance or machine
+
+[said]
+microwave
+oven
+refrigerator
+--- 3
+toaster
+stove
+blender
+dishwasher
+air fryer
+freezer
+mixer
+--- 10
+coffee maker
+toaster oven
+crock pot
+rice cooker
+waffle maker
+instant pot
+food processor
+ice maker
+ice cream maker
+juicer
+hand mixer
+griddle
+can opener
+kettle
+grill
+popcorn maker
+bread maker
+espresso machine
+garbage disposal
+deep fryer
+--- 30
+
+[gem]
+sous vide
+food dehydrator
+immersion blender
+trash compactor
+warming drawer
+soda stream
+vacuum sealer

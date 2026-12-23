@@ -1,0 +1,47 @@
+list: y_whiskers
+# Name an animal with whiskers
+
+[said]
+Cat
+Dog
+Mouse
+--- 3
+Rat
+Rabbit
+Seal
+Lion
+Tiger
+Catfish
+Walrus
+--- 10
+Otter
+Hamster
+Fox
+Cheetah
+Raccoon
+Horse
+Leopard
+Squirrel
+Bear
+Sea lion
+Goat
+Guinea pig
+Jaguar
+Koi
+Wolf
+Ferret
+Hedgehog
+Beaver
+Kitten
+Lynx
+--- 30
+
+[gem]
+Manatee
+Chinchilla
+Whiskered auklet
+Red panda
+Dugong
+Pig
+Shrew
+Goatfish

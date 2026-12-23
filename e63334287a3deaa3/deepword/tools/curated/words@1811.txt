@@ -1,0 +1,6 @@
+prompt: 1811 | Name a word that starts with MULTI (like MULTIPLY)
+
+[gem]
+multicolored
+multiplicand
+multiverse

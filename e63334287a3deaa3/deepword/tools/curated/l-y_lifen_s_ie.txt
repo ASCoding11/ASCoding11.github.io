@@ -1,0 +1,54 @@
+list: y_lifen_s_ie
+# Name an Irish or Scottish last name (like O'Connor)
+
+[said]
+Murphy
+Kelly
+Sullivan
+--- 3
+O'Brien
+Ryan
+McDonald
+Kennedy
+Campbell
+O'Connor
+Stewart
+--- 10
+Smith
+O'Reilly
+Walsh
+O'Neil
+Byrne
+Gallagher
+Doyle
+McGregor
+Murray
+McCarthy
+Quinn
+Scott
+O'Malley
+McKenzie
+Flanagan
+Wallace
+Brady
+Fitzgerald
+Lynch
+Graham
+--- 30
+
+[lure]
+McGonagall
+McFly
+McDuck
+Finnegan
+Bruce
+
+[gem]
+McLaughlin
+Fitzpatrick
+Urquhart
+Sinclair
+Buchanan
+MacGillivray
+Dunleavy
+McConaughey

@@ -1,0 +1,38 @@
+list: y_g_hi
+# Name a city or town in Hawaii
+
+[said]
+Honolulu
+Hilo
+Lahaina
+--- 3
+Kailua-Kona
+Waikiki
+Pearl City
+Kihei
+Kailua
+Hana
+Princeville
+--- 10
+Haleiwa
+Lihue
+Kapolei
+Kahului
+Kaneohe
+Waimea
+Wailuku
+Paia
+Poipu
+Kapaa
+Waipahu
+Wahiawa
+Mililani
+Wailea
+Laie
+
+[gem]
+Hanapepe
+Volcano
+Captain Cook
+Pahoa
+Lanai City

@@ -1,0 +1,8 @@
+prompt: 1791 | Name a word that starts with PHOTO (like PHOTOGRAPH)
+
+[gem]
+photofinish
+photostat
+photog
+photoflash
+photomontage

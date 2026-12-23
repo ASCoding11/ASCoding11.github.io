@@ -1,0 +1,47 @@
+list: y_w_piratesay
+# Name a word or phrase a pirate or sailor would say (like AHOY)
+
+[said]
+Arr
+Matey
+Aye aye
+--- 3
+Walk the plank
+Shiver me timbers
+Yo ho ho
+Treasure
+Captain
+Booty
+Land ho
+--- 10
+Avast
+Ship
+Parrot
+Loot
+Gold
+Plunder
+Scurvy
+Anchor
+Starboard
+Port
+Swab the deck
+Landlubber
+Ye
+Sea
+Abandon ship
+Sail
+Hook
+Jolly Roger
+Cannon
+Man overboard
+--- 30
+
+[gem]
+Scallywag
+Blimey
+Davy Jones' locker
+Crow's nest
+Keelhaul
+Buccaneer
+Batten down the hatches
+Doubloons

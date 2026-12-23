@@ -1,0 +1,45 @@
+list: y_bugparts
+# Name a part of a bug, a spider or a butterfly
+
+[said]
+Wings
+Legs
+Antennae
+--- 3
+Eyes
+Head
+Stinger
+Body
+Abdomen
+Thorax
+Fangs
+--- 10
+Mouth
+Shell
+Pincers
+Hair
+Feet
+Web
+Teeth
+Butt
+Tail
+Brain
+Guts
+Six legs
+Eight legs
+Eight eyes
+Heart
+Stomach
+Claws
+Compound eyes
+Mandibles
+
+[gem]
+Proboscis
+Spinnerets
+Pedipalps
+Elytra
+Ovipositor
+Spiracles
+Chelicerae
+Pollen basket

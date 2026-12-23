@@ -1,0 +1,37 @@
+list: y_g_az
+# Name a city or town in Arizona
+
+[said]
+Phoenix
+Tucson
+Scottsdale
+--- 3
+Tempe
+Flagstaff
+Mesa
+Sedona
+Yuma
+Glendale
+Chandler
+--- 10
+Tombstone
+Gilbert
+Prescott
+Lake Havasu City
+Surprise
+Peoria
+Kingman
+Winslow
+Page
+Bisbee
+Williams
+Goodyear
+Casa Grande
+Nogales
+
+[gem]
+Show Low
+Why
+Jerome
+Snowflake
+Oatman

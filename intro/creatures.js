@@ -27,7 +27,7 @@
 
     /* ---------- the palette (the logo's orange and maroon, and what fire and fur need round them) ---------- */
     var PAL = {
-      furTop: '#A04A17', furSide: '#CD7424', furPale: '#EFE6D6', stripe: '#0E0B09', pad: '#3A2A22', nose: '#8A4A40', amber: '#D99A2B', pupil: '#050404',
+      furTop: '#8E4215', furSide: '#B8661F', furPale: '#B9AE99', stripe: '#0E0B09', pad: '#3A2A22', nose: '#8A4A40', amber: '#D99A2B', pupil: '#050404',
       maroon: '#5E0D0A', crimson: '#A3160F', flame: '#E2571A', gold: '#F4B53C', hot: '#FFE9B0', beak: '#E3A52C', talon: '#B9822A', dark: '#1A120D', shade: '#000000'
     };
     var cache = {};
@@ -202,8 +202,11 @@
         if (kind === 'tiger') {
           coat = [
             // fur: fine streaks along the lie of the coat, and a soft mottle
-            '{ vec3 fp = vRest * vec3(310., 250., 64.); float fw = length(fwidth(fp)); float fk = vSurf.y * (1. - smoothstep(.5, 2.2, fw));',
-            '  float st = an(fp) * .6 + an(fp * 2.1 + 5.) * .4; diffuseColor.rgb *= 1. + (st - .5) * .7 * fk; diffuseColor.rgb *= .88 + .24 * an(vRest * 24.);',
+            // (each grain fades out before it gets as small as a pixel: any nearer that and it shows as a grid of dots)
+            '{ vec3 fp = vRest * vec3(230., 190., 46.); fp.xy += (an(vRest * vec3(31., 27., 9.)) - .5) * 3.; float fw = length(fwidth(fp));',
+            '  float fk = vSurf.y * (1. - smoothstep(.2, .5, fw)), f2 = 1. - smoothstep(.1, .24, fw);',
+            '  float st = mix(.5, an(fp) * .6 + mix(.5, an(fp * 2.1 + 5.), f2) * .4, 1. - smoothstep(.2, .5, fw)); diffuseColor.rgb *= 1. + (st - .5) * .55 * fk;',
+            '  diffuseColor.rgb *= (.88 + .24 * an(vRest * 24.)) * (.93 + .14 * an(vRest * vec3(74., 66., 19.) + 2.));',
             // stripes, counted along vAlong: each has its own width, wanders, and is a little different on the animal's two sides
             '  float reg = vFuv.y, v = vFuv.x, head = clamp(reg, 0., 1.) * step(reg, 1.5), tail = step(2.5, reg);',
             '  float u = vAlong * 11.5 + (an(vRest * vec3(2.6, 3.1, 2.3)) - .5) * 1.25 + (an(vRest * vec3(8., 9., 7.) + 3.) - .5) * .42;',
@@ -218,7 +221,19 @@
             '  float d = abs(abs(f - .11 * sin(v * 4. + h1 * 6.28)) - sp);',
             '  w *= tp * mix(1., .66, smoothstep(0., .1, sp));',
             '  float aa = fwidth(u) * .8 + .035, m = (1. - smoothstep(w - aa, w + aa, d)) * smoothstep(0., .25, tp);',
-            '  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.014, .012, .011) * (.8 + .4 * st), m * clamp(vSurf.z, 0., 1.)); }'
+            '  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.014, .012, .011) * (.8 + .4 * st), m * clamp(vSurf.z, 0., 1.));',
+            // the toes: grooves down the front of each paw
+            '  if (reg > 1.5 && reg < 2.5) { float pz = vRest.z > 0. ? vRest.z - .47 : vRest.z + .5, tg = abs(fract(abs(vRest.x) * 19. + .02) - .5);',
+            '    float toe = (1. - smoothstep(.04, .1, tg)) * smoothstep(0., .035, pz) * (1. - smoothstep(.055, .09, vRest.y)) * smoothstep(.004, .016, vRest.y);',
+            '    diffuseColor.rgb *= 1. - .6 * toe; }',
+            // the set of the mouth: a dark line along the lips that turns down at the corners, the split under the nose, and the
+            // rows of spots the whiskers grow from (drawn here, where they stay sharp, not in the hide's colours)
+            '  if (head > .5) { float ax = abs(vRest.x), my = .845 - .05 * smoothstep(1.12, 1.03, vRest.z);',
+            '    float lip = (1. - smoothstep(.0035, .008, abs(vRest.y - my))) * smoothstep(1.03, 1.055, vRest.z);',
+            '    lip = max(lip, (1. - smoothstep(.003, .007, ax)) * step(my, vRest.y) * step(vRest.y, .915) * step(1.15, vRest.z));',
+            '    vec2 wg = vec2(vRest.z * 58., vRest.y * 64.); float dot1 = 1. - smoothstep(.13, .24, length(fract(wg) - .5));',
+            '    dot1 *= smoothstep(1.07, 1.085, vRest.z) * (1. - smoothstep(1.15, 1.16, vRest.z)) * smoothstep(my + .008, my + .02, vRest.y) * (1. - smoothstep(.915, .93, vRest.y)) * step(.035, ax);',
+            '    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.014, .012, .011), max(lip * .92, dot1 * .6)); } }'
           ].join('\n');
         } else {
           coat = [
@@ -241,7 +256,7 @@
         f = rep(f, '#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + [
           '{ float rf = 1. - clamp(abs(dot(normalize(vViewPosition), normal)), 0., 1.);',
           kind === 'tiger'
-            ? '  float sl = 0.5;\n#if NUM_DIR_LIGHTS > 0\n  sl = clamp(dot(normal, directionalLights[0].direction) * .6 + .4, 0., 1.);\n#endif\n  totalEmissiveRadiance += diffuseColor.rgb * uSunCol * (rf * rf * rf * .16 * sl * sl * vSurf.y);'   // the low sun caught in the fur along its outline, on the side it shines from
+            ? '  float sl = 0.5;\n#if NUM_DIR_LIGHTS > 0\n  sl = clamp(dot(normal, directionalLights[0].direction) * .6 + .4, 0., 1.);\n#endif\n  totalEmissiveRadiance += diffuseColor.rgb * uSunCol * (rf * rf * rf * .05 * sl * sl * vSurf.y);'   // the low sun caught in the fur along its outline, on the side it shines from
             : '  float fl = texture2D(uNoise, vec2(vAlong * 0.6 + vSurf.y * 3.1, uTime * 0.7 + vSurf.y)).r;\n  totalEmissiveRadiance += vColor.rgb * vSurf.z * uGlow * (0.7 + 0.6 * fl) + diffuseColor.rgb * uSunCol * rf * rf * .1;',   // fire in the feather tips
           '  if (uGone > 0.0) totalEmissiveRadiance += uHot * (1.0 - smoothstep(uGone, uGone + 0.1, goneN)) * 14.0; }'
         ].join('\n'));
@@ -269,63 +284,65 @@
     // A big male, in metres: a metre at the shoulder, two from nose to rump and a metre of tail.
     var TIGER = {
       size: 1,
-      // rump, hips, the long belly, the deep chest and the withers; a short thick neck; then the head: a wide skull, a steep
-      // brow the eyes look out from, and a short square muzzle
-      body: [B(-.83, .86, .74, .045, 0), B(-.78, .925, .62, .12, 0), B(-.66, .96, .55, .175, 0), B(-.52, .965, .52, .195, 0), B(-.34, .95, .545, .195, .15), B(-.12, .94, .5, .225, .5), B(.1, .95, .46, .24, .85), B(.28, .985, .445, .235, 1), B(.42, 1, .47, .215, 1),
-        N(.54, .8, 22, .19, .25, .175, 1.5), N(.66, .87, 30, .16, .2, .15, 2.3), N(.77, .93, 18, .155, .17, .15, 3.2),
-        N(.87, .95, 2, .155, .175, .182, 4), N(.94, .945, -6, .132, .17, .175, 4), N(.982, .938, -12, .1, .16, .152, 4), N(1.01, .922, -16, .08, .142, .118, 4, 2.4),
-        N(1.06, .905, -18, .068, .124, .108, 4, 2.7), N(1.108, .89, -18, .054, .112, .1, 4, 2.7), N(1.136, .878, -18, .032, .084, .068, 4, 2.3)],
+      // how much larger than its skull the head is worn (fur, and the ruff a big male grows round his jaw); the head bone carries it
+      head: 1.14,
+      // rump, hips, a belly that hangs level, the deep chest and the withers standing above the back; a neck as thick as the
+      // head; then the head: a wide skull, a steep brow the eyes look out from, and a short, deep, square muzzle
+      body: [B(-.86, .9, .77, .05, 0), B(-.8, .965, .61, .15, 0), B(-.67, 1, .51, .215, 0), B(-.52, 1.005, .465, .24, 0), B(-.33, .985, .455, .245, .15), B(-.12, .975, .435, .265, .5), B(.1, .99, .41, .285, .85), B(.28, 1.035, .395, .29, 1), B(.42, 1.06, .42, .27, 1),
+        N(.57, .8, 20, .262, .285, .228, 1.5), N(.68, .86, 26, .205, .25, .2, 2.3), N(.77, .925, 16, .185, .215, .195, 3.2),
+        N(.84, .945, 6, .165, .195, .2, 3.7), N(.89, .95, 2, .162, .19, .205, 4), N(.94, .95, -5, .148, .185, .192, 4), N(.985, .945, -10, .135, .176, .165, 4, 2.4), N(1.025, .935, -13, .1, .162, .128, 4, 2.5),
+        N(1.07, .922, -15, .092, .142, .108, 4, 2.9), N(1.115, .91, -15, .088, .122, .104, 4, 3), N(1.15, .9, -15, .082, .102, .094, 4, 2.9), N(1.172, .893, -15, .054, .062, .062, 4, 2.4)],
       // a leg, in rings from the top down: [height, how far forward, front, back, half width, bone (0 body, 1 upper, 2 lower, 3 foot), how far out]
-      // heavy in the shoulder and the thigh, thick all the way down to a broad paw
-      fore: [[.91, .37, .05, .06, .03, 0, .1], [.87, .375, .1, .11, .055, .12, .125], [.79, .385, .14, .15, .075, .45, .145], [.68, .375, .14, .15, .078, .85, .15], [.57, .345, .115, .135, .074, 1, .15], [.48, .325, .09, .11, .07, 1.4, .15],
-        [.38, .33, .078, .085, .068, 2, .15], [.26, .338, .068, .072, .063, 2, .15], [.16, .345, .062, .064, .06, 2.4, .15], [.11, .355, .072, .058, .064, 3, .15], [.06, .385, .115, .056, .078, 3, .15], [.022, .4, .13, .054, .085, 3, .15], [0, .4, .11, .044, .068, 3, .15]],
-      hind: [[.9, -.56, .05, .06, .03, 0, .09], [.85, -.555, .12, .12, .055, .12, .115], [.76, -.535, .19, .17, .078, .42, .14], [.66, -.5, .195, .165, .082, .85, .15], [.55, -.475, .145, .14, .076, 1.4, .152], [.46, -.5, .095, .105, .066, 1.8, .152], [.37, -.58, .066, .08, .057, 2, .15],
-        [.29, -.655, .056, .066, .052, 2.5, .15], [.24, -.675, .054, .06, .05, 3, .15], [.16, -.655, .05, .052, .048, 3, .15], [.1, -.64, .055, .052, .052, 3, .15], [.06, -.62, .088, .054, .066, 3, .15], [.022, -.6, .125, .054, .078, 3, .15], [0, -.6, .105, .044, .064, 3, .15]],
+      // a slab of muscle at the shoulder and the thigh, a forearm as thick as a man's thigh, and a paw broader than the leg above it
+      fore: [[.95, .37, .05, .06, .03, 0, .12], [.9, .375, .11, .12, .06, .12, .15], [.8, .385, .16, .17, .09, .45, .175], [.68, .375, .165, .17, .098, .85, .185], [.57, .345, .14, .155, .095, 1, .185], [.48, .325, .112, .13, .09, 1.4, .185],
+        [.38, .33, .098, .104, .086, 2, .185], [.26, .338, .086, .09, .08, 2, .185], [.16, .345, .078, .08, .076, 2.4, .185], [.11, .355, .09, .074, .082, 3, .185], [.06, .39, .15, .072, .104, 3, .185], [.022, .405, .17, .07, .112, 3, .185], [0, .405, .145, .058, .092, 3, .185]],
+      hind: [[.93, -.56, .05, .06, .03, 0, .1], [.87, -.555, .13, .13, .06, .12, .13], [.77, -.535, .21, .19, .09, .42, .16], [.66, -.5, .215, .185, .098, .85, .172], [.55, -.475, .165, .16, .092, 1.4, .175], [.46, -.5, .115, .125, .08, 1.8, .175], [.37, -.58, .082, .096, .07, 2, .172],
+        [.29, -.655, .07, .08, .064, 2.5, .172], [.24, -.675, .066, .072, .062, 3, .172], [.16, -.655, .062, .064, .06, 3, .172], [.1, -.64, .068, .064, .064, 3, .172], [.06, -.62, .11, .066, .084, 3, .172], [.022, -.6, .15, .066, .096, 3, .172], [0, -.6, .128, .054, .08, 3, .172]],
       // where the bones turn: shoulder, elbow, wrist; hip, knee, hock
-      foreJ: [[.15, .82, .37], [.15, .48, .31], [.15, .13, .345]], hindJ: [[.14, .8, -.56], [.15, .5, -.44], [.15, .25, -.675]],
-      J: { root: [0, .8, -.52], chest: [0, .78, .05], neck: [0, .8, .5], neck2: [0, .88, .66], head: [0, .935, .78], tail: [0, .84, -.8], tail2: [0, .72, -1.12], tail3: [0, .59, -1.45], earL: [.135, 1.03, .86], earR: [-.135, 1.03, .86] },
-      eye: [.072, .985, 1.003, .02]
+      foreJ: [[.185, .82, .37], [.185, .48, .31], [.185, .13, .345]], hindJ: [[.16, .8, -.56], [.172, .5, -.44], [.172, .25, -.675]],
+      J: { root: [0, .8, -.52], chest: [0, .78, .05], neck: [0, .8, .5], neck2: [0, .88, .66], head: [0, .935, .78], tail: [0, .87, -.82], tail2: [0, .75, -1.14], tail3: [0, .62, -1.47], earL: [.128, 1.06, .875], earR: [-.128, 1.06, .875] },
+      eye: [.08, 1, 1.041, .023]
     };
 
     function tigerModel(low) {
       var s = TIGER, BI = index(TB), K = Kit(BI), list = [], J = copy(s.J), E = s.eye, zf = .37, zh = -.55;
       // Which stripe a place is on (the shader counts them along this number): stripes stand upright along the trunk, close up
       // into thin arcs round the face, and turn into bands down the legs and the tail.
-      function lane(q) { return lerp(q.z, 1.7 - 2.4 * Math.hypot(q.x, q.y - .9, q.z - 1.11), smooth(.66, .82, q.z)); }
+      // (the two counts agree on the side of the neck, where one hands over to the other, or a stripe there swells into a blot)
+      function lane(q) { return lerp(q.z, 1.85 - 2.4 * Math.hypot(q.x, q.y - .91, q.z - 1.14), smooth(.6, .9, q.z)); }
       // the coat: rust along the back, orange down the sides, white underneath; mottled a little so it never looks painted flat
       function fur(q, lo) {
         var v = q.v + warp(q, 4, .14), c = mix(mix(PAL.furPale, PAL.furSide, smooth(lo - .2, lo + .22, v)), PAL.furTop, smooth(.3, .95, v));
         return mix(c, PAL.shade, .05 + warp(q, 11, .05));
       }
       function hide(q) {
-        var head = smooth(3.2, 3.9, q.k), neck = smooth(1.2, 2.2, q.k) * (1 - head), c = fur(q, -.45 + .22 * neck), ax = Math.abs(q.x);
+        var head = smooth(3.2, 3.9, q.k), neck = smooth(1.2, 2.2, q.k) * (1 - head), c = fur(q, -.45 + .08 * neck), ax = Math.abs(q.x);
         if (head > 0) {
           // white: the chin and throat, the cheeks, the pads the whiskers grow from, a patch over each eye
-          var w = smooth(-.05, -.5, q.v);
-          w = Math.max(w, smooth(.995, 1.02, q.z) * smooth(.75, .45, q.v));
-          w = Math.max(w, .9 * smooth(.8, .89, q.z) * smooth(.3, -.15, q.v));
-          w = Math.max(w, .95 * bump(Math.hypot(ax - .07, q.y - 1.04, (q.z - .975) * .6), .028));
+          var w = smooth(-.2, -.6, q.v);
+          w = Math.max(w, smooth(1.03, 1.065, q.z) * smooth(.7, .35, q.v));
+          w = Math.max(w, .85 * smooth(.82, .9, q.z) * smooth(.1, -.3, q.v));
+          w = Math.max(w, .95 * bump(Math.hypot(ax - .09, q.y - 1.052, (q.z - 1.005) * .6), .034));
           c = mix(c, PAL.furPale, w * head);
-          // black: round each eye, and the line of the mouth
+          // black: round each eye (the line of the mouth is drawn in the coat's shader, where it stays sharp)
           c = mix(c, PAL.stripe, .92 * smooth(E[3] * 2.3, E[3] * 1.4, Math.hypot(ax - E[0], q.y - E[1], (q.z - E[2]) * .7)));
-          c = mix(c, PAL.stripe, .8 * bump(q.y - .838, .012) * smooth(1.02, 1.05, q.z) * smooth(.2, .6, Math.abs(q.nx)));
-        }
+                  }
         // the hide dips behind the shoulder and in front of the thigh, and is in shadow where the legs join
         c = rgb(c); var side = smooth(.1, .7, Math.abs(q.nx)) * (q.k < 1.6 ? 1 : 0), d = 1 - .26 * side * bump(q.z - (zf - .2), .07) - .22 * side * bump(q.z - (zh + .26), .07) - .14 * side * bump(q.z - (zf + .17), .05);
         return [c[0] * d, c[1] * d, c[2] * d];
       }
-      var seg = low ? 14 : 28, sub = low ? 2 : 4;
+      var seg = low ? 16 : 40, sub = low ? 2 : 4;
       list.push(K.skin(s.body, TBODY, { seg: seg, sub: sub, col: hide, fur: 1, along: lane,
         fuv: function (q) { return [q.v, smooth(3.2, 3.9, q.k)]; },
         // narrower along the spine than low on the ribs; the shoulder blades and the haunches stand out; a ruff of long fur at the cheeks
-        pinch: function (r, sa) { return r[7] > 1.6 ? 1 : 1 - .13 * smooth(.25, 1, sa); },
+        pinch: function (r, sa) { return 1 - .13 * smooth(.25, 1, sa) * smooth(2.4, 1.4, r[7]); },
         bump: function (r, a) {
           var sa = Math.sin(a), ca = Math.abs(Math.cos(a));
-          if (r[7] > 3.2) return .2 * bump(r[2] - .87, .065) * Math.pow(ca, 1.5) * (sa < .2 ? 1 : .4);
-          return r[7] > 1.6 ? 0 : (.06 * bump(r[2] - .38, .12) * bump(sa - .5, .5) + .05 * bump(r[2] + .56, .15) * bump(sa - .25, .6)) * ca;
+          if (r[7] > 3.2) return .3 * bump(r[2] - .875, .085) * Math.pow(ca, 1.5) * lerp(.35, 1, smooth(.45, -.35, sa));
+          return r[7] > 1.6 ? 0 : (.1 * bump(r[2] - .38, .13) * bump(sa - .5, .5) + .06 * bump(r[2] + .56, .15) * bump(sa - .25, .6)) * ca;
         },
         // stripes: fainter underneath, none on the muzzle
-        pat: function (q) { return (.25 + .75 * smooth(-.8, -.25, q.v)) * (1 - smooth(3.2, 3.9, q.k) * smooth(.97, 1.005, q.z)); } }));
+        pat: function (q) { return (.25 + .75 * smooth(-.8, -.25, q.v)) * (1 - smooth(3.2, 3.9, q.k) * smooth(1, 1.04, q.z)); } }));
       [['f', s.fore, s.foreJ, ['chest', 'fU', 'fL', 'fF']], ['h', s.hind, s.hindJ, ['root', 'hU', 'hM', 'hL']]].forEach(function (it) {
         [1, -1].forEach(function (sd) {
           var w = it[0], Sd = sd > 0 ? 'L' : 'R', top = it[1][0][0];
@@ -334,29 +351,29 @@
             // the trunk's stripes carry on over the shoulder and the thigh, then swing round into bands
             along: function (q) { return q.z + smooth(top - .12, top - .5, q.y) * (top - q.y) * 1.15; },
             fuv: function (q) { return [lerp(Math.cos(q.a) * sd, (q.y - .7) / .27, smooth(top - .5, top - .2, q.y)), 2]; },
-            pat: function (q) { return smooth(.05, .16, q.y) * (w === 'h' ? .95 : .7) * (.45 + .55 * smooth(-.6, .2, Math.cos(q.a) * sd)); },
+            pat: function (q) { return smooth(.05, .16, q.y) * (w === 'h' ? 1 : .85) * (.55 + .45 * smooth(-.6, .2, Math.cos(q.a) * sd)); },
             col: function (q) {
-              var out = Math.cos(q.a) * sd, c = mix(PAL.furSide, PAL.furTop, smooth(top * .7, top, q.y) * .7);
-              c = mix(c, PAL.furPale, smooth(.15, -.55, out) * smooth(top * .95, top * .7, q.y) * .92);   // white down the inside
-              c = mix(c, PAL.furPale, smooth(.05, 0, q.y) * .35);
-              return mix(c, PAL.shade, .05 + warp(q, 11, .05));
+              var out = Math.cos(q.a) * sd, c = mix(PAL.furSide, PAL.furTop, .5 + smooth(top * .7, top, q.y) * .3);
+              c = mix(c, PAL.furPale, smooth(-.3, -.85, out) * smooth(top * .95, top * .7, q.y) * lerp(.25, .85, smooth(.16, .46, q.y)));   // white down the inside, most of it above the wrist and the hock
+              return mix(c, PAL.shade, .08 + warp(q, 11, .05) + .12 * smooth(.09, .02, q.y));   // (and the feet a shade darker, where they are in the grass)
             } }));
           it[2].forEach(function (p, i) { J[it[3][i + 1] + Sd] = [p[0] * sd, p[1], p[2]]; });
         });
       });
       [1, -1].forEach(function (sd) {
-        // an amber eye with a round pupil, looking forward
-        list.push(K.part(at(ball(E[3], E[3], E[3] * .9, low ? 7 : 10), sd * E[0], E[1], E[2]), 'head', function (p) { return p.z > E[2] && Math.hypot(p.x - sd * E[0], p.y - E[1]) < E[3] * .42 ? PAL.pupil : PAL.amber; }, { rough: .1 }));
+        // an amber eye with a round pupil, looking forward, in a black lid that slants down towards the nose
+        list.push(K.part(at(ball(E[3] * 1.6, E[3] * 1.12, E[3] * .7, low ? 7 : 10), sd * (E[0] + .001), E[1], E[2] - E[3] * .5, 0, sd * .5, -sd * .36), 'head', PAL.stripe, { rough: .7 }));
+        list.push(K.part(at(ball(E[3], E[3], E[3] * .9, low ? 7 : 10), sd * E[0], E[1], E[2]), 'head', function (p) { return p.z > E[2] && Math.hypot(p.x - sd * E[0], p.y - E[1]) < E[3] * .42 ? PAL.pupil : PAL.amber; }, { rough: .45 }));
         // a round ear, black behind with a white spot
-        var len = .11, w = .082, e = blob(low ? 8 : 10, low ? 8 : 10, function (d) { var u = (d[1] + 1) / 2, k = Math.pow(Math.sin(PI * Math.pow(u, .5) * .96 + .04), .75); return [d[0] * w * k, u * len, (d[2] * .22 - .5 * (d[2] > 0 ? (1 - d[0] * d[0]) : (1 - d[0] * d[0]) * .55)) * w * k]; });
+        var len = .126, w = .094, e = blob(low ? 8 : 10, low ? 8 : 10, function (d) { var u = (d[1] + 1) / 2, k = Math.pow(Math.sin(PI * Math.pow(u, .5) * .96 + .04), .75); return [d[0] * w * k, u * len, (d[2] * .22 - .5 * (d[2] > 0 ? (1 - d[0] * d[0]) : (1 - d[0] * d[0]) * .55)) * w * k]; });
         e.computeVertexNormals();
-        K.finish(e, null, [sd > 0 ? 'earL' : 'earR'], { fur: .5, fuv: function () { return [0, 0]; }, col: function (q) { if (q.nz > .25 && Math.abs(q.x) < w * .6) return mix(PAL.furPale, PAL.dark, .3); return q.nz < -.1 && Math.hypot(q.x, q.y - len * .5) < w * .4 ? PAL.furPale : PAL.stripe; } });
-        list.push(at(e, sd * .138, 1.02, .862, -.2, sd * .35, -sd * .72));
+        K.finish(e, null, [sd > 0 ? 'earL' : 'earR'], { fur: .5, fuv: function () { return [0, 0]; }, col: function (q) { if (q.nz < -.1) return Math.hypot(q.x, q.y - len * .5) < w * .4 ? PAL.furPale : PAL.stripe; return Math.abs(q.x) < w * .6 && q.y < len * .84 ? mix(PAL.furPale, PAL.furSide, .2) : mix(PAL.furSide, PAL.stripe, .35); } });
+        list.push(at(e, sd * J.earL[0], J.earL[1], J.earL[2], -.16, sd * .3, -sd * .46));
       });
-      list.push(K.part(at(ball(.036, .024, .016, 8), 0, .905, 1.136, -.35), 'head', PAL.nose, { rough: .35 }));
+      list.push(K.part(at(ball(.05, .032, .02, 8), 0, .934, 1.168, -.3), 'head', PAL.nose, { rough: .35 }));
       // the tail: long and heavy, ringed, black at the tip, hanging in a slow curve
-      var tp = [[.82, -.78, .05, 0], [.81, -.86, .052, .5], [.78, -.98, .05, 1], [.73, -1.12, .047, 1.5], [.67, -1.26, .045, 2], [.61, -1.4, .043, 2.5], [.57, -1.54, .041, 3], [.56, -1.66, .04, 3], [.58, -1.76, .034, 3], [.6, -1.81, .012, 3]];
-      list.push(K.skin(along(tp), ['root', 'tail', 'tail2', 'tail3'], { seg: low ? 7 : 12, sub: low ? 2 : 3, fur: 1, pat: 1, along: function (q) { return -.8 - q.s; }, fuv: function (q) { return [-q.v, 3]; },   // (a ring on a thing that points backwards is upside down)
+      var tp = [[.85, -.8, .062, 0], [.84, -.88, .064, .5], [.81, -1, .061, 1], [.76, -1.14, .057, 1.5], [.7, -1.28, .054, 2], [.64, -1.42, .051, 2.5], [.6, -1.56, .049, 3], [.59, -1.68, .047, 3], [.61, -1.78, .04, 3], [.63, -1.835, .014, 3]];
+      list.push(K.skin(along(tp), ['root', 'tail', 'tail2', 'tail3'], { seg: low ? 7 : 12, sub: low ? 2 : 3, fur: 1, pat: 1, along: function (q) { return -.82 - q.s; }, fuv: function (q) { return [-q.v, 3]; },   // (a ring on a thing that points backwards is upside down)
         col: function (q) { return mix(mix(PAL.furSide, PAL.furPale, smooth(-.1, .6, q.v) * .85), PAL.stripe, smooth(.87, .93, q.t)); } }));
       var geo = K.pack(list);
       geo.boundingSphere = new T.Sphere(new T.Vector3(0, .6, -.2), 2.4);
@@ -375,7 +392,7 @@
       this.mesh = new T.SkinnedMesh(M.geo, this.mat); this.mesh.add(bones[0]); bones[0].updateMatrixWorld(true); this.mesh.bind(new T.Skeleton(bones));
       this.mesh.castShadow = false; this.mesh.receiveShadow = true; this.mesh.frustumCulled = false;
       this.g = new T.Group(); this.g.add(this.mesh); this.g.rotation.order = 'YXZ'; this.g.visible = false;
-      this.size = TIGER.size; this.root0 = bones[0].position.clone(); this.lh = J.fUL[1]; this.tris = M.tris;
+      this.size = TIGER.size; this.head = TIGER.head; this.root0 = bones[0].position.clone(); this.lh = J.fUL[1]; this.tris = M.tris;
       this.L = [['f', 1], ['f', -1], ['h', 1], ['h', -1]].map(function (it) {
         var w = it[0], sd = it[1], Sd = sd > 0 ? 'L' : 'R', n = w === 'f' ? ['fU', 'fL', 'fF'] : ['hU', 'hM', 'hL'], j = n.map(function (q) { return J[q + Sd]; }), rings = M.legs[w].rings, foot = [j[0][0], 0, rings[rings.length - 1][1]];
         var a = j[0], b = j[1], e = w === 'f' ? foot : j[2];   // the end the two upper bones reach for: the foot, or the hock
@@ -398,7 +415,7 @@
       B.chest.rotation.set(-flex + rock * -.5, turn * .2, 0); B.chest.scale.setScalar(1 + br * .012);
       // head and neck: carried low and steady at a run, turned towards where it is going
       var nod = (1 - gal) * move * .05 * Math.sin(w2 * 2 + .8) + gal * -.1 * Math.sin(w2 + .5) * move * (1 - leap), low = clamp(vn - .8, 0, 1) * .13 * (1 - leap), yaw = (o.look || 0) + turn * .35;
-      B.neck.rotation.set(nod + low + flex * .45 - leap * .1, yaw * .38, 0); B.neck2.rotation.set(-low * .3 + flex * .3, yaw * .32, 0); B.head.rotation.set(-nod - low * 1.5 - flex * .3 + (o.pitch || 0) - leap * .12, yaw * .4, 0);
+      B.neck.rotation.set(nod + low + flex * .45 - leap * .1 + .12, yaw * .38, 0); B.neck2.rotation.set(-low * .3 + flex * .3, yaw * .32, 0); B.head.rotation.set(-nod - low * 1.5 - flex * .3 + (o.pitch || 0) - leap * .12 - .04, yaw * .4, 0); B.head.scale.setScalar(this.head);
       var fl = function (q) { return Math.pow(Math.max(0, Math.sin(t * 1.3 + q) * Math.sin(t * 3.1 + q * 2)), 6); }, back = smooth(.6, 2.2, vn);
       B.earL.rotation.set(-.5 * back, .4 * fl(1), .3 * fl(1) - .35 * back); B.earR.rotation.set(-.5 * back, -.4 * fl(4), -.3 * fl(4) + .35 * back);
       // the tail streams out behind and swings against each bound and each turn
@@ -596,11 +613,14 @@
     function Shadow(renderer) {
       var size = 512, half = 3.4, rt = new T.WebGLRenderTarget(size, size, { depthBuffer: true, generateMipmaps: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter });
       rt.depthTexture = new T.DepthTexture(size, size); rt.depthTexture.type = T.UnsignedIntType; rt.depthTexture.minFilter = rt.depthTexture.magFilter = T.NearestFilter;
-      var cam = new T.OrthographicCamera(-half, half, half, -half, 1, 25), plain = new T.MeshBasicMaterial({ colorWrite: false }), bias = new T.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), old = new T.Color();
+      var cam = new T.OrthographicCamera(-half, half, half, -half, 1, 25), plain = new T.MeshBasicMaterial({ colorWrite: false }), box = 1, bias = new T.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), old = new T.Color();
       // animal: a Tiger; where: the middle of it in the world; sun: the way to the sun; amount 0..1
       this.draw = function (animal, where, sunDir, amount) {
         if (!(amount > 0)) { U.uCrOn.value = 0; return; }
-        cam.position.copy(where).addScaledVector(sunDir, 13); cam.up.set(0, 1, 0); cam.lookAt(where); cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+        // the box the sun sees it in grows with the animal
+        var k = Math.max(1, animal.g.scale.x / animal.size);
+        if (k !== box) { box = k; cam.left = cam.bottom = -half * k; cam.right = cam.top = half * k; cam.far = 25 * k; cam.updateProjectionMatrix(); }
+        cam.position.copy(where).addScaledVector(sunDir, 13 * k); cam.up.set(0, 1, 0); cam.lookAt(where); cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
         U.uCrMat.value.copy(bias).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
         var mesh = animal.mesh, keep = mesh.material, target = renderer.getRenderTarget(), alpha = renderer.getClearAlpha(), due = renderer.shadowMap.needsUpdate;
         renderer.getClearColor(old);

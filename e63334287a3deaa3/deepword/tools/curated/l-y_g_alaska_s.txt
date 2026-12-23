@@ -1,0 +1,46 @@
+list: y_g_alaska_s
+# Name a place in Alaska (a town, park, mountain, river or island)
+
+[said]
+Anchorage
+Denali
+Juneau
+--- 3
+Fairbanks
+Nome
+Sitka
+Yukon River
+Ketchikan
+North Pole
+Kodiak Island
+--- 10
+Glacier Bay
+Seward
+Skagway
+Barrow
+Denali National Park
+Aleutian Islands
+Bering Strait
+Kenai Fjords
+Homer
+Valdez
+Prince William Sound
+Wasilla
+Mendenhall Glacier
+Katmai
+Bering Sea
+Arctic Circle
+Gates of the Arctic
+Prudhoe Bay
+Iditarod
+Kenai Peninsula
+--- 30
+
+[gem]
+Chicken
+Novarupta
+Brooks Falls
+Kotzebue
+Little Diomede
+Attu
+Santa Claus House

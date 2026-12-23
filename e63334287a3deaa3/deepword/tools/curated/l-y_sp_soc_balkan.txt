@@ -1,0 +1,47 @@
+list: y_sp_soc_balkan
+# Name a soccer player from Croatia, Serbia, Poland, Ukraine, Czechia or another country in eastern Europe
+
+[said]
+Luka Modrić
+Robert Lewandowski
+Ivan Perišić
+--- 3
+Ivan Rakitić
+Mateo Kovačić
+Joško Gvardiol
+Mykhailo Mudryk
+Oleksandr Zinchenko
+Andriy Shevchenko
+Mario Mandžukić
+--- 10
+Edin Džeko
+Dušan Vlahović
+Dominik Szoboszlai
+Petr Čech
+Wojciech Szczęsny
+Nemanja Vidić
+Jan Oblak
+Aleksandar Mitrović
+Nemanja Matić
+Pavel Nedvěd
+Patrik Schick
+Branislav Ivanović
+Dejan Lovren
+Davor Šuker
+Piotr Zieliński
+Benjamin Šeško
+Marcelo Brozović
+Ferenc Puskás
+Dušan Tadić
+Tomáš Souček
+--- 30
+
+[gem]
+Hristo Stoichkov
+Dejan Savićević
+Marek Hamšík
+Zbigniew Boniek
+Zvonimir Boban
+Gheorghe Hagi
+Josef Masopust
+Ewa Pajor

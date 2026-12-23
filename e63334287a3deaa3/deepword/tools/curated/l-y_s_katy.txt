@@ -1,0 +1,39 @@
+list: y_s_katy
+# Name a Katy Perry song
+
+[said]
+Firework
+Roar
+Teenage Dream
+--- 3
+California Gurls
+Dark Horse
+Hot n Cold
+Last Friday Night (T.G.I.F.)
+Swish Swish
+E.T.
+Wide Awake
+--- 10
+Part of Me
+The One That Got Away
+Never Really Over
+Chained to the Rhythm
+This Is How We Do
+Birthday
+Unconditionally
+Woman's World
+Rise
+Smile
+Daisies
+Harleys in Hawaii
+Thinking of You
+Waking Up in Vegas
+Small Talk
+Cozy Little Christmas
+
+[gem]
+Never Worn White
+When I'm Gone
+Starstrukk
+Pearl
+Electric

@@ -1,0 +1,38 @@
+list: y_tv_t
+# Name a TV show that starts with the letter T (not counting The)
+
+[said]
+Teen Titans
+Teen Titans Go!
+That's So Raven
+--- 3
+Tom and Jerry
+That '70s Show
+Teletubbies
+Thomas & Friends
+Ted Lasso
+Total Drama Island
+Teenage Mutant Ninja Turtles
+--- 10
+Teen Wolf
+This Is Us
+Totally Spies!
+Top Gear
+Team Umizoomi
+Top Chef
+Tracker
+Tangled: The Series
+Transformers
+T.U.F.F. Puppy
+That '90s Show
+Touched by an Angel
+Taskmaster
+Timeless
+Taxi
+
+[gem]
+Thunderbirds
+TaleSpin
+Tiny Toon Adventures
+Torchwood
+To Tell the Truth

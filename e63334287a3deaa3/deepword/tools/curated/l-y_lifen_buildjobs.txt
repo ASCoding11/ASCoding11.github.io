@@ -1,0 +1,54 @@
+list: y_lifen_buildjobs
+# Name a job on a construction site (like carpenter)
+
+[said]
+Builder
+Carpenter
+Electrician
+--- 3
+Plumber
+Architect
+Crane operator
+Engineer
+Foreman
+Painter
+Roofer
+--- 10
+Welder
+Construction worker
+Contractor
+Bulldozer driver
+Truck driver
+Bricklayer
+Manager
+Mason
+Excavator operator
+Designer
+Inspector
+Forklift driver
+Supervisor
+Surveyor
+Demolition worker
+Safety inspector
+Laborer
+Cement mixer
+Jackhammer operator
+Security guard
+--- 30
+
+[lure]
+Interior designer
+Landscaper
+Handyman
+Hammerer
+Tiler
+
+[gem]
+Glazier
+Ironworker
+Plasterer
+Flagger
+Rigger
+Pipefitter
+Scaffolder
+Joiner

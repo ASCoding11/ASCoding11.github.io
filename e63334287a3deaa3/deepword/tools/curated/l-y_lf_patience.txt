@@ -1,0 +1,57 @@
+list: y_lf_patience
+# Name something that takes a lot of patience
+
+[said]
+Puzzle
+Fishing
+Waiting
+--- 3
+Kids
+Teaching
+Homework
+Learning
+Baking
+Knitting
+Gardening
+--- 10
+Test
+Traffic
+Drawing
+Math
+Babysitting
+Cooking
+Painting
+School
+Learning an instrument
+Chess
+Legos
+Reading
+Golf
+Training a dog
+Rubik's cube
+Writing
+Driving
+Sewing
+Siblings
+Work
+--- 30
+
+[lure]
+Waiting for Christmas
+Bird watching
+Long flights
+Learning to drive
+Crochet
+Waiting room
+Yoga
+Meditation
+
+[gem]
+Growing a bonsai tree
+Building a ship in a bottle
+Untangling Christmas lights
+Threading a needle
+Watching paint dry
+DMV
+Growing out bangs
+Teaching a parrot to talk

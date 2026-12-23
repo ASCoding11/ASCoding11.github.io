@@ -1,0 +1,46 @@
+list: y_meatcut
+# Name a cut of meat, or a kind of steak
+
+[said]
+ribeye
+filet mignon
+sirloin
+--- 3
+t-bone
+new york strip
+ribs
+brisket
+flank
+chicken breast
+pork chop
+--- 10
+wing
+tenderloin
+skirt
+thigh
+tomahawk
+porterhouse
+leg
+chuck
+wagyu
+prime rib
+bacon
+loin
+shank
+round
+rump
+tri-tip
+short ribs
+ground beef
+shoulder
+pork belly
+--- 30
+
+[gem]
+flat iron
+hanger
+picanha
+chateaubriand
+delmonico
+oxtail
+denver steak

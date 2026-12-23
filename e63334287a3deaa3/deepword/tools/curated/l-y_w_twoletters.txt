@@ -1,0 +1,47 @@
+list: y_w_twoletters
+# Name a word with exactly two letters (like GO)
+
+[said]
+Hi
+No
+Me
+--- 3
+We
+Go
+Up
+Be
+Is
+It
+In
+--- 10
+On
+At
+As
+If
+My
+He
+So
+To
+Do
+Of
+Or
+By
+Us
+An
+Am
+Oh
+OK
+Ox
+Ad
+Yo
+--- 30
+
+[gem]
+Qi
+Za
+Xi
+Ex
+Aa
+Jo
+Ow
+Pi

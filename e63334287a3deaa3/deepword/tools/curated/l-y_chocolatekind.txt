@@ -1,0 +1,46 @@
+list: y_chocolatekind
+# Name a kind of chocolate, or a chocolate treat
+
+[said]
+milk chocolate
+dark chocolate
+white chocolate
+--- 3
+hershey's
+reese's
+chocolate chip cookies
+hot chocolate
+kit kat
+m&ms
+brownies
+--- 10
+chocolate cake
+chocolate ice cream
+snickers
+chocolate bar
+twix
+chocolate milk
+dubai chocolate
+kisses
+chocolate covered strawberries
+truffles
+fudge
+oreo
+nutella
+lindt
+ferrero rocher
+semi-sweet
+chocolate pudding
+crunch
+milky way
+mint chocolate
+--- 30
+
+[gem]
+ruby chocolate
+ganache
+gianduja
+bittersweet
+couverture
+mole
+mendiants

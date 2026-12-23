@@ -1,0 +1,57 @@
+list: y_lf_read
+# Name something people read
+
+[said]
+Book
+Newspaper
+Magazine
+--- 3
+Texts
+Email
+Bible
+Comics
+Signs
+Novel
+Letters
+--- 10
+Menu
+Harry Potter
+Manga
+Articles
+Recipe
+Instructions
+Poem
+Mail
+Map
+News
+Social media
+Cookbook
+Dictionary
+Textbook
+Cereal box
+Blog
+Kindle
+Label
+Subtitles
+Diary of a Wimpy Kid
+--- 30
+
+[lure]
+Billboards
+Captions
+Diary
+Reviews
+Greeting card
+Graphic novel
+Wikipedia
+Clock
+
+[gem]
+Tea leaves
+Palm
+Lips
+Minds
+The room
+Fortune cookie
+Braille
+Sheet music

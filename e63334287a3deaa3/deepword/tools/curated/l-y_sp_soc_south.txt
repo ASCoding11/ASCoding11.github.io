@@ -1,0 +1,47 @@
+list: y_sp_soc_south
+# Name a soccer player from Uruguay, Colombia, Chile, Ecuador, Peru, Paraguay, Bolivia or Venezuela
+
+[said]
+Luis Suárez
+James Rodríguez
+Edinson Cavani
+--- 3
+Federico Valverde
+Darwin Núñez
+Luis Díaz
+Alexis Sánchez
+Radamel Falcao
+Moisés Caicedo
+Ronald Araújo
+--- 10
+Diego Forlán
+Arturo Vidal
+Juan Cuadrado
+David Ospina
+Enner Valencia
+Yerry Mina
+Diego Godín
+Claudio Bravo
+Manuel Ugarte
+Salomón Rondón
+Paolo Guerrero
+Davinson Sánchez
+Miguel Almirón
+Carlos Valderrama
+Piero Hincapié
+Jhon Durán
+Antonio Valencia
+Linda Caicedo
+Gary Medel
+Faustino Asprilla
+--- 30
+
+[gem]
+René Higuita
+Enzo Francescoli
+Iván Zamorano
+José Luis Chilavert
+Teófilo Cubillas
+Marcelo Salas
+Marco Etcheverry
+Roque Santa Cruz

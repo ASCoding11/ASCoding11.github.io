@@ -1,0 +1,52 @@
+list: y_lf_garage
+# Name something you'd find in a garage
+
+[said]
+Car
+Tools
+Bike
+--- 3
+Toolbox
+Hammer
+Lawn mower
+Boxes
+Ladder
+Shovel
+Rake
+--- 10
+Screwdriver
+Garage door
+Motorcycle
+Wrench
+Fridge
+Trash can
+Paint
+Saw
+Workbench
+Drill
+Nails
+Broom
+Tires
+Gas can
+Oil
+Spiders
+Scooter
+Basketball
+Washing machine
+Hose
+--- 30
+
+[lure]
+Christmas decorations
+Sled
+Snow blower
+Fishing rod
+Garage door opener
+
+[gem]
+Jumper cables
+Sawhorse
+Kayak
+Oil stain
+Creeper seat
+Pegboard

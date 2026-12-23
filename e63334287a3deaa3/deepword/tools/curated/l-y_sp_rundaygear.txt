@@ -1,0 +1,47 @@
+list: y_sp_rundaygear
+# Name something you would use, wear or bring for running, track or a race day
+
+[said]
+running shoes
+water bottle
+shorts
+--- 3
+headphones
+socks
+watch
+hat
+phone
+spikes
+shirt
+--- 10
+sports drink
+sunglasses
+race number
+headband
+music
+stopwatch
+baton
+tank top
+hair tie
+towel
+starting blocks
+sunscreen
+medal
+energy bar
+banana
+leggings
+finish line tape
+jacket
+hurdles
+whistle
+--- 30
+
+[gem]
+energy gel
+safety pins
+timing chip
+foil blanket
+running belt
+body glide
+pace band
+reflective vest

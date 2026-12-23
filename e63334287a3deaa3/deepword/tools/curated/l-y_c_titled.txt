@@ -1,0 +1,41 @@
+list: y_c_titled
+# Name a character with a title in their name, like Mr., Captain, King, Doctor or Aunt
+
+[said]
+Captain America
+Mr. Krabs
+Doctor Strange
+--- 3
+Captain Hook
+Princess Peach
+Mr. Incredible
+Captain Underpants
+Dr. Doofenshmirtz
+Mrs. Puff
+Professor X
+--- 10
+King Kong
+Princess Leia
+Count Dracula
+Doctor Octopus
+Captain Marvel
+Mr. Bean
+Ms. Frizzle
+Aunt May
+Uncle Ben
+Mrs. Potts
+Princess Jasmine
+Prince Charming
+King Triton
+Lady Tremaine
+Miss Piggy
+Mr. Potato Head
+Lord Voldemort
+
+[gem]
+Colonel Mustard
+Sir Topham Hatt
+Uncle Fester
+Count Chocula
+Professor Plum
+Sergeant Tibbs

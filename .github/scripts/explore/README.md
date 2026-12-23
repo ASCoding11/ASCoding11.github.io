@@ -1,0 +1,26 @@
+# How a place in `explore/` gets its map
+
+These scripts turn public survey data into the three files a place loads: `place.json`, `ground.bin` and `sky.bin`. They run by hand, on a computer with Python; the site never runs them. The downloads are large (about 1 GB a place), so work in a folder outside the repo.
+
+```
+pip install numpy scipy shapely scikit-image pyarrow laspy lazrs pillow
+npm install straight-skeleton            # in this folder, for the roofs (don't commit node_modules)
+cd /some/folder/outside/the/repo && S=/path/to/repo/.github/scripts/explore
+
+python3 -I $S/fetch_map.py princeton -74.670,40.336,-74.644,40.353                             # 1. outlines, walks, lawns, names
+python3 -I $S/fetch_lidar.py USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 pr_lidar.npz \
+        -74.6594 40.3487 -850 950 -1250 350                                                            # 2. laser heights (usgs.entwine.io lists the surveys)
+python3 $S/rasters.py pr -850 950 -1250 350                                                    # 3. bare ground, and what stands on it
+python3 $S/survey.py pr                                                                        # 4. each building's height and roof, each tree
+python3 $S/build.py pr out && cp out/* /path/to/repo/explore/princeton/                        # 5. the files
+```
+
+For the University of Chicago (`ch`) the survey is `USGS_LPC_IL_4County_Cook_2017_LAS_2019`, round -87.5997 41.7886.
+
+- A place has a short name (`pr`), used for its files and its table. Its centre goes in `PLACE` in `common.py` and its edges in `WORLD` in `survey.py`.
+- `table_<short name>.py` holds what the data can't know, building by building: the style (`FA` in `explore/js/surfaces.js` lists them), a height for a building newer than the survey, a tower, a building left out because it is modelled by hand, or walls cut back so that a passage goes through.
+- `PARTS` in the same table splits a building that the map draws as one shape but that has several heights (International House at Chicago is 16 parts). Each part is a rectangle, a box cut from the outline, or `None` for whatever is left, with its own style and height.
+- Princeton's heights are from the 2015 Delaware Valley survey, so anything built since (the new Art Museum, for one) has its height in the table. Chicago's are from 2017.
+- `look.py` draws the laser heights with the outlines on top, to check a building.
+- Overture takes old releases down after a couple of months, so put the newest date in `fetch_map.py` first.
+- After building, run `node explore/tests/places.test.mjs`.

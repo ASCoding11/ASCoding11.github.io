@@ -1,0 +1,43 @@
+list: y_sc_fragile
+# Name something that breaks easily
+
+[said]
+glass
+phone
+egg
+--- 3
+plate
+vase
+window
+mirror
+cup
+pencil
+heart
+--- 10
+TV
+light bulb
+chips
+ice
+bone
+toy
+stick
+cookie
+wine glass
+bowl
+china
+ornament
+crayon
+cracker
+leaf
+iPad
+promise
+
+[gem]
+spider web
+sand dollar
+taco shell
+butterfly wing
+dinosaur bone
+snow globe
+house of cards
+glow stick

@@ -1,0 +1,41 @@
+prompt: 2225 | Name a part of the body that starts with E, F or H
+
+[said]
+eye
+hand
+head
+--- 3
+ear
+foot
+finger
+heart
+hair
+elbow
+face
+--- 10
+forehead
+hip
+fingernail
+eyebrow
+eyelash
+heel
+femur
+eyelid
+forearm
+fist
+hamstring
+fingertip
+esophagus
+earlobe
+humerus
+eardrum
+freckles
+facial hair
+fibula
+
+[gem]
+hyoid bone
+frontal lobe
+epiglottis
+hypothalamus
+Eustachian tube

@@ -1,0 +1,47 @@
+list: y_sc_techcompanies
+# Name a tech, electronics or internet company
+
+[said]
+Apple
+Google
+Microsoft
+--- 3
+Amazon
+Samsung
+Tesla
+Meta
+Sony
+Nvidia
+Intel
+--- 10
+Netflix
+HP
+Dell
+IBM
+OpenAI
+TikTok
+LG
+Lenovo
+X
+Snapchat
+YouTube
+Nintendo
+Instagram
+Spotify
+Uber
+SpaceX
+AMD
+Adobe
+Logitech
+eBay
+--- 30
+
+[gem]
+Texas Instruments
+Atari
+Qualcomm
+Garmin
+Roku
+Blackberry
+Xerox
+Anthropic

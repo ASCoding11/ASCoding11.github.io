@@ -1,0 +1,57 @@
+list: y_lf_huge
+# Name something huge
+
+[said]
+Elephant
+Whale
+Building
+--- 3
+Skyscraper
+Mountain
+Giraffe
+House
+Ocean
+Tree
+Dinosaur
+--- 10
+Earth
+Sun
+Truck
+Bus
+Giant
+Planet
+Empire State Building
+Space
+Boat
+Airplane
+Bear
+Moon
+Mount Everest
+Car
+Hippo
+Shark
+Titanic
+Eiffel Tower
+Statue of Liberty
+Mansion
+--- 30
+
+[lure]
+Train
+School
+Mall
+Stadium
+City
+Texas
+Continent
+Blimp
+
+[gem]
+Redwood tree
+Great Wall of China
+Supernova
+Grand Canyon
+Jupiter
+Black hole
+Aircraft carrier
+Colossal squid

@@ -1,0 +1,47 @@
+list: y_sc_statsword
+# Name a word to do with graphs, charts, averages or chance
+
+[said]
+bar graph
+mean
+median
+--- 3
+mode
+line graph
+pie chart
+average
+range
+probability
+data
+--- 10
+x-axis
+y-axis
+percent
+numbers
+survey
+histogram
+title
+outlier
+coin flip
+dice
+chance
+line
+axis
+table
+scatter plot
+key
+likely
+unlikely
+pictograph
+Excel
+--- 30
+
+[gem]
+box-and-whisker plot
+line of best fit
+standard deviation
+correlation
+stem-and-leaf plot
+quartile
+bell curve
+random

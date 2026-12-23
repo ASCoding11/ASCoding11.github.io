@@ -1,0 +1,36 @@
+list: y_g_maghreb
+# Name a city or town in Morocco, Algeria or Tunisia
+
+[said]
+Casablanca
+Marrakesh
+Tunis
+--- 3
+Algiers
+Rabat
+Fez
+Tangier
+Agadir
+Carthage
+Oran
+--- 10
+Chefchaouen
+Essaouira
+Ouarzazate
+Meknes
+Sfax
+Constantine
+Sousse
+Djerba
+Tetouan
+Merzouga
+Annaba
+Hammamet
+Kairouan
+
+[gem]
+Tataouine
+Tamanrasset
+Ghardaia
+Ifrane
+Tozeur

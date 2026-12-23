@@ -1,0 +1,47 @@
+list: y_w_pasts
+# Name a past form of a verb that does not end in -ED (like WENT or GONE)
+
+[said]
+Ran
+Ate
+Saw
+--- 3
+Said
+Did
+Swam
+Drank
+Sang
+Slept
+Came
+--- 10
+Fell
+Wrote
+Drove
+Flew
+Made
+Got
+Threw
+Told
+Took
+Gave
+Was
+Had
+Knew
+Grew
+Rode
+Broke
+Bought
+Thought
+Built
+Won
+--- 30
+
+[gem]
+Slew
+Wrought
+Trod
+Strove
+Leapt
+Smote
+Forsook
+Wove

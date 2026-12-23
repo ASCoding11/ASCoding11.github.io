@@ -1,0 +1,47 @@
+list: y_g_statue
+# Name a famous statue or monument
+
+[said]
+Statue of Liberty
+Mount Rushmore
+Christ the Redeemer
+--- 3
+Lincoln Memorial
+Washington Monument
+Eiffel Tower
+David
+Great Sphinx
+Stonehenge
+The Thinker
+--- 10
+Jefferson Memorial
+Arc de Triomphe
+The Little Mermaid
+Easter Island Heads
+Venus de Milo
+Charging Bull
+Vietnam Veterans Memorial
+Rocky Statue
+Nelson's Column
+Gateway Arch
+Colossus of Rhodes
+Statue of Zeus
+Cristo Rey
+Statue of Unity
+Iwo Jima Memorial
+Martin Luther King Jr. Memorial
+World War II Memorial
+Brandenburg Gate
+Crazy Horse
+Hachiko
+--- 30
+
+[gem]
+Manneken Pis
+The Motherland Calls
+Fearless Girl
+Cleopatra's Needle
+Merlion
+Greyfriars Bobby
+Balto
+Spring Temple Buddha

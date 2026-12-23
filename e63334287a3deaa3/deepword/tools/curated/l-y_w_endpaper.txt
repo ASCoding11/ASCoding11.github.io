@@ -1,0 +1,47 @@
+list: y_w_endpaper
+# Name a phrase or word that ends with PAPER (like NEWSPAPER)
+
+[said]
+Toilet paper
+Newspaper
+Wallpaper
+--- 3
+Sandpaper
+Wrapping paper
+Notebook paper
+Printer paper
+Construction paper
+Tissue paper
+Lined paper
+--- 10
+Graph paper
+Computer paper
+White paper
+Wax paper
+Loose leaf paper
+Parchment paper
+Blank paper
+Rock paper
+Research paper
+Colored paper
+Scrap paper
+Math paper
+Writing paper
+Origami paper
+Term paper
+Scratch paper
+Notepaper
+Tracing paper
+Test paper
+Piece of paper
+--- 30
+
+[gem]
+Flypaper
+Litmus paper
+Crepe paper
+Butcher paper
+Papyrus paper
+Carbon paper
+Blotting paper
+Rice paper
