@@ -33,3 +33,7 @@ What is still weak: chalk on a white wall at noon leans on its shadow; and ticks
 
 ## How it behaves
 The middle is for aiming. Things show when they change and go quiet after: hint 9 s, street 4.5 s, money 5 s, weapon 6 s after the last shot. Full health is dim; it lights up when it changes. Nothing flashes more than three times a second, and `prefers-reduced-motion` stops the title's dial from turning.
+
+## The phone
+
+The home screen is the dial: the apps stand round it and the chosen one turns to the lamp at the top. Inside an app there are only lists of rows with the lamp notch at the left, the same as the menus, so wheel, keys, pad and fingers work alike everywhere. The camera's finder is the third dial: its ring turns as you zoom.

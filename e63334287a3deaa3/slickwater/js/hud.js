@@ -45,16 +45,23 @@
   // A weapon's outline, side on, drawn once by the game's own renderer from the real model (with its fitted parts) and
   // kept as a picture. Long guns fill the width; smaller things keep some of their real size next to them.
   var guns = {}, IW = 512, IH = 192, gi = null, LEAST = { melee: 0.5, pistol: 0.46, smg: 0.7, throw: 0.26 };
-  H.gunIcon = function (id, mods) {
+  H.gunIcon = function (id, mods, soon) {
     var on = mods ? Object.keys(mods).filter(function (k) { return mods[k]; }).sort() : [], key = id + ':' + on.join('+');
     if (guns[key] !== undefined) return guns[key];
     if (id === 'fists') return (guns[key] = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 64 24" fill="none" stroke="#eef0ec" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + RP.Icons.L.fist + '"/></svg>'));
     var g = null; try { g = WP.model(id); } catch (e) {}
-    if (!g) return (guns[key] = '');
+    if (!g) return (guns[key] = ''); g.userData.icon = id;
     if (on.length) WP.dress(g, mods);
-    var r = RP.R.renderer;
+    if (soon && RP.R.renderer.readRenderTargetPixelsAsync) {   // read back without making the page wait for the graphics card
+      if (gi && gi.busy) return ''; draw(g); gi.busy = key; RP.R.renderer.readRenderTargetPixelsAsync(gi.rt, 0, 0, IW, IH, gi.px2).then(function () { gi.busy = null; if (guns[key] === undefined) guns[key] = cut(gi.px2); }, function () { gi.busy = null; });
+      RP.R.renderer.setRenderTarget(gi.was); return '';
+    }
+    draw(g); RP.R.renderer.readRenderTargetPixels(gi.rt, 0, 0, IW, IH, gi.px); return (guns[key] = cut(gi.px));
+  };
+  function draw(g) {
+    var id = g.userData.icon, r = RP.R.renderer;
     if (!gi) {
-      gi = { rt: new T.WebGLRenderTarget(IW, IH), sc: new T.Scene(), cam: new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 10), px: new Uint8Array(IW * IH * 4), cc: new T.Color(), cv: document.createElement('canvas') };
+      gi = { rt: new T.WebGLRenderTarget(IW, IH), sc: new T.Scene(), cam: new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 10), px: new Uint8Array(IW * IH * 4), px2: new Uint8Array(IW * IH * 4), busy: null, was: null, cc: new T.Color(), cv: document.createElement('canvas') };
       gi.sc.overrideMaterial = new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide }); gi.cv.width = IW; gi.cv.height = IH;
     }
     gi.sc.add(g); g.updateMatrixWorld(true);
@@ -64,17 +71,18 @@
     cam.position.set(c.x - 5, c.y, c.z); cam.lookAt(c.x, c.y, c.z); cam.updateMatrixWorld(true);
     var ca = r.getClearAlpha(), was = r.getRenderTarget(), auto = r.shadowMap.autoUpdate; r.getClearColor(gi.cc); r.shadowMap.autoUpdate = false;
     r.setRenderTarget(gi.rt); r.setClearColor(0, 0); r.clear(); r.render(gi.sc, cam);
-    r.readRenderTargetPixels(gi.rt, 0, 0, IW, IH, gi.px);
-    r.setRenderTarget(was); r.setClearColor(gi.cc, ca); r.shadowMap.autoUpdate = auto; gi.sc.remove(g);
+    r.setRenderTarget(was); gi.was = was; r.setClearColor(gi.cc, ca); r.shadowMap.autoUpdate = auto; gi.sc.remove(g);
+  }
+  function cut(px) {   // its alpha, in chalk
     var x = gi.cv.getContext('2d'), im = x.createImageData(IW, IH), d = im.data;
-    for (var j = 0; j < IH; j++) for (var i = 0; i < IW; i++) { var o = (j * IW + i) * 4; d[o] = 238; d[o + 1] = 240; d[o + 2] = 236; d[o + 3] = gi.px[((IH - 1 - j) * IW + i) * 4 + 3]; }
+    for (var j = 0; j < IH; j++) for (var i = 0; i < IW; i++) { var o = (j * IW + i) * 4; d[o] = 238; d[o + 1] = 240; d[o + 2] = 236; d[o + 3] = px[((IH - 1 - j) * IW + i) * 4 + 3]; }
     x.putImageData(im, 0, 0);
     // drawn again a little smaller so its edge is smooth
     var cv = document.createElement('canvas'); cv.width = IW / 2; cv.height = IH / 2; var y = cv.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(gi.cv, 0, 0, IW / 2, IH / 2);
-    return (guns[key] = cv.toDataURL('image/png'));
+    return cv.toDataURL('image/png');
   };
   // one outline a frame while the title shows, so the first wheel of a game opens without a hitch
-  H.warmIcons = function () { for (var k in WP.DEFS) if (guns[k + ':'] === undefined) { H.gunIcon(k); return; } };
+  H.warmIcons = function () { for (var k in WP.DEFS) if (guns[k + ':'] === undefined) { H.gunIcon(k, null, true); return; } };
 
   // ------------------------------------------------------------------ set-up
   H.init = function () {
@@ -202,7 +210,7 @@
     H.el.dmgDir.appendChild(d); setTimeout(function () { d.remove(); }, 1200);
   };
   // the key or button for an action, as it is set now (js/input.js)
-  var KEYS = { fire: 'Click', interact: 'E', enter: 'F', cover: 'Q', jump: 'Space', reload: 'R' }, PADS = { fire: 'RT', interact: 'Y', enter: 'Y', cover: 'RB', jump: 'A', reload: 'X' };
+  var KEYS = { fire: 'Click', interact: 'E', enter: 'F', cover: 'Q', jump: 'Space', reload: 'R', phone: 'T' }, PADS = { fire: 'RT', interact: 'Y', enter: 'Y', cover: 'RB', jump: 'A', reload: 'X', phone: '↑' };
   function keyCap(a) { var pad = RP.In.lastDevice === 'pad', n = RP.In.label ? RP.In.label(a, pad) : pad ? PADS[a] : KEYS[a]; return '<kbd' + (pad ? ' class="pad"' : '') + '>' + esc(t(n || '')) + '</kbd>'; }
   H.keyCap = keyCap;
 
@@ -233,7 +241,7 @@
   }
   H.openWheel = function (p) {
     if (H.wheelOn || !p.alive) return;
-    H.wheelOn = true; p.wheelOpen = true; H.wheelVec = { x: 0, y: 0 };
+    H.wheelOn = true; p.wheelOpen = true; H.wheelVec = { x: 0, y: 0 }; H.wheelT = performance.now(); H.wheelCat = null;
     var cat = WP.DEFS[p.cur].cat; H.wheelSel = cat; H.wheelPick[cat] = p.cur; H.wheelPick.throw = p.throwId;
     H.el.wheel.classList.add('on'); RP.G.scale = 0.25; RP.Audio.ui('tick');
     if (RP.touch) cards(p); else H.renderWheel(p);
@@ -268,7 +276,8 @@
     if (!H.wheelOn) return;
     if (!p.alive) { H.closeWheel(false); return; }
     if (RP.touch) return;
-    if (I.released('wheel')) { H.closeWheel(true); return; }
+    // let go at once without pointing anywhere: the weapon you had before
+    if (I.released('wheel')) { if (performance.now() - H.wheelT < 220 && H.wheelSel === WP.DEFS[p.cur].cat && p.inv[p.prevW]) { H.closeWheel(false); take(p, p.prevW); } else H.closeWheel(true); return; }
     // pick by pointer or stick direction
     var v = H.wheelVec;
     v.x += I.look.x * 18; v.y += I.look.y * 18;
@@ -290,7 +299,7 @@
     for (var i = 0; i < H.wSlots.length; i++) {
       var s = H.wSlots[i], cat = s.getAttribute('data-cat'), list = owned(p, cat), sel = cat === H.wheelSel;
       if (!H.wheelPick[cat] || list.indexOf(H.wheelPick[cat]) < 0) H.wheelPick[cat] = list[0];
-      var id = H.wheelPick[cat], src = id ? H.gunIcon(id, p.inv[id].mods) : '';
+      var id = H.wheelPick[cat], src = id ? H.gunIcon(id, p.inv[id].mods, true) : '';
       if (s._src !== src) { s._src = src; s.firstChild.style.visibility = src ? '' : 'hidden'; if (src) s.firstChild.src = src; }
       txt(s.children[1], id ? rounds(p, id) : t(WP.CAT_NAMES[cat])); txt(s.lastChild, list.length > 1 ? list.map(function (q) { return q === id ? '\u25cf' : '\u25cb'; }).join('') : '');
       cls(s, 'empty', !id); cls(s, 'sel', sel); cls(H.wPaths[i], 'sel', sel); cls(H.wPaths[i], 'empty', !id); if (sel) css(H.wIx, 'transform', 'rotate(' + i * 45 + 'deg)');
@@ -343,14 +352,16 @@
     if (H._sc !== !!RP.Cam.scoped) { H._sc = !!RP.Cam.scoped; document.body.classList.toggle('scoped', H._sc); }
     // ---- weapon: its outline and rounds; gone after a few quiet seconds (phones keep it, it is a button)
     var key = p.cur + (inv.mods ? JSON.stringify(inv.mods) : '');
-    if (key !== H._wKey) { H._wKey = key; e.wIcon.src = H.gunIcon(p.cur, inv.mods); txt(e.wName, t(d.name)); H.nameT = 3; H.lastAction = RP.G.time; }
+    if (key !== H._wKey) { H._wKey = key; H._wIcon = null; txt(e.wName, t(d.name)); H.nameT = 3; H.lastAction = RP.G.time; }
     if (H.nameT > 0) H.nameT -= dt; cls(e.wName, 'on', H.nameT > 0 || p.aiming);
     cls(e.wAmmo, 'none', d.melee);
     if (!d.melee) { txt(e.wMag, inv.mag); txt(e.wRes, inv.reserve); cls(e.wAmmo, 'low', inv.mag <= Math.ceil(d.mag * 0.25)); cls(e.wAmmo, 'out', inv.mag === 0); }
     var rl = p.reload && !d.melee ? (p.reload.type === 'shell' ? (inv.mag + p.reload.t / (p.reload.per || 0.5)) / d.mag : p.reload.t / p.reload.dur) : 0;
     css(e.wLoad, 'transform', 'scaleX(' + M.clamp(rl, 0, 1).toFixed(3) + ')');
     var tw = p.inv[p.throwId], tn = tw ? tw.reserve : 0;
-    if (H._tw !== p.throwId) { H._tw = p.throwId; e.wThrowI.src = H.gunIcon(p.throwId); }
+    // (a picture may be a moment away: asked for again until it is there. Reading one back at once would wait for everything the card still has to do)
+    if (H._wIcon === null) { var ps = H.gunIcon(p.cur, inv.mods, true); if (ps) { H._wIcon = 1; e.wIcon.src = ps; } }
+    if (H._tw !== p.throwId) { var ts = H.gunIcon(p.throwId, null, true); if (ts) { H._tw = p.throwId; e.wThrowI.src = ts; } }
     txt(e.wThrowN, tn); cls(e.wThrow, 'none', !tn);
     var active = RP.G.time - H.lastAction < 6 || p.aiming || A.level > 0 || H.nameT > 0 || p.reload;
     H.seen = M.approach(H.seen, active ? 1 : 0, active ? 6 : 1.2, dt); css(e.br, 'opacity', H.seen.toFixed(2));

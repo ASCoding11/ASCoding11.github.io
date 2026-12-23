@@ -48,6 +48,10 @@ window.SW_PREVIEW = true;
   <div id="br" class="shade"><div id="wName"></div><img id="wIcon" alt=""><div class="wrow"><div id="wThrow"><img id="wThrowI" alt=""><span id="wThrowN"></span></div><div id="wAmmo"><b id="wMag"></b><span id="wRes"></span></div></div><div id="wLoad"></div></div>
   <div id="callout"></div><div id="prompt"></div><div id="choice" data-no-ad-refresh></div><div id="subs"></div>
 </div>
+<div id="ping" data-noi18n data-no-ad-refresh></div>
+<div id="tel" data-noi18n data-no-ad-refresh aria-label="Phone"><div id="tScr"><div id="tBar"><b id="tNow"></b><i></i></div><div id="tPage"></div><div id="tHelp"></div></div></div>
+<div id="finder" data-noi18n data-no-ad-refresh hidden><div class="fr"></div><p id="fWhere"></p><div id="fRingB"><svg id="fRing" viewBox="-60 -60 120 120"><circle r="54" pathLength="360"/></svg><b id="fZoom"></b></div><div id="fHelp"></div><div id="fLast"></div>
+  <button id="fBack" data-ic="back" aria-label="Back"></button><button id="fFlip" data-ic="reload" aria-label="Turn round"></button><button id="fOut" data-ic="minus" aria-label="Zoom out"></button><button id="fIn" data-ic="plus" aria-label="Zoom in"></button><button id="fShot" aria-label="Take it"></button></div>
 <div id="dip"></div>
 <div id="wheel" data-no-ad-refresh></div>
 <div id="touch" hidden>
@@ -66,6 +70,7 @@ window.SW_PREVIEW = true;
   <button class="tb" id="tWheel" data-act="wheel" aria-label="Weapons" data-no-ad-refresh></button>
   <button id="tUse" data-noi18n data-act="interact" data-no-ad-refresh></button>
   <button id="tMap" data-tap aria-label="Map" data-no-ad-refresh><i data-ic="map"></i></button>
+  <button class="tb" id="tTel" data-tap data-ic="phone" data-bare aria-label="Phone" data-no-ad-refresh></button>
   <button class="tb" id="tPause" data-tap data-ic="pause" data-bare aria-label="Pause" data-no-ad-refresh></button>
 </div>
 <div id="fps" hidden></div>
@@ -156,13 +161,15 @@ window.SW_PREVIEW = true;
     <kbd>Ctrl or C</kbd><span>Sneak: slower and quieter. Come up behind a guard who hasn't seen you to take them down</span>
     <kbd>Q</kbd><span>Take cover, leave cover. In cover, aim to lean out or fire blind without aiming</span>
     <kbd>R</kbd><span>Reload. With a full magazine, hit with the gun</span>
-    <kbd>T</kbd><span>Hit with whatever is in your hands</span>
+    <kbd>T</kbd><span>Phone: messages, people to ring, jobs, camera, bank. The wheel turns it, click opens, right click goes back</span>
+    <kbd>Z</kbd><span>Hit with whatever is in your hands</span>
     <kbd>G</kbd><span>Throw. With a sticky charge, G again sets it off</span>
-    <kbd>Tab</kbd><span>Hold for the weapon wheel: point at a slice, scroll for others in it, let go to take it. Time slows</span>
+    <kbd>Tab</kbd><span>Hold for the weapon wheel: point at a slice, scroll for others in it, let go to take it. Time slows. A quick tap: the weapon before</span>
     <kbd>X</kbd><span>Last weapon</span>
     <kbd>B</kbd><span>Drop the weapon in your hands</span>
     <kbd>E</kbd><span>Use, pick up, or swap for the gun on the ground</span>
     <kbd>F</kbd><span>Get in or out of a car or boat. W and S drive, A and D steer, Space is the handbrake. Pistols and SMGs fire from the wheel</span>
+    <kbd>H</kbd><span>Horn</span>
     <kbd>V</kbd><span>First person on or off</span>
     <kbd>M</kbd><span>Map: streets, rooms, your goal and the guards you have seen</span>
     <kbd>Esc</kbd><span>Pause</span>
@@ -178,7 +185,7 @@ window.SW_PREVIEW = true;
     <kbd>Y</kbd><span>Use, pick up, get in or out</span>
     <kbd>RB</kbd><span>Take cover, leave cover</span>
     <kbd>LB</kbd><span>Hold for the weapon wheel</span>
-    <kbd>D-pad</kbd><span>Up: last weapon. Down: throw. Left: drop. Right: first person</span>
+    <kbd>D-pad</kbd><span>Up: phone. Down: throw. Left: drop. Right: first person</span>
     <kbd>Start</kbd><span>Pause. In menus, the d-pad moves, A chooses, B goes back</span>
   </div>
   <div class="ctl" data-c="touch" hidden>
