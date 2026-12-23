@@ -49,6 +49,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
+<script>/* The intro film (intro/, see README): plays over this page the first time a browser opens it, on a computer that
+   can draw it well, and never when the address carries a # (an invite code, a game, #new). The cover goes up here,
+   before the page is drawn (html.intro-on, styled below); intro/film.js does the rest, and `intro:end` on window says
+   the film is fading out, which is when the wind tunnel and the hero's entrance start. ?intro plays it again. */
+(function(){
+  var d=document,r=d.documentElement,w=window,n=navigator,V='1',forced=/[?&]intro\b/.test(location.search);
+  function wanted(){
+    try{
+      if(forced)return true;
+      if(location.hash||w.top!==w||localStorage.getItem('as:intro')===V)return false;
+      if(n.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(n.userAgent))return false;
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(display-mode: standalone)').matches)return false;
+      var c=n.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))return false;
+      if(/CrOS/.test(n.userAgent)||n.deviceMemory<=2||n.hardwareConcurrency<=2)return false;
+      // the graphics card: with none, or a small one, the page just opens (pickQuality in film.js asks the same question)
+      var gl=d.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});if(!gl)return false;
+      var x=gl.getExtension('WEBGL_debug_renderer_info'),g=x?String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)):'',l=gl.getExtension('WEBGL_lose_context');
+      if(l)l.loseContext();
+      return !/swiftshader|llvmpipe|software|basic render|Mali-[4T]|Adreno \(TM\) [1-5]\d\d|PowerVR|Intel.*(HD Graphics [2-5]\d\d\d?\b|HD Graphics\)|GMA)/i.test(g);
+    }catch(e){return false}
+  }
+  if(!wanted())return;
+  w.__introOn=true;r.classList.add('intro-on');
+  var over=false;
+  function end(){if(over)return;over=true;w.__introOn=false;r.classList.remove('intro-on');try{w.dispatchEvent(new Event('intro:end'))}catch(e){}}
+  function start(){
+    // marked as seen before anything loads, so a browser that can't cope with it is never asked twice
+    try{localStorage.setItem('as:intro',V)}catch(e){if(!forced){end();return}}
+    var s=d.createElement('script');s.src='/intro/film.js?v=1';s.async=true;
+    s.onload=function(){if(w.ASIntro)w.ASIntro.play({patience:forced?90:12,force:forced,onEnding:end,onDone:end});else end()};
+    s.onerror=end;d.head.appendChild(s);
+    setTimeout(function(){if(!w.ASIntro)end()},8000);   // the film's own file never came: open the page
+  }
+  // opened in a background tab: the film waits under its cover until the tab is looked at
+  if(d.hidden)d.addEventListener('visibilitychange',function f(){if(!d.hidden){d.removeEventListener('visibilitychange',f);start()}});else start();
+})();</script>
 <link rel="stylesheet" href="site.css">
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
 <meta name="theme-color" content="#08090B"> <!-- the home page's own dark ground; the script at the bottom keeps it in step with the theme -->
@@ -379,6 +415,11 @@ body:not(:has(.hero)) .hm-give{display:none}
   .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps a,.apps .arr,.sites-list a,.sites-list .arr,.browser,.browser .view img,.bento img,.bento .go,.hm-btn,.hm-btn .arr{transition:none}
   .js-in .rise{opacity:1;transform:none;transition:none}
 }
+/* The intro film's cover (the script in the <head> puts intro-on on <html> before the page is drawn, and takes it
+   off as the film fades out): the page waits underneath, its entrance held until then. */
+html.intro-on{overflow:hidden}
+html.intro-on::before{content:"";position:fixed;inset:0;z-index:2147483000;background:#08090B}
+html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -544,7 +585,7 @@ body:not(:has(.hero)) .hm-give{display:none}
     <a class="hm-link" href="outreach/">ASCoding Outreach <span aria-hidden="true">→</span></a>
   </div>
 
-  <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a></footer>
+  <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a> · <a href="intro/">Watch the intro</a></footer>
 </div>
 <script>
 // ---------- Home page: small things ----------
@@ -1117,7 +1158,8 @@ body:not(:has(.hero)) .hm-give{display:none}
   // showing (if a font comes later and moves the text, the resize watcher above lays the tunnel out again). Not the
   // whole page: the pictures further down can take a while on a slow connection, and the wind doesn't wait for them.
   // The wait starts after the first frame is drawn, which is when the browser asks for the fonts.
-  var go=function(){requestAnimationFrame(begin)};
+  // While the intro film is covering the page (the script in the <head>), the wind waits for it too.
+  var go=function(){if(window.__introOn){window.addEventListener('intro:end',go,{once:true});return}requestAnimationFrame(begin)};
   var fonts=function(){if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go,go);setTimeout(go,1500)}else go()};
   requestAnimationFrame(function(){setTimeout(fonts,0)});
 })();
