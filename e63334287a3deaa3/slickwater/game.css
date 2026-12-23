@@ -342,3 +342,27 @@ body:has(#card.done.on) #radioTag{opacity:0!important}
 body.touch [data-lang-toggle] button{min-height:44px;min-width:48px}
 @media (max-height:520px) and (min-width:560px){ .sheet.tall{display:grid;grid-template:auto minmax(0,1fr) auto/auto minmax(0,1fr);column-gap:32px;align-content:stretch} .sheet.tall>h2{align-self:center;margin:0 0 8px} .sheet.tall>.tabs{margin-bottom:8px} .sheet.tall>.body,.sheet.tall>.row{grid-column:1/-1} .sheet.tall>.row{margin-top:8px} }
 .sheet.tall>.body.more,#wearRows.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
+
+/* the city says its names (js/here.js): where a mission's card stands, smaller */
+#place{position:absolute;left:var(--l);top:calc(var(--t) + 104px);max-width:min(380px,30vw);opacity:0;transition:opacity .7s;pointer-events:none} #place.on{opacity:1} #place>*{display:block} #place b{font:600 27px/1.1 var(--f-head);letter-spacing:-.015em} #place span{font:500 16px/1.4 var(--f);margin-top:4px;color:rgba(238,240,236,.88);text-wrap:balance}
+[data-hud=off] #place,#card.on~#place{opacity:0!important}
+body.touch #place{top:calc(var(--t) + 130px);max-width:44vw} body.touch #place b{font-size:22px} body.touch #place span{font-size:14.5px}
+@media (max-height:520px){ body.touch.driving #place{margin-left:112px} }
+@media (orientation:portrait){ body.touch #place{top:calc(var(--t) + 196px);max-width:80vw} }
+
+/* the map's card stands on the right: a small picture of the famous ones, and the turns when you are going there */
+#mpPic{grid-row:1;grid-column:1/-1!important;width:calc(100% + 36px);margin:-16px -16px 8px -20px;height:auto;max-width:none;aspect-ratio:16/9;object-fit:cover;border-radius:3px 3px 0 0;background:#1a232b} #mpPic[hidden],#mpTurns[hidden]{display:none}
+#mpName{grid-row:2} #mpStops{grid-row:3} #mpMeta{grid-row:4} #mpLine{grid-row:5;grid-column:1/-1!important} #mapPick #mapWay{grid-row:2/5;align-self:center}
+#mpTurns{grid-row:6;grid-column:1/-1!important;list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px solid var(--line)} #mpTurns li{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:4px 0;font:500 16px var(--f)} #mpTurns b{font:inherit!important;font-weight:600!important} #mpTurns span{color:var(--dim)} #mpTurns svg{width:20px;height:20px;fill:currentColor}
+@media (min-width:761px) and (min-height:481px){ #mapPick{left:auto;right:84px;transform:none;width:390px;min-width:0;max-width:none} }
+@media (max-width:760px) and (min-height:481px){ #mapZoom{top:calc(var(--t) + 210px)} }
+@media (max-width:760px){ #mpPic{width:calc(100% + 28px);margin:-12px -12px 6px -16px;aspect-ratio:2.4} }
+@media (max-height:480px){ #mapPick:has(#mpPic:not([hidden])){width:min(560px,calc(100vw - 170px));max-width:none;grid-template-columns:150px minmax(0,1fr) auto} #mapPick:has(#mpPic:not([hidden]))>*{grid-column:2} #mapPick:has(#mpPic:not([hidden]))>#mpLine{grid-column:2/4!important} #mapPick:has(#mpPic:not([hidden]))>#mpPic{grid-column:1!important;grid-row:2/6;width:150px;height:100%;min-height:92px;margin:0;aspect-ratio:auto;border-radius:3px;align-self:stretch} #mapPick:has(#mpPic:not([hidden]))>#mapWay{grid-column:3} }
+#hud:has(#place.on) #here{opacity:0}
+/* the shop's button in our menus: its gem in our lamp's place */
+#gameShopBtn svg{width:16px;height:16px;margin-inline-end:10px!important}
+/* the title's line under Continue; the map with a controller */
+#goOnWhere{margin:-8px 0 8px;color:var(--dim);font-size:16px!important;line-height:1.35;max-width:36ch!important} #goOnWhere[hidden]{display:none}
+#mapFound .hd{padding:10px 24px 6px var(--l);font-size:15px;color:var(--dim)}
+#mapPad{display:none;position:absolute;left:calc(330px*var(--ui,1) + 24px);bottom:var(--b);gap:20px;font:500 15.5px var(--f);color:var(--chalk);background:var(--plate);border-radius:3px;padding:9px 14px} .padnav #mapPad{display:flex} #mapPad kbd{margin-inline-end:8px}
+@media (max-width:760px),(max-height:480px){ .title .menu .sure{grid-column:1/-1} .title .menu #goOnWhere{display:block;grid-column:1/-1;margin:-6px 0 4px;font-size:15px!important} .title .menu #goOnWhere[hidden]{display:none} .padnav #mapPad{display:none} }
