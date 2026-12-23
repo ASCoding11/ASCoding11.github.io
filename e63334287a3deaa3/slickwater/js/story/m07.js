@@ -34,7 +34,7 @@
         },
         check: function (mm, dt) {
           var v = mm.cars.first, u = K.car0(); mm.hp = Math.min(mm.hp, v.hp == null ? 100 : v.hp / (v.maxHp || 100) * 100); if (!u) return false;
-          if (!mm.said.intheback) { dov(mm, u); K.once(mm, 'intheback'); } else { T.as.dov = u; K.once(mm, 'crimes'); }
+          if (!mm.said.intheback) { dov(mm, u); K.once(mm, 'intheback'); } else { T.as.dov = u; K.once(mm, 'crimes'); if (mm.said.crimes && K.speed() > 3) K.fill(mm, dt, 10, mm.said.crimes2 ? 'crimes3' : 'crimes2'); }
           if (K.to(K.curb(UNDER, DOWN)) > 14) return false; var far = 999; ['bastion0', 'bastion1'].forEach(function (k) { var b = mm.cars[k]; if (b && !b.dead) far = Math.min(far, K.off(b)); });
           if (K.speed() > 3) { mm.hid = 0; return false; } if (!K.seen() && far > LEAD) return true;
           mm.hid = K.seen() ? 0 : (mm.hid || 0) + dt; if (mm.hid > 8) return true; if (!mm.told) { mm.told = true; K.tip('They can still see you. Lose them first'); } return false;
@@ -52,7 +52,7 @@
 
       { id: 'dull', text: 'Drive to the Seaport. Dully', at: function () { var c = K.curb(MARKET); return { x: c.x, z: c.z, r: 9 }; }, checkpoint: true,
         enter: function (mm) { var c = K.curb(UNDER, DOWN), v = K.car(mm, 'pickup', 'pickup', c, WHITE); if (mm.retry) { mm.jacket = true; K.sit(v); dov(mm, v); } K.say(mm, 'quietride'); },
-        check: function (mm) { return K.near(K.curb(MARKET), 10) && K.speed() < 3 && !T.busy(1); } },
+        check: function (mm, dt) { if (mm.said.quietride && K.speed() > 3) K.fill(mm, dt, 20, 'quietride2'); return K.near(K.curb(MARKET), 10) && K.speed() < 3 && !T.busy(1); } },
 
       { id: 'past', text: 'Walk past them to the benches', sub: 'Walk. You like fish.', at: function () { var s = K.spot('seaport.bench', MARKET, 46, 7); return { x: s.x, z: s.z, r: 4 }; }, checkpoint: true,
         enter: function (mm) {

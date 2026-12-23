@@ -12,7 +12,7 @@
     blurb: 'Bastion have put their best man on following you. He is following you at nine miles an hour. Whatever you do, do not lose him.',
     setup: function (mm) { K.be('jonah'); mm.heard = [0, 0, 0]; mm.losses = 0; },
     steps: [
-      { id: 'notice', text: 'Get in a car and let the grey van follow you', at: null,
+      { id: 'notice', text: 'Get in a car and let the gray van follow you', at: null,
         enter: function (mm) { pete(mm); K.car(mm, 'mine', 'hatch', K.curb('diner'), '#3d6b8f'); K.say(mm, 'open'); },
         check: function (mm) { return !!K.car0() && mm.said.open; } },
 
@@ -41,7 +41,7 @@
         enter: function (mm) { K.meter(null); T.hush(); K.halt(mm.cars.tail); K.say(mm, 'guns', { do: { gun: function () { mm.gun = true; if (RP.Player && RP.Player.give) RP.Player.give(RP.G.player, 'corsa', 30); } } }); },
         check: function (mm) { return K.near(ROOF, 18) && (mm.gun || mm.said.guns); } },
 
-      { id: 'roof', text: 'Get Fenn off the roof', sub: 'Four guards on the stairs. The fuse box is by the bins, and so is the fire escape.', at: function () { return K.spot('noodle.roof', ROOF, 12, 6); }, checkpoint: true,
+      { id: 'roof', text: 'Get Fenn off the roof', sub: 'Four guards on the stairs. The fuse box is by the trash cans, and so is the fire escape.', at: function () { return K.spot('noodle.roof', ROOF, 12, 6); }, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.be('jonah', K.spot('noodle.door', ROOF, -14, 4)); if (RP.Player && RP.Player.give) RP.Player.give(RP.G.player, 'corsa', 30); } mm.shots = mm.shots || 0; mm.fenn = false; K.say(mm, 'stairs');
           for (var i = 0; i < 4; i++) K.guard(mm, 'stair' + i, K.spot('noodle.stair' + i, ROOF, 2 + i * 3, 4.5 + (i % 2) * 1.6));
@@ -59,7 +59,7 @@
           K.gone(mm, 'fenn'); K.gone(mm, 'pete'); mm.there = false; RP.emit('door', 'yard', false); K.car(mm, 'big', 'bastionVan', VAN, '#e4e6e8'); for (var i = 0; i < 6; i++) K.guard(mm, 'yard' + i, RP.Sets && RP.Sets.spot('pound', 'yard' + i) || VAN, { calm: true });
         },
         check: function (mm, dt) {
-          if (!mm.there && K.speed() > 3) K.fill(mm, dt, 14, mm.said.drive ? 'drive2' : 'drive');
+          if (!mm.there && K.speed() > 3) K.fill(mm, dt, mm.said.drive ? 24 : 14, mm.said.drive2 ? 'drive3' : mm.said.drive ? 'drive2' : 'drive');
           if (!mm.there && K.near(YARD, 100)) {
             T.hush();
             mm.there = true; K.say(mm, 'yard', { do: { gate: function () { mm.trick = true; RP.emit('door', 'yard', true); for (var k in mm.men) if (/^yard/.test(k)) mm.men[k].passive = true; }, alarm: function () { mm.alarm = true; for (var k in mm.men) if (/^yard/.test(k) && RP.AI.alertGuard) RP.AI.alertGuard(mm.men[k], RP.G.player.pos, false); } } });
