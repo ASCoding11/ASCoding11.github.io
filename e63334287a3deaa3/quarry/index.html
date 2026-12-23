@@ -2625,8 +2625,9 @@ function toGeo(r,c){
 function onWorker(w,m){
   const j=WK.jobs.get(m.id);if(!j)return;WK.jobs.delete(m.id);w.busy--;
   if(m.t==='err'){console.error('chunk worker:',m.msg);if(j.t==='gen')WK.gen.delete(j.k);else j.c.pending=false;return}
+  if(j.t==='gen')WK.gen.delete(j.k);      // even when it is for a world you have left, or the next world would wait for that chunk for ever
   if(j.world!==world)return;
-  if(j.t==='gen'){WK.gen.delete(j.k);if(!world.chunks.has(j.k))world.install(j.cx,j.cz,m.data);return}
+  if(j.t==='gen'){if(!world.chunks.has(j.k))world.install(j.cx,j.cz,m.data);return}
   const c=j.c;c.pending=false;
   if(world.chunks.get(c.key)!==c)return;
   c.light=m.light;
