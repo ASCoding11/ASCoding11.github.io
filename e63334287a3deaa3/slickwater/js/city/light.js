@@ -164,9 +164,10 @@
       };
     }
     for (i = 0; i < M.root.children.length; i++) {
-      m = M.root.children[i]; if (m.material !== M.mat || m.name === 'landmarks memorial') continue; f = m.userData.first;   // (the memorial's pit is cut out of the ground first of all: fidi.js)
-      if (!f) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); f = m.userData.first = new T.Mesh(m.geometry, first); f.matrixAutoUpdate = false; f.renderOrder = -5; f.name = 'landmarks first'; m.add(f); }
-      f.visible = box.copy(m.geometry.boundingBox).distanceToPoint(c) < 220;
+      m = M.root.children[i]; if (m.material !== M.mat || m.name === 'landmarks memorial') continue; f = m.userData.first; var h = m.userData.thin, g = h ? h.near : m.geometry;   // (of a square full of them only those close to you)
+        // (the memorial's pit is cut out of the ground first of all: fidi.js)
+      if (!f) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); f = m.userData.first = new T.Mesh(g, first); f.matrixAutoUpdate = false; f.renderOrder = -5; f.name = 'landmarks first'; m.add(f); }
+      f.visible = g.drawRange.count > 0 && box.copy(m.geometry.boundingBox).distanceToPoint(c) < 220;
     }
     if (RP.Screens && RP.Screens.mesh) RP.Screens.mesh.renderOrder = -2;
   };
