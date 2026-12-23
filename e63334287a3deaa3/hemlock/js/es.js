@@ -16,7 +16,7 @@
       'Todos empiezan sobre una piedra alrededor del círculo, con las manos vacías. Las armas y las provisiones están en el centro y por todo el bosque. Gana quien quede en pie. Una hoja solo hiere lo que de verdad atraviesa: apunta tus cortes, sube la guardia cuando venga un golpe (súbela en el último momento y lo desvías) y cuida tu aguante.',
     'The forest is as dangerous as the others in it. Storms, scalding vents, wildfires, crows, a hunting pack, a gale, a stampede and a flash flood break out as the match goes on, more often near anyone who stays in one place for long. Each is announced and shown on the map, and each can put you out: the logbook says how to get through them.':
       'El bosque es tan peligroso como los demás. A medida que avanza la partida aparecen tormentas, fumarolas hirvientes, incendios, cuervos, una jauría de caza, un vendaval, una estampida y una crecida repentina, y más a menudo cerca de quien se queda mucho tiempo en un sitio. Cada uno se anuncia y aparece en el mapa, y cualquiera puede dejarte fuera: el diario explica cómo superarlos.',
-    'Look speed': 'Velocidad de la vista', 'Sound': 'Sonido', 'Screen shake': 'Temblor de pantalla', 'Flash when hit': 'Destello al recibir un golpe',
+    'Look speed': 'Velocidad de la vista', 'Sound': 'Sonido', 'Music': 'Música', 'Screen shake': 'Temblor de pantalla', 'Flash when hit': 'Destello al recibir un golpe',
     'Turn to face the nearest foe when you swing': 'Girar hacia el rival más cercano al golpear',
     'Invert look up and down': 'Invertir la vista arriba y abajo', 'Graphics': 'Gráficos',
     'Auto': 'Auto', 'Fast': 'Rápidos', 'Balanced': 'Equilibrados', 'Pretty': 'Bonitos',
@@ -152,6 +152,7 @@
       '<b>Los pasos se oyen.</b> Si corres, te oyen desde lejos; si caminas, más de cerca. Acércate agachándote y nadie te oirá hasta que estés a su espalda.',
     'They heard you coming. Running is heard a long way off; crouch to creep up on someone.': 'Te oyeron llegar. Si corres, te oyen desde lejos; agáchate para acercarte sin que te oigan.',
     '← → turn the page · ↑ ↓ or wheel: read on · L: close': '← → pasar página · ↑ ↓ o rueda: seguir leyendo · L: cerrar', 'in the logbook: turn the page, read on': 'en el diario: pasar página, seguir leyendo',
+    'Which ones are deadly changes every match. Look here each time.': 'Cuáles son mortales cambia en cada partida. Míralo siempre aquí.', 'Matches: {m} · Wins: {w} · Best place: {b}': 'Partidas: {m} · Victorias: {w} · Mejor puesto: {b}', 'Your best place yet!': '¡Tu mejor puesto hasta ahora!',
     'Page {p} of {n}': 'Página {p} de {n}', 'Previous page': 'Página anterior', 'Next page': 'Página siguiente',
 
     // ---------------- the map ----------------

@@ -12,7 +12,7 @@
   const HOME = new V3(0, 900, -4000), ALT = 950, NAMES = ['Heron One', 'Heron Two', 'Heron Three', 'Heron Four', 'Heron Five', 'Heron Six'], SECOND = ['Heron Seven', 'Heron Eight', 'Heron Nine', 'Heron Ten'];
   let G = null, had = null;
   IW.missions.register({
-    id: 'lastlight', num: 9, strike: true, title: 'Last Light', kind: 'Fleet strike', mood: 'dusk', aircraft: 'jet',
+    id: 'lastlight', num: 9, strike: true, regular: { aiAim: 0.62, aiTurn: 0.6, seek: 0.8 }, title: 'Last Light', kind: 'Fleet strike', mood: 'dusk', aircraft: 'jet',
     line: 'The Hadrun is in the open and the sun is going down. Sink her.',
     briefing: [
       'Skarn is dark and the Hadrun has run for open water. She is thirteen kilometres north of us, steaming west into the sunset with a cruiser and three destroyers. Tonight she is in reach. Tomorrow she will not be.',

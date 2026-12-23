@@ -22,7 +22,7 @@
  *
  *   var c = WP.crowd(scene, world, { visitors, guards, seed, time, phone, wear })       // wear: the guards' outfit (guardwear.js)
  *   c.step(dt, player, radius)    move on; returns how far the player is pushed: { x, z }
- *   c.draw(dt, camera)            after world.see(): show, pose and light those in view
+ *   c.draw(dt, camera, everyone, me, now)     after world.see(): show, pose and light those in view. me: the player, whom nobody may hide
  *   c.looks                       the ids of the few visitors everybody here is a copy of
  *   c.people                      [{ id, guard, x, z, yaw, state, place, ... }]
  *   c.take(p), c.back(p)          js/heist.js takes a guard off the timetable to look, chase and search, and gives them back afterwards
@@ -398,7 +398,14 @@
       if (!st) st = (k === 'art' || k === 'look') && since > 0.5 && (time + p.seed * 40) % 17 < 12 ? 'admire' : 'idle';
       p.state = st; f.play(st, st === 'sit' ? 0.45 : st === 'walk' ? 0.22 : 0.4); f.rate = st === 'walk' ? clamp(p.go / f.walkSpeed, 0.5, 2.6) : st === 'run' ? clamp(p.go / f.runSpeed, 0.7, 2) : 1;
     }
-    function draw(dt, camera, everyone) {
+    // veil(p, c, me): how much of p to draw. Whoever stands between the camera and the player, or right at the camera, turns see-through; a guard less so
+    function veil(p, c, me, y) {
+      var s = Math.sqrt((c.x - p.x) * (c.x - p.x) + (c.y - y) * (c.y - y) + (c.z - p.z) * (c.z - p.z)), a = clamp((s - 0.6) / 1, 0, 1), dx, dz, L, t, side, k; if (!me) return clamp((s - 0.5) / 0.45, 0, 1);
+      dx = me.x - c.x; dz = me.z - c.z; L = Math.sqrt(dx * dx + dz * dz); if (L < 0.6) return a; dx /= L; dz /= L; t = (p.x - c.x) * dx + (p.z - c.z) * dz; if (t < 0.1 || t > L - 0.3) return a;
+      if (c.y + (0.86 - c.y) * t / L > 1.55) return a;                                                         // the camera looks over their head
+      side = Math.abs((p.x - c.x) * dz - (p.z - c.z) * dx); k = clamp((0.4 + 0.42 * t / L - side) / 0.28, 0, 1); return Math.min(a, 1 - k * (p.guard ? 0.5 : 0.78));
+    }
+    function draw(dt, camera, everyone, me, now) {
       var i, p, f, d, k, far, see, n = 0, c = camera.position, near, y, s, gap; tick++; stats.shown = stats.far = stats.posed = 0;
       pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse.copy(camera.matrixWorld).invert()); frustum.setFromProjectionMatrix(pv);
       for (i = 0; i < people.length; i++) {
@@ -415,17 +422,20 @@
         far = d > NEAR * (p.isFar ? 0.9 : 1); if (far !== p.isFar) { p.isFar = far; f.far(far); } if (far) stats.far++;
         if (dt > 0 && gap && (tick + i) % (gap + 1)) { /* not this frame */ } else { act(p, f); f.update(Math.min(0.1, p.clock)); p.clock = 0; stats.posed++; carry(p, f, 'tube'); carry(p, f, 'pad'); carry(p, f, 'easel'); if (f.gear) WP.gear.follow(f); }
         // someone between the camera and the player turns see-through before the camera is inside them
-        y = clamp(c.y, 0.3, f.height - 0.25); s = Math.sqrt((c.x - p.x) * (c.x - p.x) + (c.y - y) * (c.y - y) + (c.z - p.z) * (c.z - p.z)); near = clamp((s - 0.5) / 0.45, 0, 1); fade(p, f, near);
+        near = veil(p, c, me, clamp(c.y, 0.3, f.height - 0.25)); p.veil = p.veil === undefined || now || !dt ? near : p.veil + (near - p.veil) * (1 - Math.exp(-dt * 11)); if (p.veil > 0.985) p.veil = 1; fade(p, f, p.veil);
         if (blobs && n < CAP) { s = p.fig.def.build.round.belly; M.makeRotationX(-PI / 2); M.scale(spot.set(s * 3.1, s * 2.7, 1)); M.setPosition(p.x, 0.041, p.z); blobs.setMatrixAt(n++, M); }
       }
       if (blobs) { blobs.count = n; blobs.instanceMatrix.needsUpdate = true; }
     }
     function carry(p, f, n) { var on = p[n]; if (on ? !(f.gear && f.gear[n] && f.gear[n].g.visible) : f.gear && f.gear[n] && f.gear[n].g.visible) WP.gear.put(f, n, on); }
     function fade(p, f, a) {
-      if (a >= 1) { if (p.faded) { f.mesh.material = p.solid; p.faded = false; f.root.visible = true; } return; }
+      if (a >= 1) { if (p.faded) { f.mesh.material = p.solid; f.mesh.renderOrder = 0; p.faded = false; f.root.visible = true; stow(f, false); } return; }
       if (!p.solid) { p.solid = f.mesh.material; f.own(); p.soft = f.mesh.material; p.soft.transparent = true; }
-      if (!p.faded) { f.mesh.material = p.soft; p.faded = true; }
-      p.soft.opacity = a; f.root.visible = a > 0.03;
+      if (!p.faded) { f.mesh.material = p.soft; f.mesh.renderOrder = 5; p.faded = true; }      // drawn after the player (3), who would otherwise be hidden by someone hardly there
+      p.soft.opacity = a; f.root.visible = a > 0.03; stow(f, a < 0.6);
+    }
+    function stow(f, on) {                             // what they carry has no see-through version: it is left out until they are solid again
+      if (!f.gear || !!f.stowed === on) return; f.stowed = on; Object.keys(f.gear).forEach(function (n) { var g = f.gear[n] && f.gear[n].g; if (g) g.traverse(function (m) { m.layers.set(on ? 1 : 0); }); });
     }
     function open(q) {
       people.forEach(shelve); people.length = 0; o.visitors = q.visitors; o.guards = q.guards; o.seed = q.seed; o.party = q.party || null; o.shut = q.shut || ''; tock = null; gawp = null; c.wild = 0; cast(); begin(q.time || 0); tock = q.clock || null; people.forEach(wanted); if (tock) refuges();

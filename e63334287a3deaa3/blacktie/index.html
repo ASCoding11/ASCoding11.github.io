@@ -180,10 +180,10 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #nades b{position:absolute;left:-7px;top:-124px;border:7px solid transparent;border-top:0;border-bottom:9px solid #ec5544}
 /* objective: a gold diamond and the line; its hint fades, and a tick takes the diamond's place when it is done */
 #tl{position:absolute;left:var(--l);top:var(--t);width:min(400px,42vw)}
-#objective{position:relative;padding:0 0 0 24px;opacity:0;transform:translateX(-12px);transition:opacity .35s,transform .35s,padding .3s} #objective.new{padding-top:17px}
+#objective{position:relative;padding:0 0 0 24px;opacity:0;transform:translateX(-12px);transition:opacity .35s,transform .35s,padding .25s .16s} #objective.new{padding-top:17px;transition:opacity .35s,transform .35s,padding .2s}
 #objective.on{opacity:1;transform:none}
-#objective small{position:absolute;left:24px;top:0;font:600 12px/1 var(--f-cond);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .3s}
-#objective b{display:block;font:600 19px/1.25 var(--f-ui);transition:opacity .5s,color .2s} #objective.new small{opacity:1}
+#objective small{position:absolute;left:24px;top:0;font:600 12px/1 var(--f-cond);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .14s}
+#objective b{display:block;font:600 19px/1.25 var(--f-ui);transition:opacity .5s,color .2s} #objective.new small{opacity:1;transition:opacity .25s .15s}
 #objective b::before{content:'';float:left;margin:8px 0 0 -21px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 1px rgba(8,12,22,.7)}
 #objective span{display:block;margin-top:4px;font-size:14.5px;line-height:1.4;color:rgba(246,241,231,.92);transition:opacity .6s}
 #objective.calm span{opacity:0} #objective.calm b{opacity:.86}
@@ -476,8 +476,8 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 (function () {
   if (window.BT_LOCKED) { document.getElementById('btLocked').style.display = 'grid'; document.getElementById('loading').hidden = true; return; }
   if (window.matchMedia && matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
-  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/render.js', 'js/tex.js', 'js/world.js', 'js/build.js', 'js/maptex.js', 'js/mapkit.js', 'js/sea.js',
-    'js/maps/amalfi.js', 'js/anim.js', 'js/chars.js', 'js/ragdoll.js', 'js/gunmodels.js', 'js/weapons.js', 'js/items.js', 'js/vehicles.js', 'js/traffic.js', 'js/heli.js', 'js/fx.js', 'js/combat.js', 'js/player.js', 'js/camera.js', 'js/ai.js', 'js/hud.js', 'js/map.js', 'js/missions.js', 'js/jobs.js', 'js/main.js',
+  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/render.js', 'js/sky.js', 'js/tex.js', 'js/world.js', 'js/build.js', 'js/scans.js', 'js/maptex.js', 'js/landmat.js', 'js/openings.js', 'js/flora.js', 'js/rocks.js', 'js/cars.js', 'js/craft.js', 'js/mapkit.js', 'js/houses.js', 'js/landmarks.js', 'js/rooms.js', 'js/roads.js', 'js/sea.js',
+    'js/far.js', 'js/maps/amalfi.js', 'js/anim.js', 'js/chars.js', 'js/ragdoll.js', 'js/gunmodels.js', 'js/weapons.js', 'js/items.js', 'js/vehicles.js', 'js/traffic.js', 'js/heli.js', 'js/fx.js', 'js/combat.js', 'js/player.js', 'js/camera.js', 'js/ai.js', 'js/hud.js', 'js/map.js', 'js/missions.js', 'js/jobs.js', 'js/main.js',
     '../shop/catalog/blacktie.js', '../lockerkit.js', 'locker.js'];   // the looks (README, Agent 00X's Locker)
   if (!/[?&]test\b/.test(location.search)) L.unshift('/e63334287a3deaa3/stats.js');
   L.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; if (/stats\.js$/.test(src)) { s.setAttribute('data-game', 'blacktie'); s.setAttribute('data-board', 'off'); }   // (play time only: no boards here, so no Ranked switch)

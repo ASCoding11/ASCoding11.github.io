@@ -42,7 +42,7 @@
   // ---- 3. Wedding Cake
   const WED = kerb(1, 7, 0.5);
   SW.missions.register({
-    id: 'wedding-cake', no: 3, title: 'Wedding Cake', giver: 'Nell', start: 'diner', requires: 'lunch-rush', reward: 450,
+    id: 'wedding-cake', no: 3, title: 'Wedding Cake', giver: 'Nell', start: 'diner', requires: 'lunch-rush', reward: 450, medals: [145, 180, 270],
     brief: 'Three tiers and two sugar doves for a wedding in Tern Park. It is in the van. Hard corners and hard braking will ruin it.',
     setup(ctx) {
       const s = ctx.state, b = S.diner.van; s.cake = 1; s.driven = 0; s.calls = 0; s.by = null; s.vx = s.vz = 0; s.g = 0;
@@ -83,7 +83,7 @@
   // ---- 4. Slow Tail. Fenn drives by the traffic system's own rules (lights, gaps, reactions), on a fixed route.
   const ROUTE = [[2, 6], [3, 6], [3, 5], [4, 5], [5, 5], [5, 6], [6, 6], [6, 7], [7, 7], [7, 8], [8, 8]].map((n) => n[0] + n[1] * NN);
   SW.missions.register({
-    id: 'slow-tail', no: 4, title: 'Slow Tail', giver: 'Odell', start: 'garage', requires: 'lunch-rush', reward: 400,
+    id: 'slow-tail', no: 4, title: 'Slow Tail', giver: 'Odell', start: 'garage', requires: 'lunch-rush', reward: 400, noMedal: 'No medal: Fenn sets the pace.',
     brief: 'Fenn has something of mine, and I want to know where he sleeps. Yellow Marlow, just up the road. Follow him. Do not let him see you.',
     setup(ctx) {
       const s = ctx.state; s.sus = 0; s.lost = 0; s.t = 0; s.told = 0;
@@ -129,7 +129,7 @@
 
   // ---- 6. Shopping List
   SW.missions.register({
-    id: 'shopping-list', no: 6, title: 'Shopping List', giver: 'Odell', start: 'garage', requires: 'slow-tail', reward: 600, hot: true,
+    id: 'shopping-list', no: 6, title: 'Shopping List', giver: 'Odell', start: 'garage', requires: 'slow-tail', reward: 600, medals: [245, 280, 335], hot: true,
     brief: 'Three cars, three streets, one buyer who is always early. Bring them here one at a time. The clock is running.',
     setup(ctx) {
       const s = ctx.state, g = C.places.garage, want = [['hatch', 'carA', 60, 380], ['pickup', 'carB', 380, 560], ['coupe', 'carD', 330, 420]], used = [];
@@ -160,7 +160,7 @@
   // ---- 7. Keep It Running
   const EXCH = kerb(4, 4, 0.5), PIER = C.places.pier;
   SW.missions.register({
-    id: 'keep-it-running', no: 7, title: 'Keep It Running', giver: 'Nell', start: 'diner', requires: 'wedding-cake', reward: 650, hot: true,
+    id: 'keep-it-running', no: 7, title: 'Keep It Running', giver: 'Nell', start: 'diner', requires: 'wedding-cake', reward: 650, medals: [140, 170, 240], hot: true,
     brief: 'My cousin Dov is collecting an old debt in Midtown. He goes in polite and comes out running. Take my blue Skimmer, and keep the engine on.',
     setup(ctx) {
       const s = ctx.state, p = spotNear(250, 235); s.spot = p; s.told = false; s.boarded = false; s.clean = false;

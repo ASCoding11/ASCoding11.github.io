@@ -190,9 +190,22 @@
 
   // ---------- settings saved in this browser ----------
   const SKEY = 'hemlock:settings';
-  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false, bots: 'normal' };
+  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, music: 0.5, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false, bots: 'easy' };      // (bots: a newcomer starts on Easy; anyone with saved settings keeps what theirs say)
   HK.loadSettings = function () {
-    try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (s && s.v === 1) Object.assign(HK.settings, s); } catch (e) {}
+    try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (s && s.v === 1) Object.assign(HK.settings, { bots: 'normal' }, s); } catch (e) {}
+  };
+  // ---------- your own record, for looking at only (the menu and the end screen): it opens nothing and nobody else is sent it ----------
+  // localStorage 'hemlock:record' = { v: 1, m: matches, w: wins, b: best place (0: none yet) }. A match counts once, when you fall or win it,
+  // and only with six or more contenders; walking out alive counts nothing. Anything missing or odd reads as nought.
+  const RKEY = 'hemlock:record', rnum = v => (Number.isFinite(+v) ? Math.min(1e6, Math.max(0, Math.floor(+v))) : 0);
+  HK.record = function () { let j = null; try { j = JSON.parse(localStorage.getItem(RKEY)); } catch (e) {} j = j && typeof j === 'object' ? j : {}; return { v: 1, m: rnum(j.m), w: rnum(j.w), b: Math.min(12, rnum(j.b)) }; };
+  // a match over for you, in this place of n: true if it is your best yet (never for the first)
+  HK.recordPlace = function (place, n) {
+    if (n < 6 || !(place >= 1)) return false;
+    const o = HK.record(), better = o.b > 0 && place < o.b;
+    o.m++; if (place === 1) o.w++; if (!o.b || place < o.b) o.b = place;
+    try { localStorage.setItem(RKEY, JSON.stringify(o)); } catch (e) {}
+    return better;
   };
   // how good the bots are (the menu's and the lobby's Bots choice): a bot's skill (ai.js: how often it blocks and parries,
   // how quickly it reacts and swings, how well it aims) is drawn from [lowest, lowest + spread]. Below Normal's lowest

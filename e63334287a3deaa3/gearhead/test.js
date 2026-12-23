@@ -747,6 +747,116 @@ test('saves: a save from before the helpers loads, with its staff and hire pads'
   const j = mk({ lv: { mechanic: 'x', nobody: 4, cashier: 99 }, auto: { budget: 7, foreman: false } }); assert.deepStrictEqual(j.S.lv, { cashier: D.TRAIN.max }); assert.strictEqual(j.S.auto.budget, 2); assert.strictEqual(j.S.auto.foreman, false);
 });
 
+// ---------- the second review (December 2026): what a player saw go wrong
+test('founding: the old company\'s last second is not the new one\'s income', () => {
+  const c = mk(); buildAll(c, 'hq'); c.S.life = c.S.cycle = 1e9; c.S.staff.mechanic = c.bays(); run(c, 60);
+  for (let i = 0; i < 9000 && !c.ev.some(e => e.t === 'pay' && e.where !== 'gift' && e.amt > 100); i++) { c.ev.length = 0; c.step(0.1); }
+  assert.ok(c.prestige().ok); run(c, 3);
+  assert.ok(c.rate < 1, 'the new company opens at $' + c.rate + ' a second');
+});
+
+test('income: the figure in the cash box does not start at $0 or jump about after a reload', () => {
+  const c = mk(); buildAll(c, 'show'); c.S.staff.mechanic = 4; run(c, 600);
+  const was = c.income(); assert.ok(was > 10);
+  const d = mk(JSON.parse(JSON.stringify(c.S)), c.clock.t); let lo = d.income(), hi = lo;
+  for (let i = 0; i < 1200; i++) { d.step(0.1); d.clock.t += 100; lo = Math.min(lo, d.income()); hi = Math.max(hi, d.income()); }
+  assert.ok(lo > was * 0.45 && hi < was * 2.2, 'was ' + was + ', then ' + lo + ' to ' + hi);
+  // a new garage: nothing yet, and one paid job is not an income of $15 a second
+  const n = mk(); assert.strictEqual(n.income(), 0); while (n.work(0, 0.5) < 1); run(n, 1.1); assert.ok(n.income() > 0 && n.income() < 3, 'after one job ' + n.income());
+  for (let i = 0; i < 20; i++) { n.work(0, 0.5); run(n, 1); }
+  assert.ok(mk(JSON.parse(JSON.stringify(n.S)), n.clock.t).income() > 0.5, 'a reload in the first half minute');
+});
+
+test('objectives: a gift box, a lucky customer and a slacking helper turn up when the next step asks for one', () => {
+  const at = id => D.OBJECTIVES.findIndex(o => o.id === id);
+  const go = (id, ready) => { const c = mk(); buildAll(c, 'expand'); c.S.stats.serve = 40; run(c, 1); c.S.obj = at(id); let t = 0; while (!ready(c) && t < 200) { c.step(0.1); t += 0.1; } return t; };
+  assert.ok(go('gift', c => c.gift) < 6, 'gift box after ' + go('gift', c => c.gift));
+  assert.ok(go('wake', c => c.slackers().length) < 6, 'a slacker after ' + go('wake', c => c.slackers().length));
+  assert.ok(go('lucky', c => c.S.cust.some(x => x.lucky)) < 25, 'a lucky customer after ' + go('lucky', c => c.S.cust.some(x => x.lucky)));
+  // one that nobody caught comes back just as fast
+  const c = mk(); buildAll(c, 'expand'); c.S.stats.serve = 40; run(c, 1); c.S.obj = at('gift'); run(c, 4); assert.ok(c.gift && c.gift.spot < D.GIFT.near, 'in front of the garage, not 90 m away'); run(c, D.GIFT.life + 5); assert.ok(c.gift && c.gift.t < 6);
+});
+
+// the page's own words, read as text: every line the code shows in English has its Spanish in es.js
+const src = f => require('fs').readFileSync(require('path').join(__dirname, f), 'utf8');
+const spanish = (() => { let all = {}; new Function('window', 'BackRoomLang', src('es.js'))({ BackRoomLang: 1 }, { add: o => Object.assign(all, o) }); return all; })();
+test('next step: the arrow only leads to the goal\'s own pad or one on the way to it, and the words can say which', () => {
+  const at = id => D.OBJECTIVES.findIndex(o => o.id === id);
+  let c = mk(); buildAll(c, 'sign'); c.S.obj = at('cashier');
+  assert.deepStrictEqual(c.aim(), { pad: 'wait', why: 'first' }, 'the waiting area comes before the cashier');
+  buildAll(c, 'wait'); assert.deepStrictEqual(c.aim(), { pad: 'cashier', why: 'goal' });
+  // a new company, its goal a showroom twenty pads on: every step on the way, cheapest first, nothing that is not on it
+  c = mk(); c.S.obj = at('glass'); const way = [];
+  while (!c.has('glass')) {
+    const a = c.aim(); assert.ok(a && way.length < 40);
+    if (a.why === 'rep') { assert.ok(a.lvl > c.repLevel()); c.S.rep = D.REP_LEVELS[a.lvl - 1]; continue; }
+    assert.strictEqual(a.why, a.pad === 'glass' ? 'goal' : 'first'); assert.strictEqual(c.padState(a.pad), 'open');
+    way.push(a.pad); c.S.cash = c.padCost(a.pad); assert.ok(c.buy(a.pad).ok);
+  }
+  assert.strictEqual(way[0], 'tools'); assert.ok(!way.includes('valet') && !way.includes('gallery'), way.join(' '));
+  // goals you do in a building lead to the building first; goals with no pad lead to one you can pay for, or nowhere
+  c = mk(); buildAll(c, 'staff'); c.S.obj = at('ridge'); assert.strictEqual(c.aim().why, 'first');
+  c.S.obj = at('train'); c.S.cash = 0; assert.strictEqual(c.aim(), null); c.S.cash = 1e5; assert.strictEqual(c.aim().why, 'next');
+  c.S.obj = at('aurora'); c.S.cash = 1e9; assert.strictEqual(c.aim().pad, c.nextGoal().id, 'the pad the bar names');
+  ['Costs {m}: step on its pad', 'Costs {m}, {l} to go', 'First: {p}, {m}', 'Meanwhile: {p}, {m}', 'Meanwhile: a gift box on the lot', 'Needs reputation level {n}'].forEach(k => { assert.ok(src('js/game.js').includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); });
+});
+
+test('phones: the arrow to the next step shows there too', () => {
+  const css = src('index.html'); assert.ok(css.includes('id="guide"')); assert.ok(!/#guide\s*\{[^}]*display:\s*none/.test(css), 'the arrow is hidden on some screens');
+});
+
+test('staff panel: it says what every helper does, locked or not, and what the next training level adds', () => {
+  const js = src('js/game.js'), desc = new Function('return ' + js.slice(js.indexOf('var ROLE_DESC = ') + 16, js.indexOf('};', js.indexOf('var ROLE_DESC = ')) + 1))();
+  D.STAFF.forEach(s => { assert.ok(desc[s.id], s.id); assert.ok(spanish[desc[s.id]], 'no Spanish: ' + desc[s.id]); });
+  const panel = js.slice(js.indexOf('function renderStaff()'), js.indexOf('function renderCars()'));
+  assert.strictEqual(panel.split('tr(ROLE_DESC[id])').length - 1, 2, 'on the locked row and on the open one'); assert.ok(!/all \? [^;]*ROLE_DESC/.test(panel), 'not only while nobody is hired');
+  D.UPGRADES.forEach(u => assert.ok(u.what && spanish[u.what], u.id)); assert.ok(/tr\(u\.what\) \+ '\. ' \+ tr\('Opens with: \{p\}'/.test(js));
+  ['Training: level {n} makes them {p}% faster', 'All hired', 'Opens with: {p}'].forEach(k => { assert.ok(js.includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); });
+  const c = mk(); buildAll(c, 'cashier'); c.S.cash = 1e12;
+  for (let i = 0; i < 12; i++) { const was = c.trainMult('cashier'), said = c.trainAdds('cashier'); assert.ok(c.train('cashier').ok); assert.strictEqual(said, Math.round((c.trainMult('cashier') / was - 1) * 100)); }
+});
+
+test('words: people are hired and districts opened, not built; a phone is never told to press E; all of it in Spanish', () => {
+  const js = src('js/game.js'), says = k => { assert.ok(js.includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); };
+  ['Hired: {r}', 'New district!', '{p}?', 'You need {m} more: {p}', '1 helper', '{a} working, {b} waiting for a car'].forEach(says);
+  // "Build the Open Harbor Row?", "$40 more for the Hire a mechanic": a pad's name does not go after "the"
+  Object.keys(spanish).forEach(k => assert.ok(!/\bthe \{p\}/.test(k), k));
+  for (const m of js.matchAll(/'[^'\n]*[Pp]ress E[^'\n]*'/g)) assert.ok(/touchUI\(\) \?[^;]*$/.test(js.slice(m.index - 160, m.index)), 'said on a phone too: ' + m[0]);
+  for (const m of js.matchAll(/\btr\(('(?:[^'\\\n]|\\.)*')/g)) { const k = new Function('return ' + m[1])(); assert.ok(spanish[k], 'no Spanish: ' + k); }
+  // restorers finish a car and send it on by themselves: no asking to keep it or sell it every few seconds
+  assert.ok(/!\(S\.auto\.resto && core\.staffCount\('restorer'\) > 0\)\) toast\(tr\('Restoration finished/.test(js));
+});
+
+test('menu: the red dot on the Menu button is also on the tab it is about, and a locked car\'s button fits its card', () => {
+  const js = src('js/game.js'), cars = js.slice(js.indexOf('function renderCars()'), js.indexOf('function renderDeal()')), css = src('index.html');
+  assert.ok(/#tabs \[data-tab="con"\]'\)\.classList\.toggle\('alert', conNew\)/.test(js)); assert.ok(/#tabs button\.alert::after\{/.test(css));
+  assert.ok(!cars.includes('Needs reputation level'), 'about 30 px wider than the card'); assert.ok(cars.includes("tr('Reputation level {n}'"));
+});
+
+test('scene: you see your outline when a building is in front of you', () => {
+  const g = src('js/game.js'), w = src('js/world.js'), m = src('js/models.js');
+  assert.strictEqual((g.match(/M\.person\('player'/g) || []).length, (g.match(/M\.ghost\(M\.person\('player'/g) || []).length, 'the player has an outline, in every outfit too');
+  assert.ok(/GreaterDepth/.test(m) && /M\.ghost = /.test(m)); assert.strictEqual((w.match(/M\.solid\(g\)/g) || []).length, 2, 'the garage and every pad\'s building are drawn before it');
+});
+
+test('scene: the disc you stand on at the register is as thick as a pad, so the lot\'s paint cannot bury it', () => {
+  const w = src('js/world.js'), h = +/var pad = mesh\(cyl\([\d.]+, [\d.]+, ([\d.]+),/.exec(w)[1], base = +/var base = new THREE\.Mesh\(cyl\([\d.]+, [\d.]+, ([\d.]+),/.exec(w)[1];
+  assert.ok(h >= base, h + ' under ' + base);
+});
+
+test('scene: nothing stands in front of the first car: the tool rack\'s board and beam wait for the first pay', () => {
+  const w = src('js/world.js'); assert.ok(/var hush = !core\.S\.stats\.serve; pad\.label\.visible = !hush;\s*pad\.beam\.visible = st === 'open' && !hush;/.test(w));
+  const c = mk(); assert.ok(!c.S.stats.serve && c.S.cash < c.padCost('tools')); while (c.work(0, 0.5) < 1); assert.ok(c.S.stats.serve === 1 && c.S.cash >= c.padCost('tools'), 'the first pay buys it, so the board comes up green');
+});
+
+test('phones: at the wheel the arrow, the race clock and the goal card keep clear of each other and of the buttons', () => {
+  const css = src('index.html'), js = src('js/game.js');
+  assert.ok(/body\.touch\.drive\.canact #hObj\{[^}]*width:calc\(100vw - 112px/.test(css), 'the Use button at a race\'s start lay over the goal card');
+  assert.ok(/body\.racing #goal\{display:none\}/.test(css) && js.includes("classList.toggle('racing', !!race.run)"));
+  // the round buttons are 44 to 86 px wide: their Spanish words are short too
+  for (const m of css.matchAll(/<button class="tb"[^>]*>([^<]+)</g)) assert.ok((spanish[m[1]] || m[1]).length <= 6, m[1] + ': ' + spanish[m[1]]);
+});
+
 // ---------- pacing: a scripted busy player (one bay at a time, cars take 2.5 s to drive in, walking takes time)
 function bot(limit, stop) {
   let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };

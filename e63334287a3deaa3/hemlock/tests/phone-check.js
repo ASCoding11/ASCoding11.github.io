@@ -17,6 +17,11 @@
  *   climb   up a tree with forward held to the top and after: still in the branches; let go and pressed again, you walk off
  *   stone   with your back to the tall stone in the middle, the Spire or a broken pillar, you still see yourself, and nothing solid is
  *           drawn over you; a step away and it is as solid as ever
+ *   new     a newcomer starts on Easy and anyone with saved settings keeps theirs; the logbook says the deadly foods change;
+ *           bandages go on the belt; matches, wins and best place are kept, shown on the menu and the end screen, and fit
+ *   music   it plays in a match and not on the menu, tightens as the fog comes, stays well under the sounds, can be turned off, and a
+ *           win has its own tune (what comes out is measured, not heard)
+ *   night   the winner at night is lit: their picture is brighter than without it, and by day nothing changes
  *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  */
@@ -85,6 +90,41 @@ const PARTS = {
     for (const [n, x, z, r] of spots) { const bad = []; for (let i = 0; i < (r > 1 ? 8 : 3); i++) { await put(x, z, r, i / (r > 1 ? 8 : 3) * Math.PI * 2); await wait(p, 300); await p.waitForFunction(() => HK.World.seeing() > 0.9 && __HK__.cam().dist > 1.5, null, { timeout: 6000 }).catch(() => {}); const q = await p.evaluate(() => [__HK__.cam().dist, !!HK.Match.me.hidden, HK.World.seeing()]); if (q[0] < 1.5 || q[1] || q[2] < 0.9) bad.push([i].concat(q)); if (i === 1) await shot(p, 'stone-' + n.slice(-5)); } ok(!bad.length, 'your back to ' + n + ', all round it: you see yourself', bad); }
     await put(0, 0, 9, 1); ok(await p.waitForFunction(() => HK.World.seeing() === 0, null, { timeout: 8000 }).then(() => true, () => false), 'away from it, it is solid'); await p.context().close();
   },
+  async new(b) {
+    const p = await page(b, 1366, 768, false), J = f => p.evaluate(f); ok(await J(() => HK.settings.bots) === 'easy', 'a newcomer starts on Easy');
+    const was = await J(() => { const keep = localStorage.getItem('hemlock:settings'), out = []; for (const s of [{ v: 1, name: 'A' }, { v: 1, bots: 'normal' }, { v: 1, bots: 'hard' }]) { localStorage.setItem('hemlock:settings', JSON.stringify(s)); HK.loadSettings(); out.push(HK.settings.bots); } localStorage.setItem('hemlock:settings', keep); HK.loadSettings(); HK.settings.bots = 'easy'; return out.join(); });
+    ok(was === 'normal,normal,hard', 'saved settings are kept as they were', was); await playing(p);
+    const belt = await J(() => { const me = HK.Match.me, out = [], see = () => me.belt.map(s => s ? s.type[0] + s.n : '-').join('') + '/' + (me.pack || []).filter(Boolean).map(s => s.type[0] + s.n).join(''); const put = (belt, sel) => { me.belt = belt; me.sel = sel; me.pack = [null, null, null, null, null, null]; me.hasPack = true; };
+      put([{ type: 'sword', n: 1 }, null, null, null], 0); me.give('bandage', 1); me.give('bandage', 1); out.push(see()); put([null, null, null, null], 0); me.give('bandage', 1); me.give('axe', 1); out.push(see()); put([{ type: 'sword', n: 1 }, { type: 'axe', n: 1 }, { type: 'bow', n: 1 }, null], 0); me.give('bandage', 1); out.push(see()); return out.join(' '); });
+    ok(belt === 's1--b2/ a1--b1/ s1a1b1-/b1', 'bandages go to the far end of the belt, and leave a place for a weapon', belt);
+    for (const lang of ['en', 'es']) { await p.evaluate(l => BackRoomLang.set(l), lang); await J(() => { HK.UI.logPage = 0; HK.UI.toggleLog(true); }); ok((lang === 'en' ? /changes every match/ : /cambia en cada partida/).test(await J(() => document.querySelector('#logbook .new').textContent)), lang + ': the logbook says so'); await shot(p, 'log-' + lang); await J(() => HK.UI.toggleLog(false)); }
+    const rec = await J(() => { const K = 'hemlock:record', R = () => { const o = HK.record(); return [o.m, o.w, o.b].join(); }, out = []; localStorage.removeItem(K); out.push(R(), HK.recordPlace(5, 12), R(), HK.recordPlace(8, 12), HK.recordPlace(2, 12), R(), HK.recordPlace(1, 3), R(), HK.recordPlace(1, 12), R()); for (const s of ['{', '7', 'null', '{"m":"x","w":-3,"b":99}']) { localStorage.setItem(K, s); out.push(R()); } localStorage.removeItem(K); return out.join(' '); });
+    ok(rec === '0,0,0 false 1,0,5 false true 3,0,2 false 3,0,2 true 4,1,1 0,0,0 0,0,0 0,0,0 0,0,12', 'the record counts, keeps the best place, and opens a damaged one', rec); await p.context().close();
+    for (const [w, h] of [[1366, 768], [390, 844], [844, 390], [667, 320]]) { const q = await page(b, w, h, w < 1000), say = w + 'x' + h; await playing(q); await q.evaluate(() => { localStorage.setItem('hemlock:record', '{"v":1,"m":128,"w":17,"b":4}'); BackRoomLang.set('es'); const M = HK.Match; M.placed = null; M.finish(M.me.id); M.finish(M.me.id); HK.UI.end('Fin', 'x', false); }); await wait(q, 400);
+      const e = await q.evaluate(() => { const r = document.querySelector('#endSum .rec'), c = document.querySelector('#end .card'), a = document.getElementById('btnAgain').getBoundingClientRect(), t = r.textContent; return { t, fits: r.scrollWidth <= r.clientWidth + 1 && c.scrollWidth <= c.clientWidth + 1, again: a.bottom <= innerHeight || c.scrollHeight > c.clientHeight || document.getElementById('end').scrollHeight > innerHeight }; });
+      ok(/129.*18.*: 1$/.test(e.t) && /mejor puesto hasta ahora/.test(e.t) && e.fits && e.again, say + ': the end screen shows it, once a match', e); await shot(q, 'end-' + say); await q.evaluate(() => HK.UI.show('menu')); await wait(q, 300); const m = await q.evaluate(() => { const r = document.getElementById('rec'); return [r.hidden, r.textContent, r.scrollWidth <= r.clientWidth + 1]; }); ok(!m[0] && /129/.test(m[1]) && m[2], say + ': and so does the menu', m); await shot(q, 'menu-' + say); await q.context().close(); }
+  },
+  async music(b) {
+    const p = await page(b, 960, 540, false); await p.evaluate(() => { const real = AudioNode.prototype.connect; AudioNode.prototype.connect = function (d) { if (d instanceof AudioDestinationNode && !window.__tap) { window.__tap = this.context.createAnalyser(); __tap.fftSize = 2048; real.call(this, __tap); } return real.apply(this, arguments); }; }); await p.mouse.click(480, 260); await p.evaluate(() => HK.Sfx.unlock()); await playing(p); await wait(p, 500);
+    ok(await p.evaluate(() => HK.Sfx.state()) === 'running', 'sound is running');
+    // S.score is driven here by hand, and the loudness is read off a tap on what reaches the speakers
+    const r = await p.evaluate(async () => { const S = HK.Sfx, wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, real = S.score; S.score = () => {}; __HK__.nodraw(true); S.tick = () => {};  const run = async (k, ms) => { let peak = 0, sum = 0, n = 0; const t = performance.now(), buf = new Float32Array(2048); while (performance.now() - t < ms) { real(k); __tap.getFloatTimeDomainData(buf); for (const v of buf) { peak = Math.max(peak, Math.abs(v)); sum += v * v; n++; } await wait(40); } return [+peak.toFixed(3), +Math.sqrt(sum / n).toFixed(4)]; };
+      out.none = await run(-1, 1500); out.calm = await run(0, 7000); const a = S.musicAt(); out.calmStep = a.step; out.tense0 = a.tense; out.close = await run(1, 9000); out.tense1 = S.musicAt().tense; const s0 = S.musicAt().step; HK.settings.music = 0; S.setMusic(); await wait(400); out.off = await run(1, 2500); out.stopped = S.musicAt().step === s0; HK.settings.music = 0.5; S.setMusic(); real(-1); await wait(800); S.play('win'); out.win = await run(-1, 3500); await wait(300); for (let i = 0; i < 4; i++) { S.play('hit'); await wait(60); } out.hit = await run(-1, 40); { const t = setInterval(() => S.play('hit'), 180); out.hit = await run(-1, 1500); clearInterval(t); } S.score = real; return out; });
+    console.log('  ' + JSON.stringify(r)); ok(r.calm[1] > r.none[1] * 1.15 && r.calmStep > 8, 'music in the calm', r); ok(r.tense0 < 0.05 && r.tense1 > 0.7 && r.close[1] > r.calm[1], 'it tightens and grows as the fog comes', r); ok(r.close[0] < r.hit[0] * 0.6 && r.calm[0] < r.hit[0] * 0.4, 'and stays under the sounds of the game', r); ok(r.stopped, 'turned to nothing, it stops', r); ok(r.win[1] > r.none[1] * 1.5 && r.win[0] < 0.95, 'a win has its tune', r);
+    await p.evaluate(() => { HK.Game.toMenu(); }); await wait(p, 900); ok(await p.evaluate(() => HK.Sfx.musicAt().step) === 0, 'none on the menu'); await p.context().close();
+  },
+  async night(b) {
+    const p = await page(b, 960, 540, false); await playing(p);
+    // the same instant drawn with and without it, looking four ways, so that nothing else can differ
+    const both = () => p.evaluate(() => { const S = HK.Sky, real = S.winner, look = on => { S.winner = on ? real : () => 0; __HK__.draw(); const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 96; c.height = 54; g.drawImage(HK.Game.renderer.domElement, 0, 0, 96, 54); const d = g.getImageData(42, 13, 12, 32).data; let l = 0; for (let i = 0; i < d.length; i += 4) l += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; return Math.round(l / d.length * 4); }; const r = [look(false), look(true)]; S.winner = real; return r; });
+    for (const n of ['day', 'night']) { const q = []; let night = 0;
+      for (let y = 0; y < 4; y++) { await p.evaluate(([n, y]) => { __HK__.manual(false); const M = HK.Match, S = HK.Sky; M.phase = 'play'; M.winner = null; M.zones = []; M.me.winT = 0; M.me.yaw = y * Math.PI / 2; let at = 40; if (n === 'night') { const c = new S.sunDir.constructor(); let best = -1; for (let q = 0; q < 900; q += 10) { S.update(q, c); if (S.night > best + 0.01) { best = S.night; at = q; } } at += 15; } M.t0 = HK.now() - at * 1000; M.finish(M.me.id); }, [n, y]); await wait(p, 5500); await p.evaluate(() => __HK__.manual(true)); await wait(p, 200);
+        q.push(await both()); night = await p.evaluate(() => HK.Sky.night); await shot(p, n + '-lit-' + y); if (process.env.SHOTS) { await p.evaluate(() => { HK.Sky._w = HK.Sky.winner; HK.Sky.winner = () => 0; __HK__.draw(); }); await shot(p, n + '-old-' + y); await p.evaluate(() => { HK.Sky.winner = HK.Sky._w; }); } }
+      const was = Math.min(...q.map(x => x[0])), is = Math.min(...q.map(x => x[1])); console.log('  ' + n + ' (without, with) ' + JSON.stringify(q));
+      if (n === 'day') { const sun = await p.evaluate(() => { const S = HK.Sky, at = () => [S.sun.intensity, S.sun.color.getHex(), ...S.sun.position.toArray()].join(), a = at(), k = S.winner(1, HK.Match.me.pos, 1, 0); return [k, a === at()]; }); ok(night < 0.1 && sun[0] === 0 && sun[1] && q.every(x => Math.abs(x[0] - x[1]) <= 6), 'by day the light stays as it is', [q, sun]); }
+      else ok(night > 0.7 && is >= was * 1.25 && q.every(x => x[1] >= x[0] * 0.9), 'at night they can be seen whichever way they face, and it never makes them darker', q); }
+    await p.context().close();
+  },
   async won(b) {
     const p = await page(b, 1366, 768, false); await playing(p); await p.evaluate(() => { HK.Match.zone.nextIn = 30; HK.UI.prompt('Pick up sword', 'E'); }); const at = () => p.evaluate(() => [document.getElementById('prompt').hidden, document.getElementById('zoneLine').textContent]); await wait(p, 300); const a = await at();
     await p.evaluate(() => { const M = HK.Match; M.phase = 'end'; M.winner = M.me.id; M.endT = HK.now(); M.endAt = M.time(); HK.UI.prompt('Pick up sword', 'E'); }); await wait(p, 900); const c = await at(); ok(a[1] !== '' && c[0] && c[1] === '', 'the match won: no prompt and no fog line over it', [a, c]); await p.context().close();
@@ -134,20 +174,23 @@ const PARTS = {
       const p = touch ? await page(b, 390, 844, true) : await page(b, 960, 600, false), say = touch ? 'phone: ' : 'computer: ';
       const big = () => p.evaluate(() => { const e = document.getElementById('big'); return { text: e.textContent, seen: !!e.textContent && getComputedStyle(e).visibility === 'visible' && e.getClientRects().length > 0, screen: HK.UI.screen, phase: HK.Match.phase, t: HK.Match.time() }; });
       const pause = () => touch ? p.tap('#tMenu') : p.evaluate(() => HK.Game.pause(true)), back = () => touch ? p.tap('#btnResume') : p.click('#btnResume');
-      await p.evaluate(() => { HK.Match.t0 = HK.now() + 6500; }); await p.waitForFunction(() => /^[1-6]/.test(document.getElementById('big').textContent));
+      // (the match's own clock is held while things are set up and looked at, so a slow machine can't run out of countdown; it runs free while
+      // the pause is judged, or a pause that didn't stop it would pass)
+      p.setDefaultTimeout(120000); const hold = on => p.evaluate(on => __HK__.manual(on), on);
+      await hold(true); await p.evaluate(() => { HK.Match.phase = 'count'; HK.Match.t0 = HK.now() + 5500; }); await p.waitForFunction(() => /^[1-6]/.test(document.getElementById('big').textContent));
       ok((await big()).seen, say + 'the countdown shows'); await shot(p, 'pause-before-' + (touch ? 'phone' : 'computer'));
-      await pause(); await p.waitForFunction('HK.UI.screen === "pause"'); const a = await big(); await shot(p, 'pause-during-' + (touch ? 'phone' : 'computer'));
+      await pause(); await p.waitForFunction('HK.UI.screen === "pause"'); const a = await big(); await hold(false); await shot(p, 'pause-during-' + (touch ? 'phone' : 'computer'));
       ok(!a.seen, say + 'no countdown on the pause screen', a); await p.waitForTimeout(1600); const c = await big();
       ok(!c.seen && c.t === a.t && c.phase === 'count', say + 'it waits, still out of sight', [a, c]);
-      await back(); await p.waitForFunction('!HK.UI.screen'); const d = await big();
-      ok(d.seen && parseInt(d.text) <= parseInt(a.text) && parseInt(d.text) >= parseInt(a.text) - 1, say + 'it comes back where it was', [a.text, d.text]); await shot(p, 'pause-after-' + (touch ? 'phone' : 'computer'));
-      const n = parseInt(d.text); await p.waitForFunction(n => parseInt(document.getElementById('big').textContent) < n || HK.Match.phase === 'play', n, { timeout: 60000 }); ok(true, say + 'and goes on counting');
+      await hold(true); await back(); await p.waitForFunction('!HK.UI.screen'); await p.waitForTimeout(300); const d = await big();
+      ok(d.seen && parseInt(d.text) <= parseInt(a.text) && parseInt(d.text) >= parseInt(a.text) - 1, say + 'it comes back where it was', [a.text, d.text]); await shot(p, 'pause-after-' + (touch ? 'phone' : 'computer')); await hold(false);
+      const n = parseInt(d.text); await p.waitForFunction(n => parseInt(document.getElementById('big').textContent) < n || HK.Match.phase === 'play', n); ok(true, say + 'and goes on counting');
       // a banner with time left on it: kept for afterwards, then gone as usual
-      await p.waitForFunction('HK.Match.phase === "play"', null, { timeout: 60000 });
+      await p.evaluate(() => { for (let i = 0; i < 90 && HK.Match.phase === 'count'; i++) __HK__.step(6); }); await p.waitForFunction('HK.Match.phase === "play"');
       await p.evaluate(() => { HK.UI.big('<small>Test banner</small>', 1); HK.Game.pause(true); }); await p.waitForTimeout(1800);
       let e = await big(); ok(!e.seen && e.text === 'Test banner', say + 'a banner waits behind the pause screen', e);
-      await p.evaluate(() => HK.Game.pause(false)); e = await big(); ok(e.seen && e.text === 'Test banner', say + 'and is there afterwards', e);
-      await p.waitForFunction(() => document.getElementById('big').textContent !== 'Test banner', null, { timeout: 30000 }); ok(true, say + 'then goes');
+      e = await p.evaluate(() => { HK.Game.pause(false); const e = document.getElementById('big'); return { text: e.textContent, seen: getComputedStyle(e).visibility === 'visible' && e.getClientRects().length > 0 }; }); ok(e.seen && e.text === 'Test banner', say + 'and is there afterwards', e);
+      await p.waitForFunction(() => document.getElementById('big').textContent !== 'Test banner'); ok(true, say + 'then goes');
       // left from the pause screen: the next match's countdown shows
       await pause(); const press = id => touch ? p.tap(id) : p.click(id); await press('#btnQuit'); await p.waitForFunction('HK.UI.screen === "menu"'); ok(!(await big()).seen, say + 'no banner on the menu'); await press('#btnSolo'); await p.waitForFunction(() => /^\d/.test(document.getElementById('big').textContent)); ok((await big()).seen, say + 'the next match counts down in sight');
       await p.context().close();

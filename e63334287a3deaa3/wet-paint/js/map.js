@@ -29,7 +29,7 @@
   var PAL = {
     paper: '#f3ece0', ink: '#231d24', inkSoft: '#4a4048', brass: '#b8892f', brassLight: '#d9b566',
     // walls
-    plaster: '#efcdaa', stone: '#cbc3d6', teal: '#4f7f78', rose: '#c79a93', sky: '#a9bfcc', ochre: '#d7b46a', white: '#f2efe8',
+    plaster: '#efcdaa', stone: '#cbc3d6', teal: '#4f7f78', rose: '#c79a93', sky: '#a9bfcc', ochre: '#d7b46a', white: '#e4e0d9',
     night: '#465171', sage: '#b7c3a3', butter: '#ecd9a0', forest: '#5f7a62', grey: '#cfcabd', outside: '#c9bda6',
     // floors
     woodA: '#c59a66', woodB: '#b3854f', woodC: '#d2ab7a', marbleA: '#e6dfd0', marbleB: '#b9c6c9', slabA: '#e1d9c8', slabB: '#d3cab6',
