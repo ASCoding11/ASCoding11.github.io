@@ -110,7 +110,7 @@ export function weld(L) {
 }
 export function simplify(M, target, err, o = {}) {
   const n = M.v.length, P = new Float32Array(n * 3), A = new Float32Array(n * 5), I = new Uint32Array(M.i); M.v.forEach((q, i) => { P.set(q.p, i * 3); A.set([q.n[0], q.n[1], q.n[2], q.s, q.m * 0.05], i * 5); }); const nw = o.normal == null ? 0.05 : o.normal;
-  const [r, e] = MeshoptSimplifier.simplifyWithAttributes(I, P, 3, A, 5, [nw, nw, nw, o.seam == null ? 0.008 : o.seam, 0], null, Math.floor(target) * 3, err, ['ErrorAbsolute', ...(o.flags || [])]);
+  const [r, e] = MeshoptSimplifier.simplifyWithAttributes(I, P, 3, A, 5, [nw, nw, nw, o.seam == null ? 0.008 : o.seam, 0], null, Math.min(Math.floor(target) * 3, I.length), err, ['ErrorAbsolute', ...(o.flags || [])]);
   return compact({ v: M.v, i: Array.from(r), e });
 }
 export function compact(M) { const at = new Map(), v = []; const i = M.i.map(k => { let e = at.get(k); if (e == null) { at.set(k, e = v.length); v.push(M.v[k]); } return e; }); return { v, i, e: M.e }; }

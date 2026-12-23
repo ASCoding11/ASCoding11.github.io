@@ -83,6 +83,7 @@
   P.unload = function (v) { var L = v.boot || []; v.boot = []; return L; };
 
   P.init = function () {
+    var st = RP.sys.get('traffic'); if (st && st.by === 'stand') st.step = null;   // (js/stand.js put a dozen parked cars out while there were none)
     for (var k in MIX) if (C.kinds[k]) { kinds.push(k); sum += MIX[k]; } if (!RP.City || !RP.City.on) return; RP.City.on('tile', tileIn); RP.City.on('drop', tileOut); for (k in RP.City.tiles) tileIn(RP.City.tiles[k]);
   };
   P.start = function () { RP.Use.add({ id: 'kerb', at: function () { return RP.G.player ? mine(RP.G.player) : null; }, r: 1.7, label: 'Pick the lock', hold: 1.9, rank: -1, when: function (p) { return p.state === 'move' && !p.vehicle; }, fn: pick }); };

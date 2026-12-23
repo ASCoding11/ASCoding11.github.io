@@ -37,12 +37,20 @@
     sports: { kg: 1420, kw: 375, a0: 8.8, top: 72, mu: 1.30, drive: 'r', cg: 0.40, hz: 2.2, damp: 0.42, turn: 1.15, brake: 12.6, bias: 1.0, gears: 7 }, muscle: { kg: 1780, kw: 345, a0: 7.6, top: 65, mu: 1.06, drive: 'r', cg: 0.50, hz: 1.6, bias: 1.0, aid: 0.62 },
     van: { kg: 2500, kw: 140, a0: 3.7, top: 44, mu: 0.88, cg: 0.85, hz: 1.2, damp: 0.24, bias: 0.95, drive: 'r', gears: 5 }, ambulance: { kg: 4300, kw: 260, a0: 4.0, top: 46, mu: 0.88, cg: 1.0, hz: 1.2, damp: 0.28, bias: 0.95, drive: 'r', gears: 5 }, foodtruck: { kg: 4800, kw: 130, a0: 2.6, top: 33, mu: 0.80, cg: 1.15, hz: 1.05, damp: 0.24, bias: 0.93, drive: 'r', gears: 5 },
     boxtruck: { kg: 5600, kw: 160, a0: 2.7, top: 31, mu: 0.80, cg: 1.2, hz: 1.1, damp: 0.26, bias: 0.93, drive: 'r', gears: 5, brake: 8 }, bus: { kg: 13500, kw: 210, a0: 1.7, top: 27, mu: 0.78, cg: 1.15, hz: 0.95, damp: 0.3, bias: 0.93, drive: 'r', gears: 4, brake: 7.4, lock: 0.78 }, garbage: { kg: 17000, kw: 240, a0: 1.7, top: 27, mu: 0.76, cg: 1.3, hz: 1.1, damp: 0.3, bias: 0.93, drive: 'r', gears: 5, brake: 7, lock: 0.72 }, fire: { kg: 18000, kw: 370, a0: 2.3, top: 34, mu: 0.80, cg: 1.3, hz: 1.1, damp: 0.3, bias: 0.94, drive: 'r', gears: 5, brake: 7.6, lock: 0.74 },
-    motorbike: { kg: 270, kw: 78, a0: 8.6, top: 60, mu: 1.12, drive: 'r', cg: 0.55, hz: 2.0, turn: 1.1, two: true, lock: 0.5 }, ebike: { kg: 120, kw: 2.2, a0: 2.4, top: 12, mu: 0.95, drive: 'r', cg: 0.8, hz: 2.2, two: true, brake: 6.5, lock: 0.6, gears: 1 }
+    duchess: { kg: 1750, kw: 215, a0: 6.2, top: 55, mu: 0.96, drive: 'r', cg: 0.55, hz: 1.12, damp: 0.24, bias: 0.97, gears: 4, aid: 0.7 }, armoured: { kg: 6500, kw: 200, a0: 3.0, top: 34, mu: 0.80, cg: 1.1, hz: 1.15, damp: 0.26, bias: 0.94, drive: 'r', gears: 5, brake: 8 },
+    motorbike: { kg: 270, kw: 78, a0: 8.6, top: 60, mu: 1.12, drive: 'r', cg: 0.55, hz: 2.0, turn: 1.1, two: true, lock: 0.5 }, ebike: { kg: 120, kw: 2.2, a0: 2.4, top: 12, mu: 0.80, drive: 'r', cg: 0.8, hz: 2.2, two: true, brake: 7.6, lock: 0.6, gears: 1 }
   };
-  var PRICE = {};
+  // other names for a kind: the missions' own cars, each with its colour (js/story)
+  V.ALIAS = {
+    taxi: { kind: 'cab' }, coupe: { kind: 'duchess' }, city: { kind: 'saloon' }, bastionTruck: { kind: 'pickup', name: 'Bastion truck', top: 34, a0: 3.6 }, bastionVan: { kind: 'van', name: 'Bastion van' }, armouredVan: { kind: 'armoured' }, cakeVan: { kind: 'van', name: 'Cake van', hex: '#f1efe8' },
+    weddingCar: { kind: 'blackcar', name: 'Wedding car', hex: '#eceae4' }, rubbishTruck: { kind: 'garbage' }
+  };
+  var STAND = { duchess: 'muscle', armoured: 'van' };   // (until that one is in assets/cars)
+  // which recorded engine it has (js/motor.js)
+  var ENGINE = { patrol: 'v8', patrolsuv: 'v8', sports: 'sport', muscle: 'v8', duchess: 'v8', pickup: 'v8', van: 'diesel', ambulance: 'diesel', foodtruck: 'diesel', boxtruck: 'diesel', armoured: 'diesel', bus: 'diesel', garbage: 'diesel', fire: 'diesel', motorbike: 'bike', ebike: 'bike' };
   V.type = function (kind) {
-    var t = V.TYPES[kind], K = C.kinds[kind], k; if (t || !K) return t; t = V.TYPES[kind] = {}; for (k in H0) t[k] = H0[k]; var o = V.HANDLING[kind] || {}; for (k in o) t[k] = o[k];
-    t.kind = kind; t.name = K.name; t.len = K.L; t.wid = K.W; t.h = K.H; t.wheelR = K.R; t.wb = K.wb; t.track = K.track; t.oz = K.oz || 0; t.seat = K.seat || [0.37, 0.5, -0.12]; t.doorZ = t.seat[2] + 0.28; t.hp = 100; t.P = t.kw * 850 / t.kg;
+    var t = V.TYPES[kind], K = C.kinds[kind], k; if (t) return t; if (!K) { var al = V.ALIAS[kind], bk = al ? (C.kinds[al.kind] ? al.kind : STAND[al.kind]) : STAND[kind], bt = bk && V.type(bk); if (!bt) return null; t = V.TYPES[kind] = {}; for (k in bt) t[k] = bt[k]; if (al) for (k in al) if (k !== 'kind') t[k] = al[k]; t.as = kind; return t; } t = V.TYPES[kind] = {}; for (k in H0) t[k] = H0[k]; var o = V.HANDLING[kind] || {}; for (k in o) t[k] = o[k];
+    t.kind = kind; t.engine = ENGINE[kind] || 'four'; t.name = K.name; t.len = K.L; t.wid = K.W; t.h = K.H; t.wheelR = K.R; t.wb = K.wb; t.track = K.track; t.oz = K.oz || 0; t.seat = K.seat || [0.37, 0.5, -0.12]; t.doorZ = t.seat[2] + 0.28; t.hp = 100; t.P = t.kw * 850 / t.kg;
     t.cd = Math.max(0.0002, (t.P / t.top - 0.14) / (t.top * t.top)); t.kz2 = Math.pow(t.len * 0.285, 2); t.kx2 = Math.pow(t.wid * 0.36, 2); t.ky2 = Math.pow(t.len * 0.27, 2); t.k = Math.pow(2 * PI * t.hz, 2); t.d = 2 * t.damp * 2 * PI * t.hz;
     // circles that stand for the body when it bumps into things: four at the corners, two big ones at the ends, the sides between
     var r = Math.min(0.34, t.wid * 0.3), x = t.wid / 2 - r, z = t.len / 2 - r, R = t.wid / 2 - 0.02, B = t.ball = []; [z, -z].forEach(function (q) { B.push([x, q + t.oz, r], [-x, q + t.oz, r]); B.push([0, (Math.abs(q) + r - R) * (q > 0 ? 1 : -1) + t.oz, R]); });
@@ -52,15 +60,15 @@
   // ------------------------------------------------------------------ in and out of the world
   function hexOf(kind) { return C.colour(kind, Math.random()); }
   V.spawn = function (kind, x, z, yaw, hex, yNear, num) {
-    var ty = V.type(kind); if (!ty) { console.error('no such vehicle: ' + kind); return null; } hex = hex || hexOf(kind);
+    var ty = V.type(kind); if (!ty) { console.error('no such vehicle: ' + kind); return null; } kind = ty.kind; hex = hex || ty.hex || hexOf(kind);
     var y = W.ground(x, z, (yNear == null ? (W.terrainH ? W.terrainH(x, z) : 0) : yNear) + 1.2).y, g = new T.Group(), wh = new T.Object3D(); g.visible = false; g.userData.wheel = wh; var se = ty.seat; wh.position.set(se[0], se[1] + 0.32, se[2] + 0.42); wh.rotation.order = 'YXZ'; wh.rotation.x = -0.42; g.add(wh);
     var v = { type: kind, ty: ty, g: g, h: null, hex: hex, pos: new T.Vector3(x, y, z), yaw: yaw || 0, vx: 0, vz: 0, w: 0, v: 0, slip: 0, steer: 0, st: 0, vy: 0, pitch: 0, roll: 0, vp: 0, vr: 0, nf: G9 / 2, nr: G9 / 2, air: false, ctl: null, driver: null, hp: 100, dead: false, turn: Math.random() * 6, lift: new Float32Array(10), gnd: new Float32Array(4), gv: new Float32Array(4), load: 0, rpm: 0, gear: 1, cut: 0, screech: 0, ax: 0, ay: 0, tyres: [1, 1, 1, 1], bits: 0, still: 0, asleep: false, rail: false, siren: 0, ind: 0, lights: null, locked: false, dirt: 0.12 + Math.random() * 0.5, lamp: {}, uid: ++V.n };
     v.h = C.add(kind, hex, num); v.num = v.h ? v.h.num : num; if (v.h) C.dirt(v.h, v.dirt); g.position.copy(v.pos); g.rotation.set(0, v.yaw, 0, 'YXZ'); RP.R.scene.add(g); heights(v, true);
     v.box = W.addBox({ x: x, z: z, y0: y + 0.05, y1: y + ty.h, hx: ty.wid / 2, hz: ty.len / 2, yaw: v.yaw, mat: 'car', cover: true, kind: 'car', dyn: true }); v.box.veh = v; v.box.onHit = shot.bind(null, v); sync(v);
     V.list.push(v); return v;
   };
-  V.remove = function (v) { var i = V.list.indexOf(v); if (i < 0) return; V.list.splice(i, 1); if (v.g.parent) v.g.parent.remove(v.g); if (v.h) C.free(v.h); v.h = null; W.drop(v.box); if (v.driver) { v.driver.vehicle = v.driver.car = null; v.driver = null; } };
-  V.clear = function () { while (V.list.length) V.remove(V.list[V.list.length - 1]); quiet(); };
+  V.remove = function (v) { var i = V.list.indexOf(v); if (i < 0) return; V.list.splice(i, 1); if (v.g.parent) v.g.parent.remove(v.g); if (v.h) C.free(v.h); v.h = null; W.drop(v.box); if (v.driver) { v.driver.vehicle = null; v.driver = null; } };
+  V.clear = function () { while (V.list.length) V.remove(V.list[V.list.length - 1]); };
   V.prewarm = function () {};
   function sync(v) { var t = v.ty, c = Math.cos(v.yaw), s = Math.sin(v.yaw); W.shift(v.box, v.pos.x + s * t.oz, v.pos.z + c * t.oz, v.yaw, v.pos.y + 0.05, v.pos.y + t.h); }
   V.syncBox = sync;
@@ -76,19 +84,19 @@
   // the ground under each wheel (front left, front right, rear left, rear right)
   function heights(v, now) {
     var t = v.ty, c = Math.cos(v.yaw), s = Math.sin(v.yaw), tw = t.two ? 0 : t.track / 2, zb = t.wb / 2, i;
-    for (i = 0; i < 4; i++) { if (t.two && (i & 1)) { v.gnd[i] = v.gnd[i - 1]; v.gv[i] = v.gv[i - 1]; continue; } var x = i & 1 ? -tw : tw, z = i < 2 ? zb : -zb, h = W.ground(v.pos.x + x * c + z * s, v.pos.z - x * s + z * c, v.pos.y + 0.75, 0.45).y, o = v.gnd[i]; if (now) { v.gnd[i] = h; v.gv[i] = 0; } else { v.gnd[i] = o + M.clamp(h - o, -0.09, 0.055); v.gv[i] = (v.gnd[i] - o) * 60; } }   // (a tyre climbs a kerb over a few hundredths of a second)
+    for (i = 0; i < 4; i++) { if (t.two && (i & 1)) { v.gnd[i] = v.gnd[i - 1]; v.gv[i] = v.gv[i - 1]; continue; } var x = i & 1 ? -tw : tw, z = i < 2 ? zb : -zb, h = W.ground(v.pos.x + x * c + z * s, v.pos.z - x * s + z * c, v.pos.y + 0.5, 0.35).y, o = v.gnd[i]; if (now) { v.gnd[i] = h; v.gv[i] = 0; } else { v.gnd[i] = o + M.clamp(h - o, -0.09, 0.055); v.gv[i] = (v.gnd[i] - o) * 60; } }   // (a tyre climbs a kerb over a few hundredths of a second)
   }
   function springs(v, dt) {
-    var t = v.ty, tw = t.two ? 0.3 : t.track / 2, zb = t.wb / 2, sum = 0, mp = 0, mr = 0, nf = 0, nr = 0;
+    var t = v.ty, tw = t.two ? 0 : t.track / 2, zb = t.wb / 2, sum = 0, mp = 0, mr = 0, nf = 0, nr = 0;
     for (var i = 0; i < 4; i++) {
       var x = i & 1 ? -tw : tw, z = i < 2 ? zb : -zb, flat = v.tyres[i] ? 0 : 0.055, d = v.gnd[i] - flat - (v.pos.y - z * v.pitch + x * v.roll), dv = v.gv[i] - (v.vy - z * v.vp + x * v.vr), f = 0;
       if (d > -0.13) { f = G9 / 4 + t.k * d / 4 + t.d * dv / 4; if (d > 0.09) f += t.k * (d - 0.09) * 1.6; if (f < 0) f = 0; } v.lift[i] = M.clamp(d + flat, -0.10, 0.11);
       sum += f; mp -= z * f; mr += x * f; if (i < 2) nf += f; else nr += f;
     }
-    v.vy += (sum - G9 * (sum < 0.5 ? 1.35 : 1)) * dt; v.vp += (mp - v.ax * t.cg * 0.85) / t.ky2 * dt; v.vr += (mr + v.ay * t.cg * 0.62) / t.kx2 * dt; v.vp *= 1 - 0.8 * dt; v.vr *= 1 - 0.8 * dt;
+    v.vy += (sum - G9 * (sum < 0.5 ? 1.35 : 1)) * dt; v.vp += (mp - v.ax * t.cg * (t.two ? 0.22 : 0.85)) / t.ky2 * dt; v.vr += (mr + v.ay * t.cg * 0.62) / t.kx2 * dt; v.vp *= 1 - 0.8 * dt; v.vr *= 1 - 0.8 * dt;
     v.pos.y += v.vy * dt; v.pitch += v.vp * dt; v.roll += v.vr * dt; v.air = sum < 0.5; v.nf = nf; v.nr = nr;
     // (it can't sink through the road, nor turn over: there is no way to climb out of a car on its roof)
-    var low = Math.min(v.gnd[0], v.gnd[1], v.gnd[2], v.gnd[3]) - 0.16; if (v.pos.y < low) { v.pos.y = low; if (v.vy < 0) v.vy = 0; } v.pitch = M.clamp(v.pitch, -0.5, 0.5); v.roll = M.clamp(v.roll, -0.42, 0.42);
+    var low = Math.min(v.gnd[0], v.gnd[1], v.gnd[2], v.gnd[3]) - 0.16; if (v.pos.y < low) { v.pos.y = low; if (v.vy < 0) v.vy = 0; } if (Math.abs(v.pitch) > 0.5) { v.pitch = M.clamp(v.pitch, -0.5, 0.5); v.vp = 0; } if (t.two) { var ln = v.driver || v.ctl || Math.abs(v.v) > 1 ? -Math.atan(M.clamp(v.ay / G9, -1.1, 1.1)) * 0.92 : -0.15; v.vr = 0; v.roll += (ln - v.roll) * Math.min(1, 7 * dt); } else v.roll = M.clamp(v.roll, -0.42, 0.42);
   }
   function drive(v, dt) {
     var t = v.ty, q = v.ctl, thr = 0, br = 0, st = 0, hand = 0; if (q) { thr = M.clamp(q.throttle || 0, -1, 1); br = M.clamp(q.brake || 0, 0, 1); st = M.clamp(q.steer || 0, -1, 1); hand = q.hand ? 1 : 0; } else br = v.driver ? 0 : 0.35;
@@ -113,6 +121,9 @@
     if (hand) { sr *= 0.30; xr = -M.clamp(vf / Math.max(0.5, sp), -1, 1) * Math.min(nr * 0.72, Math.abs(vf) / dt * 0.6); }
     var af = Math.atan2(Math.abs(lf), Math.abs(gf) + 0.6), ar = Math.atan2(Math.abs(lr), Math.abs(vf) + 0.6), yf = -Math.sign(lf) * Math.min(curve(af) * nf * sf, Math.abs(lf) / dt * 0.42), yr = -Math.sign(lr) * Math.min(curve(ar) * nr * sr, Math.abs(lr) / dt * 0.42);
     var Fl = yf * cd + xf * sd + yr, Ff = xf * cd - yf * sd + xr - idle, tq = la * (yf * cd + xf * sd) - la * yr;
+    if (t.two) {   // a two-wheeler goes where it is pointed, as far as its tyres hold; the back wheel can be locked, but it never falls over
+      var cap = mu * G9 * 0.86 / Math.max(2.5, Math.abs(vf)), go = M.clamp(vf * Math.tan(v.steer) / t.wb, -cap, cap); tq = (go * (hand ? 1.35 : 1) - v.w) * t.kz2 * (v.air ? 0 : 9); Fl = v.air ? 0 : M.clamp(-vl * (hand ? 2.4 : 9), -mu * G9, mu * G9);
+    }
     v.w += tq / t.kz2 * dt; v.w *= 1 - (0.5 + 2.6 * M.clamp((Math.abs(beta) - 0.55) * 2.5, 0, 1)) * dt; if (v.air) v.w *= 1 - 0.3 * dt; if (sp < 0.4 && !thr) v.w *= 0.8;
     if (sp < 0.25 && !thr && !v.air) { v.vx *= 0.7; v.vz *= 0.7; Ff = Fl = 0; }
     v.vx += (Ff * s + Fl * c) * dt; v.vz += (Ff * c - Fl * s) * dt; v.ax += (Ff - v.ax) * Math.min(1, 14 * dt); v.ay += (Fl - v.ay) * Math.min(1, 14 * dt);
@@ -197,7 +208,7 @@
     if (v.hp < 34 || v.burning) ail(v, dt); if (v.rail) return;
     var idle = !v.driver && (!v.ctl || v.dead); if (v.asleep) { if (idle) return; v.asleep = false; }
     var sp = Math.hypot(v.vx, v.vz), n = sp * dt > 0.32 ? 2 : 1, h = dt / n; heights(v); for (var i = 0; i < n; i++) { drive(v, h); v.pos.x += v.vx * h; v.pos.z += v.vz * h; bump(v, h); } springs(v, dt); v.turn += (v.ctl && v.ctl.hand && sp > 1 ? 0 : v.v) * dt / v.ty.wheelR;
-    v.softT = (v.softT || 0) - 1; if (v.softT < 0) { v.softT = 8; var m = sp > 2 && !v.air ? W.ground(v.pos.x, v.pos.z, v.pos.y + 0.75, 0.45).mat : 'stone'; v.soft = m === 'dirt' ? 0.74 : m === 'water' ? 0.6 : 1; }
+    v.softT = (v.softT || 0) - 1; if (v.softT < 0) { v.softT = 8; var m = sp > 2 && !v.air ? W.ground(v.pos.x, v.pos.z, v.pos.y + 0.5, 0.35).mat : 'stone'; v.soft = m === 'dirt' ? 0.74 : m === 'water' ? 0.6 : 1; }
     if (v.pos.y < W.water - 0.9) { if (!v.dead) { v.hp = 0; v.dead = true; v.deadT = 0; v.willBurn = false; } v.vx *= 0.96; v.vz *= 0.96; if (v.driver) { RP.emit('callout', RP.t('Flooded')); V.exit(v.driver); } }
     sync(v); if (sp > 0.8) people(v); if (v.hit && !(v.driver && v.driver === RP.G.player)) v.hit = 0;
     if (idle && sp < 0.05 && Math.abs(v.w) < 0.02 && Math.abs(v.vy) < 0.03 && Math.abs(v.vp) + Math.abs(v.vr) < 0.02) { v.still += dt; if (v.still > 0.6) { v.asleep = true; v.vx = v.vz = v.w = v.v = v.vy = v.vp = v.vr = v.screech = 0; } } else v.still = 0;
@@ -206,8 +217,7 @@
     var L = V.list, i, v, p = RP.G.player;
     for (i = 0; i < L.length; i++) { v = L[i]; if (!v.ppos) { v.ppos = v.pos.clone(); v.rpos = v.pos.clone(); } else v.ppos.copy(v.pos); v.pyaw = v.yaw; v.ppitch = v.pitch; v.proll = v.roll; if (v.driver && v.driver === p && v.stepped) { v.stepped = false; continue; } one(v, dt); }
     if (p && p.alive && p.state === 'move' && RP.HUD && !RP.HUD.interact) { var nv = V.near(p); V._near = nv; if (nv) RP.HUD.interact = RP.t(nv.ctl && !nv.driver ? 'Take the {v}' : 'Drive the {v}', { v: RP.t(nv.ty.name) }); } else V._near = null;
-    for (i = 0; i < L.length; i++) { v = L[i]; if (v.driver && v.driver.state && (v.driver.state !== 'drive' || !v.driver.alive)) { v.driver.vehicle = v.driver.car = null; v.driver = null; v.ctl = null; v.box.see = false; quiet(); } }
-    engine(p && p.vehicle, dt);
+    for (i = 0; i < L.length; i++) { v = L[i]; if (v.driver && v.driver.state && (v.driver.state !== 'drive' || !v.driver.alive)) { v.driver.vehicle = null; v.driver = null; v.ctl = null; v.box.see = false; } }
   };
   V.update = V.step;   // (the older loop's name for it)
 
@@ -243,16 +253,16 @@
   V.enter = function (p, v) {
     if (p.state !== 'move' || v.driver || p.st < 0.3) return false;   // (not on the frame you got out)
     if (v.owner && v.owner.eject) v.owner.eject(v, p); v.rail = false; v.asleep = false; v.still = 0; v.siren = 0; v.ind = 0;
-    v.driver = p; v.ctl = { throttle: 0, brake: 0, steer: 0, hand: 0 }; p.vehicle = p.car = v; RP.Player.setState(p, 'drive'); v.box.see = true;   // (sight goes through the glass to the driver; bullets still hit the bodywork)
+    v.driver = p; v.ctl = { throttle: 0, brake: 0, steer: 0, hand: 0 }; p.vehicle = v; RP.Player.setState(p, 'drive'); v.box.see = true;   // (sight goes through the glass to the driver; bullets still hit the bodywork)
     p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = false; p.sprinting = false; var D = RP.Weapons && RP.Weapons.DEFS[p.cur];
     if (D && !(D.oneHand && !D.melee) && D.cat !== 'smg') RP.Player.equip(p, RP.Items.slotOf(p, 'pistol') || RP.Items.slotOf(p, 'smg') || 'fists', true);
-    if (p.actor) p.actor.playFull('sitIdle', { fade: 0.2, loop: true, hold: true }); if (RP.Audio) RP.Audio.mech('close', p.pos); start(v); RP.emit('toast', v.ty.name); RP.emit('enter', v); return true;
+    if (p.actor) p.actor.playFull('sitIdle', { fade: 0.2, loop: true, hold: true }); if (RP.Audio) RP.Audio.mech('close', p.pos); RP.emit('toast', v.ty.name); RP.emit('enter', v); return true;
   };
   V.exit = function (p, bail) {
     var v = p.vehicle; if (!v) return; var c = Math.cos(v.yaw), s = Math.sin(v.yaw), ok = false, t = v.ty, L = [[1, t.doorZ], [-1, t.doorZ], [0, -t.len / 2 - 0.7 + t.oz], [0, t.len / 2 + 0.7 + t.oz]];
     for (var i = 0; i < 4 && !ok; i++) { var lx = L[i][0] * (t.wid / 2 + 0.5), lz = L[i][1], x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c, g = W.ground(x, z, v.pos.y + 1.2).y; if (Math.abs(g - v.pos.y) > 1.3) continue; v.box.off = true; var free = !W.blocked || !W.blocked(x, z, 0.33, g); v.box.off = false; if (free) { p.pos.set(x, g, z); ok = true; } }
     if (!ok) p.pos.set(v.pos.x, v.pos.y + t.h, v.pos.z);   // shut in on every side: out through the roof
-    v.driver = null; v.ctl = null; p.vehicle = p.car = null; p.yaw = v.yaw; v.box.see = false; if (p.actor) p.actor.stopFull(0.2); RP.Player.setState(p, 'move'); p.vel.set(v.vx, 0, v.vz); var sp = Math.hypot(v.vx, v.vz); if (bail && sp > 5.5 && RP.Player.tumble) RP.Player.tumble(p, p.vel.clone().multiplyScalar(0.6)); if (RP.Audio) RP.Audio.mech('close', p.pos); quiet(); RP.emit('leave', v);
+    v.driver = null; v.ctl = null; p.vehicle = null; p.yaw = v.yaw; v.box.see = false; if (p.actor) p.actor.stopFull(0.2); RP.Player.setState(p, 'move'); p.vel.set(v.vx, 0, v.vz); var sp = Math.hypot(v.vx, v.vz); if (bail && sp > 5.5 && RP.Player.tumble) RP.Player.tumble(p, p.vel.clone().multiplyScalar(0.6)); if (RP.Audio) RP.Audio.mech('close', p.pos); RP.emit('leave', v);
   };
   V.interact = function (p) { if (p.vehicle) return false; var v = V._near || V.near(p); if (!v && RP.Parked) v = RP.Parked.smash(p); return v ? V.enter(p, v) : false; };
   // the player at the wheel, each step (called by the player's own states)
@@ -271,17 +281,8 @@
     if (!p.aiming && !(p.hipT > 0)) { b.upperarm_r.getWorldPosition(_pl).add(_a.set(-0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_r, b.lowerarm_r, b.hand_r, _hr, _pl, 1); }
   };
 
-  // ------------------------------------------------------------------ the engine you hear (until the sound part has a better one: RP.Audio.engine(v, dt))
-  var eng = null;
-  function start(v) {
-    var A = RP.Audio, ctx = A && A.ctx; if (!ctx || eng || A.engine) return;
-    try { var o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(); o1.type = 'sawtooth'; o2.type = 'square'; lp.type = 'lowpass'; lp.frequency.value = 500; g.gain.value = 0; o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(A.sfxBus || ctx.destination); o1.start(); o2.start(); eng = { o1: o1, o2: o2, lp: lp, g: g }; } catch (e) { eng = null; }
-  }
-  function quiet() { if (!eng) return; var e = eng; eng = null; try { e.g.gain.setTargetAtTime(0, RP.Audio.ctx.currentTime, 0.1); setTimeout(function () { try { e.o1.stop(); e.o2.stop(); } catch (x) {} }, 500); } catch (x) {} }
-  function engine(v, dt) {
-    if (RP.Audio && RP.Audio.engine) { RP.Audio.engine(v || null, dt); return; } if (!eng || !v) return; var t = RP.Audio.ctx.currentTime, big = v.ty.kg > 4000 ? 0.62 : 1, f = (38 + v.rpm * 105) * big;
-    eng.o1.frequency.setTargetAtTime(f, t, 0.05); eng.o2.frequency.setTargetAtTime(f * 0.5, t, 0.05); eng.lp.frequency.setTargetAtTime(320 + v.rpm * 900 + v.load * 600, t, 0.08); eng.g.gain.setTargetAtTime(v.dead ? 0 : (0.05 + 0.05 * v.load) * (RP.settings.volume == null ? 1 : RP.settings.volume), t, 0.1);
-  }
   V.drive = drive; V.one = one;
-  RP.sys.add('vehicles', { order: 30, clear: V.clear, step: V.step, frame: V.frame });
+  V.init = function () { for (var k in C.kinds) V.type(k); for (k in V.ALIAS) V.type(k); for (k in STAND) V.type(k); };
+  V.paint = function (v, hex) { v.hex = hex; if (v.h) C.color(v.h, hex); };
+  RP.sys.add('vehicles', { order: 30, init: V.init, clear: V.clear, step: V.step, frame: V.frame });
 })();

@@ -8,4 +8,6 @@ import * as suvs from './kinds/suvs.mjs';
 import * as small from './kinds/small.mjs';
 import * as big from './kinds/big.mjs';
 import * as heavy from './kinds/heavy.mjs';
-export const KINDS = Object.assign({}, saloons.KINDS, suvs.KINDS, small.KINDS, big.KINDS, heavy.KINDS);
+import * as two from './kinds/two.mjs';
+import * as hero from './kinds/hero.mjs';
+export const KINDS = Object.assign({}, saloons.KINDS, suvs.KINDS, small.KINDS, big.KINDS, heavy.KINDS, two.KINDS, hero.KINDS);

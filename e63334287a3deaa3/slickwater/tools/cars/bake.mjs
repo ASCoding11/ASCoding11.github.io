@@ -51,16 +51,16 @@ function write(kind, geos) { const L = [], meta = geos.map(M => { const p = pack
 const file = OUT + 'fleet.json'; fs.mkdirSync(OUT, { recursive: true });
 const save = (k, o) => { let all = { mats: TABLE, kinds: {} }; try { all = JSON.parse(fs.readFileSync(file)); } catch (e) { } all.mats = TABLE; all.kinds[k] = o; const order = Object.keys(KINDS); all.kinds = Object.fromEntries(order.filter(x => all.kinds[x]).map(x => [x, all.kinds[x]])); fs.writeFileSync(file + process.pid, JSON.stringify(all)); fs.renameSync(file + process.pid, file); };
 for (const kind of want.length ? want : Object.keys(KINDS)) {
-  const t0 = Date.now(), sp = KINDS[kind], b = new Body(sp); if (sp.draw) sp.draw(b); b.make((fast ? 0.02 : 0.014) * (sp.cell || 1)); const t1 = Date.now();
-  const w = Object.assign({ R: sp.R, w: sp.wide }, sp.wheel), W = weld(num(wheel(w))), W2 = simplify(W, 800, 0.012, { normal: 0.008, flags: ['Prune'] }), W3 = weld(num(farWheel(w))); for (const q of [W, W2, W3]) occlude(q, q, { rays: fast ? 10 : 40, far: 0.35 });
-  const near = fit(b, sp, 1), far = fit(b, sp, 0), L = levels(sp, near, far, W3, weld(num(farWheel(w, 3)))), t2 = Date.now();
+  const t0 = Date.now(), sp = KINDS[kind], b = sp.built ? { tris: [] } : new Body(sp); if (!sp.built) { if (sp.draw) sp.draw(b); b.make((fast ? 0.02 : 0.014) * (sp.cell || 1)); } const t1 = Date.now();
+  const w = Object.assign({ R: sp.R, w: sp.wide }, sp.wheel), rm = l => sp.rim ? sp.rim(l) : l ? farWheel(w, l === 3 ? 3 : undefined) : wheel(w), W = weld(num(rm(0))), W2 = sp.rim ? weld(num(rm(1))) : simplify(W, 800, 0.012, { normal: 0.008, flags: ['Prune'] }), W3 = weld(num(rm(2))); for (const q of [W, W2, W3]) occlude(q, q, { rays: fast ? 10 : 40, far: 0.35 });
+  const near = fit(b, sp, 1), far = fit(b, sp, 0), L = levels(sp, near, far, W3, weld(num(rm(3)))), t2 = Date.now();
   // the shade every corner stands in, from the car itself and the road under it
   const FLAT = new Set(['decal', 'decalw', 'navy', 'ink', 'band', 'cream'].map(m => ID[m])), solidM = n => { const M = L[n][0], i = []; for (let k = 0; k < M.i.length; k += 3) if (!FLAT.has(M.v[M.i[k]].m)) i.push(M.i[k], M.i[k + 1], M.i[k + 2]); return compact({ v: M.v, i }); };   // (writing shades nothing)
   L.forEach((l, i) => { if (l[0].v.length) occlude(l[0], solidM(i), { rays: fast ? 12 : i ? 40 : 56, far: 1.3 }); if (l[1].v.length) l[1].v.forEach(v => { v.ao = 1; }); });
   const PN = new Set([ID.plateno, ID.platetaxi, ID.platecity]); for (const l of L) for (const e of [-1, 1]) { const Q = l[0].v.filter(v => PN.has(v.m) && v.p[2] * e > 0), y = Q.map(v => v.p[1]), lo = Math.min(...y), hi = Math.max(...y); Q.forEach(v => { v.ao = v.p[1] > (lo + hi) / 2 ? 1 : 0; }); }
   L.forEach((l, i) => { l[1] = under(l[1], sp, i); });
   const geos = [].concat(...L, [W, W2]), r = write(kind, geos);
-  save(kind, { name: sp.name, color: sp.color, W: sp.W, H: sp.H, L: +(sp.wb + sp.nose + sp.tail).toFixed(3), oz: +((sp.nose - sp.tail) / 2).toFixed(3), wb: sp.wb, axles: sp.axles, R: sp.R, wide: sp.wide, track: sp.track, seat: sp.seat, wheelAt: sp.wheelAt || axles(sp), twin: sp.twin, geo: r.meta, kb: r.kb, exhaust: sp.exhaustAt, box: sp.box });
+  save(kind, { name: sp.name, color: sp.color, W: sp.W, H: sp.H, L: +(sp.wb + sp.nose + sp.tail).toFixed(3), oz: +((sp.nose - sp.tail) / 2).toFixed(3), wb: sp.wb, axles: sp.axles, R: sp.R, wide: sp.wide, track: sp.track, seat: sp.seat, wheelAt: sp.wheelAt || axles(sp), twin: sp.twin, any: sp.any, geo: r.meta, kb: r.kb, exhaust: sp.exhaustAt, box: sp.box });
   console.log(kind, 'carve', t1 - t0, 'simplify', t2 - t1, 'shade', Date.now() - t2, 'ms;', r.kb + ' KB; triangles', geos.map(g => g.i.length / 3).join(' '));
 }
 // a soft dark shape on the road under the car, part of the clear pass
