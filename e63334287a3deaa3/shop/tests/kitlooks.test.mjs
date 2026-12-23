@@ -16,6 +16,8 @@ const GAMES = fs.readdirSync(BR).filter(d => { try { return / data-looks="/.test
 const HOOK = {
   beatvault: { ready: () => !!window.__bv, title: () => __bv.menu('lv'),   // the bot's own presses through the real loop, drawn as it goes
     same: () => { const L = BV.compile(BV.LEVELS[0]), s = BV.solve(L, { cap: 400 }), r = __bv.runFake(0, s.inputs, 59, 14.01); __bv.render(performance.now(), 0.016); return JSON.stringify(r); } },
+  halfsky: { ready: () => !!window.__hs, title: () => __hs.menu(),   // the same presses on the first level, drawn as it goes, through a few attempts
+    same: () => { const q = []; for (let i = 0; i < 40; i++) q.push([0.4 + i * 0.83, i % 2, 1], [0.5 + i * 0.83, i % 2, 0]); return __hs.run(0, q, 9, 30); } },
   putterby: { ready: () => !!window.__qg, title: () => __qg.toMenu(),   // three putts on the first hole, which has nothing moving on it, drawn as they roll
     same: () => { __qg.startSolo('front'); const o = []; for (const [a, p] of [[0.05, 0.5], [-0.3, 0.42], [0.12, 0.7]]) { __qg.shoot(Math.sin(a), Math.cos(a), p); for (let i = 0; i < 6; i++) { __qg.advance(0.7); __qg.frame(1); } o.push([__qg.ball.x, __qg.ball.y, __qg.ball.z, __qg.G.strokes, __qg.G.state].join()); } return o.join(' '); } },
   rollaway: { ready: () => !!window.__ra, title: () => { save.how = true; __ra.freeze(false); G.paused = false; showOverlay('menu'); renderMenu(); },

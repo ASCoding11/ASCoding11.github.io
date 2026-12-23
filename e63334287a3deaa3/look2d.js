@@ -7,7 +7,7 @@
  *   Look2d.parts(max)       things in the air, in the game's own units, y up:
  *      .add({ x,y, vx,vy, g, drag, life, s0,s1 (size at birth and end), c ('#rrggbb'), a, k (kind), r, spin, light (added to
  *             the picture), sway, twinkle })   .step(dt)   .draw(ctx, X, Y, U)  X and Y turn units into pixels, U pixels a unit
- *      kinds: puff dot square ring bubble glint star tri petal line tile
+ *      kinds: puff dot square ring bubble glint star tri petal feather line tile
  *   Look2d.path(length)     where something has been: .push(x, y), .pts [[x, y] newest first, evenly spaced], .clear()
  *   Look2d.band(ctx, P, a, b, stops, light)   a band along P (pixels, [x,y] from head to tail) between the offsets a(q) and
  *                           b(q) (pixels, to the left of the way it goes), coloured head to tail by stops [[q, css colour], ...]
@@ -65,6 +65,7 @@
           else if (k === 'box') { x.strokeStyle = p.c; x.lineWidth = Math.max(1, (p.w || 0.1) * U * (1 - q)); x.strokeRect(-s / 2, -s / 2, s, s); }
           else if (k === 'star') { starPath(x, s / 2, 5, 0.46); x.fill(); }
           else if (k === 'tri') { poly(x, [-s * 0.5, s * 0.32, s * 0.5, s * 0.42, s * 0.04, -s * 0.5]); x.fill(); x.fillStyle = 'rgba(255,255,255,.35)'; poly(x, [-s * 0.5, s * 0.32, s * 0.04, -s * 0.5, s * 0.05, s * 0.2]); x.fill(); }
+          else if (k === 'feather') { x.rotate(Math.sin(p.t * 5 + p.r * 3) * 0.5 - p.r + (p.dir || 0)); x.beginPath(); x.moveTo(-s * 0.5, 0); x.quadraticCurveTo(-s * 0.1, -s * 0.26, s * 0.42, -s * 0.05); x.quadraticCurveTo(s * 0.05, s * 0.2, -s * 0.5, 0); x.fill(); x.strokeStyle = p.e || '#ffffff'; x.lineWidth = Math.max(0.7, s * 0.035); x.beginPath(); x.moveTo(-s * 0.62, s * 0.02); x.quadraticCurveTo(0, -s * 0.04, s * 0.38, -s * 0.045); x.stroke(); }
           else if (k === 'petal') { x.beginPath(); x.ellipse(0, 0, s * 0.5, s * 0.26, 0, 0, 7); x.fill(); }
           else if (k === 'line') { x.rotate(Math.atan2(-p.vy, p.vx) - p.r); x.fillRect(-s / 2, -s * 0.05, s, Math.max(1, s * 0.1)); }
           x.restore();
