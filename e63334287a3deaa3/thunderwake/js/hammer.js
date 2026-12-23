@@ -18,7 +18,7 @@
 
   TW.Hammer = function (o) {
     o = Object.assign({ name: 'hammer', keep: true, speed: TH.speed, range: TH.range, dmg: TH.dmg, grav: 0, bend: TH.bend }, o); var mesh = TW.Props.make(o.name); mesh.userData.single = true;
-    var h = { o: o, mesh: mesh, st: 'hand', p: new V3(), pp: new V3(), d: new V3(0, 0, 1), q: new Q4(), n: 0, t: 0, L: 0, foe: null, box: null, full: false, a: 0, hum: null, P: null, k: 1, glow: 0 }, hit = [], p0 = new V3(), cp = new V3(), hand = new V3(), nrm = new V3(), T0 = 1, sp = 0, trail = null, trail2 = null, axis = new V3(1, 0, 0), free = 0, homeQ = new Q4(), aimWas = new V3();
+    var h = { o: o, mesh: mesh, st: 'hand', p: new V3(), pp: new V3(), d: new V3(0, 0, 1), q: new Q4(), n: 0, t: 0, L: 0, foe: null, box: null, full: false, a: 0, hum: null, P: null, k: 1, glow: 0 }, hit = [], p0 = new V3(), cp = new V3(), hand = new V3(), nrm = new V3(), T0 = 1, sp = 0, trail = null, trail2 = null, axis = new V3(1, 0, 0), free = 0, thru = null, thruAt = .5, homeQ = new Q4(), aimWas = new V3();
     h.own = function (P) { h.P = P; h.st = 'hand'; P.actor.hold(mesh); };
     function loosen() { var a = h.P && h.P.actor; mesh.getWorldPosition(v0); mesh.getWorldQuaternion(q0); if (a && a.held === mesh) a.hold(null); if (mesh.parent) mesh.parent.remove(mesh); TW.R.scene.add(mesh); mesh.position.copy(v0); mesh.quaternion.copy(q0); mesh.scale.setScalar(1); h.q.copy(q0); h.p.copy(v0).addScaledVector(v1.set(0, 0, BAL).applyQuaternion(q0), 1); h.pp.copy(h.p); }
     function streak(on) { if (trail) trail.end(); if (trail2) trail2.end(); trail = trail2 = null; if (!on) return; trail = F.trail({ col: [.62, .72, .86], w: .15, life: .22, n: 30, look: 0, a: .5, gap: .008 }); if (h.n >= 1 && o.keep) trail2 = F.trail({ col: [1.1, 2.0, 4.6], w: .34, life: .34, n: 34, look: 3, a: .9, gap: .01 }); }
@@ -48,10 +48,16 @@
     h.call = function () {
       if (!o.keep || h.st === 'hand' || h.st === 'back' || h.st === 'shake' || h.st === 'whirl' || h.st === 'away') return false; h.was = h.st; h.st = 'shake'; h.t = 0; A('call'); return true;
     };
+    // on the way home it goes through whoever is nearest to its road: that is what "call it back through them" promises
+    function pickThru(D) {
+      thru = null; if (D < 3 || !h.P.isHero) return; var bs = Math.min(5.5, 1.2 + D * .22), dx = hand.x - p0.x, dz = hand.z - p0.z, L2 = dx * dx + dz * dz; if (L2 < 4) return;
+      TW.G.foes.forEach(function (f) { if (!f.alive || f.ghost || f.near || f.untouch) return; var s = ((f.c.x - p0.x) * dx + (f.c.z - p0.z) * dz) / L2; if (s < .10 || s > .94 || Math.abs(f.c.y - (p0.y + (hand.y - p0.y) * s)) > 4) return; var off = Math.abs((f.c.x - p0.x) * dz - (f.c.z - p0.z) * dx) / Math.sqrt(L2); if (off < bs) { bs = off; thru = f; thruAt = M.clamp(s, .2, .86); } });
+    }
+    function bendThru(w) { if (!thru) return; if (!thru.alive || w > thruAt - .04) { thru = null; return; } var s = thruAt, k = 1 / (2 * s * (1 - s)); cp.copy(thru.c).addScaledVector(p0, -(1 - s) * (1 - s)).addScaledVector(hand, -s * s).multiplyScalar(k); }
     function fly() { // home
       if (h.box && h.box.pulled) h.box.pulled(h); if (h.was === 'pin' && h.foe) { var f = h.foe; h.release(); v1.subVectors(h.P.cpos, h.p).setY(1).normalize(); C.hit(f, TH.backDmg * h.k, { kind: 'back', from: h.p.clone(), dir: v1.clone(), at: h.p.clone(), force: 9 }); }
       if (h.was === 'stuck') { F.chips(h.p.x, h.p.y, h.p.z, nrm.x, nrm.y, nrm.z, 8, [.24, .22, .2], { speed: 5 }); F.puff(h.p.x, h.p.y, h.p.z, 3, { s1: 1 }); A('pull', h.p); }
-      h.st = 'back'; h.t = 0; h.foe = h.box = null; hit.length = 0; p0.copy(h.p); h.P.hand(hand); var D = p0.distanceTo(hand); T0 = M.clamp(.16 + D / 52, .22, TH.home); v0.subVectors(hand, p0); v1.crossVectors(v0, UP).normalize(); var sd = v1.dot(Cam.right) >= 0 ? 1 : -1; cp.copy(p0).lerp(hand, .45).addScaledVector(v1, sd * Math.min(7, D * .20)); cp.y += .5 + D * .05; if (h.was !== 'stuck' && h.was !== 'pin') cp.addScaledVector(h.d, Math.min(6, D * .3)); streak(true); if (!h.hum && TW.Audio) h.hum = TW.Audio.loop('hum');
+      h.st = 'back'; h.t = 0; h.foe = h.box = null; hit.length = 0; p0.copy(h.p); h.P.hand(hand); var D = p0.distanceTo(hand); T0 = M.clamp(.16 + D / 52, .22, TH.home); v0.subVectors(hand, p0); v1.crossVectors(v0, UP).normalize(); var sd = v1.dot(Cam.right) >= 0 ? 1 : -1; cp.copy(p0).lerp(hand, .45).addScaledVector(v1, sd * Math.min(7, D * .20)); cp.y += .5 + D * .05; if (h.was !== 'stuck' && h.was !== 'pin') cp.addScaledVector(h.d, Math.min(6, D * .3)); pickThru(D); streak(true); if (!h.hum && TW.Audio) h.hum = TW.Audio.loop('hum');
     }
     h.step = function (dt) {
       h.pp.copy(h.p); h.t += dt; var i, e, l;
@@ -74,7 +80,7 @@
       if (h.st === 'pin') { if (!h.foe || !h.foe.alive || h.foe.gone || !(h.foe.pinT > 0)) { if (h.foe) h.release(); drop(); return; } v0.copy(h.foe.pinAt ? h.foe.pinAt(v1) : h.foe.c); h.p.copy(v0); return; }
       if (h.st === 'shake') { if (h.t >= TH.shake) fly(); return; }
       if (h.st === 'back') {
-        h.P.hand(hand); var u = Math.min(1, h.t / T0), w = Math.pow(u, 1.55), iw = 1 - w; v2.set(0, 0, 0).addScaledVector(p0, iw * iw).addScaledVector(cp, 2 * iw * w).addScaledVector(hand, w * w); e = sweep(h.p, v2, .5, TH.backDmg, 'back'); for (i = 0; i < (e.length || 0); i++) strike(e[i]);
+        h.P.hand(hand); var u = Math.min(1, h.t / T0), w = Math.pow(u, 1.55), iw = 1 - w; bendThru(w); v2.set(0, 0, 0).addScaledVector(p0, iw * iw).addScaledVector(cp, 2 * iw * w).addScaledVector(hand, w * w); e = sweep(h.p, v2, .5, TH.backDmg, 'back'); for (i = 0; i < (e.length || 0); i++) strike(e[i]);
         v0.subVectors(v2, h.p); l = v0.length(); if (l > .02) { v0.divideScalar(l); var rr = W.ray(h.p.x, h.p.y, h.p.z, v0.x, v0.y, v0.z, l, NW); if (rr && rr.box && rr.box.smash && !rr.box.off && u < .9) rr.box.smash(h.P, 'back', new V3(rr.x, rr.y, rr.z), v0.clone()); h.d.copy(v0); }
         h.p.copy(v2); if (h.hum) h.hum.set(M.clamp(1.2 - (1 - w) * p0.distanceTo(hand) / 50, .2, 1), .9 + .7 * w); if (u >= 1) { quiet(); streak(false); h.st = 'hand'; h.P.actor.hold(mesh); h.P.caught(p0.distanceTo(hand)); } return;
       }
