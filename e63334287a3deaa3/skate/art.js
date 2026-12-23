@@ -166,9 +166,10 @@ function speed(S) {
   return {
     clear() { H.length = 0; m.visible = sm.visible = false; u.k.value = 0; },
     ride(s, p, dt) { // p: where the board is drawn
-      const v = s.speed(), go = s.st !== 'bail' && (s.hot || s.st === 'grind' || v > 10) ? clamp((v - 8) / 5, s.hot || s.st === 'grind' ? 0.6 : 0.2, 1) : 0; seen = lerp(seen, go, 1 - Math.exp(-dt * 8)); const L = H[0];
-      if (L && Math.hypot(L[0] - p[0], L[1] - p[1], L[2] - p[2]) > 4) H.length = 0; H.unshift([p[0], p[1] + 0.07, p[2], seen, s.f[2], -s.f[0]]); if (H.length > N) H.pop(); c.value.set(s.hot ? '#ffc531' : s.st === 'grind' ? '#ffe08a' : '#fff6e0');
-      for (let i = 0; i < N; i++) { const q = H[Math.min(i, H.length - 1)], k = 1 - i / (N - 1), w = 0.085 * Math.pow(k, 1.8) * (s.hot ? 1.7 : 1); P[i * 6] = q[0] - q[4] * w; P[i * 6 + 1] = q[1]; P[i * 6 + 2] = q[2] - q[5] * w; P[i * 6 + 3] = q[0] + q[4] * w; P[i * 6 + 4] = q[1]; P[i * 6 + 5] = q[2] + q[5] * w; A[i * 2] = A[i * 2 + 1] = q[3] * k * k * k * (s.hot ? 0.9 : 0.6) * (i < 1 ? 0 : 1); }
+      const v = s.speed(), go = s.st !== 'bail' && s.st !== 'air' && (s.hot || s.st === 'grind' || v > 10) ? clamp((v - 8) / 5, s.hot || s.st === 'grind' ? 0.6 : 0.2, 1) : 0; seen = lerp(seen, go, 1 - Math.exp(-dt * (go ? 8 : 22))); const L = H[0];
+      if (L && Math.hypot(L[0] - p[0], L[1] - p[1], L[2] - p[2]) > 4) H.length = 0; H.unshift([p[0], p[1] + 0.07, p[2], go ? seen : 0, s.f[2], -s.f[0]]); if (H.length > N) H.pop(); c.value.set(s.hot ? '#ffc531' : s.st === 'grind' ? '#ffe08a' : '#fff6e0');
+      let far = 0; const len = s.hot ? 2.4 : 1.7; // metres: short, and gone in the air, or from behind it reads as a pole under the skater
+      for (let i = 0; i < N; i++) { const q = H[Math.min(i, H.length - 1)], b = H[Math.min(Math.max(i - 1, 0), H.length - 1)]; far += Math.hypot(q[0] - b[0], q[1] - b[1], q[2] - b[2]); const k = i === N - 1 ? 0 : clamp(1 - far / len, 0, 1), w = 0.085 * Math.pow(k, 1.8) * (s.hot ? 1.7 : 1); P[i * 6] = q[0] - q[4] * w; P[i * 6 + 1] = q[1]; P[i * 6 + 2] = q[2] - q[5] * w; P[i * 6 + 3] = q[0] + q[4] * w; P[i * 6 + 4] = q[1]; P[i * 6 + 5] = q[2] + q[5] * w; A[i * 2] = A[i * 2 + 1] = Math.min(q[3], seen) * k * k * (s.hot ? 0.9 : 0.55) * clamp((far - 0.3) * 4, 0, 1); }
       g.attributes.position.needsUpdate = g.attributes.a.needsUpdate = true; m.visible = seen > 0.03 && H.length > 2; u.k.value = lerp(u.k.value, S.calmFx ? 0 : clamp((v - 10.6) / 5, 0, 1), 1 - Math.exp(-dt * 6)); sm.visible = u.k.value > 0.03;
     }
   };
