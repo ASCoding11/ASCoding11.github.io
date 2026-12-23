@@ -5,12 +5,12 @@
 //     - goes where the card sends them (the radio, then a witness, then the room the witness named), otherwise walks between the three paintings
 //     - follows wet footprints it can see within 8 m, to the newest one
 //     - knows only the telltales the hints name: drawing, painting, hands on a picture, running, a staff room
-//     - sees them up to 8 m off and takes about 1.7 seconds to notice (the practised one: 12 m, 0.8 s); what the game marks (job.spots, first level) as fast as the practised one
+//     - sees them up to 8 m off and takes about 1.7 seconds to notice (the practised one: 12 m, 0.8 s); what the game marks (job.spots, first two levels) as fast as the practised one
 //     - arrests nobody they haven't seen at it
 //   LAG=0.5: sees everybody where they were half a second ago, as somebody with slow hands does; WALK=1: walks up to them instead of running
 //   NEW=2: the same, but arrests the first person in the clothes the witness named, in that room, until told that this proves nothing (once a round)
 //   Both of them check that the prompt names the right clothes before arresting, so only somebody dressed the same can fool them
-//   December 2026, TWIST=none, NEW=1, 60 rounds a level: LAG=1 98%, 52%, 33%, 21%; LAG=0.5 98%, 80%, 60%, 35%. Before the !, the hints and the footprints, a newcomer who sees everybody at once won 6% on level 1
+//   December 2026, TWIST=none, NEW=1, 60 rounds a level: LAG=1 100%, 75%, 43%, 17%; LAG=0.5 on levels 2 and 3 90%, 72%. Before the !, the hints and the footprints, a newcomer who sees everybody at once won 6% on level 1
 //   TWIST=party (js/twists.js) plays every round with that twist, TWIST=none without any; DEAF=1: one who never asks a witness, like somebody who hasn't understood them yet
 const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8123', N = +process.argv[2] || 10, LV = +process.argv[3] || 0, SEED = +process.argv[4] || 1;
 (async () => {

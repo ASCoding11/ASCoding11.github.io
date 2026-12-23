@@ -51,29 +51,31 @@
       let wave = cp;
       function raid(groups, esc) {
         const targets = U.byTag('base').filter(e => e.alive);
-        const tag = 'w' + wave;
+        const tag = 'w' + wave, R = U.newRaid();
         groups.forEach((g, gi) => {
           const a = g.from, dist = 10500, pos = new V3(Math.sin(a) * dist, g.alt, Math.cos(a) * dist);
           const pick = (i) => { const pref = targets.filter(e => g.role === 'dive' ? e.kind === 'fuel' || e.kind === 'tower' : e.kind === 'hangar'); const L = pref.length ? pref : targets; return L[(i + gi) % Math.max(1, L.length)]; };
-          const r = U.raid({ pos, dir: new V3(-Math.sin(a), 0, -Math.cos(a)), count: g.n, kind: g.kind, role: g.role, alt: g.alt, target: pick(0), tag, escort: gi === 0 ? esc - (M.diff < 1 ? 1 : 0) : 0, escortTag: tag, wave });
-          r.planes.forEach((p, i) => p.target = pick(i));
+          const r = U.raid({ pos, dir: new V3(-Math.sin(a), 0, -Math.cos(a)), count: g.n, kind: g.kind, role: g.role, alt: g.alt, target: pick(0), tag, escort: gi === 0 ? esc - (M.diff < 1 ? 1 : 0) : 0, escortTag: tag, wave, raid: R });
+          r.planes.forEach((p, i) => { p.target = pick(i); p.among = targets; });
         });
         const bearing = Math.round(((-groups[0].from / IW.deg) % 360 + 360) % 360);   // a compass bearing: +X is west, so the angle runs the other way
         M.say('Radar', 'Raid ' + (wave + 1) + ' inbound, bearing ' + String(bearing).padStart(3, '0') + ', ten kilometres, ' + (groups[0].role === 'dive' ? 'high' : 'angels two') + '.');
-        const left = () => U.byTag(tag).filter(b => b.alive && b.role !== 'fighter' && b.st !== 'egress').length;
-        M.obj('wave' + wave, 'Stop raid ' + (wave + 1) + ' of 3', { count: () => left() + (left() === 1 ? ' bomber' : ' bombers'), marker: () => U.byTag(tag).filter(e => e.alive && e.role !== 'fighter' && e.st !== 'egress') });
-        M.when(() => left() === 0, () => {
-          // nothing left to guard: the escorts turn for home, so there is time to land before the next raid
-          for (const e of U.byTag(tag)) if (e.alive && e.role === 'fighter') e.quit = e.pos.clone().setY(0).normalize();
-          M.done('wave' + wave); wave++;
-          if (wave >= 3) { M.say('Kestrel Field', 'Radar\'s clear. The field held. Bring it in.'); M.obj('land', 'Land at Kestrel Field', { marker: () => deck.toWorld(0, RW.y + 30, -RW.len / 2 + 200) }); M.when(() => P.state === 'rearm' || P.grounded && P.speed < 3, () => { M.done('land'); M.after(2, () => M.complete()); }); return; }
-          M.checkpoint(wave, { wave });
-          M.say('Kestrel Field', 'Raid broken up. Next one is forming: land and rearm if you need it.');
+        const left = () => R.coming().length;
+        M.obj('wave' + wave, 'Stop raid ' + (wave + 1) + ' of 3', { count: () => !left() && R.falling() ? 'bombs falling' : left() + (left() === 1 ? ' bomber' : ' bombers'), marker: R.coming });
+        // nothing left to guard: the escorts turn for home, so there is time to land before the next raid
+        M.when(() => !left(), () => { for (const e of U.byTag(tag)) if (e.alive && e.role === 'fighter') e.quit = e.pos.clone().setY(0).normalize(); });
+        // over once none is on the way in and the last bomb is down: only then is it known whether it was stopped
+        M.when(() => !left() && !R.falling(), () => {
+          const held = R.stopped(); R.end();
+          if (held) M.done('wave' + wave); else { M.lose('wave' + wave); M.flags['through' + wave] = 1; } wave++;
+          if (wave >= 3) { M.say('Kestrel Field', 'Radar\'s clear. The field held. Bring it in.'); M.obj('land', 'Land at Kestrel Field', { marker: () => deck.toWorld(0, RW.y + 30, -RW.len / 2 + 200) }); M.when(() => M.flew && (P.state === 'rearm' || P.grounded && P.speed < 3), () => { M.done('land'); M.after(2, () => M.complete()); }); return; }
+          if (held || R.fought) M.checkpoint(wave, { wave });      // (no place to begin again from: a field bombed while you were elsewhere)
+          M.say('Kestrel Field', held ? 'Raid broken up. Next one is forming: land and rearm if you need it.' : 'They got through and bombed us, but we are still standing. The next raid is forming.');
           M.after(25, WAVES[wave]);
         });
       }
       if (cp === 0) { M.launch(deck); M.wingmen(2); M.obj('takeoff', 'Scramble from Kestrel Field', {}); M.say('Kestrel Field', 'Scramble, scramble! Get off the ground.'); M.when(() => !P.grounded && P.pos.y > 40, () => M.done('takeoff')); M.after(6, WAVES[0]); }
-      else { M.airStart(deck.toWorld(0, 900, 600), deck.dirToWorld(new V3(0, 0, 1)), 125); M.wingmen(2); for (let i = 0; i < cp; i++) { M.obj('wave' + i, 'Stop raid ' + (i + 1) + ' of 3', {}); M.done('wave' + i); } M.after(12, WAVES[cp]); }
+      else { M.airStart(deck.toWorld(0, 900, 600), deck.dirToWorld(new V3(0, 0, 1)), 125); M.wingmen(2); for (let i = 0; i < cp; i++) { M.obj('wave' + i, 'Stop raid ' + (i + 1) + ' of 3', {}); M[M.flags['through' + i] ? 'lose' : 'done']('wave' + i); } M.after(12, WAVES[cp]); }
       M.obj('base', 'Keep the base standing', { count: () => Math.round(integrity() * 100) + '%', marker: null });
       M.when(() => integrity() < 0.35, () => M.fail('Kestrel Field was flattened.'));
     }

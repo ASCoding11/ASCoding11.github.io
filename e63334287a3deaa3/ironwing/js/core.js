@@ -70,6 +70,7 @@
       fighterHp: 55, bomberHp: 170, torpHp: 80, diveHp: 85,
       fireRange: 650, fireCone: 4,                          // m, degrees
       lame: 0.3, lameFor: 45, queue: 2, cover: 3000,                  // the finish is yours (Recruit, Regular): the share of its health an enemy aircraft has left when your side has done with it; s before it goes in by itself; how many wait for you at once; m from you that your wingmen fight in
+      shot: 1800,                                           // m: firing this near to one of theirs counts as fighting (units.js, U.newRaid)
       floor: 90                                             // m, AI never flies lower than this unless it means to
     },
     diff: [                                                 // Recruit, Regular, Veteran
@@ -83,7 +84,8 @@
       { aiAim: 0.74, dmgTaken: 0.65, aiTurn: 0.66, seek: 0.5, react: 0.6, onYou: 2, hitYou: 1.6, hitWing: 0.6, aaAim: 0.6, assist: 1 },
       { aiAim: 0.78, dmgTaken: 0.7, aiTurn: 0.7, seek: 1, react: 0.35, onYou: 3, hitYou: 1.7, hitWing: 0.7, aaAim: 0.65, assist: 0.6 }
     ],
-    cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7 },  // m behind, m above, degrees, degrees at top speed, 1/s
+    cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7,  // m behind, m above, degrees, degrees at top speed, 1/s
+      clear: 1800, faint: 0.42 },                              // m from a bomb or rocket target at which your own aircraft goes see-through, and how much of it is left
     autoland: { range: 9000, clear: 2200, speed: 52, cut: 900, again: 550 },   // m, m (no enemy planes nearer), m/s on finals, m from touchdown where the picture comes back (and after the first one of a mission)
     // the way back out after rearming on a strike mission (flight.js, wayBack): m short of the target, m from any enemy aircraft, m from heavy guns; and the height
     // and speed (the jet's too) you would have there after launching from the deck: higher and faster, the ships' guns hurt you more

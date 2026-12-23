@@ -2,7 +2,7 @@
 
 Every outside asset in this game, where it came from and its licence. Everything else is made in code in `js/`: the
 land, the two towns and every building, the sea, trees (their shapes; the leaves are photographs), cars, boats, weapons,
-furniture and props, signs, paintings and tiles, sounds, the animation layers laid over the clips (aiming, weapon grips,
+furniture and props, signs, paintings and tiles, the music, the animation layers laid over the clips (aiming, weapon grips,
 reloads, draws, planted feet, the fingers) and the clothes tints.
 
 ## Characters (`assets/*.glb`)
@@ -81,6 +81,90 @@ Scanned rocks from Poly Haven, **CC0**, thinned to four levels of detail and dra
 Photographed skies from Poly Haven, **CC0**, unrolled and packed by `tools/sky/`: `kloofendal_48d_partly_cloudy_puresky`
 (afternoon) and `kloppenheim_06_puresky` (golden hour), both by Greg Zaal and Jarod Guest, and `belfast_sunset_puresky`
 (dusk) by Greg Zaal, Dimitrios Savva and Jarod Guest.
+
+## Sounds (`assets/sfx/`)
+
+Every sound effect is made by `tools/sfx/` (see its README) from recordings: cut, cleaned, layered and mixed, with some parts
+made in code (sub-bass, clicks, the ringing in your ears, the interface). The recordings come from **FSD50K**
+(https://huggingface.co/datasets/Fhrozen/FSD50k, https://zenodo.org/record/4060432; Eduardo Fonseca, Xavier Favory, Jordi
+Pons, Frederic Font and Xavier Serra, "FSD50K: an Open Dataset of Human-Labeled Sound Events", 2020), a collection of
+Freesound clips that is as a whole under **CC BY 4.0**; each clip keeps the licence its maker gave it, and only clips given
+to the public domain (**CC0**) are used here. Clip n is at `https://freesound.org/s/n/`. The music is made in code in
+`js/music.js`.
+
+| Recorded by | Freesound clips | Used for |
+|---|---|---|
+| Adam_N | 164646, 164595, 164626, 164627 | shots, splashes, horns |
+| alexftw123 | 152661 | engines |
+| amholma | 376799 | the sea, wind and insects |
+| AnthonyChan0 | 159706 | shots, how shots ring on |
+| Anthousai | 406272, 406278, 337233 | impacts, cartridge cases |
+| AugustSandberg | 231248, 231245 | shots, how shots ring on |
+| BeeProductive | 395629 | birds |
+| BlacklightKabuki | 368805 | how shots ring on |
+| blaukreuz | 195876, 195877 | splashes, the sea, wind and insects |
+| Brokenphono | 344142 | shots, how shots ring on |
+| C_Rogers | 203372 | glass |
+| Callum_Sharp279 | 196400 | shots, how shots ring on |
+| cedarstudios | 148838, 148837 | shots far off |
+| Chippy569 | 162525, 162540 | engines, horns |
+| ClaudeDebussy | 428679 | the sea, wind and insects |
+| cognito perceptu | 174229 | the party |
+| dADDoiT | 57070 | bells |
+| dauser | 328842 | voices |
+| DCPoke | 387981 | car doors |
+| duesto | 156904 | shots |
+| eardeer | 401198, 400997 | falls and blows |
+| Ellenskellington | 220311 | screams |
+| EpicWizard | 316589, 316593, 316579 | swimming |
+| EricSueiro | 220822, 220818 | screams |
+| euroblues | 20062 | the sea, wind and insects |
+| extrafonia | 321628 | bells |
+| FngerSounds | 249791 | screams |
+| Frankie01234 | 201667 | shots, how shots ring on |
+| gevaroy | 173600, 173608, 173622, 173611 | glass |
+| GiocoSound | 401346, 421134 | footsteps |
+| Halgrimm | 218894, 218895 | voices |
+| harleto | 415333 | blasts |
+| haydensayshi123 | 138679 | shots |
+| hmilleo | 404845 | gun handling |
+| hsaunier10 | 254678 | horns |
+| ihitokage | 395336, 395339, 395341 | swings and rounds going by |
+| jamesabels | 166969, 166966 | footsteps |
+| Jon285 | 49513 | shots |
+| Juanele96 | 390621 | gun handling |
+| Kodack | 256603 | voices |
+| kyles | 405043 | magazines |
+| ldezem | 386111, 386113, 386108, 386226, 386224, 386196 | impacts, metal |
+| LeMudCrab | 163460 | shots |
+| lipalearning | 427972 | voices |
+| meggiepie | 389692 | impacts |
+| michorvath | 427592 | shots |
+| mickyman5000 | 340583 | impacts |
+| missozzy | 169810 | screams |
+| monte32 | 405112, 353799 | footsteps |
+| moosegravy | 431831 | shots |
+| morganpurkis | 394175, 394287 | shots far off, engines |
+| NicoTech | 404300 | car doors |
+| nilbul | 404829 | splashes |
+| partykus2 | 425158 | starters |
+| qubodup | 182790, 239138, 54850, 187681 | shots, how shots ring on, impacts, the helicopter |
+| ra_gun | 77468 | the sea, wind and insects |
+| Reitanna | 343954 | screams |
+| SamuelGremaud | 429181 | the sea, wind and insects |
+| scorpion67890 | 396799 | voices |
+| Sevin7 | 269771 | engines |
+| SpliceSound | 156578 | glass |
+| straget | 404816 | shots far off |
+| sturmankin | 273109, 273117, 273400, 278931 | footsteps |
+| SuperPhat | 432366 | shots |
+| swordofkings128 | 398038 | splashes |
+| tlcolbe | 406670 | footsteps |
+| TylerAM | 389665 | falls and blows |
+| vabadus | 151065 | shots |
+| victormalloy | 113209 | engines |
+| Vurca | 318092 | birds |
+| wormer2 | 417992 | splashes |
 
 ## Code in `assets/`
 

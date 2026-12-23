@@ -215,14 +215,14 @@
     // someone standing in front: wait, then sound the horn
     if (gap < 9 && t.who === 'player' && !(p && p.vehicle) && sp < 1) {
       t.waitT += dt; t.hornT -= dt;
-      if (t.waitT > 1.3 && t.hornT <= 0) { RP.Audio.horn && RP.Audio.horn(v.pos, t.waitT > 5 ? 0.9 : 0.22, t.waitT <= 5); t.hornT = 2.5 + Math.random() * 2; }
+      if (t.waitT > 1.3 && t.hornT <= 0) { RP.Audio.horn(v.pos, t.waitT > 5 ? 0.9 : 0.22, t.waitT <= 5, v.type); t.hornT = 2.5 + Math.random() * 2; }
     } else t.waitT = 0;
     var thr = v.v < want - 0.4 ? M.clamp((want - v.v) / 3, 0.3, 1) : v.v > want + 0.4 ? -M.clamp((v.v - want) / 3, 0.25, 1) : 0;
     if (Math.abs(err) > 2) thr = Math.min(thr, 0.2);
     V.drive(v, dt, thr, M.clamp(err * 2.4, -1, 1), want < 0.3 && sp < 0.6);
     V.hitPeople(v);
     // a hard knock (the player's car, a wall) or a long hold-up: an annoyed driver gives up and leaves the car
-    if (v.hit > 6) TR.hit(v, v.pos.clone(), true);
+    if (v.hit > 3) RP.Audio.crash(v.pos, v.hit * 0.11); if (v.hit > 6) TR.hit(v, v.pos.clone(), true);
     v.hit = 0;
     t.stuck = sp < 0.5 && gap === Infinity ? t.stuck + dt : 0;
     if (t.stuck > 8 && !visible(v.pos.x, v.pos.y, v.pos.z)) { despawn(v); return; }
@@ -252,7 +252,7 @@
   // a bullet in the bodywork, or a knock (`nudge`): the driver panics, except when nudged in a job
   TR.hit = function (v, from, nudge) {
     var t = v.traffic, m = RP.G.mission; if (!t) return;
-    if (nudge && m && m.def.job && !v.dead && !(t.panic > 0)) { if (!(t.bump > 0)) { t.bump = 1.2; RP.Audio.horn && RP.Audio.horn(v.pos, 0.5, true); } return; }
+    if (nudge && m && m.def.job && !v.dead && !(t.panic > 0)) { if (!(t.bump > 0)) { t.bump = 1.2; RP.Audio.horn(v.pos, 0.22, true, v.type); } return; }
     t.panic = 1; t.from = from;
   };
 })();
