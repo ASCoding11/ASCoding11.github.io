@@ -204,7 +204,7 @@
     }
     // window units: in the very windows where the shader puts them
     if (s.ac > 0 && s.type !== 5 && q.si !== 7 && q.si !== 21 && q.si !== 43 && q.L > 2.3 && RP.R.qname !== 'low') {
-      var a0 = Math.max(0, Math.floor((q.L - q.off - q.wl - edge) / bw)), a1 = Math.min(nb - 1, Math.floor((q.L - q.off - edge) / bw)), f1 = Math.min(nf, 9), w; for (k = 0; k < f1; k++) for (n = a0; n <= a1; n++) for (w = 0; w < o.G; w++) { if (h21(n * o.G + w + q.seed * 0.71, k + q.seed * 0.71) >= s.ac || !at(RP.Facade.win(o, n, w))) continue; y = q.gh + k * q.fh + s.sill; if (y < q.y0 || y > H - 0.5) continue; S.add('acu', q.px - q.nx * 0.1, y, q.pz - q.nz * 0.1, q.yaw); }
+      var a0 = Math.max(0, Math.floor((q.L - q.off - q.wl - edge) / bw)), a1 = Math.min(nb - 1, Math.floor((q.L - q.off - edge) / bw)), f1 = Math.min(nf, 9), w; for (k = 0; k < f1; k++) for (n = a0; n <= a1; n++) for (w = 0; w < o.G; w++) { if (s.mix && RP.Facade.col(q.si, o, q.seed, n, q.bf) < 1 || h21(n * o.G + w + q.seed * 0.71, k + q.seed * 0.71) >= s.ac || !at(RP.Facade.win(o, n, w))) continue; y = q.gh + k * q.fh + s.sill; if (y < q.y0 || y > H - 0.5) continue; S.add('acu', q.px - q.nx * 0.1, y, q.pz - q.nz * 0.1, q.yaw); }
     }
     if (!foot || q.y0 > 1) return;
     var shed = q.y1 > 16 && q.wl > 7 && !(q.bf & 128) && B.shed(t, q.b, q.sd);

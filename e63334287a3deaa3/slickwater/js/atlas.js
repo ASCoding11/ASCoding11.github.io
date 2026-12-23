@@ -34,13 +34,14 @@
   function shape(L) { var p = new Path2D(); L.forEach(function (q) { q.forEach(function (a) { ring(p, a); p.closePath(); }); }); return p; }
   var job = null, hc = null;
   A.load = function () {
-    return job || (job = Promise.all([fetch('assets/map/map.json?v=3').then(function (r) { return r.json(); }), fetch('assets/map/more.json?v=5').then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (both) {
+    return job || (job = Promise.all([fetch('assets/map/map.json?v=3').then(function (r) { return r.json(); }), fetch('assets/map/more.json?v=7').then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (both) {
       var d = both[0], e = both[1], who = function (y, a, s) { return [y, e.arch[a], e.style[s]]; };
       D = d; var pr = document.createElement('canvas').getContext('2d'), own; hc = pr; D.man = shape([[d.man]]); own = d.land.filter(function (q) { return pr.isPointInPath(shape([q]), 0, 0); });
       D.across = shape(d.land); D.land = shape(own); D.lake = shape(d.lake); D.pier = shape(d.pier); D.green = shape(d.green); D.sport = shape(d.sport); D.parks.forEach(function (p) { p.p = shape(p.r); p.r = null; });
       D.sub = d.sub.map(function (q) { var p = new Path2D(); q[1].forEach(function (a) { ring(p, a); }); return [LINE[q[0]][0], p]; });
       var have = {}; d.places.forEach(function (q) { have[q[0]] = 1; A.places.push({ key: q[0], sort: q[1], en: [q[2], q[7]], es: [q[3] || q[2], q[8]], x: q[4], z: q[5], tier: q[6], by: e && e.facts[q[0]] ? who.apply(null, e.facts[q[0]]) : null }); });
       if (e) e.places.forEach(function (q) { if (!have[q[0]]) A.places.push({ key: q[0], sort: q[1], en: [q[2], q[7]], es: [q[3] || q[2], q[8]], x: q[4], z: q[5], tier: q[6], by: who(q[9], q[10], q[11]), at: q[12] }); });
+      if (e && e.at) A.places.forEach(function (q) { if (e.at[q.key]) q.at = e.at[q.key]; });   // (addresses.txt: the number everybody knows)
       for (var id in RP.PLACES) if (!have[id]) A.add({ key: id, sort: 'x', name: RP.PLACES[id].name, x: RP.PLACES[id].x, z: RP.PLACES[id].z, tier: 1 });
       if (RP.Boats) (RP.Boats.AT || []).forEach(function (b, i) { if (A.beyond(b[0], b[1])) return; A.add({ key: 'boat' + i, sort: 'z', name: 'Speedboat', line: 'Tied up with a knot anybody could undo.', x: b[0], z: b[1], tier: 1 }); });
       if (RP.Helis) (RP.Helis.AT || []).forEach(function (b, i) { if (A.beyond(b[0], b[1])) return; A.add({ key: 'heli' + i, sort: 'v', name: 'Helicopter', line: 'On its pad, with the doors unlocked. They trust the fence.', x: b[0], z: b[1], tier: 1 }); });

@@ -159,7 +159,7 @@
   S('fi', { kind: 1, bay: 3.08, fh: 3.48, w: 1.62, h: 1.9, sill: 0.8, n: 2, dep: 0.1, px: 1, py: 2, tex: 'stucco', wall: '#80694c', mu: '#ab9155', metal: 0.35, rough: 0.5, bl: 0.5, e: 0.2, grit: 0.6 }); S('fiL', { kind: 0, tex: 'stucco', wall: '#9c855f', metal: 0.35, rough: 0.45, grit: 0.5 }); S('fiD', { kind: 0, tex: 'stucco', wall: '#6f5140', metal: 0.35, rough: 0.5, grit: 0.5 });
   S('fiC', { kind: 1, bay: 3.3, fh: 3.6, w: 2.3, h: 2.7, sill: 0.5, n: 1, dep: 0.55, px: 2, py: 2, tex: 'concrete', wall: '#a39a8b', mu: '#33383a', bl: 0.35, e: 0.8, jw: 6, jh: 6 }); S('fiQ', { kind: 0 }, 'fiC'); S('fiG', { kind: 1, bay: 3.3, fh: 7, w: 3.1, h: 6.4, sill: 0.2, n: 2, dep: 0.1, lit: 4, bl: 0, wall: '#4d4a45', mu: '#7b6a3f' }, 'fiC'); S('fiH', { bay: 4.4, fh: 5.3, w: 3.4, h: 1.4, sill: 2, dep: 0.4 }, 'fiC');
   L.add('fashionInstitute', {
-    x: -150, z: 1400, local: true, near: 230, high: 30, cut: [[-202.2, 1391.1, 3], [-112.7, 1402.5, 3], [-51.2, 1390.5, 3]],
+    x: -150, z: 1400, local: true, near: 230, high: 30, cut: [[-202.2, 1391.1, 3], [-112.7, 1402.5, 3], [-51.2, 1390.5, 3], [-40.9, 1466.8, 3]],
     shell: function (k) {
       var hon = function (P, y0, y1) { k.prism(P, y0, y1, 'fiC', { fl: Math.round((y1 - y0) / 3.6) }); k.cap(P, y1, 'gravel'); k.cap(P, y0, 'fiQ', { down: true }); k.parapet(P, y1, 0.9, 'fiQ'); };
       hon(k.rect(-257.3, 1370.4, -221.8, 1419.5), 7, 32); k.prism(k.rect(-255, 1372, -223, 1415), 0, 7, 'fiG', { fl: 1 }); k.box(-240, 1388, 26, 24, 32, 37, 'fiQ', { top: 'gravel' }); k.prism(k.rect(-221.8, 1394.5, -197.3, 1407.8), 0, 24.8, 'fiC', { fl: 7, top: 'gravel' });
@@ -170,12 +170,15 @@
       for (var x = -255.5; x < -86; x += 6.55) if (x < -221 || x > -197) k.box(x, 1419, 0.9, 0.9, 0, 7, 'fiQ', { plain: true });
       // the hall at Seventh Avenue, and its arm over 27th Street
       var A = k.rect(-85.7, 1397.4, -44.2, 1423.9), B = k.rect(-44.2, 1364, -16.5, 1424), C = k.rect(-44.2, 1424, -16.5, 1433.4); k.prism(A, 0, 17, 'fiQ', { top: 'gravel' }); k.prism(k.rect(-85.7, 1371.5, -44.2, 1397.4), 0, 7.5, 'fiQ', { top: 'gravel' }); k.prism(k.rect(-57.5, 1364, -44.2, 1397.4), 7.5, 23.6, 'fiH', { fl: 3, top: 'gravel' }); k.prism(B, 0, 7.5, 'fiG', { fl: 1 }); [B, C].forEach(function (P, i) { k.prism(P, 7.5, 23.6, 'fiH', { fl: 3, sides: i ? [1, 3] : [0, 1, 3] }); k.cap(P, 23.6, 'gravel'); }); k.cap(C, 7.5, 'fiQ', { down: true }); k.box(-36.5, 1388, 14, 20, 23.6, 30, 'fiQ', { top: 'gravel' });
+      // the museum across the street: its upper floors reach over half of 27th Street to meet the hall's, the street floor stands back behind the walk
+      var M = [-16.5, 1433.4, -16.5, 1502.5, -57, 1502.5, -57.3, 1447.3, -44.2, 1447.3, -44.2, 1433.4], MG = [-16.7, 1443.6, -16.7, 1502.3, -56.8, 1502.3, -57.1, 1447.5, -44.2, 1447.5, -44.2, 1443.6]; k.prism(MG, 0, 7.5, 'fiG', { fl: 1 }); k.prism(M, 7.5, 23.8, 'fiH', { fl: 3 }); k.cap(M, 7.5, 'fiQ', { down: true }); k.cap(M, 23.8, 'gravel'); k.parapet(M, 23.8, 0.9, 'fiQ'); k.box(-41.8, 1457.6, 24, 13, 23.8, 30.3, 'fiQ', { top: 'gravel' }); k.box(-41.5, 1500.3, 7, 4, 23.8, 26.3, 'fiQ', { top: 'gravel' });
+      k.solid(-30.6, 1473, 14, 29.4, 0, 23.8); k.solid(-50.7, 1475, 6.2, 27.4, 0, 23.8); k.solid(-30.4, 1438.4, 13.8, 5, 7.5, 23.8);
       [[-239.5, 1393.5, 15.5, 21, 0, 32], [-239.5, 1395, 17.7, 24.5, 7, 32], [-173.5, 1399.5, 21.5, 15.5, 0, 32], [-174.5, 1401, 22.7, 18.5, 7, 40], [-209.5, 1401, 12.3, 6.6, 0, 24.8], [-118.8, 1400, 31.2, 16, 0, 31], [-118.9, 1401.2, 32.7, 19.2, 7, 31], [-65, 1410.6, 20.7, 13.2, 0, 17], [-65, 1384.4, 20.7, 13, 0, 7.5], [-30.4, 1394, 13.8, 30, 0, 23.6], [-30.4, 1428.7, 13.8, 4.7, 7.5, 23.6]].forEach(function (s) { k.solid.apply(k, s); });
     },
     detail: [function (k) {   // the folds: between the windows of each floor a pyramid of metal, two sides of it bright and two dark
       k.at(-118.9, 1420.4, 0); var n = 21, w = 65.4 / n, h = 24.4 / 7, i, f; for (f = 0; f < 7; f++) for (i = 0; i <= n; i++) { var x = -32.7 + i * w, a = Math.max(-32.7, x - 0.7), b = Math.min(32.7, x + 0.7), y = 7 + f * h, c = [(a + b) / 2, y + h * 0.5, 0.34]; k.poly([[a, y, 0.03], [b, y, 0.03], c], 'fiD'); k.poly([[b, y, 0.03], [b, y + h, 0.03], c], 'fiL'); k.poly([[b, y + h, 0.03], [a, y + h, 0.03], c], 'fiD'); k.poly([[a, y + h, 0.03], [a, y, 0.03], c], 'fiL'); }
       D.text(k, 'FASHION INSTITUTE OF TECHNOLOGY', 0, 6, 0.05, 0.6, 'white', { t: 1 });
-    }, function (k) { k.at(-16.5, 1428, PI / 2); D.text(k, 'F I T', 0, 19.6, 0.1, 2.4, 'sash', { t: 1.3 }); k.at(-44.2, 1428.6, -PI / 2); D.text(k, 'F I T', 0, 19.6, 0.1, 2.4, 'sash', { t: 1.3 }); }]
+    }, function (k) { k.at(-16.5, 1428, PI / 2); D.text(k, 'F I T', 0, 19.6, 0.1, 2.4, 'sash', { t: 1.3 }); k.at(-16.5, 1470, PI / 2); D.text(k, 'MUSEUM OF FASHION', 0, 6.2, 0.1, 0.8, 'white', { t: 1.1 }); k.at(-44.2, 1428.6, -PI / 2); D.text(k, 'F I T', 0, 19.6, 0.1, 2.4, 'sash', { t: 1.3 }); }]
   });
 
   // ------------------------------------------------------------------ Calvary Church (1848): red sandstone, three gables on Park Avenue South, the stump of the tower that lost its spires

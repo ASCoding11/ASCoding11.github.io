@@ -204,6 +204,14 @@
   town('plazaAnnex', { f: 'n', m: 'white', near: 130, par: 'white', b: [[6, 'white', 2, 1, 2, 3.8], ['c', 0.3, 0.5, 'white'], [4.4, 'white', 3, 1, 1.2, 2.6], ['c', 0.2, 0.3, 'white'], [14.9, 'terra', 3, 4, 1.2, 2.1], ['c', 0.7, 0.9, 'white']] });   // the narrow house the hotel on the corner took in: marble below, white brick above
   town('hellingerDoor', { f: 'n', m: 'dark', near: 110, par: 'dark', stop: 18.7, up: ['dark', 3, 4, 1.2, 1.8], b: [[5, 'dark', 2, 1, 2, 3], ['c', 0.2, 0.4, 'terra'], [13, 'dark', 0], ['c', 0.3, 0.6, 'terra']],   // the theatre's back door on 51st: brown brick with long flat ribs
     d: function (k, w) { each(5, w).forEach(function (u) { slab(k, u, 0.45, 5.6, 17.8, 0.2, 'dark'); }); } });
+  // the garment district's own corner, Seventh Avenue at 39th: a spool of red thread taller than you, with a needle through it (ours, no copy of the button that stands there)
+  S('f_thread', { kind: 2, bay: 0, fh: 0.07, h: 0.02, mw: 0, tex: 'stucco', wall: '#a3202c', sp: '#6d141d', rough: 0.7 }); S('f_spool', { kind: 0, tex: 'stucco', wall: '#a77c4c', rough: 0.6, grit: 0.6 }); S('f_needle', { kind: 0, tex: 'stucco', wall: '#c3c7ca', metal: 0.8, rough: 0.25, grit: 0.2 });
+  L.add('garmentSpool', { x: 15.5, z: 461.5, near: 120, local: true, high: 8,
+    shell: function (k) {
+      var P = [], i, a; k.at(15.5, 461.5, 0); k.lathe(0, 0, [[1.35, 0], [1.35, 0.3], [0, 0.3]], 20, 'f_grey'); k.lathe(0, 0, [[1.1, 0.3], [1.15, 0.38], [1.15, 0.6], [0.8, 0.85], [0.8, 0.86]], 20, 'f_spool'); k.lathe(0, 0, [[0.86, 0.84], [0.98, 1.1], [1.0, 1.9], [0.98, 2.7], [0.86, 2.96]], 20, 'f_thread'); k.lathe(0, 0, [[0.8, 2.94], [1.15, 3.2], [1.15, 3.42], [1.1, 3.5], [0.35, 3.5], [0.35, 3.3], [0, 3.3]], 20, 'f_spool');
+      k.tube([[-0.9, 1.5, 1.5], [-0.35, 3.1, 1.16], [0.55, 5.7, 0.6], [0.8, 6.4, 0.45]], [0.02, 0.09, 0.12, 0.1], 8, 'f_needle'); [-1, 1].forEach(function (m) { k.tube([[0.8, 6.4, 0.45], [0.92 + m * 0.12, 6.75, 0.38 + m * 0.02], [1.08, 7.2, 0.27]], [0.08, 0.07, 0.07], 6, 'f_needle'); });
+      for (i = 0; i <= 12; i++) { a = i / 12; P.push([0.95 * Math.cos(a * 3) * (1 - a * 0.2) + a * 1.6, 2.6 + a * 4.2 - Math.sin(a * PI) * 1.3, 0.95 * Math.sin(a * 3) * (1 - a * 0.4) + a * 0.2]); } P[12] = [0.93, 6.78, 0.36]; k.tube(P, 0.045, 5, 'f_thread'); k.at(); k.solid(15.5, 461.5, 1.15, 1.15, 0, 3.4);
+    } });
   town('algonquinAnnex', { f: 'n', m: 'red', near: 110, par: 'brown', b: [[4, 'iron', 2, 1, 2.3, 3, { bl: 0 }], ['c', 0.25, 0.4, 'brown'], [8.6, 'red', 3, 2, 1, 2.1], ['c', 0.5, 0.7, 'brown']] });   // a stable of the eighteen-fifties, now the hotel's side room
   town('apostolic', { f: 's', m: 'red', near: 130, par: 'red', stop: 18,   // LP-2077: 1886, red brick and terracotta: a gable with turrets, a rose window over two small porches
     b: [[8.6, 'red', 0], ['c', 0.2, 0.3, 'brown'], [8.4, 'red', 0]],

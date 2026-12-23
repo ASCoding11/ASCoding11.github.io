@@ -75,7 +75,7 @@
     else o = null; asideOf.set(e.i, o); return o;
   }
   function aside(o, e, s) { if (!o) return 0; var f = M.clamp(s / e.L, 0, 1) * (o.length - 1), i = Math.min(o.length - 2, f | 0); return o[i] + (o[i + 1] - o[i]) * (f - i); }
-  X.lane = lane;   // (for tests)
+  X.lane = lane; X.shift = shift;   // (for tests; and js/stops.js, which brings a bus back to the kerb)
   function lane(e, dir, n) {
     var k = e.i * 16 + (dir > 0 ? 0 : 8) + n, o = pieces.get(k); if (o) return o;
     var l = dir > 0 ? e.f : e.r, off = l[n], ta = trim(e, false), tb = trim(e, true); if (ta + tb > e.L - 1) { var q = Math.max(0.05, e.L - 1) / (ta + tb); ta *= q; tb *= q; }
@@ -258,6 +258,7 @@
     // something that stands there and isn't waiting for anything: round it
     if (ho && hv < 0.6 && hg < 22 && (!ho.car || ho.car.task || ho.car.st || ho.car.why === 'block') && !(why === 'light')) {
       c.block += dt; if (c.block > A.honk && v < 1.5 && (c.honkT -= dt) <= 0 && ho.car !== c) { honk(c, ho.man ? 0.2 : 0.45); c.honkT = rnd(2.5, 7); }
+      if (c.task && !c.task.on && c.block > 4) { c.task = null; c.lt = 0; }   // (its place is taken: never mind)
       if (!c.task && (!ho.man || c.block > A.dodge * 1.6) && !(c.p.kind === 1)) if (!shift(c, -1, true) && !shift(c, 1, true) && c.block > (ho.car && !ho.car.task ? 5 : 0.8)) around(c, ho);
     } else if (!ho || hv > 1) { c.block = Math.max(0, c.block - dt * 2); }
     if (c.lt && !c.task && c.give <= 0) { scan(c, 0, 9 + c.hl, null); if (!hit.o && c.p.kind !== 1) c.lt = 0; }

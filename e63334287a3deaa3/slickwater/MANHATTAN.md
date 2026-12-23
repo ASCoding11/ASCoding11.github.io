@@ -15,6 +15,7 @@ Google's terms forbid copying or tracing its maps, Street View or 3D buildings i
 | what a protected building looks like, front by front, with photos | the Landmarks Preservation Commission's designation reports: `https://s-media.nyc.gov/agencies/lpc/lp/<number>.pdf` |
 | names, shop kinds, street furniture, statues | OpenStreetMap (credit "© OpenStreetMap contributors"; keep anything made from it in a file of its own, under the ODbL) |
 | photos to look at | Library of Congress (`https://www.loc.gov/pictures/search/?q=...&fo=json`; the Highsmith and Historic American Buildings pictures are free of rights), Wikimedia Commons when it lets you in |
+| street photos, openly licensed | Panoramax: `python3 -I tools/photos/near.py <folder outside the repo> x z` puts the ones near a place on a sheet, with place and yaw, to compare with the game from the same spot. About 700 south of 59th: W 40 St (Seventh to Ninth), the Hudson greenway (W 46 to 55), First Avenue (E 54 to the bridge), the East River walk (E 53 to 60), City Hall to Bowling Green, the Brooklyn Bridge. For looking only; name the photographers in `credits/<part>.md` |
 | aerial photos (roofs, plazas, courts) | New York State: `https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer` |
 
 Ask such sites slowly, one thing at a time, with a neutral client name and nothing about us or the owners. And use what you know: you know these buildings.
