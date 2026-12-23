@@ -6,6 +6,7 @@
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the hidden garage and the Kit while they are not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="boostball" data-name="Boostball" data-items="bb-decal bb-trail bb-goal bb-topper bb-hat bb-wheels bb-engine" data-gate="garage"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boostball</title>
 <meta name="robots" content="index,follow">
@@ -4383,12 +4384,15 @@ function kitLoad(){
   loadScript('kit.js').then(()=>{KIT=window.BoostballKit(KITAPI);kitSync()}).catch(e=>{console.error(e)});
 }
 // what this player's own kit is, and whether the Kit section shows: again whenever hiddenOn() may have changed
+let kitWear='';
+document.addEventListener('gameshop:wear',e=>{e.preventDefault();kitWear=e.detail&&e.detail.id||'';if(KIT)kitSync()});   // "Wear it" in the shop (../gameshop.js); kit.js may only now be loading
 function kitSync(){
   if(!KIT)return;
   const on=hiddenOn(),had=!!$('kit');
   myKit=withGift(KIT.mine());if(me&&!me.remote)me.kit=myKit;   // mine() is null whenever the hidden things are off for this player (withGift: the exclusive gifts)
   if(on)KIT.menu();
   const box=$('kit');if(box)box.hidden=!on;
+  if(kitWear&&on&&KIT.wearId(kitWear))kitWear='';
   if(mode==='attract'&&(on||had))for(const c of cars)if(c.isBot&&!c.remote)c.kit=on?KIT.botKit():null;
 }
 // Goal explosions are built ahead of time (KIT.warmGoal: the models, their programs and one hidden draw, see warmDraw),

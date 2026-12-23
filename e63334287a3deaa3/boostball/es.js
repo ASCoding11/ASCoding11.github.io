@@ -55,7 +55,7 @@
     'Little Chef Hat': 'Gorrito de chef', 'Royal Crown': 'Corona real', 'American Football': 'Balón de fútbol americano', 'Bowling Pin': 'Bolo', 'Satellite Dish': 'Antena parabólica',
     'No decal: plain team paint.': 'Sin calcomanía: el color del equipo, liso.', 'No trail: the usual boost flame.': 'Sin estela: la llama de turbo de siempre.',
     'No goal explosion: the usual fireball.': 'Sin explosión de gol: la bola de fuego de siempre.', 'No topper.': 'Sin adorno.', 'No hat.': 'Sin sombrero.',
-    'The usual wheels.': 'Las ruedas de siempre.', 'The usual engine sound.': 'El sonido de motor de siempre.', 'is not in your locker yet.': 'todavía no está en tu casillero.', 'Shop': 'Tienda',
+    'The usual wheels.': 'Las ruedas de siempre.', 'The usual engine sound.': 'El sonido de motor de siempre.', 'is not in your locker yet.': 'todavía no está en tu casillero.', '{p}% chance in {drop}.': '{p} % de probabilidad en {drop}.', 'Open the shop': 'Abrir la tienda',
     // match
     'OVERTIME': 'TIEMPO EXTRA', 'Time!': '¡Tiempo!', 'The match ends when the ball lands': 'El partido termina cuando la pelota toca el suelo',
     'At the buzzer': 'Sobre la bocina', 'assist {n}': 'asistencia de {n}', '{n} scored for {t}': '{n} anotó para {t}', 'Own goal for {t}': 'Gol en contra para {t}',

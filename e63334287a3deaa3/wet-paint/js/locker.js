@@ -9,7 +9,8 @@
  * (js/heist.js), and a run keeps its shape, its place and its moment. There is no look for the player on purpose: they
  * hide among their doubles, so one would make them easier or harder to find.
  *
- * WHERE THE LOOKS COME FROM: the ones for sale are ../shop/catalog/wet-paint.js (names, colours, rarity, price). The seven
+ * WHERE THE LOOKS COME FROM: the ones for sale are ../shop/catalog/wet-paint.js (names, colours, rarity, price), and they come out of the game's drops: the locker says the chance and opens the shop
+ * (../gameshop.js), and sells nothing itself. The seven
  * in EARNED below can't be bought: this file counts what the player has done. Each needs its drawing here, by its name
  * in the id (wp-paint-<this>): PAINT, GETAWAY, OUTFIT, and a card class in locker.css. tests/locker.js checks that.
  *
@@ -224,9 +225,9 @@
     'What every guard in the museum wears, and you when you play as one.': 'Lo que llevan todos los guardias del museo, y t\u00fa cuando juegas de guardia.', 'The colour your fakes run in. They run just as soon, and are noticed just as easily.': 'El color con que chorrean tus copias. Chorrean igual de pronto y se notan igual.',
     'What goes off when you get out of the museum.': 'Lo que estalla cuando sales del museo.', 'The paper your start card is printed on.': 'El papel de tu tarjeta de inicio.', 'Cards': 'Tarjetas',
     'common': 'com\u00fan', 'uncommon': 'poco com\u00fan', 'rare': 'raro', 'epic': '\u00e9pico', 'legendary': 'legendario', 'to earn': 'por ganar', 'earned': 'ganado', 'on': 'puesto',
-    'Wear it': 'Usar', 'Take it off': 'Quitar', 'You are wearing this.': 'Lo llevas puesto.', 'Yours.': 'Es tuyo.', 'Buy for {n} emeralds': 'Comprar por {n} esmeraldas', 'Costs {n} emeralds once the shop is open.': 'Costar\u00e1 {n} esmeraldas cuando abra la tienda.', '{n} emeralds': '{n} esmeraldas',
-    'Spend {n} emeralds on {name}?': '\u00bfGastar {n} esmeraldas en {name}?', 'Buy it': 'Comprar', 'Not now': 'Ahora no', 'You have {n} emeralds.': 'Tienes {n} esmeraldas.', 'Not on sale yet.': 'Todav\u00eda no est\u00e1 a la venta.', 'You have {n} emeralds, so not enough yet.': 'Tienes {n} esmeraldas; a\u00fan no alcanzan.',
-    'Buying\u2026': 'Comprando\u2026', 'That didn\u2019t go through. Check your emeralds before you try again.': 'No se complet\u00f3. Revisa tus esmeraldas antes de intentarlo otra vez.', '{a} of {b}': '{a} de {b}', 'Best so far: {t}': 'Mejor tiempo: {t}', 'No full job yet': 'Todav\u00eda ning\u00fan golpe completo',
+    'Wear it': 'Usar', 'Take it off': 'Quitar', 'You are wearing this.': 'Lo llevas puesto.', 'Yours.': 'Es tuyo.', '{p}% chance in {drop}, {n} emeralds to open.': '{p} % de probabilidad en {drop}; abrirlo cuesta {n} esmeraldas.', 'Players will get it from this game\u2019s drops once the shop is open.': 'Los jugadores lo conseguir\u00e1n en los cofres de este juego cuando abra la tienda.', 'Open the shop': 'Abrir la tienda',
+    'You have {n} emeralds.': 'Tienes {n} esmeraldas.', 'Not on sale yet.': 'Todav\u00eda no est\u00e1 a la venta.',
+    '{a} of {b}': '{a} de {b}', 'Best so far: {t}': 'Mejor tiempo: {t}', 'No full job yet': 'Todav\u00eda ning\u00fan golpe completo',
     'As it comes': 'Como viene', 'Nothing extra. This is how the museum looks without a look on.': 'Nada extra. As\u00ed se ve el museo sin nada puesto.', 'Play it again': 'Verlo otra vez', 'You earned {name}. It is in your locker.': 'Ganaste {name}. Est\u00e1 en tu casillero.',
     'As the thief, get away with all three pictures 5 times.': 'Como ladr\u00f3n, escapa con las tres obras 5 veces.', 'As the thief, get away with all three pictures in under 3:00.': 'Como ladr\u00f3n, escapa con las tres obras en menos de 3:00.', 'As the thief, get away with all three pictures 25 times.': 'Como ladr\u00f3n, escapa con las tres obras 25 veces.',
     'Lose the guards after a chase and still get away with all three. Do it in 5 rounds.': 'Pierde a los guardias tras una persecuci\u00f3n y escapa con las tres. Hazlo en 5 rondas.', 'Get away with every picture the list can ask for.': 'Escapa con todas las obras que la lista puede pedir.',
@@ -240,7 +241,7 @@
   function money(m) { var n = Math.floor(m / 17), r = m % 17; return n.toLocaleString(es() ? 'es' : 'en-US') + (r ? ' ' + r + '/17' : ''); }       // mangos as emeralds, the way ../wallet.js writes them
   function clock(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + s % 60; }
 
-  var btn = el('button'), note = el('p'), root = null, G = { tab: 'guard', sel: null, ask: false, busy: false, bad: false, t: 0 }, ui = {}, loop = 0;
+  var btn = el('button'), note = el('p'), root = null, G = { tab: 'guard', sel: null, t: 0 }, ui = {}, loop = 0;
   btn.type = 'button'; btn.id = 'lkOpen'; btn.setAttribute('data-noi18n', ''); note.id = 'lkWon'; note.hidden = true; note.setAttribute('data-noi18n', ''); note.setAttribute('role', 'status');
   document.getElementById('browse').after(btn); document.getElementById('cardS').after(note); btn.addEventListener('click', function () { WP.sound.play('tap'); openLocker(); });
   function tell() { note.textContent = (note.__won || []).map(function (it) { return t('You earned {name}. It is in your locker.', { name: nameOf(it) }); }).join(' '); }
@@ -253,7 +254,7 @@
     ui.main.appendChild(ui.stage); ui.main.appendChild(ui.info); [h, ui.note, ui.tabs, ui.main, ui.grid].forEach(function (e) { p.appendChild(e); }); root.appendChild(p); document.body.appendChild(root);
     ui.x.addEventListener('click', shutLocker); root.addEventListener('pointerdown', function (e) { if (e.target === root) shutLocker(); });
     root.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (G.ask) { G.ask = false; info(); focusAct(); } else shutLocker(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shutLocker(); return; }
       var tab = e.target.getAttribute && e.target.getAttribute('role') === 'tab', i; if (!tab || e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault(); i = SLOTS.map(function (s) { return s[0]; }).indexOf(G.tab) + (e.key === 'ArrowRight' ? 1 : -1); go(SLOTS[(i + SLOTS.length) % SLOTS.length][0]); ui.tabs.querySelector('[aria-selected=true]').focus();
     });
@@ -261,8 +262,8 @@
   }
   function focusAct() { var b = ui.info.querySelector('button'); if (b) b.focus({ preventScroll: true }); }
   function openLocker() { if (!shown()) return; if (!root) build(); root.hidden = false; document.getElementById('jobCard').inert = true; go(G.tab); ui.x.focus({ preventScroll: true }); }
-  function shutLocker() { if (!root || root.hidden) return; root.hidden = true; G.ask = false; cancelAnimationFrame(loop); loop = 0; document.getElementById('jobCard').inert = false; if (!btn.hidden) btn.focus({ preventScroll: true }); }
-  function go(slot) { var w = worn(slot); G.tab = slot; G.sel = w ? w.id : null; G.ask = G.bad = false; draw(); root.scrollTop = 0; }
+  function shutLocker() { if (!root || root.hidden) return; root.hidden = true; cancelAnimationFrame(loop); loop = 0; document.getElementById('jobCard').inert = false; if (!btn.hidden) btn.focus({ preventScroll: true }); }
+  function go(slot) { var w = worn(slot); G.tab = slot; G.sel = w ? w.id : null; draw(); root.scrollTop = 0; }
   function sorted(slot) { var R = ['common', 'uncommon', 'rare', 'epic', 'legendary']; return ITEMS.filter(function (it) { return it.slot === slot; }).sort(function (a, b) { return (a.earned ? 1 : 0) - (b.earned ? 1 : 0) || R.indexOf(a.rarity) - R.indexOf(b.rarity); }); }
   function draw() {
     ui.t.textContent = t('Locker'); ui.x.textContent = t('Close'); ui.note.textContent = (free() ? t('Captains only for now. You can wear everything here; players see none of it.') + ' ' : '') + t('Looks only. Nothing here makes you faster or harder to spot.');
@@ -278,7 +279,7 @@
     [null].concat(sorted(G.tab)).forEach(function (it) {
       var b = el('button', 'lkTile'), pic = el('span', 'lkPic'), tag, wearing = it ? on === it : !on; b.type = 'button'; b.dataset.id = it ? it.id : ''; b.setAttribute('aria-pressed', String((it ? it.id : null) === G.sel)); b.appendChild(pic); b.appendChild(el('b', '', it ? nameOf(it) : t('As it comes')));
       tag = el('span', 'lkTag' + (it ? ' r-' + it.rarity : ''), it ? t(it.rarity) + (it.earned ? ' \u00b7 ' + t(earned(it) ? 'earned' : 'to earn') : '') : '\u00a0'); b.appendChild(tag); if (wearing) b.appendChild(el('em', '', t('on')));
-      b.addEventListener('click', function () { G.sel = it ? it.id : null; G.ask = G.bad = false; Array.prototype.forEach.call(ui.grid.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); stage(); info(); if (root.scrollTop > ui.main.offsetTop) root.scrollTop = 0; }); ui.grid.appendChild(b); picture(pic, it);
+      b.addEventListener('click', function () { G.sel = it ? it.id : null; Array.prototype.forEach.call(ui.grid.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); stage(); info(); if (root.scrollTop > ui.main.offsetTop) root.scrollTop = 0; }); ui.grid.appendChild(b); picture(pic, it);
     });
     stage();
   }
@@ -289,33 +290,30 @@
   }
   function act(text, cls, fn) { var b = el('button', cls, text); b.type = 'button'; if (fn) b.addEventListener('click', function () { WP.sound.play('tap'); fn(); }); return b; }
   function info() {
-    var it = BY[G.sel], on = worn(G.tab), box = ui.info, a = el('div', 'lkAct'), price = it && it.shop ? C.itemPrice(it.shop) : 0, W = window.BackRoomWallet, bal = open() && W ? W.balance() : 0, rich = open() && W && (W.unlimited && W.unlimited() || bal >= price), n, bar; box.textContent = '';
+    var it = BY[G.sel], on = worn(G.tab), box = ui.info, a = el('div', 'lkAct'), W = window.BackRoomWallet, o = it && it.shop ? C.odds(it.id) : null, n, bar; box.textContent = '';
     ui.bal.textContent = open() && W ? t('You have {n} emeralds.', { n: W.format(null, true) }) : '';
     box.appendChild(el('h3', '', it ? nameOf(it) : t('As it comes'))); box.appendChild(el('p', '', it ? lineOf(it) : t('Nothing extra. This is how the museum looks without a look on.')));
     if (it && it.earned) {
       n = have(it); box.appendChild(el('p', 'lkHow', t(it.how))); bar = el('i', 'lkBar'); bar.style.setProperty('--k', it.stat === 'fast' ? (earned(it) ? 1 : 0) : clamp(n / it.goal, 0, 1)); box.appendChild(bar);
       box.appendChild(el('p', 'lkNum', it.stat === 'fast' ? (n ? t('Best so far: {t}', { t: clock(n) }) : t('No full job yet')) : t('{a} of {b}', { a: Math.min(n, it.goal), b: it.goal })));
-    } else if (it && !open()) box.appendChild(el('p', 'lkNum', free() ? t('Costs {n} emeralds once the shop is open.', { n: money(price) }) : t('Not on sale yet.')));
-    if (G.bad) box.appendChild(el('p', 'lkBad', t('That didn\u2019t go through. Check your emeralds before you try again.')));
+    } else if (it && !open()) box.appendChild(el('p', 'lkNum', free() ? t('Players will get it from this game\u2019s drops once the shop is open.') : t('Not on sale yet.')));
+    else if (o && !owns(it)) box.appendChild(el('p', 'lkNum', t('{p}% chance in {drop}, {n} emeralds to open.', { p: o.pct, drop: o.name, n: money(o.price) })));
     if (on === (it || null)) { if (it) a.appendChild(act(t('Take it off'), '', function () { wear(G.tab, null); again(); })); }
     else if (!it || owns(it)) a.appendChild(act(t('Wear it'), 'go', function () { wear(G.tab, it || null); again(); }));
-    else if (it.shop && open()) {
-      if (G.busy) { bar = act(t('Buying\u2026'), 'go'); bar.disabled = true; a.appendChild(bar); }
-      else if (G.ask) { box.appendChild(el('p', 'lkAsk', t('Spend {n} emeralds on {name}?', { n: money(price), name: nameOf(it) }))); a.appendChild(act(t('Buy it'), 'go', function () { buy(it); })); a.appendChild(act(t('Not now'), '', function () { G.ask = false; info(); focusAct(); })); }
-      else { bar = act(t('Buy for {n} emeralds', { n: money(price) }), 'go', function () { G.ask = true; G.bad = false; info(); }); bar.disabled = !rich; a.appendChild(bar); if (!rich) box.appendChild(el('p', 'lkNum', t('You have {n} emeralds, so not enough yet.', { n: money(bal) }))); }
-    }
+    else if (o && open() && window.GameShop && GameShop.on()) a.appendChild(act(t('Open the shop'), 'go', function () { GameShop.open('game'); }));
     if (G.tab === 'getaway' && it && !still.matches) a.appendChild(act(t('Play it again'), '', stage)); box.appendChild(a);
   }
   function again() { var id = G.sel; tiles(); G.sel = id; info(); focusAct(); }
-  function buy(it) {
-    G.busy = true; info(); var r; try { r = C.buy('item:' + it.id); } catch (e) { r = { ok: false }; }                 // a promise with the server's wallet
-    Promise.resolve(r).catch(function () { return { ok: false }; }).then(function (x) { G.busy = G.ask = false; if (x && x.ok) wear(it.slot, it); else G.bad = true; if (!root.hidden) again(); });
-  }
   function access() { if (!shown()) { shutLocker(); note.hidden = true; } button(); put(); }
 
   WP.locker = { paint: paint, away: away, step: step, done: done, access: access };
   if (navigator.webdriver || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) WP.locker.test = { ITEMS: ITEMS, EARNED: EARNED, PAINT: PAINT, GETAWAY: GETAWAY, OUTFIT: OUTFIT, ES: ES, worn: worn, wear: wear, owns: owns, open: openLocker, shut: shutLocker, go: go, dip: dip, career: career, get showing() { return show; }, get dressed() { return dressed; } };
   document.addEventListener('backroom:lang', function () { button(); tell(); if (root && !root.hidden) draw(); });
   document.addEventListener('backroom:cosmetics', function () { put(); });
+  document.addEventListener('backroom:wallet', function () { if (root && !root.hidden) draw(); });        // back from the shop with something new
+  document.addEventListener('gameshop:wear', function (e) {   // "Wear it" in the shop, just after a drop. (The wallet here may take a moment to hear of it.)
+    var it = e.detail && BY[e.detail.id]; if (!it) return; e.preventDefault();
+    var go = function () { if (!wear(it.slot, it)) return false; if (root && !root.hidden) again(); return true; }; if (!go()) setTimeout(go, 1500);
+  });
   access();
 })();

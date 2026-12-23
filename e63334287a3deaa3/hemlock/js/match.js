@@ -69,6 +69,7 @@
       c.reset(m.x, m.y, m.z, m.yaw);
       c.frozen = true; c.inp.yaw = m.yaw; c.slot = i;
       if (p.bot && p.owned) HK.AI.initBot(c, p.skill);
+      c.title = p.look && p.look.title || '';
       if (p.local) M.me = c;
       M.chars.push(c);
     });

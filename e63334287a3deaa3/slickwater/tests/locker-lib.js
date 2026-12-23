@@ -9,6 +9,7 @@ async function open(browser, opts) {
   p.on('pageerror', (e) => p.errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error' && !/ERR_|404|Failed to load/.test(m.text())) p.errs.push(m.text().slice(0, 900)); });
   if (o.seen) p.on('request', (r) => o.seen.push(r.url()));
   await p.route((u) => !u.href.startsWith(BASE), (r) => r.abort());
+  if (o.open) await p.addInitScript(() => { window.__gameshopOpen = true; });   // as if payments were open (../../gameshop.js)
   if (o.live) await p.route('**/shop/catalog/slickwater.js*', async (r) => { const a = await r.fetch(); r.fulfill({ response: a, body: (await a.text()).replace("game: 'slickwater',", "game: 'slickwater', live: true,") }); });
   await p.addInitScript((s) => { try { if (!localStorage.getItem('slickwater:preview')) { localStorage.setItem('slickwater:preview', '1'); for (const k in s) localStorage.setItem(k, typeof s[k] === 'string' ? s[k] : JSON.stringify(s[k])); } } catch (e) {} }, o.storage || {});
   await p.goto(GAME + '?test&manual&' + o.q, { waitUntil: 'load' }); await p.waitForFunction('window.__ready', null, { timeout: 60000 }); await p.waitForTimeout(300); return p;

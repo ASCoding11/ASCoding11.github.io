@@ -90,7 +90,8 @@ const valid=(slot,n)=>Number.isInteger(n)&&n>0&&n<=ITEMS[slot].length;
 // my own kit (only while this player may open the Seeker kit)
 let myKit=(()=>{const k=X.kitOf(X.store.get('kit',''));return k?k.map((n,i)=>valid(SLOTS[i],n)?n:0):[0,0,0,0]})();
 const wire=k=>k&&k.some(n=>n)?k.join('.'):'';
-const mine=()=>X.kitOn()?myKit:null;
+const can=(slot,n)=>!window.GameShop||GameShop.has(slot,n);   // while the shop is open, only what this player has won (../gameshop.js)
+const mine=()=>X.kitOn()?myKit.map((n,i)=>can(SLOTS[i],n)?n:0):null;
 // what a body wears: mine for me and the kit screen's model, what their node says for other players, nothing for bots
 function kitOfEnt(e){
   if(!e)return null;
@@ -552,7 +553,7 @@ function buildUI(){
   if(note)note.after(row);else{const c=document.querySelectorAll('#menu .card')[1];if(c)c.appendChild(row)}
   $('kitOpen').onclick=()=>{X.sfx('ui');openKit()};
   const sec=el('section','overlay',`<div class="khint">Drag to turn</div><div class="card kcard" role="dialog" aria-labelledby="kitTitle">
-    <div class="khead"><h2 id="kitTitle">Seeker kit</h2><span class="kbadge">Captains</span><button class="btn sm" type="button" id="kitDone">Done</button></div>
+    <div class="khead"><h2 id="kitTitle">Seeker kit</h2><span class="kbadge gs-cap">Captains</span><button class="btn sm" type="button" id="kitDone">Done</button></div>
     <p class="note ksub">Worn only while you seek. Hiders never wear any of it, so it can't give anyone away.</p>
     <div class="seg ktabs" role="tablist">${TABS.map(([k,n])=>`<button type="button" role="tab" data-k="${k}">${n}</button>`).join('')}</div>
     <div class="kbody"><div class="kgrid" id="kitGrid"></div><p class="note kdesc" id="kitDesc"></p><button class="btn sm teal kplay" type="button" id="kitPlay" hidden>Play it</button></div>
@@ -606,13 +607,13 @@ function renderThumb(geo,slot){
 }
 function renderTab(){
   const sec=$('kit');for(const b of sec.querySelectorAll('.ktabs button'))b.setAttribute('aria-pressed',String(b.dataset.k===UI.tab));
-  const slot=UI.tab,si=SLOTS.indexOf(slot),grid=$('kitGrid');grid.textContent='';
-  const tile=(n,name)=>{const b=el('button','ktile');b.type='button';b.setAttribute('aria-pressed',String(myKit[si]===n));
+  const slot=UI.tab,si=SLOTS.indexOf(slot),grid=$('kitGrid'),cur=can(slot,myKit[si])?myKit[si]:0;grid.textContent='';
+  const tile=(n,name)=>{const b=el('button','ktile');b.type='button';b.setAttribute('aria-pressed',String(cur===n));
     if(n){const im=new Image();im.alt='';im.src=tileThumb(slot,n);b.appendChild(im)}else b.appendChild(el('span','knone','–'));
     b.appendChild(el('span','',X.esc(name)));b.onclick=()=>{wear(slot,n);X.sfx('pick')};grid.appendChild(b)};
   tile(0,slot==='hat'||slot==='tool'?'None':'Off');
-  ITEMS[slot].forEach((it,i)=>tile(i+1,it[0]));
-  const cur=myKit[si],it=cur?ITEMS[slot][cur-1]:null;
+  ITEMS[slot].forEach((it,i)=>{if(can(slot,i+1))tile(i+1,it[0])});
+  const it=cur?ITEMS[slot][cur-1]:null;
   $('kitDesc').innerHTML=it?'<b>'+X.esc(it[0])+'</b>'+X.esc(it[3]):'<b>'+(slot==='hat'?'No hat':slot==='tool'?'The plain blaster':'Nothing extra')+'</b>'+(slot==='hat'?'Just the visor, as usual.':slot==='tool'?'Tagging works the same with every tool: it is only the look.':'Catching someone looks the same as always.');
   $('kitPlay').hidden=!(slot==='splash'||slot==='caught')||!cur;
 }

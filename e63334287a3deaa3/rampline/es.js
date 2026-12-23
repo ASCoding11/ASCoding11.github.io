@@ -128,7 +128,7 @@
     "Couldn't reach the game server. Boards and community tracks need a connection.": 'No se pudo conectar con el servidor del juego. Las tablas y las pistas de la comunidad necesitan conexión.',
     '"{n}" is hidden for you now. To tell us about it, use Tell us on the Back Room page and mention the track\'s name and author ({a}).': '"{n}" ya no se muestra para ti. Para avisarnos, usa Cuéntanos en la página del Back Room y menciona el nombre de la pista y su autor ({a}).',
     // captain's garage (garage.js; car, paint and wheel names that are just words are translated)
-    "Captain’s garage": 'Garaje de capitanes', 'Front': 'Frente', 'Cars': 'Autos', 'Paint': 'Pintura', 'Wheels': 'Ruedas', 'Tyre smoke': 'Humo de gomas', 'Horn': 'Bocina',
+    "Captain’s garage": 'Garaje de capitanes', 'Prize garage': 'Garaje de premios', 'Front': 'Frente', 'Cars': 'Autos', 'Paint': 'Pintura', 'Wheels': 'Ruedas', 'Tyre smoke': 'Humo de gomas', 'Horn': 'Bocina',
     'Garage car': 'Auto del garaje', 'The car’s own': 'El del auto', 'Garage colour': 'Color del garaje', 'Garage rims': 'Llantas del garaje', 'No horn': 'Sin bocina',
     'Pick one to hear it. While driving, press H (or the horn button on a touch screen).': 'Elige una para escucharla. Mientras manejas, toca H (o el botón de bocina en pantalla táctil).',
     'Hidden for now: only the site’s captains see this': 'Oculto por ahora: solo lo ven los capitanes del sitio', 'Extras on': 'Extras activados',

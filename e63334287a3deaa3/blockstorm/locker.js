@@ -80,9 +80,11 @@ function wireOf(k){if(!k)return '';const w=SLOTS.map(s=>((k[s]|0)>=1&&(k[s]|0)<=
 // ---------------- what this player wears ----------------
 const cat=()=>{const C=window.BackRoomCosmetics;return C&&C.gameItems?C:null};
 const FREE=()=>{const C=cat();return !(C&&C.on&&C.on())};
+const can=(slot,no)=>!window.GameShop||GameShop.has(slot,no);   // while the shop is open, only what this player has won (../gameshop.js)
+const ownOf=k=>{for(const s of SLOTS)if(k[s]&&!can(s,k[s]))k[s]=0;return k};
 function mine(){
   if(!X.on)return parse('');
-  if(FREE())return parse(String(store.get('kit','')));
+  if(FREE())return ownOf(parse(String(store.get('kit',''))));
   const e=cat().gameEquipped(GAME)||{},k=parse('');
   for(const s of SLOTS)if(e[s]&&e[s].no>=1&&e[s].no<=N[s])k[s]=e[s].no;
   return k;
@@ -90,7 +92,7 @@ function mine(){
 let myKit=parse(''),myWire='';
 function refreshMine(){const k=mine(),w=wireOf(k),ch=w!==myWire;myKit=k;myWire=w;if(ch){const p=X.player;if(p){dress(p);X.vmRefresh()}}}
 function wear(slot,no){
-  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot])return false;
+  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot]||!can(slot,no))return false;
   if(FREE()){const k=parse(String(store.get('kit','')));k[slot]=no;store.set('kit',wireOf(k)||'')}
   else{const C=cat(),it=no?C.gameItems(GAME,slot).find(i=>i.no===no):null;
     if(it){if(C.owned().items.indexOf(it.id)<0)return false;C.equip(it.id)}else C.unequip(GAME+':'+slot)}
@@ -357,7 +359,7 @@ function build(){
     TABS.map(t=>'<button type="button" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><button class="btn gray small kit-x" id="kitClose" type="button">Done</button></div>'+
     '<div class="kit-body"><div class="kit-pv"><div class="kit-stage"><canvas id="kitCv" width="256" height="256" aria-hidden="true"></canvas></div><p class="kit-info" id="kitInfo"></p></div>'+
     '<div class="kit-grid" id="kitGrid" role="group" aria-label="Items"></div></div>'+
-    '<p class="kit-note">Everything is free to wear while the Locker is captains only. Looks only: every fighter has the same hit box, and gun skins keep the rarity colour.</p></div>';
+    '<p class="kit-note gs-cap">Everything is free to wear while the Locker is captains only. Looks only: every fighter has the same hit box, and gun skins keep the rarity colour.</p></div>';
   document.body.appendChild(sec);
   $('#kitClose').addEventListener('click',close);
   sec.addEventListener('click',e=>{if(e.target===sec)close()});
@@ -368,7 +370,7 @@ function build(){
 // the Locker button, next to New look on the main menu (the menu is rebuilt often, so it is put back each time)
 function button(){
   const b0=$('#btnLook');if(!b0||$('#kitOpen'))return;
-  const b=document.createElement('button');b.className='btn yellow small';b.id='kitOpen';b.type='button';b.textContent='Locker';b.title='Outfits, hats and gun skins. Captains only for now.';
+  const b=document.createElement('button');b.className='btn yellow small';b.id='kitOpen';b.type='button';b.textContent='Locker';b.title='Outfits, hats and gun skins.';
   b.addEventListener('click',open);b0.insertAdjacentElement('afterend',b);
 }
 function info(slot,no){const it=no?items(slot).find(i=>i.no===no):null;const el=$('#kitInfo');el.textContent='';
@@ -376,7 +378,7 @@ function info(slot,no){const it=no?items(slot).find(i=>i.no===no):null;const el=
 function draw(){
   if(!ui)return;for(const b of $('#kitTabs').children)b.setAttribute('aria-pressed',String(b.dataset.t===tab));
   const grid=$('#kitGrid');grid.textContent='';const worn=myKit[tab]|0;
-  for(const it of [{no:0,name:'Plain',rarity:''}].concat(items(tab))){const b=document.createElement('button');b.type='button';b.className='kit-tile';b.setAttribute('aria-pressed',String(it.no===worn));b.title=it.desc?TX(it.desc):'';
+  for(const it of [{no:0,name:'Plain',rarity:''}].concat(items(tab).filter(i=>can(tab,i.no)))){const b=document.createElement('button');b.type='button';b.className='kit-tile';b.setAttribute('aria-pressed',String(it.no===worn));b.title=it.desc?TX(it.desc):'';
     const img=document.createElement('img');img.alt='';img.src=thumb(tab,it.no);const n=document.createElement('span');n.textContent=TX(it.name);b.append(img,n);
     if(it.rarity){const r=document.createElement('i');r.style.setProperty('--rc',RAR[it.rarity]);r.textContent=TX(it.rarity);b.append(r)}
     b.addEventListener('click',()=>{wear(tab,it.no);X.sUI();draw()});grid.appendChild(b)}

@@ -15,10 +15,11 @@
 - The items in `shop/catalog/` (below) stay off sale even after payments open, until each game's file is made live.
 
 **How the prices were picked:** since 23 December 2026, **about 40% below the real game that inspired each game** (an owner's decision: this is a small site, not a big game). From 17 December they were the real games' own prices; before that everything was about half of a big game's price, set by rarity alone.
-- That covers everything bought with emeralds: skins, accessories, game items, every pack made of them, chests, Golf Tour's XP packs, and the tycoon passes and products.
+- That covers everything bought with emeralds: drops (which are priced from the items in them), Golf Tour's XP packs, and the tycoon passes and products.
+- **No item is sold on its own** (owners' rule since 23 December 2026: nobody picks the look they get). The item prices below are list prices: they say what a look is worth, and set what the drops it is in cost. See [Drops](#drops).
 - The **emerald packs keep their dollar prices.** Everything is paid for with emeralds, so 40% fewer emeralds is already 40% less money. Cutting the emerald packs too would take the discount off twice (64%).
 - Each game has an entry in `PRICEBOOK` in `cosmetics.js`: the real game it is compared with, that game's premium currency, and for each kind of item (slot) what that game charges at our five rarities, in its own currency.
-- That amount is turned into dollars at the currency's smallest regular pack (table below), multiplied by 0.6, then snapped to the nearest price on a ladder of store prices ($0.29, $0.39, $0.49, $0.59, $0.99, $1.49, ... $19.99, $24.99, ... $49.99). The snapping means one item can be 20% to 60% cheaper than before; over all of them it comes to 41%, and over the packs 40%. Nothing costs less than $0.29 (35 mangos), because a duplicate pays back 28 mangos and that must stay below every price.
+- That amount is turned into dollars at the currency's smallest regular pack (table below), multiplied by 0.6, then snapped to the nearest price on a ladder of store prices ($0.29, $0.39, $0.49, $0.59, $0.99, $1.49, ... $19.99, $24.99, ... $49.99). The snapping means one item can be 20% to 60% cheaper than before; over all of them it comes to 41%. Nothing costs less than $0.29 (35 mangos).
 - Three numbers move everything: `PRICE_SCALE` in `cosmetics.js` and `SCALE` in `tycoon-shop.js` (both 0.6; 1 is real-game prices), and `CHEST_USD` in `cosmetics.js` for the chest. Change all three together.
 
 ## The currencies (`BENCH` in `cosmetics.js`)
@@ -81,7 +82,24 @@ Priced from the Roblox avatar shop, 40% off. Each cell is the price and what it 
 | aura | $0.59 (71 mangos) | $1.49 (11 em) | $2.49 (18 em) | $3.99 (28 em) | $6.99 (49 em) |
 | pet | $0.99 (7 em) | $2.49 (18 em) | $3.49 (25 em) | $4.99 (35 em) | $8.99 (64 em) |
 
-A chest is **$0.59 (71 mangos: 4 emeralds and 3 mangos)** for one random skin, and a skin you already own gives back 28 mangos (40% of a chest). Until 23 December 2026 it was $0.99 (7 emeralds) and 48 mangos.
+## Drops
+
+Every look comes out of a drop, by chance: common 60%, uncommon 20%, rare 12.5%, epic 5%, legendary 2.5%, and every item of a rarity is equally likely (when a drop has no item of some rarity, the others share its odds).
+
+- The **Skin Chest** is **$0.59 (71 mangos: 4 emeralds and 3 mangos)** for one of the 100 skins (`CHEST_USD`; $0.99 until 23 December 2026).
+- **Every other drop** costs a fifth (`DROP_SHARE` in `cosmetics.js`) of what its average roll is worth at list price, snapped to a store price. An average roll is weighted by the odds, so rare things count as rarely as they come.
+- **An item you already own** pays back 40% of the drop's price (`REFUND_SHARE`), so opening drops can never make mangos.
+- Five or ten at a time cost five or ten times as much. No discount.
+
+| Price | Drops |
+| --- | --- |
+| $0.29 (35 mangos) | Accessory Chest; the whole-game drops of every game but the four below; most kinds (decals, trails, hats, liveries, helmets...) |
+| $0.39 (47 mangos) | Boostball goal explosions; Tumble Trials patterns, hats, faces and dances; Props vs Hunters outfits; Battle Royale emotes; Backrooms eliminations and celebrations |
+| $0.49 (59 mangos) | Tumble Trials (all); gun skins in Battle Royale and Backrooms |
+| $0.59 (71 mangos) | Skin Chest; Rumble Karts, Battle Royale and Backrooms (all); Rumble Karts karts; Battle Royale glider trails |
+| $0.99 (7 em) | Rumble Karts drivers; Tumble Trials costumes; Battle Royale outfits, gliders and pickaxes; Backrooms outfits |
+
+**One reroll a month**, free: a drop opened in the last 30 days goes back and is rolled again, once, and it can't give the same item. It is never saved up. (`README.md`, Drops, has the rules.)
 
 Before (until 17 December 2026) every skin, accessory and game item cost the same by rarity: $0.49 / $0.99 / $2.99 / $4.99 / $7.99.
 
@@ -174,7 +192,7 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | WWII: Ironwing (`ironwing`) | War Thunder | eagles | 4 | 0 | 30 | $0.39 | $4.99 |
 | Yardstick (`yardstick`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.29 | $1.99 |
 
-75 games: 1766 game items on sale (when payments open), 4121 not on sale yet. Packs cost the sum of their items.
+75 games: 1766 game items on sale (when payments open), 4121 not on sale yet. All of them can only be won, in drops.
 
 ## Items not on sale yet (`shop/catalog/`)
 
@@ -298,9 +316,9 @@ These are already in dollars, and the December 2026 price changes left them alon
 There are two ways. A change made on the admin page wins over the code until it's removed there.
 
 **Live, on the admin page's Pricing tab** (`d06440218d1813a3/pricing.js`; the admin page in `README.md` has the details). No new version of the site is needed.
-- It shows every price: the scale, each currency's smallest pack, every game's rows (five amounts in that game's own currency), every item, Golf Tour's XP packs, every tycoon pass and product, and what each pack comes to.
+- It shows every price: the scale, each currency's smallest pack, every game's rows (five amounts in that game's own currency), every item, Golf Tour's XP packs, every tycoon pass and product, and what each drop comes to.
 - It changes any of those. An item or product gets a store price ($0.29 to $49.99); a tycoon pass or product gets any price from $0.01 to $200, in whole cents.
-- It can't change the chest, the duplicate refund or the emerald packs (Stripe's prices); those stay in the code.
+- A drop can't be given a price of its own: it follows its items. It can't change the Skin Chest, the duplicate refund or the emerald packs (Stripe's prices); those stay in the code.
 - **Save** signs the list of changes with the admin key. The server (`functions/_prices.js`) checks it and keeps it in Firestore `prices/live`, and every save in `prices_log`, which the tab's History lists (Load brings one back).
 - The wallet charges the new prices within 15 seconds, and the shop, lockers and tycoon games show them, because they come with every wallet state.
 - A purchase sends the price the page showed, and the server never charges more than that. If the price went up, the server refuses ("The price just changed"), and the page then shows the new price.
@@ -309,6 +327,6 @@ There are two ways. A change made on the admin page wins over the code until it'
 **In the code** (a new version of the site):
 
 1. Change the row: a game's slot in `PRICEBOOK` (or `BENCH` for a currency, `PRICE_SCALE` for everything) in `cosmetics.js`; a game that only has back-end items keeps its rows in its own `shop/catalog/<game>.js` (`prices`), and its products there too (`products`: Golf Tour's XP packs); a tycoon item's `rbx` (or `SCALE`) in `tycoon-shop.js`; `CHEST_USD` for the chest.
-2. Run `node e63334287a3deaa3/shop/tools/server-data.js`. It refuses an item priced at or under the 28-mango duplicate refund, a pack that isn't the sum of its items, and anything else that would let mangos be made.
+2. Run `node e63334287a3deaa3/shop/tools/server-data.js`. It refuses a price that isn't a store price, a drop that costs no more than its duplicates could pay back, and anything else that would let mangos be made.
 3. Commit `functions/_catalog.js` too. The server only charges what that file lists.
 4. If the admin page has a change in force for that price, it still wins: the Pricing tab's "Not the code's price" filter lists every price the admin page changes.
