@@ -216,4 +216,30 @@
   S('dSwitch', { kind: 1, bay: 4.4, fh: 7.9, w: 0.75, h: 7.8, sill: 0.05, n: 1, dep: 0.4, px: 1, py: 2, fr: 0.03, tex: 'stucco', wall: '#c1b7a4', mu: '#5d5a53', gl: '#7d8589', bl: 0, lit: 0.5, e: 1.4, f0: 0.1 });
   L.town('pearl375', { local: false, near: 0, high: 110, shell: function (k) { k.mass('pearl375', { s: 'dSwitch', to: 159.3, w: { t: 5 }, lip: 'dSwitch' }); k.prism(L.grow(L.wound(D.pearl375.l[0][2]), 0.06), 118, 134, 'dGlass', { e: 0 }); } });   // 1975, a telephone exchange nobody loved; its middle floors were opened up with glass in 2016
   L.town('south252', { local: false, near: 0, high: 130, shell: function (k) { k.mass('south252', { s: 'dGlass', base: [9, 'dLobby', { fl: 1 }, false], lip: 'dSilver', lipH: 2 }); } });   // 2019: 244 m of blue glass, alone by the Manhattan Bridge
+
+  // ------------------------------------------------------------------ between the famous ones: what makes a street itself
+  L.add('stapleBridge', {   // the little iron bridge over Staple Street (1907), by which a hospital reached its laundry and stables
+    x: 375.5, z: 4840, near: 120, local: true, shell: function (k) {
+      k.at(375.5, 4840, 2.807); k.flood = ['#ffe3b8', 0.4, 0.5, 8, 14]; k.box(0, 0, 6.6, 2.9, 8.9, 9.3, 'dIron', { plain: true, under: true }); k.box(0, 0, 6.6, 2.6, 9.3, 10.4, 'dIron', { plain: true }); k.box(0, 0, 6.6, 2.5, 10.4, 12.3, 'dRail', { plain: true });
+      [1, -1].forEach(function (q) { for (var i = 0; i < 4; i++) { var x = (i - 1.5) * 1.55, a = [[x - 0.62, 10.5, q * 1.29], [x + 0.62, 10.5, q * 1.29], [x + 0.62, 12.2, q * 1.29], [x - 0.62, 12.2, q * 1.29]]; if (q < 0) a = [a[1], a[0], a[3], a[2]]; k.quad(a[0], a[1], a[2], a[3], 'sash'); } k.box(0, q * 1.3, 6.6, 0.16, 12.25, 12.6, 'dIron', { plain: true }); k.tube([[-3.2, 7.4, q * 1.3], [-2.1, 8.5, q * 1.3], [0, 8.95, q * 1.3], [2.1, 8.5, q * 1.3], [3.2, 7.4, q * 1.3]], 0.13, 5, 'dIron'); });
+      k.gable(-3.3, 3.3, -1.45, 1.45, 12.5, 13.6, 'slate', 'dIron', 0.15); k.flood = null;
+    }
+  });
+  S('dLantern', { kind: 4, tex: 'stucco', wall: '#ff5a36', sp: '#c02a1e', glow: 0.8 });
+  // strings of lanterns: [x, z, heading in degrees, to the wall on the left, on the right]; upright signs hang from the same walls
+  var CHINA = { mott: [[1309, 4459, 356, 7.4, 8.2], [1307, 4429, 356, 7.3, 8.1], [1305, 4389, 356, 7.5, 7.4], [1313, 4514, 356, 7.5, 7.8], [1314, 4534, 356, 7, 8.1], [1315, 4554, 356, 6.6, 8.4], [1317, 4574, 356, 7.1, 7.7], [1318, 4594, 356, 6.7, 8], [1320, 4614, 356, 7.7, 7.4], [1322, 4651, 355, 7, 7.7], [1324, 4671, 355, 6.8, 7.2], [1326, 4691, 355, 6.7, 6.7]],
+    pell: [[1348, 4739, 325, 7.5, 6.4], [1366, 4766, 324, 6.5, 7.9], [1378, 4782, 324, 6.8, 7.7], [1390, 4798, 324, 7.1, 7.5], [1402, 4814, 324, 8.2, 7.4], [1345, 4707, 256, 4.7, 3.9], [1359, 4703, 256, 5.4, 3.3], [1374, 4699, 256, 5.8, 3], [1388, 4696, 256, 5.4, 3.4], [1414, 4690, 257, 5.3, 3.7], [1429, 4686, 257, 5.6, 3.4], [1443, 4683, 257, 5.2, 3.8], [1458, 4679, 257, 5.6, 3.5], [1403, 4711, 164, 3.4, 3.4], [1407, 4725, 158, 3.4, 3.4], [1427, 4738, 92, 4.2, 4.2], [1449, 4744, 112, 4.4, 4.4]] };
+  function chinatown(id, x, z, list, seed) {
+    L.add(id, { x: x, z: z, near: 170, local: true, shell: function () {}, detail: function (k) {
+      var r = RP.M.rng(seed), WORD = ['茶', '大中', '米', '金玉', '天天', '玉', '大', '中天', '金'], INK = [['dRedS', 'gold'], ['dPaintC', 'dRedS'], ['dJade', 'dSnow'], ['dSnow', 'dRedS']];
+      list.forEach(function (c, n) {
+        var a = c[2] * PI / 180, yaw = Math.atan2(Math.sin(a), -Math.cos(a)), l = -c[3], e = c[4], w = e - l, m = Math.max(3, Math.round(w / 2.6)), i, P = [], h = 7.4 + (n % 3) * 0.5; k.at(c[0], c[1], yaw); // looking along the street from here, +x is the left hand: turn the two round
+        l = -c[4]; e = c[3]; for (i = 0; i <= 8; i++) { var t = i / 8; P.push([l + w * t, h - 4 * 0.9 * t * (1 - t), 0]); } k.tube(P, 0.018, 3, 'dRail');
+        for (i = 0; i < m; i++) { t = (i + 0.5) / m; var x = l + w * t, y = h - 3.6 * t * (1 - t); k.lathe(x, 0, [[0.1, y - 0.72], [0.3, y - 0.6], [0.36, y - 0.4], [0.3, y - 0.2], [0.1, y - 0.08]], 8, i % 4 === 3 ? 'dPaintC' : 'dLantern'); k.box(x, 0, 0.2, 0.2, y - 0.78, y - 0.7, 'gold', { plain: true }); k.box(x, 0, 0.04, 0.04, y - 1.1, y - 0.78, 'gold', { plain: true }); }
+        [[e, -1], [l, 1]].forEach(function (s) { if (r() < 0.25) return; var word = WORD[Math.floor(r() * WORD.length)], ink = INK[Math.floor(r() * INK.length)], u = 0.95, H = word.length * 1.25 + 0.4, y0 = 4.4 + r() * 1.2, o = 2.5 + r() * 4, X = s[0] + s[1] * 0.95; k.at(c[0], c[1], yaw); k.box(X, o, 1.35, 0.22, y0, y0 + H, ink[0], { plain: true, under: true }); [0.2, H - 0.2].forEach(function (d) { k.box(X - s[1] * 0.8, o, 0.5, 0.07, y0 + d - 0.04, y0 + d + 0.04, 'dRail', { plain: true }); });
+          for (var j = 0; j < word.length; j++) { var Y = y0 + H - 0.2 - (j + 1) * 1.25 + 0.15; k.at(c[0], c[1], yaw); k.letters(word[j], X, Y, o + 0.125, u, ink[1], { r: 0.34 }); k.at(c[0], c[1], yaw + PI); k.letters(word[j], -X, Y, -o + 0.125, u, ink[1], { r: 0.34 }); } });
+      });
+    } });
+  }
+  chinatown('chinaMott', 1315, 4560, CHINA.mott, 88); chinatown('chinaPell', 1395, 4735, CHINA.pell, 89);
 })();

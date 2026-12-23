@@ -757,5 +757,49 @@
 220,
 -6
 ]
+},
+{
+"area": "downtown",
+"name": "Staple Street bridge",
+"at": [
+384,
+2,
+4866,
+340,
+14
+]
+},
+{
+"area": "downtown",
+"name": "Mott Street lanterns",
+"at": [
+1322,
+2,
+4655,
+356,
+8
+]
+},
+{
+"area": "downtown",
+"name": "Doyers Street, the bend",
+"at": [
+1400,
+2,
+4702,
+164,
+8
+]
+},
+{
+"area": "downtown",
+"name": "Pell Street",
+"at": [
+1468,
+2,
+4677,
+257,
+10
+]
 }
 ]
