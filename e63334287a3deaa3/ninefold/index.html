@@ -46,6 +46,7 @@
 })();
 </script>
 <script src="/e63334287a3deaa3/stats.js" data-game="ninefold" data-board-in="#lbHold" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="ninefold" data-name="Sudoku" data-after="#lbBtn" data-icon defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Sudoku: the daily sudoku (folder ninefold/, its name until December 2026), in the home page's look.
    Style brief
@@ -124,6 +125,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .back svg.i{width:17px;height:17px}
 .ico{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;flex:none;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-2);cursor:pointer}
 .ico:hover{color:var(--ink);border-color:var(--ink-3)}
+@media (max-width:430px){#top:has(#gameShopBtn) .back span{display:none}#top:has(#gameShopBtn) .back{padding:0 9px 0 8px}}   /* room for the name beside the Shop button */
 @media (max-width:380px){#top{gap:6px}#top h1{font-size:20px}.ico{width:35px;height:35px}.back{padding-right:10px}}
 
 /* ---------- the page: the rows, the board and the controls ---------- */

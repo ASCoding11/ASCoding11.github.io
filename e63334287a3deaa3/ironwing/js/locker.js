@@ -11,7 +11,8 @@
    the damage trail is never mistaken for them.
 
    SOLD AND EARNED. Sold looks are the items of ../shop/catalog/ironwing.js (same ids; tests/locker.mjs compares them) and
-   their price comes from the price book. Earned looks are listed only here: each reads the campaign's own save
+   the shop decides what they cost. They come out of the game's drops: the locker says
+   the chance and its button opens the shop over the game (../gameshop.js); nothing is sold here. Earned looks are listed only here: each reads the campaign's own save
    (IW.save.missions: done, medal, diff), so there is nothing extra to count, and they are never sold.
    Who may wear what (may(), below): an earned look once it is earned; a sold look once the shop is open and it is owned;
    and while the shop is shut a captain wears anything. A worn look that may not be worn draws as the plain aircraft.
@@ -113,7 +114,7 @@
   const C = () => window.BackRoomCosmetics, WL = () => window.BackRoomWallet;
   const item = L => shopKnown && C() ? C().catalogItems('ironwing').find(i => i.id === L.id) || null : null;
   const shopOpen = () => { const B = shopKnown && C() && C().BACKEND.ironwing; return !!(B && B.live && C().on()); };
-  const owned = L => shopOpen() && C().owned().items.indexOf(L.id) >= 0;
+  const owned = L => shopOpen() && !!(window.GameShop && GameShop.OPEN && GameShop.can(L.id) || C().owned().items.indexOf(L.id) >= 0);   // (GameShop.can: just won in the shop, while the wallet here is still catching up)
   function may(L) {      // may this player wear it?
     if (L.earn) return earned(L) || IW.lockerPass();
     if (!shopKnown) return false;      // not known yet: the plain aircraft until the shop's files have answered
@@ -485,7 +486,7 @@
   #lkAct{margin-top:6px;padding-top:6px}#lkAct>*+*{margin-top:4px}#lkAct h3{font-size:16px}#lkAct p,#lkAct a{font-size:14px;line-height:1.15}#lkAct .btn{font-size:15px;padding:4px 12px;min-height:36px}#lkKind{left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px))}#lkKind .btn{padding:4px 10px;font-size:14px;min-height:38px}#lkHint{left:calc(12px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));font-size:13px}}
 @media (orientation:portrait){#lkPanel{left:0;right:0;top:auto;bottom:0;width:auto;height:56%;border-width:1px 0 0;padding:12px calc(14px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}#lkKind{left:12px;bottom:calc(56% + 10px)}#lkKind .btn{padding:5px 12px;font-size:15px}#lkHint{left:14px}}`;
   const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-  let built = false, tab = 'camo', sel = null, step2 = null, busy = false, msg = '', cam = null, yaw = 0, tilt = 0, back = 'title', lastMood = null;
+  let built = false, tab = 'camo', sel = null, cam = null, yaw = 0, tilt = 0, back = 'title', lastMood = null;
   function build() {
     if (built) return; built = true;
     const st = mk('style'); st.id = 'lkCss'; st.textContent = css; document.head.appendChild(st);
@@ -517,24 +518,24 @@
   function open(from, id) {
     if (!IW.lockerOn() || UI.cur === 'locker') return; build(); back = from === 'title' ? 'title' : 'campaign';
     if (IW.state() !== 'menu') IW.app.toMenu();
-    tryOn = {}; sel = null; step2 = null; msg = ''; hideHero();
+    tryOn = {}; sel = null; hideHero();
     W.setMood('morning', { clouds: { cover: 0.3 } }); show('fighter', true); UI.show('locker');
     pick(id && BY[id] ? BY[id].slot : 'camo', id); loadShop(); $('lkHint').textContent = IW.touch ? 'Drag to turn it' : 'Drag to turn it, or use the arrow keys';
     $('lkTabs').querySelector('[aria-selected=true]').focus({ preventScroll: true });
   }
   function close() {
-    if (UI.cur !== 'locker') return; tryOn = {}; step2 = null; P.create('fighter'); P.model.root.visible = false; apply(); trail.clear();
+    if (UI.cur !== 'locker') return; tryOn = {}; P.create('fighter'); P.model.root.visible = false; apply(); trail.clear();
     W.camera.fov = IW.TUNING.cam.fov; W.camera.updateProjectionMatrix(); W.setMood('sunset'); UI.show(back); const b = $('mLocker'); if (back === 'title' && b) b.focus({ preventScroll: true });
   }
   function show(kind) { P.create(kind); P.model.root.visible = true; if (P.model.reset) P.model.reset(); apply(); trail.clear(); if (built) $('locker').querySelectorAll('[data-k]').forEach(b => { b.classList.toggle('sel', b.dataset.k === P.kind); b.setAttribute('aria-pressed', b.dataset.k === P.kind); }); }
   IW.on('aircraft', () => apply());
-  IW.on('escape', () => { if (UI.cur !== 'locker') return; if (step2) { step2 = null; renderAct(); focusAct(); } else close(); });
+  IW.on('escape', () => { if (UI.cur !== 'locker') return; close(); });
 
   /* how each part is looked at: at (the point on the aircraft to centre on), size (metres that must fit, across and up), turn
      (the aircraft's heading against the camera's, radians: 0 is from behind) and rise (the camera's height angle) */
   const VIEW = { camo: { at: [0, 0, 0], size: [11.4, 6.4], turn: 2.45, rise: 0.5 }, decal: { size: [5.4, 3.1], turn: 1.95, rise: 0.12 }, badge: { size: [8.6, 5.2], turn: 0.5, rise: 0.85 }, smoke: { at: [0, 0, -4.5], size: [13.5, 7.5], turn: 0.5, rise: 0.34 } };
   function pick(slot, id) {
-    if (tab !== slot || !sel) { yaw = 0; tilt = 0; } tab = slot; step2 = null; msg = ''; tryOn = {}; const worn = wear[slot] && may(BY[wear[slot]]) ? wear[slot] : '';
+    if (tab !== slot || !sel) { yaw = 0; tilt = 0; } tab = slot; tryOn = {}; const worn = wear[slot] && may(BY[wear[slot]]) ? wear[slot] : '';
     sel = id || worn || 'none'; if (id) tryOn[slot] = id; apply(); render(); const b = $('lkList').querySelector('[aria-pressed=true]'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest' });
   }
   function stageView(dt) {      // called for every frame of the menu (js/main.js): true while the Locker holds the camera
@@ -595,14 +596,14 @@
   // ---- the list
   const tag = L => {
     if (L.earn) return earned(L) ? 'Earned' : IW.t('Earn it') + (total(L) > 1 ? ' · ' + L.earn.got() + '/' + total(L) : '');
-    const it = item(L); if (!it) return shopP ? '…' : ''; return owned(L) ? 'Owned' : money(C().itemPrice(it));
+    const it = item(L); if (!it) return shopP ? '…' : ''; const o = shopOpen() && C().odds(L.id); return owned(L) ? 'Owned' : o ? o.pct + '%' : 'In drops';
   };
   function render() {
     if (!built) return; const S = SLOTS.find(s => s.id === tab), T = $('lkList'), y = T.scrollTop, had = T.contains(document.activeElement) && document.activeElement.dataset.id;
     for (const b of $('lkTabs').children) { const a = b.dataset.t === tab; b.setAttribute('aria-selected', a); b.tabIndex = a ? 0 : -1; }
     T.setAttribute('aria-label', S.name); T.textContent = ''; const worn = wear[tab] && may(BY[wear[tab]]) ? wear[tab] : 'none';
     const add = (L) => { const id = L ? L.id : 'none', b = mk('button', 'lk'); b.dataset.id = id; b.setAttribute('aria-pressed', id === sel); b.appendChild(thumb(L, tab)); b.appendChild(mk('b', '', L ? L.name : S.plain)); b.appendChild(mk('small', '', L ? tag(L) : 'Standard')); if (id === worn) b.appendChild(mk('span', 'on', 'Worn'));
-      b.onclick = () => { IW.audio.click(); sel = id; step2 = null; msg = ''; tryOn = {}; tryOn[tab] = L ? id : ''; apply(); for (const x of T.querySelectorAll('.lk')) x.setAttribute('aria-pressed', x.dataset.id === sel); renderAct(); }; T.appendChild(b); };
+      b.onclick = () => { IW.audio.click(); sel = id; tryOn = {}; tryOn[tab] = L ? id : ''; apply(); for (const x of T.querySelectorAll('.lk')) x.setAttribute('aria-pressed', x.dataset.id === sel); renderAct(); }; T.appendChild(b); };
     add(null); LOOKS.filter(L => L.slot === tab && !L.earn).forEach(add); T.appendChild(mk('div', 'gh', 'Earned by flying')); LOOKS.filter(L => L.slot === tab && L.earn).forEach(add);
     T.scrollTop = y; if (had) { const b = [...T.children].find(x => x.dataset.id === had); if (b) b.focus({ preventScroll: true }); }
     renderAct();
@@ -611,32 +612,17 @@
   function renderAct() {
     const B = $('lkAct'), S = SLOTS.find(s => s.id === tab), L = BY[sel]; B.textContent = ''; const p = (t, c) => B.appendChild(mk('p', c, t)), row = mk('div', 'row');
     const btn = (t, c, f, to) => { const b = mk('button', 'btn ' + (c || ''), t); b.onclick = () => { IW.audio.click(); f(); }; (to || row).appendChild(b); return b; };
-    const worn = wear[tab] && may(BY[wear[tab]]) ? wear[tab] : '', it = L && !L.earn && item(L), price = it ? C().itemPrice(it) : 0;
-    if (step2 && L && it) {      // the second step of buying: what, how much, what you have; two equal buttons
-      B.appendChild(mk('h3', '', IW.t('Buy {look}?', { look: IW.t(L.name) }))); p(IW.t('Price: {price}. You have {n}.', { price: money(price), n: money() }), 'how'); if (msg) p(msg, 'how');
-      const two = mk('div', 'two'), t0 = performance.now(); btn('Cancel', '', () => { if (busy) return; step2 = null; msg = ''; renderAct(); focusAct(); }, two).id = 'lkNo';
-      const y = btn('Buy', '', () => { if (!busy && performance.now() - t0 > 450) buy(L); }, two); y.id = 'lkYes'; y.disabled = busy; B.appendChild(two); return;
-    }
+    const worn = wear[tab] && may(BY[wear[tab]]) ? wear[tab] : '', it = L && !L.earn && item(L), od = it && shopOpen() ? C().odds(L.id) : null;
     B.appendChild(row); B.appendChild(mk('h3', '', L ? L.name : S.plain)); p(L ? IW.t(L.say) + (S.seen ? ' ' + IW.t(S.seen) : '') : S.say);
     if (L && L.earn) { const n = total(L), g = Math.min(n, L.earn.got()); p(IW.t('How to earn it: {how}', { how: IW.t(L.earn.how) }) + (g >= n ? ' ' + IW.t('Done.') : n > 1 ? ' ' + IW.t('{n} of {m}', { n: g, m: n }) + '.' : ''), 'how'); if (n > 1 && g < n) { const b = mk('div'); b.id = 'lkBar'; const i = mk('i'); i.style.width = g / n * 100 + '%'; b.appendChild(i); b.setAttribute('role', 'img'); b.setAttribute('aria-label', IW.t('{n} of {m}', { n: g, m: n })); B.appendChild(b); } }
-    if (it && !owned(L)) p(shopOpen() ? 'You are trying it on. It is yours to fly once you own it.' : IW.t('{price}. Not on sale yet.', { price: money(price) }), 'how');
-    if (msg) p(msg, 'how');
+    if (it && !owned(L)) p(od ? IW.t('{p}% chance in {drop}, {n} to open.', { p: od.pct, drop: od.name, n: money(od.price) }) : 'Not on sale yet.', 'how');
     if (!L) { if (worn) btn('Wear', 'cta', () => put('')); } else if (worn === L.id) btn(IW.t('Take off{x}', { x: '' }), '', () => put(''));   /* (its own Spanish: the order 'Take off' is another verb) */ else if (may(L)) btn('Wear', 'cta', () => put(L.id));
-    else if (it && shopOpen()) {
-      const w = WL(), free = w.unlimited && w.unlimited();
-      if (!free && w.balance() < price) { p(IW.t('You have {n}.', { n: money() })); const a = mk('a', '', 'Open the shop'); a.href = SHOP; B.appendChild(a); } else btn(IW.t('Buy · {price}', { price: money(price) }), 'cta', () => { step2 = L.id; msg = ''; renderAct(); $('lkNo').focus({ preventScroll: true }); });
-    }
+    else if (od && window.GameShop && GameShop.on()) btn('Open the shop', 'cta', () => GameShop.open('game')).id = 'lkShop';
     if (!row.children.length) row.remove();
   }
-  function put(id) { if (id && !(BY[id] && may(BY[id]))) return false; if (id) wear[BY[id].slot] = id; else delete wear[tab]; store(); tryOn = {}; sel = id || 'none'; msg = ''; apply(); render(); if (UI.cur === 'locker') focusAct(); return true; }
-  function buy(L) {
-    busy = true; msg = 'Buying…'; renderAct();
-    Promise.resolve(C().buy('item:' + L.id)).catch(() => ({ ok: false })).then(r => {
-      busy = false; step2 = null; if (r && r.ok) { tab = L.slot; put(L.id); msg = 'It is yours, and you are wearing it.'; renderAct(); return; }
-      msg = r && r.message || (r && r.reason === 'funds' ? 'You do not have enough emeralds for it.' : r && r.reason === 'signin' ? 'Sign in on the shop page to buy it.' : 'That did not go through. Nothing was spent.'); renderAct();
-    });
-  }
-  for (const e of ['backroom:wallet', 'backroom:prices', 'backroom:cosmetics']) document.addEventListener(e, () => { if (!shopKnown) return; apply(); if (UI.cur === 'locker' && !busy) render(); });
+  function put(id) { if (id && !(BY[id] && may(BY[id]))) return false; if (id) wear[BY[id].slot] = id; else delete wear[tab]; store(); tryOn = {}; sel = id || 'none'; apply(); render(); if (UI.cur === 'locker') focusAct(); return true; }
+  for (const e of ['backroom:wallet', 'backroom:prices', 'backroom:cosmetics']) document.addEventListener(e, () => { if (!shopKnown) return; apply(); if (UI.cur === 'locker') render(); });
+  document.addEventListener('gameshop:wear', e => { const L = e.detail && BY[e.detail.id]; if (L) { e.preventDefault(); tab = L.slot; const go = () => put(L.id); if (!go()) setTimeout(go, 1500); } });       // (the wallet here may take a moment to hear of it)
   addEventListener('storage', e => { if (e.key === KEY) { wear = IW.lockerOn() ? read() : {}; apply(); if (UI.cur === 'locker') render(); } });
 
   // ================================================================ after a mission: one quiet line on the results, at most once a session

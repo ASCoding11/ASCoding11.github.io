@@ -842,7 +842,10 @@
     // reach(): the height the rewards are checked against here (every reward for a captain); lvl stays the real one, for
     // the "New in your Gear" line when a height is really reached.
     function reach() { return capt() ? Infinity : X.best.h; }
-    var access = false, mine = clean(X.store.get('gear', null), reach()), lvl = earned(X.best.h);
+    var SHOP = { s: 'skin', p: 'pack', x: 'scream', t: 'trail' };   // these slots' names in ../cosmetics.js (a height reward is earned, never won)
+    function can(k, n) { return !SHOP[k] || !window.GameShop || window.GameShop.has(SHOP[k], n); }   // while the shop is open, only what this player has won (../gameshop.js)
+    function load() { var L = clean(X.store.get('gear', null), reach()); KEYS.forEach(function (k) { if (!can(k, L[k])) L[k] = 0; }); return L; }
+    var access = false, mine = load(), lvl = earned(X.best.h);
     function myLook() { return access ? mine : null; }
     function apply() { dress(X.myAv, access ? mine : null); if (X.changed) X.changed(); }
     function save() { X.store.set('gear', { s: mine.s, p: mine.p, r: mine.r, x: mine.x, t: mine.t }); }
@@ -980,7 +983,7 @@
       if (ui) return;
       var st = el('style'); st.id = 'gearCss'; st.textContent = CSS; document.head.appendChild(st);
       var sec = el('section'); sec.id = 'gear'; sec.hidden = true; sec.setAttribute('aria-label', 'Gear');
-      sec.setAttribute('aria-label', TX('Gear')); sec.innerHTML = '<div class="ghint">Drag to turn</div><div class="gp card" role="dialog" aria-label="Gear"><div class="gh"><h2>Gear</h2><span class="gcap">Captains only</span></div><div class="seg gtabs" role="tablist"></div><div class="gscroll"></div><p class="gdesc"></p><div class="gfoot"><button class="btn go" type="button" data-done>Done</button></div></div>';
+      sec.setAttribute('aria-label', TX('Gear')); sec.innerHTML = '<div class="ghint">Drag to turn</div><div class="gp card" role="dialog" aria-label="Gear"><div class="gh"><h2>Gear</h2><span class="gcap gs-cap">Captains only</span></div><div class="seg gtabs" role="tablist"></div><div class="gscroll"></div><p class="gdesc"></p><div class="gfoot"><button class="btn go" type="button" data-done>Done</button></div></div>';
       X.$('app').appendChild(sec);
       var tabs = sec.querySelector('.gtabs');
       TABS.forEach(function (t) { var b = el('button', '', t[1]); b.type = 'button'; b.dataset.tab = t[0]; b.setAttribute('role', 'tab'); tabs.appendChild(b); });
@@ -1020,6 +1023,7 @@
     }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function tile(k, n, label, lock) {
+      if (!can(k, n)) return document.createDocumentFragment();
       var b = el('button', 'gt' + (lock ? ' lock' : '')); b.type = 'button'; b.dataset.k = k; b.dataset.n = n; b.setAttribute('aria-pressed', String(mine[k] === n));
       var c = thumb(k, n); b.appendChild(c); b.appendChild(document.createTextNode(label));
       if (lock) b.appendChild(el('span', 'lk', lock));
@@ -1036,6 +1040,7 @@
         g = grid('Adventurers'); for (i = 1; i <= ADVENTURERS; i++) g.appendChild(tile('s', i, NAMES.skin[i]));
         g = grid('Silly'); for (i = ADVENTURERS + 1; i <= 22; i++) g.appendChild(tile('s', i, NAMES.skin[i]));
         GROUPS2.forEach(function (G2) { g = grid(G2[0]); for (i = G2[1]; i <= Math.min(G2[2], MAX.s); i++) g.appendChild(tile('s', i, NAMES.skin[i])); });
+        Array.prototype.forEach.call(S.querySelectorAll('.ggrid'), function (e) { if (!e.firstChild) { S.removeChild(e.previousSibling); S.removeChild(e); } });   // a group with nothing in it (see can)
         showDesc('skin', mine.s);
       } else if (ui.tab === 'pack') {
         g = grid(''); for (i = 0; i <= MAX.p; i++) g.appendChild(tile('p', i, NAMES.pack[i]));
@@ -1137,12 +1142,12 @@
 
     // The owner perks switch (captains.js perks('updraft')): a reward worn only as a captain comes off when it's switched
     // off and back on when it's switched on again (the saved choice isn't changed).
-    try { var C = window.BackRoomCaptains; if (C && C.onPerks) C.onPerks(function (g) { if (g !== 'updraft' || !access) return; mine = clean(X.store.get('gear', null), reach()); apply(); if (ui && !ui.sec.hidden) render(); }); } catch (e) {}
+    try { var C = window.BackRoomCaptains; if (C && C.onPerks) C.onPerks(function (g) { if (g !== 'updraft' || !access) return; mine = load(); apply(); if (ui && !ui.sec.hidden) render(); }); } catch (e) {}
     function setAccess(on) {
       on = !!on;
-      if (on === access) { if (on) addButtons(); return; }
+      if (on === access) { if (on) { var was = code(mine); mine = load(); addButtons(); if (code(mine) !== was) apply(); if (ui && !ui.sec.hidden) render(); } return; }
       access = on;
-      if (on) { mine = clean(X.store.get('gear', null), reach()); lvl = earned(X.best.h); addButtons(); }
+      if (on) { mine = load(); lvl = earned(X.best.h); addButtons(); }
       else removeUI();
       apply();
     }
