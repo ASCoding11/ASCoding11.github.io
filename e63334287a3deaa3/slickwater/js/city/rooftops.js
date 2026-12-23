@@ -98,13 +98,13 @@
     // its exact height: of the cell in the middle
     var hy = t.h[Math.floor(R.z - t.z0) * 256 + Math.floor(R.x - t.x0)] / 64, f = new Roof(t, R.x, R.z, hy, yaw, R.w - 1.8, R.d - 1.8, hy - C.floor(x, z), m), i, r = Math.hypot(R.w, R.d) / 2 + 3; if (hy < 4) return;
     for (i = 0; i < o.P.length; i += 4) { var dx = o.P[i] - R.x, dz = o.P[i + 1] - R.z; if (Math.abs(dx) > r || Math.abs(dz) > r) continue; if (o.P[i + 3] === 17) f.tank = true; f.O.push(dx * f.c - dz * f.s, dx * f.s + dz * f.c, o.P[i + 2], o.P[i + 2]); }
-    f.fill(b.top > y + 100); if (!f.K.length) return; o.n++; o.list.push([R.x, R.z, hy, f.kind]); var L = o.L; L.frame(f.x, f.z, f.yaw); L.y = hy; f.K.forEach(function (c) { L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); });
+    if (RP.Boards) RP.Boards.roof(o, f); f.fill(b.top > y + 100); if (!f.K.length) return; o.n++; o.list.push([R.x, R.z, hy, f.kind]); var L = o.L; L.frame(f.x, f.z, f.yaw); L.y = hy; f.K.forEach(function (c) { L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); });
   }
   // a roof a mission walks over
   function kept(x, z) { var l = RP.Sets && RP.Sets.list || [], i; for (i = 0; i < l.length; i++) if (Math.hypot(l[i].x - x, l[i].z - z) < (/roof|noodle|auction/.test(l[i].name) ? 75 : 25)) return true; var K = RP.Yards && RP.Yards.keep || []; for (i = 0; i < K.length; i += 2) if (Math.abs(K[i] - x) < 14 && Math.abs(K[i + 1] - z) < 14) return true; return false; }
   function frame() {
     var k, o, best = null, bd = 1e9, f = RP.G.focus || RP.R.camera.position, t0 = performance.now(), n = 0, end = t0 + (RP.Yards.fast ? 60 : 0.4); for (k in U.tiles) { o = U.tiles[k]; if (o.done) continue; n++; var d = Math.hypot(o.t.x0 + 128 - f.x, o.t.z0 + 128 - f.z); if (d < bd) { bd = d; best = o; } } U.busy = n; if (!best) return; o = best;
-    if (!o.Q) scan(o); else { while (o.i < o.Q.length && performance.now() < end) { try { one(o, o.Q[o.i++]); } catch (e) { console.error('rooftops', e); } } if (o.i >= o.Q.length) { o.done = true; o.Q = o.P = null; if (o.n) { o.L.done(); if (o.t.near) o.L.near(true); } } } o.ms += performance.now() - t0; o.worst = Math.max(o.worst, performance.now() - t0);
+    if (!o.Q) scan(o); else { while (o.i < o.Q.length && performance.now() < end) { try { one(o, o.Q[o.i++]); } catch (e) { console.error('rooftops', e); } } if (o.i >= o.Q.length) { if (RP.Boards) RP.Boards.walls(o.t); o.done = true; o.Q = o.P = null; if (o.n) { o.L.done(); if (o.t.near) o.L.near(true); } } } o.ms += performance.now() - t0; o.worst = Math.max(o.worst, performance.now() - t0);
   }
   C.on('tile', function (t) { if (!t.own || U.tiles[t.k]) return; U.tiles[t.k] = { t: t, L: Y.lot('roofs ' + t.k, { x: 0, z: 0, y: 0, passing: true }), n: 0, ms: 0, worst: 0, list: [], done: false, Q: null }; });
   C.on('drop', function (t) { var o = U.tiles[t.k]; if (!o) return; if (o.done && o.n) o.L.drop(); delete U.tiles[t.k]; });
