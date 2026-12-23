@@ -28,7 +28,10 @@
     STAM_DELAY: 0.85,          // s
     STAM_SPRINT: 8.5, STAM_JUMP: 9, STAM_CLIMB: 5, STAM_SWIM: 3.5,
     HUNGER_TIME: 600,          // s from full to empty
-    STARVE_DPS: 0.8,           // health per second when hunger is empty
+    STARVE_DPS: 0.8,           // health per second when hunger is empty,
+    STARVE_FLOOR: 15,          // but never below this: an empty stomach leaves you weak and does not kill by itself
+    WILD_HEAL: 12,             // health from safe wild food (what the logbook is for)
+    SLEEP_HEAL: 1,             // health per second asleep, unless your stomach is empty
     REST_TIME: 560,            // s awake from fully rested to exhausted
     REST_SLEEP_NIGHT: 2.8,     // % rest per second asleep at night
     REST_SLEEP_DAY: 1.3,       // % rest per second asleep by day

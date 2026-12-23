@@ -76,7 +76,7 @@
   become('thief');
 
   // ------------------------------------------------------------------ everyone else. The clock starts a little way in, so some are already walking
-  function people() { return { visitors: phone ? 32 : 58, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30 }; }
+  function people() { return { visitors: phone ? 32 : 58, guards: 7, seed: Math.floor(Math.random() * 1e9), time: 30 }; }
   var crowd = WP.crowd(scene, world, Object.assign(people(), { phone: phone, blob: blob, wear: WP.guardWear() })), peopleReady = false;
 
   // ------------------------------------------------------------------ input
