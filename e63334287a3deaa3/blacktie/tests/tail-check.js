@@ -9,6 +9,8 @@
  *   keep         what a checkpoint, a retry and a reload remember; a damaged or older one still loads
  *   end          noticed, shot at, taken down: what each does; nothing of the mission is left behind in the next
  *   lines        every line has Spanish; every hint names the right button
+ *   camera       on an upright phone a man 12, 20 or 30 m ahead in line with the view is clear of the agent's own back; sideways, on a computer and in every
+ *                other mission the camera is where it was; the same at 60, 30 and 15 frames a second; not through walls; aiming and first person as before
  *   fit          the meter, the hint and the radio on four screens in both languages; four missions in the list
  * SHOTS=<folder> keeps pictures.
  */
@@ -145,6 +147,34 @@ run({
     const r = await p.evaluate(l => ({ none: l.filter(s => RP.t(s) === s), subs: RP.missions.list.tail.steps.map(s => s.sub).filter(s => typeof s === 'object') }), said); console.log('lines', said.length); ok(said.length > 90 && !r.none.length, 'every line has Spanish', r.none);
     ok(r.subs.length >= 4 && r.subs.every(s => s.keys && s.pad && s.touch && !/\btap\b/.test(s.keys) && !/\((C|c)\)|press E|Tap W/.test(s.pad + s.touch)), 'each hint has the keys, the pad and the touch of it', r.subs.length);
   },
+  async camera(b) {
+    const lib = `window.SET = (id, step, x, z, yaw, pitch, n, fps, off) => { const t = __RP__, G = RP.G; t.start(id, step); if (off) G.mission.def = Object.assign({}, G.mission.def, { clearView: null }); if (G.mission.tl) { G.mission.tl.safe = 1e9; G.mission.tl.him.brain = () => {}; }
+        window.PIN = () => { const P = G.player; P.pos.set(x, RP.W.ground(x, z, RP.W.terrainH(x, z) + 1.4).y, z); RP.Cam.yaw = yaw; RP.Cam.pitch = pitch; }; for (let i = 0; i < n; i++) { PIN(); t.step(1, 1 / (fps || 60)); } };
+      window.AT = () => { const c = RP.R.camera; return [c.position.x, c.position.y, c.position.z, c.fov].map(v => +v.toFixed(3)); };`;
+    for (const [w, h] of [[390, 844], [360, 740]]) {
+      const p = await page(b, { w, h, touch: 1 }), r = await p.evaluate(lib => {
+        eval(lib); RP._noDraw = true; const V = THREE.Vector3, G = RP.G, out = { gap: [], was: [], edge: 1e9 };
+        const outline = () => { const c = RP.R.camera, o = [], v = new V(); c.updateMatrixWorld(); G.player.actor.root.updateMatrixWorld(true); G.player.actor.root.traverse(m => { if (!m.isSkinnedMesh || !m.visible) return; const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i += Math.max(1, a.count / 1500 | 0)) { v.fromBufferAttribute(a, i); m.applyBoneTransform(i, v); v.applyMatrix4(m.matrixWorld).project(c); o.push([v.x * innerWidth / 2, v.y * innerHeight / 2]); } }); return o; };
+        for (const off of [false, true]) for (const pitch of [0.05, -0.05, -0.12]) {
+          SET('tail', 1, 0, 3, Math.PI, pitch, 150, 60, off); const s = outline(), c = RP.R.camera, P = G.player; if (!off) { out.n = s.length; s.forEach(q => { out.edge = Math.min(out.edge, innerWidth / 2 - Math.abs(q[0])); }); }
+          for (const d of [12, 20, 30]) for (const up of [-3, -1.5, 0, 1.5, 3]) { const y = k => new V(0, P.pos.y + up + k, P.pos.z - d).project(c), top = y(1.8).y * innerHeight / 2, low = y(0.8).y * innerHeight / 2, x = y(1.3).x * innerWidth / 2, half = (top - low) * 0.25; let g = 999; s.forEach(q => { if (q[1] < top + 2 && q[1] > low - 2) g = Math.min(g, Math.abs(q[0] - x) - half); }); (off ? out.was : out.gap).push([Math.round(g), d, up, pitch]); }
+        }
+        // the same by the clock at any frame rate, on its way
+        out.rate = [60, 30, 15].map(f => { SET('tail', 1, 0, 3, Math.PI, -0.05, 150, 60, true); G.mission.def = RP.missions.list.tail; for (let i = 0; i < f * 0.6; i++) { PIN(); __RP__.step(1, 1 / f); } return +RP.Cam.shoulder.toFixed(3); });
+        // aiming, first person, and another mission: where it was
+        const both = f => [false, true].map(off => f(off)); const P = () => G.player;
+        out.fp = both(off => { RP.Cam.fp = true; SET('tail', 1, 0, 3, Math.PI, -0.05, 90, 60, off); const q = AT(); RP.Cam.fp = false; return q; });
+        out.aim = both(off => { SET('tail', 1, 0, 3, Math.PI, -0.05, 90, 60, off); __RP__.press('aim', true); for (let i = 0; i < 90; i++) { PIN(); __RP__.step(1); } const q = AT().concat(P().aimW); __RP__.press('aim', false); return q; });
+        SET('villa', 0, G.player.pos.x, G.player.pos.z, 1, -0.1, 90); out.villa = [RP.Cam.clearW, +RP.Cam.shoulder.toFixed(3), +(RP.TUNING.camShoulder * Math.max(0.35, innerWidth / innerHeight / 1.3)).toFixed(3)];
+        // walls: from the player's own axis to the camera nothing is in between, at narrow places, all round
+        out.wall = [false, true].map(off => { let bad = 0, n = 0; for (const [x, z] of [[-5.6, -75.7], [-10.8, -78], [-8, -72], [-9, -85], [0.5, 8], [-1.4, -60], [30, -47], [34, 10.6], [-9.6, -62], [18, -63]]) for (let k = 0; k < 12; k++) { SETP(x, z, k * Math.PI / 6, off); const c = RP.R.camera.position, q = P().pos, a = new V(q.x, c.y, q.z), v = c.clone().sub(a), l = v.length(); n++; if (l > 0.05) { v.divideScalar(l); if (RP.W.ray(a.x, a.y, a.z, v.x, v.y, v.z, l, { noWater: true, skip: b => b.see || b.y1 - b.y0 < 0.6 || Math.min(b.hx, b.hz) < 0.2 })) bad++; } } return [bad, n]; }); return out;
+      }, lib + `window.SETP = (x, z, yaw, off) => { const G = RP.G; if (!G.mission || G.mission.id !== 'tail' || window.OFF !== off) { SET('tail', 1, x, z, yaw, -0.1, 2, 60, off); window.OFF = off; } const P = G.player; for (let i = 0; i < 40; i++) { P.pos.set(x, RP.W.ground(x, z, RP.W.terrainH(x, z) + 1.4).y, z); RP.Cam.yaw = yaw; RP.Cam.pitch = -0.1; __RP__.step(1); } };`);
+      const at = `${w}x${h}: `, low = r.gap.reduce((m, q) => q[0] < m[0] ? q : m), old = r.was.reduce((m, q) => q[0] < m[0] ? q : m); console.log(at + 'nearest to the agent, px', low, 'without it', old, 'agent to the edge', Math.round(r.edge), JSON.stringify([r.rate, r.fp, r.aim, r.villa, r.wall]));
+      ok(r.n > 1000 && low[0] >= 12, at + 'a man ahead is clear of the agent', r.gap.filter(q => q[0] < 12)); ok(r.edge > 8, at + 'and the agent is all in the picture', r.edge); ok(Math.max(...r.rate) - Math.min(...r.rate) < 0.03, at + 'eased by the clock', r.rate);
+      ok(r.fp[0].every((v, i) => Math.abs(v - r.fp[1][i]) < 0.04), at + 'first person as it was (the eye moves with his breathing, a centimetre or two)', r.fp); ok(r.aim[0].every((v, i) => Math.abs(v - r.aim[1][i]) < 0.012) && r.aim[0][4] > 0.99, at + 'aiming as it was', r.aim); ok(r.villa[0] === 0 && Math.abs(r.villa[1] - r.villa[2]) < 0.005, at + 'another mission as it was', r.villa); ok(r.wall[0][0] <= r.wall[1][0], at + 'no further through walls', r.wall); await p.close();
+    }
+    for (const [w, h, touch] of [[844, 390, 1], [1366, 768, 0]]) { const p = await page(b, { w, h, touch }), r = await p.evaluate(lib => { eval(lib); RP._noDraw = true; return [false, true].map(off => { SET('tail', 1, 0, 3, Math.PI, -0.05, 120, 60, off); return AT(); }); }, lib); ok(String(r[0]) === String(r[1]), `${w}x${h}: sideways or on a computer it is where it was`, r); await p.close(); }
+  },
   async fit(b) {
     for (const lang of ['en', 'es']) for (const [w, h, touch] of [[1366, 768, 0], [844, 390, 1], [667, 375, 1], [390, 844, 1]]) {
       const p = await page(b, { w, h, touch, init: `localStorage.setItem('lang:v1','${lang}')` }), at = `${w}x${h} ${lang}: `, shot = async n => { if (!SHOTS) return; await p.evaluate(() => { RP._noDraw = false; if (RP.G.running && !RP.G.paused) __RP__.step(1); RP._noDraw = true; }); await p.screenshot({ path: `${SHOTS}/tail-${n}-${w}-${lang}.png`, timeout: 120000 }); };
@@ -154,16 +184,26 @@ run({
       for (const [n, step] of [['who', 0], ['follow', 1], ['cold', 2], ['meet', 4], ['choice', 5]]) {
         r = await p.evaluate(([n, step]) => {
           const t = __RP__; RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; t.start('tail', step); t.step(step ? 60 : 420); const m = RP.G.mission, tl = m.tl, bad = []; if (n === 'cold') { RP.Tail.chill(m); t.step(70); }
+          const over = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+          const back = l => { const e = document.querySelector('#objective span'); if (!e.textContent || getComputedStyle(e).display === 'none') return; const q = e.getBoundingClientRect(); ['tail', 'minimap', 'subs', 'card', 'tMap', 'tWheel', 'tPause'].forEach(i => { const x = document.getElementById(i), c = x && getComputedStyle(x); if (x && x.offsetWidth && c.visibility !== 'hidden' && +c.opacity > 0.05 && (i !== 'subs' || x.textContent) && over(q, x.getBoundingClientRect())) bad.push('the hint\'s backing on ' + i + ' (' + l + ')'); }); if (q.right > innerWidth) bad.push('the hint off the screen'); };
           const rows = n === 'who' ? [''] : ['All calm · noticed {n} of 3 times', 'The trail is cold: ask the person at the marker', 'Too close behind him', 'Go to the marker: she is near it', 'He has to come back this way: wait with people', 'A man is following you: stand with people', 'He has told the others about you'];
           for (const l of rows) { const f = RP.t(l, { n: 2 }); if (l) { tl.line = f; tl.meter = 0.8; tl.rise = true; RP.G.paused = false; const s = RP.HUD.update; s(0.001, RP.G.player); }
             const seen = e => { for (let x = e; x && x.nodeType === 1; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05) return false; } return true; }, ink = e => { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return q.width ? q : e.getBoundingClientRect(); };
             const L = ['objective', 'tail', 'minimap', 'subs', 'prompt', 'callout', 'card', 'wName', 'tWheel', 'tUse', 'tPause', 'tFire', 'tAim', 'tJump', 'tStealth', 'tMelee'].map(i => document.getElementById(i)).filter(e => e && seen(e)).map(e => [e.id, /^(objective|subs|card|callout|wName|prompt)$/.test(e.id) ? ink(e) : e.getBoundingClientRect()]).filter(q => q[1].width > 2 && q[1].height > 2);
             L.forEach((a, i) => { if (a[1].left < -1 || a[1].right > innerWidth + 1 || a[1].top < -1 || a[1].bottom > innerHeight + 1) bad.push(a[0] + ' off the screen'); L.slice(i + 1).forEach(b => { if (/^t[A-Z]/.test(a[0]) && /^t[A-Z]/.test(b[0])) return; const x = Math.min(a[1].right, b[1].right) - Math.max(a[1].left, b[1].left), y = Math.min(a[1].bottom, b[1].bottom) - Math.max(a[1].top, b[1].top); if (x > 1 && y > 1) bad.push(a[0] + ' on ' + b[0] + ' (' + f.slice(0, 20) + ')'); }); });
             if (l && !seen(document.getElementById('tail'))) bad.push('no meter');
+            back(l);
             if (l) { const T = document.getElementById('tail').getBoundingClientRect(), I = ink(document.querySelector('#tail span')); if (I.left < T.left || I.right > T.right || I.bottom > T.bottom) bad.push('out of its box (' + f + ')'); } }
           return [...new Set(bad)];
         }, [n, step]); ok(!r.length, at + n, r); await shot(n);
       }
+      if (w === 390) { const lines = await p.evaluate(() => { __RP__.start('tail', 1); __RP__.step(5); const e = document.querySelector('#objective span'), g = document.createRange(); g.selectNodeContents(e); return new Set([...g.getClientRects()].map(q => Math.round(q.top))).size; }); ok(lines <= (lang === 'es' ? 4 : 5), at + 'the hint for the follow is short', lines); }
+      // every one of the seven beats: its goal, its hint and what is said with it, all at once, clear of everything else
+      const said = [...fs.readFileSync(path.join(__dirname, '../js/tailbeats.js'), 'utf8').matchAll(/begin\(m, '(\w+)', '([^']+)', '([^']+)', '([^']+)'/g)].map(q => q.slice(1));
+      r = await p.evaluate(async said => { const t = __RP__, bad = []; for (const [id, a, c, say] of said) { t.start('tail', 2); const m = RP.G.mission; RP.TailBeats.IDS.forEach(k => { m.tl.bt[k] = 2; }); m.tl.him.brain = () => {}; t.step(120); document.getElementById('subs').innerHTML = ''; RP.HUD.objective(a, c); t.step(130); RP.emit('sub', say, 5, true); t.step(20);
+        const e = document.querySelector('#objective span'), E = [e, document.querySelector('#objective b')], shown = x => x && x.offsetWidth && getComputedStyle(x).visibility !== 'hidden' && +getComputedStyle(x).opacity > 0.05; if (document.querySelector('#objective b').textContent !== RP.t(a)) bad.push(id + ' not shown');
+        for (const x of E) { if (!shown(x)) continue; const q = x.getBoundingClientRect(); if (q.right > innerWidth || q.left < 0) bad.push(id + ' off the screen'); for (const k of ['tail', 'minimap', 'subs', 'tMap', 'tWheel', 'tPause', 'tStealth']) { const y = document.getElementById(k); if (!shown(y) || k === 'subs' && !y.textContent) continue; const z = y.getBoundingClientRect(); if (Math.min(q.right, z.right) - Math.max(q.left, z.left) > 1 && Math.min(q.bottom, z.bottom) - Math.max(q.top, z.top) > 1) bad.push(id + ' ' + x.tagName + ' on ' + k); } } } return bad; }, said);
+      ok(said.length === 7 && !r.length, at + 'the seven beats', [said.length, r]);
       await p.evaluate(() => { const m = RP.G.mission; m.end = 'case'; m.step = 5; m.tl.bye = 0; __RP__.step(90); }); r = await p.evaluate(() => { const c = document.querySelector('#results .card').getBoundingClientRect(); return [RP.G.over, c.left >= 0, c.right <= innerWidth + 1, document.querySelectorAll('#resGoals .goal').length]; }); ok(r[0] && r[1] && r[2] && r[3] === 3, at + 'the results', r); await shot('won');
       await p.context().close();
     }
