@@ -134,7 +134,7 @@ pete: Okay! Is there a form? There should be a form. Hang on. "Reason for... rem
   > «Personal».
 {?!her} jonah: Put "it was time."
   > Pon «ya era hora».
-pete: That's really good. I'll get the gate. I won't look. I'm looking a bit. Okay, go.
+pete: That's really good. I'll get the gate. I won't look. I'm looking a little. Okay, go.
   > Muy bueno. Yo abro. No voy a mirar. Estoy mirando un poquito. Bueno, ya, ve.
 [do nice]
 == mine
@@ -278,11 +278,18 @@ cyril: The elevator used to do that. In 1978.
   > Y ahí se van.
 {?!her} jonah: Bye, van. Bye.
   > Adiós, camioneta. Adiós.
+== again bark any cool=5
+cyril: There's a gray van behind us. I mention it only in passing.
+  > Hay una camioneta gris atrás. Lo menciono de pasada.
+== shake2 chat
 cyril: Did we lose them? I didn't want to say. You were trying so hard.
   > ¿Los perdimos? No quise decir nada. Le ponías tantas ganas.
-== again bark any cool=20
-cyril: The gray van is back. I mention it only in passing.
-  > Volvió la camioneta gris. Lo menciono de pasada.
+{?her} mara: How long have you known?
+  > ¿Desde cuándo lo sabe?
+{?!her} jonah: You knew?
+  > ¿Usted sabía?
+cyril: Forty-one years at a door. You learn who's coming, and who's waiting.
+  > Cuarenta y un años en una puerta. Uno aprende quién llega y quién está esperando.
 == end story
 marlow: Mr. Cyril. Good evening. I'll get the door.
   > Señor Cyril. Buenas noches. Yo le abro.

@@ -380,8 +380,21 @@
   }
   function drop(m) { var h = m.userData.thin; if (h) { thins.splice(thins.indexOf(h), 1); h.near.dispose(); } L.root.remove(m); m.geometry.dispose(); }
   function away(o) { if (o.mesh) drop(o.mesh); o.mesh = null; if (o.near_in) RP.W.drop(o.near_in); o.near_in = null; }   // a detail, and what was solid in it
+  // What one part has made by hand no other part's list makes again (o.rows: the list a group is made from, one line for each of its cuts and details); between two lists the first wins
+  function once() {
+    var H = {}, W = {}, q = function (x, z) { return Math.floor(x / 8) + ',' + Math.floor(z / 8); };
+    function put(M, c) { var k = q(c[0], c[1]); (M[k] = M[k] || []).push(c); }
+    function met(M, c, r, kind) { for (var a = -8; a <= 8; a += 8) for (var b = -8; b <= 8; b += 8) { var l = M[q(c[0] + a, c[1] + b)] || [], i; for (i = 0; i < l.length; i++) if (Math.hypot(l[i][0] - c[0], l[i][1] - c[1]) <= (r || l[i][2] || 2) && (!kind || l[i][3] !== kind)) return true; } return false; }
+    L.list.forEach(function (o) { if (!o.rows) (o.cut || []).forEach(function (c) { if ((c[2] || 2) <= 5) put(H, c); }); }); L.twice = [];
+    L.list.forEach(function (o) {
+      if (!o.rows) return; var kind = o.id.replace(/\d+$/, '');
+      for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || met(W, o.cut[i], 0.8, kind)) { L.twice.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
+      o.cut.forEach(function (c) { put(W, [c[0], c[1], 1, kind]); });
+    });
+    L.list = L.list.filter(function (o) { return !o.rows || o.rows.length; });
+  }
   L.init = function () {
-    table(); material(); pieces(); L.root = new T.Group(); L.root.name = 'landmarks'; L.root.matrixAutoUpdate = false; R.scene.add(L.root);
+    once(); table(); material(); pieces(); L.root = new T.Group(); L.root.name = 'landmarks'; L.root.matrixAutoUpdate = false; R.scene.add(L.root);
     var only = /[?&]lm=([^&]+)/.exec(location.search); only = only && only[1].split(','); (L.before || []).forEach(function (f) { try { f(); } catch (e) { console.error('landmarks', e); } });
     // one mesh for each part of town and each bridge, so what is behind you costs nothing (o.group, o.seen: metres from which it is left out)
     var G = {}, C = RP.City; L.shells = []; L.tris = 0; L.squares = {};

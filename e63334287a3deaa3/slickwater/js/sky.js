@@ -366,7 +366,8 @@
     if (useMoon) { R.sun.color.setRGB(0.62, 0.78, 1.0); R.sun.intensity = moonK; } else { var mx = Math.max(sunT[0], sunT[1], sunT[2], 1e-4); R.sun.color.setRGB(sunT[0] / mx, sunT[1] / mx, sunT[2] / mx); R.sun.intensity = mx * sk; }
     // light from the clouds: they are lit by the sun and the air and hide the blue
     var sunUp = Math.max(0, S.true.y), cl = [0, 0, 0], sc = full * (el > 2 ? hold : 1 / Math.max(1, lum(clT) * full / 1.3)) * ss(el, -4.5, 1), opaq = ss(cov, 0.1, 0.95); 
-    for (c = 0; c < 3; c++) cl[c] = (clT[c] * sc * (0.16 + 0.22 * sunUp) * (1 - 0.72 * grey) + airUp[c] * X * WB[c] * 0.75 * (1 - 0.5 * grey) + S.glow[c] * 1.6 + (W.flash || 0) * (0.5 + 0.12 * c));
+    var white = 0.6 * (1 - ss(el, 2, 9)), clL = lum(clT);   // (a low sun's red comes down through the cloud half washed out)
+    for (c = 0; c < 3; c++) cl[c] = (M.lerp(clT[c], clL, white) * sc * (0.16 + 0.22 * sunUp) * (1 - 0.72 * grey) + airUp[c] * X * WB[c] * 0.75 * (1 - 0.5 * grey) + S.glow[c] * 1.6 + (W.flash || 0) * (0.5 + 0.12 * c));
     var f = S.fogU.value, amb = 1.12 * (1 + 0.8 * S.lampK), sh = [], n = 0, gr = S.groundV, bare = M.lerp(1, 0.75, thick);
     for (i = 0; i < 27; i++) sh.push(0);
     up[0] = up[1] = up[2] = 0;
