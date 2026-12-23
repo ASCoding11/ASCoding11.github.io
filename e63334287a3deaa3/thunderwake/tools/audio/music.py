@@ -44,9 +44,7 @@ def seg(n, pts, bt):
     p = np.array(pts, float); return np.interp(np.arange(n), p[:, 0] * bt, p[:, 1])
 # how each player starts, stops, shakes and brightens: wave, players, detune (cents), attack, release, slide (s), shake (Hz, cents, after s), cut Hz quiet..loud, breath
 PLAY = dict(
-    violins=dict(w='bow', n=7, det=7, a=.13, rel=.20, gl=.05, vib=(5.7, 13, .2), cut=(1100, 6200), air=.035), violas=dict(w='bow', n=5, det=7, a=.16, rel=.24, gl=.05, vib=(5.3, 10, .25), cut=(800, 4600), air=.03), celli=dict(w='bow', n=5, det=6, a=.17, rel=.26, gl=.06, vib=(5.0, 9, .25), cut=(520, 3600), air=.03), basses=dict(w='bow', n=3, det=5, a=.16, rel=.24, gl=.05, vib=(4.6, 5, .3), cut=(300, 1800), air=.02),
-    horn=dict(w='brass', n=1, det=2, a=.075, rel=.13, gl=.035, vib=(4.8, 5, .4), cut=(420, 2300), air=.012), horns=dict(w='brass', n=4, det=5, a=.05, rel=.11, gl=.028, vib=(4.8, 4, .4), cut=(420, 3000), air=.015), bones=dict(w='brass', n=3, det=5, a=.04, rel=.10, gl=.045, vib=(4.6, 3, .4), cut=(380, 3600), air=.012), trumpets=dict(w='brass', n=3, det=5, a=.03, rel=.08, gl=.02, vib=(5.2, 7, .35), cut=(800, 6400), air=.012), tuba=dict(w='brass', n=1, det=2, a=.05, rel=.12, gl=.04, vib=(4, 2, .5), cut=(240, 1100), air=.01),
-    men=dict(w='voice', n=8, det=10, a=.24, rel=.38, gl=.08, vib=(5.2, 20, .35), cut=(1500, 4200), air=.07), women=dict(w='voice', n=8, det=11, a=.24, rel=.38, gl=.08, vib=(5.5, 24, .3), cut=(1900, 5200), air=.08), pulse=dict(w='saw', n=3, det=9, a=.004, rel=.05, gl=.004, vib=(5, 0, 1), cut=(260, 2600), air=0), 
+    men=dict(w='voice', n=8, det=10, a=.24, rel=.38, gl=.08, vib=(5.2, 20, .35), cut=(1500, 4200), air=.07),
     harpa=dict(w='bow', n=2, det=5, a=.06, rel=.07, gl=.035, vib=(5.2, 7, .4), cut=(900, 4600), air=.10, rough=.34), lowharpa=dict(w='bow', n=2, det=5, a=.08, rel=.09, gl=.04, vib=(4.8, 5, .5), cut=(500, 2900), air=.09, rough=.4), drone=dict(w='bow', n=2, det=6, a=.6, rel=.5, gl=.02, vib=(4, 2, 1), cut=(380, 1700), air=.06, rough=.3),
     flute=dict(w='flute', n=1, det=1, a=.055, rel=.08, gl=.03, vib=(5.0, 13, .35), cut=(1300, 5600), air=.09, scoop=.5), lur=dict(w='brass', n=1, det=5, a=.09, rel=.18, gl=.05, vib=(4.3, 6, .5), cut=(320, 2300), air=.015), hum=dict(w='voice', n=6, det=9, a=.3, rel=.4, gl=.09, vib=(4.9, 14, .4), cut=(500, 1600), air=.04),
     sub=dict(w='voice', n=1, det=0, a=.06, rel=.12, gl=.03, vib=(5, 0, 1), cut=(70, 210), air=0))
@@ -108,48 +106,14 @@ def pair(f, spread=.25):
     a, b, c = f(), f(), f(); n = max(map(len, (a, b, c))) + 700; o = np.zeros((2, n))
     for x, g, j in ((a, (.95, .55), 0), (b, (.55, .95), int(r.integers(60, 420))), (c, (.7, .7), int(r.integers(30, 600)))): o[0, j:j + len(x)] += x * g[0]; o[1, j:j + len(x)] += x * g[1]
     return o / 1.9
-def taiko(v, m=None, f=66):
-    def one(v): d = 1.0; q = f * sfx.r.uniform(.96, 1.04); return loudn(dn(sfx.mix((sfx.thump(d, q * 1.75, q, .022, .19, 1.9), 1), (sfx.tones(d, q * np.array([1.59, 2.14, 2.65, 3.2, 3.9]), [.6, .5, .35, .25, .15], [.13, .10, .08, .06, .04], .0012), .5), (sfx.body(d, 90, 800, .035), .55), (sfx.crack(d, .0045, 500, 5200, -3), .6 * v), (sfx.body(d, 900, 4500, .012), .22 * v))), v)
-    return held('taiko%d' % f, v, lambda v: pair(lambda: one(v)))
-def cassa(v, m=None): return held('cassa', v, lambda v: loudn(dn(sfx.mix((sfx.thump(2.4, 74, 37, .045, .62, 1.7), 1), (sfx.body(2.4, 45, 260, .16), .5), (sfx.body(2.4, 200, 1400, .02), .22 * v))), v), 2)
-def timp(v, m):
-    f = hz(m); return held('timp%d' % m, v, lambda v: loudn(dn(sfx.mix((sfx.tones(2.2, f * np.array([1, 1.504, 1.742, 2.0, 2.245, 2.494, 2.98]) * (1 + sfx.r.normal(0, .002, 7)), np.array([1, .8, .3, .5, .22, .18, .1]) * np.array([1, 1, 1, .6 + v * .5, v, v, v]), [.75, .62, .3, .45, .25, .22, .15], .003), 1), (sfx.body(2.2, 80, 700, .025), .4), (sfx.body(2.2, 500, 3000, .008), .25 * v))), v), 2)
-def snare(v, m=None):
-    def one(v): d = .4; return loudn(dn(sfx.mix((sfx.tones(d, np.array([187, 285, 342, 518]) * sfx.r.uniform(.98, 1.02), [1, .6, .6, .3], [.05, .035, .04, .025], .0006), .8), (sfx.noise(d, 1100, 11000, 1) * sfx.dec(d, .055 + .06 * v, .001), .75), (sfx.crack(d, .002, 1500, 14000), .7 * v), (sfx.thump(d, 240, 170, .01, .03, 1.8), .6))), v)
-    return held('snare', v, lambda v: pair(lambda: one(v)), 4)
-def rim(v, m=None): return held('rim', v, lambda v: loudn(dn(sfx.mix((sfx.tones(.12, [830, 1390, 2260, 3400], [1, .8, .5, .3], [.012, .010, .007, .005], .0004), 1), (sfx.crack(.12, .0012, 2000, 13000), .6 * v))), v), 4)
-def hat(v, m=None): return held('hat', v, lambda v: loudn(dn(sfx.noise(.12, 5200, 14500, 1) * sfx.dec(.12, .011 + .02 * v, .0012)), v), 6)
-def crash(v, m=None):
-    def side(v): d = 3.6; f = np.exp(sfx.r.uniform(np.log(320), np.log(11000), 130)); return dn(sfx.mix((sfx.tones(d, f, (f / 1500) ** -.25, sfx.r.uniform(.25, 1.1, 130) * (3000 / f) ** .25, .004), .8), (sfx.noise(d, 2600, 14500, 0) * sfx.dec(d, .75, .003), .75), (sfx.noise(d, 900, 7000, 0) * sfx.dec(d, .16, .001), .6)))
-    return held('crash', v, lambda v: np.array([loudn(side(v), v), loudn(side(v), v)]), 2)
-def swell(sec, tail=.5):
-    """A cymbal rolled up to a crash that somebody else plays."""
-    def side(): d = sec + tail * 3; e = sfx.seg(d, (0, 0), (sec, 1), (d, 1)) ** 2.6 * np.where(sfx.T(d) < sec, 1, np.exp(-(sfx.T(d) - sec) / tail * 2.2)); f = np.exp(sfx.r.uniform(np.log(380), np.log(9000), 90)); return dn(sfx.mix((sum(np.sin(2 * np.pi * q * sfx.T(d) + q) for q in f) * e, .5), (sfx.hiss(d, lambda t, g: sfx.lpg(lambda t: 1500 + 9000 * np.minimum(1, t / sec) ** 2)(t, g) * sfx.band(g, 700, 14500)) * e, 1)))
-    return np.array([loudn(side(), 1), loudn(side(), 1)])
-def anvil(v, m=None): return held('anvil', v, lambda v: loudn(dn(sfx.mix((sfx.anvil(0), 1), (sfx.metal(1.6, 286, 24, 'bar', 1.3, 1.6, 3800), .55), (sfx.thump(1.6, 170, 70, .015, .05, 2.2), .5))), v), 3)
-def hammerlow(v, m=None): return held('hlow', v, lambda v: loudn(dn(sfx.mix((sfx.thump(2, 118, 44, .03, .16, 2.4), 1), (sfx.metal(2, 82, 30, 'tank', 1.6, 2.4, 1300), .65), (sfx.crack(2, .003, 500, 8000, -2), .5 * v), (sfx.body(2, 90, 800, .05), .6))), v), 3)
-def puff(v, m=None): return held('puff', v, lambda v: loudn(dn(sfx.steam(.55, 5200, 2400, .10, .012, .7, .35)), v), 3)
-def rattle(v, m=None): return held('rattle', v, lambda v: loudn(dn(sfx.links(.22, 4, 0, .13, 1300)), v), 5)
 def heart(v, m=None): return held('heart', v, lambda v: loudn(sfx.down(sfx.lp(sfx.mix((sfx.thump(.6, 74, 40, .03, .10, 1.7), 1), (sfx.body(.6, 40, 200, .05), .4)), 420)), v), 2)
-def tick(v, m=None): return held('tick', v, lambda v: loudn(dn(sfx.mix((sfx.metal(.3, 2350, 7, 'bar', .22, 1, 7000), 1), (sfx.crack(.3, .0008, 2500, 14000), .5))), v), 5)
-def tine(v, m): f = hz(m); return held('tine%d' % m, v, lambda v: loudn(dn(sfx.mix((sfx.tones(3.2, f * np.array([1, 1.003, 2.76, 5.404, 8.93]), np.array([1, .6, .42 * v, .22 * v, .1 * v]), [.95, .8, .3, .12, .06], .0012), 1), (sfx.body(3.2, 300, 2500, .006), .12))), v), 2)
-def harp(v, m):
-    def one(v): f = hz(m); k = np.arange(1, 26); d = min(4.2, 2.2 + 220 / f); tau = (1.05 + 90 / f) / (1 + .26 * (k - 1)) ; a = np.abs(np.sin(np.pi * k * .23)) / k ** (1.25 + .8 * (1 - v)) + .004; return loudn(dn(sfx.mix((sfx.tones(d, np.r_[f * k * np.sqrt(1 + .00012 * k * k), f * 1.0009 * k * np.sqrt(1 + .00012 * k * k)], np.r_[a, a * .7], np.r_[tau, tau * .8], .0018), 1), (sfx.body(d, 250, 2200, .008), .06))), v)
-    return held('harp%d' % m, v, one, 2)
 def bowl(v, m, sec=4.): return dn(sfx.glass(sec, hz(m), sec * 1.3, .5) * sfx.seg(sec, (0, 0), (sec * .3, 1), (sec, 0)) * (1 + .12 * np.sin(2 * np.pi * 4.3 * sfx.T(sec)))) * v
 def spic(v, m, who='celli', dur=.12, n=4, rel=.055, wide=.4):
     """A bow bounced once: a scratch, then the string."""
     P = PLAY[who]; N = int((dur + rel * 6) * SR); t = np.arange(N) / SR; e = np.minimum(1, t / .006) * np.where(t < dur * .45, 1, np.exp(-(t - dur * .45) / rel)); o = np.zeros((2, N + 500)); f0 = hz(m); cut = np.minimum(5600, P['cut'][0] * (P['cut'][1] / P['cut'][0]) ** v * (.55 + .75 * np.exp(-t / .045)))
     for i in range(n): f = f0 * 2 ** (r.normal(0, P['det'] * 1.1) / 1200) * (1 + .006 * np.exp(-t / .012)); y = look(WAVE[P['w']], r.random() + np.cumsum(np.full(N, 1.) * f) / SR, cut, f) * e + r.standard_normal(N) * np.exp(-t / .007) * .10; a = (wide * (2 * i / max(1, n - 1) - 1) + 1) * np.pi / 4; j = int(r.integers(0, 420)); o[0, j:j + N] += y * np.cos(a); o[1, j:j + N] += y * np.sin(a)
     return o * v ** 1.4 / np.sqrt(n)
-def buzzbass(v, m, dur=.16):
-    """A wire of a bass: a saw with its mouth closing."""
-    N = int((dur + .12) * SR); t = np.arange(N) / SR; f = hz(m); e = np.minimum(1, t / .003) * np.where(t < dur, 1, np.exp(-(t - dur) / .03)); return (look(WAVE['saw'], np.cumsum(np.full(N, f * 1.003)) / SR, 180 + 2400 * v * np.exp(-t / .06), f) + look(WAVE['saw'], .3 + np.cumsum(np.full(N, f * .997)) / SR, 180 + 2400 * v * np.exp(-t / .06), f)) * e * v ** 1.2 * .5
-def shine(v, m, dur=.10):
-    """A small bright pluck, for running figures."""
-    N = int(.5 * SR); t = np.arange(N) / SR; f = hz(m); return (look(WAVE['reed'], np.cumsum(np.full(N, f * 1.002)) / SR, 500 + 4800 * v * np.exp(-t / .05), f) + look(WAVE['reed'], .4 + np.cumsum(np.full(N, f * .998)) / SR, 500 + 4800 * v * np.exp(-t / .05), f)) * np.exp(-t / dur) * np.minimum(1, t / .002) * v ** 1.3 * .5
 def surf(sec, peak=.5, top=2600): return np.array([loudn(sfx.down(sfx.hiss(sec, lambda t, f: sfx.bpg(lambda t: 260 + top * np.exp(-((t - peak * sec) / (.22 * sec)) ** 2), .5)(t, f) * sfx.band(f, 90, 9000)) * np.sin(np.pi * np.clip(sfx.T(sec) / sec, 0, 1)) ** 2), 1) for _ in (0, 1)])
-def riser(sec, m, up=12): t = np.arange(int(sec * SR)) / SR; f = hz(m + up * (t / sec) ** 1.6); e = (t / sec) ** 1.8 * np.minimum(1, (sec - t) / .02); return np.array([(look(WAVE['saw'], j + np.cumsum(f * q) / SR, 300 * 14 ** (t / sec), f) + .5 * r.standard_normal(len(t)) * (t / sec)) * e for j, q in ((0, 1.004), (.4, .996))])
 
 def frame(v, m=None, f=86):
     """A skin on a hoop, held in the hand."""
@@ -297,10 +261,21 @@ def fight(hot=False):
     if not hot:
         for b in (0, 64): s.line('lur', tune('D4:1 A3:7' if b == 0 else 'D4:1 A4:7'), b, 'lur', .95, [(0, .8), (3, 1.05), (8, .3)], -.4, acc=.6); s.line('lur', tune('A3:1 D4:5'), b + 9, 'lur', .7, [(0, .7), (2, .9), (6, .2)], .45, acc=.5)
         bow(s, 'harpa', T_ + hole, 32, .95, arcs(32, 8, .88, 1.08), -.1, 'D4', keep=1); bow(s, 'harpa', T_ + hole, 96, 1., arcs(32, 8, .9, 1.1), -.1, 'D4'); s.line('harpa2', T_ + hole, 96, 'harpa', .9, None, .2, up=-12, acc=.5)
-        return s, dict(low=(-19.5, .12, 'low', .25), harpa=(-18.5, .3, 'harpa', 0), harpa2=(-23, .25, 'harpa', 0), lur=(-19.5, .5, 'horn', 0), big=(-18, .22, 'drum', 0), frame=(-22.5, .22, 'drum', 0), bones=(-32, .15, 'flat', 0)), dict(room=dict(t60=1.9, dull=2800), want=-15.5, glue=2)
+        return s, dict(low=(-19.5, .12, 'low', .3), harpa=(-16.5, .3, 'harpa', 0), harpa2=(-22, .25, 'harpa', 0), lur=(-17.5, .5, 'horn', 0), big=(-19.5, .22, 'drum', 0), frame=(-20.5, .22, 'drum', 0), bones=(-28, .15, 'flat', 0)), dict(room=dict(t60=1.9, dull=2800), want=-15.5, glue=2)
     for b in (0, 32, 64, 96): s.line('lurs', T_ + hole, b, 'lur', 1., arcs(32, 8, .9, 1.08), -.25, .3, n=3, keep=b == 0 or None, acc=.6, up=0 if b < 64 else 0)
     for b in (0, 64): s.line('cry', tune('A5:7 G5:1 | B5:7 A5:1 | A5:3 G5:1 F5:3 G5:1 | E5:7 -:1'), b + 32, 'harpa', .7, arcs(32, 8, .8, 1.1), .35, .3, n=3)
-    return s, dict(run=(-21, .2, 'harpa', .1), mid=(-22, .14, 'low', .2), lurs=(-18.5, .35, 'horn', 0), cry=(-25, .4, 'high', 0), big=(-18.5, .2, 'drum', 0), frame=(-21, .2, 'drum', 0), men=(-21, .35, 'ah', 0), iron=(-29, .3, 'flat', 0)), dict(room=dict(t60=1.9, dull=2800), want=-15.5, glue=2)
+    return s, dict(run=(-18.5, .2, 'harpa', .1), mid=(-22, .14, 'low', .25), lurs=(-17, .35, 'horn', 0), cry=(-23, .4, 'high', 0), big=(-20.5, .2, 'drum', 0), frame=(-21, .2, 'drum', 0), men=(-21, .35, 'ah', 0), iron=(-29, .3, 'flat', 0)), dict(room=dict(t60=1.9, dull=2800), want=-15.5, glue=2)
+
+def clay():
+    """Clay-Shin: seven metres of river mud put together in a hurry. Five to the bar because it has not got the hang of walking; and over the top of it, very high, something frightened. 96 to the minute."""
+    s = Song('clay', 96, 16, 5); CH = 'E2 E2 F2 E2 E2 E2 G2 F2 A2 A2 F2 E2 C2 D2 F2 E2'.split()
+    for i, c in enumerate(CH):
+        b = i * 5; m = midi(c); v = .85 + .15 * (i >= 8); u = m + 12
+        s.play('big', bigdrum, '9-----7---' if i % 4 != 3 else '9-----7-77', b, .5, v, 0, f=46); s.play('stomp', stomp, '7-----6---', b, .5, v); s.play('low', grind, '9-5-5-9-6-', b, .5, .95, 0, [m] * 6 + [m + 1 if c == 'E2' else m] * 4, dur=.34); s.play('frame', frame, '--5-54--55' if i < 8 else '-55-54-556', b, .5, .8, -.35, f=84); s.play('bones', bones, '---3-4---5', b, .5, .8, .4); s.hits += [(b, .5), (b + 3, .35)]
+        if i >= 8: s.play('run', spin, '7565765656', b, .5, .75, .4, [u + 12, u + 19, u + 24, u + 19, u + 12, u + 24, u + 19, u + 24, u + 19, u + 12])
+    s.line('lurs', tune('E3:2 B3:3 | A3:5 | C4:2 B3:1 A3:2 | B3:4 -:1 | E3:2 B3:3 | E4:5 | D4:2 B3:1 G3:2 | A3:2 F3:3'), 0, 'lur', .95, arcs(40, 10, .85, 1.08), -.25, .3, n=3, acc=.6, keep=1); bow(s, 'harpa', tune('E4:2 C4:1 A3:2 | E4:3 A4:2 | A4:2 F4:1 C4:2 | B3:4 -:1 | G4:2 E4:1 C4:2 | A4:3 F#4:2 | C5:2 A4:1 F4:2 | E4:4 -:1'), 40, 1., arcs(40, 10, .85, 1.1), -.1, None, keep=1)
+    for b, t in ((8, 'B5:1 C6:1.5 B5:2.5'), (28, 'G5:1 B5:1.5 A5:3.5'), (48, 'B5:1 C6:1.5 B5:2.5'), (69, 'C6:1 E6:1.5 D#6:3')): s.line('whimper', tune(t), b, 'flute', .7, [(0, .5), (1.5, 1), (6, .2)], .35, gl=.12, vib=(6.4, 38, .05), acc=.05)
+    return s, dict(lurs=(-17.5, .35, 'horn', 0), harpa=(-17.5, .3, 'harpa', 0), whimper=(-23, .7, 'flute', 0), low=(-20, .14, 'low', .25), run=(-24, .25, 'harpa', .1), big=(-19, .25, 'drum', 0), stomp=(-21.5, .2, 'drum', 0), frame=(-22, .2, 'drum', 0), bones=(-29, .15, 'flat', 0)), dict(room=dict(t60=2.1, dull=2700), want=-15.5, glue=2)
 
 def tide():
     """Low tide: one flute that starts the tune and forgets where it was going, a plucked string now and then, the sea. No thunder and nothing big in it anywhere. 76 to the minute, threes."""
@@ -406,7 +381,7 @@ def serpent(hot=False):
                 s.play('low', grind, '9-969-969-969-99' if late else '9--69--69--69-69', b, .25, .95, 0, [lo] * 8 + [lo + 12, lo + 12, lo, lo, lo + 1, lo + 1, lo, lo]); s.play('run', spin, '9565 8565 9565 8577', b, .25, .8, .35, [u[0] + 12, u[1] + 12, u[2] + 12, u[1] + 12, u[2] + 12, u[1] + 12, u[0] + 12, u[1] + 12] * 2)
                 s.play('big', bigdrum, ('9--6--9---6-9---' if not late else '9--7--9--7-79-7-') if not last else '9--7--9-9-9-9999', b, .25, 1.); s.play('frame', frame, '6-576-576-576-57', b, .25, .8, -.35, f=100); s.play('men', hey, '9-----------7---' if not late else '9-----8-----8-8-', b, .25, .95, 0, [midi('D3') if m % 12 != 9 else midi('C#3')] * 16); s.play('iron', shields, '------------8---', b, .25, .8, .4); s.hits += [(b, .55), (b + 1.5, .4), (b + 3, .4)]; b += 4
         T_ = slow(tune(NINE), 4 / 3) + [(None, 8)]; s.line('lurs', T_, 0, 'lur', 1., arcs(32, 8, .88, 1.08), -.25, .3, n=4, acc=.6, keep=1); s.line('lurs', tune('G4:3 D4:1 Bb4:4 | A4:4 E4:3 -:1') , 32, 'lur', 1., None, -.25, .3, n=4, acc=.6); s.line('lurs', T_[:6] + tune('F4:4 G#4:4 | F4:4 D4:3 -:1 | A4:3 G4:1 E4:4 | C#5:4 A4:3 -:1'), 64, 'lur', 1., arcs(48, 8, .9, 1.1), -.25, .3, n=4, acc=.7)
-        return s, dict(lurs=(-18.5, .38, 'horn', 0), low=(-19.5, .14, 'low', .22), run=(-23, .25, 'harpa', .1), big=(-18, .24, 'drum', 0), frame=(-22, .24, 'drum', 0), men=(-21.5, .4, 'ah', 0), iron=(-28, .4, 'flat', 0)), dict(room=dict(t60=2.6, dull=2600), want=-15.5, glue=2)
+        return s, dict(lurs=(-17, .38, 'horn', 0), low=(-20, .14, 'low', .25), run=(-20, .25, 'harpa', .1), big=(-20, .24, 'drum', 0), frame=(-22, .24, 'drum', 0), men=(-21.5, .4, 'ah', 0), iron=(-28, .4, 'flat', 0)), dict(room=dict(t60=2.6, dull=2600), want=-15.5, glue=2)
     s = Song('serpent', 58, 14); up = scaled(arcs(56, 8, .8, 1.05), (0, .7), (24, .9), (40, 1.05), (50, 1.15), (56, .7)); c = [([midi(a) for a in [q[0]] + q[1].split()], q[2]) for q in SERP]
     s.line('men2', slow(tune(NINE), 8 / 6 * 1.0) + [(None, 8)], 0, 'men', .9, up, 0, .5, n=9, up=-12, keep=1, acc=.1); s.line('men2', slow(tune('D4:2 A4:1 G4:3 | B4:2 G#4:1 F4:3 | E4:2 G4:1 C#4:2.5 -:.5'), 8 / 6), 32, 'men', 1., [(0, .8), (24, 1.15)], 0, .5, n=9, acc=.1)
     s.pad('men', part(c, 1, 2, 3), 0, 'hum', .75, up, .05, .55); s.line('low', [(q[0] if q[0] >= 31 else q[0] + 12, b) for q, b in c], 0, 'lowharpa', .85, up, 0, .3, n=3, a=.4, rel=.5); s.line('sub', [(q[0] if q[0] < 36 else q[0] - 12, b) for q, b in c], 0, 'sub', .85, up, a=.3, rel=.4)
@@ -417,7 +392,7 @@ def serpent(hot=False):
         if i >= 6: s.play('frame', frame, '--4-5-4---5-6-56' if i % 2 else '--4-5-4---4-5-4-', b, .25, .8 * v, .2, f=58)
         if i % 4 == 3: s.play('big', bigdrum, '4455667789'[:8], b + 2, .25, .8, 0, None, f=44)
     for b, L in ((2, 9), (17, 10), (32, 9), (45, 10)): s.lay('sea', surf(L, .55, 1300), b)
-    return s, dict(men2=(-19, .5, 'ah', 0), men=(-22.5, .5, 'oo', 0), low=(-20.5, .2, 'low', .1), sub=(-25, 0, 'deep', 0), lurs=(-20.5, .55, 'horn', 0), cry=(-29, .6, 'high', 0), big=(-18.5, .35, 'drum', 0), frame=(-24, .4, 'drum', 0), sea=(-31, .25, 'sea', 0)), dict(room=dict(t60=3.6, dull=2300, pre=.03, low=1.2), want=-15.8, glue=1.7)
+    return s, dict(men2=(-17.5, .5, 'ah', 0), men=(-22.5, .5, 'oo', 0), low=(-21, .2, 'low', .1), sub=(-25, 0, 'deep', 0), lurs=(-20.5, .55, 'horn', 0), cry=(-29, .6, 'high', 0), big=(-18.5, .35, 'drum', 0), frame=(-24, .4, 'drum', 0), sea=(-31, .25, 'sea', 0)), dict(room=dict(t60=3.6, dull=2300, pre=.03, low=1.2), want=-15.8, glue=1.7)
 def fightHot(): return fight(True)
 def serpentHot(): return serpent(True)
 
@@ -450,9 +425,9 @@ def after():
     return s, dict(flute=(-19.5, .5, 'flute', 0), harpa=(-19, .4, 'harpa', 0), lur=(-26, .6, 'horn', 0), hum=(-22.5, .5, 'oo', 0), drone=(-26, .3, 'low', 0), lyre=(-22, .35, 'flat', 0), drum=(-26, .35, 'drum', 0), sea=(-33, .1, 'sea', 0)), dict(room=dict(t60=2.6, dull=3200), want=-17.5, glue=1.5)
 
 # ---------------------------------------------------------------- making them
-SONGS = dict(menu=48, feast=56, fight=56, fightHot=56, tide=48, fog=40, sneak=48, reception=56, thrym=56, ride=56, ice=48, serpent=48, serpentHot=56, steps=48, stepsBed=32, after=48)      # kbps
-USE = dict(menu=['menu'], feast=['feast'], fight=['fight', 'fightHot'], tide=['tide'], fog=['fog'], sneak=['sneak'], reception=['reception'], thrym=['thrym'], ride=['ride'], ice=['ice'], serpent=['serpent', 'serpentHot'], steps=['steps'], stepsBed=['stepsBed'], after=['after'])      # what the game asks for: a second file is the layer A.heat() brings in
-VOL = dict(menu=1.6, feast=1.6, fight=1.65, tide=1.6, fog=1.6, sneak=1.6, reception=1.65, thrym=1.65, ride=1.7, ice=1.6, serpent=1.65, steps=1.7, stepsBed=1.6, after=1.7)
+SONGS = dict(menu=48, feast=56, fight=56, fightHot=56, clay=56, tide=48, fog=40, sneak=48, reception=56, thrym=56, ride=56, ice=48, serpent=48, serpentHot=56, steps=48, stepsBed=32, after=48)      # kbps
+USE = dict(menu=['menu'], feast=['feast'], fight=['fight', 'fightHot'], clay=['clay'], tide=['tide'], fog=['fog'], sneak=['sneak'], reception=['reception'], thrym=['thrym'], ride=['ride'], ice=['ice'], serpent=['serpent', 'serpentHot'], steps=['steps'], stepsBed=['stepsBed'], after=['after'])      # what the game asks for: a second file is the layer A.heat() brings in
+VOL = dict(menu=1.6, feast=1.6, fight=1.65, clay=1.65, tide=1.6, fog=1.6, sneak=1.6, reception=1.65, thrym=1.65, ride=1.7, ice=1.6, serpent=1.65, steps=1.7, stepsBed=1.6, after=1.7)
 EDGE = .1                                                                                                     # seconds of the loop's other end kept on each side of it, so that it joins however a browser counts an MP3's first samples
 def play(name): s, plan, o = globals()[name](); return s, mixdown(s, plan, **o)[0]
 def write(q):
@@ -463,6 +438,6 @@ def main():
     j = pack.index(); m = j.setdefault('music', {})
     for n, f in USE.items():
         L = next((made[k] for k in f if k in made), 0)                                                       # the layers of a track are the same length
-        if L: q = ['mu_%s.mp3' % k for k in f]; s = pack.seam([open(os.path.join(pack.OUT, k), 'rb').read() for k in q], EDGE, EDGE + L); m[n] = {'files': q, 'a': round(EDGE + s, 6), 'b': round(EDGE + s + L, 6), 'from': EDGE - .03, 'vol': VOL.get(n, 1)}
+        if L: q = ['mu_%s.mp3' % k for k in f]; s = pack.seam([open(os.path.join(pack.OUT, k), 'rb').read() for k in q], EDGE, EDGE + L); m[n] = {'files': q, 'a': round(EDGE + s, 6), 'b': round(EDGE + s + L, 6), 'from': EDGE - .03, 'vol': VOL.get(n, 1), **({'once': 1} if n == 'steps' else {})}
     pack.save(j)
 if __name__ == '__main__': main()

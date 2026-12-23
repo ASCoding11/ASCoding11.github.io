@@ -37,7 +37,7 @@
   }
   function step(dt) {
     var L = G.level, i, l; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
-    TW.Combat.step(dt); if (TW.Foes) TW.Foes.stepLoose(dt); if (TW.Rag) { TW.Rag.keep(); TW.Rag.update(dt); } stepScripts(dt); if (L.step) L.step(dt);
+    TW.Combat.step(dt); if (TW.Foes) TW.Foes.stepLoose(dt); if (TW.Rag) { TW.Rag.keep(); TW.Rag.update(dt); } stepScripts(dt); if (TW.Kit.jobs) TW.Kit.jobs(dt); if (L.step) L.step(dt);
   }
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
   function draw(al, dt, real) {

@@ -19,7 +19,6 @@ r = np.random.default_rng(1)
 def T(d): return np.arange(int(round(d * SR))) / SR
 def dec(d, tau, a=.0004): t = T(d); return np.exp(-t / tau) * (1 - np.exp(-t / a))                    # up in a, away in tau
 def bump(d, at, w): t = T(d); return np.exp(-.5 * ((t - at) / w) ** 2)
-def ease(d, a, b): return np.clip((T(d) - a) / max(1e-6, b - a), 0, 1) ** 2 * (3 - 2 * np.clip((T(d) - a) / max(1e-6, b - a), 0, 1))
 def seg(d, *pts):
     """A line through (seconds, value) points, for pitches and levels."""
     p = np.array(pts, float); return np.interp(T(d), p[:, 0], p[:, 1])
@@ -219,26 +218,10 @@ def buzz(d, f, tau, lo=700, hi=6000, a=.001): e = np.clip(saw(np.full(int(round(
 def zap(d, f0, f1, tp, tau, beta=2.4, ratio=1.41):
     """An electric shot: a tone that falls down a well, roughened by another."""
     t = T(d); f = f1 + (f0 - f1) * np.exp(-t / tp); p = 2 * np.pi * np.cumsum(f) / SR; return np.sin(p + beta * np.exp(-t / (tau * .8)) * np.sin(p * ratio)) * dec(d, tau, .0003)
-def servo(d, f0, f1, q=.5):
-    """A small geared motor."""
-    f = seg(d, (0, f0 * .7), (d * .25, f0), (d * .8, f1), (d, f1 * .8)) * (1 + .006 * slow(d, 60)); x = saw(f, n=12, tilt=1.1) * .5 + saw(f * 2.76, n=5, tilt=1.4) * .35 + bp(noise(d, 800, 9000), 2600, 1.5) * .25; e = seg(d, (0, 0), (d * .12, 1), (d * .85, .8), (d, 0)); return hp(x * e, 280)
-def clack(d=.12, f=1300, k=1., t60=.09): return mix((crack(d, .0011, 1500, 14000), .9), (metal(d, f, 10, 'plate', t60, 2.5, 5000), .8), (thump(d, 260 * k, 120, .006, .016, 2), .7), d=d)
-def clunk(d=.3, f=240, sub=120, t60=.22): return mix((thump(d, sub * 1.6, sub * .55, .014, .045, 2.6), 1), (metal(d, f, 20, 'tank', t60, 3, 2600), .65), (crack(d, .0016, 1200, 12000), .55), (body(d, 200, 1500, .014), .6), d=d)
 def swish(d, f0, f1, f2, at=.45, w=.2, q=1.1):
     """Something going past quickly."""
     return hiss(d, lambda t, f: bpg(lambda t: np.interp(t, [0, d * at, d], [f0, f1, f2]), q)(t, f) * band(f, 80, 13000)) * bump(d, d * at, d * w)
-def links(d, n, t0=0., t1=None, f=1500, k=1., acc=1.):
-    """A chain running: link after link."""
-    o = np.zeros(int(round(d * SR))); t1 = t1 or d * .95; u = (np.arange(n) + r.uniform(-.3, .3, n)) / n; pool = [metal(.12, f * r.uniform(.7, 1.6), 7, 'bar', r.uniform(.05, .14), 1.5, 5200) + crack(.12, .0008, 1500, 12000) * .4 for _ in range(9)]
-    for i in range(n): put(o, pool[r.integers(9)] * r.uniform(.35, 1) * k, int((t0 + (t1 - t0) * np.clip(u[i], 0, 1) ** acc) * SR))
-    return o
-def bells(d, f, t60=1.2, n=12, tilt=4., hit=.0012, damp=2600): q = ratios('bell', n); a = np.array([.35, 1, .55, .3, .8, .3, .25, .4, .15, .3, .1, .15, .1, .08, .06])[:n] * q ** (-tilt / 12.); return tones(d, np.r_[f * q, f * q * 1.0024], np.r_[a, a * .6], np.r_[1, 1] .repeat(n) * t60 / 6.9 / np.r_[1 + (f * q / damp) ** 1.1, 1 + (f * q / damp) ** 1.1], hit)
 def glass(d, f, t60=1.6, a=.02): q = np.array([1, 2.32, 4.25, 6.63, 9.38]); m = np.array([1, .5, .3, .16, .08]); return tones(d, np.r_[f * q, f * q * 1.0031], np.r_[m, m * .8], np.r_[t60 / 6.9 / q ** .5, t60 / 7.5 / q ** .5], a)
-def horn(d, fs, att=.12, rel=.35, cut=1500, rough=.0, lev=None, sag=.04, breath=.12):
-    """Steam or air through a horn, or several at once."""
-    e = np.clip(np.minimum(T(d) / att, (d - T(d)) / rel), 0, 1) ** .8; o = 0
-    for i, f in enumerate(fs): g = f * (1 - sag * (1 - np.clip(T(d) / att, 0, 1)) - sag * 1.4 * (1 - np.clip((d - T(d)) / rel, 0, 1))) * (1 + .0022 * slow(d, 5)); x = saw(g, n=int(min(48, 9000 / f)), tilt=.75); o = o + x * (lev[i] if lev else 1) * (1 + rough * slow(d, 30))
-    c = cut * (.35 + .65 * e); x = o * e; y = lp(lp(x, cut), cut * 1.6); return y / np.std(y) + breath * hiss(d, lambda t, f: band(f, 400, 7000)) * e / 1.
 def growl(d, f, form, amp, rough=.35, am=0.):
     """A throat that is not alive: low, uneven pulses through a mouth that opens and shuts. form: [(line of Hz, q, level)...]"""
     f = f * (1 + rough * .22 * slow(d, 38) + .04 * slow(d, 6)); src = saw(f, n=70, tilt=.8) + .5 * saw(f * .5, n=70, tilt=.7) + .35 * noise(d, 200, 7000, -3); src *= (1 + (am * np.sin(2 * np.pi * np.cumsum(np.full(len(f), 27.) * (1 + .2 * slow(d, 5))) / SR) if am else 0)); o = np.zeros(len(src)); hop = 512; w = np.hanning(2 * hop + 1)[:-1]
@@ -402,7 +385,18 @@ def creak_(k): d = [.8, .65, 1.0, .72][k]; v = [1, 1.2, .82, 1.08][k]; e = seg(d
 @sound(-14.5, 2, 32, over=2, bal=(12, 50, 29, 9))
 def haul(k): v = [1, .9][k]; d = [1.0, 1.1][k]; e = seg(d, (0, 0), (.1, .6), (.55, 1), (.72, .2), (d, 0)); return drive(mix((rope_(d, 50, 150 * v, e, .85 * v), 1), (stick(d, 24, 64 * v, [150, 246, 390, 640, 1040], e, .03), .8), (wool(d, .3, .12), .4), (leather(.12, .7), .5, .04), (thump(.4, 105, 50, .03, .07, 2.4), .7, .68), (wood(.3, 130 * v, .04), .5, .68)), 1.5)
 
+@sound(-13, 3, 40, over=4, bal=(18, 45, 28, 9), fin=.0001)
+def block(k): v = [1, .92, 1.08][k]; d = .5; return drive(mix((thump(d, 160 * v, 56, .018, .06, 2.9), 1), (wood(d, 196 * v, .05), 1), (wood(d, 303 * v, .03), .5, .003), (crack(d, .002, 800, 10000, -1), .8), (ironring(.4, 980 * v, .3), .2, .002), (leather(.1), .3, .01)), 1.8)                    # a round shield taking it
+@sound(-11.5, 3, 40, over=5, bal=(28, 46, 21, 5), fin=.0001)
+def hitB(k): v = [1, .92, 1.06][k]; d = .55; return drive(mix((thump(d, 165 * v, 46, .022, .08, 3.2), 1.15), (leather(.14, .85 * v), .9), (body(d, 110, 850, .04), 1), (crack(d, .003, 600, 7000, -3), .8), (tones(.1, np.array([460, 760, 1240]) * v, [1, .7, .4], [.012, .009, .006], .0003), .4, .002), (wool(.3, .06, .035), .25), (thump(.3, 92 * v, 44, .02, .06, 2.4), .5, .06)), 2.1)
+@sound(-16, 3, 40, over=2, bal=(3, 32, 47, 18), fin=.0001)
+def deflect(k): v = [1, 1.12, .9][k]; d = .5; return drive(mix((crack(d, .0014, 1500, 13000), .9), (ironring(d, 1090 * v, .4), .9), (wood(.2, 420 * v, .016), .6), (swish(d, 2600 * v, 1500, 500, .2, .14, 1.4) * (1 + .6 * np.sin(2 * np.pi * 31 * T(d))), .5)), 1.4)
+
 # ---------------------------------------------------------------- giants and the drowned
+@sound(-14.5, 4, 32, over=2, bal=(4, 54, 34, 8))
+def grunt(k): d = [.3, .36, .27, .33][k]; f = [138, 121, 152, 129][k]; V = [('a', 'o'), ('u', 'a'), ('e', 'a'), ('o', 'u')][k]; return drive(big(d, segx(d, (0, f * .9), (d * .25, f * 1.25), (d, f * .75)), ((0, V[0]), (d, V[1])), pip(d, 0, d, .015, d * .6), .4, .92, .16, .1), 1.7)
+@sound(-15.5, 3, 32, over=2, bal=(26, 50, 19, 5))
+def bodyfall(k): v = [1, .9, 1.1][k]; d = .62; return drive(mix((thump(d, 132 * v, 50, .025, .07, 2.6), 1), (body(d, 90, 700, .05), 1), (wool(.4, .05, .04), .5), (thump(.3, 118 * v, 55, .02, .05, 2.4), .65, .12 + .03 * k), (body(.3, 120, 900, .04), .5, .12 + .03 * k), (leather(.1, .7), .3, .13 + .03 * k), (chips(d, 14, .02, .08, 1200, 5000, .003), .15)), 1.6)
 def big(d, f, pts, e, rough=.45, k=.66, air=.0, am=.25): x = growl(d, f, mouth(d, *pts, k=k, q=(3.2, 4.5, 5), l=(1, .75, .35)), e, rough, am); return one(x) + air * one(noise(d, 250, 5000, -3) * e)
 @sound(-13.5, 5, 32, over=2, bal=(14, 58, 23, 5))
 def gruntG(k): d = [.42, .5, .36, .55, .44][k]; f = [82, 70, 92, 64, 76][k]; V = [('a', 'o'), ('u', 'a'), ('a', 'e'), ('o', 'u'), ('e', 'a')][k]; return drive(big(d, segx(d, (0, f * .85), (d * .3, f * 1.2), (d, f * .7)), ((0, V[0]), (d, V[1])), pip(d, 0, d, .03, d * .55), air=.12), 1.7)
@@ -498,7 +492,7 @@ def whimper(k):
 def clayStep(k): v = [1, .92, 1.07][k]; d = 1.15; return drive(mix((thump(d, 88 * v, 26, .055, .24, 3.3), 1.25), (body(d, 55, 480, .11), 1), (noise(d, 140, 1500, -3) * dec(d, .12, .02) * (1 + .5 * slow(d, 30)), .5), (stick(.5, 34, 14, [130, 210, 340, 560], bump(.5, .2, .1), .02, .8), .25, .1), (chips(d, 40, .05, .2, 400, 2600, .006), .3), (rumble(d, .3, 24, 120), .5)), 2)
 @sound(-10, 2, 32, over=5, bal=(26, 48, 21, 5))
 def clayBreak(k): v = [1, .92][k]; d = 1.35; return drive(mix((crack(d, .005, 300, 7000, -3), .9), (thump(d, 120 * v, 34, .04, .17, 3.1), 1.1), (body(d, 90, 900, .08), 1), (tones(.4, np.array([212, 347, 540, 890]) * v, [1, .8, .6, .3], [.03, .024, .016, .01], .0005), .6), (rocks(d, 34, .06, .24, 170, 620), .8), (chips(d, 110, .03, .26, 400, 3200, .007), .5), (noise(d, 200, 3000, -3) * dec(d, .3, .06), .25)), 2)
-@sound(-10, 2, 24, over=3, bal=(34, 52, 12, 2), floor=-42, fout=.5)
+@sound(-10, 1, 24, over=3, bal=(34, 52, 12, 2), floor=-42, fout=.5)
 def serpentLow(k):
     d = [4.2, 3.6][k]; f = [36, 41][k]; e = pip(d, 0, d, .9, 1.7); g = segx(d, (0, f * .85), (d * .4, f * 1.2), (d, f * .72)) * (1 + .01 * slow(d, 4)); x = saw(g, n=26, tilt=.75) + .7 * saw(g * 1.008, n=26, tilt=.75) + .5 * saw(g * 1.5, n=14, tilt=1); x = lp(np.tanh(x * 1.2), 420) * (1 + .3 * slow(d, 7)); return tail(drive(mix((x * e, 1), (noise(d, 26, 160, -2) * e * (1 + .4 * slow(d, 5)), .55), (bubbles(d, 60, np.clip(e, .01, 1), 90, 420, .05), .25)), 1.7), 2.6, .5, 40, 900, .05, 1.0)
 @sound(-7.5, 2, 24, over=6, bal=(26, 48, 20, 6), floor=-40, fout=.4)
@@ -521,6 +515,15 @@ def anvilHot(k): v = [1, .95, 1.04][k]; d = .62; return drive(mix((thump(d, 172 
 def bellows(k): d = [1.5, 1.35][k]; e = seg(d, (0, 0), (.2, .8), (.65, 1), (.8, .1), (.95, .45), (d, 0)); return mix((hiss(d, lambda t, f: bpg(lambda t: 420 + 500 * np.exp(-((t - .5) / .3) ** 2), .6)(t, f) * band(f, 60, 6000)) * e, 1), (stick(d, 22, 48, [190, 310, 520, 880], e, .02), .3), (leather(.12, .6), .4, .76), (thump(.3, 95, 52, .02, .05, 2.2), .5, .76), (noise(d, 40, 200, -2) * e * (1 + .4 * slow(d, 20)), .5))
 @sound(-14.5, 3, 32, over=1, bal=(12, 46, 30, 12))
 def oar(k): v = [1, .92, 1.08][k]; d = 1.05; t = T(d); return drive(mix((wood(.3, 165 * v, .04), .7), (thump(.3, 118, 60, .02, .05, 2.3), .7), (stick(.4, 40, 74 * v, [230, 380, 620, 1010], bump(.4, .2, .08), .018), .5, .02), (hiss(d, lambda t, f: bpg(lambda t: 560 + 1500 * np.exp(-((t - .3) / .14) ** 2), .5)(t, f) * band(f, 120, 9000)) * bump(d, .36, .14), 1), (bubbles(d, 80, bump(d, .5, .2) + .01, 260, 1900, .022), .7), (bubbles(d, 10, bump(d, .85, .08) + .001, 700, 2400), .3)), 1.3)
+@sound(-10.5, 1, 32, over=5, bal=(26, 48, 20, 6), floor=-40)
+def doorSlam(k): d = 1.5; return drive(mix((swish(.3, 80, 420, 200, .7, .2), .3), (thump(1.1, 108, 34, .04, .18, 3.1), 1.15, .12), (wood(.7, 84, .1), 1, .12), (wood(.5, 131, .06), .7, .126), (crack(.2, .004, 500, 9000, -2), .8, .12), (body(.6, 90, 900, .06), .8, .12), (metal(.4, 390, 10, 'bar', .2, 2, 2800), .2, .13), (wood(.4, 150, .05), .5, .33), (thump(.4, 110, 52, .02, .06, 2.4), .4, .33), (stick(.5, 60, 24, [230, 380, 640], dec(.5, .14, .01), .014), .15, .2), (rumble(1.2, .3, 30, 150), .4, .12), d=d), 2)
+@sound(-11, 1, 32, over=5, bal=(20, 47, 25, 8), floor=-40)
+def benchOver(k):
+    d = 1.9; P = [(stick(.3, 60, 130, [240, 400, 660, 1080], seg(.3, (0, .4), (.24, 1), (.3, 0)), .015), .4)]
+    for x, a, f in ((.26, 1, 118), (.36, .6, 160), (.55, .75, 131), (.78, .35, 175), (1.02, .2, 150)): P += [(wood(.4, f, .06), a, x), (thump(.4, f, 48, .022, .07, 2.7), a * .9, x), (crack(.1, .002, 700, 8000, -2), a * .6, x)]
+    for x in r.uniform(.3, 1.3, 9): P.append((wood(.2, r.uniform(420, 800), .018), r.uniform(.12, .35), x))
+    for x in (.34, .5, .9): P.append((ironring(.35, r.uniform(1400, 2200), .25), .12, x))
+    return drive(mix(*P, (bubbles(d, 40, bump(d, .55, .2) + .001, 400, 2600), .2), (chips(d, 30, .28, .2, 900, 5000), .2), d=d), 1.8)
 @sound(-16.5, 2, 32, over=1, bal=(8, 42, 36, 14))
 def net(k): d = [.72, .65][k]; return drive(mix((swish(d, 300, 1500, 420, .32, .17, .8) * (1 + .5 * slow(d, 50)), 1), (rope_(d, 120, 60, bump(d, d * .3, d * .16)), .4), (mix(*[(rock(.08, r.uniform(700, 1300), .006), r.uniform(.3, 1), x) for x in r.uniform(.38, .55, 7)], d=d), .5), (thump(.3, 105, 58, .02, .045, 2.2), .5, .42)), 1.3)
 @sound(-13.5, 1, 32, over=2, bal=(18, 44, 26, 12), floor=-40, fout=.3)
@@ -570,8 +573,13 @@ def goal(k): d = 1.7; return mix((skin(.7, 98, .1, .5), .7), (pluck(d, 293.7, 1.
 def save(k): d = 2.3; return mix((skin(.8, 82, .12, .5), .7), *[(pluck(d - x, f, 2., .8), a, x) for f, a, x in ((146.8, .8, .02), (220, .6, .12), (293.7, .6, .24), (329.6, .5, .38), (440, .5, .54))], (lp(saw(np.full(int(round(d * SR)), 146.8), n=16, tilt=1.2), 900) * pip(d, .1, d, .6, 1.2), .16), d=d)
 @sound(-16, 1, 32, over=1, bal=(18, 54, 23, 5), floor=-42, fout=.3)
 def fail(k): d = 2.3; return drive(mix((skin(1.1, 62, .2), 1), (pluck(d, 220, 1.6, .7), .6, .05), (pluck(d - .25, 174.6, 1.6, .7), .6, .25), (pluck(d - .5, 146.8, 1.8, .7), .7, .47), (skin(1, 58, .2), .6, .5), (lp(saw(segx(d, (0, 110), (d, 98)), n=18, tilt=1), 700) * pip(d, .1, d, .5, 1.3), .25), d=d), 1.3)
-@sound(-10.5, 1, 32, over=5, bal=(38, 48, 13, 1), floor=-44, fout=.4, post=3)
+@sound(-10.5, 1, 32, over=2.5, bal=(38, 48, 13, 1), floor=-44, fout=.4, post=3)
 def step9(k): d = 1.9; return drive(mix((skin(d, 56, .34, .5), 1), (thump(d, 84, 38, .05, .4, 5), .9), (thump(d, 168, 76, .05, .22, 3), .5), (lp(thump(.9, 62, 34, .05, .16, 2.6), 300), .4, .25), (body(d, 50, 260, .1), .4), (rumble(d, .5, 28, 110, .02), .25)), 3.4)
+
+@sound(-15.5, 1, 32, over=2, bal=(3, 52, 38, 7), floor=-40, fout=.3)
+def bowNote(k):
+    """One low bowed G, for A.step() in js/audio.js, which turns it into the notes of the tune."""
+    d = 2.9; f = segx(d, (0, 190), (.05, 196), (d, 196)); g = np.clip(1 + .3 * slow(d, 55), .2, 2); e = pip(d, 0, d, .09, 2.2); x = sum(saw(f * q * (1 + .002 * slow(d, 6) + .0018 * slow(d, 70)), n=44, tilt=.95) * a for q, a in ((1, 1), (1.002, .45))); return mix((pk(pk(lp(x, 2600), 520, 1.4, 4), 980, 2, 4) * g * e, 1), (noise(d, 700, 7000, -2) * e * g * (.4 + 1.5 * np.exp(-T(d) / .08)), .10))
 
 # ---------------------------------------------------------------- places
 def cgr(n, m, make, lo=.05):
@@ -589,7 +597,7 @@ def plain(f, *a, **k):
     """Makes a short sound in the middle of making a loop."""
     keep = CIRC[0]; CIRC[0] = False; y = f(*a, **k); CIRC[0] = keep; return y
 def howl(n, f0, k, span, q=11, a=(1, 4)): w = cslow(512, *a); g = np.arange(512) / 512; I = lambda u: np.interp(u, g, w, period=1); return chiss(n, lambda u, f: bpg(lambda u: f0 * 2 ** (span * I(u)), q)(u, f) * np.clip(.55 + .45 * I(u), .06, 2), 2048) * k
-@sound(-16, 1, 24, 8.192, bal=(16, 44, 28, 12))
+@sound(-16, 1, 24, 6.144, bal=(16, 44, 28, 12))
 def amSea(n):
     u = np.arange(n) / n; s = lambda p: np.clip(.5 + .5 * np.sin(2 * np.pi * (2 * u + p)), 0, 1) ** 2.2; k = .3 + .7 * s(0) + .2 * np.clip(np.sin(2 * np.pi * (3 * u + .3)), 0, 1); w = lambda q, p: .5 + .5 * np.sin(2 * np.pi * (2 * q + p)); return cnoise(n, 34, 190, -2) * .22 * (.5 + .5 * s(.1)) + chiss(n, lambda q, f: bpg(lambda q: 300 * 3.4 ** w(q, 0), .55)(q, f) * band(f, 80, 8000)) * .5 * k + chiss(n, lambda q, f: band(f, 1500, 11000) * (f / 3000 + .01) ** -.5) * .15 * (.2 + .8 * s(-.14)) + cbub(n, 800, 300, 2200, .016) * .07
 @sound(-18, 1, 24, 6.144, bal=(16, 50, 27, 7))
@@ -651,7 +659,11 @@ def thunder1(k): d = 4.0; t = T(d); x = one(sky(260, d, 2600, seed=5)); return d
 def thunder2(k): d = 4.8; x = one(sky(1100, d, 3000, seed=12)); return drive(mix((np.sign(x) * np.abs(x) ** .8 * pip(d, 0, d, .03, 2.5), 1), (rumble(d, 2.2, 28, 190, .3, 3.2), .75)), 1.6)
 @sound(-16, 1, 24, over=5, bal=(38, 54, 7, 1), floor=-42, fout=1.)
 def thunder3(k): d = 5.2; x = one(sky(3200, d, 3600, seed=33)); return drive(mix((lp(x, 420) * pip(d, 0, d, .4, 3), .7), (noise(d, 30, 240, -2) * pip(d, 0, d, .8, 3.2) * np.clip(.6 + .6 * slow(d, 2.6), .05, 2), 1)), 1.4)
-@sound(-14, 2, 24, over=3, bal=(20, 62, 16, 2), floor=-42, fout=.8)
+@sound(-12, 1, 24, over=4, bal=(36, 50, 13, 1), floor=-42, fout=1.)
+def distant(k):
+    """The hammer landing on something that is not land, over the edge of the world; and then what it hit, turning over."""
+    d = 5.6; g = segx(d, (0, 30), (2.6, 46), (d, 31)); low = lp(np.tanh((saw(g, n=22, tilt=.8) + .7 * saw(g * 1.007, n=22, tilt=.8)) * 1.2), 360) * pip(d, 1.1, d, 1.3, 2.4) * (1 + .3 * slow(d, 5)); return tail(drive(mix((lp(thump(2, 86, 30, .08, .4, 3), 500), 1), (lp(ironring(2.4, 311, 2), 900), .16, .02), (low, .7), (noise(d, 26, 150, -2) * pip(d, .2, d, 1.5, 2.6) * (1 + .4 * slow(d, 4)), .5)), 1.6), 3.2, .7, 40, 800, .15, 1.2)
+@sound(-14, 1, 24, over=3, bal=(20, 62, 16, 2), floor=-42, fout=.8)
 def snore(k):
     d = 5.6; f = seg(d, (0, 21), (.8, 17), (1.9, 25), (2.3, 27), (d, 20)) * (1 + .07 * slow(d, 9)); ph = np.cumsum(f) / SR % 1; fl = np.exp(-ph * 4.2) + .06; inn = seg(d, (0, 0), (.3, .5), (1.6, 1), (2.15, .85), (2.32, 0), (d, 0)); out = seg(d, (0, 0), (2.7, 0), (3.2, .8), (3.9, .6), (d, 0)); s = noise(d, 45, 2600, -5) * fl
     a = pk(pk(bp(s, [230, 205][k], .8), 120, 2, 9), [520, 470][k], 4, 9) * inn; w = hiss(d, lambda t, g: bpg(lambda t: 260 + 520 * np.exp(-((t - 3.3) / .5) ** 2), .6)(t, g) * band(g, 60, 5000)) * out * (1 + .15 * slow(d, 8)); return tail(drive(mix((a, 1), (w, .5), (thump(.7, 74, 36, .05, .14, 2.4), .3, 2.3)), 1.5), 2.8, .55, 45, 1300, .12, 1.6)

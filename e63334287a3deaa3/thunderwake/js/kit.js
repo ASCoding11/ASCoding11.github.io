@@ -25,6 +25,7 @@
     W.near(x, z, s, []).forEach(function (q) { if (q !== b && q.smash && !q.off && Math.abs(q.y0 - b.y1) < .12) q.smash(null, 'fall', new V3(q.x, q.y0, q.z), new V3(0, -.3, 0)); });
   };
 
+  TW.on('drawn', function () { if (K.lv && K.lv.steps && K.lv.steps.length) TW.Mat.steps(K.lv.steps, TW.R.camera.position); });
   // ------------------------------------------------------------------ fire
   K.fire = function (x, y, z, size, o) { var f = Object.assign({ x: x, y: y, z: z, size: size, on: true, t: Math.random() * 9, e: 0, s: Math.random() * 99 }, o); f.p = new V3(x, y + .3 * size, z); if (!f.baked) f.hold = F.hold({ pos: f.p, k: 7 * size, col: f.blue ? [.4, .7, 1] : [1, .55, .22], r: 8 + 5 * size }); K.fires.push(f); return f; };
   K.douse = function (f, on) { f.on = !!on; if (f.hold) f.hold.k = on ? 7 * f.size : 0; if (!on) F.puff(f.x, f.y, f.z, 8, { s0: .3 * f.size, s1: 2 * f.size, speed: 1.2, a: .5, grav: -1.5 }); };
