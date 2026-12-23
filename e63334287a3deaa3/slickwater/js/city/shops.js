@@ -349,19 +349,33 @@
     // the hotel at 59th and Fifth, under its green awnings (mideast-5th.js)
     [598.2, -1154.9, 598.2, -1142.4, 2, 0, 0.84, 0.52, 4.3, 0.1, 0, [], 'boutique leather'],
     // the Empire State Building, to both sides of its doors on Fifth (towers.js, esbShop)
-    [567.25, 952.1, 567.25, 893.9, 11, 1.6, 0.82, 0.46, 5.05, 0.03, 0, [3, 4, 5, 6, 7], 'cafe souvenir']
+    [567.25, 952.1, 567.25, 893.9, 11, 1.6, 0.82, 0.46, 5.05, 0.03, 0, [3, 4, 5, 6, 7], 'cafe souvenir'],
+    // Broadway below Canal Street and round City Hall (downtownbway.js: 401, One Walker, 100 Church, 39, 45, 55, 52, 50, 42, 32, and 88 Greenwich); the bays by the doors stay as they are
+    [849.4, 4500.4, 849.9, 4484.9, 3, 0, 0.826, 0.5, 3.9, 0.04, 0, [1], 'deli furniture'],
+    [803.2, 4498.8, 849.4, 4500.4, 10, 0, 0.826, 0.5, 3.9, 0.04, 0, [6, 7], 'deli tailor gallery'],
+    [626.2, 4512.7, 652.2, 4556.7, 10, 0, 0.82, 0.41, 3.92, 0.04, 0, [4, 5], 'cafe bar cafe diner bar'],
+    [664.2, 4555.3, 665.8, 4513, 8, 0, 0.82, 0.41, 3.92, 0.04, 0, [3, 4], 'hair cafe'],
+    [637.6, 5363.3, 639.2, 5315.7, 10, 0, 0.804, 0.44, 4.6, 0.04, 0, [4, 5], 'electronics cafe'],
+    [745, 6160.8, 746.8, 6134.2, 6, 0, 0.804, 0.4, 4.5, 0.04, 0, [2, 3], 'cafe diner'],
+    [746.8, 6134.2, 748.4, 6109.7, 5, 0, 0.804, 0.43, 4.6, 0.04, 0, [2], 'barber deli'],
+    [749.5, 6089.6, 750.5, 6076.4, 3, 0, 0.804, 0.47, 4.6, 0.04, 0, [1], 'cafe'],
+    [774.6, 6066.9, 772.1, 6104.6, 8, 0, 0.935, 0.47, 4.6, 0.04, 0, [3, 4], 'cafe bank'],
+    [772, 6104.6, 771.2, 6128.9, 5, 0, 0.804, 0.4, 5.1, 0.04, 0, [2], 'cafe deli'],
+    [771.2, 6128.9, 770.4, 6164.4, 8, 0, 0.804, 0.4, 4.5, 0.04, 0, [3, 4], 'deli cafe clothes phone'],
+    [770.4, 6164.4, 769.2, 6180.7, 4, 0, 0.804, 0.4, 4.5, 0.04, 0, [1, 2], 'bakery pizza'],
+    [554.9, 6009.6, 563.5, 6048.2, 9, 0, 0.804, 0.35, 3.97, 0.04, 0, [4], 'bar cleaner pets diner gallery']
   ];
   // The corners of the Ladies' Mile and Park Avenue South (chelsea-fifth.js, chelsea-gramercy.js): what is sold behind each name over the glass, bay after bay from the left;
   // the lines for them are worked out from the building's own list of fronts and tiers (V.tierFloors). A name of several bays, or none: the shop before goes on
   var TIERS = { telegraph186: 'books shoes', dome141: 'bakery boutique sweets', druggist874: 'pharmacy phone cosmetics', bookMethod: 'books books furniture clothes', shellGable: 'jewelry', humour110: 'toys toys shoes shoes',
     carpets880: 'furniture furniture furniture', cabinet876: 'furniture furniture', warren903: 'boutique toys', wool160: 'clothes clothes fabric', fifth111: 'vintage shoes herbs', ladies91: 'boutique leather', fork935: 'cosmetics boutique clothes',
-    masons71: 'juice supply gourmet leather', crest27: 'cosmetics books supply', through149: 'boutique optician', corner79: 'florist fabric', park257: 'boutique bakery supply', park225: 'fabric fabric', park215: 'clothes gourmet',
+    masons71: 'juice supply gourmet leather', crest27: 'cosmetics books supply', through149: 'boutique optician', corner79: 'florist fabric', goelet894: 'furniture jewelry boutique', boards156: 'clothes boutique leather', park257: 'boutique bakery supply', park225: 'fabric fabric', park215: 'clothes gourmet',
     collegeHotel: 'supply cafe', steppedHotel: 'books' };
   function tiers() {
     var V = RP.Villages, B = V && V.tierFloors, k; if (!B) return; tiers = function () {};
     for (k in TIERS) if (B[k]) (function (o, K) {
-      var t = o.T[0], c = (t[1] - t[0]) / 5; if (!/G$/.test(t[2])) return;   // (the style of these shop windows: 4.4 m of glass in a bay of 5.4, 3.5 m high on a sill of 0.55, in a floor of 5)
-      o.F.forEach(function (f) { if (!f[1]) return; var s = V.side(o.P, f[0]); OWN.push([s[0][0], s[0][1], s[1][0], s[1][1], f[1], 0.4, 0.8, 0.57 * c, 3.46 * c, 0.03, 0, [], K]); });
+      var t = o.T[0], c = (t[1] - t[0]) / 5, g = /G$/.test(t[2]) ? [0.8, 0.57 * c, 3.46 * c] : /[LB]$/.test(t[2]) ? [0.74, 0.42, 3.85] : null; if (!g) return;   // (these shop windows: 4.4 m of glass in a bay of 5.4, 3.5 m high on a sill of 0.55, in a floor of 5; under a great arch the lowest 4 m)
+      o.F.forEach(function (f) { if (!f[1]) return; var s = V.side(o.P, f[0]); OWN.push([s[0][0], s[0][1], s[1][0], s[1][1], f[1], 0.4, g[0], g[1], g[2], 0.03, 0, [], K]); });
     })(B[k], TIERS[k]);
   }
   O.OWN = OWN;   // (the windows stay lit until midnight, whatever hours the shop keeps)

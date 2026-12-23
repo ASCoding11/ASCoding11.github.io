@@ -16,7 +16,7 @@ ONE = set('''restaurantRow mima west42 penn1 americas1221 s1177 sixth1230 e59_20
  demarest broadway1717 s1345 greenwich310 martinique gemTower fifth510 madison383 madisonOne broadway770 shelton hotelLexington elevenTimes west57_217 w57_130 s1133 greenwich sixth378 homeLife canal54 seventhS115 hudsonSq7 s1155 heraldGlass
  redCorner14 park500 park300 bleecker65 third797 secondAve189 unPlaza845 splitHotel hudson513 greenwich643 cps240 seventhS137 gerard fifth520 fifth2 aeolian fifth600 fifth400 canal254 leonard108 canal241 prospectTower pennSouth2
  seventhS156 seventhS179 seventhS82 threeTimes haleMeridian gilsey harvard fifth70 fifth401 fifth111 leonard56 broadway901 lincolnBuilding bway831 bway827 rooseveltBuilding lex541 pj mott25 bowery130 commodore bowery58 copper'''.split())
-NOT = {'vblock36', 'lofts331'}   # a garage's sign over the shop; a wall across it
+NOT = {'vblock36', 'lofts331', 'christopher70'}   # a garage's sign over the shop; a wall across it; a street floor of its own on all sides
 out = []; seen = set()
 # buildings that keep their own doors and get shops only in the flat glass to either side (chosen by eye, from pictures)
 WING = set('''s1177 americas1335 s1120 bofa mall33 broadway280 s1166 s1155 s1133 s1345 americas32 west57_217 broadway770 houston250 parkSouth200 collegeHotel madisonRoosevelt mima west34_50'''.split())
