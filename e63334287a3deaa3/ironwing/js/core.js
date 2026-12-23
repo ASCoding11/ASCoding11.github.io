@@ -74,9 +74,11 @@
     diff: [                                                 // Recruit, Regular, Veteran
       // aiTurn: how hard enemy fighters turn; onYou: how many of them attack you at once; hitYou: what your rounds do to an
       // enemy fighter; hitWing: what your wingmen's do to any enemy aircraft (so most of the kills are yours to take)
-      { aiAim: 0.45, dmgTaken: 0.5, aiTurn: 0.5, onYou: 1, hitYou: 1.8, hitWing: 0.5, aaAim: 0.42, assist: 1.4 },
-      { aiAim: 0.52, dmgTaken: 0.65, aiTurn: 0.52, onYou: 2, hitYou: 1.6, hitWing: 0.6, aaAim: 0.55, assist: 1 },
-      { aiAim: 1.05, dmgTaken: 1.45, aiTurn: 0.85, onYou: 3, hitYou: 1, hitWing: 0.8, aaAim: 1.1, assist: 0.6 }
+      // seek: how near you look to them beside your wingmen (1: they take whoever is nearest; less: they come for you); react: how soon one
+      // breaks away with somebody on its tail (chance a second). Veteran is far harder than Regular without them, so it keeps 1 and 0.35
+      { aiAim: 0.45, dmgTaken: 0.5, aiTurn: 0.5, seek: 1, react: 0.35, onYou: 1, hitYou: 1.8, hitWing: 0.5, aaAim: 0.42, assist: 1.4 },
+      { aiAim: 0.74, dmgTaken: 0.65, aiTurn: 0.66, seek: 0.5, react: 0.6, onYou: 2, hitYou: 1.6, hitWing: 0.6, aaAim: 0.6, assist: 1 },
+      { aiAim: 1.05, dmgTaken: 1.45, aiTurn: 0.85, seek: 1, react: 0.35, onYou: 3, hitYou: 1, hitWing: 0.8, aaAim: 1.1, assist: 0.6 }
     ],
     cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7 },  // m behind, m above, degrees, degrees at top speed, 1/s
     autoland: { range: 9000, clear: 2200, speed: 52, cut: 900, again: 550 },   // m, m (no enemy planes nearer), m/s on finals, m from touchdown where the picture comes back (and after the first one of a mission)
@@ -97,6 +99,10 @@
     gLimit: 8,                         // g, the stick eases off above this (the propeller fighter never reaches it for long)
     sit: 0                             // degrees nose-up on its wheels (a nose wheel sits level; the tail-wheel fighter: 6)
   });
+  /* the numbers in force. A mission can have its own for some of them on Regular (`regular`): GENTLE where the better enemy pilots
+     would be too much, in Flight School, Dawn Strike and The Narrows. Recruit and Veteran are the same in every mission. */
+  IW.GENTLE = { aiAim: 0.52, aiTurn: 0.52, seek: 1, react: 0.35, aaAim: 0.55 };
+  IW.diff = () => { const M = IW.mission, D = M.def, d = IW.TUNING.diff[M.diff]; return M.diff === 1 && D && D.regular ? D.regRow || (D.regRow = Object.assign({}, d, D.regular)) : d; };
   IW.DIFF_NAMES = ['Recruit', 'Regular', 'Veteran'];
 
   // ---------------------------------------------------------------- maths

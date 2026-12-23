@@ -9,7 +9,7 @@
   const T = IW.TUNING, A = T.ai, V3 = THREE.Vector3, Q = THREE.Quaternion, deg = IW.deg;
   const U = IW.units = { planes: [], ships: [], structures: [], targets: [], airfields: [] };
   const tA = new V3(), tB = new V3(), tC = new V3(), UPW = new V3(0, 1, 0), mB = new THREE.Matrix4(), tq = new Q();
-  const diff = () => T.diff[IW.mission.diff];
+  const diff = () => IW.diff();
   const aaAim = () => diff().aaAim * (IW.mission.def && IW.mission.def.aa || 1);      // a mission can have gentler gunners (`aa`)
   function segSphere(p0, p1, c, r) {
     const dx = p1.x - p0.x, dy = p1.y - p0.y, dz = p1.z - p0.z, fx = p0.x - c.x, fy = p0.y - c.y, fz = p0.z - c.z;
@@ -143,6 +143,7 @@
         if (this.escort && this.escort.alive && e.pos.distanceTo(this.escort.pos) > 3500) d += 2500;   // escorts stay near their bombers
         if (this.team === 'blue' && e.role && e.role !== 'fighter') d *= 0.7;                          // wingmen go for the bombers first
         if (cover && e.tgt === P && !e.wait) d *= 0.5;                                                 // covering you: before anyone, whoever is on you
+        if (e.isPlayer && this.team === 'red') d *= diff().seek;                                       // better pilots go for the leader rather than whoever is nearest
         if (e.isPlayer && full) d += 5000;
         if (this.hunt && e.tag === this.hunt) d *= 0.3;                                                // sent after one flight (interceptors after the bombers you escort)
         if (d < bd || (e.isPlayer && full && !best && d < bd + 5000)) { bd = d; best = e; }
@@ -196,7 +197,7 @@
       // overshoot: break away instead of ramming
       if (dist < 180 && ang < 40 * deg && this.dir.dot(t.vel.clone().normalize()) < 0.6) { this.st = 'extend'; this.stT = 0; this.extDir = this.dir.clone().add(new V3((Math.random() - 0.5) * 1.2, 0.5, (Math.random() - 0.5) * 1.2)).normalize(); }
       // someone on my tail?
-      if (this.stT > 2 && Math.random() < dt * 0.35 * this.skill) {
+      if (this.stT > 2 && Math.random() < dt * (this.team === 'red' ? D.react : 0.35) * this.skill) {
         for (const e of U.planes) { if (!e.alive || e.team === this.team) continue; const d = e.pos.distanceTo(this.pos); if (d > 700) continue; const ef = e.isPlayer ? e.fwd() : e.dir; if (ef.angleTo(this.pos.clone().sub(e.pos).normalize()) < 12 * deg) { this.evade(); break; } }
       }
       // fire when the lead point is in the gun cone
