@@ -86,6 +86,25 @@
       if (Math.abs(gy - y) < 0.45 && !W.blocked(nx, gy + 0.1, nz, TU.radius, 1.5)) { spot.x = nx; spot.z = nz; spot.y = gy; return; }
     }
   }
+  // A place worked out on a map can lie inside a house (a mission spreads its men along a straight line from one street to the next): walls
+  // all round, no way out, a red dot that never comes. Once the walking map there is in, he is put at the nearest spot under the open
+  // sky that the street can be reached from. Rooms people can walk into are left alone, and so is anybody up on a roof or a floor
+  function seat(g) {
+    var N = W.nav; if (!N || g.seatV === N.v || g.down || g.out) return;
+    var x = g.pos.x, z = g.pos.z, R = N.nx * N.cell, i, r, k; if (x < N.x0 + 6 || z < N.z0 + 6 || x > N.x0 + R - 6 || z > N.z0 + R - 6) return;
+    g.seatV = N.v; if (Math.abs(g.pos.y - N.y) > 1.2 || g.state === 'combat' && W.navOk(x, z)) return;
+    if (!W.blocked(x, g.pos.y + 0.1, z, 0.2, 1.5) && (W.navOk(x, z) || !(W.roofAt && W.roofAt(x, z) > 0.5))) return;   // (in a wall or a parked car; roofAt only while the walls themselves aren't in yet)
+    var L = RP.Rooms && RP.Rooms.list || []; for (i = 0; i < L.length; i++) if (L[i].st === 'coming' && Math.hypot(L[i].x - x, L[i].z - z) < 40) { g.seatV = -1; return; } else if (L[i].st === 'in' && L[i].has(x, z, g.pos.y + 0.5)) return;
+    var c = RP.Roads && RP.Roads.snap && RP.Roads.snap(x, z, undefined, null, g.pos.y), tries = 0, tight, D;
+    // first open ground with room round it and between the men, then whatever there is
+    for (tight = 0; tight < 2; tight++) for (r = 1, tries = 0, D = tight ? 1.4 : 3; r < 40 && tries < 4; r += r < 12 ? 1 : 2.5) for (k = 0; k < 16 && tries < 4; k++) {
+      var a = k * Math.PI / 8 + r, nx = x + Math.cos(a) * r, nz = z + Math.sin(a) * r; if (!W.navOk(nx, nz) || !tight && !(W.navOk(nx + 2, nz) && W.navOk(nx - 2, nz) && W.navOk(nx, nz + 2) && W.navOk(nx, nz - 2))) continue;
+      for (i = 0; i < RP.G.guards.length; i++) { var o = RP.G.guards[i]; if (o !== g && Math.abs(o.pos.x - nx) < D && Math.abs(o.pos.z - nz) < D) break; } if (i < RP.G.guards.length) continue;
+      var y = W.ground(nx, nz, g.pos.y + 1.2).y; if (Math.abs(y - g.pos.y) > 1 || W.blocked(nx, y + 0.1, nz, TU.radius, 1.5)) continue;
+      tries++; if (c && !W.path(nx, nz, c.x, c.z, 5000, y)) continue;   // (a yard with walls round it is no better)
+      g.pos.set(nx, y, nz); g.post.x = nx; g.post.z = nz; g.path = null; g.cover = null; g.actor.root.position.copy(g.pos); AI.seated = (AI.seated || 0) + 1; return;
+    }
+  }
   AI.spawnGuard = function (type, spot, opts) {
     opts = opts || {};
     spot = { x: spot.x, z: spot.z, y: spot.y, yaw: spot.yaw };
@@ -167,7 +186,9 @@
   }
   AI.disarm = disarm;
   // does he stay? k: how bad it is (1 as brave as he ever is, less is worse). True when he has had enough
-  function nerve(g, k) { if (g.brave || g.out || g.down || !g.alive || Math.random() < g.ty.nerve * k + (g.ty.nerve > 0.9 ? 0.2 : 0)) return false; quit(g); return true; }
+  // (while others still stand beside him nobody gives up in the first ten seconds, nor straight after somebody else did: one man down used to bring
+  // the hands of the other three up within four seconds, and that was the fight)
+  function nerve(g, k) { var s = SQ[g.ty.side], now = RP.G.time; if (s && s.men.length > 1 && (now - s.t0 < 10 || now - s.quitT < 5)) return false; if (g.brave || g.out || g.down || !g.alive || Math.random() < g.ty.nerve * k + (g.ty.nerve > 0.9 ? 0.2 : 0)) return false; if (s) s.quitT = now; quit(g); return true; }
   AI.nerve = nerve;
   function quit(g, how) {
     var p = RP.G.player; if (g.out || !g.alive || g.ko) return;
@@ -321,6 +342,7 @@
     for (k = 1.05; k > 0.6 && !c.pk; k -= 0.35) { x = c.x + tx * s * k; z = c.z + tz * s * k; if (W.navOk(x, z) && !W.blocked(x, c.y + 0.1, z, TU.radius, 1.5)) c.pk = { x: x, z: z, y: c.y }; if (!c.room) break; }   // (in a room a shorter step will do)
     return c.pk;
   }
+  var TOP = 30;   // so many of the nearest are looked at closely
   function pickCover(g, kp) {
     var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z), rm = RP.Rooms && RP.Rooms.of(g.pos.x, g.pos.z, g.pos.y + 0.5), rid = rm ? rm.id : null;
     for (i = 0; i < pts.length; i++) {
@@ -333,15 +355,17 @@
       if (g.retreat) s += dpc * 0.22; else s -= Math.abs(dpc - range * 0.55) * 0.06 * g.ty.aggr;
       if (g.flank) s += (1 - Math.abs((c.x - kp.x) * fx + (c.z - kp.z) * fz) / dpc) * 5;                       // to your side, out of what you are looking at
       if (g.crowd) s -= g.crowd(c);
-      for (k = n++; k > 0 && _top[k - 1].s < s; k--) { if (k < 16) { _top[k] = _top[k] || {}; _top[k].s = _top[k - 1].s; _top[k].c = _top[k - 1].c; } }
-      if (k < 16) { _top[k] = _top[k] || {}; _top[k].s = s; _top[k].c = c; } n = Math.min(n, 16);
+      for (k = n++; k > 0 && _top[k - 1].s < s; k--) { if (k < TOP) { _top[k] = _top[k] || {}; _top[k].s = _top[k - 1].s; _top[k].c = _top[k - 1].c; } }
+      if (k < TOP) { _top[k] = _top[k] || {}; _top[k].s = s; _top[k].c = c; } n = Math.min(n, TOP);
     }
-    // of the best sixteen: hidden while he is down, and above all a clear shot when he looks out (else he stands there looking at the back of a van)
-    var best = null, bs = -1e9; for (i = 0; i < n; i++) {
-      c = _top[i].c; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) sc -= g.retreat ? 3 : g.mate || g.ty.side && SQ[g.ty.side] && SQ[g.ty.side].men.length > 1 ? 5 : 12;   // (one of several may sit it out behind a van; somebody alone may not)
-      if (sc > bs) { bs = sc; best = c; }
+    // half of them at most may sit it out where he can't fire (all four of a squad used to, round the corner from you, and never fired a round)
+    var sq = !g.mate && SQ[g.ty.side], idle = 0; if (sq) for (i = 0; i < sq.men.length; i++) if (sq.men[i] !== g && sq.men[i].cover && sq.men[i].noShot) idle++; var sit = g.mate || sq && idle < Math.floor(sq.men.length / 2);
+    // of the best of them: hidden while he is down, and above all a clear shot when he looks out (else he stands there looking at the back of a van)
+    var best = null, bs = -1e9, blind = false, no; for (i = 0; i < n; i++) {
+      no = false; c = _top[i].c; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) { sc -= g.retreat ? 3 : sit ? 5 : 9; no = true; }   // (somebody alone never does)
+      if (sc > bs) { bs = sc; best = c; blind = no; }
     }
-    return bs > -8 ? best : null;
+    g.noShot = blind; return bs > -8 ? best : null;
   }
 
   // ------------------------------------------------------------------ squads: everybody on one side who is in the fight
@@ -350,8 +374,8 @@
   function SQm(s, f) { for (var i = 0; i < s.men.length; i++) if (s.men[i].alive && !s.men[i].ko) f(s.men[i]); }
   function squads() {
     var k, L = RP.G.guards, i; for (k in SQ) { SQ[k].men.length = 0; SQ[k].best = null; }
-    for (i = 0; i < L.length; i++) { var g = L[i]; if (!g.alive || g.ko || g.state !== 'combat') continue; var s = SQ[g.ty.side] || (SQ[g.ty.side] = { men: [], n0: 0, flanker: null, canT: 0, back: 0, best: null }); s.men.push(g); if (!s.best || g.lastSeenT > s.best.lastSeenT) s.best = g; }
-    for (k in SQ) { s = SQ[k]; if (!s.men.length) { s.n0 = 0; s.back = 0; s.flanker = null; continue; } s.n0 = Math.max(s.n0, s.men.length); var f = s.flanker; if (f && (!f.alive || f.ko || f.state !== 'combat' || f.atCover || RP.G.time - f.flankT > 14)) { f.flank = false; s.flanker = null; s.flankNext = RP.G.time + 6 + Math.random() * 6; }
+    for (i = 0; i < L.length; i++) { var g = L[i]; if (!g.alive || g.ko || g.state !== 'combat') continue; var s = SQ[g.ty.side] || (SQ[g.ty.side] = { men: [], n0: 0, flanker: null, canT: 0, back: 0, best: null, t0: RP.G.time, quitT: -99 }); s.men.push(g); if (!s.best || g.lastSeenT > s.best.lastSeenT) s.best = g; }
+    for (k in SQ) { s = SQ[k]; if (!s.men.length) { s.n0 = 0; s.back = 0; s.flanker = null; continue; } if (!s.n0) s.t0 = RP.G.time; s.n0 = Math.max(s.n0, s.men.length); var f = s.flanker; if (f && (!f.alive || f.ko || f.state !== 'combat' || f.atCover || RP.G.time - f.flankT > 14)) { f.flank = false; s.flanker = null; s.flankNext = RP.G.time + 6 + Math.random() * 6; }
       // the freshest sighting is everybody's
       if (s.best && s.best.lastSeen) SQm(s, function (g) { if (g !== s.best && s.best.lastSeenT > g.lastSeenT + 0.4) { g.lastSeen.copy(s.best.lastSeen); g.lastSeenT = s.best.lastSeenT; } });
       // one of them goes round while somebody else is in cover with a clear view of you
@@ -363,7 +387,7 @@
     var p = RP.G.player, df = RP.diff(), L = RP.G.guards, i, g, now = RP.G.time; tokens = 0;
     if (!L.length) return;
     for (i = 0; i < L.length; i++) if (L[i].alive && L[i].token) tokens++;
-    if ((sqT -= dt) <= 0) { sqT = 0.25; squads(); if (Math.hypot(p.pos.x - still.x, p.pos.z - still.z) > 3) { still.x = p.pos.x; still.z = p.pos.z; still.t = now; } tidy(p); chatter(p); }
+    if ((sqT -= dt) <= 0) { sqT = 0.25; squads(); if (Math.hypot(p.pos.x - still.x, p.pos.z - still.z) > 3) { still.x = p.pos.x; still.z = p.pos.z; still.t = now; } tidy(p); chatter(p); for (i = 0; i < L.length; i++) if (L[i].alive && !L[i].mate) seat(L[i]); }
     var maxTok = RP.settings.difficulty === 'hard' ? 4 : RP.settings.difficulty === 'easy' ? 2 : 3;
     for (i = L.length - 1; i >= 0; i--) {
       g = L[i]; if (!g || !g.alive) continue;

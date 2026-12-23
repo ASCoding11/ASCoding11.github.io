@@ -50,7 +50,7 @@ fare: Follow that car.
 fare: No, sorry. I've always wanted to say it. Just take me home, but fast.
   > No, perdón. Siempre quise decirlo. Lléveme a mi casa, pero rápido.
 == f-spy-m chat
-fare: Could you look in the mirror a bit? As if we're being followed?
+fare: Could you look in the mirror a little? As if we're being followed?
   > ¿Podría mirar un poco el espejo? ¿Como si nos siguieran?
 == f-spy-z chat
 fare: We lost them. Whoever they were. Best Tuesday of my life.

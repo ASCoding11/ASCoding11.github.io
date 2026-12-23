@@ -44,7 +44,10 @@
   function look(x, y, z) { focus.x = x; focus.y = y; focus.z = z; focus.vx = focus.vz = 0; }
   // waits until the streets round there are in (the loop goes on turning meanwhile; tests turn it themselves)
   function wait(x, z, tell) {
-    var t0 = performance.now(), n = 0; return new Promise(function (ok) { (function again() { if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); if (++n > 3 && here(x, z) || performance.now() - t0 > 40000) return ok(); setTimeout(again, RP.test ? 8 : 30); })(); });
+    var t0 = performance.now(), n = 0, t1 = 0, L = RP.Landmarks; if (L) L.now = true; return new Promise(function (ok) { (function again() {
+      if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); var t = performance.now(); if (++n > 3 && !t1 && here(x, z)) t1 = t;
+      // (once the streets are in, the doors, flags and windows of the famous buildings round you get two seconds more, so none of it comes in before your eyes)
+      if (t1 && (!L || !L.busy(x, z, 260, 170) || t - t1 > 2000) || t - t0 > 40000) { if (L) L.now = false; return ok(); } setTimeout(again, RP.test ? 8 : 30); })(); });
   }
   Game.go = function (at, o) {
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;
