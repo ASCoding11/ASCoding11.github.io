@@ -331,18 +331,19 @@
       if (g.retreat) s += dpc * 0.22; else s -= Math.abs(dpc - range * 0.55) * 0.06 * g.ty.aggr;
       if (g.flank) s += (1 - Math.abs((c.x - kp.x) * fx + (c.z - kp.z) * fz) / dpc) * 5;                       // to your side, out of what you are looking at
       if (g.crowd) s -= g.crowd(c);
-      for (k = n++; k > 0 && _top[k - 1].s < s; k--) { if (k < 6) { _top[k] = _top[k] || {}; _top[k].s = _top[k - 1].s; _top[k].c = _top[k - 1].c; } }
-      if (k < 6) { _top[k] = _top[k] || {}; if (_top[k] === undefined) _top[k] = {}; _top[k].s = s; _top[k].c = c; } n = Math.min(n, 6);
+      for (k = n++; k > 0 && _top[k - 1].s < s; k--) { if (k < 16) { _top[k] = _top[k] || {}; _top[k].s = _top[k - 1].s; _top[k].c = _top[k - 1].c; } }
+      if (k < 16) { _top[k] = _top[k] || {}; _top[k].s = s; _top[k].c = c; } n = Math.min(n, 16);
     }
-    // of the best six: hidden while he is down, and a clear shot when he looks out
+    // of the best sixteen: hidden while he is down, and above all a clear shot when he looks out (else he stands there looking at the back of a van)
     var best = null, bs = -1e9; for (i = 0; i < n; i++) {
-      c = _top[i].c; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) sc -= 3; if (sc > bs) { bs = sc; best = c; }
+      c = _top[i].c; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) sc -= g.retreat ? 3 : g.ty.side && SQ[g.ty.side] && SQ[g.ty.side].men.length > 1 ? 5 : 12;   // (one of several may sit it out behind a van; somebody alone may not)
+      if (sc > bs) { bs = sc; best = c; }
     }
     return bs > -8 ? best : null;
   }
 
   // ------------------------------------------------------------------ squads: everybody on one side who is in the fight
-  var SQ = {}, tokens = 0, hitNext = 0, sqT = 0, bodyI = 0, chatT = 8, still = { x: 0, z: 0, t: 0 };
+  var SQ = {}, tokens = 0, hitNext = 0, lastShot = -99, sqT = 0, bodyI = 0, chatT = 8, still = { x: 0, z: 0, t: 0 };
   AI.squads = SQ;
   function SQm(s, f) { for (var i = 0; i < s.men.length; i++) if (s.men[i].alive && !s.men[i].ko) f(s.men[i]); }
   function squads() {
@@ -518,7 +519,7 @@
       var to = g.peek ? peekAt(c) || c : c; OW.x = to.x - g.pos.x; OW.z = to.z - g.pos.z; var od = Math.hypot(OW.x, OW.z);
       if (od > 0.12) moveBody(g, OW.x / od, OW.z / od, Math.min(2.6, od * 6), dt, false); else g.speed = M.approach(g.speed, 0, 14, dt);
       faceTo(g, kp, dt, 9); g.crouch = c.low && !g.peek ? 1 : 0; fire = g.peek && seen && od < 0.5;
-      if (g.peek && !seen && g.peekT < 0.4) { g.blindN = (g.blindN || 0) + 1; if (g.blindN > 2) { g.blindN = 0; g.coverT = 0; g.badCover = c; } } else if (seen) g.blindN = 0;     // nothing to see from here
+      if (g.peek && !seen && g.peekT < 0.4) { g.blindN = (g.blindN || 0) + 1; if (g.blindN > 1) { g.blindN = 0; g.coverT = 0; g.badCover = c; } } else if (seen) g.blindN = 0;     // nothing to see from here
     } else {
       // no cover to be had: keep moving, or close in
       g.strafeT -= dt; if (g.strafeT <= 0 || g.stuckT > 0.6) { g.strafeDir = g.stuckT > 0.6 ? -(g.strafeDir || 1) : Math.random() < 0.5 ? 1 : -1; g.strafeT = 1 + Math.random() * 2; g.stuckT = 0; }
@@ -568,7 +569,7 @@
       else { var s = (g.uid % 2 ? 1 : -1), sx = (p.pos.x - g.pos.x) / dP, sz = (p.pos.z - g.pos.z) / dP, bk = dP < stop - 0.5 ? 0.9 : 0; moveBody(g, -sz * s - sx * bk, sx * s - sz * bk, g.hot ? 0.5 : 1, dt, false); }
     }
   }
-  AI.goTo = goTo; AI.moveBody = moveBody;
+  AI.goTo = goTo; AI.moveBody = moveBody; AI.pickCover = pickCover; AI.peekAt = peekAt; AI.broken = broken;   // (the partner uses them too: switch.js)
   function faceTo(g, pt, dt, rate) { g.yaw = M.approachAngle(g.yaw, Math.atan2(pt.x - g.pos.x, pt.z - g.pos.z), rate, dt); }
   var _m = new T.Vector3(), _d = new T.Vector3(), _o = new T.Vector3(), GF = { spread: 0.25, dmgMul: 0.62 };
   // Whether a round hits is decided here, not by chance in the barrel. The first three always go past you; then the longer he has had
@@ -579,6 +580,7 @@
     var mz = g.model ? g.model.userData.muzzle.getWorldPosition(_o) : g.actor.chest(_o), far = d.range ? d.range[1] : 40, n = SQ[g.ty.side] ? SQ[g.ty.side].men.length : 1, hid = p.stealth || p.state === 'cover' || !inView(g.pos);
     var pk = g.ty.acc * df.acc * M.clamp(1.15 - dP / (far * 1.2), 0.15, 1) * (p.speed > 4 ? 0.55 : p.speed > 1.8 ? 0.8 : 1) * (p.state === 'cover' ? 0.55 : p.state === 'roll' ? 0.25 : 1) * (g.speed > 1 ? 0.6 : 1) * (g.sup > 25 ? 0.4 : 1) * 1.6 * M.clamp((g.expo - 0.2) / 1.5, 0, 1) - Math.max(0, n - 2) * 0.075;
     if (pk < 0.05) pk = 0.05; if (g.rounds <= (d.auto ? 3 : d.bolt || d.pellets ? 1 : 2) || now < hitNext) pk = 0;
+    if (now - lastShot > 6) hitNext = Math.max(hitNext, now + 1.1); lastShot = now; if (now < hitNext) pk = 0;     // (the first second of any shooting is a warning, whoever fires)
     var tgt = p.actor.chest(_m), hit = Math.random() < pk; _d.subVectors(tgt, mz).normalize();
     if (hit) hitNext = now + 0.5 * (dP < 5 ? 0.5 : 1) * (hid ? 2 : 1) * (p.speed > 4 && _d.x * p.vel.x + _d.z * p.vel.z < -2 ? 0.5 : 1) / Math.max(0.5, df.acc);
     else { var a = (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 0.75 + (d.pellets ? 0.7 : 0)), rx = _d.z, rz = -_d.x, rl = Math.hypot(rx, rz) || 1; tgt.x += rx / rl * a; tgt.z += rz / rl * a; tgt.y += Math.random() * 1.1 - 0.55; _d.subVectors(tgt, mz).normalize(); }   // always to one side (straight down from the chest are the legs), past you, near enough to hear
@@ -679,7 +681,7 @@
   // ==================================================================================== alert level
   var AL = RP.Alert = { level: 0, prog: 0, seenT: -99, searchCentre: null, searchR: 0, coolT: 0, reinf: [], spawned: 0, backup: 0, enabled: true };
   AL.reset = function (enabled) { AL.level = AL.floor = 0;   // (floor: a chase keeps the alert up, and nobody on the radio says it is over)
-    AL.prog = 0; AL.seenT = -99; AL.searchCentre = null; AL.searchR = 0; AL.spawned = 0; AL.backup = 0; hitNext = 0; for (var k in SQ) delete SQ[k]; AL.enabled = enabled !== false; AL.reinfT = 0; RP.Audio.alarm(false); RP.emit('alert', 0); };
+    AL.prog = 0; AL.seenT = -99; AL.searchCentre = null; AL.searchR = 0; AL.spawned = 0; AL.backup = 0; hitNext = 0; lastShot = -99; for (var k in SQ) delete SQ[k]; AL.enabled = enabled !== false; AL.reinfT = 0; RP.Audio.alarm(false); RP.emit('alert', 0); };
   AL.spotted = function (g) { if (!AL.enabled || g && g.ty && g.ty.side === 'crooks') return; if (AL.level === 0) set(1, g); AL.seen(RP.G.player.pos); };
   AL.seen = function (pos) { AL.seenT = RP.G.time; AL.searchCentre = pos.clone(); };
   AL.event = function (kind) { if (!AL.enabled || AL.level === 0) return;   // (nobody knows yet: a kill nobody noticed raises nothing)

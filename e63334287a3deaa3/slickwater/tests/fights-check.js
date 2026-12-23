@@ -1,6 +1,6 @@
 // Guards and robbers (node tests/play.js tests/fights-check.js; PART=front,back,nerve,quiet,fists,look): they call out before they fire, their first rounds miss,
 // they use what stands in the street, one goes round, they look where you were last seen, give up or run; what it costs
-const PART = (process.env.PART || 'front,back,nerve,quiet,fists').split(',');
+const PART = (process.env.PART || 'front,alone,back,nerve,quiet,fists').split(',');
 await ev(async () => {
   const G = RP.G, W = RP.W, C = RP.Cam, R = __RP__; await R.start('new'); if (RP.Run.cur) RP.Run.quit(); await R.go(-883, 1912, -1.57); RP.settings.targeting = 'free'; R.sim(20);
   const Z = window.Z = { said: [], q: { x: G.player.pos.x, z: G.player.pos.z, yaw: C.yaw },
@@ -16,6 +16,10 @@ if (has('front')) {
     Z.run(60 * 22, i => { if (seen == null && men.some(g => g.state === 'combat')) seen = G.time; let n = 0; men.forEach(g => { if (g.state !== 'combat') return; if (g.token) n++; if (g.react > 0) return; if (g.atCover) cover++; else open++; if (g.flank) flank++; }); tok = Math.max(tok, n); });
     p.takeDamage = td; RP.AI.step = st; const s0 = Z.shots[0]; out.sawAfter = +(seen - t0).toFixed(1); out.shotAfterSeen = s0 && +(s0[0] - seen).toFixed(1); out.hitAfterShot = hit && +(hit - s0[0]).toFixed(1); out.shots = Z.shots.length; out.hits = RP.AI.hits; out.inCover = +(cover / (cover + open)).toFixed(2); out.together = tok; out.flank = flank; out.ms = +(ms / 1320).toFixed(3); out.worst = +worst.toFixed(1); out.said = Z.said.map(x => (x[0] - t0).toFixed(1) + ' ' + x[1]); out.spoke = Z.said.length && s0 && Z.said[0][0] < s0[0]; return out; });
   log(JSON.stringify(r, null, 1)); ok('they call out before the first shot', r.spoke && r.shotAfterSeen > 0.8); ok('the first rounds miss, then they find you', r.hits > 0 && r.hitAfterShot > 0.4); ok('they spend the fight in cover', r.inCover > 0.45); ok('never more than three fire', r.together <= 3); ok('somebody goes round', r.flank > 0); ok('cheap', r.ms < 0.6);
+}
+if (has('alone')) {   // one guard, one of you, six places to start: he finds a place he can fire from
+  const r = await ev(() => { const p = RP.G.player, td = p.takeDamage, o = { first: [], n: [] }; p.takeDamage = () => {}; [[14, 0], [15, 3], [20, -3], [24, 2], [12, 4], [28, 0]].forEach(q => { Z.clear(); Z.shots = []; const g = Z.at('sentry', q[0], q[1]), t0 = RP.G.time; g.brave = true; RP.AI.alertGuard(g, p.pos, false); Z.run(60 * 14); o.first.push(Z.shots[0] ? +(Z.shots[0][0] - t0).toFixed(1) : null); o.n.push(Z.shots.length); }); p.takeDamage = td; return o; });
+  log(JSON.stringify(r)); ok('a guard on their own finds a place to fire from', r.first.filter(t => t != null && t < 9).length >= 5);
 }
 if (has('back')) {
   const r = await ev(() => { Z.clear(); Z.shots = []; const G = RP.G, g = Z.at('enforcer', -14, 1); g.brave = true; const t0 = G.time; let hits = 0; const td = G.player.takeDamage; G.player.takeDamage = () => { hits++; }; RP.AI.alertGuard(g, G.player.pos, false); Z.run(480, () => { RP.Cam.yaw = Z.q.yaw; }); G.player.takeDamage = td; const b = Z.said.find(s => /ehind|Drop it|Turn/.test(s[1])); return { shots: Z.shots.length, first: Z.shots[0] && +(Z.shots[0][0] - t0).toFixed(1), out: Z.shots.filter(s => !s[2]).length, word: b && +(b[0] - t0).toFixed(1), hits, said: Z.said.map(s => s[1]) }; });
