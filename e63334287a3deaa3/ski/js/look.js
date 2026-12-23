@@ -17,7 +17,7 @@
   // the shadows; sea the clouds below; fog per metre; cloud how much of the sky is cloud; star, aur, lamp 0..1; snow falling 0..1
   const LIGHT = PF.LIGHT = [
     { id: 'ridge', sun: [-24, 11], sunC: '#ffc08a', sunK: 2.5, zen: '#3f6fb4', hor: '#ffc9a0', glow: '#ff9a4d', shade: '#6f8fd0', shK: 0.62, sea: '#f0b9a6', seaD: '#8c93c4', fog: 0.0010, cloud: 0.42, star: 0, aur: 0, lamp: 0, fall: 0.15, ex: 1 },
-    { id: 'bowl', sun: [-50, 19], sunC: '#ffe4c0', sunK: 2.45, zen: '#1c5cb8', hor: '#a9cff0', glow: '#ffd79a', shade: '#5f92de', shK: 0.60, sea: '#dfeaf6', seaD: '#86a9d6', fog: 0.0009, cloud: 0.27, star: 0, aur: 0, lamp: 0, fall: 0.2, ex: 0.82 },
+    { id: 'bowl', sun: [-50, 19], sunC: '#ffdcae', sunK: 2.3, zen: '#1c5cb8', hor: '#a9cff0', glow: '#ffd79a', shade: '#5a8cdc', shK: 0.56, sea: '#dfeaf6', seaD: '#86a9d6', fog: 0.0009, cloud: 0.27, star: 0, aur: 0, lamp: 0, fall: 0.2, ex: 0.82 },
     { id: 'pines', sun: [48, 15], sunC: '#ffd193', sunK: 2.55, zen: '#2467b8', hor: '#b7d6ea', glow: '#ffc67a', shade: '#5a8bd2', shK: 0.60, sea: '#dbe7f0', seaD: '#7fa3cc', fog: 0.0013, cloud: 0.3, star: 0, aur: 0, lamp: 0, fall: 0.4, ex: 0.88 },
     { id: 'lake', sun: [16, 9], sunC: '#ffb37c', sunK: 2.4, zen: '#4a6fb6', hor: '#ffc7a8', glow: '#ff9d66', shade: '#7c8fd2', shK: 0.62, sea: '#f3bfb4', seaD: '#8f8fc6', fog: 0.0013, cloud: 0.55, star: 0, aur: 0, lamp: 0.15, fall: 0.1, ex: 1 },
     { id: 'cave', sun: [6, 9], sunC: '#d6f4ff', sunK: 2.1, zen: '#08233f', hor: '#1d6488', glow: '#ff9c62', shade: '#2f7fc0', shK: 0.44, sea: '#5fb2cc', seaD: '#1d4f7c', fog: 0.0062, cloud: 0.3, star: 0, aur: 0, lamp: 0.3, fall: 0.05, ex: 1.06 },
@@ -96,7 +96,7 @@
           vec4 n1 = texture2D(uSnowN, p * 0.115), n3 = texture2D(uNoise, p * 0.011);
           vec2 bump = (n1.xy - 0.5) * (0.42 * mid + 0.1);
           #if MED
-          vec4 n2 = texture2D(uSnowN, p.yx * 0.47 + 0.3); bump += (n2.xy - 0.5) * 0.5 * near; bump += (texture2D(uSnowN, p * vec2(0.021, 0.029)).xy - 0.5) * 0.42;
+          vec4 n2 = texture2D(uSnowN, p.yx * 0.47 + 0.3); bump += (n2.xy - 0.5) * 0.5 * near; bump += (texture2D(uSnowN, p * vec2(0.021, 0.029)).xy - 0.5) * 0.66;
           #endif
           bump *= (1.0 - ice * 0.86) * (0.7 + 0.9 * n3.g);
           #if BUILT

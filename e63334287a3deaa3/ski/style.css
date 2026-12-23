@@ -110,3 +110,6 @@ ol.bd{list-style:none;padding:0;margin:8px 0 16px}ol.bd li{display:grid;grid-tem
   .touch #place{bottom:30vh}.panel{padding:18px 24px}.big{font-size:54px}.go{font-size:21px;padding:17px 38px 12px 24px}.b2{padding:10px 16px;font-size:16px}#stick{width:116px;height:116px;bottom:calc(16px + var(--sb))}#t-jump{width:100px;height:100px;bottom:calc(20px + var(--sb))}
 }
 @media (prefers-reduced-motion:reduce){#mult.low,#mult.pop{animation:none}#trick div,#toast div{animation-name:still}@keyframes still{0%,85%{opacity:1}100%{opacity:0}}.go:hover{transform:none}}
+
+.opt select{font:inherit;color:inherit;background:#fff;border:1.5px solid #cfd4e2;border-radius:8px;padding:8px 10px;min-height:44px;max-width:60%}
+.opt+.note{margin:0 0 12px}
