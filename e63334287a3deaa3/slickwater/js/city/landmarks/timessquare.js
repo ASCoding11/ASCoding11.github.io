@@ -1135,4 +1135,6 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
       });
     }
   });
+  // Close work of a few hundred triangles is not worth a mesh of its own (two or three draw calls each, all at once round the square): it belongs to the building
+  ['paramount', 'oneTimes', 'shubertAlley', 'passage41', 'hotelsEighth'].forEach(function (id) { var o = L.by[id], F = o && [].concat(o.detail || []), shell = o && o.shell; if (!o || !F.length || !shell) return; o.detail = null; o.shell = function (k) { shell(k); k.at(); F.forEach(function (f) { f(k); k.at(); }); }; });
 })();
