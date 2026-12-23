@@ -8,15 +8,17 @@
 (function () {
   'use strict';
   var L = RP.Landmarks, V = RP.Villages, AT = { rows: [13, 14], blocks: [12], lofts: [11], iron: [10, 11] };
+  var CITY = ['-96.6,3697.3'];   // the block-long lofts on West Houston Street, all setbacks: the City's own house is the better one
   V.split = function (list, kind) {
     var A = AT[kind], far = [];
     list.forEach(function (G) {
-      if (G.split) return; G.split = true;
+      if (G.split) return; G.split = true; for (var j = G.length - 1; j >= 0; j--) if (CITY.indexOf(G[j][1] + ',' + G[j][2]) >= 0) G.splice(j, 1);
       for (var i = G.length - 1; i >= 0; i--) {
         var r = G[i], lo = r[A[0]], up = A[1] ? r[A[1]] : null; if (!Array.isArray(lo) || A[1] && !Array.isArray(up)) continue;
         r.low = lo.filter(function (w) { return !w[2]; }); r.up = up || []; var more = lo.filter(function (w) { return w[2]; }).map(wing.bind(null, r, kind)); if (G.length + more.length > (kind === 'rows' ? 6 : 3)) { if (more.length) far.push(more); continue; } more.unshift(i + 1, 0); G.splice.apply(G, more);
       }
     });
+    for (var g = list.length - 1; g >= 0; g--) if (!list[g].length) list.splice(g, 1);
     far.forEach(function (G) { G.split = true; list.push(G); });   // (else a group's close work grows too heavy; at the end, so that the others keep their numbers)
   };
   function wing(r, kind, w, n) {
@@ -35,6 +37,13 @@
     P = L.wound(P); V.hard(k, P, y0, y1); for (var n = P.length / 2, i = 0; i < n; i++) { var j = (i + 1) % n, l = Math.hypot(P[j * 2] - P[i * 2], P[j * 2 + 1] - P[i * 2 + 1]); k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], y0, y1, l > 4.5 && y1 - y0 > 2.9 && s === 'vParty' ? 'vRear' : s, null); }
     k.cap(P, y1, 'vTar'); if (y1 > 5 && Math.abs(L.area(P)) > 90) k.parapet(P, y1, 0.3, s, 0.3);
   }
+  // The measured masses of a big building (villagesteps.js) in the walls it is drawn with: o.w its wall and o.fh a storey of it, o.p the plain wall, o.g its street floor to o.y0
+  V.steps = function (k, id, o) {
+    V.STEPS[id].forEach(function (q) {
+      var P = L.wound(q[1]), y = q[0], y0 = o.y0 && y > o.y0 + 2 ? o.y0 : 0, big = Math.abs(L.area(P)) > 45; if (y0) k.prism(P, 0, y0, o.g, { fl: 1 });
+      k.prism(P, y0, y, big ? o.w : o.p, { fl: Math.max(1, Math.round((y - y0) / o.fh)), top: 'vTar' }); if (big) k.parapet(P, y, 0.6, o.p, 0.4);
+    });
+  };
   // Called just before anything is built: whatever list a group comes from, its houses get these parts with their shell.
   (L.before = L.before || []).push(function () {
     L.list.forEach(function (o) {
