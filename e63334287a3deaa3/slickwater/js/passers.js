@@ -41,6 +41,15 @@
     if (S.now) { if (no || S.now.who.fear > 1 || S.now.who.down) S.hush(); else if (T > S.now.end) S.now = null; if (!S.now) wait = 16 + Math.random() * 24; return; }
     if (no) { wait = Math.max(wait, 6); return; } if ((wait -= dt) > 0) return; if (!speak(x, y, z, f)) wait = 1;
   };
+  // The steps of who walks past you: the two nearest people within seven metres, a sound for each time a foot comes down; leather, rubber or a heel, always the same for the same
+  // person. On Belgian block (SoHo) they are louder and uneven.
+  var feet = [], look = 0; S.steps = 0; S.walk = function (x, y, z, dt) {
+    var L = RP.Peds && RP.Peds.list, i, m, d, a, b, da = 7, db = 7; if (!L) return; if ((look -= dt) < 0) { look = 0.25; a = b = null; for (i = 0; i < L.length; i++) { m = L[i]; if (m.gone || m.speed < 0.5 || Math.abs(m.pos.y + 1.6 - y) > 3) continue; d = Math.hypot(m.pos.x - x, m.pos.z - z); if (d < da) { b = a; db = da; a = m; da = d; } else if (d < db) { b = m; db = d; } } feet[0] = a; feet[1] = b; }
+    for (i = 0; i < 2; i++) {
+      m = feet[i]; if (!m || m.gone || m.down) continue; m.foot = (m.foot || 0) + m.speed * dt; var run = m.speed > 2.6, len = run ? 1.15 : m.fem ? 0.66 : 0.74; if (m.foot < len) continue; m.foot = m.foot > len * 2 ? 0 : m.foot - len; var heel = m.fem ? m.id % 5 < 2 : m.id % 7 === 0, st = A.stones(m.pos.x, m.pos.z);
+      if (A.play(heel ? 'step.heel' : run ? 'step.run' : 'step.stone', { pos: m.pos, gain: (heel ? 0.075 : 0.05) * (run ? 1.7 : 1) * (st ? 1.25 : 1), rate: 0.9 + m.id % 9 * 0.025, vary: st ? 0.12 : 0.04, ref: 2, roll: 1.4, bus: 'steps', rev: 0.35, prio: 0, wall: false, delay: st ? Math.random() * 0.05 : 0 })) S.steps++;
+    }
+  };
   S.next = function (s) { wait = s || 0; };              // (tests)
-  RP.sys.add('passers', { order: 92.5, clear: function () { S.now = null; wait = 15; }, frame: function (dt, sdt, on) { if (!on || !sdt || !A.ok || !A.ready) return; S.acc = (S.acc || 0) + dt; if (S.acc < 0.3) return; var d = S.acc, c = RP.R.camera.position; S.acc = 0; S.tick(c.x, c.y, c.z, d); } });
+  RP.sys.add('passers', { order: 92.5, clear: function () { S.now = null; wait = 15; }, frame: function (dt, sdt, on) { if (!on || !sdt || !A.ok || !A.ready) return; var q = RP.R.camera.position, g = RP.G.player; if (g && !g.vehicle && !A.indoor) S.walk(q.x, q.y, q.z, sdt); S.acc = (S.acc || 0) + dt; if (S.acc < 0.3) return; var d = S.acc, c = RP.R.camera.position; S.acc = 0; S.tick(c.x, c.y, c.z, d); } });
 })();

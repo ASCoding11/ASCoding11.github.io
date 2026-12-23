@@ -174,6 +174,18 @@
   // contacts and fills W.lastHit with the most-blocking box and the wall normal.
   W.lastHit = { box: null, nx: 0, nz: 0, top: 0 };
   var _mb = []; _mb._raw = true;
+  // A box can load in on top of somebody (a bin against a house front). Out of it by the nearest side with room to stand: the nearest
+  // side alone could be the house wall behind it, and pushed them through. (W.blocked refills _mb: the caller starts its list again)
+  var _o = { nx: 0, nz: 0 }, _ws = [0, 0, 0, 0];
+  function wayOut(p, b, r, height) {
+    var x = _l.x, z = _l.z, k, j, w, X, Z; _ws[0] = b.hx - x + r; _ws[1] = b.hx + x + r; _ws[2] = b.hz - z + r; _ws[3] = b.hz + z + r;
+    for (j = 0; j < 4; j++) {
+      k = 0; for (var i = 1; i < 4; i++) if (_ws[i] < _ws[k]) k = i;
+      var d = _ws[k]; _ws[k] = 1e9; w = toWorldDir(b, k === 0 ? 1 : k === 1 ? -1 : 0, k === 2 ? 1 : k === 3 ? -1 : 0, _w); var wx = w.x, wz = w.z; X = p.x + wx * d; Z = p.z + wz * d;
+      if (!W.blocked(X, p.y + 0.1, Z, r - 0.03, height - 0.1)) { p.x = X; p.z = Z; _o.nx = wx; _o.nz = wz; return true; }
+    }
+    return false;
+  }
   W.move = function (p, dx, dz, r, height, step) {
     step = step == null ? TUN.stepUp : step;
     var steps = Math.max(1, Math.ceil(Math.sqrt(dx * dx + dz * dz) / (r * 0.8)));
@@ -197,7 +209,7 @@
             // centre inside the box: push out along the shallowest axis
             var px = b.hx - Math.abs(_l.x), pz = b.hz - Math.abs(_l.z);
             if (b.face) { nx = 0; nz = -1; pen = _l.z + b.hz + r; }
-            else if (px < pz) { nx = Math.sign(_l.x) || 1; nz = 0; pen = px + r; } else { nx = 0; nz = Math.sign(_l.z) || 1; pen = pz + r; }
+            else { if (wayOut(p, b, r, height)) { hits++; pushed = true; W.lastHit.box = b; W.lastHit.nx = _o.nx; W.lastHit.nz = _o.nz; W.lastHit.top = top; break; } if (px < pz) { nx = Math.sign(_l.x) || 1; nz = 0; pen = px + r; } else { nx = 0; nz = Math.sign(_l.z) || 1; pen = pz + r; } }
           }
           var w = toWorldDir(b, nx, nz, _w);
           p.x += w.x * pen; p.z += w.z * pen; pushed = true; hits++;

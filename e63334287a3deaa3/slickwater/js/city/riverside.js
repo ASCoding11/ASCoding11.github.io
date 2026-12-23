@@ -49,6 +49,7 @@
     }
     yield* pass('lamp', 24, 0.2, 3, 0.5, 0); yield* pass('ring', 75, -1.3, 3, 0.2, 0); yield* pass('viewer', 64, -0.7, 5, 0.5, 2); yield* pass('bin', 34, 0.3, 4, 0.5, 1.2); yield* pass('bench', 6.5, 0, 5, 1.0, 0, 0.86);
     yield* pass('lamp', 26, 8.5, 13, 0.5, 5); yield* pass('tree', 11, 9.5, 15, 1.3, 0); yield* pass('planter', 13, 7, 11, 1.4, 0); yield* pass('bench', 8, 11.8, 17, 1.0, 0, 0.7);
+    yield* pass('tree', 12, 18.5, 23, 1.3, 5); yield* pass('lamp', 28, 16, 21, 0.5, 0);   // (a second row on the widest squares)
   }
   function add(L, S, m, x, z, yaw, s, hx, hz, h, mat) { S.add(m, x, 0.15, z, yaw, s); L.solid({ x: x, z: z, hx: hx, hz: hz, y1: h, yaw: yaw, mat: mat, see: h > 2 }); }
   var TREES = ['plane', 'locust', 'oak', 'cherry', 'locust'], PUT = {

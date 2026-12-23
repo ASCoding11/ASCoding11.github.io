@@ -104,7 +104,7 @@
         P.model('tall', { levels: fan(103, { cell: 'straw', w: 0.22, h: 0.75, out: 0.35, r: 0.2, lo: [0.5, 0.5, 0.4], hi: [1.15, 1.1, 0.8] }, 7, 3), lines: D([13, 44]), rad: 0.6, cy: 0.35, cast: -1 });
       }].concat([function () {
         // the trees again, for the woods: the same shapes, giving way to simpler ones sooner (there are so many)
-        P.models.slice().forEach(function (m) { if (!/^(oak|elm|plane|pear|locust|cherry|ginkgo)1?$/.test(m.name)) return; var o = Object.create(m); o.name = m.name + 'w'; o.woods = true; if (o.wide >= 0) o.wide = m.lv.length - 1; o.lines = m.lines.map(function (v, i) { return i === m.lines.length - 1 ? v * P.WOODS : v * (q === 'high' ? 0.62 : 0.55); }); P.id[o.name] = P.models.length; P.models.push(o); });
+        P.models.slice().forEach(function (m) { if (!/^(oak|elm|plane|pear|locust|cherry|ginkgo)1?$/.test(m.name)) return; var o = Object.create(m); o.name = m.name + 'w'; o.woods = true; if (o.wide >= 0) o.wide = m.lv.length - 1; o.lines = m.lines.map(function (v, i) { return i === m.lines.length - 1 ? v * P.WOODS : v * (q === 'high' ? 0.62 : i < 2 ? 0.40 : 0.46); }); if (q !== 'high' && o.cast >= 0) o.cast = m.lv.length - 1;   /* (a wood's shadow is one shade: its simplest crowns will do) */ P.id[o.name] = P.models.length; P.models.push(o); });
       }]);
   };
 

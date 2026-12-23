@@ -38,7 +38,7 @@
     F.water = Math.max(w > 4 ? 0.35 : 0, near_);
     // the highway along the river
     F.drive = 0; if (R && R.near && (F.water > 0.1 || x > 1500 || x < -900)) { L = R.near(x, z, 110); for (i = 0; i < L.length; i++) if (ROAD.test(L[i].e.name || '')) F.drive = Math.max(F.drive, 1 - sm(12, 110, Math.sqrt(L[i].d2))); F.drive *= 0.35 + 0.65 * Math.min(1, day(h, 2)); }
-    F.high = sm(18, 90, y); if (F.cables) P = 0; F.kind = A.indoor || y < -4 ? S.known(x, y, z) : null; F.room = F.kind === 'station' ? 'tunnel' : A.indoor ? (F.kind || A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(75, 150, Math.hypot(x - 458, z - 5628));          // (the memorial at the World Trade Center: the city steps back there)
+    F.high = sm(18, 90, y); F.under = A.under(x, y, z) ? 1 : 0; if (F.cables) P = 0; F.kind = A.indoor || y < -4 ? S.known(x, y, z) : null; F.room = F.kind === 'station' ? 'tunnel' : A.indoor ? (F.kind || A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(75, 150, Math.hypot(x - 458, z - 5628));          // (the memorial at the World Trade Center: the city steps back there)
     F.people = Math.max(P * day(h, 1), late * 0.62) * (1 - F.rain * 0.65) * (1 - F.inPark * 0.75) * (1 - fear); F.cars = T * day(h, 2) * (1 - F.inPark * 0.8); S.last = F; return F;
   };
   function hump(h, at, wide) { var d = Math.abs(h - at); return d >= wide ? 0 : 0.5 + 0.5 * Math.cos(Math.PI * d / wide); }
@@ -49,6 +49,8 @@
   // rooms people know, by what they are called (RP.Rooms' id, or the name of an indoor zone in RP.W): which echo (RP.Audio SPACE), which background, and what is heard now and then:
   // [clip, how many an hour, how near, how far, loudness]
   var KNOWN = S.KNOWN = [
+    [/^tailor/i, { echo: 'room', bed: { hvac: 0.1 }, now: [['scissors', 200, 3, 8, 0.4], ['clippers', 70, 3, 8, 0.4], ['drawer', 25, 4, 9, 0.18]] }], [/^bodyshop/i, { echo: 'garage', bed: { hvac: 0.22 }, now: [['ratchet', 130, 4, 12, 0.4], ['grinder', 40, 6, 13, 0.4], ['compressor', 26, 8, 14, 0.4], ['clang', 40, 5, 13, 0.2]], tube: true }],
+    [/^hardware/i, { echo: 'room', bed: { hvac: 0.1 }, now: [['drawer', 60, 4, 10, 0.22], ['keys.jingle', 40, 4, 9, 0.16], ['case.stone', 20, 4, 10, 0.12]] }], [/^deli/i, { echo: 'room', bed: { hvac: 0.5 }, now: [['till', 40, 4, 8, 0.25]], tube: true }],
     [/central|terminal|concourse/i, { echo: 'concourse', bed: { hall: 1 }, now: [['chime', 26, 25, 45, 0.3], ['flap', 14, 12, 30, 0.12]] }],
     [/library|reading/i, { echo: 'library', bed: { hall: 0.12, hvac: 0.12 }, now: [['page', 420, 3, 12, 0.32], ['chair', 50, 6, 20, 0.35], ['door.wood.shut', 14, 25, 40, 0.1]] }],
     [/station|platform|subway/i, { echo: 'station', bed: { platform: 0.8 }, now: [['turnstile', 150, 8, 26, 0.4], ['swipe.bad', 26, 8, 26, 0.35], ['drip', 160, 4, 14, 0.3]] }],
@@ -90,7 +92,7 @@
   // ------------------------------------------------------------------ events: name, how many an hour of play (at most), when, [nearest, farthest], loudness, options
   var EVENTS = S.EVENTS = [
     ['horn.far', 130, function (f) { return f.cars * (1 - f.inPark * 0.7); }, 60, 160, 0.55], ['horn', 45, function (f) { return f.cars * f.road; }, 35, 120, 0.4], ['siren.far', 14, function (f) { return 0.4 + f.cars * 0.6; }, 260, 800, 0.62], ['siren.near', 4, function (f) { return f.road * 0.8; }, 90, 200, 0.55],
-    ['airbrake', 40, function (f) { return f.cars * f.road; }, 25, 80, 0.28], ['truck', 14, function (f) { return (f.h > 23 || f.h < 7 ? 1 : 0.15) * (1 - f.inPark); }, 40, 120, 0.4], ['motorbike', 10, function (f) { return f.road * 0.8; }, 40, 130, 0.45], ['caralarm', 3, function (f) { return f.dark * 0.8 + 0.2; }, 100, 260, 0.4],
+    ['airbrake', 40, function (f) { return f.cars * f.road + f.under * 5; }, 25, 80, 0.28], ['truck', 14, function (f) { return (f.h > 23 || f.h < 7 ? 1 : 0.15) * (1 - f.inPark); }, 40, 120, 0.4], ['motorbike', 10, function (f) { return f.road * 0.8; }, 40, 130, 0.45], ['caralarm', 3, function (f) { return f.dark * 0.8 + 0.2; }, 100, 260, 0.4],
     ['plane', 7, function (f) { return 0.5 + f.inPark * 0.5; }, 400, 700, 0.8], ['heli', 5, function (f) { return 0.4 + f.water * 0.6; }, 250, 500, 0.8], ['dog', 14, function (f) { return f.inPark * 0.9 + (1 - f.cars) * 0.3; }, 30, 90, 0.4], ['bird', 90, function (f) { return f.h > 4.6 && f.h < 19 ? f.green * (1 - f.rain) * (1 + f.dawn * 2) : 0; }, 10, 35, 0.2],
     ['pigeon', 26, function (f) { return f.h > 6 && f.h < 19.5 ? (1 - f.inPark * 0.4) * (1 - f.rain) * (1 - f.high) : 0; }, 6, 22, 0.16], ['flap', 18, function (f) { return f.h > 6 && f.h < 19.5 ? 0.6 * (1 - f.rain) : 0; }, 5, 18, 0.15],
     ['backing', 50, function (f) { return f.h > 4 && f.h < 7.5 && f.rest !== 2 ? (f.air === 'les' || f.air === 'china' ? 1 : 0.2) * (1 - f.inPark) : 0; }, 35, 80, 0.4], ['flag', 150, function (f) { return f.air === 'bankers' && f.people < 0.12 && !f.water ? 1 : 0; }, 14, 34, 0.3],

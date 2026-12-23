@@ -175,9 +175,11 @@
     s.out.gain.setTargetAtTime(SPACE[k][4], t, 0.12); space = s; if (hitSend) { hitSend.disconnect(); hitSend.connect(s.inp); }
   }
   A.roomIs = function (k) { roomKind = k || null; }; A.SPACE = SPACE;
+  // streets that go through under a building [x from, x to, z from, z to, how high]: West 41st under the bus terminal
+  var UNDER = [[-397, -293, 314, 332, 6.6]]; A.under = function (x, y, z) { for (var i = 0; i < UNDER.length; i++) { var u = UNDER[i]; if (x > u[0] && x < u[1] && z > u[2] && z < u[3] && y < u[4] && y > -3) return u; } return null; };
   // from the ground you stand on and the roofs round you: eight looks, at a pavement's, a street's and an avenue's width
   A.look = function (x, y, z) {
-    var p = RP.G && RP.G.player; if (A.indoor) return roomKind || 'room'; if (y < -4) return 'tunnel'; if (!RP.City || !RP.City.height) return A.place === 'room' || A.place === 'hall' ? 'street' : A.place;
+    var p = RP.G && RP.G.player; if (A.indoor) return roomKind || 'room'; if (y < -4) return 'tunnel'; if (A.under(x, y, z)) return 'garage'; if (!RP.City || !RP.City.height) return A.place === 'room' || A.place === 'hall' ? 'street' : A.place;
     var n = 0; for (var i = 0; i < 8; i++) { var a = i * 0.7854, c = Math.cos(a), s = Math.sin(a); if (RP.City.height(x + c * 13, z + s * 13) > y + 7 || RP.City.height(x + c * 24, z + s * 24) > y + 9 || RP.City.height(x + c * 38, z + s * 38) > y + 18) n++; } A.walls = n; return n >= 3 ? 'street' : 'open';
   };
   // guns, ricochets and echoes are fetched when somebody could shoot; a car needs the sounds of a crash; the rest when a minute has gone by
@@ -189,7 +191,7 @@
     else if (!b.held && held_) { var k = t - held_; held_ = 0; if (b.out) A.play('breath.gasp', o); else if (k > 0.6) A.play('breath.out', o); if (k > 0.6) lungT = t; }
   }
   function reasons() {
-    var t = ctx.currentTime, G = RP.G, p = G && G.player; if (!A.ready || !p) return; if (begun == null) begun = t; if (!(asked & 1) && (p.cur && p.cur !== 'fists' || G.guards && G.guards.length || RP.Alert && RP.Alert.level > 0 || RP.Police && RP.Police.level > 0)) { asked |= 1; A.load(['guns', 'hits', 'tails'], G.guards && G.guards.length || p.aiming ? 1 : 3); }
+    var t = ctx.currentTime, G = RP.G, p = G && G.player; if (!A.ready || !p) return; if (begun == null) begun = t; if (!(asked & 1) && (p.cur && p.cur !== 'fists' || G.guards && G.guards.length || RP.Alert && RP.Alert.level > 0 || RP.Police && RP.Police.level > 0)) { asked |= 1; voices(); dispatch(); A.load(['guns', 'hits', 'tails'], G.guards && G.guards.length || p.aiming ? 1 : 3); }
     if (!(asked & 2) && p.vehicle) { asked |= 2; A.load(['hits'], 3); } if (!(asked & 4) && t - begun > REST_AT) { asked |= 4; A.load(REST, 8); }
   }
   // listener follows the camera
@@ -200,7 +202,7 @@
     if (e.positionX) { e.positionX.value = p.x; e.positionY.value = p.y; e.positionZ.value = p.z; e.forwardX.value = f.x; e.forwardY.value = f.y; e.forwardZ.value = f.z; e.upX.value = u.x; e.upY.value = u.y; e.upZ.value = u.z; }
     else { e.setPosition(p.x, p.y, p.z); e.setOrientation(f.x, f.y, f.z, u.x, u.y, u.z); }
     for (var i = 0; i < live.length; i++) { var w = live[i].at; if (w && live[i].end > ctx.currentTime) { _w.x = w.o.x; _w.y = w.o.y + w.y; _w.z = w.o.z; place3(w.p, _w); } }      // (o.follow: somebody who talks as they walk)
-    reasons(); lungs(); if (ctx.currentTime > lookT || ctx.currentTime < lookT - 5) { lookT = ctx.currentTime + 0.35; var k = A.look(p.x, p.y, p.z); if (k !== A.place) go(k); }
+    reasons(); lungs(); airing(); if (ctx.currentTime > lookT || ctx.currentTime < lookT - 5) { lookT = ctx.currentTime + 0.35; var k = A.look(p.x, p.y, p.z); if (k !== A.place) go(k); }
   };
   A.at = function (x, y, z) { L.x = x; L.y = y; L.z = z; }; A.go = function (k) { go(k); };        // (tests)
 
@@ -264,10 +266,20 @@
   A.punch = function (pos, k) { if (!A.ok) return; if (!A.play('punch', { pos: pos, gain: 0.8 * (k || 1), rev: 0.15, prio: 7, vary: 0.06, ref: 5 })) return SYN.punch(pos, k); if ((k || 1) >= 1) A.play('slap', { pos: pos, gain: 0.25, prio: 3, ref: 5 }); };
   A.thud = function (pos, k) { if (!A.ok) return; var g = RP.G && RP.G.player && RP.G.player.gmat; if (!A.play(g === 'wood' ? 'body.wood' : g === 'grass' || g === 'dirt' ? 'body.grass' : 'body.stone', { pos: pos, gain: 0.32 * (k || 1), rev: 0.2, prio: 6, ref: 5 })) SYN.thud(pos, k); };
   var STEP = { stone: 'stone', plaster: 'stone', glass: 'stone', wood: 'wood', metal: 'metal', car: 'metal', dirt: 'dirt', sand: 'dirt', gravel: 'gravel', grass: 'grass', water: 'water', cloth: 'cloth', carpet: 'cloth' };
+  // Belgian block: the picture the ground is painted from (assets/tex/paving.png, js/city/ground.js; red over half: stones), a window of 128 m of it at a time
+  var pave = null; A.stones = function (x, z) {
+    var m = RP.Ground && RP.Ground.pave && RP.Ground.pave.value, i, j; m = m && m.image; if (!m || !(m.width > 1)) return false; x = (x + 1536) / 4 - 0.5; z = (z + 1400) / 4 - 0.5; if (x < 1 || z < 1 || x > m.width - 2 || z > m.height - 2) return false;
+    if (!pave) { var c = document.createElement('canvas'); c.width = c.height = 32; pave = { g: c.getContext('2d', { willReadFrequently: true }), x: -99, z: -99, d: null }; }
+    if (x < pave.x + 1 || z < pave.z + 1 || x > pave.x + 30 || z > pave.z + 30) { pave.x = Math.max(0, Math.floor(x) - 15); pave.z = Math.max(0, Math.floor(z) - 15); pave.g.fillRect(0, 0, 32, 32); pave.g.drawImage(m, pave.x, pave.z, 32, 32, 0, 0, 32, 32); pave.d = pave.g.getImageData(0, 0, 32, 32).data; }
+    i = x - pave.x; j = z - pave.z; var a = Math.floor(i), b = Math.floor(j), u = i - a, v = j - b, q = function (k, l) { return pave.d[(l * 32 + k) * 4]; };
+    return (q(a, b) * (1 - u) + q(a + 1, b) * u) * (1 - v) + (q(a, b + 1) * (1 - u) + q(a + 1, b + 1) * u) * v > 128 && !(RP.City && RP.City.kind && RP.City.kind(x * 4 - 1534, z * 4 - 1398) !== 0);
+  };
   A.step = function (mat, pos, loud) {
     if (!A.ok || !pos || dist(pos) > 40) return; loud = loud || 1; var m = STEP[mat] || 'stone', n = m === 'cloth' ? 'cloth' : m === 'stone' && loud > 1.25 ? 'step.run' : 'step.' + m, wet = RP.Weather && RP.Weather.wet || 0;
     if (!A.play(n, { pos: pos, gain: 0.1 * loud, bus: 'steps', rev: 0.35, prio: 2, vary: 0.06, wall: false })) return clips[n] ? null : SYN.step(mat, pos, loud);
     if (wet > 0.35 && m === 'stone' && !A.indoor) A.play('step.water', { pos: pos, gain: 0.06 * wet * loud, bus: 'steps', prio: 1, vary: 0.12, rate: 1.25, len: 0.22, wall: false });
+    var p = RP.G && RP.G.player; if (m === 'metal' && p && p.esc && pos === p.pos) A.play('iron', { pos: pos, gain: 0.13 * loud, bus: 'steps', rev: 0.45, prio: 2, vary: 0.08, wall: false });      // (a fire escape: the whole stair answers)
+    if (m === 'stone' && loud > 0.5 && !A.indoor && A.stones(pos.x, pos.z)) A.play('step.heel', { pos: pos, gain: (0.05 + Math.random() * 0.06) * loud, bus: 'steps', rev: 0.4, prio: 2, vary: 0.14, delay: Math.random() * 0.035, wall: false });      // (stones that aren't level: the edge of a heel, never twice the same)
     if (loud > 1.4) A.play('cloth', { pos: pos, gain: 0.22, bus: 'steps', prio: 1, wall: false });
   };
   A.explosion = function (pos, k) {
@@ -286,34 +298,70 @@
   // ------------------------------------------------------------------ people
   // A.say('police.stop', { pos, who, gain, sub: 'Officer' }): somebody calls something out. `who` is anything that stands for the person (they
   // keep their voice); with `sub` the words also go up as a subtitle, in the player's language. Groups and lines: tools/sound/street.py
-  // (guard, police, crowd, driver, and radio, which has no place). At most three people at a time, and never two in the same half second
+  // (guard, police, crowd, driver). At most three people at a time, and never two in the same half second
   // near you; it returns the words it said, or null.
   var talkers = [], ids = window.WeakMap ? new WeakMap() : null, nid = 0, wantVoices = false, words = null, waiting = null;
   function voiceOf(who) { if (who == null) return Math.floor(Math.random() * 60); if (typeof who === 'number') return Math.abs(who | 0); if (!ids) return 0; var n = ids.get(who); if (n == null) ids.set(who, n = nid++); return n; }
-  function voices() { if (!wantVoices) { wantVoices = true; A.load(['voices']); } return index && index.voices && clips['say.radio.up1.0.0']; }
+  function voices() { if (!wantVoices) { wantVoices = true; A.load(['voices']); } return index && index.voices && clips['say.guard.out.0.0']; }
+  // a man's voice (0) or a woman's (1) for whoever stands at that point
+  function sexOf(o) { if (!o) return null; if (o.fem != null) return o.fem ? 1 : 0; var L = RP.G && RP.G.guards || [], i, q = o.pos || o; for (i = 0; i < L.length; i++) if (L[i] === o || L[i].pos === q) return L[i].actor && L[i].actor.sex === 'f' ? 1 : 0; L = RP.Peds && RP.Peds.list || []; for (i = 0; i < L.length; i++) if (L[i] === o || L[i].pos === q) return L[i].fem ? 1 : 0; return null; }
   function speak(line, o) {                              // 'police.stop.1'
-    var n = 0, t = ctx.currentTime, radio = line.indexOf('radio.') === 0, d = o.pos ? dist(o.pos) : 0; if (!radio && (d > 70 || !o.pos)) return null;
-    talkers = talkers.filter(function (x) { return x.end > t; }); if (!radio && talkers.length > 2 || talkers.some(function (x) { return radio ? x.radio : t - x.at < 0.5; })) return null;
-    while (clips['say.' + line + '.' + n]) n++; if (!n) return null; var name = 'say.' + line + '.' + voiceOf(o.who) % n, r = A.play(name, { pos: radio ? null : o.pos, bus: radio ? 'ui' : 'voice', gain: (o.gain || 1) * (radio ? 0.22 : 0.32), rev: radio ? 0 : 0.25, ref: 5, far: 70, vary: 0.02, prio: 7, hrtf: !radio });
-    if (r && radio) { A.play('squelch', { bus: 'ui', gain: 0.34 }); A.play('crackle', { bus: 'ui', gain: 0.32, delay: 0.1 }); A.play('squelch', { bus: 'ui', gain: 0.28, delay: r.end - t }); }      // (the set opens, and closes)
-    if (r) talkers.push({ at: t, end: t + clips[name][0].d, radio: radio }); return r;
+    var n = 0, t = ctx.currentTime, d = o.pos ? dist(o.pos) : 0; if (d > 70 || !o.pos) return null;
+    talkers = talkers.filter(function (x) { return x.end > t; }); if (talkers.length > 2 || talkers.some(function (x) { return t - x.at < 0.5; })) return null;
+    while (clips['say.' + line + '.' + n]) n++; if (!n) return null; var id = voiceOf(o.who), sex = sexOf(o.who), v = n === 2 && sex != null ? sex : id % n, name = 'say.' + line + '.' + v;
+    var r = A.play(name, { pos: o.pos, bus: 'voice', gain: (o.gain || 1) * 0.32, rev: 0.25, ref: 5, far: 70, rate: 0.95 + (id * 7 % 11) * 0.01, vary: 0.01, prio: 7, hrtf: true });      // (each a little higher or lower than the next: two voices, eleven people)
+    if (r) talkers.push({ at: t, end: t + clips[name][0].d }); return r;
+  }
+  // The radio of City Patrol and of the guards' control room: one set, one voice, so one line at a time. The words are the game's (index.json, dispatch.said: every sentence in
+  // pieces, street names and cars among them). A line that comes while another is being said waits for it, five seconds at most (the newest one wins); the same words don't come
+  // twice in thirty seconds, nor the same sentence about another corner in twelve.
+  //   RP.Audio.patrol('Roadblock at {p}.', { p: 'W 42 St & 7 Av' }, { name: 'Patrol radio: ' })      says it, with its subtitle when it is said, not before. False: said just now
+  var air = A.air = { end: 0, next: null, words: {}, kind: {}, log: [] }, sets = null;
+  function dispatch() { if (!air.asked) { air.asked = true; A.load(['dispatch'], 1); } return index && index.dispatch && clips['air.s0']; }
+  function place(q) {   // 'W 42 St & 7 Av' -> the clips of it; a street nobody recorded is lost in the static
+    var o = []; String(q || '').split(' & ').forEach(function (n, i) { if (i) o.push('and'); var m = n.match(/^([EW]) (\d.*)$/); if (m) { o.push(m[1]); n = m[2]; } o.push('p:' + n); }); return o;
+  }
+  function onAir(x) {
+    var t = ctx.currentTime, at = 0.16, said = 0, L = index.dispatch.said[x.t], id = x.t + '|' + (x.p || '') + '|' + (x.c || ''); if (!L) return false; if (talking) return false;
+    if (t - (air.words[id] || -99) < 30 || t - (air.kind[x.t] || -99) < 12) return false; if (t < air.end) { x.until = t + 5; air.next = x; return true; }
+    A.play('squelch', { bus: 'ui', gain: 0.34 }); L.forEach(function (k) {
+      (k === '{p}' ? place(x.p) : k === '{c}' ? ['c:' + String(x.c || '').replace(', tagged', '')] : [k]).forEach(function (c) { var q = clips['air.' + c]; if (!q) { A.play('crackle', { bus: 'ui', gain: 0.5, delay: at, len: 0.45, vary: 0 }); at += 0.4; return; } A.play('air.' + c, { bus: 'ui', gain: 0.27, delay: at, vary: 0, rev: 0, prio: 8 }); said++; at += q[0].d - (k[0] === '{' ? 0.07 : 0); });
+    });
+    for (var h = 0.05; h < at; h += 0.9) A.play('crackle', { bus: 'ui', gain: 0.2, delay: h, prio: 1 }); A.play('squelch', { bus: 'ui', gain: 0.28, delay: at + 0.05 }); air.end = t + at + 0.35; air.words[id] = air.kind[x.t] = t; air.log.push([t, air.end, x.text]); if (air.log.length > 40) air.log.shift();
+    if (x.show) RP.emit('sub', x.text, Math.max(2.5, at + 0.4)); return said > 0;
+  }
+  function airing() { var x = air.next; if (!x || ctx.currentTime < air.end) return; air.next = null; if (ctx.currentTime < x.until + (x.show ? 4 : 0)) { x.show = true; onAir(x); } }
+  A.patrol = function (line, o, how) {
+    o = o || {}; var x = { t: line, p: o.p, c: o.c, show: true, text: RP.t(how && how.name || 'Patrol radio: ') + RP.t(line, o) };
+    if (!A.ok || held && !ctx.startRendering || !dispatch() || !index.dispatch.said[line]) { RP.emit('sub', x.text, 3); if (A.ok) SYN.radio(); return true; } return onAir(x);
+  };
+  // which sentence a subtitle is, whatever the language, and which corner and car are in it
+  function sentence(said) {
+    if (!sets) sets = Object.keys(index.dispatch.said).map(function (t) { var k = [], w = RP.t(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{([pc])\\\}/g, function (a, c) { k.push(c); return '(.*?)'; }); return { t: t, k: k, r: new RegExp('^' + w + '$') }; });
+    for (var i = 0; i < sets.length; i++) { var m = said.match(sets[i].r); if (m) { var x = { t: sets[i].t }; sets[i].k.forEach(function (c, j) { x[c] = m[j + 1]; }); return x; } } return null;
   }
   A.say = function (key, o) {
     if (!A.ok || held && !ctx.startRendering || !voices()) return null; o = o || {}; var n = 0, S = index.voices.said, k; while (S[key + '.' + n]) n++; if (!n) return null; k = Math.floor(Math.random() * n); if (n > 1 && last[key] === k) k = (k + 1) % n; last[key] = k;
     if (!speak(key + '.' + k, o)) return null; var x = S[key + '.' + k]; if (o.sub) RP.emit('sub', RP.t(o.sub) + ': ' + RP.t(x), 2.2); return x;
   };
   // js/ai.js asks for a voice and puts the words up a moment later in the same step: when those words are among the recorded ones, they are heard; if not, a murmur
-  function later(kind, pos, urgent) { voices(); if (waiting) murmur(); waiting = { kind: kind, pos: pos, urgent: urgent }; setTimeout(function () { if (waiting) murmur(); }, 0); }
-  function murmur() { var w = waiting; waiting = null; if (w.kind === 'radio') return SYN.radio();
+  function later(kind, pos, urgent) { voices(); dispatch(); if (waiting) murmur(); waiting = { kind: kind, pos: pos, urgent: urgent }; setTimeout(function () { if (waiting) murmur(); }, 0); }
+  function murmur() { var w = waiting; waiting = null; if (w.kind === 'radio') { if (ctx.currentTime < air.end) return; air.end = ctx.currentTime + 1.6; return SYN.radio(); }
     var L = RP.Vehicles && RP.Vehicles.list, i; if (L) for (i = 0; i < L.length; i++) if (L[i].pos === w.pos) { if (!A.say('driver.horn', { pos: w.pos, who: L[i] })) SYN.bark(w.pos, w.urgent); return; }      // (js/traffic.js: a driver leaning out)
     SYN.bark(w.pos, w.urgent);
   }
   A.radio = function () { if (A.ok) later('radio'); };
   A.bark = function (pos, urgent) { if (A.ok && pos) later('guard', pos, urgent); };
   if (RP.on) RP.on('sub', function (text) {
-    if (!waiting || typeof text !== 'string' || !voices()) return; var k, i = text.indexOf(': '), w = waiting, said; if (i < 0) return; said = text.slice(i + 2);
-    if (!words) words = Object.keys(index.voices.said); for (k = 0; k < words.length; k++) if (words[k].indexOf(w.kind + '.') === 0 && (index.voices.said[words[k]] === said || RP.t(index.voices.said[words[k]]) === said)) { waiting = null; speak(words[k], { pos: w.pos, who: w.pos }); return; }
+    if (!waiting || typeof text !== 'string') return; var i = text.indexOf(': '), w = waiting, said = i < 0 ? text : text.slice(i + 2), x, k;
+    if (w.kind === 'radio') { if (dispatch() && (x = sentence(said))) { waiting = null; x.text = text; onAir(x); } return; }
+    if (!voices()) return; if (!words) { words = {}; for (k in index.voices.said) { x = index.voices.said[k]; words[x] = words[x] || k; if (x.indexOf('{p}') < 0) words[RP.t(x)] = words[RP.t(x)] || k; } }
+    k = words[said] || words[text] || heardAs(said); if (k) { waiting = null; speak(k, { pos: w.pos, who: w.pos }); }
   });
+  var streets = null; function heardAs(said) {   // (a shout with the street in it)
+    if (!streets) streets = Object.keys(index.voices.said).filter(function (k) { return index.voices.said[k].indexOf('{p}') >= 0; }).map(function (k) { return [k, RP.t(index.voices.said[k]).split('{p}')]; });
+    for (var i = 0; i < streets.length; i++) if (said.indexOf(streets[i][1][0]) === 0 && said.slice(-streets[i][1][1].length) === streets[i][1][1]) return streets[i][0]; return null;
+  }
   // what the player does to people is answered: by the one it happens to, or by somebody across the street if there are people about
   var CRY = { carjack: 'driver.taken', robbery: 'crowd.rob', theft: 'crowd.rob', assault: 'crowd.gun', brandish: 'crowd.gun', shot: 'crowd.fright', hitrun: 'crowd.car', crash: 'driver.hit' }, cried = -9;
   // doors in rooms, by what they're made of (js/rooms.js: RP.emit('door', room, part, open)); the story's own doors have a name and
@@ -331,10 +379,6 @@
     if (!at) { if (!e.pos || !S || S.room || S.people < 0.2) return; a = Math.random() * 6.3; at = { x: e.pos.x + Math.cos(a) * 14, y: (e.pos.y || 0) + 1.6, z: e.pos.z + Math.sin(a) * 14 }; if (e.kind !== 'shot') k = e.kind === 'hitrun' ? 'crowd.fright' : k; }
     cried = ctx.currentTime; setTimeout(function () { A.say(k, { pos: at, who: v || null }); }, 350);
   });
-  // the patrol's radio follows how badly they want you. RP.Audio.dispatch = false if another part does this itself.
-  A.dispatch = true; var hot = 0;
-  function central(k) { if (A.dispatch && !talking) A.say('radio.' + k, { sub: 'Police radio' }); }
-  if (RP.on) RP.on('heat', function (l) { l = +l || 0; if (l > hot) central('up' + Math.min(5, l)); else if (l < hot && !(RP.G && RP.G.over)) central(l ? 'lost' : 'clear'); hot = l; });
   var alarmNode = null;
   A.alarm = function (on) {
     if (!A.ok) return; if (on && alarmNode) return;

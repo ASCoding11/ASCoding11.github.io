@@ -26,7 +26,7 @@ const PLACES = process.argv.length > 3 ? process.argv.slice(3) : ['Mott St & Bay
       }
       for (let i = 0; i < all.length; i++) for (let j = 0; j < i; j++) if (Math.hypot(all[i][0] - all[j][0], all[i][1] - all[j][1]) < (all[i][2] + all[j][2]) * 0.8) bad.push(all[i][3] + ' in ' + all[j][3] + ' at ' + all[i][0].toFixed(1) + ',' + all[i][1].toFixed(1));
       const e = P.eyeU.value, T = []; for (let i = 0; i < 40; i++) { e.x += 5; const a = performance.now(); O.frame(); T.push(performance.now() - a); } e.x -= 200; O.frame(); T.sort((a, b) => a - b);
-      return { n, bad: bad.slice(0, 12), count: bad.length, walk: 'walking 5 m a frame: middle ' + T[20].toFixed(2) + ' ms, worst ' + T[39].toFixed(2) + ' ms', shown: O.shown };
+      if (O.panes >= 2600) bad.push('more panes of glass near by than the list holds (PANES in shops.js): windows stay dark'); return { n, bad: bad.slice(0, 12), count: bad.length, walk: 'walking 5 m a frame: middle ' + T[20].toFixed(2) + ' ms, worst ' + T[39].toFixed(2) + ' ms', shown: O.shown };
     });
     console.log((r.count ? 'BAD ' : 'ok  ') + at + ' ' + JSON.stringify(r.n) + ', ' + r.shown + ' signs drawn, ' + r.walk); if (r.count) bad.push(at + ': ' + r.count + '\n   ' + r.bad.join('\n   '));
   }
