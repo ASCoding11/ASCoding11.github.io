@@ -9,14 +9,16 @@ Everything plays through `js/chars.js` (layers), `js/anim.js` (clips) and `js/mo
 Everything below was judged from still pictures; nobody has yet watched these clips as moving video.
 
 Weakest first:
-1. `startle`: only a part of `cower` faded in and out, not a real flinch. It needs a take of its own.
-2. `handsUp`: one waving arm and its mirror image over a nervous stand, so both arms are the same.
+1. `startle` and `handsUp` are posed by arithmetic on the finished skeleton (`flinch`, `surrender` in `js/motion.js`), as no capture has either. Everybody's hands go up
+   their own way; everybody of the crowd near a loud shot or a crash flinches when the sound gets there (`RP.Motion.fright`). Check: `tests/flinch-check.js`.
+   Guards and City Patrol do not flinch. Far away (no actor) nobody does.
+2. Jumping out of the way of a car is the fighters' roll (`js/peds.js`: `dive`), too skilled for a passer-by.
 3. `lean`, `leanText`: standing takes with the hips moved back to a wall by arithmetic. No foot up on the wall, no pushing off it.
 4. `photo` (filming): a loop of about a second and a half, played slowly.
 5. `phone`, `cower`: one take for everybody. `chat`: one each for men and women in the crowd.
 6. Seated clips change by a slow fade, and nobody's feet find a step: the seat has to be 0.46 m up.
 
-Missing: diving out of the way, putting a mask on, handing
+Missing: putting a mask on, handing
 something over, climbing stairs with a hand on the rail. `hail`, `knock`, `tryDoor`, `laugh`, `stretch`, `yawn`, `face`, `around` and `shrug`
 passed the jump check but have not all been looked at.
 
