@@ -147,7 +147,7 @@
         '  vec3 H = normalize(uSunDir + V); vec2 hs = -H.xz / max(H.y, 0.05) - sl; float s2 = spread * 0.5 + 0.0009;',
         '  float gl = exp(-0.5 * dot(hs, hs) / s2) / (6.2832 * s2) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0)) / (4.0 * pow(max(H.y, 0.2), 4.0) * max(V.y, 0.06)); col += uSunC * min(gl * 0.55, 9.0) * sun;',
         // it laps at the walls and piers: a thin, broken line of foam
-        '  if (land > 0.02 && dist < 220.0) { float f1 = texture2D(tWave, p * 0.31 + uTime * 0.02).a; col = mix(col, lit * 0.30, smoothstep(0.25, 0.5, land) * smoothstep(0.55, 0.78, f1) * 0.5 * (1.0 - smoothstep(90.0, 220.0, dist))); }',
+        '  if (land > 0.02 && dist < 110.0) { float f1 = (texture2D(tWave, p * 0.31 + uTime * 0.02).a + texture2D(tWave, p.yx * 0.47 - uTime * 0.017).a + texture2D(tWave, vec2(p.x + p.y, p.x - p.y) * 0.19 + uTime * 0.011).a) / 3.0; col = mix(col, lit * 0.26, smoothstep(0.30, 0.55, land) * smoothstep(0.53, 0.68, f1) * 0.35 * (1.0 - smoothstep(30.0, 110.0, dist))); }',
         '  if (wk > 0.01) { vec2 o = p + texture2D(tWave, p * 0.11).xy * 0.16; float n = min(net(o * 1.15), 0.06 + net(o * 2.9) * 0.8), op = wk * 0.62; n = (1.0 - smoothstep(op * 0.45, op + 0.07, n)) * smoothstep(0.01, 0.22, wk);',
         '    col = mix(col, lit * vec3(0.06, 0.12, 0.11), smoothstep(0.0, 0.8, wk) * 0.6); col = mix(col, lit * (0.42 + 0.20 * smoothstep(0.0, 0.55, net(o * 0.62 + 7.3)) + 0.10 * smoothstep(0.0, 0.5, net(o * 2.3 + 3.1))), n * 0.92); }',
         '  gl_FragColor = vec4(col, 1.0); }',

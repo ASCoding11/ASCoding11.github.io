@@ -1,0 +1,20 @@
+/*
+ * The Streets part put together (one system, 'streets'): loads the pictures, grows every model a little at a time behind the
+ * loading screen, and keeps what is drawn up to date. See pool.js (drawing), trees.js, props.js, fronts.js, park.js.
+ */
+(function () {
+  'use strict';
+  var P = RP.Pool, tick = function () { return new Promise(function (ok) { setTimeout(ok, 0); }); };
+  RP.sys.add('streets', {
+    order: 12,
+    load: function () {
+      return P.load().then(function () {
+        var jobs = []; [RP.Flora, RP.Props, RP.Fronts, RP.Park].forEach(function (q) { if (q && q.jobs) jobs = jobs.concat(q.jobs()); });
+        var i = 0, t0 = performance.now(); return (function next() { var t = performance.now(); while (i < jobs.length && performance.now() - t < 12) jobs[i++](); if (i < jobs.length) return tick().then(next); P.buildMs = performance.now() - t0; })();
+      });
+    },
+    init: function () { P.finish(); P.bake(RP.Flora.treeNames, 1); [RP.Flora, RP.Props, RP.Fronts, RP.Park].forEach(function (q) { if (q && q.init) q.init(); }); },
+    step: function (dt) { if (RP.Props && RP.Props.step) RP.Props.step(dt); },
+    frame: function (dt, sdt) { if (RP.Fronts && RP.Fronts.frame) RP.Fronts.frame(dt); if (RP.Park && RP.Park.frame) RP.Park.frame(dt); if (RP.Props && RP.Props.frame) RP.Props.frame(dt, sdt); P.frame(RP.R.camera); P.farFrame(); }
+  });
+})();
