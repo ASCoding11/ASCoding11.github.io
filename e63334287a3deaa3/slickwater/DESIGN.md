@@ -160,6 +160,15 @@ New optional fields, each checked on load in core.js, so an older save simply la
 | `garage` | `{ owned: { slot: [n] }, worn: { slot: n } }` | garage.js |
 | `settings.farCam` | boolean | player.js |
 
+### Filled lots (the end of city.js)
+The generator makes a plot a little square (a tree and two benches) two times in five, so some lots came out nearly bare. `FILL` lists six
+of them in Gull Heights; a second pass puts houses and shops on their leftover plots, on the street corners first. A plot over
+30 m wide gets a row of small buildings, not one big box, and the plot furthest from the corners stays open, with two more trees
+and a bench. It has random numbers of its own, so no other lot, tree or parking bay moved. The alleys, the parking and one way
+through by car stay. Fourteen more bare lots were tried and left as they are: seen by a driver on the busiest street beside them, parking or
+an older building hides whatever is added. Empty on purpose: the parks, Midtown's plazas, the docks' yards and quay, and the
+lots sites.js builds on. `tests/fill-check.js` holds all of it.
+
 ### Named places are real places (sites.js, drawn by stream.js)
 
 `js/sites.js` runs right after city.js and rebuilds five lots or parts of lots by hand: it clears a rectangle
@@ -382,8 +391,19 @@ modelkit's roughness, metal and glow into this game's `surf` kinds, so everythin
   SOLID close up, FLAT to FAR further off, SOLID and FAR in the shadow map. Put small things that nobody sees from across
   the street in FINE, and give anything in PROPS a plainer twin in FAR.
 - **Harbour and beach.** The moored ships and cranes, and the parasols, are two meshes of their own, drawn within
-  `TUNING.stream2.shoreSee` of their shore.
-- **Low** has only the plain shapes.
+  `TUNING.stream2.shoreSee` of their shore (High; see Low below).
+- **Low** has only the plain shapes, and three savings of its own, none of which touch High:
+  - `plainCar()` makes a car of 450 to 580 triangles (2,200 to 3,300 for the body High uses further off) by reading its
+    points off carkit's own curves for that type and its normals off the fuller body, so both have the same outline, colours,
+    lamps and markings. Every car is one, at any distance, except the car the player is in, their own from the garage, and
+    one they got out of until they are `TUNING.vehicle.nearOut` m away. Change a type in `CARS` and look at both: its `more`
+    parts are written a second time, plainly, at the end of `plainCar()`. `S.wheelPlain()` is the wheel, 66 triangles.
+  - Wheels of cars out of view are not drawn (`rolling()`). There are no shadows on Low, so nothing can miss them. It is not
+    done on High, where wheels cast shadows into view from behind the camera.
+  - Ships, cranes, boats and parasols are remembered one by one (`stand()`), and only the stretch of them that is in view and
+    within `TUNING.stream2.lowSee` is drawn, still in one call each for the harbour and the beach.
+  Over 152 street views (19 places, 8 directions, 844 x 390) Low draws 53k triangles in the middle view and 90k in the worst,
+  with 31 and 48 draw calls. `tests/low-check.js` watches all of this.
 
 ### The people on the street (crowd.js)
 
@@ -401,6 +421,6 @@ To add a look: add it to `LOOKS`, paint the parts that differ from person to per
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
 e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
-`mission`, `hud`, `audio` and `locker` (parts: `looks horns rules garage earned shop screen`). Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+`mission`, `hud`, `audio`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
 drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
 after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.

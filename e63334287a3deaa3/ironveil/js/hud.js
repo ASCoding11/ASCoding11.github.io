@@ -107,7 +107,7 @@
      Settings > Control hints turns them off; turning them back on shows them all again (H.resetHints). */
   const macKeys = () => MO.settings.keys === 'mac';
   const HINTS = [      // in order of urgency. on(c): when it may show; did: what the player does that retires it; keys: rows of [[key caps], label]
-    { id: 'hurt', on: (c) => c.hp < Math.min(50, c.cap - 8), text: 'Badly hurt: get behind cover. A few seconds out of fire and your health comes back.' },
+    { id: 'hurt', on: (c) => c.hp < Math.min(50, c.cap - 8), text: 'Badly hurt: get behind cover. A few seconds out of fire and most of your health comes back.' },
     { id: 'move', on: (c) => c.t > 1.5 && !c.fight, did: 'move', keys: () => [[['W', 'A', 'S', 'D'], 'Move'], [['Mouse'], 'Look around']], touch: 'Drag on the left of the screen to move, on the right to look around' },
     { id: 'reload', on: (c) => c.low, did: 'reload', keys: () => [[['R'], 'Reload']], touch: 'Tap Load to reload' },
     { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], MO.mp ? 'Rifle butt: kills at once from behind' : 'Rifle butt: silent, and it kills at once from behind']], touch: MO.mp || window.IV_MP ? 'Tap Hit for the rifle butt: kills at once from behind' : 'Tap Hit for the rifle butt: silent, and it kills at once from behind' },
@@ -117,7 +117,7 @@
     { id: 'sprint', on: (c) => c.t > 6 && c.ground && !c.fight, did: 'sprint', keys: () => [[[macKeys() ? 'Left Control' : 'Shift'], 'Hold to sprint'], [['W', 'W'], 'Or double-tap W and keep it held']], touch: 'Push your left thumb far forward to sprint' },
     { id: 'slide', on: (c) => c.runT > 1.2 && !c.fight, did: 'slide', keys: () => [[['C'], 'While sprinting: slide']], touch: 'Tap Duck while sprinting to slide' },
     { id: 'map', on: (c) => c.t > 45 && !c.fight, did: 'map', keys: () => [[['M'], 'Map: where to go next']], touch: 'Tap Map to see where to go next' },
-    { id: 'swap', on: (c) => c.t > 80 && !c.fight && !!c.other, did: 'swap', keys: () => [[['Q'], 'Switch weapon (or the mouse wheel)']], touch: 'Tap the ammunition count to switch weapons' }
+    { id: 'swap', on: (c) => c.t > (MO.mp ? 30 : 80) && !c.fight && !!c.other, did: 'swap', keys: () => [[['Q'], 'Switch weapon (or the mouse wheel)']], touch: 'Tap the ammunition count to switch weapons' }
   ];
   if (MO.mp || window.IV_MP) for (const id of ['stealth', 'map']) HINTS.splice(HINTS.findIndex((h) => h.id === id), 1);      // (Warzone has nobody to sneak past and nowhere to go next)
   const hs = { cur: null, vis: 0, dur: 0, gap: 0, chk: 0, counted: false, doneAt: -1, did: {}, c: { t: 0, fightT: 0, runT: 0 } };
@@ -145,7 +145,7 @@
     let tick = false;
     if ((hs.chk -= dt) <= 0) { hs.chk = 0.25; tick = true;      // the slower checks, four times a second
       let fight = false, aw = 0, near = false;
-      for (const s of MO.enemies.list) { if (!s.alive) continue; if (s.state === 'combat') fight = true; else if (s.aware > aw) aw = s.aware;
+      for (const s of MO.enemies.list) { if (!s.alive) continue; if (s.state === 'combat' && (!MO.mp || MO.mp.fighting(s))) fight = true; else if (s.aware > aw) aw = s.aware;
         const dx = s.x - P.pos.x, dz = s.z - P.pos.z; if (dx * dx + dz * dz < 5.3 && Math.abs(s.y - P.pos.y) < 1.2 && Math.abs(MO.angDiff(P.yaw + Math.PI, Math.atan2(dx, dz))) < 0.9) near = true; }
       if (MO.touch) el['t-hit'].classList.toggle('show', near && P.alive !== false);      // (the Hit button is there only while there is a man to hit)
       c.fight = fight; c.seen = aw > 0.25; c.near = near; c.hp = P.hp; c.cap = P.cap || 100; c.ground = P.grounded; c.nades = W.nades; c.other = W.other;
@@ -226,7 +226,7 @@
   H.update = (dt) => {
     const P = MO.player, W = MO.weapon, cam = MO.R.camera;
     // ammunition
-    set('am', el['h-am'], String(W.ammo)); set('ar', el['h-ar'], '/ ' + W.reserve); el['h-am'].classList.toggle('low', W.ammo <= 6);
+    set('am', el['h-am'], String(W.ammo)); set('ar', el['h-ar'], '/ ' + W.reserve); el['h-am'].classList.toggle('low', W.ammo <= Math.min(6, Math.ceil(W.mag / 4)));
     const pk = W.ammo + '/' + W.mag; if (last.pp !== pk) { last.pp = pk; for (let i = 0; i < 30; i++) pips[i].className = i >= W.mag ? 'none' : i < W.ammo ? '' : 'off'; el['h-pips'].classList.toggle('big', W.mag <= 10); }
     set('wn', el['h-wn'], W.reloading ? MO.T('Reloading') : W.name); set('wo', el['h-wo'] || (el['h-wo'] = document.getElementById('h-wo')), 'Q  ' + W.other);
     // health: the bar while hurt; its far end, past the cap you can no longer heal beyond (player.js, worn down), hatched; dim while whole but worn
@@ -292,8 +292,8 @@
     if (MO.input.mapP) { mapOn = !mapOn; document.getElementById('h-map').classList.toggle('on', mapOn); el.touch.classList.toggle('map', mapOn); el.radio.classList.toggle('under', mapOn); if (mapOn) mapKey(); MO.audio && MO.audio.play('cloth', { vol: 0.4 }); }
     if (mapOn) drawMap();
     const so = MO.input.status; if (last.so !== so) { last.so = so; document.getElementById('h-status').classList.toggle('on', so); }
-    if (so) { const M = MO.mission, acc = P.shots ? Math.round(P.hits / P.shots * 100) + '%' : '-', tm = Math.floor(M.time / 60) + ':' + String(Math.floor(M.time % 60)).padStart(2, '0');
-      const rows = [[MO.T('Time'), tm], [MO.T('Ammunition'), W.ammo + ' / ' + W.reserve], [MO.T('Grenades'), W.nades], [MO.T('Enemies down'), MO.enemies.kills], [MO.T('Accuracy'), acc], [MO.T('Health'), Math.round(P.hp) + ' / ' + Math.round(P.cap || 100)]];
+    if (so) { const M = MO.mission, tl = M.tally(), acc = tl.s ? Math.round(tl.h / tl.s * 100) + '%' : '-', tm = Math.floor(M.time / 60) + ':' + String(Math.floor(M.time % 60)).padStart(2, '0');
+      const rows = [[MO.T('Time'), tm], [MO.T('Ammunition'), W.ammo + ' / ' + W.reserve], [MO.T('Grenades'), W.nades], [MO.T('Enemies down'), tl.k], [MO.T('Accuracy'), acc], [MO.T('Health'), Math.round(P.hp) + ' / ' + Math.round(P.cap || 100)]];
       const key = rows.map((r) => r[1]).join('|'); if (last.sk !== key) { last.sk = key; document.getElementById('hs-t').textContent = el['h-objt'].textContent;      // (headed with the objective, not the mission's name)
         const dl = document.getElementById('hs-l'); dl.textContent = '';
         for (const r of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); } } }

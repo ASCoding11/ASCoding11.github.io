@@ -76,7 +76,8 @@
     const t = Math.min(rx / Math.abs(c || 1e-6), ry / Math.abs(s || 1e-6));
     return { x: cx + c * t, y: Math.max(cy + s * t, 70 * k), ang };
   }
-  const px = size => Math.max(10, Math.round(size * k));   // no smaller than 10 px: a phone's HUD is drawn at 0.62 of a computer's
+  // the smallest letters: 10 px on a phone, whose HUD is drawn at 0.62 of a computer's; 13 px on a computer, less only in a window too low for it
+  const px = size => Math.max(IW.touch ? 10 : IW.clamp(Math.round(15 * k), 10, 13), Math.round(size * k));
   const txt = (t, x, y, size, col, align, bold) => { g.font = `${bold ? 700 : 600} ${px(size)}px "Barlow Condensed", "Arial Narrow", sans-serif`; g.textAlign = align || 'left'; g.fillStyle = col; g.fillText(t, x, y); };
   const shadow = on => { g.shadowColor = on ? 'rgba(0,0,0,.7)' : 'transparent'; g.shadowBlur = on ? 4 : 0; };
   const fmtD = d => d >= 1000 ? (d / 1000).toFixed(d < 10000 ? 1 : 0) + ' km' : Math.round(d) + ' m';
@@ -297,7 +298,7 @@
     for (const e of IW.units.planes) { if (e.isPlayer || !e.alive) continue; const [x, y, out] = map(e.pos); if (out) continue; g.fillStyle = e.team === 'blue' ? COL.ally : COL.foe; g.beginPath(); if (e.team === 'blue') g.arc(x, y, 2.2 * k, 0, 7); else { g.moveTo(x, y - 3 * k); g.lineTo(x + 3 * k, y + 3 * k); g.lineTo(x - 3 * k, y + 3 * k); } g.fill(); }
     for (const o of IW.mission.objs) { if (o.state !== 'active' || !o.marker) continue; let m = o.marker(); if (!m) continue; if (!Array.isArray(m)) m = [m]; for (const t of m) { const [x, y] = map(t.pos || t); diamond(x, y, 3.5 * k, COL.brass); } }
     g.fillStyle = COL.ink; g.beginPath(); g.moveTo(cx, cy - 5 * k); g.lineTo(cx + 4 * k, cy + 4 * k); g.lineTo(cx - 4 * k, cy + 4 * k); g.fill();
-    txt('7 km', cx, cy + R + 14 * k, 10, COL.dim, 'center');
+    shadow(true); txt('7 km', cx, cy + R + 14 * k, 10, COL.ink, 'center'); shadow(false);
   }
   // landing aid: glide slope and line-up dots when you come in behind a friendly deck with the gear down
   function landing(P) {
@@ -323,6 +324,7 @@
     if (!P.grounded && P.vel.y < -12 && h / -P.vel.y < 5 && P.state === 'fly' && !(P.gear > 0.5 && h < 60)) msgs.push(['PULL UP', COL.danger]);
     if (P.alive && P.hp < 30) msgs.push(['DAMAGED', COL.warn]);
     if (P.alive && IW.mission.alert) msgs.push([IW.mission.alert, COL.warn]);      // a mission's own warning (the radar ceiling in the Narrows)
+    else if (P.alive && IW.mission.far) msgs.push(['RETURN TO THE FIGHT', COL.warn]);
     const top = () => Math.max(Ht * 0.36, clearY + 2 + px(22)), step = Math.max(24 * k, px(22) + 3), t = $('toast');   // under the radio line and what hangs below it, on a short screen
     if (IW.touch) {      // a phone held sideways has little room above the gun sight (upright they go on below it): if the words would reach it, the message makes way, then DAMAGED does until there is room, which the airframe bar shows as well
       const over = () => !upright() && msgs.length && top() + (msgs.length - 1) * step > sightY() - 11 * k - 4;

@@ -62,19 +62,20 @@
      changed page can still cheat there (WHAT IS CHECKED, above). Rooms with friends don't need it. */
   const QUICK_MATCH = false;
   /* TELLING THE SIDES APART without the name tags. As each player sees it, on every quality: everyone on the other side wears the
-     flared helmet and a wide orange band on both arms; everyone on his own side the round helmet with a pale blue band round it, and
-     blue bands on the arms. Lit, so they show in the dark; blue against orange, and a band on the head or none, so it does not rest on
+     flared helmet with an orange stripe over it and a wide orange band on both arms; everyone on his own side the round helmet with a pale blue band round it, and
+     blue bands on the arms. Lit, so they show in the dark; blue against orange, and round the helmet or over it from front to back, so it does not rest on
      colour alone. Both sides are marked alike, a Locker outfit can't cover it (its colours lie under the bands), and nobody can turn it off. */
   for (const k of ['r', 's', 'f']) for (const q of MO.gear.KITS[k]) { q.helm = k === 'f' ? 'fc' : 'flare'; delete q.nvg; delete q.mount; delete q.up; }
   const MARK = { foe: [1.0, 0.17, 0.03], own: [0.16, 0.5, 1.0], k: 0.9 }, markGeo = {}, markMat = {};
   function mark(s, foe) {
     const M = markMat[foe] || (markMat[foe] = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(...(foe ? MARK.foe : MARK.own)).multiplyScalar(MARK.k) }));
-    if (!markGeo.arm) { markGeo.arm = new THREE.CylinderGeometry(0.084, 0.079, 0.17, 12, 1, true); markGeo.head = new THREE.CylinderGeometry(0.146, 0.152, 0.045, 18, 1, true); }
+    if (!markGeo.arm) { markGeo.arm = new THREE.CylinderGeometry(0.084, 0.079, 0.17, 12, 1, true); markGeo.head = new THREE.CylinderGeometry(0.146, 0.152, 0.045, 18, 1, true); markGeo.crest = new THREE.CylinderGeometry(1, 1, 0.05, 10, 1, true, 0.7, 1.74).rotateZ(Math.PI / 2).scale(1, 0.2, 0.19); }
     const put = (bone, g, y, z, sz) => { const m = new THREE.Mesh(g, M); m.position.set(0, y, z); m.scale.z = sz; m.castShadow = false; m.name = 'mark'; m.userData.z = sz; s.b[bone].add(m); s.marks.push(m); }; s.marks = [];
-    put('lUp', markGeo.arm, -0.15, 0, 1); put('rUp', markGeo.arm, -0.15, 0, 1); if (!foe) put('head', markGeo.head, 0.2, 0, 1.16);
+    put('lUp', markGeo.arm, -0.15, 0, 1); put('rUp', markGeo.arm, -0.15, 0, 1); if (foe) put('head', markGeo.crest, 0.1, -0.038, 1); else put('head', markGeo.head, 0.2, 0, 1.16);
   }
-  /* beyond 20 m the bands grow with the distance (1.9 times at most), or at 40 m on low quality they would be two pixels */
-  function markSize(s) { const c = MO.R.camera.position, k = clamp(Math.hypot(s.x - c.x, s.z - c.z) / 20, 1, 1.9); for (const m of s.marks) m.scale.set(k > 1.02 ? 1 + (k - 1) * 0.6 : 1, k, m.userData.z * (1 + (k - 1) * 0.6)); }
+  /* beyond 20 m the bands grow with the distance (1.9 times at most), or at 40 m on low quality they would be two pixels
+     (the stripe grows wider, not taller: it lies on the helmet) */
+  function markSize(s) { const c = MO.R.camera.position, k = clamp(Math.hypot(s.x - c.x, s.z - c.z) / 20, 1, 1.9); for (const m of s.marks) if (m.geometry === markGeo.crest) m.scale.set(1 + (k - 1) * 1.5, 1, 1); else m.scale.set(k > 1.02 ? 1 + (k - 1) * 0.6 : 1, k, m.userData.z * (1 + (k - 1) * 0.6)); }
   const TEAMS = ['Able', 'Baker'], PREFIX = 'mo', PATH = '/e63334287a3deaa3/warzone/';
   let UI = null, def = null;
 
@@ -83,8 +84,11 @@
      A page builds one map as it opens (?map=<id>, the hamlet if none), so changing it opens the page again (changeMap). */
   MO.sky.MOODS.day = Object.assign({}, MO.sky.MOODS.dawn, { sun: [0.62, 0.62, -0.48], light: [1.0, 0.93, 0.82], lightI: 2.1, hemiSky: [0.42, 0.5, 0.62], hemiGnd: [0.36, 0.36, 0.27], hemiI: 1.7, fog: [0.26, 0.3, 0.35], fogD: 0.0055,
     zen: [0.13, 0.23, 0.42], hor: [0.4, 0.46, 0.52], cloudA: [0.2, 0.22, 0.26], cloudB: [0.8, 0.79, 0.77], rim: [1.0, 0.92, 0.8], halo: [1.0, 0.92, 0.78], band: [0, 0, 0], below: [0.05, 0.055, 0.06], cover: 0.14, rain: 0, rainVol: 0.12, wet: 0.08 });      // a dry morning with high cloud
+  /* The hamlet's own night, with more light on the soldiers. The campaign hides men in the dark on purpose; here the bots see through it, and
+     at 25 m a man was about 10 levels of 255 from what stood behind him; now about 30, as on the day map. Both sides are lit alike. */
+  { const N = MO.sky.MOODS[MO.missions.byId.nightdrop.mood] || MO.sky.MOODS.night; MO.sky.MOODS.nightmp = Object.assign({}, N, { fig: N.fig.map((v) => v * 14) }); }
   const MAPS = {
-    hamlet: { base: 'nightdrop', name: 'The hamlet, night', mid: [18, -9.5], zone: [[-46, 46, 52, 72], [-46, 46, -72, -52], [-30, 46, 22, 36], [-30, 46, -56, -42]] },
+    hamlet: { base: 'nightdrop', name: 'The hamlet, night', mood: 'nightmp', mid: [18, -9.5], zone: [[-46, 46, 52, 72], [-46, 46, -72, -52], [-30, 46, 22, 36], [-30, 46, -56, -42]] },
     crossroads: { base: 'crossroads', name: 'The crossroads, day', mood: 'day', mid: [0, 0], zone: [[-46, 46, 52, 72], [-46, 46, -72, -56], [-44, 44, 28, 46], [-44, 44, -50, -30]] }
   };
   const mapOf = (v) => (typeof v === 'string' && Object.prototype.hasOwnProperty.call(MAPS, v) ? v : ''), MAP = mapOf(MO.params.get('map')) || 'hamlet', other = MAP === 'hamlet' ? 'crossroads' : 'hamlet';
@@ -178,7 +182,7 @@
       if (n && !res && !pub && hm === '?') throw new Error('This match needs the newest version. Reload the page.');
       if (n && !res && !pub && hm !== MAP) { reopen(hm, { c: code }); return false; }      // (his room is on the other map: this page opens again on it, and comes straight in)
       if (n >= size * 2) throw new Error(T('That room is full. Try another code.'));
-      this.room = room; this.code = code; this.pub = !!pub; this.gone = false; this.looseT = performance.now() + 10000; round = null; this.others.clear(); this.j = res && res.j ? res.j : Math.round(this.now()); me.tm = res && res.j ? (res.tm ? 1 : 0) : tm[1] < tm[0] ? 1 : 0;
+      this.alone = !n; this.room = room; this.code = code; this.pub = !!pub; this.gone = false; this.looseT = performance.now() + 10000; round = null; this.others.clear(); this.j = res && res.j ? res.j : Math.round(this.now()); me.tm = res && res.j ? (res.tm ? 1 : 0) : tm[1] < tm[0] ? 1 : 0;
       this.refs = { room: ref, players: ref.child('players'), me: ref.child('players/' + this.uid), round: MAP === 'hamlet' ? ref.child('round') : ref.child('round').child(MAP) };      // (a match on another map stands one step further in: a page opened before there were two maps sees no match there, and waits in the room instead of walking the wrong map)
       await timeout(this.put(), 10000, BLOCKED);
       // (your own entry without its time of joining: the relay has opened the room again, empty, and there is only what you have sent since. Nobody
@@ -372,6 +376,8 @@
       this.h = smp.h + Math.PI; this.pitch = MO.damp(this.pitch, smp.p, 12, dt); }      // (a player's yaw looks down -z, a soldier's heading down +z)
     const f = o.f | 0, run = (f & 8) !== 0; this.fireT = Math.max(0, (this.fireT || 0) - dt);
     this.aim = MO.damp(this.aim, !run && ((f & 4) || this.fireT > 0) ? 1 : 0, 9, dt); this.crouch = MO.damp(this.crouch, f & 3 ? 1 : 0, 9, dt); this.duck = MO.damp(this.duck, f & 2 ? 1 : 0, 6, dt);      // (lying down: as low as the soldier's rig goes, kneeling and ducked)
+    // his footsteps, near you: loud at a run, faint at a walk, none crouched or lying down
+    if (this.speed > 0.8 && !(f & 3)) { this.stepD = (this.stepD || 0) + this.speed * dt; if (this.stepD > (run ? 2.1 : 1.55)) { this.stepD = 0; const c = MO.R.camera.position; if (Math.hypot(this.x - c.x, this.z - c.z) < 24) MO.audio.play('step_' + (this.y > 0.1 ? 'wood' : MO.ground.at(this.x, this.z).kind), { x: this.x, y: this.y, z: this.z, vol: run ? 1.6 : 0.9 }); } }
     this.flinch = Math.max(0, this.flinch - dt * 4); this.svx = this.svz = 0; this.hp = o.hp;
     { const R = this.rx; let n = Math.min(8, Math.ceil(dt / 0.008)); const h = dt / n; while (n-- > 0) for (let i = 0; i < 11; i++) { R[12 + i] += (-RK[i] * R[i] - RC[i] * R[12 + i]) * h; R[i] += R[12 + i] * h; } }      // a hit's jolt settles (as squad.js)
     this.pose(dt, this.speed, 0);
@@ -402,7 +408,8 @@
   function fall(o, by, how, w) {
     const s = o.pup, kx = by === Net.uid ? MO.player.pos.x : by && who(by) && who(by).pup ? who(by).pup.x : s.x - Math.sin(s.h), kz = by === Net.uid ? MO.player.pos.z : by && who(by) && who(by).pup ? who(by).pup.z : s.z - Math.cos(s.h);
     let dx = s.x - kx, dz = s.z - kz; const l = Math.hypot(dx, dz) || 1, F = MO.TUNE.enemy.fall; dx /= l; dz /= l;
-    s.alive = false; s.state = 'dead'; s.deadT = 0; unlist(s); corpses.push(s); if (corpses.length > 6) bury();
+    s.alive = false; s.state = 'dead'; s.deadT = 0; for (const m of s.marks) m.visible = false;      // (his bands go out: one on the ground is not a target)
+    unlist(s); corpses.push(s); if (corpses.length > 6) bury();
     s.kill = { x: s.x - dx * 0.2, y: s.y + (how === 'head' ? 1.6 : 1.2), z: s.z - dz * 0.2, dx: dx, dy: 0, dz: dz, f: how === 'grenade' ? F.blast[0] + F.blast[1] * 0.6 : how === 'melee' ? F.melee : how === 'smg' ? F.base + 26 * F.perDmg : F.base + 85 * F.perDmg,
       kind: how === 'grenade' ? 'blast' : how === 'melee' ? 'melee' : 'shot', head: how === 'head', vx: s.vx || 0, vz: s.vz || 0, zone: how === 'head' ? 'head' : how === 'grenade' ? 'blast' : 'chest', gun: how === 'smg' ? 'smg' : 'rifle', burst: 1 };
     MO.audio.play('enemy_down', { x: s.x, y: 1, z: s.z, vol: 0.9 }); if (s.foe && Math.random() < 0.6) MO.enemies.drop(s.x, s.z);      // (one of theirs may leave ammunition, as in the campaign)
@@ -503,6 +510,10 @@
     if (def && def.ambient) { try { def.ambient(MO.mission, dt, {}); } catch (e) {} }      // the battery still fires at the sky over you
     hud(left);
   };
+
+  /* is he fighting you, for the control hints? (Every soldier here is 'in combat' as far as the campaign's code knows, so the hints for walking,
+     running and changing gun never came.) One near enough to matter that you can see, or anyone while you are being hit. */
+  MP.fighting = (s) => { const P = MO.player; return P.hp < 60 || (Math.hypot(s.x - P.pos.x, s.z - P.pos.z) < 40 && MO.phys.los(P.pos.x, P.pos.y + 1.6, P.pos.z, s.x, s.y + 1.4, s.z)); };
 
   /* the end: the judge says so; a page that has heard nothing a few seconds later ends it for itself */
   let doneAt = 0;
@@ -609,7 +620,7 @@
     try { MO.audio.init(); MO.audio.setVolume(MO.settings.vol); MO.audio.play('ui_click'); } catch (e) {}
     try { if (q) await quick(); else { await Net.init(); if (!typed) for (let i = 0; i < 6; i++) { code = String(Math.floor(1000 + Math.random() * 9000)); if (!await Net.count(code)) break; }      // (a new room: one with nobody in it)
         if (!await Net.join(code, false, res && res.c === code ? res : null)) { MP.busy = false; return; } }
-      actT = performance.now(); MP.state = 'lobby'; MP.lk = ''; err(''); note(''); lobby(); if (q) setTimeout(() => { if (MP.state === 'lobby' && Net.pub && going()) enter(); }, 600); }
+      actT = performance.now(); MP.state = 'lobby'; MP.lk = ''; err(''); note(typed && !q && !res && Net.alone ? T('Nobody is in room {c} yet. If a friend gave you this code, check it with them.', { c: code }) : ''); lobby(); if (q) setTimeout(() => { if (MP.state === 'lobby' && Net.pub && going()) enter(); }, 600); }
     catch (e) { Net.leave(); err(T(e && e.message || String(e))); }
     MP.busy = false; $('mp-go').disabled = $('mp-quick').disabled = false;
   }
@@ -644,6 +655,7 @@ body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
 #mp-dead{position:absolute;left:50%;top:34%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .3s}#mp-dead.on{opacity:1}
 #mp-dead b{display:block;font-family:var(--f-stencil);font-weight:400;font-size:clamp(22px,3.2vw,34px);letter-spacing:.08em;text-transform:uppercase;color:var(--danger)}
 #mp-dead span{display:block;margin-top:6px;font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase}
+#hud:has(#mp-dead.on) .h-dmg{display:none}body.mp-day #compass{background:linear-gradient(90deg,transparent,rgba(9,11,13,.5) 25%,rgba(9,11,13,.5) 75%,transparent) top/100% 28px no-repeat}body.mp-day #mp-score i{color:var(--ink);background:var(--plate);text-shadow:none}body.mp:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}
 #mp-safe{position:absolute;left:50%;top:calc(var(--gt) + 64px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#a9d6ff;opacity:0;transition:opacity .2s;white-space:nowrap}#mp-safe.on{opacity:1}
 #mp-board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86vw);background:var(--solid);border:1px solid var(--line);padding:14px 16px 16px;display:none;text-shadow:none}#mp-board.on{display:block}
 body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touch.mp .h-clock{top:calc(var(--gt) + 66px)}body.touch #mp-feed{right:calc(var(--gr) + 104px);top:var(--gt)}body.touch #mp-feed div{font-size:13px}
@@ -657,7 +669,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
 #mp-prac{left:auto;right:var(--gr);transform:none;top:calc(var(--gt) + 112px);font-size:11px;letter-spacing:.08em}#mp-safe{top:calc(var(--gt) + 98px)}#mp-net{font-size:12px;top:calc(env(safe-area-inset-top) + 200px)}}
 @media (max-height:460px){#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}#mp-lobby .card>p{display:none}.mp-size{margin-bottom:6px}.mp-size .btn,.mp-code .btn{min-height:28px}#mp-lobby .card{padding-top:10px;padding-bottom:10px}#mp-lobby .t-btns .btn{min-height:36px}#mp-lobby .card h2{font-size:26px;margin-bottom:6px}.mp-code{margin-bottom:8px}.mp-code b{font-size:26px}.mp-r{min-height:24px;font-size:14px}#mp-wait{margin-top:8px}#mp-lobby .t-btns,#mp-over .t-btns{margin-top:10px}#mp-lobby .row{padding:6px 0}}
 @media (prefers-reduced-motion:reduce){#mp-feed div{animation:none}}`;
-    document.head.appendChild(css); document.body.classList.add('mp');
+    document.head.appendChild(css); document.body.classList.add('mp'); document.body.classList.toggle('mp-day', MAPS[MAP].mood === 'day');
     const app = $('app'), h = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
     app.insertBefore(h(`<div class="screen card-wrap" id="mp-lobby"><div class="card">
       <h2>WWII Frontline: Warzone</h2><p>Team Deathmatch, from one against one to four against four. A preview: play it with friends.</p>

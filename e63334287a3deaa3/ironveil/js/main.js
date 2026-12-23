@@ -172,7 +172,7 @@
   let tvi = 0, tvt = 0, pauseDrawn = 0;
   function frame(now, manual) {
     if (manual !== true) requestAnimationFrame(frame);
-    let dt; if (manual === true) dt = 0.033; else { dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0.016)); last = now; } frames++;
+    let dt, late = 0; if (manual === true) dt = 0.033; else { const raw = Math.max(0, (now - last) / 1000 || 0.016); dt = Math.min(0.05, raw); late = Math.min(0.3, raw) - dt; last = now; } frames++;
     const P = MO.player, R = MO.R, I = MO.input, st = M.state;
     if (st === 'pause') { if (now - pauseDrawn > 250) { pauseDrawn = now; R.render(MO.time, 0); } return; }      // paused: the picture behind the menu is still, so draw it four times a second (for a resize), not sixty
     MO.time += dt;
@@ -181,7 +181,11 @@
       if (MO.mp && MO.mp.menu) { if (I.pauseP) pause(false); I.mx = I.my = I.lx = I.ly = 0; I.fire = I.aim = I.sprint = I.use = false; }      // (Versus: its menu is open, the world is not stopped)
       else if (I.pauseP && (st === 'play' || st === 'intro')) { I.endFrame(); pause(true); if (!MO.mp) return; }
       if (st === 'done') { I.mx = I.my = 0; I.fire = false; }
-      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt); MO.enemies.update(dt); if (MO.mp) MO.mp.update(dt); else { MO.squad.update(dt); M.update(dt); } if (st === 'play' || st === 'intro') MO.hud.update(dt);
+      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt);
+      /* Warzone below 20 frames a second: the match doesn't wait for a slow computer, so you catch up in further steps of 0.05 s at
+         most (you, your gun and your grenades). Before, everyone else kept full speed while you walked and fired in slow motion. */
+      if (MO.mp && st === 'play') while (late > 0.001 && P.alive) { const h = Math.min(0.05, late); late -= h; MO.time += h; I.endFrame(); I.poll(h); if (MO.mp.menu) { I.mx = I.my = I.lx = I.ly = 0; I.sprint = I.use = false; } P.update(h); MO.weapon.update(h); MO.actions.update(h); }
+      MO.enemies.update(dt); if (MO.mp) MO.mp.update(dt); else { MO.squad.update(dt); M.update(dt); } if (st === 'play' || st === 'intro') MO.hud.update(dt);
       I.endFrame();
     } else if (st === 'cine') {      // the film before a mission: the world runs (nobody sees you), the film moves the camera
       MO.cine.update(dt); if (M.state === 'cine') MO.enemies.update(dt); I.endFrame();
