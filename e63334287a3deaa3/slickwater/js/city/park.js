@@ -168,18 +168,19 @@
   K.stale = function () { mx = 1e9; };
   // the picture of where grass grows, made 16 rows a frame and swapped in when done. Little grows in the shade of a thick wood
   // (a figure every two metres is enough)
-  var row0 = -1, bx = 0, bz = 0, bAny = false, _w = new Float32Array(32);
+  var row0 = -1, bx = 0, bz = 0, bAny = 0, _w = new Float32Array(32);
   function maskRows(n) {
     var A = mask.image.data, C = RP.City, i, j;
     for (j = row0; j < row0 + n; j++) {
       var z = bz + (j + 0.5) * MC, t = null, kx = -1e9, o = j * MN; if ((j & 3) === 0) for (i = 0; i < 32; i++) { var wx = bx + i * 2 + 1; _w[i] = inCP(wx, z) ? K.wood(wx, z) : 0; }
-      for (i = 0; i < MN; i++) { var x = bx + (i + 0.5) * MC, tx = Math.floor(x / 256); if (tx !== kx) { kx = tx; t = C.at(x, z); } var v = t && t.kinds[Math.floor((z - t.z0) * 2) * 512 + Math.floor((x - t.x0) * 2)] === 4 ? 255 - 130 * smooth(0.45, 0.95, _w[i >> 2]) : 0; A[o++] = v; if (v) bAny = true; }
+      for (i = 0; i < MN; i++) { var x = bx + (i + 0.5) * MC, tx = Math.floor(x / 256); if (tx !== kx) { kx = tx; t = C.at(x, z); } var v = t && t.kinds[Math.floor((z - t.z0) * 2) * 512 + Math.floor((x - t.x0) * 2)] === 4 ? 255 - 130 * smooth(0.45, 0.95, _w[i >> 2]) : 0; A[o++] = v; if (v) bAny++; }
     }
-    row0 += n; if (row0 >= MN) { row0 = -1; any = bAny; U.uMO.value.set(bx, bz); mask.needsUpdate = true; }
+    row0 += n; if (row0 >= MN) { row0 = -1; any = bAny > 80;   // (20 m2: less isn't worth a draw)
+      U.uMO.value.set(bx, bz); mask.needsUpdate = true; }
   }
   function lawnFrame() {
     if (!G.mesh) return; var cam = RP.R.camera, e = P.eyeU.value; if (e.y > 9) { G.mesh.visible = false; return; } cam.getWorldDirection(_d); var l = Math.hypot(_d.x, _d.z) || 1, R = G.n * G.c / 2, cx = e.x + _d.x / l * R * 0.72, cz = e.z + _d.z / l * R * 0.72;
-    if (row0 < 0 && (Math.abs(cx - mx) > 6 || Math.abs(cz - mz) > 6)) { if (Math.abs(cx - U.uMO.value.x - MN * MC / 2) > 40 || Math.abs(cz - U.uMO.value.y - MN * MC / 2) > 40) any = false; mx = cx; mz = cz; bx = Math.round(cx - MN * MC / 2); bz = Math.round(cz - MN * MC / 2); row0 = 0; bAny = false; }
+    if (row0 < 0 && (Math.abs(cx - mx) > 6 || Math.abs(cz - mz) > 6)) { if (Math.abs(cx - U.uMO.value.x - MN * MC / 2) > 40 || Math.abs(cz - U.uMO.value.y - MN * MC / 2) > 40) any = false; mx = cx; mz = cz; bx = Math.round(cx - MN * MC / 2); bz = Math.round(cz - MN * MC / 2); row0 = 0; bAny = 0; }
     if (row0 >= 0) maskRows(RP.CityLight && RP.CityLight.now ? MN - row0 : 16);
     G.mesh.visible = any; if (!any) return; var ax = Math.round(cx / 64) * 64, az = Math.round(cz / 64) * 64, c = G.c; G.mesh.position.set(ax, 0, az); G.mesh.updateMatrix(); G.mesh.updateMatrixWorld(true);
     U.uO.value.set(Math.floor((cx - ax) / c) - G.n / 2, Math.floor((cz - az) / c) - G.n / 2, ((ax / c) % 1600 + 1600) % 1600, ((az / c) % 1600 + 1600) % 1600); U.uE.value.x = cx; U.uE.value.y = cz; var p = RP.G && RP.G.player; if (p && p.pos) U.uHero.value.copy(p.pos); else U.uHero.value.y = -99;

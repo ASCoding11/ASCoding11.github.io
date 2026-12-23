@@ -151,7 +151,8 @@
     if (t.x0 > 800 || t.x0 < -400 || t.z0 > 2330 || t.z0 < -700) return; var K = t.kinds, i, j, tb = []; function kd(x, z) { return K[clamp(Math.floor((z - t.z0) * 2), 0, 511) * 512 + clamp(Math.floor((x - t.x0) * 2), 0, 511)]; }
     function all(x, z, r) { for (var a = 0; a < 8; a++) if (kd(x + Math.sin(a * 0.785) * r, z + Math.cos(a * 0.785) * r) !== 6) return false; return kd(x, z) === 6; }
     for (j = 0; j < 80; j++) for (i = 0; i < 80; i++) {
-      var X = t.x0 + i * 3.2, Z = t.z0 + j * 3.2, x = X + 0.5 + hh(X, Z, 91) * 2.2, z = Z + 0.5 + hh(X, Z, 92) * 2.2; if (kd(X, Z) !== 6 && kd(x, z) !== 6 || !broadway(x, z)) continue; var g = hh(Math.floor(X / 13), Math.floor(Z / 13), 93), q = hh(X, Z, 94), c = hh(Math.floor(X / 40), Math.floor(Z / 40), 95) < 0.6 ? 0 : 1;
+      var X = t.x0 + i * 3.2, Z = t.z0 + j * 3.2, x = X + 0.5 + hh(X, Z, 91) * 2.2, z = Z + 0.5 + hh(X, Z, 92) * 2.2; if (kd(x, z) !== 6 || !broadway(x, z) || Math.min(x - t.x0, z - t.z0, t.x0 + 256 - x, t.z0 + 256 - z) < 1.1) continue;   // (off the tile's edge: the next tile's tables may be there)
+      var g = hh(Math.floor(X / 13), Math.floor(Z / 13), 93), q = hh(X, Z, 94), c = hh(Math.floor(X / 40), Math.floor(Z / 40), 95) < 0.6 ? 0 : 1;
       if (g < 0.62 && q < 0.75 && all(x, z, 1.9) && free(t, x, z, 1.6) && !tb.some(function (o) { return Math.hypot(o[0] - x, o[1] - z) < 2.3; }) && tb.push([x, z])) add('bistro' + (c + (q < 0.2 ? 2 : 0)), x, 0.15, z, hh(X, Z, 96) * TAU, 1);
     }
     // along the road: a block every 2.4 m
