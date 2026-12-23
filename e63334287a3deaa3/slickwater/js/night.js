@@ -11,6 +11,7 @@
  *   right part   what moves: painted every frame from what others ask for in that frame:
  *                  RP.Night.beam(x, y, z, dx, dz, reach, spread, r, g, b)    headlights, a torch: (dx, dz) is where it points, of length 1
  *                  RP.Night.spot(x, y, z, radius, r, g, b)                   light all round: a muzzle flash, a fire, a siren
+ *                  RP.Night.glow(x, y, z, size, r, g, b)    the glow of a lens and its streak on a wet street, no light on things: head and tail lights, signals (size 1: a street lamp)
  *                1 is as bright as the middle of a street lamp's pool. They count by day as well, but the sun drowns them
  *
  * RP.Night.HEAD[v1] tells how far a lamp's head reaches over the road from its foot, and how high it hangs: the models
@@ -52,7 +53,7 @@
   var rnd = [], i; for (i = 0; i < 900; i++) rnd.push(((i * 0.7548776662) + 0.31) % 1, ((i * 0.5698402909) + 0.77) % 1, ((i * 0.4301597090) + 0.12) % 1);
 
   // ------------------------------------------------------------------ the picture
-  var NS, ND, SP, DP = 176, STRIPS = 20, back, front, sc, cam, lampM, shopM, lampG, shopG, lampO, shopO, copyM, quad, qs, dynS, dynO, dynG, dynB, nDyn = 0, MAXD = 96, step = -1, dirty = true, cx = 1e9, cz = 1e9, doneT = -9, pend = [0, 0], glow, glowG, tilesN = 0, glowDirty = true;
+  var NS, ND, SP, DP = 176, STRIPS = 20, back, front, sc, cam, lampM, shopM, lampG, shopG, lampO, shopO, copyM, quad, qs, dynS, dynO, dynG, dynB, nDyn = 0, MAXD = 96, step = -1, dirty = true, cx = 1e9, cz = 1e9, doneT = -9, pend = [0, 0], glow, glowG, wet, mov, movWet, movG, movB, nMov = 0, MAXG = 256, tilesN = 0, glowDirty = true;
   N.init = function () {
     var q = R.qname, r = R.renderer; NS = q === 'high' ? 1536 : q === 'low' ? 512 : 1024; ND = q === 'low' ? 256 : 512; SP = q === 'low' ? 448 : 640;
     var o = { type: T.HalfFloatType, format: T.RGBAFormat, depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter, generateMipmaps: false };
@@ -85,9 +86,24 @@
     // the glow at every lamp's head: a small bright heart and a wide faint ring of lit haze
     glowG = quadG(); glow = new T.Mesh(glowG, new T.ShaderMaterial({
       uniforms: Object.assign({ uK: { value: new T.Vector3() }, uPx: { value: 0.002 } }, RP.Sky.share()), transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false,
-      vertexShader: 'attribute vec4 aA; attribute vec4 aB; uniform vec3 uK; uniform float uPx; varying vec2 vQ; varying vec4 vC; varying vec3 vW; void main(){ vQ = position.xy * 2.0 - 1.0; vec4 m = viewMatrix * vec4(aA.xyz, 1.0); float d = max(length(m.xyz), 0.1), s = uK.z, big = max(1.0, d * uPx * 5.0 / s); float on = step(aA.w, uK.y); vC = vec4(aB.rgb * uK.x * on, big); vW = aA.xyz - cameraPosition; m.xyz *= max(0.2, 1.0 - 0.45 / d); m.xy += vQ * s * big; gl_Position = on > 0.5 ? projectionMatrix * m : vec4(2.0, 2.0, 2.0, 1.0); }',
+      vertexShader: 'attribute vec4 aA; attribute vec4 aB; uniform vec3 uK; uniform float uPx; varying vec2 vQ; varying vec4 vC; varying vec3 vW; void main(){ vQ = position.xy * 2.0 - 1.0; vec4 m = viewMatrix * vec4(aA.xyz, 1.0); float d = max(length(m.xyz), 0.1), s = uK.z * aB.w, big = max(1.0, d * uPx * 5.0 / s); float on = step(aA.w, uK.y); vC = vec4(aB.rgb * uK.x * on, big); vW = aA.xyz - cameraPosition; m.xyz *= max(0.2, 1.0 - 0.45 / d); m.xy += vQ * s * big; gl_Position = on > 0.5 ? projectionMatrix * m : vec4(2.0, 2.0, 2.0, 1.0); }',
       fragmentShader: RP.Sky.HAZE_GLSL + '\nuniform vec3 uK; varying vec2 vQ; varying vec4 vC; varying vec3 vW; void main(){ float r = length(vQ), h = max(0.0, 1.0 - r); float core = exp(-r * r * 160.0 / (vC.w * vC.w) ) * 7.0 / vC.w, halo = h * h * h * 0.10; vec3 c = vC.rgb * (core * h + halo) * (1.0 - hazeOver(vW)); gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }));
     glow.material.customProgramCacheKey = function () { return 'gb-glow'; }; glow.frustumCulled = false; glow.renderOrder = 8; glow.visible = false; R.scene.add(glow);
+    // what a wet street mirrors of a lamp: a strip on the ground between you and it, where the shine is worked out for every pixel. Rough
+    // asphalt draws it out into a streak, a puddle shows the lamp itself
+    wet = new T.Mesh(glowG, new T.ShaderMaterial({
+      uniforms: Object.assign({ uK: glow.material.uniforms.uK, uWet: RP.wetU, uRain: RP.Facade.U.uRain, uT: RP.windU }, RP.Sky.share(), L.U), transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6,
+      vertexShader: H + 'attribute vec4 aA; attribute vec4 aB; uniform vec3 uK; flat varying vec3 vL; flat varying vec3 vC; varying vec3 vP; varying vec2 vQ; void main(){ gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vL = aA.xyz; vP = vec3(0.0); vC = aB.rgb * uK.x * aB.w; vec3 c = cameraPosition; vec2 v = aA.xz - c.xz; float D = length(v), hc = c.y - 0.02, hl = aA.y - 0.02; if (aA.w > uK.y || D > 170.0 || D < 0.5 || hc < 0.05 || hl < 0.05 || dot(vec3(v.x, 0.0, v.y), -vec3(viewMatrix[0].z, 0.0, viewMatrix[2].z)) < -8.0) return;' +
+        ' float s = hc / (hc + hl); vec2 g = c.xz + v * s; for (int i = 1; i < 6; i++) { float f = float(i) / 6.5; if (roof(mix(g, aA.xz, f)) > hl * f + 1.0) return; } vC *= smoothstep(170.0, 110.0, D);' +
+        ' float a = s * 0.30, b = 1.0 - (1.0 - s) * 0.25, t = mix(a, b, position.y), w = 0.25 + 0.085 * D * t; vec2 q = c.xz + v * t + vec2(v.y, -v.x) / D * (position.x * 2.0 - 1.0) * w; vP = vec3(q.x, 0.02, q.y); gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); vQ = position.xy * 2.0 - 1.0; }',
+      fragmentShader: RP.Sky.HAZE_GLSL + '\n' + RP.Ground.NOISE + '\nuniform float uWet; uniform float uRain; uniform float uT; flat varying vec3 vL; flat varying vec3 vC; varying vec3 vP; varying vec2 vQ; void main(){ vec3 V = normalize(cameraPosition - vP), Q = vL - vP; float d2 = dot(Q, Q); vec3 l = Q / sqrt(d2), h = normalize(V + l); float w = length(fwidth(vP.xz)), pud = puddle(vP, 0.5) * uWet;' +
+        ' vec2 j = (vec2(vn(vP.xz * 57.0) - vn(vP.xz * 57.0 + 5.3), vn(vP.xz * 51.0 + 31.0) - vn(vP.xz * 51.0 + 8.7)) * 0.12 * smoothstep(0.03, 0.006, w) + vec2(vn(vP.xz * mat2(17.0, 6.0, -6.0, 17.0)) - vn(vP.xz * 15.0 + 5.3), vn(vP.xz * 13.0 + 31.0) - vn(vP.xz * mat2(15.0, -5.0, 5.0, 15.0) + 8.7)) * 0.055 * smoothstep(0.12, 0.02, w)) + vec2(vn(vP.xz * 1.9) - 0.5, vn(vP.xz * 1.9 + 7.0) - 0.5) * 0.05; j *= 1.0 - 0.85 * pud; vec3 n = normalize(vec3(j.x, 1.0, j.y)); float r = mix(0.30, 0.075 + 0.05 * uRain, pud), a = r * r, x = max(dot(n, h), 0.0), k = x * x * (a * a - 1.0) + 1.0;' +
+        ' float D = a * a / (3.1416 * k * k), F = 0.03 + 0.97 * pow(1.0 - max(dot(V, h), 0.0), 5.0), nl = max(l.y, 0.02), nv = max(V.y, 0.02), G = 0.5 / (nl * sqrt(nv * nv * (1.0 - a * a) + a * a) + nv * sqrt(nl * nl * (1.0 - a * a) + a * a));' +
+        ' vec3 c = min(vC * 110.0 / d2 * D * F * G * nl, vec3(3.0) * vC) * uWet * smoothstep(1.0, 0.6, abs(vQ.x)) * smoothstep(1.0, 0.8, abs(vQ.y)) * (1.0 - hazeOver(vP - cameraPosition)); gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }));
+    wet.material.customProgramCacheKey = function () { return 'gb-shine'; }; wet.frustumCulled = false; wet.renderOrder = 4; wet.visible = false; wet.name = 'shine'; R.scene.add(wet);
+    // the same two for what moves, filled every frame
+    movB = new T.InstancedInterleavedBuffer(new Float32Array(MAXG * 8), 8); movB.setUsage(T.DynamicDrawUsage); movG = quadG(); movG.setAttribute('aA', new T.InterleavedBufferAttribute(movB, 4, 0)); movG.setAttribute('aB', new T.InterleavedBufferAttribute(movB, 4, 4));
+    mov = new T.Mesh(movG, glow.material); movWet = new T.Mesh(movG, wet.material); [mov, movWet].forEach(function (o) { o.frustumCulled = false; o.visible = false; R.scene.add(o); }); mov.renderOrder = 8; movWet.renderOrder = 4;
     if (RP.City && RP.City.on) { var ch = function () { dirty = glowDirty = true; }; RP.City.on('tile', ch); RP.City.on('drop', ch); }
   };
   N.color = function (seed, wide, o) {   // side streets warm, avenues whiter; every lamp a little its own
@@ -99,7 +115,7 @@
     for (i = 0; i < a.length; i += 6) { var w = a[i + 4] > 0.5 ? 1 : 0, h = N.HEAD[w], sd = Math.abs(Math.sin(a[i] * 12.9898 + a[i + 2] * 78.233) * 43758.5453) % 1, yw = a[i + 3], I = (w ? 1.25 : 1.0) * (0.85 + 0.3 * ((sd * 13.7) % 1)); N.color(sd, w, c); if (sd > 0.985) I = 0; l.push(a[i], a[i + 2], Math.sin(yw), Math.cos(yw), h.reach, h.h, w ? 27 : 22, a[i + 1], c[0] * I, c[1] * I, c[2] * I, sd); }
     if (t.wallBuf) {
       var I16 = new Int16Array(t.wallBuf), U16 = new Uint16Array(t.wallBuf), U8 = new Uint8Array(t.wallBuf), ox = t.x0 + 128, oz = t.z0 + 128;
-      for (i = 0; i < U8.length; i += 32) if ((U8[i + 19] & 1) && (U8[i + 23] & 144) === 144 && (U8[i + 23] & 3)) { var q = i >> 1; s.push(ox + I16[q] / 64, oz + I16[q + 1] / 64, ox + I16[q + 2] / 64, oz + I16[q + 3] / 64, U16[q + 13] / 64, U16[q + 12] / 64, U8[i + 18] + U8[i + 16] * 7, 0); }
+      for (i = 0; i < U8.length; i += 32) if ((U8[i + 19] & 1) && (U8[i + 23] & 144) === 144 && (U8[i + 23] & 3)) { var q = i >> 1; s.push(ox + I16[q] / 64, oz + I16[q + 1] / 64, ox + I16[q + 2] / 64, oz + I16[q + 3] / 64, U16[q + 13] / 64, U16[q + 12] / 64, U8[i + 18] + U8[i + 16] * 7, U8[i + 21] * 0.1); }
     }
     t.night = { lamps: hw ? new Float32Array(l) : l, shops: new Float32Array(s) }; return t.night;
   }
@@ -116,7 +132,7 @@
   }
   function lampHeads() {   // of every tile that is in
     var C = RP.City.tiles, k, i, v = []; glowDirty = false;
-    for (k in C) { var a = of(C[k]).lamps; for (i = 0; i < a.length; i += 12) if (a[i + 8] > 0) v.push(a[i] + a[i + 2] * a[i + 4], a[i + 7] + a[i + 5] - 0.12, a[i + 1] + a[i + 3] * a[i + 4], a[i + 11] % 1, a[i + 8], a[i + 9], a[i + 10], 0); }
+    for (k in C) { var a = of(C[k]).lamps; for (i = 0; i < a.length; i += 12) if (a[i + 8] > 0) v.push(a[i] + a[i + 2] * a[i + 4], a[i + 7] + a[i + 5] - 0.12, a[i + 1] + a[i + 3] * a[i + 4], a[i + 11] % 1, a[i + 8], a[i + 9], a[i + 10], 1); }
     var b = new T.InstancedInterleavedBuffer(new Float32Array(v), 8); glowG.dispose(); glowG.setAttribute('aA', new T.InterleavedBufferAttribute(b, 4, 0)); glowG.setAttribute('aB', new T.InterleavedBufferAttribute(b, 4, 4)); glowG.instanceCount = v.length / 8;
   }
   function paint(n) {
@@ -134,6 +150,8 @@
   N.beam = function (x, y, z, dx, dz, reach, spread, r, g, b) { push(x, z, dx, dz, reach || 34, spread || 0.36, y, r == null ? 1 : r, g == null ? 0.92 : g, b == null ? 0.78 : b); };
   N.spot = function (x, y, z, radius, r, g, b) { push(x, z, 0, 0, radius, 0, y, r, g, b); };
 
+  N.glow = function (x, y, z, size, r, g, b) { if (nMov >= MAXG) return; var a = movB.array, o = nMov++ * 8; a[o] = x; a[o + 1] = y; a[o + 2] = z; a[o + 3] = -1; a[o + 4] = r; a[o + 5] = g; a[o + 6] = b; a[o + 7] = size; };
+
   N.frame = function () {
     var S = RP.Sky, t = (RP.Clock.h + 12) % 24, H = U.uHr.value, c = R.camera, p = RP.G.focus || c.position, i, a = 0, b = 0; if (!RP.City) return;
     H[0] = t; H[1] = S.lampK; for (i = 0; i < rnd.length; i += 3) { a += home(t, rnd[i], rnd[i + 1], rnd[i + 2]); b += work(t, rnd[i], rnd[i + 1]); } H[2] = a * 3 / rnd.length; H[3] = b * 3 / rnd.length; RP.Facade.U.uNight.value = S.lampK; RP.Facade.U.uLitWin.value = (0.3 * H[2] + 0.7 * H[3]) * Math.min(1, S.lampK * 3);
@@ -146,7 +164,9 @@
       if (step >= 0) paint(L.now || !U.uNW.value[3] ? 99 : 1);
       if (glowDirty && (L.now || R.frame % 30 === 0)) lampHeads();
     }
-    glow.visible = N.k > 0.02 && glowG.instanceCount > 0; if (glow.visible) { var u = glow.material.uniforms, hz = S.fogU.value[96]; u.uK.value.set(N.k * 1.5, N.on * 1.001, Math.min(4.5, 1.5 + hz * 700)); u.uPx.value = 2 * Math.tan(c.fov * Math.PI / 360) / Math.max(200, R.renderer.domElement.height); }
+    glow.visible = N.k > 0.02 && glowG.instanceCount > 0; wet.visible = glow.visible && RP.wetU.value > 0.03; mov.visible = nMov > 0; movWet.visible = nMov > 0 && RP.wetU.value > 0.03 && S.lampK > 0.02;
+    if (nMov) { movB.clearUpdateRanges(); movB.addUpdateRange(0, nMov * 8); movB.needsUpdate = true; movG.instanceCount = nMov; nMov = 0; }
+    if (glow.visible || mov.visible) { var u = glow.material.uniforms, hz = S.fogU.value[96]; u.uK.value.set(Math.max(0.15, S.lampK * 1.5), N.on * 1.001, Math.min(4.5, 1.5 + hz * 700)); u.uPx.value = 2 * Math.tan(c.fov * Math.PI / 360) / Math.max(200, R.renderer.domElement.height); }
     // what moves
     var D = U.uND.value;
     if (nDyn && S.lampK > 0.03) {

@@ -56,7 +56,7 @@
   F.load = function () {   // the shop signs: colour, and in alpha how much of it lights up at night
     return new Promise(function (res) { new T.TextureLoader().load('assets/tex/signs.webp?v=1', function (t) { t.anisotropy = R.aniso || 4; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.premultiplyAlpha = false; F.U.tSigns.value = t; res(); }, undefined, function () { res(); }); });
   };
-  F.U = { tSt: { value: null }, tSigns: { value: null }, uWet: RP.wetU, uSR: RP.Scans.uSR, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
+  F.U = { tSt: { value: null }, tSigns: { value: null }, uWet: RP.wetU, uSR: RP.Scans.uSR, uRain: { value: 0 }, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
   F.HASH = 'float h11(float n){ return fract(sin(n * 127.1) * 43758.5453); }';
   // which room (tools/tex/rooms.py) goes with which sign (tools/signs), four a row from the top: a letter for each, a = 0
   F.TRADE = 'kacm tmkf jbtp cjcr lfma jakt kbcp aekj dkfk cmnj hpam kdkc ttpf mcaj skde nijf mnaj tlcf krld sqmf rhnt lfnl gjka njkd mcsn tjmc akgq aiko ckji kpte hsjm nkaj';
@@ -219,6 +219,7 @@
     '    else { on = cov(d, -1.0, 0.28, w.y); wall = mix(wall, cT * (0.6 + 0.4 * tex), on); nt.y += 0.5 * on; } } }',
     '  if (inner) { wall = cW * 0.75 * tex; wGlass = 0.0; fN = -N; fOcc = 0.8; fMetal = 0.0; }',
     // ---- put it together
+    '  if (uWet > 0.0 && !inner) { float st = h21(vec2(floor(u * 2.3), seed)), run = st * smoothstep(0.0, 12.0, y) * smoothstep(0.5, 0.1, w.x); wall *= 1.0 - uWet * (0.24 + 0.10 * run); fRough = mix(fRough, 0.42, uWet * 0.6 * (1.0 - fMetal)); }',   // rain soaks in, more in some stretches than others
     '  fN = normalize(fN + (Tn * nt.x + vec3(0.0, nt.y, 0.0)) * (inner ? 0.0 : 0.9)); fCol = wall * (1.0 - wGlass);',
     '  if (wGlass > 0.002) { float c = clamp(dot(V, nG), 0.0, 1.0), Fr = f0 + (1.0 - f0) * pow(1.0 - c, 5.0); vec3 r = reflect(-V, nG); vec3 m = cityMirror(P, r, 0.0); fEmi += wGlass * (Fr * m * gTint + (1.0 - Fr) * cGlass * mix(vec3(1.0), gTint, 0.5)); }',
     '  diffuseColor.rgb = fCol;',

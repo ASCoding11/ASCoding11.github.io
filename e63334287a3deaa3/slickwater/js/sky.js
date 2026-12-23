@@ -233,8 +233,8 @@
     '  float big = texture(tN, vec3(q / 23000.0, 0.31)).g * 0.62 + texture(tN, vec3(q / 9000.0, 0.72)).g * 0.38, cov = uC.x;',
     '  float c = smoothstep(1.0 - cov - 0.10, 1.0 - cov + 0.22, big); if (c <= 0.16) return 0.0; c = (c - 0.16) / 0.84;',
     '  float shape = smoothstep(0.0, 0.10, h) * (1.0 - smoothstep(0.35 * c + 0.1, 1.0 * c + 0.08, h));',
-    '  float d = remap(n3(vec3(q.x, p.y * 1.25, q.y) / 3600.0) * shape, 0.62 - 0.34 * c, 1.0) ; if (d <= 0.0) return 0.0;',
-    '  if (fine) { float e = n3(vec3(q.x, p.y - uWind.x * 0.2, q.y) / 760.0); float e2 = n3(vec3(q.x, p.y, q.y) / 210.0); d = remap(d, (1.0 - e * 0.72 - e2 * 0.28) * 0.52 * (1.0 - 0.35 * c), 1.0); }',
+    '  float d = remap(n3(vec3(q.x, p.y * 1.25, q.y) / 3600.0) * shape, 0.62 - 0.34 * c - 0.42 * uC2.y * c, 1.0) ; if (d <= 0.0) return 0.0;',
+    '  if (fine) { float e = n3(vec3(q.x, p.y - uWind.x * 0.2, q.y) / 760.0); float e2 = n3(vec3(q.x, p.y, q.y) / 210.0); d = remap(d, (1.0 - e * 0.72 - e2 * 0.28) * 0.52 * (1.0 - 0.35 * c) * (1.0 - 0.6 * uC2.y), 1.0); }',
     '  return d * uC.y * smoothstep(0.02, 0.30, c); }',
     'float hg(float c, float g){ return (1.0 - g * g) / (12.566 * pow(1.0 + g * g - 2.0 * g * c, 1.5)); }',
     'void main(){',
@@ -289,12 +289,12 @@
     cloudM = pass(CLOUD_FS, { tAir: { value: airT }, tN: { value: nt.texture }, uS: { value: new T.Vector3(0, 1, 0) }, uSunCl: { value: new T.Vector3() }, uUp: { value: new T.Vector3() }, uBelow: { value: new T.Vector3() }, uC: { value: new T.Vector4() }, uC2: { value: new T.Vector4() }, uWind: { value: new T.Vector2() }, uGlow: { value: new T.Vector3() }, uDark: { value: new T.Vector3() }, uMoonK: { value: 0 } }, { AIR_A: NA, AIR_E: NE, STEPS: low ? 16 : high ? 40 : 28, LSTEPS: low ? 3 : 5 });
     mixM = pass('uniform sampler2D tA; uniform sampler2D tB; uniform float uK; varying vec2 vUv; void main(){ gl_FragColor = mix(texture2D(tA, vUv), texture2D(tB, vUv), uK); }', { tA: { value: null }, tB: { value: null }, uK: { value: 1 } });
 
-    S.domeU = { uSunD: { value: new T.Vector3(0, 1, 0) }, uSunK: { value: new T.Vector3() }, uMoonD: { value: new T.Vector3(0, 1, 0) }, uMoonC: { value: new T.Vector3() }, uStar: { value: 0 }, tN: { value: nt.texture }, uSize: { value: new T.Vector2(W, H) } };
+    S.domeU = { uSunD: { value: new T.Vector3(0, 1, 0) }, uSunK: { value: new T.Vector3() }, uMoonD: { value: new T.Vector3(0, 1, 0) }, uMoonC: { value: new T.Vector3() }, uStar: { value: 0 }, uFl: { value: 0 }, tN: { value: nt.texture }, uSize: { value: new T.Vector2(W, H) } };
     var mat = S.mat = new T.ShaderMaterial({
       uniforms: Object.assign({}, S.U, S.domeU), side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
       vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
       fragmentShader: 'precision highp sampler3D;\n' + S.GLSL + '\n' + S.HAZE_GLSL + [
-        '', 'uniform vec3 uSunD; uniform vec3 uSunK; uniform vec3 uMoonD; uniform vec3 uMoonC; uniform float uStar; uniform sampler3D tN; uniform vec2 uSize; varying vec3 vD;',
+        '', 'uniform vec3 uSunD; uniform vec3 uSunK; uniform vec3 uMoonD; uniform vec3 uMoonC; uniform float uStar; uniform float uFl; uniform sampler3D tN; uniform vec2 uSize; varying vec3 vD;',
         'vec4 at(vec2 uv){ vec2 p = uv * uSize - 0.5, i = floor(p), f = p - i; vec2 a = f * f, b = a * f, w0 = (1.0 - 3.0 * f + 3.0 * a - b) / 6.0, w1 = (4.0 - 6.0 * a + 3.0 * b) / 6.0, w3 = b / 6.0, w2 = 1.0 - w0 - w1 - w3, g0 = w0 + w1, g1 = w2 + w3, h0 = (i - 0.5 + w1 / g0) / uSize, h1 = (i + 1.5 + w3 / g1) / uSize;',
         '  return (textureLod(tSky, vec2(h0.x, h0.y), 0.0) * g0.x + textureLod(tSky, vec2(h1.x, h0.y), 0.0) * g1.x) * g0.y + (textureLod(tSky, vec2(h0.x, h1.y), 0.0) * g0.x + textureLod(tSky, vec2(h1.x, h1.y), 0.0) * g1.x) * g1.y; }',
         'float h(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }',
@@ -305,6 +305,7 @@
         '  float x = dot(d, uSunD), g = max(1.0 - x, 0.0); c += uSunK * a * (smoothstep(0.0000135, 0.0000095, g) * 60.0 + 0.5 * exp(-g * 9000.0) + 0.05 * exp(-g * 700.0));',
         '  float mg = 1.0 - dot(d, uMoonD); if (mg < 0.0004) { vec3 mx = normalize(cross(uMoonD, vec3(0.0, 1.0, 0.0))), my = cross(mx, uMoonD); vec2 q = vec2(dot(d, mx), dot(d, my)) / 0.0052; float r = length(q); float mare = texture(tN, vec3(q * 0.11 + 0.3, 0.4)).r; c += uMoonC * a * (smoothstep(1.0, 0.94, r) * (0.55 + 0.6 * mare) * 9.0 + 0.12 * exp(-r * 0.9)); }',
         '  if (uStar > 0.0 && d.y > 0.05) { vec3 q = d * 190.0, i = floor(q); float k = h(i); if (k > 0.9965) { vec3 o = fract(q) - 0.5; c += vec3(0.9, 0.95, 1.0) * uStar * a * smoothstep(0.055, 0.0, length(o)) * (k - 0.9965) * 240.0 * smoothstep(0.05, 0.4, d.y); } }',
+        '  c += uFl * vec3(0.42, 0.48, 0.66) * (0.35 + 0.9 * texture(tN, d * 0.8).r) * (1.0 - s.a);',
         '  c = mix(c, hazeAt(d), 1.0 - exp(-uHazeRing[32].z * uHazeRing[32].x / (uHazeRing[32].y * max(d.y, 0.004))));',
         '  c *= mix(1.0, 0.14, smoothstep(-0.006, -0.03, d.y) * smoothstep(40.0, 12.0, cameraPosition.y));',   // (from the street, what shows below the horizon is a hairline gap between two pieces of ground: as dark as they are)
         '  gl_FragColor = vec4(min(c, vec3(60.0)), 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'].join('\n')
@@ -354,14 +355,14 @@
     // the eye gets used to the colour of the light as well, but only half way: an evening stays warm without everything turning red
     var wl = lum(airUp) * X + lum(sunT) * sk * 0.35 + 1e-6; for (c = 0; c < 3; c++) WB[c] = Math.min(1.6, Math.pow(wl / (airUp[c] * X + sunT[c] * sk * 0.35 + 1e-6), 0.36)); k = 1 / Math.max(1e-3, lum(WB)); for (c = 0; c < 3; c++) { WB[c] *= k; sunT[c] *= WB[c]; clT[c] *= WB[c]; }
     var moonK = ss(-el, 6, 10) * (1 - thick) * ss(S.moon.y, 0.05, 0.25) * 0.065, useMoon = el < -2.5;
-    var glow = S.lampK; S.glow = [0.060 * glow * (1 + 1.6 * thick), 0.045 * glow * (1 + 1.6 * thick), 0.036 * glow * (1 + 1.6 * thick)]; var dark = S.dark = [0.0045 * glow, 0.0065 * glow, 0.0135 * glow];   // (warm over the roofs, deep blue higher up)
+    var glow = S.lampK; S.glow = [0.060 * glow * (1 + 0.35 * thick), 0.045 * glow * (1 + 0.35 * thick), 0.036 * glow * (1 + 0.35 * thick)]; var dark = S.dark = [0.0045 * glow, 0.0065 * glow, 0.0135 * glow];   // (warm over the roofs, deep blue higher up)
     // the directional light moves in steps too small to see: shadows keep still between them (and the trees need not be sorted again)
     var D = useMoon ? S.moon : S.true, held = R.sunDir;
     if (first || held.dot(D) < 0.9999985 || S.wasMoon !== useMoon) { held.copy(D); if (held.y < 0.035) { held.y = 0.035; held.normalize(); } R.sunMoved = true; } S.wasMoon = useMoon;
     if (useMoon) { R.sun.color.setRGB(0.62, 0.78, 1.0); R.sun.intensity = moonK; } else { var mx = Math.max(sunT[0], sunT[1], sunT[2], 1e-4); R.sun.color.setRGB(sunT[0] / mx, sunT[1] / mx, sunT[2] / mx); R.sun.intensity = mx * sk; }
     // light from the clouds: they are lit by the sun and the air and hide the blue
     var sunUp = Math.max(0, S.true.y), cl = [0, 0, 0], sc = full * (el > 2 ? hold : 1 / Math.max(1, lum(clT) * full / 1.3)) * ss(el, -4.5, 1), opaq = ss(cov, 0.1, 0.95); 
-    for (c = 0; c < 3; c++) cl[c] = (clT[c] * sc * (0.16 + 0.22 * sunUp) * (1 - 0.72 * grey) + airUp[c] * X * WB[c] * 0.75 * (1 - 0.5 * grey) + S.glow[c] * 1.6);
+    for (c = 0; c < 3; c++) cl[c] = (clT[c] * sc * (0.16 + 0.22 * sunUp) * (1 - 0.72 * grey) + airUp[c] * X * WB[c] * 0.75 * (1 - 0.5 * grey) + S.glow[c] * 1.6 + (W.flash || 0) * (0.5 + 0.12 * c));
     var f = S.fogU.value, amb = 1.12 * (1 + 0.8 * S.lampK), sh = [], n = 0, gr = S.groundV, bare = M.lerp(1, 0.75, thick);
     for (i = 0; i < 27; i++) sh.push(0);
     up[0] = up[1] = up[2] = 0;
@@ -386,7 +387,7 @@
     f[96] = hz[0]; f[97] = 1 / hz[1]; f[98] = hz[2]; f[99] = turn / TAU;
     R.fog.density = hz[0]; R.fog.color.setRGB(f[0], f[1], f[2]);
     R.hemi.color.setRGB(up[0], up[1], up[2]); R.hemi.groundColor.setRGB(gr[0], gr[1], gr[2]); R.hemi.intensity = amb; R.rimU.value.copy(R.hemi.color).multiplyScalar(0.34);
-    var q = S.domeU; q.uSunD.value.copy(S.true); q.uSunK.value.set(sunT[0], sunT[1], sunT[2]).multiplyScalar(sk * 1.2); q.uMoonD.value.copy(S.moon); q.uMoonC.value.set(0.9, 0.95, 1).multiplyScalar(0.06 + 0.2 * S.lampK).multiplyScalar(ss(S.moon.y, 0, 0.1)); q.uStar.value = 0.10 * ss(-el, 8, 13);
+    var q = S.domeU; q.uSunD.value.copy(S.true); q.uSunK.value.set(sunT[0], sunT[1], sunT[2]).multiplyScalar(sk * 1.2); q.uMoonD.value.copy(S.moon); q.uMoonC.value.set(0.9, 0.95, 1).multiplyScalar(0.06 + 0.2 * S.lampK).multiplyScalar(ss(S.moon.y, 0, 0.1)); q.uFl.value = W.flash || 0; q.uStar.value = 0.10 * ss(-el, 8, 13);
     RP.CityLight.light(R.sun, up);
     R.grade(el, W, dt);
     // the picture
