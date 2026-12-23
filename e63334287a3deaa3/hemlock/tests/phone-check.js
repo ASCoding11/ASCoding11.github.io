@@ -1,7 +1,7 @@
 /*
  * Hunger Trials' touch buttons and pause screen, checked in a real browser:
  * `node e63334287a3deaa3/hemlock/tests/phone-check.js` from the repo root (it serves the folder itself; needs
- * Playwright). Three parts; name one to run it alone:
+ * Playwright). Its parts; name one to run it alone:
  *   labels  in English and Spanish, on a phone upright, sideways and a small one sideways: every word is inside its round
  *           button (its corners too), no two buttons touch, and the buttons are the size they always were. The page's
  *           fonts are blocked, so the words are as wide as they get.
@@ -19,6 +19,11 @@
  *           drawn over you; a step away and it is as solid as ever
  *   new     a newcomer starts on Easy and anyone with saved settings keeps theirs; the logbook says the deadly foods change;
  *           bandages go on the belt; matches, wins and best place are kept, shown on the menu and the end screen, and fit
+ *   music   it plays in a match and not on the menu, tightens as the fog comes, stays well under the sounds, can be turned off, and a
+ *           win has its own tune (what comes out is measured, not heard)
+ *   night   the winner at night is lit: their picture is brighter than without it, and by day nothing changes
+ *   food    the Eat key takes what is always safe first, and wild food only on a second press
+ *   boar    sword, axe, spear and knife all hit a boar at your feet while you look about where a player looks
  *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  */
@@ -41,6 +46,21 @@ const buttons = p => p.evaluate(() => [...document.querySelectorAll('#touch .tb'
 }));
 const wait = (p, ms) => p.waitForTimeout(ms), playing = async p => { await p.evaluate(() => { HK.Match.t0 = HK.now() - 1; }); await p.waitForFunction('HK.Match.phase === "play"', null, { timeout: 60000 }); await p.evaluate(() => { for (const c of HK.Match.chars) if (!c.isLocal) c.step = () => {}; HK.Match.me.hurt = () => {}; }); };
 const PARTS = {
+  async food(b) {      // the Eat key: safe food first, and wild food only on a second press
+    const p = await page(b, 960, 540, false); await playing(p);
+    const r = await p.evaluate(async () => { const K = __HK__, me = HK.Match.me, out = {}, n = t => [...me.belt, ...(me.pack || [])].filter(s => s && s.type === t).reduce((a, s) => a + s.n, 0), go = k => { for (let i = 0; i < k; i++) { me.hp = 100; K.step(1); } }, clear = () => { me.belt.forEach((s, i) => { me.belt[i] = null; }); me.poison = null; };
+      K.manual(true); HK.Match.chars.slice(1).forEach(q => q.pos.set(200, q.pos.y, 200)); clear(); HK.Match.toxic.redcap = 2; me.hunger = 20; me.give('redcap', 3); me.give('ration', 2); K.press('eat'); go(110); out.safe = [n('redcap'), n('ration'), !!me.poison];
+      clear(); me.give('redcap', 3); K.press('eat'); go(110); out.asked = [n('redcap'), !!me.poison, document.getElementById('msgs').textContent]; K.press('eat'); go(110); out.again = [n('redcap'), !!me.poison]; return out; });
+    ok(r.safe[0] === 3 && r.safe[1] === 1 && !r.safe[2], 'Eat takes the ration, not the deadly mushroom before it', r); ok(r.asked[0] === 3 && !r.asked[1] && /logbook/.test(r.asked[2]), 'with wild food alone it asks first', r); ok(r.again[0] === 2 && r.again[1], 'and a second press eats it', r); await p.context().close();
+  },
+  async boar(b) {      // swinging at a boar at your feet, looking about where a player looks: every weapon has to be able to hit it
+    const p = await page(b, 320, 200, false); await playing(p);
+    for (const [w, pit] of [['sword', -0.12], ['sword', -0.4], ['axe', -0.12], ['axe', -0.4], ['spear', -0.12], ['knife', -0.12]]) { const r = await p.evaluate(([w, pit]) => { const M = HK.Match, K = __HK__, me = M.me; K.manual(true); K.nodraw(true); let sw = 0, hit = 0, won = 0;
+        for (let f = 0; f < 2; f++) { M.chars.slice(1).forEach((q, i) => { q.pos.set(200 + i * 5, q.pos.y, 200); }); M.animals.forEach(a => { a.pos.x = -220; }); me.belt.forEach((s, i) => { me.belt[i] = null; }); me.sel = 0; me.give(w, 1); me.hp = 100; me.stamina = 100; me.pos.set(20, HK.World.h(20, 0), 0); const a = HK.AI.makeAnimal('t' + w + f + pit, 'boar', 26, 0, true); M.animals.push(a); const h0 = M.mine.hits;
+          for (let i = 0; i < 1500 && a.alive && me.hp > 0; i++) { me.hp = Math.max(me.hp, 40); K.look(Math.atan2(a.pos.x - me.pos.x, a.pos.z - me.pos.z), pit); if (i % 8 === 0) K.draw(); if (Math.hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z) < 2.3 && me.act.type === 'idle' && me.stamina > 15) { K.press('attack'); sw++; } K.step(1); } hit += M.mine.hits - h0; if (!a.alive) won++; a.alive = false; a.pos.x = -230; } return { sw, hit, won }; }, [w, pit]);
+      console.log('  boar, ' + w + ', looking ' + Math.round(-pit * 57) + ' degrees down: ' + r.hit + ' of ' + r.sw + ' swings hit, ' + r.won + ' of 2 killed'); ok(r.won === 2 && r.hit >= r.sw * 0.45, w + ' can hit a boar', r); }
+    await p.context().close();
+  },
   async belt(b) {
     for (const [w, h] of [[390, 844], [844, 390], [667, 320]]) {
       const p = await page(b, w, h, true), say = w + 'x' + h; await playing(p);
@@ -100,6 +120,27 @@ const PARTS = {
     for (const [w, h] of [[1366, 768], [390, 844], [844, 390], [667, 320]]) { const q = await page(b, w, h, w < 1000), say = w + 'x' + h; await playing(q); await q.evaluate(() => { localStorage.setItem('hemlock:record', '{"v":1,"m":128,"w":17,"b":4}'); BackRoomLang.set('es'); const M = HK.Match; M.placed = null; M.finish(M.me.id); M.finish(M.me.id); HK.UI.end('Fin', 'x', false); }); await wait(q, 400);
       const e = await q.evaluate(() => { const r = document.querySelector('#endSum .rec'), c = document.querySelector('#end .card'), a = document.getElementById('btnAgain').getBoundingClientRect(), t = r.textContent; return { t, fits: r.scrollWidth <= r.clientWidth + 1 && c.scrollWidth <= c.clientWidth + 1, again: a.bottom <= innerHeight || c.scrollHeight > c.clientHeight || document.getElementById('end').scrollHeight > innerHeight }; });
       ok(/129.*18.*: 1$/.test(e.t) && /mejor puesto hasta ahora/.test(e.t) && e.fits && e.again, say + ': the end screen shows it, once a match', e); await shot(q, 'end-' + say); await q.evaluate(() => HK.UI.show('menu')); await wait(q, 300); const m = await q.evaluate(() => { const r = document.getElementById('rec'); return [r.hidden, r.textContent, r.scrollWidth <= r.clientWidth + 1]; }); ok(!m[0] && /129/.test(m[1]) && m[2], say + ': and so does the menu', m); await shot(q, 'menu-' + say); await q.context().close(); }
+  },
+  async music(b) {
+    const p = await page(b, 960, 540, false); await p.evaluate(() => { const real = AudioNode.prototype.connect; AudioNode.prototype.connect = function (d) { if (d instanceof AudioDestinationNode && !window.__tap) { window.__tap = this.context.createAnalyser(); __tap.fftSize = 2048; real.call(this, __tap); } return real.apply(this, arguments); }; }); await p.mouse.click(480, 260); await p.evaluate(() => HK.Sfx.unlock()); await playing(p); await wait(p, 500);
+    ok(await p.evaluate(() => HK.Sfx.state()) === 'running', 'sound is running');
+    // S.score is driven here by hand, and the loudness is read off a tap on what reaches the speakers
+    const r = await p.evaluate(async () => { const S = HK.Sfx, wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, real = S.score; S.score = () => {}; __HK__.nodraw(true); S.tick = () => {};  const run = async (k, ms) => { let peak = 0, sum = 0, n = 0; const t = performance.now(), buf = new Float32Array(2048); while (performance.now() - t < ms) { real(k); __tap.getFloatTimeDomainData(buf); for (const v of buf) { peak = Math.max(peak, Math.abs(v)); sum += v * v; n++; } await wait(40); } return [+peak.toFixed(3), +Math.sqrt(sum / n).toFixed(4)]; };
+      out.none = await run(-1, 1500); out.calm = await run(0, 7000); const a = S.musicAt(); out.calmStep = a.step; out.tense0 = a.tense; out.close = await run(1, 9000); out.tense1 = S.musicAt().tense; const s0 = S.musicAt().step; HK.settings.music = 0; S.setMusic(); await wait(400); out.off = await run(1, 2500); out.stopped = S.musicAt().step === s0; HK.settings.music = 0.5; S.setMusic(); real(-1); await wait(800); S.play('win'); out.win = await run(-1, 3500); await wait(300); for (let i = 0; i < 4; i++) { S.play('hit'); await wait(60); } out.hit = await run(-1, 40); { const t = setInterval(() => S.play('hit'), 180); out.hit = await run(-1, 1500); clearInterval(t); } S.score = real; return out; });
+    console.log('  ' + JSON.stringify(r)); ok(r.calm[1] > r.none[1] * 1.15 && r.calmStep > 8, 'music in the calm', r); ok(r.tense0 < 0.05 && r.tense1 > 0.7 && r.close[1] > r.calm[1], 'it tightens and grows as the fog comes', r); ok(r.close[0] < r.hit[0] * 0.6 && r.calm[0] < r.hit[0] * 0.4, 'and stays under the sounds of the game', r); ok(r.stopped, 'turned to nothing, it stops', r); ok(r.win[1] > r.none[1] * 1.5 && r.win[0] < 0.95, 'a win has its tune', r);
+    await p.evaluate(() => { HK.Game.toMenu(); }); await wait(p, 900); ok(await p.evaluate(() => HK.Sfx.musicAt().step) === 0, 'none on the menu'); await p.context().close();
+  },
+  async night(b) {
+    const p = await page(b, 960, 540, false); await playing(p);
+    // the same instant drawn with and without it, looking four ways, so that nothing else can differ
+    const both = () => p.evaluate(() => { const S = HK.Sky, real = S.winner, look = on => { S.winner = on ? real : () => 0; __HK__.draw(); const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 96; c.height = 54; g.drawImage(HK.Game.renderer.domElement, 0, 0, 96, 54); const d = g.getImageData(42, 13, 12, 32).data; let l = 0; for (let i = 0; i < d.length; i += 4) l += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; return Math.round(l / d.length * 4); }; const r = [look(false), look(true)]; S.winner = real; return r; });
+    for (const n of ['day', 'night']) { const q = []; let night = 0;
+      for (let y = 0; y < 4; y++) { await p.evaluate(([n, y]) => { __HK__.manual(false); const M = HK.Match, S = HK.Sky; M.phase = 'play'; M.winner = null; M.zones = []; M.me.winT = 0; M.me.yaw = y * Math.PI / 2; let at = 40; if (n === 'night') { const c = new S.sunDir.constructor(); let best = -1; for (let q = 0; q < 900; q += 10) { S.update(q, c); if (S.night > best + 0.01) { best = S.night; at = q; } } at += 15; } M.t0 = HK.now() - at * 1000; M.finish(M.me.id); }, [n, y]); await wait(p, 5500); await p.evaluate(() => __HK__.manual(true)); await wait(p, 200);
+        q.push(await both()); night = await p.evaluate(() => HK.Sky.night); await shot(p, n + '-lit-' + y); if (process.env.SHOTS) { await p.evaluate(() => { HK.Sky._w = HK.Sky.winner; HK.Sky.winner = () => 0; __HK__.draw(); }); await shot(p, n + '-old-' + y); await p.evaluate(() => { HK.Sky.winner = HK.Sky._w; }); } }
+      const was = Math.min(...q.map(x => x[0])), is = Math.min(...q.map(x => x[1])); console.log('  ' + n + ' (without, with) ' + JSON.stringify(q));
+      if (n === 'day') { const sun = await p.evaluate(() => { const S = HK.Sky, at = () => [S.sun.intensity, S.sun.color.getHex(), ...S.sun.position.toArray()].join(), a = at(), k = S.winner(1, HK.Match.me.pos, 1, 0); return [k, a === at()]; }); ok(night < 0.1 && sun[0] === 0 && sun[1] && q.every(x => Math.abs(x[0] - x[1]) <= 6), 'by day the light stays as it is', [q, sun]); }
+      else ok(night > 0.7 && is >= was * 1.25 && q.every(x => x[1] >= x[0] * 0.9), 'at night they can be seen whichever way they face, and it never makes them darker', q); }
+    await p.context().close();
   },
   async won(b) {
     const p = await page(b, 1366, 768, false); await playing(p); await p.evaluate(() => { HK.Match.zone.nextIn = 30; HK.UI.prompt('Pick up sword', 'E'); }); const at = () => p.evaluate(() => [document.getElementById('prompt').hidden, document.getElementById('zoneLine').textContent]); await wait(p, 300); const a = await at();

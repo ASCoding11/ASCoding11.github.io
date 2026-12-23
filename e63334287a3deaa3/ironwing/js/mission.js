@@ -153,11 +153,12 @@
   };
   // ---------------------------------------------------------------- shared events
   const NAMES = { raider: 'fighter', bomber: 'bomber', torpedo: 'torpedo bomber', dive: 'dive bomber', fighter: 'fighter', ejet: 'Wraith jet', jet: 'jet', heron: 'Heron', destroyer: 'destroyer', cruiser: 'cruiser', carrier: 'carrier', tanker: 'tanker',
-    aa: 'light gun', flak: 'flak gun', fuel: 'fuel tank', radar: 'radar mast', depot: 'store', barracks: 'barracks', tower: 'control tower', hangar: 'hangar', bunker: 'bunker', raft: 'practice raft' };
+    aa: 'light gun', flak: 'flak gun', fuel: 'fuel tank', radar: 'radar mast', depot: 'store', barracks: 'barracks', tower: 'control tower', hangar: 'hangar', bunker: 'bunker', raft: 'practice raft', drone: 'target drone' };
+  M.nameOf = e => NAMES[e.kind] || '';
   IW.on('kill', (v, k) => {
     if (!M.def) return;
     if (v.uid) M.killed.add(v.uid);
-    const what = IW.t(NAMES[v.kind] || (v.isPlane ? 'aircraft' : v.kind)), say = (s, ally, who) => IW.hud.feed(IW.t(s, { what, who: IW.t(who || '') }), ally);
+    const what = IW.t(NAMES[v.role === 'drone' ? 'drone' : v.kind] || (v.isPlane ? 'aircraft' : v.kind)), say = (s, ally, who) => IW.hud.feed(IW.t(s, { what, who: IW.t(who || '') }), ally);
     if (v.team === 'blue') {
       if (v.tag === 'wing') { M.stats.wingLost++; say('{who} is down', true, v.name); M.say(v.name, 'I\'m hit, I\'m going in!'); }
       else if (v.isShip) say('We lost a {what}', true);

@@ -1,6 +1,6 @@
 # People build scripts (Agent 00X)
 
-Make the twelve people in `../../assets/` from avatars of the Microsoft Rocketbox library (MIT; credits in
+Make the seventeen people in `../../assets/` from avatars of the Microsoft Rocketbox library (MIT; credits in
 `../../CREDITS.md`). The game never runs these.
 
 - Needs Python 3 with `numpy`, `scipy` and `pillow`, and Node with `meshoptimizer` (`npm install meshoptimizer` in any
@@ -10,7 +10,7 @@ Make the twelve people in `../../assets/` from avatars of the Microsoft Rocketbo
 
 ```
 export MESHOPT_DIR=~/meshopt
-sh all.sh ~/animwork/rocketbox/Assets/Avatars ~/people [kinds]      # about 20 seconds; no kinds named: all twelve
+sh all.sh ~/animwork/rocketbox/Assets/Avatars ~/people [kinds]      # about 20 seconds; no kinds named: all seventeen
 cp ~/people/glb/*.glb ../../assets/                                 # then bump VERSION in ../../js/chars.js
 ```
 

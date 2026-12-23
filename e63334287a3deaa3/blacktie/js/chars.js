@@ -63,14 +63,18 @@
   // ------------------------------------------------------------------ who is who
   // A body is one GLB made by tools/chars: the whole person on one texture atlas (one draw call), the hair cards, and
   // two far versions that share the full one's vertices. A kind of person is one or more bodies, so two sentries side
-  // by side are often two different men; the guests' clothes also take one of a few tints.
+  // by side are often two different men; the guests' clothes also take one of a few tints (`tints`: a body's own).
   var BODIES = {
     agent: {}, sentry: {}, sentry2: {}, enforcer: {}, marksman: {}, elite: { shades: 1 },
-    civm1: { civ: true }, civm2: { civ: true }, civm3: { civ: true }, civf1: { civ: true, fem: true }, civf2: { civ: true, fem: true }, civf3: { civ: true, fem: true }
+    civm1: { civ: true }, civm2: { civ: true }, civm3: { civ: true }, civf1: { civ: true, fem: true }, civf2: { civ: true, fem: true }, civf3: { civ: true, fem: true },
+    // the villa's party (late: fetched once the menu is up, C.loadLate)
+    partym1: { civ: true, late: true, tints: [null] }, partym2: { civ: true, late: true, tints: [null] }, waiter: { civ: true, late: true, tints: [null] },
+    partyf1: { civ: true, fem: true, late: true, tints: ['#8a1424', '#0f5c49', '#23356e', '#d8b27a', '#2a2a30', '#b8a9c4'] }, partyf2: { civ: true, fem: true, late: true, tints: [null, '#b9c4d2', '#d08a7c', '#5f6468'] }
   };
   var KINDS = {
     agent: ['agent'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'],
-    guest: ['civm1', 'civf1', 'civm2', 'civf2', 'civm3', 'civf3']
+    guest: ['civm1', 'civf1', 'civm2', 'civf2', 'civm3', 'civf3'],
+    party: ['partym1', 'partyf1', 'partym2', 'partyf1', 'partyf2'], waiter: ['waiter']
   };
   var TINTS = [null, '#c9d6e8', '#ead9c4', '#b9b4ae', '#d8c0bd'];
 
@@ -92,7 +96,7 @@
   }
   C.load = function (onProgress) {
     if (C._p) return C._p;
-    var files = Object.keys(BODIES), seen = {}, totals = { anim: 8.4e5 }; files.forEach(function (n) { totals[n] = 2.5e5; });
+    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late; }), seen = {}, totals = { anim: 8.4e5 }; files.forEach(function (n) { totals[n] = 2.5e5; });
     function prog(n, a, b) { seen[n] = a; if (b) totals[n] = b; var x = 0, y = 0; for (var k in totals) { x += Math.min(seen[k] || 0, totals[k]); y += totals[k]; } if (onProgress) onProgress(Math.min(0.99, x / y)); }
     C._p = (window.MeshoptDecoder ? Promise.resolve() : addScript(ASSETS + 'lib/meshopt_decoder.js')).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
       .then(function () {
@@ -104,6 +108,13 @@
         return C;
       }).catch(function (e) { C.info.errors.push(String(e && e.message || e)); throw e; });
     return C._p;
+  };
+
+  // the bodies only one mission needs; until they are here (or if they never come) their kinds are played by the guests
+  C.loadLate = function () {
+    return C._late || (C._late = C.load().then(function () {
+      return Object.keys(BODIES).filter(function (n) { return BODIES[n].late; }).reduce(function (p, n) { return p.then(function () { return loadGLB(n, function () {}).then(function (g) { return template(n, g); }); }); }, Promise.resolve());
+    }).catch(function () {}));
   };
 
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
@@ -414,12 +425,13 @@
   // ------------------------------------------------------------------ the actor
   function Actor(kind, opts) {
     opts = opts || {};
-    var list = KINDS[kind] || [kind], name = opts.body || list[Math.floor(Math.random() * list.length)], def = BODIES[name], tpl = TEMPLATES[name];
+    var list = KINDS[kind] || [kind]; if (!TEMPLATES[list[0]]) list = KINDS.guest;
+    var name = opts.body || list[Math.floor(Math.random() * list.length)]; if (!TEMPLATES[name]) name = list[0]; var def = BODIES[name], tpl = TEMPLATES[name];
     this.kind = kind; this.body = name; this.def = def;
     this.root = new T.Group();
     var model = this.model = T.SkeletonUtils.clone(tpl);
     this.root.add(model);
-    var bones = this.bones = {}, meshes = this.meshes = [], tint = def.civ ? TINTS[Math.floor(Math.random() * TINTS.length)] : null;
+    var bones = this.bones = {}, meshes = this.meshes = [], tn = def.tints || TINTS, tint = def.civ ? opts.tint || tn[Math.floor(Math.random() * tn.length)] : null;
     model.traverse(function (o) {
       if (o.isBone) bones[o.name] = o;
       if (!o.isMesh) return;

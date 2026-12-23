@@ -146,6 +146,26 @@
     'Collect!': '¡Recoge!', 'Level {l}!': '¡Nivel {l}!', '+1 helper': '+1 ayudante', 'Buy now': 'Comprar ya',
     'YOUR GEAR': 'TUS HERRAMIENTAS', 'SHOP': 'TIENDA', 'CREW': 'EQUIPO',
     'Free cash': 'Dinero gratis', '2x for 3 min': '2x por 3 min', 'AD': 'ANUNCIO', 'Watch ad: +25%': 'Ver anuncio: +25%',
-    'Watch an ad for free cash': 'Ver un anuncio para dinero gratis', 'Watch an ad: 2x for 3 minutes': 'Ver un anuncio: 2x por 3 minutos'
+    'Watch an ad for free cash': 'Ver un anuncio para dinero gratis', 'Watch an ad: 2x for 3 minutes': 'Ver un anuncio: 2x por 3 minutos',
+
+    // today's jobs (js/jobs.js; the words every tycoon game shares are in ../tycoon-jobs.js)
+    "Today's jobs (J)": 'Tareas de hoy (J)', 'Open': 'Abrir',
+    'pine trees': 'pinos', 'oak trees': 'robles', 'maple trees': 'arces', 'cherry trees': 'cerezos', 'redwood trees': 'secuoyas', 'golden trees': 'árboles dorados', 'frostwood trees': 'árboles helados', 'emberwood trees': 'árboles de brasa', 'starwood trees': 'árboles estelares',
+    'pine logs': 'troncos de pino', 'oak logs': 'troncos de roble', 'maple logs': 'troncos de arce', 'cherry logs': 'troncos de cerezo', 'redwood logs': 'troncos de secuoya', 'golden logs': 'troncos dorados', 'frostwood logs': 'troncos helados', 'emberwood logs': 'troncos de brasa', 'starwood logs': 'troncos estelares',
+    'Fell {n} {w}': 'Tala {n} {w}', 'With your own axe. The trees your lumberjacks fell do not count.': 'Con tu propia hacha. Los que talan tus leñadores no cuentan.',
+    'Fell {n} trees yourself': 'Tala {n} árboles con tu hacha', 'Any wood. Empty your arms at the sawmill when they are full.': 'De cualquier madera. Cuando tengas los brazos llenos, descarga en el aserradero.',
+    'Fell {p} trees of each of {n} woods': 'Tala {p} árboles de {n} maderas distintas', 'Pick the woods you like, and fell enough of each with your own axe.': 'Elige las maderas que quieras y tala con tu hacha los que hagan falta de cada una.',
+    'Fell {n} trees within {q} seconds': 'Tala {n} árboles en {q} segundos', 'Start with empty arms and trees that stand close together. You can try as often as you like.': 'Empieza con los brazos vacíos y donde haya árboles juntos. Puedes intentarlo las veces que quieras.',
+    'Take {n} logs to the sawmill': 'Lleva {n} troncos al aserradero', 'Any wood, carried by you. What your helpers bring does not count.': 'De cualquier madera, cargados por ti. Lo que llevan tus ayudantes no cuenta.',
+    'Take {n} {w} to the sawmill': 'Lleva {n} {w} al aserradero', 'Fell the trees, pick up the logs and carry them across the camp yourself.': 'Tala los árboles, recoge los troncos y crúzalos tú por el campamento.',
+    'Take {n} full stacks to the sawmill': 'Lleva {n} cargas completas al aserradero', 'Fill your arms with logs until no more fit, then walk to the sawmill.': 'Llénate los brazos de troncos hasta que no quepan más y ve al aserradero.',
+    'Take {n} full stacks in a row': 'Lleva {n} cargas completas seguidas', 'To the sawmill, each one within {s} seconds of the last. Too slow and the count starts again.': 'Al aserradero, cada una antes de {s} segundos de la anterior. Si tardas más, la cuenta empieza de nuevo.',
+    'Take {n} planks to the workshop': 'Lleva {n} tablones al taller', 'Pick them up beside the sawmill and drop them off at the workshop yourself.': 'Recógelos junto al aserradero y déjalos tú en el taller.',
+    'Serve {n} customers from your arms': 'Atiende a {n} clientes con lo que cargas', 'Carry planks or furniture to the counter and stand there. A customer counts when nothing they take comes off the shelf.': 'Lleva tablones o muebles al mostrador y quédate ahí. Un cliente cuenta si nada de lo que se lleva sale del estante.',
+    'Sell {n} pieces from your own arms': 'Vende {n} piezas de tus brazos', 'Pick up planks or furniture and stand at the counter with them.': 'Recoge tablones o muebles y párate con ellos en el mostrador.',
+    'Sell {n} pieces of furniture by hand': 'Vende {n} muebles en mano', 'Pick up furniture at the workshop, carry it to the counter and stand there with it.': 'Recoge muebles en el taller, llévalos al mostrador y quédate ahí con ellos.',
+    'Fell {p} trees in each of {n} areas': 'Tala {p} árboles en cada una de {n} zonas', 'A walk round the whole camp with your axe. Every area with trees you can cut.': 'Una vuelta por todo el campamento con tu hacha: cada zona con árboles que puedas talar.',
+    'Fell a tree in all {n} areas within {q} seconds': 'Tala un árbol en cada una de {n} zonas en {q} segundos', 'Start with empty arms and work out the best way round. You can try as often as you like.': 'Empieza con los brazos vacíos y busca el mejor recorrido. Puedes intentarlo las veces que quieras.',
+    '+1 Legacy seed': '+1 semilla de Legado', '+{n} Legacy seeds': '+{n} semillas de Legado'
   });
 })();

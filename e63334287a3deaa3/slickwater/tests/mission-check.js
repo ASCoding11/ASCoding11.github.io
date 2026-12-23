@@ -107,8 +107,8 @@ async function open(b, q, fresh) {
   ok(r.notOther, 'arriving in another car does not complete');
   ok(r.active === null && r.phases.join() === 'walk,pullout,lose,deliver', 'phases in order: ' + r.phases.join());
   ok(r.done.length === 1 && r.done[0][1] === 'borrowed-time' && r.done[0][2].reward === 400, 'mission:done once with reward 400: ' + JSON.stringify(r.done));
-  ok(r.cash.length === 1 && r.cash[0][1] === 400 && r.cash[0][2] === 400 && r.pcash === 400, 'cash event (400, 400) and player cash');
-  ok(r.save && r.save.cash === 400 && r.save.missions['borrowed-time'] && r.save.missions['borrowed-time'].done && r.save.missions['borrowed-time'].best > 0, 'saved: ' + JSON.stringify(r.save && r.save.missions));
+  ok(r.cash.length === 1 && r.cash[0][1] === 500 && r.cash[0][2] === 500 && r.pcash === 500, 'cash event (500, 500) and player cash: the pay and, done in no time, the prize for a first gold');
+  ok(r.save && r.save.cash === 500 && r.save.gold['borrowed-time'] === 1 && r.save.missions['borrowed-time'] && r.save.missions['borrowed-time'].done && r.save.missions['borrowed-time'].best > 0, 'saved: ' + JSON.stringify(r.save && r.save.missions));
   ok(r.sup === false, 'suppression off after success');
   ok(r.cars.join() === 'coupe', 'the coupe the player sits in is kept, nothing else left: ' + r.cars.join());
   ok(r.av.join() === 'lunch-rush' && r.markers.length === 1 && Math.abs(r.markers[0][0] - r.diner[0]) < 1, 'Lunch Rush now available, marker at the diner');
@@ -134,7 +134,7 @@ async function open(b, q, fresh) {
   ok(new Set(r.pts.map((q) => q[2])).size === 3 && r.pts.every((q) => q[3] === 'road'), 'three drops on the road in three districts: ' + JSON.stringify(r.pts));
   ok(r.tops.length === 2 && r.tops.every((x) => x[0] > 30 && x[1] - x[0] < 0.1) && Math.abs(r.tops[0][0] - r.tops[1][0]) < 5, 'each lunch has its own full clock, nothing carried over: ' + r.tops.map((x) => Math.round(x[0])));
   ok(r.done.length === 2 && r.done[1][1] === 'lunch-rush' && r.done[1][2].reward === 400 && r.done[1][2].bonus === 150, 'done with 250 + 150 bonus: ' + JSON.stringify(r.done[1]));
-  ok(r.save.cash === 800 && r.save.missions['lunch-rush'].done, 'cash saved 800');
+  ok(r.save.cash === 965 && r.save.missions['lunch-rush'].done, 'cash saved 965: 400 + 100 for a first gold, 400 + 65');
   ok(r.sup === false && r.cars === 0, 'suppression off, no cars left');
 
   r = await ev(() => ({ av: T.M.available().map((d) => d.id).join(), markers: T.markers(), at: ['diner', 'garage'].map((k) => [Math.round(SW.city.places[k].x), Math.round(SW.city.places[k].z)]), sups: __log.sup, errors: SW.errors }));

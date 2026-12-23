@@ -56,6 +56,7 @@
   'use strict';
   var T = root.Tycoon || (typeof require === 'function' ? require('../../tycoon.js') : null);
   var D = root.MLData || (typeof require === 'function' ? require('./data.js') : null);
+  var Daily = root.TycoonJobs || (typeof require === 'function' ? require('../../tycoon-jobs.js') : null), Jobs = root.MLJobs || (typeof require === 'function' ? require('./jobs.js') : null);
   var PERKS = ['x2', 'auto', 'speed', 'storage', 'offline', 'lift', 'mega', 'crew1', 'crew2', 'crew3'];
   var TRIP = 2 * D.SHAFT.walk + D.SHAFT.dig;
 
@@ -81,7 +82,8 @@
       goal: 0, gid: '', troph: {}, pow: {}, stats: { taps: 0, sold: 0, abil: 0, prest: 0, hired: 0, mined: 0, nug: 0, wakes: 0, autoWakes: 0, slacks: 0, foreBuys: 0, hands: 0 },
       fore: { L: 0, on: true, mode: 'half' }, sup: 0, plan: { L: 0, on: true },
       tower: 0, starOff: 0, bal: D.BAL, oldRun: 0,   // the Golden Headframe's floors; sanitize, A SAVE FROM BEFORE
-      boosts: [], redeemed: [], lastSeen: 0, awayPaid: 0, awayOwe: 0, set: {}
+      boosts: [], redeemed: [], lastSeen: 0, awayPaid: 0, awayOwe: 0, set: {},
+      jobs: null   // today's three jobs (../tycoon-jobs.js); null = new today
     };
   }
 
@@ -143,6 +145,7 @@
       .slice(0, 8).map(function (b) { return { id: b.id.slice(0, 24), m: Math.min(10, pos(b.m)), t: Math.min(7 * 86400, pos(b.t)) }; });
     if (Array.isArray(o.redeemed)) S.redeemed = o.redeemed.filter(function (x) { return typeof x === 'string'; }).slice(-200);
     if (o.set && typeof o.set === 'object') S.set = JSON.parse(JSON.stringify(o.set));
+    S.jobs = Daily.clean(o.jobs);
     var H = D.HELP;
     if (o.fore && typeof o.fore === 'object') { S.fore.L = int(o.fore.L, 0, H.fore.max, 0); S.fore.on = o.fore.on !== false; S.fore.mode = MODES.indexOf(o.fore.mode) >= 0 ? o.fore.mode : 'half'; }
     S.sup = int(o.sup, 0, H.sup.max, 0);
@@ -349,7 +352,7 @@
           var opts = f.neck === 'lift' || f.neck === 'yard' ? [[f.neck, 0]] : M.shafts.map(function (s, i) { return ['shaft', i]; });
           var best = null, bc = Infinity;
           opts.forEach(function (x) { var inf = core.upInfo(m, x[0], x[1], 1); if (inf && inf.n && inf.cost < bc) { bc = inf.cost; best = x; } });
-          if (!best || !budgetOk(bc, m) || !core.buyUp(m, best[0], best[1], 1)) break;
+          if (!best || !budgetOk(bc, m) || !core.buyUp(m, best[0], best[1], 1, 'fore')) break;
           left--; n++; last = best; S.stats.foreBuys++;
         }
         if (n) { emit({ k: 'foreman', m: m, kind: last[0], i: last[1], n: n }); return; }
@@ -358,9 +361,9 @@
     function plannerAct() {
       S.mines.forEach(function (M, m) {
         if (!M.open) return;
-        M.shafts.forEach(function (s, i) { if (s.mgr && s.cd <= 0) core.ability(m, 'shaft', i); });
-        if (M.lift.boss && M.lift.cd <= 0) core.ability(m, 'lift');
-        if (M.yard.boss && M.yard.cd <= 0) core.ability(m, 'yard');
+        M.shafts.forEach(function (s, i) { if (s.mgr && s.cd <= 0) core.ability(m, 'shaft', i, 'plan'); });
+        if (M.lift.boss && M.lift.cd <= 0) core.ability(m, 'lift', 0, 'plan');
+        if (M.yard.boss && M.yard.cd <= 0) core.ability(m, 'yard', 0, 'plan');
       });
     }
 
@@ -480,6 +483,7 @@
       if (S.fore.L > 0 && S.fore.on) { foreT += dt; if (foreT >= D.HELP.fore.every[S.fore.L - 1]) { foreT = 0; foremanAct(); } }
       if (S.plan.L > 0 && S.plan.on) { planT += dt; if (planT >= 0.5) { planT = 0; plannerAct(); } }
       if (S.boosts.length) useBoosts(dt);
+      core.jobs.tick(dt);
       ringT += dt;
       if (ringT >= 1) { ring.push(ringAcc); ringAcc = 0; ringT -= 1; if (ring.length > 10) ring.shift(); }
       checkT += dt;
@@ -517,6 +521,7 @@
       var res = d.ph === 'idle' ? 'send' : 'hurry';
       if (!auto && d.q < 1) d.q = 1;
       if (d.ph !== 'idle') d.burst = Math.max(d.burst, D.TAPBURST.sec);
+      emit({ k: 'hurry', m: m, kind: kind });
       return auto && res === 'send' ? 'hurry' : res;
     }
     core.tapLift = function (m) { return tapMover(m, 'lift'); };
@@ -538,13 +543,13 @@
       var cost = n ? T.bulk(c0(m, kind, i), gOf(kind), d.L, n) : 0;
       return { L: d.L, n: n, to: d.L + n, cost: cost, can: n > 0 && cost <= S.cash + 1e-9, top: d.L >= D.MAXL, next: T.next(d.L, D.MS) };
     };
-    core.buyUp = function (m, kind, i, mode) {
+    core.buyUp = function (m, kind, i, mode, by) {   // by: 'fore' when the Foreman buys
       var inf = core.upInfo(m, kind, i, mode); if (!inf || !inf.can) return 0;
       var d = dept(m, kind, i), before = passed(d.L);
       S.cash -= inf.cost; if (S.cash < 0) S.cash = 0;
       d.L += inf.n;
       var ms = passed(d.L) - before;
-      emit({ k: 'up', m: m, kind: kind, i: i, n: inf.n, L: d.L, ms: ms, cost: inf.cost });
+      emit({ k: 'up', m: m, kind: kind, i: i, n: inf.n, L: d.L, ms: ms, cost: inf.cost, by: by });
       return inf.n;
     };
     core.buildCost = function (m) { var M = S.mines[m]; if (!M || !M.open || M.shafts.length >= MD(m).shafts) return 0; var i = M.shafts.length; return MD(m).mult * D.SHAFT.unlock0 * Math.pow(S.oldRun && MD(m).oldG || MD(m).unlockG || D.SHAFT.unlockG, i - 1) * dealMult(); };
@@ -576,10 +581,10 @@
       emit({ k: 'hand', m: m, i: i, n: s.x, cost: c });
       return true;
     };
-    core.ability = function (m, kind, i) {
+    core.ability = function (m, kind, i, by) {   // by: 'plan' when the Power Planner does it
       var d = dept(m, kind, i); if (!d || !core.hired(m, kind, i) || d.cd > 0) return false;
       d.ab = D.ABILITY.sec; d.cd = D.ABILITY.cd + D.ABILITY.sec; S.stats.abil++;
-      emit({ k: 'ability', m: m, kind: kind, i: i });
+      emit({ k: 'ability', m: m, kind: kind, i: i, by: by });
       return true;
     };
     // ---------------------------------------------------------------- helpers (all bought; each level costs more)
@@ -857,6 +862,7 @@
       return true;
     };
     Object.defineProperty(core, 'redeemed', { get: function () { return S.redeemed.slice(); } });
+    core.jobs = Jobs(core, Daily, emit);   // the three jobs a day; they listen to the events above
     core.save = function () { S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : ''; return S; };
     return core;
   }

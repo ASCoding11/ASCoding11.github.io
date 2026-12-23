@@ -384,20 +384,21 @@
  {
   "slug": "fairwild",
   "folder": "fairwild",
-  "name": "Fairwild",
+  "name": "Golf Tour",
   "cat": "Sports",
   "players": "1",
-  "tag": "Full-length golf on three original 18-hole courses.",
-  "about": "Fairwild is a full-length golf game, not mini golf. You carry a 14-club bag and play real par 3, 4 and 5 holes on three original 18-hole courses, all par 72: Saltmere Links on the windy coast, Pinecrown in the mountains where the ball flies further, and Redrock Canyon in the desert. Doglegs, water, creeks and bunkers make every hole a decision.",
+  "tag": "Full-length golf on five original 18-hole courses, with tournaments and match play.",
+  "about": "Golf Tour is a full-length golf game, not mini golf. You carry a 14-club bag and play real par 3, 4 and 5 holes on five original 18-hole courses, all par 72: Saltmere Links on the windy coast, Pinecrown in the mountains where the ball flies further, Redrock Canyon in the desert, Gullcrest Bluffs on the sea cliffs and Peachwood Glen among tall pines. Play stroke play, Stableford or match play, or enter a tournament against 39 computer golfers with a live leaderboard, a cut and sudden death. Doglegs, water, creeks and bunkers make every hole a decision.",
   "how": [
-   "Pick a club for the distance, aim, and time your swing.",
+   "Pick a club for the distance, aim, and time your swing. Your caddie suggests all three.",
    "Allow for wind on the links and the thin air in the mountains.",
    "Get on the green and putt out in as few strokes as you can."
   ],
-  "controls": "Mouse or touch to aim and swing; keys to change clubs, shown in the game.",
+  "controls": "Mouse, touch, keyboard or a controller; the keys are shown in the game.",
   "tips": [
    "Playing to the fat part of the fairway beats going for every pin.",
-   "Check the mini-map before a tee shot on a dogleg."
+   "Check the mini-map before a tee shot on a dogleg.",
+    "Hit a few balls on the practice ground to learn how far each club really carries."
   ]
  },
  {
@@ -425,16 +426,16 @@
   "name": "Fastbreak",
   "cat": "Sports",
   "players": "1, against the computer",
-  "tag": "Three-on-three, full-court arcade basketball.",
-  "about": "Fastbreak is original three-on-three basketball on a full court, in 3D seen from the sideline. Choose from six teams, like the Riverton Foxes and the Neon Vipers, and play four quarters with a 24-second shot clock. Shots fly on a real arc and bounce off the rim, and a release near the top of the jump is Perfect.",
+  "tag": "Five-on-five, full-court basketball with real rules.",
+  "about": "Fastbreak is original full-court basketball in 3D, seen from the sideline: five on five, or three on three. Choose from six teams, like the Riverton Foxes and the Neon Vipers, and play four quarters with a 24-second shot clock, fouls, free throws and timeouts. Shots fly on a real arc and bounce off the rim, and a shot let go in the green part of the meter goes in unless it is blocked.",
   "how": [
-   "Pass to an open teammate and drive or shoot.",
-   "Release your shot at the top of the jump for the best chance.",
-   "Get back on defence to contest shots."
+   "Pass to an open teammate, call a screen or beat your man with a dribble move.",
+   "Hold Shoot and let go while the line is in the green.",
+   "On defence, stay between your man and the basket and hold Guard close."
   ],
-  "controls": "Keyboard to move, pass and shoot, with buttons shown in the game. Touch controls appear on phones.",
+  "controls": "Keyboard to move, pass and shoot, with buttons shown in the game. Controllers work, and touch controls appear on phones.",
   "tips": [
-   "Threes count for more, but an open layup is the surest two.",
+   "The green window is widest when nobody is near you: one more pass often beats a guarded shot.",
    "Grab the offensive rebound: the shot clock resets to 14."
   ]
  },
@@ -506,17 +507,18 @@
   "name": "Sandspike",
   "cat": "Sports",
   "players": "1 or 2, local or online",
-  "tag": "One-on-one beach volleyball in side view.",
-  "about": "Sandspike is one-on-one beach volleyball. Pick one of five players and play a bot (Easy to Expert) or a friend on the same computer. Matches are Quick (first to 7) or Standard (first to 15), both win by 2, on a beach at noon, at sunset or at night under floodlights.",
+  "tag": "Beach volleyball in side view, two a side or one-on-one.",
+  "about": "Sandspike is beach volleyball, two a side or one-on-one. Play doubles with a computer partner against two bots (Easy to Expert), team up with or play against a friend on the same computer, or go one-on-one with a bot or a friend online. Matches are Quick (first to 7), Standard (first to 15) or a full best of three, always win by 2, on a beach at noon, at sunset or at night under floodlights.",
   "how": [
-   "Move under the ball and hit it over the net.",
-   "Jump at the net to spike it down hard.",
-   "Serve by holding Hit."
+   "Move into the ring under the ball and press Hit: a bump to your partner, then a set, then over the net.",
+   "When your partner sets it, run in, jump and Hit to spike.",
+   "Jump at the net as the other side swings to block.",
+   "Serve by holding Hit and letting go in the green."
   ],
-  "controls": "Player 1: A and D to move, W or Q to jump, Space or E to hit. Player 2: arrows, Up or U to jump, O to hit. Keys can be changed; controllers work.",
+  "controls": "Player 1: A and D to move, W or Q to jump, Space or E to hit, S held to hit down the line in doubles. Player 2: arrows, Up or U to jump, O to hit, Down for the line. Keys can be changed; controllers work.",
   "tips": [
-   "A soft shot just over the net is hard to reach from the back.",
-   "Watch the ball's shadow to know where it will land."
+   "A short cut shot is hard to reach when the other side leaves only one player at the back.",
+   "Watch the mark on the sand to know where the ball will land."
   ]
  },
  {

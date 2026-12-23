@@ -160,6 +160,7 @@ New optional fields, each checked on load in core.js, so an older save simply la
 | `orders` | `{ n, best }`: orders delivered, most earned by one | orders.js |
 | `garage` | `{ owned: { slot: [n] }, worn: { slot: n } }` | garage.js |
 | `settings.farCam` | boolean | player.js |
+| `gold` | `{ id: 1 }`: jobs whose prize for a first gold time has been paid | mission.js |
 | `left` | `{ id, hot }`: the job going on now; gone once it ends, however it ends | mission.js |
 
 ### Filled lots (the end of city.js)
@@ -283,6 +284,30 @@ driver: *Lunch Rush* (its clocks run on through the chase, unlike Shopping List'
 of its three lunches cold), *Wedding Cake* (heat 2 rams, and the cake is ruined in under a minute), *Slow Tail* (nobody can hang back behind
 Fenn and run from the Patrol at once), *The Golden Gull* and *Evidence* (hiding from a guard means standing still on foot,
 which is how the Patrol catches people). A new job says which it is in this list.
+
+**Medals.** `medals: [gold, silver, bronze]` in a job's def, seconds from start to done on an ordinary run, first or replayed. Hot runs
+keep their own best time and earn none; car orders have none. The medal is read from the best time (`SW.mission.medal`, `held`, `next`), so
+old saves have theirs at once and only `save.gold[id]` is new.
+
+| Job | Gold | Silver | Bronze | Prize |
+|---|---|---|---|---|
+| Borrowed Time | 1:55 | 2:20 | 4:20 | 100 |
+| Lunch Rush | 3:25 | 4:15 | 7:00 | 65 |
+| Wedding Cake | 2:25 | 3:00 | 4:30 | 115 |
+| The Golden Gull | 3:35 | 3:55 | 4:30 | 175 |
+| Shopping List | 4:05 | 4:40 | 5:35 | 150 |
+| Keep It Running | 2:20 | 2:50 | 4:00 | 165 |
+| Evidence | 3:25 | 3:45 | 4:35 | 250 |
+
+They come from 40 scripted goes a job: gold is about the best 1 in 5 of the finishes, silver about half, bronze about 9 in 10. The driver that
+managed *Wedding Cake* saw every car at once, so its times (gold would be 1:54) have about a quarter added. *Slow Tail* has none (`noMedal`):
+Fenn's car and the traffic set its time, and hurrying loses the job.
+The first gold on a job pays a quarter of its first pay (`TUNING.mission.goldPay`, to the nearest $5), $1,020 for all seven, about a tenth of
+the garage. The flag, the best time and the cash are saved in one write, so a reload or a second tab cannot pay twice; golds from before medals
+are paid together at the first quiet moment, and with a damaged `gold` field they count as paid.
+A medal asks for time alone, and care is paid separately and every time: a clean Lunch Rush adds $150, a neat cake up to $200, an unseen burglary
+$200 or $250, more than most of the prizes, which come once. Every gold burglary in the goes was also unseen, because being seen means
+shaking off the Patrol. In *Lunch Rush* and *Wedding Cake* the two do pull apart: a gold run and a clean one are two goals, for two goes.
 
 **Car orders** (`car-order`, repeatable, needs 1): Odell names a type; any car of that type will do, taken any way.
 Pay is `min(600, 300 + 40 x orders done)` times the car's condition (half at worst), plus a quarter if it is quick.
@@ -492,6 +517,6 @@ the pay and `tests/finds-check.js` go through the rows.
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
 e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
-`mission`, `finds`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). `again` holds what replays pay, "Try again" and jobs left unfinished. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+`mission`, `finds`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). `medals` holds the medal times and that a prize is paid once; `again` holds what replays pay, "Try again" and jobs left unfinished. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
 drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
 after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.

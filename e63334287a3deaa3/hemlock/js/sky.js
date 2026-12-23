@@ -138,5 +138,15 @@
       S.sun.target.updateMatrixWorld();
     }
   };
+  // the winner at night (main.js's heroK): the moon's light warms, brightens a little and comes from beside the camera, on their face.
+  // The one light there is, moved, so it costs nothing. k 0 to 1; p: who; dx, dz: from them toward the camera
+  const WARM = new THREE.Color(1.0, 0.8, 0.55);
+  S.winner = function (k, p, dx, dz) {
+    k *= S.night; if (!(k > 0.001)) return 0;
+    const l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, c = 0.8, s = 0.6, step = 92 / 2048 * 4;
+    S.sun.color.lerp(WARM, k); S.sun.intensity = lerp(S.sun.intensity, 1.05, k);
+    const x = lerp(S.sunDir.x, (ux * c + uz * s) * 0.76, k), y = lerp(S.sunDir.y, 0.65, k), z = lerp(S.sunDir.z, (uz * c - ux * s) * 0.76, k), n = 130 / (Math.hypot(x, y, z) || 1), fx = Math.round(p.x / step) * step, fz = Math.round(p.z / step) * step, fy = Math.round(p.y);
+    S.sun.target.position.set(fx, fy, fz); S.sun.position.set(fx + x * n, fy + y * n, fz + z * n); S.sun.target.updateMatrixWorld(); return k;
+  };
   S.clockText = function () { return HK.t('Day {n} · {phase}', { n: S.dayNum, phase: HK.t(S.phaseName) }); };
 })();

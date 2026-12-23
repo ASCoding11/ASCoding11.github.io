@@ -1,7 +1,8 @@
 // What Low has to draw (README, Draw-call budget: about 115 calls and 285k triangles). From the repo root:
 // NODE_PATH=$(npm root -g) node e63334287a3deaa3/blacktie/tests/draw-check.js [part]
 // One part a mission: stands at its start, its goals and beside its guards, looks round in twelve directions through the game's own camera and
-// counts. Cars and people come and go, so the limits leave them some room. crowns: every tree crown is drawn exactly once wherever you stand.
+// counts. Cars and people come and go, so the limits leave them some room. crowns: every plant and rock in the picture is drawn exactly once;
+// whole: nothing in the picture is left out.
 const { ok, page, run } = require('./lib'), CALLS = 150, TRIS = 310000, OVER = 0.12;
 const look = id => async b => {
   const p = await page(b), r = await p.evaluate(id => {
@@ -15,15 +16,37 @@ const look = id => async b => {
 };
 run({
   villa: look('villa'), piazza: look('piazza'), chase: look('chase'), free: look('free'),
+  // every plant and scanned rock in the picture is drawn, once, and the near ones in their finer shapes (flora.js)
   async crowns(b) {
     const p = await page(b), r = await p.evaluate(() => {
-      const t = __RP__, P = RP.G.player, B = RP.B, bad = []; t.start('free'); RP._noDraw = true; RP.AI.step = () => {}; const L = B.chunkList.filter(c => c.leaf), key = (a, i) => a[i * 16 + 12].toFixed(2) + a[i * 16 + 13].toFixed(2) + a[i * 16 + 14].toFixed(2);
-      const all = L.reduce((n, c) => n + c.leaf.userData.all.n, 0); let most = 0;
-      for (const [x, z] of [[-146, -4], [0, 16], [640, -16], [644, -30], [630, -60], [1458, -56], [700, -10], [-133, 18], [880, 16]]) {
-        RP.G.player.pos.set(x, RP.W.ground(x, z, 200).y, z); t.step(4); const near = B.close.count, sum = near + L.reduce((n, c) => n + c.leaf.count, 0); most = Math.max(most, near); if (sum !== all) bad.push([x, z, sum, all]);
-        const seen = new Set(), A = L.filter(c => c.d < 200); A.forEach(c => { for (let i = 0; i < c.leaf.count; i++) seen.add(key(c.leaf.instanceMatrix.array, i)); }); for (let i = 0; i < near; i++) if (seen.has(key(B.close.instanceMatrix.array, i))) { bad.push([x, z, 'twice']); break; }
+      const t = __RP__, G = RP.G, cam = RP.R.camera, F = RP.Flora, bad = [], fr = new THREE.Frustum(), pm = new THREE.Matrix4(), s = new THREE.Sphere(); let seen = 0, near = 0; t.start('free'); RP._noDraw = true; RP.AI.step = () => {};
+      for (const [x, z] of [[-146, -4], [0, 16], [640, -16], [644, -30], [630, -60], [1458, -56], [700, -10], [-133, 18], [880, 16]]) for (const a of [0, 2.1, 4.2]) {
+        G.player.pos.set(x, RP.W.ground(x, z, 200).y, z); RP.Cam.yaw = a; RP.Cam.pitch = 0; t.step(4); F.stream(cam); fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+        for (const g of F.G) {
+          const at = new Map();   // (two may share a spot, each turned its own way)
+          g.mesh.forEach((m, l) => { if (m) for (let i = 0; i < m.count; i++) { const q = i * 16, A = m.instanceMatrix.array, k = [A[q + 12], A[q + 13], A[q + 14], A[q]].join(); if (at.has(k)) bad.push([g.kind, 'twice', k]); at.set(k, l); } });
+          for (let i = 0; i < g.n; i++) {
+            const o = i * 6, k = g.k[i]; s.center.set(g.r[o], g.r[o + 1] + g.cy * g.r[o + 5], g.r[o + 2]); s.radius = g.rad * k * 0.9; const d = s.center.distanceTo(cam.position) / k; if (d > g.T[3] * 0.93 || !fr.intersectsSphere(s)) continue;
+            if (g.back) { const w = i * 9, v = s.center.clone().sub(cam.position); if (v.x * g.m[w + 6] + v.y * g.m[w + 7] + v.z * g.m[w + 8] > 0) continue; }   // (a rock on a slope that faces away may be left out)
+            const l = at.get([g.r[o], g.r[o + 1], g.r[o + 2], g.m ? g.m[i * 9] : g.r[o + 3]].join()); seen++; if (l === undefined) bad.push([g.kind, 'missing', x, z, a, d]); else if (d < g.T[1] * 0.9) { near++; if (l > 1) bad.push([g.kind, 'coarse', d, l]); }
+          }
+        }
       }
-      return { bad, all, most };
-    }); ok(!r.bad.length, 'every crown is there once', r.bad); ok(r.most > 20 && r.most <= 700, 'the near ones have the fuller ball', r.most); console.log(r.all + ' crowns, at most ' + r.most + ' of them close');
+      return { n: bad.length, bad: bad.slice(0, 5), seen, near };
+    }); ok(!r.n, 'every plant and rock in the picture is there once, the near ones in full', r.bad); ok(r.seen > 5000 && r.near > 100, 'there were enough of them to look at', r); console.log(r.seen + ' plants and rocks looked at, ' + r.near + ' of them near');
+  },
+  // Low draws its scenery in pieces, only those in the picture (B.low in build.js): the same view with nothing left out must look the same
+  async whole(b) {
+    const p = await page(b), r = await p.evaluate(() => {
+      const t = __RP__, P0 = RP.map.driveLine, cam = RP.R.camera, FP = THREE.Frustum.prototype, cut = FP.intersectsBox, rnd = RP.M.rng(11), gl = RP.R.renderer.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, bad = []; t.start('free'); RP._noDraw = true; t.step(20); RP.AI.step = () => {}; const P = RP.G.player; P.hp = 1e9;
+      const draw = () => { RP.B.stream(cam); RP.R.draw(0); const a = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, a); return a; };
+      for (let i = 0; i < 30; i++) {
+        let x, z; if (i % 3 === 2) [x, z] = P0[Math.floor(rnd() * P0.length)]; else for (let k = 0; k < 60; k++) { x = i % 3 ? -200 + rnd() * 380 : 1260 + rnd() * 380; z = -160 + rnd() * 240; if (RP.W.navOk(x, z)) break; }
+        P.pos.set(x, RP.W.ground(x, z, RP.W.terrainH(x, z) + 1, 1).y, z); RP.Cam.reset(P); RP.Cam.yaw = rnd() * 6.283; RP.Cam.pitch = (rnd() - 0.45) * 0.5; t.step(3); for (let k = 0; k < 8; k++) RP.B.stream(cam);
+        const a = draw(); FP.intersectsBox = () => true; const c = draw(); FP.intersectsBox = cut; let n = 0; for (let k = 0; k < a.length; k += 4) if (Math.abs(a[k] - c[k]) + Math.abs(a[k + 1] - c[k + 1]) + Math.abs(a[k + 2] - c[k + 2]) > 12) n++;
+        if (n) bad.push([Math.round(x), Math.round(z), n]);
+      }
+      return bad;
+    }); ok(!r.length, 'nothing in the picture is left out', r);
   }
 });

@@ -39,7 +39,7 @@
     return { x: pier.x + 30, z: pier.z + 30, yaw: 0 };   // no yard nearby (should not happen with this map)
   }
   SW.missions.register({
-    id: 'borrowed-time', no: 1, title: 'Borrowed Time', giver: 'Odell', start: 'pier', requires: null, reward: 400, hot: true,
+    id: 'borrowed-time', no: 1, title: 'Borrowed Time', giver: 'Odell', start: 'pier', requires: null, reward: 400, medals: [115, 140, 260], hot: true,
     brief: 'A rival crew left my coupe in a dock yard. Bring it home to my garage. That one, not another.',
     setup(ctx) {
       if (SW.heat && !SW.save.missions['borrowed-time']) SW.heat.easy = T.easyUnits;      // everybody's first chase
@@ -128,7 +128,7 @@
     ctx.objective(s.late ? SW.T('Cold: half pay. Take lunch {n} of 3 to {d}', o) : SW.T('Deliver lunch {n} of 3 in {d}', o), d.x, d.z, T.dropR);
   }
   SW.missions.register({
-    id: 'lunch-rush', no: 2, title: 'Lunch Rush', giver: 'Nell', start: 'diner', requires: 'borrowed-time', reward: 250,
+    id: 'lunch-rush', no: 2, title: 'Lunch Rush', giver: 'Nell', start: 'diner', requires: 'borrowed-time', reward: 250, medals: [205, 255, 420],
     brief: 'Three lunches, a clock for each. Hot pays full, cold pays half. There is soup.',
     setup(ctx) {
       const s = ctx.state; s.drops = drops(); s.n = s.crashes = s.cold = 0; s.late = false;

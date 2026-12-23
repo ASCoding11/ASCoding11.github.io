@@ -213,7 +213,7 @@
     $('eHold').textContent = cur.flaw ? flaw(cur.flaw) : L.t(ok ? 'It will hold for about {n} s.' : n > 15 && !cur.all ? 'Some colours are still missing.' : 'Pick a colour, then tap the shaded shapes.').replace('{n}', Math.round(cur.holds / 5) * 5); $('eHold').classList.toggle('off', !!cur.flaw);
   }
   function tabs() {
-    var t = $('eTabs'); while (t.firstChild) t.removeChild(t.firstChild); t.hidden = list.length < 2;
+    var t = $('eTabs'); while (t.firstChild) t.removeChild(t.firstChild); t.hidden = list.length < 2; $('easel').classList.toggle('many', list.length > 1);
     list.forEach(function (c) { var b = el('button'), k = canvas(44, 44), g = k.getContext('2d'), s = Math.max(44 / c.W, 44 / c.H); g.drawImage(c.ref, 22 - c.W * s / 2, 22 - c.H * s / 2, c.W * s, c.H * s); b.type = 'button'; b.appendChild(k); b.setAttribute('aria-pressed', c === cur ? 'true' : 'false'); b.setAttribute('aria-label', ART.WORKS[c.id].title); b.addEventListener('click', function () { put(c); }); t.appendChild(b); });
   }
   function put(c) {
