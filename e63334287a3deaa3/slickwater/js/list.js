@@ -33,7 +33,7 @@
 
     yards: 'sets/kit sets/models sets sets/pound',
 
-    story: 'talk story/lines/any story/lines/borrowed-time story/lines/lunch-rush story/lines/wedding-cake story/lines/slow-tail story/lines/golden-gull story/lines/shopping-list story/lines/keep-it-running story/lines/evidence story/lines/forty-seven story/lines/dust-to-dust story/kit story/m01 story/m02 story/m03 story/m04 story/m05 story/m06 story/m07 story/m08 story/m09 story/m10',
+    story: 'talk story/lines/any story/lines/borrowed-time story/lines/lunch-rush story/lines/wedding-cake story/lines/slow-tail story/lines/golden-gull story/lines/shopping-list story/lines/keep-it-running story/lines/evidence story/lines/forty-seven story/lines/dust-to-dust story/lines/last-stop story/lines/safe-deposit story/lines/three-stories story/lines/closing-time story/lines/the-viewing story/lines/the-quiet-room story/kit story/tower story/m01 story/m02 story/m03 story/m04 story/m05 story/m06 story/m07 story/m08 story/m09 story/m10 story/m11 story/m12 story/m13 story/m14 story/m15 story/m16',
 
     screens: 'prefs icons input gps atlas map hud phone menu hints es/screens',
 

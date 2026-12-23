@@ -78,7 +78,7 @@
 
       { id: 'end', text: '',
         enter: function (mm) {
-          K.fade(function () { var v = mm.cars.big; if (v) K.halt(v); K.be('jonah', K.spot('diner.booth', 'diner', 0, 5)); K.person(mm, 'fenn', K.spot('diner.booth2', 'diner', 1.5, 5)); K.person(mm, 'nell', K.spot('diner.counter', 'diner', 2.5, 4)); });
+          K.room('diner', function () { var v = mm.cars.big; if (v) K.halt(v); K.be('jonah', K.spot('diner.booth', 'diner', 0, 5)); K.person(mm, 'fenn', K.spot('diner.booth2', 'diner', 1.5, 5)); K.person(mm, 'nell', K.spot('diner.counter', 'diner', 2.5, 4)); });
           K.say(mm, 'end', { then: function () { mm.over = true; } });
         },
         check: function (mm) { return mm.over; } }
