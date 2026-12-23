@@ -13,7 +13,7 @@
 
     light: 'render city/light sky scans weather clock city/facade city/ground',
 
-    city: 'world city/city city/roads city/collide city/water',
+    city: 'world city/city city/roads city/collide city/water city/far',
 
     streets: 'city/pool city/shapes city/trees city/streets',
 
@@ -29,9 +29,11 @@
 
     life: '',
 
-    rooms: '',
+    rooms: 'rooms rooms/garage',
 
-    story: 'talk story/lines/any story/lines/borrowed-time story/lines/lunch-rush story/lines/wedding-cake story/lines/slow-tail story/lines/golden-gull story/lines/shopping-list story/lines/keep-it-running story/lines/evidence story/kit story/m01 story/m02 story/m03 story/m04 story/m05 story/m06 story/m07 story/m08',
+    yards: '',
+
+    story: 'talk story/lines/any story/lines/borrowed-time story/lines/lunch-rush story/lines/wedding-cake story/lines/slow-tail story/lines/golden-gull story/lines/shopping-list story/lines/keep-it-running story/lines/evidence story/lines/forty-seven story/lines/dust-to-dust story/kit story/m01 story/m02 story/m03 story/m04 story/m05 story/m06 story/m07 story/m08 story/m09 story/m10',
 
     screens: 'input hud map',
 
