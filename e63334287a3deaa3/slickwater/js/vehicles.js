@@ -274,7 +274,7 @@
     var v = p.vehicle, I = RP.In, q = v.ctl || (v.ctl = {}); q.throttle = I.move.y; q.steer = -I.move.x; q.brake = 0; q.hand = I.down('jump') ? 1 : 0; one(v, dt); v.stepped = true;
     if (v.hit > 1.6) { if (RP.Cam && RP.Cam.shake) RP.Cam.shake(Math.min(0.9, v.hit * 0.06)); if (RP.Audio && RP.Audio.impact) RP.Audio.impact('car', v.pos, Math.min(2, v.hit * 0.18)); if (v.hit > 13) p.takeDamage((v.hit - 11) * 3, {}); } v.hit = 0; if (p.vehicle !== v) return;
     V.seat(v, 0, p.pos); p.pos.y -= 0.63 * ((p.actor && p.actor.height || 1.8) / 1.8) * 1.04; p.yaw = v.yaw; p.speed = 0; p.vel.set(v.vx, 0, v.vz); p.onGround = true; p.noise = Math.abs(v.v) > 2 ? 22 : 8;   // (the sitting clip's hips are 0.63 m above its root)
-    if (I.pressed('enter') || I.pressed('interact')) V.exit(p, true);
+    if (I.pressed('enter') || I.pressed('interact') && !(RP.Use && RP.Use.best)) V.exit(p, true);
   };
   // on two wheels: leaning with the machine, bent to the bars, a foot down when it stands. Where the wrists and ankles go (x is
   // mirrored), how far the back bends, how high the hips sit

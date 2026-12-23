@@ -3,7 +3,7 @@
   'use strict';
   var K = RP.Story, T = RP.Talk;
   var SPOTS = [{ x: 1640, z: 4300, n: 'Noodle shop' }, { x: 1217, z: 4239, n: 'Phone box' }, { x: 1351, z: 4633, n: 'Rooftop' }], ROOF = { x: 1244, z: 4640 }, YARD = 'pier36', VAN = { x: 2690, z: 4640, yaw: Math.PI };
-  var EAR = 34, NEED = 12, LOST = 130;                                         // m from a place Fenn can hear him; s of it; m from you that he's lost you
+  var EAR = 34, NEED = 12, LOST = 160;                                         // m from a place Fenn can hear him; s of it; m from you that he's lost you
   function pete(mm) { var v = K.car(mm, 'tail', 'bastionVan', mm.petePos || K.curb({ x: 1985, z: 4440 }), '#8d9094'); K.person(mm, 'pete', { x: v.pos.x, z: v.pos.z }, 'guard'); mm.men.pete.car = v; return v; }
   function follow(mm) { return K.drive(mm, mm.cars.tail, mm.tail = { to: function () { return K.car0() || RP.G.player; }, near: 13, speed: 9.5, wild: 0.2, trail: true }); }
 
@@ -19,7 +19,7 @@
       { id: 'tail', text: 'Lead the van past the three places', sub: 'A quarter of a minute near each. Do not lose him. He is not good at this.', at: null, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.sit(K.car(mm, 'mine', 'hatch', K.curb('diner'), '#3d6b8f')); } pete(mm); follow(mm); mm.stall = mm.t + 32; mm.lost = false; K.say(mm, 'fenn');
-          SPOTS.forEach(function (s, i) { if (mm.heard[i] < NEED) K.mark(mm, 'ear' + i, s, s.n, 'ear'); });
+          SPOTS.forEach(function (s, i) { if (mm.heard[i] < NEED) K.mark(mm, 'ear' + i, K.curb(s), s.n, 'ear'); });
         },
         check: function (mm, dt) {
           var v = mm.cars.tail, far = K.off(v), d; if (!mm.lost) mm.tail.speed = 9 + Math.max(0, Math.min(6, (far - 30) * 0.12));   // (he does try)
@@ -28,7 +28,7 @@
             if (far > LOST * 0.65) K.bark('losing'); mm.farT = far > LOST ? (mm.farT || 0) + dt : 0;
             if (mm.farT > 4) { mm.lost = true; mm.losses++; K.halt(v); K.say(mm, 'lost'); K.mark(mm, 'pete', function () { return v.pos; }, 'Pete', 'van'); }
           } else if (far < 32) { mm.lost = false; K.unmark(mm, 'pete'); follow(mm); mm.stall = mm.t + 25; K.bark('found'); }
-          if (!mm.lost) { if (mm.t > mm.stall) { mm.stall = mm.t + 46 + (mm.losses % 3) * 5; mm.tail.pause = 5.5; if (!T.busy(1)) K.say(mm, 'stall'); } else if (!T.busy(0)) K.say(mm, 'pete'); }
+          if (!mm.lost) { if (mm.t > mm.stall && far < 45) { mm.stall = mm.t + 46 + (mm.losses % 3) * 5; mm.tail.pause = 5.5; if (!T.busy(1)) K.say(mm, 'stall'); } else if (!T.busy(0)) K.say(mm, 'pete'); }
           var on = -1; SPOTS.forEach(function (s, i) {
             if (mm.heard[i] >= NEED) return; d = Math.hypot(v.pos.x - s.x, v.pos.z - s.z); if (d > EAR || mm.lost) return; on = i; mm.heard[i] += dt;
             if (mm.heard[i] >= NEED) { K.unmark(mm, 'ear' + i); mm.done = (mm.done || 0) + 1; K.say(mm, 'spot' + mm.done, { prio: 2, then: function () { if (mm.done >= 3) mm.found = true; } }); }
@@ -60,7 +60,7 @@
         },
         check: function (mm, dt) {
           if (!mm.there && K.speed() > 3) K.fill(mm, dt, 14, mm.said.drive ? 'drive2' : 'drive');
-          if (!mm.there && K.near(YARD, 75)) {
+          if (!mm.there && K.near(YARD, 100)) {
             T.hush();
             mm.there = true; K.say(mm, 'yard', { do: { gate: function () { mm.trick = true; RP.emit('door', 'yard', true); for (var k in mm.men) if (/^yard/.test(k)) mm.men[k].passive = true; }, alarm: function () { mm.alarm = true; for (var k in mm.men) if (/^yard/.test(k) && RP.AI.alertGuard) RP.AI.alertGuard(mm.men[k], RP.G.player.pos, false); } } });
           }

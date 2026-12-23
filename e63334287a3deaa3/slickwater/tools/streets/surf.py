@@ -32,8 +32,8 @@ def plane():
     for i, p in enumerate(P):
         for ox in (-N, 0, N):
             for oy in (-H, 0, H): q = np.hypot(X - p[0] - ox, Y - p[1] - oy); k = q < best; sec = np.where(k, best, np.minimum(sec, q)); idx = np.where(k, i, idx); best = np.minimum(best, q)
-    pal = np.array([[0.46, 0.44, 0.32], [0.36, 0.36, 0.23], [0.24, 0.235, 0.155], [0.20, 0.165, 0.12], [0.15, 0.12, 0.09]]); lev = R.choice(5, 110, p=[0.24, 0.24, 0.2, 0.18, 0.14]); col = pal[lev[idx]] * (0.85 + 0.3 * R.rand(110))[idx][..., None]
-    hgt = lev[idx] / 5.0; hs = wide(hgt[..., None], 1.2)[..., 0]; e = np.clip((sec - best) / 3.5, 0, 1); col = col * (0.78 + 0.22 * e)[..., None] * (0.8 + 0.2 * d[..., None]) * (0.86 + 0.28 * noise(6, 9))[..., None]; nn = normal(hs, 3.0) + n * [0.5, 0.5, 0]; return col, nn / np.linalg.norm(nn, axis=-1, keepdims=True)
+    pal = np.array([[0.43, 0.41, 0.32], [0.37, 0.36, 0.26], [0.30, 0.29, 0.21], [0.27, 0.24, 0.18], [0.225, 0.195, 0.15]]); lev = R.choice(5, 110, p=[0.24, 0.24, 0.2, 0.18, 0.14]); col = pal[lev[idx]] * (0.85 + 0.3 * R.rand(110))[idx][..., None]
+    hgt = lev[idx] / 5.0; hs = wide(hgt[..., None], 1.2)[..., 0]; e = np.clip((sec - best) / 3.5, 0, 1); col = col * (0.88 + 0.12 * e)[..., None] * (0.45 + 0.55 * d[..., None]) * (0.86 + 0.28 * noise(6, 9))[..., None]; nn = normal(hs, 3.0) + n * [0.5, 0.5, 0]; return col, nn / np.linalg.norm(nn, axis=-1, keepdims=True)
 def paint():
     # old paint on cast iron: runs, chips, a film of street dirt; nearly even
     a, b = noise(4, 21, 6), noise(40, 22, 3); c = 0.5 * (0.86 + 0.28 * a) * (0.95 + 0.1 * b); chips = np.clip((noise(26, 23, 3) - 0.74) * 30, 0, 1); c = c * (1 - 0.45 * chips); return np.stack([c * (1 + 0.1 * chips), c, c * (1 - 0.1 * chips)], -1), normal(noise(18, 24, 4) * 1.4 - chips * 0.35, 1.6)
