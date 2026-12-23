@@ -105,7 +105,7 @@
   function flip() { cam.self = !cam.self; cam.zoom = 1; RP.Cam.fp = !cam.self; finder(); }
   function finder() {
     var c = function (k) { return '<kbd>' + esc(k) + '</kbd>'; }, pad = RP.In.lastDevice === 'pad', L = pad ? [['A', 'Take it'], ['↑ ↓', 'Zoom'], ['← →', 'Turn round'], ['B', 'Back']] : [[t('Click'), 'Take it'], [t('Wheel'), 'Zoom'], ['←', 'Turn round'], [t('Right click'), 'Back']];
-    $('fWhere').textContent = RP.Gps && RP.Gps.street ? RP.Gps.street + (RP.Gps.district ? ', ' + t(RP.Gps.district) : '') : ''; $('fZoom').textContent = (Math.round(cam.zoom * 10) / 10).toFixed(1) + '×'; $('fRing').style.transform = 'rotate(' + -(cam.zoom - 1) * 60 + 'deg)';
+    $('fWhere').textContent = RP.Gps && RP.Gps.street ? RP.Gps.nice(RP.Gps.street) + (RP.Gps.district ? ', ' + t(RP.Gps.district) : '') : ''; $('fZoom').textContent = (Math.round(cam.zoom * 10) / 10).toFixed(1) + '×'; $('fRing').style.transform = 'rotate(' + -(cam.zoom - 1) * 60 + 'deg)';
     $('fHelp').innerHTML = RP.touch && !pad ? '' : L.map(function (q) { return c(q[0]) + '<span>' + esc(t(q[1])) + '</span>'; }).join('');
   }
   function zoom(d) { cam.zoom = M.clamp(Math.round((cam.zoom + d * (cam.zoom < 2 ? 0.2 : 0.5)) * 10) / 10, 1, cam.self ? 1.6 : 6); finder(); RP.Audio.ui('tick'); }

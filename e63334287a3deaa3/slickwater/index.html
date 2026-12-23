@@ -106,9 +106,9 @@ window.SW_PREVIEW = true;
 <div class="screen" id="missions" hidden><div class="wrap"><div class="shead"><button class="btn" id="missionsBack">Back</button><h2>Jobs</h2></div><div id="missionList"></div></div></div>
 
 <div class="screen" id="map" hidden><canvas id="mapView"></canvas>
-  <div id="mapTop"><div><h2>Map</h2><p id="mapGoal" data-noi18n></p></div><button class="btn" id="mapBack">Close</button></div>
-  <div id="mapSide"><div id="mapList" data-noi18n></div></div>
-  <div id="mapPick" data-noi18n hidden><b></b><span></span><button class="btn primary" id="mapWay"></button></div>
+  <div id="mapTop"><div><h2>Map</h2><p id="mapGoal" data-noi18n></p></div><input id="mapFind" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-noi18n><button class="btn" id="mapBack">Close</button></div>
+  <div id="mapSide"><div id="mapFound" data-noi18n></div><div id="mapList" data-noi18n></div></div>
+  <div id="mapPick" data-noi18n hidden><b id="mpName"></b><div id="mpStops"></div><span id="mpMeta"></span><p id="mpLine"></p><button class="btn primary" id="mapWay"></button></div>
   <div id="mapZoom"><button class="btn" id="mapIn" aria-label="Zoom in">+</button><button class="btn" id="mapLess" aria-label="Zoom out">&minus;</button><button class="btn" id="mapYou" aria-label="Back to you"><svg viewBox="0 0 24 24"><path d="M12 4l7 16-7-4-7 4z"/></svg></button></div>
 </div>
 
