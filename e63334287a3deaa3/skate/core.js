@@ -143,7 +143,7 @@ class Skater {
     this.p = [x, u ? u.y : y, z]; this.n = u ? u.n.slice() : [0, 1, 0]; this.f = [Math.sin(h), 0, Math.cos(h)]; this.v = [0, 0, 0]; this.orth();
     this.st = 'ground'; this.T = u ? u.T : null; this.t = 0; this.spin = 0; this.om = 0; this.sw = false; this.vert = -1; this.crouch = 0; this.chg = 0;
     this.flip = null; this.grab = null; this.man = null; this.rev = 0; this.link = 0; this.bal = 0; this.bv = 0; this.balT = 0; this.rail = null; this.lastRail = -1; this.lastRailT = 9; this.slipped = false; this.lip = null;
-    this.prev = this.prev || {}; this.buf = { ollie: 9, flip: 9, grab: 9, grind: 9, manual: 9, special: 9 }; this.air = 0; this.airTricks = []; this.airPts = 0; this.combo = null; this.safe = [this.p[0], this.p[1], this.p[2], h]; this.safeT = 0; this.since = 0; this.offT = 9; this.stuck = 0; this.wallT = 9; this.landT = 9; this.hard = 0;
+    this.prev = this.prev || {}; this.buf = { ollie: 9, flip: 9, grab: 9, grind: 9, manual: 9, special: 9 }; this.air = 0; this.airTricks = []; this.airPts = 0; this.combo = null; this.safe = [this.p[0], this.p[1], this.p[2], h]; this.safeT = 0; this.since = 0; this.offT = 9; this.stuck = 0; this.wallT = 9; this.kick = 0; this.sense = { n: 0, k: 0, t: 0 }; this.landT = 9; this.hard = 0;
   }
   orth() { const f = this.f, n = this.n, d = f[0] * n[0] + f[1] * n[1] + f[2] * n[2]; f[0] -= n[0] * d; f[1] -= n[1] * d; f[2] -= n[2] * d; const l = Math.hypot(f[0], f[1], f[2]); if (l > 1e-5) { f[0] /= l; f[1] /= l; f[2] /= l; } else { f[0] = n[1]; f[1] = -n[0]; f[2] = 0; const m = Math.hypot(f[0], f[1]) || 1; f[0] /= m; f[1] /= m; } }
   speed() { return Math.hypot(this.v[0], this.v[1], this.v[2]); }
@@ -178,6 +178,7 @@ class Skater {
     for (const k in b) { b[k] += DT; if (I[k] && !P[k]) b[k] = 0; }
     this.rel = !!P.ollie && !I.ollie; this.I = I;
     if (!I.grind) this.slipped = false;
+    if (this.kick > 0) this.kick -= DT;
     this.lastRailT += DT; this.wallT += DT; this.landT += DT; this.offT += DT;
     if (this.st === 'ground') this.ground(I); else if (this.st === 'air') this.fly(I); else if (this.st === 'grind') this.grind(I); else if (this.st === 'lip') this.lipT(I); else this.down(I);
     for (const k in b) P[k] = !!I[k];
@@ -197,14 +198,14 @@ class Skater {
     // a trick key pressed on the ground with a charge is remembered; the ollie comes when the jump key is let go
     const manual = !!this.man, steep = n[1] < 0.8;
     // steer
-    const tr = (PH.turn + (PH.turnFast - PH.turn) * clamp(sp / 14, 0, 1)) * (steep ? 0.8 : 1) * (manual ? 0.7 : 1) * (I.y < -0.5 && !manual ? 1.45 : 1), a = -I.x * tr * DT;
+    const tr = (PH.turn + (PH.turnFast - PH.turn) * clamp(sp / 14, 0, 1)) * (steep ? 0.8 : 1) * (manual ? 0.7 : 1) * (I.y < -0.5 && !manual ? 1.45 : 1) * (1 + 0.5 * clamp(1 - sp / 7, 0, 1)); this.senseWall(I, sp); const S = this.sense, a = (-I.x * tr + S.t * S.k * (I.x ? 3.4 : 4.2)) * DT;
     if (a && this.rev <= 0) { const c = Math.cos(a), s = Math.sin(a), q = sp > 0.25 ? v : f, x = n[1] * q[2] - n[2] * q[1], y = n[2] * q[0] - n[0] * q[2], z = n[0] * q[1] - n[1] * q[0]; q[0] = q[0] * c + x * s; q[1] = q[1] * c + y * s; q[2] = q[2] * c + z * s; if (q === v) { f[0] = v[0] / sp; f[1] = v[1] / sp; f[2] = v[2] / sp; } }
     // speed: pushes on the flat, gravity on slopes, a pump for crouching through a transition on the way down
     let acc = -PH.g * f[1];
     if (!steep) {
       const top = I.ollie ? tuck : cruise;
       if (I.y < -0.5 && !manual && !this.link) acc -= sp > 0.4 ? PH.brake : 0;
-      else if (sp < top && !manual) acc += PH.push * (sp < 4 ? 1.5 : 1) * clamp((n[1] - 0.8) * 8, 0, 1);
+      else if (sp < top && !manual) acc += PH.push * (this.kick > 0 ? 2.4 : sp < 4 ? 1.5 : 1) * clamp((n[1] - 0.8) * 8, 0, 1);
       else if (sp > top) acc -= (sp - top) * PH.roll;
       if (manual) acc -= 0.45;
     } else {
@@ -233,15 +234,24 @@ class Skater {
     if (this.rev > 0) this.rev -= DT;
     this.manuals(I);
   }
-  // walls: feel ahead at shin height. A glancing touch slides along, a square one turns you round.
+  // A wall too tall to skate is coming up: which way to bend, and how hard (0 to 1). Low ledges, rails and ramps never count,
+  // and holding the stick into the wall still takes you there, so it only helps people who didn't mean to hit it.
+  senseWall(I, sp) {
+    const S = this.sense; if (--S.n > 0) return; S.n = 5; S.k = 0; if (sp < 1.5 || this.n[1] < 0.93 || this.man || this.rev > 0) return;
+    const v = this.v, p = this.p, l = Math.hypot(v[0], v[2]), D = 1 + sp * 0.8, dx = v[0] / l * D, dz = v[2] / l * D, h = this.w.ray(p[0], p[1] + 1.7, p[2], dx, 0, dz); if (!h || h.T.kind === 1 || Math.abs(h.T.g[1]) > 0.25) return;
+    const g = h.T.g, d = Math.hypot(h.x - p[0], h.z - p[2]), side = v[2] * g[0] - v[0] * g[2]; // which way along the wall is shorter: + is a left turn
+    let t = Math.abs(side) > l * 0.06 ? Math.sign(side) : 0; if (!t) { const a = this.w.ray(p[0], p[1] + 1.7, p[2], dz, 0, -dx); t = a ? -1 : 1; } // dead square: the side with more room
+    if (I.x) { const s = -Math.sign(I.x); if (s !== t && Math.abs(side) > l * 0.5) return; t = s; } S.t = t; S.k = clamp(1.5 - d / D, 0, 1);
+  }
+  // walls: feel ahead at shin height. A glancing touch slides along and keeps its speed, a square one turns you round and pushes off.
   wall(ox, oy, oz, v, n) {
     const sp = Math.hypot(v[0], v[1], v[2]), k = (0.34 + sp * DT) / sp, up = 0.38, h = this.w.ray(ox + n[0] * up, oy + n[1] * up, oz + n[2] * up, v[0] * k, v[1] * k, v[2] * k);
     if (!h) return false; const g = h.T.g; if (g[0] * n[0] + g[1] * n[1] + g[2] * n[2] > 0.5) return false;
     let d = v[0] * g[0] + v[1] * g[1] + v[2] * g[2]; if (d >= 0) return false; const into = -d / sp;
     v[0] -= g[0] * d; v[1] -= g[1] * d; v[2] -= g[2] * d; d = v[0] * n[0] + v[1] * n[1] + v[2] * n[2]; v[0] -= n[0] * d; v[1] -= n[1] * d; v[2] -= n[2] * d;
     if (into > 0.8) { // square on: bounce back
-      v[0] = v[0] * 0.5 + g[0] * sp * 0.4; v[1] *= 0.5; v[2] = v[2] * 0.5 + g[2] * sp * 0.4; if (this.wallT > 0.3) this.emit('wall', { v: sp * into }); this.wallT = 0;
-    } else { v[0] += g[0] * 0.35; v[2] += g[2] * 0.35; if (this.wallT > 0.3 && into * sp > 2.5) this.emit('wall', { v: sp * into }); this.wallT = 0; }
+      v[0] = v[0] * 0.8 + g[0] * sp * 0.55; v[1] *= 0.5; v[2] = v[2] * 0.8 + g[2] * sp * 0.55; this.kick = 0.7; if (this.wallT > 0.3) this.emit('wall', { v: sp * into }); this.wallT = 0;
+    } else { const l = Math.hypot(v[0], v[1], v[2]) || 1, q = sp * (1 - 0.3 * into * into) / l; v[0] = v[0] * q + g[0] * 0.5; v[1] *= q; v[2] = v[2] * q + g[2] * 0.5; if (into > 0.5) this.kick = 0.4; if (this.wallT > 0.3 && into * sp > 2.5) this.emit('wall', { v: sp * into }); this.wallT = 0; }
     return true;
   }
   manuals(I) {
@@ -334,7 +344,7 @@ class Skater {
       const k = (0.3 + hs * DT) / hs, h = w.ray(px, p[1] + up, pz, v[0] * k, 0, v[2] * k); if (!h || Math.abs(h.T.g[1]) > 0.35) continue; const g = h.T.g;
       const top = up < 0.5 ? w.ray(h.x - g[0] * 0.25, p[1] + 0.75, h.z - g[2] * 0.25, 0, -0.8, 0) : null;
       if (top && top.n[1] > 0.7 && v[1] < 3) { p[1] = top.y + 0.02; p[0] = h.x - g[0] * 0.12; p[2] = h.z - g[2] * 0.12; v[1] = Math.max(v[1], 0); break; }
-      const d = v[0] * g[0] + v[2] * g[2]; if (d < 0) { v[0] -= g[0] * d * 1.25; v[2] -= g[2] * d * 1.25; p[0] = h.x + g[0] * 0.3; p[2] = h.z + g[2] * 0.3; if (this.wallT > 0.3) this.emit('wall', { v: -d }); this.wallT = 0; }
+      const d = v[0] * g[0] + v[2] * g[2]; if (d < 0) { const q = Math.hypot(v[0], v[2]), c = -d > q * 0.7 ? 1.5 : 1.15; v[0] -= g[0] * d * c; v[2] -= g[2] * d * c; if (c < 1.5) { const k = q * 0.9 / Math.max(0.1, Math.hypot(v[0], v[2])); if (k > 1) { v[0] *= k; v[2] *= k; } } this.kick = 0.7; p[0] = h.x + g[0] * 0.3; p[2] = h.z + g[2] * 0.3; if (this.wallT > 0.3) this.emit('wall', { v: -d }); this.wallT = 0; }
     }
     // touch down
     const n = this.n, ax = px + n[0] * 0.45, ay = py + n[1] * 0.45, az = pz + n[2] * 0.45, h = w.ray(ax, ay, az, p[0] - n[0] * 0.02 - ax, p[1] - n[1] * 0.02 - ay, p[2] - n[2] * 0.02 - az);
