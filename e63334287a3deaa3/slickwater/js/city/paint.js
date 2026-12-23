@@ -73,6 +73,12 @@
     for (j = 0; j < C.length; j += 6) { var x = C[j], z = C[j + 2], g = RP.City.kind(x, z), no = g === 1 || g === 2 || g === 4 || g === 5 || g === 6 || g === 8; for (i = 0; i < H.length && !no; i += 6) no = Math.hypot(H[i] - x, H[i + 2] - z) < 4.6; for (i = 0; i < W.length && !no; i += 6) no = rel(W, i, x, z, 15); if (!no) for (i = 0; i < 6; i++) out.push(C[j + i]); }
     if (out.length < C.length) t.props[3] = new Float32Array(out);
   };
+  // a park has come in after its tile, and what was road is a plaza now: whoever stood there is gone
+  A.late = function () {
+    for (var k in RP.City.tiles) { var t = RP.City.tiles[k], C = t.props && t.props[3], out = [], j, i; if (!C) continue;
+      for (j = 0; j < C.length; j += 6) { var g = RP.City.kind(C[j], C[j + 2]); if (g === 1 || g === 2 || g === 4 || g === 5 || g === 6 || g === 8) { if (RP.Parked && RP.Parked.clearAt) RP.Parked.clearAt(C[j], C[j + 2], 0.6); } else for (i = 0; i < 6; i++) out.push(C[j + i]); }
+      if (out.length < C.length) t.props[3] = new Float32Array(out); }
+  };
   A.tile = function (t) {
     var L = lots.get(t.tx + '_' + t.tz), more = cross.get(t.tx + '_' + t.tz); if (!L && more) L = []; if (!L || !t.marks || !mat) return; var t0 = performance.now(), R = RP.Roads, G = t.marks.geometry, I = G.attributes.aP.data.array, U = G.attributes.aK.data.array, n = U.length / 64, ox = t.x0 + TILE / 2, oz = t.z0 + TILE / 2, low = [], top = [], keep = [], i, k, e;
     var S = L.filter(function (e) { return sec[e.i]; });
