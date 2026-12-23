@@ -678,5 +678,3 @@ Touch: every game plays on a phone. Each game draws its own touch controls (a mo
 Ads: Google AdSense runs only on the game pages. The home page carries just the `google-adsense-account` meta tag, which verifies the site with AdSense without loading any ads. `ads.txt` (site root) and `privacy.html` are required by AdSense. Hype Cycle Exchange uses automatic ads. Boxed has no ads: its menu banner and side rails were removed while the site is under AdSense review, because its problems come from other sites (the AoPS Wiki); to bring them back, copy the `AD_SLOT` block and side rails from another game. The other games show banners only on their menu and results screens, switched on by pasting a display ad unit ID into `AD_SLOT` near the top of each game's script.
 
 The game's secret results file (`rounds.json`) is intentionally **not** in this repository. Keep it on your own computer and choose it when you host a game.
-
-
