@@ -15,8 +15,8 @@
   var T = THREE, M = RP.M, W = RP.W, H = RP.Heli = { h: null, wait: 0 }, UP = new T.Vector3(0, 1, 0);
   var TN = H.TUNE = {
     hp: 520, gunner: 95, after: 7, again: 45,   // its health and its gunner's; seconds at alert 4 until it comes, and after a loss
-    pace: { ahead: [3, 15], out: [22, 29], up: [5, 9], time: [8, 12] },   // metres ahead of the car, out from the road, above it; seconds between gun runs
-    run: { from: 64, fast: 25, slow: 8.5, follow: 1.2, gap: 0.075 },   // where the line of fire starts, how fast it comes and (near you) goes past, how fast it moves across after you (m/s), seconds between rounds
+    pace: { ahead: [29, 47], out: [18, 25], up: [2.5, 6.5], time: [8, 12] },   // metres ahead of the car, out from the road, above it; seconds between gun runs
+    run: { from: 48, fast: 19, slow: 8.5, follow: 1.2, gap: 0.075 },   // where the line of fire starts, how fast it comes and (near you) goes past, how fast it moves across after you (m/s), seconds between rounds
     orbit: { r: 34, up: 24, turn: 0.24 }
   };
   var GUN = { name: 'Door gun', dmg: 9, range: [90, 220], minFrac: 0.6, snd: 'mg', cat: 'rifle' }, NOSE = { name: 'Nose gun', dmg: 10, range: [120, 260], minFrac: 0.7, snd: 'mg', cat: 'rifle' };
@@ -133,7 +133,7 @@
   function spawn(p) {
     var g = build(), K = kit(), u = road(p), o = {}, pos;
     if (u) { RP.Pursuit.road().at(u.s + u.dir * 170, 200, o); pos = new T.Vector3(o.x, o.y + 26, o.z); } else pos = new T.Vector3(p.pos.x + 40, p.pos.y + 60, p.pos.z + 220);   // from over the sea
-    var h = H.h = { g: g, cone: new T.Mesh(K.cone, K.M.cone), pos: pos, vel: new T.Vector3(p.pos.x - pos.x, 0, p.pos.z - pos.z).setLength(26), up: new T.Vector3(0, 1, 0), yaw: 0, yr: 0, q: new T.Quaternion(), pq: new T.Quaternion(), ppos: pos.clone(), ang: Math.random() * 6.28, dirn: Math.random() < 0.5 ? 1 : -1,
+    var h = H.h = { g: g, cone: new T.Mesh(K.cone, K.M.cone), pos: pos, vel: new T.Vector3(p.pos.x - pos.x, 0, p.pos.z - pos.z).setLength(30), ac: new T.Vector3(), up: new T.Vector3(0, 1, 0), yaw: 0, yr: 0, q: new T.Quaternion(), pq: new T.Quaternion(), ppos: pos.clone(), ang: Math.random() * 6.28, dirn: Math.random() < 0.5 ? 1 : -1,
       hp: TN.hp, maxHp: TN.hp, state: 'in', t: 0, T: rnd(0, 9), fireT: 3.4, burst: 0, tell: 0, flipT: 6, runT: rnd.apply(null, TN.pace.time), rot: 0, rev: 42, kick: 0 };
     h.yaw = Math.atan2(h.vel.x, h.vel.z); attitude(h); h.pq.copy(h.q); g.position.copy(pos); g.quaternion.copy(h.q); RP.R.scene.add(g); RP.R.scene.add(h.cone); h.cone.visible = false;
     h.pilot = RP.Chars.spawn('marksman'); h.man = RP.Chars.spawn('elite'); h.gun = RP.Weapons.model('mauler'); h.man.hold(h.gun); h.manHp = TN.gunner * RP.diff().hp;
@@ -168,10 +168,13 @@
   // to _to, which itself moves at _tv. k: how keenly; most: the hardest it leans (m/s²)
   function fly(h, dt, k, most, over) {
     var here = floorAt(h.pos.x, h.pos.z), f = Math.max(here, floorAt(_to.x, _to.z)); for (var i = 1; i < 5; i++) f = Math.max(f, floorAt(h.pos.x + h.vel.x * i * 0.6, h.pos.z + h.vel.z * i * 0.6)); f += over; if (_to.y < f) _to.y = f;
-    var up = 1.5 * (_to.y - h.pos.y) + 2.2 * (_tv.y - h.vel.y); _ac.subVectors(_to, h.pos).multiplyScalar(k * k).addScaledVector(_tv.sub(h.vel), 1.8 * k); _ac.y = up; var l = Math.hypot(_ac.x, _ac.z); if (l > most) { _ac.x *= most / l; _ac.z *= most / l; } _ac.y = M.clamp(_ac.y, -7, 16);
-    h.vel.addScaledVector(_ac, dt); l = Math.hypot(h.vel.x, h.vel.z); if (l > 52) { h.vel.x *= 52 / l; h.vel.z *= 52 / l; } h.vel.y = M.clamp(h.vel.y, -11, 17); h.pos.addScaledVector(h.vel, dt); if (h.pos.y < here + 5) { h.pos.y = M.approach(h.pos.y, here + 5, 14, dt); h.vel.y = Math.max(h.vel.y, 3); }
+    // (as fast towards it as it can still stop in time, so it never sails past)
+    var ex = _to.x - h.pos.x, ez = _to.z - h.pos.z, d = Math.hypot(ex, ez) || 0.01, go = Math.min(k * d, Math.sqrt(1.3 * most * d), 46) / d;
+    _ac.set((_tv.x + ex * go - h.vel.x) * k * 4, 0, (_tv.z + ez * go - h.vel.z) * k * 4); var l = Math.hypot(_ac.x, _ac.z); if (l > most) { _ac.x *= most / l; _ac.z *= most / l; }
+    _ac.y = M.clamp(1.5 * (_to.y - h.pos.y) + 2.2 * (_tv.y - h.vel.y), -7, 16); _ac.lerpVectors(h.ac, _ac, 1 - Math.exp(-dt * 5)); h.ac.copy(_ac);
+    h.vel.addScaledVector(_ac, dt); l = Math.hypot(h.vel.x, h.vel.z); if (l > 58) { h.vel.x *= 58 / l; h.vel.z *= 58 / l; } h.vel.y = M.clamp(h.vel.y, -11, 17); h.pos.addScaledVector(h.vel, dt); if (h.pos.y < here + 5) { h.pos.y = M.approach(h.pos.y, here + 5, 14, dt); h.vel.y = Math.max(h.vel.y, 3); }
     // it hangs from its rotor: the rotor points where the push has to come from (and into the wind of its own speed)
-    _u.set(_ac.x + h.vel.x * 0.055, 9.8 + _ac.y * 0.4, _ac.z + h.vel.z * 0.055).normalize(); h.up.lerp(_u, 1 - Math.exp(-dt * 3)).normalize();
+    _u.set(_ac.x + h.vel.x * 0.055, 9.8 + _ac.y * 0.4, _ac.z + h.vel.z * 0.055).normalize(); h.up.lerp(_u, 1 - Math.exp(-dt * 5)).normalize();
   }
   function turn(h, want, dt) { h.yr = M.damp(h.yr, M.clamp(M.wrap(want - h.yaw) * 1.9, -1.7, 1.7), 4, dt); h.yaw = M.wrap(h.yaw + h.yr * dt); }
   function toYou(h, p) { return Math.atan2(p.pos.x - h.pos.x, p.pos.z - h.pos.z); }
@@ -179,9 +182,9 @@
   // beside the car, over the sea, a little ahead of it
   function pace(h, p, u, dt) {
     var R = RP.Pursuit.road(), P = TN.pace, s = u.s + u.dir * wave(h, P.ahead, 0.31, 0), t = under(u.s), v = u.v; if (t) { s = u.dir > 0 ? t[1] + 26 : t[0] - 26; v = 0; }
-    s = M.clamp(s, R.s0 + 5, R.s1 - 5); R.at(s, wave(h, P.out, 0.43, 1.7), _o); _to.set(_o.x, _o.y + wave(h, P.up, 0.57, 4), _o.z); _tv.set(Math.sin(_o.h) * v, 0, Math.cos(_o.h) * v); fly(h, dt, 0.75, 8, 8);
-    var on = Math.atan2(h.vel.x, h.vel.z), want = toYou(h, p) - Math.PI / 2, sp = Math.hypot(h.vel.x, h.vel.z); turn(h, sp > 9 ? on + M.clamp(M.wrap(want - on), -0.95, 0.95) : want, dt);   // (its door towards you, as far as it can fly crabwise)
-    if (!t) h.runT -= dt; if (h.runT <= 0 && clearRoad(u)) { h.state = 'run'; h.t = 0; h.run = { ph: 0, t: 0, d: TN.run.from, n: 0, shot: 0 }; h.burst = h.tell = 0; RP.emit('sub', 'Radio: Air unit, lining up on the road. Stand clear!', 3); }
+    s = M.clamp(s, R.s0 + 5, R.s1 - 5); R.at(s, wave(h, P.out, 0.43, 1.7), _o); _to.set(_o.x, _o.y + wave(h, P.up, 0.57, 4), _o.z); _tv.set(Math.sin(_o.h) * v, 0, Math.cos(_o.h) * v); fly(h, dt, 0.8, 9, 8);
+    var on = Math.atan2(h.vel.x, h.vel.z), want = toYou(h, p) - Math.PI / 2, sp = Math.hypot(h.vel.x, h.vel.z); turn(h, sp > 9 ? on + M.clamp(M.wrap(want - on), -0.7, 0.7) : want, dt);   // (its door towards you, as far as it can fly crabwise)
+    if (!t && h.state === 'pace') h.runT -= dt; if (h.runT <= 0 && clearRoad(u)) { h.state = 'run'; h.t = 0; h.run = { ph: 0, t: 0, d: TN.run.from, n: 0, shot: 0 }; h.burst = h.tell = 0; RP.emit('sub', 'Radio: Air unit, lining up on the road. Stand clear!', 3); }
   }
   // is there open road enough ahead of you for a gun run: no tunnel, no hairpins, not the end of it?
   function clearRoad(u) {
@@ -189,22 +192,21 @@
     for (var d = 0; d <= 200; d += 20) { var s = u.s + u.dir * d; if (s < R.s0 + 10 || s > Math.min(R.s1, 1440) || under(s)) return false; R.at(s, 0, _o); if (h0 == null) h0 = _o.h; else if (Math.abs(M.wrap(_o.h - h0)) > 1.25) return false; }
     return true;
   }
-  var _mz = new T.Vector3(), _d = new T.Vector3();
+  var _mz = new T.Vector3(), _d = new T.Vector3(), _w = {};
   function run(h, p, u, dt) {
     var R = RP.Pursuit.road(), r = h.run, Q = TN.run; r.t += dt;
     if (r.ph === 2 || under(u.s + u.dir * 20)) {   // breaking off, out over the sea
-      if (r.ph < 2) { r.ph = 2; r.t = 0; } R.at(M.clamp(u.s + u.dir * 20, R.s0 + 5, R.s1 - 5), 62, _o); _to.set(_o.x, _o.y + 24, _o.z); _tv.set(Math.sin(_o.h) * u.v, 0, Math.cos(_o.h) * u.v); fly(h, dt, 0.8, 9, 10); turn(h, Math.atan2(h.vel.x, h.vel.z), dt);
-      if (r.t > 2.6) { h.state = 'pace'; h.runT = rnd.apply(null, TN.pace.time); h.fireT = 1.6; } return;
+      if (r.ph < 2) { r.ph = 2; r.t = 0; } R.at(M.clamp(u.s + u.dir * 20, R.s0 + 5, R.s1 - 5), 46, _o); _to.set(_o.x, _o.y + 19, _o.z); _tv.set(Math.sin(_o.h) * u.v, 0, Math.cos(_o.h) * u.v); fly(h, dt, 0.8, 9, 10); turn(h, Math.atan2(h.vel.x, h.vel.z), dt);
+      if (r.t > 2.2) { h.state = 'pace'; h.runT = rnd.apply(null, TN.pace.time); h.fireT = 1.6; } return;
     }
     // ahead of you and round to face you, then in over the road while its fire comes down it
-    var far = r.ph ? Math.max(18, 82 - r.t * 17) : 96, n = r.ph ? 4 : 17, up = r.ph ? 15 : 19; R.at(M.clamp(u.s + u.dir * far, R.s0 + 5, R.s1 - 5), n, _o); _to.set(_o.x, _o.y + up, _o.z); _tv.set(Math.sin(_o.h) * u.v, 0, Math.cos(_o.h) * u.v); fly(h, dt, r.ph ? 1 : 0.85, 11, 9); turn(h, toYou(h, p), dt);
-    if (!r.ph) { var ahead = u.dir * (RP.Pursuit.road().where(h.pos, null, {}).s - u.s); if (ahead > 55 && Math.abs(M.wrap(toYou(h, p) - h.yaw)) < 0.5) { r.ph = 1; r.t = 0; r.n = u.n; r.d = Q.from; } else if (r.t > 7) { r.ph = 2; r.t = 0; } return; }
+    var far = r.ph ? Math.max(12, 62 - r.t * 13) : 70, n = r.ph ? 5 : 14, up = r.ph ? 11.5 : 13; R.at(M.clamp(u.s + u.dir * far, R.s0 + 5, R.s1 - 5), n, _o); _to.set(_o.x, _o.y + up, _o.z); _tv.set(Math.sin(_o.h) * u.v, 0, Math.cos(_o.h) * u.v); fly(h, dt, r.ph ? 1 : 0.85, 11, 9); turn(h, toYou(h, p), dt);
+    if (!r.ph) { var ahead = u.dir * (RP.Pursuit.road().where(h.pos, null, _w).s - u.s); if (ahead > 50 && Math.abs(M.wrap(toYou(h, p) - h.yaw)) < 0.5) { r.ph = 1; r.t = 0; r.n = u.n; r.d = Q.from; } else if (r.t > 7) { r.ph = 2; r.t = 0; } return; }
     r.d -= (r.d > 11 ? Q.fast : Q.slow) * dt; if (r.d > 2) r.n = M.approach(r.n, u.n, Q.follow, dt); if (r.d < -5) { r.ph = 2; r.t = 0; return; }
     r.shot -= dt; while (r.shot <= 0) {
       r.shot += Q.gap; R.at(u.s + u.dir * (r.d + rnd(-1.2, 1.2)), r.n + rnd(-0.45, 0.45), _o); _mz.set(-0.66, -0.92, 2.05).applyQuaternion(h.q).add(h.pos); _d.set(_o.x, _o.y + 0.05, _o.z).sub(_mz).normalize();
-      RP.Combat.fire(h.ent, _mz.clone(), _d.clone(), NOSE, { spread: 0.25 * hard(), muzzle: _mz.clone() }); RP.FX.muzzle(_mz, _d, true); if (!(h.sndT > RP.G.time)) { h.sndT = RP.G.time + 0.07; RP.Audio.shot('mg', _mz.clone(), { by: h }); }
+      RP.Combat.fire(h.ent, _mz.clone(), _d.clone(), NOSE, { spread: 0.25 * hard(), muzzle: _mz.clone() }); RP.FX.muzzle(_mz, _d, 2); RP.FX.strafe(_o.x, _o.y, _o.z); if (!(h.sndT > RP.G.time)) { h.sndT = RP.G.time + 0.07; RP.Audio.shot('mg', _mz.clone(), { by: h }); }
     }
-    if (RP.Alert.seen) RP.Alert.seen(p.pos);
   }
   function orbit(h, p, dt) {
     var O = TN.orbit; h.flipT -= dt; if (h.flipT <= 0) { h.flipT = rnd(8, 15); h.dirn *= -1; } h.ang += h.dirn * O.turn * dt;
@@ -220,6 +222,8 @@
     if (h.state !== 'out' && (!AL.enabled || AL.level < 3 || !p.alive)) { h.state = 'out'; h.t = 0; h.burst = h.tell = 0; RP.emit('sub', 'Radio: Air unit breaking off.', 3); }
     if (h.state === 'out') { _to.set(h.pos.x + 60, h.pos.y + 14, h.pos.z + 160); _tv.set(8, 2, 30); fly(h, dt, 0.5, 6, 14); turn(h, Math.atan2(h.vel.x, h.vel.z), dt); attitude(h); if (h.t > 14) H.clear(false); return; }
     var u = road(p);
+    // while it flies beside the road it has its eyes on you, and tells the others
+    if (u && (h.eyeT = (h.eyeT || 0) - dt) <= 0) { h.eyeT = 0.4; if (!under(u.s) && h.pos.distanceToSquared(p.pos) < 19600 && W.los(h.pos.x, h.pos.y - 1.5, h.pos.z, p.pos.x, p.pos.y + 1.4, p.pos.z)) RP.Alert.seen(p.pos); }
     if (h.state === 'run' && u) run(h, p, u, dt);
     else {
       if (u) pace(h, p, u, dt); else orbit(h, p, dt);

@@ -323,8 +323,15 @@
     n = Math.round((n || 10) * R.q.particles);
     for (var i = 0; i < n; i++) {
       var sp = rnd(3, 9);
-      emit(F.add, { x: x, y: y, z: z, vx: nx * sp + rnd(-3, 3), vy: ny * sp + rnd(-1, 4), vz: nz * sp + rnd(-3, 3), max: rnd(0.12, 0.35), size0: 0.03, size1: 0.008, r: 7, g: 4, b: 1.3, a0: 1, a1: 0.3, grav: 9.8, drag: 1, stretch: 5, align: true });
+      emit(F.add, { x: x, y: y, z: z, vx: nx * sp + rnd(-3, 3), vy: ny * sp + rnd(-1, 4), vz: nz * sp + rnd(-3, 3), max: rnd(0.12, 0.35), size0: 0.014, size1: 0.005, r: 8, g: 4.6, b: 1.5, a0: 1, a1: 0.3, grav: 9.8, drag: 1, stretch: rnd(6, 12), align: true });
     }
+  };
+  // a heavy round striking the road: a jet of dust as tall as a man, a ring along the ground, a few sparks
+  F.strafe = function (x, y, z) {
+    if (RP.W.ground(x, z, y + 1).y < RP.W.water - 0.2) return F.splash(x, RP.W.water, z, 1.3);
+    for (var i = 0; i < 3 * R.q.particles; i++) emit(F.alpha, { x: x, y: y + 0.2, z: z, vx: rnd(-0.8, 0.8), vy: rnd(5, 11), vz: rnd(-0.8, 0.8), max: rnd(0.35, 0.6), size0: rnd(0.2, 0.3), size1: rnd(0.6, 1), r: 0.74, g: 0.68, b: 0.58, a0: 0.7, a1: 0, drag: 6, grow: 0.12, stretch: 2.6, align: true, tile: 2, soft: y });
+    for (i = 0; i < 2 * R.q.particles; i++) emit(F.alpha, { x: x + rnd(-0.2, 0.2), y: y + rnd(0.3, 0.9), z: z + rnd(-0.2, 0.2), vx: rnd(-0.4, 0.4), vy: rnd(0.3, 1.2), vz: rnd(-0.4, 0.4), max: rnd(0.8, 1.5), size0: 0.5, size1: rnd(1.8, 2.8), r: 0.7, g: 0.65, b: 0.56, a0: 0.34, a1: 0, grow: 0.25, tile: 2, spin: rnd(-0.6, 0.6), soft: y });
+    F.sparks(x, y + 0.05, z, 0, 0.7, 0, 4);
   };
   F.chunks = function (x, y, z, nx, ny, nz, colHex, n) {
     var c = RP.col(colHex); n = Math.round((n || 6) * R.q.particles);
@@ -393,7 +400,7 @@
   // a shot's flash at the muzzle: a ragged star that lasts two frames, a jet along the barrel, a few sparks thrown
   // forward, grey smoke that drifts off, and a 50 ms light on whatever is near
   F.muzzle = function (pos, dir, big) {
-    var s = (big ? 0.6 : 0.36) * rnd(0.85, 1.2), q = R.q.particles;
+    var s = (big === 2 ? 1.5 : big ? 0.6 : 0.36) * rnd(0.85, 1.2), q = R.q.particles;   // (2: a gun on a machine, seen from far off)
     if (pos.distanceToSquared(R.camera.position) < 1.44) s *= 0.42;   // seen from behind the sights (first person), a flash that size would fill the view
     emit(F.add, { x: pos.x + dir.x * 0.06, y: pos.y + dir.y * 0.06, z: pos.z + dir.z * 0.06, vx: dir.x * 2, vy: dir.y * 2, vz: dir.z * 2, max: 0.045, size0: s, size1: s * 1.3, r: 7.5, g: 4.6, b: 1.8, a0: 1, a1: 0.2, tile: 1 });
     emit(F.add, { x: pos.x + dir.x * 0.2, y: pos.y + dir.y * 0.2, z: pos.z + dir.z * 0.2, vx: dir.x * 5, vy: dir.y * 5, vz: dir.z * 5, max: 0.04, size0: s * 0.42, size1: s * 0.3, r: 7, g: 3.6, b: 1.1, a0: 0.95, a1: 0, stretch: 3.2, align: true });
