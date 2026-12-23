@@ -92,7 +92,7 @@
     var k = en; if (vars) for (var v in vars) k += '\u0001' + vars[v];
     var s = made.get(k); if (s !== undefined) return s;
     var L = window.BackRoomLang; s = L ? L.t(en, vars) : en.replace(/\{(\w+)\}/g, function (m, n) { return vars && vars[n] != null ? vars[n] : m; });
-    if (made.size > 800) made.clear(); made.set(k, s); return s;
+    if (TL.test && L && L.get() !== 'en' && s === en && /[a-z]{3}/.test(en)) (TL.missing = TL.missing || {})[en] = 1; if (made.size > 800) made.clear(); made.set(k, s); return s;
   };
   document.addEventListener('backroom:lang', function () { made.clear(); TL.emit('lang'); });
 

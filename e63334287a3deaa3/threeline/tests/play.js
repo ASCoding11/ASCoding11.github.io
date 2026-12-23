@@ -7,7 +7,7 @@ const {chromium}=require('playwright');(async()=>{const [,,qs,out,w,h,scr]=proce
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required','--mute-audio']});
 const ctx=await b.newContext({viewport:{width:+w,height:+h},...(steps.ctx||{})});const p=await ctx.newPage();let n=0;
 p.on('console',m=>{const t=m.text();if(/GL Driver Message|experimental SIMD|Failed to load resource.*(fonts|404)/.test(t))return;if(n++<30)console.log('[c]',t.slice(0,900));});p.on('pageerror',e=>{if(n++<30)console.log('[e]',(e.stack||e.message).slice(0,900));});p.on('requestfailed',r=>{if(!/fonts\.g/.test(r.url()))console.log('[rf]',r.url().slice(-90));});p.on('response',r=>{if(r.status()>=400)console.log('[http]',r.status(),r.url().slice(-90));});
-await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+if(process.env.ES)await p.addInitScript(()=>localStorage.setItem('lang:v1','es'));await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
 await p.goto(`http://127.0.0.1:${process.env.PORT||8000}/e63334287a3deaa3/${process.env.GAME||'threeline'}/?test&`+qs,{waitUntil:'load'});
 if(!/noch/.test(qs))await p.waitForFunction('window.TL&&TL.G&&TL.G.running||window.__tl&&__tl.err',null,{timeout:120000}).catch(e=>console.log('timeout waiting to run'));
 console.log('ready',((Date.now()-t0)/1000).toFixed(1)+'s');
