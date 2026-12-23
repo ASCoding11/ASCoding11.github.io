@@ -56,5 +56,5 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Brandt Overlook Cab': 'Taxi Brandt Overlook',
   'Brandt Overlook Patrol': 'Patrulla Brandt Overlook',
   'City Bus': 'Autobús urbano',
-  'Bastion armoured van': 'Furgón blindado Bastion'
+  'Bastion armored van': 'Furgón blindado Bastion'
 });

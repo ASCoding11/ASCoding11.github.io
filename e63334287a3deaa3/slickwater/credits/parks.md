@@ -18,4 +18,6 @@ our own shape on the old shed's place, not the artwork that stands there; so is 
 
 Belvedere Castle stands on its true outline, but its walls, tower and roofs are our own simple drawing of it. The signs on the obelisk are marks of ours, not its writing.
 
+The ferry terminal on Pier 11 is our own steel and glass shed on the place of the real one.
+
 No picture, map or 3D data of Google was used.

@@ -94,7 +94,7 @@
       { id: 'fight', text: 'Reach the subway stairs', at: function () { return K.curb(SUBWAY); }, checkpoint: true,
         enter: function (mm) {
           mm.way = mm.way || 'front'; out(mm); var c = K.curb(B), n = mm.way === 'front' ? 6 : mm.way === 'back' ? 4 : 3, e = K.curb(SUBWAY), other = K.who() === 'mara' ? 'jonah' : 'mara'; if (mm.retry) K.be('mara', sp('street', 4, 5)); other = K.who() === 'mara' ? 'jonah' : 'mara';
-          K.person(mm, other, sp('street2', 2, 6)); for (var i = 0; i < n; i++) { var k = 0.3 + 0.55 * i / n; K.guard(mm, 'st' + i, { x: c.x + (e.x - c.x) * k + (i % 2 ? 3 : -3), z: c.z + (e.z - c.z) * k + (i % 3 - 1) * 2, yaw: c.yaw }, { type: i % 3 === 2 ? 'enforcer' : 'sentry' }); }
+          K.person(mm, other, sp('street2', 2, 6)); for (var i = 0; i < n; i++) { var k = 0.3 + 0.55 * i / n; K.guard(mm, 'st' + i, K.spot('', { x: c.x + (e.x - c.x) * k, z: c.z + (e.z - c.z) * k }, (i % 3 - 1) * 2, i % 2 ? 4.4 : 2.6), { type: i % 3 === 2 ? 'enforcer' : 'sentry' }); }
           K.both(mm, true); K.say(mm, 'fight1'); if (mm.way === 'front') K.wanted({ level: 1 });
         },
         check: function (mm, dt) {
@@ -105,7 +105,7 @@
       { id: 'throw', text: 'Drive', at: null, checkpoint: true,
         enter: function (mm) {
           K.both(mm, false); T.hush(); out(mm); K.wantedOff(); var v = wheels(mm); if (mm.retry) K.put(v, K.curb(SUBWAY)); K.be('jonah'); K.sit(v); T.as.jonah = null; delete T.as.jonah;
-          K.person(mm, 'mara', K.by(v.pos, -9, 7)); [0, 1, 2].forEach(function (i) { K.guard(mm, 'cut' + i, K.by(v.pos, -14 - i * 2, 10 + i * 3)); }); K.say(mm, 'throw');
+          K.person(mm, 'mara', K.spot('', SUBWAY, -9, 3.4)); [0, 1, 2].forEach(function (i) { K.guard(mm, 'cut' + i, K.spot('', SUBWAY, -15 - i * 3, 3 + i * 0.7)); }); K.say(mm, 'throw');
         },
         check: function (mm) { return mm.said.throw || K.to(K.curb(SUBWAY)) > 60; } },
 

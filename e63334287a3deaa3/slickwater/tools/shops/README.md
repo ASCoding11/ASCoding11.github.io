@@ -25,6 +25,8 @@ Curry Row (E 6th St, south side): the records of today have few Indian restauran
 
 Chinatown: a Korean restaurant of the records becomes a Chinese one, and names in Hangul hang only in Koreatown (`own` in the list's head: names one flight up that belong to one neighbourhood).
 
+The garment blocks (W 35th to 39th St): three in four of the clothes, gift and book shops of the records become fabric, trimmings or wholesale (`CLOTH`), and lofts without a known shop get such fronts too.
+
 Sidewalk cafes: `assets/streets/dining.json` (made by `tools/streets/dining.py`; without it `<work>/streets/dining.json`) says where the City has licensed tables. The place to eat nearest to
 each comes first on its front, and where the records know none within 7 m, a restaurant is put there. `js/city/shops.js` (`seats`) then stands tables there and nowhere else; without `RP.Dining` it throws dice as before.
 `js/city/shopfront.js` gives them back their shops and `js/city/shops.js` draws the glass between the columns.

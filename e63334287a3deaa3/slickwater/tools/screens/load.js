@@ -1,7 +1,7 @@
 // What the loading bar needs to know: how much is fetched before the city is laid out, for each quality, sent the way the site sends it
 // (text packed, the rest as it is), and whether the bar tells the truth on a slow line.
 //   node tools/screens/load.js [quality,quality] [Mbit/s] [WxH] [touch]     node tools/screens/load.js low,medium,high      node tools/screens/load.js medium 8
-// Put the KB into KB in index.html (a few per cent less: the bar jumps the rest). Needs Playwright.
+// Put the KB into kb in index.html (a few per cent less: the bar jumps the rest). Needs Playwright.
 const { chromium } = require('playwright'), http = require('http'), zlib = require('zlib'), fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '../../../..'), mem = {};
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => {

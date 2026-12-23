@@ -97,7 +97,7 @@
     detail: function (k) {
       // relief: pyramids stamped into the lower panels, where one can see them
       E.front(k, 'n', 1126, 268.95); for (var i = 0; i < 6; i++) for (var j = 0; j < 14; j++) { var x = -36 + j * 5.55, y = 19 + i * 3.66; k.poly([[x - 0.42, y - 0.42, 0.02], [x + 0.42, y - 0.42, 0.02], [x, y, 0.3]], 'socP'); k.poly([[x + 0.42, y - 0.42, 0.02], [x + 0.42, y + 0.42, 0.02], [x, y, 0.3]], 'socP'); k.poly([[x + 0.42, y + 0.42, 0.02], [x - 0.42, y + 0.42, 0.02], [x, y, 0.3]], 'socP'); k.poly([[x - 0.42, y + 0.42, 0.02], [x - 0.42, y - 0.42, 0.02], [x, y, 0.3]], 'socP'); }
-      E.front(k, 'n', 1126, 253); E.pane(k, -9.8, 9.8, 0.1, 9.6, 0.2, 'lobby'); k.poly([[-9.6, 6.6, 0.1], [9.6, 6.6, 0.1], [9.6, 6, 5], [-9.6, 6, 5]], 'chrome', { n: [0, 1, 0] }); k.poly([[-9.6, 6.55, 0.1], [9.6, 6.55, 0.1], [9.6, 5.95, 5], [-9.6, 5.95, 5]], 'glow', { n: [0, -1, 0] }); k.box(0, 5, 19.2, 0.12, 5.7, 6.4, 'chrome', { plain: true }); E.doors(k, 0, 10, 3.2, 'glassDoor', 0.26); E.shopDraw(k, 'socony', 'socP', true);
+      E.front(k, 'n', 1126, 253); E.pane(k, -9.8, 9.8, 0.1, 9.6, 0.55, 'lobby'); [-9.8, 9.8].forEach(function (x) { k.box(x, 0.3, 0.3, 0.6, 0, 9.6, 'chrome', { plain: true }); }); k.poly([[-9.6, 6.6, 0.1], [9.6, 6.6, 0.1], [9.6, 6, 5], [-9.6, 6, 5]], 'chrome', { n: [0, 1, 0] }); k.poly([[-9.6, 6.55, 0.1], [9.6, 6.55, 0.1], [9.6, 5.95, 5], [-9.6, 5.95, 5]], 'glow', { n: [0, -1, 0] }); k.box(0, 5, 19.2, 0.12, 5.7, 6.4, 'chrome', { plain: true }); E.doors(k, 0, 10, 3.2, 'glassDoor', 0.61); E.shopDraw(k, 'socony', 'socP', true);
     }
   });
 
