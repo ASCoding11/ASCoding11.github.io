@@ -231,6 +231,10 @@
 .job.open { box-shadow: inset 5px 0 0 var(--sw-accent); } .job.done { box-shadow: inset 5px 0 0 var(--sw-ok); } .job.locked { opacity: .62; } .job.now { background: rgba(var(--sw-accent-rgb), .2); }
 .job-t b, .gar-it b { display: block; font-family: var(--f-head); font-weight: 400; letter-spacing: .02em; }
 .job-t span { color: var(--paper-2); }
+.job-m, .res-m { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; margin-top: 3px; font-size: var(--fs); } .job-m[hidden], .res-m[hidden] { display: none; }
+.medal { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; } .job-t .medal span, .medal span { color: var(--sw-paper); } .med-n { color: var(--paper-2); }
+.medal i { width: 19px; height: 19px; line-height: 19px; text-align: center; font-style: normal; font-family: var(--f-head); font-size: 12px; color: var(--sw-ink); }
+.medal.m3 i { background: var(--sw-carE); clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); } .medal.m2 i { background: var(--sw-wallC); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } .medal.m1 i { background: var(--sw-wallD); border-radius: 50%; }
 .job-go { display: flex; gap: 8px; flex: none; } .job-note.hot { margin: 0 0 4px !important; }
 .btn.small { width: auto; flex: none; } .btn.small .face { min-height: 48px; font-size: 14px; padding: 0 14px; }
 .panel .job-note, .panel .gar-note { font-size: var(--fs); margin: 4px 0 0; } .panel .gar-note { margin: 0 0 14px; }
