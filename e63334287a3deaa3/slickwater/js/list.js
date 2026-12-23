@@ -25,7 +25,7 @@
 
     cars: 'cars vehicles parked boats helis es/cars',
 
-    action: 'gunmodels weapons items fx scars combat shore player camera ai switch es/action',
+    action: 'gunmodels weapons items fx scars combat shore inside player camera ai switch es/action',
 
     life: 'traffic peds police events es/life',
 
