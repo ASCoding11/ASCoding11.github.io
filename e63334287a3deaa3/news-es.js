@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: friendlier garden gloves": "Leaf Sweep: guantes de jardín más simpáticos",
+    "Leaf Sweep": "Leaf Sweep",
+    "Your hands now wear padded cream gloves with green fingertips, red cuffs and a leaf sewn on the back, with every tool.": "Ahora llevas guantes acolchados de color crema con las puntas verdes, puños rojos y una hoja cosida en el dorso, con todas las herramientas.",
+    "Slipstream: a new view on every track": "Slipstream: nuevas vistas en cada circuito",
+    "New scenery everywhere!": "¡Paisajes nuevos en todos!",
+    "Slipstream": "Slipstream",
+    "Race past neon hotels in Las Vegas, yachts in Monaco, windmills in Zandvoort and snowy peaks in Spielberg.": "Corre junto a hoteles de neón en Las Vegas, yates en Mónaco, molinos en Zandvoort y picos nevados en Spielberg.",
+    "Long straights now lead your eye to something: a tower, a castle, a big wheel or an island.": "Las rectas largas ahora apuntan a algo que mirar: una torre, un castillo, una noria o una isla.",
+    "Bigger grandstands with cheering fans, team garages, footbridges, hot-air balloons and boats on the water.": "Tribunas más grandes con público que anima, boxes de los equipos, pasarelas, globos y barcos en el agua.",
+    "Same tracks and same cars, so your lap times and ghosts still count.": "Los mismos circuitos y los mismos coches: tus tiempos y tus fantasmas siguen valiendo.",
+    "Every track has its own place around it now: city skylines, snowy mountains or a red canyon, with landmarks to spot as you race.": "Ahora cada circuito tiene su propio lugar alrededor: ciudades, montañas nevadas o un cañón rojo, con monumentos que ver mientras corres.",
     "Bed Battles: knockouts, arrows and footsteps feel finished": "Bed Battles: noqueos, flechas y pasos bien acabados",
     "Bed Battles": "Bed Battles",
     "Knocked-out players now fall over and go up in a puff instead of vanishing.": "Los jugadores noqueados ahora caen y desaparecen en una nube en vez de esfumarse.",
