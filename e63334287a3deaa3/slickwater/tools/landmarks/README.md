@@ -12,4 +12,4 @@ They need Python 3 with `numpy` and `shapely`.
 - `under.py` what lies under each East River bridge, metre by metre: land, water or no data (where its towers and piers can stand)
 - `onroad.py` which of the City's buildings stand through a bridge's or viaduct's deck (they are cut in `js/city/bridges.js`)
 
-Checks in the real game: `node tests/play.js tests/landmarks-check.js` (built, budget, walking over the Brooklyn Bridge) and `node tests/play.js tests/landmarks-drive.js` (a car over every bridge, the ramps round Grand Central).
+Checks in the real game: `node tests/play.js tests/landmarks-check.js` (built, budget, walking over the Brooklyn Bridge), `node tests/play.js tests/landmarks-solid.js` (walls you could walk through) and `node tests/play.js tests/landmarks-drive.js` (a car over every bridge, the ramps round Grand Central).

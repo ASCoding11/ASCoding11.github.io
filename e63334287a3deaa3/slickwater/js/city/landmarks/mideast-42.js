@@ -63,7 +63,7 @@
 
   // ------------------------------------------------------------------ Graybar Building (1927): Lexington Avenue's back door to Grand Central, with rats on the canopy's struts
   L.add('graybar', {
-    x: 997, z: 107, near: 170, high: 40, cut: [[1008.2, 112, 3]],
+    x: 997, z: 107, near: 170, local: true, cut: [[1008.2, 112, 3]],
     shell: function (k) { var T = D.graybar; E.stack(k, T, function (a, b) { return a < 1 ? ['baseL', { b: 7 }] : a > 118 ? null : 'brB'; }, { par: 'brLP' }); E.solid(k, T, 90); },
     detail: function (k) {
       E.front(k, 'e', 1038.6, 107.3); [-9.5, 0, 9.5].forEach(function (x, j) { k.face(x - 4.6, 0, x + 4.6, 0, 0, [0, 0, 9.2, 0, 9.2, 11, 0, 11], [[1.6, 0, 7.6, 0, 7.6, 8.4, 1.6, 8.4]], 'brLP', { off: 0.9, deep: 0, noFoot: true }); E.pane(k, x - 3, x + 3, 3.8, 8.4, 0.08, 'walGr'); E.doors(k, x, 6, 3.6, 'door', 0.1); E.canopy(k, x, 6.6, 3, 4.6, 'darkmetal', { t: 0.4 });
@@ -91,7 +91,7 @@
     shell: function (k) {
       var T = D.dailyNews; E.stack(k, T, function (a, b) { return a < 1 ? null : a > 139 ? 'dnP' : ['dn', { t: 0.4 }]; }, { par: 'dnP', ph: 0.5 }); var P = L.wound(T[0][2]);
       k.prism(P, 0, 13.7, 'dn', { b: 5.2, each: function (i, x0, z0, x1, z1) { return z0 < 254.5 && z1 < 254.5 && Math.min(x0, x1) < 1336 ? false : null; } }); k.cap(P, 13.7, 'gravel'); E.front(k, 'n', 1350.4, 253.5); k.face(-44.5, 0, 44.5, 0, 0, [0, 0, 89, 0, 89, 13.7, 0, 13.7], [[70.5, 0, 79.5, 0, 79.5, 6.4, 70.5, 6.4]], 'dnP', { deep: 0.1, noFoot: true, win: false });
-      k.at(); E.solid(k, T.slice(1), 130); k.solid(1343.5, 288.5, 62.4 / 2 + 6, 24, 0, 13.7); k.solid(1310.4, 260, 4.3, 7, 0, 13.7); k.solid(1329, 260, 4.8, 7, 0, 13.7); k.solid(1365, 259, 30, 6.4, 0, 13.7);
+      k.at(); E.solid(k, T.slice(1), 130); k.solid(1343.5, 288.5, 62.4 / 2 + 6, 24, 0, 13.7); k.solid(1310.4, 260, 4.3, 7, 0, 13.7); k.solid(1392.6, 288.5, 12.2, 24, 0, 13.7); k.solid(1329, 260, 4.8, 7, 0, 13.7); k.solid(1365, 259, 30, 6.4, 0, 13.7);
     },
     detail: [function (k) {
       // the granite front: rays over a skyline of our own, people hurrying beneath (the carving there is still somebody's)
@@ -111,7 +111,7 @@
   function tudorTop(k, x, z, w, d, y, h) {   // a half-timbered head: steep slate gables, chimneys, stone finials
     k.box(x, z, w, d, y, y + h * 0.5, 'tudP', { plain: true }); k.at(x, z, 0); k.gable(-w / 2, w / 2, -d / 2, d / 2, y + h * 0.5, y + h, 'slate', 'tudP', 0.2); k.at(); [-1, 1].forEach(function (q) { k.box(x + q * w * 0.34, z - d * 0.3, 1.1, 1.7, y, y + h + 1.6, 'tudP', { plain: true }); }); [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(function (c) { k.box(x + c[0] * w / 2, z + c[1] * d / 2, 0.9, 0.9, y - 2, y + h * 0.55, 'limeP', { plain: true }); k.lathe(x + c[0] * w / 2, z + c[1] * d / 2, [[0.65, y + h * 0.55], [0, y + h * 0.55 + 2.2]], 4, 'limeP', { flat: true, turn: PI / 4 }); });
   }
-  function tudor(k, T, top) { E.stack(k, T, function (a, b) { return a < 1 && b > 60 ? 'tud' : a < 1 ? ['tud', { b: 0.5 }] : a > top ? null : 'tud'; }, { par: 'limeP', ph: 1.3, thin: 1 }); k.prism(L.grow(L.wound(T[0][2]), 0.06), 0, 9, 'tudB', { fl: 2 }); k.cornice(L.wound(T[0][2]), 9, [[0, 0], [0.3, 0.15], [0.3, 0.6], [0, 0.8]], 'limeP'); E.solid(k, T, 90); }
+  function tudor(k, T, top) { E.stack(k, T, function (a, b) { return a < 1 && b > 60 ? 'tud' : a < 1 ? ['tud', { b: 0.5 }] : a > top ? null : 'tud'; }, { par: 'limeP', ph: 1.3, thin: 1 }); var F = T[0][1] < 2 ? T[1][2] : T[0][2]; k.prism(L.grow(L.wound(F), 0.06), 0, 9, 'tudB', { fl: 2 }); k.cornice(L.wound(F), 9, [[0, 0], [0.3, 0.15], [0.3, 0.6], [0, 0.8]], 'limeP'); E.solid(k, T, 90); }
   L.add('tudorCity', { x: 1619, z: 361, near: 180, high: 40, cut: [[1621.8, 360.8, 3]], shell: function (k) { tudor(k, D.tudorCity, 80); k.flood = ['#ffdcaa', 0.8, 0.5, 78, 98]; tudorTop(k, 1619.4, 361, 13.5, 19, 80.7, 13); k.box(1624, 343, 4.6, 7, 80.7, 87, 'tudP'); k.box(1624, 379.2, 4.6, 7, 80.7, 87, 'tudP'); k.flood = null; },
     detail: function (k) { [340, 361, 382].forEach(function (z) { E.front(k, 'w', 1604.95, z); k.face(-3.4, 0, 3.4, 0, 0, [0, 0, 6.8, 0, 6.8, 5.4, 3.4, 7.6, 0, 5.4], [k.arch(3.4, 0, 2.6, 2.4, 8, 1.1)], 'limeP', { off: 0.7, deep: 0, noFoot: true }); E.doors(k, 0, 2.6, 3.5, 'bzDoor', 0.1); k.box(-2.4, 0.6, 0.35, 0.35, 2.6, 3.4, 'glow'); k.box(2.4, 0.6, 0.35, 0.35, 2.6, 3.4, 'glow'); }); } });
   L.add('tudor2', { x: 1553, z: 362, near: 180, local: true, cut: [[1553, 362.2, 3]], shell: function (k) { tudor(k, D.tudor2, 200); }, detail: function (k) { E.front(k, 'e', 1581.2, 361); E.canopy(k, 0, 3.6, 4.6, 3.2, 'clothG', { posts: 'brass', t: 0.5 }); E.doors(k, 0, 2.8, 3); } });
@@ -169,7 +169,8 @@
   L.add('unPlaza845', { x: 1608, z: -212, near: 170, high: 80, cut: [[1607.8, -211.4, 3]], shell: function (k) { var P = L.wound(D.unPlaza845[0][2]); k.prism(P, 7, 262, 'u845'); k.cap(P, 262, 'tar'); k.prism(L.grow(P, -0.5), 0, 7, 'lobbyBz', { fl: 1 }); k.cap(P, 7, 'seaP', { down: true }); E.solid(k, [[0, 262, P]]); }, detail: function (k) { E.front(k, 'e', 1620.3, -209.7); E.canopy(k, 0, 9, 7, 4, 'brass', { posts: 'brass' }); E.doors(k, 0, 5, 3, 'door', -0.4); [-14, 14].forEach(function (x) { E.planter(k, x, 3, 12, 2, 0.8, 'blackstone', 'blooms'); }); } });
 
   // ------------------------------------------------------------------ Beekman Tower (1928), River House (1931)
-  L.add('mitchell3', { x: 1677, z: -355, near: 170, high: 40, cut: [[1678.8, -354.6, 3]], shell: function (k) { var T = D.mitchell3; E.stack(k, T, function (a, b) { return a < 1 ? 'baseL' : a > 74 ? 'brOP' : 'brOT'; }, { par: 'brOP' }); k.flood = ['#ffd49a', 1.3, 0.8, 60, 92]; for (var i = 0; i < 8; i++) { var a = PI / 8 + i * PI / 4, x = 1676 + Math.sin(a) * 6, z = -354.6 + Math.cos(a) * 5.4; k.box(x, z, 1.3, 1.3, 63, 87.6, 'brOP', { yaw: a, plain: true }); k.lathe(x, z, [[0.7, 87.6], [0, 89.4]], 4, 'brLP', { flat: true }); } k.lathe(1676, -354.6, [[4.4, 85.8], [4.4, 90.6], [3.2, 91.4], [0, 92]], 8, 'brOP', { flat: true, turn: PI / 8 }); k.flood = null; E.solid(k, T, 80); }, detail: function (k) { E.front(k, 'e', 1703.5, -354); E.canopy(k, 0, 4, 4, 3.4, 'clothK', { posts: 'brass' }); E.doors(k, 0, 3, 3); } });
+  S('brMT', { wall: '#8d7262', sp: '#66534a' }, 'brOT'); S('brMP', { kind: 0 }, 'brMT');
+  L.add('mitchell3', { x: 1677, z: -355, near: 170, high: 40, cut: [[1678.8, -354.6, 3]], shell: function (k) { var T = D.mitchell3; E.stack(k, T, function (a, b) { return a < 1 ? 'baseL' : a > 74 ? 'brMP' : 'brMT'; }, { par: 'brMP' }); k.flood = ['#ffd49a', 1.3, 0.8, 60, 92]; for (var i = 0; i < 8; i++) { var a = PI / 8 + i * PI / 4, x = 1676 + Math.sin(a) * 6, z = -354.6 + Math.cos(a) * 5.4; k.box(x, z, 1.3, 1.3, 63, 87.6, 'brMP', { yaw: a, plain: true }); k.lathe(x, z, [[0.7, 87.6], [0, 89.4]], 4, 'brLP', { flat: true }); } k.lathe(1676, -354.6, [[4.4, 85.8], [4.4, 90.6], [3.2, 91.4], [0, 92]], 8, 'brMP', { flat: true, turn: PI / 8 }); k.flood = null; E.solid(k, T, 80); }, detail: function (k) { E.front(k, 'e', 1703.5, -354); E.canopy(k, 0, 4, 4, 3.4, 'clothK', { posts: 'brass' }); E.doors(k, 0, 3, 3); } });
   L.add('riverHouse', {
     x: 1831, z: -603, near: 180, high: 40, cut: [[1834.4, -601.4, 3]],
     shell: function (k) { var T = D.riverHouse; E.stack(k, T, function (a, b) { return a < 1 ? 'baseL' : 'brG'; }, { par: 'brLP' }); E.solid(k, T, 110); },
