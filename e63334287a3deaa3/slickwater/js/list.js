@@ -130,6 +130,7 @@
       city/landmarks/chelsealofts
       city/landmarks/chelsearest
       city/landmarks/villageblocksdata
+      city/landmarks/villagecolours
       city/landmarks/midwest-blocks
       city/landmarks/midwest7
       city/landmarks/chelsea-lofts
@@ -152,6 +153,7 @@
       city/landmarks/chelsea-own
       city/landmarks/villagesmarks
       city/landmarks/villagesabc
+      city/landmarks/villagesgarden
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
