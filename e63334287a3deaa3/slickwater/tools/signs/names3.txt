@@ -47,7 +47,7 @@ optician|soho vil|Four Eyes Good|SPECTACLES|y|g|black/gold/gold
 clinic|*|Bright Smile Dental Arts|EVENINGS & SATURDAYS|m|b|white/blue/blue
 clinic|*|City Quick Care|WALK-IN MEDICAL|m|c|white/blue/red
 clinic|*|Dr. Feelgood-Enough|FAMILY MEDICINE|m|b|white/green/green
-clinic|*|Park Avenue-ish Dermatology|SKIN|j|p|white/grey/grey
+clinic|*|Good Side Dermatology|SKIN|j|p|white/grey/grey
 clinic|*|Gotham Foot & Ankle|PODIATRY|o|b|blue/white/white
 clinic|*|Back In Line Chiropractic|WALK-INS|m|b|white/purple/purple
 vet|*|Village Tails Vet|ANIMAL CLINIC|r|b|white/green/green

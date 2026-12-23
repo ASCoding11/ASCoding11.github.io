@@ -42,6 +42,12 @@ class Room:
         m = np.eye(4); m[:3, :3] = rot(yaw); m[:3, 3] = (x, y, z); R.M.append(R.M[-1] @ m)
         try: yield R
         finally: R.M.pop()
+    @contextlib.contextmanager
+    def upright(R, z=0, back=False):
+        """stands what is made inside on the wall at z: its (x, z) become (x, height) and its y comes out of the wall, towards -z (back: +z, x mirrored). For round things: poly, lathe, cyl"""
+        m = np.eye(4); m[:3, :3] = [[-1, 0, 0], [0, 0, 1], [0, 1, 0]] if back else [[1, 0, 0], [0, 0, 1], [0, -1, 0]]; m[2, 3] = z; R.M.append(R.M[-1] @ m)
+        try: yield R
+        finally: R.M.pop()
     def _p(R, p): p = np.asarray(p, float); m = R.M[-1]; return p @ m[:3, :3].T + m[:3, 3]
     def _n(R, n): return np.asarray(n, float) @ R.M[-1][:3, :3].T
     def _yaw(R): m = R.M[-1]; return math.atan2(m[0, 2], m[0, 0])
@@ -88,11 +94,12 @@ class Room:
             for a_, b_ in (('s', 't'), ('n', 't'), ('e', 't'), ('w', 't'), ('s', 'e'), ('s', 'w'), ('n', 'e'), ('n', 'w'), ('s', 'b'), ('n', 'b'), ('e', 'b'), ('w', 'b')):
                 if a_ in skip or b_ in skip: continue
                 na, nb = np.array(s_[a_]), np.array(s_[b_]); ax = np.abs(np.cross(na, nb)); m0 = (na + nb) * (X, Y, Z); e = ax * (X, Y, Z); edge(m0 - e, m0 + e, na, nb)
-    def poly(R, pts, y, surf, tint=None, up=True, holes=(), **k):
+    def poly(R, pts, y, surf, tint=None, up=True, holes=(), cut=None, **k):
         """a level polygon (x, z); its light picture covers its bounding box. holes: [(x0, z0, x1, z1)] are cut out"""
         from shapely.geometry import Polygon, box as sbox
         pg = Polygon(pts)
         for h in holes: pg = pg.difference(sbox(*h))
+        if cut is not None: pg = pg.difference(cut)   # (any shapely shape)
         x0, z0, x1, z1 = pg.bounds; m = SURF[surf.replace('out:', '')][0]; s = 1 if up else -1; n = (0, s, 0)
         C = [(x0, y, z1), (x1, y, z1), (x1, y, z0), (x0, y, z0)] if up else [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)]
         f = R.quad(*C, surf, tint, off=(0, 0), **k); f.poly = (pg, (x0, z0, x1, z1), up); return f

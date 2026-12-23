@@ -6,7 +6,11 @@ const WAYS = {
   bow: [30.6, -2313.8, 1.05, 900, r => r.max > 1.7 && r.end < 0.6 && r.d > 40], gapstow: [371.2, -1344.7, Math.PI - 0.6, 520, r => r.max > 2.3 && r.d > 20],
   // (nobody gets into the memorial's pools)
   pool: [424, 5538, 0, 420, r => r.end > 0 && r.d < 10],
-  rock: [-30, -1452, 0, 900, r => r.max > 1.6 && r.d > 15], rink: [283, -1405, 1.57, 700, r => r.d < 32 && r.max < 0.5], bandshell: [262, -2026.5, 1.35, 300, r => r.d < 16]
+  rock: [-30, -1452, 0, 900, r => r.max > 1.6 && r.d > 15], rink: [283, -1405, 1.57, 700, r => r.d < 32 && r.max < 0.5], bandshell: [262, -2026.5, 1.35, 300, r => r.d < 16],
+  // Pier 15: up the stairs to the upper deck; along the ramp and down again; under the decks from end to end
+  pier15: [1488.2, 5883.0, 1.219, 800, r => r.max > 5.9 && r.end > 5.9 && r.d > 45], ramp: [1484.0, 5859.4, 1.219, 1500, r => r.max > 3.3 && r.end < 0.5 && r.d > 90], under: [1495.2, 5869.7, 1.219, 1600, r => r.max < 0.6 && r.d > 100],
+  // up to the garden on the roof; out of a skate bowl; from the shore onto the barge; over the rocks' deck
+  acre: [1234.7, 6340.5, 2.81, 700, r => r.max > 10.2 && r.end > 10.2 && r.d > 30], bowl: [-1283, 1866, 1.57, 420, r => r.max > 1.0 && r.d > 15], barge: [-1366, 1516.5, -1.57, 1080, r => r.end > 0.3 && r.d > 60], tide: [-272, 4777.6, -0.73, 260, r => r.d > 12 && r.end > 0]
 };
 const only = process.env.ONLY ? process.env.ONLY.split(',') : Object.keys(WAYS).concat('line');
 await ev(async () => { await __RP__.start('new'); __RP__.sim(30); if (RP.Run.cur) RP.Run.quit(); });

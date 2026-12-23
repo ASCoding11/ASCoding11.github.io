@@ -13,6 +13,8 @@
   }
   ['Red #a02a20', 'Gold #c08a24', 'Green #22593a', 'Blue #23457a', 'Purple #5a2f66', 'Orange #c05f22', 'Black #1f2022', 'White #d4d1c6', 'Pink #b84a72', 'Yellow #d4a21c', 'Teal #1f6a68'].forEach(function (c) { c = c.split(' '); S('st' + c[0], { kind: 0, tex: 'stucco', wall: c[1], rough: 0.6, grit: 0.45 }); });
   S('leafA', { kind: 0, tex: 'stucco', wall: '#4d7336', rough: 0.9, grit: 0.9 }); S('leafB', { wall: '#6c8d43' }, 'leafA'); S('leafC', { wall: '#3a5f38' }, 'leafA'); S('stPot', { kind: 0, tex: 'stucco', wall: '#8a5038' }); S('stTub', { kind: 0, tex: 'stucco', wall: '#3a3c3d' }); S('stWood', { kind: 0, tex: 'planks', wall: '#8b7352' }); S('stTyre', { kind: 0, tex: 'stucco', wall: '#1b1b1c', rough: 0.95 });
+  // something one can't walk through, in the frame of a front
+  function hard(k, x, z, hx, hz, h) { var m = k.m, c = m[2], s = m[3]; k.solid(m[0] + x * c + z * s, m[1] - x * s + z * c, hx, hz, 0, h, Math.atan2(s, c)); }
   // a sign over a shop: a painted band with its words, an awning under it, neon in the window
   function sign(k, w, words, o) {
     var y = o.y || 3.15, h = o.h || 1.5, t = Math.min(0.62, 0.9 * (w - 0.5) / (words.length * 0.95 * 1.05)), q = o.neon ? Math.min(0.26, (w - 1.4) / (o.neon.length * 0.95)) : 0;
@@ -30,7 +32,7 @@
   function rnd(s) { s = Math.imul(s ^ 0x5bd1e995, 0x27d4eb2d); return function () { s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d); s ^= s >>> 12; return ((s = Math.imul(s, 0x297a2d39)) >>> 0) / 4294967296; }; }
   function blad(k, x, y, z, a, l, up, wd, s) { var c = Math.cos(a), q = Math.sin(a), px = -q * wd, pz = c * wd, m = [x + c * l * 0.5, y + up, z + q * l * 0.5], e = [x + c * l, y + up * 0.35, z + q * l]; [[0, 1], [1, 0]].forEach(function (o) { k.quad(o[0] ? [m[0] + px, m[1], m[2] + pz] : [x, y, z], o[0] ? [x, y, z] : [m[0] + px, m[1], m[2] + pz], o[0] ? [m[0] - px, m[1], m[2] - pz] : e, o[0] ? e : [m[0] - px, m[1], m[2] - pz], s, P0); }); }
   function plant(k, r, x, z, big) {
-    var h = big ? 1.5 + r() * 1.3 : 0.5 + r() * 0.5, p = big ? 0.42 : 0.26, y = 0.12 + p * 1.2, n = big ? 7 : 5, i, s = ['leafA', 'leafB', 'leafC'][r() * 3 | 0]; k.lathe(x, z, [[p * 0.36, 0.12], [p * 0.5, y], [0, y - 0.03]], 6, r() < 0.5 ? 'stPot' : 'stTub', { flat: true });
+    var h = big ? 1.5 + r() * 1.3 : 0.5 + r() * 0.5, p = big ? 0.42 : 0.26, y = 0.12 + p * 1.2, n = big ? 7 : 5, i, s = ['leafA', 'leafB', 'leafC'][r() * 3 | 0]; k.lathe(x, z, [[p * 0.36, 0.12], [p * 0.5, y], [0, y - 0.03]], 6, r() < 0.5 ? 'stPot' : 'stTub', { flat: true }); if (big) hard(k, x, z, 0.3, 0.3, 1);
     if (big && r() < 0.55) { k.box(x, z, 0.09, 0.09, y, y + h, 'stWood', PN); for (i = 0; i < n; i++) blad(k, x, y + h, z, i / n * 6.283 + r() * 0.5, 0.75 + r() * 0.35, 0.3 + r() * 0.2, 0.11, s); }
     else for (i = 0; i < n; i++) { var a = i / n * 6.283 + r(), t = big ? h * (0.25 + 0.75 * i / n) : 0; blad(k, x, y + t * 0.8, z, a, (big ? 0.55 : 0.32) + r() * 0.15, big ? 0.35 : h * 0.7, big ? 0.15 : 0.08, s); }
   }
@@ -42,7 +44,7 @@
       detail: [0, 1, 2].map(function (part) { return function (k) {
         F.forEach(function (f, i) {
           if (i % 3 !== part) return; var n = FLO[(i + off) % FLO.length], g = W28(k, f, side), r = rnd(from + i * 71), x, b = g.w / 2 - 0.4; sign(k, g.w, n[0], { ink: n[2], near: true }); for (x = -b; x < b; x += 1.35) if (Math.abs(x) > 0.85) { plant(k, r, x, 0.55 + r() * 0.3, r() < 0.55); if (r() < 0.6) bucket(k, r, x + 0.6, 1.0 + r() * 0.2); }
-          if (i % 2 === 0) { k.box(b * 0.5, 2.95, 1.9, 0.6, 0.7, 0.76, 'stWood', U); [-0.85, 0.85].forEach(function (d) { k.box(b * 0.5 + d, 2.95, 0.07, 0.5, 0.12, 0.7, 'stTub', PN); }); for (x = -0.7; x < 0.8; x += 0.35) { k.lathe(b * 0.5 + x, 2.95, [[0.1, 0.76], [0.12, 0.95], [0.2, 1.1], [0.17, 1.24], [0, 1.28]], 6, PET[r() * 6 | 0], { flat: true }); } }
+          if (i % 2 === 0) { k.box(b * 0.5, 2.95, 1.9, 0.6, 0.7, 0.76, 'stWood', U); hard(k, b * 0.5, 2.95, 0.95, 0.3, 1.2); [-0.85, 0.85].forEach(function (d) { k.box(b * 0.5 + d, 2.95, 0.07, 0.5, 0.12, 0.7, 'stTub', PN); }); for (x = -0.7; x < 0.8; x += 0.35) { k.lathe(b * 0.5 + x, 2.95, [[0.1, 0.76], [0.12, 0.95], [0.2, 1.1], [0.17, 1.24], [0, 1.28]], 6, PET[r() * 6 | 0], { flat: true }); } }
           else for (x = -0.8; x < 1; x += 0.85) plant(k, r, x - b * 0.4, 2.95, r() < 0.5); k.at();
         });
       }; })
@@ -70,7 +72,7 @@
   L.add('wholesaleRow', {
     local: true, x: 445, z: 1354, near: 150, high: 10,
     shell: function (k) { WHO.forEach(function (c) { var g = BWY(k, c.slice(1, 4), c[0]), y = c[5] === 'Yellow'; sign(k, g.w, c[4], { c: c[5], ink: y ? 'black' : 'white', neon: c[6], nc: y ? 'neonB' : 'neonY', blade: c[7], bc: c[8] }); k.at(); }); },
-    detail: function (k) { WHO.forEach(function (c, i) { var g = BWY(k, c.slice(1, 4), c[0]), j; blade(k, c, g.w, { blade: c[7], bn: c[8] === 'Yellow' ? 'black' : 'white' }); BWY(k, c.slice(1, 4), c[0]); sign(k, g.w, c[4], { ink: c[5] === 'Yellow' ? 'black' : 'white', neon: c[6], nc: c[5] === 'Yellow' ? 'neonB' : 'neonY', near: true }); for (j = 0; j < 3; j++) k.box(-g.w / 2 + 0.7 + j * 0.62, 0.45, 0.55, 0.5, 0.12, 0.5 + (i * 7 + j * 5) % 3 * 0.3, 'stWood', P0); k.at(); }); }
+    detail: function (k) { WHO.forEach(function (c, i) { var g = BWY(k, c.slice(1, 4), c[0]), j; blade(k, c, g.w, { blade: c[7], bn: c[8] === 'Yellow' ? 'black' : 'white' }); BWY(k, c.slice(1, 4), c[0]); sign(k, g.w, c[4], { ink: c[5] === 'Yellow' ? 'black' : 'white', neon: c[6], nc: c[5] === 'Yellow' ? 'neonB' : 'neonY', near: true }); for (j = 0; j < 3; j++) k.box(-g.w / 2 + 0.7 + j * 0.62, 0.45, 0.55, 0.5, 0.12, 0.5 + (i * 7 + j * 5) % 3 * 0.3, 'stWood', P0); hard(k, -g.w / 2 + 1.32, 0.45, 0.9, 0.25, 0.9); k.at(); }); }
   });
 
   // ------------------------------------------------------------------ taxi garages and tyre shops of the far West Side

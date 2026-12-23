@@ -24,6 +24,7 @@ Checks in the real game: `node tests/play.js tests/landmarks-check.js` (built, b
 The kit, line by line, stands at the top of `js/city/landmarks.js`. This is the order of work, an example, and the mistakes already made.
 
 1. **Which.** `python3 -B known.py chelsea A todo`. Use the id it prints. Where it says `check`, the place was found by a neighbour's house number: look first.
+   Then the city's own list: `Q=low AREA=own BOX=x0,z0,x1,z1 node tests/play.js tests/register.js` prints how many protected buildings of each historic district stand in the game by hand and which are still plain, with their place, address, year, style, material and architect (`register.json`: 6,220 buildings south of 59th Street from the Landmarks Preservation Commission's open data; `AREA=soho`, `noho`, `gansevoort` ... for a district, `ALL=1` for the made ones too).
 2. **What stands there.** `python3 -B tile.py <x> <z> 40 6` lists the buildings: `c` is the point to cut at. A big one is often several (a tower, its wing, its mechanical floor): cut each. `sect.py <x> <z> 30 2 1.5` prints the outline at every height. Never draw an outline from memory. Heights in the City's data can be badly wrong for buildings newer than the survey (45 m for a tower of 268): compare with a published one.
 3. **Shell**, then look, then **detail**, then look again by day, at night and on Low.
 
