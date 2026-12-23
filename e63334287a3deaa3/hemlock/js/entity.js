@@ -54,6 +54,8 @@
     const max = d.stack || 1;
     const groups = d.kind === 'weapon' ? [this.belt, this.pack] : [this.pack, this.belt];
     if (max > 1) for (const g of [this.belt, this.pack]) if (g) for (const s of g) if (s && s.type === type && s.n < max && n > 0) { const k = Math.min(max - s.n, n); s.n += k; n -= k; }
+    // a player's bandages: on the belt, at the far end from the hands, while that leaves a place there for a weapon
+    if (d.kind === 'heal' && !this.isBot && this.pack) for (let i = this.belt.length - 1; i >= 0 && n > 0; i--) if (!this.belt[i] && i !== this.sel && this.belt.filter(s => !s).length > 1) { const k = Math.min(max, n); this.belt[i] = { type, n: k }; n -= k; }
     for (const g of groups) {
       if (!g) continue;
       // a weapon goes to the slot in your hands first if that is empty
