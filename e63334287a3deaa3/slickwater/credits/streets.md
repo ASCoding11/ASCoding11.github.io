@@ -23,3 +23,7 @@ The words, bicycles and arrows (`assets/streets/paint.png`) are our own drawing 
 Where the trees stand and how thick their trunks are comes from the City's street tree census: see `credits/city.md`.
 
 Which corners have brown street signs and old lamps (`assets/streets/old.json`, made by `tools/streets/districts.py`): **NYC Open Data**, https://data.cityofnewyork.us/d/skyk-mpzq : "Historic Districts" (Landmarks Preservation Commission).
+
+Where restaurants have tables in the parking lane or on the sidewalk (`assets/streets/dining.json`, made by `tools/streets/dining.py`): **NYC Open Data**, https://data.cityofnewyork.us/d/fpeh-f7ci : "Dining Out NYC Locations". Only the places are used, no restaurant's name; what they look like is our own.
+
+Which buildings have scaffolding over the sidewalk (`assets/streets/sheds.json`, made by `tools/streets/sheds.py`): **NYC Open Data**, https://data.cityofnewyork.us/d/rbx6-tga4 : "DOB NOW: Build – Approved Permits", sidewalk sheds with a permit on 23 December 2026. Only the places are used.

@@ -18,3 +18,4 @@ No Google Maps, Street View or Google 3D buildings were used.
 ## Names
 
 Public buildings, churches, streets and historic names are real. Shops, hotels, bars and companies have names of our own (DAISY'S, THE BALCONY, THE INSOMNIAC, THE PIROUETTE, CHROME DINER, LAST CHAPTER TAVERN and others), and no real logo or slogan is used.
+- **The register's buildings** (`chelsea-own.js`, and most of `chelsearows.js` and `chelsealofts.js`): place, date, style, material and architect from the landmark commission's register (`tools/landmarks/register.json`, NYC Open Data gpmc-yuvp), outlines and heights from the City's model. No photograph was compared for the fronts in `chelsea-own.js`: bays, doors and gables are from general knowledge of each building. The iron awnings of the meatpacking district follow a general pattern, not each building's own.

@@ -8,7 +8,7 @@
 const { chromium } = require('playwright'), path = require('path'), E = process.env, [id, from] = process.argv.slice(2), OUT = E.OUT || '/tmp/story_';
 async function run(b, at, max) {
   const out = [], errs = [], c = await b.newContext({ viewport: { width: 960, height: 540 } }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.stack.slice(0, 500))); p.on('console', m => { if (m.type() === 'error' && !/en\.json|404/.test(m.text())) errs.push(m.text().slice(0, 400)); });
-  await p.goto(`http://localhost:${E.PORT || 8971}/e63334287a3deaa3/slickwater/?test&q=low`); await p.waitForFunction('window.__ready', null, { timeout: 150000 }); await p.addScriptTag({ path: path.join(__dirname, 'story-bot.js') });
+  await p.goto(`http://localhost:${E.PORT || 8971}/e63334287a3deaa3/slickwater/?test&q=low`); await p.waitForFunction('window.__ready', null, { timeout: 400000 }); await p.addScriptTag({ path: path.join(__dirname, 'story-bot.js') });
   await p.evaluate(async ([id, at, pick, plan]) => {
     const R = __RP__, G = RP.G, K = RP.Story, T = RP.Talk; document.getElementById('fade').style.transition = 'none'; await R.start('new'); if (RP.Rooms) RP.Rooms.now = true; if (RP.Run.cur) RP.Run.quit(); const L = window.LOG = []; window.SAID = []; RP.on('waited', (who, key, t) => L.push('WAITED ' + t.toFixed(0) + ' s for ' + who + ' in ' + key)); RP.on('line', l => { if (l) SAID.push([Math.round(G.time - W.t0), l.name, l.text]); });
     RP.In.keys = {}; const key = (n, on) => { R.press(n, on); }, W = window.WATCH = { x: 0, z: 0, t: 0, t0: 0, jumps: 0 };
@@ -54,7 +54,7 @@ async function run(b, at, max) {
   }, [id, at, E.PICK || '', E.PLAN || '']);
   p.on('framenavigated', f => { if (f === p.mainFrame()) { console.log('PAGE WENT TO ' + f.url()); } }); p.on('crash', () => { console.log('PAGE CRASHED'); process.exit(3); });
   const cdp = await c.newCDPSession(p); await cdp.send('Debugger.enable');
-  let step = '', t = 0, last = 0, said = 0, how = 'time up'; const t0 = Date.now();
+  let step = '', shots = 0, t = 0, last = 0, said = 0, how = 'time up'; const t0 = Date.now();
   while (t < max) {
     // (a page that does not come back: where it is going round)
     const stuck = setTimeout(async () => { try { cdp.on('Debugger.paused', e => { console.log(out.join('\n')); console.log('HANGS in ' + e.callFrames.slice(0, 8).map(f => f.functionName + ' ' + f.url.split('/').slice(-2).join('/') + ':' + (f.location.lineNumber + 1) + ':' + f.location.columnNumber).join(' < ')); process.exit(3); }); await cdp.send('Debugger.pause'); } catch (e) { console.log(e.message); } }, 25000);
@@ -62,7 +62,9 @@ async function run(b, at, max) {
     if (E.TRACE === 'me' && Math.floor(s.t) !== Math.floor(t)) out.push('   ' + Math.round(s.t) + ' me ' + await p.evaluate(() => { const p = RP.G.player, W = WATCH, near = RP.Rooms.list.filter(r => r.st !== 'far')[0], q = near ? near.loc(p.pos.x, p.pos.z) : { x: 0, z: 0 }; return `${near ? near.id + ' ' + near.st : ''} ${q.x.toFixed(1)} ${(p.pos.y - .15).toFixed(1)} ${q.z.toFixed(1)} goal ${W.goal} up ${W.up ? W.up.i : '-'} path ${W.P ? W.P.length : '-'} keys ${Object.keys(RP.In.keys)}`; }));
     if (E.TRACE && E.TRACE !== 'me' && Math.floor(s.t / 3) !== Math.floor(t / 3)) out.push('   ' + Math.round(s.t) + ' ' + await p.evaluate(n => { const v = RP.Run.cur && RP.Run.cur.cars[n], p = RP.G.player, d = v && v.driven, c = v && v.ctl || {}; return v ? `${n} ${v.pos.x.toFixed(0)},${v.pos.z.toFixed(0)} v${v.v.toFixed(1)} yaw ${v.yaw.toFixed(2)} thr ${(c.throttle || 0).toFixed(1)} br ${(c.brake || 0).toFixed(1)} st ${(c.steer || 0).toFixed(1)} me ${p.pos.x.toFixed(0)},${p.pos.z.toFixed(0)} ${d ? 'i' + d.i + '/' + (d.P || []).length + ' to ' + (d.P || []).slice(d.i, d.i + 4).map(Math.round) + ' end ' + (d.P || []).slice(-2).map(Math.round) + ' stuck ' + d.stuck.toFixed(1) + ' back ' + d.back.toFixed(1) + ' pause ' + (d.o.pause || 0).toFixed(1) : 'halted'}` : 'none'; }, E.TRACE));
     s.L.forEach(l => out.push('   ' + l)); s.e.forEach(l => errs.push(String(l).slice(0, 500))); if (E.V) s.S.forEach(l => out.push('   ' + l.join('  '))); t = s.t;
-    if (s.step !== step) { if (step) out.push(`${step} ${Math.round(t - last)} s, at ${s.pos} ${s.car || ''}`); step = s.step; last = t; if (step) { await p.evaluate(() => { for (let i = 0; i < 40; i++) { TICK(1); } __RP__.step(1); }); await p.screenshot({ path: `${OUT}${id}-${at}-${step}.jpg`, type: 'jpeg', quality: 80, timeout: 25000 }).catch(() => out.push('   no picture of ' + step)); } }
+    // a picture of every step, a few seconds in (when its fade is over), SHOTS=n takes that many more, 6 s apart
+    if (s.step !== step) { if (step) out.push(`${step} ${Math.round(t - last)} s, at ${s.pos} ${s.car || ''}`); step = s.step; last = t; shots = 0; }
+    if (step && t - last > 3.5 + shots * 6 && shots <= (+E.SHOTS || 0)) { const f = `${OUT}${id}-${at}-${step}${shots ? '-' + shots : ''}.jpg`; shots++; await p.evaluate(() => { for (let i = 0; i < 12; i++) TICK(1); __RP__.step(1); }); await p.screenshot({ path: f, type: 'jpeg', quality: 80, timeout: 25000 }).catch(() => out.push('   no picture of ' + step)); }
     if (s.over) { how = 'LOST in ' + step + ': ' + s.why; break; } if (!s.step) { how = 'finished'; break; }
     if (Date.now() - t0 > (E.REAL || 100) * 1000) { how = 'real time up in ' + step + ' at ' + s.pos + ' ' + s.r + ' ' + JSON.stringify(await p.evaluate(() => RP.Rooms.list.filter(r => r.st !== 'far').map(r => [r.id, r.st, r.why, r.d | 0]))); break; } if (s.r === 'room' || !s.L.length && s.r === true && t === s.t0) await p.waitForTimeout(50);
   }

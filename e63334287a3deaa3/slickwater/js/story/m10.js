@@ -15,6 +15,7 @@
 
   K.mission({
     id: 'dust-to-dust', num: 10, title: 'Dust to Dust', kind: 'story', who: 'jonah', giver: 'nell', at: 'diner', needs: ['forty-seven'], pay: 1000,
+    people: ['nell'],
     blurb: "Nell's nephew has tidied the diner. He has thrown out the bottles, the old papers and a coffee tin. That coffee tin.",
     setup: function (mm) { K.be('jonah'); mm.wrong = 0; mm.hurt = false; },
     steps: [

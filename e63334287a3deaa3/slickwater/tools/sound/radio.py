@@ -22,14 +22,14 @@ def desk(y, lufs=-18.5):
     return y
 def index(out, **new):
     ix = out + '/index.json'
-    with open('/tmp/sound-index.lock', 'w') as l: fcntl.flock(l, fcntl.LOCK_EX); X = json.load(open(ix)); [X.setdefault(k, {}).update(v) if k == 'songs' else X.__setitem__(k, v) for k, v in new.items()]; json.dump(X, open(ix, 'w'), separators=(',', ':'))
+    with open('/tmp/sound-index.lock', 'w') as l: fcntl.flock(l, fcntl.LOCK_EX); X = json.load(open(ix)); [X.setdefault(k, {}).update(v) if k == 'songs' else X.__setitem__(k, v) for k, v in new.items()]; open(ix + '.new', 'w').write(json.dumps(X, separators=(',', ':'))); os.replace(ix + '.new', ix)
 def crc(p): return zlib.crc32(open(p, 'rb').read()) % 100000
 if __name__ == '__main__':
     out, what, names = sys.argv[1], sys.argv[2], sys.argv[3:]
     if what == 'songs':
         import songs
         for n in names or [f.__name__ for t in songs.STATIONS.values() for f in t]:
-            y = getattr(songs, n)(); p = '%s/%s.mp3' % (out, n); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-map_metadata', '-1', '-c:a', 'libmp3lame', '-b:a', '88k', '-write_xing', '0', p], input=y.astype(np.float32).tobytes(), check=True)
+            y = getattr(songs, n)(); p = '%s/%s.mp3' % (out, n); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-ar', '32000', '-map_metadata', '-1', '-c:a', 'libmp3lame', '-b:a', '72k', '-write_xing', '0', p], input=y.astype(np.float32).tobytes(), check=True)
             index(out, songs={n: [round(len(y) / SR, 2), crc(p)]}); print(n, round(len(y) / SR, 1), 's', os.path.getsize(p) // 1000, 'KB', 'loud %.1f peak %.2f' % (average(y), np.abs(y).max()), flush=True)
     elif what == 'score':
         import songs; from cut import loop

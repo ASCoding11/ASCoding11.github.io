@@ -1,15 +1,22 @@
 # Sound: what comes next
 
 Written 23 December 2026, when the map took over. Sound stands as a first full version (see `tests/sound-listen.md` for what is doubtful). The order below is the order to work in.
-Room left: 34.3 MB of 35 is used. The 18 radio songs are 13 MB of that; the first thing to shrink if space is short.
+Room left: 33.4 MB of 35 is used. The 18 radio songs are 10 MB of that (72 kbit/s at 32 kHz). To make them again, run `radio.py assets/sound songs`: never from old WAV files.
 
 ## 1. Places: done, and what is missing
 
 `js/placesound.js` and `assets/sound/places.json` (made by `tools/sound/places.py`): fountains and falls, 17 church towers that strike the hour, boats tied up, the ferry, gulls, chess, courts, playgrounds, a drummer, carriage horses, steam, manhole covers, kneeling buses, cabs, shutters, crossings, trains on the Manhattan and Williamsburg Bridges, the subway under the 2,900 real gratings. Rooms named central, library, station, garage, church or vault get their echo and background by themselves (`KNOWN` in `js/citysound.js`).
 
-- **Nobody is drawn** at the drummer's pitch, the courts, the playgrounds, the chess tables or on the bridge tracks. The first four are heard from some way off only, until somebody sets `RP.PlaceSound.seen.buckets = true` (kids, ball, chess).
+- **Drawn or not:** the trains on the two bridges are the ones `js/transit.js` draws, each heard where it is. The drummer, courts, playgrounds and chess tables are heard from some way off only, until somebody who draws people there sets `RP.PlaceSound.seen.buckets = true` (kids, ball, chess); `js/idlers.js` does it for chess.
 - A new place: add it to `places.py`. A new fountain: the same. Church positions come from `tools/landmarks/known.json`.
-- Not there: Times Square's screens have no sound; Chinatown has no market of its own (voices only from a free recording, never imitated).
+- Not there: Times Square's screens have no sound.
+- **Buses never stop at a stop**: traffic has none. They kneel when they stand in the lane by the kerb at a light, as at a stop before the crossing. A real stop would be better.
+
+## 1b. Districts, passers-by and loading: done
+
+- **Each district's own air** is in `js/citysound.js`: `AIR` says whose streets they are, `scene` what the hour and the weekday do with that (market, kitchen, lunch, shoes, drive, cables, people out late). Doors with music: `js/placesound.js`. `tests/airs.js` goes through 14 spots and fails when two sound alike.
+- **Passers-by**: `js/passers.js`, words in `tools/sound/passers.py`, ten a district and ten for everywhere. More lines are the cheapest gain there is: whoever stands still for ten minutes has heard them all. `RP.Passers.on = false` silences them.
+- **Loading** (`js/audio.js`, "packs"): one queue, one file at a time, nothing before the title. A clip that is asked for and missing fetches its pack. `tests/sound-load.js` measures it.
 
 ## 2. By name, for other parts
 

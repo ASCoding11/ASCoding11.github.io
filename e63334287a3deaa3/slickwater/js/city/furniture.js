@@ -15,7 +15,7 @@
   function disc(g, x, y, z, r, n, c, mat, layer) { S.lathe(g, x, z, [[r, y], [0.0001, y]], n, c, mat, layer, 1); }
   function wheel(g, x, y, z, r, tr, n, c, mat, yaw) { var p = [], i, s = Math.sin(yaw || 0), k = Math.cos(yaw || 0); for (i = 0; i <= n; i++) { var a = i / n * TAU; p.push([x + Math.cos(a) * r * k, y + Math.sin(a) * r, z - Math.cos(a) * r * s]); } S.tube(g, p, tr, 4, c, mat); }
   function lv(n, fn) { var o = []; for (var i = 0; i < n; i++) { var g = new Geo(), h = new Geo(); fn(g, i, h); o.push(h.k ? [[P.hard, g], [P.glass, h]] : [[P.hard, g]]); } return o; }
-  F.geo = { U: U, flat: flat, two: two, box: box, wheel: wheel, lv: lv, GALV: GALV, STEEL: STEEL, IRON: IRON, GREEN: GREEN };
+  F.geo = { U: U, flat: flat, two: two, box: box, wheel: wheel, lv: lv, chair: function () { return chair.apply(null, arguments); }, GALV: GALV, STEEL: STEEL, IRON: IRON, GREEN: GREEN };
 
   // ------------------------------------------------------------------ prints
   function text(c, s, x, y, px, col, o) { o = o || {}; c.fillStyle = col; c.font = (o.w || 'bold') + ' ' + px + 'px ' + (o.f || 'Arial, Helvetica, sans-serif'); c.textAlign = o.a || 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y, o.max); }

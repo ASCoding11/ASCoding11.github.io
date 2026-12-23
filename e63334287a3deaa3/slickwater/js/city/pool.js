@@ -134,7 +134,7 @@
   function Geo() { this.d = []; this.k = 0; this.i = []; }
   P.Geo = Geo;
   Geo.prototype.v = function (x, y, z, nx, ny, nz, c, m, u, v, layer, mat, flut, sway) {
-    this.d.push(x, y, z, nx, ny, nz, c[0] * m, c[1] * m, c[2] * m, u, v, layer || 0, P.MID[mat || 'paint'], flut || 0, sway || 0); return this.k++;
+    this.d.push(x, y, z, nx, ny, nz, c[0] * m, c[1] * m, c[2] * m, u || 0, v || 0, layer || 0, P.MID[mat || 'paint'], flut || 0, sway || 0); return this.k++;
   };
   Geo.prototype.q = function (a, b, c, d) { this.i.push(a, b, c, d); };
   Geo.prototype.t = function (a, b, c) { this.i.push(a, b, c, c); };

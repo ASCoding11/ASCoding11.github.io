@@ -170,7 +170,41 @@
       f.visible = g.drawRange.count > 0 && box.copy(m.geometry.boundingBox).distanceToPoint(c) < 220;
     }
     if (RP.Screens && RP.Screens.mesh) RP.Screens.mesh.renderOrder = -2;
+    leaves();
   };
+  // The leaves too: a crown is a dozen layers of cards, and each leaf is lit by the sky, the sun, the lamps and what shines through it. In a street
+  // of trees they were more than half the frame on Low. The first pass runs the leaf's own code as far as what is cut out of it (on Low with a plainer
+  // look at the picture); the second lights only what lies exactly at that depth and has nothing left to cut, so the card can skip all the rest.
+  // That needs both to put a corner at the very same place. tryLeaves() looks once whether this computer does, or all goes back to one pass
+  var leafy = null; L.leafFirst = null;
+  function leaves() {
+    var P = RP.Pool, p = P && P.leaf; if (!p || !p.main || !p.mat) return; if (leafy) { if (L.leafFirst === null && p.main.visible && (L.now || R.frame % 120 === 119)) L.leafCheck(); return; }
+    var own = p.mat.onBeforeCompile, soft = p.mat.alphaToCoverage, key = p.mat.customProgramCacheKey(), low = R.qname === 'low';
+    var m = new T.MeshBasicMaterial({ colorWrite: false, side: T.DoubleSide, fog: false }); m.alphaToCoverage = soft; m.name = 'leaves first'; m.customProgramCacheKey = function () { return 'gb-leaf-first'; };
+    m.onBeforeCompile = function (s) {
+      s.fragmentShader = 'varying vec3 vViewPosition;\nvoid main(){ vec4 diffuseColor = vec4(1.0);\n#include <color_fragment>\n float a = ' + (soft ? 'smoothstep(0.4, 0.4 + fwidth(diffuseColor.a), diffuseColor.a); if (a <= 0.0)' : 'step(0.4, diffuseColor.a); if (a < 0.5)') + ' discard; gl_FragColor = vec4(1.0, 1.0, 1.0, a); }';
+      own(s); s.fragmentShader = s.fragmentShader.replace('#define PLANT_N\n', '').replace('else lf = textureGrad(uPA, pUV, pX, pY);', 'else lf = vec4(1.0);');
+      if (low) s.fragmentShader = s.fragmentShader.replace(/lf = textureGrad\(uPA, pUV, pX, pY\); (vec2 d = [^;]*; float mp = [^;]*;)/, '$1 lf = textureLod(uPA, pUV, mp);');
+      s.vertexShader = 'invariant gl_Position; varying vec3 vViewPosition;\n' + s.vertexShader.replace('getPart(); vec3 objectNormal = gNw;', 'vec3 objectNormal = vec3(0.0);').replace('vec3 transformed = gP;', 'getPart(); vec3 transformed = gP;').replace('#include <project_vertex>', '#include <project_vertex>\nvViewPosition = - mvPosition.xyz;');
+    };
+    p.mat.onBeforeCompile = function (s) { own(s); s.vertexShader = 'invariant gl_Position;\n' + s.vertexShader; if (L.leafFirst !== false) s.fragmentShader = s.fragmentShader.replace(/discard;/g, ';'); };
+    p.mat.customProgramCacheKey = function () { return key + (L.leafFirst === false ? '1' : '2'); };
+    leafy = new T.Mesh(p.main.geometry, m); leafy.name = 'leaves first'; leafy.frustumCulled = false; leafy.matrixAutoUpdate = false; leafy.renderOrder = -5; p.main.add(leafy);
+    two(p.mat, true); leafy.back = function () { L.leafFirst = false; two(p.mat, false); p.mat.alphaToCoverage = soft; leafy.visible = false; };
+  }
+  L.leafCheck = function () { var p = RP.Pool && RP.Pool.leaf; if (leafy && L.leafFirst === null && p.main.visible) tryLeaves(p.main, p.mat); };   // (R.warm asks too, while the picture is still dark)
+  function two(m, on) { m.depthWrite = !on; m.depthFunc = on ? T.EqualDepth : T.LessEqualDepth; m.alphaTest = on ? 0 : 0.4; m.alphaToCoverage = false; m.needsUpdate = true; }
+  // the leaves in view alone, 128 x 72: how many pixels does the first pass cover, and does the second light them all?
+  function tryLeaves(main, mat) {
+    var r = R.renderer, c = R.camera, N = 128, M = 72, old = r.getRenderTarget(), mask = c.layers.mask, lm = main.layers.mask, sun = R.sun.layers.mask, hm = R.hemi ? R.hemi.layers.mask : 0, bg = R.scene.background, col = new T.Color(), al = r.getClearAlpha(), auto = r.autoClear, tm = r.toneMapping;
+    var t = new T.WebGLRenderTarget(N, M, { depthBuffer: true, generateMipmaps: false }), a = new Uint8Array(N * M * 4), b = new Uint8Array(N * M * 4), n = 0, lit = 0, i, sh = r.shadowMap.autoUpdate; r.getClearColor(col);
+    r.shadowMap.autoUpdate = false; r.autoClear = true; r.setClearColor(0x000000, 0); R.scene.background = null; c.layers.set(6); R.sun.layers.enable(6); if (R.hemi) R.hemi.layers.enable(6); r.setRenderTarget(t);
+    leafy.material.colorWrite = true; leafy.layers.set(6); main.layers.set(7); r.render(R.scene, c); r.readRenderTargetPixels(t, 0, 0, N, M, a);
+    leafy.material.colorWrite = false; main.layers.set(6); r.render(R.scene, c); r.readRenderTargetPixels(t, 0, 0, N, M, b);
+    r.setRenderTarget(old); r.setClearColor(col, al); r.autoClear = auto; r.shadowMap.autoUpdate = sh; R.scene.background = bg; c.layers.mask = mask; R.sun.layers.mask = sun; if (R.hemi) R.hemi.layers.mask = hm; main.layers.mask = lm; leafy.layers.mask = lm; t.dispose();
+    for (i = 0; i < a.length; i += 4) if (a[i] > 127) { n++; if (b[i + 3] > 127) lit++; } L.leafTry = [n, lit]; if (n < 150) return;   // (hardly a leaf in view: another time)
+    if (lit > n * 0.995) L.leafFirst = true; else { console.info('leaves in one pass', lit, n); leafy.back(); }
+  }
   // The screens of Times Square in the wet street: the flat pieces of the ones nearest you, sixteen at a time, which the ground's shader meets with its
   // mirrored ray. Each shows the picture its screen shows just then, as soft as the road is rough. uSp: four a piece: [middle, brightness]
   // [way it faces x, z, half its width and height] [colour, how much picture] [sheet, x, y, -]

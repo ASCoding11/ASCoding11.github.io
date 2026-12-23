@@ -12,6 +12,7 @@
     'Turn it with the stick. Stop where it clicks. Jump: leave': 'Gírala con la palanca. Para donde haga clic. Saltar: salir', 'Turn it with A and D. Stop where it clicks. E: leave': 'Gírala con A y D. Para donde haga clic. E: salir',
     'Raise the roller door': 'Subir la persiana', 'Lower the roller door': 'Bajar la persiana', 'Lights on': 'Encender las luces', 'Lights off': 'Apagar las luces',
     'Teller': 'Cajero', 'Front desk': 'Recepción', 'That is not your lot!': '¡Ese lote no es tuyo!', 'Raise the shutter': 'Subir el cierre', 'Lower the shutter': 'Bajar el cierre', 'Force the shutter': 'Forzar el cierre',
-    'Take the lift up': 'Subir en el ascensor', 'Take the lift down': 'Bajar en el ascensor', 'Shopkeeper': 'Tendero'
+    'Take the lift up': 'Subir en el ascensor', 'Take the lift down': 'Bajar en el ascensor', 'Shopkeeper': 'Tendero', 'Tailor': 'Sastre', 'Try something on': 'Probarte algo', 'Haircut and shave': 'Corte y afeitado', 'Barber: ': 'Barbero: ',
+    'Come back with thirty dollars. Or a hat.': 'Vuelve con treinta dólares. O con un sombrero.', 'There. Your own mother would walk past you.': 'Listo. Tu propia madre pasaría de largo.', 'There. You look like somebody who pays taxes.': 'Listo. Pareces alguien que paga impuestos.'
   });
 })();
