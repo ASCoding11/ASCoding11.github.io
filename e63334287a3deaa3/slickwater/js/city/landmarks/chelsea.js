@@ -60,10 +60,12 @@
     }
   };
   D.disc = function (k, x, y, z, r, s, n, r0) { var P = [], i; n = n || 24; if (r0) { for (i = 0; i < n; i++) { var a = i / n * PI * 2, b = (i + 1) / n * PI * 2; k.quad([x + Math.sin(b) * r0, y + Math.cos(b) * r0, z], [x + Math.sin(a) * r0, y + Math.cos(a) * r0, z], [x + Math.sin(a) * r, y + Math.cos(a) * r, z], [x + Math.sin(b) * r, y + Math.cos(b) * r, z], s, { n: [0, 0, 1], plain: true }); } return; } for (i = 0; i < n; i++) P.push([x + Math.cos(i / n * 2 * PI) * r, y + Math.sin(i / n * 2 * PI) * r, z]); k.poly(P, s, { n: [0, 0, 1] }); };
+  // num: true draws the numerals here, 'near' leaves them out: call D.numerals from the detail
+  D.numerals = function (k, x, y, z, r, s) { for (var i = 0; i < 12; i++) { var a = i * PI / 6; D.text(k, String(i || 12), x + Math.sin(a) * r * 0.77, y + Math.cos(a) * r * 0.77 - r * 0.12, z + 0.03, r * 0.24, s, { t: 1.6, gap: 1.5 }); } };
   D.clock = function (k, x, y, z, r, o) {
     o = o || {}; var hd = o.hand || 'sash', i, bar = function (a, r0, r1, w, zz) { var c = Math.cos(a), q = Math.sin(a), p = function (u, v) { return [x + q * v + c * u, y + c * v - q * u, zz]; }; k.quad(p(-w, r0), p(w, r0), p(w * 0.7, r1), p(-w * 0.7, r1), hd, { n: [0, 0, 1], plain: true }); };
     if (o.rim) D.disc(k, x, y, z + 0.02, r * 1.16, o.rim, o.n, r); D.disc(k, x, y, z, r, o.face || 'clockface', o.n);
-    for (i = 0; i < 12; i++) if (o.num) { var a = i * PI / 6; D.text(k, String(i || 12), x + Math.sin(a) * r * 0.77, y + Math.cos(a) * r * 0.77 - r * 0.12, z + 0.03, r * 0.24, hd, { t: 1.6, gap: 1.5 }); } else bar(i * PI / 6, r * 0.76, r * 0.93, r * (i % 3 ? 0.025 : 0.045), z + 0.03);
+    if (o.num === true) D.numerals(k, x, y, z, r, hd); else if (!o.num) for (i = 0; i < 12; i++) bar(i * PI / 6, r * 0.76, r * 0.93, r * (i % 3 ? 0.025 : 0.045), z + 0.03);
     bar(PI * 2 * (10.15 / 12), -r * 0.12, r * 0.52, r * 0.075, z + 0.05); bar(PI * 2 * 0.155, -r * 0.16, r * 0.84, r * 0.055, z + 0.06); D.disc(k, x, y, z + 0.07, r * 0.08, hd, 8);
   };
   // a street floor: windows between piers, a sill, a lintel. only: which edges; awn: a style for awnings
@@ -104,12 +106,13 @@
       k.at(); k.flood = ['#fff0d6', 1.5, 1.2, 180, 200]; k.box(cx, cz, 9.6, 9.2, 181.4, 183, 'mltP', { plain: true, under: true }); k.cornice([cx - 4.6, cz - 4.4, cx + 4.6, cz - 4.4, cx + 4.6, cz + 4.4, cx - 4.6, cz + 4.4], 183, [[0, 0], [0.1, 1.0], [-0.25, 1.0], [-0.25, 0]], 'mltP');
       k.lathe(cx, cz, [[3.3, 183], [3.3, 185.2], [2.3, 185.3]], 8, 'mltP', { flat: true }); k.lathe(cx, cz, [[1.9, 185.2], [1.9, 192.2]], 8, 'mltLamp', { flat: true }); for (i = 0; i < 8; i++) k.lathe(cx + Math.sin(i * PI / 4) * 2.75, cz + Math.cos(i * PI / 4) * 2.75, [[0.36, 185.2], [0.3, 192.2]], 6, 'mltP');
       k.lathe(cx, cz, [[2.2, 192.2], [3.5, 192.4], [3.6, 193.3], [2.9, 193.5]], 8, 'mltP', { flat: true }); k.flood = ['#ffd98a', 1.6, 1.6, 190, 215]; k.lathe(cx, cz, [[2.9, 193.5], [3.0, 194.8], [2.6, 196.9], [1.6, 198.6], [1.0, 199.6], [1.0, 201.4], [1.35, 201.7], [0.6, 203.6], [0.25, 206.4], [0.55, 207], [0.15, 208], [0.05, 213]], 8, 'gold', { flat: true });
-      k.flood = null; for (i = 0; i < 4; i++) { k.at(cx, cz, i * PI / 2); D.clock(k, 0, 104.6, (i & 1 ? 12.95 : 10.95) + 0.42, 4.0, { face: 'mltFace', rim: 'mltHand', hand: 'mltHand', num: true, n: 28 }); k.box(0, (i & 1 ? 12.95 : 10.95) + 0.1, 9.8, 0.5, 99.6, 109.6, 'mltP', { plain: true }); }
+      k.flood = null; for (i = 0; i < 4; i++) { k.at(cx, cz, i * PI / 2); D.clock(k, 0, 104.6, (i & 1 ? 12.95 : 10.95) + 0.42, 4.0, { face: 'mltFace', rim: 'mltHand', hand: 'mltHand', num: 'near', n: 28 }); k.box(0, (i & 1 ? 12.95 : 10.95) + 0.1, 9.8, 0.5, 99.6, 109.6, 'mltP', { plain: true }); }
       k.at(); D.block(k, P, 135);
     },
     detail: function (k) {
       var P = [750.3, 1677.5, 776.2, 1677.5, 776.2, 1699.4, 750.3, 1699.4]; D.along(k, P, 3.7, function () { k.box(0, 0.5, 0.5, 1.1, 132.2, 133.8, 'mltP', { plain: true, under: true }); }, { e: 1 });
-      for (var i = 0; i < 28; i++) if (i % 4 === 0) D.band(k, P, 8 + i * 4, 'mltP', 0.16); D.along(k, P, 6.4, function () { k.balustrade(-3, 3, 0.3, 119.9, 1.1, 'mltP'); }, { e: 1.6 });
+      for (var i = 0; i < 4; i++) { k.at(763.25, 1688.45, i * PI / 2); D.numerals(k, 0, 104.6, (i & 1 ? 12.95 : 10.95) + 0.42, 4, 'mltHand'); } k.at();
+      for (i = 0; i < 28; i++) if (i % 4 === 0) D.band(k, P, 8 + i * 4, 'mltP', 0.16); D.along(k, P, 6.4, function () { k.balustrade(-3, 3, 0.3, 119.9, 1.1, 'mltP'); }, { e: 1.6 });
       k.at(750.3, 1688.4, -PI / 2); k.box(0, 1.2, 9, 2.4, 5.3, 5.7, 'bronze', { under: true }); k.quad([-3, 0.15, 0.1], [3, 0.15, 0.1], [3, 5, 0.1], [-3, 5, 0.1], 'door'); [-3.9, 3.9].forEach(function (x) { k.column(x, 0.7, 0.42, 0.15, 6.6, 'mltP', { n: 10 }); });
     }
   });
