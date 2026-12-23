@@ -185,7 +185,7 @@
   function ail(v, dt) {
     var t = v.ty, c = Math.cos(v.yaw), s = Math.sin(v.yaw), z = t.len / 2 + t.oz - 0.7, F = RP.FX, near = RP.G.focus ? Math.hypot(RP.G.focus.x - v.pos.x, RP.G.focus.z - v.pos.z) < 120 : true; if (v.dead) v.deadT += dt;
     if (v.dead && v.willBurn && !v.burning && !v.burnt && v.deadT > 3.5) { v.burning = 20; RP.emit('fire', { v: v, pos: v.pos }); if (v.driver && v.driver === RP.G.player) RP.emit('callout', RP.t('It’s on fire. Get out!')); }
-    if (v.burning) { v.burning -= dt; if (v.burning <= 0) { v.burning = 0; v.burnt = true; v.bits = 511; v.tyres = [0, 0, 0, 0]; v.asleep = false; v.still = 0; if (v.h) { C.broken(v.h, 511); C.color(v.h, '#1d1814'); C.dirt(v.h, 1); } } if (v.driver && v.driver.takeDamage) v.driver.takeDamage(9 * dt, { fire: true }); }
+    if (v.burning) { v.burning -= dt; if (v.burning <= 0) { v.burning = 0; v.burnt = true; v.bits = 1023; v.tyres = [0, 0, 0, 0]; v.asleep = false; v.still = 0; if (v.h) { C.broken(v.h, 1023); C.color(v.h, '#1d1814'); C.dirt(v.h, 1); } } if (v.driver && v.driver.takeDamage) v.driver.takeDamage(9 * dt, { fire: true }); }
     v.puff = (v.puff || 0) - dt; if (v.puff > 0 || !near || !F || !F.dust || v.burnt && v.deadT > 60) return; v.puff = v.burning ? 0.05 : v.dead ? 0.12 : 0.1 + v.hp * 0.008; var x = v.pos.x + s * z + (Math.random() - 0.5) * 0.7 * c, zz = v.pos.z + c * z - (Math.random() - 0.5) * 0.7 * s, y = v.pos.y + t.h * 0.62;
     if (v.burning) { if (F.fire) F.fire(x, y, zz, 1); else { F.dust(x, y, zz, 0, 1, 0, '#ff8a2a', 1, 0.7, 1.4); F.dust(x, y + 0.5, zz, 0, 1, 0, '#191615', 1, 1.3, 1.6); } } else F.dust(x, y, zz, 0, 1, 0, v.dead ? '#262423' : v.hp < 16 ? '#4a4846' : '#a8a6a2', 1, 0.9, 0.7);
   }
@@ -232,11 +232,14 @@
     o.head = on && dark ? 1 : 0; o.tail = on ? (dark ? 1 : 0.02) : 0; o.brake = on && (q ? (q.brake > 0.05 || q.throttle < 0 && v.v > 0.7 || q.hand) : v.braking) || on && v.rail && v.braking ? 1 : 0; o.reverse = on && v.v < -0.4 && q && q.throttle < 0 ? 1 : 0; o.left = (v.ind === 1 || v.ind === 2) && bl ? 1 : 0; o.right = (v.ind === -1 || v.ind === 2) && bl ? 1 : 0; o.inside = on ? 1 : 0; o.sign = on && !v.taken && !(v.driver && v.driver === RP.G.player) ? 1 : 0;
     if (v.siren && !v.dead) { var f = (clock * 1.6 + v.uid * 0.37) % 1; o.red = f < 0.10 || f > 0.16 && f < 0.26 || f > 0.32 && f < 0.42 ? 1 : 0; f = (f + 0.5) % 1; o.blue = f < 0.10 || f > 0.16 && f < 0.26 || f > 0.32 && f < 0.42 ? 1 : 0; } else o.red = o.blue = 0; C.lamps(v.h, o);
   }
+  // for whoever lights the night: every car with its headlamps on near a point, as [x, y, z of its nose, yaw, half its width] one after
+  // the other in out (a Float32Array); gives back how many
+  V.beams = function (x, z, r, out) { var n = 0, L = V.list; for (var i = 0; i < L.length && (n + 1) * 5 <= out.length; i++) { var v = L[i]; if (!v.h || !(v.h.l[0] > 0) || (v.bits & 96) === 96) continue; var P = v.rpos || v.pos, a = v.ryaw == null ? v.yaw : v.ryaw, f = v.ty.len / 2 + v.ty.oz, bx = P.x + Math.sin(a) * f, bz = P.z + Math.cos(a) * f; if (Math.abs(bx - x) > r || Math.abs(bz - z) > r) continue; out[n * 5] = bx; out[n * 5 + 1] = P.y + v.ty.h * 0.45; out[n * 5 + 2] = bz; out[n * 5 + 3] = a; out[n * 5 + 4] = v.ty.wid / 2; n++; } return n; };
   V.frame = function (dt, sdt) {
     var cam = RP.R.camera.position, p = RP.G.player; clock += sdt == null ? dt : sdt; if (!RP.blend) V.blend(RP.G.alpha == null ? 1 : RP.G.alpha);
     for (var i = 0; i < V.list.length; i++) {
       var v = V.list[i], P = v.rpos || v.pos, d = Math.hypot(P.x - cam.x, P.y - cam.y, P.z - cam.z); if (!v.h) { v.h = C.add(v.type, v.hex, v.num); if (!v.h) continue; C.dirt(v.h, v.dirt); C.broken(v.h, v.bits); }
-      var l = v.driver && v.driver === p ? 0 : C.lodAt(d, v.h.lvl); if (l > 3 && v.h.lvl > 3) continue; C.lod(v.h, l); if (l > 3) continue;
+      var l = v.driver && v.driver === p ? 0 : C.lodAt(d, v.h.lvl); if (l > 3.5 && v.h.lvl > 3.5) continue; C.lod(v.h, l); if (l > 3.5) continue;
       if (l < 2) C.wheels(v.h, v.steer, v.turn, v.lift); if (!v.asleep || v.drawn !== l) { C.put(v.h, P.x, P.y, P.z, v.ryaw == null ? v.yaw : v.ryaw, v.rpitch || 0, v.rroll || 0); v.drawn = v.asleep ? l : -1; } lamps(v);
       if (v.driver) { v.g.position.copy(P); v.g.rotation.set(v.rpitch || 0, v.ryaw == null ? v.yaw : v.ryaw, v.rroll || 0, 'YXZ'); v.g.userData.wheel.rotation.z = -M.clamp(v.steer * 1.6, -0.7, 0.7); v.g.updateMatrixWorld(true); }
     }
@@ -262,6 +265,7 @@
     var v = p.vehicle; if (!v) return; var c = Math.cos(v.yaw), s = Math.sin(v.yaw), ok = false, t = v.ty, L = [[1, t.doorZ], [-1, t.doorZ], [0, -t.len / 2 - 0.7 + t.oz], [0, t.len / 2 + 0.7 + t.oz]];
     for (var i = 0; i < 4 && !ok; i++) { var lx = L[i][0] * (t.wid / 2 + 0.5), lz = L[i][1], x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c, g = W.ground(x, z, v.pos.y + 1.2).y; if (Math.abs(g - v.pos.y) > 1.3) continue; v.box.off = true; var free = !W.blocked || !W.blocked(x, z, 0.33, g); v.box.off = false; if (free) { p.pos.set(x, g, z); ok = true; } }
     if (!ok) p.pos.set(v.pos.x, v.pos.y + t.h, v.pos.z);   // shut in on every side: out through the roof
+    if (p.actor) p.actor.root.rotation.set(0, v.yaw, 0);
     v.driver = null; v.ctl = null; p.vehicle = null; p.yaw = v.yaw; v.box.see = false; if (p.actor) p.actor.stopFull(0.2); RP.Player.setState(p, 'move'); p.vel.set(v.vx, 0, v.vz); var sp = Math.hypot(v.vx, v.vz); if (bail && sp > 5.5 && RP.Player.tumble) RP.Player.tumble(p, p.vel.clone().multiplyScalar(0.6)); if (RP.Audio) RP.Audio.mech('close', p.pos); RP.emit('leave', v);
   };
   V.interact = function (p) { if (p.vehicle) return false; var v = V._near || V.near(p); if (!v && RP.Parked) v = RP.Parked.smash(p); return v ? V.enter(p, v) : false; };
@@ -272,9 +276,24 @@
     V.seat(v, 0, p.pos); p.pos.y -= 0.63 * ((p.actor && p.actor.height || 1.8) / 1.8) * 1.04; p.yaw = v.yaw; p.speed = 0; p.vel.set(v.vx, 0, v.vz); p.onGround = true; p.noise = Math.abs(v.v) > 2 ? 22 : 8;   // (the sitting clip's hips are 0.63 m above its root)
     if (I.pressed('enter') || I.pressed('interact')) V.exit(p, true);
   };
+  // on two wheels: leaning with the machine, bent to the bars, a foot down when it stands. Where the wrists and ankles go (x is
+  // mirrored), how far the back bends, how high the hips sit
+  var RIDE = { motorbike: { hand: [0.32, 1.085, 0.295], foot: [0.175, 0.40, -0.20], bend: 0.36, hip: 0.93 }, ebike: { hand: [0.275, 1.135, 0.175], foot: [0.13, 0.385, -0.10], bend: 0.20, hip: 1.01, pedal: 0.12 } }, _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _x = new T.Vector3();
+  function bend(b, k) { b.parent.getWorldQuaternion(_q1); _q2.setFromAxisAngle(_x, k); b.quaternion.premultiply(_q1).premultiply(_q2).premultiply(_q1.invert()); b.updateMatrixWorld(true); }
+  function ride(p, v, k) {
+    var a = p.actor, b = a.bones, g = v.g, sc = (a.height || 1.8) / 1.8, i, sw = M.clamp(v.steer, -0.5, 0.5); g.updateMatrixWorld(true);
+    a.root.quaternion.copy(g.quaternion); a.root.position.set(0, k.hip - 0.655 * sc, v.ty.seat[2]).applyMatrix4(g.matrixWorld); a.root.updateMatrixWorld(true); _x.set(1, 0, 0).applyQuaternion(g.quaternion);
+    bend(b.spine_01, k.bend * 0.45); bend(b.spine_02, k.bend * 0.35); bend(b.spine_03, k.bend * 0.2); bend(b.neck_01, -k.bend * 0.2); bend(b.Head, -k.bend * 0.2);
+    for (i = 0; i < 2; i++) {
+      var sd = i ? 'r' : 'l', m = i ? -1 : 1, stand = i === 0 && Math.abs(v.v) < 1.2 && !v.air;
+      if (!i || !p.aiming && !(p.hipT > 0)) { _hl.set(m * k.hand[0], k.hand[1], k.hand[2] - m * k.hand[0] * sw).applyMatrix4(g.matrixWorld); b['upperarm_' + sd].getWorldPosition(_pl).add(_a.set(m * 0.7, -0.7, -0.3).applyQuaternion(g.quaternion)); RP.Chars.ikPole(b['upperarm_' + sd], b['lowerarm_' + sd], b['hand_' + sd], _hl, _pl, 1); }
+      var t = k.pedal ? v.turn * 0.45 + i * Math.PI : 0; _hl.set(m * k.foot[0], k.foot[1] + (k.pedal ? Math.cos(t) * k.pedal : 0), k.foot[2] + (k.pedal ? Math.sin(t) * k.pedal : 0)).applyMatrix4(g.matrixWorld);
+      if (stand) { _hl.set(0.42, 0, 0.02).applyMatrix4(g.matrixWorld); _hl.y = g.position.y + 0.10; } b['thigh_' + sd].getWorldPosition(_pl).add(_a.set(m * 0.35, 0.3, 1).applyQuaternion(g.quaternion)); RP.Chars.ikPole(b['thigh_' + sd], b['calf_' + sd], b['foot_' + sd], _hl, _pl, 1);
+    }
+  }
   // the driver's hands on the wheel, feet to the pedals (after the actor's pose is made)
   V.pose = function (p) {
-    var v = p.vehicle, a = p.actor, b = a.bones, w = v.g.userData.wheel; if (!w || !RP.Chars.ikPole) return; w.updateMatrixWorld(true); _hl.set(0.16, 0.02, 0).applyMatrix4(w.matrixWorld); _hr.set(-0.16, 0.02, 0).applyMatrix4(w.matrixWorld); var rq = a.root.quaternion;
+    var v = p.vehicle, a = p.actor, b = a.bones, w = v.g.userData.wheel; if (!w || !RP.Chars.ikPole) return; if (RIDE[v.type]) return ride(p, v, RIDE[v.type]); w.updateMatrixWorld(true); _hl.set(0.16, 0.02, 0).applyMatrix4(w.matrixWorld); _hr.set(-0.16, 0.02, 0).applyMatrix4(w.matrixWorld); var rq = a.root.quaternion;
     b.upperarm_l.getWorldPosition(_pl).add(_a.set(0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, _hl, _pl, 1);
     var vp = v.rpos || v.pos, vy = v.ryaw != null ? v.ryaw : v.yaw, c = Math.cos(vy), s = Math.sin(vy), se = v.ty.seat, fy = vp.y + se[1] - 0.26;
     for (var i = 0; i < 2; i++) { var sd = i ? 'r' : 'l', lx = se[0] + (i ? -0.11 : 0.13), lz = se[2] + 0.76; _hl.set(vp.x + lx * c + lz * s, fy, vp.z - lx * s + lz * c); b['thigh_' + sd].getWorldPosition(_pl).add(_a.set(0, 1, 0.6).applyQuaternion(rq)); RP.Chars.ikPole(b['thigh_' + sd], b['calf_' + sd], b['foot_' + sd], _hl, _pl, 1); }
