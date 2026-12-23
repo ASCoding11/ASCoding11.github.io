@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Intro film: the narrator now speaks on iPhone": "Película de introducción: el narrador ya habla en iPhone",
+    "Pressing Sound in the intro film now starts the narrator's voice on iPhone and iPad, where it used to stay silent.": "Al pulsar Sound en la película de introducción, la voz del narrador ya suena en iPhone y iPad, donde antes se quedaba en silencio.",
+    "If your phone is on silent, switch that off to hear it.": "Si tu teléfono está en silencio, quítalo para oírla.",
+    "Explore: Princeton's buildings now show on more phones": "Explore: los edificios de Princeton ya se ven en más teléfonos",
+    "Explore": "Explore",
+    "3D": "3D",
+    "Some Android phones could leave the buildings out. They now draw the whole campus.": "Algunos teléfonos Android podían dejar fuera los edificios. Ahora dibujan todo el campus.",
+    "Explore: walk around Princeton in 3D": "Explore: recorre Princeton en 3D",
+    "Explore": "Explore",
+    "3D": "3D",
+    "Walk, run or fly around the real campus, with every building where it truly stands.": "Camina, corre o vuela por el campus real, con cada edificio en su sitio verdadero.",
+    "Find 18 sights, from the bronze tigers to Blair Arch, or let the tour fly you to them all.": "Encuentra 18 lugares, de los tigres de bronce al arco de Blair, o deja que la visita guiada te lleve volando a todos.",
+    "Pick any hour and the season, then take a photo.": "Elige la hora y la estación, y haz una foto.",
+    "Walk around Princeton": "Recorrer Princeton",
     "Intro film: a tiger, a phoenix and a narrator": "Película de introducción: un tigre, un fénix y un narrador",
     "Home page": "Página de inicio",
     "Watch the intro": "Ver la introducción",

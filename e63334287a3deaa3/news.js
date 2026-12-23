@@ -117,6 +117,18 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.175.2', title: 'Intro film: the narrator now speaks on iPhone', kind: 'fix',
+     items: [
+      'Pressing Sound in the intro film now starts the narrator\'s voice on iPhone and iPad, where it used to stay silent.',
+      'If your phone is on silent, switch that off to hear it.']},
+    {date: '2026-12-23', version: '2.175.1', title: 'Explore: Princeton\'s buildings now show on more phones', kind: 'fix',
+     tags: ['Explore', '3D'], items: [
+      'Some Android phones could leave the buildings out. They now draw the whole campus.']},
+    {date: '2026-12-23', version: '2.175', title: 'Explore: walk around Princeton in 3D', kind: 'feature',
+     tags: ['Explore', '3D'], link: {text: 'Walk around Princeton', href: '/explore/princeton/'}, items: [
+      'Walk, run or fly around the real campus, with every building where it truly stands.',
+      'Find 18 sights, from the bronze tigers to Blair Arch, or let the tour fly you to them all.',
+      'Pick any hour and the season, then take a photo.']},
     {date: '2026-12-23', version: '2.174', title: 'Intro film: a tiger, a phoenix and a narrator', kind: 'feature',
      tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
       'A phoenix now flies through the Chicago shots, and a tiger runs across Princeton and up through the arch.',

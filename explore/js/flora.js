@@ -1,0 +1,109 @@
+/*
+ * Explore: trees, shrubs and grass (see explore/ in README.md).
+ *
+ * The survey says where every tree stands, how tall it is and how wide its crown is. Each is drawn as one of a few
+ * kinds, stretched to its own size: in full close by, simpler further off, and beyond that as a picture of itself taken
+ * from eight sides when the place loads. The kinds are grown by the kit (kit.js, K.tree) in a Web Worker.
+ */
+(function (G) {
+  'use strict';
+  const EX = G.EX = G.EX || {};
+  const F = EX.flora = {};
+  const TAU = Math.PI * 2;
+  // near-white tints: the colour of the season is laid over them, tree by tree
+  const T0 = [[1, 1, 1], [1.0, 0.92, 0.78], [0.9, 1.0, 0.95], [1, 0.97, 0.86]];
+  const broad = o => Object.assign({ levels: 4, kids: [5, 3, 3, 3], ratio: 0.73, taper: 0.6, up: 0.13, tints: T0, leaf: 'leaf' }, o);
+  // sheet: which picture of leaves it wears (0 elm, 1 maple, 3 oak, 4 needles)
+  F.KINDS = [
+    { id: 'maple', sheet: 1, sp: broad({ h: 17, trunk: 0.29, fork: 0.27, spread: [0.5, 0.6, 0.75, 0.9], up: 0.14, droop: 0.12, ratio: 0.72, leaves: 5.0, card: 1.4 }) },
+    { id: 'elm', sheet: 0, sp: broad({ h: 24, trunk: 0.4, fork: 0.3, spread: [0.4, 0.52, 0.72, 0.85], droop: 0.2, leaves: 4.6, card: 1.55 }) },
+    { id: 'oak', sheet: 3, sp: broad({ h: 21, trunk: 0.4, fork: 0.26, spread: [0.6, 0.62, 0.78, 0.9], up: 0.1, droop: 0.1, ratio: 0.74, leaves: 4.6, card: 1.5, taper: 0.62 }) },
+    { id: 'small', sheet: 0, sp: broad({ h: 7, trunk: 0.13, fork: 0.2, spread: [0.75, 0.7, 0.8], levels: 3, kids: [6, 4, 3], ratio: 0.68, droop: 0.05, leaves: 7, card: 0.85 }) },
+    { id: 'pine', sheet: 4, fir: { h: 17, r: 3.4 } }
+  ];
+  // the colours of a kind in a season: [colour, share]
+  F.SEASONS = {
+    autumn: {
+      maple: [[[0.50, 0.17, 0.02], 3], [[0.56, 0.26, 0.03], 3], [[0.42, 0.07, 0.02], 2], [[0.50, 0.34, 0.05], 2], [[0.17, 0.21, 0.04], 1]],
+      elm: [[[0.48, 0.34, 0.06], 4], [[0.38, 0.33, 0.07], 3], [[0.17, 0.23, 0.05], 3], [[0.42, 0.24, 0.05], 1]],
+      oak: [[[0.30, 0.14, 0.04], 3], [[0.36, 0.20, 0.05], 3], [[0.15, 0.19, 0.045], 3], [[0.38, 0.11, 0.035], 1]],
+      small: [[[0.44, 0.09, 0.03], 2], [[0.50, 0.28, 0.05], 2], [[0.16, 0.22, 0.05], 3], [[0.35, 0.17, 0.06], 1]],
+      pine: [[[0.055, 0.095, 0.045], 1], [[0.07, 0.11, 0.05], 1]], grass: [1.0, 0.8, 0.86], leafy: 1
+    },
+    summer: {
+      maple: [[[0.10, 0.18, 0.03], 3], [[0.13, 0.21, 0.035], 2], [[0.17, 0.045, 0.04], 0.25]], elm: [[[0.12, 0.20, 0.04], 1], [[0.10, 0.17, 0.035], 1]], oak: [[[0.085, 0.15, 0.03], 1], [[0.11, 0.18, 0.035], 1]],
+      small: [[[0.13, 0.21, 0.045], 3], [[0.10, 0.16, 0.04], 2], [[0.2, 0.06, 0.06], 0.4]], pine: [[[0.055, 0.10, 0.045], 1], [[0.07, 0.115, 0.05], 1]], grass: [0.84, 0.86, 0.8], leafy: 0
+    },
+    spring: {
+      maple: [[[0.20, 0.27, 0.05], 3], [[0.24, 0.26, 0.06], 2]], elm: [[[0.19, 0.27, 0.06], 1], [[0.16, 0.25, 0.05], 1]], oak: [[[0.21, 0.24, 0.07], 1], [[0.17, 0.23, 0.05], 1]],
+      small: [[[0.62, 0.40, 0.44], 3], [[0.70, 0.62, 0.60], 3], [[0.58, 0.28, 0.38], 1], [[0.18, 0.26, 0.05], 2]], pine: [[[0.06, 0.105, 0.045], 1], [[0.075, 0.12, 0.05], 1]], grass: [0.9, 0.95, 0.8], leafy: 0
+    }
+  };
+
+  /* ---------- growing (in the worker) ---------- */
+  function card(b, x, y, z, s, nx, ny, nz, R, cells, t) {
+    let fx = nx + (R() - 0.5) * 0.9, fy = ny + (R() - 0.5) * 0.9, fz = nz + (R() - 0.5) * 0.9; const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
+    let rx = -fz, ry = 0, rz = fx; const rl = Math.hypot(rx, rz) || 1; rx /= rl; rz /= rl; const tx = fy * rz - fz * ry, ty = fz * rx - fx * rz, tz = fx * ry - fy * rx;
+    const a = R() * TAU, c = Math.cos(a) * s / 2, d = Math.sin(a) * s / 2, ax = rx * c + tx * d, ay = ry * c + ty * d, az = rz * c + tz * d, bx = -rx * d + tx * c, by = -ry * d + ty * c, bz = -rz * d + tz * c;
+    const k = Math.floor(R() * cells), u = (k % 2) * 0.5, v = Math.floor(k / 2) * 0.5; b.tint(t[0], t[1], t[2]);
+    b.vert(x - ax - bx, y - ay - by, z - az - bz, nx, ny, nz, u, v); b.vert(x + ax - bx, y + ay - by, z + az - bz, nx, ny, nz, u + 0.5, v); b.vert(x + ax + bx, y + ay + by, z + az + bz, nx, ny, nz, u + 0.5, v + 0.5);
+    b.vert(x - ax - bx, y - ay - by, z - az - bz, nx, ny, nz, u, v); b.vert(x + ax + bx, y + ay + by, z + az + bz, nx, ny, nz, u + 0.5, v + 0.5); b.vert(x - ax + bx, y - ay + by, z - az + bz, nx, ny, nz, u, v + 0.5);
+  }
+  // one flat spray of needles: it starts d along the bearing a0 at height y and runs l along the bearing a, w wide, dipping
+  function spray(b, R, d, y, a0, a, l, w, dip, tl, dark, light) {
+    const c = Math.cos(a), s = Math.sin(a), ox = Math.cos(a0) * d, oz = Math.sin(a0) * d, ux = -s * Math.cos(tl), uy = Math.sin(tl), uz = c * Math.cos(tl), y1 = y - l * dip, cell = Math.floor(R() * 4), cu = (cell % 2) * 0.5, cv = Math.floor(cell / 2) * 0.5;
+    const p = (e, g, h) => [ox + c * e + ux * g, h + uy * g, oz + s * e + uz * g], nr = q => { const x = ox * 0.5 + c * q, z = oz * 0.5 + s * q, L = Math.hypot(x, 0.75, z); return [x / L, 0.75 / L, z / L]; }, n0 = nr(0.2), n1 = nr(1.1), A = p(0, -w * 0.4, y), B = p(0, w * 0.4, y), C = p(l, w, y1), D = p(l, -w, y1);
+    b.tint(dark, dark, dark); b.vert(...A, ...n0, cu, cv); b.vert(...B, ...n0, cu + 0.5, cv); b.tint(light, light, light); b.vert(...C, ...n1, cu + 0.5, cv + 0.5); b.tint(dark, dark, dark); b.vert(...A, ...n0, cu, cv); b.tint(light, light, light); b.vert(...C, ...n1, cu + 0.5, cv + 0.5); b.vert(...D, ...n1, cu, cv + 0.5);
+  }
+  // an evergreen: a straight trunk with tiers of boughs that dip towards their tips
+  function fir(K, b, o, seed, lod) {
+    const R = K.RNG(seed), H = o.h, rings = []; for (let i = 0; i <= 6; i++) rings.push({ p: [Math.sin(i * 1.7) * 0.05, i / 6 * H * 0.97, Math.cos(i * 1.3) * 0.05], r: 0.24 * (1 - i / 6.4) * (i ? 1 : 1.4) }); b.set('bark'); b.tint(0.8); b.loft(rings, lod ? 6 : 10, { capEnd: true }); b.set('leaf');
+    const tiers = lod > 1 ? 9 : lod ? 22 : 34;
+    for (let i = 0; i < tiers; i++) {
+      const f = (i + R() * 0.6) / tiers, y = H * (0.1 + 0.88 * f), r = o.r * Math.pow(1 - f, 0.8) * (0.85 + R() * 0.3) + 0.25, n = lod > 1 ? 4 : lod ? 7 : Math.round(9 - 3 * f);
+      for (let k = 0; k < n; k++) {
+        const a = k / n * TAU + i * 2.4 + R() * 0.5, dip = 0.16 + 0.26 * (1 - f), l = r * (0.8 + R() * 0.35), sh = 0.62 + 0.38 * R();
+        if (lod) { spray(b, R, 0.05, y, 0, a, l, l * 0.42 * 1.2, dip, (R() - 0.5) * 0.6, 0.5 * sh, sh); continue; }
+        // near by, a bough is several sprays set along its stem, turned left and right, the last one its tip
+        const m = l > 1.6 ? 5 : l > 0.8 ? 3 : 2; for (let q = 0; q < m; q++) { const u = q / m, sd = q === m - 1 ? 0 : (q % 2 ? 1 : -1) * (0.55 + R() * 0.3), d = l * (0.08 + 0.74 * u), sl = Math.min(l, l * (0.5 - 0.16 * u) + 0.25); spray(b, R, d, y - d * dip * (0.8 + 0.2 * u), a, a + sd, sl, sl * 0.36, dip + 0.1 + 0.12 * R(), (R() - 0.5) * 0.9, (0.42 + 0.3 * u) * sh, (0.75 + 0.25 * u) * sh); }
+      }
+    }
+    b.tint(1);
+  }
+  // a clipped or loose shrub about one metre across
+  function shrub(K, b, seed, lod) {
+    const R = K.RNG(seed), n = lod ? 26 : 110; b.set('leaf');
+    for (let i = 0; i < n; i++) { const a = R() * TAU, y = 1 - R() * 0.95, r = Math.sqrt(1 - y * y * 0.9), d = 0.62 + 0.38 * Math.sqrt(R()), x = Math.cos(a) * r * d * 0.5, z = Math.sin(a) * r * d * 0.5, h = (0.12 + y * 0.8) * (0.55 + 0.45 * d), nl = Math.hypot(x, h * 0.6 + 0.15, z), s = (0.45 + 0.6 * d) * (0.8 + 0.4 * R()) * (0.45 + 0.55 * h); card(b, x, h, z, lod ? 0.55 : 0.3, x / nl, (h * 0.6 + 0.15) / nl, z / nl, R, 4, [s, s, s]); }
+    b.tint(1);
+  }
+  F.grow = function (K, detail) {
+    const out = [], transfer = [], pack = (b, name, o) => { const f = K.finish(b), q = f.buckets; out.push(Object.assign({ name, bark: q.bark, leaf: q.leaf || q.leafX }, o)); transfer.push(...f.transfer); };
+    F.KINDS.forEach((kd, ki) => {
+      for (let v = 0; v < 2; v++) for (let lod = 0; lod < 3; lod++) {
+        const b = new K.Builder(lod === 0 ? Math.min(2, detail + 1) : 0); let r = 0;
+        if (kd.fir) fir(K, b, kd.fir, 40 + v * 9, lod);
+        else {
+          const sp = Object.assign({}, kd.sp);
+          if (lod === 0 && detail < 2) { sp.leaves *= 0.8; sp.card *= 1.12; }
+          if (lod === 1) { sp.levels = 3; sp.leaves = sp.leaves * (kd.id === 'small' ? 1.3 : 1.25); sp.card *= 1.75; sp.barkTo = 2; }
+          if (lod === 2) { sp.levels = 3; sp.leaves = sp.leaves * 0.42; sp.card *= 2.7; sp.barkTo = 0; }
+          if (kd.id === 'small' && lod) sp.levels = 3;
+          r = K.tree(b, sp, 300 + ki * 31 + v * 7).r;
+        }
+        // its real height and reach, so it can be stretched to a surveyed tree's
+        let h = 0, w = 0; Object.keys(b.bufs).forEach(k => { const B = b.bufs[k]; for (let i = 0; i < B.n; i++) { h = Math.max(h, B.p[i * 3 + 1]); w = Math.max(w, Math.hypot(B.p[i * 3], B.p[i * 3 + 2])); } });
+        pack(b, kd.id + v, { kind: ki, v, lod, h, w, r });
+      }
+    });
+    for (let lod = 0; lod < 2; lod++) { const b = new K.Builder(1); shrub(K, b, 77, lod); pack(b, 'shrub', { kind: -1, v: 0, lod, h: 1, w: 0.6 }); }
+    return { trees: out, transfer };
+  };
+
+  // which kind a surveyed tree is drawn as: small ones ornamental, narrow tall ones often evergreen, the rest in clumps
+  F.kindOf = (x, y, h, r) => {
+    const n = EX.kit.vnoise(x * 0.018 + 7, y * 0.018 + 3), u = EX.kit.vnoise(x * 3.1 + 0.5, y * 3.1 + 0.5);
+    if (h < 8.5) return u < 0.1 ? 4 : 3;
+    if (r / h < 0.16 && u < 0.42 || u < 0.03) return 4;
+    const k = n * 0.62 + u * 0.38; return h > 22 ? (k < 0.5 ? 1 : 2) : k < 0.4 ? 0 : k < 0.62 ? 2 : k < 0.75 ? 1 : 0;
+  };
+})(typeof self !== 'undefined' ? self : this);
