@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Phones: the Leaderboard strip stops covering menu buttons": "Teléfonos: la barra de Tablas ya no tapa los botones del menú",
+    "In 37 games, the Leaderboard and Ranked strip sat on top of menu buttons on phones. It is now one small round button in the corner.": "En 37 juegos, la barra de Tablas y Con ranking tapaba botones del menú en los teléfonos. Ahora es un solo botón redondo y pequeño en la esquina.",
+    "To switch between Ranked and Unranked on a phone, scroll to the end of the menu.": "Para cambiar entre Con ranking y Sin ranking en un teléfono, baja hasta el final del menú.",
     "Explore: walk around the University of Chicago in 3D": "Explore: recorre la Universidad de Chicago en 3D",
     "Explore": "Explore",
     "Walk around UChicago": "Recorrer UChicago",

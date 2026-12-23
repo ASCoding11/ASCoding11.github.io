@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.177.1', title: 'Phones: the Leaderboard strip stops covering menu buttons', kind: 'fix',
+     items: [
+      'In 37 games, the Leaderboard and Ranked strip sat on top of menu buttons on phones. It is now one small round button in the corner.',
+      'To switch between Ranked and Unranked on a phone, scroll to the end of the menu.']},
     {date: '2026-12-23', version: '2.177', title: 'Explore: walk around the University of Chicago in 3D', kind: 'feature',
      tags: ['Explore'], link: {text: 'Walk around UChicago', href: '/explore/chicago/'}, items: [
       'The second real place to explore: about 800 buildings and 4,700 trees, each where it really stands.',
