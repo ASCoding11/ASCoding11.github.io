@@ -24,7 +24,9 @@
     { id: 'map', secs: 8, when: () => played > 40, until: () => !!(SW.hud.mapOpen && SW.hud.mapOpen()),
       keys: 'M opens the map of the whole city.', touch: 'The map button shows the whole city.' },
     { id: 'camera', secs: 8, when: () => driven > 45 && inCar() && heat() === 0, until: () => !!SW.settings.farCam,
-      keys: 'C moves the camera further back.', touch: null }
+      keys: 'C moves the camera further back.', touch: null },
+    { id: 'radio', secs: 8, when: () => !!SW.music && SW.settings.music > 0 && driven > 90 && inCar() && heat() === 0 && !job(), until: () => false,
+      keys: 'R changes the radio station.', touch: 'Pick a radio station in Settings.' }
   ];
   const words = (h) => (SW.touch ? h.touch : h.keys);
   function put(on) { if (on === shown) return; shown = on; if (SW.hud && SW.hud.hint) SW.hud.hint(on ? words(cur) : null); }

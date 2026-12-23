@@ -11,7 +11,7 @@
      engine -> engineDuck -\
      amb    -> ambDuck    --+-> game (state gate) -\
      sfx    ---------------/                        +-> master (settings.vol squared) -> compressor -> soft clip -> out
-     ui     ---------------------------------------/
+     ui     ---------------------------------------/     (master is SW.audio.out: the music joins there, from music.js)
    The game gate closes in 'pause' and when the tab is hidden; UI stays live so menu blips are heard. After a pause
    has been quiet for a moment the context itself is suspended. The duck buses dip engine and ambience under
    stingers (mission-done, mission-fail, heat-up, a big crash) and recover over about a second.
@@ -95,6 +95,7 @@
     comp.threshold.value = T.comp.threshold; comp.knee.value = T.comp.knee; comp.ratio.value = T.comp.ratio; comp.attack.value = T.comp.attack; comp.release.value = T.comp.release;
     comp.connect(pre);
     n.master = gain(0, comp); n.master.gain.setTargetAtTime(volGain(), t0, 0.08);   // fade in from silence
+    A.out = n.master;                       // music.js plays into here: past the game gate, under Volume and the compressor
     n.game = gain(0, n.master);
     n.ui = gain(T.bus.ui, n.master);
     n.engDuck = gain(1, n.game); n.ambDuck = gain(1, n.game);
@@ -477,7 +478,7 @@
   }
   function idleCheck() {                     // suspend a real context while nothing should be heard
     if (!ctx || offline) return;
-    const need = !hidden && (SW.state !== 'pause' || performance.now() < uiUntil);
+    const need = !hidden && (SW.state !== 'pause' || performance.now() < uiUntil || !!(SW.music && SW.music.wants()));
     try { if (need && ctx.state === 'suspended') ctx.resume(); else if (!need && ctx.state === 'running') ctx.suspend(); } catch (e) {}
   }
   function unlock() {
