@@ -15,7 +15,7 @@
   'use strict';
   var LIST = {
     villa: [
-      { id: 'guests', text: 'Stand among the party guests unseen, before you take the ledger.' },
+      { id: 'guests', text: 'Stand among the party guests unseen, before you take the ledger.', say: 'Stand among the party guests unseen.' },
       { id: 'hands', text: 'Leave with the ledger without taking down a guard.', end: true },
       { id: 'lose', text: 'Raise the alarm, then lose them before you leave.' }],
     piazza: [
@@ -46,8 +46,7 @@
     if (!Array.isArray(RP.save.goals[m])) RP.save.goals[m] = [];
     RP.save.goals[m].push(id); fresh.push(id); RP.writeSave(); return true;
   }
-  // (one short line: the goal up to its first comma, the rest is on the card)
-  function say(line, g) { RP.emit('toast', RP.t(line, { g: RP.t(g.text).split(',')[0].replace(/\.$/, '') })); }
+  function say(line, g) { RP.emit('toast', RP.t(line, { g: RP.t(g.say || g.text) })); }   // (say: a shorter one for the line in play)
   function earn(id) { var g = here(id); if (g && !lost(id) && put(st.m.id, id)) say('Goal earned: {g}', g); }
   function lose(id) { var g = here(id); if (!g || lost(id)) return; st.lost.push(id); if (!own(st.m.id, id)) say('Goal lost: {g}', g); }
 
