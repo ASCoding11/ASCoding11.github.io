@@ -62,7 +62,7 @@
       (p.own.ground || []).forEach(function (g) { if (g[3]) return; var c = MAT[g[0]][1]; fill([g[2].map(function (v, i) { return (v - b[i & 1]) * 100; })], w, h, function (i) { R[i] = c; Y[i] = g[1] * 100; if (g[1]) p.hilly = true; }); });
     });
     // (rocks: heights on a coarse grid, then for every cell)
-    if (K.rock) (J.r || []).forEach(function (r) { var g; Q.push(function () { g = K.rock(r.map(function (v, i) { return v / 100 + b[i & 1]; })); p.rk.push(g); }, function () { fill([r], w, h, function (i) { var y = K.rockY(g, b[0] + (i % w + 0.5) / 2, b[1] + (Math.floor(i / w) + 0.5) / 2); if (y > 0.02) { R[i] = 11; Y[i] = y * 100; p.hilly = true; } }); }); });
+    if (K.rock) (J.r || []).forEach(function (r) { var g; Q.push(function () { g = K.rock(r.map(function (v, i) { return v / 100 + b[i & 1]; }), p.own.rockTop); p.rk.push(g); }, function () { fill([r], w, h, function (i) { var y = K.rockY(g, b[0] + (i % w + 0.5) / 2, b[1] + (Math.floor(i / w) + 0.5) / 2); if (y > 0.02) { R[i] = 11; Y[i] = y * 100; p.hilly = true; } }); }); });
     // (forms: shapes of our own you can walk on, {q: outline, y: function (x, z) height over the ground, e: size of a cell, s: style}: bowls to skate in, boulders)
     (p.own.forms || []).forEach(function (f) { for (var r = 0; r < h; r += 16) (function (r) { Q.push(function () { fill([f.q.map(function (v, i) { return (v - b[i & 1]) * 100; })], w, h, function (i) { var y = f.y(b[0] + (i % w + 0.5) / 2, b[1] + (Math.floor(i / w) + 0.5) / 2); R[i] = f.k || 6; if (y > 0.02) { Y[i] = y * 100; p.hilly = true; } }, r, r + 16); }); })(r); });
     if (p.own.h) for (var hr = 0; hr < h; hr += 24) (function (r) { Q.push(function () { hills(p, r * w, Math.min(h, r + 24) * w); }); })(hr);

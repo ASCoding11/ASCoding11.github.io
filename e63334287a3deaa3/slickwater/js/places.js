@@ -7,7 +7,7 @@ RP.PLACES = {
   auction: { x: 1898, z: -2159, door: [1898, -2159.5, 1.83], name: 'York Avenue auction house' },
   bastionYard: { x: 2583, z: 2457, door: [2583, 2457, 1.57], name: "Bastion's yard, East 14th Street" },
   battery: { x: 617, z: 6594, door: [615.5, 6595.5, 1.18], name: 'The Battery' },
-  belvedere: { x: 55, z: -2767, door: [46.5, -2769.5, 1.31], name: 'Belvedere Castle' },
+  belvedere: { x: 62, z: -2764, door: [60.5, -2746.2, 3.14], name: 'Belvedere Castle' },
   bethesda: { x: 212, z: -2169, door: [212, -2169, 1.7], name: 'Bethesda Terrace' },
   bowBridge: { x: 60, z: -2311, door: [55, -2328.5, 0.26], name: 'Bow Bridge' },
   brooklynBridge: { x: 1037, z: 5238, door: [1037, 5236, 0.39], name: 'Brooklyn Bridge, Manhattan end' },

@@ -11,8 +11,8 @@ const WAYS = {
   pier15: [1488.2, 5883.0, 1.219, 800, r => r.max > 5.9 && r.end > 5.9 && r.d > 45], ramp: [1484.0, 5859.4, 1.219, 1500, r => r.max > 3.3 && r.end < 0.5 && r.d > 90], under: [1495.2, 5869.7, 1.219, 1600, r => r.max < 0.6 && r.d > 100],
   // over a knoll in Central Park
   knoll: [346, -1238, Math.PI, 700, r => r.max > 1.8 && r.d > 30],
-  // round Belvedere Castle's front door (its wall must stop you), and over the rock under its terrace
-  castle: [44, -2769.5, 1.57, 200, r => r.d < 5 && r.max < 0.5], vista: [63.5, -2786, 0.35, 420, r => r.max > 1.2 && r.d > 8],
+  // up Belvedere Castle's stairs onto its terrace, and over the rock under it
+  castle: [60.5, -2746, Math.PI, 500, r => r.max > 5.2 && r.end > 5.2 && r.d > 18], vista: [37, -2790, 1.57, 420, r => r.max > 1.2 && r.d > 8],
   // the High Line's seats over Tenth Avenue: down the steps to the window, which must stop you
   // the Spur: from the High Line into the passage; between the woods to the boat; along the bridge of trees; through the timber; down the stairs
   mouth: [-195, 4172.5, -1.45, 900, r => r.d > 35 && r.end > 0.1, 1.5], finger: [-268, 4187.6, -1.194, 1700, r => r.d > 100 && r.end > 0.1, 1.5],
