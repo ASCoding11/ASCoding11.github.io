@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Slipstream: a tidier screen on sideways phones",
+  "tags": [
+    "Slipstream"
+  ],
+  "items": [
+    "The big qualifying and jump start messages no longer sit behind the panels, and the dash no longer covers the timing tower on smaller phones."
+  ],
+  "es": {
+    "Slipstream: a tidier screen on sideways phones": "Slipstream: una pantalla más ordenada con el móvil de lado",
+    "Slipstream": "Slipstream",
+    "The big qualifying and jump start messages no longer sit behind the panels, and the dash no longer covers the timing tower on smaller phones.": "Los mensajes grandes de clasificación y salida adelantada ya no quedan detrás de los paneles, y el tablero ya no tapa la torre de tiempos en los móviles más pequeños."
+  }
+}
