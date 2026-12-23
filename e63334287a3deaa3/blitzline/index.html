@@ -418,9 +418,9 @@ const TEAMS = [
 // juke: the chance your juke beats a tackler; help: how much your receivers win a ball a defender is also near (0 none); userTk scales how well your own side tackles and picks passes off;
 // stam: how fast your sprint runs out; fgWin: how wide the green part of the kick meter is
 const DIFFS = {
-  rookie: { n: 'Rookie', lvl: 1, spd: 1, tackle: 0.83, shed: 1.02, cover: 0.97, qbErr: 0.9, intc: 0.3, react: 0.23, juke: 0.72, help: 0.3, userTk: 1, stam: 1, fgWin: 1 },
-  pro: { n: 'Pro', lvl: 2, spd: 1.02, tackle: 0.82, shed: 1.1, cover: 0.99, qbErr: 0.62, intc: 0.4, react: 0.17, juke: 0.54, help: 0.15, userTk: 0.95, stam: 1.15, fgWin: 0.85 },
-  allstar: { n: 'All-Star', lvl: 3, spd: 1.07, tackle: 0.91, shed: 1.25, cover: 1.07, qbErr: 0.38, intc: 0.54, react: 0.1, juke: 0.36, help: 0, userTk: 0.86, stam: 1.3, fgWin: 0.72 }
+  rookie: { n: 'Rookie', lvl: 1, spd: 1, tackle: 0.83, shed: 1.02, cover: 0.97, qbErr: 0.77, intc: 0.15, react: 0.23, juke: 0.72, help: 0.4, userTk: 1, front: 0.8, stam: 1, fgWin: 1 },
+  pro: { n: 'Pro', lvl: 2, spd: 1.02, tackle: 0.82, shed: 1.1, cover: 0.99, qbErr: 0.53, intc: 0.2, react: 0.17, juke: 0.54, help: 0.3, userTk: 0.95, front: 0.6, stam: 1.15, fgWin: 0.85 },
+  allstar: { n: 'All-Star', lvl: 3, spd: 1.07, tackle: 0.91, shed: 1.25, cover: 1.07, qbErr: 0.38, intc: 0.27, react: 0.1, juke: 0.36, help: 0.1, userTk: 0.86, front: 1.05, stam: 1.3, fgWin: 0.72 }
 };
 
 // ---------- positions, formations and plays ----------
@@ -1091,7 +1091,7 @@ const clkText = (s) => { const c = Math.ceil(s - 1e-6); return Math.floor(c / 60
 const lateHalf = () => (G.q === 2 || G.q >= 4);
 // the end of a half with nothing to protect: nobody lets the clock run down. Two minutes at most, less in a short quarter
 // (its last sixth, or its last third for a side that is level or behind at the end), or half the game would be a two-minute drill
-const hurry = (team) => lateHalf() && G.clk <= Math.min(120, G.qlen / (G.q >= 4 && lead(team) <= 0 ? 3 : 6)) && !(G.q >= 4 && lead(team) > 0);
+const hurry = (team) => lateHalf() && G.clk <= Math.min(120, G.qlen / (G.q >= 4 && lead(team) <= 0 ? 2 : 2.5)) && !(G.q >= 4 && lead(team) > 0);
 
 // ---------- players for a play ----------
 const NUMS = { QB: '7', RB: '24', FB: '44', WR1: '11', SL: '83', WR2: '18', TE: '87', C: '55', LG: '66', RG: '71', LT: '74', RT: '78', LE: '92', DT1: '97', DT2: '90', RE: '94', WLB: '53', MLB: '52', SLB: '58', CB1: '21', NB: '31', CB2: '26', FS: '38', SS: '33', K: '3' };
@@ -1280,7 +1280,7 @@ function runClock(s) {
 function twoMinute() { G.warned = true; G.clkOn = G.clkReady = false; if (G.mode !== 'live') { banner('TWO-MINUTE WARNING', 'The clock stops', ''); SFX.whistle(); } }
 // the accelerated clock: once a play is called the huddle is skipped, and both clocks jump to where it would have broken
 function skipHuddle() {
-  const to = hurry(G.poss) ? 22 : G.poss === 0 && !G.auto ? 10 : 7, d = G.pc - to; if (d <= 0) return;
+  const to = hurry(G.poss) ? 22 : G.poss === 0 && !G.auto ? 15 : 12, d = G.pc - to; if (d <= 0) return;
   G.pc = to;
   if (G.clkOn) { G.st[G.poss].top += Math.min(d, G.clk); runClock(d); }
 }
@@ -1760,7 +1760,7 @@ function engage(dt) {
     const g = c || G.ball, gx = g.x - t.x, gz = g.z - t.z, gl = Math.hypot(gx, gz) || 1;
     if (((b.x - t.x) * gx + (b.z - t.z) * gz) / gl < -0.15 && run) continue; // no blocks from behind
     b.eng = t.i; t.eng = b.i; t.engT = 0;
-    const u = Math.random(), hard = t.team === 1 ? D().shed : t.team === 0 && !G.auto ? 1.05 : 1;
+    const u = Math.random(), hard = t.team === 1 ? D().shed : G.auto ? 1 : run ? D().front : 1.05; // front: how fast your side gets off a block against the run
     // how long he is held: linemen in pass protection hold up best, downfield blocks are short
     const base = b.job === 'ol' ? (run ? (t.job === 'rush' ? 2.3 : 1.4) : 3.65) : b.job === 'protect' || b.job === 'pickup' || b.role === 'FB' || b.role === 'TE' ? (run ? (t.job === 'rush' ? 1.7 : 1.2) : 2.4) : G.caught ? 0.6 : 1.0;
     t.shed = base * (0.42 + 0.95 * Math.pow(u, 0.8) + (u > 0.75 ? (u - 0.75) * 3 : 0)) / hard * (t.i === G.user && !G.auto ? 0.6 : 1);
@@ -2230,7 +2230,7 @@ function landKick() {
     if (Math.random() < (G.fair ? 0.004 : 0.012)) { b.touch = true; b.last = r.team; G.fumbled = r.team; G.fumZ = b.tz; loosen(b.tx, 1.1, b.tz, rnd(-3, 3), rnd(-3, 3), 2); banner('MUFFED', 'The ball is loose!', tone01(o)); if (!G.auto) { setButtons('def'); setHint('loose'); if (o === 0) G.steer = false; } return; }
     b.st = 'held'; b.h = r.i; b.touch = true; r.catchT = 0.35; r.wave = 0; SFX.catch(); G.phase = 'run'; r.la = 0; if (!G.tryFor && G.clk > 0) G.clkOn = true;
     if (G.fair) return deadBall('fair', r);
-    if (inEnd) { G.kneelT = 0; G.steer = r.team === 0 && !!(input.x || input.y); if (r.team === 0 && !G.auto) setHint('kneel'); if ((r.team === 1 || G.auto) && (b.tz - goalOf(o)) * dir < 2.5 && Math.random() < 0.6) G.kneelT = null; }
+    if (inEnd) { G.kneelT = 0; G.steer = r.team === 0 && !!(input.x || input.y); if (r.team === 0 && !G.auto) setHint('kneel'); if ((r.team === 1 || G.auto) && (b.tz - goalOf(o)) * dir < 2.5 && Math.random() < 0.3) G.kneelT = null; }
     else if (!G.auto && r.team === 0) setHint('run');
     if (!G.auto) setButtons(r.team === 0 ? 'carry' : 'def');
     return;
@@ -2376,7 +2376,7 @@ function afterPlay() {
   const kick = G.kind !== 'scrim';
   if (kick || r.team !== o && r.kind !== 'inc') { // a kick, or a turnover: a new series where it ended
     const t = r.team; if (G.ot && kick && t === o) G.ot.had[1 - o] = true;
-    if (r.kind === 'touchback') return series(t, ownGoal(t) + dirOf(t) * (G.kind === 'kickoff' ? 25 : 20), 0);
+    if (r.kind === 'touchback') return series(t, ownGoal(t) + dirOf(t) * (G.kind === 'kickoff' ? 35 : 20), 0);
     return series(t, r.z, r.x);
   }
   // an ordinary down
@@ -2394,7 +2394,7 @@ function tryNow(team) {
   if (G.ot && G.ot.had[1 - team] && L > 0) return endGame();
   G.los = team === 0 ? 98 : 2; G.bx = 0; G.down = 1; G.fd = goalOf(team); updateHUD();
   const two = () => { G.kick = null; G.untimed = true; openCaller(); };
-  const late = G.q >= 4 || (G.q === 3 && G.clk < 200), want = late && (L === -2 || L === -5 || L === 1 || L === 5 || L === -10 || L === -8 && Math.random() < 0.6);
+  const late = G.q >= 4 || (G.q === 3 && G.clk < 200), want = late && (L === -2 || L === -5 || L === 1 || L === 5 || L === -10 || L === -8 && Math.random() < 0.6 || team === 1 && L === -1 && G.q === 4 && G.clk < 45 && Math.random() < 0.7); // down one with no time left, they often go for the win
   if (team === 1 || G.auto) return want ? two() : startKick('xp');
   setupPlay(); G.mode = 'choice';
   const opts = [{ t: 'Kick', s: 'Extra point: worth 1', go: () => startKick('xp') }, { t: 'Go for two', s: 'One play from the 2: worth 2', go: two }];
@@ -2440,7 +2440,7 @@ const HINTS = {
   fgdef: { kb: 'They are kicking', touch: 'They are kicking', pad: 'They are kicking' },
   fair: { kb: 'Space waves for a fair catch · or catch it and run', touch: 'FAIR CATCH, or catch it and run', pad: 'A waves for a fair catch · or catch it and run' },
   fairon: { kb: 'Fair catch', touch: 'Fair catch', pad: 'Fair catch' },
-  kneel: { kb: 'Run it out, or stand still for the 25', touch: 'Run it out, or stand still for the 25', pad: 'Run it out, or stand still for the 25' }
+  kneel: { kb: 'Run it out, or stand still for the 35', touch: 'Run it out, or stand still for the 35', pad: 'Run it out, or stand still for the 35' }
 };
 function setHint(k) { hintKey = k || ''; const h = HINTS[hintKey], t = h ? h[device] : ''; $('hint').textContent = t; $('hint').hidden = !t; }
 function setDevice(d) {
