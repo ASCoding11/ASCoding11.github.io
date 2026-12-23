@@ -89,7 +89,7 @@
   function bays(r, q, i, m) {
     var door = m > 1 ? (q.h + i) % m : -1, out = [], a, h; for (a = 0; a < m; a++) { h = q.h + a * 7 + i * 3; out.push({ k: a === door ? 'door' : (q.meat ? h % 7 === 3 : q.west ? h % 3 === 0 : h % 5 === 4) ? 'gate' : 'shop', c: q.west ? ['grey', 'black', 'white'][h % 3] : PT[h % PT.length], d: h % 2 }); } return out;
   }
-  function shopTop(q) { return q.meat ? Math.min(q.g - 0.45, 3.6) : q.g - 0.45; }   // (under the meatpackers' awning, or nobody could read the name)
+  function shopTop(q) { return Math.max(q.meat ? Math.min(q.g - 0.45, 3.6) : q.g - 0.45, Math.min(q.H - 0.3, 3.3)); }   // (under the meatpackers' awning, or nobody could read the name; and never lower than a door)
   // the same for the shops: one front a side, m bays wide, 0.7 m of pier at each end (loft: true)
   function lofts(r) {
     var q = parts(r), out = []; if (q.t !== 'iron') r[8].forEach(function (i) { var s = V.side(r[3], i), l = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]), m = Math.max(1, Math.round((l - 1.4) / 5.4)); if (l >= 4) out.push({ a: s[0], b: s[1], H: q.H, g: q.g, n: m, e: 0.7, c: 'black', d: 0, loft: bays(r, q, i, m), top: shopTop(q), meat: q.meat }); }); return out;

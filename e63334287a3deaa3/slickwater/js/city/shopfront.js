@@ -198,6 +198,7 @@
       if (!f && Math.abs(mx) <= 128 && Math.abs(mz) <= 128 && !S.near([h.x, h.z], [h.x1, h.z1])) {   // the City's outline is cut up otherwise than the commission's: the shops of the nearest front on the same line, back to front, so two neighbours don't get the same one first
         best = 1e9; D.f.forEach(function (q) { var u = ((q.x - mx) * (h.x1 - h.x) + (q.z - mz) * (h.z1 - h.z)) / L, v = ((q.x - mx) * (h.z1 - h.z) - (q.z - mz) * (h.x1 - h.x)) / L; u = Math.abs(u); if (Math.abs(v) < 2.5 && u < (L + q.L) / 2 + 2 && u < best) { best = u; f = q; } });
         if (f) f = Object.assign({}, f, { id: f.id + 7777, shops: f.shops.slice().reverse().map(function (s) { return Object.assign({}, s, { at: f.nc - s.at - s.c }); }) });
+        else { D.f.some(function (q) { return q.shops.some(function (s) { return s.K.name === 'lobby' && (f = Object.assign({}, q, { id: Math.abs(Math.round(h.x * 7 + h.z * 13)) + 90000, nc: 1, ups: [], shops: [Object.assign({}, s, { at: 0, c: 1 })] })); }); }); }   // a back street, with no shops in the City's register: the lofts' own lobby and workroom behind the glass
       }
       if (!f) return;
       var dx = (h.x1 - h.x) / L, dz = (h.z1 - h.z) / L; t.fronts.push({ x: h.x - t.x0 - 128, z: h.z - t.z0 - 128, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: h.g, H: h.H, b: -1, si: 2, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: [], id: f.id, wall: -1, n: 0, iron: { n: h.n, e: h.e, d: h.d, c: h.c, loft: h.loft, top: h.top, meat: h.meat } });
