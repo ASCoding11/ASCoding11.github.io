@@ -312,12 +312,12 @@ jonah: Get in.
   > Súbete.
 
 == off1 chat
-{?gusbridge} jonah: Gus says the bridge takes anything, if you don't stop.
-  > Gus dice que el puente aguanta lo que sea, si no te paras.
+{?gusbridge} jonah: Gus says this road holds anything, if you don't stop.
+  > Gus dice que esta autopista aguanta lo que sea, si no te paras.
 {?gusbridge} mara: Who's Gus?
   > ¿Quién es Gus?
-{?gusbridge} jonah: He's married to the bridge.
-  > Está casado con el puente.
+{?gusbridge} jonah: He's married to a bridge.
+  > Está casado con un puente.
 {?!gusbridge} jonah: Don't look back. I'm going to not stop.
   > No mires atrás. No voy a frenar.
 {?!gusbridge} mara: At all?
@@ -329,12 +329,29 @@ jonah: Did you put the pin back in that thing?
   > ¿Le volviste a poner el seguro a esa cosa?
 mara: ... There was a pin?
   > ... ¿Tenía seguro?
+== off3 chat
+jonah: How long would you have waited?
+  > ¿Cuánto ibas a esperar?
+mara: For what?
+  > ¿Qué cosa?
+jonah: Me.
+  > A mí.
+[wait 1.2]
+mara: I had a fire extinguisher, Jonah. I was busy.
+  > Tenía un extintor, Jonah. Estaba ocupada.
+== off4 chat
+mara: Eleven minutes.
+  > Once minutos.
+jonah: What?
+  > ¿Qué?
+mara: That's how long I'd have waited. I'd decided on eleven.
+  > Eso iba a esperar. Había decidido que once.
 
 == end story
-mara: You had the key and an empty bridge.
-  > Tenías la llave y un puente vacío.
-jonah: It was a really good bridge.
-  > Era un puente buenísimo.
+mara: You had the key and an empty road.
+  > Tenías la llave y una autopista vacía.
+jonah: It was a really good road.
+  > Era una autopista buenísima.
 [wait 1.6]
 mara: They were parked before we went in, Jonah.
   > Ya estaban estacionados cuando entramos, Jonah.

@@ -1,18 +1,18 @@
 /*
  * 12. Safe Deposit (BIBLE.md), the third heist. Three ways to box 219; then it goes wrong the same way each time. The heart of it is step 'bridge': the goal says
- * Get away, everything clears, and nobody says you can turn round. Turn (or reach the second tower) and the goal becomes Go back for her.
+ * Get away, everything clears, and nobody says you can turn round. Turn (or pass under the shut bridge) and the goal becomes Go back for her.
  */
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk, B = 'federalHall', DARK = '#2f5a45', TIME = { loud: 55, clever: 60, quiet: 80 }, HOUR = { loud: 9, clever: 11, quiet: 7 };
-  var SUBWAY = { x: 985, z: 5905 }, DECK = [1060, 5222, 2926, 5806], TOWER = 1330, OVER = { x: 3000, z: 5800 };                  // OVER: down on the Brooklyn side; TOWER: m along the deck
+  var SUBWAY = { x: 985, z: 5905 }, OVER = K.RIVER.to, FAR = 1150, DOWN = { x: 1650, y: 7, z: 5385 };          // out along the raised road by the river (K.river): FAR m of it, just past the shut Brooklyn Bridge, nobody can go on; DOWN: its other side, there
   var TRAYS = [['a', 9000, 1.8, 6, 5], ['b', 11000, 2.6, 9, 8], ['c', 14000, 3.6, 13, 5], ['d', 18000, 5, 17, 8], ['e', 24000, 7, 21, 5]];
   function mem() { var s = RP.part('story', { flags: {} }); return s.deposit || (s.deposit = { plan: null, friend: null }); }
   function sp(n, f, r) { return K.spot('bank.' + n, B, f, r); }
   function out(mm) { for (var k in mm.men) K.gone(mm, k); }
   function flags(mm) { ['loud', 'clever', 'quiet'].forEach(function (p) { T.set(p, mm.plan === p); }); ['fenn', 'odell', 'nell'].forEach(function (f) { T.set(f, mm.friend === f); }); }
   function wheels(mm, at) { return K.car(mm, 'duchess', 'coupe', at || K.curb(SUBWAY), DARK); }
-  function along() { var h = RP.G.player.car ? RP.G.player.car.pos : RP.G.player.pos, dx = DECK[2] - DECK[0], dz = DECK[3] - DECK[1], l = Math.hypot(dx, dz), s = ((h.x - DECK[0]) * dx + (h.z - DECK[1]) * dz) / l, w = ((h.x - DECK[0]) * dz - (h.z - DECK[1]) * dx) / l; return Math.abs(w) < 60 ? s : -1; }
+  function along() { return K.river().s; }
   function wrong(c, d) { return K.curb({ x: K.at(B).x + c, z: K.at(B).z + d }); }
   var DO = { plan: function (p) { K.now.plan = mem().plan = p; }, friend: function (f) { K.now.friend = mem().friend = f; RP.writeSave(); }, time: function (n) { K.now.extra += +n; } };
 
@@ -91,20 +91,21 @@
         check: function (mm) { return mm.said.throw || K.to(K.curb(SUBWAY)) > 60; } },
 
       // nothing on the screen may say that turning is possible: only the road, the goal and a quiet radio
-      { id: 'bridge', text: 'Get away', sub: 'Over the Brooklyn Bridge', at: function () { return K.curb(OVER); }, checkpoint: true,
-        enter: function (mm) { if (mm.retry) { K.be('jonah'); K.put(wheels(mm), K.curb(SUBWAY)); K.sit(mm.cars.duchess); } K.wantedOff(); mm.most = K.to(B); mm.turn = null; K.say(mm, 'go'); RP.emit('music', 'release'); },
+      { id: 'bridge', text: 'Get away', sub: 'Up the river', at: function () { return K.curb(OVER); }, checkpoint: true,
+        enter: function (mm) { if (mm.retry) { K.be('jonah'); K.put(wheels(mm), K.curb(SUBWAY)); K.sit(mm.cars.duchess); } K.wantedOff(); mm.most = K.to(B); mm.out = 0; mm.turn = null; K.say(mm, 'go'); RP.emit('music', 'release'); },
         check: function (mm, dt) {
           if (mm.turn === 'tower') { var v = K.car0(); if (v) { K.halt(v); if (K.speed() > 0.6) v.ctl = { throttle: 0, brake: 1, steer: 0, hand: 0 }; } if (!mm.said.twice) return false; K.lock(false); if (v) v.ctl = null; return true; }
-          if (!mm.said.go) return false; var d = K.to(B); mm.most = Math.max(mm.most, d);
-          if (mm.most > 200 && d < mm.most - 45) { mm.turn = 'self'; T.set('turned'); K.say(mm, 'turned'); return true; }
-          if (along() > TOWER || K.near(K.curb(OVER), 60)) { mm.turn = 'tower'; K.lock(true); T.hush(); K.say(mm, 'twice'); } return false;
+          if (!mm.said.go) return false; var d = K.to(B), a = along(); mm.most = Math.max(mm.most, d); if (a > 0 && Math.cos(K.car0() ? K.car0().yaw - K.river().yaw : 0) > 0.3) mm.out = Math.max(mm.out, a);
+          // (the way out goes round the bank, and once along under the raised road the other way: up there only the metres along it count)
+          if (mm.out > 0 && a > 0 ? a < mm.out - 45 : mm.most > 200 && d < mm.most - 120) { mm.turn = 'self'; T.set('turned'); K.say(mm, 'turned'); return true; }
+          if (a > FAR || K.near(K.curb(OVER), 60)) { mm.turn = 'tower'; K.lock(true); T.hush(); K.say(mm, 'twice'); } return false;
         },
         fail: function (mm) { return mm.cars.duchess && mm.cars.duchess.dead ? 'The key went into the river with the car' : null; } },
 
       { id: 'back', text: 'Go back for her', at: function () { return K.curb(B); }, checkpoint: true,
         enter: function (mm) {
-          var v = wheels(mm), a; if (mm.retry) { K.be('jonah'); K.put(v, K.curb({ x: 1000, z: 5190 })); K.sit(v); } RP.emit('music', 'chase');
-          if (mm.turn === 'tower') { a = { x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: Math.atan2(DECK[0] - DECK[2], DECK[1] - DECK[3]) }; K.put(v, a); K.sit(v); }
+          var v = wheels(mm), a; K.backWay(true); if (mm.retry) { K.be('jonah'); K.put(v, K.curb(DOWN, -0.45)); K.sit(v); } RP.emit('music', 'chase');
+          if (mm.turn === 'tower') { a = { x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: K.river().yaw + Math.PI }; K.put(v, a); K.sit(v); }
           out(mm); K.person(mm, 'mara', sp('steps', 3, 9)); for (var i = 0; i < 5; i++) K.face(K.guard(mm, 'ring' + i, sp('ring' + i, 0 + i * 1.8, 5.5 + (i % 2)), { stay: true }), sp('steps', 3, 9));
           [0, 1].forEach(function (i) { var c = K.car(mm, 'van' + i, 'bastionVan', wrong(i ? 45 : -45, i ? -30 : 40), '#8d9094'); K.drive(mm, c, { to: function () { return v; }, near: 7, speed: 12 + i * 2, wild: 0.5 }); });
         },
@@ -112,18 +113,18 @@
         fail: function (mm) { return mm.cars.duchess.dead ? "Walter's car. And you were nearly there" : null; } },
 
       { id: 'in', text: '', at: null,
-        enter: function (mm) { var v = K.car0(); K.halt(v); K.lock(true); T.hush(); ['van0', 'van1'].forEach(function (k) { if (mm.cars[k]) K.halt(mm.cars[k]); }); if (mm.men.mara) K.face(mm.men.mara); K.say(mm, 'told', { then: function () { mm.aboard = true; } }); },
+        enter: function (mm) { K.backWay(false); var v = K.car0(); K.halt(v); K.lock(true); T.hush(); ['van0', 'van1'].forEach(function (k) { if (mm.cars[k]) K.halt(mm.cars[k]); }); if (mm.men.mara) K.face(mm.men.mara); K.say(mm, 'told', { then: function () { mm.aboard = true; } }); },
         check: function (mm) { if (!mm.aboard) return false; K.lock(false); return true; } },
 
-      { id: 'off', text: 'Over the bridge. Together', at: function () { return K.curb(OVER); }, checkpoint: true,
+      { id: 'off', text: 'Up the river. Together', at: function () { return K.curb(OVER); }, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.be('jonah'); K.put(wheels(mm), K.curb(B)); K.sit(mm.cars.duchess); } out(mm); var v = K.car0() || wheels(mm); T.as.mara = v; v.car = v; mm.stopped = false;
           [0, 1, 2].forEach(function (i) { var c = K.car(mm, 'van' + i, 'bastionVan', wrong(i * 25 - 50, 45), '#8d9094'); K.put(c, wrong(i * 25 - 50, 45)); K.drive(mm, c, { to: function () { return v; }, near: 6, speed: 14 + i, wild: 0.6 }); }); K.wanted({ level: 2, car: { kind: 'coupe', color: DARK } });
         },
         check: function (mm, dt) {
-          var s = along(); if (s > 60 && s < 1850 && K.speed() < 1.5) mm.stopped = true; if (s > 40) K.once(mm, 'off1'); K.fill(mm, dt, 14, 'off2'); if (!K.near(K.curb(OVER), 45)) return false; return !!K.car0();
+          var s = along(); if (s > 60 && s < 2450 && K.speed() < 1.5) mm.stopped = true; if (s > 40) K.once(mm, 'off1'); K.fill(mm, dt, 14, mm.said.off3 ? 'off4' : mm.said.off2 ? 'off3' : 'off2'); if (!K.near(K.curb(OVER), 45)) return false; return !!K.car0();
         },
-        fail: function (mm) { return mm.cars.duchess.dead ? 'So nearly over the bridge' : null; } },
+        fail: function (mm) { return mm.cars.duchess.dead ? 'So nearly out of there' : null; } },
 
       { id: 'end', text: '',
         enter: function (mm) { K.wantedOff(); ['van0', 'van1', 'van2'].forEach(function (k) { if (mm.cars[k]) K.halt(mm.cars[k]); }); K.say(mm, 'end', { then: function () { mm.over = true; T.save('longkey'); T.save('whoknew'); } }); },
@@ -133,7 +134,7 @@
     medals: [
       { id: 'nottwice', text: 'Not twice: turned round by yourself', test: function (mm) { return mm.turn === 'self'; } },
       { id: 'loose', text: 'Loose change: more than $50,000 as well', test: function (mm) { return mm.take > 50000; } },
-      { id: 'gus', text: 'The Gus route: over the bridge without stopping', test: function (mm) { return mm.stopped === false; } }
+      { id: 'gus', text: 'The Gus route: the whole raised road without stopping', test: function (mm) { return mm.stopped === false; } }
     ]
   });
 })();
