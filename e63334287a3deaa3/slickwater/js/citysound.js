@@ -66,6 +66,7 @@
     leaf.g.gain.setTargetAtTime(v * 0.052, t, 0.8); leaf.quiet = v < 0.02 ? leaf.quiet + dt : 0; if (leaf.quiet > 20) { still(); return; }
     if ((leaf.next -= dt) <= 0) { var up = Math.random(), T = 0.7 + Math.random() * 1.6; leaf.next = T * 1.5; leaf.s.forEach(function (q, i) { var u = Math.max(0.08, up * up * (0.75 + Math.random() * 0.5)); q.m.gain.setTargetAtTime(0.25 + u * 0.75, t + (i % 2) * 0.25, T * 0.5); q.l.frequency.setTargetAtTime((muffle > 0.9 ? 3600 + u * 3600 : 900), t + (i % 2) * 0.25, T * 0.5); }); }
   }
+  S.leaf = function () { return leaf && leaf.g; };      // (for tests/leaves.js: the leaves alone)
   function still() { if (leaf) { leaf.s.forEach(function (q) { try { q.s.stop(); } catch (e) {} }); leaf.g.disconnect(); leaf = null; } }
   // the theatres, West 44th to 48th between Seventh and Eighth: everybody arrives at once for the curtain at eight and is let out at half past ten; matinees on Wednesday and Saturday; dark on Monday
   function show(x, z, h) {
