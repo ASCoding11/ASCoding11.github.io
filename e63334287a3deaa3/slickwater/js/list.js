@@ -13,7 +13,7 @@
 
     light: 'render city/light sky scans clock city/facade city/ground',
 
-    city: 'world city/city city/roads city/collide',
+    city: 'world city/city city/roads city/collide city/water',
 
     streets: 'city/trees',
 
@@ -35,7 +35,7 @@
 
     screens: 'input hud map',
 
-    main: 'main'
+    main: 'tex stand missions main'
   };
   var me = document.currentScript, want = (me && me.getAttribute('data-with') || 'all').split(' '), base = me ? me.src.replace(/[^\/]*$/, '') : 'js/', files = [];
   for (var k in LIST) if ((want[0] === 'all' || want.indexOf(k) >= 0) && LIST[k]) files = files.concat(LIST[k].split(' '));
