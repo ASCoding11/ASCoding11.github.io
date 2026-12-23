@@ -21,7 +21,7 @@
 
     sound: 'audio citysound motor music',
 
-    people: 'anim chars ragdoll',
+    people: 'anim chars faces ragdoll',
 
     cars: 'cars vehicles parked',
 
