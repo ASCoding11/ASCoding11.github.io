@@ -1,0 +1,182 @@
+"""The tenements of the Lower East Side, Chinatown, Little Italy and Nolita, house by house -> js/city/landmarks/lowereastdata.js (drawn by lowereast.js).
+
+    python3 -B tools/landmarks/lowereast.py <folder>
+
+What it reads from <folder> (how each was got stands in credits/lowereast.md):
+  foot.json   the City's building footprints of blocks 110 to 529 (NYC Open Data 5zhs-2jue: the_geom, bin, mappluto_bbl)
+  pluto.json  the City's lots there (64uk-42ks: address, year, floors, flats, kind of building)
+  ct.json     {"block lot": the line on that house in the National Register's nomination of the Chinatown and Little Italy district, 2010}
+  bow.json    the same for the Bowery (2013)
+  cuts.json   what stands in the game by hand already (tests/cuts.js)
+The outlines, heights and (where nobody wrote it down) the colours are those of our tiles. What the nominations say of a front (storeys, windows across, brick, heads,
+cornice there or gone, names and years in it) goes in as it stands there; for the houses they don't cover it is worked out from the year, the width and
+the floors: which family of tenement a house of that kind belongs to. The words of the nominations are not in the game, only what they say.
+"""
+import collections, hashlib, json, math, os, re, sys
+import numpy as np, shapely, shapely.geometry as sg
+H = os.path.dirname(os.path.abspath(__file__)); G = os.path.join(H, '..', '..', ''); sys.path.insert(0, H); from tile import bld
+S = sys.argv[1].rstrip('/') + '/'; J = lambda f: json.load(open(S + f))
+CX = [836.21795, 738.47431, -538.74791, -0.02339, -0.11085, -0.00038]; CZ = [539.17812, -409.71512, -971.04418, -0.04215, 0.0615, -0.00069]
+poly = lambda c, u, v: c[0] + c[1] * u + c[2] * v + c[3] * u * u + c[4] * u * v + c[5] * v * v
+world = lambda lo, la: (poly(CX, (lo + 73.98) * 100, (la - 40.75) * 100), poly(CZ, (lo + 73.98) * 100, (la - 40.75) * 100))
+hsh = lambda s: int.from_bytes(hashlib.md5(s.encode()).digest()[:4], 'big')
+
+# ---- the lots
+LOT = {}
+for p in J('pluto.json'): LOT['%s %s' % (p['block'], p['lot'])] = p
+TXT = {}
+for k, v in J('ct.json').items():
+    b, l = k.split(' ', 1)
+    for q in re.split(r'\s*[,&]\s*', l): TXT[b + ' ' + q] = v
+for k, v in J('bow.json').items(): TXT.setdefault(k, v)
+FG, FB = [], []
+for f in J('foot.json'):
+    if 'the_geom' not in f: continue
+    for p in f['the_geom']['coordinates']:
+        g = sg.Polygon([world(*c) for c in p[0]]).buffer(0)
+        if g.area > 12: FG.append(g); FB.append('%d %d' % (int(f['mappluto_bbl'][1:6]), int(f['mappluto_bbl'][6:10])))
+FT = shapely.STRtree(FG)
+
+# ---- the streets
+R = json.load(open(G + 'assets/city/roads.json')); N = np.array(R['N']).reshape(-1, 4) / 10
+AREA = sg.Polygon([(1075, 3480), (1480, 3520), (2700, 3640), (2700, 5000), (1900, 5250), (1330, 5130), (1180, 4960), (1130, 4700), (1090, 4300), (1010, 4040)])
+key = lambda s: re.sub(r'^(west|east|w|e|north|south) (?=[a-z])', '', re.sub(r'\b(street|st|avenue|av|place|pl|square|sq)\b\.?', '', s.lower())).split(',')[0].strip()
+L, LK = [], []
+for q in R['E']:
+    a, b = N[q[0]], N[q[1]]
+    if not (900 < a[0] < 2900 and 3300 < a[1] < 5500) or q[3] not in (0, 4) or q[15] >= 0: continue
+    L.append(sg.LineString([a[:2], *(a[:2] + np.cumsum(np.array(q[18]).reshape(-1, 2) / 10, axis=0) if q[18] else []), b[:2]])); LK.append(key(R['names'][q[2]]))
+L.append(sg.LineString([(1399.8, 4699), (1405.5, 4722), (1413.5, 4737), (1426, 4737), (1440, 4738.3), (1452, 4745), (1463, 4749)])); LK.append('doyers')      # paved over: no road any more, but its houses still look at it
+RT = shapely.STRtree(L)
+B = [q for q in bld(1850, 4400, 1250) if AREA.contains(sg.Point(q[1]))]
+U = [shapely.union_all([sg.Polygon(p).buffer(.06) for y, p in q[4] if len(p) > 2]).buffer(-.05) if q[4] else sg.Polygon() for q in B]; T = shapely.STRtree(U)
+big = lambda g: max(getattr(g, 'geoms', [g]), key=lambda p: p.area)
+def street(m, n, w):
+    for d in range(3, 28, 2):
+        p = sg.Point(m + n * d)
+        if d < 16 and any(U[i].contains(p) for i in T.query(p)): return None
+        c = [i for i in RT.query(p.buffer(2.2)) if L[i].distance(p) < 2.2]
+        if c: return LK[min(c, key=lambda i: L[i].distance(p))]
+def fronts(P, sk):
+    F = []
+    for j in range(len(P)):
+        a, b = P[j], P[(j + 1) % len(P)]; l = float(np.hypot(*(b - a)))
+        if l < 3: continue
+        s = street((a + b) / 2, np.array([(b - a)[1], -(b - a)[0]]) / l, l)
+        if s is not None: F.append((s != sk, j, l, s))
+    F.sort(key=lambda f: (f[0], -f[2])); return F
+ring = lambda p: np.array(sg.polygon.orient(p, 1).exterior.coords)[:-1]
+CUT = [c for c in J('cuts.json') if not c[3].startswith('le') and AREA.contains(sg.Point(c[0], c[1]))]
+own = lambda c: any(math.hypot(q[0] - c[0], q[1] - c[1]) < max(q[2], 1.0) for q in CUT)
+FORMS = 'tenement,brownstone,cast iron,loft,prewar,limestone,deco,postwar,project,intl,punched,glass,condo,civic,church,industrial,school,theatre,taxpayer,ribbon,concrete,hotel,rowhouse,grid,esb,chrysler,wtc,new law,arched,stores,round arch,three-part,garment,daylight,stripe,slabs,bands,panels,firehouse,decks,deco brick,grand,new loft,bay fronts'.split(',')
+MATS = re.findall(r"^    '([a-z]+):", open(G + 'js/city/walls.js').read(), re.M)
+OLD = {'tenement', 'brownstone', 'cast iron', 'loft', 'prewar', 'limestone', 'industrial', 'taxpayer', 'rowhouse', 'new law', 'arched', 'stores', 'round arch', 'three-part', 'daylight', 'grand', 'deco brick'}
+def shade(m):
+    for k, c in (('paintwhite|whitebrick|terrawhite|stuccowhite|ironwhite', 'white'), ('paintgrey|grey|zinc|concrete', 'grey'), ('dark$|black', 'dark'), ('pink', 'pink'), ('paintblue', 'blue'), ('paintgreen', 'green'), ('paintyellow', 'yellow'), ('cream|limestone|beige|travertine|marble', 'cream'), ('orange|salmon', 'orange'), ('darkred|brownred|maroon', 'deep'), ('paintred', 'barn'), ('red', 'red'), ('brownstone|^brown|darkbrown', 'brown'), ('tan|lightbrown|ochre|sand', 'tan'), ('buff', 'buff')):
+        if re.search(k, m): return c
+    return None
+WORD = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen'.split())}
+num = lambda s: WORD.get(s.lower()) or (int(s) if s.isdigit() else None)
+CHINESE = set()      # filled below: lots whose fronts were remade in the Chinese manner
+
+def read(t):
+    """what a nomination says of a house"""
+    o = {}; u = re.sub(r'\s+', ' ', t); d = re.split(r'(?i)rear tenement built|(?:three|four|five)-story\s+rear', u)[0]; low = d.lower().replace('- ', '-')
+    m = re.search(r'\b(one|two|three|four|five|six|seven|eight|nine)(?:-and-a-half)?[- ]stor', low); o['st'] = num(m[1]) if m else None
+    m = re.search(r'\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[- ]bays?', low); o['n'] = num(m[1]) if m else None
+    y = [int(v) for v in re.findall(r'\b(1[789]\d\d)\b', d)]; o['y'] = y[-1] if y else 1820 if re.search('early 19c|e19c', low) else 1855 if 'mid' in low and '19c' in low else 1870
+    for k, c in (('glazed white|white glazed|glazed brick|white brick|white terra', 'white'), ('philadelphia', 'phil'), ('gr[ea]y brick', 'greybrick'), ('orange', 'orange'), ('buff|beige|light brick', 'buff'), ('yellow', 'ochre'), ('tan brick|tan ', 'tan'), ('brown brick|calabough', 'brown'), ('harvard', 'deep'), ('red brick', 'red'), ('stucco', 'stucco'), ('brownstone[- ](?:front|faced)', 'brownstone'), ('marble', 'lime'), ('limestone[- ](?:front|faced)', 'lime')):
+        if re.search(k, low): o['c'] = c; break
+    o['hd'] = 'ped' if re.search(r'pediment\w* (?:window )?(?:hood|lintel|and flat window)|pediment\w* (?:cast iron|metal)', low) else 'hood' if re.search(r'arch\w* (?:\w+ ){0,3}window hood|arched hood', low) else 'cap' if re.search('window hood|metal lintel|projecting (?:stone|brownstone)', low) else 'jack' if re.search('jack arch|splayed|keystone', low) else 'round' if re.search('round[- ]arch(?:ed)? window|arch(?:ed)? window|round arches', low) else 'seg' if 'segmental' in low else 'point' if 'pointed arch' in low else 'flat' if 'lintel' in low else None
+    o['cn'] = 'gone' if re.search(r'(?:missing|no|without)\W+(?:\w+ )?cornice|cornice(?:s)?\W+(?:is |are )?(?:missing|removed|replaced)|replaces cornice', low) else None
+    if re.search('stepped parapet', low): o['cn'] = 'step'
+    elif re.search("peaked parapet|s parapet|shaped parapet|flemish gable", low): o['cn'] = 'peak'
+    elif o['cn'] is None: o['cn'] = 'arch' if re.search(r'(?:round[- ]?arch\w*|arched) pediment', low) else 'ped' if re.search(r'pediment(?:ed)? (?:metal )?cornice|pediment in|cornice with pediment', low) else 'corb' if re.search(r'corbel\w* (?:brick ?\w* )?cornice|corbelled parapet', low) else 'deep' if re.search('overhanging|deep (?:metal )?cornice', low) else 'trip' if 'tripartite' in low else 'gone' if 'parapet' in low else 'brac' if 'bracket' in low else None
+    m = re.search(r'“([A-Za-z .&’\']{3,24}?)[.,]?”', d); q = m and m[1].upper().strip()
+    if q and not re.search('HARVARD|PHILADELPHIA|PAGODA|CALABOUGH|ROSENDALE|BRONZE|FLATS|UNFIT|JEWEL|VINCENT|TWIN|MONETA', q): o['nm'] = re.sub('[’]', "'", re.sub('^THE ', 'THE ', q))
+    m = re.search(r'“(?:[A-Za-z ]* )?(1[89]\d\d)\.?”', d); 
+    if m: o['yr'] = int(m[1])
+    f = ''
+    for k, c in (('belt course|band', 'b'), ('quoin', 'q'), ('plaque|cartouche|mask|figure|shield|floral|caryatid|medallion|rosette', 'p'), ('corbel', 'k'), ('rusticat', 'r'), ('terracotta|terra cotta', 't'), ('ornate wrought|elaborate cast iron fire|elaborate wrought|fancy', 'w'), ('full-? ?width', 'f'), ('mansard', 'm'), ('dormer|peaked roof', 'd'), ('raised basement|stoop', 's'), ('contrasting|checker|insets|diaper', 'x')):
+        if re.search(k, low): f += c
+    o['f'] = f; o['town'] = bool(re.search('townhouse|rowhouse|row house|residence', low)); o['loft'] = bool(re.search('factory|loft|warehouse|stable', low)); o['chin'] = bool(re.search('chinese[- ]style|pagoda|in the chinese|/chinese|chinese architect', low))
+    o['new'] = bool(re.search(r'non-?contributing|not contrib|new construction|not contrtb', low)) and not re.search('lacking|integrity', low); o['sty'] = re.sub('.*(18|19)\\d\\d', '', d)[-60:].lower()
+    return o
+
+out = []; why = collections.Counter(); used = set()
+for i, q in enumerate(B):
+    if U[i].is_empty or U[i].area < 22: why['tiny'] += 1; continue
+    if own(q[1]): why['made'] += 1; continue
+    c = U[i].representative_point(); hit = [k for k in FT.query(U[i]) if FG[k].intersection(U[i]).area > .45 * U[i].area]
+    lot = FB[max(hit, key=lambda k: FG[k].intersection(U[i]).area)] if hit else None; p = LOT.get(lot) or {}; I = q[5]; form = FORMS[int(I[0])]; mat = MATS[int(I[1]) - 8] if I[1] >= 8 else ''
+    f = read(TXT[lot]) if lot in TXT else None; hm = float(q[6][0]); year = int(p.get('yearbuilt') or 0)
+    if f and f['new']: why['new, by the nomination'] += 1; continue
+    if form not in OLD and not (f and form not in ('church', 'school', 'theatre', 'civic', 'firehouse')) or re.search('glass|metal|panel', mat): why['form ' + form] += 1; continue
+    if not f and (year > 1945 or p.get('bldgclass', 'C')[0] in 'MWYPQEGU'): why['late or public'] += 1; continue
+    if not 6.5 < hm < 34: why['height'] += 1; continue
+    addr = (p.get('address') or 'house %d' % c.x).title().replace(' Street', '').replace(' Avenue', ' Av'); sk = key(re.sub(r'^[\d\- /]+', '', p.get('address') or ''))
+    full = big(U[i]); P = ring(full.simplify(.5)); F = fronts(P, sk)
+    if (not F or F[0][0]) or len(P) > 24:
+        r = full.minimum_rotated_rectangle
+        if full.area > .8 * r.area: P2 = ring(r); F2 = fronts(P2, sk); P, F = (P2, F2) if F2 else (P, F)
+    if not F: why['no front'] += 1; continue
+    if len(P) > 24: why['shape'] += 1; continue
+    w = F[0][2]
+    if w > 46 or w < 3.2: why['wide' if w > 46 else 'narrow'] += 1; continue
+    h = hsh(addr + str(int(c.x))); D = lambda *a: a[(h >> 4) % len(a)]; g = 3.7; e = {}
+    fl = int(f['st']) if f and f['st'] else int(I[6]) if 1 <= I[6] < 12 else int(float(p.get('numfloors') or 0)) or 5
+    fhs = (hm - 1.0 - g) / max(1, fl - 1)
+    if not 2.55 < fhs < 4.6: fl = max(1, round((hm - 1.0 - g) / 3.15) + 1)
+    if not f:       # by its year, its floors and its width: which family it belongs to. (1900 and 1910 stand for 'we don't know' in the City's list)
+        vague = year in (0, 1900, 1910, 1915, 1920); y = year if not vague and year > 1790 else 0
+        if not y: y = 1905 if fl >= 6 and w > 10 else D(1885, 1890, 1895, 1899) if fl >= 6 else D(1869, 1875, 1882, 1888, 1873, 1893) if fl == 5 else D(1845, 1855, 1865) if fl == 4 else D(1832, 1845, 1925)
+        f = dict(st=fl, n=None, y=y, hd=None, cn=None, f='', town=fl <= 4 and w < 8.4 and y < 1860, loft=form in ('loft', 'industrial', 'daylight', 'three-part', 'stores') and w > 7, chin=False, sty='')
+    y = f['y']; loft = f['loft']; town = f['town'] and fl <= 4
+    fam = 'town' if town else 'loft' if loft else 'pre' if y < 1880 else 'old' if y < 1901 else 'law' if y < 1917 else 'mod'
+    n = f['n'] or max(2, round((w - .6) / (2.9 if loft else 2.45 if town else 1.85 if fam in ('pre', 'old') else 2.1)))
+    n = min(max(n, 1), 24)
+    if not .95 < (w - .6) / n < 5.2: n = max(1, round((w - .6) / 1.9))
+    if town and w > 5.6: n = 3 if w < 8.4 else n
+    if f['n'] and F[0][0] is False and w / n < 1.2: n = max(2, round((w - .6) / 1.7))
+    cc = f.get('c'); cm = shade(mat)
+    if cc == 'stucco': cc = D('grey', 'cream', 'white', 'pink', 'tan')
+    if not cc: cc = cm if cm and not (cm in ('cream', 'grey') and fam in ('pre', 'old', 'town') and h % 3) else {'town': D('red', 'phil', 'orange', 'white', 'barn', 'red'), 'pre': D('red', 'phil', 'deep', 'red', 'orange', 'barn', 'white', 'cream', 'red'), 'old': D('red', 'orange', 'buff', 'deep', 'tan', 'phil', 'red', 'ochre'), 'law': D('buff', 'red', 'tan', 'white', 'deep', 'orange'), 'loft': D('red', 'deep', 'buff', 'grey'), 'mod': D('buff', 'tan', 'ochre', 'greybrick')}[fam]
+    hd = f['hd'] or {'town': D('flat', 'flat', 'cap'), 'pre': D('cap', 'flat', 'ped', 'hood', 'flat', 'cap'), 'old': D('seg', 'round', 'flat', 'jack', 'band', 'cap'), 'law': D('jack', 'jack', 'flat', 'band', 'seg'), 'loft': D('flat', 'seg', 'band'), 'mod': D('none', 'flat', 'none')}[fam]
+    cn = f['cn'] or {'town': D('simp', 'dent', 'simp'), 'pre': D('brac', 'brac', 'arch', 'gone', 'brac', 'simp', 'ped'), 'old': D('trip', 'ped', 'gone', 'trip', 'sun', 'brac', 'deep', 'arch'), 'law': D('deep', 'gone', 'trip', 'deep', 'gone', 'step'), 'loft': D('brac', 'simp', 'corb'), 'mod': D('step', 'peak', 'gone')}[fam]
+    fx = f['f']
+    if lot not in TXT:
+        fx += {'town': D('', 'd', '', 'd'), 'pre': '', 'old': D('bp', 'b', 'pt', 'bq', 'r', 'k'), 'law': D('q', 'bq', 'x', 'pt', 'r', 'b'), 'loft': '', 'mod': D('x', '')}[fam]
+    if town and 'd' in fx and (hm > 12.5 or w > 8.6): fx = fx.replace('d', '')
+    if 'd' in fx and hm > 13: fx = fx.replace('d', '')
+    if f['chin']: fx += 'c'
+    if fl >= 3 and not (loft and h % 2) and not ('d' in fx): fx += 'e'          # fire stairs on the front
+    nm = f.get('nm')
+    trim = D('stone', 'cream', 'brown', 'stone', 'paint') if fam in ('pre', 'town') else D('terra', 'cream', 'stone', 'brown') if fam == 'old' else D('stone', 'cream', 'lime', 'terra')
+    sides = [F[0][1]]
+    for s in F[1:5]:
+        if s[2] < 60: sides += [s[1], max(1, round((s[2] - .6) / 2.5))]
+    rear = []
+    for j in range(len(P)):
+        if j in sides[::2] and j == sides[0] or j in sides[1::2]: continue
+        a, b = P[j], P[(j + 1) % len(P)]; l = float(np.hypot(*(b - a)))
+        if l < 3: continue
+        v = np.array([(b - a)[1], -(b - a)[0]]) / l; pt = sg.Point((a + b) / 2 + v * 1.5)
+        k = [t for t in T.query(pt) if U[t].contains(pt)]
+        if not k or max(float(B[t][6][0]) for t in k) < hm - 6: rear.append(j)
+    if nm: e['nm'] = nm
+    if f.get('yr'): e['yr'] = f['yr']
+    out.append(dict(c=(c.x, c.y), s=F[0][3], blk=lot and lot.split()[0], w=n * fl, known=lot in TXT, r=[addr, round(float(q[1][0]), 1), round(float(q[1][1]), 1), [round(float(v), 1) for a in P for v in a], round(hm, 1), cc, fam, n, fl, 0, n // 2, 1, sides, hd, cn, fx, trim, y, rear, e]))
+print(len(B), 'buildings,', len(out), 'houses,', sum(o['known'] for o in out), 'of them described in a nomination; left out:', dict(why))
+GR = collections.defaultdict(list)
+for o in out: GR[(int(o['r'][1] // 256), int(o['r'][2] // 256), o['s'], o['blk'])].append(o)
+Q = []
+for g in GR.values():
+    v = np.array([o['c'] for o in g]); d = np.ptp(v, axis=0); g.sort(key=lambda o: o['c'][0 if d[0] > d[1] else 1]); cur = []; w = 0
+    for o in g:
+        if cur and (len(cur) == 7 or w + o['w'] > 165 or abs(o['c'][0] - cur[-1]['c'][0]) + abs(o['c'][1] - cur[-1]['c'][1]) > 40): Q.append(cur); cur = []; w = 0
+        cur.append(o); w += o['w']
+    if cur: Q.append(cur)
+f = open(G + 'js/city/landmarks/lowereastdata.js', 'w')
+f.write("/* Made by tools/landmarks/lowereast.py from the City's lots and 3D model and the National Register's nominations. Don't edit: hand corrections stand in lowereast.js (LE.FIX). */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline, height, wall, family, windows, storeys, 0, 0, 1, [front side, another side, its windows ..], window heads, cornice, extras, trim, year, sides on the yard, { nm: name in the cornice, yr: year in it }]\n  RP.LowerEast = { ROWS: [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ] };\n})();\n'); f.close()
+for k in (5, 6, 13, 14, 16): print(collections.Counter(o['r'][k] for o in out).most_common())
+print(len(Q), 'groups', os.path.getsize(G + 'js/city/landmarks/lowereastdata.js') // 1024, 'KB'); print([o['r'][19] for o in out if o['r'][19]])

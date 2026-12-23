@@ -2,7 +2,7 @@
 // each: from x, z toward yaw (0 downtown, 1.57 east) for so many steps of 1/60 s; what must be true of the way: { max, end: highest and last y; d: metres gone }
 const AX = 0.225, B = (a, b) => [203.4 + a * Math.cos(AX) + b * Math.sin(AX), -2197 - a * Math.sin(AX) + b * Math.cos(AX)];
 const WAYS = {
-  stairs: [...B(-20.6, 34), AX, 400, r => r.max > 4.8 && r.d > 20], arcade: [...B(-1.4, 45), AX, 260, r => r.max < 0.6 && r.d > 8], mall: [300, -1760, AX + Math.PI, 420, r => r.d > 20 && r.max < 0.5],
+  stairs: [...B(-20.6, 34), AX, 400, r => r.max > 4.8 && r.d > 20], arcade: [...B(-1.4, 45), AX, 420, r => r.max < 0.6 && r.d > 26], mall: [300, -1760, AX + Math.PI, 420, r => r.d > 20 && r.max < 0.5],
   bow: [30.6, -2313.8, 1.05, 900, r => r.max > 1.7 && r.end < 0.6 && r.d > 40], gapstow: [371.2, -1344.7, Math.PI - 0.6, 520, r => r.max > 2.3 && r.d > 20],
   // (nobody gets into the memorial's pools)
   pool: [424, 5538, 0, 420, r => r.end > 0 && r.d < 10],
@@ -14,7 +14,11 @@ const WAYS = {
   // round Belvedere Castle's front door (its wall must stop you), and over the rock under its terrace
   castle: [44, -2769.5, 1.57, 200, r => r.d < 5 && r.max < 0.5], vista: [63.5, -2786, 0.35, 420, r => r.max > 1.2 && r.d > 8],
   // the High Line's seats over Tenth Avenue: down the steps to the window, which must stop you
+  // the Spur: from the High Line into the passage; between the woods to the boat; along the bridge of trees; through the timber; down the stairs
+  spur1: [-944, 1188.5, 2.2, 900, r => r.d > 5 && r.end > 8.5, 9], spur2: [-930, 1179, 1.57, 1200, r => r.d > 50 && r.end > 8.5, 9], spur3: [-812, 1189, 1.614, 1500, r => r.d > 85 && r.end > 8.5, 9], spur4: [-718.4, 1186, Math.PI, 2100, r => r.max > 8.8 && r.d > 95 && r.end < 0.6, 9],
   window10: [-815.6, 2236.8, Math.PI, 260, r => r.d > 8 && r.d < 14 && r.end > 6.5 && r.end < 7.4, 9],
+  // Union Square: from 14th Street up both flights to the general; and down among the lawns to the north without a step
+  unionsteps: [826, 2444, Math.PI, 420, r => r.d > 20 && r.max > 1 && r.max < 1.4], unionpath: [818.5, 2406, -2.9, 400, r => r.d > 15 && r.end > 0.2 && r.max < 1.4],
   // the zoo: along under the vines; from the court up the steps to the sea lions' pool, which stops you
   zoo: [496, -1575.4, -1.57, 460, r => r.d > 25 && r.max < 0.5], sealions: [483.5, -1510, Math.PI, 300, r => r.d > 3 && r.d < 9 && r.max < 0.8],
   // the Reservoir's railing stops you before the water

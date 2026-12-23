@@ -25,6 +25,7 @@
       clock
       city/shopfront
       city/walls
+      city/hidden
       city/facade
       city/ground
       city/grass
@@ -68,6 +69,7 @@
       city/parks/little
       city/parks/highline
       city/parks/railyard
+      city/parks/spur
       city/parks/central
       city/parks/zoo
       city/parks/reservoir
@@ -115,7 +117,11 @@
       city/landmarks/villageparts
       city/landmarks/villagedata
       city/landmarks/villagerows
+      city/landmarks/villagesknown
+      city/landmarks/villageplain
+      city/landmarks/villageplainwest
       city/landmarks/mideast-rows
+      city/landmarks/midwest-rows
       city/landmarks/villages
       city/landmarks/villageswest
       city/landmarks/villageseast
@@ -124,12 +130,15 @@
       city/landmarks/chelsealofts
       city/landmarks/chelsearest
       city/landmarks/villageblocksdata
+      city/landmarks/midwest-blocks
+      city/landmarks/midwest7
       city/landmarks/chelsea-lofts
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2
       city/landmarks/chelsea-left
       city/landmarks/chelsea-fifth
+      city/landmarks/chelsea-gramercy
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
@@ -148,7 +157,10 @@
       city/landmarks/downtownmarks
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
+      city/landmarks/timessquare-avenues
       city/landmarks/fultonstreet
+      city/landmarks/downtownplaces
+      city/landmarks/downtownbway
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -160,9 +172,18 @@
       city/landmarks/mideast-tudor
       city/landmarks/mideast-first
       city/landmarks/mideast-lex2
+      city/landmarks/lowereastdata
+      city/landmarks/lowereast
+      city/landmarks/lowereastown
+      city/landmarks/eastsidedata
+      city/landmarks/eastside
+      city/landmarks/eastsidetowers
+      city/landmarks/eastside-own
+      city/landmarks/mideast-corners
       city/landmarks/walls`,
 
     sound: `
+      unpack
       audio
       citysound
       placesound
@@ -242,6 +263,7 @@
       rooms/hardware
       rooms/station
       rooms/tower
+      rooms/quiet
       es/rooms`,
 
     yards: `
@@ -263,6 +285,8 @@
       sets/westpads
       sets/sights
       sets/terminal
+      sets/slips
+      sets/eastwalls
       sets/under
       sets/wedding
       city/yards

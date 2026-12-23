@@ -43,7 +43,17 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 - The ships' wakes are one flat sheet each: straight behind a ship that turns, and they don't bend with the swell.
 - The helicopter's rotor goes through trees, lamp posts and people.
 - The flanks of the plainer cars are flat, and drivers' faces are weak close up.
-- The school bus is the short kind on a van's nose, not the long one. The sightseeing bus has nobody on its top deck.
+- Riders (`C.riders` in `js/cars.js`): a busload is one ready-made group in the cars' own draw call, 5 for the city bus and 3 for the tour bus, by hour. They sit still and
+  nobody is seen to get off. The room for them is reserved (`RIDE`): 59,274 of 62,000 places used, so another busload needs a bigger number there.
+- Bus lines (`js/lines.js`): about a tenth of the wide streets has no line (FDR, E End Av, Pearl St, Broome St) and says NOT IN SERVICE.
+- Traffic (`js/traffic.js`, `js/city/roads.js`): Fifth Avenue at 53rd and Columbus Circle flow now. E 96 St at the FDR (1800,-4000) still makes 1 to 6 cars in 5 minutes wait
+  100 to 180 s: four corners 12 m apart, and a car takes the whole way through at once. Where 11th and 12th Avenue part (-1106,1845) the map lets opposite lanes cross
+  in one point: about four cars in 5 minutes brush each other. A few joints still make a car cross at an angle where the data jumps over 6 m sideways.
+- `ONE` and `SHUT` in `js/city/roads.js` go by place (x, z): if the map is made anew, look whether they still find their corners. The lamps' shader (`SIG` in `js/city/pool.js`)
+  knows the same rounds by heart: change both or cars and lamps disagree.
+- Driving: only the player gets the loose numbers (`wild` in `H0`, `js/vehicles.js`); everybody else keeps more help, or the traffic spins. Damage: power fades from 70, misfires
+  below 35, a hard knock on a front corner bends it until it is mended.
+- The school bus is the short kind on a van's nose, not the long one. 
 - Lettering near a door's edge is cut on the fire engine ("ENGINE 54", "CITY FIRE").
 
 ## 4. Wanted from other parts
@@ -57,5 +67,7 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 
 `node tests/cars-check.js <kind>` (handling), and with `node tests/play.js`: `tests/smoke.js`, `tests/cars-take.js`, `tests/boats.js`,
 `tests/helis.js` (5 minutes), `tests/helis-phone.js` (needs `TOUCH=1`), `tests/edge.js`, `tests/roofs.js` (10 minutes), `tests/garage.js`,
-`tests/cans.js`, `tests/couriers.js` (`ROUNDS=6`: short), `tests/stops.js` (`PLACE=x,z`; `BARE=1` is the control in which buses break the shelters), `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
+`tests/cans.js`, `tests/couriers.js` (`ROUNDS=6`: short), `tests/stops.js` (`PLACE=x,z`; `BARE=1` is the control in which buses break the shelters), `tests/lines.js` (bus boards and the bus lane; `SHORT=1`, `HOUR=22`), `tests/joints.js` (cars don't swing round where lanes shift, 7 minutes),
+`tests/traffic-check.js x,z minutes seed` (plain node; `LOG=swing` says where cars swing), `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
+`tests/riders.js` (`HOUR=22`), `tests/cars-feel.js` (plain node: weight, slides, damage, a line a car), `tests/cars-touch.js` (`TOUCH=1 W=844 H=390` and `W=390 H=844`),
 `tests/cars-cost.js` (triangles the cars cost, `Q=low`), `tests/stand.js` (every kind stands on the road in a real street: run it whenever `RP.W.ground` changes). New materials go at the end of the table in `materials.mjs` only.

@@ -155,7 +155,7 @@ kbd{font:600 15px/1.2 var(--f);background:rgba(238,240,236,.13);border-radius:3p
 #bl{position:absolute;left:var(--l);bottom:var(--b)} #minimap{display:block;width:216px;height:216px}
 #by{position:absolute;left:0;bottom:100%;margin-bottom:12px;width:max-content;max-width:300px;display:flex;flex-direction:column;gap:8px} #by>*{opacity:0;transition:opacity .35s} #by>:not(.on){position:absolute;bottom:0} #by>.on{opacity:1}
 #way{display:grid;grid-template-columns:44px auto;gap:0 12px;align-items:center;background:var(--plate);border-radius:3px;padding:9px 16px 10px 9px;text-shadow:none} #way i{grid-row:1/3;width:44px;height:44px;color:var(--lamp)} #way svg{display:block;width:44px;height:44px;stroke-width:2.3} #way b{font:600 24px/1.05 var(--f-head);font-variant-numeric:tabular-nums} #way span{font-size:16px;line-height:1.2} #way:has(span:empty) b{grid-row:1/3} #way.near b{color:var(--lamp-2)}
-#here b{display:block;font:600 24px/1.1 var(--f-head)} #here span{font-size:16px;font-weight:500;color:rgba(238,240,236,.9)} #way.on~#here{order:-1}
+#here{width:max-content;max-width:min(420px,40vw)} #here b{display:block;font:600 24px/1.1 var(--f-head)} #here span{font-size:16px;font-weight:500;color:rgba(238,240,236,.9)} #way.on~#here{order:-1}
 #stealthTag{font:600 16px/1 var(--f)}
 /* weapon and rounds, speed */
 #br{position:absolute;right:var(--r);bottom:var(--b);text-align:right;display:flex;flex-direction:column;align-items:flex-end} body.driving #br{bottom:calc(var(--b) + 138px)} body.driving #feed{bottom:calc(var(--b) + 278px)} body.driving:not(.touch) #hint{bottom:calc(296px*var(--ui,1))}   /* (over the speed: beside it, it lay on what people say) */
@@ -361,7 +361,7 @@ body.touch #place{top:calc(var(--t) + 130px);max-width:44vw} body.touch #place b
 @media (max-width:760px),(max-height:480px){ #mpFact{font-size:14.5px} }
 @media (max-width:760px){ #mpPic{width:calc(100% + 28px);margin:-12px -12px 6px -16px;aspect-ratio:2.4} }
 @media (max-height:480px){ #mapPick:has(#mpPic:not([hidden])){width:min(560px,calc(100vw - 170px));max-width:none;grid-template-columns:150px minmax(0,1fr) auto} #mapPick:has(#mpPic:not([hidden]))>*{grid-column:2} #mapPick:has(#mpPic:not([hidden]))>#mpLine,#mapPick:has(#mpPic:not([hidden]))>#mpFact{grid-column:2/4!important} #mapPick:has(#mpPic:not([hidden]))>#mpPic{grid-column:1!important;grid-row:2/7;width:150px;height:100%;min-height:92px;margin:0;aspect-ratio:auto;border-radius:3px;align-self:stretch} #mapPick:has(#mpPic:not([hidden]))>#mapWay{grid-column:3} }
-#hud:has(#place.on) #here{opacity:0} body.touch:has(#hint.on) #place{opacity:0!important}
+#hud:has(#place.on) #here{opacity:0} #hud:has(#card.on) #feed{opacity:0} body.touch:has(#hint.on) #place{opacity:0!important}
 @media (orientation:landscape) and (min-height:521px){ body.touch :is(#card,#place){top:calc(var(--t) + min(212px,28vh))} }
 /* sideways there is room for one thing under the round map: the job's name comes first */
 @media (orientation:landscape){ body.touch #hud:has(#card.on) :is(#here,#objMark span){opacity:0} body.touch:has(#card.on) #radioTag{opacity:0!important} body.touch:has(#card.on) #radioBtn{visibility:hidden} }

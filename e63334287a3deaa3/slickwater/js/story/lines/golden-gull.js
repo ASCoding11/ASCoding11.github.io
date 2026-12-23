@@ -31,7 +31,7 @@ mara: I can be patient at it.
   > Puedo tenerle paciencia.
 
 == picdesk chat
-mara: Guards' desk. Six names on the rota. One of them's down as "Big Tony or cover".
+mara: Guards' desk. Six names on the schedule. One of them's down as "Big Tony or cover".
   > Mesa de los guardias. Seis nombres en la lista. Uno dice «Tony el Grande o suplente».
 odell phone: Who's cover?
   > ¿Quién es el suplente?
@@ -253,7 +253,7 @@ mara radio: He wants it. He doesn't want people to notice he wants it. Use that.
   > Quinientos
 - A thousand, loudly -> loud1
   > Mil, bien fuerte
-* Say it's for your gran -> gran
+* Say it's for your grandma -> gran
   > Decir que es para tu abuela
 
 == loud1
@@ -268,7 +268,7 @@ auctioneer loud: A thousand! For that! ... For this fine piece!
 == gran
 [do bid 100]
 [do nerve -1]
-jonah: Five hundred. It's for my gran. It looks like her.
+jonah: Five hundred. It's for my grandma. It looks like her.
   > Quinientos. Es para mi abuela. Se le parece.
 guest: Awww!
   > ¡Ayyy!
