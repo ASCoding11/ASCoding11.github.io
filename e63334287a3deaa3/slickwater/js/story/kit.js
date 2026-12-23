@@ -36,6 +36,7 @@
   var lost = { id: '', step: -1, n: 0 };
   function count(mm, i) { if (lost.n && lost.id === mm.id && i <= lost.step && (mm.on || mm.retry)) return; if (lost.n) lost = { id: '', step: -1, n: 0 }; }   // (until the step you lost is behind you)
   RP.on('mission', function (id, what) { var mm = K.now; if (what !== 'fail' || !mm || mm.id !== id) return; lost = { id: id, step: mm.step, n: lost.id === id && lost.step === mm.step ? Math.min(4, lost.n + 1) : 1 }; });
+  RP.on('mission', function (id, what) { var d = RP.missions.list[id]; if (what === 'done' && d && K.wantedOff) { K.wantedOff(); if (RP.Alert && RP.Alert.reset) RP.Alert.reset(); } });      // a job that's done is done: nobody goes on searching over its ending
   K.tries = function () { return lost.n; };
   K.mission = function (o) {
     var set = o.setup, clr = o.clear;
@@ -220,7 +221,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   // ------------------------------------------------------------------ people
   // who has which body (js/chars.js; tools/people/who.py lists them): the cast have their own; everybody else with a name keeps the same New Yorker's all through the game
   var BODY = K.BODY = { stroud: 'nym15', pete: 'nym22', cole: 'nym14', philippa: 'nyf07', bestman: 'nym18', clerk: 'nyf16', teller: 'nyf13', desk: 'nyf14', gus: 'nym07', pike: 'nym19', auctioneer: 'nym17', seller: 'nym10', someone: 'nym20',
-    finch: 'nym23', cyril: 'nym16', buyer: 'nyf06', bernard: 'nym12', milton: 'nym03', alma: 'nyf10', lou: 'nym01', stan: 'nym25', theo: 'nym07', ruth: 'nyf17' };
+    finch: 'nym23', cyril: 'nym16', buyer: 'nyf06', bernard: 'nym12', milton: 'nym03', alma: 'nyf10', lou: 'nym01', stan: 'nym25', theo: 'nym07', ruth: 'nyf17', ida: 'nyf17' };
   var KIND = { officer: 'patrol', boyle: 'patrolf', bastion: 'sentry', guard: 'sentry', captain: 'enforcer', crew: 'nym21' };
   function face(id, look) { var n = String(id).replace(/\d+$/, ''); if (BODY[n]) return { kind: 'guest', body: BODY[n] }; n = KIND[n] || KIND[look] || look || n; return /^(ny|patrolf)/.test(n) ? { kind: n === 'patrolf' ? 'patrol' : 'guest', body: n } : { kind: n }; }
   K.person = function (mm, id, at, look, o) {

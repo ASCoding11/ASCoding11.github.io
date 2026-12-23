@@ -1,10 +1,12 @@
 /*
  * 6. Shopping List (BIBLE.md): Walter's list for the job he never did. A taxi with Gus in it, the rubbish truck, the armored van. And milk, which nobody reminds you of twice.
+ * And a minute: Ida, behind the clock of Grand Central, has kept the spare minute hand for him.
  * Two hide in the lock-up under the viaduct, the van in the garage; then nobody has to drive back.
  */
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk;
+  K.more.clock = { ida: [-0.95, 0, 1.75, -0.5] };       // beside the works, where whoever comes up the ladder sees her
   var LOCKUP = { x: 2190, z: 4860 }, CREW = { x: 1640, z: 4180 }, SHOP = { x: 2140, z: 4770 }, YARD = 'bastionYard', YELLOW = '#e8b420', GREEN = '#4f7a4a', GREY = '#6f7680';
   // Bastion's yard by the power station (js/sets/bastion.js); while it isn't built there (tests/story-check.js): the street beside it
   function yard(k) { var o = RP.Sets && RP.Sets.spot('bastion', k); if (o && Math.hypot(o.x - K.at(YARD).x, o.z - K.at(YARD).z) < 300) return o; var c = K.curb(YARD), f = k === 'start' ? -34 : k === 'van' ? 0 : 6 + k.slice(4) * 3; return { x: c.x + Math.sin(c.yaw) * f, z: c.z + Math.cos(c.yaw) * f, yaw: c.yaw }; }
@@ -27,6 +29,7 @@
       K.say(mm, 'bank2', { do: { signed: function () { mm.banked = true; mm.bankT = 0; } }, then: function () { K.lock(false); v.ctl = null; mm.bankOver = true; } });
     } else if (!mm.bankAsk && d > mm.bankD + 70) { mm.bankOver = true; K.unmark(mm, 'bank'); K.say(mm, 'bankpast'); }
   }
+  function loot(k, on) { var r = RP.Rooms && RP.Rooms.all.clock, q = r && r.parts && r.parts['loot.' + k]; if (q) q.show(on); }      // what lies about behind the clock (js/rooms/high.js)
   function stash(id, text, o) {
     return { id: 'hide-' + id, text: text, sub: o.sub, checkpoint: true, at: function () { var c = o.to(); return { x: c.x, z: c.z, r: 8 }; }, enter: o.enter,
       check: function (mm, dt) { var v = mm.cars[id]; if (o.on) o.on(mm, dt); if (!(K.in(v) && K.near(o.to(), 9) && K.speed() < 3 && K.heat() === 0)) return false; if (o.done && !o.done(mm)) return false; K.fade(function () { hide(mm, id); }); return true; },
@@ -35,7 +38,7 @@
 
   K.mission({
     id: 'shopping-list', num: 6, title: 'Shopping List', kind: 'story', who: 'jonah', giver: 'nell', at: 'diner', needs: ['golden-gull'], pay: 1500, reward: function (mm) { return 1500 + (mm.banked ? 1800 : 0); },
-    people: ['nell', 'nyf16', 'nym21', 'odell', 'sentry'],
+    people: ['nell', 'nyf16', 'nyf17', 'nym21', 'odell', 'sentry'],
     blurb: 'Walter left a list. A taxi, something armored, a garbage truck, and milk. It is either a robbery or a very odd Tuesday.',
     setup: function (mm) { K.be('jonah'); mm.worst = 100; mm.force = false; },
     steps: [
@@ -68,9 +71,30 @@
         enter: function (mm) { var v = K.car(mm, 'truck', 'rubbishTruck', K.curb(CREW), GREEN); if (mm.retry) K.sit(v); ['crew', 'crew1', 'crew2'].forEach(function (n) { if (mm.force) return; K.gone(mm, n); }); milk(mm); },
         on: function (mm, dt) { if (K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 9, 'truckride'); } }),
 
+      // "And a minute": up behind the clock of Grand Central, on foot from its door
+      { id: 'clock', sights: false, text: 'Climb up to the clock of Grand Central', sub: 'The small door on 42nd Street, under the viaduct.', at: function () { return { x: 894, y: 0.15, z: 207.1, r: 2 }; }, checkpoint: true,
+        enter: function (mm) {
+          K.unuse(mm, 'milk'); T.hush(); mm.up = false; K.patrol(false); ['crew', 'crew1', 'crew2', 'nell'].forEach(function (n) { K.gone(mm, n); });
+          K.room('clock', function () { K.be('jonah', { x: 897.5, y: 0.15, z: 203, yaw: -0.7 }); K.person(mm, 'ida', K.spot('clock.ida', 'clock', 3, 5)); K.say(mm, 'clock'); if (!RP.Rooms) K.use(mm, 'climb', { x: 894, z: 207.1 }, 'Pick the lock and climb to the clock', 1.8, function () { mm.up = true; }); });
+        },
+        check: function (mm) { return !K.going && (mm.up || RP.G.player.pos.y > 30); } },
+      { id: 'loft', sights: false, text: 'Talk to the woman in the clock', at: null,
+        enter: function (mm) { T.hush(); loot('hand', true); loot('milk', true); K.face(mm.men.ida); K.say(mm, 'ida'); },
+        check: function (mm) { return mm.said.ida; } },
+      { id: 'six', sights: false, text: 'Open the window in the six', at: function () { return K.spot('clock.pane', 'clock', 4, 5); },
+        enter: function (mm) { mm.open = false; mm.look = false; if (!RP.Rooms) K.use(mm, 'six', K.spot('clock.pane', 'clock', 4, 5), 'Open the VI', 0, function () { mm.open = true; }); },
+        check: function (mm) { if (!mm.open && !(RP.High && RP.High.open())) return false; var u = RP.Use.all['clock.look']; if (!mm.look && u) { if (!u.when(RP.G.player)) return false; mm.look = true; u.fn(); }   // (with your head out, over Park Avenue)
+          K.once(mm, 'idaview'); return !!mm.said.idaview; } },
+      { id: 'minute', sights: false, text: 'Take the minute hand', at: function () { return K.spot('clock.hand', 'clock', 6, 5); },
+        enter: function (mm) {
+          mm.minute = false; K.use(mm, 'minute', K.spot('clock.hand', 'clock', 6, 5), 'Take the minute', 1.2, function () { loot('hand', false); K.unuse(mm, 'idamilk'); RP.emit('take', 'brass'); K.say(mm, 'minute', { then: function () { mm.minute = true; T.save('minute'); } }); });
+          if (!mm.milk) K.use(mm, 'idamilk', K.spot('clock.ida', 'clock', 3, 5), 'Ask for the milk', 0, function () { mm.milk = true; T.set('milk'); loot('milk', false); K.bark('idamilk'); });
+        },
+        check: function (mm) { return mm.minute; } },
+
       { id: 'yard', text: "Get Bastion's armored van", sub: 'East 14th Street, by the power station. Fenn has an idea. So does Jonah.', at: function () { var v = K.now.cars.armour; return v ? { x: v.pos.x, z: v.pos.z, r: 4 } : YARD; }, checkpoint: true,
         enter: function (mm) {
-          K.unuse(mm, 'milk'); T.hush(); ['crew', 'crew1', 'crew2', 'nell'].forEach(function (n) { K.gone(mm, n); });
+          K.unuse(mm, 'milk'); T.hush(); ['crew', 'crew1', 'crew2', 'nell', 'ida'].forEach(function (n) { K.gone(mm, n); }); K.patrol(true);
           K.fade(function () {
             K.be('mara', yard('start')); K.car(mm, 'armour', 'armouredVan', yard('van'), GREY); for (var i = 0; i < 6; i++) K.guard(mm, 'yard' + i, yard('yard' + i), { calm: true });
             K.say(mm, 'yard', { do: { ordered: function () { mm.ordered = true; for (var k in mm.men) mm.men[k].passive = true; K.drive(mm, mm.cars.armour, { to: function () { return RP.G.player; }, near: 9, speed: 6, wild: 0 }); }, loudly: function () { mm.force = true; for (var k in mm.men) if (RP.AI.alertGuard) RP.AI.alertGuard(mm.men[k], RP.G.player.pos, false); } } });

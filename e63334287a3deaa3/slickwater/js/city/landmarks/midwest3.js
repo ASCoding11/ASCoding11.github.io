@@ -56,6 +56,7 @@
     shell: function (k) {
       var A = rect(526.7, -1043.2, 568, -982.1), man = [[0.25, 0], [-0.4, 0.5], [-2, 4.2], [-2.2, 4.4]]; k.prism(A, 0, 26, 'berg', { b: 6.4, t: 0.4 }); k.cornice(A, 6, BAND, 'bergP'); k.cornice(A, 25, CORN, 'bergP'); k.cornice(A, 26.9, man, 'slate'); k.cap(L.grow(A, -2.2), 31.3, 'gravel');
       [rect(527, -1043.2, 568, -1030.4), rect(530, -994.1, 568, -982.1)].forEach(function (P, i) { k.prism(P, 26, 34, 'berg', { t: 0.6, fl: 2 }); k.cornice(P, 33.2, CORN, 'bergP'); k.cornice(P, 35, [[0.3, 0], [-0.4, 0.5], [-2.6, 4.6], [-2.9, 4.8]], 'slate'); k.cap(L.grow(P, -2.9), 39.8, 'slate'); var z = i ? -988.1 : -1036.8; k.at(568, z, PI / 2); k.face(-3, -0.4, 3, -0.4, 34.4, [0, 0, 6, 0, 6, 2.4, 5.2, 3.9, 3, 4.6, 0.8, 3.9, 0, 2.4], [[0.7, 0.5, 5.3, 0.5, 5.3, 2.6, 0.7, 2.6]], 'bergP', { deep: 0.3, fill: 'winBig' }); k.box(0, -1.9, 5.8, 2.8, 34.4, 37.4, 'bergP', { plain: true }); k.at(); });
+      var U = rect(527, -1030.4, 560.4, -994.1); k.prism(U, 26, 38, 'berg', { b: 6.4, t: 0.6 }); k.cap(U, 38, 'gravel'); k.cornice(U, 37.2, BAND, 'bergP');   // two more floors set back behind the mansard (38 m by the scan)
       ground(k, A, 34);
     },
     detail: function (k) { // arched shop windows along Fifth, the round-headed dormers between the pavilions
@@ -70,12 +71,12 @@
   L.add('moma', {
     x: 388, z: -680, near: 170, high: 60, cut: [[389.2, -674.6, 2]],
     shell: function (k) {
-      k.prism(rect(348.7, -694.9, 372, -652.2), 0, 32, 'mblk', { top: 'gravel' }); k.prism(rect(372, -680, 404.4, -652.2), 0, 25.6, 'mwht', { each: function (i, x0, z0, x1, z1) { return z0 > -653 && z1 > -653 ? { s: 'mwin', b: 4.6, t: 4.2, e: 2.6, plain: false } : null; } }); k.cap(rect(372, -680, 404.4, -652.2), 25.6, 'gravel'); k.prism(rect(404.4, -708.7, 412, -652.4), 0, 34, 'mblk', { top: 'gravel' });
-      k.prism(rect(356.4, -695, 388.4, -670.5), 32, 75.6, 'mwin', { top: 'gravel' }); k.prism(rect(404.4, -679.7, 412, -652.4), 34, 161.2, 'mtow', { top: 'gravel' }); k.prism(rect(356.3, -712.9, 380, -695), 0, 25.6, 'mblk', { top: 'gravel' });
+      k.prism(rect(348.7, -694.9, 372, -652.2), 0, 32, 'mblk', { top: 'gravel' }); k.prism(rect(372, -658, 404.4, -652.2), 0, 25.6, 'mwht', { each: function (i, x0, z0, x1, z1) { return z0 > -653 && z1 > -653 ? { s: 'mwin', b: 4.6, t: 4.2, e: 2.6, plain: false } : null; } }); k.cap(rect(372, -658, 404.4, -652.2), 25.6, 'gravel'); k.prism(rect(372, -709, 404.4, -658), 0, 33.4, 'mblk', { top: 'gravel' }); k.prism(rect(404.4, -708.7, 412, -652.4), 0, 34, 'mblk', { top: 'gravel' });
+      k.prism(rect(356.4, -695, 388.4, -670.5), 32, 75.6, 'mwin', { top: 'gravel' }); k.prism(rect(404.4, -679.7, 412, -652.4), 34, 161.2, 'mtow', { top: 'gravel' }); k.prism(rect(356.3, -709, 372, -695), 0, 33.4, 'mblk', { top: 'gravel' }); k.prism(rect(356.3, -713.6, 434, -709), 0, 24.1, 'mblk', { top: 'gravel' }); k.prism(rect(412, -709, 434, -688), 0, 24.4, 'mblk', { top: 'gravel' });
       // the thin roof slab of the old front, holed
       k.box(388.2, -654, 32.4, 6.6, 28.6, 29, 'mwht', { under: true, plain: true }); for (var i = 0; i < 5; i++) k.box(375 + i * 6.6, -656.4, 0.4, 0.4, 25.6, 28.6, 'mwht', { plain: true }); ground(k, [348.7, -712, 412, -652.4], 30);
       // the garden's wall on 54th Street
-      k.box(396, -713, 32, 0.6, 0, 4.4, 'mwDark', { plain: true }); k.solid(396, -713, 16, 0.4, 0, 4.4);
+      k.box(455, -713, 42, 0.6, 0, 4.4, 'mwDark', { plain: true }); k.solid(455, -713, 21, 0.4, 0, 4.4);
     },
     detail: function (k) {
       k.at(388.2, -652.2, 0); for (var i = 0; i < 8; i++) { var p = [], j; for (j = 0; j < 14; j++) p.push([-13.6 + i * 3.9 + Math.sin(j * PI / 7) * 1.1, 28.58, -0.2 + Math.cos(j * PI / 7) * 1.1]); k.poly(p, 'glow', { n: [0, -1, 0] }); }
@@ -219,7 +220,7 @@
 
   // the University Club, 54th and Fifth (1899): a palace out of Florence, pink granite, three great floors each with a hidden one above
   S('univ', { kind: 5, bay: 5.2, fh: 11.4, w: 2.2, h: 6.2, sill: 2, n: 1, dep: 0.6, px: 2, py: 4, tex: 'stone', wall: '#c2aa99', jw: 1.7, jh: 0.75, mu: '#4a423a', bl: 0.2, e: 2, grit: 0.7 }); S('univP', { kind: 0 }, 'univ');
-  L.add('universityClub', { x: 545, z: -748, near: 150, local: true, cut: [[532.3, -753.5, 3]], shell: function (k) { var A = rect(526, -762.1, 567.5, -731.9), B = rect(514.4, -792.7, 529, -746); k.prism(A, 0, 38.6, 'univ', { fl: 3, t: 3.4, b: 1 }); k.cornice(A, 12.2, BAND, 'univP'); k.cornice(A, 24, BAND, 'univP'); k.cornice(A, 35.6, [[0, 0], [0.5, 0.4], [0.8, 1.3], [2.2, 1.9], [2.2, 2.6], [0, 3]], 'univP'); k.cap(A, 38.6, 'gravel'); k.prism(rect(533, -757, 561, -738), 38.6, 43, 'univP', { top: 'gravel' }); k.prism(B, 0, 38.6, 'algo', { top: 'gravel' }); k.prism(rect(514.4, -746, 526, -731.8), 0, 26, 'algo', { top: 'gravel' });
+  L.add('universityClub', { x: 545, z: -748, near: 150, local: true, cut: [[532.3, -753.5, 3]], shell: function (k) { var A = rect(526, -762.1, 567.5, -731.9), B = rect(514.4, -792.7, 529, -746); k.prism(A, 0, 38.6, 'univ', { fl: 3, t: 3.4, b: 1 }); k.cornice(A, 12.2, BAND, 'univP'); k.cornice(A, 24, BAND, 'univP'); k.cornice(A, 35.6, [[0, 0], [0.5, 0.4], [0.8, 1.3], [2.2, 1.9], [2.2, 2.6], [0, 3]], 'univP'); k.cap(A, 38.6, 'gravel'); k.prism(rect(529, -758, 564.3, -735.4), 38.6, 45.6, 'univP', { top: 'gravel' }); k.prism(B, 0, 45.6, 'algo', { top: 'gravel' }); k.prism(rect(514.4, -746, 526, -731.8), 0, 26, 'algo', { top: 'gravel' });
       // the small square windows of the floors between, on both streets
       [[546.7, -731.9, 0, 7], [567.5, -747, PI / 2, 5]].forEach(function (f) { [10.2, 21.8, 33].forEach(function (y) { row(k, f[0], f[1], f[2], many(f[3], 5.35), y, y + 1.4, 1.5, 'winBig', 0.08); }); }); ground(k, [514.4, -762, 567.5, -731.9], 38); k.solid(521.7, -777, 7.3, 15.7, 0, 38); },
     detail: function (k) { k.at(546.7, -731.9, 0); k.box(0, 0.8, 5.6, 1.6, 0, 0.6, 'univP', { plain: true }); [-2.1, 2.1].forEach(function (x) { k.column(x, 1, 0.42, 0.6, 6.6, 'univP', { n: 12 }); }); k.box(0, 0.9, 6, 1.8, 6.6, 7.6, 'univP', { under: true }); k.quad([-1.3, 0.6, 0.12], [1.3, 0.6, 0.12], [1.3, 5, 0.12], [-1.3, 5, 0.12], 'door'); many(7, 5.35).forEach(function (u) { k.box(u, 0.5, 2.9, 1, 13.1, 13.5, 'univP', { under: true }); k.balustrade(u - 1.4, u + 1.4, 0.9, 13.5, 0.9, 'univP'); }); k.at(); } });

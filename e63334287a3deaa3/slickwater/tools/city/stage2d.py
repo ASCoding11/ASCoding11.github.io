@@ -5,16 +5,17 @@
 import sys, time, collections, os
 from multiprocessing import Pool
 from common import *
-from shapely import STRtree
+from shapely import STRtree, affinity
 from PIL import Image, ImageDraw
 from wallrect import rects
 from fixes import solid
-M = 60.0; RES = 0.5
+M = 60.0; RES = 0.5; SOUTH = -1140.0      # (the outlines from the table of footprints are put right in Manhattan below 59th Street, where the scan is; elsewhere the tiles stay as they were made)
 SKIP = {'1003', '1005', '1000', '1002'}
 # what the records have wrong, seen on the State's 2024 aerial photo: a height for the whole building; not there at all; one roof of the 3D model that has grown since
 HEIGHT = {1281325: 27.0, 408411: 56.0, 292289: 19.5, 524444: 24.0, 735606: 16.0, 1284627: 24.0, 1306883: 12.0}
 GONE = {1115385}      # the bridge over East 24th Street, made by hand
 GROWN = {1119374: (250.0, 426.0)}
+STAY = {1283683, 1264524, 1260269}      # (225 Cherry, 49 Ann, 111 W 57: a room you can enter was made for their wall where it stood; tools/photos/shape/under.py, rooms())
 SHAPE = pickle.load(open('shape.pkl', 'rb')) if os.path.exists('shape.pkl') else {}
 def blocks(B):
     """every block stands on the ground and reaches its own height"""
@@ -93,7 +94,7 @@ def run(CELL):
             if h < 2.2:
                 if p.area < 30: continue
                 h = 4.0
-            e = sg.polygon.orient(p.simplify(.12), 1.0); roofs = [(h, [np.array(r.coords)[:-1] for r in [e.exterior, *e.interiors]])]; walls = []
+            e = sg.polygon.orient(affinity.translate(p, *(FOOT if p.centroid.y > SOUTH and str(bbl)[:1] == '1' and int(did or 0) not in STAY else (0, 0))).simplify(.12), 1.0); roofs = [(h, [np.array(r.coords)[:-1] for r in [e.exterior, *e.interiors]])]; walls = []
             for r in roofs[0][1]:
                 for i in range(len(r)): walls.append([*r[i], *r[(i + 1) % len(r)], 0.0, h])
         roofs.sort(key=lambda r: r[0]); bl.append(dict(id=did, bin=bin_, poly=p, h=max(r[0] for r in roofs), roofs=roofs, walls=walls, yr=yr, fc=fc, bbl=bbl, src=src))

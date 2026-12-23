@@ -230,7 +230,7 @@
           '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55; }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
     };
-    m.customProgramCacheKey = function () { return 'rp-person'; };
+    m.customProgramCacheKey = function () { return 'rp-person'; }; RP.Through.on(m);
   }
   // Our own people. `_mat` is skin, gloss, wet (an eyeball), and the last number means `thin` on skin (ears, nostrils) and
   // `takes a tint` on cloth. Skin: light goes in and comes out a little further on, the red furthest, so the edge between
@@ -272,7 +272,7 @@
           '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * clothK * 0.5; }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= mix(1.0, 0.72, skinK); material.specularF90 = mix(0.35, 1.0, max(eyeK, vMat.y));');
     };
-    m.customProgramCacheKey = function () { return 'gb-person'; };
+    m.customProgramCacheKey = function () { return 'gb-person'; }; RP.Through.on(m);
   }
   // Hair: cards cut from one grey picture of strands (assets/people/strands.webp), in the person's own colour. `_mat` is how deep in
   // the hair (0 dark to 1 on top), a number of the card's own, and how far along it. The light on hair is a band across the strands,
@@ -303,7 +303,7 @@
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = -dFdx(vViewPosition), py = -dFdy(vViewPosition); vec2 ux = dFdx(vUv), uy = dFdy(vUv); float dt = ux.x * uy.y - ux.y * uy.x; dt = abs(dt) < 1e-14 ? 1e-14 : dt; vec3 pu = (px * uy.y - py * ux.y) / dt, pv = (py * ux.x - px * uy.x) / dt; hairT = normalize(pu * furD.x + pv * furD.y + vec3(1e-7)); hairT = normalize(hairT + normal * (0.35 + (furR - 0.5) * 0.4)); normal = normalize(normal + hairT * (furR - 0.5) * 0.5); }')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
-    m.customProgramCacheKey = function () { return 'gb-fur' + curl; }; return (STRANDM[k] = m);
+    m.customProgramCacheKey = function () { return 'gb-fur' + curl; }; RP.Through.on(m); return (STRANDM[k] = m);
   }
   function strandsOf(hex, fur) {
     if (fur) return furOf(hex, fur);
@@ -324,7 +324,7 @@
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
     // (each flat piece of a card would catch the light as a block of its own: loose hair runs downhill over the head, and that is one smooth direction for all of them)
-    m.customProgramCacheKey = function () { return 'gb-strands'; };
+    m.customProgramCacheKey = function () { return 'gb-strands'; }; RP.Through.on(m);
     return (STRANDM[hex] = m);
   }
   // Hair is a few layers of cut-out cards. They are lit as one round head of hair: the mesh carries normals pointing out
@@ -336,7 +336,7 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
-    m.customProgramCacheKey = function () { return 'rp-hair'; };
+    m.customProgramCacheKey = function () { return 'rp-hair'; }; RP.Through.on(m);
   }
   // the same body with its clothes in another colour (one material per body and tint, shared by everyone wearing it)
   var TINTED = {};
@@ -906,6 +906,7 @@
   var FINE = { low: 1, medium: 2, high: 6 }, fine = [];
   function fineOne(a) { var now = performance.now(), i; for (i = fine.length - 1; i >= 0; i--) if (fine[i] !== a && (fine[i].lodLevel || now - fine[i]._fineT > 400)) fine.splice(i, 1); a._fineT = now; i = fine.indexOf(a); if (i < 0 && fine.length < (FINE[RP.R.qname] || 2)) { fine.push(a); i = 0; } return i >= 0; }
   AP.update = function (dt) {
+    RP.Through.hold(this);
     if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
     // ---- LOD by camera distance
     var cam = RP.R && RP.R.camera;

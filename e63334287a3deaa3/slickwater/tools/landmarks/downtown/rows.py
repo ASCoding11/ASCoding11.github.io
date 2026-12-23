@@ -48,6 +48,25 @@ for i, l in part.items():
     if sum(U[i].intersection(g).area for x, g, a in l) < .8 * U[i].area: why['a piece of something'] += len(l); lost += [a for x, g, a in l]; continue
     J += [(x, i, U[i].intersection(g.buffer(.05)), a) for x, g, a in l]
 done = set()
+# The body the laser scan measured (tiles since December 2026): wings, yards and penthouses of their own height. A row keeps one outline and one height, that of the part its main
+# front stands on; what is higher goes on its roof (tops), what is lower and wide enough becomes a part of its own: [height, outline, storeys, [side, windows ...]] in r[13].
+def levels(i, geo):
+    R = sorted([(float(y), sg.Polygon(p).buffer(0).intersection(geo)) for y, p in B[i][4] if len(p) > 2 and y > 2.2], key=lambda q: q[0]); G = []
+    for y, g in R:
+        if g.area < 1: continue
+        if G and y - G[-1][0] / G[-1][1] < 2.2 and y - G[-1][3] < 3.4: G[-1][0] += y * g.area; G[-1][1] += g.area; G[-1][2].append(g)
+        else: G.append([y * g.area, g.area, [g], y])
+    return [(a / n, shapely.union_all([g.buffer(.06) for g in l]).buffer(-.05)) for a, n, l, _ in G]
+ring = lambda g: np.array(sg.polygon.orient(g, 1).exterior.coords)[:-1]
+def neat(g): q = g.buffer(-.6, join_style='mitre').buffer(.6, join_style='mitre'); q = big(q if not q.is_empty else g).buffer(.25, join_style='mitre').buffer(-.25, join_style='mitre'); return big(q).simplify(.5)
+def sides(P, sk, aka):
+    F = []
+    for j in range(len(P)):
+        a, b = P[j], P[(j + 1) % len(P)]; l = float(np.hypot(*(b - a)))
+        if l < 3.4: continue
+        s = street((a + b) / 2, np.array([(b - a)[1], -(b - a)[0]]) / l)
+        if s: F.append((s != sk, s not in aka, j, l))
+    return sorted(F, key=lambda f: (f[0], f[1], -f[3]))
 for x, i, geo, addr in J:
     k = (i, addr if geo is not U[i] else '')
     if i in own or k in done or (i, '') in done: why['taken'] += 1; continue
@@ -60,17 +79,36 @@ for x, i, geo, addr in J:
         if s: F.append((s != sk, s not in aka, j, l))
     F.sort(key=lambda f: (f[0], f[1], -f[3]))
     if not F: why['no front'] += 1; lost.append(addr); continue
-    done.add(k); h = hsh(addr); st, bt, m1, m = x['style_prim'], x['build_type'], x['mat_prim'], ' '.join(x[k] for k in ('mat_prim', 'mat_sec', 'mat_third', 'mat_four', 'mat_other')); y = int(re.search(r'1[789]\d\d|20\d\d', x['date_combo'] + ' 1865').group(0))
+    LV = levels(i, geo); low, high = [], []
+    if LV:   # how high is it where the main front stands? 1.5 to 6 m behind that wall
+        a, b = P[F[0][2]], P[(F[0][2] + 1) % len(P)]; v = np.array([(b - a)[1], -(b - a)[0]]) / F[0][3]; W = sg.Polygon([a - v * 1.2, b - v * 1.2, b - v * 5, a - v * 5]); y0 = max(LV, key=lambda q: q[1].intersection(W).area)[0]
+        tall = shapely.union_all([g.buffer(.06) for y, g in LV if y > y0 - 2.2]).buffer(-.05); T1 = neat(tall)
+        if 6.5 < y0 and T1.area > 24 and len(T1.exterior.coords) < 28:
+            hm = y0 + .3
+            if T1.area < .93 * geo.area:
+                Q = ring(T1); F2 = sides(Q, sk, aka)
+                if F2 and F2[0][3] > .5 * F[0][3]:
+                    P, F, p = Q, F2, T1
+                    for y, g in LV:   # (also a second part as high as the first, that lower ones cut off from it)
+                        for c in getattr(g.difference(T1), 'geoms', [g.difference(T1)]):
+                            if c.geom_type != 'Polygon' or c.area < 14 or c.buffer(-.9).is_empty: continue
+                            c = neat(c)
+                            for t in (.5, 1, 1.8, 3):
+                                q = big(c.simplify(t).buffer(0))
+                                if len(q.exterior.coords) < 26: break
+                            if q.area > 14: low.append((y + (.3 if y > y0 - 2.2 else 0), ring(q)))
+            high = [(y, c) for y, g in LV if y > hm + 1.4 for c in getattr(g, 'geoms', [g]) if c.area > 5 and p.buffer(.5).contains(c.centroid)]
+    I = B[i][5]; fh = I[4] / 50 + 2; done.add(k); h = hsh(addr); st, bt, m1, m = x['style_prim'], x['build_type'], x['mat_prim'], ' '.join(x[k] for k in ('mat_prim', 'mat_sec', 'mat_third', 'mat_four', 'mat_other')); y = int(re.search(r'1[789]\d\d|20\d\d', x['date_combo'] + ' 1865').group(0))
     w = F[0][3]; old = x['d'] not in ('Tribeca', 'Individual', 'SoHo'); pick = lambda a, n=1: a[(h // n) % len(a)]
     if (old or re.search('Federal|Dwelling', st + bt) and hm < (17 if x['d'] == 'Individual' else 14)) and hm < 22:                                                                      # a house or a counting house: V.house
         k = 'ten' if y > 1862 and 'Tene' in bt else 'ital' if y > 1845 and 'Greek' not in st else 'fed' if y < 1830 and 'Greek' not in st else 'greek'; c = 'brown' if m1 == 'Brownstone' else 'tan' if 'Yellow' in m1 else pick(['red', 'red', 'orange', 'deep', 'red', 'deep', 'orange', 'red', 'white' if old else 'grey'])
-        g0 = 3.6; hc = .7; s = max(2, round((hm - hc - g0) / 2.95) + 1); roof = 1 if y < 1842 and w < 11 and hm < 18 else 0; nb = [max(2, min(12, round((f[3] - .5) / 2.2))) for f in F]
+        g0 = 3.6; hc = .7; s = max(2, round((hm - hc - g0) / (fh if 2.6 < fh < 3.7 else 2.95)) + 1); roof = 1 if y < 1842 and w < 11 and hm < 18 else 0; nb = [max(2, min(12, round((f[3] - .5) / 2.2))) for f in F]
         kind = 'h'; look = k; fl = roof * 1 + (4 if re.search('Granite', m) or k == 'greek' else 0)
         if 1395 < B[i][1][0] < 1475 and 5700 < B[i][1][1] < 5760 and 1811 <= y <= 1812: fl = 5   # Schermerhorn Row: one slate roof, posts and lintels of granite
     else:
         iron = m1 in ('Cast Iron', 'Iron') and (SOHO or not re.search('Brick|Stone|Marble|stone', m.split(' ', 2)[-1][:20])) and 1855 < y < (1899 if SOHO else 1895)
         ware = bool(re.search('Warehouse|Cold|Factory|Workshop|Stable', bt)) or 'Utilitarian' in st and 'Brick' in m or 'Rundbogen' in st; brick = ware or 'Brick' in m1 or re.search('^(Cast Iron|Iron|Steel Frame|Steel|Reinforced Concrete|Not determined) .*Brick', m) or y > 1885 and 'Stone' not in m1
-        g0 = 4.6; hc = 1.3; s = max(2, round((hm - hc - g0) / (3.75 if y < 1900 else 3.95)) + 1); arch = 1 if re.search('Romanesque|Rundbogen', st) else 0
+        g0 = 4.6; hc = 1.3; s = max(2, round((hm - hc - g0) / (fh if 3.1 < fh < 4.8 else 3.75 if y < 1900 else 3.95)) + 1); arch = 1 if re.search('Romanesque|Rundbogen', st) else 0
         if iron: kind, look, c = 'i', 's' if y < 1864 else 'v' if y < 1868 else 'c' if y < 1878 else 'p', pick(['cream', 'white', 'grey', 'sand', 'blue', 'tan', 'white', 'dark', 'cream'])
         elif brick: kind, look, c = 'b', 'ware' if ware else 'loft', 'buff' if re.search('Buff|Yellow|Tan|Light', m) else pick(['red', 'deep', 'red', 'rust', 'red', 'umber', 'buff' if y > 1895 else 'red'])
         else: kind, look, c = 's', 'emp' if 'Empire' in st else 'neo' if 'Grec' in st or y > 1876 else 'ital', 'marble' if 'Marble' in m else 'brown' if re.search('Brownstone', m) else 'sand' if 'Sandstone' in m else pick(['marble', 'white', 'sand', 'lime', 'marble', 'grey', 'sand', 'white', 'brown'])
@@ -84,9 +122,11 @@ for x, i, geo, addr in J:
             elif m1 == 'Granite': kind, c = 's', 'grey'
             if big1: look = 'grand'; nb = [max(1, min(16, round((f[3] - .9) / 4.3))) for f in F]
     tops = []
-    for yy, pp in B[i][4]:
-        if yy > hm + 1.4 and len(pp) > 2 and sg.Polygon(pp).area > 5 and geo.contains(sg.Polygon(pp).centroid):
-            q = np.array(sg.Polygon(pp).minimum_rotated_rectangle.exterior.coords); r = q[:-1].mean(0); a, d = np.hypot(*(q[1] - q[0])), np.hypot(*(q[2] - q[1])); e = (q[1] - q[0]) / max(a, .1); tops.append([round(float(v), 1) for v in (*r, a, d, yy - hm)] + [round(math.atan2(-e[1], e[0]), 3)])
+    for yy, pp in sorted(high, key=lambda q: -q[1].area)[:4]:   # (a box of the same area where the piece is no rectangle)
+        q = np.array(pp.minimum_rotated_rectangle.exterior.coords); r = np.array(pp.centroid.coords[0]); a, d = np.hypot(*(q[1] - q[0])), np.hypot(*(q[2] - q[1])); e = (q[1] - q[0]) / max(a, .1); z = math.sqrt(min(1, pp.area / max(a * d, .1))); tops.append([round(float(v), 1) for v in (*r, a * z, d * z, yy - hm)] + [round(math.atan2(-e[1], e[0]), 3)])
+    sub = []; bw = 2.2 if kind == 'h' else 4.3 if look == 'grand' else bay; tall0 = (hm - hc - (3.6 if kind == 'h' else 4.6)) / max(1, s - 1)
+    for y, Q in low:
+        F2 = sides(Q, sk, aka) if y > 5 else []; sub.append([round(y, 1), [round(float(v), 1) for q in Q for v in q], max(1, round((y - hc - 4) / max(2.6, tall0)) + 1), [v for f in F2 for v in (f[2], max(1, min(24, round((f[3] - .9) / bw))))]])
     ghost = []   # a bare side wall that stands clear of its neighbour and can be seen from a street: room for a painted advertisement
     if SOHO and kind != 'h':
         for j in range(len(P)):
@@ -95,7 +135,7 @@ for x, i, geo, addr in J:
             v = np.array([(b - a)[1], -(b - a)[0]]) / l; near = max([float(B[q][6][0]) for t in (.25, .5, .75) for e in (1.2, 4) for q in T.query(sg.Point(a + (b - a) * t + v * e)) if q != i and U[q].contains(sg.Point(a + (b - a) * t + v * e))], default=0)
             if near > 5 and not U[i].contains(sg.Point((a + b) / 2 + v * 1.2)) and hm - near > 8.5 and min((g.distance(sg.Point((a + b) / 2 + v * 3)) for g in L), default=99) < 40: ghost.append((min(l, 16) * min(hm - near, 14), j, near))
         ghost = [max(ghost)[1], round(max(ghost)[2] + 1, 1)] if ghost and h % 5 < 2 else []
-    out.append(dict(k=(int(B[i][7][0]), int(B[i][7][1])), c=(float(B[i][1][0]), float(B[i][1][1])), s=sk, w=sum(nb) * s, r=[addr.replace(' Street', '').replace(' Avenue', ' Av'), round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1), [round(float(v), 1) for q in P for v in q], round(hm, 1), kind, look, c, s, fl, [v for f, n in zip(F, nb) for v in (f[2], n)], tops[:3]] + ([ghost] if ghost else [])))
+    out.append(dict(k=(int(B[i][7][0]), int(B[i][7][1])), c=(float(B[i][1][0]), float(B[i][1][1])), s=sk, w=sum(nb) * s, r=[addr.replace(' Street', '').replace(' Avenue', ' Av'), round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1), [round(float(v), 1) for q in P for v in q], round(hm, 1), kind, look, c, s, fl, [v for f, n in zip(F, nb) for v in (f[2], n)], tops] + ([ghost] if ghost or sub else []) + ([sub] if sub else [])))
 G = collections.defaultdict(list)
 for o in out: G[(o['k'], int(o['c'][0] // 64), int(o['c'][1] // 64))].append(o)
 Q = []
@@ -115,4 +155,4 @@ for g in Q:
 f = open(OUT, 'w'); f.write("/* Made by tools/landmarks/downtown/rows.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, kind (h house, i iron, b brick, s stone), look, colour, storeys, flags (1 pitched roof, 2 round arches, 4 granite shop, 8 fire stairs), [side, bays ...], what stands on the roof, SoHo: [side with a painted advertisement, from what height]]\n  RP.Villages.LOFTS = " + ('RP.Villages.LOFTS.concat(' if SOHO else '') + "[\n")
 f.write(',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ]' + (')' if SOHO else '') + ';\n})();\n'); f.close()
 if len(sys.argv) > 3: print([(o['r'][0], o['r'][4:10]) for o in out if o['r'][4] >= 48])
-print(sum(len(o['r']) > 12 for o in out), 'painted walls'); print(len(D), 'in the data,', len(out), 'in', len(Q), 'groups;', os.path.getsize(OUT), 'bytes; left out:', dict(why)); print(collections.Counter((o['r'][5], o['r'][6]) for o in out), max(o['w'] for o in out)); print('\n'.join(sorted(lost)) if len(sys.argv) > 3 else '')
+print(sum(len(o['r']) > 12 and len(o['r'][12]) > 0 for o in out), 'painted walls;', sum(len(o['r']) > 13 for o in out), 'with lower wings'); print(len(D), 'in the data,', len(out), 'in', len(Q), 'groups;', os.path.getsize(OUT), 'bytes; left out:', dict(why)); print(collections.Counter((o['r'][5], o['r'][6]) for o in out), max(o['w'] for o in out)); print('\n'.join(sorted(lost)) if len(sys.argv) > 3 else '')

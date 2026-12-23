@@ -5,6 +5,8 @@ A = math.radians(29.009)
 O = (988250.0, 215400.0)     # EPSG:2263 feet, Times Square: the world's (0, 0)
 SA, CA = math.sin(A), math.cos(A)
 _t = pyproj.Transformer.from_crs(4326, 2263, always_xy=True)
+# The table of footprints (5zhs-2jue) comes in another datum than the City's 3D model, its curbs and the laser scan, which agree to 10 cm: metres to add to an outline taken from it (the same all over the island)
+FOOT = (.5516, .7433)
 def w2263(x, y):
     """state plane feet -> world metres: +X crosstown (east), +Z downtown (south), so uptown is -Z"""
     dx = (np.asarray(x) - O[0]) * FT; dy = (np.asarray(y) - O[1]) * FT
