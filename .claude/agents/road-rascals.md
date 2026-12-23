@@ -7,7 +7,7 @@ You are the specialist for **Road Rascals**, a game on Arjun's site (ascoding11.
 
 ## What it is
 
-Road Rascals (Back Room, Arcade section), a road-crossing hopper for one player, two on one keyboard, or up to 8 online (three.js r187 with its r128 layer, `../autores.js`, `../netsmooth.js`, `../elo.js`). It is our own take on the genre: the name, the 32 characters, the five worlds, models, sounds, words and numbers are all ours, and nothing copies another crossing game; the main character is Basil, a capybara with an orange on its head, and the first world is an autumn canal town. **Modes**: Hop (endless), Daily course, Race (first to row 60) and Last one standing against five bots (Easy, Normal, Hard), 2 Players (first to 3 rounds) and Online.
+Road Rascals (preview, admin page only), a road-crossing hopper for one player, two on one keyboard, or up to 8 online (three.js r187 with its r128 layer, `../autores.js`, `../netsmooth.js`, `../elo.js`). It is our own take on the genre: the name, the 32 characters, the five worlds, models, sounds, words and numbers are all ours, and nothing copies another crossing game; the main character is Basil, a capybara with an orange on its head, and the first world is an autumn canal town. **Modes**: Hop (endless), Daily course, Race (first to row 60) and Last one standing against five bots (Easy, Normal, Hard), 2 Players (first to 3 rounds) and Online.
 
 The README entry has 6 more detailed sub-points under it; read them before touching those areas.
 
@@ -15,8 +15,8 @@ The README entry has 6 more detailed sub-points under it; read them before touch
 
 - Folder: `e63334287a3deaa3/roadhop/`: `cast.js`, `core.js`, `es.js`, `game.js`, `index.html`, `models.js`, `net.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `sfx.js`, `tests/`, `view.js`
 - Docs: the bullet for `e63334287a3deaa3/roadhop/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
-- Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/roadhop/"` with `data-invite="cr"`).
-- Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html`.
+- Admin page button: `rhPreview` in `e63334287a3deaa3/d06440218d1813a3/index.html`.
+- Opening-day text: `e63334287a3deaa3/roadhop-launch.md`.
 
 ## What it uses (detected from the code)
 
@@ -24,11 +24,11 @@ The README entry has 6 more detailed sub-points under it; read them before touch
 - `../autores.js` loaded straight after three.js (automatic resolution)
 - Firebase Realtime Database rooms under `rooms/cr-<code>`
 - `../netsmooth.js` for other players (timestamped `ts` updates, drawn from a short history)
-- `../stats.js` for play time / Leaderboards
-- `../elo.js` ratings
+- `../stats.js` for play time / Leaderboards (only once public)
+- `../elo.js` ratings (only once public)
 - `../keybinds.js` rebindable controls (keep its `keybinds:<id>` storage key)
 - the daily ranking under `rooms/cr-d<YYYYMMDD>`, checked by replay (it isn't on the Daily Puzzles page)
-- `../gamechat.js` in-game chat
+- `../gamechat.js` in-game chat (only once public)
 
 ## Must stay true
 
@@ -36,7 +36,7 @@ The README entry has 6 more detailed sub-points under it; read them before touch
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
 - Other players must be stamped with `ts` and drawn from a short history of updates (`../netsmooth.js` or the game's own equivalent), not snapped to the newest one.
-- This is a released Back Room game: keep it indexed (`index,follow`, the ascoding11.com canonical link and its `sitemap.xml` entry). Its public write-up is generated from `play/games.json`.
+- **Preview, admin page only**: keep `noindex,nofollow,noarchive`, no card, phone row, typed address, sitemap entry, list entry or What's new until an owner says to open it. Then follow `e63334287a3deaa3/roadhop-launch.md`.
 - `core.js` decides everything the same way in every browser: no clock, no `Math.random`, no `sin` or `pow`. After changing it, run `node e63334287a3deaa3/roadhop/tests/core.test.mjs`; no course may be unsolved.
 - Coins are only earned by playing: nothing for real money and no random draws. Keep it an original game: no names, characters, art or sounds from other crossing games.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
@@ -45,7 +45,7 @@ The README entry has 6 more detailed sub-points under it; read them before touch
 
 1. Read `CLAUDE.md`, then this game's README entry, then the code you are about to change. Follow the code where the docs and the code disagree, and fix the docs.
 2. Make the smallest change that does the job. One feature or fix per pull request; leave unrelated code alone.
-3. Any change players can notice gets a What's new entry as one new file in `e63334287a3deaa3/news/` (copy `_example.json`; the README there lists the fields), with the Spanish for every line.
+3. No What's new entry while it is a preview (label the pull request `no-news`).
 4. Test by serving the repo (`python3 -m http.server` from the repo root) and opening `/e63334287a3deaa3/roadhop/` with Playwright (pre-installed; `require('playwright')`, `chromium.launch()`): a laptop size such as 1366×768, a phone in portrait (390×844) and sideways (844×390) with touch on. Check the console for errors. For online play, open two pages in the same room and check both see each other move smoothly.
 5. Follow `CLAUDE.md` on pull requests and merging. Start the description with plain-English bullets of what changed and which pages it affects, and call out anything risky.
 

@@ -147,7 +147,6 @@
       'Practice streak': 'Racha de práctica', 'Most wins in a row against bots (Normal or harder)': 'Más victorias seguidas contra bots (Normal o más)', 'Win streak': 'Racha de victorias', 'Tanks knocked out against bots (all time)': 'Tanques eliminados contra bots (histórico)', 'Knockouts': 'Eliminaciones', 'Toughest bot beaten (1 Easy to 4 Expert)': 'Bot más difícil vencido (1 Fácil a 4 Experto)', 'Daily puzzles finished': 'Puzles diarios terminados', 'Best daily streak (any puzzle)': 'Mejor racha diaria (cualquier puzle)',
       'Bouts won against bots (all time)': 'Asaltos ganados contra bots (histórico)', 'Bouts won': 'Asaltos ganados', 'Most wins in a row (Normal or harder)': 'Más victorias seguidas (Normal o más difícil)',
       'Goals against bots (all time)': 'Goles contra bots (histórico)', 'Goals': 'Goles', 'Most wins in a row against bots': 'Más victorias seguidas contra bots',
-      'Best run': 'Mejor partida', 'Best daily course run': 'Mejor recorrido del día', 'Daily best': 'Récord del día', 'Online rounds won (all time)': 'Rondas en línea ganadas (histórico)', 'Rounds won against bots (all time)': 'Rondas ganadas contra bots (histórico)',
       'Spike winners against bots (all time)': 'Remates ganadores contra bots (histórico)', 'Spike winners': 'Remates ganadores',
       'Perfect days': 'Días perfectos', 'Perfect days (no mistakes)': 'Días perfectos (sin errores)', 'Clean daily solves': 'Resueltos limpios diarios', 'Daily clues solved': 'Pistas diarias resueltas',
       'No hints': 'Sin pistas', 'Solved with no hints': 'Resuelto sin pistas', 'Daily puzzles solved': 'Puzles diarios resueltos', 'Best practice rating': 'Mejor puntuación de práctica', 'Practice rating': 'Puntuación de práctica', 'Spotless dailies': 'Diarios impecables', 'Guesses to spare': 'Intentos de sobra', 'Mistakes to spare': 'Errores de sobra',
@@ -411,15 +410,6 @@
       { k: 'goals', l: 'Goals against bots (all time)', chip: 'Goals', f: 'n', u: 'goal', rate: 0.25 },
       { k: 'streak', l: 'Most wins in a row against bots', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
       { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
-    // Road Rascals: best and daily are rows hopped in one run (a hop takes an eighth of a second, and the courses get hard long
-    // before the limit here); wins are online rounds with another person in them, botwins rounds against Normal or Hard bots.
-    // The quickest round takes over 15 seconds.
-    { d: 'roadhop', n: 'Road Rascals', st: [
-      { k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
-      { k: 'best', l: 'Best run', chip: 'Best run', f: 'n', u: 'row', hi: 5000 },
-      { k: 'daily', l: 'Best daily course run', chip: 'Daily best', f: 'n', u: 'row', hi: 5000 },
-      { k: 'wins', l: 'Online rounds won (all time)', chip: 'Online wins', f: 'n', u: 'win', rate: 1 / 15 },
-      { k: 'botwins', l: 'Rounds won against bots (all time)', chip: 'Bot wins', f: 'n', u: 'win', rate: 1 / 15 }] },
     // Sandspike counts only games against the bot, like Rimshot. A quick match (to 7) takes well over a minute, hence a win
     // per 60 seconds played at most; streak is wins in a row against Normal or harder; beat is the hardest level beaten.
     { d: 'sandspike', n: 'Sandspike', st: [
@@ -1139,13 +1129,13 @@
   var TOP_MODES = { stackfall: ['classic', 'sand'] };
   // The daily puzzles rank by their best daily streak (winning every day in a row), not by wins (days played) or fewest
   // guesses (ties at the minimum); the rest pick the board that says "best", not a count that only grows with play.
-  var TOP_PICK = { blockstorm: 'mkills', roadhop: 'best', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak', rimshot: 'streak', 'tread-duel': 'streak', ringout: 'streak', glidepuck: 'streak', sandspike: 'streak', skate: 'score' };
+  var TOP_PICK = { blockstorm: 'mkills', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak', rimshot: 'streak', 'tread-duel': 'streak', ringout: 'streak', glidepuck: 'streak', sandspike: 'streak', skate: 'score' };
   ['daily', 'hunch', 'fourcast', 'quartets', 'crosslet', 'sleight', 'nearword', 'warmer', 'hotspot', 'outline', 'unfurl', 'overland', 'ninefold', 'poopdle', 'forkful',
     'deadline-day', 'journeyman', 'scout-report', 'crossbar', 'teamsheet', 'back-four', 'top-bins'].forEach(function (d) { TOP_PICK[d] = 'streak'; });
   var ELO_START = 1000;
   var TOP_MIN = { blockstorm: 5, coil: 300, turf: 10, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
     rampline: 5, flipline: 200, tidewick: 1000, longhunt: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
-    'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10, 'tread-duel': 3, ringout: 3, glidepuck: 3, sandspike: 3, skate: 10000, roadhop: 50 };
+    'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10, 'tread-duel': 3, ringout: 3, glidepuck: 3, sandspike: 3, skate: 10000 };
   // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putt Putt card at most 36 strokes,
   // par (27) plus one a hole.
   var TOP_MAX = { spire: 600, putterby: 36 };

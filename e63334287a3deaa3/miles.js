@@ -152,7 +152,6 @@
     'turf': { kos: [5, 2000], wins: [30, 2000], best: { div: 0.1, cap: 1000 } },   // best is a percent of the arena: 10 miles a point
     'trivium': { daily: { div: 10, cap: 1500 }, streak: [30, 1500] },
     'showdown': { hands: [2, 1000], pot: { div: 200, cap: 500 } },
-    'roadhop': { best: { div: 0.5, cap: 1000 }, daily: { div: 1, cap: 300 }, wins: [20, 2000], botwins: [5, 750] },
     'chromaflage': { found: [10, 2000], hidden: [20, 2000] },
     'spire': { towers: [20, 2000], tower: { under: 600, per: 3, cap: 1500 }, obby: { under: 3600, per: 0.4, cap: 1200 } },
     'turbo-trail': { obby: { under: 600, per: 2, cap: 1500 }, stars: [10, 750], levels: [1, 1500], wins: [40, 4000] },
@@ -302,7 +301,6 @@
     'tread-duel': { c: '#5E6B2E', e: '<rect x="3.6" y="5" width="8.8" height="1.6" rx=".8" fill="#2A2E18"/><rect x="3.6" y="9.4" width="8.8" height="1.6" rx=".8" fill="#2A2E18"/><rect x="4.4" y="6" width="7" height="4" rx="1" fill="#D9E7A0"/><circle cx="7.6" cy="8" r="1.5" fill="#fff"/><path d="M8.6 8h4" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>' },
     'ringout': { c: '#9C4A2A', e: '<ellipse cx="8" cy="8.3" rx="4.7" ry="3.9" fill="#E7A070" stroke="#fff" stroke-width="1"/><circle cx="6.2" cy="8.1" r="1.35" fill="#FF6A3D"/><circle cx="9.9" cy="8.1" r="1.35" fill="#3CB4FF"/>' },
     'glidepuck': { c: '#1F5E8C', e: '<circle cx="8" cy="9" r="3.6" fill="#1B1B22" stroke="#fff" stroke-width=".9"/><circle cx="8" cy="9" r="1.9" fill="none" stroke="#FF9A4A" stroke-width=".8"/><path d="M3.6 4.8l2.4 1.9M12.4 4.8l-2.4 1.9" stroke="#9FD8FF" stroke-width="1" stroke-linecap="round"/>' },
-    'roadhop': { c: '#0D6B52', e: '<path d="M2.6 12.6h10.8" stroke="#fff" stroke-width="1.3" stroke-dasharray="2.4 1.5"/><path d="M4 10.2C5 4.6 11 4.6 12 10.2" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="1.2 1.2"/><rect x="5.6" y="4.6" width="4.8" height="4.8" rx="1.2" fill="#C98B52"/><circle cx="8" cy="4" r="1.5" fill="#FF9A2E"/>' },
     'sandspike': { c: '#1F7FA6', e: '<path d="M2.8 12.4h10.4" stroke="#FFE2A0" stroke-width="1.4" stroke-linecap="round"/><path d="M8 12.2V6.6" stroke="#fff" stroke-width=".8"/><circle cx="8" cy="5.6" r="2.9" fill="#fff"/><path d="M8 2.7c-1.4 1.3-1.4 4.4 0 5.8M5.2 4.9c1.8.4 3.9.3 5.6-.2" fill="none" stroke="#FFC94A" stroke-width=".8"/>' },
     'skate': { c: '#E8453C', e: '<path d="M2.6 6.6c.9 1.3 1.7 1.7 3 1.7h4.8c1.3 0 2.1-.4 3-1.7" fill="none" stroke="#FFC531" stroke-width="1.7" stroke-linecap="round"/><circle cx="5.6" cy="10.8" r="1.35" fill="#fff"/><circle cx="10.4" cy="10.8" r="1.35" fill="#fff"/>' },
     'fairwild': { c: '#2F6B3E', e: '<path d="M2.8 12.2c2.6-1.6 7.8-1.6 10.4 0" fill="#7FC46A" stroke="#fff" stroke-width=".6"/><path d="M8.6 11.2V3.6" stroke="#fff" stroke-width=".8" stroke-linecap="round"/><path d="M8.9 3.7l3.4 1.3-3.4 1.3z" fill="#E8463A"/><circle cx="5.4" cy="10.6" r="1.05" fill="#fff"/>' },

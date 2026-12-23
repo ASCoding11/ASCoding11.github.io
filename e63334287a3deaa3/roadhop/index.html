@@ -2,13 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While RH_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'roadhop:preview' = '1', set by the "Road Rascals (preview)" button on the
+   admin page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script
+   loads. To open it to everyone, follow ../roadhop-launch.md. Page-only gating: it is not security. */
+window.RH_PREVIEW = true;
+(function () {
+  if (!window.RH_PREVIEW) return;
+  var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  try { ok = ok || sessionStorage.getItem('roadhop:preview') === '1' || localStorage.getItem('roadhop:preview') === '1'; } catch (e) {}
+  if (ok) { try { sessionStorage.setItem('roadhop:preview', '1'); } catch (e) {} return; }
+  location.replace('/e63334287a3deaa3/');
+  document.write('<style>body>*{display:none!important}</style>');
+})();
+</script>
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/roadhop/es.js"></script>
 <script src="/namefilter.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Road Rascals</title>
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/roadhop/">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="description" content="Road Rascals: hop across roads, rivers and railways through five worlds, alone or in online races for up to 8. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0d6b52">
@@ -118,9 +132,10 @@ body.playing #hint.gone{opacity:0;transition:opacity .4s}
 }
 @media (max-height:520px) and (max-width:760px){#menu{align-content:end}#who,#logo{display:none}}
 </style>
-<script src="/e63334287a3deaa3/stats.js" data-game="roadhop" data-board-in="#left" defer></script>
-<script src="/e63334287a3deaa3/elo.js" data-game="roadhop" defer></script>
-<script src="/e63334287a3deaa3/gamechat.js" defer></script>
+<script>
+// Play time, the Leaderboards, the rating and party chat come on only once the game is public.
+if (!window.RH_PREVIEW) document.write('<script src="/e63334287a3deaa3/stats.js" data-game="roadhop" data-board-in="#left" defer><\/script><script src="/e63334287a3deaa3/elo.js" data-game="roadhop" defer><\/script><script src="/e63334287a3deaa3/gamechat.js" defer><\/script>');
+</script>
 </head>
 <body class="menu">
 <canvas id="cv" aria-label="Road Rascals: a character hopping across roads and rivers"></canvas>
