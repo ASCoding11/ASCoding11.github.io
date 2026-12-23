@@ -10,8 +10,13 @@
   V.cut = function () { var r = [], i; for (i = 0; i < arguments.length; i += 2) { var m = V.MID[arguments[i] + ',' + arguments[i + 1]]; if (m) r.push([m[0], m[1], 0.8]); else console.warn('villages: run build.py for ' + arguments[i] + ',' + arguments[i + 1]); } return r; };
 
   // ------------------------------------------------------------------ SoHo's iron fronts, block by block
+  // V.openShops = true (before the fronts are built): the street floors' openings are left empty for real shops; V.ironShops() lists them, each with the id of its landmark
+  // and `front`, the same for all openings of one front
+  V.openShops = false;   // (shopfront.js, hand(): the shops' glass, goods and names stand before the closed street floor, V.iron keeps its columns, doors and steps)
+  V.ironShops = function () { var R = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q, j) { q[8].forEach(function (v, i) { if (i % 2) return; V.ironBays(front(q, v, i, gi)).forEach(function (b) { b.id = 'iron' + gi; b.front = gi + '/' + j + '/' + i; b.address = q[0]; b.paint = q[7]; R.push(b); }); }); }); }); return R; };
+  function front(q, v, i, gi) { var e = V.side(q[3], v); return { a: e[0], b: e[1], H: q[4], st: q[5], g: 5, n: q[8][i + 1], t: q[6], c: q[7], d: gi + i, k: q[8][i + 1] > 5 ? 3 : 0, esc: !i && q[8][i + 1] > 2 && (q[3][0] * 3 | 0) % 3 === 0 }; }
   V.IRON.forEach(function (G, gi) {
-    var cx = G[0][1], cz = G[0][2], F = [], fronts = function (k, q, near) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), o = { a: e[0], b: e[1], H: q[4], st: q[5], g: 5, n: q[8][i + 1], t: q[6], c: q[7], d: gi + i, k: q[8][i + 1] > 5 ? 3 : 0, esc: !i && q[8][i + 1] > 2 && (q[3][0] * 3 | 0) % 3 === 0 }; V.iron(k, o, near); }); };
+    var cx = G[0][1], cz = G[0][2], fronts = function (k, q, near) { q[8].forEach(function (v, i) { if (i % 2) return; var o = front(q, v, i, gi); o.open = V.openShops; V.iron(k, o, near); }); };
     L.add('iron' + gi, { local: true, x: cx, z: cz, near: 105, high: 20, cut: G.map(function (q) { return [q[1], q[2], 0.8]; }),
       shell: function (k) { G.forEach(function (q) { k.at(); V.body(k, q[3], q[4], { fronts: q[8].filter(function (v, i) { return i % 2 === 0; }), top: q[9], par: 0.3 }); fronts(k, q, false); }); },
       detail: G.map(function (q) { return function (k) { fronts(k, q, true); }; }) });
