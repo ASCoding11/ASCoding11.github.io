@@ -111,6 +111,7 @@
       city/landmarks/chelsealofts
       city/landmarks/chelsea-lofts
       city/landmarks/chelsea-street
+      city/landmarks/chelsea-corners
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
