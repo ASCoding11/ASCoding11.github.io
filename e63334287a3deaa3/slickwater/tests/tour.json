@@ -446,5 +446,12 @@
 {"area": "chelsea", "name": "Glass pool on the roof, 22nd Street", "at": [800, 110, 1900, 55, -20]},
 {"area": "chelsea", "name": "Oval crown, Sixth and 25th", "at": [255, 150, 1500, 130, -15]},
 {"area": "chelsea", "name": "Seventh Avenue, 31st to 32nd", "at": [-5, 1.7, 1140, 30, 38]},
-{"area": "chelsea", "name": "Terraces over Seventh Avenue", "at": [-60, 130, 1180, 45, -14]}
+{"area": "chelsea", "name": "Terraces over Seventh Avenue", "at": [-60, 130, 1180, 45, -14]},
+{"area": "chelsea", "name": "The tower that widens, 22nd Street", "at": [760, 180, 1980, 28, -8]},
+{"area": "chelsea", "name": "The tower that widens, its door", "at": [836, 1.7, 1838, 0, 14]},
+{"area": "chelsea", "name": "Bronze crown, 29th Street", "at": [740, 170, 1400, 38, -3]},
+{"area": "chelsea", "name": "Bronze chevrons, 29th Street", "at": [800, 1.7, 1270, 185, 14]},
+{"area": "chelsea", "name": "Glass splinters, Park Avenue South", "at": [905, 1.7, 1350, 215, 38]},
+{"area": "chelsea", "name": "Glass splinters from above", "at": [940, 130, 1290, 218, -8]},
+{"area": "chelsea", "name": "Banded hotel from the west", "at": [300, 130, 1460, 40, -10]}
 ]

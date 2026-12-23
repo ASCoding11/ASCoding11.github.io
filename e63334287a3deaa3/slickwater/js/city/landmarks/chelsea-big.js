@@ -8,7 +8,7 @@
   'use strict';
   var L = RP.Landmarks, S = L.style, D = L.D, V = RP.Villages, P0 = { plain: true };
   function stack(id, o) {
-    L.add(id, { local: true, x: o.x, z: o.z, near: 150, high: o.high, cut: [[o.x, o.z, 1.5]],
+    L.add(id, { local: !o.sky, x: o.x, z: o.z, near: o.near || 150, high: o.high, cut: [[o.x, o.z, 1.5]],
       shell: function (k) {
         o.T.forEach(function (t, i) { t[3].forEach(function (l, j) { k.prism(t[2], l[0], l[1], l[2], { fl: l[3] || 1, top: j === t[3].length - 1 ? 'gravel' : null, each: o.pick ? function (q, x0, z0, x1, z1) { var n = Math.hypot(x1 - x0, z1 - z0), s = o.pick(l[2], (z1 - z0) / n, (x0 - x1) / n, n, l, i); return s ? { s: s } : null; } : null }); }); });
         (o.bands || []).forEach(function (b) { D.band(k, o.T[b[0]][2], b[1], b[2], b[3]); }); (o.crowns || []).forEach(function (b) { D.crown(k, o.T[b[0]][2], b[1], b[2], b[3]); });
@@ -22,6 +22,7 @@
     N.forEach(function (s, j) { var m = (j + 0.5) * w; if (s === '*') { V.slab(k, m - w * 0.36, m + w * 0.36, y - 1.5, y - 1.2, 2.4, 'vBlack', { under: true }); k.quad([m - 1.7, 0.1, 0.1], [m + 1.7, 0.1, 0.1], [m + 1.7, y - 1.6, 0.1], [m - 1.7, y - 1.6, 0.1], 'vDoor'); [-0.85, 0, 0.85].forEach(function (d) { V.slab(k, m + d - 0.04, m + d + 0.04, 0.1, y - 1.6, 0.16, 'vGold'); }); return; }
       V.slab(k, m - w / 2 + 0.45, m + w / 2 - 0.45, y - 1.25, y - 0.35, 0.18, sign || 'vBlack'); if (s) V.text(k, s, m, y - 1.02, Math.min(0.46, (w - 1.6) / V.width(s, 1)), 0.2, 'vCream'); }); k.at();
   }
+  V.bigStack = stack; V.bigShops = shops;   // (chelsea-sky.js)
   // ------------------------------------------------------------------ the toy makers' second house on Madison Square (1915), Broadway from 24th to 25th: sixteen pale floors under a green copper cornice, and since 2015 a stepped pale crown of flats
   S('tyB', { kind: 1, bay: 5.2, fh: 4.1, w: 4, h: 2.6, sill: 0.8, n: 2, mw: 0.42, px: 1, py: 2, dep: 0.38, tex: 'brickbuff', wall: '#c9c1ac', mu: '#3c4340', bl: 0.3, lit: 0.9, e: 0.7 }); S('tyL', { tex: 'stone', wall: '#d0c8b6', jh: 0.7, jw: 1.5 }, 'tyB'); S('tyP', { kind: 0, tex: 'stone', wall: '#d0c8b6' });
   S('tyA', { kind: 5, bay: 5.2, fh: 8.4, w: 3.9, h: 7.4, sill: 0.4, n: 2, px: 2, py: 5, dep: 0.45, mw: 0.2 }, 'tyL'); S('tyG', { kind: 1, bay: 5.2, fh: 6, w: 4.3, h: 4.8, sill: 0.4, n: 2, mw: 0.12, py: 1, bl: 0, lit: 3, dep: 0.4, mu: '#2f3630' }, 'tyL'); S('tyC', { kind: 0, tex: 'stucco', wall: '#7f9c88', rough: 0.75 });
