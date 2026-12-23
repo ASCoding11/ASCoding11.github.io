@@ -1,0 +1,198 @@
+# What is cut from which recording: name, FSD50K clip id, from, to (seconds), options.
+# hp=, lp= filters in Hz; fi=, fo= fades in ms (3 and 25% of the length, at most 150, if not given); pk= peak (0.9); ch=L or R takes one channel; loop = a bed that must run round: no fades, evened out in loudness.
+# --- shots: the first moments of each (the crack and the sub-bass are added in recipes.js)
+gun.pistol.1     138679   0.000   0.340  hp=50
+gun.pistol.2     427592   0.120   0.330  hp=50
+gun.pistol.3     151065   0.188   0.560  hp=50
+gun.pistol.4     344142   0.016   0.400  hp=50
+gun.magnum.1     231248   2.018   2.440  hp=40
+gun.smg.1        201667   1.074   1.330  hp=60
+gun.smg.2        201667   0.000   0.054  hp=60 fo=14
+gun.smg.3        201667   0.612   0.690  hp=60 fo=16
+gun.rifle.1      182790   0.418   0.800  hp=45
+gun.rifle.2      182790   2.160   2.540  hp=45
+gun.rifle.3      182790   3.854   4.230  hp=45
+gun.rifle.4      196400   0.000   0.420  hp=45
+gun.battle.1     231245   0.644   1.080  hp=40
+gun.battle.2     432366   0.052   0.128  hp=40 fo=18
+gun.shot.1       156904   0.006   0.330  hp=45
+gun.shot.2       159706   0.220   0.640  hp=45
+gun.shot.3       164646   0.064   0.420  hp=45
+gun.big.1        431831   1.270   1.720  hp=35
+gun.big.2        163460   0.032   0.460  hp=35
+gun.big.3        49513    0.068   0.560  hp=35
+gun.mg.1         239138   0.000   0.112  hp=40 fo=20
+gun.mg.2         239138   0.458   0.720  hp=40
+gun.mg.3         239138   1.742   2.020  hp=40
+# --- how a shot rolls on: the open, a street, a room, a hall
+tail.open.1      368805   0.932   2.700  hp=60 fo=500
+tail.open.2      182790   2.900   3.840  hp=60 fo=300
+tail.open.3      196400   0.010   1.700  hp=60 fo=500
+tail.street.1    201667   1.090   2.300  hp=80 fo=350
+tail.street.2    159706   0.260   1.900  hp=60 fo=450
+tail.room.1      344142   0.022   0.560  hp=90 fo=120
+tail.room.2      231248   2.030   3.300  hp=70 fo=300
+# --- heard from far off
+far.crack.1      148838   1.282   2.200  hp=50 fo=250
+far.crack.2      148838   2.602   3.500  hp=50 fo=250
+far.crack.3      148837   1.778   2.900  hp=50 fo=300
+far.boom.1       404816   0.120   2.300  hp=40 fo=600
+far.boom.2       394175   5.350   6.050  hp=40 fo=200
+far.boom.3       394175   8.330   9.750  hp=40 fo=400
+far.boom.4       394175   6.780   8.250  hp=40 fo=400
+# --- explosions
+boom.1           415333   0.430   4.300  hp=25 fo=900
+# --- steps: town shoes on paving (the player), boots on paving (the guards), boards, earth, gravel, a metal deck, water
+step.stone.1     273109   1.545   1.765  hp=70
+step.stone.2     273109   2.813   3.033  hp=70
+step.stone.3     273109   4.863   5.083  hp=70
+step.stone.4     273109   6.123   6.343  hp=70
+step.stone.5     273109   6.919   7.139  hp=70
+step.stone.6     273109   7.341   7.561  hp=70
+step.stone.7     273109   7.727   7.947  hp=70
+step.stone.8     273109   9.363   9.583  hp=70
+step.boot.1      273117   2.299   2.519  hp=60
+step.boot.2      273117   2.741   2.961  hp=60
+step.boot.3      273117   4.441   4.661  hp=60
+step.boot.4      273117   5.283   5.503  hp=60
+step.boot.5      273117   6.981   7.201  hp=60
+step.boot.6      273117   9.517   9.737  hp=60
+step.wood.1      405112   0.133   0.433  hp=60
+step.wood.2      405112   1.143   1.443  hp=60
+step.wood.3      405112   6.511   6.811  hp=60
+step.wood.4      405112   7.347   7.647  hp=60
+step.wood.5      273400   3.341   3.601  hp=60
+step.wood.6      273400   4.907   5.167  hp=60
+step.earth.1     278931   2.349   2.629  hp=60
+step.earth.2     278931   4.003   4.283  hp=60
+step.earth.3     278931   4.805   5.085  hp=60
+step.earth.4     278931   7.187   7.467  hp=60
+step.earth.5     278931   6.783   7.063  hp=60
+step.gravel.1    401346   1.229   1.539  hp=90
+step.gravel.2    401346   3.581   3.891  hp=90
+step.gravel.3    401346   4.787   5.097  hp=90
+step.gravel.4    353799   2.287   2.767  hp=80
+step.gravel.5    353799   5.336   5.656  hp=80
+step.metal.1     421134   0.000   0.300  hp=60
+step.water.1     406670   0.302   0.672  hp=70
+step.water.2     406670   2.652   3.022  hp=70
+step.water.3     166969   0.000   0.360  hp=90
+step.water.4     166966   0.176   0.476  hp=90
+# --- what a round hits
+hit.metal.1      386111   0.000   0.300  hp=90
+hit.metal.2      386113   0.000   0.420  hp=90
+hit.metal.3      386108   0.000   0.900  hp=120
+hit.metal.4      54850    4.352   4.572  hp=80
+hit.metal.5      54850    1.494   1.714  hp=80
+hit.sheet.1      340583   2.930   3.530  hp=60
+hit.sheet.2      340583   3.966   4.566  hp=60
+hit.wood.1       386226   0.000   0.300  hp=60
+hit.wood.2       386224   0.000   0.200  hp=60
+hit.wood.3       406272   0.000   0.150  hp=60
+hit.wood.4       406278   0.000   0.200  hp=60
+hit.stone.1      389692   1.504   1.624  hp=300
+hit.stone.2      389692   1.730   1.850  hp=300
+hit.stone.3      389692   2.200   2.320  hp=300
+hit.stone.4      389692   2.580   2.700  hp=300
+glass.1          173600   0.022   1.200  hp=150
+glass.2          173608   0.014   1.300  hp=150
+glass.3          173622   0.024   1.500  hp=150
+glass.4          173611   0.070   1.400  hp=150
+glass.small.1    203372   0.006   0.420  hp=300
+glass.small.2    156578   0.006   0.700  hp=300
+splash.small.1   404829   0.036   0.780  hp=90
+splash.small.2   164595   0.902   1.400  hp=90
+splash.small.3   398038   0.026   0.600  hp=90
+splash.pour      417992   0.080   2.300  hp=70 fo=700
+splash.big.1     195876  12.120  14.300  hp=60 fo=500
+shell.1          337233   1.370   1.640  hp=900
+shell.2          337233   3.244   3.520  hp=900
+shell.3          337233   5.160   5.420  hp=900
+shell.4          337233   7.512   7.890  hp=900
+# --- bodies and blows
+fall.1           389665   0.500   1.000  hp=35
+thump.1          401198   0.136   0.480  hp=35
+thump.2          401198   1.986   2.330  hp=35
+thump.3          400997   8.794   9.300  hp=35
+thump.4          400997   6.040   6.500  hp=35
+swing.1          395336   0.060   0.420  hp=90
+swing.2          395339   0.000   0.340  hp=90
+swing.3          395341   0.000   0.380  hp=90
+# --- handling: a camera's film lever, a vice, karabiners, car doors
+click.1          404845   0.662   0.800  hp=200
+click.2          404845   0.906   1.030  hp=200
+click.3          404845   1.238   1.340  hp=200
+click.4          404845   2.374   2.470  hp=200
+click.5          390621   0.214   0.330  hp=200
+click.6          390621   2.136   2.260  hp=200
+clang.1          386196   0.180   0.330  hp=150
+clip.1           405043   3.966   4.180  hp=200
+clip.2           405043   4.500   4.660  hp=200
+clip.3           405043   6.270   6.480  hp=200
+door.open.1      387981   0.230   0.560  hp=50
+door.shut.1      404300   1.080   1.560  hp=45
+door.shut.2      404300   4.748   5.230  hp=45
+# --- voices: hit, down, frightened
+hurt.a.1         218894   2.350   2.620  hp=90
+hurt.a.2         218894   8.074   8.330  hp=90
+hurt.a.3         218895   2.652   3.020  hp=90
+hurt.a.4         218895   9.776  10.170  hp=90
+hurt.a.5         218895  11.174  11.470  hp=90
+hurt.b.1         427972   0.598   0.840  hp=90
+hurt.b.2         427972   5.682   5.920  hp=90
+hurt.b.3         427972  11.812  12.010  hp=90
+hurt.b.4         427972  13.058  13.300  hp=90
+hurt.b.5         427972  15.348  15.610  hp=90
+down.a.1         218895   0.002   0.620  hp=90
+down.a.2         218895   5.804   6.160  hp=90
+down.a.3         218894   0.012   0.540  hp=90
+down.b.1         427972   6.846   7.170  hp=90
+down.b.2         427972   9.232   9.560  hp=90
+down.c.1         256603   0.284   0.900  hp=100
+down.c.2         256603   3.654   4.220  hp=100
+down.c.3         256603   7.010   7.560  hp=100
+down.c.4         396799   0.000   0.860  hp=90
+shout.1          328842   0.880   1.300  hp=120 fo=60
+shout.2          328842   3.330   3.620  hp=120 fo=50
+scream.w.1       169810   0.280   1.950  hp=200 fo=120
+scream.w.2       343954   0.105   0.560  hp=200 fo=60
+scream.w.3       220822   0.020   0.720  hp=200 fo=120
+scream.m.1       220818   0.040   0.860  hp=200 fo=200
+scream.m.2       220311   0.180   1.330  hp=200 fo=150
+scream.m.3       249791   0.424   1.600  hp=120 fo=300
+# --- cars. hum=lo,hi,note: the engine's note, somewhere between lo and hi Hz, is followed and straightened to one steady note, so the piece can run round
+car.start        425158   0.235   2.200  hp=45 fo=700
+eng.load.1       152661   1.900   3.250  hp=40 hum=55,73,64
+eng.load.2       152661   3.350   5.150  hp=40 hum=74,102,88
+eng.load.3       152661   9.850  11.900  hp=40 hum=101,119,110
+eng.load.4       152661  18.500  20.400  hp=40 hum=128,142,135
+eng.off.1        162525   4.600   6.550  hp=35 hum=38,43,41
+eng.off.2        162525   2.900   3.700  hp=35 hum=47,63,55
+eng.off.3        162525   2.060   2.480  hp=35 hum=84,106,96
+eng.idle.1       269771   0.050   2.250  hp=35 hum=28,31,30
+eng.idle.2       113209   1.300   4.200  hp=35 hum=37,45,41
+eng.launch       394287   0.300   3.300  hp=40
+horn.a.1         164626   0.830   1.750  hp=150 fo=250
+horn.a.2         164627   0.330   2.000  hp=150 fo=300
+horn.b.1         254678   0.985   1.235  hp=220 fo=30
+horn.b.2         254678   0.385   0.950  hp=220 fo=100
+horn.c.1         162540   1.220   2.100  hp=180 fo=300
+horn.c.2         162540  10.150  11.300  hp=180 fo=300
+# --- the place
+bell.1           57070    0.000   4.600  hp=90 fo=1500
+bell.2           321628   0.000   5.200  hp=90 fo=1500
+bed.cicada.1     20062    0.500   5.500  hp=1500 loop
+bed.cicada.2     429181   1.000   6.000  hp=1500 loop
+bed.cricket      428679   0.500   6.500  hp=3500 loop
+bed.sea.calm     77468    2.000  10.500  hp=60 loop
+bed.sea.rock     376799   4.500  15.500  hp=60 loop
+bed.harbour      195877  14.300  23.600  hp=70 loop
+bed.party        174229   1.000  11.000  hp=120 loop
+swift.1          395629   2.500   5.800  hp=1200 fo=500
+swift.2          395629  11.000  13.600  hp=1200 fo=500
+gull.1           318092   3.300   8.000  hp=900 fo=600
+gull.2           318092   7.900  13.600  hp=900 fo=600
+rotor            187681   0.000   2.500  hp=30 loop
+stroke.1         316589   0.050   1.250  hp=120
+stroke.2         316593   0.050   1.700  hp=120
+stroke.3         316579   0.050   1.900  hp=120

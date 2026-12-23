@@ -317,7 +317,7 @@
     if (kind === 'vault') { p.actor.playFull('vault', { fade: 0.08, speed: 1.1 / dur }); p.actor.move('vaultLean', { speed: 1 / dur }); }
     else p.actor.move(kind === 'climb' ? 'climb' : 'mantle', { speed: (kind === 'climb' ? 0.95 : 0.6) / dur });
     p.reload = null;
-    RP.Audio.step('stone', p.pos, 1.4); RP.Audio.mech('holster', p.pos);
+    RP.Audio.step('cloth', p.pos, 2.4); RP.Audio.mech('rustle', p.pos, 3);
   }
   function seg(u, a, b) { return M.smooth(M.clamp((u - a) / (b - a), 0, 1)); }
   function stepTraverse(p, dt) {
@@ -363,7 +363,7 @@
     setState(p, 'swim'); p.cover = null; p.reload = null; p.melee = null; p.aiming = false; p.sprinting = false; p.stealth = false;
     p.vel.y = 0; p.speed = Math.min(p.speed, 2);
     if (p.cur !== 'fists') { p.swimHeld = p.cur; equip(p, 'fists', true); }
-    RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.2); RP.Audio.impact('water', p.pos, 1);
+    RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.2); RP.Audio.splash(p.pos, 0.7);
   }
   P.startSwim = startSwim;
   function stepSwim(p, dt) {
@@ -412,12 +412,12 @@
       if (ob && ob.top > 0.4 && ob.top < 1.9) { var n = new T.Vector3(-ob.nx, 0, -ob.nz), to = p.pos.clone().addScaledVector(n, ob.dist + 0.45); if (!W.blocked(to.x, p.pos.y + ob.top, to.z, 0.28, 1.6)) { p.actor.endMove(/^jump/); startTraverse(p, 'climb', n, to, p.pos.y + ob.top, 0.8, null, ob.dist); return; } }
     }
     var g = W.ground(p.pos.x, p.pos.z, p.pos.y + 0.3, 0.3, _g);
-    if (g.y < W.water - SWIM_DEPTH && p.pos.y <= W.water - SWIM_Y && p.vel.y <= 0) { RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.5); RP.Audio.impact('water', p.pos, 1.5); startSwim(p); return; }
+    if (g.y < W.water - SWIM_DEPTH && p.pos.y <= W.water - SWIM_Y && p.vel.y <= 0) { RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.5); RP.Audio.splash(p.pos); startSwim(p); return; }
     if (p.pos.y <= g.y && p.vel.y <= 0) {
       p.pos.y = g.y; var h = p.fallStart - g.y;
       p.actor.endMove(/^jump/);
       p.speed = Math.hypot(p.vel.x, p.vel.z) * 0.7; p.vel.set(0, 0, 0);
-      if (g.water) { RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.5); RP.Audio.impact('water', p.pos, 1.5); }
+      if (g.water) { RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.5); RP.Audio.splash(p.pos); }
       if (g.y < W.water - SWIM_DEPTH) { startSwim(p); return; }   // into deep water: no landing, no fall damage
       if (h > TU.fallLethal) { takeDamage(p, 999, { fall: true }); return; }
       if (h > TU.fallRagdoll) { takeDamage(p, (h - TU.fallRagdoll) * 9 + 15, { fall: true }); startRagdoll(p, new T.Vector3(0, -2, 0)); return; }
@@ -433,7 +433,7 @@
     setState(p, 'roll'); p.rollDir = dir.clone().normalize(); p.rollCd = TU.rollCooldown + TU.rollTime;
     p.actor.move('roll', { speed: 0.62 / TU.rollTime });
     p.reload = null;
-    RP.Audio.mech('swing', p.pos);
+    RP.Audio.mech('rustle', p.pos, 3); RP.Audio.step('cloth', p.pos, 2);
   }
   function startDodge(p, dir) {
     setState(p, 'dodge'); p.rollDir = dir.clone().normalize(); p.dodgeCd = TU.dodgeCooldown + TU.dodgeTime;
@@ -490,7 +490,7 @@
       p.speed = c.enterFrom.distanceTo(c.target) / c.dur * (1 - u);
       p.yaw = M.approachAngle(p.yaw, coverFace(c), 14, dt);
       groundSnap(p, dt);
-      if (u >= 1) { c.entering = false; if (u >= 1 && c.dur > 0.3) { p.actor.move('land', { w: 0.4 }); RP.Audio.impact('cloth', p.pos, 0.6); } }
+      if (u >= 1) { c.entering = false; if (u >= 1 && c.dur > 0.3) { p.actor.move('land', { w: 0.4 }); RP.Audio.mech('rustle', p.pos, 2.5); RP.Audio.step('cloth', p.pos, 2.2); } }
       return;
     }
     var tan = new T.Vector3(-c.n.z, 0, c.n.x);   // +tan is the character's left when facing the wall
@@ -919,14 +919,13 @@
   }
   function stepDead(p, dt) { if (p.actor.rag) { var r = p.actor.rag.p.pelvis; p.pos.set(r.x, r.y, r.z); } }
 
-  // ------------------------------------------------------------------ footsteps (sound + noise for the AI)
+  // ------------------------------------------------------------------ footsteps: the noise the guards may hear (what you hear yourself is audio.js's: it goes by the walk)
   function footsteps(p, dt) {
     if (p.state !== 'move' && p.state !== 'cover') return;
     if (p.speed < 0.4) return;
     p.stepAcc = (p.stepAcc || 0) + dt * p.speed / (p.speed > 5 ? 1.7 : p.speed > 2.5 ? 1.4 : 0.85);
     if (p.stepAcc >= 1) {
       p.stepAcc -= 1;
-      RP.Audio.step(p.gmat, p.pos, p.stealth ? 0.35 : p.speed > 5 ? 1.3 : 1);
       if (p.noise > 0) RP.Combat.noise(p.pos, p.noise, 'step', p);
     }
   }

@@ -7,6 +7,22 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Explore: walk the National Mall in 3D": "Explore: recorre el National Mall en 3D",
+    "Explore": "Explore",
+    "Walk the National Mall": "Recorrer el National Mall",
+    "Climb the steps of the Lincoln Memorial, go inside and stand in front of the statue.": "Sube los escalones del monumento a Lincoln, entra y ponte delante de la estatua.",
+    "Find 16 sights, from the Washington Monument to Einstein on his bench, or take the tour that flies you to all of them.": "Encuentra 16 lugares, del monumento a Washington a Einstein en su banco, o haz la visita que vuela a todos.",
+    "Visit in spring and 948 cherry trees are in blossom round the water.": "Ven en primavera y verás 948 cerezos en flor alrededor del agua.",
+    "Come back after dark, when the memorials are lit up and mirrored in the pool.": "Vuelve de noche, cuando los monumentos se iluminan y se reflejan en el estanque.",
+    "Sunsets at Princeton and UChicago look smoother too.": "Los atardeceres de Princeton y UChicago también se ven más suaves.",
+    "Intro film: a real tiger, a narrator you can hear, and music": "Película de introducción: un tigre real, un narrador que se oye y música",
+    "Home page": "Página de inicio",
+    "Watch the intro": "Ver la introducción",
+    "The tiger in the intro film is now a realistic one with fur, running past Nassau Hall, through the arch and into the logo.": "El tigre de la película de introducción ahora es realista y tiene pelaje: corre frente a Nassau Hall, cruza el arco y entra en el logotipo.",
+    "The film has a soundtrack: a narrator, an orchestra, wings and paws.": "La película tiene banda sonora: un narrador, una orquesta, alas y patas.",
+    "It plays with sound on iPhone, even with the silent switch on. Press Replay intro on the home page, or Turn sound on in the film.": "Se oye en iPhone, incluso con el interruptor de silencio activado. Pulsa Replay intro en la página de inicio, o Turn sound on en la película.",
+    "It is a video now, so it plays on Chromebooks and older phones that could not draw it before.": "Ahora es un vídeo, así que se ve en Chromebooks y en teléfonos antiguos que antes no podían dibujarla.",
+    "The new cut plays once for everyone.": "La nueva versión se reproduce una vez para todos.",
     "Boostball's menu is ready to click sooner": "El menú de Boostball responde antes",
     "Boostball": "Boostball",
     "The menu no longer freezes for up to a second while the arena gets ready behind it.": "El menú ya no se congela hasta un segundo mientras el estadio se prepara detrás.",

@@ -1134,7 +1134,7 @@
     credit: 'Amalfi Coast map hand-built from public photos and general knowledge of the coast; no map data was downloaded.',
     build: function () {
       RP._random = RP._random || Math.random;
-      RP.map = { id: 'amalfi', spots: {} };
+      RP.map = { id: 'amalfi', spots: {}, coastZ: coastZ };
       var S = RP.map.spots;
       // named places (missions, spawns, free roam)
       S.marina = { x: 0, z: 16, y: 2.6, yaw: Math.PI };

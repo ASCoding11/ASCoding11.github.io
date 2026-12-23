@@ -117,6 +117,20 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.179', title: 'Explore: walk the National Mall in 3D', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Walk the National Mall', href: '/explore/national-mall/'}, items: [
+      'Climb the steps of the Lincoln Memorial, go inside and stand in front of the statue.',
+      'Find 16 sights, from the Washington Monument to Einstein on his bench, or take the tour that flies you to all of them.',
+      'Visit in spring and 948 cherry trees are in blossom round the water.',
+      'Come back after dark, when the memorials are lit up and mirrored in the pool.',
+      'Sunsets at Princeton and UChicago look smoother too.']},
+    {date: '2026-12-23', version: '2.178', title: 'Intro film: a real tiger, a narrator you can hear, and music', kind: 'feature',
+     tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
+      'The tiger in the intro film is now a realistic one with fur, running past Nassau Hall, through the arch and into the logo.',
+      'The film has a soundtrack: a narrator, an orchestra, wings and paws.',
+      'It plays with sound on iPhone, even with the silent switch on. Press Replay intro on the home page, or Turn sound on in the film.',
+      'It is a video now, so it plays on Chromebooks and older phones that could not draw it before.',
+      'The new cut plays once for everyone.']},
     {date: '2026-12-23', version: '2.177.3', title: 'Boostball\'s menu is ready to click sooner', kind: 'fix',
      tags: ['Boostball'], items: [
       'The menu no longer freezes for up to a second while the arena gets ready behind it.']},

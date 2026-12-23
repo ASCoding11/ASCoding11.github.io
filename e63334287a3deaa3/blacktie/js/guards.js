@@ -513,7 +513,7 @@
     }
     var eye = shotFrom(g).clone(), dir = _to.clone().sub(eye).normalize();
     RP.Combat.fire(g, eye, dir, d, { spread: gun.spread || 0.3, dmgMul: gun.dmg || F.dmg, muzzle: mz });
-    RP.FX.muzzle(mz, dir, d.dmg > 50 || !!d.pellets); RP.Audio.shot(d.snd, mz.clone(), { gain: 0.9 });
+    RP.FX.muzzle(mz, dir, d.dmg > 50 || !!d.pellets); RP.Audio.shot(d.snd, mz.clone(), { by: g });
     g.actor.playUpper(d.oneHand ? 'firePistol' : 'fire', { fade: 0.03, speed: 1.3 });
     if (d.pump) RP.after(0.35, function () { if (g.alive) RP.Audio.mech('pump', g.pos); });
     if (Math.random() < 0.25) RP.FX.shell(mz, dir, new T.Vector3(-dir.z, 0, dir.x));
@@ -634,7 +634,7 @@
     g.blindT -= dt; if (g.blindT > 0 || g.fireCd > 0 || g.mag <= 0) return;
     var mz = muzzleOf(g).clone(), d = g.def; _v.set(SQ.pos.x + rnd(-1.3, 1.3), SQ.pos.y + rnd(0.6, 2.2), SQ.pos.z + rnd(-1.3, 1.3)); var eye = shotFrom(g, true).clone(), dir = _v.sub(eye).normalize().clone();
     g.mag--; g.blindN--; g.fireCd = Math.max(60 / d.rpm, 0.09); if (g.blindN <= 0) { g.fireCd = 0.6; dropToken(g); }
-    RP.Combat.fire(g, eye, dir, d, { spread: 2.5, dmgMul: TN.fire.dmg * 0.7, muzzle: mz }); RP.FX.muzzle(mz, dir, !!d.pellets); RP.Audio.shot(d.snd, mz.clone(), { gain: 0.9 }); g.actor.playUpper('fire', { fade: 0.03, speed: 1.3 });
+    RP.Combat.fire(g, eye, dir, d, { spread: 2.5, dmgMul: TN.fire.dmg * 0.7, muzzle: mz }); RP.FX.muzzle(mz, dir, !!d.pellets); RP.Audio.shot(d.snd, mz.clone(), { by: g }); g.actor.playUpper('fire', { fade: 0.03, speed: 1.3 });
   }
 
   // the marksman keeps to his post: a glint and a rising note before each round
@@ -647,14 +647,14 @@
     if (g.supp > 0.7) { g.crouch = 1; S.t = Math.max(S.t, 1.2); glint(g, 0); return; }
     if (!g.sees || g.fireCd > 0) { S.t = Math.max(S.t, g.sees ? 0.85 : 1.1); glint(g, 0); return; }
     if (friendInLine(g, p.pos.x, p.pos.z)) { S.t = Math.max(S.t, 0.85); glint(g, 0); return; }
-    S.t -= dt; if (S.t < 0.8 && S.t + dt >= 0.8) { if (RP.Audio.glint) RP.Audio.glint(g.pos); if (Math.random() < 0.4) say(g, 'line'); }
+    S.t -= dt; if (S.t < 0.8 && S.t + dt >= 0.8) { RP.Audio.glint(g.pos); if (Math.random() < 0.4) say(g, 'line'); }
     glint(g, S.t < 0.8 ? 1 - S.t / 0.8 : 0);
     if (S.t > 0) return;
     // where you are when he fires, less sure the faster you go: stop and he has you, sprint or roll and he misses
     parts(p); _to.copy(g.seesChest ? _ch : _hd); var hit = 0.85 * RP.diff().acc * (p.vehicle ? 0.4 : p.speed > 5 ? 0.35 : p.speed > 2.5 ? 0.6 : p.speed > 0.6 ? 0.8 : 1) * (p.state === 'roll' || p.state === 'dodge' ? 0 : p.state === 'ragdoll' || p.state === 'getup' ? TN.fire.down : 1) * (p.state === 'cover' ? behind(p) * 1.2 : 1);
     if (Math.random() >= hit) { var sx = p.pos.z - g.pos.z, sz = g.pos.x - p.pos.x, sl = Math.hypot(sx, sz) || 1, o = rnd(0.45, 0.9) * (Math.random() < 0.5 ? 1 : -1); _to.x += sx / sl * o; _to.z += sz / sl * o; _to.y += rnd(-0.1, 0.4); }
     var mz = muzzleOf(g).clone(), eye = shotFrom(g).clone(), dir = _to.clone().sub(eye).normalize(); g.mag--; S.t = 0.85; g.fireCd = rng(gunOf(g).pause) * TN.fire.pace[level()]; glint(g, 0);
-    RP.Combat.fire(g, eye, dir, g.def, { spread: 0.05, dmgMul: gunOf(g).dmg || TN.fire.dmg, muzzle: mz }); RP.FX.muzzle(mz, dir, true); RP.Audio.shot(g.def.snd, mz.clone(), { gain: 1 }); g.actor.playUpper('fire', { fade: 0.03, speed: 1.2 }); g.actor.playUpper('boltCycle', { fade: 0.1, speed: 1 });
+    RP.Combat.fire(g, eye, dir, g.def, { spread: 0.05, dmgMul: gunOf(g).dmg || TN.fire.dmg, muzzle: mz }); RP.FX.muzzle(mz, dir, true); RP.Audio.shot(g.def.snd, mz.clone(), { by: g }); g.actor.playUpper('fire', { fade: 0.03, speed: 1.2 }); g.actor.playUpper('boltCycle', { fade: 0.1, speed: 1 });
     RP.after(0.45, function () { if (g.alive) RP.Audio.mech('bolt', g.pos); });
   }
   var glintTex = null;
@@ -800,6 +800,7 @@
     }
     if (info.dir) g.actor.flinch(-info.dir.x, -info.dir.z, Math.min(1.2, amt / 30));
     if (g.hp <= 0) return AI.kill(g, info);
+    RP.Audio.hurt(g);
     // every hit spoils his next shot
     g.fireCd = Math.max(g.fireCd, 0.35); g.burst = 0; g.settle = 0; g.supp = Math.min(1.2, g.supp + 0.2);
     if (info.region === 'leg' && !g.ty.stay) g.limpT = 4;
@@ -823,7 +824,7 @@
     var r = Math.random(), hard = level() === 'hard' ? 1.25 : level() === 'easy' ? 0.5 : 1;
     if (g.ty.kind === 'elite' && r < 0.2 * hard) { g.stagger = 0; g.dodgeT = 0.42; info.stopped = 'dodge'; g.actor.move('dodge'); var s = Math.random() < 0.5 ? 1 : -1; g.kb = { x: Math.cos(g.yaw) * s, z: -Math.sin(g.yaw) * s, t: 0.34, v: 2.4 }; return true; }
     if (r > (TN.fist.block[g.ty.kind] || 0) * hard + (g.ty.kind === 'elite' ? 0.2 * hard : 0)) return false;
-    g.blockT = 0.42; info.stopped = 'block'; g.hp -= Math.min(g.hp - 1, 3); g.actor.flinch(-info.dir.x, -info.dir.z, 0.35); if (RP.Audio.impact) RP.Audio.impact(g.slung ? 'cloth' : 'metal', info.point, 0.7); g.meleeCd = 0.12; if (!SQ.turn || SQ.turn === g) { SQ.turn = g; SQ.turnEnd = RP.G.time + 1.6; }
+    g.blockT = 0.42; info.stopped = 'block'; g.hp -= Math.min(g.hp - 1, 3); g.actor.flinch(-info.dir.x, -info.dir.z, 0.35); g.meleeCd = 0.12; if (!SQ.turn || SQ.turn === g) { SQ.turn = g; SQ.turnEnd = RP.G.time + 1.6; }
     return true;
   }
   // those who see him go down, and those close by

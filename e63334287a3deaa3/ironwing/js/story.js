@@ -25,7 +25,7 @@
         after: 'Three raids, and the field still stands. That night the first Herons flew in: bombers of our own, within reach of everything the enemy has.'
       },
       longreach: {
-        before: 'The raids on the field were armed and fuelled from Tern Rock. Four Herons can reach it now, if somebody keeps the fighters off them all the way there and all the way back.',
+        before: 'The raids on the field were armed and fuelled from Tern Rock. Four Herons can reach it now, if somebody keeps the fighters off them all the way there, and until they are clear of the island.',
         after: 'Tern Rock burned for two days, and the enemy\'s forward fields are living on what they already hold. They cannot afford to leave the Resolute afloat now. And they know where she is.'
       },
       fleetshield: {

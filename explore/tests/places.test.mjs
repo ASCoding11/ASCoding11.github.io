@@ -22,7 +22,7 @@ globalThis.self = globalThis.window = globalThis;
 for (const id of places) {
   globalThis.EX = {}; require(path.join(dir, id, 'place.js')); const place = globalThis.EX.place, P = JSON.parse(read(`explore/${id}/place.json`)), page = read(`explore/${id}/index.html`);
   assert.equal(place.id, id);
-  for (const f of ['ground.bin', 'sky.bin', 'preview.jpg', 'preview-640.webp', 'preview-1280.webp', ...(place.sets || [])]) assert.ok(fs.existsSync(path.join(dir, id, f)), `${id}/${f} is missing`);
+  for (const f of ['ground.bin', 'sky.bin', 'preview.jpg', 'preview-640.webp', 'preview-1280.webp', ...(place.sets || []), ...(place.far ? ['far.json', 'far.webp'] : []), ...(place.statues ? ['statues.bin'] : [])]) assert.ok(fs.existsSync(path.join(dir, id, f)), `${id}/${f} is missing`);
   const [nx, ny, step] = P.grid, [x0, x1, y0, y1] = P.world, ground = zlib.gunzipSync(fs.readFileSync(path.join(dir, id, 'ground.bin')));
   assert.ok(ground.length >= nx * ny * 2, `${id}: ground.bin is shorter than its grid`); assert.ok(Math.abs((nx - 1) * step - (x1 - x0)) <= step && Math.abs((ny - 1) * step - (y1 - y0)) <= step, `${id}: the ground's grid doesn't cover the map`);
   assert.equal(P.trees.length % 4, 0); assert.ok(P.trees.every(Number.isFinite));
