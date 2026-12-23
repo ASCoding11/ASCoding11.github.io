@@ -10,7 +10,7 @@ async function run(b, at, max) {
   const out = [], errs = [], c = await b.newContext({ viewport: { width: 960, height: 540 } }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.stack.slice(0, 500))); p.on('console', m => { if (m.type() === 'error' && !/en\.json|404/.test(m.text())) errs.push(m.text().slice(0, 400)); });
   await p.goto(`http://localhost:${E.PORT || 8971}/e63334287a3deaa3/slickwater/?test&q=low`); await p.waitForFunction('window.__ready', null, { timeout: 150000 }); await p.addScriptTag({ path: path.join(__dirname, 'story-bot.js') });
   await p.evaluate(async ([id, at, pick, plan]) => {
-    const R = __RP__, G = RP.G, K = RP.Story, T = RP.Talk; document.getElementById('fade').style.transition = 'none'; await R.start('new'); if (RP.Run.cur) RP.Run.quit(); const L = window.LOG = []; window.SAID = []; RP.on('line', l => { if (l) SAID.push([Math.round(G.time - W.t0), l.name, l.text]); });
+    const R = __RP__, G = RP.G, K = RP.Story, T = RP.Talk; document.getElementById('fade').style.transition = 'none'; await R.start('new'); if (RP.Rooms) RP.Rooms.now = true; if (RP.Run.cur) RP.Run.quit(); const L = window.LOG = []; window.SAID = []; RP.on('line', l => { if (l) SAID.push([Math.round(G.time - W.t0), l.name, l.text]); });
     RP.In.keys = {}; const key = (n, on) => { R.press(n, on); }, W = window.WATCH = { x: 0, z: 0, t: 0, t0: 0, jumps: 0 };
     const real = () => {
       const stop = () => { R.move(0, 0); key('sprint', false); };

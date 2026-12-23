@@ -5,7 +5,7 @@ PI = math.pi; GOLD = '#f0b64a'; WHITE = '#f4f6ff'; ROSE = '#e39a7c'; STONES = (W
 def stone(R, x, y, z, r, c, n=6): R.lathe([(0, 0), (r, r * .75), (r, r * .75), (r * .3, r * 1.15)] + ([(0, r * 1.15)] if r > .01 else []), x, y, z, 'chrome', c, n, glow=.45 if c == WHITE else .3)
 def ring(R, x, y, z, yaw, m, c, r=.013):   # standing in a slot, its stone up
     a = [PI * i / 4 for i in range(5)]; co, si = math.cos(yaw), math.sin(yaw); R.tube([(x + r * math.cos(t) * co, y + r * math.sin(t), z - r * math.cos(t) * si) for t in a], .0034, 'chrome', m, n=3, caps=False, glow=.22); stone(R, x, y + r + .001, z, .0075, c, 4)
-def tray(R, x, y, z, yaw, w, d, r, cloth=CREAMV, tilt=.0, gap=.052):   # a pad with rows of rings
+def tray(R, x, y, z, yaw, w, d, r, cloth=CREAMV, tilt=.0, gap=.062):   # a pad with rows of rings
     with R.frame(x, y, z, yaw):
         R.box(0, 0, 0, w, .022, d, 'rug', cloth, bevel=.005); [R.box(s * (w / 2 + .004), 0, 0, .008, .03, d + .016, 'brass', bevel=.002) for s in (-1, 1)]; nx, nz = int((w - .03) / gap), max(1, int((d - .03) / .06))
         for i in range(nx):
