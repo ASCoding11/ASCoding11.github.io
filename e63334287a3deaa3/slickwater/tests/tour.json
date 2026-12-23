@@ -204,6 +204,7 @@
 {"area": "villages", "name": "Seward Park, the newspaper tower", "at": [2055, 1.7, 4405, 130, 30]},
 {"area": "villages", "name": "Canal and Orchard, the banker's tower", "at": [1862, 1.7, 4435, -125, 34]},
 {"area": "central park", "name": "Bethesda Terrace and the angel", "at": [212, 2.2, -2228, 170, 4]},
+{"area": "downtown", "name": "Wagner Park: the pavilion of red vaults over its lawn", "at": [405, 2.4, 6500, 40, 3]},
 {"area": "chelsea", "name": "High Line: the Spur over Tenth Avenue", "at": [-834, 10.6, 1194, 110, 2]},
 {"area": "chelsea", "name": "High Line: the bridge of trees", "at": [-804, 10.6, 1188, 92, 1]},
 {"area": "chelsea", "name": "High Line: the bridge of timber", "at": [-697, 1.8, 1168, -60, 12]},
