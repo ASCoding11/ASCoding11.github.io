@@ -1,0 +1,46 @@
+list: y_juicekind
+# Name a kind of juice
+
+[said]
+apple
+orange
+grape
+--- 3
+cranberry
+pineapple
+fruit punch
+lemon
+mango
+tomato
+strawberry
+--- 10
+watermelon
+cherry
+grapefruit
+peach
+carrot
+kiwi
+white grape
+v8
+guava
+pomegranate
+lime
+beet
+prune
+celery
+coconut
+green
+pickle
+blueberry
+passion fruit
+berry
+--- 30
+
+[gem]
+sugarcane
+noni
+clamato
+sauerkraut
+aloe vera
+acerola
+tart cherry

@@ -1,0 +1,51 @@
+list: y_lf_bedroom
+# Name something you'd find in a kid's bedroom
+
+[said]
+Bed
+Toys
+Pillow
+--- 3
+Blanket
+Clothes
+Stuffed animals
+Dresser
+Lamp
+Desk
+Closet
+--- 10
+TV
+Books
+Posters
+Computer
+Legos
+Shoes
+Dolls
+Phone
+Video games
+Mirror
+Chair
+Rug
+Window
+Trash
+Mess
+Alarm clock
+Hamper
+Backpack
+Socks
+Curtains
+--- 30
+
+[lure]
+Beanbag chair
+Snow globe
+Trophies
+Globe
+Dress-up clothes
+
+[gem]
+Glow-in-the-dark stars
+Bunk bed
+Dream catcher
+Piggy bank
+Growth chart

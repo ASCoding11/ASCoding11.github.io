@@ -1,0 +1,43 @@
+prompt: 1143 | Name a country whose flag has stripes or bands of color
+
+[said]
+United States
+France
+Italy
+--- 3
+Germany
+Ireland
+Mexico
+Russia
+Netherlands
+Spain
+Belgium
+--- 10
+Canada
+Poland
+Argentina
+India
+Ukraine
+Greece
+Austria
+Hungary
+Colombia
+Romania
+Nigeria
+Israel
+Thailand
+Egypt
+Cuba
+Bulgaria
+Indonesia
+Costa Rica
+Peru
+Chile
+--- 30
+
+[gem]
+Gambia
+Liberia
+Benin
+Marshall Islands
+Andorra

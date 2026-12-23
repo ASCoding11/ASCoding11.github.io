@@ -1,0 +1,44 @@
+list: y_a_japan
+# Name an animal that lives in Japan
+
+[said]
+Snow monkey
+Raccoon dog
+Shiba Inu
+--- 3
+Cat
+Dog
+Deer
+Fox
+Bear
+Koi
+Crane
+--- 10
+Snake
+Rabbit
+Owl
+Monkey
+Fish
+Akita
+Pufferfish
+Bird
+Japanese giant salamander
+Murder hornet
+Crow
+Wolf
+Dolphin
+Spider crab
+Whale
+Turtle
+Beetle
+Flying squirrel
+
+[gem]
+Iriomote cat
+Amami rabbit
+Japanese serow
+Steller's sea eagle
+Blakiston's fish owl
+Mandarin duck
+Japanese marten
+Long-tailed tit

@@ -1,0 +1,25 @@
+prompt: 2808 | Name a tool that starts with S
+
+[said]
+Screwdriver
+Saw
+Screws
+--- 3
+Shovel
+Sander
+Stapler
+Spade
+Scissors
+Socket wrench
+Sledgehammer
+--- 10
+Scraper
+Square
+Staple gun
+Stud finder
+Spanner
+
+[gem]
+Sickle
+Squeegee
+Scythe

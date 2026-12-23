@@ -1,0 +1,47 @@
+list: y_sc_invisible
+# Name something that is really there but that you can't see
+
+[said]
+air
+wind
+germs
+--- 3
+oxygen
+gravity
+love
+atom
+Wi-Fi
+sound
+God
+--- 10
+bacteria
+heat
+gas
+carbon dioxide
+smell
+energy
+feelings
+time
+radio waves
+thoughts
+music
+cells
+brain
+magnetism
+electricity
+heart
+viruses
+dreams
+organs
+microwaves
+--- 30
+
+[gem]
+dark matter
+signals
+Wi-Fi password
+ultraviolet light
+far side of the Moon
+black hole
+the back of your head
+Bluetooth

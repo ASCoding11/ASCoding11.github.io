@@ -1,0 +1,38 @@
+list: y_withcinnamon
+# Name a food or drink with cinnamon in it
+
+[said]
+cinnamon rolls
+cinnamon toast crunch
+cinnamon toast
+--- 3
+apple pie
+french toast
+churros
+hot chocolate
+gum
+coffee cake
+snickerdoodles
+--- 10
+pumpkin pie
+cinnamon bread
+oatmeal
+cinnamon sugar pretzel
+applesauce
+chai
+pumpkin spice latte
+apple cider
+gingerbread
+cinnamon bagel
+hot tamales
+red hots
+cookies
+cinnamon twists
+pop tarts
+
+[gem]
+horchata
+babka
+monkey bread
+speculaas
+cincinnati chili

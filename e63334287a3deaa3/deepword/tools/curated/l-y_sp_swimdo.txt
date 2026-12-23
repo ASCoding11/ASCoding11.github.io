@@ -1,0 +1,47 @@
+list: y_sp_swimdo
+# Name a swimming stroke, dive, or something swimmers do in the pool
+
+[said]
+freestyle
+backstroke
+breaststroke
+--- 3
+butterfly
+doggy paddle
+dive
+cannonball
+float
+kick
+flip turn
+--- 10
+belly flop
+treading water
+laps
+backflip
+freestyle relay
+front crawl
+sidestroke
+handstand
+race
+hold your breath
+blow bubbles
+dolphin kick
+streamline
+flutter kick
+jump in
+frog kick
+splash
+marco polo
+pencil dive
+underwater swim
+--- 30
+
+[gem]
+individual medley
+eggbeater kick
+sculling
+elementary backstroke
+swan dive
+can opener
+dead man's float
+somersault

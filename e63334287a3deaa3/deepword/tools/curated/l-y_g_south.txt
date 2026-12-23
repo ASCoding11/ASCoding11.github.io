@@ -1,0 +1,47 @@
+list: y_g_south
+# Name a city in the Southern Hemisphere
+
+[said]
+Sydney
+Melbourne
+Rio de Janeiro
+--- 3
+Cape Town
+Buenos Aires
+Sao Paulo
+Johannesburg
+Lima
+Perth
+Auckland
+--- 10
+Brisbane
+Santiago
+Adelaide
+Wellington
+Christchurch
+Canberra
+Brasilia
+Jakarta
+Nairobi
+Queenstown
+Durban
+Hobart
+Cusco
+Darwin
+Pretoria
+Montevideo
+La Paz
+Gold Coast
+Cairns
+Bali
+--- 30
+
+[gem]
+Ushuaia
+Port Moresby
+Antananarivo
+Alice Springs
+Windhoek
+Invercargill
+Lusaka
+Suva

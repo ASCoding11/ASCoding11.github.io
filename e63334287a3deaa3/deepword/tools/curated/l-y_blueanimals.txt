@@ -1,0 +1,42 @@
+list: y_blueanimals
+# Name a blue animal
+
+[said]
+Whale
+Blue jay
+Peacock
+--- 3
+Fish
+Parrot
+Bird
+Frog
+Butterfly
+Dolphin
+Jellyfish
+--- 10
+Lobster
+Parakeet
+Crab
+Shark
+Betta fish
+Snake
+Lizard
+Octopus
+Dragonfly
+Hummingbird
+Penguin
+Bunting
+Starfish
+Beetle
+Blue-footed booby
+Snail
+
+[gem]
+Hyacinth macaw
+Blue dragon
+Mandrill
+Kingfisher
+Mandarinfish
+Blue tit
+Cobalt blue tarantula
+Blue heron

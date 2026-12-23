@@ -1,0 +1,47 @@
+list: y_sc_seeds
+# Name something that has seeds in it, or a seed itself
+
+[said]
+apple
+watermelon
+strawberry
+--- 3
+sunflower
+pumpkin
+orange
+tomato
+cucumber
+grape
+lemon
+--- 10
+peach
+kiwi
+pepper
+cherry
+pear
+raspberry
+banana
+bagel
+avocado
+corn
+sesame seed
+acorn
+blueberry
+pomegranate
+bread
+mango
+bird feeder
+dandelion
+poppy seed
+chia seed
+--- 30
+
+[gem]
+dragon fruit
+pine cone
+maple helicopter
+cotton ball
+okra
+vanilla bean
+coconut
+fig

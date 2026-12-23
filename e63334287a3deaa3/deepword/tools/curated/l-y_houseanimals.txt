@@ -1,0 +1,47 @@
+list: y_houseanimals
+# Name an animal or a bug that might get into your house or attic
+
+[said]
+Mouse
+Spider
+Ant
+--- 3
+Rat
+Fly
+Cockroach
+Raccoon
+Bat
+Squirrel
+Cricket
+--- 10
+Snake
+Mosquito
+Termite
+Stink bug
+Moth
+Ladybug
+Centipede
+Bird
+Bee
+Bedbug
+Lizard
+Cat
+Wasp
+Beetle
+Opossum
+Silverfish
+Gnat
+Flea
+Daddy longlegs
+Fruit fly
+--- 30
+
+[gem]
+Carpet beetle
+Earwig
+Flying squirrel
+Boxelder bug
+Weevil
+Brown recluse
+Clothes moth
+Pseudoscorpion

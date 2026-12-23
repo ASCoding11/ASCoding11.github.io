@@ -1,0 +1,47 @@
+list: y_foodname
+# Name a first name that is also something you can eat or drink
+
+[said]
+basil
+rosemary
+olive
+--- 3
+ginger
+cherry
+apple
+candy
+honey
+sage
+pepper
+--- 10
+reese
+clementine
+brie
+peaches
+jasmine
+coco
+kale
+colby
+jack
+hazel
+graham
+frank
+patty
+peanut
+sugar
+charlotte
+berry
+mint
+dill
+juniper
+--- 30
+
+[gem]
+saffron
+reuben
+anise
+caesar
+madeleine
+tamarind
+angus
+quince

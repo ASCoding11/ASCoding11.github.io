@@ -1,0 +1,44 @@
+list: y_tv_oneword
+# Name a TV show with a one-word title (not counting The)
+
+[said]
+Friends
+Wednesday
+Bluey
+--- 3
+Survivor
+Jeopardy!
+Lost
+Glee
+iCarly
+Pokémon
+Naruto
+--- 10
+Victorious
+Jessie
+Bones
+Supernatural
+Arrow
+Riverdale
+Suits
+Rugrats
+Seinfeld
+Merlin
+Arthur
+Heroes
+Loki
+Heartstopper
+Sherlock
+Matlock
+Bleach
+NCIS
+Supergirl
+Caillou
+--- 30
+
+[gem]
+Fringe
+Zoboomafoo
+Lassie
+Gargoyles
+Pingu

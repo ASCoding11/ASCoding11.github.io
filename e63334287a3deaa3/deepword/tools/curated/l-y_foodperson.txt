@@ -1,0 +1,47 @@
+list: y_foodperson
+# Name a food that has a person's name or title in it
+
+[said]
+caesar salad
+reese's
+graham crackers
+--- 3
+sloppy joe
+eggs benedict
+reuben
+baby ruth
+general tso's chicken
+fettuccine alfredo
+dr pepper
+--- 10
+oh henry
+little debbie
+aunt jemima
+mike and ike
+monterey jack
+mr. goodbar
+lorna doone
+uncle ben's
+captain crunch
+papa john's
+wendy's
+beef wellington
+shirley temple
+jimmy dean
+granny smith apple
+shepherd's pie
+chef boyardee
+duke's mayo
+king cake
+margherita pizza
+--- 30
+
+[gem]
+bananas foster
+cobb salad
+oysters rockefeller
+pavlova
+peach melba
+crepes suzette
+tarte tatin
+hoppin' john

@@ -1,0 +1,56 @@
+list: y_lifen_b_clean
+# Name a brand of cleaning or laundry product (like Tide)
+
+[said]
+Tide
+Clorox
+Lysol
+--- 3
+Gain
+Mr. Clean
+Dawn
+Windex
+Febreze
+Swiffer
+Bounty
+--- 10
+Magic Eraser
+Pledge
+Arm & Hammer
+Downy
+Pine-Sol
+OxiClean
+Cascade
+All
+Scrub Daddy
+Method
+Ajax
+Scrubbing Bubbles
+Purex
+Persil
+Fabuloso
+Mrs. Meyer's
+Bounce
+Comet
+Dyson
+Finish
+--- 30
+
+[lure]
+ShamWow
+Seventh Generation
+Bissell
+Tide Pods
+Air Wick
+Glade
+Clorox Wipes
+
+[gem]
+Bar Keepers Friend
+Murphy Oil Soap
+Easy-Off
+Borax
+Shout
+Formula 409
+SOS
+Brillo

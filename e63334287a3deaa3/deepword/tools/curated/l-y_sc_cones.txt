@@ -1,0 +1,47 @@
+list: y_sc_cones
+# Name something shaped like a cone
+
+[said]
+ice cream cone
+traffic cone
+party hat
+--- 3
+volcano
+witch hat
+funnel
+Christmas tree
+pine cone
+megaphone
+mountain
+--- 10
+teepee
+candy corn
+carrot
+tornado
+snow cone
+wizard hat
+Bugles
+Hershey's Kiss
+sugar cone
+rocket
+pencil tip
+dunce cap
+waffle cone
+tent
+princess hat
+horn
+paper cup
+dog cone
+unicorn horn
+roof
+--- 30
+
+[gem]
+ice cream Drumstick
+stalactite
+thimble
+gnome's hat
+medieval princess hat
+Coneheads
+anthill
+speaker cone

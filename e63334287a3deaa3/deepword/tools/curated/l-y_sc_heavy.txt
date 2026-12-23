@@ -1,0 +1,44 @@
+list: y_sc_heavy
+# Name something too heavy for one person to lift
+
+[said]
+car
+elephant
+house
+--- 3
+truck
+airplane
+whale
+building
+piano
+train
+bus
+--- 10
+boulder
+tree
+refrigerator
+boat
+couch
+tank
+mountain
+bed
+school
+Earth
+hippo
+rhino
+dinosaur
+tractor
+washing machine
+statue
+TV
+horse
+
+[gem]
+Statue of Liberty
+Great Pyramid
+Stonehenge stone
+bank vault
+anvil
+space shuttle
+Liberty Bell
+Thor's hammer

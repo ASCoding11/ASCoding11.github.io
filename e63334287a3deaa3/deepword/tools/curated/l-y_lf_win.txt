@@ -1,0 +1,57 @@
+list: y_lf_win
+# Name something you can win
+
+[said]
+Trophy
+Money
+Game
+--- 3
+Medal
+Race
+Lottery
+Prize
+Car
+Contest
+Super Bowl
+--- 10
+Competition
+Award
+Stuffed animal
+Basketball game
+Ribbon
+Bet
+Football game
+Soccer game
+Championship
+Spelling bee
+Argument
+Vacation
+Raffle
+Fight
+Video game
+Olympics
+Baseball game
+War
+Toys
+Heart
+--- 30
+
+[lure]
+World Cup
+Grammy
+Court case
+Chess
+Board game
+Science fair
+Gift card
+Stanley Cup
+
+[gem]
+A wishbone pull
+The Nobel Prize
+A green jacket
+Staring contest
+A pie-eating contest
+Immunity on Survivor
+A chicken dinner
+A scholarship

@@ -1,0 +1,37 @@
+list: y_g_il
+# Name a city or town in Illinois
+
+[said]
+Chicago
+Springfield
+Naperville
+--- 3
+Peoria
+Rockford
+Aurora
+Joliet
+Champaign
+Evanston
+Schaumburg
+--- 10
+Bloomington
+Decatur
+Skokie
+Elgin
+Urbana
+Oak Park
+Waukegan
+Normal
+Cicero
+Arlington Heights
+Moline
+Orland Park
+Carbondale
+Quincy
+
+[gem]
+Galena
+Metropolis
+Cairo
+Nauvoo
+Kankakee

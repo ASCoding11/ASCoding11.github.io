@@ -1,0 +1,47 @@
+list: y_sp_sname
+# Name an athlete whose first name starts with S
+
+[said]
+Serena Williams
+Simone Biles
+Steph Curry
+--- 3
+Shaquille O'Neal
+Shaun White
+Scottie Pippen
+Shohei Ohtani
+Steve Nash
+Saquon Barkley
+Scottie Scheffler
+--- 10
+Steven Gerrard
+Sammy Sosa
+Shai Gilgeous-Alexander
+Sue Bird
+Sidney Crosby
+Stefon Diggs
+Suni Lee
+Sam Kerr
+Sabrina Ionescu
+Shawn Johnson
+Sandy Koufax
+Steve Young
+Sugar Ray Leonard
+Sadio Mane
+Shaun Alexander
+Stan Smith
+Stan Musial
+Sergio Ramos
+Son Heung-min
+Sydney McLaughlin
+--- 30
+
+[gem]
+Satchel Paige
+Steffi Graf
+Sloane Stephens
+Sebastian Vettel
+Shawn Kemp
+Stephon Marbury
+Seve Ballesteros
+Sebastian Coe

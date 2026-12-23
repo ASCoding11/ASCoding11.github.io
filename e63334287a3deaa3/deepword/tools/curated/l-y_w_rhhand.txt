@@ -1,0 +1,45 @@
+list: y_w_rhhand
+# Name a word that rhymes with HAND
+
+[said]
+Band
+Sand
+Land
+--- 3
+Stand
+Grand
+Brand
+Understand
+Rubber band
+Command
+Expand
+--- 10
+And
+Planned
+Tanned
+Scanned
+Banned
+Demand
+Wedding band
+Gland
+Bland
+Quicksand
+Withstand
+Disneyland
+Grandstand
+Fanned
+Kickstand
+Beforehand
+Rock band
+Lemonade stand
+Wonderland
+Second-hand
+--- 30
+
+[gem]
+Contraband
+Fairyland
+Ampersand
+Rio Grande
+Headband
+Reprimand

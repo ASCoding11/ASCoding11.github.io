@@ -1,0 +1,51 @@
+list: y_lf_july4
+# Name something you'd see on the Fourth of July
+
+[said]
+Fireworks
+Flag
+Hot dogs
+--- 3
+Hamburgers
+Sparklers
+Parade
+Barbecue
+Red white and blue
+Watermelon
+Family
+--- 10
+People
+Beach
+Swimming pool
+Picnic
+Corn on the cob
+Ice cream
+Friends
+Red, white and blue clothes
+Firecrackers
+Bonfire
+Popsicles
+Apple pie
+Balloons
+Band
+Uncle Sam
+Bald eagle
+Stars
+Soldiers
+Lemonade
+Glow sticks
+--- 30
+
+[lure]
+Statue of Liberty
+Potato salad
+Smoke bombs
+Bunting
+Lawn chairs
+
+[gem]
+Declaration of Independence
+Roman candle
+Hot dog eating contest
+Liberty Bell
+Pie eating contest

@@ -1,0 +1,45 @@
+list: y_a_classical
+# Name a piece of classical music, an opera or a ballet
+
+[said]
+The Nutcracker
+Swan Lake
+Beethoven's Fifth Symphony
+--- 3
+Für Elise
+Carmen
+The Four Seasons
+Moonlight Sonata
+Canon in D
+The Magic Flute
+Ode to Joy
+--- 10
+Romeo and Juliet
+Sleeping Beauty
+William Tell Overture
+Clair de Lune
+Bolero
+Ride of the Valkyries
+Messiah
+The Barber of Seville
+1812 Overture
+Flight of the Bumblebee
+Peter and the Wolf
+Eine kleine Nachtmusik
+Rhapsody in Blue
+The Planets
+Madama Butterfly
+Blue Danube
+La bohème
+Aida
+The Marriage of Figaro
+Toccata and Fugue in D Minor
+--- 30
+
+[gem]
+The Carnival of the Animals
+In the Hall of the Mountain King
+Pictures at an Exhibition
+Coppélia
+Hansel and Gretel
+Minute Waltz

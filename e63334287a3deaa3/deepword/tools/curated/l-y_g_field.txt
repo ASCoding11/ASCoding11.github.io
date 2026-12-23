@@ -1,0 +1,41 @@
+list: y_g_field
+# Name a town or city that ends in "field" or "ford" (like Springfield)
+
+[said]
+Springfield
+Bakersfield
+Sheffield
+--- 3
+Oxford
+Hartford
+Stanford
+Rockford
+Bradford
+Medford
+Stamford
+--- 10
+Mansfield
+Fairfield
+Plainfield
+Stratford
+Redford
+Bedford
+Bloomfield
+Westfield
+Deerfield
+Ridgefield
+Huddersfield
+Milford
+Guildford
+Bluefield
+Greenfield
+Litchfield
+Pittsfield
+
+[gem]
+Macclesfield
+Wallingford
+Biddeford
+Hereford
+Beaconsfield
+Abbotsford

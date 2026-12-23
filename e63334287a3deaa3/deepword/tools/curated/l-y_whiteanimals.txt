@@ -1,0 +1,47 @@
+list: y_whiteanimals
+# Name an animal that is white, or can be white
+
+[said]
+Polar bear
+Rabbit
+Snowy owl
+--- 3
+Dog
+Cat
+Swan
+Arctic fox
+Sheep
+Horse
+Goat
+--- 10
+Dove
+Duck
+Arctic hare
+Goose
+Cow
+Mouse
+Seal
+Tiger
+Beluga whale
+Wolf
+Unicorn
+Bird
+Chicken
+Peacock
+Llama
+Lion
+Seagull
+Rat
+Poodle
+Samoyed
+--- 30
+
+[gem]
+Ermine
+Ptarmigan
+Cockatoo
+Ivory gull
+Dall sheep
+Spirit bear
+Honduran white bat
+Maltese

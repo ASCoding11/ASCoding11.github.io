@@ -1,0 +1,47 @@
+list: y_sc_freezes
+# Name something you can freeze, or something that can freeze up
+
+[said]
+water
+ice cream
+food
+--- 3
+lake
+pond
+meat
+popsicle
+fruit
+computer
+juice
+--- 10
+pizza
+chicken
+soda
+vegetables
+milk
+pipes
+fingers
+river
+ice
+toes
+ice pack
+yogurt
+blood
+bread
+phone
+berries
+screen
+person
+grapes
+windshield
+--- 30
+
+[gem]
+Han Solo
+Niagara Falls
+Ted Williams
+wood frog
+Elsa's kingdom
+cookie dough
+bubble
+Otter Pop

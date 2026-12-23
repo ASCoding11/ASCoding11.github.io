@@ -1,0 +1,56 @@
+list: y_lifen_m_jp
+# Name a model of car made by a Japanese or Korean company: Toyota, Honda, Nissan, Kia and so on
+
+[said]
+Honda Civic
+Toyota Corolla
+Toyota Camry
+--- 3
+Honda Accord
+Toyota Prius
+Honda CR-V
+Toyota RAV4
+Nissan Altima
+Toyota Supra
+Honda Odyssey
+--- 10
+Toyota Tacoma
+Honda Pilot
+Hyundai Elantra
+Toyota Sienna
+Toyota Highlander
+Kia Soul
+Nissan Rogue
+Hyundai Sonata
+Toyota Tundra
+Nissan GT-R
+Mazda Miata
+Toyota 4Runner
+Nissan Sentra
+Nissan Maxima
+Kia Telluride
+Subaru Outback
+Subaru Forester
+Kia Optima
+Hyundai Tucson
+Subaru WRX
+--- 30
+
+[lure]
+Toyota Avalon
+Nissan Skyline
+Kia Rio
+Hyundai Accent
+Honda Ridgeline
+Kia Stinger
+Mazda RX-7
+
+[gem]
+Honda Fit
+Honda Insight
+Nissan Leaf
+Toyota Yaris
+Honda Element
+Nissan Cube
+Acura NSX
+Hyundai Veloster

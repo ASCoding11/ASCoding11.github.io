@@ -1,0 +1,45 @@
+list: y_halloweencandy
+# Name a candy you would get on Halloween
+
+[said]
+reese's
+snickers
+kit kat
+--- 3
+m&ms
+twix
+skittles
+hershey's
+candy corn
+sour patch kids
+starburst
+--- 10
+milky way
+jolly ranchers
+nerds
+lollipops
+twizzlers
+gummy bears
+smarties
+tootsie rolls
+dum dums
+airheads
+gum
+butterfinger
+3 musketeers
+swedish fish
+crunch
+almond joy
+blow pops
+sweetarts
+laffy taffy
+tootsie pops
+--- 30
+
+[gem]
+candy pumpkins
+bit-o-honey
+mary janes
+necco wafers
+whatchamacallit
+wax lips

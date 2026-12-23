@@ -1,0 +1,40 @@
+list: y_c_mascot
+# Name a mascot (for a cereal, a brand, a sports team or a school)
+
+[said]
+Tony the Tiger
+Ronald McDonald
+Geico Gecko
+--- 3
+Toucan Sam
+Mr. Clean
+Michelin Man
+Pillsbury Doughboy
+Energizer Bunny
+Mr. Peanut
+Trix Rabbit
+--- 10
+Lucky the Leprechaun
+Cap'n Crunch
+Kool-Aid Man
+Chester Cheetah
+Benny the Bull
+Phillie Phanatic
+Gritty
+Mr. Met
+Duo
+Smokey Bear
+Snap, Crackle and Pop
+The M&M's
+Jolly Green Giant
+Chuck E. Cheese
+Bulldog
+The Burger King
+
+[gem]
+Bucky Badger
+Stanford Tree
+Charlie the Tuna
+Billiken
+Benny Beaver
+McGruff the Crime Dog

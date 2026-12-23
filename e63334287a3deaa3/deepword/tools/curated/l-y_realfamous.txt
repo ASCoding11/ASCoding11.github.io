@@ -1,0 +1,47 @@
+list: y_realfamous
+# Name a famous animal that really lived (or a kind of animal that was famous)
+
+[said]
+Harambe
+Laika
+Dolly the sheep
+--- 3
+Balto
+Koko
+Punxsutawney Phil
+Moo Deng
+Hachiko
+Grumpy Cat
+Secretariat
+--- 10
+Shamu
+Keiko
+Fiona
+Seabiscuit
+Doge
+Rin Tin Tin
+Toto
+Lassie
+Jumbo
+Tilikum
+Togo
+Cher Ami
+Lonesome George
+Ham
+Cecil the lion
+Winter
+Marley
+Nala Cat
+Flaco
+Pesto
+--- 30
+
+[gem]
+Greyfriars Bobby
+Félicette
+Wojtek
+Winnipeg
+Sergeant Stubby
+Alex
+Washoe
+Jonathan

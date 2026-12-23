@@ -1,0 +1,47 @@
+list: y_famousfarm
+# Name a famous pig, cow, sheep, goat or other farm animal, real or made up
+
+[said]
+Wilbur
+Peppa Pig
+Porky Pig
+--- 3
+Piglet
+Miss Piggy
+Babe
+Three Little Pigs
+Shaun the Sheep
+Pumbaa
+Dolly
+--- 10
+Bessie
+Ferdinand
+Otis
+Donkey
+George Pig
+Napoleon
+Pua
+Hamm
+Clarabelle Cow
+Hei Hei
+Foghorn Leghorn
+Lamb Chop
+Mary's little lamb
+Bo Peep's sheep
+Mommy Pig
+Daddy Pig
+Gordy
+Eeyore
+Elsie
+Chicken Little
+--- 30
+
+[gem]
+Hen Wen
+Olivia
+Mercy Watson
+Snowball
+Arnold Ziffel
+Gub Gub
+Benjamin
+Milka cow

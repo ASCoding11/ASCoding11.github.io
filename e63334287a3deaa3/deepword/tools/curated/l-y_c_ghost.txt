@@ -1,0 +1,43 @@
+list: y_c_ghost
+# Name a ghost, monster or witch from a movie, book, show or game
+
+[said]
+Casper
+Frankenstein's monster
+Dracula
+--- 3
+Wicked Witch of the West
+Elphaba
+Slimer
+Winifred Sanderson
+Boo
+Cookie Monster
+Mike Wazowski
+--- 10
+Sulley
+Ursula
+Maleficent
+Hermione Granger
+Glinda
+Moaning Myrtle
+Nearly Headless Nick
+Medusa
+Godzilla
+Werewolf
+Mummy
+Beetlejuice
+Demogorgon
+Grinch
+King Kong
+Bigfoot
+Sabrina
+Headless Horseman
+Oogie Boogie
+
+[gem]
+Stay Puft Marshmallow Man
+Marley's ghost
+Blinky
+Kiki
+Strega Nona
+Grendel

@@ -1,0 +1,47 @@
+list: y_sc_spiral
+# Name something with a spiral or a swirl in it
+
+[said]
+snail
+staircase
+notebook
+--- 3
+shell
+galaxy
+tornado
+lollipop
+cinnamon roll
+DNA
+hurricane
+--- 10
+screw
+slinky
+spring
+soft-serve ice cream
+whirlpool
+pasta
+curly hair
+pig's tail
+slide
+ear
+drill
+hypnotist's wheel
+roller coaster
+ham
+corkscrew
+fingerprint
+football
+toilet
+barber pole
+drain
+--- 30
+
+[gem]
+nautilus shell
+Guggenheim Museum
+Van Gogh's Starry Night
+Fibonacci spiral
+sunflower
+Jupiter's Great Red Spot
+pine cone
+phone cord

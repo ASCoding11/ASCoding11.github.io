@@ -1,0 +1,45 @@
+list: y_tv_talk
+# Name a talk show or news show, or the person who hosts one
+
+[said]
+The Tonight Show Starring Jimmy Fallon
+Jimmy Fallon
+Ellen DeGeneres
+--- 3
+The Ellen DeGeneres Show
+Oprah Winfrey
+Jimmy Kimmel
+Good Morning America
+The View
+Today
+The Kelly Clarkson Show
+--- 10
+James Corden
+Stephen Colbert
+The Late Show with Stephen Colbert
+Jimmy Kimmel Live!
+Conan O'Brien
+The Oprah Winfrey Show
+The Drew Barrymore Show
+Steve Harvey
+Dr. Phil
+60 Minutes
+Trevor Noah
+David Letterman
+The Daily Show
+Anderson Cooper
+Al Roker
+Jay Leno
+The Jennifer Hudson Show
+Ryan Seacrest
+Seth Meyers
+Whoopi Goldberg
+--- 30
+
+[gem]
+Johnny Carson
+Larry King
+Barbara Walters
+Meet the Press
+Walter Cronkite
+Rosie O'Donnell

@@ -1,0 +1,38 @@
+list: y_g_alms
+# Name a city or town in Alabama or Mississippi
+
+[said]
+Birmingham
+Mobile
+Montgomery
+--- 3
+Huntsville
+Jackson
+Tuscaloosa
+Biloxi
+Auburn
+Tupelo
+Selma
+--- 10
+Oxford
+Gulfport
+Hattiesburg
+Gulf Shores
+Dothan
+Starkville
+Natchez
+Vicksburg
+Decatur
+Hoover
+Orange Beach
+Madison
+Meridian
+Florence
+Greenville
+
+[gem]
+Muscle Shoals
+Monroeville
+Yazoo City
+Tuskegee
+Scottsboro

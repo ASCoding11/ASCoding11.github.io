@@ -1,0 +1,47 @@
+list: y_w_run
+# Name a word that means RUN
+
+[said]
+Sprint
+Jog
+Dash
+--- 3
+Race
+Bolt
+Hurry
+Walk
+Gallop
+Speed
+Chase
+--- 10
+Escape
+Rush
+Flee
+Scurry
+Zoom
+Trot
+Fast
+Skedaddle
+Hustle
+Marathon
+Move
+Go
+Exercise
+Dart
+Book it
+Track
+Charge
+Sprinting
+Cardio
+Scram
+--- 30
+
+[gem]
+Scamper
+Hightail it
+Lope
+Gambol
+Scoot
+Hotfoot
+Vamoose
+Bound

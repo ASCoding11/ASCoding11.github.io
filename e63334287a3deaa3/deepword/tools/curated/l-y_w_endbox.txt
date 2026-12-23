@@ -1,0 +1,43 @@
+list: y_w_endbox
+# Name a word or phrase that ends with BOX (like MAILBOX)
+
+[said]
+Mailbox
+Lunchbox
+Toolbox
+--- 3
+Sandbox
+Xbox
+Litter box
+Shoebox
+Music box
+Jewelry box
+Gift box
+--- 10
+Cardboard box
+Jukebox
+Toy box
+Pizza box
+Inbox
+Cereal box
+Bento box
+Boombox
+Tissue box
+Juice box
+Matchbox
+Pencil box
+Icebox
+Phone box
+Beatbox
+Skybox
+Hatbox
+Black box
+Penalty box
+
+[gem]
+Pillbox
+Breadbox
+Voice box
+Soapbox
+Chatterbox
+Snuffbox

@@ -1,0 +1,45 @@
+list: y_sp_golfer
+# Name a famous golfer
+
+[said]
+Tiger Woods
+Phil Mickelson
+Rory McIlroy
+--- 3
+Jack Nicklaus
+Arnold Palmer
+Jordan Spieth
+Bryson DeChambeau
+Scottie Scheffler
+Dustin Johnson
+Brooks Koepka
+--- 10
+Rickie Fowler
+Jon Rahm
+Nelly Korda
+Bubba Watson
+John Daly
+Justin Thomas
+Xander Schauffele
+Collin Morikawa
+Gary Player
+Sergio Garcia
+Tom Watson
+Ben Hogan
+Adam Scott
+Annika Sorenstam
+Michelle Wie
+Justin Rose
+Lee Trevino
+Hideki Matsuyama
+Greg Norman
+Nick Faldo
+--- 30
+
+[gem]
+Seve Ballesteros
+Babe Didrikson Zaharias
+Payne Stewart
+Lydia Ko
+Old Tom Morris
+Lexi Thompson

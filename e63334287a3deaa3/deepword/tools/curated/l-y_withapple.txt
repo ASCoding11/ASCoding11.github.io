@@ -1,0 +1,38 @@
+list: y_withapple
+# Name a food or drink made with apples
+
+[said]
+apple pie
+apple juice
+applesauce
+--- 3
+apple cider
+caramel apple
+apple crisp
+apple cobbler
+apple turnover
+apple cider donuts
+fruit salad
+--- 10
+apple fritter
+apple cake
+apple sauce pouch
+dried apples
+apple tart
+apple strudel
+apple butter
+apple jacks
+baked apples
+apple muffins
+smoothie
+apple cinnamon oatmeal
+apple slices and peanut butter
+jolly rancher
+martinelli's
+
+[gem]
+tarte tatin
+waldorf salad
+apple brown betty
+apple pandowdy
+charoset

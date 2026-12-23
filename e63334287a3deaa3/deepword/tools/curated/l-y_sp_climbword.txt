@@ -1,0 +1,47 @@
+list: y_sp_climbword
+# Name a rock climbing or mountaineering word
+
+[said]
+rope
+harness
+mountain
+--- 3
+rock
+helmet
+carabiner
+belay
+chalk
+climb
+grip
+--- 10
+hold
+boulder
+peak
+cliff
+ledge
+shoes
+ice axe
+crack
+hook
+pitch
+everest
+wall
+fall
+height
+top
+anchor
+hang
+crampons
+foothold
+base camp
+--- 30
+
+[gem]
+crux
+piton
+dyno
+abseil
+crevasse
+sherpa
+crimp
+free solo

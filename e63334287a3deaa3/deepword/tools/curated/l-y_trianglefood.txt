@@ -1,0 +1,42 @@
+list: y_trianglefood
+# Name a food that is shaped like a triangle
+
+[said]
+pizza
+doritos
+watermelon
+--- 3
+tortilla chips
+sandwich
+quesadilla
+pie
+cheese
+cake
+nachos
+--- 10
+samosa
+cheesecake
+toblerone
+grilled cheese
+ice cream cone
+candy corn
+toast
+strawberry
+onigiri
+pita chips
+french toast
+scones
+pancakes
+taco
+baklava
+tostitos
+waffle cone
+bugles
+
+[gem]
+spanakopita
+hamantaschen
+laughing cow cheese
+zongzi
+turnover
+croissant dough

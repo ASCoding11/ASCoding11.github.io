@@ -1,0 +1,47 @@
+list: y_sp_nickname
+# Name an athlete who is known by a nickname
+
+[said]
+Shaq
+Magic Johnson
+Babe Ruth
+--- 3
+CR7
+King James
+Air Jordan
+The Rock
+Black Mamba
+Prime Time
+The Greatest
+--- 10
+Gronk
+Yogi Berra
+Tiger Woods
+The Great One
+Greek Freak
+Big Papi
+Beast Mode
+Dr. J
+Megatron
+Wemby
+A-Rod
+Chef Curry
+KD
+Flo-Jo
+Penny Hardaway
+Sugar Ray Leonard
+Hammerin' Hank
+Big Ben
+Chicharito
+Stone Cold
+--- 30
+
+[gem]
+Wilt the Stilt
+The Refrigerator
+Too Tall Jones
+Spud Webb
+Muggsy Bogues
+The Bus
+Catfish Hunter
+Golden Bear

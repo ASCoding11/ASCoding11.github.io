@@ -1,0 +1,46 @@
+list: y_g_scotland
+# Name a place in Scotland (a city, an island, a lake or a mountain)
+
+[said]
+Edinburgh
+Glasgow
+Loch Ness
+--- 3
+Aberdeen
+Inverness
+Dundee
+Highlands
+St Andrews
+Edinburgh Castle
+Isle of Skye
+--- 10
+Ben Nevis
+Loch Lomond
+Stirling
+Glenfinnan Viaduct
+Orkney
+Shetland
+Perth
+Hebrides
+Stirling Castle
+Arthur's Seat
+Fort William
+Balmoral
+Iona
+Oban
+Lockerbie
+Falkirk
+Paisley
+John o' Groats
+Royal Mile
+Glencoe
+--- 30
+
+[gem]
+Tobermory
+Eilean Donan
+Fingal's Cave
+Old Man of Storr
+Skara Brae
+Fair Isle
+Alloway

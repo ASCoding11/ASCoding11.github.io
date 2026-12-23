@@ -1,0 +1,47 @@
+list: y_sc_moonland
+# Name something to do with the Moon or landing on it
+
+[said]
+Neil Armstrong
+Buzz Aldrin
+astronaut
+--- 3
+flag
+craters
+rocket
+NASA
+cheese
+spacesuit
+spaceship
+--- 10
+Apollo 11
+one small step for man
+stars
+night
+space
+footprint
+rock
+gravity
+tide
+eclipse
+full moon
+moon dust
+1969
+werewolf
+Michael Collins
+moonwalk
+helmet
+Earth
+new moon
+crescent moon
+--- 30
+
+[gem]
+Sea of Tranquility
+golf
+Eagle
+Artemis II
+Katherine Johnson
+Goodnight Moon
+Jim Lovell
+Tang

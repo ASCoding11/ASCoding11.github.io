@@ -1,0 +1,38 @@
+list: y_germany
+# Name a German food or dish
+
+[said]
+pretzel
+bratwurst
+sausage
+--- 3
+schnitzel
+sauerkraut
+hot dog
+currywurst
+black forest cake
+strudel
+potato salad
+--- 10
+german chocolate cake
+potatoes
+gummy bears
+spaetzle
+rye bread
+mustard
+potato pancakes
+stollen
+hamburger
+doner kebab
+gingerbread
+red cabbage
+sauerbraten
+beer cheese
+meatloaf
+
+[gem]
+maultaschen
+spaghettieis
+zwiebelkuchen
+flammkuchen
+bienenstich

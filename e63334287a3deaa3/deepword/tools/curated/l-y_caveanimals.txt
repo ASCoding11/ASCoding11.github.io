@@ -1,0 +1,43 @@
+list: y_caveanimals
+# Name an animal that lives in a cave
+
+[said]
+Bat
+Bear
+Spider
+--- 3
+Snake
+Cave bear
+Salamander
+Rat
+Mouse
+Fish
+Cricket
+--- 10
+Wolf
+Mountain lion
+Lion
+Beetle
+Scorpion
+Lizard
+Frog
+Human
+Fox
+Owl
+Raccoon
+Cockroach
+Crayfish
+Dragon
+Glowworm
+Vampire bat
+Leopard
+
+[gem]
+Olm
+Oilbird
+Cave swallow
+Texas blind salamander
+Whip spider
+Swiftlet
+Pseudoscorpion
+Hyrax

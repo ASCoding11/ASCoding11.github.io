@@ -1,0 +1,39 @@
+list: y_withpeanut
+# Name a food made with peanuts or peanut butter
+
+[said]
+peanut butter and jelly
+reese's
+peanut butter cookies
+--- 3
+peanut brittle
+snickers
+peanut m&ms
+peanut butter crackers
+trail mix
+peanut butter ice cream
+pad thai
+--- 10
+butterfinger
+peanut sauce
+granola bars
+peanut butter pie
+peanut butter fudge
+peanut butter and banana sandwich
+reese's pieces
+uncrustables
+peanut butter toast
+peanut butter cup ice cream
+peanut butter milkshake
+cracker jack
+reese's puffs
+payday
+kung pao chicken
+nutter butter
+
+[gem]
+buckeyes
+gado gado
+mafe
+fluffernutter
+dragon's beard candy

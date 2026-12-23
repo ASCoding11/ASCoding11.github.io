@@ -1,0 +1,42 @@
+list: y_sc_rubberthings
+# Name something made of rubber
+
+[said]
+tire
+rubber band
+eraser
+--- 3
+rubber duck
+boots
+balloon
+ball
+gloves
+shoes
+hose
+--- 10
+basketball
+flip flops
+bike tire
+bracelet
+hockey puck
+phone case
+mat
+plunger
+dodgeball
+hair tie
+rubber chicken
+swim cap
+wetsuit
+sneakers
+doormat
+inner tube
+
+[gem]
+stamp
+bowling shoe sole
+windshield wiper
+bungee cord
+O-ring
+Silly Putty
+whoopee cushion
+hot water bottle

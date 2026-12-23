@@ -1,0 +1,45 @@
+list: y_microwavefood
+# Name something you cook in the microwave
+
+[said]
+popcorn
+pizza
+ramen
+--- 3
+mac and cheese
+hot pockets
+chicken nuggets
+leftovers
+pizza rolls
+burrito
+oatmeal
+--- 10
+soup
+tv dinner
+hot dogs
+rice
+noodles
+bagel bites
+quesadilla
+potatoes
+nachos
+corn dogs
+hot chocolate
+bacon
+pasta
+eggs
+butter
+marshmallows
+vegetables
+water
+milk
+pancakes
+--- 30
+
+[gem]
+mug cake
+peeps
+lean cuisine
+sweet potato
+egg bites
+frozen peas

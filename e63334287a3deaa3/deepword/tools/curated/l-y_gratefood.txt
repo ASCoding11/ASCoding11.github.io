@@ -1,0 +1,46 @@
+list: y_gratefood
+# Name something you grate, shred or mash
+
+[said]
+cheese
+potatoes
+carrots
+--- 3
+bananas
+avocado
+lettuce
+chicken
+parmesan
+garlic
+mozzarella
+--- 10
+cabbage
+sweet potatoes
+lemon
+zucchini
+ginger
+onion
+pork
+beans
+chocolate
+coconut
+lime
+apples
+beef
+butter
+eggs
+turnips
+cauliflower
+peas
+hash browns
+pumpkin
+--- 30
+
+[gem]
+nutmeg
+horseradish
+daikon
+frozen butter
+chickpeas
+parsnips
+cinnamon sticks

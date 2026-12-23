@@ -1,0 +1,45 @@
+list: y_sp_striker
+# Name a soccer player who is, or was, a forward or striker
+
+[said]
+Lionel Messi
+Cristiano Ronaldo
+Kylian Mbappé
+--- 3
+Erling Haaland
+Neymar
+Harry Kane
+Pelé
+Robert Lewandowski
+Mohamed Salah
+Luis Suárez
+--- 10
+Vinícius Júnior
+Lamine Yamal
+Christian Pulisic
+Zlatan Ibrahimović
+Alex Morgan
+Karim Benzema
+Thierry Henry
+Wayne Rooney
+Antoine Griezmann
+Didier Drogba
+Olivier Giroud
+Son Heung-min
+Marcus Rashford
+Julián Álvarez
+Romelu Lukaku
+Sadio Mané
+Darwin Núñez
+Sergio Agüero
+Lautaro Martínez
+Gabriel Jesus
+--- 30
+
+[gem]
+Gerd Müller
+Just Fontaine
+Miroslav Klose
+George Weah
+Marco van Basten
+Alan Shearer

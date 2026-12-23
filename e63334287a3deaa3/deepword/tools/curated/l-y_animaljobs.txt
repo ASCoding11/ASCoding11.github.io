@@ -1,0 +1,47 @@
+list: y_animaljobs
+# Name a job where you work with animals
+
+[said]
+Veterinarian
+Zookeeper
+Farmer
+--- 3
+Dog walker
+Dog trainer
+Dog groomer
+Marine biologist
+Vet tech
+Pet sitter
+Pet store worker
+--- 10
+Zoologist
+Animal shelter worker
+Rancher
+Horse trainer
+Beekeeper
+Cowboy
+Lion tamer
+Fisherman
+Park ranger
+Animal control officer
+Dog breeder
+K-9 officer
+Aquarium worker
+Jockey
+Wildlife biologist
+Butcher
+Animal rescuer
+Shepherd
+Snake charmer
+Animal cop
+--- 30
+
+[gem]
+Farrier
+Falconer
+Herpetologist
+Entomologist
+Ornithologist
+Sheep shearer
+Wildlife rehabilitator
+Ichthyologist

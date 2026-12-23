@@ -1,0 +1,54 @@
+list: y_lifen_clothpart
+# Name a part of a piece of clothing (like a pocket)
+
+[said]
+Pocket
+Sleeve
+Button
+--- 3
+Zipper
+Collar
+Hood
+Drawstring
+Cuff
+Tag
+Seam
+--- 10
+Belt loop
+Waistband
+Lace
+Leg
+Neck
+Belt
+Hem
+Strap
+Thread
+Shoelace
+Buttonhole
+Sole
+Lining
+Heel
+Buckle
+Toe
+Logo
+Pleat
+Bow
+Velcro
+--- 30
+
+[lure]
+Tongue
+Elbow patch
+Brim
+Turtleneck
+Snap
+
+[gem]
+Lapel
+Aglet
+Placket
+Inseam
+Gusset
+Epaulet
+Yoke
+Hood toggle

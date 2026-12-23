@@ -1,0 +1,47 @@
+list: y_sp_gamer
+# Name a famous esports player or competitive gamer
+
+[said]
+Faker
+Bugha
+Ninja
+--- 3
+Tfue
+Shroud
+s1mple
+TenZ
+Clix
+Scump
+Mongraal
+--- 10
+NICKMERCS
+Benjyfishy
+Doublelift
+MrSavage
+Peterbot
+ZywOo
+Simp
+Hungrybox
+Mang0
+SypherPK
+Aceu
+ImperialHal
+Crimsix
+FormaL
+KuroKy
+N0tail
+dupreeh
+Caps
+Jynxzi
+SonicFox
+--- 30
+
+[gem]
+Boxer
+Daigo Umehara
+Billy Mitchell
+Serral
+Fatal1ty
+Scarlett
+f0rest
+Tokido

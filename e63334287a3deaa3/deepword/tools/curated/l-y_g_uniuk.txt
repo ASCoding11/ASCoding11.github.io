@@ -1,0 +1,40 @@
+list: y_g_uniuk
+# Name a university or college in the United Kingdom
+
+[said]
+Oxford
+Cambridge
+Edinburgh
+--- 3
+University College London
+Imperial College
+London School of Economics
+King's College London
+St Andrews
+Manchester
+Glasgow
+--- 10
+Bristol
+Durham
+Leeds
+Liverpool
+Birmingham
+York
+Warwick
+Bath
+Nottingham
+Sheffield
+Exeter
+Cardiff
+Newcastle
+Southampton
+Aberdeen
+University of London
+
+[gem]
+Goldsmiths
+Loughborough
+Royal Holloway
+Aberystwyth
+Open University
+Keele

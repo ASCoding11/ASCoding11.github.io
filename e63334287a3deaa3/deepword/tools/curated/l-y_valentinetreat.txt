@@ -1,0 +1,45 @@
+list: y_valentinetreat
+# Name a chocolate or candy you'd find in a Valentine's box
+
+[said]
+chocolate
+candy hearts
+hershey's kisses
+--- 3
+reese's
+m&ms
+lollipops
+chocolate covered strawberries
+ferrero rocher
+sour patch kids
+skittles
+--- 10
+gummy hearts
+caramel
+starburst
+hershey's
+kit kat
+twix
+truffles
+dove
+lindt
+snickers
+chocolate hearts
+fun dip
+nerds
+ring pops
+twizzlers
+ghirardelli
+red hots
+milky way
+jolly ranchers
+laffy taffy
+--- 30
+
+[gem]
+chocolate covered cherries
+turtles
+nougat
+coconut cream
+whitman's sampler
+raspberry cream

@@ -1,0 +1,44 @@
+list: y_sc_doctorwear
+# Name something doctors, nurses or scientists wear or carry
+
+[said]
+mask
+gloves
+lab coat
+--- 3
+stethoscope
+scrubs
+goggles
+glasses
+clipboard
+hair net
+name tag
+--- 10
+pen
+Crocs
+watch
+hat
+thermometer
+apron
+shoes
+safety glasses
+pager
+phone
+notebook
+flashlight
+face shield
+test tube
+medicine
+scalpel
+beaker
+microscope
+
+[gem]
+clogs
+hazmat suit
+compression socks
+otoscope
+shoe covers
+lab notebook
+reflex hammer
+pocket protector

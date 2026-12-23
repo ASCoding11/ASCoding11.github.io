@@ -1,0 +1,39 @@
+list: y_g_westafrica
+# Name a city or town in West Africa (like Ghana, Senegal or Nigeria)
+
+[said]
+Lagos
+Accra
+Dakar
+--- 3
+Abuja
+Timbuktu
+Abidjan
+Freetown
+Monrovia
+Kumasi
+Bamako
+--- 10
+Kano
+Lome
+Conakry
+Niamey
+Ouagadougou
+Banjul
+Ibadan
+Cotonou
+Yamoussoukro
+Nouakchott
+Porto-Novo
+Bissau
+Praia
+Benin City
+Cape Coast
+
+[gem]
+Djenne
+Bobo-Dioulasso
+Saint-Louis
+Agadez
+Elmina
+Tamale

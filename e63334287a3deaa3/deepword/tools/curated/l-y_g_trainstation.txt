@@ -1,0 +1,47 @@
+list: y_g_trainstation
+# Name a famous train station
+
+[said]
+Grand Central
+Penn Station
+King's Cross
+--- 3
+Union Station
+Paddington
+Waterloo
+Gare du Nord
+South Station
+Victoria
+30th Street Station
+--- 10
+St Pancras
+Shinjuku
+Euston
+Tokyo Station
+Charing Cross
+Liverpool Street
+North Station
+London Bridge
+Gare de Lyon
+Clapham Junction
+Los Angeles Union Station
+Chicago Union Station
+Flinders Street
+Roma Termini
+Milano Centrale
+Back Bay
+Edinburgh Waverley
+Gare de l'Est
+Shibuya
+Washington Union Station
+--- 30
+
+[gem]
+Atocha
+Antwerp Central
+Chhatrapati Shivaji Terminus
+Sao Bento
+Llanfairpwll
+Goathland
+Kanazawa Station
+Berlin Hauptbahnhof

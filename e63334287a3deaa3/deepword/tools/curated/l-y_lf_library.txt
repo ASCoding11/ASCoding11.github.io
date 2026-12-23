@@ -1,0 +1,52 @@
+list: y_lf_library
+# Name something you'd find in a library
+
+[said]
+Books
+Librarian
+Computer
+--- 3
+Bookshelf
+Tables
+Chairs
+Magazines
+People
+Newspapers
+Desk
+--- 10
+Library card
+Movies
+Quiet
+Printer
+Dictionary
+Pencils
+Paper
+Kids
+Comic books
+Encyclopedia
+Bookmarks
+Audiobooks
+Maps
+Lamps
+Couch
+Globe
+Signs
+Card catalog
+Scanner
+Clock
+--- 30
+
+[lure]
+Study rooms
+Copy machine
+Puzzles
+Book cart
+Late fees
+
+[gem]
+Dewey Decimal System
+Microfilm
+Bookmobile
+Book drop
+Rolling ladder
+Story time

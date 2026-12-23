@@ -1,0 +1,41 @@
+list: y_spikes
+# Name an animal with spikes, spines or quills
+
+[said]
+Porcupine
+Hedgehog
+Pufferfish
+--- 3
+Sea urchin
+Stegosaurus
+Echidna
+Lizard
+Lionfish
+Iguana
+Alligator
+--- 10
+Bearded dragon
+Stingray
+Horned lizard
+Spiny lobster
+Crab
+Fish
+Ankylosaurus
+Catfish
+Starfish
+Caterpillar
+Komodo dragon
+Triceratops
+Snapping turtle
+Chameleon
+Rooster
+
+[gem]
+Thorny devil
+Tenrec
+Porcupinefish
+Crown-of-thorns starfish
+Stickleback
+Spiny mouse
+Stonefish
+Lumpsucker

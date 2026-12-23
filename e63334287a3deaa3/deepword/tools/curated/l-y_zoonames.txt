@@ -1,0 +1,47 @@
+list: y_zoonames
+# Name a real zoo, aquarium or animal park
+
+[said]
+San Diego Zoo
+Bronx Zoo
+SeaWorld
+--- 3
+Central Park Zoo
+National Zoo
+Georgia Aquarium
+Lincoln Park Zoo
+Houston Zoo
+Zoo Atlanta
+Philadelphia Zoo
+--- 10
+Cincinnati Zoo
+Columbus Zoo
+Saint Louis Zoo
+Los Angeles Zoo
+Monterey Bay Aquarium
+Animal Kingdom
+Denver Zoo
+Brookfield Zoo
+Shedd Aquarium
+Australia Zoo
+London Zoo
+San Diego Safari Park
+Dallas Zoo
+Phoenix Zoo
+Detroit Zoo
+Oakland Zoo
+San Francisco Zoo
+Omaha Zoo
+National Aquarium
+New England Aquarium
+--- 30
+
+[gem]
+Woodland Park Zoo
+Staten Island Zoo
+Taronga Zoo
+Singapore Zoo
+Berlin Zoo
+Point Defiance Zoo
+Ripley's Aquarium
+Audubon Zoo

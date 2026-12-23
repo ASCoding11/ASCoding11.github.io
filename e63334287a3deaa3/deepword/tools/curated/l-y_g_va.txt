@@ -1,0 +1,38 @@
+list: y_g_va
+# Name a city or town in Virginia
+
+[said]
+Richmond
+Virginia Beach
+Norfolk
+--- 3
+Arlington
+Alexandria
+Williamsburg
+Jamestown
+Charlottesville
+Roanoke
+Newport News
+--- 10
+Chesapeake
+Fairfax
+Fredericksburg
+Lynchburg
+Hampton
+Blacksburg
+Yorktown
+Reston
+McLean
+Leesburg
+Harrisonburg
+Manassas
+Vienna
+Ashburn
+Portsmouth
+
+[gem]
+Chincoteague
+Appomattox
+Staunton
+Abingdon
+Natural Bridge

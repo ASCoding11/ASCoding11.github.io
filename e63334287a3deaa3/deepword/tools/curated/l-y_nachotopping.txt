@@ -1,0 +1,38 @@
+list: y_nachotopping
+# Name something you would put on nachos
+
+[said]
+cheese
+jalapenos
+salsa
+--- 3
+sour cream
+guacamole
+beans
+chicken
+beef
+lettuce
+tomatoes
+--- 10
+onions
+queso
+olives
+chili
+pico de gallo
+pulled pork
+steak
+peppers
+corn
+cilantro
+hot sauce
+avocado
+green onions
+bbq sauce
+bacon
+
+[gem]
+pickled red onions
+birria
+cotija cheese
+pineapple
+kimchi

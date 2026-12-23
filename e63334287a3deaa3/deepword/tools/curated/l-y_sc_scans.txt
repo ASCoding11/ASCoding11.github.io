@@ -1,0 +1,47 @@
+list: y_sc_scans
+# Name something that you scan, or that gets scanned
+
+[said]
+QR code
+barcode
+groceries
+--- 3
+paper
+card
+ticket
+face
+ID
+phone
+fingerprint
+--- 10
+book
+luggage
+food
+picture
+body
+boarding pass
+brain
+passport
+eyes
+receipt
+clothes
+library card
+test
+computer (for viruses)
+package
+homework
+room
+price tag
+coupon
+menu
+--- 30
+
+[gem]
+hospital wristband
+MagicBand
+lottery ticket
+retina
+dog's microchip
+crowd
+license plate
+shipping container

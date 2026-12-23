@@ -1,0 +1,47 @@
+list: y_pizzachain
+# Name a pizza chain or a brand of pizza
+
+[said]
+domino's
+pizza hut
+little caesars
+--- 3
+papa john's
+digiorno
+totino's
+marco's
+chuck e. cheese
+red baron
+cicis
+--- 10
+papa murphy's
+blaze
+sbarro
+mod
+tombstone
+round table
+california pizza kitchen
+hungry howie's
+bagel bites
+donatos
+pizza ranch
+costco
+godfather's
+mellow mushroom
+jet's
+freschetta
+uno
+7-eleven
+casey's
+lou malnati's
+--- 30
+
+[gem]
+imo's
+ledo
+shakey's
+screamin' sicilian
+jack's
+home run inn
+happy joe's
+mazzio's

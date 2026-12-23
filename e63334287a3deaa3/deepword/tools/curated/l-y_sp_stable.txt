@@ -1,0 +1,47 @@
+list: y_sp_stable
+# Name something you would see or use at a horse stable or riding lesson
+
+[said]
+horses
+hay
+saddle
+--- 3
+barn
+poop
+helmet
+stalls
+boots
+reins
+brush
+--- 10
+ponies
+carrots
+bridle
+bucket
+horseshoes
+apples
+fence
+straw
+grass
+jumps
+cowboy hat
+blanket
+stirrups
+lead rope
+shovel
+halter
+flies
+trainer
+dog
+cat
+--- 30
+
+[gem]
+hoof pick
+curry comb
+farrier
+mounting block
+lunge line
+salt lick
+girth
+fly mask

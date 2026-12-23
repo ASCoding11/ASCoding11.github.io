@@ -1,0 +1,43 @@
+list: y_curlup
+# Name an animal that curls up, plays dead or hides inside itself when it is scared
+
+[said]
+Turtle
+Armadillo
+Possum
+--- 3
+Hedgehog
+Snail
+Tortoise
+Roly-poly
+Hermit crab
+Spider
+Snake
+--- 10
+Clam
+Pangolin
+Caterpillar
+Oyster
+Worm
+Goat
+Cat
+Rabbit
+Dog
+Millipede
+Echidna
+Ladybug
+Mouse
+Frog
+Chicken
+Mussel
+Duck
+
+[gem]
+Three-banded armadillo
+Tenrec
+Box turtle
+Armadillo lizard
+Rubber boa
+Sea anemone
+Pill millipede
+Christmas tree worm

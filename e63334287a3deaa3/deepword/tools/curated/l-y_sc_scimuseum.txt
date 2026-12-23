@@ -1,0 +1,47 @@
+list: y_sc_scimuseum
+# Name a museum about science, nature, space or technology, or a place to look at the stars
+
+[said]
+Smithsonian
+American Museum of Natural History
+National Air and Space Museum
+--- 3
+Kennedy Space Center
+planetarium
+observatory
+Museum of Science and Industry
+Franklin Institute
+Griffith Observatory
+Hayden Planetarium
+--- 10
+Exploratorium
+California Science Center
+Space Center Houston
+Field Museum
+children's museum
+Museum of Science
+NASA
+La Brea Tar Pits
+National Museum of Natural History
+Discovery Place
+Adler Planetarium
+Liberty Science Center
+COSI
+U.S. Space & Rocket Center
+Pacific Science Center
+dinosaur museum
+Houston Museum of Natural Science
+Denver Museum of Nature & Science
+science center
+Great Lakes Science Center
+--- 30
+
+[gem]
+Palomar Observatory
+Mauna Kea
+Lowell Observatory
+Computer History Museum
+Royal Observatory
+Arecibo
+Perot Museum
+Mütter Museum

@@ -1,0 +1,57 @@
+list: y_lf_snowday
+# Name something you'd do on a snow day
+
+[said]
+Build a snowman
+Snowball fight
+Sled
+--- 3
+Play in the snow
+Drink hot chocolate
+Sleep
+Ski
+Make snow angels
+Watch movies
+Stay home
+--- 10
+Snowboard
+Shovel
+Read
+Play video games
+Watch TV
+Build an igloo
+Ice skate
+Eat snow
+Bake
+Play board games
+Sit by the fire
+Build a snow fort
+Wear a coat
+Eat
+Throw snowballs
+Tubing
+Play outside
+Take pictures
+Cuddle
+Play hockey
+--- 30
+
+[lure]
+Make soup
+Ride a toboggan
+Play with the dog
+Put on boots
+Lick an icicle
+Build a blanket fort
+Snowshoe
+Follow animal tracks
+
+[gem]
+Make snow cream
+Make maple syrup snow candy
+Wear pajamas inside out
+Dig out the car
+Ride a snowmobile
+Catch snowflakes on your tongue
+Sled on a trash can lid
+Paint the snow

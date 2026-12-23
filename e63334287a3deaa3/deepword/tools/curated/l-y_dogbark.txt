@@ -1,0 +1,47 @@
+list: y_dogbark
+# Name a reason a dog might bark
+
+[said]
+Mailman
+Doorbell
+Squirrel
+--- 3
+Another dog
+Stranger
+Cat
+Hungry
+Knock at the door
+Wants to go outside
+Someone at the door
+--- 10
+Car
+Scared
+Bird
+Excited
+Loud noise
+Wants to play
+Intruder
+Delivery truck
+Wants a treat
+Bored
+Thunder
+Angry
+Lonely
+Rabbit
+Wants attention
+Fireworks
+Happy
+You came home
+Food
+Ball
+--- 30
+
+[gem]
+Vacuum cleaner
+Its own reflection
+Another dog on TV
+A leaf
+Someone walking by
+Its own tail
+Skateboard
+Raccoon

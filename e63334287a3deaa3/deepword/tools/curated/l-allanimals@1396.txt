@@ -1,0 +1,37 @@
+prompt: 1396 | Name an animal whose name ends in K
+
+[said]
+Shark
+Duck
+Hawk
+--- 3
+Skunk
+Elk
+Chipmunk
+Yak
+Great white shark
+Stork
+Hammerhead shark
+--- 10
+Red-tailed hawk
+Peacock
+Mink
+Whale shark
+Tick
+Tiger shark
+Bull shark
+Woodchuck
+Chick
+Lark
+Wood duck
+Sea duck
+Rook
+Skink
+Nurse shark
+
+[gem]
+Bobolink
+Woodcock
+Grosbeak
+Nighthawk
+Gemsbok

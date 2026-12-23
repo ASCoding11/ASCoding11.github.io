@@ -1,0 +1,47 @@
+list: y_greenanimals
+# Name a green animal
+
+[said]
+Frog
+Turtle
+Snake
+--- 3
+Lizard
+Iguana
+Alligator
+Parrot
+Grasshopper
+Caterpillar
+Gecko
+--- 10
+Chameleon
+Praying mantis
+Parakeet
+Peacock
+Beetle
+Anole
+Hummingbird
+Bird
+Duck
+Fish
+Toad
+Butterfly
+Dragonfly
+Cricket
+Anaconda
+Macaw
+Leaf insect
+Katydid
+Tortoise
+Spider
+--- 30
+
+[gem]
+Green tree python
+Emerald tree boa
+Kakapo
+Quetzal
+Lacewing
+Sloth
+Moray eel
+Aphid

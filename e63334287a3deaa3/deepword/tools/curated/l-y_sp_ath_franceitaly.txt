@@ -1,0 +1,47 @@
+list: y_sp_ath_franceitaly
+# Name an athlete from France or Italy who is not a soccer player
+
+[said]
+Victor Wembanyama
+Jannik Sinner
+Tony Parker
+--- 3
+Rudy Gobert
+Léon Marchand
+Teddy Riner
+Pierre Gasly
+Andre the Giant
+Valentino Rossi
+Marcell Jacobs
+--- 10
+Esteban Ocon
+Gaël Monfils
+Boris Diaw
+Kimi Antonelli
+Alain Prost
+Antoine Dupont
+Nicolas Batum
+Alberto Tomba
+Danilo Gallinari
+Matteo Berrettini
+Jo-Wilfried Tsonga
+Yannick Noah
+Evan Fournier
+Amélie Mauresmo
+Jasmine Paolini
+Alexandre Sarr
+Zaccharie Risacher
+Bilal Coulibaly
+Marion Bartoli
+Félix Lebrun
+--- 30
+
+[gem]
+Bernard Hinault
+Federica Pellegrini
+Suzanne Lenglen
+Jean-Claude Killy
+Surya Bonaly
+Renaud Lavillenie
+Fausto Coppi
+Paola Egonu

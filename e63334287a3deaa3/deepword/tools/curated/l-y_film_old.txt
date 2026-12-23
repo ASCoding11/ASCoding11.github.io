@@ -1,0 +1,43 @@
+list: y_film_old
+# Name a movie that came out before 1970
+
+[said]
+The Wizard of Oz
+Snow White and the Seven Dwarfs
+Mary Poppins
+--- 3
+The Sound of Music
+Cinderella
+Gone with the Wind
+King Kong
+Bambi
+Dumbo
+Pinocchio
+--- 10
+The Jungle Book
+Casablanca
+Psycho
+Peter Pan
+Citizen Kane
+Sleeping Beauty
+It's a Wonderful Life
+101 Dalmatians
+Alice in Wonderland
+Lady and the Tramp
+Fantasia
+Planet of the Apes
+Singin' in the Rain
+Godzilla
+West Side Story
+2001: A Space Odyssey
+Frankenstein
+The Sword in the Stone
+Ben-Hur
+
+[gem]
+Metropolis
+Modern Times
+Some Like It Hot
+The Great Escape
+Safety Last!
+Roman Holiday

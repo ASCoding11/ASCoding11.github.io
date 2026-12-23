@@ -1,0 +1,47 @@
+list: y_sc_since2000
+# Name something invented or first sold since the year 2000
+
+[said]
+iPhone
+iPad
+YouTube
+--- 3
+Facebook
+TikTok
+Instagram
+Snapchat
+Apple Watch
+iPod
+Tesla
+--- 10
+AirPods
+Xbox
+Wii
+Fortnite
+ChatGPT
+Netflix Minecraft
+Uber
+Nintendo Switch
+Roblox
+drone
+hoverboard
+PlayStation 5
+Alexa
+fidget spinner
+Twitter
+VR headset
+Spotify
+Pop It
+Amazon Prime
+Discord
+--- 30
+
+[gem]
+Wikipedia
+Roomba
+Segway
+Waymo
+Kindle
+3D pen
+Google Maps
+Crocs

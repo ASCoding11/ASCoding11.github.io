@@ -1,0 +1,47 @@
+list: y_sp_idiom
+# Name a saying or phrase that comes from sports and gets used in everyday life
+
+[said]
+slam dunk
+home run
+the ball is in your court
+--- 3
+strike out
+curveball
+drop the ball
+touch base
+game changer
+step up to the plate
+three strikes and you're out
+--- 10
+out of left field
+hail mary
+time out
+on your mark get set go
+jump the gun
+good game
+throw in the towel
+team player
+keep your eye on the ball
+no pain no gain
+down for the count
+move the goalposts
+the whole nine yards
+behind the eight ball
+below the belt
+second wind
+saved by the bell
+neck and neck
+full court press
+go for the gold
+--- 30
+
+[gem]
+a whole new ball game
+sticky wicket
+wild goose chase
+par for the course
+monday morning quarterback
+win by a nose
+pass the baton
+hit for six

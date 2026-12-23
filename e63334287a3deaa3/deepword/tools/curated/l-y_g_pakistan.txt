@@ -1,0 +1,36 @@
+list: y_g_pakistan
+# Name a city or town in Pakistan
+
+[said]
+Karachi
+Lahore
+Islamabad
+--- 3
+Rawalpindi
+Peshawar
+Faisalabad
+Multan
+Hyderabad
+Quetta
+Sialkot
+--- 10
+Gujranwala
+Sargodha
+Bahawalpur
+Sukkur
+Abbottabad
+Murree
+Gwadar
+Skardu
+Swat
+Gilgit
+Larkana
+Mardan
+Jhelum
+
+[gem]
+Taxila
+Chitral
+Harappa
+Mohenjo-daro
+Muzaffarabad

@@ -1,0 +1,124 @@
+/*
+ * Explore: parts for buildings modelled by hand (see explore/ in README.md): towers, temple fronts, iron fences, statues,
+ * steps, lamp posts and benches. Runs in the Web Worker after build.js; each place's landmarks.js puts them to use.
+ *
+ * stand() moves the builder to a spot on the map facing a compass direction, so that x runs to the right of someone
+ * looking at the thing, y up, and z out towards them.
+ */
+(function (G) {
+  'use strict';
+  const EX = G.EX, K = G.ASKit, PI = Math.PI, RAD = PI / 180, P = EX.parts = {};
+  P.stand = (b, x, y, h, deg) => { const s = Math.sin(deg * RAD), c = Math.cos(deg * RAD); b.push(); b.move(x, h, -y); b.turn(Math.atan2(s, -c)); return b; };
+  // from that frame back to the map
+  P.frame = (ox, oy, deg) => { const s = Math.sin(deg * RAD), c = Math.cos(deg * RAD); return (x, z) => [ox - c * x + s * z, oy + s * x + c * z]; };
+  P.block = (T, F, pts) => { pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], a = F(p[0], p[1]), c = F(q[0], q[1]); T.solidWalls.push([a[0], a[1], c[0], c[1]]); }); };
+  // somewhere to stand above the ground: in the frame at (ox, oy), from x0 to x1 and z0 to z1, h0 high at z0 and h1 at z1
+  P.deck = (T, ox, oy, deg, x0, x1, z0, z1, h0, h1) => { (T.decks = T.decks || []).push([ox, oy, Math.sin(deg * RAD), Math.cos(deg * RAD), x0, x1, z0, z1, h0, h1 === undefined ? h0 : h1]); };
+  P.wall = (T, F, a, c) => { const p = F(a[0], a[1]), q = F(c[0], c[1]); T.solidWalls.push([p[0], p[1], q[0], q[1]]); };
+  const gothic = o => K.gothic(Object.assign({ recess: 0.4 }, o));
+
+  /*
+   * A square Gothic tower standing on y = 0, h to its roof. o: { key, tint, trim, half, h, foot (how far the walls go on
+   * down), win(side) -> openings with x measured from the middle, bands: heights of string courses, turret: { r, h, top,
+   * capH } at the corners, pin: { s, shaft, spire } instead, mid: a small pinnacle in the middle of each side,
+   * front(side): more to draw on a side }
+   */
+  P.tower = (b, o) => {
+    const H = o.half, W = H * 2, h = o.h, tr = o.trim || [1, 1, 1], col = () => { b.set(o.key); b.tint(...o.tint); }, stone = () => { b.set('trim'); b.tint(...tr); };
+    for (let k = 0; k < 4; k++) {
+      b.push(); b.turn(k * PI / 2); b.move(-H, 0, H); col(); const ops = (o.win ? o.win(k) : []).map(q => Object.assign({}, q, { x: q.x + H }));
+      if (o.foot) b.quad(0, -o.foot, 0, W, -o.foot, 0, W, 0, 0, 0, 0, 0); b.wall(W, h, 0.9, ops, { sides: false, holeTint: 0.85 });
+      stone(); (o.bands || []).forEach(y => b.course(0, W, y, 0.3, 0.13)); if (o.front) o.front(k, b, H, col, stone);
+      col(); b.push(); b.move(0, h, 0); b.battlement(W, 0.5, { base: 0.7, merlon: 0.95, mw: 1.05, cw: 0.7 }); b.pop();
+      if (o.mid) { b.push(); b.move(H, h + 0.6, -0.25); stone(); b.pinnacle(o.mid.s, o.mid.shaft, o.mid.spire); b.pop(); }
+      b.pop();
+    }
+    b.set('lead'); b.tint(0.8); b.quad(-H, h + 0.05, H, H, h + 0.05, H, H, h + 0.05, -H, -H, h + 0.05, -H);
+    [[-1, 1], [1, 1], [1, -1], [-1, -1]].forEach(c => {
+      b.push(); b.move(c[0] * (H - 0.05), 0, c[1] * (H - 0.05));
+      if (o.turret) { col(); if (o.foot) b.prism(8, o.turret.r, o.turret.r, -o.foot, 0, PI / 8, ''); b.turret(o.turret.r, o.turret.h, { bands: (o.bands || []).concat(o.turret.h - 0.3), top: o.turret.top || 'cren', capH: o.turret.capH }); }
+      if (o.pin) { col(); const s = o.pin.s; b.box(-s / 2 - 0.25, -(o.foot || 0), -s / 2 - 0.25, s / 2 + 0.25, h * 0.55, s / 2 + 0.25, 'y'); b.box(-s / 2, h * 0.55, -s / 2, s / 2, h, s / 2, 'y'); stone(); b.quad(-s / 2 - 0.25, h * 0.55, s / 2 + 0.25, s / 2 + 0.25, h * 0.55, s / 2 + 0.25, s / 2, h * 0.55 + 0.6, s / 2, -s / 2, h * 0.55 + 0.6, s / 2); b.push(); b.move(0, h, 0); b.pinnacle(s, o.pin.shaft, o.pin.spire); b.pop(); }
+      b.pop();
+    });
+  };
+  P.gothic = gothic;
+
+  /* ---------- classical ---------- */
+  // a column on y = 0: order 'ionic' or 'doric', r at the foot, h with its capital. Its many flat sides read as flutes.
+  P.column = (b, r, h, order) => {
+    const n = b.detail > 1 ? 24 : 16, cap = order === 'doric' ? r * 0.9 : r * 1.0, base = order === 'doric' ? 0 : r * 0.62, top = r * 0.84, H = h - cap;
+    if (base) { b.box(-r * 1.36, 0, -r * 1.36, r * 1.36, base * 0.35, r * 1.36, 'y'); b.lathe([[r * 1.32, base * 0.35], [r * 1.38, base * 0.5], [r * 1.3, base * 0.66], [r * 1.12, base * 0.74], [r * 1.2, base * 0.88], [r * 1.04, base]], n); }
+    b.lathe([[r, base], [r * 0.99, base + (H - base) * 0.33], [r * 0.93, base + (H - base) * 0.68], [top, H]], n, true);
+    if (order === 'doric') { b.lathe([[top, H - 0.06], [top * 1.08, H], [r * 1.24, H + cap * 0.5]], n); b.box(-r * 1.28, H + cap * 0.5, -r * 1.28, r * 1.28, h, r * 1.28); return; }
+    b.lathe([[top, H], [top * 1.14, H + cap * 0.18], [top * 1.2, H + cap * 0.3]], n); b.box(-r * 1.1, H + cap * 0.3, -r * 1.02, r * 1.1, H + cap * 0.72, r * 1.02, 'y'); b.box(-r * 1.22, H + cap * 0.76, -r * 1.14, r * 1.22, h, r * 1.14);
+    for (let k = -1; k <= 1; k += 2) { b.push(); b.move(k * r * 1.06, H + cap * 0.32, -r * 1.06); b.pitch(PI / 2); b.lathe([[0.001, 0], [r * 0.42, 0], [r * 0.42, r * 2.12], [0.001, r * 2.12]], 12); b.pop(); }
+  };
+  // a temple front: columns between y = 0 and h, the entablature and pediment they carry, its face at z = 0, going back d
+  P.portico = (b, o) => {
+    const { w, h, d, n, r } = o, e = o.ent || h * 0.22, ph = o.rise || w * 0.19, half = w / 2, x0 = half - r * 1.3, wall = () => { b.set(o.key || 'marble'); b.tint(...(o.tint || [1, 1, 1])); }; wall();
+    for (let i = 0; i < n; i++) { b.push(); b.move(-x0 + i * 2 * x0 / (n - 1), 0, -r * 1.3); P.column(b, r, h, o.order || 'ionic'); b.pop(); }
+    if (o.returns !== false && d > r * 6) for (let s = -1; s <= 1; s += 2) { const m = Math.max(1, Math.round(d / (2 * x0 / (n - 1))) - 1); for (let i = 1; i <= m; i++) { b.push(); b.move(s * x0, 0, -r * 1.3 - i * (d - r * 1.3) / (m + 1)); P.column(b, r, h, o.order || 'ionic'); b.pop(); } }
+    b.box(-half, h, -d, half, h + e * 0.36, 0, 'z'); b.box(-half + 0.04, h + e * 0.36, -d, half - 0.04, h + e * 0.76, -0.05, 'z');
+    if ((o.order || '') === 'doric' && b.detail > 0) for (let i = 0; i < n * 2 - 1; i++) { const x = -x0 + i * x0 / (n - 1); b.box(x - r * 0.5, h + e * 0.36, -0.05, x + r * 0.5, h + e * 0.76, 0.03, 'z'); }
+    const cor = [[0, h + e * 0.76], [0.1, h + e * 0.76], [0.14, h + e * 0.84], [0.42, h + e * 0.88], [0.46, h + e], [0, h + e]]; b.run(cor, -half - 0.44, half + 0.44); for (let s = -1; s <= 1; s += 2) { b.push(); b.move(s * half, 0, s > 0 ? 0 : -d); b.turn(s * PI / 2); b.run(cor, 0, d); b.pop(); }
+    b.extrude([[-half, h + e], [half, h + e], [0, h + e + ph]], [], -0.6, -0.22, { sides: false, back: true }); const l = Math.hypot(half + 0.5, ph + 0.1), a = Math.atan2(ph + 0.1, half + 0.5);
+    for (let s = -1; s <= 1; s += 2) { b.push(); b.move(s * (half + 0.5), h + e, 0); if (s > 0) b.mirror(); b.roll(a); b.run([[-0.7, 0], [0.3, 0], [0.44, 0.1], [0.48, 0.26], [-0.7, 0.26]], 0, l + 0.04); b.pop(); }
+    b.set(o.roof || 'lead'); b.tint(0.85); const y1 = h + e + 0.27, y2 = h + e + ph + 0.36, z = 0.4, rl = o.roofLen || d; b.quad(half + 0.5, y1, z, half + 0.5, y1, -rl, 0, y2, -rl, 0, y2, z); b.quad(-half - 0.5, y1, -rl, -half - 0.5, y1, z, 0, y2, z, 0, y2, -rl); wall(); b.quad(-half, h, -d, half, h, -d, half, h, 0, -half, h, 0);
+    return { ent: h + e, top: y2 };
+  };
+
+  /* ---------- walls built up in bands ---------- */
+  // Around an outline on the map (its corners in order, anticlockwise), pushed out by d: a wall from y0 to y1, and a level
+  // strip at height y from one distance out to another (a ledge or a soffit). The builder must be on the map, not in a stand().
+  const ccw = r => { let a = 0; r.forEach((p, i) => { const q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; }); return a < 0 ? r.slice().reverse() : r; };
+  P.skin = (b, ring, y0, y1, d) => { const r = d ? K.offsetPts(ring, d) : ring; r.forEach((p, i) => { const q = r[(i + 1) % r.length]; b.quad(p[0], y0, -p[1], q[0], y0, -q[1], q[0], y1, -q[1], p[0], y1, -p[1]); }); };
+  P.ledge = (b, ring, y, d0, d1, down) => { const o = K.offsetPts(ring, Math.max(d0, d1)), n = K.offsetPts(ring, Math.min(d0, d1)); ring.forEach((_, i) => { const j = (i + 1) % ring.length, e = [o[i], o[j], n[j], n[i]]; if (down) e.reverse(); b.quad(e[0][0], y, -e[0][1], e[1][0], y, -e[1][1], e[2][0], y, -e[2][1], e[3][0], y, -e[3][1]); }); };
+  P.lid = (b, ring, y) => { b.push(); b.move(0, y, 0); b.pitch(-PI / 2); b.extrude(ring, [], -0.3, 0, { sides: false }); b.pop(); };
+  // bands from the ground up: [y0, y1, paint(b), how far out, glazing bars this far apart]
+  P.bands = (b, ring, g, list) => {
+    ring = ccw(ring); list.forEach((q, i) => {
+      const [y0, y1, paint, d, bar] = q, up = list[i + 1]; paint(b); P.skin(b, ring, g + y0, g + y1, d || 0); if (up && (up[3] || 0) !== (d || 0)) { const out = up[3] || 0; (out > (d || 0) ? up[2] : paint)(b); P.ledge(b, ring, g + y1, d || 0, out, out > (d || 0)); }
+      if (bar) { const r = K.offsetPts(ring, (d || 0) + 0.02); b.set('panel'); b.tint(0.42, 0.44, 0.47); r.forEach((p, k) => { const c = r[(k + 1) % r.length], l = Math.hypot(c[0] - p[0], c[1] - p[1]), n = Math.round(l / bar); if (n < 1) return; b.push(); b.move(p[0], g, -p[1]); b.turn(Math.atan2(c[1] - p[1], c[0] - p[0])); for (let m = 0; m < n; m++) b.box(m * l / n - 0.045, y0, -0.05, m * l / n + 0.045, y1, 0.09, 'yYz'); b.pop(); }); }
+    });
+  };
+
+  /* ---------- on the ground ---------- */
+  // an iron fence between stone posts along the line from p to q on the map, left open wherever a walk goes through
+  P.fence = (T, p, q, o) => {
+    o = o || {}; const L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.max(1, Math.round(L / (o.bay || 3.2))), s = L / n, tx = (q[0] - p[0]) / L, ty = (q[1] - p[1]) / L, hh = o.h || 1.7, cut = (a, c) => T.place.ways.some(w => { const v = w[4]; for (let i = 1; i < v.length; i++) { const r = v[i - 1], t = v[i], d = (a[0] - c[0]) * (r[1] - t[1]) - (a[1] - c[1]) * (r[0] - t[0]); if (Math.abs(d) < 1e-6) continue; const u = ((a[0] - r[0]) * (r[1] - t[1]) - (a[1] - r[1]) * (r[0] - t[0])) / d, m = ((a[0] - r[0]) * (a[1] - c[1]) - (a[1] - r[1]) * (a[0] - c[0])) / d; if (u > -0.35 && u < 1.35 && m >= 0 && m <= 1) return true; } return false; });
+    let was = false; for (let i = 0; i <= n; i++) {
+      const x = p[0] + tx * s * i, y = p[1] + ty * s * i, e = [x + tx * s, y + ty * s], open = i === n || cut([x, y], e), c = T.cell(x, y), b = c.b, g = T.ground(x, y);
+      if (!open || was) { b.push(); b.move(x, g, -y); b.turn(Math.atan2(ty, tx)); if (i % (o.every || 3) === 0 || open !== !was) { b.set('trim'); b.tint(...(o.tint || [0.9, 0.86, 0.8])); b.box(-0.2, -0.5, -0.2, 0.2, hh + 0.12, 0.2, 'y'); b.box(-0.26, hh + 0.12, -0.26, 0.26, hh + 0.24, 0.26); b.taper(-0.2, hh + 0.24, -0.2, 0.2, hh + 0.42, 0.2, 0.18, 0.18, 'y'); } else { b.set('iron'); b.tint(1); b.box(-0.03, -0.2, -0.03, 0.03, hh + 0.1, 0.03, 'y'); } b.pop(); }
+      if (!open) { const g1 = T.ground(e[0], e[1]); b.push(); b.move(x, g, -y); b.turn(Math.atan2(ty, tx)); b.set('iron'); b.tint(1); const r = (y0, y1) => { b.quad(0, y0, 0.02, s, y0 + g1 - g, 0.02, s, y1 + g1 - g, 0.02, 0, y1, 0.02); b.quad(s, y0 + g1 - g, -0.02, 0, y0, -0.02, 0, y1, -0.02, s, y1 + g1 - g, -0.02); b.quad(0, y1, 0.02, s, y1 + g1 - g, 0.02, s, y1 + g1 - g, -0.02, 0, y1, -0.02); }; r(0.14, 0.18); r(hh - 0.24, hh - 0.2);
+        const m = Math.round(s / (T.detail > 1 ? 0.14 : 0.2)); for (let k = 1; k < m; k++) { const u = k / m, bx = u * s, by = (g1 - g) * u; b.box(bx - 0.009, by + 0.06, -0.009, bx + 0.009, by + hh, 0.009, 'yY'); if (T.detail > 1) b.taper(bx - 0.018, by + hh, -0.018, bx + 0.018, by + hh + 0.09, 0.018, 0.018, 0.018, 'y'); } b.pop(); T.solidWalls.push([x, y, e[0], e[1]]); }
+      was = !open;
+    }
+  };
+  // a flight of steps coming down towards z from the top edge at z = 0, y = top, to the ground at y = 0, with solid cheeks
+  P.stairs = (b, half, top, o) => { o = o || {}; const n = Math.max(1, Math.round(top / 0.16)), tr = o.tread || 0.36, len = n * tr; b.push(); b.move(0, 0, len); b.steps(-half, half, n, top / n, tr); b.pop(); if (o.cheek) for (let s = -1; s <= 1; s += 2) { b.push(); if (s < 0) b.mirror(); b.box(half, -1, -0.1, half + o.cheek, top + 0.12, len * 0.6, 'y'); b.box(half, -1, len * 0.6, half + o.cheek, top * 0.5, len + 0.2, 'y'); b.pop(); } return len; };
+  // a robed figure in bronze or stone, about 1.9 m tall for scale 1, one arm raised if asked
+  P.figure = (b, k, raised) => {
+    b.push(); b.scale(k); const n = b.detail > 1 ? 14 : 9;
+    b.loft([{ p: [0, 0, 0], r: [0.34, 0.27] }, { p: [0, 0.25, 0.01], r: [0.33, 0.25] }, { p: [0, 0.7, 0.02], r: [0.27, 0.2] }, { p: [0, 1.0, 0.0], r: [0.24, 0.17] }, { p: [0, 1.25, 0.0], r: [0.27, 0.18] }, { p: [0, 1.45, -0.01], r: [0.27, 0.16] }, { p: [0, 1.55, 0], r: [0.13, 0.11] }, { p: [0, 1.6, 0.01], r: [0.075, 0.075] }], n, {});
+    b.loft([{ p: [0, 1.57, 0.01], r: 0.07 }, { p: [0, 1.66, 0.02], r: [0.095, 0.11] }, { p: [0, 1.76, 0.02], r: [0.1, 0.125] }, { p: [0, 1.85, 0.0], r: [0.08, 0.1] }, { p: [0, 1.89, 0], r: 0.03 }], n, { capEnd: true });
+    b.loft([{ p: [0.24, 1.44, 0], r: 0.09 }, { p: [0.36, 1.2, 0.05], r: 0.085 }, { p: [0.34, 0.98, 0.2], r: 0.075 }, { p: [0.24, 0.98, 0.33], r: 0.055 }], 7, { capEnd: true });
+    b.loft(raised ? [{ p: [-0.24, 1.44, 0], r: 0.09 }, { p: [-0.42, 1.42, 0.14], r: 0.085 }, { p: [-0.5, 1.6, 0.34], r: 0.07 }, { p: [-0.48, 1.78, 0.4], r: 0.045 }] : [{ p: [-0.24, 1.44, 0], r: 0.09 }, { p: [-0.35, 1.18, 0], r: 0.085 }, { p: [-0.33, 0.92, 0.12], r: 0.07 }, { p: [-0.29, 0.8, 0.16], r: 0.05 }], 7, { capEnd: true });
+    b.pop();
+  };
+  P.plinth = (b, s, h, key, tint) => { b.set(key || 'granite'); b.tint(...(tint || [0.8, 0.78, 0.76])); b.box(-s * 0.72, -0.5, -s * 0.72, s * 0.72, h * 0.14, s * 0.72, 'y'); b.box(-s / 2, h * 0.14, -s / 2, s / 2, h * 0.9, s / 2, 'yY'); b.box(-s * 0.6, h * 0.9, -s * 0.6, s * 0.6, h, s * 0.6); };
+  P.bench = b => { b.set('wood'); b.tint(1.0, 0.9, 0.78); for (let i = 0; i < 4; i++) b.box(-0.9, 0.43, -0.2 + i * 0.12, 0.9, 0.46, -0.1 + i * 0.12); for (let i = 0; i < 3; i++) b.box(-0.9, 0.58 + i * 0.13, -0.27 - i * 0.02, 0.9, 0.68 + i * 0.13, -0.24 - i * 0.02); b.set('iron'); b.tint(1); [-0.8, 0, 0.8].forEach(x => { b.box(x - 0.025, 0, 0.2, x + 0.025, 0.43, 0.25); b.box(x - 0.025, 0, -0.27, x + 0.025, 0.95, -0.22); b.box(x - 0.025, 0.39, -0.25, x + 0.025, 0.43, 0.25); }); };
+
+  // stone kerbs round the fountains and small pools on the map
+  P.rims = (T, o) => { o = o || {}; T.place.areas.forEach(q => { if (q[0] !== 'water') return; const r = q[1][0]; let a = 0, x = 0, y = 0, g = 1e9; r.forEach((p, i) => { const c = r[(i + 1) % r.length]; a += p[0] * c[1] - c[0] * p[1]; x += p[0] / r.length; y += p[1] / r.length; g = Math.min(g, T.ground(p[0], p[1])); }); if (Math.abs(a) / 2 > (o.max || 900) || o.skip && o.skip(x, y)) return; const b = T.cell(x, y).b, s = a > 0 ? 1 : -1, w = 0.42, n = r.length, off = (i, d) => { const p = r[(i + n - 1) % n], c = r[i], e = r[(i + 1) % n], l1 = Math.hypot(c[0] - p[0], c[1] - p[1]) || 1, l2 = Math.hypot(e[0] - c[0], e[1] - c[1]) || 1, u = [(c[1] - p[1]) / l1 * s, -(c[0] - p[0]) / l1 * s], v = [(e[1] - c[1]) / l2 * s, -(e[0] - c[0]) / l2 * s], k = 1 / Math.max(0.4, 1 + u[0] * v[0] + u[1] * v[1]); return [c[0] + (u[0] + v[0]) * k * d, c[1] + (u[1] + v[1]) * k * d]; };
+    b.set('trim'); b.tint(0.92, 0.9, 0.87); const top = g + (o.h || 0.42); for (let i = 0; i < n; i++) { const j = (i + 1) % n; let p = r[i], c = r[j], e = off(i, w), f = off(j, w); if (s < 0) { [p, c] = [c, p]; [e, f] = [f, e]; } b.quad(e[0], top, -e[1], f[0], top, -f[1], c[0], top, -c[1], p[0], top, -p[1]); b.quad(e[0], g - 0.6, -e[1], f[0], g - 0.6, -f[1], f[0], top, -f[1], e[0], top, -e[1]); b.quad(c[0], g - 0.6, -c[1], p[0], g - 0.6, -p[1], p[0], top, -p[1], c[0], top, -c[1]); T.solidWalls.push([p[0], p[1], c[0], c[1]]); } }); };
+  // lamp posts and benches along the walks: o { box: [x0, x1, y0, y1], gap, bench (one bench to so many lamps), skip(x, y) }
+  P.furnish = (T, o) => {
+    const pl = T.place, put = [], near = (x, y, d) => put.some(p => Math.abs(p[0] - x) < d && Math.hypot(p[0] - x, p[1] - y) < d), R = K.RNG(41), B = o.box, hash = {}, H = 10, key = (i, j) => i + '_' + j;
+    pl.ways.forEach((w, n) => { for (let i = 1; i < w[4].length; i++) { const p = w[4][i - 1], q = w[4][i], m = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 5)); for (let k = 0; k <= m; k++) { const x = p[0] + (q[0] - p[0]) * k / m, y = p[1] + (q[1] - p[1]) * k / m, id = key(Math.floor(x / H), Math.floor(y / H)); (hash[id] = hash[id] || new Set()).add(n + ':' + i); } } });
+    const clear = (x, y) => { for (let a = -1; a < 2; a++) for (let c = -1; c < 2; c++) for (const id of hash[key(Math.floor(x / H) + a, Math.floor(y / H) + c)] || []) { const [n, i] = id.split(':').map(Number), w = pl.ways[n], p = w[4][i - 1], q = w[4][i], dx = q[0] - p[0], dy = q[1] - p[1], t = Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy || 1))); if (Math.hypot(p[0] + dx * t - x, p[1] + dy * t - y) < w[2] / 2 + 0.3) return false; } return true; };
+    const solid = pl.buildings.map(b => [EX.box(b.p[0]), b]), free = (x, y) => !solid.some(s => x > s[0][0] - 2 && x < s[0][2] + 2 && y > s[0][1] - 2 && y < s[0][3] + 2 && (EX.inside(x, y, s[1].p) || EX.edgeDist(x, y, s[1].p) < 1.6)); let c = 0; T.lamps = T.lamps || [];
+    pl.ways.forEach(w => { if (w[0] !== 'f' || w[3] || w[2] < 2.4) return; const a = w[4]; let s = 6 + R() * 6, L = 0; for (let i = 1; i < a.length; i++) { const p = a[i - 1], q = a[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l < 0.1) continue; const tx = (q[0] - p[0]) / l, ty = (q[1] - p[1]) / l; for (; s < L + l; s += o.gap || 26) { const d = s - L, side = (c & 1) ? 1 : -1, off = w[2] / 2 + 0.7, x = p[0] + tx * d - ty * off * side, y = p[1] + ty * d + tx * off * side; if (x < B[0] || x > B[1] || y < B[2] || y > B[3] || near(x, y, 17) || o.skip && o.skip(x, y) || !clear(x, y) || !free(x, y)) continue; put.push([x, y]); c++;
+      const b = T.cell(x, y).b, g = T.ground(x, y); b.push(); b.move(x, g, -y); K.lamp(b); b.pop(); T.lamps.push([x, y, g + 3.6]); T.solidWalls.push([x - 0.05, y, x + 0.05, y]);
+      if (c % (o.bench || 3) === 0) { const bx = x + tx * 3.2 - ty * 0.25 * side, by = y + ty * 3.2 + tx * 0.25 * side; if (clear(bx, by) && free(bx, by)) { P.stand(b, bx, by, T.ground(bx, by), Math.atan2(ty * side, -tx * side) / RAD); P.bench(b); b.pop(); } } } L += l; } });
+  };
+})(typeof self !== 'undefined' ? self : this);

@@ -1,0 +1,44 @@
+list: y_deliorder
+# Name something you could order at a deli
+
+[said]
+turkey
+ham
+sandwich
+--- 3
+cheese
+salami
+roast beef
+bologna
+american cheese
+chicken
+pastrami
+--- 10
+provolone
+swiss cheese
+pickles
+pepperoni
+bagel
+sub
+potato salad
+chips
+cheddar
+bacon
+corned beef
+soup
+coleslaw
+macaroni salad
+prosciutto
+egg salad
+tuna salad
+mozzarella
+chicken salad
+club sandwich
+--- 30
+
+[gem]
+liverwurst
+capicola
+knish
+chopped liver
+mortadella

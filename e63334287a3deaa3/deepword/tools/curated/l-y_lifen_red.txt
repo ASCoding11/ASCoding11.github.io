@@ -1,0 +1,53 @@
+list: y_lifen_red
+# Name a shade of red (like crimson)
+
+[said]
+Crimson
+Maroon
+Scarlet
+--- 3
+Dark red
+Burgundy
+Ruby
+Cherry
+Light red
+Rose
+Brick red
+--- 10
+Blood red
+Red orange
+Wine
+Candy apple red
+Bright red
+Rust
+Fire engine red
+Hot red
+Strawberry
+Apple red
+Cardinal
+Mahogany
+Magenta
+Auburn
+Tomato
+Garnet
+Vermilion
+Coral
+Neon red
+Raspberry
+--- 30
+
+[lure]
+Cranberry
+Salmon
+Merlot
+Lava
+
+[gem]
+Carmine
+Cochineal
+Falu red
+Oxblood
+Alizarin crimson
+Cinnabar
+Sangria
+Venetian red

@@ -1,0 +1,44 @@
+list: y_sc_handles
+# Name something with a handle
+
+[said]
+door
+mug
+pan
+--- 3
+suitcase
+bucket
+knife
+pot
+hammer
+broom
+bike
+--- 10
+drawer
+bag
+refrigerator
+toilet
+shovel
+faucet
+umbrella
+car door
+lunch box
+basket
+shopping cart
+axe
+toothbrush
+sword
+hairbrush
+wagon
+mop
+stroller
+jug
+
+[gem]
+gumball machine
+accordion
+pogo stick
+Excalibur
+jump rope
+pencil sharpener with a crank
+Big Dipper

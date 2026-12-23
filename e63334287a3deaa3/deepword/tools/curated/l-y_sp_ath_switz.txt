@@ -1,0 +1,45 @@
+list: y_sp_ath_switz
+# Name an athlete from Switzerland, Austria or Germany who is not a soccer player
+
+[said]
+Roger Federer
+Michael Schumacher
+Dirk Nowitzki
+--- 3
+Steffi Graf
+Sebastian Vettel
+Stan Wawrinka
+Martina Hingis
+Niki Lauda
+Franz Wagner
+Moritz Wagner
+--- 10
+Mick Schumacher
+Belinda Bencic
+Dominic Thiem
+Dennis Schröder
+Marco Odermatt
+Angelique Kerber
+Marcel Hirscher
+Gunther
+Nico Rosberg
+Clint Capela
+Detlef Schrempf
+Leon Draisaitl
+Nico Hischier
+Roman Josi
+Hermann Maier
+Franz Klammer
+Katarina Witt
+Toto Wolff
+Lara Gut-Behrami
+
+[gem]
+Gerhard Berger
+Daniel Theis
+Jan Frodeno
+Max Schmeling
+Bernhard Langer
+Fabian Cancellara
+Nino Schurter
+Timo Boll

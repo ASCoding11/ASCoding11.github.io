@@ -1,0 +1,43 @@
+list: y_g_foodinplace
+# Name a place with a food or drink in its name (like Turkey, Hamburg or Orange County)
+
+[said]
+Turkey
+Hamburg
+Orange County
+--- 3
+Chile
+Sandwich
+Orange
+Cherry Hill
+Grapevine
+Sugar Land
+Salt Lake City
+--- 10
+Appleton
+Cocoa Beach
+Java
+Chili
+Rice
+Corn
+Honey Grove
+Peachtree City
+Lemon Grove
+Olive Branch
+Strawberry
+Frankfurt
+Goose Creek
+Cheddar
+Strawberry Fields
+Salmon
+Plum
+Bacon
+
+[gem]
+Pie Town
+Hot Coffee
+Burnt Corn
+Onion Creek
+Cream Ridge
+Rice Lake
+Two Egg

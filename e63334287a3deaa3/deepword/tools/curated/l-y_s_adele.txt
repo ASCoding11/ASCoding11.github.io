@@ -1,0 +1,38 @@
+list: y_s_adele
+# Name an Adele or Dua Lipa song
+
+[said]
+Hello
+Levitating
+Rolling in the Deep
+--- 3
+Someone like You
+Don't Start Now
+Easy on Me
+New Rules
+Houdini
+Set Fire to the Rain
+Dance the Night
+--- 10
+Skyfall
+When We Were Young
+Training Season
+Illusion
+Break My Heart
+Rumour Has It
+Physical
+One Kiss
+Make You Feel My Love
+Send My Love (To Your New Lover)
+Cold Heart
+Water Under the Bridge
+Oh My God
+Chasing Pavements
+Be the One
+
+[gem]
+Hometown Glory
+Turning Tables
+Electricity
+Love Again
+Million Years Ago

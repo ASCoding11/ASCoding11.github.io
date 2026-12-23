@@ -1,0 +1,47 @@
+list: y_petfood
+# Name something a pet might eat or drink
+
+[said]
+Dog food
+Cat food
+Water
+--- 3
+Bones
+Treats
+Fish food
+Fish
+Carrots
+Meat
+Chicken
+--- 10
+Hay
+Grass
+Lettuce
+Seeds
+Worms
+Mice
+Milk
+Tuna
+Catnip
+Crickets
+Kibble
+Peanut butter
+Pellets
+Cheese
+Milk-Bone
+Rice
+Table scraps
+Apples
+Bugs
+Steak
+--- 30
+
+[gem]
+Timothy hay
+Mealworms
+Cuttlebone
+Millet
+Bully stick
+Dandelion greens
+Bloodworms
+Pumpkin

@@ -1,0 +1,47 @@
+list: y_g_zoo
+# Name a zoo or aquarium
+
+[said]
+San Diego Zoo
+Bronx Zoo
+Central Park Zoo
+--- 3
+SeaWorld
+Georgia Aquarium
+Shedd Aquarium
+Australia Zoo
+National Zoo
+London Zoo
+Cincinnati Zoo
+--- 10
+Monterey Bay Aquarium
+Houston Zoo
+Philadelphia Zoo
+Los Angeles Zoo
+Columbus Zoo
+Brookfield Zoo
+St. Louis Zoo
+Lincoln Park Zoo
+Dallas Zoo
+Boston Aquarium
+Denver Zoo
+National Aquarium
+Detroit Zoo
+Omaha Zoo
+Tennessee Aquarium
+Toronto Zoo
+Zoo Atlanta
+San Francisco Zoo
+Oregon Zoo
+Aquarium of the Pacific
+--- 30
+
+[gem]
+Loro Parque
+Chester Zoo
+Taronga Zoo
+Longleat
+Skansen
+Point Defiance Zoo
+Whipsnade
+Singapore Zoo

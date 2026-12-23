@@ -1,0 +1,45 @@
+list: y_sp_arms
+# Name an exercise that works your arms, chest or back
+
+[said]
+push-ups
+pull-ups
+bench press
+--- 3
+bicep curls
+dips
+plank
+chin-ups
+shoulder press
+rowing
+lat pulldown
+--- 10
+dumbbell curls
+hammer curls
+lifting weights
+tricep extensions
+chest press
+arm circles
+swimming
+battle ropes
+rope climbing
+boxing
+burpees
+chest fly
+rock climbing
+deadlift
+military press
+monkey bars
+handstand push-ups
+bent-over rows
+lateral raises
+throwing a ball
+--- 30
+
+[gem]
+skull crushers
+face pulls
+muscle-up
+arnold press
+diamond push-ups
+renegade row

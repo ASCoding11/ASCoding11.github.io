@@ -1,0 +1,46 @@
+list: y_lemonadeflavor
+# Name a flavor of lemonade, iced tea or sports drink
+
+[said]
+strawberry
+pink
+peach
+--- 3
+raspberry
+regular
+blue raspberry
+fruit punch
+lemon
+mango
+orange
+--- 10
+watermelon
+blueberry
+cherry
+sweet
+blue
+green tea
+grape
+lavender
+blackberry
+half and half
+glacier freeze
+kiwi strawberry
+strawberry watermelon
+unsweetened
+lime
+pineapple
+ice pop
+glacier cherry
+cucumber
+tropical
+--- 30
+
+[gem]
+hibiscus
+riptide rush
+arctic blitz
+frozen
+honeysuckle
+cactus
+ginseng and honey

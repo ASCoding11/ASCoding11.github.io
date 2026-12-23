@@ -1,0 +1,45 @@
+list: y_sp_usolymp
+# Name someone who has competed for the United States at the Olympics
+
+[said]
+Simone Biles
+Michael Phelps
+Katie Ledecky
+--- 3
+LeBron James
+Stephen Curry
+Suni Lee
+Shaun White
+Sha'Carri Richardson
+Noah Lyles
+Gabby Douglas
+--- 10
+Aly Raisman
+Chloe Kim
+Kevin Durant
+Serena Williams
+Lindsey Vonn
+Jordan Chiles
+Caeleb Dressel
+Michael Jordan
+Alex Morgan
+Mikaela Shiffrin
+Kobe Bryant
+Jesse Owens
+Carl Lewis
+Coco Gauff
+Megan Rapinoe
+Ilona Maher
+Nathan Chen
+Simone Manuel
+Shawn Johnson
+
+[gem]
+Jim Thorpe
+Wilma Rudolph
+Greg Louganis
+Lolo Jones
+Benjamin Spock
+George Patton
+Margaret Abbott
+Eddie Eagan
