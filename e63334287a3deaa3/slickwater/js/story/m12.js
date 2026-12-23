@@ -13,6 +13,14 @@
   function flags(mm) { ['loud', 'clever', 'quiet'].forEach(function (p) { T.set(p, mm.plan === p); }); ['fenn', 'odell', 'nell'].forEach(function (f) { T.set(f, mm.friend === f); }); }
   function wheels(mm, at) { return K.car(mm, 'duchess', 'coupe', at || K.curb(SUBWAY), DARK); }
   function along() { return K.river().s; }
+  // three of Bastion's vans across the raised road, one from this side, one from that: there's a way through if you want it
+  function gaps(mm, s, v) {
+    if (s > 1000 && !mm.block) { mm.block = true; var P = K.RIVER.P, q, i, l, n = 0, a = {}; for (i = 0; i < P.length - 2; i += 2) { l = Math.hypot(P[i + 2] - P[i], P[i + 3] - P[i + 1]); if (n + l > 1900) break; n += l; }
+      var t = (1900 - n) / l; q = RP.Roads.snap(P[i] + (P[i + 2] - P[i]) * t, P[i + 1] + (P[i + 3] - P[i + 1]) * t, Math.atan2(P[i + 2] - P[i], P[i + 3] - P[i + 1]), null, 7); if (!q) return;
+      for (i = 0; i < 3; i++) { RP.Roads.at(q.e, q.s + q.dir * i * 55, (i % 2 ? 1 : -1) * 2.9, a); var c = { x: a.x, y: a.y, z: a.z, yaw: q.yaw + Math.PI / 2 }; K.halt(K.car(mm, 'gap' + i, 'bastionVan', c, '#8d9094')); } }
+    if (s > 1420 && s < 1900 && mm.block && K.once(mm, 'gap1')) mm.wasHp = v ? v.hp : 0;
+    if (s > 2030 && mm.said.gap1 && !mm.gapped) { mm.gapped = true; K.say(mm, v && v.hp < mm.wasHp - 6 ? 'gaphit' : 'gap2'); }
+  }
   function wrong(c, d) { return K.curb({ x: K.at(B).x + c, z: K.at(B).z + d }); }
   var DO = { plan: function (p) { K.now.plan = mem().plan = p; }, friend: function (f) { K.now.friend = mem().friend = f; RP.writeSave(); }, time: function (n) { K.now.extra += +n; } };
 
@@ -91,7 +99,7 @@
         check: function (mm) { return mm.said.throw || K.to(K.curb(SUBWAY)) > 60; } },
 
       // nothing on the screen may say that turning is possible: only the road, the goal and a quiet radio
-      { id: 'bridge', text: 'Get away', sub: 'Up the river', at: function () { return K.curb(OVER); }, checkpoint: true,
+      { id: 'bridge', sights: false, text: 'Get away', sub: 'Up the river', at: function () { return K.curb(OVER); }, checkpoint: true,
         enter: function (mm) { if (mm.retry) { K.be('jonah'); K.put(wheels(mm), K.curb(SUBWAY)); K.sit(mm.cars.duchess); } K.wantedOff(); mm.most = K.to(B); mm.out = 0; mm.turn = null; K.say(mm, 'go'); RP.emit('music', 'release'); },
         check: function (mm, dt) {
           if (mm.turn === 'tower') { var v = K.car0(); if (v) { K.halt(v); if (K.speed() > 0.6) v.ctl = { throttle: 0, brake: 1, steer: 0, hand: 0 }; } if (!mm.said.twice) return false; K.lock(false); if (v) v.ctl = null; return true; }
@@ -102,7 +110,7 @@
         },
         fail: function (mm) { return mm.cars.duchess && mm.cars.duchess.dead ? 'The key went into the river with the car' : null; } },
 
-      { id: 'back', text: 'Go back for her', at: function () { return K.curb(B); }, checkpoint: true,
+      { id: 'back', sights: false, text: 'Go back for her', at: function () { return K.curb(B); }, checkpoint: true,
         enter: function (mm) {
           var v = wheels(mm), a; K.backWay(true); if (mm.retry) { K.be('jonah'); K.put(v, K.curb(DOWN, -0.45)); K.sit(v); } RP.emit('music', 'chase');
           if (mm.turn === 'tower') { a = { x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: K.river().yaw + Math.PI }; K.put(v, a); K.sit(v); }
@@ -116,17 +124,17 @@
         enter: function (mm) { K.backWay(false); var v = K.car0(); K.halt(v); K.lock(true); T.hush(); ['van0', 'van1'].forEach(function (k) { if (mm.cars[k]) K.halt(mm.cars[k]); }); if (mm.men.mara) K.face(mm.men.mara); K.say(mm, 'told', { then: function () { mm.aboard = true; } }); },
         check: function (mm) { if (!mm.aboard) return false; K.lock(false); return true; } },
 
-      { id: 'off', text: 'Up the river. Together', at: function () { return K.curb(OVER); }, checkpoint: true,
+      { id: 'off', sights: false, text: 'Up the river. Together', at: function () { return K.curb(OVER); }, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.be('jonah'); K.put(wheels(mm), K.curb(B)); K.sit(mm.cars.duchess); } out(mm); var v = K.car0() || wheels(mm); T.as.mara = v; v.car = v; mm.stopped = false;
           [0, 1, 2].forEach(function (i) { var c = K.car(mm, 'van' + i, 'bastionVan', wrong(i * 25 - 50, 45), '#8d9094'); K.put(c, wrong(i * 25 - 50, 45)); K.drive(mm, c, { to: function () { return v; }, near: 6, speed: 14 + i, wild: 0.6 }); }); K.wanted({ level: 2, car: { kind: 'coupe', color: DARK } });
         },
         check: function (mm, dt) {
-          var s = along(); if (s > 60 && s < 2450 && K.speed() < 1.5) mm.stopped = true; if (s > 40) K.once(mm, 'off1'); K.fill(mm, dt, mm.said.off2 ? 28 : 14, mm.said.off3 ? 'off4' : mm.said.off5 ? 'off3' : mm.said.off2 ? 'off5' : 'off2'); if (!K.near(K.curb(OVER), 45)) return false; return !!K.car0();
+          var s = along(), v = K.car0(); gaps(mm, s, v); if (s > 60 && s < 2450 && K.speed() < 1.5) mm.stopped = true; if (s > 40) K.once(mm, 'off1'); if (s < 1300 || s > 2150) K.fill(mm, dt, mm.said.off2 ? 28 : 14, mm.said.off3 ? 'off4' : mm.said.off5 ? 'off3' : mm.said.off2 ? 'off5' : 'off2'); if (!K.near(K.curb(OVER), 45)) return false; return !!K.car0();
         },
         fail: function (mm) { return mm.cars.duchess.dead ? 'So nearly out of there' : null; } },
 
-      { id: 'end', text: '',
+      { id: 'end', sights: false, text: '',
         enter: function (mm) { K.wantedOff(); ['van0', 'van1', 'van2'].forEach(function (k) { if (mm.cars[k]) K.halt(mm.cars[k]); }); K.say(mm, 'end', { then: function () { mm.over = true; T.save('longkey'); T.save('whoknew'); } }); },
         check: function (mm) { return mm.over; } }
     ],

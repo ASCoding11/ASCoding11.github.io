@@ -25,7 +25,7 @@
     setup: function (mm) { K.be('jonah'); mm.found = {}; mm.belief = 0.5; mm.caught = 0; mm.away = 0; mm.busy = false; mm.rough = 0; if (RP.Clock) RP.Clock.set(17); T.set('smooth', false); T.set('said', false); T.set('seven', false); },
     clear: function () { K.tower.clear(); },
     steps: [
-      { id: 'arrive', text: 'Drive Madame Elevata to the tower', sub: 'Gently. Rich people never brake.', at: function () { return K.curb(H); },
+      { id: 'arrive', sights: false, text: 'Drive Madame Elevata to the tower', sub: 'Gently. Rich people never brake.', at: function () { return K.curb(H); },
         enter: function (mm) { var v = K.car(mm, 'black', 'blackcar', K.curb('columbusCircle'), DARK); K.sit(v); T.as.mara = v; T.as.dov = v; v.car = v; K.say(mm, 'open'); mm.sp = 0; },
         check: function (mm, dt) {
           var s = K.speed(), v = mm.cars.black, d = Math.abs(s - mm.sp) / Math.max(dt, 0.01); mm.sp = s; if (d > 7.5) mm.rough += dt; if (v.hp < (mm.hp || 100) - 2) mm.rough += 0.6; mm.hp = v.hp; K.meter('Smooth', Math.max(0, 1 - mm.rough / 2.5), mm.rough > 1.6);
@@ -50,7 +50,7 @@
           return !!mm.up;
         } },
 
-      { id: 'terrace', text: 'Hear him out', at: null, checkpoint: true,
+      { id: 'terrace', sights: false, text: 'Hear him out', at: null, checkpoint: true,
         enter: function (mm) {
           K.meter(null); THINGS.forEach(function (q) { K.unuse(mm, q[0]); K.unmark(mm, q[0]); }); ['faint', 'park', 'plumb', 'up'].forEach(function (u) { K.unuse(mm, u); }); if (mm.retry) mm.found = Object.assign({}, mem().last || { lift: 1, guards: 1, power: 1, cradle: 1 }); mem().last = Object.assign({}, mm.found);
           K.fade(function () { K.gone(mm, 'dov'); K.gone(mm, 'hale'); K.tower.show('terrace'); K.be('mara', K.tower.at('terrace')); K.lock(true); K.person(mm, 'hale', K.tower.at('terrace2')); K.face(mm.men.hale); RP.emit('music', 'none'); K.say(mm, 'terrace', { do: DO, then: function () { K.fade(function () { K.tower.show('terrace', false); K.tower.show('car'); K.gone(mm, 'hale'); K.be('mara', K.tower.at('car')); K.face(K.person(mm, 'hale', K.tower.at('car2'))); K.say(mm, 'knew', { then: function () { mm.down = true; } }); }); } }); });
@@ -59,7 +59,7 @@
           if (!mm.down) return false; K.lock(false); K.tower.clear(); if (mm.saidit) ['cradle', 'next', 'stairs', 'desk', 'power', 'guards', 'lift'].filter(function (k) { return mm.found[k]; }).slice(0, 2).forEach(function (k) { delete mm.found[k]; }); mem().found = Object.assign({}, mm.found); T.set('seven', n(mm) >= 7); RP.writeSave(); return true;
         } },
 
-      { id: 'leave', text: 'Walk out', sub: 'Do not run.', at: function () { return sp('street', -34, 5); }, checkpoint: true,
+      { id: 'leave', sights: false, text: 'Walk out', sub: 'Do not run.', at: function () { return sp('street', -34, 5); }, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { mm.found = Object.assign({}, mem().found); mm.down = true; } K.lock(false); K.gone(mm, 'hale'); K.be('mara', sp('lifts', 46, 7)); for (var i = 0; i < 12; i++) K.face(K.person(mm, 'row' + i, sp('row' + i, 42 - i * 6, i % 2 ? 4 : 10), i % 3 ? 'bastion' : 'guest'), sp('x', 42 - i * 6, 7)); K.person(mm, 'marlow', sp('marlow', -8, 8)); K.say(mm, 'walk1');
         },

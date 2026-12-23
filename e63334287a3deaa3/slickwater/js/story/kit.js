@@ -57,7 +57,7 @@
   // what my scenes call a place, and what the room calls it
   var SAME = { 'diner.nell': 'diner.counter', 'diner.jonah': 'diner.booth2', 'diner.odell': 'diner.till', 'diner.dov': 'diner.booth2', 'diner.door': 'diner.in', 'garage.jonah': 'garage.crew1', 'garage.dov': 'garage.crew0', 'garage.car': 'garage.mara', 'garage.seat': 'garage.odell', 'garage.door': 'garage.in', 'garage.duchess': 'garage.bay1' };
   // a spot inside a room (RP.Rooms), or, while there is no such room, f metres along and r metres right of the street in front of `base`
-  K.spot = function (name, base, f, r) { var o = RP.Rooms && RP.Rooms.spot && (RP.Rooms.spot(name) || SAME[name] && RP.Rooms.spot(SAME[name])); if (o) return o; var c = K.curb(base), s = Math.sin(c.yaw), k = Math.cos(c.yaw); f = f || 0; r = r == null ? 4.5 : r; return { x: c.x + s * f - k * r, y: c.y, z: c.z + k * f + s * r, yaw: c.yaw + Math.PI / 2 }; };
+  K.spot = function (name, base, f, r) { var o = RP.Rooms && RP.Rooms.spot && (RP.Rooms.spot(name) || SAME[name] && RP.Rooms.spot(SAME[name])), q; if (!o && RP.Sets && RP.Sets.spot) { q = String(name).split('.'); o = RP.Sets.spot(q[0], q[1]); } if (o) return o; var c = K.curb(base), s = Math.sin(c.yaw), k = Math.cos(c.yaw); f = f || 0; r = r == null ? 4.5 : r; return { x: c.x + s * f - k * r, y: c.y, z: c.z + k * f + s * r, yaw: c.yaw + Math.PI / 2 }; };
   K.near = function (p, r) { return K.to(p) < r; };
   K.off = function (v) { return Math.hypot(here().x - v.pos.x, here().z - v.pos.z); };
   K.by = function (p, dx, dz) { p = K.at(p); return { x: p.x + dx, z: p.z + dz, yaw: p.yaw || 0 }; };
@@ -65,6 +65,11 @@
   K.curb = function (p, yaw) { p = K.at(p); var s = RP.Roads && RP.Roads.snap(p.x, p.z, yaw, null, p.y || 0); if (!s) return { x: p.x, z: p.z, yaw: yaw || 0 }; return { x: s.x, y: s.y, z: s.z, yaw: s.yaw }; };
   // the raised road along the East River, from its foot at South Street up to the park: metres along it (-1: not on it) and the way it goes there
   var RIVER = { from: { x: 1240, z: 6395 }, to: { x: 3016, z: 4226 }, P: null };
+  // the kerb so many metres further on, on the way from here to a place (null when it's nearer than that)
+  K.ahead = function (to, m) {
+    var h = here(), g = K.at(to), r = RP.Roads.route(h.x, h.z, g.x, g.z, h.y || 0, g.y || 0), s = 0, P, i, l; if (!r || r.L < m + 60) return null; P = r.P;
+    for (i = 0; i < P.length - 2; i += 2) { l = Math.hypot(P[i + 2] - P[i], P[i + 3] - P[i + 1]); if (s + l > m && l > 0.01) { var t = (m - s) / l; return K.curb({ x: P[i] + (P[i + 2] - P[i]) * t, y: h.y || 0, z: P[i + 1] + (P[i + 3] - P[i + 1]) * t }, Math.atan2(P[i + 2] - P[i], P[i + 3] - P[i + 1])); } s += l; } return null;
+  };
   K.river = function (p) {
     if (!RIVER.P) { var r = RP.Roads.route(RIVER.from.x, RIVER.from.z, RIVER.to.x, RIVER.to.z, 3, 0); if (!r) return { s: -1, yaw: 0 }; RIVER.P = r.P; }
     var P = RIVER.P, s = 0, b = { s: -1, yaw: 0 }, bd = 40; p = p || (car() ? car().pos : here());
