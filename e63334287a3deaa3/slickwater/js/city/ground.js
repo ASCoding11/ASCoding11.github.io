@@ -101,7 +101,7 @@
         'a *= 1.0 - wear; if (a < 0.004) discard; float kk = 0.0; vec3 cc = c * (k < 16 ? 0.72 + 0.35 * vn(P.xz * 0.9) : 1.0); wetDown(cc, gRough, gN, 0.6, P, 0.4); diffuseColor = vec4(cc, a);'].join('\n'),
       { transparent: true, depthWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
     // ---- roofs: tar, silver paint, gravel, white membrane, and the undersides of overhangs
-    G.roofMat = build('roofs', 'attribute vec4 aP; attribute vec4 aK; flat varying vec4 vK;', 'vec3 transformed = vec3(aP.x / 64.0, aP.y / 32.0, aP.z / 64.0); vK = aK;', 'vec3 objectNormal = vec3(0.0, aK.w > 0.5 ? 1.0 : -1.0, 0.0);', 'flat varying vec4 vK;',
+    G.roofMat = build('roofs', 'attribute vec4 aP; attribute vec4 aK; flat varying vec4 vK;', 'vec3 transformed = vec3(aP.x / 64.0, aP.y / 32.0, aP.z / 64.0); if (aK.w > 2.5) transformed.xz *= 2.0; vK = aK;', 'vec3 objectNormal = vec3(0.0, aK.w > 0.5 ? 1.0 : -1.0, 0.0);', 'flat varying vec4 vK;',
       [
         'int k = int(vK.x + 0.5); float r1 = vK.z / 255.0, tn = vK.y / 7.0; gN = vec3(0.0, vK.w > 0.5 ? 1.0 : -1.0, 0.0); vec2 q = P.xz * mat2(0.94, 0.34, -0.34, 0.94) + r1 * 50.0; float w = length(fwidth(q)) + 1e-4;',
         'vec4 t = texture(uSA, vec3(q / 2.2, SCAN_tar)); vec3 rel = t.rgb / vec3(0.0478, 0.0422, 0.0349); float n1 = vn(q * 0.17), n2 = vn(q * 0.8 + 3.0); vec3 c;',

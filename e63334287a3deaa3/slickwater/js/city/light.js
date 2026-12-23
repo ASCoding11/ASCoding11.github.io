@@ -32,7 +32,7 @@
     'float cityH(vec2 xz, float lod){ return textureLod(tCityH, xz * uCity.z, lod).r; }',
     'float citySun(vec3 p, vec3 n){',
     '  if (uCity.w < 0.5) return 1.0;',
-    '  p += uSunDir * (uCity2.x * 1.5 / max(length(uSunDir.xz), 0.05)); vec2 uv = (p.xz + n.xz * uCity2.x * 1.5 - uCity.xy) * uCity.z, e = abs(uv - 0.5); float edge = max(e.x, e.y); if (edge > 0.5) return 1.0;',
+    '  p += uSunDir * (uCity2.x * 1.5 / max(length(uSunDir.xz), 0.05)); vec2 uv = (p.xz + n.xz * uCity2.x * 1.5 - uCity.xy) * uCity.z, e = abs(uv - 0.5); float edge = max(e.x, e.y); if (edge > 0.5) return p.y < 0.0 ? 1.0 : mix(0.45, 1.0, smoothstep(4.0, 45.0, p.y));',
     '  #ifdef CITY_SOFT',   // (Low: one look; the others compare the four nearest spots first and mix the answers, or every shadow would grow by a step)
     '  vec4 s = textureLod(tCityS, uv, 0.0); vec2 w = 0.22 + s.ga * uCity2.y, k = smoothstep(-w, w, p.y + 0.2 - s.rb);',
     '  #else',
@@ -42,8 +42,9 @@
     '  #endif',
     '  return mix(k.y, k.x, uCity2.w);',
     '}',
+    'bool cityOut(vec2 xz){ vec2 e = abs((xz - uCity.xy) * uCity.z - 0.5); return max(e.x, e.y) > 0.5; }',   // outside the picture of the heights: the skyline (far.js), where only how high you are counts
     'float citySky(vec3 p, vec3 n){',
-    '  if (uCity.w < 0.5) return 1.0;',
+    '  if (uCity.w < 0.5) return 1.0; if (cityOut(p.xz)) return p.y < 0.0 ? 1.0 : 1.0 / (1.0 + uCity2.z * max(26.0 - p.y, 0.0) * 0.03);',
     '  vec2 u = (p.xz + n.xz * 7.0) * uCity.z; float l = -log2(uCity2.x);',
     '  float a = textureLod(tCityH, u, 3.0 + l).r - p.y, b = textureLod(tCityH, u, 4.6 + l).r - p.y, c = textureLod(tCityH, u, 6.0 + l).r - p.y;',
     '  return 1.0 / (1.0 + uCity2.z * (max(a, 0.0) * 0.022 + max(b, 0.0) * 0.012 + max(c, 0.0) * 0.006));',
@@ -53,7 +54,7 @@
   L.MIRROR = [
     'vec3 cityMirror(vec3 p, vec3 r, float lod){',
     '  vec3 sky = skyAt(vec3(r.x, max(r.y, 0.015), r.z), lod); sky = mix(sky, hazeAt(r), exp(-max(r.y, 0.0) * 14.0) * 0.85);',
-    '  if (uCity.w < 0.5) return sky;',
+    '  if (uCity.w < 0.5) return sky; if (cityOut(p.xz)) return r.y < 0.0 ? mix(sky, uSkyC * 0.055, 1.0 - exp(r.y * 60.0)) : sky;',
     '  float hit = 0.0, t = 9.0, near = 1.0; vec3 q = p; float l = -log2(uCity2.x);',
     '  for (int i = 0; i < MIRROR_N; i++) {',
     '    vec3 s = p + r * t; float h = textureLod(tCityH, s.xz * uCity.z, max(0.0, log2(t * 0.09) + l)).r, k = smoothstep(-0.5, 0.5, (h - s.y) / (1.0 + t * 0.045));',
