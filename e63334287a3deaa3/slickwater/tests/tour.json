@@ -417,13 +417,12 @@
 {"area": "chelsea", "name": "The dry goods house, Fifth to Broadway", "at": [584, 1.7, 1833, 130, 18]},
 {"area": "chelsea", "name": "The Masons' tower, 23rd and Sixth", "at": [270, 1.7, 1765, 45, 42]},
 {"area": "chelsea", "name": "The iron store on 23rd", "at": [352, 1.7, 1764, 0, 24]},
-{"end": "add your views above this line, one a line, each with a comma"},
 {"area": "lower east side", "name": "Mott Street, uptown", "at": [1362.3, 1.7, 4760, -36, 12]},
 {"area": "lower east side", "name": "Doyers Street, the bend", "at": [1404, 1.7, 4716, 160, 8]},
 {"area": "lower east side", "name": "Pell Street, balconies", "at": [1400, 1.7, 4692.9, -103, 14]},
 {"area": "lower east side", "name": "Bayard Street", "at": [1355, 1.7, 4632, 30, 18]},
 {"area": "lower east side", "name": "Mulberry Street, Little Italy", "at": [1229.8, 1.7, 4420, -4, 10]},
-{"area": "lower east side", "name": "East Broadway", "at": [1620, 1.7, 4730, 55, 8]}
+{"area": "lower east side", "name": "East Broadway", "at": [1620, 1.7, 4730, 55, 8]},
 {"area": "midtown east", "name": "711 Third, white brick with a dark tower", "at": [1192, 1.8, -20, 130, 20]},
 {"area": "midtown east", "name": "757 Third at 47th", "at": [1192, 1.8, -150, 60, 20]},
 {"area": "midtown east", "name": "641 Lexington at 54th", "at": [1050, 1.8, -715, 60, 24]},
@@ -443,5 +442,6 @@
 {"area": "downtown", "name": "The school square on West Street", "at": [128, 1.7, 5055, 338, -2]},
 {"area": "downtown", "name": "Painted sheds at the Trade Center", "at": [500, 1.7, 5530, 70, 6]},
 {"area": "downtown", "name": "The painted wall on Chambers Street", "at": [250, 1.7, 5068, 290, 2]},
+{"end": "add your views above this line, one a line, each with a comma"},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
