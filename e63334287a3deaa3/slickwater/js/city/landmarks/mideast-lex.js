@@ -36,7 +36,7 @@
     shell: function (k) {
       var x0 = 1083, x1 = 1130.4, z0 = -701.5, z1 = -654.2, xm = 1106.7, zm = -677.85, y0 = 35, y1 = 236.5, H = 283.8, P = R(x0, z0, x1, z1), i; k.prism(P, y0, y1, 'citi'); k.cap(P, y0, 'citiP', { down: true });
       // the wedge: high on the uptown side, its slope to the south
-      k.flood = ['#eef4ff', 0.9, 1.1, y1 - 6, H]; k.wall(x1, z0, x0, z0, y1, H, 'citiP'); k.poly([[x0, y1, z0], [x0, y1, z1], [x0, H, z0]], 'citiP'); k.poly([[x1, y1, z1], [x1, y1, z0], [x1, H, z0]], 'citiP'); k.poly([[x0, y1, z1], [x1, y1, z1], [x1, H, z0], [x0, H, z0]], 'citiR', { win: true }); k.flood = null;
+      k.flood = ['#eef4ff', 0.9, 1.1, y1 - 6, H]; k.wall(x0, z0, x1, z0, y1, H, 'citiP'); k.poly([[x0, y1, z0], [x0, y1, z1], [x0, H, z0]], 'citiP'); k.poly([[x1, y1, z1], [x1, y1, z0], [x1, H, z0]], 'citiP'); k.poly([[x0, y1, z1], [x1, y1, z1], [x1, H, z0], [x0, H, z0]], 'citiR', { win: true }); k.flood = null;
       // the four legs stand in the middle of the sides, not at the corners
       [[xm, z0 + 3.6], [xm, z1 - 3.6], [x0 + 3.6, zm], [x1 - 3.6, zm]].forEach(function (c) { k.box(c[0], c[1], 7.2, 7.2, 0, y0, 'citiP', { plain: true }); k.solid(c[0], c[1], 3.6, 3.6, 0, y0); }); k.prism(L.grow(R(xm - 11, zm - 11, xm + 11, zm + 11), 0), 0, y0, 'citi'); k.solid(xm, zm, 11, 11, 0, y0); k.solid(xm, zm, 23.7, 23.7, y0, 262);
       // the market building behind it, in steps

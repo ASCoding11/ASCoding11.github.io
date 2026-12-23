@@ -193,4 +193,24 @@
       for (i = 0; i < 9; i++) { var x = 828 + (i % 3) * 3.8, z = 168 + Math.floor(i / 3) * 16; k.lathe(x, z, [[0.42, 0.86], [0.42, 0.9], [0, 0.91]], 10, 'chrome'); k.tube([[x, 0.17, z], [x, 2.7, z]], 0.035, 5, 'chrome'); if (i % 3 !== 1) { k.lathe(x, z, [[1.5, 2.25], [0, 2.85]], 8, 'clothG', { flat: true }); k.lathe(x, z, [[0, 2.8], [1.5, 2.24]], 8, 'clothG', { flat: true }); } [0.4, 2.5, 4.6].forEach(function (a) { var u = x + Math.cos(a) * 0.95, v = z + Math.sin(a) * 0.95; k.box(u, v, 0.4, 0.4, 0.58, 0.62, 'clothR', { plain: true, under: true }); k.box(u + Math.cos(a) * 0.18, v + Math.sin(a) * 0.18, 0.06, 0.06, 0.17, 1.02, 'clothR', { plain: true }); }); }
     }
   });
+
+  // ------------------------------------------------------------------ Bush Tower (1918), 130 West 42nd Street: thin as a book, false shafts of dark and light brick painted up its sides, a Gothic head
+  // (west of this file's area; the lead asked for it here)
+  S('bush', { kind: 1, bay: 2.5, fh: 3.75, w: 1.35, h: 2.3, sill: 0.8, n: 1, span: 1, dep: 0.45, px: 1, py: 2, tex: 'brickbuff', wall: '#c0ad8b', sp: '#8f7f66', mu: '#46423a', bl: 0.35, e: 0.6 }); S('bushP', { kind: 0 }, 'bush'); S('bushD', { kind: 0, wall: '#7d6a52' }, 'bush'); S('bushL', { kind: 0, wall: '#d9cdb4' }, 'bush'); S('bushA', { kind: 5, bay: 3, fh: 6.4, w: 1.7, h: 5, sill: 0.4, tex: 'stone', wall: '#cabfa8' }, 'bush');
+  L.add('bushTower', {
+    x: 158.2, z: 267, near: 190, high: 60, cut: [[153.4, 281.3, 3]],
+    shell: function (k) {
+      var x0 = 150.7, x1 = 165.7, z0 = 253.3, z1 = 280.7, A = E.R(x0, z0, x1, z1), O = function (a, b, c, d, e) { return [a + e, b, c - e, b, c, b + e, c, d - e, c - e, d, a + e, d, a, d - e, a, b + e]; };
+      k.prism(A, 0, 89, 'bush', { t: 1, each: function (n, xa, za, xb, zb) { return za === zb ? { b: za === z0 ? 8 : 2 } : { s: 'bushP' }; } }); k.cap(A, 89, 'gravel');
+      // the sides: shadows and lights of shafts that are not there, only brick
+      [[x1, 1], [x0, -1]].forEach(function (f) { for (var i = 0; i < 5; i++) { var z = z0 + 3.2 + i * 5.2; k.box(f[0], z, 0.12, 0.8, 42, 86, 'bushL', { plain: true }); k.box(f[0], z + 0.95, 0.12, 1.1, 42, 86, 'bushD', { plain: true }); } });
+      for (var i = 0; i < 4; i++) k.box(x0 + 0.7 + i * 4.53, z0, 1, 0.7, 8, 90.6, 'bushL', { plain: true });
+      k.flood = ['#ffe2b0', 0.7, 0.6, 86, 134]; var B = O(x0, z0, x1, z1, 4.3), C = O(153.2, 256.1, 162.9, 277.8, 2.7); k.prism(B, 89, 113.8, 'bush', { t: 1.5 }); k.cap(L.wound(B), 113.8, 'gravel'); k.cornice(L.wound(B), 112.6, [[0, 0], [0.4, 0.4], [0.4, 1.3], [-0.3, 1.9]], 'bushL'); k.prism(C, 113.8, 121, 'bushA', { fl: 1 });
+      k.at(158.05, 266.95, PI / 2); k.gable(-10.8, 10.8, -4.85, 4.85, 121, 131.5, 'slate', 'bushL', 0.3); k.at(); for (i = 0; i < 8; i++) k.lathe(B[i * 2], B[i * 2 + 1], [[0.6, 111], [0.6, 116], [0, 119.4]], 4, 'bushL', { flat: true, turn: PI / 4 }); k.flood = null;
+      // the lower part behind it, toward 41st Street
+      var F = E.R(135.5, 295.3, 165.7, 312); k.prism(F, 0, 40.1, 'brB', { b: 5 }); k.cap(F, 40.1, 'gravel'); var G = E.R(153.5, 280.7, 162.4, 295.3); k.prism(G, 0, 40.1, 'brB', { sides: [1, 3] }); k.cap(G, 40.1, 'gravel'); var H = E.R(138.3, 283.3, 148, 295.3); k.prism(H, 0, 38, 'brB', { sides: [0, 1, 3] }); k.cap(H, 38, 'gravel');
+      k.solid(158.2, 267, 7.5, 13.7, 0, 113.8); k.solid(150.6, 303.6, 15.1, 8.4, 0, 40); k.solid(158, 288, 4.45, 7.3, 0, 40); k.solid(143.1, 289.3, 4.85, 6, 0, 38);
+    },
+    detail: function (k) { E.front(k, 'n', 158.2, 253.3); k.face(-7.5, 0, 7.5, 0, 0, [0, 0, 15, 0, 15, 8.2, 0, 8.2], [k.arch(7.5, 0, 4.6, 4.4, 12, 1.1), k.arch(2.5, 0.6, 2.4, 4.6, 8, 1.1), k.arch(12.5, 0.6, 2.4, 4.6, 8, 1.1)], 'bushL', { off: 0.4, deep: 0.35, fill: 'walGr', noFoot: true }); k.at(158.2, 253.3, PI, 0); E.doors(k, 0, 3, 3.2, 'bzDoor', 0.12); k.cornice([150.7, 253, 165.7, 253], 8.1, [[0, 0], [0.5, 0.3], [0.5, 0.7], [0, 1]], 'bushL', { open: true }); }
+  });
 })();

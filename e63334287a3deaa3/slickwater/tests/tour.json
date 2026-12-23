@@ -440,6 +440,30 @@
 ]
 },
 {
+"area": "midtown east",
+"name": "The pencil tower and its shops",
+"at": [
+738,
+1.7,
+-880,
+60,
+30,
+85
+]
+},
+{
+"area": "midtown east",
+"name": "The East Side's towers from above the park",
+"at": [
+700,
+150,
+-1500,
+165,
+5,
+50
+]
+},
+{
 "area": "flatiron, gramercy, chelsea",
 "name": "Flatiron",
 "at": [

@@ -6,6 +6,7 @@
 They need Python 3 with `numpy` and `shapely`.
 
 - `tiers.py` makes clean outlines, tier by tier, for `js/city/landmarks/mideast-data.js` from `mideast.json`
+- `wallgaps.py` finds roof edges in the tiles with no wall under them (see its first lines)
 - `mend.py` puts back walls that the tiles lack (see its first lines); it only writes to a folder you name
 
 - `highline.py` the High Line's middle line and outline from the City's parks data (needs pyproj)
