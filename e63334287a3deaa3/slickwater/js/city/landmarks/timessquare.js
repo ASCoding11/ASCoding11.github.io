@@ -151,13 +151,15 @@
       k.flood = LIT; k.prism(P, 0, 7.4, 'tsPara'); shops(k, [-17.4, 100, -17.5, 82, -80, 82], 5.6, ['huff', 'coffee', 'sale', 'toys', 'slurp'], { open: true }); shops(k, [-79, 143, -17.4, 142.9, -17.4, 119], 5.6, ['burger', 'hush', 'jersey', 'sublet', 'tap', 'fluff'], { open: true }); k.prism(P, 7.4, 31.7, 'tsBrick', { v0: 8.2 });
       k.flood = null; k.prism([-73.5, 81.8, -73.4, 84.3, -70.9, 84.4, -70.8, 92, -80.3, 93.7, -75.5, 93.9, -77.1, 110.2, -77.1, 132.5, -80.2, 132.6, -80.2, 143, -17.5, 142.9, -17.6, 81.7, -47, 81.8, -47, 91.9, -70, 92], 31.7, 47.6, 'tsBrick', { top: 'tsRoof' });
       // the steps, one behind another on three sides, each with its white coping; an unlit back toward the west
-      var G = ['#ffd9a0', 1.1, 0.12, 0, 0, 0.7], T = [[-47, 81.8, -17.6, 142.9, 47.6, 62.4], [-47, 84, -19.6, 141, 62.4, 69.8], [-46.9, 86.7, -22.4, 138.4, 69.8, 81], [-46.9, 88.6, -24, 136.3, 81, 88], [-44.7, 91.4, -25.8, 133.2, 88, 94.4], [-35.7, 95.9, -25.9, 128.8, 94.4, 105.4], [-35.7, 98, -25.9, 126.7, 105.4, 108.5]];
-      T.forEach(function (t, i) { G[3] = t[4]; G[4] = t[5] + 2; k.flood = i > 1 ? ['#ffd9a0', 1.0, 0.1, t[4], t[5] + 2, 0.7] : null; var R = [t[0], t[1], t[2], t[1], t[2], t[3], t[0], t[3]]; k.prism(R, t[4], t[5], 'tsBrick', { top: 'tsRoof' }); k.cornice(R, t[5] - 0.5, [[0, 0], [0.18, 0.05], [0.18, 0.75], [-0.4, 0.75]], 'lime'); });
-      // the clocks: a square head with a face on every side, then the globe
-      k.flood = ['#ffe2b0', 1.2, 0.5, 108, 130, 0.7]; k.prism([-35.4, 100.8, -26.4, 100.8, -26.4, 124.2, -35.4, 124.2], 108.5, 112, 'tsBrickP', { top: 'tsRoof' });
-      k.prism([-36, 107.4, -25.4, 107.4, -25.4, 118, -36, 118], 112, 123.4, 'lime', { top: 'tsRoof' }); k.cornice([-36, 107.4, -25.4, 107.4, -25.4, 118, -36, 118], 122.4, [[0, 0], [0.5, 0.4], [0.5, 1], [-0.4, 1.2]], 'lime');
-      [[-25.3, 112.7, Math.PI / 2], [-36.1, 112.7, -Math.PI / 2], [-30.7, 118.1, 0], [-30.7, 107.3, Math.PI]].forEach(function (f) { k.at(f[0], f[1], f[2]); k.flood = null; k.poly(ring(0, 117.4, 0.12, 3.9, 20), 'clockface'); for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; k.poly(bar(Math.sin(a) * 3.05, 117.4 + Math.cos(a) * 3.05, a, 0.22, i % 3 ? 0.5 : 0.9, 0.2), 'tsDark'); } k.poly(bar(Math.sin(5.25) * 1.1, 117.4 + Math.cos(5.25) * 1.1, 5.25, 0.3, 2.6, 0.24), 'tsDark'); k.poly(bar(Math.sin(1.05) * 1.5, 117.4 + Math.cos(1.05) * 1.5, 1.05, 0.2, 3.6, 0.26), 'tsDark'); }); k.at();
-      k.flood = ['#ffe2b0', 1, 0.6, 123, 135, 0.7]; k.lathe(-30.7, 112.7, [[3.6, 123.6], [3.2, 125], [2.4, 125.6], [2.2, 126.4]], 8, 'lime', { flat: true }); k.flood = null; k.lathe(-30.7, 112.7, [[0, 126.2], [1.7, 126.8], [2.8, 128.2], [3.2, 130], [2.8, 131.8], [1.7, 133.2], [0, 133.8]], 14, 'tsWarm'); k.flagpole(-30.7, 133.7, 112.7, 8);
+      var G = ['#ffd9a0', 1.1, 0.12, 0, 0, 0.7], T = [[-47, 81.8, -17.6, 142.9, 47.6, 62.2], [-47, 83.9, -19.1, 141.1, 62.2, 69.6], [-46.9, 86.4, -21.7, 138.6, 69.6, 80.6], [-46.9, 88.4, -23.5, 136.7, 80.6, 87.3], [-45, 91.3, -24.1, 133.7, 87.3, 94.4], [-36.3, 95.8, -25, 129.6, 94.4, 104.9], [-36.2, 98.1, -25.3, 127, 104.9, 108.4], [-35.2, 100.2, -26.1, 125, 108.4, 117]];
+      T.forEach(function (t, i) { G[3] = t[4]; G[4] = t[5] + 2; k.flood = i > 1 ? ['#ffd9a0', 1.0, 0.1, t[4], t[5] + 2, 0.7] : null; var R = [t[0], t[1], t[2], t[1], t[2], t[3], t[0], t[3]]; k.prism(R, t[4], t[5], 'tsBrick', { top: 'tsRoof' }); k.cornice(R, t[5] - 0.5, [[0, 0], [0.18, 0.05], [0.18, 0.75], [-0.4, 0.75]], 'lime');
+        // the little stone caps that stand on every step: in line over the front, and one on each corner
+        [t[1] + 0.9, t[3] - 0.9].concat(i < 7 ? [104.3, 120.7] : []).forEach(function (z) { k.box(t[2] - 0.75, z, 1.5, 1.6, t[5], t[5] + 1.9, 'lime', { plain: true }); }); });
+      // the clocks: a square head with a face on every side, stone caps on its corners, then the globe
+      k.flood = ['#ffe2b0', 1.2, 0.5, 116, 140, 0.7]; var C = [-35.2, 105, -26.4, 105, -26.4, 120, -35.2, 120]; k.prism(C, 117, 127.4, 'lime', { top: 'tsRoof' }); k.cornice(C, 126.6, [[0, 0], [0.4, 0.3], [0.4, 0.9], [-0.4, 1]], 'lime');
+      [[-34.2, 106.2], [-27.4, 106.2], [-34.2, 118.8], [-27.4, 118.8]].forEach(function (c) { k.box(c[0], c[1], 2, 2.2, 127.4, 130, 'lime', { plain: true }); });
+      [[-26.3, 112.5, Math.PI / 2, 4.5], [-35.3, 112.5, -Math.PI / 2, 4.5], [-30.8, 120.1, 0, 4], [-30.8, 104.9, Math.PI, 4]].forEach(function (f) { var y = 122.1, q = f[3] / 3.9; k.at(f[0], f[1], f[2]); k.flood = null; k.poly(ring(0, y, 0.12, f[3], 20), 'clockface'); for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; k.poly(bar(Math.sin(a) * 3.05 * q, y + Math.cos(a) * 3.05 * q, a, 0.22 * q, (i % 3 ? 0.5 : 0.9) * q, 0.2), 'tsDark'); } k.poly(bar(Math.sin(5.25) * 1.1 * q, y + Math.cos(5.25) * 1.1 * q, 5.25, 0.3, 2.6 * q, 0.24), 'tsDark'); k.poly(bar(Math.sin(1.05) * 1.5 * q, y + Math.cos(1.05) * 1.5 * q, 1.05, 0.2, 3.6 * q, 0.26), 'tsDark'); }); k.at();
+      k.flood = ['#ffe2b0', 1, 0.6, 126, 140, 0.7]; k.lathe(-30.8, 112.5, [[3.6, 127.4], [3.4, 131], [2.6, 131.5], [2, 132.6]], 8, 'lime', { flat: true }); k.flood = null; k.lathe(-30.8, 112.5, [[0, 132.4], [1.6, 132.9], [2.6, 134.2], [3, 135.8], [2.6, 137.4], [1.6, 138.5], [0, 138.9]], 14, 'tsWarm'); k.flagpole(-30.8, 138.8, 112.5, 7);
       plant(k, -62, 118, 12, 14, 47.6, 5);
       // the marquee over Broadway, its bow, and the theatre's name in lights
       var M = [-17.4, 118, -13.2, 116.8, -11.6, 113.6, -11.2, 109.5, -11.6, 105.4, -13.2, 102.2, -17.4, 101]; k.prism(M.concat([-17.4, 101]), 5.6, 8.6, 'tsDark', { top: 'tsRoof' }); k.cap(M, 5.6, 'tsWarm', { down: true });
@@ -173,16 +175,21 @@
   // ------------------------------------------------------------------ One Astor Plaza (1515 Broadway): a brown slab whose corners run up into fins
   L.add('broadway1515', { x: -67, z: 32, near: 280, high: 180, cut: [[-67.2, 32.4, 4]],
     shell: function (k) {
-      var B = [-105.6, 7, -25.4, 2.5, -24.3, 10.5, -17.5, 8.1, -17.2, 57.6, -24.1, 55.7, -25.1, 63.5, -108.6, 60.5], T = [-105.5, 8.6, -98, 8.6, -93.9, 10.1, -70.6, 9.9, -56.9, 9.9, -56.9, 18.1, -59.7, 22, -59.6, 43.8, -55.2, 48, -55.2, 57.4, -69.2, 57.3, -95.3, 57.5, -105.6, 57.5]; solid(k, [-106, 5, -25, 62], 40); solid(k, [-25, 9, -17.5, 57], 30);
+      var B = [-105.6, 7, -25.4, 2.5, -24.3, 10.5, -17.5, 8.1, -17.2, 57.6, -24.1, 55.7, -25.1, 63.5, -108.6, 60.5]; solid(k, [-106, 5, -25, 62], 40); solid(k, [-25, 9, -17.5, 57], 30);
       k.flood = LIT; shops(k, B, 8, ['nimbus', 'lobby', 'jelly', 'stiff', 'fluff', 'donut', 'sale', 'air']); k.prism(B, 8, 30.5, 'tsBrown', { top: 'tsRoof' }); k.prism([-105.6, 7, -25.4, 2.5, -31.4, 4.1, -31.2, 43.2, -36.8, 59.9, -108.6, 60.5], 30.5, 36, 'tsConcP', { top: 'tsRoof' }); k.flood = null;
-      k.prism(T, 36, 205, 'tsBrown', { top: 'tsRoof' });
-      // stone piers up the edges of the slab, and the four pairs of fins that lean out over the corners
-      [[-56.4, 12.5, 1], [-56.4, 53.5, 1], [-106.2, 12.5, -1], [-106.2, 53.5, -1]].forEach(function (c) { k.box(c[0], c[1], 2.4, 5.4, 30, 205, 'tsConcP', { top: 'tsRoof' }); var x = c[0], q = c[2], z0 = c[1] - 2.7, z1 = c[1] + 2.7; [z0, z1 - 0.9].forEach(function (z) { k.box(x + q * 0.9, z + 0.45, 4.2, 0.9, 188, 213.3, 'tsConcP', { top: 'tsConcP' }); }); });
-      [[-100, 8.2, -1], [-62, 8.2, -1], [-100, 58, 1], [-62, 58, 1]].forEach(function (c) { k.box(c[0], c[1], 6, 1.8, 30, 205, 'tsConcP', { top: 'tsRoof' }); [-2.6, 2.6].forEach(function (d) { k.box(c[0] + d, c[1] + c[2] * 0.8, 0.9, 3.6, 188, 213.3, 'tsConcP', { top: 'tsConcP' }); }); });
-      plant(k, -82, 33, 30, 26, 205, 5);
+      // the shaft is a pinwheel: stone corners that each lean past the glass one way round; four of them end in a fin
+      var stone = function (i, x0, z0, x1, z1) { return Math.hypot(x1 - x0, z1 - z0) < 30 ? { s: 'tsConcP' } : null; };
+      k.prism([-110.2, 6.9, -104.7, 6.9, -104.7, 8.4, -70.1, 8.4, -68, 4.4, -67.2, 4.4, -67.2, 5.4, -56.4, 5.4, -56.4, 10.9, -57.9, 10.9, -57.9, 45.5, -53.6, 47.9, -55, 48.6, -55, 59.3, -60.5, 59.3, -60.5, 57.6, -95.1, 57.6, -97.3, 61.8, -98, 61.8, -98, 60.6, -109, 60.6, -109, 55.4, -107.4, 55.4, -107.4, 20.4, -111.6, 18, -110.2, 17.7], 36, 200, 'tsBrown', { top: 'tsRoof', each: stone });
+      k.prism([-98, 6.3, -93.5, 9.8, -71, 9.8, -68, 4.4, -67.2, 4.4, -67.2, 17.7, -55.6, 17.7, -59.3, 21, -59.3, 44.6, -53.6, 47.9, -53.8, 48.3, -67.2, 48.3, -67.2, 60, -71.5, 56.2, -94, 56.2, -97.3, 61.8, -98, 61.8, -98, 48.3, -109.6, 48.3, -105.8, 45, -105.8, 21, -111.6, 18, -111.4, 17.7, -98, 17.7], 200, 213.4, 'tsConcP', { top: 'tsRoof' });
+      // each fin: its tip, the two corners it slopes down to
+      [[-67.2, 4.4, -67.2, 18, -75.5, 18.6], [-53.6, 48.2, -68, 48.2, -68, 39.8], [-98, 61.8, -98, 47.6, -89.2, 47.6], [-111.6, 17.8, -96.8, 17.8, -96, 27]].forEach(function (f) {
+        var t = [f[0], 224.6, f[1]], a = [f[2], 214.6, f[3]], b = [f[4], 214.6, f[5]], g = function (p) { return [p[0], 213.3, p[2]]; }, both = function (p, q, r, s) { k.quad(p, q, r, s, 'tsConcP', { plain: true }); k.quad(s, r, q, p, 'tsConcP', { plain: true }); };
+        both(t, a, b, b); both(g(t), g(a), a, t); both(g(b), g(t), t, b); both(g(a), g(b), b, a);
+      });
+      [24.8, 33, 41, 51].forEach(function (z) { k.lathe(z > 50 ? -76 : -74.8, z, [[3.4, 213.4], [3.4, 216.4], [3, 216.6]], 12, 'tsSteel'); }); k.tube([[-82.5, 213, 28.5], [-82.5, 234, 28.5]], 0.25, 6, 'tsSteel');
       // the screens: a band down the whole front on Broadway, round both its corners, words running under it, a great one above
       var F = [-32, 63.2, -25.1, 63.5, -24.1, 57.9, -17.1, 57.7, -17.4, 8.0, -25.2, 4.6, -34, 3.0]; scr([-24, 57.8, -17.1, 57.7, -17.4, 8.0, -24.4, 6.4], 9.2, 26, { ads: ['express', 'nimbus', 'pigeon', 'plunk', 'band', 'rent', 'news', 'tide'], t: 10, k: 1.05 });
-      scr([-24, 57.8, -17.1, 57.7, -17.4, 8.0, -24.4, 6.4], 26.8, 29.4, { kind: 'news' }); scr([-31, 43, -31.2, 5], 31.2, 46, { ads: 'shows', t: 9 }); scr([-30, 3, -56, 4.4], 9, 22, { ads: 'shows', t: 9 }); scr([-58, 61.6, -27, 63.4], 9, 22, { ads: 'film', t: 9 }); void F;
+      scr([-24, 57.8, -17.1, 57.7, -17.4, 8.0, -24.4, 6.4], 26.8, 29.4, { kind: 'news' }); scr([-31, 43, -31.2, 5], 31, 35.4, { ads: 'shows', t: 9 }); scr([-30, 3, -56, 4.4], 9, 22, { ads: 'shows', t: 9 }); scr([-58, 61.6, -27, 63.4], 9, 22, { ads: 'film', t: 9 }); void F;
       // its theatre's canopy on 44th Street
       k.box(-52, 66.4, 26, 5.6, 5.2, 7.4, 'tsDark', { top: 'tsRoof', under: true }); scr([-65, 63.7, -65, 69.2, -39, 69.2, -39, 63.7], 5.3, 7.3, { kind: 'bulbs', c: '#101a30', off: 0.1 }); scr([-61, 69.2, -43, 69.2], 5.4, 7.2, { kind: 'sign', s: 'w:moose', off: 0.2 });
     }
@@ -204,8 +211,9 @@
       k.lathe(-99, -46.5, [[10.2, 168.3], [10.2, 175], [9.4, 175.9]], 20, 'tsGlass', { win: 64 }); k.cap(arc(-99, -46.5, 9.4, 0, 342, 19), 175.9, 'tsRoof');
       // the drum in front
       k.flood = LIT; k.lathe(-39.2, -46.4, [[10.8, 0], [10.8, 42.4]], 22, 'tsConc', { win: 67.2 }); k.cap(arc(-39.2, -46.4, 10.8, 0, 344, 21), 42.4, 'tsRoof'); k.flood = null;
-      var F = [-25.8, -16.3, -28.6, -30.1].concat(arc(-39.2, -46.4, 11.2, 108, 74, 4), [-33.9, -63.2, -36.8, -75.2]); scr([-25.8, -16.3, -28.6, -30.1, -28.0, -46, -30.4, -56, -33.9, -63.2, -36.8, -75.2], 9.6, 33, { ads: ['nimbus', 'tide', 'fizz', 'air', 'express', 'kerb', 'goat', 'car'], t: 11, k: 1.1, off: 0.9, rim: 0.6, face: [0.5, 0.62] }); void F;
-      scr([-25.8, -16.3, -28.6, -30.1, -28.0, -46, -30.4, -56, -33.9, -63.2, -36.8, -75.2], 34, 36.4, { kind: 'news', off: 0.9 }); scr([-30.3, -18.4, -30.3, -29.8], 42, 74, { ads: 'shows', t: 9 }); scr([-39.1, -63.4, -39.1, -75.2], 42, 74, { ads: 'big3', t: 9.5 });
+      k.prism([-37.6, -75.7, -36.3, -75.7, -20.2, -16, -27, -16], 8.3, 33.3, 'tsDark', { top: 'tsRoof' }); k.cap([-37.6, -75.7, -36.3, -75.7, -20.2, -16, -27, -16], 8.3, 'tsDark', { down: true }); k.flood = LIT; k.lathe(-39.2, -46.4, [[13.2, 33.3], [13.4, 34], [13.4, 41], [13, 41.6]], 24, 'tsConcP'); k.cap(arc(-39.2, -46.4, 13, 0, 345, 23), 41.6, 'tsRoof'); k.flood = null;
+      scr([-27, -16, -20.2, -16, -36.3, -75.6], 11.4, 33, { ads: ['nimbus', 'tide', 'fizz', 'air', 'express', 'kerb', 'goat', 'car'], t: 11, k: 1.1, off: 0.3, rim: 0.6, face: [0.5, 0.62] }); scr([-27, -16, -20.2, -16, -36.3, -75.6], 8.6, 10.9, { kind: 'news', off: 0.3 });
+      scr([-30.3, -18.4, -30.3, -29.8], 42, 74, { ads: 'shows', t: 9 }); scr([-39.1, -63.4, -39.1, -75.2], 42, 74, { ads: 'big3', t: 9.5 });
       // canopies of the hotel and its theatre
       k.box(-26, -23, 4, 9, 4.8, 5.8, 'tsDark', { top: 'tsRoof', under: true }); scr([-23.9, -18.6, -23.9, -27.4], 4.9, 5.7, { kind: 'bulbs', c: '#3a2a10', b: 0.24, off: 0.06 }); scr([-35.6, -70.0, -33.9, -63.4], 5.4, 8, { kind: 'sign', s: 'w:gold', off: 1.2 });
     }
@@ -217,10 +225,17 @@
       var B = [12.6, -70.1, 13.3, -15.6, 69.9, -16.3, 69.5, -46, 80.4, -46.3, 80, -77, 44.1, -76.5, 44.1, -70.5]; solid(k, [13, -70, 80, -16], 20); solid(k, [32, -70, 80, -23], 160);
       k.flood = LIT; shops(k, B, 7.6, ['jelly', 'kerb', 'plunk', 'maybe', 'lobby', 'coffee', 'huff', 'stiff']); k.prism(B, 7.6, 18.5, 'tsBlue', { top: 'tsRoof' }); k.flood = null;
       k.prism([32.2, -57.3, 27.2, -40.4, 32.2, -23.1, 69.8, -23.1, 69.5, -46, 80.4, -46.3, 80.1, -69.7, 36.9, -69.6, 37.1, -57.4], 18.5, 131.9, 'tsBlue', { top: 'tsRoof' }); k.prism([32.2, -57.3, 28.4, -40.4, 32.2, -23.1, 69.8, -23.1, 69.3, -56.6, 41.1, -56.1], 131.9, 167.8, 'tsBlue', { top: 'tsRoof' });
-      k.prism([40.8, -56.1, 40.9, -24.1, 69.8, -24.1, 69.3, -56.6], 167.8, 176, 'tsLouvre', { top: 'tsRoof' }); k.prism([31.5, -47.7, 31.5, -34.9, 40.8, -34.9, 40.9, -47.8], 167.8, 183, 'tsGreen', { top: 'tsRoof' }); k.lathe(33.5, -41, [[2.2, 183], [1.2, 192], [0.5, 206], [0.12, 223]], 8, 'tsSteel');
+      k.prism([40.8, -56.1, 40.9, -24.1, 69.8, -24.1, 69.3, -56.6], 167.8, 176, 'tsLouvre', { top: 'tsRoof' }); k.prism([33, -48.5, 42.5, -48.5, 42.5, -32, 33, -32], 167.8, 188.3, 'tsGreen', { top: 'tsRoof' });
+      // the mast: a square lattice standing on the prow, a pyramid on top
+      var M = [[24.9, -44.2], [32.4, -44.2], [32.4, -36.2], [24.9, -36.2]], p, q, y; for (var m = 0; m < 4; m++) {
+        p = M[m]; q = M[(m + 1) % 4]; k.tube([[p[0], 167.8, p[1]], [p[0], 207.5, p[1]], [28.6, 219, -40.2]], 0.3, 4, 'tsSteel');
+        for (y = 168; y < 206; y += 7.9) { k.tube([[p[0], y + 7.9, p[1]], [q[0], y + 7.9, q[1]]], 0.2, 4, 'tsSteel'); k.tube([[p[0], y, p[1]], [q[0], y + 7.9, q[1]]], 0.14, 3, 'tsSteel'); k.tube([[q[0], y, q[1]], [p[0], y + 7.9, p[1]]], 0.14, 3, 'tsSteel'); }
+      }
+      k.tube([[28.6, 168, -40.2], [28.6, 223, -40.2]], 0.35, 6, 'tsSteel');
+      k.prism([15.3, -64.5, 19.6, -64.5, 19.6, -40.5, 15.3, -40.5], 18.5, 34.8, 'tsDark', { top: 'tsRoof' }); k.prism([16.4, -33, 24, -33, 24, -16.6, 16.4, -16.6], 18.5, 37.2, 'tsDark', { top: 'tsRoof' });
       // the green slab that cuts through the blue one
       k.prism([46, -22.4, 58, -22.4, 58, -14.9, 46, -14.9], 18.5, 116, 'tsGreen', { top: 'tsRoof' });
-      scr([12.4, -69.8, 12.9, -45.5], 8, 31, { ads: ['toys', 'moose', 'donut', 'plunk', 'jelly', 'fizz', 'jersey', 'maybe'], t: 8 }); scr([12.95, -44, 13.2, -16, 30, -15.6], 8, 26, { ads: 'big2', t: 8 }); scr([12.95, -44, 13.2, -16, 30, -15.6], 26.8, 28.8, { kind: 'stocks' });
+      scr([12.4, -69.8, 12.9, -45.5], 8, 18.4, { ads: ['donut', 'jelly', 'jersey', 'maybe'], t: 9 }); scr([15.2, -64.4, 15.2, -40.6], 20, 34.6, { ads: ['toys', 'moose', 'donut', 'plunk', 'jelly', 'fizz', 'jersey', 'maybe'], t: 8 }); scr([12.95, -44, 13.05, -15.35, 30, -15.5], 8, 16, { ads: ['kerb', 'huff', 'stiff', 'jelly', 'plunk'], t: 8 }); scr([12.95, -44, 13.05, -15.35, 30, -15.5], 16.4, 18.4, { kind: 'stocks' }); scr([16.3, -33, 16.3, -16.5, 24, -16.5], 20, 37, { ads: 'big2', t: 8 });
       k.prism([13, -47, 13, -44, 20, -44, 20, -47], 18.5, 46, 'tsDark', { top: 'tsRoof' }); scr([12.9, -47.4, 12.9, -43.6], 30, 45, { kind: 'glow', c: '#ff2f6e', c2: '#3a4cff', wave: 1 }); scr([26, -70.3, 12.6, -70.3], 8, 24, { ads: 'shop', t: 8 });
     }
   });
@@ -916,7 +931,7 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
     }
   });
   // Holy Cross, the parish of Hell's Kitchen since 1870: red brick, a round window, two short towers
-  S('hcB', { kind: 0, tex: 'brick', wall: '#84695e', grit: 0.75 });
+  S('hcB', { kind: 0, tex: 'brick', wall: '#85503f', grit: 0.75 });
   L.add('holyCross', { x: -430, z: 206, near: 220, high: 27, cut: [[-429.6, 206.3, 3]],
     shell: function (k) {
       var z = 222.6, a = -437, b = -421.8, m = (a + b) / 2, h = 21.5; k.flood = WARM; solid(k, [-443.3, 183.7, -414.5, 222.6], 15);
