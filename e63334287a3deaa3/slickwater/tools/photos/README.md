@@ -3,6 +3,7 @@
 | Tool | What it gives | Whose pictures |
 |---|---|---|
 | `air.py` | The front of any building, stood up straight out of aerial photographs: colour, floors, windows, setbacks (how to at its top) | National Agriculture Imagery Program, US Department of Agriculture: public domain. Eight flights, 2015 to 2025, 0.3 to 0.6 m a pixel |
+| `scan.py` | **How high everything really is, to the centimetre**: the floors of a house (`floors x z`), its setbacks, bulkheads and tanks (`tiers`), a street wall seen from the side (`cut`), a block from above (`top`). As it stood in May 2017 | The laser scan of New York of 2017 (NOAA's Digital Coast, data set 9306, collected for the City and the U.S. Geological Survey): public |
 | `near.py` | Street photographs near a point, with who took them and under which licence | Panoramax, CC BY-SA 4.0 or etalab 2.0; name the photographer in `credits/` when a building follows one |
 | `colour/` | The colour of 11,600 buildings' walls, measured in the eight flights | as `air.py` |
 
