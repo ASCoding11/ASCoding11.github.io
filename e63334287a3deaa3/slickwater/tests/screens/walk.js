@@ -1,0 +1,31 @@
+// A walk through what every player sees: loading screen, title, settings, map with cards, the search, phone, mission card. On each: no word cut, none off the screen,
+// none on top of another.   OUT=/tmp/w_ node tests/play.js tests/screens/walk.js      (390x844 and 844x390 with TOUCH=1, 1366x768; and LANG=es)
+const wait = ms => p.waitForTimeout(ms), look = async (n, fine) => {
+  await ev(() => { document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); }); await wait(120);
+  const r = await ev(() => {
+    const tel = document.getElementById('tel'), cover = tel && RP.Phone && RP.Phone.up ? tel.getBoundingClientRect() : null;   // (the phone lies over the street: what is behind it is not looked at)
+    const T = [], bad = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let q; const name = e => (e.id ? '#' + e.id : e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : e.tagName) + '';
+    while ((q = w.nextNode())) {
+      const s = q.nodeValue.trim(), e = q.parentElement; if (!s || !e || /^(SCRIPT|STYLE|OPTION|NOSCRIPT)$/.test(e.tagName) || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      let o = 1; for (let k = e; k; k = k.parentElement) o *= +getComputedStyle(k).opacity; if (o < 0.2) continue;
+      const g = document.createRange(); g.selectNodeContents(q); const R = g.getBoundingClientRect(); if (R.width < 2 || R.height < 2) continue; let L = R.left, Tp = R.top, Rt = R.right, B = R.bottom, scroll = false;
+      for (let k = e; k && k !== document.body; k = k.parentElement) { const c = getComputedStyle(k), b = k.getBoundingClientRect(); if (c.overflowY === 'auto' || c.overflowY === 'scroll') { scroll = true; if (B < b.top + 2 || Tp > b.bottom - 2) { L = Rt; break; } Tp = Math.max(Tp, b.top); B = Math.min(B, b.bottom); } else if (c.overflowX !== 'visible' && c.position !== 'static' || c.overflow === 'hidden') { if (R.right > b.right + 2 || R.left < b.left - 2) { if (c.textOverflow !== 'ellipsis') bad.push('cut: ' + name(e) + ' "' + s.slice(0, 40) + '"'); } } }
+      if (Rt - L < 1 || cover && !tel.contains(e) && Rt > cover.left && L < cover.right && B > cover.top && Tp < cover.bottom) continue; const x = (L + Rt) / 2, y = (Tp + B) / 2; if (L < -1 || Rt > innerWidth + 1 || Tp < -1 || B > innerHeight + 1) { if (!scroll || L < -1 || Rt > innerWidth + 1) bad.push('off: ' + name(e) + ' "' + s.slice(0, 40) + '" ' + [L, Tp, Rt, B].map(Math.round)); }
+      const top = document.elementsFromPoint(Math.max(1, Math.min(innerWidth - 2, x)), Math.max(1, Math.min(innerHeight - 2, y))).find(k => { const c = getComputedStyle(k); return !k.contains(e) && !e.contains(k) && /rgba?\((\d+, ){3}0?\.[89]|rgb\(/.test(c.backgroundColor) && c.pointerEvents !== 'none'; }); const all = document.elementsFromPoint(x, y); if (top && all.indexOf(top) >= 0 && all.indexOf(e) > all.indexOf(top)) continue;
+      T.push([L, Tp, Rt, B, s.slice(0, 30), e]);
+    }
+    for (let i = 0; i < T.length; i++) for (let j = 0; j < i; j++) { const a = T[i], b = T[j]; if (a[5] === b[5] || a[5].contains(b[5]) || b[5].contains(a[5])) continue; const X = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), Y = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if (X > 3 && Y > 11 && !(b[5].closest('#ls') && Y < 15)) bad.push('on top: "' + b[4] + '" / "' + a[4] + '" ' + Math.round(X) + 'x' + Math.round(Y)); }
+    return [T.length, [...new Set(bad)].slice(0, 8)];
+  });
+  log((r[1].length ? 'BAD  ' : 'ok   ') + n + ' (' + r[0] + ' words and lines)' + (r[1].length ? '  ' + r[1].join(' | ') : '')); await shot(n);
+};
+await ev(() => document.fonts.ready); await ev(() => { LoadScreen.again({ steps: 2, say: 'Fetching the city' }); document.getElementById('ls').style.display = ''; }); await wait(300); await look('1loading'); await ev(() => LoadScreen.done()); await wait(900); await ev(() => { const l = document.getElementById('ls'); if (l) l.remove(); });
+await look('2title'); await ev(() => document.getElementById('btnSettings').click()); await wait(200); await look('3settings'); await ev(() => { const b = document.querySelector('#settings .body'); if (b) b.scrollTop = b.scrollHeight / 2; }); await look('3settings2'); await ev(() => document.getElementById('setBack').click());
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); await RP.Atlas.load(); await RP.Atlas.near(); await __RP__.go(1217, 4239, 0); __RP__.sim(20); RP.Marks.add({ id: 'goal', x: 1420, z: 2700, icon: 'goal', name: 'The garage', edge: true, goal: true }); __RP__.sim(20); }); await look('4street');
+await ev(() => { RP.Game.pause(true); RP.Menu.map(); RP.Map.drawNow(); }); await look('5map');
+for (const [n, k] of [['6flatiron', 'flatiron'], ['7dakota', 'a121centralparkwest'], ['8union', 'unitedNations']]) { await ev(k => { RP.Map.choose(RP.Atlas.places.find(o => o.key === k), true, 1.6); RP.Map.drawNow(); }, k); await wait(500); await look(n); }
+await ev(() => { document.getElementById('mapWay').click(); for (let i = 0; i < 3; i++) RP.Gps.find(0, 0, 1, 1, true); RP.Map.drawNow(); }); await wait(200); await look('9way');
+await ev(() => { let q = null; for (let x = 1500; x < 1700 && !(q && q.use); x += 9) q = RP.Atlas.at(x, 2900); RP.Map.choose(q, true, 2.4); RP.Map.drawNow(); }); await look('10house');
+await ev(() => { const f = document.getElementById('mapFind'); f.value = 'broadway'; f.dispatchEvent(new Event('input')); }); await wait(200); await look('11find'); await ev(() => { const f = document.getElementById('mapFind'); f.value = ''; f.dispatchEvent(new Event('input')); document.getElementById('mapBack').click(); __RP__.step(1); RP.Game.pause(false); __RP__.sim(5); });
+await ev(() => { RP.Phone.text('odell', RP.t('The kettle is on. That is all. That is the message.')); RP.Phone.open(null); __RP__.step(2); }); await look('12phone'); for (const a of ['people', 'jobs', 'news', 'bank', 'gear', 'mail']) { await ev(a => { RP.Phone.close(); RP.Phone.open(a); __RP__.step(2); }, a); await look('13' + a); } await ev(() => { RP.Phone.close(); __RP__.sim(30); });
+await ev(() => { RP.Run.start('lunch-rush', 0); __RP__.sim(12); }); await wait(300); await look('14card'); await ev(() => __RP__.sim(400)); await look('15job'); await ev(() => RP.Game.pause(true)); await look('16pause');

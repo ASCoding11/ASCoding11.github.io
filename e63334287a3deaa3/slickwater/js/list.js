@@ -71,7 +71,8 @@
       city/parks/through
       city/parks/piers
       city/parks/eastriver
-      city/parks/hills`,
+      city/parks/hills
+      city/parks/upper`,
 
     landmarks: `
       city/landmarks
@@ -86,6 +87,7 @@
       city/landmarks/midwest3
       city/landmarks/midwest4
       city/landmarks/midwest5
+      city/landmarks/midwest6
       city/landmarks/plaza
       city/landmarks/roofs
       city/screens-map
@@ -118,15 +120,21 @@
       city/landmarks/chelsealofts
       city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
+      city/landmarks/sohofronts
+      city/landmarks/chelsea-soho
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
       city/landmarks/villagesown
+      city/landmarks/villagesleftdata
+      city/landmarks/villagesleft
       city/landmarks/chelsea-own
+      city/landmarks/villagesmarks
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
       city/landmarks/downtownrows
+      city/landmarks/sohorows
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
       city/landmarks/bridgefoot
@@ -213,6 +221,8 @@
       rooms/records
       rooms/law
       rooms/tailor
+      rooms/bodyshop
+      rooms/hardware
       es/rooms`,
 
     yards: `
@@ -231,10 +241,12 @@
       sets/ships
       sets/marina
       sets/landings
+      sets/westpads
       sets/under
       sets/wedding
       city/yards
       city/rooftops
+      city/riverside
       city/edges
       city/play
       es/yards`,
@@ -266,9 +278,12 @@
       story/lines/sights
       story/lines/bounties
       story/lines/favours
+      story/lines/strangers
       story/kit
       story/points
       story/tower
+      story/tram
+      story/cctv
       story/m01
       story/m02
       story/m03
@@ -293,6 +308,7 @@
       story/sights
       story/bounties
       story/favours
+      story/strangers
       story/street
       story/recap
       es/story`,
@@ -309,6 +325,7 @@
       menu
       locker
       mycars
+      roofads
       credits
       here
       hints

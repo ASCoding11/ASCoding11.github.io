@@ -6,7 +6,6 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk, G = RP.G;
-  if (RP.Chars && RP.Chars.KINDS) { RP.Chars.KINDS.finch = ['nym11']; RP.Chars.KINDS.cyril = ['nym02']; }
   function on(p, f, r) { return K.spot('', p, f, r == null ? 4.4 : r); }
   function at(p, f) { var c = K.curb(p); return { x: c.x + Math.sin(c.yaw) * f, y: c.y, z: c.z + Math.cos(c.yaw) * f, yaw: c.yaw }; }
   function start(mm) { T.set('her', K.who() === 'mara'); mm.told = false; }
@@ -18,6 +17,7 @@
     m.wait = 9; m.pace = pace; if (!RP.AI.stepCivs || !RP.W || !RP.W.path) { var dx = g.x - m.pos.x, dz = g.z - m.pos.z, l = Math.hypot(dx, dz) || 1, s = Math.min(l, pace * dt); m.pos.x += dx / l * s; m.pos.z += dz / l * s; return; }
     if ((mm.hop = (mm.hop || 0) - dt) > 0) return; mm.hop = 0.5; var P = RP.W.path(m.pos.x, m.pos.z, g.x, g.z, 2500, m.pos.y); m.path = P && P.length > 1 ? P : [{ x: g.x, z: g.z }]; m.pathI = P && P.length > 1 && !P.snapped ? 1 : 0; m.stuckT = 0;
   }
+  K.way = way; K.go = step;                                                    // (js/story/strangers.js uses both)
   // the last step of all three: Marlow on her bench, not meeting anybody
   function bench(p, enter) {
     return { id: 'end', sights: false, text: '', at: null, enter: function (mm) { K.meter(null); K.lock(true); seat(mm, p); var c = K.curb(p), m = K.meet(mm, 'marlow', on(p, 2, 6), 2.1, c.yaw + Math.PI / 2); if (m && m.actor && m.actor.playFull) m.actor.playFull('sitIdle', { loop: true, hold: true }); if (enter) enter(mm); K.say(mm, 'end', { do: SAY, then: function () { mm.over = true; } }); },

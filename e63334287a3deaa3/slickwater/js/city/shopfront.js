@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 10;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 12;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -166,12 +166,12 @@
     var low = RP.R.qname === 'low', N = low ? 1024 : 2048, t = new T.DataArrayTexture(null, N, N, 6); t.format = T.RedFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, RP.R.aniso || 1); t.unpackAlignment = 1; t.source.dataReady = false; t.needsUpdate = true;
     var r = RP.R.renderer, gl = r.getContext(), c = null, x, h = N / 8, S8 = [0, 1, 2, 3, 4, 5, 6, 7];
     function up(i, k, o, h) { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, k * h, i, N, h, 1, gl.RED, gl.UNSIGNED_BYTE, o); r.state.unbindTexture(); }
-    function rest() { return new Promise(function (ok) { setTimeout(ok, 0); }); }
+    var t0 = 0; function rest() { if (performance.now() - t0 < 6) return null; return new Promise(function (ok) { setTimeout(function () { t0 = performance.now(); ok(); }, 0); }); }   // (a wait costs a frame: only after 6 ms of work)
     function slow(i, B) { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = URL.createObjectURL(B); }).then(function (im) {   // (a browser that can't cut pictures up in the background)
       if (!c) { c = document.createElement('canvas'); c.width = N; c.height = h; x = c.getContext('2d', { willReadFrequently: true }); }
       return S8.reduce(function (p, k) { return p.then(function () { x.drawImage(im, 0, k * h, N, h, 0, 0, N, h); var d = x.getImageData(0, 0, N, h).data, b = new Uint8Array(N * h), j; for (j = 0; j < b.length; j++) b[j] = d[j * 4]; up(i, k, b, h); return rest(); }); }, Promise.resolve()).then(function () { URL.revokeObjectURL(im.src); }); }); }
     r.initTexture(t); var one = function (i) { return fetch('assets/tex/signs' + i + (low ? '.low' : '') + '.webp?v=' + VERSION).then(function (q) { if (!q.ok) throw new Error('signs' + i); return q.blob(); }).then(function (B) {   // decoded in the background, a quarter at a time (every wait costs a frame, so as few as will do)
-      var q = N / 4; return Promise.all([0, 1, 2, 3].map(function (k) { return createImageBitmap(B, 0, k * q, N, q, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); })).then(function (M) { return M.reduce(function (p, m, k) { return p.then(function () { up(i, k, m, q); m.close(); return k < 3 ? rest() : null; }); }, Promise.resolve()); }).catch(function () { return slow(i, B); });
+      var q = N / 4; return Promise.all([0, 1, 2, 3].map(function (k) { return createImageBitmap(B, 0, k * q, N, q, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); })).then(function (M) { t0 = performance.now(); return M.reduce(function (p, m, k) { return p.then(function () { up(i, k, m, q); m.close(); return k < 3 ? rest() : null; }); }, Promise.resolve()); }).catch(function () { return slow(i, B); });
     }); };
     return function (i) { return one(i).then(function () { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); U.tSigns.value = t; }); };   // (a sheet that isn't there yet is empty: plain boards)
   }
@@ -184,15 +184,19 @@
   };
 
   // SoHo's iron fronts are built by hand (V.IRON, villages.js) and their plain buildings left out of the tiles, but which shops they have is in shops.bin all the
-  // same. Each becomes a front of its tile again, without walls (wall: -1) and with `iron`: { n bays, e: the width of the end piers, d: which bays have doors, c: its paint }.
+  // same. Each becomes a front of its tile again, without walls (wall: -1) and with `iron`: { n bays, e: the width of the end piers, d: which bays have doors, c: its paint,
+  // gap: [[from, to], …] in metres from a: a real entrance, where no pane, sign, awning or table comes }.
   var irons = null;
   function hand(t, D) {
     var V = RP.Villages; if (!V || !V.IRON) return;
-    if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g || 5, e: o.e || 0.42 }); }); }
+    if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g || 5, e: o.e || 0.42, gap: o.gap }); });
+      // two lists may have the same house (landmarks.js keeps the first of them): the same front counts once
+      var seen = {}; irons = irons.filter(function (h) { var x = (h.x + h.x1) / 2, z = (h.z + h.z1) / 2, i, j, q; for (i = -1; i < 2; i++) for (j = -1; j < 2; j++) if ((q = seen[(Math.round(x) + i) + ',' + (Math.round(z) + j)]) && Math.hypot(q[0] - x, q[1] - z) < 1) return false; seen[Math.round(x) + ',' + Math.round(z)] = [x, z]; return true; });
+    }
     irons.forEach(function (h) {
       var mx = (h.x + h.x1) / 2 - t.x0 - 128, mz = (h.z + h.z1) / 2 - t.z0 - 128, L = Math.hypot(h.x1 - h.x, h.z1 - h.z), f = null, best = 3; if (Math.abs(mx) > 200 || Math.abs(mz) > 200) return;
       D.f.forEach(function (q) { var d = Math.hypot(q.x - mx, q.z - mz) + Math.abs(q.L - L) * 0.5; if (d < best) { best = d; f = q; } }); if (!f) return;
-      var dx = (h.x1 - h.x) / L, dz = (h.z1 - h.z) / L; t.fronts.push({ x: h.x - t.x0 - 128, z: h.z - t.z0 - 128, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: h.g, H: h.H, b: -1, si: 2, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: [], id: f.id, wall: -1, n: 0, iron: { n: h.n, e: h.e, d: h.d, c: h.c } });
+      var dx = (h.x1 - h.x) / L, dz = (h.z1 - h.z) / L; t.fronts.push({ x: h.x - t.x0 - 128, z: h.z - t.z0 - 128, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: h.g, H: h.H, b: -1, si: 2, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: [], id: f.id, wall: -1, n: 0, iron: { n: h.n, e: h.e, d: h.d, c: h.c, gap: h.gap } });
     });
   }
 

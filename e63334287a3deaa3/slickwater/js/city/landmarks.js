@@ -47,13 +47,13 @@
     wall: '#c4baa7', sp: '#6d6c69', mu: '#8b8c8c', gl: '#ffffff', glow: 1, tiny: 0 };
   // A style belongs to the file it stands in: a name that another file uses already is kept beside it, seen by this file's landmarks (and by those of the
   // files that share its first word: chelsea, chelsea-mile). So nobody repaints anybody else's buildings; the same name twice in one file is a mistake (made from itself, S('a', { ... }, 'a'), it is a change)
-  var rows = [], KIN = {}, OWN = {}; L.STYLES = 65536; L.twice = [];
+  var rows = [], KIN = {}, OWN = {}; L.STYLES = 65536; L.same = [];
   function here() { var c = document.currentScript; return c ? c.src.replace(/[?#].*$/, '').replace(/^.*\//, '').replace(/\.js$/, '') : ''; }
   function kin(f) { return f.replace(/-.*$/, '').replace(/(kit|data|s|\d)+$/, ''); }
   function scope(f) { if (!f) return L.S; var m = kin(f); return OWN[f] || (OWN[f] = Object.create(KIN[m] || (KIN[m] = Object.create(L.S)))); }
   L.style = function (name, o, from) {
     var f = here(), W = scope(f), was = W[name], s = { file: f }, b = from ? W[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k];
-    if (was && (!f || was.file === f)) { if (from !== name) { L.twice.push(name); console.warn('landmarks: ' + (f || 'one file') + ' has two styles called ' + name); } s.i = was.i; rows[s.i] = s; } else { s.i = rows.length; rows.push(s); }
+    if (was && (!f || was.file === f)) { if (from !== name) { L.same.push(name); console.warn('landmarks: ' + (f || 'one file') + ' has two styles called ' + name); } s.i = was.i; rows[s.i] = s; } else { s.i = rows.length; rows.push(s); }
     if (!f || !L.S[name] || L.S[name].file === f) L.S[name] = s; else { W[name] = s; if (kin(L.S[name].file) !== kin(f) && !Object.prototype.hasOwnProperty.call(KIN[kin(f)], name)) KIN[kin(f)][name] = s; }
     return name;
   };
