@@ -154,6 +154,7 @@
       city/landmarks/walls`,
 
     sound: `
+      unpack
       audio
       citysound
       placesound
