@@ -33,8 +33,9 @@
 <script src="/e63334287a3deaa3/tabs.js?v=20261217c" defer></script> <!-- the bar of tabs (layout.js opens the game types with it) -->
 <script src="/e63334287a3deaa3/favorites.js" defer></script> <!-- the stars on the games and the Favorites tab (before layout.js, which runs the tabs) -->
 <script src="/e63334287a3deaa3/newest.js" defer></script> <!-- the New tab: the ten newest games, from What's new (newest.js) -->
-<script src="/e63334287a3deaa3/layout.js?v=20261217c" defer></script>
-<script src="/e63334287a3deaa3/gamesearch.js?v=20261217c" defer></script>
+<script src="/e63334287a3deaa3/layout.js?v=20261223a" defer></script>
+<script src="/gamefind.js?v=20261223a" defer></script> <!-- finds games from what's typed: typos, joined words, words that mean the same (for gamesearch.js) -->
+<script src="/e63334287a3deaa3/gamesearch.js?v=20261223a" defer></script> <!-- the game search and the All tab -->
 <script src="/e63334287a3deaa3/school.js" defer></script>
 </head>
 <body>
@@ -58,23 +59,27 @@
   </header>
   <section aria-label="Games" class="br-games">
     <!-- Card styles live in games.css, linked here (not in <head>) so the home page's reveal(), which copies this section, gets them too. -->
-    <link rel="stylesheet" href="/e63334287a3deaa3/games.css?v=20261217b">
+    <link rel="stylesheet" href="/e63334287a3deaa3/games.css?v=20261223a">
     <!-- The game types as tabs, most played type first (see README: play-time order): one section shows at a time.
          layout.js switches them with tabs.js (the bar shared with the phone and Daily Puzzles pages): it slides the
          bubble to the picked one, fills in each tab's count, remembers the pick between visits (localStorage br:tab)
          and opens the tab a link names (#tab=puzzles); while the game search has text in it every section shows.
          Favorites comes first: favorites.js fills its section with the games starred on their cards, and layout.js
-         opens it first whenever there are any. New comes next: newest.js fills it with the ten newest games. -->
-    <nav class="gs-nav" aria-label="Game types" role="tablist" style="--gs-n:10">
+         opens it first whenever there are any. New comes next: newest.js fills it with the ten newest games. Then All:
+         gamesearch.js fills it with every game, A to Z. -->
+    <nav class="gs-nav" aria-label="Game types" role="tablist" style="--gs-n:13">
       <span class="gs-bub" aria-hidden="true"></span>
       <button type="button" role="tab" class="gs-nb gs-favs" data-go="gs-favs" data-tone="b" aria-controls="gs-favs-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b>Favorites</b><small>0</small></button>
       <button type="button" role="tab" class="gs-nb gs-new" data-go="gs-new" data-tone="a" aria-controls="gs-new-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg><b>New</b><small>0</small></button>
+      <button type="button" role="tab" class="gs-nb gs-all" data-go="gs-all" data-tone="i" aria-controls="gs-all-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>All</b><small>0</small></button>
       <button type="button" role="tab" class="gs-nb gs-cars" data-go="gs-cars" aria-controls="gs-cars-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/></svg><b>Cars</b><small>6</small></button>
       <button type="button" role="tab" class="gs-nb gs-shooters" data-go="gs-shooters" aria-controls="gs-shooters-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/></svg><b>Shooters</b><small>6</small></button>
       <button type="button" role="tab" class="gs-nb gs-parkour" data-go="gs-parkour" aria-controls="gs-parkour-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/></svg><b>Parkour</b><small>7</small></button>
-      <button type="button" role="tab" class="gs-nb gs-partygames" data-go="gs-partygames" aria-controls="gs-partygames-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 13.6c2.9-.3 5.2 1.7 5.2 4.6"/></svg><b>Party</b><small>6</small></button>
+      <button type="button" role="tab" class="gs-nb gs-partygames" data-go="gs-partygames" aria-controls="gs-partygames-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 13.6c2.9-.3 5.2 1.7 5.2 4.6"/></svg><b>Party</b><small>5</small></button>
       <button type="button" role="tab" class="gs-nb gs-puzzles" data-go="gs-puzzles" aria-controls="gs-puzzles-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h3V8a2 2 0 1 1 4 0v3h3v3a2 2 0 1 0 0 4v2H6v-3a2 2 0 1 0 0-4z"/></svg><b>Puzzles</b><small>15</small></button>
-      <button type="button" role="tab" class="gs-nb gs-arcade" data-go="gs-arcade" aria-controls="gs-arcade-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/></svg><b>Arcade</b><small>16</small></button>
+      <button type="button" role="tab" class="gs-nb gs-sports" data-go="gs-sports" aria-controls="gs-sports-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M5.8 5.5c3.4 3.6 3.4 9.4 0 13M18.2 5.5c-3.4 3.6-3.4 9.4 0 13"/></svg><b>Sports</b><small>8</small></button>
+      <button type="button" role="tab" class="gs-nb gs-fighting" data-go="gs-fighting" aria-controls="gs-fighting-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l10.5 10.5M20 4L9.5 14.5"/><path d="M4 4h3.2M4 4v3.2M20 4h-3.2M20 4v3.2"/><path d="M12.8 17.2l4.4-4.4M11.2 17.2l-4.4-4.4"/><path d="M15.6 15.6L20 20M8.4 15.6L4 20"/></svg><b>Fighting</b><small>5</small></button>
+      <button type="button" role="tab" class="gs-nb gs-arcade" data-go="gs-arcade" aria-controls="gs-arcade-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/></svg><b>Arcade</b><small>6</small></button>
       <button type="button" role="tab" class="gs-nb gs-horror" data-go="gs-horror" aria-controls="gs-horror-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.4-1.7-2.3 1.7-2.3-1.7-2.3 1.7-2.3-1.7z"/><circle cx="9.5" cy="10.5" r=".9"/><circle cx="14.5" cy="10.5" r=".9"/></svg><b>Horror</b><small>3</small></button>
       <button type="button" role="tab" class="gs-nb gs-archive" data-go="gs-archive" data-tone="i" aria-controls="gs-archive-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4.5" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><path d="M10 12.5h4"/></svg><b>Archive</b><small>0</small></button>
     </nav>
@@ -93,6 +98,16 @@
         <span class="gs-n">10 games</span>
       </div>
       <div class="gc-grid"></div>
+    </section>
+    <!-- All: every game A to Z in small tiles, with buttons to narrow them down by how they're played. gamesearch.js fills
+         [data-allgames] from the cards in the other sections, so a new game shows up here by itself. -->
+    <section class="gs gs-all is-off" id="gs-all-sec" role="tabpanel" aria-labelledby="gs-all">
+      <div class="gs-head">
+        <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span>
+        <div class="gs-tt"><h2 id="gs-all">All games</h2><p>Every ASCoding game, A to Z. Pick how you want to play.</p></div>
+        <span class="gs-n"></span>
+      </div>
+      <div data-allgames></div>
     </section>
 
     <section class="gs gs-cars" id="gs-cars-sec" role="tabpanel" aria-labelledby="gs-cars">
@@ -700,7 +715,7 @@
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 13.6c2.9-.3 5.2 1.7 5.2 4.6"/></svg></span>
         <div class="gs-tt"><h2 id="gs-partygames">Party games</h2><p>Hide, bluff, draw and shout out answers with a room of friends.</p></div>
-        <span class="gs-n">6 games</span>
+        <span class="gs-n">5 games</span>
       </div>
       <div class="gc-grid">
       <article class="project gc wide pw">
@@ -822,34 +837,6 @@
           </details>
           <div class="actions">
             <a class="btn primary" href="/e63334287a3deaa3/puffer-party/" data-invite="pf">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/putterby/" aria-label="Open Putt Putt" tabindex="-1">
-          <img src="/e63334287a3deaa3/putterby/preview.jpg" srcset="/e63334287a3deaa3/putterby/preview-640.webp 640w, /e63334287a3deaa3/putterby/preview-1280.webp 1280w, /e63334287a3deaa3/putterby/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Putt Putt in play: a mini golf hole of green felt in a toy-town garden, with teal and cream rails, stone sides, a toadstool bumper with a yellow rubber ring, a pond with a duck and lily pads, and a sand bunker before the flag. Striped beach huts, palm trees and four wooden peg people stand beside it. Golf balls from three other players have name tags, and an aiming arrow points from the player's striped ball, with the power bar filling at the bottom." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre">Mini golf</span>
-          <span class="gc-cover" aria-hidden="true">Putt Putt</span>
-        </a>
-        <div class="body">
-          <h3>Putt Putt</h3>
-          <p class="gc-blurb">Nine holes of loops, ramps, gates and ponds. Lowest card wins.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 8</li><li>Daily hole</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Putt Putt"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">A toy-town mini golf course in 3D. Drag back from your ball and let go to putt: the ball rolls, banks off rails, climbs ramps, flies off ledges, goes round loops and drops into the cup only if it's slow enough. Water and going out of bounds cost a stroke.</p>
-              <ul class="feats">
-                <li>Nine holes, par 27: ramps, a shelf drop, an island jump, two loops, sliding gates, a spinner, bumpers, sand and ponds</li>
-                <li>Online rooms for up to 8: everyone plays the same hole at the same time and sees the others' balls; Quick match, or a room code and an invite link</li>
-                <li>A scorecard with par for every hole, birdies in green and bogeys in red</li>
-                <li>A daily hole, the same for everyone that day: your first finish counts, and playing on days in a row builds a streak</li>
-              </ul>
-              <p class="note">Plays with a mouse or by touch on a phone.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/putterby/" data-invite="qg">▶ Play</a>
           </div>
         </div>
       </article>
@@ -1039,285 +1026,13 @@
         <button type="button" class="gs-ask-btn" data-feedback-open="Puzzles: ">Tell us <span aria-hidden="true">↑</span></button>
       </aside>
     </section>
-    <section class="gs gs-arcade is-off" id="gs-arcade-sec" role="tabpanel" aria-labelledby="gs-arcade">
+    <section class="gs gs-sports is-off" id="gs-sports-sec" role="tabpanel" aria-labelledby="gs-sports">
       <div class="gs-head">
-        <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/></svg></span>
-        <div class="gs-tt"><h2 id="gs-arcade">Arcade</h2><p>Quick games with a joystick feel: snakes, sword duels, a rhythm runner, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey, beach volleyball, eight-on-eight football, eleven-a-side soccer, three-on-three basketball, a platform fighter and full-length golf on three wild courses.</p></div>
-        <span class="gs-n">16 games</span>
+        <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M5.8 5.5c3.4 3.6 3.4 9.4 0 13M18.2 5.5c-3.4 3.6-3.4 9.4 0 13"/></svg></span>
+        <div class="gs-tt"><h2 id="gs-sports">Sports</h2><p>Basketball, soccer, football, volleyball, air hockey and golf, big and mini.</p></div>
+        <span class="gs-n">8 games</span>
       </div>
       <div class="gc-grid">
-      <article class="project gc wide pw">
-        <a class="shot" href="/e63334287a3deaa3/coil/" aria-label="Open Slither Snake" tabindex="-1">
-          <img src="/e63334287a3deaa3/coil/preview.jpg" srcset="/e63334287a3deaa3/coil/preview-640.webp 640w, /e63334287a3deaa3/coil/preview-1280.webp 1280w, /e63334287a3deaa3/coil/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Slither Snake in play: a glowing mint snake boosts diagonally across a dark hexagon-tiled arena scattered with coloured pellets, a striped green snake curls nearby, and the leaderboard, length counter and round minimap sit in the corners." width="1920" height="1200" loading="lazy" style="object-position:50% 45%">
-          <span class="gc-genre">Arcade</span>
-          <span class="gc-cover" aria-hidden="true">Slither Snake</span>
-        </a>
-        <div class="body">
-          <h3>Slither Snake</h3>
-          <p class="gc-blurb">Grow your snake and cut off the bigger ones.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 10</li><li>Bots</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Slither Snake"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">An online snake arena. Eat glowing pellets to grow, boost to slip in front of other snakes, and when they run into your body their whole length spills out as food for you. Stay inside the red ring.</p>
-              <ul class="feats">
-                <li>Online arenas for up to 10 players: Quick match drops you into the busiest public arena, or pick a room code and send friends the invite link</li>
-                <li>Bots fill every online arena up to 12 snakes, run by whoever has been in the room longest</li>
-                <li>Hold click or Space to boost; boosting burns length and leaves a trail of food behind you</li>
-                <li>A live leaderboard, kill feed, minimap and a personal best saved in your browser</li>
-                <li>14 skins, from Candy Cane to Spectrum</li>
-                <li>Practice against 12 to 20 bots on Easy, Normal or Hard; Hard bots try to cut you off</li>
-              </ul>
-              <p class="note">Steer with the mouse, keyboard or a finger. Press Quick match, play in a room with friends, or practice against bots.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/coil/" data-invite="cl">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc wide">
-        <a class="shot" href="/e63334287a3deaa3/lunge-line/" aria-label="Open Lokop" tabindex="-1">
-          <img src="/e63334287a3deaa3/lunge-line/preview.jpg" srcset="/e63334287a3deaa3/lunge-line/preview-640.webp 640w, /e63334287a3deaa3/lunge-line/preview-1280.webp 1280w, /e63334287a3deaa3/lunge-line/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Lokop in chunky pixel art at the Lantern Market by night: a flat teal pixel fencer lunges at a rose one on a rooftop, teal and rose paint pooled on the floor and dripping from the stalls, lantern strings in the dark sky, and a row of blocks at the top showing the stages of the line." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre">Sword duel</span>
-          <span class="gc-cover" aria-hidden="true">Lokop</span>
-        </a>
-        <div class="body">
-          <h3>Lokop</h3>
-          <p class="gc-blurb">Pixel sword duels. Win, run, and drop into the pit.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 1v1</li><li>Bots</li><li>Local 2P</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Lokop"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">An 8-bit sword tug-of-war. Two fencers start in the middle of a line of long stages that the camera scrolls along; one touch of the blade wins the duel and bursts the loser into paint, and only the winner may run toward their own end while the loser comes straight back in front of them. Reach the pit at the end and jump in to win.</p>
-              <ul class="feats">
-                <li>Three sword heights: match theirs to block, move across their blade to knock it out of their hand, or switch into a thrust at the last moment for a parry</li>
-                <li>Lunges, rolls under high guards, a deep crouch under a blade, a sliding kick that knocks them flat, hanging from ledges and pulling yourself up, and sword throws from a raised guard</li>
-                <li>No sword? Punch, kick or dive kick them down, then finish them, and pick up any sword lying around</li>
-                <li>Calm, readable movement, and you face whichever way you press; Turbo makes it fast</li>
-                <li>Four arenas whose stages are each about four screens long, to roam back and forth with a camera that follows: raised sections, walkways, steps, low tunnels and gaps at the Lantern Market, the Old Aqueduct, the Dune Observatory and the Signal Yard</li>
-                <li>Online 1v1 with rollback netcode, Quick match or a room with friends; anyone else in the room watches, and the winner stays on</li>
-                <li>Practice on your own with a move list and a dummy, Vs bot on Easy, Normal, Hard or Expert, two players on one keyboard, and a knockout tournament for 3 to 8</li>
-                <li>Match variants: low gravity, turbo, bouncing throws, no throwing, 3 (the default), 5 or 7 stages, each stage with its own look</li>
-                <li>Chip music that builds as a duel gets close and changes when someone has a clear run</li>
-              </ul>
-              <p class="note">Plays with a keyboard (two players can share one), gamepads, or touch controls on a phone. Press Vs bot, Quick match, or play in a room with friends.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/lunge-line/" data-invite="gd">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/kerfuffle/" aria-label="Open Smash Dudes" tabindex="-1">
-          <img src="/e63334287a3deaa3/kerfuffle/preview.jpg" srcset="/e63334287a3deaa3/kerfuffle/preview-640.webp 640w, /e63334287a3deaa3/kerfuffle/preview-1280.webp 1280w, /e63334287a3deaa3/kerfuffle/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Smash Dudes in play on Sky Citadel, a grassy island floating among clouds and far-off sky towers. A red fighter with spiky orange hair flies backwards off the edge, knocked out by a purple-robed mage swinging a glowing staff, while a grey stone giant hurls a boulder from the other side. Along the bottom, each fighter's damage percent and lives." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c2472f;color:#fff;font-weight:700">New</b>Platform fighter</span>
-          <span class="gc-cover" aria-hidden="true">Smash Dudes</span>
-        </a>
-        <div class="body">
-          <h3>Smash Dudes</h3>
-          <p class="gc-blurb">Knock your friends off the stage with powers, smashes and Supers. The more damage you take, the further you fly.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 4</li><li>Bots</li><li>Local 2P</li><li style="color:color-mix(in srgb,#c2472f 70%,var(--ink));background:color-mix(in srgb,#c2472f 13%,var(--panel));border-color:color-mix(in srgb,#c2472f 42%,transparent)">New · Platform fighter</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Smash Dudes"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">A platform fighter for up to four. Nobody has a health bar: every hit adds to your damage, and the more damage you have the further the next hit launches you, until someone sends you off the side of the screen. Pick one of eight fighters, each with quick hits up close, a long-range attack, a dash attack, charged smashes, their own special powers and a Super, and fight on six stages.</p>
-              <ul class="feats">
-                <li>Eight fighters: Blaze throws fire, Granite is living stone, Zephyr rides the wind, Fang counters from the shadows, Lumen fights from far off with light, Sprocket has gadgets and a wrench, Volt drops a coil that zaps for him, and Rime freezes people solid</li>
-                <li>Quick attacks for every direction on the ground and in the air, a dash attack, smash attacks on their own button that you charge by holding, grabs and throws, and four specials each</li>
-                <li>A Super bar that fills as you fight: each fighter's Super is a big finishing move, like a thunderstorm, a blizzard or an earthquake</li>
-                <li>Parry by shielding just as a hit lands, plus rolls, dodges and grabbing the corner of the stage to climb back up</li>
-                <li>Six stages: Sky Citadel, Neon Harbor, Magma Forge with lava geysers, Frost Peaks with a rope bridge, Jungle Ruins with a rising platform, and Orbital Station with low gravity</li>
-                <li>Fight 1 to 3 computer players on Easy, Normal or Hard, share a keyboard with a friend, or play online in a room or a Quick match</li>
-                <li>Online wins, knockouts and your most knockouts in one match on the Leaderboards</li>
-</ul>
-              <p class="note">Keyboard (the keys can be changed, and two players can share one), gamepads, or a stick and six buttons on a phone.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/kerfuffle/" data-invite="kf">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/beatvault/" aria-label="Open Geometry Run" tabindex="-1">
-          <img src="/e63334287a3deaa3/beatvault/preview.jpg" srcset="/e63334287a3deaa3/beatvault/preview-640.webp 640w, /e63334287a3deaa3/beatvault/preview-1280.webp 1280w, /e63334287a3deaa3/beatvault/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Geometry Run in play on a black disco stage: a glowing white square with a cyan edge and a trail of fading outlines hops over a red-orange spiky spark on a dance floor of dark tiles lit by a bright cyan line, with a skyline of equaliser bars, a grid running to the horizon and a row of stage lamps above. Along the top, the attempt count and percent in pixel letters, a progress bar, and a pause button." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Rhythm</span>
-          <span class="gc-cover" aria-hidden="true">Geometry Run</span>
-        </a>
-        <div class="body">
-          <h3>Geometry Run</h3>
-          <p class="gc-blurb">One button, and every jump lands on the beat.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Rhythm</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Geometry Run"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">A one-button rhythm runner on a neon disco stage (formerly Beatvault). A glowing square runs on its own through six stages, each built on its own song: hop, float, flip and zigzag on the beat, and if you touch a spark you're straight back at the start. Grab the three gold discs hidden off the safe path and reach the exit at the end.</p>
-              <ul class="feats">
-                <li>Six levels from easy to hard, each with its own song made in the browser and laid out on its beat</li>
-                <li>Five forms to switch between (Hop, Float, Flip, Zigzag and Pogo), plus gravity, speed and size gates, bounce pads and rings</li>
-                <li>Practice mode with checkpoints, and a level editor: build on the beat grid, clear it once, then share it as a code</li>
-                <li>Levels cleared and gold discs on the Leaderboards</li>
-              </ul>
-              <p class="note">Keyboard (rebindable keys), mouse, or tap anywhere on a phone. Best sideways on a phone.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/beatvault/">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/halfsky/" aria-label="Open Halfsky" tabindex="-1">
-          <img src="/e63334287a3deaa3/halfsky/preview.jpg" srcset="/e63334287a3deaa3/halfsky/preview-640.webp 640w, /e63334287a3deaa3/halfsky/preview-1280.webp 1280w, /e63334287a3deaa3/halfsky/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Halfsky in play: the screen is split along a glowing horizon. Below, a golden sun ball rolls along the floor of a warm daytime lane toward a dark block; above, upside down in a starry night lane, a pale moon ball jumps away from its ceiling between two pink crystals. Along the top, the level name, percent, attempt count and a progress bar." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre">Runner</span>
-          <span class="gc-cover" aria-hidden="true">Halfsky</span>
-        </a>
-        <div class="body">
-          <h3>Halfsky</h3>
-          <p class="gc-blurb">Steer two runners at once: the sun below, the moon above.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>Endless</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Halfsky"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">A two-handed auto-runner. The screen is split at the horizon: a sun rolls along the floor of the day, and a moon rolls upside down along the roof of the night. They run together and each has its own jump button, so you jump over crystals, gaps and blocks in both lanes at once. If either one crashes, you both start again.</p>
-              <ul class="feats">
-                <li>Six levels from easy to hard, each with its own sky and music made in the browser</li>
-                <li>Crystals, gaps, blocks to land on, launch pads, and hanging crystals you must not jump into</li>
-                <li>Practice mode with checkpoints, and an Endless run that keeps getting faster</li>
-                <li>Levels cleared and your longest Endless run on the Leaderboards</li>
-              </ul>
-              <p class="note">Keyboard (rebindable keys: W and S, or the arrow keys), mouse, or tap the top or bottom half on a phone. Best sideways on a phone.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/halfsky/">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/lanternhold/" aria-label="Open Tower Defense" tabindex="-1">
-          <img src="/e63334287a3deaa3/lanternhold/preview.jpg" srcset="/e63334287a3deaa3/lanternhold/preview-640.webp 640w, /e63334287a3deaa3/lanternhold/preview-1280.webp 1280w, /e63334287a3deaa3/lanternhold/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Tower Defense in play: a green island in a bright blue sea, seen from above at an angle, with two cobbled roads coming out of glowing purple stone gates on the left and meeting on the way to a lantern on the right. Wooden crossbow towers, barrel mortars, frosty bells, copper coils and golden sun lenses line the roads while a crowned purple boss, armoured beetles, green slimes and pink moths come in past pine trees and a lily pond, with the tower buttons along the bottom." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Tower defense</span>
-          <span class="gc-cover" aria-hidden="true">Tower Defense</span>
-        </a>
-        <div class="body">
-          <h3>Tower Defense</h3>
-          <p class="gc-blurb">Build towers together and keep the lantern lit.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online co-op · up to 4</li><li>Solo</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Tower defense</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Tower Defense"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">A co-op tower defense game on a little floating island. The Gloom walks the road to your lantern, and every one that gets there dims it. Build towers on the grass, upgrade them, pick what they aim at, and sell them when the plan changes. Hold 30 waves to win, then keep going in endless mode.</p>
-              <ul class="feats">
-                <li>Online rooms for 1 to 4 players with an invite link: the team's gold is split evenly, everyone builds with their own share, and you can give gold to a teammate</li>
-                <li>Three maps (one long road, two roads that meet, and a spiral) and three difficulties</li>
-                <li>Six towers, each with two upgrades: bolts, lobbed blasts, a slowing bell, chain lightning, an anti-air lance and an armour-piercing beam</li>
-                <li>Seven kinds of Gloom, including fast ones, armoured ones, flyers, ones that split and healers, and a boss every tenth wave</li>
-                <li>The next wave is shown before it comes; send it early for bonus gold, or speed the game up to 3×</li>
-                <li>Your best wave goes on the Leaderboards</li>
-              </ul>
-              <p class="note">Mouse and keyboard (1 to 6 picks a tower, Space sends the wave), or touch on a phone: tap a tower, tap a tile, tap again to build. Works either way up.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/lanternhold/" data-invite="lh">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/bunkfall/" aria-label="Open Bed Battles" tabindex="-1">
-          <img src="/e63334287a3deaa3/bunkfall/preview.jpg" srcset="/e63334287a3deaa3/bunkfall/preview-640.webp 640w, /e63334287a3deaa3/bunkfall/preview-1280.webp 1280w, /e63334287a3deaa3/bunkfall/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Bed Battles in play, first person, on a grassy block island under a bright blue sky with square white clouds. Two blocky sleepers come at you: one in teal dotted pajamas and a teal nightcap holding a feather pillow, one in marigold pajamas and steel armour with a moonstone blade. On the right is a wooden bed with a red-striped quilt behind a steel pixel sword, with walls of brick and planks, trees and more islands behind. The four teams' beds and the clock are at the top, and health and a hotbar of pixel-art items are at the bottom." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Team battle</span>
-          <span class="gc-cover" aria-hidden="true">Bed Battles</span>
-        </a>
-        <div class="body">
-          <h3>Bed Battles</h3>
-          <p class="gc-blurb">Guard your bed, break theirs, and don't fall into the clouds.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 8</li><li>Bots</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Team battle</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Bed Battles"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">Four pajama crews, four floating islands, four beds. While your bed stands you wake up at home every time you're knocked out; once it's broken, the next knockout is final. Collect copper and silver at your forge and moonstone on the middle islands, shop at your stall, bridge across the sky block by block, and break the other beds. Last team standing wins.</p>
-              <ul class="feats">
-                <li>Solos (4 teams of 1) or Duos (4 teams of 2), against bots at Easy, Normal or Hard</li>
-                <li>Online rooms for up to 8 with an invite link; empty spots can be filled with bots</li>
-                <li>Build with felt, planks, clay bricks and basalt, and break placed blocks with picks</li>
-                <li>Blades, armour, embers that blast people back, bridge seeds that grow a path, honey buns, and team upgrades</li>
-                <li>The morning bell rings at 9:00 and every bed is gone</li>
-                <li>Wins, beds broken and final knockouts go on the Leaderboards</li>
-              </ul>
-              <p class="note">Mouse and keyboard (WASD, click to hit, right click to place, E to shop), or touch on a phone: a stick, drag to look, and Hit, Place and Jump buttons. Works either way up.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/bunkfall/" data-invite="bf">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/windrow/" aria-label="Open Leaf Sweep" tabindex="-1">
-          <img src="/e63334287a3deaa3/windrow/preview.jpg" srcset="/e63334287a3deaa3/windrow/preview-640.webp 640w, /e63334287a3deaa3/windrow/preview-1280.webp 1280w, /e63334287a3deaa3/windrow/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Leaf Sweep in play, first person, in a small walled front yard under autumn trees: two hands in leather gloves and a burlap sack half full of leaves reach over a stone path that has just been cleared, with a thick carpet of orange, gold and brown leaves over the grass on both sides, a brick wall with stone-capped piers, an open green plank gate ahead with a leaf-covered court and its fountain beyond it, and a slatted wooden compost bin on the right. The acorn count and sack meter are top left and a white ring on the path shows where the hands reach." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Garden sim</span>
-          <span class="gc-cover" aria-hidden="true">Leaf Sweep</span>
-        </a>
-        <div class="body">
-          <h3>Leaf Sweep</h3>
-          <p class="gc-blurb">Gather, rake and blow thousands of real leaves, from walled gardens to a lantern-lit village.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>8 stories</li><li>Relaxing</li><li>Saves itself</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Leaf Sweep"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">A calm first-person game about clearing autumn leaves. Every leaf is a real object: it slides, tumbles, lifts on the wind and heaps up against walls, and it only leaves the garden through a compost bin or a mulch chute. Earn acorns, buy better tools and open the next gate.</p>
-              <ul class="feats">
-                <li>Three tools: hands and a sack, a rake that drags rows of leaves toward you, and a blower that pushes them away in a cone of wind</li>
-                <li>Five gardens (a paved court, an orchard, a decked lily terrace, a row of glasshouses and a hedge maze), each with its own percent cleared and a reward for finishing it</li>
-                <li>Three more stories, each in its own place with a new skill: Gull Point (a lighthouse garden on a windy headland, where gusts move the leaves too and hurdles steer them), Millbrook (an old mill's water garden, where the brook carries leaves to nets you empty) and Lantern Night (a village on the evening of its lantern walk: shake the trees, tip the stall awnings and use a leaf vacuum as night falls)</li>
-                <li>Four more stories with 20 new gardens, getting harder from one to the next: Hollow Farm, Ferry Street Allotments, Hollin College and Ashcombe Castle</li>
-                <li>Nine upgrades in the shed, from a bigger sack to a longer blower nozzle, and you can see each one on the tool</li>
-                <li>A journal map that shows every leaf still on the ground, and a leaf finder for the last few</li>
-                <li>Your gardens save themselves in this browser, leaf by leaf</li>
-              </ul>
-              <p class="note">Keyboard and mouse (rebindable keys), or touch on a phone: left thumb walks, drag to look, hold Use to work. Works either way up. Pick Low, Medium or High leaves in Settings.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/windrow/">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/ebbwork/" aria-label="Open Flood Crew" tabindex="-1">
-          <img src="/e63334287a3deaa3/ebbwork/preview.jpg" srcset="/e63334287a3deaa3/ebbwork/preview-640.webp 640w, /e63334287a3deaa3/ebbwork/preview-1280.webp 1280w, /e63334287a3deaa3/ebbwork/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Flood Crew in play, seen through the player’s eyes on a flooded shopping street: brown water lies over the paving and mirrors a row of brick shops with striped awnings, a bakery, a hardware shop, a bookshop, a greengrocer with crates of fruit in the window and a cafe. Autumn leaves, twigs and a can float by the railings, a gloved hand holds a rake over the water, and a bar at the top shows the flood at 99 percent and still filling." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#2f8f9a;color:#fff;font-weight:700">New</b>Flood sim</span>
-          <span class="gc-cover" aria-hidden="true">Flood Crew</span>
-        </a>
-        <div class="body">
-          <h3>Flood Crew</h3>
-          <p class="gc-blurb">Work out why it flooded, then get it dry.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>18 jobs</li><li style="color:color-mix(in srgb,#2f8f9a 70%,var(--ink));background:color-mix(in srgb,#2f8f9a 13%,var(--panel));border-color:color-mix(in srgb,#2f8f9a 42%,transparent)">New · First person</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Flood Crew"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">The storm has gone and the water has not. You are the one-person crew that gets called out: walk the flooded place, find what is keeping it wet, and fix that. The water is real: it runs downhill, pools in the low spots, stops at walls and sandbags, and only leaves through a drain, a ditch or your pump.</p>
-              <ul class="feats">
-                <li>Six jobs that get bigger and trickier: a back yard, a street of shops, allotments in a hollow, a road under a bridge, a cellar below river level and a lane with a burst stream bank</li>
-                <li>Three more stories of four jobs, each with its own new skill: Spring Tide (a harbour town where the tide decides when water can leave), The Big Thaw (frozen drains, melting snow and bursting pipes in a hill village) and Night Shift (rain, manholes and a sewer that pushes back, in a city at night)</li>
-                <li>Rake debris off a drain and watch it start to pull; leave the debris floating nearby and it washes straight back</li>
-                <li>Shut stop taps, tighten dripping joints, dig trenches through soft ground, lay sandbags across a gap</li>
-                <li>A pump that needs power and somewhere sensible for its hose to empty: pump into the same pool and nothing changes</li>
-                <li>A depot with a job board, gear to buy with your pay, and a van that only holds so much</li>
-                <li>Up to three stars a job, a journal of what you have noticed, and a scan that lights up the water still left</li>
-              </ul>
-              <p class="note">Best with a keyboard and mouse. On a phone you get a walk stick, drag to look and buttons for your tools, upright or sideways. Your progress saves by itself.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/ebbwork/">▶ Play</a>
-          </div>
-        </div>
-      </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/rimshot/" aria-label="Open Rimshot" tabindex="-1">
           <img src="/e63334287a3deaa3/rimshot/preview.jpg" srcset="/e63334287a3deaa3/rimshot/preview-640.webp 640w, /e63334287a3deaa3/rimshot/preview-1280.webp 1280w, /e63334287a3deaa3/rimshot/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Rimshot in play in Hero HQ, a neon training hall: Skyburst, a hero in blue with a red cape, rises toward the hoop on rocket jets while Cinder, in orange with a flaming emblem, jumps beside him wrapped in a fiery glow. Neon strips and a glowing star crest light the wall, the screen over the court reads FIREBALL, and the score at the top reads Skyburst 0, Cinder 3 with 57 seconds left." width="1920" height="1200" loading="lazy">
@@ -1346,66 +1061,6 @@
           </details>
           <div class="actions">
             <a class="btn primary" href="/e63334287a3deaa3/rimshot/" data-invite="rs">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/tread-duel/" aria-label="Open Tank Duel" tabindex="-1">
-          <img src="/e63334287a3deaa3/tread-duel/preview.jpg" srcset="/e63334287a3deaa3/tread-duel/preview-640.webp 640w, /e63334287a3deaa3/tread-duel/preview-1280.webp 1280w, /e63334287a3deaa3/tread-duel/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Tank Duel in play on the Dust Depot arena, seen from above: an orange tank and a blue tank trade shells across a sandy yard walled in by stacked shipping containers in red, teal, mustard and slate, with wooden crates, tread marks in the dust and bright shells streaking between them. The score bar at the top shows the round, the arena name and each tank's round wins." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Tanks</span>
-          <span class="gc-cover" aria-hidden="true">Tank Duel</span>
-        </a>
-        <div class="body">
-          <h3>Tank Duel</h3>
-          <p class="gc-blurb">A top-down tank duel with shells that bounce.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 1v1</li><li>Bots</li><li style="color:color-mix(in srgb,#c4561c 70%,var(--ink));background:color-mix(in srgb,#c4561c 13%,var(--panel));border-color:color-mix(in srgb,#c4561c 42%,transparent)">New · Tanks</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Tank Duel"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">Two tanks, one walled arena, seen from above. Turn, drive and fire: your gun points the way your tank faces, and shells bounce off walls twice before they burst, so you can bank a shot round a corner. One hit knocks a tank out and wins the round, and your own shells can hit you too. Take on a bot, a friend on the same keyboard, or a friend online in a room of your own, first to five rounds.</p>
-              <ul class="feats">
-                <li>Six arenas, each the same for both sides: a dusty depot, a frozen lake where tanks slide, a hedge garden, a rooftop of crates, a kiln yard and canal docks</li>
-                <li>Crates that break, water that shells fly over, and ice you skid across</li>
-                <li>Three pickups you can switch off: Rush for faster shells, a Shield that takes one hit, and a Mine</li>
-                <li>A bot with four levels from Easy to Expert: the top ones bank shots off the walls and dodge yours</li>
-                <li>Your wins against the bot and your best winning run on the Leaderboards</li>
-              </ul>
-              <p class="note">Online, make a room and send a friend the invite link; it works on phones too. Two players can also share one keyboard (WASD against the arrows) or use two controllers. On a phone you play sideways, with a stick that turns and drives your tank and a big Fire button. Your record and settings save in this browser.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/tread-duel/" data-invite="td">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/ringout/" aria-label="Open Sumo Duel" tabindex="-1">
-          <img src="/e63334287a3deaa3/ringout/preview.jpg" srcset="/e63334287a3deaa3/ringout/preview-640.webp 640w, /e63334287a3deaa3/ringout/preview-1280.webp 1280w, /e63334287a3deaa3/ringout/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Sumo Duel in play on the rooftop ring at night, seen from above: an otter in an orange belt teeters at the left edge of a glowing cyan ring under a Push Back! warning and a balance meter, while a grey rhino in a yellow belt winds up a shove at it, with a yellow exclamation mark over its head and a pointer on the floor aimed at the otter. String lights and lit city blocks surround the roof, and the score at the top reads Kip 0, Rhubarb 1 in bout 2." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Wrestling</span>
-          <span class="gc-cover" aria-hidden="true">Sumo Duel</span>
-        </a>
-        <div class="body">
-          <h3>Sumo Duel</h3>
-          <p class="gc-blurb">Shove, brace and sidestep: push them out of the ring.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 1v1</li><li>Bots</li><li style="color:color-mix(in srgb,#c4561c 70%,var(--ink));background:color-mix(in srgb,#c4561c 13%,var(--panel));border-color:color-mix(in srgb,#c4561c 42%,transparent)">New · Wrestling</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Sumo Duel"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">Two heavyweights, one round ring, seen from above. Pick a wrestler, then take on a bot, a friend on the same keyboard, or a friend online. Wind up a shove to send them flying, brace your feet so their shove bounces off, or hop aside and let them rush past you toward the edge. Near the edge you teeter: push back fast to stay in. Win three bouts, or two in a quick match.</p>
-              <ul class="feats">
-                <li>Shove, Brace and Sidestep, each one the answer to another, with a wind-up you can see coming</li>
-                <li>A teeter at the edge where a bout can still be saved, and a ring that closes in if a bout drags on</li>
-                <li>Six animal wrestlers with their own weight, power, speed, agility and stamina</li>
-                <li>Three rings: a clay courtyard, a slippery ice floe and a rooftop at night</li>
-                <li>Online 1v1: make a room, send a friend the link, and wrestle from anywhere</li>
-                <li>A bot with four levels, from a gentle Easy to an Expert that reads your shoves and fights back at the edge</li>
-                <li>Your wins and bouts against the bot, and your best winning run, on the Leaderboards</li>
-              </ul>
-              <p class="note">Two players share one keyboard (WASD against the arrows) or use two controllers. On a phone you play the bot or a friend online with a stick and buttons to shove, brace and sidestep, upright or sideways. Your record and settings save in this browser.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/ringout/" data-invite="rg">▶ Play</a>
           </div>
         </div>
       </article>
@@ -1561,6 +1216,34 @@
         </div>
       </article>
       <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/putterby/" aria-label="Open Putt Putt" tabindex="-1">
+          <img src="/e63334287a3deaa3/putterby/preview.jpg" srcset="/e63334287a3deaa3/putterby/preview-640.webp 640w, /e63334287a3deaa3/putterby/preview-1280.webp 1280w, /e63334287a3deaa3/putterby/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Putt Putt in play: a mini golf hole of green felt in a toy-town garden, with teal and cream rails, stone sides, a toadstool bumper with a yellow rubber ring, a pond with a duck and lily pads, and a sand bunker before the flag. Striped beach huts, palm trees and four wooden peg people stand beside it. Golf balls from three other players have name tags, and an aiming arrow points from the player's striped ball, with the power bar filling at the bottom." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre">Mini golf</span>
+          <span class="gc-cover" aria-hidden="true">Putt Putt</span>
+        </a>
+        <div class="body">
+          <h3>Putt Putt</h3>
+          <p class="gc-blurb">Nine holes of loops, ramps, gates and ponds. Lowest card wins.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 8</li><li>Daily hole</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Putt Putt"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">A toy-town mini golf course in 3D. Drag back from your ball and let go to putt: the ball rolls, banks off rails, climbs ramps, flies off ledges, goes round loops and drops into the cup only if it's slow enough. Water and going out of bounds cost a stroke.</p>
+              <ul class="feats">
+                <li>Nine holes, par 27: ramps, a shelf drop, an island jump, two loops, sliding gates, a spinner, bumpers, sand and ponds</li>
+                <li>Online rooms for up to 8: everyone plays the same hole at the same time and sees the others' balls; Quick match, or a room code and an invite link</li>
+                <li>A scorecard with par for every hole, birdies in green and bogeys in red</li>
+                <li>A daily hole, the same for everyone that day: your first finish counts, and playing on days in a row builds a streak</li>
+              </ul>
+              <p class="note">Plays with a mouse or by touch on a phone.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/putterby/" data-invite="qg">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/fairwild/" aria-label="Open Golf Tour" tabindex="-1">
           <img src="/e63334287a3deaa3/fairwild/preview.jpg" srcset="/e63334287a3deaa3/fairwild/preview-640.webp 640w, /e63334287a3deaa3/fairwild/preview-1280.webp 1280w, /e63334287a3deaa3/fairwild/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Golf Tour on the raised tee of a par 3 at Gullcrest Bluffs: a golfer in a coral shirt, navy trousers and a white cap addresses the ball between two blue-and-white buoy tee markers, with lupine and yellow poppies round the tee and a painted hole sign at its edge. Beyond, the green sits on golden cliff-top grass above the sea, a grey shingled lodge stands on the headland, and pink-edged clouds drift over hazy hills. The hole card, wind arrow and a map of the hole sit at the top, with the club, swing meter and spin ball along the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#2f7a43;color:#fff;font-weight:700">New</b>Golf</span>
@@ -1587,6 +1270,356 @@
           </details>
           <div class="actions">
             <a class="btn primary" href="/e63334287a3deaa3/fairwild/" data-invite="gt">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="gs gs-fighting is-off" id="gs-fighting-sec" role="tabpanel" aria-labelledby="gs-fighting">
+      <div class="gs-head">
+        <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l10.5 10.5M20 4L9.5 14.5"/><path d="M4 4h3.2M4 4v3.2M20 4h-3.2M20 4v3.2"/><path d="M12.8 17.2l4.4-4.4M11.2 17.2l-4.4-4.4"/><path d="M15.6 15.6L20 20M8.4 15.6L4 20"/></svg></span>
+        <div class="gs-tt"><h2 id="gs-fighting">Fighting</h2><p>Swords, sumo, tanks, platform brawls and team bed battles.</p></div>
+        <span class="gs-n">5 games</span>
+      </div>
+      <div class="gc-grid">
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/kerfuffle/" aria-label="Open Smash Dudes" tabindex="-1">
+          <img src="/e63334287a3deaa3/kerfuffle/preview.jpg" srcset="/e63334287a3deaa3/kerfuffle/preview-640.webp 640w, /e63334287a3deaa3/kerfuffle/preview-1280.webp 1280w, /e63334287a3deaa3/kerfuffle/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Smash Dudes in play on Sky Citadel, a grassy island floating among clouds and far-off sky towers. A red fighter with spiky orange hair flies backwards off the edge, knocked out by a purple-robed mage swinging a glowing staff, while a grey stone giant hurls a boulder from the other side. Along the bottom, each fighter's damage percent and lives." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c2472f;color:#fff;font-weight:700">New</b>Platform fighter</span>
+          <span class="gc-cover" aria-hidden="true">Smash Dudes</span>
+        </a>
+        <div class="body">
+          <h3>Smash Dudes</h3>
+          <p class="gc-blurb">Knock your friends off the stage with powers, smashes and Supers. The more damage you take, the further you fly.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 4</li><li>Bots</li><li>Local 2P</li><li style="color:color-mix(in srgb,#c2472f 70%,var(--ink));background:color-mix(in srgb,#c2472f 13%,var(--panel));border-color:color-mix(in srgb,#c2472f 42%,transparent)">New · Platform fighter</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Smash Dudes"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">A platform fighter for up to four. Nobody has a health bar: every hit adds to your damage, and the more damage you have the further the next hit launches you, until someone sends you off the side of the screen. Pick one of eight fighters, each with quick hits up close, a long-range attack, a dash attack, charged smashes, their own special powers and a Super, and fight on six stages.</p>
+              <ul class="feats">
+                <li>Eight fighters: Blaze throws fire, Granite is living stone, Zephyr rides the wind, Fang counters from the shadows, Lumen fights from far off with light, Sprocket has gadgets and a wrench, Volt drops a coil that zaps for him, and Rime freezes people solid</li>
+                <li>Quick attacks for every direction on the ground and in the air, a dash attack, smash attacks on their own button that you charge by holding, grabs and throws, and four specials each</li>
+                <li>A Super bar that fills as you fight: each fighter's Super is a big finishing move, like a thunderstorm, a blizzard or an earthquake</li>
+                <li>Parry by shielding just as a hit lands, plus rolls, dodges and grabbing the corner of the stage to climb back up</li>
+                <li>Six stages: Sky Citadel, Neon Harbor, Magma Forge with lava geysers, Frost Peaks with a rope bridge, Jungle Ruins with a rising platform, and Orbital Station with low gravity</li>
+                <li>Fight 1 to 3 computer players on Easy, Normal or Hard, share a keyboard with a friend, or play online in a room or a Quick match</li>
+                <li>Online wins, knockouts and your most knockouts in one match on the Leaderboards</li>
+</ul>
+              <p class="note">Keyboard (the keys can be changed, and two players can share one), gamepads, or a stick and six buttons on a phone.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/kerfuffle/" data-invite="kf">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc wide">
+        <a class="shot" href="/e63334287a3deaa3/lunge-line/" aria-label="Open Lokop" tabindex="-1">
+          <img src="/e63334287a3deaa3/lunge-line/preview.jpg" srcset="/e63334287a3deaa3/lunge-line/preview-640.webp 640w, /e63334287a3deaa3/lunge-line/preview-1280.webp 1280w, /e63334287a3deaa3/lunge-line/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Lokop in chunky pixel art at the Lantern Market by night: a flat teal pixel fencer lunges at a rose one on a rooftop, teal and rose paint pooled on the floor and dripping from the stalls, lantern strings in the dark sky, and a row of blocks at the top showing the stages of the line." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre">Sword duel</span>
+          <span class="gc-cover" aria-hidden="true">Lokop</span>
+        </a>
+        <div class="body">
+          <h3>Lokop</h3>
+          <p class="gc-blurb">Pixel sword duels. Win, run, and drop into the pit.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 1v1</li><li>Bots</li><li>Local 2P</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Lokop"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">An 8-bit sword tug-of-war. Two fencers start in the middle of a line of long stages that the camera scrolls along; one touch of the blade wins the duel and bursts the loser into paint, and only the winner may run toward their own end while the loser comes straight back in front of them. Reach the pit at the end and jump in to win.</p>
+              <ul class="feats">
+                <li>Three sword heights: match theirs to block, move across their blade to knock it out of their hand, or switch into a thrust at the last moment for a parry</li>
+                <li>Lunges, rolls under high guards, a deep crouch under a blade, a sliding kick that knocks them flat, hanging from ledges and pulling yourself up, and sword throws from a raised guard</li>
+                <li>No sword? Punch, kick or dive kick them down, then finish them, and pick up any sword lying around</li>
+                <li>Calm, readable movement, and you face whichever way you press; Turbo makes it fast</li>
+                <li>Four arenas whose stages are each about four screens long, to roam back and forth with a camera that follows: raised sections, walkways, steps, low tunnels and gaps at the Lantern Market, the Old Aqueduct, the Dune Observatory and the Signal Yard</li>
+                <li>Online 1v1 with rollback netcode, Quick match or a room with friends; anyone else in the room watches, and the winner stays on</li>
+                <li>Practice on your own with a move list and a dummy, Vs bot on Easy, Normal, Hard or Expert, two players on one keyboard, and a knockout tournament for 3 to 8</li>
+                <li>Match variants: low gravity, turbo, bouncing throws, no throwing, 3 (the default), 5 or 7 stages, each stage with its own look</li>
+                <li>Chip music that builds as a duel gets close and changes when someone has a clear run</li>
+              </ul>
+              <p class="note">Plays with a keyboard (two players can share one), gamepads, or touch controls on a phone. Press Vs bot, Quick match, or play in a room with friends.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/lunge-line/" data-invite="gd">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/bunkfall/" aria-label="Open Bed Battles" tabindex="-1">
+          <img src="/e63334287a3deaa3/bunkfall/preview.jpg" srcset="/e63334287a3deaa3/bunkfall/preview-640.webp 640w, /e63334287a3deaa3/bunkfall/preview-1280.webp 1280w, /e63334287a3deaa3/bunkfall/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Bed Battles in play, first person, on a grassy block island under a bright blue sky with square white clouds. Two blocky sleepers come at you: one in teal dotted pajamas and a teal nightcap holding a feather pillow, one in marigold pajamas and steel armour with a moonstone blade. On the right is a wooden bed with a red-striped quilt behind a steel pixel sword, with walls of brick and planks, trees and more islands behind. The four teams' beds and the clock are at the top, and health and a hotbar of pixel-art items are at the bottom." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Team battle</span>
+          <span class="gc-cover" aria-hidden="true">Bed Battles</span>
+        </a>
+        <div class="body">
+          <h3>Bed Battles</h3>
+          <p class="gc-blurb">Guard your bed, break theirs, and don't fall into the clouds.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 8</li><li>Bots</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Team battle</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Bed Battles"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">Four pajama crews, four floating islands, four beds. While your bed stands you wake up at home every time you're knocked out; once it's broken, the next knockout is final. Collect copper and silver at your forge and moonstone on the middle islands, shop at your stall, bridge across the sky block by block, and break the other beds. Last team standing wins.</p>
+              <ul class="feats">
+                <li>Solos (4 teams of 1) or Duos (4 teams of 2), against bots at Easy, Normal or Hard</li>
+                <li>Online rooms for up to 8 with an invite link; empty spots can be filled with bots</li>
+                <li>Build with felt, planks, clay bricks and basalt, and break placed blocks with picks</li>
+                <li>Blades, armour, embers that blast people back, bridge seeds that grow a path, honey buns, and team upgrades</li>
+                <li>The morning bell rings at 9:00 and every bed is gone</li>
+                <li>Wins, beds broken and final knockouts go on the Leaderboards</li>
+              </ul>
+              <p class="note">Mouse and keyboard (WASD, click to hit, right click to place, E to shop), or touch on a phone: a stick, drag to look, and Hit, Place and Jump buttons. Works either way up.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/bunkfall/" data-invite="bf">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/tread-duel/" aria-label="Open Tank Duel" tabindex="-1">
+          <img src="/e63334287a3deaa3/tread-duel/preview.jpg" srcset="/e63334287a3deaa3/tread-duel/preview-640.webp 640w, /e63334287a3deaa3/tread-duel/preview-1280.webp 1280w, /e63334287a3deaa3/tread-duel/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Tank Duel in play on the Dust Depot arena, seen from above: an orange tank and a blue tank trade shells across a sandy yard walled in by stacked shipping containers in red, teal, mustard and slate, with wooden crates, tread marks in the dust and bright shells streaking between them. The score bar at the top shows the round, the arena name and each tank's round wins." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Tanks</span>
+          <span class="gc-cover" aria-hidden="true">Tank Duel</span>
+        </a>
+        <div class="body">
+          <h3>Tank Duel</h3>
+          <p class="gc-blurb">A top-down tank duel with shells that bounce.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 1v1</li><li>Bots</li><li style="color:color-mix(in srgb,#c4561c 70%,var(--ink));background:color-mix(in srgb,#c4561c 13%,var(--panel));border-color:color-mix(in srgb,#c4561c 42%,transparent)">New · Tanks</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Tank Duel"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">Two tanks, one walled arena, seen from above. Turn, drive and fire: your gun points the way your tank faces, and shells bounce off walls twice before they burst, so you can bank a shot round a corner. One hit knocks a tank out and wins the round, and your own shells can hit you too. Take on a bot, a friend on the same keyboard, or a friend online in a room of your own, first to five rounds.</p>
+              <ul class="feats">
+                <li>Six arenas, each the same for both sides: a dusty depot, a frozen lake where tanks slide, a hedge garden, a rooftop of crates, a kiln yard and canal docks</li>
+                <li>Crates that break, water that shells fly over, and ice you skid across</li>
+                <li>Three pickups you can switch off: Rush for faster shells, a Shield that takes one hit, and a Mine</li>
+                <li>A bot with four levels from Easy to Expert: the top ones bank shots off the walls and dodge yours</li>
+                <li>Your wins against the bot and your best winning run on the Leaderboards</li>
+              </ul>
+              <p class="note">Online, make a room and send a friend the invite link; it works on phones too. Two players can also share one keyboard (WASD against the arrows) or use two controllers. On a phone you play sideways, with a stick that turns and drives your tank and a big Fire button. Your record and settings save in this browser.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/tread-duel/" data-invite="td">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/ringout/" aria-label="Open Sumo Duel" tabindex="-1">
+          <img src="/e63334287a3deaa3/ringout/preview.jpg" srcset="/e63334287a3deaa3/ringout/preview-640.webp 640w, /e63334287a3deaa3/ringout/preview-1280.webp 1280w, /e63334287a3deaa3/ringout/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Sumo Duel in play on the rooftop ring at night, seen from above: an otter in an orange belt teeters at the left edge of a glowing cyan ring under a Push Back! warning and a balance meter, while a grey rhino in a yellow belt winds up a shove at it, with a yellow exclamation mark over its head and a pointer on the floor aimed at the otter. String lights and lit city blocks surround the roof, and the score at the top reads Kip 0, Rhubarb 1 in bout 2." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Wrestling</span>
+          <span class="gc-cover" aria-hidden="true">Sumo Duel</span>
+        </a>
+        <div class="body">
+          <h3>Sumo Duel</h3>
+          <p class="gc-blurb">Shove, brace and sidestep: push them out of the ring.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 1v1</li><li>Bots</li><li style="color:color-mix(in srgb,#c4561c 70%,var(--ink));background:color-mix(in srgb,#c4561c 13%,var(--panel));border-color:color-mix(in srgb,#c4561c 42%,transparent)">New · Wrestling</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Sumo Duel"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">Two heavyweights, one round ring, seen from above. Pick a wrestler, then take on a bot, a friend on the same keyboard, or a friend online. Wind up a shove to send them flying, brace your feet so their shove bounces off, or hop aside and let them rush past you toward the edge. Near the edge you teeter: push back fast to stay in. Win three bouts, or two in a quick match.</p>
+              <ul class="feats">
+                <li>Shove, Brace and Sidestep, each one the answer to another, with a wind-up you can see coming</li>
+                <li>A teeter at the edge where a bout can still be saved, and a ring that closes in if a bout drags on</li>
+                <li>Six animal wrestlers with their own weight, power, speed, agility and stamina</li>
+                <li>Three rings: a clay courtyard, a slippery ice floe and a rooftop at night</li>
+                <li>Online 1v1: make a room, send a friend the link, and wrestle from anywhere</li>
+                <li>A bot with four levels, from a gentle Easy to an Expert that reads your shoves and fights back at the edge</li>
+                <li>Your wins and bouts against the bot, and your best winning run, on the Leaderboards</li>
+              </ul>
+              <p class="note">Two players share one keyboard (WASD against the arrows) or use two controllers. On a phone you play the bot or a friend online with a stick and buttons to shove, brace and sidestep, upright or sideways. Your record and settings save in this browser.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/ringout/" data-invite="rg">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="gs gs-arcade is-off" id="gs-arcade-sec" role="tabpanel" aria-labelledby="gs-arcade">
+      <div class="gs-head">
+        <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/></svg></span>
+        <div class="gs-tt"><h2 id="gs-arcade">Arcade</h2><p>Quick games with a joystick feel: a snake arena, two one-button runners, tower defense, a garden to sweep and a flood to clear.</p></div>
+        <span class="gs-n">6 games</span>
+      </div>
+      <div class="gc-grid">
+      <article class="project gc wide pw">
+        <a class="shot" href="/e63334287a3deaa3/coil/" aria-label="Open Slither Snake" tabindex="-1">
+          <img src="/e63334287a3deaa3/coil/preview.jpg" srcset="/e63334287a3deaa3/coil/preview-640.webp 640w, /e63334287a3deaa3/coil/preview-1280.webp 1280w, /e63334287a3deaa3/coil/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Slither Snake in play: a glowing mint snake boosts diagonally across a dark hexagon-tiled arena scattered with coloured pellets, a striped green snake curls nearby, and the leaderboard, length counter and round minimap sit in the corners." width="1920" height="1200" loading="lazy" style="object-position:50% 45%">
+          <span class="gc-genre">Arcade</span>
+          <span class="gc-cover" aria-hidden="true">Slither Snake</span>
+        </a>
+        <div class="body">
+          <h3>Slither Snake</h3>
+          <p class="gc-blurb">Grow your snake and cut off the bigger ones.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 10</li><li>Bots</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Slither Snake"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">An online snake arena. Eat glowing pellets to grow, boost to slip in front of other snakes, and when they run into your body their whole length spills out as food for you. Stay inside the red ring.</p>
+              <ul class="feats">
+                <li>Online arenas for up to 10 players: Quick match drops you into the busiest public arena, or pick a room code and send friends the invite link</li>
+                <li>Bots fill every online arena up to 12 snakes, run by whoever has been in the room longest</li>
+                <li>Hold click or Space to boost; boosting burns length and leaves a trail of food behind you</li>
+                <li>A live leaderboard, kill feed, minimap and a personal best saved in your browser</li>
+                <li>14 skins, from Candy Cane to Spectrum</li>
+                <li>Practice against 12 to 20 bots on Easy, Normal or Hard; Hard bots try to cut you off</li>
+              </ul>
+              <p class="note">Steer with the mouse, keyboard or a finger. Press Quick match, play in a room with friends, or practice against bots.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/coil/" data-invite="cl">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/beatvault/" aria-label="Open Geometry Run" tabindex="-1">
+          <img src="/e63334287a3deaa3/beatvault/preview.jpg" srcset="/e63334287a3deaa3/beatvault/preview-640.webp 640w, /e63334287a3deaa3/beatvault/preview-1280.webp 1280w, /e63334287a3deaa3/beatvault/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Geometry Run in play on a black disco stage: a glowing white square with a cyan edge and a trail of fading outlines hops over a red-orange spiky spark on a dance floor of dark tiles lit by a bright cyan line, with a skyline of equaliser bars, a grid running to the horizon and a row of stage lamps above. Along the top, the attempt count and percent in pixel letters, a progress bar, and a pause button." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Rhythm</span>
+          <span class="gc-cover" aria-hidden="true">Geometry Run</span>
+        </a>
+        <div class="body">
+          <h3>Geometry Run</h3>
+          <p class="gc-blurb">One button, and every jump lands on the beat.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Rhythm</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Geometry Run"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">A one-button rhythm runner on a neon disco stage (formerly Beatvault). A glowing square runs on its own through six stages, each built on its own song: hop, float, flip and zigzag on the beat, and if you touch a spark you're straight back at the start. Grab the three gold discs hidden off the safe path and reach the exit at the end.</p>
+              <ul class="feats">
+                <li>Six levels from easy to hard, each with its own song made in the browser and laid out on its beat</li>
+                <li>Five forms to switch between (Hop, Float, Flip, Zigzag and Pogo), plus gravity, speed and size gates, bounce pads and rings</li>
+                <li>Practice mode with checkpoints, and a level editor: build on the beat grid, clear it once, then share it as a code</li>
+                <li>Levels cleared and gold discs on the Leaderboards</li>
+              </ul>
+              <p class="note">Keyboard (rebindable keys), mouse, or tap anywhere on a phone. Best sideways on a phone.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/beatvault/">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/halfsky/" aria-label="Open Halfsky" tabindex="-1">
+          <img src="/e63334287a3deaa3/halfsky/preview.jpg" srcset="/e63334287a3deaa3/halfsky/preview-640.webp 640w, /e63334287a3deaa3/halfsky/preview-1280.webp 1280w, /e63334287a3deaa3/halfsky/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Halfsky in play: the screen is split along a glowing horizon. Below, a golden sun ball rolls along the floor of a warm daytime lane toward a dark block; above, upside down in a starry night lane, a pale moon ball jumps away from its ceiling between two pink crystals. Along the top, the level name, percent, attempt count and a progress bar." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre">Runner</span>
+          <span class="gc-cover" aria-hidden="true">Halfsky</span>
+        </a>
+        <div class="body">
+          <h3>Halfsky</h3>
+          <p class="gc-blurb">Steer two runners at once: the sun below, the moon above.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>Endless</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Halfsky"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">A two-handed auto-runner. The screen is split at the horizon: a sun rolls along the floor of the day, and a moon rolls upside down along the roof of the night. They run together and each has its own jump button, so you jump over crystals, gaps and blocks in both lanes at once. If either one crashes, you both start again.</p>
+              <ul class="feats">
+                <li>Six levels from easy to hard, each with its own sky and music made in the browser</li>
+                <li>Crystals, gaps, blocks to land on, launch pads, and hanging crystals you must not jump into</li>
+                <li>Practice mode with checkpoints, and an Endless run that keeps getting faster</li>
+                <li>Levels cleared and your longest Endless run on the Leaderboards</li>
+              </ul>
+              <p class="note">Keyboard (rebindable keys: W and S, or the arrow keys), mouse, or tap the top or bottom half on a phone. Best sideways on a phone.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/halfsky/">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/lanternhold/" aria-label="Open Tower Defense" tabindex="-1">
+          <img src="/e63334287a3deaa3/lanternhold/preview.jpg" srcset="/e63334287a3deaa3/lanternhold/preview-640.webp 640w, /e63334287a3deaa3/lanternhold/preview-1280.webp 1280w, /e63334287a3deaa3/lanternhold/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Tower Defense in play: a green island in a bright blue sea, seen from above at an angle, with two cobbled roads coming out of glowing purple stone gates on the left and meeting on the way to a lantern on the right. Wooden crossbow towers, barrel mortars, frosty bells, copper coils and golden sun lenses line the roads while a crowned purple boss, armoured beetles, green slimes and pink moths come in past pine trees and a lily pond, with the tower buttons along the bottom." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Tower defense</span>
+          <span class="gc-cover" aria-hidden="true">Tower Defense</span>
+        </a>
+        <div class="body">
+          <h3>Tower Defense</h3>
+          <p class="gc-blurb">Build towers together and keep the lantern lit.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online co-op · up to 4</li><li>Solo</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Tower defense</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Tower Defense"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">A co-op tower defense game on a little floating island. The Gloom walks the road to your lantern, and every one that gets there dims it. Build towers on the grass, upgrade them, pick what they aim at, and sell them when the plan changes. Hold 30 waves to win, then keep going in endless mode.</p>
+              <ul class="feats">
+                <li>Online rooms for 1 to 4 players with an invite link: the team's gold is split evenly, everyone builds with their own share, and you can give gold to a teammate</li>
+                <li>Three maps (one long road, two roads that meet, and a spiral) and three difficulties</li>
+                <li>Six towers, each with two upgrades: bolts, lobbed blasts, a slowing bell, chain lightning, an anti-air lance and an armour-piercing beam</li>
+                <li>Seven kinds of Gloom, including fast ones, armoured ones, flyers, ones that split and healers, and a boss every tenth wave</li>
+                <li>The next wave is shown before it comes; send it early for bonus gold, or speed the game up to 3×</li>
+                <li>Your best wave goes on the Leaderboards</li>
+              </ul>
+              <p class="note">Mouse and keyboard (1 to 6 picks a tower, Space sends the wave), or touch on a phone: tap a tower, tap a tile, tap again to build. Works either way up.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/lanternhold/" data-invite="lh">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/windrow/" aria-label="Open Leaf Sweep" tabindex="-1">
+          <img src="/e63334287a3deaa3/windrow/preview.jpg" srcset="/e63334287a3deaa3/windrow/preview-640.webp 640w, /e63334287a3deaa3/windrow/preview-1280.webp 1280w, /e63334287a3deaa3/windrow/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Leaf Sweep in play, first person, in a small walled front yard under autumn trees: two hands in leather gloves and a burlap sack half full of leaves reach over a stone path that has just been cleared, with a thick carpet of orange, gold and brown leaves over the grass on both sides, a brick wall with stone-capped piers, an open green plank gate ahead with a leaf-covered court and its fountain beyond it, and a slatted wooden compost bin on the right. The acorn count and sack meter are top left and a white ring on the path shows where the hands reach." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Garden sim</span>
+          <span class="gc-cover" aria-hidden="true">Leaf Sweep</span>
+        </a>
+        <div class="body">
+          <h3>Leaf Sweep</h3>
+          <p class="gc-blurb">Gather, rake and blow thousands of real leaves, from walled gardens to a lantern-lit village.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>8 stories</li><li>Relaxing</li><li>Saves itself</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Leaf Sweep"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">A calm first-person game about clearing autumn leaves. Every leaf is a real object: it slides, tumbles, lifts on the wind and heaps up against walls, and it only leaves the garden through a compost bin or a mulch chute. Earn acorns, buy better tools and open the next gate.</p>
+              <ul class="feats">
+                <li>Three tools: hands and a sack, a rake that drags rows of leaves toward you, and a blower that pushes them away in a cone of wind</li>
+                <li>Five gardens (a paved court, an orchard, a decked lily terrace, a row of glasshouses and a hedge maze), each with its own percent cleared and a reward for finishing it</li>
+                <li>Three more stories, each in its own place with a new skill: Gull Point (a lighthouse garden on a windy headland, where gusts move the leaves too and hurdles steer them), Millbrook (an old mill's water garden, where the brook carries leaves to nets you empty) and Lantern Night (a village on the evening of its lantern walk: shake the trees, tip the stall awnings and use a leaf vacuum as night falls)</li>
+                <li>Four more stories with 20 new gardens, getting harder from one to the next: Hollow Farm, Ferry Street Allotments, Hollin College and Ashcombe Castle</li>
+                <li>Nine upgrades in the shed, from a bigger sack to a longer blower nozzle, and you can see each one on the tool</li>
+                <li>A journal map that shows every leaf still on the ground, and a leaf finder for the last few</li>
+                <li>Your gardens save themselves in this browser, leaf by leaf</li>
+              </ul>
+              <p class="note">Keyboard and mouse (rebindable keys), or touch on a phone: left thumb walks, drag to look, hold Use to work. Works either way up. Pick Low, Medium or High leaves in Settings.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/windrow/">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/ebbwork/" aria-label="Open Flood Crew" tabindex="-1">
+          <img src="/e63334287a3deaa3/ebbwork/preview.jpg" srcset="/e63334287a3deaa3/ebbwork/preview-640.webp 640w, /e63334287a3deaa3/ebbwork/preview-1280.webp 1280w, /e63334287a3deaa3/ebbwork/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Flood Crew in play, seen through the player’s eyes on a flooded shopping street: brown water lies over the paving and mirrors a row of brick shops with striped awnings, a bakery, a hardware shop, a bookshop, a greengrocer with crates of fruit in the window and a cafe. Autumn leaves, twigs and a can float by the railings, a gloved hand holds a rake over the water, and a bar at the top shows the flood at 99 percent and still filling." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#2f8f9a;color:#fff;font-weight:700">New</b>Flood sim</span>
+          <span class="gc-cover" aria-hidden="true">Flood Crew</span>
+        </a>
+        <div class="body">
+          <h3>Flood Crew</h3>
+          <p class="gc-blurb">Work out why it flooded, then get it dry.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>18 jobs</li><li style="color:color-mix(in srgb,#2f8f9a 70%,var(--ink));background:color-mix(in srgb,#2f8f9a 13%,var(--panel));border-color:color-mix(in srgb,#2f8f9a 42%,transparent)">New · First person</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Flood Crew"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">The storm has gone and the water has not. You are the one-person crew that gets called out: walk the flooded place, find what is keeping it wet, and fix that. The water is real: it runs downhill, pools in the low spots, stops at walls and sandbags, and only leaves through a drain, a ditch or your pump.</p>
+              <ul class="feats">
+                <li>Six jobs that get bigger and trickier: a back yard, a street of shops, allotments in a hollow, a road under a bridge, a cellar below river level and a lane with a burst stream bank</li>
+                <li>Three more stories of four jobs, each with its own new skill: Spring Tide (a harbour town where the tide decides when water can leave), The Big Thaw (frozen drains, melting snow and bursting pipes in a hill village) and Night Shift (rain, manholes and a sewer that pushes back, in a city at night)</li>
+                <li>Rake debris off a drain and watch it start to pull; leave the debris floating nearby and it washes straight back</li>
+                <li>Shut stop taps, tighten dripping joints, dig trenches through soft ground, lay sandbags across a gap</li>
+                <li>A pump that needs power and somewhere sensible for its hose to empty: pump into the same pool and nothing changes</li>
+                <li>A depot with a job board, gear to buy with your pay, and a van that only holds so much</li>
+                <li>Up to three stars a job, a journal of what you have noticed, and a scan that lights up the water still left</li>
+              </ul>
+              <p class="note">Best with a keyboard and mouse. On a phone you get a walk stick, drag to look and buttons for your tools, upright or sideways. Your progress saves by itself.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/ebbwork/">▶ Play</a>
           </div>
         </div>
       </article>
