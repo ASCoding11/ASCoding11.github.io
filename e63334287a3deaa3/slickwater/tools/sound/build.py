@@ -55,6 +55,12 @@ def guns():
     for k, q, ts, lp in (('small', 'X_31P*', (1.08, 5.24), 1900), ('auto', 'G_20P*', (.34, 2.25), 1700), ('rifle', 'C_31P*', None, 1500), ('big', 'K_17P*', (.9, 7.05), 1100)):
         x = load(src(FF + q))
         for t in (ts or hits(x, 2, .6)): y = conv(take(x, t - .004, .5), room('street')).mean(1, keepdims=True)[:int(1.5 * SR)]; y = filt(filt(y, 'lowpass', lp), 'highpass', 60); p.add('far.' + k, level(take(y, 0, 1.4, .004, 1.0), -14, -2, .1))
+    # a breath held behind the scope: in through the nose, out again through the lips, and the big one when there was no air left. Air through a throat: noise with a throat's resonances
+    def breath(dur, peak, f, seed, soft=1.0):
+        n = int(dur * SR); k = np.arange(n) / n; w = np.random.default_rng(seed).standard_normal((n, 1)); y = sum(g * filt(w, 'bandpass', (h * .8, h * 1.25)) for h, g in f); e = np.where(k < peak, np.sin(np.pi / 2 * np.minimum(1, k / peak)) ** 1.6, np.cos(np.pi / 2 * np.maximum(0, k - peak) / (1 - peak)) ** (1.5 * soft)); return y * e[:, None]
+    for j in range(2):
+        p.add('breath.in', level(breath(.62 + .06 * j, .72, ((900, .5), (1900, .8), (3400, .6), (5600, .25)), 40 + j), -30, -6, .2)); p.add('breath.out', level(breath(1.05 + .1 * j, .16, ((520, 1), (1350, .7), (2500, .35)), 50 + j, 1.3), -31, -6, .2))
+        a = breath(.8, .1, ((600, 1), (1450, .9), (2700, .5)), 60 + j, 1.2); b = breath(.55, .6, ((800, .7), (1750, 1), (3100, .6)), 70 + j); p.add('breath.gasp', level(lay2(1.6, (a, 0, 1), (b, .92, .75)), -26, -4, .2))
     return p
 def tails():
     p = Pack('tails', 2, '128k')

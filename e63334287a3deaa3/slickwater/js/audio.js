@@ -182,6 +182,12 @@
   };
   // guns, ricochets and echoes are fetched when somebody could shoot; a car needs the sounds of a crash; the rest when a minute has gone by
   var asked = 0, begun = null, _w = { x: 0, y: 0, z: 0 };
+  // the breath held behind a scope (js/camera.js: RP.Cam.breath): in, and out again when Sprint is let go; a big one when the four seconds are up
+  var held_ = 0, lungT = -9; function lungs() {
+    var b = RP.Cam && RP.Cam.breath, t = ctx.currentTime, o = { bus: 'fx', gain: 0.5, vary: 0.03, prio: 6 }; if (!b) return;
+    if (b.held && !held_) { held_ = t; if (t - lungT > 0.7) { lungT = t; A.play('breath.in', o); } }
+    else if (!b.held && held_) { var k = t - held_; held_ = 0; if (b.out) A.play('breath.gasp', o); else if (k > 0.6) A.play('breath.out', o); if (k > 0.6) lungT = t; }
+  }
   function reasons() {
     var t = ctx.currentTime, G = RP.G, p = G && G.player; if (!A.ready || !p) return; if (begun == null) begun = t; if (!(asked & 1) && (p.cur && p.cur !== 'fists' || G.guards && G.guards.length || RP.Alert && RP.Alert.level > 0 || RP.Police && RP.Police.level > 0)) { asked |= 1; A.load(['guns', 'hits', 'tails'], G.guards && G.guards.length || p.aiming ? 1 : 3); }
     if (!(asked & 2) && p.vehicle) { asked |= 2; A.load(['hits'], 3); } if (!(asked & 4) && t - begun > REST_AT) { asked |= 4; A.load(REST, 8); }
@@ -194,7 +200,7 @@
     if (e.positionX) { e.positionX.value = p.x; e.positionY.value = p.y; e.positionZ.value = p.z; e.forwardX.value = f.x; e.forwardY.value = f.y; e.forwardZ.value = f.z; e.upX.value = u.x; e.upY.value = u.y; e.upZ.value = u.z; }
     else { e.setPosition(p.x, p.y, p.z); e.setOrientation(f.x, f.y, f.z, u.x, u.y, u.z); }
     for (var i = 0; i < live.length; i++) { var w = live[i].at; if (w && live[i].end > ctx.currentTime) { _w.x = w.o.x; _w.y = w.o.y + w.y; _w.z = w.o.z; place3(w.p, _w); } }      // (o.follow: somebody who talks as they walk)
-    reasons(); if (ctx.currentTime > lookT || ctx.currentTime < lookT - 5) { lookT = ctx.currentTime + 0.35; var k = A.look(p.x, p.y, p.z); if (k !== A.place) go(k); }
+    reasons(); lungs(); if (ctx.currentTime > lookT || ctx.currentTime < lookT - 5) { lookT = ctx.currentTime + 0.35; var k = A.look(p.x, p.y, p.z); if (k !== A.place) go(k); }
   };
   A.at = function (x, y, z) { L.x = x; L.y = y; L.z = z; }; A.go = function (k) { go(k); };        // (tests)
 
