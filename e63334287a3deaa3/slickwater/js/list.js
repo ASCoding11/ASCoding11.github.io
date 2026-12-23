@@ -176,6 +176,7 @@
     life: `
       traffic
       peds
+      spots
       police
       events
       es/life`,
