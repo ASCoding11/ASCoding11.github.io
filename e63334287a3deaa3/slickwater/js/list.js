@@ -111,9 +111,9 @@
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
       city/landmarks/chelsea-lofts
-      city/landmarks/chelsea-street city/landmarks/chelsea-corners
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
+      city/landmarks/chelsea-own
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
