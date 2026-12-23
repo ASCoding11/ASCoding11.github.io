@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Home page: the trailer waits for you": "Página de inicio: el tráiler te espera",
+    "The trailer no longer plays by itself when you open the home page.": "El tráiler ya no se reproduce solo al abrir la página de inicio.",
+    "Find it near the bottom, under Games, and press it to watch with sound.": "Está casi al final, debajo de Games; púlsalo para verlo con sonido.",
+    "Home page": "Página de inicio",
     "Explore: walk into the Great Pyramid": "Explore: entra en la Gran Pirámide",
     "Explore": "Explore",
     "Go to the pyramids": "Ir a las pirámides",
