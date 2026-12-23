@@ -353,7 +353,9 @@
   RP.sys.add('rooms', {
     order: 70,
     init: function () { lightInit(); RP.City.on('drop', function (t) { X.list.forEach(function (r) { if (r.walls.some(function (w) { return w.t === t; })) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; else mendBox1(w); }); r.walls = []; go(r); } }); }); RP.City.on('far', function (t) { X.list.forEach(function (r) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; }); }); }); RP.City.on('near', function (t) { X.list.forEach(function (r) { if (r.st === 'in') cutBox(r); }); }); },
-    clear: function () { X.here = null; },
+    // (a new start takes every prompt away, but the rooms round you stay: theirs come back)
+    clear: function () { X.here = null; X.list.forEach(function (r) { r.uses = []; if (r.st === 'in') for (var k in RP.Use.all) if (k.indexOf('room.' + r.id + '.') === 0 || k.indexOf(r.id + '.') === 0) r.uses.push(RP.Use.all[k]); }); },
+    start: function () { X.list.forEach(function (r) { if (r.st === 'in') (r.uses || []).forEach(function (u) { if (!RP.Use.all[u.id]) RP.Use.add(u); }); r.uses = []; }); },
     step: function (dt) {
       for (var i = 0; i < X.list.length; i++) { var r = X.list[i]; if (r.st !== 'in') continue; for (var j = 0; j < r.partL.length; j++) r.partL[j].step(dt); if (r.def.step) r.def.step(r, dt); }
       var p = RP.G.player; if (p) { var h = X.of(p.pos.x, p.pos.z, p.pos.y); if (h !== X.here) { X.here = h; p.room = h ? h.id : null; RP.emit('room', p.room); } }
