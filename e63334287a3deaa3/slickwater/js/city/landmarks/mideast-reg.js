@@ -184,7 +184,7 @@
 
   // ------------------------------------------------------------------ the tower behind the store by the cathedral (1990): pale stone, a glass bay up each side, notched corners
   S('skt', { kind: 1, bay: 2.9, fh: 3.95, w: 1.75, h: 2.2, sill: 0.9, n: 1, dep: 0.25, px: 1, py: 1, tex: 'stone', wall: '#c4b9a5', mu: '#4d5254', jw: 1.45, jh: 0.98, bl: 0.3, e: 0.7 }); S('sktG', { kind: 1, bay: 1.5, fh: 3.95, w: 1.42, h: 3.5, sill: 0.2, n: 1, dep: 0.05, px: 1, py: 1, tex: 'stucco', wall: '#6b7a80', mu: '#8d989b', gl: '#b7cdd6', f0: 0.2, bl: 0.12, e: 0 });
-  big('saksTower', { T: D.saksTower, near: 160, high: 60, local: false, cut: [[675.9, -361.3, 3]], zones: [[0, 9, 'lobby', 1], [9, 200, 'skt']], par: 'rgLime', ph: 2, belts: [[41, 1, 0.6, 'rgLime', 1], [156, 1.2, 0.8, 'rgLime', 1]], top: 90, flood: ['#ffe8c2', 0.7, 0.4, 150, 176],
+  big('saksTower', { T: D.saksTower, near: 160, high: 60, local: true, cut: [[675.9, -361.3, 3]], zones: [[0, 9, 'lobby', 1], [9, 200, 'skt']], par: 'rgLime', ph: 2, belts: [[41, 1, 0.6, 'rgLime', 1], [156, 1.2, 0.8, 'rgLime', 1]], top: 90, flood: ['#ffe8c2', 0.7, 0.4, 150, 176],
     more: function (k) { [['n', 674.2, -387.7, 6, 5], ['s', 673.3, -341.6, 6, 5], ['e', 687.2, -364.7, 9, 8]].forEach(function (f) { E.front(k, f[0], f[1], f[2]); V.slab(k, -f[3], f[3], 57.2, 152, 0.35, 'sktG', { win: true }); }); k.at(); },
     det: function (k) { E.front(k, 'n', 676, -395.2); E.doors(k, 0, 3.4, 3.2, 'glassDoor', 0.12); E.canopy(k, 0, 5, 2, 4.4, 'chrome', { t: 0.35 }); } });
 
