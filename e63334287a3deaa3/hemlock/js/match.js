@@ -162,7 +162,11 @@
   M.interact = function (c, tg) {
     if (!tg) return;
     if (tg.kind === 'item') M.tryPickup(c, tg.it);
-    else if (tg.kind === 'climb') c.startClimb(tg.tree);
+    else if (tg.kind === 'climb') {
+      // (with no breath left they would slide straight back down: say so instead. Down is no effort)
+      if (c.isLocal && c.stamina < 8 && c.pos.y < tg.tree.perchY - 0.5) { HK.emit('msg', HK.t('You are too out of breath to climb. Rest a moment.')); HK.emit('nostam'); }
+      else c.startClimb(tg.tree);
+    }
   };
 
   // ------------------------------------------------------------------ fighting plumbing (routes to the network online)
@@ -175,12 +179,16 @@
 
   // ------------------------------------------------------------------ deaths and the winner
   // how each death reads in the feed: whole sentences, so a translation (js/es.js) can put the words in its own order
-  const HOW = { poison: '{name} ate something poisonous', hunger: '{name} ran out of food', fog: '{name} was lost to the fog', fall: '{name} fell from a height', drown: '{name} swam too far',
+  const HOW = { poison: '{name} ate something poisonous', hunger: '{name} ran out of food', fog: '{name} was lost to the fog', fall: '{name} fell from a height', drown: '{name} drowned', flooded: '{name} was pulled under by the flood',
     bolt: '{name} was struck by lightning', vent: '{name} stood on a steam vent', fire: '{name} was caught by the wildfire', flock: '{name} was chased down by crows',
     tree: '{name} was caught by a falling tree', crate: '{name} stood under a supply crate', herd: '{name} was run down by the herd',
     whirl: '{name} was swept away by the whirlpool' };
+  // the same to the one it happened to (their own end screen and list; everyone else reads their name). THEIRS: felled by you
+  const YOU = { poison: 'You ate something poisonous', hunger: 'You ran out of food', fog: 'You were lost to the fog', fall: 'You fell from a height', drown: 'You drowned', flooded: 'You were pulled under by the flood',
+    bolt: 'You were struck by lightning', vent: 'You stood on a steam vent', fire: 'You were caught by the wildfire', flock: 'You were chased down by crows', tree: 'You were caught by a falling tree',
+    crate: 'You stood under a supply crate', herd: 'You were run down by the herd', whirl: 'You were swept away by the whirlpool' };
   const BY = { knife: 1, sword: 1, axe: 1, spear: 1, bow: 1, fist: 1 };
-  const ARENA = { bolt: 1, vent: 1, fire: 1, flock: 1, tree: 1, crate: 1, herd: 1, whirl: 1 };
+  const ARENA = { bolt: 1, vent: 1, fire: 1, flock: 1, tree: 1, crate: 1, herd: 1, whirl: 1, flooded: 1 };
   M.onDeath = function (c, by, w, kind) {
     M.announceDeath(c.id, by, w, kind);
     if (M.net) M.net.event(['die', c.id, by, w, kind]);
@@ -195,12 +203,12 @@
     let text;
     // (someone who wounded them just before the arena finished the job still gets the kill)
     // (say() words it in whichever language is chosen at the time, so the end screen can be re-worded after a switch)
-    const L = HK.t, name = c.name, killer = k && k.name, beast = k && k.kind;
+    const L = HK.t, name = c.name, killer = k && k.name, beast = k && k.kind, mine = c.isLocal, my = k && k.isLocal, how = () => mine ? L(YOU[kind] || 'You died') : L(HOW[kind] || '{name} died', { name });
     let say;
-    if (k && k.isChar && k !== c && ARENA[kind]) { k.kills++; say = () => L('{line}, with {killer} close behind', { line: L(HOW[kind], { name }), killer }); }
-    else if (k && k.isChar && k !== c) { k.kills++; say = () => L(BY[w] ? '{name} fell to {killer}’s ' + (w === 'fist' ? 'fists' : w) : '{name} fell to {killer}', { name, killer }); }
-    else if (k && k.isAnimal) say = () => L('{name} was killed by a ' + beast, { name });
-    else say = () => L(HOW[kind] || '{name} died', { name });
+    if (k && k.isChar && k !== c && ARENA[kind]) { k.kills++; say = () => my ? L('{line}, with you close behind', { line: how() }) : L('{line}, with {killer} close behind', { line: how(), killer }); }
+    else if (k && k.isChar && k !== c) { k.kills++; say = () => { const what = w === 'fist' ? 'fists' : w; return my ? L(BY[w] ? '{name} fell to your ' + what : 'You felled {name}', { name }) : L((mine ? 'You' : '{name}') + ' fell to {killer}' + (BY[w] ? '’s ' + what : ''), { name, killer }); }; }
+    else if (k && k.isAnimal) say = () => L((mine ? 'You were' : '{name} was') + ' killed by a ' + beast, { name });
+    else say = how;
     text = say();
     const left = M.aliveCount();
     if (!M.log.some(e => e.id === c.id)) M.log.push({ id: c.id, name: c.name, color: c.color, place: left + 1, t: Math.max(0, M.time()), say });

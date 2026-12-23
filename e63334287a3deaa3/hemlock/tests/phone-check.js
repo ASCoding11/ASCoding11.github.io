@@ -32,6 +32,10 @@
  *   fair    each level's own breather after a hit, softer blows and start left alone (js/core.js: LEVELS), the fog that hurries for the
  *           last three, sleep that heals less unseen, and second place, which stays on the end screen
  *   warn    what is said about a danger is true where you stand, the same in the title and the line, and "no fog" leads round a fire
+ *   small   the small things: what a button that does nothing says, climbing down, food the logbook has cleared, two messages at a
+ *           time, the word after a parry, drowning in a flood, and "You" for the player it happened to
+ *   fits    on phones: messages, belt, buttons and the danger line clear of each other, the sleep words under nothing, the end screen's
+ *           buttons always on the screen
  *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  */
@@ -52,7 +56,7 @@ const buttons = p => p.evaluate(() => [...document.querySelectorAll('#touch .tb'
   const r = e.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2;
   return { id: e.id, w: r.width, h: r.height, x: cx, y: cy, word: e.textContent, px: parseFloat(getComputedStyle(e).fontSize), far: Math.max(...[t.left, t.right].flatMap(x => [t.top, t.bottom].map(y => Math.hypot(x - cx, y - cy)))), on: r.x >= 0 && r.y >= 0 && r.right <= innerWidth && r.bottom <= innerHeight };
 }));
-const wait = (p, ms) => p.waitForTimeout(ms), playing = async p => { await p.evaluate(() => { HK.Match.t0 = HK.now() - 1; }); await p.waitForFunction('HK.Match.phase === "play"', null, { timeout: 60000 }); await p.evaluate(() => { for (const c of HK.Match.chars) if (!c.isLocal) c.step = () => {}; HK.Match.me.hurt = () => {}; }); };
+const wait = (p, ms) => p.waitForTimeout(ms), playing = async p => { await p.evaluate(() => { HK.Match.t0 = HK.now() - 1; }); await p.waitForFunction('HK.Match.phase === "play"', null, { timeout: 240000 }); await p.evaluate(() => { for (const c of HK.Match.chars) if (!c.isLocal) c.step = () => {}; HK.Match.me.hurt = () => {}; }); };
 const PARTS = {
   async food(b) {      // the Eat key: safe food first, and wild food only on a second press
     const p = await page(b, 960, 540, false); await playing(p);
@@ -61,11 +65,11 @@ const PARTS = {
       clear(); me.give('redcap', 3); K.press('eat'); go(110); out.asked = [n('redcap'), !!me.poison, document.getElementById('msgs').textContent]; K.press('eat'); go(110); out.again = [n('redcap'), !!me.poison]; return out; });
     ok(r.safe[0] === 3 && r.safe[1] === 1 && !r.safe[2], 'Eat takes the ration, not the deadly mushroom before it', r); ok(r.asked[0] === 3 && !r.asked[1] && /logbook/.test(r.asked[2]), 'with wild food alone it asks first', r); ok(r.again[0] === 2 && r.again[1], 'and a second press eats it', r); await p.context().close();
   },
-  async boar(b) {      // swinging at a boar at your feet, looking about where a player looks: every weapon has to be able to hit it
+  async boar(b) {      // (a pause every hundred steps lets the browser clear up: without it this took six gigabytes) swinging at a boar at your feet, looking about where a player looks: every weapon has to be able to hit it
     const p = await page(b, 320, 200, false); await playing(p);
-    for (const [w, pit] of [['sword', -0.12], ['sword', -0.4], ['axe', -0.12], ['axe', -0.4], ['spear', -0.12], ['knife', -0.12]]) { const r = await p.evaluate(([w, pit]) => { const M = HK.Match, K = __HK__, me = M.me; K.manual(true); K.nodraw(true); let sw = 0, hit = 0, won = 0;
+    for (const [w, pit] of [['sword', -0.12], ['sword', -0.4], ['axe', -0.12], ['axe', -0.4], ['spear', -0.12], ['knife', -0.12]]) { const r = await p.evaluate(async ([w, pit]) => { const M = HK.Match, K = __HK__, me = M.me; K.manual(true); K.nodraw(true); let sw = 0, hit = 0, won = 0;
         for (let f = 0; f < 2; f++) { M.chars.slice(1).forEach((q, i) => { q.pos.set(200 + i * 5, q.pos.y, 200); }); M.animals.forEach(a => { a.pos.x = -220; }); me.belt.forEach((s, i) => { me.belt[i] = null; }); me.sel = 0; me.give(w, 1); me.hp = 100; me.stamina = 100; me.pos.set(20, HK.World.h(20, 0), 0); const a = HK.AI.makeAnimal('t' + w + f + pit, 'boar', 26, 0, true); M.animals.push(a); const h0 = M.mine.hits;
-          for (let i = 0; i < 1500 && a.alive && me.hp > 0; i++) { me.hp = Math.max(me.hp, 40); K.look(Math.atan2(a.pos.x - me.pos.x, a.pos.z - me.pos.z), pit); if (i % 8 === 0) K.draw(); if (Math.hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z) < 2.3 && me.act.type === 'idle' && me.stamina > 15) { K.press('attack'); sw++; } K.step(1); } hit += M.mine.hits - h0; if (!a.alive) won++; a.alive = false; a.pos.x = -230; } return { sw, hit, won }; }, [w, pit]);
+          for (let i = 0; i < 1500 && a.alive && me.hp > 0; i++) { me.hp = Math.max(me.hp, 40); K.look(Math.atan2(a.pos.x - me.pos.x, a.pos.z - me.pos.z), pit); if (i % 8 === 0) K.draw(); if (Math.hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z) < 2.3 && me.act.type === 'idle' && me.stamina > 15) { K.press('attack'); sw++; } K.step(1); if (i % 100 === 99) await new Promise(r => setTimeout(r)); } hit += M.mine.hits - h0; if (!a.alive) won++; a.alive = false; a.pos.x = -230; } return { sw, hit, won }; }, [w, pit]);
       console.log('  boar, ' + w + ', looking ' + Math.round(-pit * 57) + ' degrees down: ' + r.hit + ' of ' + r.sw + ' swings hit, ' + r.won + ' of 2 killed'); ok(r.won === 2 && r.hit >= r.sw * 0.45, w + ' can hit a boar', r); }
     await p.context().close();
   },
@@ -162,6 +166,34 @@ const PARTS = {
         // (it comes up by itself after a few seconds of play, which take minutes where there is no graphics card: waited for once, shown at once after that)
         if (w === 844 && k === 2 && lang === 'en') await q.waitForFunction('HK.UI.screen === "end"', null, { timeout: 400000 }); else await q.evaluate(() => { const i = HK.Game.endInfo; HK.UI.end(i[0](), i[1](), false); }); await wait(q, 300); await shot(q, 'place-' + k + '-' + lang + '-' + w); return q.evaluate(() => [document.getElementById('endTitle').textContent, document.getElementById('endLine').textContent, document.getElementById('end').className, document.querySelector('#end .card').scrollWidth <= document.querySelector('#end .card').clientWidth + 1]); };
       const two = await e(2), three = await e(3); ok((lang === 'en' ? /Second place/ : /Segundo/).test(two[0]) && /2 (of|de) 12/.test(two[1]) && (lang === 'en' ? /last one standing/ : /último en pie/).test(two[1]) && / p2\b/.test(two[2]) && two[3], say + 'second place, and who won', two); ok((lang === 'en' ? /Third/ : /Tercer/).test(three[0]) && /3 (of|de) 12/.test(three[1]) && / p3\b/.test(three[2]), say + 'third place', three); await q.context().close(); }
+  },
+  async small(b) {
+    const p = await page(b, 1366, 768, false); await playing(p);
+    const r = await p.evaluate(() => { const K = __HK__, M = HK.Match, W = HK.World, me = M.me, out = {}, $ = i => document.getElementById(i), says = () => $('msgs').textContent, hush = () => { $('msgs').textContent = ''; };
+      K.manual(true); HK.Arena.events.length = 0; HK.settings.name = ''; M.animals.forEach(a => { a.alive = false; }); for (const c of M.chars) if (c !== me) c.step = () => {}; M.t0 = HK.now() - 100000; M.checkWin = () => {}; M.chars.slice(1).forEach(q => q.pos.set(200, q.pos.y, 200)); const tick = (n, f) => { for (let i = 0; i < n; i++) { me.hp = 100; if (f) f(); K.step(1); } };
+      const t = W.trees.filter(t => t.perchY && Math.hypot(t.x, t.z) < 150)[5]; me.pos.set(t.x + t.r + 0.4, t.y, t.z); me.startClimb(t); tick(20); hush(); K.press('sleep'); tick(2); out.zClimb = says(); HK.UI.msg('-'); hush(); K.press('eat'); tick(2); out.rClimb = says();
+      me.climb = null; me.pos.set(t.x + t.r + 0.4, t.y, t.z); tick(30); me.stamina = 2; hush(); M.interact(me, { kind: 'climb', tree: t }); out.tired = [says(), !!me.climb];
+      // up in the branches: "Climb down" with forward held goes to the ground, and a fresh press turns you round
+      me.pos.set(t.x, t.perchY, t.z); me.vel.set(0, 0, 0); me.onPlat = true; me.stamina = 100; me.startClimb(t); K.key('KeyW', true); let low = 1e9; tick(600, () => { me.stamina = 100; if (me.climb) low = Math.min(low, me.pos.y); }); out.down = [!!me.climb, low < t.y + 1.2]; K.key('KeyW', false);
+      me.climb = null; me.pos.set(t.x, t.perchY, t.z); me.vel.set(0, 0, 0); me.startClimb(t); K.key('KeyW', true); tick(20); K.key('KeyW', false); tick(5); const y0 = me.pos.y; K.key('KeyW', true); tick(30); out.turn = me.climb ? me.pos.y > y0 : 'off'; K.key('KeyW', false); me.climb = null;
+      // food the logbook has been opened at
+      me.pos.set(40, W.h(40, 30), 30); tick(60); const good = HK.FORAGE.find(q => !M.toxic[q]), dead = HK.FORAGE.find(q => M.toxic[q] === 2), clear = () => { me.belt.fill(null); if (me.pack) me.pack.fill(null); me.hunger = 40; }, has = q => [...me.belt, ...(me.pack || [])].some(s => s && s.type === q);
+      clear(); me.give(dead, 1); me.give(good, 1); M.mine.read = false; hush(); K.press('eat'); tick(110); out.unread = [has(good), has(dead), says()]; HK.UI.logPage = 0; HK.UI.toggleLog(true); K.draw(); HK.UI.toggleLog(false); out.read = M.mine.read; tick(400); hush(); K.press('eat'); tick(110); out.known = [has(good), has(dead)]; tick(400); hush(); K.press('eat'); tick(5); out.dead = [has(dead), says()];
+      clear(); me.belt[0] = { type: 'sword', n: 1 }; me.pack = me.pack || [null, null, null, null]; me.give('apple', 1); out.belt = me.belt.some(s => s && s.type === 'apple'); clear(); me.belt[0] = { type: 'sword', n: 1 }; me.give('bandage', 1); me.give('apple', 1); me.give('ration', 1); out.free = me.belt.filter(s => !s).length;
+      hush(); for (let i = 0; i < 5; i++) HK.UI.msg('message ' + i, '', 9); out.msgs = $('msgs').children.length; me.riposteT = 0.9; K.draw(); out.open = [getComputedStyle($('open')).opacity, $('open').textContent]; me.riposteT = 0; K.draw(); out.shut = getComputedStyle($('open')).opacity; me.rest = 40; me.sleep(); K.step(2); K.draw(); out.dot = getComputedStyle($('reticle')).display; me.wake(); K.draw(); out.dot2 = getComputedStyle($('reticle')).display;
+      W.flood = W.flood || { fake: 1 }; const say = []; HK.on('feed', q => say.push(typeof q === 'function' ? q() : q)); M.log.length = 0; const k = M.chars[3]; M.announceDeath(me.id, null, 'flooded', 'flooded'); out.flood = M.log.map(q => q.say && q.say()); return out; });
+    ok(/hands are full/.test(r.zClimb) && /hands are full/.test(r.rClimb), 'Sleep and Eat on a trunk say why nothing happens', r); ok(/out of breath/.test(r.tired[0]) && !r.tired[1], 'no stamina to climb: it says so', r.tired); ok(!r.down[0] && r.down[1], 'Climb down with forward held gets you to the ground', r.down); ok(r.turn === true, 'forward pressed afresh climbs again', r.turn);
+    ok(r.unread[0] && r.unread[1] && /check the logbook/.test(r.unread[2]), 'food nobody has looked up: it asks', r.unread); ok(r.read && !r.known[0] && r.known[1], 'looked up and safe: eaten at once, and the safe one of the two', r); ok(r.dead[0] && /DEADLY/.test(r.dead[1]), 'looked up and deadly: it says so and waits', r.dead);
+    ok(r.belt && r.free >= 1, 'food goes on the belt, and a place stays free for a weapon', r); ok(r.msgs <= 2, 'two messages at a time', r.msgs); ok(+r.open[0] > 0.5 && /Strike now/.test(r.open[1]) && +r.shut < 0.5, 'after a parry the word is there, and goes', r); ok(r.dot === 'none' && r.dot2 !== 'none', 'no aiming dot while asleep', r); ok(/^You were pulled under by the flood/.test(r.flood[0] || ''), 'drowned by a flood says so, to "You"', r.flood); await p.context().close();
+  },
+  async fits(b) {
+    for (const [w, h, l] of [[390, 844, 'en'], [844, 390, 'es'], [667, 320, 'es'], [375, 667, 'es']]) { const q = await page(b, w, h, true), say = w + 'x' + h + ' ' + l; await q.evaluate(l => BackRoomLang.set(l), l); await playing(q);
+      const s = await q.evaluate(() => { const K = __HK__, M = HK.Match, me = M.me, $ = i => document.getElementById(i), box = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); }, meet = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]; K.manual(true); HK.Arena.events.length = 0; HK.UI.big('', 0); HK.UI.msg('x', '', 1); $('msgs').textContent = '';
+        M.t0 = HK.now() - 100000; for (const c of M.chars) if (c !== me) c.step = () => {}; HK.Arena.force('fire', me.pos.x, me.pos.z, 0.5, 60); K.step(60); K.draw(); HK.UI.msg('Te falta el aliento para trepar. Descansa un momento.', '', 9); HK.UI.msg('Te falta el aliento para trepar. Descansa un momento.', '', 9); const b = [...document.querySelectorAll('#belt .slot')].map(box), m = [...$('msgs').children].map(box), t = [...document.querySelectorAll('#touch .tb')].filter(e => e.offsetWidth).map(box), line = [...document.querySelectorAll('#hazLine span')].map(box), out = { over: [] };
+        for (const x of m) { if (b.some(y => meet(x, y))) out.over.push('message on belt'); if (t.some(y => meet(x, y))) out.over.push('message on a button'); if (line.some(y => meet(x, y))) out.over.push('message on the danger line'); } for (const x of b) if (t.some(y => meet(x, y))) out.over.push('belt on a button'); out.cut = [...document.querySelectorAll('#hazLine span')].filter(e => e.getClientRects().length > 1).length;
+        me.rest = 40; me.sleep(); K.step(2); K.draw(); const z = [...document.querySelectorAll('#sleep b, #sleep div')].filter(e => e.offsetWidth).map(box); out.sleep = z.every(x => x[0] >= 0 && x[2] <= innerWidth); out.on = [...document.querySelectorAll('#touch .tb, #belt .slot')].filter(e => e.offsetWidth && z.some(x => meet(x, box(e)))).map(e => e.id || 'slot'); if (out.on.length) out.sleep = false; me.wake();
+        M.log.length = 0; for (const c of M.chars) if (c !== me && c !== M.chars[4]) { c.alive = false; } me.alive = false; HK.UI.end('x', 'x', false); const e = [...document.querySelectorAll('#end .rowb .btn')].filter(e => e.offsetWidth).map(box); out.btn = e.length > 0 && e.every(x => x[1] >= 0 && x[3] <= innerHeight); return out; });
+      ok(!s.over.length, say + ': messages, belt, buttons and the danger line stay clear of each other', s); ok(!s.cut, say + ': the danger line breaks between its parts', s); ok(s.sleep, say + ': the sleep words lie under nothing', s); ok(s.btn, say + ": the end screen's buttons are on the screen", s); await q.context().close(); }
   },
   async warn(b) {
     const p = await page(b, 1366, 768, false); await playing(p);
@@ -329,7 +361,7 @@ const PARTS = {
 };
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r)); base = 'http://127.0.0.1:' + server.address().port;
-  const names = process.argv[2] ? [process.argv[2]] : Object.keys(PARTS), t0 = Date.now(), b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  const names = process.argv[2] ? [process.argv[2]] : Object.keys(PARTS), t0 = Date.now(), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--in-process-gpu', '--enable-webgl', '--ignore-gpu-blocklist'] });
   for (const n of names) { try { await PARTS[n](b); } catch (e) { ok(false, n + ' stopped', String(e.stack || e).slice(0, 700)); } console.log(n + ' done, ' + Math.round((Date.now() - t0) / 1000) + ' s'); }
   await b.close(); server.close(); console.log(`${good} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
 })();

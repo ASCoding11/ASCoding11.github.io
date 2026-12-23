@@ -291,7 +291,7 @@
     HK.Body.clear(HK.Game.scene);
     HK.Fauna.clear(HK.Game.scene);
     Items.clear(); HK.FX.clear(); HK.Arena.clear(); C.arrows.length = 0;
-    document.getElementById('sleep').classList.remove('on');
+    document.getElementById('sleep').classList.remove('on'); document.body.classList.remove('asleep');
     UI.show('lobby'); refreshLobby();
   }
   function startMatch(ms, level) {

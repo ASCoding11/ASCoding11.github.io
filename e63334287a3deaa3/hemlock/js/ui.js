@@ -45,7 +45,7 @@
     const box = $('msgs'), d = document.createElement('div');
     d.textContent = text; if (tone) d.className = tone;
     box.prepend(d);
-    while (box.children.length > 4) box.lastChild.remove();
+    while (box.children.length > 2) box.lastChild.remove();      // (two at a time: more is a wall of words)
     const ms = secs ? secs * 1000 : tone === 'bad' ? 5200 : 3200;
     setTimeout(() => { d.style.opacity = 0; }, ms);
     setTimeout(() => d.remove(), ms + 600);
@@ -150,6 +150,7 @@
     const M = HK.Match, p = UI.logPage;
     let h = '';
     if (p === 0) {
+      if (M.mine) M.mine.read = true;      // (entity.js: eatKey)
       h = '<h3>' + L('What you can forage') + '</h3><p class="new">' + L('Which ones are deadly changes every match. Look here each time.') + '</p>';
       for (const t of HK.FORAGE) {
         const tox = M.toxic[t] || 0;
@@ -275,7 +276,7 @@
   const titled = name => { const t = HK.Goals.title(); return t ? L('{name}, {title}', { name, title: t }) : ''; };
   const recHtml = name => { const t = titled(name), r = recLine(); return (t ? '<b>' + esc(t) + '</b>' + (r ? '<br>' : '') : '') + esc(r); };
   function drawRec() {
-    $('rec').innerHTML = recHtml(HK.settings.name || L('Contender')); $('rec').hidden = !$('rec').textContent;
+    $('rec').innerHTML = recHtml(HK.settings.name || L('You')); $('rec').hidden = !$('rec').textContent;
     const l = HK.Goals.state(); $('goalSum').textContent = L('Goals: {n} of {of}', { n: l.filter(g => g.done).length, of: l.length });
     $('goals').innerHTML = l.map(g => '<li' + (g.done ? ' class="done"' : '') + '><span>' + esc(L(g.say)) + '</span>' + (g.done ? '<button class="btn" data-goal="' + g.id + '" aria-pressed="' + g.worn + '">' + esc(L(g.worn ? 'Worn' : 'Wear')) + '</button>' : '<em>' + g.n + ' / ' + g.of + '</em>') + '<small>' + esc(L('Title: {title}', { title: L(g.title) })) + '</small></li>').join('');
   }
@@ -322,11 +323,11 @@
     const cell = (v, k) => '<div><b>' + esc(v) + '</b><span>' + esc(L(k)) + '</span></div>';
     let h = '<div class="me">' + cell(mmss(t), 'Time') + cell(me.kills, 'Felled') + cell(s.hits, 'Hits') + cell(s.blocks, 'Blocks') + cell(s.parries, 'Parries') + cell(dist, 'Distance') + cell(s.ate, 'Meals') + '</div>';
     for (const id of HK.Goals.fresh) { const g = HK.Goals.LIST.find(q => q.id === id); h += '<p class="rec goal"><b>' + esc(L('Goal reached: {goal}', { goal: L(g.say) })) + '</b><br>' + esc(L('Your new title: {title}', { title: L(g.title) })) + '</p>'; }
-    if (recLine()) h += '<p class="rec">' + (M.placed && M.placed.best ? '<b>' + esc(L('Your best place yet!')) + '</b> ' : '') + recHtml(me.name) + '</p>';
+    if (recLine()) h += '<p class="rec">' + (M.placed && M.placed.best ? '<b>' + esc(L('Your best place yet!')) + '</b> ' : '') + recHtml(HK.settings.name || L('You')) + '</p>';
     const row = (place, c, text, when, cls) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><em>' + place + '</em><i style="background:#' + ('000000' + (c.color >>> 0).toString(16)).slice(-6) + '"></i><span>' + esc(text) + tag(c.isLocal ? HK.Goals.title() : HK.Goals.titleOf(c.title)) + '</span><time>' + when + '</time><small>' + (c.kills || 0) + '</small></li>';
     const rows = [], w = over && M.winner ? M.byId(M.winner) : null;
-    if (w) rows.push(row(1, w, L('{name} walked out', { name: w.name }), mmss(M.endAt), 'win' + (w === me ? ' you' : '')));
-    if (!over) for (const c of standing(M)) rows.push(row('–', c, L('{name} is still standing', { name: c.name }), '', c === me ? 'you' : ''));
+    if (w) rows.push(row(1, w, w === me ? L('You walked out') : L('{name} walked out', { name: w.name }), mmss(M.endAt), 'win' + (w === me ? ' you' : '')));
+    if (!over) for (const c of standing(M)) rows.push(row('–', c, c === me ? L('You are still standing') : L('{name} is still standing', { name: c.name }), '', c === me ? 'you' : ''));
     for (const e of M.log.slice().sort((a, b) => a.place - b.place)) rows.push(row(e.place, M.byId(e.id) || e, e.say(), mmss(e.t), e.id === me.id ? 'you' : ''));
     for (const c of M.chars) if (!c.present && c !== w && !M.log.some(e => e.id === c.id)) rows.push(row('–', c, L('{name} left the match', { name: c.name }), '', ''));
     return h + '<div class="h"><span>' + esc(L('How it went')) + '</span><span>' + esc(L('kills')) + '</span></div><ol>' + rows.join('') + '</ol>';
@@ -362,6 +363,8 @@
   }
   // (the same words in the title that comes up as something is let loose and in the line at the top: HK.Arena.where)
   const WHERE = { in: 'you are in it', path: 'in its path', high: 'on high ground', clear: 'out of its path' };
+  // (each part of the line stays whole when it takes two rows)
+  const parts = s => s.split(' · ').map((q, i, l) => '<span>' + esc(q) + (i < l.length - 1 ? ' ·' : '') + '</span>').join(' ');
   let wayT = 0, way = null;
   UI.update = function (dt, me, camYaw, view) {
     const M = HK.Match;
@@ -404,14 +407,14 @@
       const far = L('{m} m {dir}', { m: Math.round(Math.max(0, dist - (hz.kind === 'pack' ? 0 : hz.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(hz.x - hp.x, hz.z - hp.z))) });
       // (in the way of a stampede: how long until it gets here; of a fire: how far off the flames are)
       const wait = w.k === 'path' && w.s != null ? (w.s > 0.5 ? ' · ' + Math.ceil(w.s) + ' s' : '') : w.k === 'path' && secs <= 0 ? ' · ' + L('flames {m} m off', { m: Math.max(5, Math.round(w.m / 5) * 5) }) : secs > 0 ? ' · ' + secs + ' s' : '';
-      set('hazLine', 'text', L(d.name) + ' · ' + (hz.kind === 'pack' && secs <= 0 ? L('on the hunt') : WHERE[w.k] ? L(WHERE[w.k]) : far) + wait);
+      set('hazLine', 'html', parts(L(d.name) + ' · ' + (hz.kind === 'pack' && secs <= 0 ? L('on the hunt') : WHERE[w.k] ? L(WHERE[w.k]) : far) + wait));
       set('hazLine', 'cls', w.k === 'in' || w.k === 'path' ? 'bad' : '');
     } else if ((gf = M.phase === 'play' ? HK.Arena.gift(hp.x, hp.z, tn) : null)) {
       const secs = Math.ceil(gf.ts - tn), under = secs > 0 && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === gf;
       const far = L('{m} m {dir}', { m: Math.round(Math.hypot(gf.x - hp.x, gf.z - hp.z) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(gf.x - hp.x, gf.z - hp.z))) });
-      set('hazLine', 'text', L('Supply crate') + ' · ' + (under ? L('right above you') : far) + (secs > 0 ? ' · ' + secs + ' s' : ' · ' + L('landed')));
+      set('hazLine', 'html', parts(L('Supply crate') + ' · ' + (under ? L('right above you') : far) + (secs > 0 ? ' · ' + secs + ' s' : ' · ' + L('landed'))));
       set('hazLine', 'cls', under ? 'bad' : 'good');
-    } else set('hazLine', 'text', '');
+    } else set('hazLine', 'html', '');
     // compass
     if (!cmp) {
       cmp = [];
@@ -448,9 +451,10 @@
     if (me.sickT > 0) st += chip('Sick');
     if (me.hunger <= 0) st += chip('Starving'); else if (me.hunger < 15) st += chip('Hungry');
     if (me.rest <= 0) st += chip('Exhausted', true); else if (me.rest < T.TIRED_AT) st += chip('Tired', true);
-    if (me.riposteT > 0) st += chip('Opening!', true);
     if (me.concealed) st += chip('Hidden', true);
     set('status', 'html', st);
+    // after a parry: the moment to strike back, under the aiming dot, with the time left running out
+    const op = me.alive && me.riposteT > 0; set('open', 'op', op ? 1 : 0); if (op) $('open').lastChild.firstChild.style.width = clamp(me.riposteT / 1.1, 0, 1) * 100 + '%';
     // bow draw
     set('drawbar', 'op', me.act.type === 'draw' ? 1 : 0);
     if (me.act.type === 'draw') $('drawbar').firstChild.style.width = (me.drawK * 100) + '%';
@@ -658,7 +662,7 @@
     });
     HK.on('nostam', () => { const b = document.querySelector('#vitals .bar.st'); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); });
     HK.on('kill', name => UI.big('<small>' + esc(L('You felled {name}', { name })) + '</small>', 2.5));
-    HK.on('sleep', on => { $('sleep').classList.toggle('on', on); });
+    HK.on('sleep', on => { $('sleep').classList.toggle('on', on); document.body.classList.toggle('asleep', on); });
     HK.on('go', () => { UI.big(L('GO'), 1.2); });
     HK.on('hurry', () => { const M = HK.Match; UI.big('<small>' + esc(L('Only {n} left. The fog is hurrying!', { n: M.aliveCount() })) + '</small>', 3); });
     // something has been let loose (arena.js): what, and where it is from you
@@ -670,7 +674,7 @@
       UI.big('<span class="az' + (d.gift ? ' gift' : '') + '">' + L(d.name) + '</span><small>' + where + '</small>', 3.6);
       if (me.alive && dist < e.r + (pack ? 70 : d.gift ? 160 : 45)) UI.msg(L(d.tip), d.gift ? 'good' : 'bad');
     });
-    HK.on('matchStart', () => { beltSig = ''; cache = {}; $('hazLine').textContent = ''; UI.toggleMap(false); $('feed').innerHTML = ''; $('msgs').innerHTML = ''; $('sleep').classList.remove('on'); UI.logPage = 0; });
+    HK.on('matchStart', () => { beltSig = ''; cache = {}; $('hazLine').textContent = ''; UI.toggleMap(false); $('feed').innerHTML = ''; $('msgs').innerHTML = ''; $('sleep').classList.remove('on'); document.body.classList.remove('asleep'); UI.logPage = 0; });
     // the preview page (a hosted copy outside the site) can't reach the game database: solo only there
     if (window.HK_PREVIEW) { $('onlineBox').hidden = true; $('btnSite').hidden = true; $('draftNote').hidden = false; $('draftNote').textContent = L('Playable preview: you against 11 bots. Online rooms run from the real site, not from this preview page.'); }
     // English / Spanish switched (lang.js): redo what this file put together itself (fixed page text switches by itself)

@@ -165,7 +165,8 @@
     }
     ai.target = tgt;
     if (tgt && tgt.isChar && ai.state === 'fight') ai.foughtAt = t;
-    if (heard && tgt.isLocal && !HK.heardTold) { HK.heardTold = true; HK.emit('msg', HK.t('They heard you coming. Running is heard a long way off; crouch to creep up on someone.'), 'bad'); }
+    if (heard && tgt.isLocal && !HK.heardTold && t > 60) {      // (not in the opening rush, when everyone runs)
+      HK.heardTold = true; HK.emit('msg', HK.t('They heard you coming. Running is heard a long way off; crouch to creep up on someone.'), 'bad'); }
     const myR = Math.max(rankOf(c.item), bestRank(c));
     const zone = M.zone || M.zoneAt(Math.max(0, t));
     const dz0 = Math.hypot(c.pos.x - zone.x, c.pos.z - zone.z), dz1 = Math.hypot(c.pos.x - zone.nx, c.pos.z - zone.nz);
