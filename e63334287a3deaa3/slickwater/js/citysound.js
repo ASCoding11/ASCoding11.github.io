@@ -13,7 +13,7 @@
   var A = RP.Audio, S = RP.CitySound = { now: {}, on: true, events: 0 }, loops = {}, quiet = {}, next = 0, things = [], fear = 0, t = 0, F = null, E = {}, loading = {}, muffle = 1, NYC = [
     // [x, z, how far it reaches, how many people, how much traffic]: districts by their middle, the strongest wins; anywhere else is OTHER
     [0, 0, 520, 1, 1], [500, 500, 900, 0.75, 1], [900, 236, 380, 0.8, 0.9], [560, -400, 800, 0.7, 0.95], [-250, 950, 420, 0.8, 0.95], [28, 3070, 800, 0.6, 0.45], [700, 3100, 700, 0.7, 0.55], [600, 3900, 600, 0.75, 0.6], [1353, 4659, 420, 0.85, 0.6],
-    [900, 5700, 700, 0.55, 0.5], [2648, 5463, 500, 0.4, 0.3], [3630, 3485, 900, 0.4, 0.3], [-700, 1700, 700, 0.45, 0.6], [1700, 2900, 700, 0.6, 0.5]], OTHER = [0.35, 0.55];
+    [900, 5700, 700, 0.55, 0.5], [-700, 1700, 700, 0.45, 0.6], [1700, 2900, 700, 0.6, 0.5]], OTHER = [0.35, 0.55];
   function sm(a, b, v) { v = (v - a) / (b - a); return v < 0 ? 0 : v > 1 ? 1 : v * v * (3 - 2 * v); }
   // people and cars through the day: hour, share
   var DAY = [[0, 0.3, 0.45], [2, 0.12, 0.25], [4, 0.04, 0.15], [6, 0.2, 0.45], [8, 0.8, 1], [10, 0.8, 0.9], [13, 1, 0.9], [17, 1, 1], [19, 0.95, 0.95], [21, 0.75, 0.75], [24, 0.3, 0.45]];
@@ -23,19 +23,40 @@
     o = o || o; F = F || {}; var C = RP.City, h = RP.Clock ? RP.Clock.h : 14, W = RP.Weather || {}, i, k, g = 0, w = 0, r = 0, e, C_ = C && C.kind;
     if (C_) for (i = 0; i < 17; i++) { var a = i * 2.4, d = i * 5.2; k = C.kind(x + Math.cos(a) * d, z + Math.sin(a) * d); if (k === 0 || k === 8) r++; else if (k === 4 || k === 5 || k === 11 || k === 12) g++; else if (k === 15) w++; }
     var P = OTHER[0], T = OTHER[1]; for (i = 0; i < NYC.length; i++) { var n = NYC[i], q = 1 - sm(0.45, 1, Math.hypot(x - n[0], z - n[1]) / n[2]); if (q > 0) { P = Math.max(P, OTHER[0] + (n[3] - OTHER[0]) * q); T = Math.max(T, OTHER[1] + (n[4] - OTHER[1]) * q); } }
-    F.h = h; F.dark = RP.night != null ? RP.night : (h < 6 || h > 20 ? 1 : 0); F.rain = W.rain || 0; F.green = g / 17; F.road = Math.min(1, r / 6);
+    var R = RP.Roads, L = R && R.near ? R.near(x, z, 26) : null, wide = 0; if (L) for (i = 0; i < L.length; i++) if (L[i].e.w > wide) wide = L[i].e.w; F.ave = L ? sm(9, 17, wide) : 0.6;                // an avenue, or a side street between two of them
+    F.dawn = h > 4.6 && h < 8 ? sm(4.6, 5.4, h) * (1 - sm(6.8, 8, h)) : 0; F.h = h; F.dark = RP.night != null ? RP.night : (h < 6 || h > 20 ? 1 : 0); F.rain = W.rain || 0; F.green = g / 17; F.road = Math.min(1, r / 6);
     F.inPark = F.green > 0.55 && x > -300 && x < 640 && z < -1120 && z > -5320 ? 1 : F.green > 0.6 ? 0.7 : 0;
-    // the rivers: the island's edges are roughly here; the harbour is south of the Battery
-    F.water = Math.max(w > 4 ? 0.35 : 0, C && C.shore ? C.shore(x, z) : Math.max(1 - Math.abs(x - (z < 1200 ? -1420 : -1150 + (z - 1200) * 0.17)) / 160, z > 6400 ? 1 - Math.abs(z - 6700) / 260 : 0, 0));
-    F.high = sm(18, 90, y); F.room = A.indoor ? (A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(60, 150, Math.hypot(x - 175, z - 5480));          // (the memorial at the World Trade Center: the city steps back there)
+    // the rivers and the harbour: how near is water that isn't a pond (js/sea.js says what is land)
+    var N = RP.Sea && RP.Sea.land, near_ = 0; if (N) for (i = 0; i < 24 && near_ < 1; i++) { var u = i % 8 * 0.785, l = i < 8 ? 28 : i < 16 ? 75 : 140; if (!N(x + Math.cos(u) * l, z + Math.sin(u) * l)) near_ = i < 8 ? 1 : i < 16 ? 0.6 : 0.25; if (near_ && i % 8 === 7) break; }
+    F.water = Math.max(w > 4 ? 0.35 : 0, near_);
+    F.high = sm(18, 90, y); F.kind = A.indoor || y < -4 ? S.known(x, y, z) : null; F.room = F.kind === 'station' ? 'tunnel' : A.indoor ? (F.kind || A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(75, 150, Math.hypot(x - 458, z - 5628));          // (the memorial at the World Trade Center: the city steps back there)
     F.people = P * day(h, 1) * (1 - F.rain * 0.65) * (1 - F.inPark * 0.75) * (1 - fear); F.cars = T * day(h, 2) * (1 - F.inPark * 0.8); S.last = F; return F;
   };
+  // rooms people know, by what they are called (RP.Rooms' id, or the name of an indoor zone in RP.W): which echo (RP.Audio SPACE), which background, and what is heard now and then:
+  // [clip, how many an hour, how near, how far, loudness]
+  var KNOWN = S.KNOWN = [
+    [/central|terminal|concourse/i, { echo: 'concourse', bed: { hall: 1 }, now: [['chime', 26, 25, 45, 0.3], ['flap', 14, 12, 30, 0.12]] }],
+    [/library|reading/i, { echo: 'library', bed: { hall: 0.12, hvac: 0.12 }, now: [['page', 420, 3, 12, 0.32], ['chair', 50, 6, 20, 0.35], ['door.wood.shut', 14, 25, 40, 0.1]] }],
+    [/station|platform|subway/i, { echo: 'station', bed: { platform: 0.8 }, now: [['turnstile', 150, 8, 26, 0.4], ['swipe.bad', 26, 8, 26, 0.35], ['drip', 160, 4, 14, 0.3]] }],
+    [/garage|parking|workshop/i, { echo: 'garage', bed: { hvac: 0.32 }, now: [['drip', 260, 3, 12, 0.35], ['pipe', 5, 14, 25, 0.12]], tube: true }],
+    [/church|cathedral|chapel/i, { echo: 'church', bed: { hall: 0.06 }, now: [['door.wood.shut', 12, 25, 45, 0.12], ['page', 40, 6, 20, 0.35]] }], [/vault|strongroom/i, { echo: 'vault', bed: { hvac: 0.2 }, now: [] }]
+  ], asked = {}, room = null;
+  S.known = function (x, y, z) {   // 'concourse', 'library' ...: the kind of room at a point, or null
+    var h = RP.Rooms && RP.Rooms.here, q = !h && RP.W && RP.W.indoor ? RP.W.indoor(x, y, z) : null, n = h && h.id || q && q.name || '', k = asked[n]; if (k === undefined) { k = null; for (var i = 0; n && i < KNOWN.length; i++) if (KNOWN[i][0].test(n)) { k = KNOWN[i][1]; break; } asked[n] = k; }
+    if (k !== room) { if (room || k) A.roomIs(k ? k.echo : null); room = k; if (tube) { tube.stop(0.3); tube = null; } } return k ? k.echo : null;
+  };
+  var tube = null;
+  // the small sounds of a room, one at a time
+  function inside(x, y, z, dt) {
+    if (!room) return; if (room.tube && !tube && A.has('tube')) { _p.x = x + 3; _p.y = y + 1.2; _p.z = z + 2; tube = A.loop('tube', { pos: _p, gain: 0.34, bus: 'amb', ref: 2.5, roll: 1.3 }); }
+    if ((S.hush = Math.max(0, (S.hush || 0) - (RP.PlaceSound ? 0 : dt))) > 0) return; for (var i = 0, a, d, e; i < room.now.length; i++) { e = room.now[i]; if (Math.random() > e[1] / 3600 * dt) continue; a = Math.random() * 6.283; d = e[2] + Math.random() * (e[3] - e[2]); _p.x = x + Math.cos(a) * d; _p.z = z + Math.sin(a) * d; _p.y = y + (e[0] === 'chime' ? 8 : 0); if (A.play(e[0], { pos: _p, gain: e[4], bus: 'amb', ref: Math.max(3, e[2] * 0.6), rev: 0.9, wall: false, prio: 0 })) { S.events++; S.hush = 0.8; } return; }
+  }
   // how loud each bed is, 0 to 1, from the scene
   var BEDS = S.BEDS = {
-    avenue: function (f) { return f.cars * f.road * 1.15 * (1 - f.high * 0.75); }, street: function (f) { return (0.15 + f.cars * 0.75) * (1 - f.inPark * 0.6) * (1 - f.dark * 0.35) * (1 - f.high * 0.3); }, crowd: function (f) { return Math.pow(f.people, 1.4) * 1.1 * (1 - f.high); },
-    calm: function (f) { return (0.3 + f.high * 0.35) * (1 - f.dark * 0.6); }, night: function (f) { return f.dark * 0.5 * (1 - f.cars * 0.4); }, park: function (f) { return f.inPark * (0.75 - f.dark * 0.4); }, birds: function (f) { return f.h > 5 && f.h < 19.5 ? (f.inPark * 0.7 + f.green * 0.25) * (f.h < 8.5 ? 1.3 : 0.8) * (1 - f.rain) : 0; },
+    avenue: function (f) { return f.cars * f.road * (0.55 + f.ave * 0.75) * (1 - f.high * 0.75); }, street: function (f) { return (0.15 + f.cars * 0.75) * (1 - f.inPark * 0.6) * (1 - f.dark * 0.35) * (1 - f.high * 0.3); }, crowd: function (f) { return Math.pow(f.people, 1.4) * 1.1 * (1 - f.high); },
+    calm: function (f) { return (0.3 + f.high * 0.35) * (1 - f.dark * 0.6); }, night: function (f) { return f.dark * 0.5 * (1 - f.cars * 0.4); }, park: function (f) { return f.inPark * (0.75 - f.dark * 0.4); }, birds: function (f) { return f.h > 4.6 && f.h < 19.5 ? (f.inPark * 0.7 + f.green * 0.25) * (0.75 + f.dawn * 0.9) * (1 - f.rain) : 0; },
     river: function (f) { return f.water * 0.9; }, rain: function (f) { return f.rain > 0.02 ? Math.min(1, 0.35 + f.rain) * (1 - f.high * 0.2) : 0; }, downpour: function (f) { return f.rain > 0.6 ? (f.rain - 0.6) * 1.6 : 0; }, wind: function (f) { return f.high * 0.75 + f.water * 0.25; }
-  }, INSIDE = { hall: function (f) { return f.room === 'hall' ? 0.2 + 0.7 * day(f.h, 1) : 0; }, platform: function (f) { return f.room === 'tunnel' ? 0.8 : 0; } };
+  }, INSIDE = { hall: function (f) { return f.kind ? (room && room.bed.hall || 0) * (0.2 + 0.7 * day(f.h, 1)) : f.room === 'hall' ? 0.2 + 0.7 * day(f.h, 1) : 0; }, platform: function (f) { return f.room === 'tunnel' ? 0.8 : 0; } };
   S.room = null;                                          // a room may ask for a bed of its own: RP.CitySound.room = { bar: 0.7, hvac: 0.4 }
   var OUT = Object.keys(BEDS), IN = Object.keys(INSIDE), ALL = OUT.concat(IN, ['hvac', 'bar', 'play']);
   function set(name, v) {
@@ -44,33 +65,35 @@
     if (!l) l = loops[name] = A.loop(name, { gain: 0.0001, bus: 'amb', lp: 18000, fade: 1 }); l.gain(v, 0.7); l.lp(muffle > 0.9 ? 18000 : 500 + 5000 * muffle * muffle, 0.3);
   }
   function mix(x, y, z) {
-    var f = S.scene(x, y, z), i, k, v, r = S.room, out = f.room === 'tunnel' ? 0 : f.room ? 0.28 : f.car ? 0.5 : 1; muffle = f.room ? 0.25 : f.car ? 0.45 : 1; out *= 1 - f.solemn * 0.7;
+    var f = S.scene(x, y, z), i, k, v, r = S.room, out = f.room === 'tunnel' ? 0 : f.room ? 0.2 : f.car ? 0.32 : 1; muffle = f.room ? 0.25 : f.car ? 0.45 : 1; out *= 1 - f.solemn * 0.7;
     for (i = 0; i < OUT.length; i++) { k = OUT[i]; v = S.on ? BEDS[k](f) * out : 0; if (k === 'rain' && f.car) v *= 1.3; S.now[k] = v; set(k, v); }
     for (i = 0; i < IN.length; i++) { k = IN[i]; v = S.on && !(r && r[k] != null) ? INSIDE[k](f) : 0; if (r && r[k] != null) v = r[k]; S.now[k] = v; set(k, v); }
-    for (i = OUT.length + IN.length; i < ALL.length; i++) { k = ALL[i]; v = S.on && f.room && r && r[k] || 0; S.now[k] = v; set(k, v); }
+    for (i = OUT.length + IN.length; i < ALL.length; i++) { k = ALL[i]; v = S.on && f.room && (r ? r[k] : room && room.bed[k]) || 0; S.now[k] = v; set(k, v); }
   }
 
   // ------------------------------------------------------------------ events: name, how many an hour of play (at most), when, [nearest, farthest], loudness, options
   var EVENTS = S.EVENTS = [
-    ['horn.far', 130, function (f) { return f.cars * (1 - f.inPark * 0.7); }, 60, 160, 0.55], ['horn', 45, function (f) { return f.cars * f.road; }, 35, 120, 0.4], ['siren.far', 14, function (f) { return 0.4 + f.cars * 0.6; }, 200, 420, 0.8], ['siren.near', 4, function (f) { return f.road * 0.8; }, 90, 200, 0.55],
-    ['airbrake', 40, function (f) { return f.cars * f.road; }, 25, 80, 0.28], ['truck', 14, function (f) { return f.h > 23 || f.h < 7 ? 1 : 0.15; }, 40, 120, 0.4], ['motorbike', 10, function (f) { return f.road * 0.8; }, 40, 130, 0.45], ['caralarm', 3, function (f) { return f.dark * 0.8 + 0.2; }, 100, 260, 0.4],
-    ['plane', 7, function (f) { return 0.5 + f.inPark * 0.5; }, 400, 700, 0.8], ['heli', 5, function (f) { return 0.4 + f.water * 0.6; }, 250, 500, 0.8], ['dog', 14, function (f) { return f.inPark * 0.9 + (1 - f.cars) * 0.3; }, 30, 90, 0.4], ['bird', 90, function (f) { return f.h > 5 && f.h < 19 ? f.green * (1 - f.rain) : 0; }, 10, 35, 0.2],
-    ['pigeon', 26, function (f) { return f.h > 6 && f.h < 19.5 ? (1 - f.inPark * 0.4) * (1 - f.rain) * (1 - f.high) : 0; }, 6, 22, 0.16], ['flap', 18, function (f) { return f.h > 6 && f.h < 19.5 ? 0.6 * (1 - f.rain) : 0; }, 5, 18, 0.15], ['ball', 10, function (f) { return f.court ? 1 : 0; }, 15, 50, 0.14],
-    ['thunder', 60, function (f) { return f.rain > 0.75 ? 1 : 0; }, 300, 900, 1]
+    ['horn.far', 130, function (f) { return f.cars * (1 - f.inPark * 0.7); }, 60, 160, 0.55], ['horn', 45, function (f) { return f.cars * f.road; }, 35, 120, 0.4], ['siren.far', 14, function (f) { return 0.4 + f.cars * 0.6; }, 260, 800, 0.62], ['siren.near', 4, function (f) { return f.road * 0.8; }, 90, 200, 0.55],
+    ['airbrake', 40, function (f) { return f.cars * f.road; }, 25, 80, 0.28], ['truck', 14, function (f) { return (f.h > 23 || f.h < 7 ? 1 : 0.15) * (1 - f.inPark); }, 40, 120, 0.4], ['motorbike', 10, function (f) { return f.road * 0.8; }, 40, 130, 0.45], ['caralarm', 3, function (f) { return f.dark * 0.8 + 0.2; }, 100, 260, 0.4],
+    ['plane', 7, function (f) { return 0.5 + f.inPark * 0.5; }, 400, 700, 0.8], ['heli', 5, function (f) { return 0.4 + f.water * 0.6; }, 250, 500, 0.8], ['dog', 14, function (f) { return f.inPark * 0.9 + (1 - f.cars) * 0.3; }, 30, 90, 0.4], ['bird', 90, function (f) { return f.h > 4.6 && f.h < 19 ? f.green * (1 - f.rain) * (1 + f.dawn * 2) : 0; }, 10, 35, 0.2],
+    ['pigeon', 26, function (f) { return f.h > 6 && f.h < 19.5 ? (1 - f.inPark * 0.4) * (1 - f.rain) * (1 - f.high) : 0; }, 6, 22, 0.16], ['flap', 18, function (f) { return f.h > 6 && f.h < 19.5 ? 0.6 * (1 - f.rain) : 0; }, 5, 18, 0.15],
+    ['thunder', 60, function (f) { return f.rain > 0.75 ? 1 : 0; }, 300, 900, 0.7]
   ], _p = { x: 0, y: 0, z: 0 }, last = null;
   var under = 60;                                        // seconds to the next train under the street
   function events(x, y, z, dt) {
     var f = F, i, e, a, d; if (!f || !A.has('horn')) return; if (f.room && f.room !== 'room') { trains(f, x, y, z, dt); return; }
-    for (i = 0; i < EVENTS.length; i++) {
-      e = EVENTS[i]; if (e === last || Math.random() > e[1] / 3600 * e[2](f) * dt) continue; last = e; a = Math.random() * 6.283; d = e[3] + Math.random() * (e[4] - e[3]); _p.x = x + Math.cos(a) * d; _p.z = z + Math.sin(a) * d; _p.y = y + (e[0] === 'plane' || e[0] === 'heli' ? 180 : e[0] === 'flap' || e[0] === 'bird' ? 6 : 2);
-      if (A.play(e[0], { pos: _p, gain: e[5] * (f.room ? 0.35 : f.car ? 0.6 : 1), bus: 'amb', ref: Math.max(8, e[3] * 0.7), roll: 0.8, far: 1000, rev: 0.6, prio: 0, wall: false, lp: f.room ? 900 : 0, vary: e[0] === 'horn' ? 0.12 : 0.05 })) S.events++; break;
+    if (!(S.hush > 0)) for (i = 0; i < EVENTS.length; i++) {
+      e = EVENTS[i]; if (e === last && e[1] < 60 || Math.random() > e[1] / 3600 * e[2](f) * dt) continue; last = e; a = Math.random() * 6.283; d = e[3] + Math.random() * (e[4] - e[3]); _p.x = x + Math.cos(a) * d; _p.z = z + Math.sin(a) * d; _p.y = y + (e[0] === 'plane' || e[0] === 'heli' ? 180 : e[0] === 'flap' || e[0] === 'bird' ? 6 : 2);
+      if (A.play(e[0], { pos: _p, gain: e[5] * (f.room ? 0.35 : f.car ? 0.6 : 1), bus: 'amb', ref: Math.max(8, e[3] * 0.7), roll: 0.8, far: 1000, rev: 0.6, prio: 0, wall: false, lp: f.room ? 900 : 0, vary: e[0] === 'horn' ? 0.12 : 0.05 })) { S.events++; S.hush = 1.2; } break;
     }
     trains(f, x, y, z, dt);
   }
-  // the subway: felt through the gratings near a station's stairs, and loud on a platform
+  // the subway: under the nearest of the city's 2,900 real gratings, clearer the nearer you stand; or felt near a station's stairs; and loud on a platform
+  function grating(x, z, reach) { var g = RP.Subway && RP.Subway.data && RP.Subway.data.g, b = -1, bd = reach * reach * 400; if (!g) return null; x *= 20; z *= 20; for (var i = 0; i < g.length; i += 5) { var a = g[i] - x, c = g[i + 1] - z, d = a * a + c * c; if (d < bd) { bd = d; b = i; } } return b < 0 ? null : { x: g[b] / 20, y: 0, z: g[b + 1] / 20, d: Math.sqrt(bd) / 20 }; }
+  S.grating = grating;
   function trains(f, x, y, z, dt) {
-    under -= dt; if (under > 0) return; under = 50 + Math.random() * 110; var s = f.room === 'tunnel' ? { x: x + 6, y: y - 1, z: z + 18 } : near(x, z, 7, 70); if (!s) { under = 12; return; }
-    if (A.play('subway', { pos: s, gain: f.room === 'tunnel' ? 1.1 : 0.5, bus: 'amb', ref: 14, roll: 0.9, far: 300, rev: f.room === 'tunnel' ? 0.8 : 0.1, lp: f.room === 'tunnel' ? 0 : 380, prio: 1, wall: false })) S.events++;
+    under -= dt; if (under > 0) return; under = 50 + Math.random() * 110; var s = f.room === 'tunnel' ? { x: x + 6, y: y - 1, z: z + 18 } : grating(x, z, 45) || near(x, z, 7, 70); if (!s) { under = 12; return; }
+    if (A.play('subway', { pos: s, gain: f.room === 'tunnel' ? 0.36 : f.car ? 0.3 : 0.65, bus: 'amb', ref: 14, roll: 0.9, far: 300, rev: f.room === 'tunnel' ? 0.45 : 0.1, lp: f.room === 'tunnel' ? 0 : 340 + 900 * Math.max(0, 1 - s.d / 14), prio: 1, wall: false })) S.events++;
   }
   // the nearest thing of a kind (js/city: props are x, y, z, yaw, v1, v2), looked for in the tile you stand on and the ones beside it
   function near(x, z, kind, reach) {
@@ -88,8 +111,9 @@
     }
   }
 
-  S.stop = function () { for (var k in loops) loops[k].stop(0.2); loops = {}; things.forEach(function (l) { if (l) l.stop(0.2); }); things = []; };
-  S.tick = function (x, y, z, dt) { fear = Math.max(0, fear - dt / 25); mix(x, y, z); events(x, y, z, dt); hums(x, y, z); };       // (three times a second)
+  S.stop = function () { if (tube) { tube.stop(0.2); tube = null; } for (var k in loops) loops[k].stop(0.2); loops = {}; things.forEach(function (l) { if (l) l.stop(0.2); }); things = []; };
+  S.under = function (s) { under = s; };                   // (tests: the next train in s seconds)
+  S.tick = function (x, y, z, dt) { fear = Math.max(0, fear - dt / 25); mix(x, y, z); events(x, y, z, dt); inside(x, y, z, dt); hums(x, y, z); };       // (three times a second)
   S.fright = function (k) { fear = Math.min(1, Math.max(fear, k)); };
   RP.sys.add('citysound', {
     order: 91, init: function () { RP.on('heat', function (l) { if (l > 1) S.fright(0.35); }); RP.on('crime', function (c) { if (c && /shot|gun|fire|explo/.test(c.kind || c)) S.fright(0.8); }); },

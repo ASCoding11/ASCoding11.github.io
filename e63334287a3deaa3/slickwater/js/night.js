@@ -73,11 +73,9 @@
       SEE + 'varying vec2 vP; flat varying vec4 vA; flat varying vec4 vB; flat varying vec3 vC; void main(){ vec2 d = vP - vA.xy; float a = d.x * vA.w - d.y * vA.z, c = dot(d, vA.zw), h = vB.y, e = 1.0 - smoothstep(0.55, 1.0, length(d) / vB.z); if (e <= 0.0) discard;' +
       ' a /= h * 1.45; c /= h * (c < 0.0 ? 0.85 : 1.15); float k = pow(1.0 + a * a + c * c, -1.7) * e, s = see(vP, vec3(vA.xy, h)); vec3 E = vC * (k * s + 0.030 * e); gl_FragColor = vec4(E, (E.r + E.g + E.b) * vB.w); }');
     // the shops along a wall: light through every window that is open, falling across the sidewalk
-    shopM = mat('attribute vec4 aA; attribute vec4 aB; attribute vec4 aC; varying vec2 vP; varying vec2 vQ; flat varying vec4 vB; void main(){ vec2 d = aA.zw - aA.xy; float l = max(length(d), 0.01); d /= l; float s = position.x * (l + 6.0) - 3.0, o = position.y * 11.0; vP = aA.xy + d * s + vec2(d.y, -d.x) * o; vQ = vec2(aB.x - aB.y - s, o); vB = aB; gl_Position = at(vP); }',
-      RP.Facade.HASH + '\n' + N.HOURS + '\nvarying vec2 vP; varying vec2 vQ; flat varying vec4 vB; void main(){ if (vQ.y > 0.7 && roof(vP) > 3.0) discard; float n = max(1.0, floor(vB.x / 6.2 + 0.5)), sw = vB.x / n, k0 = floor(vQ.x / sw), d = vQ.y + 0.7; vec3 E = vec3(0.0);' +
-      ' for (int j = -1; j < 2; j++) { float k = k0 + float(j); if (k < 0.0 || k > n - 0.5) continue; float id = k * 13.0 + vB.z, r1 = h11(id), r2 = h11(id + 2.3), open = shopOpen(uHr.x, h11(id + 8.8), step(r2, 0.5)), x = vQ.x - (k + 0.5) * sw, a = sw * 0.5 - 0.45;' +
-      '  vec3 c = mix(vec3(1.0, 0.76, 0.48), vec3(0.95, 0.97, 1.0), step(0.5, r2)); E += c * mix(0.10, 1.0, open) * (atan((x + a) / d) - atan((x - a) / d)) * 0.318 / (1.0 + d * d * 0.16); }' +
-      ' gl_FragColor = vec4(E * 0.75 * smoothstep(11.0, 6.0, vQ.y), 0.0); }');
+    shopM = mat('attribute vec4 aA; attribute vec4 aB; attribute vec4 aC; varying vec2 vP; varying vec2 vQ; flat varying vec4 vB; flat varying float vL; void main(){ vec2 d = aA.zw - aA.xy; float l = max(length(d), 0.01); d /= l; float s = position.x * (l + 6.0) - 3.0, o = position.y * 11.0; vP = aA.xy + d * s + vec2(-d.y, d.x) * o; vQ = vec2(s - l * 0.5, o); vB = aB; vL = l; gl_Position = at(vP); }',
+      RP.Shopfront.HOURS + '\nvarying vec2 vP; varying vec2 vQ; flat varying vec4 vB; flat varying float vL; void main(){ if (vQ.y > 0.7 && roof(vP) > 3.0) discard; float d = vQ.y + 0.7, a = max(0.3, vL * 0.5 - 0.4), open = shopHours(uHr.x, vB.x, vB.y);' +
+      ' vec3 c = mix(vec3(1.0, 0.76, 0.48), vec3(0.95, 0.97, 1.0), vB.z), E = c * mix(0.08, 1.0, open) * vB.w * (atan((vQ.x + a) / d) - atan((vQ.x - a) / d)) * 0.318 / (1.0 + d * d * 0.16); gl_FragColor = vec4(E * 0.75 * smoothstep(11.0, 6.0, vQ.y), 0.0); }');
     lampG = quadG(); shopG = quadG(); lampO = new T.Mesh(lampG, lampM); shopO = new T.Mesh(shopG, shopM); lampO.frustumCulled = shopO.frustumCulled = false; sc = new T.Scene(); sc.add(lampO, shopO);
     copyM = new T.ShaderMaterial({ uniforms: { tA: { value: back.texture } }, vertexShader: 'void main(){ gl_Position = vec4(position.xy * 2.0 - 1.0, 0.0, 1.0); }', fragmentShader: 'uniform sampler2D tA; void main(){ gl_FragColor = texelFetch(tA, ivec2(gl_FragCoord.xy), 0); }', depthTest: false, depthWrite: false, toneMapped: false });
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); quad = new T.Mesh(g, copyM); quad.frustumCulled = false; qs = new T.Scene(); qs.add(quad);
@@ -103,7 +101,7 @@
       fragmentShader: RP.Sky.HAZE_GLSL + '\n' + RP.Ground.NOISE + '\nuniform float uWet; uniform float uRain; uniform float uT; flat varying vec3 vL; flat varying vec3 vC; varying vec3 vP; varying vec2 vQ; void main(){ vec3 V = normalize(cameraPosition - vP), Q = vL - vP; float d2 = dot(Q, Q); vec3 l = Q / sqrt(d2), h = normalize(V + l); float w = length(fwidth(vP.xz)), pud = puddle(vP, 0.5) * uWet;' +
         ' vec2 j = (vec2(vn(vP.xz * 57.0) - vn(vP.xz * 57.0 + 5.3), vn(vP.xz * 51.0 + 31.0) - vn(vP.xz * 51.0 + 8.7)) * 0.12 * smoothstep(0.03, 0.006, w) + vec2(vn(vP.xz * mat2(17.0, 6.0, -6.0, 17.0)) - vn(vP.xz * 15.0 + 5.3), vn(vP.xz * 13.0 + 31.0) - vn(vP.xz * mat2(15.0, -5.0, 5.0, 15.0) + 8.7)) * 0.055 * smoothstep(0.12, 0.02, w)) + vec2(vn(vP.xz * 1.9) - 0.5, vn(vP.xz * 1.9 + 7.0) - 0.5) * 0.05; j *= 1.0 - 0.85 * pud; vec3 n = normalize(vec3(j.x, 1.0, j.y)); float r = mix(0.30, 0.075 + 0.05 * uRain, pud), a = r * r, x = max(dot(n, h), 0.0), k = x * x * (a * a - 1.0) + 1.0;' +
         ' float D = a * a / (3.1416 * k * k), F = 0.03 + 0.97 * pow(1.0 - max(dot(V, h), 0.0), 5.0), nl = max(l.y, 0.02), nv = max(V.y, 0.02), G = 0.5 / (nl * sqrt(nv * nv * (1.0 - a * a) + a * a) + nv * sqrt(nl * nl * (1.0 - a * a) + a * a));' +
-        ' vec3 c = min(vC * 110.0 / d2 * D * F * G * nl, vec3(3.0) * vC) * uWet * smoothstep(1.0, 0.6, abs(vQ.x)) * smoothstep(1.0, 0.8, abs(vQ.y)) * (1.0 - hazeOver(vP - cameraPosition)); gl_FragColor = vec4(c, 1.0);\n' + ADDED + '}' }));
+        ' vec3 c = min(vC * 110.0 / d2 * D * F * G * nl, vec3(' + (RP.R.qname === 'low' ? '1.5' : '3.0') + ') * vC) * uWet * smoothstep(1.0, 0.6, abs(vQ.x)) * smoothstep(1.0, 0.8, abs(vQ.y)) * (1.0 - hazeOver(vP - cameraPosition)); gl_FragColor = vec4(c, 1.0);\n' + ADDED + '}' }));
     wet.material.customProgramCacheKey = function () { return 'gb-shine'; }; wet.frustumCulled = false; wet.renderOrder = 4; wet.visible = false; wet.name = 'shine'; R.scene.add(wet);
     // the same for what moves, filled every frame
     movB = new T.InstancedInterleavedBuffer(new Float32Array(MAXG * 8), 8); movB.setUsage(T.DynamicDrawUsage); movG = quadG(); movG.setAttribute('aA', new T.InterleavedBufferAttribute(movB, 4, 0)); movG.setAttribute('aB', new T.InterleavedBufferAttribute(movB, 4, 4));
@@ -129,7 +127,7 @@
   N.color = function (seed, wide, o) {   // side streets warm, avenues whiter; every lamp a little its own
     var a = (seed * 7.31) % 1; if (wide) { o[0] = 1.0; o[1] = 0.80 + 0.06 * a; o[2] = 0.55 + 0.14 * a; } else { o[0] = 1.0; o[1] = 0.66 + 0.08 * a; o[2] = 0.33 + 0.13 * a; } return o;
   };
-  // a tile's lamps and shop walls, once: [x, z, dx, dz, reach, h, radius, y, r, g, b, seed] · [x0, z0, x1, z1, run, offset, seed, -]
+  // a tile's lamps and shops, once: [x, z, dx, dz, reach, h, radius, y, r, g, b, seed] · shops (RP.Shopfront.lights): [x0, z0, x1, z1, opens, closes, how white, how strong]
   function of(t) {
     if (t.night) return t.night; var q4 = t.stLamps, a = (!q4 && t.props && t.props[2]) || [], l = [], s = [], i, c = [0, 0, 0], hw = Math.fround;
     for (i = 0; i < a.length; i += 6) { var w = a[i + 4] > 0.5 ? 1 : 0, h = N.HEAD[w], sd = Math.abs(Math.sin(a[i] * 12.9898 + a[i + 2] * 78.233) * 43758.5453) % 1, yw = a[i + 3], I = (w ? 1.25 : 1.0) * (0.85 + 0.3 * ((sd * 13.7) % 1)); N.color(sd, w, c); if (sd > 0.985) I = 0; l.push(a[i], a[i + 2], Math.sin(yw), Math.cos(yw), h.reach, h.h, w ? 27 : 22, a[i + 1], c[0] * I, c[1] * I, c[2] * I, sd); }
@@ -141,10 +139,7 @@
       if (v === 0 && dl > 0.1 && RP.City.kind(X + dx * 11, Z + dz * 11) === 0) v = 3;   // (a road that wide is an avenue)
       I = sd > 0.985 ? 0 : [1.0, 0.9, 0.75, 1.25][v] * (0.85 + 0.3 * ((sd * 13.7) % 1)); N.color(sd, v === 3 ? 1 : 0, c); l.push(X, Z, dx, dz, 0, q4[i + 1] - 0.15, [22, 18, 13, 27][v], 0, c[0] * I, c[1] * I, c[2] * I, sd);
     }
-    if (t.wallBuf) {
-      var I16 = new Int16Array(t.wallBuf), U16 = new Uint16Array(t.wallBuf), U8 = new Uint8Array(t.wallBuf), ox = t.x0 + 128, oz = t.z0 + 128;
-      for (i = 0; i < U8.length; i += 32) if ((U8[i + 19] & 1) && (U8[i + 23] & 144) === 144 && (U8[i + 23] & 3)) { var q = i >> 1; s.push(ox + I16[q] / 64, oz + I16[q + 1] / 64, ox + I16[q + 2] / 64, oz + I16[q + 3] / 64, U16[q + 13] / 64, U16[q + 12] / 64, RP.Facade.seed(U8[i + 16], U8[i + 18], U8[i + 19]), U8[i + 21] * 0.1); }
-    }
+    s = RP.Shopfront.lights(t);
     t.night = { lamps: hw ? new Float32Array(l) : l, shops: new Float32Array(s) }; return t.night;
   }
   // new tiles' lists are read one a frame; true when all are ready

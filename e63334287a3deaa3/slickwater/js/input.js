@@ -16,7 +16,7 @@
  * Keyboard and mouse (December 2026 layout):
  *   W A S D move · double-tap W to sprint (it lasts while W is held) · Alt walk
  *   Shift or the right mouse button aim (the right button also latches on a quick tap, so a trackpad can aim and click)
- *   Left mouse fire · Space jump/vault/roll · C or Ctrl stealth · Q cover · R reload · Z melee · G throw · Tab wheel
+ *   Left mouse fire · Space jump/vault/roll · C stealth (never Ctrl by itself: Ctrl and W closes the tab) · Q cover · R reload · Z melee · G throw · Tab wheel
  *   E use/swap · F vehicle · B drop · X previous weapon · V camera · M map · T phone · H horn · N radio · Y Mara or Jonah · Esc or P pause
  *   Every key and button can be changed in Controls: I.bind, I.unbind, I.binds, and I.label(action, pad) for what to print in a prompt.
  * Gamepad (standard layout), before any change: left stick move, click it to sprint; right stick look, click it for stealth; LT aim,
@@ -31,7 +31,7 @@
 
   // what each action is on, before anyone changes it (Controls, js/menu.js, writes the changes to RP.settings.keys and .pad)
   var BASE = {
-    keys: { up: ['KeyW', 'ArrowUp'], down: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], sprint: [], walk: ['AltLeft'], jump: ['Space'], stealth: ['KeyC', 'ControlLeft'], cover: ['KeyQ'], interact: ['KeyE'],
+    keys: { up: ['KeyW', 'ArrowUp'], down: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], sprint: [], walk: ['AltLeft'], jump: ['Space'], stealth: ['KeyC'], cover: ['KeyQ'], interact: ['KeyE'],
       aim: ['Mouse2', 'ShiftLeft'], fire: ['Mouse0'], reload: ['KeyR'], melee: ['KeyZ'], throw: ['KeyG'], wheel: ['Tab'], prev: ['KeyX'], drop: ['KeyB'], enter: ['KeyF'], horn: ['KeyH'], phone: ['KeyT'], map: ['KeyM'], camera: ['KeyV', 'Mouse1'], pause: ['KeyP'], switch: ['KeyY'], radio: ['KeyN'] },
     pad: { jump: [0], melee: [1], reload: [2], interact: [3], wheel: [4], cover: [5], aim: [6], fire: [7], map: [8], sprint: [10], stealth: [11], phone: [12], throw: [13], switch: [14], camera: [15], drop: [] }
   };

@@ -1,0 +1,121 @@
+# The shop signs of the city, all invented: kinds | places (* anywhere; see AREAS in tools/shops/build.py) | words | small line | font | style | ground/letters/second colour
+# styles: p painted, b lit box, c channel letters, h halo-lit, n neon, g gold leaf, a printed on an awning.  make.py checks that no real shop of the city has the name.
+# ---- delis and bodegas
+bodega deli|*|DELI & GROCERY|COLD BEER · SODA · ATM|a|a|yellow/red/red
+bodega deli|*|DELI GROCERY|SANDWICHES · COFFEE · LOTTO|a|a|red/yellow/white
+bodega deli|*|Kostas & Nephew Deli|COFFEE · BEER · SODA|a|b|red/cream/yellow
+bodega|*|Bodega Cat Grocery|HE WORKS HERE|l|a|yellow/red/black
+bodega|*|Chopped Cheez Palace|HOT & COLD HEROES|u|b|yellow/red/red
+bodega|*|Papi's Corner Deli|OPEN 24 HOURS|a|a|red/white/yellow
+bodega|*|Rosa's Every Day Bodega|CIGARS · FLOWERS|l|a|yellow/red/red
+bodega|*|Bodega Numero Dos|ATM INSIDE|a|a|yellow/black/red
+bodega deli|*|BaconEggNCheese Inc.|SALT PEPPER KETCHUP|c|b|white/red/black
+deli|*|Good Morning Boss Deli|COFFEE LIGHT & SWEET|o|b|green/white/yellow
+deli|*|Stand Clear Deli|HOT FOOD · SALAD BAR|b|b|navy/white/yellow
+deli|*|Mind the Gap Gourmet Deli|CATERING · SALAD BAR|m|c|darkgreen/white/yellow
+deli|*|Everything On A Roll|BREAKFAST · LUNCH|l|b|cream/maroon/red
+bodega|*|3 AM Grocery|WE NEVER CLOSE|a|b|black/yellow/red
+bodega|*|La Esquina de Tito|COMIDAS · CERVEZA|f|a|red/cream/yellow
+bodega|*|Loisaida Mini Market|FRIAS · FRUTAS · ATM|a|a|yellow/red/green
+bodega|*|El Gato Mini Mart|COLD BEER · LOTTERY|o|a|green/yellow/white
+deli|*|Alternate Side Deli|NO STANDING ANYTIME|b|b|red/white/white
+deli|mid tsq garment|Sixty Second Lunch|PAY BY THE POUND|c|c|darkgreen/white/yellow
+deli|mid tsq garment|Hot Pastrami Express|SOUPS · SALADS · WRAPS|a|b|orange/white/yellow
+deli|mid tsq garment|Expense Account Cafe|BUFFET · CATERING|m|c|black/white/orange
+bodega deli|*|FRESH FLOWERS DELI|FRUIT · COFFEE · CIGARETTES|o|a|green/white/yellow
+bodega deli|*|GROCERY & CANDY|SODA · NEWSPAPERS|b|p|red/cream/white
+bodega|*|Yankel & Yousef Grocery|SINCE THE BLACKOUT|c|a|white/green/red
+deli|les|Katzenbaum's Kosher Style|PICKLES · PASTRAMI|s|n|navy/white/red
+deli|les|Schmaltz & Daughters|APPETIZING SINCE 1919|y|p|cream/black/red
+deli|*|Lucky Penny Convenience|SNACKS · DRINKS · PHONE CARDS|m|b|blue/white/yellow
+deli|*|Turnstile Deli|SWIPE AGAIN|r|b|blue/yellow/white
+# ---- pizza
+pizza|*|Famously Original Pizza|NO RELATION TO THE OTHERS|a|b|red/white/yellow
+pizza|*|Not That Ray's|PIZZA BY THE SLICE|a|n|red/yellow/white
+pizza|*|Sal & Sons Pizza|BY THE SLICE|l|b|white/red/green
+pizza|*|$1.75 PIZZA|USED TO BE A DOLLAR|c|b|yellow/red/black
+pizza|*|FRESH PIZZA|99¢ (NOT ANYMORE)|a|b|orange/white/yellow
+pizza|*|Fold It Pizza|THE ONLY WAY|s|b|red/cream/green
+pizza|*|Grandma Slice Club|SQUARES · ROUNDS|p|n|black/red/green
+pizza|*|Perfectly Good Slice|HEROES · CALZONES|b|b|green/white/red
+pizza|*|PIZZA|HOT SLICES ALL NIGHT|a|n|red/white/yellow
+pizza|*|Two Slices And A Can|LUNCH SPECIAL|r|b|blue/white/red
+pizza|*|Oven Number Nine|COAL-FIRED PIES|j|h|black/cream/red
+pizza|vil eastv stm|Bleeker & Better Slices|THIN AS THE NEWS|k|p|cream/red/green
+pizza|li|Zia Carmela Pizzeria|DAL 1911|f|p|green/cream/red
+# ---- coffee
+coffee|*|Moby's Coffee|CALL ME LATTE|m|c|seagreen/white/white
+coffee|*|Moby's Coffee|CALL ME LATTE|m|c|seagreen/white/white
+coffee|*|Third Rail Coffee Bar|DON'T TOUCH|k|p|cream/brown/brown
+coffee|*|Rent Control Roasters|SMALL BATCH|j|h|darkgreen/cream/cream
+coffee|*|Cortado Kid|ESPRESSO|j|c|white/black/black
+coffee|*|Slow Drip|COFFEE|t|p|navy/cream/cream
+coffee|*|Stoop Coffee|SIT A WHILE|r|p|mustard/black/black
+coffee|*|Express Local Coffee|STAND ON THE RIGHT|b|p|black/cream/orange
+coffee|*|Oat Of Order|ESPRESSO BAR|j|p|sage/black/black
+coffee|*|Bean Counter|COFFEE & WIFI|o|c|brown/cream/cream
+coffee|*|Second Cup Of Joe|SINCE THIS MORNING|p|p|cream/navy/red
+coffee|*|The Daily Grindstone|COFFEE · TOAST|y|p|grey/white/white
+coffee|vil li soho|Caffè Pigeon|ESPRESSO · CANNOLI|f|g|darkgreen/gold/gold
+coffee|*|Bagel Adjacent|COFFEE ONLY, SORRY|j|c|white/orange/orange
+donut|*|Glaze Brothers|COFFEE & DONUTS|r|c|white/orange/pink
+donut|*|Glaze Brothers|COFFEE & DONUTS|r|c|orange/white/pink
+donut bakery|*|Dozen Matters|DONUTS|p|p|pink/maroon/maroon
+# ---- diners, burgers, chicken, sandwiches
+diner|*|Skyliner Diner|OPEN LATE|r|n|silver/red/blue
+diner|*|Malachy's Coffee Shop|BREAKFAST ALL DAY|b|p|navy/white/red
+diner|*|The Regular's Table|EGGS ANY STYLE|b|n|red/white/yellow
+diner|*|Odysseus Restaurant|BURGERS · GYROS · SHAKES|z|b|blue/white/yellow
+diner|*|Uptown & The Bronze Diner|WE BAKE ON PREMISES|r|n|silver/navy/red
+diner|*|Bottomless Cup Luncheonette|SODA FOUNTAIN|l|n|maroon/cream/yellow
+burger|*|Golden Taxi Burgers|HEY! I'M EATIN' HERE|s|c|yellow/black/red
+burger|*|Shorty Stack|BURGERS & FRIES|c|c|black/lime/white
+burger|*|Patty Wagon|SMASHED TO ORDER|u|n|red/white/yellow
+burger|*|McGuffin's|BURGERS · FRIES · SHAKES|c|c|red/yellow/yellow
+burger|*|McGuffin's|BURGERS · FRIES · SHAKES|c|c|black/yellow/yellow
+chicken|*|Cluck Street Fried Chicken|WINGS · BISCUITS|a|b|red/white/yellow
+chicken|*|Major Cluck's Chicken|HALAL|a|b|red/white/white
+chicken|*|Winging It|WINGS · BEER|k|c|black/orange/white
+sandwich|*|Hero Worship|SUBS & SANDWICHES|c|c|darkgreen/yellow/white
+sandwich|*|Hero Worship|SUBS & SANDWICHES|c|c|yellow/darkgreen/darkgreen
+sandwich|*|Between Two Breads|SANDWICHES|j|c|white/maroon/maroon
+sandwich|mid tsq fidi garment|Le Quick Lunch|SOUP · SANDWICH · GO|y|c|maroon/white/white
+salad|*|Leaf Me Alone|SALADS|j|c|white/green/green
+salad|*|Bowl Cut|GRAINS · GREENS|m|c|sage/white/white
+salad|*|Desk Salad|CHOPPED TO ORDER|m|c|darkgreen/lime/white
+hotdog|*|Papaya Monarch|HOT DOGS · TROPICAL DRINKS|a|n|yellow/red/green
+hotdog|*|Gray Skies Papaya|2 FRANKS & A DRINK|a|n|orange/white/yellow
+bagel|*|Hole Truth Bagels|LOX · SCHMEAR|l|p|cream/brown/red
+bagel|*|Everything Or Nothing Bagels|HAND ROLLED|b|b|white/navy/orange
+bagel|*|Sunup Bagel & Bialy|BOILED, NOT STEAMED|p|p|cream/orange/brown
+bagel|*|H2O Bagels|IT'S THE WATER|m|b|blue/white/white
+bagel|les eastv|Schmear Tactics|BAGELS|k|p|cream/black/red
+soup|*|Soup For Everybody|SIX KINDS TODAY|b|p|red/cream/cream
+bbq|*|Smoke Alarm BBQ|RIBS · BRISKET|s|n|black/red/orange
+steak|*|Old Tammany Steakhouse|CHOPS · OYSTERS|z|g|black/gold/gold
+steak|*|Porter & Bone|DRY-AGED|z|h|black/cream/cream
+steak|mid tsq|The Expense Report|STEAKS & MARTINIS|y|n|maroon/cream/red
+seafood|*|Oyster Perpetually|RAW BAR|z|h|navy/cream/cream
+seafood|*|Fulton's Last Catch|FISH HOUSE|b|n|navy/white/red
+american|*|Bridge & Tunnel Tavern|FOOD & DRINK|b|p|darkgreen/cream/cream
+american|*|Third Street Regular|KITCHEN & BAR|y|h|black/cream/cream
+american|*|Maple & Main Street|FARM TO SIXTH FLOOR|j|h|sage/black/black
+american|*|Cedar Tavernetta|RESTAURANT|y|p|navy/gold/gold
+american|*|The Last Reservation|NO SUBSTITUTIONS|t|n|black/pink/white
+american|*|Brunch Committee|TWO HOUR LIMIT|p|p|pink/black/black
+american|*|Salt House No. 9|KITCHEN|j|p|white/navy/navy
+american|*|Table For Someone|RESTAURANT|y|p|cream/maroon/maroon
+american|*|Tolerable Company|NEIGHBORHOOD KITCHEN|f|h|darkgreen/gold/cream
+american|*|Honey & Hatchet|SEASONAL|j|c|black/mustard/mustard
+american|tsq mid|The Third Understudy|PRE-THEATRE MENU|y|n|maroon/gold/yellow
+american|tsq|Curtain Call Grill|DINNER BEFORE THE SHOW|r|n|navy/yellow/red
+vegan|*|Beet Street|PLANT-BASED|r|p|purple/white/lime
+vegan|*|No Bull Kitchen|VEGAN|c|p|lime/black/black
+french|*|Chez Pigeon|BISTRO|t|p|maroon/cream/cream
+french|*|Brasserie du Métro|MOULES · FRITES|z|p|darkgreen/gold/gold
+french|*|Le Petit Loyer|BISTRO|f|p|navy/cream/cream
+french|*|Bistro Sans Souci d'Argent|VINS · STEAK FRITES|y|a|red/cream/cream
+frozen|*|Mister Softly's Parlor|CONES · SUNDAES · SHAKES|p|p|white/blue/red
+frozen|*|Brain Freeze|ICE CREAM|l|c|pink/white/white
+frozen|*|Gelateria Gatto|GELATO|p|c|white/red/green
+frozen|*|Swirl Peace|FROZEN YOGURT|r|c|lime/white/pink

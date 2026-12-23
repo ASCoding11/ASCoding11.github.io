@@ -1,0 +1,46 @@
+/*
+ * "Where am I?" (RP.Here): the city says its own names, once, small and quiet, so that you come to know it.
+ *   a neighborhood   the first time you have been in it for a moment
+ *   a known place    the first time you stand before it (or roll by slowly) and look at it: the 418 places of the map (js/atlas.js)
+ * Once each from one start of the game to the next. Never over talk, a mission's card, a fight or a chase. Settings, Screen: "Names of places".
+ *   RP.Here.said   what has been said: { 'd:SoHo': 1, 'p:flatiron': 1 }     RP.Here.on   what stands there now, or ''
+ */
+(function () {
+  'use strict';
+  var G = RP.G, t = RP.t, N = RP.Here = { said: {}, on: '' }, el = null, up = 0, rest = 0, look = 0, eye = null, eyeT = 0, zone = '', zoneT = 0;
+  // one line for each neighborhood (Spanish: js/es/screens.js)
+  var LINE = {
+    'Central Park': 'All of it was built by hand, even the rocks that look wild.', 'Upper West Side': 'Books, bagels and brownstones between two parks.', 'East Harlem': 'El Barrio. Murals, music and the best food uptown.', 'Upper East Side': 'Doormen, museums and very small dogs.',
+    'Hudson Yards': 'A glass town on top of a train yard.', "Hell's Kitchen": 'Nobody agrees on where the name came from. Everybody eats here.', 'Theater District': 'At eight the curtains go up. At seven the cabs give up.', 'Midtown East': 'Offices up to the clouds, and nobody walks slowly.', 'Midtown': 'The city other people mean when they say New York.',
+    'Garment District': 'Racks of dresses still cross the street here on foot.', 'Murray Hill': 'Quiet streets, five minutes from all the noise.', 'Midtown South': 'Everybody looks up here. That gives the visitors away.', 'Meatpacking District': 'First meat, then night clubs, now handbags.', 'Chelsea': 'Two hundred galleries where the garages were.', 'Kips Bay': 'There was a bay once. They filled it in.',
+    'Flatiron District': 'Where Broadway cuts across Fifth and leaves a slice.', 'Gramercy': 'It has a park, and you need a key.', 'West Village': 'The street grid gives up here. So will you.', 'Greenwich Village': 'Poets, chess and folk songs, now at a higher rent.', 'Alphabet City': 'Avenues A to D. After D comes the river.', 'East Village': 'Punk, pierogi and a dumpling at any hour.',
+    'Hudson Square': 'Printers worked here. The floors could hold anything.', 'SoHo': 'South of Houston. Say it like a local: how-ston.', 'Nolita': 'North of Little Italy. Somebody needed a name to sell flats.', 'Little Italy': 'Smaller every year, and louder for it.', 'Chinatown': 'Fish on ice, gold in windows and no wide sidewalks.', 'Tribeca': 'The triangle below Canal. Warehouses with movie stars inside.',
+    'Civic Center': 'Judges, clerks and people waiting for both.', 'Two Bridges': 'Two bridges overhead, one never quiet.', 'Lower East Side': 'Half the country has a grandmother from here.', 'The Battery': 'Named for the cannons. The gulls took over.', 'Battery Park City': 'New land. Ships used to dock where people now jog.', 'Seaport': 'Tall ships came in right to the end of the street.', 'Financial District': 'The oldest streets, the tallest money.', 'Roosevelt Island': 'Two miles long and one street wide.'
+  };
+  N.LINE = LINE;
+  function busy() {
+    var p = G.player, H = RP.HUD; return !p || !p.alive || G.over || rest > 0 || H.cardT > 0 || H.lineNow || H.subs.length || RP.Alert.level > 0 || RP.Police && RP.Police.level > 0 || RP.Hints && RP.Hints.cur;
+  }
+  function say(key, name, line) {
+    N.said[key] = 1; N.on = name; el.children[0].textContent = name; el.children[1].textContent = line || ''; el.classList.add('on'); up = 4.6 + Math.min(2.4, (line || '').length / 40); rest = up + 7; RP.emit('here', key);
+  }
+  function hush() { up = 0; N.on = ''; if (el) el.classList.remove('on'); }
+  // the place you look at: near enough for its kind and in the middle of the view. Five times a second is plenty
+  function before(p) {
+    var L = RP.Atlas.places, c = RP.R.camera, m = c.matrixWorld.elements, fx = -m[8], fz = -m[10], l = Math.hypot(fx, fz) || 1, at = p.vehicle ? p.vehicle.pos : p.pos, best = null, b = 0.8, i; fx /= l; fz /= l;
+    for (i = 0; i < L.length; i++) {
+      var q = L[i], r = q.tier === 0 ? 85 : q.tier === 1 ? 55 : 38, x = q.x - at.x, z = q.z - at.z, d; if (x > r || x < -r || z > r || z < -r || q.sort === 'z' || q.sort === 'v' || N.said['p:' + q.key]) continue; d = Math.hypot(x, z); if (d > r) continue;
+      var k = d < 12 ? 1 : (x * fx + z * fz) / d; k += (2 - q.tier) * 0.02; if (k > b) { b = k; best = q; }
+    }
+    return best;
+  }
+  function frame(dt, sdt, on) {
+    if (!on || !sdt) { if (el && !on) hush(); return; } if (rest > 0) rest -= sdt; if (up > 0 && (up -= sdt) <= 0) hush();
+    if (up > 0 && (RP.HUD.cardT > 0 || RP.Alert.level > 0)) { hush(); rest = 3; } if (RP.settings.names === false || (look -= sdt) > 0) return; look = 0.2; var p = G.player; if (!p) return;
+    var d = RP.Gps.district; if (d !== zone) { zone = d; zoneT = 0; } else zoneT += 0.2; if (busy()) { eye = null; return; }
+    if (d && zoneT > 1.6 && !N.said['d:' + d]) { say('d:' + d, t(d), LINE[d] ? t(LINE[d]) : ''); return; }
+    if (!RP.Atlas.ready || p.vehicle && Math.hypot(p.vehicle.vx, p.vehicle.vz) > 7 || (p.vehicle && p.vehicle.ty.air)) { eye = null; return; }
+    var q = before(p); if (!q || q !== eye) { eye = q; eyeT = 0; return; } if ((eyeT += 0.2) < 0.8) return; var w = RP.Atlas.words(q); say('p:' + q.key, w[0], w[1]);
+  }
+  RP.sys.add('here', { order: 91, frame: frame, init: function () { el = document.getElementById('place'); }, start: function () { N.said = {}; zone = ''; zoneT = 0; eye = null; rest = 4; hush(); }, clear: hush });
+})();

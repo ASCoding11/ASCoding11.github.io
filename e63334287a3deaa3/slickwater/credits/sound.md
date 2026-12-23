@@ -1,6 +1,6 @@
 # Credits: sound
 
-Every recording here may be used, changed and shared by anyone, for anything: CC0 1.0 or the Public Domain Mark. No credit is asked. Thank you anyway. `tools/sound/get.py` fetches them again and `tools/sound/build.py` cuts them into the packs in `assets/sound/` (the pack each one went into is in brackets). Everything without a recording is made by our own code.
+Every recording here may be used, changed and shared by anyone, for anything: CC0 1.0 or the Public Domain Mark, which ask for no credit (thank you anyway), and three by Carlo Patrao under CC BY 3.0, which does: under New York below. `tools/sound/get.py` fetches them again and `tools/sound/build.py` cuts them into the packs in `assets/sound/` (the pack each one went into is in brackets). Everything without a recording is made by our own code.
 
 ## Guns
 
@@ -29,15 +29,18 @@ Every recording here may be used, changed and shared by anyone, for anything: CC
 
 ## New York
 
-Field recordings from **[radio aporee ::: maps](https://aporee.org/maps/)**, each published with the Public Domain Mark and kept by the Internet Archive. By Piotrek Zyla, Peter Stets, Carlo Patrao, David Pitt, Dia Dipasupil and others; each page names its own author. Where people can be heard, several stretches are laid over each other so that no conversation can be followed.
+Field recordings from **[radio aporee ::: maps](https://aporee.org/maps/)**, kept by the Internet Archive, each published with the Public Domain Mark except the ones marked CC BY, whose author is named beside them (cut, filtered and looped here). By Piotrek Zyla, Peter Stets, Carlo Patrao, David Pitt, Dia Dipasupil and others; each page names its own author. Where people can be heard, several stretches are laid over each other so that no conversation can be followed.
 
 - [voicesoundtextManhattanBridgeWalk01ManhattanBridgeWalk](https://archive.org/details/aporee_15590_18143) (wind)
 - [PutnamandClasson2](https://archive.org/details/aporee_19153_22239) (night, city)
 - [033140216203401](https://archive.org/details/aporee_21692_25215) (hall)
 - [chelsea](https://archive.org/details/aporee_33902_38997) (street)
+- [UndertheWilliamsburgBridge](https://archive.org/details/aporee_39183_44758) (bridge): **"Under the Williamsburg Bridge" by Carlo Patrao**, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - [42ndStreetSubway](https://archive.org/details/aporee_46717_53061) (city)
 - [ATrainonaemptystation](https://archive.org/details/aporee_48073_54680) (platform, city)
+- [FountainBeautyNYPL](https://archive.org/details/aporee_56099_64139) (water): **"The Fountain Beauty, NYPL" by Carlo Patrao**, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - [20220416NYCHarlemStNicholasParkAMBParkANMLDogVEHSirnAEROJetVEHHornBIRDSong](https://archive.org/details/aporee_56398_64514) (park, city)
+- [RadioCityWaterfall](https://archive.org/details/aporee_58234_66787) (water): **"Avenue of the Americas Fountain" by Carlo Patrao**, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - [nyc20221211232918](https://archive.org/details/aporee_58913_67596) (avenue)
 - [STE02020230402235529](https://archive.org/details/aporee_59760_68605) (play)
 - [230720191520NYCSewardPark](https://archive.org/details/aporee_62776_72222) (city)
@@ -51,6 +54,7 @@ Field recordings from **[radio aporee ::: maps](https://aporee.org/maps/)**, eac
 - [1110XYNEWYORKquickrainshower230908at0120168](https://archive.org/details/aporee_63719_73411) (rain)
 - [1092BINEWYORKfreezersin247230905at1300](https://archive.org/details/aporee_63727_73393) (hvac)
 - [1117BINEWYORKclosetoTimesSquare230908at1510](https://archive.org/details/aporee_63737_73417) (crowd)
+- [2406292106StatenIslandHafenQuietschen](https://archive.org/details/aporee_66536_76936) (water)
 - [2407022127ManhattanRiversideParkQuietschen](https://archive.org/details/aporee_66548_76952) (river)
 - [trim20250524201732](https://archive.org/details/aporee_67840_78527) (birds, city)
 
@@ -58,12 +62,32 @@ Field recordings from **[radio aporee ::: maps](https://aporee.org/maps/)**, eac
 
 The **University of Southern California** optical sound-effects libraries (SSE Library, Red Library, Gold Tapes), given to the public domain (CC0 1.0) and kept by the [Internet Archive](https://archive.org/search?query=SSE_Library).
 
+- G19-15-Single Clock Tower Hits (bells)
+- G20-07-Church Bell (bells)
+- G38-10-Horse Walks on Pavement (town)
+- G54-04-Pier Lap (water)
+- R01-71-Close up Seagull (water)
+- R04-46-Seagulls at Beach (water)
+- R04-48-Seagull Beach Scene (water)
+- R28-05-Many Church Bells Ring (bells)
+- R09-43-Unlocking Door from Inside (things)
+- R09-44-Unlocking a Door (things)
+- R18-29-Scrub with Brush and Water (town)
+- R09-32-Clanking and Rolling (town)
+- HELICOPTER AEROHeli Helicopter in hover land take off CS USC (rotor)
+- BELL ALRMBell Old style fire alarm bell hand cranked CS USC (things)
+- SCHOOL AMBSchl Kids play on school playground outdoors CS USC (town)
+- HANDBELL BELLHand Glass bell medium size CS USC (things)
+- MISC BOATMisc-CREAKS Boat creaking moving against dock CS USC (water)
+- AIR POWERED HORNAir Fog horn in LA Harbor boat motor in foreground CS USC (water)
+- SPRAY WATRSpray Fire Hose CS USC (town)
+- STEAM WATRStm Steam or air hissing CS USC (town)
 - RESTAURANT BAR AMBRest Busy restaurant or bar walla very noisy CS USC (bar)
 - IMPACT BLLTImpt Bullets hitting water CS USC (hits)
 - IMPACT BLLTImpt Shooting gallery hitting metal targets CS USC (hits)
 - RICOCHET BLLTRico Rifle ricochets CS USC (hits)
 - G13.2-10-Sports Car Idle (cars)
-- G31-10-Light to Medium Weight Wooden Door (hits)
+- G31-10-Light to Medium Weight Wooden Door (hits, things)
 - G31-42-Metal Door with Slam (foley)
 - BODYFALL FGHTBf Fight and body falls on stone CS USC (hits)
 - BODYFALL FGHTBf Two body falls on wood CS USC (hits)
@@ -82,6 +106,7 @@ The **University of Southern California** optical sound-effects libraries (SSE L
 - MECHANISM GUNMech Spinning the cylinder for Russian Roulette CS USC (foley)
 - MECHANISM GUNMech Winchester rifle cocking lever cocking CS USC (foley)
 - SUPPRESSED GUNSupr Pistol shots with silencer CS USC (guns)
+- G36-05-Helicopter Constant Idle (rotor)
 - R11-03-Walking on Gravel (foley)
 - R11-07-Walking at a Medium Pace (foley)
 - R11-11-Running on Dirt (hits)
@@ -111,15 +136,15 @@ By **Nicholas Judy**, CC0 1.0, [Internet Archive](https://archive.org/details/de
 - FOOTSTEPS HUMAN FEETHmn-Samsung Galaxy Smartphone CU Cold Puddle Splashes (foley)
 - FOOTSTEPS HUMAN FEETHmn-Samsung Galaxy Smartphone CU Footsteps Leaves (foley)
 - FOOTSTEPS HUMAN FEETHmn-Samsung Galaxy Smartphone MCU Running Rocky Road (hits)
-- GLASS BREAK GLASBrk-CU Shotglass Break (hits)
-- GLASS BREAK GLASBrk Coca Cola Bottle Smash (hits)
-- MACHINES ELEVATOR MACHElev-Samsung Galaxy Smartphone CU Elevator Doors Closing Operating Opening (foley)
+- GLASS BREAK GLASBrk-CU Shotglass Break (hits, things)
+- GLASS BREAK GLASBrk Coca Cola Bottle Smash (hits, things)
+- MACHINES ELEVATOR MACHElev-Samsung Galaxy Smartphone CU Elevator Doors Closing Operating Opening (foley, things)
 - MECHANICAL LOCK MECHLock-Samsung Galaxy Smartphone CU Combination Lock Locking (foley)
-- METAL IMPACT METLImpt-Blue Snowball Microphone Metal Clang 01 (hits)
-- METAL IMPACT METLImpt-Blue Snowball Microphone Metal Clang 03 (hits)
+- METAL IMPACT METLImpt-Blue Snowball Microphone Metal Clang 01 (hits, things)
+- METAL IMPACT METLImpt-Blue Snowball Microphone Metal Clang 03 (hits, town)
 - METAL IMPACT METLImpt-Blue Snowball Microphone Metal Clang 04 (hits)
 - METAL IMPACT METLImpt-Blue Snowball Microphone Metal Clang 05 (hits)
-- METAL IMPACT METLImpt-Samsung Galaxy Smartphone CU Big Metal Pail Clanks (hits)
+- METAL IMPACT METLImpt-Samsung Galaxy Smartphone CU Big Metal Pail Clanks (hits, town)
 - METAL IMPACT METLImpt-Samsung Galaxy Smartphone CU Hubcap Drop Spin (hits)
 - METAL IMPACT METLImpt-Samsung Galaxy Smartphone CU Pipe Drop (hits)
 - OBJECTS COIN OBJCoin-Samsung Galaxy Smartphone CU Quarter Drop Spin 01 (foley)

@@ -209,7 +209,7 @@
     var canvas = $('view'), L = window.LoadScreen || { step: function () {}, part: function () {}, fail: function () {}, done: sleep, painted: sleep }, t0 = performance.now();
     try { R.init(canvas); } catch (e) { console.error(e); L.fail('This device could not start 3D graphics (WebGL).'); return; }
     if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false; G.focus = null;
-    S.load().then(function () {
+    S.load(null, !!RP.test).then(function () {
       RP.loadMs = performance.now(); L.step('Laying the streets'); return L.painted();
     }).then(function () {
       S.run('init'); RP.Menu.build(); G.focus = focus; titlePlace(); G.loading = true; menuCamera(0); requestAnimationFrame(loop); L.step('Putting up the buildings'); return L.painted();
@@ -217,7 +217,7 @@
       return wait(focus.x, focus.z, function () { L.part(RP.City.share()); });
     }).then(function () {
       G.loading = false; RP.buildMs = performance.now() - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
-      showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) return up; if ($('ls')) $('ls').style.display = 'none';
+      showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) { S.rest(); return up; } if ($('ls')) $('ls').style.display = 'none';
     }).then(function () { window.__ready = true; }).catch(function (e) { console.error(e); L.fail('The game stopped while it was starting.'); });
   };
   window.addEventListener('pointerdown', function () { RP.Audio.init(); }, { once: false }); window.addEventListener('keydown', function () { RP.Audio.init(); }, { once: true });

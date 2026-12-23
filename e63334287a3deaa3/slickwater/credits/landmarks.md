@@ -4,6 +4,7 @@
 |---|---|---|
 | Outlines and heights of the buildings | [NYC Open Data](https://opendata.cityofnewyork.us/): 3D Building Model, Building Footprints | free to use |
 | The High Line's outline | NYC Open Data: Parks Properties | free to use |
+| What the fronts of protected buildings look like: number of floors and bays, stone, brick, dates (read, not copied) | designation reports of the New York City Landmarks Preservation Commission | public documents |
 | The buildings themselves, their ornament, the screens and every company on them | made in code for this game | ours |
 | The things on the advertisements of Times Square: croissant, cake, rubber duck, security cameras, megaphone, pocket watch, ukulele, avocado, boombox, lime, pomegranate | scanned models by [Poly Haven](https://polyhaven.com/models), photographed in `tools/landmarks/studio.html` | CC0 |
 | The figures on the show posters | silhouettes of the game's own people (Microsoft Rocketbox) | MIT |
