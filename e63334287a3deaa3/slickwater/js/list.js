@@ -41,6 +41,7 @@
       city/pool
       city/shapes
       city/trees
+      city/notrees
       city/furniture
       city/subway
       city/paint
