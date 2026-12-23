@@ -47,6 +47,7 @@
       city/props
       city/fronts
       city/park
+      city/medians
       city/streets
       city/shops
       city/parks
@@ -111,11 +112,13 @@
       city/landmarks/chelsealofts
       city/landmarks/chelsea-lofts
       city/landmarks/chelsea-street
+      city/landmarks/chelsea-corners
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
       city/landmarks/downtownrows
       city/landmarks/downtownlofts
+      city/landmarks/downtownmarks
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
