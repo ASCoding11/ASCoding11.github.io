@@ -160,7 +160,7 @@
       // buttresses in steps with pinnacles, at the towers' corners and beside the middle door, and the steep gable over it
       [-7.5, 7.5, -18.1, 18.1].forEach(function (u) { k.box(u, 1.1, 1.7, 2.2, 0, 12.6, 'gothicP'); k.box(u, 0.8, 1.45, 1.6, 12.6, 23.4, 'gothicP'); k.box(u, 0.5, 1.2, 1, 23.4, 32, 'gothicP'); pinnacle(k, u, 1.5, 14.2, 0.5, 4.6); pinnacle(k, u, 1.0, 25, 0.45, 5); });
       [-18.6, 18.6].forEach(function (u) { [-1.2, -9.4].forEach(function (z) { k.box(u, z, 2, 1.6, 0, 14, 'gothicP'); k.box(u - Math.sign(u) * 0.3, z, 1.4, 1.4, 14, 26, 'gothicP'); pinnacle(k, u, z, 15.6, 0.5, 5); }); });
-      k.at(); k.flood = null; k.solid(653, -444.7, 48, 18.8, 0, 18.6); k.solid(655, -444.7, 50, 8.8, 18.6, 40); k.solid(664, -445, 15.5, 23, 0, 18.8); k.solid(664, -445, 8.8, 23, 18.8, 40); [-457.6, -431.8].forEach(function (z) { k.solid(610.6, z, 5, 5, 0, 60); }); k.solid(712, -445, 11, 5.5, 0, 25);
+      k.at(); k.flood = null; k.solid(652.4, -444.7, 48.7, 20, 0, 18.6); k.solid(655, -444.7, 50, 8.8, 18.6, 40); k.solid(664, -445, 15.5, 23, 0, 18.8); k.solid(664, -445, 8.8, 23, 18.8, 40); [-457.6, -431.8].forEach(function (z) { k.solid(610.6, z, 5, 5, 0, 60); }); k.solid(712, -445, 11, 5.5, 0, 25);
     },
     detail: [function (k) {   // the portals: a steep gable on each with leaves up its edges, moulding within moulding, bronze doors with saints
       k.at(605.4, -444.7, -PI / 2); k.climb(0, 2.2, 38, 1.2, 7, 'granite', 0.36); k.box(0, 1.1, 38, 2.2, 0, 1.2, 'granite', { plain: true }); k.hard(0, 1.1, 38, 2.2, 0, 1.2); var q, i, j;
