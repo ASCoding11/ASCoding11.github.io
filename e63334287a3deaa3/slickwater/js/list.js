@@ -116,6 +116,7 @@
       city/landmarks/villagehouse
       city/landmarks/villageparts
       city/landmarks/villagedata
+      city/landmarks/villageironfloors
       city/landmarks/villagerows
       city/landmarks/villagesknown
       city/landmarks/villageplain
