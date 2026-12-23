@@ -126,6 +126,7 @@
       city/landmarks/mideast-towersdata
       city/landmarks/mideast-towers
       city/landmarks/mideast-small
+      city/landmarks/mideast-reg
       city/landmarks/walls`,
 
     sound: `
