@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.168.4', title: 'Blockstorm\'s loading screen now shows real progress', kind: 'fix',
+     tags: ['Blockstorm'], items: [
+      'While Blockstorm loads you see the controls, a tip and how much has really arrived.',
+      'If part of the game does not arrive, it says so and gives you a Try again button.']},
     {date: '2026-12-23', version: '2.168.3', title: 'Tidier menus on phones, and a fixed Engineering page', kind: 'fix',
      items: [
       'The menu at the top takes two lines on a phone instead of three, so every page starts sooner.',
