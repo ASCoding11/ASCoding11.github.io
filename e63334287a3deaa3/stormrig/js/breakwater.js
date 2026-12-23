@@ -174,7 +174,7 @@
     }
   }
   function stepWaves(b, P, dt) {
-    for (var i = b.waves.length - 1; i >= 0; i--) { var w = b.waves[i]; w.r += 34 * dt; var h = 6.5 * (1 - w.r / w.max * .6); for (var j = 0, n = Math.min(6, 1 + w.r / 12); j < n; j++) { var a = Math.random() * 6.283; F.spray(w.x + Math.cos(a) * w.r, sea(w.x, w.z), w.z + Math.sin(a) * w.r, Math.cos(a) * 9, h * 1.5, Math.sin(a) * 9, 1.7 + h * .2, 1); } if (P && !w.hit && !P.dead) { var pd = Math.hypot(P.cpos.x - w.x, P.cpos.z - w.z); if (Math.abs(pd - w.r) < 2.4) { w.hit = true; if (P.cpos.y - sea(P.cpos.x, P.cpos.z) < h) { b.hitP = false; b.whack(P, w.dmg * (1 - .5 * w.r / w.max), a0.set(w.x, P.cpos.y - 2, w.z), 24, 11); } } } if (w.r > w.max) b.waves.splice(i, 1); }
+    for (var i = b.waves.length - 1; i >= 0; i--) { var w = b.waves[i]; w.r += 34 * dt; var h = 6.5 * (1 - w.r / w.max * .6); torn(w, h * M.sat((1 - w.r / w.max) * 5)); if (P && !w.hit && !P.dead) { var pd = Math.hypot(P.cpos.x - w.x, P.cpos.z - w.z); if (Math.abs(pd - w.r) < 2.4) { w.hit = true; if (P.cpos.y - sea(P.cpos.x, P.cpos.z) < h) { b.hitP = false; b.whack(P, w.dmg * (1 - .5 * w.r / w.max), a0.set(w.x, P.cpos.y - 2, w.z), 24, 11); } } } if (w.r > w.max) b.waves.splice(i, 1); }
   }
 
   // ------------------------------------------------------------------ the lamp
@@ -284,7 +284,7 @@
     var g = Breakwater.lg || (Breakwater.lg = new T.TorusGeometry(.30, .10, 5, 9)); if (!g.userData.keep) { g.scale(.72, 1, 1); g.userData.keep = true; } var m = Breakwater.lm; if (!m) { m = Breakwater.lm = SR.Build.lit(new T.MeshStandardMaterial({ color: SR.col(0x4a4540), metalness: .75, roughness: .55 })); m.userData.keep = true; }
     var r = new T.InstancedMesh(g, m, n); r.instanceMatrix.setUsage(T.DynamicDrawUsage); r.frustumCulled = false; r.castShadow = true; return r;
   }
-  R.later.push(function (L, add) { if ((L.rigs || []).indexOf('breakwater') < 0) return; var r = links(1); add(r, function () { r.dispose(); }); });
+  R.later.push(function (L, add) { if ((L.rigs || []).indexOf('breakwater') < 0) return; SR.Water.rings([]); var r = links(1); add(r, function () { r.dispose(); }); });
   BW.links = function () {
     this.NL = 15; R.scene.add(this.lk = links(this.NL * 6)); this.chain = { l: true, r: true };
     this.runs = []; ['l', 'r'].forEach(function (k) { var s = k === 'l' ? 1 : -1; this.runs.push([k, 'hull', V(.7 * s, 17.7, 2.7), 'shoulder_' + k, V(4.9 * s, 18.3, .6), .55], [k, 'bridge', V(2.3 * s, 20.4, -.6), 'shoulder_' + k, V(5.2 * s, 18.4, -.8), .35], [k, 'shoulder_' + k, V(5.9 * s, 18.2, .4), 'arm_' + k, V(8.2 * s, 11.1, 1.6), .9]); }, this);
@@ -313,10 +313,19 @@
     if (dt > 0) this.weak.forEach(function (w, j) { var k = w.tag === 'arm' && !w.alive ? 1 : w.alive ? M.sat(1 - w.hp / w.max * 1.7) : 0; if (k && w.tag !== 'mast' && Math.random() < dt * 9 * k) { F.puff(w.c.x, w.c.y + 1, w.c.z, 1, { s0: 1.2, s1: 7, speed: 1.6, col: [.11, .105, .1], a: .7 * k, life: 2.2 }); if (Math.random() < .4) F.sparks(w.c.x, w.c.y, w.c.z, 0, 1, 0, 6, { speed: 9 }); } });
     if (this.wet > 0 && dt > 0) for (i = 0; i < 6; i++) if (Math.random() < this.wet * (i < 3 || this.mode === 'rise' ? 1 : .3)) { this.at(b0.set(M.rnd(-3.8, 3.8), M.rnd(12.5, 17), M.rnd(-6.5, 8.5)), b1); if (b1.y > 1) F.p({ x: b1.x, y: b1.y, z: b1.z, vx: 0, vy: -4, vz: 0, life: 1.1, s0: .3, s1: 1.4, r: .75, g: .82, b: .85, a: .5 * this.wet, grav: 13, drag: .3, tile: F.TILE.SPLASH, look: 1, mode: 1, stretch: .05 }); }
   };
-  var WP = new Float32Array(97 * 3); function wall(w) { var k = w.r / w.max, h = 8.5 * (1 - k * .55) * Math.min(1, .35 + w.r / 14), i, a, al = Math.min(1, w.r / 9) * M.sat((1 - k) * 4); for (var j = 0; j < 2; j++) { var r = w.r - j * 3.2; if (r < 1) return; for (i = 0; i <= 96; i++) { a = i / 96 * 6.2832; var x = w.x + Math.cos(a) * r, z = w.z + Math.sin(a) * r; WP[i * 3] = x; WP[i * 3 + 1] = sea(x, z) + h * (j ? .26 : .40); WP[i * 3 + 2] = z; } F.strip(WP, 97, h * (j ? .42 : .58), j ? [.62, .74, .76] : [.92, 1.0, 1.02], al * (j ? .7 : 1), 4); } }
+  // spray torn off the crest, most of it where the eye is
+  function torn(w, h) {
+    var c = R.camera.position, to = Math.atan2(c.z - w.z, c.x - w.x), wide = Math.min(3.1, 45 / w.r + .2); if (h < .4) return; for (var j = 0; j < 4; j++) {
+      if (j > 1 && Math.random() > R.q.fx) continue; var a = j < 3 ? to + (Math.random() + Math.random() - 1) * wide : Math.random() * 6.283, x = Math.cos(a), z = Math.sin(a), r = w.r + M.rnd(-.9, .4), px = w.x + x * r, pz = w.z + z * r, y = sea(px, pz) + h * M.rnd(.84, 1.06), k = .5 + h / 9;
+      if (j === 1) F.p({ x: px, y: y, z: pz, vx: x * M.rnd(12, 21), vy: M.rnd(1.5, 4), vz: z * M.rnd(12, 21), life: M.rnd(.9, 1.7), s0: 1.3 * k, s1: M.rnd(3.6, 6) * k, r: .82, g: .88, b: .9, a: .36, drag: .9, grav: 3, tile: F.TILE.SMOKE, look: 1, fade: .08, wind: .6, spin: M.rnd(-.5, .5) });
+      else F.p({ x: px, y: y, z: pz, vx: x * M.rnd(22, 32), vy: M.rnd(3.5, 9.5) * k, vz: z * M.rnd(22, 32), life: M.rnd(.45, .95), s0: .9 * k, s1: M.rnd(2.2, 4) * k, r: .88, g: .94, b: .96, a: .85, drag: .5, grav: 13, tile: F.TILE.SPLASH, look: 1, wind: .15 });
+    }
+  }
+  // how high its wave stands to look at (what it hits is worked out where the waves are moved: 6.5 m at first, less on the way)
+  function tall(w) { var k = w.r / w.max; w.h = 6.9 * (1 - k * .55) * Math.min(1, .3 + w.r / 14) * M.sat((1 - k) * 5); }
   var TS = [-999, -40, -28, -20, -14, -8, 0, 8, 14, 20, 28, 40, 999];
   BW.ribbons = function () {
-    if (!this.gone) this.waves.forEach(wall); var L = this.L; if (this.gone || L.m === 'off') return; if (L.m === 'tell') { // the thread of light that comes looking for you: gone where it runs past the eye, or it is a pole across the picture
+    this.waves.forEach(tall); SR.Water.rings(this.gone ? [] : this.waves); var L = this.L; if (this.gone || L.m === 'off') return; if (L.m === 'tell') { // the thread of light that comes looking for you: gone where it runs past the eye, or it is a pole across the picture
       var c = R.camera.position, s = M.clamp(a1.subVectors(c, L.p).dot(L.d), 0, 330), by = M.sat((a1.addScaledVector(L.d, -s).length() - 5) / 11), al = .35 + .5 * M.sat(L.t), n = TS.length, B = this.tv || (this.tv = new Float32Array(n * 3));
       for (var i = 0; i < n; i++) { b2.copy(L.p).addScaledVector(L.d, i ? i === n - 1 ? 330 : M.clamp(s + TS[i], 0, 330) : 0).toArray(B, i * 3); } F.strip(B, n, .10 + .16 * M.sat(L.t), [3.4, 2.4, .9], function (i) { return al * (by + (1 - by) * M.smooth((Math.abs(TS[i]) - 7) / 27)); }, 0); }
     if (L.m === 'burn' && L.len) { var k = Math.min(1, L.t * 10) * Math.min(1, (L.T - L.t) * 6), n = 12, B = this.bv || (this.bv = new Float32Array(n * 3)), i; for (i = 0; i < n; i++) { var u = i / (n - 1); B[i * 3] = L.p.x + (L.end.x - L.p.x) * u; B[i * 3 + 1] = L.p.y + (L.end.y - L.p.y) * u; B[i * 3 + 2] = L.p.z + (L.end.z - L.p.z) * u; } var w = (1.45 + .15 * Math.sin(this.t * 60)) * k; F.strip(B, n, w, [4.2, 3.7, 1.4], k, 1); F.strip(B, n, w * 2.2, [.5, .42, .14], k * .6, 0); F.glow(L.end.x, L.end.y, L.end.z, 4.6 * k, [3.4, 2.6, 1.1], .035, 1); }
