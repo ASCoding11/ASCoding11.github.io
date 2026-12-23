@@ -321,9 +321,10 @@
     c.pk = W.navOk(x, z) && !W.blocked(x, c.y + 0.1, z, TU.radius, 1.5) ? { x: x, z: z, y: c.y } : null; return c.pk;
   }
   function pickCover(g, kp) {
-    var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z);
+    var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z), rm = RP.Rooms && RP.Rooms.of(g.pos.x, g.pos.z, g.pos.y + 0.5), rid = rm ? rm.id : null;
     for (i = 0; i < pts.length; i++) {
-      var c = pts[i]; if (c.taken && c.taken !== g && c.taken.alive && !c.taken.ko || c === g.badCover || Math.abs(c.y - g.pos.y) > 4) continue;
+      var c = pts[i]; if (rid && !g.retreat && c.box.room !== rid) continue;     // (indoors: he doesn't leave the room to look for something to hide behind)
+      if (c.taken && c.taken !== g && c.taken.alive && !c.taken.ko || c === g.badCover || Math.abs(c.y - g.pos.y) > 4) continue;
       var px = kp.x - c.x, pz = kp.z - c.z, dpc = Math.hypot(px, pz) || 1, protect = (px * c.dx + pz * c.dz) / dpc; if (protect < 0.4 || dpc < 3.5 || !peekAt(c)) continue;
       var dSelf = Math.hypot(c.x - g.pos.x, c.z - g.pos.z), s = protect * 3 - dSelf * 0.2;
       if (dpc > range) s -= (dpc - range) * 0.25; if (dpc < 7) s -= (7 - dpc) * 0.9;
@@ -336,7 +337,7 @@
     }
     // of the best sixteen: hidden while he is down, and above all a clear shot when he looks out (else he stands there looking at the back of a van)
     var best = null, bs = -1e9; for (i = 0; i < n; i++) {
-      c = _top[i].c; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) sc -= g.retreat ? 3 : g.ty.side && SQ[g.ty.side] && SQ[g.ty.side].men.length > 1 ? 5 : 12;   // (one of several may sit it out behind a van; somebody alone may not)
+      c = _top[i].c; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) sc -= g.retreat ? 3 : g.mate || g.ty.side && SQ[g.ty.side] && SQ[g.ty.side].men.length > 1 ? 5 : 12;   // (one of several may sit it out behind a van; somebody alone may not)
       if (sc > bs) { bs = sc; best = c; }
     }
     return bs > -8 ? best : null;

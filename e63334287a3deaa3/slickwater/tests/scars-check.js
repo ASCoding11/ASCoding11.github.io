@@ -1,4 +1,5 @@
 // What stays behind (node tests/play.js tests/scars-check.js; PART=wall,glass,car,cost): holes by material, panes that crack and go, holes that ride with a car, tyres, cases, cost
+// (PART=cost on its own, with nothing else running: beside another check it shows spikes that are the machine's)
 const PART = (process.env.PART || 'wall,glass,car,cost').split(','), has = k => PART.includes(k);
 await ev(async () => { const R = __RP__; await R.start('new'); if (RP.Run.cur) RP.Run.quit(); await R.go(-883, 1912, -1.57); R.sim(30);
   window.X = { V: THREE.Vector3, run(n) { for (let i = 0; i < n; i++) { RP._noDraw = true; R.step(1); RP._noDraw = false; } }, live: () => { let n = 0; const m = new THREE.Matrix4(), I = RP.Scars.mesh; for (let i = 0; i < I.count; i++) { I.getMatrixAt(i, m); if (Math.abs(m.elements[0]) + Math.abs(m.elements[1]) + Math.abs(m.elements[2]) > 1e-6) n++; } return n; },
