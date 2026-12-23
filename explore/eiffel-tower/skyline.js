@@ -8,6 +8,8 @@
 (function (G) {
   'use strict';
   const EX = G.EX, L = EX.landmarks, P = EX.parts, K = G.ASKit, S = EX.surf, PI = Math.PI, X = L.extra, S2 = [-1, 1], { set, at } = L.EI;
+  // small boards along the windows at the top say what lies that way (floors.js)
+  L.eiViews = [['La Défense', -258, 5741], ['Arc de Triomphe', 1265, 1177], ['Sacré-Cœur', 4755, -329], ['Notre-Dame', 2400, -3320], ['Tour Montparnasse', 116, -2696]];
   // each is a cell of its own, left out of the shadows like the rest of the far city
   const far = (T, id) => { const k = 'far:' + id; if (!T.cells[k]) T.cells[k] = { w: new EX.Walls(), b: new K.Builder(0), far: true }; return T.cells[k]; };
   const lime = (b, v) => set(b, 'trim', 0.90 * (v || 1), 0.83 * (v || 1), 0.71 * (v || 1)), white = (b, v) => set(b, 'trim', 1.0 * (v || 1), 0.985 * (v || 1), 0.95 * (v || 1)), dim = b => set(b, 'pane', 0.42), roof = (b, v) => set(b, 'lead', 0.62 * (v || 1), 0.68 * (v || 1), 0.74 * (v || 1)), gilt = b => set(b, 'gold', 1.0, 0.82, 0.5);
