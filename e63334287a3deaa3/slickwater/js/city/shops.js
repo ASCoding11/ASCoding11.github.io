@@ -234,6 +234,7 @@
       if (shed) {   // the name again on the scaffold's front
         if (sg && sw > 3 && q(1) < 0.8) { var hh = Math.min(0.72, sw * 0.8 / (8 * wide + 0.6)); sign(mid, 2.75, 3.27, hh * 8 * wide + 0.35, hh * 1.05, 0.03, 0, line(s, hh * 0.92), cols, s.hours); } return;
       }
+      if (K === 'hotel' && sw > 3.4 && !iron && f.H > 14 && q(34) < 0.7) { var hd = Math.max(u0 + 1.6, Math.min(u0 + sw - 1.6, u0 + pier + 0.55 + s.door * Math.max(0, sw - 2 * pier - 1.1))); if (clear(hd, 2.8, 1.5)) { var hp = at(hd, 0); out.th.push({ m: 'ssteel', x: hp[0], y: Math.max(2.85, sy0 - 0.04), z: hp[1], s: 1 }); } }   // a hotel's steel marquee over its doors
       if (!w) return; var pa = w[0], awn = false; if (sg && sg[1] === 'a') pa = 0.95; if (fifth) pa = Math.max(pa, 0.3); if (mad) pa = Math.max(pa, 0.8); if (area === 'li' && EAT.test(K)) pa = Math.max(pa, 0.85); if (K === 'deli' && (area === 'les' || area === 'eastv' || area === 'har')) pa = 0.85; if (china) pa *= 0.5;
       if (iron) { pa *= iron.meat ? 0 : 0.3; if (!iron.loft && sg && s.k > 2) { var ih = Math.min(0.36, (sw - 0.7) / (8 * wide + 0.4)); if (ih > 0.12) sign(mid, 0.03, f.gh - 0.70, ih * 8 * wide + 0.4, 0.40, 0.30, 0, line(s, ih), ironCols(iron.c), s.hours); } }   // its name on a plate before the iron beam (which stands out up to 0.25 m)
       // SoHo's banners, and those of Fifth and Madison: cloth between two poles, over the sidewalk, the name running down it
