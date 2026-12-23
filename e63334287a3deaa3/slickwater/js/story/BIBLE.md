@@ -523,6 +523,8 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 | Times Square | Lou, one of two Statues of Liberty | Run after the other one, who has his crown |
 | Bow Bridge | Theo, who is about to propose | One picture, at the right knee |
 
+**Walter's postcards** (`cards.js`, from mission 2 on): he never left New York, and every year he sent Nell a postcard of New York from New York. Twelve places; you stand where he stood and take the same picture with your phone. The card shows in the corner while the camera is up, and a picture that is nearly right says which way to go. His words are always about the building; what he means is always about Nell. The order matters: jokes first, then the museum, and the diner last.
+
 **Mercy.** Every step that is lost gives more room the next time (`K.tries()` in `kit.js`): City Patrol starts looking later, with one unit fewer from the second loss on, the car shrugs off more, the tower has fewer guards, the others in a race are a little slower. Only real losses count, and once the step is behind you it is all as it was.
 
 ## 8. The city answers
