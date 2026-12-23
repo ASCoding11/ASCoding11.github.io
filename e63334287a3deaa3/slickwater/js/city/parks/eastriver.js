@@ -1,5 +1,5 @@
 /*
- * The piers on the East River: Pier 15 with its two decks (lawns above, glass rooms below), and the timber deck of Pier 16.
+ * The piers on the East River: Pier 15 with its two decks (lawns above, glass rooms below), the ferry terminal on Pier 11, and the timber deck of Pier 16.
  * Pier 15 is laid out along its own line: u metres out over the river, v metres across (0 at its downtown edge, minus towards the Seaport).
  * Its upper decks are slabs a body can stand on and walk under; the stairs and the ramp are slopes in the ground.
  */
@@ -69,6 +69,43 @@
       [46, 52, 58].forEach(function (u) { bench(u, -2, W, false); }); [18, 26, 34, 42, 50, 58].forEach(function (u) { bench(u, -16, W, true); }); [68, 76, 84, 92, 100, 108, 116].forEach(function (u) { bench(u, -3.2, E, false); bench(u, -16.6, E, true); }); [68, 76, 84, 92].forEach(function (u) { bench(u, -6.2, G, false); });
       [[121.5, -8], [124.5, -12], [121, -16]].forEach(function (q, i) { var c = at(q[0], q[1]); S.add('pkset2', c[0], E, c[1], i); K.solid(p, { x: c[0], z: c[1], hx: 0.3, hz: 0.3, y0: E, y1: E + 0.72, mat: 'metal' }); });
       [[134, -6], [139, -12], [134, -17], [143, -7], [143, -17]].forEach(function (q, i) { var c = at(q[0], q[1]); S.add('pkset2', c[0], G, c[1], i * 1.3); K.solid(p, { x: c[0], z: c[1], hx: 0.3, hz: 0.3, y0: G, y1: G + 0.72, mat: 'metal' }); });
+    } });
+
+  // ------------------------------------------------------------------ Pier 11 at the foot of Wall Street: the ferry terminal. Two long roofs to queue
+  // under and between them a hall of steel and glass, open at both ends and toward the pier. The same line as Pier 15's, from its own corner
+  var FX = 1360, FZ = 6138, FR = 'pkWhite', GL = 'pkPane';
+  RP.City.cuts['pk-pier11'] = { k: '5_24', b: 0 };   // (the City's plain box there, by its tile and number)
+  function f11(u, v) { return [FX + u * UX - v * UZ, FZ + u * UZ + v * UX]; }
+  function bump(k, u0, v0, u1, v1, y1) { var c = f11((u0 + u1) / 2, (v0 + v1) / 2); k.solid(c[0], c[1], (u1 - u0) / 2, (v1 - v0) / 2, 0, y1, YAW); }
+  // a wall of panes between steel posts, from (u0, v0) to (u1, v1), along u or along v
+  function panes(k, u0, v0, u1, v1, top) {
+    var al = Math.abs(u1 - u0) > Math.abs(v1 - v0), l = al ? u1 - u0 : v1 - v0, n = Math.max(1, Math.round(l / 2.1)), i, m = (al ? u0 : v0), c = al ? v0 : u0, B = function (t, w, th, y0, y1, st) { if (al) k.box(t, c, w, th, y0, y1, st, { plain: true }); else k.box(c, t, th, w, y0, y1, st, { plain: true }); };
+    B(m + l / 2, l, 0.16, G, 0.55, 'pkGraniteP'); B(m + l / 2, l, 0.05, 0.55, top, GL); B(m + l / 2, l, 0.12, top, top + 0.12, FR); B(m + l / 2, l, 0.09, 2.5, 2.57, FR); for (i = 0; i <= n; i++) B(m + l * i / n, 0.09, 0.14, G, top, FR);
+    if (al) bump(k, u0, c - 0.1, u1, c + 0.1, top); else bump(k, c - 0.1, v0, c + 0.1, v1, top);
+  }
+  // a roof on one row of posts, a glass back towards the water
+  function shelter(k, u0, u1, v0, v1) {
+    var n = Math.round((u1 - u0) / 5), i, y = 3.7, m = (v0 + v1) / 2; panes(k, u0 + 0.4, v0 + 0.5, u1 - 0.4, v0 + 0.5, 2.7);
+    for (i = 0; i <= n; i++) { var u = u0 + 0.8 + (u1 - u0 - 1.6) * i / n, c = f11(u, m + 0.6); k.tube([[u, G, m + 0.6], [u, y, m + 0.6]], 0.11, 8, FR); k.box(u, m, 0.12, v1 - v0 - 0.4, y, y + 0.26, FR, { plain: true, under: true }); k.tube([[u, 2.9, m + 0.6], [u, y + 0.05, v1 - 0.5]], 0.05, 5, FR); k.tube([[u, 2.9, m + 0.6], [u, y + 0.05, v0 + 1]], 0.05, 5, FR); k.solid(c[0], c[1], 0.12, 0.12, 0, y); }
+    k.box((u0 + u1) / 2, m, u1 - u0, v1 - v0, y + 0.26, y + 0.36, 'pkSteel', { plain: true, under: true }); [v0, v1].forEach(function (v) { k.box((u0 + u1) / 2, v, u1 - u0 + 0.1, 0.12, y + 0.16, y + 0.46, FR, { plain: true, under: true }); });
+  }
+  K.add('pier11', { box: [1340, 6100, 1530, 6215], J: { b: [1340, 6100, 1530, 6215], g: [], l: [], t: [], e: [], p: {}, s: [], n: [], r: [] }, near: 280, bench: 'bench',
+    build: [function (k) { k.at(FX, FZ, YAW, 0); shelter(k, 2, 44, -13.4, -7.8); shelter(k, 70, 83, -13.4, -8.4); k.at(); },
+    function (k) {   // the hall: posts, glass to two thirds of its height, a roof that rises towards the river
+      var u0 = 45, u1 = 69, v0 = -10.4, v1 = 1.6, h = function (u) { return 5.2 + (u - u0) / (u1 - u0) * 1.5; }, i, j; k.at(FX, FZ, YAW, 0);
+      panes(k, u0, v0, u1, v0, 3.9); [[u0, 50], [53.5, 60.5], [64, u1]].forEach(function (q) { panes(k, q[0], v1, q[1], v1, 3.9); }); [u0, u1].forEach(function (u) { panes(k, u, v0, u, -6.6, 3.9); panes(k, u, -2.2, u, v1, 3.9); });
+      for (i = 0; i <= 5; i++) { var u = u0 + (u1 - u0) * i / 5, y = h(u); [v0, v1].forEach(function (v) { var c = f11(u, v); k.tube([[u, G, v], [u, y, v]], 0.13, 8, FR); k.solid(c[0], c[1], 0.14, 0.14, 0, 5); }); k.box(u, (v0 + v1) / 2, 0.14, v1 - v0 + 2.2, y, y + 0.32, FR, { plain: true, under: true }); k.tube([[u, y - 0.9, v0 + 0.1], [u, y + 0.02, v0 + 2.6]], 0.05, 5, FR); k.tube([[u, y - 0.9, v1 - 0.1], [u, y + 0.02, v1 - 2.6]], 0.05, 5, FR); }
+      // the roof, with a strip of glass along its middle
+      var a = u0 - 1.4, b = u1 + 1.4, slab = function (z0, z1, st) { var ya = h(a) + 0.32, yb = h(b) + 0.32, t = 0.16; K.face(k, [[a, ya + t, z0], [b, yb + t, z0], [b, yb + t, z1], [a, ya + t, z1]], st, [0, 1, 0]); K.face(k, [[a, ya, z0], [b, yb, z0], [b, yb, z1], [a, ya, z1]], st, [0, -1, 0]); [[z0, -1], [z1, 1]].forEach(function (e) { K.face(k, [[a, ya, e[0]], [b, yb, e[0]], [b, yb + t, e[0]], [a, ya + t, e[0]]], FR, [0, 0, e[1]]); }); [[a, ya, -1], [b, yb, 1]].forEach(function (e) { K.face(k, [[e[0], e[1], z0], [e[0], e[1], z1], [e[0], e[1] + t, z1], [e[0], e[1] + t, z0]], FR, [e[2], 0, 0]); }); };
+      slab(v0 - 1.2, -6, 'pkSteel'); slab(-6, -2.8, GL); slab(-2.8, v1 + 1.2, 'pkSteel');
+      // the ticket counter against the back
+      k.box(57, v0 + 1.7, 8, 0.7, G, 1.15, 'pkTeak', { plain: true }); k.box(57, v0 + 1.7, 8.2, 0.85, 1.15, 1.22, 'pkGraniteP', { plain: true }); bump(k, 53, v0 + 1.3, 61, v0 + 2.1, 1.2); k.box(57, v0 + 0.35, 9, 0.12, 2.5, 3.3, 'pkBlue', { plain: true }); for (j = 0; j < 4; j++) k.box(54 + j * 2, v0 + 1.7, 0.05, 0.6, 1.22, 2.0, FR, { plain: true }); k.at();
+    }],
+    things: function (S, p) {
+      function run(u0, v0, u1, v1) { var a = f11(u0, v0), b = f11(u1, v1); K.run(p, S, 'rail', a[0], a[1], b[0], b[1], G); }
+      [[2, 37.5], [57.5, 91.5], [104.5, 141]].forEach(function (q) { run(q[0], 7.6, q[1], 7.6); }); [[45, 69.5], [83.4, 89.5], [95.5, 141]].forEach(function (q) { run(q[0], -13.2, q[1], -13.2); }); run(141, -13.2, 141, -8.4); run(141, -3.6, 141, 7.6);
+      function bench(u, v, turn) { var c = f11(u, v), yaw = YAW + (turn ? Math.PI : 0); S.add('bench', c[0], G, c[1], yaw); p.seats.push([c[0], G, c[1], yaw]); K.solid(p, { x: c[0], z: c[1], hx: 0.9, hz: 0.27, y0: 0, y1: 0.6, yaw: yaw, mat: 'wood' }); }
+      [6, 11, 16, 21, 26, 31, 36, 41, 74, 79].forEach(function (u) { bench(u, -12, false); }); [47.5, 55.5, 58.5, 66.5].forEach(function (u) { bench(u, 0.8, true); }); [90, 98, 108, 116, 124, 132].forEach(function (u) { bench(u, -1.2, true); bench(u, -0.2, false); });
     } });
 
   // ------------------------------------------------------------------ the Seaport: Pier 16's planks, two booths for tickets, tables under parasols

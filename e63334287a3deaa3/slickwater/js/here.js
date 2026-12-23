@@ -1,7 +1,7 @@
 /*
  * "Where am I?" (RP.Here): the city says its own names, once, small and quiet, so that you come to know it.
  *   a neighborhood   the first time you have been in it for a moment
- *   a known place    the first time you stand before it (or roll by slowly) and look at it: the 418 places of the map (js/atlas.js)
+ *   a known place    the first time you stand before it (or roll by slowly) and look at it: the places of the map (js/atlas.js)
  * Once each from one start of the game to the next. Never over talk, a mission's card, a fight or a chase. Settings, Screen: "Names of places".
  *   RP.Here.said   what has been said: { 'd:SoHo': 1, 'p:flatiron': 1 }     RP.Here.on   what stands there now, or ''
  */
@@ -29,7 +29,7 @@
   function before(p) {
     var L = RP.Atlas.places, c = RP.R.camera, m = c.matrixWorld.elements, fx = -m[8], fz = -m[10], l = Math.hypot(fx, fz) || 1, at = p.vehicle ? p.vehicle.pos : p.pos, best = null, b = 0.8, i; fx /= l; fz /= l;
     for (i = 0; i < L.length; i++) {
-      var q = L[i], r = q.tier === 0 ? 85 : q.tier === 1 ? 55 : 38, x = q.x - at.x, z = q.z - at.z, d; if (x > r || x < -r || z > r || z < -r || q.sort === 'z' || q.sort === 'v' || N.said['p:' + q.key]) continue; d = Math.hypot(x, z); if (d > r) continue;
+      var q = L[i], r = q.tier === 0 ? 85 : q.tier === 1 ? 55 : q.tier === 2 ? 38 : 26, x = q.x - at.x, z = q.z - at.z, d; if (x > r || x < -r || z > r || z < -r || q.sort === 'z' || q.sort === 'v' || N.said['p:' + q.key]) continue; d = Math.hypot(x, z); if (d > r) continue;
       var k = d < 12 ? 1 : (x * fx + z * fz) / d; k += (2 - q.tier) * 0.02; if (k > b) { b = k; best = q; }
     }
     return best;
@@ -40,7 +40,7 @@
     var d = RP.Gps.district; if (d !== zone) { zone = d; zoneT = 0; } else zoneT += 0.2; if (busy()) { eye = null; return; }
     if (d && zoneT > 1.6 && !N.said['d:' + d]) { say('d:' + d, t(d), LINE[d] ? t(LINE[d]) : ''); return; }
     if (!RP.Atlas.ready || p.vehicle && Math.hypot(p.vehicle.vx, p.vehicle.vz) > 7 || (p.vehicle && p.vehicle.ty.air)) { eye = null; return; }
-    var q = before(p); if (!q || q !== eye) { eye = q; eyeT = 0; return; } if ((eyeT += 0.2) < 0.8) return; var w = RP.Atlas.words(q); say('p:' + q.key, w[0], w[1]);
+    var q = before(p); if (!q || q !== eye) { eye = q; eyeT = 0; return; } if ((eyeT += 0.2) < 0.8) return; var w = RP.Atlas.words(q); say('p:' + q.key, w[0], w[1] || RP.Atlas.facts(q));
   }
   RP.sys.add('here', { order: 91, frame: frame, init: function () { el = document.getElementById('place'); }, start: function () { N.said = {}; zone = ''; zoneT = 0; eye = null; rest = 4; hush(); }, clear: hush });
 })();

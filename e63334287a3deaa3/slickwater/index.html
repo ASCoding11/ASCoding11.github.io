@@ -35,7 +35,8 @@ if (!window.SW_LOCKED) LoadScreen.open({
   game: 'slickwater', name: 'Grand Burglary', line: 'Two thieves, one debt, and all of Manhattan to take it from.',
   art: 'load.webp', spot: '80% 60%', spotUp: '98% 50%',   // the river from Brooklyn at 20:28, High; made by Light with tests/fly.html (x 2000, y 5, z 5650, yaw -83, pitch 11, fov 54)
   tiny: 'data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASoYAA8APrVInkmnJCKhMAgA4BaJYwCsACDgtByAWFpX8DE4AP6xZlpu7wgvHLaSDeCeaYkclmbtkhuR8C8kLxkJ387XNc83IlozXuYQPRV49MVquiciQo+EZqD1C0woVH4pBZxX+YB1oE1S8nmSv68WC9WgyumCEQu5Mfb3FgVTqSgphsokdYCUABTz2gzVEZW3AAAA',
-  kb: 9800, say: 'Fetching the city', steps: 2,
+  kb: 11200,   // what is fetched before the streets are laid, the same for every quality (measured with tools/screens/load.js)
+  say: 'Fetching the city', steps: 2,
   keys: (function () {   // the player's own keys (Controls keeps the changed ones in slickwater:settings)
     var own = {}; try { own = (JSON.parse(localStorage.getItem('slickwater:settings')) || {}).keys || {}; } catch (e) {}
     var N = { Mouse0: 'Left_click', Mouse1: 'Middle_click', Mouse2: 'Right_click', ShiftLeft: 'Shift', ControlLeft: 'Ctrl', AltLeft: 'Alt' };
@@ -135,7 +136,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
 <div class="screen" id="map" hidden><canvas id="mapView"></canvas>
   <div id="mapTop"><div><h2>Map</h2><p id="mapGoal" data-noi18n></p></div><input id="mapFind" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-noi18n><button class="btn" id="mapBack">Close</button></div>
   <div id="mapSide"><div id="mapFound" data-noi18n></div><div id="mapList" data-noi18n></div></div>
-  <div id="mapPick" data-noi18n hidden><img id="mpPic" alt="" hidden><b id="mpName"></b><div id="mpStops"></div><span id="mpMeta"></span><p id="mpLine"></p><ol id="mpTurns" hidden></ol><button class="btn primary" id="mapWay"></button></div>
+  <div id="mapPick" data-noi18n hidden><img id="mpPic" alt="" hidden><b id="mpName"></b><div id="mpStops"></div><span id="mpMeta"></span><span id="mpFact" hidden></span><p id="mpLine"></p><ol id="mpTurns" hidden></ol><button class="btn primary" id="mapWay"></button></div>
   <div id="mapPad" data-noi18n></div>
   <div id="mapZoom"><button class="btn" id="mapIn" aria-label="Zoom in">+</button><button class="btn" id="mapLess" aria-label="Zoom out">&minus;</button><button class="btn" id="mapYou" aria-label="Back to you"><svg viewBox="0 0 24 24"><path d="M12 4l7 16-7-4-7 4z"/></svg></button></div>
 </div>

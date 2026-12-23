@@ -2,11 +2,11 @@
  * Blades of grass on the lawns near you (RP.Grass, Light part). One draw call: tufts of half a metre, one for each cell of the ground's own table
  * (RP.City.kind) that is lawn, round the camera. The lawn's picture (ground.js) carries on where they end: the blades take their colour from the
  * same dry patches and clover, and shrink into it. Low has none.
- *   RP.Grass.update(camera)  every frame (its own system, below); the list of tufts is only made anew when the camera enters another cell
+ *   RP.Grass.update(camera)  every frame (its own system, below); what grows round the camera is only looked up anew when it enters another cell, and of that only what is in the picture is drawn
  */
 (function () {
   'use strict';
-  var T = THREE, R = RP.R, X = RP.Grass = { n: 0 }, CELL = 0.5, N = 0, at, mesh, cx = 1e9, cz = 1e9, tiles = -1, cells = [];
+  var T = THREE, R = RP.R, X = RP.Grass = { n: 0 }, CELL = 0.5, N = 0, at, mesh, cx = 1e9, cz = 1e9, tiles = -1, cells = [], near = [], old = [];
 
   X.init = function () {
     N = { low: 0, medium: 34, high: 48 }[R.qname] || 0; if (!N) return;
@@ -39,9 +39,18 @@
     if (!mesh) return; var C = RP.City, p = cam.position, x = Math.floor(p.x / CELL), z = Math.floor(p.z / CELL), n = 0, i, A = at.array;
     if (p.y > 14) { mesh.visible = false; return; }
     if (x !== cx || z !== cz || C.count !== tiles) {
-      cx = x; cz = z; tiles = C.count;
-      for (i = 0; i < cells.length; i++) { var wx = (x + cells[i][0] + 0.5) * CELL, wz = (z + cells[i][1] + 0.5) * CELL; if (C.kind(wx, wz) !== 4) continue; A[n * 3] = wx; A[n * 3 + 1] = C.floor(wx, wz); A[n * 3 + 2] = wz; n++; }
-      X.n = mesh.geometry.instanceCount = n; at.clearUpdateRanges(); at.addUpdateRange(0, n * 3); at.needsUpdate = true;
+      cx = x; cz = z; tiles = C.count; near.length = 0; old[0] = 9;
+      for (i = 0; i < cells.length; i++) { var wx = (x + cells[i][0] + 0.5) * CELL, wz = (z + cells[i][1] + 0.5) * CELL; if (C.kind(wx, wz) === 4) near.push(wx, C.floor(wx, wz), wz); }
+    }
+    // only the tufts one can see: two in three lie behind the camera or beside its picture
+    cam.updateMatrixWorld(); var E = cam.matrixWorld.elements, F = cam.projectionMatrix.elements, same = true; for (i = 0; i < 18; i++) { var v = i < 16 ? E[i] : F[(i - 16) * 5]; if (Math.abs(v - old[i]) > 1e-4) { old[i] = v; same = false; } }
+    if (!same) {
+      var kx = 1 / F[0], ky = 1 / F[5], lx = 0.6 * Math.hypot(1, kx), ly = 0.6 * Math.hypot(1, ky);   // (a tuft and its lean reach 0.6 m)
+      for (i = 0; i < near.length; i += 3) {
+        var a = near[i] - p.x, b = near[i + 1] - p.y, c = near[i + 2] - p.z, d = -(a * E[8] + b * E[9] + c * E[10]); if (d < -0.6 || Math.abs(a * E[0] + b * E[1] + c * E[2]) > d * kx + lx || Math.abs(a * E[4] + b * E[5] + c * E[6]) > d * ky + ly) continue;
+        A[n * 3] = near[i]; A[n * 3 + 1] = near[i + 1]; A[n * 3 + 2] = near[i + 2]; n++;
+      }
+      X.n = mesh.geometry.instanceCount = n; at.clearUpdateRanges(); if (n) at.addUpdateRange(0, n * 3); at.needsUpdate = true;
     }
     mesh.visible = X.n > 0;
   };

@@ -94,7 +94,7 @@
       { id: 'fight', text: 'Reach the subway stairs', at: function () { return K.curb(SUBWAY); }, checkpoint: true,
         enter: function (mm) {
           mm.way = mm.way || 'front'; out(mm); var c = K.curb(B), n = mm.way === 'front' ? 6 : mm.way === 'back' ? 4 : 3, e = K.curb(SUBWAY), other = K.who() === 'mara' ? 'jonah' : 'mara'; if (mm.retry) K.be('mara', sp('street', 4, 5)); other = K.who() === 'mara' ? 'jonah' : 'mara';
-          K.person(mm, other, sp('street2', 2, 6)); for (var i = 0; i < n; i++) { var k = 0.3 + 0.55 * i / n; K.guard(mm, 'st' + i, { x: c.x + (e.x - c.x) * k + (i % 2 ? 3 : -3), z: c.z + (e.z - c.z) * k + (i % 3 - 1) * 2, yaw: c.yaw }, { type: i % 3 === 2 ? 'enforcer' : 'sentry' }); }
+          K.person(mm, other, sp('street2', 2, 6)); for (var i = 0; i < n; i++) { var k = 0.3 + 0.55 * i / n; K.guard(mm, 'st' + i, K.spot('', { x: c.x + (e.x - c.x) * k, z: c.z + (e.z - c.z) * k }, (i % 3 - 1) * 2, i % 2 ? 4.4 : 2.6), { type: i % 3 === 2 ? 'enforcer' : 'sentry' }); }
           K.both(mm, true); K.say(mm, 'fight1'); if (mm.way === 'front') K.wanted({ level: 1 });
         },
         check: function (mm, dt) {
@@ -105,7 +105,7 @@
       { id: 'throw', text: 'Drive', at: null, checkpoint: true,
         enter: function (mm) {
           K.both(mm, false); T.hush(); out(mm); K.wantedOff(); var v = wheels(mm); if (mm.retry) K.put(v, K.curb(SUBWAY)); K.be('jonah'); K.sit(v); T.as.jonah = null; delete T.as.jonah;
-          K.person(mm, 'mara', K.by(v.pos, -9, 7)); [0, 1, 2].forEach(function (i) { K.guard(mm, 'cut' + i, K.by(v.pos, -14 - i * 2, 10 + i * 3)); }); K.say(mm, 'throw');
+          K.person(mm, 'mara', K.spot('', SUBWAY, -9, 3.4)); [0, 1, 2].forEach(function (i) { K.guard(mm, 'cut' + i, K.spot('', SUBWAY, -15 - i * 3, 3 + i * 0.7)); }); K.say(mm, 'throw');
         },
         check: function (mm) { return mm.said.throw || K.to(K.curb(SUBWAY)) > 60; } },
 
@@ -139,10 +139,10 @@
         enter: function (mm) {
           if (mm.retry) { K.be('jonah'); K.put(wheels(mm), K.curb(B)); K.sit(mm.cars.duchess); } out(mm); var v = K.car0() || wheels(mm); T.as.mara = v; v.car = v; mm.stopped = false;
           [0, 1, 2].forEach(function (i) { var c = K.car(mm, 'van' + i, 'bastionVan', wrong(i * 25 - 50, 45), '#8d9094'); K.put(c, wrong(i * 25 - 50, 45)); K.drive(mm, c, { to: function () { return v; }, near: 6, speed: 14 + i, wild: 0.6 }); });
-          K.patrol(false); mm.start = 12;   // (City Patrol is a few streets behind Bastion: time to get out of this one)
+          K.patrol(false); mm.start = 12 + 12 * K.tries();   // (City Patrol is a few streets behind Bastion: time to get out of this one. Every time they catch you, they start later)
         },
         check: function (mm, dt) {
-          var s = along(), v = K.car0(); if (mm.start > 0 && (mm.start -= dt) <= 0) { K.patrol(true); K.wanted({ level: 2, car: { kind: 'coupe', color: DARK } }); } gaps(mm, s, v); if (s > 60 && s < 2450 && K.speed() < 1.5) mm.stopped = true; if (s > 40) K.once(mm, 'off1'); if (s < 1300 || s > 2150) K.fill(mm, dt, mm.said.off2 ? 28 : 14, mm.said.off3 ? 'off4' : mm.said.off5 ? 'off3' : mm.said.off2 ? 'off5' : 'off2'); if (!K.near(K.curb(OVER), 45)) return false; return !!K.car0();
+          var s = along(), v = K.car0(); if (mm.start > 0 && (mm.start -= dt) <= 0) { K.patrol(true); K.wanted({ level: 2, car: { kind: 'coupe', color: DARK } }, true); } gaps(mm, s, v); if (s > 60 && s < 2450 && K.speed() < 1.5) mm.stopped = true; if (s > 40) K.once(mm, 'off1'); if (s < 1300 || s > 2150) K.fill(mm, dt, mm.said.off2 ? 28 : 14, mm.said.off3 ? 'off4' : mm.said.off5 ? 'off3' : mm.said.off2 ? 'off5' : 'off2'); if (!K.near(K.curb(OVER), 45)) return false; return !!K.car0();
         },
         fail: function (mm) { return mm.cars.duchess.dead ? 'So nearly out of there' : null; } },
 
