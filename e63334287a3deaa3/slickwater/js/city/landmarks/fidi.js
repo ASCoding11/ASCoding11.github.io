@@ -12,9 +12,9 @@
 (function () {
   'use strict';
   var L = RP.Landmarks, K = L.Kit.prototype, PI = Math.PI, D = L.D = {};
-  // The style table holds 256 rows for the whole city and is full. While L.STYLES (its size) is not larger, these make do with a close relation, so that nothing takes a wrong row; the real ones are all still defined below
+  // The style table holds 256 rows for the whole city and is full. Until the engine that takes any number is in (it has L.twice), these make do with a close relation, so that nothing takes a wrong row; the real ones are all still defined below
   var KIN = { dBrownP: 'dBrownA', dBrownS: 'dDelmA', dCourtA: 'dFortA', dCustR: 'dCustP', dHudC: 'dDelm', dMorgU: 'dCust', dOrange: 'dRed', roseB: 'rose', gehryP: 'dSilver', linesV: 'linesVx', dFed: 'dPale', dPool: 'dPit', dPotterP: 'dBrownA', dRowB: 'dTavY', wfcTop: 'verdi', dCream: 'dSnow', dLimP2: 'dGreyP', dRowP: 'dRedP', dPaintC: 'gold', dMuniG: 'dCust', dHudA: 'dPotter', dStain: 'crownwin', dFortL: 'dFortA', dSwitch: 'dLimV', steeple: 'dBrownA', dOldR: 'dOld' };
-  var S = L.kin = function (name, o, from) { if (KIN[name] && !(L.STYLES > 256)) { L.kins.push(name); return name; } return L.style(name, o, from); }; L.kins = [];
+  var S = L.kin = function (name, o, from) { if (KIN[name] && !L.twice) { L.kins.push(name); return name; } return L.style(name, o, from); }; L.kins = [];
   (L.before = L.before || []).push(function () { L.kins.forEach(function (n) { L.S[n] = L.S[KIN[n]]; }); });
 
   L.plans = function (o) {
