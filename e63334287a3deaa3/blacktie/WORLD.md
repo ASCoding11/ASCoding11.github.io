@@ -1,0 +1,130 @@
+# How Agent 00X's world is made
+
+Notes for whoever edits the scenery next (rebuilt from the ground up in December 2026). Each file starts with a longer
+note on its own part; this page is the map of them, the rules that are easy to break, and the places gameplay leans on.
+
+## Who does what
+
+| File | What it makes |
+|---|---|
+| `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the three times of day (`R.ATMOS`), the sun's two shadow maps, contact shading, the final grade |
+| `js/sky.js` | the photographed sky, and everything that reads it: reflections, the light in the shade, the haze, the light inside rooms and tunnels |
+| `js/scans.js` | loads the scanned surfaces (`assets/tex/`) |
+| `js/maptex.js` | the town's one material: every wall, floor, sign and cloth is a line in its table (`def`) |
+| `js/landmat.js` | the land's one material: ground, cliffs, beaches, paving, loose rock |
+| `js/build.js` | merges boxes, quads and shapes into chunks and streams them; draws the land at three distances |
+| `js/openings.js` | windows, doors and shops, all drawn by one shader, with real frames and shutters near by |
+| `js/flora.js` | every plant, four levels of detail each |
+| `js/rocks.js` | scanned rock faces and boulders set into the slopes |
+| `js/cars.js`, `js/craft.js` | the shapes of cars, the launch, small boats, scooters, van, coach, nets |
+| `js/mapkit.js` | the builders the map is written with (`RP.Kit`): land, stairs, lamps, tables, trees, planters |
+| `js/houses.js`, `js/landmarks.js`, `js/rooms.js`, `js/roads.js` | houses; cathedral, church, tower, fountains; the villa inside and out; roads, walls, terraces, tunnels, the bridge |
+| `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), pools |
+| `js/maps/amalfi.js` | the map itself: heights, roads, pads, and what stands where |
+| `js/far.js` | the coast past either end, the islets and the mountains behind: seen, never reached |
+| `js/fx.js` | smoke, dust, fire and explosions, lit by the sun and the sky like everything else; bullet marks; the dark patch under a car |
+
+## Rules that are easy to break
+
+**The town is laid out by one stream of random numbers.** While a map builds, `Math.random` is that seeded stream, and
+three.js draws four numbers from it for every geometry, mesh and material made. One number more or less and every house
+and plant after it moves. So:
+
+- make shapes inside `K.quiet(fn)`;
+- when a builder is rewritten, wrap it in `K.keepDraws(n, fn, seed)`: `fn` runs on a stream of its own and exactly the `n`
+  numbers the old code drew are used up. `K.skip(n)` just uses up `n`;
+- a house's own numbers depend on the ground under it, so levelling ground moves the town too. Pads and roads added
+  after the town was laid out carry `late: true`, and `K.laidOut(bounds, pads, roads)` remembers the ground as it was there
+  (`K.was(x, z)`, `K.asWas(x, z, fn)`).
+
+**Colours.** `K.C('#hex')` hands back a shared colour: `clone()` it before changing it. Vertex colours in `build.js` stop at 1; a
+surface that must be brighter needs a `def` with a higher `mean`. The table in `maptex.js` has a fixed number of slots
+(`IDS`); `def` throws when it is full or a name comes twice.
+
+**Low draws the same town more cheaply.** All of one kind of scenery (walls, small things, cloth, the shade under things, land) is one mesh for the
+whole map there, and `pickLow` in `build.js` draws only the 32 m pieces of it that are in the picture. `B.lite` tells the makers of small
+things to use plainer shapes. They may change shapes only: a builder must use up the same random numbers at every quality, and boxes that
+stop people stay as they are, or the town would differ from one quality to the next. `tests/draw-check.js whole` checks that nothing goes missing.
+
+**Collision is separate from what is drawn.** `B.box(…, { collide })`, `W.addBox` and the heightfield are all that people, cars and
+bullets touch. `ramp` slopes a box's top, `deck: true` lets the path grid walk on it, `cover: true` offers it as cover. Plants never
+collide; trunks, pots and big boulders have boxes of their own. `K.steps` are laid on the land and walked on as land; where such a flight stands
+clear of it, `K.holdSteps` (run at the end) gives it a sloping box to walk on.
+
+## The land
+
+`K.makeLand` turns the map's height formula into a grid of heights 2 m apart, then lays **pads** (`{x0, z0, x1, z1, y, blend}` or a
+disc; `cut: true` only ever lowers; `post: metres` is laid again after the roads) and **roads** over it. The mesh splits each square along
+its flatter diagonal, so the drawn ground can stand a little above `W.terrainH`; `K.drawnY(x, z)` is its height as drawn, and
+`K.sinkLand` / `L.bed` lower it under floors and streets. `landColour` in the map says what the ground is at a point: tint, plants,
+dry-stone, lawn, beach; `K.pave(…)` lays setts, flagstones or asphalt by distance to a shape's edge.
+
+Beyond the map (`far.js`) the coast carries on from the same formulas: 384 m on every landward side as real ground with rock
+and trees (4 m apart either end, 8 m behind; twice that on Low), then a coarse ring out to the mountains.
+
+Steep open slopes are clothed with scanned rock (`Rk.clothe`): big overlapping slabs on walls, smaller pieces between,
+boulders where a cliff meets ground or sea. Nothing may reach over a road, a building or ground people walk on, and a rock that would
+come up through a road is let down until it doesn't. Every quality has the same rocks in the same places, so the boxes that stop people
+are the same too (only the coast beyond the map has fewer on Low). Low reads no relief pictures: `lRise` in `landmat.js` makes the rock's
+relief from how light its colour picture is.
+
+## Roads and walls
+
+Roads are data in the map (`ROADS`; only the first two are asphalt). `K.roads` draws ribbons, kerbs, steps where a street is steep, stairs
+where it is steeper, and the sea-side parapet. Road walls are only noted while roads are laid (`K.RUNS`) and drawn together at the end
+(`K.raiseWalls`), mitred at corners, with coping, weep holes and climbers. The ground under a road has points 2 m apart, so a
+street, a stair or a quay cut in beside it drags its edge down. Name such places in the road's `hold: [[x, z, radius], …]`: there it keeps
+its own level, `K.holdRoads` builds what carries it (a floor to walk and drive on, an edge, a wall and a parapet on an open side), and
+`K.clearRoads` lowers the drawn land wherever it would show through a strip. Where a street or stair lane meets a road, end it at the road's
+edge and at its height, never at its middle; `rows` keeps the line its houses stand along and `was` the heights they were laid out by. `K.bridge`, `K.tunnel`, `K.roadside` (signs, posts, kilometre stones)
+and `K.terraces` (the lemon farm's dry-stone walls, following the hill's own contours) are called from the map.
+
+A house dug into the hill can have a street on both sides: `back: true` gives its other front shops and a door too, at the level of the
+ground there (the three tall houses over the coast road's start).
+
+## Plants
+
+`F.plant(kind, x, y, z, yaw, scale, squash, tint)`, `F.patch(…)` for climbers and hedges. A crown is a few hundred cards of photographed
+leaves, lit as part of the whole crown and darker the deeper they sit. `K.tree` adds the trunk's collision box. Wild plants are first only
+noted and then placed by `K.plantWild`: one that would stand in paving becomes a tree in a kerbed bed, a pot against a wall, or
+nothing. Ivy and bougainvillea are noted by `K.climbers` and grown at the very end, cut back round every window and door.
+
+## Light
+
+One sun with two shadow maps: a sharp one round the player, and a wide one over the whole neighbourhood, redrawn only when the player has
+gone 45 m or the time of day changes (layer 1 is what goes into it; layer 2 holds simple stand-ins that only throw shadows). The shade is lit
+by the sky's own picture. Inside rooms and tunnels (`K.room` notes them) that light is cut down and lamps take over. Haze takes the
+sky's colour in the direction looked along, from sixteen colours round the compass at two heights that `tools/sky/pack.py` prints.
+Contact shading (Medium and High) darkens corners and the ground under things. Low has none of this: no shadows, no contact shading,
+no final pass.
+
+## Places gameplay leans on
+
+- **Villa Calcara:** the house stands at x -182..-158, z 18..36, floor 24, storeys 3.6 m; the roof terrace's slab is at 31.5 (the
+  marksman). The garden falls to about 20 m; its north wall is 2.2 m high over the lemon terrace and can be climbed, with the service gate
+  at x -172.6..-169.4. The first step counts you in above 19.5 m.
+- **Cathedral square:** the great stair's side walls and end piers are cover with sloping tops. The porch floor starts at the top step
+  (x 26.5): anything higher than 0.42 m there stops people.
+- **The harbour and the far pier:** the launch lies at (30.2, 52) and (1361.9, 40), beside a gap in the railing; `V.near` boards a boat
+  from up to 2.6 m above it.
+- **Second town:** the last leg of the chase goes on foot from the square (1458, -56) down the stair lane whose head is at (1452.4, -49.8).
+- **The driving line** (`RP.map.driveLine`) is the coast road's own points: traffic, chasers and jobs follow it.
+
+## What it costs
+
+Measured in this repo's test browser (software drawing, so only counts are meaningful), busiest views found:
+
+| | Low | Medium | High |
+|---|---|---|---|
+| draw calls | 140 | 320 | 355 |
+| triangles | 300,000 | 1.57 million | 2.13 million |
+| scenery downloaded | 1.6 MB | 5.0 MB | 11.5 MB |
+
+Low has a budget, about 115 draw calls and 285,000 triangles for most views, and `tests/draw-check.js` holds it to that. Run it after adding
+anything to the map.
+
+## Making the assets again
+
+Each tool says how to run it at the top of its file, and none is ever run by the game: `tools/tex/` (scanned surfaces),
+`tools/flora/` (leaf pictures), `tools/rocks/` (rocks), `tools/sky/` (skies), `tools/chars/` and `tools/anims/` (people and their movement). After
+replacing files in `assets/`, raise the `VERSION` in the script that loads them, and credit anything new in `CREDITS.md`.

@@ -8,23 +8,24 @@
   let G = null;
   const flotAt = t => FLOT.clone().add(new V3(Math.sin(FH), 0, Math.cos(FH)).multiplyScalar(FS * t));
   IW.missions.register({
-    id: 'dawnstrike', num: 1, aa: 0.75, title: 'Dawn Strike', kind: 'Carrier strike', mood: 'dawn',
+    id: 'dawnstrike', num: 1, strike: true, teach: 'rockets', aa: 0.75, regular: IW.GENTLE, veteran: { aiAim: 0.71, aiTurn: 0.67, hitYou: 1.55 }, title: 'Dawn Strike', kind: 'Carrier strike', mood: 'dawn',
     line: 'Two destroyers and a cruiser, steaming east. Sink the destroyers.',
     briefing: [
-      'A scout found an enemy flotilla at first light, about twelve kilometres north of us and heading east to shell our landing beaches. Two destroyers screen a cruiser.',
+      'A scout found an enemy flotilla at first light, about seven kilometres north of us and heading east to shell our landing beaches. Two destroyers screen a cruiser.',
       'Your flight launches with two bombs and six rockets each. A bomb on a destroyer\'s deck sinks it; a near miss only shakes it. Rockets and guns wear a ship down.',
       'Expect fighters over the flotilla and a lot of flak. Weave on the way in, drop level and low, and get out over the water.',
       'If you run dry, come back aboard: the deck crew will rearm you and you can launch again.'
     ],
     loadout: { bombs: 2, rockets: 6 },
+    par: 660,
     medals: [
       { text: 'Sink the cruiser too', ok: (s, M) => M.isDone('cruiser') },
       { text: 'Bring both wingmen home', ok: s => s.wingLost === 0 },
-      { text: 'Finish in under 15 minutes', ok: s => s.time < 900 }
+      { text: 'Finish in under 11 minutes', ok: s => s.time < 660 }
     ],
     build(M, data) {
       const t = data.time || 0;
-      G = M.carrierGroup({ pos: new V3(0, 0, 12 * t), heading: 0, speed: 12 });
+      G = M.carrierGroup({ pos: new V3(0, 0, 4500 + 4 * t), heading: 0, speed: 4 });
       const c = flotAt(t), side = new V3(0, 0, 1);
       M.ship({ kind: 'cruiser', team: 'red', pos: c, heading: FH, speed: FS, tag: 'ca', uid: 'ca', zigzag: 45 });
       M.ship({ kind: 'destroyer', team: 'red', pos: c.clone().addScaledVector(side, 650).add(new V3(-300, 0, 0)), heading: FH, speed: FS, tag: 'dd', uid: 'd1', zigzag: 38 });
@@ -37,7 +38,7 @@
       else { const f = flotAt(M.time); M.airStart(f.clone().add(new V3(0, 900, -5200)), new V3(0, 0, 1), 130); M.wingmen(2); }
       M.obj('takeoff', 'Take off', {}); if (cp) M.done('takeoff');
       cap(cp ? 2 : 3, 1300);
-      M.say('Strike lead', cp ? 'One destroyer down. The other\'s still running. Go get her.' : 'Kestrel flight, launch and form up on me. Flotilla bears north, twelve kilometres.');
+      M.say('Strike lead', cp ? 'One destroyer down. The other\'s still running. Go get her.' : 'Kestrel flight, launch and form up on me. Flotilla bears north, seven kilometres.');
       const mainObjs = () => {
         M.obj('dd', 'Sink both destroyers', { count: () => (2 - U.alive('dd')) + '/2', marker: () => U.byTag('dd').filter(s => s.alive) });
         M.obj('cruiser', 'Sink the cruiser', { optional: true, marker: () => U.byTag('ca').filter(s => s.alive) });

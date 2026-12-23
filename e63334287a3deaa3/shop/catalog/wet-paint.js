@@ -11,7 +11,7 @@
     card: [0.49, 0.99, 1.49, 1.99, 2.99]
   },
   slots: [
-    ['guard', 'Guard outfits', 'c: Front Desk #7E2438 #6E7480 | u: Field Kit #5F6B3F #C9B27C, Bodyguard #22232A #FFFFFF | r: Tactical Team #2C3440 #8E2F3A | l: Captain Frame #2F62D0 #D63A32'],
+    ['guard', 'Guard outfits', 'c: Front Desk #7E2438 #6E7480 | u: Field Kit #5F6B3F #C9B27C, Bodyguard #22232A #FFFFFF | r: Tactical Team #2C3440 #8E2F3A | l: Captain Frame #1F8A6A #F2B632'],
     ['paint', 'Paint runs', 'c: Cobalt Blue #2F5FE0 #16307A, Poppy Red #E2382D #7A1712 | u: Violet Ink #7A3FD1 #2E1065, Marigold #F2A516 #7A4F10 | r: Candy Stripe #F0468A #FFFFFF, ' +
       'Starry Night #24347A #FFE07A | e: Rainbow Row #E2382D #2F5FE0 | l: Liquid Gold #D89A1C #FFF0B0'],
     ['getaway', 'Getaways', 'c: Confetti Pop #E2382D #F2A516 | u: Paint Splash #2F5FE0 #F0468A, Rose Petals #D93A5E #FFB3C1 | r: Ticket Storm #F6E6BE #8E2F3A | l: Golden Frames #D9A93A #7A5410'],

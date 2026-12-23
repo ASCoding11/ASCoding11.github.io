@@ -8,7 +8,7 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // ---------------- title, loading, first note ----------------
-    'Loading': 'Cargando', 'Loading people and animation': 'Llamando a los actores', 'Building the coast': 'Construyendo la costa',
+    'Loading': 'Cargando', 'Loading people and places': 'Cargando personajes y lugares', 'Building the coast': 'Construyendo la costa',
     'This device could not start 3D graphics (WebGL).': 'Este dispositivo no pudo iniciar los gráficos 3D (WebGL).',
     'Something failed to load: {e}. Try reloading the page.': 'Algo no se pudo cargar: {e}. Prueba a recargar la página.',
     'Not available yet.': 'Todavía no está disponible.', 'Back to the site': 'Volver al sitio',
@@ -46,7 +46,7 @@
     'Your contact is pinned down in the cathedral porch at the top of the steps, and Halcyon\'s men hold the square. Come in through the Porta della Marina, clear the piazza, and get to the porch. Use the fountain, the stall and the van for cover.':
       'Tu contacto está atrapado en el pórtico de la catedral, en lo alto de la escalinata, y los hombres de Halcyon controlan la plaza. Entra por la Porta della Marina, despeja la plaza y llega al pórtico. Cúbrete tras la fuente, el puesto y la camioneta.',
     'Go through the Porta della Marina': 'Cruza la Porta della Marina', 'Halcyon\'s men are waiting in the piazza.': 'Los hombres de Halcyon esperan en la plaza.',
-    'Clear the piazza': 'Despeja la plaza', 'Wave 1 of 3': 'Oleada 1 de 3', 'More of them from the main street': 'Llegan más por la calle principal', 'Wave 2 of 3 · watch the cathedral roof': 'Oleada 2 de 3 · ojo con el techo de la catedral',
+    'Clear the piazza': 'Despeja la plaza', 'Wave 1 of 3': 'Oleada 1 de 3', 'More of them from the main street': 'Llegan más por la calle principal', 'Wave 2 of 3 · watch the cathedral porch': 'Oleada 2 de 3 · ojo con el pórtico de la catedral', 'Wave {n} of 3 · {k} left': 'Oleada {n} de 3 · quedan {k}',
     'The elite squad holds the steps': 'La escuadra de élite controla la escalinata', 'Wave 3 of 3': 'Oleada 3 de 3', 'Reach your contact in the cathedral porch': 'Llega hasta tu contacto en el pórtico de la catedral',
     'Accuracy': 'Precisión', 'Defeated': 'Derrotados',
     // 3
@@ -54,7 +54,7 @@
     'You have the ledger and Halcyon knows it. A Brezza Spider is waiting on the waterfront: take the coast road east, through the tunnels and over the viaduct, down into the next town, and out to sea on the launch at its pier. Their saloons will be on your tail and they have a helicopter.':
       'Tienes el libro y Halcyon lo sabe. Un Brezza Spider te espera en el paseo marítimo: toma la ruta de la costa hacia el este, pasa los túneles y el viaducto, baja al pueblo vecino y sal al mar en la lancha de su muelle. Tendrás sus sedanes pisándote los talones, y también traen un helicóptero.',
     'Take the Brezza Spider': 'Toma el Brezza Spider',
-    'Any car will do. F by the door. W and S drive, A and D steer, Space is the handbrake.': 'Sirve cualquier auto. F junto a la puerta. W y S para conducir, A y D para girar, Espacio es el freno de mano.',
+    'Any car will do. E by the door. W and S drive, A and D steer, Space is the handbrake.': 'Sirve cualquier auto. E junto a la puerta. W y S para conducir, A y D para girar, Espacio es el freno de mano.',
     'Any car will do. Y by the door. The left stick drives and steers, A is the handbrake.': 'Sirve cualquier auto. Y junto a la puerta. Conduces y giras con la palanca izquierda, A es el freno de mano.',
     'Any car will do. Tap Drive by the door. The left thumb steers; Go and Brake are on the right.': 'Sirve cualquier auto. Toca Conducir junto a la puerta. Giras con el pulgar izquierdo; Acelerar y Frenar están a la derecha.',
     'Take the coast road east': 'Toma la ruta de la costa hacia el este', 'Through the first tunnel to the belvedere': 'Por el primer túnel hasta el mirador',
@@ -62,6 +62,7 @@
     'Through the second tunnel and down into the town': 'Pasa el segundo túnel y baja al pueblo', 'Follow the street down to the piazzetta': 'Sigue la calle hasta la plazoleta',
     'Get down to the pier': 'Baja hasta el muelle', 'The stair lane by the piazzetta leads to the church and the beach. The launch is at the gangway.': 'La callejuela con escalones junto a la plazoleta lleva a la iglesia y a la playa. La lancha está en la pasarela.',
     'Head out to sea': 'Sal a mar abierto', 'South, away from the coast': 'Al sur, lejos de la costa',
+    'That car is finished. Get out and take another.': 'Ese auto ya no anda. Baja y toma otro.',
     'We have left you another car on the road. The marker shows where.': 'Te dejamos otro auto en la ruta. El marcador indica dónde.',
     'He is on the coast road, heading east!': '¡Va por la ruta de la costa, hacia el este!', 'Second car, close up on him!': '¡Segundo auto, acérquense!', 'Run him off the road!': '¡Sáquenlo del camino!',
     // free roam
@@ -75,7 +76,7 @@
     'An empty road, a Brezza Spider and nobody chasing you. Climb from the waterfront, through the first tunnel and past the belvedere, and stop the clock at the viaduct.':
       'Una ruta vacía, un Brezza Spider y nadie que te persiga. Sube desde el paseo marítimo, cruza el primer túnel, deja atrás el mirador y detén el reloj en el viaducto.',
     'Get in the Spider': 'Sube al Spider', 'Drive through every gate': 'Pasa por todas las puertas', 'The gold flags are next': 'Las banderas doradas son las siguientes',
-    'F by the door. W and S drive, A and D steer, Space is the handbrake. The clock starts when you get in.': 'F junto a la puerta. W y S para conducir, A y D para girar, Espacio es el freno de mano. El reloj empieza cuando subes.',
+    'E by the door. W and S drive, A and D steer, Space is the handbrake. The clock starts when you get in.': 'E junto a la puerta. W y S para conducir, A y D para girar, Espacio es el freno de mano. El reloj empieza cuando subes.',
     'Y by the door. The left stick drives and steers, A is the handbrake. The clock starts when you get in.': 'Y junto a la puerta. Conduces y giras con la palanca izquierda, A es el freno de mano. El reloj empieza cuando subes.',
     'Tap Drive by the door. The left thumb steers; Go and Brake are on the right. The clock starts when you get in.': 'Toca Conducir junto a la puerta. Giras con el pulgar izquierdo; Acelerar y Frenar están a la derecha. El reloj empieza cuando subes.',
     '{n} of {m} gates': '{n} de {m} puertas',
@@ -84,7 +85,7 @@
     'Boat run': 'Contrarreloj en lancha', 'Launch Circuit': 'Circuito en lancha', 'Amalfi harbour and bay': 'Puerto y bahía de Amalfi',
     'Take the launch from the pier, out round the buoys in the bay and back past the harbour mouth. The hull slides: turn early.': 'Toma la lancha del muelle, rodea las boyas de la bahía y vuelve por la entrada del puerto. El casco patina: gira con tiempo.',
     'Take the launch at the pier': 'Toma la lancha del muelle', 'Steer between the buoys': 'Pasa entre las boyas', 'The gold pair is next': 'El par dorado es el siguiente', '{n} of {m} pairs': '{n} de {m} pares',
-    'F beside it. The clock starts when you are aboard.': 'F a su lado. El reloj empieza cuando estás a bordo.', 'Y beside it. The clock starts when you are aboard.': 'Y a su lado. El reloj empieza cuando estás a bordo.', 'Tap Drive beside it. The clock starts when you are aboard.': 'Toca Conducir a su lado. El reloj empieza cuando estás a bordo.',
+    'E beside it. The clock starts when you are aboard.': 'E a su lado. El reloj empieza cuando estás a bordo.', 'Y beside it. The clock starts when you are aboard.': 'Y a su lado. El reloj empieza cuando estás a bordo.', 'Tap Drive beside it. The clock starts when you are aboard.': 'Toca Conducir a su lado. El reloj empieza cuando estás a bordo.',
     'Stand': 'Resistencia', 'Hold the Square': 'Defiende la plaza', 'Piazza Duomo, Amalfi': 'Piazza Duomo, Amalfi', 'Overrun': 'Te superaron',
     'Halcyon wants the piazza back and will keep sending men until it has it. See how many waves you can hold. Armour, health and ammunition come between waves.': 'Halcyon quiere recuperar la plaza y mandará hombres hasta conseguirlo. A ver cuántas oleadas aguantas. Entre una y otra llegan blindaje, salud y munición.',
     'Hold the square': 'Defiende la plaza', 'Find cover. They are on their way.': 'Cúbrete. Ya vienen.', 'Wave {n}: {m} of them': 'Oleada {n}: son {m}', 'Wave {n} held. Pick up what you need.': 'Oleada {n} superada. Recoge lo que necesites.',
@@ -94,17 +95,23 @@
     'Find the three cases': 'Busca los tres maletines', 'In any order. The marker leads to the nearest.': 'En cualquier orden. El marcador te lleva al más cercano.', '{n} of 3': '{n} de 3', 'Leave on the launch': 'Vete en la lancha', 'It is at the pier': 'Está en el muelle',
 
     // ---------------- results and pause ----------------
-    'Mission complete': 'Misión completada', 'Mission failed': 'Misión fallida', 'Job done': 'Trabajo hecho', 'Job failed': 'Trabajo fallido', 'Yes': 'Sí', 'No': 'No',
+    'Mission complete': 'Misión completada', 'Mission failed': 'Misión fallida', 'Job done': 'Trabajo hecho', 'Job failed': 'Trabajo fallido', 'Car wrecked': 'Auto destrozado', 'Launch wrecked': 'Lancha destrozada',
+    'Hard knocks finish a car. Brake before the bends and leave room to pass.': 'Los golpes fuertes acaban con el auto. Frena antes de las curvas y deja espacio al adelantar.',
+    'The launch is your way out. Keep the shooting away from it.': 'La lancha es tu salida. Mantén los disparos lejos de ella.',
+    'Ease off near the rocks, the piers and the other boats.': 'Afloja cerca de las rocas, los muelles y los otros barcos.',
+    'Yes': 'Sí', 'No': 'No',
     'Play again': 'Jugar otra vez', 'Retry': 'Reintentar', 'Retry from checkpoint': 'Reintentar desde el punto de control', 'Next mission': 'Siguiente misión', 'Title': 'Inicio',
     'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart from checkpoint': 'Volver al punto de control', 'Quit to title': 'Salir al inicio', 'Checkpoint': 'Punto de control',
 
     // ---------------- settings ----------------
     'Language': 'Idioma', 'Graphics': 'Gráficos', 'Low (Chromebooks, phones)': 'Bajos (Chromebook, móvil)', 'Medium': 'Medios', 'High': 'Altos', 'The new graphics setting is applied when you press Done: the page reloads.': 'Los gráficos nuevos se aplican al pulsar Listo: la página se recarga.',
     'Difficulty': 'Dificultad', 'Easy': 'Fácil', 'Normal': 'Normal', 'Hard': 'Difícil',
-    'Aim assist': 'Ayuda al apuntar', 'Full: locks on and follows': 'Completa: fija y sigue', 'Partial: snaps on, then lets go': 'Parcial: fija y suelta', 'Light: slows over a target': 'Ligera: frena sobre el blanco', 'Off': 'Apagada',
-    'All but Off also help when you fire without aiming: shots near a guard go to them and the view drifts onto them. Flick the view while locked on to switch target.':
-      'Todas menos Apagada ayudan también al disparar sin apuntar: los tiros cerca de un guardia van hacia él y la vista se le acerca sola. Con el blanco fijado, mueve rápido la vista para cambiar a otro.',
-    'Look speed': 'Velocidad de la vista', 'Look speed while aiming': 'Velocidad al apuntar', 'Invert look up and down': 'Invertir la vista vertical', 'Field of view': 'Campo de visión', 'Volume': 'Volumen', 'Subtitles': 'Subtítulos', 'Camera shake': 'Sacudida de cámara', 'Vibration': 'Vibración', 'Blood effects': 'Efectos de sangre',
+    'Aim assist': 'Ayuda al apuntar', 'Full': 'Completa', 'Partial': 'Parcial', 'Light': 'Ligera', 'Off': 'Apagada',
+    'Aiming at a guard locks on and follows them. Look away to let go; flick to switch to the next one.': 'Al apuntar a un guardia, la mira se fija en él y lo sigue. Mira a otro lado para soltarlo; un giro rápido cambia al siguiente.',
+    'Aiming at a guard brings the crosshair onto them, then the view is all yours.': 'Al apuntar a un guardia, la mira va hacia él; después la vista es toda tuya.',
+    'Never moves your view to a guard when you aim. It only steadies the last bit of the way onto them.': 'Al apuntar nunca te mueve la vista hacia un guardia. Solo estabiliza el último tramo hasta él.',
+    'No help at all: every shot goes exactly where you point.': 'Sin ninguna ayuda: cada tiro va exactamente a donde apuntas.',
+    'Look speed': 'Velocidad de la vista', 'Look speed while aiming': 'Velocidad al apuntar', 'Invert look up and down': 'Invertir la vista vertical', 'Field of view': 'Campo de visión', 'Volume': 'Volumen', 'Music': 'Música', 'Subtitles': 'Subtítulos', 'Camera shake': 'Sacudida de cámara', 'Vibration': 'Vibración', 'Blood effects': 'Efectos de sangre',
 
     // ---------------- controls ----------------
     'Keyboard and mouse': 'Teclado y mouse', 'Controller': 'Control', 'Touch': 'Pantalla táctil', 'Mouse': 'Mouse', 'Right mouse or Shift': 'Clic derecho o Shift', 'Left mouse': 'Clic izquierdo', 'Space': 'Espacio', 'Click': 'Clic', 'Ctrl or C': 'Ctrl o C',
@@ -153,6 +160,18 @@
     // ---------------- what the guards say ----------------
     'Radio': 'Radio', 'Sentry': 'Centinela', 'Enforcer': 'Matón', 'Elite': 'Élite', 'Marksman': 'Tirador',
     'Intruder! By the {p}!': '¡Intruso! ¡Hacia {p}!', 'Contact, contact!': '¡Contacto, contacto!', 'I see someone, weapon out!': '¡Veo a alguien, y va armado!', 'Hey! Stop right there!': '¡Oye! ¡Quieto ahí!',
+    'Seen! Stop the guard before the alarm goes out': '¡Te vieron! Detén al guardia antes de que dé la alarma',
+    'Contact: You took your time. Come on, there is a way out through the crypt.': 'Contacto: Te tomaste tu tiempo. Vamos, hay una salida por la cripta.',
+    'Tip: guards are much slower to notice you when you sneak, and quicker when you aim a gun.': 'Consejo: si vas agachado, los guardias tardan mucho más en notarte. Si apuntas un arma, mucho menos.',
+    'Tip: the first guard to see you needs a moment to call it in. Stop him in time and nobody else will know.': 'Consejo: el primer guardia que te ve tarda un momento en dar el aviso. Detenlo a tiempo y nadie más se enterará.',
+    'Tip: guards can\'t see through leaves or smoke. Neither can you, so check the small map.': 'Consejo: los guardias no ven a través de las hojas ni del humo. Tú tampoco, así que mira el mapa pequeño.',
+    'Tip: shoot from cover, then duck back to reload. Your armour does not stop everything.': 'Consejo: dispara desde la cobertura y vuelve a esconderte para recargar. El blindaje no lo detiene todo.',
+    'Tip: a grenade moves men who will not leave their cover.': 'Consejo: una granada hace salir a los que no dejan su cobertura.',
+    'Tip: first aid and armour lie at the edges of the square.': 'Consejo: hay botiquines y blindaje en los bordes de la plaza.',
+    'Tip: ease off before the bends. A scrape along the wall costs less than a crash.': 'Consejo: suelta el acelerador antes de las curvas. Rozar el muro cuesta menos que chocar.',
+    'Tip: you can shoot from the car. Aim for the driver.': 'Consejo: puedes disparar desde el auto. Apunta al conductor.',
+    'Tip: if the car is finished, keep moving. Another one will be left on the road.': 'Consejo: si el auto ya no anda, sigue adelante. Te dejarán otro en la carretera.',
+    'Who is that over there?': '¿Quién anda ahí?', 'You there! Stay where you are.': '¡Oye, tú! Quédate donde estás.', 'Somebody by the {p}...': 'Alguien se movió hacia {p}...',
     'Did you hear that?': '¿Oíste eso?', 'Something by the {p}...': 'Algo se movió hacia {p}...', 'Going to take a look.': 'Voy a echar un vistazo.',
     'Lost visual.': 'Lo perdí de vista.', 'Where did they go?': '¿Adónde se fue?', 'Spread out, find them.': 'Sepárense y búsquenlo.',
     'Must have been nothing.': 'No habrá sido nada.', 'All quiet. Back to it.': 'Todo tranquilo. A lo nuestro.', 'Man down!': '¡Hombre caído!', 'We lost one!': '¡Perdimos a uno!',
@@ -160,10 +179,15 @@
     'Moving round the side.': 'Voy por el costado.', 'Flanking left!': '¡Lo rodeo por la izquierda!', 'I will go wide.': 'Doy un rodeo.', 'Get to cover!': '¡A cubierto!', 'They are behind the {c}!': '¡Está detrás de {c}!', 'wall': 'la pared',
     'Control to all teams: intruder on the grounds.': 'Control a todos los equipos: hay un intruso.', 'All units, the {p}. Converge.': 'A todas las unidades: vayan hacia {p}.', 'Bringing in the response team. Hold them there.': 'Enviamos al equipo de respuesta. Reténganlo ahí.',
     'Send the elite squad. Now.': 'Manden a la escuadra de élite. Ya.', 'Every team we have, move. Do not let them reach the harbour.': 'Todos los equipos, muévanse. Que no llegue al puerto.',
-    'Control: stand down to search pattern.': 'Control: vuelvan al patrón de búsqueda.', 'Control: sweep the area, stay sharp.': 'Control: registren la zona, ojos abiertos.', 'Control: all clear, back to posts.': 'Control: todo despejado, a sus puestos.',
+    'Control: we have lost them. Search the area.': 'Control: los perdimos. Registren la zona.', 'Control: sweep the area, stay sharp.': 'Control: registren la zona, ojos abiertos.', 'Control: all clear, back to posts.': 'Control: todo despejado, a sus puestos.',
     'Team in position.': 'Equipo en posición.', 'Response team arriving.': 'Llega el equipo de respuesta.', 'Second squad on site.': 'Segunda escuadra en el lugar.', 'Elite squad deployed.': 'Escuadra de élite desplegada.',
     'Air unit inbound. Keep him pinned.': 'Unidad aérea en camino. No lo dejen moverse.', 'We have lost the air unit!': '¡Perdimos la unidad aérea!', 'Air unit breaking off.': 'La unidad aérea se retira.',
     // the places they name (each comes after "hacia")
+    // the full map
+    'Map': 'Mapa', 'You': 'Tú', 'Goal': 'Objetivo', 'Way out': 'Salida', 'Guard in sight': 'Guardia a la vista', 'Where you last saw one': 'Donde viste uno por última vez', 'Zoom in': 'Acercar', 'Zoom out': 'Alejar', 'Back to you': 'Volver a ti',
+    'Map: streets, rooms, your goal and the guards you have seen': 'Mapa: calles, habitaciones, tu objetivo y los guardias que ya viste', 'Tap the small map for the whole one': 'Toca el mapa pequeño para ver el mapa completo',
+    'Piazza': 'Plaza', 'Cathedral': 'Catedral', 'Waterfront': 'Paseo marítimo', 'Harbour': 'Puerto', 'Lemon terraces': 'Limoneros', 'Main street': 'Calle principal', 'Watchtower': 'Torre de vigilancia', 'First tunnel': 'Primer túnel', 'Belvedere': 'Mirador', 'Lemon farm': 'Finca de limones', 'Viaduct': 'Viaducto', 'Cove': 'Caleta',
+    'Bus stop': 'Parada del autobús', 'Second tunnel': 'Segundo túnel', 'Top road': 'Ruta alta', 'Piazzetta': 'Plazoleta', 'Church square': 'Plaza de la iglesia', 'Beach': 'Playa', 'Study': 'Estudio', 'Villa gate': 'Entrada de la villa', 'Service gate': 'Puerta de servicio', 'Cliff steps': 'Escalera del acantilado',
     'town': 'el pueblo', 'piazza': 'la plaza', 'cathedral steps': 'la escalinata de la catedral', 'waterfront': 'el paseo marítimo', 'harbour': 'el puerto', 'villa terrace': 'la terraza de la villa', 'villa gate': 'la entrada de la villa', 'lemon terraces': 'los limoneros', 'main street': 'la calle principal',
     'watchtower': 'la torre de vigilancia', 'villa': 'la villa', 'first tunnel': 'el primer túnel', 'belvedere': 'el mirador', 'lemon farm': 'la finca de limones', 'viaduct': 'el viaducto', 'cove': 'la caleta', 'bus stop': 'la parada del autobús', 'second tunnel': 'el segundo túnel', 'top road': 'la ruta alta',
     'piazzetta': 'la plazoleta', 'church square': 'la plaza de la iglesia', 'beach': 'la playa'

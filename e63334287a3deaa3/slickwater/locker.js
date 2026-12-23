@@ -307,8 +307,8 @@
   function kitMaterial(paint, livery, type, colour, texture) {
     const p = PAINT[paint] || {}, L = LIVERY[livery] || null, d = dims(type), base = SW.lin(p.a || SW.PAL[colour] || SW.PAL.carA), fx = p.fx || [0, 0, 0];
     if (!blank) { blank = new THREE.DataTexture(new Uint8Array(4), 1, 1); blank.needsUpdate = true; }
-    const m = SW.low ? new THREE.MeshLambertMaterial({ color: base, flatShading: true })
-      : new THREE.MeshStandardMaterial({ color: base, roughness: p.rough || 0.28, metalness: p.metal || 0.32, flatShading: true, envMapIntensity: 1.25 });
+    const m = SW.low ? new THREE.MeshLambertMaterial({ color: base })
+      : new THREE.MeshStandardMaterial({ color: base, roughness: p.rough || 0.28, metalness: p.metal || 0.32, envMapIntensity: 1.25 });
     const U = { uKDim: { value: new THREE.Vector4(d.L, d.H, d.sill, d.belt) }, uKK: { value: new THREE.Vector4(p.shift || 0, p.wave || 0, p.fade || 0, p.flake || 0) }, uKFx: { value: new THREE.Vector4(fx[0], fx[1], fx[2], L && L.drift || 0) },
       uKB: { value: SW.lin(p.b || '#ffffff') }, uKC: { value: SW.lin(p.c || '#ffffff') }, uKL: { value: new THREE.Vector3(L ? 1 : 0, L && L.glow || 0, L && L.metal || 0) }, uKT: uTime, uKMap: { value: texture || blank } };
     m.onBeforeCompile = (sh) => {
@@ -443,9 +443,6 @@
   // the preview: its own copies of everything, so closing the Locker frees it all. Lights as in the game (render.js).
   // =====================================================================================================
   let S = null;
-  function wheelParts(g, r, w, x, z) {
-    g.at(x, r, z, 0, 0, Math.PI / 2, () => { g.turn(0, 0, [[r, -w / 2], [r, w / 2]], 14, ['#1e2022', 'rubber']); g.turn(0, 0, [[r * 0.62, -w / 2 - 0.012], [r * 0.62, w / 2 + 0.012]], 8, STEEL); g.turn(0, 0, [[r * 0.2, -w / 2 - 0.02], [r * 0.2, w / 2 + 0.02]], 6, '#3b4046'); });
-  }
   const stage = {
     thumbYaw: 0.5,
     setup(r) {
@@ -455,7 +452,7 @@
         const es = new THREE.Scene(), dome = new THREE.Mesh(new THREE.SphereGeometry(50, 24, 12), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, toneMapped: false, uniforms: { a: { value: SW.lin(SW.PAL.skyTop) }, b: { value: SW.lin(SW.PAL.sky) }, c: { value: SW.lin(SW.PAL.sand) } }, vertexShader: 'varying vec3 v; void main() { v = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'varying vec3 v; uniform vec3 a, b, c; void main() { vec3 k = v.y > 0.0 ? mix(b, a, pow(v.y, 0.6)) : c * 0.45; gl_FragColor = vec4(k, 1.0); }' }));
         es.add(dome); const pm = new THREE.PMREMGenerator(r), rt = keep(pm.fromScene(es, 0.02, 0.1, 100)); pm.dispose(); dome.geometry.dispose(); dome.material.dispose(); sc.environment = rt.texture;
       }
-      const vc = keep(SW.low ? new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }) : new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.85, metalness: 0, envMapIntensity: TR.envIntensity }));
+      const vc = keep(SW.low ? new THREE.MeshLambertMaterial({ vertexColors: true }) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, envMapIntensity: TR.envIntensity }));
       if (!SW.low) { vc.onBeforeCompile = SW.R.vc.onBeforeCompile; vc.customProgramCacheKey = SW.R.vc.customProgramCacheKey; }
       sc.add(new THREE.HemisphereLight(SW.lin(SW.PAL.fill).getHex(), SW.lin(SW.PAL.sand).getHex(), SW.low ? TR.hemiLow : TR.hemi));
       const sun = new THREE.DirectionalLight(SW.lin(SW.PAL.sun).getHex(), TR.sun); sun.position.set(-3, 5, 5); sc.add(sun);
@@ -465,8 +462,9 @@
       const plain = keep(figure(0, 0)), who = SW.people.rig(plain, vc), man = who.g; keep(who); SW.people.show(who, SW.people.still({}, 0.4)); sc.add(man);
       // the car: a Skimmer in its first colour
       const M = SW.vehicles.TYPES.coupe.model, car = new THREE.Group(), own = keep(SW.R.paint('carA').clone()), paint = new THREE.Mesh(keep(M.paint.clone()), own), g = new Geo();
-      M.wheels.forEach((w) => wheelParts(g, M.rw, M.ww, w.x, w.z)); M.lamps.forEach((l) => g.box(l.x, l.y - l.sy / 2, l.z, l.sx, l.sz, l.y + l.sy / 2, 0.01, ['#a83424', 'lamp']));
+      M.lamps.forEach((l) => g.box(l.x, l.y - l.sy / 2, l.z, l.sx, l.sz, l.y + l.sy / 2, 0.01, ['#a83424', 'lamp']));
       car.add(paint, mesh(keep(M.detail.clone())), mesh(keep(g.build()))); sc.add(car);
+      const tyre = keep(SW.shapes.wheel(!SW.low)); M.wheels.forEach((w) => { const o = mesh(tyre); o.position.set(w.x, M.rw, w.z); o.scale.set(M.ww, M.rw, M.rw); if (w.x < 0) o.rotation.y = Math.PI; car.add(o); });      // turned round on the left, so the rim faces out as on the street
       const horn = mesh(new THREE.BufferGeometry()); sc.add(horn);
       S = { sc: sc, bin: bin, man: man, dress: dresser(who.mesh), car: car, paint: paint, own: own, set: carSet(), horn: horn, hornNo: -1, spot: spot, cam: new THREE.PerspectiveCamera(30, 1, 0.1, 60), t0: performance.now() };
     },
@@ -583,7 +581,7 @@
   // whether this player has a look, by lockerkit.js's own rules (the kit does not say so itself): captains have them all
   function has(it) {
     const B = window.BackRoomCaptains, C = window.BackRoomCosmetics; if (!Lk.kit.on()) return false; if (B && (B.captain() || B.test('locker', 'slickwater:locker'))) return true;
-    try { return it.earn ? it.at() >= it.of : !!C && C.owned().items.indexOf(it.id) >= 0; } catch (e) { return false; }
+    try { return it.earn ? it.at() >= it.of : !!(window.GameShop && GameShop.OPEN && GameShop.can(it.id)) || !!C && C.owned().items.indexOf(it.id) >= 0; } catch (e) { return false; }
   }
   Lk.won = (el) => { if (Lk.kit) Lk.kit.won(el); };
   function make() {

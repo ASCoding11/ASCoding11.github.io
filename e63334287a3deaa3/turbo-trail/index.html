@@ -6,6 +6,7 @@
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open the Wardrobe while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="turbo-trail" data-name="Turbo Trail" data-items="tr-outfit tr-cheer" data-locker="#wrBtn" data-gate="wardrobe"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Turbo Trail</title>
 <meta name="robots" content="index,follow">
@@ -445,10 +446,6 @@ body.touch #banner span{font-size:13px}
 <script src="../netsmooth.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../autores.js"></script>
-<script src="../modelkit.js"></script>
-<script src="../scenery.js"></script>
-<script src="../runner.js"></script>
-<script src="props.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
@@ -1229,7 +1226,6 @@ const canvas=$('view');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!touchUI,powerPreference:'high-performance'});
 renderer.shadowMap.type=THREE.PCFShadowMap;
 const scene=new THREE.Scene();
-MK.linear=false; // colours go straight to the screen here (no outputEncoding), so the shared shapes keep them as written
 const camera=new THREE.PerspectiveCamera(70,1,.1,1400);
 const U={time:{value:0}};
 const SUN_DIR=new V3(.35,1,.25).normalize();
@@ -1309,23 +1305,18 @@ function addFe(g,box,a,b,c){
 }
 function boxGeo(w,h,d){
   return cachedGeo('b'+r2(w)+','+r2(h)+','+r2(d),()=>{
-    // real rounded edges (MK.block in ../scenery.js); points 0-23 are the six faces, the rest the cut edges, which take the
-    // light band of the bevel look all along
-    const g=MK.block(w,h,d,.075),uv=g.attributes.uv,N=g.attributes.normal,r=g.userData.r;
-    for(let j=0;j<uv.count;j++){const x=Math.abs(N.getX(j))>.5,y=!x&&Math.abs(N.getY(j))>.5;uv.setXY(j,uv.getX(j)*(x?d:w)/2,uv.getY(j)*(y?d:h)/2)}
-    addFe(g,true,w,h,d);const f=g.attributes.fe;for(let j=24;j<f.count;j++)f.setXYZW(j,Math.max(.05,r*.7),1e3,2e3,2e3);
-    return g});
+    const g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv,dims=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
+    for(let f=0;f<6;f++)for(let i=0;i<4;i++){const j=f*4+i;uv.setXY(j,uv.getX(j)*dims[f][0]/2,uv.getY(j)*dims[f][1]/2)}
+    return addFe(g,true,w,h,d)});
 }
 function cylGeo(r,h){
   return cachedGeo('c'+r2(r)+','+r2(h),()=>{
-    // the rim is rounded off like the blocks (MK.drum in ../scenery.js): a point's own part is in userData.rim
-    const g=MK.drum(r,h,Math.max(16,Math.min(48,Math.round(r*(touchUI?9:14)))),.075),uv=g.attributes.uv,n=g.attributes.normal,b=g.userData.r,k=r<2.3?.88:r;   // a small top fits inside one tile, so no lines cross it
-    for(let j=0;j<uv.count;j++){if(Math.abs(n.getY(j))>.5)uv.setXY(j,(uv.getX(j)-.5)*k+.5,(uv.getY(j)-.5)*k+.5);else uv.setXY(j,uv.getX(j)*Math.PI*r,uv.getY(j)*h/2)}
-    addFe(g,false,r,h);const f=g.attributes.fe;for(let j=g.userData.rim;j<f.count;j++)f.setXYZW(j,Math.max(.05,b*.7),1e3,2e3,2e3);
-    return g});
+    const g=new THREE.CylinderGeometry(r,r,h,Math.max(14,Math.min(36,Math.round(r*7))),1),uv=g.attributes.uv,n=g.attributes.normal;
+    for(let j=0;j<uv.count;j++){if(Math.abs(n.getY(j))>.5)uv.setXY(j,(uv.getX(j)-.5)*r+.5,(uv.getY(j)-.5)*r+.5);else uv.setXY(j,uv.getX(j)*Math.PI*r,uv.getY(j)*h/2)}
+    return addFe(g,false,r,h)});
 }
 // Many shapes as one geometry: each item is {geo, x, y, z, yaw, sx, sy, sz, col} (or colFn(h), a colour by height,
-// 0 at the bottom of the shape to 1 at the top); with neither, a shape that has its own colours keeps them. Colours go in as vertex colours.
+// 0 at the bottom of the shape to 1 at the top). Colours go in as vertex colours.
 const _m4=new THREE.Matrix4(),_n3=new THREE.Matrix3(),_qt=new THREE.Quaternion(),_eu=new THREE.Euler(),_sc=new V3(),_ps=new V3(),_vv=new V3(),_cc=new THREE.Color();
 function mergeInto(list){
   let nv=0,ni=0;for(const it of list){const g=it.geo;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
@@ -1334,14 +1325,14 @@ function mergeInto(list){
   for(const it of list){
     const g=it.geo,P=g.attributes.position,N=g.attributes.normal,UV=g.attributes.uv,F=g.attributes.fe,n=P.count;
     _eu.set(it.rx||0,it.yaw||0,it.rz||0);_qt.setFromEuler(_eu);_sc.set(it.sx||1,it.sy||1,it.sz||1);_ps.set(it.x||0,it.y||0,it.z||0);_m4.compose(_ps,_qt,_sc);_n3.getNormalMatrix(_m4);
-    let y0=0,y1=1;const own=!it.colFn&&!it.col&&g.attributes.color;if(it.colFn){g.computeBoundingBox();y0=g.boundingBox.min.y;y1=g.boundingBox.max.y}else _cc.set(it.col||'#ffffff');
+    let y0=0,y1=1;if(it.colFn){g.computeBoundingBox();y0=g.boundingBox.min.y;y1=g.boundingBox.max.y}else _cc.set(it.col||'#ffffff');
     for(let i=0;i<n;i++){const o=vo+i;
       _vv.fromBufferAttribute(P,i);if(it.colFn)_cc.set(it.colFn((_vv.y-y0)/Math.max(1e-6,y1-y0)));
       _vv.applyMatrix4(_m4);pos[o*3]=_vv.x;pos[o*3+1]=_vv.y;pos[o*3+2]=_vv.z;
       _vv.fromBufferAttribute(N,i).applyMatrix3(_n3).normalize();nor[o*3]=_vv.x;nor[o*3+1]=_vv.y;nor[o*3+2]=_vv.z;
       if(UV){uv[o*2]=UV.getX(i);uv[o*2+1]=UV.getY(i)}
       if(F){fe[o*4]=F.getX(i);fe[o*4+1]=F.getY(i);fe[o*4+2]=F.getZ(i);fe[o*4+3]=F.getW(i)}else{fe[o*4]=fe[o*4+1]=1e3;fe[o*4+2]=fe[o*4+3]=2e3}
-      if(own)_cc.fromBufferAttribute(own,i);col[o*3]=_cc.r;col[o*3+1]=_cc.g;col[o*3+2]=_cc.b;
+      col[o*3]=_cc.r;col[o*3+1]=_cc.g;col[o*3+2]=_cc.b;
     }
     if(g.index){const I=g.index;for(let k=0;k<I.count;k++)idx[io+k]=I.getX(k)+vo;io+=I.count}else{for(let k=0;k<n;k++)idx[io+k]=vo+k;io+=n}
     vo+=n;
@@ -1528,46 +1519,56 @@ function setTheme(wi){
   setAmbient(L);
   document.documentElement.style.setProperty('--lines',L.lines);
 }
-// Scenery for a level: things around (not on) the course, from the level's footprint. The shapes are in props.js.
-const PROPS=TrailProps(THREE,touchUI);
+// Scenery for a level: things around (not on) the course, from the level's footprint.
 function buildScenery(W){
   if(sceneryMesh){scene.remove(sceneryMesh);sceneryMesh.geometry.dispose();sceneryMesh=null}
   const th=WORLDS[W.world],r=rng(W.index*977+13),items=[],cx=(W.lo[0]+W.hi[0])/2,cz=(W.lo[1]+W.hi[1])/2,R=Math.max(W.hi[0]-W.lo[0],W.hi[1]-W.lo[1])/2+14,sy=W.seaY;
   const clearOf=(x,z,m)=>{if(x>W.lo[0]-m&&x<W.hi[0]+m&&z>W.lo[1]-m&&z<W.hi[1]+m){const near=[];nearRect(W,x-m,z-m,x+m,z+m,near);return near.length===0}return true};
   const spot=(d0,d1)=>{for(let k=0;k<12;k++){const a=r()*TAU,d=R+d0+r()*(d1-d0),x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;if(clearOf(x,z,9))return[x,z]}return null};
-  const put=(geo,x,y,z,yaw,sx,sy,sz)=>items.push({geo,x,y,z,yaw:yaw||0,sx:sx||1,sy:sy==null?sx||1:sy,sz:sz==null?sx||1:sz}),turn=()=>r()*TAU;
-  // far away, half lost in the haze: a ring of big shapes that gives each world a horizon of its own
-  const far=(n,d0,d1,fn)=>{for(let i=0;i<n;i++){const a=(i+r()*.8)/n*TAU,d=R+d0+r()*(d1-d0);fn(cx+Math.cos(a)*d,cz+Math.sin(a)*d,i)}};
+  const cyl=new THREE.CylinderGeometry(1,1,1,10,1),cone=new THREE.ConeGeometry(1,1,7,1),volc=new THREE.CylinderGeometry(.22,1,1,9,5),ball=new THREE.IcosahedronGeometry(1,1),bx=boxGeo(1,1,1);
   if(th.id==='candy'){
-    for(let i=0;i<48;i++){const p=spot(4,150);if(!p)continue;const k=r(),h=8+r()*22,c=pick(PROPS.CANDY);
-      if(k<.38){const s=3.2+r()*1.6,y=turn();put(PROPS.stick(),p[0],sy-1,p[1],0,.38,h+1-s*.9,.38);put(PROPS.lolly(c),p[0],sy+h,p[1],y,s)}
-      else if(k<.62){const s=3+r()*5.5;put(PROPS.gumdrop(c),p[0],sy-.6,p[1],turn(),s,s*1.05,s)}
-      else if(k<.82){const s=4+r()*4.5;put(PROPS.cupcake(pick(PROPS.ICING.cup)),p[0],sy-.8,p[1],turn(),s)}
-      else{const s=5+r()*5;put(PROPS.donut(pick(PROPS.ICING.donut)),p[0],sy-s*.18,p[1],turn(),s)}}
-    for(let i=0;i<9;i++){const p=spot(16,150);if(!p)continue;const h=26+r()*22;put(PROPS.cane(),p[0],sy-1,p[1],turn(),h)}
-    far(16,230,330,(x,z,i)=>{const s=40+r()*55;put(PROPS.scoop(PROPS.ICING.scoop[i%5]),x,sy-4,z,turn(),s,s*(.6+r()*.3),s)});
+    for(let i=0;i<46;i++){const p=spot(4,150);if(!p)continue;const k=r(),h=8+r()*22,c=pick(['#ff5fa2','#7ee8c3','#ffd166','#a78bfa','#ff9f1c','#5ecbff']);
+      if(k<.4){items.push({geo:cyl,x:p[0],y:sy+h/2,z:p[1],sx:.45,sy:h,sz:.45,col:'#fff6e8'});items.push({geo:cyl,x:p[0],y:sy+h+2,z:p[1],rx:Math.PI/2,yaw:r()*TAU,sx:4,sy:1.2,sz:4,colFn:t=>mix3(c,'#ffffff',t*.5)})}
+      else if(k<.75){const s=5+r()*9;items.push({geo:cone,x:p[0],y:sy+s*.6,z:p[1],yaw:r()*TAU,sx:s,sy:s*1.3,sz:s,colFn:t=>mix3(shade(c,-.15),shade(c,.35),t)})}
+      else{const s=4+r()*5;items.push({geo:cyl,x:p[0],y:sy+s*.5,z:p[1],sx:s,sy:s,sz:s,colFn:t=>mix3('#c98a5b','#e8b07c',t)});items.push({geo:ball,x:p[0],y:sy+s*1.05,z:p[1],sx:s*1.05,sy:s*.55,sz:s*1.05,col:c})}}
   }else if(th.id==='neon'){
-    const cs=PROPS.NEON;
-    for(let i=0;i<64;i++){const p=spot(6,190);if(!p)continue;const w=7+r()*12,h=20+r()*70;put(PROPS.tower(Math.floor(r()*6),pick(cs)),p[0],sy-6,p[1],r()*.4,w,h,w*(.7+r()*.5))}
-    far(34,210,330,(x,z)=>{const w=18+r()*26,h=70+r()*190;put(PROPS.tower(Math.floor(r()*6),pick(cs)),x,sy-6,z,r()*.5,w,h,w)});
+    for(let i=0;i<70;i++){const p=spot(6,190);if(!p)continue;const w=6+r()*12,h=20+r()*70,c=pick(['#22d3ee','#f472b6','#a78bfa','#facc15']),b=sy-6;
+      items.push({geo:bx,x:p[0],y:b+h/2,z:p[1],yaw:r()*.4,sx:w,sy:h,sz:w*(.6+r()*.6),colFn:t=>mix3('#0d0b26','#2a1f5c',t)});
+      for(let k=0;k<3;k++){const yy=b+h*(.3+.25*k);items.push({geo:bx,x:p[0],y:yy,z:p[1],sx:w+.3,sy:.5,sz:w*.9,col:c})}}
   }else if(th.id==='lava'){
-    for(let i=0;i<58;i++){const p=spot(4,170);if(!p)continue;const h=8+r()*38,s=3+r()*7;
-      if(r()<.6)put(PROPS.crag(Math.floor(r()*5)),p[0],sy-1,p[1],turn(),s,h,s*(.8+r()*.4));else{const q=5+r()*8;put(PROPS.basalt(Math.floor(r()*4)),p[0],sy-1,p[1],turn(),q,q*(.7+r()*1.3),q)}}
-    far(14,220,330,(x,z,i)=>{const s=55+r()*65,h=60+r()*90;put(PROPS.volcano(i),x,sy-3,z,turn(),s,h,s)});
+    for(let i=0;i<60;i++){const p=spot(4,170);if(!p)continue;const h=8+r()*40,s=3+r()*9;
+      items.push({geo:cone,x:p[0],y:sy+h/2-1,z:p[1],yaw:r()*TAU,sx:s,sy:h,sz:s*(.7+r()*.5),colFn:t=>mix3('#93321a','#3d2c29',Math.min(1,t*1.6))})}
   }else if(th.id==='ice'){
-    let home=0;for(let i=0;i<60;i++){const p=spot(4,170);if(!p)continue;const k=r();
-      if(k<.3){const h=8+r()*20,s=5+r()*8;put(PROPS.crystals(Math.floor(r()*4)),p[0],sy-1,p[1],turn(),s,h,s)}
-      else if(k<.55){const s=5+r()*9;put(PROPS.berg(Math.floor(r()*4)),p[0],sy-1.2,p[1],turn(),s,s*(.8+r()*1.2),s)}
-      else if(home<2&&k>.92){home++;put(PROPS.igloo(),p[0],sy,p[1],turn(),5+r()*2)}
-      else put(PROPS.floe(Math.floor(r()*4)),p[0],sy,p[1],turn(),5+r()*5)}
-    far(22,220,340,(x,z,i)=>{const s=55+r()*70,h=70+r()*110;put(PROPS.peak(i),x,sy-3,z,turn(),s,h,s*(.8+r()*.4))});
+    for(let i=0;i<60;i++){const p=spot(4,170);if(!p)continue;const k=r();
+      if(k<.55){const h=6+r()*26,s=4+r()*10;items.push({geo:cone,x:p[0],y:sy+h/2-1,z:p[1],yaw:r()*TAU,sx:s,sy:h,sz:s,colFn:t=>mix3('#9fd3ff','#ffffff',t*1.3)})}
+      else{const s=3+r()*4,x=p[0],z=p[1];items.push({geo:ball,x,y:sy-.6,z,sx:s*1.5,sy:1.8,sz:s*1.5,col:'#f4fbff'});items.push({geo:bx,x,y:sy+1.5,z,sx:.9,sy:3,sz:.9,col:'#7a5236'});
+        items.push({geo:cone,x,y:sy+3+s*.5,z,sx:s*.45,sy:s,sz:s*.45,colFn:t=>t>.6?'#ffffff':mix3('#1f5e45','#2f7d5b',t)});items.push({geo:cone,x,y:sy+3+s*1.05,z,sx:s*.32,sy:s*.7,sz:s*.32,colFn:t=>t>.45?'#ffffff':'#2f7d5b'})}}
   }else{
-    const rock=(x,y,z,s)=>items.push({geo:PROPS.asteroid(Math.floor(r()*6)),x,y,z,yaw:turn(),rx:r()*3,sx:s,sy:s,sz:s});
-    for(let i=0;i<40;i++){const p=spot(10,220);if(!p)continue;rock(p[0],sy+r()*50,p[1],1.4+r()*4.4)}
-    for(let i=0;i<5;i++){const a=turn(),d=R+170+r()*180,s=14+r()*34,c=PROPS.STARS[i],x=cx+Math.cos(a)*d,y=sy+20+r()*120,z=cz+Math.sin(a)*d;
-      items.push({geo:PROPS.planet(c,i),x,y,z,yaw:turn(),rz:.2,sx:s,sy:s,sz:s});if(r()<.6)items.push({geo:PROPS.rings(c),x,y,z,rx:.3+r()*.3,rz:.2+r()*.3,sx:s,sy:s,sz:s})}
-    {const a=turn(),d=R+46+r()*50;items.push({geo:PROPS.station(),x:cx+Math.cos(a)*d,y:sy+30+r()*24,z:cz+Math.sin(a)*d,rx:.35,rz:.3,yaw:turn(),sx:11,sy:11,sz:11})}
-    far(26,120,300,(x,z)=>rock(x,sy+10+r()*140,z,3+r()*8));
+    for(let i=0;i<40;i++){const p=spot(10,220);if(!p)continue;const s=1.5+r()*5,y=sy+r()*50;items.push({geo:ball,x:p[0],y,z:p[1],yaw:r()*TAU,rx:r()*3,sx:s,sy:s*(.6+r()*.4),sz:s,colFn:t=>mix3('#3b3355','#6e6590',t)})}
+    for(let i=0;i<5;i++){const a=r()*TAU,d=R+120+r()*200,s=14+r()*40,c=pick(['#f472b6','#22d3ee','#a78bfa','#fbbf24']);
+      items.push({geo:ball,x:cx+Math.cos(a)*d,y:sy+30+r()*120,z:cz+Math.sin(a)*d,sx:s,sy:s,sz:s,colFn:t=>mix3(shade(c,-.45),shade(c,.2),t)});
+      if(r()<.6)items.push({geo:cyl,x:cx+Math.cos(a)*d,y:sy+30+r()*0,z:cz+Math.sin(a)*d,sx:s*1.8,sy:.4,sz:s*1.8,col:shade(c,.4)})}
+  }
+  // far away, half lost in the haze: a ring of big shapes that gives each world a horizon of its own
+  const far=(n,d0,d1,fn)=>{for(let i=0;i<n;i++){const a=(i+r()*.8)/n*TAU,d=R+d0+r()*(d1-d0);fn(cx+Math.cos(a)*d,cz+Math.sin(a)*d,a)}};
+  if(th.id==='candy'){
+    far(16,230,330,(x,z)=>{const s=40+r()*55,c=pick(['#ff8fc7','#7ee8c3','#ffd166','#c4a6ff','#8fd6ff']);items.push({geo:ball,x,y:sy-s*.25,z,yaw:r()*TAU,sx:s,sy:s*(.55+r()*.35),sz:s,colFn:t=>mix3(shade(c,-.1),shade(c,.45),t)})});
+    // candy canes: a tall striped pole with a hooked top
+    for(let i=0;i<7;i++){const p=spot(30,170);if(!p)continue;const h=26+r()*22,yw=r()*TAU,st=t=>Math.floor(t*9)%2?'#ff4f7d':'#ffffff';
+      items.push({geo:cyl,x:p[0],y:sy+h/2,z:p[1],sx:1.3,sy:h,sz:1.3,colFn:st});
+      items.push({geo:cyl,x:p[0]+Math.cos(yw)*2.2,y:sy+h+1.2,z:p[1]-Math.sin(yw)*2.2,yaw:yw,rz:Math.PI/2,sx:1.3,sy:5.6,sz:1.3,colFn:st});
+      items.push({geo:cyl,x:p[0]+Math.cos(yw)*4.6,y:sy+h-1.6,z:p[1]-Math.sin(yw)*4.6,sx:1.3,sy:5,sz:1.3,colFn:st})}
+  }else if(th.id==='neon'){
+    far(34,210,330,(x,z)=>{const w=16+r()*26,h=70+r()*190,c=pick(['#22d3ee','#f472b6','#a78bfa','#facc15']),b=sy-6;
+      items.push({geo:bx,x,y:b+h/2,z,yaw:r()*.5,sx:w,sy:h,sz:w*(.7+r()*.5),colFn:t=>mix3('#0b0822','#241a55',t)});
+      items.push({geo:bx,x,y:b+h+.6,z,sx:w*.5,sy:1.2,sz:w*.5,col:c});
+      if(r()<.5)items.push({geo:bx,x,y:b+h+7,z,sx:.7,sy:14,sz:.7,col:c})});
+  }else if(th.id==='lava'){
+    far(14,220,330,(x,z)=>{const s=60+r()*70,h=60+r()*90;items.push({geo:volc,x,y:sy+h/2-2,z,yaw:r()*TAU,sx:s,sy:h,sz:s,colFn:t=>t>.95?'#ff8a3d':mix3('#2a1a18','#4a3531',t)})});
+  }else if(th.id==='ice'){
+    far(22,220,340,(x,z)=>{const s=50+r()*70,h=70+r()*110;items.push({geo:cone,x,y:sy+h/2-2,z,yaw:r()*TAU,sx:s,sy:h,sz:s*(.8+r()*.4),colFn:t=>mix3('#4f86b8','#ffffff',t*1.5)})});
+  }else{
+    far(26,120,300,(x,z)=>{const s=3+r()*9;items.push({geo:ball,x,y:sy+10+r()*140,z,yaw:r()*TAU,rx:r()*3,sx:s,sy:s*(.5+r()*.5),sz:s,colFn:t=>mix3('#2f2850','#7a70a8',t)})});
   }
   if(!items.length)return;
   if(!sceneryMat){sceneryMat=new THREE.MeshLambertMaterial({vertexColors:true});
@@ -1576,7 +1577,7 @@ function buildScenery(W){
       .replace('#include <color_fragment>','#include <color_fragment>\n{float m=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b));totalEmissiveRadiance+=diffuseColor.rgb*(wGlow*(.12+.88*smoothstep(.5,.9,m)));}')}}
   UW.glow.value=th.dark?1:0;
   sceneryMesh=new THREE.Mesh(mergeInto(items),sceneryMat);
-  scene.add(sceneryMesh);
+  scene.add(sceneryMesh);cyl.dispose();cone.dispose();volc.dispose();ball.dispose();
 }
 
 // =====================================================================
@@ -1642,7 +1643,6 @@ function loadWorld(W){
   geoForWorld=true;try{buildWorldMeshes(W)}finally{geoForWorld=false}
   if(curWorld!==W.world)setTheme(W.world);
   buildScenery(W);
-  setTimeout(()=>{if(G.W===W&&WORLDS[W.world+1])PROPS.warm(WORLDS[W.world+1].id)},1200);
   sea.position.set((W.lo[0]+W.hi[0])/2,W.seaY,(W.lo[1]+W.hi[1])/2);
 }
 function buildWorldMeshes(W){
@@ -1694,28 +1694,75 @@ function updateParts(rt,dt){
 }
 
 // =====================================================================
-//  Runners, the ghost of your best run, and trails
+//  Blocky runners, the ghost of your best run, and trails
 // =====================================================================
-// The runner: the cartoon figure in ../runner.js as a courier, with speed goggles, a finned helmet, a white pack with a glowing
-// core and a scarf that streams out behind at speed. One skinned mesh; its colours keep some of their own light (glow), so
-// the runner stays bright in shade and on the dark worlds. Outfits (../outfits.js) are tailored to it with run.fit.
-const RUN=Runner(THREE,{kit:'courier',low:touchUI,glow:.3});
+// The runner: a blocky courier in speed goggles, with a finned helmet, a white pack with a glowing core, white
+// trainers and a scarf that streams out behind at speed. Six meshes sharing one material: the body, two arms, two
+// legs and the scarf, each a few boxes merged, coloured per vertex by what they are (ROLE), so a colour change only
+// rewrites those colours. The face is the one textured bit: the lower-left of a small picture that is white
+// everywhere else.
+const faceTex=new THREE.CanvasTexture(cvs(64,64,(g)=>{g.fillStyle='#fff';g.fillRect(0,0,64,64);g.save();g.translate(0,16);
+  g.fillStyle='#f6d2a2';g.fillRect(0,0,48,48);
+  g.fillStyle='#141331';g.fillRect(0,9,48,19);                                         // the goggles' strap
+  for(const x of [5,26]){const gr=g.createLinearGradient(0,11,0,26);gr.addColorStop(0,'#bff3ff');gr.addColorStop(1,'#35c8ff');g.fillStyle=gr;g.fillRect(x,11,17,15);
+    g.fillStyle='rgba(255,255,255,.9)';g.fillRect(x+2,13,6,3)}
+  g.strokeStyle='#141331';g.lineWidth=3.5;g.lineCap='round';g.beginPath();g.arc(24,31,8,.2*Math.PI,.8*Math.PI);g.stroke();g.restore()}));
+faceTex.generateMipmaps=false;faceTex.minFilter=THREE.LinearFilter;
+const ROLE={shirt:0,dark:1,skin:2,white:3,ink:4,glow:5,face:6,scarf:7};
+const SKIN='#f6d2a2',_ac=new THREE.Color();
+// boxes: [w, h, d, x, y, z, role]; a 'face' box shows the face on its front (-z) side
+function avGeo(boxes){
+  const g=mergeInto(boxes.map(q=>({geo:boxGeo(q[0],q[1],q[2]),x:q[3],y:q[4],z:q[5]}))),uv=g.attributes.uv,role=new Uint8Array(uv.count);
+  boxes.forEach((q,k)=>{for(let i=0;i<24;i++){const j=k*24+i;role[j]=q[6];
+    if(q[6]===ROLE.face&&i>=20){const c=i-20;uv.setXY(j,(c%2?.74:.01),(c<2?.74:.01))}else{uv.setXY(j,.9,.9);if(q[6]===ROLE.face)role[j]=ROLE.skin}}});
+  g.deleteAttribute('fe');g.userData.role=role;return g;
+}
+function avPaint(g,color){
+  const role=g.userData.role,col=g.attributes.color,pink=/^#ff3d7f$/i.test(color);
+  const cs=[color,shade(color,-.5),SKIN,'#fffdf7','#232046',pink?'#c6ff3d':'#fff36b','#ffffff',pink?'#c6ff3d':'#ff3d7f'].map(c=>new THREE.Color(c));
+  for(let i=0;i<role.length;i++){const c=cs[role[i]];col.setXYZ(i,c.r,c.g,c.b)}
+  col.needsUpdate=true;
+}
+// colours keep some of their own light, so the runner stays bright in shade and on the dark worlds
+function avatarHook(sh){sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.3;')}
 function makeAvatar(color,ghost){
-  const root=new THREE.Group(),rig=new THREE.Group(),fig=RUN.make(color,{ghost:ghost||0});root.add(rig);rig.add(fig.g);
+  const R=ROLE,mat=new THREE.MeshLambertMaterial(Object.assign({vertexColors:true,map:faceTex},ghost?{transparent:true,opacity:ghost,depthWrite:false}:{}));mat.onBeforeCompile=avatarHook;
+  const root=new THREE.Group(),rig=new THREE.Group();root.add(rig);
+  const geos=[];
+  const mesh=(boxes,par)=>{const g=avGeo(boxes);geos.push(g);const m=new THREE.Mesh(g,mat);m.castShadow=!ghost;(par||rig).add(m);return m};
+  const pivot=(x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);rig.add(g);return g};
+  mesh([[.92,.74,.46,0,1.17,0,R.shirt],[.94,.13,.48,0,.865,0,R.dark],[.94,.1,.48,0,1.3,0,R.white],
+    [.54,.48,.5,0,1.79,0,R.face],[.6,.2,.56,0,2.06,0,R.shirt],[.6,.07,.2,0,1.985,-.36,R.ink],[.1,.16,.5,0,2.2,.04,R.white],
+    [.6,.52,.24,0,1.2,.34,R.white],[.2,.52,.25,0,1.2,.345,R.dark],[.22,.2,.06,0,1.24,.48,R.glow]]);
+  const legL=pivot(-.22,.8,0),legR=pivot(.22,.8,0),armL=pivot(-.64,1.52,0),armR=pivot(.64,1.52,0),scarf=pivot(0,1.52,.2);
+  const leg=[[.42,.56,.44,0,-.28,0,R.dark],[.46,.2,.62,0,-.64,-.07,R.white],[.46,.06,.62,0,-.77,-.07,R.ink]];
+  const arm=[[.34,.44,.4,0,-.16,0,R.shirt],[.3,.26,.34,0,-.5,0,R.skin],[.34,.08,.4,0,-.36,0,R.white]];
+  mesh(leg,legL);mesh(leg,legR);mesh(arm,armL);mesh(arm,armR);
+  mesh([[.34,.07,.52,0,0,.3,R.scarf],[.26,.06,.44,0,-.02,.74,R.scarf]],scarf);scarf.rotation.x=1.25;
+  for(const g of geos)avPaint(g,color);
   const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),new THREE.MeshBasicMaterial({map:TEX.blob,transparent:true,depthWrite:false}));blob.rotation.x=-Math.PI/2;
   scene.add(root);if(!ghost)scene.add(blob);
-  return{root,rig,fig,run:RUN,blob,shirt:fig.mat,pants:fig.mat,ph:0,lean:0,sq:0,pa:0,
-    setColor(c){fig.setColor(c)},
-    dispose(){scene.remove(root);scene.remove(blob);fig.dispose();blob.geometry.dispose();blob.material.dispose()}};
+  return{root,rig,legL,legR,armL,armR,scarf,blob,shirt:mat,pants:mat,ph:0,lean:0,sq:0,pa:0,sc:1.25,
+    setColor(c){for(const g of geos)avPaint(g,c)},
+    dispose(){scene.remove(root);scene.remove(blob);mat.dispose();for(const g of geos)g.dispose();blob.geometry.dispose();blob.material.dispose()}};
 }
 // a: 0 idle, 1 run, 2 rising, 3 falling. Looks only: the lean, the bob, the stretch on take-off, the squash on
 // landing and the scarf never touch the simulation.
 function animate(av,a,spd,dt){
-  av.ph+=dt*(a===1?Math.min(spd,18)*1.25:2);const k=Math.min(1,spd/PHYS.RUN),fast=clamp((spd-PHYS.RUN*1.1)/10,0,1),ln=a===1?.2*fast:a===2?.12*fast:0; // leans in more, the faster it goes
+  av.ph+=dt*(a===1?Math.min(spd,18)*1.25:2);const s=Math.sin(av.ph),k=Math.min(1,spd/PHYS.RUN),fast=clamp((spd-PHYS.RUN*1.1)/10,0,1);
+  let lL=0,lR=0,aL=0,aR=0,aZ=0,ln=0,sc=1.25,bob=0;
+  if(a===1){lL=s*1.05*k;lR=-s*1.05*k;aL=-s*.95*k;aR=s*.95*k;ln=.14*k+.2*fast;sc=1.25-1.1*k-.1*fast+Math.sin(av.ph*2.3)*.12*k;bob=Math.abs(s)*.07*k}
+  else if(a===2){lL=.6;lR=-.3;aL=2.6;aR=2.6;aZ=.25;ln=.08+.12*fast;sc=.75}
+  else if(a===3){lL=.25;lR=-.35;aL=2.2+s*.1;aR=2.2-s*.1;aZ=.55;ln=-.06;sc=-.55+Math.sin(av.ph*6)*.1}
+  else{aL=Math.sin(av.ph)*.05;aR=-aL;sc=1.25+Math.sin(av.ph*.8)*.05}
   if(!REDUCE){if(a===2&&av.pa<2)av.sq=.16;else if(a<2&&av.pa>=2)av.sq=-.2}
   av.pa=a;av.sq*=Math.exp(-dt*11);
-  av.fig.away(camera.position.distanceTo(av.root.position));av.fig.animate(a,spd,av.ph,dt,k);
-  av.lean+=(ln-av.lean)*(1-Math.exp(-dt*16));av.rig.rotation.x=-av.lean;
+  const f=1-Math.exp(-dt*16);
+  av.legL.rotation.x+=(lL-av.legL.rotation.x)*f;av.legR.rotation.x+=(lR-av.legR.rotation.x)*f;
+  av.armL.rotation.x+=(aL-av.armL.rotation.x)*f;av.armR.rotation.x+=(aR-av.armR.rotation.x)*f;
+  av.armL.rotation.z+=(-aZ-av.armL.rotation.z)*f;av.armR.rotation.z+=(aZ-av.armR.rotation.z)*f;
+  av.sc+=(sc-av.sc)*(1-Math.exp(-dt*9));av.scarf.rotation.x=av.sc;
+  av.lean+=(ln-av.lean)*f;av.rig.rotation.x=-av.lean;av.rig.position.y=bob;
   av.rig.scale.set(1-av.sq*.5,1+av.sq,1-av.sq*.5);
 }
 function animCode(p){return !p.gr?(p.vy>0?2:3):Math.hypot(p.vx,p.vz)>.6?1:0}

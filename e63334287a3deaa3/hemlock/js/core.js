@@ -28,7 +28,10 @@
     STAM_DELAY: 0.85,          // s
     STAM_SPRINT: 8.5, STAM_JUMP: 9, STAM_CLIMB: 5, STAM_SWIM: 3.5,
     HUNGER_TIME: 600,          // s from full to empty
-    STARVE_DPS: 0.8,           // health per second when hunger is empty
+    STARVE_DPS: 0.8,           // health per second when hunger is empty,
+    STARVE_FLOOR: 15,          // but never below this: an empty stomach leaves you weak and does not kill by itself
+    WILD_HEAL: 12,             // health from safe wild food (what the logbook is for)
+    SLEEP_HEAL: 1,             // health per second asleep, unless your stomach is empty
     REST_TIME: 560,            // s awake from fully rested to exhausted
     REST_SLEEP_NIGHT: 2.8,     // % rest per second asleep at night
     REST_SLEEP_DAY: 1.3,       // % rest per second asleep by day
@@ -190,9 +193,22 @@
 
   // ---------- settings saved in this browser ----------
   const SKEY = 'hemlock:settings';
-  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false, bots: 'normal' };
+  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, music: 0.5, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false, bots: 'easy' };      // (bots: a newcomer starts on Easy; anyone with saved settings keeps what theirs say)
   HK.loadSettings = function () {
-    try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (s && s.v === 1) Object.assign(HK.settings, s); } catch (e) {}
+    try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (s && s.v === 1) Object.assign(HK.settings, { bots: 'normal' }, s); } catch (e) {}
+  };
+  // ---------- your own record, for looking at only (the menu and the end screen): it opens nothing and nobody else is sent it ----------
+  // localStorage 'hemlock:record' = { v: 1, m: matches, w: wins, b: best place (0: none yet) }. A match counts once, when you fall or win it,
+  // and only with six or more contenders; walking out alive counts nothing. Anything missing or odd reads as nought.
+  const RKEY = 'hemlock:record', rnum = v => (Number.isFinite(+v) ? Math.min(1e6, Math.max(0, Math.floor(+v))) : 0);
+  HK.record = function () { let j = null; try { j = JSON.parse(localStorage.getItem(RKEY)); } catch (e) {} j = j && typeof j === 'object' ? j : {}; return { v: 1, m: rnum(j.m), w: rnum(j.w), b: Math.min(12, rnum(j.b)) }; };
+  // a match over for you, in this place of n: true if it is your best yet (never for the first)
+  HK.recordPlace = function (place, n) {
+    if (n < 6 || !(place >= 1)) return false;
+    const o = HK.record(), better = o.b > 0 && place < o.b;
+    o.m++; if (place === 1) o.w++; if (!o.b || place < o.b) o.b = place;
+    try { localStorage.setItem(RKEY, JSON.stringify(o)); } catch (e) {}
+    return better;
   };
   // how good the bots are (the menu's and the lobby's Bots choice): a bot's skill (ai.js: how often it blocks and parries,
   // how quickly it reacts and swings, how well it aims) is drawn from [lowest, lowest + spread]. Below Normal's lowest
@@ -206,8 +222,8 @@
   // (-1: as the seed has it). Made up on the first visit, so everyone starts out looking like someone different.
   HK.lookOf = function (v) {
     const n = x => Number.isFinite(+x) ? Math.round(+x) : -1;
-    let gear = '';
-    if (v && typeof v === 'string') { const a = v.slice(0, 200).split(','); gear = HK.gearOf(a[12]); v = { s: a[0], h: a[1], c: a[2], k: a[3], b: a[4], o: a[5], f: a[6], y: a[7], e: a[8], m: a[9], w: a[10], n: a[11] }; }
+    let gear = '', title = '';
+    if (v && typeof v === 'string') { const a = v.slice(0, 200).split(','); gear = HK.gearOf(a[12]); title = HK.titleOf(a[13]); v = { s: a[0], h: a[1], c: a[2], k: a[3], b: a[4], o: a[5], f: a[6], y: a[7], e: a[8], m: a[9], w: a[10], n: a[11] }; }
     if (!v || typeof v !== 'object' || !Number.isFinite(+v.s)) return null;
     // (f, the head shape, came later: missing, -1. y, the build, came later still: missing, 0, the broad build everyone
     // had before, so a look saved or sent before then stays as it was. Then e, the eyes' colour: missing, -1, which is
@@ -217,17 +233,22 @@
     const z = x => x == null || x === '' ? 0 : n(x);
     const l = { s: Math.abs(n(v.s)) % 1e9, h: n(v.h), c: n(v.c), k: n(v.k), b: n(v.b), o: n(v.o), f: n(v.f), y: z(v.y), e: n(v.e), m: z(v.m), w: z(v.w), n: n(v.n) };
     if (gear) l.gear = gear;
+    if (title) l.title = title;
     return l;
   };
   // A thirteenth value may follow in the line that goes online, never in the settings: what they wear from the Locker
   // (locker.js), a letter and a number for each kind, always in this order ('o11p5b4v5'). Exactly that shape or nothing;
   // which numbers there are, locker.js checks. A page from before it reads the first twelve and stops.
   HK.gearOf = v => typeof v === 'string' && /^(o[1-9]\d?)?(p[1-9]\d?)?(b[1-9]\d?)?(v[1-9]\d?)?$/.test(v) ? v : '';
+  // A fourteenth, after it: the goal whose title they wear (goals.js), only its id and only one from this list, so nobody can send words of their own
+  HK.TITLES = ['parry', 'crate', 'wild', 'night', 'quiet', 'edge', 'nobow', 'levels'];
+  HK.titleOf = v => HK.TITLES.indexOf(v) >= 0 ? v : '';
   HK.settings.look = HK.lookOf(HK.settings.look);
   HK.newLookSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0] % 1e9; } catch (e) { return Date.now() % 1e9; } };      // (not Math.random: tests seed that)
   HK.LOOK_ANY = { h: -1, c: -1, k: -1, b: -1, o: -1, f: -1, y: -1, e: -1, m: -1, w: -1, n: -1 };
   if (!HK.settings.look) { HK.settings.look = Object.assign({ s: HK.newLookSeed() }, HK.LOOK_ANY); HK.saveSettings(); }
   HK.lookStr = l => [l.s, l.h, l.c, l.k, l.b, l.o, l.f, l.y, l.e, l.m, l.w, l.n].concat(l.gear || []).join(',');
+  HK.lookWire = (l, title) => HK.lookStr(l) + (HK.titleOf(title) ? (l.gear ? ',' : ',,') + title : '');      // (as it goes online)
 
   // The closing fog, in every material that has fog: beyond the ring the arena is closing to, everything fades into
   // the mist by how far a line of sight runs outside the ring below the fog's top (ZONE_TOP m up), so from inside,

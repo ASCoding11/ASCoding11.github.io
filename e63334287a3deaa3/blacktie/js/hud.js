@@ -46,6 +46,7 @@
     go: '<path d="M6 15.5l6-7 6 7"/>',
     stop: '<path d="M6 8.5l6 7 6-7"/>',
     hand: '<circle cx="12" cy="12" r="8.5"/><path d="M10 16.5v-9h2.7a2.7 2.7 0 0 1 0 5.4H10"/>',
+    map: '<path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13"/>',
     pause: '<path d="M9 6v12M15 6v12" stroke-width="2.6"/>',
     fist: '<path d="M5.5 12V9.2a1.65 1.65 0 0 1 3.3 0V8.1a1.65 1.65 0 0 1 3.3 0v-.3a1.65 1.65 0 0 1 3.3 0v1.1a1.65 1.65 0 0 1 3.3 0v5.3c0 3-2.2 5.3-5.3 5.3h-2.5c-3.2 0-5.4-2.1-5.4-5.3V12h5.6a1.7 1.7 0 0 1 0 3.4H8.7"/>'
   };
@@ -362,6 +363,7 @@
     if (H._dev !== RP.In.lastDevice) newDevice();
     if (o.swapT > 0) { o.swapT -= dt; if (o.swapT <= 0 && o.next) setObjective(o.next.text, o.next.sub); }
     else if (o.hintT > 0) { o.hintT -= dt; if (o.hintT <= 4.5) cls(e.objective, 'new', false); if (o.hintT <= 0) cls(e.objective, 'calm', true); }
+    if (H.cardT > 0.01 && (p.aiming || p.hipT > 0)) H.cardT = 0.01;   // the mission's title gets out of the way of a fight
     if (H.cardT > 0) { H.cardT -= dt; if (H.cardT <= 0) cls(e.card, 'on', false); }
     if (H.callT > 0) H.callT -= dt;
     if (H.calls.length && !(H.callT > 0.7)) callout(H.calls.shift()); else if (H.callT <= 0) cls(e.callout, 'on', false);
@@ -407,8 +409,9 @@
         var hx = sw / 2 - mg, hy = sh / 2 - mg, edge = behind || Math.abs(ox) > hx || Math.abs(oy) > hy;
         if (edge) { var kk = Math.min(hx / Math.max(1e-3, Math.abs(ox)), hy / Math.max(1e-3, Math.abs(oy))); ox *= kk; oy *= kk; }
         var x = sw / 2 + ox, y = sh / 2 + oy;
+        if (H._inCar !== !!p.vehicle) { H._inCar = !!p.vehicle; H._rects = null; }
         if (!H._rects) {   // measured once per window size and objective
-          H._rects = (RP.touch ? ['tl', 'bl', 'tWheel', 'tPause'] : ['tl', 'bl', 'br']).map(function (id) { var r = $(id).getBoundingClientRect(); return [r.left - 16, r.top - 16, r.right + 16, r.bottom + 34]; });
+          H._rects = (RP.touch ? ['tl', 'bl', 'tWheel', 'tPause'] : ['tl', 'bl', 'br']).concat(p.vehicle ? 'speed' : []).map(function (id) { var r = $(id).getBoundingClientRect(); return [r.left - 16, r.top - 16, r.right + 16, r.bottom + 34]; });
           if (RP.touch) { var bk = 246 * (parseFloat(getComputedStyle(document.body).getPropertyValue('--k')) || 1); H._rects.push([sw - bk, sh - bk, sw + 99, sh + 99]); }   // the thumb's buttons
         }
         for (var i = 0; i < H._rects.length; i++) {

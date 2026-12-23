@@ -485,7 +485,7 @@
   const both = fn => [fn(-1), fn(1)].flat();
   const BOW = [];
   BOW[1] = () => limbs((t, i) => hx(i % 4 === 3 ? 0xb8642c : 0xf7b04e), t => 1.05, 20).concat(grip(0xd8552e), both(s => [ring(s * 0.17, 0.0215, 0xd8552e), ring(s * 0.96, 0.0155, 0xd8552e, 0.03)]));
-  BOW[2] = () => [-0.013, 0.013].map(x => limbs(() => hx(0xffa838), () => 0.68, 14, x)).flat().concat(limbs(() => hx(0xe8862a), () => 0.62, 14), grip(0xc23a2c, 0.14), both(s => [0.28, 0.46, 0.64, 0.82].map(t => ring(s * t, 0.0255 - 0.004 * t, 0xc23a2c, 0.022))));
+  BOW[2] = () => [-0.013, 0.013].map(x => limbs(() => hx(0xff74bd), () => 0.68, 14, x)).flat().concat(limbs(() => hx(0xee4fa0), () => 0.62, 14), grip(0xffe45c, 0.14), both(s => [0.28, 0.46, 0.64, 0.82].map(t => ring(s * t, 0.0255 - 0.004 * t, 0xffe45c, 0.022))));
   BOW[3] = () => limbs((t, i) => hx(i % 5 === 2 ? 0x6a3f34 : i % 7 === 5 ? 0xf0c078 : 0xffe2a8), t => 1.12, 34).concat(grip(0x3f78d0, 0.15), both(s => [ring(s * 0.14, 0.024, 0xffc531, 0.01), ring(s * 0.95, 0.0165, 0x3f78d0, 0.045), blade([0, s * 0.105, 0.004], [0, s * 0.18, 0.052], [1, 0, 0], 0.024, 0x3f78d0, 0, 0.004)]));
   BOW[4] = () => limbs((t) => mixc(0xf4e8ff, 0x9a5cf4, Math.abs(t) * 1.3), t => 1.1, 22).concat(grip(0xf4e8ff, 0.12), both(s => [0.2, 0.34, 0.48, 0.62, 0.76, 0.9].map((t, i) => { const a = bowPt(s * t), l = 0.05 - 0.006 * i; return blade([0, a[1], a[2] + 0.004], [0, a[1] + s * l * 0.75, a[2] + l], [1, 0, 0], 0.02 - 0.0015 * i, i % 2 ? 0xffffff : 0xc79aff, 0, 0.0055); }).concat(ring(s * 0.115, 0.0245, 0x9a5cf4, 0.012), blade(bowPt(s * 0.97), [0, s * 0.685, -0.14], [1, 0, 0], 0.03, 0xffffff, 0, 0.008))));
   BOW[5] = () => limbs((t) => mixc(0xffc53a, 0xe8861c, Math.abs(t)), t => 1.15, 22).concat(grip(0xc22a22, 0.12), both(s => [0, 1, 2, 3, 4].map(i => { const a = bowPt(s * (0.13 + i * 0.07)), l = 0.15 - i * 0.02; return blade([0, a[1], a[2]], [0, a[1] + s * l * 0.86, a[2] + l * 0.52], [1, 0, 0], 0.038 - i * 0.002, i % 2 ? 0xfff0b0 : 0xffc531, 0, 0.0055); }).concat(ring(s * 0.115, 0.026, 0xfff0b0, 0.014), ballAt([0, s * 0.635, -0.142], 0.021, 0xffc531), blade([0, s * 0.637, -0.128], [0, s * 0.62, -0.095], [1, 0, 0], 0.018, 0xc22a22, 0, 0.007), ring(s * 0.55, 0.019, 0xc22a22, 0.02))));
@@ -603,7 +603,7 @@
   });
   // the bows in view this frame: one instanced mesh a kind, made the first time (and again, with more or fewer sides, when
   // the graphics setting changes), and one for all those farther off, a bow in its kind's main colour
-  const bows = {}, FARBOW = 'far', FAR = { bow: () => lite() ? 12 : 26 }, TINT = { 1: 0xf29a3e, 2: 0xf7922a, 3: 0xffae70, 4: 0xb482ff, 5: 0xf9a01e, 61: 0xe5533f, 62: 0x9a90ee };
+  const bows = {}, FARBOW = 'far', FAR = { bow: () => lite() ? 12 : 26 }, TINT = { 1: 0xf29a3e, 2: 0xff74bd, 3: 0xffae70, 4: 0xb482ff, 5: 0xf9a01e, 61: 0xe5533f, 62: 0x9a90ee };
   let bowMat = null;
   function bowMesh(no) {
     if (!bowMat) bowMat = new THREE.MeshLambertMaterial({ vertexColors: true });
@@ -636,7 +636,7 @@
   // ------------------------------------------------------------------ the Locker's preview: you, as you chose in Your look
   const stage = (function () {
     let scene = null, cam = null, who = null, body = null, bow = null, slot = 'outfit', kept = [], wasNo = false, t0 = 0, string = null;
-    const V = () => new THREE.Vector3(), OFF0 = V(), m = new THREE.Matrix4(), e0 = V();
+    const TILE = new THREE.Color(0xb9c2a6), V = () => new THREE.Vector3(), OFF0 = V(), m = new THREE.Matrix4(), e0 = V();
     // the bodies made: the last two, as the small pictures take turns with the big one
     function drop(b) { for (const x of [b.lo, b.hi, b.pk]) if (x) { scene.remove(x); x.geometry.dispose(); } b.mat.dispose(); b.skel.dispose(); }
     function bodyFor(w) {
@@ -689,6 +689,12 @@
           string.matrix.copy(m).multiply(new THREE.Matrix4().makeTranslation(0, 0, -0.15)); string.matrixWorldNeedsUpdate = true;
         }
         if (string) string.visible = slot === 'bow';
+        if (thumb && slot === 'bow') {          // a small picture: the bow alone, close to and slanting, on a light ground
+          m.makeRotationX(0.72).setPosition(c.pos.x, c.pos.y + 1, c.pos.z); bow.setMatrixAt(0, m); string.matrix.copy(m).multiply(new THREE.Matrix4().makeTranslation(0, 0, -0.15));
+          const off = scene.children.filter(o => o.visible && !o.isLight && o !== bow && o !== string); for (const o of off) o.visible = false;
+          scene.background = TILE; cam.aspect = aspect; cam.updateProjectionMatrix(); cam.position.set(c.pos.x + 1.75, c.pos.y + 1.17, c.pos.z + 0.13); cam.lookAt(c.pos.x, c.pos.y + 1.17, c.pos.z + 0.13); R.render(scene, cam);
+          scene.background = null; for (const o of off) o.visible = true; return;
+        }
         // where to look: the whole of them, or their back for a pack, or the bow
         const wide = aspect < 0.8 ? 0.8 / aspect : 1, P = c.pos, back = slot === 'pack';
         let h = thumb ? 0.94 : 0.97, d = (thumb ? 4.7 : 4.95) * wide, y = yaw;
@@ -747,7 +753,7 @@
     ],
     bow: [
       'Honey-coloured peeled willow with darker rings along it, bound in orange.',
-      'Three golden reeds bound side by side with red cord.',
+      'Three pink reeds bound side by side with yellow cord.',
       'Creamy birch flecked with dark bark, a blue grip and small blue horns either side of it.',
       'White at the grip and frosty violet at the tips, with a row of icicles along each limb.',
       'Golden limbs with a hawk’s wing spread either side of a red grip and a hawk’s head at each tip.'
@@ -847,7 +853,7 @@
       [DESC.pack[4]]: 'Un tambor rojo de marcha con aros dorados y cordones blancos, con las dos baquetas cruzadas sobre el parche.',
       [DESC.pack[5]]: 'Un cofre de viaje violeta con cantos dorados, un broche con una gema y un mapa enrollado encima.',
       [DESC.bow[0]]: 'Sauce pelado color miel con anillos más oscuros, envuelto en naranja.',
-      [DESC.bow[1]]: 'Tres juncos dorados atados juntos con cordón rojo.',
+      [DESC.bow[1]]: 'Tres juncos rosas atados juntos con cordón amarillo.',
       [DESC.bow[2]]: 'Abedul color crema con motas de corteza oscura, empuñadura azul y un cuernecillo azul a cada lado.',
       [DESC.bow[3]]: 'Blanco en la empuñadura y violeta escarcha en las puntas, con una hilera de carámbanos en cada pala.',
       [DESC.bow[4]]: 'Palas doradas con un ala de halcón desplegada a cada lado de una empuñadura roja y una cabeza de halcón en cada punta.',

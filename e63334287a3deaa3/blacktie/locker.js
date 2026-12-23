@@ -251,10 +251,10 @@
   var carMat = {}, farGeo = {};
   function paintMat(no) {
     if (carMat[no]) return carMat[no]; var d = CARS[no];
-    var m = new T.MeshPhysicalMaterial({ color: col(d.paint[0]), roughness: d.paint[1], metalness: d.paint[2], clearcoat: 0.7, clearcoatRoughness: 0.12, envMapIntensity: 0.75, side: T.DoubleSide });
+    var m = new T.MeshPhysicalMaterial({ color: col(d.paint[0]), roughness: d.paint[1], metalness: d.paint[2], clearcoat: 0.7, clearcoatRoughness: 0.12, envMapIntensity: 0.75, vertexColors: true });
     var B = col(d.stripe || d.b || '#000000'), F = d.flip ? col(d.flip) : new T.Color(0, 0, 0), how = d.how || 0;
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.ljB = { value: B }; sh.uniforms.ljF = { value: F }; sh.uniforms.ljHow = { value: how };
+      sh.uniforms.ljB = { value: B }; sh.uniforms.ljF = { value: F }; sh.uniforms.ljHow = { value: how }; RP.Cars.paintwork(sh);   // (the gaps between panels, dust low down)
       sh.vertexShader = 'varying vec3 ljO, ljN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n ljO = position; ljN = normal;');
       sh.fragmentShader = 'uniform vec3 ljB, ljF; uniform float ljHow; varying vec3 ljO, ljN; float ljLine2 = 0.0, ljTwo = 0.0;\nfloat ljE(float d, float w) { float f = fwidth(d); return 1.0 - smoothstep(w, w + max(f, 0.001), d); }\n' + sh.fragmentShader
         .replace('#include <color_fragment>', [
@@ -272,8 +272,8 @@
     return (carMat[no] = { paint: m, seat: new T.MeshStandardMaterial({ color: col(d.seat), roughness: 0.6 }) });
   }
   function dressCar(g, no) {
-    if (!CARS[no]) return g; var S = RP.Vehicles.mats().seat, M = paintMat(no), was = null;
-    g.children.forEach(function (o) { if (!o.isMesh) return; if (o.material.isMeshPhysicalMaterial && !o.material.transparent && o.material.name !== 'spider-paint') { was = o.material.color.clone(); o.material = M.paint; } else if (o.material === S) o.material = M.seat; });
+    if (!CARS[no]) return g; var S = RP.Cars.mats().seat, M = paintMat(no), was = null;
+    g.children.forEach(function (o) { if (!o.isMesh) return; if (o.material.name === 'car-paint') { was = o.material.color.clone(); o.material = M.paint; } else if (o.material === S) o.material = M.seat; });
     // the far car is one mesh coloured by corner: the old paint's corners take the new colour
     var far = g.userData.far; if (was && far) {
       var key = no + was.getHexString(); if (!farGeo[key]) { var q = farGeo[key] = far.geometry.clone(), C = q.attributes.color, P = q.attributes.position, a = M.paint.color, b = CARS[no].how === 1 ? col(CARS[no].b) : a; for (var i = 0; i < C.count; i++) if (Math.abs(C.getX(i) - was.r) + Math.abs(C.getY(i) - was.g) + Math.abs(C.getZ(i) - was.b) < 0.004) { var c = P.getY(i) > 0.565 ? b : a; C.setXYZ(i, c.r, c.g, c.b); } }
@@ -302,7 +302,7 @@
       } else if (slot === 'finish') {
         ST.obj = new T.Group(); var a = dressGun('corsa', RP.Weapons.model('corsa'), k.finish), b = dressGun('breaker', RP.Weapons.model('breaker'), k.finish);
         a.scale.setScalar(2.1); a.position.set(0, 0.2, -0.13); b.scale.setScalar(0.72); b.position.set(0, -0.12, -0.08); [a, b].forEach(function (g) { if (RP.GunModels.setFar) RP.GunModels.setFar(g, 0); ST.obj.add(g); });
-      } else { ST.obj = dressCar(RP.Vehicles.model('spider', '#8f1d22'), 0); var P = ST.obj; if (k.car) { P.children.forEach(function (o) { if (o.isMesh) o.updateMatrix(); }); ST.obj = dressCar(RP.Vehicles.mergeChildren(P, []), k.car); } }
+      } else ST.obj = dressCar(RP.Vehicles.model('spider', '#8f1d22'), k.car || 0);
       ST.g.add(ST.obj);
     },
     draw: function (r, slot, yaw, aspect, small) {

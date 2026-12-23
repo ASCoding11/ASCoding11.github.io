@@ -18,7 +18,7 @@
   };
   let field = null;
   IW.missions.register({
-    id: 'thunderhead', num: 7, title: 'Thunderhead', kind: 'Escorting the jets', mood: 'storm',
+    id: 'thunderhead', num: 7, veteran: { aiAim: 0.95, aiTurn: 0.8, hitWing: 0.38, hitYou: 1.3 }, title: 'Thunderhead', kind: 'Escorting the jets', mood: 'storm',
     line: 'Four new jets are coming in under the storm, unarmed. Bring them home.',
     briefing: [
       'We have a jet of our own. Four Whistlers are being flown in to Kestrel Field this afternoon, straight off the supply ships: no guns fitted yet, and just enough fuel to arrive.',
@@ -68,8 +68,6 @@
         M.when(() => lost() > 2, () => M.fail('Too few of the jets got through.'));
         M.when(() => flying().length === 0 && landed() >= 2, () => {
           M.done('escort'); M.say('Kestrel Field', landed() === 4 ? 'All four Whistlers are on the ground. Beautiful work. Bring yourself in.' : landed() + ' Whistlers are on the ground. Bring yourself in, Kestrel.');
-          // the jets are down, so what is left breaks off: auto-land will not start with an enemy close, and you may have no rounds left
-          for (const e of U.byTag('bandit')) if (e.alive) e.quit = e.pos.clone().setY(0).normalize();
           M.obj('land', 'Land at Kestrel Field', { marker: () => field.toWorld(0, RW.y + 30, -RW.len / 2 + 200) });
           M.when(() => P.state === 'rearm' || (P.grounded && P.speed < 3), () => { M.done('land'); M.after(2, () => M.complete()); });
         });
@@ -86,7 +84,7 @@
       at(146, () => {
         const l = lead(); if (l) IW.weather.strike(l.pos.clone().add(new V3(500, 700, 900)), true, 1.5);
         M.say('Hale', 'Those are not ours. Jets, from the west, and they are fast!');
-        bandits(2, new V3(4600, 150, 900), { kind: 'ejet', skill: 1.1 }); bandits(M.diff > 0 ? 3 : 2, new V3(600, 200, 5000));
+        bandits(2, new V3(4600, 150, 900), { kind: 'ejet', skill: 1.1 }); bandits(2 + M.diff, new V3(600, 200, 5000));
       });
       at(214, () => M.say('Ferry One', 'Field in sight. Gear coming down. Keep them off us a minute longer.'));
     }

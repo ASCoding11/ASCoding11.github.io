@@ -3,7 +3,7 @@
   "slug": "shell-crackers",
   "folder": "shell-crackers",
   "name": "Shell Crackers",
-  "cat": "Action",
+  "cat": "Shooter",
   "players": "1 to 8, online or against bots",
   "tag": "A first-person egg shooter with free-for-all and capture the flag.",
   "about": "Shell Crackers is a fast first-person shooter where every player is an egg with a gun. Fight across blocky maps of grass, sand and snow in a free-for-all, or team up and steal the other side's flag. Weapons kick up dust and shell, and the yolk bomb goes off in a burst of orange.",
@@ -22,7 +22,7 @@
   "slug": "sky-duel",
   "folder": "sky-duel",
   "name": "Sky Duel",
-  "cat": "Action",
+  "cat": "Shooter",
   "players": "1 to 8, online or against bots",
   "tag": "Arcade dogfights over hills, lakes and red-rock canyons.",
   "about": "Sky Duel is an original arcade dogfighting game. Fly one of four planes, Puffin, Swift, Heron or Dart, over a 6 km map of green hills, lakes, sharp peaks and a canyon-cut plateau. Play a 1v1 duel, a free-for-all or 2v2, first to the kill target or most kills when the clock runs out.",
@@ -41,7 +41,7 @@
   "slug": "long-hunt",
   "folder": "longhunt",
   "name": "Long Hunt",
-  "cat": "Action",
+  "cat": "Shooter",
   "players": "1",
   "tag": "A long-range hunting game: read the wind, hold your breath and make the shot.",
   "about": "Long Hunt is a single-player sniper game about patience. You sit in a hide with a scoped rifle and look out over a valley, a dry plain, a snowy ridge or a marsh. Find the right animal, check the range at the top of the scope, allow for bullet drop and wind, then hold your breath and fire. Animals graze, look up and run when they hear a shot, so every miss makes the next one harder. There are 20 hunts in four places, plus Open Season, a three-minute score run.",
@@ -61,11 +61,11 @@
  {
   "slug": "driftfall",
   "folder": "drop-zone",
-  "name": "Driftfall",
-  "cat": "Action",
+  "name": "Battle Royale",
+  "cat": "Shooter",
   "players": "Up to 30 online, or practice with bots",
   "tag": "A third-person battle royale on Gullrock Isle: drop, loot, build, win.",
-  "about": "Driftfall is a third-person battle royale for up to 30 players. Everyone rides the Drifter, a big blue cargo plane, across Gullrock Isle and jumps whenever they like. Glide down onto roofs, hillsides or the shore, then loot, build cover and fight until one player is left. The flight path changes every match.",
+  "about": "Battle Royale is a third-person last-one-standing game for up to 30 players. Everyone rides the Drifter, a big blue cargo plane, across Gullrock Isle and jumps whenever they like. Glide down onto roofs, hillsides or the shore, then loot, build cover and fight until one player is left. The flight path changes every match.",
   "how": [
    "Jump from the plane with Space, then press Space again to open your glider and steer to a landing spot.",
    "Search buildings for weapons and materials as soon as you land.",
@@ -80,11 +80,11 @@
  {
   "slug": "bunkfall",
   "folder": "bunkfall",
-  "name": "Bunkfall",
-  "cat": "Action",
+  "name": "Bed Battles",
+  "cat": "Fighting",
   "players": "1 to 8, online in teams",
   "tag": "Defend your team's bed on floating sky islands and break everyone else's.",
-  "about": "Bunkfall is an original team bed-defence game set on blocky floating islands above the clouds. Four teams of pajama-wearing sleepers each guard a bed on their own island. While your bed stands you come back after a fall; once it is broken, your next fall is your last. Collect resources at your forge, buy blocks and gear at your stall, and bridge across to the other islands.",
+  "about": "Bed Battles is an original team bed-defence game set on blocky floating islands above the clouds. Four teams of pajama-wearing sleepers each guard a bed on their own island. While your bed stands you come back after a fall; once it is broken, your next fall is your last. Collect resources at your forge, buy blocks and gear at your stall, and bridge across to the other islands.",
   "how": [
    "Gather what your forge makes and spend it at your stall on blocks, tools and weapons.",
    "Cover your bed in blocks early, then build a bridge toward an enemy island.",
@@ -118,11 +118,11 @@
  {
   "slug": "odd-one-out",
   "folder": "odd-one-out",
-  "name": "Odd One Out",
+  "name": "Props vs Hunters",
   "cat": "Party",
   "players": "Up to 16 online",
   "tag": "Props vs Hunters: turn into a cup or a sofa and hope nobody notices.",
-  "about": "Odd One Out is a prop hunt game. Props aim at any object on the map and turn into an exact copy of it. Hunters wait in a closed room during the hide time, then search with a rifle. Small disguises are harder to spot but slower to move, and big ones are faster but stand out.",
+  "about": "Props vs Hunters is a prop hunt game. Props aim at any object on the map and turn into an exact copy of it. Hunters wait in a closed room during the hide time, then search with a rifle. Small disguises are harder to spot but slower to move, and big ones are faster but stand out.",
   "how": [
    "As a prop, look at an object and turn into it, then find a spot where a copy of it would make sense.",
    "Stay still once hunters are out: moving objects give you away.",
@@ -137,11 +137,11 @@
  {
   "slug": "lanternhold",
   "folder": "lanternhold",
-  "name": "Lanternhold",
-  "cat": "Strategy",
+  "name": "Tower Defense",
+  "cat": "Arcade",
   "players": "1 to 4, co-op online",
   "tag": "Co-op tower defense: keep the Gloom away from the lantern.",
-  "about": "Lanternhold is an original co-op tower defense game. Waves of the Gloom walk a road across a floating island toward your lantern, and every one that reaches it costs lives. Build towers on the grass, upgrade them, and plan for fast Skitters, armoured Shellbacks, flying Duskmoths and a boss every tenth wave. Play alone or with up to three friends.",
+  "about": "Tower Defense is our own co-op strategy game. Waves of the Gloom walk a road across a floating island toward your lantern, and every one that reaches it costs lives. Build towers on the grass, upgrade them, and plan for fast Skitters, armoured Shellbacks, flying Duskmoths and a boss every tenth wave. Play alone or with up to three friends.",
   "how": [
    "Pick a map (Meadow Bend, Twin Fords or Whorl Garden) and a difficulty.",
    "Place towers on grass tiles beside the road, then upgrade them with the gold you earn.",
@@ -156,11 +156,11 @@
  {
   "slug": "kerfuffle",
   "folder": "kerfuffle",
-  "name": "Kerfuffle",
-  "cat": "Action",
+  "name": "Smash Dudes",
+  "cat": "Fighting",
   "players": "1 to 4, local, online or against computer players",
   "tag": "A platform fighter: every hit raises your damage, until you fly off the screen.",
-  "about": "Kerfuffle is an original platform fighter with six fighters and its own stages. Nobody has a health bar. Every hit adds to your damage percent, and the higher it gets, the further the next hit launches you. Get knocked off the screen and you are out. Each fighter has its own weight, speed, jumps and four special moves.",
+  "about": "Smash Dudes is an original platform fighter with six fighters and its own stages. Nobody has a health bar. Every hit adds to your damage percent, and the higher it gets, the further the next hit launches you. Get knocked off the screen and you are out. Each fighter has its own weight, speed, jumps and four special moves.",
   "how": [
    "Use quick jabs and tilts to build up your opponent's damage.",
    "Hold Attack with a direction on the ground to charge a smash for a big launch.",
@@ -179,16 +179,18 @@
   "cat": "Racing",
   "players": "Up to 22 cars, online or against bots",
   "tag": "Open-wheel racing on a full 22-car grid.",
-  "about": "Slipstream is a 3D open-wheel racer. Line up on a 22-car grid with friends and bots, and race for the win and the fastest lap. Bots drive the same car you do, braking late in clean air and more carefully in traffic. Going off the track only costs time, but cutting a corner to gain time adds a 2.5 second penalty.",
+  "about": "Slipstream is a 3D open-wheel racer. Line up on a 22-car grid with friends and bots, and race for the win and the fastest lap. Bots drive the same car you do, braking late in clean air and more carefully in traffic. Going off the track only costs time, but cutting a corner to gain time adds a 2.5 second penalty. A Grand Prix weekend adds two qualifying laps that set the grid, and Grand Prix races of 10 laps or more bring soft, medium and hard tyres and a pit stop. The championship runs over 5, 10 or all 26 circuits with points for the top ten.",
   "how": [
    "Pick a difficulty (Easy, Normal or Hard) or join an online race.",
    "Brake before corners, turn in, and get on the throttle early on the way out.",
-   "Tuck in behind a car on a straight to catch up, then pass before the next corner."
+   "Tuck in behind a car on a straight to catch up, then pass before the next corner.",
+   "New to it? Switch on the racing line in the menu: it turns yellow, then red, where you need to brake."
   ],
-  "controls": "Arrow keys or WASD to drive, plus boost as shown in the game. Touch controls appear on phones.",
+  "controls": "Arrow keys or WASD to drive, plus boost as shown in the game. In a Grand Prix race, P calls a pit stop and N picks the next tyres. A gamepad works too, and touch controls appear on phones.",
   "tips": [
    "A clean lap beats a fast lap with a cut: penalties add up fast.",
-   "Watch the racing line the bots take on your first lap."
+   "Watch the racing line the bots take on your first lap.",
+   "Start a Grand Prix on soft tyres to gain places early, or on hard ones to stop late."
   ]
  },
  {
@@ -213,11 +215,11 @@
  {
   "slug": "overdrop",
   "folder": "rollaway",
-  "name": "Overdrop",
-  "cat": "Arcade",
+  "name": "Sloped",
+  "cat": "Obby",
   "players": "1",
   "tag": "An endless downhill runner: steer a chrome ball down a skyway at night.",
-  "about": "Overdrop is an endless single-player runner. A heavy chrome ball rolls on its own down a steep skyway of lit panels plunging through a city at night. You only steer. Steeper stretches really are faster, flat shelves slow you down, and speed pads and brake strips change your pace. Roll over an edge or touch a hazard and the run ends.",
+  "about": "Sloped is an endless single-player runner. A heavy chrome ball rolls on its own down a steep skyway of lit panels plunging through a city at night. You only steer. Steeper stretches really are faster, flat shelves slow you down, and speed pads and brake strips change your pace. Roll over an edge or touch a hazard and the run ends.",
   "how": [
    "Steer left and right to stay on the panels.",
    "Hit speed pads for a push and avoid hazards as they move.",
@@ -232,11 +234,11 @@
  {
   "slug": "chromeline",
   "folder": "flipline",
-  "name": "Chromeline",
-  "cat": "Arcade",
+  "name": "Flip Rider",
+  "cat": "Racing",
   "players": "1",
   "tag": "A one-button stunt bike game in a neon city.",
-  "about": "Chromeline is a side-view stunt bike game played with one button. On the ground, holding the button is the gas. In the air, holding it spins the bike backwards, and letting go stops the spin. Land within a few degrees of the slope to keep riding; land too far off and you crash. Unlock bikes in the garage as you go.",
+  "about": "Flip Rider is a side-view stunt bike game played with one button. On the ground, holding the button is the gas. In the air, holding it spins the bike backwards, and letting go stops the spin. Land within a few degrees of the slope to keep riding; land too far off and you crash. Unlock bikes in the garage as you go.",
   "how": [
    "Hold to ride, and let go before a jump to keep the nose level.",
    "Hold in the air to flip backwards, then let go in time to land.",
@@ -328,7 +330,7 @@
   "slug": "tumble-trials",
   "folder": "tumble-trials",
   "name": "Tumble Trials",
-  "cat": "Party",
+  "cat": "Obby",
   "players": "Up to 16, online or with bots",
   "tag": "A knockout party show: races, survival rounds and a final for the crown.",
   "about": "Tumble Trials is a knockout party show for 16 contestants. A show is two to four rounds and a final. Races qualify the first few across the line, and survival rounds keep whoever is still standing. Each show mixes the rounds differently, so no two shows are the same. Bots fill empty places, so you can always play a full show.",
@@ -350,11 +352,11 @@
   "cat": "Sports",
   "players": "1 or 2, local or online",
   "tag": "One-on-one arcade basketball at a single hoop.",
-  "about": "Rimshot is one-on-one basketball at a single hoop in side view. Pick one of nine ballers and play against a bot (Easy to Expert), a friend on the same computer, or a player online. Time your jump shot by letting go at the top of the jump, drive in for dunks, and block and steal on defence. Matches last 45, 60 or 90 seconds.",
+  "about": "Rimshot is one-on-one basketball at a single hoop in side view. Pick one of nine ballers or six superheroes and play against a bot (Easy to Expert), a friend on the same computer, or a player online. Time your jump shot by letting go at the top of the jump, step back to make room, drive in for dunks, and block and steal on defence. Matches last 45, 60 or 90 seconds, or go to 11, 15 or 21, and a twelve-stop Street Tour takes you through all six courts.",
   "how": [
    "Hold shoot to jump and let go at the top of the jump for a perfect shot.",
    "Dash past your defender for a layup or dunk.",
-   "On defence, steal or jump to block."
+   "On defence, steal or jump to block, but don't swipe at a player who has gone up to shoot: that's a free throw."
   ],
   "controls": "Player 1: A and D to move, W or Space to shoot, S to steal, Q to dash, E for Heat. Player 2: arrows to move, U to dash, O for Heat. Keys can be changed, and controllers work.",
   "tips": [
@@ -365,17 +367,17 @@
  {
   "slug": "putterby",
   "folder": "putterby",
-  "name": "Putterby",
+  "name": "Putt Putt",
   "cat": "Sports",
   "players": "1 to 8, online or solo",
   "tag": "Online mini golf in a toy-town garden.",
-  "about": "Putterby is online mini golf for up to eight players. The course is nine holes, par 27, in a toy-town garden: ramps, bumpers, sliding gates, a sand bunker, a pond, a spinning bar and two loops. Everyone plays the same hole at the same time and sees each other's balls roll.",
+  "about": "Putt Putt is online mini golf for up to eight players. The course is eighteen holes in a toy-town garden, played as a front nine, a back nine or the full round: ramps, loops, bumpers, sliding gates, pipes, a windmill, slanted rails, a narrow bridge, sand and ponds. Online, everyone plays the same hole of the front nine at the same time and sees each other's balls roll. Two to four people can also share one device and pass it round.",
   "how": [
    "Aim your shot, then pull back to set the power.",
    "Use the walls and bumpers to bank around corners.",
-   "Finish all nine holes in as few strokes as you can."
+   "Pick nine holes or eighteen and finish in as few strokes as you can."
   ],
-  "controls": "Mouse or touch: drag to aim and set power, release to putt.",
+  "controls": "Mouse or touch: drag to aim and set power, release to putt. Keyboard: arrow keys to aim, hold Space for power. A controller works too.",
   "tips": [
    "On Island Hop you can jump the pond off the ramp or take the safe bridge.",
    "Gentle shots near sand and water save strokes."
@@ -384,20 +386,21 @@
  {
   "slug": "fairwild",
   "folder": "fairwild",
-  "name": "Fairwild",
+  "name": "Golf Tour",
   "cat": "Sports",
   "players": "1",
-  "tag": "Full-length golf on three original 18-hole courses.",
-  "about": "Fairwild is a full-length golf game, not mini golf. You carry a 14-club bag and play real par 3, 4 and 5 holes on three original 18-hole courses, all par 72: Saltmere Links on the windy coast, Pinecrown in the mountains where the ball flies further, and Redrock Canyon in the desert. Doglegs, water, creeks and bunkers make every hole a decision.",
+  "tag": "Full-length golf on five original 18-hole courses, with tournaments and match play.",
+  "about": "Golf Tour is a full-length golf game, not mini golf. You carry a 14-club bag and play real par 3, 4 and 5 holes on five original 18-hole courses, all par 72: Saltmere Links on the windy coast, Pinecrown in the mountains where the ball flies further, Redrock Canyon in the desert, Gullcrest Bluffs on the sea cliffs and Peachwood Glen among tall pines. Play stroke play, Stableford or match play, or enter a tournament against 39 computer golfers with a live leaderboard, a cut and sudden death. Doglegs, water, creeks and bunkers make every hole a decision.",
   "how": [
-   "Pick a club for the distance, aim, and time your swing.",
+   "Pick a club for the distance, aim, and time your swing. Your caddie suggests all three.",
    "Allow for wind on the links and the thin air in the mountains.",
    "Get on the green and putt out in as few strokes as you can."
   ],
-  "controls": "Mouse or touch to aim and swing; keys to change clubs, shown in the game.",
+  "controls": "Mouse, touch, keyboard or a controller; the keys are shown in the game.",
   "tips": [
    "Playing to the fat part of the fairway beats going for every pin.",
-   "Check the mini-map before a tee shot on a dogleg."
+   "Check the mini-map before a tee shot on a dogleg.",
+    "Hit a few balls on the practice ground to learn how far each club really carries."
   ]
  },
  {
@@ -406,14 +409,14 @@
   "name": "Blitzline",
   "cat": "Sports",
   "players": "1, against the computer",
-  "tag": "Arcade eight-on-eight American football under stadium lights.",
-  "about": "Blitzline is original arcade American football, eight on eight, in 3D. Pick from six teams, such as the Saltmarsh Gulls and the Volt City Meteors, and call plays like Quick Slants, Four Verts or an Outside Run. Each team gets the same number of drives. A touchdown is 7, a field goal is 3, and you have four downs to gain ten yards.",
+  "tag": "Eleven-on-eleven American football under stadium lights.",
+  "about": "Blitzline is original American football, eleven on eleven, in 3D. Pick from six teams, such as the Saltmarsh Gulls and the Volt City Meteors, win the toss and play four quarters on a real clock, with kickoffs, punts, timeouts, penalties and overtime. Call one of 21 plays from five formations, such as Quick Slants, Four Verts or an Outside Run, and choose from eight defenses. A touchdown is 6, then you kick for 1 or go for 2; a field goal is 3, and you have four downs to gain ten yards.",
   "how": [
-   "Pick a play from the cards, then snap the ball.",
-   "Throw to an open receiver or run the ball yourself.",
+   "Pick a play from the cards, or take the coach's pick, then snap the ball.",
+   "Tap a receiver for a lob or hold for a bullet, or run the ball and juke, spin or truck past tacklers.",
    "On fourth down, decide whether to go for it, punt or kick a field goal."
   ],
-  "controls": "Keyboard to move, pass and run, with buttons shown in the game. Touch controls appear on phones.",
+  "controls": "Keyboard or gamepad to move, pass and run, with buttons shown in the game. Touch controls appear on phones.",
   "tips": [
    "Short slants are the safest way to keep a drive alive.",
    "For a field goal, stop the needle in the green; the green narrows with distance."
@@ -425,16 +428,16 @@
   "name": "Fastbreak",
   "cat": "Sports",
   "players": "1, against the computer",
-  "tag": "Three-on-three, full-court arcade basketball.",
-  "about": "Fastbreak is original three-on-three basketball on a full court, in 3D seen from the sideline. Choose from six teams, like the Riverton Foxes and the Neon Vipers, and play four quarters with a 24-second shot clock. Shots fly on a real arc and bounce off the rim, and a release near the top of the jump is Perfect.",
+  "tag": "Five-on-five, full-court basketball with real rules.",
+  "about": "Fastbreak is original full-court basketball in 3D, seen from the sideline: five on five, or three on three. Choose from six teams, like the Riverton Foxes and the Neon Vipers, and play four quarters with a 24-second shot clock, fouls, free throws and timeouts. Shots fly on a real arc and bounce off the rim, and a shot let go in the green part of the meter goes in unless it is blocked.",
   "how": [
-   "Pass to an open teammate and drive or shoot.",
-   "Release your shot at the top of the jump for the best chance.",
-   "Get back on defence to contest shots."
+   "Pass to an open teammate, call a screen or beat your man with a dribble move.",
+   "Hold Shoot and let go while the line is in the green.",
+   "On defence, stay between your man and the basket and hold Guard close."
   ],
-  "controls": "Keyboard to move, pass and shoot, with buttons shown in the game. Touch controls appear on phones.",
+  "controls": "Keyboard to move, pass and shoot, with buttons shown in the game. Controllers work, and touch controls appear on phones.",
   "tips": [
-   "Threes count for more, but an open layup is the surest two.",
+   "The green window is widest when nobody is near you: one more pass often beats a guarded shot.",
    "Grab the offensive rebound: the shot clock resets to 14."
   ]
  },
@@ -445,26 +448,28 @@
   "cat": "Sports",
   "players": "1 or 2, local or online",
   "tag": "Air hockey seen from above.",
-  "about": "Glidepuck is air hockey for one player against a bot (Easy to Expert), two players online, or two players on one computer or one touch screen lying flat between them. A match is first to 7, or first to 5 in Quick mode. The puck is simulated in small steps, so a fast shot never passes through a mallet.",
+  "about": "Glidepuck is air hockey for one player against a bot (Easy to Expert), two players online, or two players on one computer or one touch screen lying flat between them. There is also a ladder of eight rivals, each with a style of their own, and practice for shooting and saving. A face-off opens the match, games go to 7 (or 5 in Quick mode), and a match can be one game or a best of three, five or seven, with the players changing ends in between. You have seven seconds to send the puck back over the centre line before it goes to the other player.",
   "how": [
    "Move your mallet to hit the puck into the other goal.",
    "Bank shots off the rails to get around a defender.",
-   "Stay between the puck and your goal when you are not attacking."
+   "Stay between the puck and your goal when you are not attacking.",
+   "Send the puck back over the centre line within seven seconds."
   ],
   "controls": "Player 1: WASD or the mouse. Player 2: arrows or IJKL. Keys can be changed; controllers and touch work.",
   "tips": [
    "A shot off the side rail is harder to block than a straight one.",
-   "Don't chase the puck into the corner: wait in front of your goal."
+   "Don't chase the puck into the corner: wait in front of your goal.",
+   "At a face-off, get close to the puck and hit it the moment it drops."
   ]
  },
  {
   "slug": "tread-duel",
   "folder": "tread-duel",
-  "name": "Tread Duel",
-  "cat": "Action",
+  "name": "Tank Duel",
+  "cat": "Fighting",
   "players": "1 or 2, local or online",
   "tag": "A top-down tank duel on six hand-made arenas.",
-  "about": "Tread Duel is a top-down tank duel on a one-screen arena. Play a bot (Easy to Expert), a friend on the same computer, or a player online. Pick one of six hand-made arenas, or Mixed for a different one each round, play first to 3, 5 or 7 rounds, and turn pickups on or off.",
+  "about": "Tank Duel is a top-down battle on a one-screen arena. Play a bot (Easy to Expert), a friend on the same computer, or a player online. Pick one of six hand-made arenas, or Mixed for a different one each round, play first to 3, 5 or 7 rounds, and turn pickups on or off.",
   "how": [
    "Drive and turn your tank and fire at the other one.",
    "Use walls for cover and bank shots around them.",
@@ -479,19 +484,22 @@
  {
   "slug": "ringout",
   "folder": "ringout",
-  "name": "Ringout",
-  "cat": "Sports",
+  "name": "Sumo Duel",
+  "cat": "Fighting",
   "players": "1 or 2, local or online",
-  "tag": "A push-out wrestling duel: shove the other wrestler out of the ring.",
-  "about": "Ringout is a push-out wrestling duel in a round ring. Pick one of six animal wrestlers and a ring in a courtyard, on an ice floe or on a rooftop. Shove, brace and sidestep to push your opponent over the edge. A match is first to 3 bouts, or first to 2 in Quick mode.",
+  "tag": "A sumo wrestling duel: push them out of the ring or put them on the floor.",
+  "about": "Sumo Duel is a sumo wrestling duel in a round ring. Pick one of six animal wrestlers and a ring in a courtyard, on an ice floe or on a rooftop. You lose a bout by leaving the ring or by touching the floor with anything but your feet. A match is first to 3 bouts, or first to 2 in Quick mode, and a tournament is 15 bouts: win 8 and you move up a rank.",
   "how": [
+   "Wait on your line for the ring to close, then press Shove to charge.",
    "Shove to push your opponent toward the edge.",
    "Brace when they shove, so you don't slide.",
-   "Sidestep at the right moment and let them charge out of the ring."
+   "Sidestep at the right moment and let them fall past you.",
+   "Walk into them to take a grip, then drive them out, throw them, dig in or break free."
   ],
-  "controls": "Player 1: WASD to move, Space to shove, Q to brace, E to sidestep. Player 2: arrows, / or U to shove, . or O to brace. Keys can be changed; controllers work.",
+  "controls": "Player 1: WASD to move, Space to shove, Q to brace, E to sidestep. Player 2: arrows, / or U to shove, . or O to brace, , or ; to sidestep. In a grip the same three keys throw, dig in and break free. Keys can be changed; controllers work.",
   "tips": [
-   "A sidestep near the edge beats a shove every time.",
+   "A brace stops a shove, but not a grip.",
+   "A throw works best on someone who is pushing hard.",
    "Keep yourself near the middle; the edge is where bouts are lost."
   ]
  },
@@ -501,17 +509,18 @@
   "name": "Sandspike",
   "cat": "Sports",
   "players": "1 or 2, local or online",
-  "tag": "One-on-one beach volleyball in side view.",
-  "about": "Sandspike is one-on-one beach volleyball. Pick one of five players and play a bot (Easy to Expert) or a friend on the same computer. Matches are Quick (first to 7) or Standard (first to 15), both win by 2, on a beach at noon, at sunset or at night under floodlights.",
+  "tag": "Beach volleyball in side view, two a side or one-on-one.",
+  "about": "Sandspike is beach volleyball, two a side or one-on-one. Play doubles with a computer partner against two bots (Easy to Expert), team up with or play against a friend on the same computer, or go one-on-one with a bot or a friend online. Matches are Quick (first to 7), Standard (first to 15) or a full best of three, always win by 2, on a beach at noon, at sunset or at night under floodlights.",
   "how": [
-   "Move under the ball and hit it over the net.",
-   "Jump at the net to spike it down hard.",
-   "Serve by holding Hit."
+   "Move into the ring under the ball and press Hit: a bump to your partner, then a set, then over the net.",
+   "When your partner sets it, run in, jump and Hit to spike.",
+   "Jump at the net as the other side swings to block.",
+   "Serve by holding Hit and letting go in the green."
   ],
-  "controls": "Player 1: A and D to move, W or Q to jump, Space or E to hit. Player 2: arrows, Up or U to jump, O to hit. Keys can be changed; controllers work.",
+  "controls": "Player 1: A and D to move, W or Q to jump, Space or E to hit, S held to hit down the line in doubles. Player 2: arrows, Up or U to jump, O to hit, Down for the line. Keys can be changed; controllers work.",
   "tips": [
-   "A soft shot just over the net is hard to reach from the back.",
-   "Watch the ball's shadow to know where it will land."
+   "A short cut shot is hard to reach when the other side leaves only one player at the back.",
+   "Watch the mark on the sand to know where the ball will land."
   ]
  },
  {
@@ -556,7 +565,7 @@
   "slug": "deepword",
   "folder": "deepword",
   "name": "Deepword",
-  "cat": "Word",
+  "cat": "Puzzle",
   "players": "1 daily, or up to 12 in Blowfish Brawl",
   "tag": "A daily word game where the rarest right answer wins.",
   "about": "Deepword is a daily \"rarest answer\" word game. Each prompt asks for something in a category, like a fruit or a capital city, and the best score goes to a correct answer few people would think of. There are nearly a thousand prompts with hand-written answer lists. Blowfish Brawl is the multiplayer mode for up to 12.",
@@ -575,7 +584,7 @@
   "slug": "puffer-party",
   "folder": "puffer-party",
   "name": "Puffer Party",
-  "cat": "Word",
+  "cat": "Party",
   "players": "2 to 12 online",
   "tag": "Hot-potato word game: answer before the pufferfish pops.",
   "about": "Puffer Party is a hot-potato category game. Players take turns around the ring while a pufferfish fuse counts down. When it is your turn, type an answer that fits the category and hasn't been said yet. The fuse gets shorter after every answer. There are over 160 categories, from foods to \"words starting with X\".",
@@ -593,11 +602,11 @@
  {
   "slug": "sketchy",
   "folder": "sketchy",
-  "name": "Sketchy",
+  "name": "Scribble Live",
   "cat": "Party",
   "players": "2 to 12 online",
   "tag": "Draw a word, and guess everyone else's drawings.",
-  "about": "Sketchy is an original draw-and-guess party game. Each turn one player picks a word and draws it while everyone else types guesses in the chat. Guess sooner to score more; the artist scores for every player who gets it. Join a public room with Play, or make a private room and set the rounds, draw time and hints.",
+  "about": "Scribble Live is an original draw-and-guess party game. Each turn one player picks a word and draws it while everyone else types guesses in the chat. Guess sooner to score more; the artist scores for every player who gets it. Join a public room with Play, or make a private room and set the rounds, draw time and hints.",
   "how": [
    "When it is your turn, pick a word and draw it.",
    "When someone else draws, type your guesses into the chat.",
@@ -631,11 +640,11 @@
  {
   "slug": "blackwade",
   "folder": "hush-pools",
-  "name": "Blackwade",
+  "name": "Dark Splash",
   "cat": "Horror",
   "players": "1 to 4, co-op online",
   "tag": "A co-op horror obby in flooded, abandoned pool halls.",
-  "about": "Blackwade is an original co-op horror obby for up to four players. Cross dark, flooded pool halls that were shut for decades, using the few lights that still work. Something is in the water. Jump the gaps, avoid the deep end, and get your team across to the next door.",
+  "about": "Dark Splash is an original co-op horror obby for up to four players. Cross dark, flooded pool halls that were shut for decades, using the few lights that still work. Something is in the water. Jump the gaps, avoid the deep end, and get your team across to the next door.",
   "how": [
    "Jump from tile to tile across the pool halls.",
    "Stay out of the water when the monster is near.",
@@ -651,7 +660,7 @@
   "slug": "leaf-sweep",
   "folder": "windrow",
   "name": "Leaf Sweep",
-  "cat": "Chill",
+  "cat": "Arcade",
   "players": "1",
   "tag": "A calm game about clearing autumn leaves from walled gardens.",
   "about": "Leaf Sweep is a calm first-person game about clearing autumn leaves out of walled gardens. You start with only your hands in a small front yard. Earn acorns for every patch you clear, buy better tools like a rake and a leaf blower, and open the gates to new gardens. Three more stories are set in other places.",
@@ -670,7 +679,7 @@
   "slug": "flood-crew",
   "folder": "ebbwork",
   "name": "Flood Crew",
-  "cat": "Chill",
+  "cat": "Arcade",
   "players": "1",
   "tag": "Work out why each place flooded, and get it dry.",
   "about": "Flood Crew is a first-person flood-drainage game. Each job is a flooded place, and you work out why it flooded and fix it. The water is a real simulation: it flows downhill, keeps its momentum round corners and pools in low spots. Use pumps, sandbags, barriers and a shovel to clear it.",
@@ -688,11 +697,11 @@
  {
   "slug": "coil",
   "folder": "coil",
-  "name": "Coil",
+  "name": "Slither Snake",
   "cat": "Arcade",
   "players": "Up to 10 people plus bots, online",
   "tag": "A snake arena: eat, grow and cut off the others.",
-  "about": "Coil is an online snake arena. Eat food to grow longer, and make other snakes crash into your body. If your head touches another snake, you are out and leave food behind. Rooms hold ten players, and bots fill the arena to twelve so it is never empty.",
+  "about": "Slither Snake is an online snake arena. Eat food to grow longer, and make other snakes crash into your body. If your head touches another snake, you are out and leave food behind. Rooms hold ten players, and bots fill the arena to twelve so it is never empty.",
   "how": [
    "Steer your snake toward food to grow.",
    "Circle around smaller snakes to trap them.",
@@ -708,7 +717,7 @@
   "slug": "asteroid-run",
   "folder": "asteroid-run",
   "name": "Asteroid Run",
-  "cat": "Arcade",
+  "cat": "Obby",
   "players": "1",
   "tag": "Run through tile tunnels in space, and run up the walls.",
   "about": "Asteroid Run is a fast runner through tunnels of tiles floating in space. You run forward on your own and only sidestep and jump. Run off the side of the floor and you go up the wall, with gravity turning with you, so the wall becomes the floor. That is the main trick: a wall is often the way round a hole.",
@@ -726,11 +735,11 @@
  {
   "slug": "pulsebox",
   "folder": "beatvault",
-  "name": "Pulsebox",
+  "name": "Geometry Run",
   "cat": "Arcade",
   "players": "1",
   "tag": "A one-button rhythm runner on a neon disco stage.",
-  "about": "Pulsebox is a one-button rhythm runner. You are a square of light on a neon disco stage, moving to the beat. Jump over red-orange sparks, land on blocks, and collect the three gold discs in each level. Make your own levels and share them as codes.",
+  "about": "Geometry Run is a one-button rhythm runner. You are a square of light on a neon disco stage, moving to the beat. Jump over red-orange sparks, land on blocks, and collect the three gold discs in each level. Make your own levels and share them as codes.",
   "how": [
    "Press to jump in time with the music.",
    "Avoid the sparks and land on the platforms.",
@@ -746,7 +755,7 @@
   "slug": "trivium",
   "folder": "trivium",
   "name": "Trivium",
-  "cat": "Word",
+  "cat": "Puzzle",
   "players": "1, or live contests with friends",
   "tag": "A trivia game: a daily ten, categories, Survival and a 60-second Blitz.",
   "about": "Trivium is a trivia game with several ways to play. Answer the Daily ten, pick a category for Quick play, see how long you last in Survival, or answer as many as you can in a 60-second Blitz. Host a live contest for a class or friends and see everyone's scores.",
@@ -765,7 +774,7 @@
   "slug": "lokop",
   "folder": "lunge-line",
   "name": "Lokop",
-  "cat": "Action",
+  "cat": "Fighting",
   "players": "2, local or online",
   "tag": "An 8-bit sword tug-of-war: one touch of a blade wins.",
   "about": "Lokop is an 8-bit side-on sword duel for two. One touch of a blade is a kill, unless the other blade is held at the same height in the way. Hold your sword low, middle or high, parry, disarm, throw your sword, and push your way across the screen toward your side's goal.",

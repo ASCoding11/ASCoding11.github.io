@@ -59,8 +59,16 @@
   }
   function light(m) { m.gates.forEach(function (g, i) { g.o.visible = i >= m.gi && i < m.gi + 3; g.o.userData.paint.forEach(function (p) { p.material = i === m.gi ? MAT.next : MAT.later; }); }); }
   // one step for the whole run: through every gate in order
+  function wrecked(m) {
+    if (!m.ride || !m.ride.dead) return false;
+    if (m.water) RP.Run.lose('Launch wrecked', 'Ease off near the rocks, the piers and the other boats.'); else RP.Run.lose('Car wrecked', 'Hard knocks finish a car. Brake before the bends and leave room to pass.'); return true;
+  }
   function gates(m, dt, count) {
-    var p = RP.G.player, g = m.gates[m.gi]; tick(m); if (!m.water) RP.missions.stranded(m, dt);
+    var p = RP.G.player, g = m.gates[m.gi]; tick(m);
+    // the clock can't be beaten from a wreck: the run is over, and Retry is one press away
+    if (p.vehicle) m.ride = p.vehicle;
+    if (wrecked(m)) return false;
+    if (!m.water) RP.missions.stranded(m, dt);
     if (Math.hypot(g.x - p.pos.x, g.z - p.pos.z) < g.r && Math.abs(g.y - p.pos.y) < 5) {
       m.gi++; if (m.gi >= m.gates.length) return true;
       RP.Audio.ui('ok'); light(m); g = m.gates[m.gi]; RP.HUD.objective(m.def.steps[m.step].text, RP.t(count, { n: m.gi, m: m.gates.length }));
@@ -76,20 +84,20 @@
   }
   function roadGate(m, r) { m.gates.push({ x: r.x, z: r.z, y: r.y, r: 6.5, o: gate(r.x, r.z, r.y, r.yaw, 4, false) }); }
   // the car on the road, and the player a step from its door
-  function car(x) {
+  function car(m, x) {
     var r = road(x); r.x -= Math.cos(r.yaw) * 1.7; r.z += Math.sin(r.yaw) * 1.7;   // (in the right-hand lane)
-    RP.Vehicles.spawn('spider', r.x, r.z, r.yaw, '#1c2a3f', r.y); var p = RP.G.player, X = r.x + Math.cos(r.yaw) * 2.2 - Math.sin(r.yaw) * 0.6, Z = r.z - Math.sin(r.yaw) * 2.2 - Math.cos(r.yaw) * 0.6;
+    m.ride = RP.Vehicles.spawn('spider', r.x, r.z, r.yaw, '#1c2a3f', r.y); var p = RP.G.player, X = r.x + Math.cos(r.yaw) * 2.2 - Math.sin(r.yaw) * 0.6, Z = r.z - Math.sin(r.yaw) * 2.2 - Math.cos(r.yaw) * 0.6;
     p.pos.set(X, W.ground(X, Z, r.y + 1).y, Z); p.yaw = r.yaw; RP.Cam.reset(p);
   }
-  var DRIVE = { keys: 'F by the door. W and S drive, A and D steer, Space is the handbrake. The clock starts when you get in.', pad: 'Y by the door. The left stick drives and steers, A is the handbrake. The clock starts when you get in.', touch: 'Tap Drive by the door. The left thumb steers; Go and Brake are on the right. The clock starts when you get in.' };
+  var DRIVE = { keys: 'E by the door. W and S drive, A and D steer, Space is the handbrake. The clock starts when you get in.', pad: 'Y by the door. The left stick drives and steers, A is the handbrake. The clock starts when you get in.', touch: 'Tap Drive by the door. The left thumb steers; Go and Brake are on the right. The clock starts when you get in.' };
 
   job({
     id: 'job-sprint', kind: 'Road run', title: 'Harbour Sprint', where: 'Amalfi to the viaduct', atmos: 'afternoon',
     blurb: 'An empty road, a Brezza Spider and nobody chasing you. Climb from the waterfront, through the first tunnel and past the belvedere, and stop the clock at the viaduct.',
     start: { x: 46, z: 21, y: 3.6, yaw: Math.PI / 2 }, alert: false, loadout: { corsa: 30, _start: 'corsa' }, medals: [34, 41, 55],
-    setup: function (m) { m.gates = []; car(50); [100, 170, 240, 310, 380, 450, 520, 590, 660, 730, 800, 862].forEach(function (x) { roadGate(m, road(x)); }); m.gi = 0; light(m); },
+    setup: function (m) { m.gates = []; car(m, 50); [100, 170, 240, 310, 380, 450, 520, 590, 660, 730, 800, 862].forEach(function (x) { roadGate(m, road(x)); }); m.gi = 0; light(m); },
     steps: [
-      { text: 'Get in the Spider', sub: DRIVE, at: V(50, 19.3, 4), check: function () { return !!RP.G.player.vehicle; } },
+      { text: 'Get in the Spider', sub: DRIVE, at: V(50, 19.3, 4), check: function (m) { return !wrecked(m) && !!RP.G.player.vehicle; } },
       { text: 'Drive through every gate', sub: 'The gold flags are next', enter: begin, check: function (m, dt) { return gates(m, dt, '{n} of {m} gates'); } }
     ]
   });
@@ -99,14 +107,14 @@
     blurb: 'Over the viaduct, through the second tunnel and down the hairpins into the next town, in the evening traffic.',
     start: { x: 880, z: 18, y: 32, yaw: Math.PI / 2 }, alert: false, loadout: { corsa: 30, _start: 'corsa' }, medals: [56, 68, 90],
     setup: function (m) {
-      m.gates = []; car(884); [950, 1020, 1090, 1160, 1230, 1310].forEach(function (x) { roadGate(m, road(x)); });
+      m.gates = []; car(m, 884); [950, 1020, 1090, 1160, 1230, 1310].forEach(function (x) { roadGate(m, road(x)); });
       // the street down into the town turns back on itself: every so many points of the line instead of by x
       var L = RP.map.driveLine, i0 = 0, d = 0; while (i0 < L.length && L[i0][0] <= 1376) i0++;
       for (var i = i0 + 1; i < L.length; i++) { d += Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]); if (d > 62 && i < L.length - 4 || i === L.length - 1) { d = 0; roadGate(m, { x: L[i][0], z: L[i][1], y: L[i][2], yaw: Math.atan2(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]) }); } }
       m.gi = 0; light(m);
     },
     steps: [
-      { text: 'Get in the Spider', sub: DRIVE, at: V(884, 16, 33), check: function () { return !!RP.G.player.vehicle; } },
+      { text: 'Get in the Spider', sub: DRIVE, at: V(884, 16, 33), check: function (m) { return !wrecked(m) && !!RP.G.player.vehicle; } },
       { text: 'Drive through every gate', sub: 'The gold flags are next', enter: begin, check: function (m, dt) { return gates(m, dt, '{n} of {m} gates'); } }
     ]
   });
@@ -114,14 +122,14 @@
   job({
     id: 'job-launch', kind: 'Boat run', title: 'Launch Circuit', where: 'Amalfi harbour and bay', atmos: 'afternoon', water: true,
     blurb: 'Take the launch from the pier, out round the buoys in the bay and back past the harbour mouth. The hull slides: turn early.',
-    start: { x: 34, z: 46, y: 2.2, yaw: -0.5 }, alert: false, loadout: { corsa: 30, _start: 'corsa' }, medals: [60, 70, 95],
+    start: { x: 33.2, z: 43, y: 2.2, yaw: 0 }, alert: false, loadout: { corsa: 30, _start: 'corsa' }, medals: [60, 70, 95],
     setup: function (m) {
-      m.gates = [[70, 92], [130, 120], [180, 170], [120, 215], [40, 185], [-40, 205], [-90, 150], [-20, 120], [48, 88]].map(function (g, i, A) {
+      m.gates = /* round the end of the breakwater and back to it (the first course led through its stones) */ [[-24, 110], [12, 138], [112, 132], [156, 158], [118, 204], [40, 180], [-36, 194], [-80, 148], [-30, 104]].map(function (g, i, A) {
         var a = A[i - 1] || [30, 60], b = A[i + 1] || g, yaw = Math.atan2(b[0] - a[0], b[1] - a[1]); return { x: g[0], z: g[1], y: W.water, r: 9, o: gate(g[0], g[1], W.water, yaw, 8, true) }; });
       m.gi = 0; light(m);
     },
     steps: [
-      { text: 'Take the launch at the pier', sub: { keys: 'F beside it. The clock starts when you are aboard.', pad: 'Y beside it. The clock starts when you are aboard.', touch: 'Tap Drive beside it. The clock starts when you are aboard.' }, at: V(30, 52, 1.5), check: function () { var v = RP.G.player.vehicle; return !!(v && v.ty.water); } },
+      { text: 'Take the launch at the pier', sub: { keys: 'E beside it. The clock starts when you are aboard.', pad: 'Y beside it. The clock starts when you are aboard.', touch: 'Tap Drive beside it. The clock starts when you are aboard.' }, at: V(30.6, 52, 1.5), boat: true, check: function () { var v = RP.G.player.vehicle; return !!(v && v.ty.water); } },
       { text: 'Steer between the buoys', sub: 'The gold pair is next', enter: begin, check: function (m, dt) { return gates(m, dt, '{n} of {m} pairs'); } }
     ]
   });
@@ -175,7 +183,7 @@
         var p = RP.G.player, best = null, bd = 1e9; tick(m);
         m.cases.forEach(function (c) { if (c.got) return; var d = Math.hypot(c.x - p.pos.x, c.z - p.pos.z); if (d < 1.7 && Math.abs(c.y - p.pos.y) < 2 && p.alive && !p.vehicle) { c.got = true; c.o.visible = false; m.got++; RP.Audio.ui('ok'); RP.HUD.objective('Find the three cases', RP.t('{n} of 3', { n: m.got })); return; } if (d < bd) { bd = d; best = c; } });
         RP.G.objPos = best ? (RP.G.objPos || new T.Vector3()).set(best.x, best.y + 1, best.z) : null; return m.got === 3; } },
-      { text: 'Leave on the launch', sub: 'It is at the pier', at: V(30, 52, 1.5), check: function (m) { tick(m); var v = RP.G.player.vehicle; return !!(v && v.ty.water); } }
+      { text: 'Leave on the launch', sub: 'It is at the pier', at: V(30.6, 52, 1.5), boat: true, check: function (m) { tick(m); var v = RP.G.player.vehicle; return !!(v && v.ty.water); } }
     ]
   });
 })();

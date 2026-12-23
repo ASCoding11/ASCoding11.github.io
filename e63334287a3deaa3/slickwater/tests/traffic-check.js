@@ -232,8 +232,8 @@ function monitor() {                                    // runs in the page
     await setup(); await until(pickCar, WAIT); r = await ram('side', 11);
     ok(r && r.crash >= 6 && r.st === 2 && r.backAt >= 0 && r.backAt <= 70 && r.jump < 1, 'real collision, hit in the side at 11 m/s: shoved off its lane, taken back with no jump ' + show(r));
     ok(r && (r.abandoned ? r.endSim === 'parked' : (r.endSim === 'rail' && r.endOff < 0.5 && r.surface === 'road')), 'and it ends up back on its lane, or left where it stopped with the driver out');
-    r = await page.evaluate(() => {                        // no physics slot left: the hard hit is still a stop and a flee
-      const c = SW.traffic.cars.find((q) => q.st === 0 && !q.turn && q.fleeT <= 0 && q.veh.sim === 'rail'); if (!c) return null; const v = c.veh, extra = [];
+    r = await page.evaluate(() => {                        // no physics slot left: the hard hit is still a stop and a flee (a car in view and near: any other may be taken away half way)
+      const c = SW.traffic.cars.find((q) => q.st === 0 && !q.turn && q.fleeT <= 0 && q.veh.sim === 'rail' && M.inView(q.veh.pos.x, q.veh.pos.z) && Math.hypot(q.veh.pos.x - SW.R.camera.position.x, q.veh.pos.z - SW.R.camera.position.z) < 100); if (!c) return null; const v = c.veh, extra = [];
       for (let k = 0; k < SW.TUNING.budget.fullSim; k++) { const x = SW.vehicles.spawn('hatch', 20 + k * 8, 20, 0, { driver: 'test', sim: 'full', owner: 'test' }); if (x) extra.push(x); }
       const full = SW.vehicles.fullCount;
       SW.emit('veh:crash', { pos: { x: v.pos.x - 3, z: v.pos.z }, yaw: 0, sim: 'full', driver: 'player' }, v, 11);

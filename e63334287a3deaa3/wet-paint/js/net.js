@@ -4,9 +4,9 @@
  * WHERE. The site's shared Firebase project signs everybody in without a name; the rooms themselves are on the game relay
  * (../netrelay.js, ../netrelay-config.js), under rooms/wp-<code>:
  *   players/<uid>   { n: name, j: when they came in, sd: 't' or 'g' (the side they want), ts, aw: 1 while their tab is hidden, tb: which tab,
- *                     rid: the round they are in, s: where they are and what they are doing (js/online.js), wr: a guard's outfit }.
+ *                     rid: the round they are in, s: where they are and what they are doing (js/online.js), wr: a guard's outfit, nw: 1 in their first rounds }.
  *                   Only that player can write it. It goes when they leave, or some seconds after their line drops.
- *   round           the round that is on, or the last one: { id, t0, seed, ids, close, sides: { uid: 't' or 'g' }, over }, written by the host
+ *   round           the round that is on, or the last one: { id, t0, seed, ids, tw: the twist, close, sides: { uid: 't' or 'g' }, over }, written by the host
  *   log/<round id>  what has happened in it, one entry each, never changed: { k: what, u: who, t: when, ... }
  * A message of a few thousand letters makes the relay hang up, so nothing longer than PIECE goes out in one.
  *
@@ -28,7 +28,7 @@
   var CONFIG = { apiKey: 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM', authDomain: 'rumblekarts.firebaseapp.com', databaseURL: 'https://rumblekarts-default-rtdb.firebaseio.com', projectId: 'rumblekarts',
     storageBucket: 'rumblekarts.firebasestorage.app', messagingSenderId: '910009166464', appId: '1:910009166464:web:cb0f8872c8f06749fc9465' };      // the site's shared project, as every online game here uses it
   var BLOCKED = 'Could not reach the game server. A school or work network may be blocking it.', nothing = function () {};
-  var db = null, uid = null, off = 0, refs = null, others = {}, mine = {}, sent = 0, beat = 0, up = true, wait = null, info = null, late = 0, tab = null;
+  var db = null, uid = null, off = 0, refs = null, others = {}, mine = {}, sent = 0, beat = 0, up = true, wait = null, info = null, late = 0, tab = null, shut = false;
   var N = WP.net = { PIECE: 1500, MAX: 8, room: null, round: null, uid: null, up: true, on: {} };
 
   function limit(p, ms, why) { var t; return Promise.race([p, new Promise(function (_, no) { t = setTimeout(function () { no(new Error(why || BLOCKED)); }, ms); })]).then(function (v) { clearTimeout(t); return v; }, function (e) { clearTimeout(t); throw e; }); }
@@ -57,8 +57,8 @@
     var room = path(code); return limit(room.child('players').once('value'), 10000).then(function (s) {
       var n = 0, own = null; s.forEach(function (c) { var v = c.val(); if (c.key === uid) own = v; else if (fresh(v)) n++; });
       if (n >= N.MAX) throw new Error('That room is full. Try another code.');
-      if (own && own.tb !== tab && N.now() - (+own.ts || 0) < 5000) throw new Error('You are already in this room in another tab.');
-      others = {}; N.room = code; N.round = null; mine = { n: me.n, sd: me.sd, wr: me.wr || null, j: own && own.tb === tab && +own.j ? +own.j : Math.round(N.now()), tb: tab }; refs = { room: room, players: room.child('players'), me: room.child('players/' + uid), round: room.child('round'), log: null };
+      if (own && own.tb && own.tb !== tab && N.now() - (+own.ts || 0) < 5000) throw new Error('You are already in this room in another tab.');
+      others = {}; N.room = code; N.round = null; mine = { n: me.n, sd: me.sd, wr: me.wr || null, nw: me.nw || null, j: own && own.tb === tab && +own.j ? +own.j : Math.round(N.now()), tb: tab }; refs = { room: room, players: room.child('players'), me: room.child('players/' + uid), round: room.child('round'), log: null };
       return limit(whole(), 10000);
     }).then(function () {
       function node(s) { if (s.key !== uid) hear(s.key, s.val()); }
@@ -70,17 +70,17 @@
   };
   // your whole entry, at the start and whenever the room has lost it, and its removal should your line drop
   function whole() { var o = {}, k; for (k in mine) if (mine[k] !== null && mine[k] !== undefined) o[k] = mine[k]; o.ts = Math.round(N.now()); sent = performance.now(); var p = refs.me.set(o); refs.me.onDisconnect().remove(); return p; }
-  N.set = function (o) { if (!refs) return; for (var k in o) mine[k] = o[k]; o.ts = Math.round(N.now()); sent = performance.now(); refs.me.update(o).catch(nothing); };
+  N.set = function (o) { if (!refs || shut) return; for (var k in o) mine[k] = o[k]; o.ts = Math.round(N.now()); sent = performance.now(); refs.me.update(o).catch(nothing); };
   // the server's clock, once the page has stopped loading: written and read back, the quickest of four
   function clock() {
     var best = null; if (!refs) return; var r = refs.me.child('t'); each([1, 2, 3, 4], function () { var a = Date.now(); return r.set({ '.sv': 'timestamp' }).then(function () { var b = Date.now(); return r.once('value').then(function (s) { var v = s.val(); if (typeof v === 'number' && (!best || b - a < best[0])) best = [b - a, v - (a + b) / 2]; }); }); }).then(function () { if (best && best[0] < 800) { off = Math.round(best[1]); late = 1; } if (refs) r.remove().catch(nothing); }, nothing);
   }
   function hear(id, v) {
     if (!v || typeof v !== 'object' || !+v.j) return; var p = others[id], fresh_ = !p; if (!p) p = others[id] = { uid: id };
-    p.n = N.clean(v.n) || 'Player'; p.sd = v.sd === 'g' ? 'g' : 't'; p.j = +v.j; p.aw = !!v.aw; p.rid = String(v.rid || ''); p.ts = Math.min(+v.ts || 0, N.now() + 5000); p.s = typeof v.s === 'string' ? v.s.slice(0, 80) : ''; p.wr = typeof v.wr === 'string' ? v.wr.slice(0, 20) : ''; call('moved', id, p); if (fresh_) call('people');
+    p.n = N.clean(v.n) || 'Player'; p.sd = v.sd === 'g' ? 'g' : 't'; p.j = +v.j; p.aw = !!v.aw; p.rid = String(v.rid || ''); p.ts = Math.min(+v.ts || 0, N.now() + 5000); p.s = typeof v.s === 'string' ? v.s.slice(0, 80) : ''; p.wr = typeof v.wr === 'string' ? v.wr.slice(0, 20) : ''; p.nw = !!v.nw; call('moved', id, p); if (fresh_) call('people');
   }
   N.here = function () {
-    if (!refs) return []; var l = [{ uid: uid, n: mine.n, sd: mine.sd, j: mine.j, aw: document.hidden, rid: mine.rid || '', ts: N.now(), wr: mine.wr, me: true }], k; for (k in others) if (fresh(others[k])) l.push(others[k]);
+    if (!refs) return []; var l = [{ uid: uid, n: mine.n, sd: mine.sd, j: mine.j, aw: document.hidden, rid: mine.rid || '', ts: N.now(), wr: mine.wr, nw: !!mine.nw, me: true }], k; for (k in others) if (fresh(others[k])) l.push(others[k]);
     return l.sort(function (a, b) { return a.j - b.j || (a.uid < b.uid ? -1 : 1); });
   };
   N.who = function (id) { return id === uid ? { uid: uid, n: mine.n, me: true } : others[id] || null; };
@@ -94,6 +94,7 @@
     if (refs) { var r = refs; refs = null; try { r.players.off(); r.round.off(); if (r.log) r.log.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} } N.room = null; N.round = null; others = {}; mine = {};
   };
   document.addEventListener('visibilitychange', function () { if (refs) N.set({ aw: document.hidden ? 1 : null }); });
-  window.addEventListener('pagehide', function () { if (refs) try { refs.me.remove(); } catch (e) {} });
-  window.addEventListener('pageshow', function (e) { if (e.persisted && refs) whole(); });
+  // (a closing page is told it is hidden after this: writing that would leave half an entry behind, and a reload would take it for another tab)
+  window.addEventListener('pagehide', function () { shut = true; if (refs) try { refs.me.remove(); } catch (e) {} });
+  window.addEventListener('pageshow', function (e) { shut = false; if (e.persisted && refs) whole(); });
 })();

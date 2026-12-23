@@ -31,6 +31,7 @@
   AI.TYPES = TYPES;
   var LINES = {
     spot: ['Intruder! By the {p}!', 'Contact, contact!', 'I see someone, weapon out!', 'Hey! Stop right there!'],
+    see: ['Who is that over there?', 'You there! Stay where you are.', 'Somebody by the {p}...'],
     hear: ['Did you hear that?', 'Something by the {p}...', 'Going to take a look.'],
     lost: ['Lost visual.', 'Where did they go?', 'Spread out, find them.'],
     calm: ['Must have been nothing.', 'All quiet. Back to it.'],
@@ -41,7 +42,7 @@
     cover: ['Get to cover!', 'They are behind the {c}!']
   };
   var RADIO = ['Control to all teams: intruder on the grounds.', 'All units, the {p}. Converge.', 'Bringing in the response team. Hold them there.', 'Send the elite squad. Now.', 'Every team we have, move. Do not let them reach the harbour.'];
-  var RADIO_DOWN = ['Control: stand down to search pattern.', 'Control: sweep the area, stay sharp.', 'Control: all clear, back to posts.'];
+  var RADIO_DOWN = ['Control: we have lost them. Search the area.', 'Control: sweep the area, stay sharp.', 'Control: all clear, back to posts.'];
   AI.line = function (key, g) {
     var l = LINES[key]; if (!l) return '';
     var s = l[Math.floor(Math.random() * l.length)];
@@ -91,7 +92,7 @@
   };
   AI.spawnCiv = function (spot, opts) {
     opts = opts || {};
-    var a = opts.actor || RP.Chars.spawn('guest', opts);   // (a traffic driver getting out keeps their own actor)
+    var a = opts.actor || RP.Chars.spawn(opts.kind || 'guest', opts);   // (a traffic driver getting out keeps their own actor)
     if (!a.root.parent) RP.R.scene.add(a.root);
     spot = { x: spot.x, z: spot.z, y: spot.y, yaw: spot.yaw };
     var y = spot.y != null ? spot.y : W.ground(spot.x, spot.z, W.terrainH(spot.x, spot.z) + 1.4).y   /* street level, not a roof above it */;
@@ -193,6 +194,8 @@
     // two points on the body: head and chest
     var head = W.los(eye.x, eye.y, eye.z, p.pos.x, p.pos.y + 1.6, p.pos.z), chest = head || W.los(eye.x, eye.y, eye.z, p.pos.x, p.pos.y + (p.stealth ? 0.8 : 1.15), p.pos.z);
     if (!head && !chest) return 0;
+    // who has not noticed you yet can't see through leaves; nor, right at the start of a mission, much further than his nose
+    if (g.state !== 'combat' && (RP.G.time < (p.graceT || 0) && d > 6 || d > 2.5 && RP.B.leavesBetween && RP.B.leavesBetween(eye.x, eye.y, eye.z, p.pos.x, p.pos.y + 1.3, p.pos.z) > 0.8)) return 0;
     var k = (1 - d / range) * (head && chest ? 1 : 0.6) * p.vis * (ang < 35 ? 1.3 : 0.8) * RP.diff().aware;
     if (p.aiming || p.fireHeld) k *= 1.5;
     if (d < 4) k *= 2.2;
@@ -305,10 +308,11 @@
         if (k > 0) {
           g.aware = Math.min(1.2, g.aware + k * period * (g.state === 'suspicious' ? 2.6 : 1.6) / Math.max(0.3, df.react));
           if (g.aware >= 1 || g.state === 'combat') {
-            if (g.state !== 'combat') { say(g, 'spot'); RP.Alert.spotted(g); }
-            alertGuard(g, p.pos, false);
+            var fresh = g.state !== 'combat'; alertGuard(g, p.pos, false);
+            // the first to see you has to call it in before anybody else knows (and before he fires): stopped in that moment, nobody ever hears of it
+            if (fresh) { say(g, 'spot'); if (RP.Alert.enabled && RP.Alert.level === 0) { g.callT = 1.7 * df.react; g.react = Math.max(g.react, g.callT); RP.emit('guardSaw', g); } else RP.Alert.spotted(g); }
             RP.Alert.seen(p.pos);
-          } else if (g.aware > 0.35 && g.state !== 'suspicious') { g.state = 'suspicious'; g.investigate = p.pos.clone(); g.searchT = 6; say(g, 'hear'); RP.emit('suspicious', g); }
+          } else if (g.aware > 0.35 && g.state !== 'suspicious') { g.state = 'suspicious'; g.investigate = p.pos.clone(); g.searchT = 6; say(g, 'see'); RP.emit('suspicious', g); }
           else if (g.state === 'suspicious') g.investigate = p.pos.clone();
         } else if (g.state !== 'combat') g.aware = Math.max(0, g.aware - period * 0.12);
         // hearing
@@ -325,6 +329,7 @@
           }
         }
       }
+      if (g.callT > 0 && g.stagger <= 0) { g.callT -= dt; if (g.callT <= 0) RP.Alert.spotted(g); }
       if (g.stagger > 0 || g.dodgeT > 0) { g.speed = M.approach(g.speed, 0, 10, dt); continue; }
       // ---- behaviour
       if (g.state === 'idle' || g.state === 'patrol') calm(g, dt);
@@ -450,7 +455,8 @@
       g.running = turned; shooting = seen;
     }
     // attack tokens: only a few shoot at once
-    if (shooting && !g.token && tokens < maxTok) { g.token = true; tokens++; }
+    if (shooting && !g.token && (tokens < maxTok || dP < 8)) {   // (right in front of you nobody waits for a turn)
+      g.token = true; tokens++; }
     if (!shooting && g.token && Math.random() < dt * 0.8) { g.token = false; tokens--; }
     g.actor._up = g.running || (g.cover && g.atCover && !g.peek) ? 'holdRifle' : 'aimIdle';
     g.crouch = g.cover && g.atCover && g.cover.low && !g.peek ? 1 : 0;
@@ -546,6 +552,7 @@
   };
 
   // ------------------------------------------------------------------ animation (per rendered frame)
+  var _cc = new T.Vector3();
   AI.frame = function (dt) {
     RP.G.guards.forEach(function (g) {
       var a = g.actor;
@@ -553,8 +560,8 @@
       a.root.position.copy(g.rpos || g.pos); a.root.rotation.y = g.ryaw != null ? g.ryaw : g.yaw;
       if (!g.alive || g.down) { if (a.rag || a.dead || g.ko) a.update(dt); return; }
       var rel = M.wrap(g.moveYaw - g.yaw);
-      // a pistol stays down at the side until there is trouble (on post or on patrol the arms hang and swing)
-      var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : g.state === 'idle' || g.state === 'patrol' ? null : 'holdPistol';
+      // a pistol is carried ready in one hand until there is trouble
+      var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : g.state === 'idle' || g.state === 'patrol' ? 'readyPistol' : 'holdPistol';
       a.setUpper(up, 0.25);
       var up2 = g.state === 'combat' && !g.running, low = g.crouch && g.speed < 0.3;
       a.setIdle(low ? 'hide' : null);
@@ -567,6 +574,7 @@
     });
     RP.G.civilians.forEach(function (c) {
       var a = c.actor; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
+      a.root.visible = RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > 1.1;   // (a head right in front of the camera filled the screen)
       a.setIdle(c.state === 'cower' ? 'cower' : c.talk && c.state === 'idle' ? 'chat' : null);
       a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0 });
       a.update(dt);
@@ -575,7 +583,8 @@
 
   // ==================================================================================== alert level
   var AL = RP.Alert = { level: 0, prog: 0, seenT: -99, searchCentre: null, searchR: 0, coolT: 0, reinf: [], spawned: 0, enabled: true };
-  AL.reset = function (enabled) { AL.level = 0; AL.prog = 0; AL.seenT = -99; AL.searchCentre = null; AL.searchR = 0; AL.spawned = 0; AL.enabled = enabled !== false; AL.reinfT = 0; RP.Audio.alarm(false); RP.emit('alert', 0); };
+  AL.reset = function (enabled) { AL.level = AL.floor = 0;   // (floor: a chase keeps the alert up, and nobody on the radio says it is over)
+    AL.prog = 0; AL.seenT = -99; AL.searchCentre = null; AL.searchR = 0; AL.spawned = 0; AL.enabled = enabled !== false; AL.reinfT = 0; RP.Audio.alarm(false); RP.emit('alert', 0); };
   AL.spotted = function (g) { if (!AL.enabled) return; if (AL.level === 0) set(1, g); AL.seen(RP.G.player.pos); };
   AL.seen = function (pos) { AL.seenT = RP.G.time; AL.searchCentre = pos.clone(); };
   AL.event = function (kind) { if (!AL.enabled || AL.level === 0) return;   // (nobody knows yet: a kill nobody noticed raises nothing)
@@ -609,7 +618,7 @@
     if (anySees) AL.coolT = 0;
     else AL.coolT += dt * (outside ? 1.6 : 0.6);
     RP.G.guards.forEach(function (g) { if (g.alive && g.state === 'combat' && RP.G.time - g.lastSeenT > 9) g.state = 'search'; });
-    if (AL.coolT > TU.alertCool[AL.level]) { AL.coolT = 0; AL.prog = Math.min(AL.prog, NEED[Math.max(0, AL.level - 2)] || 0); set(AL.level - 1); }
+    if (AL.coolT > TU.alertCool[AL.level] && AL.level > AL.floor) { AL.coolT = 0; AL.prog = Math.min(AL.prog, NEED[Math.max(0, AL.level - 2)] || 0); set(AL.level - 1); }
     // reinforcements by tier
     AL.reinfT -= dt;
     if (AL.reinfT <= 0 && RP.G.mission && RP.G.mission.reinforce !== false) {

@@ -367,7 +367,7 @@
     H('delaware', 14.3, 1.75); H('cards', 16.85, 1.75); H('impression', 18.95, 1.75); H('sunflowers', 25.6, 1.75); H('ninth', 27.95, 1.75); H('temeraire', 31.0, 1.75);
     H('nightwatch', 14.2, 1.75, 's'); H('gleaners', 17.0, 1.75, 's'); H('wanderer', 19.2, 1.75, 's'); H('meninas', 25.9, 1.75, 's'); H('boating', 28.4, 1.75, 's'); H('starry', 31.3, 1.75, 's');
     H('hunters', 17.5, 1.75, 'w'); H('irises', 23.5, 1.75, 'w'); H('galette', 17.5, 1.75, 'e'); H('gypsy', 23.4, 1.75, 'e');
-    H('tiger', 16.5, 1.42, MAP.SCREENS[0].faces.s); H('kiss', 28.5, 1.42, MAP.SCREENS[1].faces.s); H('babel', 28.5, 1.42, MAP.SCREENS[1].faces.n); H('wedding', 15.9, 1.42, MAP.SCREENS[0].faces.n); stick('panel-grand', 17.8, 1.4, MAP.SCREENS[0].faces.n, 0.03);
+    H('tiger', 16.5, 1.42, MAP.SCREENS[0].faces.s); H('kiss', 28.5, 1.42, MAP.SCREENS[1].faces.n); H('babel', 28.5, 1.42, MAP.SCREENS[1].faces.s); H('wedding', 15.9, 1.42, MAP.SCREENS[0].faces.n); stick('panel-grand', 17.8, 1.4, MAP.SCREENS[0].faces.n, 0.03);
     rooflight(14.2, 18.9, 30.8, 22.1, 10, 2, '#f1eadb'); [18.35, 26.65].forEach(function (x) { beam(x, 16.25, x, 18.8, 0.34, 0.22, '#f1eadb'); beam(x, 22.2, x, 24.75, 0.34, 0.22, '#f1eadb'); });
     watcher(20.2, 'n', -1); watcher(24.8, 's', -1); extinguisher(22.5, 'w'); extinguisher(18.5, 'e'); stick('gauge', 24.8, 1.3, 'n'); vent(22.4, 0.3, 0.6, 0.36, 'e');
     at(22.5, 20.5, 0, function () { rug(3.0, 8.3, P.rug, P.rugEdge); });

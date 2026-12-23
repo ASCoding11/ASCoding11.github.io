@@ -90,6 +90,7 @@
 .spd-cond { height: 5px; margin-top: 6px; background: rgba(var(--sw-paper-rgb), .2); }
 .spd-cond i { display: block; height: 100%; background: var(--sw-glassLit); transform-origin: 0 50%; }
 .spd-cond.low i { background: var(--sw-danger); }
+.sw-speed.wreck .spd-type { color: var(--sw-paper); } .sw-speed.wreck .spd-type span { background: var(--sw-danger); color: var(--sw-ink); padding: 0 7px; }
 .sw-health { display: flex; align-items: center; gap: 9px; padding: 7px 12px; --cut: 7px; }
 .hp-segs { display: flex; gap: 3px; }
 .hp-segs i { width: 13px; height: 12px; background: rgba(var(--sw-paper-rgb), .18); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); }
@@ -154,6 +155,7 @@
   clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
   font-family: var(--f-head); font-size: 17px; letter-spacing: .05em; text-transform: uppercase; transition: background-color .12s ease-out, transform .12s ease-out; }
 .btn:hover .face, .seg-b:hover .face, .tog:hover .face { background: rgba(var(--sw-paper-rgb), .2); }
+.btn[hidden], .pitch[hidden] { display: none; }
 .btn.primary .face { background: var(--sw-accent); color: var(--sw-ink); }
 .btn.primary:hover .face { background: var(--sw-paper); }
 .btn:focus-visible, .seg-b:focus-visible, .tog:focus-visible, .scr input:focus-visible { outline: 3px solid var(--sw-paper); }
@@ -180,6 +182,8 @@
 .wake { display: flex; gap: 6px; margin: 18px 0 20px; }
 .wake i { display: block; height: 8px; transform: skewX(-40deg); }
 .wake i:nth-child(1) { width: 74px; background: var(--sw-sea); } .wake i:nth-child(2) { width: 38px; background: var(--sw-glassLit); } .wake i:nth-child(3) { width: 16px; background: var(--sw-paper); }
+.left-note { font-size: var(--fs-l); font-weight: 600; margin-bottom: 26px !important; padding-left: 14px; border-left: 4px solid var(--sw-accent); max-width: 34ch; }
+.lost-note { font-weight: 600; }
 .pitch { font-size: var(--fs-l); color: var(--paper-2); margin-bottom: 26px !important; max-width: 34ch; }
 
 /* how to play */
@@ -208,6 +212,7 @@
 .set-l { font-weight: 600; }
 .set-note { font-size: var(--fs) !important; color: var(--sw-paper) !important; margin: -6px 0 0 !important; padding: 6px 10px; background: rgba(var(--sw-sea-rgb), .35); }
 .seg { display: flex; gap: 4px; }
+.set-row .seg { flex-wrap: wrap; justify-content: flex-end; }
 .seg-b { width: auto; } .seg-b .face { min-height: 48px; padding: 0 14px; font-size: 15px; }
 .seg-b.on .face { background: var(--sw-accent); color: var(--sw-ink); }
 .tog { width: 92px; } .tog .face { min-height: 48px; justify-content: center; font-size: 15px; }
@@ -226,6 +231,11 @@
 .job.open { box-shadow: inset 5px 0 0 var(--sw-accent); } .job.done { box-shadow: inset 5px 0 0 var(--sw-ok); } .job.locked { opacity: .62; } .job.now { background: rgba(var(--sw-accent-rgb), .2); }
 .job-t b, .gar-it b { display: block; font-family: var(--f-head); font-weight: 400; letter-spacing: .02em; }
 .job-t span { color: var(--paper-2); }
+.job-m, .res-m { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; margin-top: 3px; font-size: var(--fs); } .job-m[hidden], .res-m[hidden] { display: none; }
+.medal { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; } .job-t .medal span, .medal span { color: var(--sw-paper); } .med-n { color: var(--paper-2); }
+.medal i { width: 19px; height: 19px; line-height: 19px; text-align: center; font-style: normal; font-family: var(--f-head); font-size: 12px; color: var(--sw-ink); }
+.medal.m3 i { background: var(--sw-carE); clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); } .medal.m2 i { background: var(--sw-wallC); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); } .medal.m1 i { background: var(--sw-wallD); border-radius: 50%; }
+.job-go { display: flex; gap: 8px; flex: none; } .job-note.hot { margin: 0 0 4px !important; }
 .btn.small { width: auto; flex: none; } .btn.small .face { min-height: 48px; font-size: 14px; padding: 0 14px; }
 .panel .job-note, .panel .gar-note { font-size: var(--fs); margin: 4px 0 0; } .panel .gar-note { margin: 0 0 14px; }
 .gar-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
@@ -290,7 +300,7 @@
 .tb .ic { width: 22px; height: 22px; }
 .tb.down { background: var(--sw-accent); color: var(--sw-ink); }
 .t-foot { right: calc(var(--pr) + 4px); bottom: calc(var(--pb) + 4px); display: flex; align-items: flex-end; gap: 10px; }
-.t-foot .b-run { width: 70px; height: 70px; } .t-foot .b-use { width: 88px; height: 88px; background: rgba(var(--sw-accent-rgb), .45); }
+.t-foot .b-run { width: 78px; height: 70px; letter-spacing: 0; } .t-foot .b-use { width: 88px; height: 88px; background: rgba(var(--sw-accent-rgb), .45); }
 .t-car { right: calc(var(--pr) + 4px); bottom: calc(var(--pb) + 4px); display: grid; grid-template-columns: 76px 116px; grid-template-rows: 52px 82px; gap: 8px; grid-template-areas: "exit hb" "brake gas"; }
 .t-car .b-exit { grid-area: exit; } .t-car .b-hb { grid-area: hb; letter-spacing: 0; } .t-car .b-brake { grid-area: brake; align-self: end; height: 70px; } .t-car .b-gas { grid-area: gas; background: rgba(var(--sw-accent-rgb), .45); }
 .t-sys { top: var(--pt); right: var(--pr); display: flex; flex-direction: column; gap: 8px; }
@@ -326,8 +336,8 @@
   .menu { gap: 6px; }
   .title-band { width: min(470px, 100%); padding-left: calc(var(--pl) + 18px); padding-right: 48px; }
   .wordmark { font-size: 42px; line-height: .9; } .wordmark span { display: inline; } .wm-b { margin-left: 0; }
-  .tag { margin-bottom: 10px; } .wake { margin: 10px 0 12px; } .pitch { margin-bottom: 14px !important; }
-  .scr-title .menu { display: grid; grid-template-columns: 1fr 1fr; } .scr-title .menu .primary { grid-column: 1 / 3; }
+  .tag { margin-bottom: 10px; } .wake { margin: 10px 0 12px; } .pitch, .left-note { margin-bottom: 14px !important; }
+  .scr-title .menu { display: grid; grid-template-columns: 1fr 1fr; } .scr-title .menu .primary { grid-column: 1 / 3; } .scr-title.has-left .menu .primary { grid-column: auto; }
   .panel > .menu.row { bottom: -18px; margin-bottom: -18px; padding: 8px 0 18px; }
   .touch-pic { max-width: 240px; } .legend { gap: 3px; } .basics { gap: 7px; }
   .how-grid { gap: 14px; margin-bottom: 12px; } .krow { gap: 10px; } .kset { min-width: 150px; } .key { height: 32px; min-width: 32px; }
@@ -340,9 +350,10 @@
 /* very short screens (a small phone on its side with the browser's bars showing): the title fits, and the cash sits beside the
    minimap so that nothing reaches the thumb stick */
 @media (max-height: 380px) { .sw-is-touch { --map: 94px; } }
-@media (max-width: 760px) { .sw-hud.touch .hc-tc { right: calc(var(--pr) + 250px); } .sw-hud.touch .hc-bc { right: calc(var(--pr) + 212px); } }      /* small phones: clear of the heat meter and the pedals */
+@media (max-width: 760px) { .sw-hud.touch .hc-tc { right: calc(var(--pr) + 250px); } .sw-hud.touch .hc-bc { right: calc(var(--pr) + 212px); }
+  .sw-hud.touch .sw-hint, .sw-hud.touch .sw-subs { flex-direction: column; align-items: flex-start; gap: 5px; padding: 7px 12px 8px; font-size: var(--fs); } .sw-hud.touch .sw-district { flex-direction: column; align-items: center; gap: 0; padding: 5px 12px 6px; text-align: center; } }      /* small phones: clear of the heat meter and the pedals */
 @media (max-height: 350px) {
-  .pitch { display: none; } .tag { margin-bottom: 6px; } .wake { margin: 8px 0 10px; }
+  .pitch { display: none; } .has-left .tag, .has-left .wake { display: none; } .tag { margin-bottom: 6px; } .wake { margin: 8px 0 10px; }
   .title-band { overflow-y: auto; align-items: safe center; }
   .sw-is-touch { --map: 78px; }
   .sw-hud.touch .hc-tl { flex-direction: row; flex-wrap: wrap; align-items: flex-end; } .sw-hud.touch .sw-obj { flex: 0 0 100%; }
@@ -380,3 +391,14 @@
 html.sw-calm .sw-heat .chev.on { animation: none !important; }
 html.sw-calm .sw-heat[data-state="search"] .chev.on { fill-opacity: .35; }
 html.sw-calm .sw-flash, html.sw-calm .sw-vig { display: none; }
+/* on a phone the name of the district stands to the left of the middle, so it does not cover the landmark at the end of the street */
+.sw-hud.touch .sw-district { align-self: flex-start; flex-direction: column; align-items: flex-start; gap: 0; padding: 5px 14px 6px; text-align: left; }
+/* ---- the list beside the big map (js/finds.js): suitcases, jumps, landmarks */
+.map-panel.with-finds { display: grid; grid-template-columns: auto minmax(0, 200px); column-gap: 18px; }
+.with-finds .map-head, .with-finds .map-key { grid-column: 1 / 3; }
+.with-finds .big-c { width: min(calc(100vh - 150px), calc(100vw - 300px)); height: min(calc(100vh - 150px), calc(100vw - 300px)); }
+.map-finds h3 { margin: 0 0 6px; font: 400 15px/1.2 var(--f-head); } .map-finds .mf + h3 { margin-top: 16px; }
+.mf { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-weight: 600; } .mf span { flex: 1; min-width: 0; } .mf b { white-space: nowrap; } .mf.done b { color: var(--sw-ok); }
+.mf i { flex: none; width: 13px; height: 13px; background: var(--sw-carE); } .mf-case { clip-path: polygon(0 30%, 30% 30%, 30% 0, 70% 0, 70% 30%, 100% 30%, 100% 100%, 0 100%); } .mf-jump { clip-path: polygon(0 100%, 100% 100%, 100% 10%); } .mf i.mf-mark { background: var(--sw-carA); clip-path: polygon(15% 100%, 85% 100%, 68% 25%, 50% 0, 32% 25%); }
+@media (max-height: 560px) { .with-finds .big-c { width: min(calc(100vh - 80px), calc(100vw - 300px)); height: min(calc(100vh - 80px), calc(100vw - 300px)); } .map-finds .mf + h3 { margin-top: 10px; } .mf { padding: 1px 0; } }
+@media (max-aspect-ratio: 1/1) { .map-panel.with-finds { grid-template-columns: auto; } .with-finds .map-head, .with-finds .map-key { grid-column: 1; } .with-finds .big-c { width: min(calc(100vh - 420px), calc(100vw - 80px)); height: min(calc(100vh - 420px), calc(100vw - 80px)); } .map-finds { margin-top: 10px; } }

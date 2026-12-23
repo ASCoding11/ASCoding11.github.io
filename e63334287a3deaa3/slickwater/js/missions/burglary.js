@@ -19,7 +19,7 @@
   function burglary(o) {
     const site = S[o.site];
     SW.missions.register({
-      id: o.id, no: o.no, title: o.title, giver: 'Odell', start: o.site, requires: o.requires, reward: o.reward, brief: o.brief,
+      id: o.id, no: o.no, title: o.title, giver: 'Odell', start: o.site, requires: o.requires, reward: o.reward, again: o.again, unseen: o.unseen, medals: o.medals, brief: o.brief,
       setup(ctx) {
         const s = ctx.state; s.taken = false; s.seen = false;
         s.thing = ctx.thing(o.thing, o.at.x, o.y, o.at.z);
@@ -64,7 +64,7 @@
 
   // ---- 5. The Golden Gull
   burglary({
-    id: 'golden-gull', no: 5, title: 'The Golden Gull', site: 'lookout', requires: 'slow-tail', reward: 700, thing: 'gull', y: 1.0, at: S.lookout.gull, guard: 'guard', from: [3, 2], secs: T.lift, unseen: T.unseen,
+    id: 'golden-gull', no: 5, title: 'The Golden Gull', site: 'lookout', requires: 'slow-tail', reward: 700, medals: [215, 235, 270], again: 200, thing: 'gull', y: 1.0, at: S.lookout.gull, guard: 'guard', from: [3, 2], secs: T.lift, unseen: T.unseen,
     brief: 'My gull is in the court of that villa, on a stand, showing off. Fetch it back. On foot, and quietly.',
     tip: 'One guard walks the front garden, one walks round the house. The back wall has a gap, on the next street. Stay out of their light.',
     take: 'Take the golden gull from the court', taking: 'Lifting the gull: hold still',
@@ -74,7 +74,7 @@
 
   // ---- 8. Evidence
   burglary({
-    id: 'evidence', no: 8, title: 'Evidence', site: 'depot', requires: ['golden-gull', 'keep-it-running'], reward: 1000, thing: 'ledger', y: 0.95, at: S.depot.ledger, guard: 'patrol', from: [0, 2, 0], secs: T.cage, unseen: T.unseen2,
+    id: 'evidence', no: 8, title: 'Evidence', site: 'depot', requires: ['golden-gull', 'keep-it-running'], reward: 1000, medals: [205, 225, 275], again: 175, thing: 'ledger', y: 0.95, at: S.depot.ledger, guard: 'patrol', from: [0, 2, 0], secs: T.cage, unseen: T.unseen2,
     brief: 'The Patrol has my ledger in the yard behind their depot. Every name is in it, and one of them is yours.',
     tip: 'There is a side gate in the west wall. Old lock. Three of them walk the yard, and the cage is at the back.',
     gate: 'Pick the lock on the side gate', take: 'Take the ledger from the evidence cage', taking: 'Opening the cage: hold still',

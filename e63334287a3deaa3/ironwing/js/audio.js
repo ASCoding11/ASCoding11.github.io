@@ -31,7 +31,7 @@
     // warning tone (stall horn)
     const wo = ctx.createOscillator(); wo.type = 'square'; wo.frequency.value = 560; const wgn = ctx.createGain(); wgn.gain.value = 0; wo.connect(wgn); wgn.connect(comp); wo.start();
     warn = { g: wgn };
-    A.ok = true;
+    A.ok = true; A.ctx = ctx; A.master = master;      // (the music plays into the master as well: music.js)
   }
   ['pointerdown', 'keydown', 'touchstart'].forEach(k => addEventListener(k, () => { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); }, { capture: true }));
   A.setVolume = v => { if (master && !muted) master.gain.value = v; };
@@ -122,5 +122,6 @@
     if (!rainN) { if (k < 0.01) return; const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2600; const g = ctx.createGain(); g.gain.value = 0; s.connect(f); f.connect(g); g.connect(sfx); s.start(); rainN = g; }
     rainN.gain.setTargetAtTime(IW.playing && IW.playing() ? k * 0.1 : 0, ctx.currentTime, 0.3);
   };
+  A.bell = function () { if (!ctx) return; const t = ctx.currentTime; for (const d of [0, 0.34]) { tone(sfx, t + d, 1.1, 1244, 1240, 'triangle', 0.09); tone(sfx, t + d, 0.5, 2960, 2950, 'sine', 0.025); } };      // the ship's bell, twice: a new best
   A.click = function () { if (!ctx) return; tone(sfx, ctx.currentTime, 0.03, 900, 700, 'square', 0.05); };
 })();

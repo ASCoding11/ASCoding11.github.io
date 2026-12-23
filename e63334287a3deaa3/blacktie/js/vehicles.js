@@ -5,7 +5,7 @@
  *   right button, as on foot). Guards hit at speed go flying; bystanders are shoved clear and never hurt.
  * Every make and model is invented (Lucciola city car, Brezza Spider, Marea launch); no real cars, badges or brands.
  *
- * Model: made in code (a body lofted through cross-sections, see loftBody; lathe wheels, lamps), front toward +Z.
+ * Model: made in code, front toward +Z (RP.Cars: cars.js for the three cars, craft.js for the launch).
  * Handling: an arcade bicycle model: speed along the heading, steering lock that shrinks with speed, a slip angle that
  * opens when cornering force passes the tyres' grip or the handbrake is on (the tail steps out, speed scrubs off).
  * The body follows the ground under its four wheels (pitch and roll), falls when the ground drops away, and is moved
@@ -25,258 +25,7 @@
     boat:   { name: 'Marea launch', len: 6.4, wid: 2.1, h: 1.1, top: 19, accel: 5.5, brake: 5, grip: 0.6, water: true, seat: [0.4, 0.66, -0.62], doorZ: -0.6, cols: ['#6b4026'] }
   };
 
-  // ------------------------------------------------------------------ models
-  var MAT = null;
-  function mats() {
-    if (MAT) return MAT;
-    var std = function (hex, r, m, o) { return new T.MeshStandardMaterial(Object.assign({ color: RP.col(hex), roughness: r, metalness: m || 0 }, o || {})); };
-    MAT = { tyre: std('#141414', 0.9), rim: std('#b9bdc2', 0.3, 0.9), dark: std('#1a1a1c', 0.7, 0.1), chrome: std('#d5d8dc', 0.15, 1), seat: std('#5b3a26', 0.75),
-      glass: new T.MeshPhysicalMaterial({ color: RP.col('#1c2a30'), roughness: 0.05, metalness: 0, transparent: true, opacity: 0.55, envMapIntensity: 1.5 }),
-      head: std('#fff6dc', 0.2, 0, { emissive: RP.col('#fff1c8'), emissiveIntensity: 0.6 }), tail: std('#8a1010', 0.3, 0, { emissive: RP.col('#c01a1a'), emissiveIntensity: 0.5 }),
-      wood: std('#7a4a2a', 0.35), deck: std('#c9a26b', 0.5), hull: std('#f1ede3', 0.35),
-      well: std('#0c0c0d', 0.95, 0, { side: T.DoubleSide }), grille: std('#101113', 0.55, 0.5) };
-    MAT.glass.userData.farCol = RP.col('#26343c');
-    return MAT;
-  }
-  function paint(hex) { return new T.MeshPhysicalMaterial({ color: RP.col(hex), roughness: 0.55, metalness: 0.1, clearcoat: 0.5, clearcoatRoughness: 0.2, envMapIntensity: 0.6 }); }
-  // side profile [z, y] extruded across the width (rounded edges), centred on x = 0
-  function prof(pts, width, bevel, lo) {   // lo: fewer segments (for small static props)
-    var sh = new T.Shape(); sh.moveTo(pts[0][0], pts[0][1]);
-    for (var i = 1; i < pts.length; i++) { var p = pts[i]; if (p.length === 4) sh.quadraticCurveTo(p[0], p[1], p[2], p[3]); else sh.lineTo(p[0], p[1]); }
-    var b = bevel == null ? 0.06 : bevel;
-    var g = new T.ExtrudeGeometry(sh, { depth: Math.max(0.01, width - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: lo ? 1 : 3, curveSegments: lo ? 3 : 10 });
-    g.rotateY(-Math.PI / 2); g.translate((width - 2 * b) / 2, 0, 0); return g;
-  }
-  function mesh(geo, mat, x, y, z) { var m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); m.castShadow = true; return m; }
-  function wheel(R, wdt) {
-    var g = new T.Group(), M0 = mats();
-    var tyre = new T.Mesh(new T.CylinderGeometry(R, R, wdt, 20), M0.tyre); tyre.rotation.z = Math.PI / 2; tyre.castShadow = true; g.add(tyre);
-    var rim = new T.Mesh(new T.CylinderGeometry(R * 0.64, R * 0.64, wdt * 1.03, 16), M0.rim); rim.rotation.z = Math.PI / 2; g.add(rim);
-    var hub = new T.Mesh(new T.CylinderGeometry(R * 0.2, R * 0.2, wdt * 1.1, 10), M0.dark); hub.rotation.z = Math.PI / 2; g.add(hub);
-    for (var i = 0; i < 5; i++) { var sp = new T.Mesh(new T.BoxGeometry(wdt * 1.06, R * 0.52, R * 0.1), M0.dark); sp.rotation.x = i / 5 * Math.PI * 2; sp.position.set(0, Math.cos(i / 5 * Math.PI * 2) * R * 0.36, Math.sin(i / 5 * Math.PI * 2) * R * 0.36); g.add(sp); }
-    return g;
-  }
-  // ------------------------------------------------------------------ lofted car bodies
-  // A car body is one smooth surface lofted through cross-sections along its length (front toward +Z):
-  //   plan:  the half-width at each station follows a superellipse, so the corners are rounded seen from above;
-  //   side:  `top` is the silhouette (bumper, bonnet, windscreen, roof, rear window, boot) and `belt` the waistline
-  //          where the glass starts; the sill rises over each wheel, which cuts real arches into the side;
-  //   section: a tucked sill, a flank that bulges a little, a shoulder at the waist, and a cabin that leans in toward
-  //          the roof (tumblehome).
-  // Faces are then sorted into paint, glass (windscreen, side and rear windows, leaving the pillars painted), dark
-  // underside, or nothing (an open car's cockpit). Nose and tail are raked back above bumper height.
-  var BODY = {
-    city: { p: 7, tumble: 0.24, rakeF: 0.22, rakeR: 0.1, bPillar: -0.32, cockpit: null,
-      top: [[-1.725, 0.5], [-1.7, 0.92], [-1.66, 1.2], [-1.56, 1.35], [-1.38, 1.41], [-0.4, 1.42], [0.04, 1.4], [0.18, 1.35], [0.74, 0.93], [1.2, 0.87], [1.52, 0.8], [1.68, 0.67], [1.725, 0.48]],
-      belt: [[-1.725, 0.86], [0.74, 0.9], [1.725, 0.9]] },
-    spider: { p: 6, tumble: 0, rakeF: 0.3, rakeR: 0.18, bPillar: null, cockpit: [-0.98, 0.32],
-      top: [[-2.075, 0.42], [-2.04, 0.6], [-1.92, 0.72], [-1.5, 0.78], [-0.98, 0.79], [0.4, 0.77], [1.2, 0.71], [1.78, 0.63], [2.0, 0.54], [2.075, 0.38]],
-      belt: [[-2.075, 2], [2.075, 2]] },
-    berlina: { p: 7, tumble: 0.2, rakeF: 0.2, rakeR: 0.14, bPillar: -0.12, cockpit: null,
-      top: [[-2.2, 0.55], [-2.17, 0.8], [-2.08, 0.9], [-1.7, 0.94], [-1.28, 0.96], [-1.06, 1.04], [-0.76, 1.36], [-0.5, 1.43], [0.3, 1.44], [0.48, 1.41], [0.64, 1.33], [1.14, 0.96], [1.6, 0.91], [2.0, 0.84], [2.15, 0.71], [2.2, 0.52]],
-      belt: [[-2.2, 0.93], [1.14, 0.96], [2.2, 0.96]] }
-  };
-  function sstep(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
-  function lerpPts(pts, z) {
-    if (z <= pts[0][0]) return pts[0][1];
-    for (var i = 1; i < pts.length; i++) if (z <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (z - a[0]) / (b[0] - a[0]); }
-    return pts[pts.length - 1][1];
-  }
-  function bodyKit(ty, bd) {
-    var L = ty.len, hl = L / 2, hw = ty.wid / 2, R = ty.wheelR, Ra = R + 0.08, b0 = 0.17, axles = [ty.wb / 2, -ty.wb / 2];
-    var K = {
-      hw: hw, hl: hl, p: bd.p,
-      plan: function (z) { var t = Math.min(1, Math.abs(z) / hl); return Math.pow(Math.max(0, 1 - Math.pow(t, bd.p)), 1 / bd.p); },
-      top: function (z) { return lerpPts(bd.top, z); },
-      belt: function (z) { return Math.min(lerpPts(bd.top, z), lerpPts(bd.belt, z)); },
-      sill: function (z) {
-        var y = b0;
-        axles.forEach(function (za) { var d = Math.abs(z - za); if (d < Ra) y = Math.max(y, R + Math.sqrt(Ra * Ra - d * d) * 0.96); });
-        return y;
-      },
-      // nose and tail lean back above bumper height
-      rake: function (z, y) {
-        var zs = hl - 0.62, k;
-        if (z > zs) { k = 1 - bd.rakeF * sstep(0.42, 0.95, y); return zs + (z - zs) * k; }
-        if (z < -zs) { k = 1 - bd.rakeR * sstep(0.5, 1.1, y); return -zs + (z + zs) * k; }
-        return z;
-      }
-    };
-    // half cross-section at station z: [x, y] from the bottom middle round to the top middle (13 points)
-    K.section = function (z) {
-      var pl = K.plan(z), w = hw * pl, top = K.top(z), belt = K.belt(z), yb = Math.min(K.sill(z), belt - 0.02), cab = Math.max(0, top - belt);
-      var bulge = 0.028 * pl, crown = 0.035 * pl, wt = Math.max(0, w - 0.05 - bd.tumble * cab), rr = Math.min(0.07, 0.02 + cab * 0.12);
-      var pts = [[0, yb], [w * 0.86, yb], [w - 0.035 * pl, yb + 0.045], [w, yb + 0.13], [w + bulge, (yb + belt) / 2], [w + bulge * 0.4, belt - 0.07], [w - 0.02 * pl, belt],
-        [M.lerp(w - 0.03 * pl, wt, 0.33), belt + cab * 0.33], [M.lerp(w - 0.03 * pl, wt, 0.66), belt + cab * 0.66], [wt, belt + Math.max(0, cab - rr)],
-        [Math.max(0, wt - rr * 0.7), belt + Math.max(0, cab - rr * 0.25)], [wt * 0.5, top + crown], [0, top + crown]];
-      for (var i = 1; i < pts.length; i++) { if (pts[i][1] < pts[i - 1][1]) pts[i][1] = pts[i - 1][1]; if (i <= 6 && pts[i][1] > belt) pts[i][1] = belt; }
-      return pts;
-    };
-    // where along the body the plan's edge is at height y, for lamps and trim on the nose and tail: z for a given x
-    K.endZ = function (x, front, y) {
-      var t = Math.min(0.999, Math.abs(x) / hw), z = hl * Math.pow(1 - Math.pow(t, bd.p), 1 / bd.p);
-      return K.rake(front ? z : -z, y);
-    };
-    return K;
-  }
-  // stations along the body: close together at the rounded ends and over the arches
-  function stations(K, ty) {
-    var zs = [], n = 40, Ra = ty.wheelR + 0.08;
-    for (var i = 0; i <= n; i++) zs.push(-K.hl * Math.cos(Math.PI * i / n));
-    [ty.wb / 2, -ty.wb / 2].forEach(function (za) { for (var d = -Ra - 0.04; d <= Ra + 0.04; d += 0.07) zs.push(za + d); });
-    zs.sort(function (a, b) { return a - b; });
-    return zs.filter(function (z, i) { return i === 0 || z - zs[i - 1] > 0.018; });
-  }
-  function loftBody(ty, bd) {
-    var K = bodyKit(ty, bd), zs = stations(K, ty), NS = 13, RING = 2 * NS - 2;
-    var pos = [], info = [];
-    zs.forEach(function (z) {
-      var h = K.section(z), ring = [];
-      for (var i = 0; i < NS; i++) ring.push([h[i][0], h[i][1], i]);
-      for (i = NS - 2; i >= 1; i--) ring.push([-h[i][0], h[i][1], i]);
-      ring.forEach(function (q) { pos.push(q[0], q[1], K.rake(z, q[1])); info.push(z, q[2]); });
-    });
-    var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
-    var all = []; for (var s = 0; s < zs.length - 1; s++) for (var r = 0; r < RING; r++) {
-      var a = s * RING + r, b = s * RING + (r + 1) % RING, c = (s + 1) * RING + r, d = (s + 1) * RING + (r + 1) % RING;
-      all.push(a, b, c, b, d, c);
-    }
-    geo.setIndex(all); geo.computeVertexNormals();
-    // sort the quads
-    var P = geo.attributes.position, lists = { paint: [], glass: [], dark: [] }, e1 = new T.Vector3(), e2 = new T.Vector3(), nn = new T.Vector3(), va = new T.Vector3(), vb = new T.Vector3();
-    for (var q = 0; q < all.length; q += 6) {
-      // corners: i0 (station s, ring r), i1 (s, r+1), i2 (s+1, r), i3 (s+1, r+1); outward normal from the diagonals
-      var i0 = all[q], i1 = all[q + 1], i2 = all[q + 2], i3 = all[q + 4];
-      e1.subVectors(vb.fromBufferAttribute(P, i1), va.fromBufferAttribute(P, i2)); e2.subVectors(vb.fromBufferAttribute(P, i3), va.fromBufferAttribute(P, i0));
-      nn.crossVectors(e1, e2);
-      if (nn.lengthSq() < 1e-12) continue;
-      nn.normalize();
-      var z = (info[i0 * 2] + info[i2 * 2]) / 2, row = Math.max(info[i0 * 2 + 1], info[i1 * 2 + 1]), rowLo = Math.min(info[i0 * 2 + 1], info[i1 * 2 + 1]);
-      var cx = (P.getX(i0) + P.getX(i1) + P.getX(i2) + P.getX(i3)) / 4, cy = (P.getY(i0) + P.getY(i1) + P.getY(i2) + P.getY(i3)) / 4;
-      var belt = K.belt(z), top = K.top(z), cab = top - belt, sec = K.section(z), wt = sec[9][0];
-      var which = 'paint';
-      if (nn.y < -0.55 || rowLo === 0 && row <= 1) which = 'dark';
-      else if (bd.cockpit && z > bd.cockpit[0] && z < bd.cockpit[1] && rowLo >= 10 && Math.abs(cx) < sec[6][0] - 0.12) which = null;
-      else if (cab > 0.2 && rowLo >= 6 && row <= 10) {
-        // side windows: between the pillars, clear of the waist and the roof rail
-        var cabB = K.top(z - 0.11) - K.belt(z - 0.11), cabF = K.top(z + 0.11) - K.belt(z + 0.11);
-        var side = Math.abs(nn.x) > 0.42 && rowLo >= 6 && row <= 9 && cabB > 0.3 && cabF > 0.3 && !(bd.bPillar != null && Math.abs(z - bd.bPillar) < 0.06);
-        if (side && cy > belt + 0.035 && cy < top - 0.05) which = 'glass';
-      }
-      if (which === 'paint' && cab > 0.12 && rowLo >= 10 && cy > belt + 0.04 && Math.abs(cx) < wt - 0.06) {
-        if (nn.z > 0.38 || nn.z < -0.38) which = 'glass';        // windscreen and rear window, inside their pillars
-      }
-      if (which) lists[which].push(all[q], all[q + 1], all[q + 2], all[q + 3], all[q + 4], all[q + 5]);
-    }
-    var out = {};
-    Object.keys(lists).forEach(function (k) { if (!lists[k].length) return; var g = geo.clone(); g.setIndex(lists[k]); out[k] = g; });
-    out.K = K;
-    return out;
-  }
-  // a band of trim that follows the plan of the nose or tail (bumpers, grille, lamps): x from x0 to x1 (|x| as a
-  // fraction of the half-width; negative x0 mirrors across the middle), y0..y1, standing `off` proud of the body
-  function endBand(K, front, x0, x1, y0, y1, off, bulge) {
-    var n = 16, pos = [], idx = [], rows = [y0, (y0 + y1) / 2, y1], cap = Math.pow(1 - Math.pow(0.88, K.p), 1 / K.p);
-    x0 = Math.max(-cap, Math.min(cap, x0)); x1 = Math.max(-cap, Math.min(cap, x1));
-    for (var i = 0; i <= n; i++) {
-      var f = x0 + (x1 - x0) * i / n, x = f * K.hw;
-      rows.forEach(function (y, j) {
-        var z = K.endZ(x, front, y), o = off + (j === 1 ? bulge : 0);
-        // push outward along the plan normal (approximated from the neighbouring point)
-        var z2 = K.endZ(x + 0.01, front, y), tz = z2 - z, l = Math.hypot(0.01, tz), nx = -tz / l, nz = 0.01 / l;
-        if (nz * (front ? 1 : -1) < 0) { nx = -nx; nz = -nz; }
-        pos.push(x + nx * o, y, z + nz * o);
-      });
-    }
-    for (i = 0; i < n; i++) for (var j = 0; j < 2; j++) {
-      var a = i * 3 + j, b = a + 1, c = a + 3, d = c + 1;
-      if (front) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c);
-    }
-    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-    return g;
-  }
-  function buildCar(ty, hex) {
-    var g = new T.Group(), M0 = mats(), P = paint(hex), L = ty.len, hw = ty.wid / 2, R = ty.wheelR, f = L / 2, r = -L / 2, H = ty.h, b0 = 0.17;
-    var yb = ty.open ? 0.72 : 0.88, type = ty.open ? 'spider' : ty.wb > 2.6 ? 'berlina' : 'city', bd = BODY[type];
-    var body = loftBody(ty, bd), K = body.K;
-    P.side = T.DoubleSide;    // the inside of the pillars and roof, seen through the far window
-    g.add(mesh(body.paint, P));
-    if (body.glass) g.add(mesh(body.glass, M0.glass));
-    if (body.dark) g.add(mesh(body.dark, M0.dark));
-    // wheel wells (dark liners over each tyre) and the cabin tub that hides the hollow body behind the glass
-    [ty.wb / 2, -ty.wb / 2].forEach(function (za) {
-      var wl = new T.Mesh(new T.CylinderGeometry(R + 0.07, R + 0.07, ty.wid - 0.08, 14, 1, true, 0, Math.PI), M0.well);
-      wl.rotation.z = Math.PI / 2; wl.position.set(0, R, za); g.add(wl);
-    });
-    var cz0 = ty.open ? bd.cockpit[0] : r + 0.5, cz1 = ty.open ? bd.cockpit[1] + 0.1 : ty.wb / 2 - 0.15;
-    g.add(mesh(new T.BoxGeometry(ty.wid - 0.22, yb - b0 - 0.2, cz1 - cz0), M0.dark, 0, (yb + b0 + 0.05) / 2, (cz0 + cz1) / 2));
-    // seats: two buckets in front, a bench behind in the closed cars
-    [-1, 1].forEach(function (s) {
-      var bh = ty.open ? 0.72 : 0.92;
-      g.add(mesh(prof([[-0.5, 0], [-0.47, bh], [-0.33, bh + 0.02], [-0.34, 0.13], [0.14, 0.15], [0.16, 0]], 0.46, 0.05), M0.seat, s * 0.38, ty.seat[1] - 0.2, ty.seat[2]));
-    });
-    if (!ty.open) {
-      // the rear bench's back, kept under the roof line where the rear window slopes down
-      var zb = ty.seat[2] - 0.78, bt = Math.min(K.top(zb) - 0.16, K.belt(zb) + 0.32), by0 = ty.seat[1] - 0.15;
-      g.add(mesh(new T.BoxGeometry(ty.wid - 0.36, bt - by0, 0.14), M0.seat, 0, (bt + by0) / 2, zb));
-      g.add(mesh(new T.BoxGeometry(ty.wid - 0.36, 0.12, 0.45), M0.seat, 0, by0 + 0.06, zb + 0.28));
-    }
-    // dashboard under the windscreen
-    var zd = ty.open ? 0.3 : (type === 'city' ? 0.62 : 0.98);
-    g.add(mesh(new T.BoxGeometry(ty.wid - 0.3, 0.14, 0.34), M0.dark, 0, yb - 0.02, zd));
-    if (ty.open) {
-      var ws = prof([[0.33, yb - 0.02], [0.4, yb - 0.02], [0.08, H], [0.03, H]], ty.wid - 0.34, 0.012); g.add(mesh(ws, M0.glass));
-      g.add(mesh(new T.BoxGeometry(ty.wid - 0.36, 0.03, 0.045), M0.chrome, 0, H, 0.055));
-      [-1, 1].forEach(function (s) { g.add(mesh(new T.CylinderGeometry(0.06, 0.08, 0.26, 10), P, s * 0.38, yb + 0.1, -0.98)); });   // roll hoops
-    }
-    // steering wheel (for the hands)
-    var sw = new T.Mesh(new T.TorusGeometry(0.17, 0.016, 6, 16), M0.dark); sw.position.set(ty.seat[0], yb - (ty.open ? 0.02 : 0.1), ty.seat[2] + 0.44); sw.rotation.x = -0.45; g.add(sw); g.userData.wheel = sw;
-    // nose: grille, headlamps in chrome rims, a bumper band; tail: wrap-round lamps, bumper, number plates, exhaust
-    var bump = ty.open ? M0.chrome : M0.dark, lampY = ty.open ? 0.52 : type === 'city' ? 0.6 : 0.66;
-    g.add(mesh(endBand(K, true, -0.36, 0.36, lampY - 0.17, lampY - 0.04, 0.004, 0.006), M0.grille));
-    g.add(mesh(endBand(K, true, -0.97, 0.97, b0 + 0.07, b0 + 0.2, 0.012, 0.022), bump));
-    g.add(mesh(endBand(K, false, -0.97, 0.97, b0 + 0.08, b0 + 0.22, 0.012, 0.022), bump));
-    [-1, 1].forEach(function (s) {
-      var lx = s * (hw - 0.27), lz = K.endZ(lx, true, lampY);
-      g.add(mesh(new T.SphereGeometry(0.1, 14, 8).scale(1, 0.8, 0.45), M0.head, lx, lampY, lz - 0.03));
-      g.add(mesh(new T.TorusGeometry(0.098, 0.012, 6, 18), M0.chrome, lx, lampY, lz - 0.005));
-      var tl = s > 0 ? [0.5, 0.995] : [-0.995, -0.5];
-      g.add(mesh(endBand(K, false, tl[0], tl[1], lampY - 0.05, lampY + 0.07, 0.006, 0.004), M0.tail));
-      g.add(mesh(new T.BoxGeometry(0.1, 0.06, 0.12), ty.open ? M0.chrome : M0.dark, s * (hw + 0.05), yb + 0.07, ty.open ? 0.42 : (type === 'city' ? 0.62 : 0.92)));   // mirrors
-      g.add(mesh(new T.BoxGeometry(0.06, 0.03, 0.04), M0.dark, s * (hw - 0.04), yb + 0.06, ty.open ? 0.42 : (type === 'city' ? 0.66 : 0.96)));     // mirror arms
-      g.add(mesh(new T.BoxGeometry(0.03, 0.022, 0.11), M0.chrome, s * (hw + 0.026), yb - 0.1, ty.seat[2] - 0.18));   // door handle
-    });
-    g.add(mesh(new T.BoxGeometry(0.34, 0.09, 0.012), M0.hull, 0, b0 + 0.3, K.endZ(0, false, b0 + 0.3) - 0.008));
-    g.add(mesh(new T.BoxGeometry(0.3, 0.08, 0.012), M0.hull, 0, b0 + 0.14, K.endZ(0, true, b0 + 0.14) + 0.026));
-    g.add(mesh(new T.CylinderGeometry(0.025, 0.025, 0.14, 8).rotateX(Math.PI / 2), M0.chrome, -hw + 0.32, b0 + 0.04, K.endZ(-hw + 0.32, false, b0) + 0.02));
-    // wheels (children so they can spin and steer), set just inside the arches
-    g.userData.wheels = [];
-    [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(function (k) {
-      var wl = wheel(R, 0.2), piv = new T.Group(); piv.position.set(k[0] * (hw - 0.115), R, k[1] * ty.wb / 2); piv.add(wl); g.add(piv);
-      g.userData.wheels.push({ piv: piv, spin: wl, front: k[1] > 0 });
-    });
-    return g;
-  }
-  function buildBoat(ty, hex) {
-    var g = new T.Group(), M0 = mats(), L = ty.len, f = L / 2, r = -L / 2;
-    // hull: a pointed plan extruded upward, sides flared by scaling the top
-    var sh = new T.Shape(); sh.moveTo(-1.0, r); sh.lineTo(1.0, r); sh.quadraticCurveTo(1.08, 0.6, 0.0, f); sh.quadraticCurveTo(-1.08, 0.6, -1.0, r);
-    var hull = new T.ExtrudeGeometry(sh, { depth: 0.75, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 2, curveSegments: 14 });
-    hull.rotateX(-Math.PI / 2); hull.scale(1, 1, -1);   // plan in x-z, extruded up y
-    var pos = hull.attributes.position; for (var i = 0; i < pos.count; i++) { var y = pos.getY(i), k = 0.72 + 0.28 * M.clamp(y / 0.75, 0, 1); pos.setX(i, pos.getX(i) * k); }
-    hull.translate(0, -0.3, 0); hull.computeVertexNormals();
-    g.add(mesh(hull, M0.wood));
-    var deck = new T.Mesh(new T.ShapeGeometry(sh, 14), M0.deck); deck.rotation.x = -Math.PI / 2; deck.scale.set(0.97, -0.97, 1); deck.position.y = 0.46; g.add(deck);
-    g.add(mesh(new T.BoxGeometry(1.5, 0.3, 2.2), M0.dark, 0, 0.36, -0.9));                       // cockpit well
-    var ws = prof([[0.55, 0.47], [0.62, 0.47], [0.2, 0.92], [0.14, 0.92]], 1.5, 0.01); g.add(mesh(ws, M0.glass));
-    [-1, 1].forEach(function (s) { g.add(mesh(prof([[-0.95, 0.2], [-0.9, 0.8], [-0.78, 0.8], [-0.7, 0.36], [-0.3, 0.32], [-0.3, 0.2]], 0.5, 0.04), M0.hull, s * 0.4, 0, 0)); });
-    g.add(mesh(new T.BoxGeometry(1.7, 0.5, 0.9), M0.wood, 0, 0.3, r + 0.6));                      // engine cover
-    var sw = new T.Mesh(new T.TorusGeometry(0.17, 0.016, 6, 16), M0.chrome); sw.position.set(ty.seat[0], 0.72, ty.seat[2] + 0.5); sw.rotation.x = -0.5; g.add(sw); g.userData.wheel = sw;
-    g.add(mesh(new T.CylinderGeometry(0.012, 0.012, 0.7, 6), M0.chrome, 0, 0.82, f - 0.5));
-    g.userData.wheels = [];
-    return g;
-  }
-
+  // ------------------------------------------------------------------ models (their shapes: cars.js, craft.js)
   // merge a group's direct mesh children by material (one draw call per material); `skip` meshes stay as they are
   function mergeChildren(g, skip) {
     var by = new Map(), drop = [];
@@ -300,39 +49,16 @@
   V.mergeChildren = mergeChildren;
 
   // ------------------------------------------------------------------ spawn
-  // the model alone (a THREE.Group, nose toward +z), for the map kit's parked cars; prof and mats for its other props
-  V.model = function (type, hex) { var ty = V.TYPES[type]; return ty.water ? buildBoat(ty, hex || ty.cols[0]) : buildCar(ty, hex || ty.cols[0]); };
-  V.prof = prof; V.mats = mats;
-  // Each kind and colour of vehicle is built once and kept; every car on the road is a copy that shares its shapes
-  // and materials. Building one took 7-12 ms on a fast machine (a hitch every time traffic or a chaser appeared) and
-  // left its buffers behind when it went.
-  var PROTO = {};
-  function modelCopy(type, ty, hex) {
-    var key = type + '|' + hex, pr = PROTO[key];
-    if (!pr) {
-      var g = ty.water ? buildBoat(ty, hex) : buildCar(ty, hex);
-      // the fixed parts become one mesh per material; each wheel becomes two (rubber and metal); the steering wheel stays
-      mergeChildren(g, g.userData.wheel ? [g.userData.wheel] : []);
-      g.userData.wheels.forEach(function (w) { mergeChildren(w.spin); });
-      // the far car: the whole thing as one mesh (wheels and all), shown past FAR_D and hidden past the draw range
-      g.userData.far = RP.farMesh(g); g.add(g.userData.far);
-      pr = PROTO[key] = { g: g, wheel: g.children.indexOf(g.userData.wheel), far: g.children.indexOf(g.userData.far),
-        wheels: g.userData.wheels.map(function (w) { return { i: g.children.indexOf(w.piv), front: w.front }; }) };
-    }
-    // (clone() copies userData through JSON, which cannot carry the parts: they are found again by position)
-    var src = pr.g, ud = src.userData; src.userData = {};
-    var c = src.clone(true); src.userData = ud;
-    c.userData.wheel = pr.wheel >= 0 ? c.children[pr.wheel] : null;
-    c.userData.wheels = pr.wheels.map(function (w) { var piv = c.children[w.i]; return { piv: piv, spin: piv.children[0], front: w.front }; });
-    c.userData.far = c.children[pr.far];
-    return c;
-  }
-  // build every road vehicle's model ahead of time (at a mission's start, behind the fade), so none is built mid-drive
-  V.prewarm = function () { for (var k in V.TYPES) { var ty = V.TYPES[k]; if (!ty.water) ty.cols.forEach(function (hex) { if (!PROTO[k + '|' + hex]) modelCopy(k, ty, hex); }); } };
+  // the model alone (a THREE.Group, nose toward +z). The shapes and paints are made once and shared by every car on the road
+  V.model = function (type, hex) { return RP.Cars.model(type, hex || V.TYPES[type].cols[0]); };
+  // with the light shape shown past FAR_D, and the one that casts the shadow
+  function modelCopy(type, hex) { var g = V.model(type, hex), far = g.userData.far = RP.Cars.far(type, hex); g.add(far); g.add(g.userData.shade = RP.Cars.shade(type)); return g; }
+  // make every road vehicle's shapes ahead of time (at a mission's start, behind the fade), so none is built mid-drive
+  V.prewarm = function () { for (var k in V.TYPES) if (!V.TYPES[k].water) V.TYPES[k].cols.forEach(modelCopy.bind(null, k)); };
   V.spawn = function (type, x, z, yaw, hex, yNear) {   // yNear: the road's height there, where a bridge or viaduct is above the land
     var ty = V.TYPES[type]; if (!ty) return null;
     hex = hex || ty.cols[Math.floor(Math.random() * ty.cols.length)];
-    var g = modelCopy(type, ty, hex);
+    var g = modelCopy(type, hex);
     var y = ty.water ? W.water : W.ground(x, z, (yNear == null ? (W.terrainH ? W.terrainH(x, z) : 0) : yNear) + 1.2).y;   // on the street, not on a roof above it
     var v = { type: type, ty: ty, g: g, pos: new T.Vector3(x, y, z), yaw: yaw || 0, v: 0, slip: 0, steer: 0, vy: 0, pitch: 0, roll: 0, air: false, driver: null, hp: 100, spinA: 0, bobT: Math.random() * 6 };
     g.position.copy(v.pos); g.rotation.set(0, v.yaw, 0, 'YXZ');
@@ -424,7 +150,7 @@
   };
   V.clear = function () {
     V.list.forEach(function (v) { if (v.g.parent) v.g.parent.remove(v.g); v.box.off = true; });
-    V.list = []; stopEngine();
+    V.list = []; stopEngine(); RP.Sea.calm();
   };
   function cellsOf(b) {
     var out = [], gx0 = Math.floor((b.x - b.r) / CELL), gx1 = Math.floor((b.x + b.r) / CELL), gz0 = Math.floor((b.z - b.r) / CELL), gz1 = Math.floor((b.z + b.r) / CELL);
@@ -493,7 +219,19 @@
   };
 
   // ------------------------------------------------------------------ driving
-  var _g = {}, _f = new T.Vector3(), _r = new T.Vector3();
+  var _w = { x: 0, z: 0 }, _g = {}, _f = new T.Vector3(), _r = new T.Vector3();
+  // Ground rising steeper than about 35 degrees is a wall to a car, and like any wall it is slid along: `at` (an axle that
+  // was at x0, z0) keeps only the part of its step that runs across the slope. Returns how squarely it was met, 0 to 1.
+  function hillside(at, x0, z0, y0, yRef) {
+    var mx = at.x - x0, mz = at.z - z0, run = Math.hypot(mx, mz); if (run < 1e-4) return 0;
+    if ((W.ground(at.x, at.z, yRef, 0.5).y - y0) / run <= 0.7) return 0;
+    var e = 0.7, gx = W.terrainH(at.x + e, at.z) - W.terrainH(at.x - e, at.z), gz = W.terrainH(at.x, at.z + e) - W.terrainH(at.x, at.z - e), gl = Math.hypot(gx, gz);
+    if (gl < 0.1) { at.x = x0; at.z = z0; return 1; }
+    gx /= gl; gz /= gl; _w.x = -gx; _w.z = -gz; var into = mx * gx + mz * gz; if (into <= 0) return 0;
+    at.x -= gx * into * 1.15; at.z -= gz * into * 1.15;
+    if ((W.ground(at.x, at.z, yRef, 0.5).y - y0) / run > 0.9) { at.x -= gx * 0.12; at.z -= gz * 0.12; if ((W.ground(at.x, at.z, yRef, 0.5).y - y0) / run > 0.9) { at.x = x0 - gx * 0.02; at.z = z0 - gz * 0.02; } }
+    return into / run;
+  }
   function drive(v, dt, thr, st, hb) {
     var ty = v.ty, top = ty.top;
     if (v.dead) { thr = 0; hb = true; }
@@ -519,26 +257,27 @@
     var head = v.yaw - v.slip, dx = Math.sin(head) * v.v * dt, dz = Math.cos(head) * v.v * dt, half = (ty.wb || ty.len * 0.6) / 2, rad = ty.wid / 2 + 0.05;
     _f.set(v.pos.x + Math.sin(v.yaw) * half, v.pos.y, v.pos.z + Math.cos(v.yaw) * half); _r.set(v.pos.x - Math.sin(v.yaw) * half, v.pos.y, v.pos.z - Math.cos(v.yaw) * half);
     var fx = _f.x + dx, fz = _f.z + dz, rx = _r.x + dx, rz = _r.z + dz;
-    v.box.off = true;
+    v.box.off = true; _w.x = _w.z = 0;
     if (ty.water) {
-      // open water only: the shore, quays and rocks stop the hull
-      var gf = W.ground(fx, fz, W.water + 0.3).y, gr = W.ground(rx, rz, W.water + 0.3).y;
-      if (gf > W.water - 0.45 || gr > W.water - 0.45) { v.v *= -0.25; v.hit = Math.abs(v.v); }
-      else { _f.x = fx; _f.z = fz; _r.x = rx; _r.z = rz; }
+      // open water only: piers, breakwaters, rocks and other boats turn the hull along themselves; the shore and shallows stop it
+      _f.y = _r.y = W.water - 0.5; var bump = null;
+      W.move(_f, dx, dz, rad, 1.3, 0.05); if (W.lastHit.box) { bump = 1; _w.x = W.lastHit.nx; _w.z = W.lastHit.nz; } W.move(_r, dx, dz, rad, 1.3, 0.05); if (W.lastHit.box) bump = 1;
+      var gf = W.ground(_f.x, _f.z, W.water + 0.3).y, gr = W.ground(_r.x, _r.z, W.water + 0.3).y;
+      if (gf > W.water - 0.45 || gr > W.water - 0.45) { _f.set(fx - dx, 0, fz - dz); _r.set(rx - dx, 0, rz - dz); _w.x = _w.z = 0; v.v *= -0.25; v.hit = Math.abs(v.v); }
+      else if (bump) { var bk = M.clamp((Math.hypot(_f.x - fx, _f.z - fz) + Math.hypot(_r.x - rx, _r.z - rz)) / Math.max(1e-3, sp * dt), 0, 1); if (bk > 0.35 && sp * bk > 3) v.hit = sp * bk * 0.7; v.v *= 1 - 0.6 * bk * bk; }
+      // the wake (sea.js), and drops thrown up at the bow
+      RP.Sea.wake(v); v.wakeT = (v.wakeT || 0) - dt;
+      if (sp > 5 && v.wakeT <= 0 && RP.G.player && RP.G.player.pos.distanceTo(v.pos) < 60) { v.wakeT = 0.03; RP.FX.spray(v, M.clamp(sp / 16, 0.3, 1)); }
     } else {
       var fy0 = W.ground(_f.x, _f.z, v.pos.y + 0.7, 0.5).y, ry0 = W.ground(_r.x, _r.z, v.pos.y + 0.7, 0.5).y;
       var ox0 = _f.x, oz0 = _f.z, ox1 = _r.x, oz1 = _r.z;
       _f.y = fy0; _r.y = ry0;   // each axle from its own ground: on a steep road the middle's height put the front one inside the hill
-      W.move(_f, dx, dz, rad, 1.2, 0.32); var hitBox = W.lastHit.box; W.move(_r, dx, dz, rad, 1.2, 0.32); hitBox = hitBox || W.lastHit.box;
-      // no driving up hillsides and cliffs: ground ahead rising steeper than about 35 degrees stops the car like a wall
+      if (W.move(_f, dx, dz, rad, 1.2, 0.32)) { _w.x = W.lastHit.nx; _w.z = W.lastHit.nz; } var hitBox = W.lastHit.box; W.move(_r, dx, dz, rad, 1.2, 0.32); hitBox = hitBox || W.lastHit.box;
+      // no driving up hillsides and cliffs (see hillside above)
       // (stairs and kerbs are boxes and are handled by the step height above; this is the terrain itself)
       if (!v.air) {
-        var lead = v.v >= 0 ? _f : _r, lx0 = v.v >= 0 ? ox0 : ox1, lz0 = v.v >= 0 ? oz0 : oz1, ly0 = v.v >= 0 ? fy0 : ry0;
-        var run = Math.hypot(lead.x - lx0, lead.z - lz0);
-        if (run > 1e-4) {
-          var ly1 = W.ground(lead.x, lead.z, v.pos.y + 0.7, 0.5).y;
-          if ((ly1 - ly0) / run > 0.7) { _f.x = ox0; _f.z = oz0; _r.x = ox1; _r.z = oz1; if (sp > 3) v.hit = sp * 0.6; v.v *= 0.4; }
-        }
+        var sq = Math.max(hillside(_f, ox0, oz0, fy0, v.pos.y + 0.7), hillside(_r, ox1, oz1, ry0, v.pos.y + 0.7));
+        if (sq > 0) { if (sq > 0.5 && sp > 3) v.hit = sp * sq * 0.6; v.v *= 1 - 0.6 * sq * sq; }
       }
       var lost = Math.hypot(_f.x - fx, _f.z - fz) + Math.hypot(_r.x - rx, _r.z - rz);
       if (lost > 0.02 * Math.max(1, sp * dt * 20)) {
@@ -551,33 +290,49 @@
           var ov = hitBox && hitBox.veh;
           if (ov && ov !== v && !ov.ty.water) {
             ov.hit = Math.max(ov.hit || 0, sp * hitK); ov.hp -= (sp * hitK - 3) * 0.6; if (ov.hp <= 0 && !ov.dead) kill(ov);
-            ov.v += Math.cos(ov.yaw - v.yaw) * sp * hitK * 0.35;   // shunted along its own heading
-            if (ov.traffic && RP.Traffic) RP.Traffic.hit(ov, v.pos.clone());
+            ov.v = M.clamp(ov.v + Math.cos(ov.yaw - v.yaw) * sp * hitK * 0.35, -6, Math.max(ov.v, 14));   // shunted along its own heading (not flung backwards down the road)
+            if (Math.abs(ov.v) < 7) { ov.box.off = true; W.move(ov.pos, dx * 0.5, dz * 0.5, ov.ty.wid / 2, 1.2, 0.32); ov.box.off = false; }   // and out of the way a little
+            if (ov.traffic && RP.Traffic) RP.Traffic.hit(ov, v.pos.clone(), true);
           }
         }
-        v.v *= 1 - hitK * (hitK > 0.35 ? 0.8 : 0.3);
+        v.v *= 1 - (hitBox && hitBox.veh ? 0.5 : 0.7) * hitK * hitK;   // (squarely: stopped in a few frames; at a slant: a scrape, and the wall turns you along it)
       }
     }
     v.pos.x = (_f.x + _r.x) / 2; v.pos.z = (_f.z + _r.z) / 2;   // (its own box stays out of the ground queries below: a low car would climb onto itself)
     var ny = Math.atan2(_f.x - _r.x, _f.z - _r.z); v.yaw += M.wrap(ny - v.yaw);
+    // met at a slant, a wall or a bank turns the car along itself (nose first, going forward)
+    if ((_w.x || _w.z) && v.v > 0.5) {
+      var hx = Math.sin(v.yaw), hz = Math.cos(v.yaw), dn = hx * _w.x + hz * _w.z;
+      if (dn < -0.03 && dn > -0.85) v.yaw += M.clamp(M.wrap(Math.atan2(hx - _w.x * dn, hz - _w.z * dn) - v.yaw), -2.4 * dt, 2.4 * dt);
+    }
     // the ground under the wheels: height, pitch, roll; falling
     if (ty.water) {
-      v.bobT += dt; v.pos.y = W.water + Math.sin(v.bobT * 1.3) * 0.05 + Math.min(0.22, sp * 0.012);
-      v.pitch = M.damp(v.pitch, -Math.min(0.14, sp * 0.008) + Math.sin(v.bobT * 1.1) * 0.02, 3, dt); v.roll = M.damp(v.roll, v.steer * sp * 0.035 + Math.sin(v.bobT * 0.8) * 0.02, 3, dt);
+      float(v, dt, sp, v.steer * sp * 0.035);
     } else {
       var hf = W.ground(_f.x, _f.z, v.pos.y + 0.7, 0.5, _g).y, hr = W.ground(_r.x, _r.z, v.pos.y + 0.7, 0.5, _g).y;
       var c = Math.cos(v.yaw), s = Math.sin(v.yaw), tw = ty.track / 2;
       var hl = W.ground(v.pos.x + c * tw, v.pos.z - s * tw, v.pos.y + 0.7, 0.5, _g).y, hrr = W.ground(v.pos.x - c * tw, v.pos.z + s * tw, v.pos.y + 0.7, 0.5, _g).y;
       var gy = (hf + hr) / 2;
+      // a wheel hangs only so far: past that the car rests on the others (one over an edge or up a bank had laid it on its side, sunk in the road)
+      if (Math.abs(hf - hr) > ty.wb * 0.9) { gy = Math.max(hf, hr) - ty.wb * 0.45; if (hf > hr) hr = hf - ty.wb * 0.9; else hf = hr - ty.wb * 0.9; }
+      hl = M.clamp(hl, gy - 0.22, gy + 0.22); hrr = M.clamp(hrr, gy - 0.22, gy + 0.22);
       if (v.pos.y > gy + 0.25) { v.air = true; v.vy -= 9.8 * 1.6 * dt; v.pos.y += v.vy * dt; if (v.pos.y <= gy) { v.pos.y = gy; if (v.vy < -6) { v.hit = -v.vy; v.hp -= -v.vy * 2; } v.vy = 0; v.air = false; } }
       else { v.air = false; v.vy = 0; v.pos.y = M.damp(v.pos.y, gy, 22, dt); }
       var pt = Math.atan2(hr - hf, ty.wb), rl = Math.atan2(hl - hrr, ty.track);
+      v.lie = v.lie || [0, 0]; v.lie[0] = pt; v.lie[1] = rl;   // how the road lies under it (fx.js: the dark beneath the car)
       v.pitch = M.damp(v.pitch, v.air ? v.pitch : pt - M.clamp((v.v - (v._lv || 0)) / Math.max(dt, 1e-3), -20, 20) * 0.004, 10, dt);
-      v.roll = M.damp(v.roll, v.air ? v.roll : rl - v.v * yawRate * 0.012, 10, dt);
+      v.roll = M.damp(v.roll, v.air ? v.roll : rl - M.clamp(v.v * yawRate * 0.012, -0.12, 0.12), 10, dt);
       if (hf < W.water - 0.35 && hr < W.water - 0.35) { v.dead = true; v.v = 0; if (v.driver) { RP.emit('callout', 'Flooded'); V.exit(v.driver); } }
     }
     v._lv = v.v;
     v.box.off = false;
+  }
+  // a hull on the swell: at speed the bow lifts and it leans into the turn
+  var _ride = {};
+  function float(v, dt, sp, lean) {
+    RP.Sea.ride(v.pos.x, v.pos.z, v.yaw, 2.4, 0.85, _ride); v.bobT += dt;
+    v.pos.y = M.damp(v.pos.y, W.water + _ride.y + Math.sin(v.bobT * 1.3) * 0.02 + Math.min(0.22, sp * 0.012), 9, dt);
+    v.pitch = M.damp(v.pitch, _ride.pitch - Math.min(0.14, sp * 0.008) + Math.sin(v.bobT * 1.1) * 0.012, 4, dt); v.roll = M.damp(v.roll, _ride.roll + lean + Math.sin(v.bobT * 0.8) * 0.02, 4, dt);
   }
   // people in the way
   function hitPeople(v) {
@@ -624,7 +379,7 @@
     if (v.lod === lvl) return; v.lod = lvl;
     var g = v.g, far = g.userData.far;
     g.visible = lvl < 2;
-    g.children.forEach(function (c) { c.visible = c === far ? lvl === 1 : lvl === 0; });
+    g.children.forEach(function (c) { c.visible = c === far ? lvl === 1 : c === g.userData.shade ? lvl < 2 : lvl === 0; });
   }
   V.update = function (dt) {
     var p = RP.G.player, cam = RP.R.camera, qn = RP.R.qname, farD = FAR_D[qn] || 50;
@@ -636,11 +391,14 @@
       if (v.traffic && RP.Traffic) RP.Traffic.step(v, dt);
       else if (v.ai) stepAI(v, dt);
       else if (!v.driver && (Math.abs(v.v) > 0.05 || v.air)) { drive(v, dt, 0, 0, true); hitPeople(v); v.hit = 0; }   // rolls to a stop
+      else if (!v.driver && v.ty.water && cd < 200) float(v, dt, 0, 0);   // lies at its berth
       if (v.dead && !v.ty.water) { v.smokeT = (v.smokeT || 0) - dt; if (v.smokeT <= 0) { v.smokeT = 0.14; RP.FX.dust(v.pos.x + Math.sin(v.yaw) * 1.3, v.pos.y + 0.9, v.pos.z + Math.cos(v.yaw) * 1.3, 0, 1, 0, '#2b2b2b', 1, 1.1, 0.8); } }
       var g = v.g; g.position.copy(v.pos); g.rotation.set(v.pitch, v.yaw, v.roll, 'YXZ');
       v.spinA += v.v * dt / (v.ty.wheelR || 1);
       for (var k = 0; k < g.userData.wheels.length; k++) { var w = g.userData.wheels[k]; w.spin.rotation.x = v.spinA; if (w.front) w.piv.rotation.y = v.steer; }
       if (g.userData.wheel) g.userData.wheel.rotation.z = -v.steer * 2.2;
+      // lamps on while somebody drives it; the brake lamps when it slows (held a moment, so they don't flicker)
+      if (v.lod === 0 && dt > 0) { var sp1 = Math.abs(v.v); if (sp1 < (v.sp0 || 0) - 1.6 * dt - 1e-4) v.brT = 0.22; else v.brT = Math.max(0, (v.brT || 0) - dt); v.sp0 = sp1; RP.Cars.lamps(g, !v.dead && (v.driver || v.traffic || v.ai), !v.dead && v.brT > 0); }
       syncBox(v);
     }
     // prompt

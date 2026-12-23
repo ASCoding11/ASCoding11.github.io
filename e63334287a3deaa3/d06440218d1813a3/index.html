@@ -303,17 +303,27 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     </div>
 
     <div id="app" hidden>
-      <div class="pvs" aria-label="Unreleased games"> <!-- unreleased games: each button sets that game's preview flag (see README, WWII: Frontline, WWII: Ironwing, Agent 00X and Hunger Trials); WWII Frontline: Warzone is the team multiplayer game made from WWII: Frontline, behind the same flag; the tycoon games (Idle Mine Tycoon, Idle Woodshop Tycoon, Idle Garage Tycoon) share one flag, tycoons:preview, see ../tycoon-gate.js -->
+      <div class="pvs" aria-label="Unreleased games"> <!-- unreleased games: each button sets that game's preview flag (see README, WWII: Frontline, WWII: Ironwing, Agent 00X, Hunger Trials, Road Rascals, Curb Club, Patch Attack, Slide Squad, Full Paddock, Groundbreaker and Threeline); WWII Frontline: Warzone is the team multiplayer game made from WWII: Frontline, behind the same flag; the tycoon games (Idle Mine Tycoon, Idle Woodshop Tycoon, Idle Garage Tycoon) share one flag, tycoons:preview, see ../tycoon-gate.js -->
         <a class="pv" id="swPreview" href="/e63334287a3deaa3/slickwater/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('slickwater:preview','1');localStorage.setItem('slickwater:preview','1')}catch(e){}"><img src="thumbs/slickwater.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Grand Burglary <i>preview</i></span><span class="pv-d">Open-world harbor town, cars and police chases</span></a>
         <a class="pv" id="ivPreview" href="/e63334287a3deaa3/ironveil/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironveil:preview','1');localStorage.setItem('ironveil:preview','1')}catch(e){}"><img src="thumbs/ironveil.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">WWII: Frontline <i>preview</i></span><span class="pv-d">1944 night-time war shooter, story missions</span></a>
         <a class="pv" id="wzPreview" href="/e63334287a3deaa3/warzone/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironveil:preview','1');localStorage.setItem('ironveil:preview','1')}catch(e){}"><img src="thumbs/warzone.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">WWII Frontline: Warzone <i>preview</i></span><span class="pv-d">Team deathmatch online, 1v1 to 4v4</span></a>
         <a class="pv" id="iwPreview" href="/e63334287a3deaa3/ironwing/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironwing:preview','1');localStorage.setItem('ironwing:preview','1')}catch(e){}"><img src="thumbs/ironwing.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">WWII: Ironwing <i>preview</i></span><span class="pv-d">War-series air combat campaign over the sea</span></a>
         <a class="pv" id="btPreview" href="/e63334287a3deaa3/blacktie/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('blacktie:preview','1');localStorage.setItem('blacktie:preview','1')}catch(e){}"><img src="thumbs/blacktie.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Agent 00X <i>preview</i></span><span class="pv-d">Third-person spy action on the Amalfi Coast</span></a>
         <a class="pv" id="hlPreview" href="/e63334287a3deaa3/hemlock/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('hemlock:preview','1');localStorage.setItem('hemlock:preview','1')}catch(e){}"><img src="thumbs/hemlock.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Hunger Trials <i>preview</i></span><span class="pv-d">Forest survival arena, last one standing</span></a>
+        <a class="pv" id="rhPreview" href="/e63334287a3deaa3/roadhop/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('roadhop:preview','1');localStorage.setItem('roadhop:preview','1')}catch(e){}"><img src="thumbs/roadhop.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Road Rascals <i>preview</i></span><span class="pv-d">Road-crossing hopper: solo, bots and online for 8</span></a>
         <a class="pv" id="wpPreview" href="/e63334287a3deaa3/wet-paint/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('wetpaint:preview','1');localStorage.setItem('wetpaint:preview','1')}catch(e){}"><img src="thumbs/wet-paint.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Wet Paint <i>preview</i></span><span class="pv-d">Museum heist: paint your own fakes and swap them, or play the guard</span></a>
+        <a class="pv" id="skPreview" href="/e63334287a3deaa3/skate/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('skate:preview','1');localStorage.setItem('skate:preview','1')}catch(e){}"><img src="thumbs/skate.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Curb Club <i>preview</i></span><span class="pv-d">Arcade skateboarding: two-minute runs and long combos</span></a>
+        <a class="pv" id="tfPreview" href="/e63334287a3deaa3/turf/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('turf:preview','1');localStorage.setItem('turf:preview','1')}catch(e){}"><img src="thumbs/turf.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Patch Attack <i>preview</i></span><span class="pv-d">Land-grabbing arena sewn out of felt, solo or online</span></a>
+        <a class="pv" id="sjPreview" href="/e63334287a3deaa3/ski/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ski:preview','1');localStorage.setItem('ski:preview','1')}catch(e){}"><img src="thumbs/ski.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Powder Flip <i>preview</i></span><span class="pv-d">Freestyle skiing down an endless mountain, one life</span></a>
+        <a class="pv" id="dfPreview" href="/e63334287a3deaa3/drift/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('drift:preview','1');localStorage.setItem('drift:preview','1')}catch(e){}"><img src="thumbs/drift.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Slide Squad <i>preview</i></span><span class="pv-d">3D drifting: ten cars, six places, solo or online</span></a>
+        <a class="pv" id="fpPreview" href="/e63334287a3deaa3/paddock/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('paddock:preview','1');localStorage.setItem('paddock:preview','1')}catch(e){}"><img src="thumbs/paddock.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Full Paddock <i>preview</i></span><span class="pv-d">Circuit racing: 27 cars of every kind, eight circuits</span></a>
+        <a class="pv" id="gbPreview" href="/e63334287a3deaa3/groundbreaker/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('groundbreaker:preview','1');localStorage.setItem('groundbreaker:preview','1')}catch(e){}"><img src="thumbs/groundbreaker.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Groundbreaker <i>preview</i></span><span class="pv-d">Story action: learn to fly, hit hard, keep getting up</span></a>
+        <a class="pv" id="moPreview" href="/e63334287a3deaa3/motion-lab/" target="_blank" rel="noopener"><img src="thumbs/motion-lab.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Motion Lab <i>tool</i></span><span class="pv-d">Animation playground: any body, any move, a slider for everything</span></a>
+        <a class="pv" id="tlPreview" href="/e63334287a3deaa3/threeline/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('threeline:preview','1');localStorage.setItem('threeline:preview','1')}catch(e){}"><img src="thumbs/threeline.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Threeline <i>preview</i></span><span class="pv-d">Story action: three heroes, three cities, one line to swing on</span></a>
         <a class="pv" id="mlPreview" href="/e63334287a3deaa3/motherlode/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('tycoons:preview','1');localStorage.setItem('tycoons:preview','1')}catch(e){}"><img src="thumbs/motherlode.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Idle Mine Tycoon <i>preview</i></span><span class="pv-d">Idle mining tycoon in a cut-away mine</span></a>
         <a class="pv" id="hwPreview" href="/e63334287a3deaa3/heartwood/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('tycoons:preview','1');localStorage.setItem('tycoons:preview','1')}catch(e){}"><img src="thumbs/heartwood.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Idle Woodshop Tycoon <i>preview</i></span><span class="pv-d">Forestry tycoon: lumberjacks and a sawmill</span></a>
         <a class="pv" id="ghPreview" href="/e63334287a3deaa3/gearhead/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('tycoons:preview','1');localStorage.setItem('tycoons:preview','1')}catch(e){}"><img src="thumbs/gearhead.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Idle Garage Tycoon <i>preview</i></span><span class="pv-d">Garage tycoon: fix and sell cars</span></a>
+        <a class="pv" id="fhPreview" href="/firsthand/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('firsthand:preview','1');localStorage.setItem('firsthand:preview','1')}catch(e){}"><img src="thumbs/firsthand.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Firsthand <i>preview</i></span><span class="pv-d">Nico’s UChicago and Arjun’s Princeton applications, explained. Fill it in on the College tab below</span></a>
       </div>
       <div class="perks" id="perks" aria-label="Owner perks">
         <div class="perks-hd"><b>Owner perks</b><div class="seg" id="perksAll"><button type="button" data-v="1">All on</button><button type="button" data-v="0">All off</button></div></div>
@@ -327,6 +337,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
         <button type="button" role="tab" id="t-fb" aria-controls="p-fb" data-tab="fb">Feedback</button>
         <button type="button" role="tab" id="t-aisles" aria-controls="p-aisles" data-tab="aisles">Aisles</button>
         <button type="button" role="tab" id="t-prices" aria-controls="p-prices" data-tab="prices">Pricing</button>
+        <button type="button" role="tab" id="t-college" aria-controls="p-college" data-tab="college">College</button>
       </div>
 
       <!-- Stats: the Leaderboards' data (rooms/lb-all/players, written by stats.js inside each game), one read, checked like leaderboard.js. -->
@@ -449,6 +460,9 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
 
       <!-- Pricing (pricing.js): every price in the shop and live changes to them (saved on the server, signed with the admin key). -->
       <div role="tabpanel" id="p-prices" aria-labelledby="t-prices" hidden></div>
+
+      <!-- College (college.js): the two applications and questions on /firsthand/ (a private draft, sealed when saved), and the requests people send from it. -->
+      <div role="tabpanel" id="p-college" aria-labelledby="t-college" hidden></div>
     </div>
   </section>
 </div>
@@ -464,6 +478,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
 <script src="/e63334287a3deaa3/captains.js"></script>
 <script src="/e63334287a3deaa3/aisles.js" data-admin></script>
 <script src="pricing.js"></script>
+<script src="college.js"></script>
 <script>
 // Owner perks strip (above the tabs): captains.js's per-game switches (br-perks:<game> in localStorage), all in one place.
 (function(){
@@ -566,7 +581,9 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   async function openFb(id,x){
     x=x||{};var sealed=typeof x.box==='string',o=sealed?(await tryOpen(x.box)):x;
     var bad=sealed&&!o;o=o||{};
-    return {id:String(id),sealed:sealed,msg:bad?'(couldn\'t open this note)':str(o.msg,5000),game:str(x.game,60)||'other',kind:str(x.kind,20)||'other',
+    // A request from /firsthand/ (game 'college', shown on the College tab): what they want, checked field by field.
+    var q=x.game==='college'&&o.c&&typeof o.c==='object'?o.c:null,c=q&&{type:q.type==='help'?'help':'question',who:q.who==='nico'||q.who==='arjun'?q.who:'either',part:str(q.part,20),school:str(q.school,160),due:/^\d{4}-\d\d-\d\d$/.test(q.due)?q.due:'',q:str(q.q,600),ok:q.ok===true};
+    return {id:String(id),sealed:sealed,c:c,msg:bad?'(couldn\'t open this note)':str(o.msg,c?7000:5000),game:str(x.game,60)||'other',kind:str(x.kind,20)||'other',
       name:str(o.name,120),contact:str(o.contact,200),page:str(o.page,200),uid:str(x.uid,128),ts:toDate(x.ts),done:x.done===true};
   }
   function all(docs,fn){return Promise.all(docs.map(function(d){return fn(d.id,d.data())}))}
@@ -610,6 +627,9 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     chat:function(start,cap){return bounded('chatlog',start,cap).then(function(s){return all(s.docs,openChat)})},
     fbList:function(){return db.collection('feedback').orderBy('ts','desc').limit(FB_CAP).get().then(function(s){return all(s.docs,openFb)})},
     fbDone:function(id,v){return db.collection('feedback').doc(id).update({done:v})},
+    // The College tab's sealed draft: every admin's node, and this browser's own.
+    fhRead:function(){return boot().then(function(){return api.one('rooms/fh-draft/players')})},
+    fhWrite:function(n){return boot().then(function(me){var t,late=new Promise(function(_,rej){t=setTimeout(function(){rej(new Error('no answer in 20 seconds'))},20000)});return Promise.race([rtdb.ref('rooms/fh-draft/players/'+me).set(n),late]).finally(function(){clearTimeout(t)})})},
     // One read of one Realtime Database path (the Players tab's details), or an error after 15 seconds.
     one:function(path){
       var t,read=rtdb.ref(path).once('value').then(function(s){return s.val()});
@@ -630,11 +650,11 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   };
 
   // ---------- Tabs ----------
-  var TABS=['stats','players','chat','fb','aisles','prices'],tab=TABS.indexOf(store('bra:tab'))>=0?store('bra:tab'):'stats',loaded={};
+  var TABS=['stats','players','chat','fb','aisles','prices','college'],tab=TABS.indexOf(store('bra:tab'))>=0?store('bra:tab'):'stats',loaded={};
   function showTab(t){
     tab=t;store('bra:tab',t);
     TABS.forEach(function(x){var b=$('t-'+x),on=x===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;$('p-'+x).hidden=!on});
-    if(!loaded[t]){loaded[t]=1;({stats:loadStats,players:loadPlayers,chat:loadChat,fb:loadFb,aisles:loadAisles,prices:loadPrices})[t]()}
+    if(!loaded[t]){loaded[t]=1;({stats:loadStats,players:loadPlayers,chat:loadChat,fb:loadFb,aisles:loadAisles,prices:loadPrices,college:loadCollege})[t]()}
   }
   document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)});
   document.querySelector('.tabs').addEventListener('keydown',function(e){
@@ -647,6 +667,14 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     var A=window.BackRoomAisles;if(!A||!A.admin){$('p-aisles').textContent='Couldn\'t load aisles.js.';return}
     A.admin($('p-aisles'),{boot:function(){return boot().then(function(u){return {db:rtdb,uid:u}})},now:Date.now.bind(Date),
       sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to remove or put back an Aisle.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
+  }
+
+  // ================= College (college.js draws the tab; its saves are sealed to the admin key and signed with it here) =================
+  function loadCollege(){
+    var G=window.BackRoomCollege;if(!G||!G.admin){$('p-college').textContent='Couldn\'t load college.js.';return}
+    G.admin($('p-college'),{read:function(){return api.fhRead()},write:function(n){return api.fhWrite(n)},seal:window.BackRoomSeal,open:openBox,name:savedName,now:Date.now.bind(Date),
+      list:function(){return api.fbList().then(function(r){return r.filter(function(x){return x.game==='college'&&x.c})})},done:function(id,v){return api.fbDone(id,v)},
+      sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to save.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
   }
 
   // ================= Pricing (pricing.js draws the tab; a save is signed here with the admin key) =================
@@ -1808,7 +1836,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   }
   function loadFb(){
     if(F.busy)return;F.busy=true;say('fStatus','Loading…');$('fRefresh').disabled=true;
-    api.fbList().then(function(r){F.rows=r;$('fDenied').hidden=true;say('fStatus','')},function(e){
+    api.fbList().then(function(r){F.rows=r.filter(function(x){return !x.c});$('fDenied').hidden=true;say('fStatus','')},function(e){
       F.rows=[];
       if(isDenied(e)){$('fDenied').hidden=false;say('fStatus','')}else say('fStatus','Couldn\'t load feedback: '+((e&&e.message)||'error'),true);
     }).then(function(){F.busy=false;$('fRefresh').disabled=false;fillFb();renderFb()});
@@ -1912,7 +1940,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   // Test hook for automated browsers only: stub() swaps Firestore and the leaderboard read for data held in the page (the
   // codes are still needed to open sealed ones).
   if(navigator.webdriver){
-    var saves=[];
+    var saves=[],fhNodes={};
     window.__admin={
       stub:function(data,o){
         o=o||{};data=data||{};
@@ -1926,6 +1954,8 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
           chat:function(s,c){return o.denyChat?deny():all(docs(range(chat,s,c)),openChat)},
           fbList:function(){return o.denyFb?deny():all(docs(range(fb,null,FB_CAP)),openFb)},
           fbDone:function(id,v){if(o.denyWrite)return deny();fb.forEach(function(x){if(x.id===id)x.done=v});return Promise.resolve()},
+          fhRead:function(){return Promise.resolve(JSON.parse(JSON.stringify(fhNodes)))},
+          fhWrite:o.denyWrite?deny:function(n){fhNodes[data.me||'admin-test']=JSON.parse(JSON.stringify(n));return Promise.resolve()},
           one:function(path){var v=(data.paths||{})[path];return Promise.resolve(v===undefined?null:JSON.parse(JSON.stringify(v)))},
           // The admin nodes (rooms/lb-rs/players) held in the page: data.resets is read like the real ones (signatures
           // checked), and a save goes back into it (never to the live database); window.__admin.saves lists them.
@@ -1936,12 +1966,13 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
           gSignOut:function(){gUserT='';return Promise.resolve()},
           member:function(uid){if(o.denyMembers)return deny();var m=(data.members||{})[uid];return Promise.resolve(m?JSON.parse(JSON.stringify(m)):null)}
         };
-        var gUserT='',rsNodes=JSON.parse(JSON.stringify(data.resets||{}));saves.length=0;
+        var gUserT='',rsNodes=JSON.parse(JSON.stringify(data.resets||{}));fhNodes=JSON.parse(JSON.stringify(data.college||{}));saves.length=0;
         stubbed=true;
         if(PRIV){loaded={};showTab(tab)}
       },
       get unlocked(){return !!PRIV},
       get saves(){return saves},
+      get college(){return JSON.parse(JSON.stringify(fhNodes))},
       get removed(){var x=removedAccounts();return {hidden:x.hid.length,reset:x.rst.length}},
       get stats(){return last&&{total:last.total,players:last.list.length,google:last.google,accounts:S.people.length,skipped:S.skipped,games:last.games.map(function(g){return [g.d,g.s,g.people]}),
         people:last.list.map(function(r){return {into:r.p.into||'',uid:r.p.uid,name:r.p.name,n:r.p.n,gn:r.p.gn,ga:r.p.ga,seat:r.p.seat,v:r.v,top:r.top,n_games:r.n,days:Object.keys(r.p.d).length,miles:r.miles,tier:r.mi?r.mi.tier.k:''}})}},

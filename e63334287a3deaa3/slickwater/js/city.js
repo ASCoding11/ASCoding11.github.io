@@ -37,7 +37,7 @@
   function makeChunk(i, j) {
     const ox = i * CH, oz = j * CH, hasLot = i < N && j < N, id = hasLot ? C.district(i, j) : C.district(Math.min(i, N - 1), Math.min(j, N - 1));
     const D = SW.DISTRICTS[id], r = SW.rng(9173 + i * 131 + j * 7919);
-    const ch = { i: i, j: j, x: ox, z: oz, district: id, hasLot: hasLot, buildings: [], props: [], parking: [], boxes: [], circles: [] };
+    const ch = { i: i, j: j, x: ox, z: oz, district: id, hasLot: hasLot, buildings: [], props: [], parking: [], boxes: [], circles: [], plots: [] };
     // street furniture is solid: a post is a small circle, a bench a row of three. Posts stand far enough
     // back from the kerb (mid-block 7.2 m from the road's middle) that a car running wide out of a corner clears them
     const lamp = (x, z) => { ch.props.push({ type: 'lamp', x: x, z: z, yaw: 0 }); ch.circles.push({ x: x, z: z, r: 0.15, post: true }); };
@@ -82,6 +82,7 @@
         continue;
       }
       if (kind === 'plaza') {
+        ch.plots.push({ x: px, z: pz, w: pw, d: pd });
         ch.props.push({ type: 'tree', x: px + pw / 2, z: pz + pd / 2, yaw: r() * 6.28, s: 1 }); ch.circles.push({ x: px + pw / 2, z: pz + pd / 2, r: 0.45 });
         bench(px + pw / 2 + 3, pz + pd / 2, -Math.PI / 2);
         continue;
@@ -97,6 +98,37 @@
     return ch;
   }
   for (let j = 0; j < NN; j++) for (let i = 0; i < NN; i++) C.chunks.push(makeChunk(i, j));
+  /* Lots in Gull Heights that the generator left nearly bare, and that show it from the street: homes and shops on
+     their leftover plots. Where there is more than one, the plot furthest from the street corners keeps its little square and gets
+     more trees and a bench, so what is built is built where people drive past. A plot over 30 m wide gets a row of small buildings along the street, not
+     one big one, and shops like corners. A second pass with its own random numbers, so nothing else in the city moves. The alleys
+     stay open, a car wide with the setbacks. Not here on purpose: parks, Midtown's plazas, the docks' yards and quay, the lots
+     sites.js builds on, and bare lots where parking or a building hides the new ones from the street people drive most. */
+  const FILL = ['9,5', '9,9', '8,4', '9,3', '7,5', '8,8'];
+  FILL.forEach((k) => {
+    const ij = k.split(',').map(Number), ch = C.chunks[ij[0] + ij[1] * NN], D = SW.DISTRICTS[ch.district], r = SW.rng(40961 + ij[0] * 193 + ij[1] * 6151), P = ch.plots, X = ch.x + RD + 40, Z = ch.z + RD + 40;
+    const out = (p) => Math.abs(p.x + p.w / 2 - X) + Math.abs(p.z + p.d / 2 - Z), square = P.length > 1 ? P.reduce((a, p) => (out(p) < out(a) - 0.1 ? p : a)) : null;
+    const within = (o, p) => o.x > p.x && o.x < p.x + p.w && o.z > p.z && o.z < p.z + p.d, set = () => 1 + r() * 1.2;
+    const tree = (x, z, s) => { ch.props.push({ type: 'tree', x: x, z: z, yaw: r() * 6.28, s: s }); ch.circles.push({ x: x, z: z, r: 0.45 }); };
+    P.forEach((p) => {
+      const cx = p.x + p.w / 2, cz = p.z + p.d / 2;
+      if (p === square) {                                    // a tree in two corners; the other way across stays wide enough to drive
+        [[-1, -1], [1, 1]].forEach((q) => tree(cx + q[0] * (p.w / 2 - 3), cz + q[1] * (p.d / 2 - 3), 0.8 + r() * 0.3));
+        ch.props.push({ type: 'bench', x: cx - 3, z: cz, yaw: Math.PI / 2 }); for (let q = -1; q <= 1; q++) ch.circles.push({ x: cx - 3, z: cz - q * 0.62, r: 0.28 });
+        return;
+      }
+      ch.props = ch.props.filter((o) => !within(o, p)); ch.circles = ch.circles.filter((o) => !within(o, p));
+      const nx = p.w > 30 ? 2 : 1, nz = p.d > 30 ? 2 : 1, w = (p.w - (nx - 1) * 4) / nx, d = (p.d - (nz - 1) * 4) / nz;
+      for (let a = 0; a < nx; a++) for (let b = 0; b < nz; b++) {
+        const x0 = p.x + a * (w + 4), z0 = p.z + b * (d + 4), ex = x0 < X - 39 || x0 + w > X + 39, ez = z0 < Z - 39 || z0 + d > Z + 39;
+        if (!ex && !ez) { tree(x0 + w / 2, z0 + d / 2, 0.9 + r() * 0.3); continue; }                 // the back of the plot: a garden
+        const corner = ex && ez, shop = r() < (ch.district === 'oldtown' ? (corner ? 1 : 0.6) : corner ? 0.4 : 0);
+        const bd = { x0: x0 + set(), z0: z0 + set(), x1: x0 + w - set(), z1: z0 + d - set(), h: Math.round((D.h[0] + (D.h[1] - D.h[0]) * r()) * 2) / 2, kind: shop ? 'shop' : 'house', wall: D.walls[(r() * D.walls.length) | 0], seed: (r() * 1e6) | 0 };
+        ch.buildings.push(bd); ch.boxes.push(bd);
+      }
+    });
+  });
+  C.FILL = FILL;
   C.chunk = (i, j) => (i < 0 || j < 0 || i > N || j > N ? null : C.chunks[i + j * NN]);
   C.chunkAt = (x, z) => C.chunk(Math.floor(x / CH), Math.floor(z / CH));
   C.inWorld = (x, z, m) => { m = m || 0; return x >= m && z >= m && x <= W - m && z <= W - m; };
@@ -123,7 +155,7 @@
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const ch = C.chunk(i, j); if (!ch) continue;
       for (let k = 0; k < ch.boxes.length; k++) {
-        const b = ch.boxes[k];
+        const b = ch.boxes[k]; if (b.open) continue;                // a ramp somebody is driving up (finds.js)
         if (p.x + r <= b.x0 || p.x - r >= b.x1 || p.z + r <= b.z0 || p.z - r >= b.z1) continue;
         const cx = SW.clamp(p.x, b.x0, b.x1), cz = SW.clamp(p.z, b.z0, b.z1);
         let dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, nx, nz, dep;
@@ -155,7 +187,7 @@
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const ch = C.chunk(i, j); if (!ch) continue;
       for (let k = 0; k < ch.boxes.length; k++) {
-        const b = ch.boxes[k]; let t0 = 0, t1 = best;
+        const b = ch.boxes[k]; if (b.open) continue; let t0 = 0, t1 = best;
         if (Math.abs(dx) < 1e-9) { if (x0 < b.x0 || x0 > b.x1) continue; }
         else { let a = (b.x0 - x0) / dx, c = (b.x1 - x0) / dx; if (a > c) { const s = a; a = c; c = s; } if (a > t0) t0 = a; if (c < t1) t1 = c; if (t0 > t1) continue; }
         if (Math.abs(dz) < 1e-9) { if (z0 < b.z0 || z0 > b.z1) continue; }

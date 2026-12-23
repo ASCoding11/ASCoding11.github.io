@@ -9,16 +9,17 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
 
 (async () => {
   const DB = require('./fakedb.js')(), browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const pages = await Promise.all(['ua', 'ub', 'uc'].map(async (uid) => {
-    const page = await (await browser.newContext({ viewport: { width: 240, height: 150 } })).newPage(); page.errs = []; page.uid = uid; page.on('pageerror', (e) => page.errs.push(String(e.stack || e).slice(0, 400) + ' @' + page.url())); await DB.attach(page);
-    await page.addInitScript(([uid, db]) => {
-      try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
+  const setup = ([uid, db]) => {
+      try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() };
       window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) };
       const raf = window.requestAnimationFrame.bind(window); let held = []; window.requestAnimationFrame = (f) => (window.__hide ? (held.push(f), 0) : raf(f)); window.__back = () => { window.__hide = false; const h = held; held = []; h.forEach((f) => raf(f)); };      // a hidden tab gets no frames
-    }, [uid, DB.script]);
+  };
+  const pages = await Promise.all(['ua', 'ub', 'uc'].map(async (uid) => {
+    const page = await (await browser.newContext({ viewport: { width: 240, height: 150 } })).newPage(); page.errs = []; page.uid = uid; page.on('pageerror', (e) => page.errs.push(String(e.stack || e).slice(0, 400) + ' @' + page.url())); await DB.attach(page);
+    await page.addInitScript(setup, [uid, DB.script]);
     await page.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
-    await page.goto(URL); await page.waitForFunction(() => window.__ready, null, { timeout: 300000 });  return page; }));
+    await page.goto(URL + '?map=hamlet'); await page.waitForFunction(() => window.__ready, null, { timeout: 300000 });  return page; }));
   const [a, b, c] = pages, names = { ua: 'Alder', ub: 'Birch', uc: 'Cedar' };
   const enter = async (p, code) => { await p.evaluate(([n, code]) => { document.getElementById('mp-name').value = n; document.getElementById('mp-code').value = code; document.getElementById('mp-go').click(); }, [names[p.uid], code]); await p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 20000 }); };
   const go = (p, id) => p.evaluate((id) => document.getElementById(id).click(), id), inPlay = (p) => p.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 30000 });
@@ -29,8 +30,12 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   const seen = (p) => p.evaluate(() => [MO.mp.net.hostId(), MO.mp.me.tm, [...MO.mp._.others.keys()].sort().join('+'), MO.mp.me.name]);
   await enter(a, '7001'); await enter(b, '7001'); await sleep(600);
   check(await a.evaluate(() => MO.mp._.map === 'hamlet' && !document.getElementById('mp-map').hidden) && await b.evaluate(() => document.getElementById('mp-map').hidden && /hamlet/.test(document.getElementById('mp-map-l').textContent)), 'the room starts in the hamlet; only the host can change it, and both read which it is');
+  { const d = await (await browser.newContext({ viewport: { width: 240, height: 150 } })).newPage(); await DB.attach(d); await d.addInitScript(setup, ['ue', DB.script]); await d.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await d.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort()); await d.goto(URL); await d.waitForFunction(() => window.__ready, null, { timeout: 300000 });
+    check(await d.evaluate(() => MO.mp._.map === 'crossroads' && MO.mood === MO.sky.MOODS.day), 'a plain address opens on the day map');
+    await d.evaluate(() => { document.getElementById('mp-name').value = 'Elder'; document.getElementById('mp-code').value = '7001'; document.getElementById('mp-go').click(); }); check(await back(d, 'hamlet') && (await seen(d))[0] === 'ua', 'and joining a room on the night map takes it there');
+    await d.evaluate(() => MO.mp.net.leave()); await sleep(500); await d.context().close(); await sleep(1500); }
   DB.write([['rooms/mo-7001/players/ua/mp', 'later']]); await sleep(2500);
-  check(await b.evaluate(() => /needs the newest version/.test(document.getElementById('mp-wait').textContent) && !/map=/.test(location.search) && MO.mp.state === 'lobby'), 'a map this page has never heard of: it says to reload, and stays in the room');
+  check(await b.evaluate(() => /needs the newest version/.test(document.getElementById('mp-wait').textContent) && /map=hamlet/.test(location.search) && MO.mp.state === 'lobby'), 'a map this page has never heard of: it says to reload, and stays in the room');
   await c.evaluate(() => { document.getElementById('mp-name').value = 'Cedar'; document.getElementById('mp-code').value = '7001'; document.getElementById('mp-go').click(); }); await sleep(2500);
   check(await c.evaluate(() => MO.mp.state !== 'lobby' && /needs the newest version/.test(document.body.innerText)), 'and so does joining such a room'); DB.write([['rooms/mo-7001/players/ua/mp', 'hamlet']]); await sleep(2500);
   await go(a, 'mp-map'); const r = await Promise.all([back(a, 'crossroads'), back(b, 'crossroads')]); check(r[0] && r[1], 'both pages open again on the crossroads and come back to the room by themselves', r); await sleep(2500);
@@ -46,14 +51,14 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   if (process.env.SHOTS) for (const [n, W, H] of [['x1', 1366, 768], ['x2', 844, 390]]) { await a.setViewportSize({ width: W, height: H }); await sleep(6000); await a.screenshot({ path: process.env.SHOTS + '/' + n + '.png', timeout: 90000 }); }
   for (const p of pages) await p.evaluate(() => { MO.mp._.sc()[0] = 40; }); for (const p of pages) await until(p, () => MO.mp.state === 'over', 20000); for (const p of pages) await go(p, 'mp-back'); await sleep(1500);
   if (process.env.SHOTS) { await a.setViewportSize({ width: 390, height: 844 }); await sleep(800); await a.screenshot({ path: process.env.SHOTS + '/x3.png', timeout: 90000 }); }
-  await go(a, 'mp-map'); const h = await Promise.all(pages.map((p) => back(p, 'hamlet'))); await sleep(2500); check(h.every((x) => x) && (await seen(c))[0] === 'ua' && await a.evaluate(() => !/map=/.test(location.search)), 'and back to the hamlet, all three', h);
+  await go(a, 'mp-map'); const h = await Promise.all(pages.map((p) => back(p, 'hamlet'))); await sleep(2500); check(h.every((x) => x) && (await seen(c))[0] === 'ua' && await a.evaluate(() => /map=hamlet/.test(location.search)), 'and back to the hamlet, all three', h);
   // --- he picks it, changes back, picks it again and shuts his tab while the others are still loading; then a page that never heard of two maps
   await go(a, 'mp-map'); await Promise.all(pages.map((p) => back(p, 'crossroads'))); await sleep(2500); await go(a, 'mp-map'); const z = await Promise.all(pages.map((p) => back(p, 'hamlet'))); check(z.every((x) => x), 'there and back again', z); await sleep(2500);
   await go(a, 'mp-map'); await sleep(700); await a.context().close(); let g = null;      // (too soon for everyone to have read it, perhaps: moving and staying are both right, as long as they agree)
   for (let i = 0; i < 80; i++) { await sleep(1000); g = await Promise.all([b, c].map((p) => p.evaluate(() => (window.MO && MO.mp && MO.mp._ && MO.mp.state === 'lobby' ? [MO.mp._.map, MO.mp.net.hostId(), MO.mp._.others.size].join() : '')).catch(() => ''))); if (i > 4 && g[0] && g[0] === g[1] && /,ub,1$/.test(g[0])) break; }
   check(g[0] && g[0] === g[1] && /,ub,1$/.test(g[0]), 'the host quits in the middle of the change: the other two are on one map, and the next one is host', g);
   if (/hamlet/.test(g[0])) { await go(b, 'mp-map'); const q = await Promise.all([back(b, 'crossroads'), back(c, 'crossroads')]); check(q[0] && q[1], 'who can change it in his turn', q); await sleep(2500); }
-  const OLD = process.env.OLD_BASE; if (OLD) { const d = await (await browser.newContext({ viewport: { width: 240, height: 150 } })).newPage(); await DB.attach(d); await d.addInitScript(([db]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); } catch (e) {} const auth = { currentUser: { uid: 'ud' }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; } }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [DB.script]);
+  const OLD = process.env.OLD_BASE; if (OLD) { const d = await (await browser.newContext({ viewport: { width: 240, height: 150 } })).newPage(); await DB.attach(d); await d.addInitScript(([db]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); } catch (e) {} const auth = { currentUser: { uid: 'ud' }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; } }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [DB.script]);
     await d.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await d.goto(OLD + '/e63334287a3deaa3/warzone/#mo-7001'); await d.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await go(d, 'mp-go'); await until(d, () => MO.mp.state === 'lobby'); await sleep(2500);
     check(await b.evaluate(() => /older copy/.test(document.getElementById('mp-wait').textContent)), 'somebody on a page from before the second map: the host is told to have him reload'); for (const p of [b, c]) await p.evaluate(() => { MO.mp._.TV.afk = 1e9; });      // (nobody touches these pages: they'd be taken out of the match before he is back)
     await go(b, 'mp-start'); await inPlay(b); await inPlay(c); await sleep(2000);

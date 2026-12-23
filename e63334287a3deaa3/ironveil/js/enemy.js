@@ -90,13 +90,14 @@
       MO.patchStd(m, { wet: 0.25 }); MO.addMat('mo_skin_night', m, {}); }
     MO.gear.mats();                         // (the kit's materials for the season: gear.js makes each set once)
   }
-  const rigs = {}, shadowGeo = {}, shadowMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), ONE3 = [1, 1, 1];
+  const rigs = {}, shadowGeo = {}, shadowMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   /* kind: 'r' rifleman, 's' sergeant, 'f' one of ours (squad.js), 'c' a civilian (mission 5's courier); ki: which of the kind's
      loadouts he wears (gear.js). One geometry per kind, loadout, season and quality, shared by every figure that wears it; returns
      its key in rigs and shadowGeo. On Low the bevelled boxes take the plainer bevel (geo.js), the kit's round parts have fewer sides
-     and its smallest details (rows of webbing, cords, laces) are left out. */
-  function rig(kind, ki) {
-    const lo = MO.R.Q.name === 'low', key = kind + (ki || 0) + MO.gear.tag() + (lo ? 'L' : '');      // (tag: 'w' in winter, gear.js)
+     and its smallest details (rows of webbing, cords, laces) are left out. That plain figure is also what Medium and High draw
+     for a man far enough away (plain: see Soldier.detail). */
+  function rig(kind, ki, plain) {
+    const lo = plain || MO.R.Q.name === 'low', key = kind + (ki || 0) + MO.gear.tag() + (lo ? 'L' : '');      // (tag: 'w' in winter, gear.js)
     if (rigs[key]) return key;
     makeMats();
     const lb = MO.lightBoxes; MO.lightBoxes = lo;
@@ -112,178 +113,71 @@
     // overwhites or an olive smock, mittens or leather gloves with knit cuffs, canvas leggings for ours, snow caked on the legs.
     const C = kind === 'c', K = C ? null : MO.gear.kit(kind, ki), b = new MO.Builder(), on = (n) => { b.bone = BI[n]; }, WK = !C && !!K.winter;
     const U = C ? 'wool_khaki' : MO.gear.uniform(K), SK = 'mo_skin_night', LD = 'leather_dark', NY = WK ? 'kit_nylon_w' : 'kit_nylon', HD = WK ? 'kit_hard_w' : 'kit_hard', ST = 'steel_dark';
-    const BT = C ? LD : HD, BC = C ? 1.15 : MO.gear.col(HD, K.boot), UP = new THREE.Vector3(0, 1, 0);
+    const BT = C ? LD : HD, BC = C ? 1.15 : MO.gear.col(HD, K.boot);
     const TR = C ? [0.72, 0.8, 0.92] : [0.93, 0.93, 0.91];      // trousers: the civilian's dark grey under his coat; a soldier's a shade darker than his shirt
-    const lat = (mat, pts, n, x, y, z, sx, sz, col, rx) => b.add(MO.lathe(pts, n), mat, MO.xf(x, y, z, rx || 0, 0, 0, sx, 1, sz), col);
-    const seg = (mat, a, c, r1, r2, n, col) => {      // a tapered tube from a (radius r1) to c (radius r2)
-      const d = new THREE.Vector3(c[0] - a[0], c[1] - a[1], c[2] - a[2]), h = d.length(); d.normalize();
-      const m = new THREE.Matrix4().compose(new THREE.Vector3((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2), new THREE.Quaternion().setFromUnitVectors(UP, d), new THREE.Vector3(1, 1, 1));
-      b.add(new THREE.CylinderGeometry(r2, r1, h, n || 8, 1, true), mat, m, col); };
-    const strap = (a, c, w, t) => {                   // a flat strap from a to c, its face turned away from the body's axis
-      const Y = new THREE.Vector3(c[0] - a[0], c[1] - a[1], c[2] - a[2]), h = Y.length(); Y.normalize();
-      const Z = new THREE.Vector3((a[0] + c[0]) / 2, 0, (a[2] + c[2]) / 2); Z.addScaledVector(Y, -Z.dot(Y)).normalize(); const X = new THREE.Vector3().crossVectors(Y, Z);
-      const m = new THREE.Matrix4().makeBasis(X, Y, Z).setPosition((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2);
-      b.add(new THREE.BoxGeometry(w, h + 0.012, t || 0.008), LD, m); };
     const sph = (mat, r, x, y, z, sx, sy, sz, col, n, n2) => b.add(new THREE.SphereGeometry(r, n || 8, n2 || 6), mat, MO.xf(x, y, z, 0, 0, 0, sx, sy, sz), col);
-    const ell = (mat, r1, r2, h, x, y, z, sz, col, n) => b.add(new THREE.CylinderGeometry(r1, r2, h, n || 12, 1, false), mat, MO.xf(x, y, z, 0, 0, 0, 1, 1, sz), col);
     const box = (mat, w, h, d, x, y, z, o) => b.box(mat, w, h, d, x, y, z, Object.assign({ ch: 0 }, o || {}));
-    /* a skin over rings of points (the same number in each, wound the same way). Vertices are shared, so shading runs smoothly
-       over it. Each ring is { p: [[x, y, z], ...], w, sh, tint }: w is how much of it follows `bone` (the rest follows `bone2`), which
-       is what lets an elbow, a knee or an ankle bend as cloth and leather instead of as two tubes meeting; sh darkens it (a number,
-       or one per point): the shade in a fold, on the inside of a limb, on a sole; tint ([r, g, b]) colours it: mud on the legs.
-       Skins are made at their finished size: the build pass at the end leaves them (and anything marked with raw()) alone. caps
-       closes both ends. */
-    const skin = (mat, rings, bone, bone2, col, caps) => {
-      const n = rings[0].p.length, R = rings.length, pos = [], idx = [];
-      for (const r of rings) for (const p of r.p) pos.push(p[0], p[1], p[2]);
-      for (let i = 0; i < R - 1; i++) for (let k = 0; k < n; k++) { const a = i * n + k, c = i * n + (k + 1) % n; idx.push(a, a + n, c, c, a + n, c + n); }
-      if (caps) for (const e of [0, R - 1]) { const c = pos.length / 3; let x = 0, y = 0, z = 0; for (const p of rings[e].p) { x += p[0] / n; y += p[1] / n; z += p[2] / n; } pos.push(x, y, z);
-        for (let k = 0; k < n; k++) { const a = e * n + k, d = e * n + (k + 1) % n; if (e) idx.push(c, d, a); else idx.push(c, a, d); } }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-      const nr = g.attributes.normal, cnt = idx.length, P = new Float32Array(cnt * 3), N = new Float32Array(cnt * 3), UV = new Float32Array(cnt * 2), C = new Float32Array(cnt * 3), W = new Float32Array(cnt);
-      const cr = col === undefined ? 1 : (col.length ? col[0] : col), cg = col === undefined ? 1 : (col.length ? col[1] : col), cb = col === undefined ? 1 : (col.length ? col[2] : col);
-      for (let j = 0; j < cnt; j++) { const v = idx[j], cap = v >= R * n, r = rings[cap ? (v === R * n ? 0 : R - 1) : (v / n) | 0];
-        const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2], nx = nr.getX(v), ny = nr.getY(v), nz = nr.getZ(v), ax = Math.abs(nx), ay = Math.abs(ny), az = Math.abs(nz);
-        const sh = r.sh === undefined ? 1 : (r.sh.length ? r.sh[cap ? 0 : v % n] : r.sh), tn = r.tint || ONE3;
-        P[j * 3] = x; P[j * 3 + 1] = y; P[j * 3 + 2] = z; N[j * 3] = nx; N[j * 3 + 1] = ny; N[j * 3 + 2] = nz;
-        if (ay >= ax && ay >= az) { UV[j * 2] = x; UV[j * 2 + 1] = z; } else if (ax >= az) { UV[j * 2] = z; UV[j * 2 + 1] = y; } else { UV[j * 2] = x; UV[j * 2 + 1] = y; }       // the same projection in metres as every other part
-        C[j * 3] = cr * sh * tn[0]; C[j * 3 + 1] = cg * sh * tn[1]; C[j * 3 + 2] = cb * sh * tn[2]; W[j] = r.w === undefined ? 1 : r.w; }
-      (b.b[mat] = b.b[mat] || []).push({ P: P, N: N, U: UV, C: C, bone: BI[bone], bone2: BI[bone2 || bone], W: W, raw: true });
-    };
-    /* a ring of n points round a limb that hangs straight down at x0: half-widths rx (across) and rz (front to back), its centre
-       moved by cx, cz; sh may be a function of the angle round the limb (0 is the front, a quarter turn the figure's left) */
-    const hoop = (x0, y, rx, rz, cx, cz, n, w, sh) => { const p = [], q = []; for (let k = 0; k < n; k++) { const a = k / n * 2 * PI; p.push([x0 + cx + Math.sin(a) * rx, y, cz + Math.cos(a) * rz]); q.push(typeof sh === 'function' ? sh(a) : sh === undefined ? 1 : sh); } return { p: p, w: w, sh: q }; };
-    const raw = (mat) => { const L = b.b[mat]; L[L.length - 1].raw = true; }, sat = MO.sat;
-    // mud and dust on a soldier's lower legs and boots: more the nearer the ground (in winter the cloth there is wet and grey
-    // instead: the snow caked on it is gear.js's frost)
-    const mud = (r) => { const k = C ? 0 : sat((0.52 - r.p[0][1]) / 0.3) * 0.6; if (k > 0) r.tint = WK ? [1 - 0.32 * k, 1 - 0.31 * k, 1 - 0.27 * k] : [1 - 0.12 * k, 1 - 0.2 * k, 1 - 0.34 * k]; return r; };
-    /* the face (skull, jaw, brow, nose, ears, dark eye sockets, cropped hair): the civilian's, and a soldier's under a scarf, there in
-       camouflage paint (pc, a colour); under a balaclava or a mask gear.js builds the whole head */
-    const face = (pc, mouth) => { const k = (v) => (pc.length ? [pc[0] * v, pc[1] * v, pc[2] * v] : v);
-      on('head');
-      b.cyl(SK, 0.049, 0.056, 0.13, 0, 1.565, 0.004, { seg: 8, open: true, col: k(0.85) });
-      sph(SK, 0.097, 0, 1.676, -0.004, 0.93, 1.08, 1.05, k(1), 12, 8);
-      sph(SK, 0.066, 0, 1.613, 0.03, 0.98, 0.86, 1.04, k(0.95), 10, 6);
-      sph(SK, 0.064, 0, 1.694, 0.072, 1, 0.3, 0.42, k(0.9), 10, 5);
-      box(SK, 0.022, 0.044, 0.03, 0, 1.652, 0.095, { rx: -0.32, col: k(0.95) });
-      for (const s of [-1, 1]) { sph(SK, 0.015, s * 0.033, 1.672, 0.086, 1.3, 0.6, 0.5, k(0.36), 6, 4); sph(SK, 0.03, s * 0.094, 1.66, -0.01, 0.4, 1, 0.7, k(0.8), 6, 4); }      // eye sockets in shadow, not black beads; ears
-      box(SK, 0.094, 0.012, 0.018, 0, 1.686, 0.09, { col: k(0.7) });                                                    // brow
-      if (mouth) box(SK, 0.036, 0.006, 0.01, 0, 1.607, 0.093, { col: k(0.35) });
-      sph(SK, 0.03, 0, 1.586, 0.064, 0.95, 0.62, 0.8, k(0.92), 8, 5);                                                    // chin
-      for (const s of [-1, 1]) sph(SK, 0.03, s * 0.047, 1.636, 0.056, 0.75, 1.05, 0.7, k(0.93), 6, 5);                    // cheeks
-      sph(SK, 0.07, 0, 1.64, -0.066, 1.05, 0.55, 0.55, 0.22, 8, 5); };                                                    // cropped hair at the nape
+    const raw = (mat) => { const L = b.b[mat]; L[L.length - 1].raw = true; }, sat = MO.sat, lerp = MO.lerp;      // (the last part added is at its finished size: the build pass at the end leaves it alone)
+    /* the parts of him that are not kit (body.js): what each is given is the builder, the bones, the quality and the cloth */
+    const BD = MO.body, cx = { b: b, BI: BI, lo: lo, U: U }, HAIR = [0.24, 0.19, 0.16], PAINT = (k) => (x, y, z) => { const n = MO.vnoise(x * 34 + y * 21 + 3.3, y * 40 - z * 26 + 8.1); return n > 0.6 ? [k[0] * 0.4, k[1] * 0.46, k[2] * 0.4] : n > 0.4 ? k : [k[0] * 1.2, k[1] * 1.1, k[2] * 1.02]; };      // (camouflage paint: three colours in broad smears)
 
     if (C) {
-      // --- pelvis, the coat's skirt
-      on('hips');
-      sph(U, 0.15, 0, 0.885, 0, 1.08, 0.8, 0.8, TR, 10, 6); sph(U, 0.12, 0, 0.9, -0.05, 1.25, 0.8, 0.7, TR, 8, 5);      // pelvis and seat
-      lat(U, [[0.25, 0.6], [0.236, 0.68], [0.218, 0.78], [0.196, 0.88], [0.178, 0.96], [0.168, 1.02], [0.165, 1.05]], 14, 0, 0, 0, 1, 0.76);      // the coat's skirt, to above the knee
-      for (const y of [0.86, 0.97]) box('paint_grey', 0.016, 0.016, 0.01, 0.022, y, 0.006 + (y < 0.9 ? 0.152 : 0.137), { col: 0.6 });
-      for (const s of [-1, 1]) box(U, 0.105, 0.04, 0.014, s * 0.085, 0.925, 0.135, { rx: -0.12, col: 0.85 });     // lower pocket flaps
-      // --- waist and belt, the satchel at the back of his left hip on its strap over the right shoulder
-      on('spine');
-      lat(U, [[0.166, 0.98], [0.168, 1.06], [0.178, 1.15], [0.19, 1.25]], 14, 0, 0, 0, 1, 0.68);
-      ell(LD, 0.176, 0.176, 0.05, 0, 1.03, 0, 0.72, 1, 14); box('paint_grey', 0.055, 0.042, 0.012, 0, 1.03, 0.131, { col: 0.8 });
-      on('hips'); b.box(LD, 0.07, 0.23, 0.29, 0.17, 0.91, -0.1, { ch: 0.02, ry: -0.75, col: [2.6, 1.8, 1.1] }); box(LD, 0.076, 0.09, 0.296, 0.172, 0.985, -0.1, { ry: -0.75, col: [2.1, 1.45, 0.9] });
-      on('chest'); for (const P of [[[-0.11, 1.522, 0.02], [-0.1, 1.44, 0.112], [0.04, 1.25, 0.136], [0.15, 1.06, 0.1]], [[-0.11, 1.522, 0.02], [-0.088, 1.44, -0.112], [0.03, 1.25, -0.132], [0.13, 1.06, -0.13]]]) for (let i = 0; i < P.length - 1; i++) strap(P[i], P[i + 1], 0.03);
-      // --- chest, shoulders, collar, lapels, buttons
-      lat(U, [[0.188, 1.19], [0.2, 1.3], [0.203, 1.38], [0.19, 1.45], [0.155, 1.5], [0.095, 1.535], [0.06, 1.545]], 14, 0, 0, 0, 1, 0.62);
-      sph(U, 1, 0, 1.452, -0.008, 0.218, 0.066, 0.092, 1, 12, 6);                                                    // the yoke: muscle and padding from the neck out to each shoulder
-      b.cyl(U, 0.063, 0.074, 0.065, 0, 1.55, 0.004, { seg: 10, col: 0.7 });
-      for (const s of [-1, 1]) box(U, 0.05, 0.16, 0.012, s * 0.06, 1.455, 0.118, { rz: s * 0.5, rx: -0.3, col: 0.7 });      // the coat's lapels
-      for (let i = 0; i < 4; i++) box('paint_grey', 0.014, 0.014, 0.01, 0, 1.18 + i * 0.075, 0.126 - Math.max(0, i - 2) * 0.006, { col: 0.9 });
-      // --- head, and a beret: a band round the head and a soft flat crown pulled down to one side
-      face(1, true);
-      b.add(new THREE.CylinderGeometry(0.093, 0.097, 0.034, 14, 1, true), U, MO.xf(0, 1.724, -0.006, 0, 0, 0, 0.95, 1, 1.07), 0.2);
-      b.add(new THREE.SphereGeometry(0.13, 14, 7), U, MO.xf(0.012, 1.756, -0.014, -0.1, 0, 0.18, 1, 0.33, 1.02), 0.24);
-      b.cyl(U, 0.005, 0.004, 0.018, 0.026, 1.801, -0.018, { seg: 5, col: 0.2 });
+      // --- the civilian: the coat to above the knee, belted, over his trousers
+      Object.assign(cx, { col: 1, loose: 1.1 }); BD.shirt(cx);
+      BD.skirt(cx, { hem: 0.6, top: 1.03, rx: [0.262, 0.178], rz: [0.2, 0.141], keep: 0.7, folds: 0.011, col: 1 });
+      on('hips'); for (const y of [0.86, 0.96]) b.cyl('paint_grey', 0.0085, 0.0085, 0.006, 0.02, y, lerp(0.152, 0.2, (1.03 - y) / 0.43) + 0.008, { rx: PI / 2, seg: 8, col: 0.6 });
+      for (const s of [-1, 1]) b.add(BD.pad({ a0: s > 0 ? 0.42 : -0.98, a1: s > 0 ? 0.98 : -0.42, y0: 0.87, y1: 0.925, rx: [0.206, 0.196], rz: [0.163, 0.158], t: 0.012, n: 6, m: 4 }), U, null, 0.85);      // lower pocket flaps
+      // --- the belt, the satchel at the back of his left hip on its strap over the right shoulder
+      on('spine'); b.add(BD.pad({ a0: -PI, a1: PI, y0: 1.006, y1: 1.052, rx: 0.172, rz: 0.134, t: 0.01, n: 20, m: 4, e: 0.006 }), LD, null, 1); raw(LD); box('paint_grey', 0.052, 0.04, 0.008, 0, 1.029, 0.124, { ch: 0.003, col: 0.8 });
+      on('hips'); b.add(BD.soft(0.29, 0.23, 0.07, { r: 0.018, puff: 0.02, sag: 0.4, lo: lo }), LD, MO.xf(0.19, 0.9, -0.115, 0, PI - 0.75, 0), [2.6, 1.8, 1.1]); b.add(BD.soft(0.3, 0.13, 0.03, { r: 0.012, puff: 0.012, lo: lo }), LD, MO.xf(0.215, 0.95, -0.142, 0.06, PI - 0.75, 0), [2.1, 1.45, 0.9]);
+      on('chest'); for (const g of [[0.0, 1], [PI, -1]]) { const L = []; for (let i = 0; i <= 6; i++) { const t = i / 6; L.push(BD.onTrunk(g[0] + g[1] * lerp(-0.62, 1.05, t), lerp(1.47, 1.05, t), 0.008)); } L.unshift([-0.105, 1.532, g[1] * 0.012]); BD.ribbon(b, LD, L, 0.032, 0.004, [2.3, 1.6, 1.0], { m: lo ? 7 : 16 }).bl = ['spine', 1.08, 1.26]; }
+      // --- the collar turned down, the lapels, the buttons
+      b.add(MO.lathe([[0.071, 1.515], [0.079, 1.54], [0.076, 1.572], [0.072, 1.585], [0.082, 1.58], [0.1, 1.545], [0.112, 1.522], [0.106, 1.519]], lo ? 10 : 18), U, MO.xf(0, 0, -0.004, 0, 0, 0, 1, 1, 0.96), 0.8); raw(U);
+      for (const s of [-1, 1]) { b.add(MO.extrude([[0, 0], [0.052, 0.1], [0.062, 0.135], [0.03, 0.15], [0.004, 0.138]], 0.004, null, 0.0015), U, MO.xf(s * 0.006, 1.375, 0.1515, -0.27, s * 0.12, 0, s, 1, 1), 0.92); raw(U); }
+      for (let i = 0; i < 4; i++) { const y = 1.1 + i * 0.082, q = BD.onTrunk(0.06, y, 0.006); b.cyl('paint_grey', 0.009, 0.009, 0.006, q[0], y, q[2], { rx: PI / 2, seg: 8, col: 0.9 }); raw('paint_grey'); }
+      // --- his head, bare-faced and unshaven, and a beret: a band round it and a soft crown pulled down to one side
+      BD.head({ b: b, BI: BI, lo: lo, mat: SK, col: 1, hair: HAIR, beard: 1 }); on('head');
+      b.add(new THREE.CylinderGeometry(0.0935, 0.0955, 0.026, 18, 1, true), U, MO.xf(0, 1.722, 0.001, 0.05, 0, 0, 0.99, 1, 1.17), 0.3);
+      { const g = new THREE.SphereGeometry(0.13, lo ? 12 : 20, lo ? 7 : 11), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = MO.vnoise(x * 24 + 3, z * 24 + 9) - 0.5; p.setXYZ(i, x * (1 + n * 0.05), y * (y > 0 ? 0.3 : 0.24) + n * 0.02 - 0.2 * Math.max(0, x) * 0.6, z); } g.computeVertexNormals(); b.add(g, U, MO.xf(0.014, 1.747, -0.01, -0.02, 0, 0.1), 0.24); }
+      b.cyl(U, 0.005, 0.004, 0.018, 0.02, 1.789, -0.016, { seg: 5, col: 0.2 });
     } else {
-      // --- a soldier: pelvis and seat, the shirt tucked in under the belt, the torso, the yoke, a standing collar; the vest goes over it
-      on('hips');
-      sph(U, 0.15, 0, 0.885, 0, 1.08, 0.8, 0.8, TR, 10, 6); sph(U, 0.12, 0, 0.9, -0.05, 1.25, 0.8, 0.7, TR, 8, 5);
-      on('spine');
-      lat(U, [[0.166, 0.96], [0.168, 1.06], [0.178, 1.15], [0.19, 1.25]], 14, 0, 0, 0, 1, 0.68);
-      on('chest');
-      lat(U, [[0.188, 1.19], [0.2, 1.3], [0.203, 1.38], [0.19, 1.45], [0.155, 1.5], [0.095, 1.535], [0.06, 1.545]], 14, 0, 0, 0, 1, 0.62);
-      sph(U, 1, 0, 1.452, -0.008, 0.218, 0.066, 0.092, 1, 12, 6);
-      b.cyl(U, 0.066, 0.077, 0.07, 0, 1.55, 0.004, { seg: 10, col: 0.72 });
-      if (K.face === 'scarf') face(K.paint ? [0.58, 0.63, 0.5] : 1, false);
+      // --- a soldier: the shirt tucked in under the belt, a standing collar; gear.js puts the vest over it
+      Object.assign(cx, { col: 1, loose: WK ? 1.25 : 1 }); BD.shirt(cx); on('chest');
+      b.add(BD.pad({ a0: -PI, a1: PI, y0: 1.512, y1: (a) => 1.585 - 0.012 * Math.max(0, Math.cos(a)), rx: [0.079, 0.068], rz: [0.074, 0.068], cz: -0.003, t: 0.009, n: lo ? 10 : 18, m: 4, e: 0.01 }), U, null, 0.86); raw(U);
+      if (K.face === 'scarf') BD.head({ b: b, BI: BI, lo: lo, mat: SK, col: 1, hair: HAIR, paint: K.paint ? PAINT([0.6, 0.66, 0.5]) : null });
     }
-    // --- arms: the sleeve is one skin from the cap of the shoulder (a half ball about the joint, so it looks the same however
-    //     the arm is raised) to the cuff, shared between upper arm and forearm round the elbow; a ball inside the elbow keeps
-    //     its point when the arm folds. Then the fist with a thumb: bare for the civilian, gloved for a soldier, with a hard
-    //     plate over the knuckles.
-    for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', S = J[n + 'Up'], E = J[n + 'Fo'], W = J[n + 'Ha'], x = S[0];
-      const R = (y, rx, rz, cx, cz, w, sh) => hoop(x, y, rx, rz, s * cx, cz, 8, w, (a) => sh * (1 - 0.24 * sat(-s * Math.sin(a)) * sat((y - 1.0) / 0.15)));      // the side against the body sits in its shade
-      skin(U, [R(1.527, 0.024, 0.026, -0.004, 0, 1, 0.85), R(1.506, 0.058, 0.063, -0.002, 0, 1, 0.96), R(1.476, 0.076, 0.082, 0, 0, 1, 1.04), R(1.45, 0.08, 0.086, 0, 0, 1, 1.02), R(1.4, 0.079, 0.086, 0.001, 0, 1, 1), R(1.33, 0.073, 0.081, 0.001, 0.002, 1, 1), R(1.26, 0.067, 0.074, 0, 0, 1, 1),
-        R(1.2, 0.064, 0.07, 0, -0.002, 0.9, 0.95), R(E[1], 0.065, 0.072, 0, -0.006, 0.5, 0.86), R(1.1, 0.061, 0.066, 0, -0.002, 0.1, 0.95), R(1.02, 0.057, 0.061, 0, 0.002, 0, 1), R(0.955, 0.051, 0.055, 0, 0.002, 0, 1),
-        R(0.93, 0.0545, 0.0585, 0, 0.002, 0, 0.8), R(0.905, 0.0535, 0.0575, 0, 0.002, 0, 0.8), R(0.9, 0.044, 0.048, 0, 0.002, 0, 0.35)], n + 'Up', n + 'Fo');
-      on(n + 'Fo'); sph(U, 0.057, E[0], E[1], E[2] - 0.004, 1, 1, 1.06, 0.9, 8, 5); raw(U);
-      on(n + 'Ha');
-      if (C) { const hb = (w, h, d, x, y, z, o) => box(SK, w, h, d, W[0] + x, W[1] + y, W[2] + z, o);
-        b.cyl(SK, 0.036, 0.038, 0.035, W[0], W[1] + 0.012, W[2], { seg: 6, open: true, col: 0.8 });      // (hands a shade darker than the face: weathered, and never the brightest thing on him)
-        hb(0.032, 0.086, 0.08, 0, -0.045, 0, { ch: 0.012, col: 0.8 }); hb(0.06, 0.03, 0.078, -s * 0.022, -0.1, 0, { ch: 0.011, col: 0.72 }); hb(0.024, 0.056, 0.074, -s * 0.046, -0.078, 0, { col: 0.68 });
-        hb(0.02, 0.052, 0.022, -s * 0.02, -0.048, 0.043, { rz: s * 0.45, col: 0.78 }); sph(SK, 0.03, W[0] + s * 0.008, W[1] - 0.052, W[2], 0.62, 1.5, 1.35, 0.8, 6, 4); }      // the back of the hand, rounded over the knuckles
+    // --- arms and hands: bare for the civilian; gloved for a soldier, with a hard plate over the knuckles
+    cx.col = 1; if (C) cx.loose = 0.75; for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', W = J[n + 'Ha'];
+      BD.sleeve(cx, s); on(n + 'Ha');
+      if (C) { b.add(new THREE.CylinderGeometry(0.03, 0.034, 0.05, 8, 1, true), SK, MO.xf(W[0], W[1] + 0.018, W[2]), 0.8); raw(SK); BD.hand({ b: b, lo: lo, mat: SK, col: 0.8, k: 0.94 }, s); }      // (hands a shade darker than the face: weathered, and never the brightest thing on him)
       else if (WK) {      // winter: a long knit gauntlet over the cuff of the sleeve (on the forearm, its wrist end on the hand, so it bends
         //                 there), its top rolled; and wool mittens (the fingers in one bag, the thumb apart) or leather gloves
-        const GM = K.mitt ? NY : HD, gw = MO.gear.col(GM, K.glove), g = (v) => [gw[0] * v, gw[1] * v, gw[2] * v], cf = MO.gear.col(NY, K.cuff || K.glove), k = K.mitt ? 1.1 : 1;
-        const hb = (m, w, h, d, x, y, z, o) => box(m, w, h, d, W[0] + x, W[1] + y, W[2] + z, o);
-        on(n + 'Fo'); b.cyl(NY, 0.066, 0.061, 0.11, W[0], W[1] + 0.045, W[2], { seg: 8, open: true, col: cf }); Object.assign(b.b[NY][b.b[NY].length - 1], { bl: [n + 'Ha', W[1] + 0.012, W[1] + 0.06], ns: true });
-        b.cyl(NY, 0.071, 0.07, 0.024, W[0], W[1] + 0.1, W[2], { seg: 8, open: true, col: [cf[0] * 0.82, cf[1] * 0.82, cf[2] * 0.82] }); on(n + 'Ha');
-        hb(GM, 0.034 * k, 0.088, 0.082 * k, 0, -0.045, 0, { ch: 0.014, col: g(0.95) });
-        if (K.mitt) hb(GM, 0.072, 0.066, 0.088, -s * 0.03, -0.094, 0, { ch: 0.022, col: g(0.88) });
-        else { hb(GM, 0.06, 0.03, 0.078, -s * 0.022, -0.1, 0, { ch: 0.011, col: g(0.85) }); hb(GM, 0.024, 0.056, 0.074, -s * 0.046, -0.078, 0, { col: g(0.8) }); }
-        hb(GM, 0.022 * k, 0.054, 0.024 * k, -s * 0.02, -0.048, 0.045, { rz: s * 0.45, ch: K.mitt ? 0.008 : 0, col: g(0.9) }); sph(GM, 0.032, W[0] + s * 0.008, W[1] - 0.052, W[2], 0.64, 1.5, 1.4, g(0.95), 6, 4); }
-      else { const gl = MO.gear.col(NY, K.side === 'f' ? 0x4f4636 : 0x222321), g = (v) => [gl[0] * v, gl[1] * v, gl[2] * v], hb = (m, w, h, d, x, y, z, o) => box(m, w, h, d, W[0] + x, W[1] + y, W[2] + z, o);
-        b.cyl(NY, 0.041, 0.044, 0.05, W[0], W[1] + 0.006, W[2], { seg: 8, open: true, col: g(0.8) });      // the glove's cuff over the sleeve
-        hb(NY, 0.032, 0.086, 0.08, 0, -0.045, 0, { ch: 0.012, col: g(0.95) }); hb(NY, 0.06, 0.03, 0.078, -s * 0.022, -0.1, 0, { ch: 0.011, col: g(0.85) }); hb(NY, 0.024, 0.056, 0.074, -s * 0.046, -0.078, 0, { col: g(0.8) });
-        hb(NY, 0.02, 0.052, 0.022, -s * 0.02, -0.048, 0.043, { rz: s * 0.45, col: g(0.9) }); sph(NY, 0.03, W[0] + s * 0.008, W[1] - 0.052, W[2], 0.62, 1.5, 1.35, g(0.95), 6, 4);
-        hb(HD, 0.012, 0.03, 0.07, s * 0.027, -0.08, 0, { ch: 0.004, col: MO.gear.col(HD, K.hard, 0.85) }); } }
-    // --- legs: the trousers are one skin from the hip (a half ball about the joint) to where they go into the boot, shared
-    //     between thigh and shin round the knee, fuller at the thigh and bagged at the knee, bloused over the boot top; the boot is
-    //     another, shared between shin and foot round the ankle, creased there; the foot is a last with a heel, an arch and a rounded
-    //     toe, its sole dark. A soldier's boots are laced combat boots, and mud and dust climb his trousers from the ground.
-    const LAST = [[0, 1], [0.6, 0.9], [0.95, 0.58], [1, 0.2], [0.88, 0], [0, 0], [-0.88, 0], [-1, 0.2], [-0.95, 0.58], [-0.6, 0.9]], SOLE = [1, 1, 0.95, 0.6, 0.4, 0.35, 0.4, 0.6, 0.95, 1];
-    for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', K1 = J[n + 'Sh'], x = J[n + 'Th'][0];
-      const R = (y, rx, rz, cx, cz, w, sh) => mud(hoop(x, y, rx, rz, s * cx, cz, 10, w, (a) => sh * (1 - 0.32 * sat(-s * Math.sin(a)) * sat((y - 0.42) / 0.3))));      // the inside of the thigh is in shade
-      // (the top is inside the shirt or the coat: kept within it; each leg ends in a hem that hangs over the boot top and turns back up inside)
-      skin(U, [R(1.026, 0.04, 0.046, -0.012, 0, 1, 0.5), R(0.99, 0.07, 0.085, -0.012, 0, 1, 0.5), R(0.92, 0.09, 0.118, -0.008, 0.002, 1, 0.55), R(0.84, 0.098, 0.121, -0.003, 0.005, 1, 0.7), R(0.775, 0.106, 0.12, 0.002, 0.008, 1, 0.92), R(0.72, 0.106, 0.117, 0.003, 0.01, 1, 1), R(0.63, 0.098, 0.107, 0.002, 0.01, 1, 1),
-        R(0.555, 0.092, 0.1, 0.001, 0.01, 0.9, 0.96), R(K1[1], 0.091, 0.101, 0, 0.014, 0.5, 0.87), R(0.44, 0.088, 0.096, 0, 0.004, 0.1, 0.97), R(0.38, 0.085, 0.093, 0, -0.004, 0, 1), R(0.336, 0.09, 0.098, 0, -0.005, 0, 1.03), R(0.3, 0.086, 0.094, 0, -0.004, 0, 0.82),
-        R(0.3015, 0.083, 0.091, 0, -0.004, 0, 0.45), R(0.318, 0.082, 0.09, 0, -0.004, 0, 0.4), R(0.321, 0.055, 0.06, 0, -0.004, 0, 0.35)], n + 'Th', n + 'Sh', TR);
-      on(n + 'Sh'); sph(U, 0.08, x, K1[1], 0.008, 1, 1, 1.08, TR, 8, 5); raw(U);
-      const Q = (y, rx, rz, cz, w, sh) => mud(hoop(x, y, rx, rz, 0, cz, 10, w, sh));
-      skin(BT, [Q(0.297, 0.058, 0.064, -0.004, 1, 0.3), Q(0.303, 0.071, 0.079, -0.004, 1, 0.9), Q(0.27, 0.072, 0.081, -0.006, 1, 1)]
-        .concat([Q(0.2, 0.066, 0.075, -0.004, 1, 0.95), Q(0.168, 0.067, 0.076, -0.002, 1, 1.05), Q(0.148, 0.062, 0.072, 0, 1, 0.78), Q(0.128, 0.065, 0.076, 0.002, 0.8, 1), Q(0.103, 0.06, 0.074, 0.004, 0.5, 0.82), Q(0.078, 0.058, 0.076, 0.006, 0.2, 0.9), Q(0.05, 0.054, 0.074, 0.008, 0, 0.8)]), n + 'Sh', n + 'Ft', BC);
-      skin(BT, [[-0.092, 0.032, 0.075, 0.028], [-0.078, 0.048, 0.105, 0], [-0.04, 0.055, 0.128, 0], [0.005, 0.057, 0.128, 0.004], [0.045, 0.057, 0.104, 0.008], [0.09, 0.058, 0.08, 0], [0.14, 0.055, 0.064, 0], [0.178, 0.045, 0.054, 0.004], [0.197, 0.026, 0.042, 0.014]]      // heel to toe: [z, half-width, top, bottom]
-        .map((f) => mud({ p: LAST.map((q) => [x + q[0] * f[1], f[3] + q[1] * (f[2] - f[3]), f[0]]), sh: SOLE })), n + 'Ft', n + 'Ft', BC, true);
-      if (!C && !lo && !K.legging) { on(n + 'Sh'); for (let k = 0; k < 4; k++) box(HD, 0.034, 0.005, 0.006, x, 0.208 + k * 0.022, 0.074 + k * 0.0015, { col: MO.gear.col(HD, K.boot, 0.5) }); }      // laces
-      if (!C && K.legging) { on(n + 'Sh');      // winter, ours: canvas leggings from under the knee over the boot top (the snow cakes on them), hooks up the outside
-        const Gq = (y, rx, rz, cz, w, sh) => hoop(x, y, rx, rz, 0, cz, lo ? 8 : 10, w, (a) => sh * (1 - 0.22 * sat(-s * Math.sin(a))));
-        skin(NY, [Gq(0.452, 0.084, 0.091, 0.004, 1, 0.55), Gq(0.445, 0.095, 0.103, 0.004, 1, 0.9), Gq(0.39, 0.093, 0.101, 0, 1, 1), Gq(0.335, 0.097, 0.105, -0.004, 1, 1.02), Gq(0.29, 0.094, 0.102, -0.004, 1, 0.96),
-          Gq(0.24, 0.082, 0.09, -0.004, 1, 1), Gq(0.18, 0.076, 0.086, -0.002, 1, 0.97), Gq(0.138, 0.074, 0.086, 0.002, 0.85, 0.9), Gq(0.128, 0.066, 0.078, 0.002, 0.8, 0.5)], n + 'Sh', n + 'Ft', MO.gear.col(NY, K.legging)); b.b[NY][b.b[NY].length - 1].ns = true;
-        if (!lo) for (const [y, r] of [[0.2, 0.079], [0.27, 0.089], [0.34, 0.097], [0.41, 0.094]]) box(HD, 0.008, 0.012, 0.016, x + s * (r + 0.004), y, -0.004, { col: MO.gear.col(HD, 0x2a2622) }); } }
+        const GM = K.mitt ? NY : HD, gw = MO.gear.col(GM, K.glove), g = (v) => [gw[0] * v, gw[1] * v, gw[2] * v], cf = MO.gear.col(NY, K.cuff || K.glove), P = lo ? 10 : 16;
+        on(n + 'Fo'); b.add(MO.lathe([[0.043, -0.022], [0.049, -0.012], [0.053, 0.01], [0.057, 0.036], [0.0605, 0.066], [0.0625, 0.084], [0.0665, 0.086], [0.0695, 0.093], [0.0695, 0.103], [0.0655, 0.109], [0.058, 0.108]], P), NY, MO.xf(W[0], W[1], W[2], 0, 0, 0, 1, 1, 1.07), cf);
+        { const L = b.b[NY], q = L[L.length - 1]; Object.assign(q, { bl: [n + 'Ha', W[1] - 0.006, W[1] + 0.05], ns: true, raw: true }); for (let i = 0; i < q.C.length; i += 3) { const a = Math.atan2(q.P[i] - W[0], q.P[i + 2]), k = 0.88 + 0.12 * Math.cos(a * P / 2 + q.P[i + 1] * 90); q.C[i] *= k; q.C[i + 1] *= k; q.C[i + 2] *= k; } }
+        on(n + 'Ha');
+        if (K.mitt) { b.add(BD.soft(0.052, 0.112, 0.094, { r: 0.022, puff: 0.004, lo: lo }), GM, MO.xf(W[0] + s * 0.002, W[1] - 0.05, W[2]), g(0.95)); raw(GM); b.add(BD.soft(0.07, 0.056, 0.092, { r: 0.024, puff: 0.004, lo: lo }), GM, MO.xf(W[0] - s * 0.022, W[1] - 0.096, W[2], 0, 0, s * 0.1), g(0.88)); raw(GM);
+          b.add(BD.soft(0.028, 0.064, 0.03, { r: 0.012, puff: 0.002, lo: lo }), GM, MO.xf(W[0] - s * 0.022, W[1] - 0.05, W[2] + 0.05, 0, 0, s * 0.45), g(0.9)); raw(GM); }
+        else BD.hand({ b: b, lo: lo, mat: GM, col: g(0.95), k: 1.14 }, s); }
+      else { const gl = MO.gear.col(NY, K.side === 'f' ? 0x4f4636 : 0x222321), g = (v) => [gl[0] * v, gl[1] * v, gl[2] * v];
+        on(n + 'Fo'); b.add(MO.lathe([[0.034, -0.024], [0.0385, -0.012], [0.0415, 0.004], [0.047, 0.02], [0.0525, 0.034], [0.055, 0.05], [0.055, 0.056], [0.052, 0.059], [0.046, 0.058]], lo ? 8 : 14), NY, MO.xf(W[0], W[1], W[2], 0, 0, 0, 1, 1, 1.07), g(0.8)); Object.assign(b.b[NY][b.b[NY].length - 1], { bl: [n + 'Ha', W[1] - 0.006, W[1] + 0.04], raw: true, ns: true });      // the glove's cuff, over the sleeve
+        on(n + 'Ha'); BD.hand({ b: b, lo: lo, mat: NY, col: g(0.98), k: 1.1 }, s); b.bone = BI[n + 'Ha'];
+        b.add(BD.soft(0.012, 0.03, 0.078, { r: 0.005, puff: 0.002, lo: lo }), HD, MO.xf(W[0] + s * 0.0225, W[1] - 0.072, W[2], 0, 0, s * -0.12), MO.gear.col(HD, K.hard, 0.85)); raw(HD); } }
+    // --- legs: trousers bloused over laced boots, mud and dust climbing them from the ground (in winter the cloth there is wet and
+    //     grey instead: the snow caked on it is gear.js's frost)
+    Object.assign(cx, { col: TR, loose: C ? 0.8 : 1, plain: C, mud: !C, wet: WK, tuck: !C && K.legging, pad: !C && K.knee });
+    for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', x = J[n + 'Th'][0]; BD.trousers(cx, s);
+      BD.boot({ b: b, BI: BI, lo: lo, mat: BT, col: BC, sole: C ? 0.5 : MO.gear.col(HD, 0x17150f), lace: C || K.legging ? null : MO.gear.col(HD, K.boot, 0.45), mud: !C, wet: WK }, s);
+      if (!C && K.legging) {      // winter, ours: canvas leggings from under the knee over the boot top (the snow cakes on them), hooks up the outside
+        const cr = BD.creases([{ m: 1, k: 80, p: 1.4, d: 0.004, w: 5 }, { m: -2, k: 40, p: 3, d: 0.003, w: 4 }], 7 + s), m = lo ? 9 : 16, R = [[0.455, 0.08, 0.087, 0.004, 0.55], [0.449, 0.0925, 0.1, 0.004, 0.9], [0.42, 0.092, 0.1, 0.002, 1], [0.385, 0.092, 0.1, 0, 1], [0.35, 0.095, 0.103, -0.003, 1.02], [0.315, 0.0955, 0.1035, -0.004, 1], [0.28, 0.091, 0.099, -0.004, 0.97], [0.245, 0.083, 0.091, -0.004, 1], [0.21, 0.078, 0.087, -0.003, 1], [0.175, 0.0745, 0.085, -0.001, 0.97], [0.148, 0.074, 0.087, 0.003, 0.9], [0.13, 0.072, 0.09, 0.008, 0.85], [0.122, 0.064, 0.08, 0.008, 0.5]];
+        const P = (r, q, flat) => { const p = [], sh = []; for (let k = 0; k < q; k++) { const a = -PI / 2 + k / q * 2 * PI, g = flat || r[0] > 0.44 || r[0] < 0.14 ? [0, 1] : cr(a, r[0]); p.push([s * (x * s + Math.sin(a) * (r[1] + g[0])), r[0], r[3] + Math.cos(a) * (r[2] + g[0])]); sh.push(r[4] * g[1] * (1 - 0.22 * sat(-Math.sin(a)))); } return { p: p, sh: sh, b: [BI[n + 'Sh'], BI[n + 'Ft']], w: r[0] > 0.15 ? 1 : 0.85 }; };
+        BD.loft(b, NY, (lo ? R.filter((r, i) => i < 2 || i % 2) : R).map((r) => P(r, m)), { col: MO.gear.col(NY, K.legging), flip: s < 0, ns: true });
+        on(n + 'Sh'); if (!lo) for (const [y, r] of [[0.2, 0.077], [0.26, 0.087], [0.32, 0.096], [0.38, 0.093], [0.43, 0.093]]) { b.add(new THREE.SphereGeometry(0.0065, 6, 4), HD, MO.xf(x + s * r, y, -0.004), MO.gear.col(HD, 0x3a342c)); raw(HD); BD.cord(b, HD, [[x + s * (r + 0.004), y, -0.004], [x + s * (r - 0.001), y + 0.018, -0.026]], 0.0022, MO.gear.col(HD, 0x2a2622), 4); } } }
     // --- weapon, built around its grip (the gun bone's origin). Its grips are dark bakelite and its sling webbing (the kit's
     //     hard and nylon materials, so the figure needs no leather of its own)
-    on('gun'); const g = J.gun, gb = (mat, w, h, d, x, y, z, o) => box(mat, w, h, d, g[0] + x, g[1] + y, g[2] + z, o);
-    const gc = (mat, r1, r2, h, x, y, z, n, col) => b.cyl(mat, r1, r2, h, g[0] + x, g[1] + y, g[2] + z, { rx: PI / 2, seg: n || 8, col: col });
-    if (kind === 's') {      // submachine gun: receiver tube, barrel, long straight magazine, pistol grip, folding steel stock
-      const bk = MO.gear.col(HD, 0x2a2420);
-      gc(ST, 0.019, 0.019, 0.34, 0, 0.035, 0.08, 10); gc(ST, 0.0095, 0.0095, 0.16, 0, 0.035, 0.32, 8); gc(ST, 0.014, 0.014, 0.02, 0, 0.035, 0.4, 8);
-      gb(HD, 0.03, 0.03, 0.27, 0, 0.004, 0.07, { col: bk }); gb(HD, 0.03, 0.095, 0.036, 0, -0.04, -0.012, { rx: 0.3, col: bk });
-      gb(ST, 0.032, 0.05, 0.048, 0, -0.012, 0.115); gb(ST, 0.022, 0.22, 0.034, 0, -0.14, 0.12, { rx: 0.05 }); gb(ST, 0.012, 0.016, 0.05, 0, -0.03, 0.02);
-      gb(ST, 0.014, 0.014, 0.03, -0.022, 0.035, 0.1); gb(ST, 0.006, 0.02, 0.012, 0, 0.06, 0.38); gb(ST, 0.012, 0.02, 0.02, 0, 0.058, -0.04);
-      for (const s of [-1, 1]) gb(ST, 0.007, 0.008, 0.29, s * 0.014, 0.0, -0.21, { rx: 0.09 });
-      gb(ST, 0.036, 0.1, 0.014, 0, -0.02, -0.345, { rx: -0.05 }); gb(ST, 0.03, 0.012, 0.02, 0, 0.018, -0.055);
-    } else if (!C) {                 // bolt-action rifle: walnut stock with a pistol-grip wrist, receiver, barrel, bands, bolt handle
-      const stock = MO.extrude([[-0.318, 0.03], [-0.07, 0.024], [-0.015, 0.02], [0.02, 0.03], [0.62, 0.03], [0.645, 0.016], [0.625, -0.012], [0.12, -0.022], [0.09, -0.036],
-        [0.03, -0.036], [0.005, -0.026], [-0.025, -0.052], [-0.06, -0.058], [-0.09, -0.042], [-0.318, -0.112]], 0.042);
-      b.add(stock, 'walnut', MO.xf(g[0], g[1], g[2], 0, -PI / 2, 0), 0.8);
-      gb('walnut', 0.032, 0.02, 0.25, 0, 0.053, 0.33, { col: 0.75 });
-      gc(ST, 0.016, 0.016, 0.23, 0, 0.045, 0.085, 10); gc(ST, 0.0085, 0.0095, 0.6, 0, 0.045, 0.5, 8);
-      gb(ST, 0.046, 0.075, 0.012, 0, 0.018, 0.4); gb(ST, 0.044, 0.07, 0.014, 0, 0.022, 0.6); gb(ST, 0.046, 0.146, 0.008, 0, -0.041, -0.318, { rx: 0.0 });
-      gb(ST, 0.006, 0.022, 0.012, 0, 0.062, 0.79); gb(ST, 0.024, 0.012, 0.04, 0, 0.061, 0.24); gb(ST, 0.012, 0.014, 0.055, 0, -0.04, 0.045);
-      b.cyl(ST, 0.0045, 0.0045, 0.055, g[0] - 0.038, g[1] + 0.035, g[2] + 0.03, { rz: PI / 2 + 0.5, seg: 5 }); sph(ST, 0.011, g[0] - 0.062, g[1] + 0.02, g[2] + 0.03, 1, 1, 1, 1, 6, 4);
-      gb(NY, 0.008, 0.024, 0.6, 0.024, -0.035, 0.08, { rx: 0.06, col: MO.gear.col(NY, 0x2c2d29) });           // sling along the left side
+    on('gun'); const g = J.gun, AC = { b: b, g: g, lo: lo }, SL = { mat: NY, col: MO.gear.col(NY, 0x2c2d29) };      // (what each looks like: arms.js)
+    if (kind === 's') MO.arms.smg(AC, { grip: { mat: HD, col: MO.gear.col(HD, 0x2a2420) } });
+    else if (!C) { MO.arms.rifle(AC, { semi: kind === 'f', sling: SL });
       if (WK && K.side === 'e') for (const [z, y, l, w, h] of [[0.29, 0.018, 0.05, 0.026, 0.044], [0.5, 0.018, 0.07, 0.026, 0.044], [-0.2, -0.024, 0.08, 0.025, 0.053]])      // winter: white tape wound round the fore-end and the butt
         b.add(new THREE.CylinderGeometry(1, 1, l, 8, 1, true), NY, MO.xf(g[0], g[1] + y, g[2] + z, PI / 2, 0, 0, w, 1, h), MO.gear.col(NY, 0xa9aaa3));
     }
@@ -314,33 +208,36 @@
     { let n = 0; const big = [];
       for (const mat in b.b) for (const q of b.b[mat]) { if (q.ns || q.P.length <= 108) continue; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9;
         for (let i = 0; i < q.P.length; i += 3) { const x = q.P[i], y = q.P[i + 1], z = q.P[i + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; }
-        if (Math.max(x1 - x0, y1 - y0, z1 - z0) < 0.12) continue; const S = q.S && !q.W ? q.S : q.P; big.push([q, S]); n += S.length / 3; }
+        if (Math.max(x1 - x0, y1 - y0, z1 - z0) < 0.12) continue; const S = q.SH ? q.SH.P : q.S && !q.W ? q.S : q.P; big.push([q, S]); n += S.length / 3; }
       const P = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4); let o = 0;
-      for (const [q, S] of big) { const c = S.length / 3; P.set(S, o * 3); for (let i = 0; i < c; i++) { const w = q.W && S === q.P ? q.W[i] : 1; si[(o + i) * 4] = q.bone; sw[(o + i) * 4] = w; if (w < 1) { si[(o + i) * 4 + 1] = q.bone2; sw[(o + i) * 4 + 1] = 1 - w; } } o += c; }
+      for (const [q0, S] of big) { const c = S.length / 3, q = q0.SH || q0; P.set(S, o * 3); for (let i = 0; i < c; i++) { const w = q.W && S === q.P ? q.W[i] : 1; si[(o + i) * 4] = q.VB ? q.VB[i] : q.bone; sw[(o + i) * 4] = w; if (w < 1) { si[(o + i) * 4 + 1] = q.VB ? q.V2[i] : q.bone2; sw[(o + i) * 4 + 1] = 1 - w; } } o += c; }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
-      g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 2.2); shadowGeo[key] = g; }
+      g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 2.2); shadowGeo[key] = BD.weld(g); }
     for (const mat in b.b) { const L = b.b[mat]; let n = 0; L.forEach((q) => { n += q.P.length / 3; });
       const geo = b.merged(mat, false), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4); let o = 0;
-      L.forEach((q) => { const c = q.P.length / 3; for (let i = 0; i < c; i++) { const w = q.W ? q.W[i] : 1; si[(o + i) * 4] = q.bone; sw[(o + i) * 4] = w; if (w < 1) { si[(o + i) * 4 + 1] = q.bone2; sw[(o + i) * 4 + 1] = 1 - w; } } o += c; });
+      L.forEach((q) => { const c = q.P.length / 3; for (let i = 0; i < c; i++) { const w = q.W ? q.W[i] : 1; si[(o + i) * 4] = q.VB ? q.VB[i] : q.bone; sw[(o + i) * 4] = w; if (w < 1) { si[(o + i) * 4 + 1] = q.VB ? q.V2[i] : q.bone2; sw[(o + i) * 4 + 1] = 1 - w; } } o += c; });
       geo.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
       if (WK && MO.gear.SNOWY[mat]) { const fr = new Float32Array(n); let f = 0; L.forEach((q) => { const a = MO.gear.frost(q, K.frost); fr.set(a, f); f += a.length; }); geo.setAttribute('aSnow', new THREE.BufferAttribute(fr, 1)); }      // winter: the snow on him (gear.js)
-      geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 2.2); geos[mat] = geo; }
+      geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 2.2); geos[mat] = BD.weld(geo); }
     rigs[key] = geos;
   }
+  /* the figure once more for a man further off than figThin metres (MO.body.thin), made with the rig, before play */
+  const thins = {}, CELL = 0.035;
+  const thinOf = (key) => { if (!thins[key]) { const o = thins[key] = {}; for (const mat in rigs[key]) o[mat] = MO.body.thin(rigs[key][mat], CELL, BI.gun); } return thins[key]; };
   const dressed = {};
   function makeBody(kind) {
     const group = new THREE.Group(), bones = {}, list = [];
     NAMES.forEach((n) => { const bn = new THREE.Bone(); bn.name = n; bones[n] = bn; list.push(bn); });
     NAMES.forEach((n) => { const p = PARENT[n], j = J[n]; if (p) { bones[p].add(bones[n]); bones[n].position.set(j[0] - J[p][0], j[1] - J[p][1], j[2] - J[p][2]); } else { group.add(bones[n]); bones[n].position.set(j[0], j[1], j[2]); } });
     group.updateMatrixWorld(true); const sk = new THREE.Skeleton(list), kits = MO.gear.KITS[kind], ki = kits ? MO.gear.pick(kind) : 0;
-    const add = (key, hide) => { const geos = rigs[key];
-      for (const mat in geos) { const m = new THREE.SkinnedMesh(geos[mat], MO.mat(mat)); m.castShadow = false; m.receiveShadow = true; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = true; if (hide) m.visible = false; group.add(m); }
+    const lo = MO.R.Q.name === 'low', add = (key, hide, far) => { const geos = rigs[key], fg = rigs[far || key], tg = thinOf(far || key);
+      for (const mat in geos) { const m = new THREE.SkinnedMesh(geos[mat], MO.mat(mat)); m.userData.fine = geos[mat]; m.userData.plain = fg[mat] || geos[mat]; m.userData.thin = tg[mat] || m.userData.plain; m.castShadow = false; m.receiveShadow = true; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = true; if (hide) m.visible = false; group.add(m); }
       const sh = new THREE.SkinnedMesh(shadowGeo[key], shadowMat); sh.castShadow = true; sh.layers.set(2); sh.bind(sk, new THREE.Matrix4()); if (hide) sh.visible = false; group.add(sh); return sh; };
-    const sh = add(rig(kind, ki), false);
+    const sh = add(rig(kind, ki), false, lo ? null : rig(kind, ki, true));
     // The first figure of a kind (the one the loading screen draws while the shaders are built: see main.js) also carries every
     // other loadout of his kind, hidden. The warm-up draws what is hidden too, so every loadout is on the graphics card before play
     // starts, and the first time a man in a new loadout comes round a corner nothing is sent to it.
-    if (kits && !dressed[kind + MO.gear.tag()]) { dressed[kind + MO.gear.tag()] = true; for (let i = 0; i < kits.length; i++) if (i !== ki) add(rig(kind, i), true); }      // (per season: a winter mission's are the winter ones)
+    if (kits && !dressed[kind + MO.gear.tag()]) { dressed[kind + MO.gear.tag()] = true; for (let i = 0; i < kits.length; i++) { if (i !== ki) add(rig(kind, i), true); if (!lo) add(rig(kind, i, true), true); } }      // (per season: a winter mission's are the winter ones)
     return { group: group, b: bones, shadow: sh, kit: ki };
   }
 
@@ -385,7 +282,7 @@
       o = o || {}; this.kind = kind; this.x = x; this.z = z; this.h = o.face || 0; this.hp = T.hp[kind] || T.hp.r; this.alive = true;
       this.mg = !!o.mg; this.hold = this.mg; this.arc = o.arc || 1.15; if (this.mg) this.hp = T.hp.mg;
       this.cover = null; this.duck = 0; this.wantDuck = false; this.noLosT = 0; this.nade = !this.mg && Math.random() < 0.65 ? 1 : 0;
-      this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0 }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
+      this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0, drowsy: o.drowsy || 0 }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
       this.aware = 0; this.seen = { x: 0, z: 0, t: -99 }; this.path = null; this.pi = 0; this.repath = 0; this.speed = 0; this.ph = Math.random() * 6; this.aim = 0; this.crouch = 0; this.wantCrouch = false;
       this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.vx = 0; this.vz = 0; this.kill = null; this.rag = null; this.los = false; this.sawT = -99; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0; this.noPathT = 0; this.stT = 0; this.stD = 0; this.stN = 0; this.stAt = -99;
       this.y = o.perch !== undefined ? o.perch : MO.phys.floor(x, 0, z, 0.2);        // feet height: the ground, or a low raised floor such as a bridge deck
@@ -467,7 +364,7 @@
       this.think -= dt;
       if (this.think <= 0) { this.think = 0.14 + Math.random() * 0.06;
         const fx = Math.sin(this.h), fz = Math.cos(this.h), dot = d > 0.01 ? (dx * fx + dz * fz) / d : 1;
-        const range = (this.state === 'combat' ? 70 : this.mg ? 50 : 34) * (P.proneK > 0.5 ? 0.38 : P.crouchK > 0.5 ? 0.62 : 1) * (1 + 0.5 * P.noise);
+        const range = (this.state === 'combat' ? 70 : this.mg ? 50 : 34) * (P.proneK > 0.5 ? 0.38 : P.crouchK > 0.5 ? 0.62 : 1) * (1 + 0.5 * P.noise) * (this.state === 'combat' || !this.post || !this.post.drowsy || P.crouchK <= 0.5 && P.proneK <= 0.5 ? 1 : this.post.drowsy);      // (drowsy: a post where a man kept low is to have a chance, 0 to 1 of the usual distance and speed of noticing, and none at all close behind his back)
         const inArc = !this.hold || d < 2.5 || Math.abs(MO.angDiff(this.post.face, Math.atan2(dx, dz))) < this.arc;
         const fight = this.state === 'combat', Fo = this.focus, hunt = !!(Fo && Fo.live) && !fight;
         if (hunt) { const fd = Math.hypot(Fo.x - this.x, Fo.z - this.z), ey = this.y + 1.55 - this.crouch * 0.5 - this.low();      // his eyes on the man he is after: chest, else head
@@ -475,12 +372,12 @@
           if (fl && !this.fLos) this.fireT = Math.max(this.fireT, T.hunt.react[0] + Math.random() * T.hunt.react[1]);
           this.fLos = fl; }
         else this.fLos = false;
-        let see = P.alive && inArc && d < (hunt ? Math.min(range, T.hunt.notice) : range) && (dot > (fight ? -0.3 : 0.25) || d < 2.5) && firstClear(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4 - this.low(), this.z, SIGHT, null);
+        let see = P.alive && inArc && d < (hunt ? Math.min(range, T.hunt.notice) : range) && (dot > (fight ? -0.3 : 0.25) || d < 2.5 && !(this.post && this.post.drowsy && !fight && dot < 0 && P.crouchK > 0.5)) && firstClear(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4 - this.low(), this.z, SIGHT, null);
         if (see && (MO.mission.state === 'intro' || MO.mission.state === 'cine') && !fight) see = false;     // nobody notices you during the opening title (or the film before it: cine.js)
         if (see) this.sawT = MO.time;
         this.los = see || fight && MO.time - this.sawT < T.losHold;      // one glimpse holds him on you for a moment (see the top of this file)
         if (see) { this.seen.x = px; this.seen.z = pz; this.seen.t = MO.time;
-          if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise); if (this.aware >= 1) { this.alert(px, pz, true); EN.shout(this.x, this.z, 30, px, pz); MO.emit('spotted', this); } } }
+          if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise) * (this.post && this.post.drowsy && (P.crouchK > 0.5 || P.proneK > 0.5) ? this.post.drowsy : 1); if (this.aware >= 1) { this.alert(px, pz, true); EN.shout(this.x, this.z, 30, px, pz); MO.emit('spotted', this); } } }
         else if (this.state !== 'combat') this.aware = Math.max(0, this.aware - 0.05);
         if (this.state !== 'combat' && P.noise > 0.8 && d < 9 && P.alive) this.alert(px, pz, false);
         // --- his mark: the nearest of ours in his sight (and, for a man on a machine gun, in his arc), while he is in a fight
@@ -553,6 +450,7 @@
       this.speed = MO.damp(this.speed, sp, 8, dt);
       if (this.speed > 0.05) { const wd = Math.hypot(tx - this.x, tz - this.z) || 1; let nx = this.x + (tx - this.x) / wd * this.speed * dt, nz = this.z + (tz - this.z) / wd * this.speed * dt;
         for (const o of EN.list) { if (o === this || !o.alive) continue; const ox = nx - o.x, oz = nz - o.z, od = Math.hypot(ox, oz); if (od < 0.7 && od > 1e-3) { nx += ox / od * (0.7 - od) * 0.5; nz += oz / od * (0.7 - od) * 0.5; } }
+        if (P.alive && Math.abs(P.pos.y - this.y) < 1.4) { const ex = nx - P.pos.x, ez = nz - P.pos.z, ed = Math.hypot(ex, ez); if (ed < 1.15 && ed > 1e-3) { const k = Math.min(1.15 - ed, this.speed * 1.2 * dt) / ed; nx += ex * k; nz += ez * k; } }      // (nor through you: he stops at arm's length)
         MO.phys.move(tmp, nx, 0, nz, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += this.speed * dt * (run ? 2.3 : 3.0);
         this.y = MO.damp(this.y, MO.phys.floor(this.x, 0, this.z, 0.2), 14, dt); }
       // --- a hit's shove: a quick step or two the way it pushed him (not a man on a gun, on a perch or on the ground)
@@ -635,9 +533,17 @@
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
       MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35;
     }
+    /* which of his three figures is drawn: the plain one once he is small on the screen (figFine metres from the camera, further
+       when it is zoomed in) and the thinned one beyond figThin, where a pixel covers more than its corners were moved, with a little between going and coming back so he never flickers from one to the other. close: always
+       the full one (the Locker's, held up in front of its own camera). */
+    detail() {
+      const C = MO.R.camera, d = Math.hypot(this.x - C.position.x, this.y + 1 - C.position.y, this.z - C.position.z) * Math.tan(C.fov * PI / 360) * 1.57, Q = MO.R.Q, was = this.far || 0, far = this.close ? 0 : d > Q.figThin * (was > 1 ? 0.88 : 1) ? 2 : d > (Q.figFine || 0) * (was ? 0.88 : 1) ? 1 : 0;
+      if (far === was) return; this.far = far; for (const m of this.group.children) if (m.userData.fine) m.geometry = far > 1 ? m.userData.thin : far ? m.userData.plain : m.userData.fine;
+    }
     pose(dt, sp, d) {
       const b = this.b, g = this.group, PP = MO.player.pos; g.position.set(this.x, this.y, this.z);
       this.sh.visible = Math.abs(this.x - PP.x) < MO.R.Q.figShadow && Math.abs(this.z - PP.z) < MO.R.Q.figShadow;      // he casts a shadow only when near you
+      this.detail();
       if (!this.alive) { if (!this.rag) this.rag = MO.rag.make(this, this.kill); MO.rag.update(this.rag, this, dt); return; }
       g.rotation.set(0, this.h, 0); dt = MO.clamp(dt || 0.016, 1e-4, 0.1);
       const K = GS[this.kind] || GS.r, L = MO.lerp, sat = MO.sat, sm = MO.smooth, TAU = PI * 2, R = this.rx;
@@ -735,7 +641,17 @@
      whoever owns them. drive: walk toward tx,tz at sp metres a second (0 stands), turn to face, raise the weapon, kneel. */
   EN.extra = [];      // actors a mission owns (mission 5's courier): taken away with the enemy at every start, retry and quit
   EN.dress = (kind, ki) => rig(kind, ki);      // make a kit's figure ahead of time (Warzone's lobby, so nobody waits for it in the match)
-  EN.actor = (kind, x, z, temp) => { const s = new Soldier(kind, x, z, {}); if (temp) EN.extra.push(s); return s; };
+  /* TELLING YOUR OWN MEN FROM THEIRS without the name tags: in the campaign every one of yours wears a pale blue band of cloth round each upper arm, the colour your side wears in Warzone (the
+     other side wears nothing there). Its own plain colour, not lit, or at night on Low it would be as dark as the sleeve; how bright goes by
+     the mood's light, so it is cloth and not a lamp. Past 15 m it grows with the distance, as Warzone's do (mp.js, which has its own). */
+  let bandGeo = null; const BAND = { night: 0.6, day: 0.8, near: 0.14 };      // near: how much of that within 4 m (in full from 20 m)
+  EN.band = (s) => { if (!bandGeo) bandGeo = new THREE.CylinderGeometry(0.084, 0.079, 0.13, 12, 1, true);
+    const mat = new THREE.MeshBasicMaterial();
+    s.bands = ['lUp', 'rUp'].map((k) => { const m = new THREE.Mesh(bandGeo, mat); m.position.set(0, -0.15, 0); m.castShadow = false; m.name = 'band'; s.b[k].add(m); return m; }); EN.bandSize(s); };
+  EN.bandSize = (s) => { if (!s.bands) return; const c = MO.R.camera.position, d = Math.hypot(s.x - c.x, s.z - c.z), k = MO.clamp(d / 15, 1, 2.2), h = (MO.mood && MO.mood.hor) || [0, 0, 0];
+    for (const m of s.bands) m.scale.set(1 + (k - 1) * 0.5, k, 1 + (k - 1) * 0.5);
+    s.bands[0].material.color.setRGB(0.3, 0.66, 1).multiplyScalar(MO.lerp(BAND.night, BAND.day, MO.sat((h[1] - 0.07) / 0.08)) * MO.lerp(BAND.near, 1, MO.sat((d - 4) / 16))); };      // (the sky at the horizon: about 0.05 at night, 0.15 to 0.18 at dawn and dusk)
+  EN.actor = (kind, x, z, temp) => { const s = new Soldier(kind, x, z, {}); if (kind === 'f' && !MO.mp && !window.IV_MP) EN.band(s); if (temp) EN.extra.push(s); return s; };
   EN.drive = (s, dt, tx, tz, sp, face, aim, crouch, pitch) => {
     s.state = sp > 2 ? 'combat' : 'idle'; s.speed = MO.damp(s.speed, sp, 8, dt);
     if (s.speed > 0.05) { const wd = Math.hypot(tx - s.x, tz - s.z) || 1; MO.phys.move(tmp, s.x + (tx - s.x) / wd * s.speed * dt, 0, s.z + (tz - s.z) / wd * s.speed * dt, 0.3, 1.7); s.x = tmp.x; s.z = tmp.z;

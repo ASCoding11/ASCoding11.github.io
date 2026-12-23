@@ -73,6 +73,7 @@ Back Room card:
                 <li>Six areas to open, from the Sunny Meadow to Frost Ridge and Ember Canyon</li>
                 <li>Hire lumberjacks, carriers, a cashier, a forklift driver and a foreman, each one bought on its own pad</li>
                 <li>Helpers who nap or play on their phones: walk over to wake them for a burst of speed</li>
+                <li>Build a treehouse with your own hands, piece by piece, in the woods you choose, and ride its zip line across the camp</li>
                 <li>Your helpers keep earning at half speed while you're away, for up to 3 hours</li>
                 <li>Start a new camp for Legacy points that raise all your income for good</li>
               </ul>
@@ -103,6 +104,7 @@ Spanish for the card and the phone row (`es.js`):
     "Six areas to open, from the Sunny Meadow to Frost Ridge and Ember Canyon": "Seis zonas para abrir, de la pradera a Cresta Helada y el Cañón de Brasas",
     "Hire lumberjacks, carriers, a cashier, a forklift driver and a foreman, each one bought on its own pad": "Contrata leñadores, cargadores, un cajero, un montacarguista y un capataz, cada uno en su propia placa",
     "Helpers who nap or play on their phones: walk over to wake them for a burst of speed": "Ayudantes que se duermen o miran el móvil: acércate a despertarlos y trabajarán más rápido un rato",
+    "Build a treehouse with your own hands, piece by piece, in the woods you choose, and ride its zip line across the camp": "Construye con tus manos una casa del árbol, pieza a pieza y de la madera que elijas, y cruza el campamento en su tirolina",
     "Your helpers keep earning at half speed while you're away, for up to 3 hours": "Tus ayudantes siguen ganando a media velocidad mientras no estás, hasta 3 horas",
     "Start a new camp for Legacy points that raise all your income for good": "Empieza un campamento nuevo y gana puntos de Legado que suben tus ingresos para siempre",
     "WASD or the arrow keys to walk, or hold the mouse button and point. On a phone, drag anywhere for a joystick. Works either way up. Pick Low, Medium or High graphics in Settings.": "WASD o las flechas para caminar, o mantén pulsado el botón del mouse y apunta. En el móvil, arrastra en cualquier parte para usar un joystick. Funciona en vertical y en horizontal. Elige gráficos bajos, medios o altos en Ajustes.",
@@ -214,6 +216,7 @@ Back Room card:
                 <li>Six mines, from Sunny Hollow to Prism Deep, with 10 shafts each and 13 ores from coal to opal</li>
                 <li>Hire a manager for every shaft, the lift and the minecart, each with a timed power: Dig Rush, Express or Hustle</li>
                 <li>Catch slackers napping or on their phones and tap them back to work, hire extra hands for every shaft, then a Foreman, a Supervisor and a break room to keep things running</li>
+                <li>Drive a little digger under the mine and dig up six old creatures bone by bone, from a triceratops to a dragon</li>
                 <li>Upgrade x1, x10, x50 or Max; every milestone level doubles output and adds miners</li>
                 <li>Cash in for Stars that raise all income and buy Star Powers, plus 39 goals and 32 trophies</li>
                 <li>Earns while you're away, at half speed, for up to 3 hours, from every part with a manager</li>
@@ -242,6 +245,7 @@ Spanish for the card and the phone row (`es.js`):
     "Six mines, from Sunny Hollow to Prism Deep, with 10 shafts each and 13 ores from coal to opal": "Seis minas, de Hondonada Soleada a Abismo Prisma, con 10 pozos cada una y 13 minerales, del carbón al ópalo",
     "Hire a manager for every shaft, the lift and the minecart, each with a timed power: Dig Rush, Express or Hustle": "Contrata un gerente para cada pozo, el ascensor y la vagoneta, cada uno con un poder temporal",
     "Catch slackers napping or on their phones and tap them back to work, hire extra hands for every shaft, then a Foreman, a Supervisor and a break room to keep things running": "Pilla a los vagos durmiendo o con el móvil y tócalos para que vuelvan al trabajo, contrata ayudantes extra para cada pozo, y luego un capataz, una supervisora y una sala de descanso para que todo siga en marcha",
+    "Drive a little digger under the mine and dig up six old creatures bone by bone, from a triceratops to a dragon": "Maneja una pequeña excavadora bajo la mina y desentierra hueso a hueso seis criaturas antiguas, de un triceratops a un dragón",
     "Upgrade x1, x10, x50 or Max; every milestone level doubles output and adds miners": "Mejora x1, x10, x50 o Máx; cada nivel clave duplica la producción y suma mineros",
     "Cash in for Stars that raise all income and buy Star Powers, plus 39 goals and 32 trophies": "Canjea por Estrellas que suben todos los ingresos y compran Poderes Estelares, además de 39 objetivos y 32 trofeos",
     "Earns while you're away, at half speed, for up to 3 hours, from every part with a manager": "Gana mientras no estás, a media velocidad, hasta 3 horas, con cada parte que tenga gerente",

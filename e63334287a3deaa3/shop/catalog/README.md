@@ -8,8 +8,7 @@ them.
   Wet Paint with its own `js/locker.js`, WWII: Frontline and Ironwing with their own `js/locker.js`, Warzone with Frontline's, the three tycoon games
   with `tycoon-looks.js`), where only the captains see them. `shop/tools/server-data.js` reads them (in name order, after
   `cosmetics.js` and `wallet.js`), and writes every item into `functions/_catalog.js` with its price and a 1 at the end
-  that means "not on sale yet". The wallet refuses those items with reason `soon` (buy and gift), `owned.js` never counts
-  them, and no pack may hold one. The only page that reads them is the admin page's Pricing tab, in a sandbox, to show
+  that means "not on sale yet". No drop holds one, and `owned.js` never counts them. The only page that reads them is the admin page's Pricing tab, in a sandbox, to show
   and change their prices; it finds them through `files.json`, the list of files that `server-data.js` writes here.
 - A file whose name starts with `_` is skipped: `_example.js` is the template.
 - After adding, changing or removing a file, run `node e63334287a3deaa3/shop/tools/server-data.js` from the repo root
@@ -39,8 +38,8 @@ like, in which currency), then is one call:
   keeps that one.
 - `prices`: a row for each slot that has none in `PRICEBOOK` yet: five amounts, for common, uncommon, rare, epic and
   legendary, in that currency, set to what the real game charges for that kind of thing. They become dollars at the
-  currency's smallest regular pack price, snap to the nearest `LADDER` price ($0.49 to $49.99), and then become mangos
-  the way every price does (`usdToMangos`).
+  currency's smallest regular pack price, times `PRICE_SCALE` (0.6: 40% off), snap to the nearest `LADDER` price ($0.29
+  to $49.99), and then become mangos the way every price does (`usdToMangos`).
 - `slots`: `[slot, label, list, from]`.
   - `slot`: lower-case letters and digits, starting with a letter, up to 12.
   - `list`: the items in rarity runs, `c:` common, `u:` uncommon, `r:` rare, `e:` epic, `l:` legendary, separated by `|`,
@@ -60,7 +59,8 @@ like, in which currency), then is one call:
 
 1. Make the game draw the new items (by slot and number, the way it draws its items now).
 2. Add `live: true` to its file, load the file on the game's page and the shop page straight after `cosmetics.js`,
-   and run `server-data.js`: the items lose their "not on sale yet" mark and sell at the price-book price.
+   and run `server-data.js`: the items lose their "not on sale yet" mark and join the game's drops (`drops()` in
+   `cosmetics.js`; nothing is sold on its own), which are priced from the price book.
 3. From then on, never rename, reorder or remove one of its items: players own them by id.
 
 The tycoon games are past step 1: their files list exactly what the game draws (`js/looks.js`), and the game fetches its

@@ -109,6 +109,10 @@
     if (kind === 'down') { x.beginPath(); x.moveTo(64, 30); x.lineTo(64, 86); x.moveTo(40, 64); x.lineTo(64, 90); x.lineTo(88, 64); x.stroke(); }
     else if (kind === 'up') { x.beginPath(); x.moveTo(64, 96); x.lineTo(64, 40); x.moveTo(40, 62); x.lineTo(64, 36); x.lineTo(88, 62); x.stroke(); }
     else if (kind === '$') { x.font = 'bold 76px Nunito, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('$', 64, 68); }
+    else if (kind === 'serve') {   // a shopping bag: this is where customers get what they came for ($ is the cash spot)
+      x.beginPath(); x.moveTo(38, 52); x.lineTo(90, 52); x.lineTo(95, 98); x.lineTo(33, 98); x.closePath(); x.fill(); x.stroke();
+      x.lineWidth = 7; x.beginPath(); x.moveTo(50, 50); x.bezierCurveTo(50, 24, 78, 24, 78, 50); x.stroke();
+    }
     else if (kind === 'star') { x.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 18 : 40; x.lineTo(64 + Math.cos(a) * r, 64 + Math.sin(a) * r); } x.closePath(); x.fill(); }
     var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
   }
@@ -121,7 +125,14 @@
     return g;
   }
   var dashTex = null;
-  function padMesh(r) {
+  var PICTS = {};
+  function pictTex(e) {
+    if (PICTS[e]) return PICTS[e];
+    var cv = document.createElement('canvas'); cv.width = cv.height = 128; var x = cv.getContext('2d'); x.font = '92px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, 64, 70);
+    var t = PICTS[e] = new THREE.CanvasTexture(cv); t.anisotropy = 4; if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding; return t;
+  }
+  // pict: a little picture of what it is (an emoji), painted in the middle
+  function padMesh(r, pict) {
     // a yellow pad (the words call them that): a yellow dashed frame on a faint yellow floor; paying in fills it solid
     if (!dashTex) {
       var cv = document.createElement('canvas'); cv.width = cv.height = 128; var x = cv.getContext('2d');
@@ -136,6 +147,7 @@
     var fill = new THREE.Mesh(new THREE.PlaneGeometry(s * 0.94, s * 0.94), basic('#ffd23f', { transparent: true, opacity: 0.9, depthWrite: false })); fill.rotation.x = -Math.PI / 2; fill.position.z = -r * 0.94; fillPivot.add(fill);
     var dash = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: dashTex, transparent: true, depthWrite: false })); dash.rotation.x = -Math.PI / 2; dash.position.y = 0.04; g.add(dash);
     fill.renderOrder = 1; dash.renderOrder = 2;   // drawn in this order, and none hides the next: the frame used to hide the paid-in part
+    if (pict) { var ic = new THREE.Mesh(new THREE.PlaneGeometry(r * 1.15, r * 1.15), new THREE.MeshBasicMaterial({ map: pictTex(pict), transparent: true, opacity: 0.85, depthWrite: false })); ic.rotation.x = -Math.PI / 2; ic.position.y = 0.045; ic.renderOrder = 3; g.add(ic); }
     g.userData = { fill: fillPivot, dash: dash, base: base };
     return g;
   }

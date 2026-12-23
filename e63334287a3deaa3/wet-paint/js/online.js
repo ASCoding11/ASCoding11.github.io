@@ -31,7 +31,7 @@
   'use strict';
   if (window.WP_LOCKED || !window.WP || !window.WP.museum) return;
   var WP = window.WP, N = WP.net, M = WP.museum, MAP = WP.MAP, L = window.BackRoomLang, job = M.job, crowd = M.crowd, pos = M.pos, PI = Math.PI;
-  var WRONG = 3, LOCK = 8, RUN = 3.7, SHUTS = [0, 480, 420, 360, 360, 330, 300, 300], SOON = 9000, VISITORS = 34, START = 30, QUIET = 45, ANIMS = [null, 'sketch', 'kneel', 'reach', 'caught', 'cheer'];
+  var WRONG = 3, LOCK = 8, RUN = 3.7, SHUTS = [0, 480, 420, 360, 360, 330, 300, 300], SOON = 9000, VISITORS = 40, START = 30, QUIET = 45, ANIMS = [null, 'sketch', 'kneel', 'reach', 'caught', 'cheer'];
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -41,6 +41,7 @@
   function fill(t, o) { t = L.t(t); for (var k in o) t = t.replace('{' + k + '}', o[k]); return t; }
 
   L.add({
+    '{n}%, by {name}': '{n}\u00a0%, de {name}',
     'Play with friends': 'Juega con amigos', 'Thieves against guards, for two to eight players.': 'Ladrones contra guardias, de dos a ocho jugadores.', 'Your name': 'Tu nombre', 'Make a room': 'Crear una sala', 'Got a code?': '¿Tienes un código?', 'Join': 'Entrar', 'Back': 'Volver',
     'Connecting…': 'Conectando…', 'Room': 'Sala', 'Copy invite link': 'Copiar enlace', 'Link copied': 'Enlace copiado', 'Thieves': 'Ladrones', 'Guards': 'Guardias', 'Steal all three paintings.': 'Roba los tres cuadros.', 'Work out who is stealing.': 'Descubre quién está robando.',
     'Be a thief': 'Ser ladrón', 'Be a guard': 'Ser guardia', 'You are here': 'Estás aquí', 'you': 'tú', 'Start': 'Empezar', 'Leave the room': 'Salir de la sala', 'Send your friends the link, or tell them the code.': 'Envía el enlace a tus amigos o diles el código.',
@@ -50,7 +51,7 @@
     'The thieves win!': '¡Ganan los ladrones!', 'The guards win!': '¡Ganan los guardias!', 'All three paintings are out of the building.': 'Los tres cuadros están fuera del edificio.', 'The guards arrested three visitors.': 'Los guardias arrestaron a tres visitantes.', 'There are no guards left.': 'No quedan guardias.', 'There are no thieves left.': 'No quedan ladrones.',
     'Two out when the museum shuts is enough to win.': 'Con dos fuera cuando cierre el museo, ganas.', 'If two are gone when the museum shuts, the thieves win.': 'Si faltan dos cuando cierre el museo, ganan los ladrones.', 'Two paintings were out when the museum shut.': 'Había dos cuadros fuera cuando cerró el museo.',
     'They made {n} catches.': 'Atraparon a los ladrones {n} veces.', 'The museum shut before the thieves were done.': 'El museo cerró antes de que los ladrones acabaran.', 'Back to the room': 'Volver a la sala', 'out with {n}': 'sacó {n}', 'caught {n} times': 'atrapado {n} veces', 'caught once': 'atrapado una vez', 'never caught': 'nunca atrapado',
-    'You got {name}!': '¡Atrapaste a {name}!', '{guard} caught {name}!': '¡{guard} atrapó a {name}!', '{name} was caught.': 'Atraparon a {name}.', '{name} has a painting. Cover for them!': '{name} tiene un cuadro. ¡Cúbrelo!', '{name} left the round.': '{name} dejó la ronda.', 'You are out, in other clothes: {look}.': 'Estás fuera, con otra ropa: {look}.',
+    'You got {name}!': '¡Atrapaste a {name}!', '{guard} caught {name}!': '¡{guard} atrapó a {name}!', '{name} was caught.': 'Atraparon a {name}.', '{name} has a painting. Cover for them!': '{name} tiene un cuadro. ¡Cúbrelo!', '{name} left the round.': '{name} dejó la ronda.', '{name} lost the connection.': '{name} perdió la conexión.', '{name} is back.': '{name} volvió.', 'You are out, in other clothes: {look}.': 'Estás fuera, con otra ropa: {look}.',
     'That was a visitor!': '¡Era un visitante!', 'They arrested the wrong person!': '¡Arrestaron a la persona equivocada!', 'You lost the connection. Trying again…': 'Se cortó la conexión. Reintentando…', 'Sides swapped for the next round.': 'Los equipos cambian en la próxima ronda.', 'Type the four numbers of the code.': 'Escribe los cuatro números del código.',
     'Could not reach the game server. A school or work network may be blocking it.': 'No se pudo conectar con el servidor. Puede que la red de la escuela o del trabajo lo bloquee.', 'That room is full. Try another code.': 'Esa sala está llena. Prueba otro código.', 'You are already in this room in another tab.': 'Ya estás en esta sala en otra pestaña.'
   });
@@ -86,17 +87,17 @@
   function good(r) { return !!r && typeof r.id === 'string' && +r.t0 > 0 && +r.close > 0 && !!r.sides && Array.isArray(r.ids) && r.ids.length === 3 && r.ids.every(function (id) { return M.world.pictures.some(function (p) { return p.id === id; }); }); }
   function going(r) { return good(r) && !r.over && N.now() < r.t0 + r.close * 1000 + 5000 && (N.now() < r.t0 + 15000 || (R && R.id === r.id && !R.done) || N.here().some(function (p) { return p.rid === r.id && !p.me; })); }
   function uids(r, side) { return Object.keys(r.sides).filter(function (id) { return r.sides[id] === side; }).sort(); }
-  function firstLook(r, id) { return TYPES[(hash(r.id) + uids(r, 't').indexOf(id)) % TYPES.length]; }       // up to four thieves, no two alike at the start
+  function firstLook(r, id) { return TYPES[(hash(r.id) + uids(r, 't').indexOf(id)) % TYPES.length]; }       // the first three thieves start in different clothes, a fourth like one of them
   function lookOf(id) { return R.st.look[id] && TYPES.indexOf(R.st.look[id]) >= 0 ? R.st.look[id] : firstLook(R.r, id); }
   function nameOf(id) { var p = N.who(id); return (p && p.n) || R.names[id] || 'Player'; }
   function secs(t) { return START + (t - R.r.t0) / 1000; }
 
   function begin(r) {
     var me = N.uid, side = r.sides[me], at, i; if (R) stop(); view = 'brief';
-    R = { r: r, id: r.id, side: side, log: [], keys: {}, st: tally(r, []), bodies: {}, names: {}, art: {}, done: false, sentAt: 0, sent: '', changed: 0, tick: 0, paint: 0, n: 0, missing: {}, card: 0 };
+    R = { r: r, id: r.id, side: side, log: [], keys: {}, st: tally(r, []), bodies: {}, names: {}, art: {}, done: false, sentAt: 0, sent: '', changed: 0, tick: 0, paint: 0, n: 0, missing: {}, off: {}, card: 0 };
     N.here().forEach(function (p) { R.names[p.uid] = p.n; }); i = uids(r, side).indexOf(me);
     at = side === 'g' ? [[22.5, 30.6, PI], [21.1, 31.4, PI], [23.9, 31.4, PI], [22.5, 32.4, PI], [20.2, 30.4, PI], [24.8, 30.4, PI], [21.4, 28.8, PI]][i % 7] : quiet(hash(r.id + me), []);
-    job.join({ side: side === 'g' ? 'guard' : 'thief', look: firstLook(r, me), ids: r.ids, shuts: r.close, at: at, rogues: null, crowd: { visitors: VISITORS, guards: 0, seed: r.seed | 0, time: Math.max(0, secs(N.now())), clock: function () { return R ? secs(N.now()) : START; } },
+    job.join({ side: side === 'g' ? 'guard' : 'thief', look: firstLook(r, me), ids: r.ids, tw: r.tw || '', shuts: r.close, at: at, rogues: null, crowd: { visitors: VISITORS, guards: 0, seed: r.seed | 0, time: Math.max(0, secs(N.now())), clock: function () { return R ? secs(N.now()) : START; } },
       need: need(r), thieves: uids(r, 't').length, LOCK: LOCK, RUN: RUN, time: function () { return R ? Math.max(0, (N.now() - R.r.t0) / 1000) : 0; }, step: step, did: did, painted: painted, arrest: arrest, freed: freed, mine: mine, busy: busy, next: next, lost: lost, prog: prog, tags: tags, marks: marks, quit: quit,
       caught: function () { return R ? R.st.caught : 0; }, age: function (f) { return f.hung ? Math.max(0, (N.now() - f.hung) / 1000) : 0; }, seed: function (w) { return hash(r.id + w.id) % 1000003; } });
     Object.keys(r.sides).forEach(function (id) { if (id !== me) body(id); });
@@ -145,11 +146,11 @@
     st.w.forEach(function (q, i) {
       var w = job.wanted[i], o = was.w[i]; w.by = q.by; if (q.step < 3 && w.fake && (w.fake.done || q.step < 2)) job.putBack(w); else if (q.step === 1 && w.step > 1) { w.step = 1; w.copy = null; }
       w.step = q.step; if (q.step === 2 && q.v !== w.v) { w.v = q.v; w.copy = null; picture(w); }
-      if (q.step > 2) { if (!w.fake) job.hang(w); if (!w.fake.done) { w.fake.done = true; w.fake.show(1); w.fake.roll.visible = false; } w.fake.hung = q.hung; w.fake.holds = q.holds; if (q.seen && !w.fake.noticed) w.fake.noticed = true; }
+      if (q.step > 2) { if (!w.fake) job.hang(w); if (!w.fake.done) { w.fake.done = true; w.fake.show(1); w.fake.roll.visible = false; } w.fake.hung = q.hung; w.fake.holds = job.lasting(q.holds); if (q.seen && !w.fake.noticed) w.fake.noticed = true; }
       if (old || q.step === o.step && q.seen === o.seen) return;
       if (q.step === 3 && o.step === 2 && thief && q.by !== me) job.toast(fill('{name} has a painting. Cover for them!', { name: nameOf(q.by) }));
       if (q.step === 4 && o.step === 3 && !st.over) { job.toast(thief ? (st.w.filter(function (z) { return z.step === 4; }).length > 1 ? 'Two pictures are out of the building.' : 'One picture is out of the building.') : 'A picture has left the building.', !thief); WP.sound.play(thief ? 'swap' : 'lost'); }
-      if (q.seen && !o.seen) { job.toast('A fake has been noticed!', true); WP.sound.play('found'); }
+      if (q.seen && !o.seen) { job.noted(w.fake); WP.sound.play('found'); }
     });
     for (id in st.jail) {
       any = true; if (was.jail[id]) continue; b = R.bodies[id]; n = R.bodies[st.jail[id].by];
@@ -177,7 +178,9 @@
   function mine() { return R ? R.st.w.filter(function (w) { return w.step === 3 && w.by === N.uid; }).length : 0; }
   function busy(w) { var i = job.wanted.indexOf(w), k; for (k in R.bodies) if (!R.bodies[k].guard && R.bodies[k].at === i && ANIMS[R.bodies[k].anim] === 'kneel') return true; return false; }
   // the next step for this thief: the earliest that is still to do and that nobody is at; 3 with something to carry out; 4 when it is up to the others
-  function next() { var s = 9; job.wanted.forEach(function (w) { if (w.step < 3 && !(w.step === 1 && busy(w))) s = Math.min(s, w.step); }); if (s < 3) return s; return mine() ? 3 : job.wanted.some(function (w) { return w.step < 3; }) ? 1 : 4; }
+  function next() { var s = 9; job.wanted.forEach(function (w) { if (w.step < 3 && !(w.step === 1 && busy(w))) s = Math.min(s, w.step); });
+    if (s < 2 && mine()) return 3; if (!s && job.wanted.some(function (w, i) { return w.step === 2 && R.st.w[i].painter === N.uid; })) return 2;       // what is in your own hands first (like stage() in js/heist.js)
+    if (s < 3) return s; return mine() ? 3 : job.wanted.some(function (w) { return w.step < 3; }) ? 1 : 4; }
   function lost() { return R.st.w.some(function (w) { return w.step === 3 && w.seen; }); }
   function prog(w, dt) { var i = job.wanted.indexOf(w), k, b, far = 0; for (k in R.bodies) { b = R.bodies[k]; if (!b.guard && b.at === i && ANIMS[b.anim] === 'reach') far = Math.max(far, b.prog); } return far > 0 ? w.prog + (far - w.prog) * (1 - Math.exp(-dt * 9)) : Math.max(0, w.prog - dt * 0.64); }
 
@@ -196,7 +199,7 @@
     if (R.side === 't') { if (job.act() === 'paint') { R.paint += dt; if (R.paint > 7) { R.paint = 0; heard('paint'); } } else R.paint = 0; } else witnesses();
     if (now > R.r.t0 + R.r.close * 1000 + 1200) { R.st.over = closing(R.st); finish(); return; }
     if ((R.tick += dt) > 1) { R.tick = 0; look(); }
-    if (view === 'brief') { i = Math.ceil((R.r.t0 - now) / 1000); if (i <= 0) play(); else { put($('netReady'), fill('Ready', {}) + ' \u00b7 ' + i); } } else if (!R.started) { i = Math.ceil((R.r.t0 - now) / 1000); if (i <= 0) { R.started = true; job.toast('Go!'); WP.sound.play('swap'); } else if (R.count !== i) { R.count = i; job.toast(fill('Starts in {n}', { n: i })); } }
+    if (view === 'brief') { i = Math.ceil((R.r.t0 - now) / 1000); if (i <= 0) play(); else { put($('netReady'), fill('Ready', {}) + ' \u00b7 ' + i); } } else if (!R.started) { i = Math.ceil((R.r.t0 - now) / 1000); if (i <= 0) { R.started = true; WP.twist.count(); if (!job.today('Go!')) job.toast('Go!'); WP.sound.play('swap'); } else if (R.count !== i) { R.count = i; job.toast(fill('Starts in {n}', { n: i })); } }
   }
   function at(p) { return M.world.pictures.some(function (q) { var x = p.x - q.x, z = p.z - q.z, off = x * q.nx + z * q.nz; return off > 0.3 && off < 3 && Math.abs(x * q.nz - z * q.nx) < q.w / 2 + 0.5; }); }
   function send(now) {
@@ -213,7 +216,12 @@
   }
   // once a second, by whoever has been here longest: who has gone, and is it over?
   function look() {
-    var here = N.here(), first = here.filter(function (p) { return p.rid === R.id && !p.aw; })[0], id; if (!first || !first.me) { R.missing = {}; return; }
+    var here = N.here(), first = here.filter(function (p) { return p.rid === R.id && !p.aw; })[0], id, on;
+    for (id in R.r.sides) {                             // everybody is told at once; the round itself waits a little, in case they come back
+      if (id === N.uid || R.st.gone[id]) { delete R.off[id]; continue; } on = here.some(function (p) { return p.uid === id && p.rid === R.id; });
+      if (on) { if (R.off[id] > 1) job.toast(fill('{name} is back.', { name: nameOf(id) })); delete R.off[id]; } else if ((R.off[id] = (R.off[id] || 0) + 1) === 2) job.toast(fill('{name} lost the connection.', { name: nameOf(id) }), true);
+    }
+    if (!first || !first.me) { R.missing = {}; return; }
     for (id in R.r.sides) { if (id === N.uid || R.st.gone[id]) continue; if (here.some(function (p) { return p.uid === id && p.rid === R.id; })) { R.missing[id] = 0; continue; } if ((R.missing[id] = (R.missing[id] || 0) + 1) > 12) { R.missing[id] = 0; say({ k: 'gn', p: id }); } }
   }
   function finish() {
@@ -241,7 +249,7 @@
   function wait(on) { busyNow = on; ['netMake', 'netJoin'].forEach(function (id) { $(id).disabled = on; }); put($('netMake'), on ? 'Connecting\u2026' : 'Make a room'); }
   function enter(code) {                               // no code: a room of your own
     if (busyNow) return; error(''); wait(true); remember();
-    N.ready().then(function () { return code || spare(0); }).then(function (c) { side = 't'; return N.join(c, { n: name() || saved(), sd: side, wr: WP.guardWear() }); }).then(function () {
+    N.ready().then(function () { return code || spare(0); }).then(function (c) { side = 't'; return N.join(c, { n: name() || saved(), sd: side, wr: WP.guardWear(), nw: WP.twist.green() ? 1 : null }); }).then(function () {
       wait(false); try { history.replaceState(null, '', location.pathname + location.search + '#wp-' + N.room); } catch (e) {} var l = N.here(), t = l.filter(function (p) { return p.sd === 't' && !p.me; }).length, g = l.filter(function (p) { return p.sd === 'g'; }).length; if (t > g) { side = 'g'; N.set({ sd: 'g' }); }
       if (!R) { view = 'room'; show(); }
     }).catch(function (e) { wait(false); error(e && e.message || 'Could not reach the game server. A school or work network may be blocking it.'); });
@@ -261,12 +269,14 @@
 
   function start() {
     var l = N.here(), sides = {}, n = 0; if (!N.host() || going(N.round)) return; l.forEach(function (p) { sides[p.uid] = p.sd; if (p.sd === 't') n++; }); if (!n || n === l.length) return; WP.sound.play('tap');
-    N.start({ id: Math.random().toString(36).slice(2, 10), t0: Math.round(N.now()) + SOON, seed: Math.floor(Math.random() * 1e9), ids: job.pick().map(function (p) { return p.id; }), close: SHUTS[Math.min(n, SHUTS.length - 1)], sides: sides }).catch(function () {});
+    N.start({ id: Math.random().toString(36).slice(2, 10), t0: Math.round(N.now()) + SOON, seed: Math.floor(Math.random() * 1e9), tw: WP.twist.green() || l.some(function (p) { return p.nw; }) ? '' : WP.twist.pick(N.round && N.round.tw), ids: job.pick().map(function (p) { return p.id; }), close: SHUTS[Math.min(n, SHUTS.length - 1)], sides: sides }).catch(function () {});
   }
-  function pics(box, end) { empty(box); job.wanted.forEach(function (w, i) { var f = el('figure', end ? ((R.st.w[i].step === 4) === (R.side === 't') ? 'got' : 'not') : ''), p = el('div', 'pic'), c = el('figcaption'), t = el('b', '', WP.ART.title(w.id)); t.setAttribute('data-noi18n', ''); p.appendChild(job.thumb(w.id, 240, 180)); f.appendChild(p); c.appendChild(t); c.appendChild(el('span', '', MAP.room[w.p.room].name)); f.appendChild(c); box.appendChild(f); }); }
+  function pics(box, end) {
+    empty(box); job.wanted.forEach(function (w, i) { var q = R.st.w[i], by = q.painter === N.uid ? 'Your fake: {n}%' : fill('{n}%, by {name}', { name: nameOf(q.painter) }); box.appendChild(job.shown(w, end ? ((q.step === 4) === (R.side === 't') ? 'got' : 'not') : '', end ? by : '')); });
+  }
   function brief() {
     var t = R.side === 't', with_ = uids(R.r, R.side).filter(function (id) { return id !== N.uid; }).map(nameOf); title(t ? 'You are a thief' : 'You are a guard', t ? 'Steal these three before the museum shuts. You look like any other visitor.' : 'Somebody is going to steal these. Catch the thieves, not the visitors.');
-    pics($('netPics')); var ul = empty($('netTold')); (t ? [fill('You are wearing: {look}', { look: L.t(job.LOOKS[lookOf(N.uid)]) }), L.t('Two out when the museum shuts is enough to win.')] : [fill('Catches to win: {n}. Wrong arrests allowed: {m}.', { n: R.st.need, m: WRONG - 1 }), L.t('If two are gone when the museum shuts, the thieves win.')]).concat(with_.length ? [fill('With you: {names}', { names: with_.join(', ') })] : []).forEach(function (s) { ul.appendChild(el('li', '', s)); }); $('netReady').focus({ preventScroll: true });
+    pics($('netPics')); var ul = empty($('netTold')); if (job.twist) { var tw = el('li', 'today', job.twist.line()); tw.setAttribute('data-noi18n', ''); ul.appendChild(tw); } (t ? [fill('You are wearing: {look}', { look: L.t(job.LOOKS[lookOf(N.uid)]) }), L.t('Two out when the museum shuts is enough to win.')] : [fill('Catches to win: {n}. Wrong arrests allowed: {m}.', { n: R.st.need, m: WRONG - 1 }), L.t('If two are gone when the museum shuts, the thieves win.')]).concat(with_.length ? [fill('With you: {names}', { names: with_.join(', ') })] : []).forEach(function (s) { ul.appendChild(el('li', '', s)); }); $('netReady').focus({ preventScroll: true });
   }
   function play() { if (view !== 'brief') return; view = 'play'; job.shut(); job.hud(); if (!document.body.classList.contains('touch')) job.go(); }
   function results() {
@@ -275,7 +285,7 @@
     uids(R.r, 't').forEach(function (id) { var li = el('li'), n = el('b', '', nameOf(id)), c = R.st.times[id] || 0, k = R.st.took[id] || 0; n.setAttribute('data-noi18n', ''); li.appendChild(n); li.appendChild(el('span', '', (k ? fill('out with {n}', { n: k }) + ', ' : '') + (c ? c === 1 ? L.t('caught once') : fill('caught {n} times', { n: c }) : L.t('never caught')))); ul.appendChild(li); }); $('netAgain').focus({ preventScroll: true });
   }
   // back to the lobby, on the other side
-  function lobby() { if (R) { side = R.side === 't' ? 'g' : 't'; stop(); } N.follow(null); N.set({ rid: null, s: null, sd: side }); view = 'room'; job.list(); job.open(card); show(); }
+  function lobby() { if (R) { side = R.side === 't' ? 'g' : 't'; stop(); } N.follow(null); N.set({ rid: null, s: null, sd: side, nw: WP.twist.green() ? 1 : null }); view = 'room'; job.list(); job.open(card); show(); }
   function quit() { if (R && !R.done) say({ k: 'gn', p: N.uid }); stop(); N.leave(); view = 'door'; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (guest) { location.href = '/e63334287a3deaa3/'; return; } job.list(); }
   function open(code) { view = N.room ? 'room' : 'door'; if (!$('netName').value) $('netName').value = saved(); error(''); job.open(card); show(); if (code) { $('netCode').value = code; enter(code); } else if (view === 'door') $('netMake').focus({ preventScroll: true }); }
 

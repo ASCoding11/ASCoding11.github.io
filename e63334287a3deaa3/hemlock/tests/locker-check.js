@@ -9,7 +9,7 @@
  *   contrast   the hiding game's fairness: how far each outfit's colours are (CIE Lab, delta E) from the arena's own
  *              bushes, grass, bark, rock and water as the game draws them, by day and by night, against the free looks
  *   page       nobody else sees a trace; captains' Locker at three sizes and in Spanish
- *   buy        once on sale: a player who is no captain tries on, says not now, buys
+ *   buy        once on sale: a player who is no captain tries on, sees the odds, opens the shop, wears what they won
  *   play       earned looks unlock exactly when they say; the winner's move stops when they move
  *   wire       the look's line with what is worn at its end: there and back, an old one, junk, and read by a page from before
  *   room       two players and an onlooker in one room (?net=local); a database that turns the line down
@@ -31,6 +31,7 @@ async function context(o) {
   c.asked = [];
   c.on('request', r => c.asked.push(r.url()));
   await c.route(u => u.origin !== new URL(BASE).origin, r => r.abort());
+  if (o.live) await c.addInitScript(() => { window.__gameshopOpen = true; });   // as if payments were open (../../gameshop.js)
   // (a stand-in for a database that turns lines down: only in this test's copy of net.js. refuse: a test of the node)
   if (o.refuse) await c.route('**/hemlock/js/net.js', r => {
     const was = fs.readFileSync(DIR + 'js/net.js', 'utf8'), a = '    async join(room, node, cb) {\n      this.cb = cb;';
@@ -70,7 +71,8 @@ PART.looks = async () => {
     const none = { outfit: 0, pack: 0, bow: 0, victory: 0 };
     const rnd = Math.random, pic = (slot, no) => { let s = 1; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; const q = pic1(slot, no); Math.random = rnd; return q; };
     const pic1 = (slot, no) => { st.show(Object.assign({}, none, { [slot]: no }), slot); let all = []; for (const y of slot === 'outfit' ? [0.3, 3.4] : [0.45]) { st.draw(R, slot, y, W / H, true); g.clearRect(0, 0, W, H); g.drawImage(R.domElement, 0, 0); all.push(...g.getImageData(0, 0, W, H).data); } return all; };
-    const diff = (a, b) => { let n = 0, m = 0; for (let i = 0; i < a.length; i += 4) { if (a[i + 3] < 40 && b[i + 3] < 40) continue; m++; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 60) n++; } return n / m; };
+    // (the empty ground is no part of the picture, whether it is clear or, behind a bow, light: the colour of the bottom left corner)
+    const diff = (a, b) => { let n = 0, m = 0; const q = (H - 1) * W * 4, bare = d => i => d[i + 3] < 40 || (d[q + 3] > 200 && Math.abs(d[i] - d[q]) + Math.abs(d[i + 1] - d[q + 1]) + Math.abs(d[i + 2] - d[q + 2]) < 8), A = bare(a), B = bare(b); for (let i = 0; i < a.length; i += 4) { if (A(i) && B(i)) continue; m++; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 60) n++; } return n / m; };
     for (const slot in kit.items) {
       const l = kit.items[slot], pics = [['plain', pic(slot, 0)]];
       const again = diff(pic(slot, 0), pics[0][1]); if (again > 0.04) out.bad.push(slot + ' plain draws differently twice: ' + again.toFixed(3));
@@ -138,7 +140,8 @@ PART.looks = async () => {
     return out;
   });
   for (const b of r.bad) ok(false, b);
-  for (const k in r.items) { const [d, who, , , desc] = r.items[k]; ok(d > (k.startsWith('bow') ? 0.06 : 0.1), k + ' is hardly different from ' + who + ' (' + d + ')'); ok(desc > 20, k + ' has no description'); }
+  console.log('  bows, how different from the nearest: ' + Object.keys(r.items).filter(k => k.startsWith('bow')).map(k => k.slice(4) + ' ' + r.items[k][0]).join(', '));
+  for (const k in r.items) { const [d, who, , , desc] = r.items[k]; ok(d > (k.startsWith('bow') ? 0.4 : 0.1), k + ' is hardly different from ' + who + ' (' + d + ')'); ok(desc > 20, k + ' has no description'); }
   for (const k in r.free) ok(r.free[k] > 0.15, k + ' is hardly different from something free (' + r.free[k] + ')');
   for (const k in r.shows) if (k[0] !== '0') for (const n in r.shows[k]) ok(r.shows[k][n] > 0.35 * r.shows['0' + k], n + ' hides the free choice ' + k + ' (' + r.shows[k][n] + ', without it ' + r.shows['0' + k] + ')');
   ok(r.hats.length === 4, 'outfits with a hat of their own: ' + r.hats.join(', '));
@@ -271,6 +274,24 @@ PART.page = async () => {
     }
     await c.close();
   }
+  // a slow computer, where autores.js draws at half the size: the small pictures still fill their tiles, no two bows
+  // look alike in theirs, and the big picture isn't set up again every frame
+  c = await context({ ctx: { viewport: { width: 1366, height: 768 } }, init: "localStorage.setItem('autores:/e63334287a3deaa3/hemlock/', '0.5')" }); p = await open(c, '&locker=1'); await p.evaluate(() => __lockers.hemlock.open());
+  for (const slot of ['bow', 'pack']) {
+    await p.click('.lk-tabs button[data-slot=' + slot + ']'); await p.waitForFunction('!__lockers.hemlock.busyThumbs()', null, { timeout: 90000 }); await p.waitForTimeout(300);
+    const t = await p.evaluate(async () => {
+      const pics = [...document.querySelectorAll('.lk-grid canvas')].map(c => c.getContext('2d').getImageData(0, 0, c.width, c.height).data), n = 160 * 160 * 4;
+      const low = pics.map(d => { let k = 0; for (let i = n * 0.8; i < n; i += 4) if (d[i + 3] > 200) k++; return k / (160 * 32); });
+      let near = 1e9; for (let a = 0; a < pics.length; a++) for (let b = 0; b < a; b++) { let k = 0; for (let i = 0; i < n; i += 4) if (Math.abs(pics[a][i] - pics[b][i]) + Math.abs(pics[a][i + 1] - pics[b][i + 1]) + Math.abs(pics[a][i + 2] - pics[b][i + 2]) > 90) k++; near = Math.min(near, k); }
+      // the colour of each as a whole, its ground left out (the bottom left corner)
+      const q = n - 160 * 4, own = pics.map(d => { const m = [0, 0, 0]; let k = 0; for (let i = 0; i < n; i += 4) { if (d[i + 3] < 40 || (d[q + 3] > 200 && Math.abs(d[i] - d[q]) + Math.abs(d[i + 1] - d[q + 1]) + Math.abs(d[i + 2] - d[q + 2]) < 60)) continue; k++; for (let j = 0; j < 3; j++) m[j] += d[i + j]; } return m.map(v => v / k); });
+      let hue = 1e9, two = ''; const nm = [...document.querySelectorAll('.lk-grid .lk-t span')].map(e => e.textContent); for (let a = 0; a < own.length; a++) for (let b = 0; b < a; b++) { const v = Math.hypot(...own[a].map((x, j) => x - own[b][j])); if (v < hue) { hue = Math.round(v); two = nm[b] + ' and ' + nm[a]; } }
+      const cv = document.querySelector('.lk-stage canvas'); let sets = 0; const o = new MutationObserver(l => { sets += l.length; }); o.observe(cv, { attributes: true, attributeFilter: ['width', 'height'] }); await new Promise(r => setTimeout(r, 1500)); o.disconnect();
+      return { low: Math.min(...low), near, hue, two, sets, scale: AutoRes.scale };
+    });
+    console.log('  ' + slot + ' tiles ' + JSON.stringify(t)); ok(t.scale < 1, 'the resolution is down'); ok(t.low > 0.25, slot + ': a small picture leaves the bottom of its tile empty (' + t.low + ')'); if (slot === 'bow') ok(t.hue > 15, t.two + ' are the same colour in their small pictures (' + t.hue + ')'); ok(t.near > 300, slot + ': two small pictures look alike (' + t.near + ')'); ok(t.sets <= 2, slot + ': the big picture was set up again ' + t.sets + ' times in 1.5 s');
+  }
+  await c.close();
   // Spanish: every word
   c = await context({ init: "localStorage.setItem('backroom:lang', 'es')" }); p = await open(c, '&locker=1');
   r = await p.evaluate(() => { const L = BackRoomLang, k = HK.Locker.kit, miss = []; const t = s => { if (!s) miss.push('empty'); else if (L.t(s) === s) miss.push(s); }; if (L.set && L.lang !== 'es') L.set('es');
@@ -283,15 +304,16 @@ PART.buy = async () => {
   // once on sale: a player who is not a captain
   let c, p;
   c = await context({ live: true }); p = await open(c, '&cosmetics=1'); await p.waitForFunction('window.BackRoomWallet && document.getElementById("btnLocker")', null, { timeout: 20000 });
-  await p.evaluate(() => { while (BackRoomWallet.balance() < 6000) if (BackRoomWallet.earn(200, 'test') === false) throw new Error('the wallet would not take the test money'); });
-  await p.click('#btnLocker'); const bal = () => p.evaluate(() => BackRoomWallet.balance()), had = await bal();
-  await p.click('.lk-t[data-no="9"]'); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => HK.Locker.wire()) === '', 'trying on does not wear'); ok(/Trying on/.test(await p.innerText('.lk-tag')), 'it says so'); await shot(p, 'buy-1');
-  await p.click('#lockerBuy'); ok(await p.isVisible('#lockerYes') && await bal() === had, 'the price asks first'); await shot(p, 'buy-2');
-  await p.click('#lockerNo'); ok(await bal() === had && await p.evaluate(() => HK.Locker.wire()) === '', '"Not now" costs nothing');
-  await p.click('#lockerBuy'); await p.waitForFunction('!document.getElementById("lockerYes").disabled'); await p.click('#lockerYes'); await p.waitForFunction('HK.Locker.wire() === "o9"', null, { timeout: 8000 }).catch(() => {});
-  ok(await p.evaluate(() => HK.Locker.wire()) === 'o9' && await bal() < had, 'buying takes the price and wears it');
-  await p.click('.lk-t[data-no="63"]'); await p.waitForTimeout(200); ok(await p.evaluate(() => HK.Locker.wire()) === 'o9' && /To earn it: Win 25/.test(await p.innerText('.lk-info')) && !(await p.locator('#lockerBuy').count()), 'an earned look can’t be bought, and says how');
+  const wire = () => p.evaluate(() => HK.Locker.wire());
+  await p.click('#btnLocker'); await p.click('.lk-t[data-no="9"]'); await p.waitForTimeout(300);
+  ok(await wire() === '', 'trying on does not wear'); ok(/Trying on/.test(await p.innerText('.lk-tag')), 'it says so'); await shot(p, 'buy-1');
+  const say = (await p.innerText('.lk-info')).replace(/\s+/g, ' '); ok(/\d% chance in .+ emeralds? .*to open/.test(say), 'it says the chance, the drop and what a drop costs', say);
+  await p.click('#lockerShop'); await p.waitForSelector('#gameShop iframe'); ok(await p.evaluate(() => { const s = document.querySelector('#gameShop iframe').src; GameShop.close(); return /shop\/\?in=hemlock/.test(s); }) && await wire() === '', 'the button opens this game’s shop, and nothing is sold here');
+  const id = await p.evaluate(() => BackRoomCosmetics.gameItems('hemlock', 'outfit').find(i => i.no === 9).id);
+  await p.route('https://ascoding11.com/api/owned*', r => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ players: { winner1: [id] } }) }));
+  await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(id => GameShop.can(id), id, { timeout: 10000 });
+  await p.evaluate(id => document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id }, cancelable: true })), id); ok(await wire() === 'o9', 'a look just won is put on from the shop', await wire());
+  await p.click('.lk-t[data-no="63"]'); await p.waitForTimeout(200); ok(await wire() === 'o9' && /To earn it: Win 25/.test(await p.innerText('.lk-info')) && !(await p.locator('#lockerShop').count()), 'an earned look is in no drop, and says how to earn it');
   await c.close();
 };
 // ------------------------------------------------------------------------------------------------------------- play
@@ -434,7 +456,8 @@ PART.same = async () => {
       for (let i = 0; i < 40; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; }
       for (const a of M.chars) { const f = [Math.sin(a.yaw), Math.cos(a.yaw)], q = a.pos; for (const [d, s] of [[2.5, 1], [2.5, -1], [16, 1]]) out.shots.push(pic([q.x + f[0] * d * s, q.y + 1.5, q.z + f[1] * d * s, q.x, q.y + 1, q.z, 40])); }
       M.finish(M.me.id); for (let i = 0; i < 70; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; } { const a = M.me, q = a.pos; out.shots.push(pic([q.x + 2, q.y + 1.5, q.z + 2, q.x, q.y + 1, q.z, 40])); out.up = a.winUp; }
-      HK.Game.toMenu(); await HK.Net.join('Ada', 'sm1');
+      HK.Game.toMenu(); localStorage.removeItem('hemlock:goals');      // (the win above earns a title, which has a place of its own at the end of the line: phone-check.js titles)
+      await HK.Net.join('Ada', 'sm1');
       out.sent = await new Promise(ok => { const b = new BroadcastChannel('hemlock-hk-sm1'); b.onmessage = e => { if (e.data.t === 'set') { b.close(); ok(e.data.v); } }; b.postMessage({ t: 'hello', uid: 'x' }); });
       delete out.sent.ts; delete out.sent.j; return out;
     }, before)); await c.close();

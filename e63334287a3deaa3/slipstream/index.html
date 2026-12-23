@@ -6,6 +6,7 @@
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Garage while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="slipstream" data-name="Slipstream" data-locker="#garageBtn" data-items="ss-sponsor ss-livery ss-helmet ss-effect ss-smoke ss-podium"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Slipstream</title>
 <meta name="robots" content="index,follow">
@@ -135,6 +136,9 @@ button,input{font:inherit;color:inherit}
 .ghrow .f{margin:0}
 .ghrow .seg{width:120px}
 .ghnote{font-size:12px;color:var(--ink-3)}
+.seg button[aria-pressed="true"]{background:rgba(47,211,107,.24);color:var(--ink)}
+.aidnote{margin:6px 0 0} .aidnote:empty{display:none}
+@media (max-width:560px){.gpRow .ghost{padding:11px 4px;font-size:14px;letter-spacing:.01em}}
 #touch{position:absolute;inset:auto 0 0 0;height:0;pointer-events:none}
 .tbtn{position:absolute;pointer-events:auto;bottom:22px;width:84px;height:84px;border-radius:50%;background:rgba(10,12,18,.55);border:2px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:26px;font-weight:900;user-select:none;-webkit-user-select:none;touch-action:none}
 .tbtn.on{background:rgba(255,255,255,.28)}
@@ -171,6 +175,8 @@ body.touch #lights{top:22%}
   body.touch #mini{top:130px;right:10px;width:90px;height:90px}
   body.touch #lapbox #times{display:none}   /* as on an upright phone: with the three times showing, the lap box ran down behind the buttons and the map */
 }
+/* on the shorter ones the dash reached over the timing tower */
+@media (max-height:500px) and (min-width:561px) and (max-width:740px){body.touch #tower{width:calc(50vw - 162px)}body.touch #tower li{gap:5px;padding-right:6px}}
 
 /* ---------- Menus ---------- */
 .screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:24px clamp(16px,5vw,64px);overflow:auto;background:linear-gradient(90deg,rgba(5,7,11,.9) 0%,rgba(5,7,11,.55) 48%,rgba(5,7,11,0) 75%)}
@@ -346,12 +352,15 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
         <div><label class="f">Bots</label><div class="seg" id="diffSeg" role="radiogroup" aria-label="Bot skill"><button type="button" data-v="easy">Easy</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="hard">Hard</button></div></div>
       </div>
       <div class="row"><button class="ghost" id="practice" type="button">Practice vs bots</button><button class="ghost" id="solo" type="button">Drive alone</button></div>
+      <div class="row gpRow"><button class="ghost" id="gpBtn" type="button">Grand Prix weekend</button><button class="ghost" id="chBtn" type="button">Championship</button></div>
+      <div class="aidrow"><label class="f" id="aidLbl">Driving help</label><div class="seg aidseg" role="group" aria-labelledby="aidLbl"><button type="button" data-aid="line">Racing line</button><button type="button" data-aid="brk">Brake help</button><button type="button" data-aid="st">Steering help</button></div><p class="ghnote aidnote"></p></div>
       <div class="ghrow"><label class="f" id="ghostLbl">Ghost car</label><div class="seg" id="ghostSeg" role="radiogroup" aria-labelledby="ghostLbl"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div><span class="ghnote">Race your own best lap on each track</span></div>
       <dl class="keys">
         <dt data-kb="up">W / ↑</dt><dd>Throttle</dd><dt data-kb="down">S / ↓</dt><dd>Brake (hold when stopped to reverse)</dd>
         <dt data-kb="left right">A D / ← →</dt><dd>Steer (tap to correct, hold to turn)</dd><dt data-kb="boost" data-kb-short>Space</dt><dd>Boost (uses ERS; brake to recharge)</dd>
         <dt data-kb="drs">E</dt><dd>DRS: from lap 2, within 1 s of the car ahead at the detection line, open it in the green zone</dd>
-        <dt>🎮</dt><dd>Gamepad: left stick steer, RT/LT throttle/brake, A boost, X or RB DRS, Y camera</dd>
+        <dt data-kb="pit tyre">P N</dt><dd>Pit stop, next tyres (Grand Prix races)</dd>
+        <dt>🎮</dt><dd>Gamepad: left stick steer, RT/LT throttle/brake, A boost, X or RB DRS, Y camera; in a Grand Prix race D-pad up to pit, D-pad sideways for the next tyres</dd>
         <dt data-kb="cam">C</dt><dd>Change camera</dd><dt data-kb="reset">R</dt><dd>Back onto the track</dd><dt>Esc</dt><dd>Pause, invite link</dd>
       </dl>
       <div class="row"><button class="ghost" id="keysMenu" type="button">Change keys</button><div data-lang-toggle></div></div>
@@ -388,10 +397,11 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
       <p class="msg" id="pauseMsg" style="margin-top:0"></p>
       <div class="row"><button class="cta" id="resume" type="button">Resume</button><button class="ghost" id="copyInvite" type="button" hidden>Copy invite link</button><button class="ghost" id="keysPause" type="button">Controls</button><button class="ghost" id="leave" type="button">Leave</button></div>
       <p class="msg" id="inviteMsg"></p>
+      <div class="aidrow"><label class="f" id="aidLbl2">Driving help</label><div class="seg aidseg" role="group" aria-labelledby="aidLbl2"><button type="button" data-aid="line">Racing line</button><button type="button" data-aid="brk">Brake help</button><button type="button" data-aid="st">Steering help</button></div><p class="ghnote aidnote"></p></div>
       <div class="row"><div data-lang-toggle></div></div>
       <dl class="keys">
         <dt data-kb="up">W / ↑</dt><dd>Throttle</dd><dt data-kb="down">S / ↓</dt><dd>Brake / reverse</dd><dt data-kb="left right">A D / ← →</dt><dd>Steer</dd>
-        <dt data-kb="boost" data-kb-short>Space</dt><dd>Boost</dd><dt data-kb="drs">E</dt><dd>DRS</dd><dt data-kb="cam">C</dt><dd>Camera</dd><dt data-kb="reset">R</dt><dd>Back onto the track</dd><dt data-kb="mute">M</dt><dd>Mute</dd>
+        <dt data-kb="boost" data-kb-short>Space</dt><dd>Boost</dd><dt data-kb="drs">E</dt><dd>DRS</dd><dt data-kb="pit tyre">P N</dt><dd>Pit stop, next tyres (Grand Prix races)</dd><dt data-kb="cam">C</dt><dd>Camera</dd><dt data-kb="reset">R</dt><dd>Back onto the track</dd><dt data-kb="mute">M</dt><dd>Mute</dd>
       </dl>
     </div>
   </section>
@@ -411,6 +421,8 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script>
 <script src="../carkit.js"></script>
+<script src="scenery.js"></script> <!-- everything beyond the barriers: the toolkit, then each circuit's own place -->
+<script src="places.js"></script>
 <script src="../keybinds.js"></script>
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
@@ -459,6 +471,11 @@ let COS=null;
 // has. Without ?quiz=1 nothing is loaded and the game is unchanged.
 const QUIZ_ON=/[?&]quiz=/.test(location.search);let QUIZ=null;
 const QUIZ_V=4;   // bump with every Quizstream change: it is in quiz.js's address (and the Quizstream page's v= for this page), so no browser keeps an old copy
+// Grand Prix weekend and Championship (weekend.js, see README): qualifying, a season, tyres, pit stops, jump starts and
+// flags, for one player. The file is fetched when one of them is opened. Its sessions run in mode 'gp' and have race.gp;
+// every hook here is `if(race.gp)` or reads a number only weekend.js sets on a car (c.tg tyre grip, c.pit in the pit lane,
+// c.blue letting a leader by), so a race of any other kind drives, times and records exactly as it did without it.
+let GP=null;const GP_V=2;   // bump with every change to weekend.js (it is in the file's address), so no browser runs an old copy
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -748,7 +765,7 @@ function posAt(P,lat){
 // =====================================================================
 //  Race state
 // =====================================================================
-let mode='attract';    // attract | practice | online
+let mode='attract';    // attract | practice | online | gp (weekend.js)
 let state='menu';      // menu | lobby | race | results
 let race=null,paused=false,localClock=0;
 let myName=store.get('name','');
@@ -773,6 +790,7 @@ function makeCar(seat){
 // party: a party launch's room (people only): only the people's cars race, lined up from the front of the grid.
 // race.seatCar is the car in each seat (undefined for an empty one); race.cars is every car that races.
 function newRace(o){
+  if(GP)GP.clear();   // takes the pit lane off the circuit
   if(QUIZ_ON){o.track=QUIZ_TRACK;if(!o.attract)o.party=true}
   const T=setTrack(o.track);
   let cars=[];
@@ -814,18 +832,18 @@ function physics(c,inp,dt,live){
   if(c.boost&&!was&&c.ctrl==='me')boostStart();
   if(c.boost)c.ers=Math.max(0,c.ers-ERS_USE*dt);
   else c.ers=Math.min(1,c.ers+(inp.brk>.1&&c.v>10?ERS_REGEN*inp.brk:ERS_IDLE)*dt);
-  if(!live){c.v=0;return}
+  if(!live){if(race.gp)GP.held(c,inp,dt);else c.v=0;return}
   const vmax=VMAX*SURF.vmax[s]*(1+.075*c.slip)*(c.boost?BOOST_V:1)*(c.drsOpen?DRS_V:1)*(c.vcap||1)*(c.qv||1);   // qv, qa: Quizstream's car era
   let a=0;
   if(c.v>=-.3)a+=(c.boost?1:inp.thr)*(ACC+(c.boost?BOOST_ACC+(c.boostT<.5?BOOST_KICK:0):0))*(c.qa||1)*Math.max(0,1-(c.v/vmax)*(c.v/vmax));
   else if(inp.thr)a+=16;
   if(c.v>vmax)a-=(c.v-vmax)*1.3;
-  if(inp.brk>0){if(c.v>.3)a-=inp.brk*BRAKE*(s>=2?.55:1);else if(!inp.thr)a-=7*inp.brk}
+  if(inp.brk>0){if(c.v>.3)a-=inp.brk*BRAKE*(s>=2?.55:1)*(c.tg||1);else if(!inp.thr)a-=7*inp.brk}
   const drag=.5+SURF.drag[s]+c.v*c.v*.00012;
   let v=c.v+a*dt;
   if(Math.abs(v)<drag*dt&&!inp.thr&&!(inp.brk&&c.v<.3))v=0;else v-=Math.sign(v)*drag*dt;
   c.v=clamp(v,-9,VMAX*1.3);
-  const av=Math.abs(c.v),grip=(G0+DF*(c.drsOpen?.8:1)*c.v*c.v)*SURF.grip[s];
+  const av=Math.abs(c.v),grip=(G0+DF*(c.drsOpen?.8:1)*c.v*c.v)*SURF.grip[s]*(c.tg||1);   // tg: tyres (weekend.js)
   const maxYaw=Math.min(.12*av,grip/Math.max(av,1));
   c.h+=inp.steer*maxYaw*dt*(c.v>=0?1:-1);
   c.x+=Math.cos(c.h)*c.v*dt;c.z+=Math.sin(c.h)*c.v*dt;
@@ -932,6 +950,8 @@ function slipstream(c){
 // where the walls are right behind the kerbs).
 const AI={dec:44,decTr:38,decPow:3,ahead:60,lead:0,offK:.035,offMax:.2,skLo:20,skW:30,boostRes:.15,boostLook:1,boostRoom:2,boostSteer:.35,boostGap:25,kw:3,followGap:40,followDec:.65,rTight:20,
   lockC:[2,3,5],lockT:[1,1.6,2.2],clearOff:1.5,edge:2,line:1.2,lineStreet:1.8};
+// how much of a corner speed v is left with tyre grip tg (cornerSpeed solved again for the grip)
+function tyreK(tg,v){return Math.sqrt(tg/Math.max(.2,1+DF*(1-tg)*v*v/G0))}
 function botInput(c,dt,t){
   const T=track,N=T.N,ai=c.ai,inp={thr:0,brk:0,steer:0,boost:false};
   if(t<ai.react){ai.off=ai.tgt=c.lat-track.RL[Math.max(0,c.idx)];ai.hold=5;return inp}
@@ -948,8 +968,9 @@ function botInput(c,dt,t){
   // map's kinks make VC cautious. With a car close in front, brake earlier so a queue into a hairpin doesn't
   // concertina.
   const close=blk&&bdp<AI.followGap&&Math.abs(blk.lat-c.lat)<2.5,clear=!blk&&Math.abs(ai.off)<AI.clearOff;
-  const sk=c.skill,D=(clear?AI.dec:AI.decTr)*Math.pow(Math.min(1,sk),AI.decPow)*(close?AI.followDec:1),lb=Math.max(0,c.v)*AI.boostLook;
-  const vcs=v=>v*(sk<=1?sk:1+(sk-1)*clamp((v-AI.skLo)/AI.skW,0,1));
+  const sk=c.skill,D=(clear?AI.dec:AI.decTr)*Math.pow(Math.min(1,sk),AI.decPow)*(close?AI.followDec:1)*(c.tg||1),lb=Math.max(0,c.v)*AI.boostLook;
+  let vcs=v=>v*(sk<=1?sk:1+(sk-1)*clamp((v-AI.skLo)/AI.skW,0,1));
+  if(c.tg){const f=vcs,tg=c.tg;vcs=v=>f(v)*tyreK(tg,v)}   // Grand Prix races: what the tyres have left
   let vt0=vcs(T.VC[i]),vb=vt0;
   for(let k=1;k<=AI.ahead;k++){const vc=vcs(T.VC[(i+k)%N]),d=k*T.ds-AI.lead;
     const w=Math.sqrt(vc*vc+2*D*Math.max(0,d));if(w<vt0)vt0=w;
@@ -965,6 +986,7 @@ function botInput(c,dt,t){
     }
     if(bdp<18&&Math.abs(blk.lat-c.lat)<2.5)vt=Math.min(vt,blk.v+(bdp-7.5)*1.1);
   }else if(ai.hold<=0)ai.tgt=0;
+  if(c.blue){ai.tgt=c.blue*(HALF_W-1.6)-T.RL[i];ai.hold=.3;vt*=.94}   // blue flag (weekend.js): off the racing line and ease up
   ai.off+=clamp(ai.tgt-ai.off,-3.2*dt,3.2*dt);
   ai.off=clamp(ai.off,-12,12);
   const look=9+Math.max(0,c.v)*.3,j=(i+Math.round(look/T.ds))%N;
@@ -1008,6 +1030,7 @@ function botInput(c,dt,t){
 function lapCheck(c,t){
   const k=Math.floor(c.P/track.L);
   if(k<=c.k)return;
+  if(race.gp)t=GP.cross(c,k,t);
   c.k=k;
   if(k>=1&&!c.fin){
     const lt=t-c.lastCross;c.lastCross=t;c.lastLap=lt;
@@ -1021,7 +1044,8 @@ function lapCheck(c,t){
     if(c.ctrl==='me')onMyLap(c,lt,pb,open?null:was);
   }
   if(!c.fin&&k>=1&&(k>=race.laps||race.anyFin)){
-    c.fin=t;
+    c.fin=t;c.finK=k;
+    if(race.gp)GP.flag(c);
     if(c.ex)judgeEx(c,c.ex); // off the track (or just back on) at the flag: judged now, so a late cut still costs 2.5 s
     onFinish(c);
   }
@@ -1064,8 +1088,9 @@ function drsUpdate(c,t){
       const log=race.drsLog[k];let ahead=-1e9;for(const e of log)if(e.seat!==c.seat&&e.t>ahead)ahead=e.t;
       log.push({t,seat:c.seat});if(log.length>30)log.shift();
       const pass=Math.floor((c.P-z.det)/L);
-      c.drsOk=c.drsOk||[];c.drsOk[k]=(t-ahead<=DRS_GAP&&c.P>=L&&!race.attract)?pass:-1;
-      if(c.ctrl==='me'&&c.drsOk[k]>=0)toast('DRS available: within '+(t-ahead).toFixed(2)+' s · press '+(touchUI?'DRS':KB.short('drs'))+' in the zone','drs');
+      const open=!!(race.gp&&race.gp.q);   // qualifying: nobody to be within a second of, so every zone is open
+      c.drsOk=c.drsOk||[];c.drsOk[k]=(open||t-ahead<=DRS_GAP&&c.P>=L&&!race.attract)?pass:-1;
+      if(c.ctrl==='me'&&c.drsOk[k]>=0&&!open)toast('DRS available: within '+(t-ahead).toFixed(2)+' s · press '+(touchUI?'DRS':KB.short('drs'))+' in the zone','drs');
     }
   });
   if(c.ctrl==='remote')return;
@@ -1102,7 +1127,8 @@ function judgeEx(c,ex){
   if(!(ex.dur<.12||(ex.v0<12&&ex.dP<8))&&!(ex.forced&&ex.dP-ex.path<6)){
     short=ex.dP-ex.path>1.5;      // came back further round the lap than it drove while off: a shortcut, however small
     const gain=(ex.dP-ex.path)/Math.max(12,Math.abs(c.v)),where=turnAt(ex.idx);
-    if(gain>.25&&ex.dP-ex.path>6){ // a clear cut that gained time
+    if(gain>.25&&ex.dP-ex.path>6&&race.gp&&race.gp.q)GP.lapCut(c,ex.k,where);   // qualifying: no time to add to, so the lap is deleted
+    else if(gain>.25&&ex.dP-ex.path>6){ // a clear cut that gained time
       c.pen=(c.pen||0)+CUT_PEN;c.pens=(c.pens||0)+1;
       toast('+'+CUT_PEN+' s · '+(c===race.me?'you':c.name)+' cut the track'+(where?' at '+where:''),'pen');
     }
@@ -1118,7 +1144,9 @@ function judgeEx(c,ex){
 function raceTime(c){return c.fin?c.fin+(c.pen||0):0}
 function order(){
   const cs=race.cars.slice();
-  cs.sort((a,b)=>(a.fin&&b.fin)?raceTime(a)-raceTime(b):a.fin?-1:b.fin?1:b.P-a.P);
+  // a car a lap down takes the flag soon after the winner, so whoever did more laps is ahead whatever the clock says
+  // (not online, where another page may not know how many laps a car did)
+  cs.sort((a,b)=>(a.fin&&b.fin)?(race.online?0:(b.finK||0)-(a.finK||0))||raceTime(a)-raceTime(b):a.fin?-1:b.fin?1:b.P-a.P);
   return cs;
 }
 let testAuto=false; // automated checks only (window.__ss.auto): a bot drives the player's car
@@ -1128,7 +1156,9 @@ function stepRace(dt){
   const cars=R.cars;
   for(const c of cars){
     if(c.ctrl==='remote'){predictRemote(c,dt);if(t>=0)drsUpdate(c,t);continue}
+    if(R.gp&&GP.step(c,dt,t))continue;   // in the pit lane: weekend.js drives
     let inp=c.ctrl==='me'&&!c.fin&&!testAuto&&!(QUIZ&&QUIZ.auto)?humanInput(c,dt):botInput(c,dt,t);
+    if(R.gp)GP.input(c,inp,t);
     if(c.ctrl==='me'&&c.fin)c.vcap=.7;
     slipstream(c);
     c.steer=lerp(c.steer,inp.steer,.35);c.thr=inp.thr;c.brk=inp.brk;
@@ -1145,7 +1175,7 @@ function stepRace(dt){
   }
   if(!(QUIZ_ON&&!R.attract))for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){   // quiz races: the other cars are ghosts
     const a=cars[i],b=cars[j];
-    if(a.ctrl==='remote'&&b.ctrl==='remote')continue;
+    if(a.ctrl==='remote'&&b.ctrl==='remote'||a.pit||b.pit||a.freeT>t||b.freeT>t)continue;   // the pit lane has no contact
     const h=a.ctrl==='remote'?contactRemote(b,a,dt):b.ctrl==='remote'?contactRemote(a,b,dt):collide(a,b);
     if(h>0){a.lastContact=b.lastContact=t}
     if(h>3.5&&(a.ctrl==='me'||b.ctrl==='me'))bump(h);
@@ -1201,6 +1231,9 @@ const TEX={
     for(let i=0;i<500;i++){g.fillStyle='rgba(225,228,235,.16)';g.fillRect(Math.random()*w,Math.random()*h,1,1)}}),
   gravel:canvasTex(128,128,(g,w,h)=>noise(g,w,h,'#c9b48a',.16,5000)),
   kerb:canvasTex(4,64,(g)=>{g.fillStyle='#e8262f';g.fillRect(0,0,4,32);g.fillStyle='#f4f4f4';g.fillRect(0,32,4,32)}),
+  fence:canvasTex(256,64,(g,w,h)=>{   // 10 m of catch fence: fine mesh you can see through, three cables, a post every 5 m
+    g.clearRect(0,0,w,h);g.fillStyle='rgba(150,158,168,.13)';g.fillRect(0,0,w,h);g.strokeStyle='rgba(176,184,194,.34)';g.lineWidth=1;g.beginPath();for(let x=-64;x<w+64;x+=8){g.moveTo(x,0);g.lineTo(x+64,h);g.moveTo(x+64,0);g.lineTo(x,h)}g.stroke();
+    g.fillStyle='rgba(205,211,219,.75)';for(const y of [1,22,43])g.fillRect(0,y,w,1.5);g.fillStyle='rgba(74,82,92,.95)';for(const x of [0,128])g.fillRect(x,0,3,h)}),
   checker:canvasTex(64,16,(g)=>{for(let x=0;x<16;x++)for(let y=0;y<4;y++){g.fillStyle=(x+y)%2?'#111':'#f4f4f4';g.fillRect(x*4,y*4,4,4)}}),
   wall:canvasTex(1024,64,(g,w,h)=>{
     const cols=[['#f2f4f7','#c8102e'],['#0d1b3d','#ffffff'],['#ffd21f','#111111'],['#11161f','#3fd2ff'],['#c8102e','#ffffff'],['#f2f4f7','#1f5bff']];
@@ -1225,7 +1258,7 @@ function skyTex(D){
   const w=1024,h=512,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),hz=h/2,r=mulberry(strHash(D.id)+7);
   const sl=Math.hypot(D.sun[0],D.sun[1],D.sun[2]),el=Math.asin(D.sun[1]/sl),kind=D.night?2:el<.6?1:0;   // day, dusk, night
   const mixc=(a,b,t)=>'#'+new THREE.Color(a).lerp(new THREE.Color(b),t).getHexString();
-  const gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,D.sky[0]);gr.addColorStop(.5,mixc(D.sky[0],D.sky[1],kind===1?.3:.22));gr.addColorStop(.82,mixc(D.sky[0],D.sky[1],kind===1?.74:.66));gr.addColorStop(1,D.sky[1]);
+  const gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,D.sky[0]);gr.addColorStop(.5,mixc(D.sky[0],D.sky[1],kind===1?.3:.08));gr.addColorStop(.82,mixc(D.sky[0],D.sky[1],kind===1?.74:.42));gr.addColorStop(1,D.sky[1]);
   g.fillStyle=gr;g.fillRect(0,0,w,hz);g.fillStyle=D.fog;g.fillRect(0,hz,w,hz);
   const blob=(x,y,rad,sx,stops)=>{for(const ox of [-w,0,w]){g.save();g.translate(x+ox,y);g.scale(sx,1);const q=g.createRadialGradient(0,0,0,0,0,rad);for(const [o,cc] of stops)q.addColorStop(o,cc);g.fillStyle=q;g.fillRect(-rad,-rad,rad*2,rad*2);g.restore()}};
   if(kind===2)for(let i=0;i<300;i++){const y=Math.pow(r(),1.3)*hz*.94;g.fillStyle=`rgba(${220+r()*35|0},${225+r()*30|0},255,${.12+r()*r()*.6})`;g.fillRect(r()*w,y,1,1)}
@@ -1238,7 +1271,7 @@ function skyTex(D){
   g.globalCompositeOperation='source-over';
   // clouds: a few soft puffs each, shaded underneath, bigger the higher they sit
   const lit=['255,255,255','255,205,160','58,70,108'][kind],shade=['168,188,214','168,104,118','22,28,54'][kind],al=[.9,.6,.5][kind];
-  for(let n=[30,16,12][kind];n-->0;){
+  for(let n=[19,16,12][kind];n-->0;){
     const e=4+Math.pow(r(),1.4)*(kind===1?26:40),cy=hz*(1-e/90),s=.45+e/(kind===1?60:36),cx=r()*w,W=(34+r()*60)*s,puffs=[];
     for(let k=7+(r()*8|0);k-->0;){const dx=(r()*2-1)*W,up=1-Math.abs(dx)/W;puffs.push([cx+dx,cy-r()*W*.3*up,(9+r()*13)*s*(.6+up*.6)])}
     for(const [x,y,rad] of puffs)blob(x,y+rad*.34,rad,1.5,[[0,`rgba(${shade},${al})`],[.55,`rgba(${shade},${al*.7})`],[1,`rgba(${shade},0)`]]);
@@ -1297,11 +1330,18 @@ function wallGeo(T,side,hgt,vScale,extra){
 function insidePoly(T,x,z){let c=false;for(let i=0,j=T.N-1;i<T.N;j=i++){const xi=T.X[i],zi=T.Z[i],xj=T.X[j],zj=T.Z[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c}return c}
 function distTrack(T,x,z){let bd=1e18;for(let i=0;i<T.N;i+=2){const dx=x-T.X[i],dz=z-T.Z[i],d=dx*dx+dz*dz;if(d<bd)bd=d}return Math.sqrt(bd)}
 
+// what a colour written as #rrggbb looks like once the renderer has tone-mapped it (its ACES curve, by hand)
+function onScreen(c,exposure){
+  const k=lin(c).multiplyScalar(exposure/.6),f=v=>{v=(v*(v+.0245786)-.000090537)/(v*(.983729*v+.4329510)+.238081);return v};
+  const r=f(.59719*k.r+.35458*k.g+.04823*k.b),g=f(.07600*k.r+.90834*k.g+.01566*k.b),b=f(.02840*k.r+.13383*k.g+.83777*k.b);
+  return new THREE.Color(clamp(1.60475*r-.53108*g-.07367*b,0,1),clamp(-.10208*r+1.10813*g-.00605*b,0,1),clamp(-.00327*r-.07276*g+1.07602*b,0,1)).convertLinearToSRGB();
+}
 let world=null,worldTrack=-1;
 const lightMats={on:new THREE.MeshBasicMaterial({color:0xff1a26}),off:new THREE.MeshLambertMaterial({color:0x2a0b0d})};
 function disposeWorld(){
   if(!world)return;
   scene.remove(world.g);
+  if(world.scn)world.scn.dispose();
   world.g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&!o.material.shared){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map&&!m.map.shared)m.map.dispose();m.dispose()})}});
   world=null;
 }
@@ -1316,19 +1356,22 @@ function carEnv(D){
 }
 function buildWorld(ti){
   disposeWorld();
-  const T=track,D=T.def,g=new THREE.Group();
+  const T=track,D=SlipstreamScenery.look(T.def),g=new THREE.Group();   // look: the circuit's own sky, light and ground (places.js)
   carEnv(D);
-  const rng=mulberry(strHash(D.id));
   world={g,lights:[]};
   // sky, fog, light
-  scene.fog=new THREE.Fog(lin(D.fog),D.night?420:560,D.night?3400:4000);
-  scene.background=lin(D.fog);
+  renderer.toneMappingExposure=D.night?1.15:1.05;
+  // three.js r128 mixes fog in after the tone mapping, so the haze needs the colour the sky's horizon ends up as on screen
+  const haze=onScreen(D.fog,renderer.toneMappingExposure);
+  scene.fog=new THREE.Fog(haze,D.night?520:760,D.night?4600:5600);
+  scene.background=haze;
   const sky=new THREE.Mesh(new THREE.SphereGeometry(6000,32,16),new THREE.MeshBasicMaterial({map:skyTex(D),side:THREE.BackSide,fog:false,depthWrite:false}));
   sky.renderOrder=-1;g.add(sky);world.sky=sky;
   sun.position.set(D.sun[0]*1000,D.sun[1]*1000,D.sun[2]*1000);
   // a stronger sun and a weaker fill than before, so faces turned away from the sun fall into shade and shapes read
-  sun.color.set(D.sunCol);sun.intensity=D.night?1.05:1.3;renderer.toneMappingExposure=D.night?1.15:1.05;
-  hemi.color.set(D.sky[1]);hemi.groundColor.set(D.ground);hemi.intensity=D.hemiI*.82;
+  sun.color.set(D.sunCol);sun.intensity=D.night?1.05:1.3;
+  hemi.color.set(D.sky[1]);hemi.groundColor.set(D.ground).lerp(new THREE.Color('#8f8d88'),.6);   // mostly grey, or every roof is green underneath
+  hemi.intensity=D.hemiI*.82;
   const sh=Math.hypot(D.sun[0],D.sun[2])||1,sunLen=clamp(Math.hypot(D.sun[0],D.sun[2])/Math.max(.05,D.sun[1]),0,2.4);
   {const k=new THREE.Color(D.ground).lerp(new THREE.Color('#cbb994'),.6);fxGround=[k.r,k.g,k.b];fxDim=D.night?.55:1}   // dust takes the colour of the ground
   world.shadowDir=[-D.sun[0]/sh*sunLen,-D.sun[2]/sh*sunLen];   // where a shadow falls, in metres along the ground per metre of height
@@ -1338,7 +1381,7 @@ function buildWorld(ti){
   const gw=span+5200;
   const gt=grassTex(D.ground);gt.repeat.set(gw/30,gw/30);
   // cut into squares and pushed back a little in depth: as two huge triangles it could win the depth test against the road lying 5 cm above it and hide it
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(gw,gw,24,24),new THREE.MeshLambertMaterial({map:gt,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:4}));
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(gw,gw,24,24),new THREE.MeshLambertMaterial({map:gt,color:D.night?0xa9abb4:0xffffff,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:4}));
   ground.rotation.x=-Math.PI/2;ground.position.set(cx,-.05,cz);g.add(ground);
   // road with darker rubber along the racing line
   const asphalt=TEX.asphalt.clone();asphalt.needsUpdate=true;asphalt.repeat.set(1.4,1);
@@ -1363,18 +1406,19 @@ function buildWorld(ti){
   g.add(new THREE.Mesh(ribbon(T,i=>-Math.max(HALF_W+KERB_W+.5,Math.min(HALF_W+KERB_W+GRAVEL_W,T.WN[i]-.3)),-HALF_W-KERB_W,.01,6,i=>T.GR[i]===-1),gm));
   // street circuits: paved run-off up to the barriers
   if(D.street){
-    const pm=new THREE.MeshLambertMaterial({color:0x8a8d93});
+    const pm=new THREE.MeshLambertMaterial({color:lin(D.night?'#5d6068':'#8f918d')});
     g.add(new THREE.Mesh(ribbon(T,HALF_W,i=>T.WP[i]+.3,.006,10),pm));
     g.add(new THREE.Mesh(ribbon(T,i=>-T.WN[i]-.3,-HALF_W,.006,10),pm));
   }
   // barriers
   const wt=TEX.wall.clone();wt.needsUpdate=true;
   const wm=new THREE.MeshLambertMaterial({map:wt,side:THREE.DoubleSide});
-  g.add(new THREE.Mesh(wallGeo(T,1,1.15,48),wm));
-  g.add(new THREE.Mesh(wallGeo(T,-1,1.15,48),wm));
-  const fm=new THREE.MeshLambertMaterial({color:0x8d939c,side:THREE.DoubleSide,transparent:true,opacity:.35});
+  const wall=[new THREE.Mesh(wallGeo(T,1,1.15,48),wm),new THREE.Mesh(wallGeo(T,-1,1.15,48),wm)];g.add(...wall);
+  const ft=TEX.fence.clone();ft.anisotropy=Math.min(4,ft.anisotropy);ft.needsUpdate=true;
+  const fm=new THREE.MeshLambertMaterial({map:ft,side:THREE.DoubleSide,transparent:true,depthWrite:false});
   const fence=(sd)=>{const geo=wallGeo(T,sd,3,10,.05);geo.translate(0,1.15,0);return new THREE.Mesh(geo,fm)};
-  g.add(fence(1),fence(-1));
+  const fences=[fence(1),fence(-1)];g.add(...fences);
+  world.rails={'1':[wall[0],fences[0]],'-1':[wall[1],fences[1]]};   // a Grand Prix race opens a gap for its pit lane (weekend.js)
   // DRS: white lines across the track at the detection and activation points, with boards beside them
   if(T.drs){
     const lineM=new THREE.MeshBasicMaterial({color:0xf4f4f4});
@@ -1385,7 +1429,7 @@ function buildWorld(ti){
       for(const [P0,mat] of [[z.det,bDet],[z.a,bAct]]){
         const p=posAt(P0,0);const ln=new THREE.Mesh(new THREE.PlaneGeometry(.45,HALF_W*2),lineM);ln.rotation.set(-Math.PI/2,0,-p.h);ln.position.set(p.x,.022,p.z);g.add(ln);
         for(const sd of [-1,1]){const i=Math.round(P0/T.ds)%T.N,q=posAt(P0,sd*(Math.min(sd>0?T.WP[i]:T.WN[i],HALF_W+5)-.8));
-          const b=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1),mat);b.position.set(q.x,2.6,q.z);b.rotation.y=-q.h+Math.PI/2;g.add(b);
+          const b=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1),mat);b.position.set(q.x,2.6,q.z);b.rotation.y=-q.h-Math.PI/2;g.add(b);
           const pole=new THREE.Mesh(new THREE.BoxGeometry(.12,2.1,.12),new THREE.MeshLambertMaterial({color:0x333a44}));pole.position.set(q.x,1.05,q.z);g.add(pole)}
       }
     }
@@ -1415,105 +1459,25 @@ function buildWorld(ti){
   const p0=posAt(0,0),inSide=insidePoly(T,p0.x+Math.cos(p0.h+Math.PI/2)*60,p0.z+Math.sin(p0.h+Math.PI/2)*60)?1:-1;
   // is (x,z) clear of every part of the circuit except the bit near s (metres along the lap)?
   const clear=(x,z,s,min)=>{const i0=Math.round((((s%T.L)+T.L)%T.L)/T.ds);for(let i=0;i<T.N;i+=2){let d=Math.abs(i-i0);d=Math.min(d,T.N-d);if(d*T.ds<80)continue;const dx=x-T.X[i],dz=z-T.Z[i];if(dx*dx+dz*dz<min*min)return false}return true};
-  // grandstands with a crowd on the outside of the main straight
-  {
-    const standM=new THREE.MeshLambertMaterial({color:0x9aa3ad}),roofM=new THREE.MeshLambertMaterial({color:0xe8ecf0});
-    const crowd=new THREE.InstancedMesh(new THREE.BoxGeometry(.55,.75,.45),new THREE.MeshLambertMaterial({color:0xffffff}),2600);
-    let ci=0;const mm=new THREE.Matrix4(),col=new THREE.Color();
-    const palette=['#e63946','#f1faee','#457b9d','#ffb703','#2a9d8f','#e76f51','#8338ec','#ff006e','#3a86ff','#fefae0','#222','#ffd21f'];
-    for(const [a,b] of [[-175,-35],[30,170]]){
-      for(let s=a;s<b;s+=20){
-        const wi=Math.max(0,Math.round((((s+10)%T.L+T.L)%T.L)/T.ds))%T.N,lat=-inSide*((-inSide>0?T.WP[wi]:T.WN[wi])+4),p=posAt(s+10,lat);
-        if(!clear(p.x,p.z,s+10,WALL+30))continue;
-        const st=new THREE.Group();st.position.set(p.x,0,p.z);st.rotation.y=-p.h;
-        for(let tier=0;tier<5;tier++){
-          const box=new THREE.Mesh(new THREE.BoxGeometry(20,1.2+tier*1.3,2.6),standM);
-          const zz=-inSide*(1.3+tier*2.6);box.position.set(0,(1.2+tier*1.3)/2,zz);st.add(box);
-          for(let q=0;q<26&&ci<2600;q++){if(rng()<.18)continue;
-            mm.makeTranslation(-9.5+q*.76,1.2+tier*1.3+.37,zz);
-            st.updateMatrix();const wm2=new THREE.Matrix4().multiplyMatrices(st.matrix,mm);
-            crowd.setMatrixAt(ci,wm2);col.set(palette[(rng()*palette.length)|0]).convertSRGBToLinear();crowd.setColorAt(ci,col);ci++}
-        }
-        const roof=new THREE.Mesh(new THREE.BoxGeometry(20.4,.3,14),roofM);roof.position.set(0,10,-inSide*6.5);roof.rotation.x=inSide*.08;st.add(roof);
-        for(const px of [-9.8,9.8]){const pole=new THREE.Mesh(new THREE.BoxGeometry(.3,10,.3),roofM);pole.position.set(px,5,-inSide*13);st.add(pole)}
-        g.add(st);
-      }
-    }
-    crowd.count=ci;crowd.instanceMatrix.needsUpdate=true;if(crowd.instanceColor)crowd.instanceColor.needsUpdate=true;g.add(crowd);
-    // pit building with a garage per team on the infield side
-    const pwi=Math.round((((-60)%T.L+T.L)%T.L)/T.ds)%T.N,pb=posAt(-60,inSide*((inSide>0?T.WP[pwi]:T.WN[pwi])+9));
-    const pitOk=clear(pb.x,pb.z,-60,WALL+26);
-    const pit=new THREE.Group();pit.visible=pitOk;pit.position.set(pb.x,0,pb.z);pit.rotation.y=-pb.h;
-    const bm=new THREE.Mesh(new THREE.BoxGeometry(150,7,14),new THREE.MeshLambertMaterial({color:0xdfe3e8}));bm.position.set(0,3.5,inSide*7);pit.add(bm);
-    const glass=new THREE.Mesh(new THREE.BoxGeometry(150,2.2,.2),new THREE.MeshLambertMaterial({color:0x1c2a3a}));glass.position.set(0,5.6,-inSide*.05);pit.add(glass);
-    TEAMS.forEach((t,k)=>{const door=new THREE.Mesh(new THREE.BoxGeometry(11,3.6,.2),new THREE.MeshLambertMaterial({color:t.c}));door.position.set(-66+k*13.2,1.8,-inSide*.08);pit.add(door)});
-    g.add(pit);
-  }
-  // scenery
-  const far=(x,z,min)=>distTrack(T,x,z)>min;
-  const pad=900,area=[mnx-pad,mxx+pad,mnz-pad,mxz+pad];
-  const nearStands=(x,z)=>{const p=posAt(0,0);return Math.hypot(x-p.x,z-p.z)<260};
-  const mm=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),ps=new THREE.Vector3(),col=new THREE.Color();
-  const dens=clamp((area[1]-area[0])*(area[3]-area[2])/(2900*2900),1,3);
-  if(D.props==='trees'||D.props==='park'){
-    const n=Math.round((D.props==='trees'?1100:700)*dens),trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.35,.5,3,6),new THREE.MeshLambertMaterial({color:0x5b3f2a}),n);
-    const crown=new THREE.InstancedMesh(new THREE.ConeGeometry(3,9,7),new THREE.MeshLambertMaterial({color:0xffffff}),n);
-    const tsh=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),MAT.treeShadow,n);tsh.renderOrder=1;   // a soft shadow under every tree: one draw call
-    let c=0;
-    for(let t=0;t<n*4&&c<n;t++){const x=lerp(area[0],area[1],rng()),z=lerp(area[2],area[3],rng());if(!far(x,z,WALL+9)||nearStands(x,z))continue;
-      const s=rng()*.8+.7;mm.compose(ps.set(x,1.5*s,z),q.identity(),sc.set(s,s,s));trunk.setMatrixAt(c,mm);
-      mm.compose(ps.set(x,(3+4.5)*s,z),q.identity(),sc.set(s,s*(rng()*.5+.8),s));crown.setMatrixAt(c,mm);
-      col.setHSL(.27+rng()*.08,.5+rng()*.2,.24+rng()*.14).convertSRGBToLinear();crown.setColorAt(c,col);
-      mm.compose(ps.set(x+world.shadowDir[0]*3.2*s,.035,z+world.shadowDir[1]*3.2*s),q.identity(),sc.set(10*s,1,10*s));tsh.setMatrixAt(c,mm);c++}
-    trunk.count=crown.count=tsh.count=c;g.add(trunk,crown,tsh);
-    // a lake off to one side
-    if(D.props==='park'){const lake=new THREE.Mesh(new THREE.CircleGeometry(520,40),new THREE.MeshLambertMaterial({color:0x3d7fb8}));lake.rotation.x=-Math.PI/2;lake.position.set(mxx+700,.02,cz+80);g.add(lake)}
-  }else if(D.props==='city'){
-    const n=Math.round(420*dens),bld=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),new THREE.MeshLambertMaterial({color:0xffffff}),n);
-    let c=0;const waterZ=mxz+150;
-    for(let t=0;t<n*5&&c<n;t++){const x=lerp(area[0],area[1],rng()),z=lerp(area[2],Math.min(area[3],waterZ-40),rng());if(!far(x,z,WALL+22)||nearStands(x,z))continue;
-      const w=14+rng()*26,d=14+rng()*26,h=10+rng()*rng()*90;
-      if(!far(x,z,WALL+6+Math.hypot(w,d)/2))continue;   // the whole footprint, corners included, stays behind the barriermm.compose(ps.set(x,0,z),q.setFromAxisAngle(new THREE.Vector3(0,1,0),rng()*.3),sc.set(w,h,d));bld.setMatrixAt(c,mm);
-      if(D.night)col.setHSL(.6+rng()*.1,.25,.12+rng()*.1);else col.setHSL(.55+rng()*.12,.14+rng()*.2,.4+rng()*.3).convertSRGBToLinear();bld.setColorAt(c,col);c++}
-    bld.count=c;g.add(bld);
-    const water=new THREE.Mesh(new THREE.PlaneGeometry(gw,2400),new THREE.MeshLambertMaterial({color:0x2c6f9a}));water.rotation.x=-Math.PI/2;water.position.set(cx,.03,waterZ+1200);g.add(water);
-    // boats
-    const hull=new THREE.InstancedMesh(new THREE.BoxGeometry(18,3,6).translate(0,1.5,0),new THREE.MeshLambertMaterial({color:0xf4f4f4}),24);
-    for(let i=0;i<24;i++){mm.compose(ps.set(lerp(mnx-200,mxx+200,rng()),0,waterZ+60+rng()*400),q.setFromAxisAngle(new THREE.Vector3(0,1,0),rng()*Math.PI),sc.set(1+rng(),1,1));hull.setMatrixAt(i,mm)}
-    g.add(hull);
-  }else{
-    const n=90,mesa=new THREE.InstancedMesh(new THREE.CylinderGeometry(1,1.25,1,8).translate(0,.5,0),new THREE.MeshLambertMaterial({color:0xffffff}),n);
-    let c=0;
-    for(let t=0;t<n*6&&c<n;t++){const x=lerp(area[0]-600,area[1]+600,rng()),z=lerp(area[2]-600,area[3]+600,rng());if(!far(x,z,170))continue;
-      const r=20+rng()*70,h=15+rng()*60;if(!far(x,z,WALL+30+r*1.7))continue;mm.compose(ps.set(x,0,z),q.identity(),sc.set(r,h,r*(.7+rng()*.6)));mesa.setMatrixAt(c,mm);
-      col.setHSL(.04+rng()*.03,.6,.42+rng()*.12).convertSRGBToLinear();mesa.setColorAt(c,col);c++}
-    mesa.count=c;g.add(mesa);
-    const m2=Math.round(360*dens),cac=new THREE.InstancedMesh(new THREE.CylinderGeometry(.45,.5,1,6).translate(0,.5,0),new THREE.MeshLambertMaterial({color:0x4f7a3a}),m2);
-    c=0;for(let t=0;t<m2*4&&c<m2;t++){const x=lerp(area[0],area[1],rng()),z=lerp(area[2],area[3],rng());if(!far(x,z,WALL+8)||nearStands(x,z))continue;
-      mm.compose(ps.set(x,0,z),q.identity(),sc.set(1,3+rng()*4,1));cac.setMatrixAt(c,mm);c++}
-    cac.count=c;g.add(cac);
-  }
   // night races: floodlight masts every 120 m with a glowing head
+  const mm=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),ps=new THREE.Vector3(),lamps=[];
   if(D.night){
     const n=Math.floor(T.L/120),pole=new THREE.InstancedMesh(new THREE.CylinderGeometry(.25,.35,18,6).translate(0,9,0),new THREE.MeshLambertMaterial({color:0x2a2f3a}),n);
     const head=new THREE.InstancedMesh(new THREE.BoxGeometry(3,1.2,.6),new THREE.MeshBasicMaterial({color:0xfff6dc}),n);
     let c=0;
     for(let k=0;k<n;k++){const s=k*120,i=Math.round(s/T.ds)%T.N;let p=null;
       // the usual side first, then the other; skipped where both sides are another stretch of road
-      for(const sd of k%2?[1,-1]:[-1,1]){const q2=posAt(s,sd*((sd>0?T.WP[i]:T.WN[i])+2.5));if(clear(q2.x,q2.z,s,HALF_W+KERB_W+3)){p=q2;break}}
+      for(const sd of k%2?[1,-1]:[-1,1]){const q2=posAt(s,sd*((sd>0?T.WP[i]:T.WN[i])+2.5));if(clear(q2.x,q2.z,s,HALF_W+KERB_W+3)){p=q2;p.lat=sd;break}}
       if(!p)continue;
       mm.compose(ps.set(p.x,0,p.z),q.identity(),sc.set(1,1,1));pole.setMatrixAt(c,mm);
-      mm.compose(ps.set(p.x,18,p.z),q.setFromAxisAngle(new THREE.Vector3(0,1,0),-p.h),sc.set(1,1,1));head.setMatrixAt(c,mm);c++}
+      mm.compose(ps.set(p.x,18,p.z),q.setFromAxisAngle(new THREE.Vector3(0,1,0),-p.h),sc.set(1,1,1));head.setMatrixAt(c,mm);c++;
+      const on=posAt(s,(p.lat>0?1:-1)*HALF_W*.55);lamps.push([on.x,on.z])}
     pole.count=head.count=c;g.add(pole,head);
   }
-  // distant hills all round
-  {
-    const n=70,hills=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),new THREE.MeshLambertMaterial({color:new THREE.Color(D.hill)}),n);
-    const R=span/2+2600;
-    for(let i=0;i<n;i++){const a=i/n*TAU+rng()*.05,r=R+rng()*500,s=300+rng()*500;mm.compose(ps.set(cx+Math.cos(a)*r,s*.35,cz+Math.sin(a)*r),q.identity(),sc.set(s,s*(.5+rng()*.6),s));hills.setMatrixAt(i,mm)}
-    g.add(hills);
-  }
+  // everything beyond the barriers: stands, pits, city, landmarks, hills, water, trees and their shadows (scenery.js, places.js)
   scene.add(g);
+  world.inSide=inSide;
+  world.scn=SlipstreamScenery.build({track:T,def:D,group:g,scene,renderer,sky,touch:touchUI,shadowDir:world.shadowDir,inSide,clear,lamps,posAt,teams:TEAMS});
 }
 function setLights(n){ // n = number of lit pods (0..5)
   if(!world)return;
@@ -1598,7 +1562,7 @@ const MAT={
 Object.values(MAT).forEach(m=>m.shared=true);
 const CARBON=lin('#24272d'),WHEEL_COLS=[lin('#26272b'),lin('#b4bac2'),lin('#1c1e23')],
   paintCol=c=>{const k=lin(c),m=Math.max(k.r,k.g,k.b);return m<.075?k.multiplyScalar(.075/Math.max(m,.01)):k},   // very dark paint is lifted a little so the car's shape still shows
-POD=[lin('#101012'),lin('#e8ff1a')],BAND=[lin('#f2f2f2'),lin('#ffd21f')];WHEEL_COLS.wheel=true;
+POD=[lin('#101012'),lin('#e8ff1a')],BAND=[lin('#f2f2f2'),lin('#ffd21f'),lin('#ff2f2f')];WHEEL_COLS.wheel=true;
 const geoCache={};
 function bodyGeo(team,odd,far){const k='b'+team+odd+(far?'f':''),t=TEAMS[team];return geoCache[k]||(geoCache[k]=paintGeo(far?CAR_GEO.body0:CAR_GEO.body,[paintCol(t.c),paintCol(t.c2),CARBON,POD[odd],paintCol(t.c)]))}
 function flapGeo(team){const k='f'+team;return geoCache[k]||(geoCache[k]=paintGeo(CAR_GEO.flapT,[paintCol(TEAMS[team].c2)]))}
@@ -1637,14 +1601,14 @@ function makeCarMesh(c){
   const wheels=[],pivots=[];
   for(const [x,z,front] of [[1.85,.88,1],[1.85,-.88,1],[-1.72,.86,0],[-1.72,-.86,0]]){
     const piv=new THREE.Group();piv.position.set(x,front?.36:.38,z);
-    const w=new THREE.Mesh(wheelGeo(front,odd,z>0?1:2),MAT.wheel);
+    const w=new THREE.Mesh(wheelGeo(front,c.band!=null?c.band:odd,z>0?1:2),MAT.wheel);   // band: the tyre's colour in a Grand Prix race
     piv.add(w);g.add(piv);wheels.push(w);if(front)pivots.push(piv);
   }
   const flap=new THREE.Group();flap.position.set(-2.5,1.16,0);const fm=new THREE.Mesh(flapGeo(c.team),MAT.paint);fm.position.set(-.12,0,0);flap.add(fm);flap.rotation.z=.3;g.add(flap);
   // a steering wheel, seen from the cockpit camera
   const wheel=new THREE.Group();wheel.position.set(.69,.755,0);wheel.add(new THREE.Mesh(CAR_GEO.swheel,MAT.wheel));wheel.children[0].rotation.z=-.3;
   wheel.visible=false;g.add(wheel);
-  const m={g,wheels,pivots,light,hel,flame,flap,wheel,sh,body,allPiv:wheels.map(w=>w.parent),team:c.team,odd,me:c.ctrl==='me',far:false};
+  const m={g,wheels,pivots,light,hel,flame,flap,wheel,sh,body,allPiv:wheels.map(w=>w.parent),team:c.team,odd,band:c.band!=null?c.band:odd,me:c.ctrl==='me',far:false};
   if(COS)COS.dress(c,m,{body,fm,fo,fi});   // cosmetics: swaps geometries and materials only, never adds a mesh
   return m;
 }
@@ -1725,7 +1689,7 @@ function lodCar(m){
   const far=touchUI?!m.me:_cv.copy(m.g.position).sub(camera.position).length()*camera.fov/70>(m.far?42:46);if(far===m.far)return;   // a long lens brings a far car close
   m.far=far;
   if(!(m.cos&&m.cos.own.length))m.body.geometry=bodyGeo(m.team,m.odd,far);
-  m.wheels.forEach((w,i)=>{w.geometry=wheelGeo(i<2?1:0,m.odd,i%2+1,far)});
+  m.wheels.forEach((w,i)=>{w.geometry=wheelGeo(i<2?1:0,m.band,i%2+1,far)});
 }
 function syncCarMeshes(dt){
   if(!race)return;
@@ -2240,7 +2204,7 @@ function readPad(){
   for(const g of gps){if(!g||!g.connected)continue;
     const ax=g.axes[0]||0,dz=.1,x=Math.abs(ax)<dz?0:Math.sign(ax)*Math.pow((Math.abs(ax)-dz)/(1-dz),1.4);
     const bt=k=>g.buttons[k]?(g.buttons[k].value||(g.buttons[k].pressed?1:0)):0;
-    return {st:x,thr:Math.max(bt(7),(g.axes[1]||0)<-.5?1:0),brk:Math.max(bt(6),(g.axes[1]||0)>.5?1:0),boost:bt(0)>.5,drs:bt(2)>.5||bt(5)>.5,cam:bt(3)>.5,pause:bt(9)>.5,reset:bt(8)>.5,
+    return {st:x,thr:Math.max(bt(7),(g.axes[1]||0)<-.5?1:0),brk:Math.max(bt(6),(g.axes[1]||0)>.5?1:0),boost:bt(0)>.5,drs:bt(2)>.5||bt(5)>.5,cam:bt(3)>.5,pause:bt(9)>.5,reset:bt(8)>.5,pit:bt(12)>.5,tyre:bt(14)>.5||bt(15)>.5,
       any:Math.abs(x)>0||bt(7)>.05||bt(6)>.05||bt(0)>.5}}
   return null;
 }
@@ -2249,11 +2213,12 @@ function pollPad(){
   const p=readPad();if(!p)return null;
   if(p.any)padUsed=true;
   const edge=k=>p[k]&&!padPrev[k];
+  if(GP&&(edge('pit')||edge('tyre')||edge('boost')))GP.pad(edge('pit')?'pit':edge('tyre')?'tyre':'ok');
   if(state==='race'){
     if(edge('pause')){if($('pause').hidden)openPause();else closePause()}
     if(edge('cam'))cycleCam();
     if(edge('drs'))tryDrs();
-    if(edge('reset')&&race&&race.me&&!race.me.fin&&raceT()>0&&performance.now()-lastReset>3000){lastReset=performance.now();resetCar(race.me)}
+    if(edge('reset')&&race&&race.me&&!race.me.fin&&raceT()>0&&!race.me.pit&&performance.now()-lastReset>3000){lastReset=performance.now();resetCar(race.me)}
   }
   padPrev=p;return padUsed?p:null;
 }
@@ -2277,8 +2242,64 @@ function humanInput(c,dt){
   }
   c.inSteer=cur;
   if(QUIZ_ON)boost=false;   // Quizstream: no boost from any key, pad button or touch button
-  return {thr,brk,steer:cur,boost};
+  const inp={thr,brk,steer:cur,boost};
+  if(aid.brk||aid.st)aidInput(c,inp);
+  return inp;
 }
+// ---------- driving help (menu and pause screen; off unless switched on; saved as ss:aid) ----------
+// Racing line: a ribbon on the road ahead, only for the picture, so it can be used anywhere and changes no lap time.
+// Its colour compares your speed now with what each spot allows: green keep going, yellow lift, red brake.
+// Brake help slows the car for corners, steering help keeps it on the road and lets you pick the side. Both only in
+// single player, and a car that has used either (c.aided) sets no leaderboard times and leaves no ghost.
+const AIDS=['line','brk','st'],aid=Object.assign({line:0,brk:0,st:0},store.get('aid',null));
+const aidOn=k=>!!aid[k]&&!QUIZ_ON&&mode!=='online';
+// the speed the racing line allows at each sample: the bots' corner speeds, eased a little, with a braking pass
+function lineSpeeds(T){
+  if(!T.VL){const N=T.N,V=T.VL=new Float32Array(N);for(let i=0;i<N;i++)V[i]=T.VC[i]*.92;
+    for(let q=0;q<3;q++)for(let i=N-1;i>=0;i--){const n=V[(i+1)%N];V[i]=Math.min(V[i],Math.sqrt(n*n+2*34*T.ds))}}
+  return T.VL;
+}
+function aidInput(c,inp){
+  const T=track,N=T.N,i=Math.max(0,c.idx),V=lineSpeeds(T),tg=c.tg||1;
+  if(c.v<3||raceT()<0)return;
+  if(aidOn('st')){
+    c.aided=true;
+    // aim down the road between where the car is and the racing line; steering yourself moves that aim to your side
+    const lim=HALF_W-1.6,j=(i+Math.round((9+c.v*.3)/T.ds))%N,own=inp.steer,lat=clamp(lerp(clamp(c.lat,-lim,lim),T.RL[j],.55)+own*5,-lim,lim);
+    const err=angDiff(Math.atan2(T.Z[j]+T.NZ[j]*lat-c.z,T.X[j]+T.NX[j]*lat-c.x),c.h);
+    if(Math.abs(err)<1.5){const av=Math.max(2,c.v),my=Math.min(.12*av,(G0+DF*c.v*c.v)*SURF.grip[c.surf]*tg/av);inp.steer=clamp(clamp(err*2.6/Math.max(.05,my),-1,1)+own*.3,-1,1)}
+  }
+  if(aidOn('brk')){
+    c.aided=true;
+    let vt=V[(i+1+Math.round(c.v*.05/T.ds))%N];vt*=tyreK(tg,vt)*(1-Math.min(.16,Math.abs(c.lat-T.RL[i])*.02));
+    if(c.v>vt){inp.thr=0;inp.boost=false;if(c.v>vt+.4)inp.brk=Math.max(inp.brk,clamp((c.v-vt)/2.5,.3,1))}
+  }
+}
+const AL_N=62,al={mesh:null,pos:null,col:null};
+function aidLine(){
+  const c=race&&race.me,on=!!aid.line&&!QUIZ_ON&&state==='race'&&c&&!c.fin&&!c.pit&&c.idx>=0;
+  if(!on){if(al.mesh)al.mesh.visible=false;return}
+  if(!al.mesh){
+    const g=new THREE.BufferGeometry(),ix=[];al.pos=new Float32Array(AL_N*6);al.col=new Float32Array(AL_N*8);
+    for(let k=0;k<AL_N-1;k++)if(k%4<3){const a=k*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}   // dashes: every fourth piece is left out
+    g.setAttribute('position',new THREE.BufferAttribute(al.pos,3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('color',new THREE.BufferAttribute(al.col,4).setUsage(THREE.DynamicDrawUsage));g.setIndex(ix);
+    al.mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:false}));al.mesh.frustumCulled=false;al.mesh.renderOrder=1;scene.add(al.mesh);
+  }
+  const T=track,N=T.N,V=lineSpeeds(T),tg=c.tg||1,s0=Math.ceil((c.s+3)/T.ds),v=Math.max(0,c.v),w=.42;   // from just ahead of the front wing
+  for(let k=0;k<AL_N;k++){
+    const i=(s0+k)%N,x=T.X[i]+T.NX[i]*T.RL[i],z=T.Z[i]+T.NZ[i]*T.RL[i],o=k*6,q=k*8,vt=V[i]*tyreK(tg,V[i])/.95,r=v/vt;
+    al.pos[o]=x-T.NX[i]*w;al.pos[o+2]=z-T.NZ[i]*w;al.pos[o+3]=x+T.NX[i]*w;al.pos[o+5]=z+T.NZ[i]*w;al.pos[o+1]=al.pos[o+4]=.045;
+    const y=clamp((r-.93)/.07,0,1),d=clamp((r-1)/.06,0,1),a=.62*Math.min(1,(AL_N-1-k)/16);   // green, to yellow, to red
+    const R=lerp(.03,1,y),G=lerp(lerp(.75,.6,y),.02,d),B=lerp(.15,.02,y);
+    for(const p of [q,q+4]){al.col[p]=R;al.col[p+1]=G;al.col[p+2]=B;al.col[p+3]=a}
+  }
+  al.mesh.geometry.attributes.position.needsUpdate=al.mesh.geometry.attributes.color.needsUpdate=true;al.mesh.visible=true;
+}
+function aidSync(){
+  document.querySelectorAll('.aidseg button').forEach(b=>b.setAttribute('aria-pressed',String(!!aid[b.dataset.aid])));
+  document.querySelectorAll('.aidnote').forEach(e=>{e.textContent=aid.brk||aid.st?(mode==='online'?'Brake and steering help are for single player.':'Laps driven with brake or steering help set no leaderboard times.'):''});
+}
+document.querySelectorAll('.aidseg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button[data-aid]');if(!b)return;const k=b.dataset.aid;aid[k]=aid[k]?0:1;store.set('aid',aid);aidSync()}));
 // Keys can be changed in the Controls panel (../keybinds.js); saved in this browser as keybinds:slipstream.
 const KB=Keybinds.create({
   game:'slipstream',
@@ -2291,6 +2312,8 @@ const KB=Keybinds.create({
     {id:'drs',label:'DRS',group:'Drive',keys:['KeyE']},
     {id:'cam',label:'Change camera',group:'Race',keys:['KeyC']},
     {id:'reset',label:'Back onto the track',group:'Race',keys:['KeyR']},
+    {id:'pit',label:'Pit stop this lap',note:'Grand Prix races',group:'Race',keys:['KeyP']},
+    {id:'tyre',label:'Next tyre',note:'Grand Prix races',group:'Race',keys:['KeyN']},
     {id:'mute',label:'Mute',group:'Race',keys:['KeyM']},
     {id:'pause',label:'Pause, invite link',group:'Race',keys:['Escape'],fixed:true}
   ],
@@ -2304,10 +2327,11 @@ addEventListener('keydown',e=>{
   const k=e.key,c=e.code,ns=driveActions(c);
   if(k==='Escape'){if(state==='race'){if($('pause').hidden)openPause();else closePause()}return}
   if(KB.is('mute',c)){setMuted(!muted);return}
+  if(race&&race.gp&&GP.key(c)){e.preventDefault();return}
   if(state!=='race'||!$('pause').hidden)return;
   initAudio();
   if(KB.is('cam',c)){cycleCam();return}
-  if(KB.is('reset',c)&&race&&race.me&&!race.me.fin&&raceT()>0&&performance.now()-lastReset>3000){lastReset=performance.now();resetCar(race.me);hint('Back on track',1500);return}
+  if(KB.is('reset',c)&&race&&race.me&&!race.me.fin&&raceT()>0&&!race.me.pit&&performance.now()-lastReset>3000){lastReset=performance.now();resetCar(race.me);hint('Back on track',1500);return}
   if(!race||!race.me||race.me.fin){
     if(ns.includes('left')||ns.includes('right')){e.preventDefault();watchStep(ns.includes('left')?-1:1)}
     return;
@@ -2365,10 +2389,13 @@ function updateCamera(dt){
   let fov=66+clamp(Math.abs(tgt.v),0,110)*.11+bv*9;
   if(m==='tv'){
     const T=track,N=T.N;
-    if(!cam.tv){const j=(tgt.idx+50+Math.floor(Math.random()*25))%N,side=Math.random()<.5?-1:1,lat=side*((side>0?T.WP[j]:T.WN[j])+4+Math.random()*10);
-      cam.tv={j,x:T.X[j]+T.NX[j]*lat,z:T.Z[j]+T.NZ[j]*lat,y:3+Math.random()*7}}
+    // beside the road ahead of the car, clear of stands, buildings and trees, with the car in sight; after a while closer, then at the barrier
+    for(let k=0,sc=world&&world.scn;k<20&&!cam.tv;k++){const n=k<10?50+Math.floor(Math.random()*25):24+Math.floor(Math.random()*24),j=(tgt.idx+n)%N,side=Math.random()<.5?-1:1,lat=side*((side>0?T.WP[j]:T.WN[j])+(k<10?4+Math.random()*10:-.8)),h=(tgt.idx+(n>>1))%N;
+      const x=T.X[j]+T.NX[j]*lat,z=T.Z[j]+T.NZ[j]*lat;if(sc&&k<19&&(k<10&&sc.solid(x,z,3)||!sc.sees(x,z,tgt.x,tgt.z)||!sc.sees(x,z,T.X[h],T.Z[h])))continue;
+      cam.tv={j,x,z,y:3+Math.random()*7}}
     let ahead=(cam.tv.j-tgt.idx+N)%N;if(ahead>N/2)ahead-=N;
     if(ahead<-22)cam.tv=null;
+    else if(world&&world.scn&&!world.scn.sees(cam.tv.x,cam.tv.z,tgt.x,tgt.z)){if((cam.tv.b=(cam.tv.b||0)+dt)>.5)cam.tv=null}   // a building in the way: another spot
     if(cam.tv){camera.position.set(cam.tv.x,cam.tv.y,cam.tv.z);camera.lookAt(tgt.x,1+(tgt.mesh?tgt.mesh.g.position.y:0),tgt.z);
       const d=Math.hypot(tgt.x-cam.tv.x,tgt.z-cam.tv.z);fov=clamp(2200/Math.max(d,25),12,60)}
     cam.ready=false;
@@ -2412,19 +2439,20 @@ let towerT=0,posMap=new Map(),lastLit=-1,goDone=false,wrongT=0,offHintAt=0;
 function gapText(c,o,i){
   const lead=o[0];
   if(i===0)return T(lead.fin?'Winner':'Leader');
-  if(c.fin&&lead.fin)return '+'+(raceTime(c)-raceTime(lead)).toFixed(3);
+  if(c.fin&&lead.fin){const d=race.online?0:(lead.finK||0)-(c.finK||0);if(d>0)return T(d>1?'+{n} laps':'+{n} lap',{n:d});return '+'+(raceTime(c)-raceTime(lead)).toFixed(3)}
   const lapsDown=Math.floor((lead.P-c.P)/track.L);
   if(lapsDown>=1&&!c.fin)return T(lapsDown>1?'+{n} laps':'+{n} lap',{n:lapsDown});
   const g=gapOf(c);return g?'+'+g.toFixed(1):'–';
 }
 function updateTower(){
+  if(race.gp){const m=GP.tower();if(m){posMap=m;return}}   // qualifying has a tower of its own
   const o=order(),t=raceT(),me=race.me,list=$('towerList');
   posMap=new Map(o.map((c,i)=>[c,i+1]));
   let h='';
   o.forEach((c,i)=>{
     const cls=(c===me?'me ':'')+(!c.bot&&c!==me?'hu ':'')+(c.seat===race.fastSeat?'fl ':'');
     const g=t<0?'P'+c.gridPos:gapText(c,o,i);
-    h+='<li class="'+cls+'"><span class="p">'+(i+1)+'</span><span class="c" style="background:'+TEAMS[c.team].c+'"></span><span class="n">'+c.code+(c.pen?'<span class="pn">+'+c.pen+'s</span>':'')+'</span><span class="g">'+g+'</span></li>';
+    h+='<li class="'+cls+'"><span class="p">'+(i+1)+'</span><span class="c" style="background:'+TEAMS[c.team].c+'"></span><span class="n">'+c.code+(c.pen?'<span class="pn">+'+c.pen+'s</span>':'')+(race.gp?GP.tag(c):'')+'</span><span class="g">'+g+'</span></li>';
   });
   list.innerHTML=h;
   const lead=o[0],ln=clamp(Math.floor(lead.P/track.L)+1,1,race.laps);
@@ -2436,14 +2464,15 @@ function updateHud(dt){
   const t=raceT(),me=race.me,c=camTarget();
   towerT-=dt;if(towerT<=0){towerT=.2;updateTower()}
   // lights: one pod a second from five seconds out, all out at the start
-  if(t<-6.5||t>1){$('lights').hidden=true}else $('lights').hidden=false;
-  const lit=t<-5?0:t<0?Math.min(5,Math.floor(t+6)):0;
+  const tl=race.gp?GP.lights(t):t;   // a Grand Prix start holds the five red lights for a moment nobody can guess
+  if(tl<-6.5||tl>1){$('lights').hidden=true}else $('lights').hidden=false;
+  const lit=tl<-5?0:tl<0?Math.min(5,Math.floor(tl+6)):0;
   if(lit!==lastLit){
     lastLit=lit;setLights(lit);
     [...$('lights').children].forEach((el,k)=>el.classList.toggle('on',k<lit));
     if(lit>0&&t<0)beep(520,.18,.16);
   }
-  if(t>=0&&!goDone&&t<2){goDone=true;banner('GO!',1100);beep(880,.35,.2)}
+  if(t>=0&&!goDone&&t<2&&!(race.gp&&race.gp.q)){goDone=true;banner('GO!',1100);beep(880,.35,.2)}
   // lap box
   if(me){
     const ln=clamp(Math.floor(me.P/track.L)+1,1,race.laps);
@@ -2476,6 +2505,7 @@ function updateHud(dt){
     $('steerBar').firstChild.style.left=(50+clamp(c.steer||0,-1,1)*48)+'%';
     if(me){const td=$('tdrs');td.hidden=!(me.drsAvail||me.drsOpen);td.classList.toggle('on',!!me.drsOpen);td.classList.toggle('ready',!!me.drsAvail&&!me.drsOpen)}
   }
+  if(race.gp)GP.hud(dt,t);
   const sp=$('spec');
   if(!me&&c&&state==='race'){sp.hidden=false;sp.innerHTML=T('Watching <b>{n}</b> · P{p} · {t}',{n:esc(c.name),p:posMap.get(c)||'–',t:TEAMS[c.team].n})+(touchUI?'':T('<br><small>← → to switch car</small>'))}
   else if(me&&me.fin&&state==='race'){sp.hidden=false;sp.innerHTML=T('Finished <b>P{p}</b> · waiting for the others',{p:posMap.get(me)||''})}
@@ -2548,12 +2578,15 @@ function drawTags(){
 // stats.js and leaderboard.js, not a change here (README: stats.js). The game itself saves no times: Best in the HUD and
 // the "personal best" in the lap toast are for the race being driven.
 // A lap with no shortcut also counts for the separate clean-lap board ('clap:<track>'), next to the fastest lap.
-function cleanLap(lt){if(window.BackRoomStats&&!QUIZ_ON&&!race.attract)BackRoomStats.min('clap:'+TRACKS[race.track].id,lt)}
+// Only laps and races driven in the ordinary car with no brake or steering help count (not a Grand Prix: tyres, free DRS).
+const counts=()=>!!(window.BackRoomStats&&!QUIZ_ON&&!race.attract&&!race.gp&&!(race.me&&race.me.aided));
+function cleanLap(lt){if(counts())BackRoomStats.min('clap:'+TRACKS[race.track].id,lt)}
 function onMyLap(c,lt,pb,clean){
   // every lap counts for the leaderboard, cut or not, as it does for Best in the game; penalties are for the race time.
   // clean: true or false, or null while an excursion at the line is still to be judged (judgeEx then records it).
-  if(window.BackRoomStats&&!QUIZ_ON&&!race.attract)BackRoomStats.min('lap:'+TRACKS[race.track].id,lt);
+  if(counts())BackRoomStats.min('lap:'+TRACKS[race.track].id,lt);
   if(clean)cleanLap(lt);
+  if(race.gp&&GP.myLap(c,lt,clean))return;   // a qualifying lap
   if(COS&&!QUIZ_ON)COS.lap(c,lt,pb,clean);
   toast('Lap '+c.k+' · '+fmtTime(lt)+(pb&&c.k>1?' · personal best':'')+(clean?' · clean':clean===false?' · cut':''));
   if(c.k===race.laps-1&&!race.anyFin)banner('FINAL LAP',1800);
@@ -2562,9 +2595,10 @@ function onMyLap(c,lt,pb,clean){
 function onFinish(c){
   if(c.ctrl!=='me')return;
   // the course record is the race time with any track-cut penalties added (raceTime), as in the results
-  if(window.BackRoomStats&&!QUIZ_ON&&!race.attract&&c.k>=race.laps)BackRoomStats.min('rec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
+  if(counts()&&c.k>=race.laps)BackRoomStats.min('rec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
   // and, when every lap of the race was clean, the separate clean course record ('crec:<track>:<laps>')
-  if(window.BackRoomStats&&!QUIZ_ON&&!race.attract&&c.k>=race.laps&&!c.unclean&&!c.dirty)BackRoomStats.min('crec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
+  if(counts()&&c.k>=race.laps&&!c.unclean&&!c.dirty)BackRoomStats.min('crec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
+  if(race.gp&&GP.finished(c))return;   // the end of qualifying
   const p=order().indexOf(c)+1;
   if(COS&&!QUIZ_ON)COS.finish(c,p);
   if(aloneRace())banner(T('FINISHED')+'<small>'+fmtTime(raceTime(c))+'</small>',3500);   // Drive alone
@@ -2577,7 +2611,7 @@ function onWinner(c){
   if(c!==race.me)toast('🏁 '+c.name+' takes the chequered flag for '+TEAMS[c.team].n);
 }
 function onFastest(c){
-  if(race.attract||raceT()<10||aloneRace())return;   // Drive alone: always yours, and the ghost has its own news
+  if(race.attract||raceT()<10||aloneRace()||race.gp&&race.gp.q)return;   // Drive alone: always yours, and the ghost has its own news
   toast('Fastest lap · '+c.name+' · '+fmtTime(c.best),'fl');
 }
 function endRace(){
@@ -2649,7 +2683,7 @@ function ghostSave(ti,o){
 }
 // recording: called after every physics step of a single-player race (stepRace), once the car's lap is counted
 function ghostStep(t){
-  const c=race.me;if(c.fin){gh.rec=null;return}
+  const c=race.me;if(c.fin||c.aided){gh.rec=null;return}   // a lap with brake or steering help is never kept
   const L=track.L,cur={t,x:c.x,z:c.z,h:c.h,P:c.P};
   if(!gh.rec||gh.rec.k!==c.k)gh.rec={k:c.k,t0:c.lastCross,next:0,r0:c.nreset||0,x:[],z:[],h:[],p:[]};
   const r=gh.rec,pv=gh.pv&&gh.pv.t<t?gh.pv:cur;
@@ -2775,7 +2809,7 @@ for(const id of ['ghostSeg','lbGhost'])$(id).addEventListener('click',e=>{const 
 //  Screens
 // =====================================================================
 let attractTrack=-1,lobbyDirty=true,lobbySig='';
-function hideScreens(){for(const id of ['menu','lobby','pause','results'])$(id).hidden=true;paused=false}
+function hideScreens(){for(const id of ['menu','lobby','pause','results'])$(id).hidden=true;if(GP)GP.hide();paused=false}
 function showHud(on){$('hud').hidden=!on;$('touch').hidden=!(on&&touchUI&&race&&race.me&&!race.me.fin);document.body.classList.toggle('touch',touchUI)}
 function setupAttract(ti){
   if(ti==null)ti=mode==='online'&&Net.round?Net.round.tr|0:prefs.track;
@@ -2802,7 +2836,21 @@ function beginRaceView(){
   $('lights').hidden=true;$('banner').classList.remove('show');
   $('pos').querySelector('small').textContent='/'+(aloneRace()?1:SEATS);
   ghostRace();
-  if(race.me){const p=race.me.gridPos;hint(touchUI?'Slide your thumb on the steering pad · it accelerates for you · BRAKE to slow':T('{u} throttle · {d} brake · {l} {r} steer · {b} boost · {e} DRS · {c} camera',{u:KB.label('up','/'),d:KB.label('down','/'),l:KB.short('left'),r:KB.short('right'),b:T(KB.short('boost')),e:T(KB.short('drs')),c:T(KB.short('cam'))}).replace(QUIZ_ON?/ · \S+ boost/:/$^/,''),6000);toast('Starting P'+p+' for '+TEAMS[race.me.team].n)}
+  if(race.me){const p=race.me.gridPos;hint(touchUI?'Slide your thumb on the steering pad · it accelerates for you · BRAKE to slow':T('{u} throttle · {d} brake · {l} {r} steer · {b} boost · {e} DRS · {c} camera',{u:KB.label('up','/'),d:KB.label('down','/'),l:KB.short('left'),r:KB.short('right'),b:T(KB.short('boost')),e:T(KB.short('drs')),c:T(KB.short('cam'))}).replace(QUIZ_ON?/ · \S+ boost/:/$^/,''),6000);if(race.gp)GP.begin();else toast('Starting P'+p+' for '+TEAMS[race.me.team].n)}
+}
+// ---------- Grand Prix weekend and Championship ----------
+let gpAsked=null;
+function openWeekend(kind){
+  initAudio();saveName();
+  gpAsked=gpAsked||loadScript('weekend.js?v='+GP_V).then(()=>{
+    GP=window.SlipstreamWeekend({$,T:LT,THREE,TRACKS,TEAMS,DRIVERS,SEATS,DIFF,PACE,VMAX,GRID_FRONT,GRID_GAP,BAND,lin,scene,store,esc,fmtTime,mulberry,strHash,clamp,lerp,angDiff,KB,
+      toast,banner,hint,beep,posAt,insidePoly,wallGeo,ribbon,wheelGeo,makeCar,physics,trackUpdate,walls,drsUpdate,botInput,judgeEx,order,raceTime,raceT,newRace,beginRaceView,setupAttract,
+      hideScreens,showHud,toMenu,setTrack,setTrackPref,saveName,endRace,segSet,
+      get race(){return race},set race(v){race=v},get track(){return track},get world(){return world},get state(){return state},set state(v){state=v},get mode(){return mode},set mode(v){mode=v},
+      get seat(){return mySeat},set seat(v){mySeat=v;store.set('seat',v)},get name(){return myName},get touch(){return touchUI},get clock(){return localClock},set clock(v){localClock=v},
+      get HALF_W(){return HALF_W},prefs,cam,setAids(){aidSync()}});
+  }).catch(e=>{gpAsked=null;throw e});
+  gpAsked.then(()=>GP.open(kind)).catch(e=>{console.error(e);setMsg('Could not load that. Check your connection and try again.',true)});
 }
 // ---------- practice ----------
 function practiceLobby(solo){
@@ -2973,17 +3021,19 @@ $('lbLeave').onclick=toMenu;
 // ---------- pause ----------
 function openPause(){
   if(state!=='race')return;
-  paused=mode==='practice';keys.clear();
+  paused=mode!=='online';keys.clear();
   $('pause').hidden=false;
-  $('pauseRoom').textContent=mode==='online'?(Net.isPublic?'Public lobby':'Room '+Net.room.replace(/^ss-/,'')):(aloneRace()?'Drive alone · ':'Practice · ')+TRACKS[race.track].n;
+  $('pauseRoom').textContent=mode==='online'?(Net.isPublic?'Public lobby':'Room '+Net.room.replace(/^ss-/,'')):(race.gp?GP.title():aloneRace()?'Drive alone · ':'Practice · ')+TRACKS[race.track].n;
   $('pauseMsg').textContent=mode==='online'?'The race keeps going while you\'re here.':'The race is frozen. Take your time.';
   $('copyInvite').hidden=!(mode==='online'&&!Net.isPublic);$('inviteMsg').textContent='';
   $('leave').textContent=mode==='online'?'Leave room':'Quit race';
+  if(race.gp)GP.paused();
+  aidSync();
   $('resume').focus();
 }
 function closePause(){$('pause').hidden=true;paused=false}
 $('resume').onclick=closePause;
-$('leave').onclick=()=>{if(mode==='practice'){closePause();practiceLobby()}else toMenu()};
+$('leave').onclick=()=>{if(mode==='gp'){closePause();GP.quit()}else if(mode==='practice'){closePause();practiceLobby()}else toMenu()};
 $('copyInvite').onclick=()=>copyInvite($('inviteMsg'));
 $('pauseBtn').onclick=()=>{if($('pause').hidden)openPause();else closePause()};
 $('camBtn').onclick=cycleCam;
@@ -2991,7 +3041,8 @@ $('mute').onclick=()=>setMuted(!muted);
 // ---------- results ----------
 function showResults(){
   state='results';$('touch').hidden=true;
-  if(window.BackRoomReplay)BackRoomReplay.end();   // offer the last ~15 s as a clip
+  if(window.BackRoomReplay)BackRoomReplay[race.gp&&race.gp.q?'stop':'end']();   // offer the last ~15 s as a clip (not of qualifying)
+  if(race.gp){GP.results();return}
   const o=order(),me=race.me,win=o[0];
   const myPos=me?o.indexOf(me)+1:0;
   // ranked rating (../elo.js): online races only, by finishing order (bots count for less)
@@ -3003,6 +3054,7 @@ function showResults(){
   o.forEach((c,i)=>{
     let tm;
     if(i===0)tm=c.fin?fmtTime(raceTime(c)):'–';
+    else if(c.fin&&win.fin&&mode!=='online'&&c.finK<win.finK)tm='+'+(win.finK-c.finK)+' lap'+(win.finK-c.finK>1?'s':'');
     else if(c.fin&&win.fin)tm='+'+(raceTime(c)-raceTime(win)).toFixed(3)+'s';
     else{const down=race.laps-Math.floor(c.P/track.L);tm=down>=1&&c.P>0?'+'+down+' lap'+(down>1?'s':''):'DNF'}
     h+='<tr class="'+(c===me?'me':'')+'"><td class="p">'+(i+1)+'</td><td class="sw"><span style="background:'+TEAMS[c.team].c+'"></span></td><td class="d">'+esc(c.name)+(c===me?' (you)':!c.bot?' <span class="tm">· online</span>':'')+'</td><td class="tm">'+TEAMS[c.team].n+'</td><td>'+tm+'</td><td class="pen">'+(c.pen?'+'+c.pen+'s':'')+'</td><td class="'+(c.seat===race.fastSeat?'fl':'')+'">'+fmtTime(c.best)+'</td></tr>';
@@ -3045,6 +3097,8 @@ $('quick').onclick=quickMatch;
 $('joinRoom').onclick=joinPrivate;
 $('practice').onclick=()=>practiceLobby(false);
 $('solo').onclick=()=>practiceLobby(true);
+$('gpBtn').onclick=()=>openWeekend('gp');
+$('chBtn').onclick=()=>openWeekend('ch');
 $('name').addEventListener('change',saveName);
 let last=performance.now(),lobbyT=0;
 function frame(now){
@@ -3059,7 +3113,8 @@ function frame(now){
     lobbyT-=dt;
     if(state==='lobby'&&(lobbyT<=0||lobbyDirty)){lobbyT=.25;lobbyDirty=false;renderLobby()}
     if(state==='results'&&mode==='online'&&Net.round&&Net.round.ph==='done'){const s=Math.max(0,Math.ceil(((+Net.round.end||0)+RESULTS_MS-Net.now())/1000));$('resNext').textContent='Back to the grid in '+s+'s'}
-    if(race){updateCamera(dt);syncCarMeshes(dt);ghostFrame(dt)}
+    if(race){updateCamera(dt);syncCarMeshes(dt);ghostFrame(dt);aidLine()}
+    if(world&&world.scn)world.scn.tick(dt,camera);
     if(!(COS&&COS.frame(dt)))renderer.render(scene,camera);   // COS.frame draws the Garage's turning car instead while the Garage is open
     updateHud(dt);drawTags();
     if(QUIZ)QUIZ.frame(dt);
@@ -3074,7 +3129,7 @@ resize();
 $('name').value=myName;
 $('room').value=store.get('room','')||'';
 $('trackSel').value=prefs.track;segSet($('lapsSeg'),prefs.laps);segSet($('diffSeg'),prefs.diff);
-setMuted(muted);ghostBtnSync();
+setMuted(muted);ghostBtnSync();aidSync();
 document.body.classList.toggle('touch',touchUI);
 setupAttract(prefs.track);
 showAd('adMenu');
@@ -3086,6 +3141,7 @@ if(navigator.webdriver)window.__ss={get race(){return race},get track(){return t
   get clock(){return localClock},set clock(v){localClock=v},set paused(v){paused=v},
   TRACKS,DIFF,PACE,AI,SEATS,HALF_W:()=>HALF_W,get garageOn(){return garageOn()},get COS(){return COS},Net,newRace,stepRace,setupAttract,startPractice,prefs,raceTime,order,
   get world(){return world},MAT,CAR_GEO,camera,scene,renderer,cam,makeCarMesh,syncCarMeshes,helmetMat,get carMeshes(){return carMeshes},set auto(v){testAuto=!!v},posAt,get quiz(){return QUIZ},
+  aid,aidSync,humanInput,keys,tch,openWeekend,get GP(){return GP},
   get ghost(){return gh},get ghostOn(){return ghostOn},get solo(){return soloRun},setGhost,practiceLobby,trackFp,ghostDecode,soloRace,resetCar,
   // a picture of the circuit from a camera at (px,py,pz) looking at (tx,ty,tz), for checking the scenery
   snap(px,py,pz,tx,ty,tz){const c=camera.clone();c.position.set(px,py,pz);c.up.set(0,1,0);c.lookAt(tx,ty,tz);c.far=9000;c.updateProjectionMatrix();c.updateMatrixWorld();const f=scene.fog;scene.fog=null;renderer.render(scene,c);scene.fog=f;return renderer.domElement.toDataURL('image/jpeg',.85)}};
@@ -3114,11 +3170,11 @@ addEventListener('DOMContentLoaded',()=>{cosSync();if(CAPTAINS)CAPTAINS.onChange
 // Quizstream: the quiz layer (questions, boost levels, the class board's numbers) lives in ../quizstream/quiz.js.
 if(QUIZ_ON){
   $('quick').hidden=true;   // no public lobbies in quiz mode
-  $('solo').hidden=true;document.querySelectorAll('.ghrow').forEach(el=>el.style.display='none');   // no Drive alone or ghosts in quiz mode
+  $('solo').hidden=true;document.querySelectorAll('.ghrow,.gpRow,.aidrow').forEach(el=>el.style.display='none');   // no Drive alone or ghosts in quiz mode
   // no boost: hide the ERS meter, the BOOST tag, the touch BOOST button and the boost key in the key lists
   // (style.display, not hidden: the page's CSS gives some of these a display of their own)
   for(const el of [$('ers').querySelector('small'),$('ersBar'),$('boostTag'),$('tbo')])el.style.display='none';
-  document.querySelectorAll('dt[data-kb="boost"]').forEach(dt=>{dt.style.display='none';if(dt.nextElementSibling)dt.nextElementSibling.style.display='none'});
+  document.querySelectorAll('dt[data-kb="boost"],dt[data-kb="pit tyre"]').forEach(dt=>{dt.style.display='none';if(dt.nextElementSibling)dt.nextElementSibling.style.display='none'});
   prefs.track=QUIZ_TRACK;   // not saved: Slipstream itself keeps the track you last picked
   $('trackSel').hidden=true;$('lbTrackSel').parentNode.hidden=true;$('diffSeg').parentNode.hidden=true;   // one track, no bots
   loadScript('../quizstream/quiz.js?v='+QUIZ_V).then(()=>{

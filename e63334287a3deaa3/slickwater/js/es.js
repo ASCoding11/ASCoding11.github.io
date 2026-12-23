@@ -11,7 +11,8 @@
     'A sunlit harbor town, a ring of borrowed keys, and a Harbor Patrol that never takes the afternoon off.': 'Un puerto lleno de sol, un manojo de llaves prestadas y una Patrulla del Puerto que nunca se toma la tarde libre.',
     'How to play': 'Cómo se juega', 'Quit to title': 'Salir al inicio', 'Give up this job': 'Abandonar este trabajo', 'Jobs': 'Trabajos', 'Job': 'Trabajo',
     'Graphics quality': 'Calidad gráfica', 'Auto': 'Auto', 'Low': 'Baja', 'High': 'Alta', 'Quality changes apply when you reload the page.': 'Los cambios de calidad se aplican al recargar la página.',
-    'Look sensitivity': 'Sensibilidad de la vista', 'Volume': 'Volumen', 'Invert look up and down': 'Invertir la vista vertical', 'Camera further back': 'Cámara más lejos',
+    'Look sensitivity': 'Sensibilidad de la vista', 'Volume': 'Volumen', 'Music': 'Música', 'Radio': 'Radio', 'Brine': 'Brine', 'Bilge': 'Bilge', 'Ferry': 'Ferry', 'Radio Brine': 'Radio Brine', 'The Bilge': 'The Bilge', 'Night Ferry': 'Night Ferry', 'Radio: {s}': 'Radio: {s}', 'Radio off': 'Radio apagada',
+    'R changes the radio station.': 'La R cambia la emisora de radio.', 'Pick a radio station in Settings.': 'Elige una emisora de radio en Ajustes.', 'Invert look up and down': 'Invertir la vista vertical', 'Camera further back': 'Cámara más lejos',
     'Reduce motion and flashes': 'Reducir movimiento y destellos', 'On': 'Sí', 'Off': 'No', 'Language': 'Idioma',
     'The new language applies when you reload the page.': 'El nuevo idioma se aplica al recargar la página.',
     // ---------------- how to play ----------------
@@ -19,7 +20,7 @@
     'Drag anywhere on the left to walk or steer.': 'Arrastra en cualquier parte de la izquierda para caminar o girar.', 'Drag on the right half to look around.': 'Arrastra en la mitad derecha para mirar alrededor.',
     'Run and Drive on foot; Gas, Brake, Handbrake, Horn and Exit in a car.': 'A pie: Correr y Subir. En el auto: Acelerar, Frenar, Freno de mano, Bocina y Bajar.', 'Map and Pause.': 'Mapa y Pausa.',
     'Walk, or drive and steer': 'Caminar, o conducir y girar', 'Mouse': 'Ratón', 'Look around (click the view first)': 'Mirar alrededor (primero haz clic en la vista)', 'Shift': 'Shift', 'Space': 'Espacio', 'Esc': 'Esc',
-    'Run': 'Correr', 'Get in or out of a car': 'Subir o bajar de un auto', 'Handbrake': 'Freno de mano', 'Horn, camera near or far': 'Bocina, cámara cerca o lejos', 'City map, pause': 'Mapa de la ciudad, pausa',
+    'Run': 'Correr', 'Get in or out of a car': 'Subir o bajar de un auto', 'Handbrake': 'Freno de mano', 'Horn, camera, radio': 'Bocina, cámara, radio', 'City map, pause': 'Mapa de la ciudad, pausa',
     'Walk up to any car and get in. Parked ones are quieter to take.': 'Acércate a cualquier auto y súbete. Los estacionados llaman menos la atención.',
     'Coral diamonds on the map start jobs. Finish them for cash.': 'Los rombos coral del mapa son trabajos. Termínalos y cobra.',
     "Spend it in the teal bay at Odell's Garage: resprays, wheels, horns and cars. The first car is free.": 'Gástalo en el puesto turquesa del Taller de Odell: pintura, ruedas, bocinas y autos. El primer auto es gratis.',
@@ -29,7 +30,7 @@
     'Drive': 'Subir', 'Gas': 'Acelerar', 'Brake': 'Frenar', 'Exit': 'Bajar', 'Horn': 'Bocina', 'Map': 'Mapa', 'Pause': 'Pausa',
     'Tap DRIVE': 'Toca SUBIR', 'Press E to drive': 'Pulsa E para subir', 'Turn your phone sideways': 'Pon el teléfono de lado', 'Grand Burglary plays in landscape.': 'Grand Burglary se juega en horizontal.',
     // ---------------- the HUD and the map ----------------
-    'HEAT': 'ALERTA', 'Heat level {n} of {m}': 'Nivel de alerta {n} de {m}', 'SEARCHING': 'BUSCANDO', 'PURSUIT': 'PERSECUCIÓN', 'REPORTED': 'AVISADOS', 'CAUGHT': 'ATRAPADO', 'km/h': 'km/h',
+    'HEAT': 'ALERTA', 'Heat level {n} of {m}': 'Nivel de alerta {n} de {m}', 'SEARCHING': 'BUSCANDO', 'PURSUIT': 'PERSECUCIÓN', 'REPORTED': 'AVISADOS', 'CAUGHT': 'ATRAPADO', 'Hemmed in! Go': '¡Te cierran! Sal', 'Cornered! Run': '¡Te rodean! Corre', 'km/h': 'km/h',
     'Condition of the car': 'Estado del auto', 'Health': 'Salud', 'Now entering': 'Llegando a', 'Tip': 'Consejo', 'Tap to close': 'Toca para cerrar', 'M or Esc to close': 'M o Esc para cerrar',
     'You': 'Tú', 'Objective': 'Objetivo', 'Place': 'Lugar', 'Your garage': 'Tu taller', 'Patrol search': 'Zona de búsqueda',
     'Spotted by the Harbor Patrol': 'La Patrulla del Puerto te vio', 'You lost them': 'Los perdiste', 'New job': 'Nuevo trabajo', 'Job from {who}': 'Trabajo de {who}', 'for {g}': 'para {g}',
@@ -47,7 +48,15 @@
     // ---------------- the Jobs list ----------------
     'Do {t} first.': 'Primero haz {t}.', 'For {g}. Delivered {n}, best pay {c}.': 'Para {g}. Entregados: {n}. Mejor paga: {c}.', 'For {g}. As many as you like, and the pay goes up.': 'Para {g}. Todos los que quieras, y la paga va subiendo.',
     'For {g}. You are on it.': 'Para {g}. Estás en ello.', 'For {g}. Best time {t}.': 'Para {g}. Mejor tiempo: {t}.', 'For {g}. Its ring is on the map.': 'Para {g}. Su aro está en el mapa.',
-    'Play again': 'Jugar otra vez', 'Try again': 'Reintentar', 'Start over': 'Empezar de nuevo', 'Playing a finished job again pays half, plus any bonus.': 'Repetir un trabajo terminado paga la mitad, más los extras.',
+    'Play hot': 'Jugar en alerta', 'Hot: {t}.': 'En alerta: {t}.', 'Done hot, full pay': 'Hecho en alerta, paga entera', 'Hot run: the Patrol is looking for you already': 'En alerta: la Patrulla ya te busca', 'You lost them. It still counts as a hot run': 'Los perdiste. Sigue contando como en alerta',
+    'Play hot: the Patrol is looking for you from the start. Full pay, and its own best time.': 'Jugar en alerta: la Patrulla te busca desde el principio. Paga entera y mejor tiempo aparte.',
+    'Play again': 'Jugar otra vez', 'Try again': 'Reintentar', 'Start over': 'Empezar de nuevo', 'Playing a finished job again pays half, plus any bonus. A burglary pays less: its line says how much.': 'Repetir un trabajo terminado paga la mitad, más los extras. Un robo paga menos: su línea dice cuánto.',
+    'Gold': 'Oro', 'Silver': 'Plata', 'Bronze': 'Bronce', '{m} at {t}': '{m} con {t}', '{m} at {t}: +{c}': '{m} con {t}: +{c}', 'First gold here: +{c}': 'Primer oro aquí: +{c}', 'No medal: Fenn sets the pace.': 'Sin medalla: Fenn marca el ritmo.',
+    'Medals are for time alone, on ordinary runs. The first gold on a job pays a prize once; bonuses for care are paid as always.': 'Las medallas son solo por tiempo, sin alerta. El primer oro de cada trabajo paga un premio una sola vez; los extras por cuidado se pagan como siempre.',
+    'You already had {n} gold times. Their prizes, paid once: ${c}': 'Ya tenías {n} tiempos de oro. Sus premios, una sola vez: ${c}', 'You already had a gold time on {t}. Its prize, paid once: ${c}': 'Ya tenías un tiempo de oro en {t}. Su premio, una sola vez: ${c}',
+    'Again: {a}, or {b} unseen.': 'Otra vez: {a}, o {b} si nadie te ve.', 'Done again, less pay': 'Hecho otra vez, menos paga', 'Wrecked': 'Destrozado', 'This car is wrecked and barely pulls. Take another one.': 'Este auto está destrozado y apenas anda. Toma otro.',
+    'You left {t} unfinished. You can start it over.': 'Dejaste sin terminar {t}. Puedes empezar de nuevo.', 'You left your hot run of {t} unfinished. You can start it over.': 'Dejaste sin terminar {t} en alerta. Puedes empezar de nuevo.',
+    'That is the end of {t}. You can start it over right away.': 'Hasta aquí llegó {t}. Puedes empezar de nuevo ahora mismo.', 'Your hot run of {t} is over. You can start it over right away.': 'Se acabó {t} en alerta. Puedes empezar de nuevo ahora mismo.',
     // ---------------- the garage ----------------
     'Resprays': 'Pintura', 'Wheels': 'Ruedas', 'Horns': 'Bocinas', 'Cars': 'Autos', 'Drive off': 'Salir', 'As it came': 'Como vino', 'Its own horn': 'La suya', 'On your car': 'En tu auto', 'Yours': 'Tuyo', 'Press again to buy': 'Pulsa otra vez para comprar',
     'Not enough cash. Car orders pay well.': 'No te alcanza. Los encargos de autos pagan bien.', 'It shows on your own car, whichever one that is.': 'Se ve en tu propio auto, sea cual sea.', 'Press one to hear it.': 'Pulsa una para oírla.',
@@ -70,9 +79,10 @@
     'Get back in the coupe': 'Vuelve al cupé', "That's not my coupe. Go get it.": 'Ese no es mi cupé. Ve por él.', "Don't leave my coupe out there.": 'No dejes mi cupé tirado por ahí.', 'Clean. Now bring it to the garage.': 'Limpio. Ahora tráelo al taller.',
     'Not with the Patrol behind you. Lose them first.': 'No con la Patrulla detrás. Piérdelos primero.', 'Not a scratch. Well, a few. Thanks.': 'Ni un rasguño. Bueno, unos pocos. Gracias.', 'The coupe is gone': 'El cupé ya no está', 'The coupe never showed': 'El cupé nunca apareció',
     // ---------------- 2 Lunch Rush ----------------
-    'Lunch Rush': 'Hora del Almuerzo', 'Three lunches, three addresses. The clock says how long they stay hot, so go. There is soup.': 'Tres almuerzos, tres direcciones. El reloj dice cuánto aguantan calientes, así que corre. Hay sopa.',
+    'Lunch Rush': 'Hora del Almuerzo', 'Three lunches, a clock for each. Hot pays full, cold pays half. There is soup.': 'Tres almuerzos, un reloj para cada uno. Caliente se paga entero; frío, la mitad. Hay sopa.',
     'Deliver lunch {n} of 3 in {d}': 'Entrega el almuerzo {n} de 3 en {d}', 'Careful! That was the soup.': '¡Cuidado! Esa era la sopa.', 'One down. Next one, quick.': 'Uno menos. El siguiente, rápido.', 'Last one. Go!': 'El último. ¡Vamos!',
-    'All hot, not a drop spilled. Bonus!': 'Todo caliente y ni una gota derramada. ¡Extra!', 'All delivered. Bit of soup on the seats.': 'Todo entregado. Un poco de sopa en los asientos.', 'The lunches went cold': 'Se enfriaron los almuerzos', 'No orders today': 'Hoy no hay pedidos',
+    'All hot, not a drop spilled. Bonus!': 'Todo caliente y ni una gota derramada. ¡Extra!', 'All hot. Bit of soup on the seats, so no bonus.': 'Todo caliente. Hay sopa en los asientos, así que sin extra.', 'All delivered. Cold ones pay half.': 'Todo entregado. Los fríos se pagan a la mitad.',
+    'Cold: half pay. Take lunch {n} of 3 to {d}': 'Frío: mitad de paga. Lleva el almuerzo {n} de 3 a {d}', 'That one is cold. Half pay. Take it anyway.': 'Ese ya está frío. Mitad de paga. Llévalo igual.', 'Cold lunches: {n} of 3, half pay each.': 'Almuerzos fríos: {n} de 3, a mitad de paga cada uno.', 'No orders today': 'Hoy no hay pedidos',
     // ---------------- 3 Wedding Cake ----------------
     'Wedding Cake': 'Pastel de Bodas', 'Three tiers and two sugar doves for a wedding in Tern Park. It is in the van. Hard corners and hard braking will ruin it.': 'Tres pisos y dos palomas de azúcar para una boda en el Parque Charrán. Está en la furgoneta. Las curvas y los frenazos lo arruinan.',
     'Get in the white van': 'Sube a la furgoneta blanca', 'Cake': 'Pastel', 'The cake is in the van, love.': 'El pastel está en la furgoneta, cariño.', 'You cannot leave a cake in the sun!': '¡No se deja un pastel al sol!',
@@ -111,6 +121,11 @@
     // ---------------- car orders ----------------
     'Car Order': 'Encargo de Auto', 'I have a buyer for a {car}. ${n} if you bring it whole.': 'Tengo comprador para un {car}. ${n} si lo traes entero.', 'Bring Odell a {car}: there is one near you': 'Tráele a Odell un {car}: hay uno cerca', 'Find a {car}. Try {d}': 'Busca un {car}. Prueba en {d}', 'Find a {car}': 'Busca un {car}',
     "Not your own one. Somebody else's.": 'El tuyo no. El de otra persona.', 'The buyer went elsewhere': 'El comprador se fue a otro lado', 'Look at that. Not a mark on it.': 'Mira eso. Ni una marca.', 'It will polish out.': 'Con un pulido sale.', 'I said a car. This is a kit.': 'Pedí un auto. Esto es un rompecabezas.',
+    // ---------------- things to find (finds.js) ----------------
+    'The Bent Light': 'El Faro Torcido', 'Three brothers built this lighthouse. None of them were speaking.': 'Tres hermanos construyeron este faro. Ninguno se hablaba.', 'Lost suitcases': 'Maletas perdidas', 'Jumps': 'Saltos', 'Landmarks': 'Monumentos', '{n} of {m}': '{n} de {m}', '{n} m': '{n} m',
+    'Lost suitcase: {d} {n} of {m}': 'Maleta perdida: {d} {n} de {m}', 'The ferry lost twenty of my cases. This is one! I have marked your map with where the others might be.': 'El ferry perdió veinte maletas mías. ¡Esta es una! Te marqué en el mapa dónde podrían estar las otras.', 'That is every case from this part of town. Take this, with my thanks.': 'Son todas las maletas de esta parte de la ciudad. Toma esto, y gracias.',
+    'Forty socks, all left feet.': 'Cuarenta calcetines, todos del pie izquierdo.', 'One brick, wrapped with great care.': 'Un ladrillo, envuelto con mucho cuidado.', 'A trombone, and a note that says sorry.': 'Un trombón, y una nota que pide perdón.', 'A smaller suitcase, holding a smaller suitcase.': 'Una maleta más chica, con otra maleta más chica adentro.',
+    'Kipper Hop': 'Salto del Arenque', 'Chimney Hop': 'Salto de la Chimenea', '{name}: {n} m!': '{name}: ¡{n} m!', '{name}: {n} m! New best': '{name}: ¡{n} m! Nuevo récord', '{name}: {n} m. Best {b} m': '{name}: {n} m. Récord: {b} m',
     // ---------------- the page before the game opens ----------------
     'Not available yet': 'Todavía no está disponible', 'This game is still being made.': 'Este juego todavía se está haciendo.', 'Back to the Back Room': 'Volver al Back Room'
   });

@@ -54,6 +54,8 @@
     const max = d.stack || 1;
     const groups = d.kind === 'weapon' ? [this.belt, this.pack] : [this.pack, this.belt];
     if (max > 1) for (const g of [this.belt, this.pack]) if (g) for (const s of g) if (s && s.type === type && s.n < max && n > 0) { const k = Math.min(max - s.n, n); s.n += k; n -= k; }
+    // a player's bandages: on the belt, at the far end from the hands, while that leaves a place there for a weapon
+    if (d.kind === 'heal' && !this.isBot && this.pack) for (let i = this.belt.length - 1; i >= 0 && n > 0; i--) if (!this.belt[i] && i !== this.sel && this.belt.filter(s => !s).length > 1) { const k = Math.min(max, n); this.belt[i] = { type, n: k }; n -= k; }
     for (const g of groups) {
       if (!g) continue;
       // a weapon goes to the slot in your hands first if that is empty
@@ -114,10 +116,12 @@
       }
       if (inp.throwIt) C.tryThrow(this);
       if (inp.drop && this.act.type === 'idle') this.dropHeld();
-      if (inp.eat) this.consume('food');
+      if (inp.eat) this.eatKey();
     } else if (this.act.type === 'guard' || this.act.type === 'draw') C.idle(this);
     C.tick(this, dt);
     // ---- movement ----
+    // forward, still held from climbing a tree, does nothing up on the branches until it is let go: it used to walk you off the far side
+    if (this.upHeld) { if (this.onPlat && inp.mz > 0.3) inp.mz = 0; else this.upHeld = false; }
     if (this.climb) this.climbStep(dt, inp);
     else this.walk(dt, inp);
     this.animate(dt);
@@ -299,6 +303,7 @@
       const la = W.limbAt(t, c.ang, pr), a = Math.abs(la - c.ang) < 0.35 ? la : c.ang;
       this.pos.set(t.x + Math.cos(a) * pr, t.perchY, t.z + Math.sin(a) * pr);
       this.climb = null; this.grounded = true; this.onPlat = true;
+      this.upHeld = this.isLocal;      // (still holding forward from the climb: see step)
       if (this.isLocal) HK.emit('msg', HK.t('You are up in the branches. Wolves can\'t reach you here.'));
     } else if (c.h <= 0.02) { this.pos.y = t.y; this.climb = null; this.grounded = true; this.onPlat = false; }
     else if (inp.jump) {
@@ -309,7 +314,7 @@
 
   // ------------------------------------------------------------------ sleep, food, and the slow needs
   P.sleep = function () {
-    if (this.rest > 92) { if (this.isLocal) HK.emit('msg', HK.t('You are not tired enough to sleep.')); return; }
+    if (this.rest > 92 && this.hp >= T.HP) { if (this.isLocal) HK.emit('msg', HK.t('You are not tired enough to sleep.')); return; }
     this.sleeping = true; this.crouch = false;
     HK.Combat.setAct(this, 'sleep', {});
     if (this.isLocal) HK.emit('sleep', true);
@@ -337,16 +342,29 @@
     if (this.isLocal) HK.emit('sfx', d.kind === 'food' ? 'eat' : 'cloth');
     return true;
   };
+  // the Eat key and button: whatever is always safe first (rations, meat). Wild food may be deadly, and the key can't tell which: with nothing
+  // else to eat it names what it would eat and asks for the logbook, and a second press eats it. (Food in your hands, eaten with a click, is
+  // your own choice, as before.)
+  P.eatKey = function () {
+    if (this.act.type !== 'idle') return false;
+    let safe = null, wild = null;
+    for (const g of [this.belt, this.pack]) if (g) for (const s of g) if (s && HK.ITEMS[s.type].kind === 'food') { if (HK.ITEMS[s.type].forage) wild = wild || s; else safe = safe || s; }
+    if (safe || !wild) return this.consume('food', safe && safe.type);
+    if (this.eatAsk === wild.type && HK.now() - this.eatAskT < 8000) { this.eatAsk = null; return this.consume('food', wild.type); }
+    this.eatAsk = wild.type; this.eatAskT = HK.now();
+    if (this.isLocal) HK.emit('msg', HK.t('{food}: check the logbook first, some wild food is deadly. Eat again to eat it.', { food: HK.t(HK.ITEMS[wild.type].name) }), 'bad');
+    return false;
+  };
   P.finishConsume = function (a) {
     const g = a.group ? this.pack : this.belt, s = g && g[a.slot];
     if (!s || s.type !== a.what) return;
     const d = HK.ITEMS[s.type];
     this.takeFromSlot(g, a.slot, 1);
     if (d.kind === 'food') {
-      if (this.isLocal) HK.emit('ate');
       const tox = d.forage ? (HK.Match.toxic[s.type] || 0) : 0;
+      if (this.isLocal) HK.emit('ate', a.what, tox, !!d.forage);
       this.hunger = Math.min(100, this.hunger + d.hunger);
-      if (d.heal) this.hp = Math.min(T.HP, this.hp + d.heal);
+      const mend = d.heal || (d.forage && !tox ? T.WILD_HEAL : 0); if (mend) this.hp = Math.min(T.HP, this.hp + mend);
       if (tox === 2) { this.poison = { t: T.POISON_DEADLY_TIME, dps: T.POISON_DEADLY_DPS, by: d.name }; if (this.isLocal) HK.emit('msg', HK.t('{food} — that was poisonous. Find charcoal root, fast.', { food: HK.t(d.name) }), 'bad'); }
       else if (tox === 1) { this.sickT = T.POISON_SICK_TIME; this.hunger = Math.max(0, this.hunger - d.hunger - 18); if (this.isLocal) HK.emit('msg', HK.t('{food} has made you sick.', { food: HK.t(d.name) }), 'bad'); }
       else if (this.isLocal) HK.emit('msg', HK.t('Ate {food}.', { food: HK.t(d.name).toLowerCase() }));
@@ -368,10 +386,11 @@
     if (this.riposteT > 0) this.riposteT -= dt;
     if (this.frozen || HK.Match.phase !== 'play') return;
     this.hunger = Math.max(0, this.hunger - 100 / T.HUNGER_TIME * dt * (this.sprinting ? 1.4 : 1) * (this.isBot ? 0.7 : 1));
-    if (this.hunger <= 0) this.hurt(T.STARVE_DPS * dt, { kind: 'hunger', w: 'hunger' }, true);
+    if (this.hunger <= 0 && this.hp > T.STARVE_FLOOR) this.hurt(T.STARVE_DPS * dt, { kind: 'hunger', w: 'hunger' }, true);
     if (this.sleeping) {
       const k = HK.Sky.night > 0.5 ? T.REST_SLEEP_NIGHT : T.REST_SLEEP_DAY;
       this.rest = Math.min(100, this.rest + k * dt);
+      if (this.hunger > 0) this.hp = Math.min(T.HP, this.hp + T.SLEEP_HEAL * dt);
       if (this.rest >= 100 && this.isBot) this.wake();
       if (this.rest >= 100 && this.isLocal && !this.fullMsg) { this.fullMsg = true; HK.emit('msg', HK.t(HK.isTouch ? 'Fully rested. Move to get up.' : 'Fully rested. Press any move key to get up.'), 'good'); }
     } else { this.rest = Math.max(0, this.rest - 100 / T.REST_TIME * dt); this.fullMsg = false; }

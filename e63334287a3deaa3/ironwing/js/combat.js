@@ -48,7 +48,7 @@
   C.gunsOff = function (P) { P.gunT = 0; };
   // aim help: if an enemy aircraft's lead point is within a small cone of the nose, bend the rounds toward it
   C.assist = function (P, fwd) {
-    const k = IW.S.assist * T.diff[IW.mission.diff].assist * (IW.touch ? 1.6 : 1); if (k <= 0) return null;
+    const k = IW.S.assist * IW.diff().assist * (IW.touch ? 1.6 : 1); if (k <= 0) return null;
     const cone = 2.4 * IW.deg * k; let best = null, bestA = cone;
     for (const e of IW.units.planes) {
       if (!e.alive || e.team === P.team) continue;
@@ -109,13 +109,19 @@
     if (P.isPlayer) { IW.audio.clunk(); IW.mission.stats.bombs++; }
   };
   function bombStep(b, dt) { b.vel.y -= T.g * dt; b.vel.multiplyScalar(1 - T.bomb.drag * dt); b.pos.addScaledVector(b.vel, dt); b.t += dt; }
+  /* where a bomb dropped now would land: the same fall as a real one, pushed off its rack included, and with every ship under way
+     where she will be when it comes down. p is the place itself, ship the one it hits. Near an enemy ship under way, show is
+     that place moved back by as far as she goes meanwhile: with the ring drawn there, on the ship is a hit. */
   C.predictBomb = function (P) {
-    const b = { pos: P.pos.clone().addScaledVector(new V3(0, 1, 0).applyQuaternion(P.q), -1.4), vel: P.vel.clone(), t: 0 };
-    const W = IW.world, dt = 1 / 30;
+    const up = new V3(0, 1, 0).applyQuaternion(P.q), b = { pos: P.pos.clone().addScaledVector(up, -1.4), vel: P.vel.clone().addScaledVector(up, -2), t: 0 };
+    const W = IW.world, dt = 1 / 30, ships = IW.units.ships.filter(s => s.alive), q = new V3(), back = s => q.copy(b.pos).addScaledVector(s.vel, -b.t);
     for (let i = 0; i < 900; i++) {
       bombStep(b, dt);
-      const s = IW.units.shipAt(b.pos); if (s) return { p: b.pos, t: b.t, ship: s };
-      if (b.pos.y < Math.max(W.landAt(b.pos.x, b.pos.z), 0)) return { p: b.pos, t: b.t };
+      const s = b.pos.y < 60 && ships.find(s => s.contains(back(s))); if (!s && b.pos.y >= Math.max(W.landAt(b.pos.x, b.pos.z), 0)) continue;
+      const r = { p: b.pos, t: b.t, ship: s || undefined, show: b.pos.clone() }; let n = null, nd = 500;
+      for (const e of ships) if (e.team !== P.team) { const d = e === s ? 0 : e.distToHull(back(e)); if (d < nd) { nd = d; n = e; } }
+      if (n) r.show.addScaledVector(n.vel, -b.t * IW.clamp((500 - nd) / 300, 0, 1));      // (it slides across as the ring comes near her, never jumps)
+      return r;
     }
     return null;
   };

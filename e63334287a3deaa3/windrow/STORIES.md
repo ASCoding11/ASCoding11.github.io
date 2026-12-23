@@ -415,7 +415,7 @@ card), `scrape` / `blow` (play the rake scrape or blower sound) or null. Do the 
 scoop/...` or `ctx.X`. `vmKit` (`WR.vmKit`, `js/hands.js`): `Builder` (its meshes are lit like the hands), `lin`,
 `tube`, `openGlove(side)`, `fist(side)` (closed round a handle; side 1 right, -1 left), `arm(length)`, `hold(fist, side,
 at, thumbDirection, elbow, arm, true)` (puts a closed hand on a handle and leads its sleeve to the elbow), `motor`
-(the blower's housing), `shell` (cloth), glove colours `TAN, TAN2, CUFF, SLEEVE`. A tool parented to `scene` stands in the
+(the blower's housing), `shell` (cloth), glove colours `GLOVE, DIP, CUFF, SLEEVE`. A tool parented to `scene` stands in the
 garden: give its hands and meshes `vmKit.out` as their material. Keys 4/5 are rebindable ("tool4"/"tool5"), registered only in stories that have the tools.
 
 ### 15.2 Upgrades (`upgrades`, `hide`)

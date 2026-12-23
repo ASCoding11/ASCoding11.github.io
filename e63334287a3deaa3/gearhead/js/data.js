@@ -187,7 +187,10 @@
   // more hands stop mattering once the divisions earn most of the money (measured in shop/PRICING.md). hands: each Extra Hands.
   // auto: Auto-Collect; with 1.5 or more, every pass together mostly finishes the game in under 1.7 days.
   D.PERK = { auto: 1.4, speed: 1.4, vip: 1.2, hands: 1.35 };
-  D.FOREMAN = { every: 5, budgets: [0.1, 0.25, 0.5] };
+  // The foreman buys the cheapest upgrade or training every `every` seconds, for at most a share of your cash (budgets). While you
+  // are away he spends at most `away` of what comes in and never touches what you left, and once you are back you have `first` seconds
+  // to spend before he goes on. (Nothing at all while you are away opened the Estate 57% and Motor Valley 44% sooner.)
+  D.FOREMAN = { every: 5, budgets: [0.1, 0.25, 0.5], first: 60, away: 0.8 };
 
   /* Upgrades with levels (bought with x1, x10, x25, x100, next milestone or max). Each level multiplies by
      (1 + per); every milestone doubles it. */
@@ -229,13 +232,20 @@
   };
 
   /* Races: real checkpoint courses in world.js (RACES there has the points). medals in seconds, prize in dollars
-     (scaled by reputation level), rep points, gift: the car a gold medal wins (once). */
+     (scaled by reputation level) and never less than secs seconds of what the business makes now, the way gift boxes are sized,
+     so a race still pays when cash comes in by the billion; rep points, gift: the car a gold medal wins (once). */
   D.RACES = [
-    { id: 'sprint', name: 'Town Sprint', laps: 1, gold: 36, silver: 44, bronze: 55, prize: 400, rep: 15, gift: 'brawler' },
-    { id: 'ridge', name: 'Ridge Circuit', laps: 2, gold: 54, silver: 62, bronze: 75, prize: 60000, rep: 120, gift: 'halcyon', need: 'track' }
+    { id: 'sprint', name: 'Town Sprint', laps: 1, gold: 36, silver: 44, bronze: 55, prize: 400, secs: 6, rep: 15, gift: 'brawler' },
+    { id: 'ridge', name: 'Ridge Circuit', laps: 2, gold: 54, silver: 62, bronze: 75, prize: 60000, secs: 12, rep: 120, gift: 'halcyon', need: 'track' }
   ];
 
-  // Contracts: three are offered at a time, picked from these by progress. goal is counted from when accepted.
+  // Contracts: up to three at a time, one of each group (CON_GROUP): the garage, the dealership, and racing or the collection. So two
+  // of them get done while you run the business, whatever you do about the third. Picked by progress; the goal counts from when
+  // accepted. CON_PAY: the share of `mins` minutes of service income one is worth (half for the garage's own, which now always has one on
+  // the way). CON_REST: seconds until new offers come in after one is done; without it the first hour ran up to 29% faster.
+  D.CON_GROUP = { serve: 'garage', restore: 'trade', sell: 'trade', custom: 'trade', race: 'side', raceTime: 'side', own: 'side', display: 'side' };
+  D.CON_PAY = { garage: 0.15, trade: 0.3, side: 0.3 };
+  D.CON_REST = 300;
   D.CONTRACTS = [
     { id: 'serve5', kind: 'serve', goal: 5, text: 'Service {n} customer cars', mins: 2, rep: 8, lvl: 1 },
     { id: 'serve20', kind: 'serve', goal: 20, text: 'Service {n} customer cars', mins: 5, rep: 25, lvl: 2 },
@@ -300,15 +310,22 @@
     { id: 'sell1', text: 'Sell a car from the showroom', cash: 4000 },
     { id: 'foreman', text: 'Hire a foreman', cash: 5000 },
     { id: 'custom', text: 'Customize a car', cash: 6000 },
+    { id: 'cars3', cars: 3, text: 'Own 3 different cars: win the {c}' },
     { id: 'staff', text: 'Hire a third mechanic (Staff panel)', cash: 500 },
     { id: 'rep5', text: 'Reach reputation level 5', cash: 12000 },
     { id: 'prestige', text: 'Start a new company when the gold button shows: everything earns more, for good', cash: 0 },
     { id: 'glass', text: 'Build the glass luxury showroom', cash: 40000 },
+    { id: 'cars6', cars: 6, text: 'Own 6 different cars: win the {c}' },
     { id: 'coast', text: 'Open Harbor Row', cash: 100000 },
     { id: 'ridge', text: 'Finish the Ridge Circuit', cash: 150000 },
+    { id: 'cars9', cars: 9, text: 'Own 9 different cars: win the {c}' },
     { id: 'hypershow', text: 'Build the hypercar pavilion', cash: 1000000 },
     { id: 'aurora', text: 'Win the Aurora Zero: own 12 different cars', cash: 0 }
   ];
+
+  /* Your collection pays in cars: 3, 6 and 9 different ones each win another (12 wins the Aurora Zero, core.js stepGoals). The prize
+     is the car named here, or the next dearer one you don't have; it counts as one more of your own and can't be sold. */
+  D.CAR_STEPS = [{ n: 3, car: 'vela' }, { n: 6, car: 'sovereign' }, { n: 9, car: 'vortexa' }];
 
   /* The rush: what makes quick play pay more. COMBO: each car you finish yourself within COMBO.gap seconds of the
      last adds a step (up to max); pay x (1 + per x steps). The objective asks for something easier: row cars of your
@@ -317,8 +334,9 @@
      stays life seconds, and holds secs seconds of income (at least least). */
   D.COMBO = { gap: 9, per: 0.1, max: 10, row: 3, rowGap: 25 };
   D.LUCKY = { min: 70, max: 130, mult: 4, tip: 20 };
-  D.GIFT = { min: 45, max: 90, life: 40, secs: 25, least: 25, spots: 8 };
+  D.GIFT = { min: 45, max: 90, life: 40, secs: 25, least: 25, spots: 8, goal: 3, near: 2 };   // goal: seconds until one turns up when the next step asks for it, on one of the first `near` spots, in front of the bays
 
+  D.ACH_FP = 1;   // Founder Points to spend for each award, from the second company on
   D.ACHIEVEMENTS = [
     { id: 'first', name: 'First dollar', text: 'Get paid for a job' },
     { id: 'hire', name: 'Boss', text: 'Hire your first employee' },

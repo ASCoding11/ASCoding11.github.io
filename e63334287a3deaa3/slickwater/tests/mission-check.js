@@ -107,38 +107,47 @@ async function open(b, q, fresh) {
   ok(r.notOther, 'arriving in another car does not complete');
   ok(r.active === null && r.phases.join() === 'walk,pullout,lose,deliver', 'phases in order: ' + r.phases.join());
   ok(r.done.length === 1 && r.done[0][1] === 'borrowed-time' && r.done[0][2].reward === 400, 'mission:done once with reward 400: ' + JSON.stringify(r.done));
-  ok(r.cash.length === 1 && r.cash[0][1] === 400 && r.cash[0][2] === 400 && r.pcash === 400, 'cash event (400, 400) and player cash');
-  ok(r.save && r.save.cash === 400 && r.save.missions['borrowed-time'] && r.save.missions['borrowed-time'].done && r.save.missions['borrowed-time'].best > 0, 'saved: ' + JSON.stringify(r.save && r.save.missions));
+  ok(r.cash.length === 1 && r.cash[0][1] === 500 && r.cash[0][2] === 500 && r.pcash === 500, 'cash event (500, 500) and player cash: the pay and, done in no time, the prize for a first gold');
+  ok(r.save && r.save.cash === 500 && r.save.gold['borrowed-time'] === 1 && r.save.missions['borrowed-time'] && r.save.missions['borrowed-time'].done && r.save.missions['borrowed-time'].best > 0, 'saved: ' + JSON.stringify(r.save && r.save.missions));
   ok(r.sup === false, 'suppression off after success');
   ok(r.cars.join() === 'coupe', 'the coupe the player sits in is kept, nothing else left: ' + r.cars.join());
   ok(r.av.join() === 'lunch-rush' && r.markers.length === 1 && Math.abs(r.markers[0][0] - r.diner[0]) < 1, 'Lunch Rush now available, marker at the diner');
 
-  // ---- run 5: Lunch Rush, time runs out (and a crash is counted)
+  // ---- run 5: Lunch Rush, time runs out: the lunch is cold, the job goes on, and giving up ends it (and a crash is counted)
   r = await ev(() => { const car = SW.vehicles.list[0]; SW.vehicles.remove(car); T.go(0, 0, 'foot');
     T.enter('diner'); const a = T.M.active && T.M.active.id, t = T.M.ctx.state.timer, total = t.total, obj = T.M.objective && T.M.objective.text, ph = T.M.phase;
     const v = SW.vehicles.spawn('van', T.P.pos.x, T.P.pos.z, 0, {}); T.P.mode = 'car'; T.P.vehicle = v; SW.emit('veh:crash', v, null, 9); SW.emit('veh:crash', v, null, 1); const crashes = T.M.ctx.state.crashes;
-    t.left = 0.05; __sw.step(10);
+    t.left = 0.05; __sw.step(10); const on = T.M.active && T.M.active.id, cold = T.M.ctx.state.cold, now = T.M.objective.text, mark = [T.M.objective.x, T.M.objective.z].join() === [T.M.ctx.state.drops[0].x, T.M.ctx.state.drops[0].z].join(); __sw.step(600); const still = T.M.active && T.M.ctx.state.cold; T.M.abandon(); __sw.step(5);
     SW.vehicles.remove(v); T.P.mode = 'foot'; T.P.vehicle = null;
-    return { a, total, obj, ph, crashes, active: T.M.active, fail: __log.ev.filter((e) => e[0] === 'mission:fail').map((e) => e[2]).pop(), sup: T.H.sup, markers: T.markers() }; });
+    return { a, total, obj, ph, crashes, on, cold, now, mark, still, active: T.M.active, fail: __log.ev.filter((e) => e[0] === 'mission:fail').map((e) => e[2]).pop(), sup: T.H.sup, markers: T.markers() }; });
   ok(r.a === 'lunch-rush' && r.ph === 'drop1' && r.total > 30, 'Lunch Rush starts at drop1, timer ' + Math.round(r.total) + ' s: ' + r.obj);
   ok(r.crashes === 1, 'a hard crash counts, a 1 m/s bump does not');
-  ok(r.active === null && r.fail === 'The lunches went cold' && r.sup === false && r.markers.length === 1, 'time out fails it, marker back');
+  ok(r.on === 'lunch-rush' && r.cold === 1 && r.still === 1 && r.mark && /^Cold: half pay/.test(r.now), 'time out does not fail it: that lunch is cold, once, and still to be delivered: ' + r.now);
+  ok(r.active === null && r.fail === 'Mission abandoned' && r.sup === false && r.markers.length === 1, 'a lunch nobody delivers traps nobody: giving up ends it, marker back');
 
   // ---- run 6: Lunch Rush to the end, no crashes
   r = await ev(() => {
     T.enter('diner'); const pts = [], tops = [];
-    for (let k = 0; k < 3; k++) { const o = T.M.objective; pts.push([Math.round(o.x), Math.round(o.z), SW.city.chunkAt(o.x, o.z).district, SW.city.surface(o.x, o.z)]); const before = T.M.ctx.state.timer.left; T.go(o.x, o.z, 'foot'); __sw.step(2); if (T.M.active) tops.push(T.M.ctx.state.timer.left - before); }
+    for (let k = 0; k < 3; k++) { const o = T.M.objective; pts.push([Math.round(o.x), Math.round(o.z), SW.city.chunkAt(o.x, o.z).district, SW.city.surface(o.x, o.z)]); const t = T.M.ctx.state.timer; if (k === 0) t.left = 5; T.go(o.x, o.z, 'foot'); __sw.step(2); if (T.M.active) tops.push([t.left, t.total]); }
     return { pts, tops, active: T.M.active, phases: T.phases('lunch-rush').slice(-3), done: __log.ev.filter((e) => e[0] === 'mission:done'), save: JSON.parse(localStorage.getItem('slickwater:save')), sup: T.H.sup, cars: SW.vehicles.list.length }; });
   ok(r.phases.join() === 'drop1,drop2,drop3', 'phases in order: ' + r.phases.join());
   ok(new Set(r.pts.map((q) => q[2])).size === 3 && r.pts.every((q) => q[3] === 'road'), 'three drops on the road in three districts: ' + JSON.stringify(r.pts));
-  ok(r.tops.length === 2 && r.tops.every((x) => x > 20), 'timer tops up at each drop: ' + r.tops.map(Math.round));
+  ok(r.tops.length === 2 && r.tops.every((x) => x[0] > 30 && x[1] - x[0] < 0.1) && Math.abs(r.tops[0][0] - r.tops[1][0]) < 5, 'each lunch has its own full clock, nothing carried over: ' + r.tops.map((x) => Math.round(x[0])));
   ok(r.done.length === 2 && r.done[1][1] === 'lunch-rush' && r.done[1][2].reward === 400 && r.done[1][2].bonus === 150, 'done with 250 + 150 bonus: ' + JSON.stringify(r.done[1]));
-  ok(r.save.cash === 800 && r.save.missions['lunch-rush'].done, 'cash saved 800');
+  ok(r.save.cash === 965 && r.save.missions['lunch-rush'].done, 'cash saved 965: 400 + 100 for a first gold, 400 + 65');
   ok(r.sup === false && r.cars === 0, 'suppression off, no cars left');
 
   r = await ev(() => ({ av: T.M.available().map((d) => d.id).join(), markers: T.markers(), at: ['diner', 'garage'].map((k) => [Math.round(SW.city.places[k].x), Math.round(SW.city.places[k].z)]), sups: __log.sup, errors: SW.errors }));
   ok(r.av === 'wedding-cake,slow-tail' && r.markers.length === 2 && r.at.every((a) => r.markers.some((m) => Math.abs(m[0] - a[0]) < 2 && Math.abs(m[1] - a[1]) < 2)), 'both done: Wedding Cake and Slow Tail open, one ring each at the diner and the garage, and no others: ' + r.av + ' ' + JSON.stringify(r.markers));
   ok(r.sups[r.sups.length - 1] === false, 'last suppress call was off: ' + r.sups.join());
+  // ---- cold lunches pay half their share, with no bonus; a replay halves it all again; the most it pays is as before
+  const paid = await ev(() => {
+    const go = (cold, crash, again) => { if (!again) delete SW.save.missions['lunch-rush']; const ok = again ? T.M.replay('lunch-rush') : T.M.start('lunch-rush');
+      if (!ok) return 'no start'; const s = T.M.ctx.state; s.crashes = crash; for (let k = 0; k < 3; k++) { if (cold[k]) { s.timer.left = 0.01; __sw.step(3); } const o = T.M.objective; T.go(o.x, o.z, 'foot'); __sw.step(2); T.go(0, 0, 'foot'); }
+      const d = __log.ev.filter((e) => e[0] === 'mission:done').pop()[2]; return [d.reward, d.bonus, d.note]; };
+    return [go([0, 0, 0], 0), go([0, 0, 0], 1), go([1, 0, 0], 0), go([0, 0, 1], 0), go([1, 1, 0], 0), go([1, 1, 1], 0), go([0, 0, 0], 0, true), go([1, 0, 0], 0, true), go([1, 1, 1], 0, true)]; });
+  ok(JSON.stringify(paid.map((x) => x.slice(0, 2))) === '[[400,150],[250,0],[208,0],[208,0],[167,0],[125,0],[275,150],[104,0],[63,0]]', 'pay: all hot 250 + 150, a crash 250, one cold 208, two 167, three 125; replays 125 + 150, 104, 63: ' + JSON.stringify(paid));
+  ok(paid[0][2] === '' && paid[2][2] === 'Cold lunches: 1 of 3, half pay each.', 'and the result card says why');
   ok(r.errors.length === 0 && A.errs().length === 0, 'no errors with fakes ' + JSON.stringify(r.errors.concat(A.errs())));
   await p.close();
 

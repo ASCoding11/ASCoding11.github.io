@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While RH_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'roadhop:preview' = '1', set by the "Road Rascals (preview)" button on the
+   admin page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script
+   loads. To open it to everyone, follow ../roadhop-launch.md. Page-only gating: it is not security. */
+window.RH_PREVIEW = true;
+(function () {
+  if (!window.RH_PREVIEW) return;
+  var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  try { ok = ok || sessionStorage.getItem('roadhop:preview') === '1' || localStorage.getItem('roadhop:preview') === '1'; } catch (e) {}
+  if (ok) { try { sessionStorage.setItem('roadhop:preview', '1'); } catch (e) {} return; }
+  location.replace('/e63334287a3deaa3/');
+  document.write('<style>body>*{display:none!important}</style>');
+})();
+</script>
+<script src="/e63334287a3deaa3/lang.js"></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="roadhop" data-name="Road Rascals" data-after="#bMore" data-locker="#bCast" data-style="flex-direction:row;align-items:center;justify-content:center;grid-column:1/-1" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/roadhop/es.js"></script>
+<script src="/namefilter.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Road Rascals</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Road Rascals: hop across roads, rivers and railways through five worlds, alone or in online races for up to 8. Free to play in your browser.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d6b52">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@700;800;900&display=swap">
+<style>
+/* Road Rascals. The whole interface is road signs: green for going somewhere, blue for information, yellow for a
+   warning, white with a dark edge for plates. One typeface, Overpass, which was drawn for road signs. The game itself is
+   one WebGL canvas (view.js); everything here is HTML over it. */
+:root{--green:#0d6b52;--green-2:#118566;--blue:#1c55a8;--blue-2:#2a6bc9;--yellow:#ffc62b;--ink:#1d1b2c;--ink-2:#5c5a70;--white:#fffdf6;--red:#d9382e;--plate:#fffdf6;--soft:#ece8da;--f:'Overpass','Arial Black',Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#bfe8f2;color:var(--ink);overscroll-behavior:none}
+body{font:800 16px/1.25 var(--f);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+[hidden]{display:none!important}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.sign{background:var(--green);color:var(--white);border-radius:14px;box-shadow:inset 0 0 0 3px var(--green),inset 0 0 0 5.5px var(--white),0 4px 0 rgba(20,18,38,.28)}
+.sign.blue{background:var(--blue);box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 5.5px var(--white),0 4px 0 rgba(20,18,38,.28)}
+.sign.yellow{background:var(--yellow);color:var(--ink);box-shadow:inset 0 0 0 3px var(--yellow),inset 0 0 0 5.5px var(--ink),0 4px 0 rgba(20,18,38,.28)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:4px 20px 0;font-weight:900;font-size:17px;text-align:center;transition:transform .08s,filter .12s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(3px)}
+.btn[disabled]{filter:grayscale(1) opacity(.55);cursor:default;transform:none}
+#newRoom,#joinRoom{white-space:nowrap;padding:4px 14px 0;font-size:16px;flex:none}#room{min-width:0}
+.btn small{display:block;font-weight:700;font-size:12.5px;opacity:.88;line-height:1.15}
+.btn.big{min-height:74px;font-size:30px;padding:6px 34px 0}
+.btn.two{flex-direction:column;gap:1px;padding:9px 14px 7px}
+/* top bar */
+#top{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;align-items:flex-start;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));pointer-events:none}
+#top>*{pointer-events:auto}
+.ib{width:44px;height:44px;border-radius:12px;background:var(--plate);box-shadow:inset 0 0 0 2.5px var(--ink),0 3px 0 rgba(20,18,38,.28);display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink);text-decoration:none}
+.ib:hover{background:var(--soft)}.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+body.muted .on,body:not(.muted) .off{display:none}
+#score{min-width:92px;padding:7px 18px 3px;text-align:center;pointer-events:none}
+#score b{display:block;font-size:38px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+#score small{font-size:13px;opacity:.92;white-space:nowrap}
+#coins{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:44px;padding:3px 14px 0 11px;border-radius:12px;background:var(--plate);box-shadow:inset 0 0 0 2.5px var(--ink),0 3px 0 rgba(20,18,38,.28);font-weight:900;font-size:19px;font-variant-numeric:tabular-nums}
+.coin{width:17px;height:17px;border-radius:5px;background:var(--yellow);box-shadow:inset 0 0 0 2.5px #d99400;display:inline-block;flex:none;margin-top:-3px}
+body.menu #score,body.menu #pause,body:not(.menu) #menu{display:none}
+/* the round's running order, and the message in the middle */
+#order{position:fixed;right:max(10px,env(safe-area-inset-right));top:66px;z-index:4;width:178px;display:flex;flex-direction:column;gap:3px;pointer-events:none;font-size:14.5px}
+#order div{display:flex;gap:7px;align-items:center;padding:5px 9px 2px;border-radius:8px;background:rgba(255,253,246,.9);color:var(--ink)}
+#order.thin{opacity:.38}#order{transition:opacity .15s}@media (max-width:1099px),(max-height:619px){#order{width:136px;font-size:13px}#order div{padding:4px 7px 1px;background:rgba(255,253,246,.72)}}
+#order div.me{background:var(--yellow)}#order div.out{opacity:.55;text-decoration:line-through}#order span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#order i{font-style:normal;font-variant-numeric:tabular-nums}#order em{font-style:normal;opacity:.6;width:12px}
+#msg{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:6;pointer-events:none;text-align:center;font-weight:900}
+#msg .sign{display:inline-block;padding:15px 30px 9px;font-size:30px;animation:pop .22s cubic-bezier(.3,1.6,.5,1)}
+#msg .n{font-size:112px;line-height:1;color:var(--white);text-shadow:0 5px 0 var(--ink),0 0 0 #000;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;animation:pop .22s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#tags{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#tags span{position:absolute;left:0;top:0;padding:4px 7px 1px;border-radius:6px;background:rgba(29,27,44,.78);color:#fff;font-size:12.5px;white-space:nowrap;will-change:transform}
+#hint{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;padding:10px 20px 6px;font-size:16px;pointer-events:none;text-align:center;width:max-content;max-width:92vw}
+#tags span.me{background:var(--yellow);color:var(--ink);z-index:1}
+/* menu */
+#menu{position:fixed;inset:0;z-index:4;pointer-events:none;display:grid;grid-template-columns:minmax(300px,390px) 1fr minmax(250px,300px);gap:20px;padding:76px 26px 26px;align-items:end}
+#menu>*{pointer-events:auto}
+#left{display:flex;flex-direction:column;gap:11px;align-self:center}
+#logo{align-self:flex-start;margin:0 0 6px;padding:22px 30px 11px 26px;font-size:50px;line-height:.92;font-weight:900;letter-spacing:-.025em;transform:rotate(-2deg);border-radius:20px}
+#logo small{display:block;font-size:16px;letter-spacing:0;font-weight:800;margin-top:9px;line-height:1.2}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#who{justify-self:center;align-self:end;text-align:center;padding:10px 22px 6px;border-radius:12px;background:var(--plate);box-shadow:inset 0 0 0 2.5px var(--ink);max-width:380px}
+#who b{font-size:22px;font-weight:900}#who small{display:block;color:var(--ink-2);font-size:14px;font-weight:700}
+#side{display:flex;flex-direction:column;gap:12px;align-self:center}
+.plate{background:var(--plate);border-radius:14px;box-shadow:inset 0 0 0 2.5px var(--ink),0 4px 0 rgba(20,18,38,.25);padding:14px 16px 11px}
+.plate h2{margin:0 0 7px;font-size:16px;font-weight:900;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.plate h2 small{font-size:12.5px;color:var(--ink-2);font-weight:700}
+.mis{font-size:14px;font-weight:700;margin:0 0 8px}.mis:last-child{margin:0}.mis p{margin:0;display:flex;justify-content:space-between;gap:10px}.mis p b{white-space:nowrap;display:inline-flex;gap:4px;align-items:center}.mis .coin{width:12px;height:12px;border-radius:3.5px;box-shadow:inset 0 0 0 2px #d99400}
+.bar{height:8px;border-radius:4px;background:#ddd8c7;overflow:hidden;margin-top:2px}.bar i{display:block;height:100%;background:var(--green-2);border-radius:4px}
+.rank{list-style:none;margin:0;padding:0;font-size:14.5px;font-weight:700}.rank li{display:flex;gap:8px;padding:4px 0 1px;border-top:1.5px solid #e2ddcc;align-items:center}.rank li:first-child{border:0}.rank li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank li b{font-variant-numeric:tabular-nums}.rank li.me{color:var(--green);font-weight:900}.rank img{width:24px;height:24px;margin:-5px 0 -2px}.rank .e{color:var(--ink-2);display:block;padding:2px 0}
+/* overlays */
+.over{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(29,27,44,.46);touch-action:auto}
+.card{background:var(--plate);border-radius:20px;box-shadow:inset 0 0 0 3px var(--ink),0 7px 0 rgba(20,18,38,.34);padding:24px 24px 18px;max-height:100%;overflow:auto;width:min(440px,100%);overscroll-behavior:contain}
+.card h1{margin:0 0 4px;font-size:29px;font-weight:900;line-height:1.08;text-wrap:balance}.card>p{margin:0 0 12px;color:var(--ink-2);font-weight:700}
+.stack{display:flex;flex-direction:column;gap:9px}
+.x{float:right;margin:-8px -8px 0 8px}
+#testBar{background:#fff1c2;border-radius:12px;padding:9px 12px;margin:8px 0;font-size:14px}#testBar>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}#testBar .wd{justify-content:flex-start;margin:8px 0 5px}#testBar button{min-height:40px;min-width:52px;padding:3px 11px 0;border-radius:9px;background:var(--white);box-shadow:inset 0 0 0 2px var(--ink)}#testBar button.sel,#testBar button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.seg{display:flex;background:var(--soft);border-radius:11px;padding:4px;gap:3px}.seg button{flex:1;min-height:42px;border-radius:8px;padding:4px 8px 0;font-size:15px}.seg button.sel{background:var(--ink);color:var(--white)}
+label.f{display:block;font-size:13.5px;color:var(--ink-2);margin:0 0 3px}
+input[type=text]{width:100%;height:46px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;padding:4px 12px 0;user-select:text;-webkit-user-select:text}
+.set{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 0;border-top:1.5px solid #e2ddcc}.set .seg{min-width:150px}
+/* results sit low so the way you were knocked out stays in view */
+#res{align-items:flex-end;background:none;pointer-events:none;padding-bottom:max(18px,env(safe-area-inset-bottom));touch-action:none}
+#res .card{pointer-events:auto;width:min(620px,100%);animation:up .22s cubic-bezier(.2,1.2,.4,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}
+#resTop{display:flex;gap:16px;align-items:center;margin-bottom:12px}#resTop .sign{padding:10px 20px 5px;text-align:center;flex:none}#resTop .sign b{font-size:50px;line-height:1;display:block;font-weight:900}#resTop h1{font-size:24px;margin:0}#resTop p{margin:3px 0 0;color:var(--ink-2);font-weight:700;font-size:15px}
+#resBits{display:flex;flex-direction:column;gap:7px;margin:0 0 12px;font-size:15px;font-weight:700}#resBits .good{color:var(--green);font-weight:900}#resBits .rank{max-height:210px;overflow:auto}
+.acts{display:flex;gap:9px;flex-wrap:wrap}.acts .btn{flex:1 1 auto}
+/* the cast */
+#castCard{width:min(1000px,100%);height:min(760px,100%);display:flex;flex-direction:column;padding-bottom:0}
+#castGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px;overflow:auto;padding:4px 4px 18px;flex:1;align-content:start;touch-action:pan-y}
+.ch{position:relative;border-radius:13px;background:var(--soft);padding:6px 6px 7px;text-align:center;font-size:14px;line-height:1.1;box-shadow:inset 0 0 0 2px transparent}.ch img{width:88px;height:88px;display:block;margin:0 auto -4px}
+.ch:hover{background:#e2dcc8}.ch.sel{background:#d5ecdf;box-shadow:inset 0 0 0 3px var(--green)}.ch.no img{filter:brightness(.35) saturate(.4) opacity(.75)}.ch small{display:flex;justify-content:center;gap:4px;align-items:center;color:var(--ink-2);font-size:12.5px;margin-top:3px;min-height:15px}.ch .coin{width:12px;height:12px;border-radius:3.5px;box-shadow:inset 0 0 0 2px #d99400}
+#castPick{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:2px solid #e2ddcc;margin-bottom:9px}#castPick img{width:104px;height:104px;margin:-8px 0;flex:none}#castPick div{flex:1;min-width:0}#castPick b{font-size:23px;font-weight:900}#castPick p{margin:1px 0 0;color:var(--ink-2);font-weight:700;font-size:15px}
+#toast{position:fixed;left:50%;top:max(74px,env(safe-area-inset-top));transform:translateX(-50%);z-index:40;padding:11px 20px 7px;font-size:16px;pointer-events:none;text-align:center;max-width:92vw}
+body.playing #hint.gone{opacity:0;transition:opacity .4s}
+@media (max-width:1060px){#menu{grid-template-columns:minmax(290px,380px) 1fr}#side{display:none}#who{align-self:end}}
+@media (max-width:760px),(max-height:520px) and (max-width:960px){.only-wide{display:none}#bMore{grid-column:1 / -1}}
+@media (max-width:760px){
+  #menu{grid-template-columns:1fr;align-items:end;padding:64px 14px max(14px,env(safe-area-inset-bottom));gap:8px;align-content:end}
+  #left{align-self:stretch;order:3;gap:9px}#logo{position:fixed;left:14px;top:66px;font-size:40px;padding:18px 24px 9px 21px}#logo small{font-size:14px}
+  #who{display:none}#left .btn.big{min-height:66px}
+  #order{width:136px;font-size:13px;top:88px}#order div{padding:4px 7px 1px}
+  #msg .n{font-size:90px}#msg .sign{font-size:23px;padding:13px 20px 7px;max-width:92vw}
+  .card{padding:20px 17px 15px}#castCard{padding-bottom:0}#castGrid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}.ch img{width:76px;height:76px}#castPick img{width:78px;height:78px}#castPick{flex-wrap:wrap;gap:10px}#castPick .btn{flex:1 1 100%;min-height:46px}
+}
+@media (max-height:520px){
+  #menu{grid-template-columns:minmax(330px,430px) 1fr;padding:58px 20px 10px;gap:12px}#logo{font-size:27px;padding:12px 18px 6px;margin:0;position:static}#logo small{display:none}#left{gap:6px;align-self:end}
+  #left .btn{min-height:42px;font-size:15px}#left .btn.big{min-height:46px;font-size:21px}#left .btn.two{padding:7px 8px 4px}#left .btn small{display:none}#left .row{gap:6px}#who{padding:7px 14px 3px}
+  .card{padding:15px 18px 11px}.card h1{font-size:22px}#res .card{width:min(700px,100%)}#resTop{margin-bottom:7px}#resTop .sign b{font-size:34px}#resTop h1{font-size:19px}#resBits{margin-bottom:8px;gap:3px;font-size:13.5px}#castPick{padding:4px 0}#castPick img{width:62px;height:62px}#order{top:60px}#msg{top:14%}#msg .n{font-size:80px}.btn{min-height:44px}
+  #score b{font-size:30px}
+}
+@media (max-height:520px) and (max-width:760px){#menu{align-content:end}#who,#logo{display:none}}
+@media (max-height:520px){#testBar{display:flex;align-items:center;gap:8px;margin:4px 0;padding:5px 8px;font-size:12px}#testBar small{display:none}#testBar .wd{margin:0}#testBar button{min-width:0;padding:3px 8px 0}#testBar>div{flex-wrap:nowrap}#testBar>div:first-child b{max-width:110px}#castCard{display:block;overflow:auto;touch-action:pan-y}#castGrid{overflow:visible}}
+</style>
+<script>
+// Play time, the Leaderboards, the rating and party chat come on only once the game is public.
+if (!window.RH_PREVIEW) document.write('<script src="/e63334287a3deaa3/stats.js" data-game="roadhop" data-board-in="#left" defer><\/script><script src="/e63334287a3deaa3/elo.js" data-game="roadhop" defer><\/script><script src="/e63334287a3deaa3/gamechat.js" defer><\/script>');
+</script>
+</head>
+<body class="menu">
+<canvas id="cv" aria-label="Road Rascals: a character hopping across roads and rivers"></canvas>
+<div id="tags" data-noi18n></div>
+<div id="top">
+  <a id="back" class="ib" href="/e63334287a3deaa3/" title="Back to the Back Room" aria-label="Back to the Back Room"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <button id="pause" class="ib" title="Pause" aria-label="Pause" data-no-ad-refresh><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+  <button id="snd" class="ib" title="Sound on or off" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/><path class="on" d="M16 9.5a4 4 0 010 5M18.5 7a8 8 0 010 10"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
+  <div id="score" class="sign" data-noi18n><b>0</b><small></small></div>
+  <div id="coins" aria-label="Coins"><span class="coin"></span><span id="coinN" data-noi18n>0</span></div>
+</div>
+<div id="order" data-noi18n hidden></div>
+<div id="msg" data-noi18n></div>
+<div id="hint" class="sign blue" hidden></div>
+<div id="toast" class="sign yellow" hidden></div>
+
+<main id="menu">
+  <div id="left">
+    <h1 id="logo" class="sign">Road<br>Rascals<small>Look both ways. Then hop.</small></h1>
+    <button id="bPlay" class="sign yellow btn big">Play</button>
+    <div class="row">
+      <button id="bDaily" class="sign btn two"><span>Daily course</span><small id="dailySub">Same course for everyone</small></button>
+      <button id="bOnline" class="sign blue btn two"><span>Online</span><small>Up to 8 players</small></button>
+      <button id="bRace" class="sign blue btn two"><span>Race bots</span><small>Race or survive</small></button>
+      <button id="bDuo" class="sign blue btn two only-wide"><span>2 players</span><small>One keyboard</small></button>
+      <button id="bCast" class="sign btn two"><span>Characters</span><small id="castSub"></small></button>
+      <button id="bMore" class="sign btn two"><span>Missions</span><small id="misSub"></small></button>
+    </div>
+  </div>
+  <div id="who"><b id="whoN"></b><small id="whoS"></small></div>
+  <div id="side">
+    <section class="plate"><h2>Missions</h2><div class="misBox"></div></section>
+    <section class="plate"><h2>Today’s ranking <small id="dayLeft"></small></h2><ol class="rank" id="dayRank"></ol></section>
+  </div>
+</main>
+
+<div id="ovCast" class="over" hidden><div class="card" id="castCard"><div><button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1>Characters</h1></div><div id="castPick"></div><div id="castGrid"></div></div></div>
+<div id="ovMore" class="over" hidden><div class="card"><button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1>Missions</h1><p>Finish one and a harder one takes its place.</p><div class="misBox"></div><h1 style="font-size:20px;margin-top:18px">Your record</h1><ol class="rank" id="recList"></ol></div></div>
+<div id="ovRace" class="over" hidden><div class="card"><button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1>Race bots</h1><p id="raceSay"></p><div class="stack"><div class="seg" id="segMode"><button data-v="race">Race</button><button data-v="stand">Last one standing</button></div><div class="seg" id="segLvl"><button data-v="0">Easy</button><button data-v="1">Normal</button><button data-v="2">Hard</button></div><button id="raceGo" class="sign yellow btn big">Start</button></div></div></div>
+<div id="ovDuo" class="over" hidden><div class="card"><button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1>2 players, one keyboard</h1><p>Last one standing wins the round. First to 3. Hop into each other to shove.</p><div class="stack"><div class="set"><span>Player 1</span><b data-kb="p1f p1l p1b p1r" data-kb-max="1"></b></div><div class="set"><span>Player 2</span><b data-kb="p2f p2l p2b p2r" data-kb-max="1"></b></div><button id="duoGo" class="sign yellow btn big">Start</button></div></div></div>
+<div id="ovNet" class="over" hidden><div class="card"><button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1>Online</h1><p id="netSay">Everyone gets the same course and the same traffic. Up to 8 in a room.</p>
+  <div id="netJoinBox" class="stack"><div><label class="f" for="name">Your name</label><input id="name" type="text" maxlength="14" autocomplete="off" spellcheck="false"></div><button id="quick" class="sign yellow btn big">Quick match</button><div><label class="f" for="room">Or a room with friends</label><div style="display:flex;gap:8px"><input id="room" type="text" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="code"><button id="joinRoom" class="sign blue btn">Join</button><button id="newRoom" class="sign btn">New room</button></div></div></div>
+  <div id="lobby" class="stack" hidden><div class="set" style="border:0"><span>Room <b id="roomCode" data-noi18n></b></span><button id="copyLink" class="sign btn" style="min-height:42px;font-size:14px">Copy invite link</button></div><ol class="rank" id="lobbyList" data-noi18n></ol><div class="seg" id="segNet"><button data-v="race">Race</button><button data-v="stand">Last one standing</button></div><label class="set" style="cursor:pointer"><span>Fill empty places with bots</span><input type="checkbox" id="netBots" style="width:24px;height:24px"></label><button id="netStart" class="sign yellow btn big">Start</button><button id="netLeave" class="sign blue btn">Leave room</button></div>
+</div></div>
+<div id="ovPause" class="over" hidden><div class="card"><h1 id="pTitle">Paused</h1><div class="stack"><button id="pGo" class="sign yellow btn big">Carry on</button><div class="set"><span>Sounds</span><div class="seg" data-set="fx"><button data-v="1">On</button><button data-v="0">Off</button></div></div><div class="set"><span>Music</span><div class="seg" data-set="mu"><button data-v="1">On</button><button data-v="0">Off</button></div></div><div class="set"><span>Graphics</span><div class="seg" data-set="gfx"><button data-v="1">Pretty</button><button data-v="0">Fast</button></div></div><div class="set"><span>Daily ghost</span><div class="seg" data-set="ghost"><button data-v="1">On</button><button data-v="0">Off</button></div></div><div class="set"><span>Language</span><span data-lang-toggle></span></div><div class="acts"><button id="pKeys" class="sign btn only-wide">Controls</button><button id="pMenu" class="sign blue btn">Menu</button></div></div></div></div>
+<div id="res" class="over" hidden><div class="card"><div id="resTop"><div class="sign" data-noi18n><b id="resN"></b></div><div><h1 id="resT"></h1><p id="resS"></p></div></div><div id="resBits"></div><div class="acts"><button id="rAgain" class="sign yellow btn big">Again</button><button id="rCast" class="sign btn">Characters</button><button id="rMenu" class="sign blue btn">Menu</button></div></div></div>
+
+<script src="/lib/three/r187/three.min.js"></script>
+<script src="../autores.js"></script>
+<script src="../keybinds.js"></script>
+<script src="../netsmooth.js"></script>
+<script src="core.js"></script>
+<script src="models.js"></script>
+<script src="cast.js"></script>
+<script src="view.js"></script>
+<script src="sfx.js"></script>
+<script src="net.js"></script>
+<script src="game.js"></script>
+<script src="/analytics/tracker.js" data-site="roadhop" defer></script>
+</body>
+</html>

@@ -30,9 +30,9 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
     const ctx = await browser.newContext({ viewport: { width: 240, height: 150 } }), page = await ctx.newPage(); page.errs = [];
     page.on('pageerror', (e) => page.errs.push(String(e.message || e)));
     if (DB) await DB.attach(page);
-    if (LIVE) await page.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {} });
+    if (LIVE) await page.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {} });
     else { await page.addInitScript(([uid, db]) => { window.__uid = uid;
-      try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
+      try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() };
       window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (db ? (0, eval)(db) : {})) }; }, ['u' + i + Math.random().toString(36).slice(2, 6), DB ? DB.script : '']);
     await page.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: "NetRelay.config({ url: '" + RELAY + "', getToken: () => window.__uid }); window.RELAY_ROOMS = () => " + !DB + ";" })); }
@@ -48,7 +48,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   const hurts = (p) => p.evaluate(() => { const h = window.__hurts || []; window.__hurts = []; return h; });
 
   console.log('WWII Frontline: Warzone');
-  for (const p of pages) { await p.goto(URL); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await p.evaluate(() => { MO.R.render = () => {}; MO.mp._.TV.afk = 1e9; }); }      // (drawing off: at under a frame a second here the players would time out. And nobody touches a key, so nobody is away. versus-net.js checks that)
+  for (const p of pages) { await p.goto(URL + '?map=hamlet'); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await p.evaluate(() => { MO.R.render = () => {}; MO.mp._.TV.afk = 1e9; }); }      // (drawing off: at under a frame a second here the players would time out. And nobody touches a key, so nobody is away. versus-net.js checks that)
   check(await a.evaluate(() => document.getElementById('mp-lobby').classList.contains('on') && !document.getElementById('title').classList.contains('on')), 'the page opens on the lobby, not the campaign title');
   check((await a.evaluate(() => MO.mp._.SP.map((s) => s.length))).every((n) => n >= 8), 'each side has at least eight places to come in');
   const enter = async (p, i) => { await p.fill('#mp-name', names[i]); await p.fill('#mp-code', code); await p.click('#mp-go'); };

@@ -76,7 +76,7 @@
   become('thief');
 
   // ------------------------------------------------------------------ everyone else. The clock starts a little way in, so some are already walking
-  function people() { return { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30 }; }
+  function people() { return { visitors: phone ? 32 : 58, guards: 7, seed: Math.floor(Math.random() * 1e9), time: 30 }; }
   var crowd = WP.crowd(scene, world, Object.assign(people(), { phone: phone, blob: blob, wear: WP.guardWear() })), peopleReady = false;
 
   // ------------------------------------------------------------------ input
@@ -141,8 +141,16 @@
   }
   // boom(): how far behind the head the camera can be, looking the way it looks now. A wall, floor or ceiling between it and
   // the player stops it; tall furniture only matters where the camera itself would stand (the player's outline shows through the rest)
-  var GAP = 0.2;
-  function solid(x, z) { return MAP.kind[MAP.cj(z) * MAP.W + MAP.ci(x)] === 1; }
+  var GAP = 0.2, MIDDLE = 1.0;                                        // MIDDLE: halfway between belly and head, the part of the player that should always show
+  function solid(x, z) { var c = MAP.cj(z) * MAP.W + MAP.ci(x); return MAP.kind[c] === 1 && !MAP.screen[c]; }                       // the free-standing screens fade out instead (behind, below)
+  // behind(x, y, z): which screen is between the player and a camera there, or -1
+  function behind(x, y, z) {
+    return MAP.SCREENS.findIndex(function (sc) {
+      var r = sc.r, lo = 0, hi = 1, k, a, d, t0, t1, s = [[cam.x, x - cam.x, r[0] - 0.25, r[2] + 0.25], [cam.z, z - cam.z, r[1] - 0.2, r[3] + 0.2]];
+      for (k = 0; k < 2; k++) { a = s[k][0]; d = s[k][1]; if (Math.abs(d) < 1e-6) { if (a < s[k][2] || a > s[k][3]) return false; continue; } t0 = (s[k][2] - a) / d; t1 = (s[k][3] - a) / d; lo = Math.max(lo, Math.min(t0, t1)); hi = Math.min(hi, Math.max(t0, t1)); }
+      return lo < hi && HEAD + (y - HEAD) * lo < sc.h + 0.2;
+    });
+  }
   function shut(x, y, z) { for (var j = -1; j < 2; j++) for (var i = -1; i < 2; i++) if (solid(x + i * GAP, z + j * GAP)) return true; return y > world.ceiling(x, z) - 0.14 || y < 0.16; }       // nine points: a wall is one cell thick and four corners can straddle it
   function tall(x, y, z) { var g = 0.14, i, j; for (j = -1; j < 2; j++) for (i = -1; i < 2; i++) if (MAP.high[MAP.cj(z + j * g) * MAP.W + MAP.ci(x + i * g)] > y - 0.12) return true; return false; }
   function boom(dx, dy, dz) {
@@ -150,8 +158,9 @@
     for (d = wallD; d > 0.24 && tall(cam.x + dx * d, HEAD + dy * d, cam.z + dz * d); d -= 0.08);
     return { wall: wallD, want: Math.max(0, d) };
   }
+  var clear = WP.Figure.clear;                                        // what stands between the camera and the player is cut away round them (js/figure.js, clear)
   function aim(dt) {
-    if (free) {                                                       // tests and screenshots: from anywhere to anywhere, or straight down on a stretch of floor
+    if (free) { world.lift(-1); clear.w = 0;                                       // tests and screenshots: from anywhere to anywhere, or straight down on a stretch of floor
       if (free.from) { camera.position.set(free.from[0], free.from[1], free.from[2]); tgt.set(free.to[0], free.to[1], free.to[2]); camera.lookAt(tgt); camera.updateMatrixWorld(); world.see(free.all ? null : camera, here); }
       else { var d = free.span / (2 * Math.tan(camera.fov * PI / 360)), p = (free.pitch === undefined ? 52 : free.pitch) * PI / 180; camera.position.set(free.x, Math.sin(p) * d, free.z + Math.cos(p) * d); tgt.set(free.x, 0, free.z); camera.lookAt(tgt); world.see(null); }
       me.root.visible = !free.hide; crowd.draw(dt || 0, camera, !free.from); return;
@@ -163,7 +172,7 @@
     var px = cam.x + dx * far, pz = cam.z + dz * far, squeeze = clamp((1.9 - far) / 1.4, 0, 1), up = Math.min(squeeze * 0.55, Math.max(0, world.ceiling(px, pz) - 0.16 - HEAD - dy * far));
     camera.position.set(px, HEAD + dy * far + up, pz); tgt.set(cam.x - dx * 2.2, HEAD - dy * 2.2 + up - squeeze * 0.85, cam.z - dz * 2.2); camera.lookAt(tgt); camera.updateMatrixWorld();
     var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1); me.root.visible = a > 0.02; me.mesh.material.opacity = a; if (me.ink) me.ink.material.opacity = a; ghost.visible = a > 0.9;
-    world.see(camera, here); crowd.draw(dt || 0, camera);
+    world.lift(behind(px, camera.position.y, pz), dt); world.see(camera, here); clear.set(cam.x, MIDDLE, cam.z, 1); crowd.draw(dt || 0, camera, false, cam, dt === undefined);
   }
 
   // ------------------------------------------------------------------ what the screen says
@@ -255,17 +264,17 @@
   $('mini').addEventListener('click', function () { showMap(true); });
   $('mapClose').addEventListener('click', function () { showMap(false); });
   document.addEventListener('backroom:lang', function () { setRoom(here, true); setWork(shownWork, true); ART.repaint(); if (mapOpen) drawMap(); });
-  // signs are lettered on canvases, which do not wait for the web fonts: letter them again once both have arrived
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 20px "Baloo 2"'), document.fonts.load('600 20px Nunito'), document.fonts.load('800 20px Nunito')]).then(function () { ART.repaint(); }, function () {});
+  // signs are lettered on canvases, which do not wait for the web fonts: letter them again once both have arrived, unless they were here first (index.html)
+  if (!window.WP_LETTERS && document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 20px "Baloo 2"'), document.fonts.load('600 20px Nunito'), document.fonts.load('800 20px Nunito')]).then(function () { ART.repaint(); }, function () {});
 
   // ------------------------------------------------------------------ one step of the world
   // footsteps: yours, and those of any guard near enough to hear, from the side they are on
   var tread = { x: 0, z: 0, d: 0 };
   function feet(dt) {
     if (dt <= 0) return; var d = Math.sqrt((pos.x - tread.x) * (pos.x - tread.x) + (pos.z - tread.z) * (pos.z - tread.z)), R = MAP.at(pos.x, pos.z), run = d / dt > 2.2; tread.x = pos.x; tread.z = pos.z;
-    if (d < 0.5) { tread.d += d; if (tread.d > (run ? 1 : 0.62)) { tread.d = 0; WP.sound.step(R && R.floor, run ? 0.8 : 0.36); } }
+    if (d < 0.5) { tread.d += d; if (tread.d > (run ? 0.97 : 0.52)) { tread.d = 0; WP.sound.step(R && R.floor, run ? 0.8 : 0.36); } }
     crowd.people.forEach(function (p) {
-      if (!p.guard || p.gone || !(p.go > 0.3)) return; var dx = p.x - pos.x, dz = p.z - pos.z, far = Math.sqrt(dx * dx + dz * dz), q; if (far > 9) return; p.tread = (p.tread || 0) + p.go * dt; if (p.tread < (p.go > 2 ? 1 : 0.64)) return;
+      if (!p.guard || p.gone || !(p.go > 0.3)) return; var dx = p.x - pos.x, dz = p.z - pos.z, far = Math.sqrt(dx * dx + dz * dz), q; if (far > 9) return; p.tread = (p.tread || 0) + p.go * dt; if (p.tread < (p.go > 2 ? 0.95 : 0.55)) return;
       p.tread = 0; q = MAP.at(p.x, p.z); WP.sound.step(q && q.floor, (p.go > 2 ? 1 : 0.6) * (1 - far / 9), far > 0.5 ? -(dx * Math.cos(aimYaw) - dz * Math.sin(aimYaw)) / far * 0.8 : 0);
     });
   }
@@ -286,14 +295,14 @@
     if (pose && pose.anim === 'caught') { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1.35 : -1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
     if (pose) { me.play(pose.anim, 0.2); me.rate = 1; }
     else if (moving < 0.2) { me.play('idle', 0.25); me.rate = 1; }
-    else if (moving < (WALK + RUN) / 2) { me.play('walk', 0.2); me.rate = clamp(moving / me.walkSpeed, 0.6, 2.6); }
-    else { me.play('run', 0.2); me.rate = clamp(moving / me.runSpeed, 0.7, 2); }
+    else if (moving < (WALK + RUN) / 2) { me.play('walk', 0.2); me.rate = clamp(moving / me.walkSpeed, 0.3, 2.6); }
+    else { me.play('run', 0.2); me.rate = clamp(moving / me.runSpeed, 0.6, 2); }
     me.root.position.set(pos.x, 0, pos.z); me.root.rotation.y = yaw; me.update(dt);
     if (job) { WP.gear.put(me, 'tube', job.gear.tube); WP.gear.put(me, 'pad', job.gear.pad); WP.gear.put(me, 'easel', job.gear.easel); WP.gear.follow(me); }
     blob.position.set(pos.x, 0.042, pos.z);
     var by = crowd.step(dt, pos, RADIUS); if ((by.x || by.z) && !pen) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
     var kc = 1 - Math.exp(-dt * 16); cam.x += (pos.x - cam.x) * kc; cam.z += (pos.z - cam.z) * kc;
-    feet(dt); setRoom(MAP.at(pos.x, pos.z)); if (job) job.step(dt); setWork(nearWork()); drawMini(false);
+    feet(dt); setRoom(MAP.at(pos.x, pos.z)); if (job) job.step(dt); setWork(job && job.near() || nearWork()); drawMini(false);
   }
 
   var last = performance.now(), raf = 0, frames = 0;

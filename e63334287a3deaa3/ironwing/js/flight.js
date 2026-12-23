@@ -9,6 +9,7 @@
    enough and wings level is a landing, anything else a crash. A carrier's wires stop you in its landing zone. */
 (function () {
   'use strict';
+  const READY = IW.byTouch('Ready to launch: full throttle (W)', 'Ready to launch: full throttle');
   const T = IW.TUNING, V3 = THREE.Vector3, Q = THREE.Quaternion, deg = IW.deg;
   let F = T.fighter;      // the numbers of the type being flown (P.create sets it: 'fighter' or 'jet')
   const P = IW.player = {
@@ -39,13 +40,13 @@
   // put the aircraft somewhere: spot = { deck, lx, lz, heading } on a deck, or { pos, dir, speed } in the air
   P.place = function (spot) {
     P.alive = true; P.hp = F.hp; P.state = 'fly'; P.arrest = false; P.landed = false; P.catT = 0; P.stalled = false; P.deadT = 0; P.w.p = P.w.r = P.w.y = 0;
-    P.ammo = T.guns.ammo; P.bombs = P.loadout.bombs; P.rockets = P.loadout.rockets;
+    P.ammo = T.guns.ammo; P.bombs = P.loadout.bombs; P.rockets = P.loadout.rockets; P.landingAt = null; IW.debrief.clear();
     if (spot.deck) {
-      const d = spot.deck; P.deck = d; P.grounded = true; P.gear = P.gearWant = 1; P.flaps = P.flapsWant = 0.5; P.throttle = 0; P.rpm = 0.25;
+      const d = spot.deck; P.deck = d; P.grounded = true; P.gear = P.gearWant = 1; P.flaps = P.flapsWant = 0.5; P.throttle = 0; P.rpm = 0.25; P.launched = P.tookOff = true; P.flapsIn = false;
       P.pos.copy(d.toWorld(spot.lx || 0, d.y + F.gearH, spot.lz)); P.vel.copy(d.vel);
       P.q.setFromAxisAngle(new V3(0, 1, 0), d.heading + (spot.yaw || 0)); tq.setFromAxisAngle(new V3(1, 0, 0), -(F.sit == null ? 6 : F.sit) * deg); P.q.multiply(tq);
     } else {
-      P.deck = null; P.grounded = false; P.gear = P.gearWant = 0; P.flaps = P.flapsWant = 0; P.throttle = 0.8; P.rpm = 0.8;
+      P.deck = null; P.grounded = false; P.gear = P.gearWant = 0; P.flaps = P.flapsWant = 0; P.launched = P.tookOff = P.flapsIn = false; P.throttle = 0.8; P.rpm = 0.8;
       P.pos.copy(spot.pos); const d = spot.dir.clone().normalize();
       P.q.setFromUnitVectors(new V3(0, 0, 1), d); P.vel.copy(d).multiplyScalar(spot.speed || 120);
     }
@@ -57,6 +58,8 @@
     IW.camera.reset();
   };
 
+  // on a deck or the ground, or only just off it
+  P.low = () => P.grounded || P.pos.y - Math.max(IW.world.groundAt(P.pos.x, P.pos.z), ...IW.units.decks().map(d => { const l = d.toLocal(P.pos); return d.inside(l.x, l.z, 30) ? d.y : -99; })) < F.gearH + 6;
   // ---------------------------------------------------------------- controls
   const I = IW.input;
   let mouseStick = { x: 0, y: 0 }, landHold = 0;
@@ -75,11 +78,10 @@
     else P.throttle = IW.clamp(P.throttle + (k('thrUp') - k('thrDown')) * F.throttleRate * dt, 0, 1);
     if (I.pressed('gear')) {
       // a weight-on-wheels interlock: the gear will not come up on (or just above) a deck or the ground
-      const low = P.grounded || P.pos.y - Math.max(IW.world.groundAt(P.pos.x, P.pos.z), ...IW.units.decks().map(d => { const l = d.toLocal(P.pos); return d.inside(l.x, l.z, 30) ? d.y : -99; })) < F.gearH + 6;
-      if (P.gearWant > 0.5 && low) IW.hud.toast('Climb first: the gear stays down near the ground');
-      else { P.gearWant = P.gearWant > 0.5 ? 0 : 1; IW.audio.clunk(); IW.hud.toast(P.gearWant ? 'Gear down' : 'Gear up'); }
+      if (P.gearWant > 0.5 && P.low()) IW.hud.toast('Climb first: the gear stays down near the ground');
+      else { P.gearWant = P.gearWant > 0.5 ? 0 : 1; if (P.gearWant) { P.tookOff = false; if (P.flapsWant < 0.5) P.flapsWant = 0.5; } else { P.launched = false; P.flapsIn = P.flapsWant > 0; } IW.audio.clunk(); IW.hud.toast(P.gearWant ? 'Gear down' : 'Gear up'); }
     }
-    if (I.pressed('flaps')) { P.flapsWant = P.flapsWant > 0.6 ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? 'Flaps ' + Math.round(P.flapsWant * 100) + '%' : 'Flaps up'); }
+    if (I.pressed('flaps')) { const first = P.tookOff && !P.grounded; if (first) P.tookOff = false; P.flapsIn = false; P.flapsWant = P.flapsWant > (first ? 0.2 : 0.6) ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? IW.t('Flaps {n}%', { n: Math.round(P.flapsWant * 100) }) : 'Flaps up'); }
     let roll = (k('rollR') - k('rollL')) + (k('rollR2') - k('rollL2')), pitch = k('pitchUp') - k('pitchDown'), yaw = k('yawR') - k('yawL');
     const manual = roll !== 0 || pitch !== 0;
     const st = I.stick;
@@ -192,7 +194,8 @@
       tB.copy(fin.toWorld(0, fin.y + F.gearH, fin.touchdown().z)).sub(P.pos); const near = tB.angleTo(aim) < IW.lerp(14, 7, IW.sstep(80, 400, dz)) * deg || dz < 80 && Math.abs(aim.y) < 0.2;
       if (near && Math.abs(bankAngle()) < 0.7) {
         const v = Math.max(20, P.vel.distanceTo(fin.vel)), path = Math.asin(IW.clamp((P.vel.y - fin.vel.y) / v, -1, 1));
-        const run = dz - 14, want = run > 40 ? IW.clamp(Math.atan2(-hd, run), -9 * deg, 0) : -Math.asin(IW.clamp((4.2 + hd * 0.3) / v, 0, 0.12));   // (a little short of the spot: there is more deck behind the wires than there is time after them)
+        const run = dz - 14, flare = -Math.asin(IW.clamp((4.2 + hd * (F.gLimit ? 0.3 : 0.45)) / v, 0, 0.16)), want = run > 40 ? Math.max(IW.clamp(Math.atan2(-hd, run), -9 * deg, 0), flare) : Math.max(flare, -0.12);      // flare: never sinking faster than the height left allows, so a steep approach starts to round out sooner (the heavy jet soonest)
+          // (a little short of the spot: there is more deck behind the wires than there is time after them)
         let p = IW.clamp((want - path) * 7 - P.w.p * 0.35, -0.6, 1); if (hd < 8 && P.fwd(tB).y < -0.115) p = Math.max(p, 0.3);      // never nose first, after a bounce least of all
         return { pitch: aoaLimit(p), roll, yaw };
       }
@@ -222,6 +225,9 @@
     P.ctl.pitch = c.pitch; P.ctl.roll = c.roll; P.ctl.yaw = c.yaw;
     // gear and flaps move over time; the engine spools
     P.gear = IW.clamp(P.gear + Math.sign(P.gearWant - P.gear) * dt / F.gearTime, 0, 1); if (Math.abs(P.gear - P.gearWant) < 0.01) P.gear = P.gearWant;
+    // the flaps go with the gear: they come in by themselves after the wheels, once you are fast enough, and are half out again with the
+    // gear down. F still sets them by hand. (Left out, as they were after every launch, they cost 70 km/h, and a phone has no flaps button.)
+    if (P.flapsIn && P.gear === 0 && P.speed > F.rotateSpeed * 1.7) { P.flapsIn = P.tookOff = false; P.flapsWant = 0; IW.hud.toast('Flaps up'); }
     P.flaps += IW.clamp(P.flapsWant - P.flaps, -dt * 0.5, dt * 0.5);
     P.rpm = IW.damp(P.rpm, 0.22 + P.throttle * 0.78, F.spool || 1.6, dt);
     P.ctl.flaps = P.flaps; P.ctl.gear = P.gear;
@@ -328,6 +334,7 @@
   }
   function crash(why) {
     if (!P.alive) return;
+    P.landingAt = P.finalDeck();      // (coming in to land? the failed screen's advice asks)
     P.alive = false; P.state = 'dead'; P.hp = 0; P.grounded = false; cutFade(0);
     const sea = IW.world.landAt(P.pos.x, P.pos.z) < 0;
     IW.fx.explode(P.pos, 1.6, sea ? 'air' : 'ground'); IW.fx.debris(P.pos, P.vel, 5, 0.8, 'air');
@@ -336,9 +343,9 @@
     IW.emit('playerDown', why);
   }
   P.crash = crash;
-  P.damage = function (amt, from) {
+  P.damage = function (amt, from, how) {
     if (!P.alive || P.state === 'autoland' && amt < 0) return;
-    const k = T.diff[IW.mission.diff].dmgTaken; P.hp -= amt * k; IW.mission.stats.damage += amt * k;
+    const k = IW.diff().dmgTaken; P.hp -= amt * k; IW.mission.stats.damage += amt * k; IW.debrief.hit(amt * k, from, how);
     IW.hud.hurt(Math.min(1, amt * k / 12), from); IW.audio.hurt();
     if (P.hp <= 0) shotDown();
   };
@@ -370,7 +377,7 @@
   // ---------------------------------------------------------------- rearm and relaunch
   function startRearm(deck) {
     if (P.state === 'rearm') return;
-    P.state = 'rearm'; P.rearmT = 0; P.deck = deck; P.throttle = 0; P.landings++; P.landed = false;
+    P.state = 'rearm'; P.rearmT = 0; P.back = undefined; P.deck = deck; P.throttle = 0; P.landings++; P.landed = false;
     IW.hud.toast('Refuel, rearm, repair');
     IW.emit('landed', deck);
   }
@@ -378,10 +385,31 @@
     P.rearmT += dt; const d = P.deck;
     // ride the deck (it moves with the ship)
     P.vel.copy(d.vel); P.pos.addScaledVector(P.vel, dt); P.rpm = IW.damp(P.rpm, 0.2, 2, dt);
+    if (P.rearmT > T.rearm - 0.7 && P.back === undefined && (P.back = wayBack(d))) cutFade(1);
     if (P.rearmT > T.rearm) {
+      const back = P.back; if (back) {
+        P.state = 'fly'; P.place({ pos: back.pos, dir: back.dir, speed: P.jet ? T.rejoin.jetSpeed : T.rejoin.speed }); IW.mission.gather(); if (IW.touchUI) IW.touchUI.syncThrottle();
+        IW.hud.toast('Back to the fight'); IW.emit('rearmed', d); return;
+      }
       const spot = d.launch(); P.state = 'fly'; P.loadout && P.place({ deck: d, lx: spot.lx, lz: spot.lz });
-      IW.hud.toast('Ready to launch: full throttle (W)'); IW.emit('rearmed', d);
+      IW.hud.toast(READY); IW.emit('rearmed', d);
     }
+  }
+
+  /* rearmed on a strike mission (def.strike) with the target still far off: the way back out is cut as the way home is. The
+     picture fades and comes back in the air short of the nearest target, your wingmen beside you. Never where an enemy aircraft
+     is near or heavy guns already reach; if there is no such place, or it is no distance, you launch from the deck. */
+  function wayBack(d) {
+    const M = IW.mission, U = IW.units, R = T.rejoin, o = M.def && M.def.strike && M.objs.find(o => o.state === 'active' && !o.optional && o.marker), m = o && o.id !== 'land' && o.marker(); if (!m) return null;
+    const from = d.toWorld(0, 0, 0).setY(0), L = [].concat(m).map(e => (e.pos || e).clone().setY(0)).sort((a, b) => a.distanceTo(from) - b.distanceTo(from)); if (!L.length) return null;
+    const line = L[0].clone().sub(from), far = line.length(); line.normalize(); if (far < R.from + 500) return null;
+    for (const r of [0, 700, 1400]) for (const turn of [0, 25, -25, 50, -50, 75, -75]) {      // straight on first, then further round to either side, then further out
+      const dir = line.clone().applyAxisAngle(new V3(0, 1, 0), turn * deg), pos = L[0].clone().addScaledVector(dir, -R.from - r); pos.y = Math.max(P.jet ? R.jetAlt : R.alt, IW.world.landAt(pos.x, pos.z) + 250);
+      if (U.planes.some(e => e.alive && !e.isPlayer && e.team === 'red' && !e.lame && e.pos.distanceTo(pos) < R.clear)) continue;
+      if (U.ships.concat(U.structures).some(e => e.alive && e.team === 'red' && (e.isShip || e.kind === 'flak') && e.pos.distanceTo(pos) < R.flak)) continue;
+      return { pos, dir };
+    }
+    return null;
   }
 
   /* ---------------------------------------------------------------- auto-land: a scripted approach in the deck's frame.
@@ -394,7 +422,7 @@
     let best = null, bd = T.autoland.range;
     for (const d of IW.units.decks()) { const l = d.toLocal(P.pos); const dist = Math.hypot(l.x, l.z); if (dist < bd) { bd = dist; best = d; } }
     if (!best) return null;
-    for (const e of IW.units.planes) if (e.alive && e.team !== 'blue' && e.role !== 'drone' && e.pos.distanceTo(P.pos) < T.autoland.clear) return 'enemy';
+    for (const e of IW.units.planes) if (e.alive && e.team !== 'blue' && e.role !== 'drone' && !e.lame && e.pos.distanceTo(P.pos) < T.autoland.clear) return 'enemy';
     return best;
   };
   function tryAutoland() {
@@ -408,12 +436,12 @@
     for (let i = 0; i <= 60; i++) { const t = i / 60, u = 1 - t; pts.push(new V3(l0.x, l0.y, l0.z).multiplyScalar(u * u * u).addScaledVector(c1, 3 * u * u * t).addScaledVector(c2, 3 * u * t * t).addScaledVector(F0, t * t * t)); }
     for (let i = 1; i <= 30; i++) pts.push(F0.clone().lerp(Tz, i / 30));
     const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + pts[i].distanceTo(pts[i - 1]));
-    path = { d, pts, len, s: 0, t: 0, cut: len[len.length - 1] > T.autoland.cut * 2, v: P.vel.clone().sub(d.vel).length(), yaw: 0 };
+    path = { d, pts, len, s: 0, t: 0, cut: len[len.length - 1] > T.autoland.cut * 2 && (IW.mission.stats.autolands ? T.autoland.again : T.autoland.cut), v: P.vel.clone().sub(d.vel).length(), yaw: 0 };
     P.state = 'autoland'; P.gearWant = 1; P.flapsWant = 1; P.autolanded = true;
     IW.hud.toast('Auto-land: on approach'); IW.emit('autoland');
   }
   function endAutoland() {
-    cutFade(0); landHold = -99; P.state = 'fly'; P.autolanded = false; P.gearWant = I.pressed('gear') ? 0 : 1; P.flapsWant = 0.5; P.throttle = Math.max(P.throttle, 0.8);
+    cutFade(0); landHold = -99; P.state = 'fly'; P.autolanded = false; P.gearWant = I.pressed('gear') ? 0 : 1; P.flapsWant = 0.5; P.flapsIn = !P.gearWant; P.throttle = Math.max(P.throttle, 0.8);
     IW.camera.reset(); if (IW.touchUI) IW.touchUI.syncThrottle(); IW.hud.toast('You have control');
   }
   function autolandStep(dt) {
@@ -423,7 +451,7 @@
     // the cut to short finals
     let cut = false;
     if (A.cut && A.t > 1) cutFade(1);
-    if (A.cut && A.t > 1.7) { A.cut = false; cut = true; A.s = L - T.autoland.cut; A.v = 62; P.gear = P.flaps = 1; cutFade(0); }
+    if (A.cut && A.t > 1.7) { A.s = L - A.cut; A.cut = 0; cut = true; A.v = 62; P.gear = P.flaps = 1; cutFade(0); }
     P.gear = IW.clamp(P.gear + dt / F.gearTime, 0, 1); P.flaps = IW.clamp(P.flaps + dt * 0.5, 0, 1); P.ctl.gear = P.gear; P.ctl.flaps = P.flaps;
     const far = L - A.s > 2400; A.v = IW.damp(A.v, far ? 105 : T.autoland.speed - (A.s > L - 1700 ? 8 : 0), far ? 0.5 : 0.35, dt); A.s = Math.min(L, A.s + A.v * dt);
     let i = 1; while (i < A.len.length - 1 && A.len[i] < A.s) i++;
@@ -466,7 +494,7 @@
     if (!P.model) return;
     P.model.root.position.copy(P.render); P.model.root.quaternion.copy(P.renderQ);
     P.ctl.canopy = P.alive && (P.state === 'rearm' || (P.grounded && P.throttle < 0.5)) ? 1 : 0;   // the hood opens on the deck
-    P.model.animate(dt, P.rpm, P.ctl);
+    P.model.animate(dt, P.rpm, P.ctl); if (P.model.stores) P.model.stores(P.bombs, P.rockets, P.loadout.rockets);
     IW.audio.engine(P.rpm, P.throttle, P.speed, P.alive && IW.playing(), P.jet);
     IW.audio.stallHorn(P.alive && (P.stalled || (P.aoa > (F.aoaLimit + 1) * deg && P.speed > 20)) && !P.grounded);
   };
@@ -516,9 +544,15 @@
     const dist = T.cam.dist + Math.min(6, P.speed * 0.02);
     const want = R.clone().addScaledVector(dir, -dist).addScaledVector(camUp, T.cam.up);
     const gy = IW.world.groundAt(want.x, want.z) + 2; if (want.y < gy) want.y = gy;
+    // on a ship the camera stays above her deck, and as far behind you as ever: with the circle pushed up it went down through the deck, and the picture was the black inside of the hull
+    for (const d of IW.units.decks()) {
+      if (R.y < d.y) continue; const l = d.toLocal(want), dy = d.y + 1.8; if (want.y > dy || !d.inside(l.x, l.z, P.grounded ? 40 : 1)) continue; want.y = dy;
+      if (P.grounded) { const h = Math.hypot(dir.x, dir.z) || 1, back = Math.sqrt(Math.max(0, dist * dist - (R.y - dy) ** 2)); want.x = R.x - dir.x / h * back; want.z = R.z - dir.z / h * back; }
+    }
     C.pos.copy(want);
     cam.position.copy(want); cam.up.copy(camUp); cam.lookAt(want.clone().addScaledVector(dir, 100));
     const sh = IW.fx.shakeAmt; if (sh > 0) { cam.rotation.x += (Math.random() - 0.5) * 0.012 * sh; cam.rotation.y += (Math.random() - 0.5) * 0.012 * sh; }
+    if (IW.touch && innerHeight > innerWidth) cam.rotateX(-7 * deg);      // a phone held upright: look a little lower, so the aircraft flies above the panels and the controls
     const wantFov = T.cam.fov + T.cam.fovBoost * IW.clamp((P.speed - 100) / 100, 0, 1);
     if (Math.abs(cam.fov - wantFov) > 0.05) { cam.fov = IW.damp(cam.fov, wantFov, 2, dt); cam.updateProjectionMatrix(); }
   };

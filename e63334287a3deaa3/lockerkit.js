@@ -1,9 +1,10 @@
 /*
  * The shared Locker: everything about a game's looks that isn't drawing them. A game's own locker.js says what its
  * looks are and draws them; this file does who may see the Locker, what is owned and worn, looks earned by playing, the
- * short string that travels online, buying (two steps), and the Locker screen with its turning preview.
+ * short string that travels online, how to get each look, and the Locker screen with its turning preview.
  *
  *   <script src="/e63334287a3deaa3/captains.js"></script>            in the <head>
+ *   <script src="/e63334287a3deaa3/gameshop.js" data-game="<game>"></script>   the shop in this game, after it
  *   <script src="/e63334287a3deaa3/shop/catalog/<game>.js"></script> the priced looks: names, rarities, prices, `live`
  *   <script src="/e63334287a3deaa3/lockerkit.js"></script>
  *   <script src="locker.js"></script>                               calls BackRoomLockerKit.create({...})
@@ -48,8 +49,9 @@
  *   kit.lost(el)         on any other results screen: only takes an old note away
  *   kit.open(), kit.close(), kit.on() (may this player see the Locker?)
  *
- * What it won't do, on purpose: no random boxes, countdowns, badges or pop-ups, nothing during play, and a "no" is only
- * ever a "Not now". A price is always shown in emeralds, and buying always asks once more.
+ * Nothing is sold here. A priced look comes out of the game's drops (cosmetics.js Drops): the Locker says what the chance
+ * is and what a drop costs, and its button opens the shop over the game (gameshop.js), where every purchase is made.
+ * What it won't do, on purpose: no countdowns, badges or pop-ups, and nothing during play.
  */
 (function () {
   'use strict';
@@ -62,15 +64,11 @@
   var ES = {
     'Locker': 'Vestuario', 'Done': 'Listo', 'Plain': 'Original', 'Wearing': 'Puesto', 'Trying on': 'Probando', 'Earned': 'Ganado', 'Not earned': 'Sin ganar', 'Yours': 'Tuyo',
     'Common': 'Común', 'Uncommon': 'Poco común', 'Rare': 'Raro', 'Epic': 'Épico', 'Legendary': 'Legendario',
-    'Buy it': 'Comprar', 'Not now': 'Ahora no', 'Buying…': 'Comprando…', 'Wear it': 'Ponértelo', 'Dismiss': 'Cerrar', 'Looks': 'Aspectos',
-    'Get emeralds': 'Conseguir esmeraldas', 'Go to the shop': 'Ir a la tienda',
-    '{n} emeralds': '{n} esmeraldas', '1 emerald': '1 esmeralda', '{n} mangos': '{n} mangos', 'Buy for {p}': 'Comprar por {p}',
-    'Buy {name} for {p}?': '¿Comprar {name} por {p}?', 'You have {p}.': 'Tienes {p}.', '{p} (about ${d})': '{p} (unos ${d})',
-    'You need {p} more.': 'Te faltan {p}.', 'To earn it: {how}': 'Para ganarlo: {how}', '{a} of {b}': '{a} de {b}',
-    'Buying needs a Google sign-in. Sign in on the shop page.': 'Para comprar hay que iniciar sesión con Google. Hazlo en la página de la tienda.',
-    'That didn’t work, and nothing was taken. Try again in a minute.': 'No ha funcionado y no se ha cobrado nada. Inténtalo en un minuto.',
-    'The price has just changed. Have another look.': 'El precio acaba de cambiar. Échale otro vistazo.',
-    'Captains wear everything free. Players will pay {p}.': 'Los capitanes lo llevan todo gratis. Los jugadores pagarán {p}.',
+    'Wear it': 'Ponértelo', 'Dismiss': 'Cerrar', 'Looks': 'Aspectos',
+    'Open the shop': 'Abrir la tienda', 'In drops': 'En los cofres', '{n}% chance in {drop}, {p} to open.': '{n} % de probabilidad en {drop}; abrirlo cuesta {p}.',
+    '{n} emeralds': '{n} esmeraldas', '1 emerald': '1 esmeralda', '{n} mangos': '{n} mangos',
+    'To earn it: {how}': 'Para ganarlo: {how}', '{a} of {b}': '{a} de {b}',
+    'Captains wear everything free. Players will get it from this game’s drops.': 'Los capitanes lo llevan todo gratis. Los jugadores lo conseguirán en los cofres de este juego.',
     'Captains wear everything free. Players will earn it: {how}': 'Los capitanes lo llevan todo gratis. Los jugadores tendrán que ganarlo: {how}',
     'New look earned: {name}': 'Nuevo aspecto ganado: {name}', 'There are other looks to try in the Locker.': 'En el Vestuario hay otros aspectos para probar.',
     'Open Locker': 'Abrir vestuario', 'Turn the preview': 'Girar la vista previa', 'Only how it looks changes, never how it plays.': 'Solo cambia el aspecto, nunca la forma de jugar.'
@@ -117,7 +115,7 @@
       '.lk-stage{position:relative;flex:1 1 0;min-height:110px;border-radius:var(--lk-r);background:var(--lk-stage);overflow:hidden;touch-action:none;cursor:grab}.lk-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}',
       '.lk-tag{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:600}',
       '.lk-info{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;min-height:150px}.lk-nm{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.lk-nm b{font-size:19px;line-height:1.2}.lk-nm i{font-style:normal;font-size:13px;font-weight:600;color:var(--rc)}',
-      '.lk-info p{margin:0;color:var(--lk-dim)}.lk-info .lk-ask{color:var(--lk-ink);font-weight:600}.lk-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.lk-err{color:#ffb0a4!important}',
+      '.lk-info p{margin:0;color:var(--lk-dim)}.lk-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}',
       '.lk-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}.lk-bar i{display:block;height:100%;background:var(--lk-acc)}',
       '.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px;align-content:start;overflow:auto;min-height:0;padding:3px;margin:-3px;scrollbar-width:thin;scrollbar-color:var(--lk-line) transparent}',
       '.lk .lk-t{display:flex;flex-direction:column;gap:2px;padding:6px 6px 9px;background:var(--lk-tile);border:2px solid transparent;border-radius:var(--lk-r);text-align:left;font-size:14px}.lk-t canvas{width:100%;aspect-ratio:1;display:block;border-radius:calc(var(--lk-r) - 4px);background:var(--lk-stage);margin-bottom:5px}',
@@ -192,6 +190,7 @@
       if (free()) return true;
       if (it.earn) return isEarned(it);
       if (!shop()) return false;
+      if (window.GameShop && GameShop.OPEN && GameShop.can(it.id)) return true;       // (just won in the shop: the wallet here may still be catching up)
       try { return cos().owned().items.indexOf(it.id) >= 0; } catch (e) { return false; }
     }
     function worn() {
@@ -223,8 +222,6 @@
     }
 
     // ---------------- prices, always in emeralds ----------------
-    function mangos(it) { var C = cos(); try { return C.itemPrice(C.GAME_ITEMS_BY_ID[it.id] || C.SOON_BY_ID[it.id]); } catch (e) { return null; } }
-    function usd(it) { var C = cos(); try { return C.priceUsd(C.GAME_ITEMS_BY_ID[it.id] || C.SOON_BY_ID[it.id]); } catch (e) { return null; } }
     function money(m) {
       if (m == null) return '…';
       var e = Math.floor(m / 17), r = m % 17, a = [];
@@ -233,7 +230,7 @@
     }
 
     // ---------------- the screen ----------------
-    var ui = null, tab = cfg.slots[0].id, sel = 0, ask = false, busy = false, err = '', yaw = 0, turned = 0, spin = true, R = null, V = null, raf = 0, lastT = 0, back = null, thumbs = {}, queue = [], shown = '';
+    var ui = null, tab = cfg.slots[0].id, sel = 0, yaw = 0, turned = 0, spin = true, R = null, V = null, raf = 0, lastT = 0, back = null, thumbs = {}, queue = [], shown = '', sized = '';
     function isOpen() { return !!ui && !ui.root.hidden; }
     function build() {
       if (ui) return ui; css();
@@ -245,7 +242,7 @@
       cfg.slots.forEach(function (s) { var b = el('button', '', s.label); b.setAttribute('role', 'tab'); b.dataset.slot = s.id; b.onclick = function () { pick(s.id, worn()[s.id]); }; tabs.appendChild(b); });
       x.onclick = close;
       r.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (ask) { ask = false; draw(); focusBuy(); } else close(); return; }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
         if (e.key === 'Tab') { var f = Array.prototype.filter.call(r.querySelectorAll('button,a'), function (b) { return !b.disabled && b.offsetParent !== null; }), i = f.indexOf(document.activeElement);
           if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } }
         if (!cfg.show) e.stopPropagation();     // (a game with its own menu keys moves between these controls itself)
@@ -258,21 +255,21 @@
       return (ui = { root: r, tabs: tabs, stage: stage, cv: cv, tag: tg, info: info, grid: grid, done: x });
     }
     function open() {
-      if (!on()) return; build(); back = document.activeElement; ask = false; err = ''; spin = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); yaw = (cfg.stage && cfg.stage.thumbYaw) || 0; turned = 0;
+      if (!on()) return; build(); back = document.activeElement; spin = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); yaw = (cfg.stage && cfg.stage.thumbYaw) || 0; turned = 0;
       sel = worn()[tab]; shown = '';
       if (cfg.show) cfg.show(ui.root); else ui.root.hidden = false;
       load1(); draw(); gridDraw(); ui.done.focus({ preventScroll: true });
       lastT = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     }
     function close() {
-      if (!isOpen()) return; cancelAnimationFrame(raf); ask = false;
+      if (!isOpen()) return; cancelAnimationFrame(raf);
       if (cfg.hide) cfg.hide(ui.root); ui.root.hidden = true;
       // the preview's graphics memory goes back at once; the thumbnails are plain pictures and stay
       if (R) { if (cfg.stage.free) cfg.stage.free(); R.dispose(); if (R.forceContextLoss) R.forceContextLoss(); R = V = null; var n = el('canvas'); n.setAttribute('aria-hidden', 'true'); ui.cv.replaceWith(n); ui.cv = n; }
       if (back && back.isConnected && back.focus) back.focus({ preventScroll: true });
     }
     function pick(slot, no) {
-      if (busy) return; var moved = slot !== tab; tab = slot; sel = no | 0; turned = 0; ask = false; err = '';
+      var moved = slot !== tab; tab = slot; sel = no | 0; turned = 0;
       if (!sel || owns(ITEMS[slot][sel])) wear(slot, sel);
       draw(); if (moved) gridDraw();
     }
@@ -280,7 +277,7 @@
       if (worn()[it.slot] === it.no) return T('Wearing');
       if (it.earn) return isEarned(it) ? T('Earned') : (it.of > 1 ? T('{a} of {b}', { a: Math.floor(far(it)), b: it.of }) : T('Not earned')) ;
       if (!free() && owns(it)) return T('Yours');
-      return money(mangos(it));
+      var o = cos() && cos().odds(it.id); return o ? o.pct + '%' : T('In drops');
     }
     function gridDraw() {
       var g = ui.grid, w = worn(); g.textContent = ''; g.scrollTop = 0;
@@ -306,52 +303,29 @@
       I.textContent = ''; ui.tag.textContent = w[tab] === sel ? T('Wearing') : T('Trying on');
       var nm = el('div', 'lk-nm'); nm.appendChild(el('b', '', it ? it.name : SLOT[tab].plain || 'Plain')); if (it) { var i = el('i', '', RAR[it.rarity][0]); i.style.setProperty('--rc', RAR[it.rarity][1]); nm.appendChild(i); } I.appendChild(nm);
       line('', it ? it.desc : SLOT[tab].plainDesc || '');
-      if (it && free()) line('', it.earn ? T('Captains wear everything free. Players will earn it: {how}', { how: T(it.how) }) : T('Captains wear everything free. Players will pay {p}.', { p: money(mangos(it)) }));
+      if (it && free()) line('', it.earn ? T('Captains wear everything free. Players will earn it: {how}', { how: T(it.how) }) : T('Captains wear everything free. Players will get it from this game’s drops.'));
       else if (it && it.earn && !isEarned(it)) {
         line('', T('To earn it: {how}', { how: T(it.how) }));
         if (it.of > 1) { var bar = el('div', 'lk-bar'), f = el('i'); f.style.width = Math.round(far(it) / it.of * 100) + '%'; bar.appendChild(f); I.appendChild(bar); line('', T('{a} of {b}', { a: Math.floor(far(it)), b: it.of })); }
       } else if (it && !owns(it)) sale(it);
       else if (!it) line('', T('Only how it looks changes, never how it plays.'));
-      if (err) line('lk-err', err);
       if (had && !I.contains(document.activeElement)) focusBuy();
       marks(); dressStage();
     }
     function focusBuy() { var b = ui.info.querySelector('button:not(:disabled),a') || ui.done; b.focus({ preventScroll: true }); }
-    // Buying: the price, then the question, then the purchase. The "yes" is off for half a second after the question
-    // appears, so a double tap on the price can't buy.
+    // How to get a look: the drop with the best chance of it, and the way to the shop.
     function sale(it) {
-      var W = wal(), p = mangos(it), d = usd(it), row = el('div', 'lk-row');
-      if (p == null || !W) return;
-      if (W.server && W.server() && W.signedIn && W.signedIn() === false) { line('', T('{p} (about ${d})', { p: money(p), d: d.toFixed(2) })); line('', T('Buying needs a Google sign-in. Sign in on the shop page.')); row.appendChild(shopLink('Go to the shop')); ui.info.appendChild(row); return; }
-      var have = W.balance(), all = W.unlimited && W.unlimited();
-      if (!ask) {
-        line('', T('{p} (about ${d})', { p: money(p), d: d.toFixed(2) }));
-        if (!all && have < p) { line('', T('You need {p} more.', { p: money(p - have) })); row.appendChild(shopLink('Get emeralds')); }
-        else { var b = el('button', 'lk-b lk-go', T('Buy for {p}', { p: money(p) })); b.id = 'lockerBuy'; b.onclick = function () { ask = true; err = ''; draw(); }; row.appendChild(b); }
-        ui.info.appendChild(row); return;
-      }
-      line('lk-ask', T('Buy {name} for {p}?', { name: T(it.name), p: money(p) })); if (!all) line('', T('You have {p}.', { p: money(have) }));
-      var no = el('button', 'lk-b', 'Not now'), yes = el('button', 'lk-b lk-go', busy ? 'Buying…' : 'Buy it'); no.id = 'lockerNo'; yes.id = 'lockerYes'; no.disabled = busy; yes.disabled = true;
-      if (!busy) setTimeout(function () { yes.disabled = false; }, 500);
-      no.onclick = function () { ask = false; draw(); }; yes.onclick = function () { buy(it); }; row.append(no, yes); ui.info.appendChild(row);
-    }
-    function shopLink(t) { var a = el('a', 'lk-b', t); a.href = BASE + 'shop/'; a.target = '_blank'; a.rel = 'noopener'; return a; }
-    function buy(it) {
-      if (busy) return; busy = true; err = ''; draw();
-      var r; try { r = cos().buy('item:' + it.id); } catch (e) { r = null; }
-      Promise.resolve(r).then(function (a) { return a; }, function () { return null; }).then(function (a) {
-        busy = false; ask = false;
-        if (a && (a.ok || a.reason === 'owned')) wear(it.slot, it.no);
-        else err = a && a.reason === 'price' ? T('The price has just changed. Have another look.') : a && a.reason === 'signin' ? T('Buying needs a Google sign-in. Sign in on the shop page.') : a && a.reason === 'funds' ? '' : T('That didn’t work, and nothing was taken. Try again in a minute.');
-        draw();
-      });
+      var o = cos() && cos().odds(it.id), GS = window.GameShop; if (!o) return;
+      line('', T('{n}% chance in {drop}, {p} to open.', { n: o.pct, drop: T(o.name), p: money(o.price) }));
+      if (!GS || !GS.on()) return;
+      var row = el('div', 'lk-row'), b = el('button', 'lk-b lk-go', 'Open the shop'); b.id = 'lockerShop'; b.onclick = function () { GS.open('game'); }; row.appendChild(b); ui.info.appendChild(row);
     }
 
     // ---------------- the preview ----------------
     function stageUp() {
       if (R || !cfg.stage) return !!R;
       try {
-        V = cfg.THREE(); R = new V.WebGLRenderer({ canvas: ui.cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
+        sized = ''; V = cfg.THREE(); R = new V.WebGLRenderer({ canvas: ui.cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
         R.setClearColor(0, 0); cfg.stage.setup(R); shown = '';
       } catch (e) { try { console.error(e); } catch (_) {} R = null; cfg.stage = null; }
       return !!R;
@@ -370,10 +344,11 @@
       var q1 = null; while (queue.length && !q1) { q1 = queue.shift(); if (!q1[2].isConnected) q1 = null; }
       if (q1) {
         var k = empty(); k[q1[0]] = q1[1]; R.setPixelRatio(1); R.setSize(160, 160, false); cfg.stage.show(k, q1[0]); cfg.stage.draw(R, q1[0], cfg.stage.thumbYaw || 0, 1, true);
-        var c = el('canvas'); c.width = c.height = 160; c.getContext('2d').drawImage(ui.cv, 0, 0); thumbs[q1[0] + q1[1]] = c; q1[2].getContext('2d').drawImage(c, 0, 0); dressStage(true);
+        var c = el('canvas'); c.width = c.height = 160; c.getContext('2d').drawImage(ui.cv, 0, 0, 160, 160); sized = ''; thumbs[q1[0] + q1[1]] = c; q1[2].getContext('2d').drawImage(c, 0, 0); dressStage(true);
       }
       var w = ui.stage.clientWidth, h = ui.stage.clientHeight, pr = Math.min(2, window.devicePixelRatio || 1); if (!w || !h) return;
-      if (ui.cv.width !== Math.floor(w * pr) || ui.cv.height !== Math.floor(h * pr)) { R.setPixelRatio(pr); R.setSize(w, h, false); }
+      // (what was asked for, not the canvas's own size: on a slow computer autores.js makes that smaller, for the small pictures too)
+      if (sized !== w + 'x' + h + 'x' + pr) { sized = w + 'x' + h + 'x' + pr; R.setPixelRatio(pr); R.setSize(w, h, false); }
       dressStage(); if (spin) { var sw = cfg.stage.sway && cfg.stage.sway[tab]; turned += dt; yaw = (cfg.stage.thumbYaw || 0) + (sw ? sw * Math.sin(turned * 0.7) : turned * 0.5); } cfg.stage.draw(R, tab, yaw, w / h, false);
     }
 
@@ -392,8 +367,12 @@
       else if (counter('wins') >= 3 && !S.q) { S.q = 1; save(); putNote(host, T('There are other looks to try in the Locker.'), 'Open Locker', open); }   // once, ever
     }
 
+    if (window.GameShop && GameShop.onChange) GameShop.onChange(refresh);
     document.addEventListener('backroom:wallet', refresh); document.addEventListener('backroom:cosmetics', refresh); document.addEventListener('backroom:prices', refresh);
     document.addEventListener('backroom:lang', function () { if (isOpen()) { draw(); marks(); } });
+    document.addEventListener('gameshop:wear', function (e) {   // "Wear it" in the shop, just after a drop
+      var id = e.detail && e.detail.id; cfg.slots.forEach(function (s) { ORDER[s.id].forEach(function (it) { if (it.id === id && wear(s.id, it.no)) e.preventDefault(); }); });
+    });
     window.addEventListener('storage', function (e) { if (e.key === cfg.store) { S = read(); refresh(); } });
     if (CAP) { CAP.onChange(wake); CAP.ready.then(wake); }
     sync(); setTimeout(wake, 0);

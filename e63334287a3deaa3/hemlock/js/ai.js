@@ -762,6 +762,7 @@
     else { moveAnimal(a, Math.atan2(ai.gx - a.pos.x, ai.gz - a.pos.z), speed, dt); a.headLow = HK.damp(a.headLow, 0, 3, dt); }
   }
   function bite(a, tg, dmg, heavy) {
+    if (tg.isLocal && HK.Match.mode === 'solo' && HK.settings.bots === 'easy') dmg *= 0.7;      // Easy goes for the animals too
     a.biteSeq++;
     const cl = { aid: a.id, tid: tg.id, seq: 'b' + a.biteSeq, kind: 'bite', w: a.kind, dmg, heavy: heavy ? 1 : 0, part: 'torso', px: tg.J.chest.x, py: tg.J.chest.y - 0.2, pz: tg.J.chest.z,
       dx: Math.sin(a.yaw), dy: 0.2, dz: Math.cos(a.yaw), ax: a.pos.x, az: a.pos.z, th: HK.now(), cost: heavy ? 30 : 12 };

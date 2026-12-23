@@ -10,7 +10,7 @@
 const { ok, page, run } = require('./lib'), fs = require('fs'), path = require('path'), JS = path.join(__dirname, '../js');
 // shown as they are in both languages: names, keys, units
 const SAME = ['Agent', 'Agent 00X', '00X', 'Back Room', 'EN', 'ES', 'Esc', 'Tab', 'Shift', 'Mouse', 'Start', 'W A S D', 'LT', 'RT', 'LB', 'RB', 'Normal', 'No', 'Radio', 'Rifles', 'km/h', 'Piazza Duomo, Amalfi', 'Spider', 'English', 'Español',
-  'Corsa 9', 'Bastion .44', 'Vespa SMG', 'Tern Carbine', 'Gale AR', 'Breaker Pump', 'Twinbore', 'Longreach', 'Mauler LMG', 'Thumper GL', 'Hornet RL', 'Lucciola', 'Brezza Spider', 'Language / Idioma'];
+  'Corsa 9', 'Bastion .44', 'Vespa SMG', 'Tern Carbine', 'Gale AR', 'Breaker Pump', 'Twinbore', 'Longreach', 'Mauler LMG', 'Thumper GL', 'Hornet RL', 'Lucciola', 'Brezza Spider', 'Porta della Marina', 'Villa Calcara', 'Language / Idioma'];
 const INIT = () => {
   // everything given to lang.js, and everything asked of it
   let L; window.__dict = {}; window.__asked = {};
@@ -18,8 +18,9 @@ const INIT = () => {
 };
 const HELP = SAME => {
   const t = window.__RP__, $ = id => document.getElementById(id), rx = s => new RegExp('^' + s.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '.+?') + '$'), norm = s => s.replace(/\s+/g, ' ').trim();
-  const vague = k => k.replace(/\{\w+\}/g, '').replace(/[^A-Za-z]/g, '').length < 3, D = __dict, keys = Object.keys(D);        // ('{a} of {b}' would pass for anything)
-  const pat = l => l.filter(k => /\{/.test(k) && !vague(k)).map(rx), EN = pat(keys), ES = pat(Object.values(D)), es = new Set(Object.values(D).map(norm));
+  const vague = k => k.replace(/\{\w+\}/g, '').replace(/[^A-Za-z]/g, '').length < 3, LS = LoadScreen.es, D = Object.assign({}, LS, __dict), keys = Object.keys(D);   // (LS: the loading screen keeps its Spanish to itself)
+         // ('{a} of {b}' would pass for anything)
+  const pat = l => l.filter(k => /\{/.test(k) && !vague(k)).map(rx), EN = pat(keys), ES = pat(Object.values(D)), es = new Set(Object.values(D).concat(Object.values(LS)).map(norm));
   const plain = s => !/[A-Za-zÁ-ú]{2}/.test(s) || SAME.includes(s) || /^(\d+|x\d+)?\s?(m|km\/h)$/.test(s) || /^\d+ de \d+$/.test(s);
   const spanish = s => { s = norm(s); return plain(s) || es.has(s) || ES.some(r => r.test(s)) || (/ · |: /.test(s) && s.split(/ · |: /).every(q => plain(q) || es.has(q) || ES.some(r => r.test(q)))) || /^(Oro|Plata|Bronce) [\d:.]+$/.test(s); };
   const seen = e => { if (e.closest('#fps')) return false; for (let x = e; x && x.nodeType === 1; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05) return false; } return true; };
@@ -92,6 +93,7 @@ async function tour(b, size, name) {
   ok(!wheel.length, name + ': the weapon wheel fits', wheel); await look('wheel empty');
   // pause, both ends of a mission, a job's end
   await p.evaluate(() => { const t = window.__RP__; RP.HUD.closeWheel(false); t.start('chase'); t.step(20); t.press('pause', true); t.step(1); t.press('pause', false); }); await look('pause', true);
+  await p.evaluate(() => { document.getElementById('pMap').click(); }); await look('map', true); await p.evaluate(() => document.getElementById('mapBack').click());
   await p.evaluate(() => { const t = window.__RP__; document.getElementById('pQuit').click(); t.start('villa'); const m = RP.G.mission; m.step = 2; RP.G.player.pos.set(-178, 3, 84); t.step(80); }); await look('results', true);
   await p.evaluate(() => { const t = window.__RP__; t.start('piazza'); RP.emit('playerDead'); t.step(180); }); await look('failed', true);
   await p.evaluate(() => { const t = window.__RP__; t.start('job-hold'); RP.G.mission.held = 6; RP.emit('playerDead'); t.step(180); }); await look('job over', true);
@@ -108,7 +110,7 @@ run({
     // ---- the code: what is given to RP.t, to the HUD and to the page, and every other string that reads like a sentence
     const found = new Map(), lit = "'(?:[^'\\\\\\n]|\\\\.)*'", say = s => (0, eval)(s);
     const NOT = /^(Escape|Space|Enter|Tab|Barlow|Arrow|Key[A-Z]|Digit|Shift(Left|Right)|Control|Alt|Bracket|Minus|Equal|Mouse\d|Spine|Head$|Hair$|Upper|Lower|Not|Bad|BUTTON|SELECT|A$|M\d|THREE|Chest$|(Door|Car) gun$)/;   // (keys, bones, and two guns nobody is told the name of)
-    ['main', 'hud', 'jobs', 'missions', 'ai', 'items', 'vehicles', 'heli', 'player', 'combat', 'weapons'].forEach(f => {
+    ['main', 'hud', 'map', 'jobs', 'missions', 'ai', 'items', 'vehicles', 'heli', 'player', 'combat', 'weapons'].forEach(f => {
       const t = fs.readFileSync(path.join(JS, f + '.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/.*$/gm, '$1'); let m;
       const put = s => { s = s.replace(/^Radio:\s*/, '').trim(); if (/[A-Za-z]{2}/.test(s)) found.set(s, f); };
       for (const re of [new RegExp('\\b(?:RP\\.)?t\\((?:[\\w.!= ()|]+\\? )?(' + lit + ')(?: : (' + lit + '))?', 'g'), new RegExp("emit\\('(?:sub|toast|callout)', (" + lit + ')', 'g'), new RegExp('textContent = (' + lit + ')', 'g'), new RegExp('interactable\\((' + lit + ')', 'g')]) while ((m = re.exec(t))) [m[1], m[2]].forEach(s => { if (s) put(say(s)); });

@@ -474,6 +474,7 @@ body.touch #invClose{display:block}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../keybinds.js"></script>
 <script src="../netsmooth.js"></script>
+<script src="creatures.js"></script> <!-- animals, monsters, miners and flying things (drawing only) -->
 <script>
 (function(){
 'use strict';
@@ -2234,24 +2235,41 @@ const MAT_P=new THREE.ShaderMaterial({uniforms:{uFog:UNI.uFog,uNear:UNI.uNear,uF
 
 // sky dressing: sun, moon, stars, clouds
 scene.fog=new THREE.Fog(0x8fc6ff,120,420);
-const sunMesh=new THREE.Mesh(new THREE.PlaneGeometry(36,36),new THREE.MeshBasicMaterial({color:0xfff3c4,fog:false,depthWrite:false,transparent:true}));
-const moonMesh=new THREE.Mesh(new THREE.PlaneGeometry(24,24),new THREE.MeshBasicMaterial({color:0xdfe6ff,fog:false,depthWrite:false,transparent:true}));
+// the sun and moon are painted like the blocks: a bright square in a stepped glow, and a grey one with craters
+function skyDisc(size,fn){
+  const cv=document.createElement('canvas');cv.width=cv.height=32;const g=cv.getContext('2d'),img=g.createImageData(32,32);
+  for(let y=0;y<32;y++)for(let x=0;x<32;x++){const c=fn(x,y,Math.max(Math.abs(x-15.5),Math.abs(y-15.5)),Math.hypot(x-15.5,y-15.5));for(let k=0;k<4;k++)img.data[(y*32+x)*4+k]=c[k]}
+  g.putImageData(img,0,0);const t=new THREE.CanvasTexture(cv);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;
+  return new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:t,fog:false,depthWrite:false,transparent:true}));
+}
+const sunMesh=skyDisc(96,(x,y,d,r)=>d<6?(d<5?[255,252,226,255]:[255,238,168,255]):[255,236,170,Math.max(0,Math.floor((1-r/16)*7)/7)*120]);
+const moonMesh=skyDisc(64,(x,y,d,r)=>{if(d<6){const n=hash3(x>>1,y>>1,77)%7;return d>5?[176,188,216,255]:n===0?[168,178,206,255]:n===1?[196,206,230,255]:[222,230,250,255]}return[190,206,255,Math.max(0,Math.floor((1-r/16)*6)/6)*60]});
 sunMesh.renderOrder=moonMesh.renderOrder=-2;scene.add(sunMesh,moonMesh);
 const stars=(()=>{const n=700,p=new Float32Array(n*3),r=mulberry32(5);for(let i=0;i<n;i++){const u=r()*2-1,a=r()*Math.PI*2,s=Math.sqrt(1-u*u);p[i*3]=s*Math.cos(a)*380;p[i*3+1]=Math.abs(u)*380;p[i*3+2]=s*Math.sin(a)*380}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
   const m=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));m.renderOrder=-3;return m})();
 scene.add(stars);
+// Clouds are flat boxes four blocks thick, cut from one 384-block pattern that repeats and drifts west.
+const CLOUD_TILE=384;
 const clouds=(()=>{
-  const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');const n=new Noise(31);
-  for(let y=0;y<64;y++)for(let x=0;x<64;x++){const v=(n.n2(x/9,y/9)+n.n2(x/4.5+30,y/4.5)*.5);if(v>.18){g.fillStyle='#fff';g.fillRect(x,y,1,1)}}
-  const t=new THREE.CanvasTexture(cv);t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(1100,1100),new THREE.ShaderMaterial({
-    uniforms:{map:{value:t},uOff:{value:new THREE.Vector2()},uCol:{value:new THREE.Color(1,1,1)}},
-    transparent:true,depthWrite:false,side:THREE.DoubleSide,
-    vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader:'uniform sampler2D map;uniform vec2 uOff;uniform vec3 uCol;varying vec2 vP;void main(){vec4 t=texture2D(map,vP/384.0+uOff);float f=1.0-smoothstep(160.0,520.0,length(vP));if(t.a*f<0.01)discard;gl_FragColor=vec4(uCol,t.a*f*0.85);}'
-  }));
-  m.rotation.x=-Math.PI/2;m.renderOrder=-1;return m;
+  const N=64,S=CLOUD_TILE/N,T=4,n=new Noise(31),P=[],C=[],I=[];
+  const map=new Uint8Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)map[y*N+x]=n.n2(x/9,y/9)+n.n2(x/4.5+30,y/4.5)*.5>.18?1:0;
+  const on=(x,y)=>map[((y+N)%N)*N+(x+N)%N];
+  const quad=(pts,k)=>{const b=P.length/3;for(const q of pts){P.push(q[0]*S,q[1],q[2]*S);C.push(k,k,Math.min(1,k*1.03))}I.push(b,b+1,b+2,b,b+2,b+3)};
+  // runs of cells become one long face, so a whole pattern is only a couple of thousand triangles
+  const runs=(ok,put)=>{for(let a=0;a<N;a++)for(let b=0;b<N;){if(!ok(b,a)){b++;continue}let e=b+1;while(e<N&&ok(e,a))e++;put(b,e,a);b=e}};
+  runs((x,z)=>on(x,z),(a,b,z)=>{quad([[a,T,z],[a,T,z+1],[b,T,z+1],[b,T,z]],1);quad([[a,0,z+1],[a,0,z],[b,0,z],[b,0,z+1]],.9)});
+  runs((x,z)=>on(x,z)&&!on(x,z+1),(a,b,z)=>quad([[a,T,z+1],[a,0,z+1],[b,0,z+1],[b,T,z+1]],.84));
+  runs((x,z)=>on(x,z)&&!on(x,z-1),(a,b,z)=>quad([[b,T,z],[b,0,z],[a,0,z],[a,T,z]],.84));
+  runs((z,x)=>on(x,z)&&!on(x+1,z),(a,b,x)=>quad([[x+1,T,b],[x+1,0,b],[x+1,0,a],[x+1,T,a]],.94));
+  runs((z,x)=>on(x,z)&&!on(x-1,z),(a,b,x)=>quad([[x,T,a],[x,0,a],[x,0,b],[x,T,b]],.94));
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(C,3));geo.setIndex(I);geo.computeBoundingSphere();
+  const mat=new THREE.ShaderMaterial({uniforms:{uCol:{value:new THREE.Color(1,1,1)}},transparent:true,vertexColors:true,
+    vertexShader:'varying vec3 vC;varying float vR;void main(){vC=color;vec4 w=modelMatrix*vec4(position,1.0);vR=length(w.xz-cameraPosition.xz);gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader:'uniform vec3 uCol;varying vec3 vC;varying float vR;void main(){float a=0.88*(1.0-smoothstep(150.0,460.0,vR));if(a<0.02)discard;gl_FragColor=vec4(uCol*vC,a);}'});
+  const g=new THREE.Group();g.userData.mat=mat;
+  for(let i=0;i<9;i++){const m=new THREE.Mesh(geo,mat);m.position.set((i%3-1)*CLOUD_TILE,0,((i/3|0)-1)*CLOUD_TILE);m.renderOrder=-1;g.add(m)}
+  return g;
 })();
 scene.add(clouds);
 // block outline and cracks
@@ -2319,26 +2337,48 @@ function lightAt(x,y,z){
 
 // view model: the block, tool or hand in front of you
 const vmScene=new THREE.Scene(),vmCam=new THREE.PerspectiveCamera(70,1,.01,10);
-const vmHolder=new THREE.Group();vmScene.add(vmHolder);
-let vmId=-1,vmMesh=null,swingT=0;
-const armMat=new THREE.MeshBasicMaterial({color:0xc99a72,vertexColors:true}),sleeveMat=new THREE.MeshBasicMaterial({color:0xe8b13a,vertexColors:true});
-armMat.userData.base=new THREE.Color(0xc99a72);sleeveMat.userData.base=new THREE.Color(0xe8b13a);
+const vmHolder=new THREE.Group();const vmFit=new THREE.Group();vmFit.add(vmHolder);vmScene.add(vmFit);
+let vmId=-1,vmMesh=null,vmDip=0,swingT=0;
+const _h=new THREE.Vector3(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),HAND=new THREE.Vector3(.53,-.33,-.68);
+const Art=QuarryModels({THREE});
+const armMat=Art.skinMat();
+// how a flat picture sits in the glove: where on the picture it is held (0,0 is the middle), its turn round the handle and
+// in its own plane, and its size
+const HOLD={tool:[-.21,-.21,Math.PI/2+.45,Math.PI*.75,1],bow:[.16,.19,.08,Math.PI/4,1.15],tall:[0,-.34,Math.PI/2+.45,Math.PI/2,1],item:[0,-.24,Math.PI/2+.45,Math.PI/2,.72]};
 function setViewModel(id){
-  if(id===vmId)return;vmId=id;
+  if(id===vmId)return;vmId=id;vmDip=.18;
   if(vmMesh)vmHolder.remove(vmMesh);
-  if(!id){
-    // your arm: a sleeve in your helmet colour and a bare hand, reaching in from the lower right
-    vmMesh=new THREE.Group();
-    sleeveMat.userData.base.set(COLORS[myCol%COLORS.length]);
-    const arm=new THREE.Group();arm.position.set(.4,-.47,-.56);arm.rotation.set(-1.05,.55,.3);vmMesh.add(arm);
-    const sl=new THREE.Mesh(sbox(.13,.3,.13),sleeveMat);sl.position.y=-.16;arm.add(sl);
-    const hd=new THREE.Mesh(sbox(.125,.2,.125),armMat);hd.position.y=.09;arm.add(hd);
+  vmMesh=new THREE.Group();vmMesh.userData.item=null;
+  const cube=id&&isCube(id),flat=id&&!cube,it=id?itemMesh(id,.3):null;
+  if(cube){it.position.set(.54,-.46,-.82);it.rotation.set(0,.75,0);vmMesh.add(it)}
+  else{
+    // your arm reaches in from the lower right, with a work glove closed round whatever you hold. In the glove's own space the
+    // handle runs along x with the thumb end at -x
+    const arm=new THREE.Mesh(Art.fist(COLORS[myCol%COLORS.length],myName),armMat);
+    arm.scale.setScalar(.44);vmMesh.add(arm);
+    if(flat){
+      const [gx,gy,turn,tilt,k]=HOLD[id===BOW?'bow':toolOf(id)||id===STICK?'tool':B[id]?'tall':'item'],s=it.scale.x/arm.scale.x*k,hold=new THREE.Group();
+      it.scale.setScalar(s);it.rotation.set(turn,0,tilt,'YXZ');
+      it.position.set(gx*s,gy*s,0).applyEuler(it.rotation).negate().add(_h.set(0,3.1/16,-2.4/16));
+      hold.quaternion.copy(Art.GRIP);hold.add(it);arm.add(hold);
+      if(id===BOW){const a=vmMesh.userData.nock=Art.arrow();a.material=armMat;a.rotation.x=-Math.PI/2;a.scale.setScalar(1.1);a.visible=false;hold.add(a)}
+    }
+    arm.position.set(flat?.53:.47,flat?-.33:-.36,-.68);
   }
-  else if(isCube(id)){vmMesh=itemMesh(id,.3);vmMesh.position.set(.54,-.46,-.82);vmMesh.rotation.set(0,.75,0)}
-  else{vmMesh=itemMesh(id,.3);vmMesh.position.set(.44,-.3,-.62);vmMesh.rotation.set(-.15,-1.2,.38)}
+  vmMesh.userData.item=it;
   vmHolder.add(vmMesh);
 }
-function lightViewModel(k){if(!vmMesh)return;if(vmId)vmMesh.material.color.setScalar(k);else{armMat.color.copy(armMat.userData.base).multiplyScalar(k);sleeveMat.color.copy(sleeveMat.userData.base).multiplyScalar(k)}}
+// moves the hand: bob = walking sway [x, y]; the rest run from 0 to 1. It turns about the fist, so a swing comes down on what you aim at
+function poseHand(bob,swing,eat,draw,dip){
+  _q.setFromEuler(_e.set(-.85*swing-.25*draw,.45*swing+.35*eat+.42*draw,-.35*draw,'YXZ'));
+  vmHolder.quaternion.copy(_q);
+  vmHolder.position.copy(HAND).negate().applyQuaternion(_q).add(HAND);
+  vmHolder.position.x+=bob[0]-.2*swing-.4*eat-.36*draw;
+  vmHolder.position.y+=bob[1]+.1*swing+.13*eat+(eat?Math.sin(clock*24)*.025:0)+.08*draw-.3*dip;
+  vmHolder.position.z+=-.1*swing+.12*eat+.02*draw;
+  const a=vmMesh&&vmMesh.userData.nock;if(a){a.visible=draw>0;a.position.set(-.09,.34-.3*draw,-2.4/16)}
+}
+function lightViewModel(k){if(!vmMesh)return;armMat.color.setScalar(k);if(vmMesh.userData.item)vmMesh.userData.item.material.color.setScalar(k)}
 
 // Particles: little squares cut from a block's texture (digging, breaking, eating, smoke)
 const PMAX=600,parts=[];
@@ -2501,9 +2541,9 @@ function updateSky(t,under){
   moonMesh.position.copy(cp).addScaledVector(dir,-330);moonMesh.lookAt(cp);
   sunMesh.visible=moonMesh.visible=stars.visible=!under&&rl<.75;
   stars.position.copy(cp);stars.material.opacity=clamp(1-dd*1.6,0,1)*.9*(1-rl);
-  clouds.position.set(cp.x,WH+18,cp.z);
-  clouds.material.uniforms.uOff.value.set(cp.x/384+perfNow()/1000*.0012,-cp.z/384);
-  clouds.material.uniforms.uCol.value.setScalar(lerp(.22,1,dd)*(1-.45*rl));clouds.visible=!under;
+  const drift=(perfNow()/1000*.0012*CLOUD_TILE)%CLOUD_TILE;
+  clouds.position.set(Math.floor((cp.x+drift)/CLOUD_TILE)*CLOUD_TILE-drift,WH+16,Math.floor(cp.z/CLOUD_TILE)*CLOUD_TILE);
+  clouds.userData.mat.uniforms.uCol.value.setScalar(lerp(.22,1,dd)*(1-.45*rl));clouds.visible=!under;
   scene.fog.near=UNI.uNear.value;scene.fog.far=UNI.uFar.value;
 }
 const perfNow=()=>performance.now();
@@ -2585,8 +2625,9 @@ function toGeo(r,c){
 function onWorker(w,m){
   const j=WK.jobs.get(m.id);if(!j)return;WK.jobs.delete(m.id);w.busy--;
   if(m.t==='err'){console.error('chunk worker:',m.msg);if(j.t==='gen')WK.gen.delete(j.k);else j.c.pending=false;return}
+  if(j.t==='gen')WK.gen.delete(j.k);      // even when it is for a world you have left, or the next world would wait for that chunk for ever
   if(j.world!==world)return;
-  if(j.t==='gen'){WK.gen.delete(j.k);if(!world.chunks.has(j.k))world.install(j.cx,j.cz,m.data);return}
+  if(j.t==='gen'){if(!world.chunks.has(j.k))world.install(j.cx,j.cz,m.data);return}
   const c=j.c;c.pending=false;
   if(world.chunks.get(c.key)!==c)return;
   c.light=m.light;
@@ -3580,143 +3621,8 @@ function sbox(w,h,d){
   g.setAttribute('color',new THREE.BufferAttribute(col,3));
   return BOXG[k]=g;
 }
-// Builds a mob out of shaded boxes. Front is -z, feet at y=0.
-function buildMob(type){
-  const g=new THREE.Group(),mats=[],legs=[],arms=[];let head=null,fleece=null;
-  const mat=c=>{const m=new THREE.MeshBasicMaterial({color:c,vertexColors:true});m.userData.base=new THREE.Color(c);mats.push(m);return m};
-  const glow=c=>{const m=mat(c);m.userData.glow=true;return m};
-  const box=(p,c,w,h,d,x,y,z)=>{const b=new THREE.Mesh(sbox(w,h,d),typeof c==='object'?c:mat(c));b.position.set(x,y,z);p.add(b);return b};
-  const pivot=(p,x,y,z)=>{const q=new THREE.Group();q.position.set(x,y,z);p.add(q);return q};
-  const eyes=(p,y,z,sp,s)=>{const w=mat(0xf4f4f0),k=mat(0x161616);box(p,w,s*1.4,s,.02,-sp,y,z);box(p,w,s*1.4,s,.02,sp,y,z);box(p,k,s*.7,s,.025,-sp+s*.35,y,z-.002);box(p,k,s*.7,s,.025,sp-s*.35,y,z-.002)};
-  if(type==='pig'){
-    // a spotted farm pig with floppy ears and a curly tail
-    const pink=mat(0xf0b9b4),spot=mat(0x6b4a44),dk=mat(0xd99a94);
-    box(g,pink,.6,.56,1.0,0,.56,0);
-    box(g,spot,.61,.28,.3,.0,.66,.18);box(g,spot,.3,.2,.26,.16,.5,-.22);
-    box(g,dk,.08,.08,.14,0,.78,.53);box(g,dk,.08,.14,.08,0,.86,.58);
-    for(const [x,z] of [[-.17,-.32],[.17,-.32],[-.17,.32],[.17,.32]]){const l=pivot(g,x,.3,z);box(l,dk,.17,.3,.17,0,-.15,0);box(l,spot,.18,.06,.18,0,-.28,0);legs.push(l)}
-    head=pivot(g,0,.66,-.44);box(head,pink,.44,.42,.36,0,.02,-.16);
-    box(head,dk,.2,.16,.1,0,-.07,-.38);box(head,mat(0x7a4440),.04,.06,.02,-.045,-.07,-.435);box(head,mat(0x7a4440),.04,.06,.02,.045,-.07,-.435);
-    const ear=x=>{const e=new THREE.Mesh(sbox(.14,.04,.16),dk);e.position.set(x,.2,-.3);e.rotation.set(.5,0,x>0?-.5:.5);head.add(e)};ear(-.17);ear(.17);
-    eyes(head,.08,-.345,.11,.06);
-  }else if(type==='cow'){
-    // a fawn dairy cow with a dark muzzle and ears sticking out sideways
-    const fawn=mat(0xb98a55),dk=mat(0x5c3d22),pale=mat(0xe9d6b6);
-    box(g,fawn,.76,.66,1.12,0,.98,0);box(g,pale,.5,.12,.5,0,.62,.2);box(g,mat(0xe7b9b0),.24,.1,.24,0,.57,.24);
-    box(g,dk,.08,.5,.08,0,1.0,.6);
-    for(const [x,z] of [[-.22,-.4],[.22,-.4],[-.22,.4],[.22,.4]]){const l=pivot(g,x,.66,z);box(l,fawn,.2,.56,.2,0,-.28,0);box(l,mat(0x2a1b10),.21,.1,.21,0,-.61,0);legs.push(l)}
-    head=pivot(g,0,1.18,-.58);box(head,fawn,.46,.48,.42,0,.02,-.16);box(head,dk,.36,.24,.12,0,-.12,-.41);
-    box(head,pale,.36,.06,.43,0,.27,-.15);
-    box(head,fawn,.22,.08,.1,-.32,.12,-.1);box(head,fawn,.22,.08,.1,.32,.12,-.1);
-    eyes(head,.08,-.375,.14,.07);
-  }else if(type==='sheep'){
-    // a black-faced sheep with a shaggy fleece
-    const wool=mat(0xf1efe8),wool2=mat(0xdedbd2),face=mat(0x2b2623);
-    box(g,mat(0xc9c1b4),.6,.5,.85,0,.84,0);
-    fleece=[box(g,wool,.8,.66,1.0,0,.86,0),box(g,wool2,.86,.5,.8,0,.9,.02),box(g,wool,.6,.2,.7,0,1.2,0)];
-    for(const [x,z] of [[-.2,-.32],[.2,-.32],[-.2,.32],[.2,.32]]){const l=pivot(g,x,.54,z);box(l,face,.14,.54,.14,0,-.27,0);legs.push(l)}
-    head=pivot(g,0,1.0,-.52);box(head,face,.32,.38,.42,0,-.02,-.16);fleece.push(box(head,wool,.38,.16,.3,0,.18,-.06));
-    box(head,face,.18,.07,.1,-.22,.06,-.06);box(head,face,.18,.07,.1,.22,.06,-.06);
-    box(head,mat(0xe6e0d0),.08,.05,.02,-.08,.04,-.375);box(head,mat(0xe6e0d0),.08,.05,.02,.08,.04,-.375);
-  }else if(type==='chicken'){
-    // a russet hen with a red comb and an upturned tail
-    const rus=mat(0xa65a2a),dk=mat(0x6e3416),yl=mat(0xd9a43a);
-    box(g,rus,.36,.34,.48,0,.44,.02);box(g,dk,.3,.24,.12,0,.62,.3);box(g,dk,.24,.18,.1,0,.74,.34);
-    for(const x of [-.08,.08]){const l=pivot(g,x,.28,.02);box(l,yl,.05,.28,.05,0,-.14,0);box(l,yl,.14,.03,.16,0,-.27,-.04);legs.push(l)}
-    for(const x of [-.2,.2]){const a=pivot(g,x,.56,0);box(a,dk,.05,.24,.34,0,-.1,0);arms.push(a)}
-    head=pivot(g,0,.6,-.2);box(head,rus,.22,.26,.2,0,.12,-.04);box(head,mat(0xd9a43a),.1,.06,.1,0,.1,-.19);box(head,mat(0xc8262a),.06,.1,.16,0,.3,-.04);
-    eyes(head,.16,-.142,.07,.045);
-  }else if(type==='skeleton'){
-    // a bony archer in a ragged hood, with a quiver on its back
-    const bone=mat(0xd8d4c4),dk=mat(0x2a2622),hood=mat(0x3b4a34),wood=mat(0x7a5530),fl=mat(0xe8e8e8);
-    for(const x of [-.12,.12]){const l=pivot(g,x,.78,0);box(l,bone,.12,.74,.12,0,-.37,0);box(l,dk,.15,.08,.18,0,-.72,-.02);legs.push(l)}
-    box(g,bone,.12,.62,.12,0,1.1,0);for(let k=0;k<4;k++)box(g,bone,.42-k*.03,.05,.22,0,1.3-k*.11,0);
-    box(g,hood,.5,.18,.3,0,1.43,0);box(g,hood,.46,.4,.06,0,1.15,.15);
-    box(g,wood,.16,.5,.12,.12,1.25,.2);box(g,fl,.05,.08,.05,.08,1.53,.2);box(g,fl,.05,.08,.05,.16,1.53,.2);
-    for(const x of [-.32,.32]){const a=pivot(g,x,1.42,0);box(a,bone,.1,.7,.1,0,-.35,0);arms.push(a)}
-    const bw=pivot(arms[0],0,-.66,-.05);box(bw,wood,.04,.7,.05,0,0,-.08);box(bw,fl,.01,.66,.01,0,0,.02);
-    head=pivot(g,0,1.5,0);box(head,bone,.42,.42,.42,0,.21,0);box(head,hood,.48,.24,.48,0,.38,.04);box(head,hood,.48,.4,.1,0,.18,.22);
-    box(head,dk,.1,.09,.02,-.1,.24,-.212);box(head,dk,.1,.09,.02,.1,.24,-.212);box(head,dk,.22,.04,.02,0,.09,-.212);
-  }else if(type==='spider'){
-    // a big hairy brown spider with a cluster of amber eyes
-    const body=mat(0x4a3a2e),dk=mat(0x2c221b),band=mat(0x6e5440),eye=glow(0xffb040);
-    box(g,body,.9,.6,.9,0,.5,.45);box(g,band,.92,.08,.5,0,.72,.45);box(g,dk,.5,.4,.42,0,.45,-.18);
-    head=pivot(g,0,.48,-.38);box(head,body,.5,.42,.36,0,0,-.1);
-    for(const [x,y] of [[-.12,.08],[.12,.08],[-.06,.13],[.06,.13],[-.17,.02],[.17,.02]])box(head,eye,.06,.06,.02,x,y,-.285);
-    box(head,dk,.06,.12,.06,-.08,-.18,-.25);box(head,dk,.06,.12,.06,.08,-.18,-.25);
-    for(let k=0;k<4;k++)for(const sd of [-1,1]){const l=pivot(g,sd*.24,.5,-.32+k*.2);l.rotation.y=sd*(-.5+k*.33);
-      const up=pivot(l,0,0,0);up.rotation.z=sd*.7;box(up,dk,.62,.07,.07,sd*.31,0,0);const lo=pivot(up,sd*.6,0,0);lo.rotation.z=-sd*1.4;box(lo,dk,.55,.06,.06,sd*.27,0,0);legs.push(l)}
-  }else if(type==='boomshroom'){
-    // a walking toadstool that hisses, swells up and bursts
-    const cap=mat(0xc8322a),spot=mat(0xf4ecdc),stalk=mat(0xe8dcc0),gill=mat(0xb8a888),dk=mat(0x3a2a20);
-    for(const x of [-.14,.14]){const l=pivot(g,x,.42,0);box(l,stalk,.18,.42,.2,0,-.21,0);box(l,dk,.2,.08,.24,0,-.4,-.02);legs.push(l)}
-    box(g,stalk,.44,.7,.4,0,.78,0);box(g,mat(0xd8ccae),.46,.08,.42,0,.5,0);
-    box(g,dk,.08,.1,.02,-.1,.92,-.205);box(g,dk,.08,.1,.02,.1,.92,-.205);box(g,dk,.16,.05,.02,0,.76,-.205);
-    head=pivot(g,0,1.18,0);box(head,gill,.86,.08,.86,0,0,0);box(head,cap,.96,.32,.96,0,.2,0);box(head,cap,.7,.2,.7,0,.45,0);
-    for(const [x,y,z,w] of [[.2,.37,-.3,.18],[-.25,.37,.15,.16],[.32,.2,.3,.14],[-.4,.22,-.2,.12],[0,.56,.05,.16],[-.1,.37,-.42,.1]])box(head,spot,w,.04,w,x,y,z);
-  }else if(type==='cinderjelly'){
-    // a floating bell of cooling magma with a glowing core and a skirt of dangling ember tendrils
-    const body=mat(0xc84a1c),top=mat(0xe2702a),crust=mat(0x5a1a0a),eye=glow(0xffe46a),core=glow(0xff9a30),hot=glow(0xff5a1a);
-    box(g,top,1.0,.3,1.0,0,2.12,0);box(g,top,1.6,.32,1.6,0,1.86,0);
-    box(g,body,2.0,.5,2.0,0,1.48,0);box(g,body,2.2,.34,2.2,0,1.08,0);box(g,crust,2.3,.1,2.3,0,.86,0);
-    box(g,core,1.3,.3,1.3,0,.74,0);box(g,hot,.7,.2,.7,0,.58,0);
-    for(const [x,y,z,w] of [[.6,1.8,.5,.34],[-.7,1.32,.7,.3],[.5,1.12,-.95,.24],[-.5,1.95,-.3,.28],[.95,1.3,-.2,.22]])box(g,crust,w,.1,w,x,y,z);
-    box(g,eye,.44,.14,.04,-.46,1.46,-1.01);box(g,eye,.44,.14,.04,.46,1.46,-1.01);
-    head=pivot(g,0,1.18,-1.11);box(head,crust,.62,.12,.04,0,0,0);
-    for(let k=0;k<12;k++){
-      const a=k/12*Math.PI*2,r=k&1?.95:.6,len=.7+((k*7)%5)*.14;
-      const l=pivot(g,Math.cos(a)*r,.8,Math.sin(a)*r);
-      box(l,k%3?crust:body,.09,len,.09,0,-len/2,0);
-      const tip=pivot(l,0,-len,0);box(tip,core,.1,.38,.1,0,-.19,0);
-      arms.push(l);
-    }
-  }else if(type==='flare'){
-    // a brass lantern-spirit: a hollow head on a column of smoke, with ember shards orbiting it
-    const brass=mat(0xc8902c),dk=mat(0x3a2410),smokeM=mat(0x4a3a30),eye=glow(0xfff2b0),sh=glow(0xffb030),sh2=glow(0xff6a1c);
-    head=pivot(g,0,1.22,0);box(head,brass,.5,.5,.5,0,.25,0);box(head,dk,.44,.12,.02,0,.28,-.255);
-    box(head,eye,.12,.07,.03,-.11,.28,-.262);box(head,eye,.12,.07,.03,.11,.28,-.262);
-    for(const [x,z] of [[.17,.17],[-.17,.17],[.17,-.17],[-.17,-.17]])box(head,sh,.09,.16,.09,x,.57,z);
-    box(g,smokeM,.2,.8,.2,0,.8,0);box(g,dk,.12,.4,.12,0,.25,0);
-    for(const [y,c,n] of [[.98,sh,4],[.5,sh2,4]]){const ring=pivot(g,0,y,0);for(let k=0;k<n;k++){const a=k/n*Math.PI*2;box(ring,c,.11,.42,.11,Math.cos(a)*.46,0,Math.sin(a)*.46)}arms.push(ring)}
-  }else if(type==='voidwalker'){
-    // a tall wanderer in a hooded violet robe, one cyan eye glowing inside the hood
-    const robe=mat(0x3a1e52),trim=mat(0x7a52b0),dk=mat(0x0b0710),eye=glow(0x60fff0);
-    box(g,robe,.74,.92,.64,0,.46,0);box(g,trim,.76,.08,.66,0,.06,0);
-    box(g,robe,.6,.82,.5,0,1.32,0);box(g,trim,.08,.82,.02,0,1.32,-.26);box(g,robe,.76,.3,.5,0,1.86,0);
-    for(const x of [-.43,.43]){const a=pivot(g,x,1.96,0);box(a,robe,.18,.96,.18,0,-.48,0);box(a,trim,.2,.08,.2,0,-.92,0);box(a,dk,.12,.16,.12,0,-1.04,0);arms.push(a)}
-    head=pivot(g,0,2.0,0);box(head,robe,.54,.58,.54,0,.3,0);box(head,robe,.32,.22,.32,0,.66,.1);
-    box(head,dk,.38,.38,.03,0,.27,-.26);box(head,eye,.2,.05,.035,0,.33,-.268);
-  }else if(type==='wyrm'){
-    // the Void Wyrm: a long armoured serpent with glowing seams, two fin-wings and a crown of horns
-    const sc=mat(0x2a163e),sc2=mat(0x3a2054),belly=mat(0x5a3a7c),horn=mat(0xd8cfe8),gl=glow(0x46ffe0),gl2=glow(0x2ab8ff),mem=mat(0x4e2f72);
-    head=new THREE.Group();g.add(head);
-    box(head,sc,1.5,1.0,2.0,0,.5,0);box(head,sc2,1.1,.62,1.1,0,.4,-1.45);box(head,gl,.1,.05,1.9,0,1.02,0);
-    box(head,gl,.08,.22,.4,-.76,.66,-.55);box(head,gl,.08,.22,.4,.76,.66,-.55);
-    const jaw=pivot(head,0,.12,-.4);box(jaw,belly,.98,.24,1.5,0,0,-.8);arms.push(jaw);
-    for(const x of [-.5,.5]){const hp=pivot(head,x,1.0,.6);hp.rotation.x=.55;box(hp,horn,.18,.18,1.2,0,0,.6);box(hp,horn,.12,.12,.5,0,0,1.35)}
-    for(const x of [-.32,.32])box(head,horn,.1,.1,.32,x,.24,-2.05);
-    const segs=[];
-    for(let i=0;i<WYRM_SEGS;i++){
-      const s=Math.max(.45,1.4-i*.068),q=new THREE.Group();q.visible=false;g.add(q);
-      box(q,i%2?sc:sc2,s,s,s*1.7,0,0,0);box(q,belly,s*.78,.1,s*1.5,0,-s/2-.02,0);
-      box(q,i%3?gl:gl2,.07,s*.5,s*.8,0,s/2+s*.22,0);
-      if(i===1)for(const sd of [-1,1]){const w=pivot(q,sd*s/2,s*.2,0);box(w,mem,2.8,.06,1.5,sd*1.4,0,.2);box(w,gl2,2.8,.05,.08,sd*1.4,.02,-.52);legs.push(w)}
-      if(i===WYRM_SEGS-1)box(q,gl,.06,1.1,.9,0,.2,.6);
-      segs.push(q);
-    }
-    return{g,mats,legs,arms,head,segs,trail:[]};
-  }else{
-    // zombie: a shambling, grey-green undead in a torn shirt
-    const skin=mat(0x7b9a68),shirt=mat(0x5e3333),pants=mat(0x3c4047),dk=mat(0x2a1e1a);
-    for(const x of [-.13,.13]){const l=pivot(g,x,.75,0);box(l,pants,.24,.75,.24,0,-.375,0);box(l,dk,.25,.14,.26,0,-.69,-.01);legs.push(l)}
-    box(g,shirt,.5,.72,.28,0,1.11,0);box(g,skin,.2,.18,.02,.08,.86,-.145);
-    for(const x of [-.36,.36]){const a=pivot(g,x,1.42,0);box(a,shirt,.2,.3,.2,0,-.12,0);box(a,skin,.19,.42,.19,0,-.48,0);a.rotation.x=-1.45;arms.push(a)}
-    head=pivot(g,0,1.47,0);box(head,skin,.46,.46,.46,0,.23,0);
-    box(head,mat(0x3a0d0d),.1,.06,.02,-.1,.25,-.235);box(head,mat(0x3a0d0d),.1,.06,.02,.1,.25,-.235);
-    box(head,mat(0x4a5e3e),.18,.04,.02,0,.1,-.235);
-  }
-  return{g,mats,legs,arms,head,fleece};
-}
+// what each mob looks like is in creatures.js. Front is -z, feet at y=0.
+const buildMob=type=>Art.mob(type,WYRM_SEGS);
 function lightMob(model,k,hurt){
   for(const m of model.mats){m.color.copy(m.userData.base).multiplyScalar(m.userData.glow?1:k);if(hurt){m.color.g*=.4;m.color.b*=.4;m.color.r=Math.min(1,m.color.r*1.3+.15)}}
 }
@@ -3730,11 +3636,25 @@ function animMob(model,type,sp,dt,state){
   if(type==='chicken'&&model.arms.length){const f=state.flap?Math.sin(clock*30)*.6:0;model.arms[0].rotation.z=f;model.arms[1].rotation.z=-f}
   if(type==='cinderjelly'){model.arms.forEach((a,i)=>{a.rotation.x=Math.sin(clock*1.6+i*.9)*.28;a.rotation.z=Math.cos(clock*1.3+i*1.3)*.28;const t=a.children[1];if(t)t.rotation.x=Math.sin(clock*2.2+i)*.5});if(model.head)model.head.scale.y=1+(state.mouth>0?state.mouth*10:0);model.g.position.y+=Math.sin(clock*1.2)*.15}
   if(type==='flare'){if(model.arms[0])model.arms[0].rotation.y=clock*2.4;if(model.arms[1])model.arms[1].rotation.y=-clock*3.1;model.head.position.y=1.22+Math.sin(clock*3)*.06}
-  if(type==='skeleton'&&model.arms.length){model.arms[0].rotation.x=state.draw>0?-1.45:-.2+Math.sin(state.phase)*.3;model.arms[1].rotation.x=state.draw>0?-1.4:-Math.sin(state.phase)*.3;model.arms[1].rotation.y=state.draw>0?.4:0}
+  if(type==='skeleton'&&model.arms.length){model.arms[0].rotation.x=state.draw>0?-1.45:-.2+Math.sin(state.phase)*.3;model.arms[1].rotation.x=state.draw>0?-1.4:-Math.sin(state.phase)*.3;model.arms[1].rotation.y=state.draw>0?.4:0;model.nock.visible=state.draw>0}
   if(type==='boomshroom'){const f=state.fuse||0,s=1+f*.22+(f>0?Math.sin(clock*30)*.03:0);model.head.scale.set(s,s,s);model.g.scale.set(1+f*.12,1,1+f*.12)}
   if(type==='voidwalker'){const s=Math.min(sp/2,1)*.5*Math.sin(state.phase*.7);model.arms[0].rotation.x=s+(state.atk?-.9:0);model.arms[1].rotation.x=-s+(state.atk?-.9:0)}
-  if(type==='wyrm'){for(const w of model.legs)w.rotation.z=Math.sin(clock*2.6)*.55*(w.position.x<0?-1:1);if(model.arms[0])model.arms[0].rotation.x=state.mouth>0?.5:.08}
+  if(type==='wyrm'){for(const w of model.legs){const d=w.position.x<0?-1:1;w.rotation.z=Math.sin(clock*2.6)*.55*d;w.userData.tip.rotation.z=Math.sin(clock*2.6-.9)*.5*d}if(model.arms[0])model.arms[0].rotation.x=state.mouth>0?-.55:-.06+Math.sin(clock*1.7)*.05}
   if(type==='zombie'&&model.arms.length){model.arms[0].rotation.x=-1.45+Math.sin(state.phase*.5)*.08+(state.atk?.25:0);model.arms[1].rotation.x=-1.45-Math.sin(state.phase*.5)*.08+(state.atk?.25:0)}
+  idleMob(model,type,sp,dt,state);
+}
+// small signs of life, for looks only: eyes blink, tails swish, and a farm animal standing still looks about and grazes
+function idleMob(model,type,sp,dt,state){
+  const t=clock+model.seed,h=model.head;
+  if(model.lids)model.lids.visible=state.dead||t%4.7<.14;
+  if(model.tail){model.tail.rotation.y=Math.sin(t*2.2)*.35;model.tail.rotation.z=Math.sin(t*1.7)*.15}
+  if(type==='zombie'||type==='skeleton'){h.rotation.z=Math.sin(t*1.1)*.07;h.rotation.y=Math.sin(t*.6)*.18;return}
+  if(type!=='pig'&&type!=='cow'&&type!=='sheep'&&type!=='chicken')return;
+  h.scale.setScalar(state.baby===true||state.baby>0?1.35:1);
+  // a new pose every few seconds, eased into
+  const n=Math.floor(t/3.1),r=hash3(n,Math.floor(model.seed*7),5)%100,still=sp<.25&&!state.dead;
+  let up=0,turn=0;if(still){if(r<40)up=type==='chicken'?-.55+Math.max(0,Math.sin(t*9))*-.5:-.62;else turn=(r-70)/30*.6}
+  const k=Math.min(1,dt*(type==='chicken'?9:3.5));h.rotation.x+=(up-h.rotation.x)*k;h.rotation.y+=(turn-h.rotation.y)*k;
 }
 
 const mobs=[];let mobSeq=0;
@@ -4587,38 +4507,8 @@ const spooky=()=>AJ.mode==='spooky';
 const ajPhase=()=>!spooky()?0:AJ.days>=3?2:AJ.days>=2?1:0;
 const isNight=()=>{const t=dayTime*24000;return t>12800&&t<23200};
 
-// ---- model: a slate-and-brass drone with a light bar for a face ----
-function ajBuild(){
-  const g=new THREE.Group(),mats=[];
-  const mat=(c,lit)=>{const m=new THREE.MeshBasicMaterial({color:c});m.userData.base=new THREE.Color(c);m.userData.lit=!!lit;mats.push(m);return m};
-  const box=(p,w,h,d,m,x,y,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);p.add(b);return b};
-  const body=mat(0x2c3542),trim=mat(0xc9a24a),dark=mat(0x12161c);
-  const face=mat(0x4fe3d2,true),tip=mat(0xff9a2e,true),jet=mat(0x2fb8ac,true);
-  box(g,.42,.26,.38,body,0,0,0);
-  box(g,.3,.06,.26,body,0,.15,.02);                                  // a raised top
-  box(g,.44,.03,.02,trim,0,.13,-.2);box(g,.44,.03,.02,trim,0,-.11,-.2); // brass frame round the face
-  box(g,.03,.24,.02,trim,-.21,.01,-.2);box(g,.03,.24,.02,trim,.21,.01,-.2);
-  box(g,.38,.14,.01,dark,0,.01,-.196);
-  const bar=box(g,.3,.045,.01,face,0,.01,-.204);
-  box(g,.02,.16,.02,trim,.11,.25,.06);box(g,.05,.05,.05,tip,.11,.34,.06);   // antenna
-  for(const s2 of [-1,1]){const fin=box(g,.04,.12,.26,trim,s2*.24,-.02,.05);fin.rotation.z=s2*.35}
-  box(g,.14,.04,.14,dark,0,-.15,0);box(g,.1,.02,.1,jet,0,-.175,0);     // thruster glow underneath
-  g.userData={mats,bar,face,tip};
-  return g;
-}
-// later on, at night: a tall shape in the dark with his light bar for a head
-function ajShadow(){
-  const g=new THREE.Group(),dk=new THREE.MeshBasicMaterial({color:0x07080b}),mats=[dk];
-  const box=(w,h,d,m,x,y,z,rz)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);if(rz)b.rotation.z=rz;g.add(b);return b};
-  box(.12,1.5,.12,dk,-.12,.75,0);box(.12,1.5,.12,dk,.12,.75,0);
-  box(.42,1.05,.2,dk,0,2.0,0);
-  const armL=box(.1,1.6,.1,dk,-.3,1.7,0,.12),armR=box(.1,1.6,.1,dk,.3,1.7,0,-.12);
-  box(.44,.3,.4,dk,0,2.72,0);
-  const eye=new THREE.MeshBasicMaterial({color:0xff3b3b});
-  box(.4,.07,.02,eye,0,2.74,-.21);
-  g.userData={armL,armR,eye};
-  return g;
-}
+// ---- model: a slate-and-brass drone with a light bar for a face, and the tall shape it becomes (creatures.js) ----
+const ajBuild=()=>Art.drone(),ajShadow=()=>Art.watcher();
 function ajShow(on){
   if(on&&!AJ.g){AJ.g=ajBuild();scene.add(AJ.g)}
   if(!on&&AJ.g){scene.remove(AJ.g);AJ.g=null}
@@ -5194,19 +5084,11 @@ function bedBoom(h){
 // ---------------------------------------------------------------------
 //  Things that fly: fireballs, embers, the Wyrm's bolts and thrown pearls
 // ---------------------------------------------------------------------
-const SHOT={fireball:{size:.6,col:0xff7a20,grav:0,life:9,spd:11},ember:{size:.3,col:0xffd040,grav:0,life:4,spd:15},bolt:{size:.7,col:0xb466ff,grav:0,life:7,spd:15},pearl:{size:.24,col:0x2cc4b0,grav:18,life:8,spd:22},arrow:{size:.12,col:0x8a6a40,grav:20,life:60,spd:52},egg:{size:.16,col:0xf0e6cc,grav:20,life:8,spd:22}};
-function arrowMesh(){
-  const g=new THREE.Group(),m=c=>new THREE.MeshBasicMaterial({color:c});
-  const sh=new THREE.Mesh(sbox(.05,.05,.62),m(0x8a6a40));g.add(sh);
-  const hd=new THREE.Mesh(sbox(.09,.09,.12),m(0x707078));hd.position.z=.33;g.add(hd);
-  const f1=new THREE.Mesh(sbox(.16,.02,.12),m(0xeeeeee));f1.position.z=-.26;g.add(f1);
-  const f2=new THREE.Mesh(sbox(.02,.16,.12),m(0xeeeeee));f2.position.z=-.26;g.add(f2);
-  g.userData.mats=[sh.material,hd.material,f1.material,f2.material];return g;
-}
+const SHOT={fireball:{size:.6,grav:0,life:9,spd:11},ember:{size:.3,grav:0,life:4,spd:15},bolt:{size:.7,grav:0,life:7,spd:15},pearl:{size:.24,grav:18,life:8,spd:22},arrow:{size:.12,grav:20,life:60,spd:52},egg:{size:.16,grav:20,life:8,spd:22}};
 const shots=[];
 function shoot(kind,x,y,z,vx,vy,vz,o){
   o=o||{};const S=SHOT[kind];
-  const mesh=kind==='arrow'?arrowMesh():new THREE.Mesh(sbox(S.size,S.size,S.size),new THREE.MeshBasicMaterial({color:S.col}));
+  const mesh=kind==='arrow'?Art.arrow():Art.shot(kind);
   mesh.position.set(x,y,z);scene.add(mesh);
   const s={kind,S,x,y,z,vx,vy,vz,t:0,mesh,remote:!!o.remote,deflected:false,by:o.by||null,dmg:o.dmg||(kind==='arrow'?3:0),cause:o.cause||'arrow'};shots.push(s);
   if(!s.remote&&kind!=='pearl'&&onlineDims())setTimeout(()=>Net.fx({type:'shot',to:'*',k:kind,x:r2(x),y:r2(y),z:r2(z),vx:r2(vx),vy:r2(vy),vz:r2(vz),d:Math.round(s.dmg),c:s.by==='me'?'p:'+(myName||'Miner'):s.cause}),0);
@@ -5390,13 +5272,7 @@ function useSpecial(held,target){
 // ---------------------------------------------------------------------
 const crystalMeshes=new Map();
 let beamLine=null;
-function crystalMesh(){
-  const g=new THREE.Group();
-  const core=new THREE.Mesh(cubeGeo(CRYSTAL),new THREE.MeshBasicMaterial({map:TEX,vertexColors:true}));core.scale.setScalar(.55);g.add(core);
-  const cage=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.9,.9,.9)),new THREE.LineBasicMaterial({color:0xf0b8ff}));g.add(cage);
-  const cage2=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.15,1.15,1.15)),new THREE.LineBasicMaterial({color:0xb070ff,transparent:true,opacity:.7}));g.add(cage2);
-  g.userData={core,cage,cage2};scene.add(g);return g;
-}
+function crystalMesh(){const g=Art.crystal();scene.add(g);return g}
 function nearestCrystal(x,y,z,r){let b=null,bd=r*r;for(const p of CSET.values()){const d=(p[0]+.5-x)**2+(p[1]+.5-y)**2+(p[2]+.5-z)**2;if(d<bd){bd=d;b=p}}return b}
 function updateCrystals(dt){
   for(const [k,g] of crystalMeshes)if(!CSET.has(k)){scene.remove(g);crystalMeshes.delete(k)}
@@ -5630,7 +5506,7 @@ const ORB_SIZES=[2477,1237,617,307,149,73,37,17,7,3,1];
 function dropXP(x,y,z,n){
   n=Math.floor(n);let k=0;
   while(n>0&&k<40){const v=ORB_SIZES.find(s=>s<=n);n-=v;k++;
-    const m=new THREE.Mesh(sbox(1,1,1),new THREE.MeshBasicMaterial({color:0xb6ff3a}));const sz=v>=17?.3:v>=7?.24:v>=3?.18:.14;m.scale.setScalar(sz);scene.add(m);
+    const m=Art.orb(),sz=v>=17?.3:v>=7?.24:v>=3?.18:.14;m.scale.setScalar(sz);scene.add(m);
     orbs.push({x:x+(Math.random()-.5)*.6,y:y+.3,z:z+(Math.random()-.5)*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*2,vz:(Math.random()-.5)*3,v,mesh:m,age:0,ph:Math.random()*6})}
 }
 function clearOrbs(){while(orbs.length)scene.remove(orbs.pop().mesh)}
@@ -6148,24 +6024,10 @@ function nameTag(text,color){
   const t=new THREE.CanvasTexture(cv);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.scale.set(1.7,.425,1);return s;
 }
 function makeAvatar(colIdx,name,self){
-  const color=COLORS[colIdx%COLORS.length],mats=[];
-  const mat=c=>{const m=new THREE.MeshBasicMaterial({color:c,vertexColors:true});m.userData.base=new THREE.Color(c);mats.push(m);return m};
-  const box=(w,h,d,m,x,y,z)=>{const b=new THREE.Mesh(sbox(w,h,d),m);b.position.set(x,y,z);return b};
-  const cMain=mat(color),cDark=mat(new THREE.Color(color).multiplyScalar(.5).getStyle()),skin=mat('#d6b48c'),boots=mat('#3a2d22'),eye=mat('#1d1d22'),lamp=mat('#ffe08a');
-  const g=new THREE.Group();
-  const leg=x=>{const p=new THREE.Group();p.position.set(x,.75,0);p.add(box(.24,.75,.24,cDark,0,-.375,0));p.add(box(.25,.16,.27,boots,0,-.68,-.01));g.add(p);return p};
-  const legL=leg(-.13),legR=leg(.13);
-  g.add(box(.5,.72,.28,cMain,0,1.11,0));
-  const arm=x=>{const p=new THREE.Group();p.position.set(x,1.42,0);p.add(box(.2,.7,.2,cMain,0,-.3,0));p.add(box(.19,.14,.19,skin,0,-.63,0));g.add(p);return p};
-  const armL=arm(-.36),armR=arm(.36);
-  const head=new THREE.Group();head.position.set(0,1.47,0);g.add(head);
-  head.add(box(.46,.46,.46,skin,0,.23,0));
-  head.add(box(.07,.07,.02,eye,-.1,.24,-.235));head.add(box(.07,.07,.02,eye,.1,.24,-.235));
-  head.add(box(.52,.17,.52,cMain,0,.43,0));head.add(box(.56,.04,.56,cDark,0,.35,0));
-  head.add(box(.13,.1,.05,lamp,0,.43,-.28));
-  let tag=null;if(!self){tag=nameTag(name,color);tag.position.y=2.2;g.add(tag)}
-  scene.add(g);
-  return{g,legL,legR,armL,armR,head,tag,mats,held:-1,heldMesh:null,phase:0,swing:0};
+  const color=COLORS[colIdx%COLORS.length],a=Art.miner(color,name);
+  let tag=null;if(!self){tag=nameTag(name,color);tag.position.y=2.3;a.g.add(tag)}
+  scene.add(a.g);
+  return Object.assign(a,{tag,held:-1,heldMesh:null,phase:0,swing:0,seed:hashStr(name||'Miner')%97});
 }
 function onPlayerNode(uid,v){
   if(!v||typeof v.x!=='number'||typeof v.y!=='number'||typeof v.z!=='number')return;
@@ -6190,9 +6052,60 @@ function poseAvatar(av,x,y,z,yaw,pitch,sp,dt,heldId,sneak){
   av.swing=Math.max(0,av.swing-dt);
   av.armR.rotation.x=-sw+(av.swing>0?-1.3*Math.sin((.3-av.swing)/.3*Math.PI):0)-(heldId?.35:0);
   if(av.held!==heldId){av.held=heldId;if(av.heldMesh){av.armR.remove(av.heldMesh);av.heldMesh=null}
-    if(heldId){av.heldMesh=itemMesh(heldId,.22);av.heldMesh.position.set(0,-.68,-.12);if(!isCube(heldId))av.heldMesh.rotation.set(0,Math.PI/2,0);av.armR.add(av.heldMesh)}}
-  const k=lightAt(x,y+1.5,z);for(const m of av.mats)m.color.copy(m.userData.base).multiplyScalar(k);
+    if(heldId){
+      // blocks sit on the glove; tools are held by the end of the handle and point forward
+      const cube=isCube(heldId),tool=!!toolOf(heldId),m=av.heldMesh=itemMesh(heldId,cube?.3:tool?.64:.36);
+      if(cube){m.position.set(0,-.74,-.22);m.rotation.set(0,.75,0)}else{const s=m.scale.x*(tool?.3:.22);m.position.set(0,-.64+s,-.04-s);m.rotation.set(0,Math.PI/2,0)}
+      av.armR.add(m)}}
+  const k=lightAt(x,y+1.5,z);for(const m of av.mats)m.color.copy(m.userData.base).multiplyScalar(m.userData.glow?1:k);
+  av.lids.visible=(clock+av.seed)%4.1<.13;
   if(av.heldMesh)av.heldMesh.material.color.setScalar(k);
+}
+// Shadows: a round dark patch on the ground under every creature, player and dropped item, in pixels as big as the blocks'
+// own. One mesh holds them all. A patch is cut at the edges of blocks, so it never hangs over a drop, and it fades as the
+// owner leaves the ground.
+const SHADE_MAX=360;
+const shade=(()=>{
+  const g=new THREE.BufferGeometry(),at=(n,k)=>{const a=new THREE.BufferAttribute(new Float32Array(SHADE_MAX*4*k),k);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(n,a);return a};
+  const P=at('position',3),L=at('aCell',4),A=at('aDark',2),I=new Uint16Array(SHADE_MAX*6);
+  for(let i=0;i<SHADE_MAX;i++)I.set([0,1,2,0,2,3].map(q=>q+i*4),i*6);
+  g.setIndex(new THREE.BufferAttribute(I,1));g.setDrawRange(0,0);
+  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,
+    vertexShader:'attribute vec4 aCell;attribute vec2 aDark;varying vec4 vC;varying vec2 vD;void main(){vC=aCell;vD=aDark;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec4 vC;varying vec2 vD;void main(){float d=length((floor(vC.xy*16.)+.5)/16.-vC.zw)/vD.x;float a=d<.6?1.:d<.8?.7:d<1.?.35:0.;if(a==0.)discard;gl_FragColor=vec4(0.,0.,0.,a*vD.y);}'}));
+  m.frustumCulled=false;m.renderOrder=1;m.visible=false;scene.add(m);
+  return {m,g,P,L,A,n:0};
+})();
+// the part of a patch that falls on one flat top: x0..x1, z0..z1 inside block X,Z at height y
+function shadePart(X,Z,x0,z0,x1,z1,y,x,z,r,dark){
+  if(shade.n>=SHADE_MAX)return;
+  const cx=x-X,cz=z-Z;x0=Math.max(x0,cx-r);x1=Math.min(x1,cx+r);z0=Math.max(z0,cz-r);z1=Math.min(z1,cz+r);if(x0>=x1||z0>=z1)return;
+  const o=shade.m.position,i=shade.n++*4;
+  for(let k=0;k<4;k++){const u=k===2||k===3?x1:x0,v=k===1||k===2?z1:z0;shade.P.setXYZ(i+k,X+u-o.x,y+.004-o.y,Z+v-o.z);shade.L.setXYZW(i+k,u,v,cx,cz);shade.A.setXY(i+k,r,dark)}
+}
+function castShade(x,y,z,r){
+  const dx=x-camera.position.x,dz=z-camera.position.z,d=Math.hypot(dx,dz),far=Math.min(28,UNI.uFar.value*.6);
+  if(d>far||(d>3&&dx*-Math.sin(camera.rotation.y)-dz*Math.cos(camera.rotation.y)<-2&&camMode===0))return;
+  const dark=(.2+.26*lightAt(x,y+.3,z))*Math.min(1,(far-d)/6);
+  for(let X=Math.floor(x-r);X<=Math.floor(x+r);X++)for(let Z=Math.floor(z-r);Z<=Math.floor(z+r);Z++)
+    for(let Y=Math.floor(y+.3),low=Math.floor(y)-5;Y>=low;Y--){
+      const id=world.get(X,Y,Z);if(id<0)break;if(!id)continue;
+      if(SOLID[id]){if(Y+1<=y+.35)shadePart(X,Z,0,0,1,1,Y+1,x,z,r,dark*Math.max(0,1-(y-Y-1)/5));break}
+      const bs=collBoxes(id);if(!bs)continue;
+      for(const b of bs)if(Y+b[4]<=y+.35)shadePart(X,Z,b[0],b[2],b[3],b[5],Y+b[4],x,z,r,dark*Math.max(0,1-(y-Y-b[4])/5));
+      break;
+    }
+}
+function updateShades(){
+  shade.n=0;shade.m.position.set(Math.floor(camera.position.x),Math.floor(camera.position.y),Math.floor(camera.position.z));
+  const body=(m,type,w,baby)=>{if(type!=='wyrm'&&m.visible)castShade(m.position.x,m.position.y,m.position.z,(w*.6+.2)*(baby?.55:1))};
+  for(const m of mobs)if(!m.dead)body(m.model.g,m.type,m.w,m.baby);
+  for(const m of rmobs.values())if(!m.dead)body(m.model.g,m.type,m.w,m.baby);
+  for(const o of others.values())if(o.av.visible&&!o.sl)castShade(o.av.position.x,o.av.position.y,o.av.position.z,.54);
+  if(camMode>0&&selfAv&&selfAv.g.visible)castShade(RP.x,RP.y,RP.z,.54);
+  for(const d of drops)castShade(d.x,d.y+.05,d.z,.19);
+  shade.m.visible=shade.n>0;shade.g.setDrawRange(0,shade.n*6);
+  if(shade.n)for(const a of [shade.P,shade.L,shade.A]){a.updateRange.count=shade.n*4*a.itemSize;a.needsUpdate=true}
 }
 let frozenUntil=0;
 // Other players (and the mobs they run) are drawn a moment in the past; how far back adapts to how late each
@@ -6718,6 +6631,7 @@ function findSpawn(gen,random){
   return{x:.5,z:.5};
 }
 function enterLoading(title){
+  setTimeout(()=>Art.warm(WYRM_SEGS),60);      // while the loading screen is up
   state='loading';hideAll();$('loading').hidden=false;$('loadSub').textContent=title;$('loadTitle').textContent='Building terrain';$('loadBar').style.width='0%';$('loadMsg').textContent='';
   $('hud').hidden=true;lockPointer();
 }
@@ -7132,6 +7046,8 @@ function drawDebug(dt){
 function resize(){
   const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;
   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();vmCam.aspect=w/h;vmCam.updateProjectionMatrix();
+  // on a tall screen the hand is smaller and further in, above the buttons, or you would never see it
+  if(w/h<1){vmFit.scale.setScalar(.4);vmFit.position.set(.31*w/h-.212,.026,-.36)}else{vmFit.scale.setScalar(1);vmFit.position.set(0,0,0)}
 }
 addEventListener('resize',resize);
 const _d=new THREE.Vector3();
@@ -7207,9 +7123,8 @@ function frame(t){
       const sw=swingT>0?Math.sin((.25-swingT)/.25*Math.PI):0;
       if(swingT>0&&swingT+dt>=.25)swingCount++;
       const eat=pl.eatT>0?Math.min(1,pl.eatT*5):0;
-      vmHolder.position.set(Math.sin(pl.bob*Math.PI*.5)*.025-eat*.32,-Math.abs(bob)*.6-sw*.12+eat*(.18+Math.sin(clock*24)*.025),eat*.2);
-      vmHolder.rotation.set(-sw*.9,sw*.3+eat*.6,0);
-      if(drawT>0){const k=Math.min(1,drawT);vmHolder.position.x-=.18*k;vmHolder.position.z+=.12*k;vmHolder.rotation.z=-.5*k;vmHolder.rotation.y+=.5*k}
+      vmDip=Math.max(0,vmDip-dt);
+      poseHand([Math.sin(pl.bob*Math.PI*.5)*.025,-Math.abs(bob)*.6],sw,eat,drawT>0?Math.min(1,drawT):0,vmDip/.18);
       lightViewModel(lightAt(pl.x,eyeY(),pl.z));
       if(state==='inv')refreshInv();
       if(state==='play'||state==='chat'){saveT-=dt;if(saveT<=0){saveT=15;if(dirtySave||session.kind==='local')saveGame()}}
@@ -7222,6 +7137,7 @@ function frame(t){
     if(uiDirty&&state!=='menu'){uiDirty=false;drawHUD()}
     UTIME.value=(performance.now()/1000)%3600;
     updateSky(dayTime,under);
+    if(state!=='menu'&&state!=='loading'&&world)updateShades();else shade.m.visible=false;
     renderer.render(scene,camera);
     if(camMode===0&&!hideHud&&(state==='play'||state==='inv'||state==='pause'||state==='chat')){renderer.autoClear=false;renderer.clearDepth();renderer.render(vmScene,vmCam);renderer.autoClear=true}
   }catch(err){console.error(err)}

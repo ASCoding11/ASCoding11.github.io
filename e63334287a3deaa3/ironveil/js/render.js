@@ -7,11 +7,11 @@
   'use strict';
   const MO = window.MO, R = MO.R = {};
   const QUALITY = {
-    low:    { name: 'low',    scale: 0.75, msaa: 0, shadow: 1024, tex: 512,  planar: 0,   ao: false, rain: 0.5, bloom: 4, shadowEvery: 3, figShadow: 24, aniso: [4, 2] },
-    medium: { name: 'medium', scale: 0.9,  msaa: 2, shadow: 2048, tex: 512,  planar: 0.5, ao: true,  rain: 0.8, bloom: 5, shadowEvery: 2, figShadow: 36, aniso: [8, 8] },
-    high:   { name: 'high',   scale: 1,    msaa: 4, shadow: 2048, tex: 1024, planar: 0.6, ao: true,  rain: 1,   bloom: 5, shadowEvery: 2, figShadow: 50, aniso: [8, 8] }
+    low:    { name: 'low',    scale: 0.75, msaa: 0, shadow: 1024, tex: 512,  planar: 0,   ao: false, rain: 0.5, bloom: 4, shadowEvery: 3, figShadow: 24, figThin: 25, aniso: [4, 2] },
+    medium: { name: 'medium', scale: 0.9,  msaa: 2, shadow: 2048, tex: 512,  planar: 0.5, ao: true,  rain: 0.8, bloom: 5, shadowEvery: 2, figShadow: 36, figFine: 9, figThin: 36, aniso: [8, 8] },
+    high:   { name: 'high',   scale: 1,    msaa: 4, shadow: 2048, tex: 1024, planar: 0.6, ao: true,  rain: 1,   bloom: 5, shadowEvery: 2, figShadow: 50, figFine: 14, figThin: 50, aniso: [8, 8] }
     // aniso: how sharp a texture stays when seen at a slant, for the colour and for the rest (relief, roughness); the ground is most of the picture and all of it is at a slant, so this is real work for a slow card
-    // shadowEvery: the shadow map (the whole map plus every figure that casts) is redrawn every so many frames; figShadow: how far from you a figure still casts one (metres)
+    // shadowEvery: the shadow map (the whole map plus every figure that casts) is redrawn every so many frames; figShadow: how far from you a figure still casts one (metres); figFine: nearer than this a figure is drawn in full, further off in the plain shapes Low uses throughout (enemy.js); figThin: further than this, those with the corners a pixel couldn't show merged (MO.body.thin)
   };
   function pickQuality(gl) {
     const want = MO.params.get('q') || MO.settings.quality;

@@ -69,6 +69,11 @@
     W.world = new THREE.Group(); W.scene.add(W.world);
     IW.weather.init();
     addEventListener('resize', W.resize); W.resize();
+    // the graphics card can be reset under a running page (a driver update, a laptop waking): three.js puts back everything it holds a
+    // copy of, but the sky, its reflections and the pictures of far trees were painted on the card and have to be painted again
+    let gone = 0;
+    canvas.addEventListener('webglcontextlost', () => { IW.emit('gfxlost'); clearTimeout(gone); gone = setTimeout(() => IW.err(IW.t('The graphics stopped. Your progress is saved: reload the page to carry on.')), 5000); });
+    canvas.addEventListener('webglcontextrestored', () => { clearTimeout(gone); const e = IW.$('err'); e.hidden = true; e.textContent = ''; IW.sky.rebake(); IW.terrain.repaint(); });
   };
   /* The haze, the cloud and the clouds' shadows go into three's own materials through its shader chunks, once, before
      anything is compiled: every material with fog on fades into the baked sky by distance and height (W.GLSL.atmo),

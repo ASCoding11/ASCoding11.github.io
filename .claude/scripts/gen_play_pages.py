@@ -6,14 +6,18 @@ play/img/<slug>.jpg (a copy of the game's 560 x 350 phone thumbnail, so the publ
 folder). Each game's Play button goes to its typed address, /<slug> (see 404.html), which opens the game on the
 home page. Rerun after editing games.json:  python3 .claude/scripts/gen_play_pages.py
 Then make sure every /play/ address is in sitemap.xml and _routes.json (the script prints the list).
+
+The hub's search box and tabs are play/find.js. Each card carries what the search needs: data-also (the game's other
+names: today's Back Room name and its old ones) and data-words (its search words and how it's played), both read from
+the lists in the Back Room's gamesearch.js, so rerun this after changing those too.
 """
-import html, json, os, shutil
+import html, json, os, re, shutil
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PLAY = os.path.join(ROOT, 'play')
 BR = os.path.join(ROOT, 'e63334287a3deaa3')
 GH = 'https://ascoding11.github.io'
-CATS = ['Action', 'Racing', 'Obby', 'Sports', 'Party', 'Strategy', 'Puzzle', 'Word', 'Arcade', 'Horror', 'Chill']
+CATS = ['Shooter', 'Racing', 'Obby', 'Party', 'Puzzle', 'Sports', 'Fighting', 'Arcade', 'Horror']   # the Back Room's game types
 
 e = lambda s: html.escape(s, quote=True)
 
@@ -68,13 +72,61 @@ HEAD = '''<!doctype html>
   </div>
 '''
 
-FOOT = '''  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
+FOOT = '''  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/outreach/">Outreach</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
 </div>
 <script src="/analytics/tracker.js" data-site="play" defer></script>
 <script src="/account/account.js" defer></script>
 </body>
 </html>
 '''
+
+
+# The hub's search box and tabs (play/find.js), only on the hub
+FIND_CSS = '''.pg-find{margin:34px 0 0}
+.pg-box{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 8px 0 15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .15s,box-shadow .15s}
+.pg-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.pg-box svg{flex:none;color:var(--ink-2)}
+.pg-box input{flex:1;min-width:0;padding:13px 0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:17px}
+.pg-box input::placeholder{color:var(--ink-2)}
+.pg-box input::-webkit-search-cancel-button{display:none}
+.pg-x{flex:none;width:38px;height:38px;border:0;border-radius:10px;background:none;color:var(--ink-2);font-size:22px;line-height:1;cursor:pointer}
+.pg-x:hover{color:var(--ink)}
+.pg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pg-tab{flex:none;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink-2);font:600 15px/1 var(--body,inherit);white-space:nowrap;cursor:pointer}
+.pg-tab:hover{color:var(--ink);border-color:var(--ink-3)}
+.pg-tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.pg-tab small{margin-left:7px;font:500 12px/1 var(--mono);opacity:.75}
+.pg-msg{margin:18px 0 0;color:var(--ink-2);font-size:16px}
+.pg-find :focus-visible:not(input){outline:2px solid var(--accent);outline-offset:2px}
+.pg-find [hidden],.pg-off{display:none!important}
+@media (max-width:640px){.pg-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}.pg-tabs::-webkit-scrollbar{display:none}}
+'''
+
+
+# The search words of each game, from the lists at the top of the Back Room's gamesearch.js and the phone page's names.
+def search_words():
+    src = open(os.path.join(BR, 'gamesearch.js')).read()
+    phone = open(os.path.join(BR, 'm', 'index.html')).read()
+
+    def block(name):
+        m = re.search(r'var ' + name + r' = \{\n(.*?)\n  \};', src, re.S)
+        return m.group(1)
+
+    pairs = lambda name: dict(re.findall(r"'([a-z0-9-]+)': '([^']*)'", block(name)))
+    old = {k: re.findall(r"'([^']+)'", v) for k, v in re.findall(r"'([a-z0-9-]+)': \[([^\]]*)\]", block('OLD_NAMES'))}
+    how = dict(re.findall(r"(\w): '([^']*)'", re.search(r'var HOW_WORDS = \{(.*?)\};', src).group(1)))
+    now = dict((f, n.replace("\\'", "'")) for f, n in re.findall(r"^\s*\['([a-z0-9-]+)','((?:[^'\\]|\\.)*)'", phone, re.M))
+    keys, plays = pairs('KEYWORDS'), pairs('HOW')
+    return {f: {'also': [n for n in [now.get(f)] + old.get(f, []) if n],
+                # (this page is public and indexed: no other company's game name on it, so gamesearch.js's LIKE isn't read)
+                'words': ' '.join([keys.get(f, '')] + [how.get(c, '') for c in plays.get(f, '')]).strip()}
+            for f in set(keys) | set(old) | set(now)}
+
+
+def hub_card(g, find):
+    w = find.get(g['folder'], {'also': [], 'words': ''})
+    also = '|'.join(n for n in w['also'] if n != g['name'])
+    return card(g).replace('<a class="pg-card"', f'<a class="pg-card" data-also="{e(also)}" data-words="{e(w["words"])}"', 1)
 
 
 def card(g):
@@ -84,6 +136,8 @@ def card(g):
 
 def main():
     games = json.load(open(os.path.join(PLAY, 'games.json')))
+    odd = [g['slug'] for g in games if g['cat'] not in CATS]
+    assert not odd, f'no such type in CATS: {odd}'
     os.makedirs(os.path.join(PLAY, 'img'), exist_ok=True)
     for g in games:
         shutil.copyfile(os.path.join(BR, 'm', 'thumbs', g['folder'] + '.jpg'), os.path.join(PLAY, 'img', g['slug'] + '.jpg'))
@@ -93,6 +147,7 @@ def main():
             'horror games. Play solo or online with friends, on a computer or a phone, with nothing to install.')
     out = HEAD.format(title='Free Browser Games by ASCoding', desc=e(desc), url=GH + '/play/',
                       img=f'{GH}/play/img/{games[0]["slug"]}.jpg', cur=' aria-current="page"')
+    out = out.replace('</style>', FIND_CSS + '</style>', 1)
     out += '''  <header>
     <p class="kicker">Free to play</p>
     <h1>Games</h1>
@@ -105,13 +160,15 @@ def main():
     Pick a game below to read how it plays, see its controls and tips, and start playing.</p>
   </section>
 '''
+    find = search_words()
+    out += '  <div class="pg-find" id="find"></div>\n'   # find.js fills it
     for c in CATS:
         gs = [g for g in games if g['cat'] == c]
         if not gs:
             continue
         out += f'  <h2 class="pg-cat" id="{c.lower()}">{e(c)} games</h2>\n  <div class="pg-grid">\n'
-        out += ''.join(card(g) for g in gs) + '  </div>\n'
-    out += FOOT
+        out += ''.join(hub_card(g, find) for g in gs) + '  </div>\n'
+    out += FOOT.replace('<script src="/analytics/', '<script src="/gamefind.js?v=20261223b" defer></script>\n<script src="/play/find.js?v=20261223a" defer></script>\n<script src="/analytics/', 1)
     open(os.path.join(PLAY, 'index.html'), 'w').write(out)
 
     # One page per game

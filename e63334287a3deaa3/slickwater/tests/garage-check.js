@@ -26,13 +26,14 @@ const stored = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('slickwat
         }
         return { gos, done }; }, [id]);
       if (ok(!!q.done && q.done.replay === true, id + ': played again to the end, on go ' + q.gos)) {
-        const full = id === 'borrowed-time' ? 400 : 250; ok(q.paid === q.done.reward && q.done.reward - q.done.bonus === full / 2, id + ': the second time pays half, $' + (q.done.reward - q.done.bonus) + ' and $' + q.done.bonus + ' bonus');
+        const full = id === 'borrowed-time' ? 400 : 250, cold = +((/^Cold lunches: (\d) of 3/.exec(q.done.note || '') || [])[1] || 0);      // the driver is late with a lunch in about two goes in five: that third then pays half (mission-check.js), to the dollar
+        ok(q.paid === q.done.reward && q.done.reward - q.done.bonus === Math.round(full / 2 * (1 - cold / 6)), id + ': the second time pays half, $' + (q.done.reward - q.done.bonus) + ' and $' + q.done.bonus + ' bonus');
         ok(q.saved.best === 1 && q.done.best === false, id + ': a slower time does not replace the best one'); console.log('     ' + id + ' took ' + Math.floor(q.done.time / 60) + ':' + ('0' + Math.round(q.done.time % 60)).slice(-2)); }
     }
     await o.ctx.close();
   }
   { // ---- the garage, by walking and clicking
-    const o = await open({ browser: b, w: 1000, h: 620, save: { v: 1, settings: {}, missions: { 'borrowed-time': { done: true, best: 90 } }, cash: 700 } }), p = o.p;
+    const o = await open({ browser: b, w: 1000, h: 620, save: { v: 1, settings: {}, missions: { 'borrowed-time': { done: true, best: 90 } }, gold: { 'borrowed-time': 1 }, cash: 700 } }), p = o.p;
     const open1 = await p.evaluate(() => { __sw.start(); B.draw(false); B.step(10); const g = SW.sites.garage.bay; SW.garage.home('garage'); SW.player.place(g.x - 7, g.z - 6, 0); B.step(10); B.walkTo(g.x, g.z, 0.6, 12); B.step(60); return { st: SW.state, scr: SW.hud.screen && SW.hud.screen() }; });
     ok(open1.st === 'pause' && open1.scr === 'garage', 'standing in the teal bay opens the garage: ' + JSON.stringify(open1));
     const press = async (t) => { await p.click('.scr-garage :text("' + t + '")'); await p.waitForTimeout(60); };

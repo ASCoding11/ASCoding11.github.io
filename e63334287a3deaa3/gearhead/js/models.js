@@ -427,6 +427,20 @@
   };
 
   // take a person or a pet out of the scene for good, and free the shapes that were folded just for it (the shared ones stay)
+  /* A person you never lose behind a building. Buildings are drawn first (M.solid), then this flat blue copy of the
+     person, only where something already drawn is in front of them, then everything else as usual. A copy counts as half
+     a metre nearer than it is, and stops at the shins, so a floor or a doorstep never tints the feet. */
+  var GHOST = new THREE.MeshBasicMaterial({ color: 0x2f6bff, depthFunc: THREE.GreaterDepth, depthWrite: false });
+  GHOST.onBeforeCompile = function (s) {
+    s.vertexShader = 'varying float vGy;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vGy = (modelMatrix * vec4(transformed, 1.0)).y;\n vec4 gNear = projectionMatrix * vec4(mvPosition.xyz * (1.0 - 0.5 / max(1.0, length(mvPosition.xyz))), 1.0);\n gl_Position.z = gNear.z / gNear.w * gl_Position.w;');
+    s.fragmentShader = 'varying float vGy;\n' + s.fragmentShader.replace('void main() {', 'void main() {\n if (vGy < 0.4) discard;');
+  };
+  M.ghost = function (p) {
+    var ms = []; p.traverse(function (o) { if (o.isMesh && !o.userData.blob && !o.material.transparent) ms.push(o); });
+    ms.forEach(function (o) { var c = new THREE.Mesh(o.geometry, GHOST); c.renderOrder = -1; c.userData.ghost = true; o.add(c); });
+    return p;
+  };
+  M.solid = function (g) { g.traverse(function (o) { if (o.isMesh && !o.material.transparent) o.renderOrder = -2; }); return g; };
   M.drop = function (g) {
     if (g.parent) g.parent.remove(g);
     var shared = new Set(Object.keys(geoC).map(function (k) { return geoC[k]; })); g.traverse(function (o) { if (o.isMesh && !shared.has(o.geometry)) o.geometry.dispose(); });

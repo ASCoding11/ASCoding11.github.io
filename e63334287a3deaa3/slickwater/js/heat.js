@@ -9,6 +9,7 @@
      SW.heat.zone       { x, z, r } the search circle. It is centred where the player was when heat started and
                         re-centres ONLY while a unit sees the player; r is TUNING.heat.zoneR[level], 0 when clear
      SW.heat.seen       a unit can see the player right now
+     SW.heat.easy       not 0: heat stays at level 1 with this many patrol cars (a mission sets it, and puts it back to 0)
      SW.heat.units      the live patrol vehicles (SW.vehicles objects), for the minimap
      SW.heat.timer      s left until heat clears (counts down only outside the zone and unseen), for the HUD
      SW.heat.bust       0..1, how close the player is to being caught, for the HUD
@@ -16,6 +17,7 @@
      SW.heat.add(n, x, z)   raise heat by n levels as if the player had been seen at x, z (default: where they are)
      SW.heat.add(n, x, z, true)   the same, phoned in: units comb x, z, nobody tells them where the player went,
                                   and they only half know the car, so one must be within half of seeR to be sure of it
+                                  (a number instead of true: the caller goes on seeing them for that many seconds)
      SW.heat.clear()        drop to 0; units switch their sirens off and drive away
 
    HOW A CRIME BECOMES HEAT. A 'crime' counts only when somebody saw it:
@@ -70,8 +72,17 @@
     gripUse: 0.8,        // share of its grip it plans to corner with
     turnV: 9.5, uturnV: 4.5,   // m/s through a 90 degree turn, and when turning round
     searchV: 18, leaveV: 11, // m/s when combing the zone, and when driving away
-    gapCar: 4.0, gapFoot: 3.4,   // m, centre to centre, where a unit stops by a stopped car (close enough to touch: it pins the car) or a person
-    bustR: 6,            // m: a unit this close to a slow player is catching them
+    gapCar: 7, gapFoot: 3.4,     // m, centre to centre, where a unit stops by a stopped car (about 2.4 m clear of it: room to steer out) or a person
+    bustR: 8.5,          // m: a unit this close to a slow player is catching them
+    bustFoot: 3,         // s to be caught on foot (bustTime is for a car, which has to be turned round)
+    easyBust: 8,         // s to be caught instead of bustTime while SW.heat.easy is set
+    easeV: 2,            // m/s: how fast a unit nearer than gapCar to a stopped car backs off
+    slowT: 1.5,          // s over which a car's movement is averaged when it is being caught, so that rocking to and fro is not getting away ...
+    turnShare: 0.5,      // ... but fills the CAUGHT bar at only this share of the speed: time to turn the car round
+    tireT: 80, tireFor: 80, tireV: 0.3, tireSee: 0.35,   // s of heat after which the patrol begins to ease off, s until it has; shares of its top speed and of its sight it has then given up
+    easyTire: 3,         // the same, this many times sooner while SW.heat.easy is set
+    ramV: 6,             // m/s: a car slower than this is hemmed in, not rammed
+    ramRest: 4, ramBack: 20,   // s, m: a unit that has rammed drops back this far for this long before it tries again
     stuckV: 0.8, stuckT: 2, revT: 1.4,   // m/s, s, s: slower than stuckV for stuckT while wanting to move = wedged; back up for revT
     blockT: 2.6,         // s a blocking unit holds its stop across the road
     despawnR: 70,        // m: a leaving unit is removed beyond this once out of view
@@ -85,25 +96,26 @@
      and stops the player, 'ram' hits the rear quarter. roles: handed out in this order, the nearest unit always
      taking the first. vmax, see, corner: m/s they go at most, and shares of seeR and of turnV: at level 1 they are not
      trying very hard, so a player in a slow car of their own can shake them by turning off a few times.
-     Level 2 had four cars until December 2026: a driver turning at random got away in 1 chase in 10. With three it is
-     3 in 10 in the coupe and 2 in 10 in the sedan; slower cars or shorter sight changed far less.
+     Level 2 had four cars until December 2026, then three; later that month they also stopped going flat out (28 m/s,
+     sight and corners a little under full) and stopped ramming without a break (ramRest), because a player in traffic
+     got away in 1 chase in 5. tests/esc.js measures it.
      sev: the rolling crime weight that reaches the level. The zone radius is TUNING.heat.zoneR[i].
      Levels above TUNING.heat.built are not built: add rows 3 to 5 here (new tactics go in directTarget()). */
   const LEVELS = [
     { sev: 0, units: 0, tactic: 'none', vmax: 99, see: 1, corner: 1, roles: [] },
     { sev: 1, units: 2, tactic: 'box', vmax: 24, see: 0.85, corner: 0.75, roles: ['chase', 'flank'] },
-    { sev: 3, units: 3, tactic: 'ram', vmax: 99, see: 1, corner: 1, roles: ['chase', 'flank', 'block'] }
+    { sev: 3, units: 3, tactic: 'ram', vmax: 28, see: 0.9, corner: 0.78, roles: ['chase', 'flank', 'block'] }
   ];
 
-  const H = SW.heat = { level: 0, state: 'clear', zone: { x: 0, z: 0, r: 0 }, seen: false, units: [], timer: 0, bust: 0, LEVELS: LEVELS };
+  const H = SW.heat = { level: 0, state: 'clear', zone: { x: 0, z: 0, r: 0 }, seen: false, units: [], timer: 0, bust: 0, easy: 0, LEVELS: LEVELS };
   const MAXU = SW.TUNING.budget.police;
   const U = [];                                   // the unit records, a fixed pool
   for (let i = 0; i < MAXU; i++) U.push({ i: i, veh: null, role: 'chase', leave: false, sees: false, los: false, dist: 0, direct: false,
     lookT: 0, pathT: 0, path: new Int16Array(48), pdir: new Int8Array(48), pathN: 0, pathI: 0, gx: 0, gz: 0, goalNode: -1, vbase: 0,
-    phase: 0, stuckT: 0, stuckN: 0, revT: 0, revSteer: 0, holdT: 0, holdSteer: 1, strayT: 0, pedT: 0, pedF: 1e9, pedR: 0, age: 0 });
+    phase: 0, stuckT: 0, stuckN: 0, revT: 0, revSteer: 0, holdT: 0, holdSteer: 1, strayT: 0, restT: 0, pedT: 0, pedF: 1e9, pedR: 0, age: 0 });
   H._units = U;                                   // for tests and debugging only
 
-  let suppressed = false, sev = 0, outT = 0, bustT = 0, spawnT = 0, roleT = 0, everSeen = false, knownVeh = null;
+  let suppressed = false, sev = 0, outT = 0, coldT = 0, avx = 0, avz = 0, atX = 0, atZ = 0, hotT = 0, bustT = 0, spawnT = 0, roleT = 0, everSeen = false, knownVeh = null;
   let repT = 0, tipped = false, phoned = false, kx = 0, kz = 0;       // when heat started; units are being told where the player is; phoned in, and nobody has seen them since; the last place they were known to be
   let lastDx = 0, lastDz = 1, ahead1 = -1, ahead2 = -1, behind = -1, rnd = SW.rng(4051);
   const pl = { ok: false, x: 0, z: 0, vx: 0, vz: 0, speed: 0, dx: 0, dz: 1, car: null };
@@ -177,16 +189,17 @@
   /* x, z: where the zone goes when heat starts (the player's own position when they are known). force: re-centre
      even when heat was already on (SW.heat.add). */
   function setLevel(n, x, z, force, quiet) {
-    const old = H.level; n = SW.clamp(n | 0, 0, Math.min(TH.built, LEVELS.length - 1));
+    const old = H.level; n = SW.clamp(n | 0, 0, H.easy ? 1 : Math.min(TH.built, LEVELS.length - 1));
     if (n === 0) { H.clear(); return; }
-    H.level = n; H.zone.r = TH.zoneR[n];
+    H.level = n; H.zone.r = TH.zoneR[n]; coldT = 0;
     if (sev < LEVELS[n].sev) sev = LEVELS[n].sev;
+    if (n > old) hotT = 0;
     if (old === 0 || force) {
       readPlayer();
       if (force || !pl.ok) { H.zone.x = x; H.zone.z = z; } else { H.zone.x = pl.x; H.zone.z = pl.z; }
       outT = 0;
       if (old === 0) {
-        H.state = 'reported'; H.seen = false; everSeen = false; phoned = !!quiet; knownVeh = quiet ? null : pl.car; repT = quiet ? -1e9 : SW.time; kx = H.zone.x; kz = H.zone.z; lastDx = pl.dx; lastDz = pl.dz; bustT = 0; H.bust = 0; spawnT = TP.respond; roleT = 0; ahead1 = ahead2 = behind = -1;
+        avx = avz = 0; atX = pl.x; atZ = pl.z; H.state = 'reported'; H.seen = false; everSeen = false; phoned = !!quiet; knownVeh = quiet ? null : pl.car; repT = quiet ? (quiet === true ? -1e9 : SW.time - TP.tipT + quiet) : SW.time; kx = H.zone.x; kz = H.zone.z; lastDx = pl.dx; lastDz = pl.dz; bustT = 0; H.bust = 0; spawnT = TP.respond; roleT = 0; ahead1 = ahead2 = behind = -1;
         for (let i = 0; i < MAXU; i++) { const u = U[i]; if (u.veh) { u.leave = false; u.phase = 0; u.pathT = 0; u.goalNode = -1; } }      // cars still driving away turn back
       }
     }
@@ -275,7 +288,7 @@
     if (typeof v.speed === 'number' && v.vel) { v.speed = TP.spawnV; v.vel.x = Math.sin(byaw) * TP.spawnV; v.vel.z = Math.cos(byaw) * TP.spawnV; }      // already rolling: it was on its way
     const u = slot;
     u.veh = v; u.leave = false; u.sees = false; u.los = false; u.direct = false; u.role = 'chase'; u.phase = 0; u.goalNode = -1;
-    u.lookT = u.i * 0.05; u.pathT = 0; u.pathN = 0; u.pathI = 0; u.stuckT = 0; u.stuckN = 0; u.revT = 0; u.holdT = 0; u.strayT = 0; u.pedT = 0; u.pedF = 1e9; u.age = 0;
+    u.lookT = u.i * 0.05; u.pathT = 0; u.pathN = 0; u.pathI = 0; u.stuckT = 0; u.stuckN = 0; u.revT = 0; u.holdT = 0; u.strayT = 0; u.restT = 0; u.pedT = 0; u.pedF = 1e9; u.age = 0;
     u.dist = Math.sqrt(SW.dist2(bx, bz, pl.x, pl.z));
     syncUnits(); roleT = 0;
     return true;
@@ -427,7 +440,9 @@
   function directTarget(u, x, z, fx, fz, speed, dist, top) {
     const tl = SW.clamp(dist / Math.max(6, Math.abs(speed)), 0, 1), ix = pl.x + pl.vx * tl, iz = pl.z + pl.vz * tl;       // lead the target
     const prx = -pl.dz, prz = pl.dx, tactic = LEVELS[H.level].tactic;
-    if (pl.car && tactic === 'ram' && pl.speed > 3) {                   // level 2: the rear quarter, to spin them
+    if (pl.car && tactic === 'ram' && pl.speed > TP.ramV) {             // level 2: the rear quarter, to spin them
+      if (u.restT <= 0 && dist < 4.8) u.restT = TP.ramRest;
+      if (u.restT > 0) { T.x = ix; T.z = iz; T.vmax = Math.min(top, Math.max(0, pl.speed + (dist - TP.ramBack) * 0.8)); return false; }
       const side = ((x - pl.x) * prx + (z - pl.z) * prz) >= 0 ? 1 : -1;
       T.x = ix - pl.dx * 1.3 + prx * side * 0.8; T.z = iz - pl.dz * 1.3 + prz * side * 0.8; T.vmax = top; return false;
     }
@@ -448,14 +463,17 @@
     return false;
   }
 
+  const tired = () => SW.sat((hotT - TP.tireT) / TP.tireFor);          // 0 a fresh chase .. 1 one that has gone on for too long
+  function roomFor(v, x, z) { const L = SW.vehicles.list; for (let i = 0; i < L.length; i++) if (L[i] !== v && SW.dist2(L[i].pos.x, L[i].pos.z, x, z) < 9) return false; return true; }
+
   function drive(u, dt) {
     const v = u.veh, c = v.ctrl; if (!c) return;
     const x = v.pos.x, z = v.pos.z, yaw = v.yaw, fx = Math.sin(yaw), fz = Math.cos(yaw), rx = -fz, rz = fx;
-    const speed = v.speed || 0, as = Math.abs(speed), sp = v.spec || TP, top = Math.min(sp.topSpeed || TP.top, LEVELS[H.level].vmax);
+    const speed = v.speed || 0, as = Math.abs(speed), sp = v.spec || TP, top = Math.min(sp.topSpeed || TP.top, LEVELS[H.level].vmax * (1 - TP.tireV * tired()));
     const brakeA = (sp.brake || TP.brake) * TP.brakeUse, latA = (sp.grip || TP.grip) * TP.gripUse, wb = sp.wheelbase || TP.wheelbase, lock0 = sp.steer || TP.steer, sV = sp.steerV || TP.steerV;
     cornerA = brakeA;
     const dxp = pl.x - x, dzp = pl.z - z, dist = pl.ok ? Math.sqrt(dxp * dxp + dzp * dzp) : 1e9;
-    u.dist = dist; u.age += dt; c.handbrake = false;
+    u.dist = dist; u.age += dt; if (u.restT > 0) u.restT -= dt; c.handbrake = false;
     if (u.revT > 0) {                                                   // backing out of a wedge
       u.revT -= dt; c.steer = u.revSteer;
       if (speed > 1.5) { c.throttle = 0; c.brake = 1; } else { c.throttle = -1; c.brake = 0; }
@@ -493,6 +511,12 @@
         const d = Math.sqrt(SW.dist2(x, z, T.x, T.z));
         if (chasing || (u.phase === 0 && !u.leave)) { if (d < 5) { vdes = 0; hold = true; } else vdes = Math.min(vdes, (tipped || chasing ? pl.speed : 0) + Math.sqrt(2 * brakeA * (d - 5))); }
         else vdes = Math.min(vdes, Math.max(TP.turnV, d * 0.6));
+      }
+    }
+    if (hold && u.direct && pl.car && dist < TP.gapCar - 1) {           // too close to a stopped car: give it room
+      const s = dxp * fx + dzp * fz > 0 ? -1 : 1;
+      if (feel(x + fx * s * 2, z + fz * s * 2, fx * s, fz * s, 4) > 1.6 && roomFor(v, x + fx * s * 4.5, z + fz * s * 4.5)) {
+        c.steer = 0; c.brake = speed * s < -0.5 ? 1 : 0; c.throttle = c.brake || speed * s > TP.easeV ? 0 : s * 0.6; u.stuckT = 0; return;
       }
     }
     const want = vdes;
@@ -566,11 +590,12 @@
     for (let i = 0; i < MAXU; i++) { const u = U[i]; if (u.veh && (u.veh.driver !== 'patrol' || (list && list.indexOf(u.veh) < 0))) release(u, false); }
 
     if (H.level > 0) {
+      hotT += dt * (H.easy ? TP.easyTire : 1);
       if (sev > LEVELS[H.level].sev) sev = Math.max(LEVELS[H.level].sev, sev - TP.sevDecay * dt);
       if (pl.ok) {
         // perceive
         /* A changed car helps: in a vehicle other than the one last seen, the player is recognised only within half of seeR. */
-        const R = TH.seeR * LEVELS[H.level].see * (pl.car && pl.car !== knownVeh ? 0.5 : 1);
+        const R = TH.seeR * LEVELS[H.level].see * (1 - TP.tireSee * tired()) * (pl.car && pl.car !== knownVeh ? 0.5 : 1);
         /* Before the first sighting the patrol is working from phone calls: for tipT seconds units are told where the
            player is (so they turn up), but the zone stays on the report and only a unit's own eyes start a pursuit. */
         tipped = H.state === 'reported' && SW.time - repT < TP.tipT;
@@ -589,10 +614,11 @@
         }
         H.seen = seen;
         if (seen) {
-          H.zone.x = kx = pl.x; H.zone.z = kz = pl.z; lastDx = pl.dx; lastDz = pl.dz; knownVeh = pl.car; everSeen = true; phoned = false; outT = 0; H.timer = TH.lose;
+          H.zone.x = kx = pl.x; H.zone.z = kz = pl.z; lastDx = pl.dx; lastDz = pl.dz; knownVeh = pl.car; everSeen = true; phoned = false; outT = coldT = 0; H.timer = TH.lose; H.zone.r = TH.zoneR[H.level];
           if (H.state !== 'pursuit') { H.state = 'pursuit'; roleT = 0; SW.emit('heat:spotted'); }
         } else {
           if (H.state === 'pursuit') { H.state = 'search'; for (let i = 0; i < MAXU; i++) { U[i].phase = 0; U[i].goalNode = -1; U[i].pathT = Math.min(U[i].pathT, 0.1 * i); } }
+          coldT += dt; if (coldT > TH.coldT) H.zone.r = Math.max(TH.coldR, H.zone.r - TH.coldV * dt);      // the trail goes cold: they look closer and closer to the last place
           if (SW.dist2(pl.x, pl.z, H.zone.x, H.zone.z) > H.zone.r * H.zone.r) outT += dt; else outT = 0;
           H.timer = Math.max(0, TH.lose - outT);
           if (outT >= TH.lose) { SW.emit('heat:lost'); H.clear(); }
@@ -604,15 +630,17 @@
       spawnT -= dt;
       if (spawnT <= 0) {
         let n = 0; for (let i = 0; i < MAXU; i++) if (U[i].veh) n++;
-        if (n < Math.min(MAXU, LEVELS[H.level].units)) spawnT = trySpawn() ? TP.spawnGap : 0.4; else spawnT = 0.5;
+        if (n < Math.min(MAXU, H.easy || LEVELS[H.level].units)) spawnT = trySpawn() ? TP.spawnGap : 0.4; else spawnT = 0.5;
       }
       roleT -= dt; if (roleT <= 0) { roleT = TP.roleT; assignRoles(); }
       // getting caught
       let near = false;
       for (let i = 0; i < MAXU; i++) { const u = U[i]; if (u.veh && !u.leave && SW.dist2(u.veh.pos.x, u.veh.pos.z, pl.x, pl.z) <= TP.bustR * TP.bustR) { near = true; break; } }
-      if (near && pl.speed < TH.bustSpeed) bustT += dt; else bustT = Math.max(0, bustT - dt * 1.5);
-      H.bust = SW.sat(bustT / TH.bustTime);
-      if (bustT >= TH.bustTime) { bustT = TH.bustTime; if (SW.game && SW.game.end) SW.game.end('caught'); }
+      const k = Math.min(1, dt / TP.slowT); avx += ((pl.x - atX) / dt - avx) * k; avz += ((pl.z - atZ) / dt - avz) * k; atX = pl.x; atZ = pl.z;      // from where they are, not their speed: pushing at a car is not moving
+      if (near && pl.speed < TH.bustSpeed) bustT += dt; else if (near && avx * avx + avz * avz < TH.bustSpeed * TH.bustSpeed) bustT += dt * TP.turnShare; else bustT = Math.max(0, bustT - dt * 1.5);
+      const full = H.easy ? TP.easyBust : pl.car ? TH.bustTime : TP.bustFoot;
+      H.bust = SW.sat(bustT / full);
+      if (bustT >= full) { bustT = full; if (SW.game && SW.game.end) SW.game.end('caught'); }
     }
     // drive, and take away the cars that have left or strayed
     for (let i = 0; i < MAXU; i++) {
