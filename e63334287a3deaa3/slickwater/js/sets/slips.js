@@ -1,7 +1,8 @@
 /*
  * Two working places on the Hudson. RP.Sets 'transfer': the garbage pier at West 59th Street: its yard by the bicycle path with two real garbage trucks you can take, a scale, a guard's booth
  * and an open gate; in the slip beside it two barges, one stacked with sealed boxes, and a tug. RP.Sets 'fueldock': a floating dock south of West 26th Street with two pumps, a hut,
- * an ice chest and a motorboat of yours for the taking. Both frames are the world's: +x east, +z downtown.
+ * an ice chest and a motorboat of yours for the taking. RP.Sets 'pier76': a trucking firm in the shed of Pier 76: roller doors along its wall, a yard behind a gate, box trucks and a van you can take. (The tow pound is Bastion's, at Pier 36: pound.js.)
+ * Both frames are the world's: +x east, +z downtown.
  */
 (function () {
   'use strict';
@@ -36,10 +37,18 @@
     // ice chest, a ring on a post, a lamp, cleats
     box(g, 1.2, 0.62, 5.2, 1.1, 1.1, 1.7, WH, 'paint'); box(g, 1.2, 1.2, 5.2, 1.14, 0.08, 1.74, Y.rgb('#4f8fb8'), 'paint'); bar(g, [1.6, 0, 8.6], [1.6, 1.5, 8.6], 0.05, 5, WH, 'paint'); if (!d) S.tube(g, [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (k) { return [1.5, 1.15 + Math.sin(k * PI / 4) * 0.32, 8.6 + Math.cos(k * PI / 4) * 0.32]; }), 0.065, 5, mk.ORANGE, 'plastic'); bar(g, [1.7, 0, 3.4], [1.7, 3.6, 3.4], 0.05, d ? 4 : 6, mk.GALV, 'galv'); box(g, 1.35, 3.6, 3.4, 0.8, 0.08, 0.2, mk.GALV, 'galv'); box(g, 1.15, 3.55, 3.4, 0.4, 0.03, 0.16, mk.LAMP, 'glow'); if (!d) for (i = 0; i < 6; i++) { bar(g, [-1.9, 0.12, -10 + i * 4 - 0.18], [-1.9, 0.12, -10 + i * 4 + 0.18], 0.035, 5, mk.DARK, 'dull'); }
   }; }), [45, 340], { rad: 13, cy: 1, cast: 1 });
+  // ---- a roller door 4.4 m wide, 4.3 high, on a wall behind it (z = 0); hood, rails, bumpers, a lamp
+  mk.def('pierdoor', [0, 1].map(function (d) { return function (g) {
+    var i, c = [1, 1, 1], n = d ? 0 : 17; box(g, 0, 2.15, 0.05, 4.4, 4.3, 0.06, sc(c, 0.7), 'paint'); for (i = 0; i < n; i++) box(g, 0, 0.2 + i * 0.25, 0.1, 4.36, 0.1, 0.05, sc(c, 0.86), 'paint'); [-1, 1].forEach(function (s) { box(g, s * 2.32, 2.2, 0.12, 0.24, 4.4, 0.24, ST, 'paint'); box(g, s * 2.32, 0.5, 0.36, 0.3, 1.0, 0.26, YE, 'paint'); });
+    box(g, 0, 4.58, 0.24, 4.9, 0.56, 0.48, ST, 'paint'); if (!d) { box(g, 0, 0.09, 0.13, 4.36, 0.16, 0.09, mk.RUBBER, 'dull'); bar(g, [0, 5.1, 0], [0, 5.25, 0.75], 0.035, 5, mk.DARK, 'paint'); } box(g, 0, 5.2, 0.8, 0.5, 0.14, 0.3, mk.DARK, 'paint'); box(g, 0, 5.12, 0.8, 0.4, 0.03, 0.22, mk.LAMP, 'glow');
+  }; }), [40, 380], { rad: 3.6, cy: 2.5, cast: 1 });
   function text(c, s, x, y, size, col, max, al) { c.font = '700 ' + size + 'px "Helvetica Neue", Arial, sans-serif'; c.fillStyle = col; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y, max); }
   Y.pic('transfername', 520, 56, function (c, w, h) { c.fillStyle = '#22483a'; c.fillRect(0, 0, w, h); text(c, 'DEPARTMENT OF GARBAGE', 180, 29, 25, '#f0eee6', 330); c.fillStyle = '#d9a21b'; c.fillRect(356, 9, 3, h - 18); text(c, 'W 59 ST PIER', 440, 29, 20, '#f0eee6', 146); });
   Y.pic('transferrule', 160, 150, function (c, w, h) { c.fillStyle = '#efe9d8'; c.fillRect(0, 0, w, h); c.fillStyle = '#22483a'; c.fillRect(0, 0, w, 34); text(c, 'ALL TRUCKS STOP', w / 2, 18, 16, '#f0eee6', 148); ['Weigh in. Tip. Weigh out.', 'No sofas. No, not that', 'one either.', 'Mind the gulls.'].forEach(function (s, i) { text(c, s, w / 2, 54 + i * 24, 13, '#222', 150); }); });
   Y.pic('fuelsign', 210, 60, function (c, w, h) { c.fillStyle = '#2f5d49'; c.fillRect(0, 0, w, h); text(c, 'FUEL & ICE', w / 2, 32, 36, '#f0eee6', 196); });
+
+  Y.pic('truckname', 520, 48, function (c, w, h) { c.fillStyle = '#1c3350'; c.fillRect(0, 0, w, h); c.fillStyle = '#d9a21b'; c.fillRect(0, h - 4, w, 4); text(c, 'PIER 76', 66, 23, 24, '#d9a21b', 116); text(c, 'WEST SIDE TRUCKING', 322, 23, 31, '#f0eee6', 380); });
+  Y.pic('truckrule', 170, 130, function (c, w, h) { c.fillStyle = '#efe9d8'; c.fillRect(0, 0, w, h); c.fillStyle = '#a8322a'; c.fillRect(0, 0, w, 32); text(c, 'DELIVERIES', w / 2, 17, 17, '#f0eee6', 156); ['Ring at door 4.', 'Not at door 3.', 'Never at door 3.'].forEach(function (s, i) { text(c, s, w / 2, 56 + i * 25, 15, '#222', 158); }); });
 
   // ---- West 59th Street
   var TX = -1430, TZ = -1126, x = function (v) { return v - TX; }, z = function (v) { return v - TZ; }, YARD = [[-1437.6, -1139.6], [-1421.6, -1139.6], [-1421.6, -1123.4], [-1430, -1120], [-1431.6, -1111.4], [-1437.6, -1111.4]].map(function (p) { return [x(p[0]), z(p[1])]; });
@@ -57,10 +66,25 @@
       });
       L.add('tug', x(-1444.5), z(-1098.6), PI / 2, { y: W });
     } });
-  var TRUCKS = [[-1431.5, -1136.4, PI / 2], [-1434.6, -1117, PI]], lie = [], wait = 0;
-  RP.sys.add('slips', { order: 41, clear: function () { lie.length = 0; wait = 0; }, step: function (dt) {   // the trucks: real ones, there when you come near
-    if ((wait -= dt) > 0) return; wait = 0.7; var p = RP.G && RP.G.focus, V = RP.Vehicles; if (!p || !V || !RP.Cars.has('garbage')) return; var d = Math.hypot(TX - p.x, TZ - p.z);
-    TRUCKS.forEach(function (m, i) { var v = lie[i]; if (v && V.list.indexOf(v) < 0) v = lie[i] = null; if (!v) { if (d < 220 && (d > 70 || !lie.seen)) { v = lie[i] = V.spawn('garbage', m[0], m[1], m[2]); if (v) { v.lights = 0; v.dirt = 0.5; } } } else if (v.used) { if (d > 300) lie[i] = null; } else if (d > 280) { V.remove(v); lie[i] = null; } }); lie.seen = d < 220 && !!lie[0];
+  // ---- Pier 76, by West 36th Street: the shed's wall runs from -1434.7,608.9 to -1435.5,753.5
+  var PX = -1425, PZ = 736, px = function (v) { return v - PX; }, pz = function (v) { return v - PZ; }, wall = function (z) { return -1434.7 - (z - 608.9) * 0.0055; }, GATE = [-1425.4, -1419.2], PYARD = [[-1434.6, 722], [-1413.8, 722], [-1413.8, 752.6], [-1434.6, 752.6]].map(function (p) { return [px(p[0]), pz(p[1])]; });
+  RP.Sets.define('pier76', { x: PX, z: PZ, yaw: 0, y: 0.15, r: 95, area: PYARD, clear: PYARD, spots: { gate: [px(-1422.3), pz(716), 0], yard: [px(-1423), pz(735), 0] },
+    build: function (L) {
+      L.slab('asphalt', px(-1424.2), pz(737.2), 20.6, 30.6, 0, { c: '#6f7173', y: 0.03 }); [[-1424, 731, 3], [-1422, 744, 2.4], [-1428, 739, 2.6]].forEach(function (p, i) { L.paint('oil', px(p[0]), pz(p[1]), p[2], p[2], i, { y: 0.05, p: 0.5 }); });
+      for (var i = 0; i < 9; i++) L.line(px(-1421.6), pz(725.6 + i * 3.2), px(-1414.0), pz(725.6 + i * 3.2), 0.11, { c: '#d9d6cc', wear: 0.5, y: 0.048 });
+      [617, 626, 635, 706.5, 714.5, 728.3, 736, 743.6].forEach(function (z, i) { L.add('pierdoor', px(wall(z)) + 0.02, pz(z), PI / 2, { tint: i % 3 === 1 ? '#6f8791' : '#8e9a96', solid: false }); });
+      L.sign('truckname', px(wall(735)) + 0.12, 8.5, pz(735.4), 13.4, 0, PI / 2); L.sign('truckname', px(wall(626)) + 0.12, 8.5, pz(626), 13.4, 0, PI / 2); L.add('booth', px(-1416.4), pz(723.6), 0); L.add('signpost', px(-1417.4), pz(719.8), PI); L.sign('truckrule', px(-1417.4), 1.5, pz(719.74), 1.5, 0, PI);
+      L.lamp(px(-1434.4), pz(736), PI / 2, 6, 5.1, 20, 1, 1); L.lamp(px(-1434.4), pz(710), PI / 2, 5, 5.1, 16, 0.8, 1); [[-1428.6, 723.4], [-1418.4, 725.2]].forEach(function (p) { L.add('coney', px(p[0]), pz(p[1]), 0); });
+    } });
+  // the park's fence across the forecourt gets a gate's width of nothing
+  if (RP.Parks && RP.Parks.add) (function () { var F = null; RP.Parks.add('hud4', { noLine: function (l, x, z) { var q = l[4]; if (l[0] !== 'fence' || q.length !== 12 || Math.abs(x(q[10]) + 1435.4) > 0.3 || Math.abs(z(q[11]) - 720.9) > 0.3) return false; F = [l, x, z]; return true; },
+    things: function (S, p) { if (!F) return; var l = F[0], q = l[4], y = 0.15 + l[2] / 100, h = l[1] / 100, X = F[1], Z = F[2], K = RP.Parks; for (var i = 0; i + 3 < q.length; i += 2) { var a = [X(q[i]), Z(q[i + 1])], b = [X(q[i + 2]), Z(q[i + 3])]; if (i === 8) { K.run(p, S, 'fence', a[0], a[1], GATE[1], a[1], y, h); K.run(p, S, 'fence', GATE[0], b[1], b[0], b[1], y, h); } else K.run(p, S, 'fence', a[0], a[1], b[0], b[1], y, h); } } }); })();
+
+  // ---- the trucks that stand in these yards: real ones, there when you come near
+  var TRUCKS = [['garbage', -1431.5, -1136.4, PI / 2], ['garbage', -1434.6, -1117, PI], ['boxtruck', -1417.4, 733.6, -PI / 2], ['boxtruck', -1417.4, 746.4, -PI / 2], ['boxtruck', -1429.8, 736, PI / 2], ['van', -1417.0, 740, PI / 2]], lie = [], last = [], wait = 0;
+  RP.sys.add('slips', { order: 41, clear: function () { lie.length = last.length = 0; wait = 0; }, step: function (dt) {
+    if ((wait -= dt) > 0) return; wait = 0.7; var p = RP.G && RP.G.focus, V = RP.Vehicles; if (!p || !V) return;
+    TRUCKS.forEach(function (m, i) { var v = lie[i], d = Math.hypot(m[1] - p.x, m[2] - p.z), l = last[i]; last[i] = d; if (d > 400 && !v || !RP.Cars.has(m[0])) return; if (v && V.list.indexOf(v) < 0) v = lie[i] = null; if (!v) { if (d < 220 && (d > 70 || !(l < 220))) { v = lie[i] = V.spawn(m[0], m[1], m[2], m[3]); if (v) { v.lights = 0; v.dirt = 0.5; } } } else if (v.used) { if (d > 300) lie[i] = null; } else if (d > 280) { V.remove(v); lie[i] = null; } });
   } });
 
   // ---- south of West 26th Street: a gangway through a gap in the park's railing

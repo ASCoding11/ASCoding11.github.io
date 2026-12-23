@@ -25,7 +25,7 @@
   var L = RP.Landmarks, S = L.style, V = RP.Villages, P0 = { plain: true };
   V.LOOK = {}; function look(n, o, from) { S(n, o, from); V.LOOK[n] = Object.assign({}, V.LOOK[from] || { bay: 2.4, fh: 3.3 }, o); return n; }
   V.look = look;
-  V.WALLS = { red: ['brick', '#7b594f'], deep: ['brick', '#634a43'], orange: ['brick', '#8e6c5d'], buff: ['brickbuff', '#a09280'], tan: ['brickbuff', '#877868'], brown: ['stone', '#665248'], grey: ['stucco', '#8c8e8d'], white: ['stucco', '#c9c6bd'], cream: ['stucco', '#bcb094'], pink: ['stucco', '#b08a7e'], dark: ['stucco', '#404243'], lime: ['stone', '#b5aa94'] };
+  V.WALLS = { red: ['brick', '#815548'], deep: ['brick', '#664239'], orange: ['brick', '#946653'], buff: ['brickbuff', '#a09280'], tan: ['brickbuff', '#877868'], brown: ['stone', '#665248'], grey: ['stucco', '#8c8e8d'], white: ['stucco', '#c9c6bd'], cream: ['stucco', '#bcb094'], pink: ['stucco', '#b08a7e'], dark: ['stucco', '#404243'], lime: ['stone', '#b5aa94'] };
   V.wallset = function (c, tex, wall, mu, more) {
     var n = 'h' + c; mu = mu || '#d5d2c8'; look(n + 'W', Object.assign({ kind: 1, bay: 2.4, fh: 3.3, w: 1.04, h: 1.95, sill: 0.7, dep: 0.17, px: 1, py: 2, fr: 0.07, tex: tex, wall: wall, mu: mu, bl: 0.5, lit: 0.9, e: 0.25, rough: 0.9 }, more));
     look(n + 'G', { px: 3, py: 4, fr: 0.045 }, n + 'W'); look(n + 'A', { kind: 5 }, n + 'W'); look(n + 'L', { fh: 3.8, h: 2.6, sill: 0.42 }, n + 'W'); look(n + 'M', { fh: 3.8, h: 2.6, sill: 0.42, px: 3, py: 6, fr: 0.045 }, n + 'W'); S(n + 'P', { kind: 0 }, n + 'W'); return n;
@@ -37,7 +37,7 @@
   V.PAINTS = { black: '#1f2122', green: '#26443a', red: '#7c241d', blue: '#2b4660', navy: '#1f2a3c', white: '#cbc8be', wood: '#6a4a32', cream: '#bfb293', yellow: '#c0922f', teal: '#3c6a69', pink: '#b9707a', grey: '#6f7473' };
   Object.keys(V.PAINTS).forEach(function (c) { S('s' + c + 'G', { kind: 1, bay: 1.7, fh: 3.6, w: 1.56, h: 2.1, sill: 0.62, dep: 0.12, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: V.PAINTS[c], mu: V.PAINTS[c], bl: 0, lit: 3, rough: 0.5, grit: 0.4, e: 0.1 }); S('s' + c + 'P', { kind: 0 }, 's' + c + 'G'); });
   ['Red #a3281f', 'Green #24513c', 'Navy #22304a', 'White #d6d2c6', 'Black #202122', 'Yellow #d0a437', 'Orange #c4602c', 'Teal #2f7470', 'Wine #5d1f2a'].forEach(function (c) { c = c.split(' '); S('aw' + c[0], { kind: 0, tex: 'stucco', wall: c[1], rough: 0.95, grit: 0.35 }); });
-  S('awStripe', { kind: 2, bay: 0.5, fh: 50, h: 0, w: 0, mw: 0.25, wall: '#d9d4c6', sp: '#d9d4c6', mu: '#a3281f', tex: 'stucco', grit: 0.3, e: 0 }); S('vIvy', { kind: 0, tex: 'stucco', wall: '#3c4634', rough: 1, grit: 1 }); S('vShut', { kind: 2, bay: 0, fh: 0.09, h: 0.03, mw: 0, wall: '#1f2b26', sp: '#121a17', tex: 'stucco', grit: 0.3, e: 0 });
+  S('awStripe', { kind: 2, bay: 0.5, fh: 50, h: 0, w: 0, mw: 0.25, wall: '#d9d4c6', sp: '#d9d4c6', mu: '#a3281f', tex: 'stucco', grit: 0.3, e: 0 }); S('vIvy', { kind: 0, tex: 'stucco', wall: '#3c4634', rough: 1, grit: 1 }); S('vIvy1', { wall: '#4c5f37' }, 'vIvy'); S('vIvy2', { wall: '#65774a' }, 'vIvy'); S('vShut', { kind: 2, bay: 0, fh: 0.09, h: 0.03, mw: 0, wall: '#1f2b26', sp: '#121a17', tex: 'stucco', grit: 0.3, e: 0 });
 
   // where everything on a front sits
   function lay(o) {
@@ -128,8 +128,11 @@
     if (o.flag) V.flag(k, len * 0.5, l.g + 0.5, 0.1, 1.4, 0.9, o.flag);
     return len;
   };
-  // ivy: leaning scraps of leaf, thinner toward its edges
-  V.ivy = function (k, x0, x1, y0, y1, seed) { var r = function (i) { var q = Math.sin(i * 91.7 + seed * 13.1) * 43758.5; return q - Math.floor(q); }, n = Math.round((x1 - x0) * (y1 - y0) * 9), i; for (i = 0; i < n; i++) { var a = r(i), b = r(i + 500), q = 0.12 + r(i + 900) * 0.16, x = x0 + (x1 - x0) * (0.5 + (a - 0.5) * (1.1 - b * 0.5)), y = y0 + (y1 - y0) * b * (0.75 + 0.25 * r(i + 70)), t = r(i + 300) * 0.16; k.poly([[x - q, y, 0.07 + t], [x, y - q * 0.7, 0.16], [x + q, y, 0.07 + t], [x + q * 0.3, y + q * 0.8, 0.05]], 'vIvy', { n: L.norm([a - 0.5, 0.35, 1]) }); } };
+  // ivy: small pointed leaves turned every way in three greens, thinner toward the edges and the top
+  V.ivy = function (k, x0, x1, y0, y1, seed) {
+    var r = function (i) { var q = Math.sin(i * 91.7 + seed * 13.1) * 43758.5; return q - Math.floor(q); }, w = x1 - x0, h = y1 - y0, n = Math.round(w * h * 24), i; function at(i) { var a = r(i), b = r(i + 5000); return [x0 + w * (0.5 + (a - 0.5) * (1.1 - b * 0.5)), y0 + h * b * (0.75 + 0.25 * r(i + 700))]; }
+    for (i = 0; i < n; i++) { var p = at(i), l = 0.07 + r(i + 1900) * 0.07, a = -1.57 + (r(i + 2300) - 0.5) * 2.4, ux = Math.cos(a), uy = Math.sin(a), z = 0.06 + r(i + 3100) * 0.09, f = r(i + 3700); k.poly([[p[0] - ux * l * 0.6, p[1] - uy * l * 0.6, z - 0.02], [p[0] + uy * l * 0.75, p[1] - ux * l * 0.75, z], [p[0] + ux * l, p[1] + uy * l, z + 0.05], [p[0] - uy * l * 0.75, p[1] + ux * l * 0.75, z]], f < 0.45 ? 'vIvy' : f < 0.8 ? 'vIvy1' : 'vIvy2', { n: L.norm([r(i + 4100) - 0.5, 0.4, 1]) }); }
+  };
   // what makes the Bowery the Bowery: a window hung full of lit lamps (lamps: true), or steel shelves, pots and stools on the pavement (pots: true)
   V.wares = function (k, x0, x1, g, o, near) {
     var len = x1 - x0, i, x, z, h = Math.round(len * 100) + (o.name || '').length * 7;
@@ -160,7 +163,7 @@
 
   // ------------------------------------------------------------------ the rows of the historic districts (villagerows.js), house by house
   // shops with a look of their own, by address; the others get one by chance
-  V.NAMED = {};
+  V.NAMED = {}; V.EXTRA = {};   // (EXTRA: address -> function (k, its fronts), what else it has; villagesknown.js)
   V.LAMPS = ['LIGHTING', 'CHANDELIERS', 'BOWERY LAMP WORKS', 'LAMPS & SHADES', 'STARLIGHT LIGHTING CO', 'CRYSTAL & BRASS', 'BULBS SHADES REPAIRS'];
   V.KITCHENS = ['RESTAURANT SUPPLY', 'CHEFS EQUIPMENT', 'BAR STOOLS & BOOTHS', 'POTS PANS KNIVES', 'STAINLESS SINKS', 'PIZZA OVENS', 'SCALES & SLICERS', 'CHINA & GLASSWARE', 'KITCHEN EQUIPMENT CO'];
   // whole shop rows of corners people know: [from, to (of the front's length), shop]; the address alone is its front, 'address|1' its first side
@@ -189,14 +192,17 @@
     V.ROWS.forEach(function (G) { G.forEach(function (r) {
       if (V.NAMED[r[0]] || Object.keys(V.CORNERS).some(function (k) { return k.split('|')[0] === r[0]; }) || r[9] > 0.95 && !(r[11] & 1) && !/(Sixth|Greenwich|Second|Eighth) Av|Hudson/.test(r[0])) return;
       r[12].forEach(function (v, i) { if (i && !(i % 2)) return; var e = V.side(r[3], v), q = RP.Shopfront.near(e[0], e[1]); if (!q) return; (r.real = r.real || {})[v] = q.f; real.push({ r: r, a: e[0], b: e[1], f: q.f, t: q.t, front: !i }); });
-    }); }); return real;
+    }); });
+    // the wide ordinary blocks as well (villageblocks.js), side by side
+    (V.MOREBLOCKS || []).forEach(function (G) { G.forEach(function (r) { if (/stab|gar/.test(r[6]) || r[4] < 4.7) return; r[8].forEach(function (v, i) { var e = V.side(r[3], v), q = RP.Shopfront.near(e[0], e[1]); if (!q) return; (r.real = r.real || {})[v] = q.f; real.push({ r: r, a: e[0], b: e[1], f: q.f, t: q.t, front: !i }); }); }); });
+    return real;
   };
   V.rowFront = function (r) {   // one line of the list as fronts for V.house
     V.realShops(); var R = r.real;
     var h = 0, i, s = r[0], f = r[11], F = [], e = V.side(r[3], r[12][0]); for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; var pick = function (a, q) { return a[(h / (q || 1) | 0) % a.length]; };
     var o = { a: e[0], b: e[1], H: r[4] - (f & 32 ? 2.9 : 0), c: r[5], t: r[6], n: r[7], st: r[8], bh: r[9], door: r[10], seed: h, dorm: f & 2 ? 2 : 0, esc: !!(f & 4), shut: !!(f & 16), mans: f & 32 ? 2.9 : 0, tr: pick(TR[r[6]], 3), vine: f & 8 ? [h % 2 ? 0 : 0.35, h % 2 ? 0.65 : 1, 0.2, 0.85] : null, ped: /ten|ren|neo/.test(r[6]) && f & 4 && h % 3 === 0, six: /fed|greek/.test(r[6]) || h % 7 === 0 };
     if (r[5] === 'red' || r[5] === 'deep' || r[5] === 'orange') o.stone = pick(['vBrown', 'tstone', 'vBrown', 'tcream'], 7); o.depth = Math.min(12, Math.sqrt(Math.abs(L.area(r[3]))) * 1.1);
-    if (f & 1) { var l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]); o.shop = V.NAMED[s] || { c: pick(PC, 5), name: pick(V.NAMES, 11), aw: h % 5 < 3 ? pick(AW, 13) : null, half: l > 6.6 ? 0.72 : 0, blade: h % 6 === 0 ? pick(['BAR', 'BOOKS', 'CAFE', 'PIZZA', 'TATTOO', 'TEA'], 17) : null, neon: h % 9 === 0 ? pick(['neonRed', 'neonPink', 'neonBlue', 'neonWarm'], 19) : null, warm: h % 7 === 0 }; }
+    if (V.NAMED[s]) { f |= 1; o.bh = 0; } if (f & 1) { var l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]); o.shop = V.NAMED[s] || { c: pick(PC, 5), name: pick(V.NAMES, 11), aw: h % 5 < 3 ? pick(AW, 13) : null, half: l > 6.6 ? 0.72 : 0, blade: h % 6 === 0 ? pick(['BAR', 'BOOKS', 'CAFE', 'PIZZA', 'TATTOO', 'TEA'], 17) : null, neon: h % 9 === 0 ? pick(['neonRed', 'neonPink', 'neonBlue', 'neonWarm'], 19) : null, warm: h % 7 === 0 }; }
     var CAFE = /CAFE|CAFF|ESPRESSO|TRATTORIA|OVEN|TEA ROOM|WINE BAR/, mk = function (j) { var q = function (l, n) { return l[((h >> 3) + j * 7 + n) % l.length]; }, nm = q(V.NAMES, 0), bw = /^Bowery (\w+)/.exec(s);
         if (bw && !(r[2] < 3780 && (h + j) % 2)) { var la = bw[1] === 'lamps' && (h + j) % 5; nm = q(la ? V.LAMPS : V.KITCHENS, 0); return { c: q(['yellow', 'red', 'white', 'blue', 'black', 'white', 'green'], j), name: nm, aw: (h + j) % 4 === 0 ? q(['Red', 'Yellow', 'Navy', 'Green'], j) : null, blade: (h + j) % 3 === 0 ? (la ? 'LAMPS' : 'STOOLS') : null, lamps: !!la, pots: !la }; } return { c: q(PC, j), name: nm, aw: (h + j) % 5 < 3 || CAFE.test(nm) ? q(AW, j * 2) : null, blade: (h + j) % 5 === 0 ? q(['BAR', 'BOOKS', 'CAFE', 'PIZZA', 'MUSIC', 'TEA'], j) : null, warm: (h + j) % 6 === 0, cafe: CAFE.test(nm) }; },
       row = function (l, x0, x1, j) { var n = Math.max(1, Math.round((x1 - x0) / 6.2)), w = (x1 - x0) / n, S = []; for (var i = 0; i < n; i++) S.push([x0 + i * w + (i ? 0.75 : 0.1), x0 + (i + 1) * w - (i < n - 1 ? 0.75 : 0.1), i || j ? mk(i + j) : o.shop]); return S; }, big = V.CORNERS[s];
@@ -225,7 +231,7 @@
       var c = G[0], all = null, fronts = function () { return all || (all = G.map(V.rowFront)); };
       L.add('rows' + gi, { local: true, rows: G, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
         shell: function (k) { G.forEach(function (r, i) { k.at(); var F = fronts()[i], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, r[3], F[0].H, { fronts: sides, par: F[0].dorm || F[0].mans ? 0 : 0.35, s: r[5] === 'brown' || i % 3 || F[0].H > 16 ? 'vParty' : 'h' + r[5] + 'P' }); F.forEach(function (f) { V.house(k, f, false); V.houseSolid(k, f); }); if (!F[0].dorm && !F[0].mans) V.roofBits(k, r, F[0], c[1] + i); if (V.GHOSTS[r[0]]) V.ghost(k, r); }); },
-        detail: G.map(function (r, i) { return function (k) { fronts()[i].forEach(function (f) { V.house(k, f, true); }); if (r[11] & 1 && r[1] * 10 % 3 < 1.6) V.cellar(k, fronts()[i][0]); }; }) });
+        detail: G.map(function (r, i) { return function (k) { fronts()[i].forEach(function (f) { V.house(k, f, true); }); if (r[11] & 1 && r[1] * 10 % 3 < 1.6) V.cellar(k, fronts()[i][0]); if (V.EXTRA[r[0]]) V.EXTRA[r[0]](k, fronts()[i]); }; }) });
     });
   };
 })();

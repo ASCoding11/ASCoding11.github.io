@@ -1,6 +1,14 @@
 import gzip,json,struct,sys,numpy as np
 import os; D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','assets','city','t','')
-def load(tx,tz):
+OV=None
+def over():   # what each building is made of where photographs from the air say otherwise than the tiles (tools/city/seenbin.py writes it): {tile: {number: (tint, form, flags)}}
+    global OV
+    if OV is None:
+        OV={}; f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','looks','measured.bin'); b=gzip.open(f).read() if os.path.exists(f) else b''; o=0
+        while o<len(b):
+            x,z,n=struct.unpack('<bbI',b[o:o+6]); o+=6; OV[x,z]={q[0]:q[1:] for q in struct.iter_unpack('<HBBB',b[o:o+n])}; o+=n
+    return OV
+def load(tx,tz,bare=False):   # bare: as in the file, without what was measured since
     b=gzip.open(D+'%d_%d.bin'%(tx,tz)).read(); n=struct.unpack('<I',b[:4])[0]; h=json.loads(b[4:4+n]); o=4+n; out={'txt':h.get('txt')}
     for name,rows,cols,bits,delta in h['a']:
         w=abs(bits)>>3; m=rows*cols; raw=np.frombuffer(b,np.uint8,m*w,o).reshape(w,m).astype(np.uint64); o+=m*w
@@ -9,6 +17,7 @@ def load(tx,tz):
         A=v.T; mask=(1<<abs(bits))-1; A=A&mask
         if bits<0: A=np.where(A>>(abs(bits)-1),A-(mask+1),A)
         out[name]=A
+    for k,q in ({} if bare else over().get((tx,tz),{})).items(): out['bI'][k][1],out['bI'][k][0],out['bI'][k][3]=q
     return out
 def bld(x,z,r=0.0,verbose=1):
     """buildings whose centroid is within r of (x,z), or nearest"""

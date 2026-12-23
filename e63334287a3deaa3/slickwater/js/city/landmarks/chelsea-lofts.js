@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var L = RP.Landmarks, S = L.style, V = RP.Villages, D = L.D, P0 = { plain: true }, LOOK = {};
-  var WALL = { lime: ['stone', '#b3a994'], marble: ['stone', '#c4c0b4'], terra: ['stucco', '#bfb49c'], buff: ['brickbuff', '#a59473'], tan: ['brickbuff', '#8a785f'], red: ['brick', '#7d5548'], deep: ['brick', '#5f4640'], brown: ['stone', '#6b5546'], grey: ['concrete', '#99978f'] };
+  var WALL = { lime: ['stone', '#b3a994'], marble: ['stone', '#c4c0b4'], terra: ['stucco', '#bfb49c'], buff: ['brickbuff', '#a59473'], tan: ['brickbuff', '#8a785f'], red: ['brick', '#7d5548'], deep: ['brick', '#624037'], brown: ['stone', '#6b5546'], grey: ['concrete', '#99978f'] };
   var TRIM = { lime: 'lime', marble: 'marble', terra: 'terra', buff: 'terra', tan: 'lime', red: 'lime', deep: 'brown', brown: 'brown', grey: 'grey' };
   Object.keys(WALL).forEach(function (c) {
     var n = 'lf' + c, w = WALL[c], f = /red|deep|brown/.test(c) ? '#26302b' : '#34352f';
