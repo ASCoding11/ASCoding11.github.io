@@ -37,7 +37,7 @@ def tone(i):   # the colour our tile has for it, as one of the row systems' own
     t = int(B[i][5][1]) - 8; return TONE.get(MATS[t], 'grey') if 0 <= t < len(MATS) else None
 own = set(); why = collections.Counter(); kinds = collections.Counter(); rows, blocks, lofts = [], [], []; left = []
 for x, z, r, _ in J('cuts.json'): own |= {int(i) for i in BT.query(sg.Point(x, z).buffer(r)) if np.hypot(*(B[i][1] - [x, z])) < r}
-TAKEN = [(-292, 4)]   # inside a building made by hand whose own point is another one (tests/landmarks-twice.js finds them)
+TAKEN = [(-305, 18)]   # inside a building made by hand whose own point is another one (tests/landmarks-twice.js finds them)
 for x, z in TAKEN: own |= {int(i) for i in T.query(sg.Point(x, z), predicate='intersects')}
 short = lambda a: re.sub(r'(?<=\d)(St|Nd|Rd|Th)\b', lambda m: m.group(1).lower(), a.title()).replace(' Street', '').replace(' Avenue', ' Av')
 seen = set(); P0 = sorted((x for x in J('pluto.json') if 'longitude' in x), key=lambda x: (x['block'], int(x['lot'])))
@@ -54,6 +54,7 @@ for i, n in sorted(pair.items(), key=lambda t: t[1]):
     x = P0[n]
     if i in own: why['by hand'] += 1; continue
     cl = x.get('bldgclass', '?'); y = int(float(x.get('yearbuilt') or 0)) or 1905; a = short(x.get('address', '')); h = hsh(a + str(x['lot'])); hm = float(B[i][6][0]); g = big(U[i])
+    if a in ('509 West 38',): why['inside its neighbour'] += 1; continue
     if g.area < .85 * U[i].area: why['in several pieces'] += 1; continue
     P = ring(g.simplify(.5)); P = ring(g.simplify(1.2)) if len(P) > 24 else P; F = fronts(P, 2.6)
     if not F or max(f[1] for f in F) < 3.5 or hm < 3.4 or g.area < 28 or len(P) > 34: why['no front, or its shape'] += 1; continue
@@ -63,10 +64,11 @@ for i, n in sorted(pair.items(), key=lambda t: t[1]):
     main = max(wide or F, key=lambda f: f[1]); cell = (int(B[i][7][0]), int(B[i][7][1]), int(x['block']), main[2]); c0 = [round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1)]
     live = cl[0] in 'CABSR' or cl in ('K4', 'K9') or cl[0] == 'O' and cl in ('O8', 'O9')
     if live and hm < 24.5 and y < 1932 and main[1] < 17 and hm > 8 and len(P) <= 24:   # a tenement or a row house
-        w = main[1]; ten = hm > 13.2 or cl[0] in 'CSK'; k = (['ten', 'ital', 'ren', 'queen', 'ten', 'ital', 'ten'][h // 5 % 7] if y in (1899, 1900, 1901, 1905, 1910, 1920) else 'ital' if y < 1880 else 'queen' if y < 1892 and h % 2 else 'ten' if h % 3 else 'ren') if ten else 'ital' if y < 1885 else 'neo'
+        w = main[1]; old = int(B[i][5][0]) in (1, 22) and hm < 19 and not av; ten = not old and (hm > 13.2 or cl[0] in 'CSK');   # (1, 22: our tile has a brownstone or a row house)
+        k = (['ten', 'ital', 'ren', 'queen', 'ten', 'ital', 'ten'][h // 5 % 7] if y in (1899, 1900, 1901, 1905, 1910, 1920) else 'ital' if y < 1880 else 'queen' if y < 1892 and h % 2 else 'ten' if h % 3 else 'ren') if ten else 'ital' if y < 1885 else 'neo'
         c = {'ren': ['buff', 'cream', 'tan', 'red', 'buff', 'orange']}.get(k, ['red', 'deep', 'red', 'orange', 'red', 'buff', 'deep', 'brown', 'cream'] if ten else ['brown', 'red', 'brown', 'deep', 'cream', 'grey']); c = tone(i) or c[h // 97 % len(c)]
         n1 = min(9, max(2, round((w - .5) / 1.85) if w > 5 else 2)); hc = {'ital': 1, 'neo': 1, 'queen': 1.1, 'ren': 1.35, 'ten': 1.1}[k]; st = max(1, round((hm - hc) / 3.2)); f = int(float(x.get('numfloors') or 0)); st = f if f >= 2 and 2.7 < (hm - hc) / f < 4.1 else st
-        shop = 1 if av or cl[0] in 'SK' or cl == 'C7' else 0; bh = 1.8 if not shop and not ten and h % 3 == 0 else 0; esc = 1 if ten and st >= 4 and h % 6 else 0; sd = []
+        shop = 1 if av or cl[0] in 'SK' or cl == 'C7' else 0; bh = 1.8 if not shop and not ten and (old and h % 5 or h % 3 == 0) else 0; esc = 1 if ten and st >= 4 and h % 6 else 0; sd = []
         for q in sorted((q for q in F if q[0] != main[0]), key=lambda q: -q[1])[:2]:
             if q[1] < 34: sd += [q[0], max(1, round((q[1] - .5) / 2.9))]
         rows.append((cell, c0, [a, *c0, flat(P), round(hm, 1), c, k, n1, st, bh, n1 // 2 if ten else 0, shop + esc * 4, [main[0], *sd]])); kinds['house ' + k] += 1; continue
