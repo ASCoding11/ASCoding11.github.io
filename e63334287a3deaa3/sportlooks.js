@@ -1,5 +1,5 @@
 /*
- * Drawing the sports games' looks: used by the locker.js of Fastbreak and Blitzline (3D people made with ../modelkit.js) and fetched
+ * Drawing the sports games' looks: used by the locker.js of Fastbreak, Blitzline and Pitchside (3D people made with ../modelkit.js) and fetched
  * only with it (gameshop.js data-looks: lookfx.js, then this, then locker.js).
  *
  *   const S = SportLooks({ high })   high: false on phones
@@ -7,8 +7,10 @@
  *      laurel ...) paint a MK.kit picture, u being one 1024th of its width; S.lamp(g, how much, draw) paints something that shines, and
  *      S.cloth(material, fx, helmet fx) makes it (S.CLOTH: glow, neon, holo, stars, gold, chrome). S.apart(a, b): how different two colours look.
  *   Shoes: S.shoes(list) -> { of(no, fine), wear(o, no, fine) }: each entry the colours and extras of one shoe (see shoe()).
+ *      S.studs() puts a boot's plate and studs under it.
  *   Sky: S.SKY (add your own), S.skyMaker(renderer, kind), S.heavensOf(sky, kind), S.LOOKUP for a floor that reflects it.
- *   Light and bits: S.effects(scene, small) -> air, floor (S.MARK), bits, rib, beams; S.pulse .ease .hop .stand for poses.
+ *   Stadiums: S.domeOf (a roof of struts), S.sticksOf (lights held up in a crowd).
+ *   Light and bits: S.effects(scene, small) -> air, floor (S.MARK), bits, rib, beams; S.boom; S.pulse .ease .hop .stand for poses.
  *   S.time.value is the clock everything here moves by: add to it once a frame.
  *
  * Looks only: nothing here is read by a game's rules.
@@ -120,6 +122,14 @@ window.SportLooks = function (opt) {
     } };
   }
 
+  // the plate and studs under a boot: o.nubs for a turf shoe, o.blade for flat ones, ps and ss how they shine
+  const SPOTS = [[-0.013, -0.031], [0.013, -0.031], [-0.014, -0.012], [0.014, -0.012], [-0.017, 0.046], [0.017, 0.046], [-0.019, 0.066], [0.019, 0.066], [-0.016, 0.088], [0.015, 0.088], [0, 0.106]];
+  function studs(H, plate, stud, o) {
+    o = o || {}; const f = H.fine; H.add(MK.loft(SOLE(0.0088, 0.0026, 0.0026, 0.7).map((r) => Object.assign(r, { w: r.w * 0.97 })), { axis: 'z', seg: f ? 26 : 12, sub: f ? 5 : 1 }), plate, o.ps || { r: 0.35 });
+    if (o.nubs) { for (let i = 0; i < (f ? 13 : 5); i++) for (const x of f ? [-0.6, 0, 0.6] : [-0.6, 0.6]) { const z = -0.032 + i / (f ? 12 : 4) * 0.135, w = z < 0.03 ? 0.021 : z < 0.09 ? 0.024 : 0.015; H.add(MK.at(MK.turn([[0, 0], [0.0030, 0], [0.0036, 0.0068], [0, 0.0070]], f ? 8 : 4), x * w + (i % 2 ? 0.003 : -0.003), 0, z), stud, o.ss || { r: 0.8 }); } return; }
+    for (const [x, z] of SPOTS) { if (!f && x === 0) continue; const r = o.blade ? 0.0030 : 0.0046, g = MK.turn([[0, 0], [r * 0.62, 0], [r * 0.80, 0.0012], [r * 1.25, 0.0074], [0, 0.0076]], f ? 14 : 5); if (o.blade) g.scale(1, 1, 2.3); H.add(MK.at(g, x, 0, z), stud, o.ss || { r: 0.4 }); }
+  }
+
   // ---------- the sky, for places without a roof ----------
   // Worked out once into a picture of every direction (again a few times a second when it moves), which the sky and the floor's
   // reflection then only have to look up. e is how high above the horizon a direction points; the horizon sits a little below eye
@@ -138,6 +148,12 @@ window.SportLooks = function (opt) {
       if(pr<.082){vec3 n=vec3(pp/.082,0.);n.z=sqrt(max(0.,1.-dot(n.xy,n.xy)));float li=clamp(dot(n,normalize(vec3(.7,.45,.55))),0.,1.);float bd=.5+.5*sin((ti*70.)+fb(pp*40.)*2.2);vec3 pc=mix(vec3(.80,.36,.22),vec3(1.,.74,.46),bd);c=mix(c,pc*(li*1.25+.03),smoothstep(.082,.0795,pr));}
       float fr=step(0.,-(pp.y*.957+pp.x*.29));float hid=(1.-fr)*step(pr,.080);c+=vec3(1.,.82,.60)*ring*.85*(1.-hid);c+=vec3(.5,.28,.16)*exp(-max(0.,pr-.08)*26.)*.35;
       if(e<0.)c=mix(vec3(.02,.016,.07),c,exp(e*9.));` },
+    harbor: { fps: 0, w: HIGH ? 2048 : 1024, src: `vec3 c=mix(vec3(.62,.80,.90),vec3(.16,.42,.78),smoothstep(0.,.55,e));c=mix(c,vec3(.05,.20,.55),smoothstep(.5,1.4,e));
+      float cl=fb(vec2(wx*4.+2.,e*13.+wy*4.));c=mix(c,vec3(1.05,1.03,1.),smoothstep(.50,.70,cl)*smoothstep(.01,.10,e)*smoothstep(1.,.3,e)*.92);c=mix(c,c*vec3(.86,.90,.97),smoothstep(.62,.80,cl)*smoothstep(.02,.10,e)*.5);
+      float sx=wrap(az+.75);c+=vec3(1.,.85,.55)*exp(-length(vec2(sx,e-.34))*9.)*1.2;
+      if(e<.0){float d=min(.12/max(.003,-e),40.);vec2 q=vec2(sin(az),cos(az))*d;float w=fb(q*vec2(3.2,5.)+1.);c=mix(vec3(.02,.20,.34),vec3(.06,.40,.52),w);c=mix(c,vec3(.42,.66,.78),smoothstep(6.,40.,d)*.75);c+=vec3(1.,.9,.7)*pow(ns(q*vec2(9.,16.)),9.)*exp(-abs(sx)*2.6)*2.6;}
+      float hl=(.018+.050*fb(vec2(wx*5.+3.,wy*5.)))*smoothstep(.35,.75,ns(vec2(wx*1.7+4.,wy*1.7+9.)));if(e>-.004&&e<hl){c=mix(vec3(.20,.42,.40),vec3(.40,.60,.62),smoothstep(0.,.05,e));}
+      for(int i=0;i<9;i++){float k=float(i),a0=-1.5+k*.37+.13*sin(k*5.1),sz=.034+.020*fract(k*.618);vec2 p=vec2(wrap(az-a0),e+.012+.006*fract(k*.37))/sz;if(p.y>0.&&p.y<2.4){float l=p.x+.06,h=1.-p.y/2.4;if(l>0.&&l<.80*h)c=mix(vec3(1.,.98,.93),vec3(.96,.42,.34),step(.5,fract(k*.5))*.0+step(.72,fract(k*.41)));if(l<-.10&&l>-.62*h)c=vec3(.93,.95,.97);}if(p.y<=0.&&p.y>-.30&&abs(p.x)<.75+p.y*.9)c=vec3(.10,.16,.24);}` },
     aurora: { stars: true, fps: 14, w: 512, src: `vec3 c=mix(vec3(.012,.07,.115),vec3(.006,.014,.05),smoothstep(0.,.7,e));
       for(int i=0;i<3;i++){float k=float(i);float bx=wrap(az+k*.55-.5);float w=.052+.05*k+.040*sin(az*3.1+uT*.10+k*2.1)+.026*sin(az*7.3-uT*.16+k*4.)+.07*(fb(vec2(wx*2.2+k*3.,wy*2.2+uT*.03))-.5);float h=e-w;float ry=.30+.70*ns(vec2(az*46.+k*11.+sin(e*20.+uT*.4)*.3,uT*.35));ry*=.65+.35*ns(vec2(az*13.-uT*.12,k*7.));float cur=smoothstep(-.012,.012,h)*exp(-max(h,0.)*(9.5-k*1.6))*ry*(.35+.95*ns(vec2(az*2.6+k*5.,uT*.07)));vec3 q=mix(vec3(.10,1.,.50),vec3(.10,.72,.95),smoothstep(.01,.09,h));q=mix(q,vec3(.62,.22,1.),smoothstep(.06,.22,h));q=mix(q,vec3(1.,.25,.62),smoothstep(.20,.46,h)*.6);c+=q*cur*(1.15-.2*k);}
       c+=vec3(.03,.30,.22)*exp(-max(e,0.)*5.)*.55;`, hills: `float m1=.026+.066*fb(vec2(wx*3.6+9.,wy*3.6))-.012,m2=.012+.055*fb(vec2(wx*5.+2.,wy*5.+6.));float rg=ns(vec2(az*60.,e*150.));
@@ -182,11 +198,29 @@ window.SportLooks = function (opt) {
   function effects(scene, small) { return { air: X.points(scene, small ? 420 : 700), floor: marks(scene, 90), bits: X.pieces(scene, bitG(), small ? 260 : 520, bitM()), rib: [X.ribbon(scene, 26, 9), X.ribbon(scene, 26, 7), X.ribbon(scene, 24, 3)], beams: beams(scene, 6), step(dt) { this.air.step(dt); this.floor.step(dt); this.bits.step(dt); }, clear() { this.air.clear(); this.floor.clear(); this.bits.clear(); this.rib.forEach((r) => r.clear()); this.beams.off(); } }; }
   const RAIN = (h) => X.hsl(h, 0.95, 0.62), GOLD = [1, 0.78, 0.30], PALE = [1, 0.96, 0.80];
 
+  // fireworks: boom(points, where, size, two colours)
+  const PARTY = [[1, 0.30, 0.42], [1, 0.78, 0.24], [0.24, 0.90, 0.92], [0.46, 0.92, 0.38], [0.76, 0.46, 1], [1, 1, 1]];
+  function boom(A, x, y, z, k, c, c2) { A.add({ x, y, z, life: 0.26, c: [1, 0.95, 0.85], kind: K.puff, glow: 0.8, s0: 0.6 * k, s1: 2.3 * k, a: 0.75, quick: 1 }); const n = HIGH ? 64 : 34; for (let i = 0; i < n; i++) { const e = Math.acos(1 - 2 * (i + 0.5) / n), a = i * 2.39996, s = sp(4.4, 5.4) * k; A.add({ x, y, z, vx: sin(e) * cos(a) * s, vy: cos(e) * s, vz: sin(e) * sin(a) * s * 0.5, drag: 1.5, g: 1.7 * k, life: sp(1.0, 1.7), c: i % 3 ? c : c2, kind: i % 4 ? K.dot : K.star, glow: 0.42, s0: 0.40 * k, s1: 0.07 * k }); } }
+
+  // ---------- what a stadium can have ----------
+  const lin = (c) => new T.Color().fromArray(MK.rgb(c));
+  // a dome of struts, triangle by triangle
+  function domeOf(D, R, cz) { // R: its three half widths, cz: where its middle is. D: d how fine, r how thick, c and c2 its colours, glass
+    const g = new T.Group(), base = new T.IcosahedronGeometry(1, D.d), E = new T.EdgesGeometry(base, 0.01).attributes.position.array, at = (i) => V(E[i] * R[0], E[i + 1] * R[1], E[i + 2] * R[2] + cz), list = []; for (let i = 0; i < E.length; i += 6) if (E[i + 1] > -0.02 && E[i + 4] > -0.02) list.push([at(i), at(i + 3)]);
+    const im = new T.InstancedMesh(new T.CylinderGeometry(D.r, D.r, 1, 6, 1), new T.MeshBasicMaterial({ fog: false }), list.length), o = new T.Object3D(), up = V(0, 1, 0), d = V(0, 0, 0), a = lin(D.c), b = lin(D.c2), c = new T.Color(); list.forEach(([p, q], i) => { d.subVectors(q, p); o.position.copy(p).addScaledVector(d, 0.5); o.scale.set(1, d.length(), 1); o.quaternion.setFromUnitVectors(up, d.normalize()); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, c.copy(b).lerp(a, clamp(0.25 + 0.6 * abs(d.x) + 0.3 * (o.position.y / R[1]), 0, 1))); }); im.frustumCulled = false; g.add(im);
+    if (D.glass) { const m = new T.Mesh(base, new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.BackSide, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor, uniforms: { uT: time }, vertexShader: 'varying vec3 vP,vN;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;vN=normalize(position);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}', fragmentShader: 'varying vec3 vP,vN;uniform float uT;void main(){vec3 fn=normalize(cross(dFdx(vP),dFdy(vP)));vec3 v=normalize(vP-cameraPosition);float f=1.-abs(dot(v,fn));float h=fract(sin(dot(floor(fn*40.),vec3(12.9,78.2,37.7)))*43758.5);float sh=pow(max(0.,dot(reflect(v,fn),normalize(vec3(-.3,.8,.4)))),14.);gl_FragColor=vec4((vec3(.10,.34,.40)*pow(f,2.)*.45+vec3(.35,.8,.9)*sh*.55)*(.5+.7*h)*smoothstep(-.02,.06,vN.y),0.);}' })); m.scale.set(R[0], R[1], R[2]); m.position.z = cz; m.renderOrder = -7; m.frustumCulled = false; g.add(m); } else base.dispose();
+    im.renderOrder = -8; return g;
+  }
+  // lights held up in the crowd, in waves of colour (k: how bright)
+  function sticksOf(list, cols, k) { const n = Math.min(list.length, HIGH ? 1500 : 500), P = new Float32Array(n * 3), A = new Float32Array(n * 4), pal = cols.map(lin); for (let i = 0; i < n; i++) { const s = list[Math.floor(rnd() * list.length)]; P.set([s.x, s.y + 1.15, s.z], i * 3); const c = pal[Math.floor(rnd() * pal.length)]; A.set([c.r, c.g, c.b, rnd()], i * 4); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('aS', new T.BufferAttribute(A, 4));
+    const m = new T.Points(g, new T.ShaderMaterial({ uniforms: { uT: time, uP: { value: 1 }, uK: { value: k || 0.55 } }, transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor, vertexShader: 'attribute vec4 aS;uniform float uT,uP,uK;varying vec4 vC;void main(){vec3 p=position;p.x+=.25*sin(uT*2.2+p.z*.16);p.y+=.15*abs(sin(uT*2.2+p.z*.16));vec4 q=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*q;float w=.5+.5*sin(p.z*.09+p.x*.05-uT*1.4);gl_PointSize=min(26.,uP*(.55+.35*w)/max(1.,-q.z));vC=vec4(aS.rgb,uK*(.30+.70*w)*(.6+.4*sin(uT*3.*(.5+aS.w)+aS.w*50.)));}', fragmentShader: 'varying vec4 vC;void main(){float r=length(gl_PointCoord*2.-1.);float a=exp(-r*r*5.)*smoothstep(1.,.7,r)*vC.a;gl_FragColor=vec4((sqrt(vC.rgb)+.45*exp(-r*r*16.))*a,0.);}' })); m.frustumCulled = false; m.onBeforeRender = (r, sc2, cam) => { m.material.uniforms.uP.value = r.getContext().drawingBufferHeight / Math.tan(cam.fov * PI / 360) * 0.75; }; return m; }
+
+
   // ---------- poses ----------
   const pulse = (t, a, w) => Math.exp(-Math.pow((t - a) / w, 2)), ease = (a, b, t) => step(a, b, t);
   function hop(Q, t, h) { const q = clamp(t, 0, 1), a = sin(q * PI); Q.ll = Q.rl = 0.42 * (1 - a) + 0.06; Q.lk = Q.rk = 0.86 * (1 - a) + 0.12; Q.lf = Q.rf = 0.40 * (1 - a) - 0.5 * a; Q.float = a > 0.12 ? 1 : 0; return a * h; }
   function stand(Q, w) { Q.ll = Q.rl = 0.10; Q.lk = Q.rk = 0.20; Q.lf = Q.rf = 0.10; Q.lz = Q.rz = w || 0.12; }
 
   return { K, PI, TAU, sin, cos, abs, sqrt, rnd, hex: X.hex, clamp, mix, step, sp, any: (a) => a[Math.floor(rnd() * a.length)], V, time, rows, sp2, light, lamp, line, poly, star5, waves, rope, pines, tubes, city, weave, heavens, gilt, damask, ombre, laurel, CLOTH, cloth, seen, apart,
-    UP, SOLE, CUFF, QTR, shoe, shoes, tri, glowS, shine, rainbow, badge, wing, SKY, DIP, NOISE, LOOKUP, skyMaker, heavensOf, DOTS, MARK, marks, beams, effects, RAIN, GOLD, PALE, pulse, ease, hop, stand };
+    UP, SOLE, CUFF, QTR, shoe, shoes, tri, glowS, shine, rainbow, badge, wing, SKY, DIP, NOISE, LOOKUP, skyMaker, heavensOf, DOTS, MARK, marks, beams, effects, RAIN, GOLD, PALE, studs, PARTY, boom, domeOf, sticksOf, lin, pulse, ease, hop, stand };
 };
