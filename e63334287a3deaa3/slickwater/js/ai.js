@@ -272,7 +272,7 @@
     // at the cell's middle, half a metre short of his cover spot, and run on the spot there for good)
     var tgt = g.pathI >= g.path.length - 1 ? (_goal.x = x, _goal.z = z, _goal) : g.path[g.pathI];
     var dx = tgt.x - g.pos.x, dz = tgt.z - g.pos.z, d = Math.hypot(dx, dz);
-    if ((d < 0.6 || (d < 1.6 && g.stuckT > 0.5)) && g.pathI < g.path.length - 1) { g.pathI++; return goTo(g, x, z, 0); }   // (someone standing on a waypoint can't be walked onto: go on to the next one)
+    if ((d < (g.path.fine ? 0.3 : 0.6) || (d < 1.6 && g.stuckT > 0.5)) && g.pathI < g.path.length - 1) { g.pathI++; return goTo(g, x, z, 0); }   // (someone standing on a waypoint can't be walked onto: go on to the next one)
     return { dx: d > 1e-3 ? dx / d : 0, dz: d > 1e-3 ? dz / d : 0, d: Math.hypot(x - g.pos.x, z - g.pos.z) };
   }
   function moveBody(e, dx, dz, speed, dt, faceMove) {
@@ -316,18 +316,19 @@
   var _cl = [], _top = [];
   // where he steps to fire: over low cover he stands up on the spot, at a corner he steps out past the end
   function peekAt(c) {
-    if (c.pk && c.pkv === W.nav.v) return c.pk; c.pkv = W.nav.v; if (c.low) return (c.pk = { x: c.x, z: c.z, y: c.y }); if (!c.edge) return (c.pk = null);
-    var tx = -c.dz, tz = c.dx, s = (c.x - c.box.x) * tx + (c.z - c.box.z) * tz >= 0 ? 1 : -1, x = c.x + tx * s * 1.05, z = c.z + tz * s * 1.05;
-    c.pk = W.navOk(x, z) && !W.blocked(x, c.y + 0.1, z, TU.radius, 1.5) ? { x: x, z: z, y: c.y } : null; return c.pk;
+    if (c.fix || c.pk && c.pkv === W.nav.v) return c.pk; c.pkv = W.nav.v; if (c.low) return (c.pk = { x: c.x, z: c.z, y: c.y }); if (!c.edge) return (c.pk = null);
+    var tx = -c.dz, tz = c.dx, s = (c.x - c.box.x) * tx + (c.z - c.box.z) * tz >= 0 ? 1 : -1, k, x, z; c.pk = null;
+    for (k = 1.05; k > 0.6 && !c.pk; k -= 0.35) { x = c.x + tx * s * k; z = c.z + tz * s * k; if (W.navOk(x, z) && !W.blocked(x, c.y + 0.1, z, TU.radius, 1.5)) c.pk = { x: x, z: z, y: c.y }; if (!c.room) break; }   // (in a room a shorter step will do)
+    return c.pk;
   }
   function pickCover(g, kp) {
     var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z), rm = RP.Rooms && RP.Rooms.of(g.pos.x, g.pos.z, g.pos.y + 0.5), rid = rm ? rm.id : null;
     for (i = 0; i < pts.length; i++) {
-      var c = pts[i]; if (rid && !g.retreat && c.box.room !== rid) continue;     // (indoors: he doesn't leave the room to look for something to hide behind)
+      var c = pts[i], near = rid || c.room ? 2.4 : 3.5, nice = rid || c.room ? 4.5 : 7; if (rid && !g.retreat ? c.room !== rid : c.room && c.room !== rid) continue;     // (indoors: he doesn't leave the room to look for something to hide behind)
       if (c.taken && c.taken !== g && c.taken.alive && !c.taken.ko || c === g.badCover || Math.abs(c.y - g.pos.y) > 4) continue;
-      var px = kp.x - c.x, pz = kp.z - c.z, dpc = Math.hypot(px, pz) || 1, protect = (px * c.dx + pz * c.dz) / dpc; if (protect < 0.4 || dpc < 3.5 || !peekAt(c)) continue;
+      var px = kp.x - c.x, pz = kp.z - c.z, dpc = Math.hypot(px, pz) || 1, protect = (px * c.dx + pz * c.dz) / dpc; if (protect < 0.4 || dpc < near || !peekAt(c)) continue;
       var dSelf = Math.hypot(c.x - g.pos.x, c.z - g.pos.z), s = protect * 3 - dSelf * 0.2;
-      if (dpc > range) s -= (dpc - range) * 0.25; if (dpc < 7) s -= (7 - dpc) * 0.9;
+      if (dpc > range) s -= (dpc - range) * 0.25; if (dpc < nice) s -= (nice - dpc) * 0.9;
       if (((c.x - g.pos.x) * (kp.x - g.pos.x) + (c.z - g.pos.z) * (kp.z - g.pos.z)) > me * me * 0.8 && dSelf > me * 0.8) s -= 6;   // (never past you)
       if (g.retreat) s += dpc * 0.22; else s -= Math.abs(dpc - range * 0.55) * 0.06 * g.ty.aggr;
       if (g.flank) s += (1 - Math.abs((c.x - kp.x) * fx + (c.z - kp.z) * fz) / dpc) * 5;                       // to your side, out of what you are looking at
@@ -543,7 +544,7 @@
     for (var i = 0; i < RP.G.ents.length; i++) { var o = RP.G.ents[i]; if (o === g || o === p || !o.alive || o.down) continue; var ox = o.pos.x - g.pos.x, oz = o.pos.z - g.pos.z, sx = (p.pos.x - g.pos.x) / dP, sz = (p.pos.z - g.pos.z) / dP, t = ox * sx + oz * sz; if (t > 0.3 && t < dP && Math.abs(ox * sz - oz * sx) < 0.55) { g.fireCd = 0.25; g.coverT -= 0.4; return; } }
     guardFire(g, p, dP, df);
   }
-  function broken(g, kp) { var c = g.cover, x = kp.x - c.x, z = kp.z - c.z, L = Math.hypot(x, z) || 1; return (x * c.dx + z * c.dz) / L < 0.15 || L < 3; }
+  function broken(g, kp) { var c = g.cover, x = kp.x - c.x, z = kp.z - c.z, L = Math.hypot(x, z) || 1; return (x * c.dx + z * c.dz) / L < 0.15 || L < (c.room ? 2 : 3); }
   function toss(g, id, at) {
     say(g, 'nade', true); var from = g.pos.clone(); from.y += 1.6; var dx = at.x - from.x, dz = at.z - from.z, tf = Math.hypot(dx, dz) / 12, v = new T.Vector3(dx / tf, (at.y - from.y + 0.5 * 9.8 * tf * tf) / tf, dz / tf);
     g.actor.playUpper('throw', { speed: 1.5 }); RP.after(0.5, function () { if (g.alive && !g.ko && !g.down) RP.Combat.throwProj(id, g, from, v, WP.DEFS[id]); });

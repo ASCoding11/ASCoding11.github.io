@@ -10,7 +10,7 @@
  *
  * In the street: chevrons on the road before and through every turn when you drive (Settings: turns, all the way, off), and at the goal a dial
  * of light on the ground with a soft column over it. Two draw calls, 500 triangles.
- * A person on foot may walk against the traffic, so on foot the shorter of the two ways round is taken.
+ * A person on foot may walk against the traffic and through a park, but not along a highway (route's last argument).
  */
 (function () {
   'use strict';
@@ -36,9 +36,8 @@
   }
 
   // ------------------------------------------------------------------ the route
-  function flip(w) { var P = [], i; for (i = w.P.length - 2; i >= 0; i -= 2) P.push(w.P[i], w.P[i + 1]); return { P: P, L: w.L, E: w.E.slice().reverse().map(function (q) { return [q[0], -q[1]]; }) }; }
   S.find = function (x0, z0, x1, z1, foot, y0, y1) {
-    var a = RP.Roads.route(x0, z0, x1, z1, y0, y1), b, i; if (foot) { b = RP.Roads.route(x1, z1, x0, z0, y1, y0); if (b && (!a || b.L < a.L - 5)) a = flip(b); } if (!a || a.P.length < 4) return null;
+    var a = RP.Roads.route(x0, z0, x1, z1, y0, y1, foot), i; if (!a || a.P.length < 4) return null;
     var P = a.P, s = [0]; for (i = 2; i < P.length; i += 2) s.push(s[s.length - 1] + Math.hypot(P[i] - P[i - 2], P[i + 1] - P[i - 1])); return { P: P, S: s, L: s[s.length - 1], turns: turns(a, P, s), to: { x: x1, z: z1 }, foot: !!foot };
   };
   function yawAt(q, end) { var e = q[0], d = q[1], l = Math.min(9, e.L / 2), s = end === (d > 0) ? e.L - l : l, a = RP.Roads.at(e, s, 0, _a); return d > 0 ? a.yaw : a.yaw + Math.PI; }
@@ -74,14 +73,14 @@
     var n = w.P.length, d = Math.hypot(w.P[n - 2] - g.x, w.P[n - 1] - g.z); if (d < 260) p.lineTo(g.x, g.z);
   }
   function drop() { S.way = null; S.path = null; S.next = null; idx = 0; drawn = -1; }
-  S.again = function () { askT = 0; drop(); };
+  S.again = function () { askT = 0; drop(); if (G.player) watch(0); };   // (at once, also while the game stands still behind the map)
 
   function watch(dt) {
     var p = G.player, at = p.vehicle ? p.vehicle.pos : p.pos, g = S.goal = goal(), car = !!p.vehicle; askT -= dt;
     if (!g) { if (S.way) drop(); S.left = 0; forId = null; return; }
     var far = Math.hypot(g.x - at.x, g.z - at.z), id = g.mark ? g.mark.id : 'obj', w = S.way;
     if (forId !== id) { forId = id; askT = 0; drop(); w = null; }
-    if (far < (car ? 24 : 34) || car && p.vehicle.ty.water) { drop(); S.left = far; return; }
+    if (far < (car ? 24 : 34) || car && (p.vehicle.ty.water || p.vehicle.ty.air)) { drop(); S.left = far; return; }
     var off = w ? follow(w, at.x, at.z) : 0; offT = w && off > (car ? 26 : 45) ? offT + dt : 0;
     var moved = w && Math.hypot(w.to.x - g.x, w.to.z - g.z) > 14;
     if (askT <= 0 && (!w || moved || offT > 0.5 || (car !== wasCar && w.foot === car))) { askT = moved ? 1.6 : 2.2; offT = 0; idx = 0; drawn = -1; S.way = w = S.find(at.x, at.z, g.x, g.z, !car, at.y, g.y); if (w) follow(w, at.x, at.z); }
@@ -111,7 +110,7 @@
   function deck(x, y, z) { var h = RP.Roads.deck(x, z, y + 2.5); return h == null ? (RP.City.floor(x, z) > 0.1 ? 0.17 : 0.03) : h + 0.05; }
   function street(dt) {
     var p = G.player, w = S.way, g = S.goal, u = spot.u, mode = RP.settings.wayMarks || 'turns', n = 0, i; u.uT.value += dt; u.uK.value = 1 + RP.night * 0.5;
-    if (w && p.vehicle && !p.vehicle.ty.water && mode !== 'off') {
+    if (w && p.vehicle && !p.vehicle.ty.water && !p.vehicle.ty.air && mode !== 'off') {
       var A = chev.geometry.attributes.at, F = chev.geometry.attributes.fd, y0 = p.vehicle.pos.y, first = Math.ceil((S.at + 5) / STEP) * STEP;
       for (i = 0; i < 40 && n < N; i++) {
         var s = first + i * STEP, d = s - S.at, f = M.clamp((d - 4) / 7, 0, 1) * M.clamp((118 - d) / 30, 0, 1); if (s > w.L || d > 118) break;
