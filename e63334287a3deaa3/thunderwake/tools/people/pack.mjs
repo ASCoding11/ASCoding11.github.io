@@ -1,0 +1,59 @@
+// Packs a person from people.py (raw.json, raw.bin, color.webp, normal.webp) into the GLB the game loads: two
+// lower-detail copies that share the full one's vertices (only their triangle lists differ), small vertex formats and
+// meshopt compression (EXT_meshopt_compression).    node pack.mjs <raw folder>/<kind> <out.glb>
+import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
+const req = createRequire(process.env.MESHOPT_DIR ? path.join(process.env.MESHOPT_DIR, 'x.js') : import.meta.url);
+const { MeshoptEncoder: E, MeshoptSimplifier: S } = req('meshoptimizer'); await E.ready; await S.ready;
+const dir = process.argv[2], out = process.argv[3], man = JSON.parse(fs.readFileSync(dir + '/raw.json')), raw = fs.readFileSync(dir + '/raw.bin');
+const LODS = [[0.36, 0.012], [0.12, 0.05]];
+const at = (o, n, T) => new T(raw.buffer.slice(raw.byteOffset + o, raw.byteOffset + o + n * 4));
+const chunks = []; let len = 0; const views = [], acc = [];
+function push(b) { const p = (4 - len % 4) % 4; if (p) { chunks.push(Buffer.alloc(p)); len += p; } const o = len; chunks.push(Buffer.from(b.buffer, b.byteOffset, b.byteLength)); len += b.byteLength; return o; }
+let fall = 0;
+function view(src, count, stride, mode, filter, target) {
+  const enc = E.encodeGltfBuffer(src, count, stride, mode); const o = push(enc); const v = { buffer: 1, byteOffset: fall, byteLength: count * stride, extensions: { EXT_meshopt_compression: { buffer: 0, byteOffset: o, byteLength: enc.byteLength, byteStride: stride, count, mode } } };
+  if (mode === 'ATTRIBUTES') v.byteStride = stride; if (target) v.target = target; if (filter) v.extensions.EXT_meshopt_compression.filter = filter;
+  fall += Math.ceil(count * stride / 4) * 4; views.push(v); return views.length - 1;
+}
+const u8 = a => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
+const meshes = [], nodes = [], info = [];
+for (const m of man.meshes) {
+  const n = m.n, pos = at(m.at.pos, n * 3, Float32Array), nrm = at(m.at.nrm, n * 3, Float32Array), uv = at(m.at.uv, n * 2, Float32Array), mat = at(m.at.mat, n * 4, Float32Array), jnt = at(m.at.jnt, n * 4, Uint32Array), wgt = at(m.at.wgt, n * 4, Float32Array), idx = at(m.at.idx, m.tris * 3, Uint32Array);
+  const lists = [idx];
+  if (m.name === 'Body') {
+    // simplify on position, normal and texture position together, so seams and lapels hold
+    const attr = new Float32Array(n * 6); for (let i = 0; i < n; i++) { attr.set(nrm.subarray(i * 3, i * 3 + 3), i * 6); attr[i * 6 + 3] = uv[i * 2]; attr[i * 6 + 4] = uv[i * 2 + 1]; attr[i * 6 + 5] = mat[i * 4]; }
+    for (const [t, e] of LODS) { const [r] = S.simplifyWithAttributes(idx, pos, 3, attr, 6, [0.35, 0.35, 0.35, 1.2, 1.2, 0.2], null, Math.floor(idx.length * t / 3) * 3, e, ['Prune']); lists.push(new Uint32Array(r)); }
+  }
+  const [remap, uniq] = E.reorderMesh(lists[0], true, true); let next = uniq;
+  for (let k = 1; k < lists.length; k++) { const l = lists[k]; for (let i = 0; i < l.length; i++) { if (remap[l[i]] === 0xffffffff) remap[l[i]] = next++; l[i] = remap[l[i]]; } }
+  const N = next, P = new Float32Array(N * 3), Q = new Float32Array(N * 4), U = new Uint16Array(N * 2), M = new Uint8Array(N * 4), J = new Uint8Array(N * 4), W = new Uint8Array(N * 4); let lo = [9, 9, 9], hi = [-9, -9, -9];
+  for (let i = 0; i < n; i++) {
+    const r = remap[i]; if (r === 0xffffffff) continue;
+    for (let c = 0; c < 3; c++) { P[r * 3 + c] = pos[i * 3 + c]; Q[r * 4 + c] = nrm[i * 3 + c]; lo[c] = Math.min(lo[c], pos[i * 3 + c]); hi[c] = Math.max(hi[c], pos[i * 3 + c]); }
+    for (let c = 0; c < 2; c++) U[r * 2 + c] = Math.round(Math.min(1, Math.max(0, uv[i * 2 + c])) * 65535);
+    let s = 0, big = 0; for (let c = 0; c < 4; c++) { M[r * 4 + c] = Math.round(mat[i * 4 + c] * 255); J[r * 4 + c] = jnt[i * 4 + c]; W[r * 4 + c] = Math.round(wgt[i * 4 + c] * 255); s += W[r * 4 + c]; if (W[r * 4 + c] > W[r * 4 + big]) big = c; } W[r * 4 + big] += 255 - s;
+  }
+  const A = (bv, ct, type, count, extra) => { acc.push(Object.assign({ bufferView: bv, componentType: ct, count, type }, extra)); return acc.length - 1; };
+  const at2 = {
+    POSITION: A(view(E.encodeFilterExp(P, N, 12, 15, 'SharedVector'), N, 12, 'ATTRIBUTES', 'EXPONENTIAL', 34962), 5126, 'VEC3', N, { min: lo, max: hi }),
+    NORMAL: A(view(E.encodeFilterOct(Q, N, 4, 8), N, 4, 'ATTRIBUTES', 'OCTAHEDRAL', 34962), 5120, 'VEC3', N, { normalized: true }),
+    TEXCOORD_0: A(view(u8(U), N, 4, 'ATTRIBUTES', null, 34962), 5123, 'VEC2', N, { normalized: true }),
+    JOINTS_0: A(view(J, N, 4, 'ATTRIBUTES', null, 34962), 5121, 'VEC4', N), WEIGHTS_0: A(view(W, N, 4, 'ATTRIBUTES', null, 34962), 5121, 'VEC4', N, { normalized: true }),
+    _MAT: A(view(M, N, 4, 'ATTRIBUTES', null, 34962), 5121, 'VEC4', N, { normalized: true })
+  };
+  lists.forEach((l, k) => { const I = new Uint16Array(l); if (k) { const c = new Uint32Array(l); } meshes.push({ name: k ? 'LOD' + k : m.name, primitives: [{ attributes: at2, indices: A(view(u8(I), I.length, 2, 'TRIANGLES', null, 34963), 5123, 'SCALAR', I.length), material: m.name === 'Hair' ? 1 : 0 }] }); info.push(meshes.at(-1).name + ' ' + l.length / 3); });
+}
+const ibm = new Float32Array(67 * 16); man.joints.forEach((j, i) => ibm.set(j.ibm, i * 16)); const bv0 = push(ibm); views.push({ buffer: 0, byteOffset: bv0, byteLength: ibm.byteLength }); acc.push({ bufferView: views.length - 1, componentType: 5126, count: 67, type: 'MAT4' }); const ibmA = acc.length - 1;
+const images = ['color', 'normal'].map(f => { const b = fs.readFileSync(`${dir}/${f}.webp`); const o = push(b); views.push({ buffer: 0, byteOffset: o, byteLength: b.length }); return { bufferView: views.length - 1, mimeType: 'image/webp', name: f }; });
+man.joints.forEach((j, i) => { const n = { name: j.name, translation: j.t, rotation: j.q }; const c = man.joints.map((k, q) => k.parent === i ? q : -1).filter(q => q >= 0); if (c.length) n.children = c; nodes.push(n); });
+const top = [0]; meshes.forEach((m, i) => { nodes.push({ name: m.name, mesh: i, skin: 0 }); top.push(nodes.length - 1); }); nodes.push({ name: 'Armature', children: top, extras: { h: man.height, eyes: man.eyes } });
+while (len % 4) { chunks.push(Buffer.alloc(1)); len++; }
+const hair = meshes.some(m => m.name === 'Hair');
+const js = { asset: { version: '2.0', generator: 'Thunderwake tools/people (from Microsoft Rocketbox, MIT)', copyright: 'Avatar (c) 2020 Microsoft, MIT License' }, scene: 0, scenes: [{ nodes: [nodes.length - 1] }], nodes, meshes,
+  materials: [{ name: 'Body', pbrMetallicRoughness: { baseColorTexture: { index: 0 }, metallicFactor: 0, roughnessFactor: 0.9 }, normalTexture: { index: 1 } }].concat(hair ? [{ name: 'Hair', alphaMode: 'MASK', alphaCutoff: 0.4, doubleSided: true, pbrMetallicRoughness: { baseColorTexture: { index: 0 }, metallicFactor: 0, roughnessFactor: 0.8 } }] : []),
+  textures: images.map((_, i) => ({ sampler: 0, extensions: { EXT_texture_webp: { source: i } } })), images, samplers: [{ magFilter: 9729, minFilter: 9987, wrapS: 33071, wrapT: 33071 }], skins: [{ joints: man.joints.map((_, i) => i), inverseBindMatrices: ibmA, skeleton: 0 }],
+  accessors: acc, bufferViews: views, buffers: [{ byteLength: len }, { byteLength: fall, extensions: { EXT_meshopt_compression: { fallback: true } } }], extensionsUsed: ['EXT_meshopt_compression', 'EXT_texture_webp', 'KHR_mesh_quantization'], extensionsRequired: ['EXT_meshopt_compression', 'EXT_texture_webp', 'KHR_mesh_quantization'] };
+let jb = Buffer.from(JSON.stringify(js)); jb = Buffer.concat([jb, Buffer.alloc((4 - jb.length % 4) % 4, 32)]); const bin = Buffer.concat(chunks), h = Buffer.alloc(20), h2 = Buffer.alloc(8);
+h.writeUInt32LE(0x46546C67, 0); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + jb.length + bin.length, 8); h.writeUInt32LE(jb.length, 12); h.writeUInt32LE(0x4E4F534A, 16); h2.writeUInt32LE(bin.length, 0); h2.writeUInt32LE(0x004E4942, 4);
+fs.writeFileSync(out, Buffer.concat([h, jb, h2, bin])); console.log(path.basename(out), Math.round(fs.statSync(out).size / 1024) + ' KB', info.join(', '));
