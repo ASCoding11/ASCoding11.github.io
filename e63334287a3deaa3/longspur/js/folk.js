@@ -7,10 +7,10 @@
  *   actor.gun            'revolver' | 'rifle' | 'shot' | null             actor.drawn                      gun in hand
  *   mount.ctl            { a: heading it wants (or null), v: speed it wants }
  *
- * People are MK.human (../modelkit.js) dressed for the 1880s: a long-sleeved shirt, often a waistcoat, boots, and a hat,
- * bandana, badge, holster or long skirt added through its `extra` hook. Horses are the animals in animals.js.
+ * People are made in people.js (real bodies and faces from files, dressed for the 1880s, with a hat, bandana, badge,
+ * gun belt or long skirt fitted to each); their guns are the shapes in arms.js. Horses are the animals in animals.js.
  *
- *   LS.folk.person(look) -> MK rig         look: { seed, woman, hat, mask, star, holster, shirt, vest, pants, skin, h }
+ *   LS.folk.person(look) -> rig            look: { seed, woman, team, hat, mask, star, holster, shirt, vest, pants, body, head, nth }
  *   new LS.folk.Actor(look, x, z, heading) .place() .hurt(damage, by, part) .eye(v) .muzzle(v) .ride(mount) .off()
  *   new LS.folk.Mount(coat, x, z, heading, tack)    coat: bay | chestnut | black | palomino | grey
  *   LS.folk.list, LS.folk.mounts           everyone alive in the world
@@ -27,51 +27,21 @@ const UP = new T.Vector3(0, 1, 0), XA = new T.Vector3(1, 0, 0), ONE = ['neck', '
 const COWER = [[-2.5, 0, 0.1], [-2.6, 0, -0.1], [-2.0, 0, 0], [-1.9, 0, 0], [0.35, 0, 0]].map((e) => new T.Quaternion().setFromEuler(new T.Euler(e[0], e[1], e[2])));
 // How a hand sits on a gun, in the gun's own space (z along the barrel, y up, x to its left). grab(fingers, palm, left, at):
 // which way the knuckles point from the wrist, which way the palm faces, and where the middle of the palm goes; q turns
-// the hand bone's own axes into the gun's. The model's hand has no finger joints, so a hand with a gun in it is drawn
-// as a fist (FIST: shorter and thicker). The right hand on a revolver's grip or the wrist of a stock, the left under a fore-end.
+// the hand bone's own axes into the gun's. The right hand on a revolver's grip or the wrist of a stock, the left under a
+// fore-end. The fingers close round what they hold (rig.curl: thumb, index, middle, ring, little; 0 loose, 1 shut).
 const grab = (f, n, left, at) => { const y = new T.Vector3(-f[0], -f[1], -f[2]).normalize(), x = new T.Vector3(n[0], n[1], n[2]).multiplyScalar(left ? -1 : 1); x.addScaledVector(y, -x.dot(y)).normalize();
   const q = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, new T.Vector3().crossVectors(x, y))); return { q, qi: q.clone().invert(), p: new T.Vector3(at[0], at[1], at[2]) }; };
-const HOLD = [grab([0, -0.34, 0.94], [1, 0, 0], false, [-0.006, -0.026, -0.02]), grab([0, 0.12, 1], [1, 0.25, 0], false, [-0.014, 0.016, -0.1])];
-const FORE = grab([-0.5, 0.5, 0.7], [-0.45, 0.85, 0], true, [0.016, 0.0, 0]), FIST = new T.Vector3(1.45, 0.58, 1), OPEN = new T.Vector3(1, 1, 1);
+const HOLD = [grab([0, -0.34, 0.94], [1, 0, 0], false, [0, -0.012, -0.0355]), grab([0, 0.36, 0.93], [1, 0.3, 0], false, [0, 0.02, -0.105])];
+const FORE = grab([-0.72, 0.42, 0.55], [-0.4, 0.9, 0], true, [0, 0.03, 0]), LOOSE = [0, 0, 0, 0, 0], GRIP = [0.55, 0.5, 0.92, 1, 1], STOCK = [0.5, 0.45, 0.85, 0.95, 1], CUP = [0.35, 0.72, 0.78, 0.8, 0.8], F5 = [0, 0, 0, 0, 0];
 
 // ---------- how people look ----------
-const SKIN = ['#e0ac84', '#c68a62', '#a8704a', '#8a5a3c', '#6b4530', '#d9a078'], HAIRC = ['#2a1c14', '#3d2b1c', '#59402a', '#1a1412', '#8a6a44', '#9a958e', '#6b2f1a'];
-const SHIRT = ['#b8a98c', '#8f9aa6', '#a65b45', '#6d7a5e', '#c9c2b2', '#77634f', '#93846a', '#5d6a7d'], VEST = ['#3a2e23', '#4b3a2c', '#2b2f3a', '#5a4632', '#3d4034', '#5b2f28'];
-const PANTS = ['#3a3530', '#4a4034', '#2f3640', '#5b4a38', '#44403a'], HATC = ['#3a2c20', '#5a4632', '#1f1b18', '#8a7658', '#b9a888', '#4a4038'], DRESS = ['#6b4a5a', '#4f6272', '#7a6a48', '#5a6b4f', '#8a5348', '#77706a'];
-folk.person = function (o) {
-  const r = LS.rand((o.seed || 1) * 7919 + 13), pk = (a) => a[Math.floor(r() * a.length)], woman = !!o.woman, H = o.h || (woman ? 1.6 + r() * 0.08 : 1.73 + r() * 0.12);
-  const skin = o.skin || pk(SKIN), shirt = o.shirt || pk(woman ? DRESS : SHIRT), vest = woman || o.vest === 0 ? null : o.vest || (r() < 0.62 ? pk(VEST) : null), pants = o.pants || pk(PANTS);
-  const hatC = o.hat === 0 ? null : o.hat || (woman ? (r() < 0.45 ? pk(HATC) : null) : r() < 0.9 ? pk(HATC) : null), hairC = o.hair || pk(HAIRC), beard = woman ? 0 : o.beard != null ? o.beard : r() < 0.55 ? 0.3 + r() * 0.7 : 0;
-  const top = { kind: 'long', c: vest || shirt, sleeve: shirt, tuck: true }; if (vest) top.paint = (x, y, z) => (z > 0.02 && y > 0.6 && Math.abs(x) < 0.012 + (y - 0.6) * 0.14 ? shirt : vest);
-  const extra = (add, J) => {
-    const pt = (g, c, rr, m) => MK.paint(g, c, { r: rr == null ? 0.85 : rr, m: m || 0 });
-    if (hatC) { const y = J.head + 0.03 * H, w = (woman ? 0.092 : 0.108) * H, dk = MK.mix(hatC, '#000000', 0.35);
-      add(pt(MK.at(MK.blob(16, 6, (d) => [d[0] * w, d[1] * 0.005 * H + 0.026 * H * d[0] * d[0] - 0.008 * H * d[2] * d[2], d[2] * w * 1.14]), 0, y, 0.004 * H), hatC, 0.9), 'head');
-      add(pt(MK.at(MK.blob(14, 9, (d) => { const up = Math.max(0, d[1]); return [d[0] * 0.052 * H * (1 - 0.14 * up), d[1] > 0 ? d[1] * 0.074 * H - 0.014 * H * Math.exp(-d[0] * d[0] * 26) * up * up : d[1] * 0.008 * H, d[2] * 0.062 * H * (1 - 0.1 * up)]; }), 0, y + 0.004 * H, 0.002 * H), (x, yy) => (yy < y + 0.02 * H ? dk : hatC), 0.9), 'head'); }
-    if (o.mask) add(pt(MK.at(MK.ball(0.0465 * H, 0.031 * H, 0.057 * H, 10), 0, J.head - 0.037 * H, 0.011 * H), o.mask, 0.95), 'head');
-    if (o.star) add(pt(MK.at(MK.ball(0.015 * H, 0.015 * H, 0.004 * H, 6), 0.046 * H, 0.742 * H, 0.066 * H), '#e0a83a', 0.3, 1), 'chest');
-    if (o.holster) { add(pt(MK.at(MK.box(0.03 * H, 0.09 * H, 0.05 * H, 0.008 * H), -0.103 * H, 0.47 * H, 0.004 * H), '#2f1c12', 0.6), 'thR'); add(pt(MK.at(MK.box(0.022 * H, 0.04 * H, 0.03 * H, 0.006 * H), -0.106 * H, 0.525 * H, -0.004 * H), '#4a2f1c', 0.6), 'thR'); }
-    // a long full skirt. Each side goes with the thigh under it, more so towards the hem, so a walking leg carries the cloth with it instead of coming through
-    if (woman) { const bi = (n) => MK.bones.indexOf(n), HI = bi('hips'), TL = bi('thL'), TR = bi('thR');
-      add(pt(MK.loft([{ y: 0.6 * H, w: 0.082 * H, f: 0.06 * H, b: 0.056 * H }, { y: 0.5 * H, w: 0.118 * H, f: 0.094 * H, b: 0.106 * H }, { y: 0.3 * H, w: 0.16 * H, f: 0.15 * H, b: 0.172 * H }, { y: 0.04 * H, w: 0.2 * H, f: 0.2 * H, b: 0.236 * H }], { seg: 14, sub: 3, cap: 'none' }), (x, y) => MK.mix(shirt, '#000000', 0.12 + 0.1 * Math.sin(Math.atan2(x, 0.1) * 9)), 0.9),
-        (x, y) => { const t = 0.72 * smooth(0.55 * H, 0.16 * H, y), l = smooth(-0.07 * H, 0.07 * H, x); return [HI, 1 - t, TL, t * l, TR, t * (1 - l)]; }); }
-  };
-  return MK.human({ h: H, detail: o.detail == null ? 1 : o.detail, skin, hair: { style: woman ? 'long' : hatC ? 'short' : pk(['short', 'side', 'buzz', 'fade']), color: hairC }, face: { beard },
-    build: { shoulder: (woman ? 0.9 : 1) + r() * 0.1, chest: (woman ? 0.94 : 1) + r() * 0.1, waist: 0.94 + r() * (o.stout ? 0.4 : 0.16), arm: 1 + r() * 0.08, leg: 1 },
-    top, bottom: { kind: 'pants', c: woman ? MK.mix(shirt, '#000000', 0.3) : pants, belt: '#2a1d14' }, shoes: { c: o.boots || pk(['#3a2618', '#2a1d14', '#4a3423']), sole: '#17110d', high: 1 }, gloves: o.gloves || null, extra });
-};
+// A look is the game's own words for someone: { seed, woman, team, hat, mask, star, holster, shirt, vest, pants, body,
+// head, nth, ... }. people.js makes the person: a real body and face, dressed and fitted with what the look asks for.
+folk.person = (o) => LS.people.person(o);
 
-// ---------- guns as shapes: barrel along +z, the trigger hand at the origin ----------
-const gunGeo = {}, STEEL = '#2b2d30', GWOOD = '#5a3320';
-let gunMat = null;
+// ---------- a gun to carry: the shapes are in arms.js ----------
 folk.gunMesh = function (kind) {
-  if (!gunGeo[kind]) { const L = [], st = (g, c) => L.push(MK.paint(g, c || STEEL, { r: 0.34, m: 0.85 })), wd = (g) => L.push(MK.paint(g, GWOOD, { r: 0.55 }));
-    if (kind === 'revolver') { st(MK.tube([[0, 0.046, 0.05], [0, 0.046, 0.26]], 0.0085, 6, { straight: true })); st(MK.at(MK.ball(0.019, 0.022, 0.03, 8), 0, 0.04, 0.045)); st(MK.at(MK.box(0.014, 0.03, 0.06, 0.004), 0, 0.03, 0.01)); wd(MK.at(MK.box(0.024, 0.085, 0.034, 0.008), 0, -0.022, -0.016, 0.32)); }
-    else if (kind === 'rifle') { st(MK.tube([[0, 0.052, 0.1], [0, 0.052, 0.8]], 0.009, 6, { straight: true })); st(MK.tube([[0, 0.032, 0.12], [0, 0.032, 0.7]], 0.008, 6, { straight: true })); st(MK.at(MK.box(0.03, 0.06, 0.2, 0.006), 0, 0.036, 0.04), '#a8863c'); wd(MK.at(MK.box(0.03, 0.085, 0.31, 0.012), 0, 0.0, -0.215, 0.14)); wd(MK.at(MK.box(0.034, 0.04, 0.24, 0.01), 0, 0.03, 0.3)); }
-    else { for (const sx of [-0.0115, 0.0115]) st(MK.tube([[sx, 0.05, 0.08], [sx, 0.05, 0.74]], 0.0112, 6, { straight: true })); st(MK.at(MK.box(0.04, 0.06, 0.16, 0.008), 0, 0.036, 0.02)); wd(MK.at(MK.box(0.032, 0.09, 0.31, 0.012), 0, 0.0, -0.215, 0.14)); wd(MK.at(MK.box(0.044, 0.036, 0.22, 0.01), 0, 0.028, 0.26)); }
-    gunGeo[kind] = MK.join(L); }
-  if (!gunMat) gunMat = MK.mat({});
-  const m = new T.Mesh(gunGeo[kind], gunMat); m.castShadow = true; m.len = kind === 'revolver' ? 0.26 : kind === 'rifle' ? 0.8 : 0.74; m.fore = kind === 'revolver' ? 0 : kind === 'rifle' ? 0.25 : 0.22; m.butt = kind === 'revolver' ? 0 : 0.37; return m;      // len: to the muzzle; fore: where the other hand holds it; butt: how far back the stock ends
+  const m = new T.Mesh(LS.arms.geo(kind), LS.arms.mat()), D = LS.arms.DIM[kind]; m.castShadow = true; m.len = D.len; m.fore = D.fore; m.butt = D.butt; return m;      // len: to the muzzle; fore: where the other hand holds it; butt: how far back the stock ends
 };
 
 // ---------- moving a body over the land ----------
@@ -92,7 +62,7 @@ folk.travel = travel;
 // ---------- a person ----------
 class Actor {
   constructor(look, x, z, a) {
-    this.look = look || {}; this.rig = folk.person(this.look); this.g = this.rig.g; this.g.rotation.order = 'YXZ'; this.rig.mesh.castShadow = true; this.H = this.rig.H;
+    this.look = look || {}; this.rig = folk.person(this.look); this.g = this.rig.g; this.g.rotation.order = 'YXZ'; this.H = this.rig.H; this.eyeH = this.rig.eyeY / this.H;
     this.x = x; this.z = z; this.y = land.h(x, z); this.a = a || 0; this.vx = 0; this.vz = 0; this.mvx = 0; this.mvz = 0; this.r = TU.player.radius; this.tall = this.H;
     this.hp = this.hpMax = this.look.hp || 60; this.team = this.look.team || 'town'; this.name = this.look.name || ''; this.dead = false; this.deadT = 0; this.fall = 0; this.flinch = 0; this.cower = 0; this.crouch = 0;
     this.gun = null; this.gunMesh = null; this.drawn = false; this.aiming = false; this.aimK = 0; this.aimYaw = this.a; this.aimPitch = 0; this.kick = 0;
@@ -104,7 +74,7 @@ class Actor {
   }
   setGun(kind) { if (this.gun === kind) return; if (this.gunMesh) gfx.scene.remove(this.gunMesh); this.gun = kind; this.gunMesh = kind ? folk.gunMesh(kind) : null; if (this.gunMesh) { this.gunMesh.visible = false; gfx.scene.add(this.gunMesh); } }
   place(x, z, a) { if (x != null) { this.x = x; this.z = z; this.y = col.ground(x, z, land.h(x, z) + 0.6); } if (a != null) this.a = this.aimYaw = a; this.g.position.set(this.x, this.y, this.z); this.g.rotation.set(0, this.a, 0); if (this.mo) this.mo.snap(this.x, this.y, this.z, this.a); }
-  eye(v) { return v.set(this.g.position.x, this.g.position.y + this.H * (0.9 - EYE_LOW * this.crouch), this.g.position.z); }
+  eye(v) { return v.set(this.g.position.x, this.g.position.y + this.H * (this.eyeH - EYE_LOW * this.crouch), this.g.position.z); }
   muzzle(v) { if (this.gunMesh && this.gunMesh.visible) return v.set(0, 0.05, this.gunMesh.len).applyMatrix4(this.gunMesh.matrixWorld); return this.eye(v); }
   ride(m) { if (this.mount || m.rider || m.dead) return false; this.mount = m; m.rider = this; this.vx = this.vz = this.mvx = this.mvz = 0; this.a = m.a; return true; }
   off(side) { const m = this.mount; if (!m) return; this.mount = null; m.rider = null; const s = side || 1; this.x = m.x - Math.cos(m.a) * 1.15 * s; this.z = m.z + Math.sin(m.a) * 1.15 * s; P2.x = this.x; P2.z = this.z; col.push(P2, this.r, m.y, this.tall); this.x = P2.x; this.z = P2.z; this.y = col.ground(this.x, this.z, m.y + 0.6); this.a = m.a; this.g.rotation.x = 0; this.mo.snap(this.x, this.y, this.z, this.a); }
@@ -140,10 +110,10 @@ class Actor {
       P.float = true; P.sx = 0.06 + 0.2 * gal + 0.03 * bob * mv; P.cx = 0.05 + 0.12 * gal + 0.3 * this.flinch; P.cy = 0.25 * this.flinch; P.nx = -0.1 - 0.3 * gal + 0.2 * this.flinch; P.up = (0.02 + 0.05 * gal) * (0.5 + 0.5 * bob) * mv;
       P.la = 0.62 + 0.1 * gal; P.ra = 0.62 + 0.1 * gal; P.le = 1.0; P.re = 1.0; P.lo = 0.12; P.ro = 0.12;
       for (let i = 0; i < ONE.length; i++) B[ONE[i]].rotation.set(0, 0, 0); B.hips.position.x = B.hips.position.z = 0;      // (a captured move may have left these turned on other axes)
-      MK.pose(rig, P, ease(12, dt)); m.seat.getWorldPosition(V1); g.position.set(V1.x, V1.y - 0.5 * H, V1.z); const tw = this.aimK > 0.3 ? clamp(wrap(this.aimYaw - m.a), -2.2, 2.2) : 0; g.rotation.set(-m.g.rotation.x * 0.6, m.a + tw * 0.75, 0); this.a = m.a + tw;
+      MK.pose(rig, P, ease(12, dt)); m.seat.getWorldPosition(V1); g.position.set(V1.x, V1.y - rig.hipY + 0.045, V1.z); const tw = this.aimK > 0.3 ? clamp(wrap(this.aimYaw - m.a), -2.2, 2.2) : 0; g.rotation.set(-m.g.rotation.x * 0.6, m.a + tw * 0.75, 0); this.a = m.a + tw;
       // the legs stay round the horse whichever way the body turns: ankles beside the barrel, a little higher and further back at a gallop
       g.updateMatrixWorld(true); const lo = 0.322 * m.size, ct = Math.cos(tw * 0.75), st = Math.sin(tw * 0.75); g.getWorldQuaternion(Q2);
-      for (let sd = 1; sd >= -1; sd -= 2) { const lx = sd * lo, lz = 0.25 - 0.07 * gal, kn = sd > 0 ? B.knL : B.knR, ft = sd > 0 ? B.ftL : B.ftR; LS.motion.limb(rig, 'leg', sd > 0, V2.set(lx * ct - lz * st, rig.hipY - 0.6 + 0.05 * gal, lx * st + lz * ct).applyMatrix4(g.matrixWorld), 1, 0.55);
+      for (let sd = 1; sd >= -1; sd -= 2) { const lx = sd * lo, lz = 0.19 - 0.07 * gal, kn = sd > 0 ? B.knL : B.knR, ft = sd > 0 ? B.ftL : B.ftR; LS.motion.limb(rig, 'leg', sd > 0, V2.set(lx * ct - lz * st, rig.hipY - 0.57 + 0.05 * gal, lx * st + lz * ct).applyMatrix4(g.matrixWorld), 1, 0.55);
         kn.updateWorldMatrix(true, false); kn.getWorldQuaternion(Q1).invert(); ft.quaternion.copy(Q1).multiply(Q2).multiply(Q3.setFromEuler(E1.set(-0.16, sd * 0.3 - tw * 0.75, 0))); }       // feet level, heels down, toes a little out
       this.riding = true;
     } else {
@@ -168,8 +138,8 @@ class Actor {
     }
     // the gun: on the aim line while aiming, carried in the hand otherwise
     const gm = this.gunMesh, held = !!gm && (this.drawn || this.aimK >= 0.05), long = this.gun !== 'revolver', k = this.aimK * this.aimK * (3 - 2 * this.aimK), two = held && long && k > 0.002;
-    B.haR.scale.copy(held ? FIST : OPEN); if (two) B.haL.scale.lerpVectors(OPEN, FIST, k); else B.haL.scale.copy(OPEN);
-    if (!gm) return; if (!held) { gm.visible = false; return; }
+    rig.curl(false, held ? (long ? STOCK : GRIP) : LOOSE); if (two) { for (let i = 0; i < 5; i++) F5[i] = CUP[i] * k; rig.curl(true, F5); } else rig.curl(true, LOOSE);
+    rig.holstered(!(held && !long)); if (!gm) return; if (!held) { gm.visible = false; return; }
     gm.visible = true; g.updateMatrixWorld(true);
     const hold = HOLD[long ? 1 : 0], grip = rig.hand(false);
     if (k > 0.002) {
@@ -179,7 +149,7 @@ class Actor {
       const fw = (long ? gm.butt + 0.05 : 0.55) - 0.07 * kb, up = (long ? -0.021 : -0.006) * H + (long ? 0.01 : 0.02) * kb, sd = long ? 0.03 : 0; V1.setFromMatrixPosition(B.shR.matrixWorld);
       gm.position.set(V1.x + rx * sd + dx * fw, V1.y + up + dy * fw, V1.z + rz * sd + dz * fw); V2.set(gm.position.x + dx, gm.position.y + dy + 0.12 * kb, gm.position.z + dz); gm.lookAt(V2); Q2.copy(gm.quaternion);
       // the right hand takes the grip: the wrist goes where that puts it, and the hand turns to the gun however the arm has had to bend
-      V5.copy(grip.position).multiply(FIST).applyQuaternion(hold.q).negate().add(hold.p).applyQuaternion(Q2).add(gm.position);
+      V5.copy(grip.position).applyQuaternion(hold.q).negate().add(hold.p).applyQuaternion(Q2).add(gm.position);
       LS.motion.limb(rig, 'arm', false, V5, this.aimK, 0.35, 0); B.elR.getWorldQuaternion(Q1); B.haR.quaternion.slerp(Q3.copy(Q1).invert().multiply(Q2).multiply(hold.q), this.aimK);
     }
     // the gun is in that hand all the way up from the hip, so it never jumps from the hand to the aim line. A revolver hangs
@@ -188,11 +158,11 @@ class Actor {
     gm.quaternion.copy(Q1).multiply(Q3.identity().slerp(hold.qi, rel)); gm.position.copy(hold.p).multiplyScalar(-rel).applyQuaternion(gm.quaternion).add(V6); gm.updateMatrixWorld(true);
     if (two) {
       // the other hand comes up under the fore-end
-      const gl = rig.hand(true); V5.copy(gl.position).multiply(B.haL.scale).applyQuaternion(FORE.q).negate().add(V7.set(FORE.p.x, FORE.p.y, gm.fore)).applyMatrix4(gm.matrixWorld);
+      const gl = rig.hand(true); V5.copy(gl.position).applyQuaternion(FORE.q).negate().add(V7.set(FORE.p.x, FORE.p.y, gm.fore)).applyMatrix4(gm.matrixWorld);
       LS.motion.limb(rig, 'arm', true, V5, this.aimK, 0.12, 0); B.elL.getWorldQuaternion(Q1); B.haL.quaternion.slerp(Q3.copy(Q1).invert().multiply(gm.quaternion).multiply(FORE.q), this.aimK);
     }
   }
-  hideGun() { if (this.gunMesh) this.gunMesh.visible = false; this.rig.B.haR.scale.copy(OPEN); this.rig.B.haL.scale.copy(OPEN); }
+  hideGun() { if (this.gunMesh) this.gunMesh.visible = false; this.rig.curl(false, LOOSE); this.rig.curl(true, LOOSE); this.rig.holstered(true); }
   // the shapes a bullet can hit, as [x, y, z, radius, part] in the world: where the body really is in its move
   // (crouched, staggering, in the saddle), read from its bones as they were last drawn
   hitShapes(out) {
@@ -256,7 +226,7 @@ folk.Mount = Mount;
 folk.clear = function (keep) { for (const a of folk.list.slice()) if (!keep || !keep(a)) a.remove(); for (const m of folk.mounts.slice()) if (!keep || !keep(m)) m.remove(); };
 
 LS.system({ name: 'folk', order: 7,
-  async init() { LS.A = LS.makeAnimals(T, MK); await LS.motion.load(); },     // the captured moves have been arriving since the page opened
+  async init() { LS.A = LS.makeAnimals(T, MK); await Promise.all([LS.motion.load(), LS.people.load()]); },     // the captured moves and the people's bodies have been arriving since the page opened
   step(dt) { const L = folk.list, M = folk.mounts; for (let i = 0; i < M.length; i++) M[i].step(dt); for (let i = 0; i < L.length; i++) L[i].step(dt); },
   frame(dt) {
     const d = dt * LS.time.scale, f = LS.focus, U = LS.A.U, sk = LS.sky, day = sk ? sk.day == null ? 1 - sk.night : sk.day : 1;
@@ -264,7 +234,8 @@ LS.system({ name: 'folk', order: 7,
     if (LS.state !== 'play' && LS.state !== 'title') return;
     const M = folk.mounts, L = folk.list;
     for (let i = 0; i < M.length; i++) { const m = M[i], dd = (m.x - f.x) * (m.x - f.x) + (m.z - f.z) * (m.z - f.z); m.g.visible = dd < 520 * 520; if (m.g.visible) m.anim(dd < 200 * 200 ? d : 0); }
-    for (let i = 0; i < L.length; i++) { const a = L[i], dd = (a.x - f.x) * (a.x - f.x) + (a.z - f.z) * (a.z - f.z); a.far = dd > 260 * 260; a.dist2 = dd; a.g.visible = dd < 420 * 420 && !a.hidden; a.rig.mesh.castShadow = dd < 70 * 70;
+    for (let i = 0; i < L.length; i++) { const a = L[i], dd = (a.x - f.x) * (a.x - f.x) + (a.z - f.z) * (a.z - f.z); a.far = dd > 260 * 260; a.dist2 = dd; a.g.visible = dd < 420 * 420 && !a.hidden; a.rig.shadow(dd < 70 * 70);
+      a.rig.lod(a.team === 'player' ? 0 : Math.max(LS.people.small ? 1 : 0, dd < 11 * 11 ? 0 : dd < 36 * 36 ? 1 : 2));      // less of a body the further off it is; phones never draw the fullest
       // people a long way off are moved every second or third frame: nobody can tell, and a busy street costs half as much
       if (a.g.visible) { if (!a.far || a.mount) { a.owed = (a.owed || 0) + d; if ((a.turn = (a.turn || 0) + 1) >= (dd < 70 * 70 || a.mount ? 1 : dd < 150 * 150 ? 2 : 3)) { a.turn = 0; a.anim(a.owed); a.owed = 0; } } else { a.g.position.set(a.x, a.y, a.z); a.hideGun(); } } else a.hideGun(); }
   }

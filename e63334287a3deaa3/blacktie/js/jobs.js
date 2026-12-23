@@ -142,7 +142,7 @@
     m.men = [];
     for (var i = 0; i < Math.min(8, 2 + n); i++) {
       var s = far[(off + i) % far.length], k = Math.floor(i / far.length) * 1.6;
-      var g = RP.AI.spawnGuard(mix[i % mix.length], { x: s[0] + k, z: s[1] + k, yaw: 0 }); RP.AI.alertGuard(g, p.pos, false); g.react = 0.7 + Math.random() * 0.9; if (RP.Warm) RP.Warm(g); m.men.push(g);
+      m.men.push(RP.AI.arrive(mix[i % mix.length], { x: s[0] + k, z: s[1] + k }));
     }
     RP.Alert.set(Math.min(4, 1 + Math.ceil(n / 2))); RP.HUD.objective('Hold the square', RP.t('Wave {n}: {m} of them', { n: n, m: m.men.length }));
   }

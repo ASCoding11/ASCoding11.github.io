@@ -35,7 +35,7 @@ function townStep(a, dt) {
     b.door = false; const near = S.porch.concat(S.street).filter((q) => Math.abs(q.x - a.x) < 75 && Math.hypot(q.x - a.x, q.z - a.z) > 6); b.to = pick(near.length ? near : S.street); }
 }
 function makeTown() {
-  const S = LS.town.spots; for (let i = 0; i < 14; i++) { const q = S.porch[(i * 17 + 3) % S.porch.length], a = new folk.Actor({ seed: 100 + i * 7, woman: i % 3 === 1, team: 'town' }, q.x, q.z, rnd() * 6); a.safe = true; a.data = { t: rnd() * 8, fear: 0, owl: i % 5 === 0 }; a.brain = townStep; life.town.push(a); }
+  const S = LS.town.spots; for (let i = 0, men = 0, women = 0; i < 14; i++) { const woman = i % 3 === 1, q = S.porch[(i * 17 + 3) % S.porch.length], a = new folk.Actor({ seed: 100 + i * 7, woman, team: 'town', nth: woman ? women++ : men++ }, q.x, q.z, rnd() * 6); a.safe = true; a.data = { t: rnd() * 8, fear: 0, owl: i % 5 === 0 }; a.brain = townStep; life.town.push(a); }
   for (let i = 0; i < 5; i++) { const q = S.hitch[(i * 4 + 1) % S.hitch.length], m = new folk.Mount(pick(['bay', 'chestnut', 'black', 'grey', 'palomino']), q.x + (rnd() - 0.5), q.z + (q.z > 0 ? -1.5 : 1.5), q.z > 0 ? 0 : PI, true); m.home.x = i * 9; life.hitch.push(m); }
 }
 life.named = function (id, look, q, a) { let n = life.named[id]; if (n && !n.gone) { n.place(q.x, q.z, a == null ? q.a : a); return n; } n = life.named[id] = new folk.Actor(Object.assign({ team: 'town' }, look), q.x, q.z, a == null ? q.a : a); n.safe = true; n.data = { home: a == null ? q.a : a };
@@ -79,7 +79,7 @@ function gangStep(a, dt) {
 // posts: where they stand. o.riders: how many of them start mounted; o.boss: { name, hp } makes the first one the leader
 life.gang = function (posts, o) {
   o = o || {}; const out = []; posts.forEach((q, i) => {
-    const boss = o.boss && i === 0, a = new folk.Actor({ seed: 300 + Math.floor(rnd() * 900), team: 'gang', mask: boss ? 0 : pick(MASK), hat: boss ? '#1f1b18' : pick(['#1f1b18', '#3a2c20', '#4a4038']), vest: boss ? '#5b2f28' : null, hp: boss ? o.boss.hp : 55 + Math.floor(rnd() * 30), name: boss ? o.boss.name : '', holster: 1, beard: boss ? 1 : null, stout: boss }, q.x, q.z, q.a || rnd() * 6);
+    const boss = o.boss && i === 0, a = new folk.Actor({ seed: 300 + Math.floor(rnd() * 900), team: 'gang', mask: boss ? 0 : pick(MASK), hat: boss ? '#1f1b18' : pick(['#1f1b18', '#3a2c20', '#4a4038']), vest: boss ? '#5b2f28' : null, hp: boss ? o.boss.hp : 55 + Math.floor(rnd() * 30), name: boss ? o.boss.name : '', holster: 1, body: boss ? 'duster' : null, head: boss ? 'duster' : null }, q.x, q.z, q.a || rnd() * 6);
     a.setGun(boss ? o.boss.gun || 'rifle' : o.guns ? o.guns[i % o.guns.length] : pick(['revolver', 'revolver', 'revolver', 'rifle', 'shot'])); a.data = { state: 'idle', post: { x: q.x, z: q.z, a: q.a || 0 }, k: rnd(), los: rnd() * 0.4, side: rnd() < 0.5 ? 1 : -1, boss, load: 0, aimT: 0.6, think: 0, asleep: o.asleep, skill: o.skill || 1 }; a.brain = gangStep; a.puff = [0.5, 0.45, 0.4];
     if (i >= posts.length - (o.riders || 0)) { const h = new folk.Mount(pick(['bay', 'black', 'chestnut', 'grey']), q.x, q.z, q.a || 0, true); h.owner = 'gang'; a.ride(h); a.data.horse = h; }
     out.push(a); }); life.gangs.push(out); if (o.alert) { const p = pla(); for (const a of out) rouse(a, p); } return out;

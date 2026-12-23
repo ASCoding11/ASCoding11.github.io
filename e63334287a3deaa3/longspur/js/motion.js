@@ -1,8 +1,8 @@
 /*
  * Longspur: how people move on their own feet. Standing, walking, running, creeping, being hit and going down are real
  * captured moves from the site's MotionKit (../../motionkit/, sources in its CREDITS.md and in ../CREDITS.md), mixed by
- * its Actor. This file fits them to the people folk.js draws: MK.human rigs (../../modelkit.js) in hats, waistcoats
- * and skirts, which have 17 bones and hang their arms down where MotionKit thinks in 22 joints with the arms out.
+ * its Actor. This file fits them to the people folk.js draws (people.js): bodies posed by 17 main joints with their
+ * arms hanging down, plus toes and fingers, where MotionKit thinks in 22 joints with the arms out.
  *
  *   LS.motion.load()                       fetches the moves, while the loading screen is up
  *   new LS.motion.Mover(rig, kind, seed)   kind: a name in LS.motion.TEXT
@@ -121,16 +121,16 @@ motion.load = function () {
 };
 motion.load().catch(() => {});      // start now, under the loading screen; folk.js waits for it and reports a failure
 
-// ---------- a MotionKit body the size of an MK.human ----------
-// MotionKit's joints, each from its parent with the arms straight out. The rig has no upper chest, collar bones or
-// toes, so those sit where they do no harm: the upper chest on the chest, the collar a third of the way to the shoulder.
+// ---------- a MotionKit body the size of one of the game's people ----------
+// MotionKit's joints, each from its parent with the arms straight out. The rig has no upper chest or collar bones, so
+// those sit where they do no harm: the upper chest on the chest, the collar a third of the way to the shoulder.
 motion.body = function (rig) {
   const B = rig.B, J = MKit.B, s = rig.H / 1.75, R = MKit.REST.map((v) => [v[0] * s, v[1] * s, v[2] * s]), p = (b) => [b.position.x, b.position.y, b.position.z], len = (b) => b.position.length();
   R[J.hips] = [0, rig.hipY, 0]; R[J.spine] = p(B.spine); R[J.chest] = p(B.chest); R[J.upperChest] = [0, 0, 0]; R[J.neck] = p(B.neck); R[J.head] = p(B.head);
   const ankle = rig.hipY - rig.thigh - rig.shin;
   for (const S of ['L', 'R']) { const sg = S === 'L' ? 1 : -1, sh = p(B['sh' + S]);
     R[J['shoulder' + S]] = [sh[0] * 0.34, sh[1], sh[2]]; R[J['upperArm' + S]] = [sh[0] * 0.66, 0, 0]; R[J['foreArm' + S]] = [sg * len(B['el' + S]), 0, 0]; R[J['hand' + S]] = [sg * len(B['ha' + S]), 0, 0];
-    R[J['thigh' + S]] = p(B['th' + S]); R[J['shin' + S]] = [0, -rig.thigh, 0]; R[J['foot' + S]] = [0, -rig.shin, 0]; R[J['toe' + S]] = [sg * 0.03 * s, 0.0012 - ankle, 0.125 * s]; }
+    R[J['thigh' + S]] = p(B['th' + S]); R[J['shin' + S]] = [0, -rig.thigh, 0]; R[J['foot' + S]] = [0, -rig.shin, 0]; R[J['toe' + S]] = B['to' + S] ? p(B['to' + S]) : [sg * 0.03 * s, 0.0012 - ankle, 0.125 * s]; }
   return MKit.body(R, { ankle });
 };
 
@@ -143,6 +143,7 @@ function put(rig, pose) {
   set(B.shL.quaternion, J.shoulderL).multiply(set(QA, J.upperArmL)).multiply(DL); B.elL.quaternion.copy(DLi).multiply(set(QA, J.foreArmL)).multiply(DL); B.haL.quaternion.copy(DLi).multiply(set(QA, J.handL)).multiply(DL);
   set(B.shR.quaternion, J.shoulderR).multiply(set(QA, J.upperArmR)).multiply(DR); B.elR.quaternion.copy(DRi).multiply(set(QA, J.foreArmR)).multiply(DR); B.haR.quaternion.copy(DRi).multiply(set(QA, J.handR)).multiply(DR);
   set(B.thL.quaternion, J.thighL); set(B.knL.quaternion, J.shinL); set(B.ftL.quaternion, J.footL); set(B.thR.quaternion, J.thighR); set(B.knR.quaternion, J.shinR); set(B.ftR.quaternion, J.footR);
+  if (B.toL) { set(B.toL.quaternion, J.toeL); set(B.toR.quaternion, J.toeR); }      // a boot bends at the ball of the foot as it pushes off
 }
 motion.put = put;
 

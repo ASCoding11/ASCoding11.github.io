@@ -44,7 +44,7 @@
     close: 20,                  // a match to this many or fewer (two a side at most) comes in closer together: the ends are 130 m apart, a long walk to look for one man
     limit: 30,                  // kills that win
     time: 480,                  // seconds a match lasts
-    respawn: 5,                 // seconds down before you are back
+    respawn: 2.5,               // seconds down before you are back
     protect: 2.5,               // seconds after coming back when nothing can hurt you (over as soon as you fire)
     send: 50,                   // milliseconds between position updates in a match (20 a second)
     idle: 2000,                 // the same in the lobby (only to say you are still there)
@@ -181,8 +181,10 @@
     loose() { return performance.now() < this.looseT; },      // just in, or just back: events were missed, so take the room's word for the score
     async count(code) { let n = 0; (await timeout(this.db.ref('rooms/' + PREFIX + '-' + code + '/players').once('value'), 10000, BLOCKED)).forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) n++; }); return n; },
     /* your whole entry, and its removal if you drop: at the start, and again whenever the room has lost it (a line down for longer than the relay waits) */
-    full() { const o = { n: me.name, j: this.j, tm: me.tm, sz: size, bt: botsOn ? 1 : 0, mp: tag(MAP), hv: 1, ts: Math.round(this.now()) }; if (myLook()) o.ck = this.ck = myLook(); if (MP.state === 'match' && round) { o.rid = round.id; o.k = me.k; o.d = me.d; if (document.hidden) o.aw = 1; } return o; },
-    put() { if (!this.refs || this.gone) return Promise.resolve(); this.sentAt = this.fullAt = performance.now(); const p = this.refs.me.set(this.full()); this.refs.me.onDisconnect().remove(); return p; },
+    full() { const o = { n: me.name, j: this.j, tm: me.tm, sz: size, bt: botsOn ? 1 : 0, mp: tag(MAP), hv: 1, ts: Math.round(this.now()) }; if (myLook()) o.ck = this.ck = myLook(); if (!this.noRk) o.rk = myRank(); if (MP.state === 'match' && round) { o.rid = round.id; o.k = me.k; o.d = me.d; if (document.hidden) o.aw = 1; } return o; },
+    put() { if (!this.refs || this.gone) return Promise.resolve(); this.sentAt = this.fullAt = performance.now(); const me_ = this.refs.me, o = this.full(); let p = me_.set(o);
+      if (o.rk !== undefined) p = p.catch((e) => { this.noRk = true; if (!this.refs || this.refs.me !== me_ || this.gone) throw e; return me_.set(this.full()); });      // (refused? once more without the rank, so that a badge can never keep anybody out of a room)
+      me_.onDisconnect().remove(); return p; },
     back() { if (!this.refs) return; this.looseT = performance.now() + 10000; this.evs = this.evs.filter((e) => e.k === 'k'); this.put().catch(() => {}); if (MP.state === 'match') send(true); },
     /* the clock again, once the page has stopped loading (the first reading is taken while it is busiest, and was up to 0.4 s out): the server's own time written and read back, the quickest of four */
     async clock() { let best = null; for (let i = 0; i < 4 && this.refs; i++) { const r = this.refs.me.child('t'), t0 = Date.now(); try { await r.set({ '.sv': 'timestamp' }); const t1 = Date.now(), v = (await r.once('value')).val(); if (typeof v === 'number' && (!best || t1 - t0 < best[0])) best = [t1 - t0, v - (t0 + t1) / 2]; } catch (e) { return; } }
@@ -258,6 +260,11 @@
   const wears = (o) => { if (!o.ck || !MO.looks || !MO.looks.read) return {}; if (o.wk !== o.ck) { o.wk = o.ck; o.w = MO.looks.read(o.ck); } return o.w; };
   const worn = (uid) => (uid === Net.uid ? (MO.locker ? MO.locker.wearing() : {}) : wears(others.get(uid) || {}));
   const plate = (box, uid, before) => { const p = MO.looks && MO.looks.plate && MO.looks.plate(worn(uid)); if (p) box.insertBefore(p, before || null); };
+  /* RANK (record.js): each player's row says the number of his (`rk`), and his badge and title stand by his name in the room, the table, the list of who got
+     whom and the card when you fall. For show; the computer's soldiers have none. A row from before this has no `rk`, and shows nothing. */
+  let mineRk = -1; const myRank = () => (mineRk >= 0 ? mineRk : MP.record ? (mineRk = MP.record.mine()) : 0);
+  const rankOf = (uid) => { if (uid === Net.uid) return myRank(); const o = others.get(uid); return o && typeof o.rk === 'number' && o.rk >= 0 ? Math.min(MP.record.RANKS.length - 1, Math.floor(o.rk)) : -1; };
+  const badge = (box, uid, before) => { const i = MP.record ? rankOf(uid) : -1; if (i >= 0) box.insertBefore(MP.record.badge(i), before || null); };
   MP.newLook = () => { const ck = myLook(); if (Net.refs && ck !== (Net.ck || '')) { Net.ck = ck; Net.upd({ ck: ck || null }); } MP.lk = ''; boardKey = ''; if (MP.state === 'lobby') lobby(); };
   /* in the lobby, one a second: make the figures of the outfits in the room, so none has to be made in the middle of the fight */
   const made = {}; function tailor() { for (const o of others.values()) { const it = Net.live(o) && wears(o).outfit; if (it) for (const k of o.tm === me.tm ? ['f'] : ['s', 'r']) if (!made[k + it.no]) { made[k + it.no] = 1; MO.enemies.dress(k, 100 + it.no); return; } } }
@@ -291,6 +298,7 @@
     const o = others.get(uid) || { j: +v.j > Net.now() - 216e5 && +v.j < Net.now() + 10000 ? +v.j : Math.round(Net.now()), snaps: [], lag: NetSmooth.lag(), sn: -1, life: -1, pup: null }; const was = o.tm;
     o.n = cleanName(v.n) || 'Para'; if (was === undefined || !inMatch(o) || v.rid !== o.rid) o.tm = v.tm === 1 ? 1 : 0; o.aw = !!v.aw;      // (nobody changes sides in a match)
      o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.k = clamp(v.k | 0, 0, 999); o.d = clamp(v.d | 0, 0, 999); o.rid = v.rid || ''; o.sz = clamp(v.sz | 0, 0, TV.perTeam); { const q = saysMp(v.mp); o.mp = q.m; o.md = q.md; } o.old = v.mp === undefined; o.hv = !!v.hv; o.bt = v.bt === undefined ? undefined : !!v.bt;
+    o.rk = typeof v.rk === 'number' && v.rk >= 0 && v.rk < 100 ? Math.floor(v.rk) : -1;
     o.ck = typeof v.ck === 'string' && /^[0-9a-z]{3}$/.test(v.ck) ? v.ck : ''; if (o.ck && MO.needLooks) MO.needLooks();
     if (!others.has(uid)) { others.set(uid, o); if (MP.state === 'match') say(T('{n} joined', { n: o.n })); }
     if (was !== undefined && was !== o.tm && o.pup) dropPup(o);      // (changed sides: he is made again in the other uniform)
@@ -515,6 +523,7 @@
     const tk = round && round.md && !lone && MP.hold ? MP.hold.took : 0, took = tk ? '. ' + (tk > 1 ? T('You took {n} places.', { n: tk }) : T('You took one place.')) : '';      // (each is worth points in the service record, as a man down is)
     const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }) + took; board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
     lopsided(); const tp = mine < theirs ? tip() : ''; $('mp-tip').textContent = tp; $('mp-tip').hidden = !tp;
+    { mineRk = -1; if (Net.refs && !Net.noRk) Net.upd({ rk: myRank() }); }      // (he may have gone up)
     MP.record.results($('mp-rc2'));
     const again = Net.host() && !Net.pub; $('mp-again').hidden = !again; $('mp-back').classList.toggle('go', !again);
     if (MO.locker) MO.locker.line($('mp-over').querySelector('.card'), () => UI.toTitle());
@@ -581,19 +590,19 @@
     if (key !== hudKey) { hudKey = key; const s = $('mp-score'); s.textContent = '';
       s.appendChild(el('b', 'f', T('You') + ' ' + sc[me.tm])); s.appendChild(el('i', '', String(limit()))); s.appendChild(el('b', 'e', sc[1 - me.tm] + ' ' + T('Them')));
       const fd = $('mp-feed'); fd.textContent = ''; for (const f of feed) { const r = el('div');
-        if (f.a) { r.appendChild(el('b', teamOf(f.a) === me.tm ? 'f' : 'e', nameOf(f.a))); r.appendChild(el('i', '', T(HOW[f.how] || 'rifle'))); }
-        r.appendChild(el('b', teamOf(f.b) === me.tm ? 'f' : 'e', nameOf(f.b))); if (!f.a) r.appendChild(el('i', '', T('down'))); fd.appendChild(r); } }
+        if (f.a) { badge(r, f.a); r.appendChild(el('b', teamOf(f.a) === me.tm ? 'f' : 'e', nameOf(f.a))); r.appendChild(el('i', '', T(HOW[f.how] || 'rifle'))); }
+        badge(r, f.b); r.appendChild(el('b', teamOf(f.b) === me.tm ? 'f' : 'e', nameOf(f.b))); if (!f.a) r.appendChild(el('i', '', T('down'))); fd.appendChild(r); } }
     const dead = !P.alive, dk = dead ? Math.max(1, Math.ceil(respawnT)) : 0; if (MP.dk !== dk) { MP.dk = dk; const d = $('mp-dead'); d.classList.toggle('on', dead);
-      if (dead) { $('mp-dk').textContent = deadBy ? T('Killed by {n}', { n: deadBy }) : T('You went down'); $('mp-dh').textContent = deadHow; $('mp-dt').textContent = T('Back in {s}', { s: dk }); d.querySelectorAll('.lk-plate').forEach((e) => e.remove()); if (deadUid) plate(d, deadUid, $('mp-dt')); } }
+      if (dead) { $('mp-dk').textContent = deadBy ? T('Killed by {n}', { n: deadBy }) : T('You went down'); if (deadUid) badge($('mp-dk'), deadUid, $('mp-dk').firstChild); $('mp-dh').textContent = deadHow; $('mp-dt').textContent = T('Back in {s}', { s: dk }); d.querySelectorAll('.lk-plate').forEach((e) => e.remove()); if (deadUid) plate(d, deadUid, $('mp-dt')); } }
     const pk = protectT > 0; if (MP.pk !== pk) { MP.pk = pk; $('mp-safe').classList.toggle('on', pk); }
     const on = (!!MO.input.status || performance.now() < tapT) && !MP.menu; if (MP.bon !== on) { MP.bon = on; $('mp-board').classList.toggle('on', on); boardKey = ''; } if (on) board($('mp-bb'), false);
   }
   /* the table: each side's players, kills and deaths (Tab in a match; after the match) */
   function board(box, force) {
     const rows = [{ uid: Net.uid, n: me.name, tm: me.tm, k: me.k, d: me.d, me: true }]; for (const [uid, o] of drawn()) if (inMatch(o) && Net.here(o)) rows.push({ uid: uid, n: o.n, tm: o.tm, k: o.k, d: o.d });
-    const key = sc.join() + rows.map((r) => r.uid + r.k + '/' + r.d + r.tm + ((others.get(r.uid) || {}).ck || '')).join() + !!(MO.looks && MO.looks.plate); if (!force && key === boardKey) return; boardKey = key; box.textContent = '';
+    const key = sc.join() + rows.map((r) => r.uid + rankOf(r.uid) + ',' + r.k + '/' + r.d + r.tm + ((others.get(r.uid) || {}).ck || '')).join() + !!(MO.looks && MO.looks.plate); if (!force && key === boardKey) return; boardKey = key; box.textContent = '';
     for (const t of [me.tm, 1 - me.tm]) { const c = el('div', 'mp-col ' + (t === me.tm ? 'f' : 'e')); c.appendChild(el('h3', '', T(TEAMS[t]) + '  ' + sc[t])); const hd = el('div', 'mp-r hd'); hd.appendChild(el('span', '', T(t === me.tm ? 'Your side' : 'Their side'))); hd.appendChild(el('em', '', T('Kills'))); hd.appendChild(el('em', '', T('Deaths'))); c.appendChild(hd);
-      rows.filter((r) => r.tm === t).sort((a, b) => b.k - a.k).forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); plate(d, r.uid); d.appendChild(el('em', '', String(r.k))); d.appendChild(el('em', '', String(r.d))); c.appendChild(d); });
+      rows.filter((r) => r.tm === t).sort((a, b) => b.k - a.k).forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); badge(d, r.uid); d.appendChild(el('span', '', r.n)); if (rankOf(r.uid) >= 0) d.appendChild(el('small', 'rk-t', T(MP.record.RANKS[rankOf(r.uid)][1]))); plate(d, r.uid); d.appendChild(el('em', '', String(r.k))); d.appendChild(el('em', '', String(r.d))); c.appendChild(d); });
       box.appendChild(c); }
   }
 
@@ -613,11 +622,11 @@
     if (!isHost && ho && !Net.pub && ho.mp !== '?' && ho.md !== mode) { mode = ho.md; Net.upd({ mp: tag(MAP) }); }
     if (!isHost && ho && ho.sz && ho.sz !== size) size = ho.sz; if (!isHost && ho) botsOn = !!ho.bt;      // the host's size is the room's, and whether the computer fills it
     if (isHost && MP.sent !== size + '|' + botsOn + mode) { MP.sent = size + '|' + botsOn + mode; Net.upd({ sz: size, bt: botsOn ? 1 : 0, mp: tag(MAP) }); }      // (also when the host left and it fell to you)
-    const key = list.map((r) => r.uid + r.n + r.tm + (r.in ? 1 : 0) + ((others.get(r.uid) || {}).ck || '') + ((others.get(r.uid) || {}).mp || '') + !!(others.get(r.uid) || {}).old + !!(others.get(r.uid) || {}).hv).join() + mode + !!(MO.looks && MO.looks.plate) + host + size + going() + Net.pub + (round ? round.id + round.st : '') + evenOn + botsOn + !!last; if (key === MP.lk) return; MP.lk = key;
+    const key = list.map((r) => r.uid + rankOf(r.uid) + ',' + r.n + r.tm + (r.in ? 1 : 0) + ((others.get(r.uid) || {}).ck || '') + ((others.get(r.uid) || {}).mp || '') + !!(others.get(r.uid) || {}).old + !!(others.get(r.uid) || {}).hv).join() + mode + !!(MO.looks && MO.looks.plate) + host + size + going() + Net.pub + (round ? round.id + round.st : '') + evenOn + botsOn + !!last; if (key === MP.lk) return; MP.lk = key;
     $('mp-code-k').textContent = T(Net.pub ? 'Quick match' : 'Room'); $('mp-code-l').textContent = Net.pub ? '' : Net.code; $('mp-copy').hidden = Net.pub; $('mp-start').textContent = T(Net.pub ? 'Practice now' : 'Start the match');
     const fill = Net.pub ? false : going() ? !!round.bt : botsOn;
     for (let t = 0; t < 2; t++) { const c = $('mp-t' + t); c.textContent = ''; c.className = 'mp-col ' + (t === me.tm ? 'f' : 'e'); c.appendChild(el('h3', '', T(TEAMS[t]) + (t === me.tm ? '  ·  ' + T('your side') : '')));
-      const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); plate(d, r.uid); d.appendChild(el('em', '', r.uid === host ? T('Host') : r.in ? T('In the fight') : '')); c.appendChild(d); });
+      const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); badge(d, r.uid); d.appendChild(el('span', '', r.n)); if (rankOf(r.uid) >= 0) d.appendChild(el('small', 'rk-t', T(MP.record.RANKS[rankOf(r.uid)][1]))); plate(d, r.uid); d.appendChild(el('em', '', r.uid === host ? T('Host') : r.in ? T('In the fight') : '')); c.appendChild(d); });
       for (let i = ps.length; i < size; i++) { const d = el('div', 'mp-r open', T(fill ? 'Bot' : 'Open')); if (i === ps.length && size - i > 1) d.dataset.n = '× ' + (size - i); c.appendChild(d); } }      // (a small screen shows only the first of these rows, with how many it stands for)
     const n = [0, 1].map((t) => list.filter((r) => r.tm === t).length), on = going(), over = n[0] > size || n[1] > size;
     $('mp-map').hidden = $('mp-bt').hidden = !isHost || on || Net.pub; $('mp-bt').textContent = T(!botsOn ? 'Bots: off' : botLv === 1 || !oneSide(list) ? 'Bots: on' : botLv ? 'Bots: hard' : 'Bots: easy'); $('mp-bt').classList.toggle('sel', botsOn); $('mp-bt').setAttribute('aria-pressed', String(botsOn)); $('mp-map-l').textContent = T(MAPS[MAP].name); $('mp-mode').hidden = $('mp-map').hidden; $('mp-mode').textContent = T(mode ? 'Change to: Team Deathmatch' : 'Change to: Strongpoints'); $('mp-mode-l').textContent = T(mode ? 'Strongpoints: hold A, B and C' : 'Team Deathmatch');
@@ -695,9 +704,10 @@ body.mp .h-obj b{white-space:nowrap}body.mp .h-alert,body.mp #h-status,body.mp #
 body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
 #mp-feed{position:absolute;right:var(--gr);top:var(--gt);display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 #mp-feed div{background:var(--plate);padding:2px 9px;font-family:var(--f-text);font-weight:600;font-size:15px;letter-spacing:.03em;white-space:nowrap;text-shadow:none;animation:mpf .25s ease-out}
+svg.rk{width:18px;height:18px;flex:none;vertical-align:-4px;fill:none;stroke:var(--brass);stroke-width:2.4;stroke-linejoin:miter}svg.rk .fill{fill:var(--brass);stroke:none}#mp-feed svg.rk{width:15px;height:15px;margin-right:5px;vertical-align:-3px}#mp-dk svg.rk{width:26px;height:26px;margin-right:10px}.rc-r svg.rk{width:24px;height:24px;margin-right:8px;vertical-align:-5px}.rk-t{font-family:var(--f-text);font-weight:500;font-size:13px;color:var(--dim);white-space:nowrap}@media (max-width:900px){.rk-t{display:none}}
 #mp-feed i{font-style:normal;font-family:var(--f-ui);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 8px}
 @keyframes mpf{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-#mp-dead{position:absolute;left:50%;top:34%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .3s}#mp-dead.on{opacity:1}
+#mp-dead{position:absolute;left:50%;top:34%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .15s;padding:12px 20px;width:max-content;max-width:86vw;box-sizing:border-box;background:rgba(8,10,12,.78);border-top:2px solid var(--danger)}#mp-dead.on{opacity:1}
 #mp-dead b{display:block;font-family:var(--f-stencil);font-weight:400;font-size:clamp(22px,3.2vw,34px);letter-spacing:.08em;text-transform:uppercase;color:var(--danger)}
 #mp-dead span{display:block;margin-top:6px;font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase}
 #mp-dead em{display:block;margin-top:6px;font-style:normal;font-family:var(--f-text);font-weight:600;font-size:16px;color:var(--ink)}#mp-dead em:empty{display:none}#hud:has(#h-map.on) #mp-dead{opacity:0}

@@ -21,6 +21,7 @@
     smg: { d: 22, gap: 0.13, burst: [3, 6], rest: [0.45, 1.0], hit: 0.62, fall: 42 },      // damage; seconds between rounds, rounds in a burst, between bursts; the chance to hit up close, and the distance at which it is about a third of that
     rifle: { d: 52, gap: 0.9, burst: [1, 2], rest: [0.8, 1.5], hit: 0.7, fall: 80 },
     level: [{ hit: 0.6, react: 1.6 }, { hit: 1, react: 1 }, { hit: 1.3, react: 0.65 }],      // easy, regular, hard (round.lv): for the side with no player on it, and only while there is one
+    far: [35, 8],                   // from this many metres their aim falls off faster (to about a third every so many metres more), and they come closer instead of shooting it out
     regen: [6, 14]                  // seconds unhurt before health comes back, and how much a second
   };
   // (measured, someone standing still in the open: down in 3.5 s at 6 m, 6 s at 30 m, 10 s at 50 m with the Thompson; 4.5 to 6.5 s with the rifle)
@@ -70,7 +71,7 @@
     if (W(x, z) || !W(b.x, b.z)) { b.x = x; b.z = z; } else if (W(x, b.z)) b.x = x; else if (W(b.x, z)) b.z = z; else return false; return true;
   }
   function turn(b, yaw, dt, k) { const a = wrap(yaw - b.yaw), m = TB.turn * (k || 1) * dt; b.yaw = wrap(b.yaw + clamp(a, -m, m)); return Math.abs(a); }
-  const sure = B.shot = (b, d) => { const G = b.gun ? TB.rifle : TB.smg; return Math.min(0.95, G.hit * lvOf(b).hit) * Math.exp(-d / G.fall); };      // his chance to hit a man standing still
+  const sure = B.shot = (b, d) => { const G = b.gun ? TB.rifle : TB.smg; return Math.min(0.95, G.hit * lvOf(b).hit) * Math.exp(-d / G.fall) * (d > TB.far[0] ? Math.exp(-(d - TB.far[0]) / TB.far[1]) : 1); };      // his chance to hit a man standing still
   function shoot(b, m, d) {
     const G = b.gun ? TB.rifle : TB.smg; let p = sure(b, d); if (m.sp > 3) p *= 0.65; if (m.low) p *= 0.75; if (b.sp > 1.5) p *= 0.7;
     const hit = R() < p, y0 = eye(b) - 0.15, ty = m.y + (m.low ? 0.7 : 1.2), w = hit ? 0.12 : 0.35 + d * 0.022; let x = m.x + (R() - 0.5) * 2 * w, y = ty + (R() - 0.35) * 2 * w, z = m.z + (R() - 0.5) * 2 * w;
@@ -84,8 +85,8 @@
     b.safeT = Math.max(0, b.safeT - dt); b.hurtT += dt; if (b.hurtT > TB.regen[0]) b.hp = Math.min(100, b.hp + TB.regen[1] * dt); b.fireT -= dt; b.wait -= dt; b.pathT -= dt; b.sideT -= dt;
     const x0 = b.x, z0 = b.z; let m = b.foe ? L.find((q) => q.uid === b.foe && q.up) : null; if ((b.lookT -= dt) <= 0) { b.lookT = 0.25 + R() * 0.15; m = look(b, L); } else if (!m) b.foe = '';
     if (m) { const dx = m.x - b.x, dz = m.z - b.z, d = Math.hypot(dx, dz) || 1, off = turn(b, Math.atan2(-dx, -dz), dt), G = b.gun ? TB.rifle : TB.smg; b.pitch = clamp(Math.atan2(m.y + 1.2 - eye(b), d), -1, 1);
-      b.low = d > 24 && (b.i & 1) === 1 && b.hurtT > 1; if (b.sideT <= 0) { b.side = R() < 0.4 ? 0 : R() < 0.5 ? -1 : 1; b.sideT = 0.7 + R() * 1.1; }      // it fights on the move: to one side, closer with the Thompson when far
-      const f = !b.gun && d > 22 ? 0.7 : d < 6 ? -0.6 : 0; if (!b.low && (b.side || f)) { if (!step(b, dx / d * f - dz / d * b.side * 0.8, dz / d * f + dx / d * b.side * 0.8, TB.walk * 0.7, dt)) b.side = -b.side; }
+      b.low = d > 24 && d < TB.far[0] && (b.i & 1) === 1 && b.hurtT > 1; if (b.sideT <= 0) { b.side = R() < 0.4 ? 0 : R() < 0.5 ? -1 : 1; b.sideT = 0.7 + R() * 1.1; }      // it fights on the move: to one side, closer with the Thompson when far
+      const f = !b.gun && d > 22 || d > TB.far[0] ? 0.7 : d < 6 ? -0.6 : 0; if (!b.low && (b.side || f)) { if (!step(b, dx / d * f - dz / d * b.side * 0.8, dz / d * f + dx / d * b.side * 0.8, TB.walk * 0.7, dt)) b.side = -b.side; }
       if (b.wait <= 0 && off < 0.16) { if (b.shots <= 0) b.shots = Math.round(range(G.burst)); if (b.fireT <= 0) { if (clear(b, m)) shoot(b, m, d); b.fireT = G.gap; if (--b.shots <= 0) b.wait = range(G.rest); } } if (b.fresh) b.safeT = 0; b.path = null; b.pathT = 0; }
     else { b.low = false; b.pitch *= 1 - Math.min(1, dt * 4); if (!b.path || !b.path.length || b.pathT <= 0) plan(b, L);
       if (b.path && b.path.length) { const p = b.path[0], dx = p.x - b.x, dz = p.z - b.z, d = Math.hypot(dx, dz); if (d < 0.5) b.path.shift(); else { const off = turn(b, Math.atan2(-dx, -dz), dt, 1.2), v = L.some((q) => q.up && q.tm !== b.tm && Math.hypot(q.x - b.x, q.z - b.z) < 20) ? TB.walk : TB.run; if (off < 1.2) step(b, dx, dz, Math.min(v, d / dt), dt); } }

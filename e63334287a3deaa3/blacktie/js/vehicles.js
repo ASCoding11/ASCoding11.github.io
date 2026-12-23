@@ -150,7 +150,7 @@
   };
   V.clear = function () {
     V.list.forEach(function (v) { if (v.g.parent) v.g.parent.remove(v.g); v.box.off = true; });
-    V.list = []; stopEngine(); RP.Sea.calm();
+    V.list = []; _one = null; stopEngine(); RP.Sea.calm();
   };
   function cellsOf(b) {
     var out = [], gx0 = Math.floor((b.x - b.r) / CELL), gx1 = Math.floor((b.x + b.r) / CELL), gz0 = Math.floor((b.z - b.r) / CELL), gz1 = Math.floor((b.z + b.r) / CELL);
@@ -373,8 +373,9 @@
     p.noise = Math.abs(v.v) > 2 ? 22 : 8;
     if (I.pressed('enter') || I.pressed('interact')) V.exit(p, true);
   };
-  // level of detail by camera distance: 0 the full car, 1 one mesh, 2 not drawn
-  var FAR_D = { low: 30, medium: 50, high: 80 };
+  // level of detail by camera distance: 0 the full car, 1 one mesh, 2 not drawn. A full car is some 16,000 triangles: beyond
+  // 9 m Low draws only the nearest one so (_one, given up only to one that is clearly nearer)
+  var FAR_D = { low: 21, medium: 50, high: 80 }, _one = null;
   function setLod(v, lvl) {
     if (v.lod === lvl) return; v.lod = lvl;
     var g = v.g, far = g.userData.far;
@@ -383,11 +384,12 @@
   }
   V.update = function (dt) {
     var p = RP.G.player, cam = RP.R.camera, qn = RP.R.qname, farD = FAR_D[qn] || 50;
+    var low = qn === 'low', od = 1e9; if (low) { if (_one && (_one.driver === p || V.list.indexOf(_one) < 0)) _one = null; if (_one) od = cam.position.distanceTo(_one.pos) - 2; V.list.forEach(function (v) { var d = v === _one || v.driver === p ? 1e9 : cam.position.distanceTo(v.pos); if (d < od) { od = d; _one = v; } }); }
     var hideD = Math.max(160, ((RP.B && RP.B.range && RP.B.range.civ) || 240) * 1.5);
     for (var i = 0; i < V.list.length; i++) {
       var v = V.list[i];
       var cd = cam.position.distanceTo(v.pos);
-      setLod(v, v.driver === p || cd < farD ? 0 : cd < hideD ? 1 : 2);
+      setLod(v, v.driver === p || (cd < farD && (!low || cd < 9 || v === _one)) ? 0 : cd < hideD ? 1 : 2);
       if (v.traffic && RP.Traffic) RP.Traffic.step(v, dt);
       else if (v.ai && !v.driver) stepAI(v, dt);   // (a saloon the player has taken is theirs to drive)
       else if (!v.driver && (Math.abs(v.v) > 0.05 || v.air)) { drive(v, dt, 0, 0, true); hitPeople(v); v.hit = 0; }   // rolls to a stop
