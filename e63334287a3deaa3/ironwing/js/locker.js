@@ -38,6 +38,8 @@
   const DONE = id => !!(IW.save.missions[id] || {}).done, MEDAL = id => ({ bronze: 1, silver: 2, gold: 3 })[(IW.save.missions[id] || {}).medal] || 0;
   const count = f => IW.missions.list.filter(d => f(d.id, IW.save.missions[d.id] || {})).length;
   const all = () => IW.missions.list.length;
+  // two ways to the same look: whichever you are further along with is the one that is counted out
+  const near = () => { const v = count((i, r) => r.done && r.diff >= 2), d = IW.daily ? IW.daily.count() : 0; return v / 5 >= d / 10 ? [v, 5] : [d, 10]; };
 
   // ================================================================ the looks
   /* camo: n picks the pattern in the shader, c its colours (sRGB), m how metallic and how rough it is where the pattern
@@ -56,7 +58,7 @@
     { id: 'iw-camo-brass-rivet', slot: 'camo', name: 'Brass Rivet', say: 'Plates of polished brass and bronze, held on by rows of rivets.', n: 9, c: ['#c08d3e', '#855226', '#a8793a', '#3a2412', '#241609'], m: [0.82, 0.34] },
     { id: 'iw-camo-midnight-silver', slot: 'camo', name: 'Midnight Silver', say: 'Midnight blue, with polished silver torn back from the nose and wings.', n: 10, c: ['#0b1230', '#cfd8e2', '#1a2347', '#5d6fa8', '#050816'], m: [0.9, 0.24] },
     { id: 'reef-dazzle', slot: 'camo', name: 'Reef Dazzle', say: 'A warship\'s dazzle paint: black, white and blue, cut at every angle.', n: 11, c: ['#11151b', '#eceee9', '#dfe3e2', '#2d6fa6', '#11151b'], earn: { how: 'Finish Fire on Kalder Reef.', n: 1, got: () => DONE('reefraid') ? 1 : 0 } },
-    { id: 'veterans-patchwork', slot: 'camo', name: 'Veteran\'s Patchwork', say: 'Repair panels off five different aircraft, some never painted.', n: 12, c: ['#4a5d6e', '#5f6338', '#b0b7ba', '#8a4630', '#9aa3a8'], m: [0.75, 0.38], earn: { how: 'Finish five missions on Veteran.', n: 5, got: () => count((i, r) => r.done && r.diff >= 2) } },
+    { id: 'veterans-patchwork', slot: 'camo', name: 'Veteran\'s Patchwork', say: 'Repair panels off five different aircraft, some never painted.', n: 12, c: ['#4a5d6e', '#5f6338', '#b0b7ba', '#8a4630', '#9aa3a8'], m: [0.75, 0.38], earn: { how: 'Finish five missions on Veteran, or bring home ten daily sorties.', n: () => near()[1], got: () => near()[0] } },
     { id: 'kalder-gold', slot: 'camo', name: 'Kalder Gold', say: 'Gold leaf over navy, from the nose to the wing tips.', n: 13, c: ['#d39a2c', '#14264a', '#1d3158', '#f3cf74', '#0c1730'], m: [0.88, 0.26], earn: { how: 'Win gold on every mission, Flight School too.', n: () => all(), got: () => count(i => MEDAL(i) === 3) } },
 
     { id: 'iw-decal-lucky-clover', slot: 'decal', name: 'Lucky Clover', say: 'Four leaves, picked before take-off.', draw: clover },

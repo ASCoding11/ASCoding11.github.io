@@ -26,7 +26,7 @@
     flak: 'Shot down by flak from the ground.', guns: 'Shot down by light guns on the ground.', rim: 'Shot down by the big guns on the rim.', other: 'Shot down.' };
   const REASON = D.REASON = {
     'Shot down.': 'other', 'Hit the sea.': 'sea', 'Flew into the ground.': 'ground', 'Hit a structure.': 'solid', 'Landed with the gear up.': 'gear', 'Came down too hard.': 'hard', 'Caught a wingtip.': 'wing', 'Too fast for the deck.': 'fast', 'Touched down nose first.': 'nose',
-    'The Resolute was sunk.': 'carrier', 'Kestrel Field was flattened.': 'field', 'The strike was broken up before it reached Tern Rock.': 'strike', 'Every Heron was lost.': 'herons', 'Too few of the jets got through.': 'jets', 'You never took off.': 'deck'
+    'The Resolute was sunk.': 'carrier', 'Kestrel Field was flattened.': 'field', 'The strike was broken up before it reached Tern Rock.': 'strike', 'Every Heron was lost.': 'herons', 'Too few of the jets got through.': 'jets', 'They got through.': 'raid', 'Time ran out.': 'clock', 'A scout got home.': 'scout', 'You left it to your wingmen.': 'idle', 'You never took off.': 'deck'
   };
   const WEAVE = 'Big guns aim at where you will be in a few seconds. Change direction every two seconds on the way in, and they keep missing.';
   const TIPS = D.TIPS = {
@@ -85,7 +85,11 @@
     fast: { '*': 'Slow down earlier. Two kilometres out, bring the throttle down to about a third, and touch down with SPD near 220.' },
     nose: { '*': 'Lift the nose a little just before the wheels touch. The front of the aircraft should come down last.' },
     // ---- what you were guarding
-    carrier: { '*': 'Go for the bombers and leave their fighters to your wingmen. Dive bombers come in high: wait for them at 2,000 metres, not down by the ship.' },
+    carrier: { '*': 'Go for the bombers and leave their fighters to your wingmen. Dive bombers come in at sixteen hundred metres: meet them up there, five kilometres out, not down by the ship.' },
+    raid: { '*': 'Take the leader first, the one with the double mark. Hit hard enough he turns back, and when he goes before the bombs do, another goes with him.' },
+    clock: { '*': 'Go straight for what the orders name. Everything else in the sky can wait, and none of it stops the clock.' },
+    scout: { '*': 'Cut across the ring instead of chasing them round it, and they fly into your guns by themselves.' },
+    idle: { '*': 'Your wingmen hold them off you, but the fight is yours. Fire at one yourself: a short burst from behind, inside 600 metres.' },
     torpedo: { '*': 'Torpedoes hurt her most. Meet the torpedo bombers five kilometres out: once they are within one kilometre of the ship it is too late.' },
     field: { '*': 'Go straight for the bombers. Their escorts can\'t hurt the field, and every bomber you stop is a load of bombs that never falls.' },
     strike: { '*': 'Fly a kilometre ahead of the Herons and meet the fighters head-on, before they are in among the bombers.' },
