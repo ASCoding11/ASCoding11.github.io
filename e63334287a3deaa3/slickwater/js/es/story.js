@@ -182,6 +182,7 @@
     'Nobody we know: past the officers with nothing left to know you by': 'Nadie conocido: pasaste junto a los agentes sin nada que te delatara',
     'One owner: the first car not even scratched': 'Único dueño: el primer carro sin un rasguño',
     'Severance: you went back for Dov\'s chair': 'Liquidación: regresaste por la silla de Dov',
+    'That car is finished. Any other will do': 'Ese auto ya no da más. Cualquier otro sirve',
     'They can still see you. Lose them first': 'Todavía te ven. Piérdelos primero',
     'City Patrol looks for what it was told, and nothing else': 'La Patrulla busca lo que le dijeron, y nada más',
     'It is not running any more': 'Ya no está andando',
