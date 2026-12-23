@@ -440,5 +440,7 @@
 {"area": "downtown", "name": "Broad Street towards Federal Hall", "at": [887, 1.7, 6040, 356, 8]},
 {"area": "villages", "name": "Avenue A from 11th Street", "at": [1870, 1.7, 2700, -145, 8]},
 {"area": "villages", "name": "First Avenue below 11th Street", "at": [1652, 1.7, 2700, 180, 6]},
+{"area": "chelsea", "name": "The empty hotel lot opposite the station", "at": [6, 1.7, 1002, 90, 4]},
+{"area": "chelsea", "name": "The empty hotel lot from the air", "at": [-20, 45, 1050, 55, -28]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
