@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Fastbreak: a fair fight on every level": "Fastbreak: una pelea justa en todos los niveles",
+    "Fastbreak": "Fastbreak",
+    "The computer's shots no longer get a hidden boost, and both teams now run, jump, shoot and steal by the same rules. Harder levels just play smarter: tighter defense, quicker help and better shots.": "Los tiros del ordenador ya no tienen ninguna ventaja oculta, y los dos equipos corren, saltan, tiran y roban con las mismas reglas. Los niveles difíciles simplemente juegan mejor: defensa más pegada, ayudas más rápidas y mejores tiros.",
+    "A hand in your face now really shrinks the green window on your shot meter, so work for the open look.": "Una mano en la cara ahora sí reduce la zona verde de tu medidor de tiro, así que busca el tiro abierto.",
+    "Grabbing a rebound in the air no longer carries you out of bounds, and the game is lighter to draw.": "Atrapar un rebote en el aire ya no te saca de la pista, y el juego es más ligero de dibujar.",
     "New intro film on the home page": "Nueva película de introducción en la página de inicio",
     "Home page": "Página de inicio",
     "The home page now opens with a half-minute film of two campuses, Chicago's Hyde Park and Princeton, drawn live in your browser.": "La página de inicio ahora abre con una película de medio minuto de dos campus, Hyde Park en Chicago y Princeton, dibujada en directo en tu navegador.",

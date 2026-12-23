@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.170.1', title: 'Fastbreak: a fair fight on every level', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The computer\'s shots no longer get a hidden boost, and both teams now run, jump, shoot and steal by the same rules. Harder levels just play smarter: tighter defense, quicker help and better shots.',
+      'A hand in your face now really shrinks the green window on your shot meter, so work for the open look.',
+      'Grabbing a rebound in the air no longer carries you out of bounds, and the game is lighter to draw.']},
     {date: '2026-12-23', version: '2.170', title: 'New intro film on the home page', kind: 'feature',
      tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
       'The home page now opens with a half-minute film of two campuses, Chicago\'s Hyde Park and Princeton, drawn live in your browser.',
