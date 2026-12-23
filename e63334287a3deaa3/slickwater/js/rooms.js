@@ -392,6 +392,8 @@
     });
   }
   // is this stretch of a wall a room's own front? Then the street puts no awning, sign or stall there (js/city/)
+  // def.low: how high the view may stay in this room (m over the floor) while somebody drives in it, or a camera's place in it does. 0: no limit
+  X.low = function (p, c) { for (var i = 0; i < X.list.length; i++) { var r = X.list[i], q; if (!r.def.low || r.st !== 'in' || Math.abs(p.x - r.x) + Math.abs(p.z - r.z) > 40) continue; q = r.loc(c.x, c.z); if (r.bbox && q.z > -0.6 && q.z < r.bbox.max.z && q.x > r.bbox.min.x && q.x < r.bbox.max.x) return FLOOR + r.def.low; } return 0; };
   X.front = function (x, z, d) { return X.list.some(function (r) { if (!r.box || Math.abs(x - r.x) + Math.abs(z - r.z) > 80) return false; var q = r.loc(x, z); return r.box.fronts.some(function (f) { var c = Math.cos(f.yaw), s = Math.sin(f.yaw), dx = q.x - f.x, dz = q.z - f.z; return Math.abs(dx * c - dz * s) < f.w / 2 && Math.abs(dx * s + dz * c) < (d || 1.5); }); }); };
   // ms a frame for bringing rooms in: more as you come up to the door, and all of it if you are already where the floor should be (one long frame beats an empty shell)
   function hurry(f) { var k = 1.5; X.list.forEach(function (r) { if (r.st !== 'coming' || !r.box) return; var q = r.loc(f.x, f.z), b = r.box; if (q.x > b.lo[0] && q.x < b.hi[0] && q.z > -1 && q.z < b.hi[2]) k = 400; else if (r.d < 45 && k < 3) k = 3; }); return k; }

@@ -106,6 +106,8 @@
     return out;
   }
   W.coverNear = function (x, z, R, out) {
+    // what stands in the street and is big enough to crouch behind is cover too (stoops, planters, stands, baskets); looked at once each
+    var l = W.near(x, z, R + 1, _n), m = W.nearN, q, b; for (q = 0; q < m; q++) { b = l[q]; if (b._cm) continue; b._cm = 1; if (!b.cover && !b.nocol && !b.live && !b.see && !b.thru && !b.deck && b.kind !== 'building' && Math.max(b.hx, b.hz) >= 0.28 && Math.max(b.hx, b.hz) < 4 && b.y1 - b.y0 >= 0.8 && b.y1 - b.y0 < 3.5) b.cover = true; }
     out = near0(x, z, R, out); var L = RP.Rooms ? RP.Rooms.list : []; for (var i = 0; i < L.length; i++) { var r = L[i]; if (r.st !== 'in' || W.nav && W.nav.y > 2.5) continue; var q = r.loc(x, z); if (q.x < r.vlo[0] - R || q.x > r.vhi[0] + R || q.z < -R || q.z > r.vhi[2] + R) continue; var P = X.grid(r).pts; for (var k = 0; k < P.length; k++) { var p = P[k], dx = p.x - x, dz = p.z - z; if (dx * dx + dz * dz < R * R) out.push(p); } }
     return out;
   };

@@ -9,11 +9,11 @@
   function oval(cx, cz, rx, rz, n) { var P = []; for (var i = 0; i < n; i++) { var a = 2 * PI * i / n; P.push(cx + Math.cos(a) * rx, cz + Math.sin(a) * rz); } return P; }
 
   // ------------------------------------------------------------------ 570 Lexington (1931): orange brick, a crown of stone lightning
-  S('ge', { kind: 1, bay: 2.35, fh: 3.65, w: 1.1, h: 2.2, sill: 0.8, n: 1, span: 1, dep: 0.35, px: 1, py: 2, tex: 'brick', wall: '#9d6f55', sp: '#6d5247', mu: '#4a423b', bl: 0.4, e: 0.3 }); S('geP', { kind: 0 }, 'ge'); S('geS', { kind: 0, tex: 'stone', wall: '#a88f7b', rough: 0.7 }); S('geG', { kind: 0, tex: 'stucco', wall: '#a8874e', metal: 0.6, rough: 0.35 });
+  S('ge', { kind: 1, bay: 2.35, fh: 3.65, w: 1.1, h: 2.2, sill: 0.8, n: 1, span: 1, dep: 0.35, px: 1, py: 2, tex: 'brick', wall: '#9d6f55', sp: '#6d5247', mu: '#4a423b', bl: 0.4, e: 0.3 }); S('geM', { kind: 0, tex: 'stucco', wall: '#6b3a33', rough: 0.3, grit: 0.8 }); S('geP', { kind: 0 }, 'ge'); S('geS', { kind: 0, tex: 'stone', wall: '#a88f7b', rough: 0.7 }); S('geG', { kind: 0, tex: 'stucco', wall: '#a8874e', metal: 0.6, rough: 0.35 });
   L.add('lex570', {
     x: 1012, z: -458, near: 400, high: 60, cut: [[1020.3, -460.8, 4]],
     shell: function (k) {
-      var T = D.lex570, n = T.length, i, j; E.stack(k, T, function (a) { return a < 1 ? ['ge', { b: 5 }] : 'ge'; }, { par: 'geS', ph: 1.5, thin: 1 }); k.prism(L.grow(L.wound(T[0][2]), 0.06), 0, 5, 'greenMarble');
+      var T = D.lex570, n = T.length, i, j; E.stack(k, T, function (a) { return a < 1 ? ['ge', { b: 5 }] : 'ge'; }, { par: 'geS', ph: 1.5, thin: 1 }); k.prism(L.grow(L.wound(T[0][2]), 0.06), 0, 5, 'geM');
       // spikes on every setback corner
       for (i = 1; i < n - 1; i++) { var P = L.wound(T[i][2]); for (j = 0; j < P.length; j += 4) k.lathe(P[j], P[j + 1], [[0.55, T[i][1] - 1], [0.55, T[i][1] + 2], [0, T[i][1] + 3.6]], 4, 'geS', { flat: true, turn: PI / 4 }); }
       // the crown: an open lace of stone round the head, forked rays and points
@@ -23,7 +23,15 @@
     },
     detail: function (k) {
       var T = D.lex570, A = T[T.length - 1][2], m = A.length / 2, i, j; k.flood = ['#ffc987', 1.3, 1.4, 166, 200]; for (i = 0; i < m; i++) { var a = [A[i * 2], A[i * 2 + 1]], b = [A[(i + 1) % m * 2], A[(i + 1) % m * 2 + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), q = Math.max(1, Math.round(l / 3.9)), at = function (f, h) { var u = (j + f) / q; return [a[0] + (b[0] - a[0]) * u, h, a[1] + (b[1] - a[1]) * u]; }; for (j = 0; j < q; j++) { k.tube([at(0.5, 178), at(0.2, 183.4), at(0.34, 184), at(0, 189)], 0.14, 4, 'geG'); k.tube([at(0.5, 178), at(0.8, 183.4), at(0.66, 184), at(1, 189)], 0.14, 4, 'geG'); } } k.flood = null;
-      E.front(k, 'e', 1038.4, -456); shops(k, -15, -4, 5, 4.6); shops(k, 4, 14, 5, 4.6); E.pane(k, -2.4, 2.4, 0.1, 6.4, 0.1, 'walGr'); E.doors(k, 0, 4.4, 3.2, 'door', 0.12);
+      E.front(k, 'e', 1038.5, -456); 
+      // Lexington: four show windows and the entrance between them; 51st: five wide ones, two narrow, the gate for goods. Reeded marble jambs, a fluted gable and a stepped one over each, a face and a flash in its middle
+      var show = function (x, w, i, door) {
+        var h = w / 2, j, q; if (door) { E.doors(k, x, w - 0.6, 3.1, 'door', 0.12); E.pane(k, x - h + 0.3, x + h - 0.3, 3.1, 4.3, 0.12, 'walGr'); } else E.display(k, x, w, 0.6, 3.9, i, 'geM');
+        [-1, 1].forEach(function (s) { for (q = 0; q < 3; q++) k.box(x + s * (h + 0.14 + q * 0.24), 0.32 - q * 0.08, 0.2, 0.64 - q * 0.16, 0, 4.4 + q * 0.5, 'geM', { plain: true }); });
+        k.poly([[x - h, 4.2, 0.5], [x + h, 4.2, 0.5], [x, 5.3, 0.5]], 'geG', { n: [0, 0, 1] }); for (j = -3; j < 4; j++) k.poly([[x + j * h / 4 - 0.05, 4.24, 0.52], [x + j * h / 4 + 0.05, 4.24, 0.52], [x + 0.02, 5.25, 0.52], [x - 0.02, 5.25, 0.52]], 'geM', { n: [0, 0, 1] });
+        for (q = 0; q < 3; q++) k.box(x, 0.24, w * (1 - q * 0.3), 0.48 - q * 0.04, 5 + q * 0.55, 5.55 + q * 0.55, 'geS', { plain: true, under: true }); k.box(x, 0.3, 0.7, 0.5, 6.65, 7.7, 'geS', { plain: true }); k.lathe(x, 0.5, [[0.1, 6.9], [0.24, 7.2], [0.22, 7.5], [0, 7.7]], 7, 'geS'); k.tube([[x, 7.6, 0.42], [x + 0.16, 8.1, 0.4], [x - 0.12, 8.5, 0.36], [x, 9.4, 0.3]], [0.12, 0.1, 0.07, 0.03], 4, 'geG');
+      }; [-12.5, -6.25, 6.25, 12.5].forEach(function (x, i) { show(x, 4.4, i); }); show(0, 3.8, 0, true);
+      E.front(k, 'n', 1009.9, -474.6); [[-19.6, 4.6], [-13, 4.6], [-8.2, 2], [-3.4, 4.6], [3.2, 4.6], [8, 2], [12.8, 4.6]].forEach(function (q, i) { show(q[0], q[1], i + 5); }); k.box(20, 0.1, 5.6, 0.2, 0, 4.6, 'geS', { plain: true }); E.pane(k, 17.7, 22.3, 0.05, 4, 0.22, 'chrome');
       // the clock on the corner: a round face in a sunburst, two arms holding lightning over it
       k.at(1038, -474, 3 * PI / 4); E.disc(k, 0, 13, 0.6, 1.5, 'geG'); E.disc(k, 0, 13, 0.7, 1.15, 'clockface'); E.hands(k, 0, 13, 0.74, 1.1); for (var i = 0; i < 12; i++) { var a = i * PI / 6; k.tube([[Math.cos(a) * 1.5, 13 + Math.sin(a) * 1.5, 0.55], [Math.cos(a) * 2.2, 13 + Math.sin(a) * 2.2, 0.5]], [0.13, 0.02], 4, 'geG'); } [-1, 1].forEach(function (s) { k.tube([[s * 2.2, 11, 0.2], [s * 2.4, 14.6, 0.5], [s * 0.9, 16.4, 0.7]], [0.2, 0.17, 0.12], 6, 'geS'); k.tube([[s * 0.9, 16.4, 0.7], [s * 0.4, 17, 0.8], [s * 0.7, 17.3, 0.8], [s * 0.1, 18.2, 0.8]], 0.07, 4, 'geG'); });
     }
@@ -31,6 +39,7 @@
 
   // ------------------------------------------------------------------ the tower on four legs (1977) with its roof cut at 45 degrees, and the church under its corner
   S('citi', { kind: 1, bay: 1.5, fh: 3.95, w: 1.5, h: 1.95, sill: 1, n: 1, mw: 0.05, dep: 0.05, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#c3c7c8', mu: '#8d9395', gl: '#a9b9c2', f0: 0.2, bl: 0.2, e: 0, metal: 0.55, rough: 0.35, grit: 0.15 }); S('citiP', { kind: 0, jw: 1.5, jh: 1.97 }, 'citi'); S('citiR', { kind: 2, wall: '#b3b9bb', tex: 'stucco', metal: 0.4 }); S('peter', { kind: 0, tex: 'stone', wall: '#8f8782', jw: 1.6, jh: 0.8, rough: 0.6 });
+  E.shopRow('citigroup', [['e', 1189.2, -697.6, 30.9, 16, 4], ['e', 1189.2, -667.2, 29.9, 12, 4.5], ['s', 1145.1, -654.2, 31.3, 14.6, 4.5]], 'white');
   L.add('citigroup', {
     x: 1107, z: -678, near: 210, high: 90, cut: [[1109.5, -685.9, 4]],
     shell: function (k) {
@@ -48,7 +57,7 @@
     detail: function (k) {
       // the plaza at 53rd Street: steps, low walls, trees, tables; the way down to the trains
       var i; k.box(1086, -670, 41, 30, 0.1, 0.18, 'brickPlz', { plain: true }); for (i = 0; i < 4; i++) E.planter(k, 1069 + (i & 1) * 9, -684 + (i >> 1) * 20, 3.4, 3.4, 0.7, 'peter', 'hedge'); k.box(1073, -672, 0.4, 9, 0, 1.1, 'citiP', { plain: true }); k.box(1079, -672, 0.4, 9, 0, 1.1, 'citiP', { plain: true }); k.quad([1073.2, 0.2, -676.5], [1073.2, 0.2, -667.5], [1078.8, 0.2, -667.5], [1078.8, 0.2, -676.5], 'blackstone', { n: [0, 1, 0] });
-      for (i = 0; i < 8; i++) { var x = 1088 + (i % 4) * 4, z = -664 + (i >> 2) * 5; k.lathe(x, z, [[0.4, 0.86], [0.4, 0.9], [0, 0.91]], 8, 'chrome'); k.tube([[x, 0.18, z], [x, 0.88, z]], 0.03, 4, 'chrome'); } E.front(k, 's', 1155, -654.2); shops(k, -34, 32, 6, 5.4, 'clothR'); E.front(k, 'e', 1189.2, -682); shops(k, -26, 26, 6, 5.4); E.front(k, 'w', 1095.7, -677.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1); E.front(k, 's', 1106.7, -666.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1);
+      for (i = 0; i < 8; i++) { var x = 1088 + (i % 4) * 4, z = -664 + (i >> 2) * 5; k.lathe(x, z, [[0.4, 0.86], [0.4, 0.9], [0, 0.91]], 8, 'chrome'); k.tube([[x, 0.18, z], [x, 0.88, z]], 0.03, 4, 'chrome'); } E.front(k, 's', 1175, -654.2); shops(k, -13, 13, 6, 4.9, 'clothR'); E.shopDraw(k, 'citigroup', 'citiP', true); E.front(k, 'w', 1095.7, -677.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1); E.front(k, 's', 1106.7, -666.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1);
     }
   });
 
