@@ -8,10 +8,11 @@ need.had = {};
 self.onmessage = e => {
   const d = e.data;
   try {
-    need([d.three, d.base + 'kit.js']); self.EX = self.EX || {}; self.EX.kit = self.ASKit;
-    if (d.job === 'trees') { need([d.base + 'flora.js']); const r = self.EX.flora.grow(self.ASKit, d.detail); self.postMessage({ trees: r.trees }, r.transfer); return; }
-    need([d.base + 'surfaces.js']); d.names.forEach((n, i) => { self.EX.surf.layer[n] = i; });
-    need([d.base + 'build.js', d.base + 'parts.js', ...d.sets]);
+    const at = f => d.base + f + d.v;
+    need([d.three, at('kit.js')]); self.EX = self.EX || {}; self.EX.kit = self.ASKit;
+    if (d.job === 'trees') { need([at('flora.js')]); const r = self.EX.flora.grow(self.ASKit, d.detail); self.postMessage({ trees: r.trees }, r.transfer); return; }
+    need([at('surfaces.js')]); d.names.forEach((n, i) => { self.EX.surf.layer[n] = i; });
+    need([at('build.js'), at('parts.js'), ...d.sets]);
     const r = self.EX.buildPlace(d.place, d.ground, d.detail, f => self.postMessage({ step: f })), t = r.transfer; delete r.transfer;
     self.postMessage({ built: r }, t);
   } catch (err) { self.postMessage({ error: String((err && err.stack) || err) }); }

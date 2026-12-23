@@ -8,7 +8,7 @@
 (function (G) {
   'use strict';
   const EX = G.EX = G.EX || {}, D = G.document;
-  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '1';
+  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '2';   // raise with the ?v= numbers on the places' pages
   const SURFACES = ['lime', 'trim', 'sand', 'schist', 'slate', 'tile', 'lead', 'wood', 'paint', 'iron', 'bronze', 'gold', 'brick', 'brown', 'concrete', 'marble', 'stucco', 'clap', 'shingle', 'gravel', 'granite', 'panel', 'glass', 'pane', 'bark', 'lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'leaves'];
 
   const ringArea = r => { let a = 0; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; a += r[i][0] * q[1] - q[0] * r[i][1]; } return a / 2; };
@@ -45,7 +45,7 @@
       step(0.1);
       const three = new URL(opts.three, location.href).href, sets = (opts.sets || []).map(s => new URL(s, location.href).href + '?v=' + VER);
       let fa = 0, fb = 0; const both = () => step(0.1 + 0.55 * (fa * 0.75 + fb * 0.25));
-      const jobs = Promise.all([work({ job: 'place', three, base: BASE, names: SURFACES, sets, place: pj, ground, detail: Q }, f => { fa = f * 0.9; both(); }).then(r => { fa = 1; both(); return r; }), work({ job: 'trees', three, base: BASE, detail: Q }).then(r => { fb = 1; both(); return r; })]);
+      const jobs = Promise.all([work({ job: 'place', three, base: BASE, v: '?v=' + VER, names: SURFACES, sets, place: pj, ground, detail: Q }, f => { fa = f * 0.9; both(); }).then(r => { fa = 1; both(); return r; }), work({ job: 'trees', three, base: BASE, v: '?v=' + VER, detail: Q }).then(r => { fb = 1; both(); return r; })]);
       S.init(T, R, Q, SURFACES); mark('surfaces');
       U.uWorld.value = new T.Vector4(X0, -Y1, 1 / (X1 - X0), 1 / (Y1 - Y0));
       const sky = new T.DataTexture(new Uint8Array(sb), pj.sky[0], pj.sky[1], T.RedFormat, T.UnsignedByteType); sky.minFilter = sky.magFilter = T.LinearFilter; sky.unpackAlignment = 1; sky.needsUpdate = true; const sk = new Uint8Array(sb), smx = pj.sky[0], smy = pj.sky[1]; W.open = (x, y) => { const i = Math.round((x - X0) / 4), j = Math.round((Y1 - y) / 4); return i < 0 || j < 0 || i >= smx || j >= smy ? 1 : sk[j * smx + i] / 255; }; U.uSkyMap.value = sky;
