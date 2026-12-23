@@ -19,3 +19,5 @@ The flats, apartment houses, stables, garages, shops and lofts of `villageblocks
 The churches, schools, clubs, banks and shops of `villagesleftdata.js`: which buildings, with their address, date, style and material, from the same Landmarks Preservation Commission records; outlines and heights from the City's 3D model. Their fronts are drawn from those words and from general knowledge, not traced or measured.
 
 - `villagesabc.js` (Avenues B and C: the poets' cafe, the squat museum, the corner bar at 7th Street): outlines and heights from the City's building records already listed above; the fronts are from general knowledge, not from a photograph. The house taken for the squat museum is the likeliest of its row, not confirmed. The mural, the cafe's and the bar's names are ours.
+
+- `villageplain.js`, `villageplainwest.js` (the ordinary houses of the East Village, the West Village, Hudson Square and NoHo): outline, height, kind, material and number of floors from the City's building records and 3D model already in our tiles. Cornices, stoops, windows and fire stairs are ours, after the kind of house, not after photographs of each one.

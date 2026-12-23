@@ -419,5 +419,7 @@
 {"area": "chelsea", "name": "The iron store on 23rd", "at": [352, 1.7, 1764, 0, 24]},
   {"area": "villages", "name": "Avenue A from 11th Street", "at": [1870, 1.7, 2700, -145, 8]},
   {"area": "villages", "name": "First Avenue below 11th Street", "at": [1652, 1.7, 2700, 180, 6]},
+  {"area": "villages", "name": "Varick Street, the printing lofts", "at": [173.5, 1.7, 3818.6, 158, 6]},
+  {"area": "villages", "name": "Hudson Street at King", "at": [8.6, 1.7, 3797.3, 158, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
