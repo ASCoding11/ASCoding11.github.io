@@ -157,7 +157,7 @@
       }
     } else if (p === 1) {
       const row = (icon, name, line) => '<div class="row">' + UI.icon(icon) + '<div><b>' + L(name) + '</b>' + L(line) + '</div></div>';
-      h = '<h3>' + L('Always safe') + '</h3>' + row('apple', 'Wild apple', 'under oaks') + row('ration', 'Dried ration', 'from the stone ring and caches') + row('meat', 'Raw meat', 'from deer, boar and wolves') +
+      h = '<h3>' + L('Always safe') + '</h3><p class="new">' + L('Safe wild food mends you a little. So does sleep, unless your stomach is empty.') + '</p>' + row('apple', 'Wild apple', 'under oaks') + row('ration', 'Dried ration', 'from the stone ring and caches') + row('meat', 'Raw meat', 'from deer, boar and wolves') +
         '<h3 style="margin-top:10px">' + L('If you eat the wrong thing') + '</h3>' + row('cure', 'Charcoal root', 'cures poison. Deadly food kills in about a quarter of a minute without it.') + row('bandage', 'Bandage', 'mends wounds, not poison.');
     } else if (p === 2) {
       h = '<h3>' + L('Beasts') + '</h3>' + ['<b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.',

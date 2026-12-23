@@ -300,7 +300,7 @@
   }
   function enterCar() {
     if (!CARX) return;
-    P.mode = 'drive'; pg.visible = false; document.body.classList.add('drive'); Au.sfx('door');
+    P.mode = 'drive'; pg.visible = false; document.body.classList.add('drive'); Au.sfx('door'); Au.drive(true);
     cam.yaw = CARX.s.yaw + Math.PI; cam.pitch = 0.3; cam.dist = Math.max(cam.dist, 8 + CARX.st.len * 0.4);
     S.stats.drove++;
   }
@@ -310,7 +310,7 @@
     var s = CARX.s, rx = -Math.cos(s.yaw), rz = Math.sin(s.yaw);
     P.x = s.x - rx * (CARX.st.wid / 2 + 0.9); P.z = s.z - rz * (CARX.st.wid / 2 + 0.9);
     var c = world.collide(P.x, P.z, 0.45); P.x = c.x; P.z = c.z; P.y = 0; P.yaw = s.yaw;
-    P.mode = 'walk'; pg.visible = true; document.body.classList.remove('drive'); Au.engine(false); Au.skid(0); Au.sfx('door');
+    P.mode = 'walk'; pg.visible = true; document.body.classList.remove('drive'); Au.drive(false); Au.engine(false); Au.skid(0); Au.sfx('door');
     s.vx = s.vz = 0; cam.dist = 9;
   }
   function resetCar() {
@@ -642,7 +642,7 @@
     var d = S.cash - shownCash; shownCash = Math.abs(d) < 1 || d < 0 ? S.cash : shownCash + d * Math.min(1, dt * 7) + Math.sign(d) * 0.5;
     var tx = T.fmt(Math.floor(shownCash)); if (tx !== cashTxt) { cashTxt = tx; $('cashN').textContent = tx; }
   }
-  var hudT = 0, lastObj = -1, guideTarget = null, guideAt = false, guideGift = false, foundTold = -1, founding = false, objTouch = false;
+  var hudT = 0, lastObj = '', guideTarget = null, foundTold = -1, founding = false, objTouch = false;
   function fmtX(n) { return n >= 100 ? T.fmt(Math.round(n)) : n >= 10 ? n.toFixed(0) : n.toFixed(1); }
   function hud(dt) {
     hudT -= dt; if (hudT > 0) return; hudT = 0.12;
@@ -664,20 +664,11 @@
       if (wide < 300) { var x0 = Math.ceil((hTLr.right + 12) / 20) * 20, gap = mr.left - 12 - x0; if (gap > wide) { wide = gap; at = Math.round(x0 + gap / 2) + 'px'; } }   // no room in the middle of the screen: the middle of the free space
       var mw = Math.round(Math.max(150, Math.min(460, wide))) + 'px'; if (ho.style.maxWidth !== mw) ho.style.maxWidth = mw; if (ho.style.left !== at) ho.style.left = at;
     } else if (ho.style.maxWidth) { ho.style.maxWidth = ''; ho.style.left = ''; }
-    if ((S.obj !== lastObj || touchUI() !== objTouch) && !objBusy) { lastObj = S.obj; objTouch = touchUI(); drawObjectives(); }   // the wording follows the controls (E, or the USE button)
-    // one card up top: the next objective, and once they are all done, the next building to save for (or the next Grand Cup).
-    // The last objective (12 cars) takes days, so the next building shows along with it.
-    var left = D.OBJECTIVES.length - S.obj, allDone = left <= 0 && !objBusy; $('obj').hidden = allDone; $('goal').hidden = !allDone && !(left === 1 && !objBusy);
-    var g = core.nextGoal(), gt = !g ? tr('Everything built!') : g.n ? tr('Next: Grand Cup {n}', { n: g.n }) : g.open ? tr('Next: {p}', { p: tr(g.name) }) : tr('Next: {p} (reputation level {n})', { p: tr(g.name), n: g.lvl });
-    if ($('goalX').textContent !== gt) $('goalX').textContent = gt;
-    $('goalP').textContent = Math.floor((g ? g.pct : 1) * 100) + '%'; $('goalBar').style.width = ((g ? g.pct : 1) * 100) + '%';
-    $('goal').classList.toggle('full', !!g && g.open && S.cash >= core.padCost(g.id));
+    var goal = core.objective(), gk = goal ? goal.id + carsOf(goal) + priceOf() : 'done'; if ((gk !== lastObj || touchUI() !== objTouch) && !objBusy) { lastObj = gk; objTouch = touchUI(); drawObjectives(); }   // the wording follows the controls (E, or the USE button)
     var x2 = bs.filter(function (x) { return x.mult >= 2; }).reduce(function (m, x) { return Math.max(m, x.left); }, 0), bt = x2 > 0 ? T.time(x2) : '';
     if ($('mBoostT').textContent !== bt) $('mBoostT').textContent = bt;
     document.body.classList.toggle('racing', !!race.run);
-    TycoonJobs.line(jobLn, core.jobs, !!race.run); document.body.classList.toggle('jobln', !jobLn.hidden);
-    guide(); goalSub();
-    offLimits = [$('obj'), $('goal'), jobLn, $('guide'), document.querySelector('.tl-bar')].filter(function (e) { return e && e.offsetWidth; }).map(function (e) { return e.getBoundingClientRect(); }).sort(function (p, q) { return p.top - q.top; });
+    guide(); goalBox(goal);
     // menu dots: something to buy in Business, a contract to pick
     var canHire = D.STAFF.some(function (r) { return S.staff[r.id] < core.staffCap(r.id) && S.cash >= core.hireCost(r.id); }) || core.slackers().length > 0;
     var conNew = S.contracts.active.length === 0 && S.contracts.offer.length > 0 && S.stats.serve >= 5;
@@ -688,29 +679,60 @@
     if (P.mode === 'drive') { $('speedo').hidden = false; $('spN').textContent = Math.round(Math.abs(CARX.s.speed) * 3.6); $('spG').textContent = tr('KM/H') + ' · ' + (CARX.s.speed < -0.5 ? 'R' : CARX.s.gear); } else $('speedo').hidden = true;
     if (dirtyPanel && !$('panel').hidden && hudT <= 0.12) renderPanel();
   }
-  // the objective checklist: the current one and the two after it; a done one ticks, pays its coins, then slides on
+  // THE BOX UP TOP: one card, two lines. The first is the goal. The second is whichever matters now (secondLine): the pad to save
+  // for, or one of today's jobs. The arrow and its distance sit in the line they are about, so nothing on screen covers them and
+  // they never lead to something the box does not name. Toasts, the race clock and the prompt keep clear of it (placeBox).
   var objBusy = false;
-  function drawObjectives() {
-    var h = '';
-    for (var i = 0; i < 1; i++) {
-      var o = D.OBJECTIVES[S.obj + i]; if (!o) { if (!i) h = '<div class="o"><i>★</i><span>' + esc(tr('Everything done. Keep growing, or found a new company.')) + '</span></div>'; break; }
-      h += '<div class="o' + (i ? ' up' : ' cur') + '"><i></i><span>' + esc(tr(touchUI() && o.touch ? o.touch : o.text)) + '</span>' + (o.cash ? '<b>+' + money(o.cash) + '</b>' : '') + '</div>';
-    }
-    h += '<div class="sub" id="objSub" hidden></div>'; subTxt = '';
-    $('objList').innerHTML = h; $('objN').textContent = Math.min(S.obj, D.OBJECTIVES.length) + ' / ' + D.OBJECTIVES.length;
+  function goalText(o) {
+    var c = o.cars ? core.stepCar() : null;
+    return tr(touchUI() && o.touch ? o.touch : o.text, { c: c ? CAR[c.id].name : '' });
   }
-  // the line under the goal: what its pad costs, what has to be built first, or the pad the arrow leads to meanwhile
-  var subTxt = '', aim = null;
-  function goalSub() {
-    var el = $('objSub'), a = objBusy || race.run ? null : aim, tx = ''; if (!el) return;
-    if (guideGift && !objBusy) tx = tr('Meanwhile: a gift box on the lot');
-    else if (a && !(a.why === 'next' && (guideAt || !$('goal').hidden))) {
-      var c = a.pad ? core.padCost(a.pad) : 0, v = { n: a.lvl, p: a.pad ? tr(PAD[a.pad].name) : '', m: money(c), l: money(c - S.cash) };
-      tx = a.why === 'goal' ? (S.cash >= c ? tr('Costs {m}: step on its pad', v) : tr('Costs {m}, {l} to go', v)) :
-        a.why === 'first' ? tr('First: {p}, {m}', v) : a.why === 'next' ? tr('Meanwhile: {p}, {m}', v) :
-        tr('Needs reputation level {n}', v) + (a.pad ? '. ' + tr('Meanwhile: {p}, {m}', v) : '');
+  function carsOf(o) { var n = o.cars || (o.id === 'aurora' ? 12 : 0); return n ? Math.min(n, core.distinctOwned()) + '/' + n : ''; }
+  // the price of the goal's own pad, while the second line is about something else (otherwise it says so there)
+  function priceOf() { return second === 'job' && aim && aim.why === 'goal' && aim.pad ? money(core.padCost(aim.pad)) : ''; }
+  function drawObjectives() {
+    var o = core.objective(), pr = priceOf(), bit = !o ? '' : pr ? pr : o.cash ? '+' + money(o.cash) : carsOf(o);
+    $('objList').innerHTML = o ? '<div class="o cur"><i></i><span>' + esc(goalText(o)) + '</span>' + (bit ? '<b' + (pr ? ' class="pr"' : '') + '>' + bit + '</b>' : '') + '</div>' : '';
+    $('obj').title = tr('Next step') + ' ' + Math.min(S.obj + 1, D.OBJECTIVES.length) + ' / ' + D.OBJECTIVES.length;
+  }
+  var aim = null, jobSeen = '', jobAt = -1e9;   // jobSeen, jobAt: today's jobs as they stood, and when one last moved on
+  // 'pad', 'job' or '': what the second line is about. A job you are in the middle of, then a pad you can pay for or will be able to
+  // within a minute, then a job there is time for while you save up
+  function secondLine() {
+    if (race.run || objBusy) return '';
+    var js = core.jobs.today().map(function (j) { return j.i + j.n; }).join('|'); if (js !== jobSeen) { if (jobSeen) jobAt = performance.now(); jobSeen = js; }
+    var job = !!core.jobs.line(), a = aim && aim.pad ? core.padCost(aim.pad) : 0;
+    if (job && (performance.now() - jobAt < 60000 || (P.mode === 'drive' && core.jobs.drop()))) return 'job';
+    if (aim && (!job || (a && S.cash + core.income() * 60 >= a))) return 'pad';
+    return job ? 'job' : S.obj >= D.OBJECTIVES.length - 1 ? 'pad' : '';
+  }
+  function goalBox(goal) {
+    var done = !goal && !objBusy, w = second, pad = done || w === 'pad', job = done ? !race.run && !!core.jobs.line() : w === 'job';
+    $('objList').hidden = done || (!!race.run && !objBusy); $('goal').hidden = !pad || !!race.run;
+    TycoonJobs.line(jobLn, core.jobs, !job);
+    if (pad) {
+      var a = done || !aim ? null : aim, g = core.nextGoal(), id = a ? a.pad : g ? g.id : null, c = id ? core.padCost(id) : 0, tx, pct = id ? Math.min(1, S.cash / c) : 1;
+      var v = { n: a ? a.lvl : g ? g.n || g.lvl : 0, p: a && id ? tr(PAD[id].name) : g ? tr(g.name) : '', m: money(c), l: money(c - S.cash) };
+      if (!a) tx = !g ? tr('Everything built!') : g.n ? tr('Next: Grand Cup {n}', v) : g.open ? tr('Next: {p}', v) : tr('Next: {p} (reputation level {n})', v);
+      else if (a.why === 'rep' && !(id && S.cash >= c)) { tx = tr('Needs reputation level {n}', v); pct = Math.min(1, S.rep / D.REP_LEVELS[a.lvl - 1]); }
+      else tx = a.why === 'goal' ? (S.cash >= c ? tr('Costs {m}: step on its pad', v) : tr('Costs {m}, {l} to go', v)) : a.why === 'first' ? tr('First: {p}, {m}', v) : tr('Meanwhile: {p}, {m}', v);
+      if ($('goalX').textContent !== tx) $('goalX').textContent = tx;
+      var ps = Math.floor(pct * 100) + '%'; if ($('goalP').textContent !== ps) { $('goalP').textContent = ps; $('goalBar').style.width = pct * 100 + '%'; }
+      $('goal').classList.toggle('full', pct >= 1 && !!id);
     }
-    if (tx !== subTxt) { subTxt = tx; el.textContent = tx; el.hidden = !tx; }
+    // the arrow goes to the line it is about: the pad's, the job's, or else the goal's (a gift box brings its own sign)
+    var gEl = $('guide'), home = race.run ? $('objRow') : guideFor === 'pad' && pad ? $('gRow') : guideFor === 'job' && job ? $('jRow') : $('objList').hidden && pad ? $('gRow') : $('objRow');
+    if (gEl.parentNode !== home) home.appendChild(gEl);
+    $('jRow').hidden = !job; $('objRow').hidden = $('objList').hidden && !(home === $('objRow') && !gEl.hidden);
+    $('obj').hidden = $('objRow').hidden && $('goal').hidden && $('jRow').hidden;
+    placeBox();
+  }
+  // where the box is, for what sits under it (toasts, the race clock) or over it (the prompt on an upright phone), and for money pops
+  var boxY = '';
+  function placeBox() {
+    var r = $('obj').getBoundingClientRect(), st = document.documentElement.style, k = Math.round(r.bottom) + '|' + Math.round(innerHeight - r.top);
+    if (r.width && k !== boxY) { boxY = k; st.setProperty('--boxb', Math.round(r.bottom) + 'px'); st.setProperty('--boxt', Math.round(innerHeight - r.top) + 'px'); }
+    offLimits = [$('obj'), document.querySelector('.tl-bar')].filter(function (e) { return e && e.offsetWidth; }).map(function (e) { return e.getBoundingClientRect(); }).sort(function (p, q) { return p.top - q.top; });
   }
   function objDone(e) {
     var row = $('objList').querySelector('.o.cur');
@@ -718,14 +740,16 @@
     if (row) { row.classList.add('done'); row.querySelector('i').textContent = '✓'; }
     $('obj').classList.remove('flash'); void $('obj').offsetWidth; $('obj').classList.add('flash');
     if (e.cash) { coinsFromEl(row || $('obj'), Math.min(12, 4 + Math.round(Math.log(1 + e.cash)))); }
-    objBusy = true; setTimeout(function () { objBusy = false; lastObj = -1; }, 900);
+    objBusy = true; setTimeout(function () { objBusy = false; lastObj = ''; }, 900);
   }
-  // the guide arrow and the glowing trail on the ground: the place the goal is about, or the pad core.aim() names (goalSub says which)
+  // the guide arrow and the glowing trail on the ground: the place the goal is about, the pad core.aim() names, the next drop of parts,
+  // or a gift box while there is nothing else. guideFor says which line of the box that is
+  var guideFor = '', second = '';
   function guide() {
-    var o = core.objective(), t = null; aim = core.aim();
+    var o = core.objective(), t = null; aim = core.aim(); second = secondLine(); guideFor = 'goal';
     var dp = core.jobs.drop(), jb = dp && P.mode === 'drive';   // the next box of parts (js/jobs.js)
     if (race.run) t = race.target();
-    else if (jb) t = dp;
+    else if (jb) { t = dp; guideFor = 'job'; }
     else if (o) {
       if (o.id === 'serve1' || o.id === 'serve10' || o.id === 'combo' || o.id === 'lucky') { var bl = core.bayList().filter(function (b) { return b.cust && !b.staffed && (o.id !== 'lucky' || b.cust.lucky); })[0]; if (bl) t = L.BAYS[bl.i]; }
       if (o.id === 'gift') t = core.gift && world.giftAt ? world.giftAt : null;
@@ -738,9 +762,10 @@
       if (o.id === 'sell1' && core.has('show')) t = L.DESK;
       if (o.id === 'restore1' && core.has('resto')) t = L.RESTO;
     }
-    guideAt = !!t;   // the goal has a place of its own, and the arrow is on it
-    if (!t && !race.run && aim && aim.pad && world.pads[aim.pad] && world.pads[aim.pad].g.visible) t = world.pads[aim.pad];
-    guideGift = !t && !race.run && P.mode === 'walk' && !!(core.gift && world.giftAt); if (guideGift) t = world.giftAt;
+    // no place of its own: a pad, if the box names it (the goal's own pad, or the one on the second line)
+    if (!t && !race.run && aim && aim.pad && (second === 'pad' || aim.why === 'goal') && !(aim.why === 'rep' && S.cash < core.padCost(aim.pad)) && world.pads[aim.pad] && world.pads[aim.pad].g.visible) { t = world.pads[aim.pad]; guideFor = second === 'pad' ? 'pad' : 'goal'; }
+    var nx = !o && !t && !race.run ? core.nextGoal() : null; if (nx && nx.open && nx.pct >= 1 && world.pads[nx.id] && world.pads[nx.id].g.visible) { t = world.pads[nx.id]; guideFor = 'pad'; }   // every goal done: the next building, once you can pay for it
+    var gift = !t && !race.run && P.mode === 'walk' && !!(core.gift && world.giftAt); if (gift) t = world.giftAt;
     guideTarget = t && P.mode === 'walk' ? t : null;
     var gEl = $('guide');
     if (!t) { gEl.hidden = true; return; }
@@ -749,7 +774,7 @@
     gEl.hidden = false;
     var ang = Math.atan2(dx, dz) - (cam.yaw + Math.PI);
     $('gArr').style.transform = 'rotate(' + (-ang * 180 / Math.PI) + 'deg)';
-    $('gTxt').textContent = Math.round(d) + ' m';
+    $('gTxt').textContent = (gift ? '\uD83C\uDF81 ' : '') + Math.round(d) + ' m';
   }
 
   // the pink light where the next box of parts goes, and a cheer when it gets there
@@ -787,9 +812,14 @@
       if (e.t === 'sold') { var sp = life.dispSpot(e.uid) || L.DESK; floatText('+' + money(e.amt), sp.x, 2.8, sp.z, true); if (e.me) toast(tr('Sold a {c} for {m}', { c: CAR[e.id].name, m: money(e.amt) }), 'green'); Au.sfx('cash'); dirtyPanel = true; }
       if (e.t === 'contract') { toast(tr('Contract done: +{m}', { m: money(e.cash) }), 'gold'); Au.sfx('win'); coinsFromEl($('toasts'), 10); dirtyPanel = true; }
       if (e.t === 'obj') objDone(e);
-      if (e.t === 'ach') { var a = D.ACHIEVEMENTS.filter(function (x) { return x.id === e.id; })[0]; toast(tr('Achievement: {a}', { a: tr(a.name) }), 'gold'); }
+      if (e.t === 'ach') { var a = D.ACHIEVEMENTS.filter(function (x) { return x.id === e.id; })[0]; toast(tr('Achievement: {a}', { a: tr(a.name) }) + (S.cycleN > 0 ? ' · ' + tr('+{n} FP', { n: D.ACH_FP }) : ''), 'gold'); }
+      if (e.t === 'achfp' && e.n > D.ACH_FP * 2) toast(tr('Your awards gave you {n} Founder Points to spend', { n: e.n }), 'gold');   // (one or two at a time: their own toasts say it)
       if (e.t === 'level') { banner(tr('Level up!'), tr('Reputation level {n}: {name}', { n: e.lvl, name: tr(D.REP_NAMES[e.lvl - 1]) }), 'green'); Au.sfx('fanfare'); world.confetti(P.x, 3, P.z, 70, 3); buzz([30, 50, 80]); world.sync(core); }
       if (e.t === 'stage') { if (near(L.RESTO.x, L.RESTO.z, 18)) Au.sfx('done'); dirtyPanel = true; if (e.stage >= D.RESTORE.length && !(S.auto.resto && core.staffCount('restorer') > 0)) toast(tr('Restoration finished: keep it or sell it'), 'green'); }
+      if (e.t === 'step') {   // 3, 6 or 9 different cars: the next one is a prize
+        var sc = e.id ? tr('You won the {c}!', { c: CAR[e.id].name }) : '+' + money(e.cash);
+        banner(sc, tr('Your collection: {n} different cars', { n: core.distinctOwned() }), 'gold'); Au.sfx('fanfare'); world.confetti(P.x, 3, P.z, 80, 3); buzz([30, 50, 80]); dirtyPanel = true; save();
+      }
       if (e.t === 'gift' && e.id) toast(tr('You won the {c}!', { c: CAR[e.id].name }), 'gold');
       if (e.t === 'hired' || e.t === 'train') dirtyPanel = true;
       if (e.t === 'slack') {
@@ -806,7 +836,7 @@
         if (fo) { floatText('📋 ' + un, fo.x, 3, fo.z, 'crew'); world.sparkle(fo.x, 2, fo.z, 8); }
         dirtyPanel = true;
       }
-      if (e.t === 'job') { Au.sfx('win'); dirtyPanel = true; var js = TycoonJobs.says(e, core.jobs); toast(e.first ? '📋 ' + js[0] : '✓ ' + e.title, 'gold'); if (!e.first) js.forEach(function (x) { toast(x, 'gold'); }); buzz(30); save(); }
+      if (e.t === 'job') { if (e.first) jobAt = performance.now(); Au.sfx('win'); dirtyPanel = true; var js = TycoonJobs.says(e, core.jobs); toast(e.first ? '📋 ' + js[0] : '✓ ' + e.title, 'gold'); if (!e.first) js.forEach(function (x) { toast(x, 'gold'); }); buzz(30); save(); }
       if (e.t === 'boostEnd') toast(tr('A boost ran out'));
       if (e.t === 'perks') applyPerks();
     });
@@ -817,7 +847,7 @@
   var TABS = { biz: renderBiz, staff: renderStaff, cars: renderCars, deal: renderDeal, resto: renderResto, cust: renderCust, con: renderCon, jobs: function () { return '<h2>' + esc(tr("Today's jobs")) + '</h2>' + core.jobs.card(); }, found: renderFound, ach: renderAch, set: renderSet };
   // switching language redraws the words drawn on canvases and in code
   document.addEventListener('backroom:lang', function () {
-    lastObj = -1; for (var id in world.pads) { world.pads[id].txt = null; } world.sync(core);
+    lastObj = ''; for (var id in world.pads) { world.pads[id].txt = null; } world.sync(core);
     if (!$('panel').hidden) renderPanel();
   });
   function openPanel(t) { if (!$('title').hidden) return; tab = t || tab; $('panel').hidden = false; renderPanel(); var tb = document.querySelector('#tabs [data-tab="' + tab + '"]'); if (tb) { var ts = $('tabs'), a = tb.getBoundingClientRect(), b = ts.getBoundingClientRect(); ts.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }   // only the strip: scrollIntoView moved the whole page on phones
@@ -1075,6 +1105,7 @@
       var c = D.CONTRACTS.filter(function (x) { return x.id === id; })[0];
       h += '<div class="row"><div class="grow"><div class="nm">' + esc(conText(c)) + '</div><div class="ds">' + tr('Reward {m} and {r} rep', { m: money(core.contractReward(id)), r: c.rep }) + '</div></div>' + btn(tr('Accept'), 'cacc', id, null, 'green', S.contracts.active.length >= 3) + '</div>';
     });
+    if (S.contracts.rest > 0 && S.contracts.offer.length + S.contracts.active.length < 3) h += '<p class="note">' + tr('New offers come in after {t}', { t: T.time(S.contracts.rest) }) + '</p>';
     return h + '</div><p class="note">' + tr('Contracts done: {n}', { n: S.stats.contracts }) + '</p>';
   }
   function renderFound() {
@@ -1087,7 +1118,7 @@
       h += '<div class="fd">' + tr(fi.great ? 'A big jump. Your next company will fly through everything you have built so far.' : fi.worth ? 'Worth it now: the next company will catch up fast and go further.' : 'You can, but the bonus is still small. Earn more first for a bigger jump.') + '</div>';
       h += btn(tr('Found (+{n} FP)', { n: T.fmt(g) }), 'prest', null, null, 'gold');
     }
-    h += '<div class="fd sm">' + tr('Every Founder Point you ever earn adds {p}% to all income, for good. Spending points on upgrades does not lower it.', { p: Math.round(D.LEGACY * 100) }) + ' ' + tr('Points come from all you have ever earned ({m} so far), so each company has to go further than the last.', { m: money(S.life) }) + '</div></div>';
+    h += '<div class="fd sm">' + tr('Every Founder Point you ever earn adds {p}% to all income, for good. Spending points on upgrades does not lower it.', { p: Math.round(D.LEGACY * 100) }) + ' ' + tr('Points come from all you have ever earned ({m} so far), so each company has to go further than the last.', { m: money(S.life) }) + ' ' + tr('Awards give one point each, for upgrades only.') + '</div></div>';
     h += '<div class="keep"><div><b>' + tr('You keep') + '</b><ul><li>' + tr('Every car in your collection') + '</li><li>' + tr('Founder Points and their upgrades') + '</li><li>' + tr('Achievements, best race times and ghosts') + '</li><li>' + tr('The collection book and lifetime stats') + '</li>' + (S.cups ? '<li>' + tr('Your Grand Cups') + '</li>' : '') + '</ul></div><div><b>' + tr('You start over') + '</b><ul><li>' + tr('Cash and the register') + '</li><li>' + tr('Every building and pad') + '</li><li>' + tr('Staff, upgrades and stock') + '</li><li>' + tr('Reputation and contracts') + '</li></ul></div></div></div>';
     h += '<div class="sec"><h3>' + tr('Founder upgrades') + '</h3>';
     D.FOUNDER.forEach(function (f) {
@@ -1097,7 +1128,7 @@
     return h + '</div>';
   }
   function renderAch() {
-    var h = '<div class="sec"><h3>' + tr('Achievements') + ' <small>' + Object.keys(S.ach).length + '/' + D.ACHIEVEMENTS.length + '</small></h3><div class="grid">';
+    var h = '<div class="sec"><h3>' + tr('Achievements') + ' <small>' + Object.keys(S.ach).length + '/' + D.ACHIEVEMENTS.length + '</small></h3><p class="note">' + tr(S.cycleN > 0 ? 'Each one also gives {n} Founder Point to spend.' : 'Each one also gives {n} Founder Point to spend, from your second company on.', { n: D.ACH_FP }) + '</p><div class="grid">';
     D.ACHIEVEMENTS.forEach(function (a) { var got = S.ach[a.id]; h += '<div class="cc' + (got ? '' : ' unk') + '"><div class="nm">' + (got ? '★ ' : '☆ ') + tr(a.name) + '</div><div class="ds">' + tr(a.text) + '</div></div>'; });
     h += '</div></div><div class="sec"><h3>' + tr('Records') + '</h3>';
     D.RACES.forEach(function (r) { var rec = S.races[r.id]; h += '<div class="row"><div class="grow"><div class="nm">' + tr(r.name) + '</div><div class="ds">' + (rec && rec.best ? tr('Best {t} s', { t: rec.best.toFixed(2) }) + ' · ' + tr(MEDAL[rec.medal][0]) : tr('Not raced yet')) + '</div></div></div>'; });
@@ -1186,6 +1217,15 @@
   }
   $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg') && !founding) closeDlg(); });
 
+  // what the staff did with the away pay: the foreman's upgrades (at most D.FOREMAN.away of it), and the restorers' wrecks and parts
+  function awayNote(a) {
+    var fore = a.fore > a.total * 0.01 ? a.fore : 0, cars = a.spent - a.fore > a.total * 0.01 ? a.spent - a.fore : 0, v = { m: money(a.total), f: money(fore), n: a.buys, c: money(cars) };
+    return (fore && cars ? tr('They earned {m} in all: the foreman put {f} into {n} upgrades and lessons, and {c} went on cars to restore.', v) :
+      fore ? tr('They earned {m} in all, and the foreman put {f} of it into {n} upgrades and lessons.', v) :
+      cars ? tr('They earned {m} in all, and {c} of it went on cars to restore.', v) :
+      tr('Only work your staff and machines do counts while you are away.')) + (core.staffCount('foreman') && S.auto.foreman ? ' ' + tr('You choose first now: the foreman waits a minute.') : '');
+  }
+
   // ---------- start
   function begin() {
     if ($('title').hidden) return;
@@ -1194,17 +1234,17 @@
     var justFounded = false; try { justFounded = sessionStorage.getItem('gearhead:founded') === '1'; sessionStorage.removeItem('gearhead:founded'); } catch (e) {}
     if (S.cycleN > 0 && justFounded) setTimeout(function () { banner(tr('Company {n}', { n: S.cycleN + 1 }), tr('All income x{n}', { n: fmtX(core.legacyMult()) }), 'gold'); }, 500);
     if (away && away.total > 0) {
-      showDlg('<h2>' + tr('Welcome back!') + '</h2><p>' + tr('You were away {t}. Your staff kept the shop running at {p}% for {c} ({m} max) and earned:', { t: T.time(away.raw || away.away), c: T.time(away.away), m: T.time(away.cap || away.away), p: Math.round(away.eff * 100) }) + '</p><div class="wb-big" id="wbN">+$0</div>' +
-        '<p class="note">' + tr('Only work your staff and machines do counts while you are away.') + ' ' + (away.spent >= 1 && away.spent > away.total * 0.01 ? tr('{a} went into your cash. Your staff spent {s} on upgrades, training and cars to restore.', { a: money(Math.max(0, away.total - away.spent)), s: money(Math.min(away.spent, away.total)) }) : tr('It is already in your cash.')) + '</p><div class="acts"><button class="btn adw" id="wbAd" type="button" hidden data-no-ad-refresh>📺 ' + tr('Watch ad: +{n}%', { n: window.TycoonAds ? Math.round(TycoonAds.AWAY * 100) : 0 }) + '</button><button class="btn gold" id="wbOk" type="button">' + tr('Collect') + '</button></div>');
-      var wbTotal = away.total, wbT0 = performance.now();
+      showDlg('<h2>' + tr('Welcome back!') + '</h2><p>' + tr('You were away {t}. Your staff kept the shop running at {p}% for {c} ({m} max). Yours to spend:', { t: T.time(away.raw || away.away), c: T.time(away.away), m: T.time(away.cap || away.away), p: Math.round(away.eff * 100) }) + '</p><div class="wb-big" id="wbN">+$0</div>' +
+        '<p class="note">' + awayNote(away) + '</p><div class="acts"><button class="btn adw" id="wbAd" type="button" hidden data-no-ad-refresh>📺 ' + tr('Watch ad: +{n}%', { n: window.TycoonAds ? Math.round(TycoonAds.AWAY * 100) : 0 }) + '</button><button class="btn gold" id="wbOk" type="button">' + tr('Collect') + '</button></div>');
+      var wbPay = away.total, wbTotal = Math.max(0, away.total - away.spent), wbT0 = performance.now();   // the big number is what went into your cash
       (function count() { if (!$('wbN')) return; var k = Math.min(1, (performance.now() - wbT0) / 1400); $('wbN').textContent = '+' + money(wbTotal * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(count); })();
       Au.sfx('lucky'); var shower = setInterval(function () { coinsFrom(Math.random() * innerWidth, -20, 2); }, 90); setTimeout(function () { clearInterval(shower); }, 1300);
-      shownCash = Math.max(0, S.cash - Math.max(0, wbTotal - away.spent)); wbHold = true;
+      shownCash = Math.max(0, S.cash - wbTotal); wbHold = true;
       $('wbAd').hidden = !(window.TycoonAds && TycoonAds.ready('away'));
       $('wbAd').onclick = function () {
         var b = this;
         TycoonAds.watch('away', function () {
-          var more = wbTotal * TycoonAds.AWAY; core.grant(more, 'ad'); b.dataset.used = 1; b.hidden = true; wbTotal += more;
+          var more = wbPay * TycoonAds.AWAY; core.grant(more, 'ad'); b.dataset.used = 1; b.hidden = true; wbTotal += more;
           if ($('wbN')) { $('wbN').textContent = '+' + money(wbTotal); var r = $('wbN').getBoundingClientRect(); coinsFrom(r.left + r.width / 2, r.top + r.height / 2, 12); }
           Au.sfx('lucky'); toast(tr('Ad reward: +{m}', { m: money(more) }), 'gold'); save();
         });
@@ -1221,7 +1261,7 @@
   // ---------- autosave
   var saveT = 0;
   addEventListener('pagehide', save);
-  document.addEventListener('visibilitychange', function () { if (T.stale) return; if (document.hidden) save(); else { var r = core.welcomeBack(); if (r && r.total > 0) toast(r.spent > r.total * 0.01 ? tr('While you were away: +{m}, {s} of it spent by your staff', { m: money(r.total), s: money(Math.min(r.spent, r.total)) }) : tr('While you were away: +{m}', { m: money(r.total) }), 'green'); save(); } });
+  document.addEventListener('visibilitychange', function () { if (T.stale) return; if (document.hidden) save(); else { var r = core.welcomeBack(); if (r && r.total > 0) toast(r.spent > r.total * 0.01 ? tr('While you were away: +{m}, after {s} your staff spent', { m: money(Math.max(0, r.total - r.spent)), s: money(r.spent) }) : tr('While you were away: +{m}', { m: money(r.total) }), 'green'); save(); } });
 
   // ---------- dev tools (localhost or automation only, with ?dev=1)
   if (dev) {
@@ -1334,7 +1374,7 @@
 
   // ---------- the loop
   var econ = T.stepper(0.1, function (dt) { core.step(dt); });
-  world.sync(core); drawObjectives(); lastObj = S.obj;
+  world.sync(core);
   var last = performance.now(), first = true, padSyncT = 0, t = 0;
   function frame(now) {
     if (T.stale) return;   // a newer tab has taken over (T.oneTab)
@@ -1343,6 +1383,7 @@
     var real = Math.max(0, (now - last) / 1000), dt = Math.min(0.25, real); last = now;
     if (adPlaying) return;   // an ad is playing: everything waits
     t += dt;
+    if (!$('title').hidden || (wbHold && !$('dlg').hidden)) core.youFirst();   // the foreman's minute starts when you are in, not while you read
     econ(Math.min(0.5, real));
     events(); dropTick(dt);
     padSyncT -= dt; if (padSyncT <= 0) { padSyncT = 0.25; world.sync(core); }
