@@ -1,4 +1,4 @@
-"""What stands in the shop windows: 44 pictures, all modelled here in code and rendered with Blender (Cycles). No outside models, pictures or brands.
+"""What stands in the shop windows: 48 pictures, all modelled here in code and rendered with Blender (Cycles). No outside models, pictures or brands.
 
   python -I tools/shops/windows.py <work>/win [numbers ...]      one 1024 x 512 PNG each, see-through where nothing stands (about 10 s each)
   python -I tools/shops/windows.py <work>/win pack assets/tex    windows.webp and windows.low.webp: 4 across, see-through where nothing stands
@@ -409,12 +409,34 @@ def herbs():
     for j, z in enumerate((0.08, 0.52, 0.96)):
         for i in range(10): x = 0.18 + i * 0.293; c = ['#a8783c', '#c8a868', '#6a3a1c', '#d8c8a0', '#8a4a28', '#4a5a28', '#c86a34', '#3a241a'][(i * 3 + j) % 8]; lathe(x, 0.4, z, [(0.10, 0), (0.105, 0.24)], c, 0.8); [ball(x + 0.1 * math.cos(a), 0.4 + 0.1 * math.sin(a), z + rr(0.03, 0.22), 0.024, '#%02x%02x%02x' % tuple(min(255, int(int(c[q:q + 2], 16) * rr(0.7, 1.35))) for q in (1, 3, 5)), 0.8, (rr(0.6, 1.8), 0.6, rr(0.5, 1.2)), 6, rot=(0, rr(0, 3), 0)) for a in [rr(pi, 2 * pi) for _ in range(24)]]; lathe(x, 0.4, z + 0.25, [(0.108, 0), (0.108, 0.04)], ['#c8202a', GOLD][(i + j) % 2], 0.4); box(x, 0.285, z + 0.07, 0.09, 0.004, 0.10, '#f4e8c8', bev=0); text('參茸燕菊杞棗'[(i + j) % 6], x, 0.28, z + 0.12, 0.06, '#a81c1c')
 
+@d(45)
+def suits():   # 45 and 46 take turns with 24, the dear shops' window; 47 and 48 with 23 (js/city/shopfront.js, S.ALT)
+    step(0.12, 0.4, 0.75, '#d8d4ca'); dressed(0.42, 0.45, 0.12, 1.3, 'suit', '#1c2c5a', '#1c2c5a'); dressed(0.98, 0.36, 0.12, 1.24, 'suit', '#5a2a1c', '#5a2a1c', False)
+    box(1.72, 0.4, 0.12, 0.62, 0.4, 0.42, '#6a4428', 0.3); [box(1.52 + i * 0.2, 0.33, 0.54 + k * 0.035, 0.17, 0.22, 0.033, ['#e8e4da', '#7a1c2c', '#2a4a6a'][(i + k) % 3], 0.9, bev=0.012) for i in range(3) for k in range(3)]
+    [shoe(1.55 + i * 0.34, 0.12, 0.12, ['#5a2c14', '#1c1c1e'][i], DARK, False, 0.15, 0.95) for i in range(2)]; dressed(2.5, 0.45, 0.12, 1.3, 'coat', '#7a1c2c', '#22201f')
+@d(46)
+def frocks():
+    step(0.05, 0.4, 0.75, '#b8a88a'); dressed(0.5, 0.4, 0.05, 1.36, 'dress', '#1c5a4a', '#c89a3c', True, 0.05); lathe(1.22, 0.4, 0.05, [(0.11, 0), (0.11, 0.62)], '#e8e4da', 0.6); bag(1.22, 0.38, 0.67, 0.27, 0.2, '#b8701c')
+    lathe(1.62, 0.35, 0.05, [(0.09, 0), (0.09, 0.88)], '#e8e4da', 0.6); ball(1.62, 0.35, 0.95, 0.085, '#8a1f28', 0.8, (1, 1, 0.75)); lathe(1.62, 0.35, 0.93, [(0.17, 0), (0.165, 0.008)], '#8a1f28', 0.8)
+    dressed(2.05, 0.5, 0.05, 1.3, 'gown', '#5a2a6a', '#5a2a6a'); dressed(2.62, 0.35, 0.05, 1.34, 'dress', '#a83a1c', '#1c1c1e', False)
+@d(47)
+def rail():
+    step(0.05, 0.4, 0.75, '#c8b898'); tube([(0.15, 0.55, 1.34), (1.75, 0.55, 1.34)], 0.014, DARK, 0.3, 1); [tube([(x, 0.55, 0.05), (x, 0.55, 1.34)], 0.012, DARK, 0.3, 1) for x in (0.15, 1.75)]
+    [shirt(0.40 + i * 0.37, 0.52 - 0.02 * (i % 2), 1.24, 0.42, ['#2a6a9a', '#e8e4da', '#c83a2a', '#3a6a3a'][i]) for i in range(4)]
+    box(0.95, 0.35, 0.05, 1.3, 0.4, 0.36, '#a87848', 0.6); [box(0.48 + i * 0.24, 0.3, 0.41 + k * 0.04, 0.2, 0.26, 0.038, CLOTH[(i * 3 + k * 5) % 12], 0.9, bev=0.014) for i in range(5) for k in range(4 - i % 2)]
+    dressed(2.38, 0.42, 0.05, 1.34, 'top', '#e8a01c', '#2a3a5a', True, 0.04); [shoe(2.02 + i * 0.75, 0.2, 0.05, ['#e8e4da', '#c83a2a'][i], WHITE, False, 0.2, 0.95) for i in range(2)]
+@d(48)
+def casual():
+    step(0.05, 0.4, 0.75, '#5a5a60'); dressed(0.5, 0.35, 0.05, 1.3, 'coat', '#2a6a5a', '#2a3a5a', False); dressed(1.02, 0.55, 0.05, 1.36, 'tee', '#d8402a', '#3a5a86')
+    for i, (z, h) in enumerate(((0.35, 0.3), (0.62, 0.55), (0.35, 0.3))): box(1.55 + i * 0.32, 0.4, 0.05, 0.3, 0.34, z, WHITE, 0.6); shoe(1.55 + i * 0.32, 0.3, 0.05 + z, ['#1c6fc0', '#e8a01c', '#2a9a4a'][i], WHITE, False, 0.15, 0.85)
+    dressed(2.62, 0.42, 0.05, 1.32, 'dress', '#c8407a', '#1c1c1e'); shirt(1.88, 0.62, 1.38, 0.4, '#e8e4da', ['NYC', 'ISH'], '#c8202a')
+
 def pack(work, out):
     import numpy as np
     from PIL import Image
-    n = 44; W, H = 512, 256
+    n = 48; W, H = 512, 256
     for low in (False, True):
-        w, h = (W // 2, H // 2) if low else (W, H); sheet = np.zeros((h * 11, w * 4, 4), 'uint8')
+        w, h = (W // 2, H // 2) if low else (W, H); sheet = np.zeros((h * 12, w * 4, 4), 'uint8')
         for i in range(n):
             a = np.asarray(Image.open(os.path.join(work, 'w%02d.png' % (i + 1))).convert('RGBA')).astype(float); f = a.shape[1] // w; a = a.reshape(h, f, w, f, 4); A = a[..., 3:] / 255; s = A.sum((1, 3)); c = (a[..., :3] * A).sum((1, 3)) / np.maximum(s, 1e-3); m = s[..., 0] / (f * f)
             k = (m > 0.02).astype(float)[..., None]; q = c * k   # the colour runs on past the edges, so nothing dark shows round them
