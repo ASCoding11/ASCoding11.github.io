@@ -40,7 +40,7 @@
       L.add('board', 0, -8.02, 0, { s: 4.6, sy: 1, y: 3.3, solid: false }); L.sign('washname', 0, 3.34, -8.16, 4.5, 0.92, PI); L.sign('washname', 0, 3.34, -7.88, 4.5, 0.92, 0); L.sign('washheight', 0, 3.06, -8.1, 1.5, 0.3, PI); L.sign('washname', 2.06, 0.18, 0, 4.4, 0.9, PI / 2); L.sign('washname', -2.06, 0.18, 0, 4.4, 0.9, -PI / 2);
       L.add('post', 2.75, -11, 0, { sy: 0.9 }); L.sign('washlist', 2.75, 0.85, -11.07, 0.95, 0, PI); L.add('post', -2.75, -9.6, 0, { sy: 0.85, solid: false }); L.sign('washin', -2.75, 1.2, -9.67, 0.7, 0, PI);
       L.add('booth', 3.05, -8.2, PI); L.add('washvac', 2.7, 10.4, -PI / 2); L.add('washvac', 2.7, 13.6, -PI / 2); [[2.6, 5.2, '#2f5d8a'], [3.15, 5.5, '#e2b22c'], [2.65, 5.9, '#2f5d8a']].forEach(function (p) { L.add('drum', p[0], p[1], 0, { tint: p[2] }); }); L.add('genset', 3.0, -2.4, PI / 2, { tint: '#c9ced0' });
-      [[-2.7, -8.8], [2.4, 9], [-2.7, 9.2], [2.7, 16.6]].forEach(function (p) { L.add('coney', p[0], p[1], 0); }); L.lamp(0, -5, 0, 0, 3.0, 7, 0.7); L.lamp(0, 1, 0, 0, 3.0, 7, 0.7); L.lamp(0, 6.5, 0, 0, 3.0, 7, 0.7); L.lamp(0, -9, PI, 1.5, 3.7, 8, 0.6);
+      [[-2.7, -8.8], [2.4, 9], [-2.7, 9.2], [2.7, 16.6]].forEach(function (p) { L.add('coney', p[0], p[1], 0); }); L.lamp(0, -5, 0, 0, 3.0, 7, 0.7, true); L.lamp(0, 1, 0, 0, 3.0, 7, 0.7, true); L.lamp(0, 6.5, 0, 0, 3.0, 7, 0.7, true); L.lamp(0, -9, PI, 1.5, 3.7, 8, 0.6, true);
       S.run = 0; S.t = 0;
     },
     start: function (S) { S.run = 0; S.t = 0; },
