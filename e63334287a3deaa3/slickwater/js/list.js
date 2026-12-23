@@ -17,7 +17,7 @@
 
     streets: 'city/pool city/shapes city/trees city/streets',
 
-    landmarks: '',
+    landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown',
 
     sound: 'audio music',
 
