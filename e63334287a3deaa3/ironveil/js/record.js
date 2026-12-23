@@ -42,7 +42,7 @@
   };
 
   const MP = MO.mp; if (!MP) return;      // (the campaign loads this for what is above, with a record of its own)
-  const PTS = { match: 100, win: 100, down: 10, most: 30, task: 150 };      // points: a finished match, a win, each man down (30 a match at most), a challenge
+  const PTS = { match: 100, win: 100, down: 10, most: 30, task: 150, take: 25, held: 10, places: 200 };      // points: a finished match, a win, each man down (30 a match at most), a challenge; in Strongpoints a place you took part in taking, one you stood in while it was attacked and kept (200 a match at most for both)
   const RANKS = [[0, 'Recruit'], [300, 'Private'], [900, 'Private First Class'], [1800, 'Corporal'], [3000, 'Sergeant'], [4800, 'Staff Sergeant'], [7200, 'Master Sergeant'], [10500, 'Second Lieutenant'],
     [15000, 'First Lieutenant'], [21000, 'Captain'], [29000, 'Major'], [40000, 'Colonel']];
   /* one from each row a day, by the date, so everyone has the same three. [words, how many, does this count?] e: what happened: {t: 'down', head, gun, run} or {t: 'match', won, map} */
@@ -58,6 +58,6 @@
   REC.fell = () => { run = 0; };
   REC.down = (how) => { run++; const o = REC.read(); o.k++; o.r = Math.max(o.r, run); REC.mark(o, { t: 'down', head: how === 'head', gun: how === 'grenade' || how === 'melee' ? how : MO.weapon.name.indexOf('THOMPSON') >= 0 ? 'smg' : 'rifle', run: run }); REC.write(o); };
   /* the match is over (mp.js over()): q = {k, d, won, map, real: it was a match and not practice} */
-  REC.finish = (q) => { REC.done(0, 0); if (was === null) return; const from = was; was = null; const o = REC.read(); if (q.real && q.k + q.d > 0) { o.m++; o.d += q.d; if (q.won) o.w++; o.p += PTS.match + (q.won ? PTS.win : 0) + Math.min(PTS.most, q.k + (q.took || 0)) * PTS.down; o.h += q.took || 0; REC.mark(o, { t: 'match', won: q.won, map: q.map }); REC.write(o); }
+  REC.finish = (q) => { REC.done(0, 0); if (was === null) return; const from = was; was = null; const o = REC.read(); if (q.real && q.k + q.d > 0) { o.m++; o.d += q.d; if (q.won) o.w++; o.p += PTS.match + (q.won ? PTS.win : 0) + Math.min(PTS.most, q.k) * PTS.down + Math.min(PTS.places, (q.took || 0) * PTS.take + (q.held || 0) * PTS.held); o.h += q.took || 0; REC.mark(o, { t: 'match', won: q.won, map: q.map }); REC.write(o); }
     REC.done(from, o.p); };
 })();
