@@ -332,6 +332,30 @@
       out.g.push(X0 + f.dx * u + f.nx * o, y0, Z0 + f.dz * u + f.nz * o, yaw, w, gh, plain ? 0.5 : u - w / 2 - s.at * f.cw, Math.max(bw, plain ? 4 : s.c * f.cw), plain ? 32 + Math.floor(S.rnd(f.id, 71) * 4) : s.room, plain ? 0 : s.posh && s.K.disp === 23 ? 24 : s.K.disp, s.r, k === 'empty' ? 1 : 0, plain ? 7 : s.hours[0], plain ? 23 : s.hours[1], c, S.rnd(f.id * 7 + i, 72));
     }
   }
+  // Goods in the windows of buildings that keep their own street floor (stone arches, great bays): nothing is built, a pane with a lit room and its display hangs just before
+  // the glass that is there. One line a wall: [left end x, z, right end x, z (seen from the street), windows, blank at each end, share of a bay that is glass, foot, height,
+  // how far before the wall, round head (its rise, 0 none), windows left out, trades from left to right]. The sizes are those of the building's own file.
+  var OWN = [
+    // the store on Fifth from 57th to 58th Street (midwest3.js, bergdorf): arches 5.4 m apart, doors in the middle and at both ends
+    [568, -982.95, 568, -1042.35, 11, 0, 0.6, 0.45, 5.15, 0.17, 1.9, [0, 5, 10], 'boutique boutique shoes cosmetics boutique'],
+    [527.7, -982.1, 566.9, -982.1, 7, 0, 0.58, 0.45, 5.25, 0.17, 1.9, [3], 'boutique shoes boutique'], [566.9, -1043.2, 527.7, -1043.2, 7, 0, 0.58, 0.45, 5.25, 0.17, 1.9, [3], 'boutique leather boutique'],
+    // Rockefeller Center's two low houses on Fifth, with the gardens between them (midtown.js, rockShop)
+    [566.6, -334.4, 566.6, -355, 4, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'leather clothes'], [566.6, -374.4, 566.6, -395, 4, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'toys sweets'],
+    [507.2, -374.4, 566.6, -374.4, 13, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'books shoes clothes sweets toys'], [566.6, -355, 507.2, -355, 13, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'cosmetics boutique optician cafe books'],
+    // the Empire State Building, to both sides of its doors on Fifth (towers.js, esbShop)
+    [567.25, 952.1, 567.25, 893.9, 11, 1.6, 0.82, 0.46, 5.05, 0.03, 0, [3, 4, 5, 6, 7], 'cafe souvenir']
+  ];
+  O.OWN = OWN;   // (the windows stay lit until midnight, whatever hours the shop keeps)
+  function own(t, out) {
+    OWN.forEach(function (o, m) {
+      var mx = (o[0] + o[2]) / 2, mz = (o[1] + o[3]) / 2; if (mx < t.x0 || mx >= t.x0 + 256 || mz < t.z0 || mz >= t.z0 + 256) return;
+      var L = Math.hypot(o[2] - o[0], o[3] - o[1]), dx = (o[2] - o[0]) / L, dz = (o[3] - o[1]) / L, nx = -dz, nz = dx, bw = (L - 2 * o[5]) / o[4], w = bw * o[6], K = o[12].split(' '), i, yaw = Math.atan2(nx, nz);
+      for (i = 0; i < o[4]; i++) {
+        if (o[11].indexOf(i) >= 0) continue; var j = Math.floor(i * K.length / o[4]), k = S.KINDS.filter(function (q) { return q.name === K[j]; })[0], id = 700000 + m * 50 + j, u = o[5] + (i + 0.5) * bw, h = k.hours[0], from = o[5] + Math.ceil(j * o[4] / K.length) * bw;
+        out.g.push(o[0] + dx * u + nx * o[9], o[7], o[1] + dz * u + nz * o[9], yaw, w, o[8], u - w / 2 - from, Math.max(4, o[4] / K.length * bw), k.name === 'boutique' ? 35 : k.rooms[Math.floor(S.rnd(id, 5) * k.rooms.length)], k.name === 'boutique' ? 24 : k.disp, S.rnd(id, 3), o[10] ? 1 + o[10] : 0, h[0], Math.max(24, h[1]), 0x4a4338, S.rnd(id * 7 + i, 72));
+      }
+    });
+  }
   function glazing() {
     var g = new T.InstancedBufferGeometry(), m = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }), base = RP.Landmarks.mat; g.setAttribute('position', new T.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3)); g.setAttribute('normal', new T.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     gbuf = new T.InstancedInterleavedBuffer(new Float32Array(PANES * GN), GN); gbuf.setUsage(T.DynamicDrawUsage); ['aP', 'aD', 'aE', 'aC'].forEach(function (k, i) { g.setAttribute(k, new T.InterleavedBufferAttribute(gbuf, 4, i * 4)); }); g.instanceCount = 0;
@@ -350,11 +374,11 @@
     'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }',
     'float cov(float x, float a, float b, float w){ return clamp((min(x + w * 0.5, b) - max(x - w * 0.5, a)) / w, 0.0, 1.0); }'].join('\n'),
     ['{ vec3 N = gN, Tn = vec3(N.z, 0.0, -N.x), P = cameraPosition + vFogDir, V = -vFogDir; V /= length(V); vec3 v = vec3(dot(V, Tn), V.y, max(dot(V, N), 0.02));',
-      '  float hw = gD.x * 0.5; vec2 e = gW.xy, w = max(fwidth(e), vec2(1e-4)), q = e - v.xy / v.z * 0.16; vec3 ci = vec3(floor(gC.z / 65536.0), mod(floor(gC.z / 256.0), 256.0), mod(gC.z, 256.0)) / 255.0; ci *= ci;',
+      '  float hw = gD.x * 0.5; if (gE.w > 1.5) { vec2 a = vec2(gW.x / hw, (gW.y - gD.y + gE.w - 1.0) / (gE.w - 1.0)); if (a.y > 0.0 && dot(a, a) > 1.0) discard; } vec2 e = gW.xy, w = max(fwidth(e), vec2(1e-4)), q = e - v.xy / v.z * 0.16; vec3 ci = vec3(floor(gC.z / 65536.0), mod(floor(gC.z / 256.0), 256.0), mod(gC.z, 256.0)) / 255.0; ci *= ci;',
       '  float pane = cov(q.x, -hw, hw, w.x) * cov(q.y, 0.0, gD.y, w.y), gl = cov(q.x, -hw + 0.055, hw - 0.055, w.x) * cov(q.y, 0.055, gD.y - 0.055, w.y) * (1.0 - cov(q.y, gD.y - 0.85, gD.y - 0.79, w.y)), open = shopHours(uHr.x, gC.x, gC.y);',
       '  vec3 lc = mix(vec3(1.0, 0.82, 0.58), vec3(0.96, 0.97, 1.0), step(0.45, gE.z)), lit = lc * (0.20 * open + uHr.y * mix(0.08, 1.25, open)), sz = vec3(gD.w, 4.9, 8.0);',
       '  vec3 c = photo(vec2(clamp(q.x + hw + gD.z, 0.02, sz.x - 0.02), clamp(q.y + 0.5, 0.02, 4.8)), vec3(-v.x, -v.y, v.z), sz, gE.x, gE.z < 0.5 ? 1.0 : -1.0, lit);',
-      '  if (gE.w > 0.5) c = mix(vec3(0.40, 0.27, 0.15), vec3(0.62, 0.62, 0.58), step(0.5, gE.z)) * (uSkyC * 0.30 + 0.02);',
+      '  if (gE.w > 0.5 && gE.w < 1.5) c = mix(vec3(0.40, 0.27, 0.15), vec3(0.62, 0.62, 0.58), step(0.5, gE.z)) * (uSkyC * 0.30 + 0.02);',
       '  else if (gE.y > 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; float s = (g2.x + hw + gD.z) / 3.0 + floor(gC.w * 7.0) * 0.37, fl = gC.w < 0.5 ? 1.0 : -1.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
       '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(gE.y == 26.0 && open < 0.5)) { float wd = altOf(gE.y, gE.z, floor(s)); vec4 t = textureGrad(tWin, vec3(clamp(fract(s * fl), 0.002, 0.998), 1.0 - y, wd - 1.0), dx * vec2(fl, 1.0), dy * vec2(fl, 1.0)); c = mix(c, dye(t.rgb, vec2(clamp(fract(s * fl), 0.0, 1.0), y), wd, gE.z + 0.31 * floor(s)) * l2, t.a); } }',
       '  float Fr = 0.05 + 0.95 * pow(1.0 - clamp(v.z, 0.0, 1.0), 5.0); vec3 m = cityMirror(P, reflect(-V, N), 0.0); gEm = pane * gl * mix(c, m, Fr); diffuseColor.rgb = mix(ci * 0.5, vec3(0.035), pane) * (1.0 - pane * gl); }'].join('\n')];
@@ -378,7 +402,7 @@
     if (jobs.length) {
       var best = 0, bd = 1e18; for (i = 0; i < jobs.length; i++) { var d = Math.pow(jobs[i].x - e.x, 2) + Math.pow(jobs[i].z - e.z, 2) - (jobs[i].i ? 3e4 : 0); if (d < bd) { bd = d; best = i; } }
       var o = jobs[best], l = o.t.fronts; while (o.i < l.length) { var f = l[o.i++], n = o.th.length, y = Math.atan2(f.nx, f.nz); work(o.t, f, o); for (; n < o.th.length; n++) o.th[n].yaw = y; if (performance.now() > end) break; }
-      if (o.i >= l.length) { jobs.splice(best, 1); o.signs = new Float32Array(o.s); o.s = null; o.old = true; stale = true; }
+      if (o.i >= l.length) { jobs.splice(best, 1); own(o.t, o); o.signs = new Float32Array(o.s); o.s = null; o.old = true; stale = true; }
     } else for (k in sets) if (sets[k].old && !sets[k].s) { sets[k].old = false; put(sets[k]); if (!now) break; }
     if (stale || Math.abs(e.x - last.x) + Math.abs(e.z - last.z) > 16) { stale = false; last.copy(e); gather(e); }
   };
