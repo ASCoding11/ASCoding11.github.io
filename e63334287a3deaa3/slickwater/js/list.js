@@ -66,6 +66,7 @@
       city/parks/pocket
       city/parks/little
       city/parks/highline
+      city/parks/railyard
       city/parks/central
       city/parks/memorial
       city/parks/through
