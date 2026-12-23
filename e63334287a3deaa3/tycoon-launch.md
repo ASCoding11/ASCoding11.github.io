@@ -349,7 +349,7 @@ Back Room card:
         <div class="body">
           <h3>Idle Garage Tycoon</h3>
           <p class="gc-blurb">Fix cars in a shower of coins and build a rusty one-bay garage into a hypercar empire, then drive and race the cars you collect.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>15 cars</li><li>Tycoon</li><li>Saves itself</li></ul>
+          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>21 cars</li><li>Tycoon</li><li>Saves itself</li></ul>
           <details class="gc-more">
             <summary aria-label="More about Idle Garage Tycoon"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
@@ -359,7 +359,8 @@ Back Room card:
                 <li>Combos for fixing cars back to back, golden lucky customers who tip big, and gift boxes that drop on the lot</li>
                 <li>One clear next step at a time, a glowing trail to it, and 37 objectives that pay out as you tick them off</li>
                 <li>Hire and train eight kinds of helper you can watch at work, and catch them napping, on their phones or leaning on a car: walk up or tap them to get them back to work, twice as fast for a few seconds</li>
-                <li>Buy wrecks and restore them in five stages, sell cars from your showroom, or keep them in a collection book of 15 cars in seven rarities</li>
+                <li>Buy wrecks and restore them in five stages, sell cars from your showroom, or keep them in a collection book of 21 cars in seven rarities</li>
+                <li>Bring six rusty wrecks in an old barn back to life with your own hands: hose, scrub, build the engine, pick the paint, then drive off</li>
                 <li>Paint, tune and drive any car you own, and race the Town Sprint and the Ridge Circuit against your own ghost for gold</li>
                 <li>Contracts, 22 achievements, Founder Points when you start a new company, and your staff keep earning (at half speed) while you're away, for up to 3 hours</li>
               </ul>
@@ -381,14 +382,15 @@ Spanish for the card and the phone row (`es.js`):
     "Car tycoon": "Magnate de autos",
     "New · Car tycoon": "Nuevo · Magnate de autos",
     "Fix cars in a shower of coins and build a rusty one-bay garage into a hypercar empire, then drive and race the cars you collect.": "Arregla autos entre lluvias de monedas y convierte un taller oxidado de un solo puesto en un imperio de hiperdeportivos; luego maneja y corre con los autos que coleccionas.",
-    "15 cars": "15 autos",
+    "21 cars": "21 autos",
     "Tycoon": "Magnate",
     "A bright third-person garage tycoon. Fix customers' cars with your own hands, step on glowing pads to build, then hire a crew (mechanics, a cashier, a valet, a detailer and a foreman) who run the shop without you, as long as you catch them slacking. Grow from a backyard garage to a glass showroom, a collector gallery and new districts on the coast and in the valley.": "Un alegre magnate de taller en tercera persona. Arregla los autos de los clientes con tus propias manos, pisa las placas brillantes para construir y contrata un equipo (mecánicos, un cajero, un valet, un detallista y un capataz) que lleve el taller sin ti, siempre que lo pilles holgazaneando. Pasa de un taller de barrio a una sala de exhibición de cristal, una galería de colección y barrios nuevos en la costa y en el valle.",
     "41 pads to build and hire on, from a tool rack to a hypercar pavilion and a gigaplant, each building springing up with confetti and a fanfare": "41 placas para construir y contratar, de un estante de herramientas a un pabellón de hiperdeportivos y una gigaplanta; cada edificio aparece con confeti y fanfarria",
     "Combos for fixing cars back to back, golden lucky customers who tip big, and gift boxes that drop on the lot": "Combos por arreglar autos seguidos, clientes de la suerte dorados que dejan grandes propinas y cajas de regalo que caen en el patio",
     "One clear next step at a time, a glowing trail to it, and 37 objectives that pay out as you tick them off": "Un siguiente paso claro cada vez, un rastro brillante que lleva a él y 37 objetivos que pagan al completarlos",
     "Hire and train eight kinds of helper you can watch at work, and catch them napping, on their phones or leaning on a car: walk up or tap them to get them back to work, twice as fast for a few seconds": "Contrata y entrena a ocho tipos de ayudante que ves trabajar, y píllalos durmiendo, con el móvil o recostados en un auto: acércate o tócalos para que vuelvan al trabajo, el doble de rápido unos segundos",
-    "Buy wrecks and restore them in five stages, sell cars from your showroom, or keep them in a collection book of 15 cars in seven rarities": "Compra chatarras y restáuralas en cinco etapas, vende autos en tu sala o guárdalos en un álbum de 15 autos en siete rarezas",
+    "Buy wrecks and restore them in five stages, sell cars from your showroom, or keep them in a collection book of 21 cars in seven rarities": "Compra chatarras y restáuralas en cinco etapas, vende autos en tu sala o guárdalos en un álbum de 21 autos en siete rarezas",
+    "Bring six rusty wrecks in an old barn back to life with your own hands: hose, scrub, build the engine, pick the paint, then drive off": "Devuelve la vida con tus manos a seis chatarras oxidadas de un viejo granero: lava, talla, arma el motor, elige la pintura y sal a manejar",
     "Paint, tune and drive any car you own, and race the Town Sprint and the Ridge Circuit against your own ghost for gold": "Pinta, prepara y maneja cualquier auto tuyo, y corre el Sprint del pueblo y el Circuito Ridge contra tu propio fantasma por el oro",
     "Contracts, 22 achievements, Founder Points when you start a new company, and your staff keep earning (at half speed) while you're away, for up to 3 hours": "Contratos, 22 logros, puntos de fundador al empezar una empresa nueva, y tu personal sigue ganando (a media velocidad) mientras no estás, hasta 3 horas",
     "Keyboard and mouse, or touch on a phone: left thumb walks or steers, buttons for gas, brake, drift and use. Pick Low, Medium or High graphics in Settings.": "Teclado y mouse, o táctil en el móvil: el pulgar izquierdo camina o gira, y hay botones para acelerar, frenar, derrapar y usar. Elige gráficos bajos, medios o altos en Ajustes.",
@@ -444,7 +446,8 @@ What's new (`news/idle-garage-tycoon.json`):
     "Start with a rusty one-bay garage and one old hatchback, and build it into a hypercar empire.",
     "Fix cars with your own hands and watch the coins fly in. Back-to-back jobs build a combo, and golden lucky customers tip big.",
     "Hire a crew who run the garage without you, and catch them when they nap on the job.",
-    "Restore wrecks, sell from your showroom and fill a collection book of 15 cars in seven rarities.",
+    "Restore wrecks, sell from your showroom and fill a collection book of 21 cars in seven rarities.",
+    "Open the old barn and rebuild six rusty cars with your own hands, from a tiny bubble car to a long record breaker, then drive every one.",
     "Paint, tune and drive any car you own, race against your own ghost, and play on a phone with touch controls."
   ],
   "es": {
@@ -454,7 +457,8 @@ What's new (`news/idle-garage-tycoon.json`):
     "Start with a rusty one-bay garage and one old hatchback, and build it into a hypercar empire.": "Empieza con un taller oxidado de un solo puesto y un hatchback viejo, y conviértelo en un imperio de hiperdeportivos.",
     "Fix cars with your own hands and watch the coins fly in. Back-to-back jobs build a combo, and golden lucky customers tip big.": "Arregla autos con tus propias manos y mira cómo vuelan las monedas. Los trabajos seguidos arman un combo y los clientes de la suerte dorados dejan grandes propinas.",
     "Hire a crew who run the garage without you, and catch them when they nap on the job.": "Contrata un equipo que lleve el taller sin ti y píllalo cuando se duerma en el trabajo.",
-    "Restore wrecks, sell from your showroom and fill a collection book of 15 cars in seven rarities.": "Restaura chatarras, vende en tu sala y completa un álbum de 15 autos en siete rarezas.",
+    "Restore wrecks, sell from your showroom and fill a collection book of 21 cars in seven rarities.": "Restaura chatarras, vende en tu sala y completa un álbum de 21 autos en siete rarezas.",
+    "Open the old barn and rebuild six rusty cars with your own hands, from a tiny bubble car to a long record breaker, then drive every one.": "Abre el viejo granero y reconstruye con tus manos seis autos oxidados, de un diminuto auto burbuja a un largo rompe récords, y manéjalos todos.",
     "Paint, tune and drive any car you own, race against your own ghost, and play on a phone with touch controls.": "Pinta, prepara y maneja cualquier auto tuyo, corre contra tu propio fantasma y juega en el móvil con controles táctiles."
   }
 }

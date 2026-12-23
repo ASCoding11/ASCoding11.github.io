@@ -7,8 +7,9 @@
  * hammer does the rest. Every piece is +D.HOUSE.per on every sale for good, and the house stays when a new camp starts.
  * With the zip line up, the foot of the ladder takes you up to the lookout and down the wire to the sawmill.
  *
- * WHEN. D.HOUSE.day new pieces a day. They wait: three days away are nine pieces to come back to, so nothing is ever lost,
- * and there is no streak and no countdown. A clock turned back gives nothing twice.
+ * WHEN. Three new pieces a day at first, then two, then one (D.HOUSE.day), so the last ones are something to look forward
+ * to. They wait: three days away are up to nine pieces to come back to, so nothing is ever lost, and there is no streak and no
+ * countdown. A clock turned back gives nothing twice.
  * HOW MUCH. A piece asks for about D.HOUSE.sec seconds of work at the player's own axe, stack and boots, fixed when the piece
  * is begun. A new camp starts with a small axe again, so there a piece already begun can only get smaller.
  * Helpers never touch it, and nothing here runs while the player is away.
@@ -65,11 +66,13 @@
       s.w.push(best); s.n++; s.g = s.of = s.h = 0; s.m = {};
       core.ev.push({ e: 'house', part: H.parts[s.n - 1][0], name: H.parts[s.n - 1][1], n: s.n, sp: best, left: api.left(), all: s.n >= ALL });
     }
+    // how many new pieces `days` days bring to a player who has had `o`
+    function fresh(o, days) { var n = o; while (days-- > 0 && n < ALL) for (var i = 0; i < H.day.length; i++) if (n < H.day[i][0]) { n = Math.min(ALL, n + H.day[i][1]); break; } return n - o; }
     function today() {
       if (!api.open()) return;
       var s = st(), day = Daily.day(core.jobs.now()), more;
-      if (!s) { core.S.th = { d: day, o: core.S.prestiges > 0 ? H.day : H.first, n: 0, w: [], g: 0, of: 0, m: {}, h: 0, r: core.S.prestiges }; core.ev.push({ e: 'houseNew' }); return; }
-      if (day > s.d) { more = Math.min(ALL - s.o, H.day * (day - s.d)); s.d = day; if (more > 0) { s.o += more; core.ev.push({ e: 'houseDay', n: api.left() }); } }
+      if (!s) { core.S.th = { d: day, o: core.S.prestiges > 0 ? H.day[0][1] : H.first, n: 0, w: [], g: 0, of: 0, m: {}, h: 0, r: core.S.prestiges }; core.ev.push({ e: 'houseNew' }); return; }
+      if (day > s.d) { more = fresh(s.o, day - s.d); s.d = day; if (more > 0) { s.o += more; core.ev.push({ e: 'houseDay', n: api.left() }); } }
       if (s.of && s.r !== core.S.prestiges) { s.r = core.S.prestiges; if (s.g < s.of) { s.of = Math.max(s.g, Math.min(s.of, size())); if (!s.g) s.of = 0; } }
     }
     // one step of the player's; true while the zip line carries them

@@ -49,6 +49,10 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     return out;
   });
   ok(c.looks.length === 3 && c.looks.every(l => l[2] && l[3]), 'three sorts of visitor, and witnesses know what each wears (LOOKS in js/heist.js against js/cast.js)', c.looks); ok(c.seen.length >= 6 && !c.bad.length, c.seen.length + ' clues, each about a thief who was there', c); ok(c.told === c.seen.length, 'and told when you walk up', c);
+  // a picture with no frame runs on into its margin on the sheet, on every side and corner, so that nothing foreign bleeds in from far off
+  const edges = await p.evaluate(() => { let n = 0; const bad = []; ['hall', 'grand', 'shop', 'cloak', 'cafe'].forEach(k => { const s = WP.ART.sheets[k], g = s.canvas.getContext('2d'); s.paint(); s.items.filter(u => u.def.frame === 'none' && !u.def.tile).forEach(u => { const at = (x, y) => g.getImageData(u.x + x, u.y + y, 1, 1).data.join(), w = u.pw, h = u.ph, x = w >> 1, y = h >> 1; n++;
+    if (at(-1, y) !== at(0, y) || at(-6, y) !== at(0, y) || at(w + 5, y) !== at(w - 1, y) || at(x, -6) !== at(x, 0) || at(x, h + 5) !== at(x, h - 1) || at(-6, -6) !== at(0, 0) || at(w + 5, -6) !== at(w - 1, 0) || at(-6, h + 5) !== at(0, h - 1) || at(w + 5, h + 5) !== at(w - 1, h - 1)) bad.push(k + '/' + u.id); }); }); return { n, bad }; });
+  ok(edges.n > 40 && !edges.bad.length, 'pictures without a frame run on into their margins', edges);
   // the card, the marker and the messages: all three together, or whatever your furthest picture needs once you do them one by one
   const goal = await p.evaluate(() => {
     const M = WP.museum, J = M.job, out = []; J.list(); document.getElementById('sideThief').click(); J.start(); M.put(22.5, 33, Math.PI);
