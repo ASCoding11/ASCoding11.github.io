@@ -100,7 +100,12 @@
     'float line(float x, float c, float t, float w){ return cov(x, c - t * 0.5, c + t * 0.5, w); }',
     // lines t wide every p metres
     'float grid(float x, float p, float t, float w){ float d = abs(fract(x / p + 0.5) - 0.5) * p; return mix(cov(d, -t * 0.5, t * 0.5, w), t / p, smoothstep(p * 0.4, p, w)); }',
-    'vec3 scan(vec2 uv, float layer, vec3 inv){ vec3 c = texture(uSA, vec3(uv, layer)).rgb * inv; return mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.45); }'
+    'vec3 scan(vec2 uv, float layer, vec3 inv){ vec3 c = texture(uSA, vec3(uv, layer)).rgb * inv; return mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.45); }',
+    // a picture of the marks sheet (scans.js), c: its square of the 4 by 4 (from the top left), wide: how many squares; p: 0 to 1 across it and up; dx dy: p's steps to the next pixels
+    'vec4 mark(vec2 p, vec2 c, float wide, vec2 dx, vec2 dy){ if (p.x < 0.0 || p.y < 0.0 || p.x > 1.0 || p.y > 1.0) return vec4(0.0); vec2 k = vec2(wide, 1.0) * 0.25; return textureGrad(uSA, vec3((c.x + p.x * wide) * 0.25, 1.0 - (c.y + 1.0 - p.y) * 0.25, SCAN_marks), dx * k, dy * k); }',
+    'vec3 over(vec3 under, vec4 m, float a){ return under * (1.0 - m.a * a) + m.rgb * a; }',
+    // somebody's name in paint, w metres wide, its middle at the origin of p; kind 0 to 1
+    'vec4 paint(vec2 p, float w, float kind, vec2 dx, vec2 dy){ return kind < 0.7 ? mark(p / w + 0.5, vec2(floor(kind / 0.7 * 3.999), 0.0), 1.0, dx / w, dy / w) : mark(p / vec2(w, w * 0.5) / 1.5 + 0.5, vec2(kind < 0.85 ? 0.0 : 2.0, 1.0), 2.0, dx / vec2(w, w * 0.5) / 1.5, dy / vec2(w, w * 0.5) / 1.5); }'
   ].join('\n');
 
   // the room behind a pane. o: where the ray enters (x from the left wall, y from the floor), d: its direction (z into the room), s: the room's width, height, depth
@@ -111,7 +116,7 @@
     'vec3 photo(vec2 o, vec3 d, vec3 s, float layer, float flip, vec3 lit){',
     '  float t; boxHit(o, d, s, t); vec3 p = vec3(o, 0.0) + d * t, e = p - vec3(s.x * 0.5, min(1.55, s.y * 0.5), s.z * 0.42); e.x *= flip; e.y *= e.y > 0.0 ? 3.0 / s.y : 1.0;',
     '  float a = atan(e.x, e.z), b = atan(e.y, length(e.xz)); if (abs(a) > 2.05) a = sign(a) * (4.10 - abs(a));',
-    '  vec3 c = texture(uSR, vec3(a * 0.2387 + 0.5, clamp((b + 0.9599) * 0.5730, 0.01, 0.99), layer)).rgb;',
+    '  b = (b + 0.9599) * 0.5730; vec3 c = texture(uSR, vec3(a * 0.2387 + 0.5, clamp(b, 0.01, 0.99), layer), 6.0 * smoothstep(0.0, 0.10, max(-b, b - 1.0))).rgb; c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.72);',
     '  return c * (uSkyC * (0.10 + 0.55 * exp(-p.z * 0.45)) + lit); }',
     'vec3 room(vec2 o, vec3 d, vec3 s, float id, float lamp){',   // an office: a ceiling with panels of light, desks, a far wall
     '  float t; vec3 q = boxHit(o, d, s, t); vec3 p = vec3(o, 0.0) + d * t; float k = h11(id + 3.7);',
@@ -134,36 +139,41 @@
     '  vec3 v = vec3(dot(V, Tn), V.y, max(dot(V, N), 0.02)), sn = vec3(dot(uSunDir, Tn), uSunDir.y, dot(uSunDir, N)); fSun = 1.0; fOcc = 1.0; fEmi = vec3(0.0); fMetal = P6.z;',
     '  float sk = sn.z > 0.02 ? 1.0 / sn.z : 0.0;',
     // ---- the wall itself
+    '  vec2 dX = dFdx(vU), dY = dFdy(vU); bool brick = P3.x < 4.0; float near = 1.0 - smoothstep(0.03, 0.09, w.y);',
+    '  if (brick && foot && y < gh && face > 0 && !inner && ((bf & 1) != 0 || P5.z == 2.0)) { P3.x = SCAN_stone; P3.y = STONE_S; P7.xyz = STONE_C; P6.w = STONE_R; }',   // a brick house's shop floor and lobby are stone
     '  vec2 uv = vec2(u, y) * P3.y; uv.x += vA.z * 0.37; vec3 tex = scan(uv, P3.x, P7.xyz); float big = texture(uSA, vec3(vec2(u, y) * 0.031 + vA.z, SCAN_stucco)).g * 1.62, streak = texture(uSA, vec3(u * 0.23 + vA.z, y * 0.021, SCAN_stucco)).g * 1.62;',
-    '  vec3 wall = cW * mix(vec3(1.0), tex, 0.85) * (0.72 + 0.28 * big) * (0.80 + 0.20 * streak); fRough = P5.w; vec2 nt = vec2(0.0);',
+    '  vec3 tS = P3.x < 4.0 ? vec3(0.62 + 0.40 * big) : 0.55 + 0.45 * tex, wall = cW * mix(vec3(1.0), tex, 0.85) * (0.72 + 0.28 * big) * (0.80 + 0.20 * streak); fRough = P5.w; vec2 nt = vec2(0.0);',
     '#ifdef RELIEF', '  { vec4 nb = texture(uSB, vec3(uv, P3.x)); nt = (nb.rg * 2.0 - 1.0); fRough = clamp(P5.w * nb.b * P6.w, 0.05, 1.0); }', '#endif',
     '  if (P5.y > 0.0) {',                                              // stone joints
     '    float row = floor(y / P5.y), ux = u + (P5.x > 0.0 ? fract(row * 0.5) * P5.x : 0.0), j = grid(y, P5.y, 0.018, w.y); if (P5.x > 0.0) j = max(j, grid(ux, P5.x, 0.018, w.x));',
     '    wall *= (1.0 - 0.45 * j) * (0.93 + 0.14 * h21(vec2(P5.x > 0.0 ? floor(ux / P5.x) : 0.0, row) + seed) * smoothstep(0.5, 0.1, w.y)); }',
-    '  wall *= mix(0.80, 1.0, smoothstep(0.0, 1.3, y - vC.x * step(8.0, vC.x) * 0.0)) ;',   // splashed at the foot
+    // age: stretches of brick laid again in another batch, soot washed down in runs, splashes at the foot
+    '  float age = (si == 9 || si == 11 || si == 26 || si == 23) ? 0.12 : 0.35 + 0.65 * h11(seed + 77.0);',
+    '  if (brick && P3.x < 4.0) { vec2 c = vec2(u * 0.17 + vA.z, y * 0.29), i = floor(c), f = fract(c); float r = h21(i + seed), a = step(0.10 + 0.3 * h21(i + 3.0), f.x) * step(f.x, 0.95 - 0.35 * h21(i + 5.0)) * step(0.12 + 0.3 * h21(i + 7.0), f.y) * step(f.y, 0.95 - 0.3 * h21(i + 9.0)); if (r < 0.16 * age + 0.03) wall *= mix(vec3(1.0), r < 0.09 ? vec3(1.20, 1.16, 1.12) : vec3(0.80, 0.79, 0.82), a); }',
+    '  { float run = texture(uSA, vec3(u * 0.41 + vA.z * 0.7, y * 0.013 + 0.3, SCAN_stucco)).g * 1.62; wall *= 1.0 - age * 0.42 * smoothstep(1.0, 0.62, run); float up = y + (big - 1.0) * 1.6; if (foot) wall *= mix(vec3(1.0 - 0.45 * age, 1.0 - 0.47 * age, 1.0 - 0.50 * age), vec3(1.0), smoothstep(-0.1, 1.5, up)); }',
     '  float H = top - vC.w, corH = P6.x > 0.5 && (wf & 64) != 0 ? P6.y : 0.0, corTop = top;',
     '  bool shop = (bf & 1) != 0 && (wf & 16) != 0 && foot, ground = foot && y < gh; float base = P5.z;',
     '  float wGlass = 0.0; vec3 cGlass = vec3(0.0), nG = N; float f0 = P4.x; vec3 gTint = vec3(1.0); float wTrim = 0.0;',
     // ---- the windows' grid: which bay, which floor
     '  float edge = min(P4.w, L * 0.12), nb = max(1.0, floor((L - 2.0 * edge) / P0.x + 0.5)), bw = (L - 2.0 * edge) / nb, bx = (u - edge) / bw, bi = clamp(floor(bx), 0.0, nb - 1.0), x = (bx - bi - 0.5) * bw;',
-    '  float fl = floor((y - gh) / fh), fy = y - gh - fl * fh, room4 = H - corH * 0.7 - (gh + fl * fh);',
+    '  float fits = (H - gh) / max(1.0, floor((H - gh) / fh + 0.5)); if (fits > fh * 0.85 && fits < fh * 1.18) fh = fits;   float fl = floor((y - gh) / fh), fy = y - gh - fl * fh, room4 = H - corH * 0.7 - (gh + fl * fh);',
     '  float ww = min(P0.y * min(bw / P0.x, 1.25), bw - (P1.y == 5.0 || P1.y == 4.0 ? 0.0 : 0.34)), wh = min(P0.z, fh - P0.w - 0.25), ws = P0.w;',
     '  bool open = P1.y > 0.5 && L > 2.3 && !inner; float wid = h21(vec2(bi, fl) + vD.y * 1.7), blank = 0.0;',
     '  if (face == 0) { float r = h11(vD.y + seed); if (si != 9 && si != 11 && si != 23 && si != 26 && si != 19) { if (r < 0.5) open = false; else if (r < 0.8 && wid < 0.55) blank = 1.0; } }',   // walls that face a neighbour or a yard
     '  if (P1.y == 7.0) { fl = 0.0; fy = y; wh = min(P0.z, H - ws - 1.6); if (H < 7.0) open = false; room4 = 99.0; ground = false; }',
-    '  if (room4 < ws + wh * 0.85) open = false;',
+    '  if (P1.y != 7.0 && room4 < ws + wh + 0.1) { wh = room4 - ws - 0.1; if (wh < 0.85) open = false; }',
     '  if (ground) open = false;',
     // ---- band courses, piers and panels between the windows
-    '  if (P3.z > 0.0 && !ground && !inner && face > 0) { float k = P3.z * fh, d = y - gh; float b = mix(cov(mod(d + P3.w * 0.5, k), 0.0, P3.w, w.y), P3.w / k, smoothstep(k * 0.3, k, w.y)); b *= step(y, H - 1.0); wall = mix(wall, cT * (0.6 + 0.4 * tex), b); nt.y += b * (cov(mod(d + P3.w * 0.5, k), P3.w - 0.06, P3.w, w.y) - cov(mod(d + P3.w * 0.5, k), 0.0, 0.07, w.y)) * 0.9; }',
+    '  if (P3.z > 0.0 && !ground && !inner && face > 0) { float k = P3.z * fh, d = y - gh; float b = mix(cov(mod(d + P3.w * 0.5, k), 0.0, P3.w, w.y), P3.w / k, smoothstep(k * 0.3, k, w.y)); b *= step(y, H - 1.0); wall = mix(wall, cT * tS, b); nt.y += b * (cov(mod(d + P3.w * 0.5, k), P3.w - 0.06, P3.w, w.y) - cov(mod(d + P3.w * 0.5, k), 0.0, 0.07, w.y)) * 0.9; }',
     '  if (P2.w == 1.0 && open && (P1.y != 5.0)) { float s = mix(cov(x, -ww * 0.5, ww * 0.5, w.x), ww / bw, smoothstep(bw * 0.4, bw, w.x)); s *= 1.0 - mix(cov(fy, ws, ws + wh, w.y), wh / fh, smoothstep(fh * 0.4, fh, w.y)); wall = mix(wall, cD * (0.75 + 0.25 * tex), s); fRough = mix(fRough, 0.6, s); fSun *= 1.0 - s * smoothstep(0.0, 0.25, (abs(sn.x) * sk * P1.x - (sn.x > 0.0 ? ww * 0.5 - x : x + ww * 0.5)) * 4.0 + 0.5) * step(0.02, sn.z); }',
     '  if (open && blank < 0.5) {',
     '    float x0 = -ww * 0.5, x1 = ww * 0.5, y0 = ws, y1 = ws + wh, dep = P1.x; float far = smoothstep(0.30, 0.75, max(w.x / bw, w.y / fh)), ph = h21(vec2(bi, fl) + seed * 0.71), pk = h21(vec2(bi, fl) * 1.3 + seed + 4.0);',
     '    float arch = P2.x == 3.0 || P1.y == 7.0 ? (P1.y == 7.0 ? ww * 0.85 : P1.y == 1.0 ? ww * 0.5 : ww * 0.14) : 0.0, xn = x / (ww * 0.5);',
     '    if (arch > 0.0) y1 -= P1.y == 7.0 ? arch * pow(min(abs(xn), 1.0), 1.5) : arch * (1.0 - sqrt(max(0.0, 1.0 - xn * xn)));',
     // stone round it
-    '    if (P2.x > 0.5 && P2.x != 3.0) { float hw = ww * 0.5 + (P2.x == 2.0 ? 0.16 : 0.1), l = cov(x, -hw, hw, w.x) * cov(fy, y1, y1 + P2.y, w.y); wall = mix(wall, cT * (0.55 + 0.45 * tex), l); nt = mix(nt, vec2(0.0), l); if (P2.x == 2.0) { float cap = cov(x, -hw - 0.06, hw + 0.06, w.x); nt.y += cap * (cov(fy, y1 + P2.y - 0.09, y1 + P2.y, w.y) * 1.2 - cov(fy, y1 + P2.y - 0.17, y1 + P2.y - 0.09, w.y) * 1.2); fSun *= 1.0 - cap * cov(fy, y1 + P2.y - 0.09 - 0.12 * sn.y * sk, y1 + P2.y - 0.09, w.y) * 0.8 * step(0.02, sn.z); } }',
-    '    else if (P2.x == 3.0) { float d = fy - y1; float l = cov(abs(x), -1.0, ww * 0.5 + 0.12, w.x) * cov(d, 0.0, P2.y, w.y); wall = mix(wall, mix(wall, cT * (0.55 + 0.45 * tex), si == 2 ? 1.0 : 0.35), l); }',
-    '    if (P2.z > 0.5) { float l = cov(x, x0 - 0.08, x1 + 0.08, w.x) * cov(fy, y0 - 0.13, y0, w.y); wall = mix(wall, cT * (0.55 + 0.45 * tex), l); nt.y += l * 0.35; fSun *= 1.0 - cov(x, x0 - 0.08, x1 + 0.08, w.x) * cov(fy, y0 - 0.13 - 0.09 * sn.y * sk, y0 - 0.13, w.y) * 0.75 * step(0.02, sn.z); wall *= 1.0 - 0.28 * cov(x, x0, x1, w.x + 0.1) * smoothstep(1.1, 0.0, y0 - fy) * step(fy, y0 - 0.1) * streak; }',
+    '    if (P2.x > 0.5 && P2.x != 3.0) { float hw = ww * 0.5 + (P2.x == 2.0 ? 0.16 : 0.1), l = cov(x, -hw, hw, w.x) * cov(fy, y1, y1 + P2.y, w.y); wall = mix(wall, cT * tS, l); nt = mix(nt, vec2(0.0), l); if (P2.x == 2.0) { float cap = cov(x, -hw - 0.06, hw + 0.06, w.x); nt.y += cap * (cov(fy, y1 + P2.y - 0.09, y1 + P2.y, w.y) * 1.2 - cov(fy, y1 + P2.y - 0.17, y1 + P2.y - 0.09, w.y) * 1.2); fSun *= 1.0 - cap * cov(fy, y1 + P2.y - 0.09 - 0.12 * sn.y * sk, y1 + P2.y - 0.09, w.y) * 0.8 * step(0.02, sn.z); } }',
+    '    else if (P2.x == 3.0) { float d = fy - y1; float l = cov(abs(x), -1.0, ww * 0.5 + 0.12, w.x) * cov(d, 0.0, P2.y, w.y); wall = mix(wall, mix(wall, cT * tS, si == 2 ? 1.0 : 0.35), l); }',
+    '    if (P2.z > 0.5) { float l = cov(x, x0 - 0.08, x1 + 0.08, w.x) * cov(fy, y0 - 0.13, y0, w.y); wall = mix(wall, cT * tS, l); nt.y += l * 0.35; fSun *= 1.0 - cov(x, x0 - 0.08, x1 + 0.08, w.x) * cov(fy, y0 - 0.13 - 0.09 * sn.y * sk, y0 - 0.13, w.y) * 0.75 * step(0.02, sn.z); wall *= 1.0 - 0.28 * cov(x, x0, x1, w.x + 0.1) * smoothstep(1.1, 0.0, y0 - fy) * step(fy, y0 - 0.1) * streak; }',
     // look into the opening: where the ray meets the plane of the window, dep metres in
     '    float inO = mix(cov(x, x0, x1, w.x) * cov(fy, y0, y1, w.y), ww * wh / (bw * fh), far); vec2 q = vec2(x, fy) - v.xy / v.z * dep;',
     '    float inP = mix(cov(q.x, x0, x1, w.x) * cov(q.y, y0, y1, w.y), 1.0, far);',
@@ -216,8 +226,9 @@
     '    vec3 cc = P6.x == 1.0 ? cD : cT; float k = d / corH, on = cov(d, -1.0, corH, w.y);',
     '    if (P6.x < 2.5) { float br = mix(step(0.34, abs(fract(u / 0.62) - 0.5) * 2.0), 0.6, smoothstep(0.2, 0.6, w.x)); float z1 = cov(k, 0.0, 0.26, w.y / corH), z2 = cov(k, 0.26, 0.42, w.y / corH), z3 = cov(k, 0.42, 0.78, w.y / corH), z4 = cov(k, 0.78, 1.0, w.y / corH);',
     '      vec3 c = cc * (z1 * 1.05 + z2 * 0.55 + z3 * mix(0.30, 0.85, br) + z4 * 0.95); wall = mix(wall, c * (0.8 + 0.2 * streak), on); nt = mix(nt, vec2(0.0, z1 * 0.35 - z2 * 1.1), on); fSun *= mix(1.0, z1 + z2 * 0.4 + z3 * 0.12 + z4 * 0.7, on * step(0.02, sn.z)); fSun *= 1.0 - (1.0 - on) * cov(d, corH, corH + 0.45 * sn.y * sk, w.y) * step(0.02, sn.z) * 0.9; fRough = mix(fRough, 0.7, on); wGlass *= 1.0 - on; }',
-    '    else { on = cov(d, -1.0, 0.28, w.y); wall = mix(wall, cT * (0.6 + 0.4 * tex), on); nt.y += 0.5 * on; } } }',
-    '  if (inner) { wall = cW * 0.75 * tex; wGlass = 0.0; fN = -N; fOcc = 0.8; fMetal = 0.0; }',
+    '    else { on = cov(d, -1.0, 0.28, w.y); wall = mix(wall, cT * tS, on); nt.y += 0.5 * on; } } }',
+    '  if (foot && face == 0 && !inner && near > 0.0 && y < 3.2 && si != 9 && si != 11 && si != 26) { float c9 = floor(u / 6.5), t9 = h11(c9 * 5.0 + seed + 40.0); if (t9 < 0.55 * age) { vec4 g = paint(vec2(u - (c9 + 0.5) * 6.5, y - 1.3), 2.3, h11(c9 + seed + 44.0), dX, dY); g.rgb *= 0.35 + 0.5 * tex; wall = over(wall, g, 0.8 * near * (1.0 - wGlass)); } }',
+  '  if (inner) { wall = cW * 0.75 * tex; wGlass = 0.0; fN = -N; fOcc = 0.8; fMetal = 0.0; }',
     // ---- put it together
     '  if (uWet > 0.0 && !inner) { float st = h21(vec2(floor(u * 2.3), seed)), run = st * smoothstep(0.0, 12.0, y) * smoothstep(0.5, 0.1, w.x); wall *= 1.0 - uWet * (0.24 + 0.10 * run); fRough = mix(fRough, 0.42, uWet * 0.6 * (1.0 - fMetal)); }',   // rain soaks in, more in some stretches than others
     '  fN = normalize(fN + (Tn * nt.x + vec3(0.0, nt.y, 0.0)) * (inner ? 0.0 : 0.9)); fCol = wall * (1.0 - wGlass);',
@@ -233,37 +244,47 @@
     '      float pier = 0.32, signH = min(0.95, g * 0.24), sy1 = g - 0.22, sy0 = sy1 - signH, kick = 0.38 + 0.25 * r2, doorX = r3 < 0.5 ? pier + 0.7 : sw - pier - 0.7; if (r3 > 0.3 && r3 < 0.6) doorX = sw * 0.5;',
     '      float inS = cov(sx, pier, sw - pier, w.x), dr = cov(sx, doorX - 0.5, doorX + 0.5, w.x) * cov(y, 0.0, 2.35, w.y);',
     '      vec3 cS = mix(cD, mix(vec3(0.10, 0.10, 0.10), mix(vec3(0.35, 0.05, 0.04), vec3(0.03, 0.13, 0.09), r1), step(0.6, r2)), 0.7);',
-    '      wall = mix(wall, cT * (0.5 + 0.5 * tex) * 0.95, 1.0 - inS);',                               // pilasters
+    '      wall = mix(wall, cT * tS * 0.95, 1.0 - inS);',                               // pilasters
     '      vec3 sg = cS; float glow = 0.0, room4s = texelFetch(tSt, ivec2(int(r1 * 31.99), 28 + int(r2 * 3.999)), 0).r;',
     '#ifdef SIGNS',
-    '      { float row = floor(r1 * 31.99), col = floor(r2 * 3.999), asp = 7.6; vec2 su = vec2((sx - sw * 0.5) / (signH * asp) + 0.5, (y - sy0) / signH); su.x = clamp(su.x, 0.012, 0.988); vec2 k4 = vec2(1.0 / (signH * asp * 4.0), 1.0 / (signH * 32.0)); vec4 s = textureGrad(tSigns, vec2((col + su.x) * 0.25, 1.0 - (row + 1.0 - su.y) / 32.0), vec2(dFdx(u), dFdx(y)) * k4, vec2(dFdy(u), dFdy(y)) * k4); sg = s.rgb * s.rgb; glow = s.a; }',
+    '      { float row = floor(r1 * 31.99), col = floor(r2 * 3.999), asp = 7.6; float ks = min(1.0, (sw - 2.0 * pier) / (signH * asp * 0.96)); vec2 su = vec2((sx - sw * 0.5) / (signH * asp * ks) + 0.5, (y - (sy0 + sy1) * 0.5) / (signH * ks) + 0.5); if (abs(su.y - 0.5) > 0.45) su.x = 0.012; su = clamp(su, vec2(0.012, 0.04), vec2(0.988, 0.96)); vec2 k4 = vec2(1.0 / (signH * asp * 4.0), 1.0 / (signH * 32.0)) / ks; vec4 s = textureGrad(tSigns, vec2((col + su.x) * 0.25, 1.0 - (row + 1.0 - su.y) / 32.0), vec2(dFdx(u), dFdx(y)) * k4, vec2(dFdy(u), dFdy(y)) * k4); sg = s.rgb * s.rgb; glow = s.a; }',
     '#endif',
-    '      float inB = inS * cov(y, sy0, sy1, w.y); vec3 front = mix(cS * 0.8, sg, inB); fRough = mix(fRough, 0.55, inS); nt *= 1.0 - inS; fMetal *= 1.0 - inS;',
+    '      float inB = inS * cov(y, sy0, sy1, w.y); vec3 front = mix(cS * 0.8 * (0.70 + 0.35 * big), sg, inB); { float e = inS * (line(y, sy1, 0.05, w.y) + line(y, sy0, 0.05, w.y)); front = mix(front, vec3(0.30, 0.30, 0.29), min(e, 1.0) * 0.8); } fRough = mix(fRough, 0.55, inS); nt *= 1.0 - inS; fMetal *= 1.0 - inS;',
     '      float open = shopOpen(uHr.x, h11(id + 8.8), step(r2, 0.5)); fEmi += sg * inB * uHr.y * (0.28 + 2.2 * glow) * mix(0.35, 1.0, open);',
     '      float dg = 0.22; vec2 q = vec2(sx, y) - v.xy / v.z * dg; float gx = cov(q.x, pier + 0.06, sw - pier - 0.06, w.x) * cov(sx, pier + 0.02, sw - pier - 0.02, w.x), gy = cov(q.y, kick, sy0 - 0.1, w.y);',
     '      float dgl = cov(q.x, doorX - 0.4, doorX + 0.4, w.x) * cov(q.y, 0.25, 2.2, w.y), fr = max(line(q.x, doorX - 0.5, 0.08, w.x), line(q.x, doorX + 0.5, 0.08, w.x)) * cov(q.y, 0.0, sy0, w.y); float panes = max(1.0, floor((sw - 2.0 * pier) / 1.9)); fr = max(fr, grid(q.x - pier, (sw - 2.0 * pier) / panes, 0.05, w.x)); fr = max(fr, line(q.y, 2.45, 0.06, w.y));',
     '      float glz = gx * mix(gy, dgl, cov(q.x, doorX - 0.5, doorX + 0.5, w.x) * step(q.y, 2.3)) * (1.0 - fr) * step(y, sy0);',
     '      float shut = (1.0 - open) * step(0.45, h11(id + 5.2));',                              // some have the shutter down
-    '      if (shut > 0.5) { float s = inS * step(y, sy0); front = mix(front, vec3(0.30, 0.31, 0.31) * (0.8 + 0.2 * sin(y * 78.0) * smoothstep(0.05, 0.015, w.y)) * (0.7 + 0.3 * big), s); glz = 0.0; fRough = mix(fRough, 0.5, s); nt.y += s * 0.4 * cos(y * 78.0) * smoothstep(0.05, 0.015, w.y); }',
+    '      if (shut > 0.5) { float s = inS * step(y, sy0); front = mix(front, (r1 < 0.6 ? vec3(0.27, 0.28, 0.28) : cS * 0.6 + 0.05) * (0.72 + 0.28 * sin(y * 78.0) * smoothstep(0.05, 0.015, w.y)) * (0.5 + 0.3 * big + 0.25 * streak) * (0.65 + 0.35 * smoothstep(0.0, 0.7, y)), s); if (near > 0.0 && h11(id + 12.0) < 0.55 * age + 0.2) front = over(front, paint(vec2(sx - sw * (0.38 + 0.24 * r2), y - 1.45), 2.1, h11(id + 14.0), dX, dY), s * 0.92 * near * (0.88 + 0.12 * sin(y * 78.0))); glz = 0.0; fRough = mix(fRough, 0.5, s); nt.y += s * 0.4 * cos(y * 78.0) * smoothstep(0.05, 0.015, w.y); }',
+    '      else if (near > 0.0) {',   // the panel under the window, the door's handle, stickers by the door
+    '        float pk = inS * cov(y, 0.0, kick - 0.06, w.y) * (1.0 - cov(sx, doorX - 0.5, doorX + 0.5, w.x)), pw = (sw - 2.0 * pier) / panes, px = abs(fract((sx - pier) / pw) - 0.5) * pw; float rim = max(line(px, pw * 0.5 - 0.11, 0.025, w.x) * cov(y, 0.09, kick - 0.13, w.y), (line(y, 0.09, 0.025, w.y) + line(y, kick - 0.13, 0.025, w.y)) * cov(px, -1.0, pw * 0.5 - 0.11, w.x)); front *= 1.0 - 0.55 * pk * rim * near; front *= 1.0 - 0.35 * pk * smoothstep(0.35, 0.0, y);',
+    '        float hd = line(q.x, doorX + (r3 < 0.5 ? 0.33 : -0.33), 0.035, w.x) * cov(q.y, 0.85, 1.35, w.y) * inS; front = mix(front, vec3(0.62, 0.61, 0.58), hd); glz *= 1.0 - hd; fRough = mix(fRough, 0.3, hd);',
+    '        if (h11(id + 16.0) < 0.3) { float side = r3 < 0.5 ? 1.0 : -1.0; vec4 st = mark((vec2((sx - doorX) * side - 0.52, y - 0.7)) / 0.55, vec2(3.0, 2.0), 1.0, dX / 0.55, dY / 0.55) * near * inS; front = over(front, st, 1.0); glz *= 1.0 - st.a; } }',
     '      wall = mix(wall, front, inS); wGlass = glz * inS; f0 = 0.06; fOcc *= mix(1.0, 0.8, inS * step(y, sy0));',
     '{ vec3 lc = mix(vec3(1.0, 0.80, 0.55), vec3(0.94, 0.97, 1.0), step(0.5, r2)); vec3 s = vec3(sw - 2.0 * pier, g, 6.5 + 2.0 * r3); cGlass = photo(vec2(clamp(q.x - pier, 0.02, s.x - 0.02), clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), s, room4s, r3 < 0.5 ? 1.0 : -1.0, lc * uHr.y * mix(0.14, 1.45, open)); }',
     '      fSun *= mix(1.0, sk > 0.0 ? cov(y + sn.y * sk * dg * 0.0, 0.0, sy0 - sn.y * sk * dg, w.y + 0.02) : 1.0, inS * step(y, sy0));',
     '    } else {',
     '      vec3 cB = base == 2.0 ? cT * 0.92 : base == 1.0 && si != 1 ? mix(cW, cT, step(0.5, h11(seed + 8.0))) : base == 3.0 ? mix(cT, vec3(0.16, 0.16, 0.17), 0.6) : cW * 0.95;',
-    '      float rg = base == 2.0 || (base == 1.0 && si != 1) ? max(grid(y, 0.56, 0.035, w.y), grid(u + fract(floor(y / 0.56) * 0.5) * 1.3, 1.3, 0.03, w.x) * (base == 2.0 ? 1.0 : 0.0)) : 0.0;',
-    '      wall = mix(wall, cB * (0.55 + 0.45 * tex) * (0.8 + 0.2 * big) * (1.0 - 0.5 * rg), base == 0.0 ? 0.0 : 1.0);',
+    '      float rg = base == 2.0 || (base == 1.0 && si != 1 && P3.x >= 4.0) ? max(grid(y, 0.56, 0.035, w.y), grid(u + fract(floor(y / 0.56) * 0.5) * 1.3, 1.3, 0.03, w.x) * (base == 2.0 ? 1.0 : 0.0)) : 0.0;',
+    '      wall = mix(wall, cB * (0.55 + 0.45 * tex) * (0.8 + 0.2 * big) * mix(1.0, 0.72 + 0.28 * smoothstep(0.0, 1.2, y), age) * (1.0 - 0.38 * rg), base == 0.0 ? 0.0 : 1.0);',
     '      float gb = base == 3.0 ? 3.1 : base == 4.0 ? 4.6 : base == 2.0 ? 3.3 : bw, ed = 0.4, n = max(1.0, floor((L - 2.0 * ed) / gb + 0.5)), sw = (L - 2.0 * ed) / n, k = clamp(floor((u - ed) / sw), 0.0, n - 1.0), sx = u - ed - (k + 0.5) * sw, rk = h11(k * 7.0 + seed); bool main = (wf & 12) != 0 || face == 1; float dk = main ? floor(n * (base == 1.0 ? (h11(seed + 1.0) < 0.5 ? 0.02 : 0.98) : 0.5)) : -9.0; bool door = abs(k - dk) < 0.5 && L > 3.5;',
     '      float ow = base == 3.0 ? sw - 0.3 : base == 4.0 ? min(3.4, sw - 0.8) : base == 2.0 ? min(2.1, sw - 0.9) : min(1.05, sw - 0.6), oh = base == 3.0 ? g - 0.55 : base == 4.0 ? min(3.4, g - 0.6) : base == 2.0 ? min(3.0, g - 0.75) : 1.75, os = base == 3.0 ? 0.12 : base == 4.0 ? (rk < 0.5 ? 0.0 : 1.2) : base == 2.0 ? 0.55 : max(0.9, g - oh - 0.7), dp = base == 3.0 ? 0.35 : 0.22;',
     '      if (door) { os = base == 1.0 && si == 1 ? 0.35 : 0.0; ow = base == 1.0 ? 1.25 : base == 4.0 ? ow : min(2.4, sw - 0.5); oh = min(base == 1.0 ? 2.75 : 2.9, g - os - 0.35); dp = 0.4; }',
+    // what is fixed to the wall between the openings, and what is painted and pasted on it
+    '      if (near > 0.0 && y < 3.4 && base != 3.0) { float gap = sx - 0.5 * sw * sign(sx), hs = h11(k * 3.0 + step(0.0, sx) + seed + 21.0); bool rough2 = base == 4.0 || base == 0.0 || si == 0 || si == 18;',   // gap: from the middle of the pier
+    '        if (rough2 && y < 2.6) { float c9 = floor(u / 5.5), t9 = h11(c9 * 5.0 + seed + 40.0); if (t9 < 0.5 * age) { vec4 g = paint(vec2(u - (c9 + 0.2 + 0.6 * h11(c9 + 31.0)) * 5.5, y - 1.0 - 0.5 * t9), 1.1 + 1.0 * h11(c9 + seed + 3.0), h11(c9 + seed + 44.0), dX, dY); g.rgb *= 0.35 + 0.5 * tex; wall = over(wall, g, 0.8 * near); } else if (t9 > 0.90) { float n3 = floor((u - c9 * 5.5) / 0.72); if (n3 < 5.0) wall = over(wall, mark(vec2((fract((u - c9 * 5.5) / 0.72) - 0.5) * 0.72 + 0.5, y - 0.75), vec2(floor(h11(n3 + c9) * 2.999), 2.0), 1.0, dX, dY), near); } }',
+    '        if (sw - (base == 1.0 ? 1.05 : 2.1) > 0.55) { if (door && gap < 0.0 == (h11(seed + 6.0) < 0.5) && base != 4.0) wall = over(wall, mark((vec2((sx - sign(sx) * ((base == 1.0 ? 1.25 : min(2.4, sw - 0.5)) * 0.5 + 0.34)), y - 1.45)) / 0.62 + 0.5, vec2(0.0, 3.0), 1.0, dX / 0.62, dY / 0.62), near);',
+    '          else if (hs < 0.07 && L > 9.0) wall = over(wall, mark((vec2(gap, y - 0.75)) / 0.8 + 0.5, vec2(2.0, 3.0), 1.0, dX / 0.8, dY / 0.8), near); } }',
     '      if (L > 2.4 && (door || (base != 0.0 || rk < 0.6))) {',
     '        float inO = cov(sx, -ow * 0.5, ow * 0.5, w.x) * cov(y, os, os + oh, w.y); vec2 q = vec2(sx, y) - v.xy / v.z * dp; float inP = cov(q.x, -ow * 0.5, ow * 0.5, w.x) * cov(q.y, os, os + oh, w.y);',
-    '        float tr = cov(sx, -ow * 0.5 - 0.16, ow * 0.5 + 0.16, w.x) * cov(y, os - 0.1, os + oh + 0.24, w.y) * (1.0 - inO); if (base < 3.0) wall = mix(wall, cT * (0.6 + 0.4 * tex), tr);',
+    '        float tr = cov(sx, -ow * 0.5 - 0.16, ow * 0.5 + 0.16, w.x) * cov(y, os - 0.1, os + oh + 0.24, w.y) * (1.0 - inO); if (base < 3.0) wall = mix(wall, cT * tS, tr);',
     '        if (inO > 0.001) { vec3 cF = cD * 0.9; float f = 1.0, gz; vec2 g2 = vec2(q.x + ow * 0.5, q.y - os);',
     '          if (base == 4.0 && (door || rk < 0.5)) { cF = mix(vec3(0.32, 0.33, 0.33), mix(vec3(0.10, 0.20, 0.16), vec3(0.24, 0.10, 0.08), h11(rk * 9.0)), step(0.45, rk + 0.3)) * (0.75 + 0.25 * sin(q.y * 60.0) * smoothstep(0.06, 0.02, w.y)) * (0.75 + 0.25 * big); }',
     '          else if (door) { float half2 = ow > 1.6 ? 1.0 : 0.0; f = max(1.0 - cov(g2.x, 0.12, ow - 0.12, w.x), 1.0 - cov(g2.y, 0.35, oh - 0.12, w.y)); f = max(f, line(g2.y, 2.2, 0.1, w.y)); if (half2 > 0.5) f = max(f, line(g2.x, ow * 0.5, 0.16, w.x)); cF = base == 1.0 ? mix(vec3(0.10, 0.035, 0.025), mix(vec3(0.03, 0.05, 0.045), vec3(0.16, 0.08, 0.035), h11(seed + 4.0)), h11(seed + 5.0)) : cD; if (base == 1.0) f = max(f, 1.0 - cov(g2.x, 0.3, ow - 0.3, w.x) * max(cov(g2.y, 1.1, 2.0, w.y), cov(g2.y, 2.3, oh - 0.14, w.y))); }',
     '          else { vec2 pn = base == 3.0 ? vec2(2.0, 1.0) : base == 2.0 ? vec2(3.0, 3.0) : vec2(1.0, 2.0); f = max(1.0 - cov(g2.x, 0.06, ow - 0.06, w.x), 1.0 - cov(g2.y, 0.06, oh - 0.06, w.y)); f = max(f, max(grid(g2.x, ow / pn.x, 0.05, w.x) * step(1.5, pn.x), grid(g2.y, oh / pn.y, 0.05, w.y) * step(1.5, pn.y))); if (base == 1.0) f = max(f, grid(q.x, 0.13, 0.016, w.x) * 0.9); }',
     '          gz = (1.0 - f) * inP; wall = mix(wall, mix(cB * 0.7, cF, inP), inO); wGlass = gz * inO; fRough = mix(fRough, 0.45, inO); nt *= 1.0 - inO; fOcc *= mix(1.0, 0.6, inO); fSun = mix(fSun, sk > 0.0 ? cov(q.y + sn.y * sk * dp, os, os + oh, w.y + 0.02) * cov(q.x + sn.x * sk * dp, -ow * 0.5, ow * 0.5, w.x + 0.02) : 0.0, inO);',
     '          float wide = base == 3.0 ? sw * 3.0 : 4.0; vec3 li = vec3(1.0, 0.86, 0.66) * uHr.y * (base == 1.0 ? step(rk, uHr.z) * 0.9 : base == 4.0 ? 0.25 : 0.75); wide = max(wide, sw); float rx = base == 3.0 ? mod(u - ed, wide) : base == 2.0 ? mod(k, 2.0) * sw + q.x + sw * 0.5 : clamp(q.x + 2.0, 0.05, 3.95); if (base == 2.0) wide = sw * 2.0; cGlass = photo(vec2(clamp(rx, 0.02, wide - 0.02), clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), vec3(wide, g, base == 1.0 ? 4.5 : 8.0), base == 1.0 ? 20.0 + floor(h11(seed + 2.2) * 11.99) : 32.0 + floor(h11(seed + 3.1) * 3.99), 1.0, li); f0 = 0.07; }',
+    '        if (door && near > 0.0 && base != 4.0) { float nd = 2.0 + floor(h11(seed + 60.0) * 1.7), m = floor(100.0 + 899.0 * h11(seed + 61.0)), dx = sx / 0.17 + nd * 0.5, d = floor(dx); if (d >= 0.0 && d < nd) { float dg = mod(floor(m / pow(10.0, nd - 1.0 - d) + 0.01), 10.0); if (d < 0.5) dg = max(dg, 1.0); vec2 p = vec2(fract(dx), (y - os - oh + 0.44) / 0.24), c = vec2(mod(dg, 4.0) * 0.25, floor(dg / 4.0) * 0.33); if (p.y > 0.0 && p.y < 1.0) { vec2 kk = vec2(0.25 / 0.17, 0.33 / 0.24); vec4 mk = mark(vec2(c.x + p.x * 0.25, 1.0 - c.y - 0.33 * (1.0 - p.y)), vec2(3.0), 1.0, dX * kk, dY * kk) * near; wall = over(wall, mk, 1.0); wGlass *= 1.0 - mk.a; } } }',
     '      } }'
   ];
   F.FHEAD = FHEAD; F.ROOM = ROOM;
@@ -275,7 +296,8 @@
     var m = F.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0, side: T.DoubleSide });
     m.defines = { STANDARD: '' }; if (!low) { m.defines.RELIEF = 1; } m.defines.ROOMS = 1; m.defines.MIRROR_N = high ? 7 : low ? 0 : 5; m.defines.MIRROR_K = high ? '1.75' : '2.1'; if (F.U.tSigns.value) m.defines.SIGNS = 1;
     m.customProgramCacheKey = function () { return 'gb-facade'; }; m.shadowSide = T.BackSide;   // (only the walls turned from the sun are drawn in the shadow map: the same shadow, and the lit ones can't speckle)
-    var main = FMAIN.join('\n').replace('GROUNDFLOOR', FGROUND.join('\n'));
+    var sl = RP.Scans.L[RP.Scans.id.stone], fx = function (v) { return v.toFixed(4); };
+    var main = FMAIN.join('\n').replace('GROUNDFLOOR', FGROUND.join('\n')).replace('STONE_S', fx(1 / sl[1])).replace('STONE_C', 'vec3(' + [2, 3, 4].map(function (i) { return fx(1 / sl[i]); }) + ')').replace('STONE_R', fx(1 / sl[5]));
     m.onBeforeCompile = function (s) {
       Object.assign(s.uniforms, F.U, RP.Sky.U, { uSA: RP.Scans.uSA, uSB: RP.Scans.uSB });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VHEAD).replace('#include <beginnormal_vertex>', VBASE).replace('#include <begin_vertex>', VPOS);
