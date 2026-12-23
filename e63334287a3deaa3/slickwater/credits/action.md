@@ -23,3 +23,7 @@ Own code; the bag and the coin are made in js/gunmodels.js. On the Use button: t
 won't let go), throw down somebody off balance or after a dodge. A gun held on somebody for half a second from behind, or when they are hurt or unarmed, and
 they may give up (their own nerve decides). Melee button while keeping low with nobody near: a whistle. Coins are thrown like a brick. Either brings only the
 nearest one. `player.load` from 4 kg shows a bag on the back.
+
+## Two people (js/switch.js, `tests/switch-check.js`)
+Own code; the bodies are the People part's. Until now you always had Mara's body, whoever the save said you were. Saved in `two` (the one you are not) beside
+`you`. Free to change outside missions (N, or the action `switch` once input.js has one); inside them only while the story allows it.
