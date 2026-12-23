@@ -31,7 +31,8 @@
   // top floor, 2 on the last floor of the base, 4 one arch over a group at the head of every ak storeys · quoin: corner stones · pd: how far the
   // windows and what is between the floors lie behind the piers · fin: how far the uprights stand out from the glass · back: sides and rear are
   // plain brick with plain windows (the materials' names) · all: alike on every side, no blank walls · flats: towers of flats and hotels: over 40 m no blank sides either (old lofts keep theirs) · span 3: the wall's own brick, set back 4: trim stone
-  var D = { grp: 1, gap: 0.3, bf: 0, cf: 0, crown: 0, arc: 0, ak: 0, quoin: 0, pd: 0, fin: 0, back: '', all: 0, flats: 0, bay: 2, w: 1, h: 1.7, sill: 0.8, dep: 0.14, type: 1, px: 1, py: 2, lint: 1, lh: 0.22, sills: 1, span: 0, tex: 'brick', belt: 0, bh: 0.2, f0: 0.07, bl: 0.5, ac: 0, jw: 0, jh: 0, edge: 0.35, rough: 0.9, par: 0.9, cor: 0, ch: 0.5, base: 1, metal: 0 };
+  // mix: [share of columns with small windows, how wide those are, share with wide ones]: flats have a small window for the bathroom and a wide one for the living room (F.col)
+  var D = { mix: 0, grp: 1, gap: 0.3, bf: 0, cf: 0, crown: 0, arc: 0, ak: 0, quoin: 0, pd: 0, fin: 0, back: '', all: 0, flats: 0, bay: 2, w: 1, h: 1.7, sill: 0.8, dep: 0.14, type: 1, px: 1, py: 2, lint: 1, lh: 0.22, sills: 1, span: 0, tex: 'brick', belt: 0, bh: 0.2, f0: 0.11, bl: 0.5, ac: 0, jw: 0, jh: 0, edge: 0.35, rough: 0.9, par: 0.9, cor: 0, ch: 0.5, base: 1, metal: 0 };
   function st(o, wall, trim, dark) { var s = {}; for (var k in D) s[k] = o[k] == null ? D[k] : o[k]; s.wall = wall.split(' '); s.trim = trim.split(' '); s.dark = dark.split(' '); return s; }
   var PLAIN = 'red brownred darkred tan lightbrown brownred buff red', LIGHT = 'tan buff lightbrown red brownred greybrick tan salmon';
   var STONE = '#cbbfa6 #b9ab90 #d8cfba #c4b79e #a99b82 #d2c6ae #bdb096 #cfc4ad', BLACK = '#191b1c #23211f #2a2c2d #1c2420 #302a26 #17191c #26292c #202020';
@@ -41,11 +42,11 @@
     /* 1 brownstone */ st({ back: PLAIN, bay: 1.95, w: 1.05, h: 1.95, sill: 0.62, dep: 0.17, lint: 2, lh: 0.34, tex: 'stone', cor: 1, ch: 0.85, ac: 0.12, bl: 0.6, belt: 1, bh: 0.1 }, '#6d4a3b #7a5242 #5f4035 #83604d #8b6a55 #70503f #917259 #79594a', '#654436 #735040 #573a30 #7b5947 #82634f #694a3a #896b53 #70523f', '#2b2320 #35281f #1f2223 #4a382c #2a2a28 #3d2f27 #26211e #433227'),
     /* 2 cast iron  */ st({ back: PLAIN, bay: 2.15, w: 1.7, h: 2.85, sill: 0.56, dep: 0.38, lint: 3, lh: 0.3, tex: 'stucco', cor: 1, ch: 1.35, belt: 1, bh: 0.42, rough: 0.55, edge: 0.3, bl: 0.3, base: 2 }, '#d6d0c1 #e2ded4 #bcc2bd #c5b89f #909b94 #d1c8b3 #a5a294 #46524f', '#cdc6b5 #d9d4c8 #b0b7b1 #b9ab90 #86918a #c6bca4 #999685 #3d4946', BLACK),
     /* 3 loft       */ st({ back: LIGHT, bf: 2, cf: 1, bay: 3.1, w: 2.45, h: 2.15, sill: 0.8, dep: 0.24, type: 1, px: 3, py: 2, lint: 1, lh: 0.28, tex: 'brickbuff', belt: 3, bh: 0.35, cor: 2, ch: 1.1, edge: 0.6, bl: 0.35, base: 2 }, '#b7a386 #8f5b47 #a8947a #744636 #c2b196 #997a61 #80695a #ae8d70', STONE, '#2a3330 #3a3630 #23282a #4a4438 #1f2422 #38302a #55584f #2b2b2b'),
-    /* 4 prewar     */ st({ bf: 2, cf: 1, bay: 2.75, w: 1.25, h: 1.62, sill: 0.8, dep: 0.16, type: 2, px: 3, py: 4, lint: 0, sills: 1, tex: 'brickbuff', belt: 5, bh: 0.35, cor: 2, ch: 0.95, ac: 0.2, base: 2, edge: 0.7 }, '#a67a5d #8d5b48 #b59879 #7b4b3d #be a688 #98694f #ac896a #704639'.replace('#be a688', '#bea688'), STONE, '#2a2a28 #3a3d3a #4a463e #242628 #5a5a54 #302c28 #1e2020 #43403a'),
+    /* 4 prewar     */ st({ mix: [0.22, 0.56, 0.28], bf: 2, cf: 1, bay: 2.75, w: 1.25, h: 1.62, sill: 0.8, dep: 0.16, type: 2, px: 3, py: 4, lint: 0, sills: 1, tex: 'brickbuff', belt: 5, bh: 0.35, cor: 2, ch: 0.95, ac: 0.2, base: 2, edge: 0.7 }, '#a67a5d #8d5b48 #b59879 #7b4b3d #be a688 #98694f #ac896a #704639'.replace('#be a688', '#bea688'), STONE, '#2a2a28 #3a3d3a #4a463e #242628 #5a5a54 #302c28 #1e2020 #43403a'),
     /* 5 limestone  */ st({ back: LIGHT, bf: 2, cf: 2, bay: 2.15, w: 1.2, h: 1.95, sill: 0.8, dep: 0.3, type: 1, lint: 1, lh: 0.25, tex: 'stone', jw: 1.5, jh: 0.62, belt: 4, bh: 0.45, cor: 2, ch: 1.35, edge: 0.8, rough: 0.8, bl: 0.4, base: 2 }, '#c6baa1 #d1c7b1 #bab097 #ccc0a8 #b2a68d #d7ceba #c0b59c #aa9e87', '#cfc4ad #d9d0bc #c4baa3 #d5cab3 #bdb199 #dfd7c4 #cabfa7 #b5a992', '#3a4038 #2b2c2b #4b4a40 #22262a #55503f #2f3a36 #1e2022 #3a332c'),
     /* 6 deco       */ st({ bf: 3, cf: 1, pd: 0.18, bay: 1.95, w: 1.2, h: 1.85, sill: 0.8, dep: 0.26, type: 1, lint: 0, sills: 0, span: 1, tex: 'stone', jw: 0, jh: 0.75, cor: 3, ch: 1.4, edge: 1.0, rough: 0.8, bl: 0.4, base: 2 }, '#c5b699 #bcab8d #a88e71 #cdc1a7 #9d7d63 #b1a389 #8f6d57 #c7bca5', STONE, '#4a4c4a #55483a #3a3f42 #5c5a50 #2e3336 #6a5a48 #41454a #37302a'),
-    /* 7 postwar    */ st({ flats: 1, bay: 3.5, w: 2.15, h: 1.42, sill: 0.92, dep: 0.1, type: 6, px: 3, py: 1, lint: 0, sills: 1, tex: 'brickbuff', cor: 3, ch: 0.35, edge: 0.5, ac: 0.55, base: 3, bl: 0.6 }, '#d5d1c7 #b7b2a6 #a3745d #8f604d #c2b299 #9c8a75 #d9d5cd #805b4d', '#bdb8ad #aaa598 #b5a48f #a3917d #c9bda6 #958a7a #c4c0b6 #96796a', '#9a9d9c #6a6d6c #3a3c3d #b4b4ae #505350 #82827c #2c2e30 #747068'),
-    /* 8 project    */ st({ flats: 1, bay: 3.0, w: 1.5, h: 1.3, sill: 0.95, dep: 0.1, type: 6, px: 2, py: 2, lint: 0, sills: 1, tex: 'brick', cor: 3, ch: 0.3, edge: 0.8, ac: 0.3, base: 0, bl: 0.55 }, '#8b5544 #945d49 #7f4c3d #9a6751 #875240 #905b49 #a06c54 #7c4c40', '#a99c88 #9c8f7d #b5a996 #8f8474 #a4977f #b0a48f #988b78 #ada08b', '#c4c2b8 #8f908c #55584f #b0aca0 #6f726c #d0cec4 #7a7a74 #a09c90'),
+    /* 7 postwar    */ st({ mix: [0.2, 0.36, 0.2], flats: 1, bay: 3.5, w: 2.15, h: 1.42, sill: 0.92, dep: 0.1, type: 6, px: 3, py: 1, lint: 0, sills: 1, tex: 'brickbuff', cor: 3, ch: 0.35, edge: 0.5, ac: 0.55, base: 3, bl: 0.6 }, '#d5d1c7 #b7b2a6 #a3745d #8f604d #c2b299 #9c8a75 #d9d5cd #805b4d', '#bdb8ad #aaa598 #b5a48f #a3917d #c9bda6 #958a7a #c4c0b6 #96796a', '#9a9d9c #6a6d6c #3a3c3d #b4b4ae #505350 #82827c #2c2e30 #747068'),
+    /* 8 project    */ st({ mix: [0.24, 0.55, 0], flats: 1, bay: 3.0, w: 1.5, h: 1.3, sill: 0.95, dep: 0.1, type: 6, px: 2, py: 2, lint: 0, sills: 1, tex: 'brick', cor: 3, ch: 0.3, edge: 0.8, ac: 0.3, base: 0, bl: 0.55 }, '#8b5544 #945d49 #7f4c3d #9a6751 #875240 #905b49 #a06c54 #7c4c40', '#a99c88 #9c8f7d #b5a996 #8f8474 #a4977f #b0a48f #988b78 #ada08b', '#c4c2b8 #8f908c #55584f #b0aca0 #6f726c #d0cec4 #7a7a74 #a09c90'),
     /* 9 intl       */ st({ all: 1, fin: 0.14, bay: 1.45, w: 1.33, h: 2.55, sill: 0.55, dep: 0.13, type: 5, px: 1, py: 1, lint: 0, sills: 0, span: 1, tex: 'stucco', edge: 0.1, rough: 0.42, metal: 0.6, cor: 0, f0: 0.14, bl: 0.35, base: 3, par: 0.4 }, '#202327 #2b2824 #3a3b3b #4a4945 #24292d #584f46 #303538 #74746f', '#2a2e32 #35312c #454646 #565550 #2f353a #655b50 #3b4145 #83837d', '#14181b #1f1c18 #22272a #2a2a28 #161c20 #2e2822 #1d2225 #2d3032'),
     /* 10 punched   */ st({ flats: 1, bay: 1.85, w: 1.22, h: 1.75, sill: 0.8, dep: 0.2, type: 6, px: 1, py: 1, lint: 0, sills: 0, tex: 'stone', jw: 1.85, jh: 1.2, edge: 0.6, rough: 0.45, cor: 0, f0: 0.13, bl: 0.35, base: 2, par: 0.6 }, '#9b8a7e #8b8c8b #b0a69a #7e7370 #a2998f #bfb7a9 #706b67 #937f78', '#a7968a #979897 #bbb1a5 #8a7f7b #ada49a #cac2b4 #7c7672 #9f8b84', '#22262a #2b2c2e #1c2226 #30302e #262b30 #1f2224 #34302c #20262b'),
     /* 11 glass     */ st({ all: 1, bay: 1.55, w: 1.5, h: 2.75, sill: 0.35, dep: 0.03, type: 5, px: 1, py: 1, lint: 0, sills: 0, span: 2, tex: 'stucco', edge: 0.02, rough: 0.35, metal: 0.7, cor: 0, f0: 0.24, bl: 0.22, base: 3, par: 0.3 }, '#a3adb2 #8a969d #b9c1c5 #67747c #c6cbce #929da3 #566067 #adb5b9', '#8fb0bb #9dbbb4 #a4b2bb #7fa3b4 #b9c4c8 #8aa9ae #93a6b5 #a9b9ba', '#3a474e #37484a #434c52 #2d3f4a #4c5558 #34454b #3b4650 #454f52'),
@@ -79,7 +80,7 @@
     /* 38 firehouse */ st({ bay: 2.3, w: 1.15, h: 1.95, sill: 0.8, dep: 0.2, type: 2, px: 2, py: 2, lint: 5, lh: 0.4, cf: 1, arc: 1, cor: 1, ch: 0.9, quoin: 1, edge: 0.7, bl: 0.5, base: 5, back: PLAIN }, REDS, STONE, BLACK),
     /* 39 decks     */ st({ bay: 5.2, w: 4.7, h: 1.5, sill: 1.15, dep: 0.35, type: 8, px: 1, py: 1, lint: 0, sills: 0, f0: 0, bl: 0, edge: 0.4, cor: 3, ch: 0.4, base: 4, par: 1.0, all: 1 }, STONE, STONE, BLACK),
     /* 40 deco brick*/ st({ bay: 3.5, w: 1.15, h: 1.75, sill: 0.8, dep: 0.16, grp: 2, gap: 0.42, lint: 0, sills: 1, span: 3, pd: 0.2, bf: 2, cf: 2, cor: 3, ch: 1.1, edge: 1.0, bl: 0.45, ac: 0.12, base: 2 }, REDS, STONE, BLACK),
-    /* 41 grand     */ st({ bay: 3.05, w: 1.18, h: 1.85, sill: 0.72, dep: 0.2, type: 1, lint: 5, lh: 0.4, bf: 3, cf: 2, crown: 1, arc: 2, quoin: 1, cor: 2, ch: 1.5, edge: 0.9, bl: 0.5, ac: 0.1, base: 2 }, REDS, STONE, BLACK),
+    /* 41 grand     */ st({ mix: [0.14, 0.6, 0.2], bay: 3.05, w: 1.18, h: 1.85, sill: 0.72, dep: 0.2, type: 1, lint: 5, lh: 0.4, bf: 3, cf: 2, crown: 1, arc: 2, quoin: 1, cor: 2, ch: 1.5, edge: 0.9, bl: 0.5, ac: 0.1, base: 2 }, REDS, STONE, BLACK),
     /* 42 new loft  */ st({ bay: 3.6, w: 3.05, h: 2.6, sill: 0.42, dep: 0.26, type: 6, px: 3, py: 2, lint: 0, sills: 0, f0: 0.13, bl: 0.3, edge: 0.4, cor: 3, ch: 0.3, base: 3, par: 0.7, all: 1 }, STONE, STONE, BLACK),
     /* 43 bay fronts*/ st({ flats: 1, bay: 5.6, w: 4.6, h: 1.55, sill: 0.85, dep: 0.1, type: 6, px: 4, py: 1, lint: 0, sills: 1, ac: 0.5, cor: 3, ch: 0.35, edge: 0.6, bl: 0.6, base: 3 }, REDS, STONE, BLACK)
   ];
@@ -101,7 +102,7 @@
       put(j, 0, [s.bay, s.w, s.h, s.sill]); put(j, 1, [s.dep, s.type, s.px, s.py]); put(j, 2, [s.lint, s.lh, s.sills, s.span]); put(j, 3, [L, 1 / S.L[L][1], s.belt, s.bh]);
       put(j, 4, [s.f0, s.bl, s.ac, s.edge]); put(j, 5, [s.jw, s.jh, s.base, s.rough]); put(j, 6, [s.cor, s.ch, s.metal, 1 / S.L[L][5]]); put(j, 7, [1 / S.L[L][2], 1 / S.L[L][3], 1 / S.L[L][4], 0]);
       for (var k = 0; k < 8; k++) { c = aged(s.wall[k], s.tex.indexOf('brick') === 0 ? 0.66 : 0.8); put(j, 8 + k, [c.r, c.g, c.b]); c = aged(s.trim[k], 0.75); put(j, 16 + k, [c.r, c.g, c.b]); c = RP.col(s.dark[k]); put(j, 24 + k, [c.r, c.g, c.b]); }
-      put(COMP + j, 0, [s.grp, s.gap, s.bf, s.cf]); put(COMP + j, 1, [s.arc, s.ak, s.quoin, s.pd]); put(COMP + j, 2, [s.fin, s.flats, s.back ? 1 : 0, s.all]); put(COMP + j, 3, [s.crown, 0, 0, 0]);
+      put(COMP + j, 0, [s.grp, s.gap, s.bf, s.cf]); put(COMP + j, 1, [s.arc, s.ak, s.quoin, s.pd]); put(COMP + j, 2, [s.fin, s.flats, s.back ? 1 : 0, s.all]); put(COMP + j, 3, [s.crown].concat(s.mix || [0, 0, 0]));
       if (s.back) s.back.split(' ').forEach(function (n, k) { put(COMP + j, 8 + k, [M.id[n]]); });
     });
     M.list.forEach(function (m, j) {
@@ -141,6 +142,11 @@
     q.n = Math.max(1, Math.floor((L - 2 * ed) / gb + 0.5)); q.sw = (L - 2 * ed) / q.n; q.dk = main && L > 3.5 && b !== 5 ? Math.floor(q.n * (b === 1 && ends ? (h(seed + 1) < 0.5 ? 0.02 : 0.98) : 0.5)) : -1; q.du = ed + (q.dk + 0.5) * q.sw;
     q.rise = F.rise(si, bf, wf); q.dw = b === 1 ? 1.25 : b === 4 ? Math.min(3.4, q.sw - 0.8) : Math.min(2.4, q.sw - 0.5); q.dh = Math.min(b === 1 ? 2.75 : 2.9, o.gh - q.rise - 0.35); return q;
   };
+  // how wide the windows of column b are (times ww): the same from floor to floor, most houses alike to the left and the right of their middle. Under 1: a small one, shorter too (its head level with the others)
+  F.col = function (si, o, seed, b, bf) {
+    var m = F.STYLES[si].mix, h = RP.Fronts.h11, q = b, r; if (!m || o.nb < 4 || o.G > 1 || bf & 4) return 1; if (h(seed + 71) < 0.65) q = Math.min(b, o.nb - 1 - b);
+    r = h(q % (3 + Math.floor(h(seed + 72) * 2.999)) * 3.7 + seed + 73); return r < m[0] ? m[1] : r < m[0] + m[2] ? Math.min((o.bw - 0.34) / o.ww, 1.6) : 1;
+  };
   F.win = function (o, b, j) { return o.edge + (b + 0.5) * o.bw - o.gw / 2 + (j + 0.5) * o.ww + j * o.gap; };
   // which pane of glass is at a place of a wall, as the shader draws them (js/scars.js breaks them). q: { si, sd, bf, wf: the wall's bytes, L: its run's length, H: its height
   // without the parapet, fh, gh, id: its last byte }, u y: where a round meets its face, al dn: how far the round goes along and up for each metre it goes in.
@@ -168,9 +174,10 @@
     if (!rear && at >= 0 && at < o.nfl - o.bfl - o.cfl && (front || s.all)) dep += s.pd;
     if (bf & 4 && face && L > 6 && o.nb > 1 && fl > 0) { r = h11(seed + 91); if (r < 0.4 ? (bi + Math.floor(h11(seed + 93) * 2)) % 2 : r < 0.65 ? Math.min(bi, o.nb - 1 - bi) < 0.5 : r < 0.85 ? (bi + 1) % 4 >= 1.5 : true) { wh = Math.min(o.fh - 0.42, Math.max(wh + ws - 0.08, 2.05)); ws = 0.08; } }
     if (room < ws + wh + 0.1) { wh = room - ws - 0.1; if (wh < 0.85) return null; }
-    sx = u + al * dep; var j = Math.min(o.G - 1, Math.max(0, Math.floor((sx - (o.edge + (bi + 0.5) * o.bw - o.gw / 2) + o.gap / 2) / (o.ww + o.gap)))), c = F.win(o, bi, j);
+    sx = u + al * dep; var cs = rear ? 1 : F.col(q.si, o, seed, bi, bf), nx = rear ? 1 : Math.max(1, s.px), hw; if (cs < 1) { ws += wh * 0.36; wh *= 0.64; nx = 1; } else if (cs > 1.2) nx = s.type === 6 ? nx + 1 : nx < 2 ? 3 : nx * 2;
+    var j = Math.min(o.G - 1, Math.max(0, Math.floor((sx - (o.edge + (bi + 0.5) * o.bw - o.gw / 2) + o.gap / 2) / (o.ww + o.gap)))), c = F.win(o, bi, j);
     if (!face && !s.all && !(s.flats && q.H > 40)) { r = h11(q.id + seed); if (r < 0.5 || r < 0.85 && h21((bi * o.G + j) * 1.7 + 3, seed) < 0.55) return null; }     // (a wall at the back: half of them have none)
-    return pane(c - o.ww / 2, c + o.ww / 2, g + fl * o.fh + ws, g + fl * o.fh + ws + wh, rear ? 1 : Math.max(1, s.px), rear ? 2 : Math.max(1, s.py), dep, 'w' + bi + '.' + j + '.' + fl);
+    hw = o.ww * cs / 2; return pane(c - hw, c + hw, g + fl * o.fh + ws, g + fl * o.fh + ws + wh, nx, rear ? 2 : Math.max(1, s.py), dep, 'w' + bi + '.' + j + '.' + fl);
   };
   var REAR = [2.35, 0.95, 1.62, 0.8];   // the windows of a plain rear wall: bay, width, height, sill
 
@@ -229,7 +236,7 @@
     '{',
     '  int si = int(vA.x + 0.5), ti = int(vA.y + 0.5), sd = int(vA.z + 0.5), bf = int(vA.w + 0.5), wf = int(vB.w + 0.5), face = wf & 3; bool foot = (wf & 128) != 0, inner = !gl_FrontFacing, front = (face == 1 || face == 2) && !inner;',   // (inner: the back of a parapet, seen from the roof)
     '  vec4 P0 = texelFetch(tSt, ivec2(0, si), 0), P1 = texelFetch(tSt, ivec2(1, si), 0), P2 = texelFetch(tSt, ivec2(2, si), 0), P3 = texelFetch(tSt, ivec2(3, si), 0), P4 = texelFetch(tSt, ivec2(4, si), 0), P5 = texelFetch(tSt, ivec2(5, si), 0), P6 = texelFetch(tSt, ivec2(6, si), 0), P7 = texelFetch(tSt, ivec2(7, si), 0);',
-    '  vec4 K0 = texelFetch(tSt, ivec2(0, COMP + si), 0), K1 = texelFetch(tSt, ivec2(1, COMP + si), 0), K2 = texelFetch(tSt, ivec2(2, COMP + si), 0); float crown = texelFetch(tSt, ivec2(3, COMP + si), 0).x; bool plain = !front && K2.z > 0.5;',
+    '  vec4 K0 = texelFetch(tSt, ivec2(0, COMP + si), 0), K1 = texelFetch(tSt, ivec2(1, COMP + si), 0), K2 = texelFetch(tSt, ivec2(2, COMP + si), 0), K3 = texelFetch(tSt, ivec2(3, COMP + si), 0); float crown = K3.x; bool plain = !front && K2.z > 0.5;',
     '  vec3 cW, cT, cD;',
     '  if (ti < 8 && !plain) { cW = texelFetch(tSt, ivec2(8 + ti, si), 0).rgb; cT = texelFetch(tSt, ivec2(16 + ((ti + (sd & 1)) & 7), si), 0).rgb; cD = texelFetch(tSt, ivec2(24 + ((sd >> 2) & 7), si), 0).rgb; }',
     '  else {',
@@ -264,7 +271,7 @@
     '  SHOPFIND float base = P5.z;',
     // glass towers, each its own rhythm (unless its flag 8 says to do as the table does): 1 wide panes, 2 bands of panels, 3 uprights
     '  if (si == 11 && (bf & 8) == 0) { float r = floor(h11(seed + 91.0) * 3.999); P4.x *= 0.75 + 0.5 * h11(seed + 92.0); if (r == 1.0) P0.xy *= 1.9; else if (r == 2.0) { P0.z = min(P0.z, 1.8); P0.w = 0.95; P2.w = 1.0; } else if (r == 3.0) K2.x = 0.30; }',
-    '  float wGlass = 0.0; vec3 cGlass = vec3(0.0), nG = N; float f0 = P4.x; vec3 gTint = vec3(1.0), gLean = vec3(0.0);',
+    '  float wGlass = 0.0; vec3 cGlass = vec3(0.0), cBl = vec3(0.0), nG = N; float f0 = P4.x; vec3 gTint = vec3(1.0), gLean = vec3(0.0);',
     // ---- the windows' grid: which bay, which floor, which window of its group
     '  float G = K0.x, gap = K0.y, edge = min(P4.w, L * 0.12), nb = max(1.0, floor((L - 2.0 * edge) / P0.x + 0.5)), bw = (L - 2.0 * edge) / nb, bx = (u - edge) / bw, bb = clamp(floor(bx), 0.0, nb - 1.0), xb = (bx - bb - 0.5) * bw, pmin = P1.y == 5.0 || P1.y == 4.0 ? 0.0 : 0.34;',
     '  G = min(G, max(1.0, floor((bw - pmin + gap) / (P0.y * 0.8 + gap)))); float ww = min(P0.y * min(bw / P0.x, 1.25), (bw - pmin - (G - 1.0) * gap) / G), gw = G * ww + (G - 1.0) * gap, sb = bw / G, hw = gw * 0.5 + 0.03, farB = smoothstep(bw * 0.4, bw, w.x), xf = xb;',
@@ -274,6 +281,8 @@
     '  bool open = P1.y > 0.5 && L > 2.3 && !inner; float blank = 0.0;',
     // some bays have a balcony, and a door behind it
     '  float balc = 0.0; if ((bf & 4) != 0 && face != 0 && !inner && L > 6.0 && nb > 1.5) { float r = h11(seed + 91.0); balc = r < 0.4 ? mod(bb + floor(h11(seed + 93.0) * 2.0), 2.0) : r < 0.65 ? step(min(bb, nb - 1.0 - bb), 0.5) : r < 0.85 ? step(1.5, mod(bb + 1.0, 4.0)) : 1.0; if (balc > 0.5 && !ground && fl > 0.5) { wh = min(fh - 0.42, max(wh + ws - 0.08, 2.05)); ws = 0.08; } }',
+    // windows of several widths (F.col): a small one for the bathroom, a wide one for the living room
+    '  float cs = 1.0; if (K3.y > 0.0 && !plain && nb > 3.5 && G < 1.5 && (bf & 4) == 0) { float q9 = h11(seed + 71.0) < 0.65 ? min(bb, nb - 1.0 - bb) : bb, r9 = h11(mod(q9, 3.0 + floor(h11(seed + 72.0) * 2.999)) * 3.7 + seed + 73.0); if (r9 < K3.y) { cs = K3.z; ws += wh * 0.36; wh *= 0.64; P1.z = 1.0; } else if (r9 < K3.y + K3.w) { cs = min((bw - pmin) / ww, 1.6); if (cs > 1.2) P1.z = P1.y == 6.0 ? P1.z + 1.0 : P1.z < 1.5 ? 3.0 : P1.z * 2.0; } ww *= cs; gw = ww; hw = gw * 0.5 + 0.03; }',
     // the bays lie behind the piers: seen from the side, a pier's flank hides a part of them, and the rest moves over
     '  float pd = shaft && open && (front || K2.w > 0.5) ? K1.w : 0.0, inR = 0.0, flank = 0.0;',
     '  if (pd > 0.0) { inR = mix(cov(xb, -hw, hw, w.x), 2.0 * hw / bw, farB); float d = min(abs(lean) * pd, 2.0 * hw); flank = mix(lean > 0.0 ? cov(xb, -hw, -hw + d, w.x) : cov(xb, hw - d, hw, w.x), d / bw, farB); if (abs(xb) < hw) xb -= lean * pd; }',
@@ -310,7 +319,7 @@
     // the sides of the opening
     '      vec3 rev = cZ * (0.6 + 0.3 * tex) * 0.9; float up = step(q.y, y0), side = 1.0 - max(up, step(y1, q.y)); vec3 rn = side > 0.5 ? (q.x < x0 ? Tn : -Tn) : vec3(0.0, up > 0.5 ? 1.0 : -1.0, 0.0); if (up > 0.5 && P2.z > 0.5) rev = cT * 0.85;',
     // the frame, in the plane of the window
-    '      float fr = P1.y == 5.0 ? 0.055 : P1.y == 3.0 ? 0.05 : 0.065; vec2 g = vec2(q.x - x0, q.y - y0), gs = vec2(ww, y1 - y0); vec3 cF = P1.y == 7.0 ? cT * 0.8 : P1.y == 5.0 && ti > 7 ? cW : cD; if ((sd & 3) == 1 && (si < 2 || si == 4 || si == 22 || si == 27 || si == 28 || si == 40)) cF = vec3(0.62, 0.60, 0.55);',
+    '      float fr = P1.y == 5.0 ? 0.055 : P1.y == 3.0 ? 0.05 : 0.065; vec2 g = vec2(q.x - x0, q.y - y0), gs = vec2(ww, y1 - y0); vec3 cF = P1.y == 7.0 ? cT * 0.8 : P1.y == 5.0 && ti > 7 ? cW : cD; if (h11(seed + 61.0) < 0.42 && (si < 2 || si == 4 || si == 22 || si == 27 || si == 28 || si == 40)) cF = vec3(0.62, 0.60, 0.55);',
     '      float f = max(1.0 - cov(g.x, fr, gs.x - fr, w.x), 1.0 - cov(g.y, fr, gs.y - fr, w.y));',
     '      vec2 pn = max(P1.zw, vec2(1.0)); float bars = P1.y == 3.0 ? 0.035 : P1.y == 2.0 ? 0.028 : 0.06; vec2 cell = gs / pn;',
     '      if (P1.z > 1.5) f = max(f, grid(g.x, cell.x, bars, w.x)); if (P1.w > 1.5) { f = max(f, grid(g.y, cell.y, bars, w.y)); if (P1.y <= 2.0) f = max(f, line(g.y, gs.y * 0.5, 0.075, w.y)); }',
@@ -327,19 +336,20 @@
     '        if (home) { float more = max(0.0, 3.4 - rw); ins = photo(vec2(en.x + more * 0.5, en.y), vec3(-v.x, -v.y, v.z), vec3(rw + more, fh, 4.5), 20.0 + floor(h11(rid * 3.1 + fl * 17.0 + seed) * 11.99), h2 < 0.5 ? 1.0 : -1.0, lc * lamp * 1.45); } else ins = room(en, vec3(-v.x, -v.y, v.z), vec3(rw, fh, 6.0), rid * 3.1 + fl * 17.0 + seed, lamp); } else',
     '#endif',
     '      ins += lc * lamp * mix(0.34, 1.05, far);',
-    // blinds, shades and curtains
-    '      float wee = smoothstep(0.30, 0.90, max(w.x / sb, w.y / fh)), drop = mix(pk < P4.y ? (0.15 + 0.85 * ph * ph) : 0.0, P4.y * 0.43, wee), bl = P1.y == 7.0 ? 0.0 : mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far); vec3 cB = mix(vec3(0.62, 0.59, 0.52), vec3(0.50, 0.47, 0.42), h21(id + 2.0)) * (0.9 + 0.1 * cos(g.y * 95.0) * smoothstep(0.03, 0.01, w.y));',
-    '      if (h21(id + 11.0) < 0.35 && P1.y < 3.0) { float cu = cov(abs(q.x), ww * (0.22 + 0.2 * ph), ww, w.x); bl = max(bl, cu * (1.0 - far)); cB = mix(cB, mix(vec3(0.55, 0.50, 0.44), vec3(0.30, 0.20, 0.17), ph), cu) * (0.88 + 0.12 * sin(q.x * 60.0) * smoothstep(0.03, 0.01, w.x)); }',
-    '      ins = mix(ins, cB * (uSkyC * 0.30 + lc * lamp * 0.62), bl);',
+    // blinds, shades and curtains: cloth behind the glass. Sun and sky light it as they light the wall (cBl goes into the wall's own colour), the lamp lights it from inside
+    '      float wee = smoothstep(0.30, 0.90, max(w.x / sb, w.y / fh)), many = home ? min(P4.y * 1.3, 0.82) : P4.y, drop = mix(pk < many ? (home ? 0.16 + 0.84 * ph : 0.15 + 0.85 * ph * ph) : 0.0, many * (home ? 0.58 : 0.43), wee), bl = P1.y == 7.0 ? 0.0 : mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
+    '      vec3 cB = home ? (cz < 0.62 ? vec3(0.74, 0.73, 0.69) : cz < 0.86 ? vec3(0.64, 0.58, 0.46) : vec3(0.36, 0.36, 0.35)) : mix(vec3(0.66, 0.66, 0.63), vec3(0.58, 0.53, 0.44), step(0.5, h11(seed + 23.0))) * (0.84 + 0.16 * cz); cB = mix(cB, vec3(0.62, 0.60, 0.55), wee) * (0.9 + 0.1 * cos(g.y * 95.0) * smoothstep(0.03, 0.01, w.y));',
+    '      if (h21(id + 11.0) < 0.35 && P1.y < 3.0) { float cu = cov(abs(q.x), ww * (0.22 + 0.2 * ph), ww, w.x); bl = max(bl, cu * (1.0 - far)); cB = mix(cB, cz < 0.6 ? vec3(0.68, 0.66, 0.61) : mix(vec3(0.52, 0.44, 0.34), vec3(0.28, 0.20, 0.19), ph), cu) * (0.88 + 0.12 * sin(q.x * 60.0) * smoothstep(0.03, 0.01, w.x)); }',
+    '      if (cs < 1.0 && ph < 0.6) { bl = 1.0; cB = vec3(0.60, 0.63, 0.61); } ins = mix(ins, cB * lc * lamp * 0.62, bl); cBl = cB * 0.66 * bl;',   // (a bathroom's frosted glass)
     '      if (P1.y == 7.0) { vec2 cg = floor(g / 0.16); ins = mix(vec3(0.05, 0.07, 0.16), mix(vec3(0.20, 0.03, 0.03), vec3(0.16, 0.12, 0.03), h21(cg + 3.0)), h21(cg)) * (0.35 * uSkyC + uHr.y * uHr.z * 1.3); }',
     '      if (P1.y == 8.0) ins = vec3(0.05, 0.05, 0.048) * uSkyC * smoothstep(-0.4, 1.4, g.y) + vec3(1.0, 0.86, 0.62) * uHr.y * 0.10 * (0.5 + 0.5 * step(0.6, h1));',   // an open parking deck
     '      gTint = mix(vec3(1.0), cT / max(max(cT.r, cT.g), cT.b), P1.y == 5.0 ? 0.9 : 0.15);',
-    '      if (P2.w == 2.0) ins = mix(ins, cD * 0.35 * uSkyC, 0.35);',
+    '      if (P2.w == 2.0) { ins = mix(ins, cD * 0.35 * uSkyC, 0.35); cBl *= 0.65; }',
     // every pane leans its own way a little, which breaks the mirrored street up as it does in life
     '      vec2 pane = floor(g / (P1.y >= 4.0 ? vec2(ww, wh) : cell)) + id * 5.0; vec2 tip = (1.0 - wee) * (vec2(h21(pane + seed), h21(pane.yx + seed + 9.0)) - 0.5) * (P1.y == 5.0 ? 0.030 : 0.055);',
     '      gLean = vec3((vec2(h21(pane + seed + 5.0), h21(pane.yx + seed + 14.0)) - 0.5) * 0.034, wee);',
     '      nG = normalize(N + Tn * (tip.x + 0.010 * sin(g.x * 2.4 + ph * 6.0)) + vec3(0.0, tip.y + 0.010 * sin(g.y * 1.9 + pk * 6.0), 0.0));',
-    '      float acu = P4.z > 0.0 && ph < P4.z && P1.y != 5.0 ? 1.0 : 0.0; vec3 cA = vec3(0.55, 0.54, 0.50);',
+    '      float acu = P4.z > 0.0 && ph < P4.z && P1.y != 5.0 && cs >= 1.0 ? 1.0 : 0.0; vec3 cA = vec3(0.55, 0.54, 0.50);',
     '      if (acu > 0.5 && far < 0.5) { bool sleeve = si == 7 || si == 21 || si == 43; if (!sleeve) { float a = cov(q.x, -0.31, 0.31, w.x) * cov(g.y, 0.0, 0.42, w.y); cF = mix(cF, cA * (0.75 + 0.25 * step(0.5, fract(g.y * 26.0))) , a); f = max(f, a); } }',
     '      float gl = (1.0 - f) * inP; vec3 inside = mix(rev, cF, inP);',
     '      wall = mix(wall, inside, inO); fRough = mix(fRough, 0.6, inO); fMetal *= 1.0 - inO; nt *= 1.0 - inO; wGlass = gl * inO; cGlass = ins;',
@@ -350,7 +360,7 @@
     // cast iron: a round column before every pier, with a base and a capital
     '    if (si == 2 && front && shaft && w.x < 0.16) { float pw = bw - ww, px = xb - sign(xb) * bw * 0.5, ra = min(0.17, pw * 0.38), ye = ws + wh - ww * 0.14, t = clamp(px / ra, -1.0, 1.0), up = cov(fy, ws, ye, w.y), base2 = cov(fy, ws, ws + 0.30, w.y), cap = cov(fy, ye - 0.24, ye, w.y), wid = ra * (1.0 + 0.32 * max(base2, cap)), on = cov(px, -wid, wid, w.x) * up, body = on * (1.0 - max(base2, cap)), nr = smoothstep(0.16, 0.05, w.x);',
     '      wall *= mix(1.0, 0.66, up * (1.0 - on) * cov(px, -pw * 0.5, pw * 0.5, w.x)); wall = mix(wall, cT * tS, on); wall *= 1.0 - on * 0.45 * max(line(fy, ws + 0.30, 0.03, w.y), max(line(fy, ye - 0.24, 0.03, w.y), line(fy, ye - 0.12, 0.02, w.y))); nt.x = mix(nt.x, nr * t / sqrt(max(1.0 - t * t, 0.10)), body); nt.y -= cap * on * 0.35; }',
-    '    if (si == 7 || si == 21 || si == 43) { float a = step(ph, P4.z) * cov(x, -0.33, 0.33, w.x) * cov(fy, y0 - 0.62, y0 - 0.22, w.y) * (1.0 - far) * (1.0 - balc); wall = mix(wall, vec3(0.34, 0.33, 0.31) * (0.7 + 0.3 * step(0.5, fract(fy * 22.0))), a); }',
+    '    if ((si == 7 || si == 21 || si == 43) && cs >= 1.0) { float a = step(ph, P4.z) * cov(x, -0.33, 0.33, w.x) * cov(fy, y0 - 0.62, y0 - 0.22, w.y) * (1.0 - far) * (1.0 - balc); wall = mix(wall, vec3(0.34, 0.33, 0.31) * (0.7 + 0.3 * step(0.5, fract(fy * 22.0))), a); }',
     '  } else fN = N;',
     // the piers: their flanks, and the shadow they throw into the bays
     '  if (pd > 0.0) { float s = sk > 0.0 ? cov(xb + sn.x * sk * pd, -hw, hw, w.x + 0.02) : 0.0; fSun = mix(fSun, fSun * mix(s, clamp(1.0 - abs(sn.x) * sk * pd / (2.0 * hw), 0.0, 1.0), farB), inR); fOcc *= 1.0 - 0.18 * inR * (1.0 - farB) * exp(-max(hw - abs(xb), 0.0) * 6.0);',
@@ -379,7 +389,7 @@
     // ---- put it together
     '  if (uWet > 0.0 && !inner) { float st = h21(vec2(floor(u * 2.3), seed)), run = st * smoothstep(0.0, 12.0, y) * smoothstep(0.5, 0.1, w.x); wall *= 1.0 - uWet * (0.24 + 0.10 * run); fRough = mix(fRough, 0.42, uWet * 0.6 * (1.0 - fMetal)); }',   // rain soaks in, more in some stretches than others
     '  fN = normalize(fN + (Tn * nt.x + vec3(0.0, nt.y, 0.0)) * (inner ? 0.0 : 0.9)); fCol = wall * (1.0 - wGlass);',
-    '  if (wGlass > 0.002) { float c = clamp(dot(V, nG), 0.0, 1.0), Fr = f0 + (1.0 - f0) * pow(1.0 - c, 5.0); vec3 r = reflect(-V, nG); vec3 m = cityMirror(P, r, 0.0); fEmi += wGlass * (Fr * m * gTint + (1.0 - Fr) * cGlass * mix(vec3(1.0), gTint, 0.5));',
+    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = f0 + (1.0 - f0) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gTint, 0.5); vec3 r = reflect(-V, nG); vec3 m = cityMirror(P, r, 0.0); fEmi += wGlass * (Fr * m * gTint + (1.0 - Fr) * cGlass * mix(vec3(1.0), gTint, 0.5));',
     // the low sun in the glass: every pane hangs a little differently, so a few flash at a time and others as you move; panes smaller than a pixel share one faint gleam
     '    if (uSunDir.y > 0.0 && uSunDir.y < 0.36) { vec3 r2 = reflect(-V, normalize(N + Tn * gLean.x + vec3(0.0, gLean.y, 0.0))); float s1 = smoothstep(5.0e-4, 1.2e-4, 1.0 - dot(r2, uSunDir)), s2 = 0.12 * exp((dot(reflect(-V, N), uSunDir) - 1.0) * 900.0), s = mix(s1, s2, gLean.z) * smoothstep(0.36, 0.20, uSunDir.y);',
     '      if (s > 0.002) fEmi += wGlass * (Fr + 0.08) * uSunC * s * 70.0 * citySun(P, N); } }',
