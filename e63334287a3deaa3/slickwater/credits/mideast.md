@@ -9,6 +9,8 @@ Fifth Avenue's east side to the river, 34th to 60th Street: `js/city/landmarks/m
 
 Town houses (`js/city/landmarks/mideast-rows.js`, `mideast-quiet.js`): addresses, dates, styles, materials and floors from NYC Open Data: the Landmarks Preservation Commission's building records (gpmc-yuvp) and the tax lots of the Department of City Planning (PLUTO, 64uk-42ks). Free to use.
 
+Fronts checked against the designation reports of the New York City Landmarks Preservation Commission (s-media.nyc.gov/agencies/lpc/lp/), read for floors, bays, materials and ornament: the store at 34th Street, the bookshop at 48th, the store by the cathedral, the hotel at 55th, the club at 60th, the club on 37th and the bank on 42nd Street. No picture or text of theirs is in the game.
+
 ## Not true to life
 
 - The glass cube shows its far panes as pale glass and leaves out the near ones; you cannot see the street through it, or go in.
