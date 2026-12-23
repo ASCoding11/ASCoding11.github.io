@@ -11,8 +11,8 @@
  *    is in light mode (the phone page has always followed the device; the Back Room page, through pages.css, is dark
  *    unless Light is picked). The values are pages.css's: change them in both places.
  * 3. The bar of tabs (.gs-nav), like the home page's three tabs: one rounded bar, a bubble that slides to the open tab
- *    in its colour. The game types use their own colours (Cars and Party maroon, Shooters and Puzzles orange, Parkour
- *    and Arcade white, as the home page's tabs go maroon, orange, white); any other bar colours its tabs by data-tone
+ *    in its colour. The game types use their own colours (Cars, Party, Sports and Horror maroon, Shooters, Puzzles and
+ *    Fighting orange, Parkour and Arcade white, as the home page's tabs go maroon, orange, white); any other bar colours its tabs by data-tone
  *    on each tab (a maroon, b orange, i white), which tabs.js copies to the bar.
  * 4. A game cover (.cv-shot): the game's picture, graded and faded into a colour at the bottom (--gs-wash: the game
  *    type's, or a near-black), with its name set large across it (.cv-name, or .gc-cover on the Back Room's cards),
@@ -64,8 +64,8 @@ html.br-look ::selection{background:color-mix(in srgb,var(--br-b) 34%,transparen
 /* ---------- 3. the bar of tabs ---------- */
 /* each game type's colours: --gs-c fills (the tab bubble), --gs-ink is text on it, --gs-t is the type's colour as text
    (partygames, not party: layout.js names each section's block after its class, and "party" is the Party panel) */
-.gs-cars,.gs-partygames,.gs-horror,.gs-nav[data-on="cars"],.gs-nav[data-on="partygames"],.gs-nav[data-on="horror"]{--gs-c:var(--br-a);--gs-ink:var(--br-a-ink);--gs-t:var(--br-a-t)}
-.gs-shooters,.gs-puzzles,.gs-nav[data-on="shooters"],.gs-nav[data-on="puzzles"]{--gs-c:var(--br-b);--gs-ink:var(--br-b-ink);--gs-t:var(--br-b-t)}
+.gs-cars,.gs-partygames,.gs-sports,.gs-horror,.gs-nav[data-on="cars"],.gs-nav[data-on="partygames"],.gs-nav[data-on="sports"],.gs-nav[data-on="horror"]{--gs-c:var(--br-a);--gs-ink:var(--br-a-ink);--gs-t:var(--br-a-t)}
+.gs-shooters,.gs-puzzles,.gs-fighting,.gs-nav[data-on="shooters"],.gs-nav[data-on="puzzles"],.gs-nav[data-on="fighting"]{--gs-c:var(--br-b);--gs-ink:var(--br-b-ink);--gs-t:var(--br-b-t)}
 .gs-parkour,.gs-arcade,.gs-nav[data-on="parkour"],.gs-nav[data-on="arcade"]{--gs-c:var(--ink);--gs-ink:var(--ground);--gs-t:var(--ink)}
 .gs-nav[data-tone="a"]{--gs-c:var(--br-a);--gs-ink:var(--br-a-ink);--gs-t:var(--br-a-t)}
 .gs-nav[data-tone="b"]{--gs-c:var(--br-b);--gs-ink:var(--br-b-ink);--gs-t:var(--br-b-t)}
@@ -123,8 +123,8 @@ html.gs-swiped .gs,html.gs-swiped [data-mode]{animation:none!important}
 
 /* ---------- 4. a game cover ---------- */
 /* the colour each game type's covers fade into at the bottom */
-.gs-cars,.gs-partygames{--gs-wash:var(--br-a)}
-.gs-shooters,.gs-puzzles{--gs-wash:var(--br-b)}
+.gs-cars,.gs-partygames,.gs-sports{--gs-wash:var(--br-a)}
+.gs-shooters,.gs-puzzles,.gs-fighting{--gs-wash:var(--br-b)}
 .gs-parkour,.gs-arcade,.gs-horror{--gs-wash:#0B0C0E}
 .cv-shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--tape,#16191D);container-type:inline-size;isolation:isolate}
 .cv-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06);filter:saturate(1.14) contrast(1.05);transition:transform .7s var(--ease,ease)}

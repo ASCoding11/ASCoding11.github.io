@@ -38,7 +38,7 @@
 
   // ------------------------------------------------------------------ messages
   const lastMsg = { text: '', at: 0 };
-  UI.msg = function (text, tone) {
+  UI.msg = function (text, tone, secs) {      // (secs: how long it stays, for a long one)
     const now = performance.now();
     if (text === lastMsg.text && now - lastMsg.at < 1500) return;
     lastMsg.text = text; lastMsg.at = now;
@@ -46,8 +46,9 @@
     d.textContent = text; if (tone) d.className = tone;
     box.prepend(d);
     while (box.children.length > 4) box.lastChild.remove();
-    setTimeout(() => { d.style.opacity = 0; }, tone === 'bad' ? 5200 : 3200);
-    setTimeout(() => d.remove(), tone === 'bad' ? 5800 : 3800);
+    const ms = secs ? secs * 1000 : tone === 'bad' ? 5200 : 3200;
+    setTimeout(() => { d.style.opacity = 0; }, ms);
+    setTimeout(() => d.remove(), ms + 600);
   };
   UI.feed = function (text) {
     const box = $('feed'), d = document.createElement('div');
@@ -104,6 +105,7 @@
     const me = HK.Match.me;
     on = on == null ? !UI.packOpen : on;
     if (on && (!me || !me.alive || UI.screen)) return;
+    if (on) { UI.toggleMap(false); if (HK.isTouch) UI.toggleLog(false); }      // (they would lie on top of each other)
     UI.packOpen = on; pick = null;
     $('pack').hidden = !on;
     if (on) { renderPack(); if (document.pointerLockElement) document.exitPointerLock(); }
@@ -142,6 +144,8 @@
   }
 
   const LOOK = { sunberry: 'yellow-orange berries, by bushes', duskberry: 'dark violet berries, by bushes', redcap: 'red cap with white spots, under trees', browncap: 'plain brown cap, under trees', marshbulb: 'white bulb with green shoots, at the water', thornfruit: 'green and spiky, among rocks' };
+  let logAt = -1;
+  UI.logScroll = function (px) { const e = $('logbook').querySelector('.pg'); if (e) e.scrollTop += px; };
   function renderLog() {
     const M = HK.Match, p = UI.logPage;
     let h = '';
@@ -175,13 +179,16 @@
     // the page scrolls inside the book when it is taller than the screen (a phone held sideways); the buttons stay put
     h = '<div class="pg">' + h + '</div>';
     h += '<nav><button id="logPrev" aria-label="' + esc(L('Previous page')) + '">&#8249;</button><span>' + L('Page {p} of {n}', { p: p + 1, n: 5 }) + '</span><button id="logShut">' + L('Close') + '</button><button id="logNext" aria-label="' + esc(L('Next page')) + '">&#8250;</button></nav>';
-    $('logbook').innerHTML = h; $('logbook').setAttribute('aria-label', L('Logbook'));
+    // with a mouse the game has hold of the pointer, so the buttons can't be clicked: say which keys do it
+    if (!HK.isTouch) h += '<div class="how">' + L('← → turn the page · ↑ ↓ or wheel: read on · L: close') + '</div>';
+    const was = $('logbook').querySelector('.pg'), top = was && logAt === p ? was.scrollTop : 0; logAt = p;
+    $('logbook').innerHTML = h; $('logbook').querySelector('.pg').scrollTop = top; $('logbook').setAttribute('aria-label', L('Logbook'));
   }
   UI.toggleLog = function (on) {
     on = on == null ? !UI.logOpen : on;
     if (on && UI.screen) return;
     UI.logOpen = on;
-    if (on) renderLog();
+    if (on) { if (HK.isTouch) { UI.toggleMap(false); if (UI.packOpen) UI.togglePack(false); } renderLog(); }
     $('logbook').classList.toggle('on', on);
   };
   UI.logFlip = function (d) { UI.logPage = (UI.logPage + d + 5) % 5; if (UI.logOpen) renderLog(); };
@@ -256,6 +263,8 @@
   UI.toggleMap = function (on) {
     on = on == null ? !UI.mapOpen : on;
     if (on && (UI.screen || !HK.Match.me)) return;
+    if (on && UI.packOpen) UI.togglePack(false);
+    if (on && HK.isTouch) UI.toggleLog(false);
     UI.mapOpen = on; $('map').hidden = !on;
     if (on) drawMap();
   };
@@ -345,7 +354,9 @@
     if (UI.mapOpen) { mapT -= dt; if (mapT <= 0) { mapT = 0.25; drawMap(); } }
     if (M.phase === 'count') {
       const left = -M.time();
-      UI.big(left > 0 ? Math.ceil(left) + '<small>' + L('You start with nothing. Pick what you will run for.') + '</small>' : '', 0);
+      const tips = HK.isTouch && !!$('msgs').firstChild;      // (a phone has no room for both: the first tips, then this line)
+      document.body.classList.toggle('tips', tips);
+      UI.big(left > 0 ? Math.ceil(left) + (tips ? '' : '<small>' + L('You start with nothing. Pick what you will run for.') + '</small>') : '', 0);
     }
     set('bHp', 'w', clamp(me.hp, 0, 100) + '%');
     set('bSt', 'w', clamp(me.stamina, 0, 100) + '%');
@@ -360,7 +371,8 @@
     set('clock', 'text', M.phase === 'count' ? L('Get ready') : HK.Sky.clockText());
     // the fog wall
     const z = M.zone;
-    if (z && M.phase !== 'count') {
+    if (M.phase !== 'count') document.body.classList.remove('tips');
+    if (z && M.phase === 'play') {      // (over: nothing to run from)
       const out = me.alive && me.inFog;
       const txt = out ? L('You are in the fog. Get back inside the wall.') : z.shrinking ? L('The fog is closing in') : z.nextIn > 0 ? L('Fog closes in {t}', { t: mmss(z.nextIn) }) : L('The fog has closed');
       set('zoneLine', 'text', txt); set('zoneLine', 'cls', out ? 'bad' : '');
@@ -437,6 +449,7 @@
     e.className = ''; void e.offsetWidth; e.className = 'on';
   };
   UI.prompt = function (text, key) {
+    if (HK.Match.phase === 'end') text = '';
     const e = $('prompt'), k = text ? (HK.isTouch || !key ? '' : '<kbd>' + key + '</kbd>') + esc(text) : '';
     if (cache.prompt === k) return;
     cache.prompt = k; e.hidden = !text; e.innerHTML = k;
@@ -583,7 +596,7 @@
     }
     const keys = HK.isTouch
       ? [['Left stick', 'move'], ['Drag the right side', 'look and aim'], ['Hit', 'swing (hold for a heavy cut, or to draw the bow)'], ['Block', 'raise your guard (with a bow: aim)'], ['Use', 'pick up, climb a tree'], ['Belt', 'tap a slot to hold what is in it'], ['Log', 'the logbook: what is safe to eat'], ['Map', 'the forest and the fog wall'], ['Pack', 'your backpack (drop things from here)']]
-      : [['W A S D', 'move'], ['W W', 'tap W twice and keep it held to sprint'], ['Mouse', 'look and aim'], ['Click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['F', 'heavy cut'], ['Shift', 'hold to raise your guard (or hold the right button). With a bow: aim'], ['C', 'crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
+      : [['W A S D', 'move'], ['W W', 'tap W twice and keep it held to sprint'], ['Mouse', 'look and aim'], ['Click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['F', 'heavy cut'], ['Shift', 'hold to raise your guard (or hold the right button). With a bow: aim'], ['C', 'crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['← → ↑ ↓', 'in the logbook: turn the page, read on'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
     $('keysList').innerHTML = keys.map(k => '<b>' + k[0] + '</b><span>' + k[1] + '</span>').join('');
     const click = (id, fn) => $(id).addEventListener('click', () => { HK.Sfx.unlock(); HK.Sfx.play('ui'); fn(); });
     const myName = () => { s.name = $('name').value.trim().slice(0, 14); HK.saveSettings(); return s.name || 'Contender'; };

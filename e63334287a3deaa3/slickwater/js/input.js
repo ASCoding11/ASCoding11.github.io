@@ -1,14 +1,14 @@
 /* Slickwater: input. Systems never read keys: they read named actions.
      SW.input.axis('moveX')   -1..1, left is -1          SW.input.axis('moveZ')   -1..1, forward is +1
      SW.input.held('sprint' | 'brake' | 'horn')            true while down (brake is the handbrake in a car)
-     SW.input.pressed('use' | 'pause' | 'map' | 'jump' | 'camera')   true once per press, for the fixed step that sees it
+     SW.input.pressed('use' | 'pause' | 'map' | 'jump' | 'camera' | 'radio')   true once per press, for the fixed step that sees it
      SW.input.look()          { dx, dy } in pixels since the last call (mouse or touch drag); the caller scales it
    Touch controls (hud.js) and tests drive the same actions through SW.input.set(name, value) and SW.input.addLook. */
 (function () {
   'use strict';
   const SW = window.SW, I = SW.input = {}, v = {}, hits = {}, lk = { dx: 0, dy: 0 }, out = { dx: 0, dy: 0 };
   const KEYS = { KeyW: ['moveZ', 1], ArrowUp: ['moveZ', 1], KeyS: ['moveZ', -1], ArrowDown: ['moveZ', -1], KeyA: ['moveX', -1], ArrowLeft: ['moveX', -1], KeyD: ['moveX', 1], ArrowRight: ['moveX', 1],
-    ShiftLeft: ['sprint', 1], ShiftRight: ['sprint', 1], Space: ['brake', 1], KeyE: ['use', 1], KeyF: ['use', 1], Enter: ['use', 1], KeyH: ['horn', 1], Escape: ['pause', 1], KeyP: ['pause', 1], KeyM: ['map', 1], KeyC: ['camera', 1] };
+    ShiftLeft: ['sprint', 1], ShiftRight: ['sprint', 1], Space: ['brake', 1], KeyE: ['use', 1], KeyF: ['use', 1], Enter: ['use', 1], KeyH: ['horn', 1], Escape: ['pause', 1], KeyP: ['pause', 1], KeyM: ['map', 1], KeyC: ['camera', 1], KeyR: ['radio', 1] };
   const down = {};
   I.set = (name, val) => { if (val && !v[name]) hits[name] = true; v[name] = val; };
   I.axis = (name) => +v[name] || 0;

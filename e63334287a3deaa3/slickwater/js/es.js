@@ -11,7 +11,8 @@
     'A sunlit harbor town, a ring of borrowed keys, and a Harbor Patrol that never takes the afternoon off.': 'Un puerto lleno de sol, un manojo de llaves prestadas y una Patrulla del Puerto que nunca se toma la tarde libre.',
     'How to play': 'Cómo se juega', 'Quit to title': 'Salir al inicio', 'Give up this job': 'Abandonar este trabajo', 'Jobs': 'Trabajos', 'Job': 'Trabajo',
     'Graphics quality': 'Calidad gráfica', 'Auto': 'Auto', 'Low': 'Baja', 'High': 'Alta', 'Quality changes apply when you reload the page.': 'Los cambios de calidad se aplican al recargar la página.',
-    'Look sensitivity': 'Sensibilidad de la vista', 'Volume': 'Volumen', 'Invert look up and down': 'Invertir la vista vertical', 'Camera further back': 'Cámara más lejos',
+    'Look sensitivity': 'Sensibilidad de la vista', 'Volume': 'Volumen', 'Music': 'Música', 'Radio': 'Radio', 'Brine': 'Brine', 'Bilge': 'Bilge', 'Ferry': 'Ferry', 'Radio Brine': 'Radio Brine', 'The Bilge': 'The Bilge', 'Night Ferry': 'Night Ferry', 'Radio: {s}': 'Radio: {s}', 'Radio off': 'Radio apagada',
+    'R changes the radio station.': 'La R cambia la emisora de radio.', 'Pick a radio station in Settings.': 'Elige una emisora de radio en Ajustes.', 'Invert look up and down': 'Invertir la vista vertical', 'Camera further back': 'Cámara más lejos',
     'Reduce motion and flashes': 'Reducir movimiento y destellos', 'On': 'Sí', 'Off': 'No', 'Language': 'Idioma',
     'The new language applies when you reload the page.': 'El nuevo idioma se aplica al recargar la página.',
     // ---------------- how to play ----------------
@@ -19,7 +20,7 @@
     'Drag anywhere on the left to walk or steer.': 'Arrastra en cualquier parte de la izquierda para caminar o girar.', 'Drag on the right half to look around.': 'Arrastra en la mitad derecha para mirar alrededor.',
     'Run and Drive on foot; Gas, Brake, Handbrake, Horn and Exit in a car.': 'A pie: Correr y Subir. En el auto: Acelerar, Frenar, Freno de mano, Bocina y Bajar.', 'Map and Pause.': 'Mapa y Pausa.',
     'Walk, or drive and steer': 'Caminar, o conducir y girar', 'Mouse': 'Ratón', 'Look around (click the view first)': 'Mirar alrededor (primero haz clic en la vista)', 'Shift': 'Shift', 'Space': 'Espacio', 'Esc': 'Esc',
-    'Run': 'Correr', 'Get in or out of a car': 'Subir o bajar de un auto', 'Handbrake': 'Freno de mano', 'Horn, camera near or far': 'Bocina, cámara cerca o lejos', 'City map, pause': 'Mapa de la ciudad, pausa',
+    'Run': 'Correr', 'Get in or out of a car': 'Subir o bajar de un auto', 'Handbrake': 'Freno de mano', 'Horn, camera, radio': 'Bocina, cámara, radio', 'City map, pause': 'Mapa de la ciudad, pausa',
     'Walk up to any car and get in. Parked ones are quieter to take.': 'Acércate a cualquier auto y súbete. Los estacionados llaman menos la atención.',
     'Coral diamonds on the map start jobs. Finish them for cash.': 'Los rombos coral del mapa son trabajos. Termínalos y cobra.',
     "Spend it in the teal bay at Odell's Garage: resprays, wheels, horns and cars. The first car is free.": 'Gástalo en el puesto turquesa del Taller de Odell: pintura, ruedas, bocinas y autos. El primer auto es gratis.',

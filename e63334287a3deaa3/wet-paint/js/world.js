@@ -21,6 +21,8 @@
  *   world.pictures                 [{ id, x, z, nx, nz, y, w, room, face, dep, pl, sheet }]: where each work hangs and which way it faces (face, dep: how far the picture and its frame stand off the wall)
  *   world.ready([ids])            finish these rooms' pictures now; warm(id) paints one more work, nearest rooms first
  *   world.ceiling(x, z)            how high the camera may go there
+ *   world.lift(n, dt)              fade out free-standing screen n (MAP.SCREENS; -1: none) and bring the others back; no dt, at once
+ *   world.seen(p)                  is picture p being drawn? Anything hung on or round one asks this, not shown[], or it floats when its screen fades
  *   world.warm(id)                 paint one more picture somewhere, nearest rooms to `id` first; false when all are done
  */
 (function () {
@@ -344,7 +346,8 @@
         flat(a - tw + 0.012, ty - th - 0.018, a + tw + 0.012, ty + th - 0.008, 0.01, tone(F.screen ? PAL[F.screen.wall] : hex, 0.8)); flat(a - tw, ty - th, a + tw, ty + th, 0.018, [1, 1, 1], tl);
         if (!opt.unlit) {
           var gw = w + fw + 0.55, gt = Y1 + (F.screen ? 0.12 : 0.55), gb = Math.max(0.05, Y0 - 0.55); if (F.screen) gt = Math.min(gt, F.screen.h);
-          o.glow.quad('wash', [on(F, a - gw, gb, 0.009), on(F, a + gw, gb, 0.009), on(F, a + gw, gt, 0.009), on(F, a - gw, gt, 0.009)], '#ffe3b0', 0.3);
+          var g0 = a - gw, g1 = a + gw; if (F.screen) { g0 = Math.max(g0, 0); g1 = Math.min(g1, F.L); }                                 // no light past the end of a screen: there is no wall there
+          o.glow.quad('wash', [on(F, g0, gb, 0.009), on(F, g1, gb, 0.009), on(F, g1, gt, 0.009), on(F, g0, gt, 0.009)], '#ffe3b0', 0.3);
           o.glow.quad('pool', [on(F, a - gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 0.1), on(F, a - gw * 0.9, 0.034, 0.1)], '#ffe3b0', 0.14);
           var K = o.kit, lamp = F.screen ? 'arm' : o.style.lamp, lw = Math.min(0.9, d.w * 0.42), H = MAP.room[roomId].h, xi;
           K.push(F.ox, 0, F.oz, F.ry); 
@@ -353,7 +356,7 @@
           K.pop();
         }
       }
-      pictures.push({ id: id, x: F.ox + F.dx * a, z: F.oz + F.dz * a, nx: F.nx, nz: F.nz, y: y, w: d.w + 2 * fw, room: roomId, face: zi === undefined ? dep : zi, dep: dep, pl: pl, sheet: o.sheet });
+      pictures.push({ id: id, x: F.ox + F.dx * a, z: F.oz + F.dz * a, nx: F.nx, nz: F.nz, y: y, w: d.w + 2 * fw, room: roomId, screen: F.screen ? F.screen.n : -1, face: zi === undefined ? dep : zi, dep: dep, pl: pl, sheet: o.sheet });
     }
     // sticker(room, id, u, y, side, out): a sign or notice lying flat on a wall: no frame, no light, no label
     function sticker(roomId, id, u, y, side, out) {
@@ -413,6 +416,28 @@
       if (o.glow.i.length) { g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o.glow.p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(o.glow.c, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(o.glow.uv, 2)); g.setIndex(o.glow.i); m = new T.Mesh(g, glowMat); m.renderOrder = 2; add(o, m, 'glow', o.glow.i.length / 3); }
       scene.add(o.group);
     });
+    // ---- a free-standing screen between the camera and the player fades out, with everything on it, down to its skirting.
+    // Its triangles are left out of the room's meshes only while it is away; a see-through copy of just those is drawn while it fades
+    var lifts = MAP.SCREENS.map(function (sc) {
+      var r = sc.r, x0 = r[0] - 0.1, x1 = r[2] + 0.1, z0 = r[1] - 0.34, z1 = r[3] + 0.34, parts = [];
+      rooms[sc.room].group.traverse(function (m) {
+        if (!m.isMesh || !m.geometry.index || /^floor/.test(m.name)) return; var g = m.geometry, all = m.full || (m.full = g.index), p = g.attributes.position, gone = [], on = m.on || (m.on = new Uint8Array(all.count / 3)), i, k, v, top, inside;
+        for (i = 0; i < all.count; i += 3) { inside = true; top = 0; for (k = 0; k < 3 && inside; k++) { v = all.getX(i + k); inside = p.getX(v) > x0 && p.getX(v) < x1 && p.getZ(v) > z0 && p.getZ(v) < z1; top = Math.max(top, p.getY(v)); } if (inside && top > 0.15) { gone.push(all.getX(i), all.getX(i + 1), all.getX(i + 2)); on[i / 3] |= 1 << sc.n; } }
+        if (!gone.length) return; var c = new T.BufferGeometry(), t = WP.Figure.copyOf(m.material), q; Object.keys(g.attributes).forEach(function (n) { c.setAttribute(n, g.attributes[n]); }); c.setIndex(gone); t.transparent = true; q = new T.Mesh(c, t); q.renderOrder = m.renderOrder; q.visible = false; parts.push({ m: m, q: q });
+      });
+      parts.forEach(function (a) { a.m.parent.add(a.q); }); return { a: 1, parts: parts, bit: 1 << sc.n };
+    });
+    function without(m, mask) {
+      if (!mask) return m.full; var k = m.less || (m.less = {}), l, i; if (k[mask]) return k[mask];
+      for (l = [], i = 0; i < m.full.count; i += 3) if (!(m.on[i / 3] & mask)) l.push(m.full.getX(i), m.full.getX(i + 1), m.full.getX(i + 2)); return (k[mask] = new T.BufferAttribute(m.full.count > 65535 || m.geometry.attributes.position.count > 65535 ? new Uint32Array(l) : new Uint16Array(l), 1));
+    }
+    // lift(n, dt): take screen n away (-1: none) and put the others back; no dt, at once
+    function lift(n, dt) {
+      var mask = 0, moved = false; lifts.forEach(function (c, i) { var to = i === n ? 0 : 1; if (c.a !== to) { c.a = dt === undefined ? to : to ? Math.min(1, c.a + dt / 0.2) : Math.max(0, c.a - dt / 0.12); moved = true; } if (c.a < 1) mask |= c.bit; });
+      if (moved) lifts.forEach(function (c) { c.parts.forEach(function (p) { p.m.geometry.setIndex(without(p.m, p.m.on.length ? mask : 0)); p.q.visible = c.a > 0 && c.a < 1; p.q.material.opacity = c.a; }); });
+    }
+    function seen(p) { return !!shown[p.room] && !(p.screen >= 0 && lifts[p.screen].a < 0.5); }                                  // is this picture being drawn? (its glow and its fake ask)
+
     var shade = new T.Mesh(new T.PlaneGeometry(MAP.x1 - MAP.x0, MAP.z1 - MAP.z0), new T.MeshBasicMaterial({ map: shadeTexture(pools), transparent: true, depthWrite: false }));
     shade.rotation.x = -PI / 2; shade.position.set((MAP.x0 + MAP.x1) / 2, 0.006, (MAP.z0 + MAP.z1) / 2); shade.renderOrder = 1; shade.name = 'shade'; scene.add(shade); stats.meshes++; stats.tris += 2;
 
@@ -483,7 +508,7 @@
       if (MAP.door[c]) { d = MAP.DOORS[MAP.door[c] - 1]; return archY(d, Math.max(0, Math.min(1, ((d.ew ? x : z) - d.at[0]) / d.w))); }
       R = MAP.at(x, z); return R && !R.out ? R.h : 60;
     }
-    return { see: see, shown: shown, rooms: rooms, pictures: pictures, stats: stats, warm: warm, ready: ready, ceiling: ceiling, FLOORS: FLOORS };
+    return { see: see, shown: shown, seen: seen, lift: lift, lifts: lifts, rooms: rooms, pictures: pictures, stats: stats, warm: warm, ready: ready, ceiling: ceiling, FLOORS: FLOORS };
   };
   WP.world.FLOORS = FLOORS;
 })();

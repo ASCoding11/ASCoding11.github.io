@@ -88,7 +88,14 @@
     var stream = new THREE.Mesh(new THREE.PlaneGeometry(120, 3.4), M.basic('#4fc3ff')); stream.rotation.x = -Math.PI / 2; stream.position.set(0, 0.01, 14.6); scene.add(stream);
     var bankA = new THREE.Mesh(new THREE.PlaneGeometry(120, 0.5), M.basic('#e9d38f')); bankA.rotation.x = -Math.PI / 2; bankA.position.set(0, 0.012, 12.75); scene.add(bankA);
     var bankB = bankA.clone(); bankB.position.z = 16.45; scene.add(bankB);
-    var streamTex = (function () { var cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; var x = cv.getContext('2d'); x.fillStyle = 'rgba(255,255,255,0)'; x.fillRect(0, 0, 64, 64); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 3; for (var i = 0; i < 4; i++) { x.beginPath(); x.moveTo(i * 16, 20 + (i % 2) * 22); x.lineTo(i * 16 + 10, 20 + (i % 2) * 22); x.stroke(); } var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30, 1); return t; })();
+    // the stream: little curved ripples here and there (straight dashes in two rows looked like a road)
+    var streamTex = (function () {
+      var cv = document.createElement('canvas'); cv.width = 512; cv.height = 128; var x = cv.getContext('2d'); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 5; x.lineCap = 'round';
+      [[30, 26, 34], [118, 88, 46], [176, 40, 26], [246, 104, 32], [292, 22, 44], [350, 66, 30], [420, 100, 40], [452, 34, 28], [72, 58, 22]].forEach(function (r) {
+        x.beginPath(); x.moveTo(r[0], r[1]); x.quadraticCurveTo(r[0] + r[2] * 0.25, r[1] - 9, r[0] + r[2] * 0.5, r[1]); x.quadraticCurveTo(r[0] + r[2] * 0.75, r[1] + 9, r[0] + r[2], r[1]); x.stroke();
+      });
+      var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 1); t.anisotropy = 4; return t;
+    })();
     var ripple = new THREE.Mesh(new THREE.PlaneGeometry(120, 3.4), new THREE.MeshBasicMaterial({ map: streamTex, transparent: true, depthWrite: false })); ripple.rotation.x = -Math.PI / 2; ripple.position.set(0, 0.02, 14.6); scene.add(ripple);
     // sandy paths between the places you walk most
     // (each has a darker rim under it, so its edge reads against the grass)
@@ -183,8 +190,17 @@
     })();
 
     // ---------------------------------------------------------------- buildings and zones
+    // YOU, BEHIND SOMETHING TALL: a building or tree between you and the camera is drawn first (tall), then a flat blue copy
+    // of you only where something drawn so far is in front of you (ghost), then everything else as usual. So the way from
+    // the planks to the counter, under the stall's awning, never loses you.
+    var GHOST = new THREE.MeshBasicMaterial({ color: 0x1657e0, depthFunc: THREE.GreaterDepth, depthWrite: false });
+    function tall(g) { g.traverse(function (o) { if (o.isMesh && !o.material.transparent) o.renderOrder = -2; }); return g; }
+    function ghost(p) {
+      var ms = []; p.traverse(function (o) { if (o.isMesh && !o.material.transparent) ms.push(o); });
+      ms.forEach(function (o) { var c = new THREE.Mesh(o.geometry, GHOST); c.renderOrder = -1; o.add(c); }); return p;
+    }
     var ST = {}, theme = null;
-    function stationG(k) { var sd = D.STATIONS[k], g = k === 'saw' ? M.sawmill(sd, theme) : M.workshop(sd, theme); scene.add(g); return g; }
+    function stationG(k) { var sd = D.STATIONS[k], g = k === 'saw' ? M.sawmill(sd, theme) : M.workshop(sd, theme); scene.add(tall(g)); return g; }
     function buildStation(k) {
       var sd = D.STATIONS[k], g = stationG(k);
       var zin = M.zone('down', '#3f8cff'), zout = M.zone('up', '#2ec46b');
@@ -198,7 +214,7 @@
     Object.keys(D.SHEDS).forEach(function (k) {
       if (k === 'lodge') return;
       var b = D.SHEDS[k], g = { nursery: M.greenhouse, kiln: M.kiln, carve: M.carving }[k](b[1] - b[0], b[3] - b[2]);
-      g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); g.visible = false; scene.add(g); SHED[k] = { g: g, pop: 1, smoke: 0 };
+      g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); g.visible = false; scene.add(tall(g)); SHED[k] = { g: g, pop: 1, smoke: 0 };
     });
     function drawSheds(dt, t) {
       for (var k in SHED) {
@@ -213,14 +229,14 @@
       if (n !== lodgeN) {
         if (L) { scene.remove(L.g); M.drop(L.g); }
         var b = D.SHEDS.lodge, grew = n > lodgeN && started; lodgeN = n; delete SHED.lodge;
-        if (n) { L = SHED.lodge = { g: M.lodge(b[1] - b[0], b[3] - b[2], n), pop: grew ? 0 : 1 }; L.g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); scene.add(L.g); if (grew) { confetti(L.g.position.x, L.g.position.z + 2, lowQ ? 30 : 80); ring(L.g.position.x, L.g.position.z, '#ffd23f', 6, 0.8, 0); } }
+        if (n) { L = SHED.lodge = { g: tall(M.lodge(b[1] - b[0], b[3] - b[2], n)), pop: grew ? 0 : 1 }; L.g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); scene.add(L.g); if (grew) { confetti(L.g.position.x, L.g.position.z + 2, lowQ ? 30 : 80); ring(L.g.position.x, L.g.position.z, '#ffd23f', 6, 0.8, 0); } }
       }
       if (SHED.lodge) SHED.lodge.g.userData.flag.rotation.y = Math.sin(t * 2.2) * 0.35;
       started = true;
     }
     var started = false;
-    var market = M.market(D.MARKET); scene.add(market);
-    var zSell = M.zone('$', '#ff9f1c'); zSell.position.set(D.MARKET.sell[0], 0, D.MARKET.sell[1]); scene.add(zSell);
+    var market = tall(M.market(D.MARKET)); scene.add(market);
+    var zSell = M.zone('serve', '#ff9f1c'); zSell.position.set(D.MARKET.sell[0], 0, D.MARKET.sell[1]); scene.add(zSell);
     var zCash = M.zone('$', '#2ec46b'); zCash.position.set(D.MARKET.cash[0], 0, D.MARKET.cash[1]); scene.add(zCash);
     var stone = M.stone(); stone.position.set(D.LEGACY.stone[0], 0, D.LEGACY.stone[1]); stone.scale.setScalar(0.82); scene.add(stone);
     var zStone = M.zone('star', '#9b7bff'); zStone.position.set(D.LEGACY.zone[0], 0, D.LEGACY.zone[1]); zStone.visible = false; scene.add(zStone);
@@ -235,7 +251,7 @@
 
     // ---------------------------------------------------------------- trees
     var TR = D.TREES.map(function (t, i) {
-      var m = M.tree(t.sp, i * 131 + 7); m.position.set(t.x, 0, t.z); scene.add(m);
+      var m = tall(M.tree(t.sp, i * 131 + 7)); m.position.set(t.x, 0, t.z); scene.add(m);
       var logs = [];
       for (var j = 0; j < D.SPECIES[t.sp].logs; j++) { var l = M.item('log', t.sp); var a = j * 2.1 + i; l.position.set(t.x + Math.cos(a) * (0.9 + 0.15 * (j % 2)), 0, t.z + Math.sin(a) * (0.9 + 0.15 * (j % 2))); l.rotation.y = a + 1.2; l.visible = false; scene.add(l); logs.push(l); }
       return { m: m, logs: logs, st: -1, fall: 0, fallDir: 0, shake: 0, pop: 1, sap: 0, wa: 0, wv: 0, wdir: 0, squash: 0, dmg: 0 };
@@ -277,8 +293,11 @@
     });
     document.addEventListener('backroom:lang', function () { Object.keys(GRP).forEach(function (k) { var m = GRP[k].word.material; if (m.map) m.map.dispose(); m.map = wordTex(tr(GRP_NAME[k])); m.needsUpdate = true; }); });
     var PD = {};
+    // the picture painted on each pad, so you can tell them apart from across the camp: 👷 is somebody to hire
+    var PICT = { trees: '🌲', pack: '🎒', axe: '🪓', boots: '🥾', till: '🔔', sign: '👋', price: '💲', ads: '📣', crew: '💪', bags: '📦', coffee: '☕', jack: '👷', carry: '👷', cashier: '👷', op: '👷', boss: '👷', fork: '👷',
+      'spd saw': '🪚', 'spd shop': '🔨', build: '🔨', nursery: '🌱', kiln: '♨️', carve: '🪑', lodge: '🏠', forest: '🌳', hills: '🍁', redwoods: '🌲', frost: '❄️', ember: '🔥', cherry: '🌸', golden: '🌟', star: '⭐' };
     D.PADS.forEach(function (p) {
-      var g = M.padMesh(D.PADR); g.position.set(p.x, 0, p.z); g.visible = false; scene.add(g);
+      var g = M.padMesh(D.PADR, PICT[p.kind + ' ' + p.st] || PICT[p.kind] || PICT[p.area || p.id]); g.position.set(p.x, 0, p.z); g.visible = false; scene.add(g);
       PD[p.id] = { g: g, vis: false, pop: 0, fill: 0, punch: 0, out: 0 };
     });
 
@@ -292,7 +311,7 @@
       fork: { shirt: '#ffd23f', stripe: '#d9a90a', pants: '#2b2d42', hat: '#3f8cff', hatKind: 'cap', beard: '#5a3a1e', skin: '#d79a6b', axe: false },
       boss: { shirt: '#ffffff', plaid: false, pants: '#3c4b6b', hat: '#e8453c', hatKind: 'hard', beard: '#8a8a8a', skin: '#efb88a', axe: false, clip: true }
     };
-    var player = M.person(LOOK.player); scene.add(player); // same size as helpers and customers
+    var player = ghost(M.person(LOOK.player)); scene.add(player); // same size as helpers and customers
     var people = [];   // helpers, by index in core.H
     // someone leaves for good: off the scene, and their shape goes to the next one built like them (folk.js)
     function gone(m, driver) { scene.remove(m); M.refold(m); if (driver) M.refold(driver); }
@@ -313,14 +332,14 @@
     var petG = null, petP = { x: 0, z: 0, yaw: 0, far: 0 };
     function setLooks(w) {
       w = w || {};
-      scene.remove(player); M.refold(player); player = M.person(w.worker || LOOK.player); scene.add(player); W.player = player; setGold(gold);
+      scene.remove(player); M.refold(player); player = ghost(M.person(w.worker || LOOK.player)); scene.add(player); W.player = player; setGold(gold);
       if (petG) { scene.remove(petG); M.drop(petG); petG = null; }
       if (w.pet) { petG = M.pet(w.pet); petP.x = pv.x - 1.1; petP.z = pv.z + 0.7; petP.yaw = 0; scene.add(petG); }
       if (theme !== (w.theme || null)) {
         theme = w.theme || null;
         for (var k in ST) { var old = ST[k].g; ST[k].g = stationG(k); ST[k].g.visible = old.visible; scene.remove(old); M.drop(old); }
-        scene.remove(market); M.drop(market); market = M.market(D.MARKET, theme); scene.add(market);
-        scene.remove(counterG); M.drop(counterG); counterG = M.counter(theme); placeCounter();
+        scene.remove(market); M.drop(market); market = tall(M.market(D.MARKET, theme)); scene.add(market);
+        scene.remove(counterG); M.drop(counterG); counterG = tall(M.counter(theme)); placeCounter();
       }
     }
     // it trots after you, a step behind and to the side, and sits down when you stop
@@ -579,7 +598,7 @@
     };
     var truckBounce = 0, regBump = 0, payT = 0;
     // ---------------------------------------------------------------- the counter and its customers
-    var counterG = M.counter();
+    var counterG = tall(M.counter());
     function placeCounter() { counterG.position.set(D.SHOP.counter[0], 0, D.SHOP.counter[1]); scene.add(counterG); }
     placeCounter();
     var stockP = M.pallet(1.35, 1.6, 0.12); stockP.position.set(D.SHOP.stockAt[0], 0, D.SHOP.stockAt[1]); scene.add(stockP);   // what carriers bring waits here
@@ -918,7 +937,7 @@
       camera.lookAt(lookX, 0, lookZ);
       // the sun's shadow box follows you
       sun.position.set(lookX + 14, 30, lookZ + 10); sun.target.position.set(lookX, 0, lookZ); sun.target.updateMatrixWorld();
-      streamTex.offset.x += dt * 0.05;
+      streamTex.offset.x += dt * 0.015;
     };
     var bills = [];
     function billsPool(i) { if (!bills[i]) { bills[i] = M.bills(); scene.add(bills[i]); } return bills[i]; }
