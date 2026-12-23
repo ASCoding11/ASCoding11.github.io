@@ -45,7 +45,7 @@ def weights(p):
     q = tr.query(p)[1]; W = np.zeros((len(p), len(J)))
     for j, d in parts: W[:, j] = np.maximum(W[:, j], np.exp(np.clip(d[q], -3, .4) * 11))
     W[p[:, 1] < 5.6, ix['head']:ix['jaw'] + 1] = 0; W[:, 13:19] *= (p[:, 1] < 3.35)[:, None]
-    lo = np.clip((4.3 - p[:, 1]) / .5, 0, 1); inn = np.where(p[:, 0] > 0, 1.72, 1.45); arm = np.abs(p[:, 0]) > inn; W[:, 5:13] *= (1 - lo * ~arm)[:, None]; W[:, :3] *= (1 - lo * arm)[:, None]; W[:, 13:19] *= (~arm)[:, None]; W += 1e-9
+    lo = np.clip((4.3 - p[:, 1]) / .5, 0, 1); inn = np.where(p[:, 0] > 0, 1.72, 1.45); arm = (np.abs(p[:, 0]) > inn) & ((p[:, 1] > 1.95) | (np.abs(p[:, 0]) > 1.9)); W[:, 5:13] *= (1 - lo * ~arm)[:, None]; W[:, :3] *= (1 - lo * arm)[:, None]; W[:, 13:19] *= (~(arm & (p[:, 1] < 4.6)))[:, None]; W[W.sum(1) < 1e-6] = 1e-3
     for a, b in ((13, 16), (14, 17), (15, 18)): W[p[:, 0] < 0, a] *= .02; W[p[:, 0] > 0, b] *= .02
     return W / W.sum(1, keepdims=True)
 def four(W): o = np.argsort(-W, 1)[:, :4]; w = np.take_along_axis(W, o, 1); return o, w / w.sum(1, keepdims=True)
@@ -83,7 +83,7 @@ for (cx, cy, cz, k, sp) in ((1.95, 6.2, -.25, 16, .34), (-.55, 5.9, -.55, 11, .3
 for s, L in ((1, 'L'), (-1, 'R')):
     c0 = at['eye' + L] + V(0, 0, .02); m = lump(.138 if s > 0 else .124, 4 + s, STONE, tone(.30, 1.05, 1, .95), (1, .92, .8), 2).at(*c0); m.w[:] = 1; bits.append(m); W = np.zeros((len(m.v), len(J))); W[:, ix['eye' + L]] = 1; bw.append(W)
     g = lathe([(0, .03), (.022, .022), (.030, 0)], 8, STONE, tone(3.2)).rot(rotX(math.pi / 2)).at(*(c0 + V(.035, .04, .085 if s > 0 else .075))); g.w[:] = 1; bits.append(g); W = np.zeros((len(g.v), len(J))); W[:, ix['eye' + L]] = 1; bw.append(W)
-M_ = join(bits); W = np.vstack(bw); jn, wt = four(W); R_ = Raw('clay'); fl = np.array([[-9, 0, -9], [9, 0, -9], [9, 0, 9], [-9, 0, 9]], float); occ = Rays(np.vstack([v, fl]), np.vstack([t, np.array([[0, 2, 1], [0, 3, 2]]) + len(v)])); ao = openness(occ, M_.v + M_.n * .02, M_.n, 56, 2.2, .03); R_.world('body', M_, .22 + .78 * np.clip(ao * 1.2, 0, 1), jn, wt)
+M_ = join(bits); W = np.vstack(bw); A_ = W[:, 5:13].sum(1); e_ = np.ptp(A_[M_.t], axis=1); L_ = W[:, 13:19].sum(1); e2 = np.ptp(np.column_stack([W[:, [14, 15, 17, 18]].sum(1)])[M_.t][:, :, 0], axis=1); q_ = e_ > .6; print('torn', q_.sum(), M_.v[M_.t[q_][:, 0]][:12].round(2).tolist(), M_.l[M_.t[q_][:, 0]][:40].tolist()); jn, wt = four(W); R_ = Raw('clay'); fl = np.array([[-9, 0, -9], [9, 0, -9], [9, 0, 9], [-9, 0, 9]], float); occ = Rays(np.vstack([v, fl]), np.vstack([t, np.array([[0, 2, 1], [0, 3, 2]]) + len(v)])); ao = openness(occ, M_.v + M_.n * .02, M_.n, 56, 2.2, .03); R_.world('body', M_, .22 + .78 * np.clip(ao * 1.2, 0, 1), jn, wt)
 # ---- the shells round the shins (round the knee joint), the plate over the chest (round the heart), all of the same clay
 def clod(shape, lo, hi, k, o, seed, cell=.05, sh=1.):
     f = Field(lo, hi, cell); shape(f); c = np.random.default_rng(seed).random((160, 3)) * (np.array(hi) - lo) + lo; d = cKDTree(c).query(f.P, k=2)[0]; f.D += .09 * np.clip((d[:, 1] - d[:, 0]) / .2, 0, 1) - .06 + .04 * fbm3(f.P * 2.2, seed); g = np.random.default_rng(seed); a, b, t_ = f.skin()
@@ -113,5 +113,5 @@ more = [tube(smooth([(-1.35, .55 + s, .2), (-1.0, .62 + s, .50), (0, .75 + s, .5
 sm = join([sm] + more); R_.world('shield', sm, .3 + .7 * np.clip(openness(Rays(sm.v, sm.t), sm.v, sm.n, 40, .8, .02) * 1.15, 0, 1))
 # ---- clods and shards, thrown when something breaks
 def lumpy(F): F.add(egg(F.P, (0, 0, 0), (.40, .34, .36)))
-m, a, t_ = clod(lumpy, V(-.6, -.55, -.55), V(.6, .55, .55), 260, V(0, 0, 0), 31); put('clod', m, a, t_, (0, 0, 0)); s_ = lump(.42, 9, ROCK, tone(1.1), (1, .30, .8), 1); R_.world('shard', s_, np.ones(len(s_.v)))
+m, a, t_ = clod(lumpy, V(-.6, -.55, -.55), V(.6, .55, .55), 260, V(0, 0, 0), 31); put('clod', m, a, t_, (0, 0, 0)); s_ = wrapuv(prism([(-.42, -.20), (-.10, -.36), (.34, -.24), (.46, .10), (.12, .34), (-.30, .22)], -.09, .09, ROCK, tone(1.1), smoothA=20)); R_.world('shard', s_, np.ones(len(s_.v)))
 R_.man['joints'] = [dict(n=n, p=p, t=list(q)) for n, p, q in J]; R_.man['extra'] = dict(heart=list(HC)); R_.write(RAW)

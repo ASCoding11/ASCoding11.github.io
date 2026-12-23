@@ -14,8 +14,8 @@
   var T = THREE, M = TW.M, G = TW.G, W = TW.W, F = TW.FX, C = TW.Combat, V3 = T.Vector3, E = TW.Foes = { list: [] };
   // w: in the hand · turn: rad/s · tell: how long the weapon hangs in the air (s) · swing: how fast it falls · hurl: what it throws · mass: what it takes to move them
   var KINDS = E.KINDS = {
-    draug:  { hp: 62,  w: 'club',      walk: .9,  run: 3.0, turn: 5, dmg: 11, mass: 1.1, tell: .34, swing: .95, quick: .82, moves: ['chop', 'swing'], wet: true },
-    draugb: { hp: 48,  w: 'bonespear', walk: 1.0, run: 3.4, turn: 6, dmg: 9,  mass: 1.0, tell: .30, swing: 1,   quick: .9,  moves: ['swing'], hurl: { prop: 'bonespear', kind: 'spear', speed: 25, dmg: 12, range: 17 }, wet: true },
+    draug:  { hp: 62,  w: 'club',      walk: .9,  run: 3.0, turn: 5, dmg: 9, mass: 1.1, tell: .40, swing: .95, quick: .82, moves: ['chop', 'swing'], wet: true },
+    draugb: { hp: 48,  w: 'bonespear', walk: 1.0, run: 3.4, turn: 6, dmg: 9,  mass: 1.0, tell: .30, swing: 1,   quick: .9,  moves: ['swing'], hurl: { prop: 'bonespear', kind: 'spear', speed: 22, dmg: 9, range: 17 }, wet: true },
     jotun:  { hp: 330, w: 'maul',      walk: 1.6, run: 4.0, turn: 3.6, dmg: 18, mass: 3.0, tell: .62, swing: .78, quick: .8, moves: ['chop', 'bigSwing', 'chop'], quake: 3.4, stout: true },
     jotunb: { hp: 210, w: 'greataxe',  walk: 1.6, run: 4.6, turn: 4.4, dmg: 14, mass: 2.4, tell: .50, swing: .85, quick: .85, moves: ['bigSwing', 'swing'], hurl: { prop: 'ice0', kind: 'ice', speed: 19, dmg: 12, range: 24, size: 1.5, r: .3 }, stout: true },
     thrym:  { hp: 1500, w: null, walk: 1.7, run: 4.4, turn: 3.4, dmg: 22, mass: 5, tell: .6, swing: .75, quick: .78, moves: ['chop', 'bigSwing'], quake: 4.4, stout: true },

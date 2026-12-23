@@ -27,8 +27,8 @@
 
   TW.on('drawn', function () { if (K.lv && K.lv.steps && K.lv.steps.length) TW.Mat.steps(K.lv.steps, TW.R.camera.position); });
   // ------------------------------------------------------------------ fire
-  K.fire = function (x, y, z, size, o) { var f = Object.assign({ x: x, y: y, z: z, size: size, on: true, t: Math.random() * 9, e: 0, s: Math.random() * 99 }, o); f.p = new V3(x, y + .3 * size, z); if (!f.baked) f.hold = F.hold({ pos: f.p, k: 7 * size, col: f.blue ? [.4, .7, 1] : [1, .55, .22], r: 8 + 5 * size }); K.fires.push(f); return f; };
-  K.douse = function (f, on) { f.on = !!on; if (f.hold) f.hold.k = on ? 7 * f.size : 0; if (!on) F.puff(f.x, f.y, f.z, 8, { s0: .3 * f.size, s1: 2 * f.size, speed: 1.2, a: .5, grav: -1.5 }); };
+  K.fire = function (x, y, z, size, o) { var f = Object.assign({ x: x, y: y, z: z, size: size, on: true, t: Math.random() * 9, e: 0, s: Math.random() * 99 }, o); f.p = new V3(x, y + .3 * size, z); if (!f.baked) f.hold = F.hold({ pos: f.p, k: 3.4 * size, col: f.blue ? [.4, .7, 1] : [1, .55, .22], r: 8 + 5 * size }); K.fires.push(f); return f; };
+  K.douse = function (f, on) { f.on = !!on; if (f.hold) f.hold.k = on ? 3.4 * f.size : 0; if (!on) F.puff(f.x, f.y, f.z, 8, { s0: .3 * f.size, s1: 2 * f.size, speed: 1.2, a: .5, grav: -1.5 }); };
   var a = new V3(), b = new V3();
   TW.on('ribbons', function (dt) {
     var c = TW.R.camera.position, i, j; dt = dt || .016; if (!G.running) return; for (i = 0; i < K.fires.length; i++) {

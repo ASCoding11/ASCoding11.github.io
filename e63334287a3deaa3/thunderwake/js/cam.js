@@ -11,7 +11,7 @@
   var MODE = C.MODE = {
     hero:  { side: .62, up: .42, back: 3.7, fov: 58, h: 1.50 }, fight: { side: .70, up: .62, back: 4.5, fov: 62, h: 1.46 }, run: { side: .45, up: .46, back: 4.4, fov: 66, h: 1.42 },
     aim:   { side: .82, up: .26, back: 2.3, fov: 47, h: 1.56 }, whirl: { side: .3, up: 1.0, back: 5.2, fov: 66, h: 1.4 }, slam: { side: .3, up: 1.1, back: 5.8, fov: 72, h: 1.1 }, bolt: { side: .9, up: .1, back: 4.6, fov: 64, h: 1.5 },
-    indoor: { side: .55, up: .26, back: 2.9, fov: 60, h: 1.52 }, sneak: { side: .52, up: .25, back: 2.6, fov: 56, h: 1.25 }, table: { side: 1.1, up: .5, back: 2.6, fov: 48, h: 1.25 }, row: { side: .0, up: 1.5, back: 5.2, fov: 58, h: 1.1 }, carry: { side: .9, up: 1.3, back: 6.6, fov: 58, h: 1.7 }, haul: { side: 1.3, up: .5, back: 3.6, fov: 60, h: 1.5 },
+    indoor: { side: .55, up: .26, back: 2.9, fov: 60, h: 1.52 }, sneak: { side: .52, up: .25, back: 2.6, fov: 56, h: 1.25 }, table: { side: 1.1, up: .5, back: 2.6, fov: 48, h: 1.25 }, row: { side: .0, up: 1.5, back: 5.2, fov: 58, h: 1.1 }, carry: { side: 1.0, up: .0, back: 7.2, fov: 62, h: 1.5 }, haul: { side: 1.3, up: .5, back: 3.6, fov: 60, h: 1.5 },
     car:   { side: 0, up: 1.7, back: 7.2, fov: 66, h: 1.7 }, carFast: { side: 0, up: 1.55, back: 7.8, fov: 80, h: 1.6 }, last: { side: 1.1, up: .3, back: 3.4, fov: 46, h: 1.35 }
   };
   C.mode = 'hero'; var cur = Object.assign({}, MODE.hero), lag = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, z: { x: 0, v: 0 } }, kp = { x: 0, v: 0 }, ky = { x: 0, v: 0 }, kf = { x: 0, v: 0 }, kz = { x: 0, v: 0 }, roll = 0, noiseT = 0, dNow = 4, eul = new T.Euler(0, 0, 0, 'YXZ'), hold = 0;

@@ -47,7 +47,7 @@
     P.earn = function (ch, dmg) { if (P.hammer) { var b4 = Math.floor(P.hammer.n); P.hammer.n = Math.min(TH.charges, P.hammer.n + ch); if (Math.floor(P.hammer.n) > b4) { TW.emit('charge', P.hammer.n); A('charged'); } } if (dmg && P.beltT <= 0 && P.can.belt) { var f = P.belt; P.belt = Math.min(1, P.belt + dmg * TB.fill); if (P.belt >= 1 && f < 1) { TW.emit('beltFull'); A('beltFull'); } } };
     function power() { return P.beltT > 0 ? TB.k : 1; }
 
-    P.place = function (x, y, z, yaw) { P.pos.set(x, y == null ? W.ground(x, z, 1e3, 0).y : y, z); P.pp.copy(P.pos); P.vel.set(0, 0, 0); P.v.set(0, 0, 0); P.yaw = bodyYaw = yaw || 0; actor.root.position.copy(P.pos); actor.root.rotation.y = bodyYaw; actor._fresh = 3; P.cpos.copy(P.pos).setY(P.pos.y + 1); S.fall = 0; S.air = false; S.blow = null; S.slam = S.bolt = S.stun = S.dodge = S.whirl = S.wind = S.draw = 0; };
+    P.place = function (x, y, z, yaw) { P.pos.set(x, y == null ? W.ground(x, z, W.terrainH(x, z) + 1.3, 0).y : y, z); P.pp.copy(P.pos); P.vel.set(0, 0, 0); P.v.set(0, 0, 0); P.yaw = bodyYaw = yaw || 0; actor.root.position.copy(P.pos); actor.root.rotation.y = bodyYaw; actor._fresh = 3; P.cpos.copy(P.pos).setY(P.pos.y + 1); S.fall = 0; S.air = false; S.blow = null; S.slam = S.bolt = S.stun = S.dodge = S.whirl = S.wind = S.draw = 0; };
 
     // ---------------------------------------------------------------- who is in front
     var tg = { d: 0, p: null, c: null }; function target(f) { tg.p = null; tg.c = f.c; if (!f.near) { tg.d = Math.hypot(f.c.x - P.cpos.x, f.c.z - P.cpos.z) - f.r; return tg; } tg.d = 1e9; if (f.parts) for (var k in f.parts) { var q = f.parts[k]; if (!q.alive || q.ghost || !q.weak) continue; var e = f.near(P.cpos, q); if (e < tg.d) { tg.d = e; tg.p = q; tg.c = q.c; } } if (!tg.p) tg.d = f.near(P.cpos); return tg; }
@@ -87,7 +87,8 @@
       var b4x = P.pos.x, b4z = P.pos.z; if (Math.abs(P.vel.x) + Math.abs(P.vel.z) > .001) W.move(P.pos, P.vel.x * dt, P.vel.z * dt, P.radius, 1.8); if (P.fence) P.fence(P);
       var g = W.ground(P.pos.x, P.pos.z, P.pos.y, .5); if (S.air || P.pos.y > g.y + .6) { if (!S.air) { S.air = true; S.fall = 0; S.y0 = P.pos.y; } S.fall -= TW.TUNING.gravity * dt; var rise = S.fall * dt; if (rise > 0) { var hd = W.ray(P.pos.x, P.pos.y + 1.7, P.pos.z, 0, 1, 0, rise + .15); if (hd) { S.fall = 0; rise = 0; } } P.pos.y += rise; S.y0 = Math.max(S.y0, P.pos.y); if (P.pos.y <= g.y) { P.pos.y = g.y; S.air = false; land(-S.fall, S.y0 - g.y); S.fall = 0; } } else P.pos.y = P.pos.y < g.y ? M.damp(P.pos.y, g.y, 18, dt) : Math.max(g.y, P.pos.y - 6 * dt); P.height = P.pos.y - g.y; P.floor = g.mat;
       P.v.copy(P.pos).sub(P.pp).divideScalar(dt); P.spd = Math.hypot(P.v.x, P.v.z); P.cpos.set(P.pos.x, P.pos.y + 1, P.pos.z);
-      if (P.hammer) P.hammer.step(dt); if (P.axe) P.axe.step(dt);
+      if (P.hammer) P.hammer.step(dt); if (P.axe) { var ax = P.axe; ax.step(dt); // it lies where it fell, and is picked up by walking over it; one lost in the sea comes in with the next wave
+        if (P.armName === 'axe' && !P.frozen && !G.cine && ax.t > .5 && (ax.st === 'stuck' && Math.hypot(ax.p.x - P.pos.x, ax.p.z - P.pos.z) < 1.5 && Math.abs(ax.p.y - P.pos.y) < 2.6 || ax.st === 'sunk' && ax.t > 4)) { if (ax.st === 'sunk') F.splash(P.pos.x, P.pos.y, P.pos.z, .5); ax.own(P); S.rec = .1; act.caught.w = .6; A('pull', { vol: .6 }); TW.emit('axeBack'); } }
       if (P.beltT > 0 && P.spd > 5) reach(.6, 1, function (f) { if (f._bump && G.time - f._bump < .8 || !f.throwBy) return; f._bump = G.time; v2.subVectors(f.c, P.cpos).setY(.5).normalize(); C.hit(f, 20, { kind: 'slam', from: P.cpos.clone(), dir: v2.clone(), at: f.c.clone(), force: 12 }); Cam.shake(.2); });
     };
 

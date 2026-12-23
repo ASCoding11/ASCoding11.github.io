@@ -32,14 +32,14 @@
   // ------------------------------------------------------------------ the net
   var netG = null, netM = null, nets = [];
   function netMesh() {
-    if (!netG) { var n = 12, r = 6, p = [], ix = []; for (var i = 0; i <= r; i++) for (var a = 0; a < n; a++) p.push(Math.cos(a / n * 6.2832) * i / r, 0, Math.sin(a / n * 6.2832) * i / r); for (i = 0; i < r; i++) for (a = 0; a < n; a++) { var q = i * n + a, s = i * n + (a + 1) % n; ix.push(q, q + n, q, s); } for (a = 0; a < n; a++) ix.push(r * n + a, r * n + (a + 1) % n); netG = new T.BufferGeometry(); netG.setAttribute('position', new T.BufferAttribute(new Float32Array(p), 3)); netG.setIndex(ix); netG.userData.keep = true; netM = new T.LineBasicMaterial({ color: TW.col('#c8b58c'), transparent: true, opacity: .9 }); netM.userData.keep = true; }
+    if (!netG) { var n = 24, r = 11, p = [], ix = []; for (var i = 0; i <= r; i++) for (var a = 0; a < n; a++) p.push(Math.cos(a / n * 6.2832) * i / r, 0, Math.sin(a / n * 6.2832) * i / r); for (i = 0; i < r; i++) for (a = 0; a < n; a++) { var q = i * n + a, s = i * n + (a + 1) % n; ix.push(q, q + n, q, s); } for (a = 0; a < n; a++) ix.push(r * n + a, r * n + (a + 1) % n); netG = new T.BufferGeometry(); netG.setAttribute('position', new T.BufferAttribute(new Float32Array(p), 3)); netG.setIndex(ix); netG.userData.keep = true; netM = new T.LineBasicMaterial({ color: TW.col('#c8b58c'), transparent: true, opacity: .72 }); netM.userData.keep = true; }
     var m = new T.LineSegments(netG.clone(), netM); m.frustumCulled = false; return m;
   }
   K.castNet = function (from, dir, o) {
     o = Object.assign({ R: 2.6, speed: 14, hold: 5.5 }, o); var m = netMesh(), b = m.geometry.attributes.position, rest = b.array.slice(), n = { m: m, t: 0, p: from.clone(), v: dir.clone().multiplyScalar(o.speed), down: false, got: [] }; n.v.y += 4.4; TW.R.scene.add(m); nets.push(n); A('whooshB', from, { rate: .8 });
     n.step = function (dt) {
       n.t += dt; if (!n.down) { n.v.y -= 15 * dt; n.p.addScaledVector(n.v, dt); var g = W.floor(n.p.x, n.p.y + .5, n.p.z, {}).y; if (n.p.y < g + .25) { n.p.y = g + .05; n.down = true; n.dt = 0; land(); } } else n.dt += dt;
-      var k = M.smooth(M.sat(n.t / .5)) * o.R, i, x, z, r, y; for (i = 0; i < b.count; i++) { x = rest[i * 3]; z = rest[i * 3 + 2]; r = Math.hypot(x, z); x = n.p.x + x * k; z = n.p.z + z * k; y = n.down ? 0 : n.p.y - r * r * (.35 + .25 * Math.sin(n.t * 9 + i)) + .2 * Math.sin(i * 2.3 + n.t * 7); if (n.down) { y = W.terrainH(x, z); y = Math.max(y, n.p.y - .4) + .06; for (var q = 0; q < n.got.length; q++) { var f = n.got[q], e = Math.hypot(f.pos.x - x, f.pos.z - z); if (e < 1.1) y = Math.max(y, f.pos.y + 1.5 * (1 - e * e / 1.21) * Math.max(.45, 1)); } } b.setXYZ(i, x, y, z); } b.needsUpdate = true;
+      var k = M.smooth(M.sat(n.t / .5)) * o.R, i, x, z, r, y; for (i = 0; i < b.count; i++) { x = rest[i * 3]; z = rest[i * 3 + 2]; r = Math.hypot(x, z); x = n.p.x + x * k; z = n.p.z + z * k; var an = Math.atan2(rest[i * 3 + 2], rest[i * 3]); y = n.down ? 0 : n.p.y - r * r * (.45 + .22 * Math.sin(n.t * 9 + an * 3)) + .1 * Math.sin(an * 5 + n.t * 7) * r; if (n.down) { y = W.terrainH(x, z); y = Math.max(y, n.p.y - .4) + .06; for (var q = 0; q < n.got.length; q++) { var f = n.got[q], e = Math.hypot(f.pos.x - x, f.pos.z - z); if (e < 1.1) y = Math.max(y, f.pos.y + 1.5 * (1 - e * e / 1.21) * Math.max(.45, 1)); } } b.setXYZ(i, x, y, z); } b.needsUpdate = true;
       if (n.down && n.dt > (n.got.length ? o.hold : 1.4)) { n.dead = true; }
     };
     function land() { A('ropeNet', n.p); F.puff(n.p.x, n.p.y, n.p.z, 4, { s0: .3, s1: 1.4, a: .3 }); G.foes.forEach(function (f) { if (!f.alive || f.ghost || f.big > 1.3 || n.got.length > 2) return; if (Math.hypot(f.pos.x - n.p.x, f.pos.z - n.p.z) < o.R && Math.abs(f.pos.y - n.p.y) < 1.8) { n.got.push(f); f.stag = o.hold; f.netT = o.hold; f.att = null; f.stop(); K.pose(f, 'kneel', .8, 7); f.spd = 0; } }); if (o.on) o.on(n.got, n.p); TW.emit('netted', n.got.length, n.p); }
@@ -50,9 +50,9 @@
   // ------------------------------------------------------------------ something heavy
   K.carry = function (o) {
     o = Object.assign({ y: 1.95, slow: 1.35, breath: 9 }, o); var c = { up: false, k: 0, b: 1, at: new V3(), yaw: 0, stops: 0, o: o, done: false }; carry = c;
-    c.lift = function () { var P = G.player; c.up = true; P.slow = o.slow; P.pose = 'lift'; P.poseUpper = false; P.camMode = 'carry'; P.can.jump = P.can.dodge = P.can.run = false; A('haul', P.pos); if (o.onUp) o.onUp(); };
-    c.set = function (drop) { var P = G.player; c.up = false; c.stops++; P.slow = drop ? 1 : 2.2; P.pose = null; A(drop ? 'woodCrash' : 'thud', c.at); if (drop) { TW.Cam.shake(.25); F.puff(c.at.x, W.terrainH(c.at.x, c.at.z), c.at.z, 8, { s1: 1.6 }); } if (o.onDown) o.onDown(drop); };
-    c.end = function () { var P = G.player; c.up = false; c.done = true; carry = null; P.slow = 0; P.pose = null; P.camMode = null; P.can.jump = P.can.dodge = P.can.run = true; TW.Hud.gauge(null); };
+    c.lift = function () { var P = G.player; c.up = true; P.slow = o.slow; P.pose = 'lift'; P.poseUpper = false; P.camMode = 'carry'; P.can.jump = P.can.dodge = P.can.run = false; TW.Cam.lid = function () { return P.pos.y + 1.55; }; A('haul', P.pos); if (o.onUp) o.onUp(); };
+    c.set = function (drop) { var P = G.player; c.up = false; c.stops++; TW.Cam.lid = null; P.slow = drop ? 1 : 2.2; P.pose = null; A(drop ? 'woodCrash' : 'thud', c.at); if (drop) { TW.Cam.shake(.25); F.puff(c.at.x, W.terrainH(c.at.x, c.at.z), c.at.z, 8, { s1: 1.6 }); } if (o.onDown) o.onDown(drop); };
+    c.end = function () { var P = G.player; c.up = false; c.done = true; carry = null; TW.Cam.lid = null; P.slow = 0; P.pose = null; P.camMode = null; P.can.jump = P.can.dodge = P.can.run = true; TW.Hud.gauge(null); };
     c.step = function (dt) {
       var P = G.player; if (c.up) { c.b -= dt / o.breath * (P.spd > .3 ? 1 : .55); if (c.b <= 0) { c.b = .12; c.set(true); } } else c.b = Math.min(1, c.b + dt / 2.6); TW.Hud.gauge({ label: 'Breath', k: c.b, warn: .3 }); c.k = M.approach(c.k, c.up ? 1 : 0, dt / (c.up ? .7 : .4), 1);
       if (c.up) { c.at.x = M.damp(c.at.x, P.pos.x - Math.sin(P.yaw) * o.back, 9, dt); c.at.z = M.damp(c.at.z, P.pos.z - Math.cos(P.yaw) * o.back, 9, dt); c.yaw = M.dampAngle(c.yaw, P.yaw, 5, dt); }
@@ -63,8 +63,9 @@
     return c;
   }; var carry = null;
 
-  K.jobs = function (dt) { if (L) L.step(dt); if (carry) carry.step(dt); for (var i = nets.length - 1; i >= 0; i--) { nets[i].step(dt); if (nets[i].dead) { var m = nets[i].m; if (m.parent) m.parent.remove(m); m.geometry.dispose(); nets.splice(i, 1); } } };
-  var r0 = K.reset; K.reset = function () { r0(); if (L) L.stop(); L = carry = null; nets.forEach(function (n) { if (n.m.parent) n.m.parent.remove(n.m); }); nets.length = 0; };
+  var steps = []; K.onStep = function (f) { steps.push(f); };   // f(dt) every step until the level is left
+  K.jobs = function (dt) { for (var q = 0; q < steps.length; q++) steps[q](dt); if (L) L.step(dt); if (carry) carry.step(dt); for (var i = nets.length - 1; i >= 0; i--) { nets[i].step(dt); if (nets[i].dead) { var m = nets[i].m; if (m.parent) m.parent.remove(m); m.geometry.dispose(); nets.splice(i, 1); } } };
+  var r0 = K.reset; K.reset = function () { r0(); steps.length = 0; if (L) L.stop(); L = carry = null; nets.forEach(function (n) { if (n.m.parent) n.m.parent.remove(n.m); }); nets.length = 0; };
 
   // ------------------------------------------------------------------ a boat with people in it, on the real waves
   K.float = function (g, o) { // g: the group · o: { x, z, yaw, sink }. Call step(dt); seat(i) gives a place in it
