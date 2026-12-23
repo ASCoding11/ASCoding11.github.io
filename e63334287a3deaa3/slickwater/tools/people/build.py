@@ -99,6 +99,7 @@ def build(kind, spec, root, outdir):
         c = full['head']; hh, wh = c.shape[:2]; uv = me['UV'][kb].reshape(-1, 2); X = np.c_[uv[:, 0] % 1.0001 * wh, (1 - uv[:, 1] % 1.0001) * hh, np.zeros(len(uv))]; ib, _, _ = mh.raster(X, np.arange(len(uv)).reshape(-1, 3), wh, hh); m = ndimage.gaussian_filter(ndimage.maximum_filter((ib >= 0).astype(float), 9), 4)[..., None]; c[..., :3] = c[..., :3] * (1 - m) + S.srgb((goal * np.exp(ndimage.gaussian_filter(np.random.default_rng(2).normal(0, .12, (hh, wh)), 1.2))[..., None])) * m
     # where a shirt ends under its collar the old hair hid a gap: from that edge a strip goes up behind the collar, in the shirt's own colour
     def tuck(t, au_):
+        if not spec.get('slim'): return []
         w_ = np.unique(np.round(V, 4), axis=0, return_inverse=True)[1].reshape(-1)[vt[t]]; ed = set(); [ed.add((int(f[a_]), int(f[(a_ + 1) % 3]))) for f in w_ for a_ in range(3)]; Y = V[vt[t]].reshape(-1, 3); Y = Y[(np.abs(Y[:, 0]) < .1) & (Y[:, 2] < nk[2] + .01) & (Y[:, 1] > nk[1] - .10)]; out = []; ax_ = nk[2] + .01
         def up(x):
             q_ = Y[(np.abs(Y[:, 0] - x[0]) < .022) & (Y[:, 1] > x[1] + .004) & (Y[:, 1] < x[1] + .055)]
