@@ -500,8 +500,8 @@
       x = on && rules.shuts ? clock(Math.max(0, Math.ceil(rules.shuts - job.time))) : ''; if (shutsIn.__x !== x) { shutsIn.__x = x; shutsIn.hidden = !x; shutsIn.textContent = x ? L.t('Shuts') + ' ' + x : ''; shutsIn.classList.toggle('soon', rules.shuts - job.time < 60); if (x === '1:00') toast('The museum shuts in one minute.', true); }
       if (toastFor > 0 && (toastFor -= dt) <= 0) toastEl.classList.remove('on');
       if (thief) job.wanted.forEach(function (w, n) { var c = chips[n]; if (!c || w.step < 3 || !w.fake) return; x = Math.round(clamp(1 - w.fake.age / (w.fake.holds + RUNS * 0.1), 0, 1) * 50); if (x !== c.at) { c.at = x; c.dry.style.transform = 'scaleX(' + x / 50 + ')'; c.el.classList.toggle('runs', x === 0); } });
-      for (i = 0; i < 2; i++) {                           // the visitors with something to tell
-        g = on && !thief && !job.card && job.clues[i]; b = asks[i]; if (b.__on !== !!g) { b.__on = !!g; b.classList.toggle('on', !!g); } if (g) pin(b, g.p, 0.85);
+      for (i = 0; i < 2; i++) {                           // the visitors with something to tell; two the same way share one mark
+        g = on && !thief && !job.card && job.clues[i]; b = asks[i]; if (b.__on !== !!g) { b.__on = !!g; b.classList.toggle('on', !!g); } if (!g) continue; pin(b, g.p, 0.85); if (!i) { x = mark.x; y = mark.y; } else { z = Math.abs(mark.x - x) < 40 && Math.abs(mark.y - y) < 40; if (b.__same !== z) { b.__same = z; b.classList.toggle('same', z); } }
       }
       for (i = 0; i < guards.length; i++) {
         g = guards[i]; b = badges[i]; if (g.mode === 'chase') chase = true; if (!best || g.sus > best.sus) best = g;
