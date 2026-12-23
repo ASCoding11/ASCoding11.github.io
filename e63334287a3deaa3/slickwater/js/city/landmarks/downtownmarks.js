@@ -273,4 +273,41 @@
   // ------------------------------------------------------------------ two houses from when the river was at the back door
   tower('dickey', { b: [[3.8, 'mFedS', { fl: 1 }], [20, 'mFed']], side: 'mFed', lip: 'mFedP', lipH: 0.7, c: [[3.6, [[0, 0], [0.2, 0.1], [0.2, 0.3], [0, 0.4]], 'mFedP'], [14.4, SM, 'mFedP']], more: function (k, id) { at(k, id, 2); k.lathe(-1, -0.3, [[3.2, 0], [3.2, 14.8]], 7, 'mFed', { a0: -PI / 2, a1: PI / 2, sq: 0.45, win: 7.5 }); k.lathe(-1, -0.3, [[3.4, 14.8], [3.4, 15.4], [0, 15.6]], 7, 'mFedP', { a0: -PI / 2, a1: PI / 2, sq: 0.45 }); } });   // 1810: the bow of its garden front still looks at Trinity Place
   tower('greenwich94', { b: [[3.8, 'mFedS', { fl: 1 }], [20, 'mFed']], side: 'mFed', lip: 'mFedP', lipH: 0.6, c: [[3.6, [[0, 0], [0.2, 0.1], [0.2, 0.3], [0, 0.4]], 'mFedP'], [8.8, SM, 'mFedP']] });   // 1800
+
+  // ------------------------------------------------------------------ 120 Broadway (1915): 38 floors straight up without a step; the shadow it threw changed the city's law.
+  // Six floors fill the block, behind fluted pilasters three floors high; the H stands on top of them. In the middle of Broadway and of Nassau Street a deep arch (LP-1935)
+  T('mEqG', '#c3bbaa', { bay: 5.2, fh: 5, w: 3.7, h: 4.1, sill: 0.3, n: 2, span: 1, sp: '#8c9a86', dep: 0.6, bl: 0.2, lit: 1.6 }); T('mEq4', '#c7bfae', { bay: 5.2, fh: 4, w: 2.9, h: 1.9, sill: 1.1, n: 2 }); T('mEq5', '#c7bfae', { bay: 5.2, fh: 4, w: 3.6, h: 3, sill: 0.5, n: 2, span: 1, sp: '#8c9a86' });
+  T('mEqGs', '#c3bbaa', { bay: 7, fh: 5, w: 5.4, h: 4.1, sill: 0.3, n: 3, span: 1, sp: '#8c9a86', dep: 0.6, bl: 0.2, lit: 1.6 }); T('mEq4s', '#c7bfae', { bay: 7, fh: 4, w: 4.2, h: 1.9, sill: 1.1, n: 3 }); T('mEq5s', '#c7bfae', { bay: 7, fh: 4, w: 5.2, h: 3, sill: 0.5, n: 3, span: 1, sp: '#8c9a86' });   // (the short fronts: seven wide bays)
+  T('mEqU', '#c9bfa8', { bay: 2.6, fh: 3.9, w: 1.55, h: 2.2 }, 'brickbuff'); T('mEqT', '#cbc1ab', { bay: 5.2, fh: 3.9, w: 3.7, h: 3.1, sill: 0.4, n: 2, span: 1, sp: '#8c9a86', dep: 0.6 }, 'stucco'); F('mEqP', '#cbc3b2', {}, 'stucco'); F('mEqM', '#26392f', { rough: 0.2 }, 'stucco'); F('mEqC', '#b9b09d', { jw: 0.9, jh: 0.9 });
+  D.equitable.B = [-438, -333, 476, -141, 435, 304, -469, 160].map(function (v, i) { return D.equitable.c[i & 1] + v / 10; });
+  function eqFronts(f) { var P = L.wound(D.equitable.B); for (var i = 0; i < 4; i++) { var j = (i + 1) % 4, l = Math.hypot(P[j * 2] - P[i * 2], P[j * 2 + 1] - P[i * 2 + 1]); f(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], l, l < 60); } }
+  L.town('equitable', {
+    local: false, near: 170, high: 90,
+    shell: function (k) {
+      var l = D.equitable.l, P = L.wound(l[0][2]), B = L.wound(D.equitable.B); k.hull(B, 11, 27); k.hull(P, 27, l[0][1]);
+      eqFronts(function (x0, z0, x1, z1, w, short) {
+        var g = L.wallOf(B, (z1 - z0) / w, (x0 - x1) / w); k.at();
+        if (!short) { k.wall(x0, z0, x1, z1, 0, 15, 'mEqG', { t: 0.9 }); k.at(g.x, g.z, g.yaw); k.solid2(0, -0.4, w / 2, 0.4, 0, 11); k.at(); return; }
+        var h = w / 14, p = function (t) { return [x0 + (x1 - x0) * t, z0 + (z1 - z0) * t]; }, a = p(3 / 7), b = p(4 / 7);
+        k.wall(x0, z0, a[0], a[1], 0, 15, 'mEqGs', { t: 0.9 }); k.wall(b[0], b[1], x1, z1, 0, 15, 'mEqGs', { t: 0.9 });
+        k.at(g.x, g.z, g.yaw); k.face(-h, 0, h, 0, 0, [0, 0, h * 2, 0, h * 2, 15, 0, 15], [k.arch(h, 0, 4.6, 7.4, 12)], 'mEqP', { deep: 3, rim: false, edge: 'mEqC' });
+        k.quad([-2.5, 0, -3], [2.5, 0, -3], [2.5, 9.9, -3], [-2.5, 9.9, -3], 'mEqM'); k.quad([-2.2, 0.1, -2.95], [2.2, 0.1, -2.95], [2.2, 2.9, -2.95], [-2.2, 2.9, -2.95], 'winBig');
+        [-1, 1].forEach(function (q) { k.solid2(q * (w / 4 + 1.15), -0.4, w / 4 - 1.15, 0.4, 0, 11); k.solid2(q * 2.6, -1.6, 0.3, 1.5, 0, 11); }); k.solid2(0, -3.3, 2.3, 0.35, 0, 11); k.at();
+      });
+      var wide = function (s) { return function (i, x0, z0, x1, z1) { return Math.hypot(x1 - x0, z1 - z0) < 60 ? { s: s } : null; }; }; k.prism(B, 15, 19, 'mEq4', { fl: 1, each: wide('mEq4s') }); k.prism(B, 19, 27, 'mEq5', { fl: 2, each: wide('mEq5s') }); k.cap(B, 27, 'gravel'); k.cornice(B, 15, SM, 'mEqP'); k.cornice(B, 18.6, SM, 'mEqP'); k.cornice(B, 26, MD, 'mEqP');
+      k.prism(P, 27, 125.5, 'mEqU', { t: 0.9 }); k.prism(P, 125.5, 141.1, 'mEqT', { fl: 4 }); k.prism(P, 141.1, l[0][1], 'mEqU', { fl: 3 }); k.cap(P, l[0][1], 'gravel'); k.parapet(P, l[0][1], 1.1, 'mEqP', 0.4);
+      k.cornice(P, 30.6, SM, 'mEqP'); k.cornice(P, 124.6, SM, 'mEqP'); k.cornice(P, 141, MD, 'mEqP'); k.cornice(P, 150.2, CR, 'mEqP');
+      l.slice(1).forEach(function (q) { var R = L.wound(q[2]); k.prism(R, q[0], q[1], 'mEqU', { fl: 3 }); k.cap(R, q[1], 'gravel'); });
+    },
+    detail: function (k) {
+      eqFronts(function (x0, z0, x1, z1, w, short) {
+        var g = L.wallOf(L.wound(D.equitable.B), (z1 - z0) / w, (x0 - x1) / w), n = short ? 7 : Math.round(w / 5.2), i, q; k.at(g.x, g.z, g.yaw);
+        for (i = 0; i <= n; i++) { var x = (i / n - 0.5) * w; x = Math.max(-w / 2 + 0.7, Math.min(w / 2 - 0.7, x)); k.box(x, 0.18, 1.4, 0.36, 0, 0.9, 'mEqP', PU); k.box(x, 0.12, 1.2, 0.24, 0.9, 13.2, 'mEqP', P0); for (q = -2; q < 3; q++) k.box(x + q * 0.24, 0.28, 0.12, 0.1, 1.2, 13, 'mEqP', P0); k.box(x, 0.2, 1.35, 0.4, 13.2, 14, 'mEqP', PU); k.box(x, 0.28, 1.6, 0.56, 14, 14.8, 'mEqP', PU); k.box(x, 0.12, 1.1, 0.24, 19.7, 25.8, 'mEqP', P0); }
+        if (!short) { k.box(0, 0.3, 4.6, 0.6, 5.4, 6.4, 'mEqP', PU); [-2, 2].forEach(function (x) { k.box(x, 0.3, 0.7, 0.6, 0, 5.4, 'mEqP', P0); }); door(k, 0, 3.2, 3.4, 0.16); k.solid2(0, 0.3, 2.35, 0.3, 0, 6); return; }
+        k.box(0, 0.3, 0.8, 0.6, 8.9, 10.6, 'mEqP', PU); [-1, 1].forEach(function (q) { k.lathe(q * 2.15, 0.08, [[0, 10], [0.5, 10.05], [0.5, 11], [0, 11.05]], 10, 'mEqC', { sq: 0.2 }); k.box(q * 2.55, 0.12, 0.45, 0.24, 0, 7.4, 'mEqP', PU); k.flagpole(q * w / 14, 9, 0.6, 5, 0.9); }); k.letters('120 BROADWAY', 0, 12.1, 0.05, 0.42, 'mEqM');
+        // over the arch, before the gap of the H: four columns with a beam, and the flag
+        [-4.6, -1.6, 1.6, 4.6].forEach(function (x) { k.column(x, -1, 0.36, 27.1, 31, 'mEqP', { order: 1, n: 10 }); }); k.box(0, -1, 10.6, 1, 31, 32, 'mEqP', PU); k.flagpole(0, 32, -1, 7, 0.9);
+      });
+    }
+  });
 })();

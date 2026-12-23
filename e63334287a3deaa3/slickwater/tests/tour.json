@@ -254,5 +254,6 @@
 {"area": "downtown", "name": "St Peter's on Barclay Street", "at": [673, 1.7, 5366, 162, 14]},
 {"area": "downtown", "name": "The firehouse on Lafayette Street", "at": [996, 1.7, 4596, 56, 14]},
 {"area": "downtown", "name": "Home Life and its neighbours, from City Hall Park", "at": [873, 60, 5175, 249, 2]},
-{"area": "downtown", "name": "The Cary Building, Reade Street", "at": [634, 1.7, 5019, 153, 20]}
+{"area": "downtown", "name": "The Cary Building, Reade Street", "at": [634, 1.7, 5019, 153, 20]},
+{"area": "downtown", "name": "The Equitable's arch on Broadway", "at": [762, 1.7, 5838, 92, 20]}
 ]
