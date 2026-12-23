@@ -41,6 +41,7 @@
       city/pool
       city/shapes
       city/trees
+      city/notrees
       city/furniture
       city/subway
       city/paint
@@ -67,7 +68,8 @@
       city/parks/central
       city/parks/memorial
       city/parks/through
-      city/parks/piers`,
+      city/parks/piers
+      city/parks/eastriver`,
 
     landmarks: `
       city/landmarks
@@ -110,7 +112,9 @@
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
+      city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
+      city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
       city/landmarks/villagesmore
@@ -144,7 +148,9 @@
       ragdoll
       wear
       motion
-      crowd`,
+      crowd
+      idlers
+      dogs`,
 
     cars: `
       cars
@@ -155,6 +161,7 @@
       tops
       garage
       cans
+      transit
       es/cars`,
 
     action: `
@@ -175,6 +182,7 @@
     life: `
       traffic
       peds
+      spots
       police
       events
       es/life`,
@@ -211,6 +219,8 @@
       sets/tunnels
       sets/ships
       sets/marina
+      sets/landings
+      sets/under
       sets/wedding
       city/yards
       city/edges
@@ -243,6 +253,7 @@
       story/lines/races
       story/lines/sights
       story/lines/bounties
+      story/lines/favours
       story/kit
       story/tower
       story/m01
@@ -268,6 +279,9 @@
       story/races
       story/sights
       story/bounties
+      story/favours
+      story/street
+      story/recap
       es/story`,
 
     screens: `

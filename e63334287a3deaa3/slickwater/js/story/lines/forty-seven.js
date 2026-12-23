@@ -143,7 +143,7 @@ pike: You're not the usual man.
   > Mostrarle el formulario
 * Let Dov talk -> dovtalks
   > Dejar hablar a Dov
-pike: ... Very well. Count them. I'll just ring your office.
+pike: ... Very well. Count them. I'll just call your office.
   > ... Muy bien. Cuéntelas. Yo nada más llamo a su oficina.
 dov: Lovely! Do! It's a wonderful office!
   > ¡Qué bien! ¡Llame! ¡Es una oficina maravillosa!

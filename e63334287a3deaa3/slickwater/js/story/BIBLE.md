@@ -511,13 +511,13 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 
 **Money.** Early missions pay hundreds, the first heist $9,000, the last up to $400,000. Side work should always be worth about $400 to $800 a minute's attention late on and $100 early. Nothing in the story ever *needs* money: it buys nicer ways to do things. (The $58,000 in mission 9 comes from the mission.)
 
-*Built so far:* cab fares (twelve) and Nell's deliveries (eight), both in `js/story/errands.js`, car orders (eleven, `js/story/orders.js`: Odell writes, you get into any car of that kind, the way to him shows), Walter's boxes, and four races (`js/story/races.js`: first to a place, any way you like; Fenn does the commentary). Nell's four bounties (`js/story/bounties.js`: one runs, slowly; one flees and signals; one sells the funeral's chairs; one comes if he may sing). Holding up a shop is the Rooms part's (`js/rooms/rob.js`). Whoever you are has something to say about 41 famous places (`js/story/sights.js`). Not yet: burglaries, Marlow's favours, views, the small things in the street.
+*Built so far:* cab fares (twelve) and Nell's deliveries (eight), both in `js/story/errands.js`, car orders (eleven, `js/story/orders.js`: Odell writes, you get into any car of that kind, the way to him shows), Walter's boxes, and four races (`js/story/races.js`: first to a place, any way you like; Fenn does the commentary). Nell's four bounties (`js/story/bounties.js`: one runs, slowly; one flees and signals; one sells the funeral's chairs; one comes if he may sing). Holding up a shop is the Rooms part's (`js/rooms/rob.js`). Whoever you are has something to say about 41 famous places (`js/story/sights.js`). Marlow's three favours (`js/story/favours.js`). Not yet: burglaries, views, the small things in the street.
 
 ## 8. The city answers
 
 After each mission: one **call** (within two minutes, never while you're being chased), one **news** line on the radio and the screens in Times Square, one thing people in the street may **say**, and Nell's **bill**. Written per mission with the dialogue. The way you did it matters: loud, clever or quiet each gets its own.
 
-*Built* (`js/story/after.js`, `lines/calls.js`): the call, the paper, which knows how a heist was done, and the bill. Not yet: what people in the street say.
+*Built* (`js/story/after.js`, `lines/calls.js`): the call, the paper, which knows how a heist was done, and the bill. And what people in the street say about it (`js/story/street.js`): one line from somebody close by, when you're on foot and all is quiet.
 
 Messages arrive when quiet. Nobody rings twice about the same thing. Nobody ever rings to ask you to go bowling.
 

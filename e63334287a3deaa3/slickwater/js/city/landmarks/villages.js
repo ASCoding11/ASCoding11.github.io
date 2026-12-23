@@ -10,9 +10,14 @@
   V.cut = function () { var r = [], i; for (i = 0; i < arguments.length; i += 2) { var m = V.MID[arguments[i] + ',' + arguments[i + 1]]; if (m) r.push([m[0], m[1], 0.8]); else console.warn('villages: run build.py for ' + arguments[i] + ',' + arguments[i + 1]); } return r; };
 
   // ------------------------------------------------------------------ SoHo's iron fronts, block by block
+  // V.openShops = true (before the fronts are built): the street floors' openings are left empty for real shops; V.ironShops() lists them, each with the id of its landmark
+  // and `front`, the same for all openings of one front
+  V.openShops = false;   // (shopfront.js, hand(): the shops' glass, goods and names stand before the closed street floor, V.iron keeps its columns, doors and steps)
+  V.ironShops = function () { var R = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q, j) { q[8].forEach(function (v, i) { if (i % 2) return; V.ironBays(front(q, v, i, gi)).forEach(function (b) { b.id = 'iron' + gi; b.front = gi + '/' + j + '/' + i; b.address = q[0]; b.paint = q[7]; R.push(b); }); }); }); }); return R; };
+  function front(q, v, i, gi) { var e = V.side(q[3], v); return { a: e[0], b: e[1], H: q[4], st: q[5], g: 5, n: q[8][i + 1], t: q[6], c: q[7], d: gi + i, k: q[8][i + 1] > 5 ? 3 : 0, esc: !i && q[8][i + 1] > 2 && (q[3][0] * 3 | 0) % 3 === 0 }; }
   V.IRON.forEach(function (G, gi) {
-    var cx = G[0][1], cz = G[0][2], F = [], fronts = function (k, q, near) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), o = { a: e[0], b: e[1], H: q[4], st: q[5], g: 5, n: q[8][i + 1], t: q[6], c: q[7], d: gi + i, k: q[8][i + 1] > 5 ? 3 : 0, shop: 1 + (gi * 5 + q[3][0] * 7 + i | 0) % 24, esc: !i && q[8][i + 1] > 2 && (q[3][0] * 3 | 0) % 3 === 0 }; V.iron(k, o, near); }); };
-    L.add('iron' + gi, { local: true, x: cx, z: cz, near: 105, high: 20, cut: G.map(function (q) { return [q[1], q[2], 0.8]; }),
+    var cx = G[0][1], cz = G[0][2], fronts = function (k, q, near) { q[8].forEach(function (v, i) { if (i % 2) return; var o = front(q, v, i, gi); o.open = V.openShops; V.iron(k, o, near); }); };
+    L.add('iron' + gi, { local: true, rows: G, x: cx, z: cz, near: 105, high: 20, cut: G.map(function (q) { return [q[1], q[2], 0.8]; }),
       shell: function (k) { G.forEach(function (q) { k.at(); V.body(k, q[3], q[4], { fronts: q[8].filter(function (v, i) { return i % 2 === 0; }), top: q[9], par: 0.3 }); fronts(k, q, false); }); },
       detail: G.map(function (q) { return function (k) { fronts(k, q, true); }; }) });
   });
@@ -20,6 +25,7 @@
   // ------------------------------------------------------------------ the Haughwout Building (1857): a Venetian palace in iron, with a clock
   var HA = [902.5, 4064.3, 927.5, 4066.1, 927.1, 4071.8, 933.3, 4072.3, 932.5, 4084, 901.1, 4084.5], haw = [{ a: [902.5, 4064.3], b: [901.1, 4084.5], n: 9 }, { a: [901.1, 4084.5], b: [932.5, 4084], n: 14 }];
   haw.forEach(function (o) { o.H = 23.4; o.h = 1.9; o.st = 5; o.g = 4.7; o.t = 'v'; o.c = 'cream'; o.e = 0.5; });
+  V.GRAND = (V.GRAND || []).concat(haw);   // fronts with a building of their own whose street floors have shops too (shopfront.js puts them in)
   L.add('haughwout', { local: true, x: 916, z: 4075, near: 170, cut: V.cut(916, 4075),
     shell: function (k) { var P = L.wound(HA), f = [V.facing(P, 896, 4074), V.facing(P, 916, 4092)]; V.body(k, P, 23.4, { fronts: f, par: 0.2, top: [[924, 4075, 5, 4, 2.6, -0.07]] }); haw.forEach(function (o) { V.iron(k, o, false); }); },
     detail: [function (k) { V.iron(k, haw[0], true); V.clock(k, 10.05, 8.2, 0.78, 0.42, { rim: 'icreamP' }); }, function (k) { V.iron(k, haw[1], true); V.escape(k, 26.9, 3.6, [5, 9.1, 13.3, 17.5], { s: 'icreamP' }); }]
@@ -34,7 +40,7 @@
   function broken(k, x, y, w, h, z, s, urn) { [-1, 1].forEach(function (q) { var a = x + q * w / 2, b = x + q * w * 0.16; k.poly([[a, y, z], [b, y + h * 0.75, z], [b, y + h * 0.52, z], [a - q * 0.5, y, z]], s, { n: [0, 0, 1] }); k.quad(q > 0 ? [b, y + h * 0.75, z] : [a, y, z], q > 0 ? [a, y, z] : [b, y + h * 0.75, z], q > 0 ? [a, y, z - 0.7] : [b, y + h * 0.75, z - 0.7], q > 0 ? [b, y + h * 0.75, z - 0.7] : [a, y, z - 0.7], s, { plain: true }); }); if (urn) k.lathe(x, z - 0.3, [[0.24, y], [0.12, y + h * 0.25], [0.32, y + h * 0.6], [0.36, y + h * 0.8], [0.12, y + h], [0.14, y + h * 1.1], [0, y + h * 1.35]], 8, s); }
   V.broken = broken; V.portico = portico;
   var KG = [747.7, 3965.1, 773.8, 3966.8, 772.3, 3989.4, 746.2, 3987.7], kg = { a: [747.7, 3965.1], b: [746.2, 3987.7], H: 23.7, h: 1.6, st: 5, g: 5.2, n: 10, t: 'c', c: 'cream', e: 0.6, k: 4, q: true, cor: true }, kgY = [0.1, 5.2, 9.45, 13.7, 17.95, 22.6];
-  kg.heavy = [0, 4, 6, 10];
+  kg.heavy = [0, 4, 6, 10]; V.GRAND.push(kg);
   L.add('greene72', { local: true, x: 760, z: 3977, near: 150, cut: V.cut(760, 3977),
     shell: function (k) { V.body(k, KG, 23.7, { fronts: [V.facing(KG, 735, 3976)], par: 0.2, top: [[755.9, 3975.4, 10, 3.4, 3.7, -0.07]] }); V.iron(k, kg, false); portico(k, 9.2, 13.45, kgY, 0.95, 'icreamP', false); V.slab(k, 8.8, 13.85, 22.3, 23.7, 1.7, 'icreamP', { under: true }); broken(k, 11.33, 23.7, 5.4, 2.0, 1.6, 'icreamP', true); V.solid(k, 8.8, 9.6, 0, 1.3, 0, 5); V.solid(k, 13.1, 13.9, 0, 1.3, 0, 5); },
     detail: [function (k) { V.iron(k, kg, true); }, function (k) { V.front(k, kg.a, kg.b); portico(k, 9.2, 13.45, kgY, 0.95, 'icreamP', true, true); broken(k, 11.33, 5.25, 4.6, 1.3, 1.45, 'icreamP', true); k.lathe(11.33, 1.0, [[0.2, 24.0], [0.5, 24.5], [0.25, 25.1]], 8, 'icreamP');
@@ -43,7 +49,7 @@
 
   // ------------------------------------------------------------------ the Queen of Greene Street, 28-30 (1872): a great mansard full of dormers
   S('iblueR', { kind: 0, tex: 'tar', wall: '#474d55', jw: 0.42, jh: 0.26, rough: 0.7 });
-  var QN = [728.3, 4249.8, 757.3, 4251.8, 756.3, 4266.7, 727.3, 4264.8], qn = { a: [728.3, 4249.8], b: [727.3, 4264.8], H: 26, h: 1.5, st: 5, g: 5.4, n: 6, t: 'c', c: 'blue', e: 0.55, k: 2, cor: true, q: true }, qnY = [0.1, 5.4, 10.2, 15, 19.8, 24.8];
+  var QN = [728.3, 4249.8, 757.3, 4251.8, 756.3, 4266.7, 727.3, 4264.8], qn = { a: [728.3, 4249.8], b: [727.3, 4264.8], H: 26, h: 1.5, st: 5, g: 5.4, n: 6, t: 'c', c: 'blue', e: 0.55, k: 2, cor: true, q: true }, qnY = [0.1, 5.4, 10.2, 15, 19.8, 24.8]; V.GRAND.push(qn);
   // a dormer: w wide, its sill at y, h to the eaves, front at z (back is the slope)
   V.dormer = function (k, x, y, w, h, z, s, o) {
     o = o || {}; var d = o.d || 1.6, n = o.n || 1, P = { plain: true }; k.quad([x - w / 2, y, z], [x + w / 2, y, z], [x + w / 2, y + h, z], [x - w / 2, y + h, z], s, P); [-1, 1].forEach(function (q) { var a = [x + q * w / 2, y, z], b = [x + q * w / 2, y, z - d], c = [x + q * w / 2, y + h, z - d], e = [x + q * w / 2, y + h, z]; if (q > 0) k.quad(a, b, c, e, s, P); else k.quad(b, a, e, c, s, P); });
