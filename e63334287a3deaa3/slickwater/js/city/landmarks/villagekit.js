@@ -46,6 +46,18 @@
     var a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (i = 0; i < n; i++) { var s = W[i * 2] * u + W[i * 2 + 1] * v, t = -W[i * 2] * v + W[i * 2 + 1] * u; a = Math.min(a, s); b = Math.max(b, s); c = Math.min(c, t); d = Math.max(d, t); }
     if (Math.abs(A) / 2 > 0.95 * (b - a) * (d - c)) { var x = (a + b) / 2, z = (c + d) / 2; k.solids.push({ x: x * u - z * v, z: x * v + z * u, hx: (b - a) / 2, hz: (d - c) / 2, y0: y0, y1: y1, yaw: Math.atan2(-v, u), mat: 'stone', kind: 'building' }); return; }
     for (i = 0; i < n; i++) { j = (i + 1) % n; dx = W[j * 2] - W[i * 2]; dz = W[j * 2 + 1] - W[i * 2 + 1]; l = Math.hypot(dx, dz); if (l < 0.1) continue; var nx = dz / l, nz = -dx / l; if (V.inside(W, W[i * 2] + dx / 2 + nx * 0.05, W[i * 2 + 1] + dz / 2 + nz * 0.05)) { nx = -nx; nz = -nz; } k.solids.push({ x: W[i * 2] + dx / 2 - nx * 0.15, z: W[i * 2 + 1] + dz / 2 - nz * 0.15, hx: l / 2, hz: 0.15, y0: y0, y1: y1, yaw: Math.atan2(-nx, -nz), mat: 'stone', kind: 'building', face: true }); }
+    V.lid(k, W, u, v, y1);
+  };
+  // the roof of an outline that is no rectangle: flat boxes side by side, cut across at every corner (a slanting side in steps of half a metre, hidden by the walls)
+  V.lid = function (k, W, u, v, y1) {
+    var n = W.length / 2, S = [], T = [], i, j, e, out = []; for (i = 0; i < n; i++) { S.push(W[i * 2] * u + W[i * 2 + 1] * v); T.push(-W[i * 2] * v + W[i * 2 + 1] * u); }
+    function cross(t) { var r = []; for (i = 0; i < n; i++) { j = (i + 1) % n; if (T[i] > t !== T[j] > t) r.push(S[i] + (S[j] - S[i]) * (t - T[i]) / (T[j] - T[i])); } return r.sort(function (a, b) { return a - b; }); }
+    var C = T.slice().sort(function (a, b) { return a - b; }).filter(function (t, i, l) { return !i || t - l[i - 1] > 0.02; });
+    for (e = 0; e + 1 < C.length; e++) {
+      var t0 = C[e], t1 = C[e + 1], A = cross(t0 + 0.005), B = cross(t1 - 0.005), m = 0, q; for (i = 0; i < A.length && i < B.length; i++) m = Math.max(m, Math.abs(A[i] - B[i])); m = Math.max(1, Math.min(40, Math.ceil(m / 0.5)));
+      for (q = 0; q < m; q++) { var a = t0 + (t1 - t0) * q / m, b = t0 + (t1 - t0) * (q + 1) / m, X = cross((a + b) / 2), h; for (h = 0; h + 1 < X.length; h += 2) { var o = out.filter(function (o) { return Math.abs(o[3] - a) < 0.03 && Math.abs(o[0] - X[h]) < 0.12 && Math.abs(o[1] - X[h + 1]) < 0.12; })[0]; if (o) o[3] = b; else out.push([X[h], X[h + 1], a, b]); } }
+    }
+    out.forEach(function (o) { if (o[1] - o[0] < 0.3) return; var s = (o[0] + o[1]) / 2, t = (o[2] + o[3]) / 2; k.solids.push({ x: s * u - t * v, z: s * v + t * u, hx: (o[1] - o[0]) / 2, hz: (o[3] - o[2]) / 2, y0: y1 - 0.35, y1: y1, yaw: Math.atan2(-v, u), mat: 'stone', kind: 'building' }); });
   };
   V.inside = function (P, x, z) { var r = false, n = P.length / 2, i, j; for (i = 0, j = n - 1; i < n; j = i++) { var a = P[i * 2 + 1], b = P[j * 2 + 1]; if (a > z !== b > z && x < (P[j * 2] - P[i * 2]) * (z - a) / (b - a) + P[i * 2]) r = !r; } return r; };
   V.first = L.list.length; V.mine = function (o) { return !!o.hard; };
