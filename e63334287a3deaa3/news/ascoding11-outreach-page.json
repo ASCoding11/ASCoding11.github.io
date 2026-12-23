@@ -1,0 +1,17 @@
+{
+  "kind": "feature",
+  "title": "New page: ASCoding Outreach",
+  "tags": ["Site"],
+  "items": [
+    "We will donate 10% of our profits to causes like climate change and cancer research, and to infrastructure projects in Indian villages.",
+    "Read what the promise means on the new Outreach page, linked from the home page."
+  ],
+  "link": { "text": "Open the Outreach page", "href": "/outreach/" },
+  "es": {
+    "New page: ASCoding Outreach": "Página nueva: ASCoding Outreach",
+    "Site": "Sitio",
+    "We will donate 10% of our profits to causes like climate change and cancer research, and to infrastructure projects in Indian villages.": "Donaremos el 10 % de nuestras ganancias a causas como el cambio climático y la investigación del cáncer, y a proyectos de infraestructura en pueblos de la India.",
+    "Read what the promise means on the new Outreach page, linked from the home page.": "Lee qué significa la promesa en la nueva página Outreach, enlazada desde la página de inicio.",
+    "Open the Outreach page": "Abrir la página Outreach"
+  }
+}
