@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blockstorm's loading screen now shows real progress": "La pantalla de carga de Blockstorm ahora muestra el progreso real",
+    "Blockstorm": "Blockstorm",
+    "While Blockstorm loads you see the controls, a tip and how much has really arrived.": "Mientras Blockstorm carga ves los controles, un consejo y cuánto ha llegado de verdad.",
+    "If part of the game does not arrive, it says so and gives you a Try again button.": "Si una parte del juego no llega, te lo dice y te da un botón para reintentar.",
     "Tidier menus on phones, and a fixed Engineering page": "Menús más ordenados en el teléfono y una página de Ingeniería corregida",
     "The menu at the top takes two lines on a phone instead of three, so every page starts sooner.": "El menú de arriba ocupa dos líneas en el teléfono en vez de tres, así cada página empieza antes.",
     "Project Daedalus shows its own build steps instead of the flying car's.": "Project Daedalus muestra sus propios pasos de construcción en vez de los del auto volador.",
