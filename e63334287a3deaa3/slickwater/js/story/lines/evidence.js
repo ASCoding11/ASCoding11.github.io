@@ -207,8 +207,8 @@ marlow: You looked at the door. Your father used to look at the hinges.
   > Miró la puerta. Su padre miraba las bisagras.
 
 == marlow3 story
-marlow: Six years ago there was a car outside a bank on Canal Street. Then there wasn't. I never found who drove it.
-  > Hace seis años había un carro afuera de un banco de la calle Canal. Luego ya no. Nunca supe quién lo manejaba.
+marlow: Six years ago there was a car outside the Harcourt building. Then there wasn't. I never found who drove it.
+  > Hace seis años había un carro afuera del edificio Harcourt. Luego ya no. Nunca supe quién lo manejaba.
 ? 0
 - True: it was me -> t3
   > Verdad: era yo

@@ -1,0 +1,23 @@
+# Rooms
+
+Every room of Grand Burglary is written as a Python script, lit here, once, by following light about (embree), and packed as `assets/rooms/<id>.bin`. The game only shows the result, so a room with thirty lamps costs no more than one with none.
+
+    python3.13 -m venv v && . v/bin/activate && pip install bpy embreex trimesh shapely mapbox_earcut numpy pillow
+    export ROOMS=/tmp/rooms                          # a work folder outside the repo: downloads, thinned models, fonts
+    python tools/rooms/surfs.py                      # surfaces (Poly Haven, and some made here) -> assets/rooms/tex/s_*, surfs.json
+    python tools/rooms/props.py $ROOMS [page ...]    # scanned things listed in props.json -> assets/rooms/tex/p_*, $ROOMS/props/*.npz
+    python tools/rooms/bake.py garage --quick        # 15 s, blotchy light, for finding out where things stand
+    python tools/rooms/bake.py garage                # 40 s on four processors, the real one
+
+| File | What |
+|---|---|
+| `kit.py` | what a room is built with: walls with holes, boxes, tubes, turned shapes, scanned things, lamps, windows, pictures, parts that move. Its docstring is the manual |
+| `stuff.py` | what many rooms have: doors, light fittings, benches, racks, books, pipes, dirt, signs |
+| `rooms/<id>.py` | one room: `make()` returns a `Room` |
+| `bake.py` | light and packing; the format is in its docstring |
+
+The room's own frame: the origin is on the floor in the middle of its street front, z goes in, **x runs to the left** as you walk in. Lamps are in two groups, A (open, awake) and B (shut, asleep), and daylight is a third; `js/rooms.js` mixes them. The fonts (all Open Font Licence, from github.com/google/fonts) go in `$ROOMS/fonts/<Name>.ttf`: AbrilFatface AlfaSlabOne Anton ArchivoBlack BebasNeue Caveat CourierPrime Limelight Lobster Monoton Oswald Pacifico PermanentMarker PlayfairDisplay RobotoCondensed SpecialElite.
+
+To find a front for a room: the wall must be at least as wide as the hole and stand on the ground, and the building behind it deep enough. The hole's top is the building's ground floor height (`gh`, less 0.15), its sides best on the shop bays (n = floor(L / 6.2 + .5) of them).
+
+Look at it: `PAGE=rooms.html node tests/shot.js "room=garage&q=medium&reach=60" /tmp/a_ "in:0,1.6,1,0,-5"` (the room's own metres and degrees; `a`, `b`: the lamps, `open=street,roll0`). Check it: `node tests/rooms-check.js garage`.
