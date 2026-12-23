@@ -511,7 +511,7 @@
       b.col(37, 0.9, -8.95, 2.3, 1.8, 0.6, 'metal');      // the radio's cabinets (the target has no collider of its own)
       // --- the soldiers (see PART)
       const post = (part, k, x, z, o) => { L.posts.push(Object.assign({ part: part, k: k, x: x, z: z }, part === 'lawn' ? { drowsy: 0.6 } : {}, o)); };      // (the lawn's five: Dunning says quietly, and kept low you have a chance of it)
-      post('lawn', 'r', -44.5, -48.5, { path: [[-44.5, -48.5], [-12.5, -48.5]], lag: 2 }); post('lawn', 'r', 14.5, -35.5, { path: [[14.5, -35.5], [-8.5, -35.5]], lag: 5 });
+      post('lawn', 'r', -44.5, -48.5, { path: [[-44.5, -48.5], [-25.5, -48.5]], lag: 2 }); post('lawn', 'r', 14.5, -35.5, { path: [[14.5, -35.5], [-4.5, -35.5]], lag: 5 });
       post('lawn', 'r', -17.5, -32.5, { face: PI / 2 }); post('lawn', 'r', -27.5, -38.5, { face: -PI / 2 });      // (each looks along the house and away from the way in, so his back can be reached)
       post('lawn', 'r', 14.5, -42.5, { face: 0.3 });
       post('house', 'r', -17.5, -21.5, { face: -PI / 2 }); post('house', 's', -14.5, -25.5, { face: PI / 2 });
@@ -541,6 +541,12 @@
       PR.apart(8125, () => {
         PR.fallenTree(b, 5, -55, 0.3, 8, 1.1); PR.rubble(b, -2, -42, 1.0, { h: 0.8 }); PR.brokenWall(b, -36, -42, -36, -36, 1.3, { t: 0.45 });
         PR.wreckCar(b, -48, -56, 0.8, {}); PR.rubble(b, 31, -52, 0.9, { h: 0.7 });
+        /* the quiet way in (23 December 2026): an old clipped walk from the breach to behind the man at the kitchen door. Kept
+           low you are hidden along all of it from the two patrols and the lawn's sentries; upright you show over the top. */
+        const clip = (x0, z0, x1, z1) => { const n = Math.max(1, Math.round((z1 - z0 + x1 - x0) / 3)), lz = z1 - z0 > x1 - x0; for (let k = 0; k < n; k++) { const u = lz ? (z1 - z0) / n : (x1 - x0) / n, h = 1.2 + ((k * 7) % 3) * 0.04;
+            if (lz) b.box('hedge', x1 - x0, h, u + 0.05, (x0 + x1) / 2, h / 2, z0 + u * (k + 0.5), { ch: 0.12, col: 0.8 }); else b.box('hedge', u + 0.05, h, z1 - z0, x0 + u * (k + 0.5), h / 2, (z0 + z1) / 2, { ch: 0.12, col: 0.8 }); }
+          b.col((x0 + x1) / 2, 0.6, (z0 + z1) / 2, x1 - x0, 1.2, z1 - z0, 'leaf'); };
+        clip(-32, -54.4, -21.5, -53.6); clip(-22.3, -53.6, -21.5, -36.5); clip(-18.3, -57.5, -17.5, -36.5);
         PR.rubble(b, -14, -4, 0.9, { h: 0.7 }); PR.rubble(b, 14.5, -3, 0.9, { h: 0.7 });
       });
     },
@@ -556,7 +562,7 @@
     ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
     skipPost: (p, st) => { const r = PART[p.part], i = phase(st); return !r || i < r[0] || i > r[1] || isDead(st, MO.level.posts.indexOf(p)); },
     intro: (M) => { M.say(WHO, 'The corps that sent those tanks at the crossroads is run from this house. The plans for their next attack are in a safe in the general\'s study, at the east end.', 7);
-      M.say(WHO, 'Through the breach, across the lawn, and in by the kitchen door on the north side. Quietly, for as long as we can.', 5.5); },
+      M.say(WHO, 'Through the breach, then left. The old hedge walk runs all the way to the kitchen door. Keep low in it, and take the man at the end from behind.', 6.5); },
     onBegin: (M, st) => {
       const P = MO.player, EN = MO.enemies, i = phase(st);
       if (godByMe) { P.god = false; godByMe = false; }
@@ -592,7 +598,7 @@
       if (ph === 0 && P.alive && !EN.onYou) { const n = (st.dead || '').split(',').filter(Boolean).length; if (n >= (st.lawnN || 0) + 3 || (!st.lawnN && !n && !st.alarm && !st.past && p.z > -46)) { st.past = 1; st.lawnN = n; M.checkpoint({ x: START.x, z: START.z, yaw: PI }); } }
       // --- in (by the kitchen door, or any door)
       if (ph === 0 && inHouse(p.x, p.z)) { st.phase = 'house'; M.checkpoint(entry(p)); M.objective();
-        M.say(WHO, 'We are in. The corridor runs along the back of the house, all the way to the study at the far end.', 5); }
+        M.say(WHO, st.alarm ? 'We are in. The corridor runs along the back of the house, all the way to the study at the far end.' : 'In, and not one of them knows it. The corridor runs along the back of the house to the study at the far end.', 5); }
       // --- half way: the hall
       if (ph === 1 && !st.mid && p.x > -5.3 && p.x < 5.3 && inHouse(p.x, p.z)) { st.mid = 1; M.checkpoint({ x: 0, z: -28, yaw: -PI / 2 });
         M.say(WHO, 'The hall. Their operations room is next, then the study.', 3.5); }
