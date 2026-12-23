@@ -76,7 +76,7 @@
   function setFloods(on) { const L = MO.level; for (const q of L.floods) q.off = !on; L.floodGlow.visible = on; L.relight(); }
 
   MO.missions.register({
-    id: 'railyard', num: 3, seed: 7212, title: 'Rail Yard', place: 'Normandy, 7 June 1944', stamp: 'Normandy, France. 7 June 1944, 01:20',
+    id: 'railyard', num: 3, light: 'fire', seed: 7212, title: 'Rail Yard', place: 'Normandy, 7 June 1944', stamp: 'Normandy, France. 7 June 1944, 01:20',
     line: 'A fuel train with steam up, bound for their tanks. Three charges on one fuse: the first one you set starts it burning. Then get to the truck.',
     views: [[-21, 1.7, -4.6, 40, 2.6, -6.8], [61, 1.9, 2.5, 47, 3.0, -8], [-27, 1.75, -35.5, -52, 2.2, -41]],
     paint: paint, flow: [0, 0], exitLabel: 'Truck', exitTitle: 'Get to the truck behind the engine shed', exitHold: true, par: [420, 600],
@@ -219,7 +219,7 @@
         st.cpIn = true; M.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); }
       // --- the alarm: floodlights, the whistle, and the first of the help from outside
       if (!st.alarm && EN.alerted) { st.alarm = true; setFloods(true); A.play('alarm', { x: 40, y: 5, z: -30, vol: 0.8 }); A.play('whistle', { x: P.pos.x + 20, y: 3, z: P.pos.z - 10, vol: 0.8, delay: 0.6 });
-        EN.wave(2, 1, L.gates); MO.hud.msg(MO.T('Floodlights!')); M.say(WHO, 'They know you are in the yard. Keep the wagons between you and them.', 4.5); }
+        MO.hud.msg(MO.T('Floodlights!')); EN.fetch(L.gates, () => EN.wave(2, 1, L.gates)); M.say(WHO, 'They know you are in the yard. Keep the wagons between you and them.', 4.5); }
       // --- the fuse
       if (st.clockOn && !st.blown) { st.clock -= dt; const s = Math.max(0, Math.ceil(st.clock)), mm = Math.floor(s / 60), ss = s % 60;
         if (!st.go) MO.hud.clock(MO.T('Fuse: {t}', { t: mm + ':' + (ss < 10 ? '0' : '') + ss }));

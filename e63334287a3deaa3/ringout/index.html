@@ -1940,23 +1940,32 @@ function drawWrestler(c, p, i, sx, sy, sc, an, opts) {
   // feet: step while walking, wide while bracing
   var fw = p.st === 'brace' ? 0.78 : 0.5, step = an ? Math.sin(an.ph) * 0.18 : 0;
   var rx = -fy, ry = fx_;
-  c.fillStyle = sh(ch.dark, 0.85);
-  for (var f = -1; f <= 1; f += 2) {
-    var fx2 = sx + (rx * f * fw + fx_ * step * f) * r, fy2 = sy + (ry * f * fw + fy * step * f) * r * TILT;
-    ell(c, fx2, fy2 - r * 0.08, r * 0.3, r * 0.2); c.fill();
+  // (side on, the feet are a stride apart, so both can be seen under the body rather than one behind the other)
+  var stride = 0.3 * Math.abs(fx_);
+  c.fillStyle = sh(ch.dark, 0.85); c.strokeStyle = OL; c.lineWidth = Math.max(1, r * 0.06);
+  for (var f = ry > 0 ? -1 : 1, fn = 0; fn < 2; fn++, f = -f) {
+    var fx2 = sx + (rx * f * fw + fx_ * (step + stride) * f) * r, fy2 = sy + (ry * f * fw * 0.45 + fy * step * f) * r * TILT;
+    ell(c, fx2 + fx_ * r * 0.06, fy2 - r * 0.07, r * 0.31, r * 0.21); c.fill(); c.stroke();
   }
   // hands behind the body (pointing away from the camera) are drawn first
   var hands = [hl, hr];
+  function arm(h) {                      // a short arm from the shoulder, outlined like the body
+    var hx = bx + h[0] * r, hy = by + h[1] * r * TILT + r * 0.12;
+    c.lineCap = 'round'; c.beginPath(); c.moveTo(bx + h[0] * r * 0.62, by + h[1] * r * 0.62 * TILT - r * 0.02); c.lineTo(hx, hy);
+    c.strokeStyle = OL; c.lineWidth = r * 0.4; c.stroke(); c.strokeStyle = sh(ch.body, 0.88); c.lineWidth = r * 0.28; c.stroke(); c.lineCap = 'butt';
+  }
   function hand(h) {
     var hx = bx + h[0] * r, hy = by + h[1] * r * TILT + r * 0.12;
-    c.fillStyle = ch.dark; circ(c, hx, hy, r * 0.27);
-    c.fillStyle = ch.body; circ(c, hx - r * 0.04, hy - r * 0.05, r * 0.22);
+    c.fillStyle = OL; circ(c, hx, hy, r * 0.29);
+    c.fillStyle = ch.dark; circ(c, hx, hy, r * 0.23);
+    c.fillStyle = ch.body; circ(c, hx - r * 0.03, hy - r * 0.04, r * 0.19);
   }
-  hands.forEach(function (h) { if (h[1] < -0.15) hand(h); });
+  hands.forEach(function (h) { if (h[1] < -0.15) { arm(h); hand(h); } });
   // head behind the body when facing away
   var headR = r * (ch.kind === 'tortoise' ? 0.4 : ch.kind === 'hare' ? 0.46 : 0.5);
   var hx = bx + fx_ * r * 0.66, hy = by + fy * r * 0.66 * TILT - r * 0.42;
-  if (fy < 0) head(c, ch, hx, hy, headR, fx_, fy, an);
+  var headFront = fy > -0.4;            // well past side on, so a small turn never flips the head behind the body and back
+  if (!headFront) head(c, ch, hx, hy, headR, fx_, fy, an);
   // body
   var brx = r, bry = r * (0.98 * sq);
   var gr = c.createRadialGradient(bx - brx * 0.35, by - bry * 0.45, brx * 0.1, bx, by, brx * 1.05);
@@ -1975,18 +1984,21 @@ function drawWrestler(c, p, i, sx, sy, sc, an, opts) {
     c.fillStyle = rgba(ch.belly, 0.85);
     ell(c, bx + fx_ * brx * 0.34, by + fy * bry * 0.3 + r * 0.12, brx * (0.55 - 0.15 * Math.abs(fx_)), bry * 0.5 * (0.5 + 0.5 * Math.max(0, fy))); c.fill();
   }
-  // the belt in the seat's colour
+  // the belt in the seat's colour, wrapped round the body (cut to its outline) with a dark edge above and below
   if (!LOOKS.belt || !LOOKS.belt(c, i, { x: bx, y: by, rx: brx, ry: bry, r: r, fx: fx_, fy: fy, a: fa }, belt, opts)) {
-    c.strokeStyle = belt; c.lineWidth = Math.max(2, r * 0.2);
-    c.beginPath(); c.ellipse(bx, by + bry * 0.4, brx * 0.93, bry * 0.42, 0, 0.08, Math.PI - 0.08); c.stroke();
-    c.strokeStyle = sh(belt, 0.6); c.lineWidth = Math.max(1, r * 0.06);
-    c.beginPath(); c.ellipse(bx, by + bry * 0.4, brx * 0.93, bry * 0.42, 0, 0.08, Math.PI - 0.08); c.stroke();
-    // a knot on the belt at the back when facing away, or a buckle at the front
-    c.fillStyle = sh(belt, 1.2); circ(c, bx + fx_ * brx * 0.5, by + bry * 0.4 + Math.max(0, fy) * bry * 0.38, r * 0.12);
+    c.save(); ell(c, bx, by, brx, bry); c.clip();
+    var beltArc = function (col, w) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.ellipse(bx, by + bry * 0.34, brx * 1.02, bry * 0.42, 0, -0.1, Math.PI + 0.1); c.stroke(); };
+    beltArc(OL, r * 0.36); beltArc(belt, Math.max(2, r * 0.25)); beltArc(sh(belt, 0.72), Math.max(1, r * 0.05));
+    c.restore();
+    c.strokeStyle = OL; c.lineWidth = Math.max(1, r * 0.07); ell(c, bx, by, brx, bry); c.stroke();
+    // the knot, on the side it faces
+    var kx = bx + fx_ * brx * 0.62, ky = by + bry * (0.34 + 0.42 * Math.sqrt(1 - 0.37 * fx_ * fx_));
+    if (fy > -0.3) { c.fillStyle = OL; circ(c, kx, ky, r * 0.19); c.fillStyle = sh(belt, 1.2); circ(c, kx, ky, r * 0.13); }
   }
   // brace: planted ring on the floor
   if (p.st === 'brace') { c.strokeStyle = rgba('#9fd4ff', 0.75); c.lineWidth = Math.max(1.5, r * 0.08); ell(c, sx, sy, r * 1.35, r * 1.35 * TILT); c.stroke(); }
-  if (fy >= 0) head(c, ch, hx, hy, headR, fx_, fy, an);
+  hands.forEach(function (h) { if (h[1] >= -0.15) arm(h); });   // arms go under the head, so they never cross the face
+  if (headFront) head(c, ch, hx, hy, headR, fx_, fy, an);
   hands.forEach(function (h) { if (h[1] >= -0.15) hand(h); });
   c.restore();
 }
@@ -2023,7 +2035,7 @@ function head(c, ch, hx, hy, R, fx_, fy, an) {
     c.restore();
   }
   // snout toward the front
-  var sxp = hx + fx_ * R * 0.62, syp = hy + sfy * R * 0.62 + R * 0.18;
+  var sxp = hx + fx_ * R * 0.74, syp = hy + sfy * R * 0.62 + R * 0.24;
   var front = fy > -0.55;
   if (k === 'boar') { if (front) { c.fillStyle = '#e8a08f'; ell(c, sxp, syp, R * 0.38, R * 0.3); c.fill(); c.stroke(); c.fillStyle = OL; circ(c, sxp - R * 0.12, syp, R * 0.06); circ(c, sxp + R * 0.12, syp, R * 0.06); c.fillStyle = '#fff8ea'; for (var t = -1; t <= 1; t += 2) { c.beginPath(); c.moveTo(sxp + t * R * 0.3, syp + R * 0.12); c.lineTo(sxp + t * R * 0.5, syp - R * 0.18); c.lineTo(sxp + t * R * 0.22, syp + R * 0.05); c.fill(); } } }
   else if (k === 'rhino') {
@@ -2038,9 +2050,9 @@ function head(c, ch, hx, hy, R, fx_, fy, an) {
   if (fy > -0.75) {
     var shut = an && an.bl > 0;
     for (var e4 = -1; e4 <= 1; e4 += 2) {
-      var ex4 = hx + rx * e4 * R * 0.38 + fx_ * R * 0.32, ey4 = hy + ry * e4 * R * 0.38 * TILT + sfy * R * 0.32 - R * 0.12;
+      var ex4 = hx + rx * e4 * R * 0.38 + fx_ * R * (0.34 - 0.16 * ry * e4), ey4 = hy + ry * e4 * R * 0.1 + sfy * R * 0.32 - R * 0.2;   // side on, the far eye sits just ahead of the near one, not on top of it
       if (shut) { c.strokeStyle = OL; c.lineWidth = Math.max(1, R * 0.08); c.beginPath(); c.moveTo(ex4 - R * 0.1, ey4); c.lineTo(ex4 + R * 0.1, ey4); c.stroke(); }
-      else { c.fillStyle = '#fff'; circ(c, ex4, ey4, R * 0.15); c.fillStyle = OL; circ(c, ex4 + fx_ * R * 0.04, ey4 + sfy * R * 0.04, R * 0.085); }
+      else { c.fillStyle = '#fff'; circ(c, ex4, ey4, R * 0.18); c.fillStyle = OL; circ(c, ex4 + fx_ * R * 0.05, ey4 + sfy * R * 0.05, R * 0.11); }
     }
   }
 }
@@ -2801,9 +2813,9 @@ function portrait(c, ch, w, h, belt) {
   var gr = c.createRadialGradient(w / 2, h * 0.6, 4, w / 2, h * 0.6, w * 0.62);
   gr.addColorStop(0, rgba(ch.sash, 0.45)); gr.addColorStop(1, 'rgba(0,0,0,0)');
   c.fillStyle = gr; c.fillRect(0, 0, w, h);
-  var sc = w * 0.62, fp = { ch: ch, r: 0.56 + 0.05 * ch.st.wgt, a: Math.PI / 2 - 0.35, st: 'idle', t: 0, x: 0, y: 0, vx: 0, vy: 0 };
+  var sc = w * 0.56, fp = { ch: ch, r: 0.56 + 0.05 * ch.st.wgt, a: Math.PI / 2 - 0.35, st: 'idle', t: 0, x: 0, y: 0, vx: 0, vy: 0 };
   var sy = h * 0.88 - (0.6 - fp.r) * sc * 0.3;
-  drawWrestler(c, fp, 0, w / 2, sy, sc * 0.95, null, { belt: belt || ch.sash, plain: true });   // (plain: you pick a wrestler by what it is)
+  drawWrestler(c, fp, 0, w / 2 - fp.r * sc * 0.1, sy, sc * 0.95, null, { belt: belt || ch.sash, plain: true });   // a touch left, so the near hand fits in the card
 }
 function portraits() {
   cards.forEach(function (cd, i) {
