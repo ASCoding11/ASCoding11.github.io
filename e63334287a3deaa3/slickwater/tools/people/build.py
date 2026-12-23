@@ -52,8 +52,8 @@ def build(kind, spec, root, outdir):
     # at the back the body's old hair may have stood in for its neck: wherever the new one would come out through the shirt or the skin of the back, it stays inside
     bi_ = [t for t in mats if t[2] == 'body'][0][0]; bt = vt[T[me['tmat'] == bi_]]; bt = bt[(V[bt][:, :, 1].min(1) > cut - .14) & (np.abs(V[bt][:, :, 0]).max(1) < .2)]; rel = hp - nk; t2 = rel @ ax; r2 = rel - t2[:, None] * ax; q2 = np.linalg.norm(r2, axis=1); bk = np.nonzero((np.arange(len(hp)) < nh) & (hp[:, 1] < cut + .06) & (hp[:, 1] > cut - .06) & (d[:, 2] < .25))[0]
     Rb = radius(V, bt, nk + t2[bk, None] * ax, r2[bk] / np.maximum(q2[bk], 1e-6)[:, None]); out_ = ~np.isnan(Rb) & (q2[bk] > Rb - .004); hp[bk[out_]] -= (r2[bk[out_]] / q2[bk[out_], None]) * (q2[bk[out_]] - Rb[out_] + .004)[:, None]; print('neck kept in at', out_.sum(), 'of', len(bk)); lost = np.zeros(len(hp), bool)
-    if spec.get('slim'): lost[bk[~np.isnan(Rb) & (hp[bk, 1] < cut + .012)]] = True       # (under the clothes there is no neck: nothing to come through when the back bends)
-    keepv = np.ones(len(hp), bool); keepv[:nh] = hp[:nh, 1] > cut - .050; sh = np.abs(hp[:nh, 0]) > .1; keepv[:nh] &= ~sh; far_ = np.zeros(len(hp), bool); far_[cand] = ((rr[cand] - R > .03) & (hp[cand, 1] < cut + .012)) | ((rr[cand] - R > .022) & (d[cand, 2] < .3) & (hp[cand, 1] < cut + .075) & (rr[cand] > .06)); keepv &= ~far_; ht_ = h['tri'][keepv[h['tri']].all(1)]; ht_ = ht_[~lost[ht_].all(1)]
+    if spec.get('slim') and not spec.get('yoke'): lost[bk[~np.isnan(Rb) & (hp[bk, 1] < cut + .012)]] = True       # (under the clothes there is no neck: nothing to come through when the back bends)
+    keepv = np.ones(len(hp), bool); keepv[:nh] = hp[:nh, 1] > cut - .050; sh = np.abs(hp[:nh, 0]) > .1; keepv[:nh] &= ~sh; far_ = np.zeros(len(hp), bool); far_[cand] = ((rr[cand] - R > .03) & (hp[cand, 1] < cut + .012)) | ((rr[cand] - R > .022) & (d[cand, 2] < .3) & (hp[cand, 1] < cut + .075) & (rr[cand] > .06)); keepv &= ~far_; print('neck: far', int(far_.sum()), 'back of it', int((far_ & (d[:, 2] < 0)).sum())); keepv |= bool(spec.get('yoke')) & (d[:, 2] < .3) & (np.abs(hp[:, 0]) < .075) & (hp[:, 1] > cut - .06) & (np.arange(len(hp)) < nh); ht_ = h['tri'][keepv[h['tri']].all(1)]; ht_ = ht_[~lost[ht_].all(1)]
     hn = h['nrm'].copy(); nn = mh.normals(hp[:nh], ht_[(ht_ < nh).all(1)]); _, inv = np.unique(np.round(hp[:nh], 5), axis=0, return_inverse=True); inv = inv.reshape(-1); s = np.zeros((inv.max() + 1, 3)); np.add.at(s, inv, nn); s = s[inv]; s /= np.maximum(np.linalg.norm(s, axis=1, keepdims=True), 1e-9); hn[:nh] = np.where((w[:nh] > .001)[:, None], s, hn[:nh])
     # weights: the head bone, the neck bone below the jaw, and at the bottom just what the body's own skin has there
     own = np.unique(seen); kt = cKDTree(V[own]); dd, ii = kt.query(hp[:nh], 3); JW = np.zeros((len(hp), 67)); JW[:, IDX['Head']] = 1; rb = np.zeros((nh, 67)); q = 1 / (dd + 1e-4)
@@ -63,7 +63,7 @@ def build(kind, spec, root, outdir):
         for j in range(3): np.add.at(r3, (np.arange(nh)[:, None], jid[bo[ib_[:, j]]]), wgt[bo[ib_[:, j]]] * q[:, j:j + 1])
         rb = np.where((hp[:nh, 2] < nk[2] + .01)[:, None], r3, rb)
     rb /= rb.sum(1, keepdims=True); up = sm(hp[:nh, 1] + .35 * np.clip(hd[2] + .02 - hp[:nh, 2], 0, .06), cut + .0, hd[1] + .012) if 1 else 0; mid = np.zeros((nh, 67)); mid[:, IDX['Head']] = up; mid[:, IDX['neck_01']] = 1 - up; lw = 1 - sm(hp[:nh, 1], cut, cut + .02); JW[:nh] = mid * (1 - lw[:, None]) + rb * lw[:, None]
-    nb = unit3(sum(N_v(V, seen)[own[ii[:, j]]] for j in range(3))); hn[:nh] = unit3(hn[:nh] * (1 - lw[:, None]) + nb * lw[:, None])
+    nb = unit3(sum(N_v(V, seen)[own[ii[:, j]]] for j in range(3))); ln = lw * np.clip((nb * d[:nh]).sum(1) * 2, 0, 1); hn[:nh] = unit3(hn[:nh] * (1 - ln[:, None]) + nb * ln[:, None]); bad = ((hn[:nh] * d[:nh]).sum(1) < 0) & (hp[:nh, 1] < cut + .06) & (d[:nh, 2] < .25) & (rr[:nh] > .02); hn[:nh][bad] = d[:nh][bad]
     tj = np.argsort(-JW, 1)[:, :4]; tw = np.take_along_axis(JW, tj, 1); tw[tw < .004] = 0; tw /= tw.sum(1, keepdims=True); tj = np.where(tw > 0, tj, 0)
     # ---- the pictures
     td = os.path.join(folder, 'Textures'); files = {f.lower(): os.path.join(td, f) for f in os.listdir(td)}
@@ -111,6 +111,8 @@ def build(kind, spec, root, outdir):
                 x, y = V[vt[t[f, i_]]], V[vt[t[f, j_]]]
                 if max(abs(x[0]), abs(y[0])) > (.12 if spec.get('yoke') else .075) or max(x[2], y[2]) > nk[2] - (.0 if spec.get('yoke') else .015) or min(x[1], y[1]) < nk[1] - (.14 if spec.get('yoke') else .09): continue
                 x2, y2 = up(x), up(y)
+                if spec.get('yoke') and max(x[1], y[1]) < nk[1] - .03 and min(abs(x[0]), abs(y[0])) < .06: x2 = None
+                elif spec.get('yoke') and x2 is not None and max(abs(x[0]), abs(y[0])) > .06: continue
                 if x2 is None or y2 is None:
                     # (nothing above it: a T-shirt cut low at the back. Skin goes on from its edge to the neck)
                     if spec.get('yoke'): to = lambda q: (lambda c_: c_ + (lambda v_: v_ / max(np.linalg.norm(v_), 1e-6) * .040)(np.array([q[0], 0, q[2] - c_[2]])))(nk + ax * (cut + .02 - nk[1])); x2, y2 = to(x), to(y); out += [(np.array([y - [0, .004, -.003], x - [0, .004, -.003], x2]), None, f), (np.array([y - [0, .004, -.003], x2, y2]), None, f)]
@@ -180,7 +182,7 @@ def build(kind, spec, root, outdir):
                 if wh_ is None:
                     kn_ = np.abs(hp[:nh] - (nk + [0, cut + .03 - nk[1], -.05])).sum(1).argmin(); n3 = np.cross(X3[1] - X3[0], X3[2] - X3[0]); n3 /= max(np.linalg.norm(n3), 1e-9); uq = np.array([(BS + h['uv'][kn_, 0] * HS) / AW, h['uv'][kn_, 1] * HS / AH]); c_ = (len(t) and f * 3)
                     if n3[2] > 0: X3 = X3[::-1]; n3 = -n3
-                    parts.append(dict(pos=X3, nrm=np.repeat(unit3(n3[None] + [0, .3, -.6]), 3, 0), uv=np.repeat(uq[None], 3, 0), mat=np.repeat([[1., .22, 0, 0]], 3, 0), jnt=np.repeat(jid[vv[c_]][None], 3, 0), wgt=np.repeat(wgt[vv[c_]][None], 3, 0))); continue
+                    parts.append(dict(pos=X3, nrm=unit3(np.c_[X3[:, 0] * 4, np.full(3, .42), np.full(3, -.85)]), uv=np.repeat(uq[None], 3, 0), mat=np.repeat([[1., .22, 0, 0]], 3, 0), jnt=np.repeat(jid[vv[c_]][None], 3, 0), wgt=np.repeat(wgt[vv[c_]][None], 3, 0))); continue
                 o_ = np.array([f * 3 + q for q in wh_]); n3 = np.cross(X3[1] - X3[0], X3[2] - X3[0]); n3 /= max(np.linalg.norm(n3), 1e-9)
                 for X_, o3_, n_3 in ((X3, o_, n3), (X3[::-1], o_[::-1], -n3)): parts.append(dict(pos=X_, nrm=np.repeat(n_3[None], 3, 0), uv=au[o3_], mat=np.c_[sk[o3_], np.full(3, .1), np.zeros(3), np.full(3, 1. * spec.get('tintable', 1.0))], jnt=jid[vv[o3_]], wgt=wgt[vv[o3_]]))
             for cs in patch(t, None):

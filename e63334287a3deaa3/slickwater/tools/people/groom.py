@@ -65,7 +65,8 @@ class Head:
 #   from one layer to the next, along the scalp (x, y: .5 + metres / .016)
 FUR = {     # stand: how upright it is, 1 straight up; shells: how many layers
     'buzz': dict(stand=.85, shells=5), 'crop': dict(stand=.55, shells=9), 'short': dict(stand=.34, shells=11), 'coils': dict(stand=.95, shells=10), 'afro': dict(stand=.97, shells=13),
-    'messy': dict(stand=.36, shells=13), 'curly': dict(stand=.80, shells=13), 'back': dict(stand=.20, shells=12), 'part': dict(stand=.20, shells=12), 'tied': dict(stand=.15, shells=6), 'bun': dict(stand=.15, shells=6)}
+    'messy': dict(stand=.36, shells=13), 'curly': dict(stand=.80, shells=13), 'back': dict(stand=.20, shells=12), 'part': dict(stand=.20, shells=12), 'tied': dict(stand=.15, shells=6), 'bun': dict(stand=.15, shells=6),
+    'under': dict(stand=.24, shells=5)}      # (what lies under the cards of long hair: without it the scalp shows at the parting and between their roots)
 def fur(h, kind, st, put, a):
     fu = {**FUR[kind], **{k: v for k, v in st.items() if k in ('stand', 'shells')}}; V, L = h['V'], h['L']; hd = Head(V); brow = L[[105, 334], 1].mean(); ear = (L[234] + L[454]) / 2; top = V[:13380, 1].max(); mid = np.array([0, brow + .01, ear[2] - .035]); ax = unit(np.array([0, 1., -.30])); ex = np.array([1., 0, 0]); ey = np.cross(ax, ex); R = .098
     def flat(X): d = unit(X - mid); th = np.arccos(np.clip(d @ ax, -1, 1)); p = np.stack([d @ ex, d @ ey], -1); return unit(p) * (R * th)[..., None]
@@ -89,12 +90,13 @@ def fur(h, kind, st, put, a):
     elif comb == 'crown': D = unit(P - cr) + unit(np.cross(Y_, P - cr) + 1e-6) * .35 - Y_ * low[:, None]
     elif comb == 'back': D = np.tile([0, .1, -1.], (len(P), 1)) + X_ * (P - mid)[:, :1] * 1.5 + Y_ * (low * (1.6 * sm(P[:, 2], ear[2] + .03, ear[2] + .06) - .9))[:, None]
     elif comb == 'side': sg = np.tanh((P[:, :1] - .028) / .008); D = sg * X_ * hgt[:, None] + np.array([0, 0, .25]) * front[:, None] - Z_ * .45 * (1 - front[:, None]) - Y_ * low[:, None] * 1.3 - Z_ * low[:, None] * .4
+    elif kind == 'under': wx = P[:, :1] - st.get('part', 0) - .010 * np.sin(P[:, 2:] * 90) * .4; D = np.tanh(wx / .006) * X_ * hgt[:, None] * 1.2 - Y_ * low[:, None] * 1.4 - Z_ * (.30 * (1 - front) + .6 * low * (1 - back))[:, None]; ln = .034 * (1 - .35 * front) * (.45 + .55 * sm(np.abs(wx[:, 0]), 0, .016) + .55 * (1 - hgt)).clip(0, 1)
     elif comb == 'tied': knot = np.array([0, brow + st.get('knoty', .012), ear[2] - .105]); D = knot - P; ln = np.minimum(.036, np.linalg.norm(D, axis=1) * .8)
     else: D = N * .2 - Y_
     tang = lambda d, no: unit(d - no * (d * no).sum(1, keepdims=True)); D = tang(D, N); K = fu['shells']; sd = fu['stand'] + (1 - fu['stand']) * .0; run = np.sqrt(1 - sd ** 2); x = P.copy(); no = N; Pp, Nn, U, M = [], [], [], []; step = ln * run / K
     dr = (flat(P + D * .002) - flat(P)) / .002; dv = np.clip(.5 + dr * step[:, None] / .016, 0, 1)
     for k in range(1, K + 1):
-        f = k / K; x = x + tang(D, no) * step[:, None]; s2, no = hd.out(x); x = x + no * (.0004 + ln * sd * f - s2)[:, None]
+        f = k / K; x = x + tang(D, no) * step[:, None]; s2, no = hd.out(x); x = x + no * ((.0030 if kind == 'under' else .0004) + ln * sd * f - s2)[:, None]
         Pp.append(x.copy()); Nn.append(unit(no + tang(D, no) * .25 * run)); U.append(np.clip(.5 + g / .6, 0, 1)); M.append(np.c_[np.full(len(P), f), on, dv])
     m = len(P); lay = lambda ks: np.concatenate([T0 + (k - 1) * m for k in ks]); far = [K, max(1, round(K * .6)), max(1, round(K * .25))]; print('fur', kind, 'net', len(T0), 'layers', K)
     return dict(pos=put(np.concatenate(Pp)), nrm=np.concatenate(Nn), uv=np.concatenate(U), mat=np.concatenate(M), idx=lay(range(K, 0, -1)), idx2=lay(far), long=False, fur='curl' if kind in ('coils', 'afro', 'curly') else 'hair')
@@ -105,6 +107,8 @@ def grow(h, style, put, a, body=None):
         st = {**STYLES[k_], **(style if isinstance(style, dict) else {})}; g_ = fur(h, k_, st, put, a)
         if st.get('tail') or st.get('bun'): g_['more'] = grow(h, {**st, 'like': k_, 'kind': '-', 'n': 60, 'knotted': 1}, put, a)      # (what hangs from the knot is cards)
         return g_
+    if k_ in ('bob', 'long', 'wavy') and not (isinstance(style, dict) and style.get('over')):
+        st = {**STYLES[k_], **(style if isinstance(style, dict) else {})}; g_ = fur(h, 'under', st, put, a); g_['more'] = grow(h, {**st, 'like': k_, 'over': 1}, put, a, body); return g_
     st = dict(STYLES[style] if isinstance(style, str) else {**STYLES[style['like']], **style}); g = np.random.default_rng(st.get('seed', 11)); V, L = h['V'], h['L']; hd = Head(V); hd.add(body) if body is not None else None; eyey = (L[33, 1] + L[263, 1]) / 2; brow = L[[105, 334], 1].mean(); ear = (L[234] + L[454]) / 2; top = V[:13380, 1].max(); mid = np.array([0, brow + .01, ear[2] - .035]); half = abs(L[234][0] - L[454][0]) / 2
     if max(st['top'], st['sides']) < .0105 and st['comb'] != 'out': return None
     if st.get('lite'): st['n'] = int(st['n'] * .62); st['w'] *= 1.25
