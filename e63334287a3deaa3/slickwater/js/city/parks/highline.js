@@ -13,6 +13,7 @@
   // what grows there: 0 prairie, 1 thicket, 2 lawn, 3 sundeck, 4 under a building, 5 young wood
   function sort(z) { return z < 1700 ? 0 : z < 1850 ? 5 : z < 1955 ? 0 : z < 2010 ? 2 : z < 2060 ? 0 : z < 2175 ? 1 : z < 2300 ? 0 : z < 2362 ? 4 : z < 2462 ? 0 : z < 2512 ? 4 : z < 2562 ? 0 : z < 2588 ? 3 : z < 2645 ? 0 : 5; }
   function mid(o) { var k = sort(o[1]), f = Math.max(0, o[4] - 3.7); return k === 2 ? f * 0.95 : Math.sin(o[5] / 34) * f * 0.75; }   // the walk's middle, off the deck's
+  K.lineWalk = function () { return A.map(function (o) { return pt(o, mid(o)); }); };   // (the middle of the walk, every two metres: tests)
   function pt(o, c) { return [o[0] + o[3] * c, o[1] - o[2] * c]; }
   var PL = [[['pkgrass', 0.42, 0.95], ['pkcone', 0.16, 1.1], ['tuft', 0.12, 1.1], ['fern', 0.06, 0.9], ['pkhydrangea', 0.03, 0.75], ['bedPink', 0.05, 0.8], ['bedWhite', 0.05, 0.8], ['pkhosta', 0.11, 1.1]], [['fern', 0.3, 1.1], ['bush', 0.22, 0.8], ['pkhosta', 0.2, 1.1], ['pkgrass', 0.14, 0.9], ['ivybed', 0.14, 1]], [['pkgrass', 0.6, 0.9], ['pkcone', 0.4, 1]], [['pkgrass', 0.5, 1], ['bedYellow', 0.2, 0.7], ['pkcone', 0.3, 1]], [], [['fern', 0.34, 1], ['pkgrass', 0.26, 0.9], ['pkhosta', 0.2, 1], ['bedWhite', 0.08, 0.8], ['bush', 0.12, 0.7]]];
   for (i = 0; i < N; i++) (function (part) {
@@ -29,7 +30,7 @@
         });
         Q.forEach(function (o, i) { if (i % 11 === 5) { var c = mid(o), s = i % 2 ? 1 : -1, x = pt(o, c + s * 1.35); Lm.push(x[0], TOP + 0.9, x[1], 1); } if (sort(o[1]) === 3 && i % 2) { x = pt(o, -o[4] + 2.6); S.add('pkwire2', x[0], TOP, x[1], i); } });
       },
-      build: [function (k) { for (var i = 0; i + 1 < Q.length; i++) {   // kerbs of steel, rails and sleepers, the parapet
+      build: Q.map(function (o, a) { return a % 24 ? null : a; }).filter(function (a) { return a !== null; }).map(function (a0) { return function (k) { for (var i = a0; i + 1 < Q.length && i < a0 + 24; i++) {   // kerbs of steel, rails and sleepers, the parapet
         var o = Q[i], e = Q[i + 1], kd = sort(o[1]), yaw = Math.atan2(e[0] - o[0], e[1] - o[1]), l = Math.hypot(e[0] - o[0], e[1] - o[1]), W = function (c, w, y0, y1, s, len) { var p = pt(o, c), q = pt(e, c); k.box((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, w, (len || l) + 0.04, y0, y1, s, { yaw: yaw, plain: true }); };
         [-1, 1].forEach(function (s) {
           W(s * (o[4] - 0.22), 0.09, TOP + 1.02, TOP + 1.08, 'pkTeak'); W(s * (o[4] - 0.22), 0.03, TOP + 0.36, TOP + 0.39, 'pkIron'); W(s * (o[4] - 0.22), 0.03, TOP + 0.7, TOP + 0.73, 'pkIron'); var p = pt(o, s * (o[4] - 0.22)); k.box(p[0], p[1], 0.05, 0.09, TOP, TOP + 1.02, 'pkIron', { yaw: yaw, plain: true }); k.solid((p[0] + pt(e, s * (e[4] - 0.22))[0]) / 2, (p[1] + pt(e, s * (e[4] - 0.22))[1]) / 2, 0.06, l / 2 + 0.05, TOP, TOP + 1.08, yaw);
@@ -40,7 +41,7 @@
           var s = i % 2 ? 1 : -1, c = mid(o) + s * 1.12, p = pt(o, c), X = Math.sin(yaw), Z = Math.cos(yaw), P = function (d, y, w) { return [p[0] + X * d + Z * w, TOP + y, p[1] + Z * d - X * w]; }, t; for (t = -1; t < 2; t++) { var w0 = t * 0.17 - 0.075, w1 = w0 + 0.15; K.face(k, [P(-2.3, 0.02, w0), P(-1.2, 0.42, w0), P(-1.2, 0.42, w1), P(-2.3, 0.02, w1)], 'pkConc', [-X * 0.3, 1, -Z * 0.3]); K.face(k, [P(-2.3, 0.0, s > 0 ? w0 : w1), P(-1.2, 0.42, s > 0 ? w0 : w1), P(-1.2, 0.33, s > 0 ? w0 : w1)], 'pkConc', [-s * Z, 0, s * X], true); }
           var q = P(0.1, 0, 0); k.box(q[0], q[2], 0.5, 2.6, TOP + 0.36, TOP + 0.44, 'pkTeak', { yaw: yaw, plain: true, under: true }); q = P(1.2, 0, 0); k.box(q[0], q[2], 0.44, 0.08, TOP, TOP + 0.36, 'pkIron', { yaw: yaw, plain: true }); k.solid(P(0, 0, 0)[0], P(0, 0, 0)[2], 0.26, 1.4, TOP, TOP + 0.44, yaw); K.seats.push([p[0], TOP, p[1], yaw - s * Math.PI / 2]);
         }
-      } }].concat(Q.some(function (o) { return Math.abs(o[1] - 2290) < 2; }) ? [window10] : [], Q.some(function (o) { return Math.abs(o[1] - 2575) < 2; }) ? [sundeck] : []) });
+      } }; }).concat(Q.some(function (o) { return Math.abs(o[1] - 2290) < 2; }) ? [window10] : [], Q.some(function (o) { return Math.abs(o[1] - 2575) < 2; }) ? [sundeck] : []) });
   })(i);
   function window10(k) {   // rows of seats that look through glass at the avenue below
     for (var i = 0; i < 5; i++) { k.box(-811.2, 2285 + i * 1.5, 6.2, 1.5, TOP, TOP + 0.05 + i * 0.36, 'pkTeak', { plain: true }); k.solid(-811.2, 2285 + i * 1.5, 3.1, 0.75, TOP - 0.2, TOP + 0.05 + i * 0.36); } for (i = 0; i < 4; i++) k.box(-813.4 + i * 1.55, 2282.6, 1.45, 0.05, TOP, TOP + 2.6, 'pkGlass', { e: 0 }); k.box(-811.1, 2282.6, 6.4, 0.14, TOP + 2.6, TOP + 2.72, 'pkIron', { plain: true, under: true }); [-814.3, -811.1, -807.9].forEach(function (x) { k.box(x, 2282.6, 0.12, 0.14, TOP, TOP + 2.6, 'pkIron', { plain: true }); }); k.solid(-811.1, 2282.6, 3.2, 0.1, TOP, TOP + 2.7);
@@ -48,6 +49,15 @@
   function sundeck(k) {   // big wooden loungers on wheels, that roll on the old rails
     for (var i = 0; i < 6; i++) { var z = 2564 + i * 4.1, o = A.reduce(function (a, b) { return Math.abs(b[1] - z) < Math.abs(a[1] - z) ? b : a; }), p = pt(o, -o[4] + 2.2), yaw = Math.atan2(o[2], o[3]) - Math.PI / 2; k.at(p[0], p[1], yaw, TOP); for (var j = 0; j < 9; j++) k.box(-0.8 + j * 0.2, 0.2, 0.17, 1.7, 0.34, 0.4, 'pkTeak', { plain: true, under: true }); K.face(k, [[-0.9, 0.4, -0.65], [0.9, 0.4, -0.65], [0.9, 1.0, -1.35], [-0.9, 1.0, -1.35]], 'pkTeak', [0, 1, 0.8], true); [-0.7, 0.7].forEach(function (x) { k.box(x, 0.2, 0.08, 1.8, 0.12, 0.34, 'pkIron', { plain: true }); }); k.at(); k.solid(p[0], p[1], 0.9, 1.1, TOP, TOP + 0.42, yaw); }
   }
+  // No street tree under the deck, its crown would come up through the walk: they leave the tile's list before anybody plants it (this file
+  // listens first), so their trunks and pits go too. The same for what the city puts on grass (RP.Park.OFF).
+  function over(x, z) { if (z < 1185 || z > 2790) return false; for (var i = 0; i < A.length; i++) { var o = A[i], dx = x - o[0], dz = z - o[1]; if (dx * dx + dz * dz < (o[4] + 1.6) * (o[4] + 1.6)) return true; } return false; }
+  RP.City.on('tile', function (t) {
+    if (!t.props || t.x0 > -600 || t.x0 + 256 < -1000 || t.z0 > 2790 || t.z0 + 256 < 1185) return;
+    // (and what stood on the roofs of the houses that through.js takes away: it would hang in the air, or stand on the walk)
+    for (var k in t.props) { var B = t.props[k], l = [], i, j; if (!B || !B.length || B.length % 6) continue; for (i = 0; i < B.length; i += 6) if (k === '0' ? !over(B[i], B[i + 2]) : B[i + 1] < 3 || !over(B[i], B[i + 2]) && !(K.roofs || []).some(function (b) { return B[i] > b[0] && B[i] < b[2] && B[i + 2] > b[1] && B[i + 2] < b[3]; })) for (j = 0; j < 6; j++) l.push(B[i + j]); if (l.length < B.length) t.props[k] = new B.constructor(l); }
+  });
+  if (RP.Park) for (i = 0; i < A.length; i += 10) { var e = A[Math.min(A.length - 1, i + 10)], w = A[i][4] + 1.5; RP.Park.OFF.push([Math.min(A[i][0], e[0]) - w, Math.min(A[i][1], e[1]) - 1, Math.max(A[i][0], e[0]) + w, Math.max(A[i][1], e[1]) + 1]); }
   // Landmarks' own stand-ins for the beds go
   K.quietDeck = function () { if (!RP.Landmarks || !RP.Landmarks.by) return; for (var p = 0; p < 16; p++) { var o = RP.Landmarks.by['highLine' + p]; if (o) { o.detail = null; o.near = 0; } } };
   K.quietDeck();

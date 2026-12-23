@@ -36,7 +36,7 @@
     if (!P.get('crowd')) RP.Chars.only = (P.get('who') || '').split(',');
     return Promise.all([RP.sys.load(), RP.Chars.load()]).then(function () {
       if (RP.Chars.loadLate) return RP.Chars.loadLate();
-    }).then(function () {
+    }).then(function () { if (P.get('lib')) return RP.Anim.more(P.get('lib'), Date.now()); }).then(function () {
       RP.sys.run('init'); RP.CityLight.now = true; if (P.get('sky')) RP.Weather.set(P.get('sky'), 0); if (P.get('reach')) RP.City.reach = [+P.get('reach'), 320];
       var S = R.scene, light = P.get('light') || 'day', c = Math.cos(at.yaw), sn = Math.sin(at.yaw), row = new T.Group(); row.position.set(at.x, 0, at.z); row.rotation.y = at.yaw; S.add(row);
       if (!STREET) {
@@ -54,6 +54,11 @@
       if (P.get('pose')) RP.Faces.pose = Object.fromEntries(P.get('pose').split(',').map(function (s) { s = s.split(':'); return [s[0], +s[1]]; }));
       // clip=lean,wave@1.2: each of `who` in one clip of the libraries (js/anim.js), held at a second if one is given
       if (P.get('clip')) { var cl = P.get('clip').split(','); ppl.forEach(function (a, i) { var c = cl[i % cl.length].split('@'); a.playFull(c[0], { loop: true, fade: 0, speed: c[1] == null ? 1 : 1e-6, start: +c[1] || 0 }); }); }
+      // for tests/strip.js: everybody holds one moment of a clip, from the first moment on the left to the last on the right
+      window.__film = function (name, t0, t1) {
+        var c = RP.Anim.clips[name]; if (!c) return name + '?'; t0 = t0 || 0; t1 = t1 || c.dur; ppl.forEach(function (a, i) { a.noFootIK = true; a.fulls = []; a.playFull(name, { loop: true, fade: 0, speed: 1e-6, start: Math.min(c.dur - 0.002, t0 + (t1 - t0) * i / Math.max(1, ppl.length - 1)) }); });
+        still = 0; window.__ready = false; return name + ' ' + t0.toFixed(2) + '-' + t1.toFixed(2) + ' s ' + (c.speed ? c.speed.toFixed(1) + ' m/s ' : '') + (c.src || '');
+      };
       // act=lean,sit;carry=coffee,umbrella;gait=cool,slow: one for each of `who` (js/motion.js)
       ['act', 'carry', 'gait'].forEach(function (k) { if (P.get(k)) { var l = P.get(k).split(','); ppl.forEach(function (a, i) { var v = l[i % l.length]; if (v) a[k](v, k === 'act' ? { fade: 0 } : undefined); }); } });
       // wear=mask:ski,hat:cap;glasses:clear: one list for each of `who`, split by ;  (js/wear.js)

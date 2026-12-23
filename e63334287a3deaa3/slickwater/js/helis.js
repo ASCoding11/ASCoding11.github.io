@@ -40,6 +40,8 @@
       }
       v.vx *= 1 - 0.012 * sp / t.top * dt * 60 * 0.1; v.vz *= 1 - 0.012 * sp / t.top * dt * 60 * 0.1;
     }
+    // the end of the game: a wind that stops you before the line and turns you round
+    if (v.air && !v.dead && RP.Boats.hold(v, 120, 16, dt)) { var gust = v.edge * v.edge; v.roll += Math.sin(RP.G.time * 5.1) * 0.16 * gust * dt * 3; v.pitch += Math.sin(RP.G.time * 3.7) * 0.12 * gust * dt * 3; v.vy += Math.sin(RP.G.time * 2.9) * 5 * gust * dt; if (v.driver && v.driver === RP.G.player && !v.told && v.edge > 0.25) { v.told = true; RP.emit('callout', RP.t('Radio') + ': ' + RP.t('That’s as far as this one goes')); if (RP.Audio && RP.Audio.mech) RP.Audio.mech('open', v.pos); } } else if (!v.edge) v.told = false;
     v.yaw = M.wrap(v.yaw + v.w * dt); v.pos.x += v.vx * dt; v.pos.z += v.vz * dt; v.pos.y += v.vy * dt; h = v.pos.y - y0;
     if (h <= 0 && v.vy <= 0.01) {   // on the skids
       if (was && v.vy < -0.5) { var hard = -v.vy + Math.max(0, sp - 9) * 0.35; if (RP.Audio && RP.Audio.impact) RP.Audio.impact('car', v.pos, Math.min(2, 0.3 + hard * 0.15)); if (hard > 5) { v.hit = Math.max(v.hit || 0, hard); V.damage(v, (hard - 5) * 9, v.pos.x + s * 2, v.pos.y + 0.6, v.pos.z + c * 2, 0, 0, hard); if (hard > 9) wreck(v); RP.emit('crash', { v: v, with: null, dv: hard, pos: v.pos, mat: 'stone' }); } }
@@ -53,17 +55,29 @@
 
   // ------------------------------------------------------------------ buildings
   var RING = []; (function () { for (var i = 0; i < 12; i++) RING.push([Math.sin(i / 12 * 6.2832), Math.cos(i / 12 * 6.2832)]); })();
-  function wall(x, z, y) { return (W.roofAt ? W.roofAt(x, z) : 0) > y; }
+  function wall(x, z, y) { return RP.City && RP.City.height ? RP.City.height(x, z) > y || RP.Tops.solid(x, z, y) : false; }
   function push(v, x, z, y, blade) {   // out of a building, by the way its samples say is free
     var nx = 0, nz = 0, r, i; for (r = 0.8; r < 5 && !nx && !nz; r += 1) for (i = 0; i < 12; i++) if (!wall(x + RING[i][0] * r, z + RING[i][1] * r, y)) { nx += RING[i][0]; nz += RING[i][1]; }
     var l = Math.hypot(nx, nz), d; if (l < 0.05) { nx = v.pos.x - x; nz = v.pos.z - z; l = Math.hypot(nx, nz) || 1; } nx /= l; nz /= l; for (d = 0.1; d < 5 && wall(x + nx * d, z + nz * d, y); d += 0.15) { }
-    v.pos.x += nx * d; v.pos.z += nz * d; var vn = v.vx * nx + v.vz * nz, F = RP.FX; if (vn < 0) { v.vx -= 1.25 * vn * nx; v.vz -= 1.25 * vn * nz; } vn = Math.max(0, -vn); v.w += (RP.M.clamp(nx * Math.cos(v.yaw) - nz * Math.sin(v.yaw), -1, 1)) * Math.min(1.5, vn * 0.1);
+    v.pos.x += nx * d; v.pos.z += nz * d; struckAt(v, x, y, z, nx, nz, blade);
+  }
+  function struckAt(v, x, y, z, nx, nz, blade) {
+    var vn = v.vx * nx + v.vz * nz, F = RP.FX; if (vn < 0) { v.vx -= 1.25 * vn * nx; v.vz -= 1.25 * vn * nz; } vn = Math.max(0, -vn); v.w += (RP.M.clamp(nx * Math.cos(v.yaw) - nz * Math.sin(v.yaw), -1, 1)) * Math.min(1.5, vn * 0.1);
     if (blade && F && F.sparks) F.sparks(x, y, z, nx, 0.2, nz, 10); var hurt = blade ? 2.5 + vn * 3 : Math.max(0, vn - 1.5) * 4, now = RP.G.time; if (hurt > 1 && !(now - v.struck < 0.25)) { v.struck = now; v.hit = Math.max(v.hit || 0, vn); if (blade) V.damage(v, hurt); else V.damage(v, hurt, x, y + 0.6, z, nx, nz, vn); if (RP.Audio && RP.Audio.impact) RP.Audio.impact('car', v.pos, blade ? 1.4 : 1); if (vn > 2.5) RP.emit('crash', { v: v, with: null, dv: vn, pos: { x: x, y: y, z: z }, mat: 'stone' }); }
   }
+  // things the height picture doesn't know: landmarks, lamp posts, bridges' towers. Only the rotor asks here; bump() (vehicles.js) sees to the body
+  var _b = []; _b._raw = true;
+  function struck(v) {
+    var y = v.pos.y + 2.9, cx = v.pos.x - Math.sin(v.yaw) * 0.45, cz = v.pos.z - Math.cos(v.yaw) * 0.45, l = W.near(cx, cz, 5, _b), n = W.nearN; for (var i = 0; i < n; i++) {
+      var b = l[i]; if (b.veh || b.off || b.nocol || b.deck || b.y0 > y + 0.1 || b.y1 < y) continue; var q = W.toLocal(b, cx, cz, _l) || _l, ex = M.clamp(_l.x, -b.hx, b.hx), ez = M.clamp(_l.z, -b.hz, b.hz), dx = _l.x - ex, dz = _l.z - ez, d = Math.hypot(dx, dz); if (d > 4.8) continue;
+      if (d < 0.01) { dx = _l.x; dz = _l.z; d = Math.hypot(dx, dz) || 1; W.toWorldDir(b, dx / d, dz / d, _n); d = 0; } else W.toWorldDir(b, dx / d, dz / d, _n); v.pos.x += _n.x * (4.82 - d); v.pos.z += _n.z * (4.82 - d); struckAt(v, cx - _n.x * d, y, cz - _n.z * d, _n.x, _n.z, true); return true;
+    } return false;
+  }
+  var _l = { x: 0, z: 0 }, _n = { x: 0, z: 0 };
   H.walls = function (v) {
     if (!v.air && !v.spool) return; var c = Math.cos(v.yaw), s = Math.sin(v.yaw), i, x, z, y = v.pos.y + 0.7;
     for (i = 0; i < 5; i++) { var lz = [2.2, 0.9, -0.8, -3.6, -6.4][i]; for (var m = -1; m <= 1; m += 2) { var lx = m * (i < 3 && i ? 0.9 : 0.15); x = v.pos.x + lx * c + lz * s; z = v.pos.z - lx * s + lz * c; if (wall(x, z, y)) push(v, x, z, y, false); } }
-    if (v.spool > 0.3) for (i = 0; i < 12; i++) { x = v.pos.x - s * 0.45 + RING[i][0] * 4.9; z = v.pos.z - c * 0.45 + RING[i][1] * 4.9; if (wall(x, z, v.pos.y + 2.9)) { push(v, x, z, v.pos.y + 2.9, true); break; } }
+    if (v.spool > 0.3 && !(v.air && struck(v))) for (i = 0; i < 12; i++) { x = v.pos.x - s * 0.45 + RING[i][0] * 4.9; z = v.pos.z - c * 0.45 + RING[i][1] * 4.9; if (wall(x, z, v.pos.y + 2.9)) { push(v, x, z, v.pos.y + 2.9, true); break; } }
   };
 
   // ------------------------------------------------------------------ light, sound, the blur of the rotor

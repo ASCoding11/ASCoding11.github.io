@@ -300,8 +300,10 @@
       else if ((d.melee) && (p.guardT > 0 || p.aiming) && p.dodgeCd <= 0) startDodge(p, mag > 0.3 ? wish : fwdOf(p.yaw + Math.PI));
       else traverseOrJump(p, mag > 0.2 ? wish : fwdOf(p.yaw));
     }
+    // stepped out of tall cover to aim: letting go, still beside it, is a step back in
+    if (p.stepOut) { if (Math.hypot(p.pos.x - p.stepOut.x, p.pos.z - p.stepOut.z) > 1) p.stepOut = null; else if (!p.aiming) { p.stepOut = null; if (mag < 0.2) tryCover(p); } }
     // Q: cover
-    if (I.pressed('cover')) tryCover(p);
+    if (I.pressed('cover')) { p.stepOut = null; tryCover(p); }
   }
 
   // ---- jump / vault / climb decision
@@ -545,6 +547,11 @@
     var sp = (c.low || p.stealth ? 1.5 : 1.9) * Math.min(1, Math.abs(along));
     var aimingOut = p.aiming && (c.low || c.edge);
     if (aimingOut) sp = 0;
+    else if (p.aiming) {   // aiming with a tall wall in front: along to its end when that is close, else a step out into the open
+      var end = fwdOf(camYaw()).dot(c.n) > 0.25 ? 0 : wallEnd(p, c, tan);
+      if (!end) { exitCover(p); p.stepOut = { x: p.pos.x, z: p.pos.z }; return; }
+      along = c.side = end; sp = 2.6;
+    }
     var step = tan.clone().multiplyScalar(Math.sign(along) * sp * dt);
     var np = p.pos.clone().add(step);
     var wall = coverCheck(p, np, c);
@@ -574,6 +581,11 @@
     if (I.pressed('jump') && c.low) {   // vault over low cover
       var n = c.n.clone().negate(); exitCover(p, true); traverseOrJump(p, n);
     }
+  }
+  // which way the wall ends within a metre and a half: 1, -1, or 0 for neither (the side they already look to first)
+  function wallEnd(p, c, tan) {
+    for (var d = 0.15; d < 1.6; d += 0.15) for (var i = 0, s = c.side; i < 2; i++, s = -s) if (!coverCheck(p, _st.copy(p.pos).addScaledVector(tan, s * d), c)) return s;
+    return 0;
   }
   function coverCheck(p, np, c) {
     // still wall behind the new position (a short ray into the wall at hip height)
@@ -752,7 +764,8 @@
     if (p.sprinting && I.down('fire')) { p.sprinting = false; }
     var c = p.cover;
     var canFire = !p.sprinting && (p.state === 'move' || p.state === 'air' || p.state === 'drive' || (p.state === 'cover' && !c.entering && (p.aiming ? c.peek > 0.7 || c.low && c.peek > 0.5 : c.blind)));
-    var trig = d.auto ? I.down('fire') : I.pressed('fire');
+    // (by touch the thumb that fires also aims: held down, a gun that fires once a press goes on firing, a third slower than quick taps)
+    var trig = d.auto ? I.down('fire') : I.pressed('fire') || I.lastDevice === 'touch' && I.down('fire') && !d.taser && RP.G.time - (p.shotAt || 0) > 80 / d.rpm;
     if (trig && canFire && p.fireCd <= 0) {
       if (inv.mag <= 0) {
         RP.Audio.dry(p.pos); p.fireCd = 0.3;
@@ -774,7 +787,7 @@
   function shoot(p, d, inv) {
     // shots are scheduled on a clock: the part of the interval already used up carries over, so a gun fires at its
     // own rate (rounding each interval up to whole 60 Hz steps made the 820 rpm SMG fire at 720)
-    var iv = 60 / d.rpm; inv.mag--; p.fireCd = (p.fireCd < -0.02 ? 0 : p.fireCd) + iv; p.shots++;
+    var iv = 60 / d.rpm; p.shotAt = RP.G.time; inv.mag--; p.fireCd = (p.fireCd < -0.02 ? 0 : p.fireCd) + iv; p.shots++;
     if (!p.aiming) p.hipT = 1.2;   // hip fire turns the body to the crosshair for a moment
     // the sight line: from the camera through the crosshair, to whatever it meets
     var aim = RP.Cam.aimRay();
@@ -809,6 +822,7 @@
     if (d.taser) RP.FX.zapSound(mz); else RP.Audio.shot(d.snd, mz.clone(), { suppressed: d.suppressed, own: true });
     // weight: the view is pushed back a touch, and the phone or pad kicks with it
     RP.Cam.punch(d.suppressed ? 0.3 : (big ? 2.2 : d.auto ? 0.55 : 1.1) * (p.aiming ? 0.7 : 1));
+    if (!d.taser) RP.Cam.jolt((d.suppressed ? 0.25 : big ? 1.4 : d.auto ? 0.5 : 0.7) * (p.aiming ? 0.8 : 1));
     RP.haptic(big ? 'fireBig' : 'fire', d.auto ? 0.8 : 1);
     if (!d.pellets && d.rtype !== 'revolver' && !d.taser && !d.bolt) casing(p, d, mz);
     // recoil (after WWII: Frontline): the first six rounds climb hard, then half as much. Sideways each gun follows a path of its own that

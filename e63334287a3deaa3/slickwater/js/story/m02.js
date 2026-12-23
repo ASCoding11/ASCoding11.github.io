@@ -12,7 +12,7 @@
   function ride(o) {
     return { id: o.id, text: o.text, sub: o.sub, at: function () { var a = K.spot(o.spot, o.to); return { x: a.x, y: a.y, z: a.z, r: 7 }; }, checkpoint: true,
       enter: function (mm) { if (mm.retry || o.first) bike(mm, o.from); if (mm.retry) K.be('mara', K.spot('street', o.from, 2, 3)); leg(mm, o.from, o.to); if (o.enter) o.enter(mm); },
-      check: function (mm, dt) { soup(mm, dt); if (o.mid && K.speed() > 3) K.fill(mm, dt, 22, o.mid); return K.near(K.spot(o.spot, o.to), 8) && K.speed() < 4; } };
+      check: function (mm, dt) { soup(mm, dt); if (o.mid && K.speed() > 3) K.fill(mm, dt, 22, o.mid === 'mid1' && mm.said.mid1 ? 'mid1b' : o.mid); return K.near(K.spot(o.spot, o.to), 8) && K.speed() < 4; } };
   }
 
   K.mission({
@@ -21,7 +21,7 @@
     setup: function (mm) { K.be('mara'); },
     steps: [
       ride({ id: 'one', first: true, mid: 'mid1', text: 'Take the first lunch to the loan office in Chinatown', sub: 'Your delivery bike is outside. Hot soup, better tip.', from: 'diner', to: 'chinatown', spot: 'loan.door',
-        enter: function (mm) { if (!mm.retry) K.person(mm, 'nell', K.spot('diner.back', 'diner', 1, 4)); K.say(mm, 'open', { then: function () { K.say(mm, 'ride'); } }); } }),
+        enter: function (mm) { if (!mm.retry) K.person(mm, 'nell', K.spot('street', 'diner', 1, 4)); K.say(mm, 'open', { then: function () { K.say(mm, 'ride'); } }); } }),
 
       { id: 'loan', text: 'Find out who bought the loan', sub: 'Everyone is out. The door is locked, and it is not much of a lock.', at: function () { return K.spot('loan.door', 'chinatown'); }, checkpoint: true,
         enter: function (mm) {

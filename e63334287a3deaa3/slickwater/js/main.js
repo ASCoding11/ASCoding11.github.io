@@ -121,6 +121,7 @@
   // ------------------------------------------------------------------ the loop
   var acc = 0, last = 0, STEP = TU.step;
   function loop(now) { requestAnimationFrame(loop); var dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now; if (document.hidden || (RP.test && !RP.live)) return; tick(dt); }
+  var unseen = 0;
   function tick(dt) {
     var p, on, sdt = 0; RP.In.update(dt); RP.In.edges(); RP.Menu.pad(dt); p = G.player; on = G.running && !!p;
     if (on && !G.loading) {
@@ -137,7 +138,7 @@
     } else { RP.In.clearEdges(); if (!on) menuCamera(dt); }
     S.run('frame', dt, sdt, on);
     var c = R.camera.position; if (RP.Sky.dome) { RP.Sky.dome.position.copy(c); if (RP.Sky.dome.scale.x < 50) RP.Sky.dome.scale.setScalar(R.camera.far * 0.9); }
-    R.followSun(on && p ? p.pos : c); if (!RP._noDraw) R.draw(dt); perf(dt);
+    R.followSun(on && p ? p.pos : c); if (G.loading ? ++unseen % 6 !== 3 : unseen = 0) return; if (!RP._noDraw) R.draw(dt); perf(dt);   // (behind the loading screen or the dark: one picture in six, so that the time goes into the streets)
   }
   // The simulation moves in fixed 60 Hz steps but pictures come when the screen asks for them, so drawing the newest step's positions
   // makes motion stutter. Instead each picture draws everybody part-way between the last two steps: keepPrev remembers where they were
@@ -208,7 +209,7 @@
     var canvas = $('view'), L = window.LoadScreen || { step: function () {}, part: function () {}, fail: function () {}, done: sleep, painted: sleep }, t0 = performance.now();
     try { R.init(canvas); } catch (e) { console.error(e); L.fail('This device could not start 3D graphics (WebGL).'); return; }
     if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false; G.focus = null;
-    S.load().then(function () {
+    S.load(null, !!RP.test).then(function () {
       RP.loadMs = performance.now(); L.step('Laying the streets'); return L.painted();
     }).then(function () {
       S.run('init'); RP.Menu.build(); G.focus = focus; titlePlace(); G.loading = true; menuCamera(0); requestAnimationFrame(loop); L.step('Putting up the buildings'); return L.painted();
@@ -216,7 +217,7 @@
       return wait(focus.x, focus.z, function () { L.part(RP.City.share()); });
     }).then(function () {
       G.loading = false; RP.buildMs = performance.now() - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
-      showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) return up; if ($('ls')) $('ls').style.display = 'none';
+      showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) { S.rest(); return up; } if ($('ls')) $('ls').style.display = 'none';
     }).then(function () { window.__ready = true; }).catch(function (e) { console.error(e); L.fail('The game stopped while it was starting.'); });
   };
   window.addEventListener('pointerdown', function () { RP.Audio.init(); }, { once: false }); window.addEventListener('keydown', function () { RP.Audio.init(); }, { once: true });

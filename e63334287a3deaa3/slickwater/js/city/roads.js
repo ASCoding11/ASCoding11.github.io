@@ -19,7 +19,7 @@
  *   lane(e, dir, n)        how far to the right of the middle lane n runs (0: the one nearest the middle), dir 1: a to b, -1: b to a
  *   next(e, dir)           where you can go on at the end of e: [{ e, dir, turn: -1 left … 0 straight on … 1 right (sine) , back }]
  *   snap(x, z, yaw, r, y)  the lane nearest a place that goes most nearly that way (yaw may be left out): { e, s, dir, n, off, x, y, z, yaw }; y: how high you are, so that the road above or below isn't taken for yours
- *   route(x0, z0, x1, z1, y0, y1)  the way there by car (the heights may be left out), keeping to one-way streets: { P: [x, z ...], L: metres, E: [[e, dir] ...] } or null
+ *   route(x0, z0, x1, z1, y0, y1, foot)  the way there by car (the heights may be left out), keeping to one-way streets (foot: walking, any way but never along a highway): { P: [x, z ...], L: metres, E: [[e, dir] ...] } or null
  *   name(x, z)             the street you're in: 'Broadway'. corner(x, z): 'Broadway & W 45 St'
  *   ends(e, dir)           what waits at the end of e going dir: 'lights' | 'stop' | '' (nothing: go on, or give way when turning)
  *   signal(n, e, t)        what the lights of junction n show to traffic that comes along e at time t (RP.G.time): 'go' | 'amber' | 'stop',
@@ -129,11 +129,12 @@
   var g, from, stamp, mark = 0, heap = [], hk = [];
   function push(n, f) { var i = heap.length; heap.push(n); hk.push(f); while (i) { var p = (i - 1) >> 1; if (hk[p] <= f) break; heap[i] = heap[p]; hk[i] = hk[p]; i = p; } heap[i] = n; hk[i] = f; }
   function pop() { var n = heap[0], m = heap.pop(), f = hk.pop(), i = 0, l = heap.length; if (l) { for (;;) { var c = i * 2 + 1; if (c >= l) break; if (c + 1 < l && hk[c + 1] < hk[c]) c++; if (hk[c] >= f) break; heap[i] = heap[c]; hk[i] = hk[c]; i = c; } heap[i] = m; hk[i] = f; } return n; }
-  function cost(e, dir, part) { var ok = dir > 0 ? e.f.length : e.r.length, v = e.kind === 'highway' || e.kind === 'deck' ? 22 : e.w > 14 ? 14 : 10.5; return (part == null ? 1 : part) * (ok ? e.L / v : e.L / 3) * (e.kind === 'park' || !e.ok ? 4 : 1) + (ok ? 1.5 : 75) + (e.ok || part != null ? 0 : e.far ? 4000 : 90); }
-  R.route = function (x0, z0, x1, z1, y0, y1) {
+  var walk = false;   // (a person on foot: any way along a street, through parks, never along a highway)
+  function cost(e, dir, part) { if (walk) return (part == null ? 1 : part) * e.L / (e.kind === 'highway' || e.kind === 'ramp' ? 0.4 : 10); var ok = dir > 0 ? e.f.length : e.r.length, v = e.kind === 'highway' || e.kind === 'deck' ? 22 : e.w > 14 ? 14 : 10.5; return (part == null ? 1 : part) * (ok ? e.L / v : e.L / 3) * (e.kind === 'park' || !e.ok ? 4 : 1) + (ok ? 1.5 : 75) + (e.ok || part != null ? 0 : 90); }
+  R.route = function (x0, z0, x1, z1, y0, y1, foot) { walk = !!foot;
     var A = R.snap(x0, z0, null, null, y0), B = R.snap(x1, z1, null, null, y1), n = R.N.length, i; if (!A || !B) return null;
     if (!g) { g = new Float32Array(n); from = new Int32Array(n); stamp = new Int32Array(n); }
-    if (A.e === B.e && ((B.s >= A.s && A.e.f.length) || (B.s <= A.s && A.e.r.length))) return line([[A.e, B.s >= A.s ? 1 : -1]], A, B);
+    if (A.e === B.e && (walk || (B.s >= A.s && A.e.f.length) || (B.s <= A.s && A.e.r.length))) return line([[A.e, B.s >= A.s ? 1 : -1]], A, B);
     mark++; heap.length = hk.length = 0; var T = R.N, bx = B.x, bz = B.z, h = function (k) { return Math.hypot(T[k].x - bx, T[k].z - bz) / 22; };
     var seed = function (k, c, code) { if (stamp[k] !== mark || c < g[k]) { stamp[k] = mark; g[k] = c; from[k] = code; push(k, c + h(k)); } };
     seed(A.e.b, cost(A.e, 1, 1 - A.s / A.e.L), -2 - A.e.i * 2); seed(A.e.a, cost(A.e, -1, A.s / A.e.L), -3 - A.e.i * 2);
@@ -143,7 +144,7 @@
       if (k === B.e.a && g[k] + endB < best) { best = g[k] + endB; bn = k; bd = 1; } if (k === B.e.b && g[k] + endA < best) { best = g[k] + endA; bn = k; bd = -1; }
       var nd = T[k];
       for (i = 0; i < nd.e.length; i++) {
-        var e = R.E[nd.e[i]], dir = e.a === k ? 1 : -1, to = dir > 0 ? e.b : e.a, c = g[k] + cost(e, dir); if (stamp[to] === mark && c >= g[to] - 1e-4) continue;
+        var e = R.E[nd.e[i]]; if (e.far || e.shut) continue; var dir = e.a === k ? 1 : -1, to = dir > 0 ? e.b : e.a, c = g[k] + cost(e, dir); if (stamp[to] === mark && c >= g[to] - 1e-4) continue;
         stamp[to] = mark; g[to] = c; from[to] = e.i * 2 + (dir > 0 ? 0 : 1); push(to, c + h(to));
       }
     }

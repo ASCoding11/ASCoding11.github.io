@@ -142,7 +142,7 @@
   // ------------------------------------------------------------------ blades of grass
   var G = K.grass = { on: false, mesh: null }, MN = 128, MC = 0.5, mask, mx = 1e9, mz = 1e9, any = false, U = { uO: { value: new T.Vector4() }, uE: { value: new T.Vector4() }, uM: { value: null }, uMO: { value: new T.Vector2() }, uWind: RP.windU, uHero: { value: new T.Vector3(0, -99, 0) } };
   function lawn() {
-    var q = RP.R.qname; if (q === 'low') return; var c = 0.16, n = q === 'high' ? 230 : 150, g = new T.InstancedBufferGeometry(), v = [], i, id = new Float32Array(n * n);
+    var q = RP.R.qname; if (q === 'low' || RP.Grass) return;   /* (city/grass.js mows the lawns now) */ var c = 0.16, n = q === 'high' ? 230 : 150, g = new T.InstancedBufferGeometry(), v = [], i, id = new Float32Array(n * n);
     for (i = 0; i < 3; i++) v.push(-1, 0, i, 1, 0, i, 0, 1, i); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(new Float32Array(27), 3)); for (i = 0; i < n * n; i++) id[i] = i; g.setAttribute('aI', new T.InstancedBufferAttribute(id, 1)); g.instanceCount = n * n;
     mask = new T.DataTexture(new Uint8Array(MN * MN), MN, MN, T.RedFormat); mask.minFilter = mask.magFilter = T.LinearFilter; mask.wrapS = mask.wrapT = T.ClampToEdgeWrapping; mask.unpackAlignment = 1; mask.needsUpdate = true; U.uM.value = mask;
     var m = new T.MeshLambertMaterial({ side: T.DoubleSide, depthWrite: false }); m.name = 'streets-grass';   // (no depth: else the shading of corners sees a dark one round every blade; so drawn after all else)

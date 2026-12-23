@@ -52,7 +52,7 @@ walter tape: At the end everybody's sorry, and it's too late. Say it in the firs
 == guggenheim story
 walter tape: This one's a building shaped like a lock. Nobody else sees it. Your mother did.
   > Este edificio tiene forma de cerradura. Nadie más lo ve. Su mamá sí lo veía.
-walter tape: I never took anything from it. You don't rob a thing for being clever.
+walter tape: I never took anything from it. You don't rob a thing for being smart.
   > Nunca me llevé nada de ahí. A una cosa no se le roba por ser ingeniosa.
 
 == cityHall story
@@ -88,6 +88,6 @@ odell phone: All twelve. Well.
 odell phone: He only ever made eleven, you know. He couldn't find a corner for the last one.
   > Él solo hizo once, ¿saben? No encontró esquina para la última.
 [wait 1]
-odell phone: I put that one in. It's his voice, though. I just held the torch.
+odell phone: I put that one in. It's his voice, though. I just held the flashlight.
   > Esa la puse yo. Pero la voz es de él. Yo nomás detuve la linterna.
 `);

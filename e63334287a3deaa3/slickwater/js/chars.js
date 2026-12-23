@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '3', ANIM_VERSION = '2', MOVES_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '3', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '1';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -113,7 +113,7 @@
     C._p = (window.MeshoptDecoder ? Promise.resolve() : addScript(ASSETS + 'lib/meshopt_decoder.js')).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
       .then(function () {
         return Promise.all(files.map(function (n) { return loadGLB(n, prog).then(function (g) { return template(n, g); }); })
-          .concat([A.load(ASSETS, ANIM_VERSION, function (a, b) { prog('anim', a, b); })]));
+          .concat([A.load(ASSETS, ANIM_VERSION, function (a, b) { prog('anim', a, b); }).then(function () { return A.more(OWN + 'roles', ROLES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }); })]));
       }).then(function () {
         setupLib();
         C.info.loaded = true; for (var k in seen) C.info.bytes += seen[k];
@@ -132,7 +132,7 @@
       for (i = ny.length - 1; i > 0; i--) { j = Math.random() * (i + 1) | 0; x = ny[i]; ny[i] = ny[j]; ny[j] = x; }
       ny.length = Math.min(ny.length, Math.max(0, (ROOM[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
       var q = all.filter(function (n) { return !BODIES[n].ny; }).concat(ny), next = function () { var n = q.shift(); return n ? loadGLB(n, function () {}).then(function (g) { return template(n, g); }).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }).then(next) : null; };
-      return Promise.all([A.more(OWN + 'moves', MOVES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }), next(), next(), next(), next()]);
+      return Promise.all([A.more(OWN + 'moves', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }), next(), next(), next(), next()]);
     }).catch(function () {}));
   };
 
@@ -518,8 +518,9 @@
     this.st = { speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 };
     var sex = this.sex = def.fem ? 'f' : 'm';
     this._gait = def.fem ? [GAIT_F, GAIT[1], GAIT[2]] : GAIT;
+    this.role = RP.Motion ? RP.Motion.roleOf(kind, name) : null;
     this.phase = Math.random(); this._idleN = def.civ ? IDLES[sex][Math.floor(Math.random() * 3)] : 'idle'; this._idleT = Math.random() * 15; this._still = 0; this._habitN = 0;
-    this._ov = null; this._ovs = []; this._setW = [1, 0, 0];
+    this._ov = null; this._ovs = []; this._setW = [1, 0, 0]; if (this.role) RP.Motion.take(this);
     this._cw = 0; this._sw = 0; this._rw = 0; this._spw = 0; this._mW = 0; this._sec = 'F'; this._secW = { F: 1, L: 0, R: 0, B: 0 }; this._warp = 0; this._k = 1; this._rate = 1; this._fast = false; this._gl = [];
     this._lean = 0; this._pitchLean = 0; this._breath = Math.random() * 6;
     this.aimP = 0; this.aimY = 0; this.aimPT = 0; this.aimYT = 0; this.aimW = 1;
@@ -608,6 +609,7 @@
     if (def.clip) {
       var sd = Math.sin(this.st.dir || 0), left = def.clipL && (Math.abs(sd) > 0.2 ? sd > 0 : Math.random() < 0.5);
       m.c = A.clips[left ? def.clipL : def.clip]; if (!m.c) return null;
+      if (this.role && !left) RP.Motion.own(this, m);           // (their own way of doing it: tools/people/roles.txt)
     }
     if (name === 'getUp') { var gu = GETUP[this._getUp] ? this._getUp : 'getUpB'; m.c = A.clips[gu]; m.g = GETUP[gu]; m.dur = m.g.end / m.g.speed; this._getUp = null; }
     this.moves.push(m);
@@ -996,6 +998,11 @@
       o.w = snap ? o.to : M.approach(o.w, o.to, o.to ? o.rate : 3.5, dt); if (o.w > 0 || o.to > 0) L[n++] = o;
     }
     L.length = n;
+    // out of breath: standing still after a long sprint (more than three seconds of it), until it wears off or they do something else
+    this._puff = s > 5 ? Math.min(12, (this._puff || 0) + dt) : Math.max(0, (this._puff || 0) - dt * 0.9);
+    var puff = this._puffed ? this._puff > 0.3 : this._puff > 3; puff = puff && s < 0.05 && !this.held && !this.moves.length && !this.dead && !this._upperName && this._cw + this._rw + this._sw < 0.05;
+    if (puff !== !!this._puffed) { this._puffed = puff; for (i = 0; i < L.length; i++) if (L[i].puff) { L[i].to = puff ? 1 : 0; puff = false; } if (puff && A.clips.breathe) L.push({ c: A.clips.breathe, t: 0, w: 0, to: 1, rate: 1.6, puff: true }); }
+    if (this._puffed) return;
     // (the free right hand of the player; a guard with his gun held low only looks about)
     var list = this.isPlayer ? (this.held ? HABITS.guard : HABITS.player) : this.def.civ ? null : HABITS.guard, at = this._upperName;
     if (!list || s > 0.05 || this._cw > 0.05 || this._rw > 0.05 || this._sw > 0.05 || this._F > 0 || this.moves.length || this.dead || (at && at !== 'holdRifle')) {

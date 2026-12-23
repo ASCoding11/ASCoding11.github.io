@@ -1,7 +1,6 @@
 # People: where it stands, and what to do next
 
-Paused on the lead's word: the map comes first, and new skills for animation are on their way. No new clips, retargeting, moving faces or
-hair until then.
+Animation is open again: `MOVES.md` has what was compared with MotionKit, what was chosen and what is still wrong.
 
 ## Animation: start here
 

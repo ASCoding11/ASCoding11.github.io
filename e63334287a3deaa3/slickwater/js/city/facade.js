@@ -84,10 +84,8 @@
     /* 43 bay fronts*/ st({ bay: 5.6, w: 4.6, h: 1.55, sill: 0.85, dep: 0.1, type: 6, px: 4, py: 1, lint: 0, sills: 1, ac: 0.5, cor: 3, ch: 0.35, edge: 0.6, bl: 0.6, base: 3 }, REDS, STONE, BLACK)
   ];
   F.PAR = F.STYLES.map(function (s) { return Math.round(s.par * 10); });   // (the worker writes these on the walls)
-  F.load = function () {   // the shop signs: colour, and in alpha how much of it lights up at night
-    return new Promise(function (res) { new T.TextureLoader().load(RP.Shopfront.SIGNS, function (t) { t.anisotropy = R.aniso || 4; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.premultiplyAlpha = false; F.U.tSigns.value = t; res(); }, undefined, function () { res(); }); });
-  };
-  F.U = { tSt: { value: null }, tSigns: { value: null }, uWet: RP.wetU, uSR: RP.Scans.uSR, uRain: { value: 0 }, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
+  F.load = function () { return RP.Shopfront.load(); };   // the shop signs
+  F.U = { tSt: { value: null }, tShop: RP.Shopfront.U.tShop, tSigns: RP.Shopfront.U.tSigns, uWet: RP.wetU, uSR: RP.Scans.uSR, uRain: { value: 0 }, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
   // dice without a sine: graphics cards round a sine each in its own way, and fronts.js has to throw the very same numbers as the shader (h11 there)
   F.HASH = 'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }';
 
@@ -111,7 +109,6 @@
       c = RP.col(m.wall); if (!m.f0) c.b *= 0.90; put(r, 3, [c.r, c.g, c.b]);   // (the sky puts that blue back on brick and stone)
       for (k = 0; k < 4; k++) { c = RP.col(m.trim[k % m.trim.length]); put(r, 4 + k, [c.r, c.g, c.b]); c = RP.col(m.dark[k % m.dark.length]); put(r, 8 + k, [c.r, c.g, c.b]); }
     });
-    RP.Shopfront.TRADE.split(' ').forEach(function (w, row) { for (var k = 0; k < 4; k++) A[((TRADES + k) * W + row) * 4] = w.charCodeAt(k) - 97; });
     var t = F.U.tSt.value = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
   }
   // what a pressed metal cornice is painted, by the building's seed: like the frames, brown, like the stone, green, red or drab (F.look().corn; the shader throws the same dice)
@@ -148,7 +145,7 @@
   // which pane of glass is at a place of a wall, as the shader draws them (js/scars.js breaks them). q: { si, sd, bf, wf: the wall's bytes, L: its run's length, H: its height
   // without the parapet, fh, gh, id: its last byte }, u y: where a round meets its face, al dn: how far the round goes along and up for each metre it goes in.
   // Gives out: u y where it meets the glass, dep metres behind the face, u0 u1 y0 y1 the pane, id · 'metal': a shutter that is down · null: no glass there
-  var PL = {}, PS = {};
+  var PL = {}, PS = {}, SY = {};
   F.pane = function (q, u, y, al, dn, out) {
     var s = F.STYLES[q.si], h11 = RP.Fronts.h11, h21 = RP.Fronts.h21, L = q.L, g = q.gh, wf = q.wf, bf = q.bf, face = wf & 3, front = face === 1 || face === 2, foot = !!(wf & 128), seed = F.seed(q.si, q.sd, bf), own = q.si === 11 && !(bf & 8), o = F.lay(q.si, L, q.H, q.fh, g, front, foot, PL, own ? seed : null), k, n, sw, id, sx;
     function pane(a0, a1, b0, b1, nx, ny, dep, id) {
@@ -156,11 +153,10 @@
       out.u = x; out.y = v; out.dep = dep; out.u0 = a0 + i * w + 0.04; out.u1 = a0 + (i + 1) * w - 0.04; out.y0 = b0 + j * h + 0.04; out.y1 = b0 + (j + 1) * h - 0.04; out.id = id + '.' + i + '.' + j; return x > out.u0 && x < out.u1 && v > out.y0 && v < out.y1 ? out : null;
     }
     if (foot && y < g) {
-      if (bf & 1 && wf & 16) {     // a shop: its windows, and the glass in its door
-        n = Math.max(1, Math.floor(L / 6.2 + 0.5)); sw = L / n; k = Math.min(n - 1, Math.max(0, Math.floor(u / sw))); id = k * 13 + seed; var r2 = h11(id + 2.3), r3 = h11(id + 6.1), pier = 0.32, top = g - 0.22 - Math.min(0.95, g * 0.24), kick = 0.38 + 0.25 * r2, door = r3 > 0.3 && r3 < 0.6 ? sw * 0.5 : r3 < 0.5 ? pier + 0.7 : sw - pier - 0.7;
-        if (RP.Night && !RP.Night.shopOpen(h11(id + 8.8), r2 <= 0.5) && h11(id + 5.2) > 0.45) return 'metal';
-        sx = u + al * 0.22 - k * sw; if (Math.abs(sx - door) < 0.5 && y + dn * 0.22 < 2.3) return pane(k * sw + door - 0.4, k * sw + door + 0.4, 0.25, 2.2, 1, 1, 0.22, 'd' + k);
-        return pane(k * sw + pier, (k + 1) * sw - pier, kick, top - 0.1, Math.max(1, Math.floor((sw - 2 * pier) / 1.9)), 1, 0.22, 's' + k);
+      var O = q.shops, SF = RP.Shopfront; for (k = 0; O && k < O.shops.length; k++) {     // a shop: its windows, and the glass in its door (q.shops: RP.Shopfront.at)
+        var p = O.shops[k]; if (!p.k || u < p.at * O.cw || u >= (p.at + p.c) * O.cw) continue; var y1 = SF.lay(O, p, SY), w = p.F.p[6], dg = w & 2 ? 0.20 : 0.13; if (w & 21) return null; if (p.gate && !SF.open(p)) return p.gate === 1 ? 'metal' : null;
+        sx = u + al * dg - y1.u; if (Math.abs(sx - y1.door) < 0.5 && y + dn * dg < 2.35) return pane(y1.u + y1.door - 0.41, y1.u + y1.door + 0.41, w & 2 ? 0.55 : 0.18, 2.26, 1, 1, dg, 'd' + k);
+        return pane(y1.u + y1.pier, y1.u + y1.w - y1.pier, y1.kick + 0.05, y1.sy0 - 0.08, y1.panes, 1, dg, 's' + k);
       }
       var b = s.base, D, ow, oh, os, up; if (L < 2.4 || b === 4 || b === 5) return null; D = F.street(q.si, bf, wf, L, o, seed, PS); k = Math.min(D.n - 1, Math.max(0, Math.floor((u - D.ed) / D.sw))); up = D.rise; if (k === D.dk || b === 0 && h11(k * 7 + seed) >= 0.6) return null;
       ow = b === 3 ? D.sw - 0.3 : b === 2 ? Math.min(2.1, D.sw - 0.9) : Math.min(1.05, D.sw - 0.6); if (ow < 0.3) return null;
@@ -179,8 +175,8 @@
   var REAR = [2.35, 0.95, 1.62, 0.8];   // the windows of a plain rear wall: bay, width, height, sill
 
   var VHEAD = [
-    'attribute vec4 aSeg; attribute vec4 aY; attribute vec4 aS; attribute vec4 aF; attribute vec2 aU; attribute vec4 aE;',
-    'flat varying vec4 vA; flat varying vec4 vB; flat varying vec4 vC; flat varying vec4 vD; varying vec2 vU;'].join('\n');
+    'attribute vec4 aSeg; attribute vec4 aY; attribute vec4 aS; attribute vec4 aF; attribute vec2 aU; attribute vec4 aE; attribute vec2 aShop;',
+    'flat varying vec2 vE; flat varying vec4 vA; flat varying vec4 vB; flat varying vec4 vC; flat varying vec4 vD; varying vec2 vU;'].join('\n');
   // position.x: 0 at the wall's start, 1 at its end; position.y: 0 foot, 1 top
   var VBASE = [
     'float seg = aE.y > 3.5 ? 32.0 : 64.0; vec2 wd = (aSeg.zw - aSeg.xy) / seg; float wl = max(length(wd), 0.001); vec2 wt = -wd / wl;',   // wt: to the right, seen from outside
@@ -188,12 +184,11 @@
   var VPOS = [
     'float par = aE.x * 0.1, y0 = aY.x / 64.0, y1 = aY.y / 64.0 + par, run = max(aU.y / 64.0, wl);',
     'vec3 transformed = vec3(mix(aSeg.x, aSeg.z, position.x) / seg, mix(y0, y1, position.y), mix(aSeg.y, aSeg.w, position.x) / seg);',
-    'vA = aS; vB = vec4(aF.x * 0.02 + 2.0, aF.y * 0.1, aF.z, aF.w); vC = vec4(y0, y1, aY.z / 64.0, par); vD = vec4(run, aE.w, wt);',
+    'vA = aS; vB = vec4(aF.x * 0.02 + 2.0, aF.y * 0.1, aF.z, aF.w); vC = vec4(y0, y1, aY.z / 64.0, par); vD = vec4(run, aE.w, wt); vE = aShop;',
     'vU = vec2(run - aU.x / 64.0 - position.x * wl, transformed.y);'].join('\n');
 
   var FHEAD = [
     'uniform highp sampler2D tSt; uniform float uWet;',
-    '#ifdef SIGNS', 'uniform sampler2D tSigns;', '#endif',
     'flat varying vec4 vA; flat varying vec4 vB; flat varying vec4 vC; flat varying vec4 vD; varying vec2 vU;',
     'vec3 fCol, fN, fEmi; float fRough, fMetal, fSun, fOcc;',
     F.HASH,
@@ -266,7 +261,7 @@
     '  if (brick && P3.x < 4.0) { vec2 c = vec2(u * 0.17 + vA.z, y * 0.29), i = floor(c), f = fract(c); float r = h21(i + seed), a = step(0.10 + 0.3 * h21(i + 3.0), f.x) * step(f.x, 0.95 - 0.35 * h21(i + 5.0)) * step(0.12 + 0.3 * h21(i + 7.0), f.y) * step(f.y, 0.95 - 0.3 * h21(i + 9.0)); if (r < 0.16 * age + 0.03) wall *= mix(vec3(1.0), r < 0.09 ? vec3(1.20, 1.16, 1.12) : vec3(0.80, 0.79, 0.82), a); }',
     '  { float run = texture(uSA, vec3(u * 0.41 + vA.z * 0.7, y * 0.013 + 0.3, SCAN_stucco)).g * 1.62; wall *= 1.0 - age * 0.42 * smoothstep(1.0, 0.62, run); float up = y + (big - 1.0) * 1.6; if (foot) wall *= mix(vec3(1.0 - 0.45 * age, 1.0 - 0.47 * age, 1.0 - 0.50 * age), vec3(1.0), smoothstep(-0.1, 1.5, up)); }',
     '  float corH = P6.x > 0.5 && (wf & 64) != 0 ? P6.y : 0.0, corTop = top;',
-    '  bool shop = (bf & 1) != 0 && (wf & 16) != 0 && foot; float base = P5.z;',
+    '  SHOPFIND float base = P5.z;',
     // glass towers, each its own rhythm (unless its flag 8 says to do as the table does): 1 wide panes, 2 bands of panels, 3 uprights
     '  if (si == 11 && (bf & 8) == 0) { float r = floor(h11(seed + 91.0) * 3.999); P4.x *= 0.75 + 0.5 * h11(seed + 92.0); if (r == 1.0) P0.xy *= 1.9; else if (r == 2.0) { P0.z = min(P0.z, 1.8); P0.w = 0.95; P2.w = 1.0; } else if (r == 3.0) K2.x = 0.30; }',
     '  float wGlass = 0.0; vec3 cGlass = vec3(0.0), nG = N; float f0 = P4.x; vec3 gTint = vec3(1.0);',
@@ -390,19 +385,19 @@
   F.FHEAD = FHEAD; F.ROOM = ROOM;
 
   F.init = function () {
-    table();
+    table(); RP.Shopfront.init();
     var low = R.qname === 'low', high = R.qname === 'high';
     var g = F.quad = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0], 3)); g.setIndex([0, 2, 1, 0, 3, 2]);
     var m = F.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0, side: T.DoubleSide });
-    m.defines = { STANDARD: '' }; if (!low) { m.defines.RELIEF = 1; } m.defines.ROOMS = 1; m.defines.MIRROR_N = high ? 7 : low ? 0 : 5; m.defines.MIRROR_K = high ? '1.75' : '2.1'; if (F.U.tSigns.value) m.defines.SIGNS = 1;
+    m.defines = { STANDARD: '' }; if (!low) { m.defines.RELIEF = 1; } m.defines.ROOMS = 1; m.defines.MIRROR_N = high ? 7 : low ? 0 : 5; m.defines.MIRROR_K = high ? '1.75' : '2.1'; 
     m.customProgramCacheKey = function () { return 'gb-facade'; }; m.shadowSide = T.BackSide;   // (only the walls turned from the sun are drawn in the shadow map: the same shadow, and the lit ones can't speckle)
     var sl = RP.Scans.L[RP.Scans.id.stone], fx = function (v) { return v.toFixed(4); };
-    var main = FMAIN.join('\n').replace('GROUNDFLOOR', RP.Shopfront.GLSL).replace('STONE_S', fx(1 / sl[1])).replace('STONE_C', 'vec3(' + [2, 3, 4].map(function (i) { return fx(1 / sl[i]); }) + ')').replace('STONE_R', fx(1 / sl[5])).replace('REAR', 'vec4(' + REAR.map(fx) + ')').replace(/\bCOMP\b/g, String(COMP)).replace(/\bMATS\b/g, String(MATS)).replace(/\bTRADES\b/g, String(TRADES));
+    var main = FMAIN.join('\n').replace('SHOPFIND', RP.Shopfront.FIND).replace('GROUNDFLOOR', RP.Shopfront.GLSL).replace('SHOPWINDOW', RP.Shopfront.WINDOW || '').replace(/\bSHOPROW\b/g, fx(RP.Shopfront.ROW || 0)).replace('STONE_S', fx(1 / sl[1])).replace('STONE_C', 'vec3(' + [2, 3, 4].map(function (i) { return fx(1 / sl[i]); }) + ')').replace('STONE_R', fx(1 / sl[5])).replace('REAR', 'vec4(' + REAR.map(fx) + ')').replace(/\bCOMP\b/g, String(COMP)).replace(/\bMATS\b/g, String(MATS)).replace(/\bTRADES\b/g, String(TRADES));
     m.onBeforeCompile = function (s) {
       Object.assign(s.uniforms, F.U, RP.Sky.U, { uSA: RP.Scans.uSA, uSB: RP.Scans.uSB });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VHEAD).replace('#include <beginnormal_vertex>', VBASE).replace('#include <begin_vertex>', VPOS);
       s.fragmentShader = s.fragmentShader
-        .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + RP.Scans.glsl() + RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR + '\n' + FHEAD + '\n' + RP.Night.HOURS + '\n' + ROOM)
+        .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + RP.Scans.glsl() + RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR + '\n' + FHEAD + '\n' + RP.Shopfront.HEAD + '\n' + RP.Night.HOURS + '\n' + ROOM)
         .replace('#include <map_fragment>', main)
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = fRough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = fMetal;')
         .replace('#include <normal_fragment_begin>', 'float faceDirection = gl_FrontFacing ? 1.0 : -1.0; vec3 normal = normalize((viewMatrix * vec4(fN, 0.0)).xyz); vec3 nonPerturbedNormal = normal;').replace('#include <normal_fragment_maps>', '')

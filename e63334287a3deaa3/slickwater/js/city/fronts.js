@@ -176,6 +176,7 @@
     }
   }
 
+  B.shed = function (t, b, sd) { return RP.Flora.hash(t.tx * 311 + b, t.tz * 97 + sd, 7) < 0.055; };   // is this building one with scaffolding over the sidewalk (shops.js asks as well)
   function wall(t, j, i) {
     if (!lay(t, j, i)) return; var s = q.st, S = j.S, face = q.wf & 3, foot = !!(q.wf & 128), H = q.y1 - q.par, corH = s.cor > 0 && q.wf & 64 ? s.ch : 0, k, n, u, y, hh = RP.Flora.hash; if (q.bf & 4 && face) balconies(j, H, foot, face !== 3); if (face !== 1 && face !== 2) return;
     var o = RP.Facade.lay(q.si, q.L, H, q.fh, q.gh, true, foot, LY), C = look(q.si, q.tint, q.sd); q.fh = o.fh;
@@ -195,15 +196,11 @@
       var a0 = Math.max(0, Math.floor((q.L - q.off - q.wl - edge) / bw)), a1 = Math.min(nb - 1, Math.floor((q.L - q.off - edge) / bw)), f1 = Math.min(nf, 9), w; for (k = 0; k < f1; k++) for (n = a0; n <= a1; n++) for (w = 0; w < o.G; w++) { if (h21(n * o.G + w + q.seed * 0.71, k + q.seed * 0.71) >= s.ac || !at(RP.Facade.win(o, n, w))) continue; y = q.gh + k * q.fh + s.sill; if (y < q.y0 || y > H - 0.5) continue; S.add('acu', q.px - q.nx * 0.1, y, q.pz - q.nz * 0.1, q.yaw); }
     }
     if (!foot || q.y0 > 1) return;
-    var shed = q.y1 > 16 && q.wl > 7 && !(q.bf & 128) && hh(t.tx * 311 + q.b, t.tz * 97 + q.sd, 7) < 0.055;
+    var shed = q.y1 > 16 && q.wl > 7 && !(q.bf & 128) && B.shed(t, q.b, q.sd);
     if (shed) {   // scaffolding over the sidewalk, while the front is mended
       n = Math.floor(q.wl / 3); var g0 = (q.wl - n * 3) / 2; for (k = 0; k < n; k++) { var ss = g0 + (k + 1) * 3; q.px = q.x0 + q.dx * (ss - 1.5); q.pz = q.z0 + q.dz * (ss - 1.5); if (!clear(2.7, 1.4)) continue; q.px = q.x0 + q.dx * ss; q.pz = q.z0 + q.dz * ss; S.add('shed', q.px, 0.15, q.pz, q.yaw); [0.25, 2.5].forEach(function (d) { solid(j, q.px + q.nx * d, q.pz + q.nz * d, 0.07, 0.07, 0.15, 3.1, q.yaw, 'metal'); }); }
     }
-    if (q.bf & 1 && q.wf & 16) {   // awnings over some shops, under their signs
-      n = Math.max(1, Math.floor(q.L / 6.2 + 0.5)); var sw = q.L / n, sy0 = q.gh - 0.22 - Math.min(0.95, q.gh * 0.24); if (shed || sy0 < 2.85) return;
-      for (k = 0; k < n; k++) { var id = k * 13 + q.seed, r1 = h11(id), r2 = h11(id + 2.3), r = hh(k + q.sd, q.si + q.b, 5); if (r > 0.36 || r1 * 0.6 + r2 * 0.4 < 0.12 || sw < 2.6 || !at((k + 0.5) * sw)) continue; if (RP.Rooms && RP.Rooms.front(q.px, q.pz)) continue; if (!clear(1.5, sw * 0.35)) continue; S.add(r < 0.13 ? 'awn1' : 'awn0', q.px, sy0, q.pz, q.yaw, (sw - 0.6) / 5, 1, CLOTH[Math.floor(r2 * 6.99)]); }
-      return;
-    }
+    if (RP.Shopfront.at(t, i)) return;   // shops (their awnings and signs: shops.js)
     // the front door
     var D = RP.Facade.street(q.si, q.bf, q.wf, q.L, o, q.seed, DR); if (D.dk < 0) return; var du = D.du, here = at(du), rise = D.rise;
     if (here && s.base === 2 && (q.si === 4 || q.si === 5 || q.si === 40 || q.si === 41) && !shed && hh(q.sd, q.b, 9) < 0.5 && !(RP.Rooms && RP.Rooms.front(q.px, q.pz)) && clear(3.9, 1.3)) { S.add('canopy', q.px, 0.15, q.pz, q.yaw, 1, 1, CLOTH[Math.floor(hh(q.sd, q.b, 10) * 4)]); S.add('poles', q.px, 0.15, q.pz, q.yaw); [-1.1, 1.1].forEach(function (o) { solid(j, q.px + q.nx * 3.48 + q.dx * o, q.pz + q.nz * 3.48 + q.dz * o, 0.05, 0.05, 0.15, 2.5, q.yaw, 'metal'); }); }
