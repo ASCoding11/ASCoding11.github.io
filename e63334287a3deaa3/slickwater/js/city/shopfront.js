@@ -198,7 +198,7 @@
   // the front of the list that runs from a to b (its left and right end, seen from outside): { f, t: its tile's key }, or null
   S.near = function (a, b) {
     if (!tiles) return null; var x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, L = Math.hypot(b[0] - a[0], b[1] - a[1]), i = Math.floor(x / 256), j = Math.floor(z / 256), best = 2.5, r = null, p, q, k;
-    for (p = -1; p < 2; p++) for (q = -1; q < 2; q++) { k = (i + p) + '_' + (j + q); if (!tiles[k]) continue; var mx = x - (i + p) * 256 - 128, mz = z - (j + q) * 256 - 128; if (Math.abs(mx) > 150 || Math.abs(mz) > 150) continue; tiles[k].f.forEach(function (f) { var d = Math.hypot(f.x - mx, f.z - mz) + Math.abs(f.L - L) * 0.5; if (d < best) { best = d; r = { f: f, t: k }; } }); }
+    for (p = -1; p < 2; p++) for (q = -1; q < 2; q++) { k = (i + p) + '_' + (j + q); if (!tiles[k]) continue; var mx = x - (i + p) * 256 - 128, mz = z - (j + q) * 256 - 128; if (Math.abs(mx) > 150 || Math.abs(mz) > 150) continue; for (var F = tiles[k].f, m = 0; m < F.length; m++) { var f = F[m], ax = f.x - mx, az = f.z - mz; if (ax > 2.5 || ax < -2.5 || az > 2.5 || az < -2.5) continue; var d = Math.sqrt(ax * ax + az * az) + Math.abs(f.L - L) * 0.5; if (d < best) { best = d; r = { f: f, t: k }; } } }
     return r;
   };
   // The same for the old houses (V.ROWS, villagehouse.js): they leave their street floor open, and it is put back here as a wall of the tile, V.G metres high, in one of
