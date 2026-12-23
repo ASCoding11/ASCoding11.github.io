@@ -27,7 +27,7 @@
 
     action: 'gunmodels weapons items fx combat player camera ai',
 
-    life: '',
+    life: 'traffic',
 
     rooms: '',
 

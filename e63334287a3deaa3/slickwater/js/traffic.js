@@ -154,7 +154,7 @@
         for (;;) {
           var ux = px - ex, uz = pz - ez, lx = Math.abs(ux * o.c - uz * o.s), lz = ux * o.s + uz * o.c;
           if (lx < o.hw + w * al + 0.2 * ac && Math.abs(lz) < o.hl + w * ac + 0.1 * al) { var back = Math.max(0, al * (o.hl) + ac * o.hw - Math.abs((ex - px) * sn + (ez - pz) * cs)); hit.g = Math.max(0, d - Math.min(step, back)); hit.v = Math.max(0, o.vx * sn + o.vz * cs); hit.o = o; return hit.g; }
-          if (!o.free || tm) break; tm = Math.min(1.4, d / Math.max(c.sp, 3)); ex += o.vx * tm; ez += o.vz * tm;             // (somebody not on rails: also where they will be when I get there)
+          if (!o.free || tm || d < 0.1) break; tm = Math.min(1.4, d / Math.max(c.sp, 3)); ex += o.vx * tm; ez += o.vz * tm;             // (somebody not on rails: also where they will be when I get there)
         }
       }
       s += step;
@@ -361,7 +361,7 @@
   // ------------------------------------------------------------------ coming and going
   // which kinds there are: by names the Cars part may bring, with what stands in until then. A share for each kind of place
   var KIND = {
-    cab: ['cab', 'taxi', 'yellowCab'], cabSuv: ['cabSuv', 'taxiSuv', 'cab', 'taxi'], sedan: ['sedan', 'saloon', 'berlina'], hatch: ['hatch', 'hatchback', 'city'], suv: ['suv', 'suvSmall', 'crossover'], big: ['suvLarge', 'suvBig', 'suv'], black: ['black', 'blackCar', 'limo', 'berlina'],
+    cab: ['cab', 'taxi', 'yellowCab', 'berlina'], cabSuv: ['cabSuv', 'taxiSuv', 'cab', 'taxi', 'berlina'], sedan: ['sedan', 'saloon', 'berlina'], hatch: ['hatch', 'hatchback', 'city'], suv: ['suv', 'suvSmall', 'crossover'], big: ['suvLarge', 'suvBig', 'suv'], black: ['black', 'blackCar', 'limo', 'berlina'],
     pickup: ['pickup'], minivan: ['minivan'], sport: ['coupe', 'sports', 'sport'], muscle: ['muscle'], van: ['van', 'cargoVan'], truck: ['truck', 'boxTruck'], bus: ['bus', 'cityBus'], trash: ['garbage', 'trash', 'rubbish', 'rubbishTruck'], food: ['foodTruck'], moto: ['motorbike', 'moto']
   };
   var PAINT = { cab: ['#f0b01e', '#eeb127', '#f2b522'], cabSuv: ['#f0b01e', '#eeb127'], black: ['#0d0e10', '#121315'], van: ['#e9e9e6', '#dcdcd8', '#c9ccce', '#3f5a78'], truck: ['#e9e9e6', '#d8d3c8'], any: ['#17181b', '#1b1c1f', '#e8e8e6', '#dfe0e0', '#8d9298', '#a4a8ac', '#5b6067', '#5b6067', '#2a3345', '#6d1f22', '#33413a', '#8c7f6a'] };
@@ -398,7 +398,7 @@
   function ringUp(n) {
     while (todo && n-- > 0) {
       var h = todo.pop(); if (!h) { ring = next; sum = nsum; todo = null; return; } var e = h.e; if (!e.ok || e.kind === 'park') continue;
-      for (var dir = 1; dir > -2; dir -= 2) { var l = dir > 0 ? e.f : e.r; for (var q = 0; q < l.length; q++) { var p = lane(e, dir, q); if (p.tight || p.L < 16 || clash(p)) continue; var i = p.m >> 1, w = p.L * (h.d < 30 ? 2.2 : 1) * (e.kind === 'street' ? 1 : 1.2) * (open(p.X[i], 1.2, p.Z[i]) ? 2.5 : 1) * (l.length > 1 ? 1.3 : 0.8); nsum += w; next.push({ p: p, w: w }); } }
+      for (var dir = 1; dir > -2; dir -= 2) { var l = dir > 0 ? e.f : e.r; for (var q = 0; q < l.length; q++) { var p = lane(e, dir, q); if (p.tight || p.L < 16 || clash(p)) continue; var i = p.m >> 1, w = p.L * (h.d < 30 ? 4 : h.d < 90 ? 2 : 1) * (e.kind === 'street' ? 1 : 1.2) * (open(p.X[i], 1.2, p.Z[i]) ? 2.5 : 1) * (l.length > 1 ? 1.3 : 0.8); nsum += w; next.push({ p: p, w: w }); } }
     }
   }
   function come(fill) {
