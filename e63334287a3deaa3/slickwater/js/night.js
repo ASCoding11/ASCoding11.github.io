@@ -106,7 +106,7 @@
     // the same for what moves, filled every frame
     movB = new T.InstancedInterleavedBuffer(new Float32Array(MAXG * 8), 8); movB.setUsage(T.DynamicDrawUsage); movG = quadG(); movG.setAttribute('aA', new T.InterleavedBufferAttribute(movB, 4, 0)); movG.setAttribute('aB', new T.InterleavedBufferAttribute(movB, 4, 4));
     mov = new T.Mesh(movG, glow.material); movWet = new T.Mesh(movG, wet.material); [mov, movWet].forEach(function (o) { o.frustumCulled = false; o.visible = false; R.scene.add(o); }); mov.renderOrder = 8; movWet.renderOrder = 4;
-    if (RP.City && RP.City.on) { var ch = function () { dirty = glowDirty = true; }; RP.City.on('tile', ch); RP.City.on('drop', ch); }
+    if (RP.City && RP.City.on) { var ch = function () { dirty = glowDirty = true; }; RP.City.on('tile', ch); RP.City.on('drop', ch); N.stale = ch; }   // (N.stale(): somebody added lamps to a tile's t.night after it came)
   };
   // and what a river mirrors of one: long and broken up, because every wave shows you the lamp from another place. The sums are those of the
   // sun's glitter (water.js), on the same waves; the strip is as wide as the waves can throw the light sideways

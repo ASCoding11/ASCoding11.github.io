@@ -118,10 +118,13 @@
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
+      city/landmarks/chelsealeft
       city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
+      city/landmarks/chelsea-soho2
+      city/landmarks/chelsea-left
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
@@ -129,6 +132,7 @@
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/chelsea-own
+      city/landmarks/villagesmarks
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
@@ -136,6 +140,8 @@
       city/landmarks/sohorows
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
+      city/landmarks/downtownmore
+      city/landmarks/fultonstreet
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -178,6 +184,7 @@
       garage
       cans
       transit
+      stops
       es/cars`,
 
     action: `
@@ -239,10 +246,13 @@
       sets/ships
       sets/marina
       sets/landings
+      sets/westpads
+      sets/sights
       sets/under
       sets/wedding
       city/yards
       city/rooftops
+      city/riverside
       city/edges
       city/play
       es/yards`,
@@ -250,6 +260,7 @@
     story: `
       talk
       story/lines/any
+      story/lines/cards
       story/lines/borrowed-time
       story/lines/lunch-rush
       story/lines/wedding-cake
@@ -279,6 +290,7 @@
       story/points
       story/tower
       story/tram
+      story/cards
       story/cctv
       story/m01
       story/m02
@@ -321,6 +333,7 @@
       menu
       locker
       mycars
+      roofads
       credits
       here
       hints

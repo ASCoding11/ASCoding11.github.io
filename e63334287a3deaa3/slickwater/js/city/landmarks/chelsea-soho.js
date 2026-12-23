@@ -16,6 +16,16 @@
   S('shStone', { kind: 0, tex: 'stone', wall: '#a79d8a' }); S('shBrownT', { kind: 0, tex: 'stone', wall: '#6e5748' });
   // iron plates full of round glass, to light the cellar
   S('shVault', { kind: 2, bay: 0.16, fh: 0.16, h: 0.05, w: 0.1, mw: 0.05, wall: '#3b3d3c', sp: '#8d9a94', mu: '#3b3d3c', tex: 'stucco', grit: 0.5, e: 0 });
+  // a cut or rounded corner between two iron fronts: the short sides of the outline between them, with glass and the same mouldings (F: the fronts' sides; o as for V.iron; o.wall: brick or stone above the street floor)
+  ['cream', 'white', 'grey', 'blue', 'tan', 'dark', 'black', 'olive', 'red', 'sand'].forEach(function (c) { S('i' + c + 'V', { bay: 1, w: 0.92, h: 3.05, sill: 0.42, px: 1, dep: 0.12, fr: 0.05, e: 0 }, 'i' + c + 'W'); });
+  V.corner = function (k, P, F, o) {
+    var n = P.length / 2, c = 'i' + o.c, f = o.st > 1 ? (o.H - o.h - o.g) / (o.st - 1) : 0; k.at(); F.forEach(function (a) {
+      var j = (a + 1) % n, Q = [], i, len = function (i) { var q = (i + 1) % n; return Math.hypot(P[q * 2] - P[i * 2], P[q * 2 + 1] - P[i * 2 + 1]); }; while (F.indexOf(j) < 0 && len(j) < 4.6 && Q.length < 8) { Q.push(j); j = (j + 1) % n; } if (!Q.length || F.indexOf(j) < 0) return;
+      var R = [], e = 0.05, one = Q.length === 1; Q.concat([j]).forEach(function (i) { R.push(P[i * 2], P[i * 2 + 1]); });
+      for (i = 0; i + 3 < R.length; i += 2) { var dx = R[i + 2] - R[i], dz = R[i + 3] - R[i + 1], l = Math.hypot(dx, dz), x = dz / l * e, z = -dx / l * e, w = function (y0, y1, s, fl) { k.wall(R[i] + x, R[i + 1] + z, R[i + 2] + x, R[i + 3] + z, y0, y1, s, fl ? { n: 1, fl: fl, e: one ? 0.35 : 0 } : null); }, glass = !one || l > 1.7; w(0, o.g, glass ? c + (one ? 'G' : 'V') : c + 'P', glass ? 1 : 0); if (o.st > 1) w(o.g, o.H - o.h, o.wall ? (l > 1.7 ? 'sh' + o.wall : 'sh' + o.wall + 'P') : glass ? c + (one ? 'W' : 'V') : c + 'P', glass ? o.st - 1 : 0); w(o.H - o.h, o.H, c + 'P'); }
+      k.cornice(R, o.H - o.h, V.crown(o.h, 0.95), c + 'P', { open: true }); for (i = 1; i < (o.wall ? 2 : o.st); i++) k.cornice(R, o.g + (i - 1) * f - 0.3, V.belt(0.42, i === 1 ? 0.5 : 0.3), c + 'P', { open: true });
+    });
+  };
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   function sides(r, fn) { for (var i = 0; i < r[9].length; i += 2) { var s = V.side(r[3], r[9][i]), l = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]); fn(s, r[9][i + 1], l, i / 2); } }
   // what V.iron needs: the whole front (i), or only the street floor under a brick one (m)
@@ -43,7 +53,7 @@
         if (r[10].ped && l > 6 && !i) { p = Math.min(5, l * 0.45) / 2; k.poly([[l / 2 - p, o.H, 0.6], [l / 2 + p, o.H, 0.6], [l / 2, o.H + p * 0.6, 0.6]], c + 'P', { n: [0, 0, 1] }); k.quad([l / 2 - p, o.H, 0.7], [l / 2, o.H + p * 0.6 + 0.1, 0.7], [l / 2, o.H + p * 0.6 + 0.1, 0], [l / 2 - p, o.H, 0], c + 'P', P0); k.quad([l / 2, o.H + p * 0.6 + 0.1, 0.7], [l / 2 + p, o.H, 0.7], [l / 2 + p, o.H, 0], [l / 2, o.H + p * 0.6 + 0.1, 0], c + 'P', P0); }
       }
       if (r[10].pl && !i && l > 5) { p = plat(o, l, r); V.solid(k, p[0], p[1], 0, 1.15, 0, 0.5); }
-    }); k.at();
+    }); if (r[5] !== 'l') { var o = front(r, V.side(r[3], r[9][0]), r[9][1], 9, 0); V.corner(k, r[3], r[9].filter(function (v, i) { return i % 2 === 0; }), { H: o.H, st: o.st, g: o.g, h: o.h, c: o.c, wall: o.wall }); } k.at();
   }
   function detail(k, r) {
     if (r[5] === 'l') return V.loft.detail(k, loft(r)); var x = r[10], all = 0; sides(r, function (s, n) { all += n * r[8]; });
@@ -70,7 +80,7 @@
   }
   function loft(r) { return r.loft || (r.loft = [r[0], r[1], r[2], r[3], r[4], r[6], r[7], r[8], r[9].filter(function (v, i) { return i % 2 === 0; }), r[11]]); }
   V.SOHO.forEach(function (G, gi) {
-    G.forEach(function (r) { if (r[5] !== 'l') sides(r, function (s, n, l, i) { var o = front(r, s, n, l, i); if (l > 2.6) V.GRAND.push({ a: o.a, b: o.b, H: o.H, g: o.g, n: n, c: o.c, d: o.d }); }); });   // (the shops between the columns: shopfront.js)
+    G.forEach(function (r) { if (r[5] === 'l') V.loft.fronts(loft(r)).forEach(function (o) { o.r = r; o.G = G; V.GRAND.push(o); }); else sides(r, function (s, n, l, i) { var o = front(r, s, n, l, i); if (l > 2.6) V.GRAND.push({ a: o.a, b: o.b, H: o.H, g: o.g, n: n, c: o.c, d: o.d, r: r, G: G }); }); });   // (the shops between the columns: shopfront.js)
     L.add('soho' + gi, { local: true, rows: G, x: G[0][1], z: G[0][2], near: 90, high: 18, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });
   });
 })();

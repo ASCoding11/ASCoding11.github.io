@@ -127,7 +127,7 @@
     var q = R.q.sea, seg = q === 2 ? 200 : q === 1 ? 140 : 12, g = new T.PlaneGeometry(2, 2, seg, seg), INNER = 420, OUTER = 9000, gi; g.rotateX(-Math.PI / 2);   // fine under the camera, out past the horizon
     var gp = g.attributes.position; for (gi = 0; gi < gp.count; gi++) { var ux = gp.getX(gi), uz = gp.getZ(gi); gp.setX(gi, ux * INNER + Math.pow(Math.abs(ux), 4) * ux * (OUTER - INNER)); gp.setZ(gi, uz * INNER + Math.pow(Math.abs(uz), 4) * uz * (OUTER - INNER)); }
     var tex = new T.DataTexture(PLAN || new Uint8Array(2), PLAN ? NX * PN : 1, PLAN ? NZ * PN : 1, T.RGFormat, T.UnsignedByteType); tex.anisotropy = 4; tex.magFilter = T.LinearFilter; tex.minFilter = T.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.unpackAlignment = 1; tex.needsUpdate = true;
-    var u = Object.assign(T.UniformsUtils.clone(T.UniformsLib.fog), { uTime: { value: 0 }, tLand: { value: tex }, tWave: { value: wavePicture(q ? 512 : 256) }, uSwell: { value: q > 0 ? 1 : 0 }, tWake: { value: null }, uWake: { value: new T.Vector4(0, 0, 1, 0) } }, RP.Sky.U, RP.CityLight.U, { uHazeRing: RP.Sky.fogU });
+    var u = Object.assign(T.UniformsUtils.clone(T.UniformsLib.fog), { uTime: { value: 0 }, tLand: { value: tex }, tWave: { value: wavePicture(q ? 512 : 256) }, uSwell: { value: q > 0 ? 1 : 0 }, tWake: { value: null }, uWake: { value: new T.Vector4(0, 0, 1, 0) } }, RP.Sky.U, RP.CityLight.U, { uHazeRing: RP.Sky.fogU, uRain: RP.Facade.U.uRain });
     if (RP.Sky.roomU) u.uRooms = RP.Sky.roomU;
     var wv = WAVES.map(function (w) { return 'vec4(' + w.map(function (n) { return n.toFixed(3); }).join(',') + ')'; });
     S.mat = new T.ShaderMaterial({
@@ -139,8 +139,11 @@
         '  h *= uSwell * (1.0 - smoothstep(150.0, 400.0, length(p.xz - cameraPosition.xz))); w.y += h; vW = w.xyz; vH = h;',   // (the grid is too coarse for it further out)
         '  vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;', '#include <fog_vertex>', '}'].join('\n'),
       fragmentShader: [
-        RP.Sky.GLSL, 'uniform float uTime; uniform sampler2D tLand; uniform sampler2D tWave; uniform sampler2D tWake; uniform vec4 uWake; varying vec3 vW; varying float vH;', '#include <fog_pars_fragment>', RP.CityLight.MIRROR,
+        RP.Sky.GLSL, 'uniform float uRain; uniform float uTime; uniform sampler2D tLand; uniform sampler2D tWave; uniform sampler2D tWake; uniform vec4 uWake; varying vec3 vW; varying float vH;', '#include <fog_pars_fragment>', RP.CityLight.MIRROR,
         'float net(vec2 p){ vec2 i = floor(p), f = p - i; float a = 8.0, b = 8.0; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(float(x), float(y)), c = mod(i + g, 289.0), d = g + fract(sin(vec2(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)))) * 4375.85) - f; float l = dot(d, d); if (l < a) { b = a; a = l; } else if (l < b) b = l; } return sqrt(b) - sqrt(a); }',
+        // rain on it: each drop leaves a ring that widens and dies, one to a square of the grid (xy: slope, z: the bright crown of the first moment)
+        'vec4 h4(vec2 c){ return fract(sin(vec4(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)), dot(c, vec2(7.13, 41.9)), dot(c, vec2(19.7, 3.3)))) * 4375.85); }',
+        'vec3 drops(vec2 p, float w){ vec2 c = floor(p), f = p - c - 0.5; vec4 h = h4(mod(c, 289.0)); float a = uTime * (0.9 + 0.5 * h.x) + h.y * 9.0, n = floor(a), t = a - n; vec4 g = h4(mod(c, 289.0) + mod(n, 97.0) * 1.7); if (g.w > uRain) return vec3(0.0); vec2 d = f - (g.xy - 0.5) * 0.45; float l = length(d) + 1e-4, q = (l - t * 0.30) / (0.030 + w); float k = exp(-q * q) * (1.0 - t); return vec3(d / l * k * -q, smoothstep(0.06 + w, 0.0, l) * smoothstep(0.16, 0.0, t)); }',
         'void main(){',
         '  vec3 V = cameraPosition - vW; float dist = length(V); V /= dist; vec2 p = vW.xz; vec2 lu = (p - vec2(' + X0 + '.0, ' + Z0 + '.0)) / vec2(' + NX * PX + '.0, ' + NZ * PX + '.0), lo = step(vec2(0.0), lu) * step(lu, vec2(1.0));',
         '  vec2 plan = texture2D(tLand, lu).rg; float land = plan.r * lo.x * lo.y;',
@@ -152,6 +155,7 @@
         '  else {',
         S.SLOPE,
         '  float wk = 0.0; if (uWake.w > 0.0) { vec2 q = (p - uWake.xy) / uWake.z + 0.5; if (q.x > 0.002 && q.x < 0.996 && q.y > 0.002 && q.y < 0.996) { vec4 c = texture2D(tWake, q); wk = c.r; sl += (vec2(texture2D(tWake, q + vec2(0.002, 0.0)).g, texture2D(tWake, q + vec2(0.0, 0.002)).g) - c.g) * 1.3; } }',
+        '  float crown = 0.0; if (uRain > 0.02) { spread += 0.0035 * uRain; float px = max(length(dFdx(p)), length(dFdy(p))), k = smoothstep(0.10, 0.03, px); if (k > 0.0) { vec3 a = drops(p * 2.3, px * 2.3), b = drops(p.yx * 3.7 + 11.3, px * 3.7); sl += (a.xy * 1.5 + b.yx * 1.1) * k; crown = (a.z + b.z * 0.7) * k; } }',
         '  vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y)); float rough = sqrt(spread);',
         '  vec3 Nv = normalize(N + vec3(V.x, 0.0, V.z) * rough * 1.1 * (1.0 - V.y)); float cv = max(dot(Nv, V), 0.02), fres = 0.02 + 0.98 * pow(1.0 - cv, 5.0 * exp(-2.0 * rough)) / (1.0 + 16.0 * pow(rough, 1.5));',
         '  vec3 rf = reflect(-V, Nv); rf.y = abs(rf.y) + 0.01; rf = normalize(rf); vec3 refl = cityMirror(vW + vec3(0.0, 0.3, 0.0), rf, 1.5 + rough * 22.0);',
@@ -160,6 +164,7 @@
         '  vec3 col = mix(body, refl, fres);',
         '  vec3 H = normalize(uSunDir + V); vec2 hs = -H.xz / max(H.y, 0.05) - sl; float s2 = spread * 0.5 + 0.0009;',
         '  float gl = exp(-0.5 * dot(hs, hs) / s2) / (6.2832 * s2) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0)) / (4.0 * pow(max(H.y, 0.2), 4.0) * max(V.y, 0.06)); col += uSunC * min(gl * 0.55, 9.0) * sun;',
+        '  col += lit * 0.13 * crown;',
         // it laps at the walls and piers: a thin, broken line of foam
         '  if (land > 0.02 && dist < 110.0) { float f1 = (texture2D(tWave, p * 0.31 + uTime * 0.02).a + texture2D(tWave, p.yx * 0.47 - uTime * 0.017).a + texture2D(tWave, vec2(p.x + p.y, p.x - p.y) * 0.19 + uTime * 0.011).a) / 3.0; col = mix(col, lit * 0.26, smoothstep(0.30, 0.55, land) * smoothstep(0.53, 0.68, f1) * 0.35 * (1.0 - smoothstep(30.0, 110.0, dist))); }',
         '  if (wk > 0.01) { vec2 o = p + texture2D(tWave, p * 0.11).xy * 0.16; float n = min(net(o * 1.15), 0.06 + net(o * 2.9) * 0.8), op = wk * 0.62; n = (1.0 - smoothstep(op * 0.45, op + 0.07, n)) * smoothstep(0.01, 0.22, wk);',
