@@ -82,7 +82,7 @@ function openPanel() {
       { id: 'o', name: TX('Outfits'), items: items('outfit'), back: true, noneName: TX('Your runner'), noneDesc: TX('Cap, goggles, backpack and scarf, in your colour.'), draw: (no, cv, back) => BF.icon(no, X.color, back, 96, cv) },
       { id: 'c', name: TX('Celebrations'), items: items('cheer'), drawNone: true, noneName: TX('Usual confetti'), noneDesc: TX('The confetti everyone gets.'), draw: (no, cv) => window.BlockFits.cheerIcon(no, cv, X.color) }
     ],
-    worn: slot => look[slot],
+    worn: slot => can(slot === 'o' ? 'outfit' : 'cheer', look[slot]) ? look[slot] : 0,
     pick(slot, no) { look[slot] = no; save(); X.changed(); },
     close() {}
   });

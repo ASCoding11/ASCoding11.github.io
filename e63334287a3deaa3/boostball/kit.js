@@ -2242,6 +2242,8 @@ function wear(slot,it){
   else{const o=saved();if(it)o[SLOTS[slot]]=it.id;else delete o[SLOTS[slot]];G.store.set('kit',JSON.stringify(o))}
   G.setKit(mine());paintMenu();
 }
+// "Wear it" in the shop, just after a drop (index.html, gameshop:wear): put it on, with its tab open. True once it is known
+function wearId(id){for(let s=0;s<SLOTS.length;s++){const it=items(s).find(x=>x.id===id);if(it&&owns(it)){tab=s;note='';wear(s,it);const b=document.getElementById('kit');if(b)b.scrollIntoView({block:'center'});return true}}return false}
 function botKit(){const r=(L,p)=>{if(Math.random()>=p)return 0;let i;do{i=1+Math.floor(Math.random()*(L.length-1))}while(!L[i]||L[i].gift);return i};   /* never a gift, nor a number this file does not know */return G.kitOf([r(DECALS,.7),r(TRAILS,.7),r(GOALS,.8),r(TOPPERS,.3),r(HATS,.3),r(WHEELS,.4)])}
 let tab=0,note='',swKey='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2333,7 +2335,7 @@ function garageFrame(Gr,dt){
   return false;
 }
 
-return{has,dress,wheel,release,trail,goal,warmGoal,warmed,get stage(){return mainStage},update,clearGoal,garageFrame,mine,menu,botKit,preview,engine,TOPPERS,HATS,WHEELS,ENGINES,
+return{has,dress,wheel,release,trail,goal,warmGoal,warmed,get stage(){return mainStage},update,clearGoal,garageFrame,mine,wearId,menu,botKit,preview,engine,TOPPERS,HATS,WHEELS,ENGINES,
   DECALS,TRAILS,GOALS,CELL,paintDecal,decalSwatch,sheet,get stage(){return mainStage},get sprites(){return mainSpr},get pv(){return pv},get cur(){return cur},setTab(i){tab=i;paintMenu()},
   counts:()=>LISTS.map(L=>L.length-1)};
 };

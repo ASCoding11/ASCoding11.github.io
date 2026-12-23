@@ -806,7 +806,7 @@ function fill(){
   if(!built)return;
   for(const b of $('wdTabs').children)b.setAttribute('aria-pressed',String(b.dataset.t===tab));
   $('wdNote').textContent=TABS.find(t=>t[0]===tab)[2];
-  const L=LISTS[tab],cur=pick4[SLOT_I[tab]],g=$('wdGrid');g.innerHTML='';
+  const L=LISTS[tab],cur=can(tab,pick4[SLOT_I[tab]])?pick4[SLOT_I[tab]]:0,g=$('wdGrid');g.innerHTML='';
   for(let n=0;n<L.length;n++){
     if(!can(tab,n))continue;
     const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(n===cur));

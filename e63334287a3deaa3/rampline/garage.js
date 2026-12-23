@@ -792,7 +792,7 @@ function access(){if(!X.on&&X.G.overlay==='garage')X.showOverlay('menu');const w
 Object.assign(api,{build,parse,wire,honk,access,open,
   // the way in, at the end of the Garage card (index.html asks only while X.on)
   button(box){const r=document.createElement('div');r.className='row';r.style.marginTop='12px';
-    const won=document.documentElement.classList.contains('gs-player'),b=X.mkBtn(won?'Prize garage':'Captain’s garage','sm coral',open);if(!won)b.title='Hidden for now: only the site’s captains see this';r.appendChild(b);
+    const won=document.documentElement.classList.contains('gs-player'),b=X.mkBtn(won?'Prize garage':'Captain’s garage','sm coral',open);b.id='gxOpen';if(!won)b.title='Hidden for now: only the site’s captains see this';r.appendChild(b);
     if(cs.car||cs.paint||cs.wheels||cs.smoke||cs.horn){const s=document.createElement('span');s.className='note';s.textContent=cs.car?CARS[cs.car].name:'Extras on';r.appendChild(s)}
     box.appendChild(r)},
   CARS,PAINTS,WHEELS,SMOKES,HORNS,GROUPS});

@@ -306,19 +306,19 @@ function build(){
   $('wdDone').onclick=close;sec.addEventListener('pointerdown',e=>{if(e.target===sec)close()});
   sec.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
   for(const b of $('wdTabs').children)b.onclick=()=>{tab=+b.dataset.t;fill()};
-  $('wdPlay').onclick=()=>flourish($('wdFelt').querySelector('.seat'),kit[3]);
+  $('wdPlay').onclick=()=>flourish($('wdFelt').querySelector('.seat'),worn()[3]);
 }
 function preview(){
-  const f=kit[2],ini=(A.myName||'You');
-  $('wdFelt').innerHTML='<div class="cl" style="'+feltStyle(f)+'">'+feltPat(f)+'</div><div class="seat"><div class="hole">'+A.cardHTML(-1,backCls(kit[1]),'')+A.cardHTML(-1,backCls(kit[1]),'')+'</div>'+
-    '<div class="plate">'+avBox(kit[0])+'<div class="meta"><b data-noi18n>'+A.esc(ini)+'</b><span>2,000</span></div></div></div>';
-  $('wdPlay').hidden=!kit[3];
+  const k=worn(),f=k[2],ini=(A.myName||'You');
+  $('wdFelt').innerHTML='<div class="cl" style="'+feltStyle(f)+'">'+feltPat(f)+'</div><div class="seat"><div class="hole">'+A.cardHTML(-1,backCls(k[1]),'')+A.cardHTML(-1,backCls(k[1]),'')+'</div>'+
+    '<div class="plate">'+avBox(k[0])+'<div class="meta"><b data-noi18n>'+A.esc(ini)+'</b><span>2,000</span></div></div></div>';
+  $('wdPlay').hidden=!k[3];
 }
 function fill(){
   for(const b of $('wdTabs').children)b.setAttribute('aria-pressed',String(+b.dataset.t===tab));
   $('wdNote').textContent=TABS[tab][2];
   const L=LISTS[tab],g=$('wdGrid');let h='';
-  for(let n=0;n<=L.length;n++)if(can(tab,n))h+='<button type="button" data-n="'+n+'" aria-pressed="'+(kit[tab]===n)+'"><span class="wd-pic">'+pic(tab,n)+'</span><span>'+A.esc(n?L[n-1][0]:NONE[tab])+'</span>'+(n?'<em class="r-'+L[n-1][1]+'">'+A.esc(L[n-1][1][0].toUpperCase()+L[n-1][1].slice(1))+'</em>':'')+'</button>';
+  for(let n=0;n<=L.length;n++)if(can(tab,n))h+='<button type="button" data-n="'+n+'" aria-pressed="'+(worn()[tab]===n)+'"><span class="wd-pic">'+pic(tab,n)+'</span><span>'+A.esc(n?L[n-1][0]:NONE[tab])+'</span>'+(n?'<em class="r-'+L[n-1][1]+'">'+A.esc(L[n-1][1][0].toUpperCase()+L[n-1][1].slice(1))+'</em>':'')+'</button>';
   g.innerHTML=h;
   for(const b of g.children)b.onclick=()=>choose(+b.dataset.n);
 }

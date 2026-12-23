@@ -279,11 +279,11 @@ function fill(){
   for(const b of $('wdTabs').children)b.setAttribute('aria-pressed',String(+b.dataset.t===tab));
   $('wdNote').textContent=TABS[tab][1];
   const L=LISTS[tab],g=$('wdGrid');g.innerHTML='';
-  for(let n=0;n<=L.length;n++){if(!can(tab,n))continue;const b=document.createElement('button');b.type='button';b.dataset.n=n;b.setAttribute('aria-pressed',String(kit[tab]===n));b.appendChild(tile(tab,n));
+  for(let n=0;n<=L.length;n++){if(!can(tab,n))continue;const b=document.createElement('button');b.type='button';b.dataset.n=n;b.setAttribute('aria-pressed',String(worn()[tab]===n));b.appendChild(tile(tab,n));
     const sp=document.createElement('span');sp.textContent=n?L[n-1][0]:NONE[tab];b.appendChild(sp);
     if(n){const em=document.createElement('em');em.className='r-'+L[n-1][1];em.textContent=L[n-1][1][0].toUpperCase()+L[n-1][1].slice(1);b.appendChild(em)}
     b.onclick=()=>choose(n);g.appendChild(b)}
-  $('wdTry').hidden=!(tab>0&&kit[tab]);
+  $('wdTry').hidden=!(tab>0&&worn()[tab]);
 }
 function choose(n){kit[tab]=n;A.store.set('wardrobe',kit.slice());fill();if(tab>0&&n)demo();A.changed()}
 function loop(t){if(!isOpen)return;raf=requestAnimationFrame(loop);const c=$('wdPrev'),g=c.getContext('2d'),s=t/1000;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,460,460);

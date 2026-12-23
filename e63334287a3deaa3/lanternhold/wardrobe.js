@@ -220,7 +220,7 @@ function fill(){
   for(const b of $('wdTabs').children)b.classList.toggle('on',+b.dataset.t===tab);
   $('wdNote').textContent=TABS[tab][1];
   const L=LISTS[tab],g=$('wdGrid');g.innerHTML='';
-  for(let n=0;n<=L.length;n++){if(!can(tab,n))continue;const b=document.createElement('button');b.type='button';b.dataset.n=n;if(kit[tab]===n)b.className='on';b.setAttribute('aria-pressed',String(kit[tab]===n));b.appendChild(tile(tab,n));
+  for(let n=0;n<=L.length;n++){if(!can(tab,n))continue;const b=document.createElement('button');b.type='button';b.dataset.n=n;const on=worn()[tab]===n;if(on)b.className='on';b.setAttribute('aria-pressed',String(on));b.appendChild(tile(tab,n));
     const sp=document.createElement('span');sp.textContent=n?L[n-1][0]:NONE[tab];b.appendChild(sp);
     if(n){const em=document.createElement('em');em.className='r-'+L[n-1][1];em.textContent=L[n-1][1][0].toUpperCase()+L[n-1][1].slice(1);b.appendChild(em)}
     b.onclick=()=>{kit[tab]=n;save();fill();A.changed()};g.appendChild(b)}

@@ -607,13 +607,13 @@ function renderThumb(geo,slot){
 }
 function renderTab(){
   const sec=$('kit');for(const b of sec.querySelectorAll('.ktabs button'))b.setAttribute('aria-pressed',String(b.dataset.k===UI.tab));
-  const slot=UI.tab,si=SLOTS.indexOf(slot),grid=$('kitGrid');grid.textContent='';
-  const tile=(n,name)=>{const b=el('button','ktile');b.type='button';b.setAttribute('aria-pressed',String(myKit[si]===n));
+  const slot=UI.tab,si=SLOTS.indexOf(slot),grid=$('kitGrid'),cur=can(slot,myKit[si])?myKit[si]:0;grid.textContent='';
+  const tile=(n,name)=>{const b=el('button','ktile');b.type='button';b.setAttribute('aria-pressed',String(cur===n));
     if(n){const im=new Image();im.alt='';im.src=tileThumb(slot,n);b.appendChild(im)}else b.appendChild(el('span','knone','–'));
     b.appendChild(el('span','',X.esc(name)));b.onclick=()=>{wear(slot,n);X.sfx('pick')};grid.appendChild(b)};
   tile(0,slot==='hat'||slot==='tool'?'None':'Off');
   ITEMS[slot].forEach((it,i)=>{if(can(slot,i+1))tile(i+1,it[0])});
-  const cur=myKit[si],it=cur?ITEMS[slot][cur-1]:null;
+  const it=cur?ITEMS[slot][cur-1]:null;
   $('kitDesc').innerHTML=it?'<b>'+X.esc(it[0])+'</b>'+X.esc(it[3]):'<b>'+(slot==='hat'?'No hat':slot==='tool'?'The plain blaster':'Nothing extra')+'</b>'+(slot==='hat'?'Just the visor, as usual.':slot==='tool'?'Tagging works the same with every tool: it is only the look.':'Catching someone looks the same as always.');
   $('kitPlay').hidden=!(slot==='splash'||slot==='caught')||!cur;
 }
