@@ -337,7 +337,7 @@
       var t = ev.changedTouches[0], r = e.objective.getBoundingClientRect();
       if (t.clientX > r.left && t.clientX < r.right && t.clientY > r.top - 8 && t.clientY < r.bottom + 8) { H.obj.hintT = 6; cls(e.objective, 'calm', false); }
     }, { passive: true });
-    H.tb = {}; ['tReload', 'tCover', 'tStealth', 'tThrow', 'tFire', 'tWheel', 'tSwitch'].forEach(function (id) { H.tb[id] = $(id); });
+    H.tb = {}; ['tReload', 'tCover', 'tStealth', 'tThrow', 'tFire', 'tWheel', 'tSwitch', 'tHorn'].forEach(function (id) { H.tb[id] = $(id); });
   };
   // the one contextual button: what it would do is written on it
   function useButton(act, text) {
@@ -387,7 +387,7 @@
     // ---- prompts
     if (RP.touch) {
       if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');
-      cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover'); cls(H.tb.tSwitch, 'hide', !H.maySwap());
+      cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover'); cls(H.tb.tSwitch, 'hide', !H.maySwap()); cls(H.tb.tHorn, 'hide', !p.vehicle || !!(p.vehicle.ty.water || p.vehicle.ty.air));
     } else {
       var pr = '';
       if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
