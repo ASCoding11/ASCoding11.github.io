@@ -1,0 +1,45 @@
+list: y_g_peruchile
+# Name a city or town in Peru or Chile
+
+[said]
+Lima
+Santiago
+Cusco
+--- 3
+Valparaiso
+Arequipa
+Trujillo
+Iquitos
+Punta Arenas
+Vina del Mar
+Concepcion
+--- 10
+Nazca
+Antofagasta
+Puno
+Arica
+Chiclayo
+San Pedro de Atacama
+Piura
+La Serena
+Iquique
+Puerto Montt
+Huaraz
+Tacna
+Pisco
+Callao
+Ollantaytambo
+Puerto Maldonado
+Temuco
+Valdivia
+Aguas Calientes
+
+[gem]
+Calama
+Rancagua
+Chachapoyas
+Puerto Natales
+Ica
+Mancora
+Huancayo
+Pucon

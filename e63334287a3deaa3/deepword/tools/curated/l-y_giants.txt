@@ -1,0 +1,42 @@
+list: y_giants
+# Name an elephant, rhino, hippo or another giant land animal (living or extinct)
+
+[said]
+Elephant
+Hippopotamus
+Rhinoceros
+--- 3
+Giraffe
+African elephant
+Woolly mammoth
+Asian elephant
+White rhino
+Black rhino
+Polar bear
+--- 10
+Bison
+T. rex
+Mastodon
+Brachiosaurus
+Moose
+Grizzly bear
+Brontosaurus
+Cape buffalo
+Woolly rhino
+Kodiak bear
+African bush elephant
+Diplodocus
+African forest elephant
+Triceratops
+Water buffalo
+Gorilla
+
+[gem]
+Gaur
+Javan rhino
+Sumatran rhino
+Giant ground sloth
+Paraceratherium
+Deinotherium
+Columbian mammoth
+Argentinosaurus

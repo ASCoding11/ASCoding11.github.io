@@ -1,0 +1,44 @@
+list: y_g_chicago
+# Name a famous sight or place to visit in Chicago
+
+[said]
+Willis Tower
+The Bean
+Navy Pier
+--- 3
+Millennium Park
+Wrigley Field
+Soldier Field
+Magnificent Mile
+Shedd Aquarium
+Field Museum
+Lincoln Park Zoo
+--- 10
+Art Institute of Chicago
+United Center
+Lake Michigan
+Museum of Science and Industry
+O'Hare Airport
+Grant Park
+John Hancock Center
+Adler Planetarium
+Chicago Theatre
+Buckingham Fountain
+Chicago River
+Michigan Avenue
+Lincoln Park
+Tribune Tower
+Guaranteed Rate Field
+Water Tower Place
+Chicago Riverwalk
+Skydeck
+Trump Tower
+
+[gem]
+Garfield Park Conservatory
+Robie House
+The Rookery
+Chicago Water Tower
+Baha'i Temple
+Marina City
+Oriental Institute

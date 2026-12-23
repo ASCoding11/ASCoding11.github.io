@@ -1,0 +1,41 @@
+list: y_butterorcream
+# Name a food with butter or cream in its name
+
+[said]
+peanut butter
+ice cream
+butter chicken
+--- 3
+cream cheese
+butterscotch
+whipped cream
+sour cream
+buttermilk pancakes
+butterfinger
+cookies and cream
+--- 10
+cream of mushroom soup
+creamed corn
+buttered popcorn
+creme brulee
+apple butter
+butter cookies
+almond butter
+butter pecan ice cream
+peanut butter and jelly
+bread and butter
+boston cream pie
+cream puff
+butternut squash
+buttermilk biscuits
+garlic butter
+buttercream frosting
+cream pie
+
+[gem]
+bavarian cream
+butter mochi
+clotted cream
+cream of wheat
+creamed chipped beef
+creme fraiche

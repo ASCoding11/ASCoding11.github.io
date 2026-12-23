@@ -1,0 +1,36 @@
+list: y_sp_clubunited
+# Name a soccer club with "United" in its name
+
+[said]
+Manchester United
+Newcastle United
+D.C. United
+--- 3
+West Ham United
+Leeds United
+Minnesota United
+Sheffield United
+Atlanta United
+Oxford United
+Cambridge United
+--- 10
+Peterborough United
+Carlisle United
+Rotherham United
+Scunthorpe United
+Dundee United
+Colchester United
+Hartlepool United
+Torquay United
+Hereford United
+Sutton United
+
+[gem]
+Buriram United
+Western United
+Ayr United
+Bali United
+Ebbsfleet United
+Galway United
+Incheon United
+Jeju United

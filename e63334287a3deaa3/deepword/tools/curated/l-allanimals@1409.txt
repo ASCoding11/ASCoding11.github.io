@@ -1,0 +1,38 @@
+prompt: 1409 | Name an animal with a double E in its name
+
+[said]
+Deer
+Bee
+Sheep
+--- 3
+Cheetah
+Bumblebee
+Reindeer
+Eel
+Meerkat
+Chimpanzee
+Manatee
+--- 10
+Beetle
+White-tailed deer
+Parakeet
+Steer
+Electric eel
+Killer bee
+Leech
+Killdeer
+Wildebeest
+Mule deer
+Chickadee
+Moray eel
+Dung beetle
+Sheepdog
+Geese
+Bighorn sheep
+
+[gem]
+Pewee
+Bee-eater
+Sweetlips
+Honeycreeper
+Greenfinch

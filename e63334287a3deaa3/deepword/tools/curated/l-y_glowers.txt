@@ -1,0 +1,37 @@
+list: y_glowers
+# Name an animal that glows or lights up
+
+[said]
+Firefly
+Jellyfish
+Anglerfish
+--- 3
+Glowworm
+Lanternfish
+Squid
+Scorpion
+Fish
+Octopus
+Shrimp
+--- 10
+Plankton
+Coral
+Shark
+Worm
+Crystal jellyfish
+Krill
+Comb jelly
+Viperfish
+Dragonfish
+Starfish
+Vampire squid
+
+[gem]
+Railroad worm
+Hawaiian bobtail squid
+Cookiecutter shark
+Sea pansy
+Flashlight fish
+Sea pickle
+Click beetle
+Gulper eel

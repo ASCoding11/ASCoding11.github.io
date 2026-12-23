@@ -1,0 +1,40 @@
+list: y_film_color
+# Name a movie with a color in its title
+
+[said]
+Black Panther
+Snow White and the Seven Dwarfs
+Turning Red
+--- 3
+The Pink Panther
+Black Widow
+Black Adam
+Red Notice
+Men in Black
+The Color Purple
+Yellow Submarine
+--- 10
+Green Lantern
+Green Book
+Blue Beetle
+White Christmas
+Red One
+The Black Cauldron
+Black Beauty
+Clifford the Big Red Dog
+The Golden Compass
+Pretty in Pink
+Red Dawn
+Blue Crush
+The Hunt for Red October
+Harold and the Purple Crayon
+The Green Hornet
+Legally Blonde
+The Black Stallion
+
+[gem]
+Where the Red Fern Grows
+The Red Balloon
+The Black Hole
+Silver Streak
+The Man in the White Suit

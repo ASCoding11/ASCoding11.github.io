@@ -1,0 +1,47 @@
+list: y_sp_barca
+# Name a player who has played for FC Barcelona
+
+[said]
+Lionel Messi
+Neymar
+Lamine Yamal
+--- 3
+Luis Suárez
+Robert Lewandowski
+Ronaldinho
+Andrés Iniesta
+Xavi
+Pedri
+Gavi
+--- 10
+Raphinha
+Gerard Piqué
+Jordi Alba
+Sergio Busquets
+Antoine Griezmann
+Frenkie de Jong
+Ousmane Dembélé
+Marc-André ter Stegen
+Thierry Henry
+Zlatan Ibrahimović
+Carles Puyol
+Philippe Coutinho
+Pierre-Emerick Aubameyang
+Ansu Fati
+Memphis Depay
+Marcus Rashford
+Ferran Torres
+Samuel Eto'o
+Dani Olmo
+Alexia Putellas
+--- 30
+
+[gem]
+Johan Cruyff
+Hristo Stoichkov
+Diego Maradona
+Ladislao Kubala
+Rivaldo
+Gheorghe Hagi
+Patrick Kluivert
+Gary Lineker

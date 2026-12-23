@@ -1,0 +1,47 @@
+list: y_loudanimals
+# Name a loud animal
+
+[said]
+Lion
+Dog
+Elephant
+--- 3
+Wolf
+Rooster
+Bird
+Monkey
+Parrot
+Whale
+Donkey
+--- 10
+Cow
+Hyena
+Crow
+Bear
+Goose
+Horse
+Human
+Tiger
+Seal
+Gorilla
+Goat
+Cricket
+Coyote
+Pig
+Peacock
+Cat
+Duck
+Seagull
+Cicada
+Frog
+--- 30
+
+[gem]
+Pistol shrimp
+Gibbon
+Kakapo
+Lyrebird
+Indri
+Loon
+Fox
+Bellbird

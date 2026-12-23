@@ -1,0 +1,47 @@
+list: y_animalmade
+# Name something an animal makes, builds or leaves behind
+
+[said]
+Nest
+Poop
+Honey
+--- 3
+Web
+Milk
+Egg
+Dam
+Pearl
+Cocoon
+Silk
+--- 10
+Hole
+Footprints
+Fur
+Hive
+Honeycomb
+Den
+Anthill
+Pee
+Noise
+Feathers
+Slime
+Shell
+Shed skin
+Cobweb
+Tunnel
+Mess
+Chrysalis
+Cave
+Wool
+Antlers
+--- 30
+
+[gem]
+Beaver lodge
+Termite mound
+Coral reef
+Molehill
+Ambergris
+Mud nest
+Hairball
+Owl pellet

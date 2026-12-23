@@ -1,0 +1,57 @@
+list: y_lf_sewbasket
+# Name something you'd find in a sewing or knitting basket
+
+[said]
+Needle
+Thread
+Yarn
+--- 3
+Scissors
+Pins
+Buttons
+Fabric
+Pincushion
+Thimble
+Knitting needles
+--- 10
+Measuring tape
+Ribbon
+Safety pins
+Crochet hook
+Patterns
+String
+Bobbins
+Zippers
+Lace
+Ruler
+Hat
+Scarf
+Seam ripper
+Cotton
+Wool
+Beads
+Elastic
+Sock
+Pencil
+Velcro
+--- 30
+
+[lure]
+Sequins
+Hem tape
+Fabric glue
+Embroidery floss
+Embroidery hoop
+Mitten
+Stuffing
+Sweater
+
+[gem]
+Darning egg
+Needle threader
+Tomato pincushion
+Glasses
+Cookie tin
+Stitch counter
+Tailor's chalk
+A cat

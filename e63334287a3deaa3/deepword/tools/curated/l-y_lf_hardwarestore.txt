@@ -1,0 +1,53 @@
+list: y_lf_hardwarestore
+# Name something you'd buy at a hardware store
+
+[said]
+Hammer
+Nails
+Wood
+--- 3
+Screws
+Tools
+Paint
+Drill
+Screwdriver
+Saw
+Wrench
+--- 10
+Ladder
+Tape
+Light bulbs
+Tape measure
+Shovel
+Rope
+Paintbrush
+Pliers
+Bolts
+Pipes
+Glue
+Plants
+Toilet
+Lawn mower
+Rake
+Bricks
+Cement
+Hose
+Door
+Sandpaper
+--- 30
+
+[lure]
+Extension cord
+Key
+Batteries
+Flooring
+Drywall
+WD-40
+
+[gem]
+Caulk
+Door hinges
+Grout
+Plunger
+Paint swatches
+Washers

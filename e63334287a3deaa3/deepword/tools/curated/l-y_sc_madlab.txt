@@ -1,0 +1,47 @@
+list: y_sc_madlab
+# Name something you'd find in a mad scientist's lab
+
+[said]
+beaker
+potion
+chemicals
+--- 3
+test tube
+monster
+goggles
+lab coat
+microscope
+flask
+brain
+--- 10
+fire
+skeleton
+robot
+electricity
+computer
+experiment
+acid
+rat
+evil laugh
+gloves
+smoke
+crazy hair
+explosion
+notebook
+assistant
+slime
+monkey
+body parts
+laser
+books
+--- 30
+
+[gem]
+time machine
+Tesla coil
+giant switch
+portal gun
+self-destruct button
+cobwebs
+Rick
+clone

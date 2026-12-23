@@ -1,0 +1,6 @@
+prompt: 1748 | Name a word with KING hiding inside it (like baKING)
+
+[gem]
+kinglet
+provokingly
+kingbolt

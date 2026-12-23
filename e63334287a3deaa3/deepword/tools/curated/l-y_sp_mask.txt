@@ -1,0 +1,41 @@
+list: y_sp_mask
+# Name a sport where players wear a mask or goggles
+
+[said]
+hockey
+swimming
+skiing
+--- 3
+fencing
+baseball
+snowboarding
+scuba diving
+lacrosse
+paintball
+football
+--- 10
+snorkeling
+softball
+motocross
+water polo
+field hockey
+racquetball
+airsoft
+skydiving
+cricket
+squash
+snowmobiling
+triathlon
+kendo
+horse racing
+dirt biking
+dog sledding
+free diving
+car racing
+
+[gem]
+goalball
+skeleton
+naginata
+blind football
+underwater hockey

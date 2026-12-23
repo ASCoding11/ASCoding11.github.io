@@ -1,0 +1,45 @@
+list: y_farmersmarket
+# Name something you could buy at a farmers market
+
+[said]
+tomatoes
+apples
+corn
+--- 3
+strawberries
+carrots
+honey
+lettuce
+flowers
+bread
+eggs
+--- 10
+potatoes
+fruit
+vegetables
+peaches
+watermelon
+blueberries
+jam
+cucumbers
+milk
+cheese
+peppers
+squash
+meat
+onions
+kale
+pumpkins
+broccoli
+zucchini
+spinach
+cookies
+--- 30
+
+[gem]
+heirloom tomatoes
+honeycomb
+ramps
+garlic scapes
+kohlrabi
+microgreens

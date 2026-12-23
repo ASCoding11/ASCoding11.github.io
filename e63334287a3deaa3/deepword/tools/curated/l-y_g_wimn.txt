@@ -1,0 +1,37 @@
+list: y_g_wimn
+# Name a city or town in Wisconsin or Minnesota
+
+[said]
+Milwaukee
+Minneapolis
+Green Bay
+--- 3
+Madison
+St. Paul
+Duluth
+Rochester
+Wisconsin Dells
+Bloomington
+Kenosha
+--- 10
+Eau Claire
+La Crosse
+Racine
+Oshkosh
+Appleton
+St. Cloud
+Mankato
+Sheboygan
+Wausau
+Eden Prairie
+Janesville
+Edina
+Waukesha
+Brainerd
+
+[gem]
+Embarrass
+Bemidji
+Ely
+Mount Horeb
+International Falls

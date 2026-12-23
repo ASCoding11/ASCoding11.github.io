@@ -1,0 +1,38 @@
+list: y_canada
+# Name a food from Canada
+
+[said]
+poutine
+maple syrup
+canadian bacon
+--- 3
+ketchup chips
+pancakes
+timbits
+donuts
+bacon
+bagels
+maple candy
+--- 10
+salmon
+nanaimo bar
+coffee crisp
+hawaiian pizza
+smarties
+butter tarts
+beaver tails
+lobster
+ice wine jelly
+kraft dinner
+all dressed chips
+fries and gravy
+maple cookies
+caesar salad pizza
+ginger beef
+
+[gem]
+tourtiere
+saskatoon berry pie
+persians
+jiggs dinner
+pouding chomeur

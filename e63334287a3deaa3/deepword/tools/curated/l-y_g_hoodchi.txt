@@ -1,0 +1,47 @@
+list: y_g_hoodchi
+# Name a Chicago neighborhood or suburb
+
+[said]
+Lincoln Park
+Wicker Park
+Hyde Park
+--- 3
+The Loop
+Lakeview
+Wrigleyville
+Evanston
+Naperville
+Oak Park
+South Side
+--- 10
+River North
+Schaumburg
+Bucktown
+Logan Square
+Chinatown
+Pilsen
+Old Town
+West Loop
+Gold Coast
+Bronzeville
+Englewood
+Rogers Park
+Skokie
+Aurora
+Andersonville
+Bridgeport
+Cicero
+Joliet
+Highland Park
+Wilmette
+--- 30
+
+[gem]
+Back of the Yards
+Ukrainian Village
+Goose Island
+Streeterville
+Pullman
+Greektown
+Winnetka
+Edgewater

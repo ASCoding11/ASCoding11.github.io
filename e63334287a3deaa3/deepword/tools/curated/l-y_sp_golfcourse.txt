@@ -1,0 +1,47 @@
+list: y_sp_golfcourse
+# Name something you would see on a golf course
+
+[said]
+golf ball
+golf club
+hole
+--- 3
+flag
+golf cart
+grass
+sand
+tee
+water
+golfers
+--- 10
+trees
+green
+golf bag
+caddie
+clubhouse
+hats
+ducks
+polo shirts
+golf shoes
+hill
+rough
+putter
+divot
+gloves
+path
+driver
+people
+old people
+sprinklers
+rake
+--- 30
+
+[gem]
+ball washer
+yardage marker
+divot tool
+gopher
+scorecard
+fairway
+mower
+ball marker

@@ -1,0 +1,47 @@
+list: y_famousfish
+# Name a famous fish or sea creature, real or made up
+
+[said]
+Nemo
+Dory
+SpongeBob
+--- 3
+Jaws
+Patrick
+Marlin
+Squidward
+Flounder
+Sebastian
+Flipper
+--- 10
+Shamu
+Moby Dick
+Willy
+Baby Shark
+Mr. Krabs
+Cleo
+Bruce
+Magikarp
+Swedish Fish
+Kraken
+Gill
+Crush
+Rainbow Fish
+Blowfish Bloat
+Squirt
+Megalodon
+Destiny
+Hank
+Bubbles
+Winter
+--- 30
+
+[gem]
+Swimmy
+Billy Bass
+Paul the Octopus
+Keiko
+Mrs. Puff
+Migaloo
+Tamatoa
+Inky

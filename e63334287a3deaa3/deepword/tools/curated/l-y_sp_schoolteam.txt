@@ -1,0 +1,47 @@
+list: y_sp_schoolteam
+# Name a nickname lots of school or college teams use, like the Tigers
+
+[said]
+Eagles
+Bulldogs
+Tigers
+--- 3
+Panthers
+Wildcats
+Lions
+Bears
+Warriors
+Hawks
+Falcons
+--- 10
+Cougars
+Knights
+Wolves
+Mustangs
+Trojans
+Rams
+Patriots
+Spartans
+Jaguars
+Sharks
+Vikings
+Pirates
+Raiders
+Cardinals
+Broncos
+Dragons
+Rebels
+Huskies
+Titans
+Bobcats
+--- 30
+
+[gem]
+Banana Slugs
+Fighting Okra
+Poets
+Blue Hens
+Zips
+Horned Frogs
+Terrapins
+Nanooks

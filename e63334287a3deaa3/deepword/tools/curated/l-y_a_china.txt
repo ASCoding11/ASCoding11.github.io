@@ -1,0 +1,47 @@
+list: y_a_china
+# Name an animal that lives in China
+
+[said]
+Panda
+Tiger
+Red panda
+--- 3
+Monkey
+Dog
+Snake
+Bear
+Cat
+Snow leopard
+Chicken
+--- 10
+Pig
+Duck
+Bird
+Crane
+Elephant
+Fish
+Leopard
+Rat
+Deer
+Camel
+Goldfish
+Pheasant
+Cow
+Wolf
+Yak
+Bat
+Chinese alligator
+Koi
+Horse
+Rabbit
+--- 30
+
+[gem]
+Golden snub-nosed monkey
+Chinese giant salamander
+Takin
+Pangolin
+Pere David's deer
+Yangtze river dolphin
+Przewalski's horse
+Pallas's cat

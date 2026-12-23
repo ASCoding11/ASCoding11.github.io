@@ -1,0 +1,47 @@
+list: y_beachfood
+# Name a food or drink for the beach, the pool or a boardwalk
+
+[said]
+ice cream
+hot dog
+chips
+--- 3
+water
+popsicle
+watermelon
+lemonade
+sandwich
+soda
+snow cone
+--- 10
+french fries
+pizza
+funnel cake
+burger
+corn dog
+fruit
+grapes
+gatorade
+smoothie
+slushie
+nachos
+cotton candy
+pretzels
+strawberries
+shaved ice
+seafood
+fish tacos
+cookies
+juice
+chicken tenders
+--- 30
+
+[gem]
+salt water taffy
+fudge
+lobster roll
+fried clams
+frozen banana
+caramel corn
+zeppole
+coconut

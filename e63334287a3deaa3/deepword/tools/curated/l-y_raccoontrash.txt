@@ -1,0 +1,47 @@
+list: y_raccoontrash
+# Name something a raccoon might pull out of a trash can
+
+[said]
+Banana peel
+Pizza
+Chicken bones
+--- 3
+Food
+Apple
+Soda can
+Bread
+Leftovers
+Fish
+Trash bag
+--- 10
+Paper
+Plastic bag
+Chips
+Water bottle
+Candy
+Rotten food
+Meat
+Cheese
+Diaper
+Sandwich
+Egg shells
+Hot dog
+Burger
+Fries
+Milk carton
+Paper towel
+Box
+Pizza box
+Bones
+Tuna can
+--- 30
+
+[gem]
+Coffee grounds
+Corn cob
+Takeout container
+Watermelon rind
+Avocado skin
+Cereal box
+Yogurt cup
+Moldy bread

@@ -1,0 +1,47 @@
+list: y_a_britain
+# Name an animal that lives in Britain
+
+[said]
+Fox
+Badger
+Hedgehog
+--- 3
+Deer
+Squirrel
+Rabbit
+Dog
+Cat
+Bird
+Sheep
+--- 10
+Cow
+Horse
+Rat
+Pigeon
+Mouse
+Robin
+Swan
+Owl
+Duck
+Frog
+Corgi
+Pig
+Otter
+Bulldog
+Bat
+Seagull
+Pony
+Crow
+Mole
+Toad
+--- 30
+
+[gem]
+Pine marten
+Adder
+Red kite
+Puffin
+Capercaillie
+Water vole
+Natterjack toad
+Scottish wildcat

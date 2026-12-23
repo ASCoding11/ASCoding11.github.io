@@ -1,0 +1,7 @@
+prompt: 1754 | Name a word with LION hiding inside it (like milLION)
+
+[gem]
+vermilion
+scallion
+mullioned
+perihelion

@@ -1,0 +1,47 @@
+list: y_threewords
+# Name a food with three words or more in its name (like peanut butter cup)
+
+[said]
+mac and cheese
+peanut butter and jelly
+chocolate chip cookie
+--- 3
+peanut butter cup
+chicken noodle soup
+spaghetti and meatballs
+ice cream sandwich
+ice cream cone
+bacon egg and cheese
+cinnamon toast crunch
+--- 10
+sour patch kids
+chocolate ice cream
+vanilla ice cream
+macaroni and cheese
+grilled cheese sandwich
+fish and chips
+corn on the cob
+chocolate chip pancakes
+biscuits and gravy
+fried chicken sandwich
+ham and cheese
+cookies and cream
+chips and salsa
+rice and beans
+red velvet cake
+mint chocolate chip
+pigs in a blanket
+french onion soup
+bacon lettuce and tomato
+bacon cheese fries
+--- 30
+
+[gem]
+chicken tikka masala
+beef and broccoli
+new england clam chowder
+shrimp fried rice
+pasta e fagioli
+pineapple upside down cake
+kung pao chicken
+chicken and waffles

@@ -1,0 +1,47 @@
+list: y_petdoes
+# Name something a pet does (like purr or fetch)
+
+[said]
+Sleep
+Eat
+Bark
+--- 3
+Play
+Meow
+Purr
+Fetch
+Bite
+Run
+Poop
+--- 10
+Lick
+Cuddle
+Scratch
+Sit
+Chase its tail
+Jump
+Roll over
+Beg
+Dig
+Pee
+Wag its tail
+Drink water
+Shed fur
+Growl
+Walk
+Hiss
+Chew
+Whine
+Shake
+Chase cats
+--- 30
+
+[gem]
+Knead
+Get the zoomies
+Tilt its head
+Spin on a wheel
+Cough up a hairball
+Mark its territory
+Bring you a dead mouse
+Popcorn

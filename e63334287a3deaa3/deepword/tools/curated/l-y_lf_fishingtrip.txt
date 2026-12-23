@@ -1,0 +1,57 @@
+list: y_lf_fishingtrip
+# Name something you'd bring on a fishing trip
+
+[said]
+Fishing pole
+Bait
+Worms
+--- 3
+Hooks
+Net
+Boat
+Tackle box
+Cooler
+Food
+Hat
+--- 10
+Water
+Bucket
+Lure
+Fishing line
+Life jacket
+Sunscreen
+Bug spray
+Boots
+Reel
+Knife
+Friends
+Chair
+Ice
+Fish
+Sandwich
+Bobber
+Sunglasses
+Dad
+Gloves
+Waders
+--- 30
+
+[lure]
+Camera
+Towel
+Umbrella
+Clothes
+Flashlight
+Rain jacket
+Anchor
+Crickets
+
+[gem]
+Patience
+Fishing license
+Sinkers
+Minnows
+Fish finder
+Tall tales
+Pliers
+Oars

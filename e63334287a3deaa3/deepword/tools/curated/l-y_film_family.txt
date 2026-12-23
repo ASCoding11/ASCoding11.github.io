@@ -1,0 +1,45 @@
+list: y_film_family
+# Name a movie for the whole family to watch together
+
+[said]
+Toy Story
+Frozen
+Finding Nemo
+--- 3
+Home Alone
+Shrek
+The Lion King
+Moana
+Encanto
+The Incredibles
+Despicable Me
+--- 10
+Paddington
+Elf
+Cars
+Coco
+Night at the Museum
+Jumanji
+The Parent Trap
+Inside Out
+Zootopia
+Honey, I Shrunk the Kids
+Matilda
+The Super Mario Bros. Movie
+Babe
+Sonic the Hedgehog
+Kung Fu Panda
+Minions
+Aladdin
+Spy Kids
+Cheaper by the Dozen
+Wonka
+--- 30
+
+[gem]
+The Borrowers
+Nanny McPhee
+The Iron Giant
+Mousehunt
+Ernest & Celestine
+Swallows and Amazons

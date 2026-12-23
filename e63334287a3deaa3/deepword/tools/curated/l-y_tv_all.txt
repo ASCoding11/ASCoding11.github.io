@@ -1,0 +1,42 @@
+list: y_tv_all
+# Name a TV show
+
+[said]
+SpongeBob SquarePants
+Stranger Things
+Friends
+--- 3
+The Office
+The Simpsons
+Wednesday
+Modern Family
+Family Guy
+Grey's Anatomy
+Gilmore Girls
+--- 10
+Young Sheldon
+The Big Bang Theory
+Bluey
+Outer Banks
+Full House
+Avatar: The Last Airbender
+Cobra Kai
+Phineas and Ferb
+Survivor
+Jeopardy!
+Saturday Night Live
+Pokémon
+The Voice
+American Idol
+Brooklyn Nine-Nine
+iCarly
+Drake & Josh
+Sesame Street
+Doctor Who
+
+[gem]
+Fraggle Rock
+Little House on the Prairie
+Murder, She Wrote
+Quantum Leap
+Reading Rainbow

@@ -1,0 +1,47 @@
+list: y_g_caribtown
+# Name a city or town on an island in the Caribbean
+
+[said]
+Havana
+San Juan
+Kingston
+--- 3
+Nassau
+Montego Bay
+Punta Cana
+Santo Domingo
+Port-au-Prince
+Bridgetown
+Ocho Rios
+--- 10
+Freeport
+Guantanamo
+Negril
+Port of Spain
+Charlotte Amalie
+Puerto Plata
+Santiago de Cuba
+George Town
+Willemstad
+Oranjestad
+Ponce
+Varadero
+Castries
+Trinidad
+Philipsburg
+Bayamon
+Saint George's
+Portmore
+Holguin
+La Romana
+--- 30
+
+[gem]
+Basseterre
+Roseau
+Spanish Town
+Cap-Haitien
+Soufriere
+Christiansted
+Cienfuegos
+Fort-de-France

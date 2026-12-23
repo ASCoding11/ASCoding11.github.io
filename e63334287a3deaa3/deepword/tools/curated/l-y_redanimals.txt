@@ -1,0 +1,45 @@
+list: y_redanimals
+# Name a red animal
+
+[said]
+Cardinal
+Fox
+Red panda
+--- 3
+Ladybug
+Lobster
+Crab
+Ant
+Parrot
+Fish
+Robin
+--- 10
+Snake
+Rooster
+Frog
+Kangaroo
+Squirrel
+Salamander
+Betta fish
+Bird
+Octopus
+Goldfish
+Starfish
+Wolf
+Orangutan
+Dragonfly
+Horse
+Spider
+Butterfly
+Irish setter
+Lizard
+
+[gem]
+Scarlet ibis
+Summer tanager
+Uakari
+Scarlet kingsnake
+Northern cardinal
+Velvet mite
+Tomato frog
+Red-spotted newt

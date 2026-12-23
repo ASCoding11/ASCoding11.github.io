@@ -718,6 +718,8 @@ li.open>.rhead{background:#1a3460}
 </div>
 
 <script src="prompts.js"></script>
+<script src="prompts-2.js"></script> <!-- the year's questions: added to the same bank, only here (Puffer Party and Mainstream read prompts.js alone) -->
+<script src="plan.js"></script> <!-- which eight questions each day asks (tools/plan.js writes it from tools/calendar.txt) -->
 <script src="bank/index.js"></script>
 <script>
 (function(){
@@ -1376,8 +1378,18 @@ function dealt(era,cat,deck,n){
   if(pass>0){const last=cut(pass-1)[len-1],m=len>>1;if(d[0]===last){d[0]=d[m];d[m]=last}} // a new pass never opens on the card the last one closed with
   return d[n%len];
 }
+// The year plan (plan.js, written by tools/plan.js from tools/calendar.txt): {from: 'YYYYMMDD', days: "i,i,…;i,i,…"},
+// eight prompt numbers a day from that day on. A planned day asks exactly those; a day outside the plan, or one that
+// names a prompt this page does not have (an old cached prompt file), is picked the way below.
+const PLAN=typeof window!=='undefined'&&window.DW_PLAN&&typeof window.DW_PLAN.days==='string'?{from:String(window.DW_PLAN.from),days:window.DW_PLAN.days.split(';')}:null;
+function planned(day){
+  if(!PLAN||!/^\d{8}$/.test(day)||!/^\d{8}$/.test(PLAN.from))return null;
+  const row=PLAN.days[dayNum(day)-dayNum(PLAN.from)];if(!row)return null;
+  const a=row.split(',').map(Number);return okPicks(a)&&new Set(a).size===a.length?a:null;
+}
 function picksFor(day){
   day=String(day);
+  const plan=planned(day);if(plan)return plan;
   const rng=mulberry32(strHash('deepword-'+day)),cats=shuffle(Object.keys(CATS),rng),out=[],era=eraOf(day);
   for(const c of cats){
     const deck=era?[...new Set(era[1])].filter(i=>Number.isInteger(i)&&P[i]&&P[i].cat===c):[];
@@ -2517,6 +2529,9 @@ function renderPast(){
 // A diver's stored answer (an answer's first spelling) -> its entry in the prompt, or null
 function slotEntry(p,slot){const n=norm(slot);return n?byN(p).get(n)||mapOf(p).get(n)||null:null}
 const Daily={ref:null,ok:false,day:'',total:0,
+  // a diver's node only counts when it was written around its own day (within two days of its noon, for every time zone):
+  // a device with a wrong date, or a test, can write to another day's room
+  ofDay(v){const d=this.day,t=Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6),12);return !!v&&typeof v.a==='string'&&Math.abs(+v.ts-t)<2*864e5},
   async connect(day){
     this.day=day;this.ok=false;this.total=0;
     try{await Net.init();if(D.day!==day||!D.daily)return;this.ref=Net.db.ref('rooms/'+PREFIX+'-daily-'+day+'/players/'+Net.uid);this.ok=true;this.write()}
@@ -2531,7 +2546,7 @@ const Daily={ref:null,ok:false,day:'',total:0,
   async counts(i,ans){
     const p=P[D.picks[i]],tally=new Map();let n=0,players=0;
     const snap=await Net.db.ref('rooms/'+PREFIX+'-daily-'+this.day+'/players').once('value');
-    snap.forEach(ch=>{if(ch.key===Net.uid)return;const v=ch.val();if(!v||typeof v.a!=='string')return;players++;const slot=v.a.split(';')[i];if(!slot)return;const e=slotEntry(p,slot);if(!e)return;n++;tally.set(e.n,(tally.get(e.n)||0)+1)});
+    snap.forEach(ch=>{if(ch.key===Net.uid)return;const v=ch.val();if(!this.ofDay(v))return;players++;const slot=v.a.split(';')[i];if(!slot)return;const e=slotEntry(p,slot);if(!e)return;n++;tally.set(e.n,(tally.get(e.n)||0)+1)});
     this.total=players+1;
     const k=(ans?tally.get(ans)||0:0)+1;n+=1;
     let rare='';if(tally.size>1){let best=null,bc=1e9;for(const [key,c] of tally){const e=byN(p).get(key);const w=e?e.w:3;if(c<bc||(c===bc&&best&&w<best.w)){bc=c;best=e}}if(best&&best.n!==ans)rare='Rarest so far today: '+best.raw+' ('+bc+(bc===1?' diver':' divers')+')'}
@@ -2546,7 +2561,7 @@ const Daily={ref:null,ok:false,day:'',total:0,
     const picks=D.picks.slice(),mine=D.ans.slice(),seed=D.seed,rows=[];
     if(mine.length!==PROMPTS_PER_DIVE)return null;
     const snap=await withTimeout(Net.db.ref('rooms/'+PREFIX+'-daily-'+this.day+'/players').once('value'),6000,'slow');
-    snap.forEach(ch=>{if(ch.key===Net.uid)return;const v=ch.val();if(!v||typeof v.a!=='string')return;const a=v.a.split(';');if(a.length===PROMPTS_PER_DIVE)rows.push(a)});
+    snap.forEach(ch=>{if(ch.key===Net.uid)return;const v=ch.val();if(!this.ofDay(v))return;const a=v.a.split(';');if(a.length===PROMPTS_PER_DIVE)rows.push(a)});
     if(!rows.length)return null;
     const full=await Promise.all(picks.map(pi=>{const L=P[pi].L;return !extIndex()[L]||(!extGaveUp.has(L)&&extFull(L))}));
     if(full.some(ok=>!ok))return null;

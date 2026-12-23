@@ -1,0 +1,47 @@
+list: y_sc_stripes
+# Name something with stripes that isn't an animal
+
+[said]
+American flag
+candy cane
+referee shirt
+--- 3
+barber pole
+shirt
+socks
+crosswalk
+road
+pajamas
+prison uniform
+--- 10
+football field
+pants
+sweater
+tie
+straw
+beach towel
+Where's Waldo
+rainbow
+beach ball
+parking lot
+watermelon
+circus tent
+traffic cone
+notebook paper
+popcorn box
+bar code
+wallpaper
+Adidas shoes
+Yankees uniform
+toothpaste
+--- 30
+
+[gem]
+Jupiter
+Fruit Stripe gum
+Freddy Krueger's sweater
+Bert and Ernie's shirts
+pool balls
+Beetlejuice suit
+lighthouse
+agate

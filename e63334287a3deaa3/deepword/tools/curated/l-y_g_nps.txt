@@ -1,0 +1,46 @@
+list: y_g_nps
+# Name a national park site in the United States (a park, monument, memorial or historic site)
+
+[said]
+Yellowstone
+Yosemite
+Grand Canyon
+--- 3
+Mount Rushmore
+Statue of Liberty
+Zion
+Lincoln Memorial
+Everglades
+Glacier
+Great Smoky Mountains
+--- 10
+Washington Monument
+Joshua Tree
+Rocky Mountain
+Death Valley
+Sequoia
+Bryce Canyon
+Arches
+Acadia
+Alcatraz
+Gettysburg
+Denali
+Redwood
+Olympic
+Shenandoah
+Badlands
+Independence Hall
+Ellis Island
+Grand Teton
+Devils Tower
+Little Bighorn
+--- 30
+
+[gem]
+Dry Tortugas
+Craters of the Moon
+Mammoth Cave
+Gates of the Arctic
+Congaree
+Fort McHenry
+Isle Royale

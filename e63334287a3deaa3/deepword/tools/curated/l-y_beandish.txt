@@ -1,0 +1,39 @@
+list: y_beandish
+# Name a dish or food made with beans, peas or lentils
+
+[said]
+chili
+baked beans
+refried beans
+--- 3
+bean burrito
+rice and beans
+hummus
+black beans
+green beans
+tofu
+pea soup
+--- 10
+lentil soup
+falafel
+bean dip
+edamame
+bean soup
+tacos
+black bean burger
+pork and beans
+three bean salad
+bean and cheese burrito
+nachos
+red beans and rice
+minestrone
+peas and carrots
+dal
+soy milk
+
+[gem]
+feijoada
+cassoulet
+pasta e fagioli
+hoppin' john
+koshari

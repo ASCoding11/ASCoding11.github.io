@@ -1,0 +1,52 @@
+list: y_lf_turn
+# Name something you turn
+
+[said]
+Page
+Steering wheel
+Knob
+--- 3
+Key
+Doorknob
+Head
+Corner
+Car
+Body
+Screw
+--- 10
+Handle
+Left
+Right
+Dial
+Faucet
+Lights on
+TV on
+Screwdriver
+Volume
+Lid
+Bottle cap
+Chair
+Bike
+Jump rope
+Switch
+Crank
+Wrench
+Radio
+Oven knob
+Upside down
+--- 30
+
+[lure]
+Pancake
+Volume knob
+Valve
+Book
+Clock hands
+
+[gem]
+Cartwheel
+The other cheek
+Somersault
+Pottery wheel
+Hourglass
+New leaf

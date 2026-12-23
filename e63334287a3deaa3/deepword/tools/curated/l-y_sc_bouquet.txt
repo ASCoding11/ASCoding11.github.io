@@ -1,0 +1,47 @@
+list: y_sc_bouquet
+# Name a flower people give, grow or put in a bouquet
+
+[said]
+rose
+tulip
+daisy
+--- 3
+sunflower
+lily
+carnation
+orchid
+daffodil
+hydrangea
+peony
+--- 10
+baby's breath
+violet
+lavender
+iris
+marigold
+pansy
+petunia
+hibiscus
+poppy
+chrysanthemum
+snapdragon
+lilac
+poinsettia
+geranium
+dahlia
+zinnia
+aster
+gardenia
+calla lily
+cherry blossom
+--- 30
+
+[gem]
+ranunculus
+alstroemeria
+lisianthus
+protea
+forget-me-not
+bird of paradise
+stargazer lily
+black tulip

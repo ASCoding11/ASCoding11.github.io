@@ -1,0 +1,47 @@
+list: y_scaryanimals
+# Name an animal many people are afraid of
+
+[said]
+Snake
+Spider
+Shark
+--- 3
+Lion
+Bear
+Tiger
+Rat
+Bee
+Wolf
+Scorpion
+--- 10
+Crocodile
+Dog
+Mouse
+Bat
+Wasp
+Cockroach
+Tarantula
+Black widow
+Cobra
+Hornet
+Bug
+Rattlesnake
+Bull
+Worm
+Python
+Anaconda
+Frog
+Jellyfish
+Bird
+Lizard
+--- 30
+
+[gem]
+Leech
+Piranha
+Hippo
+Moray eel
+Black mamba
+Vampire bat
+Goose
+Camel spider

@@ -1,0 +1,47 @@
+list: y_sp_golfplace
+# Name a famous golf course or golf club
+
+[said]
+Augusta National
+Pebble Beach
+St Andrews
+--- 3
+TPC Sawgrass
+Pinehurst
+Torrey Pines
+Bethpage Black
+Pine Valley
+Shinnecock Hills
+Oakmont
+--- 10
+Trump National
+Whistling Straits
+Winged Foot
+Cypress Point
+Merion
+Royal Troon
+Royal Liverpool
+Topgolf
+Riviera
+Bay Hill
+Kiawah Island
+Oak Hill
+TPC Scottsdale
+Medinah
+Royal Birkdale
+Congressional
+Carnoustie
+Bandon Dunes
+Muirfield
+Turnberry
+--- 30
+
+[gem]
+Royal Portrush
+Valhalla
+Royal County Down
+Chambers Bay
+Harding Park
+Erin Hills
+Le Golf National
+Spyglass Hill

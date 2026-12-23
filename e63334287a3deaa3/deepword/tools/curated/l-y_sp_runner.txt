@@ -1,0 +1,47 @@
+list: y_sp_runner
+# Name a famous runner or track athlete
+
+[said]
+Usain Bolt
+Sha'Carri Richardson
+Noah Lyles
+--- 3
+Jesse Owens
+Allyson Felix
+Eliud Kipchoge
+Steve Prefontaine
+Florence Griffith Joyner
+Mo Farah
+Sydney McLaughlin-Levrone
+--- 10
+Michael Johnson
+Carl Lewis
+Shelly-Ann Fraser-Pryce
+Roger Bannister
+Jackie Joyner-Kersee
+Cole Hocker
+Quincy Hall
+Jakob Ingebrigtsen
+Gabby Thomas
+Yohan Blake
+Lolo Jones
+Wilma Rudolph
+Joshua Cheptegei
+Haile Gebrselassie
+Rai Benjamin
+Grant Holloway
+Letsile Tebogo
+Dina Asher-Smith
+Faith Kipyegon
+Sebastian Coe
+--- 30
+
+[gem]
+Emil Zátopek
+Abebe Bikila
+Paavo Nurmi
+Billy Mills
+Kathrine Switzer
+Kipchoge Keino
+Edwin Moses
+Cathy Freeman

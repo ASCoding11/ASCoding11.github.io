@@ -1,0 +1,45 @@
+list: y_a_musicword
+# Name a word you'd hear in band, choir or piano class
+
+[said]
+note
+rhythm
+beat
+--- 3
+tempo
+melody
+chord
+scale
+pitch
+harmony
+forte
+--- 10
+piano
+crescendo
+treble clef
+bass clef
+sharp
+flat
+rest
+solo
+conductor
+key
+measure
+staff
+whole note
+half note
+quarter note
+eighth note
+soprano
+alto
+tenor
+staccato
+--- 30
+
+[gem]
+fermata
+metronome
+sight-reading
+ritardando
+embouchure
+arpeggio

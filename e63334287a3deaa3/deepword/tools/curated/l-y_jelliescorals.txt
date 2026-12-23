@@ -1,0 +1,41 @@
+list: y_jelliescorals
+# Name a jellyfish, coral or sea anemone
+
+[said]
+Box jellyfish
+Moon jellyfish
+Lion's mane jellyfish
+--- 3
+Brain coral
+Portuguese man o' war
+Sea wasp
+Fire coral
+Clownfish anemone
+Red coral
+Blue jellyfish
+--- 10
+Immortal jellyfish
+Staghorn coral
+Elkhorn coral
+Sea nettle
+Crystal jellyfish
+Mushroom coral
+Soft coral
+Cannonball jellyfish
+Hard coral
+Pink coral
+Black coral
+Fried egg jellyfish
+Tube anemone
+Bubble coral
+Irukandji jellyfish
+
+[gem]
+Upside-down jellyfish
+Sea fan
+Pillar coral
+Beadlet anemone
+Atolla jellyfish
+Barrel jellyfish
+Venus flytrap anemone
+Dead man's fingers

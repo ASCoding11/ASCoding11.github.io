@@ -1,0 +1,45 @@
+list: y_whitefood
+# Name a white food
+
+[said]
+rice
+bread
+marshmallows
+--- 3
+milk
+eggs
+vanilla ice cream
+cauliflower
+mashed potatoes
+cheese
+onion
+--- 10
+yogurt
+white chocolate
+potatoes
+mozzarella
+coconut
+cream cheese
+sour cream
+popcorn
+ranch
+whipped cream
+garlic
+mayonnaise
+tofu
+chicken
+mushrooms
+alfredo sauce
+sugar
+salt
+bananas
+noodles
+--- 30
+
+[gem]
+jicama
+tapioca pudding
+panna cotta
+scallops
+grits
+halloumi

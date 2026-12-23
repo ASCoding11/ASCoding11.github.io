@@ -1,0 +1,47 @@
+list: y_sc_boatpart
+# Name a part of a boat or a ship
+
+[said]
+sail
+anchor
+deck
+--- 3
+motor
+mast
+steering wheel
+paddle
+oar
+captain
+rudder
+--- 10
+bow
+stern
+propeller
+life jacket
+hull
+cabin
+flag
+seat
+rope
+captain's quarters
+crow's nest
+plank
+lifeboat
+port
+starboard
+kitchen
+ladder
+horn
+bathroom
+railing
+--- 30
+
+[gem]
+porthole
+keel
+figurehead
+gangplank
+rigging
+jib
+buoy
+boom

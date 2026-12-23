@@ -1,0 +1,47 @@
+list: y_gummint
+# Name a brand of gum, mints or cough drops
+
+[said]
+orbit
+trident
+extra
+--- 3
+juicy fruit
+hubba bubba
+tic tac
+altoids
+big league chew
+mentos
+ice breakers
+--- 10
+wrigley's
+bubblicious
+dubble bubble
+5 gum
+big red
+halls
+doublemint
+bazooka
+eclipse
+bubble tape
+ricola
+winterfresh
+dentyne
+stride
+bubble yum
+life savers
+spearmint
+breath savers
+peppermint
+gumball
+--- 30
+
+[gem]
+chiclets
+freedent
+black jack
+clove
+certs
+pur
+teaberry
+fisherman's friend

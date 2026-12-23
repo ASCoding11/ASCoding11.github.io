@@ -1,0 +1,43 @@
+list: y_sc_waterproof
+# Name something waterproof
+
+[said]
+raincoat
+umbrella
+boots
+--- 3
+phone case
+tent
+boat
+watch
+duck
+swimsuit
+phone
+--- 10
+tarp
+goggles
+submarine
+mascara
+plastic bag
+shower curtain
+roof
+poncho
+GoPro
+bottle
+plastic
+Band-Aid
+gloves
+wetsuit
+cooler
+flashlight
+jacket
+
+[gem]
+Gore-Tex
+otter fur
+lotus leaf
+wax paper
+lifeboat
+gutter
+beaver dam
+penguin feathers

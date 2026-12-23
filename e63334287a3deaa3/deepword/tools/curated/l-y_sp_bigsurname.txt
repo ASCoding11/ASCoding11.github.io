@@ -1,0 +1,47 @@
+list: y_sp_bigsurname
+# Name an athlete whose last name is Johnson, Williams, Smith, Jones, Brown or Davis
+
+[said]
+Serena Williams
+Venus Williams
+Magic Johnson
+--- 3
+Michael Johnson
+Anthony Davis
+Emmitt Smith
+Jaylen Brown
+Steve Smith
+Jimmie Johnson
+Dwayne Johnson
+--- 10
+Calvin Johnson
+Randy Johnson
+Shawn Johnson
+Jim Brown
+Dustin Johnson
+Caleb Williams
+Ted Williams
+Julio Jones
+AJ Brown
+Trent Williams
+DeVonta Smith
+Nico Williams
+Chad Johnson
+Aaron Jones
+Kyren Williams
+Larry Johnson
+Daniel Jones
+Chris Jones
+Chipper Jones
+Ozzie Smith
+--- 30
+
+[gem]
+Lolo Jones
+Baron Davis
+Walter Johnson
+Ricky Williams
+Calvin Smith
+Deacon Jones
+Terrell Davis
+Glen Davis

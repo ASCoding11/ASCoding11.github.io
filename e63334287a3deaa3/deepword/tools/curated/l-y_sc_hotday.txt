@@ -1,0 +1,47 @@
+list: y_sc_hotday
+# Name something you do, wear or use when it is really hot outside
+
+[said]
+swim
+air conditioning
+fan
+--- 3
+shorts
+ice cream
+water
+sunscreen
+hat
+popsicle
+tank top
+--- 10
+sunglasses
+beach
+swimsuit
+sprinkler
+lemonade
+flip-flops
+umbrella
+water balloons
+water bottle
+stay inside
+slushie
+T-shirt
+shade
+ice
+water park
+water gun
+cold shower
+iced tea
+Slip 'N Slide
+sweat
+--- 30
+
+[gem]
+siesta
+misting fan
+ponytail
+car sunshade
+fire hydrant sprinkler
+frozen grapes
+cooling towel
+fry an egg on the sidewalk

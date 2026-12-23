@@ -1,0 +1,41 @@
+list: y_muffinkind
+# Name a kind of muffin
+
+[said]
+blueberry
+chocolate chip
+chocolate
+--- 3
+banana
+pumpkin
+english muffin
+corn
+cinnamon
+strawberry
+lemon poppy seed
+--- 10
+bran
+apple cinnamon
+vanilla
+raspberry
+cranberry
+mini
+coffee cake
+carrot
+oatmeal
+zucchini
+cheese
+peanut butter
+birthday cake
+orange
+red velvet
+mixed berry
+egg
+
+[gem]
+morning glory
+blackberry
+rhubarb
+raisin bran
+streusel
+popover

@@ -1,0 +1,46 @@
+list: y_g_japan_s
+# Name a famous sight or place to visit in Japan
+
+[said]
+Mount Fuji
+Tokyo
+Tokyo Tower
+--- 3
+Kyoto
+Tokyo Disneyland
+Osaka
+Shibuya Crossing
+Hiroshima Peace Memorial
+Universal Studios Japan
+Tokyo Skytree
+--- 10
+Osaka Castle
+Akihabara
+Fushimi Inari Shrine
+Golden Pavilion
+Imperial Palace
+Nara
+Himeji Castle
+Okinawa
+Hokkaido
+Shinjuku
+Harajuku
+Itsukushima Shrine
+Tokyo DisneySea
+Sensoji Temple
+Meiji Shrine
+Arashiyama Bamboo Grove
+Todai-ji
+Nagasaki
+Super Nintendo World
+Ghibli Museum
+--- 30
+
+[gem]
+Rabbit Island
+Jigokudani Monkey Park
+Shirakawa-go
+Matsumoto Castle
+Kenroku-en
+Aoshima
+Hashima

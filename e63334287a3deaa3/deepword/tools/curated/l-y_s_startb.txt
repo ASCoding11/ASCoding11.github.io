@@ -1,0 +1,45 @@
+list: y_s_startb
+# Name a song that starts with the letter B (not counting The)
+
+[said]
+Bad Romance
+Baby
+Billie Jean
+--- 3
+Bohemian Rhapsody
+Bad Guy
+Blinding Lights
+Believer
+Blank Space
+Beat It
+Bad Habits
+--- 10
+Boyfriend
+Beautiful
+Bang Bang
+Butter
+Bad Blood
+Believe
+Birds of a Feather
+Break Free
+Brown Eyed Girl
+Baby Shark
+Break My Soul
+Brave
+Big Yellow Taxi
+Be Our Guest
+Born This Way
+Back in Black
+Boom Clap
+Bleeding Love
+Beautiful Things
+Breakaway
+--- 30
+
+[gem]
+Blue Suede Shoes
+B-I-N-G-O
+Build Me Up Buttercup
+Born to Run
+Blackbird
+Bare Necessities

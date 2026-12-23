@@ -1,0 +1,53 @@
+list: y_lf_teacher
+# Name something a teacher uses at school
+
+[said]
+Whiteboard
+Pencil
+Markers
+--- 3
+Computer
+Paper
+Pen
+Desk
+Books
+Chalk
+Chalkboard
+--- 10
+Stapler
+Projector
+Calculator
+Ruler
+Smartboard
+Erasers
+Stickers
+Scissors
+Tape
+Tests
+Glue
+Worksheets
+Whistle
+Printer
+Chair
+Sticky notes
+Clock
+Notebook
+Coffee
+Stamps
+--- 30
+
+[lure]
+Attendance sheet
+Bell
+Phone
+Bulletin board
+Highlighter
+
+[gem]
+Answer key
+Laminator
+Lesson plan
+Gradebook
+Document camera
+Seating chart
+Pointer

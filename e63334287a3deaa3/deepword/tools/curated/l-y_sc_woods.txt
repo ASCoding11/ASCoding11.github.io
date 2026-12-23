@@ -1,0 +1,47 @@
+list: y_sc_woods
+# Name a kind of wood, or something you'd see at a lumberyard or a sawmill
+
+[said]
+oak
+pine
+maple
+--- 3
+cherry
+birch
+cedar
+redwood
+plywood
+mahogany
+walnut
+--- 10
+logs
+saw
+spruce
+bamboo
+two-by-four
+ash
+sawdust
+elm
+driftwood
+planks
+willow
+teak
+hickory
+poplar
+fir
+ebony
+trees
+beech
+forklift
+balsa
+--- 30
+
+[gem]
+sandalwood
+rosewood
+Lincoln Logs
+knotty pine
+pressure-treated wood
+purpleheart
+cork
+reclaimed barn wood

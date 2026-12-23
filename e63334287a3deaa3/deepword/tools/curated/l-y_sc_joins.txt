@@ -1,0 +1,47 @@
+list: y_sc_joins
+# Name something people use to stick or hold two things together
+
+[said]
+glue
+tape
+staple
+--- 3
+nail
+screw
+duct tape
+paper clip
+string
+Velcro
+rope
+--- 10
+super glue
+gorilla glue
+glue stick
+hot glue
+rubber band
+magnet
+thread
+button
+zipper
+bolt
+cement
+Scotch tape
+safety pin
+hammer
+gum
+clip
+pin
+buckle
+belt
+chain
+--- 30
+
+[gem]
+Command strip
+carabiner
+clothespin
+brad
+mortar
+hinge
+solder
+bobby pin

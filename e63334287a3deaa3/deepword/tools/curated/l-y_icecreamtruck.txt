@@ -1,0 +1,47 @@
+list: y_icecreamtruck
+# Name something you could buy from an ice cream truck or stand
+
+[said]
+ice cream
+popsicle
+ice cream sandwich
+--- 3
+snow cone
+spongebob popsicle
+drumstick
+bomb pop
+push pop
+sundae
+chocolate
+--- 10
+vanilla
+choco taco
+strawberry shortcake bar
+milkshake
+slushie
+creamsicle
+cookies and cream
+water
+fudgsicle
+soda
+banana split
+candy
+ninja turtle popsicle
+screwball
+klondike bar
+tweety bird
+sprinkles
+sonic
+sour patch kids popsicle
+oreo bar
+--- 30
+
+[gem]
+toasted almond bar
+chipwich
+mister softee cone
+bubble play
+warheads sour popsicle
+paleta
+king cone
+big stick

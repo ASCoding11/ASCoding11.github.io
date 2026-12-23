@@ -1,0 +1,47 @@
+list: y_sc_mountain
+# Name something you'd find or see on a mountain
+
+[said]
+snow
+trees
+goat
+--- 3
+rocks
+hikers
+bear
+climbers
+skiers
+snowboarders
+ski lift
+--- 10
+cabin
+eagle
+mountain lion
+cave
+ice
+waterfall
+clouds
+trail
+flag
+grass
+deer
+wolf
+dirt
+river
+tents
+pine trees
+Yeti
+sheep
+ski lodge
+cliff
+--- 30
+
+[gem]
+marmot
+Tibetan prayer flags
+edelweiss
+Sherpa
+cairn
+crevasse
+cable car
+yak

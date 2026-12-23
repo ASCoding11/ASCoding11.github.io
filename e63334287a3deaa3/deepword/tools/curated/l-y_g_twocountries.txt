@@ -1,0 +1,45 @@
+list: y_g_twocountries
+# Name a place name found in more than one country (like London or Paris)
+
+[said]
+London
+Paris
+Rome
+--- 3
+Athens
+Birmingham
+Cambridge
+Oxford
+Manchester
+Portland
+Richmond
+--- 10
+Victoria
+Alexandria
+Cordoba
+San Jose
+Santiago
+Boston
+Dublin
+Berlin
+Moscow
+Melbourne
+Newcastle
+Perth
+Windsor
+York
+Hamilton
+Kingston
+Bristol
+Plymouth
+Vancouver
+
+[gem]
+Medina
+Cartagena
+Halifax
+Aberdeen
+Guadalajara
+Merida
+Valencia
+Toledo

@@ -1,0 +1,46 @@
+list: y_w_rhtime
+# Name a word that rhymes with TIME
+
+[said]
+Lime
+Dime
+Rhyme
+--- 3
+Crime
+Climb
+Chime
+Slime
+Mime
+Prime
+Grime
+--- 10
+Lunchtime
+Bedtime
+Nighttime
+Daytime
+Sublime
+Nursery rhyme
+Halftime
+Overtime
+Anytime
+Lifetime
+Playtime
+Showtime
+Springtime
+Summertime
+Optimus Prime
+Partner in crime
+Dinnertime
+Thyme
+Wind chime
+Enzyme
+--- 30
+
+[gem]
+Pantomime
+Maritime
+Ragtime
+Mealtime
+Key lime
+Rock climb
+Pastime

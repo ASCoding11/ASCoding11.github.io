@@ -1,0 +1,45 @@
+list: y_sp_scoreboard
+# Name something you would see on a scoreboard or on the screen during a sports broadcast
+
+[said]
+score
+time
+team names
+--- 3
+quarter
+home
+timeouts
+fouls
+logo
+down
+ads
+--- 10
+player names
+replay
+inning
+stats
+balls and strikes
+outs
+player's picture
+shot clock
+points
+half
+guest
+play clock
+yard line
+red cards
+possession arrow
+strikes
+numbers
+crowd
+bonus
+
+[gem]
+pitch speed
+exit velocity
+first down line
+kiss cam
+win probability
+stoppage time
+ticker
+two-minute warning

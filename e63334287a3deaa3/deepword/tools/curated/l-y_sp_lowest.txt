@@ -1,0 +1,44 @@
+list: y_sp_lowest
+# Name a sport where the lowest score or the fastest time wins
+
+[said]
+golf
+swimming
+running
+--- 3
+NASCAR
+marathon
+cross country
+cycling
+skiing
+Formula 1
+mini golf
+--- 10
+horse racing
+speed skating
+bobsled
+disc golf
+triathlon
+rowing
+luge
+100 meters
+hurdles
+relay
+skeleton
+motocross
+speedcubing
+sailing
+biathlon
+go-karting
+barrel racing
+speed climbing
+ski racing
+dog sledding
+--- 30
+
+[gem]
+footgolf
+orienteering
+show jumping
+cup stacking
+pitch and putt

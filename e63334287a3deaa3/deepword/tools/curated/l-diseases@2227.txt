@@ -1,0 +1,50 @@
+prompt: 2227 | Name a disease or illness that ends in -itis
+
+[said]
+arthritis
+bronchitis
+appendicitis
+--- 3
+tonsillitis
+hepatitis
+laryngitis
+meningitis
+gastritis
+gingivitis
+tendinitis
+--- 10
+sinusitis
+dermatitis
+colitis
+encephalitis
+conjunctivitis
+bursitis
+pancreatitis
+diverticulitis
+cellulitis
+rheumatoid arthritis
+plantar fasciitis
+cystitis
+mastitis
+phlebitis
+
+[gem]
+labyrinthitis
+blepharitis
+myocarditis
+epiglottitis
+pharyngitis
+osteoarthritis
+
+[add]
+mastitis
+hepatitis A
+hepatitis B
+hepatitis C
+otitis externa
+ileitis
+juvenile arthritis
+viral meningitis
+bacterial meningitis
+Achilles tendinitis
+lymphadenitis

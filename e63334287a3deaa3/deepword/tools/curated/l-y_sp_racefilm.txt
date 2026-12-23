@@ -1,0 +1,47 @@
+list: y_sp_racefilm
+# Name a movie about racing (cars, horses, bikes, runners or anything else)
+
+[said]
+Cars
+The Fast and the Furious
+Ford v Ferrari
+--- 3
+F1
+Talladega Nights
+Gran Turismo
+Cars 2
+Cars 3
+Need for Speed
+Herbie: Fully Loaded
+--- 10
+Speed Racer
+Rush
+Turbo
+Days of Thunder
+Tokyo Drift
+Furious 7
+2 Fast 2 Furious
+Fast Five
+Baby Driver
+Death Race
+Ferrari
+Redline
+Drive
+Senna
+The Love Bug
+Logan Lucky
+Driven
+Fast X
+The Italian Job
+The Fate of the Furious
+--- 30
+
+[gem]
+Grand Prix
+Le Mans
+Cannonball Run
+The Great Race
+Stroker Ace
+Initial D
+Gone in 60 Seconds
+Herbie Goes to Monte Carlo

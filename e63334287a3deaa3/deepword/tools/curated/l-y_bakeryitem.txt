@@ -1,0 +1,44 @@
+list: y_bakeryitem
+# Name something you could buy at a bakery
+
+[said]
+bread
+donuts
+cake
+--- 3
+cookies
+cupcakes
+muffins
+croissant
+bagels
+pie
+brownies
+--- 10
+cinnamon rolls
+pastries
+baguette
+danish
+rolls
+scones
+eclairs
+macarons
+cheesecake
+sourdough
+cannoli
+tarts
+cake pops
+pretzels
+coffee
+wedding cake
+turnovers
+banana bread
+milk
+biscuits
+--- 30
+
+[gem]
+kouign amann
+conchas
+palmier
+challah
+canele

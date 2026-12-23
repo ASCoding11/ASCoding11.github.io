@@ -1,0 +1,44 @@
+list: y_sp_gloves
+# Name a sport where players wear gloves
+
+[said]
+baseball
+boxing
+softball
+--- 3
+golf
+football
+hockey
+soccer
+skiing
+lacrosse
+snowboarding
+--- 10
+cricket
+cycling
+motocross
+weightlifting
+mma
+racquetball
+goalkeeper
+NASCAR
+Formula 1
+horse riding
+fencing
+rock climbing
+field hockey
+bobsled
+kickboxing
+bull riding
+handball
+batting
+rugby
+ice fishing
+--- 30
+
+[gem]
+hurling
+street luge
+falconry
+curling
+gaelic football

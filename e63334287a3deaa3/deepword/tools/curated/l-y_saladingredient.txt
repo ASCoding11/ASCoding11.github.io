@@ -1,0 +1,40 @@
+list: y_saladingredient
+# Name something you would put in a salad
+
+[said]
+lettuce
+tomatoes
+cucumbers
+--- 3
+croutons
+ranch
+carrots
+cheese
+chicken
+onions
+spinach
+--- 10
+bacon
+olives
+avocado
+eggs
+peppers
+caesar dressing
+kale
+strawberries
+nuts
+corn
+feta
+broccoli
+mushrooms
+cabbage
+arugula
+dressing
+celery
+
+[gem]
+radicchio
+hearts of palm
+pomegranate seeds
+jicama
+sunflower seeds

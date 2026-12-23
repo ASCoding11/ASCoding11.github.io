@@ -1,0 +1,47 @@
+list: y_sc_headache
+# Name something that can give you a headache
+
+[said]
+noise
+loud music
+stress
+--- 3
+phone
+no sleep
+computer
+crying
+yelling
+TV
+hitting your head
+--- 10
+math
+not drinking water
+kids
+bright lights
+hunger
+cold
+fever
+school
+heat
+brain freeze
+video games
+siblings
+reading
+concussion
+work
+bad smells
+allergies
+no coffee
+traffic
+thinking too hard
+--- 30
+
+[gem]
+cold ice cream
+weather change
+hat that's too tight
+hanging upside down
+3D glasses
+not wearing your glasses
+strobe light
+daylight saving time

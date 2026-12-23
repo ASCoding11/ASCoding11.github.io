@@ -1,0 +1,47 @@
+list: y_g_nysub
+# Name a New York City subway station or stop
+
+[said]
+Times Square
+Grand Central
+Penn Station
+--- 3
+Union Square
+Coney Island
+World Trade Center
+Columbus Circle
+Yankee Stadium
+Herald Square
+Canal Street
+--- 10
+Fulton Street
+Barclays Center
+Wall Street
+Bowling Green
+14th Street
+125th Street
+Astor Place
+Flushing-Main Street
+Chambers Street
+86th Street
+Lexington Avenue
+Jackson Heights
+South Ferry
+Brighton Beach
+Bedford Avenue
+Rockefeller Center
+Hudson Yards
+96th Street
+Bleecker Street
+Brooklyn Bridge
+--- 30
+
+[gem]
+Howard Beach
+Hoyt-Schermerhorn
+Mets-Willets Point
+City Hall
+Van Cortlandt Park
+Roosevelt Island
+Far Rockaway
+Smith-Ninth Streets

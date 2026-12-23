@@ -1,0 +1,45 @@
+list: y_dunkfood
+# Name something you dunk in milk, coffee, tea or hot chocolate
+
+[said]
+oreos
+cookies
+chocolate chip cookies
+--- 3
+donuts
+biscuits
+graham crackers
+marshmallows
+bread
+brownies
+animal crackers
+--- 10
+chips ahoy
+croissant
+biscotti
+pretzels
+teddy grahams
+sugar
+sugar cookies
+gingerbread
+peanut butter cookies
+churros
+cake
+muffin
+nutter butters
+bagel
+cinnamon rolls
+chocolate
+candy cane
+milano
+girl scout cookies
+oatmeal cookies
+--- 30
+
+[gem]
+stroopwafel
+ladyfingers
+rusk
+rich tea
+tim tams
+conchas

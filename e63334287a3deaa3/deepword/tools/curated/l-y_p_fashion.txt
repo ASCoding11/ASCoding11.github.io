@@ -1,0 +1,42 @@
+list: y_p_fashion
+# Name a famous model, fashion designer or fashion brand
+
+[said]
+Gucci
+Louis Vuitton
+Chanel
+--- 3
+Gigi Hadid
+Bella Hadid
+Kendall Jenner
+Tyra Banks
+Cindy Crawford
+Naomi Campbell
+Kate Moss
+--- 10
+Heidi Klum
+Prada
+Dior
+Versace
+Nike
+Ralph Lauren
+Calvin Klein
+Adidas
+Cara Delevingne
+Gisele Bündchen
+Vera Wang
+Hailey Bieber
+Tommy Hilfiger
+Armani
+Burberry
+Hermès
+Michael Kors
+Zara
+Marc Jacobs
+
+[gem]
+Iman
+Betsey Johnson
+Levi's
+Donatella Versace
+Vivienne Westwood

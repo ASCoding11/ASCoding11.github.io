@@ -1,0 +1,8 @@
+prompt: 1762 | Name a word with BAT hiding inside it (like BATtle)
+
+[gem]
+batik
+bathysphere
+combatting
+aerobatic
+sunbathing

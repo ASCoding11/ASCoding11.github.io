@@ -1,0 +1,47 @@
+list: y_w_compound
+# Name a compound word (two words joined together, like RAINBOW)
+
+[said]
+Football
+Basketball
+Baseball
+--- 3
+Cupcake
+Butterfly
+Sunflower
+Snowman
+Toothbrush
+Pancake
+Airplane
+--- 10
+Sunshine
+Backpack
+Bedroom
+Popcorn
+Bathroom
+Sunset
+Hotdog
+Watermelon
+Firefly
+Starfish
+Notebook
+Mailbox
+Raincoat
+Ladybug
+Homework
+Doghouse
+Skateboard
+Waterfall
+Playground
+Cowboy
+--- 30
+
+[gem]
+Scarecrow
+Butterscotch
+Buttercup
+Dragonfly
+Grasshopper
+Quicksand
+Wheelbarrow
+Thunderstorm

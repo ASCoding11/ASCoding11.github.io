@@ -1,0 +1,57 @@
+list: y_lf_yardsale
+# Name something you'd find at a yard sale
+
+[said]
+Clothes
+Toys
+Books
+--- 3
+Furniture
+Shoes
+Dishes
+Games
+Lamp
+Couch
+Bike
+--- 10
+TV
+Tools
+Chairs
+DVDs
+Table
+CDs
+Records
+Jewelry
+Stuffed animals
+Baby clothes
+Dolls
+Video games
+Pictures
+Antiques
+Lawn mower
+Price tags
+People
+Money
+Plates
+Dresser
+--- 30
+
+[lure]
+Puzzles with missing pieces
+Cash box
+Mugs
+Purses
+Christmas decorations
+Crib
+Golf clubs
+Barbies
+
+[gem]
+VHS tapes
+Exercise bike
+Haggling
+Ugly lamp
+Hidden treasure
+Beanie Babies
+Fondue pot
+Box marked free

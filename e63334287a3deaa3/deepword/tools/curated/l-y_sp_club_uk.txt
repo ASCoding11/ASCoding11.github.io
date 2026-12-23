@@ -1,0 +1,47 @@
+list: y_sp_club_uk
+# Name a soccer club from England, Scotland, Wales or Northern Ireland, in any league
+
+[said]
+Manchester United
+Liverpool
+Arsenal
+--- 3
+Chelsea
+Manchester City
+Tottenham Hotspur
+Newcastle United
+Wrexham
+Aston Villa
+Everton
+--- 10
+Leicester City
+West Ham United
+Celtic
+Rangers
+Leeds United
+Crystal Palace
+Brighton & Hove Albion
+Fulham
+Wolverhampton Wanderers
+Nottingham Forest
+Brentford
+Southampton
+Bournemouth
+Sunderland
+Birmingham City
+Aberdeen
+Swansea City
+Cardiff City
+Burnley
+Ipswich Town
+--- 30
+
+[gem]
+Forest Green Rovers
+Accrington Stanley
+Queen of the South
+Hamilton Academical
+Tranmere Rovers
+Plymouth Argyle
+Heart of Midlothian
+Crewe Alexandra
