@@ -9,7 +9,7 @@ class Loc:
         x=np.asarray(x,float); y=np.asarray(y,float)
         return (R*np.radians(x)-s.mx)/s.k,(R*np.log(np.tan(np.pi/4+np.radians(y)/2))-s.my)/s.k
     def g(s,geom): return transform(lambda x,y,z=None:s.f(x,y),geom)
-PLACE={'pr':dict(name='princeton',lon=-74.6594,lat=40.3487),'ch':dict(name='chicago',lon=-87.5997,lat=41.7886)}
+PLACE={'pr':dict(name='princeton',lon=-74.6594,lat=40.3487),'ch':dict(name='chicago',lon=-87.5997,lat=41.7886),'ma':dict(name='mall',lon=-77.0427,lat=38.8894)}
 def load(pl,typ):
     q=PLACE[pl]; L=Loc(q['lon'],q['lat']); r=pq.read_table(f"{q['name']}_{typ}.parquet").to_pylist()
     for x in r: x['g']=L.g(wkb.loads(x['geometry']))
