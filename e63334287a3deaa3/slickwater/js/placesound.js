@@ -18,11 +18,11 @@
 (function () {
   'use strict';
   var A = RP.Audio, CS = RP.CitySound, S = RP.PlaceSound = { on: true, now: [], seen: {}, drummer: { x: 23, z: -52, on: false }, played: 0, train: null }, P = null, t = 0, busy = {}, want = {}, slots = [null, null], bells = [], _p = { x: 0, y: 0, z: 0 }, _q = { x: 0, y: 0, z: 0, yaw: 0 };
-  var PACK = { fountain: 'water', falls: 'water', lapping: 'water', gull: 'water', ferry: 'water', creak: 'water', halyard: 'water', bell: 'bells', 'bell.small': 'bells', peal: 'bells', 'train.bridge': 'bridge', jazzdoor: 'jazzdoor', beatdoor: 'beatdoor' };      // (everything else: town)
+  var PACK = { fountain: 'water', falls: 'water', lapping: 'water', gull: 'water', ferry: 'water', creak: 'water', halyard: 'water', bell: 'bells', 'bell.small': 'bells', peal: 'bells', 'train.bridge': 'bridge', jazzdoor: 'jazzdoor', beatdoor: 'beatdoor', tram: 'shops', 'tram.tower': 'shops', 'eng.diesel.0': 'cars' };      // (everything else: town)
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function dist(x, z, a, b) { return Math.sqrt((a - x) * (a - x) + (b - z) * (b - z)); }
   // is it there to be played? If not, ask for its pack: the first time something is near, it comes a few seconds later
-  function ready(name) { var k = PACK[name] || 'town'; want[k] = 90; if (A.has(name)) return true; if (!busy[k]) { busy[k] = 1; A.load([k]).then(function () { busy[k] = 0; }); } return false; }
+  S.ready = function (n) { return ready(n); }; function ready(name) { var k = PACK[name] || 'town'; want[k] = 90; if (A.has(name)) return true; if (!busy[k]) { busy[k] = 1; A.load([k]).then(function () { busy[k] = 0; }); } return false; }
   function once(name, x, y, z, o) {
     if (!ready(name)) return null; _p.x = x; _p.y = y; _p.z = z; o.pos = _p; o.bus = 'amb'; o.far = o.far || 900; if (o.wall == null) o.wall = false; if (o.prio == null) o.prio = 0; if (o.rev == null) o.rev = 0.4; o.gain = (o.gain || 1) * inside; var v = A.play(name, o); if (v) { S.played++; S.last = name; } return v;
   }
@@ -46,6 +46,11 @@
       var N = R.near(x, z, 46), e = null, m = 40; for (i = 0; i < N.length; i++) { k = N[i].e; if (k.i % 4 || k.kind !== 'street' || k.deck || k.L < 40) continue; R.at(k, k.L * (0.3 + k.i % 5 * 0.1), (k.i % 8 ? 1 : -1) * ((k.wr || 4) + 3.6), _q); d = dist(x, z, _q.x, _q.z); if (d < m) { m = d; e = k; _d.x = _q.x; _d.z = _q.z; } }
       if (e && ready(dn)) n = put(n, dn + e.i, dn, _d.x, 1.6, _d.z, DOOR, (dn === 'jazzdoor' ? 2 : 1.5) * Math.min(1, (40 - m) / 14), m);
     }
+    // West 41st under the bus terminal: buses ticking over in the ramps above, on both sides, and the road's echo (js/audio.js: A.under)
+    var u = A.under(x, y, z) || A.under(x + 22, y, z) || A.under(x - 22, y, z); if (u && ready('eng.diesel.0')) n = put(n, 'under', 'eng.diesel.0', x < -345 ? -372 : -318, 5.4, 316, IDLE, 0.42, 0);
+    // the tram: in its cabin (js/story/tram.js), or under the rope as one goes over
+    var tr = RP.Story && RP.Story.tram, X = RP.Transit && RP.Transit.cabins, o; if (tr && tr.riding) { if (ready('tram')) n = put(n, 'tram', 'tram', x, y + 2.2, z, CABIN, 0.45, 0); }
+    else if (X) for (i = 0; i < X.length; i++) { o = X[i]; d = Math.hypot(o.x - x, o.y - y, o.z - z); if (d < 70 && Math.abs(o.v || 0) > 0.3 && ready('tram')) n = put(n, 'tram' + i, 'tram', o.x, o.y + 2, o.z, ROPE, 0.5 * Math.min(1, (70 - d) / 25), d); }
     // the car wash while it runs (js/sets/carwash.js)
     var w = RP.Sets && RP.Sets.get && RP.Sets.get('carwash'); if (w && dist(x, z, 1748.7, 4110) < 45 && ready('wash') && w.run > 0) n = put(n, 'wash', 'wash', 1748.7, 1.6, 4110, WASH, 0.8, 0);
     // the two that would be loudest here play; one that is playing already stays unless another is clearly louder
@@ -54,10 +59,10 @@
     S.now.length = 0; for (j = 0; j < 2; j++) {
       c = best[j]; if (!c) continue; var s = slots[0] && slots[0].id === c.id ? slots[0] : slots[1] && slots[1].id === c.id ? slots[1] : null, g = Math.max(0.0001, c.v * inside); S.now.push([c.name, Math.round(c.d), +g.toFixed(2)]);
       if (!s) { if (!A.has(c.name)) continue; _p.x = c.x; _p.y = c.y == null ? y - 1.5 + c.G[4] : c.y; _p.z = c.z; s = { id: c.id, l: A.loop(c.name, { pos: _p, gain: g, bus: 'amb', ref: c.G[3], roll: 1, lp: 18000, fade: 0.8, rev: 0.12 }) }; if (!s.l) continue; slots[slots[0] ? 1 : 0] = s; }
-      s.l.gain(g, 0.5); s.l.lp(inside < 0.9 ? 1200 : 20000 / (1 + Math.max(0, c.d - 20) / 40), 0.4);
+      if (c.name === 'tram') s.l.at(c.x, c.y, c.z); s.l.gain(g, 0.5); s.l.lp(inside < 0.9 ? 1200 : 20000 / (1 + Math.max(0, c.d - 20) / 40), 0.4);
     }
   }
-  var DOOR = [0, 0, 0, 5], _d = { x: 0, z: 0 }, STEAM = [0, 0, 0, 3], WASH = [0, 0, 0, 7];
+  var IDLE = [0, 0, 0, 9], CABIN = [0, 0, 0, 6], ROPE = [0, 0, 0, 12], DOOR = [0, 0, 0, 5], _d = { x: 0, z: 0 }, STEAM = [0, 0, 0, 3], WASH = [0, 0, 0, 7];
   function put(n, id, name, x, y, z, G, v, d) { var c = cand[n] || (cand[n] = {}); c.id = id; c.name = name; c.x = x; c.y = y; c.z = z; c.G = G; c.v = v; c.d = d; return n + 1; }
 
   // ------------------------------------------------------------------ now and then: how many an hour of play, and what it does (true when something was heard)
@@ -108,9 +113,18 @@
     }
   }
   S.deck = [];
+  // the tram's wheels go over the saddle of a tower: the whole cabin knocks (js/story/tram.js: at 1571 and 2262)
+  var TOWER = [1571, 2262], tramX = 0; function tower(x, y, z) { var r = RP.Story && RP.Story.tram; if (!r || !r.riding) { tramX = 0; return; } for (var i = 0; i < 2; i++) if (tramX && (tramX - TOWER[i]) * (r.x - TOWER[i]) <= 0 && tramX !== r.x) { _p.x = x; _p.y = y + 2.4; _p.z = z; if (A.play('tram.tower', { pos: _p, gain: 0.7, bus: 'amb', ref: 6, rev: 0.1, prio: 4, wall: false })) { S.played++; S.last = 'tram.tower'; } } tramX = r.x; }
+
+  // the shops one can go into: the bell over the door, and the till when somebody has paid
+  var BELL = /^(tailor|hardware|deli|diner|loan|jewel)$/; RP.on('door', function (room, part, to) {
+    if (!to || !A.ok || !BELL.test(room)) return; var r = RP.Rooms.all[room], q = r && r.parts[part]; if (!q || q.kind !== 'door' || /glass/.test(q.q.mat || '') || !street(r, q)) return; A.play('door.shop', { pos: r.at(q.q.at[0], 2.2, q.q.at[2]), gain: 0.45, ref: 3, rev: 0.4, vary: 0.02, wall: false });
+  });
+  function street(r, q) { var best = 1e9, k, p; for (k in r.parts) { p = r.parts[k]; if (p.kind === 'door' && p.q.at[2] < best) best = p.q.at[2]; } return q.q.at[2] < best + 0.6; }      // (the way in is the door nearest the street, z being the way in)
+  RP.on('cash', function (n) { var h = RP.Rooms && RP.Rooms.here; if (n < 0 && h && /^(tailor|bodyshop|hardware|deli|diner)$/.test(h.id) && A.ok) { var c = h.points && (h.points.till || h.points.counter || h.points.clerk); A.play('till', { pos: c ? { x: c.x, y: (c.y || 0) + 1, z: c.z } : null, gain: 0.4, ref: 3, rev: 0.3, wall: false }); } });
 
   S.tick = function (x, y, z, dt) {
-    var f = CS.last, k, i; S.x = x; S.z = z; if (!P || !f) return; t += dt; inside = f.room ? (f.room === 'tunnel' ? 0 : f.kind === 'garage' ? 0.4 : 0.2) : f.car ? 0.55 : 1;  goes(x, y, z, f); ring(dt); trains(x, y, z, dt);
+    var f = CS.last, k, i; S.x = x; S.z = z; if (!P || !f) return; t += dt; inside = f.room ? (f.room === 'tunnel' ? 0 : f.kind === 'garage' ? 0.4 : 0.2) : f.car ? 0.55 : 1;  goes(x, y, z, f); ring(dt); trains(x, y, z, dt); tower(x, y, z);
     if (S.post && (dist(x, z, S.post.x, S.post.z) > 22 || inside < 0.5)) { S.post.l && S.post.l.stop(0.2); S.post = null; }
     CS.hush = Math.max(0, (CS.hush || 0) - dt); if (inside >= 0.5 && f.solemn < 0.5 && y < 45 && CS.hush <= 0) { i = Math.floor(Math.random() * OFTEN.length); for (k = 0; k < OFTEN.length; k++) { var o = OFTEN[(i + k) % OFTEN.length]; if (Math.random() < o[0] / 3600 * dt && o[1](x, y, z, f)) { CS.hush = o[0] > 400 ? 0.4 : 2.5; break; } } }
     for (k in want) if (want[k] > 0 && (want[k] -= dt) <= 0) A.free(k);

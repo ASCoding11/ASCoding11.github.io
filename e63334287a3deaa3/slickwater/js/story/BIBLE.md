@@ -523,6 +523,8 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 | Times Square | Lou, one of two Statues of Liberty | Run after the other one, who has his crown |
 | Bow Bridge | Theo, who is about to propose | One picture, at the right knee |
 
+**Walter's postcards** (`cards.js`, from mission 2 on): he never left New York, and every year he sent Nell a postcard of New York from New York. Twelve places; you stand where he stood and take the same picture with your phone. The card shows in the corner while the camera is up, and a picture that is nearly right says which way to go. His words are always about the building; what he means is always about Nell. The order matters: jokes first, then the museum, and the diner last.
+
 **Mercy.** Every step that is lost gives more room the next time (`K.tries()` in `kit.js`): City Patrol starts looking later, with one unit fewer from the second loss on, the car shrugs off more, the tower has fewer guards, the others in a race are a little slower. Only real losses count, and once the step is behind you it is all as it was.
 
 ## 8. The city answers
@@ -578,16 +580,16 @@ Every main mission should have one such moment. Honest state:
 
 | Mission | The moment | State |
 |---|---|---|
-| 1 Borrowed Time | The first drive, down the avenue to the river | A drive; nothing unusual yet |
+| 1 Borrowed Time | Walter's last ride: past City Hall with the horn, Trinity, down to the river | Built, but a drive like others |
 | 2 Lunch Rush | The lunch bike through Chinatown; the law office upstairs | No |
-| 3 The Wedding Cake | The bridge with the cake in the back | Halfway |
-| 4 Slow Tail | A noodle shop's roof at night | A roof, but nobody knows it. Proposal: the High Line at night, looking down on the van |
+| 3 The Wedding Cake | A speech at a stranger's wedding under the Washington Arch, while Mara opens the case behind the guests | Built |
+| 4 Slow Tail | A noodle shop's roof at night | A roof, but nobody knows it. The High Line would be the place, but it is 4.5 km away: five minutes of empty driving for one view. Not done, on purpose |
 | 5 The Golden Gull | The crew unscrews the gull in the tram over the East River | **Built** (`tram.js`) |
 | 6 Shopping List | None. Proposal: one item on the list hangs behind a clock face of Grand Central, and you fetch it from inside | Needs a room |
 | 7 Keep It Running | Hidden among the benches at the Seaport | Halfway |
 | 8 Evidence | In through the roof of the precinct | Built |
 | 9 Forty-Seven | Bryant Park, across from the library. Proposal: Dov does his check in the stacks underneath | Needs a room |
-| 10 Dust to Dust | The tape while driving | A moment, no place |
+| 10 Dust to Dust | The tape while driving | A moment, no place. The bridge would be it, but the bridges are shut until the last mission |
 | 11 Last Stop | The closed station | Waits for the room |
 | 12 Safe Deposit | A bank on Wall Street, and the river road | Built |
 | 13 Three Stories | Three streets through a camera | Built (`cctv.js`), small |

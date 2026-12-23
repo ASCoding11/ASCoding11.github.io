@@ -17,6 +17,7 @@
 
     light: `
       render
+      squeeze
       city/light
       sky
       scans
@@ -66,7 +67,10 @@
       city/parks/pocket
       city/parks/little
       city/parks/highline
+      city/parks/railyard
       city/parks/central
+      city/parks/zoo
+      city/parks/reservoir
       city/parks/memorial
       city/parks/through
       city/parks/piers
@@ -118,10 +122,14 @@
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
+      city/landmarks/chelsearest
       city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
+      city/landmarks/chelsea-soho2
+      city/landmarks/chelsea-left
+      city/landmarks/chelsea-fifth
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
@@ -130,6 +138,7 @@
       city/landmarks/villagesleft
       city/landmarks/chelsea-own
       city/landmarks/villagesmarks
+      city/landmarks/villagesabc
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
@@ -137,6 +146,9 @@
       city/landmarks/sohorows
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
+      city/landmarks/downtownmore
+      city/landmarks/downtowntowers
+      city/landmarks/fultonstreet
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -146,6 +158,8 @@
       city/landmarks/mideast-small
       city/landmarks/mideast-reg
       city/landmarks/mideast-tudor
+      city/landmarks/mideast-first
+      city/landmarks/mideast-lex2
       city/landmarks/walls`,
 
     sound: `
@@ -179,6 +193,9 @@
       garage
       cans
       transit
+      stops
+      couriers
+      lines
       es/cars`,
 
     action: `
@@ -201,6 +218,7 @@
       traffic
       peds
       spots
+      outings
       police
       events
       es/life`,
@@ -222,6 +240,8 @@
       rooms/tailor
       rooms/bodyshop
       rooms/hardware
+      rooms/station
+      rooms/tower
       es/rooms`,
 
     yards: `
@@ -241,10 +261,13 @@
       sets/marina
       sets/landings
       sets/westpads
+      sets/sights
+      sets/terminal
       sets/under
       sets/wedding
       city/yards
       city/rooftops
+      city/boards
       city/riverside
       city/edges
       city/play
@@ -253,6 +276,7 @@
     story: `
       talk
       story/lines/any
+      story/lines/cards
       story/lines/borrowed-time
       story/lines/lunch-rush
       story/lines/wedding-cake
@@ -275,6 +299,7 @@
       story/lines/orders
       story/lines/races
       story/lines/sights
+      story/lines/road
       story/lines/bounties
       story/lines/favours
       story/lines/strangers
@@ -282,6 +307,7 @@
       story/points
       story/tower
       story/tram
+      story/cards
       story/cctv
       story/m01
       story/m02
@@ -324,6 +350,7 @@
       menu
       locker
       mycars
+      roofads
       credits
       here
       hints

@@ -63,7 +63,7 @@
   K.at = function (p) { if (typeof p === 'function') p = p(); if (typeof p !== 'string') return p; var o = inRoom(p) || RP.PLACES[p]; if (!o) throw new Error('no place ' + p); return o; };
   K.to = function (p) { p = K.at(p); var h = here(); return Math.hypot(h.x - p.x, h.z - p.z); };
   // what my scenes call a place, and what the room calls it
-  var SAME = { 'shop.clever': 'tailor.fitting', 'shop.tailor': 'tailor.seller', 'diner.nell': 'diner.counter', 'diner.jonah': 'diner.booth2', 'diner.odell': 'diner.till', 'diner.dov': 'diner.booth2', 'diner.door': 'diner.in', 'garage.jonah': 'garage.crew1', 'garage.dov': 'garage.crew0', 'garage.car': 'garage.mara', 'garage.seat': 'garage.odell', 'garage.door': 'garage.in', 'garage.duchess': 'garage.bay1' };
+  var SAME = { 'shop.clever': 'tailor.fitting', 'shop.tailor': 'tailor.seller', 'shop.loud': 'bodyshop.bar', 'shop.weld': 'bodyshop.welder', 'shop.quiet': 'hardware.rope', 'diner.nell': 'diner.counter', 'diner.jonah': 'diner.booth2', 'diner.odell': 'diner.till', 'diner.dov': 'diner.booth2', 'diner.door': 'diner.in', 'garage.jonah': 'garage.crew1', 'garage.dov': 'garage.crew0', 'garage.car': 'garage.mara', 'garage.seat': 'garage.odell', 'garage.door': 'garage.in', 'garage.duchess': 'garage.bay1' };
   // a spot inside a room (RP.Rooms), or, while there is no such room, f metres along and r metres right of the street in front of `base`
   // K.more: places my scenes add to a room, in its own metres [x (to the left as you walk in), y, z, yaw]. K.POINTS (points.js): the room's own, known before it has come in.
   K.more = {}; function inRoom(name) {
@@ -115,6 +115,11 @@
   };
   // a story's car takes only part of every knock (v.tough: the share it shrugs off), so a mission is lost by wrecking it, not by city traffic.
   // tough 1: battered, never beaten
+  // the car the two of them sat in is a wreck and the mission goes on: say that any other will do, and whoever came along gets into that one
+  function wreck(mm, dt) {
+    var u = car(), k; if (u && !u.dead) { if (mm.wreck) { for (k in T.as) if (T.as[k] === mm.wreck) T.as[k] = u; mm.wreck = null; } mm.rode = u; mm.wreckT = 0; return; }
+    if (!mm.rode || !mm.rode.dead) return; mm.wreck = mm.rode; if (mm.wreckT < 0) return; if ((mm.wreckT = (mm.wreckT || 0) + dt) > 2.5) { mm.wreckT = -1; K.tip('That car is finished. Any other will do'); }
+  }
   function spare(mm) { for (var k in mm.cars) { var v = mm.cars[k], t = Math.max(v.tough == null ? 0.6 : v.tough, lost.n ? Math.min(0.92, 0.68 + lost.n * 0.08) : 0); if (v.dead) continue; if (v.hpWas != null && v.hp < v.hpWas) v.hp += (v.hpWas - v.hp) * t; if (t >= 1 && v.hp < 100) v.hp = Math.max(v.hp, 100); v.hpWas = v.hp; } }
   // parked cars nobody has touched make room for one of ours: otherwise it stands bumper to bumper and can't leave
   function room(at) { (RP.Vehicles.list || []).slice().forEach(function (u) { if (!u.keep && !u.mission && !u.used && !u.driver && !u.driven && !(u.traffic && Math.abs(u.v) > 1) && Math.hypot(u.pos.x - at.x, u.pos.z - at.z) < 11) RP.Vehicles.remove(u); }); }
@@ -222,6 +227,10 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     var e = mm.men[id]; if (e && e.alive !== false) return e; at = K.at(at); o = Object.assign({ wander: 0 }, face(id, look), o || {});
     e = mm.men[id] = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (!e) return null; if (o.calm !== false && e.scare) e.scare = function () {}; if (at.room) e.inAt = at; if (T.NAMES[id]) T.as[id] = e; return e;
   };
+  // somebody on a chair: `at` is where the feet are, facing away from the seat (js/motion.js, 'sit')
+  K.sitting = function (mm, id, at, look) {
+    at = K.at(at); var e = K.person(mm, id, at, look); if (!e) return null; e.pos.x = at.x; e.pos.z = at.z; e.home = { x: at.x, z: at.z }; e.rpos = e.pos.clone ? e.pos.clone() : { x: at.x, y: e.pos.y, z: at.z }; e.ryaw = at.yaw || 0; if (e.actor && e.actor.act) e.actor.act('sit', { fade: 0 }); return e;
+  };
   K.guard = function (mm, id, at, o) {
     var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z, yaw: at.yaw || 0 }; if (at.room) e.inAt = at; } return e;
   };
@@ -321,7 +330,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   var bare = null; RP.on('switched', function (w) { delete T.as[w]; if (bare && bare === K.now && !(RP.Alert && RP.Alert.level > 0) && G.player && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); bare = null; });
 
   RP.sys.add('story', { order: 81, start: function () { if (G.player) wear(G.player.who || 'jonah'); }, step: function (dt) {
-    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
+    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); wreck(mm, dt); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
     if (W.on) { W.t = K.near(W, W.r) ? 0 : W.t + dt; if (W.t > 3) W.on = false; }
   } });
 })();

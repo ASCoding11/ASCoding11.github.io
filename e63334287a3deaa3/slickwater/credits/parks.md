@@ -5,6 +5,7 @@
 | Outlines of lawns, beds, paths, steps, walls, fences, pools, rocks; where trees, benches and lamps stand (`assets/parks/`) | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | ODbL 1.0; those files are a derived database under the same licence |
 | The shore (`tools/parks/land.json`) | NYC Open Data, by way of the city's own tiles | free to use |
 | The High Line's course | NYC Open Data: Parks Properties (see `landmarks.md`) | free to use |
+| The High Line west of 30th Street to 34th, and where its lawn, flyover, steps, seats and sundeck are | OpenStreetMap (© OpenStreetMap contributors) | ODbL |
 | How high the lawns of Central Park south of 72nd Street rise (`assets/parks/hills.json`) | U.S. Geological Survey, 3D Elevation Program | public domain |
 | Aerial photographs, only looked at to check the layouts, none of them in the game | New York State orthoimagery | public |
 
@@ -16,7 +17,13 @@ creatures round the zoo's clock).
 The old ships moored at Piers 25 and 66 are drawn by us as ships of the same kind and size lie there: no names, no likeness of one ship. The steel frame in the water at Gansevoort is
 our own shape on the old shed's place, not the artwork that stands there; so is the glass lantern on the Elevated Acre.
 
+The Reservoir's shore is the city map's own; its railing, stone edge and track are laid along it by our own script.
+
+The zoo's pool and colonnade stand on their true outlines; posts, trellis, rocks and sea lions are ours.
+
 Belvedere Castle stands on its true outline, but its walls, tower and roofs are our own simple drawing of it. The signs on the obelisk are marks of ours, not its writing.
+
+The trains in the rail yards are a plain silver car of ours, without a name or a railway's marks. The flyover, the seats over Tenth Avenue and the steps on the High Line are our own simple drawing of them.
 
 The ferry terminal on Pier 11 is our own steel and glass shed on the place of the real one.
 

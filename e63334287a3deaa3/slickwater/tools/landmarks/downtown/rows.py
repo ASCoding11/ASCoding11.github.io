@@ -20,6 +20,7 @@ RT = shapely.STRtree(L)
 B = bld(*((850, 3980, 720) if SOHO else (850, 5400, 1500))); U = [shapely.union_all([sg.Polygon(p).buffer(.06) for y, p in q[4] if len(p) > 2]).buffer(-.05) for q in B]; T = shapely.STRtree(U)
 big = lambda g: max(getattr(g, 'geoms', [g]), key=lambda p: p.area)
 def street(m, n):
+    if 1360 < m[0] < 1480 and 5600 < m[1] < 5770 and not any(U[i].contains(sg.Point(m + n * d)) for d in (1, 3, 5, 6) for i in T.query(sg.Point(m + n * d))): return 'fulton' if n[1] > .7 or n[1] < -.7 else 'front'   # the Seaport's streets for walking are in no list of roads
     for d in (2, 4, 6, 8, 10, 12, 15, 18, 21):
         p = sg.Point(m + n * d)
         if d < 13 and any(U[i].contains(p) for i in T.query(p)): return None
@@ -51,7 +52,7 @@ for x, i, geo, addr in J:
     k = (i, addr if geo is not U[i] else '')
     if i in own or k in done or (i, '') in done: why['taken'] += 1; continue
     p = big(geo).buffer(-.25, join_style='mitre').buffer(.25, join_style='mitre'); p = big(p if not p.is_empty else geo).simplify(.5); P = np.array(sg.polygon.orient(p, 1).exterior.coords)[:-1]; hm = float(B[i][6][0]); sk = key(re.sub(r'^[\d½.&/ ,-]+(?:Rear )?', '', addr)); F = []; aka = x['des_addres'].lower()
-    if not 6.5 < hm < (66 if SOHO else 48) or len(P) > 26 or p.area < 25: why['height or shape'] += 1; lost.append(addr); continue
+    if not 6.5 < hm < (66 if SOHO else 74 if x['d'] != 'Individual' and 'Front' not in addr and not re.search(r'19[4-9]\d|20\d\d', x['date_combo']) else 48) or len(P) > 26 or p.area < 25: why['height or shape'] += 1; lost.append(addr); continue
     for j in range(len(P)):
         a, b = P[j], P[(j + 1) % len(P)]; l = float(np.hypot(*(b - a)))
         if l < 3.4: continue
@@ -65,6 +66,7 @@ for x, i, geo, addr in J:
         k = 'ten' if y > 1862 and 'Tene' in bt else 'ital' if y > 1845 and 'Greek' not in st else 'fed' if y < 1830 and 'Greek' not in st else 'greek'; c = 'brown' if m1 == 'Brownstone' else 'tan' if 'Yellow' in m1 else pick(['red', 'red', 'orange', 'deep', 'red', 'deep', 'orange', 'red', 'white' if old else 'grey'])
         g0 = 3.6; hc = .7; s = max(2, round((hm - hc - g0) / 2.95) + 1); roof = 1 if y < 1842 and w < 11 and hm < 18 else 0; nb = [max(2, min(12, round((f[3] - .5) / 2.2))) for f in F]
         kind = 'h'; look = k; fl = roof * 1 + (4 if re.search('Granite', m) or k == 'greek' else 0)
+        if 1395 < B[i][1][0] < 1475 and 5700 < B[i][1][1] < 5760 and 1811 <= y <= 1812: fl = 5   # Schermerhorn Row: one slate roof, posts and lintels of granite
     else:
         iron = m1 in ('Cast Iron', 'Iron') and (SOHO or not re.search('Brick|Stone|Marble|stone', m.split(' ', 2)[-1][:20])) and 1855 < y < (1899 if SOHO else 1895)
         ware = bool(re.search('Warehouse|Cold|Factory|Workshop|Stable', bt)) or 'Utilitarian' in st and 'Brick' in m or 'Rundbogen' in st; brick = ware or 'Brick' in m1 or re.search('^(Cast Iron|Iron|Steel Frame|Steel|Reinforced Concrete|Not determined) .*Brick', m) or y > 1885 and 'Stone' not in m1
@@ -73,7 +75,7 @@ for x, i, geo, addr in J:
         elif brick: kind, look, c = 'b', 'ware' if ware else 'loft', 'buff' if re.search('Buff|Yellow|Tan|Light', m) else pick(['red', 'deep', 'red', 'rust', 'red', 'umber', 'buff' if y > 1895 else 'red'])
         else: kind, look, c = 's', 'emp' if 'Empire' in st else 'neo' if 'Grec' in st or y > 1876 else 'ital', 'marble' if 'Marble' in m else 'brown' if re.search('Brownstone', m) else 'sand' if 'Sandstone' in m else pick(['marble', 'white', 'sand', 'lime', 'marble', 'grey', 'sand', 'white', 'brown'])
         bay = 2.3 if iron else 2.0 if kind == 's' else 2.55 if y < 1895 else 3.0; nb = [max(2, min(24, round((f[3] - .9) / bay))) for f in F]; fl = arch * 2 + (8 if h % 3 == 0 and hm < 30 or SOHO and h % 2 and hm < 34 else 0)
-        if SOHO and not iron:   # iron and glass at the street all round; the big stores of 1885 to 1915 in three parts with tall arches; brick of every shade, some of it painted long ago
+        if (SOHO or hm >= 48) and not iron:   # iron and glass at the street all round; the big stores of 1885 to 1915 in three parts with tall arches; brick of every shade, some of it painted long ago
             big1 = 1885 <= y <= 1916 and (w > 13 or hm > 29) and hm > 21; fl += 16
             if kind == 'b':
                 if ware and not ('Utilitarian' in st or h % 5 == 0): look = 'loft'
@@ -105,4 +107,5 @@ for g in G.values():
     Q.append(cur)
 f = open(OUT, 'w'); f.write("/* Made by tools/landmarks/downtown/rows.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, kind (h house, i iron, b brick, s stone), look, colour, storeys, flags (1 pitched roof, 2 round arches, 4 granite shop, 8 fire stairs), [side, bays ...], what stands on the roof, SoHo: [side with a painted advertisement, from what height]]\n  RP.Villages.LOFTS = " + ('RP.Villages.LOFTS.concat(' if SOHO else '') + "[\n")
 f.write(',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ]' + (')' if SOHO else '') + ';\n})();\n'); f.close()
+if len(sys.argv) > 3: print([(o['r'][0], o['r'][4:10]) for o in out if o['r'][4] >= 48])
 print(sum(len(o['r']) > 12 for o in out), 'painted walls'); print(len(D), 'in the data,', len(out), 'in', len(Q), 'groups;', os.path.getsize(OUT), 'bytes; left out:', dict(why)); print(collections.Counter((o['r'][5], o['r'][6]) for o in out), max(o['w'] for o in out)); print('\n'.join(sorted(lost)) if len(sys.argv) > 3 else '')

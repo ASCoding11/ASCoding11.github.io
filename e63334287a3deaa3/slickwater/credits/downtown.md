@@ -41,3 +41,11 @@ Drawn from the database alone, without a report: Mariners' Temple, the First Pre
 1 Broadway (LP-1926), the Church of Sea and Land (LP-0094), the Pike Street synagogue (LP-1960) and the Chatham Square library (LP-2098): after the designation reports and the photographs in them.
 
 SoHo (js/city/landmarks/sohorows.js): the building records of the two SoHo-Cast Iron historic districts, NYC Open Data gpmc-yuvp, joined to the City's 3D model. Shades of brick, shops, fire stairs, water tanks and painted advertisements are ours, and so are the firms on them.
+
+The Seaport (js/city/landmarks/fultonstreet.js, downtownrows.js): Schermerhorn Row and its neighbours from the same records of the City (South Street Seaport Historic District); the furniture of Fulton Street, its strings of bulbs and the anchor are ours.
+
+478 Broadway (js/city/landmarks/downtownmore.js): SoHo-Cast Iron Historic District designation report (LP-0768, 1973), New York City Landmarks Preservation Commission.
+
+The Commons (four buildings in downtownrows.js): African Burial Ground & The Commons Historic District, NYC Open Data gpmc-yuvp.
+Barclay-Vesey Building and 60 Hudson Street (downtowntowers.js): Landmarks Preservation Commission designation reports LP-1745 (1991) and LP-1749 (1991), texts, plans and photographs used as reference only.
+32 Sixth Avenue, 90 West Street and the Downtown Athletic Club (downtowntowers.js): designation reports LP-1747 (1991), LP-1984 (1998) and LP-2075 (2000), used as reference only.

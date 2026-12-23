@@ -14,6 +14,7 @@
     'Teller': 'Cajero', 'Front desk': 'Recepción', 'That is not your lot!': '¡Ese lote no es tuyo!', 'Raise the shutter': 'Subir el cierre', 'Lower the shutter': 'Bajar el cierre', 'Force the shutter': 'Forzar el cierre',
     'Take the lift up': 'Subir en el ascensor', 'Take the lift down': 'Bajar en el ascensor', 'Shopkeeper': 'Tendero', 'Tailor': 'Sastre', 'Hardware man': 'Ferretero', 'Hardware man: ': 'Ferretero: ', 'Then you need a job, not a tool.': 'Entonces necesitas un trabajo, no una herramienta.', 'Ammunition': 'Munición', 'Sal: ': 'Sal: ', 'Fix and repaint': 'Reparar y pintar', 'Two hundred and fifty. Paint doesn’t grow on cars.': 'Doscientos cincuenta. La pintura no crece en los coches.',
     'Never seen this car before. Neither have you.': 'Nunca he visto este coche. Tú tampoco.', 'Try something on': 'Probarte algo', 'Haircut and shave': 'Corte y afeitado', 'Barber: ': 'Barbero: ',
-    'Come back with thirty dollars. Or a hat.': 'Vuelve con treinta dólares. O con un sombrero.', 'There. Your own mother would walk past you.': 'Listo. Tu propia madre pasaría de largo.', 'There. You look like somebody who pays taxes.': 'Listo. Pareces alguien que paga impuestos.'
+    'Come back with thirty dollars. Or a hat.': 'Vuelve con treinta dólares. O con un sombrero.', 'There. Your own mother would walk past you.': 'Listo. Tu propia madre pasaría de largo.', 'There. You look like somebody who pays taxes.': 'Listo. Pareces alguien que paga impuestos.',
+    'Climb up to the park': 'Subir al parque', 'Follow the tunnel up': 'Seguir el túnel hacia arriba', 'Down to the closed station': 'Bajar a la estación cerrada'
   });
 })();

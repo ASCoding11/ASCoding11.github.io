@@ -17,3 +17,5 @@ Shops, bars, hotels and brands have names of our own.
 The flats, apartment houses, stables, garages, shops and lofts of `villageblocksdata.js`: address, date, style, material and kind from the Landmarks Preservation Commission's building records (NYC Open Data), outlines and heights from the City's 3D model. Storeys, windows, doors, signs and many wall colours are ours.
 
 The churches, schools, clubs, banks and shops of `villagesleftdata.js`: which buildings, with their address, date, style and material, from the same Landmarks Preservation Commission records; outlines and heights from the City's 3D model. Their fronts are drawn from those words and from general knowledge, not traced or measured.
+
+- `villagesabc.js` (Avenues B and C: the poets' cafe, the squat museum, the corner bar at 7th Street): outlines and heights from the City's building records already listed above; the fronts are from general knowledge, not from a photograph. The house taken for the squat museum is the likeliest of its row, not confirmed. The mural, the cafe's and the bar's names are ours.

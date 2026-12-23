@@ -8,7 +8,7 @@
  *   RP.Cars.put(h, x, y, z, yaw, pitch, roll)          (radians)
  *   RP.Cars.wheels(h, steer, turn, lift)  how far the front wheels steer, how far all have turned, and lift[i] of each (metres)
  *   RP.Cars.person(h, n)       somebody at the wheel (one of six, 0 to 5), or nobody (-1)
- *   RP.Cars.lod(h, level)    0 all there (within 4 m, 8 on High), 1, 2, 3 far away, 3.5 its bare shell, 4 not drawn. RP.Cars.lodAt(distance, h.lvl) says which
+ *   RP.Cars.lod(h, level)    0 all there (within 4 m, 8 on High), 1, 2, 3 far away, 3.25 its bare shell, 3.5 a plainer one, 4 not drawn. RP.Cars.lodAt(distance, h.lvl) says which
  *   RP.Cars.lamps(h, { head, tail, brake, reverse, left, right, inside, sign, red, blue })     each 0 to 1; only what changes
  *   RP.Cars.color(h, hex) · RP.Cars.dirt(h, 0 to 1) · RP.Cars.dent(h, x, y, z, depth, dir) (in the car's own metres; dir 0 pushed back from the
  *   nose, 1 from the tail, 2 from its left, 3 from its right, 4 from above) · RP.Cars.broken(h, bits) (1 << part) · RP.Cars.mend(h)
@@ -27,8 +27,8 @@
   var USUAL = '#e4e5e4 #e4e5e4 #dcdcd8 #e4e5e4 #0e0f11 #0e0f11 #15171a #0e0f11 #55595d #6b6f72 #3e4246 #7c8084 #9fa3a6 #b3b6b8 #8d9194 #1d2f4d #27405f #3a5a78 #6b1417 #8d1b1c #2c3a32 #6d6353 #46525a #3b2a24'.split(' ');
   C.colour = function (kind, r) { var K = C.kinds[kind]; if (K.color && !K.any) return K.color; return USUAL[Math.floor(r * USUAL.length) % USUAL.length]; };
   // how far each level of detail is used, in metres (0, 1, 2, 3)
-  var REACH = C.REACH = { low: [3.2, 11, 30, 180], medium: [4.2, 17, 55, 300], high: [8, 36, 120, 420] };
-  var FAR = { low: 48, medium: 90, high: 210 };   // from here to the end of level 3 a car is its shell: about a hundred triangles
+  var REACH = C.REACH = { low: [3.2, 11, 30, 180], medium: [4.2, 17, 36, 300], high: [8, 36, 120, 420] };
+  var FAR = C.FAR = { low: 48, medium: 65, high: 210 }, DOT = 130;   // from here to the end of level 3 a car is its shell: about a hundred triangles; from DOT on (twice as far on High) half of that
   var N, O, G, S, car, tCar, tMat, GEO = {}, free = [], used = [];
 
   // ------------------------------------------------------------------ files
@@ -43,7 +43,7 @@
   C.due = function (h) { return !!(h && h.want && GEO[h.want]); };
   C.stand = function (k) { if (GEO[k]) return k; var s = LIKE[k] == null ? (GEO.van ? 'van' : 'crossover') : LIKE[k]; return s && GEO[s] ? s : null; };
   C.load = function (all) {
-    var v = 'v=' + (C.version || 1);
+    var v = 'v=' + (C.version || 2);
     return fetch(DIR + 'fleet.json?' + v).then(function (r) { return r.json(); }).then(function (F) {
       C.kinds = F.kinds; C.mats = F.mats;
       function get(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; }); }
@@ -64,8 +64,8 @@
 
   // A car seen from a street away, made from its level 2: a skin over eleven slices (sill, waist, roof), each face in the colour most
   // of the car has there, with its wheels as dark patches and its lamps, which are all one sees of it at night
-  function shell(K, g, c) {
-    var SL = 11, z0 = K.oz - K.L / 2, dz = K.L / SL, area = [], wide = [], top = [], i, j, k, f, belt = 9, lamps = {}, P = [], Q = [], A = [], X = [], KS = 32767 / SC;
+  function shell(K, g, c, SL) {
+    var z0 = K.oz - K.L / 2, dz = K.L / SL, area = [], wide = [], top = [], i, j, k, f, belt = 9, lamps = {}, P = [], Q = [], A = [], X = [], KS = 32767 / SC;
     for (i = 0; i < SL; i++) { top.push(0); wide.push([0, 0, 0]); area.push([{}, {}, {}]); }
     function each(geo, fn) { var p = geo.attributes.position.array, a = geo.attributes.aux.array, x = geo.index.array, t, u, v; for (t = 0; t < x.length; t += 3) { var i0 = x[t] * 3, i1 = x[t + 1] * 3, i2 = x[t + 2] * 3, ux = (p[i1] - p[i0]) / KS, uy = (p[i1 + 1] - p[i0 + 1]) / KS, uz = (p[i1 + 2] - p[i0 + 2]) / KS, vx = (p[i2] - p[i0]) / KS, vy = (p[i2 + 1] - p[i0 + 1]) / KS, vz = (p[i2 + 2] - p[i0 + 2]) / KS, nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz) / 2, n = Math.min(12, 1 + Math.ceil(Math.max(Math.hypot(ux, uy, uz), Math.hypot(vx, vy, vz)) / 0.22)); if (l < 1e-6) continue; for (u = 0; u < n; u++) for (v = 0; v < n - u; v++) { var a0 = (u + 0.33) / n, b0 = (v + 0.33) / n; fn(p[i0] / KS + ux * a0 + vx * b0, p[i0 + 1] / KS + uy * a0 + vy * b0, p[i0 + 2] / KS + uz * a0 + vz * b0, nx / l / 2, ny / l / 2, l / (n * (n + 1) / 2), a[x[t] * 4], a[x[t] * 4 + 3]); } } }
     each(c, function (x, y, z, nx) { if (Math.abs(nx) > 0.6 && y < belt && y > K.H * 0.38) belt = y; }); if (belt > 8) belt = K.H * 0.6;
@@ -145,7 +145,7 @@
     '  if (g == 4) return vec3(1.0, 0.045, 0.035) * max(a.y * 0.7, a.z * 5.0);',
     '  if (g == 5) return vec3(1.0, 0.97, 0.92) * a.w * 3.0;',
     '  if (g == 6) return vec3(1.0, 0.42, 0.04) * b.x * 4.5; if (g == 7) return vec3(1.0, 0.42, 0.04) * b.y * 4.5;',
-    '  if (g == 8) return c * b.z * mix(0.5, 1.6, uNight); if (g == 9) return vec3(1.0, 0.03, 0.03) * d.x * 14.0; if (g == 10) return vec3(0.04, 0.16, 1.0) * d.y * 14.0;',
+    '  if (g == 8) return c * min(b.z, 1.0) * mix(0.5, 1.6, uNight); if (g == 9) return vec3(1.0, 0.03, 0.03) * d.x * 14.0; if (g == 10) return vec3(0.04, 0.16, 1.0) * d.y * 14.0;',
     '  if (g == 11) return vec3(1.0, 0.86, 0.55) * b.w * mix(0.9, 2.2, uNight); if (g == 12) return vec3(1.0, 0.42, 0.05) * a.y * 1.2;',
     '  return vec3(0.0);',
     '}'].join('\n');
@@ -161,14 +161,14 @@
   // the same hollow as a height for the light, pixel by pixel: a flat door has too few corners to show it by its shape alone
   var HOLLOW = DENT.split('\n')[0] + '\nfloat hollow(vec3 p, int row, int n){ float h = 0.0; for (int i = 0; i < 8; i++) { if (i >= n) break; vec4 q = texelFetch(tCar, ivec2(4 + i, row), 0); float dirn = floor(q.w), dep = fract(q.w), r = 0.28 + dep * 1.5; vec3 e = p - q.xyz; if (dirn < 1.5) { e.x *= 0.62; e.z = max(0.0, abs(e.z) - 0.35) * 0.6; } else if (dirn < 3.5) { e.z *= 0.62; e.x = max(0.0, abs(e.x) - 0.25) * 0.8; } else e.y = max(0.0, abs(e.y) - 0.2) * 0.8; float k = clamp(1.0 - dot(e, e) / (r * r), 0.0, 1.0); k = k * k * (3.0 - 2.0 * k); h -= k * (dep * 1.15 + min(dep * 0.6, 0.12) * crumple(p, dirn)); } return h; }';
   function vert(sh, clear) {
-    sh.vertexShader = HEAD + '\n' + GLOW + '\n' + DENT + '\n' + sh.vertexShader
+    sh.vertexShader = '#define FARG ' + C.mats.findIndex(function (m) { return m[0] === 'farglass'; }) + '\n' + HEAD + '\n' + GLOW + '\n' + DENT + '\n' + sh.vertexShader
       .replace('#include <begin_vertex>', ['#include <begin_vertex>',
         '  int row = int(getIndirectIndex(gl_DrawID)), mi = int(aux.x + 0.5); ivec2 mr = ivec2(0, mi); vec4 m0 = texelFetch(tMat, mr, 0), m1 = texelFetch(tMat, mr + ivec2(1, 0), 0), c0 = carAt(row, 0), c3 = carAt(row, 3);',
         '  vec3 lp = position * ' + SC.toFixed(6) + '; float dam = 0.0; int nd = int(c3.w + 0.5); if (nd > 0) { bool pl = m1.z > 12.5 && m1.z < 16.5; vec3 at = pl ? vec3(0.0, lp.yz) : lp, dp = lp + dented(at, row, nd, dam) - at; if (pl) dp.z += sign(lp.z) * 0.035 * dam; transformed = dp / ' + SC.toFixed(6) + '; }',
         '  int part = int(aux.w + 0.5); bool gone = part > 0 && ((int(c3.z + 0.5) >> part) & 1) == 1;',
         '  vCol = vec4(mi == 0 ? c0.rgb : m0.rgb, mi == 0 ? m1.z - 1.0 : m1.z); vON = normal; vSurf = vec4(m0.a, m1.x, m1.y, aux.y / 255.0); vPos = vec4(lp, aux.z / 255.0); vDent = vec2(dam, fract(c0.a)); vNum = floor(c0.a); vHit = ivec2(row, nd);',
         '  bool burnt = c3.z > 511.5; if (burnt) { vDent.y = -1.0; vSurf.yz = vec2(0.0); if (vCol.a > 12.5 && vCol.a < 15.5) { vCol.a = 0.0; vSurf.w = 1.0; } }',
-        clear ? '  vGlow = vec3(0.0); if (gone) transformed = vec3(0.0);' : '  vGlow = gone ? vec3(0.0) : glowOf(int(m1.z + 0.5), row, m0.rgb); if (gone) { vCol.rgb *= 0.25; vSurf.x = 0.7; vSurf.z = 0.0; }'].join('\n'));
+        clear ? '  vGlow = vec3(0.0); if (gone) transformed = vec3(0.0);' : '  vGlow = gone ? vec3(0.0) : glowOf(int(m1.z + 0.5), row, m0.rgb); if (carAt(row, 2).z > 1.5 && !gone) { if (mi == FARG) { if (lp.y > 0.5) vGlow += vec3(1.0, 0.93, 0.80) * (abs(lp.x) > 1.0 ? 0.30 : 0.10); } else if (abs(lp.x) < 1.2 && lp.y > 0.42 && lp.y < 3.0 && lp.z > -5.7 && lp.z < 5.0 && !(lp.y > 2.5 && normal.y > 0.05)) vGlow += (m0.rgb + 0.07) * vec3(1.0, 0.95, 0.86) * mix(1.0, 2.2, smoothstep(0.6, 2.6, lp.y)); }   /* a bus with its lights on inside */ if (gone) { vCol.rgb *= 0.25; vSurf.x = 0.7; vSurf.z = 0.0; }'].join('\n'));
   }
   var FHEAD = [
     'varying vec4 vCol; varying vec4 vSurf; varying vec4 vPos; varying vec3 vGlow; varying vec2 vDent; float cGap, cDirt; flat varying float vNum; flat varying ivec2 vHit; uniform sampler2D tGlyph; uniform highp sampler2D tCar;',
@@ -250,7 +250,7 @@
   C.init = function () {
     addSkins(); var men = {}; ['car', 'motorbike', 'ebike', 'scooter'].forEach(function (k) { men[k] = []; for (var i = 0; i < SIX; i++) men[k].push(figure(i, RIDERS[k])); });
     var q = RP.R.qname, no = 0, io = 0, nc = 0, ic = 0, ns = 0, is = 0, k, i; N = MAX[q]; REACH = C.REACH[q] || REACH.medium;
-    for (k in C.kinds) C.kinds[k].geo.forEach(function (g, i) { if (i < 8 && i % 2) { nc += g[0]; ic += g[1]; } else { no += g[0]; io += g[1]; } if (i === 4) { ns += g[0]; is += g[1]; } }); no += Object.keys(C.kinds).length * 340; io += Object.keys(C.kinds).length * 510; for (k in men) men[k].forEach(function (g) { no += g.attributes.position.count; io += g.index.count; });
+    for (k in C.kinds) C.kinds[k].geo.forEach(function (g, i) { if (i < 8 && i % 2) { nc += g[0]; ic += g[1]; } else { no += g[0]; io += g[1]; } if (i === 4 || i === 6) { ns += g[0]; is += g[1]; } }); no += Object.keys(C.kinds).length * 520; io += Object.keys(C.kinds).length * 780; for (k in men) men[k].forEach(function (g) { no += g.attributes.position.count; io += g.index.count; });
     car = new Float32Array(N * ROW * 4); tCar = new T.DataTexture(car, ROW, N, T.RGBAFormat, T.FloatType); tCar.needsUpdate = true;
     var mt = new Float32Array(C.mats.length * 8); C.mats.forEach(function (m, j) { var c = RP.col(m[1]); mt.set([c.r, c.g, c.b, m[2], m[3] ? 1 : 0, m[4], m[5], 0], j * 8); if (m[5] >= 20) mt[j * 8 + 4] = m[4]; }); tMat = new T.DataTexture(mt, 2, C.mats.length, T.RGBAFormat, T.FloatType); tMat.needsUpdate = true;
     O = new T.BatchedMesh(N, no, io, material(false)); G = new T.BatchedMesh(N, nc, ic, material(true)); [O, G].forEach(function (b) { b.sortObjects = false; b.frustumCulled = false; b.receiveShadow = true; }); O.name = 'cars'; G.name = 'cars glass'; G.renderOrder = 2; G.receiveShadow = true;
@@ -262,9 +262,9 @@
     for (i = N - 1; i >= 0; i--) free.push(i); var g0 = GEO[Object.keys(GEO)[0]]; for (i = 0; i < N; i++) { O.addInstance(g0.o[3]); G.addInstance(g0.c[3]); O.setVisibleAt(i, false); G.setVisibleAt(i, false); }
     if (S) for (i = 0; i < 160; i++) { S.addInstance(0); S.setVisibleAt(i, false); freeS.push(i); }
   };
-  function build(k) {
-    var L = shapes(k), D = { o: [], c: [], w: [], s: 0 }, i; for (i = 0; i < 4; i++) { D.o.push(O.addGeometry(L[i * 2])); D.c.push(G.addGeometry(L[i * 2 + 1])); } for (i = 8; i < 10; i++) D.w.push(O.addGeometry(L[i]));
-    D.far = C.kinds[k].wheelAt.length < 4 ? D.o[3] : O.addGeometry(shell(C.kinds[k], L[4], L[5])); if (S) { L[4].deleteAttribute('aux'); D.s = S.addGeometry(L[4]); } L.forEach(function (g) { g.dispose(); }); GEO[k] = D;
+  function build(k) {   // (s: what throws its shadow: level 2, and from 4 m away level 3)
+    var L = shapes(k), D = { o: [], c: [], w: [], s: null }, i; for (i = 0; i < 4; i++) { D.o.push(O.addGeometry(L[i * 2])); D.c.push(G.addGeometry(L[i * 2 + 1])); } for (i = 8; i < 10; i++) D.w.push(O.addGeometry(L[i]));
+    D.far = C.kinds[k].wheelAt.length < 4 ? D.o[3] : O.addGeometry(shell(C.kinds[k], L[4], L[5], 11)); D.dot = D.far === D.o[3] ? D.far : O.addGeometry(shell(C.kinds[k], L[4], L[5], 5)); if (S) D.s = [4, 6].map(function (i) { L[i].deleteAttribute('aux'); return S.addGeometry(L[i]); }); L.forEach(function (g) { g.dispose(); }); GEO[k] = D;
   }
   var freeS = [];
   function row(i, k, a, b, c, d) { var o = (i * ROW + k) * 4; car[o] = a; car[o + 1] = b; car[o + 2] = c; car[o + 3] = d; tCar.needsUpdate = true; }
@@ -281,14 +281,14 @@
   // or shade of its own, which are few), and none is drawn that wouldn't be without it: the places in the pool are counted)
   C.view = function () { var c = RP.R.camera; return M.clamp(Math.tan(c.fov * Math.PI / 360) / 0.6, 0.15, 1); };
   C.lodAt = function (d, was) { var l = level(d, was), z = l > 2 && l < 4 ? C.view() : 1; return z < 0.85 ? Math.max(2, level(d * z, was)) : l; };
-  function level(d, was) { var i = 0; for (; i < 4; i++) if (d < REACH[i] * (was <= i ? 1.08 : 1)) return i < 3 || d < FAR[RP.R.qname] * (was <= 3 ? 1.06 : 1) ? i : 3.5; return 4; }
+  function level(d, was) { var i = 0; for (; i < 4; i++) if (d < REACH[i] * (was <= i ? 1.08 : 1)) return i < 3 || d < FAR[RP.R.qname] * (was <= 3 ? 1.06 : 1) ? i : d < DOT * (RP.R.qname === 'high' ? 2 : 1) * (was <= 3.25 ? 1.06 : 1) ? 3.25 : 3.5; return 4; }
   C.lod = function (h, l) {
-    if (h.lvl === l) return; h.lvl = l; var D = GEO[h.kind], on = l < 4, k; if (on) { O.setGeometryIdAt(h.i, l === 3.5 ? D.far : D.o[l]); if (l < 3.5) G.setGeometryIdAt(h.i, D.c[l]); } O.setVisibleAt(h.i, on); G.setVisibleAt(h.i, l < 3.5);
+    if (h.lvl === l) return; h.lvl = l; var D = GEO[h.kind], on = l < 4, k; if (on) { O.setGeometryIdAt(h.i, l === 3.5 ? D.dot : l > 3 ? D.far : D.o[l]); if (l <= 3) G.setGeometryIdAt(h.i, D.c[l]); } O.setVisibleAt(h.i, on); G.setVisibleAt(h.i, l <= 3);
     if (l < 2) {   // wheels of its own, near enough to see them turn
       if (!h.w && free.length > h.K.wheelAt.length) { h.w = h.K.wheelAt.map(function () { var i = free.pop(); O.setVisibleAt(i, true); for (k = 0; k < ROW; k++) row(i, k, 0, 0, 0, 0); return i; }); paint(h); }
       if (h.w) h.w.forEach(function (i) { O.setGeometryIdAt(i, D.w[l]); });
     } else if (h.w) { h.w.forEach(function (i) { O.setVisibleAt(i, false); free.push(i); }); h.w = null; }
-    if (S) { if (l < 2 && h.s < 0 && freeS.length) { h.s = freeS.pop(); S.setGeometryIdAt(h.s, D.s); S.setVisibleAt(h.s, true); } else if (l >= 2 && h.s >= 0) { S.setVisibleAt(h.s, false); freeS.push(h.s); h.s = -1; } }
+    if (S) { if (l < 2) { if (h.s < 0 && freeS.length) { h.s = freeS.pop(); S.setVisibleAt(h.s, true); } if (h.s >= 0) S.setGeometryIdAt(h.s, D.s[l]); } else if (l >= 2 && h.s >= 0) { S.setVisibleAt(h.s, false); freeS.push(h.s); h.s = -1; } }
     if (h.who >= 0) seatOf(h, l); if (on) place(h);
   };
   var _m = new T.Matrix4(), _m2 = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3(SC, SC, SC), ONE = new T.Vector3(1, 1, 1), _r3 = new T.Vector3();
@@ -304,7 +304,7 @@
   }
   C.put = function (h, x, y, z, yaw, pitch, roll) { h.m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(pitch || 0, yaw, roll || 0, 'YXZ')), ONE); if (h.lvl < 4) place(h); };
   C.wheels = function (h, steer, turn, lift) { h.steer = steer; h.turn = turn; if (lift) for (var i = 0; i < lift.length; i++) h.lift[i] = lift[i]; };   // (before put)
-  var LN = { head: 0, tail: 1, brake: 2, reverse: 3, left: 4, right: 5, inside: 6, sign: 7, red: 8, blue: 9 };
+  var LN = { head: 0, tail: 1, brake: 2, reverse: 3, left: 4, right: 5, inside: 6 /* 2: a bus lit inside at night */, sign: 7, red: 8, blue: 9 };
   C.lamps = function (h, o) { var ch = false; for (var k in o) { var i = LN[k]; if (i != null && h.l[i] !== o[k]) { h.l[i] = o[k]; ch = true; } } if (!ch) return; var l = h.l; row(h.i, 1, l[0], l[1], l[2], l[3]); row(h.i, 2, l[4], l[5], l[6], l[7]); row(h.i, 3, l[8], l[9], h.bits, h.dents); };
   C.broken = function (h, bits) { h.bits = bits; row(h.i, 3, h.l[8], h.l[9], bits, h.dents); };
   C.dent = function (h, x, y, z, depth, dir) {

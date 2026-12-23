@@ -1,12 +1,12 @@
 /*
  * What a new player is told in the first minutes (RP.Hints): one line with the key on it, when it is of use, gone the moment it is done
- * and never back once it has been. Shown twice at most. Off in Settings > Screen > Hints; which ones are done is kept in the save.
+ * and never back once it has been. Shown twice at most, the second time minutes later. Off in Settings > Screen > Hints; which ones are done is kept in the save.
  *   RP.Hints.add(id, { when: function (p, car) -> show it now?, done: function (p, car) -> has it been done?, on: 'foot' | 'car', keys: [actions], pad: [actions or button numbers],
  *                      t: words for keys and pad, touch: words for touch (left out: nothing to say there), wait: seconds it has to hold first })
  */
 (function () {
   'use strict';
-  var Hi = RP.Hints = { cur: null, rate: 1 }, L = [], el = null, now = null, left = 0, pause = 0, tick = 0, held = {}, first = null, moved = 0;
+  var Hi = RP.Hints = { cur: null, rate: 1 }, L = [], el = null, now = null, left = 0, pause = 0, tick = 0, held = {}, first = null, moved = 0, steered = 0;
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
   function part() { return RP.part('hints', { n: {}, done: {} }); }
   Hi.add = function (id, o) { o.id = id; L.push(o); };
@@ -28,7 +28,8 @@
   Hi.add('move', { on: 'foot', keys: ['up', 'left', 'down', 'right'], pad: ['Left stick'], t: 'Move', touch: 'Left thumb: move. Right thumb: look', wait: 5, when: function () { return moved < 1; }, done: function () { return moved >= 1; } });
   Hi.add('sprint', { on: 'foot', keys: ['up', 'up'], pad: ['sprint'], t: 'Twice, holding the second time: sprint', tp: 'Sprint', touch: 'Push past the ring to sprint', wait: 6, when: function (p) { return moved > 12; }, done: function (p) { return p.sprinting; } });
   Hi.add('go', { on: 'car', keys: ['up', 'down'], pad: [7, 6], t: 'Go and brake', wait: 1.5, when: function (p, v) { return speed(v) < 3; }, done: function (p, v) { return speed(v) > 7; } });
-  Hi.add('hand', { on: 'car', keys: ['jump'], pad: [5], t: 'Handbrake: the back steps out', wait: 14, when: function (p, v) { return speed(v) > 9; }, done: function () { return RP.In.down('jump'); } });
+  Hi.add('steer', { on: 'car', keys: ['left', 'right'], pad: ['Left stick'], t: 'Steer', touch: 'Left thumb: steer', wait: 0.5, when: function (p, v) { return !v.ty.air && speed(v) > 1; }, done: function () { if (Math.abs(RP.In.move.x) > 0.3) steered += 0.25; return steered >= 1; } });
+  Hi.add('hand', { on: 'car', keys: ['jump'], pad: [5], t: 'Handbrake: for sharp corners', wait: 14, when: function (p, v) { return speed(v) > 9; }, done: function () { return RP.In.down('jump'); } });
   Hi.add('map', { keys: ['map'], pad: ['map'], t: 'The whole map', touch: 'Tap the small map for the whole one', wait: 40, when: function () { return !!RP.Marks.route; }, done: function () { var m = document.getElementById('map'); return !!m && !m.hidden; } });
   Hi.add('wheel', { on: 'foot', keys: ['wheel'], pad: ['wheel'], t: 'Hold to choose a weapon', touch: 'Tap the gun to see everything you carry', wait: 4, when: function (p) { return guns(p) > 1 && (moved > 120 || !!part().done.sprint); }, done: function () { return RP.HUD.wheelOn; } });
 
@@ -49,8 +50,8 @@
     pause -= 0.25 * Hi.rate; for (i = 0; i < L.length; i++) {
       h = L[i]; if (S.done[h.id] || (S.n[h.id] || 0) >= 2 || h.on && h.on !== (v ? 'car' : 'foot') || touching() && !h.touch) continue;
       if (!h.when(p, v)) { held[h.id] = 0; continue; } held[h.id] = (held[h.id] || 0) + 0.25 * Hi.rate; if (busy || pause > 0 || held[h.id] < h.wait) continue;
-      now = h; Hi.cur = h.id; S.n[h.id] = (S.n[h.id] || 0) + 1; held[h.id] = -30; left = 9; draw(); el.classList.add('on'); return;
+      now = h; Hi.cur = h.id; S.n[h.id] = (S.n[h.id] || 0) + 1; held[h.id] = -150; left = 9; draw(); el.classList.add('on'); return;
     }
   }
-  RP.sys.add('hints', { order: 94, init: function () { el = document.getElementById('hint'); }, start: function () { moved = 0; held = {}; pause = 3; first = null; }, clear: function () { hide(3); first = null; }, frame: frame });
+  RP.sys.add('hints', { order: 94, init: function () { el = document.getElementById('hint'); }, start: function () { moved = steered = 0; held = {}; pause = 3; first = null; }, clear: function () { hide(3); first = null; }, frame: frame });
 })();

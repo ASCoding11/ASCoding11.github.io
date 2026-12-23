@@ -65,7 +65,7 @@
 
   // ------------------------------------------------------------------ nets
   // iA: foot of its left end, yaw · iB: width, height, type, colour · iC: lean and which way (when knocked down), bulge (m), seed
-  Y.NET = { link: 0, cloth: 1, razor: 2, barb: 3, orange: 4, tennis: 5, goal: 6, debris: 7, rope: 8, iron: 9 };
+  Y.NET = { link: 0, cloth: 1, razor: 2, barb: 3, orange: 4, tennis: 5, goal: 6, debris: 7, rope: 8, iron: 9, grid: 10 };
   var nets = Y.nets = new Layer('yard-nets', 240), paints = Y.paints = new Layer('yard-paint', 170), slabs = Y.slabs = new Layer('yard-slabs', 900);   // slabs: whole surfaces, seen from far
   function netMat() {
     return lit('yard-net', { side: T.DoubleSide }, ['void part(){ vec2 e = position.xy; vT = vec4(iB.z, iC.w, iB.xy); vQ = vec4(e * iB.xy, 0.0, 0.0); vCol = u24(iB.w); vCol *= vCol;',
@@ -80,6 +80,7 @@
       'else if (t == 4) { vec2 g = vec2(grid(q.x, 0.062, 0.020, w), grid(q.y, 0.090, 0.024, w)); a = 1.0 - (1.0 - g.x) * (1.0 - g.y); a = max(a, step(abs(q.y - h * 0.97), 0.03)); }',
       'else if (t == 5) { a = 1.0 - (1.0 - grid(q.x, 0.045, 0.0045, w)) * (1.0 - grid(q.y, 0.045, 0.0045, w)); c = vec3(0.02); if (q.y > h - 0.065) { a = 0.97; c = vec3(0.62); } }',
       'else if (t == 6 || t == 8) { float p = t == 6 ? 0.11 : 0.25, e = t == 6 ? 0.006 : 0.022; a = 1.0 - (1.0 - grid(q.x + sin(q.y * 9.0) * 0.008, p, e, w)) * (1.0 - grid(q.y + sin(q.x * 7.0) * 0.01, p, e, w)); }',
+      'else if (t == 10) a = 1.0 - (1.0 - grid(q.x, 0.115, 0.034, W2.x)) * (1.0 - grid(q.y, 0.115, 0.034, W2.y));',
       'else if (t == 9) { a = grid(q.x, 0.125, 0.016, w) * step(q.y, h - 0.02); float r = min(abs(q.y - h * 0.10), abs(q.y - h + 0.09)); a = max(a, ln(r, 0.034, w)); a = max(a, grid(q.x, 2.0, 0.05, w)); }',
       'else { float s = grid(q.x, 2.4, 0.04, W2.x) + grid(q.y, 1.9, 0.05, W2.y); a = 0.80 + 0.18 * s; c *= 0.75 + 0.45 * vn(q * vec2(0.6, 0.35) + vT.y * 3.0) + 0.25 * s; }',
       'float far = length(vFogDir); a *= 1.0 - smoothstep(200.0, 240.0, far); if (a < 0.01) discard; diffuseColor = vec4(c, min(a, 1.0));'].join('\n'));
@@ -88,20 +89,22 @@
   // ------------------------------------------------------------------ paint
   // iA: its middle (or, standing up, the middle of its foot), yaw · iB: width, length, type, colour · iC: wear 0 to 1, p (see below), standing up 1, seed
   Y.PAINT = { line: 0, dash: 1, ring: 2, hoops: 3, oil: 4, hatch: 5, pic: 6, tyres: 7, patch: 8, cracks: 9, tennis: 10, handball: 11, field: 12, under: 13, grime: 14, arc: 15, lanes: 16, dirt: 17, gravel: 18, slab: 19, bays: 20 };
-  var SHEET = { pics: [], rect: [], N: 2048 };
-  // Y.pic('bastion', w, h, fn(ctx, w, h)): a picture of w by h points on the sheet (2048 across; on Low half of that). Before init
+  var SHEET = { pics: [], rect: [], N: 2048, H: 2560 };
+  // Y.pic('bastion', w, h, fn(ctx, w, h)): a picture of w by h points on the sheet (2048 across, 2560 down; on Low half of that). Before init
   Y.pic = function (name, w, h, fn) { SHEET.pics.push({ name: name, w: w, h: h, fn: fn }); };
   Y.picId = {}; Y.picShape = {};
   function sheet() {
-    var N = SHEET.N, k = RP.R.qname === 'low' ? 0.5 : 1, cv = document.createElement('canvas'), c, sky = new Array(N / 8).fill(0), used = 0; cv.width = cv.height = N * k; c = cv.getContext('2d'); c.scale(k, k);
+    var N = SHEET.N, H = SHEET.H, k = RP.R.qname === 'low' ? 0.5 : 1, cv = document.createElement('canvas'), c, sky = new Array(N / 8).fill(0), used = 0; cv.width = N * k; cv.height = H * k; c = cv.getContext('2d'); c.scale(k, k);
     SHEET.pics.sort(function (a, b) { return b.h - a.h; }).forEach(function (p, i) {
       // (each goes to the lowest place wide enough for it; eight points of air between two)
       var w = Math.ceil((p.w + 8) / 8), x = 0, y = 1e9; for (var i0 = 0; i0 + w <= sky.length; i0++) { var top = 0; for (var j = 0; j < w; j++) top = Math.max(top, sky[i0 + j]); if (top < y) { y = top; x = i0; } }
-      if (y + p.h + 8 > N) { console.warn('yard sheet full at', p.name); return; } for (j = 0; j < w; j++) sky[x + j] = y + p.h + 8; used = Math.max(used, y + p.h + 8); x = x * 8 + 4; y += 4;
-      c.save(); c.translate(x, y); c.beginPath(); c.rect(0, 0, p.w, p.h); c.clip(); p.fn(c, p.w, p.h); c.restore(); Y.picId[p.name] = i; Y.picShape[p.name] = p.w / p.h; SHEET.rect[i] = new T.Vector4(x / N, 1 - (y + p.h) / N, p.w / N, p.h / N);
+      if (y + p.h + 8 > H) { console.warn('yard sheet full at', p.name); return; } for (j = 0; j < w; j++) sky[x + j] = y + p.h + 8; used = Math.max(used, y + p.h + 8); x = x * 8 + 4; y += 4;
+      c.save(); c.translate(x, y); c.beginPath(); c.rect(0, 0, p.w, p.h); c.clip(); p.fn(c, p.w, p.h); c.restore(); Y.picId[p.name] = i; Y.picShape[p.name] = p.w / p.h; SHEET.rect[i] = new T.Vector4(x / N, 1 - (y + p.h) / H, p.w / N, p.h / H);
     });
     while (SHEET.rect.length < 96) SHEET.rect.push(new T.Vector4()); for (var i = 0; i < 96; i++) if (!SHEET.rect[i]) SHEET.rect[i] = new T.Vector4();
-    var t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = Math.min(8, RP.R.aniso || 1); Y.sheetUsed = used / N; return t;
+    Y.sheetUsed = used / H; var t, an = Math.min(8, RP.R.aniso || 1);
+    if (RP.Squeeze && RP.Squeeze.can()) { RP.Squeeze.canvas(cv, 'a', { aniso: an }).then(function (p) { Y.sheetU.value = p; }, function (e) { console.warn('yard sheet', e); }); t = new T.DataTexture(new Uint8Array(4), 1, 1); t.needsUpdate = true; return t; }   // (packed: until it is there, nothing is painted)
+    t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = an; return RP.picOnce(t);
   }
   function paintMat() {
     var SL = RP.Scans.L;

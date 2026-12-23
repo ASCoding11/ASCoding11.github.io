@@ -18,7 +18,7 @@
   V.IRON.forEach(function (G, gi) {
     var cx = G[0][1], cz = G[0][2], fronts = function (k, q, near) { q[8].forEach(function (v, i) { if (i % 2) return; var o = front(q, v, i, gi); o.open = V.openShops; V.iron(k, o, near); }); };
     L.add('iron' + gi, { local: true, rows: G, x: cx, z: cz, near: 105, high: 20, cut: G.map(function (q) { return [q[1], q[2], 0.8]; }),
-      shell: function (k) { G.forEach(function (q) { k.at(); V.body(k, q[3], q[4], { fronts: q[8].filter(function (v, i) { return i % 2 === 0; }), top: q[9], par: 0.3 }); fronts(k, q, false); }); },
+      shell: function (k) { G.forEach(function (q) { k.at(); V.body(k, q[3], q[4], { fronts: q[8].filter(function (v, i) { return i % 2 === 0; }), top: q[9], par: 0.3 }); fronts(k, q, false); V.corner(k, q[3], q[8].filter(function (v, i) { return i % 2 === 0; }), { H: q[4], st: q[5], g: 5, h: 1.25, c: q[7] }); }); },
       detail: G.map(function (q) { return function (k) { fronts(k, q, true); }; }) });
   });
 
@@ -28,7 +28,7 @@
   V.GRAND = (V.GRAND || []).concat(haw);   // fronts with a building of their own whose street floors have shops too (shopfront.js puts them in)
   L.add('haughwout', { local: true, x: 916, z: 4075, near: 170, cut: V.cut(916, 4075),
     shell: function (k) { var P = L.wound(HA), f = [V.facing(P, 896, 4074), V.facing(P, 916, 4092)]; V.body(k, P, 23.4, { fronts: f, par: 0.2, top: [[924, 4075, 5, 4, 2.6, -0.07]] }); haw.forEach(function (o) { V.iron(k, o, false); }); },
-    detail: [function (k) { V.iron(k, haw[0], true); V.clock(k, 10.05, 8.2, 0.78, 0.42, { rim: 'icreamP' }); }, function (k) { V.iron(k, haw[1], true); V.escape(k, 26.9, 3.6, [5, 9.1, 13.3, 17.5], { s: 'icreamP' }); }]
+    detail: [function (k) { V.iron(k, haw[0], true); V.clock(k, 10.05, 8.2, 0.78, 0.42, { rim: 'icreamP' }); }, function (k) { V.iron(k, haw[1], true); V.escape(k, 26.9, 3.6, [5, 9.1, 13.3, 17.5], { s: 'icreamP', bars: 0.45 }); }]
   });
 
   // ------------------------------------------------------------------ the King of Greene Street, 72-76 (1873): French, cream, a portico running up its middle

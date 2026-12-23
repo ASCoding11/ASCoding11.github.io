@@ -15,6 +15,7 @@ Google's terms forbid copying or tracing its maps, Street View or 3D buildings i
 | what a protected building looks like, front by front, with photos | the Landmarks Preservation Commission's designation reports: `https://s-media.nyc.gov/agencies/lpc/lp/<number>.pdf` |
 | names, shop kinds, street furniture, statues | OpenStreetMap (credit "© OpenStreetMap contributors"; keep anything made from it in a file of its own, under the ODbL) |
 | photos to look at | Library of Congress (`https://www.loc.gov/pictures/search/?q=...&fo=json`; the Highsmith and Historic American Buildings pictures are free of rights), Wikimedia Commons when it lets you in |
+| street photos, openly licensed | Panoramax: `python3 -I tools/photos/near.py <folder outside the repo> x z` puts the ones near a place on a sheet, with place and yaw, to compare with the game from the same spot. About 700 south of 59th: W 40 St (Seventh to Ninth), the Hudson greenway (W 46 to 55), First Avenue (E 54 to the bridge), the East River walk (E 53 to 60), City Hall to Bowling Green, the Brooklyn Bridge. For looking only; name the photographers in `credits/<part>.md` |
 | aerial photos (roofs, plazas, courts) | New York State: `https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer` |
 
 Ask such sites slowly, one thing at a time, with a neutral client name and nothing about us or the owners. And use what you know: you know these buildings.
@@ -31,8 +32,10 @@ Ask such sites slowly, one thing at a time, with a neutral client name and nothi
 | Landmarks (engine, midtown west) | `claude/gb-landmarks` | the landmarks' engine for 400 buildings; list `midwest` | `js/city/landmarks.js`, `landmarks/midwest.js`, and the files it has |
 | Times Square | `claude/gb-timessquare` | list `timessquare`: the screens, the towers, the theatres, 42nd Street | `js/city/landmarks/timessquare.js`, `js/city/screens.js`, `tools/screens/`, `assets/screens/` |
 | Midtown East | `claude/gb-mideast` | list `mideast`, Fifth Avenue's east side to the river | `js/city/landmarks/mideast.js` |
-| Chelsea to Kips Bay | `claude/gb-chelsea` | list `chelsea`, 14th to 34th, river to river | `js/city/landmarks/chelsea.js` |
-| The Villages, SoHo, Lower East Side | `claude/gb-villages` | list `villages`, Canal to 14th | `js/city/landmarks/villages.js` |
+| Chelsea, Flatiron, Gramercy | `claude/gb-chelsea` | list `chelsea`, 14th to 34th, from the Hudson to Lexington and Irving Place | `js/city/landmarks/chelsea*.js` |
+| East Side, 14th to 42nd | `claude/gb-eastside` | Murray Hill (34th to 42nd, east of Fifth), Kips Bay, Stuyvesant Square and Town, everything east of Lexington between 14th and 34th | `js/city/landmarks/eastside*.js` |
+| The Villages, SoHo | `claude/gb-villages` | list `villages`, Canal to 14th without the next row | `js/city/landmarks/villages*.js`, `village*.js` |
+| Lower East Side, Chinatown, Nolita, Little Italy | `claude/gb-lowereast` | south of Houston and east of Lafayette and Centre, down to the Brooklyn Bridge's approach and the East River | `js/city/landmarks/lowereast*.js` |
 | Downtown | `claude/gb-downtown` | list `downtown`, the Battery to Canal | `js/city/landmarks/fidi.js`, `civic.js` |
 | Squares and parks | `claude/gb-parks` | every park, square and plaza south of 59th, Central Park's southern third, Hudson River Park, Little Island, the High Line's planting | `js/city/parks.js`, `js/city/parks/`, `assets/parks/` |
 | Shops and signs | `claude/gb-shops` | the street floor of every shopping street, by neighbourhood | `js/city/shopfront.js`, `js/city/shops.js`, `tools/signs/`, `assets/tex/signs*` |

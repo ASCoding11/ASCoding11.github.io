@@ -25,6 +25,8 @@ After `bake.py`: `python3 tools/parks/shore.py` lays a railing along every stret
 stay open). `rings.py` finds the strips of grass the City has round small squares and `bake.py` paves them (`rings.json`). Pier 15 and the Seaport's piers are in `js/city/parks/eastriver.js`: Pier 15's
 upper decks are slabs (solids) one can walk on and under, its stairs and ramp slopes in the ground (`steps` in `parks.py`, a hidden form).
 
+The Reservoir's railing, stone edge and running track (`res0` to `res7`) come from `reservoir.py`; how to run it stands at its top. `bake.py` drops their rows (and those of `shore`) from `index.json`: run it and `shore.py` again afterwards.
+
 ## Central Park's knolls
 
 `hills.py` writes `assets/parks/hills.json`: how far each lawn between 59th and 72nd Street stands above the paths round it. Paths, drives, lakes, courts and what we built stay level.

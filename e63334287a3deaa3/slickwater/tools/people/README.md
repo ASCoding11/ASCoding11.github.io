@@ -24,6 +24,13 @@ taken out in `skin.py`. `plate()` paints out lettering on uniforms and puts the 
 whenever a uniform is added. In the game `js/crowd.js` draws everyone who isn't near from the `LOD1` and `LOD2` meshes of the same files,
 so nothing more has to be made for it. See them: `tests/people.html?street=les&crowd=100` and `?who=nym02,nyf07&pairs=1`.
 
+## People at work
+
+`JOBS` in `who.py`: two doormen, scrubs (2), paramedics (2), builders (2), a parks worker. `RP.Chars.KINDS`: doorman, nurse, medic, builder, gardener;
+`RP.Chars.need('medic')` fetches them. All but the doormen also walk by now and then, about one to four of any other body (`pick()` in `js/crowd.js`); a doorman
+stands under the canopies of `js/city/fronts.js` (`js/idlers.js`). Their hats are made by `js/wear.js` and come along to the far shapes (`RP.Chars.hatOf`).
+See them: `tests/people.html?who=door1,build2`, `tests/jobs-check.js`.
+
 ## Other clothes for the two leads
 
 `outfit()` in `who.py` puts Mara's or Jonah's head on another Rocketbox body (`mara_suit`, `mara_guard`, `mara_works`, the same three for

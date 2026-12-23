@@ -216,7 +216,7 @@
   function away() { var f = RP.G.focus || R.camera.position; return Math.hypot(f.x, f.z); }
   S.load = function () {
     RP.sys.later('screens', function () { open = true; if (!mesh || state || away() > 1400) return; load(); return new Promise(function (ok) { came.push(ok); }); }, 4);
-    return fetch('assets/screens/small.webp?v=3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); }).then(function (im) { first = im; }).catch(function (e) { console.warn('screens', e); });
+    return fetch('assets/screens/small.webp?v=5').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); }).then(function (im) { first = im; }).catch(function (e) { console.warn('screens', e); });
   };
   function preview() {   // (first: the sheets side by side, 512 each; the words are drawn on it like on the real ones)
     var n = TICK + 1, c = document.createElement('canvas'), g, a = new Uint8Array(512 * 512 * 4 * n), l; c.width = 512; c.height = 512; g = c.getContext('2d', { willReadFrequently: true });
@@ -227,19 +227,30 @@
   function rest() { Un.tSc.value = small || blank; Un.uHas.value = small ? 1 : 0; }   // what shows while the real sheets are not there
   function arrived() { came.splice(0).forEach(function (f) { f(); }); }
   function withTex(fn) { var r = R.renderer, gl = r.getContext(); r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(tex).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); fn(gl); r.state.unbindTexture(); }
+  // packed where the card can read it (squeeze.js): a quarter of the room, and unpacked off the page's thread
+  var pack = null, still = false;
+  function loadPacked(A) {
+    var base = 'assets/screens/', q = { size: [SIZE, SIZE] }, L = [], more = null, l; tex = A.tex; A.now = function (f) { return new Promise(function (ok) { queue.push(function () { ok(tex === A.tex ? f() : 0); }); }); };
+    for (l = 0; l < TICK; l++) L.push(A.lay(l, { url: base + l + '.webp?v=4' }, q));
+    if (M.more) L.push(fetch(base + 'more.webp?v=4').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none', resizeWidth: SIZE, resizeHeight: SIZE * 384 / 2048, resizeQuality: 'high' }); }).then(function (im) { more = im; }));
+    Promise.all(L).then(function () {   // (then the words, with those signs at their foot)
+      if (tex !== A.tex) return; still = true; words(true); still = false; var c = document.createElement('canvas'), g; c.width = c.height = SIZE; g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.fillRect(0, 0, SIZE, SIZE); g.drawImage(cv, 0, 0, SIZE, cv.height * SIZE / 2048); if (more) { g.drawImage(more, 0, SIZE * 1664 / 2048); more.close(); }
+      return createImageBitmap(c).then(function (m) { c.width = c.height = 1; return A.lay(TICK, { bmp: m }); }).then(function () { if (tex !== A.tex) return; Un.tSc.value = tex; Un.uHas.value = 1; state = 2; });
+    }).then(arrived, function (e) { console.warn('screens', e); if (tex === A.tex) drop(); state = -1; arrived(); });
+  }
   function load() {
-    state = 1; SIZE = R.qname === 'high' ? 2048 : R.qname === 'low' ? 1024 : 1536; tex = new T.DataArrayTexture(null, SIZE, SIZE, TICK + 1); tex.format = T.RGBAFormat; tex.type = T.UnsignedByteType; tex.wrapS = tex.wrapT = T.ClampToEdgeWrapping; tex.minFilter = T.LinearMipmapLinearFilter; tex.magFilter = T.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = R.aniso || 4; tex.encoding = T.sRGBEncoding; tex.source.dataReady = false; tex.needsUpdate = true; R.renderer.initTexture(tex);
+    state = 1; SIZE = R.qname === 'high' ? 2048 : R.qname === 'low' ? 1024 : 1536; pack = RP.Squeeze && RP.Squeeze.array(SIZE, SIZE, TICK + 1, 'a', { aniso: R.aniso || 4 }); if (pack) return loadPacked(pack); tex = new T.DataArrayTexture(null, SIZE, SIZE, TICK + 1); tex.format = T.RGBAFormat; tex.type = T.UnsignedByteType; tex.wrapS = tex.wrapT = T.ClampToEdgeWrapping; tex.minFilter = T.LinearMipmapLinearFilter; tex.magFilter = T.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = R.aniso || 4; tex.encoding = T.sRGBEncoding; tex.source.dataReady = false; tex.needsUpdate = true; R.renderer.initTexture(tex);
     var mine = tex, B = 8, h = SIZE / B, opt = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }, left = TICK + (M.more ? 1 : 0), base = 'assets/screens/', done = function () { if (--left) return; arrived(); queue.push(function () { if (tex !== mine) return; words(true); withTex(function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); Un.tSc.value = tex; Un.uHas.value = 1; state = 2; }); }, lost = function (e) { console.warn('screens', e); if (tex === mine) drop(); state = -1; arrived(); };
     for (var l = 0; l < TICK; l++) (function (l) {
-      fetch(base + l + '.webp?v=3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE, resizeQuality: 'high' }, opt)); }).then(function (im) {
+      fetch(base + l + '.webp?v=5').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE, resizeQuality: 'high' }, opt)); }).then(function (im) {
         for (var i = 0; i < B; i++) (function (i) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); band(gl, im, l, i * h, h); }); if (i === B - 1) done(); }); })(i);
       }).catch(lost);
     })(l);
     // (more signs, in the foot of the words' layer)
-    if (M.more) fetch(base + 'more.webp?v=3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE * 384 / 2048, resizeQuality: 'high' }, opt)); }).then(function (im) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, SIZE * 1664 / 2048, TICK, SIZE, SIZE * 384 / 2048, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); }); done(); }); }).catch(lost);
+    if (M.more) fetch(base + 'more.webp?v=5').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE * 384 / 2048, resizeQuality: 'high' }, opt)); }).then(function (im) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, SIZE * 1664 / 2048, TICK, SIZE, SIZE * 384 / 2048, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); }); done(); }); }).catch(lost);
   }
   function band(gl, im, l, y, h) { gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, y, l, SIZE, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); }
-  function drop() { arrived(); queue.length = 0; if (tex) tex.dispose(); tex = null; rest(); state = 0; }
+  function drop() { arrived(); queue.length = 0; if (pack && tex === pack.tex) pack.dispose(); else if (tex) tex.dispose(); pack = tex = null; rest(); state = 0; }
   // the lines of words, drawn on a sheet of their own
   var said = '', clock = '', blank;
   function headlines() { if (saying) return [saying.t]; var d = (RP.save && RP.save.story || {}).done || {}, a = [], b = []; S.NEWS.forEach(function (n) { if (!n[0]) a.push(n[1]); else if (d[n[0]]) b.push(n[1]); }); b = extra.concat(b.slice(-3).reverse()); var o = []; a.forEach(function (x, i) { if (b.length && i % 3 === 0) o.push(b[(i / 3) % b.length]); o.push(x); }); return o; }
@@ -261,7 +272,7 @@
     for (size = 230; size > 40 && !fit(size); size -= 8);
     cx.fillStyle = c2; cx.fillRect(0, y0, 2048, CARDH * ROW); cx.fillStyle = c; cx.textAlign = 'center'; cx.textBaseline = 'middle'; lines.forEach(function (l, i) { cx.fillText(l, 512, y0 + 256 + (i - (lines.length - 1) / 2) * size * 1.08); }); cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; up(CARD, CARDH);
   }
-  function up(row, n) { var k = SIZE / 2048, c = document.createElement('canvas'), h = n * ROW * k; c.width = SIZE; c.height = h; var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(cv, 0, row * ROW, 2048, n * ROW, 0, 0, SIZE, h); withTex(function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, row * ROW * k, TICK, SIZE, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, c); if (state === 2) gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); }
+  function up(row, n) { if (still) return; var k = SIZE / 2048, c = document.createElement('canvas'), h = n * ROW * k; c.width = SIZE; c.height = h; var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(cv, 0, row * ROW, 2048, n * ROW, 0, 0, SIZE, h); if (pack && tex === pack.tex) { createImageBitmap(c).then(function (m) { return pack && tex === pack.tex ? pack.strip(TICK, row * ROW * k, { bmp: m }) : m.close(); }); return; } withTex(function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, row * ROW * k, TICK, SIZE, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, c); if (state === 2) gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); }
 
   // ------------------------------------------------------------------ the light they throw
   function gather() {
@@ -312,7 +323,7 @@
   };
   S.frame = function (dt) {
     if (!mesh) return; var f = RP.G.focus || R.camera.position, d = Math.hypot(f.x, f.z), t = performance.now();
-    now += Math.min(0.1, dt || 0.016); if (now > 86400) now -= 86400; Un.uT.value = now; showing(); if (saying && now > saying.end) { saying = null; if (state === 2) words(); } if (d > 1000) S.lights.length = 0; else if (R.frame % 15 === 3) lights();
+    now += Math.min(0.1, dt || 0.016); if (now > 86400) now -= 86400; Un.uT.value = now; showing(); if (saying && now > saying.end) { saying = null; if (state === 2) words(); } if (d > 1000) S.lights.length = 0; else if (R.frame % 15 === 3 || !S.lights.length) lights();
     if (!open && !asked && d < 500) { asked = true; RP.sys.need('screens'); } if (state === 0 && open && d < 1400) load(); else if (state === 2 && d > 2000 || state === 1 && d > 2200) drop(); if (state === -1 && d > 2000) state = 0;
     if (queue.length) { do queue.shift()(); while (queue.length && (RP.CityLight.now || performance.now() - t < 1.5)); }
     if (state === 2 && R.frame % 60 === 7) { words(); story(); } if (d < 1200) shine(dt || 0.016); if (S.ball && RP.Night.k > 0.05) RP.Night.glow(S.ball[0], S.ball[1], S.ball[2], 5, 0.75 + 0.25 * Math.sin(now * 0.7), 0.8, 1);
