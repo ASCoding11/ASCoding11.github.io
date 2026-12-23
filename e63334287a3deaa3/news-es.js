@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Backrooms 1v1–4v4: blocky again": "Backrooms 1v1–4v4: otra vez en bloques",
+    "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
+    "The box people are back: square hazmat suits, chunky guns and a square-headed Entity.": "Vuelven los personajes de bloques: trajes cuadrados, armas toscas y una Entidad de cabeza cuadrada.",
+    "Level 0 is plain again too, with simple walls, builds and carpet.": "El Nivel 0 también vuelve a ser sencillo, con paredes, construcciones y moqueta simples.",
+    "Your rating, wins and settings are just as you left them.": "Tu puntuación, tus victorias y tus ajustes siguen como los dejaste.",
     "Leaf Sweep: friendlier garden gloves": "Leaf Sweep: guantes de jardín más simpáticos",
     "Leaf Sweep": "Leaf Sweep",
     "Your hands now wear padded cream gloves with green fingertips, red cuffs and a leaf sewn on the back, with every tool.": "Ahora llevas guantes acolchados de color crema con las puntas verdes, puños rojos y una hoja cosida en el dorso, con todas las herramientas.",

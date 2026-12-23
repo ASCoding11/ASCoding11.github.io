@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.153.2', title: 'Backrooms 1v1–4v4: blocky again', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'The box people are back: square hazmat suits, chunky guns and a square-headed Entity.',
+      'Level 0 is plain again too, with simple walls, builds and carpet.',
+      'Your rating, wins and settings are just as you left them.']},
     {date: '2026-12-22', version: '2.153.1', title: 'Leaf Sweep: friendlier garden gloves', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'Your hands now wear padded cream gloves with green fingertips, red cuffs and a leaf sewn on the back, with every tool.']},
