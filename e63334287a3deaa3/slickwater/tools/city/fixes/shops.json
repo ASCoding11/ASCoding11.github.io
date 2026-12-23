@@ -1,3 +1,4 @@
 [
- {"name":"Mulberry and Grand St, south-west corner (an office house whose bright blue walls took over Little Italy)","at":[1195.3,4253.7],"mat":"panelgrey"}
+  {"name": "Mulberry and Grand St, south-west corner (an office house whose bright blue walls took over Little Italy)", "at": [1195.3, 4253.7], "mat": "panelgrey"},
+  {"name": "Canal St: shop floor and storeys as the laser scan of 2017 has them", "at": [-66.02, 4222.78], "ground": 5.8, "storey": 3.48}
 ]

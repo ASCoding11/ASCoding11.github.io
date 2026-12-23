@@ -100,12 +100,14 @@
   function fronts(r) {   // one line of the list as fronts
     var h = num(r[0]), F = [], i, kind = r[5]; for (i = 0; i < r[10].length; i += 2) {
       var e = V.side(r[3], r[10][i]), n = r[10][i + 1], l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]), main = !i;
-      if (kind === 'h') F.push({ a: e[0], b: e[1], H: r[4], c: r[7], t: r[6], n: n, st: r[8], bh: 0, door: 0, seed: h + i, side: !main && l < 9, dorm: main && r[9] & 1 ? 1 + (l > 8) : 0, depth: Math.min(11, Math.sqrt(Math.abs(L.area(r[3])))), tr: pick(['white', 'cream', 'black', 'green'], h >> 2), stone: 'tstone', esc: false, six: true,
+      if (r[8] < 2) continue; if (kind === 'h') F.push({ a: e[0], b: e[1], H: r[4], c: r[7], t: r[6], n: n, st: r[8], bh: 0, door: 0, seed: h + i, side: !main && l < 9, dorm: main && r[9] & 1 ? 1 + (l > 8) : 0, depth: Math.min(11, Math.sqrt(Math.abs(L.area(r[3])))), tr: pick(['white', 'cream', 'black', 'green'], h >> 2), stone: 'tstone', esc: false, six: true,
         shop: { c: r[9] & 4 ? 'gran' : pick(['black', 'green', 'red', 'navy', 'wood'], h), name: main ? pick(r[2] > 5300 ? PORT : NAMES, (h >> 1) + i) : null, ink: r[9] & 4 ? 'vBlack' : null, aw: main && h % 3 === 0 ? pick(['Red', 'Green', 'Navy', 'Black'], h >> 5) : null } });
       else if (kind === 'i') F.push({ a: e[0], b: e[1], H: r[4], st: r[8], g: 4.8, n: n, t: r[6], c: r[7], d: h, k: n > 5 ? 3 : 0, esc: main && h % 3 === 0, iron: true });
       else F.push({ a: e[0], b: e[1], H: r[4], st: r[8], n: n, t: r[6], c: r[7], arch: r[9] & 2, esc: main && r[9] & 8, side: !main, h: h, sf: shops(r), v: r[2] < 4480 });
     } return F;
   }
+  // the lower wings of a house (r[13]: [height, outline, storeys, [side, windows ...]]) as lines of their own, in the same dress
+  function wings(r) { return r.W || (r.W = (r[13] || []).map(function (w) { var q = r.slice(0, 12); q[3] = w[1]; q[4] = w[0]; q[8] = w[2]; q[9] = r[9] & ~9; q[10] = w[3]; q[11] = []; q.F = fronts(q); q.wing = true; return q; })); }
   function draw(k, r, o, near) { if (r[5] === 'h') { V.house(k, o, near); if (!near) V.houseSolid(k, o); } else if (r[5] === 'i') V.iron(k, o, near); else loft(k, o, near); }
   // a wooden water tank on a steel frame: over every second roof from six storeys up (it takes a tank to bring water higher than the mains do), where the City's model has nothing else standing
   function tank(k, r, f) {
@@ -125,7 +127,7 @@
   V.LOFTS.forEach(function (G, gi) {
     var fs = function (r) { return r.F || (r.F = fronts(r)); };   // (by the house, not by its number: landmarks.js takes houses out of G that somebody has made by hand)
     L.add('dlofts' + gi, { local: true, rows: G, x: G[0][1], z: G[0][2], near: 78, high: 30, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
-      shell: function (k) { G.forEach(function (r) { k.at(); var F = fs(r), pitched = r[5] === 'h' && F[0].dorm; V.body(k, r[3], r[4], { fronts: r[10].filter(function (v, j) { return j % 2 === 0; }), par: pitched ? 0 : 0.45, s: r[5] === 'h' ? 'vParty' : 'vRear', top: r[11] }); F.forEach(function (f) { draw(k, r, f, false); }); k.at(); tank(k, r, F[0]); }); },
-      detail: G.map(function (r) { return function (k) { fs(r).forEach(function (f) { draw(k, r, f, true); }); if (r[12]) { k.at(); ghost(k, r); } }; }) });
+      shell: function (k) { G.forEach(function (o) { [o].concat(wings(o)).forEach(function (r) { k.at(); var F = fs(r), pitched = r[5] === 'h' && F[0] && F[0].dorm; V.body(k, r[3], r[4], { fronts: F.length ? r[10].filter(function (v, j) { return j % 2 === 0; }) : [], par: pitched ? 0 : 0.45, s: r[5] === 'h' ? 'vParty' : 'vRear', top: r[11] }); F.forEach(function (f) { draw(k, r, f, false); }); k.at(); if (!r.wing) tank(k, r, F[0]); }); }); },
+      detail: G.map(function (r) { return function (k) { [r].concat(wings(r)).forEach(function (q) { fs(q).forEach(function (f) { draw(k, q, f, true); }); }); if (r[12] && r[12].length) { k.at(); ghost(k, r); } }; }) });
   });
 })();

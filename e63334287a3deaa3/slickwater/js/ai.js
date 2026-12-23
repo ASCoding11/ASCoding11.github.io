@@ -49,6 +49,8 @@
     theirs: ['Look out! Move!', 'Get back, get back!'],
     flank: ['I\'m going round the side!', 'Keep them busy, I\'m going round!', 'I\'ll get behind them!'], 'flank.crooks': ['I\'ll go round!', 'Keep them looking at you!'],
     car: ['Behind the car!', 'They\'re using the car!'], corner: ['They\'re round the corner!', 'By the corner, watch it!'],
+    up: ['They\'re on the fire escape!', 'I\'m going up after them!', 'Up there! Why is it always up?'], 'up.crooks': ['They\'re going up! After them!', 'Hey! Come down from there!'],
+    toofar: ['No. I\'m not jumping that.', 'They went over the roofs!', 'Forget it. I don\'t do heights.'],
     pinned: ['I can\'t move!', 'I\'m stuck here!', 'Too close, too close!'],
     behind: ['Behind you!', 'Drop it! Behind you!', 'Hey! Turn around!'], 'behind.crooks': ['Surprise!', 'Behind you, genius!'],
     back: ['Fall back! Fall back!', 'Get back to the next corner!'], 'back.crooks': ['Back up, back up!'],
@@ -126,7 +128,7 @@
     g.suppress = function (k, who) { if (g.alive && !g.ko && !(who && who.ty && who.ty.side === ty.side)) g.sup = Math.min(160, g.sup + 25 + 15 * k); };   // a round went past his head
     g.takeDamage = function (amt, info) { damage(g, amt, info); };
     // two darts and a few seconds on the ground; a flash in the eyes
-    g.zap = function (sec, info) { if (!g.alive || g.ko) return; g.takeDamage(info.weapon.dmg, info); if (!g.alive) return; g.callT = 0; if (!g.down) { g.actor._vel = new T.Vector3(); RP.Rag.start(g.actor, new T.Vector3(info.dir.x * 0.4, 0.2, info.dir.z * 0.4), info.point); } g.down = true; g.zapped = true; g.downT = g.zapT = sec; drop(g); g.path = null; };
+    g.zap = function (sec, info) { if (!g.alive || g.ko) return; g.takeDamage(info.weapon.dmg, info); if (!g.alive) return; g.callT = 0; if (!g.down) { g.actor._vel = new T.Vector3(); RP.Rag.start(g.actor, new T.Vector3(info.dir.x * 0.4, 0.2, info.dir.z * 0.4), info.point); } if (g.fol) RP.Escape.let(g); g.down = true; g.zapped = true; g.downT = g.zapT = sec; drop(g); g.path = null; };
     g.dazzle = function (sec) { if (!g.alive || g.down) return; g.blindT = Math.max(g.blindT || 0, sec); g.token = false; g.sees = false; g.path = null; };
     a.root.position.copy(g.pos); a.root.rotation.y = g.yaw;
     RP.G.guards.push(g); RP.G.ents.push(g);
@@ -170,7 +172,7 @@
     var fwd = dir ? dir.x * Math.sin(g.yaw) + dir.z * Math.cos(g.yaw) : 0, near = info && info.weapon && info.weapon.pellets && from && from.pos.distanceTo(g.pos) < 5;
     if (info && (info.explosion || info.car || melee && info.force > 2 || near && region !== 'arm' && g.armour <= 0)) {
       g.actor._vel = new T.Vector3(); RP.Rag.start(g.actor, dir.clone().multiplyScalar(info.force || 3).setY(info.explosion ? 3.5 : 1.2), info.point);
-      g.down = true; g.downT = 2.2 + Math.random(); drop(g); g.path = null;
+      if (g.fol) RP.Escape.let(g); g.down = true; g.downT = 2.2 + Math.random(); drop(g); g.path = null;
     } else if (region === 'leg' && amt > 8) {                          // off his feet for a moment, then limping
       g.stagger = 0.7; g.limpT = 5; g.actor.move('stumble', { speed: 1.1 }); g.burst = 0;
     } else if (region === 'arm' && !melee && g.model && !g.out) {      // spoils his aim; a heavy round there costs him the gun
@@ -188,7 +190,7 @@
   // does he stay? k: how bad it is (1 as brave as he ever is, less is worse). True when he has had enough
   // (while others still stand beside him nobody gives up in the first ten seconds, nor straight after somebody else did: one man down used to bring
   // the hands of the other three up within four seconds, and that was the fight)
-  function nerve(g, k) { var s = SQ[g.ty.side], now = RP.G.time; if (s && s.men.length > 1 && (now - s.t0 < 10 || now - s.quitT < 5)) return false; if (g.brave || g.out || g.down || !g.alive || Math.random() < g.ty.nerve * k + (g.ty.nerve > 0.9 ? 0.2 : 0)) return false; if (s) s.quitT = now; quit(g); return true; }
+  function nerve(g, k) { var s = SQ[g.ty.side], now = RP.G.time; if (s && s.men.length > 1 && (now - s.t0 < 10 || now - s.quitT < 5)) return false; if (g.brave || g.fol && g.fol.on || g.out || g.down || !g.alive || Math.random() < g.ty.nerve * k + (g.ty.nerve > 0.9 ? 0.2 : 0)) return false; if (s) s.quitT = now; quit(g); return true; }
   AI.nerve = nerve;
   function quit(g, how) {
     var p = RP.G.player; if (g.out || !g.alive || g.ko) return;
@@ -198,9 +200,10 @@
   }
   AI.quit = quit;
   function kill(g, info) {
-    var low = !!g.crouch, was = g.out, dir = info && info.dir; g.alive = false; g.state = 'dead'; drop(g);
+    var low = !!g.crouch, was = g.out, dir = info && info.dir; var high = g.fol && g.fol.on; if (g.fol) RP.Escape.let(g); g.alive = false; g.state = 'dead'; drop(g);
     var imp = dir ? dir.clone().multiplyScalar(info.force || 1.5) : new T.Vector3();
     if (info && info.region === 'head') imp.multiplyScalar(1.3);
+    if (high && !g.actor.rag) { g.actor._vel = new T.Vector3(); RP.Rag.start(g.actor, new T.Vector3(imp.x * 0.5, 0.4, imp.z * 0.5), info && info.point); }   // off a ladder or the stairs he falls, whatever hit him
     if (g.actor.rag) g.actor.rag.alive = false;
     else g.actor.die({ dir: dir, speed: g.speed, cover: low, blast: !!(info && (info.explosion || info.car)), shove: info && (info.explosion || info.car) ? Math.min(2.2, (info.force || 3) * 0.35) : 0 });
     g.speed = 0; g.deadT = RP.G.time; dropGun(g, imp.clone().multiplyScalar(0.6).add(new T.Vector3((Math.random() - 0.5) * 1.5, 1.5, (Math.random() - 0.5) * 1.5)));
@@ -228,6 +231,7 @@
     RP.Items.dropWeapon(g.weapon, hp, v, { mag: g.mag || 0, reserve: Math.ceil((g.def.mag || 0) * (0.5 + Math.random())) }, g.yaw);
   }
   AI.takenDown = function (g, p) {
+    if (g.fol) RP.Escape.let(g);
     drop(g); g.out = null; g.ko = true; g.alive = false; g.state = 'ko'; g.path = null; g.deadT = RP.G.time;
     g.yaw = p.yaw; g.actor.root.rotation.y = g.yaw;
     g.actor.setUpper(null, 0.1);
@@ -342,12 +346,14 @@
     for (k = 1.05; k > 0.6 && !c.pk; k -= 0.35) { x = c.x + tx * s * k; z = c.z + tz * s * k; if (W.navOk(x, z) && !W.blocked(x, c.y + 0.1, z, TU.radius, 1.5)) c.pk = { x: x, z: z, y: c.y }; if (!c.room) break; }   // (in a room a shorter step will do)
     return c.pk;
   }
+  // somebody else has the spot right beside it (the wall next to a door and the shelf along that wall): two don't fit
+  function elbow(g, c) { var L = RP.G.guards, i, o; for (i = 0; i < L.length; i++) { o = L[i].cover; if (o && L[i] !== g && o !== c && L[i].alive && !L[i].ko && Math.abs(o.x - c.x) < 0.8 && Math.abs(o.z - c.z) < 0.8 && Math.abs(o.y - c.y) < 1.5) return true; } return false; }
   var TOP = 30;   // so many of the nearest are looked at closely
   function pickCover(g, kp) {
-    var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z), rm = RP.Rooms && RP.Rooms.of(g.pos.x, g.pos.z, g.pos.y + 0.5), rid = rm ? rm.id : null;
+    var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z), rm = RP.Rooms && RP.Rooms.of(g.pos.x, g.pos.z, g.pos.y + 0.5), rid = rm ? rm.id : null, area = rm ? RP.Inside.area(rm, g.pos.x, g.pos.z, g.pos.y) : 0;
     for (i = 0; i < pts.length; i++) {
       var c = pts[i], near = rid || c.room ? 2.4 : 3.5, nice = rid || c.room ? 4.5 : 7; if (rid && !g.retreat ? c.room !== rid : c.room && c.room !== rid) continue;     // (indoors: he doesn't leave the room to look for something to hide behind)
-      if (c.taken && c.taken !== g && c.taken.alive && !c.taken.ko || c === g.badCover || Math.abs(c.y - g.pos.y) > 4) continue;
+      if (c.taken && c.taken !== g && c.taken.alive && !c.taken.ko || c === g.badCover || area && c.reg && c.reg !== area && c.room === rid && Math.abs(c.y - g.pos.y) < 0.5 || Math.abs(c.y - g.pos.y) > 4) continue;
       var px = kp.x - c.x, pz = kp.z - c.z, dpc = Math.hypot(px, pz) || 1, protect = (px * c.dx + pz * c.dz) / dpc; if (protect < 0.4 || dpc < near || !peekAt(c)) continue;
       var dSelf = Math.hypot(c.x - g.pos.x, c.z - g.pos.z), s = protect * 3 - dSelf * 0.2;
       if (dpc > range) s -= (dpc - range) * 0.25; if (dpc < nice) s -= (nice - dpc) * 0.9;
@@ -362,7 +368,7 @@
     var sq = !g.mate && SQ[g.ty.side], idle = 0; if (sq) for (i = 0; i < sq.men.length; i++) if (sq.men[i] !== g && sq.men[i].cover && sq.men[i].noShot) idle++; var sit = g.mate || sq && idle < Math.floor(sq.men.length / 2);
     // of the best of them: hidden while he is down, and above all a clear shot when he looks out (else he stands there looking at the back of a van)
     var best = null, bs = -1e9, blind = false, no; for (i = 0; i < n; i++) {
-      no = false; c = _top[i].c; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) { sc -= g.retreat ? 3 : sit ? 5 : 9; no = true; }   // (somebody alone never does)
+      no = false; c = _top[i].c; if (elbow(g, c)) continue; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) { sc -= g.retreat ? 3 : sit ? 5 : 9; no = true; }   // (somebody alone never does)
       if (sc > bs) { bs = sc; best = c; blind = no; }
     }
     g.noShot = blind; return bs > -8 ? best : null;
@@ -379,7 +385,7 @@
       // the freshest sighting is everybody's
       if (s.best && s.best.lastSeen) SQm(s, function (g) { if (g !== s.best && s.best.lastSeenT > g.lastSeenT + 0.4) { g.lastSeen.copy(s.best.lastSeen); g.lastSeenT = s.best.lastSeenT; } });
       // one of them goes round while somebody else is in cover with a clear view of you
-      if (!s.flanker && !s.back && s.men.length > 1 && RP.G.time > (s.flankNext || 0)) { var held = s.men.some(function (g) { return g.atCover && g.sees; }), who = null; if (held) SQm(s, function (g) { if (!who && !g.ty.stay && !g.ty.walk && !g.def.melee && !g.token && !(g.sup > 40) && Math.random() < g.ty.coord * 0.5) who = g; }); if (who) { s.flanker = who; who.flank = true; who.flankT = RP.G.time; who.badCover = who.cover; drop(who); who.coverT = 0; say(who, 'flank', true, 'coverme'); } } }
+      if (!s.flanker && !s.back && s.men.length > 1 && RP.G.time > (s.flankNext || 0)) { var held = s.men.some(function (g) { return g.atCover && g.sees; }), who = null; if (held) SQm(s, function (g) { if (!who && !g.fol && !g.ty.stay && !g.ty.walk && !g.def.melee && !g.token && !(g.sup > 40) && Math.random() < g.ty.coord * 0.5) who = g; }); if (who) { s.flanker = who; who.flank = true; who.flankT = RP.G.time; who.badCover = who.cover; drop(who); who.coverT = 0; say(who, 'flank', true, 'coverme'); } } }
   }
 
   // ------------------------------------------------------------------ the brain (fixed step)
@@ -397,6 +403,7 @@
         else if (g.actor.rag) { var pv = g.actor.pelvis(_m); g.pos.x = pv.x; g.pos.z = pv.z; } continue;
       }
       if (g.out) { outside(g, p, dt); continue; }
+      if (g.fol && g.fol.on) { g.fleeT = 0; if (g.blindT > 0) { g.blindT -= dt; g.sees = false; g.speed = 0; continue; } }   // (up on a fire escape: he holds on)
       var dP = g.pos.distanceTo(p.pos);
       if (g.passive || g.asleep) { if (g.state === 'combat' || g.state === 'search' || g.state === 'suspicious') { g.state = g.patrol ? 'patrol' : 'idle'; drop(g); g.aware = 0; g.sees = false; } if (g.asleep) { g.speed = 0; ears(g, p, 0.25); continue; } calm(g, dt); continue; }
       if (g.blindT > 0) {   // cannot see: stumbles about with a hand up
@@ -410,7 +417,8 @@
       if (g.callT > 0 && g.stagger <= 0) { g.callT -= dt; if (g.callT <= 0) { RP.Alert.spotted(g); share(g); } }
       if (g.stagger > 0 || g.dodgeT > 0) { g.speed = M.approach(g.speed, 0, 10, dt); continue; }
       if (g.fleeT > 0) { g.fleeT -= dt; moveBody(g, g.fleeX, g.fleeZ, 5, dt, true); g.running = true; g.crouch = 0; g.token = false; continue; }   // away from something thrown
-      if (g.state === 'idle' || g.state === 'patrol') calm(g, dt);
+      if (g.fol) RP.Escape.follow(g, p, dt, dP, maxTok, df);
+      else if (g.state === 'idle' || g.state === 'patrol') calm(g, dt);
       else if (g.state === 'suspicious') suspicious(g, dt);
       else if (g.state === 'combat') { if (g.def.melee) brawl(g, p, dt, dP); else combat(g, p, dt, dP, maxTok, df); }
       else if (g.state === 'search') search(g, dt);
@@ -596,7 +604,7 @@
       else { var s = (g.uid % 2 ? 1 : -1), sx = (p.pos.x - g.pos.x) / dP, sz = (p.pos.z - g.pos.z) / dP, bk = dP < stop - 0.5 ? 0.9 : 0; moveBody(g, -sz * s - sx * bk, sx * s - sz * bk, g.hot ? 0.5 : 1, dt, false); }
     }
   }
-  AI.goTo = goTo; AI.moveBody = moveBody; AI.pickCover = pickCover; AI.peekAt = peekAt; AI.broken = broken;   // (the partner uses them too: switch.js)
+  AI.goTo = goTo; AI.moveBody = moveBody; AI.pickCover = pickCover; AI.peekAt = peekAt; AI.broken = broken; AI.drop = drop; AI.turn = turn; AI.strike = strike; AI.faceTo = faceTo;   // (the partner uses them too: switch.js)
   function faceTo(g, pt, dt, rate) { g.yaw = M.approachAngle(g.yaw, Math.atan2(pt.x - g.pos.x, pt.z - g.pos.z), rate, dt); }
   var _m = new T.Vector3(), _d = new T.Vector3(), _o = new T.Vector3(), GF = { spread: 0.25, dmgMul: 0.62 };
   // Whether a round hits is decided here, not by chance in the barrel. The first three always go past you; then the longer he has had
@@ -683,14 +691,16 @@
       if (RP.Rag.atRest(a)) return;   // a body lying still stays as it was last posed
       a.root.position.copy(g.rpos || g.pos); a.root.rotation.y = g.ryaw != null ? g.ryaw : g.yaw;
       if (!g.alive || g.down) { if (a.rag || a.dead || g.ko) a.update(dt); return; }
+      if (g.lad) { a.setUpper(null, 0.2); a.setIdle(null); a.drive({ speed: 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: 0, turnRate: 0 }); a.setAim(0.25, 0); a.weaponAim = 0; a.update(dt); RP.Escape.pose(g, a); return; }   // hands and feet on the rungs
       var rel = M.wrap(g.moveYaw - g.yaw);
       // a pistol stays down at the side until there is trouble (on post or on patrol the arms hang and swing)
-      if (g.actor._up === undefined) g.actor._up = 'holdRifle'; var up = g.actor._up, cool = g.state === 'idle' || g.state === 'patrol' || g.state === 'suspicious'; if (g.out) up = null; else if (g.def.melee) up = g.state === 'combat' && !g.running ? 'guard' : null; else if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : cool ? null : 'holdPistol';
+      if (g.actor._up === undefined) g.actor._up = 'holdRifle'; var up = g.actor._up, cool = g.state === 'idle' || g.state === 'patrol' || g.state === 'suspicious'; if (g.out || g.bare) up = null; else if (g.def.melee) up = g.state === 'combat' && !g.running ? 'guard' : null; else if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : cool ? null : 'holdPistol';
       a.setUpper(up, 0.25);
       var up2 = g.state === 'combat' && !g.running, low = g.crouch && g.speed < 0.3;
       a.setIdle(g.out === 'yield' ? (RP.Anim.clips.handsUp ? 'handsUp' : 'cower') : low ? 'hide' : g.asleep && RP.Anim.clips.sleep ? 'sleep' : null);
       a.drive({ speed: g.speed, dir: rel, strafe: up2 ? 1 : 0, ready: up2 ? 1 : 0, stealth: g.crouch || 0, sprint: g.out === 'run' ? 1 : 0, turnRate: 0 });
-      if (g.state === 'combat' && g.lastSeen) {
+      if (g.fol && g.fol.on && up !== 'aimIdle' && up !== 'aimPistol') { a.setAim(0.08, 0); a.weaponAim = 0; a.weaponPitch = 0; }   // (on the stairs he looks where he goes, not up at you)
+      else if (g.state === 'combat' && g.lastSeen) {
         var e = g.actor.chest(_m), t = RP.G.player.actor.chest(_d), dy = t.y - e.y, dh = Math.hypot(t.x - e.x, t.z - e.z);
         a.setAim(Math.atan2(dy, dh), 0); a.weaponAim = g.actor._up === 'aimIdle' && !g.def.melee ? 1 : 0; a.weaponPitch = Math.atan2(dy, dh);
       } else { a.setAim(0, 0); a.weaponAim = 0; a.weaponPitch = 0; }

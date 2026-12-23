@@ -28,8 +28,8 @@
   var USUAL = '#e4e5e4 #e4e5e4 #dcdcd8 #e4e5e4 #0e0f11 #0e0f11 #15171a #0e0f11 #55595d #6b6f72 #3e4246 #7c8084 #9fa3a6 #b3b6b8 #8d9194 #1d2f4d #27405f #3a5a78 #6b1417 #8d1b1c #2c3a32 #6d6353 #46525a #3b2a24'.split(' ');
   C.colour = function (kind, r) { var K = C.kinds[kind]; if (K.color && !K.any) return K.color; return USUAL[Math.floor(r * USUAL.length) % USUAL.length]; };
   // how far each level of detail is used, in metres (0, 1, 2, 3)
-  var REACH = C.REACH = { low: [3.2, 11, 30, 180], medium: [4.2, 17, 36, 300], high: [8, 36, 120, 420] };
-  var FAR = C.FAR = { low: 48, medium: 65, high: 210 }, DOT = 130;   // from here to the end of level 3 a car is its shell: about a hundred triangles; from DOT on (twice as far on High) half of that
+  var REACH = C.REACH = { low: [3.2, 11, 30, 180], medium: [4.2, 17, 36, 300], high: [8, 36, 66, 420] };
+  var FAR = C.FAR = { low: 48, medium: 65, high: 135 }, DOT = 130;   // from here to the end of level 3 a car is its shell: about a hundred triangles; from DOT on (twice as far on High) half of that
   var N, O, G, S, car, tCar, tMat, GEO = {}, free = [], used = [], togo = 0;
 
   // ------------------------------------------------------------------ files

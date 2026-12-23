@@ -2,7 +2,7 @@
  * Drives every kind of car on the skid pad (tests/cars.html), prints what it does, and fails (exit 1) when one can't be driven any more.
  * Needs a web server on the repo's root:  python3 -m http.server 8971          node tests/cars-check.js [kind ...]
  *   0-100, 100-0      seconds and metres to and from 100 km/h (from 0.8 of its top speed when it can't go that fast)
- *   top               km/h after 60 s flat out · turn: the most it corners with (g), at 50 km/h on full lock
+ *   top               km/h after 60 s flat out · turn: the most it corners with (g), at 50 km/h, driven by a player, at whatever lock is best
  *   lock 100          full lock at 100 km/h for 2 s: its largest slide (degrees). More than 75 is a spin: a fail
  *   hand              the handbrake for 0.7 s at 60 km/h with full lock: how far it turned, and seconds until it runs straight again
  *   kerb              up a 15 cm kerb at 30 km/h: how far its body jumps (cm) · wall: straight into one at 60 km/h: how far it bounces back (m/s)
@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
       const V = RP.Vehicles, S = 1 / 60, D = 180 / Math.PI, at = (x, z, yaw, sp) => { V.clear(); const v = V.spawn(kind, x, z, yaw || 0); v.ctl = { throttle: 0, brake: 0, steer: 0, hand: 0 }; v.vx = Math.sin(v.yaw) * (sp || 0); v.vz = Math.cos(v.yaw) * (sp || 0); return v; }, run = (n, f) => { for (let i = 0; i < n; i++) { if (f && f(i) === false) return i; V.step(S); } return n; }, o = { kind }, t = V.type(kind), hun = Math.min(27.8, t.top * 0.8);
       let v = at(-200, -380, 0); v.ctl.throttle = 1; let a = run(60 * 45, () => { if (v.pos.z > 0) { v.pos.z -= 300; } return v.v < hun; }); o.up = a * S; run(60 * 40, () => { if (v.pos.z > 0) v.pos.z -= 300; }); o.top = v.v * 3.6;
       const stop = () => { v = at(-200, -100, 0, hun); run(5); const z = v.pos.z; v.ctl.throttle = -1; run(900, () => v.v > 0.3); return v.pos.z - z; }; o.stop = stop(); RP.Weather = RP.Weather || {}; const w0 = RP.Weather.wet; RP.Weather.wet = 1; o.wet = stop() / o.stop; RP.Weather.wet = w0 || 0;
-      v = at(-200, -100, 0, Math.min(13.9, t.top * 0.8)); v.ctl.steer = 1; let g = 0, L = []; run(240, i => { v.ctl.throttle = v.v < 13.9 ? 0.7 : 0; if (i > 90) L.push(Math.abs(v.w * v.v) / 9.81); }); o.g = L.reduce((x, y) => x + y, 0) / L.length;
+      o.g = 0; for (const st of [1, 0.85, 0.7, 0.6]) { v = at(-200, -100, 0, Math.min(13.9, t.top * 0.8)); v.wild = true; v.ctl.steer = st; const L = []; run(240, i => { v.ctl.throttle = v.v < 13.9 ? 0.7 : 0; if (i > 90) L.push(Math.abs(v.w * v.v) / 9.81); }); o.g = Math.max(o.g, L.reduce((x, y) => x + y, 0) / L.length); }
       v = at(-200, -200, 0, hun); v.ctl.steer = 1; v.ctl.throttle = 0.5; o.slide = 0; run(120, () => { o.slide = Math.max(o.slide, Math.abs(v.slip) * D); }); 
       v = at(-200, -100, 0, Math.min(16.7, t.top * 0.8)); v.ctl.steer = 1; v.ctl.hand = 1; run(42); o.hand = Math.abs(RP.M.wrap(v.yaw)) * D; o.handMax = 0; v.ctl.steer = 0; v.ctl.hand = 0; v.ctl.throttle = 0.3; o.back = run(360, () => { o.handMax = Math.max(o.handMax, Math.abs(v.slip) * D); return Math.abs(v.slip) > 0.04 || Math.abs(v.w) > 0.12; }) * S;
       v = at(-60, 10, 0, 8.3); v.ctl.throttle = 0.2; let hi = 0; run(150, () => { hi = Math.max(hi, v.pos.y); }); o.kerb = (hi - 0.15) * 100;
