@@ -150,6 +150,7 @@
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
       city/landmarks/fultonstreet
+      city/landmarks/downtownplaces
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks

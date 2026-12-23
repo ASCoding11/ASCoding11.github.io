@@ -432,5 +432,9 @@
 {"area": "chelsea", "name": "Park Avenue South at 18th", "at": [885, 1.7, 2150, 60, 36]},
 {"area": "chelsea", "name": "The college hotels, Lexington and 23rd", "at": [1050, 1.7, 1760, 25, 28]},
 {"area": "chelsea", "name": "Gramercy Park from the air", "at": [1062, 70, 2060, 0, -20]},
+{"area": "downtown", "name": "The fountain in City Hall Park", "at": [862, 1.7, 5337.5, 27, 4]},
+{"area": "downtown", "name": "The school square on West Street", "at": [128, 1.7, 5055, 338, -2]},
+{"area": "downtown", "name": "Painted sheds at the Trade Center", "at": [500, 1.7, 5530, 70, 6]},
+{"area": "downtown", "name": "The painted wall on Chambers Street", "at": [250, 1.7, 5068, 290, 2]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
