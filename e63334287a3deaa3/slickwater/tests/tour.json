@@ -438,5 +438,13 @@
 {"area": "downtown", "name": "The school square on West Street", "at": [128, 1.7, 5055, 338, -2]},
 {"area": "downtown", "name": "Painted sheds at the Trade Center", "at": [500, 1.7, 5530, 70, 6]},
 {"area": "downtown", "name": "The painted wall on Chambers Street", "at": [250, 1.7, 5068, 290, 2]},
-{"end": "add your views above this line, one a line, each with a comma"}
+{"end": "add your views above this line, one a line, each with a comma"},
+{"area": "chelsea", "name": "Toy makers' tower, Madison Square", "at": [575, 1.7, 1625, 270, 35]},
+{"area": "chelsea", "name": "Madison Green beside the Flatiron", "at": [640, 1.7, 1745, 155, 38]},
+{"area": "chelsea", "name": "Madison Green from above", "at": [600, 70, 1720, 140, -5]},
+{"area": "chelsea", "name": "Park Avenue South and 22nd", "at": [905, 1.7, 1825, 235, 35]},
+{"area": "chelsea", "name": "Glass pool on the roof, 22nd Street", "at": [800, 110, 1900, 55, -20]},
+{"area": "chelsea", "name": "Oval crown, Sixth and 25th", "at": [255, 150, 1500, 130, -15]},
+{"area": "chelsea", "name": "Seventh Avenue, 31st to 32nd", "at": [-5, 1.7, 1140, 30, 38]},
+{"area": "chelsea", "name": "Terraces over Seventh Avenue", "at": [-60, 130, 1180, 45, -14]}
 ]
