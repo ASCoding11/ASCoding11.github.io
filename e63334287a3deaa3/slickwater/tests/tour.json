@@ -728,6 +728,39 @@
 ]
 },
 {
+"area": "midtown east",
+"name": "Sniffen Court's stables",
+"at": [
+1144.3,
+1.7,
+727,
+180,
+8
+]
+},
+{
+"area": "midtown east",
+"name": "Murray Hill's brownstones",
+"at": [
+1008,
+1.7,
+638,
+-137,
+16
+]
+},
+{
+"area": "midtown east",
+"name": "Turtle Bay's pastel houses",
+"at": [
+1327,
+1.7,
+-244,
+-37,
+16
+]
+},
+{
 "area": "flatiron, gramercy, chelsea",
 "name": "Flatiron",
 "at": [
