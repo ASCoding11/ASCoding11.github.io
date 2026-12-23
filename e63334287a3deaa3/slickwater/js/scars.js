@@ -67,7 +67,7 @@
   function build() {
     var low = R.qname === 'low', P = paint(low), g = new T.PlaneGeometry(1, 1), mat; cap = MAX[R.qname] || 200;
     A = new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4); B = new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4); g.setAttribute('aA', A); g.setAttribute('aB', B);     // aA: tile (-1: a broken pane), alpha, gloss, how deep behind the wall it sits · aB: width, height, seed
-    mat = new T.MeshStandardMaterial({ map: P.map, normalMap: P.nrm, transparent: true, depthWrite: false, roughness: 0.95, metalness: 0 }); if (P.nrm) mat.normalScale.set(1.1, 1.1);
+    mat = new T.MeshStandardMaterial({ map: P.map, normalMap: P.nrm, side: T.DoubleSide /* cracks in a room's window, from the street too */, transparent: true, depthWrite: false, roughness: 0.95, metalness: 0 }); if (P.nrm) mat.normalScale.set(1.1, 1.1);
     mat.onBeforeCompile = function (s) {
       s.vertexShader = 'attribute vec4 aA; attribute vec4 aB; flat varying vec4 vA; flat varying vec4 vB; varying vec2 vQ;\n' + s.vertexShader
         .replace('#include <uv_vertex>', '#include <uv_vertex>\n vA = aA; vB = aB; vQ = uv; { vec2 tq = (vec2(mod(max(aA.x, 0.0), 4.0), floor(max(aA.x, 0.0) * 0.25)) + 0.02 + uv * 0.96) * 0.25; vMapUv = tq;' + (P.nrm ? ' vNormalMapUv = tq;' : '') + ' }')
@@ -120,9 +120,10 @@
     var i, tx = Math.floor(x / 256), tz = Math.floor(z / 256), C = RP.City; if (!C || !C.tiles) return null;
     for (var n = 0; n < 5; n++) {
       var t = C.tiles[(tx + (n === 1 ? 1 : n === 2 ? -1 : 0)) + '_' + (tz + (n === 3 ? 1 : n === 4 ? -1 : 0))]; if (!t || !t.wallBuf || n && !(n === 1 ? x > t.x0 - 40 : n === 2 ? x < t.x0 + 296 : n === 3 ? z > t.z0 - 40 : z < t.z0 + 296)) continue;
-      var I = new Int16Array(t.wallBuf), U = new Uint16Array(t.wallBuf), b = new Uint8Array(t.wallBuf), px = (x - t.x0 - 128) * 64, pz = (z - t.z0 - 128) * 64, len = I.length / 16;
+      if (!t._see || t._see.of !== t.wallBuf) t._see = { of: t.wallBuf, I: new Int16Array(t.wallBuf), U: new Uint16Array(t.wallBuf), b: new Uint8Array(t.wallBuf) }; var I = t._see.I, U = t._see.U, b = t._see.b, px = (x - t.x0 - 128) * 64, pz = (z - t.z0 - 128) * 64, len = I.length / 16;
       for (i = 0; i < len; i++) {
-        var o = i * 16, x0 = I[o], z0 = I[o + 1], dx = I[o + 2] - x0, dz = I[o + 3] - z0, l = Math.sqrt(dx * dx + dz * dz); if (l < 20) continue; var ax = px - x0, az = pz - z0, s = (ax * dx + az * dz) / l, d = (ax * dz - az * dx) / l; if (d < -8 || d > 12 || s < 0 || s > l) continue;
+        var o = i * 16, x0 = I[o], z0 = I[o + 1], dx = I[o + 2] - x0, dz = I[o + 3] - z0; if (dx > 0 ? px < x0 - 12 || px > x0 + dx + 12 : px > x0 + 12 || px < x0 + dx - 12) continue; if (dz > 0 ? pz < z0 - 12 || pz > z0 + dz + 12 : pz > z0 + 12 || pz < z0 + dz - 12) continue;
+        var l = Math.sqrt(dx * dx + dz * dz); if (l < 20) continue; var ax = px - x0, az = pz - z0, s = (ax * dx + az * dz) / l, d = (ax * dz - az * dx) / l; if (d < -8 || d > 12 || s < 0 || s > l) continue;
         var e = i * 32, y0 = U[o + 4] / 64, par = b[e + 28] * 0.1, y1 = U[o + 5] / 64 + par; if (y < y0 || y > y1 || b[e + 29] > 3) continue;
         w.t = t; w.i = i; w.x0 = t.x0 + 128 + x0 / 64; w.z0 = t.z0 + 128 + z0 / 64; w.dx = dx / l; w.dz = dz / l; w.s = s / 64; w.off = U[o + 12] / 64; w.L = Math.max(U[o + 13] / 64, l / 64); w.H = y1 - par; w.si = b[e + 16]; w.sd = b[e + 18]; w.bf = b[e + 19]; w.fh = b[e + 20] * 0.02 + 2; w.gh = b[e + 21] * 0.1; w.wf = b[e + 23]; w.b = b[e + 30]; w.id = b[e + 31];
         w.nx = w.dz; w.nz = -w.dx; w.st = RP.Facade.STYLES[w.si]; return w.st ? w : null;

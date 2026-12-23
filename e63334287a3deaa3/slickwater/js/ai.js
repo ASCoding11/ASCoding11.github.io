@@ -321,9 +321,10 @@
     c.pk = W.navOk(x, z) && !W.blocked(x, c.y + 0.1, z, TU.radius, 1.5) ? { x: x, z: z, y: c.y } : null; return c.pk;
   }
   function pickCover(g, kp) {
-    var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z);
+    var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z), rm = RP.Rooms && RP.Rooms.of(g.pos.x, g.pos.z, g.pos.y + 0.5), rid = rm ? rm.id : null;
     for (i = 0; i < pts.length; i++) {
-      var c = pts[i]; if (c.taken && c.taken !== g && c.taken.alive && !c.taken.ko || c === g.badCover || Math.abs(c.y - g.pos.y) > 4) continue;
+      var c = pts[i]; if (rid && !g.retreat && c.box.room !== rid) continue;     // (indoors: he doesn't leave the room to look for something to hide behind)
+      if (c.taken && c.taken !== g && c.taken.alive && !c.taken.ko || c === g.badCover || Math.abs(c.y - g.pos.y) > 4) continue;
       var px = kp.x - c.x, pz = kp.z - c.z, dpc = Math.hypot(px, pz) || 1, protect = (px * c.dx + pz * c.dz) / dpc; if (protect < 0.4 || dpc < 3.5 || !peekAt(c)) continue;
       var dSelf = Math.hypot(c.x - g.pos.x, c.z - g.pos.z), s = protect * 3 - dSelf * 0.2;
       if (dpc > range) s -= (dpc - range) * 0.25; if (dpc < 7) s -= (7 - dpc) * 0.9;
