@@ -33,7 +33,7 @@
     steps: [
       { id: 'ride', text: 'Drive the cake to Washington Square', sub: 'Hard corners and hard braking cost sugar.', at: function () { var a = K.at(TABLE); return { x: a.x, z: a.z - 22, r: 14 }; }, checkpoint: true,
         enter: function (mm) {
-          var v = van(mm, 'diner'); if (mm.retry) { mm.cake = 1; K.sit(v); } mm.riding = true; mm.drove = 0; mm.vx = null; if (!mm.retry) K.person(mm, 'nell', K.spot('diner.back', 'diner', 3, 4));
+          var v = van(mm, 'diner'); if (mm.retry) { mm.cake = 1; K.sit(v); } mm.riding = true; mm.drove = 0; mm.vx = null; if (!mm.retry) K.person(mm, 'nell', K.spot('street', 'diner', 3, 4));
           mm.called = false; T.as.mara = v; v.car = v;                             // (she's in the back, so she is always near enough to be heard)
           K.say(mm, 'open');
         },

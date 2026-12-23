@@ -46,6 +46,24 @@
   C.kick = function (dp, dy) { C.kickP += dp; C.kickY += dy; C.recP = (C.recP || 0) + dp * 0.7; C.recY = (C.recY || 0) + dy * 0.7; C.recHold = 0.1; };
   C.shake = function (k) { if (RP.settings.camShake) C.shakeK = Math.min(1.5, C.shakeK + k); };
   // a shot pushes the view back a touch (degrees of field of view, gone in a tenth of a second): weight, not shake
+  // Through a scope the view drifts as you breathe: less keeping low, a third as much with the gun rested on cover, more while walking. Holding
+  // Sprint holds the breath: all but still for four seconds, then you must breathe out before it works again (after WWII: Frontline). It moves the
+  // aim itself, so the round goes where the cross is. A thumb can't hold a third button, so on a touch screen it drifts much less instead.
+  // Half a second in with nothing moved, it has grown to full: a quick shot is not punished
+  var br = C.breath = { left: 4, held: false, out: false, k: 0, y: 0, p: 0, t: 0 };
+  RP.sys.add('breath', { order: 95, init: function () { if (RP.Hints) RP.Hints.add('breath', { on: 'foot', keys: ['sprint'], pad: ['sprint'], t: 'Hold your breath: the scope stays still', wait: 0.6, when: function () { return C.scoped; }, done: function () { return br.used; } }); } });   // (hints.js is loaded after this file)
+  function breathe(p, dt) {
+    var I = RP.In, y = 0, q = 0;
+    if (C.scoped && p.alive) {
+      br.t += dt; var hold = I.down('sprint') && !br.out && p.speed < 0.6; br.held = hold; if (hold && br.left < 3) br.used = true;
+      if (hold) { br.left -= dt; if (br.left <= 0) { br.left = 0; br.out = true; } } else { br.left = Math.min(4, br.left + dt * 1.6); if (br.left > 2.4) br.out = false; }
+      var c = p.cover && !p.cover.entering, a = (hold ? 0.08 : br.out ? 1.7 : 1) * (c ? 0.35 : p.stealth ? 0.6 : 1) * (1 + Math.min(1, p.speed)) * (I.lastDevice === 'touch' ? 0.35 : 1);
+      br.k = M.damp(br.k, a, hold ? 9 : 3, dt); y = br.k * 0.0042 * (Math.sin(br.t * 0.83) * 0.65 + Math.sin(br.t * 1.91) * 0.35); q = br.k * 0.0034 * (Math.sin(br.t * 1.37) * 0.6 + Math.sin(br.t * 0.61) * 0.4);
+    } else { br.k = br.t = 0; br.y = br.p = 0; br.held = false; br.left = Math.min(4, br.left + dt * 1.6); if (br.left > 2.4) br.out = false; return; }
+    C.yaw += y - br.y; C.pitch += q - br.p; br.y = y; br.p = q;
+  }
+  // a shot of your own: a hard little knock and a roll of the picture, gone in a tenth of a second. The aim does not move (C.yaw and C.pitch stay)
+  C.jolt = function (k) { if (RP.settings.camShake === false) return; var a = Math.random() < 0.6 ? 1 : -1; C.jR = M.clamp((C.jR || 0) * 0.4 + a * k * (0.5 + Math.random() * 0.5) * 0.011, -0.03, 0.03); C.jK = Math.min(1.6, (C.jK || 0) * 0.5 + k); C.jT = Math.random() * 6; };
   C.punch = function (deg) { C.fovK = Math.min(5, (C.fovK || 0) + deg); };
 
   C.bump = function (k) { C.dip = Math.min(0.22, C.dip + k); };
@@ -54,7 +72,8 @@
   var fp = false; Object.defineProperty(C, 'fp', { get: function () { return fp; }, set: function (v) { var p = RP.G.player; if (p && p.aiming && !p.vehicle && !fp && v) C.swap(); else fp = !!v; } });
 
   C.aimRay = function () {
-    var cam = RP.R.camera, dir = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion);
+    // (from the look itself, not the drawn picture: shake and the knock of a shot never move where rounds go)
+    var cam = RP.R.camera, cp = Math.cos(C.pitch), dir = new T.Vector3(Math.sin(C.yaw) * cp, Math.sin(C.pitch), Math.cos(C.yaw) * cp);
     return { o: cam.position.clone(), dir: dir };
   };
   // where on the sight line the world starts to count: level with the player, so walls between camera and player aren't hit
@@ -223,6 +242,7 @@
     var kk = 1 - Math.exp(-dt * 30), kp = C.kickP * kk, ky = C.kickY * kk; C.pitch += kp; C.yaw += ky; C.kickP -= kp; C.kickY -= ky;   // (adds up to the kick itself at any frame rate)
     if (C.recHold > 0) C.recHold -= dt;
     else if (C.recP || C.recY) { var rk = 1 - Math.exp(-dt * 6.5), rp = (C.recP || 0) * rk, ry = (C.recY || 0) * rk; C.pitch -= rp; C.yaw -= ry; C.recP -= rp; C.recY -= ry; if (Math.abs(C.recP) < 1e-5) C.recP = 0; if (Math.abs(C.recY) < 1e-5) C.recY = 0; }
+    breathe(p, dt);
     C.pitch = M.clamp(C.pitch, -1.35, 1.2);
     // mode targets
     var aim = p.aimW, sprint = p.sprinting ? 1 : 0, cover = p.cover && !p.cover.entering ? 1 : 0;
@@ -329,6 +349,7 @@
       cam.rotateX(Math.sin(t * 1.1) * s); cam.rotateY(Math.sin(t * 0.9 + 1) * s); cam.rotateZ(Math.sin(t * 1.3 + 2) * s * 0.5);
       C.shakeK *= Math.exp(-dt * 5);
     }
+    if (C.jK > 0.01) { C.jT += dt * 95; var js = C.jK * 0.0016 * (C.scoped ? 0.4 : 1); cam.rotateZ(C.jR); cam.rotateX(Math.sin(C.jT) * js); cam.rotateY(Math.sin(C.jT * 0.77 + 2) * js); C.jK *= Math.exp(-dt * 17); C.jR *= Math.exp(-dt * 14); }
     if (sprint && p.speed > 4 && !C.fp) cam.rotateZ(Math.sin(RP.G.time * 5.5) * 0.004 + M.clamp(-(p.turnRate || 0) * 0.01, -0.02, 0.02));
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();

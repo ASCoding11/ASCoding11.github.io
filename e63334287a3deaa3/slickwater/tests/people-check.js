@@ -29,3 +29,23 @@ const w = await ev(() => {
   const run = (n, v, turn) => { let top = 0, roll = 0; for (let i = 0; i < n; i++) { a.drive({ speed: v(i), turnRate: 0, accel: 0 }); a.root.rotation.y += turn / 60; a.update(1 / 60); if (Math.abs(a._pitchLean) > Math.abs(top)) top = a._pitchLean; if (Math.abs(a._lean) > Math.abs(roll)) roll = a._lean; } return [+top.toFixed(3), +roll.toFixed(3)]; };
   run(60, () => 0, 0); const go = run(40, i => Math.min(3.5, i * 0.09), 0); run(90, () => 3.5, 0); const turn = run(60, () => 3.5, 1.5), stop = (run(60, () => 3.5, 0), run(40, i => Math.max(0, 3.5 - i * 0.12), 0)); a.root.removeFromParent(); return { go, turn, stop };
 }); log(w); ok('leans into a start, a stop and a turn', w.go[0] > 0.02 && w.stop[0] < -0.02 && Math.abs(w.turn[1]) > 0.05);
+// ---- feet: how far the ball of a planted foot moves over the ground while people walk, run and turn; and how far js/chars.js has to hold it back from where the clip would take it
+const feet = async (raw) => ev(async (raw) => {
+  const A = RP.Anim, keep = {}; if (raw) { ['walk', 'walkF', 'jog', 'runF', 'sprint'].forEach(n => { keep[n] = A.clips[n]; }); await A.more('../blacktie/assets/anim', 'raw'); }
+  const p = RP.G.player.pos, v = new THREE.Vector3(), out = {};
+  for (const [kind, body, gait] of raw ? [['guest', 'nym02'], ['guest', 'nyf01']] : [['mara', 'mara', 'own'], ['jonah', 'jonah', 'own'], ['sentry', 'sentry', 'own'], ['guest', 'nym02', 'office'], ['guest', 'nyf01', 'tourist'], ['guest', 'nym02', 'old'], ['guest', 'nym02', 'young']]) {
+    const a = RP.Chars.spawn(kind, { body, plain: true }); if (raw) { a.role = null; a._idleN = 'idle'; a._gait = [{ F: a.sex === 'f' ? ['walkF', 'runF', 'sprint'] : ['walk', 'jog', 'sprint'], B: ['walkB'], L: ['aimL'], R: ['aimR'] }].concat(a._gait.slice(1)); a.gait = () => {}; } else a.gait(gait);
+    a.root.position.set(p.x + 3, p.y, p.z); RP.R.scene.add(a.root); let slide = 0, held = 0, n = 0; const at = {};
+    const w = gait === 'old' ? 1.1 : 1.3; for (const [sp, turn] of [[w, 0], [w, 0.8], [3.2, 0], [5.8, 0]]) { if (gait === 'old' && sp > 2) continue; for (let i = 0; i < 180; i++) {
+      a.root.rotation.y += turn / 60; a.root.position.x += Math.sin(a.root.rotation.y) * sp / 60; a.root.position.z += Math.cos(a.root.rotation.y) * sp / 60; a.root.position.y = p.y; a.drive({ speed: sp, sprint: sp > 5 ? 1 : 0 }); a.update(1 / 60); if (i < 60) { at.l = at.r = null; continue; }
+      for (const s of ['l', 'r']) { const h = a._fp && a._fp[s]; a.bones['ball_' + s].getWorldPosition(v); if (h && h.on) { held += h.o.length(); n++; if (at[s]) slide = Math.max(slide, Math.hypot(v.x - at[s].x, v.z - at[s].z)); else at[s] = v.clone(); } else at[s] = null; }
+    } }
+    a.root.removeFromParent(); out[(gait || 'before') + ' ' + body] = [+(slide * 100).toFixed(1), +(held / Math.max(1, n) * 100).toFixed(2)];
+  }
+  Object.assign(A.clips, keep); return out;
+}, raw);
+const f0 = await feet(true), f1 = await feet(false); log('feet: largest slide cm, mean held back cm. before', JSON.stringify(f0), 'now', JSON.stringify(f1));
+ok('planted feet stay put', Object.values(f1).every(x => x[0] < 3));
+const pf = await ev(() => { const p = RP.G.player.pos, a = RP.Chars.spawn('jonah', { body: 'jonah', plain: true }); a.root.position.set(p.x + 3, p.y, p.z); RP.R.scene.add(a.root); const on = () => a._ovs.some(o => o.puff && o.w > 0.5), run = (n, v) => { for (let i = 0; i < n; i++) { a.drive({ speed: v, sprint: v > 5 ? 1 : 0 }); a.update(1 / 60); } };
+  run(60, 0); const before = on(); run(480, 6.6); run(120, 0); const after = on(), t = a._ovs[0] && a._ovs[0].t; run(900, 0); const later = on(); a.root.removeFromParent(); return [before, after, later, t]; }); log(pf);
+ok('out of breath after a long sprint, and then not any more', !pf[0] && pf[1] && !pf[2]);

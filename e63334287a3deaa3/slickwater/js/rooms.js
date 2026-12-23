@@ -313,12 +313,13 @@
     lock: function (v) { this.locked = v; },
     open: function (to, by) {
       if (this.kind === 'roll') { this.r.partL.forEach(function (p) { if (p.kind === 'roll' && p.q.link === this.q.link) p.want = to; }, this); } else {
-        if (to && by && this.kind === 'door') { var w = this.r.loc(by.x, by.z), dx = w.x - this.q.at[0], dz = w.z - this.q.at[2], nz = dx * Math.sin(this.q.yaw) + dz * Math.cos(this.q.yaw); this.dir = this.q.both === false ? 1 : nz > 0 ? 1 : -1; } this.want = to; }
+        if (to && by && this.kind === 'door') { var w = this.r.loc(by.x, by.z), dx = w.x - this.q.at[0], dz = w.z - this.q.at[2], nz = dx * Math.sin(this.q.yaw) + dz * Math.cos(this.q.yaw); this.dir = this.q.both === false ? 1 : (nz > 0 ? 1 : -1) * (this.q.side * (this.q.swing || 1.55) > 0 ? -1 : 1); }   // (away from whoever opens it, whichever side it hangs on)
+        this.want = to; }
       RP.emit('door', this.r.id, this.name, to);
     },
     ready: function () {
       var p = this, r = this.r, q = this.q; if (p.kind === 'door') {
-        var w = q.w, c = Math.cos(q.yaw), s = Math.sin(q.yaw), mid = { x: q.at[0] - q.side * w / 2 * c, z: q.at[2] + q.side * w / 2 * s }, a = r.at(mid.x, 0, mid.z), y = FLOOR + q.at[1], b = RP.W.addBox({ x: a.x, z: a.z, y0: y, y1: y + q.h, hx: w / 2, hz: 0.03, yaw: q.yaw + r.yaw, mat: q.mat || 'wood', kind: 'door', room: r.id }); r.boxes.push(b); p.boxes.push([b, { x: mid.x, z: mid.z, yaw: q.yaw }]);
+        var w = q.w, c = Math.cos(q.yaw), s = Math.sin(q.yaw), mid = { x: q.at[0] - q.side * w / 2 * c, z: q.at[2] + q.side * w / 2 * s }, a = r.at(mid.x, 0, mid.z), y = FLOOR + q.at[1], b = RP.W.addBox({ x: a.x, z: a.z, y0: y, y1: y + q.h, hx: w / 2, hz: 0.03, yaw: q.yaw + r.yaw, mat: q.mat || 'wood', kind: 'door', room: r.id }); r.boxes.push(b); p.boxes.push([b, { x: mid.x, z: mid.z, yaw: q.yaw }]); b.part = p;
         p.id = 'room.' + r.id + '.' + p.name; if (q.auto === false) return; RP.Use.add({ id: p.id, at: { x: a.x, y: y + 1, z: a.z }, r: 1.6, rank: -1, get label() { return p.want ? RP.t('Close the door') : typeof p.locked === 'string' ? RP.t(p.locked) : RP.t('Open the door'); }, when: function () { return p.locked !== true; }, fn: function (who) { if (p.locked) { RP.emit('locked', r.id, p.name); return; } p.open(p.want ? 0 : 1, who.pos); } });
       } else if (p.kind === 'roll' && q.i === 0) { a = r.at(q.at[0], 0, q.at[2]); b = RP.W.addBox({ x: a.x, z: a.z, y0: FLOOR, y1: FLOOR + q.h, hx: q.w ? q.w / 2 : 2.1, hz: 0.05, yaw: q.yaw + r.yaw, mat: 'metal', kind: 'door', room: r.id }); r.boxes.push(b); p.gate = b; }
     },
