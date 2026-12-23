@@ -29,7 +29,7 @@
 
     life: 'traffic',
 
-    rooms: 'rooms rooms/garage',
+    rooms: 'rooms rooms/garage rooms/diner',
 
     yards: '',
 
