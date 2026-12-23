@@ -5,7 +5,7 @@ import scipy.sparse as sp, scipy.sparse.csgraph as cg
 D=pickle.load(open('net.pkl','rb')); E0,ND=D['E'],D['node']; DK=pickle.load(open('decks.pkl','rb')); TL={tuple(t) for t in json.load(open('out/tiles.json'))}
 info={}
 for f in glob.glob('gt/*.pkl'): info.update(pickle.load(open(f,'rb'))[1])
-PARK=lambda p:-1090<p[0]<560 and -5270<p[1]<-1165                 # (Central Park: its drives are for walkers and bikes)
+PARK=lambda p:-268<p[0]<578 and -5262<p[1]<-1150                 # (Central Park alone, Central Park West to Fifth: its drives are for walkers and bikes)
 def dists(l): return np.r_[0,np.cumsum(np.hypot(*np.diff(l[:,:2],axis=0).T))]
 def point(l,s):
     c=dists(l); s=min(max(s,0),c[-1]); return np.array([np.interp(s,c,l[:,k]) for k in range(l.shape[1])])

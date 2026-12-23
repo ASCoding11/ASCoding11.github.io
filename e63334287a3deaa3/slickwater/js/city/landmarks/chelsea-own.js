@@ -196,7 +196,7 @@
   S('owField', { kind: 0, tex: 'stone', wall: '#8b8a80', jh: 0.4, jw: 0.8, rough: 1 }); S('owBrickC', { kind: 0, tex: 'brick', wall: '#7a4a3c' });
   [['stPeters20', -448, 2014.9, [-436.7, 2006.8], [-457, 2006.8], 26, 12, 19, 'owField', 5, 'tower'], ['stPetersHall', -426, 2014.8, [-420.3, 2001], [-432.7, 2001], 35.6, 7.6, 12.4, 'owBrickC', 7], ['stPaul22', -352.5, 1808.9, [-362.1, 1827.3], [-344.6, 1827.3], 28, 15.6, 25, 'lflimeP', 5, 'pair'],
     ['communionRectory', 341.8, 1975.5, [336.8, 1980.3], [347.7, 1980.3], 19, 8.4, 12.3, 'vBrown', 4, 'house'], ['georgeRectory', 1275.9, 2260.4, [1265.9, 2267.3], [1278.2, 2266.3], 15, 10.6, 15.8, 'vBrown', 4, 'house'], ['georgeMemorial', 1252.6, 2258.8, [1239.6, 2278.5], [1265.9, 2278.5], 32, 22, 31, 'owRock', 6, 'house'],
-    ['baptistHouse', 1332.5, 2186.8, [1321.3, 2203.2], [1343.8, 2203.2], 21, 15.6, 23.5, 'lfredP', 5, 'house'], ['baptist14', 1561, 2490.2, [1570.3, 2471.5], [1552.4, 2471.5], 30, 11.6, 16.6, 'lfmarbleP', 6, 'round']
+    ['baptistHouse', 1332.5, 2186.8, [1321.3, 2203.2], [1343.8, 2203.2], 21, 15.6, 23.5, 'lfredP', 5, 'house']   // (the German Baptist church, 334 East 14th Street: villagesown.js)
   ].forEach(function (c) {
     var g = { s: c[8], t: c[8] === 'vBrown' ? 'owSand' : c[8] === 'lflimeP' || c[8] === 'lfmarbleP' ? c[8] : 'tstone', rf: 'vSlate', g: c[10] === 'house' ? 'vSash' : 'owLead', round: c[10] === 'round', q: 1 }, ho = c[10] === 'house';
     function draw(k, near) {
