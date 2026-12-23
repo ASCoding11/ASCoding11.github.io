@@ -75,6 +75,9 @@
     if(busy||w.__introOn)return;
     busy=true;
     var note=d.getElementById('intro-note');if(note)note.textContent='';
+    // someone who turned the narrator on last time: an iPhone only lets a page speak if it first speaks inside a tap,
+    // and the film itself is still loading when this one ends, so a word at no volume is said here and now
+    try{if(localStorage.getItem('as:intro:sound')==='1'&&w.speechSynthesis&&w.SpeechSynthesisUtterance){var u=new w.SpeechSynthesisUtterance(' ');u.volume=0;w.speechSynthesis.speak(u)}}catch(x){}
     function wind(){if(!w.__introOn)return;w.__introOn=false;try{w.dispatchEvent(new Event('intro:end'))}catch(x){}}
     function done(why){
       wind();busy=false;
