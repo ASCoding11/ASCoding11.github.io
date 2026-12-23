@@ -5,6 +5,7 @@ later, already named and priced, but **not on sale yet**. Nobody can buy, gift, 
 them.
 
 - **No game or shop page loads these files**, except the games that already draw theirs (Agent 00X with `../lockerkit.js`,
+  Sloped, Geometry Run and Putt Putt the same way through `gameshop.js`'s `data-looks`,
   Wet Paint with its own `js/locker.js`, WWII: Frontline and Ironwing with their own `js/locker.js`, Warzone with Frontline's, the three tycoon games
   with `tycoon-looks.js`), where only the captains see them. `shop/tools/server-data.js` reads them (in name order, after
   `cosmetics.js` and `wallet.js`), and writes every item into `functions/_catalog.js` with its price and a 1 at the end
@@ -58,6 +59,8 @@ like, in which currency), then is one call:
 ## Putting a game's items on sale (later)
 
 1. Make the game draw the new items (by slot and number, the way it draws its items now).
+   The easy way is a `locker.js` on `../../lockerkit.js`, named in `data-looks` on the game's `gameshop.js` tag, which
+   also loads the file for you (see `putterby/locker.js`, and `tests/kitlooks.test.mjs`, which checks it).
 2. Add `live: true` to its file, load the file on the game's page and the shop page straight after `cosmetics.js`,
    and run `server-data.js`: the items lose their "not on sale yet" mark and join the game's drops (`drops()` in
    `cosmetics.js`; nothing is sold on its own), which are priced from the price book.
