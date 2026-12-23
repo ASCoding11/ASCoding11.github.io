@@ -258,6 +258,7 @@
     story: `
       talk
       story/lines/any
+      story/lines/cards
       story/lines/borrowed-time
       story/lines/lunch-rush
       story/lines/wedding-cake
@@ -287,6 +288,7 @@
       story/points
       story/tower
       story/tram
+      story/cards
       story/cctv
       story/m01
       story/m02
