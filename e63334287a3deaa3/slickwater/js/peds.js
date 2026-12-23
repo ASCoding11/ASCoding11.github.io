@@ -1,0 +1,282 @@
+/*
+ * People on the sidewalks (RP.Peds). They walk from corner to corner along both sides of every street, wait at crossings for the walk signal,
+ * stop at windows, look at their phones, talk in pairs, hail cabs; they notice what happens, a moment late, and run, duck, dive, film or shout.
+ * Nobody is ever killed: knocked down, they get up again and say what they think of it.
+ *
+ *   Peds.list                          everybody (m: pos, yaw, speed, state, look …). Peds.n() how many, Peds.road those on the roadway (traffic stops)
+ *   Peds.add(spot, { mood, at, car, robbed, keep }) → m    somebody steps out here. mood: 'walk' | 'run' | 'angry' | 'stand' | 'cower' | 'film'
+ *   Peds.remove(m) · Peds.release(m)   gone at once · keep no longer: goes on like everybody else
+ *   Peds.near(x, z, r, fn)             fn(m, metres) for each one near a place
+ *   Peds.scare(x, z, r, k, kind)       something happened there: k 1 a surprise, 2 a fright, 3 fear for their life; kind 'shot' 'fight' 'crash' 'car'
+ *   Peds.call(m, secs, done)           this one takes out a phone and calls it in; done(true) after secs, done(false) when somebody stopped them
+ *   Peds.act(m, pose, secs, face)      stand still like that: 'idle' 'text' 'talk' 'listen' 'phone' 'cower'; face: a point to look at
+ *   Peds.go(m, x, z, speed, then)      walk straight there (a few metres: to a door, to a car)
+ *   Peds.say(m, 'line')                a line under the picture, if you're near enough to hear it
+ *   Peds.want(), Peds.density          how many there should be round here now; 1 is normal (a mission may thin them out)
+ * m.scare(from, k), m.knock(vx, vz), m.takeDamage(...) are what cars, fists and bullets call. m.keep: never taken away, never sent anywhere.
+ *
+ * Near ones (RP.Peds.A.actors of them) are full actors in G.ents; the others are drawn by RP.Crowd. Everybody lives by the same rules.
+ */
+(function () {
+  'use strict';
+  var G = RP.G, M = RP.M, X = RP.Peds = { list: [], road: [], density: 1, came: 0, went: 0 }, L = X.list, PI = Math.PI;
+  var A = X.A = { many: { low: 30, medium: 84, high: 120 }, actors: { low: 6, medium: 13, high: 20 }, actorR: { low: 14, medium: 24, high: 34 }, far: { low: 60, medium: 92, high: 120 }, calm: 1.38, react: [0.1, 0.6] };
+  function R() { return RP.Roads; }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function qn() { return RP.R && RP.R.qname || 'medium'; }
+  function kindAt(x, z) { return RP.City && RP.City.kind ? RP.City.kind(x, z) : 1; }
+  function floor(x, z) { return RP.City && RP.City.floor ? Math.max(0, RP.City.floor(x, z)) : 0.15; }
+
+  // ------------------------------------------------------------------ sidewalks: both sides of every street, how wide they are, and the corners
+  var WALK = [0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], sides = new Map(), rings = new Map(), _p = { x: 0, y: 0, z: 0, yaw: 0 }, _o = { x: 0, y: 0, z: 0, yaw: 0 };
+  function side(e, sd) { var k = e.i * 2 + (sd > 0 ? 1 : 0), w = sides.get(k); if (!w) sides.set(k, w = { e: e, sd: sd, r: [], half: sd > 0 ? e.wr : e.wl, okT: -1, ok: false }); return w; }
+  // from how far to how far beyond the curb one can walk at s (metres), measured from the city's own ground, every five metres
+  function range(w, s) {
+    var i = Math.max(0, Math.round(s / 5)), r = w.r[i]; if (r) return r; var a = -1, b = -1, d; for (d = 0.5; d < 7.5; d += 0.5) { R().at(w.e, Math.min(w.e.L, i * 5), w.sd * (w.half + d), _o); var ok = WALK[kindAt(_o.x, _o.z)]; if (ok) { if (a < 0) a = d; b = d; } else if (a >= 0) break; else if (d > 4) break; }
+    if (a < 0) r = null; else { var wide = b - a; r = wide > 2.9 ? [a + 1.5, b - 0.45] : wide > 1.2 ? [a + 0.55, b - 0.4] : [a + wide / 2, a + wide / 2]; if (r[1] < r[0]) r[1] = r[0] = (r[0] + r[1]) / 2; r[2] = wide; }
+    r = r || [0.9, 0.9, 0]; if (!RP.City || !RP.City.at || RP.City.at(_o.x, _o.z)) w.r[i] = r; return r;
+  }
+  function good(w) { if (w.okT > G.time - 20) return w.ok; w.okT = G.time; var e = w.e; w.ok = false; if (e.kind !== 'street' && e.kind !== 'park' || e.deck || e.L < 5) return false; var n = 0, k = 0; for (var s = 3; s < e.L; s += Math.max(5, e.L / 4)) { k++; if (range(w, s)[2] >= 1) n++; } return (w.ok = n / k > 0.7); }
+  function at(w, s, f, out) { var i = M.clamp(s / 5, 0, w.e.L / 5), a = range(w, Math.floor(i) * 5), b = range(w, Math.ceil(i) * 5), t = i - Math.floor(i), lo = a[0] + (b[0] - a[0]) * t, hi = a[1] + (b[1] - a[1]) * t; return R().at(w.e, M.clamp(s, 0, w.e.L), w.sd * (w.half + lo + (hi - lo) * f), out); }
+  // the streets that meet at a junction, in order round it (each next one is to the right of the one before, as seen going out)
+  function ring(n) {
+    var o = rings.get(n); if (o) return o; var N = R().N[n]; o = N.e.map(function (i) { var e = R().E[i], a = e.a === n, y = R().at(e, a ? Math.min(4, e.L / 2) : Math.max(e.L - 4, e.L / 2), 0, _o).yaw + (a ? 0 : PI), d = a ? e.da : e.db, s = a ? e.sa : e.sb; return { e: e, a: a, yaw: M.wrap(y), at: s - d > 2.5 ? (s + d) / 2 : Math.min(e.L / 2, Math.max(d, 1) + 1.6), c: a ? e.ca : e.cb, sea: e.kind === 'highway' }; });
+    o.sort(function (p, q) { return q.yaw - p.yaw; }); rings.set(n, o); return o;
+  }
+  function spot(q, r, off, j, out) { return R().at(q.e, q.a ? q.at + j : q.e.L - q.at - j, (q.a ? r : -r) * ((q.a ? r : -r) > 0 ? q.e.wr + off : q.e.wl + off), out); }   // (beside street q at its crossing, on its right (r 1) or left going out)
+
+  // ------------------------------------------------------------------ somebody
+  var UID = 0, TINT = ['#ffffff', '#c9d6e8', '#ead9c4', '#b9b4ae', '#d8c0bd', '#aebfae', '#8f8d92'], TC = null;
+  function make(x, z, yaw) {
+    var T = window.THREE, m = { id: ++UID, ped: true, civ: true, team: 'civ', alive: true, radius: 0.3, pos: T && T.Vector3 ? new T.Vector3(x, floor(x, z), z) : { x: x, y: 0, z: z }, yaw: yaw || 0, speed: 0, state: 'go', w: null, dir: 1, s: 0, f: Math.random(), q: [], tx: x, tz: z, top: rnd(1.12, 1.62), run: rnd(4.1, 5.4), bold: Math.random(),
+      pose: 'idle', t: 0, next: rnd(6, 40), fear: 0, react: 0, plan: null, from: null, face: null, mate: null, lead: null, actor: null, look: 0, tint: 0, ph: Math.random(), scale: rnd(0.96, 1.05), off: 0, near: 99, side: 0, stuck: 0, hits: 0, keep: false, think: Math.random() * 0.25, vx: 0, vz: 0, jit: rnd(-1.1, 1.1), y: 0, call: null, moved: 0 };
+    m.y = m.pos.y; m.scare = function (from, k) { fright(m, from, k == null ? 3 : k >= 4 ? 3 : k, 'car'); }; m.knock = function (vx, vz) { knock(m, vx, vz); }; m.takeDamage = function (a, i) { hurt(m, a, i); }; look(m); return m;
+  }
+  // which body and which shade: never two the same close together
+  function look(m) {
+    var C = RP.Crowd, n = C && C.looks || 1, h = RP.Clock && RP.Clock.h != null ? RP.Clock.h : 13, k; for (k = 0; k < 14; k++) {
+      m.look = Math.floor(Math.random() * n); m.tint = Math.floor(Math.random() * TINT.length); if (C && C.body && /party/.test(C.body(m.look)) && Math.random() > (h > 18 || h < 3 ? 0.35 : 0.06)) continue;
+      var same = false; for (var i = 0; i < L.length && !same; i++) { var o = L[i]; if (o !== m && o.look === m.look && (o.tint === m.tint || k < 7) && Math.abs(o.pos.x - m.pos.x) + Math.abs(o.pos.z - m.pos.z) < (o.tint === m.tint ? 30 : 9)) same = true; } if (!same) break;
+    } m.fem = C && C.fem ? C.fem(m.look) : false;
+  }
+  // onto the nearest sidewalk, going the way it points most nearly
+  function join(m, yaw) {
+    var N = R().near(m.pos.x, m.pos.z, 45), b = null, bs = 1e9; for (var i = 0; i < N.length; i++) { var h = N[i]; for (var sd = -1; sd < 2; sd += 2) { var w = side(h.e, sd); if (!good(w)) continue; at(w, h.s, m.f, _p); var d = Math.hypot(_p.x - m.pos.x, _p.z - m.pos.z); if (d < bs) { bs = d; b = w; m.s = h.s; } } }
+    if (!b) return false; m.w = b; R().at(b.e, m.s, 0, _p); m.dir = Math.cos((yaw == null ? m.yaw : yaw) - _p.yaw) >= 0 ? 1 : -1; m.q.length = 0; aim(m); return true;
+  }
+  function aim(m) { if (!m.w) return; var ahead = M.clamp(m.s + m.dir * (2.6 + m.speed * 0.5), 0, m.w.e.L), e = m.w.e, end = m.dir > 0 ? e.L - ahead : ahead, f = m.f; if (end < 14) f *= 0.35 + 0.65 * Math.max(0, end - 7) / 7; at(m.w, ahead, m.state === 'window' ? 1 : f, _p); m.tx = _p.x; m.tz = _p.z; }
+
+  // at a corner: which way on, and what has to be crossed to get there
+  function corner(m) {
+    var e = m.w.e, n = m.dir > 0 ? e.b : e.a, Q = ring(n), k = Q.length, i = 0, a = n === e.a, r = a ? m.w.sd : -m.w.sd, j, c, best = null, sum = 0, opt = []; while (i < k && (Q[i].e !== e || Q[i].a !== a)) i++; if (i >= k) return false; c = r > 0 ? i : (i + k - 1) % k; var back = Q[i].yaw + PI;
+    for (j = 0; j < k; j++) for (var s = -1; s < 2; s += 2) {
+      var q = Q[j], w = side(q.e, q.a ? s : -s); if (j === i && (k > 1 || s !== r)) continue; if (!good(w)) continue; var g = s > 0 ? j : (j + k - 1) % k, cw = (g - c + k) % k, cc = (c - g + k) % k, bad = function (from, cnt, st) { var u = 0; for (var t = 0; t < cnt; t++) { var z = Q[st > 0 ? (from + 1 + t) % k : (from - t + k * 2) % k]; if (z.sea || z.e.kind === 'ramp' && !z.c) u++; } return u; }, b1 = bad(c, cw, 1), b2 = bad(c, cc, -1), st = b1 !== b2 ? (b1 < b2 ? 1 : -1) : cw !== cc ? (cw < cc ? 1 : -1) : Math.random() < 0.5 ? 1 : -1, cnt = st > 0 ? cw : cc; if (k > 2 && (st > 0 ? b1 : b2)) continue; if (k === 1) cnt = 0;
+      var co = Math.cos(q.yaw - back), away = 1; if (m.fear > 0 && m.from) { R().at(q.e, q.a ? Math.min(20, q.e.L) : Math.max(0, q.e.L - 20), 0, _o); away = Math.hypot(_o.x - m.from.x, _o.z - m.from.z) > Math.hypot(m.pos.x - m.from.x, m.pos.z - m.from.z) ? 6 : 0.1; }
+      var wt = (co > 0.7 ? 5 : co > -0.4 ? 1.4 : 0.15) * (q.e.w > 14 ? 1.5 : 1) * away / (1 + cnt * (m.fear > 0 ? 2 : 0.45)); sum += wt; opt.push({ w: w, q: q, s: s, st: st, n: cnt, wt: wt });
+    }
+    if (!opt.length) { m.dir = -m.dir; return true; } var t = Math.random() * sum; for (j = 0; j < opt.length; j++) { best = opt[j]; if ((t -= best.wt) <= 0) break; }
+    // the way there: along the corner to each crossing, wait, across
+    m.q.length = 0; var at0 = c; for (j = 0; j < best.n; j++) { var x = best.st > 0 ? (at0 + 1) % k : at0, z = Q[x], rr = best.st > 0 ? -1 : 1; spot(z, rr, 0.7 + Math.random() * 0.8, m.jit, _p); m.q.push({ x: _p.x, z: _p.z, k: 'curb', n: n, e: z.e, c: z.c }); spot(z, -rr, 1.1, m.jit, _p); m.q.push({ x: _p.x, z: _p.z, k: 'over', n: n, e: z.e }); at0 = best.st > 0 ? (at0 + 1) % k : (at0 + k - 1) % k; }
+    m.w = best.w; m.dir = best.q.a ? 1 : -1; m.s = best.q.a ? best.q.at : best.q.e.L - best.q.at; if (!m.q.length) aim(m); else step(m); return true;
+  }
+  function step(m) { var q = m.q[0]; if (q) { m.tx = q.x; m.tz = q.z; m.state = q.k === 'over' ? 'cross' : 'go'; } else { m.state = 'go'; aim(m); } }
+  // may one go now? By the signal; at a stop sign or none when nothing is coming
+  function clear(m, q) {
+    if (q.c === 1 || q.c === 2) { var s = R().walk(q.n, q.e, G.time); if (s === 'walk') return true; if (s === 'flash') return m.bold > 0.9 && m.t < 1; return false; }
+    var C = RP.Traffic && RP.Traffic.cars; if (C) for (var i = 0; i < C.length; i++) { var c = C[i], dx = m.pos.x - c.x, dz = m.pos.z - c.z, d = dx * dx + dz * dz; if (d > 900 || c.sp < 1.5) continue; var f = dx * c.fx + dz * c.fz; if (f > 0 && f < 6 + c.sp * 2 && Math.abs(dx * c.fz - dz * c.fx) < 7) return false; } return true;
+  }
+
+  // ------------------------------------------------------------------ every step
+  var fast = [], fastT = 0, _n = { x: 0, z: 0 };
+  function alarmed(m) { return m.state === 'flee' || m.state === 'cower' || m.state === 'dive' || m.state === 'down' || m.state === 'getup'; }
+  function stepOne(m, dt) {
+    m.t += dt; var p = m.pos, want = 0, tx = m.tx, tz = m.tz, st = m.state, dx, dz, d;
+    if (m.react > 0 && (m.react -= dt) <= 0) { m.react = 0; decide(m); st = m.state; }
+    if (st === 'down') { down(m); return; } if (st === 'getup') { m.speed = 0; if (m.t > 1.25) up(m); return; }
+    if ((m.think -= dt) < 0) { m.think = 0.25; think(m); st = m.state; }
+    if (m.fear > 0 && st !== 'cower') m.fear = Math.max(0, m.fear - dt * 0.18);
+    if (m.lead) { var l = m.lead; if (l.gone || alarmed(l) || alarmed(m) || m.fear > 0) { part(m); st = m.state; } else { var sy = Math.sin(l.yaw), cy = Math.cos(l.yaw); tx = l.pos.x - cy * m.side + sy * 0.5; tz = l.pos.z + sy * m.side + cy * 0.5; m.w = l.w; m.dir = l.dir; m.s = l.s; dx = tx - p.x; dz = tz - p.z; d = Math.hypot(dx, dz); var fwd = dx * sy + dz * cy; want = l.speed < 0.15 && d < 1.1 ? 0 : M.clamp(l.speed + (fwd - 0.5) * 1.6, 0, 3); m.state = l.state === 'cross' ? 'cross' : 'mate'; if (want < 0.15) { m.face = m.face || null; turn(m, l.state === 'curb' ? l.yaw : Math.atan2(l.pos.x - p.x, l.pos.z - p.z), dt, 3); } go(m, tx + sy * want * 0.8, tz + cy * want * 0.8, want, dt); return; } }
+    if (st === 'go' || st === 'cross') {
+      if (m.q.length) { dx = tx - p.x; dz = tz - p.z; d = Math.hypot(dx, dz); want = m.top * (st === 'cross' ? 1.12 : 1); if (d < 0.45 || d < 1.1 && m.stuck > 0.6) { var q = m.q[0]; if (q.k === 'curb' && !m.over && !clear(m, q)) { m.state = 'curb'; m.t = 0; m.pose = 'idle'; } else { m.over = false; m.q.shift(); step(m); } } }
+      else if (m.w) { want = m.top; var e = m.w.e; if (m.dir > 0 ? m.s > e.L - (ringAt(e.b, e, false)) + m.jit : m.s < ringAt(e.a, e, true) + m.jit) { if (!corner(m)) m.dir = -m.dir; } }
+      else if (!join(m)) { want = 0; }
+    } else if (st === 'curb') { want = 0; var c0 = m.q[0]; if (!c0) { m.state = 'go'; } else { R().at(c0.e, c0.e.a === c0.n ? 3 : c0.e.L - 3, 0, _p); if (m.q[1]) turn(m, Math.atan2(m.q[1].x - p.x, m.q[1].z - p.z), dt, 4); if ((m.wt = (m.wt || 0) - dt) < 0) { m.wt = 0.3 + Math.random() * 0.3; if (clear(m, c0) || m.t > 100) { m.q.shift(); step(m); m.t = 0; } } } }
+    else if (st === 'window') { if (m.t < 0) { want = m.top * 0.8; } else { want = 0; turn(m, m.look0, dt, 4); if (m.t > m.until) { m.state = 'go'; m.pose = 'idle'; } } if (m.t < 0 && m.t + dt >= 0) { R().at(m.w.e, m.s, 0, _p); m.look0 = _p.yaw - m.w.sd * PI / 2; m.pose = Math.random() < 0.3 ? 'text' : 'idle'; } }
+    else if (st === 'act') { want = 0; if (m.face) turn(m, Math.atan2(m.face.x - p.x, m.face.z - p.z), dt, 6); if (m.t > m.until) { m.pose = 'idle'; m.face = null; m.state = 'go'; if (m.call) hangUp(m, true); if (m.after) { var af = m.after; m.after = null; af(m); } else if (!m.w) join(m); } }
+    else if (st === 'to') { dx = m.gx - p.x; dz = m.gz - p.z; d = Math.hypot(dx, dz); tx = m.gx; tz = m.gz; want = Math.min(m.gs, 0.6 + d * 2); if (d < 0.35 || m.t > 14) { m.state = 'act'; m.until = 1e9; m.t = 0; want = 0; var th = m.then; m.then = null; if (th) th(m, d < 1.2); else { m.state = 'go'; join(m); } } }
+    else if (st === 'angry') { var a = m.at && m.at.pos || m.at || G.player && G.player.pos; if (!a || m.t > m.until || Math.hypot(a.x - p.x, a.z - p.z) > 26) { calm(m); } else { dx = a.x - p.x; dz = a.z - p.z; d = Math.hypot(dx, dz); tx = a.x; tz = a.z; want = d > 2 ? m.top * 1.25 : 0; m.pose = 'talk'; if (want === 0) turn(m, Math.atan2(dx, dz), dt, 7); } }
+    else if (st === 'film') { want = 0; var fr = m.from; if (fr) { dx = p.x - fr.x; dz = p.z - fr.z; d = Math.hypot(dx, dz); turn(m, Math.atan2(-dx, -dz), dt, 5); if (d < 9) { want = 1.3; tx = p.x + dx / d * 3; tz = p.z + dz / d * 3; } } if (m.t > m.until) calm(m); }
+    else if (st === 'flee') { want = m.run; if (m.q.length) { dx = tx - p.x; dz = tz - p.z; if (dx * dx + dz * dz < 1.4 || m.stuck > 0.8) { m.q.shift(); step(m); m.state = 'flee'; } } else if (m.w) { var e2 = m.w.e; if (m.dir > 0 ? m.s > e2.L - ringAt(e2.b, e2, false) : m.s < ringAt(e2.a, e2, true)) { corner(m); m.state = 'flee'; } } else if (!join(m)) want = 0; if (m.t > m.until) { m.top = Math.max(m.top, 1.6); calm(m); } }
+    else if (st === 'cower') { want = 0; if (m.t > m.until) { if (m.fear > 1.6 && Math.random() < 0.5) run(m); else calm(m); } }
+    else if (st === 'dive') { var kd = Math.max(0, 1 - m.t / 0.55); p.x += m.vx * kd * dt; p.z += m.vz * kd * dt; m.speed = Math.hypot(m.vx, m.vz) * kd; if (m.t > 0.9) { if (Math.random() < 0.4 && m.near < 14) { mad(m, 5); } else run(m); } settle(m, dt); return; }
+    if (want > 0 && m.w && !m.q.length && (st === 'go' || st === 'flee' || st === 'window')) { tx = m.tx; tz = m.tz; }
+    go(m, tx, tz, want, dt);
+    if (m.w && !m.q.length && (st === 'go' || st === 'flee' || st === 'window')) { R().at(m.w.e, M.clamp(m.s, 0, m.w.e.L), 0, _p); m.s += (Math.sin(m.yaw) * Math.sin(_p.yaw) + Math.cos(m.yaw) * Math.cos(_p.yaw)) * m.speed * dt; if ((m.at0 = (m.at0 || 0) - dt) < 0) { m.at0 = m.near < 40 ? 0.2 : 0.4; aim(m); } }
+  }
+  function ringAt(n, e, a) { var Q = ring(n); for (var i = 0; i < Q.length; i++) if (Q[i].e === e && Q[i].a === a) return Q[i].at; return 2; }
+  function turn(m, yaw, dt, k) { m.yaw = M.dampAngle(m.yaw, yaw, k || 6, dt); }
+  function wall(x, z, y) { return !!(RP.W && RP.W.blocked && RP.W.blocked(x, y + 0.25, z, 0.26, 1.3)); }
+  // a step towards (tx, tz): round others, and for those near you round what stands in the way
+  function go(m, tx, tz, want, dt) {
+    var p = m.pos, dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); m.speed = M.approach(m.speed, want, want > m.speed ? 4 : 6, dt); if (m.speed < 0.02) { m.speed = 0; settle(m, dt); return; }
+    if (d > 0.05) turn(m, Math.atan2(dx / d + m.px, dz / d + m.pz), dt, m.speed > 3 ? 9 : 6);
+    var s = m.speed * dt, x = p.x + Math.sin(m.yaw) * s, z = p.z + Math.cos(m.yaw) * s; x += m.px * dt * 0.7; z += m.pz * dt * 0.7;
+    if (m.actor && wall(x, z, m.y)) {
+      if (!wall(p.x, p.z, m.y)) { m.stuck += dt; var c = Math.cos(m.yaw), sn = Math.sin(m.yaw), g = m.go || (m.go = Math.random() < 0.5 ? 1 : -1), nx = p.x + c * g * s, nz = p.z - sn * g * s; if (!wall(nx, nz, m.y)) { x = nx; z = nz; } else { x = p.x; z = p.z; m.go = -g; } if (m.stuck > 1.5) { m.f = Math.random(); if (m.stuck > 4) { m.stuck = 0; m.dir = -m.dir; if (m.w && !m.q.length) aim(m); } } }
+    } else if (m.stuck > 0) m.stuck = Math.max(0, m.stuck - dt * 0.7);
+    m.moved += Math.hypot(x - p.x, z - p.z); p.x = x; p.z = z; settle(m, dt);
+  }
+  function settle(m, dt) { if (m.near < 60 || (m.id + tick) % 6 === 0) m.fl = floor(m.pos.x, m.pos.z); m.y = M.damp(m.y, m.fl == null ? 0.15 : m.fl, 14, dt); m.pos.y = m.y; }
+  function part(m) { if (m.lead) { m.lead.mate = null; m.lead = null; } if (m.mate) { m.mate.lead = null; m.mate = null; } if (m.state === 'mate' || m.state === 'cross') { m.state = 'go'; m.q.length = 0; join(m); } }
+
+  // now and then: something to do, somebody to look out for
+  function think(m) {
+    if (m.keep && !m.wild) return; var st = m.state; var P = G.player;
+    if (P && m.near < 16 && P.alive !== false && RP.Cam && RP.Cam.aimRay && P.aiming && !P.vehicle && !alarmed(m)) { var D = RP.Weapons && RP.Weapons.DEFS[P.cur]; if (D && !D.melee) { var ray = RP.Cam.aimRay(), dx = m.pos.x - ray.o.x, dy = m.pos.y + 1.2 - ray.o.y, dz = m.pos.z - ray.o.z, l = Math.hypot(dx, dy, dz) || 1; if ((dx * ray.dir.x + dy * ray.dir.y + dz * ray.dir.z) / l > 0.965) { RP.emit('crime', { kind: 'brandish', pos: m.pos, by: P, victim: m, loud: 6 }); fright(m, P.pos, 3, 'gun'); return; } } }
+    if (st !== 'go' || m.q.length || m.lead || !m.w) return; m.next -= 0.25; if (m.next > 0) return; m.next = rnd(18, 70); var r = Math.random(), day = X.shops;
+    if (m.mate) return; if (r < 0.3 * day && range(m.w, m.s)[2] > 2) { m.state = 'window'; m.t = -rnd(1, 2); m.until = rnd(4, 13); m.pose = 'idle'; } else if (r < 0.45) X.act(m, 'text', rnd(5, 15)); else if (r < 0.52 && RP.Traffic && RP.Traffic.hail && m.w.e.w > 9) hail(m);
+  }
+  // out to the curb, a cab pulls over, in and away
+  function hail(m) {
+    at(m.w, m.s, 0, _p); R().at(m.w.e, m.s, m.w.sd * (m.w.half + 0.45), _p); X.go(m, _p.x, _p.z, 1.6, function () {
+      m.pose = 'talk'; m.t = 0; m.until = 40; R().at(m.w ? m.w.e : R().near(m.pos.x, m.pos.z, 20)[0].e, m.s, 0, _p); m.face = { x: _p.x, z: _p.z }; m.cabT = 0; m.waits = 1;
+    });
+  }
+  function cabs(m, dt) {
+    var v = m.cab; if (!v) { if ((m.cabT -= dt) > 0) return; m.cabT = 2; m.cab = RP.Traffic.hail(m.pos) || null; return; }
+    var c = v.traffic; if (!c || !c.task) { m.cab = null; return; } if (c.sp < 0.2 && Math.hypot(v.pos.x - m.pos.x, v.pos.z - m.pos.z) < 14) { m.waits = 0; m.keepT = 1; var s = Math.sin(v.yaw), k = Math.cos(v.yaw), q = v.ty.wid / 2 + 0.45, ax = v.pos.x - k * q - s * 0.8, az = v.pos.z + s * q - k * 0.8, bx = v.pos.x + k * q - s * 0.8, bz = v.pos.z - s * q - k * 0.8, near = Math.hypot(ax - m.pos.x, az - m.pos.z) < Math.hypot(bx - m.pos.x, bz - m.pos.z); X.go(m, near ? ax : bx, near ? az : bz, 1.7, function (_, ok) { if (ok && m.cab === v && v.traffic) { if (RP.Audio && RP.Audio.mech && m.near < 25) RP.Audio.mech('close', m.pos); if (c.task) c.task.t = 1.2; X.remove(m); } else calm(m); }); }
+  }
+
+  // ------------------------------------------------------------------ reactions
+  function calm(m) { m.fear = 0; m.from = null; m.pose = 'idle'; m.face = null; m.at = null; m.state = 'go'; m.t = 0; m.q.length = 0; if (m.keep) { m.state = 'act'; m.until = 1e9; return; } join(m); }
+  function fright(m, from, k, kind) {
+    if (m.state === 'down' || m.state === 'getup' || m.state === 'dive' || m.brave) return; if (k <= m.fear && m.state !== 'go') return; if (m.call && k >= 2 && m.from && from && Math.hypot(from.x - m.pos.x, from.z - m.pos.z) < 12) hangUp(m, false);
+    m.fear = Math.max(m.fear, k); m.why = kind; m.from = { x: from.x, y: from.y || 0, z: from.z, pos: null }; if (m.react <= 0) m.react = rnd(A.react[0], A.react[1]) * (0.7 + 0.6 * m.bold);
+  }
+  function decide(m) {
+    var f = m.from; if (!f) return; if (m.lead || m.mate) part(m); if (m.waits) { m.waits = 0; m.cab = null; } var d = Math.hypot(f.x - m.pos.x, f.z - m.pos.z), k = m.fear, r = Math.random(); if (m.call) return;
+    if (m.why === 'gun') { r < 0.55 ? cower(m) : run(m); if (Math.random() < 0.6) X.say(m, one(PLEA)); return; }
+    if (k >= 3) { if (d > 26 && m.bold > 0.72) film(m); else if (d < 9 ? r < 0.35 : r < 0.18) cower(m); else run(m); if (d < 10) scream(m); }
+    else if (k >= 2) { if (d > 7 && r < 0.5) film(m); else run(m); } else { m.state = 'film'; m.pose = m.bold > 0.55 ? 'text' : 'idle'; m.t = 0; m.until = rnd(3, 8); }
+  }
+  function run(m) { m.state = 'flee'; m.t = 0; m.until = rnd(7, 14); m.pose = 'idle'; m.q.length = 0; m.face = null; var y = m.from ? Math.atan2(m.pos.x - m.from.x, m.pos.z - m.from.z) : m.yaw; if (!join(m, y)) { m.gx = m.pos.x + Math.sin(y) * 20; m.gz = m.pos.z + Math.cos(y) * 20; } }
+  function cower(m) { m.state = 'cower'; m.pose = 'cower'; m.t = 0; m.until = rnd(5, 11); m.speed = Math.min(m.speed, 1); }
+  function film(m) { m.state = 'film'; m.pose = 'text'; m.t = 0; m.until = rnd(9, 22); }
+  function mad(m, secs, at) { m.state = 'angry'; m.at = at || G.player; m.t = 0; m.until = secs || 7; m.fear = 0; X.say(m, one(CROSS)); }
+  function dive(m, v) { var s = Math.sin(v.yaw), c = Math.cos(v.yaw), d = (m.pos.x - v.pos.x) * c - (m.pos.z - v.pos.z) * s, k = d >= 0 ? 1 : -1; if (m.lead || m.mate) part(m); m.vx = c * k * 6.6; m.vz = -s * k * 6.6; m.state = 'dive'; m.t = 0; m.fear = 2; m.from = { x: v.pos.x, y: 0, z: v.pos.z }; m.yaw = Math.atan2(m.vx, m.vz); if (m.actor) m.actor.move('roll'); if (Math.random() < 0.5) scream(m); RP.emit('crime', { kind: 'nearmiss', pos: m.pos, by: v.driver, victim: m, loud: 14, vehicle: v }); }
+  function scream(m) { if (RP.Audio && RP.Audio.scream && m.near < 60) RP.Audio.scream(m.pos, m.fem); }
+  function hurt(m, amt, info) {
+    info = info || {}; if (m.state === 'down') { if (m.actor && m.actor.rag && info.dir) RP.Rag.push(m.actor, info.dir.clone().multiplyScalar(info.force || 1), info.point); return; } var by = info.from || null, d = info.dir, k = d ? Math.hypot(d.x, d.z) || 1 : 1; m.hits += info.melee ? 1 : 3;
+    if (by === G.player) RP.emit('crime', { kind: info.bullet || info.explosion ? 'shot' : 'assault', pos: m.pos, by: by, victim: m, loud: info.bullet ? 60 : 9 });
+    if (info.bullet || info.explosion || info.vehicle || (info.force || 0) >= 2.5 || m.hits >= 3) { var f = Math.min(6, 1.6 + (info.force || 1)); knock(m, d ? d.x / k * f : 0, d ? d.z / k * f : 0, info.bullet ? 5 : 2); }
+    else { if (m.actor && d) m.actor.flinch(-d.x, -d.z, 1); m.from = { x: by ? by.pos.x : m.pos.x, y: 0, z: by ? by.pos.z : m.pos.z }; m.fear = 3; if (m.bold > 0.9 && m.hits < 2) mad(m, 6, by); else { m.react = 0.12; m.why = 'fight'; } }
+  }
+  // off their feet: the ragdoll, then up again
+  function knock(m, vx, vz, lie) {
+    if (m.state === 'down') return; if (m.call) hangUp(m, false); if (m.lead || m.mate) part(m); m.hits = 0; m.fear = 3; m.from = { x: m.pos.x - vx, y: 0, z: m.pos.z - vz }; m.t = 0; m.lie = lie || 1.2; m.q.length = 0; if (!m.actor && RP.Chars && RP.Rag) dress(m, true);
+    if (m.actor && RP.Rag) { m.state = 'down'; m.down = true; var T = THREE, sp = Math.hypot(vx, vz), q = Math.min(1, 7 / Math.max(sp, 0.1)); m.actor._vel = new T.Vector3(Math.sin(m.yaw) * m.speed, 0, Math.cos(m.yaw) * m.speed); RP.Rag.start(m.actor, new T.Vector3(vx * q, 1.4 + Math.min(2.2, sp * 0.2), vz * q), m.actor.chest(new T.Vector3())); m.speed = 0; if (RP.Audio && RP.Audio.thud) RP.Audio.thud(m.pos, 1); scream(m); }
+    else { m.state = 'dive'; m.vx = vx; m.vz = vz; }
+  }
+  function down(m) {
+    var a = m.actor, g = a && a.rag; if (!g) { m.down = false; m.state = 'getup'; m.t = 0; return; } m.pos.x = g.p.pelvis.x; m.pos.z = g.p.pelvis.z; m.pos.y = m.y = RP.W.ground(g.p.pelvis.x, g.p.pelvis.z, g.p.pelvis.y).y; if (m.t < m.lie || !RP.Rag.settled(a)) return;
+    var r = RP.Rag.release(a); m.pos.set(r.x, RP.W.ground(r.x, r.z, m.pos.y + 1).y, r.z); m.y = m.pos.y; m.yaw = r.yaw; a.root.position.copy(m.pos); a.root.rotation.y = m.yaw; a.move('getUp'); m.state = 'getup'; m.t = 0; m.down = false; m.speed = 0; m.bumped = false;
+  }
+  function up(m) { m.pose = 'idle'; if (Math.random() < 0.45 && m.near < 18 && !(G.player && G.player.aiming)) { mad(m, 6); } else { m.fear = 3; run(m); if (Math.random() < 0.5) X.say(m, one(HURT)); } }
+
+  // calling it in: they stand (well away) with the phone at their ear, and whoever scares them off or knocks them down stops it
+  X.call = function (m, secs, done) { if (m.call || m.state === 'down') return false; if (m.lead || m.mate) part(m); m.call = done || function () {}; m.callAt = secs; m.fear = Math.min(m.fear, 1); m.react = 0; m.state = 'act'; m.pose = 'phone'; m.t = 0; m.until = secs; m.face = m.from ? { x: m.from.x, z: m.from.z } : null; return true; };
+  function hangUp(m, ok) { var f = m.call; m.call = null; if (m.pose === 'phone') m.pose = 'idle'; if (f) f(ok, m); }
+
+  // ------------------------------------------------------------------ what they say (Spanish: js/es/life.js)
+  var CROSS = ['Hey! I’m walking here!', 'Watch where you’re going!', 'What is wrong with you?', 'You blind or something?', 'Unbelievable. Un-be-lievable.', 'You got a problem, pal?', 'I should call somebody on you!', 'My coffee! That was my coffee!'],
+    PLEA = ['Take it easy, take it easy!', 'Please! I don’t want any trouble!', 'Okay! Okay! I’m not moving!', 'Whoa, whoa, whoa!'], HURT = ['Somebody help me!', 'I’m calling the patrol!', 'This city, I swear…', 'Get away from me!'], BUMP = ['Excuse you!', 'Hey, watch it!', 'Rude.', 'Pardon me, I guess.'], sayT = 0;
+  X.LINES = { cross: CROSS, plea: PLEA, hurt: HURT, bump: BUMP };
+  function one(l) { return l[Math.floor(Math.random() * l.length)]; }
+  X.say = function (m, s, force) { if (!force && (G.time < sayT || m.near > 11)) return false; sayT = G.time + 5; if (RP.Audio && RP.Audio.bark) RP.Audio.bark(m.pos, true); RP.emit('sub', RP.t ? RP.t(s) : s, 2.2); return true; };
+
+  // ------------------------------------------------------------------ full actors for those near you
+  var pool = [], lent = 0; X.lent = function () { return lent; };
+  function dress(m, now) {
+    if (m.actor) return true; var C = RP.Crowd, body = C && C.body ? C.body(m.look) : null, a = null, i; for (i = 0; i < pool.length; i++) if (pool[i]._k === body + m.tint) { a = pool.splice(i, 1)[0]; break; }
+    if (!a) { if (!now && madeT > G.time) return false; madeT = G.time + 0.06; a = RP.Chars.spawn('guest', { body: body || undefined, tint: TINT[m.tint] }); a._k = body + m.tint; RP.R.scene.add(a.root); if (a.root.children.length) a.root.scale.setScalar(m.scale); }
+    a.resetAnim(); a._idleAsk = undefined; a.root.scale.setScalar(m.scale); a.root.visible = true; a.phase = m.ph % 1; a._fresh = 3; a.root.position.copy(m.pos); a.root.rotation.y = m.yaw; m.actor = a; lent++; G.ents.push(m); m.ppos = null; return true;
+  }
+  var madeT = 0;
+  function undress(m) { var a = m.actor; if (!a) return; if (a.rag && RP.Rag) { RP.Rag.release(a); a.resetAnim(); } m.actor = null; lent--; var i = G.ents.indexOf(m); if (i >= 0) G.ents.splice(i, 1); a.root.visible = false; m.ph = a.phase || m.ph; pool.push(a); if (pool.length > 16) pool.shift().dispose(); }
+  var near0 = [], swapT = 0;
+  function dressing() {
+    var n = Math.min(A.actors[qn()] || 13, RP.touch ? 7 : 99), r = A.actorR[qn()] || 24, i, m; near0.length = 0; for (i = 0; i < L.length; i++) { m = L[i]; m.rankD = m.near * (m.seen ? 1 : 1.6) * (m.actor ? 0.82 : 1) - (m.state === 'down' || m.state === 'getup' || m.keep ? 1e3 : 0); near0.push(m); } near0.sort(byD);
+    for (i = 0; i < near0.length; i++) { m = near0[i]; if (m.actor && (i >= n || m.near > r * 1.2) && m.state !== 'down' && m.state !== 'getup') undress(m); } for (i = 0; i < Math.min(n, near0.length); i++) { m = near0[i]; if (!m.actor && m.near < r && !dress(m, false)) break; }
+  }
+  function byD(a, b) { return a.rankD - b.rankD; }
+  function pose(m) { var p = m.pose; if (p === 'idle' || m.speed > 0.4) return null; if (!m.fem) return p; return p === 'text' || p === 'phone' ? 'textF' : p === 'talk' ? 'talkF' : p === 'listen' ? 'waitF' : p; }
+  X.frame = function (dt) {
+    var C = RP.Crowd, al = G.alpha == null ? 1 : G.alpha, i, m, cam = RP.R.camera.position; if (!TC && window.THREE) TC = TINT.map(function (h) { return new THREE.Color(h); }); if (C && C.begin) C.begin();
+    for (i = 0; i < L.length; i++) {
+      m = L[i]; var a = m.actor, p = m.rpos && a ? m.rpos : m.pos;
+      if (a) { if (!a.rag) { a.root.position.copy(p); a.root.rotation.y = m.ryaw != null ? m.ryaw : m.yaw; a.setIdle(pose(m)); a.drive({ speed: m.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: m.speed > 3.6 ? 1 : 0, turnRate: 0 }); } var h = Math.abs(cam.x - p.x) + Math.abs(cam.z - p.z); a.root.visible = h > 1.0 || Math.abs(cam.y - p.y - 1.5) > 1; if (m.seen || h < 40 || a.rag) a.update(dt); continue; }
+      if (!C || !C.draw) continue; var clip = m.speed > 2.9 ? 'run' : m.speed > 0.2 ? 'walk' : m.pose; m.ph += dt * (m.speed > 0.2 ? m.speed / C.stride(m.look, clip) : 1 / C.stride(m.look, clip)); if (!m.seen && m.near > 34) continue; C.draw(m.look, TC[m.tint], m.pos.x, m.y, m.pos.z, m.yaw, clip, m.ph, m.scale);
+    }
+    if (C && C.end) C.end();
+  };
+
+  // ------------------------------------------------------------------ coming and going
+  // how many of them there are, through the day and by district (3 in the morning a tenth); how many of them stand about; shops to look into
+  var DAY = [0.26, 0.17, 0.11, 0.08, 0.09, 0.17, 0.36, 0.7, 1.05, 0.95, 0.85, 0.92, 1.12, 1.12, 0.98, 0.95, 1.02, 1.2, 1.18, 1.02, 0.9, 0.76, 0.6, 0.42], AREA = { midtown: 1.12, uptown: 0.6, village: 0.72, finance: 0.8, china: 1.0, brooklyn: 0.52 }, NIGHT = { midtown: 1.25, village: 1.5, finance: 0.3, uptown: 0.7, china: 0.8, brooklyn: 0.9 };
+  function hour() { return RP.Clock && RP.Clock.h != null ? RP.Clock.h : 13; }
+  function district() { var f = G.focus; return RP.Traffic && RP.Traffic.district ? RP.Traffic.district(f.x, f.z) : 'village'; }
+  X.want = function () { var h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), k = district(), n = A.many[qn()] || 84; if (RP.touch) n = Math.min(n, 26); if (h > 20 || h < 5) d *= NIGHT[k] || 1; if (k === 'finance' && RP.Clock && (RP.Clock.day % 7 === 6 || RP.Clock.day % 7 === 0)) d *= 0.4; if (RP.Weather && RP.Weather.wet > 0.4) d *= 0.65; return Math.round(n * d * (AREA[k] || 0.7) * X.density); };
+  var walks = [], sum = 0, wx = 1e9, wz = 1e9, todo = null, nx = [], ns = 0, wT = 0, comeT = 0, tick = 0, goI = 0; X.shops = 1;
+  function round() { wx = G.focus.x; wz = G.focus.z; todo = R().near(wx, wz, (A.far[qn()] || 90) + 5); nx = []; ns = 0; }
+  function more(n) { while (todo && n-- > 0) { var h = todo.pop(); if (!h) { walks = nx; sum = ns; todo = null; return; } for (var sd = -1; sd < 2; sd += 2) { var w = side(h.e, sd); if (!good(w) || h.e.L < 14) continue; var q = h.e.L * (h.e.w > 14 ? 1.7 : 1) * Math.min(1.6, range(w, h.e.L / 2)[2] / 3) * (h.d < 45 ? 1.8 : 1); ns += q; nx.push({ w: w, q: q }); } } }
+  var _c = { x: 0, y: 0, z: 0, yaw: 0 };
+  function come(fill) {
+    if (!walks.length) return null; var t = Math.random() * sum, i = 0; while (i < walks.length - 1 && (t -= walks[i].q) > 0) i++; var w = walks[i].w, s = rnd(3, w.e.L - 3), f = Math.random(), F = G.focus, far = A.far[qn()] || 90; at(w, s, f, _c); if (range(w, s)[2] < 1 || !WALK[kindAt(_c.x, _c.z)]) return null; var d = Math.hypot(_c.x - F.x, _c.z - F.z); if (d > far || d < 5) return null;
+    if (!fill) { var see = RP.Traffic && RP.Traffic.sees ? RP.Traffic.sees(_c.x, 1.4, _c.z) : d < 60; if (see ? d < far * 0.72 : d < 20) return null; } for (i = 0; i < L.length; i++) if (Math.abs(L[i].pos.x - _c.x) + Math.abs(L[i].pos.z - _c.z) < 1.6) return null;
+    var m = make(_c.x, _c.z, _c.yaw), q = _c.yaw; m.w = w; m.s = s; m.f = f; m.dir = Math.random() < 0.5 ? 1 : -1; m.yaw = q + (m.dir > 0 ? 0 : PI); m.speed = m.top; m.near = d; m.y = m.pos.y; L.push(m); X.came++; aim(m); var r = Math.random();
+    if (r < 0.2) { var n = make(_c.x, _c.z, m.yaw); n.f = f; n.w = w; n.s = s; n.side = Math.random() < 0.5 ? 0.72 : -0.72; n.pos.x -= Math.cos(m.yaw) * n.side; n.pos.z += Math.sin(m.yaw) * n.side; n.near = d; if (WALK[kindAt(n.pos.x, n.pos.z)]) { if (Math.random() < 0.45) { m.state = n.state = 'act'; m.pose = 'talk'; n.pose = m.pose === 'talk' && Math.random() < 0.5 ? 'listen' : 'talk'; m.speed = n.speed = 0; m.until = n.until = rnd(15, 70); m.face = n.pos; n.face = m.pos; m.yaw = Math.atan2(n.pos.x - m.pos.x, n.pos.z - m.pos.z); n.yaw = m.yaw + PI; } else { n.lead = m; m.mate = n; n.top = m.top = Math.min(m.top, 1.35); n.speed = m.speed; n.state = 'mate'; } L.push(n); X.came++; } }
+    else if (r < 0.32) { m.state = 'act'; m.pose = r < 0.27 ? 'text' : r < 0.29 ? 'phone' : 'idle'; m.until = rnd(8, 60); m.speed = 0; m.f = Math.random() < 0.7 ? 1 : 0; at(w, s, m.f, _c); m.pos.x = _c.x; m.pos.z = _c.z; m.yaw = _c.yaw + w.sd * PI / 2 * (m.f ? 1 : -1) + rnd(-0.6, 0.6); if (m.f) m.yaw = _c.yaw + w.sd * PI / 2 + rnd(-0.7, 0.7); }
+    return m;
+  }
+  function drop(i) { var m = L[i]; m.gone = true; if (m.call) hangUp(m, false); if (m.lead) { m.lead.mate = null; m.lead = null; } if (m.mate) { var n = m.mate; n.lead = null; m.mate = null; n.state = 'go'; n.q.length = 0; n.w = m.w; n.dir = m.dir; n.s = m.s; aim(n); } undress(m); L[i] = L[L.length - 1]; L.pop(); X.went++; if (X.onRemove) X.onRemove(m); }
+  X.remove = function (m) { var i = L.indexOf(m); if (i >= 0) drop(i); };
+  X.release = function (m) { m.keep = false; m.brave = false; calm(m); };
+  X.n = function () { return L.length; };
+  X.add = function (p, o) {
+    o = o || {}; var m = make(p.x, p.z, p.yaw); if (p.y != null) { m.y = m.pos.y = p.y; } m.keep = !!o.keep; m.robbed = !!o.robbed; if (o.look != null) m.look = o.look; if (o.tint != null) m.tint = o.tint; if (o.fem != null && RP.Crowd && RP.Crowd.fem) for (var k = 0; k < 30 && RP.Crowd.fem(m.look) !== o.fem; k++) look(m); m.near = Math.hypot(p.x - G.focus.x, p.z - G.focus.z); m.seen = true; var a = o.at && o.at.pos || o.at; m.from = a ? { x: a.x, y: 0, z: a.z } : null; L.push(m); X.came++;
+    if (m.near < 40) dress(m, true); if (o.mood === 'run') { m.fear = 3; run(m); if (o.robbed) X.say(m, one(HURT)); } else if (o.mood === 'angry') mad(m, 9); else if (o.mood === 'cower') { m.fear = 3; cower(m); } else if (o.mood === 'film') film(m); else if (o.mood === 'stand' || o.keep) { m.state = 'act'; m.until = 1e9; m.pose = o.pose || 'idle'; } else join(m); return m;
+  };
+  X.near = function (x, z, r, fn) { for (var i = L.length - 1; i >= 0; i--) { var m = L[i]; if (!m) continue; var d = Math.hypot(m.pos.x - x, m.pos.z - z); if (d < r) fn(m, d); } };
+  X.scare = function (x, z, r, k, kind) { var f = { x: x, y: 0, z: z }; X.near(x, z, r, function (m, d) { if (!m.keep || m.wild) fright(m, f, d > r * 0.6 ? Math.max(1, k - 1) : k, kind); }); };
+  X.act = function (m, p, secs, face) { m.state = 'act'; m.pose = p || 'idle'; m.t = 0; m.until = secs || 5; m.face = face || null; };
+  X.go = function (m, x, z, sp, then) { m.state = 'to'; m.pose = 'idle'; m.gx = x; m.gz = z; m.gs = sp || m.top; m.then = then || null; m.t = 0; m.face = null; };
+  X.angry = function (m, secs, at) { mad(m, secs, at); }; X.flee = run; X.down = knock; X.join = join; X.side = side; X.at = at; X.good = good;
+
+  function going(m) {
+    var F = G.focus, far = A.far[qn()] || 90, d = Math.hypot(m.pos.x - F.x, m.pos.z - F.z); m.near = d; m.seen = !RP.Traffic || !RP.Traffic.sees || RP.Traffic.sees(m.pos.x, m.y + 1.3, m.pos.z); if (m.keep) return false; m.off = m.seen ? 0 : m.off + L.length / 60 / 3; if (m.waits || m.call) return false; return d > far * 1.18 || m.off > 4 && d > 55 || m.off > 7 && d > 30 && L.length > X.want() + 2;
+  }
+  // everybody keeps out of everybody's way: a push to the side, to the right when they come straight at each other
+  function crowd() {
+    var P = G.player, n = L.length, i, j; for (i = 0; i < n; i++) { L[i].px = 0; L[i].pz = 0; } for (i = 0; i < n; i++) { var a = L[i]; if (a.near > 60 && (i + tick) % 3) continue; for (j = i + 1; j < n; j++) { var b = L[j], dx = b.pos.x - a.pos.x; if (dx > 1.6 || dx < -1.6) continue; var dz = b.pos.z - a.pos.z; if (dz > 1.6 || dz < -1.6) continue; var d2 = dx * dx + dz * dz; if (d2 > 2.2 || a.lead === b || b.lead === a) continue; var d = Math.sqrt(d2) || 0.1, k = Math.max(0, 1.45 - d) * 0.8; if (a.speed > 0.1) shove(a, -dx / d, -dz / d, k); if (b.speed > 0.1) shove(b, dx / d, dz / d, k); } }
+    if (P && P.pos && !P.vehicle) X.near(P.pos.x, P.pos.z, 1.7, function (m, d) { var dx = (m.pos.x - P.pos.x) / (d || 1), dz = (m.pos.z - P.pos.z) / (d || 1); if (m.speed > 0.1) shove(m, dx, dz, (1.7 - d) * 1.1); if (d < 0.75 && m.state !== 'down' && !m.keep && (P.speed || 0) > 4.4 && !(m.bumpT > G.time)) { m.bumpT = G.time + 4; if (m.actor) m.actor.move('stumble'); X.say(m, one(BUMP)); if (!alarmed(m)) { m.from = { x: P.pos.x, y: 0, z: P.pos.z }; X.act(m, 'idle', 1.6, P.pos); } } });
+  }
+  function shove(m, x, z, k) { var s = Math.sin(m.yaw), c = Math.cos(m.yaw), f = x * s + z * c, r = -x * c + z * s; if (f < -0.2 && Math.abs(r) < 0.5) r = r < 0 ? -0.8 : 0.8; r *= k; m.px += -c * r + s * Math.min(0, f) * k * 0.25; m.pz += s * r + c * Math.min(0, f) * k * 0.25; }
+  // cars that come at people: they jump, if they see it in time
+  function cars(dt) {
+    var V = RP.Vehicles && RP.Vehicles.list, i, j; if (!V) return; if ((fastT -= dt) < 0) { fastT = 0.15; fast.length = 0; for (i = 0; i < V.length; i++) { var v = V[i], sp = Math.abs(v.v || 0); if (v.ty.water || v.ty.air || sp < 4.5 || v.traffic && v.traffic.st === 0 && v.traffic.fear <= 0) continue; fast.push(v); } }
+    for (i = 0; i < fast.length; i++) { v = fast[i]; var s = Math.sin(v.yaw), c = Math.cos(v.yaw), vx = v.vx != null ? v.vx : s * v.v, vz = v.vz != null ? v.vz : c * v.v, q = Math.hypot(vx, vz); if (q < 4) continue; for (j = 0; j < L.length; j++) { var m = L[j], dx = m.pos.x - v.pos.x, dz = m.pos.z - v.pos.z; if (dx > 26 || dx < -26 || dz > 26 || dz < -26 || m.state === 'down' || m.state === 'dive' || m.state === 'getup') continue; var f = (dx * vx + dz * vz) / q - v.ty.len / 2, l = Math.abs(dx * vz - dz * vx) / q; if (f < -1 || f > q * 1.25 || l > v.ty.wid / 2 + 1.0) continue; m.warn = (m.warn || 0) + dt; m.warnT = G.time; if (m.warn > 0.12 + 0.3 * (1 - m.bold) || f / q < 0.35 && m.warn > 0.1) { m.warn = 0; dive(m, v); } } }
+  }
+  X.start = function () { pool.forEach(function (a) { a.dispose(); }); pool.length = 0; lent = 0; round(); more(1e9); var n = X.want(), i; for (i = 0; i < 1500 && L.length < n; i++) come(true); for (i = 0; i < L.length; i++) going(L[i]); if (RP.Chars && RP.R && RP.R.scene) { madeT = 0; for (i = 0; i < 20; i++) { madeT = 0; dressing(); } } };
+  X.clear = function () { while (L.length) drop(L.length - 1); pool.forEach(function (a) { a.dispose(); }); pool.length = 0; lent = 0; X.road.length = 0; X.density = 1; walks = []; todo = null; wx = 1e9; sides.clear(); fast.length = 0; if (RP.Crowd && RP.Crowd.begin && RP.Crowd.ready) { RP.Crowd.begin(); RP.Crowd.end(); } };
+  X.step = function (dt) {
+    tick++; var i; X.shops = hour() > 9 && hour() < 21 ? 1 : 0.25; if (tick % 4 === 0) crowd(); cars(dt); X.road.length = 0;
+    for (i = L.length - 1; i >= 0; i--) { var m = L[i]; if (!m) continue; if (m.warn && G.time - m.warnT > 0.5) m.warn = 0; if (m.px == null) { m.px = 0; m.pz = 0; } stepOne(m, dt); if (m.waits) cabs(m, dt); if (!m.gone && (m.state === 'cross' || m.y < 0.08) && m.state !== 'act') X.road.push(m); }
+    for (i = 0; i < 3 && L.length; i++) { goI = (goI + 1) % L.length; if (going(L[goI])) drop(goI); }
+    if ((swapT -= dt) < 0 && RP.Chars && RP.R && RP.R.scene) { swapT = 0.15; dressing(); } if ((wT -= dt) < 0 && Math.hypot(G.focus.x - wx, G.focus.z - wz) > 14) { wT = 0.6; round(); } if (todo) more(4);
+    if ((comeT -= dt) < 0) { comeT = 0.05; if (L.length < X.want()) for (i = 0; i < 5; i++) if (come(false)) break; }
+    var N = RP.Combat && RP.Combat.noises; if (N && tick % 6 === 0) for (i = 0; i < N.length; i++) { var n = N[i]; if (n.ped || n.kind !== 'shot' && n.kind !== 'explosion') continue; n.ped = true; X.scare(n.p.x, n.p.z, Math.min(70, n.r * 0.75), 3, 'shot'); }
+  };
+  RP.sys.add('crowd', { order: 41, start: X.start, clear: X.clear, step: X.step, frame: function (dt, sdt, on) { X.frame(on === false ? 0 : sdt == null ? dt : sdt); } });
+  RP.on('crash', function (o) { if (o && o.pos && (o.dv || 0) > 5) X.scare(o.pos.x, o.pos.z, 26, 1, 'crash'); });
+  RP.on('crime', function (o) { if (!o || !o.pos) return; if (o.kind === 'assault' || o.kind === 'hitrun') X.scare(o.pos.x, o.pos.z, 20, 2, 'fight'); else if (o.kind === 'carjack') X.scare(o.pos.x, o.pos.z, 14, 1, 'fight'); });
+})();
