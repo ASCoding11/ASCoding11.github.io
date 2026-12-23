@@ -9,7 +9,7 @@
  *   contrast   the hiding game's fairness: how far each outfit's colours are (CIE Lab, delta E) from the arena's own
  *              bushes, grass, bark, rock and water as the game draws them, by day and by night, against the free looks
  *   page       nobody else sees a trace; captains' Locker at three sizes and in Spanish
- *   buy        once on sale: a player who is no captain tries on, says not now, buys
+ *   buy        once on sale: a player who is no captain tries on, sees the odds, opens the shop, wears what they won
  *   play       earned looks unlock exactly when they say; the winner's move stops when they move
  *   wire       the look's line with what is worn at its end: there and back, an old one, junk, and read by a page from before
  *   room       two players and an onlooker in one room (?net=local); a database that turns the line down
@@ -31,6 +31,7 @@ async function context(o) {
   c.asked = [];
   c.on('request', r => c.asked.push(r.url()));
   await c.route(u => u.origin !== new URL(BASE).origin, r => r.abort());
+  if (o.live) await c.addInitScript(() => { window.__gameshopOpen = true; });   // as if payments were open (../../gameshop.js)
   // (a stand-in for a database that turns lines down: only in this test's copy of net.js. refuse: a test of the node)
   if (o.refuse) await c.route('**/hemlock/js/net.js', r => {
     const was = fs.readFileSync(DIR + 'js/net.js', 'utf8'), a = '    async join(room, node, cb) {\n      this.cb = cb;';
@@ -303,15 +304,16 @@ PART.buy = async () => {
   // once on sale: a player who is not a captain
   let c, p;
   c = await context({ live: true }); p = await open(c, '&cosmetics=1'); await p.waitForFunction('window.BackRoomWallet && document.getElementById("btnLocker")', null, { timeout: 20000 });
-  await p.evaluate(() => { while (BackRoomWallet.balance() < 6000) if (BackRoomWallet.earn(200, 'test') === false) throw new Error('the wallet would not take the test money'); });
-  await p.click('#btnLocker'); const bal = () => p.evaluate(() => BackRoomWallet.balance()), had = await bal();
-  await p.click('.lk-t[data-no="9"]'); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => HK.Locker.wire()) === '', 'trying on does not wear'); ok(/Trying on/.test(await p.innerText('.lk-tag')), 'it says so'); await shot(p, 'buy-1');
-  await p.click('#lockerBuy'); ok(await p.isVisible('#lockerYes') && await bal() === had, 'the price asks first'); await shot(p, 'buy-2');
-  await p.click('#lockerNo'); ok(await bal() === had && await p.evaluate(() => HK.Locker.wire()) === '', '"Not now" costs nothing');
-  await p.click('#lockerBuy'); await p.waitForFunction('!document.getElementById("lockerYes").disabled'); await p.click('#lockerYes'); await p.waitForFunction('HK.Locker.wire() === "o9"', null, { timeout: 8000 }).catch(() => {});
-  ok(await p.evaluate(() => HK.Locker.wire()) === 'o9' && await bal() < had, 'buying takes the price and wears it');
-  await p.click('.lk-t[data-no="63"]'); await p.waitForTimeout(200); ok(await p.evaluate(() => HK.Locker.wire()) === 'o9' && /To earn it: Win 25/.test(await p.innerText('.lk-info')) && !(await p.locator('#lockerBuy').count()), 'an earned look can’t be bought, and says how');
+  const wire = () => p.evaluate(() => HK.Locker.wire());
+  await p.click('#btnLocker'); await p.click('.lk-t[data-no="9"]'); await p.waitForTimeout(300);
+  ok(await wire() === '', 'trying on does not wear'); ok(/Trying on/.test(await p.innerText('.lk-tag')), 'it says so'); await shot(p, 'buy-1');
+  const say = (await p.innerText('.lk-info')).replace(/\s+/g, ' '); ok(/\d% chance in .+ emeralds? .*to open/.test(say), 'it says the chance, the drop and what a drop costs', say);
+  await p.click('#lockerShop'); await p.waitForSelector('#gameShop iframe'); ok(await p.evaluate(() => { const s = document.querySelector('#gameShop iframe').src; GameShop.close(); return /shop\/\?in=hemlock/.test(s); }) && await wire() === '', 'the button opens this game’s shop, and nothing is sold here');
+  const id = await p.evaluate(() => BackRoomCosmetics.gameItems('hemlock', 'outfit').find(i => i.no === 9).id);
+  await p.route('https://ascoding11.com/api/owned*', r => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ players: { winner1: [id] } }) }));
+  await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(id => GameShop.can(id), id, { timeout: 10000 });
+  await p.evaluate(id => document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id }, cancelable: true })), id); ok(await wire() === 'o9', 'a look just won is put on from the shop', await wire());
+  await p.click('.lk-t[data-no="63"]'); await p.waitForTimeout(200); ok(await wire() === 'o9' && /To earn it: Win 25/.test(await p.innerText('.lk-info')) && !(await p.locator('#lockerShop').count()), 'an earned look is in no drop, and says how to earn it');
   await c.close();
 };
 // ------------------------------------------------------------------------------------------------------------- play
@@ -454,7 +456,8 @@ PART.same = async () => {
       for (let i = 0; i < 40; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; }
       for (const a of M.chars) { const f = [Math.sin(a.yaw), Math.cos(a.yaw)], q = a.pos; for (const [d, s] of [[2.5, 1], [2.5, -1], [16, 1]]) out.shots.push(pic([q.x + f[0] * d * s, q.y + 1.5, q.z + f[1] * d * s, q.x, q.y + 1, q.z, 40])); }
       M.finish(M.me.id); for (let i = 0; i < 70; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; } { const a = M.me, q = a.pos; out.shots.push(pic([q.x + 2, q.y + 1.5, q.z + 2, q.x, q.y + 1, q.z, 40])); out.up = a.winUp; }
-      HK.Game.toMenu(); await HK.Net.join('Ada', 'sm1');
+      HK.Game.toMenu(); localStorage.removeItem('hemlock:goals');      // (the win above earns a title, which has a place of its own at the end of the line: phone-check.js titles)
+      await HK.Net.join('Ada', 'sm1');
       out.sent = await new Promise(ok => { const b = new BroadcastChannel('hemlock-hk-sm1'); b.onmessage = e => { if (e.data.t === 'set') { b.close(); ok(e.data.v); } }; b.postMessage({ t: 'hello', uid: 'x' }); });
       delete out.sent.ts; delete out.sent.j; return out;
     }, before)); await c.close();

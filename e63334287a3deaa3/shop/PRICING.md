@@ -14,10 +14,13 @@
 - Turning payments on is a separate step, only when an owner says so.
 - The items in `shop/catalog/` (below) stay off sale even after payments open, until each game's file is made live.
 
-**How the prices were picked:** since 17 December 2026, **the same as the real game that inspired each game** (the owners asked for prices "similar to real games"). Until then everything was about half of a big game's price, set by rarity alone.
+**How the prices were picked:** since 23 December 2026, **about 40% below the real game that inspired each game** (an owner's decision: this is a small site, not a big game). From 17 December they were the real games' own prices; before that everything was about half of a big game's price, set by rarity alone.
+- That covers everything bought with emeralds: drops (which are priced from the items in them), Golf Tour's XP packs, and the tycoon passes and products.
+- **No item is sold on its own** (owners' rule since 23 December 2026: nobody picks the look they get). The item prices below are list prices: they say what a look is worth, and set what the drops it is in cost. See [Drops](#drops).
+- The **emerald packs keep their dollar prices.** Everything is paid for with emeralds, so 40% fewer emeralds is already 40% less money. Cutting the emerald packs too would take the discount off twice (64%).
 - Each game has an entry in `PRICEBOOK` in `cosmetics.js`: the real game it is compared with, that game's premium currency, and for each kind of item (slot) what that game charges at our five rarities, in its own currency.
-- That amount is turned into dollars at the currency's smallest regular pack (table below), then snapped to the nearest price on a ladder of store prices ($0.49, $0.99, $1.49, ... $19.99, $24.99, ... $49.99). Nothing costs less than $0.49 (59 mangos), because a duplicate pays back 48 mangos and that must stay below every price.
-- One knob moves everything: `PRICE_SCALE` in `cosmetics.js` and `SCALE` in `tycoon-shop.js`. 1 is real-game prices; 0.5 brings back the old half-price rule.
+- That amount is turned into dollars at the currency's smallest regular pack (table below), multiplied by 0.6, then snapped to the nearest price on a ladder of store prices ($0.29, $0.39, $0.49, $0.59, $0.99, $1.49, ... $19.99, $24.99, ... $49.99). The snapping means one item can be 20% to 60% cheaper than before; over all of them it comes to 41%. Nothing costs less than $0.29 (35 mangos).
+- Three numbers move everything: `PRICE_SCALE` in `cosmetics.js` and `SCALE` in `tycoon-shop.js` (both 0.6; 1 is real-game prices), and `CHEST_USD` in `cosmetics.js` for the chest. Change all three together.
 
 ## The currencies (`BENCH` in `cosmetics.js`)
 
@@ -67,19 +70,36 @@ Sources (December 2026): techradar.com and vice.com (Fortnite's price rise), fal
 
 ## Back Room skins and accessories (the locker)
 
-Priced like the Roblox avatar shop. Each cell is the price and what it is in the shop.
+Priced from the Roblox avatar shop, 40% off. Each cell is the price and what it is in the shop.
 
 | Locker slot | Common | Uncommon | Rare | Epic | Legendary |
 |---|---|---|---|---|---|
-| skin | $2.99 (21 em) | $5.99 (42 em) | $8.99 (64 em) | $11.99 (85 em) | $19.99 (141 em) |
-| hat | $0.99 (7 em) | $1.99 (14 em) | $2.99 (21 em) | $4.99 (35 em) | $8.99 (64 em) |
-| glasses | $0.99 (7 em) | $1.49 (11 em) | $1.99 (14 em) | $3.99 (28 em) | $5.99 (42 em) |
-| cape | $1.49 (11 em) | $2.49 (18 em) | $3.99 (28 em) | $5.99 (42 em) | $11.99 (85 em) |
-| trail | $0.99 (7 em) | $1.99 (14 em) | $2.99 (21 em) | $4.99 (35 em) | $8.99 (64 em) |
-| aura | $1.49 (11 em) | $2.49 (18 em) | $4.49 (32 em) | $6.99 (49 em) | $11.99 (85 em) |
-| pet | $1.99 (14 em) | $3.99 (28 em) | $5.99 (42 em) | $8.99 (64 em) | $14.99 (106 em) |
+| skin | $1.99 (14 em) | $3.49 (25 em) | $4.99 (35 em) | $6.99 (49 em) | $11.99 (85 em) |
+| hat | $0.59 (71 mangos) | $0.99 (7 em) | $1.99 (14 em) | $2.99 (21 em) | $5.99 (42 em) |
+| glasses | $0.49 (59 mangos) | $0.59 (71 mangos) | $1.49 (11 em) | $2.49 (18 em) | $3.99 (28 em) |
+| cape | $0.59 (71 mangos) | $1.49 (11 em) | $2.49 (18 em) | $3.99 (28 em) | $6.99 (49 em) |
+| trail | $0.59 (71 mangos) | $0.99 (7 em) | $1.99 (14 em) | $2.99 (21 em) | $4.99 (35 em) |
+| aura | $0.59 (71 mangos) | $1.49 (11 em) | $2.49 (18 em) | $3.99 (28 em) | $6.99 (49 em) |
+| pet | $0.99 (7 em) | $2.49 (18 em) | $3.49 (25 em) | $4.99 (35 em) | $8.99 (64 em) |
 
-A chest is still **$0.99 (7 emeralds)** for one random skin, and a skin you already own gives back 48 mangos.
+## Drops
+
+Every look comes out of a drop, by chance: common 60%, uncommon 20%, rare 12.5%, epic 5%, legendary 2.5%, and every item of a rarity is equally likely (when a drop has no item of some rarity, the others share its odds).
+
+- The **Skin Chest** is **$0.59 (71 mangos: 4 emeralds and 3 mangos)** for one of the 100 skins (`CHEST_USD`; $0.99 until 23 December 2026).
+- **Every other drop** costs a fifth (`DROP_SHARE` in `cosmetics.js`) of what its average roll is worth at list price, snapped to a store price. An average roll is weighted by the odds, so rare things count as rarely as they come.
+- **An item you already own** pays back 40% of the drop's price (`REFUND_SHARE`), so opening drops can never make mangos.
+- Five or ten at a time cost five or ten times as much. No discount.
+
+| Price | Drops |
+| --- | --- |
+| $0.29 (35 mangos) | Accessory Chest; the whole-game drops of every game but the four below; most kinds (decals, trails, hats, liveries, helmets...) |
+| $0.39 (47 mangos) | Boostball goal explosions; Tumble Trials patterns, hats, faces and dances; Props vs Hunters outfits; Battle Royale emotes; Backrooms eliminations and celebrations |
+| $0.49 (59 mangos) | Tumble Trials (all); gun skins in Battle Royale and Backrooms |
+| $0.59 (71 mangos) | Skin Chest; Rumble Karts, Battle Royale and Backrooms (all); Rumble Karts karts; Battle Royale glider trails |
+| $0.99 (7 em) | Rumble Karts drivers; Tumble Trials costumes; Battle Royale outfits, gliders and pickaxes; Backrooms outfits |
+
+**One reroll a month**, free: a drop opened in the last 30 days goes back and is rolled again, once, and it can't give the same item. It is never saved up. (`README.md`, Drops, has the rules.)
 
 Before (until 17 December 2026) every skin, accessory and game item cost the same by rarity: $0.49 / $0.99 / $2.99 / $4.99 / $7.99.
 
@@ -96,83 +116,83 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 
 | Game (folder) | Priced like | Currency | Slots | On sale | Not yet | Cheapest | Dearest |
 |---|---|---|---|---|---|---|---|
-| 2048 (`2048`) | 2048 (mobile) | usd | 5 | 8 | 42 | $0.49 | $3.99 |
-| Agent 00X (`blacktie`) | Hitman: World of Assassination | usd | 4 | 0 | 30 | $0.49 | $7.99 |
-| Asteroid Run (`asteroid-run`) | Subway Surfers / Run 3 | usd | 6 | 59 | 72 | $0.49 | $4.99 |
-| Backrooms 1v1–4v4 (`backrooms-1v1`) | Fortnite (1v1 build fights) | vbucks | 9 | 77 | 85 | $0.99 | $19.99 |
-| Backrooms Escape (`backrooms-escape`) | Dead by Daylight | auric | 5 | 0 | 44 | $0.49 | $4.99 |
-| Battle Royale (`drop-zone`) | Fortnite | vbucks | 14 | 246 | 169 | $0.99 | $19.99 |
-| Bed Battles (`bunkfall`) | Roblox BedWars | robux | 6 | 0 | 67 | $0.99 | $11.99 |
-| Blitzline (`blitzline`) | Madden NFL | madden | 5 | 0 | 50 | $0.99 | $11.99 |
-| Blockstorm (`blockstorm`) | Krunker | kr | 7 | 30 | 94 | $0.49 | $19.99 |
-| Boostball (`boostball`) | Rocket League | credits | 12 | 216 | 189 | $0.49 | $19.99 |
-| Boxed (`boxed`) | math practice apps | usd | 3 | 0 | 22 | $0.49 | $2.99 |
-| Chromaflage (`chromaflage`) | Roblox hide and seek | robux | 7 | 33 | 55 | $0.49 | $9.99 |
-| Dark Splash (`hush-pools`) | Dead by Daylight | auric | 4 | 0 | 47 | $0.49 | $14.99 |
-| Deepword (`deepword`) | word apps and .io brawlers | usd | 5 | 0 | 53 | $0.49 | $4.99 |
-| Escapade (`escapade`) | Roblox escape obbies | robux | 7 | 37 | 77 | $0.49 | $9.99 |
-| Fastbreak (`fastbreak`) | NBA 2K | vc | 5 | 0 | 50 | $0.99 | $9.99 |
-| Flickerwood (`flickerwood`) (archived) | mobile maze games | usd | 4 | 28 | 0 | $0.49 | $4.99 |
-| Flip Rider (`flipline`) | Trials and Bike Race | usd | 5 | 0 | 51 | $0.49 | $4.99 |
-| Flood Crew (`ebbwork`) | PowerWash Simulator | usd | 5 | 0 | 46 | $0.49 | $7.99 |
-| Forkful (`forkful`) | Chess.com | usd | 3 | 0 | 26 | $0.49 | $4.99 |
-| Geometry Run (`beatvault`) | rhythm runners | usd | 5 | 0 | 62 | $0.49 | $2.99 |
-| Glidepuck (`glidepuck`) | mobile air hockey games | usd | 5 | 0 | 58 | $0.49 | $3.99 |
-| Golf Tour (`fairwild`) | Golf Clash | golfgems | 5 | 0 | 60 | $0.49 | $14.99 |
-| Grand Burglary (`slickwater`) | GTA Online | gta | 6 | 0 | 74 | $0.49 | $4.99 |
-| Gridpop (`gridpop`) | Block Blast / 1010! | usd | 5 | 8 | 42 | $0.49 | $3.99 |
-| Halfsky (`halfsky`) | mobile auto-runners | usd | 4 | 0 | 41 | $0.49 | $3.99 |
-| Hotspot (`hotspot`) | geography guessing apps | usd | 3 | 0 | 24 | $0.49 | $2.99 |
-| Hunch (`hunch`) | Wordle-style apps | usd | 3 | 0 | 24 | $0.49 | $2.99 |
-| Hunger Trials (`hemlock`) | Fortnite | vbucks | 5 | 0 | 53 | $2.49 | $19.99 |
-| Hype Cycle Exchange (`hype-cycle-exchange`) | class games | usd | 3 | 0 | 26 | $0.49 | $2.99 |
-| Idle Garage Tycoon (`gearhead`) | Roblox tycoons | robux | 3 | 0 | 11 | $0.99 | $9.99 |
-| Idle Mine Tycoon (`motherlode`) | Roblox tycoons | robux | 4 | 0 | 11 | $0.99 | $9.99 |
-| Idle Woodshop Tycoon (`heartwood`) | Roblox tycoons | robux | 3 | 0 | 11 | $0.99 | $9.99 |
-| Leaf Sweep (`windrow`) | PowerWash Simulator | usd | 5 | 0 | 46 | $0.49 | $4.99 |
-| Lokop (`lunge-line`) | Brawlhalla | mammoth | 5 | 0 | 51 | $1.49 | $12.99 |
-| Mainstream (`mainstream`) | daily puzzle apps | usd | 3 | 0 | 22 | $0.49 | $2.99 |
-| Melon Merge (`melon-merge`) | Suika Game (mobile merge games) | usd | 6 | 12 | 52 | $0.49 | $4.99 |
-| Nearword (`nearword`) | word-guessing apps | usd | 3 | 0 | 22 | $0.49 | $2.99 |
-| Patchwork Tower (`patchwork-tower`) (archived) | mobile arcade games | usd | 4 | 29 | 0 | $0.49 | $4.99 |
-| Pitchside (`pitchside`) | EA Sports FC | fc | 7 | 0 | 60 | $0.99 | $11.99 |
-| Poopdle (`poopdle`) | word ladder apps | usd | 3 | 0 | 22 | $0.49 | $2.99 |
-| Props vs Hunters (`odd-one-out`) | Roblox prop hunt | robux | 7 | 62 | 85 | $0.49 | $11.99 |
-| Puffer Party (`puffer-party`) | Roblox Word Bomb | robux | 7 | 32 | 74 | $0.49 | $9.99 |
-| Putt Putt (`putterby`) | Golf Clash | golfgems | 5 | 0 | 62 | $0.49 | $9.99 |
-| Quizstream (`quizstream`) | class quiz games | usd | 3 | 0 | 28 | $0.49 | $2.99 |
-| Rampline (`rampline`) | Hot Wheels Unleashed / Trackmania | usd | 8 | 102 | 96 | $0.49 | $7.99 |
-| Rimshot (`rimshot`) | NBA 2K | vc | 6 | 0 | 60 | $0.49 | $9.99 |
-| Rumble Karts (`rumble-karts`) | Disney Speedstorm (kart racer) | tokens | 9 | 80 | 102 | $0.99 | $19.99 |
-| Sandspike (`sandspike`) | mobile sports games | usd | 5 | 0 | 53 | $0.49 | $4.99 |
-| Scribble Live (`sketchy`) | drawing party games | usd | 5 | 0 | 57 | $0.49 | $2.99 |
-| Shell Crackers (`shell-crackers`) | Shell Shockers | eggs | 7 | 79 | 95 | $0.49 | $4.99 |
-| Showdown (`showdown`) | Zynga Poker / WSOP | usd | 7 | 35 | 84 | $0.49 | $7.99 |
-| Sky Duel (`sky-duel`) | War Thunder | eagles | 7 | 35 | 76 | $0.49 | $7.99 |
-| Slipstream (`slipstream`) | EA Sports F1 | pitcoin | 10 | 108 | 112 | $0.49 | $6.99 |
-| Slither Snake (`coil`) | Snake.io / slither.io | usd | 11 | 99 | 139 | $0.49 | $5.99 |
-| Sloped (`rollaway`) | endless ball runners | usd | 4 | 0 | 46 | $0.49 | $3.99 |
-| Smash Dudes (`kerfuffle`) | Brawlhalla | mammoth | 6 | 0 | 68 | $0.99 | $12.99 |
-| Spire (`spire`) | Roblox obbies | robux | 7 | 37 | 77 | $0.49 | $9.99 |
-| Stackfall (`stackfall`) | Tetris (mobile) | usd | 6 | 15 | 48 | $0.49 | $4.99 |
-| Stringwatch (`stringwatch`) | night-shift horror games | usd | 5 | 0 | 48 | $0.49 | $4.99 |
-| Sudoku (`ninefold`) | sudoku apps | usd | 3 | 0 | 24 | $0.49 | $2.99 |
-| Sumo Duel (`ringout`) | Fall Guys | showbucks | 5 | 0 | 51 | $2.49 | $12.99 |
-| Tank Duel (`tread-duel`) | War Thunder | eagles | 5 | 0 | 53 | $0.49 | $7.99 |
-| Thereabouts (`thereabouts`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.49 | $2.99 |
-| Tidewick (`tidewick`) (archived) | mobile retro platformers | usd | 4 | 30 | 0 | $0.49 | $4.99 |
-| Tower Defense (`lanternhold`) | Roblox Tower Defense Simulator | robux | 7 | 30 | 71 | $0.49 | $14.99 |
-| Trivium (`trivium`) | Trivia Crack | usd | 6 | 0 | 68 | $0.49 | $4.99 |
-| Tumble Trials (`tumble-trials`) | Fall Guys | showbucks | 13 | 126 | 130 | $0.99 | $12.99 |
-| Turbo Trail (`turbo-trail`) | Roblox speedrun obbies | robux | 7 | 37 | 77 | $0.49 | $9.99 |
-| Updraft (`updraft`) | Roblox tower climbs | robux | 9 | 76 | 104 | $0.49 | $9.99 |
-| Wet Paint (`wet-paint`) | Hitman: World of Assassination | usd | 4 | 0 | 22 | $0.49 | $4.99 |
-| WWII Frontline: Warzone (`warzone`) | Call of Duty | cod | 3 | 0 | 21 | $0.99 | $17.99 |
-| WWII: Frontline (`ironveil`) | Call of Duty | cod | 4 | 0 | 25 | $0.99 | $11.99 |
-| WWII: Ironwing (`ironwing`) | War Thunder | eagles | 4 | 0 | 30 | $0.49 | $7.99 |
-| Yardstick (`yardstick`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.49 | $2.99 |
+| 2048 (`2048`) | 2048 (mobile) | usd | 5 | 8 | 42 | $0.29 | $2.49 |
+| Agent 00X (`blacktie`) | Hitman: World of Assassination | usd | 4 | 0 | 30 | $0.29 | $4.99 |
+| Asteroid Run (`asteroid-run`) | Subway Surfers / Run 3 | usd | 6 | 59 | 72 | $0.29 | $2.99 |
+| Backrooms 1v1–4v4 (`backrooms-1v1`) | Fortnite (1v1 build fights) | vbucks | 9 | 77 | 85 | $0.59 | $12.99 |
+| Backrooms Escape (`backrooms-escape`) | Dead by Daylight | auric | 5 | 0 | 44 | $0.29 | $3.49 |
+| Battle Royale (`drop-zone`) | Fortnite | vbucks | 14 | 246 | 169 | $0.59 | $12.99 |
+| Bed Battles (`bunkfall`) | Roblox BedWars | robux | 6 | 0 | 67 | $0.59 | $6.99 |
+| Blitzline (`blitzline`) | Madden NFL | madden | 5 | 0 | 50 | $0.59 | $6.99 |
+| Blockstorm (`blockstorm`) | Krunker | kr | 7 | 30 | 94 | $0.29 | $11.99 |
+| Boostball (`boostball`) | Rocket League | credits | 12 | 216 | 189 | $0.29 | $11.99 |
+| Boxed (`boxed`) | math practice apps | usd | 3 | 0 | 22 | $0.29 | $1.99 |
+| Chromaflage (`chromaflage`) | Roblox hide and seek | robux | 7 | 33 | 55 | $0.29 | $5.99 |
+| Dark Splash (`hush-pools`) | Dead by Daylight | auric | 4 | 0 | 47 | $0.29 | $8.99 |
+| Deepword (`deepword`) | word apps and .io brawlers | usd | 5 | 0 | 53 | $0.29 | $2.99 |
+| Escapade (`escapade`) | Roblox escape obbies | robux | 7 | 37 | 77 | $0.29 | $5.99 |
+| Fastbreak (`fastbreak`) | NBA 2K | vc | 5 | 0 | 50 | $0.59 | $5.99 |
+| Flickerwood (`flickerwood`) (archived) | mobile maze games | usd | 4 | 28 | 0 | $0.29 | $2.99 |
+| Flip Rider (`flipline`) | Trials and Bike Race | usd | 5 | 0 | 51 | $0.29 | $2.99 |
+| Flood Crew (`ebbwork`) | PowerWash Simulator | usd | 5 | 0 | 46 | $0.29 | $4.99 |
+| Forkful (`forkful`) | Chess.com | usd | 3 | 0 | 26 | $0.29 | $2.99 |
+| Geometry Run (`beatvault`) | rhythm runners | usd | 5 | 0 | 62 | $0.29 | $1.99 |
+| Glidepuck (`glidepuck`) | mobile air hockey games | usd | 5 | 0 | 58 | $0.29 | $2.49 |
+| Golf Tour (`fairwild`) | Golf Clash | golfgems | 5 | 0 | 60 | $0.39 | $8.99 |
+| Grand Burglary (`slickwater`) | GTA Online | gta | 6 | 0 | 74 | $0.29 | $2.99 |
+| Gridpop (`gridpop`) | Block Blast / 1010! | usd | 5 | 8 | 42 | $0.29 | $2.49 |
+| Halfsky (`halfsky`) | mobile auto-runners | usd | 4 | 0 | 41 | $0.29 | $2.49 |
+| Hotspot (`hotspot`) | geography guessing apps | usd | 3 | 0 | 24 | $0.29 | $1.99 |
+| Hunch (`hunch`) | Wordle-style apps | usd | 3 | 0 | 24 | $0.29 | $1.99 |
+| Hunger Trials (`hemlock`) | Fortnite | vbucks | 5 | 0 | 53 | $1.49 | $12.99 |
+| Hype Cycle Exchange (`hype-cycle-exchange`) | class games | usd | 3 | 0 | 26 | $0.29 | $1.99 |
+| Idle Garage Tycoon (`gearhead`) | Roblox tycoons | robux | 3 | 0 | 11 | $0.59 | $5.99 |
+| Idle Mine Tycoon (`motherlode`) | Roblox tycoons | robux | 4 | 0 | 11 | $0.59 | $5.99 |
+| Idle Woodshop Tycoon (`heartwood`) | Roblox tycoons | robux | 3 | 0 | 11 | $0.59 | $5.99 |
+| Leaf Sweep (`windrow`) | PowerWash Simulator | usd | 5 | 0 | 46 | $0.29 | $2.99 |
+| Lokop (`lunge-line`) | Brawlhalla | mammoth | 5 | 0 | 51 | $0.99 | $7.99 |
+| Mainstream (`mainstream`) | daily puzzle apps | usd | 3 | 0 | 22 | $0.29 | $1.99 |
+| Melon Merge (`melon-merge`) | Suika Game (mobile merge games) | usd | 6 | 12 | 52 | $0.29 | $2.99 |
+| Nearword (`nearword`) | word-guessing apps | usd | 3 | 0 | 22 | $0.29 | $1.99 |
+| Patchwork Tower (`patchwork-tower`) (archived) | mobile arcade games | usd | 4 | 29 | 0 | $0.29 | $2.99 |
+| Pitchside (`pitchside`) | EA Sports FC | fc | 7 | 0 | 60 | $0.59 | $6.99 |
+| Poopdle (`poopdle`) | word ladder apps | usd | 3 | 0 | 22 | $0.29 | $1.99 |
+| Props vs Hunters (`odd-one-out`) | Roblox prop hunt | robux | 7 | 62 | 85 | $0.39 | $6.99 |
+| Puffer Party (`puffer-party`) | Roblox Word Bomb | robux | 7 | 32 | 74 | $0.39 | $5.99 |
+| Putt Putt (`putterby`) | Golf Clash | golfgems | 5 | 0 | 62 | $0.29 | $5.99 |
+| Quizstream (`quizstream`) | class quiz games | usd | 3 | 0 | 28 | $0.29 | $1.99 |
+| Rampline (`rampline`) | Hot Wheels Unleashed / Trackmania | usd | 8 | 102 | 96 | $0.29 | $4.99 |
+| Rimshot (`rimshot`) | NBA 2K | vc | 6 | 0 | 60 | $0.39 | $5.99 |
+| Rumble Karts (`rumble-karts`) | Disney Speedstorm (kart racer) | tokens | 9 | 80 | 102 | $0.59 | $11.99 |
+| Sandspike (`sandspike`) | mobile sports games | usd | 5 | 0 | 53 | $0.29 | $2.99 |
+| Scribble Live (`sketchy`) | drawing party games | usd | 5 | 0 | 57 | $0.29 | $1.99 |
+| Shell Crackers (`shell-crackers`) | Shell Shockers | eggs | 7 | 79 | 95 | $0.29 | $2.99 |
+| Showdown (`showdown`) | Zynga Poker / WSOP | usd | 7 | 35 | 84 | $0.29 | $4.99 |
+| Sky Duel (`sky-duel`) | War Thunder | eagles | 7 | 35 | 76 | $0.39 | $4.99 |
+| Slipstream (`slipstream`) | EA Sports F1 | pitcoin | 10 | 108 | 112 | $0.29 | $4.49 |
+| Slither Snake (`coil`) | Snake.io / slither.io | usd | 11 | 99 | 139 | $0.29 | $3.49 |
+| Sloped (`rollaway`) | endless ball runners | usd | 4 | 0 | 46 | $0.29 | $2.49 |
+| Smash Dudes (`kerfuffle`) | Brawlhalla | mammoth | 6 | 0 | 68 | $0.49 | $7.99 |
+| Spire (`spire`) | Roblox obbies | robux | 7 | 37 | 77 | $0.29 | $5.99 |
+| Stackfall (`stackfall`) | Tetris (mobile) | usd | 6 | 15 | 48 | $0.29 | $2.99 |
+| Stringwatch (`stringwatch`) | night-shift horror games | usd | 5 | 0 | 48 | $0.29 | $2.99 |
+| Sudoku (`ninefold`) | sudoku apps | usd | 3 | 0 | 24 | $0.29 | $1.99 |
+| Sumo Duel (`ringout`) | Fall Guys | showbucks | 5 | 0 | 51 | $1.49 | $7.99 |
+| Tank Duel (`tread-duel`) | War Thunder | eagles | 5 | 0 | 53 | $0.39 | $4.99 |
+| Thereabouts (`thereabouts`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.29 | $1.99 |
+| Tidewick (`tidewick`) (archived) | mobile retro platformers | usd | 4 | 30 | 0 | $0.29 | $2.99 |
+| Tower Defense (`lanternhold`) | Roblox Tower Defense Simulator | robux | 7 | 30 | 71 | $0.39 | $8.99 |
+| Trivium (`trivium`) | Trivia Crack | usd | 6 | 0 | 68 | $0.29 | $2.99 |
+| Tumble Trials (`tumble-trials`) | Fall Guys | showbucks | 13 | 126 | 130 | $0.59 | $7.99 |
+| Turbo Trail (`turbo-trail`) | Roblox speedrun obbies | robux | 7 | 37 | 77 | $0.29 | $5.99 |
+| Updraft (`updraft`) | Roblox tower climbs | robux | 9 | 76 | 104 | $0.39 | $5.99 |
+| Wet Paint (`wet-paint`) | Hitman: World of Assassination | usd | 4 | 0 | 22 | $0.29 | $2.99 |
+| WWII Frontline: Warzone (`warzone`) | Call of Duty | cod | 3 | 0 | 21 | $0.59 | $9.99 |
+| WWII: Frontline (`ironveil`) | Call of Duty | cod | 4 | 0 | 25 | $0.59 | $6.99 |
+| WWII: Ironwing (`ironwing`) | War Thunder | eagles | 4 | 0 | 30 | $0.39 | $4.99 |
+| Yardstick (`yardstick`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.29 | $1.99 |
 
-75 games: 1766 game items on sale (when payments open), 4121 not on sale yet. Packs cost the sum of their items.
+75 games: 1766 game items on sale (when payments open), 4121 not on sale yet. All of them can only be won, in drops.
 
 ## Items not on sale yet (`shop/catalog/`)
 
@@ -180,31 +200,31 @@ Every live and preview game (archived games and the Daily Puzzles hub aside) has
 
 ## Tycoon games (`tycoon-shop.js`, `rbx` on every item)
 
-Every pass and product is priced in Robux, like a Roblox tycoon, and turned into dollars at 400 Robux for $4.99 (times `SCALE`).
+Every pass and product is priced in Robux, like a Roblox tycoon, and turned into dollars at 400 Robux for $4.99, times `SCALE` (0.6). Before is the price from 17 to 23 December 2026, when `SCALE` was 1.
 
 | Item | Roblox price | Our price | In the shop | Before |
 |---|---|---|---|---|
-| 2x Profits | 449 R$ | **$5.60** | 40 emeralds | $2.79 |
-| Auto-Collect / Auto-Run | 299 R$ | **$3.73** | 26 emeralds | $1.89 |
-| Faster Crews / Turbo Crew | 199 R$ | **$2.48** | 18 emeralds | $1.29 |
-| Bigger Yards / Deep Bins | 149 R$ | **$1.86** | 13 emeralds | $0.99 |
-| Idle Pro (better offline earnings) | 199 R$ | **$2.48** | 18 emeralds | $1.29 |
-| Golden Axe / Express Lift | 249 R$ | **$3.11** | 22 emeralds | $1.59 |
-| VIP (Idle Garage Tycoon) | 375 R$ | **$4.68** | 33 emeralds | $2.39 |
-| Founder's Car (Idle Garage Tycoon) | 499 R$ | **$6.23** | 44 emeralds | $3.19 |
-| Mega Profits (another 2x) | 799 R$ | **$9.97** | 70 emeralds | $4.99 |
-| Extra Hands I (a free extra of every helper you have) | 99 R$ | **$1.24** | 9 emeralds | $0.59 |
-| Extra Hands II | 149 R$ | **$1.86** | 13 emeralds | $0.89 |
-| Extra Hands III | 199 R$ | **$2.48** | 18 emeralds | $1.29 |
-| Cash Bag (5 min of income) | 25 R$ | **$0.31** | 37 mangos | $0.15 |
-| Cash Crate (15 min) | 69 R$ | **$0.86** | 103 mangos | $0.49 |
-| Cash Truck (1 hour) | 249 R$ | **$3.11** | 22 emeralds | $1.49 |
-| Cash Vault (4 hours, best value) | 749 R$ | **$9.34** | 66 emeralds | $3.99 |
-| 2x Boost, 10 minutes | 49 R$ | **$0.61** | 73 mangos | $0.29 |
-| 2x Boost, 30 minutes | 99 R$ | **$1.24** | 9 emeralds | $0.59 |
-| 2x Boost, 2 hours | 299 R$ | **$3.73** | 26 emeralds | $1.49 |
+| 2x Profits | 449 R$ | **$3.36** | 24 emeralds | $5.60 |
+| Auto-Collect / Auto-Run | 299 R$ | **$2.24** | 16 emeralds | $3.73 |
+| Faster Crews / Turbo Crew | 199 R$ | **$1.49** | 11 emeralds | $2.48 |
+| Bigger Yards / Deep Bins | 149 R$ | **$1.12** | 8 emeralds | $1.86 |
+| Idle Pro (better offline earnings) | 199 R$ | **$1.49** | 11 emeralds | $2.48 |
+| Golden Axe / Express Lift | 249 R$ | **$1.86** | 13 emeralds | $3.11 |
+| VIP (Idle Garage Tycoon) | 375 R$ | **$2.81** | 20 emeralds | $4.68 |
+| Founder's Car (Idle Garage Tycoon) | 499 R$ | **$3.74** | 26 emeralds | $6.23 |
+| Mega Profits (another 2x) | 799 R$ | **$5.98** | 42 emeralds | $9.97 |
+| Extra Hands I (a free extra of every helper you have) | 99 R$ | **$0.74** | 89 mangos | $1.24 |
+| Extra Hands II | 149 R$ | **$1.12** | 8 emeralds | $1.86 |
+| Extra Hands III | 199 R$ | **$1.49** | 11 emeralds | $2.48 |
+| Cash Bag (5 min of income) | 25 R$ | **$0.19** | 23 mangos | $0.31 |
+| Cash Crate (15 min) | 69 R$ | **$0.52** | 63 mangos | $0.86 |
+| Cash Truck (1 hour) | 249 R$ | **$1.86** | 13 emeralds | $3.11 |
+| Cash Vault (4 hours, best value) | 749 R$ | **$5.61** | 40 emeralds | $9.34 |
+| 2x Boost, 10 minutes | 49 R$ | **$0.37** | 44 mangos | $0.61 |
+| 2x Boost, 30 minutes | 99 R$ | **$0.74** | 89 mangos | $1.24 |
+| 2x Boost, 2 hours | 299 R$ | **$2.24** | 16 emeralds | $3.73 |
 
-A bigger pack is never worse value: a dollar buys 16 minutes of income as a Cash Bag, 17 as a Crate, 19 as a Truck and 26 as a Vault (`tycoon-test.js` checks it). The Crate was 79 R$ until December 2026, dearer than three Bags.
+A bigger pack is never worse value: a dollar buys 26 minutes of income as a Cash Bag, 29 as a Crate, 32 as a Truck and 43 as a Vault (`tycoon-test.js` checks it). The Crate was 79 R$ until December 2026, dearer than three Bags.
 
 ### What the tycoon passes are worth
 
@@ -268,19 +288,19 @@ Idle Pro adds nothing to a break under 3 hours once the Founder upgrade "Offline
 
 Golf Tour's upgrade shop has three Get more XP packs (`XP_PACKS` in `fairwild/index.html`). They are priced and on the server's list (`PRODUCTS.fairwild` in `functions/_catalog.js`), but **not on sale**: the game still says Coming soon and nothing sells them. They go on sale together: `XP_PACKS.enabled` in the game and `live: true` on each product (`server-data.js` fails if only one is on), and the game must then hand the XP over (see Golf Tour in `README.md`).
 
-Golf Clash, the game Golf Tour's prices follow, sells coins (what its club upgrades cost) for gems: from 2,000 coins for 60 gems to 2,000,000 coins for 20,000 gems, so a big bundle gives about three times as many coins per gem. Its first tour costs 1,000 coins to enter, with 2,000 to the winner. Golf Tour's nearest thing to one Golf Clash match is a Quick 3 on Pro, which pays about 50 XP. So 1,000 XP is about 20 early wins, or 40,000 Golf Clash coins. Each pack's price is in gems, at the rate of a Golf Clash bundle that size (between the two published rates):
+Golf Clash, the game Golf Tour's prices follow, sells coins (what its club upgrades cost) for gems: from 2,000 coins for 60 gems to 2,000,000 coins for 20,000 gems, so a big bundle gives about three times as many coins per gem. Its first tour costs 1,000 coins to enter, with 2,000 to the winner. Golf Tour's nearest thing to one Golf Clash match is a Quick 3 on Pro, which pays about 50 XP. So 1,000 XP is about 20 early wins, or 40,000 Golf Clash coins. Each pack's price is in gems, at the rate of a Golf Clash bundle that size (between the two published rates), then times `PRICE_SCALE` like everything else:
 
 | Pack | Golf Clash coins | Gems | Our price | In the shop |
 |---|---|---|---|---|
-| 1,000 XP (about 3 Pro 18-hole rounds) | about 40,000 | 750 | **$8.99** | 64 emeralds |
-| 3,000 XP (about 10 rounds) | about 120,000 | 1,900 | **$24.99** | 177 emeralds |
-| 8,000 XP (about 27 rounds, 40% of every upgrade) | about 320,000 | 4,300 (about $53) | **$49.99**, our top price | 353 emeralds |
+| 1,000 XP (about 3 Pro 18-hole rounds) | about 40,000 | 750 | **$5.99** | 42 emeralds |
+| 3,000 XP (about 10 rounds) | about 120,000 | 1,900 | **$14.99** | 106 emeralds |
+| 8,000 XP (about 27 rounds, 40% of every upgrade) | about 320,000 | 4,300 (about $53) | **$29.99** | 212 emeralds |
 
 Golf Clash's in-between bundle sizes aren't published, so the gem counts are estimates. Sources: pocketgamer.biz (Golf Clash's coin bundles and gem packs) and Golf Clash's help pages at playdemic.helpshift.com (tour entry fees).
 
 ## Emerald packs (real money, `EMERALD_PACKS` in `wallet.js`)
 
-These are already in dollars and unchanged:
+These are already in dollars, and the December 2026 price changes left them alone (why is at the top of this page):
 
 | Pack | Price | Emeralds |
 |---|---|---|
@@ -296,9 +316,9 @@ These are already in dollars and unchanged:
 There are two ways. A change made on the admin page wins over the code until it's removed there.
 
 **Live, on the admin page's Pricing tab** (`d06440218d1813a3/pricing.js`; the admin page in `README.md` has the details). No new version of the site is needed.
-- It shows every price: the scale, each currency's smallest pack, every game's rows (five amounts in that game's own currency), every item, Golf Tour's XP packs, every tycoon pass and product, and what each pack comes to.
-- It changes any of those. An item or product gets a store price ($0.49 to $49.99); a tycoon pass or product gets any price from $0.01 to $200, in whole cents.
-- It can't change the chest, the duplicate refund or the emerald packs (Stripe's prices); those stay in the code.
+- It shows every price: the scale, each currency's smallest pack, every game's rows (five amounts in that game's own currency), every item, Golf Tour's XP packs, every tycoon pass and product, and what each drop comes to.
+- It changes any of those. An item or product gets a store price ($0.29 to $49.99); a tycoon pass or product gets any price from $0.01 to $200, in whole cents.
+- A drop can't be given a price of its own: it follows its items. It can't change the Skin Chest, the duplicate refund or the emerald packs (Stripe's prices); those stay in the code.
 - **Save** signs the list of changes with the admin key. The server (`functions/_prices.js`) checks it and keeps it in Firestore `prices/live`, and every save in `prices_log`, which the tab's History lists (Load brings one back).
 - The wallet charges the new prices within 15 seconds, and the shop, lockers and tycoon games show them, because they come with every wallet state.
 - A purchase sends the price the page showed, and the server never charges more than that. If the price went up, the server refuses ("The price just changed"), and the page then shows the new price.
@@ -307,6 +327,6 @@ There are two ways. A change made on the admin page wins over the code until it'
 **In the code** (a new version of the site):
 
 1. Change the row: a game's slot in `PRICEBOOK` (or `BENCH` for a currency, `PRICE_SCALE` for everything) in `cosmetics.js`; a game that only has back-end items keeps its rows in its own `shop/catalog/<game>.js` (`prices`), and its products there too (`products`: Golf Tour's XP packs); a tycoon item's `rbx` (or `SCALE`) in `tycoon-shop.js`; `CHEST_USD` for the chest.
-2. Run `node e63334287a3deaa3/shop/tools/server-data.js`. It refuses an item priced at or under the 48-mango duplicate refund, a pack that isn't the sum of its items, and anything else that would let mangos be made.
+2. Run `node e63334287a3deaa3/shop/tools/server-data.js`. It refuses a price that isn't a store price, a drop that costs no more than its duplicates could pay back, and anything else that would let mangos be made.
 3. Commit `functions/_catalog.js` too. The server only charges what that file lists.
 4. If the admin page has a change in force for that price, it still wins: the Pricing tab's "Not the code's price" filter lists every price the admin page changes.

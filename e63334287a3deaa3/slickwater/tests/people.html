@@ -37,7 +37,7 @@
     return Promise.all([RP.sys.load(), RP.Chars.load()]).then(function () {
       if (RP.Chars.loadLate) return RP.Chars.loadLate();
     }).then(function () {
-      RP.sys.run('init'); RP.CityLight.now = true; if (P.get('reach')) RP.City.reach = [+P.get('reach'), 320];
+      RP.sys.run('init'); RP.CityLight.now = true; if (P.get('sky')) RP.Weather.set(P.get('sky'), 0); if (P.get('reach')) RP.City.reach = [+P.get('reach'), 320];
       var S = R.scene, light = P.get('light') || 'day', c = Math.cos(at.yaw), sn = Math.sin(at.yaw), row = new T.Group(); row.position.set(at.x, 0, at.z); row.rotation.y = at.yaw; S.add(row);
       if (!STREET) {
         // a strip of sidewalk and a plain wall behind; for shade a slab stands between them and the sun
@@ -52,13 +52,19 @@
       var who = (P.get('who') || 'agent').split(','), gap = n('gap', 0.8);
       who.forEach(function (k, i) { var a = RP.Chars.spawn(P.get('kind') ? k : (RP.Chars.BODIES[k] && RP.Chars.BODIES[k].civ && !RP.Chars.BODIES[k].own ? 'guest' : k), P.get('kind') ? { seed: i } : { body: k, tint: null }); a.root.position.set(at.x + i * gap * c, 0, at.z - i * gap * sn); S.add(a.root); ppl.push(a); });
       if (P.get('pose')) RP.Faces.pose = Object.fromEntries(P.get('pose').split(',').map(function (s) { s = s.split(':'); return [s[0], +s[1]]; }));
+      // clip=lean,wave@1.2: each of `who` in one clip of the libraries (js/anim.js), held at a second if one is given
+      if (P.get('clip')) { var cl = P.get('clip').split(','); ppl.forEach(function (a, i) { var c = cl[i % cl.length].split('@'); a.playFull(c[0], { loop: true, fade: 0, speed: c[1] == null ? 1 : 1e-6, start: +c[1] || 0 }); }); }
+      // act=lean,sit;carry=coffee,umbrella;gait=cool,slow: one for each of `who` (js/motion.js)
+      ['act', 'carry', 'gait'].forEach(function (k) { if (P.get(k)) { var l = P.get(k).split(','); ppl.forEach(function (a, i) { var v = l[i % l.length]; if (v) a[k](v, k === 'act' ? { fade: 0 } : undefined); }); } });
+      // wear=mask:ski,hat:cap;glasses:clear: one list for each of `who`, split by ;  (js/wear.js)
+      if (P.get('wear')) { var wl = P.get('wear').split(';'); ppl.forEach(function (a, i) { a.wear(Object.fromEntries(wl[i % wl.length].split(',').filter(Boolean).map(function (s) { return s.split(':'); }))); }); }
       if (P.get('look')) ppl.forEach(function (a) { a.lookAt(R.camera.position); });
       R.camera.far = STREET ? 4000 : 200; R.camera.near = 0.08; R.camera.fov = n('fov', 30); R.camera.updateProjectionMatrix(); act();
       // crowd=100: that many people walking up and down behind (js/crowd.js) · pairs=1: each of `who` again beside them, as the crowd draws them
       var CR = [], ncr = n('crowd', 0), fw = new T.Vector3(0, 0, -1).applyAxisAngle(new T.Vector3(0, 1, 0), at.yaw), rt = new T.Vector3(1, 0, 0).applyAxisAngle(new T.Vector3(0, 1, 0), at.yaw), rn = function (k) { k = Math.sin(k * 12.9898) * 43758.5453; return k - Math.floor(k); };
       if ((ncr || P.get('pairs')) && RP.Crowd) {
         for (var z = 0; z < 60 * 8; z++) RP.Crowd.update(0.13); ncr = Math.min(ncr, RP.Crowd.MAX - 10);
-        for (z = 0; z < ncr; z++) { var dd = 3 + 85 * Math.pow(z / ncr, 0.9), ss = (rn(z + 1) - 0.5) * 15, bk = rn(z + 7) < 0.5, hh = RP.Crowd.add({ x: at.x + fw.x * dd + rt.x * ss, z: at.z + fw.z * dd + rt.z * ss, y: STREET ? RP.City.floor(at.x, at.z) || 0 : 0, yaw: at.yaw + (bk ? 0 : Math.PI), speed: 1 + rn(z + 3) * 0.6, act: rn(z + 9) < 0.1 ? 'phone' : rn(z + 9) < 0.18 ? 'chat' : 'walk' }); if (hh) { hh.sg = bk ? -1 : 1; CR.push(hh); } }
+        for (z = 0; z < ncr; z++) { var dd = 3 + 85 * Math.pow(z / ncr, 0.9), ss = (rn(z + 1) - 0.5) * 15, bk = rn(z + 7) < 0.5, hh = RP.Crowd.add({ x: at.x + fw.x * dd + rt.x * ss, z: at.z + fw.z * dd + rt.z * ss, y: STREET ? RP.City.floor(at.x, at.z) || 0 : 0, yaw: at.yaw + (bk ? 0 : Math.PI), speed: 1 + rn(z + 3) * 0.6, act: P.get('acts') ? P.get('acts').split(',')[z % P.get('acts').split(',').length] : rn(z + 9) < 0.1 ? 'phone' : rn(z + 9) < 0.18 ? 'chat' : 'walk' }); if (hh) { hh.sg = bk ? -1 : 1; CR.push(hh); } }
         if (P.get('pairs')) ppl.forEach(function (a) { a.root.updateMatrixWorld(true); var v = a.root.getWorldPosition(new T.Vector3()).addScaledVector(rt, gap * 0.5), h = RP.Crowd.add({ x: v.x, y: v.y, z: v.z, yaw: at.yaw, act: 'stand', body: a.body, tint: 0 }); if (h) { h.far = true; h.size = 1; h.pr = true; CR.push(h); } });
       }
       var info = document.getElementById('i'), look = new T.Vector3(), last = performance.now(), test = !!P.get('test');

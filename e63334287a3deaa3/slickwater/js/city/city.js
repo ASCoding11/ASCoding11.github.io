@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, C = RP.City = { tiles: {}, count: 0, root: null };
-  var DIR = 'assets/city/', TILE = 256, VERSION = 1, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {};
+  var DIR = 'assets/city/', TILE = 256, VERSION = 2, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {};
   // how far whole tiles reach, and how far road paint is drawn (m), by quality
   var REACH = { low: [420, 90], medium: [900, 200], high: [1400, 320] };
   C.TILE = TILE;
@@ -114,6 +114,8 @@
     C.missing = best.length + nAsk; C.nearMissing = best.filter(function (b) { return b[2] < 200; }).length;
     for (k in asked) if (dist(k, x, z) < 200) C.nearMissing++;
   };
+  // how much of the city right round the focus is there, 0 to 1 (for the loading screen)
+  C.share = function () { var n = 0, k; if (C.nearMissing == null) return 0; for (k in C.tiles) if (C.tiles[k].d < 200) n++; return n / Math.max(1, n + C.nearMissing); };
   C.heights = function (tx, tz) { var t = C.tiles[tx + '_' + tz]; return t ? t.hf : null; };
 
   // the city is built round RP.G.focus: the player, or the camera of a test page { x, y, z, vx, vz }

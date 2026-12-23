@@ -23,11 +23,11 @@
   var T = THREE, R = RP.R, L = RP.CityLight, N = RP.Night = { k: 0, on: 0 };
   N.HEAD = [{ reach: 2.2, h: 7.6 }, { reach: 3.0, h: 9.4 }];   // side street · avenue
   // uHr: hours since noon, how strongly electric light shows, share of homes lit, share of offices lit
-  // uNW, uND: the two parts' windows (corner x, z, 1 / size, on) · uNT: where they lie in the picture (width of the left part, of the right, 1 texel) · uNK: the lamps' strength, the moving lights'
-  var U = N.U = { tNight: { value: null }, uHr: { value: new Float32Array([3.5, 0, 0, 0]) }, uNW: { value: new Float32Array(4) }, uND: { value: new Float32Array(4) }, uNT: { value: new Float32Array(4) }, uNK: { value: new Float32Array(2) } };
+  // uNW, uND: the two parts' windows (corner x, z, 1 / size, on) · uNT: where they lie in the picture (width of the left part, of the right, 1 texel) · uNK: the lamps' strength, the moving lights', how wet everything is (weather.js)
+  var U = N.U = { tNight: { value: null }, uHr: { value: new Float32Array([3.5, 0, 0, 0]) }, uNW: { value: new Float32Array(4) }, uND: { value: new Float32Array(4) }, uNT: { value: new Float32Array(4) }, uNK: { value: new Float32Array(3) } };
   Object.assign(L.U, U);
   L.GLSL += '\n' + [
-    'uniform sampler2D tNight; uniform vec4 uHr; uniform vec4 uNW; uniform vec4 uND; uniform vec4 uNT; uniform vec2 uNK;',
+    'uniform sampler2D tNight; uniform vec4 uHr; uniform vec4 uNW; uniform vec4 uND; uniform vec4 uNT; uniform vec3 uNK;',
     'vec3 cityLamps(vec3 p, vec3 n){',
     '  vec3 c = vec3(0.0); vec2 q = p.xz + n.xz * 1.5;',
     '  if (uNK.x > 0.0) {',
@@ -49,6 +49,7 @@
     'float shopOpen(float t, float a, float late){ float off = 6.6 + 3.0 * a + late * 3.2, on = 19.2 + 2.6 * fract(a * 7.3); return max(step(t, off) + step(on, t), step(0.94, a)); }'].join('\n');
   function st(e, x) { return x >= e ? 1 : 0; }
   function home(t, a, b, c) { var on = 6.0 + 3.3 * a, off = 9.6 + 4.6 * b * b; if (c < 0.70) return st(on, t) * st(t, off) + st(c, 0.32) * st(17.6 + 1.9 * b, t) * st(t, 19.2 + 1.5 * a) * st(off, t); if (c > 0.955) return st(on, t) * st(t, 17.8); return st(c, 0.76) * (st(t, off) + st(19.0, t)); }
+  N.shopOpen = function (a, late) { var t = U.uHr.value[0]; return t <= 6.6 + 3 * a + (late ? 3.2 : 0) || t >= 19.2 + 2.6 * (a * 7.3 % 1) || a >= 0.94; };
   function work(t, a, b) { return st(b, 0.93) * Math.max(st(t, 5.2 + 8.5 * a * a * a) + st(19.0 + 1.6 * a, t), st(0.86, a)); }
   var rnd = [], i; for (i = 0; i < 900; i++) rnd.push(((i * 0.7548776662) + 0.31) % 1, ((i * 0.5698402909) + 0.77) % 1, ((i * 0.4301597090) + 0.12) % 1);
 
@@ -115,7 +116,7 @@
     for (i = 0; i < a.length; i += 6) { var w = a[i + 4] > 0.5 ? 1 : 0, h = N.HEAD[w], sd = Math.abs(Math.sin(a[i] * 12.9898 + a[i + 2] * 78.233) * 43758.5453) % 1, yw = a[i + 3], I = (w ? 1.25 : 1.0) * (0.85 + 0.3 * ((sd * 13.7) % 1)); N.color(sd, w, c); if (sd > 0.985) I = 0; l.push(a[i], a[i + 2], Math.sin(yw), Math.cos(yw), h.reach, h.h, w ? 27 : 22, a[i + 1], c[0] * I, c[1] * I, c[2] * I, sd); }
     if (t.wallBuf) {
       var I16 = new Int16Array(t.wallBuf), U16 = new Uint16Array(t.wallBuf), U8 = new Uint8Array(t.wallBuf), ox = t.x0 + 128, oz = t.z0 + 128;
-      for (i = 0; i < U8.length; i += 32) if ((U8[i + 19] & 1) && (U8[i + 23] & 144) === 144 && (U8[i + 23] & 3)) { var q = i >> 1; s.push(ox + I16[q] / 64, oz + I16[q + 1] / 64, ox + I16[q + 2] / 64, oz + I16[q + 3] / 64, U16[q + 13] / 64, U16[q + 12] / 64, U8[i + 18] + U8[i + 16] * 7, U8[i + 21] * 0.1); }
+      for (i = 0; i < U8.length; i += 32) if ((U8[i + 19] & 1) && (U8[i + 23] & 144) === 144 && (U8[i + 23] & 3)) { var q = i >> 1; s.push(ox + I16[q] / 64, oz + I16[q + 1] / 64, ox + I16[q + 2] / 64, oz + I16[q + 3] / 64, U16[q + 13] / 64, U16[q + 12] / 64, RP.Facade.seed(U8[i + 16], U8[i + 18], U8[i + 19]), U8[i + 21] * 0.1); }
     }
     t.night = { lamps: hw ? new Float32Array(l) : l, shops: new Float32Array(s) }; return t.night;
   }

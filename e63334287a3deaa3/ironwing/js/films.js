@@ -19,7 +19,7 @@
     dawnstrike: { shots: [
       chart({ from: 'sea', to: 'flot', kicker: 'Day one · first light', title: 'Dawn Strike', names: { atoll: 'The landing beaches', tern: '', skarn: '', anchorage: '', lane: '' }, mark: ['flot', 0.97, 'Enemy flotilla'] },
         [[0.7, 'The marines land on the first atoll at dawn.'], [3.6, 'An enemy flotilla is already steaming to shell the beaches.']]),
-      { t: 5.5, at: 'ca', slug: 'Enemy flotilla · twelve kilometres north', cam: [240, 12, 460, 170, 18, 340], look: [0, 14, 0], fov: 34, fadeIn: 0.5,
+      { t: 5.5, at: 'ca', slug: 'Enemy flotilla · seven kilometres north', cam: [240, 12, 460, 170, 18, 340], look: [0, 14, 0], fov: 34, fadeIn: 0.5,
         cap: 'Two destroyers and a cruiser, with fighters overhead.' },
       hand([-15, 4, 8], 'The strike launches in the half-dark to meet it.', { slug: 'Resolute · flight deck' })
     ] },

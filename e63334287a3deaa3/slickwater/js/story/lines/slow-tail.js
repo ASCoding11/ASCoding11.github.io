@@ -38,7 +38,7 @@ jonah: How long's a bit?
 fenn radio: Till I say. He talks to himself. It helps.
   > Hasta que yo diga. Habla solo. Eso ayuda.
 
-== pete chat any cool=22
+== pete chat any cool=32
 pete radio: Subject is turning left. I'm turning left. This is going great.
   > El sujeto dobla a la izquierda. Yo doblo a la izquierda. Esto va buenísimo.
 == pete~2

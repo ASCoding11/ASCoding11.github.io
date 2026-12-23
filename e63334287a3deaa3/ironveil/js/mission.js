@@ -27,10 +27,11 @@
   M.alarm = (t) => { const P = MO.player; MO.enemies.shout(t.x, t.z, 200, P.pos.x, P.pos.z); MO.audio.play('alarm', { x: t.x + 20, y: 4, z: t.z - 20, vol: 0.8 }); MO.hud.wave(T('Reinforcements')); MO.audio.play('objective', { vol: 0.7, delay: 1.2 }); };
   M.fail = (line) => { if (M.state !== 'play' && M.state !== 'intro') return; failLine = line; MO.player.god = false; MO.player.damage(9999, MO.player.pos.x, MO.player.pos.z); };
   /* (a mark reads its target's place as it draws, so it follows a target that moves: mission 7's tanks) */
+  const LATER = 24;      // m: a target whose turn has not come (t.later, its mission's say) has no marker until you are this near; it is on the map all along, and can be done early as ever
   function setObjective() {
     const o = D().objective(M), tg = MO.level.targets;
     MO.hud.objective(T('Objective'), T(exitOn ? (D().exitTitle || o.title) : o.title), o.done || 0, o.total || 0, o.count ? T(o.count) : '');
-    MO.hud.setMarks(tg.map((t) => ({ get x() { return t.x; }, get z() { return t.z; }, y: t.my, label: T(t.label), opt: t.optional, get hide() { return t.planted || (t.hidden && t.hidden(M)); } }))
+    MO.hud.setMarks(tg.map((t) => ({ get x() { return t.x; }, get z() { return t.z; }, y: t.my, label: T(t.label), opt: t.optional, get hide() { return t.planted || (t.hidden && t.hidden(M)) || (t.later && t.later(M) && Math.hypot(t.x - MO.player.pos.x, t.z - MO.player.pos.z) > LATER); } }))
       .concat([{ x: MO.level.exit.x, z: MO.level.exit.z, y: 1.8, label: T(D().exitLabel || 'Exit'), exit: true, get hide() { return !exitOn; } }])
       .concat(D().marks ? D().marks(M) : []));       // a mission's own markers (a supply point)
   }
@@ -43,6 +44,7 @@
   M.begin = (fromCp) => {
     const L = MO.level, P = MO.player, def = D(); if (MO.save.last !== def.id) { MO.save.last = def.id; MO.store(); }      // (Play again after a finish: come back to this one)
     if (fromCp && !MO.mp) { const g = M.tally(); before = [g.k, g.s, g.h]; } else before = [0, 0, 0];      // (what you did before you fell counts at the end, as the time does)
+    if (MO.service) MO.service.start(!fromCp ? 'top' : resumed ? 'save' : 'cp');
     if (resumed && fromCp) before = resumed; resumed = null;
     MO.enemies.clear(); MO.squad.clear(); fuses.length = 0; prog = 0; active = null; exitOn = false; M.done = 0; M.opt = 0; failLine = ''; cpT = 0;
     if (!fromCp) cp = null;
@@ -122,6 +124,7 @@
     const pts = (M.time < par[0] ? 2 : M.time < par[1] ? 1 : 0) + (acc >= 0.45 ? 2 : acc >= 0.28 ? 1 : 0) + (M.retries === 0 ? 1 : 0);
     const grade = ['Ragged', 'Loud', 'Steady', 'Clean', 'Sharp', 'Textbook'][pts];
     const sv = MO.save.missions[def.id] || {}; sv.done = true; sv.best = Math.max(sv.best || 0, pts); if (M.vet) sv.vet = 1; sv.time = sv.time ? Math.min(sv.time, Math.round(M.time)) : Math.round(M.time); MO.save.missions[def.id] = sv; delete MO.save.last; if (MO.save.cp && MO.save.cp.id === def.id) delete MO.save.cp; MO.store();      // (finished: next time, open on the next one not yet beaten)
+    if (MO.service) { MO.service.finish(pts, acc); MO.service.results(document.getElementById('rc-done')); }
     const $ = (id) => document.getElementById(id), mm = Math.floor(M.time / 60), ss = Math.floor(M.time % 60);
     $('g-line').textContent = T(def.doneLine); $('g-grade').textContent = T(grade);
     $('g-of').textContent = T('Grade {n} of 6', { n: pts + 1 }) + (pts < 5 ? '. ' + T('For the top grade: under {t}, {a}% accuracy or better, and no retries.', { t: Math.floor(par[0] / 60) + ':' + String(par[0] % 60).padStart(2, '0'), a: 45 }) : '');

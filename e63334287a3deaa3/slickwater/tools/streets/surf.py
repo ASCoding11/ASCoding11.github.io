@@ -32,7 +32,7 @@ def plane():
     for i, p in enumerate(P):
         for ox in (-N, 0, N):
             for oy in (-H, 0, H): q = np.hypot(X - p[0] - ox, Y - p[1] - oy); k = q < best; sec = np.where(k, best, np.minimum(sec, q)); idx = np.where(k, i, idx); best = np.minimum(best, q)
-    pal = np.array([[0.43, 0.41, 0.32], [0.37, 0.36, 0.26], [0.30, 0.29, 0.21], [0.27, 0.24, 0.18], [0.225, 0.195, 0.15]]); lev = R.choice(5, 110, p=[0.24, 0.24, 0.2, 0.18, 0.14]); col = pal[lev[idx]] * (0.85 + 0.3 * R.rand(110))[idx][..., None]
+    pal = np.array([[0.43, 0.41, 0.32], [0.37, 0.36, 0.26], [0.30, 0.29, 0.21], [0.29, 0.27, 0.2], [0.255, 0.235, 0.175]]); lev = R.choice(5, 110, p=[0.24, 0.24, 0.2, 0.18, 0.14]); col = pal[lev[idx]] * (0.85 + 0.3 * R.rand(110))[idx][..., None]
     hgt = lev[idx] / 5.0; hs = wide(hgt[..., None], 1.2)[..., 0]; e = np.clip((sec - best) / 3.5, 0, 1); col = col * (0.88 + 0.12 * e)[..., None] * (0.45 + 0.55 * d[..., None]) * (0.86 + 0.28 * noise(6, 9))[..., None]; nn = normal(hs, 3.0) + n * [0.5, 0.5, 0]; return col, nn / np.linalg.norm(nn, axis=-1, keepdims=True)
 def paint():
     # old paint on cast iron: runs, chips, a film of street dirt; nearly even

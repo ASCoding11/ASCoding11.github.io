@@ -39,7 +39,7 @@
     return g;
   }
 
-  H.clear = function () { var h = H.h; if (h) { if (h.g.parent) h.g.parent.remove(h.g); if (h.cone.parent) h.cone.parent.remove(h.cone); var i = RP.G.ents.indexOf(h.ent); if (i >= 0) RP.G.ents.splice(i, 1); } H.h = null; H.wait = 0; stopSound(); };
+  H.clear = function () { var h = H.h; if (h) { if (h.g.parent) h.g.parent.remove(h.g); if (h.cone.parent) h.cone.parent.remove(h.cone); [h.g, h.cone].forEach(function (g) { g.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); }); var i = RP.G.ents.indexOf(h.ent); if (i >= 0) RP.G.ents.splice(i, 1); } H.h = null; H.wait = 0; stopSound(); };
 
   function spawn(p) {
     var g = build(), cone = g.userData.cone;

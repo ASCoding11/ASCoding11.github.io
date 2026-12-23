@@ -1,0 +1,147 @@
+[
+{
+"id": "croissant",
+"yaw": 0.5,
+"pitch": 0.45,
+"roll": 0.12,
+"w": 768,
+"h": 768
+},
+{
+"id": "strawberry_chocolate_cake",
+"yaw": 0.3,
+"pitch": 0.42,
+"roll": 0,
+"w": 768,
+"h": 768
+},
+{
+"id": "rubber_duck_toy",
+"yaw": -0.55,
+"pitch": 0.12,
+"roll": 0,
+"w": 768,
+"h": 768
+},
+{
+"id": "security_camera_01",
+"yaw": 0.75,
+"pitch": 0.1,
+"roll": 0,
+"w": 768,
+"h": 768
+},
+{
+"id": "security_camera_02",
+"yaw": -0.7,
+"pitch": 0.12,
+"roll": 0,
+"w": 768,
+"h": 768
+},
+{
+"id": "Megaphone_01",
+"yaw": 0.45,
+"pitch": 0.12,
+"roll": 0.15,
+"w": 768,
+"h": 768
+},
+{
+"id": "vintage_pocket_watch",
+"yaw": 0.35,
+"pitch": 0.1,
+"roll": -0.2,
+"w": 768,
+"h": 768
+},
+{
+"id": "Ukulele_01",
+"yaw": 0.35,
+"pitch": 0.05,
+"roll": -0.45,
+"w": 768,
+"h": 768
+},
+{
+"id": "food_avocado_01",
+"yaw": 0.4,
+"pitch": 0.1,
+"roll": 0.35,
+"rimI": 6,
+"w": 768,
+"h": 768
+},
+{
+"id": "boombox",
+"yaw": 0.4,
+"pitch": 0.12,
+"roll": -0.06,
+"w": 768,
+"h": 768
+},
+{
+"id": "food_lime_01",
+"yaw": 0.4,
+"pitch": 0.3,
+"roll": 0.5,
+"w": 512,
+"h": 512
+},
+{
+"id": "food_pomegranate_01",
+"yaw": 0.4,
+"pitch": 0.3,
+"roll": 0.2,
+"w": 768,
+"h": 768
+},
+{
+"id": "food_kiwi_01",
+"yaw": 0.4,
+"pitch": 0.3,
+"roll": 0.9,
+"w": 512,
+"h": 512
+},
+{
+"id": "group",
+"make": "can",
+"as": "can",
+"yaw": 1.12,
+"pitch": 0.1,
+"roll": -0.2,
+"w": 768,
+"h": 768
+},
+{
+"id": "group",
+"make": "phone",
+"as": "phone",
+"yaw": -0.55,
+"pitch": 0.12,
+"roll": 0.2,
+"w": 768,
+"h": 768
+},
+{
+"id": "group",
+"make": "perfume",
+"as": "perfume",
+"yaw": 0.4,
+"pitch": 0.12,
+"key": "#ffd9a0",
+"w": 768,
+"h": 768
+},
+{
+"id": "group",
+"make": "pigeon",
+"as": "pigeon",
+"yaw": -0.45,
+"pitch": 0.08,
+"key": "#ffe2b8",
+"w": 768,
+"h": 768
+}
+]

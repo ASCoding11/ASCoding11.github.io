@@ -25,6 +25,7 @@
         'To land, tap Gear, slow down and come in from behind the carrier, or hold Land and the landing officer will land her for you.')
     ],
     loadout: { bombs: 2, rockets: 4 },
+    par: 480,
     medals: [
       { text: 'Finish in under 8 minutes', ok: s => s.time < 480 },
       { text: 'Land on the deck by hand', ok: s => s.landedByHand > 0 },

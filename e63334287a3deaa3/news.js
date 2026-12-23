@@ -117,6 +117,77 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.170.3', title: 'Rimshot: fairer matches between all 15 ballers', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Voltrex and Pip lost far too often and Otis won too often. Now all fifteen ballers and heroes win between 42 and 59 of every 100 bot matches at every level, in one-minute games and in games to 11, 15 or 21.',
+      'Pip and Voltrex are sharper shooters, Otis and Bo are quicker, Nav moves faster, Cinder jumps higher and some heights changed. Everyone still has 20 skill points.',
+      'Bulwark\'s Force Field lasts 7 seconds, up from 5.']},
+    {date: '2026-12-23', version: '2.170.2', title: 'Boostball: bots go up for high balls', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Bots now read a high ball dropping into their goal: they get back, line up, and jump or double-jump to knock it clear. Before, lobs almost always went in.',
+      'How well depends on the level: Rookies still let most lobs in, All-Stars stop most of them.',
+      'Your bot teammates do it for you too, in practice, in the season and online.']},
+    {date: '2026-12-23', version: '2.170.1', title: 'Fastbreak: a fair fight on every level', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The computer\'s shots no longer get a hidden boost, and both teams now run, jump, shoot and steal by the same rules. Harder levels just play smarter: tighter defense, quicker help and better shots.',
+      'A hand in your face now really shrinks the green window on your shot meter, so work for the open look.',
+      'Grabbing a rebound in the air no longer carries you out of bounds, and the game is lighter to draw.']},
+    {date: '2026-12-23', version: '2.170', title: 'New intro film on the home page', kind: 'feature',
+     tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
+      'The home page now opens with a half-minute film of two campuses, Chicago\'s Hyde Park and Princeton, drawn live in your browser.',
+      'It plays once. Skip it any time with the button or Esc, and watch it again from the link at the bottom of the home page.',
+      'On Chromebooks and older computers the home page opens straight away instead.']},
+    {date: '2026-12-23', version: '2.169', title: 'Home page: five more sites to open', kind: 'feature',
+     tags: ['Home page'], items: [
+      'The Experiments tab now opens Movi, GeoHistory, Where Have You Been?, The Pantry and Avenue & Me.',
+      'Avenue & Me is for students who were emailed a code.']},
+    {date: '2026-12-23', version: '2.168.8', title: 'Pitchside is lighter to draw', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'The match draws about half as many shapes on computers and a third fewer on phones, which helps slow laptops.',
+      'Players far from the camera and shadows use simpler shapes, and stands you can\'t see are skipped.',
+      'The rules, the difficulty and the players up close are the same as before.']},
+    {date: '2026-12-23', version: '2.168.7', title: 'A new picture when you share ASCoding', kind: 'fix',
+     items: [
+      'Send a friend the link and the preview now shows real gameplay, the Docket study planner and the ASCoding logo.']},
+    {date: '2026-12-23', version: '2.168.6', title: 'Blitzline: quicker games with less waiting', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'A Standard game takes about half as long: less waiting between plays, and quarters of 2:30.',
+      'Press Space (or A on a gamepad), or tap the field, to skip ahead after a play, on field goals and between quarters.',
+      'Want the full match? Long still has six-minute quarters.']},
+    {date: '2026-12-23', version: '2.168.5', title: 'Hunch: the leaderboard is back in reach', kind: 'fix',
+     tags: ['Hunch'], items: [
+      'Hunch\'s Leaderboard button was hidden behind the puzzle. It\'s now in your Statistics, which also open when you finish.']},
+    {date: '2026-12-23', version: '2.168.4', title: 'Blockstorm\'s loading screen now shows real progress', kind: 'fix',
+     tags: ['Blockstorm'], items: [
+      'While Blockstorm loads you see the controls, a tip and how much has really arrived.',
+      'If part of the game does not arrive, it says so and gives you a Try again button.']},
+    {date: '2026-12-23', version: '2.168.3', title: 'Tidier menus on phones, and a fixed Engineering page', kind: 'fix',
+     items: [
+      'The menu at the top takes two lines on a phone instead of three, so every page starts sooner.',
+      'Project Daedalus shows its own build steps instead of the flying car\'s.',
+      'Hype Cycle Exchange keeps trying to connect by itself when the school Wi-Fi drops.']},
+    {date: '2026-12-23', version: '2.168.2', title: 'Prompted: smarter prompt pasting and safer drafts', kind: 'fix',
+     tags: ['Prompted'], link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'Deadlines rechecked with the schools: UChicago is due January 4, not January 5. Northwestern, Georgia Tech and Boston University are corrected too.',
+      'Paste a messy supplement page and get clean prompts: headings are skipped and "answer each in 50 words" fills in every limit.',
+      'Your last words are saved even if you close the tab mid-sentence, and two open tabs no longer overwrite each other.',
+      'Fold away schools you\'re done with, clear the example in one tap, and see which early deadlines have passed.']},
+    {date: '2026-12-23', version: '2.168.1', title: 'Docket: a sharper study planner', kind: 'fix',
+     tags: ['Docket'], link: {text: 'Open Docket', href: '/docket/'}, items: [
+      'Your plan comes first, with a Now marker on the session you should be in and one-tap fixes for anything past due.',
+      'Better guesses: Final drafts and final projects no longer count as exams, and far-off work isn\'t called impossible.',
+      'Edit your activities, undo almost anything, and back up your plan to a file.',
+      'Typing a time, a second Canvas import and two open tabs now all work the way they should.']},
+    {date: '2026-12-23', version: '2.168', title: 'New page: ASCoding Outreach', kind: 'feature',
+     tags: ['Site'], link: {text: 'Open the Outreach page', href: '/outreach/'}, items: [
+      'We will donate 10% of our profits to causes like climate change and cancer research, and to infrastructure projects in Indian villages.',
+      'Read what the promise means on the new Outreach page, linked from the home page.']},
+    {date: '2026-12-22', version: '2.167.4', title: 'Slipstream: a tidier screen on sideways phones', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'The big qualifying and jump start messages no longer sit behind the panels, and the dash no longer covers the timing tower on smaller phones.']},
+    {date: '2026-12-22', version: '2.167.3', title: 'Putt Putt: a clearer menu on sideways phones', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Play, Daily hole, Pass and play and Quick match all fit on the first screen, and the Ranked switch no longer sits on top of Play.']},
     {date: '2026-12-22', version: '2.167.2', title: 'Golf Tour: a tied online match is a tie', kind: 'fix',
      tags: ['Golf Tour'], items: [
       'Finish level at the top of an online match and it now says you tied for first, not that everybody won.',

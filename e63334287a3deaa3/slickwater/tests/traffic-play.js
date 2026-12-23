@@ -10,8 +10,8 @@ let r = await ev(() => {
 }); log(JSON.stringify(r)); ok('one stops for somebody on the road', r !== 'none' && r.hp === 0 && r.d > 2 && r.sp < 2); await shot('t3stop');
 // take it
 r = await ev(() => {
-  const G = RP.G, p = G.player, v = __c.v, n = G.civilians ? G.civilians.length : 0, w = v.ty.wid / 2 + 0.7, s = Math.sin(v.yaw), c = Math.cos(v.yaw); p.pos.set(v.pos.x + c * w, v.pos.y, v.pos.z - s * w); __RP__.sim(6); __RP__.press('enter', true); __RP__.sim(2); __RP__.press('enter', false); __RP__.sim(200); window.__v = v;
-  return { inIt: p.vehicle === v, traffic: !!v.traffic, people: (G.civilians ? G.civilians.length : 0) - n };
+  const G = RP.G, p = G.player, v = __c.v, was = new Set(RP.Peds.list), w = v.ty.wid / 2 + 0.7, s = Math.sin(v.yaw), c = Math.cos(v.yaw); p.pos.set(v.pos.x + c * w, v.pos.y, v.pos.z - s * w); __RP__.sim(6); __RP__.press('enter', true); __RP__.sim(2); __RP__.press('enter', false); __RP__.sim(200); window.__v = v;
+  return { inIt: p.vehicle === v, traffic: !!v.traffic, people: RP.Peds.list.filter(m => !was.has(m) && Math.hypot(m.pos.x - v.pos.x, m.pos.z - v.pos.z) < 30).length };
 }); log(JSON.stringify(r)); ok('its car can be taken, driver out', r.inIt && !r.traffic && r.people >= 1); await shot('t4taken');
 // ram another
 r = await ev(() => {
