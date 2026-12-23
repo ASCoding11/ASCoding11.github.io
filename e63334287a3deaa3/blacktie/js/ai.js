@@ -319,6 +319,12 @@
   // progress (kills, plus a little per few seconds of fighting) to reach tiers 2..5; free roam climbs more slowly
   function need(l) { return (RP.G.mission && RP.G.mission.def.free ? [0, 3, 7, 12, 18] : [0, 2, 5, 9, 14])[l]; }
   function check() { for (var l = 4; l >= 1; l--) if (AL.prog >= need(l) && AL.level < l + 1) { set(l + 1); break; } }
+  // is anybody after you: men on foot, a car with its crew still in it, the helicopter?
+  AI.hunted = function () {
+    if (AI.squad && AI.squad.on) return true;
+    var p = RP.G.player, h = RP.Heli && RP.Heli.h; if (h && (h.state === 'in' || h.state === 'orbit')) return true;
+    return !!p && RP.Vehicles.list.some(function (v) { return v.ai && !v.dead && !v.ai.out && v.pos.distanceTo(p.pos) < 140; });
+  };
   AL.step = function (dt) {
     if (!AL.enabled || AL.level === 0) return;
     var p = RP.G.player, since = RP.G.time - AL.seenT;

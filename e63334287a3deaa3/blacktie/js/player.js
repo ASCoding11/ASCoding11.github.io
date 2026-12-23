@@ -164,7 +164,7 @@
     if (upperFree && !p.wheelOpen) { stepWeapon(p, dt); stepThrow(p, dt); }
     if (p.melee) stepMelee(p, dt);
     // ---- health regen, stamina, noise, visibility
-    var calm = !RP.AI.squad.on, upTo = TU.maxHealth * (calm ? 1 : TU.regenTo);
+    var calm = !RP.AI.hunted(), upTo = TU.maxHealth * (calm ? 1 : TU.regenTo);
     if (p.hp < upTo && RP.G.time - p.lastHit > (calm ? TU.calmDelay : TU.regenDelay)) p.hp = Math.min(upTo, p.hp + (calm ? TU.calmRate : TU.regenRate) * dt);
     p.recoilP = M.approach(p.recoilP, 0, (d.recover || 15) * D2R * (p.fireHeld ? 0.25 : 1), dt);
     p.recoilY = M.approach(p.recoilY, 0, (d.recover || 15) * D2R, dt);
