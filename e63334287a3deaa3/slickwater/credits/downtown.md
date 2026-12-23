@@ -43,3 +43,5 @@ Drawn from the database alone, without a report: Mariners' Temple, the First Pre
 SoHo (js/city/landmarks/sohorows.js): the building records of the two SoHo-Cast Iron historic districts, NYC Open Data gpmc-yuvp, joined to the City's 3D model. Shades of brick, shops, fire stairs, water tanks and painted advertisements are ours, and so are the firms on them.
 
 The Seaport (js/city/landmarks/fultonstreet.js, downtownrows.js): Schermerhorn Row and its neighbours from the same records of the City (South Street Seaport Historic District); the furniture of Fulton Street, its strings of bulbs and the anchor are ours.
+
+478 Broadway (js/city/landmarks/downtownmore.js): SoHo-Cast Iron Historic District designation report (LP-0768, 1973), New York City Landmarks Preservation Commission.

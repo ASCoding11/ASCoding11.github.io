@@ -352,5 +352,7 @@
 {"area": "midtown east", "name": "Park Avenue lobbies, 48th Street", "at": [907, 1.8, -245, 60, 5]},
 {"area": "midtown east", "name": "Third Avenue, 48th to 55th", "at": [1212, 14, -200, 0, 0]},
 {"area": "villages", "name": "St Mark's Place, shops above and below", "at": [1350, 1.7, 2928, 20, 10]},
-{"area": "downtown", "name": "The ferry terminal on Pier 11", "at": [1430, 20, 6215, -20, -18]}
+{"area": "downtown", "name": "The ferry terminal on Pier 11", "at": [1430, 20, 6215, -20, -18]},
+{"area": "soho", "name": "478 Broadway, Hunt's iron store", "at": [884, 1.7, 4138, 85, 20]},
+{"area": "tribeca", "name": "Footbridge over Harrison Street", "at": [222, 1.7, 4831, 250, 6]}
 ]
