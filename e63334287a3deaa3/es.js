@@ -42,6 +42,8 @@
     "Open WWII: Frontline": "Abrir WWII: Frontline", "More about WWII: Frontline": "Más sobre WWII: Frontline",
     "Open Updraft": "Abrir Updraft", "More about Updraft": "Más sobre Updraft",
     "Open Tumble Trials": "Abrir Tumble Trials", "More about Tumble Trials": "Más sobre Tumble Trials",
+    "Open Curb Club": "Abrir Curb Club", "More about Curb Club": "Más sobre Curb Club", "Skateboarding": "Skate", "New · Skateboarding": "Nuevo · Skate", "4 spots": "4 lugares", "40 goals": "40 objetivos",
+    "Two minutes, one board, and a combo you don't want to drop.": "Dos minutos, una tabla y un combo que no quieres perder.",
     "Open Turbo Trail": "Abrir Turbo Trail", "More about Turbo Trail": "Más sobre Turbo Trail",
     "Open Spire": "Abrir Spire", "More about Spire": "Más sobre Spire",
     "Open Asteroid Run": "Abrir Asteroid Run", "More about Asteroid Run": "Más sobre Asteroid Run",

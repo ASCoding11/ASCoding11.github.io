@@ -7,8 +7,9 @@
  * email. So everything here is read and written by the server only, and the page never touches these collections:
  *
  *   marketListings/{id}       seller, sellerName, title, desc, price (cents), cat, cond, area, contact (private),
- *                             photos (how many), status (active | pending | sold | removed | hidden), feePct,
- *                             offers / top (open offers and the highest one, shown on the card), deal (accepted offer)
+ *                             photos (how many), status (active | pending | sold | removed | hidden | banned), feePct,
+ *                             offers / top (open offers and the highest one, shown on the card), deal (accepted offer),
+ *                             chk (the version of the explicit-words list it last passed, RULES in _explicit.js)
  *   marketPhotos/{id}_{n}     data (JPEG bytes), one row per photo
  *   marketOffers/{id}         one haggling thread per buyer per listing: listing, buyer, buyerName, buyerEmail, seller,
  *                             amount (the price on the table), by (who named it), status (open | accepted | declined |
@@ -19,8 +20,15 @@
  * Money: the buyer pays on Stripe's own page and Stripe sends it on to the seller's connected account (a
  * "destination charge"), so the site never holds anyone's money. Out of the seller's payout come the site's cut
  * (FEE_PERCENT) and Stripe's card fee, which Stripe otherwise bills to the site.
+ *
+ * Nothing explicit can be sold (_explicit.js holds the words): a new listing, an edit or an offer note that breaks the
+ * rule is refused, and a listing that was already up when the rule (or a new word) came in is taken down the next time
+ * someone opens the Marketplace (sweep). A listing taken down this way is "banned": nobody can open it except its seller
+ * and the admins, its photos are no longer served to anyone, and its open offers are closed.
  */
 import { DOCS, FS, googleToken, googleUser, stripe, json, cors, allowedOrigin } from './_lib.js';
+import { OWNERS } from './_captains.js';
+import { isExplicit, RULES } from './_explicit.js';
 
 // The site's cut of each sale, in percent. 0 while the marketplace is getting started; change it to 10 to take 10%
 // (or set MARKET_FEE_PERCENT in Cloudflare, which wins). A listing keeps the cut it was posted with.
@@ -32,6 +40,7 @@ const MIN_PRICE = 100, MAX_PRICE = 500000;                 // cents: $1 to $5,00
 const MAX_LISTINGS = 30, MAX_PHOTOS = 3, MAX_PHOTO_BYTES = 450000, MAX_HIST = 40;
 const PAY_WINDOW = 35 * 60 * 1000;                        // while a buyer is on Stripe's page the deal can't be cancelled
 const HIDE_AT_REPORTS = 3;
+const SWEEP_CHECKS = 20, SWEEP_BANS = 8;                   // at most this many per visit, to stay inside Cloudflare's limits
 export const CATS = ['electronics', 'books', 'clothing', 'sports', 'games', 'home', 'bikes', 'other'];
 export const CONDS = ['new', 'likenew', 'good', 'fair'];
 
@@ -134,9 +143,12 @@ function text(v, max) { return String(v === undefined || v === null ? '' : v).re
 function leaks(s) {
   return /@|https?:|www\.|\.(com|net|org|io|me|gg)\b/i.test(s) || /(?:\d[\s().+-]*){7,}/.test(s);
 }
+const NO_EXPLICIT = 'Nothing explicit can be sold or written here: no sexual or adult items, services, pictures or language.';
 const NO_CONTACT = 'Leave out phone numbers, emails, links and usernames. You and the other person get each other’s details once the item is paid for.';
 function cents(v) { const n = Math.round(Number(v)); if (!Number.isFinite(n) || n < MIN_PRICE || n > MAX_PRICE) throw new Err(400, 'Prices go from $1 to $5,000.'); return n; }
+// The site's two owners (OWNERS in miles.js, by account), and anyone in MARKET_ADMINS.
 function isAdmin(env, user) {
+  if (user && OWNERS.includes(user.uid)) return true;
   return !!user && !!user.email && String((env && env.MARKET_ADMINS) || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean).includes(user.email.toLowerCase());
 }
 function backUrl(v, env) {
@@ -145,6 +157,37 @@ function backUrl(v, env) {
   if (!allowedOrigin(u.origin, env)) throw new Err(400, 'Bad return page.');
   u.hash = ''; u.search = '';
   return u;
+}
+
+// ---------- explicit listings ----------
+function breaksRule(l) { return isExplicit(l.title) || isExplicit(l.desc) || isExplicit(l.area); }
+// A listing as the rule sees it: one that was posted before the rule and breaks it counts as banned straight away, even
+// if sweep hasn't written that down yet. (Sold ones stay: they are both people's record of the sale.)
+function judge(d) {
+  if (d && (d.data.status === 'active' || d.data.status === 'pending') && d.data.chk !== RULES && breaksRule(d.data)) d.data.status = 'banned';
+  return d;
+}
+async function getListing(env, id) { return judge(await getDoc(env, 'marketListings', id)); }
+// Goes through the listings that are up and haven't been checked against the current words, a few per visit: notes the
+// ones that pass, takes down the ones that don't. Returns the ones that may be shown. If the writing fails, nothing
+// explicit is shown anyway and the next visit tries again.
+async function sweep(env, rows) {
+  const todo = rows.filter(d => d.data.chk !== RULES), now = todo.slice(0, SWEEP_CHECKS), later = new Set(todo.slice(SWEEP_CHECKS));
+  if (!todo.length) return rows;
+  now.forEach(judge);
+  const bad = now.filter(d => d.data.status === 'banned'), good = now.filter(d => d.data.status !== 'banned');
+  try {
+    if (good.length) await commit(env, good.map(d => put('marketListings', d.id, { chk: RULES }, { merge: true, at: d.at })));
+    for (const d of bad.slice(0, SWEEP_BANS)) await ban(env, d);
+  } catch (e) { /* next visit */ }
+  return rows.filter(d => d.data.status !== 'banned' && !later.has(d));
+}
+async function ban(env, d) {
+  const offers = await find(env, 'marketOffers', 'listing', d.id), now = Date.now();
+  if (offers.some(o => o.data.status === 'accepted' && now - (o.data.payStarted || 0) < PAY_WINDOW)) return;   // someone is on Stripe's page: wait until they're done
+  const w = [put('marketListings', d.id, { status: 'banned', updated: now, offers: 0, top: 0, deal: '' }, { merge: true, at: d.at })];
+  for (const o of offers) if (o.data.status === 'open' || o.data.status === 'accepted') w.push(put('marketOffers', o.id, { status: 'closed', updated: now }, { merge: true }));
+  await commit(env, w);
 }
 
 // What anyone may see of a listing. The seller also gets their own private fields back.
@@ -209,6 +252,8 @@ function listingFields(body, old) {
   if (!f.area) throw new Err(400, 'Say roughly where it is (a town or a school is enough).');
   if (f.contact.length < 3) throw new Err(400, 'Add how the buyer can reach you. Only someone who has paid sees it.');
   if (leaks(f.title) || leaks(f.desc) || leaks(f.area)) throw new Err(400, NO_CONTACT);
+  if (breaksRule(f) || isExplicit(f.contact)) throw new Err(400, NO_EXPLICIT);
+  f.chk = RULES;
   return f;
 }
 function photoWrites(id, photos, had) {
@@ -234,7 +279,7 @@ async function create(env, user, body) {
 }
 async function ownListing(env, user, id, adminToo) {
   if (!ID_RE.test(String(id || ''))) throw new Err(404, 'That listing is gone.');
-  const d = await getDoc(env, 'marketListings', id);
+  const d = await getListing(env, id);
   if (!d || d.data.status === 'removed') throw new Err(404, 'That listing is gone.');
   if (d.data.seller !== user.uid && !(adminToo && isAdmin(env, user))) throw new Err(403, 'That isn’t your listing.');
   return d;
@@ -264,8 +309,8 @@ async function remove(env, user, body) {
 }
 async function report(env, user, body) {
   if (!ID_RE.test(String(body.id || ''))) throw new Err(404, 'That listing is gone.');
-  const d = await getDoc(env, 'marketListings', body.id);
-  if (!d || d.data.status === 'removed') throw new Err(404, 'That listing is gone.');
+  const d = await getListing(env, body.id);
+  if (!d || d.data.status === 'removed' || d.data.status === 'banned') throw new Err(404, 'That listing is gone.');
   if (d.data.seller === user.uid) throw new Err(400, 'That’s your own listing.');
   const fresh = await commit(env, [put('marketReports', d.id + '_' + user.uid, { listing: d.id, uid: user.uid, reason: text(body.reason, 300), at: Date.now() }, { create: true })]);
   if (fresh) {
@@ -279,13 +324,13 @@ async function report(env, user, body) {
 // ---------- reading ----------
 async function listings(env, user) {
   const uid = user ? user.uid : '';
-  const rows = (await find(env, 'marketListings', 'status', ['active', 'pending'], 300)).sort((a, b) => b.data.created - a.data.created);
+  const rows = (await sweep(env, await find(env, 'marketListings', 'status', ['active', 'pending'], 300))).sort((a, b) => b.data.created - a.data.created);
   return { listings: rows.map(d => { const v = listingView(d, uid); delete v.desc; delete v.contact; return v; }), config: config(env) };
 }
 async function listing(env, user, q) {
   const id = String(q.get('id') || ''), uid = user ? user.uid : '';
   if (!ID_RE.test(id)) throw new Err(404, 'That listing is gone.');
-  const d = await getDoc(env, 'marketListings', id);
+  const d = await getListing(env, id);
   const admin = isAdmin(env, user);
   if (!d || d.data.status === 'removed') throw new Err(404, 'That listing is gone.');
   const mine = d.data.seller === uid;
@@ -298,6 +343,7 @@ async function listing(env, user, q) {
     const o = await getDoc(env, 'marketOffers', await offerId(id, uid));
     if (o) out.offer = offerView(o, uid, d);
   }
+  if (d.data.status === 'banned' && !mine && !admin) throw new Err(404, 'That listing is gone.');
   // Sold, or hidden after reports: only the two people in the deal (and the admin) still see it.
   if ((d.data.status === 'sold' || d.data.status === 'hidden') && !mine && !admin && !(out.offer && out.offer.status === 'paid')) throw new Err(404, 'That listing is gone.');
   return out;
@@ -307,6 +353,7 @@ async function mine(env, user) {
   const [selling, buying, incoming, seller] = await Promise.all([
     find(env, 'marketListings', 'seller', uid), find(env, 'marketOffers', 'buyer', uid), find(env, 'marketOffers', 'seller', uid), sellerState(env, uid)]);
   const theirs = await getDocs(env, 'marketListings', buying.map(o => o.data.listing));
+  selling.forEach(judge); Object.values(theirs).forEach(judge);
   const labels = {};
   incoming.sort((a, b) => a.data.created - b.data.created).forEach(o => { labels[o.id] = 'Buyer ' + (labels['#' + o.data.listing] = (labels['#' + o.data.listing] || 0) + 1); });
   return {
@@ -314,7 +361,7 @@ async function mine(env, user) {
     incoming: incoming.map(o => Object.assign(offerView(o, uid), { label: labels[o.id] })),
     buying: buying.sort((a, b) => b.data.updated - a.data.updated).map(o => {
       const l = theirs[o.data.listing], v = offerView(o, uid, l);
-      v.item = l && l.data.status !== 'removed' ? { price: l.data.price, photos: l.data.photos || 0, status: l.data.status, area: l.data.area, updated: l.data.updated } : null;
+      v.item = l && l.data.status !== 'removed' && l.data.status !== 'banned' ? { price: l.data.price, photos: l.data.photos || 0, status: l.data.status, area: l.data.area, updated: l.data.updated } : null;
       return v;
     }),
     seller: { ready: seller.ready, started: seller.started }, config: config(env), admin: isAdmin(env, user)
@@ -322,8 +369,9 @@ async function mine(env, user) {
 }
 async function photo(env, q) {
   const id = String(q.get('id') || ''), n = Number(q.get('n') || 0);
-  const d = ID_RE.test(id) && n >= 0 && n < MAX_PHOTOS && Number.isInteger(n) ? await getDoc(env, 'marketPhotos', id + '_' + n) : null;
-  if (!d || !d.data.data) return new Response('Not found', { status: 404 });
+  const ok = ID_RE.test(id) && n >= 0 && n < MAX_PHOTOS && Number.isInteger(n);
+  const [d, l] = ok ? await Promise.all([getDoc(env, 'marketPhotos', id + '_' + n), getListing(env, id)]) : [null, null];
+  if (!d || !d.data.data || !l || l.data.status === 'removed' || l.data.status === 'banned') return new Response('Not found', { status: 404 });
   const bin = atob(d.data.data.$bytes), bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new Response(bytes, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' } });
@@ -331,7 +379,7 @@ async function photo(env, q) {
 
 // ---------- haggling ----------
 function entry(by, amount, note, kind) { const e = { by, amount, at: Date.now() }; if (note) e.note = note; if (kind) e.kind = kind; return e; }
-function note(v) { const s = text(v, 200); if (leaks(s)) throw new Err(400, NO_CONTACT); return s; }
+function note(v) { const s = text(v, 200); if (leaks(s)) throw new Err(400, NO_CONTACT); if (isExplicit(s)) throw new Err(400, NO_EXPLICIT); return s; }
 function push(o, e) { return (o.hist || []).concat([e]).slice(-MAX_HIST); }
 // The two rows that change when a price is agreed: the thread, and the listing it reserves.
 function acceptWrites(l, oid, o, amount, hist) {
@@ -344,8 +392,8 @@ function acceptWrites(l, oid, o, amount, hist) {
 async function offer(env, user, body) {
   const id = String(body.listing || '');
   if (!ID_RE.test(id)) throw new Err(404, 'That listing is gone.');
-  const l = await getDoc(env, 'marketListings', id);
-  if (!l || l.data.status === 'removed' || l.data.status === 'hidden') throw new Err(404, 'That listing is gone.');
+  const l = await getListing(env, id);
+  if (!l || l.data.status === 'removed' || l.data.status === 'hidden' || l.data.status === 'banned') throw new Err(404, 'That listing is gone.');
   if (l.data.seller === user.uid) throw new Err(400, 'That’s your own listing.');
   if (l.data.status !== 'active') throw new Err(409, 'Someone else has a deal on this one. It comes back if they don’t pay.');
   const amount = Math.min(cents(body.amount), l.data.price), n = note(body.note), now = Date.now();
@@ -373,8 +421,8 @@ async function respond(env, user, body) {
   const d = await getDoc(env, 'marketOffers', oid);
   if (!d || (d.data.buyer !== user.uid && d.data.seller !== user.uid)) throw new Err(404, 'That offer is gone.');
   const o = d.data, me = o.buyer === user.uid ? 'buyer' : 'seller', now = Date.now();
-  const l = await getDoc(env, 'marketListings', o.listing);
-  if (!l) throw new Err(404, 'That listing is gone.');
+  const l = await getListing(env, o.listing);
+  if (!l || (l.data.status === 'banned' && (act === 'accept' || act === 'counter'))) throw new Err(404, 'That listing is gone.');
   const paying = o.status === 'accepted' && now - (o.payStarted || 0) < PAY_WINDOW;
   let w;
 
@@ -416,7 +464,7 @@ async function pay(env, user, body) {
   const o = d.data;
   if (o.status === 'paid') throw new Err(409, 'You’ve already paid for this.');
   if (o.status !== 'accepted') throw new Err(409, 'There’s no agreed price to pay yet.');
-  const l = await getDoc(env, 'marketListings', o.listing);
+  const l = await getListing(env, o.listing);
   if (!l || l.data.status !== 'pending' || l.data.deal !== oid) throw new Err(409, 'This deal fell through.');
   const s = await sellerState(env, o.seller);
   if (!s.ready) throw new Err(409, 'The seller can’t be paid yet. Try again later.');
