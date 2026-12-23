@@ -121,8 +121,18 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #tourbar{position:absolute;left:50%;bottom:calc(24px + var(--b));transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px}
 #tourbar button{white-space:nowrap;border:0;background:transparent;border-radius:999px;height:40px;padding:0 16px;font-weight:500;font-size:14.5px}
 #tourbar button:hover{background:rgba(255,255,255,.1)}
+/* at a door that leads up or down inside something tall */
+#ride{position:absolute;left:50%;bottom:calc(24px + var(--b));transform:translate(-50%,10px);display:flex;align-items:center;gap:4px;padding:4px 4px 4px 18px;font-size:14.5px;opacity:0;visibility:hidden;transition:opacity .25s linear,transform .35s var(--ease),visibility 0s .3s}
+#ride.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s linear,transform .35s var(--ease)}
+#ride span{color:var(--ink-2);margin-right:6px;white-space:nowrap}
+#ride button{white-space:nowrap;border:0;background:rgba(255,255,255,.1);border-radius:999px;height:40px;padding:0 16px;font-weight:600;font-size:14.5px}
+#ride button:hover{background:var(--ink);color:#0B0C0E}
+#ride kbd{font:500 12px/1 var(--mono);opacity:.65;margin-right:8px}
 .touring .tools,.touring #stick,.touring #keys,.touring #lift{display:none!important}
 
+#hud:has(#ride.on) #keys{opacity:0}
+@media (min-width:641px) and (max-width:1120px){#tourbar{left:calc(16px + var(--l));transform:none}}   /* room for the card beside it */
+@media (max-width:1180px){#ride{left:calc(16px + var(--l));transform:translateY(10px)}#ride.on{transform:none}.touch #ride{left:50%;transform:translate(-50%,10px)}.touch #ride.on{transform:translate(-50%,0)}}
 @media (max-width:900px){.tools button span{display:none}.tools button{padding:0 10px;min-width:44px;height:44px}}
 @media (max-width:640px){
   #start{padding-left:calc(22px + var(--l));padding-right:calc(22px + var(--r));padding-bottom:calc(24px + var(--b))}
@@ -131,6 +141,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   #start .back{width:auto;padding:0 16px 0 12px}#start .back span{display:inline}
   .tools .lg{display:none}
   .tl{max-width:60%}#at{position:absolute;top:54px;left:2px;max-width:calc(100vw - 36px)}
+  .touch #ride{bottom:calc(158px + var(--b));padding-left:14px}.touch #ride button{padding:0 13px}
   #map{grid-template-columns:none;grid-template-rows:minmax(0,1fr) 42%}
   #map .side{border-left:0;border-top:1px solid var(--line);padding:14px 8px calc(8px + var(--b))}
   #map h2{font-size:19px}
