@@ -2434,6 +2434,17 @@
 },
 {
 "area": "villages",
+"name": "The old Essex Street market",
+"at": [
+1903,
+1.7,
+3845,
+75,
+8
+]
+},
+{
+"area": "villages",
 "name": "Bowery, the lamp shops",
 "at": [
 1424,
