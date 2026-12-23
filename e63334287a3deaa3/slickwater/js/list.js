@@ -158,6 +158,7 @@
       tops
       garage
       cans
+      transit
       es/cars`,
 
     action: `

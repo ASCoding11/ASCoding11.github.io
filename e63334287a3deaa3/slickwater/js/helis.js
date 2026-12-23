@@ -86,7 +86,7 @@
     var at = function (x, y, z, k, r, g, b) { N.glow(P.x + x * c + z * s, P.y + y, P.z - x * s + z * c, k, r, g, b); }; if (t % 1.1 < 0.1) { at(0, 2.7, -1.3, 1.1, 1, 0.08, 0.05); at(0, 0.5, -0.6, 0.8, 1, 0.08, 0.05); } if (!(RP.night > 0.2)) return;
     at(0.98, 1.74, -4.6, 0.3, 0.9, 0.05, 0.04); at(-0.98, 1.74, -4.6, 0.3, 0.05, 0.8, 0.25); at(0, 2.7, -7, 0.12, 0.7, 0.7, 0.7); if (v.ctl) { at(0, 0.6, 2.05, 0.6, 0.9, 0.9, 0.85); if (v.high < 45) N.spot(P.x + s * (4 + v.high * 0.5), Math.max(0.3, P.y - v.high + 2.5), P.z + c * (4 + v.high * 0.5), 9 + v.high * 0.3, 1.6, 1.55, 1.4); }
   };
-  var disc = null, discs = [], snd = null, sndOf = null;
+  var disc = null, discs = [];
   function blur() {   // what the eye makes of blades that fast: a faint grey plate, darker in two bands that crawl round
     var u = { k: { value: 0 }, a: { value: 0 }, day: { value: 1 } }, m = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: u, vertexShader: 'varying vec2 q; void main() { q = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: 'uniform float k, a, day; varying vec2 q; void main() { float r = length(q), t = atan(q.y, q.x) * 2.0 + a; float b = 0.5 + 0.5 * cos(t); b = pow(b, 5.0); float e = smoothstep(1.0, 0.985, r) * smoothstep(0.08, 0.16, r); vec3 c = mix(vec3(0.045), vec3(0.42, 0.31, 0.05), smoothstep(0.93, 0.945, r)); gl_FragColor = vec4(c * day, e * k * (0.10 + 0.30 * b)); }' });
@@ -103,13 +103,11 @@
   }
   H.frame = function () {
     if (RP.touch) buttons();
-    var n = 0, L = V.list, best = null, bd = 1e9, cam = RP.R.camera.position; for (var i = 0; i < L.length; i++) {
-      var v = L[i]; if (!v.ty.air || !(v.spool > 0.2)) continue; var P = v.rpos || v.pos, d = P.distanceTo(cam); if (d < bd) { bd = d; best = v; } if (d > 600) continue; _q.setFromEuler(_e.set(v.rpitch || 0, v.ryaw == null ? v.yaw : v.ryaw, v.rroll || 0, 'YXZ'));
+    var n = 0, L = V.list, cam = RP.R.camera.position; for (var i = 0; i < L.length; i++) {
+      var v = L[i]; if (!v.ty.air || !(v.spool > 0.2)) continue; var P = v.rpos || v.pos, d = P.distanceTo(cam); if (d > 600) continue; _q.setFromEuler(_e.set(v.rpitch || 0, v.ryaw == null ? v.yaw : v.ryaw, v.rroll || 0, 'YXZ'));
       for (var j = 0; j < 2; j++) { var o = discs[n] || (discs[n] = blur()); n++; o.visible = true; o.u.day.value = 1 - 0.9 * M.clamp(RP.night || 0, 0, 1); o.u.k.value = M.smooth((v.spool - 0.2) / 0.7); o.u.a.value = RP.G.time * (j ? 9 : 5); _p.set(j ? 0.30 : 0, j ? 1.86 : 3.02, j ? -6.42 : -0.45).applyQuaternion(_q); o.position.copy(P).add(_p); o.quaternion.copy(_q).multiply(j ? SIDE : FLAT); o.scale.setScalar(j ? 0.93 : 5.22); }
     }
     for (; n < discs.length; n++) discs[n].visible = false;
-    if (snd && sndOf !== best) { snd.stop(0.4); snd = null; } sndOf = best; if (best && !snd && RP.Audio && RP.Audio.loop) snd = RP.Audio.loop('heli', { pos: best.pos, gain: 0, bus: 'cars', ref: 14, roll: 0.9, fade: 0.3 });
-    if (snd) { snd.at(best.pos.x, best.pos.y + 2, best.pos.z); snd.gain(best.spool * best.spool * 0.9, 0.2); snd.rate(0.45 + 0.6 * best.spool + (best.vy || 0) * 0.006, 0.2); }
   };
 
   // ------------------------------------------------------------------ the pads
@@ -132,5 +130,5 @@
     if (marks) marks.visible = see;
   }
   RP.on('enter', function (v) { if (!v || !v.pad) return; v.pad = null; v.lights = null; RP.emit('crime', { kind: 'theft', pos: v.pos, by: v.driver, victim: null, loud: 40 }); if (!RP.touch) RP.emit('callout', RP.t('Space to climb, C to come down')); });
-  RP.sys.add('helis', { order: 32, step: keep, frame: function () { H.frame(); }, clear: function () { lie.length = last.length = 0; wait = 0; if (snd) { snd.stop(0.1); snd = null; } } });
+  RP.sys.add('helis', { order: 32, step: keep, frame: function () { H.frame(); }, clear: function () { lie.length = last.length = 0; wait = 0; } });
 })();
