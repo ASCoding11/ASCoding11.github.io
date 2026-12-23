@@ -941,6 +941,28 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
 
   // the electricity yard between Tenth and Eleventh: a row of transformers along 41st Street, each in its own stall of concrete, under a steel frame with the wires
   S('tsStoneP', { kind: 0, tex: 'stucco', wall: '#6d4a3c', rough: 0.3 }); S('elGrn', { kind: 0, tex: 'stucco', wall: '#7f8c8e', metal: 0.4, rough: 0.5 }); S('elFin', { kind: 2, bay: 1.6, fh: 0.36, h: 0.2, w: 1.5, mw: 0.1, tex: 'stucco', wall: '#8b9799', sp: '#4c5658', metal: 0.4, rough: 0.5 }); S('elCon', { kind: 0, tex: 'concrete', wall: '#a19d93', jw: 3, jh: 2.4 });
+  // the hotel row on 40th Street between Eighth and Ninth: thin towers shoulder to shoulder. The towers are the city's own; here are their canopies, names and doors
+  // [middle of the hotel's front, canopy's width, front, sign on edge at x, its foot, its length, the word, canopy's style]
+  var ROW40 = [[-469.9, 6, 409.8, -475.1, 15, 12, 'HOTEL', 'nySteel'], [-461, 4.6, 409.8, -445, 15, 14, 'ROOMS', 'tsSteel'], [-441, 4.6, 417.2, -429.6, 12, 14, 'HOTEL', 'tsDark'], [-417.6, 5, 417.1, -414.8, 11, 11, 'ROOMS', 'tsDark']];
+  L.add('hotels40', { x: -460, z: 414, near: 240, high: 36, cut: [],
+    shell: function (k) {
+      ROW40.forEach(function (h, i) {
+        var c = h[0], z = h[2], w = h[1], d = z > 415 ? 5.4 : 2; bladeZ(k, h[3], z, -1, h[4], h[5], h[6]);
+        k.box(c, z - d / 2, w, d, 3.05, 3.4, h[7], { under: true, top: 'tsRoof' }); k.box(c, z - d / 2, w - 0.7, d - 0.7, 3, 3.06, 'tsWarm', { under: true, plain: true }); scr([c + w / 2, z - d - 0.03, c - w / 2, z - d - 0.03], 3.1, 3.36, { kind: 'bulbs', c: '#5a3208', b: 0.3, off: 0.05, rim: 0 });
+        if (d > 3) [-1, 1].forEach(function (e) { k.box(c + e * (w / 2 - 0.3), z - d + 0.3, 0.16, 0.16, 0.1, 3.05, 'tsSteel', { plain: true }); });
+      });
+    },
+    detail: function (k) {
+      ROW40.forEach(function (h, i) {
+        var c = h[0], z = h[2], w = h[1], e;
+        for (e = -1; e < 2; e += 2) { strut(k, [c + e * w * 0.3, 6.2, z], [c + e * w * 0.3, 8.2, z - 1.9], 0.045, 'tsSteel'); k.box(c + e * w * 0.3, z - 1.35, 0.04, 1, 6.5, 7.5, ['red40', 'tsBlue'][(i + (e > 0 ? 1 : 0)) % 2], { plain: true }); k.box(c + e * (w / 2 + 0.5), z - 0.45, 0.7, 0.7, 0.1, 0.75, 'tsStoneP'); k.lathe(c + e * (w / 2 + 0.5), z - 0.45, [[0.1, 0.75], [0.42, 1.15], [0.3, 1.7], [0, 2]], 7, 'nyGr'); }
+        // a luggage cart by the door: a deck, two hoops of brass, cases
+        var x = c + w / 2 - 1.6, y = z - 0.75; k.box(x, y, 1.15, 0.6, 0.22, 0.3, 'red40'); [-0.5, 0.5].forEach(function (q) { k.tube([[x + q, 0.3, y - 0.25], [x + q, 1.7, y - 0.25], [x + q * 0.8, 1.95, y], [x + q, 1.7, y + 0.25], [x + q, 0.3, y + 0.25]], 0.025, 4, 'gold40'); }); k.box(x, y, 0.8, 0.04, 1.92, 1.96, 'gold40', { plain: true, under: true }); k.box(x - 0.18, y, 0.5, 0.3, 0.3, 0.95, 'tsBlue', { plain: true }); k.box(x + 0.25, y, 0.3, 0.34, 0.3, 0.75, 'nyWd', { plain: true });
+      });
+    }
+  });
+  S('red40', { kind: 0, tex: 'stucco', wall: '#8e2b2a', rough: 0.8 }); S('gold40', { kind: 0, tex: 'stucco', wall: '#b98f3e', metal: 0.8, rough: 0.3 });
+  S('subBr', { kind: 0, tex: 'brickbuff', wall: '#8c7f72', grit: 0.6 });
   L.add('substation42', { x: -968, z: 292, near: 220, high: 17, cut: [[-1031.2, 298.8, 3], [-984, 306.1, 3], [-954.2, 300.6, 3], [-911.4, 282.3, 3]],
     shell: function (k) {
       var x0 = -1052, x1 = -900.5, n = 11, b = (x1 - x0) / n, i, j; k.box((x0 + x1) / 2, 313, x1 - x0, 0.7, 0, 5.2, 'elCon', { plain: true }); k.solid((x0 + x1) / 2, 301, (x1 - x0) / 2, 12.6, 0, 9);
@@ -949,6 +971,21 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
       k.box((x0 + x1) / 2, 289.4, x1 - x0, 0.35, 14.6, 15.2, 'tsSteel', { plain: true, under: true }); k.box((x0 + x1) / 2, 289.4, x1 - x0, 0.3, 11.4, 11.8, 'tsSteel', { plain: true, under: true });
       // the control house on 42nd and a wall before the yard
       k.prism([-924.9, 253.7, -924.9, 283.7, -884.6, 283.7, -884.6, 253.7], 0, 9.6, 'elCon', { top: 'tsRoof' }); solid(k, [-924.9, 253.7, -884.6, 283.7], 9.6); k.wall(-901, 253.6, -897, 253.6, 0.1, 3.6, 'paDoor', { plain: true }); k.box(-1002, 254, 58, 0.4, 0, 3.4, 'elCon', { plain: true }); k.solid(-1002, 254, 29, 0.25, 0, 3.4);
+      // both walls: piers and a cap, sliding steel gates with a lamp over them, brick panels, bills pasted in rows
+      [[313.35, 1, x0, x1, 5.2, [-1031, -977, -922]], [253.8, -1, -1031, -973, 3.4, [-1002]]].forEach(function (w) {
+        var z = w[0], f = w[1], h = w[4], m = Math.round((w[3] - w[2]) / 6.9), st = (w[3] - w[2]) / m, i, q; k.box((w[2] + w[3]) / 2, z + f * 0.05, w[3] - w[2] + 0.4, 0.7, h, h + 0.22, 'elCon', { plain: true, under: true });
+        for (i = 0; i <= m; i++) k.box(w[2] + st * i, z + f * 0.14, 0.7, 0.3, 0, h + 0.45, 'elCon', { plain: true });
+        for (i = 0; i < m; i++) { var c = w[2] + st * (i + 0.5); if (w[5].some(function (g) { return Math.abs(g - c) < 5.6; })) continue; k.box(c, z + f * 0.03, st - 1.5, 0.08, 0.5, h - 0.5, 'subBr', { plain: true, under: true });
+          if (i % 3 === 1) for (q = -1; q < 2; q++) scr(f > 0 ? [c + q * 1.45 - 0.68, z + 0.08, c + q * 1.45 + 0.68, z + 0.08] : [c + q * 1.45 + 0.68, z - 0.08, c + q * 1.45 - 0.68, z - 0.08], 0.75, 2.85, { kind: 'poster', ads: [['duchess', 'baritone', 'automat'][(i + (f < 0 ? 1 : 0)) % 3]], off: 0.02, rim: 0 }); }
+        w[5].forEach(function (g) { k.box(g, z + f * 0.32, 8.4, 0.12, 0.12, h - 0.25, 'paDoor', { plain: true, under: true }); for (q = 0; q < 9; q++) k.box(g - 4 + q, z + f * 0.4, 0.09, 0.08, 0.12, h - 0.25, 'tsSteel', { plain: true }); k.box(g, z + f * 0.42, 9.4, 0.14, h - 0.35, h - 0.12, 'tsSteel', { plain: true, under: true }); k.box(g, z + f * 0.55, 1.1, 0.5, h + 0.25, h + 0.42, 'tsWarm', { under: true }); });
+      });
+    },
+    detail: function (k) {
+      // three strands of wire on slanting irons along both walls; a buzzer and a camera at each gate
+      [[313.35, 1, -1052, -900.5, 5.42, [-1031, -977, -922]], [253.8, -1, -1031, -973, 3.62, [-1002]]].forEach(function (w) {
+        var i, j; for (i = w[2] + 1; i < w[3]; i += 3.45) strut(k, [i, w[4], w[0]], [i, w[4] + 0.6, w[0] - w[1] * 0.4], 0.03, 'tsSteel'); for (j = 1; j < 4; j++) k.box((w[2] + w[3]) / 2, w[0] - w[1] * j * 0.133, w[3] - w[2], 0.025, w[4] + j * 0.2 - 0.012, w[4] + j * 0.2 + 0.012, 'tsSteel', { plain: true, under: true });
+        w[5].forEach(function (g) { k.box(g + 5, w[0] + w[1] * 0.35, 0.22, 0.12, 1.2, 1.55, 'tsSteel'); k.box(g - 5, w[0] + w[1] * 0.6, 0.16, 0.5, w[4] - 0.7, w[4] - 0.52, 'tsDark', { under: true }); });
+      });
     }
   });
 

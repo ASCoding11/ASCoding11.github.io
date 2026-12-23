@@ -70,7 +70,8 @@
       city/parks/memorial
       city/parks/through
       city/parks/piers
-      city/parks/eastriver`,
+      city/parks/eastriver
+      city/parks/hills`,
 
     landmarks: `
       city/landmarks
@@ -232,6 +233,7 @@
       sets/under
       sets/wedding
       city/yards
+      city/rooftops
       city/edges
       city/play
       es/yards`,
