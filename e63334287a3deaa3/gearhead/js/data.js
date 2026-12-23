@@ -220,6 +220,7 @@
     { id: 'inspect', name: 'Final inspection', work: 0.15, parts: 0 }
   ];
   D.WRECK_PRICE = 0.3;      // a wreck costs 30% of list
+  D.WRECK_HOLD = 180;       // seconds the restorers leave a wreck alone that you bought yourself for a job of today
   D.STOCK_PRICE = 0.86;     // a dealer buys new stock at 86% of list
   D.RESTORE_WORK = function (car) { return 40 + 14 * car.tier * car.tier; };   // seconds at speed 1
 
@@ -227,7 +228,7 @@
      car's list price, at least min dollars. */
   D.PAINTS = ['#ff3d5e', '#ff7a1a', '#ffd21f', '#2fd17a', '#1fc8ff', '#3d5eff', '#9a4dff', '#fff4e0', '#b8c2d0', '#2b2f4a', '#14161f', '#ffc828'];
   D.CUSTOM = {
-    paint: { name: 'Paint colour', kind: 'look', cost: 0.02, min: 40 },
+    paint: { name: 'Paint color', kind: 'look', cost: 0.02, min: 40 },
     finish: { name: 'Finish', kind: 'look', cost: 0.03, min: 60, opts: ['Gloss', 'Metallic', 'Matte', 'Pearl'] },
     wheels: { name: 'Wheels', kind: 'look', cost: 0.03, min: 60, opts: ['Steel', 'Five spoke', 'Mesh', 'Turbine', 'Deep dish', 'Aero disc'] },
     tint: { name: 'Window tint', kind: 'look', cost: 0.01, min: 30, opts: ['None', 'Light', 'Dark'] },
@@ -310,6 +311,7 @@
     { id: 'collect', text: 'Collect the coins in the cash register', cash: 30 },
     { id: 'serve10', text: 'Fix 10 cars', cash: 60 },
     { id: 'lift', text: 'Install the vehicle lift', cash: 60 },
+    { id: 'upgrade', text: 'Buy your first upgrade: Shop tools, in Business', cash: 40 },
     { id: 'combo', text: 'Fix 3 cars in a row yourself', cash: 40 },
     { id: 'sign', text: 'Give the garage fresh paint and a sign', cash: 140 },
     { id: 'cashier', text: 'Hire a cashier to empty the register', cash: 120 },
@@ -318,7 +320,7 @@
     { id: 'parking', text: 'Build the customer parking', cash: 200 },
     { id: 'wake', text: 'Wake a slacking helper (walk up to them)', cash: 150 },
     { id: 'gift', text: 'Grab a gift box on the lot', cash: 150 },
-    { id: 'sprint', text: 'Finish the Town Sprint (drive to the start arch)', cash: 300 },
+    { id: 'sprint', opt: 1, text: 'If you like racing: try the Town Sprint (drive to the start arch)', cash: 300 },
     { id: 'expand', text: 'Build the garage expansion', cash: 400 },
     { id: 'valet', text: 'Hire a valet', cash: 700 },
     { id: 'train', text: 'Train a helper (Staff panel)', cash: 600 },
@@ -332,15 +334,15 @@
     { id: 'sell1', text: 'Sell a car from the showroom', cash: 4000 },
     { id: 'foreman', text: 'Hire a foreman', cash: 5000 },
     { id: 'custom', text: 'Customize a car', cash: 6000 },
-    { id: 'cars3', cars: 3, text: 'Own 3 different cars: win the {c}' },
+    { id: 'cars3', cars: 3, text: 'Own 3 different cars and get the {c} free' },
     { id: 'staff', text: 'Hire a third mechanic (Staff panel)', cash: 500 },
     { id: 'rep5', text: 'Reach reputation level 5', cash: 12000 },
-    { id: 'prestige', text: 'Start a new company when the gold button shows: everything earns more, for good', cash: 0 },
+    { id: 'prestige', text: 'Start a new company when the gold button shows: everything earns more, for good', ready: 'Press the gold button: start a new company, earn {n}x for good', cash: 0 },
     { id: 'glass', text: 'Build the glass luxury showroom', cash: 40000 },
-    { id: 'cars6', cars: 6, text: 'Own 6 different cars: win the {c}' },
+    { id: 'cars6', cars: 6, text: 'Own 6 different cars and get the {c} free' },
     { id: 'coast', text: 'Open Harbor Row', cash: 100000 },
-    { id: 'ridge', text: 'Finish the Ridge Circuit', cash: 150000 },
-    { id: 'cars9', cars: 9, text: 'Own 9 different cars: win the {c}' },
+    { id: 'ridge', opt: 1, text: 'If you like racing: try the Ridge Circuit', cash: 150000 },
+    { id: 'cars9', cars: 9, text: 'Own 9 different cars and get the {c} free' },
     { id: 'hypershow', text: 'Build the hypercar pavilion', cash: 1000000 },
     { id: 'aurora', text: 'Win the Aurora Zero: own 12 different cars', cash: 0 }
   ];
@@ -380,7 +382,7 @@
     { id: 'serve1000', name: 'Factory line', text: 'Service 1,000 cars' },
     { id: 'contracts10', name: 'Deal maker', text: 'Complete 10 contracts' },
     { id: 'b1', name: 'Billionaire', text: 'Earn $1,000,000,000 in total' },
-    { id: 'prestige', name: 'Founder', text: 'Found a new company' },
+    { id: 'prestige', name: 'Founder', text: 'Start a new company' },
     { id: 'mythic', name: 'From the future', text: 'Own the Aurora Zero' }
   ];
 

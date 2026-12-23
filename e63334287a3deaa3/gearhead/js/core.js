@@ -53,7 +53,7 @@
       up: {}, cars: [{ uid: 1, id: 'kettle', c: Object.assign({}, LOOKS, { paint: -1 }), gal: false }], stock: [], seen: { kettle: 1 },
       resto: null, cust: [], buyers: [], kits: 0, washT: 0, shipT: 30, kitT: 0, arriveT: 0, buyT: 10, uidN: 10, time: 0,
       stats: { serve: 0, restore: 0, sell: 0, race: 0, custom: 0, contracts: 0, collect: 0, prestige: 0, drove: 0, gifts: 0, lucky: 0, woke: 0 },
-      races: {}, contracts: { offer: [], active: [], done: {} }, obj: 0, objV: 4, steps: 0, ach: {}, achP: 0, boosts: {}, redeemed: [], gifts: {},
+      races: {}, contracts: { offer: [], active: [], done: {} }, obj: 0, objV: 5, steps: 0, ach: {}, achP: 0, boosts: {}, redeemed: [], gifts: {},
       lastSeen: 0, cycleN: 0, fpAll: 0, cups: 0, fpOff: 0, oldRun: 0, bal: D.BAL, flow: [0, 0, 0],
       jobs: null,  // today's three jobs (../tycoon-jobs.js); null = new today
       barn: null   // the wrecks you rebuild by hand (js/barn.js); null = the barn is still shut
@@ -69,6 +69,7 @@
     if (num(o.objV) < 2 && S.obj > 17 && S.obj <= 29) S.obj--;
     if (num(o.objV) < 3 && S.obj > 31 && S.obj <= 35) S.obj++;   // founding moved up from after the pavilion to after level 5
     if (num(o.objV) < 4) S.obj += (S.obj > 28 ? 1 : 0) + (S.obj > 32 ? 1 : 0) + (S.obj > 34 ? 1 : 0);   // 3, 6 and 9 cars came in at three places
+    if (num(o.objV) < 5 && S.obj > 7) S.obj++;   // the first upgrade came in at place 7 (a save that stood there gets it, done already if it has one)
     S.steps = Math.min(D.CAR_STEPS.length, Math.floor(num(o.steps)));   // how many of those have paid
     S.achP = Math.floor(num(o.achP));
     if (o.built) for (var k in o.built) if (PAD[k] && k !== D.CUP.id && o.built[k]) S.built[k] = 1;
@@ -512,10 +513,11 @@
       return D.CARS.filter(function (c) { return c.forSale !== false && !c.perk && c.rep <= l && c.tier <= 6; });
     };
     core.wreckPrice = function (id) { return Math.round(CAR[id].price * D.WRECK_PRICE); };
-    core.buyWreck = function (id) {
+    var mineTill = 0;   // a wreck you bought yourself for a job of today: the restorers leave it to you until then (S.time)
+    core.buyWreck = function (id, me) {
       if (!has('resto') || S.resto || !CAR[id] || core.wrecks().indexOf(CAR[id]) < 0) return { ok: false, why: S.resto ? 'The restoration bay is busy' : 'Not available' };
       if (!spend(core.wreckPrice(id))) return { ok: false, why: 'Not enough cash' };
-      S.resto = { id: id, uid: ++S.uidN, stage: 0, work: 0, paid: false };
+      S.resto = { id: id, uid: ++S.uidN, stage: 0, work: 0, paid: false }; mineTill = me && core.jobs.wants('stage') ? S.time + D.WRECK_HOLD : 0;
       S.seen[id] = 1; emit({ t: 'wreck', id: id });
       return { ok: true };
     };
@@ -550,6 +552,7 @@
     };
     function stepResto(dt) {
       if (yours('resto', 'stage')) return;
+      if (S.time < mineTill && !offAcc && S.resto && helped !== S.resto.uid && core.jobs.wants('stage')) return;
       if (S.resto && cnt('restorer') > 0 && !core.restoreReady() && (S.resto.paid || !core.hold))
         restoreAdd(dt * STAFF.restorer.speed * roleWork('restorer', cnt('restorer')) * core.trainMult('restorer') * core.staffMult() * core.restoreSpeed() * upMult('resgear') * core.workMult());
     }
@@ -839,7 +842,7 @@
     core.distinctOwned = function () { var o = {}; S.cars.forEach(function (c) { o[c.id] = 1; }); return Object.keys(o).length; };
     var OBJ = {
       serve1: function () { return S.stats.serve >= 1; }, tools: function () { return has('tools'); }, serve10: function () { return S.stats.serve >= 10; },
-      lift: function () { return has('lift'); }, combo: function () { return core.combo.row >= D.COMBO.row || cnt('mechanic') >= core.bays(); }, parking: function () { return has('parking'); },
+      lift: function () { return has('lift'); }, upgrade: function () { for (var k in S.up) if (S.up[k] > 0) return true; return false; }, combo: function () { return core.combo.row >= D.COMBO.row || cnt('mechanic') >= core.bays(); }, parking: function () { return has('parking'); },
       gift: function () { return (S.stats.gifts || 0) >= 1; }, lucky: function () { return (S.stats.lucky || 0) >= 1; },
       bay2: function () { return has('bay2'); }, mech1: function () { return S.staff.mechanic >= 1; }, drive: function () { return S.stats.drove >= 1; },
       collect: function () { return S.stats.collect >= 1 || core.perks.auto || cnt('cashier') > 0; }, sprint: function () { return !!(S.races.sprint && S.races.sprint.best); },
@@ -880,7 +883,8 @@
        'first'  something else has to stand first: the cheapest open pad on the way to it (a new company starts from the
                 tool rack while its goal is a showroom twenty pads on)
        'rep'    the way there waits for a reputation level (lvl); pad is the next open one meanwhile, or null
-       'next'   the goal is not about a pad: the next one you can already pay for, meanwhile */
+       'next'   the goal is not about a pad: the next build meanwhile, core.nextBuild (ready: you can pay for it, so the arrow may go there;
+                pad null and lvl: it waits for a reputation level; n: a Grand Cup) */
     var GOALPAD = { restore1: 'resto', sell1: 'show', custom: 'custom', ridge: 'track', staff: 'staff' };   // (goals you do in a building: it has to stand first)
     core.aim = function () {
       var o = core.objective(), id = o && (GOALPAD[o.id] || (PAD[o.id] ? o.id : null));
@@ -893,10 +897,17 @@
         for (var k in way) if (core.padState(k) === 'locked') shut = Math.max(shut, lvlOf(PAD[k]));
         return { pad: open.length ? open[0].id : null, why: 'rep', lvl: shut };
       }
-      // from the last goal on, the bar under it names the next building: that one or none
-      var g = S.obj >= D.OBJECTIVES.length - 1 ? core.nextGoal() : null, aff = g ? (g.open ? g : null) : open[0] && open.filter(function (p) { return S.cash >= core.padCost(p.id); })[0];
-      return aff && S.cash >= core.padCost(aff.id) ? { pad: aff.id, why: 'next' } : null;
+      var g = core.nextBuild();
+      return g ? { pad: g.open ? g.id : null, id: g.id, why: 'next', ready: g.open && S.cash >= core.padCost(g.id), lvl: g.lvl, n: g.n || 0 } : null;
     };
+    /* The next thing to build, always the same answer while you save up for it: the first in the list you can pay for, or else the
+       cheapest that is open, or else the next one waiting for a reputation level, or the next Grand Cup; null when all is built. */
+    core.nextBuild = function () {
+      var open = D.PADS.filter(function (p) { return core.padState(p.id) === 'open'; }), p = open.filter(function (q) { return S.cash >= core.padCost(q.id); })[0] || open.sort(function (a, b) { return core.padCost(a.id) - core.padCost(b.id); })[0];
+      return p ? { id: p.id, name: p.name, open: true, lvl: 0 } : core.nextGoal();
+    };
+    // seconds until you have this much at what the business makes now (0: you have it, Infinity: it makes nothing yet)
+    core.timeTo = function (cost) { var l = cost - S.cash, r = core.income(); return l <= 0 ? 0 : r > 0 ? l / r : Infinity; };
     var ACH = {
       first: function () { return S.life > 0; }, hire: function () { return core.crewCount() > 0; },
       crew: function () { return S.staff.cashier > 0 && S.staff.valet > 0 && S.staff.detailer > 0 && S.staff.foreman > 0; }, wake10: function () { return (S.stats.woke || 0) >= 10; },
@@ -917,8 +928,10 @@
         S.gifts.aurora = 1; winCar('aurora'); emit({ t: 'gift', id: 'aurora' });
       }
       var guard = 0;
-      while (S.obj < D.OBJECTIVES.length && OBJ[D.OBJECTIVES[S.obj].id]() && guard++ < 30) {
-        var o = D.OBJECTIVES[S.obj]; S.obj++;
+      while (S.obj < D.OBJECTIVES.length && guard++ < 30) {
+        var o = D.OBJECTIVES[S.obj], after = D.OBJECTIVES[S.obj + 1];
+        if (!OBJ[o.id]()) { if (o.opt && after && OBJ[after.id]()) { S.obj++; continue; } break; }   // (opt: only a suggestion, so it goes once you have done the one after it)
+        S.obj++;
         if (o.cash) { S.cash += o.cash; if (offAcc) offAcc.goals += o.cash; }
         emit({ t: 'obj', id: o.id, cash: o.cash });
       }

@@ -187,12 +187,12 @@
     // what the line by the goal says: the job worked on last or the first one left, then the boosts kept, then nothing
     api.line = function () {
       var left = api.today().filter(function (j) { return !j.d && by[j.i]; }), j = left.filter(function (x) { return x.i === shown.i; })[0] || left.filter(function (x) { return x.n > 0; })[0] || left[0];
-      if (j) return { text: api.title(j), n: api.count(j), p: j.n / j.g };
+      if (j) return { i: j.i, text: api.title(j), n: api.count(j), p: j.n / j.g };
       var b = api.ready() ? api.kept() : 0;
       return b ? { text: api.keptTx(), n: 'x2', p: 1, boost: true } : null;
     };
     api.card = function () {
-      var kept = api.kept(), h = '<p class="tj-p">' + esc(L('Three small jobs a day, the same three for everyone. Do them or skip them: nothing is lost.')) + '</p>';
+      var kept = api.kept(), h = '<div class="tj-all"><p class="tj-p">' + esc(L('Three small jobs a day, the same three for everyone. Do them or skip them: nothing is lost.')) + '</p>';
       api.today().forEach(function (j) {
         if (!by[j.i]) return;
         h += '<div class="tj-j' + (j.d ? ' tj-done' : '') + '"><i class="tj-c" aria-hidden="true">' + (j.d ? '✓' : '') + '</i><div class="tj-g"><b>' + esc(api.title(j)) + '</b>' +
@@ -201,7 +201,7 @@
       h += '<div class="tj-w"><div><b>' + esc(L('Each job')) + '</b><span>' + esc(mins('a x2 boost for {n} minutes', api.mins)) + '</span></div><div class="' + (api.allDone() ? 'tj-got' : '') + '"><b>' + esc(L('All three')) + '</b><span>' + (api.allDone() ? '✓ ' + esc(L('Finished')) : esc(cfg.coin(api.prize()))) + '</span></div></div>';
       var dots = ''; for (var i = 0; i < J.KEEP; i++) dots += '<i class="' + (i < kept ? 'tj-on' : '') + '">x2</i>';
       h += '<div class="tj-k"><div class="tj-d" role="img" aria-label="' + esc(L('Boosts kept: {n} of {m}', { n: kept, m: J.KEEP })) + '">' + dots + '</div><button type="button" class="tj-go" data-tj="use"' + (kept ? '' : ' disabled') + '>' + esc(mins('Start x2 for {n} minutes', api.mins)) + '</button></div>';
-      h += '<p class="tj-p tj-s">' + esc(kept >= J.KEEP ? L('Your shelf is full: the next one you win starts right away.') : L('Boosts you win wait here until you start them. Room for {m}.', { m: J.KEEP })) + (api.allDone() ? ' ' + esc(L('Three new jobs tomorrow.')) : '') + '</p>';
+      h += '<p class="tj-p tj-s">' + esc(kept >= J.KEEP ? L('Your shelf is full: the next one you win starts right away.') : L('Boosts you win wait here until you start them. Room for {m}.', { m: J.KEEP })) + (api.allDone() ? ' ' + esc(L('Three new jobs tomorrow.')) : '') + '</p></div>';
       return h;
     };
     return api;
@@ -222,7 +222,8 @@
     '.tj-k{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tj-d{display:flex;gap:5px}.tj-d i{width:38px;height:38px;border-radius:11px;border:2.5px dashed var(--tj-line,#c9d2e0);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:900 14px/1 system-ui,sans-serif;color:var(--tj-line,#c9d2e0)}' +
     '.tj-d .tj-on{border:0;color:#fff;background:linear-gradient(#ffb31f,#ff7a1a)}' +
     '.tj-go{flex:1;min-width:170px;min-height:44px;border:0;border-radius:13px;cursor:pointer;font:900 15px/1.2 var(--tj-font,inherit);color:#fff;background:linear-gradient(#ffa51f,#f0650f);padding:9px 14px}.tj-go[disabled]{background:var(--tj-line,#c9d2e0);color:var(--tj-dim,#5a6780);cursor:default}' +
-    '@media (max-height:500px){.tj-k{position:sticky;bottom:0;background:var(--tj-card,#fff);padding:6px 0;z-index:1}.tj-w>div{padding:4px 10px}.tj-j{padding:7px 12px}}' +
+    '.tj-all{display:flex;flex-direction:column}' +
+    '@media (max-height:500px){.tj-k{order:-1;padding:0 0 9px}.tj-w>div{padding:4px 10px}.tj-j{padding:7px 12px}}' +
     '.tj-line:focus-visible,.tj-go:focus-visible{outline:3px solid var(--tj-hi,#17a84f);outline-offset:2px}';
   var ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3" fill="#fff" stroke="#6b4a2a" stroke-width="2"/><rect x="8.5" y="2" width="7" height="4.5" rx="1.6" fill="#ffb31f" stroke="#6b4a2a" stroke-width="1.6"/><path d="M8 13l3 3 5.5-6" fill="none" stroke="#17a84f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var styled = false;
