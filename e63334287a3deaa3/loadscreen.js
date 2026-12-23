@@ -29,7 +29,7 @@
    While the game starts:
      LoadScreen.part(0.4)              how much of the stage on screen is done, where the game knows (a file's own progress)
      LoadScreen.step('Growing trees')  the stage before is finished, this one begins
-     LoadScreen.done()                 ready. It waits for the game to draw smoothly behind (under half a second), then lifts.
+     LoadScreen.done()                 ready. It waits for the game's first frames behind it (about a fifth of a second), then lifts.
                                        Returns a promise that ends when the player has the game.
      LoadScreen.fail('Why')            stops and says so, with Try again
    The second wait (a mission, a map):
@@ -160,10 +160,11 @@
   function bad() { return !!el && el.classList.contains('ls-bad'); }      // (it has said the start failed: only done() takes that back)
   function step(t) { if (!up || bad()) return; at++; frac = 0; if (t) C.now = t; broke = ''; moved(); draw(); }
   function lift() { if (!up) return; up = false; waiting = null; clearInterval(timer); var e = el; el = null; e.classList.add('ls-off'); setTimeout(function () { e.remove(); }, 320); }
-  // the game is drawing behind the screen: wait for three frames in a row that come quickly, or four tenths of a second
+  // the game is drawing behind the screen: its first frame is often a slow one, so wait for a frame that comes quickly after
+  // it, or a fifth of a second (on a computer where every frame is slow, more waiting shows nothing better)
   function smooth(then) {
-    if (document.hidden) return then(); var t0 = performance.now(), last = 0, ok = 0, over = false, end = function () { if (!over) { over = true; then(); } };
-    (function f() { requestAnimationFrame(function () { if (over) return; var t = performance.now(); if (last) ok = t - last < 90 ? ok + 1 : 0; last = t; if (ok >= 2 || t - t0 > 400) end(); else f(); }); })();
+    if (document.hidden) return then(); var t0 = performance.now(), last = 0, over = false, end = function () { if (!over) { over = true; then(); } };
+    (function f() { requestAnimationFrame(function () { if (over) return; var t = performance.now(), quick = last && t - last < 90; last = t; if (quick || t - t0 > 200) end(); else f(); }); })();
     setTimeout(end, 1500);
   }
 
