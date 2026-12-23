@@ -29,11 +29,14 @@
   Q.rnd = function () { this.n++; return hash(this.n * 1.37 + this.x * 0.71, this.z * 0.913 + this.n * 0.11); };
   Q.pick = function (a) { return a[Math.floor(this.rnd() * a.length)]; };
   Q.wx = function (x, z) { return this.x + x * this.c + z * this.s; }; Q.wz = function (x, z) { return this.z + z * this.c - x * this.s; };
+  // x, z, half sizes: here a landmark's own walls stand on what the map calls open ground (tests/courts-check.js finds such places)
+  var WALLED = [181, 2102, 31, 28, -319, 1551, 9, 18, -761, 1710, 14, 15, 785, 697, 9, 12, 638, 654, 12, 16];
   // is there room: nothing of the city's there, nothing of ours, no place a mission needs, and open ground under it
   Q.free = function (x, z, r) {
     var X = this.wx(x, z), Z = this.wz(x, z), i, o, k; if (RP.Rooms && RP.Rooms.front && RP.Rooms.front(X, Z, 9)) return false;   // (nothing stands before a room's front: a car has to get in)
     for (i = 0; i < this.O.length; i += 3) { o = this.O; if (Math.hypot(o[i] - X, o[i + 1] - Z) < o[i + 2] + r) return false; }
     for (i = 0; i < KEEP.length; i += 2) if (Math.abs(KEEP[i] - X) < 5 + r && Math.abs(KEEP[i + 1] - Z) < 5 + r) return false;
+    for (i = 0; i < WALLED.length; i += 4) if (Math.abs(WALLED[i] - X) < WALLED[i + 2] + r && Math.abs(WALLED[i + 1] - Z) < WALLED[i + 3] + r) return false;
     for (i = 0; i < 5; i++) { k = kindAt(this.t, X + (i === 1 ? r : i === 2 ? -r : 0) * 0.7, Z + (i === 3 ? r : i === 4 ? -r : 0) * 0.7); if (k > 17 || k < 3 || !FLAT[k]) return false; } return true;
   };
   function kindAt(t, x, z) { var i = Math.floor((x - t.x0) * 2), j = Math.floor((z - t.z0) * 2); if (i < 0 || j < 0 || i > 511 || j > 511) return C.kind(x, z) === 255 && !C.at(x, z) ? 3 : C.kind(x, z); return t.h[(j >> 1) * 256 + (i >> 1)] > 64 ? 254 : t.kinds[j * 512 + i]; }
@@ -259,14 +262,15 @@
   };
 
   // ------------------------------------------------------------------ a tile: plan it at once
-  function spoken(x, z, r, but) {   // somebody else's ground: a mission's set, a landmark, a place with a name
+  function spoken(x, z, r, but, open) {   // open: a closed-in court or a big lot. Ordinary houses that Landmarks has built one by one (local) leave those to us, only the great ones keep their grounds
+      // somebody else's ground: a mission's set, a landmark, a place with a name
     if (Math.hypot(x - 458, z - 5628) < 120) return true;   // the World Trade Center memorial: the map's data calls its two pools playgrounds. Nothing of ours stands there
-    if (RP.Sets && RP.Sets.has(x, z, r)) return true; var L = RP.LM && RP.LM.list || RP.Landmarks && RP.Landmarks.list || [], i; for (i = 0; i < L.length; i++) if (Math.hypot(L[i].x - x, L[i].z - z) < (L[i].r || 34) + r * 0.6 && !/Bridge|highLine/.test(L[i].id) && !(but && but.test(L[i].id))) return true; return false;
+    if (RP.Sets && RP.Sets.has(x, z, r)) return true; var L = RP.LM && RP.LM.list || RP.Landmarks && RP.Landmarks.list || [], i; for (i = 0; i < L.length; i++) if (Math.hypot(L[i].x - x, L[i].z - z) < (L[i].r || 34) + r * 0.6 && !/Bridge|highLine/.test(L[i].id) && !(open && L[i].local) && !(but && but.test(L[i].id))) return true; return false;
   }
   function tileIn(t) {
     var A = DATA && DATA[t.k], t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
     for (i = 0; i < A.length; i += 7) {
-      f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); if (spoken(f.x, f.z, Math.min(f.w, f.d) / 2) || RP.Play && RP.Play.on(f.x, f.z, f.c, f.s, f.w, f.d)) continue; k = use(f); if (!k) continue;
+      f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); if (spoken(f.x, f.z, Math.min(f.w, f.d) / 2, null, f.cls === 3 && (f.area > 250 || f.F !== 1)) || RP.Play && RP.Play.on(f.x, f.z, f.c, f.s, f.w, f.d)) continue; k = use(f); if (!k) continue;
       // a place a mission needs is in it, or at its edge: nothing that shuts it off
       for (j = 0; j < KEEP.length; j += 2) { var kx = KEEP[j] - f.x, kz = KEEP[j + 1] - f.z; if (Math.abs(kx * f.c - kz * f.s) < f.w / 2 + 3 && Math.abs(kx * f.s + kz * f.c) < f.d / 2 + 3) { f.kept = true; if (/site|vacant|works|garden|estate|backyards|front/.test(k)) k = 'court'; break; } } f.kind = k;
       // what the city has put there already
@@ -287,12 +291,20 @@
   }
 
   // ------------------------------------------------------------------ then build it, a little a frame, nearest first
+  // Landmarks' houses reach over what the map calls open ground here and there: their walls (as [x, z, cos, sin, hx, hz]) round a tile, asked for when its square stands
+  function walled(t) {
+    var A = [], q = RP.Landmarks && RP.Landmarks.list || [], i, j, b; for (i = 0; i < q.length; i++) { b = q[i].boxes; if (!b || Math.abs(q[i].x - t.x0 - 128) > 230 || Math.abs(q[i].z - t.z0 - 128) > 230) continue; for (j = 0; j < b.length; j++) if (b[j].y1 > 0.6 && b[j].y0 < 2) A.push(b[j].x, b[j].z, Math.cos(b[j].yaw || 0), Math.sin(b[j].yaw || 0), b[j].hx, b[j].hz); } return new Float32Array(A);
+  }
+  function within(A, x, z, m) { for (var i = 0; i < A.length; i += 6) { var dx = x - A[i], dz = z - A[i + 1]; if (Math.abs(dx) > 70 || Math.abs(dz) > 70) continue; if (Math.abs(dx * A[i + 2] - dz * A[i + 3]) < A[i + 4] + m && Math.abs(dx * A[i + 3] + dz * A[i + 2]) < A[i + 5] + m) return true; } return false; }
+  function stuck(A, f, c) { if (within(A, f.wx(c[2], c[3]), f.wz(c[2], c[3]), 0.1)) return true; var S = Y.SOLID[c[1]], k, v; if (!S || !S.cx && !S.cz) return false; k = Math.cos(c[4] || 0); v = Math.sin(c[4] || 0); var x = c[2] + (S.cx || 0) * k + (S.cz || 0) * v, z = c[3] + (S.cz || 0) * k - (S.cx || 0) * v; return within(A, f.wx(x, z), f.wz(x, z), 0); }   // (a fence's origin is at its end)
+  function waits(o, now) { var q = RP.Landmarks && RP.Landmarks.squares && RP.Landmarks.squares[o.t.k]; if (!q || q.state === 2) return false; o.since = o.since || now; return now - o.since < 8000; }   // (not for ever: a square that never comes must not keep the yards away)
   function build(o, end) {
-    while (o.at < o.plans.length) { var f = o.plans[o.at], K = f.K; if (!o.cmd) o.L.frame(f.x, f.z, f.yaw); while (o.cmd < K.length) { var c = K[o.cmd++]; if (c[0] === 'mural') mural(o.L, f, c); else o.L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); if ((o.cmd & 7) === 0 && performance.now() > end) return false; } f.K = null; f.O = null; o.cmd = 0; o.at++; } return true;
+    if (!o.wall) o.wall = walled(o.t);
+    while (o.at < o.plans.length) { var f = o.plans[o.at], K = f.K; if (!o.cmd) o.L.frame(f.x, f.z, f.yaw); while (o.cmd < K.length) { var c = K[o.cmd++]; if (c[0] === 'mural') mural(o.L, f, c); else if (o.wall.length && (c[0] === 'add' && stuck(o.wall, f, c) || c[0] === 'solid' && within(o.wall, f.wx(c[1].x, c[1].z), f.wz(c[1].x, c[1].z), 0))) continue; else o.L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); if ((o.cmd & 7) === 0 && performance.now() > end) return false; } f.K = null; f.O = null; o.cmd = 0; o.at++; } return true;
   }
   U.busy = 0;
   function frame() {
-    var k, o, best = null, bd = 1e9, f = RP.G.focus || RP.R.camera.position, t0 = performance.now(), n = 0; for (k in U.tiles) { o = U.tiles[k]; if (o.done) continue; n++; var d = Math.hypot(o.t.x0 + 128 - f.x, o.t.z0 + 128 - f.z); if (d < bd) { bd = d; best = o; } } U.busy = n; if (!best) return;
+    var k, o, best = null, bd = 1e9, f = RP.G.focus || RP.R.camera.position, t0 = performance.now(), n = 0; for (k in U.tiles) { o = U.tiles[k]; if (o.done) continue; n++; if (!U.fast && waits(o, t0)) continue; var d = Math.hypot(o.t.x0 + 128 - f.x, o.t.z0 + 128 - f.z); if (d < bd) { bd = d; best = o; } } U.busy = n; if (!best) return;
     var ok = build(best, t0 + (U.fast ? 60 : 2)); best.bms += performance.now() - t0; if (!ok) return; if (performance.now() - t0 > 1 && !U.fast) return; best.done = true; var t1 = performance.now(); best.L.done(); best.dms = performance.now() - t1; if (best.t.near) best.L.near(true);
   }
   function drop(t) { var o = U.tiles[t.k]; if (!o) return; if (o.done) o.L.drop(); delete U.tiles[t.k]; }
@@ -301,7 +313,7 @@
   U.at = function (x, z) { var t = C.at(x, z), o = t && U.tiles[t.k]; if (o) for (var i = 0; i < o.plans.length; i++) { var f = o.plans[i], dx = x - f.x, dz = z - f.z; if (Math.abs(dx * f.c - dz * f.s) < f.w / 2 && Math.abs(dx * f.s + dz * f.c) < f.d / 2) return f; } return null; };
   RP.sys.add('yards', {
     order: 5,   // (its list has to be there before the first tile is)
-    load: function () { return fetch('assets/yards/lots.json?v=1').then(function (r) { return r.json(); }).then(function (d) { DATA = d; KEEP = d.keep || []; delete d.keep; }); },
+    load: function () { return fetch('assets/yards/lots.json?v=1').then(function (r) { return r.json(); }).then(function (d) { DATA = d; KEEP = U.keep = d.keep || []; delete d.keep; }); },
     start: function () { for (var k in U.tiles) if (U.tiles[k].done) U.tiles[k].L.reset(); },
     frame: frame
   });

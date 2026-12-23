@@ -59,9 +59,11 @@
   X.take = function (d) { var i = L.indexOf(d); if (i >= 0) L.splice(i, 1); if (d.m.dog === d) d.m.dog = null; };
   var _s = new T.Vector3(), _m = new T.Matrix4(), _q = new T.Quaternion(), _k = new T.Vector3(), _h = new T.Vector3(), _c = new T.Vector3(), _d = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
   function spot(d) { var m = d.m, s = Math.sin(m.yaw), c = Math.cos(m.yaw), f = 0.55 + 0.25 * d.b[0]; _s.set(m.pos.x + c * d.side * 0.5 + s * f, m.y, m.pos.z - s * d.side * 0.5 + c * f); }
+  // (a few of the others push a stroller: js/motion.js has it, here it is only decided who)
+  function prams(L) { var n = 0; L.forEach(function (m) { if (m.h && m.h.carry === 'stroller') n++; }); return n; }
   function whose() {
     var P = RP.Peds; if (!P || !P.list.length) return; var h = RP.Clock ? RP.Clock.h : 12, n = MANY[RP.R.qname] || 4; if (h < 6 || h > 23) n *= 0.3; if (RP.Weather && RP.Weather.rain > 0.1) n *= 0.4; n = Math.round(n * Math.min(1, P.density));
-    for (var i = 0; i < P.list.length && L.length < n; i++) { var m = P.list[i]; if (m.noDog || m.state !== 'go' || m.keep || m.mate || m.lead || m.waits || m.scene || !m.h || fresh <= 0 && m.seen && m.near < 60) continue; m.noDog = true; if (Math.random() < 0.12) { m.top = Math.min(m.top, 1.35); X.give(m); } }
+    for (var i = 0; i < P.list.length && L.length < n; i++) { var m = P.list[i]; if (m.noDog || m.state !== 'go' || m.keep || m.mate || m.lead || m.waits || m.scene || !m.h || fresh <= 0 && m.seen && m.near < 60) continue; m.noDog = true; var r = Math.random(); if (r < 0.12) { m.top = Math.min(m.top, 1.35); X.give(m); } else if (r < 0.15 && prams(P.list) < 4) { m.top = Math.min(m.top, 1.25); m.h.carry = 'stroller'; } }
   }
 
   // ------------------------------------------------------------------ on the move

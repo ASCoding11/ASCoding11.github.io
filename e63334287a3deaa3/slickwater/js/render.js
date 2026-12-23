@@ -422,7 +422,7 @@
   R.warm = function () {
     var hidden = [];
     R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } });
-    try { R.renderer.compile(R.scene, R.camera); R.draw(0); } catch (e) { console.warn(e); }
+    try { R.renderer.compile(R.scene, R.camera); R.draw(0); RP.CityLight.leafCheck(); } catch (e) { console.warn(e); }
     hidden.forEach(function (o) { o.visible = false; });
   };
 })();

@@ -78,7 +78,7 @@
   V.place = function (v, x, y, z, yaw, speed) {
     var d = yaw - v.yaw; v.w = M.wrap(d) * 60; v.pos.set(x, y, z); v.yaw = yaw; v.v = speed; v.vx = Math.sin(yaw) * speed; v.vz = Math.cos(yaw) * speed; v.steer = M.clamp(speed > 0.5 ? Math.atan(v.w * v.ty.wb / speed) : v.steer, -0.6, 0.6); v.turn += speed / 60 / v.ty.wheelR; v.slip = 0; v.asleep = false; sync(v);
   };
-  V.seat = function (v, i, out) { var se = v.ty.seat, x = i & 1 ? -se[0] : se[0], z = i > 1 ? (C.kinds[v.type].bench || se[2] - 0.85) : se[2], c = Math.cos(v.yaw), s = Math.sin(v.yaw); return out.set(v.pos.x + x * c + z * s, v.pos.y + se[1], v.pos.z - x * s + z * c); };
+  V.seat = function (v, i, out) { var se = v.ty.seat, x = i & 1 ? -se[0] : se[0], z = i > 1 ? (C.kinds[v.type].bench || se[2] - 0.85) : se[2], c = Math.cos(v.yaw), s = Math.sin(v.yaw); return out.set(v.pos.x + x * c + z * s, v.pos.y + se[1] - (C.SUNK[v.type] || 0), v.pos.z - x * s + z * c); };
 
   // ------------------------------------------------------------------ driving
   var PEAK = 0.384;   // 22 degrees
@@ -317,7 +317,7 @@
   // the driver's hands on the wheel, feet to the pedals (after the actor's pose is made)
   V.pose = function (p) {
     var v = p.vehicle, a = p.actor, b = a.bones, w = v.g.userData.wheel; if (!w || !RP.Chars.ikPole) return; if (RIDE[v.type]) return ride(p, v, RIDE[v.type]); var lean = v.ty.air || v.ty.water;
-    if (lean) { v.g.updateMatrixWorld(true); a.root.quaternion.copy(v.g.quaternion); a.root.position.set(v.ty.seat[0], v.ty.seat[1] - 0.655 * ((a.height || 1.8) / 1.8), v.ty.seat[2]).applyMatrix4(v.g.matrixWorld); a.root.updateMatrixWorld(true); }   // (these heel over far enough to leave a level driver behind)
+    if (lean) { v.g.updateMatrixWorld(true); a.root.quaternion.copy(v.g.quaternion); a.root.position.set(v.ty.seat[0], v.ty.seat[1] - (C.SUNK[v.type] || 0) - 0.655 * ((a.height || 1.8) / 1.8), v.ty.seat[2]).applyMatrix4(v.g.matrixWorld); a.root.updateMatrixWorld(true); }   // (these heel over far enough to leave a level driver behind)
     w.updateMatrixWorld(true); _hl.set(0.16, 0.02, 0).applyMatrix4(w.matrixWorld); _hr.set(-0.16, 0.02, 0).applyMatrix4(w.matrixWorld); var rq = a.root.quaternion;
     b.upperarm_l.getWorldPosition(_pl).add(_a.set(0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, _hl, _pl, 1);
     var vp = v.rpos || v.pos, vy = v.ryaw != null ? v.ryaw : v.yaw, c = Math.cos(vy), s = Math.sin(vy), se = v.ty.seat, fy = vp.y + se[1] - 0.26;
