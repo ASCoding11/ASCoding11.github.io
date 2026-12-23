@@ -1,6 +1,8 @@
 /*
- * The intro film (see intro/ in README.md): about half a minute of the two campuses behind the site, drawn live
- * by the visitor's own graphics card and ending on the ASCoding logo, then the page it was covering.
+ * The intro film (see intro/ in README.md): a little over half a minute of the two campuses behind the site, drawn
+ * live by the visitor's own graphics card. A phoenix flies through the Chicago shots and a tiger runs through the
+ * Princeton ones; both race into the ASCoding logo at the end, and then the page the film was covering is shown.
+ * A narrator's lines appear on screen, and are spoken by the browser's own voice if the visitor turns Sound on.
  *
  * Style brief
  *   Mood:      still, golden, proud
@@ -14,7 +16,8 @@
  * window.ASIntro.play({ onDone }) covers the page, loads three.js and the film's other files, builds the sets in
  * Web Workers while the textures are painted on the graphics card, plays, and takes everything down again.
  * Nothing here runs until play() is called. Files: kit.js (shapes), surfaces.js (what things are made of),
- * chicago.js and princeton.js (the sets), worker.js (builds sets off the page's own thread).
+ * chicago.js and princeton.js (the sets), creatures.js (the tiger and the phoenix), worker.js (builds sets off
+ * the page's own thread).
  */
 (function () {
   'use strict';
@@ -22,7 +25,7 @@
   var BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, '');
   var SITE = BASE.replace(/intro\/$/, '');
   var THREE_SRC = SITE + 'lib/three/r187/three.min.js';
-  var VER = '1';
+  var VER = '2';
   var running = null;
 
   /* ---------- small helpers ---------- */
@@ -48,27 +51,51 @@
   // Times in seconds. cam: the camera's path (points it passes through) and what it looks at, in metres; fov is
   // the lens (degrees, top to bottom, on a 16:9 screen). sun: where it stands (az clockwise from +z looking down,
   // el above the horizon, in degrees), its colour and strength. shadow: the patch of ground the shadows cover.
+  // fly: the phoenix's path through the air and when it is where along it (pace: [seconds, part of the path]);
+  // run: the same for the tiger, over the ground. lines: what the narrator says, and when.
   var SHOTS = [
-    { id: 'harper', set: 'chicago', dur: 6.6, look: 'dawn',
+    { id: 'harper', set: 'chicago', dur: 7.0, look: 'dawn',
       cam: { pos: [[5.5, 0.34, 128], [4.4, 1.6, 117], [2.2, 4.6, 106], [0.4, 6.6, 97]], at: [[-2, 11, 0], [-1, 15, 0], [0, 19, 0], [0, 21.5, 0]], fov: [36, 33] },
       tall: { pos: [[3.5, 0.34, 150], [3, 2, 138], [1.5, 5, 126], [0.5, 7, 116]], at: [[-28, 14, 0], [-28, 18, 0], [-28, 22, 0], [-28, 24, 0]], fov: [50, 46] },
-      focus: [70, 120], shadow: { c: [0, 0, 55], size: 240 }, cap: ['Hyde Park, Chicago', 'Harper Memorial Library'] },
-    { id: 'chapel', set: 'chicago', dur: 5.4, look: 'dawn2',
+      focus: [70, 120], shadow: { c: [0, 0, 55], size: 240 }, cap: ['Hyde Park, Chicago', 'Harper Memorial Library'],
+      // over the camera's shoulder, out across the lawn on still wings, then up between the towers
+      fly: { path: [[11, 6, 134], [7, 5, 119], [1, 6, 101], [-5, 10, 80], [-2, 16, 58], [4, 23, 40], [5, 30, 26]], pace: [[-0.4, 0], [7.0, 1]], size: 2.6, rate: 1.5, glide: [[2.2, 3.6]] },
+      tallWatch: [[0.5, 0], [1.6, 0.62], [5.6, 0.62], [6.7, 0.4]],
+      lines: [{ at: 0.4, text: 'In Chicago, grey stone towers catch the first light, and a phoenix takes to the sky.' }] },
+    { id: 'chapel', set: 'chicago', dur: 5.8, look: 'dawn2',
       cam: { pos: [[384, 1.3, 84], [380, 1.5, 76], [375, 1.9, 67]], at: [[322, 20, -8], [321, 24, -12], [320, 28, -16]], fov: [44, 41] },
       tall: { pos: [[392, 1.3, 104], [388, 1.5, 98], [384, 1.9, 92]], at: [[330, 26, -30], [330, 30, -34], [330, 35, -38]], fov: [60, 56] },
-      focus: [80, 95], shadow: { c: [330, 0, 5], size: 230 }, cap: ['Hyde Park, Chicago', 'Rockefeller Chapel'] },
-    { id: 'nassau', set: 'princeton', dur: 6.2, look: 'gold',
+      focus: [80, 95], shadow: { c: [330, 0, 5], size: 230 }, cap: ['Hyde Park, Chicago', 'Rockefeller Chapel'],
+      // low over the camera's shoulder and out across the lawn, then a long climb towards the tower
+      fly: { path: [[383, 7, 96], [373, 5, 74], [367, 6, 55], [362, 9, 40], [357, 20, 30.5], [353, 32, 21.5], [349, 44, 13]], pace: [[-0.6, 0], [5.8, 1]], size: 2.6, rate: 1.6, glide: [[0.7, 1.9]] },
+      tallWatch: [[0.2, 0], [1.2, 0.5], [5.8, 0.5]],
+      lines: [{ at: 0.3, text: 'It climbs past the chapel tower, trailing fire.' }] },
+    { id: 'nassau', set: 'princeton', dur: 6.8, look: 'gold',
       cam: { pos: [[-3.2, 1.1, 122], [-2.4, 1.3, 108], [-1.2, 1.6, 93], [-0.4, 1.9, 80]], at: [[0.5, 10, 0], [0.3, 11.5, 0], [0, 13, 0], [0, 14.5, -4]], fov: [33, 30.5] },
       tall: { pos: [[-2.4, 1.1, 112], [-1.8, 1.3, 102], [-0.9, 1.6, 92], [-0.3, 1.9, 84]], at: [[0.4, 13, 0], [0.2, 14.5, 0], [0, 16, 0], [0, 17, 0]], fov: [50, 46] },
-      focus: [80, 85], shadow: { c: [0, 0, 55], size: 230 }, cap: ['Princeton, New Jersey', 'Nassau Hall'] },
-    { id: 'blair', set: 'princeton', dur: 6.0, look: 'sunset', ease: 'in',
-      cam: { pos: [[1.5, 1.5, 84], [1.2, 2.2, 62], [0.6, 4.6, 36], [0.1, 7.4, 14], [0, 8.4, -3]], at: [[0, 17, 0], [0, 15, 0], [0, 12, -4], [0, 10, -20], [0, 9, -50]], fov: [36, 40], local: 'blair' },
+      focus: [80, 85], shadow: { c: [0, 0, 55], size: 230 }, cap: ['Princeton, New Jersey', 'Nassau Hall'],
+      // out from under the elms on the right, across the walk a few strides in front of the camera, and away to the left;
+      // follow: how far the camera turns from the building to keep the tiger company ([seconds, 0 not at all .. 1 all the way])
+      run: { path: [[38, 70], [26, 76], [14, 81], [4, 84.5], [-6, 85.5], [-16, 83], [-26, 77], [-36, 69]], pace: [[0.35, 0], [7.45, 1]] },
+      follow: [[0, 0], [1.2, 0], [3.0, 0.55], [4.2, 0.6], [5.4, 0.25], [6.4, 0]],
+      lines: [{ at: 0.5, text: 'In Princeton, autumn has turned the old elms to gold, and a tiger is running.' }] },
+    { id: 'blair', set: 'princeton', dur: 6.4, look: 'sunset', ease: 'in',
+      cam: { pos: [[1.5, 1.5, 84], [1.2, 2.0, 62], [0.6, 3.6, 36], [0.1, 7.0, 14], [0, 8.2, -3]], at: [[0, 17, 0], [0, 15, 0], [0, 12, -4], [0, 10, -20], [0, 9, -50]], fov: [36, 40], local: 'blair' },
       tall: { pos: [[1.5, 1.5, 96], [1.2, 2.2, 72], [0.6, 4.6, 42], [0.1, 7.4, 16], [0, 8.4, -3]], at: [[0, 20, 0], [0, 18, 0], [0, 14, -4], [0, 10, -20], [0, 9, -50]], fov: [58, 56], local: 'blair' },
-      focus: [80, 30], shadow: { c: [0, 0, 30], size: 180, local: 'blair' }, cap: ['Princeton, New Jersey', 'Blair Arch'], out: 'white', rayFade: [0.55, 0.8] },
-    { id: 'mark', set: 'mark', dur: 5.6, look: 'mark',
-      cam: { pos: [[-1.1, -0.2, 12.2], [0.7, -0.3, 11.0]], at: [[0, -0.98, 0], [0, -0.98, 0]], fov: [30, 30] },
-      tall: { pos: [[-0.5, -0.5, 15.6], [0.4, -0.5, 14.6]], at: [[0, -0.75, 0], [0, -0.75, 0]], fov: [40, 40] },
-      focus: [12.0, 11.0], shadow: { c: [0, 0, 0], size: 12 }, in: 'white' }
+      focus: [80, 30], shadow: { c: [0, 0, 30], size: 180, local: 'blair' }, cap: ['Princeton, New Jersey', 'Blair Arch'], out: 'white', rayFade: [0.55, 0.8],
+      // it comes past the camera's shoulder and leads the way, never far ahead: up the flights, under the arch, into the sun
+      run: { path: [[3.2, 90], [3.0, 76], [2.4, 64], [1.4, 50], [0.5, 34], [0, 16], [0, -2], [0, -24]], pace: [[0, 0], [0.8, 0.0965], [1.6, 0.2044], [2.4, 0.3114], [3.2, 0.4158], [4.0, 0.5474], [4.8, 0.6842], [5.6, 0.8298], [6.4, 0.9693]], local: 'blair' }, follow: [[0, 0], [0.9, 0], [1.9, 0.6], [4.6, 0.7], [5.6, 0.45], [6.3, 0.3]],
+      lines: [{ at: 0.3, text: 'Up the steps, through the arch, and into the light.' }] },
+    // The closing shot. The camera follows the tiger in from the left, the phoenix drops in from the right, and
+    // each lights its own half of the logo as it reaches it (hit: when; gone: over how long it turns to sparks).
+    // watch: like follow, but for the phoenix (tallWatch: the same, for upright screens only).
+    { id: 'mark', set: 'mark', dur: 10.6, look: 'mark',
+      cam: { pos: [[-8.6, -0.78, 10.2], [-4.4, -0.55, 11.6], [0.1, -0.3, 11.9], [0.7, -0.3, 11.0]], at: [[0, -0.9, 0], [0, -0.95, 0], [0, -0.98, 0], [0, -0.98, 0]], fov: [30, 30], pace: [[0, 0], [1.6, 0.3], [3.3, 0.66], [10.6, 1]] },
+      tall: { pos: [[-6.6, -0.8, 15.0], [-3.2, -0.6, 16.0], [0, -0.5, 15.8], [0.4, -0.5, 14.6]], at: [[0, -0.7, 0], [0, -0.75, 0], [0, -0.75, 0], [0, -0.75, 0]], fov: [40, 40], pace: [[0, 0], [1.6, 0.3], [3.3, 0.66], [10.6, 1]] },
+      focus: [12.0, 11.0], shadow: { c: [0, 0, 0], size: 13 }, in: 'white', follow: [[0, 1], [1.7, 1], [2.9, 0]], watch: [[2.8, 0], [3.3, 0.85], [4.0, 0.8], [4.6, 0]], title: 7.1,
+      run: { path: [[-21, 6.6], [-14, 5.3], [-8, 3.7], [-3.6, 1.95], [-0.95, 0.42]], pace: [[0.3, 0], [2.78, 1]], size: 0.8, leap: [2.4, 2.74, 0.95], gone: [2.66, 2.9], hit: 2.74 },
+      fly: { path: [[15, 7.5, 6], [10, 5, 4.6], [6, 2.9, 3.2], [3.2, 1.3, 1.8], [1.05, 0.2, 0.42]], pace: [[2.6, 0], [4.57, 1]], size: 0.7, rate: 2.4, glide: [[3.5, 4.57]], gone: [4.44, 4.7], hit: 4.55 },
+      lines: [{ at: 0.4, text: 'The tiger and the phoenix, racing for the same place.', until: 4.3 }, { at: 5.2, text: 'Together, they make one mark.', until: 6.9 }, { at: 7.3, say: 'This is A S Coding.' }] }
   ];
   // The light and air of each shot. Colours are linear light. sky: zenith, horizon and the warm band low by the sun.
   // lit: how bright the lamps behind windows are.
@@ -90,6 +117,9 @@
       grade: { lift: [0, 0, 0], gain: [1, 1, 1], gamma: 1.0, sat: 1.04, con: 1.06 }, rays: 0, bloom: 0.22 }
   };
   var DUR = 0; SHOTS.forEach(function (s) { s.t0 = DUR; DUR += s.dur; });
+  // every line the narrator has, with when in the whole film it starts; a line stays on screen until the next one or the cut
+  var LINES = [];
+  SHOTS.forEach(function (s) { (s.lines || []).forEach(function (l, i) { var nx = s.lines[i + 1]; if (!l.until) l.until = nx ? nx.at - 0.5 : s.dur - 0.75; LINES.push({ T: s.t0 + l.at, l: l }); }); });
 
   /* ---------- shaders for the sky and the screen ---------- */
   var FS_VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
@@ -209,19 +239,33 @@
     '@keyframes ai-breathe{0%,100%{opacity:.5;transform:scale(.985)}50%{opacity:1;transform:none}}',
     '#as-intro .ai-bar{width:min(40vw,180px);height:2px;background:#22262C;border-radius:2px;overflow:hidden}',
     '#as-intro .ai-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#800000,#F58025);transition:width .25s ease}',
-    '#as-intro .ai-cap{position:absolute;left:clamp(18px,4.2vw,64px);bottom:clamp(18px,7%,58px);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);text-shadow:0 1px 18px rgba(0,0,0,.55)}',
+    '#as-intro .ai-low{position:absolute;left:clamp(18px,4.2vw,64px);right:clamp(18px,4.2vw,64px);bottom:clamp(18px,7%,58px);pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;text-shadow:0 1px 18px rgba(0,0,0,.55)}',
+    '#as-intro .ai-cap{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}',
     '#as-intro .ai-cap.show{opacity:1;transform:none}',
     '#as-intro .ai-cap small{display:flex;align-items:center;gap:10px;font:600 clamp(10px,1.05vw,13px)/1 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(241,242,244,.86)}',
     '#as-intro .ai-cap small::before{content:"";width:22px;height:2px;background:var(--ai-acc,#F58025)}',
     '#as-intro .ai-cap b{display:block;margin-top:9px;font:600 clamp(20px,2.7vw,40px)/1.05 "Inter Tight",system-ui,sans-serif;letter-spacing:-.02em}',
+    // the narrator's line, under the name of the place (or by itself in the middle, in the closing shot)
+    '#as-intro .ai-say{margin:clamp(8px,1.1vw,14px) 0 0;max-width:min(44ch,62%);min-height:1.4em;font:500 italic clamp(13px,1.38vw,20px)/1.4 "Inter Tight",system-ui,sans-serif;color:rgba(241,242,244,.94);opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.7,.2,1)}',
+    '#as-intro .ai-say.show{opacity:1;transform:none}',
+    '#as-intro.tall .ai-say{max-width:100%}',
+    '#as-intro .ai-low.mid{align-items:center;text-align:center}',
+    '#as-intro .ai-low.mid .ai-cap{display:none}',
+    '#as-intro .ai-low.mid .ai-say{max-width:min(40ch,86%)}',
     '#as-intro .ai-title{position:absolute;left:0;right:0;bottom:clamp(16px,8.5%,80px);text-align:center;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}',
     '#as-intro .ai-title.show{opacity:1;transform:none}',
     '#as-intro.tall .ai-title{bottom:auto;top:66%}',
     '#as-intro .ai-title b{display:block;font:700 clamp(34px,6.4vw,92px)/.95 "Inter Tight",system-ui,sans-serif;letter-spacing:-.045em}',
     '#as-intro .ai-title span{display:block;margin-top:clamp(8px,1.3vw,16px);font:500 clamp(12px,1.5vw,20px)/1.2 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em;color:#A2A8B0}',
-    '#as-intro .ai-skip{position:absolute;right:clamp(12px,2.4vw,28px);bottom:clamp(12px,2.4vw,24px);z-index:3;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(241,242,244,.28);background:rgba(8,9,11,.5);color:#F1F2F4;font:600 13px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;display:inline-flex;align-items:center;gap:8px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .16s,border-color .16s,opacity .4s}',
-    '#as-intro .ai-skip:hover{background:rgba(241,242,244,.14);border-color:rgba(241,242,244,.6)}',
-    '#as-intro .ai-skip:focus-visible{outline:2px solid #F58025;outline-offset:3px}',
+    '#as-intro .ai-ctl{position:absolute;right:clamp(12px,2.4vw,28px);bottom:clamp(12px,2.4vw,24px);z-index:3;display:flex;align-items:center;gap:8px}',
+    '#as-intro .ai-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(241,242,244,.28);background:rgba(8,9,11,.5);color:#F1F2F4;font:600 13px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;display:inline-flex;align-items:center;gap:8px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .16s,border-color .16s,opacity .4s}',
+    '#as-intro .ai-btn:hover{background:rgba(241,242,244,.14);border-color:rgba(241,242,244,.6)}',
+    '#as-intro .ai-btn:focus-visible{outline:2px solid #F58025;outline-offset:3px}',
+    '#as-intro .ai-btn svg{width:16px;height:16px;flex:none}',
+    '#as-intro .ai-snd[hidden]{display:none}',
+    '#as-intro .ai-snd .on,#as-intro .ai-snd.on .off{display:none}',
+    '#as-intro .ai-snd.on .on{display:inline}',
+    '#as-intro .ai-snd.on{border-color:rgba(245,128,37,.85)}',
     '#as-intro .ai-skip kbd{font:600 10px/1 "IBM Plex Mono",ui-monospace,monospace;padding:3px 5px;border-radius:4px;border:1px solid rgba(241,242,244,.3);color:rgba(241,242,244,.75)}',
     '@media (pointer:coarse){#as-intro .ai-skip kbd{display:none}}',
     '@media (prefers-reduced-motion:reduce){#as-intro .ai-mark{animation:none}}'
@@ -239,16 +283,72 @@
     // the cover goes up at once, before anything loads
     var style = D.createElement('style'); style.textContent = CSS; D.head.appendChild(style);
     var root = D.createElement('div'); root.id = 'as-intro'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'ASCoding intro film. Press Escape to skip.');
-    root.innerHTML = '<div class="ai-stage"><canvas aria-hidden="true"></canvas><div class="ai-cap" aria-hidden="true"><small></small><b></b></div><div class="ai-title" aria-hidden="true"><b>ASCoding</b><span>Engineering, games, productivity &amp; experiments.</span></div></div>' +
+    root.innerHTML = '<div class="ai-stage"><canvas aria-hidden="true"></canvas><div class="ai-low"><div class="ai-cap" aria-hidden="true"><small></small><b></b></div><p class="ai-say"></p></div><div class="ai-title" aria-hidden="true"><b>ASCoding</b><span>Engineering, games, productivity &amp; experiments.</span></div></div>' +
       '<div class="ai-load" aria-hidden="true"><div class="ai-mark"></div><div class="ai-bar"><i></i></div></div>' +
-      '<button type="button" class="ai-skip">Skip intro <kbd>Esc</kbd></button>';
+      '<div class="ai-ctl"><button type="button" class="ai-btn ai-snd" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.3L8 3.4v9.2L4.8 9.8H2.5z"/><path class="on" d="M10.4 5.9a3 3 0 0 1 0 4.2M12.3 4.1a5.6 5.6 0 0 1 0 7.8"/><path class="off" d="m10.8 6.2 3.4 3.6m0-3.6-3.4 3.6"/></svg><span>Sound</span></button>' +
+      '<button type="button" class="ai-btn ai-skip">Skip intro <kbd>Esc</kbd></button></div>';
     D.body.appendChild(root);
-    var stage = root.querySelector('.ai-stage'), canvas = root.querySelector('canvas'), cap = root.querySelector('.ai-cap'), title = root.querySelector('.ai-title'), bar = root.querySelector('.ai-bar i'), skip = root.querySelector('.ai-skip');
+    var stage = root.querySelector('.ai-stage'), canvas = root.querySelector('canvas'), low = root.querySelector('.ai-low'), cap = root.querySelector('.ai-cap'), sayEl = root.querySelector('.ai-say'), title = root.querySelector('.ai-title'), bar = root.querySelector('.ai-bar i'), skip = root.querySelector('.ai-skip'), snd = root.querySelector('.ai-snd');
     var prevOverflow = D.documentElement.style.overflow; D.documentElement.style.overflow = 'hidden';
     function progress(f) { bar.style.width = Math.round(clamp(f, 0, 1) * 100) + '%'; }
+    /* --- the narrator's voice: the browser's own, and only once the visitor has asked for sound --- */
+    var synth = null, canSpeak = false, sound = false, voice = null;
+    try { synth = W.speechSynthesis; canSpeak = !!(synth && W.SpeechSynthesisUtterance && synth.speak); } catch (e) {}
+    // the best English voice this browser has: the natural-sounding ones first, the novelty ones never
+    function pickVoice() {
+      var vs = []; try { vs = synth.getVoices() || []; } catch (e) {}
+      vs = vs.filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ''); });
+      function score(v) {
+        var n = v.name || '', k = 0;
+        if (/natural|neural|premium|enhanced|siri/i.test(n)) k += 8;
+        if (/Google UK English Male|Daniel|Arthur|Oliver|Aaron|Evan|Guy|Ryan|Davis|Andrew|Brian/i.test(n)) k += 5;
+        if (/Google US English|Samantha|Ava|Allison|Aria|Jenny|Karen|Moira|Zira/i.test(n)) k += 3;
+        if (/^en[-_](US|GB)/i.test(v.lang || '')) k += 2;
+        if (v.default) k += 1;
+        if (/compact|espeak|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Fred|Good News|Jester|Junior|Kathy|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i.test(n)) k -= 9;
+        return k;
+      }
+      vs.sort(function (a, b) { return score(b) - score(a); });
+      return vs[0] || null;
+    }
+    function speak(text) {
+      if (!sound || !canSpeak || !text) return;
+      try {
+        voice = voice || pickVoice();
+        var u = new W.SpeechSynthesisUtterance(text);
+        if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-US';
+        u.rate = 0.96; u.pitch = 0.92; u.volume = 1;
+        synth.speak(u);
+      } catch (e) {}
+    }
+    function hush() { try { if (synth) synth.cancel(); } catch (e) {} }
+    function newVoices() { voice = null; }
+    function setSound(on, asked) {
+      sound = !!on && canSpeak;
+      snd.classList.toggle('on', sound); snd.setAttribute('aria-pressed', sound ? 'true' : 'false');
+      snd.setAttribute('aria-label', sound ? 'Sound is on: the narrator speaks. Turn it off.' : 'Sound is off. Turn on the narrator\'s voice.');
+      snd.title = sound ? 'Turn the narrator\'s voice off (M)' : 'Turn the narrator\'s voice on (M)';
+      if (asked) { try { localStorage.setItem('as:intro:sound', sound ? '1' : '0'); } catch (e) {} }
+      if (!sound) hush(); else if (asked && st.sayNow) st.sayNow();
+    }
+    if (!canSpeak) snd.hidden = true;
+    else {
+      // a browser won't speak until the visitor has clicked or pressed something, so sound starts on only for someone
+      // who turned it on before and has already touched this page (say, by pressing "Watch it again")
+      var wanted = false, touched = false;
+      try { wanted = localStorage.getItem('as:intro:sound') === '1'; touched = !!(navigator.userActivation && navigator.userActivation.hasBeenActive); } catch (e) {}
+      setSound(wanted && touched, false);
+      snd.addEventListener('click', function () { setSound(!sound, true); });
+      try { synth.addEventListener('voiceschanged', newVoices); } catch (e) {}
+    }
     function onKey(e) {
       if (e.key === 'Escape') { e.preventDefault(); finish('skip'); }
-      else if (e.key === 'Tab') { e.preventDefault(); skip.focus(); }   // the only thing to tab to while the film is up
+      else if (e.key === 'Tab') {   // the only things to tab to while the film is up
+        e.preventDefault();
+        var els = canSpeak ? [skip, snd] : [skip], at = els.indexOf(D.activeElement);
+        els[(at + (e.shiftKey ? els.length - 1 : 1) + els.length) % els.length].focus();
+      }
+      else if ((e.key === 'm' || e.key === 'M') && canSpeak && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); setSound(!sound, true); }
     }
     skip.addEventListener('click', function () { finish('skip'); });
     D.addEventListener('keydown', onKey, true);
@@ -262,6 +362,7 @@
       if (raf) cancelAnimationFrame(raf);
       clearInterval(giveUp);
       D.removeEventListener('keydown', onKey, true);
+      hush(); try { if (synth) synth.removeEventListener('voiceschanged', newVoices); } catch (e) {}
       workers.forEach(function (w) { try { w.terminate(); } catch (e) {} });
       if (opts.onEnding) { try { opts.onEnding(why); } catch (e) {} }
       if (why === 'fail' || why === 'slow') root.classList.add('quick');
@@ -291,6 +392,7 @@
       Promise.resolve().then(function () { return W.THREE && W.THREE.WebGLRenderer ? null : script(THREE_SRC); })
         .then(function () { return W.ASKit ? null : script(BASE + 'kit.js?v=' + VER); })
         .then(function () { return W.ASSurf ? null : script(BASE + 'surfaces.js?v=' + VER); })
+        .then(function () { return W.ASCreatures ? null : script(BASE + 'creatures.js?v=' + VER); })
         .then(function () {
           if (st.stopped) return;
           T = W.THREE;
@@ -298,7 +400,7 @@
           return eng.load();
         })
         .then(function () { clearInterval(giveUp); if (!st.stopped) eng.start(); })
-        .catch(function (err) { clearInterval(giveUp); var msg = String(err && err.message ? err.message : err); if (W.console) console.warn('intro film:', msg); finish(/too slow|no graphics card/.test(msg) ? 'slow' : 'fail'); });
+        .catch(function (err) { clearInterval(giveUp); var msg = String(err && err.message ? err.message : err); if (W.console) console.warn('intro film:', dev && err && err.stack ? err.stack : msg); finish(/too slow|no graphics card/.test(msg) ? 'slow' : 'fail'); });
     })();
 
     /* ---------- the engine: everything that needs three.js ---------- */
@@ -307,6 +409,8 @@
       var gl, scenes = {}, sets = {}, envs = {}, post = {}, cam, sun, sky, skyU, locals = {};
       var size = { w: 0, h: 0, cssW: 0, cssH: 0, scale: 1 }, tall = false;
       var clock = { t: 0, last: 0, paused: false }, cur = null, slow = 0, frames = 0;
+      var C = null, crShadow = null, acts = {}, act = {}, lit = {}, FY = -1.335, PI = Math.PI;
+      var tigerAt = null, birdAt = null, nextLine = 0, curLine = null;
       self.started = false;
 
       // 2: a computer with a real graphics card. 1: laptops with built-in graphics, phones and tablets. 0: Chromebooks and small machines.
@@ -339,6 +443,7 @@
         canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); finish('fail'); });
 
         S.init(T, renderer, Q);
+        C = W.ASCreatures(T, S, Q); crShadow = C.shadow(renderer);
         cam = new T.PerspectiveCamera(36, 2, 0.25, 2400);
         sun = new T.DirectionalLight(0xffffff, 1); sun.castShadow = true;
         var sm = Q > 1 ? 4096 : Q > 0 ? 2048 : 1024;
@@ -449,24 +554,25 @@
             g.computeBoundingSphere();
             var mat = S.patch(new T.MeshStandardMaterial({ color: new T.Color(d.c[0], d.c[1], d.c[2]), roughness: d.r, metalness: d.m }), {});
             mat.envMapIntensity = 1.0;
-            var mesh = new T.Mesh(g, mat); mesh.castShadow = true; mesh.receiveShadow = true; mesh.matrixAutoUpdate = false;
+            var mesh = new T.Mesh(g, mat); mesh.castShadow = true; mesh.receiveShadow = true; mesh.matrixAutoUpdate = false; mesh.userData.layer = id;
+            lit[id] = { mats: [mat], base: mat.color.clone() };
             sc.add(mesh); sc.userData.tris += bk.tris; self.markMats = (self.markMats || []).concat([mat]);
           });
           // its reflection: the same shapes upside down under a dark floor, fading out a little way down
-          var FY = -1.335;
           sc.children.slice().forEach(function (m) {
             var rm = S.patch(new T.MeshStandardMaterial({ color: m.material.color.clone(), roughness: m.material.roughness, metalness: 0.0, transparent: true }), { under: [FY, 0.95, 0.9] });
             rm.envMapIntensity = 1.0;
             var r = new T.Mesh(m.geometry, rm); r.scale.y = -1; r.position.y = 2 * FY; r.renderOrder = 1; r.updateMatrix(); r.matrixAutoUpdate = false; sc.add(r); self.markMats.push(rm);
+            lit[m.userData.layer].mats.push(rm);
           });
-          var fl = S.patch(new T.MeshStandardMaterial({ color: new T.Color(0.012, 0.012, 0.013), roughness: 0.5, metalness: 0.0, transparent: true, opacity: 0.66, depthWrite: false }), { spec: 0.12, pool: [0, FY, 0.4, 0.6, 8.0] });
+          var fl = S.patch(new T.MeshStandardMaterial({ color: new T.Color(0.012, 0.012, 0.013), roughness: 0.5, metalness: 0.0, transparent: true, opacity: 0.66, depthWrite: false }), { spec: 0.12, pool: [0, FY, 0.4, 0.6, 8.0], poolZ: 1 });
           fl.envMapIntensity = 0.08;
-          var floor = new T.Mesh(new T.PlaneGeometry(90, 44), fl); floor.rotation.x = -Math.PI / 2; floor.position.set(0, FY, 21.1); floor.receiveShadow = true; floor.renderOrder = 2; floor.updateMatrix(); floor.matrixAutoUpdate = false; sc.add(floor);
+          var floor = new T.Mesh(new T.PlaneGeometry(220, 44), fl); floor.rotation.x = -Math.PI / 2; floor.position.set(0, FY, 21.1); floor.receiveShadow = true; floor.renderOrder = 2; floor.updateMatrix(); floor.matrixAutoUpdate = false; sc.add(floor);
           // a wall close behind, lit in a pool, for the logo's shadow to slide across as the light moves; and the same wall again, seen in the floor
           [1, -1].forEach(function (up) {
             var wl = S.patch(new T.MeshStandardMaterial({ color: new T.Color(0.026, 0.028, 0.031), roughness: 0.92, metalness: 0.0 }), { spec: 0.2, pool: [0, up > 0 ? 0.1 : 2 * FY - 0.1, -0.9, 1.2, 8.5] });
             wl.envMapIntensity = 0.12;
-            var back = new T.Mesh(new T.PlaneGeometry(90, 24), wl); back.position.set(0, FY + up * 12, -0.9); back.receiveShadow = up > 0; back.updateMatrix(); back.matrixAutoUpdate = false; sc.add(back);
+            var back = new T.Mesh(new T.PlaneGeometry(220, 24), wl); back.position.set(0, FY + up * 12, -0.9); back.receiveShadow = up > 0; back.updateMatrix(); back.matrixAutoUpdate = false; sc.add(back);
             self.markMats.push(wl);
           });
           self.markMats.push(fl);
@@ -585,7 +691,12 @@
       }
       var rz = 0;
       function onResize() { clearTimeout(rz); rz = setTimeout(function () { if (!st.stopped) { layout(); if (clock.paused) draw(); } }, 120); }
-      function onVis() { clock.last = 0; }
+      function onVis() { clock.last = 0; if (D.hidden) hush(); }
+      // the sound has just been turned on: say the line that has only just begun
+      st.sayNow = function () {
+        if (!self.started || clock.paused) return;
+        for (var i = LINES.length - 1; i >= 0; i--) if (LINES[i].T <= clock.t) { if (clock.t - LINES[i].T < 1.4) speak(LINES[i].l.say || LINES[i].l.text); break; }
+      };
 
       /* --- a shot comes on --- */
       var tmpV = null, curve = {}, curveAt = {};
@@ -599,6 +710,13 @@
         U.uWind.value = look.wind; U.uLit.value.setRGB(1.6, 0.95, 0.42).multiplyScalar(look.lit === undefined ? 1 : look.lit); U.uGround.value = (shot.shadow.local && locals[shot.shadow.local] ? locals[shot.shadow.local].y || 0 : 0);
         sc.environment = envs[shot.look].texture; sc.environmentIntensity = look.env;
         sc.add(sky); sc.add(sun); sc.add(sun.target);
+        // the animals come on with the shot (in the studio they throw real shadows; outdoors the tiger has its own small one)
+        [C.tiger.g, C.phoenix.g, C.embers.pts, C.sparks.pts].forEach(function (o) { sc.add(o); });
+        C.tiger.g.visible = C.phoenix.g.visible = false; C.embers.hide(); C.sparks.hide();
+        C.tiger.mesh.castShadow = C.phoenix.mesh.castShadow = shot.set === 'mark';
+        C.tiger.uni.uEnv.value = shot.set === 'mark' ? 0.3 : 0.9; C.phoenix.uni.uEnv.value = shot.set === 'mark' ? 0.2 : 0.85;   // the studio's ceiling is very bright
+        U.uPool.value.set(0, 0, 0); U.uPool2.value.set(0, 0, 0, 0);
+        act = prepare(shot); tigerAt = birdAt = null;
         sun.color.setRGB(look.sun.col[0], look.sun.col[1], look.sun.col[2]); sun.intensity = look.sun.k;
         var c = place(shot.shadow.c, shot.shadow.local), half = shot.shadow.size / 2;
         sun.target.position.set(c[0], c[1], c[2]); sun.position.set(c[0] + sd.x * 600, c[1] + sd.y * 600, c[2] + sd.z * 600);
@@ -613,13 +731,105 @@
         var path = tall && shot.tall ? shot.tall : shot.cam, loc = shot.cam.local;
         curve = new T.CatmullRomCurve3(path.pos.map(function (p) { p = place(p, loc); return new T.Vector3(p[0], p[1], p[2]); }), false, 'centripetal');
         curveAt = new T.CatmullRomCurve3(path.at.map(function (p) { p = place(p, loc); return new T.Vector3(p[0], p[1], p[2]); }), false, 'centripetal');
-        curve.fov = path.fov;
+        curve.fov = path.fov; curve.pace = path.pace ? C.pace(path.pace) : null;
         // labels
-        cap.classList.remove('show'); title.classList.remove('show');
+        cap.classList.remove('show'); title.classList.remove('show'); sayEl.classList.remove('show'); curLine = null; low.classList.toggle('mid', !shot.cap);
         if (shot.cap) { clearTimeout(activate.t); activate.t = setTimeout(function () { if (cur !== shot || st.stopped) return; cap.querySelector('small').textContent = shot.cap[0]; cap.querySelector('b').textContent = shot.cap[1]; cap.style.setProperty('--ai-acc', shot.set === 'chicago' ? '#C0392B' : '#F58025'); cap.classList.add('show'); }, clock.paused ? 0 : 650); }
       }
 
-      var vPos, vAt, vTmp, proj;
+      /* --- the animals: where each is at a moment of its shot --- */
+      // a shot's paths, measured once: where along them the animal is at each moment, and how far through its stride
+      function prepare(shot) {
+        if (acts[shot.id]) return acts[shot.id];
+        var a = acts[shot.id] = {}, f = shot.fly, r = shot.run;
+        if (shot.follow) a.follow = C.pace(shot.follow);
+        if (shot.watch) a.watch = C.pace(shot.watch);
+        if (shot.tallWatch) a.tallWatch = C.pace(shot.tallWatch);   // on an upright screen, which sees less to each side
+        if (f) a.fly = { o: f, tr: C.track(f.path.map(function (p) { return place(p, f.local); })), at: C.pace(f.pace), t0: f.pace[0][0], t1: f.pace[f.pace.length - 1][0] };
+        if (r) {
+          var tr = C.track(r.path.map(function (p) { return place([p[0], 0, p[1]], r.local); })), at = C.pace(r.pace), t0 = r.pace[0][0], t1 = r.pace[r.pace.length - 1][0];
+          // strides lengthen with speed, so the stride it is in comes from adding them up along the run
+          var n = Math.ceil((t1 - t0) * 90) + 1, tab = new Float32Array(n + 1), ph = 0, h = (t1 - t0) / n;
+          for (var i = 0; i <= n; i++) { tab[i] = ph; var tt = t0 + i * h, v = (at(tt + h) - at(tt)) * tr.length / h; ph += v * h / C.tiger.stride(Math.max(v, 0.5), r.size || 1); }
+          a.run = { o: r, tr: tr, at: at, t0: t0, t1: t1, phase: function (lt) { var u = clamp((lt - t0) / h, 0, n - 0.001), k = Math.floor(u); return lerp(tab[k], tab[k + 1], u - k); } };
+        }
+        return a;
+      }
+      // how high the ground is under a point: flat lawns, the studio floor, or Blair's three flights of steps (as a ramp)
+      function blairY(z) {
+        var rise = 5 / 32, tread = 0.36, land = 1.8, d = 24.02 - z;
+        if (d <= 0) return 0;
+        if (d <= 11 * tread) return d / tread * rise;
+        d -= 11 * tread; if (d <= land) return 11 * rise;
+        d -= land; if (d <= 11 * tread) return 11 * rise + d / tread * rise;
+        d -= 11 * tread; if (d <= land) return 22 * rise;
+        d -= land; if (d <= 10 * tread) return 22 * rise + d / tread * rise;
+        return 5;
+      }
+      function groundY(shot, x, z) {
+        if (shot.set === 'mark') return FY;
+        if (shot.id !== 'blair' || !locals.blair) return 0;
+        var L = locals.blair, c = Math.cos(L.rot), s = Math.sin(L.rot), dx = x - L.x, dz = z - L.z, lz = dx * s + dz * c;
+        return (L.y || 0) + (blairY(lz - 0.5) + blairY(lz) + blairY(lz + 0.5)) / 3;
+      }
+      var aP, aD, aD2, aT, aB, aQ;
+      function swing(tr, d, span) {   // how sharply a path is curving at a point, in radians a metre (+ to the animal's left)
+        tr.dir(Math.min(tr.length, d + span), aD2); var y1 = Math.atan2(aD2.x, aD2.z);
+        tr.dir(Math.max(0, d - span), aD2); var dy = y1 - Math.atan2(aD2.x, aD2.z);
+        while (dy > PI) dy -= 2 * PI; while (dy < -PI) dy += 2 * PI;
+        return dy / (2 * span);
+      }
+      function animals(shot, lt, t) {
+        var a = act, tg = C.tiger, px = C.phoenix, h = 1 / 120;
+        aP = aP || new T.Vector3(); aD = aD || new T.Vector3(); aD2 = aD2 || new T.Vector3(); aT = aT || new T.Vector3(); aB = aB || new T.Vector3(); aQ = aQ || new T.Vector3();
+        tigerAt = birdAt = null;
+        // the tiger
+        var R = a.run;
+        if (R && lt >= R.t0 && lt <= R.t1 + 0.4) {
+          var o = R.o, sc = o.size || 1, lc = Math.min(lt, R.t1 - h), d = R.at(lc) * R.tr.length, v = (R.at(lc + h) - R.at(lc - h)) * R.tr.length / (2 * h);
+          R.tr.at(d, aP); R.tr.dir(d, aD);
+          var bend = swing(R.tr, d, 1.5), gy = groundY(shot, aP.x, aP.z), gf = groundY(shot, aP.x + aD.x * 0.9 * sc, aP.z + aD.z * 0.9 * sc), gb = groundY(shot, aP.x - aD.x * 0.9 * sc, aP.z - aD.z * 0.9 * sc);
+          var leap = o.leap ? sstep(o.leap[0], o.leap[1], lt) : 0, gone = o.gone ? sstep(o.gone[0], o.gone[1], lt) : 0;
+          tg.g.position.set(aP.x, gy * 0.4 + (gf + gb) * 0.3 + (o.leap ? leap * o.leap[2] : 0), aP.z);
+          tg.g.rotation.set(-Math.atan2(gf - gb, 1.8 * sc) - leap * 0.3, Math.atan2(aD.x, aD.z), clamp(-bend * v * v / 9.8 * 0.6, -0.3, 0.3));
+          tg.g.scale.setScalar(tg.size * sc);
+          tg.pose({ v: P.v != null ? +P.v : v, phase: P.ph != null ? +P.ph : R.phase(lc), t: t, turn: clamp(bend * 7, -1, 1), leap: leap, scale: sc });
+          tg.uni.uGone.value = gone * 1.02; tg.g.visible = gone < 1;
+          tg.g.updateMatrixWorld(true); tg.mesh.skeleton.update();
+          if (tg.g.visible) tigerAt = aT.set(aP.x, tg.g.position.y + 0.55 * tg.size * sc, aP.z);
+        } else tg.g.visible = false;
+        // the phoenix and the embers it sheds
+        var F = a.fly;
+        if (F) {
+          var fo = F.o, fs = fo.size || 1, on = lt >= F.t0 && lt <= F.t1 + 0.3, gone2 = fo.gone ? sstep(fo.gone[0], fo.gone[1], lt) : 0;
+          if (on) {
+            var lf = Math.min(lt, F.t1 - h), fd = F.at(lf) * F.tr.length, fv = (F.at(lf + h) - F.at(lf - h)) * F.tr.length / (2 * h);
+            F.tr.at(fd, aP); F.tr.dir(fd, aD);
+            var rate = swing(F.tr, fd, 3) * fv, amp = 1;
+            (fo.glide || []).forEach(function (g) { amp = Math.min(amp, 1 - sstep(g[0], g[0] + 0.45, lt) * (1 - sstep(g[1] - 0.45, g[1], lt))); });
+            px.g.position.copy(aP); px.g.rotation.set(-Math.asin(clamp(aD.y, -1, 1)) * 0.8, Math.atan2(aD.x, aD.z), clamp(-Math.atan(fv * rate / 9.8) * 1.15, -1.1, 1.1)); px.g.scale.setScalar(fs);
+            px.pose({ beat: lt * (fo.rate || 1.8), amp: amp, t: t, turn: clamp(rate * 0.7, -1, 1), climb: aD.y });
+            px.uni.uGone.value = gone2 * 1.02; px.g.visible = gone2 < 1;
+            px.g.updateMatrixWorld(true); px.mesh.skeleton.update();
+            if (px.g.visible) birdAt = aB.copy(aP);
+          } else px.g.visible = false;
+          var till = fo.gone ? fo.gone[0] : F.t1;
+          C.embers.update(lt, { life: [0.5, 2.1], size: 0.05 * fs, speed: 0.7 * fs, drag: 1.4, fall: 0.45, lift: 0.25, spread: 0.22 * fs, wobble: 0.3 * fs }, function (born, src) {
+            if (born < F.t0 + 0.05 || born > till) { src.on = false; return; }
+            var bd = F.at(born) * F.tr.length, bv = (F.at(born + h) - F.at(born - h)) * F.tr.length / (2 * h);
+            F.tr.at(Math.max(0, bd - 0.8 * fs), aQ); src.x = aQ.x; src.y = aQ.y; src.z = aQ.z;
+            F.tr.dir(bd, aD2); src.vx = aD2.x * bv * 0.28; src.vy = aD2.y * bv * 0.28; src.vz = aD2.z * bv * 0.28;
+          });
+        } else { px.g.visible = false; C.embers.hide(); }
+      }
+      // one layer of the logo: how awake it is (0 dark, 1 its own colour) and how hot it glows
+      function ignite(id, k, hot) {
+        var L = lit[id]; if (!L) return;
+        L.mats.forEach(function (m) { m.color.copy(L.base).multiplyScalar(lerp(0.035, 1, k)); m.emissive.copy(L.base).multiplyScalar(hot); });
+      }
+      function flash(x, fall) { return x <= 0 ? 0 : sstep(0, 0.07, x) * Math.exp(-x * fall); }
+
+      var vPos, vAt, vTmp, vAim, proj;
       function frameAt(t) {
         t = clamp(t, 0, DUR - 0.001);
         var shot = SHOTS[SHOTS.length - 1], i;
@@ -628,28 +838,54 @@
         if (!scenes[shot.set]) return null;
         var look = LOOKS[shot.look], lt = t - shot.t0, f = clamp(lt / shot.dur, 0, 1);
         var e = shot.ease === 'in' ? Math.pow(f, 1.7) : lerp(f, f * f * (3 - 2 * f), 0.55);
-        vPos = vPos || new T.Vector3(); vAt = vAt || new T.Vector3(); vTmp = vTmp || new T.Vector3();
+        vPos = vPos || new T.Vector3(); vAt = vAt || new T.Vector3(); vTmp = vTmp || new T.Vector3(); vAim = vAim || new T.Vector3();
+        animals(shot, lt, t);
         if (P.cam) { var c = P.cam.split(',').map(parseFloat); vPos.set(c[0], c[1], c[2]); vAt.set(c[3], c[4], c[5]); cam.fov = c[6] || 40; }
         else {
-          curve.getPoint(e, vPos); curveAt.getPoint(e, vAt);
+          var ce = curve.pace ? clamp(curve.pace(lt), 0, 1) : e;
+          curve.getPoint(ce, vPos); curveAt.getPoint(ce, vAt);
+          // the camera turns part of the way from what it was looking at to the tiger, while there is one to look at
+          [[act.follow, tigerAt], [tall && act.tallWatch || act.watch, birdAt]].forEach(function (it) {
+            if (!it[0] || !it[1]) return;
+            var fw = clamp(it[0](lt), 0, 1), dl = vPos.distanceTo(vAt);
+            if (fw > 0) { vTmp.copy(it[1]).sub(vPos).normalize(); vAt.sub(vPos).normalize().lerp(vTmp, fw).normalize().multiplyScalar(dl).add(vPos); }
+          });
           // the faint drift of a camera on a crane
           vPos.x += Math.sin(t * 0.83) * 0.02 + Math.sin(t * 1.9 + 1) * 0.008; vPos.y += Math.sin(t * 1.07 + 2) * 0.014;
-          var fv = lerp(curve.fov[0], curve.fov[1], e);
+          var fv = lerp(curve.fov[0], curve.fov[1], ce);
           // the lens is given for a 16:9 screen: wider screens keep its width, narrower ones open it up to keep enough of it
           var a = cam.aspect, hf = 2 * Math.atan(Math.tan(fv * Math.PI / 360) * 16 / 9);
           cam.fov = a >= 16 / 9 ? 2 * Math.atan(Math.tan(hf / 2) / a) * 180 / Math.PI : tall ? fv : Math.min(70, 2 * Math.atan(Math.tan(hf / 2) / a) * 180 / Math.PI);
         }
         cam.position.copy(vPos); cam.lookAt(vAt); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-        if (shot.id === 'mark') {   // the light swings slowly across the logo, and its shadow with it
-          var ma = lerp(-34, 30, e) * Math.PI / 180, me = 24 * Math.PI / 180, sd2 = U.uSunDir.value;
+        var pxm = size.h / (2 * Math.tan(cam.fov * PI / 360)), mw = 0;   // how many pixels a metre covers a metre away
+        C.embers.uni.uPx.value = pxm; C.sparks.uni.uPx.value = pxm;
+        if (shot.id === 'mark') {
+          // the light swings slowly across the logo, and its shadow with it; a pool of it keeps the tiger company on the way in
+          var ma = lerp(-34, 30, e) * PI / 180, me = 24 * PI / 180, sd2 = U.uSunDir.value, R = shot.run, F = shot.fly, ox = 0, oz = 0;
           sd2.set(Math.sin(ma) * Math.cos(me), Math.sin(me), Math.cos(ma) * Math.cos(me));
-          sun.position.set(sd2.x * 600, sd2.y * 600, sd2.z * 600); sun.updateMatrixWorld();
+          if (tigerAt) { var pk = 1 - sstep(R.hit - 0.8, R.hit - 0.05, lt); ox = tigerAt.x * pk; oz = (tigerAt.z - 0.4) * pk; }
+          U.uPool.value.set(ox, 0, oz);
+          if (birdAt) U.uPool2.value.set(birdAt.x, FY, birdAt.z, 7); else U.uPool2.value.set(0, 0, 0, 0);
+          sun.target.position.set(ox, 0, oz); sun.position.set(ox + sd2.x * 600, sd2.y * 600, oz + sd2.z * 600); sun.updateMatrixWorld(); sun.target.updateMatrixWorld();
           renderer.shadowMap.needsUpdate = true;
-        }
+          // each animal wakes its own half of the logo as it runs into it; the letters catch last
+          var fo = flash(lt - R.hit, 2.6), fm = flash(lt - F.hit, 2.6), fw = flash(lt - F.hit - 0.12, 2.2);
+          ignite('markO', sstep(R.hit - 0.03, R.hit + 0.3, lt), fo * 5.5);
+          ignite('markM', sstep(F.hit - 0.03, F.hit + 0.3, lt), fm * 7);
+          ignite('markW', sstep(F.hit + 0.08, F.hit + 0.6, lt), fw * 2.4);
+          mw = 0.2 * flash(lt - R.hit, 7) + 0.3 * flash(lt - F.hit, 6);
+          C.sparks.update(lt, { life: [0.8, 2.4], size: 0.055, speed: 2.3, drag: 1.3, fall: 0.3, lift: 0.5, spread: 0.05, wobble: 0.3, over: 0.2, once: function (i) { return (i % 2 ? R.hit : F.hit) - 0.05; } }, function (born, src, i, r) {
+            var tig = i % 2; src.x = (tig ? -0.95 : 1.05) + (r[5] - 0.5) * 1.1; src.y = (tig ? -0.05 : 0.15) + (r[6] - 0.5) * 1.9; src.z = 0.22 + r[7] * 0.2; src.vz = 1.3; src.vy = 0.5;
+          });
+        } else C.sparks.hide();
         sky.position.copy(vPos); sky.scale.setScalar(2000); sky.updateMatrix();
         // labels go a little before the cut
         if (shot.cap && lt > shot.dur - 0.75) cap.classList.remove('show');
-        if (shot.id === 'mark') { if (lt > 1.5) title.classList.add('show'); }
+        if (shot.title) title.classList.toggle('show', lt > shot.title);
+        // the narrator's line
+        var line = null; (shot.lines || []).forEach(function (l) { if (l.text && lt >= l.at && lt < l.until) line = l; });
+        if (line !== curLine) { curLine = line; if (line) sayEl.textContent = line.text; sayEl.classList.toggle('show', !!line); }
         // in and out
         var fu = post.m.fin.uniforms, fade = 1, white = 0;
         if (shot === SHOTS[0]) fade = sstep(0, 1.1, lt);
@@ -659,10 +895,19 @@
         if (shot.id === 'chapel') fade = Math.min(1, 0.0 + sstep(-0.1, 0.3, lt));
         if (SHOTS[i + 1] && SHOTS[i + 1].id === 'nassau') fade *= 1 - sstep(shot.dur - 0.5, shot.dur, lt);
         if (shot.id === 'mark') fade *= 1 - sstep(shot.dur - 0.9, shot.dur - 0.05, lt);
+        white = Math.min(1, white + mw);
         fu.uFade.value = fade; fu.uWhite.value = white;
         fu.uExp.value = look.exp; fu.uBloom.value = look.bloom + white * 1.5;
         post.rayAmt = look.rays;
-        post.focus = shot.focus ? lerp(shot.focus[0], shot.focus[1], e) : 50;
+        // the lens is focused on the building, and pulls to an animal when one comes close
+        var foc = shot.focus ? lerp(shot.focus[0], shot.focus[1], e) : 50;
+        // (only one that is in the picture: the lens does not hunt for a tiger that is still behind the camera)
+        for (var ai = 0; ai < 2; ai++) {
+          var ap = ai ? birdAt : tigerAt; if (!ap) continue;
+          var ad = ap.distanceTo(vPos), seen = sstep(0.55, 0.9, vTmp.copy(ap).sub(vPos).normalize().dot(vAim.copy(vAt).sub(vPos).normalize()));
+          if (ad < foc) foc = lerp(foc, lerp(ad, foc, sstep(10, 42, ad)), seen);
+        }
+        post.focus = foc;
         U.uTime.value = t;
         return shot;
       }
@@ -671,6 +916,7 @@
         var shot = frameAt(clock.t); if (!shot) return;
         var sc = scenes[shot.set], m = post.m, w = size.w, h = size.h, fu = m.fin.uniforms, i;
         renderer.info.reset();
+        if (tigerAt && shot.set !== 'mark') crShadow.draw(C.tiger, tigerAt, U.uSunDir.value, 1 - C.tiger.uni.uGone.value); else crShadow.off();
         renderer.setRenderTarget(post.main); renderer.clear(); renderer.render(sc, cam);
         var src = post.main.texture, depth = post.main.depthTexture, exp = fu.uExp.value;
         var nopost = P.nopost !== undefined;
@@ -717,12 +963,13 @@
 
       // draw each shot once, small, behind the cover: the programs are compiled and the sets are on the card before the film starts
       function warm() {
-        var keep = { w: size.w, h: size.h }, i = 0;
+        var list = [], i = 0;
+        SHOTS.forEach(function (s) { if (scenes[s.set]) (s.id === 'mark' ? [0.19, 0.37] : [0.5]).forEach(function (f) { list.push(s.t0 + s.dur * f); }); });   // moments with the animals, the sparks and the lit logo in them
         clock.paused = true;
         function one() {
-          if (st.stopped || i >= SHOTS.length) return Promise.resolve();
-          var shot = SHOTS[i++]; clock.t = shot.t0 + 0.01;
-          if (scenes[shot.set]) { try { draw(); } catch (e) { return Promise.reject(e); } }
+          if (st.stopped || i >= list.length) return Promise.resolve();
+          clock.t = list[i++];
+          try { draw(); } catch (e) { return Promise.reject(e); }
           return frame().then(one);
         }
         return one().then(function () { clock.paused = false; clock.t = 0; cur = null; });
@@ -778,6 +1025,8 @@
         if (!clock.paused) clock.t += dt;
         if (clock.t >= DUR) { finish('end'); return; }
         draw();
+        // the narrator: each line is said as its moment comes (a line already well under way is left unsaid)
+        while (nextLine < LINES.length && LINES[nextLine].T <= clock.t) { var L = LINES[nextLine++]; if (clock.t - L.T < 1.2) speak(L.l.say || L.l.text); }
         // a computer that can't keep up gets a smaller picture, then, if it still can't, the film ends early
         frames++;
         if (dt > 0 && frames > 20 && !dev) {
@@ -789,7 +1038,7 @@
         return {
           seek: function (t) { clock.paused = true; clock.t = t; draw(); }, play: function () { clock.paused = false; clock.last = 0; if (!raf) raf = requestAnimationFrame(tick); },
           info: function () { var o = { q: Q, gpu: self.gpu, ms: self.ms, scale: size.scale, w: size.w, h: size.h, dur: DUR, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, sets: {} }; for (var k in scenes) o.sets[k] = scenes[k].userData.tris; return o; },
-          shots: SHOTS, looks: LOOKS, redraw: draw, renderer: renderer, scenes: scenes, cam: cam, three: T, canvas: canvas,
+          shots: SHOTS, looks: LOOKS, redraw: draw, renderer: renderer, scenes: scenes, cam: cam, three: T, canvas: canvas, actors: C, acts: acts, lines: LINES,
           relook: function () { makeEnvsAgain(); cur = null; draw(); },
           view: function (v) { P.cam = v || ''; draw(); }
         };
@@ -806,6 +1055,7 @@
           (self.markMats || []).forEach(function (m) { m.dispose(); });
           if (sun.shadow.map) sun.shadow.map.dispose();
           sky.geometry.dispose(); sky.material.dispose(); post.quad.geometry.dispose(); post.black.dispose(); post.white.dispose();
+          if (C) { C.dispose(); crShadow.dispose(); }
           S.dispose();
           renderer.dispose(); renderer.forceContextLoss();
         } catch (e) {}
