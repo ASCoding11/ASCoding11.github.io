@@ -46,6 +46,7 @@ L.add('west40_80', {                                                            
 });
 ```
 
+- **Roofs colour themselves.** A flat roof (`k.cap`, or `top:` of a prism) in one of the plain coverings (`gravel`, `tar`, `vTar`, `tsRoof`: styles with `top: 1`) shows what the photographs from the air show at that place, felt, white or silver paint, tiles, gravel or plants, in its own colour, drawn like the City's own roofs. A roof that needs its own look (copper, a lawn, a deck) takes a style without `top`.
 - **`local: true`** for everything that isn't seen over the roofs from a kilometre away: it costs nothing while you are elsewhere. Its x and z must lie in the same square of 256 m as the building it cuts.
 - **Which way things face.** +z is downtown, +x is east. `k.at(x, z, yaw)`: 0 faces downtown, `Math.PI` uptown, `Math.PI / 2` east, `-Math.PI / 2` west. In the test cameras it is different: 0 looks uptown, 90 east.
 - **Landmarks added in a loop**: write `// made: id1 id2` in the file, or known.py doesn't count them.

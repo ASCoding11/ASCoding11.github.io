@@ -22,11 +22,24 @@ if P[0] != '-':
     X = cKDTree([q['at'] for q in fix]); new = cKDTree([q['at'] for f in glob.glob(HERE + '/fixes/*.json') for q in json.load(open(f)) if q.get('tiers')])
 else: old = tile.over()
 used = set(); one = b''; two = b''; n = m = k1 = k2 = far = 0
+# 3. The roofs of what the landmarks that stand for good (not `local`) stand in for, so that theirs get the same cover and colour: a tile of its own, 127,127, twelve bytes a roof:
+#    int16 x and z (1/4 m), uint16 height (1/16 m), uint16 m2, cover, colour. (The others get them with their tile: worker.js, tops)
+BIG = [q for q in F.N if not q[6]]; BT = cKDTree([q[:2] for q in BIG]); tops = b''
+def roofs(t, b, r, v, i, o):
+    out = b''
+    for q in range(r, r + int(t['bC'][b][1])):
+        nv, ni = (int(w) for w in t['rC'][q]); X = t['rX'][v:v + nv] / 64.; I = t['rI'].reshape(-1)[i:i + ni].reshape(-1, 3); v += nv; i += ni
+        if not ni: continue
+        a = X[I]; w = np.abs((a[:, 1, 0] - a[:, 0, 0]) * (a[:, 2, 1] - a[:, 0, 1]) - (a[:, 2, 0] - a[:, 0, 0]) * (a[:, 1, 1] - a[:, 0, 1])) / 2; s = w.sum()
+        if s > 12: c = (a.mean(1) * w[:, None]).sum(0) / s + o; out += struct.pack('<hhHH4B', round(c[0] * 4), round(c[1] * 4), min(65535, round(float(t['rY'].reshape(-1)[q]) / 4)), min(65535, round(s)), *(int(w) for w in t['rK'][q]))
+    return out
 for tx, tz in sorted(tuple(map(int, os.path.basename(f)[:-4].split('_'))) for f in glob.glob(ROOT + 'assets/city/t/*.bin')):
-    t = tile.load(tx, tz, bare=True); e1 = e2 = b''; o = np.array([tx * 256 + 128., tz * 256 + 128.]); at = 0
+    t = tile.load(tx, tz, bare=True); e1 = e2 = b''; o = np.array([tx * 256 + 128., tz * 256 + 128.]); at = r0 = v0 = i0 = 0
     for b in range(len(t['bI'])):
         nw = int(t['bC'][b][0]); W, Y, wF = t['wX'][at:at + nw] / 64. + np.r_[o, o], t['wY'][at:at + nw] / 64., t['wF'][at:at + nw].ravel(); at += nw
-        c = t['bX'][b] / 64. + o; was = tuple(int(v) for v in t['bI'][b][[1, 0, 3]]); t2, f2, g2 = tint, form, fl = was
+        nr = int(t['bC'][b][1]); c = t['bX'][b] / 64. + o
+        if any(np.hypot(*(np.array(BIG[i][:2]) - c)) < BIG[i][2] for i in BT.query_ball_point(c, 60)): tops += roofs(t, b, r0, v0, i0, o)
+        v0 += int(t['rC'][r0:r0 + nr, 0].sum()); i0 += int(t['rC'][r0:r0 + nr, 1].sum()); r0 += nr; was = tuple(int(v) for v in t['bI'][b][[1, 0, 3]]); t2, f2, g2 = tint, form, fl = was
         if P[0] == '-': t2, f2, g2 = old.get((tx, tz), {}).get(b, was)
         else:
             d, i = T.query(c); any_ = X.query_ball_point(c, .15)
@@ -50,6 +63,7 @@ for tx, tz in sorted(tuple(map(int, os.path.basename(f)[:-4].split('_'))) for f 
         if (t2, f2, g2) != was: e2 += struct.pack('<HBBB', b, t2, f2, g2); m += 1
     if e1: one += struct.pack('<bbI', tx, tz, len(e1)) + e1; k1 += 1
     if e2: two += struct.pack('<bbI', tx, tz, len(e2)) + e2; k2 += 1
+two += struct.pack('<bbI', 127, 127, len(tops)) + tops; print(len(tops) // 12, 'roofs of the landmarks that stand for good')
 for f, z in ((ROOT + 'tools/looks/measured.bin', one), (ROOT + 'assets/city/seen.bin', two)):
     if z is one and P[0] == '-': continue
     open(f, 'wb').write(gzip.compress(z, 9, mtime=0)); print(os.path.relpath(f, ROOT), os.path.getsize(f), 'bytes')

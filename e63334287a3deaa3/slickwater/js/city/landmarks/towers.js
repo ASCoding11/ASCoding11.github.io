@@ -5,8 +5,8 @@
 (function () {
   'use strict';
   var L = RP.Landmarks, S = L.style;
-  L.style('tar', { kind: 0, tex: 'tar', wall: '#5a5854', rough: 0.95 });
-  L.style('gravel', { kind: 0, tex: 'concrete', wall: '#8b867c', rough: 0.95 });
+  L.style('tar', { top: 1, kind: 0, tex: 'tar', wall: '#5a5854', rough: 0.95 });
+  L.style('gravel', { top: 1, kind: 0, tex: 'concrete', wall: '#8b867c', rough: 0.95 });
   L.style('steel', { kind: 0, tex: 'stucco', wall: '#b9bcbc', rough: 0.34, metal: 1, grit: 0.35 });
   L.style('darkmetal', { kind: 0, tex: 'stucco', wall: '#34373a', rough: 0.5, metal: 0.6, grit: 0.4 });
   L.style('bronze', { kind: 0, tex: 'stucco', wall: '#8a6a3c', rough: 0.4, metal: 0.9, grit: 0.4 });

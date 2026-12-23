@@ -18,7 +18,7 @@
   S('tsShop', { kind: 1, bay: 4.2, fh: 6, w: 3.95, h: 4.9, sill: 0.12, n: 2, mw: 0.08, dep: 0.25, px: 1, py: 1, fr: 0.06, tex: 'stucco', wall: '#2b2c2f', mu: '#a3a7a9', rough: 0.4, bl: 0, lit: 6, e: 0.2, grit: 0.3 });
   S('tsLobby', { bay: 3, fh: 9, w: 2.86, h: 8.2, sill: 0.1, n: 1, wall: '#80868a', lit: 5 }, 'tsShop');
   S('tsSteel', { kind: 0, tex: 'stucco', wall: '#8d9396', metal: 0.7, rough: 0.4, grit: 0.3 });
-  S('tsRoof', { kind: 0, tex: 'tar', wall: '#5c5a57' });
+  S('tsRoof', { top: 1, kind: 0, tex: 'tar', wall: '#5c5a57' });
   S('tsBrick', { kind: 1, bay: 2.6, fh: 3.7, w: 1.25, h: 1.95, sill: 0.85, n: 1, dep: 0.25, px: 1, py: 2, fr: 0.06, tex: 'brickbuff', wall: '#b79f7e', mu: '#3c3a34', bl: 0.45, e: 1.0 });
   S('tsConc', { kind: 1, bay: 4.2, fh: 3.05, w: 4.1, h: 1.5, sill: 1.05, n: 3, mw: 0.08, dep: 0.5, px: 1, py: 1, fr: 0.05, tex: 'concrete', wall: '#a7a299', sp: '#a7a299', mu: '#4d4f50', bl: 0.5, e: 0.5, lit: 1 });
   S('tsConcP', { kind: 0, tex: 'concrete', wall: '#a7a299', jw: 3, jh: 3.05, rough: 0.85 });

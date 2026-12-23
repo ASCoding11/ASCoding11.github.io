@@ -82,7 +82,7 @@
     if (asked[k] !== m.id) return; delete asked[k];
     if (m.error) { C.failed = (C.failed || 0) + 1; list[k].wait = performance.now() + 4000; console.warn('tile', k, m.error); return; }
     if (C.tiles[k]) drop(C.tiles[k]);   // (fetched again, for a cut)
-    var q = list[k], t = { k: k, tx: q[0], tz: q[1], x0: q[0] * TILE, z0: q[1] * TILE, h: m.h, hf: m.hf, own: m.own, from: m.from, kinds: m.kinds, props: m.props, txt: m.txt, nb: m.nb, bI: m.bI, bC: m.bC, bH: m.bH, wallBuf: m.walls, meshes: [] };
+    var q = list[k], t = { k: k, tx: q[0], tz: q[1], x0: q[0] * TILE, z0: q[1] * TILE, h: m.h, hf: m.hf, own: m.own, from: m.from, kinds: m.kinds, props: m.props, txt: m.txt, nb: m.nb, bI: m.bI, bC: m.bC, bH: m.bH, tops: m.tops, wallBuf: m.walls, meshes: [] };
     var cx = t.x0 + TILE / 2, cz = t.z0 + TILE / 2, top = 4, i; for (i = 0; i < m.bH.length; i++) if (m.bH[i] / 64 > top) top = m.bH[i] / 64;
     t.top = top; var tall = new T.Box3(new T.Vector3(-170, -3, -170), new T.Vector3(170, top + 3, 170)), flat = new T.Box3(new T.Vector3(-170, -3, -170), new T.Vector3(170, 1, 170));
     var g = t.group = new T.Group(); g.position.set(cx, 0, cz); g.updateMatrix(); g.matrixAutoUpdate = false; g.name = 'tile ' + k;

@@ -64,7 +64,7 @@
 
   // ------------------------------------------------------------------ the tower on four legs (1977) with its roof cut at 45 degrees, and the church under its corner
   S('citi', { kind: 1, bay: 1.5, fh: 3.95, w: 1.5, h: 1.95, sill: 1, n: 1, mw: 0.05, dep: 0.05, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#c3c7c8', mu: '#8d9395', gl: '#a9b9c2', f0: 0.2, bl: 0.2, e: 0, metal: 0.55, rough: 0.35, grit: 0.15 }); S('citiP', { kind: 0, jw: 1.5, jh: 1.97 }, 'citi'); S('citiR', { kind: 2, wall: '#b3b9bb', tex: 'stucco', metal: 0.4 }); S('peter', { kind: 0, tex: 'stone', wall: '#8f8782', jw: 1.6, jh: 0.8, rough: 0.6 });
-  E.shopRow('citigroup', [['e', 1189.2, -697.6, 30.9, 16, 4], ['e', 1189.2, -667.2, 29.9, 12, 4.5], ['s', 1145.1, -654.2, 31.3, 14.6, 4.5]], 'white');
+  E.shopRow('citigroup', [['e', 1189.2, -697.6, 30.9, 16, 4], ['s', 1145.1, -654.2, 31.3, 14.6, 4.5]], 'white');
   L.add('citigroup', {
     x: 1107, z: -678, near: 210, high: 90, cut: [[1109.5, -685.9, 4]],
     shell: function (k) {
@@ -74,7 +74,8 @@
       // the four legs stand in the middle of the sides, not at the corners
       [[xm, z0 + 3.6], [xm, z1 - 3.6], [x0 + 3.6, zm], [x1 - 3.6, zm]].forEach(function (c) { k.box(c[0], c[1], 7.2, 7.2, 0, y0, 'citiP', { plain: true }); k.solid(c[0], c[1], 3.6, 3.6, 0, y0); }); k.prism(L.grow(R(xm - 11, zm - 11, xm + 11, zm + 11), 0), 0, y0, 'citi'); k.solid(xm, zm, 11, 11, 0, y0); k.solid(xm, zm, 23.7, 23.7, y0, 262);
       // the market building behind it, in steps
-      var A = [[1118.5, -699, 1189.2, -654.2, 12.5], [1131.5, -711, 1189.2, -683, 25], [1138, -711, 1189.2, -692, 38.9]]; A.forEach(function (a, i) { var B = R(a[0], a[1], a[2], a[3]), y = i ? A[i - 1][4] : 0; if (i === 1) y = 0; k.prism(B, y, a[4], 'citi'); k.cap(B, a[4], 'gravel'); k.solid((a[0] + a[2]) / 2, (a[1] + a[3]) / 2, (a[2] - a[0]) / 2, (a[3] - a[1]) / 2, y, a[4]); });
+      var A = [[1118.5, -699, 1160.7, -654.2, 12.5], [1131.5, -711, 1189.2, -683, 25], [1138, -711, 1189.2, -692, 38.9]]; A.forEach(function (a, i) {   // (880 Third Avenue stands at its south-east corner: mideast-towers.js)
+         var B = R(a[0], a[1], a[2], a[3]), y = i ? A[i - 1][4] : 0; if (i === 1) y = 0; k.prism(B, y, a[4], 'citi'); k.cap(B, a[4], 'gravel'); k.solid((a[0] + a[2]) / 2, (a[1] + a[3]) / 2, (a[2] - a[0]) / 2, (a[3] - a[1]) / 2, y, a[4]); });
       // the church: a block of granite split by light from the ground to the top
       var c = [1065.4, -712.6, 1083.5, -694.6], q = [[c[0], c[1]], [c[2], c[1]], [c[2], c[3]], [c[0], c[3]]], h = [18, 25.5, 18, 13]; for (i = 0; i < 4; i++) { var j = (i + 1) % 4; k.poly([[q[j][0], 0, q[j][1]], [q[i][0], 0, q[i][1]], [q[i][0], h[i], q[i][1]], [q[j][0], h[j], q[j][1]]], 'peter'); } k.poly([[q[3][0], h[3], q[3][1]], [q[2][0], h[2], q[2][1]], [q[1][0], h[1], q[1][1]]], 'peter'); k.poly([[q[3][0], h[3], q[3][1]], [q[1][0], h[1], q[1][1]], [q[0][0], h[0], q[0][1]]], 'peter'); k.solid(1074.5, -703.6, 9, 9, 0, 18);
       E.front(k, 'w', 1065.4, -703.6); k.quad([-1.1, 0.2, 0.07], [1.1, 0.2, 0.07], [1.1, 14.8, 0.07], [-1.1, 14.8, 0.07], 'walGr'); E.front(k, 'n', 1074.5, -712.6); k.quad([-1.1, 0.2, 0.07], [1.1, 0.2, 0.07], [1.1, 20.6, 0.07], [-1.1, 20.6, 0.07], 'walGr');
@@ -82,7 +83,7 @@
     detail: function (k) {
       // the plaza at 53rd Street: steps, low walls, trees, tables; the way down to the trains
       var i; k.box(1086, -670, 41, 30, 0.1, 0.18, 'brickPlz', { plain: true }); for (i = 0; i < 4; i++) E.planter(k, 1069 + (i & 1) * 9, -684 + (i >> 1) * 20, 3.4, 3.4, 0.7, 'peter', 'hedge'); k.box(1073, -672, 0.4, 9, 0, 1.1, 'citiP', { plain: true }); k.box(1079, -672, 0.4, 9, 0, 1.1, 'citiP', { plain: true }); k.quad([1073.2, 0.2, -676.5], [1073.2, 0.2, -667.5], [1078.8, 0.2, -667.5], [1078.8, 0.2, -676.5], 'blackstone', { n: [0, 1, 0] });
-      for (i = 0; i < 8; i++) { var x = 1088 + (i % 4) * 4, z = -664 + (i >> 2) * 5; k.lathe(x, z, [[0.4, 0.86], [0.4, 0.9], [0, 0.91]], 8, 'chrome'); k.tube([[x, 0.18, z], [x, 0.88, z]], 0.03, 4, 'chrome'); } E.front(k, 's', 1175, -654.2); shops(k, -13, 13, 6, 4.9, 'clothR'); E.shopDraw(k, 'citigroup', 'citiP', true); E.front(k, 'w', 1095.7, -677.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1); E.front(k, 's', 1106.7, -666.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1);
+      for (i = 0; i < 8; i++) { var x = 1088 + (i % 4) * 4, z = -664 + (i >> 2) * 5; k.lathe(x, z, [[0.4, 0.86], [0.4, 0.9], [0, 0.91]], 8, 'chrome'); k.tube([[x, 0.18, z], [x, 0.88, z]], 0.03, 4, 'chrome'); } E.shopDraw(k, 'citigroup', 'citiP', true); E.front(k, 'w', 1095.7, -677.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1); E.front(k, 's', 1106.7, -666.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1);
     }
   });
 
