@@ -24,8 +24,8 @@
   C.turn = function (look) { if (!C.free) return; var k = C.look; C.yaw = M.wrap(C.yaw - look.x * k); C.pitch = M.clamp(C.pitch - look.y * k, -1.45, 1.40); C.dirs(); };
   // cine: { pos, at (Vector3s or functions), fov, roll, ease } takes the camera over until C.cine = null
   var want = new V3(), at = new V3(), tmp = new V3(), q = new T.Quaternion(), camQ = new T.Quaternion(), m4 = new T.Matrix4(), UP = new V3(0, 1, 0), cinK = 0, cinP = new V3(), cinQ = new T.Quaternion(), pivS = new V3(), pv = new V3(), velS = new V3();
-  // the camera never ends up inside a big machine either (f.big: tells which of its parts are in the way)
-  function clear(o, d, t) { for (var i = 0, L = TW.G.foes; i < L.length; i++) { var f = L[i]; if (!f.big) continue; var h = f.trace(o, d, t, .35, f.big); if (h && h.t < t) t = h.t; } return t; }
+  // the camera never ends up inside a big machine either (f.bulk: tells which of its parts are in the way)
+  function clear(o, d, t) { for (var i = 0, L = TW.G.foes; i < L.length; i++) { var f = L[i]; if (!f.bulk) continue; var h = f.trace(o, d, t, .35, f.bulk); if (h && h.t < t) t = h.t; } return t; }
   // P: { cpos: the body's middle drawn this frame, v: its speed (m/s), bank, fast 0..1, mode }
   C.frame = function (dt, P) {
     var cam = R.camera, mo = MODE[C.mode] || MODE.hero, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'aim' ? 11 : 4.6)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; C.dirs();

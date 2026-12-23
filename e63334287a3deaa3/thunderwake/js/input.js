@@ -9,7 +9,7 @@
  * Keyboard and mouse: W A S D move · Shift run · Space jump · C dodge · left mouse strike · right mouse throw (hold to draw, press again to call back)
  *   F lightning · Q whirl (hold) · V slam · R belt · E use · Tab objective · Esc or P pause. (Ctrl is never used: Ctrl+W closes the tab.)
  * Gamepad: sticks, left click to run · X strike · RT throw · Y lightning and use · LT whirl · RB slam · LB belt · A jump · B dodge · Start pause
- * Touch: a stick on the left (pushed past its ring: run), drag on the right to look, and buttons (#touch, filled by hud.js;
+ * Touch: a stick on the left (pushed past its ring: run), drag on the right to look, and buttons (#touch, filled by touch.js;
  *   data-act names the action, data-latch keeps it on until tapped again).
  */
 (function () {
@@ -59,7 +59,7 @@
   I.unlatch = function (a) { if (!touch.latch[a]) return; touch.latch[a] = false; var b = document.querySelector('#touch [data-latch][data-act="' + a + '"]'); if (b) b.classList.remove('on'); };
   function dropTouches() { for (var id in touch.held) touch.held[id].el.classList.remove('on'); touch.held = {}; touch.stick = touch.look = null; for (var a in touch.latch) I.unlatch(a); if (tEl.stick) { tEl.stick.classList.remove('on', 'run'); tEl.knob.style.transform = ''; } }
   function initTouch() {
-    var tl = document.getElementById('touch'); if (!tl) return; tEl = { stick: document.getElementById('tStick'), knob: document.getElementById('tKnob') };
+    var tl = document.getElementById('touch'); if (!tl) return; tl.insertAdjacentHTML('afterbegin', '<div id="tStick"><div id="tKnob"></div></div>'); tEl = { stick: document.getElementById('tStick'), knob: document.getElementById('tKnob') };
     tl.addEventListener('touchstart', function (e) {
       I.dev = 'touch';
       for (var i = 0; i < e.changedTouches.length; i++) {

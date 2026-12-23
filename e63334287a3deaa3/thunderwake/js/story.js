@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var WHO = TW.WHO = { kit: ['Kit', '#f6eddc'], tern: ['Tern', '#a9dcec'], mor: ['Morwenna', '#ffc65c'], vane: ['Harbourmaster Vane', '#e3c9ff'], wr: ['Wrecker', '#ff9a62'], fore: ['Foreman', '#ff9a62'], den: ['Denzil', '#c8e6a0'], jago: ['Jago', '#c8e6a0'], tam: ['Tamsin', '#c8e6a0'], horn: ['Speaking pipe', '#ffc65c'] };
+  var WHO = TW.WHO = { magni: ['Magni', '#f0b45c'], modi: ['Modi', '#9fc0e6'], ragna: ['Ragna', '#e8d48a'], bersi: ['Bersi', '#cbb79c'], tove: ['Tove', '#f08a70'], thrym: ['Thrym', '#a9d6dc'], busla: ['Busla', '#c9b4e6'], giant: ['Giant', '#a9bcc4'], gate: ['Gatekeeper', '#a9bcc4'], drown: ['From the sea', '#7fb8a4'], folk: ['Villager', '#d8cbb0'], rider: ['Rider', '#a9bcc4'] };
   var q = [], cur = null, times = {}; TW.LINES = TW.LINES || {};
   TW.line = function (id) { return TW.LINES[id] || ['', id]; };
   TW.say = function (id, o) {

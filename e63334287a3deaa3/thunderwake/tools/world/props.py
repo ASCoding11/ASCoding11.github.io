@@ -8,8 +8,9 @@ def item(name, *ms, **k): W.moving(name, (0, 0, 0), *ms); W.extra[name] = k
 
 # ---- the hammer. A boat-shaped head whose blunt ends droop toward the hand, a ridge along its top like a keel turned over, a short thick
 # handle with a ring and a strap: the little silver pendants of a thousand years ago, made to the size of a man's forearm
-HL, GL = .25, paint(0x9fc4e8, 1.)
-top = lambda y: .400 + .070 * (1 - abs(y) / HL) ** .9 - .012 * (abs(y) / HL) ** 3; bot = lambda y: .262 - .050 * (abs(y) / HL) ** 1.6 + .018 * math.exp(-(y / .05) ** 2); thick = lambda y: .066 + .017 * (abs(y) / HL) ** 1.4 - .004 * math.exp(-(y / .06) ** 2)
+HL, GL = .27, paint(0x9fc4e8, 1.)
+top = lambda y: .392 + .062 * (1 - abs(y) / HL) ** .8 - .016 * (abs(y) / HL) ** 2; bot = lambda y: .292 - .088 * sstp((abs(y) / HL - .12) / .88) - .030 * math.exp(-(y / .030) ** 2); thick = lambda y: .046 + .040 * (abs(y) / HL) ** 1.5 + .006 * math.exp(-(y / .05) ** 2)
+sstp = lambda t: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, t)))
 secs = []
 for y in np.linspace(-HL, HL, 25):
     e = 1 if abs(y) < HL - .001 else .86; a, b, t = bot(y), top(y), thick(y); q = rrect(2 * t * e, (b - a) * e, .024, 3); secs.append(np.column_stack([-q[:, 0], np.full(len(q), y * (1.02 if e < 1 else 1)), (a + b) / 2 + q[:, 1]]))

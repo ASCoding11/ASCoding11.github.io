@@ -1,12 +1,12 @@
 /*
  * Everything that is not play (TW.Menu): the title, chapters, settings, pause, the end of a chapter, going down and getting up.
- *   Menu.play(id, cp) starts chapter 1..5 or 'patrol' (from checkpoint cp) · Menu.done(stats) chapter finished · Menu.fail(line)
+ *   Menu.play(id, cp) starts chapter 1..5, 'yard' (the practice yard) (from checkpoint cp) · Menu.done(stats) chapter finished · Menu.fail(line)
  *   Menu.title() · TW.Levels[id]() gives the level (js/levels/*.js)
  */
 (function () {
   'use strict';
   var G = TW.G, N = TW.Menu = { at: 'boot' }, root, t0 = 0, load, busy = false; TW.Levels = TW.Levels || {};
-  N.CH = [null, ['Wheal Sorrow', 'Held under the sea, with a bench, a hammer and an idea.'], ['Boiling Point', 'A tonne and a half of boiler plate stands up.'], ['The Penny Light', 'Home. Build the one that flies.'], ['False Light', 'Somebody is lighting ships onto the rocks.'], ['The Eye', 'Through the storm wall, to whoever is making it.']];
+  N.CH = [null, ['The last feast', 'Eleven guests too many, and one hammer.'], ['Low tide', 'A fishing village. No thunder. A leaking boat.'], ['The wrong bride', 'He wants a bride for it. Fetch a veil.'], ['Wheels', 'Two goats, one axle, no brakes.'], ['Nine steps', 'The sea stands up.']]; N.NAME = { yard: 'The practice yard' };
   var ORDER = [1, 2, 3, 4, 5];
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function txt(s, v) { return TW.T(s, v).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
@@ -22,12 +22,12 @@
   // a pad can work the menus too
   var padWait = 0; N.frame = function (real) { if (!N.at || TW.In.dev !== 'pad') return; padWait -= real; var l = Array.prototype.slice.call(root.querySelectorAll('button,input')), i = l.indexOf(document.activeElement), d = TW.In.move.y > .5 ? -1 : TW.In.move.y < -.5 ? 1 : 0; if (d && padWait <= 0) { padWait = .22; (l[(i + d + l.length) % l.length] || l[0]).focus(); } if (!d) padWait = 0; if (TW.In.take('jump') && l[i]) l[i].click(); };
 
-  function mark() { return '<div class="word"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 112V46M60 46 44 30V8M60 46 76 30V8"/><path class="b" d="M22 84a42 42 0 0 1 0-48M98 84a42 42 0 0 0 0-48M8 94a60 60 0 0 1 0-68M112 94a60 60 0 0 0 0-68"/></svg><h1>' + TW.GAME_NAME.toUpperCase() + '</h1></div>'; }
+  function mark() { return '<div class="word"><svg viewBox="0 0 220 92" aria-hidden="true"><path d="M110 9a6 6 0 1 1 .1 0M103 20v23c-7 3-22 4-40 10l4 17c16-3 30-2 43 10 13-12 27-13 43-10l4-17c-18-6-33-7-40-10V20z"/><path class="b" d="M74 60c10-1 18 4 24 1s4-10-2-9 2 11 14 13c12-2 20-14 14-13s-8 6-2 9 14-2 24-1"/><path d="M4 74c12 0 14-10 24-10s10 9 20 9M216 74c-12 0-14-10-24-10s-10 9-20 9"/></svg><h1>' + TW.GAME_NAME + '</h1></div>'; }
   N.title = function () {
     busy = true; TW.hush(); if (TW.Hud) { TW.Hud.show(false); TW.Hud.clear(); } TW.In.unlock(); G.paused = false; curtain(1); var go = function () { busy = false; curtain(0); draw(); };
     if (TW.Levels.title) TW.Main.start(TW.Levels.title(), {}, bar).then(function () { G.cine = true; go(); }).catch(oops); else { TW.Main.clear(); go(); }
     function draw() {
-      var b = h('div', 'ttl', mark()), l = h('div', 'list'), s = TW.save, any = s.done[1] || s.ch > 1 || s.cp; N.back = null; if (any) l.appendChild(btn('Continue', function () { N.play(Math.min(5, s.ch), s.cpc === s.ch ? s.cp : 0); }, 'go', N.CH[Math.min(5, s.ch)][0])); l.appendChild(btn(any ? 'Start again' : 'Begin', function () { N.play(1); }, any ? '' : 'go')); l.appendChild(btn('Chapters', N.chapters)); if (s.done[3] && TW.Levels.patrol) l.appendChild(btn('Patrol', function () { N.play('patrol'); }, '', 'Fly the coast')); l.appendChild(btn('Settings', function () { N.settings(N.title2); })); l.appendChild(btn('Controls', function () { N.controls(N.title2); }));
+      var b = h('div', 'ttl', mark()), l = h('div', 'list'), s = TW.save, any = s.done[1] || s.ch > 1 || s.cp; N.back = null; if (any) l.appendChild(btn('Continue', function () { N.play(Math.min(5, s.ch), s.cpc === s.ch ? s.cp : 0); }, 'go', N.CH[Math.min(5, s.ch)][0])); l.appendChild(btn(any ? 'Start again' : 'Begin', function () { N.play(1); }, any ? '' : 'go')); l.appendChild(btn('Chapters', N.chapters)); if (TW.Levels.yard) l.appendChild(btn('Practice yard', function () { N.play('yard'); })); l.appendChild(btn('Settings', function () { N.settings(N.title2); })); l.appendChild(btn('Controls', function () { N.controls(N.title2); }));
       b.appendChild(l); b.appendChild(h('p', 'foot', '<a href="/e63334287a3deaa3/">' + txt('Back Room') + '</a>' + (window.TW_PREVIEW ? '<span>' + txt('Preview build') + '</span>' : ''))); if (window.TW_PREVIEW && s.ch < 5) { var o = btn('Open every chapter (preview)', function () { s.ch = 5; [1, 2, 3, 4].forEach(function (c) { s.done[c] = s.done[c] || { t: 0 }; }); TW.writeSave(); draw(); }, 'tiny'); b.appendChild(o); } show('title', b); N.title2 = draw;
     }
   };
@@ -37,7 +37,7 @@
   function time(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
 
   N.play = function (id, cp) {
-    if (busy) return; busy = true; var mk = TW.Levels[id]; if (!mk) { busy = false; return; } if (TW.Audio && TW.Audio.init) TW.Audio.init(); show(null); N.id = id; N.cp = cp || 0; TW.resetLines(); if (TW.Hud) { TW.Hud.show(false); TW.Hud.clear(); } TW.In.lock(); curtain(1, typeof id === 'number' ? id : '', id === 'patrol' ? 'Patrol' : N.CH[id][0]); bar(0);
+    if (busy) return; busy = true; var mk = TW.Levels[id]; if (!mk) { busy = false; return; } if (TW.Audio && TW.Audio.init) TW.Audio.init(); show(null); N.id = id; N.cp = cp || 0; TW.resetLines(); if (TW.Hud) { TW.Hud.show(false); TW.Hud.clear(); } TW.In.lock(); curtain(1, typeof id === 'number' ? id : '', N.NAME[id] || N.CH[id][0]); bar(0);
     if (typeof id === 'number') { TW.save.cpc = id; TW.save.cp = cp || 0; TW.writeSave(); } t0 = cp && N.time ? t0 : 0; N.time = cp ? N.time || 0 : 0; G.cine = false; G.noPause = false;
     return TW.Main.start(mk(), { cp: cp || 0 }, bar).then(function () { busy = false; curtain(0); if (TW.Hud) TW.Hud.show(true); }).catch(oops);
   };
@@ -61,15 +61,15 @@
     function done(k) { TW.saveSettings(); if (TW.Audio && TW.Audio.setVolume) TW.Audio.setVolume(); if (k === 'quality' && TW.R.setQuality) TW.R.setQuality(st.quality); }
   };
   N.controls = function (back) {
-    var b = h('div', 'pane ctl'), K = [['Everywhere', [['move', 'Move'], ['look', 'Look'], ['use', 'Use, take, climb in'], ['objective', 'Where to go']]], ['On foot', [['crouch', 'Crouch: quieter, harder to see'], ['sprint', 'Run: loud'], ['fire', 'Hold and let go to throw a bolt'], ['jump', 'Roll']]], ['The Kettle', [['fire', 'Ram: three in a row, the third one throws'], ['aim', 'Rivets'], ['sprat', 'Hook: reel them in, pull it down, or cross a gap'], ['beam', 'Boil Over'], ['melee', 'Slam the floor'], ['sprint', 'Charge']]], ['Kittiwake', [['jump', 'Take off, rise'], ['crouch', 'Come down'], ['sprint', 'Fly fast: point where you look'], ['fire', 'Blast'], ['aim', 'Hold for a heavy blast'], ['sprat', 'Hold to mark, let go to launch sprats'], ['beam', 'The Big Light'], ['melee', 'Punch, or dive strike from the air'], ['storm', 'Catch the lightning, under a storm']]]]; b.appendChild(h('h2', '', txt('Controls'))); var w = h('div', 'cols'); K.forEach(function (k) { var c = h('section', '', '<h3>' + txt(k[0]) + '</h3>'); k[1].forEach(function (r) { c.appendChild(h('p', '', '<kbd>' + TW.Hud.key(r[0]) + '</kbd><span>' + txt(r[1]) + '</span>')); }); w.appendChild(c); }); b.appendChild(w); b.appendChild(btn('Back', back, 'back')); N.back = back; show('ctl', b);
+    var b = h('div', 'pane ctl'), K = [['Getting about', [['move', 'Walk'], ['look', 'Look'], ['sprint', 'Run'], ['jump', 'Jump'], ['dodge', 'Dodge'], ['use', 'Use, take, talk'], ['objective', 'Where to go']]], ['The hammer', [['fire', 'Strike: across, back, over the top'], ['aim', 'Tap to throw. Hold to draw back and aim, let go to throw. Look round while it flies and it bends. Press again: it comes back'], ['slam', 'Slam the ground. From a jump it is bigger']]], ['The rest of it', [['bolt', 'Lightning: on what you look at, or on the hammer wherever it is'], ['whirl', 'Hold: whirl the hammer and turn arrows back'], ['belt', 'The belt, when it is full: twice as strong for a while']]]]; b.appendChild(h('h2', '', txt('Controls'))); var w = h('div', 'cols'); K.forEach(function (k) { var c = h('section', '', '<h3>' + txt(k[0]) + '</h3>'); k[1].forEach(function (r) { c.appendChild(h('p', '', '<kbd>' + TW.Hud.key(r[0]) + '</kbd><span>' + txt(r[1]) + '</span>')); }); w.appendChild(c); }); b.appendChild(w); b.appendChild(btn('Back', back, 'back')); N.back = back; show('ctl', b);
   };
 
   // the end of a chapter
   N.done = function (rows, last) {
     var id = N.id, t = N.time + G.time, d = TW.save.done[id] || {}; if (typeof id === 'number') { d.t = d.t ? Math.min(d.t, t) : t; TW.save.done[id] = d; TW.save.ch = Math.max(TW.save.ch, Math.min(5, id + 1)); TW.save.cp = 0; TW.save.cpc = Math.min(5, id + 1); TW.writeSave(); } TW.Main.pause(true); TW.In.unlock(); if (TW.Hud) TW.Hud.show(false); N.cp = 0;
-    var b = h('div', 'pane end'); b.appendChild(h('small', '', typeof id === 'number' ? txt('Chapter {n}', { n: id }) : '')); b.appendChild(h('h2', '', txt(id === 'patrol' ? 'Patrol' : N.CH[id][0]))); var ul = h('div', 'rows'); [['Time', time(t)]].concat(rows || []).forEach(function (r) { ul.appendChild(h('div', 'row', '<span>' + txt(r[0]) + '</span><b>' + r[1] + '</b>')); }); b.appendChild(ul);
+    var b = h('div', 'pane end'); b.appendChild(h('small', '', typeof id === 'number' ? txt('Chapter {n}', { n: id }) : '')); b.appendChild(h('h2', '', txt(N.NAME[id] || N.CH[id][0]))); var ul = h('div', 'rows'); [['Time', time(t)]].concat(rows || []).forEach(function (r) { ul.appendChild(h('div', 'row', '<span>' + txt(r[0]) + '</span><b>' + r[1] + '</b>')); }); b.appendChild(ul);
     if (typeof id === 'number' && id < 5) b.appendChild(btn('Next chapter', function () { TW.In.lock(); N.play(id + 1); }, 'go', N.CH[id + 1][0])); b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); N.back = null; show('end', b); A('goal');
   };
   // down: a breath of black, then back at the last safe place
-  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (TW.Hud) TW.Hud.card('', line || 'The rig is down', 2.6); TW.G.noPause = true; var s = TW.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
+  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (TW.Hud) TW.Hud.card('', line || 'Down', 2.6); TW.G.noPause = true; var s = TW.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
 })();

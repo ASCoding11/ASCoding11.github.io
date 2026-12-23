@@ -86,7 +86,7 @@
     h.lay = function (x, y, z, n) { loosen(); h.p.set(x, y, z); h.pp.copy(h.p); nrm.copy(n || UP); look(v1.copy(nrm).negate().addScaledVector(v2.set(.2, 0, .1), 1).normalize(), UP, h.q); h.st = 'stuck'; h.t = 9; h.box = null; streak(false); };
     h.away = function () { quiet(); streak(false); if (h.P && h.P.actor.held === mesh) h.P.actor.hold(null); if (mesh.parent) mesh.parent.remove(mesh); h.st = 'away'; };
     h.draw = function (al, dt) {
-      if (o.keep && (!h.P || h.P.isHero)) { h.glow = M.damp(h.glow, .05 + .16 * Math.floor(h.n) + .05 * h.n + (h.st === 'back' ? .35 : 0) + (h.hot || 0), 9, dt); TW.Props.glow.value = h.glow * (1 + .12 * Math.sin(G.time * 31)); }
+      if (o.keep && (!h.P || h.P.isHero)) { h.glow = M.damp(h.glow, .03 + .055 * Math.floor(h.n) + .02 * h.n + (h.st === 'back' ? .22 : 0) + (h.hot || 0), 9, dt); TW.Props.glow.value = h.glow * (1 + .12 * Math.sin(G.time * 31)); }
       if (h.st === 'hand' || h.st === 'away' || h.st === 'whirl') return; if (h.st === 'sunk') { mesh.visible = false; return; } mesh.visible = true; v2.lerpVectors(h.pp, h.p, al);
       if (h.st === 'out' || h.st === 'back' || h.st === 'fall') {
         h.a += dt * (h.st === 'fall' ? 7 : 27); axis.crossVectors(UP, h.d); if (axis.lengthSq() < 1e-4) axis.set(1, 0, 0); axis.normalize(); look(h.d, UP, q0); q1.setFromAxisAngle(axis, h.a); mesh.quaternion.copy(q1).multiply(q0);
@@ -105,14 +105,14 @@
   function sky(p, k) {
     var top = v1.set(p.x + M.rnd(-9, 9), p.y + 58, p.z + M.rnd(-9, 9)), r = W.ray(p.x, p.y + 1.2, p.z, 0, 1, 0, 40, NW), roof = r && S.roofed; if (roof) top.set(p.x + M.rnd(-1, 1), p.y + 1.2 + r.t, p.z + M.rnd(-1, 1));
     F.bolt(top, p, { w: .62 * k, life: .22, col: [1.5, 2.4, 4.8], jag: roof ? .1 : .085, fork: 5, flick: .04, k: 1.3 }); F.bolt(top, p, { w: .18 * k, life: .30, col: [5, 6, 8], jag: .06, fork: 1, flick: .06, k: 1 });
-    TW.R.strike(v2.subVectors(p, TW.R.camera.position).setY(30).normalize(), .8 * k); if (TW.settings.flashes && TW.R.flash.x < .25) TW.R.flash.add(v3.set(.13, .17, .25).multiplyScalar(k)); F.light(p, 90 * k, .28, [.55, .75, 1], 26); F.glow(p.x, p.y, p.z, 5 * k, [2, 3, 5.5], .12); F.ring(p.x, p.y + .08, p.z, .3, 4.2 * k, .3, [1.4, 2.2, 4], { a: .8 }); F.sparks(p.x, p.y, p.z, 0, .8, 0, 30, { col: [2.6, 4.6, 9], speed: 13, spread: 1 }); F.arcs(p.x, p.y + .3, p.z, 1.5, 6);
+    TW.R.strike(v2.subVectors(p, TW.R.camera.position).setY(30).normalize(), .8 * k); if (TW.settings.flashes && TW.R.flash.x < .25) TW.R.flash.add(v3.set(.13, .17, .25).multiplyScalar(k)); F.light(v3.set(p.x, p.y + 2.6, p.z), 110 * k, .28, [.55, .75, 1], 30); F.glow(p.x, p.y, p.z, 5 * k, [2, 3, 5.5], .12); F.ring(p.x, p.y + .08, p.z, .3, 4.2 * k, .3, [1.4, 2.2, 4], { a: .8 }); F.sparks(p.x, p.y, p.z, 0, .8, 0, 30, { col: [2.6, 4.6, 9], speed: 13, spread: 1 }); F.arcs(p.x, p.y + .3, p.z, 1.5, 6);
   }
   S.sip = function (p) { F.bolt(v1.set(p.x + M.rnd(-3, 3), p.y + 30, p.z + M.rnd(-3, 3)), p, { w: .10, life: .14, jag: .1, fork: 1, k: .8 }); F.arcs(p.x, p.y, p.z, .8, 3); F.light(p, 14, .14, [.5, .75, 1], 9); A('sip', p); };
   function spark(a, b, k) { F.bolt(a, b, { w: .24 * k, life: .26, col: [1.3, 2.3, 5], jag: .15, fork: 2, flick: .04 }); F.bolt(a, b, { w: .07 * k, life: .3, col: [5, 6, 8], jag: .10, fork: 0 }); F.arcs(b.x, b.y, b.z, 1.1, 3); F.light(b, 26 * k, .2, [.5, .75, 1], 12); A('zap', b, { rate: M.rnd(.9, 1.15) }); }
   S.pool = function (p) { for (var i = 0; i < S.pools.length; i++) { var q = S.pools[i]; if (p.x > q.x0 && p.x < q.x1 && p.z > q.z0 && p.z < q.z1 && p.y < q.y + 1.3) return q; } if (TW.Water && TW.Water.on && p.y - .95 < TW.Water.level + .12) return TW.Water; return null; };
   S.strike = function (at, o) {
     o = o || {}; var dmg = o.dmg || TH.bolt, k = o.k || 1, used = [], from = at.clone(); sky(from, k); A('bolt', from); Cam.quake(from, 7); TW.haptic('boom', .9); TW.emit('bolt', from, o); TW.emit('noise', from, 70, G.player);
-    if (!S.pool(from)) { var g = W.ground(from.x, from.z, from.y + .3, .5); if (from.y - g.y < 2.6) F.mark(from.x, g.y, from.z, 0, 1, 0, 1.9, 1, 40); }
+    if (!S.pool(from)) { var g = W.ground(from.x, from.z, from.y + .3, .5); if (from.y - g.y < 2.6) F.mark(from.x, g.y, from.z, 0, 1, 0, 1.9, .25, 40); }
     function zap(n, d, dir) { used.push(n); if (n.hurt) { C.hit(n, d, { kind: 'bolt', from: from.clone(), dir: dir, at: n.c.clone(), force: 9 }); if (G.player && G.player.earn) G.player.earn(0, d); } else if (n.zap) n.zap(k, from); }
     var cur = o.foe || null; if (!cur) { var bd = 2.6; G.foes.forEach(function (f) { if (!f.alive || f.ghost) return; var d = (f.near ? f.near(from) : f.c.distanceTo(from) - f.r); if (d < bd) { bd = d; cur = f; } }); S.iron.forEach(function (n) { var d = n.p.distanceTo(from) - (n.r || 0); if (d < bd + (cur ? -1 : .5)) { bd = d; cur = n; } }); } if (cur) zap(cur, dmg, new V3(0, .3, 0).add(v0.subVectors(cur.c || cur.p, G.player ? G.player.cpos : from).setY(0).normalize()).normalize()); C.blast(from, 1.8, dmg * .5, { kind: 'bolt', skip: cur && cur.hurt ? cur : null, force: 7 });
     // everyone standing in the same water gets it at once

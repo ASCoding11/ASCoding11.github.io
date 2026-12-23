@@ -4,6 +4,7 @@
  *
  *   TW.Mat.load(prog) -> Promise                 the textures, half size on the low setting
  *   TW.Mat.world()  buildings and props: attributes uv (in tiles), color (tint x .5, openness), _mat (surface, wet, glow, 0)
+ *   TW.Mat.ground(o) grass, mud, shingle and snow, painted on the corners; rock where it is steep
  *   TW.Mat.rock(o)  caves and cliffs, textured from three sides by position; o { side, top, topM, sideM, cave }
  *   TW.Mat.level(name, prog) -> Promise {root, dyn, data}   a world file: the still parts by chunk, the moving parts by name
  */
@@ -31,7 +32,7 @@
   // ---------------------------------------------------------------- buildings and props
   Mt.world = function (o) {
     o = o || {}; return wire(std(o.mat), 'world' + (o.held ? 2 : 1), function (sh) { if (o.glow) sh.uniforms.uGlowK = o.glow;   // (o.glow: a glow of its own; o.held: it moves, so its dirt goes by its own tiles, not by where it is)
-      sh.vertexShader = 'attribute vec4 _mat; attribute vec4 _tint; varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat * 255.0; vTint = _tint; vTile = uv * 32.0; vNw = normalize( mat3( modelMatrix ) * normal );');
+      sh.vertexShader = 'attribute vec4 _mat; attribute vec4 _tint; varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat * 255.0; vTint = _tint; vTile = uv * 32.0; vec3 nin = normal;\n #ifdef USE_INSTANCING\n nin = mat3( instanceMatrix ) * nin;\n #endif\n vNw = normalize( mat3( modelMatrix ) * nin );');
       sh.fragmentShader = 'varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + HEAD + '\n' + sh.fragmentShader
         .replace('#include <map_fragment>', ['float lay = floor( vMat.x + 0.5 ), wAO = vTint.a; vec3 tx = lin( texture( tAlb, vec3( vTile, lay ) ).rgb ); vec3 nr = texture( tNR, vec3( vTile, lay ) ).rgb;',
           ' ' + (o.held ? 'vec4 nz = texture2D( tNoise, vTile * 0.21 ); vec4 nz2 = texture2D( tNoise, vTile * 0.47 + 0.3 );' : 'vec4 nz = texture2D( tNoise, vWp.xz * 0.045 + vWp.y * 0.031 ); vec4 nz2 = texture2D( tNoise, vWp.zy * 0.13 + vWp.x * 0.09 );'),
@@ -73,26 +74,47 @@
     });
   };
 
-  // ---------------------------------------------------------------- a world file: <name>.glb (still pieces, moving pieces), .json (collision, places, lamps)
+  // ---------------------------------------------------------------- open country, by position: what grows or lies there is painted on the corners (_tint: mud, shingle, snow, openness)
+  Mt.ground = function (o) {
+    o = o || {}; var gr = o.grass || [1, 1, 1]; return wire(std(o.mat), 'land', function (sh) {
+      sh.uniforms.uGrass = { value: new T.Vector3(gr[0], gr[1], gr[2]) }; sh.vertexShader = 'attribute vec4 _tint; varying vec4 vTint; varying vec3 vNw;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTint = _tint; vNw = normalize( mat3( modelMatrix ) * normal );');
+      sh.fragmentShader = 'uniform vec3 uGrass; varying vec4 vTint; varying vec3 vNw;\n' + HEAD + ['', 'void lay2(vec2 q, float l, float k, inout vec3 c, inout vec3 r){ if (k < 0.01) return; c = mix(c, lin(texture(tAlb, vec3(q, l)).rgb), k); r = mix(r, texture(tNR, vec3(q, l)).rgb, k); }'].join('\n') + '\n' + sh.fragmentShader
+        .replace('#include <map_fragment>', ['vec3 Nw = normalize( vNw ); vec4 nz = texture2D( tNoise, vWp.xz * 0.021 ), nz2 = texture2D( tNoise, vWp.zx * 0.11 ), nz3 = texture2D( tNoise, vWp.xz * 0.43 ); float wAO = vTint.a, farK = smoothstep( 40.0, 260.0, length( vViewPosition ) );',
+          ' float hx = ( nz2.g - 0.5 ) * 0.55 + ( nz3.r - 0.5 ) * 0.45, wm = smoothstep( 0.38, 0.62, vTint.r + hx ), ws = smoothstep( 0.40, 0.60, vTint.g + hx * 0.7 ), wn = smoothstep( 0.40, 0.60, vTint.b + hx * 0.8 + ( Nw.y - 0.8 ) * 0.7 ), st = smoothstep( 0.80, 0.62, Nw.y + ( nz2.r - 0.5 ) * 0.22 );',
+          ' vec2 q = vWp.xz; vec3 r1 = vec3( 0.5, 0.5, 0.9 ), tx = vec3( 0.0 ); lay2( q * 0.42, 4.0, 1.0, tx, r1 ); { vec3 e = lin( texture( tAlb, vec3( q * 0.029, 5.0 ) ).rgb ); tx = mix( tx, e, 0.4 + 0.4 * farK ); } tx *= mix( vec3( 1.02, 0.80, 0.56 ), vec3( 0.62, 0.70, 0.52 ), smoothstep( 0.35, 0.65, nz.r ) ) * ( 0.62 + 0.62 * nz.g ) * uGrass; tx = mix( tx, vec3( 0.16, 0.085, 0.07 ) * ( 0.5 + nz2.g ), smoothstep( 0.56, 0.70, nz.b * 0.7 + nz2.b * 0.3 ) * 0.5 );',
+          ' vec3 md = tx; vec3 rm = r1; lay2( q * 0.55, 2.0, 1.0, md, rm ); md *= 0.75 + 0.5 * nz2.r; tx = mix( tx, md, wm ); r1 = mix( r1, rm, wm ); if ( ws > 0.01 ) { vec3 g1 = tx, g2 = r1; float sand = smoothstep( 0.45, 0.6, nz.b + ( nz2.b - 0.5 ) * 0.3 ); lay2( q * 0.6, 3.0, 1.0, g1, g2 ); lay2( q * 0.45, 22.0, sand, g1, g2 ); tx = mix( tx, g1 * ( 0.8 + 0.4 * nz2.g ), ws ); r1 = mix( r1, g2, ws ); }',
+          ' vec3 nrw = normalize( Nw + vec3( r1.r * 2.0 - 1.0, 0.0, r1.g * 2.0 - 1.0 ) * ( 1.0 - 0.6 * farK ) ); float ro = r1.b;',
+          ' if ( st > 0.01 ) { vec3 aw = abs( Nw ); vec2 u1 = aw.x > aw.z ? vWp.zy : vWp.xy; vec3 k1 = lin( texture( tAlb, vec3( u1 * 0.30, 0.0 ) ).rgb ), k2 = lin( texture( tAlb, vec3( u1 * 0.05 + 0.3, 1.0 ) ).rgb ), kn = texture( tNR, vec3( u1 * 0.30, 0.0 ) ).rgb; k1 = mix( k1, k2 * 1.15, 0.4 + 0.45 * farK ); float band = texture2D( tNoise, vec2( vWp.y * 0.09 + nz.r * 0.12, nz2.r * 0.02 ) ).g; k1 *= mix( vec3( 0.76, 0.78, 0.86 ), vec3( 1.18, 1.08, 0.94 ), band ); vec3 sd = aw.x > aw.z ? vec3( 0.0, kn.g * 2.0 - 1.0, kn.r * 2.0 - 1.0 ) : vec3( kn.r * 2.0 - 1.0, kn.g * 2.0 - 1.0, 0.0 ); tx = mix( tx, k1, st ); ro = mix( ro, kn.b, st ); nrw = normalize( mix( nrw, normalize( Nw + sd ), st ) ); }',
+          ' if ( wn > 0.01 ) { vec3 s1 = lin( texture( tAlb, vec3( q * 0.31, 14.0 ) ).rgb ), sn = texture( tNR, vec3( q * 0.31, 14.0 ) ).rgb; s1 = mix( s1, vec3( 0.78, 0.82, 0.88 ), 0.45 ) * ( 0.86 + 0.2 * nz.g ); tx = mix( tx, s1, wn ); ro = mix( ro, 0.8, wn ); nrw = normalize( mix( nrw, normalize( Nw + vec3( sn.r * 2.0 - 1.0, 0.0, sn.g * 2.0 - 1.0 ) * 0.7 ), wn ) ); }',
+          ' float tide = smoothstep( 1.5, 0.35, vWp.y + ( nz2.r - 0.5 ) * 0.7 ), pud = wm * uWetW * smoothstep( 0.66, 0.74, nz2.g ) * 0.8 * smoothstep( 0.97, 0.995, Nw.y ), wet = clamp( tide + uWetW * ( 1.0 - wn ) * ( 0.35 + 0.65 * max( wm, st ) ), 0.0, 1.0 ); tx *= mix( 1.0, 0.45, wet ); tx = mix( tx, vec3( 0.05, 0.075, 0.035 ), smoothstep( 0.7, -0.2, vWp.y + nz2.g - 0.5 ) * 0.6 * ( 1.0 - wn ) * step( 0.3, st + ws ) ); tx *= 1.0 - 0.5 * pud; diffuseColor.rgb = tx;'].join('\n'))
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( mix( ro * mix( 1.0, 0.45, wet ), 0.16, pud ), 0.06, 1.0 ); nrw = normalize( mix( nrw, Nw, pud ) );')
+        .replace('#include <normal_fragment_maps>', 'normal = normalize( ( viewMatrix * vec4( nrw, 0.0 ) ).xyz );')
+        .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= wAO; reflectedLight.indirectSpecular *= wAO * wAO; reflectedLight.directDiffuse *= 0.45 + 0.55 * wAO; reflectedLight.directSpecular *= wAO;');
+    });
+  };
+
+  // ---------------------------------------------------------------- a map: <name>.glb (ground, still pieces, moving pieces, things there are many of), .json, and its light
+  // -> { root, dyn: {name: Group}, inst: {name: InstancedMesh}, data }. js/kit.js puts it in place
   Mt.level = function (name, prog) {
-    prog = prog || function () {}; var out = { root: new T.Group(), dyn: {}, fine: [], still: [], rock: [], data: null }, u = url + name;
-    return Promise.all([Mt.load(), fetch(u + '.json').then(function (r) { return r.json(); }), TW.Chars.decoder().then(function (d) { return new Promise(function (ok, no) { var l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(u + '.glb', ok, undefined, no); }); })]).then(function (a) {
-      prog(.6); out.data = a[1]; var world = out.world = Mt.world(), rock = out.rockMat = Mt.rock({ cave: !!a[1].cave }), sh = R.q.shadow > 0;
-      a[2].scene.updateMatrixWorld(true); a[2].scene.children.slice().forEach(function (o) {
-        var e = o.userData, m = o; if (!m.isMesh) return; m.material = e.kind === 'rock' ? rock : world; m.receiveShadow = true; m.castShadow = sh && !!e.shadow && !e.fine && !a[1].cave; m.matrixAutoUpdate = false; m.updateMatrix(); m.geometry.computeBoundingSphere();
-        if (e.kind === 'dyn') { var g = new T.Group(), id = m.name.replace(/^dyn_/, ''); g.name = id; g.position.fromArray(e.piv); g.rotation.y = e.yaw || 0; g.add(m); m.castShadow = sh; out.root.add(g); out.dyn[id] = g; } else { m.matrixWorld.copy(m.matrix); m.matrixWorldAutoUpdate = false; out.root.add(m); (e.kind === 'rock' ? out.rock : e.fine ? out.fine : out.still).push(m); } });
-      var d = a[1]; return d.cave ? Mt.cave(name, d) : null;
+    prog = prog || function () {}; var out = { root: new T.Group(), dyn: {}, inst: {}, fine: [], still: [], land: [], data: null }, u = url + name, v = '?v=' + TW.ASSET_V;
+    return Promise.all([Mt.load(), fetch(u + '.json' + v).then(function (r) { return r.json(); }), TW.Chars.decoder().then(function () { return new Promise(function (ok, no) { var l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(u + '.glb' + v, ok, undefined, no); }); })]).then(function (a) {
+      prog(.6); var d = out.data = a[1], world = out.world = Mt.world(), land = out.landMat = Mt.ground({ grass: d.grass }), sh = R.q.shadow > 0, m4 = new T.Matrix4(), q = new T.Quaternion(), e3 = new T.Euler(), p3 = new T.Vector3(), s3 = new T.Vector3();
+      a[2].scene.updateMatrixWorld(true); a[2].scene.children.slice().forEach(function (m) {
+        var e = m.userData; if (!m.isMesh) return; m.material = e.kind === 'land' ? land : world; m.receiveShadow = true; m.castShadow = sh && !!e.shadow && !e.fine; m.matrixAutoUpdate = false; m.updateMatrix(); m.geometry.computeBoundingSphere();
+        if (e.kind === 'dyn') { var g = new T.Group(), id = m.name.replace(/^dyn_/, ''); g.name = id; g.position.fromArray(e.piv); g.rotation.y = e.yaw || 0; g.add(m); m.castShadow = sh; out.root.add(g); out.dyn[id] = g; return; }
+        if (e.kind === 'inst') { // many of one thing: one draw, and each can be taken away
+          var nm = m.name.replace(/^inst_/, ''), l = d.insts[nm], I = new T.InstancedMesh(m.geometry, world, l.length); I.name = nm; I.castShadow = sh; I.receiveShadow = true; l.forEach(function (i, k) { m4.compose(p3.set(i[0], i[1], i[2]), q.setFromEuler(e3.set(0, i[3], 0)), s3.setScalar(i[4])).multiply(m.matrix); I.setMatrixAt(k, m4); }); I.computeBoundingSphere(); I.matrixAutoUpdate = false; I.userData.base = m.matrix.clone(); out.root.add(I); out.inst[nm] = I; return; }
+        m.matrixWorld.copy(m.matrix); m.matrixWorldAutoUpdate = false; out.root.add(m); (e.kind === 'land' ? out.land : e.fine ? out.fine : out.still).push(m);
+      });
+      return Mt.fields(name, d);
     }).then(function () { prog(1); return out; });
   };
-  // the mine: its walls and roof as grids, and the lamplight as two boxes of numbers
-  Mt.cave = function (name, d) {
-    var u = url + name, c = d.cave, v = d.vol; return Promise.all([Mt.pixels(u + '.map.webp'), Mt.pixels(u + '.la.webp'), Mt.pixels(u + '.lb.webp')]).then(function (p) {
-      var n = c.nx * c.nz, q = p[0].data, D = new Float32Array(n), H = new Float32Array(n), F = new Float32Array(n); for (var i = 0; i < n; i++) { D[i] = (q[i * 4] - 128) * .05; H[i] = q[i * 4 + 1] * .2; F[i] = (q[i * 4 + 2] - 200) * .02; }
-      d.grids = { cave: { x0: c.x0, z0: c.z0, cell: c.cell, nx: c.nx, nz: c.nz, d: D, c: H }, hf: { x0: c.x0, z0: c.z0, cell: c.cell, nx: c.nx, nz: c.nz, h: F } };
-      function box(im) { var o = new Uint8Array(v.nx * v.ny * v.nz * 4), s = new Uint8Array(im.data.buffer), w = im.width; for (var k = 0; k < v.nz; k++) { var cx = (k / v.per | 0) * v.nx, cy = (k % v.per) * v.ny; for (var j = 0; j < v.ny; j++) { var a = ((cy + j) * w + cx) * 4; o.set(s.subarray(a, a + v.nx * 4), (k * v.ny + j) * v.nx * 4); } } return o; }
+  // the ground's heights and surfaces from a picture, and the firelight as two boxes of numbers
+  Mt.fields = function (name, d) {
+    var u = url + name, c = d.land, v = d.vol, w = '?v=' + TW.ASSET_V; return Promise.all([Mt.pixels(u + '.map.webp' + w), v ? Mt.pixels(u + '.la.webp' + w) : null, v ? Mt.pixels(u + '.lb.webp' + w) : null]).then(function (p) {
+      var n = c.nx * c.nz, q = p[0].data, H = new Float32Array(n), S_ = new Uint8Array(n); for (var i = 0; i < n; i++) { H[i] = (q[i * 4] * 256 + q[i * 4 + 1]) * .005 - 100; S_[i] = q[i * 4 + 2]; } d.hf = { x0: c.x0, z0: c.z0, cell: c.cell, nx: c.nx, nz: c.nz, h: H, s: S_ }; if (!v) return;
+      function box(im) { var o = new Uint8Array(v.nx * v.ny * v.nz * 4), s = new Uint8Array(im.data.buffer), W_ = im.width; for (var k = 0; k < v.nz; k++) { var cx = (k / v.per | 0) * v.nx, cy = (k % v.per) * v.ny; for (var j = 0; j < v.ny; j++) { var a = ((cy + j) * W_ + cx) * 4; o.set(s.subarray(a, a + v.nx * 4), (k * v.ny + j) * v.nx * 4); } } return o; }
       d.light = { a: box(p[1]), b: box(p[2]), nx: v.nx, ny: v.ny, nz: v.nz, x: v.x, y: v.y, z: v.z, cell: v.cell };
     });
   };
-  // put a loaded world's collision and light in place
-  Mt.use = function (lv) { var d = lv.data; if (d.grids) { TW.W.cave = d.grids.cave; TW.W.setTerrain(d.grids.hf); R.setVolume(d.light); } lv.boxes = d.boxes.map(function (b) { return TW.W.addBox(Object.assign({}, b)); }); (TW.G.level && TW.G.level.root || R.scene).add(lv.root); };
 })();

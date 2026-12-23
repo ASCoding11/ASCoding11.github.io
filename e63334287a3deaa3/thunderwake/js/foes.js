@@ -30,7 +30,7 @@
     this.pos = new V3(x, y, z); this.pp = this.pos.clone(); this.c = new V3(x, y + .95 * this.big, z); this.aim = new V3(x, y + 1.28 * this.big, z); this.vel = new V3(); this.yaw = o.yaw || 0; this.want = this.yaw; this.spd = 0; this.t = Math.random() * 9; this.id = Math.random();
     TW.R.scene.add(a.root); a.root.position.copy(this.pos); a.root.rotation.y = this.yaw; a.quick = D.quick || 1; a.fists = { l: .3, r: .3 }; var me = this; this.wn = o.weapon === undefined ? D.w : o.weapon; if (this.wn) this.arm(this.wn); a.onLod = function (l) { if (me.gun) TW.Props.far(me.gun, l > 0); };
     if (this.big > 1.2) a.onStep = function (s, at) { if (me.speed > 1) { snd('stompG', at, { vol: Math.min(1, .3 + me.speed * .14), rate: M.rnd(.92, 1.08) }); TW.Cam.quake(at, 1.1); F.puff(at.x, at.y + .04, at.z, 1, { s0: .15, s1: .9, a: .25 }); } };
-    this.path = null; this.pi = 0; this.moveS = 0; this.down = 0; this.stag = 0; this.wait = .3 + Math.random(); this.hurlT = M.rnd(1, 3); this.brain = o.brain || E.FIGHT; this.aimYaw = 0; this.aimP = 0; this.pinT = 0; this.L = {}; ['throwWind', 'throwOut', 'pinned', 'heavy', 'stagger'].forEach(function (n) { me.L[n] = a.layer(n, { pose: TW.Poses.P[n], rate: 9 }); });
+    this.path = null; this.pi = 0; this.moveS = 0; this.down = 0; this.stag = 0; this.wait = .3 + Math.random(); this.hurlT = M.rnd(1, 3); this.brain = o.brain || E.FIGHT; this.aimYaw = 0; this.aimP = 0; this.pinT = 0; this.hitAgo = 9; this.L = {}; ['throwWind', 'throwOut', 'pinned', 'heavy', 'stagger'].forEach(function (n) { me.L[n] = a.layer(n, { pose: TW.Poses.P[n], rate: 9 }); });
     if (D.wet) a.setIdle('waitF', 0); G.actors.push(this); G.foes.push(this);
   }
   E.man = function (kind, x, y, z, o) { if (y == null) y = W.ground(x, z, 1e3, 0).y; return new Man(kind, x, y, z, o); };
@@ -70,7 +70,7 @@
 
   // ------------------------------------------------------------------ every step
   MP.step = function (dt) {
-    this.t += dt; this.pp.copy(this.pos); this.wait -= dt; this.stag -= dt; this.hurlT -= dt; this.hitAgo = (this.hitAgo || 0) + dt;
+    this.t += dt; this.pp.copy(this.pos); this.wait -= dt; this.stag -= dt; this.hurlT -= dt; this.hitAgo = this.hitAgo + dt;
     if (this.rag) { this.stepRag(dt); return; } if (!this.alive) return;
     if (this.ride) { this.ride(this, dt); this.vel.set(0, 0, 0); this.speed = 0; } // (sitting in a boat, on a bench, in the chariot)
     else if (this.pinT > 0) { this.pinT -= dt; this.vel.set(0, 0, 0); this.speed = 0; this.stop(); if (this.pinT <= 0) this.unpin(); }
