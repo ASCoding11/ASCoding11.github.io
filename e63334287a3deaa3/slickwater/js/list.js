@@ -216,6 +216,7 @@
 
     people: `
       anim
+      through
       chars
       faces
       ragdoll
