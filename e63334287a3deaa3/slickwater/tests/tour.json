@@ -32,7 +32,7 @@
 {"area": "midtown west", "name": "Rockefeller Plaza", "at": [575, 1.7, -364, 270, 10]},
 {"area": "midtown west", "name": "57th Street, Billionaires' Row", "at": [36, 1.7, -1773, 180, 12]},
 {"area": "midtown west", "name": "Columbus Circle", "at": [-278, 1.7, -1060, 0, 8]},
-{"area": "midtown east", "name": "Grand Central", "at": [897, 1.7, 330, 0, 14]},
+{"area": "midtown east", "name": "Grand Central", "at": [894, 10.7, 300, 0, 14]},
 {"area": "midtown east", "name": "42nd and the Chrysler", "at": [1250, 1.7, 236, 280, 18]},
 {"area": "midtown east", "name": "The Library", "at": [575, 1.7, 322, 270, 6]},
 {"area": "midtown east", "name": "Bryant Park", "at": [300, 1.7, 380, 70, 10]},
@@ -263,5 +263,7 @@
 {"area": "downtown", "name": "The firehouse on Lafayette Street", "at": [996, 1.7, 4596, 56, 14]},
 {"area": "downtown", "name": "Home Life and its neighbours, from City Hall Park", "at": [873, 60, 5175, 249, 2]},
 {"area": "downtown", "name": "The Cary Building, Reade Street", "at": [634, 1.7, 5019, 153, 20]},
+{"area": "midtown east", "name": "Grand Central from 42nd and Park", "at": [866, 1.7, 250, 28, 22]},
+{"area": "midtown east", "name": "Grand Central and the Chrysler, from Vanderbilt", "at": [832, 1.7, 240, 60, 18]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
