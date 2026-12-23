@@ -15,7 +15,7 @@
  *     mock(x, box, v, looks, t)   a small picture of the game's board in box { x, y, w, h } with the page colours v, for the preview
  *     mockWin(box)   where in that picture a win effect is centred, when it isn't the whole of it: { left, top, width, height } in and out
  *     draw    { slot: function (x, w, h, no, t, looks, thumb) }   a preview of its own for a slot
- *     button(open), theme (lockerkit.js) })  -> { kit, win() }   win() plays the worn effect, once, if there is one
+ *     button(open), theme (lockerkit.js) })  -> { kit, win(), rest() }   win() plays the worn effect, once, if there is one; rest() ends it
  *
  * Looks only. Colours a player reads the game by (right, nearly, wrong; hot and cold) are the game's own and stay as they are, or
  * stay as easy to tell apart. Nothing here calls Math.random; the backdrop is painted once for each size of window, the moving part is
@@ -199,6 +199,9 @@
 
     // the worn win effect, over the page. (Only a player who asked for less motion: one still picture of it, faded in and out.)
     var over = null, run = 0;
+    // whoever presses a button has moved on (another round, a menu): the effect fades out at once, so it is never in the way of the next thing. rest() does the same for a game that moves on by itself
+    function rest() { var c = over; if (!c || c.plkOut) return; c.plkOut = 1; c.style.transition = 'opacity .25s'; c.style.opacity = 0; setTimeout(function () { if (over === c) run++; }, 260); }
+    document.addEventListener('click', function (ev) { if (over && ev.target.closest && ev.target.closest('button,a[href],[role=button],summary')) rest(); }, true);
     function play(no) {
       no = no || worn.win; var make = cfg.wins && cfg.wins[no]; if (!make) return false; var w = innerWidth, h = innerHeight, q = min(1.5, window.devicePixelRatio || 1), b = cfg.winAt && cfg.winAt(); if (!b || !b.width) b = { left: w * 0.3, top: h * 0.3, width: w * 0.4, height: h * 0.3 };
       var bt = clamp(b.top, 0, h * 0.8), bb = clamp(b.top + b.height, bt + 40, h); b = { left: b.left, top: bt, width: b.width, height: bb - bt };   // (only the part of it that can be seen)
@@ -206,7 +209,7 @@
       var x = over.getContext('2d'), S = Show(make, w, h, b, !!(cur && cur.light), 7 + started++), me = ++run, last = 0, c = over, t0 = 0;
       function draw() { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(q, 0, 0, q, 0, 0); S.draw(x); }
       function end() { c.remove(); if (over === c) over = null; }
-      if (CALM) { var at = S.V.at || S.V.dur * 0.35; for (var i = 0; i < at * 30; i++) S.step(1 / 30); draw(); c.style.opacity = 0; c.style.transition = 'opacity .5s'; requestAnimationFrame(function () { c.style.opacity = 0.9; }); setTimeout(function () { c.style.opacity = 0; setTimeout(end, 600); }, 1500); return true; }
+      if (CALM) { var at = S.V.at || S.V.dur * 0.35; for (var i = 0; i < at * 30; i++) S.step(1 / 30); draw(); c.style.opacity = 0; c.style.transition = 'opacity .5s'; requestAnimationFrame(function () { if (!c.plkOut) c.style.opacity = 0.9; }); setTimeout(function () { c.style.opacity = 0; setTimeout(end, 600); }, 1500); return true; }
       (function frame(now) { if (me !== run) return end(); now = now || performance.now(); if (!last) { last = t0 = now; } var dt = min(0.05, (now - last) / 1000); last = now; for (var n = Math.ceil(dt / 0.02), i = 0; i < n; i++) S.step(dt / n); draw(); if (S.done() || now - t0 > (S.V.dur + 3) * 1000) return end(); requestAnimationFrame(frame); })();
       return true;
     }
@@ -234,11 +237,11 @@
         x.restore();
       }
     };
-    var kit = window.BackRoomLockerKit.create({
+    var kit = window.BackRoomLockerKit.create({ wrap: cfg.wrap,
       game: cfg.game, store: cfg.store || cfg.game + ':locker', THREE: D.three, stage: stage, slots: cfg.slots, desc: cfg.desc, es: Object.assign({}, ES, cfg.es), changed: dress, button: cfg.button || topButton,
       theme: Object.assign({ title: "Fredoka,Nunito,sans-serif", font: "Nunito,system-ui,sans-serif", bg: 'rgba(2,8,18,.78)', panel: '#0a1a33', tile: 'rgba(255,255,255,.07)', ink: '#f1f7ff', dim: 'rgba(241,247,255,.72)', line: 'rgba(241,247,255,.16)', acc: '#4fe3c1', 'acc-ink': '#042a22', r: '16px', stage: '#04111f' }, cfg.theme)
     });
-    return { kit: kit, win: function (no) { try { return kit.worn().win || no ? play(no) : false; } catch (e) { return false; } }, show: Show, dress: dress };
+    return { kit: kit, win: function (no) { try { return kit.worn().win || no ? play(no) : false; } catch (e) { return false; } }, show: Show, dress: dress, rest: rest };
   }
 
   // for a mock(): draw in a picture of its own, W across, with the page's colours: .card .bar .text .btn .top
