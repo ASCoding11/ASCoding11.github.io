@@ -299,7 +299,7 @@
          his left) and then put him on the ground (downT: seconds since he went down, -1 standing). */
       this.rx = new Float32Array(24); this.svx = 0; this.svz = 0; this.stagK = 0; this.hitT = -99; this.hitN = 0; this.wildT = 0; this.legD = [0, 0]; this.limp = 0; this.limpS = 1; this.clutch = 0; this.clutchT = 0; this.clutchN = 0; this.downT = -1; this.pooled = false;
       this.job = ''; this.dazeT = this.rushT = this.windT = 0; this.runTo = null; if (MO.jobs) MO.jobs.give(this, o);      // (jobs.js: the campaign's officers, grenadiers and runners)
-      const body = makeBody(kind); if (MO.jobs) MO.jobs.given(this); this.group = body.group; this.b = body.b; this.sh = body.shadow; this.group.position.set(x, this.y, z); this.group.rotation.y = this.h; MO.R.scene.add(this.group);
+      const body = makeBody(kind); this.group = body.group; this.b = body.b; if (MO.jobs) MO.jobs.given(this); this.sh = body.shadow; this.group.position.set(x, this.y, z); this.group.rotation.y = this.h; MO.R.scene.add(this.group);
       if (this.mg) this.b.gun.scale.setScalar(0.001);        // his hands are on the nest's gun, not a rifle of his own
       const tall = 0.965 + Math.random() * 0.07, wide = tall * (0.97 + Math.random() * 0.075); this.group.scale.set(wide, tall, wide);      // no two quite the same height and girth
     }
@@ -656,7 +656,7 @@
   EN.bandSize = (s) => { if (!s.bands) return; const c = MO.R.camera.position, d = Math.hypot(s.x - c.x, s.z - c.z), k = MO.clamp(d / 15, 1, 2.2), h = (MO.mood && MO.mood.hor) || [0, 0, 0];
     for (const m of s.bands) m.scale.set(1 + (k - 1) * 0.5, k, 1 + (k - 1) * 0.5);
     s.bands[0].material.color.setRGB(0.3, 0.66, 1).multiplyScalar(MO.lerp(BAND.night, BAND.day, MO.sat((h[1] - 0.07) / 0.08)) * MO.lerp(BAND.near, 1, MO.sat((d - 4) / 16))); };      // (the sky at the horizon: about 0.05 at night, 0.15 to 0.18 at dawn and dusk)
-  EN.actor = (kind, x, z, temp) => { const s = new Soldier(kind, x, z, {}); if (kind === 'f' && !MO.mp && !window.IV_MP) EN.band(s); if (temp) EN.extra.push(s); return s; };
+  EN.actor = (kind, x, z, temp) => { const s = new Soldier(kind, x, z, { actor: true }); if (kind === 'f' && !MO.mp && !window.IV_MP) EN.band(s); if (temp) EN.extra.push(s); return s; };
   EN.drive = (s, dt, tx, tz, sp, face, aim, crouch, pitch) => {
     s.state = sp > 2 ? 'combat' : 'idle'; s.speed = MO.damp(s.speed, sp, 8, dt);
     if (s.speed > 0.05) { const wd = Math.hypot(tx - s.x, tz - s.z) || 1; MO.phys.move(tmp, s.x + (tx - s.x) / wd * s.speed * dt, 0, s.z + (tz - s.z) / wd * s.speed * dt, 0.3, 1.7); s.x = tmp.x; s.z = tmp.z;
