@@ -12,17 +12,6 @@
 },
 {
 "area": "midtown west",
-"name": "Times Square, downtown",
-"at": [
--25,
-1.7,
--330,
-175,
-8
-]
-},
-{
-"area": "midtown west",
 "name": "Shubert Alley and 44th",
 "at": [
 -150,
@@ -333,22 +322,11 @@
 "area": "midtown west",
 "name": "Hudson Yards",
 "at": [
--962,
+-930,
 1.7,
-985,
-195,
+930,
+215,
 14
-]
-},
-{
-"area": "midtown west",
-"name": "Radio City, 6th Avenue",
-"at": [
-330,
-1.7,
--400,
-40,
-12
 ]
 },
 {
@@ -773,17 +751,6 @@
 },
 {
 "area": "flatiron, gramercy, chelsea",
-"name": "Madison Square and the clock tower",
-"at": [
-640,
-1.7,
-1600,
-125,
-14
-]
-},
-{
-"area": "flatiron, gramercy, chelsea",
 "name": "Union Square",
 "at": [
 812,
@@ -1077,17 +1044,6 @@
 6300,
 290,
 6
-]
-},
-{
-"area": "midtown west",
-"name": "Billionaires' Row from the park",
-"at": [
-150,
-2,
--1500,
-180,
-16
 ]
 },
 {
