@@ -2,7 +2,7 @@
 // in a wall, on a bicycle path or in each other, some can be sat on, one can walk along the railing, and the work stays small
 await ev(async () => { await __RP__.start('new'); if (RP.Run && RP.Run.cur) RP.Run.quit(); });
 let all = {}, total = 0;
-for (const [n, x, z] of [['W 47th', -1430, 300], ['W 30th', -1418, 1240], ['W 24th', -1330, 1790], ['E 20s', 2745, 2500], ['Stuyvesant', 2960, 3300], ['Seaport', 1500, 5750]]) {
+for (const [n, x, z] of [['W 41st', -1430, 300], ['W 30th', -1418, 1240], ['W 23rd', -1330, 1790], ['E 13th', 2745, 2500], ['E 3rd', 2960, 3300], ['Seaport', 1500, 5750]]) {
   const r = await ev(async p => {
     await RP.Game.go({ x: p[0], y: 0.2, z: p[1], yaw: 0 }); const U = RP.Riverside; let o = null;
     for (let k = 0; k < 400; k++) { __RP__.sim(0.1); await new Promise(r => setTimeout(r, 12)); const t = RP.City.at(p[0], p[1]); o = t && U.tiles[t.k]; if (o && o.done) break; }
