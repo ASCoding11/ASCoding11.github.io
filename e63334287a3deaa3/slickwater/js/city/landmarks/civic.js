@@ -228,18 +228,21 @@
   S('dLantern', { kind: 4, tex: 'stucco', wall: '#ff5a36', sp: '#c02a1e', glow: 0.8 });
   // strings of lanterns: [x, z, heading in degrees, to the wall on the left, on the right]; upright signs hang from the same walls
   var CHINA = { mott: [[1309, 4459, 356, 7.4, 8.2], [1307, 4429, 356, 7.3, 8.1], [1305, 4389, 356, 7.5, 7.4], [1313, 4514, 356, 7.5, 7.8], [1314, 4534, 356, 7, 8.1], [1315, 4554, 356, 6.6, 8.4], [1317, 4574, 356, 7.1, 7.7], [1318, 4594, 356, 6.7, 8], [1320, 4614, 356, 7.7, 7.4], [1322, 4651, 355, 7, 7.7], [1324, 4671, 355, 6.8, 7.2], [1326, 4691, 355, 6.7, 6.7]],
-    pell: [[1348, 4739, 325, 7.5, 6.4], [1366, 4766, 324, 6.5, 7.9], [1378, 4782, 324, 6.8, 7.7], [1390, 4798, 324, 7.1, 7.5], [1402, 4814, 324, 8.2, 7.4], [1345, 4707, 256, 4.7, 3.9], [1359, 4703, 256, 5.4, 3.3], [1374, 4699, 256, 5.8, 3], [1388, 4696, 256, 5.4, 3.4], [1414, 4690, 257, 5.3, 3.7], [1429, 4686, 257, 5.6, 3.4], [1443, 4683, 257, 5.2, 3.8], [1458, 4679, 257, 5.6, 3.5], [1403, 4711, 164, 3.4, 3.4], [1407, 4725, 158, 3.4, 3.4], [1427, 4738, 92, 4.2, 4.2], [1449, 4744, 112, 4.4, 4.4]] };
-  function chinatown(id, x, z, list, seed) {
+    pell: [[1348, 4739, 325, 7.5, 6.4], [1366, 4766, 324, 6.5, 7.9], [1378, 4782, 324, 6.8, 7.7], [1390, 4798, 324, 7.1, 7.5], [1402, 4814, 324, 8.2, 7.4], [1345, 4707, 256, 4.7, 3.9], [1359, 4703, 256, 5.4, 3.3], [1374, 4699, 256, 5.8, 3], [1388, 4696, 256, 5.4, 3.4], [1414, 4690, 257, 5.3, 3.7], [1429, 4686, 257, 5.6, 3.4], [1443, 4683, 257, 5.2, 3.8], [1458, 4679, 257, 5.6, 3.5], [1403, 4711, 164, 3.4, 3.4], [1407, 4725, 158, 3.4, 3.4], [1427, 4738, 92, 4.2, 4.2], [1449, 4744, 112, 4.4, 4.4]],
+    // the wide streets have the signs and no lanterns
+    canal: [[1157, 4481, 285, 21.9, 24.1], [1133, 4475, 285, 15.4, 14.6], [1109, 4468, 285, 16.3, 14.2], [1261, 4493, 265, 16.1, 14.5], [1286, 4491, 265, 16.3, 14.5], [1334, 4487, 266, 15.7, 14.4], [1358, 4485, 266, 17.2, 14], [1394, 4483, 265, 16.2, 15.2], [1419, 4480, 265, 0, 13.8], [1444, 4478, 265, 0, 13.3]],
+    east: [[1546, 4782, 55, 11.6, 12.3], [1567, 4768, 55, 12.3, 11.6], [1587, 4753, 55, 11.6, 12.3], [1607, 4739, 55, 11.7, 12.2], [1628, 4725, 55, 12.4, 11.5], [1648, 4710, 55, 11.7, 12.2], [1669, 4696, 55, 12.4, 11.5], [1689, 4681, 55, 11.7, 12.2]] };
+  function chinatown(id, x, z, list, seed, wide) {
     L.add(id, { x: x, z: z, near: 170, local: true, shell: function () {}, detail: function (k) {
       var r = RP.M.rng(seed), WORD = ['茶', '大中', '米', '金玉', '天天', '玉', '大', '中天', '金'], INK = [['dRedS', 'gold'], ['dPaintC', 'dRedS'], ['dJade', 'dSnow'], ['dSnow', 'dRedS']];
       list.forEach(function (c, n) {
         var a = c[2] * PI / 180, yaw = Math.atan2(Math.sin(a), -Math.cos(a)), l = -c[3], e = c[4], w = e - l, m = Math.max(3, Math.round(w / 2.6)), i, P = [], h = 7.4 + (n % 3) * 0.5; k.at(c[0], c[1], yaw); // looking along the street from here, +x is the left hand: turn the two round
-        l = -c[4]; e = c[3]; for (i = 0; i <= 8; i++) { var t = i / 8; P.push([l + w * t, h - 4 * 0.9 * t * (1 - t), 0]); } k.tube(P, 0.018, 3, 'dRail');
+        l = -c[4]; e = c[3]; if (!wide) for (i = 0; i <= 8; i++) { var t = i / 8; P.push([l + w * t, h - 4 * 0.9 * t * (1 - t), 0]); } if (!wide) k.tube(P, 0.018, 3, 'dRail'); else m = 0;
         for (i = 0; i < m; i++) { t = (i + 0.5) / m; var x = l + w * t, y = h - 3.6 * t * (1 - t); k.lathe(x, 0, [[0.1, y - 0.72], [0.3, y - 0.6], [0.36, y - 0.4], [0.3, y - 0.2], [0.1, y - 0.08]], 8, i % 4 === 3 ? 'dPaintC' : 'dLantern'); k.box(x, 0, 0.2, 0.2, y - 0.78, y - 0.7, 'gold', { plain: true }); k.box(x, 0, 0.04, 0.04, y - 1.1, y - 0.78, 'gold', { plain: true }); }
-        [[e, -1], [l, 1]].forEach(function (s) { if (r() < 0.25) return; var word = WORD[Math.floor(r() * WORD.length)], ink = INK[Math.floor(r() * INK.length)], u = 0.95, H = word.length * 1.25 + 0.4, y0 = 4.4 + r() * 1.2, o = 2.5 + r() * 4, X = s[0] + s[1] * 0.95; k.at(c[0], c[1], yaw); k.box(X, o, 1.35, 0.22, y0, y0 + H, ink[0], { plain: true, under: true }); [0.2, H - 0.2].forEach(function (d) { k.box(X - s[1] * 0.8, o, 0.5, 0.07, y0 + d - 0.04, y0 + d + 0.04, 'dRail', { plain: true }); });
+        (wide ? [[e, -1, 0], [l, 1, 0], [e, -1, 8], [l, 1, 8]] : [[e, -1, 0], [l, 1, 0]]).forEach(function (s) { if (r() < 0.25 || !s[0]) return; var word = WORD[Math.floor(r() * WORD.length)], ink = INK[Math.floor(r() * INK.length)], u = 0.95, H = word.length * 1.25 + 0.4, y0 = 4.4 + r() * 1.2, o = 2.5 + r() * 4 + s[2], X = s[0] + s[1] * 0.95; k.at(c[0], c[1], yaw); k.box(X, o, 1.35, 0.22, y0, y0 + H, ink[0], { plain: true, under: true }); [0.2, H - 0.2].forEach(function (d) { k.box(X - s[1] * 0.8, o, 0.5, 0.07, y0 + d - 0.04, y0 + d + 0.04, 'dRail', { plain: true }); });
           for (var j = 0; j < word.length; j++) { var Y = y0 + H - 0.2 - (j + 1) * 1.25 + 0.15; k.at(c[0], c[1], yaw); k.letters(word[j], X, Y, o + 0.125, u, ink[1], { r: 0.34 }); k.at(c[0], c[1], yaw + PI); k.letters(word[j], -X, Y, -o + 0.125, u, ink[1], { r: 0.34 }); } });
       });
     } });
   }
-  chinatown('chinaMott', 1315, 4560, CHINA.mott, 88); chinatown('chinaPell', 1395, 4735, CHINA.pell, 89);
+  chinatown('chinaMott', 1315, 4560, CHINA.mott, 88); chinatown('chinaPell', 1395, 4735, CHINA.pell, 89); chinatown('chinaCanal', 1290, 4485, CHINA.canal, 90, true); chinatown('chinaEast', 1618, 4732, CHINA.east, 91, true);
 })();

@@ -801,5 +801,82 @@
 257,
 10
 ]
+},
+{
+"area": "downtown",
+"name": "55 Wall Street, two tiers of columns",
+"at": [
+1022,
+2,
+5984,
+125,
+12
+]
+},
+{
+"area": "downtown",
+"name": "195 Broadway, the columned corner",
+"at": [
+792,
+2,
+5590,
+320,
+16
+]
+},
+{
+"area": "downtown",
+"name": "Fulton Street station",
+"at": [
+785,
+2,
+5540,
+115,
+14
+]
+},
+{
+"area": "downtown",
+"name": "Custom House steps",
+"at": [
+772,
+2,
+6304,
+152,
+12
+]
+},
+{
+"area": "downtown",
+"name": "Chambers Street to the Municipal Building",
+"at": [
+822,
+2,
+5096,
+93,
+8
+]
+},
+{
+"area": "downtown",
+"name": "Canal Street, the domed bank",
+"at": [
+1383,
+2,
+4484,
+86,
+8
+]
+},
+{
+"area": "downtown",
+"name": "East Broadway",
+"at": [
+1546,
+2,
+4782,
+55,
+8
+]
 }
 ]
