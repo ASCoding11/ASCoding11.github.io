@@ -266,6 +266,15 @@
       var neck = !stops ? '' : r === sh ? 'shafts' : r === lift ? 'lift' : 'yard';
       return { shafts: sh, lift: lift, yard: yard, rate: r * echoMult(m), neck: neck };
     }
+    // Which part the ore is piling up behind: 'lift', 'yard' or '' (none, or a part that only waits for taps). A full crate
+    // alone doesn't make it the lift: behind a slow minecart the pile fills, the lift can't tip out, and then the crates
+    // fill too. So it is the slowest part (flowOf, the same one the panel says to upgrade first), once something is full.
+    function jamOf(m) {
+      var M = S.mines[m]; if (!M.open) return '';
+      var nk = flowOf(m).neck, full = function (s, i) { return s.bin >= crateCap(m, i) * 0.98; };
+      if (nk === 'yard' && yardAuto(m)) return M.yard.pile >= pileCap(m) * 0.98 || M.shafts.some(full) ? 'yard' : '';
+      return nk === 'lift' && liftAuto(m) && M.shafts.some(full) ? 'lift' : '';
+    }
     function echoMult(m) { var R = rule(m); return R.every ? 1 + (R.pays - 1) / R.every : 1; }   // Prism Deep's echo, on average
     function rateAll(all) { var r = 0; S.mines.forEach(function (M, m) { r += flowOf(m, all).rate; }); return r; }
 
@@ -634,7 +643,7 @@
     // What the Stars are worth: the income multiplier now, and after cashing in (extra Stars).
     core.starMult = starMult; core.starVal = starVal;
     core.starGainMult = function () { return starMult(core.starsFor()) / starMult(); };   // cashing in multiplies income by this
-    core.starReady = function () { return core.canPrestige() && core.starGainMult() >= D.STAR_READY; };
+    core.starReady = function () { return core.canPrestige() && core.starGainMult() >= (S.stars || S.stats.prest ? D.STAR_READY : D.STAR_FIRST); };
     // Run earnings at which the next Star is earned, and how far along this run is toward it (0..1).
     core.nextStar = function () {
       var n = Math.max(S.stars - S.starOff, starsAt(S.starEarn)), lo = earnFor(n), hi = earnFor(n + 1);
@@ -744,7 +753,7 @@
     // Before/after numbers for the panel: what one more level (or n levels) of the lift or minecart gives.
     core.liftStats = function (m, L) { L = L || S.mines[m].lift.L; return { L: L, spd: liftBaseSpd(L), cap: liftCapAt(m, L) }; };
     core.cartStats = function (m, L) { L = L || S.mines[m].yard.L; return { L: L, spd: cartBaseSpd(L), cap: cartCapAt(m, L), wagons: wagons(L), rate: cartRateAt(m, L, 1) }; };
-    core.flow = flowOf;
+    core.flow = flowOf; core.jam = jamOf;
     // How much of its mine's digging a shaft does (0..1), and how much of the company's income each mine brings in
     // (every part counted as running, so a mine still waiting for managers shows what it is worth).
     core.shaftShare = function (m, i) {

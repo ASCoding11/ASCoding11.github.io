@@ -9,7 +9,7 @@
     'Deploy': 'Desplegar', 'Settings': 'Ajustes', 'Controls': 'Controles', 'Back': 'Volver',
     'Every stone, weapon and sound is made in your browser as the game starts.': 'Cada piedra, arma y sonido se crea en tu navegador al empezar el juego.',
     'Before you play': 'Antes de jugar',
-    'WWII: Frontline is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off here, or later in Settings.': 'WWII: Frontline es un juego de guerra ambientado en 1944. Muestra soldados disparándose y algo de sangre. Puedes quitar la sangre aquí o más tarde en Ajustes.',
+    'WWII: Frontline is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.': 'WWII: Frontline es un juego de guerra ambientado en 1944. Muestra soldados disparándose. La sangre está desactivada salvo que la actives aquí o más tarde en Ajustes.',
     'I understand, continue': 'Entiendo, continuar',
     'Building the hamlet': 'Construyendo la aldea', 'Raising the storm': 'Levantando la tormenta', 'Checking the weapon': 'Revisando el arma',
     // ---- key hints
@@ -230,8 +230,8 @@
     'Graphics, difficulty, look speed, sound, blood and the hints.': 'Gráficos, dificultad, velocidad de la vista, sonido, sangre y las pistas.',
     'Every key, and how to play on a phone or tablet.': 'Todas las teclas, y cómo jugar en un teléfono o una tableta.',
     'Leave for the Back Room.': 'Volver a The Back Room.',
-    'Every wound heals a little less than the one before. Coming back in at a checkpoint puts you right.': 'Cada herida se cura un poco menos que la anterior. Volver desde un punto de control te deja como nuevo.',
-    'A red dot on the radar is a man who has just fired, or one your squad can see.': 'Un punto rojo en el radar es un hombre que acaba de disparar, o uno que tu escuadra ve.',
+    'Every wound heals a little less than the one before. The next checkpoint puts you right.': 'Cada herida se cura un poco menos que la anterior. El siguiente punto de control te deja como nuevo.',
+    'Pale blue bands on both arms: one of yours. No bands: one of theirs.': 'Bandas celestes en los dos brazos: es de los tuyos. Sin bandas: es de los suyos.', 'A red dot on the radar is a man who has just fired, or one your squad can see.': 'Un punto rojo en el radar es un hombre que acaba de disparar, o uno que tu escuadra ve.',
     'A grenade gets men out from behind cover.': 'Una granada saca a los hombres de detrás de su cobertura.',
     'A charge needs a clear line: no wall between you and the target.': 'Una carga necesita la línea libre: ningún muro entre tú y el objetivo.',
     'Out of fire for a few seconds, your health starts to come back.': 'Unos segundos lejos del fuego y tu salud empieza a volver.',
@@ -388,7 +388,7 @@
     'This browser is already in a room. Use that tab, or close it and try again in a few seconds.': 'Este navegador ya está en una sala. Usa esa pestaña, o ciérrala y prueba otra vez en unos segundos.',
     'Could not reach the game server. A school or work network may be blocking it: try another network.': 'No se pudo conectar con el servidor del juego. Puede que la red del colegio o del trabajo lo bloquee: prueba con otra red.',
     'Signing in timed out. Check your connection.': 'El inicio de sesión tardó demasiado. Comprueba tu conexión.', 'Menu': 'Menú', 'Rifle butt: kills at once from behind': 'Culatazo: por la espalda mata al instante',
-    'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off here, or later in Settings.': 'WWII Frontline: Warzone es un juego de guerra ambientado en 1944. Muestra soldados disparándose y algo de sangre. Puedes quitar la sangre aquí o más tarde en Ajustes.',
+    'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.': 'WWII Frontline: Warzone es un juego de guerra ambientado en 1944. Muestra soldados disparándose. La sangre está desactivada salvo que la actives aquí o más tarde en Ajustes.',
     'The fight goes on while this menu is open.': 'El combate sigue mientras este menú está abierto.',
     // ---- Warzone's record (js/record.js)
     'Recruit': 'Recluta', 'Private': 'Soldado', 'Private First Class': 'Soldado de primera', 'Corporal': 'Cabo', 'Sergeant': 'Sargento', 'Staff Sergeant': 'Sargento primero', 'Master Sergeant': 'Sargento mayor',
