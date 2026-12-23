@@ -37,3 +37,5 @@ Drawn from the database alone, without a report: Mariners' Temple, the First Pre
 120 Broadway (Equitable Building): base, entrance arches, bays and bands after the designation report LP-1935 (1996), text and photographs read, nothing copied.
 
 100 Broadway (LP-1934), 65 Broadway (LP-1932), 71 Broadway (LP-1933) and 25 Broad Street (LP-2074): bays, storeys, bases and tops after the designation reports.
+
+1 Broadway (LP-1926), the Church of Sea and Land (LP-0094), the Pike Street synagogue (LP-1960) and the Chatham Square library (LP-2098): after the designation reports and the photographs in them.
