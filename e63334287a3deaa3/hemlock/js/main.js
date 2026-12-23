@@ -133,7 +133,7 @@
       const id = M.id, tips = HK.isTouch
         ? ['Hit swings. Block raises your guard: raise it just as a swing comes in and you parry.', 'Use picks things up and climbs trees. Log is the logbook: check it before you eat anything.', 'Map shows the fog wall. Stay inside it.']
         : ['Click to swing. Hold Shift (or the right button) to raise your guard: raise it just as a swing comes in and you parry.', 'Tap W twice and keep it held to sprint. E picks things up and climbs trees.', 'L is the logbook: check it before you eat anything. M shows the fog wall: stay inside it.'];
-      tips.forEach((t, i) => setTimeout(() => { if (M.id === id && M.phase !== 'menu') UI.msg(HK.t(t)); }, 600 + i * 3400));
+      tips.forEach((t, i) => setTimeout(() => { if (M.id === id && M.phase !== 'menu') UI.msg(HK.t(t), '', 4.6); }, 600 + i * 4400));
     }
   }
   G.enter = enter;
@@ -187,9 +187,9 @@
       else if (c === 'KeyR') edge.eat = true;
       else if (c === 'KeyZ') edge.sleep = true;
       else if (c === 'KeyF') edge.heavy = true;
+      else if (UI.logOpen && (c === 'ArrowUp' || c === 'ArrowDown')) UI.logScroll(c === 'ArrowUp' ? -120 : 120);
       else if (c === 'KeyL' || c === 'ArrowUp') UI.toggleLog();
       else if (c === 'KeyM') UI.toggleMap();
-      else if (c === 'ArrowDown') UI.toggleLog(false);
       else if (c === 'ArrowLeft') UI.logFlip(-1);
       else if (c === 'ArrowRight') UI.logFlip(1);
       else if (/^Digit[1-4]$/.test(c) && me && me.alive) me.select(+c.slice(5) - 1);
@@ -217,7 +217,8 @@
     });
     canvas.addEventListener('wheel', e => {
       const me = M.me;
-      if (me && me.alive && !UI.screen) me.select((me.sel + (e.deltaY > 0 ? 1 : 3)) % 4);
+      if (UI.logOpen && !UI.screen) UI.logScroll(e.deltaY * (e.deltaMode === 1 ? 30 : 1));      // (the book, while it is open)
+      else if (me && me.alive && !UI.screen) me.select((me.sel + (e.deltaY > 0 ? 1 : 3)) % 4);
       e.preventDefault();
     }, { passive: false });
     document.addEventListener('pointerlockchange', () => {

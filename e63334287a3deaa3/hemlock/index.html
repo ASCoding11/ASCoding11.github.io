@@ -102,8 +102,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #msgs{position:absolute;left:50%;bottom:calc(176px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column-reverse;gap:4px;align-items:center;width:min(560px,92vw)}
 #msgs div{background:rgba(10,13,9,.66);padding:3px 12px;border-radius:4px;font-size:17px;text-align:center;transition:opacity .5s}
 #msgs div.bad{color:#ffb0a2;border:1px solid rgba(200,57,47,.6)}#msgs div.good{color:#d7e8a8}
-#vitals{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:9px 11px;width:230px;display:grid;gap:6px}
-.bar{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-dim)}
+#vitals{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:9px 11px;width:250px;display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:82px 1fr;align-items:center;gap:8px;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-dim)}
 .bar label b{display:none;font-weight:400}
 .bar u{display:block;height:9px;background:rgba(0,0,0,.5);border-radius:3px;overflow:hidden;text-decoration:none}
 .bar.hp u{height:13px}
@@ -148,6 +148,7 @@ a.btn{display:inline-block;color:inherit;text-decoration:none}
 #logbook{display:flex;flex-direction:column;max-height:calc(100% - 100px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 #logbook .pg{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #logbook nav{flex:none}
+#logbook .how{flex:none;margin:6px 0 0;font:600 13px var(--f-hud);letter-spacing:.02em;opacity:.8;text-align:center}
 #logbook nav{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:600 13px var(--f-hud);letter-spacing:.1em;text-transform:uppercase}
 #logbook nav button{background:none;border:1px solid rgba(58,47,34,.4);border-radius:4px;padding:2px 12px;color:var(--paper-ink);min-height:30px}
 
@@ -271,6 +272,7 @@ body.touch.banner #watch{opacity:.2}      /* an arena banner in the middle reads
 body.touch #watch li{padding:4px 6px 6px}
 @media (orientation:landscape){ body.touch #watch{width:196px} body.touch #watch li{padding:2px 6px 4px} }      /* clear of a banner in the middle */
 #touch{position:fixed;inset:0;z-index:5;pointer-events:none}
+body.touch #hud{z-index:6}      /* over the look-around area, or taps on the belt never reach it (nothing else in here takes a tap) */
 #stick{position:absolute;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(241,236,221,.08);border:1px solid var(--line);pointer-events:auto}
 #stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(241,236,221,.3)}
 #look{position:absolute;left:38%;right:0;top:0;bottom:0;pointer-events:auto}
@@ -311,13 +313,19 @@ body.touch #feed{display:none}
   #tMore{grid-auto-flow:column;top:calc(86px + env(safe-area-inset-top,0px))}
   body.watching #tMenu{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:calc(72px + env(safe-area-inset-top,0px))}      /* the list has the left corner */
   /* sideways phone: the button row owns the top right, so messages stack on the left under the status chips */
-  body.touch #msgs{top:calc(124px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));transform:none;align-items:flex-start;width:min(300px,34vw)}
+  body.touch #msgs{top:calc(124px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));transform:none;align-items:flex-start;width:min(330px,38vw)}
+  body.touch #msgs div:nth-child(n+3){display:none}      /* (two at a time: a third would lie over the move stick) */
   body.touch #msgs div{text-align:left;font-size:14px}
   body.touch #top{width:min(196px,24vw)}
   body.touch #hazLine{font-size:14px}
   body.touch #logbook{top:calc(8px + env(safe-area-inset-top,0px));font-size:18px;padding:8px 14px 6px;max-height:calc(100% - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 }
+body.touch.tips #msgs div:nth-child(n+3){display:none}
+@media (orientation:landscape){ body.touch.tips #msgs{top:calc(88px + env(safe-area-inset-top,0px))} }      /* the first tips start higher, clear of the stick */
 @media (orientation:landscape) and (max-height:350px){
+  body.touch #msgs{width:min(240px,36vw)}      /* a very short screen: one message at a time, short of the button row */
+  body.touch #msgs div{font-size:13px;line-height:1.2}
+  body.touch #msgs div:nth-child(n+2){display:none}
   #tMore{right:calc(max(16px,env(safe-area-inset-right,0px)) + 84px)}      /* a very short screen: Jump reaches up to this row, so it steps to the left of it */
   body #big{top:42%}      /* (and the words across the middle start under it, small enough to stay between Duck and Use) */
   body #big small{font-size:14px;letter-spacing:.03em;width:240px;margin-top:4px}
@@ -337,6 +345,7 @@ body.touch #feed{display:none}
      down), and with the controls gone the prompt drops to the bottom */
   body.touch #watch{top:calc(178px + env(safe-area-inset-top,0px));left:auto;right:max(12px,env(safe-area-inset-right,0px));width:min(200px,52vw);max-height:calc(100% - 200px)}
   body.touch.watching #prompt{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+  body.touch.tips #big{top:46%}      /* (under the first tips) */
   #big{font-size:44px;top:32%;width:64vw}      /* (up to the button column) */
   #big small{font-size:18px;letter-spacing:.12em}
 }

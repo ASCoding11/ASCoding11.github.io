@@ -9,6 +9,13 @@
  *           and are at most two lines on a phone held sideways
  *   pause   the words across the middle (the countdown, a banner) are not seen on the pause screen, and carry on from
  *           where they were afterwards
+ *   belt    a tap on each belt slot of a phone, both ways up, holds what is in it; the Map, the Pack and the Log are never
+ *           open over each other
+ *   tips    a new player's first tips on a phone lie over no button, stick or countdown
+ *   book    on a computer every page of the logbook can be read to its end with the wheel and with the arrow keys, it says
+ *           which keys, and the names of the four bars stay clear of the bars, in both languages
+ *   climb   up a tree with forward held to the top and after: still in the branches; let go and pressed again, you walk off
+ *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
@@ -28,7 +35,51 @@ const buttons = p => p.evaluate(() => [...document.querySelectorAll('#touch .tb'
   const r = e.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2;
   return { id: e.id, w: r.width, h: r.height, x: cx, y: cy, word: e.textContent, px: parseFloat(getComputedStyle(e).fontSize), far: Math.max(...[t.left, t.right].flatMap(x => [t.top, t.bottom].map(y => Math.hypot(x - cx, y - cy)))), on: r.x >= 0 && r.y >= 0 && r.right <= innerWidth && r.bottom <= innerHeight };
 }));
+const wait = (p, ms) => p.waitForTimeout(ms), playing = async p => { await p.evaluate(() => { HK.Match.t0 = HK.now() - 1; }); await p.waitForFunction('HK.Match.phase === "play"', null, { timeout: 60000 }); await p.evaluate(() => { for (const c of HK.Match.chars) if (!c.isLocal) c.step = () => {}; HK.Match.me.hurt = () => {}; }); };
 const PARTS = {
+  async belt(b) {
+    for (const [w, h] of [[390, 844], [844, 390], [667, 320]]) {
+      const p = await page(b, w, h, true), say = w + 'x' + h; await playing(p);
+      for (const i of [2, 1, 3, 0]) { const q = await p.evaluate(i => { const r = document.querySelectorAll('#belt .slot')[i].getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, i); await p.touchscreen.tap(q[0], q[1]); await wait(p, 150); const s = await p.evaluate(() => HK.Match.me.sel); ok(s === i, say + ': a tap on slot ' + (i + 1) + ' holds it', s); }
+      const open = () => p.evaluate(() => ['map', 'pack'].filter(i => !document.getElementById(i).hidden).concat(HK.UI.logOpen ? 'log' : []).join());
+      for (const [id, want] of [['toggleMap', 'map'], ['togglePack', 'pack'], ['toggleLog', 'log'], ['toggleMap', 'map'], ['toggleLog', 'log'], ['togglePack', 'pack'], ['toggleMap', 'map']]) { await p.evaluate(id => HK.UI[id](true), id); ok(await open() === want, say + ': ' + want + ' opens by itself', await open()); }
+      await p.context().close();
+    }
+  },
+  async tips(b) {
+    for (const [w, h] of [[390, 844], [844, 390], [667, 320]]) for (const lang of ['en', 'es']) {
+      const p = await page(b, w, h, true), say = lang + ' ' + w + 'x' + h; await p.evaluate(l => BackRoomLang.set(l), lang);
+      const T = ['Map shows the fog wall. Stay inside it.', 'Hit swings. Block raises your guard: raise it just as a swing comes in and you parry.', 'Use picks things up and climbs trees. Log is the logbook: check it before you eat anything.'];
+      await p.evaluate(T => { HK.Match.t0 = HK.now() + 20000; document.getElementById('msgs').textContent = ''; T.forEach(t => HK.UI.msg(HK.t(t), '', 60)); }, T); await wait(p, 900); await shot(p, 'tips-' + w + 'x' + h + '-' + lang);
+      const hit = await p.evaluate(() => { const R = e => e.getBoundingClientRect(), M = [...document.querySelectorAll('#msgs div')].filter(e => e.offsetWidth), out = [], big = document.getElementById('big'), g = document.createRange(); g.selectNodeContents(big);
+        for (const e of [...document.querySelectorAll('#touch .tb, #stick, #belt, #vitals, #top')].map(e => [e.id, R(e)]).concat([['big', g.getBoundingClientRect()]])) for (const m of M) { const a = R(m), q = e[1]; if (q.width && a.left < q.right - 1 && a.right > q.left + 1 && a.top < q.bottom - 1 && a.bottom > q.top + 1) out.push(e[0]); } return { out, n: M.length, big: big.textContent }; });
+      ok(!hit.out.length && hit.n === (h < 350 ? 1 : 2) && /^\d+$/.test(hit.big), say + ': the first tips lie over nothing', hit);
+      await p.evaluate(() => { document.getElementById('msgs').textContent = ''; }); await wait(p, 600); ok(/[a-z]/i.test(await p.evaluate(() => document.getElementById('big').textContent)), say + ': then the line under the countdown comes'); await p.context().close();
+    }
+  },
+  async book(b) {
+    const p = await page(b, 1366, 768, false); await playing(p);
+    for (const lang of ['en', 'es']) {
+      await p.evaluate(l => BackRoomLang.set(l), lang); await p.evaluate(() => { HK.UI.logPage = 0; HK.UI.toggleLog(true); }); const pg = () => p.evaluate(() => { const e = document.querySelector('#logbook .pg'); return [HK.UI.logPage, Math.ceil(e.scrollTop + e.clientHeight) >= e.scrollHeight - 2, Math.round(e.scrollTop), e.scrollHeight]; });
+      for (let i = 0; i < 5; i++) {
+        await p.mouse.move(600, 380); const sel = await p.evaluate(() => HK.Match.me.sel); for (let k = 0; k < 4; k++) await p.mouse.wheel(0, 500); await wait(p, 200); const q = await pg(); ok(q[0] === i && q[1], lang + ': page ' + (i + 1) + ' reads to its end with the wheel', q); ok(await p.evaluate(() => HK.Match.me.sel) === sel, lang + ': and the belt stays as it was');
+        if (i === 4) { await shot(p, 'book-' + lang); for (let k = 0; k < 20; k++) await p.keyboard.press('ArrowUp'); const u = await pg(); for (let k = 0; k < 20; k++) await p.keyboard.press('ArrowDown'); const d = await pg(); ok(u[2] === 0 && d[1] && d[2] > 100, lang + ': and with the arrow keys', [u, d]); }
+        await p.keyboard.press('ArrowRight'); }
+      ok(/L: c/.test(await p.evaluate(() => document.querySelector('#logbook .how').textContent)), lang + ': the book says which keys'); await p.keyboard.press('KeyL'); ok(!await p.evaluate(() => HK.UI.logOpen), lang + ': L closes it');
+      const bars = await p.evaluate(() => [...document.querySelectorAll('#vitals .bar')].map(e => { const g = document.createRange(); g.selectNodeContents(e.querySelector('label span')); return Math.round(e.querySelector('u').getBoundingClientRect().left - g.getBoundingClientRect().right); })); ok(bars.every(x => x >= 4), lang + ': the names stay clear of the bars', bars); await shot(p, 'bars-' + lang);
+    }
+    await p.context().close();
+  },
+  async climb(b) {
+    const p = await page(b, 960, 600, false); await playing(p);
+    const r = await p.evaluate(() => { const me = HK.Match.me, W = HK.World, T = (W.trees || []).filter(t => t.perchY).slice(0, 400), out = []; for (const t of [T[3], T[40], T[90], T[150]].filter(Boolean)) {
+      const inp = Object.assign({}, me.inp, { mx: 0, mz: 1, yaw: 0, pitch: 0 }), go = (n, mz) => { for (let i = 0; i < n; i++) { inp.mz = mz; Object.assign(me.inp, inp); me.stamina = 100; me.step(1 / 60); } }; me.pos.set(t.x + t.r + 0.4, t.y, t.z); me.startClimb(t); let n = 0; while (me.climb && n++ < 60) go(10, 1); const up = me.onPlat; go(180, 1); const stay = me.onPlat && Math.abs(me.pos.y - t.perchY) < 0.4; go(5, 0); go(150, 1); out.push([up, stay, me.pos.y < t.perchY - 1]); me.climb = null; } return out; });
+    ok(r.length >= 3 && r.every(q => q[0] && q[1] && q[2]), 'forward held to the top leaves you in the branches; pressed again, you walk off', r); await p.context().close();
+  },
+  async won(b) {
+    const p = await page(b, 1366, 768, false); await playing(p); await p.evaluate(() => { HK.Match.zone.nextIn = 30; HK.UI.prompt('Pick up sword', 'E'); }); const at = () => p.evaluate(() => [document.getElementById('prompt').hidden, document.getElementById('zoneLine').textContent]); await wait(p, 300); const a = await at();
+    await p.evaluate(() => { const M = HK.Match; M.phase = 'end'; M.winner = M.me.id; M.endT = HK.now(); M.endAt = M.time(); HK.UI.prompt('Pick up sword', 'E'); }); await wait(p, 900); const c = await at(); ok(a[1] !== '' && c[0] && c[1] === '', 'the match won: no prompt and no fog line over it', [a, c]); await p.context().close();
+  },
   async labels(b) {
     for (const [w, h] of [[390, 844], [844, 390], [667, 320]]) {
       const p = await page(b, w, h, true), at = {};
