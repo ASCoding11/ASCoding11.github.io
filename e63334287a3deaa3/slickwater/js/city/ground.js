@@ -9,7 +9,7 @@
   // class: scan · colour (its average, sRGB) · roughness · pattern: 0 none, 1 sidewalk flags, 2 road, 3 grass, 4 water, 5 plaza slabs, laid differently from plaza to plaza · relief
   G.KINDS = [
     ['asphalt', '#565655', 0.88, 2, 1], ['walk', '#938f88', 0.9, 1, 0.8], ['walk', '#8c8983', 0.8, 0, 0.8], ['walk', '#8a867e', 0.95, 0, 1], ['lawn', '#545d3a', 0.95, 3, 1.4],
-    ['hex', '#7d7a74', 0.92, 0, 1], ['stone', '#8f8a82', 0.68, 5, 0.5], ['asphalt', '#605f5d', 0.92, 2, 1], ['walk', '#8d8982', 0.9, 0, 1], ['planks', '#7f6f5e', 0.85, 0, 1],
+    ['hex', '#7d7a74', 0.92, 0, 1], ['stone', '#8f8a82', 0.68, 5, 0.5], ['asphalt', '#605f5d', 0.92, 2, 1], ['walk', '#8d8982', 0.9, 0, 1], ['walk', '#7a776f', 0.9, 0, 1],
     ['asphalt', '#53655a', 0.85, 0, 0.6], ['dirt', '#8a7455', 0.98, 0, 1.2], ['lawn', '#566a38', 0.9, 3, 0.8], ['asphalt', '#54606b', 0.92, 0, 0.6], ['stucco', '#3f8fa8', 0.08, 4, 0],
     ['stucco', '#2c3a2e', 0.05, 4, 0], ['asphalt', '#9a5240', 0.92, 0, 0.6], ['planks', '#8a7864', 0.85, 0, 1], ['ashlar', '#7d776c', 0.9, 0, 1]
   ];
@@ -32,7 +32,7 @@
     'vec2 ring(vec2 p, float t){ vec2 i = floor(p), f = p - i - 0.5; float r = h21(i), k = fract(t + r * 7.0); vec2 d = f - (vec2(h21(i + floor(t + r * 7.0)), h21(i + 9.0 + floor(t + r * 7.0))) - 0.5) * 0.5; float l = length(d), q = abs(l - k * 0.42); return d / (l + 1e-4) * sin((l - k * 0.42) * 45.0) * smoothstep(0.08, 0.0, q) * (1.0 - k); }',
     'void wetDown(inout vec3 c, inout float rough, inout vec3 n, float hgt, vec3 P, float flatness){',
     '  if (uWet <= 0.0) return; vec2 px = fwidth(P.xz); float pw = max(px.x, px.y), pud = mix(puddle(P, hgt), 0.16, smoothstep(0.10, 0.70, pw)) * flatness * smoothstep(0.35, 1.0, uWet);',   // (far off, one even sheen: a puddle smaller than the pixels is only a ragged edge)
-    '  c *= mix(1.0, 0.50, uWet * 0.85); rough = mix(mix(rough, 0.30, uWet), 0.035, pud); n = normalize(mix(n, vec3(0.0, 1.0, 0.0), pud));',
+    '  pud = max(pud, gGut * smoothstep(0.25, 0.8, uWet));', '  c *= mix(1.0, 0.50, uWet * 0.85); rough = mix(mix(rough, 0.30, uWet), 0.035, pud); n = normalize(mix(n, vec3(0.0, 1.0, 0.0), pud));',
     '  float w = length(fwidth(P.xz)); if (uRain > 0.0 && pud > 0.05 && w < 0.05) { vec2 r = ring(P.xz * 3.1, uTime * 1.3) + ring(P.xz * 5.3 + 11.0, uTime * 1.7) * 0.7; n = normalize(n + vec3(r.x, 0.0, r.y) * 0.16 * pud * uRain * smoothstep(0.05, 0.01, w)); }',
     '}'].join('\n');
 
@@ -40,10 +40,10 @@
     var m = new T.MeshStandardMaterial(Object.assign({ roughness: 1, metalness: 0 }, extra || {})); m.name = name; m.customProgramCacheKey = function () { return 'gb-' + name; };   // (three would share one program between these: their onBeforeCompile reads the same)
     m.defines = Object.assign({ STANDARD: '', MIRROR_N: 4, MIRROR_K: '2.4' }, R.qname === 'low' ? {} : { RELIEF: 1 }, defs || {});
     m.onBeforeCompile = function (s) {
-      Object.assign(s.uniforms, RP.Facade.U, RP.Sky.U, { uSA: RP.Scans.uSA, uSB: RP.Scans.uSB, tGK: G.table, tPave: G.pave, uTime: G.time });
+      Object.assign(s.uniforms, RP.Facade.U, RP.Sky.U, { uSA: RP.Scans.uSA, uSB: RP.Scans.uSB, tGK: G.table, tPave: G.pave, tCurb: G.curb, uCurb: G.curbAt, uTime: G.time });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + vh).replace('#include <beginnormal_vertex>', vn).replace('#include <begin_vertex>', vb);
       s.fragmentShader = s.fragmentShader
-        .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + RP.Scans.glsl() + RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR + '\nuniform float uWet; uniform float uRain; uniform float uNight; uniform float uTime; uniform highp sampler2D tGK; uniform sampler2D tPave; vec3 gN, gEmi; float gRough, gMetal, gOcc;\n' + G.NOISE + '\n' + WET + '\n' + fh)
+        .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + RP.Scans.glsl() + RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR + '\nuniform float uWet; uniform float uRain; uniform float uNight; uniform float uTime; uniform highp sampler2D tGK; uniform sampler2D tPave; uniform sampler2D tCurb; uniform vec4 uCurb; vec3 gN, gEmi; float gRough, gMetal, gOcc, gGut = 0.0;\n' + G.NOISE + '\n' + WET + '\n' + fh)
         .replace('#include <map_fragment>', '{\nvec3 P = cameraPosition + vFogDir, V = normalize(-vFogDir); gEmi = vec3(0.0); gMetal = 0.0; gOcc = 1.0;\n' + fm + '\n}')
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gMetal;')
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize((viewMatrix * vec4(gN, 0.0)).xyz); vec3 nonPerturbedNormal = normal;').replace('#include <normal_fragment_maps>', '')
@@ -62,7 +62,28 @@
     }).catch(function () { });
   };
 
+  // How far the road at a point is from the nearest kerb, for the gutters: a picture of the 128 m round the camera, half a metre a dot, 60 a metre, made
+  // from the map of what the ground is (RP.City.kind) in a dozen frames, a few rows in each. uCurb: its corner x, z, 1 / its size, there or not
+  var CN = 256, CS = 128, cb = null, cd = null, cz = -1, cx0 = 0, cz0 = 0, cgo = [1e9, 1e9, 0];
+  G.curb = { value: null }; G.curbAt = { value: new Float32Array(4) };
+  G.gutters = function (now) {
+    var c = R.camera.position, C = RP.City, i, j, k, d; if (!C || !C.count || C.nearMissing) return;
+    if (!cd) { cd = new Float32Array(CN * CN); cb = new T.DataTexture(new Uint8Array(CN * CN), CN, CN, T.RedFormat, T.UnsignedByteType); cb.minFilter = cb.magFilter = T.LinearFilter; cb.generateMipmaps = false; cb.unpackAlignment = 1; }
+    if (cz < 0) { if (Math.abs(c.x - cgo[0]) < 16 && Math.abs(c.z - cgo[1]) < 16 && cgo[2] === C.count) return; cgo = [c.x, c.z, C.count]; cx0 = Math.round(c.x - CS / 2); cz0 = Math.round(c.z - CS / 2); cz = 0; }
+    do {
+      if (cz < CN) for (j = cz; j < cz + 32; j++) for (i = 0; i < CN; i++) {   // down: what is there, and the way from above and the left
+        k = C.kind(cx0 + (i + 0.5) / 2, cz0 + (j + 0.5) / 2); var o = j * CN + i; d = k === 1 || k === 2 || k === 6 || k === 8 || k === 4 ? 0 : k === 0 ? 4 : 9;
+        if (k === 0) { if (i) d = Math.min(d, cd[o - 1] + 0.5); if (j) { d = Math.min(d, cd[o - CN] + 0.5); if (i) d = Math.min(d, cd[o - CN - 1] + 0.7071); if (i < CN - 1) d = Math.min(d, cd[o - CN + 1] + 0.7071); } } cd[o] = d;
+      } else for (j = CN * 2 - 1 - cz; j > CN * 2 - 33 - cz; j--) for (i = CN - 1; i >= 0; i--) {   // and back up from below and the right
+        o = j * CN + i; d = cd[o]; if (d > 0 && d < 9) { if (i < CN - 1) d = Math.min(d, cd[o + 1] + 0.5); if (j < CN - 1) { d = Math.min(d, cd[o + CN] + 0.5); if (i) d = Math.min(d, cd[o + CN - 1] + 0.7071); if (i < CN - 1) d = Math.min(d, cd[o + CN + 1] + 0.7071); } cd[o] = d; } cb.image.data[o] = Math.min(255, d * 60);
+      }
+      cz += 32;
+    } while (now && cz < CN * 2);
+    if (cz >= CN * 2) { cz = -1; cb.needsUpdate = true; G.curb.value = cb; G.curbAt.value.set([cx0, cz0, 1 / CS, 1]); }
+  };
+
   G.init = function () {
+    G.curb.value = new T.DataTexture(new Uint8Array(4).fill(255), 1, 1); G.curb.value.needsUpdate = true;
     G.table = { value: table() }; G.time = { value: 0 };
     // ---- the ground
     G.mat = build('ground', 'attribute vec4 aP; attribute vec3 aN; flat varying vec4 vG; varying vec3 vGN;',
@@ -81,6 +102,7 @@
         '#ifdef RELIEF', 'vec3 nb = texture(uSB, vec3(uv, A.x)).xyz; vec2 nn = (nb.xy * 2.0 - 1.0) * B.w; gRough = clamp(nb.z * C.w, 0.05, 1.0);', '#else', 'vec2 nn = vec2(0.0);', '#endif',
         '{ if (A.w == 2.0) nn *= 0.45; if (!up) nn *= 0.35; float fl = 1.0 / (1.0 + w * w * 4000.0); gRough = sqrt(min(1.0, gRough * gRough + dot(nn, nn) * 0.35 * (1.0 - fl) + 0.30 * (1.0 - fl))); nn *= fl; }',   // (bumps too small for the pixel make it rougher instead of glittering)
         'c = mix(C.rgb, c, A.w == 2.0 ? 0.55 : 0.9);',
+        'float gd = 9.0; if (cl == 0 && up && uCurb.w > 0.5) { vec2 u = (P.xz - uCurb.xy) * uCurb.z, e = abs(u - 0.5); if (max(e.x, e.y) < 0.49) gd = textureLod(tCurb, u, 0.0).r * 4.25 - 0.25 + 4.0 * smoothstep(0.42, 0.49, max(e.x, e.y)); }',
         'if (A.w == 2.0) {',                                          // asphalt: worn and patched differently from one stretch to the next
         '  vec4 t2 = texture(uSA, vec3(q / 6.0 + 0.37, SCAN_patchy)); float k = smoothstep(0.42, 0.8, n1 + (t2.a - 0.5) * 0.3 + (0.74 - cond) * 0.8); c = mix(c, mix(C.rgb, t2.rgb * C.rgb / vec3(0.0441, 0.0432, 0.0396), 0.6), k * 0.55); hgt = mix(hgt, t2.a, k);',
         '  c *= 0.82 + 0.30 * n1 * n2 + 0.10 * n2; c = mix(c, c * vec3(1.05, 1.0, 0.93), n2 * 0.5); if (cl == 0) c *= mix(1.30, 0.70, smoothstep(0.45, 1.0, cond));',   // new asphalt is black, old is grey
@@ -91,6 +113,10 @@
         '  if (cl == 0 && pave.r > 0.44) { vec2 su = q / 1.6, sx = qx / 1.6, sy = qy / 1.6; vec4 s = textureGrad(uSA, vec3(su, SCAN_setts), sx, sy); vec2 mg = floor(q / vec2(11.0, 6.5)), mo = q - mg * vec2(11.0, 6.5) - vec2(5.5, 3.25) - (vec2(h21(mg + 2.0), h21(mg + 6.0)) - 0.5) * vec2(5.0, 3.0), mh = vec2(0.5 + 2.2 * h21(mg + 11.0), 0.4 + 0.9 * h21(mg + 17.0)), md = mh - abs(mo + 0.05 * (vn(q * 3.0) - 0.5)); float mend = step(0.82, h21(mg + 23.0)) * smoothstep(-w, w + 0.01, min(md.x, md.y)), on = smoothstep(0.495, 0.515, pave.r) * (1.0 - mend);',   // Belgian block, mended with asphalt here and there
         '    vec3 g = s.rgb * vec3(0.150, 0.138, 0.122) / vec3(0.2626, 0.2547, 0.2329) * (0.72 + 0.36 * n2 + 0.24 * n1); g = mix(g, g * vec3(1.18, 0.98, 0.84), smoothstep(0.45, 0.75, vn(P.xz * 0.55 + 90.0)) * 0.6); g = mix(g, vec3(dot(g, vec3(0.3, 0.6, 0.1))) * vec3(0.72, 0.68, 0.60), smoothstep(1.02, 1.25, s.g / max(s.r, 0.004)) * 0.85); g *= mix(1.0, 0.45 + 0.75 * s.a, smoothstep(0.25, 0.03, w)); c = mix(c, g, on); hgt = mix(hgt, s.a, on); gRough = mix(gRough, 0.78, on);',
         '#ifdef RELIEF', '    vec3 sb = textureGrad(uSB, vec3(su, SCAN_setts), sx, sy).xyz; nn = mix(nn, (sb.xy * 2.0 - 1.0) * 1.5, on);', '#endif', '  }',
+        // the gutter: black silt against the kerb, dead leaves and scraps in it, and in the rain a stream along it
+        '  if (gd < 1.6) { float a = vn(P.xz * 0.9 + 70.0), b = vn(P.xz * 3.7 + 5.0), k = smoothstep(0.50 + 0.65 * a, 0.02, gd + (b - 0.5) * 0.22); c = mix(c, vec3(0.026, 0.024, 0.021) * (0.7 + 0.6 * b), k * 0.72); gRough = mix(gRough, 0.95, k); gGut = smoothstep(0.62 + 0.55 * a, 0.30, gd + (b - 0.5) * 0.3);',
+        '    if (w < 0.03) { vec2 g = floor(P.xz / 0.075), o = fract(P.xz / 0.075) - 0.5; float s = h21(g + 41.0), z = s * 77.0; o = vec2(o.x * cos(z) + o.y * sin(z), o.y * cos(z) - o.x * sin(z)); float lz = h21(g + 19.0), leaf = step(length((o - (vec2(lz, h21(g + 29.0)) - 0.5) * 0.4) * vec2(1.0, 1.4 + 1.4 * lz)), 0.12 + 0.24 * h21(g + 23.0)) * step(0.80 + 0.20 * smoothstep(0.05, 0.70, gd + 0.5 * (a - 0.5)), s) * smoothstep(0.03, 0.012, w); c = mix(c, s > 0.993 ? vec3(0.25, 0.24, 0.22) : mix(vec3(0.070, 0.050, 0.032), vec3(0.125, 0.105, 0.060), h21(g + 7.0)), leaf * 0.9); gGut *= 1.0 - leaf; }',
+        '  }',
         '}',
         'else if (A.w == 1.0 && up) {',                                // sidewalk: five-foot flags, a dark joint, every flag its own age
         '  vec2 f = floor(q / 1.524); float j = max(grid(q.x, 1.524, 0.014, w2.x), grid(q.y, 1.524, 0.014, w2.y)); float a = h21(f); c *= (0.84 + 0.22 * a * smoothstep(1.2, 0.3, w)) * (0.86 + 0.24 * n2) * (0.90 + 0.18 * n1); c *= 1.0 - 0.55 * j; ',
@@ -114,6 +140,17 @@
         '  float j = max(grid(qx, z.x, 0.010, w2.x), grid(q.y, z.y, 0.010, w2.y)); vec2 bn = abs(fract(q / 7.2) - 0.5) * 7.2; float band = mix(step(min(bn.x, bn.y), z.y * 0.5), 0.2, smoothstep(0.8, 2.5, w)) * step(0.35, h21(vec2(s, 3.0)));',
         '  c *= mix(0.84 + 0.30 * a, 1.0, far); if (s >= 0.5 && s < 0.75) c *= mix(mix(0.72, 1.10, mod(f.x + f.y, 2.0)), 0.91, far); c = mix(c, c * vec3(0.55, 0.54, 0.55), band); c *= (1.0 - 0.5 * j) * (0.84 + 0.22 * n2) * (0.90 + 0.18 * n1); gRough = mix(gRough, 0.5, 0.4 * a); }',
         'else if (A.w == 0.0 && up) c *= (0.82 + 0.24 * n2) * (0.88 + 0.22 * n1);',
+        // yards, lots and the decks of piers: concrete poured in big slabs, some of it asphalted over; tarred joints, cracks, oil, tyre marks, weeds
+        'if (up && (cl == 3 || cl == 9)) { float z = cl == 9 ? 6.1 : 4.57; vec2 sl = P.xz / z + 0.3, f = floor(sl), wx = vec2(length(vec2(dFdx(P.x), dFdy(P.x))), length(vec2(dFdx(P.z), dFdy(P.z)))) + 1e-4; float a = h21(f + 3.0), old = vn(P.xz * 0.06 + 20.0), far = smoothstep(1.0, 3.0, w);',
+        '  vec3 con = c * 0.80 * mix(0.74 + 0.42 * a, 0.95, far); con = mix(con, con * vec3(1.06, 1.0, 0.90), step(0.6, h21(f + 9.0)) * 0.7);',
+        '  float tar = smoothstep(0.485, 0.515, vn(P.xz * 0.043 + 8.0) + 0.05 * (h21(f + 12.0) - 0.5) + 0.02 * (vn(P.xz * 1.3) - 0.5) - (cl == 9 ? 0.16 : 0.02)); vec3 asp = vec3(0.074, 0.073, 0.071) * (0.72 + 0.35 * n2 + 0.30 * hgt);',
+        '  float jo = max(grid(P.x + 0.3 * z, z, 0.030, wx.x), grid(P.z + 0.3 * z, z, 0.030, wx.y)); con *= 1.0 - 0.72 * jo;',
+        '  if (w < 0.10) { float nr = smoothstep(0.10, 0.03, w), e = plates(P.xz * 0.55 + 0.30 * vec2(vn(P.xz * 1.7), vn(P.xz * 1.7 + 5.0)) + 0.045 * vec2(vn(P.xz * 9.0), vn(P.xz * 9.0 + 5.0))) / 0.55, cr = (1.0 - smoothstep(0.001, 0.005 + w * 0.8, e)) * smoothstep(0.25, 0.55, vn(P.xz * 1.1 + 9.0)) * step(0.62, h21(f + 21.0)); con *= 1.0 - 0.70 * cr * nr;',
+        '    float weed = max(cr, jo) * smoothstep(0.55, 0.75, vn(P.xz * 2.3 + 40.0)) * smoothstep(0.45, 0.7, old); con = mix(con, vec3(0.060, 0.072, 0.026), weed * 0.8 * nr); }',
+        '  c = mix(con, asp, tar); gRough = mix(gRough, 0.92, tar);',
+        '  { vec2 g = floor(P.xz / 5.3), o = (fract(P.xz / 5.3) - 0.5) * 5.3; float s = h21(g + 31.0); vec2 d = o - (vec2(h21(g + 35.0), h21(g + 38.0)) - 0.5) * 2.6; float l = length(d * vec2(1.0, 0.75)) + (vn(P.xz * 2.6) - 0.5) * 0.7; c *= 1.0 - 0.52 * step(0.45, s) * smoothstep(0.95 * s, 0.10, l) * smoothstep(1.2, 0.4, w); }',   // oil
+        '  { vec2 g = floor(P.xz / 19.0); float s = h21(g + 51.0), R1 = 6.0 + 9.0 * h21(g + 55.0); vec2 d = P.xz - (g + 0.5) * 19.0 - vec2(s - 0.5, h21(g + 58.0) - 0.5) * 9.0; float rr = length(d), arc = max(smoothstep(0.13, 0.05, abs(rr - R1 * 0.55)), smoothstep(0.13, 0.05, abs(rr - R1 * 0.55 - 1.55))) * smoothstep(0.1, 0.9, sin(atan(d.y, d.x) + s * 9.0)); c *= 1.0 - 0.45 * arc * step(0.35, s) * smoothstep(0.3, 0.05, w) * (0.5 + vn(P.xz * 5.0)) ; }',   // where somebody turned hard
+        '}',
         'if (cl == 2) { if (walk == 1 || walk == 2) { float b = h21(vec2(floor(q.x / 2.1), 5.0)); c = mix(vec3(0.225, 0.220, 0.212), vec3(0.265, 0.232, 0.210), b) * (0.80 + 0.35 * b) * (0.85 + 0.25 * n2) * (up ? 1.0 : 0.78) * (1.0 - 0.6 * grid(q.x, 2.1, 0.014, w2.x)); gRough = 0.68; } else { c *= up ? 0.96 + 0.08 * n2 : 0.80; c *= 1.0 - 0.4 * grid(q.x, 3.048, 0.012, w2.x); if (!up && walk == 3) c = mix(c, vec3(0.085, 0.075, 0.068), 0.75); } }',   // granite kerbs in the old quarters, steel-faced ones in Midtown
         'if (cl == 18) { c *= 0.75; c = mix(c, vec3(0.045, 0.055, 0.035), smoothstep(-1.2, -2.0, P.y + n2 * 0.5)); }',
         'if (up) gN = normalize(vec3(nn.x * vG.y - nn.y * -vG.z, 1.0, nn.x * vG.z + nn.y * -vG.y)); else gN = normalize(gN + vec3(-gN.z, 0.0, gN.x) * nn.x + vec3(0.0, nn.y, 0.0));',
