@@ -12,12 +12,12 @@ HILL+=[(-350,430,7),(-350,500,18),(-350,560,25),(-350,620,28),(-350,720,30),(-35
   (240,540,12.6),(240,440,6),(240,390,2),(350,520,10.5),(350,440,5),(350,390,2)]
 for s in (-1,1): HILL+=[(s*62,395,0.9),(s*62,407,2.6),(s*62,450,5.4),(s*62,500,8.6),(s*62,550,12.2),(s*62,578,13.5),(s*66,600,16.5),(s*100,400,1.9),(s*100,450,5.6),(s*100,500,9.4),(s*100,550,13.2),(s*100,600,17.6),(s*100,626,19),(s*150,400,2.2),(s*150,450,5.8),(s*150,500,9.8),(s*150,550,13.6),(s*150,598,17.8),(s*180,400,2),(s*180,450,5.8),(s*180,500,10),(s*182,548,13.8)]
 PATH=lambda y:1.2+(y-400)*0.064      # the walks down either side of the long pool
-def _bowl(x,y,z):      # lawns, down to the long pool
-    import numpy as np; p=PATH(y); i=np.where(p>2.7,2.7+0.22*(p-2.7),p); a=np.abs(x); return np.where(a<13.4,1.9,np.where(a<32,i+(p-i)*np.clip((a-14)/18,0,1)**0.9,p))
+def _bowl(x,y,z):      # lawns, down to the long pool; towards its upper end they keep low until close to the walk
+    import numpy as np; p=PATH(y); i=np.minimum(np.where(p>2.7,2.7+0.22*(p-2.7),p),2.85); a=np.abs(x); st=14+12*np.clip((y-440)/64,0,1); return np.where(a<13.4,1.9,np.where(a<32,i+(p-i)*np.clip((a-st)/(32-st),0,1)**0.9,p))
 _r=lambda a,b,c,d:[(a,c),(b,c),(b,d),(a,d)]; _two=lambda a,b,c,d,h:[(_r(a,b,c,d),h),(_r(-b,-a,c,d),h)]
-LAY=[(_r(-46,46,401.5,546),_bowl),(_r(-46,46,392,401.5),0.9),(_r(-31,31,504,513.4),1.9),(_r(-30.4,30.4,513.4,538.6),8.4),(_r(-46,46,543.4,572.6),11.0),(_r(-22,22,572.6,586),12.0),(_r(-12,12,538.6,543.4),lambda x,y,z:8.4+(y-538.6)*0.54),
-  *_two(46,54.6,405,572.6,lambda x,y,z:3.5+(y-407)*0.0528),*_two(42,56,572.6,587,15.5),*_two(22,42,572.6,586,lambda x,y,z:12+(abs(x)-22)/20*3.5),
-  *_two(42.6,56,587,600.5,lambda x,y,z:15.1+(y-587)/13.5*6.8),(_r(-56,56,600.5,617.4),22.3),(_r(-43,43,588,601),22.3),*_two(27.5,70,617.4,634,22.3),(_r(-27.5,27.5,617.4,630.5),23.4),(_r(-27.5,27.5,630.5,690),24.5)]
+# the terraces themselves are slabs (trocadero.js); the ground is kept a little under them, and well back from their edges
+LAY=[(_r(-46,46,401.5,546),_bowl),(_r(-46,46,392,401.5),0.9),(_r(-31,31,503.6,516),1.9),(_r(-30.4,30.4,515,545),8.1),(_r(-17.6,17.6,503.6,522),1.9),(_r(-13.4,13.4,503.6,526.2),1.9),(_r(-46,46,545.5,571.5),10.8),(_r(-43,43,571.5,588.5),10.8),
+  *_two(46,54.6,405,571.5,lambda x,y,z:3.5+(y-407)*0.0528),*_two(43.5,56,571.4,576.5,12.0),*_two(43.5,56,576.5,601,15.2),(_r(-54.5,54.5,601.5,617.4),22.0),(_r(-41,41,589.5,602),22.0),*_two(27.5,70,617.4,634,22.3),(_r(-27.5,27.5,619.5,630.5),23.1),(_r(-27.5,27.5,632,690),24.4)]
 MOUNDS=[(-84,44,20,2.6),(84,46,20,2.4),(-92,-52,14,1.3),(104,-32,16,1.9),(-120,40,14,1.4),(122,8,12,1.3)]      # the little hills round the ponds beside the tower
 # which way the map's names for trees go: 0 maple and plane, 1 elm and lime, 2 oak and chestnut, 3 small, 4 needles
 GENUS={**dict.fromkeys(('Platanus','Acer','Liquidambar','Liriodendron','Paulownia','Catalpa'),0),**dict.fromkeys(('Aesculus','Quercus','Juglans','Pterocarya','Fagus','Castanea','Ailanthus'),2),**dict.fromkeys(('Prunus','Malus','Crataegus','Cercis','Magnolia','Morus','Pyrus','Lagerstroemia','Koelreuteria','Ficus','Diospyros','Ilex','Laburnum','Parrotia','Olea'),3),**dict.fromkeys(('Taxus','Pinus','Cedrus','Sequoia','Sequoiadendron','Abies','Picea','Cupressus','Chamaecyparis','Taxodium','Metasequoia','Calocedrus','Thuja','X','Araucaria','Ginkgo'),4)}
@@ -25,7 +25,7 @@ GENUS={**dict.fromkeys(('Platanus','Acer','Liquidambar','Liriodendron','Paulowni
 TABLE={'Tour Eiffel':dict(s='granite',hand='tower',h=3,open=True),'Palais de Chaillot':dict(s='chaillot',roof='flat',h=24,hand='chaillot'),'Hôtel Mercure':dict(s='limemodern',roof='flat',h=44),'Pullman':dict(s='limemodern',roof='flat',h=30),'Centre émetteur TDF de la Tour Eiffel':dict(drop=True),
   'Le Carrousel de la Tour Eiffel':dict(s='kiosk',hand='carousel',h=3),'La Bonbonnière de Marie':dict(s='kiosk',hand='kiosk',h=3),'Kiosque à musique':dict(s='kiosk',hand='bandstand',h=3,open=True),'Marionnettes du Champ-de-Mars':dict(s='kiosk',roof='pitch',h=3.4),'Bateaux parisiens':dict(drop=True),'Champ de Mars Tour Eiffel':dict(s='classic',h=5),'Aquarium de Paris':dict(drop=True),
   'Cavalerie':dict(s='classic',h=10.5,mans=(1.5,4.4)),'Artillerie':dict(s='classic',h=10.5,mans=(1.5,4.4)),'Manège du Commandant Louis Bossut':dict(s='classic',h=8,mans=(3,3.5)),"Palais d'Iéna":dict(s='limemodern',roof='flat',h=17),'Consulat du Bangladesh':{}}
-AT=[((-90,-1000),dict(s='classic',hand='ecole',h=10)),((0,460),dict(drop=True)),((0,-348),dict(drop=True)),((-65,-745),dict(drop=True))]
+AT=[((-90,-1000),dict(s='classic',hand='ecole',h=11,mans=(1.3,4.4))),((16.1,458.8),dict(drop=True)),((18.6,542.2),dict(drop=True)),((0,-348),dict(drop=True)),((-65,-745),dict(drop=True))]
 def _in(q,b): return b[0]<q[0]<b[1] and b[2]<q[1]<b[3]
 PARKS=[(-122,122,-880,-72),(-128,128,-70,105),(-75,75,330,585),(-190,190,350,560),(-200,200,170,345)]
 def default(b): return dict(notower=True,nobed=True,**look(b))      # no laser survey, so nothing to find towers in

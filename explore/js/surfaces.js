@@ -55,7 +55,7 @@
 
 
   // metres covered by one repeat of each surface
-  S.SIZES = { rivet: 1.6, zinc: 2.4, gravelled: 2.6, leaves: 3.1, glass: 0.9, pane: 1.2, lime: 2.4, trim: 1.6, sand: 2.5, schist: 2.2, slate: 2.4, tile: 2.4, lead: 1.5, wood: 1.2, paint: 1.0, iron: 1.0, bronze: 1.0, gold: 1.0, lawn: 5.0, pathC: 3.0, pathB: 2.6, bark: 1.5, brick: 1.6, brown: 2.4, concrete: 3.6, marble: 2.4, stucco: 2.6, clap: 1.6, shingle: 2.4, gravel: 2.0, granite: 3.0, panel: 3.0, asphalt: 4.0, mulch: 2.4, turf: 4.0, pave: 1.8,
+  S.SIZES = { rivet: 1.6, zinc: 2.4, gravelled: 2.6, setts: 2.4, leaves: 3.1, glass: 0.9, pane: 1.2, lime: 2.4, trim: 1.6, sand: 2.5, schist: 2.2, slate: 2.4, tile: 2.4, lead: 1.5, wood: 1.2, paint: 1.0, iron: 1.0, bronze: 1.0, gold: 1.0, lawn: 5.0, pathC: 3.0, pathB: 2.6, bark: 1.5, brick: 1.6, brown: 2.4, concrete: 3.6, marble: 2.4, stucco: 2.6, clap: 1.6, shingle: 2.4, gravel: 2.0, granite: 3.0, panel: 3.0, asphalt: 4.0, mulch: 2.4, turf: 4.0, pave: 1.8,
     yule: 6.4, smooth: 3.2, black: 1.6, names: 1.016, lattice: 3.0, rubble: 3.0, pale: 3.0, steel: 1.2, patina: 8.0, ashlar: 4.8 };
 
   // one entry per surface
@@ -277,8 +277,13 @@
     ],
     zinc: [   // sheets of zinc with standing seams, gone dull and pale in the weather
       'Surf surf(vec2 uv){ Surf s; float x = fract(uv.x * 4.0), d = abs(x - 0.5) * SIZE * 0.25, k = h21(vec2(mod(floor(uv.x * 4.0 + 0.5), 4.0), 3.0)), ly = fract(uv.y + k), lp = min(ly, 1.0 - ly) * SIZE, n = fbm(uv * 5.0, vec2(5.0)), n2 = fbm(uv * 26.0, vec2(26.0)), st = fbm(uv * vec2(26.0, 2.0) + k * 5.0, vec2(26.0, 2.0)); float seam = 1.0 - smoothstep(0.012, 0.016, d), lap = smoothstep(0.0, 0.008, lp);',
-      '  s.h = seam * 0.032 + n * 0.004 + step(0.5, ly) * 0.002 * lap; vec3 c = lin(vec3(0.60, 0.635, 0.665)) * (0.80 + 0.36 * n) * (0.92 + 0.16 * n2) * (0.93 + 0.14 * k); c = mix(c, lin(vec3(0.76, 0.785, 0.80)), smoothstep(0.52, 0.8, st) * 0.38); c = mix(c, c * vec3(0.78, 0.74, 0.68), smoothstep(0.60, 0.82, n2 * 0.5 + n * 0.5) * 0.5); c *= mix(0.62, 1.0, lap);',
-      '  s.col = c; s.rough = 0.46 + 0.26 * n2; s.metal = 0.28; s.ao = mix(1.0, 0.62, smoothstep(0.030, 0.017, d) * (1.0 - seam)); return s; }'
+      '  s.h = seam * 0.032 + n * 0.004 + step(0.5, ly) * 0.002 * lap; vec3 c = lin(vec3(0.465, 0.495, 0.53)) * (0.78 + 0.38 * n) * (0.92 + 0.16 * n2) * (0.93 + 0.14 * k); c = mix(c, lin(vec3(0.62, 0.645, 0.665)), smoothstep(0.52, 0.8, st) * 0.36); c = mix(c, c * vec3(0.78, 0.74, 0.68), smoothstep(0.60, 0.82, n2 * 0.5 + n * 0.5) * 0.5); c *= mix(0.62, 1.0, lap);',
+      '  s.col = c; s.rough = 0.60 + 0.24 * n2; s.metal = 0.10; s.ao = mix(1.0, 0.62, smoothstep(0.030, 0.017, d) * (1.0 - seam)); return s; }'
+    ],
+    setts: [   // small granite blocks in rows, worn round at the edges, sand in the joints
+      'Surf surf(vec2 uv){ Surf s; vec2 ed, sz; vec2 wv = uv + (vec2(fbm(uv * 3.0, vec2(3.0)), fbm(uv * 3.0 + 7.0, vec2(3.0))) - 0.5) * 0.012; vec3 b = blocks(wv, 14.0, 18.0, 0.5, 0.0, ed, sz); vec2 q = min(b.xy, 1.0 - b.xy); float jd = min(ed.x, ed.y) * SIZE + (vn(uv * 90.0, vec2(90.0)) - 0.5) * 0.008, m = smoothstep(0.003, 0.012, jd), k = h21(vec2(b.z * 91.0, 7.0)), gr = vn(uv * 420.0, vec2(420.0)), n = fbm(uv * 5.0, vec2(5.0)), face = fbm(uv * 60.0 + b.z * 9.0, vec2(60.0));',
+      '  float dome = smoothstep(0.0, 0.05, jd); s.h = dome * 0.014 + (b.z - 0.5) * 0.006 + face * 0.003; vec3 c = mix(lin(vec3(0.43, 0.42, 0.41)), lin(vec3(0.555, 0.54, 0.52)), b.z); c = mix(c, lin(vec3(0.54, 0.475, 0.43)), step(0.86, k) * 0.45); c = mix(c, lin(vec3(0.39, 0.40, 0.415)), step(k, 0.2) * 0.5); c *= (0.8 + 0.34 * n) * (0.86 + 0.2 * gr) * (0.86 + 0.24 * face);',
+      '  s.col = mix(lin(vec3(0.34, 0.31, 0.265)) * (0.7 + 0.5 * gr), c, m); s.rough = 0.78 + 0.1 * face; s.metal = 0.0; s.ao = mix(0.42, 1.0, smoothstep(0.0, 0.03, jd)); return s; }'
     ],
     gravelled: [   // fine pale gravel rolled into sand, the way Paris lays its park walks
       'Surf surf(vec2 uv){ Surf s; vec2 g = uv * 130.0, id = mod(floor(g), 130.0); float k = h21(id), peb = smoothstep(0.42, 0.2, length(fract(g) - 0.5 - (vec2(h21(id + 9.0), h21(id + 21.0)) - 0.5) * 0.3)) * step(0.5, h21(id + 4.0)), n = fbm(uv * 4.0, vec2(4.0)), n2 = fbm(uv * 60.0, vec2(60.0)), sp = vn(uv * 400.0, vec2(400.0)); s.h = peb * 0.005 * (0.5 + k) + sp * 0.0016 + n * 0.004;',
@@ -913,6 +918,6 @@
       uTab: { value: tt },
       uWCol: { value: w[0].texture }, uWNrm: { value: w[1].texture }, uTrimL: { value: S.layer.trim }
     };
-    S.gu = { uMapA: { value: null }, uMapB: { value: null }, uMapL: { value: null }, uGL: { value: ['lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', S.walk || 'pave', 'gravel'].map(n => S.layer[n] || 0) }, uGrassT: { value: new V3(1, 1, 1) }, uPaveT: { value: new THREE.Vector3(1, 1, 1) }, uLeafy: { value: 1 }, uLeafL: { value: S.layer.leaves || 0 } }; Object.assign(S.gu, S.farland);
+    S.gu = { uMapA: { value: null }, uMapB: { value: null }, uMapL: { value: null }, uGL: { value: ['lawn', S.flags || 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', S.walk || 'pave', 'gravel'].map(n => S.layer[n] || 0) }, uGrassT: { value: new V3(1, 1, 1) }, uPaveT: { value: new THREE.Vector3(1, 1, 1) }, uLeafy: { value: 1 }, uLeafL: { value: S.layer.leaves || 0 } }; Object.assign(S.gu, S.farland);
   };
 })(typeof self !== 'undefined' ? self : this);
