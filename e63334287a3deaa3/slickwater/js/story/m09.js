@@ -38,8 +38,8 @@
         check: function (mm) { if (!mm.set) return false; K.lock(false); flags(mm); return true; } },
 
       { id: 'smash', plan: 'loud', text: 'Garbage collection', sub: 'Through the front. Speed helps.', at: function () { return sp('window', 0, 4); }, checkpoint: true,
-        enter: function (mm) { out(mm); if (RP.Clock) RP.Clock.set(HOUR.loud); var v = K.car(mm, 'truck', 'rubbishTruck', K.curb('bryantPark'), RIDE.loud[2]); K.put(v, K.curb('bryantPark')); K.be('jonah'); K.sit(v); T.as.mara = v; },
-        check: function (mm, dt) { var s = K.curb(sp('window', 0, 4)); if (K.speed() > 3) K.fill(mm, dt, 9, mm.said.smash1 ? 'smash2' : 'smash1'); if (K.to(s) > 11) return false; K.say(mm, 'loudin'); RP.emit('broke', { kind: 'shopfront', pos: sp('window', 0, 4), by: mm.cars.truck }); K.halt(mm.cars.truck); return true; },
+        enter: function (mm) { out(mm); K.patrol(false); if (RP.Clock) RP.Clock.set(HOUR.loud); var v = K.car(mm, 'truck', 'rubbishTruck', K.curb('bryantPark'), RIDE.loud[2]); K.put(v, K.curb('bryantPark')); K.be('jonah'); K.sit(v); T.as.mara = v; },
+        check: function (mm, dt) { var s = K.curb(sp('window', 0, 4)); if (K.speed() > 3) K.fill(mm, dt, 9, mm.said.smash1 ? 'smash2' : 'smash1'); if (K.to(s) > 11) return false; K.say(mm, 'loudin'); K.patrol(true); RP.emit('broke', { kind: 'shopfront', pos: sp('window', 0, 4), by: mm.cars.truck }); K.halt(mm.cars.truck); return true; },
         fail: function (mm) { return mm.cars.truck.dead ? 'Collection day is cancelled' : null; } },
       { id: 'count', plan: 'clever', text: 'Let Dov inspect', at: null, checkpoint: true,
         enter: function (mm) { out(mm); mm.extra = 0; K.fade(function () { if (RP.Clock) RP.Clock.set(HOUR.clever); K.be('jonah', sp('counter', 6, 5)); K.lock(true); K.person(mm, 'mara', sp('counter2', 5, 6)); K.person(mm, 'dov', sp('counter3', 7, 5.4)); K.face(K.person(mm, 'pike', sp('pike', 8, 6))); K.say(mm, 'cleverin', { do: DO, then: function () { mm.done = true; } }); }); },

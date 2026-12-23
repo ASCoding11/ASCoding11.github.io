@@ -19,7 +19,7 @@ global.fetch = f => { const p = path.join(dir, f.split('?')[0]); return Promise.
 const load = f => (0, eval)(fs.readFileSync(path.join(dir, 'js', f + '.js'), 'utf8') + '\n//# sourceURL=' + f + '.js'); ['core', 'sys', 'places', 'city/roads'].forEach(load);
 if (process.env.GARAGE) { const g = process.env.GARAGE.split(',').map(Number); RP.PLACES.garage = { x: g[0], z: g[1], door: [g[2], g[3], g[4]], name: 'Garage' }; }   // GARAGE=x,z,doorx,doorz,yaw: what if it moves there
 const vec = (x, y, z) => ({ x, y, z, set(a, b, c) { this.x = a; this.y = b; this.z = c; return this; } }), G = RP.G; let said = [];
-RP.R = { scene: { add() {}, remove() {} } }; RP.In = { move: { x: 0, y: 0 }, keys: {}, down(a) { return !!this.keys[a]; }, pressed() { return false; } }; RP.HUD = { line: true, choice: true, meter() {} }; RP.Player = { give(p, id) { p.gun = id; } };
+RP.R = { scene: { add() {}, remove() {} } }; RP.In = { move: { x: 0, y: 0 }, keys: {}, down(a) { return !!this.keys[a]; }, pressed() { return false; } }; RP.HUD = { count() {}, line: true, choice: true, meter() {} }; RP.Player = { give(p, id) { p.gun = id; } };
 RP.Vehicles = {
   TYPES: { city: {} }, list: [], spawn(type, x, z, yaw, color, y) { const v = { type, pos: vec(x, y || 0, z), vel: vec(0, 0, 0), yaw, v: 0, hp: 100, color, dead: false, driver: null }; this.list.push(v); return v; }, remove(v) { this.list.splice(this.list.indexOf(v), 1); if (G.player.car === v) this.exit(G.player); },
   enter(p, v) { p.car = v; v.driver = p; return true; }, exit(p) { if (p.car) { p.car.driver = null; p.car = null; } }, paint(v, c) { v.color = c; }
