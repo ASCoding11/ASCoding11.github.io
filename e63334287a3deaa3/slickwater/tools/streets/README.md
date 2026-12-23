@@ -41,3 +41,4 @@ After `paint.py` comes `python3 -B tools/city/lanes.py <ground cache> write` (ne
 - `walks.py`: three pieces where the bike lane was moved behind its islands, with beige walking space (kind 35) and flexible posts beside it. Run it after `lanes.py`; it only changes those three. If paint.json is made anew it must run again.
 - `widths.py`: streets of two ways whose lanes lay on top of each other in the middle (West 106th, East 106th, South Street by the bridge, East 59th). Finds them on the tiles' ground, gives each direction its half. Run after `lanes.py`, before `walks.py`.
 - `records.py`: kiosks, bus shelters and newsstands from the City's lists, into `assets/streets/records.json` (js/city/records.js).
+- `buses.py`: bus lanes that are red in life and Herald Square's broad crossing, from aerial photos. Run last; a second run changes nothing.
