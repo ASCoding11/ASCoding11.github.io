@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.178', title: 'Intro film: a real tiger, a narrator you can hear, and music', kind: 'feature',
+     tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
+      'The tiger in the intro film is now a realistic one with fur, running past Nassau Hall, through the arch and into the logo.',
+      'The film has a soundtrack: a narrator, an orchestra, wings and paws.',
+      'It plays with sound on iPhone, even with the silent switch on. Press Replay intro on the home page, or Turn sound on in the film.',
+      'It is a video now, so it plays on Chromebooks and older phones that could not draw it before.',
+      'The new cut plays once for everyone.']},
     {date: '2026-12-23', version: '2.177.3', title: 'Boostball\'s menu is ready to click sooner', kind: 'fix',
      tags: ['Boostball'], items: [
       'The menu no longer freezes for up to a second while the arena gets ready behind it.']},
