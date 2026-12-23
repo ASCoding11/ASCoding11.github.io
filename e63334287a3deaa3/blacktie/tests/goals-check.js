@@ -30,7 +30,7 @@ const HELP = () => {
     sees: g => { const P = G.player.pos; return g.alive && RP.W.los(P.x, P.y + 1.4, P.z, g.pos.x, g.pos.y + 1.6, g.pos.z) && g.pos.distanceTo(P) < 28; },
     wreck(v) { for (let i = 0; i < 99 && !v.dead; i++) v.box.onHit(null, null, { dmg: 60 }); },
     down: (g, info) => g.takeDamage(9999, Object.assign({ from: G.player, dir: new THREE.Vector3(0, 0, 1), point: g.pos.clone() }, info)),
-    results() { t.step(80); return { title: document.getElementById('resTitle').textContent, goals: [...document.querySelectorAll('#resGoals .goal')].map(e => (e.classList.contains('on') ? '+' : '-') + (e.querySelector('b') ? 'new' : '')).join() }; }
+    results() { t.step(80); return { title: document.getElementById('resTitle').textContent, goals: [...document.querySelectorAll('#resGoals .goal')].map(e => (e.classList.contains('on') ? '+' : e.classList.contains('off') ? 'x' : '-') + (e.querySelector('b') ? e.querySelector('b').textContent.toLowerCase() : '')).join() }; }
   };
   RP.on('toast', s => { if (/^Goal/.test(s)) Q.lines.push(s); });
 };
@@ -75,7 +75,7 @@ run({
       // for the reload: a man down, then the checkpoint
       fresh(); RP.writeSave(); Q.down(V.guards[0], {}); garden(); return o;
     });
-    console.log('villa', JSON.stringify(r)); ok(r.over && r.hands && r.res.goals === '-,+new,-', 'nobody touched: earned at the finish and marked new', r.res); ok(r.lost === 1 && !r.mended && r.res2.goals === '-,-,-', 'a guard down breaks it, said once, and a checkpoint retry does not mend it', r); ok(r.redo, 'broken after the checkpoint: the retry plays that part again');
+    console.log('villa', JSON.stringify(r)); ok(r.over && r.hands && r.res.goals === 'xlost,+new,-', 'nobody touched: earned at the finish and marked new', r.res); ok(r.lost === 1 && !r.mended && r.res2.goals === 'xlost,xlost,-', 'a guard down breaks it, said once, and a checkpoint retry does not mend it', r); ok(r.redo, 'broken after the checkpoint: the retry plays that part again');
     ok(r.up > 0 && r.quiet[0] === 0 && !r.notYet && r.lose, 'alarm raised by a shot, lost by hiding, earned on leaving', r); ok(!r.ringing && !r.never && r.calm === 0 && !r.cheat && r.fair, 'not while it rings, not if it never rang, not by a retry in the quiet', r);
     await again(p); const q = await p.evaluate(H => { const t = window.__RP__; document.getElementById('btnGoOn').click(); t.step(2); const o = [RP.G.mission.step]; RP.G.guards.forEach(g => { g.alive = false; }); RP.G.mission.hasLedger = true; RP.G.player.pos.set(-177, 24.2, 21); t.step(3); RP.G.player.pos.set(-178, 3.2, 84); t.step(3); o.push(RP.G.over, RP.Goals.has('villa', 'hands')); return o; });
     ok(q[0] === 1 && q[1] && !q[2], 'nor does a reload', q);
@@ -115,7 +115,7 @@ run({
       // not while the crew is still in it
       fresh(); Q.at(a[0], a[2], a[1]); const w = RP.Vehicles.chaser(45); w.pos.copy(V.player.pos).add(new THREE.Vector3(1.6, 0, 0)); o.crewed = RP.Vehicles.near(V.player) === w; return o;
     });
-    console.log('chase', JSON.stringify(r)); ok(r.over && r.hush && r.res.goals === '+new,-,-', 'to sea without a shot', r.res); ok(r.lost === 1 && !r.broken, 'one shot breaks it', r); ok(r.heli && r.shotDown > 20, 'the helicopter comes, and falls to the SMG', r);
+    console.log('chase', JSON.stringify(r)); ok(r.over && r.hush && r.res.goals === '+new,-,xlost', 'to sea without a shot', r.res); ok(r.lost === 1 && !r.broken, 'one shot breaks it', r); ok(r.heli && r.shotDown > 20, 'the helicopter comes, and falls to the SMG', r);
     ok(r.out && r.in && r.hp > 0 && r.drives[0] > 8 && r.drives[1] > 8, 'a saloon can be taken from its crew, and drives', r); ok(!r.early && r.saloon && !r.spider && !r.crewed, 'into the town in it; a Spider does not count, nor can a full one be taken', r);
   },
   async free(b) {
