@@ -54,8 +54,8 @@ for tx, tz in sorted(tuple(map(int, os.path.basename(f)[:-4].split('_'))) for f 
                 g2 = g2 & ~15 | q.get('trim', g2) & 3 | (q.get('dark', g2 >> 2) & 3) << 2
             if not any_ and new.query(c)[0] > .15 and (sure > .85 or sure > .5 and abs(A[i]['hm'] - t['bH'][b][0] / 64.) < 12) and A[i]['id'] in L:
                 l = L[A[i]['id']]
-                if tint - 8 == L0[A[i]['id']]['mat'] and l['mat'] != tint - 8:        # (the building of this record, and something new)
-                    t2 = l['mat'] + 8; f2 = l['form'] if form in (1, 5, 22) else form; g2 = g2 & ~15 | l['trim'] & 3 | (l['dark'] & 3) << 2
+                if tint - 8 == L0[A[i]['id']]['mat'] and (l['mat'] != tint - 8 or form == 14 and l['form'] != 14):        # (the building of this record, and something new)
+                    t2 = l['mat'] + 8; f2 = l['form'] if form in (1, 5, 14, 22) else form; g2 = g2 & ~15 | l['trim'] & 3 | (l['dark'] & 3) << 2
         if (t2, f2, g2) != was:
             if V: print('%.0f,%.0f' % tuple(c), 'h %.0f' % (t['bH'][b][0] / 64.), 'form', FORMS[form], FORMS[f2], 'mat', MATS[tint - 8] if tint > 7 else tint, MATS[t2 - 8], 'flags', fl, g2)
             e1 += struct.pack('<HBBB', b, t2, f2, g2); n += 1
