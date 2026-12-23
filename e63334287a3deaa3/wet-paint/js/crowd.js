@@ -379,6 +379,8 @@
       var f = p.fig, k = kindOf(p); if (!f) return; ['tube', 'pad', 'easel'].forEach(function (n) { WP.gear.put(f, n, false); }); scene.remove(f.root); if (p.faded) { f.mesh.material = p.solid; p.faded = false; } f.root.visible = true;
       (spare[k] = spare[k] || []).push({ fig: f, solid: p.solid, soft: p.soft, isFar: p.isFar }); p.fig = null; p.shown = false;
     }
+    // disguise(p, id): one visitor, from now on, looks like another of them. For when nobody is looking
+    function disguise(p, id) { if (p.id === id) return; shelve(p); p.id = id; wanted(p); }
     // dress(outfit): every guard in another outfit (guardwear.js), without starting again
     function dress(wear) {
       o.wear = wear; people.forEach(function (p) {
@@ -447,6 +449,6 @@
     }
     function drop(p) { var i = people.indexOf(p); if (i < 0) return; shelve(p); people.splice(i, 1); }
     var c = { wild: 0 }; begin(o.time || 0);
-    var all = { people: people, looks: types, step: step, draw: draw, ready: ready, dress: dress, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; }, panic: panic, gone: gone, open: open, add: add, drop: drop, seize: seize, rush: rush, there: function (p, t) { var q = there(p, t); return { x: q.x, z: q.z, a: q.a, walk: q.walk, sit: q.sit }; } }; for (var k in all) c[k] = all[k]; return c;
+    var all = { people: people, looks: types, step: step, draw: draw, ready: ready, dress: dress, disguise: disguise, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; }, panic: panic, gone: gone, open: open, add: add, drop: drop, seize: seize, rush: rush, there: function (p, t) { var q = there(p, t); return { x: q.x, z: q.z, a: q.a, walk: q.walk, sit: q.sit }; } }; for (var k in all) c[k] = all[k]; return c;
   };
 })();

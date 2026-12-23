@@ -53,7 +53,7 @@
     thief: [{ name: 'Quiet morning', what: 'One guard is off sick.', short: 1 }, { name: 'Busy afternoon', what: 'Every guard is on duty.' },
       { name: 'Early closing', what: 'The paintings are far apart, and the museum shuts after 7 minutes.', far: true, shuts: 420 }, { name: 'Sharp eyes', what: 'Guards see further, and the museum shuts after 6 minutes.', far: true, shuts: 360, sight: 10 }],
     guard: [{ name: 'Quiet morning', what: 'The radio tells you where to look.', tip: 35, slips: 0.35 }, { name: 'Busy afternoon', what: 'Fewer radio calls, and quicker thieves.', tip: 75, quick: 0.8 },
-      { name: 'Radio silence', what: 'No radio, and visitors forget sooner.', tip: 1e9, quick: 0.7, recall: 35 }, { name: 'Old hands', what: 'No radio, the quickest thieves, and visitors who soon forget.', tip: 1e9, quick: 0.5, recall: 20 }]
+      { name: 'Radio silence', what: 'No radio, and visitors forget sooner.', tip: 1e9, quick: 0.7, recall: 35 }, { name: 'Old hands', what: 'No radio, the quickest thieves, and a new disguise after every picture.', tip: 1e9, quick: 0.5, recall: 35, disguise: true }]
   };
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -99,7 +99,7 @@
     'Level': 'Nivel', 'Level {n}': 'Nivel {n}', 'locked': 'bloqueado', 'best {t}': 'mejor {t}', 'not won yet': 'sin ganar', 'Level {n} is open.': 'Se abrió el nivel {n}.', 'Next level': 'Siguiente nivel', 'Shuts': 'Cierra',
     'Quiet morning': 'Mañana tranquila', 'One guard is off sick.': 'Un guardia está enfermo.', 'Busy afternoon': 'Tarde movida', 'Every guard is on duty.': 'Están todos los guardias.',
     'Early closing': 'Cierre temprano', 'The paintings are far apart, and the museum shuts after 7 minutes.': 'Los cuadros están lejos entre sí y el museo cierra a los 7 minutos.', 'Sharp eyes': 'Vista de lince', 'Guards see further, and the museum shuts after 6 minutes.': 'Los guardias ven más lejos y el museo cierra a los 6 minutos.',
-    'The radio tells you where to look.': 'La radio te dice dónde buscar.', 'Fewer radio calls, and quicker thieves.': 'Menos avisos de radio y ladrones más rápidos.', 'Radio silence': 'Radio en silencio', 'No radio, and visitors forget sooner.': 'Sin radio, y los visitantes olvidan antes.', 'Old hands': 'Manos expertas', 'No radio, the quickest thieves, and visitors who soon forget.': 'Sin radio, con los ladrones más rápidos y visitantes que olvidan pronto.',
+    'The radio tells you where to look.': 'La radio te dice dónde buscar.', 'Fewer radio calls, and quicker thieves.': 'Menos avisos de radio y ladrones más rápidos.', 'Radio silence': 'Radio en silencio', 'No radio, and visitors forget sooner.': 'Sin radio, y los visitantes olvidan antes.', 'Old hands': 'Manos expertas', 'No radio, the quickest thieves, and a new disguise after every picture.': 'Sin radio, con los ladrones más rápidos y un disfraz nuevo después de cada cuadro.', 'A picture has left the building. The thief is changing into a new disguise.': 'Un cuadro salió del edificio. El ladrón se está cambiando de disfraz.',
     'Closing time': 'Hora de cerrar', 'The museum shut with you still inside. You had {n} of the three.': 'El museo cerró contigo adentro. Tenías {n} de las tres.', 'The museum shuts in one minute.': 'El museo cierra en un minuto.',
     'A guard saw your hands on a picture.': 'Un guardia te vio tocando un cuadro.', 'A guard saw you painting.': 'Un guardia te vio pintando.', 'A guard saw you in the staff rooms.': 'Un guardia te vio en las salas del personal.', 'A guard saw you running.': 'Un guardia te vio corriendo.', 'A guard saw you drawing.': 'Un guardia te vio dibujando.', 'Somebody noticed a fake, and then a guard knew your face.': 'Alguien descubrió una copia y después un guardia reconoció tu cara.', 'A guard knew your face from before.': 'Un guardia ya conocía tu cara.',
     'Somebody saw something. Walk up to them.': 'Alguien vio algo. Acércate.', 'Look for': 'Busca', 'Blue tee': 'Camiseta azul', 'Red hoodie': 'Sudadera roja', 'White tee': 'Camiseta blanca',
@@ -204,7 +204,7 @@
       clear(); job.wanted = job.wanted.map(function (w) { var n = work(w.p); n.copy = w.copy && !w.copy.like ? w.copy : null; return n; }); job.state = 'on'; shut(); world.ready(job.wanted.map(function (w) { return w.p.room; })); stored('wetpaint:side', side); o.become(side);
       guards.forEach(function (g, i) { crowd.gone(g.p, side === 'guard' ? i > 1 : i >= guards.length - (rules.short || 0)); });                    // on the guards' side you take somebody's place
       if (side === 'thief') { job.wanted.forEach(function (w) { halos.push(w.halo = halo(w.p)); }); o.put(22.5, 35.1, PI); }
-      else { o.put(22.5, 31.2, PI); rogues = WP.rogues({ level: rules, job: job, crowd: crowd, world: world, floor: floor, pos: pos, o: o, go: go, walk: walk, face: face, line: line, sees: sees, watched: watched, within: within, OUT: OUT, hang: hang, putBack: putBack, copyOf: copyOf, guards: guards, shut: twist ? twist.shut : '', slow: twist ? twist.hang : 1, radio: tellAll, tip: tip, clue: witness, gone: stolen, hud: hud }); }
+      else { o.put(22.5, 31.2, PI); rogues = WP.rogues({ level: rules, job: job, crowd: crowd, world: world, floor: floor, pos: pos, o: o, go: go, walk: walk, face: face, line: line, sees: sees, watched: watched, within: within, OUT: OUT, hang: hang, putBack: putBack, copyOf: copyOf, guards: guards, shut: twist ? twist.shut : '', slow: twist ? twist.hang : 1, radio: tellAll, tip: tip, clue: witness, forget: forget, gone: stolen, hud: hud }); }
       WP.twist.count(); WP.sound.play('swap'); hud(); if (!tell() && side === 'guard') toast('Look for a sketchbook, an easel or hands on a picture.'); o.go();
     }
     // ---- an online round: r = { side, look, ids: the three, shuts, at: [x, z, yaw], crowd: what WP.crowd's open() wants }
@@ -452,7 +452,7 @@
       function out(id) { return rogues.list.some(function (t) { return !t.caught && t.p.id === id; }); }
       job.known = job.known.filter(out); job.clues = job.clues.filter(function (c) { return out(c.id); }); if (job.heard && !out(job.heard.id)) job.heard = null;
     }
-    function stolen() { hud(); if (count(4) === 3) { WP.sound.play('lost'); end('lost', 1.6); } else { toast('A picture has left the building.', true); WP.sound.play('lost'); } }
+    function stolen() { hud(); if (count(4) === 3) { WP.sound.play('lost'); end('lost', 1.6); } else { toast(rogues && rules.disguise ? 'A picture has left the building. The thief is changing into a new disguise.' : 'A picture has left the building.', true); WP.sound.play('lost'); } }
 
     // ------------------------------------------------------------------ one step
     job.step = function (dt) {
