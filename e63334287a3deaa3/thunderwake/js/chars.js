@@ -631,6 +631,12 @@
     var i, k, c, m; if (on) { swapped.length = 0; for (i = C.casters.length - 1; i >= 0; i--) { c = C.casters[i]; if (!c.a.root.parent) { if (c.gone && TW.R.frame - c.gone > 600) C.casters.splice(i, 1); else c.gone = c.gone || TW.R.frame; continue; } c.gone = 0; if (c.a.lodLevel === 2 || !c.a.root.visible) continue; for (k = 0; k < c.all.length; k++) { m = c.all[k]; if (m.visible) { swapped.push(m); m.visible = false; } } for (k = 0; k < c.far.length; k++) { m = c.far[k]; m.visible = true; } swapped.push(c); } }
     else for (i = swapped.length - 1; i >= 0; i--) { m = swapped[i]; if (m.far) m.far.forEach(function (f) { f.visible = false; }); else m.visible = true; }
   };
+  // who is nearest the camera and in front of it, a few times a second: only so many are drawn with every hair (R.q.faces)
+  var rankT = 0, near = [], _rf = new T.Vector3(), _rd = new T.Vector3(); C.rank = function (dt) {
+    rankT -= dt; if (rankT > 0) return; rankT = .2; near.length = 0; var cam = TW.R.camera; cam.getWorldDirection(_rf);
+    for (var i = 0; i < C.casters.length; i++) { var a = C.casters[i].a; if (!a.root.parent || !a.root.visible || a.isPlayer) continue; _rd.subVectors(a.root.position, cam.position); _rd.y += 1.4; a._near = _rd.length() + (_rd.dot(_rf) < 0 ? 50 : 0) - (a.rank < (TW.R.q.faces || 9) ? .8 : 0); near.push(a); }
+    near.sort(function (a, b) { return a._near - b._near; }); for (i = 0; i < near.length; i++) near[i].rank = i;
+  };
   // ------------------------------------------------------------------ per frame
   AP.update = function (dt) {
     // ---- LOD by camera distance
@@ -639,6 +645,7 @@
       var d = cam.position.distanceTo(this.root.position), L = TW.R.q ? TW.R.q.lod : C.lod;
       var lvl = d < L[0] * (TW.G.cine ? 1 : .62) || this.isPlayer ? 0 :   // (scenes come closer and hold longer)
         d < L[1] ? 1 : 2;
+      if (lvl === 0 && !this.isPlayer && this.rank >= (TW.R.q && TW.R.q.faces || 9)) lvl = 1;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
         this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
@@ -1489,7 +1496,7 @@
 
   C.spawn = function (kind, opts) {
     opts = opts || {}; if (!TEMPLATES[kind]) throw new Error('no such person: ' + kind);
-    var a = new Actor(kind, opts);
+    var a = new Actor(kind, opts); if ((kind === 'magni' || kind === 'bride') && TW.Braid) a.braid = TW.Braid(a);
     return a;
   };
   C.KINDS = KINDS; C.BODIES = BODIES; C.Actor = Actor; C.palmOf = palmOf; C.setHandWorld = setHandWorld; C.setWorldQ = setWorldQ; C.ikPole = ikPole; C.MASK = MASK; C.mixUpper = mixUpper; C.gunQ = gunQ;

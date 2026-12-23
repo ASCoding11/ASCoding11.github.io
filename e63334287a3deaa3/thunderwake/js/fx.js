@@ -25,8 +25,11 @@
   var HAZE = ['uniform vec3 uSkyFog[5]; uniform float uFogD;', 'float hazeF(vec3 d){ float fy = d.y * uSkyFog[4].y; float k = abs(fy) > 0.002 ? (1.0 - exp(-fy)) / fy : 1.0; return 1.0 - exp(-uFogD * length(d) * min(1.6, exp((uSkyFog[4].z - cameraPosition.y) * uSkyFog[4].y)) * k); }',
     'vec3 hazeC(vec3 dv){ vec3 d = normalize(dv); vec3 c = mix(uSkyFog[0], uSkyFog[1], pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0)); return c + uSkyFog[2] * (pow(max(dot(d, uSkyFog[3]), 0.0), 6.0) * 0.28) + vec3(0.55, 0.62, 0.8) * uSkyFog[4].x; }'].join('\n');
   F.HAZE = HAZE;
-  var OUT = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
-  function uni(o) { return Object.assign({ uSkyFog: R.fogU, uFogD: F.fogD, tNoise: { value: R.noise } }, o); }
+  // On Low the picture goes straight to the screen, so light (alpha 0) cannot be added up before the curve. Curved one by one, flames go pink and white: warm light keeps its hue instead.
+  // Smoke and spray come here already multiplied by their alpha: that is taken out before the curve and put back after, or their faint edges glow.
+  F.lowQ = { value: 0 };
+  var OUT = '\n vec3 q0_ = gl_FragColor.rgb; float qa_ = uLowQ > 0.5 && gl_FragColor.a > 0.0 ? gl_FragColor.a : 1.0; gl_FragColor.rgb /= qa_;\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n gl_FragColor.rgb *= qa_; if (uLowQ > 0.5 && gl_FragColor.a == 0.0) { float m_ = max(1e-4, max(q0_.r, max(q0_.g, q0_.b))); gl_FragColor.rgb = mix(gl_FragColor.rgb * (1.0 - exp(-m_ * 2.2)), q0_ / m_ * (1.0 - exp(-m_)) * 0.8, clamp((q0_.r - q0_.b) / m_ * 1.5, 0.0, 1.0)); }\n';
+  function uni(o) { return Object.assign({ uLowQ: F.lowQ, uSkyFog: R.fogU, uFogD: F.fogD, tNoise: { value: R.noise } }, o); }
   function blend(m) { m.transparent = true; m.depthWrite = false; m.blending = T.CustomBlending; m.blendSrc = T.OneFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendEquation = T.AddEquation; m.blendSrcAlpha = T.ZeroFactor; m.blendDstAlpha = T.OneFactor; m.premultipliedAlpha = true; return m; }
 
   // ================================================================== particles
@@ -49,13 +52,13 @@
         ' else { vec3 n = normalize(a1.xyz), b = normalize(cross(abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + (b * r.x + w * r.y) * s, 1.0); }',
         ' vUv = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + q * 0.97 + 0.5) * 0.25; vR = vec2(c, sn); vD = (vec4(mv.xyz, 0.0) * viewMatrix).xyz; float nearK = smoothstep(0.25, 0.8 + s * 0.45, -mv.z);',
         ' float al = a2.w * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * pow(1.0 - u, look > 0.5 ? 1.15 : 1.5); vC = vec4(a2.rgb, al * mix(1.0, nearK, step(0.5, look))); vK = vec4(look, u, a5.w, 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
-      fragmentShader: ['uniform sampler2D tMap; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR;', HAZE,
+      fragmentShader: ['uniform float uLowQ; uniform sampler2D tMap; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR;', HAZE,
         'void main(){ vec3 tx = texture2D(tMap, vUv).rgb; float d = tx.r * vC.a; if (d < 0.004) discard; float f = hazeF(vD); vec3 rgb; float a;',
         ' if (vK.x < 0.5) { rgb = vC.rgb * d * (1.0 - f); a = 0.0; }',
         ' else { vec2 n2 = tx.gb * 2.0 - 1.0; n2 = vec2(vR.x * n2.x - vR.y * n2.y, vR.y * n2.x + vR.x * n2.y); float nz = sqrt(max(0.0, 1.0 - dot(n2, n2))); float li = clamp(dot(vec3(n2, nz), uSunV) * 0.6 + 0.4, 0.0, 1.0);',
         '  if (vK.x < 1.5) { rgb = vC.rgb * (uAmb + uSun * li); a = d; }',
         // fire: hot where it is thick and young, then red, then only its smoke
-        '  else if (vK.x < 2.5) { float h = clamp(tx.r * 1.25 * (1.0 - vK.y * vK.z) - vK.y * 0.35 + (n2.y * 0.12), 0.0, 1.0); vec3 fire = vec3(7.0, 2.1, 0.42) * h * h + vec3(5.0, 4.2, 2.6) * h * h * h * h; float sm = 1.0 - smoothstep(0.02, 0.5, h); rgb = fire * (1.0 - f) + vC.rgb * (uAmb + uSun * li) * sm; a = mix(0.35, 1.0, sm); rgb *= d; rgb = mix(rgb, hazeC(vD) * a * d, f * sm); gl_FragColor = vec4(rgb, a * d);', OUT, ' return; }',
+        '  else if (vK.x < 2.5) { float h = clamp(tx.r * 1.25 * (1.0 - vK.y * vK.z) - vK.y * 0.35 + (n2.y * 0.12), 0.0, 1.0); vec3 fire = vec3(7.0, 2.1, 0.42) * h * h + vec3(5.0, 4.2, 2.6) * h * h * h * h; float sm = 1.0 - smoothstep(0.02, 0.5, h); rgb = fire * (1.0 - f) * (1.0 - uLowQ) + vC.rgb * (uAmb + uSun * li) * sm; a = mix(0.35, 1.0, sm); rgb *= d; rgb = mix(rgb, hazeC(vD) * a * d, f * sm); gl_FragColor = vec4(rgb, a * d);', OUT, ' gl_FragColor.rgb += (vec3(0.50, 0.17, 0.03) * h * h + vec3(0.34, 0.30, 0.13) * h * h * h * h) * d * (1.0 - f) * uLowQ; return; }',   // Low has no picture to add light in before the curve, so its flames are added after it, in colours that still sum to a flame
         '  else { rgb = vC.rgb * (uAmb + uSun * clamp(li * 1.3, 0.0, 1.0)); a = smoothstep(0.3, 0.6, tx.r) * step(0.01, vC.a); } rgb = mix(rgb, hazeC(vD), f) * a; }',
         ' gl_FragColor = vec4(rgb, a);', OUT, '}'].join('\n') }));
     PM = new T.Mesh(g, m); PM.frustumCulled = false; PM.renderOrder = 20; R.scene.add(PM); PM.onAfterRender = function () { pLo = 1e9; pHi = -1; pWrap = false; };   // only once they have reached the graphics card: a step is not always drawn
@@ -78,7 +81,7 @@
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() } }),
       vertexShader: ['attribute vec3 aDir; attribute vec4 aCol; attribute vec4 aSd; varying vec4 vC; varying vec4 vS; varying vec3 vD;', 'void main(){ vec4 mv = viewMatrix * vec4(position, 1.0); vec3 d = mat3(viewMatrix) * aDir; vec3 sd = cross(d, mv.xyz); float l = length(sd); sd = l > 1e-5 ? sd / l : vec3(1.0, 0.0, 0.0);',
         ' float w = max(aSd.y, -mv.z * 0.0011); mv.xyz += sd * aSd.x * w; vC = aCol; vC.a *= aSd.y / w; vS = aSd; vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
-      fragmentShader: ['uniform float uT; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uAmb; varying vec4 vC; varying vec4 vS; varying vec3 vD;', HAZE,
+      fragmentShader: ['uniform float uLowQ; uniform float uT; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uAmb; varying vec4 vC; varying vec4 vS; varying vec3 vD;', HAZE,
         'void main(){ float u = abs(vS.x), f = hazeF(vD), a = 0.0; vec3 c;',
         ' if (vS.w < 0.5) { float g = 1.0 - u; g *= g; c = vC.rgb * g * vC.a * (1.0 - f); }',
         ' else if (vS.w < 1.5) { float n = texture2D(tNoise, vec2(vS.z * 0.013 - uT * 2.1, vS.x * 0.22 + uT * 0.13)).r, n2 = texture2D(tNoise, vec2(vS.z * 0.04 - uT * 4.7, vS.x * 0.5 - uT * 0.31)).g; float core = smoothstep(0.42 + n * 0.12, 0.10, u), g = pow(max(0.0, 1.0 - u), 2.2); c = (vC.rgb * g * (0.45 + 1.1 * n * n2 * 2.0) + (vC.rgb * 0.45 + 3.2) * core * (0.75 + 0.5 * n2)) * vC.a * (1.0 - f * 0.7); }',
@@ -146,7 +149,7 @@
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time }),
       vertexShader: ['attribute vec4 c0; attribute vec4 c1; attribute vec4 c2; varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS;', 'void main(){ vec3 n = normalize(c1.xyz), b = normalize(cross(abs(n.y) > 0.95 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); float r = c1.w * (position.z + 0.004) * 1.004; vec3 o = (b * position.x + w * position.y); vec3 q = n * position.z + o * r; vec3 p = c0.xyz + q * c0.w;',
         ' vN = o - n * c1.w; vP = p - cameraPosition; vO = q; vA = n; vS = vec2(c1.w, c0.w); vC = c2.rgb; vW = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }'].join('\n'),
-      fragmentShader: ['varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS; uniform sampler2D tNoise; uniform float uT;', HAZE,
+      fragmentShader: ['uniform float uLowQ; varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS; uniform sampler2D tNoise; uniform float uT;', HAZE,
         'void main(){ vec3 d = normalize(vP), n = normalize(vA); if (dot(d, vN) > 0.0) discard; float K = 1.0 + vS.x * vS.x, dn = dot(d, n), on = dot(vO, n), A = 1.0 - K * dn * dn, B = dot(vO, d) - K * on * dn;',   // everything in lengths of the beam
         ' float s = A > 1e-4 ? max(0.0, -2.0 * B / A) : 9.0; if (dn > 1e-3) s = min(s, (1.0 - on) / dn); s = min(s, 2.0); float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5), sum = 0.0;',
         ' for (int i = 0; i < 8; i++) { vec3 q = vO + d * s * (float(i) + 0.15 + 0.7 * j) / 8.0; float a = clamp(dot(q, n), 0.001, 1.0), r2 = max(0.0, dot(q, q) - a * a) / (vS.x * vS.x * a * a); float e = max(0.0, 1.0 - r2); sum += e * sqrt(e) * (1.0 - a) * (1.0 - a) / (a * a + 0.05 * a + 0.004); }',
@@ -165,7 +168,7 @@
     var g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); HP = new Float32Array(HN * 8); var b = new T.InstancedInterleavedBuffer(HP, 8); b.setUsage(T.DynamicDrawUsage); g.setAttribute('h0', new T.InterleavedBufferAttribute(b, 4, 0)); g.setAttribute('h1', new T.InterleavedBufferAttribute(b, 4, 4)); g.instanceCount = 0; HG = g; HG.buf = b;
     // drawn a little toward the eye, so the lamp it belongs to does not cut it in half
     var m = blend(new T.ShaderMaterial({ uniforms: uni({ tMap: { value: F.sheet } }), vertexShader: 'attribute vec4 h0; attribute vec4 h1; varying vec2 vU; varying vec3 vC; varying vec3 vD; void main(){ vec4 mv = viewMatrix * vec4(h0.xyz, 1.0); float z = -mv.z; mv.xyz *= max(0.2, 1.0 - 0.45 * h0.w / max(z, 0.1)); float s = h0.w * (1.0 + z * h1.w); mv.xy += position.xy * s; vU = position.xy * 2.0; vC = h1.rgb; vD = h0.xyz - cameraPosition; gl_Position = projectionMatrix * mv; }',
-      fragmentShader: ['varying vec2 vU; varying vec3 vC; varying vec3 vD;', HAZE, 'void main(){ float r = length(vU); if (r > 1.0) discard; float g = exp(-r * r * 26.0) * 1.6 + pow(1.0 - r, 3.0) * 0.34; gl_FragColor = vec4(vC * g * (1.0 - hazeF(vD) * 0.75), 0.0);', OUT, '}'].join('\n') }));
+      fragmentShader: ['uniform float uLowQ; varying vec2 vU; varying vec3 vC; varying vec3 vD;', HAZE, 'void main(){ float r = length(vU); if (r > 1.0) discard; float g = exp(-r * r * 26.0) * 1.6 + pow(1.0 - r, 3.0) * 0.34; gl_FragColor = vec4(vC * g * (1.0 - hazeF(vD) * 0.75), 0.0);', OUT, '}'].join('\n') }));
     HM = new T.Mesh(g, m); HM.frustumCulled = false; HM.renderOrder = 18; R.scene.add(HM);
   }
   // h = F.halo({ pos, s: size, col, k, far: how much it grows with distance, flick }): a lamp's glow
@@ -178,7 +181,7 @@
     var g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); MPb = new Float32Array(MN * 12); for (var i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; var b = new T.InstancedInterleavedBuffer(MPb, 12); b.setUsage(T.DynamicDrawUsage); for (i = 0; i < 3; i++) g.setAttribute('m' + i, new T.InterleavedBufferAttribute(b, 4, i * 4)); g.instanceCount = MN; MG = g; MG.buf = b;
     var m = blend(new T.ShaderMaterial({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: uni({ tMap: { value: F.sheet }, uT: F.time }),
       vertexShader: ['attribute vec4 m0; attribute vec4 m1; attribute vec4 m2; uniform float uT; varying vec2 vU; varying vec4 vK; varying vec3 vD;', 'void main(){ float t = uT - m1.w; vec3 n = normalize(m1.xyz), b = normalize(cross(abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); float c = cos(m2.x), s = sin(m2.x); vec2 q = vec2(c * position.x - s * position.y, s * position.x + c * position.y); vec3 p = m0.xyz + (b * q.x + w * q.y) * m0.w; float tile = m2.y; vU = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + position.xy * 0.96 + 0.5) * 0.25; vK = vec4(t, m2.z, m2.w, 0.0); vD = p - cameraPosition; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); if (t < 0.0 || t > m2.z) gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }'].join('\n'),
-      fragmentShader: ['uniform sampler2D tMap; varying vec2 vU; varying vec4 vK; varying vec3 vD;', HAZE, 'void main(){ float d = texture2D(tMap, vU).r, a = d * (vK.z < 0.0 ? -vK.z : 0.82) * (1.0 - smoothstep(0.7, 1.0, vK.x / vK.y)) * (1.0 - hazeF(vD)); vec3 hot = vec3(5.0, 1.3, 0.2) * d * d * exp(-vK.x * 1.7) * max(0.0, vK.z); gl_FragColor = vec4(hot + vec3(0.008, 0.007, 0.006) * a, a);', OUT, '}'].join('\n') }));
+      fragmentShader: ['uniform float uLowQ; uniform sampler2D tMap; varying vec2 vU; varying vec4 vK; varying vec3 vD;', HAZE, 'void main(){ float d = texture2D(tMap, vU).r, a = d * (vK.z < 0.0 ? -vK.z : 0.82) * (1.0 - smoothstep(0.7, 1.0, vK.x / vK.y)) * (1.0 - hazeF(vD)); vec3 hot = vec3(5.0, 1.3, 0.2) * d * d * exp(-vK.x * 1.7) * max(0.0, vK.z); gl_FragColor = vec4(hot + vec3(0.008, 0.007, 0.006) * a, a);', OUT, '}'].join('\n') }));
     MM = new T.Mesh(g, m); MM.frustumCulled = false; MM.renderOrder = 3; R.scene.add(MM);
   }
   F.mark = function (x, y, z, nx, ny, nz, size, hot, life) { var o = mI * 12, d = MPb; mI = (mI + 1) % MN; d[o] = x + nx * 0.02; d[o + 1] = y + ny * 0.02; d[o + 2] = z + nz * 0.02; d[o + 3] = size; d[o + 4] = nx; d[o + 5] = ny; d[o + 6] = nz; d[o + 7] = time; d[o + 8] = Math.random() * 6.28; d[o + 9] = SCORCH; d[o + 10] = life || 26; d[o + 11] = hot == null ? 1 : hot; MG.buf.needsUpdate = true; };
@@ -209,9 +212,9 @@
   var RNM, rainU;
   function buildRain() {
     var n = R.q.rain, g = new T.InstancedBufferGeometry(), sd = new Float32Array(n * 3), rr = M.rng(3), i; for (i = 0; i < n * 3; i++) sd[i] = rr(); g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('sd', new T.InstancedBufferAttribute(sd, 3)); g.instanceCount = n;
-    rainU = { uT: F.time, uCam: { value: V() }, uOff: { value: V() }, uVel: { value: V(0, -20, 0) }, uK: { value: 0 }, uAmb: { value: new T.Color() }, uSkyFog: R.fogU };
+    rainU = { uT: F.time, uCam: { value: V() }, uOff: { value: V() }, uVel: { value: V(0, -20, 0) }, uK: { value: 0 }, uAmb: { value: new T.Color() }, uSkyFog: R.fogU, uLowQ: F.lowQ };
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: rainU, vertexShader: ['attribute vec3 sd; uniform vec3 uCam; uniform vec3 uOff; uniform vec3 uVel; uniform float uK; varying float vA; varying float vX;', 'void main(){ vec3 box = vec3(46.0, 34.0, 46.0); vec3 p = mod(sd * box + uOff, box) - box * 0.5; float r = length(p); vec3 w = uCam + p; vec3 a = w - uVel * (0.012 + 0.010 * sd.x); vec4 h = viewMatrix * vec4(w, 1.0), t = viewMatrix * vec4(a, 1.0); vec2 d = h.xy / max(0.1, -h.z) - t.xy / max(0.1, -t.z); vec2 q = normalize(vec2(-d.y, d.x) + 1e-6); vec4 mv = mix(t, h, position.y); mv.xy += q * position.x * (0.0035 + 0.00075 * -mv.z); vA = uK * step(sd.y, uK * 1.2) * smoothstep(23.0, 12.0, r) * smoothstep(0.7, 3.0, r) * (position.y * 0.8 + 0.2); vX = position.x; gl_Position = (h.z > -0.3 || t.z > -0.3) ? vec4(2.0) : projectionMatrix * mv; }'].join('\n'),
-      fragmentShader: ['uniform vec3 uAmb; uniform vec3 uSkyFog[5]; varying float vA; varying float vX;', 'void main(){ float a = vA * (1.0 - vX * vX); gl_FragColor = vec4((uAmb * 0.9 + vec3(0.5, 0.56, 0.7) * uSkyFog[4].x) * a * 0.5, a * 0.16);', OUT, '}'].join('\n') }));
+      fragmentShader: ['uniform float uLowQ; uniform vec3 uAmb; uniform vec3 uSkyFog[5]; varying float vA; varying float vX;', 'void main(){ float a = vA * (1.0 - vX * vX); gl_FragColor = vec4((uAmb * 0.9 + vec3(0.5, 0.56, 0.7) * uSkyFog[4].x) * a * 0.5, a * 0.16);', OUT, '}'].join('\n') }));
     RNM = new T.Mesh(g, m); RNM.frustumCulled = false; RNM.renderOrder = 22; RNM.visible = false; R.scene.add(RNM);
   }
   F.rain = 0; F.roof = 0; F.wind = V(6, 0, 3);     // F.rain 0..1, set by the level; F.roof 1 when the camera is indoors
@@ -267,7 +270,7 @@
   F.lists = function () { return { trails: trails.length, bolts: bolts.length, cones: cones.length, halos: halos.length, holds: holds.length }; };
   // dt: the game's own seconds since the last frame (0 when held) · real: the player's
   F.update = function (dt, real) {
-    time += dt; F.time.value = time; F.fogD.value = R.fog.density;
+    time += dt; F.time.value = time; F.lowQ.value = R.post ? 0 : 1; F.fogD.value = R.fog.density;
     rN = 0; rI = 0; TW.emit('ribbons', dt); drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; }
     drawCones(); drawHalos(); drawBlobs(); driveLights(dt); driveRain(dt, real == null ? dt : real);
     if (pHi >= 0) { PB.clearUpdateRanges(); if (!pWrap) PB.addUpdateRange(pLo, pHi - pLo + S); PB.needsUpdate = true; }

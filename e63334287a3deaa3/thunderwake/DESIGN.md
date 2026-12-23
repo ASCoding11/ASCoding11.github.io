@@ -38,6 +38,8 @@ fall apart into seawater and weed, people get knocked down.
 | **Gnash and Snarl** | Two huge billy goats, one white, one black. Snarl limps, and blames Magni | Bleat, bite, judge |
 | **The drowned** | Drowned sailors: weed for hair, sealskin and rotted wool, arms too long | They call your name. Do not answer |
 | **Frost giants** | 2.3 to 2.6 m, slate skin with rime on it, hide and bone | Shout to each other in short words |
+| **The odd giants** | *The bull*: horned hood, runs in a straight line. *The caller*: antlers, stands at the back, brings up ice and guards the others. *The cask*: a drowned man with a barrel that goes off | None of them speaks |
+| **The giant in the eagle's skin** | A sea eagle with the wingspan of a longship, made of storm. The poems have one at the edge of the sky whose wings make the wind | Screams. Folds up when beaten and falls into the cloud |
 | **Clay-Shin** | A giant of river clay, 7 m, built in a hurry and scared of everything | Does not speak. Whimpers |
 | **The Serpent** | Goes round the horizon. Head the size of a hall, old rope-like scars, one eye clouded | The sea makes its sound for it |
 
@@ -85,13 +87,15 @@ gilded horns.
    giants who are carrying plates. Find the **belt** in Busla's hoard. Hounds can be bought with ox.
 4. **The vows.** Thrym has the hammer brought to bless the bride and laid in her lap. Hold the button. Do not let go. Let go.
 5. **The reception.** Every power back at once, with the belt. The veil comes off when it is in the way and not before. Then
-   Thrym, who is honestly hurt: he throws tables, freezes the floor, brings the roof down.
+   Thrym, who is honestly hurt (between his rages Modi throws his brother a leg of ox, which is the only healing in the fight): he throws tables, freezes the floor, brings the roof down.
 
 ### 4. Wheels
 *Two goats, one axle, no brakes.* Storm over the sea, then a white dawn on the ice.
 1. **Up.** Gnash and Snarl hate each other and Magni. Steer, dive, jump the wave tops, wheels throwing sparks off cloud.
 2. **The ghost fleet.** Drowned ships under sail in the storm, ropes and arrows; throw from the chariot, chain lightning from
    mast to mast. Through a gorge of ice, under a falling shelf.
+   Before the gorge, **the one who makes the wind**: a giant in an eagle's skin, circling the chariot. Knock its feathers loose
+   while it glides, get out from under it when it folds its wings, and throw when it opens its beak.
 3. **What Modi saw.** From the cloud top: the horizon is moving, all of it, in a ring. Modi counts back the days to the throw.
    "It was asleep. It was *asleep*, Magni." Magni reaches for the hammer. It is not in the chariot. Nor is Modi.
 4. **The ice.** Modi has the hammer and the left glove and means to sink it where nobody can throw it again. He is right. You
@@ -103,6 +107,9 @@ gilded horns.
 1. **The ring closes.** Boats in, people up the hill. The coils come through the bay: run along them, pin the loose scales.
 2. **Brother to brother.** Throw to Modi across the bay; whatever is between you gets hit; he throws back. Light every mast and
    chain in the harbour between two throws.
+   Half way the Serpent dives and **the drowned come up the beach** at Magni, who has no hammer: hold them off with bare hands
+   and shout for it. Then **it takes hold of Modi's rock**. Modi throws the hammer to Magni, and three full throws at the loose
+   scales make it let go. After that the two of them finish it together.
 3. **The mouth.** Ox-head bait on the ship's anchor, as their father tried it. Haul. Feet through the bottom of the boat.
 4. **The last throw.** Down the throat to the sea bed. It holds. The call-back prompt appears. *Do not press it.* If you do, the
    Serpent stirs and you throw again.
@@ -110,6 +117,16 @@ gilded horns.
    and Modi is under his arm. Ten.
 6. **After.** Selvik, morning. A golden game piece in the grass, as the old poem says there would be. Far out to sea, thunder,
    where nobody is throwing anything. "What's that?" "That's it snoring."
+
+### Beside the story
+- **Silver, runes, stones and chests** (`js/runes.js`). Beaten giants, chests and carved stones give silver; thirteen runes cost
+  silver and each one changes how something plays (the hammer goes on to a second giant, lightning answers a late dodge), not
+  only a number. Every carved stone, off the path, has a verse of ours about the world before the green earth. The page is in the menu.
+- **The practice yard** teaches one move at a time against whoever it is good for, for ever, and pays little.
+- **The long night** (`js/levels/hold.js`). The yard from dusk to dawn: twelve hours of about a minute, each with more of them, and
+  from the fourth something wrong with it (hurry, thick hides, lightning that does not look). After the third, sixth and ninth
+  you borrow one of two runes until morning. The best hour is kept.
+- **The fight in the background** (`js/front.js`): in chapters 1 and 5 other people are fighting too, further off, cheaply drawn.
 
 ## Powers and their numbers
 
@@ -127,6 +144,11 @@ All the numbers live in `TW.TUNING` in `js/core.js`; these are the intentions.
 | **Lightning** | Called down on what you look at, or on the hammer wherever it is. Jumps through iron, water and the pinned | 85 damage, then 60% each jump, up to 6 jumps of 9 m. Costs one of three charges |
 | **Charge** | Fills by hitting things, and by leaving the hammer out under open sky | 3 charges, a strike gives 0.08 |
 | **Whirl** | The hammer on its strap, too fast to see. Turns arrows back, holds giants off, can be walked with | 26 damage 5 times a second within 2.4 m; drains one charge in 3 s |
+| **Upswing** | Keep the strike held: small ones go up in the air, giants are only shaken. Strike or throw at them while they are up | |
+| **Charge blow, drop blow** | A strike from a run, and one in the air | |
+| **Finish** | A beaten giant goes down on its knees. Use, beside it: one big blow, some health and half as much silver again. A pinned one can be finished too. Never a story giant | |
+| **Last-moment dodge** | Time slows, the hammer drinks a little charge | |
+| **A run of blows** | Blows without being hit count up; every ten pay charge | |
 | **Belt** | Double strength for a few seconds. The ground minds | 8 s, x2 damage, no flinching, fills in about 90 s of fighting |
 | **Chariot** | Two animals who each want to go another way. Loose when slow, straight when fast | 24 to 58 m/s |
 
@@ -151,6 +173,11 @@ them. It hits whatever is in the way, both ways. And it is heavy: a throw takes 
 - **Lightning is the light.** Blue-white, hard-edged, one bright frame and a flicker. It is the only blue-white in the game.
 - Chapter light: 1 torches and stars · 2 pewter day, honey evening, green-grey fog · 3 blue ice lamps and ember red · 4 thunder
   cloud, then white · 5 black noon with a copper horizon, and at the end the first plain sunshine.
+
+- **The camera cuts rather than swims.** After a scene it goes back behind Magni; if that way is long or passes through somebody
+  it cuts (`inTheWay` in `js/cam.js`).
+- **Places have a far, a middle and a near:** mountains (`far` maps), then houses, boats and people busy with something, then
+  grass, stones and rope at your feet. Empty ground is the first thing that makes a level look unfinished.
 
 ## Sound
 
