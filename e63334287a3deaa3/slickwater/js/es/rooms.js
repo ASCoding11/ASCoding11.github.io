@@ -3,7 +3,7 @@
   'use strict';
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
-    'Open the door': 'Abrir la puerta', 'Close the door': 'Cerrar la puerta', 'Locked': 'Cerrada con llave',
+    'Open the door': 'Abrir la puerta', 'Close the door': 'Cerrar la puerta', 'Locked': 'Cerrada con llave', 'Out of order': 'Fuera de servicio',
     'Raise the roller door': 'Subir la persiana', 'Lower the roller door': 'Bajar la persiana', 'Lights on': 'Encender las luces', 'Lights off': 'Apagar las luces'
   });
 })();

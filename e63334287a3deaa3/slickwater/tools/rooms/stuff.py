@@ -200,3 +200,50 @@ def cardbox(R, x, y, z, w, h, d, yaw=0, tint='#a8845a', tape=True, label=None, s
     R.box(x, y, z, w, h, d, 'paper', tint, yaw=yaw, bevel=.004, solid=solid, cover=cover)
     if tape:
         with R.frame(x, y, z, yaw): R.box(0, h - .0005, 0, w + .002, .0015, .05, 'plastic', '#b89a6a', bevel=0); R.box(0, h - .08, d / 2, .05, .08, .0015, 'plastic', '#b89a6a', bevel=0)
+
+# ------------------------------------------------------------------ neon: a stroke alphabet, bent from glass tube
+def _arc(cx, cy, rx, ry, a, b, n=7): return [(cx + rx * math.cos(math.radians(a + (b - a) * i / n)), cy + ry * math.sin(math.radians(a + (b - a) * i / n))) for i in range(n + 1)]
+STROKES = {   # each letter: its width and its strokes, 1 high
+    'A': (.62, [[(0, 0), (.31, 1), (.62, 0)], [(.12, .36), (.5, .36)]]), 'B': (.56, [[(0, 0), (0, 1), (.28, 1)] + _arc(.28, .76, .24, .24, 90, -90) + [(0, .52)], [(.28, .52)] + _arc(.3, .26, .26, .26, 90, -90) + [(0, 0)]]),
+    'C': (.6, [_arc(.36, .5, .36, .5, 48, 312, 12)]), 'D': (.6, [[(0, 0), (0, 1), (.2, 1)] + _arc(.2, .5, .4, .5, 90, -90, 10) + [(0, 0)]]), 'E': (.5, [[(.5, 1), (0, 1), (0, 0), (.5, 0)], [(0, .52), (.42, .52)]]), 'F': (.5, [[(.5, 1), (0, 1), (0, 0)], [(0, .52), (.42, .52)]]),
+    'G': (.64, [_arc(.36, .5, .36, .5, 48, 330, 12) + [(.67, .46), (.4, .46)]]), 'H': (.58, [[(0, 0), (0, 1)], [(.58, 0), (.58, 1)], [(0, .52), (.58, .52)]]), 'I': (.0, [[(0, 0), (0, 1)]]), 'K': (.56, [[(0, 0), (0, 1)], [(.54, 1), (0, .42)], [(.17, .6), (.56, 0)]]), 'L': (.46, [[(0, 1), (0, 0), (.46, 0)]]),
+    'M': (.76, [[(0, 0), (0, 1), (.38, .35), (.76, 1), (.76, 0)]]), 'N': (.6, [[(0, 0), (0, 1), (.6, 0), (.6, 1)]]), 'O': (.72, [_arc(.36, .5, .36, .5, 95, 455, 16)]), 'P': (.54, [[(0, 0), (0, 1), (.28, 1)] + _arc(.28, .73, .27, .27, 90, -90) + [(0, .46)]]), 'R': (.58, [[(0, 0), (0, 1), (.28, 1)] + _arc(.28, .73, .27, .27, 90, -90) + [(0, .46)], [(.28, .46), (.58, 0)]]),
+    'S': (.54, [_arc(.28, .74, .25, .26, 35, 270, 9) + _arc(.27, .25, .27, .25, 90, -145, 9)]), 'T': (.6, [[(0, 1), (.6, 1)], [(.3, 1), (.3, 0)]]), 'U': (.6, [[(0, 1), (0, .3)] + _arc(.3, .3, .3, .3, 180, 360) + [(.6, 1)]]), 'W': (.86, [[(0, 1), (.2, 0), (.43, .7), (.66, 0), (.86, 1)]]), 'Y': (.6, [[(0, 1), (.3, .46), (.6, 1)], [(.3, .46), (.3, 0)]]),
+    '2': (.54, [_arc(.27, .73, .27, .27, 165, -35, 9) + [(0, 0), (.56, 0)]]), '4': (.58, [[(.42, 0), (.42, 1), (0, .3), (.58, .3)]]), "'": (.0, [[(.02, 1), (0, .8)]]), ' ': (.3, [])}
+def neonw(s, h, gap=.24): return sum(STROKES[c][0] + gap for c in s) * h - gap * h
+def neon(R, s, x, y, z, yaw, h, col, r=.007, off=.03, out=False, glow=5, group='A', light=0, gap=.24):
+    """s in neon, its middle at x, y, z on a wall that faces yaw, read from in front"""
+    w = neonw(s, h, gap); u = -w / 2
+    with R.frame(x, y, z, yaw):
+        for c in s:
+            cw, st = STROKES[c]
+            for k in st: R.tube([(u + a * h, (b - .5) * h, off) for a, b in k], r, ('out:' if out else '') + 'paint', col, n=6, glow=glow, lamp=None if out else group)
+            u += (cw + gap) * h
+        if light: R.lamp((-w / 2, -h * .4, off + .02), (w / 2, -h * .4, off + .02), (w / 2, h * .4, off + .02), (-w / 2, h * .4, off + .02), light, col, group, show=False)
+# ------------------------------------------------------------------ a diner's things
+def stool(R, x, z, seat='#8e1c1a', h=.76):
+    R.lathe([(0, 0), (.2, 0), (.2, .012), (.07, .035), (.035, .07), (.035, h - .1), (.09, h - .085), (.09, h - .07)], x, 0, z, 'chrome', None, 14)
+    R.lathe([(.168, h - .075), (.18, h - .07), (.18, h - .04), (.168, h - .035)], x, 0, z, 'chrome', None, 18); R.lathe([(.17, h - .036), (.184, h - .015), (.165, h + .012), (.09, h + .026), (0, h + .028)], x, 0, z, 'leather', seat, 18); R.tube([(x + .15 * math.cos(a), .24, z + .15 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 15)], .008, 'chrome', n=5, caps=False); R.box(x, .235, z, .3, .008, .02, 'chrome', bevel=0); R.solid(x, 0, z, .34, h, .34, 0, 'metal')
+def dchair(R, x, z, yaw, seat='#8e1c1a'):   # chromed tube and padded vinyl; it faces yaw
+    with R.frame(x, 0, z, yaw):
+        for s in (-1, 1): R.tube([(s * .19, 0, .19), (s * .185, .43, .17), (s * .185, .44, -.15), (s * .19, 0, -.22)], .011, 'chrome', n=6); R.tube([(s * .175, .44, -.14), (s * .18, .62, -.2), (s * .17, .86, -.26)], .011, 'chrome', n=6)
+        R.box(0, .435, .01, .41, .06, .4, 'leather', seat, bevel=.022); R.box(0, .6, -.225, .37, .27, .045, 'leather', seat, bevel=.02, tilt=-.2); R.solid(0, 0, 0, .42, .85, .46, 0, 'metal')
+def booth(R, z, wall=.34, seat='#8e1c1a', L=1.22, ends=(True, True)):   # a table and its two benches, against the wall at x = wall; z: its middle
+    xm = wall + L / 2
+    for s in (-1, 1):
+        zb = z + s * .84; R.box(xm, 0, z + s * .56, L, .1, .42, 'steel', '#8d9090', bevel=0, skip='b'); R.box(xm, .1, z + s * .565, L, .22, .47, 'leather', '#651413', bevel=.006); R.box(xm, 0, zb, L, 1.02, .07, 'leather', '#651413', bevel=.01); R.box(xm, 1.02, zb, L + .02, .035, .1, 'chrome', bevel=.012)
+        n = 5
+        for i in range(n): R.box(wall + L * (i + .5) / n, .32, z + s * .55, L / n - .004, .13, .52, 'leather', seat, bevel=.03); R.box(wall + L * (i + .5) / n, .47, z + s * .765, L / n - .004, .52, .1, 'leather', seat, bevel=.035, tilt=0)
+        R.solid(xm, 0, z + s * .58, L, .46, .52, 0, 'cloth'); R.solid(xm, 0, zb, L, 1.05, .12, 0, 'cloth', cover=True)
+    dtable(R, wall + .57, z, 1.12, .66)
+def dtable(R, x, z, w, d, top='#d9d3c2'):
+    R.box(x, .715, z, w, .035, d, 'chrome', bevel=.008); R.box(x, .7185, z, w - .012, .034, d - .012, 'laminate2', top, bevel=.002, skip='b'); R.lathe([(.0, 0), (.24, 0), (.24, .012), (.05, .04), (.035, .08), (.035, .7), (.12, .712)], x, 0, z, 'chrome', None, 14); R.solid(x, .0, z, w, .75, d, 0, 'wood', cover=True)
+def bottle(R, x, y, z, col, h=.17, r=.028, cap='#e9e4d8'): R.lathe([(0, 0), (r, 0), (r, h * .6), (r * .45, h * .82), (r * .4, h * .92)], x, y, z, 'plastic', col, 10); R.lathe([(r * .5, h * .9), (r * .5, h * .97), (0, h)], x, y, z, 'plastic', cap, 8)
+def caddy(R, x, z, yaw=0, y=.753, menu='menu'):   # what stands on every table: napkins, salt, pepper, sugar, ketchup, a menu
+    with R.frame(x, y, z, yaw):
+        R.box(0, 0, 0, .1, .13, .075, 'chrome', bevel=.008); R.box(0, .02, .0385, .07, .09, .002, 'paper', '#f4f1ea', bevel=0); R.box(0, .02, -.0385, .07, .09, .002, 'paper', '#f4f1ea', bevel=0)
+        for i, c in enumerate(('#e9e6de', '#4a4640')): R.lathe([(0, 0), (.018, 0), (.016, .055), (.016, .055)], .085, 0, -.03 + i * .05, 'plastic', c, 8); R.lathe([(.017, .055), (.017, .068), (.006, .078), (0, .078)], .085, 0, -.03 + i * .05, 'chrome', None, 8)
+        R.lathe([(0, 0), (.034, 0), (.036, .09), (.03, .105)], -.1, 0, .015, 'plastic', '#ece7da', 10); R.lathe([(.032, .104), (.03, .12), (.012, .13), (.0, .13)], -.1, 0, .015, 'chrome', None, 10); bottle(R, .135, 0, 0, '#9c1d14')
+        R.decal(menu, (-.09, .0, .062), (.05, .0, .062), (.05, .2, .045), (-.09, .2, .045)); R.decal(menu, (.05, .0, .066), (-.09, .0, .066), (-.09, .2, .049), (.05, .2, .049))
+def mug(R, x, y, z, col='#ece6d8', full=True): R.lathe([(0, .004), (.034, 0), (.04, .02), (.041, .085), (.036, .085), (.036, .06)], x, y, z, 'enamel' if False else 'plastic', col, 12); R.tube([(x + .04, y + .068, z), (x + .066, y + .06, z), (x + .066, y + .03, z), (x + .04, y + .02, z)], .005, 'plastic', col, n=5, caps=False); R.cyl(x, y + .062, z, .035, .002, 'plastic', '#2c170c', 10) if full else None
+def plate(R, x, y, z, r=.125, col='#ece7da'): R.lathe([(0, .004), (r * .6, .003), (r * .72, .008), (r, .02), (r * .98, .023), (r * .7, .012), (0, .009)], x, y, z, 'plastic', col, 18)

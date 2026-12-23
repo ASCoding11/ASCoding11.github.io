@@ -14,7 +14,7 @@ PH = { 'plaster': 'painted_plaster_wall', 'oldplaster': 'white_plaster_02', 'pee
   'concrete': 'brushed_concrete', 'planks': 'wood_floor_worn', 'oldplanks': 'old_wood_floor', 'herring': 'herringbone_parquet', 'laminate': 'laminate_floor_02', 'oak': 'oak_veneer_01', 'walnut': 'walnut_veneer', 'cherry': 'wood_table_001', 'ply': 'plywood', 'osb': 'oriented_strand_board',
   'panelling': 'dark_paneled_wood', 'lino': 'linoleum_brown', 'marble': 'marble_01', 'granite': 'granite_tile', 'oldtiles': 'worn_tile_floor', 'mosaic': 'marble_mosaic_tiles', 'shutter': 'painted_metal_shutter', 'corrugated': 'corrugated_iron_02', 'chequer': 'metal_plate', 'enamel': 'blue_metal_plate', 'rusty': 'green_metal_rust',
   'leather': 'leather_red_02', 'wool': 'poly_wool_herringbone', 'velvet': 'velour_velvet', 'carpet': 'dirty_carpet', 'rubber': 'rubber_tiles', 'denim': 'denim_fabric_03', 'terrazzo': 'terrazzo_tiles', 'whitetiles': 'long_white_tiles', 'greytiles': 'grey_tiles' }
-SIZE = { 'leather': .7, 'velvet': .6, 'wool': .35, 'carpet': 1.2 }
+SIZE = { 'leather': .7, 'velvet': .6, 'wool': .35, 'carpet': 1.2, 'oldbrick': 1.15 }
 N = 1024
 def noise(seed, oct=5, base=4, fall=.55, sx=1, sy=1):
     r = np.random.default_rng(seed); out = np.zeros((N, N)); a = 1
