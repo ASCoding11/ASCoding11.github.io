@@ -426,16 +426,16 @@
   "name": "Fastbreak",
   "cat": "Sports",
   "players": "1, against the computer",
-  "tag": "Three-on-three, full-court arcade basketball.",
-  "about": "Fastbreak is original three-on-three basketball on a full court, in 3D seen from the sideline. Choose from six teams, like the Riverton Foxes and the Neon Vipers, and play four quarters with a 24-second shot clock. Shots fly on a real arc and bounce off the rim, and a release near the top of the jump is Perfect.",
+  "tag": "Five-on-five, full-court basketball with real rules.",
+  "about": "Fastbreak is original full-court basketball in 3D, seen from the sideline: five on five, or three on three. Choose from six teams, like the Riverton Foxes and the Neon Vipers, and play four quarters with a 24-second shot clock, fouls, free throws and timeouts. Shots fly on a real arc and bounce off the rim, and a shot let go in the green part of the meter goes in unless it is blocked.",
   "how": [
-   "Pass to an open teammate and drive or shoot.",
-   "Release your shot at the top of the jump for the best chance.",
-   "Get back on defence to contest shots."
+   "Pass to an open teammate, call a screen or beat your man with a dribble move.",
+   "Hold Shoot and let go while the line is in the green.",
+   "On defence, stay between your man and the basket and hold Guard close."
   ],
-  "controls": "Keyboard to move, pass and shoot, with buttons shown in the game. Touch controls appear on phones.",
+  "controls": "Keyboard to move, pass and shoot, with buttons shown in the game. Controllers work, and touch controls appear on phones.",
   "tips": [
-   "Threes count for more, but an open layup is the surest two.",
+   "The green window is widest when nobody is near you: one more pass often beats a guarded shot.",
    "Grab the offensive rebound: the shot clock resets to 14."
   ]
  },
