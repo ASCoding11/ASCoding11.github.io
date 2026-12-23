@@ -159,7 +159,7 @@
       '\t\tfloat soak = 1.0 - 0.42 * wetK * smoothstep( 0.35, 0.8, material.roughness ) * ( 1.0 - material.metalness ); material.diffuseColor *= soak; material.diffuseContribution *= soak; material.roughness = max( 0.045, material.roughness * ( 1.0 - 0.5 * wetK ) ); }', '#endif'].join('\n');
     SC.fog_fragment = [
       '#ifdef USE_FOG',
-      '\tvec3 fCol = hazeAt( normalize( vFogDir ) );',
+      '\tvec3 fCol = hazeAt( normalize( vFogDir ) ); fCol *= 1.0 - uHazeRing[33].y * smoothstep( 7000.0, 900.0, length( vFogDir ) );',
       '\t#if defined( TONE_MAPPING )',
       '\t\tfCol = toneMapping( fCol );',
       '\t#endif',
@@ -388,7 +388,7 @@
       clear(j ? 0.42 : 0.10, (i - 8) / 16 * TAU, _s); k = (j * 16 + i) * 3; hide = opaq * (j ? 0.8 : 0.72);
       var sq = 1 / (1 + lum(_s) * X * 0.24); for (c = 0; c < 3; c++) { v = _s[c] * X * WB[c] * sq; f[k + c] = (v * (1 - hide) + cl[c] * hide * 0.96) * (j ? 0.97 : 0.94) + dark[c] + S.glow[c] * (j ? 0.10 : 0.62); }
     }
-    f[96] = hz[0]; f[97] = 1 / hz[1]; f[98] = hz[2]; f[99] = turn / TAU;
+    f[96] = hz[0]; f[97] = 1 / hz[1]; f[98] = hz[2]; f[99] = turn / TAU; f[100] = 0.55 * ss(-el, -16, -3) * (1 - ss(-el, 4, 9)) * (1 - 0.7 * grey);   // (f[100]: how much darker the haze is in front of what stands near, while the sun is low: towers before a sunset are dark)
     R.fog.density = hz[0]; R.fog.color.setRGB(f[0], f[1], f[2]);
     R.hemi.color.setRGB(up[0], up[1], up[2]); R.hemi.groundColor.setRGB(gr[0], gr[1], gr[2]); R.hemi.intensity = amb; R.rimU.value.copy(R.hemi.color).multiplyScalar(0.34);
     var q = S.domeU; q.uSunD.value.copy(S.true); q.uSunK.value.set(sunT[0], sunT[1], sunT[2]).multiplyScalar(sk * 1.2); q.uMoonD.value.copy(S.moon); q.uMoonC.value.set(0.9, 0.95, 1).multiplyScalar(0.06 + 0.2 * S.lampK).multiplyScalar(ss(S.moon.y, 0, 0.1)); q.uFl.value = W.flash || 0; q.uStar.value = 0.10 * ss(-el, 8, 13);
@@ -408,7 +408,9 @@
   function start() {
     var X = S.X, d = airT.image.data, i, u = cloudM.uniforms, C = S.cloud, H = T.DataUtils.toHalfFloat; for (i = 0; i < NA * NE; i++) { d[i * 4] = H(Math.min(6000, (prev[i * 3] + (sky[i * 3] - prev[i * 3]) * go) * X * WB[0])); d[i * 4 + 1] = H(Math.min(6000, (prev[i * 3 + 1] + (sky[i * 3 + 1] - prev[i * 3 + 1]) * go) * X * WB[1])); d[i * 4 + 2] = H(Math.min(6000, (prev[i * 3 + 2] + (sky[i * 3 + 2] - prev[i * 3 + 2]) * go) * X * WB[2])); d[i * 4 + 3] = 15360; } airT.needsUpdate = true;
     u.uS.value.copy(S.true); u.uAz.value = Math.atan2(S.true.z, S.true.x); if (u.uS.value.y < 0.03) { u.uS.value.y = 0.03; u.uS.value.normalize(); }
-    var k = S.sc * 1.15; u.uSunCl.value.set(S.clT[0] * k, S.clT[1] * k, S.clT[2] * k); u.uUp.value.set(airUp[0] * X * WB[0], airUp[1] * X * WB[1], airUp[2] * X * WB[2]); u.uBelow.value.fromArray(S.groundV); u.uGlow.value.fromArray(S.glow); u.uDark.value.fromArray(S.dark);
+    // (from a little before the sun is down until a quarter of an hour after, it lights the clouds from below through all of the air: gold, then crimson)
+    var k = S.sc * 1.15, el = S.elev, ag = ss(el, -5.5, -1.2) * (1 - ss(el, 0.5, 3)) * (1 - 0.8 * (C.gloom || 0)) * lum(airUp) * X * 3.2, red = ss(-el, -1, 3), T0 = [S.clT[0] * k, S.clT[1] * k, S.clT[2] * k], dim = 1 - 0.6 * (ag > 0 ? ss(-el, -0.5, 1) : 0);
+    u.uSunCl.value.set(T0[0] * dim + ag * M.lerp(1.55, 1.75, red), T0[1] * dim + ag * M.lerp(0.72, 0.50, red), T0[2] * dim + ag * M.lerp(0.32, 0.33, red)); u.uUp.value.set(airUp[0] * X * WB[0], airUp[1] * X * WB[1], airUp[2] * X * WB[2]); u.uBelow.value.fromArray(S.groundV); u.uGlow.value.fromArray(S.glow); u.uDark.value.fromArray(S.dark);
     if (S.wasMoon) { u.uS.value.copy(S.moon); if (u.uS.value.y < 0.1) { u.uS.value.y = 0.1; u.uS.value.normalize(); } u.uSunCl.value.addScalar(0.02 * S.lampK); }
     u.uC.value.set(C.cover, C.dens, C.base, C.thick); u.uC2.value.set(C.high, C.gloom || 0, C.haze, 0); u.uWind.value.set(wx, wz); strip = 0;
   }

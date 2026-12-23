@@ -1,9 +1,9 @@
 # ---- things
-books|*|Strand Hogg Books|18 MILES-ISH OF BOOKS|b|p|red/white/white
+books|*|Dog-Eared Books|FOUR FLOORS, NO MAP|b|p|red/white/white
 books|*|Overdue Books|NEW & USED|y|p|darkgreen/gold/gold
 books|vil|Three Dead Poets|BOOKS|y|p|black/cream/red
 books|*|Spine & Dandy|BOOKSHOP|j|p|navy/white/white
-books|*|Barnes & Bowery|BOOKSELLERS|y|c|darkgreen/white/white
+books|*|Margin Notes|BOOKSELLERS|y|c|darkgreen/white/white
 books|stm eastv vil|Forbidden Asteroid Comics|COMICS · TOYS · GAMES|u|p|yellow/red/blue
 records|*|Vinyl Countdown|RECORDS|k|n|black/orange/white
 records|vil eastv les stm|Needle & Groove|LPS · 45S|l|p|orange/black/black
@@ -77,8 +77,8 @@ realestate|*|Pied & Terre|RESIDENTIAL|q|h|black/white/white
 psychic|*|PSYCHIC|PALM · TAROT · 2ND FLOOR|t|n|purple/pink/yellow
 psychic|*|Madame Knows Already|READINGS $10|p|n|navy/pink/blue
 garage|*|PARK|24 HRS · ENTER|a|b|yellow/black/red
-garage|*|Icon-ish Parking|MAX 1 HOUR $41|c|b|blue/white/white
-garage|*|Quick Park-ish|IN & OUT|c|b|yellow/red/black
+garage|*|Sleepy Meter Parking|MAX 1 HOUR $41|c|b|blue/white/white
+garage|*|Tight Squeeze Parking|IN & OUT|c|b|yellow/red/black
 garage|*|PARKING|EARLY BIRD SPECIAL|a|b|red/white/white
 autobody|*|FLAT FIX|TIRES · BRAKES|a|p|yellow/red/black
 autobody|*|Tenth Avenue Auto Glass|INSPECTION|c|p|white/blue/red
@@ -122,3 +122,9 @@ funeral|*|Late & Sons|FUNERAL HOME|y|g|black/gold/gold
 flagship|mid tsq fifth soho 34|Hudson Dry Goods Co.|FLAGSHIP|z|h|white/red/red
 flagship|mid tsq fifth 34|Mega-Mart Manhattan|FOUR FLOORS|c|c|red/white/white
 flagship|soho fifth|Pomme Frite Computer|COMPUTERS|j|h|white/grey/grey
+autobody|*|Meter Running Garage|TAXI REPAIRS · LEASES|b|p|yellow/black/black
+autobody|*|Hudson Bubbles Car Wash|HAND WASH · WAX|r|b|blue/white/yellow
+indian|curryhill|Gulab Jamun Junction|MITHAI · SWEETS · CHAI|Y|b|orange/white/yellow
+indian|curryhill|Basmati Blues|HALAL · TANDOOR|Y|b|darkgreen/yellow/white
+perfume wholesale|*|Sillage Village|PERFUME WHOLESALE|b|b|white/purple/magenta
+watches wholesale|*|Second Hand Second Hands|WATCHES · WHOLESALE ONLY|b|b|navy/yellow/white

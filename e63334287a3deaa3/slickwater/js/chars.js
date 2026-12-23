@@ -4,7 +4,7 @@
  * Assets (assets/people; licences in credits/people.md): the cast, the Bastion's guards, City Patrol, robbers and 44 New
  * Yorkers, one GLB each, made by tools/people, all on one 67-joint skeleton; and the motion library from Agent 00X
  * (anim.json + anim.bin). BODIES says who there is, KINDS which bodies a kind of person may have. Only some are there at
- * the start; the rest come while the game runs (C.loadLate), and a kind that is not there yet gives a New Yorker.
+ * the start; the rest come while the game runs (C.need asks for some at once), and a kind that is not there yet is a New Yorker until it is.
  *
  * Actor (1 unit = 1 m, feet at the origin, facing +Z, +X is the character's left):
  *   a.root                           Group to place in the world (position = feet, rotation.y = yaw)
@@ -70,10 +70,10 @@
   // by side are often two different men; the guests' clothes also take one of a few tints (`tints`: a body's own).
   var BODIES = {
     // Grand Burglary's own people (tools/people): a body, a head made from an invented face, and the shapes that move it
-    mara: { own: 1, fem: true }, jonah: { own: 1 },
+    mara: { own: 1, fem: true, late: true }, jonah: { own: 1, late: true },          // (the one you are comes before the title: C.first)
     odell: { own: 1, late: true }, nell: { own: 1, fem: true, late: true }, dov: { own: 1, late: true, wear: { glasses: 'clear' } }, fenn: { own: 1, fem: true, late: true }, hale: { own: 1, late: true }, marlow: { own: 1, fem: true, late: true },
     // the Bastion's guards; City Patrol; robbers
-    sentry: { own: 1 }, sentry2: { own: 1, fem: true }, enforcer: { own: 1 }, marksman: { own: 1 }, elite: { own: 1, shades: 1 },
+    sentry: { own: 1, late: true }, sentry2: { own: 1, fem: true, late: true }, enforcer: { own: 1, late: true }, marksman: { own: 1, late: true }, elite: { own: 1, shades: 1, late: true },
     patrol1: { own: 1, late: true, wear: { hat: 'patrol' } }, patrol2: { own: 1, late: true }, patrolf: { own: 1, fem: true, late: true, wear: { hat: 'patrol' } }, rob1: { own: 1, late: true }, rob2: { own: 1, fem: true, late: true },
     // other clothes for Mara and Jonah (js/wear.js): fetched when they are first put on
     mara_suit: { own: 1, fem: true, ask: 1 }, mara_guard: { own: 1, fem: true, ask: 1 }, mara_works: { own: 1, fem: true, ask: 1 }, jonah_suit: { own: 1, ask: 1 }, jonah_guard: { own: 1, ask: 1 }, jonah_works: { own: 1, ask: 1 }
@@ -83,9 +83,9 @@
     agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'], patrol: ['patrol1', 'patrol2', 'patrolf'], robber: ['rob1', 'rob2'],
     guest: [], party: [], waiter: []                                         // New Yorkers: filled below, and as they arrive
   };
-  // New Yorkers (tools/people/who.py, NY): 25 men and 19 women. Six come with the game; the rest arrive while it runs, a different
+  // New Yorkers (tools/people/who.py, NY): 25 men and 19 women. Four small ones come with the game; the rest arrive while it runs, a different
   // handful each time, as many as the machine has room for (each is some 12 MB of pictures on the graphics card).
-  var FIRST = ['nym06', 'nyf01', 'nym02', 'nyf09', 'nym11', 'nyf13'], ROOM = { low: 6, medium: 22, high: 44 };
+  var FIRST = ['nym06', 'nyf13', 'nym09', 'nyf04'], ROOM = { low: 6, medium: 22, high: 44 };
   (function () { for (var i = 1; i <= 44; i++) { var f = i > 25, n = (f ? 'nyf' : 'nym') + ('0' + (f ? i - 25 : i)).slice(-2); BODIES[n] = { own: 1, civ: true, fem: f, ny: 1, late: FIRST.indexOf(n) < 0, tints: [null] }; } })();
   KINDS.guest = KINDS.party = KINDS.waiter = FIRST.slice();
   var TINTS = [null, '#c9d6e8', '#ead9c4', '#b9b4ae', '#d8c0bd'];
@@ -108,7 +108,7 @@
   }
   C.load = function (onProgress) {
     if (C._p) return C._p;
-    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 8.4e5 }; files.forEach(function (n) { totals[n] = 2.5e5; });
+    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 8.4e5 }; files.push(C.first()); lateOnes(); files.forEach(function (n) { totals[n] = 2.5e5; });
     function prog(n, a, b) { seen[n] = a; if (b) totals[n] = b; var x = 0, y = 0; for (var k in totals) { x += Math.min(seen[k] || 0, totals[k]); y += totals[k]; } if (onProgress) onProgress(Math.min(0.99, x / y)); }
     C._p = (window.MeshoptDecoder ? Promise.resolve() : addScript(ASSETS + 'lib/meshopt_decoder.js')).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
       .then(function () {
@@ -122,19 +122,31 @@
     return C._p;
   };
 
-  // the bodies only one mission needs; until they are here (or if they never come) their kinds are played by the guests
+  // who you are when the game starts, by the save
+  C.first = function () { var w = RP.save && RP.save.you && RP.save.you.who; return w === 'mara' ? 'mara' : 'jonah'; };
+  // Everybody else comes once the title is up, one after the other (RP.sys.later, each as 'people:nell'): more ways of moving, the other one of the
+  // two, more of the crowd, the named ones, City Patrol, robbers, the guards. Who is asked for sooner comes at once: RP.Chars.need('nell', 'patrol')
+  // gives a Promise for those kinds (or bodies); a mission, or anything that knows a moment before, asks for its people and waits. Nobody is ever a
+  // box or missing: whoever is put into the world too early is a New Yorker, and turns into who they are when that body is here (Actor, _awaits).
   var ASKED = {};
-  C.fetch = function (n) { if (TEMPLATES[n]) return Promise.resolve(n); return ASKED[n] || (ASKED[n] = C.load().then(function () { return loadGLB(n, function () {}); }).then(function (g) { return template(n, g); }).then(function () { return n; }, function (e) { ASKED[n] = null; throw e; })); };
-  C.loadLate = function () {
-    return C._late || (C._late = C.load().then(function () {
-      // four at a time; one that does not come is left out, and the rest go on
-      var all = Object.keys(BODIES).filter(function (n) { return BODIES[n].late; }), ny = all.filter(function (n) { return BODIES[n].ny; }), i, j, x;
-      for (i = ny.length - 1; i > 0; i--) { j = Math.random() * (i + 1) | 0; x = ny[i]; ny[i] = ny[j]; ny[j] = x; }
-      ny.length = Math.min(ny.length, Math.max(0, (ROOM[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
-      var q = all.filter(function (n) { return !BODIES[n].ny; }).concat(ny), next = function () { var n = q.shift(); return n ? loadGLB(n, function () {}).then(function (g) { return template(n, g); }).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }).then(next) : null; };
-      return Promise.all([A.more(OWN + 'moves', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }), next(), next(), next(), next()]);
-    }).catch(function () {}));
+  function bring(n) { return loadGLB(n, function () {}).then(function (g) { return TEMPLATES[n] || template(n, g); }); }
+  C.fetch = function (n) {
+    if (TEMPLATES[n]) return Promise.resolve(n);
+    return ASKED[n] || (ASKED[n] = C.load().then(function () { return TEMPLATES[n] || bring(n); }).then(function () { ASKED[n] = null; return n; }, function (e) { ASKED[n] = null; throw e; }));     // (at once, beside whatever else is on its way)
   };
+  C.need = function () { var L = []; [].concat.apply([], arguments).forEach(function (k) { L = L.concat(KINDS[k] && k !== 'guest' && k !== 'party' && k !== 'waiter' ? KINDS[k] : BODIES[k] ? [k] : []); }); return Promise.all(L.map(C.fetch)); };
+  C.has = function (kind) { return (KINDS[kind] || [kind]).every(function (n) { return !!TEMPLATES[n]; }); };
+  function lateOnes() {
+    var all = Object.keys(BODIES).filter(function (n) { return BODIES[n].late && n !== C.first(); }), ny = all.filter(function (n) { return BODIES[n].ny; }), i, j, x, P = [];
+    for (i = ny.length - 1; i > 0; i--) { j = Math.random() * (i + 1) | 0; x = ny[i]; ny[i] = ny[j]; ny[j] = x; }
+    ny.length = Math.min(ny.length, Math.max(0, (ROOM[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
+    function put(n, rank) { P.push(RP.sys.later('people:' + n, function () { return C.fetch(n).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }); }, rank)); }
+    P.push(RP.sys.later('moves', function () { return A.more(OWN + 'moves', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }); }, 4));
+    ny.forEach(function (n, i) { put(n, i < 6 ? 5 : 20); });
+    all.forEach(function (n) { if (!BODIES[n].ny) put(n, n === 'mara' || n === 'jonah' ? 4 : /^patrol/.test(n) ? 40 : /^rob/.test(n) ? 45 : RP.Talk && RP.Talk.NAMES && RP.Talk.NAMES[n] || 'odell nell dov fenn hale marlow'.indexOf(n) >= 0 ? 30 : 60); });
+    C._late = Promise.all(P);
+  }
+  C.loadLate = function () { return C.load().then(function () { return C._late; }); };
 
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
   var REF_PELVIS = 0.8961;
@@ -508,8 +520,12 @@
   C.Actor = Actor;
   function Actor(kind, opts) {
     opts = opts || {};
-    var list = KINDS[kind] || [kind]; if (!TEMPLATES[list[0]]) list = KINDS.guest;
-    var name = opts.body || list[Math.floor(Math.random() * list.length)]; if (!TEMPLATES[name]) name = list[0]; var def = BODIES[name], tpl = TEMPLATES[name];
+    var list = KINDS[kind] || [kind], want = opts.body || null, here = list.filter(function (n) { return TEMPLATES[n]; }), name = want && TEMPLATES[want] ? want : here.length && !(want && BODIES[want]) ? here[Math.floor(Math.random() * here.length)] : null, me = this;
+    if (!name) {      // not here yet: a New Yorker of the same sex until they are
+      want = want && BODIES[want] ? want : BODIES[list[0]] ? list[Math.floor(Math.random() * list.length)] : null; here = KINDS.guest.filter(function (n) { return TEMPLATES[n]; }); var same = here.filter(function (n) { return want && !BODIES[n].fem === !BODIES[want].fem; }); if (same.length) here = same;
+      name = here[Math.floor(Math.random() * here.length)]; if (want) { this._awaits = want; C.fetch(want).then(function (n) { me._come(n); }).catch(function (e) { me._awaits = null; console.error('[people] ' + want, e); }); }
+    }
+    var def = BODIES[name], tpl = TEMPLATES[name];
     this.kind = kind; this.body = name; this.def = def;
     this.root = new T.Group();
     this._body(name, opts.tint);
@@ -560,6 +576,12 @@
       var hq0 = this.bones.Head.getWorldQuaternion(new T.Quaternion()), rq0 = this.root.getWorldQuaternion(new T.Quaternion());
       this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize();
     }
+  };
+  // the body that was waited for has come: be that person, in the same place and pose
+  Actor.prototype._come = function (n) {
+    if (this._awaits !== n || this.gone) return; if (this.rag || this.dead) { var a = this; setTimeout(function () { a._come(n); }, 700); return; }
+    this._awaits = null; this.dress(n); var def = this.def; this.sex = def.fem ? 'f' : 'm'; this.role = RP.Motion ? RP.Motion.roleOf(this.kind, n) : null; this._idleN = 'idle'; if (this.role) RP.Motion.take(this); else if (this.gait) this.gait('own');
+    if (def.wear || this.worn) this.wear(Object.assign({}, def.wear, this.worn)); if (def.shades) addShades(this);
   };
   // into other clothes: another body, in the same pose, place and moment
   Actor.prototype.dress = function (name) {
@@ -816,8 +838,9 @@
     // ---- LOD by camera distance
     var cam = RP.R && RP.R.camera;
     if (cam) {
-      var d = cam.position.distanceTo(this.root.position), L = RP.R.q ? RP.R.q.lod : C.lod;
-      var lvl = d < L[0] || this.isPlayer ? 0 : d < L[1] ? 1 : 2;
+      var d = cam.position.distanceTo(this.root.position), L = RP.R.q ? RP.R.q.lod : C.lod; // (on Low the camera behind you sees the lighter one: 6,000 triangles, not 28,000; passers-by take theirs sooner than people who matter)
+      var light = this.isPlayer && RP.R.qname === 'low', near = light ? 3.1 : this.def.civ ? L[0] * 0.6 : L[0];
+      var lvl = d < near * (this.lodLevel ? 1 : 1.1) || this.isPlayer && !light ? 0 : light ? 1 : d < L[1] ? 1 : 2;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
         this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
@@ -1645,7 +1668,7 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); };
+  AP.dispose = function () { this.gone = true; if (this.root.parent) this.root.parent.remove(this.root); };
 
   // ------------------------------------------------------------------ sunglasses
   // two curved lenses, a bridge and the arms back to the ears, set on the body's own eyes (tools/chars measures them)

@@ -186,7 +186,7 @@
     clothes: [0.12, 0.2, [['srack0', 0.25, 1.7, 0.8]]], shoes: [0.12, 0.3, []], jewelry: [0.12, 0.3, []], optician: [0.2, 0.55, []], books: [0.35, 0.35, [['sbooks', 0.75, 1.6, 0.65, 1]]], toys: [0.3, 0.3, []], souvenir: [0.4, 0.25, [['srack2', 0.85, 1.7, 0.8], ['scards', 0.8, 0.8, 0.8], ['scases', 0.35, 1.8, 0.6]]], electronics: [0.1, 0.2, []], furniture: [0.1, 0.15, []], fabric: [0.15, 0.3, [['sbolts', 0.75, 1.6, 0.7, 1]]], wholesale: [0.25, 0.15, [['sboxes0', 0.45, 1.5, 0.6], ['srack0', 0.25, 1.7, 0.8]]],
     supply: [0.15, 0.2, [['sboxes1', 0.4, 1.5, 0.6]]], tattoo: [0.1, 0.6, [['seasel1', 0.15, 0.8, 0.5]]], smoke: [0.3, 0.3, []], pets: [0.3, 0.35, []], leather: [0.4, 0.3, [['srack1', 0.85, 1.7, 0.8, 1], ['scases', 0.3, 1.8, 0.6]]], music: [0.1, 0.4, []], antiques: [0.25, 0.3, []], dollar: [0.35, 0.1, [['sboxes1', 0.5, 1.5, 0.6], ['sbrooms', 0.4, 1.4, 0.7], ['scases', 0.4, 1.8, 0.6]]], herbs: [0.25, 0.2, [['sboxes0', 0.7, 1.5, 0.6]]], vintage: [0.2, 0.35, [['srack0', 0.7, 1.7, 0.8]]], theatre: [0, 0.2, [['sropes', 0.8, 2.2, 3.1]]], hotel: [0, 0.3, [['shedge', 0.6, 1.3, 0.5]]], cosmetics: [0, 0.2, []], lighting: [0.1, 0.3, []], garage: [0, 0.75, []], sports: [0.1, 0.3, []], gym: [0, 0.3, []], clinic: [0.1, 0.2, []], school: [0.1, 0, []]
   };
-  var CANVAS = [[20, 60, 38], [110, 22, 26], [24, 34, 70], [28, 28, 30], [96, 74, 44], [70, 20, 34], [44, 66, 62], [150, 140, 120]], CHINA = { ct: 1 }, CHEAP = { can: 1, ct: 1, les: 1, har: 1, bow: 1, garment: 1, '34': 1 };
+  var CANVAS = [[20, 60, 38], [110, 22, 26], [24, 34, 70], [28, 28, 30], [96, 74, 44], [70, 20, 34], [44, 66, 62], [150, 140, 120]], CHINA = { ct: 1 }, CHEAP = { can: 1, ct: 1, les: 1, har: 1, bow: 1, garment: 1, '34': 1, whole: 1 };
   // what Canal Street sells on the sidewalk, in front of nearly anything
   var CANAL = [['sstall0', 0.5, 1.3, 0.95], ['sstall2', 0.5, 1.3, 0.95], ['sstall1', 0.6, 1.3, 0.95], ['scases', 0.3, 1.8, 0.6], ['srack2', 0.3, 1.7, 0.8]], STALLS = { souvenir: 1, electronics: 1, phone: 1, jewelry: 1, leather: 1, clothes: 1, shoes: 1, wholesale: 1, dollar: 1, cosmetics: 1, supply: 1, smoke: 1, sweets: 1, books: 1, toys: 1, optician: 1, hardware: 1, lighting: 1, furniture: 1 }, NIGHT = { tsq: 1, hk: 1 }, LIT = { bar: 1, diner: 1, pizza: 1, rest: 1, smoke: 1, theatre: 1, hotel: 1, deli: 1, fast: 1, garage: 1 };
   var hand = null;   // signs by kind, taken from the shops that have them: hand[kind][area] = [[sign, colours ...]]
@@ -198,13 +198,15 @@
     var h = S.head(), l = h.ups[kind]; if (!l) { l = hand[kind] && (hand[kind][area] || hand[kind]['*']); return l ? l[Math.floor(d * l.length)] : null; }
     var id = l[Math.floor(d * l.length)], g = h.signs[id], c = g[2].map(S.hex); return { s: id, style: S.STYLE[g[1]], small: g[4], ground: c[0], ink: c[1], second: c[2] || c[1], hours: kind === 'karaoke' ? [14, 28] : [9, 20] };
   }
+  var WORDS = { tsq: 0.5, hk: 0.3, j47: 0.55, '34': 0.35, garment: 0.15, whole: 0.3, stm: 0 };
   var TALL = null, ALIAS = { cafe: 'coffee', deli: 'bodega', shoes: 'shoes', super: 'supermarket', roast: 'roastmeat', rest: 'italian', gourmet: 'steak' };
   function pk(c) { return c[0] + c[1] * 256 + c[2] * 65536; }
 
   function work(t, f, out) {   // one front: its signs into out.s, its things into out.th
     var n = f.shops.length, r = function (i) { return S.rnd(f.id * 53 + 977, i); }, X0 = t.x0 + 128 + f.x, Z0 = t.z0 + 128 + f.z, yaw = Math.atan2(f.nx, f.nz), area = f.areas[0], B = new Uint8Array(t.wallBuf), wf = f.wall * 32, sd = B[wf + 18], fh = B[wf + 20] * 0.02 + 2, C = RP.City, shed = f.H > 16 && f.L > 7 && !(B[wf + 19] & 128) && RP.Fronts.shed(t, f.b, sd), i, esc = false;
     for (i = f.wall; i < f.wall + f.n; i++) if (B[i * 32 + 23] & 32) esc = true;
-    var up = f.gh + 0.5, china = CHINA[area] || f.areas[1] === 'ct', kt = area === 'kt', used = [], held = [];   // held: where something stands along the front
+    var up = f.gh + 0.5, china = CHINA[area] || f.areas[1] === 'ct', kt = area === 'kt', used = [], held = [], mk = area === 'stm' && X0 > 1243 && X0 < 1377;   // mk: St Mark's from Third to Second, where villagesmore.js hangs its own upright signs and puts out its own racks
+      // held: where something stands along the front
     function at(u, o) { return [X0 + f.dx * u + f.nx * o, Z0 + f.dz * u + f.nz * o]; }
     function sign(u, o, y, w, h, d, ty, cell, cols, hrs, turn, dice) { var p = at(u, o); out.s.push(p[0], y, p[1], yaw + (turn || 0), w, h, d, ty, cell[0], cell[1], cell[2], cell[3], cell[4], cell[5], hrs[0], hrs[1], pk(cols[0]), pk(cols[1]), pk(cols[2]), dice || 0); }
     function clear(u, d, w) { for (var a = -1; a <= 1; a++) for (var k = 0.7; k <= d + 0.01; k += 0.6) { var p = at(u + a * w, k), v = C.kind(p[0], p[1]); if (v !== 1 && v !== 6 && v !== 3 && !(v === 255 && k < 1) || k > 1.1 && C.height(p[0], p[1]) > 1) return false; } return true; }
@@ -227,9 +229,9 @@
         }
       }
       // ---- a sign over the sidewalk, at the shop's edge: its square sign, its trade's picture, or its name from the top down
-      var pb = w[1] * (s.posh ? 0.5 : 1) * (NIGHT[area] && LIT[K] ? 1.7 : area === 'mid' ? 1.1 : 1), edge = q(8) < 0.5 ? u0 + 0.25 : u0 + sw - 0.25;
+      var pb = area === 'j47' && K === 'jewelry' ? 0.9 : w[1] * (s.posh ? 0.5 : 1) * (NIGHT[area] && LIT[K] ? 1.7 : area === 'mid' ? 1.1 : 1), edge = q(8) < 0.5 ? u0 + 0.25 : u0 + sw - 0.25;
       if (sg && q(9) < pb && !(awn && !plain) && sw > 2.6 && used.every(function (e) { return Math.abs(e - edge) > 2.4; }) && clear(edge, 1.3, 0.2)) {
-        var y0 = Math.max(2.65, sy0 - 0.1), vert = (K === 'bar' || K === 'hotel' || K === 'garage' || K === 'theatre' || K === 'diner' || NIGHT[area] && LIT[K] && q(10) < 0.6 || q(10) < 0.25) && wide < 0.62 && !esc && f.H > 9, sq = sg[5]; used.push(edge);
+        var y0 = Math.max(2.65, sy0 - 0.1), vert = (K === 'bar' || K === 'hotel' || K === 'garage' || K === 'theatre' || K === 'diner' || NIGHT[area] && LIT[K] && q(10) < 0.6 || q(10) < 0.25) && wide < 0.62 && !esc && !mk && f.H > 9, sq = sg[5]; used.push(edge);
         if (vert) { var bh = Math.min(0.62, (f.H - up - 1) / (8 * wide + 0.4)); sign(edge, 0.12 + bh * 0.55, up, bh * 1.05, bh * (8 * wide + 0.5), 0.2, 1, upright(s.s, s.style === 7 ? 0 : s.style, bh, Math.floor(s.s / 128)), cols, s.hours, PI / 2); }
         else if (sq >= 0) sign(edge, 0.2 + 0.55, y0, 1.06, 0.6, 0.09, 1, [(sq % 8) * 0.125, 0.375 + Math.floor(sq / 8) * 0.0625, 5, (s.style === 7 ? 0 : s.style) + 16, 1.0, 0.5], cols, s.hours, PI / 2);
         else if (s.K.icon < 28) sign(edge, 0.2 + 0.36, y0, 0.68, 0.68, 0.09, 1, [(s.K.icon % 16) * 0.0625, 0.875 + Math.floor(s.K.icon / 16) * 0.0625, 5, (q(11) < 0.35 ? 4 : s.style === 1 ? 1 : 0) + 24, 0.52, 0.52], cols, s.hours, PI / 2);
@@ -239,7 +241,7 @@
       // ---- what is put out in front, between the door and the shop's ends
       var door = u0 + pier + 0.55 + s.door * Math.max(0, sw - 2 * pier - 1.1), zones = [[u0 + pier + 0.05, door - 0.65], [door + 0.65, u0 + sw - pier - 0.05]].sort(function (a, b) { return (b[1] - b[0]) - (a[1] - a[0]); });
       (area === 'can' && STALLS[K] ? w[2].concat(CANAL) : w[2]).forEach(function (g, gi) {
-        var pr = g[1]; if (K === 'clothes' && !CHEAP[area]) return; if (s.posh && /rack|box|ice|fruit/.test(g[0])) pr *= 0.2; if (g[0] === 'stable1' && (area === 'li' || area === 'vil')) pr = 0.85; if (q(20 + gi) > pr) return;
+        var pr = g[1]; if (K === 'clothes' && !CHEAP[area]) return; if (s.posh && /rack|box|ice|fruit/.test(g[0])) pr *= 0.2; if (g[0] === 'stable1' && (area === 'li' || area === 'vil')) pr = 0.85; if (mk && g[0] !== 'bike' && !/easel/.test(g[0])) return; if (q(20 + gi) > pr) return;
         var got = false, ov = /stall/.test(g[0]) ? pier : 0; zones.forEach(function (z, zi) {   // (a stall may stand in front of the piers too)
           while (z[1] - z[0] + ov >= g[2] && (g[4] || !got)) {
             var over = Math.max(0, g[2] - (z[1] - z[0])), u = z[0] + g[2] / 2 - (zi === 0 && z[0] < mid && z[1] < door ? over : 0); z[0] += g[2] + 0.06; if (held.some(function (e) { return Math.abs(e[0] - u) < (e[1] + g[2]) / 2; })) continue; if (!clear(u, g[3] + 1.0, g[2] / 2)) break; var p = at(u, 0.03), m = g[0], id = Math.floor(z[0] * 7) + zi * 3;
@@ -268,10 +270,11 @@
       var s2 = upstairs(list[i], area, r(60 + i)); if (!s2) continue; var w2 = S.head().signs[s2.s][3] / 512, mw = Math.min(f.L * (esc ? 0.34 : 0.62), 7), h2 = Math.min(kt ? 0.72 : 0.56, mw / (8 * w2 + 0.6)), ww = h2 * 8 * w2 + 0.4; if (h2 < 0.2) continue;
       sign(esc ? (r(70 + i) < 0.5 ? ww / 2 + 0.3 : f.L - ww / 2 - 0.3) : f.L / 2, 0.02, f.gh + i * fh + 0.02, ww, h2 * 1.12, 0.1, 0, line(s2, h2), [s2.ground, s2.ink, s2.second], s2.hours);
     }
-    if ((china || kt || area === 'can' || area === 'bow') && f.L > 4 && fl > 1) {
-      var tl = TALL.filter(function (t) { return t.areas.indexOf(china ? 'ct' : area) >= 0; }); [0.32, f.L - 0.32].forEach(function (u, side) {
-        if (!tl.length || r(80 + side) > (kt ? 0.6 : china ? 0.5 : 0.3) || used.some(function (e) { return Math.abs(e - u) < 1.6; }) || !clear(Math.max(0.4, Math.min(f.L - 0.4, u)), 1.3, 0.2)) return;
-        var kn = f.shops.map(function (s) { return ALIAS[s.K.name] || s.K.name; }), own = tl.filter(function (t) { return t.kinds.some(function (k) { return kn.indexOf(k) >= 0; }); }), a = own.length ? own : tl, t2 = a[Math.floor(r(82 + side) * a.length)], h3 = 0.62 + r(84 + side) * 0.3, len = t2.w / 512 * 8 + 0.35; h3 = Math.min(h3, (f.H - up - 0.8) / len); if (h3 < 0.35) return; m = Math.floor(r(86 + side) * 2) * fh * 0.5; if (up + m + len * h3 > f.H - 0.6) m = 0;
+    var word = !china && WORDS[area];   // elsewhere in the loud streets one word, a trade that is really there: BAR, PIZZA, DIAMONDS
+    if ((china || kt || area === 'can' || area === 'bow' || word) && f.L > 4 && fl > 1) {
+      var tl = TALL.filter(function (t) { return t.areas.indexOf(china ? 'ct' : word ? '*' : area) >= 0; }); [0.32, f.L - 0.32].forEach(function (u, side) {
+        if (!tl.length || r(80 + side) > (word ? word : kt ? 0.6 : china ? 0.5 : 0.3) || used.some(function (e) { return Math.abs(e - u) < 1.6; }) || !clear(Math.max(0.4, Math.min(f.L - 0.4, u)), 1.3, 0.2)) return;
+        var kn = f.shops.map(function (s) { return ALIAS[s.K.name] || s.K.name; }), own = tl.filter(function (t) { return t.kinds.some(function (k) { return kn.indexOf(k) >= 0; }); }), a = own.length ? own : tl; if (word && (!own.length || esc)) return; var t2 = a[Math.floor(r(82 + side) * a.length)], h3 = 0.62 + r(84 + side) * 0.3, len = t2.w / 512 * 8 + 0.35; h3 = Math.min(h3, (f.H - up - 0.8) / len); if (h3 < 0.35) return; m = Math.floor(r(86 + side) * 2) * fh * 0.5; if (up + m + len * h3 > f.H - 0.6) m = 0;
         sign(u, 0.14 + h3 * 0.56, up + m, h3 * 1.12, len * h3, 0.2, 1, upright(t2.i, t2.style, h3, 5), [t2.c[0], t2.c[1], t2.c[2] || t2.c[1]], [8, 26], PI / 2);
       });
     }
