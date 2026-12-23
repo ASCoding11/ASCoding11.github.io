@@ -18,7 +18,7 @@
     L = L || S.P; out = out || {}; var b = 1e18, k = 0; for (var i = 0; i < L.length; i += 2) { var dx = L[i] - x, dz = L[i + 1] - z, d = dx * dx + dz * dz; if (d < b) { b = d; k = i; } }
     out.x = L[k]; out.z = L[k + 1]; out.d = Math.sqrt(b); return out;
   };
-  S.past = function (x, z, d) { return x > 1450 && z < 5700 ? RP.Roads.over(x, z) > 0 : d > LIMIT; };
+  S.past = function (x, z, d) { return RP.Roads.over(x, z) > 0 || d > LIMIT && !(x > 1450 && z < 5700); };
   S.swim = function (p, dt) {
     if (busy) return true;
     if (p.st < dt * 2) { wait = 0; told = false; }
