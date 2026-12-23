@@ -409,5 +409,6 @@
 {"area": "chelsea", "name": "The Goelets' arches, Broadway and 20th", "at": [700, 1.7, 1985, 130, 28]},
 {"area": "chelsea", "name": "The druggist's tower, Broadway and 18th", "at": [730, 1.7, 2142, 55, 32]},
 {"area": "chelsea", "name": "The humour magazine's building, Fifth and 16th", "at": [592, 1.7, 2296, 305, 28]},
+{"area": "central park", "name": "The Reservoir's running track", "at": [439.6, 1.8, -4084.6, 165, 0]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
