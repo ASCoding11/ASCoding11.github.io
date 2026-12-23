@@ -114,7 +114,7 @@
   const C = () => window.BackRoomCosmetics, WL = () => window.BackRoomWallet;
   const item = L => shopKnown && C() ? C().catalogItems('ironwing').find(i => i.id === L.id) || null : null;
   const shopOpen = () => { const B = shopKnown && C() && C().BACKEND.ironwing; return !!(B && B.live && C().on()); };
-  const owned = L => shopOpen() && C().owned().items.indexOf(L.id) >= 0;
+  const owned = L => shopOpen() && !!(window.GameShop && GameShop.OPEN && GameShop.can(L.id) || C().owned().items.indexOf(L.id) >= 0);   // (GameShop.can: just won in the shop, while the wallet here is still catching up)
   function may(L) {      // may this player wear it?
     if (L.earn) return earned(L) || IW.lockerPass();
     if (!shopKnown) return false;      // not known yet: the plain aircraft until the shop's files have answered

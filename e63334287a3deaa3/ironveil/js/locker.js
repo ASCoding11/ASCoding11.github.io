@@ -22,7 +22,7 @@
   const wear = load(), save = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, wear: wear })); } catch (e) {} };
   const Cos = () => window.BackRoomCosmetics || null, Wal = () => window.BackRoomWallet || null;
   const selling = (it) => { const C = Cos(); return !!(PUBLIC && C && C.on() && C.BACKEND[it.game] && C.BACKEND[it.game].live); };
-  const owned = (it) => { const C = Cos(); return !!(C && C.on() && C.owned().items.indexOf(it.id) >= 0); };
+  const owned = (it) => { const C = Cos(); return !!(C && C.on() && (window.GameShop && GameShop.OPEN && GameShop.can(it.id) || C.owned().items.indexOf(it.id) >= 0)); };   // (GameShop.can: just won in the shop, while the wallet here is still catching up)
   const mine = (it) => !PUBLIC || (it.earn ? L.earned(it) : owned(it));      // (shut: a captain tries anything)
   const worn = (slot) => { const it = L.byId[wear[slot]]; return it && it.slot === slot ? it : null; };
   /* what is drawn: what is worn and yours, with whatever is being looked at on this screen over it */

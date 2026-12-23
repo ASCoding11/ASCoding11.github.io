@@ -311,6 +311,9 @@
   document.addEventListener('backroom:lang', function () { button(); tell(); if (root && !root.hidden) draw(); });
   document.addEventListener('backroom:cosmetics', function () { put(); });
   document.addEventListener('backroom:wallet', function () { if (root && !root.hidden) draw(); });        // back from the shop with something new
-  document.addEventListener('gameshop:wear', function (e) { var it = e.detail && BY[e.detail.id]; if (it && owns(it)) { wear(it.slot, it); if (root && !root.hidden) again(); e.preventDefault(); } });
+  document.addEventListener('gameshop:wear', function (e) {   // "Wear it" in the shop, just after a drop. (The wallet here may take a moment to hear of it.)
+    var it = e.detail && BY[e.detail.id]; if (!it) return; e.preventDefault();
+    var go = function () { if (!wear(it.slot, it)) return false; if (root && !root.hidden) again(); return true; }; if (!go()) setTimeout(go, 1500);
+  });
   access();
 })();

@@ -109,7 +109,7 @@
   }
 
   // ---------------- The button ----------------
-  var GEM = '<svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.12em;margin-inline-end:.4em;flex:none"><path d="M8 1 L14 6 L8 15 L2 6 Z" fill="#2FBF71"/><path d="M8 1 L10.5 6 L8 15 L5.5 6 Z" fill="#7CF0B0" opacity=".7"/></svg>';
+  var GEM = '<svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.12em;margin-inline-end:.4em;flex:none;stroke:none"><path d="M8 1 L14 6 L8 15 L2 6 Z" fill="#2FBF71"/><path d="M8 1 L10.5 6 L8 15 L5.5 6 Z" fill="#7CF0B0" opacity=".7"/></svg>';
   var btn = null, pin = null, AFTER = D.after || '#brlb-open';
   function find() { var l = AFTER.split('|'); for (var i = 0; i < l.length; i++) { var e = l[i].trim() && document.querySelector(l[i].trim()); if (e) return e; } return null; }
   function make() {

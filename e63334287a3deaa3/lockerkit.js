@@ -367,6 +367,7 @@
       else if (counter('wins') >= 3 && !S.q) { S.q = 1; save(); putNote(host, T('There are other looks to try in the Locker.'), 'Open Locker', open); }   // once, ever
     }
 
+    if (window.GameShop && GameShop.onChange) GameShop.onChange(refresh);
     document.addEventListener('backroom:wallet', refresh); document.addEventListener('backroom:cosmetics', refresh); document.addEventListener('backroom:prices', refresh);
     document.addEventListener('backroom:lang', function () { if (isOpen()) { draw(); marks(); } });
     document.addEventListener('gameshop:wear', function (e) {   // "Wear it" in the shop, just after a drop
