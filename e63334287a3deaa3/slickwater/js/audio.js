@@ -272,6 +272,7 @@
     if (e.positionX) { e.positionX.value = p.x; e.positionY.value = p.y; e.positionZ.value = p.z; e.forwardX.value = f.x; e.forwardY.value = f.y; e.forwardZ.value = f.z; e.upX.value = u.x; e.upY.value = u.y; e.upZ.value = u.z; }
     else { e.setPosition(p.x, p.y, p.z); e.setOrientation(f.x, f.y, f.z, u.x, u.y, u.z); }
     for (var i = 0; i < live.length; i++) { var w = live[i].at; if (w && live[i].end > ctx.currentTime) { _w.x = w.o.x; _w.y = w.o.y + w.y; _w.z = w.o.z; place3(w.p, _w); } }      // (o.follow: somebody who talks as they walk)
+    if (!air.asked && RP.live && !held && (RP.G.guards && RP.G.guards.length && ctx.currentTime > 20 || ctx.currentTime > 100)) dispatch();      // (there before somebody needs it: the first call of the night used to be a crackle)
     reasons(); lungs(); airing(); if (ctx.currentTime > lookT || ctx.currentTime < lookT - 5) { lookT = ctx.currentTime + 0.35; var k = A.look(p.x, p.y, p.z); if (k !== A.place) go(k); }
   };
   A.at = function (x, y, z) { L.x = x; L.y = y; L.z = z; }; A.go = function (k) { go(k); };        // (tests)
