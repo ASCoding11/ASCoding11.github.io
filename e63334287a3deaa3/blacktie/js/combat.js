@@ -262,10 +262,16 @@
   };
   function swap(a, b) { ['P', 'n', 'end', 'first', 'v'].forEach(function (k) { var x = a[k]; a[k] = b[k]; b[k] = x; }); }
   // what the crosshair means to somebody about to throw: the ground there, also below a wall or a man it is on; a sticky
-  // charge goes for the spot itself. Out of reach it is thrown that way as far as it will go
+  // charge goes for the spot itself. What he stands right behind and can throw over (the wall he crouches at, a parked van)
+  // is looked past. Out of reach it is thrown that way as far as it will go
+  C.OVER = 2.1;   // m above his feet: what he can still reach over
+  var _past = [], PAST = { skip: function (b) { return _past.indexOf(b) >= 0; } };
   C.throwSpot = function (kind, out) {
-    var ray = RP.Cam.aimRay(), pt = RP.Cam.aimPoint(ray, 60), d = ray.dir;
-    out.copy(pt); if (kind === 'sticky') return out;
+    var p = RP.G.player, ray = RP.Cam.aimRay(), d = ray.dir, o = RP.Cam.aimStart(ray, out), h, e, pt; _past.length = 0;
+    do h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, 60, PAST);
+    while (h && h.box && kind !== 'sticky' && h.box.y1 < p.pos.y + C.OVER && Math.hypot(h.x - p.pos.x, h.z - p.pos.z) < 2.2 && _past.push(h.box) < 4);
+    e = C.hitEnts(o, d, h ? h.t : 60, p); if (e) out.copy(e.point); else if (h) out.set(h.x, h.y, h.z); else out.addScaledVector(d, 60);
+    pt = out; if (kind === 'sticky') return out;
     var l = Math.hypot(d.x, d.z) || 1, g = W.ground(pt.x - d.x / l * 0.2, pt.z - d.z / l * 0.2, pt.y + 0.25, 0.2), drop = pt.y - g.y;
     if (drop > 0.12 && drop < 2.4) out.set(pt.x - d.x / l * 0.2, g.y, pt.z - d.z / l * 0.2);
     return out;

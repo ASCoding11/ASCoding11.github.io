@@ -373,11 +373,11 @@
     speed(p.vehicle);
     // ---- prompts
     if (RP.touch) {
-      if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');
+      if (lob) useButton('reload', t('Put it away')); else if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');
       cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover');
     } else {
       var pr = '';
-      if (lob) pr = t('Let go to throw') + keyCap('reload') + t('Put it away');
+      if (lob) pr = t(p.lob.me ? 'Too close to you' : 'Let go to throw') + keyCap('reload') + t('Put it away');
       else if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
       else if (H.interact) pr = keyCap('interact') + esc(H.interact);
       else if (d.melee && RP.AI.squad.brawl) pr = keyCap('fire') + t('Strike') + keyCap('jump') + t('Dodge');

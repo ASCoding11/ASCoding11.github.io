@@ -4,6 +4,7 @@
  *   seen    every action, at 60 down to 12 frames a second: one press is seen by exactly one step
  *   does    what comes of it: Sneak goes on, then off; the car is got into, then out of; the last weapon comes back
  *   touch   the same with a finger on the real buttons
+ *   short   a press that starts and ends between two frames still counts, on keys, mouse and fingers; so does one that follows at once
  *   ctrl    sneaking on Ctrl doesn't set off the browser's own shortcuts, and leaving the page then asks first
  */
 const { ok, page, run } = require('./lib'), RATES = [60, 45, 40, 30, 24, 20, 15, 12];
@@ -49,6 +50,21 @@ run({
         return sneak(finger('stealth'), fps); }, fps);
       ok(r === 0, 'the Sneak button at ' + fps + ' frames a second', r);
     }
+  },
+  async short(b) {
+    const p = await page(b, { touch: true, w: 844, h: 390 }), r = await p.evaluate(() => {
+      const t = __RP__, bad = []; t.start('free'); RP._noDraw = true; RP.AI.step = RP.AI.stepCivs = () => {}; RP.G.player.hp = 1e9; let act = '', seen = 0; const st = RP.Player.step;
+      RP.Player.step = function () { if (RP.In.pressed(act)) seen++; return st.apply(this, arguments); };
+      const key = code => on => window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code, bubbles: true, cancelable: true }));
+      const mouse = button => on => (on ? RP.In.canvas : window).dispatchEvent(new MouseEvent(on ? 'mousedown' : 'mouseup', { button, bubbles: true }));
+      const finger = a => { const el = document.querySelector('#touch [data-act="' + a + '"]'); return on => { const T = new Touch({ identifier: 7, target: el, clientX: 700, clientY: 200 });
+        el.dispatchEvent(new TouchEvent(on ? 'touchstart' : 'touchend', { bubbles: true, cancelable: true, touches: on ? [T] : [], targetTouches: on ? [T] : [], changedTouches: [T] })); }; };
+      const all = [['reload', key('KeyR')], ['throw', key('KeyG')], ['cover', key('KeyQ')], ['melee', key('KeyT')], ['fire', mouse(0)], ['reload', finger('reload')], ['throw', finger('throw')], ['cover', finger('cover')], ['jump', finger('jump')], ['fire', finger('fire')]];
+      let n = 0; for (const fps of [60, 20, 12]) for (const [a, press] of all) {
+        act = a; seen = 0; n++; press(true); press(false); t.step(Math.ceil(fps / 2), 1 / fps); if (seen !== 1) bad.push(a + ' at ' + fps + ', down and up between frames: ' + seen);
+        seen = 0; press(true); t.step(3, 1 / fps); press(false); press(true); t.step(3, 1 / fps); press(false); t.step(Math.ceil(fps / 2), 1 / fps); if (seen !== 2) bad.push(a + ' at ' + fps + ', up and down again between frames: ' + seen); }
+      return { bad, n }; });
+    ok(r.n === 30 && !r.bad.length, 'a press shorter than a frame is a press', [r.n, r.bad.slice(0, 12)]);
   },
   async ctrl(b) {
     const p = await page(b), r = await p.evaluate(() => {

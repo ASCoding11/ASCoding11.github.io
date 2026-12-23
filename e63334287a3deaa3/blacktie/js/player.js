@@ -893,14 +893,16 @@
     if (L.way.near) RP.Combat.throwTo(L.id, handOut(p, L.way.to, _hand, -2.4), L.way.to, L.way);
   }
   // where the hand opens, for somebody facing `to`: over the left shoulder, an arm's length forward; over the top of low
-  // cover; and never beyond a wall he stands against
+  // cover, or at the end of a raised arm where what is in front of him is taller than his shoulder but not than his reach
+  // (C.throwSpot looks past the same things); and never beyond a wall he stands against
   function handOut(p, to, out, side) {
     if (p.state === 'drive') { p.actor.bones.hand_l.getWorldPosition(out); out.y += 0.3; return out; }
     var y = Math.atan2(to.x - p.pos.x, to.z - p.pos.z), c = p.cover, low = p.stealth || (c && !c.entering && c.low), up = low ? 1.48 : 1.67, s = low ? 0.15 : 0.22, f = low ? 0.35 : 0.41;
     if (c && c.low) up = Math.max(1.25, c.top + 0.2);
     s *= side; out.set(p.pos.x + Math.cos(y) * s + Math.sin(y) * f, p.pos.y + up, p.pos.z - Math.sin(y) * s + Math.cos(y) * f);
-    var dx = out.x - p.pos.x, dz = out.z - p.pos.z, l = Math.hypot(dx, dz), h = W.ray(p.pos.x, out.y, p.pos.z, dx / l, 0, dz / l, l + 0.06);
-    if (h) { l = Math.max(0, h.t - 0.08) / l; out.x = p.pos.x + dx * l; out.z = p.pos.z + dz * l; }
+    var dx = out.x - p.pos.x, dz = out.z - p.pos.z, l = Math.hypot(dx, dz), h = W.ray(p.pos.x, out.y, p.pos.z, dx / l, 0, dz / l, l + 0.3);
+    if (h && h.box && !low && h.box.y1 < p.pos.y + RP.Combat.OVER) { out.y = h.box.y1 + 0.14; h = W.ray(p.pos.x, out.y, p.pos.z, dx / l, 0, dz / l, l + 0.06); }
+    if (h && h.t < l + 0.06) { l = Math.max(0, h.t - 0.08) / l; out.x = p.pos.x + dx * l; out.z = p.pos.z + dz * l; }
     return out;
   }
   function dropThrow(p) {

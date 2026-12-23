@@ -238,7 +238,7 @@
   function stepLob(dt) {
     var S = F.lob, p = RP.G.player, L = RP.G.running && p && p.alive && p.lob && p.lob.show ? p.lob : null, u = S.u;
     S.k = L ? Math.min(1, S.k + dt * 7) : 0; S.mesh.visible = !!L; if (!L) return;
-    var way = L.way, P = way.P, n = way.n / 3, k = 0, run = 0, i, j, d, e = way.end, f = way.first, sticky = L.id === 'sticky', hot = false, A = S.A, B = S.B;
+    var way = L.way, P = way.P, n = way.n / 3, k = 0, run = 0, i, j, d, e = way.end, f = way.first, sticky = L.id === 'sticky', hot = false, me = L.id !== 'smoke' && P[1] - e.y < 4 && e.distanceTo(p.pos) < 4.2, A = S.A, B = S.B;
     function seg(ax, ay, az, wa, bx, by, bz, wb) { if (k >= LOBN) return; var q = k++ * 4; A[q] = ax; A[q + 1] = ay; A[q + 2] = az; A[q + 3] = wa; B[q] = bx; B[q + 1] = by; B[q + 2] = bz; B[q + 3] = wb; }
     for (i = 1; i < n; i++) { j = i * 3; d = Math.hypot(P[j] - P[j - 3], P[j + 1] - P[j - 2], P[j + 2] - P[j - 1]); if (d < 1e-4) continue; seg(P[j - 3], P[j - 2], P[j - 1], way.near ? -1 : run, P[j], P[j + 1], P[j + 2], way.near ? -1 : run + d); run += d; if (way.near && f && run > f.run) break; }
     if (way.near && f) {   // (a cross where it is stopped)
@@ -255,8 +255,9 @@
         px = x; py = y; pz = z;
       }
     }
-    var c = way.near ? [0.75, 0.78, 0.82] : hot ? [2.4, 0.5, 0.1] : [2, 1.2, 0.26];
-    u.uCol.value.set(c[0], c[1], c[2]); u.uW.value = hot ? 4 : 3; u.uA.value = S.k * (way.near ? 0.65 : 1); u.uAt.value = (RP.G.time * 1.6) % 1000;
+    // (it pulses when it would reach you too)
+    var c = way.near ? [0.75, 0.78, 0.82] : hot || me ? [2.4, 0.5, 0.1] : [2, 1.2, 0.26];
+    u.uCol.value.set(c[0], c[1], c[2]); u.uW.value = hot ? 4 : 3; u.uA.value = S.k * (way.near ? 0.65 : me ? 0.65 + 0.35 * Math.sin(RP.G.time * 14) : 1); L.me = me && !way.near; u.uAt.value = (RP.G.time * 1.6) % 1000;
     u.uPix.value = 2 * Math.tan(R.camera.fov * Math.PI / 360) / M.clamp(R.renderer.domElement.height, 420, 1000);
     S.g.instanceCount = k; S.g.attributes.iA.needsUpdate = S.g.attributes.iB.needsUpdate = true;
   }
