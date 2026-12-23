@@ -44,6 +44,7 @@
         if (o.more) o.more(k, function (i) { var s = V.side(P, i); return V.front(k, s[0], s[1]); }); k.at();
       } });
   }
+  V.tiers = make;   // (chelsea-gramercy.js builds with it too)
   function oct(k, x, z, prof, s) { k.lathe(x, z, prof, 8, s, { flat: true, turn: PI / 8 }); }
   function round(k, x, z, r, n, fn) { for (var i = 0; i < n; i++) { k.at(x, z, i * 2 * PI / n); fn(r); } k.at(); }
   // ------------------------------------------------------------------ the telegraph company's office (Henry Hardenbergh, 1884), Fifth and 23rd: red brick laced with white stone under a steep gable
@@ -158,7 +159,7 @@
   make('corner79', { x: 626.9, z: 2320, P: [647.8, 2296.8, 648, 2328.4, 599.4, 2329.6, 599.2, 2297.1], F: [[2, 5], [3, 8]], H: 73, high: 70, back: 'lfbuffP',
     T: [[0, 5.2, 'lflimeG', 1, 1], [5.2, 10.6, 'owlime', 3, 1, { pil: 0.75, s: 'ffStoneP' }], [10.6, 15, 'owlime', 2, 1], [15, 19.4, 'owlime', 2, 1], [19.4, 48, 'ffStone', 3, 7, { pil: 0.6, s: 'ffStoneP' }], [48, 52.4, 'owlime', 2, 1], [52.4, 57, 'owlime', 2, 1], [57, 66, 'ffStone', 3, 2, { pil: 0.6, s: 'ffStoneP' }], [66, 73, 'owlime', 2, 1, { pil: 0.4, s: 'ffStoneP' }]], bands: [[10, 'ffStoneP', 0.9, 0.9], [14.7, 'ffStoneP'], [19, 'ffStoneP', 0.5, 0.5], [47.7, 'ffStoneP', 0.5, 0.5], [52, 'ffStoneP', 0.9, 0.8], [56.7, 'ffStoneP'], [65.7, 'ffStoneP', 0.7, 0.7], [72.4, 'ffStoneP']], teeth: [[9.7, 'ffStoneP', 1.1, 0.8], [51.8, 'ffStoneP', 2.2, 0.7]], shops: ['BLOOMERS', null, null, null, 'BUTTON IT'], shopSides: 0, sign: 4.4, roof: function (k) { k.prism([606, 2322.1, 648, 2322.1, 647.6, 2328, 606, 2329], 73, 77.6, 'lfbuffP', { top: 'gravel' }); D.tank(k, 625, 2308, 73, 2.7); } });
   // Gramercy Park South and Irving Place (1927): seventeen floors of red brick on limestone, stepped back at the top behind balustrades
-  make('residence18', { x: 1033.3, z: 2021.7, P: [1039.6, 2001.1, 1039.6, 2040.4, 1027.5, 2040.4, 1027.7, 2001.1], F: [[2, 9], [3, 3]], H: 51.2, high: 50, back: 'lfredP',
+  make('residence18', { x: 1033.3, z: 2021.7, P: [1039.6, 2001.1, 1039.6, 2040.4, 1027.5, 2040.4, 1027.7, 2001.1], F: [[3, 3], [0, 9]], H: 51.2, high: 50, back: 'lfredP',
     T: [[0, 4.4, 'owlimeA', 1, 1], [4.4, 8.4, 'owlime', 1, 1], [8.4, 43, 'owred', 1, 10], [43, 51.2, 'owred', 1, 2, { hood: 'flat', s: 'lflimeP' }]], bands: [[4.2, 'lflimeP'], [8.1, 'lflimeP', 0.6, 0.6], [42.6, 'lflimeP', 0.5, 0.5], [50.4, 'lflimeP', 0.8, 0.8]],
     roof: function (k) { var U = [1039.6, 2010, 1039.6, 2034, 1029.2, 2034, 1029.2, 2010]; k.prism(U, 51.2, 55, 'owred', { fl: 1, top: 'gravel' }); D.crown(k, U, 54.6, 'lflimeP', 0.4); k.prism([1039, 2015, 1039, 2028, 1030.4, 2028, 1030.4, 2015], 55, 60.8, 'owredA', { fl: 1, top: 'gravel' }); D.crown(k, [1039, 2015, 1039, 2028, 1030.4, 2028, 1030.4, 2015], 60.2, 'lflimeP', 0.5); },
     more: function (k, front) { var l = front(3), m = l / 2; V.ring(k, m, 3, 2, 0.35, 0.4, 'lflimeP', { n: 8, key: true }); k.quad([m - 0.95, 0.15, 0.1], [m + 0.95, 0.15, 0.1], [m + 0.95, 3, 0.1], [m - 0.95, 3, 0.1], 'vDoor'); [-1.5, 1.5].forEach(function (d) { V.half(k, m + d, 0.22, 0.1, 4, 'lflimeP', { n: 4 }); }); V.slab(k, m - 2, m + 2, 4, 4.5, 0.7, 'lflimeP', { under: true }); V.awning(k, m - 1.1, m + 1.1, 3.2, 2.6, 'awGreen'); } });
