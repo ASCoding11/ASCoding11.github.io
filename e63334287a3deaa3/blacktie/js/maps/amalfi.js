@@ -255,8 +255,8 @@
     }, 0.37);
     K.settle(LAND);   // (every building stands, so each house knows which of its walls show)
     K.holdSteps(); K.clearRoads();
-    // (the head of the stair lane down to the church, where the chase goes on on foot; then every other head that needs one)
-    K.keepDraws(0, function () { K.apron(1458, -56, 6.3, 9.04, 1.72, 3.02, 20.06, [1452.4, -49.8, -0.688, 0.7257]); K.landings(); }, 0.41);
+    // (the head of the stair lane down to the church, where the chase goes on on foot; then the slots beside the flights, and every other head that needs a landing)
+    K.keepDraws(0, function () { K.apron(1458, -56, 6.3, 9.04, 1.72, 3.02, 20.06, [1452.4, -49.8, -0.688, 0.7257]); K.verges(); K.landings(); }, 0.41);
 
     // terrain meshes and textures (after everything has marked the ground it stands on), then the merged scenery
     RP.Far.plan({ bounds: BOUNDS, base: baseH, coast: coastZ });   // (the coast past either end and the mountains behind: far.js)

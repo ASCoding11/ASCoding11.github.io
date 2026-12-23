@@ -178,6 +178,14 @@
 
   // ------------------------------------------------------------------ movement along a path
   var _goal = { x: 0, z: 0 };
+  // walkable ground straight ahead that lies a high step up (never the top of a wall, a car or a crate), or null
+  function ledge(g, dx, dz) {
+    for (var d = 0.45; d < 1.2; d += 0.3) {
+      var x = g.pos.x + dx * d, z = g.pos.z + dz * d, y = W.ground(x, z, g.pos.y + 1.3, 0.01).y, c = W.navCell(x, z);
+      if (y - g.pos.y > 0.36 && c >= 0 && W.nav.ok[c] && Math.abs(W.nav.h[c] - y) < 0.4 && !W.blocked(x, y + 0.05, z, g.radius, 1.5) && W.los(g.pos.x, y + 0.7, g.pos.z, x, y + 0.7, z)) return { x: x, y: y, z: z };
+    }
+    return null;
+  }
   function goTo(g, x, z, dt) {
     var off = g.goal ? Math.hypot(g.goal.x - x, g.goal.z - z) : 0;
     if (!g.path || g.repath <= 0 || !g.goal || (off > 1.5 && RP.G.time - g.pathT > 0.5)) {   // (a goal that moves: a new way at most twice a second)
@@ -192,9 +200,12 @@
     var dx = tgt.x - g.pos.x, dz = tgt.z - g.pos.z, d = Math.hypot(dx, dz);
     if (g.pathI < g.path.length - 1 && W.passed(g.pos, g.path, g.pathI, g.stuckT > 0.5 ? 1.6 : 0.6)) { g.pathI++; return goTo(g, x, z, 0); }   // (someone standing on a waypoint can't be walked onto: go on to the next one)
     // stuck below the way they are on (in the gap beside a flight of steps, at the foot of a kerb): up onto it, by the hands if need be
-    if (g.stuckT > 0.9 && tgt.y != null && d < 2.6 && tgt.y - g.pos.y > 0.3 && tgt.y - g.pos.y < 2.1 && !g.lift && W.los(g.pos.x, tgt.y + 0.7, g.pos.z, tgt.x, tgt.y + 0.7, tgt.z)) {
-      var up = tgt.y - g.pos.y; g.lift = { t: 0, dur: 0.45 + up * 0.35, x: g.pos.x, y: g.pos.y, z: g.pos.z, tx: tgt.x, ty: tgt.y, tz: tgt.z };
-      if (g.actor && g.actor.move) g.actor.move(up > 1 ? 'climb' : 'mantle', { speed: (up > 1 ? 0.95 : 0.6) / g.lift.dur });
+    if (g.stuckT > 0.9 && d > 1e-3 && !g.lift) {
+      var on = tgt.y != null && d < 2.6 && tgt.y - g.pos.y > 0.3 && tgt.y - g.pos.y < 2.1 && W.los(g.pos.x, tgt.y + 0.7, g.pos.z, tgt.x, tgt.y + 0.7, tgt.z) ? tgt : ledge(g, dx / d, dz / d);
+      if (on) {
+        var up = on.y - g.pos.y; g.lift = { t: 0, dur: 0.45 + up * 0.35, x: g.pos.x, y: g.pos.y, z: g.pos.z, tx: on.x, ty: on.y, tz: on.z };
+        if (g.actor && g.actor.move) g.actor.move(up > 1 ? 'climb' : 'mantle', { speed: (up > 1 ? 0.95 : 0.6) / g.lift.dur });
+      }
     }
     return { dx: d > 1e-3 ? dx / d : 0, dz: d > 1e-3 ? dz / d : 0, d: Math.hypot(x - g.pos.x, z - g.pos.z) };
   }

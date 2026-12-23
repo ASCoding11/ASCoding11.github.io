@@ -293,6 +293,45 @@
       if (dip > 0.3 && len > 0.04 && len < 2.9) K.landing(x, z, top, yaw, b.hx * 2, len + 0.15);
     });
   };
+  // The land beside a flight was lowered with it (K.sinkLand), which left a slot up to a metre and a half deep between the steps and
+  // the houses along a stair lane: their doorsteps hung over it, and whoever strayed off the steps fell in. A sloping pavement
+  // closes it, from the edge of the steps to the wall (or the railing, or the bank). Once everything stands
+  K.verges = function () {
+    var col = C('#c4bbab'), bc = C('#bdb3a2');
+    W.boxes.filter(function (b) { return b.kind === 'stairs' && b.ramp && !b.off; }).forEach(function (b) {
+      var n = Math.max(2, Math.round(b.hz / 0.15)), i;
+      function P(lx, y, lz) { return V3(b.x + lx * b.c + lz * b.s, y, b.z - lx * b.s + lz * b.c); }
+      function side(sd, lz, y, at, far) { var e = P(sd * (b.hx + 0.02), 0, lz), h = W.ray(e.x, y + at, e.z, sd * b.c, 0, -sd * b.s, far, { noWater: true }); return h && { gap: h.t, open: !!h.box && (h.box.kind === 'railing' || h.box.kind === 'balustrade') }; }
+      function under(sd, lz, y, d) { var q = P(sd * (b.hx + 0.02 + d), 0, lz); return W.ground(q.x, q.z, y + 0.1, 0.1).y; }
+      [-1, 1].forEach(function (sd) {
+        var S = [], from = -1;
+        for (i = 0; i <= n; i++) {
+          var lz = -b.hz + 2 * b.hz * i / n, y = W.topAt(b, lz), s = side(sd, lz, y, 0.75, 1.5) || side(sd, lz, y, 0.25, 1.5), k;
+          if (!s) for (k = 0.4; k < 2 && !s; k += 0.2) if (under(sd, lz, y, k) > y - 0.25) s = { gap: k };   // (no wall, but the ground comes up again: a pit)
+          if (s && s.gap > 0.06) for (s.g = y, k = 1; k < 5; k++) s.g = Math.min(s.g, under(sd, lz, y, s.gap * k / 5));
+          S.push(s && s.g < y - 0.3 ? { lz: lz, y: y - 0.03, gap: s.gap, g: s.g, open: s.open } : null);
+        }
+        // up to the top step, also where the wall ends before it
+        var up = b.ramp[1] > b.ramp[0] ? 1 : -1, end = up > 0 ? n : 0;
+        for (i = end - up * 6; up > 0 ? i <= n : i >= 0; i += up) if (!S[i] && S[i - up]) { var pz = -b.hz + 2 * b.hz * i / n, py = W.topAt(b, pz), low = Math.min(under(sd, pz, py, 0.2), under(sd, pz, py, 0.45)); if (low < py - 0.3) S[i] = { lz: pz, y: py - 0.03, gap: S[i - up].gap, g: low, open: true }; }
+        for (i = 1; i < n; i++) if (!S[i] && S[i - 1] && (S[i + 1] || S[i + 2])) { var a = S[i - 1], z = S[i + 1] || S[i + 2]; S[i] = { lz: -b.hz + 2 * b.hz * i / n, y: W.topAt(b, -b.hz + 2 * b.hz * i / n) - 0.03, gap: Math.max(a.gap, z.gap), g: Math.min(a.g, z.g), open: a.open }; }   // (across a drainpipe, a lamp)
+        for (i = 0; i <= n + 1; i++) { if (S[i] && from < 0) from = i; else if (!S[i] && from >= 0) { if (i - from > 1) run(S.slice(from, i), sd); from = -1; } }
+      });
+      function run(R, sd) {
+        var x0 = b.hx - 0.03, w = 0, lo = 1e9, m = R.length - 1, h = B.bucket('stone', b.x, b.z, 'shell'), r = B.bucket('rubble', b.x, b.z, 'shell'), j;
+        R.forEach(function (s) { w = Math.max(w, s.gap); lo = Math.min(lo, s.g); });
+        function face(p, q, s, t) { B.quad(r, V3(p.x, s - 0.5, p.z), V3(q.x, t - 0.5, q.z), q, p, [0, s / 2 - 0.25, p.distanceTo(q) / 2, t / 2 - 0.25, p.distanceTo(q) / 2, q.y / 2, 0, p.y / 2], bc); }
+        for (j = 0; j < m; j++) {
+          var s = R[j], t = R[j + 1], A = P(sd * x0, s.y, s.lz), D = P(sd * x0, t.y, t.lz), E = P(sd * (b.hx + s.gap + 0.05), s.y, s.lz), F = P(sd * (b.hx + t.gap + 0.05), t.y, t.lz), u0 = s.lz / 1.2, u1 = t.lz / 1.2, v0 = x0 / 1.2, vs = (b.hx + s.gap) / 1.2, vt = (b.hx + t.gap) / 1.2;
+          if (sd > 0) B.quad(h, A, D, F, E, [u0, v0, u1, v0, u1, vt, u0, vs], col); else B.quad(h, D, A, E, F, [u1, v0, u0, v0, u0, vs, u1, vt], col);
+          if (s.open || t.open) { if (sd > 0) face(F, E, t.g, s.g); else face(E, F, s.g, t.g); }
+        }
+        var a = R[0], z = R[m], i0 = P(sd * x0, a.y, a.lz), o0 = P(sd * (b.hx + a.gap), a.y, a.lz), i1 = P(sd * x0, z.y, z.lz), o1 = P(sd * (b.hx + z.gap), z.y, z.lz);
+        if (sd > 0) { face(o0, i0, a.g, a.g); face(i1, o1, z.g, z.g); } else { face(i0, o0, a.g, a.g); face(o1, i1, z.g, z.g); }
+        var c = P(sd * (b.hx + w / 2), 0, (a.lz + z.lz) / 2); W.addBox({ x: c.x, z: c.z, y0: lo - 0.5, y1: Math.max(a.y, z.y), hx: w / 2 + 0.03, hz: (z.lz - a.lz) / 2, yaw: b.yaw, mat: 'stone', ramp: [a.y, z.y], kind: 'stairs', deck: true });
+      }
+    });
+  };
   // Where a pot stands: in the middle of the tread it is over when there are steps there, else on the ground (at y still, when
   // whatever it stands on has no collision yet). Doors on stair lanes are level with their house, not with the steps outside
   K.footing = function (x, y, z, door) {

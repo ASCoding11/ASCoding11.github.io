@@ -445,7 +445,7 @@
         var x = cx + DX[k], z = cz + DZ[k]; if (x < 0 || z < 0 || x >= N.nx || z >= N.nz) continue;
         var nc = z * N.nx + x; if (!N.ok[nc] || closedS[nc] === stampA || busy[nc] === busyK && nc !== g) continue;
         if (!riseOk(cur, nc) || k >= 4 && (!N.ok[cz * N.nx + x] || !N.ok[z * N.nx + cx]) || !slantOk(cur, nc, k)) continue;   // no corner cutting
-        var ng = gScore[cur] + DC[k] + Math.max(0, N.h[nc] - ch) * 0.5 + N.rim[nc] * 0.8;
+        var ng = gScore[cur] + DC[k] + Math.max(0, N.h[nc] - ch) * 0.5 + N.rim[nc] * 0.4;
         if (visit.get(nc) === stampA && ng >= gScore[nc]) continue;
         visit.set(nc, stampA); gScore[nc] = ng; came[nc] = cur; push(nc, ng + hfun(nc) * 1.05);
       }
