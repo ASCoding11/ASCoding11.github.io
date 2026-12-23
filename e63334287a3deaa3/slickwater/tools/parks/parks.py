@@ -19,7 +19,7 @@ PARKS = {
       (422.8, 304, 422.8, 334.6, 2.0, 1, 2, 6), (422.6, 265.4, 422.6, 271, 1.0, 1.5, 2, 3), (422.6, 368.2, 422.6, 375, 1.0, 1.5, 2, 3)]),
   'union': dict(poly=[[771, 2236, 882, 2236, 882, 2431, 771, 2431]], base='hexa', trees=MIX + ELM, fence='low', edge=('low', 0.45), lamps=16, benches=0.3, add=[('asph', [771, 2236, 882, 2256]), ('conc', [834, 2262, 27])]),
   'madison': dict(of=[22899286], base='hexa', trees=MIX + ELM, fence='low', edge=('low', 0.45), lamps=17, benches=0.4, noWater=True),
-  'washington': dict(of=[22899302], base='hexa', trees=ELM + MIX, fence='fence', edge=('low', 0.4), noWater=True),
+  'washington': dict(of=[22899302], houses=False, base='hexa', trees=ELM + MIX, fence='fence', edge=('low', 0.4), noWater=True),
   # ---- small squares, where a triangle of trees and benches was won from the traffic
   'herald': dict(of=[1121582607], base='hexa', trees=MIX, fence='fence', edge=('fence', 1.1), lamps=13, benches=0.5),
   'greeley': dict(of=[1121932385], base='hexa', trees=MIX, fence='fence', edge=('fence', 1.1), lamps=13, benches=0.5),

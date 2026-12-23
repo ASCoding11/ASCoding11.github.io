@@ -9,6 +9,8 @@ A file holds, in centimetres from its corner (x0, z0), all as flat lists:
   l  lines [kind, height, foot, closed, points]: fence, low (knee-high rail), wall, hedge, kerb, chain, rail
   t  trees [kind, height in dm, x, z ...] · e  benches [x, z, yaw in degrees ...] · p  things {name: [x, z, yaw ...]}
   s  steps [x0, z0, x1, z1 (the top edge), run, y0, y1, number]
+  f  places to play [sport or kind, x, z, yaw in degrees, half its length, half its width]
+  h  small houses [x, z, half width, half depth, yaw, height in dm, 1 toilets 0 a kiosk]; the index lists their middles, for the City to leave its plain ones out
   n  named things [name, kind, x, z] for whoever builds on it (statues, fountains)
 What OpenStreetMap doesn't know (levels, kinds of tree and fence) is in parks.py.
 """
@@ -231,11 +233,29 @@ def main():
                 for _ in range(int((a[2] - a[0]) * (a[3] - a[1]) / step / step * 9)):
                     x, z = rng.uniform(a[0], a[2]), rng.uniform(a[1], a[3])
                     if g.contains(sg.Point(x, z)) and far(T, x, z, step) and not any(sg.box(*k).contains(sg.Point(x, z)) for k in c.get('open', [])): tree(x, z)
+        # ---- places to play, small houses
+        def rect(w):
+            r = np.array(poly(w).minimum_rotated_rectangle.exterior.coords); a, b = np.hypot(*(r[1] - r[0])), np.hypot(*(r[2] - r[1])); d = (r[1] - r[0]) / a if a >= b else (r[2] - r[1]) / b; m = r[:4].mean(0); return m, d, max(a, b) / 2, min(a, b) / 2
+        J['f'] = []; J['h'] = []; cuts = [list(k) for k in c.get('cut', [])]
+        for i in near:
+            w, t, k = W[i]; L3 = t.get('leisure')
+            if len(w) < 4 or not np.allclose(w[0], w[-1]) or k in c.get('drop', []) or t.get('layer', '0').startswith('-') or not O.contains(sg.Point(*poly(w).centroid.coords[0])): continue
+            if L3 in ('pitch', 'playground', 'fitness_station') or t.get('playground'):
+                (mx, mz), d, hl, hw = rect(w); J['f'].append([t.get('sport', 'any').split(';')[0] if L3 == 'pitch' else L3 or 'playground', n(mx - x0), n(mz - z0), int(round(math.degrees(math.atan2(-d[1], d[0])))), n(hl), n(hw)])
+            if ('building' in t or t.get('amenity') in ('toilets', 'kiosk')) and 6 < poly(w).area < 420 and k not in c.get('noHouse', []) and c.get('houses', True):
+                (mx, mz), d, hl, hw = rect(w); q = so.nearest_points(sg.Point(mx, mz), so.unary_union([g for g, _ in walks] or [sg.Point(mx, mz + 1)]))[1]
+                yaw = math.degrees(math.atan2(-d[1], d[0])); f2 = (math.sin(math.radians(yaw)), math.cos(math.radians(yaw)))
+                if (q.x - mx) * f2[0] + (q.y - mz) * f2[1] < 0: yaw += 180
+                try: hh = float(t.get('height', '').split(' ')[0])
+                except ValueError: hh = 3.6
+                if hh > 9: continue
+                J['h'].append([n(mx - x0), n(mz - z0), n(hl), n(hw), int(round(yaw)) % 360, int(max(3, min(hh, 5)) * 10), int(t.get('amenity') == 'toilets' or t.get('building') == 'toilets')]); cuts.append([round(mx, 1), round(mz, 1), 4])
         J['off'] = c.get('off') or ([[x0, z0, x1, z1]] if O.area / ((x1 - x0) * (z1 - z0)) > 0.72 else boxes(O, x0, z0, x1, z1))
         for k in ('species', 'bed', 'lampAs'):
             if c.get(k): J[k] = c[k]
-        s = json.dumps(J, separators=(',', ':')); open(os.path.join(out, id + '.json'), 'w').write(s); index[id] = J['b'] + [J.pop('off')]
-        print(f"{id:14} {len(s)//1024:4} kB  ground {len(J['g'])}  lines {len(J['l'])}  trees {len(J['t'])}  benches {len(J['e'])}  lamps {len(LP)}  " + ', '.join(f'{a[0]}' for a in J['n'] if a[0] != '?')[:150])
+        cuts = cuts if J['h'] or c.get('cut') else []
+        s = json.dumps(J, separators=(',', ':')); open(os.path.join(out, id + '.json'), 'w').write(s); index[id] = J['b'] + [J.pop('off'), cuts]
+        print(f"{id:14} {len(s)//1024:4} kB  ground {len(J['g'])}  lines {len(J['l'])}  trees {len(J['t'])}  benches {len(J['e'])}  lamps {len(LP)}  play {len(J['f'])}  houses {len(J['h'])}  " + ', '.join(f'{a[0]}' for a in J['n'] if a[0] != '?')[:150])
     json.dump(index, open(f, 'w'), separators=(',', ':'))
 def boxes(O, x0, z0, x1, z1):       # an odd shape as a few strips
     r = []; n = max(4, min(24, int((z1 - z0) / 12))); h = (z1 - z0) / n

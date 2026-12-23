@@ -8,7 +8,7 @@ for s in range(0, len(ids), 24):
     I = Image.new('RGB', (N * W, N * 4), '#222')
     for i, id in enumerate(ids[s:s + 24]):
         J = json.load(open(f'{D}/{id}.json')); b = J['b']; k = (N - 20) / max(b[2] - b[0], b[3] - b[1]) / 100; im = Image.new('RGB', (N - 4, N - 4), '#333'); d = ImageDraw.Draw(im); P = lambda q: [v * k + (14 if j & 1 else 4) for j, v in enumerate(q)]
-        for g in sorted(J['g'], key=lambda g: -len(g[2])):
+        for g in sorted(J['g'], key=lambda g: -abs(sum(g[2][i] * g[2][(i + 3) % len(g[2])] - g[2][(i + 2) % len(g[2])] * g[2][i + 1] for i in range(0, len(g[2]), 2)))):
             d.polygon(P(g[2]), fill=C.get(g[0], '#f0f'))
         for g in J['g']:
             for h in g[3:]:
