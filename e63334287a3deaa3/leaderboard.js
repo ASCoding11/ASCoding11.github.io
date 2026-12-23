@@ -449,6 +449,15 @@
     { d: 'fairwild', n: 'Golf Tour', st: [
       { k: 'birdies', l: 'Birdies or better (all time)', chip: 'Birdies', f: 'n', u: 'birdie', rate: 1 / 30 },
       { k: 'rounds', l: 'Rounds finished (all time)', chip: 'Rounds', f: 'n', u: 'round', rate: 1 / 90 }] },
+    // Curb Club: score is one two-minute run (or score battle); combo one landed combo; goals the level goals done, of 40. A
+    // run lasts two minutes, and a battle is won in a minute or more (a short trick duel).
+    { d: 'skate', n: 'Curb Club', st: [
+      { k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
+      { k: 'score', l: 'Best two-minute score', chip: 'Best score', f: 'n', hi: 20000000 },
+      { k: 'combo', l: 'Best combo', chip: 'Best combo', f: 'n', hi: 10000000 },
+      { k: 'goals', l: 'Goals done (of 40)', chip: 'Goals', f: 'n', u: 'goal', hi: 40 },
+      { k: 'wins', l: 'Battles won (all time)', chip: 'Battles won', f: 'n', u: 'win', rate: 1 / 40 },
+      { k: 'runs', l: 'Runs finished (all time)', chip: 'Runs', f: 'n', u: 'run', rate: 1 / 100 }] },
     // Daily Puzzles: grp puts them in their own group in the Board menu. The hub's `done` (one per puzzle finished, counted
     // on the hub page) is checked against the time played in every daily game together (rateOf), as the hub itself is only
     // open for a few seconds between puzzles.
@@ -1115,13 +1124,13 @@
   var TOP_MODES = { stackfall: ['classic', 'sand'] };
   // The daily puzzles rank by their best daily streak (winning every day in a row), not by wins (days played) or fewest
   // guesses (ties at the minimum); the rest pick the board that says "best", not a count that only grows with play.
-  var TOP_PICK = { blockstorm: 'mkills', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak', rimshot: 'streak', 'tread-duel': 'streak', ringout: 'streak', glidepuck: 'streak', sandspike: 'streak' };
+  var TOP_PICK = { blockstorm: 'mkills', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak', rimshot: 'streak', 'tread-duel': 'streak', ringout: 'streak', glidepuck: 'streak', sandspike: 'streak', skate: 'score' };
   ['daily', 'hunch', 'fourcast', 'quartets', 'crosslet', 'sleight', 'nearword', 'warmer', 'hotspot', 'outline', 'unfurl', 'overland', 'ninefold', 'poopdle', 'forkful',
     'deadline-day', 'journeyman', 'scout-report', 'crossbar', 'teamsheet', 'back-four', 'top-bins'].forEach(function (d) { TOP_PICK[d] = 'streak'; });
   var ELO_START = 1000;
   var TOP_MIN = { blockstorm: 5, coil: 300, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
     rampline: 5, flipline: 200, tidewick: 1000, longhunt: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
-    'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10, 'tread-duel': 3, ringout: 3, glidepuck: 3, sandspike: 3 };
+    'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10, 'tread-duel': 3, ringout: 3, glidepuck: 3, sandspike: 3, skate: 10000 };
   // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putt Putt card at most 36 strokes,
   // par (27) plus one a hole.
   var TOP_MAX = { spire: 600, putterby: 36 };

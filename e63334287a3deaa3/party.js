@@ -176,6 +176,7 @@
     { k: 'rs', n: 'Rimshot', d: 'rimshot', max: 2, nk: 'rimshot:name' },
     { k: 'sk', n: 'Scribble Live', d: 'sketchy', max: 12, nk: 'sketchy:name' },
     { k: 'gt', n: 'Golf Tour', d: 'fairwild', max: 8, nk: 'fairwild:name', ids: { name: 'name', room: 'room', join: 'onGo' } },
+    { k: 'gr', n: 'Curb Club', d: 'skate', max: 8, nk: 'skate:name', ids: { name: 'name', room: 'room', join: 'onGo' } },
     // Games whose rooms get their code from the host's screen: everyone opens the game, one of you hosts and shares
     // the code (Party chat). host: 1, so the panel says so.
     { k: 'qz', n: 'Quizstream', d: 'quizstream', solo: 1, host: 1 },
