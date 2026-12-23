@@ -31,8 +31,13 @@
   var WALK = [0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], sides = new Map(), rings = new Map(), _p = { x: 0, y: 0, z: 0, yaw: 0 }, _o = { x: 0, y: 0, z: 0, yaw: 0 };
   function side(e, sd) { var k = e.i * 2 + (sd > 0 ? 1 : 0), w = sides.get(k); if (!w) sides.set(k, w = { e: e, sd: sd, r: [], half: sd > 0 ? e.wr : e.wl, okT: -1e9, ok: false }); return w; }
   // from how far to how far beyond the curb one can walk at s (metres), measured from the city's own ground, every five metres
+  function fronts(w, i, r) {   // shop fronts, stoops and what stands along them come further out than the lots do: known once their walls are there
+    R().at(w.e, M.clamp(i * 5, 0, w.e.L), w.sd * (w.half + r[1]), _o); if (!RP.Collide || !RP.Collide.ready(_o.x, _o.z) || Math.hypot(_o.x - G.focus.x, _o.z - G.focus.z) > 90) return; r[3] = 1; if (r[2] < 1) return; var lo = r[0], hi = r[1], j, d, k = 9;
+    for (j = -1; j < 2; j++) { var open = false; for (d = lo; d < hi + 0.15; d += 0.2) { R().at(w.e, M.clamp(i * 5 + j * 2.2, 0, w.e.L), w.sd * (w.half + d), _o); var y = floor(_o.x, _o.z); if (!RP.W.blocked(_o.x, (y == null ? 0.15 : y) + 0.25, _o.z, 0.3, 1.3)) open = true; else if (open && d > lo + (hi - lo) * 0.45) { k = Math.min(k, d - 0.2); break; } } }   // (from the curb outward: the walls are thin, and behind them it is free again)
+    if (k < hi) { r[1] = Math.max(k, lo); if (r[0] > r[1]) r[0] = r[1]; }
+  }
   function range(w, s) {
-    var i = Math.max(0, Math.round(s / 5)), r = w.r[i]; if (r) return r; var a = -1, n = 0, wide = 0, first = -1, d, j, k, ok;
+    var i = Math.max(0, Math.round(s / 5)), r = w.r[i]; if (r) { if (!r[3]) fronts(w, i, r); return r; } var a = -1, n = 0, wide = 0, first = -1, d, j, k, ok;
     for (d = 0.5; d < 13; d += 0.5) {   // the widest way that's open all along, five metres either way: tree beds lie in the middle of some sidewalks
       ok = true; for (j = -4; j < 5 && ok; j++) { R().at(w.e, M.clamp(i * 5 + j * 1.25, 0, w.e.L), w.sd * (w.half + d), _o); k = kindAt(_o.x, _o.z); if (!WALK[k]) ok = false; }
       if (ok) { if (first < 0) first = d; n++; if ((n - 1) * 0.5 > wide || a < 0) { wide = (n - 1) * 0.5; a = d - wide; } } else { n = 0; if (k !== 11 && first >= 0 || d > 4 && first < 0) break; } if (d > 7 && k !== 6 && k !== 11) break; }
@@ -153,7 +158,7 @@
     var p = m.pos, dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); m.speed = M.approach(m.speed, want, want > m.speed ? 4 : 6, dt); if (m.speed < 0.02) { m.speed = 0; settle(m, dt); return; }
     if (d > 0.05) turn(m, Math.atan2(dx / d + m.px, dz / d + m.pz), dt, m.speed > 3 ? 9 : 6);
     var s = m.speed * dt, x = p.x + Math.sin(m.yaw) * s, z = p.z + Math.cos(m.yaw) * s; x += m.px * dt * 0.7; z += m.pz * dt * 0.7;
-    if ((m.actor || m.dg) && wall(x, z, m.y)) {
+    if ((m.actor || m.dg || m.near < 65 && m.px * m.px + m.pz * m.pz > 0.02) && wall(x, z, m.y)) {
       if (!wall(p.x, p.z, m.y)) { m.stuck += dt; var c = Math.cos(m.yaw), sn = Math.sin(m.yaw), g = m.go || (m.go = Math.random() < 0.5 ? 1 : -1), nx = p.x + c * g * s, nz = p.z - sn * g * s; if (!wall(nx, nz, m.y)) { x = nx; z = nz; } else { x = p.x; z = p.z; m.go = -g; } if (m.stuck > 1.5) { m.f = Math.random(); if (m.stuck > 4) { m.lost = (m.lost || 0) + 1; m.stuck = 0; m.dir = -m.dir; if (m.w && !m.q.length) aim(m); } } }
     } else if (m.stuck > 0) m.stuck = Math.max(0, m.stuck - dt * 0.7);
     m.moved += Math.hypot(x - p.x, z - p.z); p.x = x; p.z = z; settle(m, dt);
