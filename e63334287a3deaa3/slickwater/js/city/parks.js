@@ -274,7 +274,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
     if (p.state === 4) { p.gen = p.gen || ground(p); if (p.gen.next().done) { p.gen = null; p.state = 5; } return true; }
     if (p.state === 5) { P.put('pk ' + p.id, p.set); P.farPut('pk ' + p.id, p.set); cells(p, p.boxes, false); p.set = null; p.boxes = []; p.state = 6; return true; }
     if (p.state === 6 && p.want && L && L.root) {
-      if (!p.kit) { p.kit = new L.Kit(null, 511); p.kit.i = L.uFar ? 511 : 255;   /* (nobody's number: never hidden) */ p.kit.lm = { i: 0 }; p.kit.solids = []; p.steps = (p.rk || []).map(function (g) { return function (k) { K.rockDraw(k, g); }; }).concat([walls, houses, function (k, p) { if (K.waters) K.waters(k, p); }], p.own.build || []); p.step = 0; }
+      if (!p.kit) { p.kit = new L.Kit(null, L.NOBODY); p.kit.i = L.NOBODY;   /* (nobody's number: never hidden) */ p.kit.lm = { i: 0 }; p.kit.solids = []; p.steps = (p.rk || []).map(function (g) { return function (k) { K.rockDraw(k, g); }; }).concat([walls, houses, function (k, p) { if (K.waters) K.waters(k, p); }], p.own.build || []); p.step = 0; }
       if (p.step < p.steps.length) { try { p.kit.at(); p.kit.flood = null; p.kit.far(false); p.steps[p.step](p.kit, p); } catch (e) { console.error('park ' + p.id, e); } p.step++; return true; }
       if (!p.live) { if (p.kit.n) { var m = p.mesh = new T.Mesh(p.kit.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = true; m.name = 'park ' + p.id; L.root.add(m); } p.ktris = p.kit.X.length / 3; cells(p, p.kit.solids, true); p.kit = { done: 1, n: 0 }; p.live = true; if (p.own.here) p.own.here(p); return true; }
     }
