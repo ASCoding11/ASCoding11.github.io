@@ -163,7 +163,7 @@
 
   // ------------------------------------------------------------------ the rows of the historic districts (villagerows.js), house by house
   // shops with a look of their own, by address; the others get one by chance
-  V.NAMED = {};
+  V.NAMED = {}; V.EXTRA = {};   // (EXTRA: address -> function (k, its fronts), what else it has; villagesknown.js)
   V.LAMPS = ['LIGHTING', 'CHANDELIERS', 'BOWERY LAMP WORKS', 'LAMPS & SHADES', 'STARLIGHT LIGHTING CO', 'CRYSTAL & BRASS', 'BULBS SHADES REPAIRS'];
   V.KITCHENS = ['RESTAURANT SUPPLY', 'CHEFS EQUIPMENT', 'BAR STOOLS & BOOTHS', 'POTS PANS KNIVES', 'STAINLESS SINKS', 'PIZZA OVENS', 'SCALES & SLICERS', 'CHINA & GLASSWARE', 'KITCHEN EQUIPMENT CO'];
   // whole shop rows of corners people know: [from, to (of the front's length), shop]; the address alone is its front, 'address|1' its first side
@@ -202,7 +202,7 @@
     var h = 0, i, s = r[0], f = r[11], F = [], e = V.side(r[3], r[12][0]); for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; var pick = function (a, q) { return a[(h / (q || 1) | 0) % a.length]; };
     var o = { a: e[0], b: e[1], H: r[4] - (f & 32 ? 2.9 : 0), c: r[5], t: r[6], n: r[7], st: r[8], bh: r[9], door: r[10], seed: h, dorm: f & 2 ? 2 : 0, esc: !!(f & 4), shut: !!(f & 16), mans: f & 32 ? 2.9 : 0, tr: pick(TR[r[6]], 3), vine: f & 8 ? [h % 2 ? 0 : 0.35, h % 2 ? 0.65 : 1, 0.2, 0.85] : null, ped: /ten|ren|neo/.test(r[6]) && f & 4 && h % 3 === 0, six: /fed|greek/.test(r[6]) || h % 7 === 0 };
     if (r[5] === 'red' || r[5] === 'deep' || r[5] === 'orange') o.stone = pick(['vBrown', 'tstone', 'vBrown', 'tcream'], 7); o.depth = Math.min(12, Math.sqrt(Math.abs(L.area(r[3]))) * 1.1);
-    if (f & 1) { var l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]); o.shop = V.NAMED[s] || { c: pick(PC, 5), name: pick(V.NAMES, 11), aw: h % 5 < 3 ? pick(AW, 13) : null, half: l > 6.6 ? 0.72 : 0, blade: h % 6 === 0 ? pick(['BAR', 'BOOKS', 'CAFE', 'PIZZA', 'TATTOO', 'TEA'], 17) : null, neon: h % 9 === 0 ? pick(['neonRed', 'neonPink', 'neonBlue', 'neonWarm'], 19) : null, warm: h % 7 === 0 }; }
+    if (V.NAMED[s]) { f |= 1; o.bh = 0; } if (f & 1) { var l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]); o.shop = V.NAMED[s] || { c: pick(PC, 5), name: pick(V.NAMES, 11), aw: h % 5 < 3 ? pick(AW, 13) : null, half: l > 6.6 ? 0.72 : 0, blade: h % 6 === 0 ? pick(['BAR', 'BOOKS', 'CAFE', 'PIZZA', 'TATTOO', 'TEA'], 17) : null, neon: h % 9 === 0 ? pick(['neonRed', 'neonPink', 'neonBlue', 'neonWarm'], 19) : null, warm: h % 7 === 0 }; }
     var CAFE = /CAFE|CAFF|ESPRESSO|TRATTORIA|OVEN|TEA ROOM|WINE BAR/, mk = function (j) { var q = function (l, n) { return l[((h >> 3) + j * 7 + n) % l.length]; }, nm = q(V.NAMES, 0), bw = /^Bowery (\w+)/.exec(s);
         if (bw && !(r[2] < 3780 && (h + j) % 2)) { var la = bw[1] === 'lamps' && (h + j) % 5; nm = q(la ? V.LAMPS : V.KITCHENS, 0); return { c: q(['yellow', 'red', 'white', 'blue', 'black', 'white', 'green'], j), name: nm, aw: (h + j) % 4 === 0 ? q(['Red', 'Yellow', 'Navy', 'Green'], j) : null, blade: (h + j) % 3 === 0 ? (la ? 'LAMPS' : 'STOOLS') : null, lamps: !!la, pots: !la }; } return { c: q(PC, j), name: nm, aw: (h + j) % 5 < 3 || CAFE.test(nm) ? q(AW, j * 2) : null, blade: (h + j) % 5 === 0 ? q(['BAR', 'BOOKS', 'CAFE', 'PIZZA', 'MUSIC', 'TEA'], j) : null, warm: (h + j) % 6 === 0, cafe: CAFE.test(nm) }; },
       row = function (l, x0, x1, j) { var n = Math.max(1, Math.round((x1 - x0) / 6.2)), w = (x1 - x0) / n, S = []; for (var i = 0; i < n; i++) S.push([x0 + i * w + (i ? 0.75 : 0.1), x0 + (i + 1) * w - (i < n - 1 ? 0.75 : 0.1), i || j ? mk(i + j) : o.shop]); return S; }, big = V.CORNERS[s];
@@ -231,7 +231,7 @@
       var c = G[0], all = null, fronts = function () { return all || (all = G.map(V.rowFront)); };
       L.add('rows' + gi, { local: true, rows: G, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
         shell: function (k) { G.forEach(function (r, i) { k.at(); var F = fronts()[i], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, r[3], F[0].H, { fronts: sides, par: F[0].dorm || F[0].mans ? 0 : 0.35, s: r[5] === 'brown' || i % 3 || F[0].H > 16 ? 'vParty' : 'h' + r[5] + 'P' }); F.forEach(function (f) { V.house(k, f, false); V.houseSolid(k, f); }); if (!F[0].dorm && !F[0].mans) V.roofBits(k, r, F[0], c[1] + i); if (V.GHOSTS[r[0]]) V.ghost(k, r); }); },
-        detail: G.map(function (r, i) { return function (k) { fronts()[i].forEach(function (f) { V.house(k, f, true); }); if (r[11] & 1 && r[1] * 10 % 3 < 1.6) V.cellar(k, fronts()[i][0]); }; }) });
+        detail: G.map(function (r, i) { return function (k) { fronts()[i].forEach(function (f) { V.house(k, f, true); }); if (r[11] & 1 && r[1] * 10 % 3 < 1.6) V.cellar(k, fronts()[i][0]); if (V.EXTRA[r[0]]) V.EXTRA[r[0]](k, fronts()[i]); }; }) });
     });
   };
 })();

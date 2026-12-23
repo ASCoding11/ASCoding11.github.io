@@ -502,5 +502,10 @@
 {"area": "chelsea", "name": "High Line: the Spur over Tenth Avenue", "at": [-834, 10.6, 1194, 110, 2]},
 {"area": "chelsea", "name": "High Line: the bridge of trees", "at": [-804, 10.6, 1188, 92, 1]},
 {"area": "chelsea", "name": "High Line: the bridge of timber", "at": [-697, 1.8, 1168, -60, 12]},
+{"area": "villages", "name": "First Avenue below 6th, the curry lights", "at": [1646, 1.8, 3114, 275, 8]},
+{"area": "villages", "name": "East 6th Street, the curry row", "at": [1600, 1.8, 3083, 215, 10]},
+{"area": "villages", "name": "Second Avenue and St Mark's Place, the corner newsstand", "at": [1416, 1.8, 2943, 235, 8]},
+{"area": "villages", "name": "Second Avenue and 9th Street, the diner", "at": [1430, 1.8, 2856, 150, 6]},
+{"area": "villages", "name": "Avenue A and 7th Street, the painted wall", "at": [1880, 1.8, 3009, 165, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

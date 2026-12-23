@@ -117,6 +117,7 @@
       city/landmarks/villageparts
       city/landmarks/villagedata
       city/landmarks/villagerows
+      city/landmarks/villagesknown
       city/landmarks/villageplain
       city/landmarks/villageplainwest
       city/landmarks/mideast-rows
