@@ -69,6 +69,7 @@
       city/parks/railyard
       city/parks/central
       city/parks/zoo
+      city/parks/reservoir
       city/parks/memorial
       city/parks/through
       city/parks/piers
