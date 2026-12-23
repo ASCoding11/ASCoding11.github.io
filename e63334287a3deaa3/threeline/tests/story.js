@@ -6,7 +6,7 @@ window.__bot=function(){n++;var P=TL.G.player,K=TL.Kit,In=TL.In;In.fake={};if(!P
  if(TL.G.cine){Auto.cine=(Auto.cine||0)+1;In.fake={jump:n%10<3};return;}
  P.hp=Math.max(P.hp,35);
  var live=TL.G.foes.filter(f=>f.alive&&!f.ghost&&f.st!=='out');
- if(K.pulls.length){var s=K.pulls[0],d=s.p.distanceTo(P.c);if(d>s.r*.6||n%400===0){var a=n*.7;P.place(s.p.x+Math.sin(a)*9,Math.max(TL.W.floor(s.p.x+Math.sin(a)*9,s.p.y+3,s.p.z+Math.cos(a)*9).y,s.p.y-9)+.1,s.p.z+Math.cos(a)*9,0);}var v=s.p.clone().sub(TL.R.camera.position);TL.Cam.yaw=Math.atan2(v.x,v.z);TL.Cam.pitch=Math.atan2(v.y,Math.hypot(v.x,v.z));TL.Cam.dirs();In.fake={pull:n%30<2};return;}
+ if(K.pulls.length&&K.pulls[0].who&&K.pulls[0].who!==P.who){if(n%40===0)TL.Team.swap(K.pulls[0].who);return;}if(K.pulls.length){var s=K.pulls[0],d=s.p.distanceTo(P.c);if(d>s.r*.6||n%400===0){var a=n*.7;P.place(s.p.x+Math.sin(a)*9,Math.max(TL.W.floor(s.p.x+Math.sin(a)*9,s.p.y+3,s.p.z+Math.cos(a)*9).y,s.p.y-9)+.1,s.p.z+Math.cos(a)*9,0);}var v=s.p.clone().sub(TL.R.camera.position);TL.Cam.yaw=Math.atan2(v.x,v.z);TL.Cam.pitch=Math.atan2(v.y,Math.hypot(v.x,v.z));TL.Cam.dirs();In.fake={pull:n%30<2};return;}
  if(live.length||TL.G.foes.some(f=>f.boss&&f.alive)){In.fake=Brawl.step();if(TL.G.foes.some(f=>f.giant&&f.ghost)&&P.danger>.8&&n%3===0)In.fake={dodge:true};return;}
  var m=null;if(K.spots.length){m=K.spots[0];if(m.who&&m.who!==P.who){if(n%40===0)TL.Team.swap(m.who);return;}if(m.p.distanceTo(P.c)>1.6){wait++;if(wait>12){wait=0;P.b.place(m.p.x,m.p.y-1+.05,m.p.z,0);}}else In.fake={use:true};return;}
  m=TL.Hud.marks.go;if(m){if(n%14===0){var p=m.p;if(Math.hypot(p.x-P.c.x,p.y-P.c.y,p.z-P.c.z)>2.5)P.b.place(p.x,p.y-.9,p.z,0);if(K.mv)0;}}

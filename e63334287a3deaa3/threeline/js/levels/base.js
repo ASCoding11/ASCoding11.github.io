@@ -25,6 +25,10 @@
   // ------------------------------------------------------------------ people
   // somebody to talk to at p, and the player stood in front of them
   K.meet = function (names, p, o) { o = o || {}; var y = o.yaw || 0, P = G.player, s = Math.sin(y), c = Math.cos(y); names = [].concat(names); var l = names.map(function (n, i) { if (TL.Team.get(n) && TL.Team.get(n) !== P) return null; var k = (i - (names.length - 1) / 2) * 1.15, m = E.cast[n] && !E.cast[n].gone ? E.cast[n] : E.friend(n, p.x, p.y, p.z, { yaw: y }); m.pos.set(p.x + c * k, p.y, p.z - s * k); m.pp.copy(m.pos); m.yaw = m.want = y; return m; }); if (!o.stay) P.place(p.x + s * (o.d || 1.9), p.y, p.z + c * (o.d || 1.9), y + Math.PI); return l; };
+  // the three of them: round a point facing in, or in a row facing somebody
+  K.trio = function (p, o) { o = o || {}; var y = o.yaw || 0, s = Math.sin(y), c = Math.cos(y), at = o.row ? { marlow: [-1.25, 0], dez: [0, .1], pip: [1.2, 0] } : { marlow: [-1.15, -.35], dez: [1.15, -.35], pip: [0, 1.15] }; ['marlow', 'dez', 'pip'].forEach(function (n) { var H = TL.Team.get(n), a = at[n]; if (!H) return; H.stopAct && H.stopAct(); var x = p.x + c * a[0] + s * a[1], z = p.z - s * a[0] + c * a[1]; H.place(x, W.ground(x, z, p.y + .4, .5).y, z, o.row ? y : Math.atan2(p.x - x, p.z - z)); H.b.v.set(0, 0, 0); }); };
+  // the story says who is played now
+  K.lead = function (who, lock) { var t = TL.Team; t.can = true; t.cool = 0; if (G.player.who !== who) t.swap(who); t.can = !lock; return G.player; };
   K.leave = function (n) { [].concat(n).forEach(function (k) { var m = E.cast[k]; if (m) { m.gone = true; m.dispose && m.dispose(); delete E.cast[k]; } }); };
   // people standing about below, looking up: the ones who need the help
   K.crowd = function (names, p, r) { return names.map(function (n, i) { var a = i / names.length * 6.283 + .4, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r; return E.friend(n, x, W.ground(x, z, p.y + 1, .5).y, z, { yaw: a + Math.PI, say: 'crowd' + n }); }); };
