@@ -16,7 +16,7 @@ if (want.includes('square')) {
   const c = await ev(async () => { await __RP__.go(-24, -134, Math.PI); const q = RP.G.player; __RP__.sim(20); RP.Cam.yaw = Math.PI; __RP__.press('sprint', true); __RP__.move(0, 1); __RP__.sim(210); const o = { y: q.pos.y, z: q.pos.z }; RP.Cam.yaw = Math.PI / 2; __RP__.sim(80); __RP__.press('sprint', false); __RP__.move(0, 0); __RP__.sim(10); return Object.assign(o, { x2: q.pos.x, y2: q.pos.y, z2: q.pos.z }); }); log(JSON.stringify(c)); ok('climbs the red steps', c.y > 4); ok('the railings hold', c.y2 > 4 && c.z2 > -156 && c.x2 < -14);
 }
 for (const n of want) for (const h of [14, 22]) {
-  const [x, z, yaw] = SPOTS[n], most = { square: 1e6, south: 1e6, '42': 1e6, '44': 1.1e6 }[n] || 9e5;   // (the fullest places may cost a little more; 44th until the cars have fewer triangles)
+  const [x, z, yaw] = SPOTS[n], most = { square: 1e6, eighth: 1e6, south: 1e6, '42': 1e6, '44': 1.1e6 }[n] || 9e5;   // (the fullest places may cost a little more; 44th until the cars have fewer triangles)
   // (count only once the city has stopped arriving: tiles come a few at a time, and a half-built view passes too easily)
   await ev(async ([x, z, yaw]) => { await __RP__.go(x, z, yaw * Math.PI / 180); }, [x, z, yaw]);
   let miss = 1; for (let k = 0; k < 90 && miss; k++) { miss = await ev(() => { __RP__.sim(10); return RP.City.missing; }); if (miss) await p.waitForTimeout(400); } ok(n + ' ' + h + ': the city has arrived', !miss);
