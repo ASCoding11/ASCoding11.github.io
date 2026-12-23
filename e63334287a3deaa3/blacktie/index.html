@@ -154,6 +154,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #cross i:nth-child(3){width:9px;height:2px;top:-1px;left:calc(-1*var(--gap) - 9px)} #cross i:nth-child(4){width:9px;height:2px;top:-1px;left:var(--gap)}
 #cross i:nth-child(5){width:3px;height:3px;left:-1.5px;top:-1.5px;border-radius:50%}
 #cross.enemy i{background:var(--danger)}
+#cross.dot i:nth-child(-n+4){display:none}
 #cross.blocked i{background:#9a9a9a;opacity:.7} #cross.blocked i:nth-child(5){display:none}
 #cross.blocked::before{content:'\00d7';position:absolute;left:-5px;top:-10px;font:700 17px/1 sans-serif;color:var(--danger);text-shadow:0 0 2px rgba(0,0,0,.9)}
 #cross.lock i:nth-child(5){width:7px;height:7px;left:-3.5px;top:-3.5px;background:transparent;border:2px solid var(--danger);box-shadow:none}
@@ -253,6 +254,7 @@ body.driving #feed{bottom:calc(var(--b) + 232px)} body.driving #card{opacity:0;t
 .wring path{fill:rgba(10,15,28,.7);stroke:rgba(246,241,231,.16);stroke-width:.5;transition:fill .1s} .wring path.empty{fill:rgba(10,15,28,.42)} .wring path.sel{fill:rgba(232,196,106,.34);stroke:var(--gold);stroke-width:1}
 .ws{position:absolute;width:19%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;font:600 14px/1 var(--f-cond);letter-spacing:.03em;color:rgba(246,241,231,.85)}
 .ws img{width:100%;height:auto;aspect-ratio:8/3;opacity:.9} .ws span{display:block;margin-top:2px;white-space:nowrap} .ws.empty{opacity:.4} .ws.empty img{height:0;aspect-ratio:auto} .ws u{display:block;text-decoration:none;font-size:8px;line-height:1;letter-spacing:.25em;margin-top:4px;color:var(--gold)} .ws.sel{color:#fff} .ws.sel img{opacity:1}
+.ws b{position:absolute;left:-2px;top:0;font-size:11px;line-height:1;color:rgba(246,241,231,.5)} .ws.empty b{top:-1em} .ws.sel b{color:var(--gold)}
 .wmid{position:absolute;left:50%;top:50%;width:38%;transform:translate(-50%,-50%);text-align:center;font-size:13px;pointer-events:none}
 .wmid small{display:block;font:600 12px/1 var(--f-cond);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)} .wmid b{display:block;font:600 21px/1.15 var(--f-ui);margin:5px 0 10px}
 .wmid .bar{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;margin:5px 0;text-align:left;color:rgba(246,241,231,.82)} .wmid .bar i{display:block;height:4px;background:rgba(246,241,231,.18);border-radius:2px} .wmid .bar u{display:block;height:100%;background:var(--gold);border-radius:2px}
@@ -464,8 +466,10 @@ if (!window.BT_LOCKED) LoadScreen.open({
     <kbd>Q</kbd><span>Take cover, leave cover. In cover, aim to lean out or fire blind without aiming</span>
     <kbd>R</kbd><span>Reload. With a full magazine, hit with the gun</span>
     <kbd>T</kbd><span>Hit with whatever is in your hands</span>
-    <kbd>G</kbd><span>Throw. With a sticky charge, G again sets it off</span>
+    <kbd>G</kbd><span>Throw to where you look. Hold it to see the way first: let go to throw, R puts it away. With a sticky charge out, G sets it off</span>
     <kbd>Tab</kbd><span>Hold for the weapon wheel: point at a slice, scroll for others in it, let go to take it. Time slows</span>
+    <kbd>Scroll</kbd><span>Next weapon</span>
+    <kbd>1 to 8</kbd><span>The slices of the weapon wheel, clockwise from the top. The same number again takes the next one in that slice</span>
     <kbd>X</kbd><span>Last weapon</span>
     <kbd>B</kbd><span>Drop the weapon in your hands</span>
     <kbd>E</kbd><span>Use, pick up, or swap for the gun on the ground</span>
@@ -485,18 +489,18 @@ if (!window.BT_LOCKED) LoadScreen.open({
     <kbd>Y</kbd><span>Use, pick up, get in or out</span>
     <kbd>RB</kbd><span>Take cover, leave cover</span>
     <kbd>LB</kbd><span>Hold for the weapon wheel</span>
-    <kbd>D-pad</kbd><span>Up: last weapon. Down: throw. Left: drop. Right: first person</span>
+    <kbd>D-pad</kbd><span>Up: last weapon. Down: throw (hold it to see the way first). Left: drop. Right: first person</span>
     <kbd>Start</kbd><span>Pause. In menus, the d-pad moves, A chooses, B goes back</span>
   </div>
   <div class="ctl" data-c="touch" hidden>
     <kbd>Left thumb</kbd><span>Move: the stick appears where you touch. Push past its ring to sprint</span>
-    <kbd>Right thumb</kbd><span>Drag to look. A drag that starts on Fire or Aim looks as well</span>
+    <kbd>Right thumb</kbd><span>Drag to look. A drag that starts on Fire, Aim or Throw looks as well</span>
     <span data-ic="fire"></span><span>Fire, or strike</span>
     <span data-ic="aim"></span><span>Aim: tap on, tap off</span>
     <span data-ic="jump"></span><span>Jump, vault, climb. Dodge in a fist fight, roll while aiming and moving</span>
     <span data-ic="cover"></span><span>Take cover, leave cover</span>
     <span data-ic="sneak"></span><span>Sneak: slower and quieter. Come up behind a guard who hasn't seen you to take them down</span>
-    <span data-ic="throw"></span><span>Throw what you carry</span>
+    <span data-ic="throw"></span><span>Throw to where you look. Hold it and drag to see the way first, let go to throw</span>
     <span data-ic="melee"></span><span>Hit with whatever is in your hands</span>
     <span data-ic="reload"></span><span>Reload</span>
     <span data-ic="map"></span><span>Tap the small map for the whole one</span>

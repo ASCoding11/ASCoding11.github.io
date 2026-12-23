@@ -180,16 +180,16 @@
     });
     return best;
   };
+  // what can be used at the wheel: one-handed guns and SMGs
+  V.fits = function (id) { var d = RP.Weapons.DEFS[id]; return !!d && (d.oneHand && !d.melee || d.cat === 'smg' || !!d.unarmed); };
   V.enter = function (p, v) {
     if (p.state !== 'move' || v.driver || p.st < 0.3) return false;   // (not on the frame you got out)
     var cold = !v.traffic && !v.ai;
     if (v.traffic && RP.Traffic) RP.Traffic.eject(v, p.pos);           // the driver is pulled out and runs
     v.driver = p; p.vehicle = v; RP.Player.setState(p, 'drive');
     v.box.see = true;   // sight passes through the glass to the driver (bullets still hit the bodywork; see onHit)
-    p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = false; p.sprinting = false;
-    // only one-handed guns and SMGs can be used at the wheel
-    var d = RP.Weapons.DEFS[p.cur];
-    if (!(d.oneHand && !d.melee) && d.cat !== 'smg') {
+    p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = false; p.sprinting = false; RP.Player.dropThrow(p);
+    if (!V.fits(p.cur) || p.cur === 'fists') {
       var alt = RP.Items.slotOf(p, 'pistol') || RP.Items.slotOf(p, 'smg');
       RP.Player.equip(p, alt || 'fists', true);
     }

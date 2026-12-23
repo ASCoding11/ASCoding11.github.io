@@ -206,6 +206,56 @@
     S.g.attributes.iA.needsUpdate = S.g.attributes.iB.needsUpdate = true;
   }
 
+  // The way a grenade will go, while the arm is held back (player.js, p.lob): a thin line from the hand to where it lies still,
+  // and round that spot, on the ground, how far it reaches (a sticky charge: a small ring on what it will stick to). Gold;
+  // broad and bright once a guard is within reach; pale and broken off where something close stops it. All one draw
+  var LOBN = 150;
+  function makeLob() {
+    var g = new T.InstancedBufferGeometry(), A = new Float32Array(LOBN * 4), B = new Float32Array(LOBN * 4);
+    g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+    g.setAttribute('iA', new T.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new T.InstancedBufferAttribute(B, 4)); g.instanceCount = 0;   // both ends: where, and how far along (metres; the ring: -1)
+    var m = new T.Mesh(g, new T.ShaderMaterial({
+      uniforms: { uPix: { value: 0.001 }, uCol: { value: new T.Vector3() }, uW: { value: 1 }, uAt: { value: 0 }, uA: { value: 0 } }, transparent: true, depthWrite: false, side: T.DoubleSide,
+      vertexShader: [
+        'attribute vec4 iA; attribute vec4 iB; uniform float uPix, uW; varying vec2 vP; varying float vZ;',
+        'void main(){ vec3 a = (viewMatrix * vec4(iA.xyz, 1.0)).xyz, b = (viewMatrix * vec4(iB.xyz, 1.0)).xyz; float n = -0.35; vP = vec2(position.x, mix(iA.w, iB.w, position.y));',
+        '  if (a.z > n && b.z > n) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }',
+        '  if (a.z > n) a = mix(b, a, (n - b.z) / (a.z - b.z)); else if (b.z > n) b = mix(a, b, (n - a.z) / (b.z - a.z));',
+        '  vec3 p = mix(a, b, position.y); vec2 s = b.xy / -b.z - a.xy / -a.z; float l = length(s); s = l > 1e-6 ? s / l : vec2(0.0, 1.0);',
+        '  p.xy += vec2(-s.y, s.x) * position.x * max(-p.z * uPix * uW, 0.004); p.z += 0.004 * -p.z; vZ = -p.z; gl_Position = projectionMatrix * vec4(p, 1.0); }'].join('\n'),
+      fragmentShader: [
+        'uniform vec3 uCol; uniform float uAt, uA; varying vec2 vP; varying float vZ;',
+        'void main(){ float a = uA * smoothstep(1.0, 0.45, abs(vP.x)); if (vP.y >= 0.0) a *= smoothstep(0.25, 1.3, vP.y) * (0.5 + 0.5 * smoothstep(0.18, 0.34, abs(fract((vP.y - uAt) * 0.8) - 0.5) + 0.02)); if (a < 0.01) discard;',
+        '  gl_FragColor = vec4(uCol, a);', '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '}'].join('\n')
+    }));
+    m.frustumCulled = false; m.renderOrder = 7; m.visible = false; R.scene.add(m); F.lob = { g: g, A: A, B: B, mesh: m, k: 0 };
+  }
+  function stepLob(dt) {
+    var S = F.lob, p = RP.G.player, L = RP.G.running && p && p.alive && p.lob && p.lob.show ? p.lob : null, u = S.mesh.material.uniforms;
+    S.k = L ? Math.min(1, S.k + dt * 7) : 0; S.mesh.visible = !!L; if (!L) return;
+    var way = L.way, P = way.P, n = way.n / 3, k = 0, run = 0, i, j, d, e = way.end, f = way.first, sticky = L.id === 'sticky', hot = false, A = S.A, B = S.B;
+    function seg(ax, ay, az, wa, bx, by, bz, wb) { if (k >= LOBN) return; var q = k++ * 4; A[q] = ax; A[q + 1] = ay; A[q + 2] = az; A[q + 3] = wa; B[q] = bx; B[q + 1] = by; B[q + 2] = bz; B[q + 3] = wb; }
+    for (i = 1; i < n; i++) { j = i * 3; d = Math.hypot(P[j] - P[j - 3], P[j + 1] - P[j - 2], P[j + 2] - P[j - 1]); if (d < 1e-4) continue; seg(P[j - 3], P[j - 2], P[j - 1], way.near ? -1 : run, P[j], P[j + 1], P[j + 2], way.near ? -1 : run + d); run += d; if (way.near && f && run > f.run) break; }
+    if (way.near && f) {   // (a cross where it is stopped)
+      var cx = Math.cos(RP.Cam.yaw) * 0.09, cz = -Math.sin(RP.Cam.yaw) * 0.09;
+      seg(f.x - cx, f.y - 0.09, f.z - cz, -1, f.x + cx, f.y + 0.09, f.z + cz, -1); seg(f.x - cx, f.y + 0.09, f.z - cz, -1, f.x + cx, f.y - 0.09, f.z + cz, -1);
+    } else {
+      var r = sticky ? 0.22 : L.id === 'smoke' ? 4 : 3.5, N = sticky ? 20 : 40, px, py, pz, x, y, z;
+      if (L.id !== 'smoke') RP.G.guards.forEach(function (o) { if (o.alive && Math.abs(o.pos.y - e.y) < 2 && Math.hypot(o.pos.x - e.x, o.pos.z - e.z) < 3.5) hot = true; });
+      for (i = 0; i <= N; i++) {
+        d = i / N * Math.PI * 2; x = e.x + Math.sin(d) * r; z = e.z + Math.cos(d) * r;
+        if (sticky && f && f.up < 0.7) { y = e.y + Math.cos(d) * r; var hx = Math.cos(RP.Cam.yaw), hz = -Math.sin(RP.Cam.yaw); x = e.x + hx * Math.sin(d) * r - Math.sin(RP.Cam.yaw) * 0.04; z = e.z + hz * Math.sin(d) * r - Math.cos(RP.Cam.yaw) * 0.04; }
+        else { y = RP.W.ground(x, z, e.y + 0.7, 0.3).y + 0.05; if (Math.abs(y - e.y) > 1.2) y = 1e9; }
+        if (i && y < 1e8 && py < 1e8 && Math.abs(y - py) < 0.7) seg(px, py, pz, -1, x, y, z, -1);
+        px = x; py = y; pz = z;
+      }
+    }
+    var c = way.near ? [0.75, 0.78, 0.82] : hot ? [1, 0.42, 0.16] : [0.91, 0.77, 0.42];
+    u.uCol.value.set(c[0], c[1], c[2]); u.uW.value = hot ? 2.3 : 1.5; u.uA.value = S.k * (way.near ? 0.55 : hot ? 0.95 : 0.8); u.uAt.value = (RP.G.time * 1.6) % 1000;
+    u.uPix.value = 2 * Math.tan(R.camera.fov * Math.PI / 360) / M.clamp(R.renderer.domElement.height, 420, 1000);
+    S.g.instanceCount = k; S.g.attributes.iA.needsUpdate = S.g.attributes.iB.needsUpdate = true;
+  }
+
   F.init = function () {
     var q = R.q;
     F.add = makePool(Math.round(700 * q.particles), true);
@@ -216,7 +266,7 @@
     F.decalMat = new T.MeshStandardMaterial({ map: RP.tex.hole, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, roughness: 1 });
     F.decalGeo = dg;
     // tracers
-    makeTracers(); var i;
+    makeTracers(); makeLob(); var i;
     // shells
     var sg = new T.CylinderGeometry(0.005, 0.005, 0.022, 6); sg.rotateZ(Math.PI / 2);
     F.shellMesh = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ color: RP.col('#c9a040'), metalness: 1, roughness: 0.3 }), 60);
@@ -368,7 +418,7 @@
   var _ly = { head: new T.Vector3(), feet: new T.Vector3(), pelvis: new T.Vector3() };
   F.update = function (dt) {
     relight(); stepPool(F.add, dt); stepPool(F.alpha, dt);
-    stepTracers(dt);
+    stepTracers(dt); stepLob(dt);
     for (var i = 0; i < F.flashLights.length; i++) { var f = F.flashLights[i]; if (f.t < f.max) { f.t += dt; f.l.intensity = f.i0 * Math.max(0, 1 - f.t / f.max); } else f.l.intensity = 0; }
     // shells
     var n = 0;

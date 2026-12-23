@@ -28,7 +28,7 @@ run({
           const d = gun(id, d0(D, left)), full = d.mag, was = rounds(); if (was[0] >= full) continue; n++;
           t.move(0, 1); tap('reload'); if (!P.reload) { say(id, u, 'did not start'); continue; }
           const all = d.rtype === 'shell' ? d.reload * Math.min(3, full - was[0]) : d.reload; t.step(Math.round(all * u * 60)); const mid = rounds(), k = id + ' at ' + u + ', ' + left + ' in it: '; if (mid[0] > was[0]) shells++;
-          if (d.rtype !== 'shell' && mid.join() !== was.join()) say(k, 'rounds before the end', mid);
+          if (d.rtype !== 'shell') { const now = u < 0.62 ? was : [full, was[1] - full + was[0]]; if (mid.join() !== now.join()) say(k, u < 0.62 ? 'rounds before the magazine is in' : 'the magazine is in and the rounds are not', mid); }
           heard.length = 0; t.press('sprint', true); t.step(2);
           if (P.reload || !P.sprinting) say(k, 'still reloading'); if (rounds().join() !== mid.join()) say(k, 'rounds changed', mid, rounds());
           t.step(40); const a = P.actor, m = P.model.userData.mag;

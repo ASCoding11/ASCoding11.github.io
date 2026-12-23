@@ -141,7 +141,7 @@
     ['on', 'new', 'done', 'calm'].forEach(function (c) { cls(e.objective, c, false); });
     cls(e.card, 'on', false); cls(e.callout, 'on', false); cls(e.alert, 'on', false);
     H.cardT = H.callT = H.lostT = 0; H.calls = []; H._al = 0; H.interact = null; H.hurtK = 0; H._wKey = null; H.lastAction = 0; H.hpLag = null; H.span = null; H.awT = -9;
-    H.wheelPick = {}; if (H.wheelOn) H.closeWheel(false);
+    H.wheelPick = {}; H.quick = null; if (H.wheelOn) H.closeWheel(false);
   };
 
   // ------------------------------------------------------------------ words
@@ -209,7 +209,7 @@
     WP.CATS.forEach(function (c, i) {
       var a = (i * 45 - 90) / DEG, p0 = polar(97, a - h), p1 = polar(97, a + h), p2 = polar(47, a + h * 0.97), p3 = polar(47, a - h * 0.97), m = polar(37.5, a);
       svg += '<path data-cat="' + c + '" d="M' + p0 + ' A97 97 0 0 1 ' + p1 + ' L' + p2 + ' A47 47 0 0 0 ' + p3 + ' Z"/>';
-      html += '<div class="ws" data-cat="' + c + '" style="left:' + (50 + +m[0]) + '%;top:' + (50 + +m[1]) + '%"><img alt=""><span></span><u></u></div>';
+      html += '<div class="ws" data-cat="' + c + '" style="left:' + (50 + +m[0]) + '%;top:' + (50 + +m[1]) + '%"><img alt=""><span></span><u></u><b>' + (i + 1) + '</b></div>';
     });
     w.innerHTML = '<div class="wring"><svg viewBox="-100 -100 200 200"><circle r="46.2" fill="rgba(10,15,28,.62)"/>' + svg + '</svg>' + html + '<div class="wmid"></div></div>';
     H.wPaths = w.querySelectorAll('path'); H.wSlots = w.querySelectorAll('.ws'); H.wMid = w.querySelector('.wmid');
@@ -233,6 +233,7 @@
   };
   function take(p, id) {
     if (!id || !p.inv[id]) return;
+    if (p.vehicle && WP.DEFS[id].cat !== 'throw' && !RP.Vehicles.fits(id)) { RP.emit('callout', 'You need both hands for that one'); return; }
     if (WP.DEFS[id].cat === 'throw') { p.throwId = id; feed(t('{w} ready', { w: t(WP.DEFS[id].name) })); } else RP.Player.equip(p, id);
   }
   // phones: everything you carry, one tap each
@@ -248,8 +249,29 @@
     g.querySelectorAll('.wcard').forEach(function (b) { b.onclick = function () { var q = RP.G.player; H.closeWheel(false); if (q) take(q, b.getAttribute('data-id')); }; });
     var dr = $('wDrop'); dr.hidden = p.cur === 'fists'; dr.textContent = t('Drop the {w}', { w: t(WP.DEFS[p.cur].name) });
   }
-  H.stepWheel = function (p) {
+  // Without the wheel: the mouse wheel goes through what you carry (bare hands only when that is a single weapon), and the
+  // number keys are the wheel's slices, 1 at the top and on clockwise; the same number again is the next thing in that slice.
+  // The hands follow a moment after the last notch, so going past a gun doesn't draw it. H.quick: what is chosen, {id, t}
+  function carried(p) {
+    var L = []; WP.CATS.forEach(function (c) { if (c !== 'throw') owned(p, c).forEach(function (id) { if (id !== 'fists' && (!p.vehicle || RP.Vehicles.fits(id))) L.push(id); }); });
+    if (L.length < 2) L.push('fists'); return L;
+  }
+  function quick(p, dt) {
+    var I = RP.In, q = H.quick, from = q ? q.id : p.swap && !p.swap.drawn ? p.swap.to : p.cur, id = null, wait = 0, L, n;
+    for (n = 1; n <= 8; n++) if (I.take('slot' + n)) {
+      L = owned(p, WP.CATS[n - 1]).filter(function (k) { return WP.DEFS[k].cat !== 'throw' || p.inv[k].reserve > 0; });
+      if (n === 1) L.push(L.shift());   // (a blade or a bat first, then bare hands)
+      if (WP.CATS[n - 1] === 'throw') from = L.length > 1 ? p.throwId : ''; id = L[(L.indexOf(from) + 1) % L.length];
+      if (H.wheelOn) { H.wheelSel = WP.CATS[n - 1]; if (id && from === H.wheelPick[H.wheelSel]) H.wheelPick[H.wheelSel] = id; id = null; }
+    }
+    if (I.wheel && !H.wheelOn) { L = carried(p); n = L.indexOf(from); id = L[I.wheel > 0 ? (n + 1) % L.length : (Math.max(n, 0) + L.length - 1) % L.length]; wait = 0.18; }
+    if (id) q = H.quick = { id: id, t: wait };
+    if (!q) return;
+    if (!p.alive || H.wheelOn) H.quick = null; else if ((q.t -= dt) <= 0) { H.quick = null; take(p, q.id); }
+  }
+  H.stepWheel = function (p, dt) {
     var I = RP.In;
+    if (!RP.touch) quick(p, dt || 0);
     // (taken, not just read: a press stays on the list until the next simulation step, several frames away in slow motion)
     if (I.take('wheel')) { if (H.wheelOn && RP.touch) H.closeWheel(false); else H.openWheel(p); }
     if (!H.wheelOn) return;
@@ -279,7 +301,7 @@
       if (!H.wheelPick[cat] || list.indexOf(H.wheelPick[cat]) < 0) H.wheelPick[cat] = list[0];
       var id = H.wheelPick[cat], src = id ? H.gunIcon(id, p.inv[id].mods) : '';
       if (s._src !== src) { s._src = src; s.firstChild.style.visibility = src ? '' : 'hidden'; if (src) s.firstChild.src = src; }
-      txt(s.children[1], id ? rounds(p, id) : WP.CAT_NAMES[cat]); txt(s.lastChild, list.length > 1 ? list.map(function (q) { return q === id ? '\u25cf' : '\u25cb'; }).join('') : '');
+      txt(s.children[1], id ? rounds(p, id) : WP.CAT_NAMES[cat]); txt(s.children[2], list.length > 1 ? list.map(function (q) { return q === id ? '\u25cf' : '\u25cb'; }).join('') : '');
       cls(s, 'empty', !id); cls(s, 'sel', sel); cls(H.wPaths[i], 'sel', sel); cls(H.wPaths[i], 'empty', !id);
     }
     var pick = H.wheelPick[H.wheelSel], d = pick && (p.inv[pick].mods ? WP.eff(pick, p.inv[pick].mods) : WP.DEFS[pick]), html;
@@ -322,18 +344,21 @@
     // after Midnight Ops); on Low it is this page's red ring
     if (RP.R.post) { RP.R.hurt = H.hurtK; RP.R.low = low; } else css(e.hurt, 'opacity', Math.max(H.hurtK, low).toFixed(2));
     // ---- crosshair: shown when aiming or firing; the gap is the real cone of fire
-    var showX = (p.aiming || p.hipT > 0.6 || (p.cover && p.cover.blind)) && !d.melee && !RP.Cam.scoped && p.alive;
+    // (about to throw: only its dot)
+    var lob = RP.Player.lobbing(p), showX = (p.aiming || p.hipT > 0.6 || (p.cover && p.cover.blind)) && !d.melee && !lob && !RP.Cam.scoped && p.alive;
     var spread = d.spread ? RP.Player.spreadOf(p, d) : 1;
     var gap = Math.max(3, (Math.tan(spread * Math.PI / 180) / Math.tan(RP.R.camera.fov * Math.PI / 360) * window.innerHeight * 0.5 + 3) / (RP.uiScale || 1));   // CSS px inside the scaled HUD
     css(e.cross, '--gap', gap.toFixed(1) + 'px');
-    cls(e.cross, 'on', showX); cls(e.cross, 'enemy', H.overEnemy); cls(e.cross, 'lock', RP.Cam.lock); cls(e.cross, 'blocked', H.blocked && showX);
+    cls(e.cross, 'on', showX || lob); cls(e.cross, 'dot', lob); cls(e.cross, 'enemy', H.overEnemy && !lob); cls(e.cross, 'lock', RP.Cam.lock); cls(e.cross, 'blocked', H.blocked && showX);
     if (H._sc !== !!RP.Cam.scoped) { H._sc = !!RP.Cam.scoped; document.body.classList.toggle('scoped', H._sc); }
     // ---- weapon: its outline and rounds; gone after a few quiet seconds (phones keep it, it is a button)
-    var key = p.cur + (inv.mods ? JSON.stringify(inv.mods) : '');
-    if (key !== H._wKey) { H._wKey = key; e.wIcon.src = H.gunIcon(p.cur, inv.mods); txt(e.wName, t(d.name)); H.nameT = 3; H.lastAction = RP.G.time; }
+    // (while you change over, the one you are changing to)
+    var sid = H.quick && WP.DEFS[H.quick.id].cat !== 'throw' ? H.quick.id : p.swap ? p.swap.to : p.cur; if (!p.inv[sid]) sid = p.cur;
+    var si = p.inv[sid], sd = sid === p.cur ? d : si.mods ? WP.eff(sid, si.mods) : WP.DEFS[sid], key = sid + (si.mods ? JSON.stringify(si.mods) : '');
+    if (key !== H._wKey) { H._wKey = key; e.wIcon.src = H.gunIcon(sid, si.mods); txt(e.wName, t(sd.name)); H.nameT = 3; H.lastAction = RP.G.time; }
     if (H.nameT > 0) H.nameT -= dt; cls(e.wName, 'on', H.nameT > 0 || p.aiming);
-    cls(e.wAmmo, 'none', d.melee);
-    if (!d.melee) { txt(e.wMag, inv.mag); txt(e.wRes, inv.reserve); cls(e.wAmmo, 'low', inv.mag <= Math.ceil(d.mag * 0.25)); cls(e.wAmmo, 'out', inv.mag === 0); }
+    cls(e.wAmmo, 'none', sd.melee);
+    if (!sd.melee) { txt(e.wMag, si.mag); txt(e.wRes, si.reserve); cls(e.wAmmo, 'low', si.mag <= Math.ceil(sd.mag * 0.25)); cls(e.wAmmo, 'out', si.mag === 0); }
     var rl = p.reload && !d.melee ? (p.reload.type === 'shell' ? (inv.mag + p.reload.t / (p.reload.per || 0.5)) / d.mag : p.reload.t / p.reload.dur) : 0;
     css(e.wLoad, 'transform', 'scaleX(' + M.clamp(rl, 0, 1).toFixed(3) + ')');
     var tw = p.inv[p.throwId], tn = tw ? tw.reserve : 0;
@@ -352,7 +377,8 @@
       cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover');
     } else {
       var pr = '';
-      if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
+      if (lob) pr = t('Let go to throw') + keyCap('reload') + t('Put it away');
+      else if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
       else if (H.interact) pr = keyCap('interact') + esc(H.interact);
       else if (d.melee && RP.AI.squad.brawl) pr = keyCap('fire') + t('Strike') + keyCap('jump') + t('Dodge');
       else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + t('Leave cover') + (p.cover && p.cover.low ? keyCap('jump') + t('Vault') : '');
