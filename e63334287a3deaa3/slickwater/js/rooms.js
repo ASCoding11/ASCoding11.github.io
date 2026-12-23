@@ -161,7 +161,7 @@
   function findWall(r, h) {   // the wall that front h of the room stands in
     var at = r.at(h.x, 0, h.z), px = at.x, pz = at.z, yaw = r.yaw + h.yaw;
     var C = RP.City, t = C.at(px - Math.sin(yaw) * 0.5, pz - Math.cos(yaw) * 0.5), best = null, k, bd = 0.5; if (!t) return null; var ox, oz, fx = Math.sin(yaw), fz = Math.cos(yaw), try_ = [t];
-    [[-20, 0], [20, 0], [0, -20], [0, 20]].forEach(function (d) { var u = C.at(px + d[0], pz + d[1]); if (u && try_.indexOf(u) < 0) try_.push(u); });
+    [[-20, 0], [20, 0], [0, -20], [0, 20], [-60, 0], [60, 0], [0, -60], [0, 60]].forEach(function (d) { var u = C.at(px + d[0], pz + d[1]); if (u && try_.indexOf(u) < 0) try_.push(u); });
     try_.forEach(function (t) {
       if (!t.wallBuf) return; var I = new Int16Array(t.wallBuf), Y = new Uint16Array(t.wallBuf), n = I.length / 16; ox = t.x0 + 128; oz = t.z0 + 128;
       for (k = 0; k < n; k++) { var o = k * 16; if (Y[o + 4] > 40) continue; var x0 = ox + I[o] / 64, z0 = oz + I[o + 1] / 64, dx = I[o + 2] / 64 - I[o] / 64, dz = I[o + 3] / 64 - I[o + 1] / 64, L = Math.hypot(dx, dz); if (L < h.w - 0.1) continue; dx /= L; dz /= L; var s = (px - x0) * dx + (pz - z0) * dz, e = Math.abs((px - x0) * dz - (pz - z0) * dx); if (s < 0 || s > L || Math.abs(dx * fx + dz * fz) > 0.02 || e > bd) continue; bd = e; best = { h: h, t: t, k: k, s: s, L: L, x0: x0, z0: z0, dx: dx, dz: dz }; }
@@ -433,7 +433,7 @@
   // def.lift: its floor is so many metres over the street (a platform over its track) · def.lazy: fn: it is fetched when that says so, or when somebody is put down in it, not whenever you pass
   // def.low: how high the view may stay in this room (m over the floor) while somebody drives in it, or a camera's place in it does. 0: no limit
   X.low = function (p, c) { for (var i = 0; i < X.list.length; i++) { var r = X.list[i], q; if (!r.def.low || r.st !== 'in' || Math.abs(p.x - r.x) + Math.abs(p.z - r.z) > 40) continue; q = r.loc(c.x, c.z); if (r.bbox && q.z > -0.6 && q.z < r.bbox.max.z && q.x > r.bbox.min.x && q.x < r.bbox.max.x) return r.fl + r.def.low; } return 0; };
-  X.front = function (x, z, d) { return X.list.some(function (r) { if (!r.box || Math.abs(x - r.x) + Math.abs(z - r.z) > 80) return false; var q = r.loc(x, z); return r.box.fronts.some(function (f) { var c = Math.cos(f.yaw), s = Math.sin(f.yaw), dx = q.x - f.x, dz = q.z - f.z; return Math.abs(dx * c - dz * s) < f.w / 2 && Math.abs(dx * s + dz * c) < (d || 1.5); }); }); };
+  X.front = function (x, z, d) { return X.list.some(function (r) { var L = r.box ? r.box.fronts : r.def.w && [{ x: 0, z: 0, yaw: 0, w: r.def.w }]; if (!L || Math.abs(x - r.x) + Math.abs(z - r.z) > 80) return false; var q = r.loc(x, z); return L.some(function (f) { var c = Math.cos(f.yaw), s = Math.sin(f.yaw), dx = q.x - f.x, dz = q.z - f.z; return Math.abs(dx * c - dz * s) < f.w / 2 && Math.abs(dx * s + dz * c) < (d || 1.5); }); }); };
   // ms a frame for bringing rooms in: more as you come up to the door, and all of it if you are already where the floor should be (one long frame beats an empty shell)
   function hurry(f) { var k = 1.5; X.list.forEach(function (r) { if (r.st !== 'coming' || !r.box) return; var q = r.loc(f.x, f.z), b = r.box; if (q.x > b.lo[0] && q.x < b.hi[0] && q.z > -1 && q.z < b.hi[2]) k = 400; else if (r.d < 45 && k < 3) k = 3; }); return k; }
   // may somebody be put down here? Not in a room that is still coming, nor in the street before one (RP.Game.go waits for this, with the picture dark)

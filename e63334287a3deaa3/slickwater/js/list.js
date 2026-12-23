@@ -266,6 +266,8 @@
       rooms/quiet
       rooms/home
       rooms/high
+      rooms/corners
+      rooms/corner
       rooms/gallery
       rooms/nine
       rooms/stacks
