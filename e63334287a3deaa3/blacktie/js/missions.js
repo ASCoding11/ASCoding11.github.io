@@ -83,7 +83,7 @@
       for (i = 0; i < 4; i++) RP.AI.spawnCiv({ x: -2 + i * 2, z: -10 }, { wander: 6 });
       m.wave = 0; m.waves = [
         [['sentry', -3, -27], ['sentry', 6, -29], ['enforcer', 2, -34], ['sentry', -10, -36], ['enforcer', 7, -33], ['sentry', -15, -26]],
-        [['enforcer', -6, -52], ['shotgunner', -2, -50], ['enforcer', 4, -54], ['sentry', -9, -58], ['marksman', 30, -27, 13]],
+        [['enforcer', -6, -52], ['shotgunner', -2, -50], ['enforcer', 4, -54], ['sentry', -9, -58], ['marksman', 27.5, -36, 13, 29.6, -15.6]],   // (the marksman: behind the north terrace's balustrade or between two of the porch's columns, whichever you are not beside)
         [['elite', 28, -14, 13], ['elite', 28, -26, 13], ['gunner', 31.2, -20, 13], ['elite', 20, -12, 9.5]]
       ];
       m.waves[0].late = 3; m.waves[2].late = 2;   // (these fights build up: the second half of them comes once the first has been met)
@@ -118,8 +118,11 @@
     var n = L.length - (L.late || 0); m.waveGuards[i] = L.slice(0, n).map(comes); m.late = L.late ? { t: 11, men: L.slice(n) } : null;
     RP.Alert.set(Math.max(RP.Alert.level, 2 + i));
   }
-  // they run in from somewhere you can't see; the marksman is on his roof already
-  function comes(w) { return RP.AI.arrive(w[0], { x: w[1], z: w[2], y: w[3] }, { post: w[0] === 'marksman' }); }
+  // they run in from somewhere you can't see, the marksman to a post of his own (one of two: never the one beside you)
+  function comes(w) {
+    var P = RP.G.player.pos, far = w[4] == null ? 1 : Math.hypot(w[1] - P.x, w[2] - P.z) - Math.hypot(w[4] - P.x, w[5] - P.z), other = w[4] != null && (Math.abs(far) > 12 ? far < 0 : Math.random() < 0.5);
+    return RP.AI.arrive(w[0], { x: other ? w[4] : w[1], z: other ? w[5] : w[2], y: w[3] }, { post: w[0] === 'marksman' });
+  }
   // done when they are all down; how many are left stands under the objective, and the marker leads to the last two
   function waveDone(m, i, dt) {
     var L = m.waveGuards && m.waveGuards[i]; if (!L) return false;

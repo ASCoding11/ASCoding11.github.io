@@ -68,7 +68,7 @@
   };
 
   // ------------------------------------------------------------------ bullets
-  // C.fire(shooter, origin, dir (unit), def, opts) -> {point, ent?} ; opts.aimPoint: where the shooter's sight says
+  // C.fire(shooter, origin, dir (unit), def, opts) -> {point, ent?} ; opts.muzzle: where the tracer starts, when not at origin
   C.fire = function (shooter, origin, dir, def, opts) {
     opts = opts || {};
     var pellets = def.pellets || 1, last = null;
@@ -100,7 +100,7 @@
         end = origin.clone().addScaledVector(d, Math.min(maxT, 220));
         last = { point: end };
       }
-      if (p === 0) RP.FX.tracer(origin, end, shooter);
+      if (p === 0) RP.FX.tracer(opts.muzzle || origin, end, shooter);
       var pl = RP.G.player;
       if (p === 0 && shooter === pl && RP.AI.nearMiss) RP.AI.nearMiss(origin, d, end.distanceTo(origin));   // (a guard it goes past, or lands by, ducks or wakes up)
       // near-miss: a crack past the player's head
@@ -161,9 +161,11 @@
       if (d > radius) return;
       // walls shield
       if (!W.los(pos.x, pos.y + 0.4, pos.z, c.x, c.y, c.z)) return;
-      var k = 1 - d / radius;
+      // the full force over the inner third, then less and less out to the edge (it fell off so fast that a grenade had to
+      // land within a metre and a half of a man to put him down); the guards' own are filled lighter
+      var k = 1 - d / radius, hurt = Math.min(1, 1.5 * k) * (owner && owner.team === 'guard' ? 0.6 : 1);
       var dir = c.clone().sub(pos).normalize();
-      if (e.team !== 'civ') e.takeDamage(dmg * k * k + 5, { from: owner, dir: dir, point: c, region: 'torso', explosion: true, force: 6 + 10 * k });
+      if (e.team !== 'civ') e.takeDamage(dmg * hurt + 5, { from: owner, dir: dir, point: c, region: 'torso', explosion: true, force: 6 + 10 * k });
       else if (e.scare) e.scare(pos, 3);
     });
     if (RP.Cam) RP.Cam.shake(Math.max(0, 1 - pos.distanceTo(RP.R.camera.position) / (radius * 6)) * 1.4);

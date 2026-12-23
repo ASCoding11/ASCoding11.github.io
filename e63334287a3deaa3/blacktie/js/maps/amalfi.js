@@ -419,7 +419,7 @@
       K.scooter(15.4, -9.3, 1.5, '#8fa9a0', g); K.bench(24.9, -4.0, g, -Math.PI / 2);
     });
     // terrace in front of the church
-    B.box('paving', (sx1 + 66) / 2, yT - 0.15, -26, 66 - sx1, 0.15, 40, 0, { col: C('#ddd6c9'), uvs: 3, collide: 'stone', kind: 'floor', cls: 'shell' });   // (from the top of the stair: it began half a metre over the ramp, a 0.47 m lip nobody could walk up)
+    B.box('paving', (sx1 + 66) / 2, yT - 0.15, -26, 66 - sx1, 0.15, 40, 0, { col: C('#ddd6c9'), uvs: 3, collide: 'stone', kind: 'floor', deck: true, cls: 'shell' });   // (from the top of the stair: it began half a metre over the ramp, a 0.47 m lip nobody could walk up)
     K.occMark(40, -26, 54, 44, 0, 0);
     W.addZone({ x0: 28.5, z0: -31, x1: 33.5, z1: -9, y0: yT - 1, y1: yT + 6, indoor: true, name: 'cathedral porch' });
     K.keepDraws(36, function () { K.cathedral(yT); });
@@ -944,7 +944,7 @@
     PADS.filter(function (p) { return p.n === 'church' || p.n === 'prom'; }).forEach(function (p) { K.occMark((p.x0 + p.x1) / 2, (p.z0 + p.z1) / 2, p.x1 - p.x0, p.z1 - p.z0, 0, 0); });
     K.occMark(1458, -56, 18, 18, 0, 0);
     // the church square and the promenade
-    B.box('paving', 1404, yS - 0.2, -30, 56, 0.2, 28, 0, { col: C('#e2dbcd'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor' });
+    B.box('paving', 1404, yS - 0.2, -30, 56, 0.2, 28, 0, { col: C('#e2dbcd'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor', deck: true });   // (deck: its edge hangs out over the lower ground by the steps, and nobody could be sent up them)
     B.box('tiles', 1388, yS - 0.195, -30, 8, 0.2, 8, Math.PI / 4, { col: C('#ffffff'), uvs: 2, cls: 'shell', noSides: true });
     B.box('paving', 1421, yB - 0.2, -3, 118, 0.2, 12, 0, { col: C('#d6cfc2'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor' });
     // retaining wall between the square and the promenade, the steps down, a balustrade on top

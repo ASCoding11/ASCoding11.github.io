@@ -43,13 +43,13 @@
     guns: {
       vespa: { d: [7, 13, 20], burst: [4, 6], pause: [0.7, 1.3] }, tern: { d: [9, 17, 28], burst: [3, 5], pause: [0.7, 1.3] }, gale: { d: [11, 20, 34], burst: [3, 4], pause: [0.7, 1.2], dmg: 0.5 },
       breaker: { d: [4, 7, 12], burst: [1, 1], pause: [0.95, 1.4], spread: 4.6 }, twinbore: { d: [4, 7, 11], burst: [1, 2], pause: [1.1, 1.6], spread: 5.5 }, mauler: { d: [13, 20, 32], burst: [8, 14], pause: [1, 1.7], dmg: 0.42 },
-      corsa: { d: [6, 12, 20], burst: [2, 3], pause: [0.6, 1.1], gap: 0.24 }, bastion: { d: [6, 13, 24], burst: [1, 2], pause: [0.8, 1.3], gap: 0.6 }, longreach: { d: [15, 45, 90], burst: [1, 1], pause: [2.6, 3.6] }
+      corsa: { d: [6, 12, 20], burst: [2, 3], pause: [0.6, 1.1], gap: 0.24 }, bastion: { d: [6, 13, 24], burst: [1, 2], pause: [0.8, 1.3], gap: 0.6 }, longreach: { dmg: 0.5, d: [15, 45, 90], burst: [1, 1], pause: [2.6, 3.6] }
     },
     // bold: nobody has shot at them for a while: hidden this much of the time, out this much longer, and a burst more
     cover: { far: 24, flank: 30, keep: [9, 17], hide: [1, 2.4], out: [1.7, 2.9], near: 5, apart: 5, bold: { after: 2.5, hide: 0.4, out: 1.5, bursts: 1 } },
     run: 4.4, rush: 5.3, push: 2.9, step: 2.5,
     supp: { near: 1.2, add: 0.35, fall: 0.5, duck: 0.6 },
-    nade: { range: [8, 26], camp: 5, wait: [13, 22], flee: 6 },
+    nade: { range: [8, 26], camp: 5, wait: [13, 22], flee: 6, see: [0.4, 1.2] },
     fist: {
       start: 3.4, end: 6, ring: 2.9, solo: 2.1, rest: { sentry: [1, 1.7], enforcer: [0.8, 1.3], elite: [0.6, 1.1] }, gap: [0.25, 0.7], pace: { easy: 1.35, normal: 1, hard: 0.8 },
       block: { sentry: 0.12, enforcer: 0.28, elite: 0.3, marksman: 0 },
@@ -332,6 +332,7 @@
   function search(g, dt) {
     var S = SQ.search, now = RP.G.time; g.actor._up = 'aimIdle';
     if (!S || (RP.Alert.enabled && RP.Alert.level === 0 && now - S.t > 10) || now - S.t > 75) { settle(g); g.wary = now + TN.wary; g.aware = 0; if (Math.random() < 0.4) say(g, 'giveup'); return; }
+    if (g.ty.stay && flat(g.pos, g.post) > 0.8 && g.stuckT < 1) { g.actor._up = 'holdRifle'; walk(g, g.post.x, g.post.z, g.came ? TN.run : 2.4, dt); return; }   // (to his own place first)
     if (g.ty.stay) { halt(g, dt); g.lookS = g.lookS || { base: Math.atan2(S.x - g.pos.x, S.z - g.pos.z) }; peer(g, g.lookS, dt); return; }
     if (g.lookS) { peer(g, g.lookS, dt); g.lookS.t -= dt; if (g.lookS.t <= 0) { g.lookS = null; g.goalPt = null; } return; }
     if (!g.goalPt) { g.goalPt = searchPoint(g); g.path = null; g.stuckT = 0; }
@@ -471,6 +472,15 @@
   }
   var _mz = new T.Vector3(), _to = new T.Vector3();
   function muzzleOf(g) { return g.model && !g.slung ? g.model.userData.muzzle.getWorldPosition(_mz) : g.actor.chest(_mz); }
+  // Where a round starts: at his eyes, so what he sees he can hit, at any distance and graphics setting; the flash and the
+  // tracer come from the gun. (They all started at the muzzle, which on a man far off hung low: his rounds went into his own
+  // cover or a railing.) Fired blind: just over the edge he holds the gun above.
+  var _ez = new T.Vector3();
+  function shotFrom(g, blind) {
+    if (!blind) return _ez.set(g.pos.x, eyeY(g), g.pos.z);
+    var b = g.spot && g.spot.pt && g.spot.pt.box, top = b && g.spot.low ? M.clamp(b.y1 - g.pos.y, 0, 1.5) + 0.12 : 0;
+    return _ez.set(g.pos.x + Math.sin(g.yaw) * 0.4, g.pos.y + Math.max(1.24, top), g.pos.z + Math.cos(g.yaw) * 0.4);
+  }
   // at: a place to keep under fire instead of the player
   function trigger(g, p, dP, at) {
     if (g.fireCd > 0 || g.mag <= 0 || g.reloadT > 0 || g.slung || !g.model) return;
@@ -499,8 +509,8 @@
         _to.x += sx / sl * off; _to.z += sz / sl * off; _to.y += rnd(-0.25, 0.55);
       }
     }
-    var dir = _to.clone().sub(mz).normalize();
-    RP.Combat.fire(g, mz, dir, d, { spread: gun.spread || 0.3, dmgMul: gun.dmg || F.dmg });
+    var eye = shotFrom(g).clone(), dir = _to.clone().sub(eye).normalize();
+    RP.Combat.fire(g, eye, dir, d, { spread: gun.spread || 0.3, dmgMul: gun.dmg || F.dmg, muzzle: mz });
     RP.FX.muzzle(mz, dir, d.dmg > 50 || !!d.pellets); RP.Audio.shot(d.snd, mz.clone(), { gain: 0.9 });
     g.actor.playUpper(d.oneHand ? 'firePistol' : 'fire', { fade: 0.03, speed: 1.3 });
     if (d.pump) RP.after(0.35, function () { if (g.alive) RP.Audio.mech('pump', g.pos); });
@@ -620,15 +630,16 @@
   }
   function blindFire(g, p, dP, dt) {
     g.blindT -= dt; if (g.blindT > 0 || g.fireCd > 0 || g.mag <= 0) return;
-    var mz = muzzleOf(g).clone(), d = g.def; _v.set(SQ.pos.x + rnd(-1.3, 1.3), SQ.pos.y + rnd(0.6, 2.2), SQ.pos.z + rnd(-1.3, 1.3)); var dir = _v.sub(mz).normalize().clone();
+    var mz = muzzleOf(g).clone(), d = g.def; _v.set(SQ.pos.x + rnd(-1.3, 1.3), SQ.pos.y + rnd(0.6, 2.2), SQ.pos.z + rnd(-1.3, 1.3)); var eye = shotFrom(g, true).clone(), dir = _v.sub(eye).normalize().clone();
     g.mag--; g.blindN--; g.fireCd = Math.max(60 / d.rpm, 0.09); if (g.blindN <= 0) { g.fireCd = 0.6; dropToken(g); }
-    RP.Combat.fire(g, mz, dir, d, { spread: 2.5, dmgMul: TN.fire.dmg * 0.7 }); RP.FX.muzzle(mz, dir, !!d.pellets); RP.Audio.shot(d.snd, mz.clone(), { gain: 0.9 }); g.actor.playUpper('fire', { fade: 0.03, speed: 1.3 });
+    RP.Combat.fire(g, eye, dir, d, { spread: 2.5, dmgMul: TN.fire.dmg * 0.7, muzzle: mz }); RP.FX.muzzle(mz, dir, !!d.pellets); RP.Audio.shot(d.snd, mz.clone(), { gain: 0.9 }); g.actor.playUpper('fire', { fade: 0.03, speed: 1.3 });
   }
 
   // the marksman keeps to his post: a glint and a rising note before each round
   function snipe(g, p, dt, dP) {
     var now = RP.G.time, S = g.snipe || (g.snipe = { t: rnd(1.2, 1.8) }); g.actor._up = 'aimIdle';
-    if (flat(g.pos, g.post) > 0.6 && !g.sees && g.stuckT < 1) { walk(g, g.post.x, g.post.z, 2.4, dt); return; }
+    if (flat(g.pos, g.post) > 0.6 && (g.came || !g.sees) && g.stuckT < 1) { walk(g, g.post.x, g.post.z, g.came ? TN.run : 2.4, dt); return; }
+    g.came = false;
     halt(g, dt); faceTo(g, g.sees ? p.pos : SQ.pos, dt, 5);
     if (reloading(g, dt, !g.sees)) { S.t = 1.4; glint(g, 0); return; }
     if (g.supp > 0.7) { g.crouch = 1; S.t = Math.max(S.t, 1.2); glint(g, 0); return; }
@@ -640,18 +651,23 @@
     // where you are when he fires, less sure the faster you go: stop and he has you, sprint or roll and he misses
     parts(p); _to.copy(g.seesChest ? _ch : _hd); var hit = 0.85 * RP.diff().acc * (p.vehicle ? 0.4 : p.speed > 5 ? 0.35 : p.speed > 2.5 ? 0.6 : p.speed > 0.6 ? 0.8 : 1) * (p.state === 'roll' || p.state === 'dodge' ? 0 : 1) * (p.state === 'cover' ? 0.7 : 1);
     if (Math.random() >= hit) { var sx = p.pos.z - g.pos.z, sz = g.pos.x - p.pos.x, sl = Math.hypot(sx, sz) || 1, o = rnd(0.45, 0.9) * (Math.random() < 0.5 ? 1 : -1); _to.x += sx / sl * o; _to.z += sz / sl * o; _to.y += rnd(-0.1, 0.4); }
-    var mz = muzzleOf(g).clone(), dir = _to.clone().sub(mz).normalize(); g.mag--; S.t = 0.85; g.fireCd = rng(gunOf(g).pause) * TN.fire.pace[level()]; glint(g, 0);
-    RP.Combat.fire(g, mz, dir, g.def, { spread: 0.05, dmgMul: TN.fire.dmg }); RP.FX.muzzle(mz, dir, true); RP.Audio.shot(g.def.snd, mz.clone(), { gain: 1 }); g.actor.playUpper('fire', { fade: 0.03, speed: 1.2 }); g.actor.playUpper('boltCycle', { fade: 0.1, speed: 1 });
+    var mz = muzzleOf(g).clone(), eye = shotFrom(g).clone(), dir = _to.clone().sub(eye).normalize(); g.mag--; S.t = 0.85; g.fireCd = rng(gunOf(g).pause) * TN.fire.pace[level()]; glint(g, 0);
+    RP.Combat.fire(g, eye, dir, g.def, { spread: 0.05, dmgMul: gunOf(g).dmg || TN.fire.dmg, muzzle: mz }); RP.FX.muzzle(mz, dir, true); RP.Audio.shot(g.def.snd, mz.clone(), { gain: 1 }); g.actor.playUpper('fire', { fade: 0.03, speed: 1.2 }); g.actor.playUpper('boltCycle', { fade: 0.1, speed: 1 });
     RP.after(0.45, function () { if (g.alive) RP.Audio.mech('bolt', g.pos); });
   }
   var glintTex = null;
   function glint(g, k) {
     if (!g.glint) {
       if (!k || !g.model) return;
-      if (!glintTex) { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.12, 'rgba(255,250,235,0.9)'); gr.addColorStop(0.4, 'rgba(255,240,205,0.22)'); gr.addColorStop(1, 'rgba(255,235,190,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); x.fillStyle = 'rgba(255,250,235,0.85)'; x.fillRect(2, 31, 60, 2); x.fillRect(31, 10, 2, 44); glintTex = new T.CanvasTexture(c); }
+      if (!glintTex) {   // a scope catching the sun: a hard bright core, a glow, and a star of four thin rays
+        var c = document.createElement('canvas'), n = 128, h = n / 2; c.width = c.height = n; var x = c.getContext('2d'), gr = x.createRadialGradient(h, h, 0, h, h, h);
+        [[0, 1], [0.1, 1], [0.2, 0.5], [0.5, 0.13], [1, 0]].forEach(function (q) { gr.addColorStop(q[0], 'rgba(255,248,228,' + q[1] + ')'); }); x.fillStyle = gr; x.fillRect(0, 0, n, n);
+        [[h, 2.4, 1], [2, h * 0.7, 0]].forEach(function (q) { var w = q[2] ? h : q[1], t = 2.2, g2 = q[2] ? x.createLinearGradient(h - w, 0, h + w, 0) : x.createLinearGradient(0, h - w, 0, h + w); g2.addColorStop(0, 'rgba(255,250,235,0)'); g2.addColorStop(0.5, 'rgba(255,250,235,1)'); g2.addColorStop(1, 'rgba(255,250,235,0)'); x.fillStyle = g2; if (q[2]) x.fillRect(h - w, h - t, 2 * w, 2 * t); else x.fillRect(h - t, h - w, 2 * t, 2 * w); });
+        glintTex = new T.CanvasTexture(c); glintTex.colorSpace = T.SRGBColorSpace;
+      }
       var s = g.glint = new T.Sprite(new T.SpriteMaterial({ map: glintTex, blending: T.AdditiveBlending, transparent: true, depthWrite: false, fog: false })); g.model.add(s); s.position.copy(g.model.userData.muzzle.position); s.position.y += 0.05; s.position.z -= 0.25;
     }
-    g.glint.visible = k > 0; if (k > 0) { var d = g.pos.distanceTo(RP.R.camera.position), z = (0.25 + 0.75 * k) * Math.max(0.5, d * 0.045); g.glint.scale.set(z, z, 1); g.glint.material.opacity = 0.35 + 0.65 * k; }
+    g.glint.visible = k > 0; if (k > 0) { var d = g.pos.distanceTo(RP.R.camera.position), z = (0.25 + 0.75 * k) * Math.max(0.6, d * 0.085); g.glint.scale.set(z, z, 1); g.glint.material.opacity = 0.35 + 0.65 * k; }
   }
 
   // ------------------------------------------------------------------ grenades, theirs and yours
@@ -679,6 +695,8 @@
   function danger(g, p) {
     var L = RP.Combat.projs, i, best = null;
     for (i = 0; i < L.length; i++) { var q = L[i]; if (q === g.fled || q.owner === g || (q.kind !== 'frag' && !(q.kind === 'sticky' && q.stuck)) || q.t < 0.45) continue; if (Math.hypot(q.p.x - g.pos.x, q.p.z - g.pos.z) < TN.nade.flee && Math.abs(q.p.y - g.pos.y) < 2.5 && (g.state === 'combat' || W.los(g.pos.x, g.pos.y + 1.5, g.pos.z, q.p.x, q.p.y + 0.1, q.p.z))) { best = q; break; } }
+    // (it takes him a moment to see what has landed there)
+    if (best && g.nadeQ !== best) { g.nadeQ = best; g.nadeSee = RP.G.time + rng(TN.nade.see); } if (best && RP.G.time < g.nadeSee) best = null;
     if (best) {
       g.fled = best; release(g); var a0 = Math.atan2(g.pos.z - best.p.z, g.pos.x - best.p.x);
       for (i = 0; i < 9; i++) { var a = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.45, x = g.pos.x + Math.cos(a) * 6.5, z = g.pos.z + Math.sin(a) * 6.5; if (W.navOk(x, z)) { g.fleeT = rnd(1.5, 2.1); g.fleeX = x; g.fleeZ = z; g.path = null; g.act = null; g.throwT = 0; g.blow = null; if (Math.random() < 0.7) say(g, 'nadeIn'); break; } }
@@ -737,6 +755,13 @@
     if (!SQ.turn && up && now > SQ.turnGap && g.meleeCd <= 0) {   // his go, if nobody ready is nearer
       var first = true, i, o; for (i = 0; i < SQ.men.length; i++) { o = SQ.men[i]; if (o !== g && o.alive && o.inFist && !o.down && !(o.stagger > 0) && o.meleeCd <= 0 && flat(o.pos, p.pos) < d) { first = false; break; } }
       if (first) { SQ.turn = g; SQ.turnEnd = now + 3; mine = true; }
+    }
+    // a stall or a low wall between you: he comes round it, and if that is a long way he takes to his gun again
+    if (up && !W.los(g.pos.x, g.pos.y + 0.55, g.pos.z, p.pos.x, p.pos.y + 0.55, p.pos.z)) {
+      if (now > (g.roundT || 0)) { g.roundT = now + 1; var way = W.path(g.pos.x, g.pos.z, p.pos.x, p.pos.z, 900, g.pos.y), len = 0; for (var q = 1; way && q < way.length; q++) len += flat(way[q], way[q - 1]); g.round = !!way && len < 12; }
+      if (!g.round) { if (mine) { SQ.turn = null; SQ.turnGap = now + 0.2; } g.meleeCd = 1.5; g.inFist = false; if (g.slung) sling(g, false); return false; }
+      if (mine) SQ.turnEnd = now + 2;
+      var to = goTo(g, p.pos.x, p.pos.z, dt); moveBody(g, to.dx, to.dz, 3, dt, false); faceTo(g, p.pos, dt, 8); return true;
     }
     if (mine) {
       if (d > 1.45) moveIn(g, p, d > 2.8 ? 3.4 : 2.4, dt); else { var C = F.combos[g.slung ? 'bare' : 'gun'], c = C[Math.floor(Math.random() * C.length)].slice(); strike(g, c.shift(), c); }
@@ -902,8 +927,9 @@
   // More men never appear in view: each starts at a place near `spot` that you and the camera cannot see, no nearer than 14 m, with a
   // way to it, and runs in from there. (Nowhere like that: at the spot itself.)
   AI.arrive = function (type, spot, opts) {
-    var p = RP.G.player, at = spot.y != null && opts && opts.post ? null : wayIn(spot, p);
-    var g = AI.spawnGuard(type, at || spot, opts); g.came = !!at; if (at && spot.yaw == null) g.yaw = Math.atan2(p.pos.x - g.pos.x, p.pos.z - g.pos.z);
+    var p = RP.G.player, at = wayIn(spot, p);
+    var g = AI.spawnGuard(type, at || spot, opts); g.came = !!at; if (opts && opts.post) { g.post.x = spot.x; g.post.z = spot.z; }   // (post: he goes to his place first, whatever he sees on the way)
+    if (at && spot.yaw == null) g.yaw = Math.atan2(p.pos.x - g.pos.x, p.pos.z - g.pos.z);
     AI.alertGuard(g, p.pos, false); g.react = rnd(0.05, at ? 0.9 : 0.6); return g;
   };
   function wayIn(spot, p) {

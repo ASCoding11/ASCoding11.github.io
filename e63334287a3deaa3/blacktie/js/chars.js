@@ -741,9 +741,10 @@
       }
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
-      // far actors update every other frame
-      this._skip = !this._skip && d > 45 && !this.isPlayer;
-      if (this._skip) { this._acc = (this._acc || 0) + dt; return; }
+      // people further off are posed every other frame, those behind the camera every fourth
+      var e = cam.matrixWorld.elements, rp = this.root.position, back = d > 10 && (rp.x - e[12]) * e[8] + (rp.y - e[13]) * e[9] + (rp.z - e[14]) * e[10] > 0.3 * d;
+      this._turn = (this._turn || 0) + 1;
+      if (!this.isPlayer && !(this._fresh > 0) && this._turn % (back ? 4 : d > 28 ? 2 : 1)) { this._acc = (this._acc || 0) + dt; return; }
       dt += this._acc || 0; this._acc = 0;
     }
     // a new actor's first few frames go straight to their pose (every weight at its target), so nobody fades in from
@@ -1087,7 +1088,7 @@
     }
     if (lod === 0 || (lod === 1 && RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free);
     this._strikes(dt);
-    if (lod < 2) this._hands(dt); else this._handsFar();
+    if (lod < 2 || (this.held && this._we.hand < 0.95)) this._hands(dt); else this._handsFar();   // (far off too the gun is held and aimed: left to the clip's hand, a man taking aim from 30 m pointed it at the floor)
     this._phone();
     if (lod === 0) this._fingers(dt);
     this._fit();

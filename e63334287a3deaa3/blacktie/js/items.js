@@ -103,9 +103,11 @@
     if (it.mods) e.mods = it.mods;
     RP.emit('toast', RP.t('Picked up {w}', { w: RP.t(d.name) })); RP.Audio.mech('holster', p.pos);
     remove(it);
-    // grab it from the ground
-    if (p.actor && p.state === 'move') { p.actor.move('pickup'); p.pickT = 0.55; }
-    if (p.cur === 'fists' && d.cat !== 'throw') RP.Player.equip(p, it.id);
+    // grab it from the ground; in the middle of a fist fight it only goes into the kit (a gun lying where a man fell used to
+    // jump into your hands and end the fight)
+    var fight = RP.AI.squad && RP.AI.squad.brawl;
+    if (p.actor && p.state === 'move' && !fight) { p.actor.move('pickup'); p.pickT = 0.55; }
+    if (p.cur === 'fists' && d.cat !== 'throw' && !fight) RP.Player.equip(p, it.id);
     if (d.cat === 'throw') p.throwId = it.id;
     RP.emit('inventory', p);
   }
