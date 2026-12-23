@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Intro film: a bigger, heavier tiger": "Película de introducción: un tigre más grande y robusto",
+    "The tiger in the intro film is rebuilt: a broad head, thick neck, deep chest and heavy paws.": "El tigre de la película de introducción es nuevo: cabeza ancha, cuello grueso, pecho profundo y patas pesadas.",
+    "It now runs larger than life and close to the camera at Nassau Hall, Blair Arch and the logo.": "Ahora corre más grande que en la vida real y cerca de la cámara en Nassau Hall, Blair Arch y el logotipo.",
+    "Press Replay intro on the home page to see it.": "Pulsa Replay intro en la página de inicio para verlo.",
     "Intro film: the narrator now speaks on iPhone": "Película de introducción: el narrador ya habla en iPhone",
     "Pressing Sound in the intro film now starts the narrator's voice on iPhone and iPad, where it used to stay silent.": "Al pulsar Sound en la película de introducción, la voz del narrador ya suena en iPhone y iPad, donde antes se quedaba en silencio.",
     "If your phone is on silent, switch that off to hear it.": "Si tu teléfono está en silencio, quítalo para oírla.",

@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.175.3', title: 'Intro film: a bigger, heavier tiger', kind: 'fix',
+     items: [
+      'The tiger in the intro film is rebuilt: a broad head, thick neck, deep chest and heavy paws.',
+      'It now runs larger than life and close to the camera at Nassau Hall, Blair Arch and the logo.',
+      'Press Replay intro on the home page to see it.']},
     {date: '2026-12-23', version: '2.175.2', title: 'Intro film: the narrator now speaks on iPhone', kind: 'fix',
      items: [
       'Pressing Sound in the intro film now starts the narrator\'s voice on iPhone and iPad, where it used to stay silent.',

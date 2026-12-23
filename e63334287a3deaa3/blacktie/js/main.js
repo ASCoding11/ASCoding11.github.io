@@ -367,9 +367,8 @@
         var sdt = dt * G.scale;
         if (G.hitstop > 0) { G.hitstop -= dt; sdt *= 0.05; }
         acc += sdt; var n = 0;
-        while (acc >= STEP && n < 6) { keepPrev(); simStep(STEP); acc -= STEP; n++; }
+        while (acc >= STEP && n < 6) { keepPrev(); simStep(STEP); RP.In.clearEdges(); acc -= STEP; n++; }   // (a press is for one step only: a slow machine runs several a frame, and Sneak would go on and off again)
         if (n >= 6) acc = 0;
-        if (n > 0) RP.In.clearEdges();
         blend(acc / STEP);
         RP.Cam.update(dt, p);
         RP.Player.frame(p, sdt);
