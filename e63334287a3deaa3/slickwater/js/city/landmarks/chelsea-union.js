@@ -14,11 +14,11 @@
       k.prism(T, 0, 8.4, 'cedShop', { fl: 1 }); k.prism(T, 8.4, 92.8, 'ced', { fl: 21 }); D.band(k, T, 8, 'cedP', 0.4); D.band(k, T, 20, 'cedP', 0.3); D.crown(k, T, 85, 'cedP', 0.8); k.cap(T, 93.4, 'cedP'); k.parapet(T, 92.8, 1.1, 'cedP');
       // the clock storey, set in, urns at its corners
       k.flood = ['#fff0d2', 0.4, 1.4, 90, 130]; var C = L.grow(T, -2.2), C2 = L.grow(T, -3.8), hx = 10.9, hz = 12.9; k.prism(C, 92.8, 97, 'ced', { fl: 1, t: 0.4 }); k.prism(C, 97, 107, 'cedQ'); k.cap(C, 107, 'cedP'); D.band(k, C, 106, 'cedP', 0.4);
-      for (i = 0; i < 4; i++) { k.at(cx, cz, i * PI / 2); var r = i & 1 ? hx : hz; k.flood = null; D.clock(k, 0, 101.9, r + 0.14, 2.9, { face: 'mltFace', rim: 'cedP', hand: 'mltHand', num: true, n: 24 }); }
+      for (i = 0; i < 4; i++) { k.at(cx, cz, i * PI / 2); var r = i & 1 ? hx : hz; k.flood = null; D.clock(k, 0, 101.9, r + 0.14, 2.9, { face: 'mltFace', rim: 'cedP', hand: 'mltHand', num: 'near', n: 24 }); }
       k.at(); k.flood = ['#fff0d2', 0.4, 1.4, 90, 130]; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { var x = cx + c[0] * 11.6, z = cz + c[1] * 13.6; k.box(x, z, 2.2, 2.2, 93, 97.6, 'cedP', { plain: true }); k.lathe(x, z, [[0.5, 97.6], [1.0, 99], [1.1, 100.4], [0.5, 101], [0.7, 101.4], [0.1, 103]], 8, 'cedP'); });
       // the temple: corner piers with columns between them, open to the light inside
       k.box(cx, cz, 13.4, 17, 107, 120.6, 'cedLampW', { plain: true }); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { k.box(cx + c[0] * 7.6, cz + c[1] * 9.6, 3.2, 3.2, 107, 120.4, 'cedP', { plain: true }); });
-      for (i = 0; i < 4; i++) { k.at(cx, cz, i * PI / 2); var f = i & 1 ? 8.4 : 10.4, w = i & 1 ? 9.6 : 7.6; [-0.6, -0.2, 0.2, 0.6].forEach(function (u) { k.lathe(u * w * 0.86, f, [[0.62, 108], [0.56, 114], [0.5, 119.4], [0.8, 120.4]], 8, 'cedP'); }); k.box(0, f, w * 2 - 5, 1.7, 107, 108.2, 'cedP', { plain: true }); }
+      for (i = 0; i < 4; i++) { k.at(cx, cz, i * PI / 2); var f = i & 1 ? 8.4 : 10.4, w = i & 1 ? 9.6 : 7.6; [-0.6, -0.2, 0.2, 0.6].forEach(function (u) { k.lathe(u * w * 0.86, f, [[0.62, 108], [0.5, 119.4], [0.8, 120.4]], 6, 'cedP'); }); k.box(0, f, w * 2 - 5, 1.7, 107, 108.2, 'cedP', { plain: true }); }
       k.at(); var R = [cx - 9.2, cz - 11.2, cx + 9.2, cz - 11.2, cx + 9.2, cz + 11.2, cx - 9.2, cz + 11.2]; k.prism(R, 120.4, 123.4, 'cedP'); k.cap(R, 120.4, 'cedP', { down: true }); D.crown(k, R, 122.6, 'cedP', 0.9); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { k.box(cx + c[0] * 8.4, cz + c[1] * 10.4, 1.4, 1.4, 124, 126.4, 'cedP', { plain: true }); });
       k.cap(R, 124, 'cedP'); var Q = L.grow(R, -1.6); k.cornice(Q, 124, [[0, 0], [0, 1.6], [-1.0, 2.2], [-5.2, 9.2]], 'cedP'); k.cap(L.grow(Q, -5.2), 133.2, 'cedP');
       k.flood = ['#ffe9b8', 0.8, 0.8, 130, 147]; k.lathe(cx, cz, [[2.6, 133], [2.2, 134], [2.9, 135], [2.7, 135.6]], 8, 'cedBr', { flat: true }); k.lathe(cx, cz, [[1.95, 135.6], [2.1, 139.8]], 8, 'cedLamp', { flat: true }); for (i = 0; i < 8; i++) { var a = PI / 8 + i * PI / 4, s = Math.sin(a), c = Math.cos(a); k.tube([[cx + s * 2.6, 135.2, cz + c * 2.6], [cx + s * 2.35, 137.8, cz + c * 2.35], [cx + s * 2.9, 140.2, cz + c * 2.9]], 0.22, 4, 'cedBr'); k.lathe(cx + s * 1.5, cz + c * 1.5, [[0.22, 141.4], [0, 143.6]], 4, 'cedBr'); }
@@ -28,6 +28,7 @@
     detail: function (k) {
       var W = [1061.4, 2376.2, 1159.7, 2376.2, 1159.7, 2441, 1092.6, 2441], T = [1066.4, 2411, 1092.6, 2411, 1092.6, 2441.2, 1066.4, 2441.2]; D.along(k, W, 5.2, function () { k.box(0, 0.2, 0.9, 0.5, 16.6, 62.4, 'cedP', { plain: true }); k.box(0, 0.8, 0.5, 1.5, 69.6, 71.4, 'cedP', { plain: true, under: true }); }, { ends: true, e: 1.3, only: [0, 1, 2] });
       D.along(k, T, 6, function (u, i, e) { k.column(0, 0.75, 0.62, 0.15, 7.8, 'cedP', { n: 10 }); void e; }, { ends: true, e: 1.2, only: [2, 3] });
+      for (var c = 0; c < 4; c++) { k.at(1079.5, 2426.1, c * PI / 2); D.numerals(k, 0, 101.9, (c & 1 ? 10.9 : 12.9) + 0.14, 2.9, 'mltHand'); } k.at();
     }
   });
   S('cedLampW', { kind: 4, tex: 'stucco', wall: '#ffe2a6', sp: '#6f6a5e', glow: 0.55, grit: 0.4 });
@@ -137,7 +138,7 @@
     x: 928, z: 2192, local: true, near: 200, high: 60, cut: [[927.4, 2187.4, 3]],
     shell: function (k) {
       var B = [910.8, 2179.8, 946, 2179.8, 946, 2204.7, 910.8, 2204.7]; k.prism(B, 0, 8.2, 'grdShop', { fl: 1 }); k.prism(B, 8.2, 60.4, 'grd', { fl: 14 }); k.prism(B, 60.4, 68, 'grd', { fl: 2 }); [7.8, 15.4, 60].forEach(function (y) { D.band(k, B, y, 'grdP', 0.45); }); D.crown(k, B, 67.2, 'grdP', 1.3); k.cap(B, 68.9, 'grdP');
-      D.mansard(k, L.grow(B, -0.7), 69, 85.4, [[0, 0], [0.8, 0.3], [2.2, 0.72], [4.2, 1]], 'grdRoof'); var T = L.grow(B, -4.9); k.cap(T, 85.4, 'gravel'); D.band(k, T, 85, 'copper', 0.4); D.dormers(k, L.grow(B, -0.8), 70, { step: 4.1, w: 2, h: 2.6, s: 'grdP', e: 1.6 }); D.dormers(k, L.grow(B, -1.5), 74.4, { step: 4.1, w: 1.7, h: 2.2, s: 'grdP', e: 1.6, peak: 0 }); D.dormers(k, L.grow(B, -2.6), 78.6, { step: 4.1, w: 1.5, h: 1.8, s: 'copper', e: 2.4, round: true });
+      D.mansard(k, L.grow(B, -0.7), 69, 85.4, [[0, 0], [0.8, 0.3], [2.2, 0.72], [4.2, 1]], 'grdRoof'); var T = L.grow(B, -4.9); k.cap(T, 85.4, 'gravel'); D.band(k, T, 85, 'copper', 0.4); D.dormers(k, L.grow(B, -0.8), 70, { step: 4.1, w: 2, h: 2.6, s: 'grdP', e: 1.6 }); D.dormers(k, L.grow(B, -1.5), 74.4, { step: 8.2, w: 1.7, h: 2.2, s: 'grdP', e: 1.6, peak: 0 }); D.dormers(k, L.grow(B, -2.6), 78.6, { step: 8.2, w: 1.5, h: 1.8, s: 'copper', e: 2.4, round: true });
       k.box(931, 2189, 14, 7, 85.4, 91, 'grdRoof', { top: 'gravel' });
       // the letters on the roof, read from the square
       [[928.4, 2199.2, 0, 24], [916.2, 2192.3, -PI / 2, 14]].forEach(function (s, i) { k.at(s[0], s[1], s[2]); var w = s[3]; k.box(0, -0.6, w, 0.16, 86, 86.2, 'steel'); k.box(0, -0.6, w, 0.16, 88.8, 89, 'steel'); for (var x = -w / 2; x <= w / 2; x += 2.4) { k.box(x, -0.6, 0.14, 0.14, 85.4, 89, 'steel', { plain: true }); } D.text(k, i ? 'ONION SQ' : 'ONION SQUARE', 0, 86.2, -0.3, 2.5, 'neonW', { deep: 0.2, both: true, t: 1.1 }); }); k.at(); k.lathe(941, 2186, [[0.12, 85], [0.05, 104]], 4, 'steel');
