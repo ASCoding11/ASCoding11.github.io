@@ -66,6 +66,8 @@ const BODY = `
   vec3 lsP = vec3(position.x * lsCa + position.z * lsSa, position.y, position.z * lsCa - position.x * lsSa) * lsS;
   float lsW = position.y * lsS, lsG = sin(uTime * 1.7 + lsC.x * 0.31 + lsC.y * 0.23) * 0.5 + sin(uTime * 0.63 + lsC.x * 0.047 - lsC.y * 0.061) * 0.8;
   lsP.xz += vec2(0.11, 0.05) * lsG * lsW * (lsKind > 5.5 ? 0.2 : 1.0);
+  // seen from above, a card is only a line: tip the tops away from the eye as the view steepens, so a tuft stays a tuft
+  lsP.xz += (lsC - cameraPosition.xz) / max(lsD, 0.5) * lsW * 0.85 * clamp((cameraPosition.y - lsY - 2.2) / (lsD + 2.0), 0.0, 1.0);
   // the ground tilts: lean the tuft with it
   vec3 lsPos = vec3(lsC.x + lsP.x, lsY + lsP.y - 0.03 - (1.0 - lsNy) * 0.5, lsC.y + lsP.z);
   vec3 lsG3 = mix(GDRY, GGREEN, clamp(wet * 1.3 + lsBio.a * 0.3 + lsBio.g * 0.35 + (lsR2 - 0.5) * 0.6 - lsBio.b * 0.4, 0.0, 1.0));
@@ -79,7 +81,7 @@ function layer(kinds, S, N, near, fadeA, fadeB, map) {
   for (let t = 0; t < tot; t++) { let pick = r() * sum, kd = kinds[0]; for (const k of kinds) { pick -= k[1]; if (pick <= 0) { kd = k; break; } }
     const cx = ((t % n) + r()) * cell, cz = (((t / n) | 0) + r()) * cell, seed = r(), w = kd[2] * 0.5, h = kd[3], u0 = (kd[0] % 4) / 4 + 0.004, u1 = (kd[0] % 4 + 1) / 4 - 0.004, v0 = 1 - ((kd[0] >> 2) + 1) / 2 + 0.006, v1 = 1 - (kd[0] >> 2) / 2 - 0.004;
     for (let q = 0; q < 2; q++) { const o = (t * 8 + q * 4), dx = q ? 0 : 1, dz = q ? 1 : 0, P = [[-w, 0], [w, 0], [w, h], [-w, h]];
-      for (let v = 0; v < 4; v++) { const k = o + v; pos[k * 3] = P[v][0] * dx; pos[k * 3 + 1] = P[v][1]; pos[k * 3 + 2] = P[v][0] * dz; uv[k * 2] = v === 0 || v === 3 ? u0 : u1; uv[k * 2 + 1] = v < 2 ? v0 : v1; ac[k * 4] = cx; ac[k * 4 + 1] = cz; ac[k * 4 + 2] = seed; ac[k * 4 + 3] = kd[0]; }
+      for (let v = 0; v < 4; v++) { const k = o + v; const ln = v > 1 ? (q ? -0.26 : 0.26) * h : 0; pos[k * 3] = P[v][0] * dx + ln * dz; pos[k * 3 + 1] = P[v][1]; pos[k * 3 + 2] = P[v][0] * dz + ln * dx; uv[k * 2] = v === 0 || v === 3 ? u0 : u1; uv[k * 2 + 1] = v < 2 ? v0 : v1; ac[k * 4] = cx; ac[k * 4 + 1] = cz; ac[k * 4 + 2] = seed; ac[k * 4 + 3] = kd[0]; }
       const i = t * 12 + q * 6; idx[i] = o; idx[i + 1] = o + 1; idx[i + 2] = o + 2; idx[i + 3] = o; idx[i + 4] = o + 2; idx[i + 5] = o + 3; } }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); const nr = new Float32Array(tot * 24); for (let i = 1; i < nr.length; i += 3) nr[i] = 1; g.setAttribute('normal', new T.BufferAttribute(nr, 3)); g.setAttribute('aC', new T.BufferAttribute(ac, 4)); g.setIndex(new T.BufferAttribute(idx, 1));
   const m = new T.MeshLambertMaterial({ map, alphaTest: 0.3, side: T.DoubleSide }), tx = LS.terrain.tex;

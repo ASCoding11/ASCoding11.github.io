@@ -119,7 +119,7 @@ async function makeTextures() {
   const MG = 1025, md = new Uint8Array(MG * MG * 4), P = land.P, site = (p, x, z) => { const dx = x - p.x, dz = z - p.z, d = p.rx ? Math.hypot(dx / p.rx, dz / p.rz) * p.rx : Math.hypot(dx, dz), r = (p.rx || p.r) * 0.86; return 1 - smooth(r, r + 22, d); };
   for (let j = 0; j < MG; j++) { const z = j * 4 - 2048; for (let i = 0; i < MG; i++) { const x = i * 4 - 2048, o = (j * MG + i) * 4; md[o] = land.VG[j * MG + i];
       let wet = 0; if (z > -80 && z < 460) { const rd = land.riverDist(x, z), w = land.riverW(x); wet = smooth(w + 15, w + 1, rd); } md[o + 1] = wet * 255;
-      let yard = 0; if (Math.abs(x) < 330 && Math.abs(z) < 240) yard = Math.max(site(P.town, x, z), site(P.depot, x, z)); else if (Math.abs(x - P.ranch.x) < 200 && Math.abs(z - P.ranch.z) < 200) yard = site({ x: P.ranch.x, z: P.ranch.z, r: 46 }, x, z) * 0.8;
+      let yard = 0; if (Math.abs(x) < 330 && Math.abs(z) < 240) yard = Math.max(land.street(x, z), 0.08 * site(P.town, x, z)); else if (Math.abs(x - P.ranch.x) < 200 && Math.abs(z - P.ranch.z) < 200) yard = site({ x: P.ranch.x, z: P.ranch.z, r: 46 }, x, z) * 0.8;
       md[o + 2] = yard * 255; md[o + 3] = 255; } }
   const tm = new T.DataTexture(md, MG, MG, T.RGBAFormat); tm.minFilter = T.LinearMipmapLinearFilter; tm.magFilter = T.LinearFilter; tm.generateMipmaps = true; tm.needsUpdate = true; tex.m = tm;
   const BN = 512, bd = new Uint8Array(BN * BN * 4), o = { mesa: 0, up: 0, desert: 0, prairie: 0 };
