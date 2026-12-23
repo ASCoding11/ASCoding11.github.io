@@ -373,3 +373,11 @@ body.touch #place{top:calc(var(--t) + 130px);max-width:44vw} body.touch #place b
 #credBody dl{margin:0;display:grid;grid-template-columns:minmax(150px,15em) minmax(0,1fr)} #credBody :is(dt,dd){margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4} #credBody dt{color:var(--dim);padding-inline-end:20px} #credBody a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,184,102,.6);text-underline-offset:3px} #credBody a:hover{color:var(--lamp-2)} #credBody small{font-size:15px;color:var(--lamp-2);margin-inline-start:8px;white-space:nowrap}
 @media (max-width:760px){ #credBody dl{display:block} #credBody dt{padding:10px 0 0;font-size:15px} #credBody dd{border:0;padding:2px 0 10px} }
 @media (min-width:761px){ .dress .sheet{max-height:100%;box-sizing:border-box} } .dress .wrows{overflow:auto;min-height:0;scrollbar-width:thin;padding:0 4px;margin:0 -4px} .dress .row{flex:none}
+/* 3, 2, 1, Go! */
+#count{position:absolute;left:0;right:0;top:38%;transform:translateY(-50%);text-align:center;font:600 clamp(96px,22vmin,210px)/1 var(--f-head);color:var(--chalk);opacity:0;pointer-events:none;text-shadow:0 2px 4px rgba(8,11,15,.75),0 0 34px rgba(8,11,15,.55);font-variant-numeric:tabular-nums} #count.on{opacity:1;animation:beat .9s cubic-bezier(.2,.8,.3,1) both} #count.go{color:var(--lamp)}
+@keyframes beat{0%{opacity:0;transform:translateY(-50%) scale(1.35)}16%{opacity:1;transform:translateY(-50%)}72%{opacity:1;transform:translateY(-50%)}100%{opacity:0;transform:translateY(-50%) scale(.94)}} @media (prefers-reduced-motion:reduce){ #count.on{animation:none} }
+/* on a phone: upright, the patrol's gauge keeps clear of the change-over button; sideways, the radio stands beside the speed, not on it */
+@media (orientation:portrait){ body.touch #tr{padding-right:56px} }
+@media (orientation:landscape){ body.touch #radioBtn{left:calc(var(--l) + 116px);top:calc(var(--t) + 140px)} body.touch #radioTag.by{left:calc(var(--l) + 170px);top:calc(var(--t) + 143px);max-width:min(330px,calc(100vw - 460px))} }
+@media (orientation:portrait){ body.touch #radioBtn{top:calc(50% - 26px)} body.touch #radioTag.by{top:calc(50% - 23px)} }
+body:has(#count.on) #radioTag{opacity:0!important}

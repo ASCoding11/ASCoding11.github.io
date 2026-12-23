@@ -246,13 +246,15 @@
       uniforms(sh, P.leaf); sh.vertexShader = vert(sh.vertexShader, P.leaf);
       sh.fragmentShader = (low ? '' : '#define PLANT_N\n') + HEAD + '\n' + sh.fragmentShader
         .replace('#include <color_fragment>', ['dissolve();', LEAF, 'vec2 pT = vec2(0.0);',
-          'if (pM < 2) { diffuseColor.a = lA; if (pM == 0) lf.rgb = mix(vec3(dot(lf.rgb, vec3(0.3, 0.6, 0.1))), lf.rgb, 0.80) * vec3(1.06, 0.95, 0.98); diffuseColor.rgb *= lf.rgb * vC;', '#ifdef PLANT_N', 'pT = (textureGrad(uPB, pUV, pX, pY).xy * 2.0 - 1.0) * 0.8;', '#endif', '}',
+          'if (pM < 2) { diffuseColor.a = lA; if (pM == 0) lf.rgb = mix(vec3(dot(lf.rgb, vec3(0.3, 0.6, 0.1))), lf.rgb, 0.80) * vec3(1.06, 0.95, 0.98); diffuseColor.rgb *= lf.rgb * (pM == 0 ? vC * 0.80 + vec3(0.23, 0.26, 0.17) : vC);', '#ifdef PLANT_N', 'pT = (textureGrad(uPB, pUV, pX, pY).xy * 2.0 - 1.0) * 0.8;', '#endif', '}',
           'else { vec3 mean = pUV.z < 16.5 ? vec3(0.42, 0.40, 0.276) : pUV.z < 17.5 ? vec3(0.326, 0.296, 0.238) : pUV.z < 18.5 ? vec3(0.42, 0.337, 0.277) : vec3(0.42, 0.32, 0.246); diffuseColor.rgb *= vC * lf.rgb / mean;',
           '#ifdef PLANT_N', 'pT = (textureGrad(uPB, pUV, pX, pY).xy * 2.0 - 1.0) * 1.5; pT *= min(1.0, 0.9 / max(length(pT), 1e-3));', '#endif', '}',
           // whatever hangs right in front of the camera, or between it and the player, dissolves
           'if (pM < 2) { vec3 fp = -vViewPosition; float fd = length(fp), ft = dot(fp, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), fk = smoothstep(0.6, 1.8, fd);',
           '  if (ft < 0.9) fk = min(fk, mix(1.0, smoothstep(0.35, 0.95, length(fp - uFoc.xyz * clamp(ft, 0.0, 1.0))), uFoc.w)); if (fk < 1.0 && ign() > fk - 0.001) discard; }'].join('\n'))
         .replace('#include <normal_fragment_maps>', ['normal = normalize(vNormal);', '#ifdef PLANT_N', 'normal = pBump(normal, pT, vU.xy, -vViewPosition);', '#endif'].join('\n'))   // (a leaf is lit the same from both sides)
+        // the sky shines through a leaf from its other side, greener than it came: without this a crown is black from below and in the shade of a street
+        .replace('#include <lights_fragment_maps>', ['#include <lights_fragment_maps>', '#if defined( RE_IndirectDiffuse ) && defined( USE_FOG )', 'if (pM < 2) { vec3 lW = inverseTransformDirection(-geometryNormal, viewMatrix), lP = cameraPosition + vFogDir; irradiance += PI * skyLight(lW) * citySky(lP, lW) * vec3(0.60, 0.76, 0.26); }', '#endif'].join('\n'))
         .replace('#include <lights_fragment_end>', ['#include <lights_fragment_end>', '#if NUM_DIR_LIGHTS > 0', 'if (pM < 2) {', '  vec3 sL = directLight.direction, sC = directLight.color, eV = normalize(vViewPosition);',
           '  if (pM == 0) { float thr = max(0.0, -dot(normal, sL)); reflectedLight.directDiffuse += sC * BRDF_Lambert(diffuseColor.rgb * vec3(1.12, 1.0, 0.62)) * ((0.42 * thr + 0.06) * (1.0 + 1.1 * pow(max(0.0, -dot(eV, sL)), 3.0))); }',
           low ? '' : '  reflectedLight.directDiffuse += sC * (0.022 * pow(max(0.0, dot(normal, normalize(sL + eV))), 22.0));', '}', '#endif'].join('\n'));

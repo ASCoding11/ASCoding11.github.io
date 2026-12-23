@@ -221,6 +221,7 @@
       else if (hh(x, z, 7) < 0.4) for (var n = 0; n < 4; n++) S.add('tuft', x + (hh(x, z, 30 + n) - 0.5) * 1.1, y + 0.01, z + (hh(x, z, 40 + n) - 0.5) * 1.1, n * 2.1, 0.45 + 0.4 * hh(x, z, 50 + n));
     }
     if (RP.Park) RP.Park.trees(t, S);
+    if (RP.Medians) RP.Medians.tile(t, S);
     P.put('tree ' + t.k, S); P.farPut(t.k, S);
   }
   // the pit: earth a little below the paving in a rim of steel or stone, and its guard: low iron hoops, or rails with pickets
