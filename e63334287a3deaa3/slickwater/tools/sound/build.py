@@ -86,6 +86,22 @@ def hits_():
     for i in range(8): z = pitch(take(x, .9, .7), .28 + .05 * i); s = int((.012 * i * i) * SR); m = min(len(z), len(y) - s); y[s:s + m] += z[:m] * (1 - i * .08)
     y = conv(y, room('street')).mean(1, keepdims=True)[:int(3.6 * SR)]; p.add('boom', level(ops(take(y, 0, 3.5, .001, 2.4), dict(low=(80, 5), drive=2.2)), -9, -1))
     one(p, 'crash.big', 'dc/DESTR*Car_Crash_Metal_Glass*', 0, 2.4, -10, .001); many(p, 'crash.big', 'dc/DESTR*Tires_Screeching*', 2, 2.2, -10, a=7.5, gap=1.5)
+    # bullets into stone, wood and earth: no free recording of these was clean enough, so each is laid together from recordings of other things:
+    # a hand clap's first 20 ms (the strike), what the wall is made of, and the grit that comes down after it
+    def bits(q, n, dur, **o): x = load(src(q)); return [x_ / np.abs(x_).max() for x_ in (ops(take(x, t, dur, .001), o) for t in hits(x, n, dur, gap=.2))]
+    def lay(name, lufs, *parts):
+        y = np.zeros((int(.7 * SR), 1))
+        for w, at, g in parts: k = int(at * SR); m = min(len(w), len(y) - k); y[k:k + m] += w[:m] * g
+        e = env(y); p.add(name, level(take(y, 0, (np.flatnonzero(e > e.max() - 42)[-1] + 2) * .005, .0005), lufs))
+    sm = bits('dc/FIGHT_IMPACT*Smacks_The_D*', 4, .05, hp=900); st = bits('usc_fight/BODYFALL*stone*', 3, .12, hp=250, pitch=2.1); gr = bits('dc/FOOT*Running_Rocky_Road*', 5, .3, hp=1800, pitch=1.35); wd = bits('usc_doors/G31-10*', 3, .2, hp=180, pitch=1.9); cr = bits('dc/DESTR*Piano_Crash_Fall_Downstairs_N*', 4, .16, hp=700, pitch=1.6); dt = bits('usc_steps/R11-11*', 4, .22, lp=2600, pitch=.9); th = bits('dc/FIGHT_IMPACT*Boxing*', 4, .12, lp=500)
+    for i in range(5): lay('bullet.stone', -16, (sm[i % 4], 0, 1), (st[i % 3], .001, .7), (gr[i], .03 + .012 * i, .28), (pitch(gr[(i + 2) % 5], 1.3), .16, .12))
+    for i in range(4): lay('bullet.wood', -16, (sm[i], 0, .55), (wd[i % 3], .001, 1), (cr[i], .008, .45))
+    for i in range(4): lay('bullet.dirt', -17, (th[i], 0, 1), (dt[i], .004, .8), (gr[i], .05, .1))
+    # a bullet going by: the N of its shock wave (0.3 ms), the street's answer to it, and the air torn behind it
+    for i in range(6):
+        n = int(SR * (.00026 + .00005 * i)); c = np.zeros((int(.45 * SR), 1)); c[20:20 + n, 0] = np.linspace(1, -1, n); c = filt(c, 'highpass', 500); w = conv(c, room('street')).mean(1, keepdims=True)[:len(c)]; w = w / np.abs(w).max() * .13
+        k = np.arange(len(c)) / SR; f = 3400 - 260 * i; z = rng.standard_normal((len(c), 1)); z = filt(filt(z, 'highpass', f * .55), 'lowpass', f * 1.5) * (np.minimum(1, k / .012) * np.exp(-k / (.035 + .008 * i)))[:, None]
+        lay('whiz', -14, (c / np.abs(c).max(), 0, 1), (w, .002, 1), (z / np.abs(z).max(), .003, .22))
     return p
 def foley():
     p = Pack('foley', 1, '112k'); G = 'usc_guns/MECHANISM*'
@@ -176,6 +192,5 @@ if __name__ == '__main__':
         print('%-7s %5.1f s  %3d clips  %5.0f KB   %s' % (k, X[k]['len'], sum(map(len, X[k]['clips'].values())), os.path.getsize('%s/%s.mp3' % (OUT, k)) / 1000, ' '.join('%s:%d' % (n, len(c)) for n, c in X[k]['clips'].items())))
         X[k]['from'] = sorted(USED[k]); X[k]['v'] = zlib.crc32(open('%s/%s.mp3' % (OUT, k), 'rb').read()) % 100000   # (a changed pack gets a new address, so no browser keeps the old one)
     import fcntl
-    with open(ix + '.lock', 'w') as l:      # several builds may run side by side
+    with open('/tmp/sound-index.lock', 'w') as l:      # several builds may run side by side
         fcntl.flock(l, fcntl.LOCK_EX); Y = json.load(open(ix)) if os.path.exists(ix) else {}; Y.update({k: X[k] for k in sys.argv[2:] or PACKS}); json.dump(Y, open(ix, 'w'), separators=(',', ':'))
-    os.remove(ix + '.lock')

@@ -40,7 +40,7 @@
     var comp = ctx.createDynamicsCompressor(), back = ctx.createGain(), clip = ctx.createWaveShaper(), n = 2049, cv = new Float32Array(n);
     comp.threshold.value = -9; comp.knee.value = 4; comp.ratio.value = 20; comp.attack.value = 0.002; comp.release.value = 0.16; back.gain.value = 0.62;
     for (var i = 0; i < n; i++) { var x = (i / (n - 1) * 2 - 1), a = Math.abs(x); cv[i] = (a < 0.7 ? a : 0.7 + 0.27 * Math.tanh((a - 0.7) / 0.27)) * (x < 0 ? -1 : 1); }
-    clip.curve = cv; master.connect(comp); comp.connect(back); back.connect(clip); clip.connect(ctx.destination);
+    clip.curve = cv; master.connect(comp); comp.connect(back); back.connect(clip); clip.connect(ctx.destination); A.end = clip;
     A.master = master; world = ctx.createGain(); world.connect(master); music = A.music = ctx.createGain(); under = ctx.createGain(); music.connect(under); under.connect(master); under2 = ctx.createGain(); under2.connect(world); talking = false;      // js/music.js and js/radio.js play into A.music
     for (var k in MIX) { buses[k] = ctx.createGain(); buses[k].gain.value = MIX[k]; buses[k].connect(k === 'voice' || k === 'ui' ? master : k === 'amb' || k === 'cars' ? under2 : world); }
     A.bus = buses; A.sfxBus = ctx.createGain(); A.sfxBus.connect(buses.cars);        // (sfxBus: the old engine's way in; js/motor.js turns it down)
@@ -166,14 +166,14 @@
   // own gun), the action working, and the place answering (tails.mp3: a street, a park, a room, a hall). Far off, the crack is
   // gone and only the city's version of it arrives, late.
   var GUN = {   // tail, far, loudness, punch Hz, punch, action after s
-    pistol: ['small', 'small', 1.02, 105, 0.35, 0.045], revolver: ['mid', 'big', 1.15, 80, 0.6, 0], smg: ['small', 'auto', 0.8, 115, 0.28, 0.03], rifle: ['mid', 'rifle', 0.92, 92, 0.45, 0.04], rifle2: ['mid', 'rifle', 0.95, 84, 0.5, 0.045],
+    pistol: ['small', 'small', 1.1, 105, 0.35, 0.045], revolver: ['mid', 'big', 1.15, 80, 0.6, 0], smg: ['small', 'auto', 0.8, 115, 0.28, 0.03], rifle: ['mid', 'rifle', 0.92, 92, 0.45, 0.04], rifle2: ['mid', 'rifle', 0.95, 84, 0.5, 0.045],
     shotgun: ['big', 'big', 1.1, 66, 0.8, 0], shotgun2: ['big', 'big', 1.15, 60, 0.9, 0], sniper: ['big', 'big', 1.15, 64, 0.85, 0], mg: ['big', 'rifle', 0.95, 80, 0.5, 0.05], gl: ['small', 'big', 0.8, 72, 0.6, 0.05], rl: ['big', 'big', 1, 55, 0.9, 0]
   };
   A.shot = function (profile, pos, o) {
     if (!A.ok) return; o = o || {}; var P = GUN[profile] || GUN.pistol, name = 'own.' + (o.suppressed ? 'quiet' : GUN[profile] ? profile : 'pistol'), d = pos && !o.own ? dist(pos) : 0, k = P[2] * (o.gain || 1), t = ctx.currentTime;
     if (!clips[name]) return SYN.shot(profile, pos, o);
     var near = 1 - clamp((d - 35) / 85, 0, 1), where = A.place === 'car' ? 'street' : A.place === 'tunnel' ? 'hall' : A.place;
-    if (o.suppressed) { A.play(name, { pos: o.own ? null : pos, gain: 0.25 * k, bus: 'guns', prio: 6, ref: 3 }); A.play('mech.dry', { pos: o.own ? null : pos, gain: 0.4, bus: 'guns', delay: 0.05, prio: 3 }); return; }
+    if (o.suppressed) { A.play(name, { pos: o.own ? null : pos, gain: 0.23 * k, bus: 'guns', prio: 6, ref: 3 }); A.play('mech.dry', { pos: o.own ? null : pos, gain: 0.4, bus: 'guns', delay: 0.05, prio: 3 }); return; }
     if (o.own) {
       A.play(name, { gain: k, bus: 'guns', prio: 9, vary: 0.025 }); tone(out(null, 1, 0, { bus: 'guns' }), t, 0.12 + P[4] * 0.1, P[3] * 1.7, P[3] * 0.5, 'sine', P[4] * k * 0.6);
       if (P[5]) A.play('mech.dry', { gain: 0.4, bus: 'guns', delay: P[5], prio: 2 });
@@ -193,16 +193,16 @@
   };
 
   // ------------------------------------------------------------------ impacts, fists, falls, steps
-  var HIT = { glass: ['glass.small', 0.45], water: ['bullet.water', 0.4], metal: ['bullet.metal', 0.28], car: ['bullet.metal', 0.32], cloth: ['cloth', 0.35] };
+  var HIT = { glass: ['glass.small', 0.45], water: ['bullet.water', 0.4], metal: ['bullet.metal', 0.28], car: ['bullet.metal', 0.32], cloth: ['cloth', 0.35], stone: ['bullet.stone', 0.3], plaster: ['bullet.stone', 0.24], wood: ['bullet.wood', 0.32], dirt: ['bullet.dirt', 0.34], sand: ['bullet.dirt', 0.3], grass: ['bullet.dirt', 0.3], gravel: ['bullet.dirt', 0.34] };
   A.impact = function (mat, pos, k) {
-    if (!A.ok || !pos || dist(pos) > 120) return; k = k || 1; var m = HIT[mat], g = Math.min(1.6, k);
+    if (!A.ok || !pos || dist(pos) > 120) return; k = k || 1; var m = HIT[mat || 'stone'], g = Math.min(1.6, k);
     // a car against something: the heavier the hit, the more of it is torn metal and glass
     if (mat === 'car' && k > 0.55 && clips['crash.big']) { if (k > 1.2) A.play('crash.big', { pos: pos, gain: Math.min(1.1, k * 0.5), ref: 9, rev: 0.5, prio: 8 }); A.play('clang', { pos: pos, gain: Math.min(0.7, k * 0.42), rate: 0.7, ref: 7, rev: 0.3, prio: 6 }); return; }
     if (mat === 'metal' && k > 1.4) m = ['clang.big', 0.35];
     if (m && clips[m[0]]) A.play(m[0], { pos: pos, gain: m[1] * g, rev: 0.2, prio: 3, vary: 0.08, bus: mat === 'cloth' ? 'steps' : 'fx' }); else SYN.impact(mat, pos, k);
     if ((mat === 'metal' || mat === 'car' || !mat || mat === 'stone') && k >= 1 && Math.random() < (mat === 'metal' ? 0.45 : 0.22)) A.play('rico', { pos: pos, gain: 0.2, rev: 0.4, prio: 3, vary: 0.12, ref: 5 });
   };
-  A.whiz = function (pos) { if (A.ok) SYN.whiz(pos); };
+  A.whiz = function (pos) { if (A.ok && !A.play('whiz', { pos: pos, gain: 0.6, ref: 3, rev: 0.25, prio: 6, vary: 0.08, hrtf: true, wall: false })) SYN.whiz(pos); };
   A.punch = function (pos, k) { if (!A.ok) return; if (!A.play('punch', { pos: pos, gain: 0.8 * (k || 1), rev: 0.15, prio: 7, vary: 0.06, ref: 5 })) return SYN.punch(pos, k); if ((k || 1) >= 1) A.play('slap', { pos: pos, gain: 0.25, prio: 3, ref: 5 }); };
   A.thud = function (pos, k) { if (!A.ok) return; var g = RP.G && RP.G.player && RP.G.player.gmat; if (!A.play(g === 'wood' ? 'body.wood' : g === 'grass' || g === 'dirt' ? 'body.grass' : 'body.stone', { pos: pos, gain: 0.32 * (k || 1), rev: 0.2, prio: 6, ref: 5 })) SYN.thud(pos, k); };
   var STEP = { stone: 'stone', plaster: 'stone', glass: 'stone', wood: 'wood', metal: 'metal', car: 'metal', dirt: 'dirt', sand: 'dirt', gravel: 'gravel', grass: 'grass', water: 'water', cloth: 'cloth', carpet: 'cloth' };
@@ -225,8 +225,37 @@
   };
 
   // ------------------------------------------------------------------ voices, alarm, screens
-  A.radio = function () { if (A.ok) SYN.radio(); };
-  A.bark = function (pos, urgent) { if (A.ok && pos) SYN.bark(pos, urgent); };
+  // ------------------------------------------------------------------ people
+  // A.say('police.stop', { pos, who, gain, sub: 'Officer' }): somebody calls something out. `who` is anything that stands for the person (they
+  // keep their voice); with `sub` the words also go up as a subtitle, in the player's language. Groups and lines: tools/sound/street.py
+  // (guard, police, crowd, driver, and radio, which has no place). At most three people at a time, and never two in the same half second
+  // near you; it returns the words it said, or null.
+  var talkers = [], ids = window.WeakMap ? new WeakMap() : null, nid = 0, wantVoices = false, words = null, waiting = null;
+  function voiceOf(who) { if (who == null) return Math.floor(Math.random() * 60); if (typeof who === 'number') return Math.abs(who | 0); if (!ids) return 0; var n = ids.get(who); if (n == null) ids.set(who, n = nid++); return n; }
+  function voices() { if (!wantVoices) { wantVoices = true; A.load(['voices']); } return index && index.voices && clips['say.radio.up1.0.0']; }
+  function speak(line, o) {                              // 'police.stop.1'
+    var n = 0, t = ctx.currentTime, radio = line.indexOf('radio.') === 0, d = o.pos ? dist(o.pos) : 0; if (!radio && (d > 70 || !o.pos)) return null;
+    talkers = talkers.filter(function (x) { return x.end > t; }); if (!radio && talkers.length > 2 || talkers.some(function (x) { return radio ? x.radio : t - x.at < 0.5; })) return null;
+    while (clips['say.' + line + '.' + n]) n++; if (!n) return null; var name = 'say.' + line + '.' + voiceOf(o.who) % n, r = A.play(name, { pos: radio ? null : o.pos, bus: radio ? 'ui' : 'voice', gain: (o.gain || 1) * (radio ? 0.22 : 0.32), rev: radio ? 0 : 0.25, ref: 5, far: 70, vary: 0.02, prio: 7, hrtf: !radio });
+    if (r) talkers.push({ at: t, end: t + clips[name][0].d, radio: radio }); return r;
+  }
+  A.say = function (key, o) {
+    if (!A.ok || held && !ctx.startRendering || !voices()) return null; o = o || {}; var n = 0, S = index.voices.said, k; while (S[key + '.' + n]) n++; if (!n) return null; k = Math.floor(Math.random() * n); if (n > 1 && last[key] === k) k = (k + 1) % n; last[key] = k;
+    if (!speak(key + '.' + k, o)) return null; var x = S[key + '.' + k]; if (o.sub) RP.emit('sub', RP.t(o.sub) + ': ' + RP.t(x), 2.2); return x;
+  };
+  // js/ai.js asks for a voice and puts the words up a moment later in the same step: when those words are among the recorded ones, they are heard; if not, a murmur
+  function later(kind, pos, urgent) { voices(); if (waiting) murmur(); waiting = { kind: kind, pos: pos, urgent: urgent }; setTimeout(function () { if (waiting) murmur(); }, 0); }
+  function murmur() { var w = waiting; waiting = null; if (w.kind === 'radio') SYN.radio(); else SYN.bark(w.pos, w.urgent); }
+  A.radio = function () { if (A.ok) later('radio'); };
+  A.bark = function (pos, urgent) { if (A.ok && pos) later('guard', pos, urgent); };
+  if (RP.on) RP.on('sub', function (text) {
+    if (!waiting || typeof text !== 'string' || !voices()) return; var k, i = text.indexOf(': '), w = waiting, said; if (i < 0) return; said = text.slice(i + 2);
+    if (!words) words = Object.keys(index.voices.said); for (k = 0; k < words.length; k++) if (words[k].indexOf(w.kind + '.') === 0 && (index.voices.said[words[k]] === said || RP.t(index.voices.said[words[k]]) === said)) { waiting = null; speak(words[k], { pos: w.pos, who: w.pos }); return; }
+  });
+  // the patrol's radio follows how badly they want you. RP.Audio.dispatch = false if another part does this itself.
+  A.dispatch = true; var hot = 0;
+  function central(k) { if (A.dispatch && !talking) A.say('radio.' + k, { sub: 'Police radio' }); }
+  if (RP.on) RP.on('heat', function (l) { l = +l || 0; if (l > hot) central('up' + Math.min(5, l)); else if (l < hot && !(RP.G && RP.G.over)) central(l ? 'lost' : 'clear'); hot = l; });
   var alarmNode = null;
   A.alarm = function (on) {
     if (!A.ok) return;

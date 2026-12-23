@@ -82,7 +82,7 @@
     if (R.btn) R.btn.classList.toggle('on', !!car); var near = 0, d; if (!car && mineCar && pos && !mineCar.dead) { d = Math.hypot(mineCar.pos.x - pos.x, mineCar.pos.z - pos.z); near = d < 16 ? Math.pow(1 - d / 16, 1.6) * 0.5 : 0; if (d > 60) mineCar = null; }
     var water = car && car.ty && car.ty.water, want = R.station === 'off' || !A.index() || (car && car.dead) || water ? 0 : car ? 1 : near; level = want; RP.Music.radio = car && want ? 1 : 0;
     if (!want) { if (cur) { gain.gain.setTargetAtTime(0, A.ctx.currentTime, 0.1); hush(); } return; }
-    wire(); var t = A.ctx.currentTime, v = RP.Music.vol(); gain.gain.setTargetAtTime(want * v * 0.8, t, 0.12); lp.frequency.setTargetAtTime(car ? (car.ty && car.ty.open ? 13000 : 16000) : 700, t, 0.15); if (!v) { hush(); return; } sound(catchUp(R.station));
+    wire(); var t = A.ctx.currentTime, v = RP.Music.vol(); gain.gain.setTargetAtTime(want * v * 1.7, t, 0.12); lp.frequency.setTargetAtTime(car ? (car.ty && car.ty.open ? 13000 : 16000) : 700, t, 0.15); if (!v) { hush(); return; } sound(catchUp(R.station));
   };
   if (RP.on) RP.on('heat', function (l) { if (l > 1) hot = T; });
   RP.sys.add('radio', { order: 93, clear: function () { hush(); mineCar = null; if (gain) gain.gain.value = 0; }, frame: function (dt, sdt, on) { if (!on || !sdt) return; var p = RP.G.player; R.step(sdt, p && (p.vehicle || p.car) || null, p && p.pos); } });
