@@ -182,8 +182,8 @@
     F.tracerMat = new T.MeshBasicMaterial({ color: new T.Color(5, 3.6, 1.6), transparent: true, opacity: 0.9, blending: T.AdditiveBlending, depthWrite: false });
     for (var i = 0; i < 24; i++) { var m = new T.Mesh(tg, F.tracerMat); m.visible = false; m.frustumCulled = false; R.scene.add(m); F.tracers.push({ m: m, t: 1 }); }
     // shells
-    var sg = new T.CylinderGeometry(0.005, 0.005, 0.022, 6); sg.rotateZ(Math.PI / 2);
-    F.shellMesh = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ color: RP.col('#c9a040'), metalness: 1, roughness: 0.3 }), 60);
+    var sg = new T.CylinderGeometry(0.005, 0.005, 0.02, 7); sg.rotateZ(Math.PI / 2);
+    F.shellMesh = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ color: 0xffffff, metalness: 0.7, roughness: 0.36 }), 60);
     F.shellMesh.count = 0; F.shellMesh.frustumCulled = false; R.scene.add(F.shellMesh); F.shells = [];
     // point lights: muzzle flashes and explosions; lamps at dusk (fixed counts per quality)
     F.flashLights = [];
@@ -240,6 +240,7 @@
     for (var i = 0; i < 20 * R.q.particles; i++) emit(F.add, { x: x, y: y, z: z, vx: nx * rnd(0.5, 3) + rnd(-1, 1), vy: rnd(-0.5, 2.5), vz: nz * rnd(0.5, 3) + rnd(-1, 1), max: rnd(0.5, 1.1), size0: rnd(0.025, 0.06), size1: 0.02, r: 1.2, g: 1.4, b: 1.5, a0: 0.9, a1: 0.4, grav: 9.8, spin: rnd(-12, 12), floor: RP.W.terrainH(x, z), tile: 3 });
   };
   // the surface reaction to a bullet: by material
+  var _at = new T.Vector3();
   F.impact = function (h, dx, dy, dz, opts) {
     var x = h.x, y = h.y, z = h.z, nx = h.nx || 0, ny = h.ny || 1, nz = h.nz || 0, mat = h.mat || 'stone';
     var heavy = opts && opts.heavy ? 1.6 : 1;
@@ -258,7 +259,7 @@
         emit(F.alpha, { x: x + nx * 0.04, y: y + ny * 0.04, z: z + nz * 0.04, vx: nx * 5, vy: ny * 5, vz: nz * 5, max: 0.16, size0: 0.1, size1: 0.5 * heavy, r: 0.93, g: 0.9, b: 0.84, a0: 0.75, a1: 0, drag: 9, tile: 2 });
     }
     if (mat !== 'water' && mat !== 'cloth' && !(opts && opts.noDecal)) F.decal(x, y, z, nx, ny, nz, mat === 'glass' ? 0.12 : 0.09);
-    RP.Audio.impact(mat, new T.Vector3(x, y, z));
+    if (!(opts && opts.quiet)) RP.Audio.impact(mat, _at.set(x, y, z));
   };
   F.decal = function (x, y, z, nx, ny, nz, size) {
     if (!F.decalMax) return;
@@ -274,20 +275,30 @@
     for (var i = 0; i < F.tracers.length; i++) if (F.tracers[i].t >= 1) { t = F.tracers[i]; break; }
     if (!t) t = F.tracers[0];
     var L = a.distanceTo(b); if (L < 1) return;
-    t.a = a.clone(); t.b = b.clone(); t.L = L; t.t = 0; t.speed = 320 / L;   // m/s: slow enough to see the streak leave
+    (t.a || (t.a = new T.Vector3())).copy(a); (t.b || (t.b = new T.Vector3())).copy(b); t.L = L; t.t = 0; t.speed = 320 / L;   // m/s: slow enough to see the streak leave
     t.m.visible = true; t.m.position.copy(a); t.m.lookAt(b);
   };
-  // a shot's flash at the muzzle: a ragged star that lasts two frames, a jet along the barrel, a few sparks thrown
-  // forward, grey smoke that drifts off, and a 50 ms light on whatever is near
-  F.muzzle = function (pos, dir, big) {
-    var s = (big ? 0.6 : 0.36) * rnd(0.85, 1.2), q = R.q.particles;
-    if (pos.distanceToSquared(R.camera.position) < 1.44) s *= 0.42;   // seen from behind the sights (first person), a flash that size would fill the view
-    emit(F.add, { x: pos.x + dir.x * 0.06, y: pos.y + dir.y * 0.06, z: pos.z + dir.z * 0.06, vx: dir.x * 2, vy: dir.y * 2, vz: dir.z * 2, max: 0.045, size0: s, size1: s * 1.3, r: 7.5, g: 4.6, b: 1.8, a0: 1, a1: 0.2, tile: 1 });
-    emit(F.add, { x: pos.x + dir.x * 0.2, y: pos.y + dir.y * 0.2, z: pos.z + dir.z * 0.2, vx: dir.x * 5, vy: dir.y * 5, vz: dir.z * 5, max: 0.04, size0: s * 0.42, size1: s * 0.3, r: 7, g: 3.6, b: 1.1, a0: 0.95, a1: 0, stretch: 3.2, align: true });
-    for (var i = 0; i < (big ? 4 : 2) * q; i++) emit(F.add, { x: pos.x, y: pos.y, z: pos.z, vx: dir.x * rnd(8, 16) + rnd(-2.5, 2.5), vy: dir.y * rnd(8, 16) + rnd(-2, 2.5), vz: dir.z * rnd(8, 16) + rnd(-2.5, 2.5), max: rnd(0.06, 0.16), size0: 0.022, size1: 0.006, r: 7, g: 4, b: 1.3, a0: 1, a1: 0.2, drag: 3, stretch: 5, align: true });
-    emit(F.alpha, { x: pos.x + dir.x * 0.25, y: pos.y + dir.y * 0.25, z: pos.z + dir.z * 0.25, vx: dir.x * 1.6 + rnd(-0.2, 0.2), vy: 0.45, vz: dir.z * 1.6 + rnd(-0.2, 0.2), max: rnd(0.7, 1.1), size0: 0.1, size1: big ? 0.8 : 0.55, r: 0.72, g: 0.72, b: 0.72, a0: 0.22, a1: 0, drag: 2.2, tile: 2, spin: rnd(-1, 1) });
-    F.light(pos, big ? 5 : 3, 0.05);
+  // a shot's flash: a ragged star that lasts two frames, a jet along the barrel, sparks thrown forward, grey smoke that drifts off, and a
+  // 50 ms light on whatever is near. kind: 'small' pistols, 'long' rifles (a longer jet), 'big' shotguns and heavy rounds, 'quiet' smoke only
+  F.muzzle = function (pos, dir, kind) {
+    var big = kind === true || kind === 'big', quiet = kind === 'quiet', long = kind === 'long', s = (big ? 0.5 : long ? 0.3 : 0.26) * rnd(0.8, 1.25), q = R.q.particles, x = pos.x, y = pos.y, z = pos.z;
+    if (pos.distanceToSquared(R.camera.position) < 1.44) s *= 0.42;   // seen from behind the sights, a flash that size would fill the view
+    if (!quiet) {
+      emit(F.add, { x: x + dir.x * 0.06, y: y + dir.y * 0.06, z: z + dir.z * 0.06, vx: dir.x * 2, vy: dir.y * 2, vz: dir.z * 2, max: 0.042, size0: s, size1: s * 1.3, r: 7.5, g: 4.6, b: 1.8, a0: 1, a1: 0.2, tile: 1 });
+      emit(F.add, { x: x + dir.x * 0.2, y: y + dir.y * 0.2, z: z + dir.z * 0.2, vx: dir.x * 5, vy: dir.y * 5, vz: dir.z * 5, max: 0.04, size0: s * 0.42, size1: s * 0.3, r: 7, g: 3.6, b: 1.1, a0: 0.95, a1: 0, stretch: big || long ? 4.2 : 2.6, align: true });
+      for (var i = 0; i < (big ? 6 : 2) * q; i++) emit(F.add, { x: x, y: y, z: z, vx: dir.x * rnd(8, 16) + rnd(-2.5, 2.5), vy: dir.y * rnd(8, 16) + rnd(-2, 2.5), vz: dir.z * rnd(8, 16) + rnd(-2.5, 2.5), max: rnd(0.06, 0.16), size0: 0.022, size1: 0.006, r: 7, g: 4, b: 1.3, a0: 1, a1: 0.2, drag: 3, stretch: 5, align: true });
+      F.light(pos, big ? 5 : 3, 0.05);
+    }
+    emit(F.alpha, { x: x + dir.x * 0.2, y: y + dir.y * 0.2, z: z + dir.z * 0.2, vx: dir.x * (big ? 3 : 1.6) + rnd(-0.2, 0.2), vy: 0.35 + dir.y, vz: dir.z * (big ? 3 : 1.6) + rnd(-0.2, 0.2), max: rnd(0.6, 1.1), size0: 0.08, size1: big ? 0.9 : quiet ? 0.4 : 0.5, r: 0.72, g: 0.72, b: 0.72, a0: quiet ? 0.16 : 0.22, a1: 0, drag: 2.6, tile: 2, spin: rnd(-1, 1) });
   };
+  F.wisp = function (p, k) { emit(F.alpha, { x: p.x, y: p.y, z: p.z, vx: WIND.x * 0.4 + rnd(-0.05, 0.05), vy: rnd(0.3, 0.5), vz: WIND.z * 0.4 + rnd(-0.05, 0.05), max: rnd(0.7, 1.2), size0: 0.018, size1: 0.17, r: 0.75, g: 0.75, b: 0.76, a0: 0.3 * k, a1: 0, tile: 2, spin: rnd(-1.5, 1.5), lit: 0.6 }); };
+  // the stun gun: a blue snap at the front, and along the two wires to where the darts are
+  F.zap = function (a, b) {
+    F.light(a, 2.2, 0.09, '#9fc4ff'); for (var i = 0; i < 7; i++) emit(F.add, { x: a.x, y: a.y, z: a.z, vx: rnd(-3, 3), vy: rnd(-2, 3), vz: rnd(-3, 3), max: rnd(0.05, 0.12), size0: 0.03, size1: 0.008, r: 2.2, g: 3.6, b: 7, a0: 1, a1: 0, stretch: 4, align: true });
+    if (b) for (i = 0; i < 9; i++) { var u = i / 8; emit(F.add, { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u - Math.sin(u * 3.14) * 0.05, z: a.z + (b.z - a.z) * u, vx: 0, vy: 0, vz: 0, max: rnd(0.06, 0.2), size0: rnd(0.02, 0.05), size1: 0.01, r: 2, g: 3.4, b: 7, a0: 0.9, a1: 0, tile: 1 }); }
+  };
+  F.zapSound = function (p) { RP.Audio.dry(p); for (var i = 0; i < 6; i++) RP.after(0.02 + i * 0.055, function () { RP.Audio.impact('metal', p, 0.12); }); };   // (until the Sound part has a real one)
+  F.flashBurst = function (p) { emit(F.add, { x: p.x, y: p.y + 0.2, z: p.z, vx: 0, vy: 0, vz: 0, max: 0.12, size0: 2.5, size1: 6, r: 8, g: 8.6, b: 10, a0: 1, a1: 0 }); F.dust(p.x, p.y + 0.1, p.z, 0, 1, 0, '#d8dadc', 10, 0.3, 2.5); F.sparks(p.x, p.y + 0.1, p.z, 0, 1, 0, 14); };
   F.light = function (pos, intensity, dur, colHex) {
     var best = F.flashLights[0];
     for (var i = 0; i < F.flashLights.length; i++) if (F.flashLights[i].t >= F.flashLights[i].max) { best = F.flashLights[i]; break; }
@@ -295,9 +306,12 @@
     best.l.position.copy(pos); best.t = 0; best.max = dur; best.i0 = intensity; best.l.intensity = intensity;
     best.l.color.copy(colHex ? RP.col(colHex) : RP.col('#ffc27a'));
   };
-  F.shell = function (pos, dir, side) {
-    if (F.shells.length >= 60) F.shells.shift();
-    F.shells.push({ p: pos.clone(), v: new T.Vector3(side.x * 2.2 + dir.x * 0.3, 2.2 + Math.random(), side.z * 2.2 + dir.z * 0.3), r: new T.Euler(Math.random() * 3, Math.random() * 3, 0), w: rnd(10, 25), t: 0, floor: RP.W.ground(pos.x, pos.z, pos.y).y, bounced: 0 });
+  // empty cases: sixty of them, used over and over. kind 0 short brass, 1 long brass, 2 a red hull; side: the way they are thrown (unit, level)
+  var CASE = [{ s: [1, 1, 1], c: '#d2a548' }, { s: [1.7, 1.05, 1.05], c: '#c99a3c' }, { s: [2.7, 2, 2], c: '#a8281c' }], shellI = 0;
+  F.shell = function (pos, side, kind, hard) {
+    var s = F.shells[shellI]; if (!s) s = F.shells[shellI] = { p: new T.Vector3(), v: new T.Vector3(), r: new T.Euler(), n: shellI }; shellI = (shellI + 1) % 60; var h = rnd(1.5, 2.6) * (hard || 1);
+    s.p.copy(pos); s.v.set(side.x * h + rnd(-0.4, 0.4), rnd(1.6, 2.8) * (hard || 1), side.z * h + rnd(-0.4, 0.4)); s.r.set(rnd(0, 3), rnd(0, 3), 0); s.w = rnd(10, 25); s.t = 0; s.k = kind || 0; s.floor = RP.W.ground(pos.x + side.x * 0.8, pos.z + side.z * 0.8, pos.y).y; s.bounced = 0; s.on = true;
+    F.shellMesh.setColorAt(s.n, RP.col(CASE[s.k].c)); if (F.shellMesh.instanceColor) F.shellMesh.instanceColor.needsUpdate = true;
   };
   F.explosion = function (pos, radius) {
     var k = radius / 6;
@@ -328,7 +342,7 @@
   F.inSmoke = function (p) { for (var i = 0; i < F.smokes.length; i++) { var s = F.smokes[i], k = Math.min(1, s.t / 1.5) * (s.t > s.dur - 3 ? (s.dur - s.t) / 3 : 1); if (k > 0.3 && p.distanceTo(s.p) < s.r * k) return true; } return false; };
 
   // ------------------------------------------------------------------ per frame
-  var _eu = new T.Euler(), _e = new T.Matrix4(), _q = new T.Quaternion(), _bq = new T.Quaternion(), _bp = new T.Vector3(), _bsv = new T.Vector3(), _up = new T.Vector3(0, 1, 0);
+  var ZERO = new T.Matrix4().makeScale(0, 0, 0), _eu = new T.Euler(), _e = new T.Matrix4(), _q = new T.Quaternion(), _bq = new T.Quaternion(), _bp = new T.Vector3(), _bsv = new T.Vector3(), _up = new T.Vector3(0, 1, 0);
   var _ly = { head: new T.Vector3(), feet: new T.Vector3(), pelvis: new T.Vector3() };
   F.update = function (dt) {
     relight(); stepPool(F.add, dt); stepPool(F.alpha, dt);
@@ -340,17 +354,17 @@
       t.m.position.copy(t.a).lerp(t.b, tail); t.m.scale.set(1, 1, t.L * (head - tail));
     }
     for (i = 0; i < F.flashLights.length; i++) { var f = F.flashLights[i]; if (f.t < f.max) { f.t += dt; f.l.intensity = f.i0 * Math.max(0, 1 - f.t / f.max); } else f.l.intensity = 0; }
-    // shells
-    var n = 0;
+    // empty cases: they fly, ring once or twice, roll and lie there for a while
+    var live = 0, top = 0;
     for (i = 0; i < F.shells.length; i++) {
-      var s = F.shells[i]; s.t += dt; if (s.t > 4) continue;
-      if (s.bounced < 3) {
-        s.v.y -= 9.8 * dt; s.p.addScaledVector(s.v, dt); s.r.x += s.w * dt; s.r.y += s.w * 0.6 * dt;
-        if (s.p.y < s.floor + 0.004) { s.p.y = s.floor + 0.004; s.v.y *= -0.35; s.v.x *= 0.5; s.v.z *= 0.5; s.w *= 0.5; s.bounced++; if (s.bounced === 1 && Math.random() < 0.5) RP.Audio.mech('brass', s.p); }
-      }
-      _q.setFromEuler(s.r); _e.compose(s.p, _q, new T.Vector3(1, 1, 1)); F.shellMesh.setMatrixAt(n++, _e);
+      var s = F.shells[i]; if (!s.on) continue; s.t += dt; top = i + 1;
+      if (s.t > 14) { s.on = false; F.shellMesh.setMatrixAt(i, ZERO); live = 1; continue; } if (s.bounced > 3) continue; live = 1;
+      s.v.y -= 9.8 * dt; s.p.addScaledVector(s.v, dt); s.r.x += s.w * dt; s.r.y += s.w * 0.6 * dt; var rad = 0.0055 * CASE[s.k].s[1];
+      if (s.p.y < s.floor + rad) { s.p.y = s.floor + rad; s.v.y *= -0.35; s.v.x *= 0.5; s.v.z *= 0.5; s.w *= 0.5; s.bounced++; if (s.bounced === 1 && s.k < 2) RP.Audio.mech('brass', s.p); if (s.bounced > 3) { s.r.x = 0; s.r.z = 0; } }
+      _q.setFromEuler(s.r); _e.compose(s.p, _q, _bsv.set(CASE[s.k].s[0], CASE[s.k].s[1], CASE[s.k].s[2])); F.shellMesh.setMatrixAt(i, _e);
     }
-    F.shellMesh.count = n; F.shellMesh.instanceMatrix.needsUpdate = true;
+    F.shellMesh.count = top; if (live) F.shellMesh.instanceMatrix.needsUpdate = true;
+    if (F.white > 0) { F.white = Math.max(0, F.white - dt * 0.42); var wk = Math.min(1, F.white * 2.2); R.flash.setRGB ? R.flash.setRGB(wk * 1.6, wk * 1.65, wk * 1.7) : R.flash.set(wk * 1.6, wk * 1.65, wk * 1.7); }   // (dazzled)
     // smoke clouds: keep emitting big slow puffs
     for (i = F.smokes.length - 1; i >= 0; i--) {
       var c = F.smokes[i]; c.t += dt; if (c.t > c.dur) { F.smokes.splice(i, 1); continue; }

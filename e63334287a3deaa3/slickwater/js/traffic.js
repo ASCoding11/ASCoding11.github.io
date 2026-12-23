@@ -308,32 +308,38 @@
     var r = (0.05 + 0.3 * ds / Math.max(dt, 1e-3)) * dt, l0 = c.lat; if (c.p.kind === 1 && c.lt) c.lt = 0; if (c.sp > 0.15 && !c.held) c.lat += M.clamp(c.lt - c.lat, -Math.min(r, 1.9 * dt), Math.min(r, 1.9 * dt)); place(c, dt, ds, ds > 1e-4 ? (c.lat - l0) / ds : 0);
   }
   var _q = { x: 0, y: 0, z: 0, yaw: 0, slope: 0 };
+  function NEW() { return !!RP.Vehicles.place; }                 // (the Cars part's vehicles: v.rail, v.owner, V.place)
   function place(c, dt, ds, side) {
     at(c.p, c.s, _q); var k = Math.exp(-0.16 * ds); c.ox *= k; c.oz *= k; var sn = Math.sin(_q.yaw), cs = Math.cos(_q.yaw), x = _q.x - cs * c.lat + c.ox, z = _q.z + sn * c.lat + c.oz, yaw = _q.yaw - Math.atan(M.clamp(side, -0.5, 0.5)), v = c.v, was = v.yaw;
-    if (ds > 0) v.yaw = M.dampAngle(v.yaw, yaw, 1.1 * c.sp + 1.5, dt); c.x = x; c.z = z; c.y = _q.y; c.fx = Math.sin(v.yaw); c.fz = Math.cos(v.yaw);
+    var ny = ds > 0 ? M.dampAngle(v.yaw, yaw, 1.1 * c.sp + 1.5, dt) : v.yaw; if (NEW()) RP.Vehicles.place(v, x, _q.y, z, ny, c.sp); v.yaw = ny; c.x = x; c.z = z; c.y = _q.y; c.fx = Math.sin(v.yaw); c.fz = Math.cos(v.yaw);
     v.pos.x = x; v.pos.z = z; v.pos.y = _q.y; v.v = c.sp; if (v.vel) { v.vel.x = c.fx * c.sp; v.vel.z = c.fz * c.sp; }
-    v.pitch = M.damp(v.pitch || 0, -Math.atan(_q.slope) - M.clamp(c.a, -6, 3) * 0.006, 5, dt); if (c.sp > 0.3) v.steer = M.damp(v.steer || 0, M.clamp(M.wrap(v.yaw - was) / dt / c.sp * (v.ty.wb || 2.6), -0.6, 0.6), 8, dt); v.roll = M.damp(v.roll || 0, -M.clamp(M.wrap(v.yaw - was) / dt * c.sp * 0.008, -0.05, 0.05), 5, dt); v.slip = 0; v.air = false;
+    v.pitch = M.damp(v.pitch || 0, -Math.atan(_q.slope) - M.clamp(c.a, -6, 3) * 0.006, 5, dt); v.braking = c.a < -0.7 || c.sp < 0.1; if (c.sp > 0.3 && !NEW()) v.steer = M.damp(v.steer || 0, M.clamp(M.wrap(v.yaw - was) / dt / c.sp * (v.ty.wb || 2.6), -0.6, 0.6), 8, dt); v.roll = M.damp(v.roll || 0, -M.clamp(M.wrap(v.yaw - was) / dt * c.sp * 0.008, -0.05, 0.05), 5, dt); v.slip = 0; v.air = false;
   }
 
   // ------------------------------------------------------------------ knocks, theft and fright
   // st 0 on the rails, 1 thrown about by the knock, 2 the driver has stopped and got out
   X.step = function () {};
+  // a knock has taken the car off its rails (vehicles.js sets v.rail false): how hard was it?
+  function knocked(c) {
+    var v = c.v, k = Math.hypot(v.vx - c.fx * c.sp, v.vz - c.fz * c.sp), p = G.player, b = null, bd = 9; for (var i = 0; i < obN; i++) { var o = OB[i]; if (o.car === c || o.man) continue; var d = Math.hypot(o.x - c.x, o.z - c.z); if (d < bd) { bd = d; b = o; } }
+    v.hit = k; c.ox += v.pos.x - c.x; c.oz += v.pos.z - c.z; X.hit(v, p && !b ? p.pos : b ? { x: b.x, y: 0, z: b.z } : v.pos); if (c.st !== 1) v.rail = true;
+  }
   X.hit = function (v, from) {
     var c = v.traffic; if (!c || c.v !== v) return; var k = Math.max(v.hit || 0, Math.abs((v.v || 0) - c.sp)); if (c.hurtT > G.time) return; c.hurtT = G.time + 0.4; c.from = from; v.hit = 0;
-    if (k > 3.5 && c.near < 80) { c.st = 1; c.t = Math.min(2, 0.5 + k * 0.1); freeAll(c); c.spin = (Math.random() - 0.5) * Math.min(1, k / 12); v.v = v.v || c.sp; }
+    if (k > 3.5 && c.near < 80) { c.st = 1; c.t = Math.min(2, 0.5 + k * 0.1); freeAll(c); c.spin = (Math.random() - 0.5) * Math.min(1, k / 12); if (NEW()) v.rail = false; else v.v = v.v || c.sp; }
     else { c.sp = Math.min(c.sp, 1); c.a = -4; }
     c.upset = Math.max(c.upset, k); if (k > 9 || v.dead) c.fear = 14; else if (!c.angry) c.angry = Math.random(); honk(c, 0.6);
   };
   function thrown(c, dt) {
-    var v = c.v; c.t -= dt; if (RP.Vehicles.drive) RP.Vehicles.drive(v, dt, 0, c.spin, c.t < 0.7); else v.v *= 0.95; c.x = v.pos.x; c.z = v.pos.z; c.y = v.pos.y; c.sp = v.v; c.fx = Math.sin(v.yaw); c.fz = Math.cos(v.yaw);
+    var v = c.v; c.t -= dt; if (NEW()) { var q = v.ctl || (v.ctl = {}); q.throttle = 0; q.steer = c.spin; q.brake = c.t < 0.9 ? 0.9 : 0.15; q.hand = 0; } else RP.Vehicles.drive(v, dt, 0, c.spin, c.t < 0.7); c.x = v.pos.x; c.z = v.pos.z; c.y = v.pos.y; c.sp = v.v; c.fx = Math.sin(v.yaw); c.fz = Math.cos(v.yaw);
     if (c.t > 0 || Math.abs(v.v) > 2.5) return; if (v.dead) { walk(c, true); return; }
-    if (c.fear <= 0 && c.angry < 0.45 && G.player && dist(c, G.player.pos) < 16 && !G.player.aiming) { c.st = 2; c.t = rnd(7, 11); shout(c); return; }
+    if (c.fear <= 0 && c.angry < 0.45 && G.player && dist(c, G.player.pos) < 16 && !G.player.aiming) { c.st = 2; c.t = rnd(7, 11); v.ctl = null; shout(c); return; }
     if (!back(c)) walk(c, true);
   }
   // onto the rails again from wherever it stands
   function back(c) {
     var v = c.v, s = R().snap(v.pos.x, v.pos.z, v.yaw, 14); if (!s || !s.e.ok || Math.cos(s.yaw - v.yaw) < 0.2) return false; var p = lane(s.e, s.dir, s.n), b = 0, bd = 1e9; for (var i = 0; i < p.m; i++) { var d = Math.hypot(p.X[i] - v.pos.x, p.Z[i] - v.pos.z); if (d < bd) { bd = d; b = i; } } if (bd > 9) return false;
-    gone(c.p, c); freeAll(c); c.p = p; c.s = Math.min(p.L - 0.1, b * p.h); p.cars.push(c); c.q = [p]; c.lat = c.lt = 0; at(p, c.s, _q); c.ox = v.pos.x - _q.x; c.oz = v.pos.z - _q.z; c.sp = Math.max(0, Math.min(3, v.v)); c.a = 0; c.st = 0; c.task = null; c.halted = null; c.lineT = 1e9; plan(c); return true;
+    gone(c.p, c); freeAll(c); c.p = p; c.s = Math.min(p.L - 0.1, b * p.h); p.cars.push(c); c.q = [p]; c.lat = c.lt = 0; at(p, c.s, _q); c.ox = v.pos.x - _q.x; c.oz = v.pos.z - _q.z; c.sp = Math.max(0, Math.min(3, v.v)); c.a = 0; c.st = 0; c.task = null; c.halted = null; c.lineT = 1e9; v.ctl = null; v.rail = true; plan(c); return true;
   }
   function dist(c, p) { return Math.hypot(c.x - p.x, c.z - p.z); }
   function door(v, m) { var c = Math.cos(v.yaw), s = Math.sin(v.yaw), w = v.ty.wid / 2 + (m || 0.65), l = v.ty.doorZ || 0; return { x: v.pos.x + w * c + l * s, z: v.pos.z - w * s + l * c, y: v.pos.y, yaw: v.yaw + Math.PI / 2 }; }
@@ -345,7 +351,7 @@
     var c = v.traffic; if (!c) return; c.from = pos; var m = driver(c, { mood: 'run', at: pos, robbed: true }); if (m && m.scare) m.scare(pos, 4); X.take(v); v.stolen = true; RP.emit('crime', { kind: 'carjack', pos: v.pos, by: G.player, victim: m || null, loud: 25, vehicle: v });
   };
   X.reseat = function () {};
-  X.take = function (v) { var c = v.traffic; if (!c) return v; drop(c); v.traffic = null; v.blink = 0; v.v = c.sp; return v; };
+  X.take = function (v) { var c = v.traffic; if (!c) return v; drop(c); v.traffic = null; v.blink = v.ind = 0; v.v = c.sp; if (NEW()) { v.owner = null; v.ctl = null; if (v.rail) { v.rail = false; v.vx = c.fx * c.sp; v.vz = c.fz * c.sp; } v.asleep = false; v.still = 0; } return v; };
   function drop(c) { freeAll(c); gone(c.p, c); var i = cars.indexOf(c); if (i >= 0) cars.splice(i, 1); }
   X.give = function (v, o) {
     var c = record(v), s = R().snap(v.pos.x, v.pos.z, v.yaw, 20); if (!s || !s.e.ok) return false; c.p = lane(s.e, s.dir, s.n); if (!back(c)) return false; v.traffic = c; for (var k in o || {}) c[k] = o[k]; cars.push(c); return true;
@@ -361,11 +367,11 @@
   // ------------------------------------------------------------------ coming and going
   // which kinds there are: by names the Cars part may bring, with what stands in until then. A share for each kind of place
   var KIND = {
-    cab: ['cab', 'taxi', 'yellowCab', 'berlina'], cabSuv: ['cabSuv', 'taxiSuv', 'cab', 'taxi', 'berlina'], sedan: ['sedan', 'saloon', 'berlina'], hatch: ['hatch', 'hatchback', 'city'], suv: ['suv', 'suvSmall', 'crossover'], big: ['suvLarge', 'suvBig', 'suv'], black: ['black', 'blackCar', 'limo', 'berlina'],
-    pickup: ['pickup'], minivan: ['minivan'], sport: ['coupe', 'sports', 'sport'], muscle: ['muscle'], van: ['van', 'cargoVan'], truck: ['truck', 'boxTruck'], bus: ['bus', 'cityBus'], trash: ['garbage', 'trash', 'rubbish', 'rubbishTruck'], food: ['foodTruck'], moto: ['motorbike', 'moto']
+    cab: ['cab', 'berlina'], cabSuv: ['cabsuv', 'cab', 'berlina'], sedan: ['saloon', 'berlina'], hatch: ['hatch', 'city'], suv: ['crossover'], big: ['suv'], black: ['blackcar', 'berlina'], old: ['duchess'],
+    pickup: ['pickup'], minivan: ['minivan'], sport: ['sports'], muscle: ['muscle'], van: ['van'], truck: ['boxtruck'], bus: ['bus'], trash: ['garbage'], food: ['foodtruck'], moto: ['motorbike']
   };
   var PAINT = { cab: ['#f0b01e', '#eeb127', '#f2b522'], cabSuv: ['#f0b01e', '#eeb127'], black: ['#0d0e10', '#121315'], van: ['#e9e9e6', '#dcdcd8', '#c9ccce', '#3f5a78'], truck: ['#e9e9e6', '#d8d3c8'], any: ['#17181b', '#1b1c1f', '#e8e8e6', '#dfe0e0', '#8d9298', '#a4a8ac', '#5b6067', '#5b6067', '#2a3345', '#6d1f22', '#33413a', '#8c7f6a'] };
-  var has = {}; function kind(k) { if (has[k] !== undefined) return has[k]; var T = RP.Vehicles.TYPES, l = KIND[k]; for (var i = 0; i < l.length; i++) if (T[l[i]]) return (has[k] = l[i]); return (has[k] = null); }
+  var has = {}; function kind(k) { if (has[k] !== undefined) return has[k]; var V = RP.Vehicles, l = KIND[k]; for (var i = 0; i < l.length; i++) if (V.type ? V.type(l[i]) : V.TYPES[l[i]]) return (has[k] = l[i]); return (has[k] = null); }
   X.MIX = {
     midtown: { cab: 24, cabSuv: 10, sedan: 14, suv: 14, black: 12, big: 6, van: 7, truck: 5, hatch: 3, bus: 3, minivan: 2, pickup: 1, sport: 1, moto: 1 },
     uptown: { cab: 15, cabSuv: 7, sedan: 20, suv: 20, black: 14, big: 9, van: 4, truck: 3, hatch: 4, bus: 3, minivan: 4, sport: 2 },
@@ -391,7 +397,8 @@
   X.sees = function (x, y, z) { var dx = x - cam.x, dz = z - cam.z, f = dx * cam.fx + dz * cam.fz; if (!cam.flat && (f < -3 || Math.abs(dx * cam.fz - dz * cam.fx) > Math.max(4, f * cam.tan + 3))) return false; return open(x, y, z); };
   X.open = open; X.cam = cam;
   var UIDC = 0;
-  function record(v) { return { id: ++UIDC, v: v, p: null, s: 0, q: [], sp: 0, a: 0, lat: 0, lt: 0, ox: 0, oz: 0, x: 0, y: 0, z: 0, fx: 0, fz: 1, hl: v.ty.len / 2, hw: v.ty.wid / 2, holds: [], pace: rnd(0.86, 1.1), top: 8, gap: 99, lead: 0, before: null, st: 0, t: 0, fear: 0, flee: 0, give: 0, block: 0, honkT: 0, wait: 0, still: 0, lineT: 1e9, halted: null, why: '', at: '', task: null, swapT: rnd(2, 8), off: 0, near: 0, went: 0, upset: 0, angry: 0, hurtT: 0, spin: 0, man: null, from: null, cab: false, van: false, line: false, go: 0, knot: 0, jam: 0, knots: null, vs: null, held: false, last: null }; }
+  var OWNER = { eject: function (v, p) { X.eject(v, p && p.pos || v.pos); } };
+  function record(v) { v.owner = OWNER; v.rail = true; return { id: ++UIDC, v: v, p: null, s: 0, q: [], sp: 0, a: 0, lat: 0, lt: 0, ox: 0, oz: 0, x: 0, y: 0, z: 0, fx: 0, fz: 1, hl: v.ty.len / 2, hw: v.ty.wid / 2, holds: [], pace: rnd(0.86, 1.1), top: 8, gap: 99, lead: 0, before: null, st: 0, t: 0, fear: 0, flee: 0, give: 0, block: 0, honkT: 0, wait: 0, still: 0, lineT: 1e9, halted: null, why: '', at: '', task: null, swapT: rnd(2, 8), off: 0, near: 0, went: 0, upset: 0, angry: 0, hurtT: 0, spin: 0, man: null, from: null, cab: false, van: false, line: false, go: 0, knot: 0, jam: 0, knots: null, vs: null, held: false, last: null }; }
   var ringT = 0, ring = [], sum = 0, ringX = 1e9, ringZ = 1e9, todo = null, next = [], nsum = 0;
   // the lanes round here, longer ones and those you can see down first. Worked out a few streets at a time, then taken into use
   function lanes(cx, cz) { ringX = cx; ringZ = cz; todo = R().near(cx, cz, A.far - 10); next = []; nsum = 0; }
@@ -406,14 +413,14 @@
     if (d < 14) return false; if (!fill) { if (d < A.hidden) return false; var vis = X.sees(_q.x, _q.y + 1, _q.z); if (d < A.seen ? vis : !vis && d > A.unseen - 15) return false; } if (!RP.test0 && RP.City && RP.City.at && !RP.City.at(_q.x, _q.z)) return false;
     for (i = 0; i < obN; i++) { var o = OB[i]; if (!o.man && Math.abs(o.x - _q.x) < 16 && Math.abs(o.z - _q.z) < 16 && Math.hypot(o.x - _q.x, o.z - _q.z) < 11 + o.hl) return false; }
     for (i = 0; i < p.cars.length; i++) if (Math.abs(p.cars[i].s - s) < 13) return false;
-    var k = choose(p), ty = kind(k); if (!ty) return false; var T = RP.Vehicles.TYPES[ty]; if (T.len > 7 && (s < T.len || p.stop - s < T.len)) return false; var P = PAINT[k] || (T.livery ? T.cols : PAINT.any), v = RP.Vehicles.spawn(ty, _q.x, _q.z, _q.yaw, P[Math.floor(Math.random() * P.length)], _q.y); if (!v) return false;
+    var k = choose(p), ty = kind(k); if (!ty) return false; var T = RP.Vehicles.TYPES[ty]; if (T.len > 7 && (s < T.len || p.stop - s < T.len)) return false; var P = PAINT[k] || PAINT.any, v = RP.Vehicles.spawn(ty, _q.x, _q.z, _q.yaw, NEW() ? null : P[Math.floor(Math.random() * P.length)], _q.y); if (!v) return false;
     var c = record(v); v.traffic = c; c.p = p; c.s = s; c.q = [p]; c.kind = k; c.cab = k === 'cab' || k === 'cabSuv'; c.van = k === 'van' || k === 'truck'; c.line = k === 'bus' || Math.random() < 0.25; if (k === 'bus' || k === 'truck' || k === 'trash') c.pace = rnd(0.7, 0.85); if (c.cab) c.pace = rnd(1, 1.2); p.cars.push(c); cars.push(c); plan(c);
     c.sp = Math.min(p.C[(s / p.h) | 0] * 0.85, p.ctl === 'lights' && R().signal(p.node, p.e, G.time) !== 'go' ? Math.sqrt(2 * 1.6 * Math.max(0, p.stop - s - c.hl)) : 99); for (i = 0; i < p.cars.length; i++) { o = p.cars[i]; if (o !== c && o.s > s) c.sp = Math.min(c.sp, Math.sqrt(o.sp * o.sp + 3 * Math.max(0, o.s - s - 9))); }
     place(c, 1 / 60, 0.01, 0); v.yaw = _q.yaw; if (v.g) { v.g.position.set(v.pos.x, v.pos.y, v.pos.z); v.g.rotation.y = v.yaw; } X.spawned++; if (X.onSpawn) X.onSpawn(c, d); obN = Math.min(obN, 250); return true;
   }
   function leave(c) { drop(c); RP.Vehicles.remove(c.v); X.removed++; if (X.onRemove) X.onRemove(c); }
   function going(c, dt) {
-    var v = c.v, f = G.focus, d = Math.hypot(c.x - f.x, c.z - f.z); c.near = d; if (v.keep || v.mission) return; var seen = d < A.gone && X.sees(c.x, c.y + 1, c.z); c.off = seen ? 0 : c.off + dt;
+    var v = c.v, f = G.focus, d = Math.hypot(c.x - f.x, c.z - f.z); c.near = d; v.ind = v.blink === 2 ? 2 : -(v.blink || 0); if (v.keep || v.mission) return; var seen = d < A.gone && X.sees(c.x, c.y + 1, c.z); c.off = seen ? 0 : c.off + dt;
     if (d > A.gone || c.off > 5 && d > A.unseen || c.off > 2.5 && d > 25 && c.still > 14 || c.off > 6 && d > 60 && X.over > 0) { leave(c); if (X.over > 0) X.over--; }
   }
 
@@ -422,7 +429,7 @@
   X.start = function () {
     look(); gather(); lanes(G.focus.x, G.focus.z); ringUp(1e9); var n = X.want(), i; for (i = 0; i < 600 && cars.length < n; i++) come(true); for (i = 0; i < 260; i++) X.run(1 / 30, true);
   };
-  X.clear = function () { while (cars.length) { var c = cars[0]; drop(c); c.v.traffic = null; } inside.clear(); calms = {}; pieces.forEach(function (p) { p.cars.length = 0; }); links.forEach(function (p) { p.cars.length = 0; }); X.density = 1; ring = []; todo = null; ringX = 1e9; };
+  X.clear = function () { while (cars.length) { var c = cars[0]; drop(c); c.v.traffic = null; c.v.owner = null; } inside.clear(); calms = {}; pieces.forEach(function (p) { p.cars.length = 0; }); links.forEach(function (p) { p.cars.length = 0; }); X.density = 1; ring = []; todo = null; ringX = 1e9; };
   X.run = function (dt, quiet) {
     tick++; if (tick % 5 === 0 || quiet) gather(); var i, c;
     for (i = cars.length - 1; i >= 0; i--) {
@@ -431,6 +438,7 @@
       if (c.st === 2) { c.sp = 0; c.t -= dt; c.v.v = 0; if (c.fear > 0 || c.t < 0 && !c.man) { c.st = 0; c.angry = 1; if (c.man && c.man.scare) { walk(c, true); continue; } back(c); } else if (c.t < 0) { if (homeward(c, dt)) { c.st = 0; c.angry = 1; back(c); } } continue; }
       if (c.v.dead) { c.from = c.from || c.v.pos; walk(c, true); continue; }
       if (c.flee > 0 && (c.flee -= dt) <= 0) { walk(c, true); continue; }
+      if (c.v.rail === false && !quiet) { knocked(c); if (c.st) continue; }
       if (quiet) mind(c, dt); else if ((tick + c.id) % 5 === 0) mind(c, dt * 5); move(c, dt);
     }
     if (quiet) return;

@@ -1,0 +1,182 @@
+/*
+ * The crowd (RP.Crowd): many people for little. Those near you are full actors (RP.Chars); everybody else is drawn together, in one
+ * call and one more for their shadows: one big mesh with all the bodies in it (T.BatchedMesh), one stack of small pictures, and a
+ * table of poses, baked here from the same motion library the actors use, that the graphics card reads. Going from one to the
+ * other keeps the body, the clothes and the step, so you don't see it.
+ *
+ *   var h = RP.Crowd.add({ x, y, z, yaw, act: 'walk', speed: 1.3, kind: 'guest', body: 'nym02', tint })   somebody (all but x, z may be left out)
+ *       body: left out, the one seen least near there. Move them yourself: h.pos (feet), h.yaw, h.speed (m/s), h.act:
+ *       'walk' (stands still at speed 0; runs above 2.8), 'stand', 'chat', 'phone', 'text', 'cower'
+ *       h.actor    the full actor while they are near, else null. h.onNear(h, actor), h.onFar(h, actor): told when that changes
+ *       h.own      set it while something else moves the actor (RP.AI.spawnCiv(spot, { actor: h.actor })): this file then leaves it
+ *                  alone, and keeps it. Set it back to false, with h.pos and h.yaw right, to give it back
+ *       h.far      set it, and they are never drawn in full
+ *   RP.Crowd.remove(h), RP.Crowd.clear()
+ *   RP.Crowd.update(dt)    once a frame, after you have moved them (the system 'crowdview' does it)
+ *   RP.Crowd.MAX           how many there can be at most
+ */
+(function () {
+  'use strict';
+  var T = THREE, M = RP.M, C = RP.Crowd = { list: [], MAX: 160, near: 0, drawn: 0 }, W = 256, NB = 67;
+  //        full actors at most, within so many metres; how far the finer of the two far shapes goes; how far anybody is drawn
+  var Q = { low: [5, 13, 16, 90], medium: [14, 21, 30, 150], high: [22, 30, 42, 200] };
+  var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3 };
+  var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0;
+
+  // ------------------------------------------------------------------ poses: 67 bones by 3 numbers of 4 a row, one row a moment
+  function record(sex, name, act, from) {
+    var a = new RP.Chars.Actor(name, { body: name }), n = ACTS[act], gait = act === 'walk' || act === 'run', v = act === 'run' ? 4.6 : 1.35, D = bones.image.data, inv = new T.Matrix4(), m = new T.Matrix4(), i, b, R = REF[sex];
+    a.lodLevel = 2; a.root.position.set(0, 0, 0); a.noFootIK = true; var was = RP.Faces; var cam = RP.R.camera; RP.R.camera = null; RP.Faces = null;
+    try {
+      if (!gait) a.setIdle(act === 'stand' ? null : act === 'chat' ? (sex === 'f' ? 'talkF' : 'talk') : act === 'text' ? (sex === 'f' ? 'textF' : 'text') : act, 0);
+      a.drive({ speed: gait ? v : 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: act === 'run' ? 1 : 0, turnRate: 0 });
+      for (i = 0; i < 90; i++) a.update(1 / 60);
+      var take = function (row, k) {      // k: how much of it (the end of a long clip runs over into its beginning)
+        inv.copy(a.root.matrixWorld).invert();
+        for (b = 0; b < NB; b++) { var bn = a.bones[R.names[b]]; m.multiplyMatrices(inv, bn.matrixWorld).multiply(R.inv[b]); var e = m.elements, o = (row * NB * 3 + b * 3) * 4; for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) D[o + r * 4 + c] = D[o + r * 4 + c] * (1 - k) + e[c * 4 + r] * k; }
+      };
+      if (gait) {
+        var p0 = a.phase, steps = 0, laps = 0, next = 0; var dt = 1 / 240, at0 = null, t0 = 0, last = a.phase;
+        for (i = 0; i < 1600 && next <= n; i++) {
+          a.update(dt); steps++; var p = a.phase; if (p < last - 0.5) { laps++; if (at0 == null) { at0 = laps; t0 = steps; } } last = p;
+          if (at0 != null) { var u = (laps - at0) + p; if (u * n >= next) { take(from + next, 1); next++; } if (u >= 1 && !R[act]) R[act] = v * (steps - t0) * dt / u; }
+        }
+        if (!R[act]) R[act] = act === 'run' ? 2.6 : 1.45;
+      } else {
+        var h = SEC[act] / n; for (i = 0; i <= n + 6; i++) { take(from + (i <= n ? i : i - n), i <= n ? 1 : 1 - (i - n) / 7); a.update(h); }      // (six moments past the end blend back into the start)
+        D.copyWithin((from + n) * NB * 12, from * NB * 12, (from + 1) * NB * 12);
+      }
+    } finally { RP.Faces = was; RP.R.camera = cam; a.root.removeFromParent(); if (a.dispose) a.dispose(); }
+  }
+  function skeleton(tpl) {
+    var s = null; tpl.traverse(function (o) { if (o.isSkinnedMesh && !s) s = o; }); tpl.updateMatrixWorld(true);
+    return { names: s.skeleton.bones.map(function (b) { return b.name; }), inv: s.skeleton.boneInverses.map(function (m) { return m.clone().multiply(s.bindMatrix); }), h: tpl.userData.h };
+  }
+
+  // ------------------------------------------------------------------ shapes
+  // A body's two far shapes, stood in the reference skeleton of its sex, so that all share one table of poses; and round the head,
+  // where the hair is, a plain shell in the hair's colour, or a woman with an afro would lose it at 25 metres.
+  function shape(name, lod, tpl, R) {
+    var src = null, hair = null, S = skeleton(tpl), fix = [], i, k, j; tpl.traverse(function (o) { if (o.name === 'LOD' + lod) src = o; if (o.name === 'Hair') hair = o; });
+    for (i = 0; i < NB; i++) { j = S.names.indexOf(R.names[i]); fix[i] = R.inv[i].clone().invert().multiply(S.inv[j]); }
+    var toR = S.names.map(function (n) { return R.names.indexOf(n); }), g = src.geometry, I = g.index, at = g.attributes, map = new Map(), out = { p: [], n: [], u: [], b: [], i: [] }, v = new T.Vector3(), n = new T.Vector3(), a = new T.Vector3(), q = new T.Vector3(), mats = at._mat;
+    for (i = 0; i < I.count; i++) {
+      var x = I.getX(i), y = map.get(x);
+      if (y == null) {
+        y = map.size; map.set(x, y); v.fromBufferAttribute(at.position, x); n.fromBufferAttribute(at.normal, x);
+        var w = [], tot = 0; for (k = 0; k < 4; k++) w.push([toR[at.skinIndex.getComponent(x, k)], at.skinWeight.getComponent(x, k)]); w.sort(function (c, d) { return d[1] - c[1]; }); tot = w[0][1] + w[1][1] || 1;
+        q.set(0, 0, 0); a.set(0, 0, 0); for (k = 0; k < 2; k++) { var f = w[k][1] / tot; q.addScaledVector(v.clone().applyMatrix4(fix[w[k][0]]), f); a.addScaledVector(n.clone().transformDirection(fix[w[k][0]]), f); } a.normalize();
+        out.p.push(q.x, q.y, q.z); out.n.push(a.x, a.y, a.z); out.u.push(at.uv.getX(x), at.uv.getY(x)); out.b.push(w[0][0], w[1][0], Math.round(w[0][1] / tot * 255), Math.round((mats ? mats.getW(x) : 0) * 100));
+      }
+      out.i.push(y);
+    }
+    if (hair) shell(out, hair, fix[R.names.indexOf('Head')], R.names.indexOf('Head'), lod);
+    var o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(new Float32Array(out.p), 3)); o.setAttribute('normal', new T.BufferAttribute(new Float32Array(out.n), 3)); o.setAttribute('uv', new T.BufferAttribute(new Float32Array(out.u), 2));
+    o.setAttribute('aB', new T.BufferAttribute(new Uint8Array(out.b), 4)); o.setIndex(new T.BufferAttribute(new Uint32Array(out.i), 1)); o.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.3); return o;
+  }
+  function shell(out, hair, fx, head, lod) {
+    var P = hair.geometry.attributes.position, nu = lod === 1 ? 16 : 10, nv = lod === 1 ? 9 : 6, v = new T.Vector3(), c = new T.Vector3(), i, j, B = new T.Box3(), D = [];
+    for (i = 0; i < P.count; i += 2) B.expandByPoint(v.fromBufferAttribute(P, i).applyMatrix4(fx)); B.getCenter(c); c.y = Math.max(c.y, B.max.y - 0.13);
+    for (i = 0; i < nu * (nv + 1); i++) D.push([]);
+    for (i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(fx).sub(c); var r = v.length(); j = Math.round(Math.acos(M.clamp(v.y / r, -1, 1)) / Math.PI * nv) * nu + (Math.round(Math.atan2(v.x, v.z) / 6.2832 * nu) + nu) % nu; D[j].push(r); }
+    var base = out.p.length / 3, rad = D.map(function (L) { if (L.length < 5) return 0.04; L.sort(function (a, b) { return a - b; }); return L[Math.floor(L.length * 0.72)]; });
+    [0, nv].forEach(function (r) { var m = 0, k; for (k = 0; k < nu; k++) m = Math.max(m, rad[r * nu + k]); for (k = 0; k < nu; k++) rad[r * nu + k] = m; });
+    for (j = 0; j <= nv; j++) for (i = 0; i < nu; i++) {
+      var th = j / nv * Math.PI, ph = i / nu * 6.2832; v.set(Math.sin(th) * Math.sin(ph), Math.cos(th), Math.sin(th) * Math.cos(ph)); var q = rad[j * nu + i];
+      out.p.push(c.x + v.x * q, c.y + v.y * q, c.z + v.z * q); out.n.push(v.x, v.y, v.z); out.u.push(2, 0); out.b.push(head, head, 255, 0);      // (u of 2: the hair's own colour, the picture's last corner)
+    }
+    for (j = 0; j < nv; j++) for (i = 0; i < nu; i++) {
+      var a = j * nu + i, b = j * nu + (i + 1) % nu, d = a + nu, e = b + nu, no = 0; [a, b, d, e].forEach(function (k) { if (rad[k] <= 0.05) no++; }); if (no > 1) continue;
+      out.i.push(base + a, base + d, base + b, base + b, base + d, base + e);
+    }
+  }
+
+  // ------------------------------------------------------------------ drawing them
+  var PARS = ['attribute vec4 aB; uniform highp sampler2D uBones, uInfo; flat varying vec2 vWho; varying vec3 vC;',
+    'mat4 poseOf(float b, float f) { int x = int(b + 0.5) * 3, y = int(f); vec4 a = mix(texelFetch(uBones, ivec2(x, y), 0), texelFetch(uBones, ivec2(x, y + 1), 0), fract(f)), c = mix(texelFetch(uBones, ivec2(x + 1, y), 0), texelFetch(uBones, ivec2(x + 1, y + 1), 0), fract(f)), d = mix(texelFetch(uBones, ivec2(x + 2, y), 0), texelFetch(uBones, ivec2(x + 2, y + 1), 0), fract(f)); return transpose(mat4(a, c, d, vec4(0.0, 0.0, 0.0, 1.0))); }',
+    'mat4 bodyPose(vec4 i) { float w = aB.z / 255.0; mat4 m = poseOf(aB.x, i.x) * w; if (w < 0.99) m += poseOf(aB.y, i.x) * (1.0 - w); if (i.w > 0.01) { mat4 o = poseOf(aB.x, i.y) * w; if (w < 0.99) o += poseOf(aB.y, i.y) * (1.0 - w); m = m * (1.0 - i.w) + o * i.w; } return m; }'].join('\n') + '\n';
+  var AT = '#include <batching_vertex>\n int whoI = int(getIndirectIndex(gl_DrawID)); vec4 who = texelFetch(uInfo, ivec2(whoI, 0), 0); mat4 bodyM = bodyPose(who);';
+  function patch(m, key, lit) {
+    m.onBeforeCompile = function (sh) {
+      sh.uniforms.uBones = { value: bones }; sh.uniforms.uInfo = { value: info }; sh.uniforms.uAtlas = { value: atlas }; sh.uniforms.uTints = { value: C.tints };
+      sh.vertexShader = PARS + sh.vertexShader.replace('#include <batching_vertex>', AT).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n objectNormal = mat3(bodyM) * objectNormal;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed = (bodyM * vec4(position, 1.0)).xyz; vWho = vec2(floor(who.z), texelFetch(uInfo, ivec2(whoI, 1), 0).x); vC = vec3(uv, aB.w / 100.0);');
+      if (lit) sh.fragmentShader = 'uniform highp sampler2DArray uAtlas; uniform vec3 uTints[8]; flat varying vec2 vWho; varying vec3 vC;\n' + sh.fragmentShader
+        .replace('#include <map_fragment>', 'diffuseColor.rgb *= vC.x > 1.0 ? textureLod(uAtlas, vec3(0.998, 0.998, vWho.x), 0.0).rgb : texture(uAtlas, vec3(vC.xy, vWho.x)).rgb * mix(vec3(1.0), uTints[int(vWho.y + 0.5)], vC.z);');
+    };
+    m.customProgramCacheKey = function () { return key; }; return m;
+  }
+  function build() {
+    var B = RP.Chars.BODIES, kinds = Object.keys(B).filter(function (n) { return B[n].own; }), low = !RP.R.q.shadow, nb = Math.min(kinds.length, 64), i;
+    ['m', 'f'].forEach(function (s) { for (var a in ACTS) { ROW[s + a] = rows; rows += ACTS[a] + 1; } });
+    bones = new T.DataTexture(new Float32Array(NB * 3 * rows * 4), NB * 3, rows, T.RGBAFormat, T.FloatType); bones.needsUpdate = true;
+    info = new T.DataTexture(new Float32Array(C.MAX * 2 * 4), C.MAX, 2, T.RGBAFormat, T.FloatType); info.needsUpdate = true;
+    atlas = new T.DataArrayTexture(new Uint8Array(W * W * 4 * nb), W, W, nb); atlas.format = T.RGBAFormat; atlas.encoding = T.sRGBEncoding; atlas.minFilter = T.LinearMipmapLinearFilter; atlas.magFilter = T.LinearFilter; atlas.generateMipmaps = true; atlas.anisotropy = low ? 1 : 4; atlas.needsUpdate = true; C.layers = nb;
+    C.TINTS = [null].concat(RP.Chars.CLOTH || []); C.tints = []; for (i = 0; i < 8; i++) C.tints.push(C.TINTS[i] ? RP.col(C.TINTS[i]) : new T.Color(1, 1, 1));
+    cv = document.createElement('canvas'); cv.width = cv.height = W; cx = cv.getContext('2d', { willReadFrequently: true });
+    var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 2600, nb * 11500, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
+    if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-crowd-shade', false); }
+  }
+  // one more body: its shapes, its small picture; the first of each sex also gives the poses
+  function take(name) {
+    var tpl = RP.Chars.template(name), B = RP.Chars.BODIES[name], sex = B.fem ? 'f' : 'm', col = null; if (!tpl || made >= C.layers) return false;
+    if (!REF[sex]) {
+      REF[sex] = skeleton(tpl); REF[sex].todo = Object.keys(ACTS); REF[sex].body = name;
+    }
+    var R = REF[sex]; if (R.todo.length) { record(sex, R.body, R.todo[0], ROW[sex + R.todo[0]]); R.todo.shift(); bones.needsUpdate = true; return true; }
+    var id = [1, 2].map(function (l) { return mesh.addGeometry(shape(name, l, tpl, R)); });
+    tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map.image; }); cx.clearRect(0, 0, W, W); cx.drawImage(col, 0, 0, W, W);
+    var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); if (hx) { cx.fillStyle = hx; cx.fillRect(W - 4, W - 4, 4, 4); }
+    atlas.image.data.set(cx.getImageData(0, 0, W, W).data, made * W * W * 4); if (atlas.addLayerUpdate) atlas.addLayerUpdate(made); atlas.needsUpdate = true;
+    SHAPE[name] = { id: id, layer: made++, sex: sex, h: tpl.userData.h / R.h }; return true;
+  }
+
+  // ------------------------------------------------------------------ people
+  function pick(kind, x, z) {
+    var L = (RP.Chars.KINDS[kind || 'guest'] || []).filter(function (n) { return SHAPE[n]; }), best = null, b = 1e9; if (!L.length) return null;
+    // the body used least, and least near here: nobody meets their own double
+    L.forEach(function (n) { var s = Math.random() * 0.5 + (count[n] || 0) * 2; C.list.forEach(function (h) { if (h.body === n) { var d = Math.hypot(h.pos.x - x, h.pos.z - z); if (d < 70) s += (70 - d) / 7; } }); if (s < b) { b = s; best = n; } }); return best;
+  }
+  C.add = function (o) {
+    if (!mesh || C.list.length >= C.MAX) return null; var n = o.body && SHAPE[o.body] ? o.body : pick(o.kind, o.x, o.z); if (!n) return null; count[n] = (count[n] || 0) + 1;
+    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? 1 + Math.floor(Math.random() * (C.TINTS.length - 1)) : 0, phase: Math.random(), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
+    h.id = mesh.addInstance(SHAPE[n].id[1]); h.lod = 1; mesh.setVisibleAt(h.id, false); h.seen = false; C.list.push(h); return h;
+  };
+  C.remove = function (h) { var i = C.list.indexOf(h); if (i < 0) return; C.list.splice(i, 1); count[h.body]--; if (h.actor && !h.own) store(h); mesh.deleteInstance(h.id); };
+  C.clear = function () { while (C.list.length) { C.list[0].own = false; C.remove(C.list[0]); } };
+  function store(h) { var a = h.actor, k = h.body + '/' + h.tint; h.actor = null; a.root.visible = false; a.root.removeFromParent(); if (h.onFar) h.onFar(h, a); (pool[k] = pool[k] || []).push(a); slots.push(k); while (slots.length > 12) { k = slots.shift(); a = pool[k].shift(); if (a && a.dispose) a.dispose(); } }
+  function fetchActor(h) {
+    var k = h.body + '/' + h.tint, a = pool[k] && pool[k].pop(); if (a) slots.splice(slots.indexOf(k), 1); else a = RP.Chars.spawn('guest', { body: h.body, tint: C.TINTS[h.tint] || 'none', plain: true });
+    a.root.scale.setScalar(h.size); a.root.position.copy(h.pos); a.root.rotation.y = h.yaw; a.phase = h.phase; a._fresh = 3; if (a.resetAnim) a.resetAnim(); a.root.visible = true; RP.R.scene.add(a.root); h.actor = a; pose(h, 0); if (h.onNear) h.onNear(h, a);
+  }
+  function pose(h, dt) {
+    var a = h.actor, go = h.act === 'walk' ? h.speed : 0; a.root.position.copy(h.pos); a.root.rotation.y = h.yaw;
+    a.setIdle(h.act === 'walk' || h.act === 'stand' ? null : h.act === 'chat' ? (a.sex === 'f' ? 'talkF' : 'talk') : h.act === 'text' ? (a.sex === 'f' ? 'textF' : 'text') : h.act, dt ? 0.3 : 0);
+    a.drive({ speed: go, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: go > 4 ? 1 : 0, turnRate: 0 }); a.update(dt); h.phase = a.phase;
+  }
+  var _m = new T.Matrix4(), _q = new T.Quaternion(), _s = new T.Vector3(), UP = new T.Vector3(0, 1, 0), wait = 0;
+  C.update = function (dt) {
+    if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0;
+    // one new body at a time: it takes a few milliseconds
+    if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
+    for (i = 0; i < C.list.length; i++) { h = C.list[i]; h.d = Math.hypot(h.pos.x - cam.x, h.pos.y + 1 - cam.y, h.pos.z - cam.z); }
+    C.list.sort(function (a, b) { return a.d - b.d; });
+    for (i = 0; i < C.list.length; i++) {
+      h = C.list[i]; var S = SHAPE[h.body], full = h.own || !h.far && h.d < q[1] * (h.actor ? 1.15 : 1) && n < q[0] + (h.actor ? 2 : 0);
+      if (full && !h.actor && fresh >= (h.d < 8 ? 3 : 1)) full = false; if (full) { n++; if (!h.actor) { fresh++; fetchActor(h); } } else if (h.actor) store(h);
+      if (h.actor && !h.own) pose(h, dt);
+      var see = !full && h.d < q[3]; if (see !== h.seen) { h.seen = see; mesh.setVisibleAt(h.id, see); } if (!see) continue; drawn++;
+      // which rows of the table: where in the step, or in the long clip, they are; a change of what they do is blended over a third of a second
+      var act = h.act === 'walk' ? h.speed > 2.8 ? 'run' : h.speed > 0.15 ? 'walk' : 'stand' : h.act, N = ACTS[act] || ACTS.stand, r = ROW[S.sex + (ACTS[act] ? act : 'stand')];
+      if (act === 'walk' || act === 'run') h.phase = (h.phase + h.speed * dt / (REF[S.sex][act] * h.size * S.h)) % 1; else h.off = (h.off + dt / SEC[act]) % 1;
+      var f = r + Math.min(0.9999, act === 'walk' || act === 'run' ? h.phase : h.off) * N; if (h.was !== act) { if (h.was) { h.f1 = h.f0; h.w = 1; } h.was = act; } h.f0 = f; if (h.w > 0) h.w = Math.max(0, h.w - dt / 0.33);
+      var o = h.id * 4; D[o] = f; D[o + 1] = h.f1; D[o + 2] = S.layer; D[o + 3] = h.w; D[C.MAX * 4 + o] = h.tint;
+      var l = h.d < q[2] * (h.lod === 0 ? 1.1 : 1) ? 0 : 1; if (l !== h.lod) { h.lod = l; mesh.setGeometryIdAt(h.id, S.id[l]); }
+      _m.compose(h.pos, _q.setFromAxisAngle(UP, h.yaw), _s.setScalar(S.h * h.size)); mesh.setMatrixAt(h.id, _m);
+    }
+    info.needsUpdate = true; C.near = n; C.drawn = drawn;
+  };
+  C.Q = Q;
+  C.ready = function () { return mesh ? Object.keys(SHAPE).length : 0; };
+  RP.sys.add('crowdview', { order: 42, init: build, clear: C.clear, frame: function (dt, sdt) { C.update(sdt == null ? dt : sdt); } });
+})();
