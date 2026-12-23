@@ -184,6 +184,7 @@
     cls(c, 'on', true); H.cardT = secs || 5;
   };
   function renderSubs() {
+    H._rects = null;   // (the arrow over the goal keeps off the subtitles)
     var l = H.lineNow, L = l && RP.settings.subtitles !== false ? [[l.name, l.text, l.via, l.who]] : H.subs.map(function (s) { var i = s.text.indexOf(': '), who = i > 0 && i < 18 ? s.text.slice(0, i) : ''; return [who && again(who), again(who ? s.text.slice(i + 2) : s.text)]; });
     H.el.subs.innerHTML = L.map(function (s) { return '<div' + (s[3] === 'mara' || s[3] === 'jonah' ? ' class="' + s[3] + '"' : '') + '>' + (s[0] ? '<b>' + (s[2] && s[2] !== 'tape' ? RP.Icons.svg(s[2] === 'radio' || s[2] === 'loud' ? 'horn' : 'phone') : '') + esc(s[0]) + '</b> ' : '') + '<span>' + esc(s[1]) + '</span></div>'; }).join('');
   }
@@ -474,10 +475,11 @@
         if (!H._rects) {   // measured once per window size and objective
           H._rects = (RP.touch ? ['tl', 'bl', 'tWheel', 'tPause'] : ['tl', 'bl', 'br']).concat(p.vehicle ? 'speed' : []).map(function (id) { var r = $(id).getBoundingClientRect(); return [r.left - 16, r.top - 16, r.right + 16, r.bottom + 34]; });
           if (RP.touch) { var bk = 246 * (parseFloat(getComputedStyle(document.body).getPropertyValue('--k')) || 1); H._rects.push([sw - bk, sh - bk, sw + 99, sh + 99]); }   // the thumb's buttons
+          var sb = H.el.subs, s1 = sb.firstElementChild; if (s1) { var s2 = s1.getBoundingClientRect(), s3 = sb.lastElementChild.getBoundingClientRect(); H._rects.push([Math.min(s2.left, s3.left) - 40, s2.top - 40, Math.max(s2.right, s3.right) + 40, s3.bottom + 34, true]); }   // (last, and always upwards)
         }
         for (var i = 0; i < H._rects.length; i++) {
           var q = H._rects[i]; if (x < q[0] || x > q[2] || y < q[1] || y > q[3]) continue;
-          var up = y - q[1], dn = q[3] - y, lf = x - q[0], rt = q[2] - x; if (q[1] < mg) up = 1e9; if (q[3] > sh - mg) dn = 1e9; if (q[0] < mg) lf = 1e9; if (q[2] > sw - mg) rt = 1e9;
+          if (q[4]) { y = q[1]; continue; } var up = y - q[1], dn = q[3] - y, lf = x - q[0], rt = q[2] - x; if (q[1] < mg) up = 1e9; if (q[3] > sh - mg) dn = 1e9; if (q[0] < mg) lf = 1e9; if (q[2] > sw - mg) rt = 1e9;
           var m = Math.min(up, dn, lf, rt); if (m === up) y = q[1]; else if (m === dn) y = q[3]; else if (m === lf) x = q[0]; else x = q[2];
         }
         om.style.transform = 'translate(' + (x / ui).toFixed(1) + 'px,' + (y / ui).toFixed(1) + 'px)';

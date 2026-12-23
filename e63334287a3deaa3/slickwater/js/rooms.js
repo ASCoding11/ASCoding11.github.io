@@ -295,7 +295,7 @@
   function fold(r, on) {
     var o = RP.Landmarks && RP.Landmarks.by && RP.Landmarks.by[r.def.landmark], F = r.folds || (r.folds = []), h = r.fronts[0], w = h.w / 2 + 0.2; if (!o) { r.found = r.fronts.length; return; }
     function one(key, g, X, a, b, done) {
-      if (!g || F.some(function (f) { return f.key === key; })) return; var P = g.attributes.position.array, L = [], i, k, q, lo, ok;
+      if (!g || F.some(function (f) { return f.key === key; })) return; if (!X || !g.attributes.position.array) { console.warn('the front of ' + r.def.landmark + ' stays shut'); return; } var P = g.attributes.position.array, L = [], i, k, q, lo, ok;
       for (i = a; i < b; i += 3) { lo = 9; ok = true; for (k = 0; k < 3 && ok; k++) { q = r.loc(P[X[i + k] * 3], P[X[i + k] * 3 + 2]); ok = Math.abs(q.z) < 0.16 && Math.abs(q.x) < w && P[X[i + k] * 3 + 1] < h.h + 0.7; lo = Math.min(lo, P[X[i + k] * 3 + 1]); } if (ok && lo < 0.6) { L.push([i, X[i + 1], X[i + 2]]); X[i + 1] = X[i + 2] = X[i]; } }
       F.push({ key: key, X: X, L: L, done: done }); if (L.length) done();
     }
@@ -312,8 +312,9 @@
   }
   function stand(r) {   // the wall opens, and there it is
     r.lost = r.found = 0; r.boxes = []; openWall(r);
+    // (their numbers are rounded: a hair wider, or one falls through between the last step and the landing)
     r.root.visible = true; r.head.solids.forEach(function (q) {
-      var a = r.at(q.x, 0, q.z), b = { x: a.x, z: a.z, y0: q.y0 + r.fl, y1: q.y1 + r.fl, hx: q.hx, hz: q.hz, yaw: q.yaw + r.yaw, mat: q.mat, cover: !!q.cover, see: !!q.see, kind: q.kind || 'room', room: r.id }; if (b.y0 < 0.3) b.y0 = -0.5; else if (b.y1 - b.y0 < 0.62) b.deck = true; r.boxes.push(RP.W.addBox(b)); if (q.part) r.partL[q.part - 1].boxes.push([b, q]); });
+      var a = r.at(q.x, 0, q.z), b = { x: a.x, z: a.z, y0: q.y0 + r.fl, y1: q.y1 + r.fl, hx: q.hx + 0.004, hz: q.hz + 0.004, yaw: q.yaw + r.yaw, mat: q.mat, cover: !!q.cover, see: !!q.see, kind: q.kind || 'room', room: r.id }; if (b.y0 < 0.3) b.y0 = -0.5; else if (b.y1 - b.y0 < 0.62) b.deck = true; r.boxes.push(RP.W.addBox(b)); if (q.part) r.partL[q.part - 1].boxes.push([b, q]); });
     r.partL.forEach(function (p) { p.ready(); }); r.st = 'in'; if (RP.W.nav) RP.W.navStale = true; if (r.def.use) r.def.use(r); RP.emit('roomin', r.id);
   }
   function go(r) {
@@ -434,7 +435,8 @@
   var tick = 0;
   RP.sys.add('rooms', {
     order: 70,
-    init: function () { known().catch(function (e) { console.warn(e.message); }); lightInit(); RP.City.on('drop', function (t) { X.list.forEach(function (r) { if (r.walls.some(function (w) { return w.t === t; })) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; else mendBox1(w); }); r.walls = []; go(r); } }); }); RP.City.on('far', function (t) { X.list.forEach(function (r) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; }); }); }); RP.City.on('near', function (t) { X.list.forEach(function (r) { if (r.st === 'in') cutBox(r); }); }); },
+    init: function () { X.list.forEach(function (r) { var o = r.def.landmark && RP.Landmarks && RP.Landmarks.by[r.def.landmark]; if (o) o.opens = true; });   // (such a building keeps its numbers in the page: fold)
+      known().catch(function (e) { console.warn(e.message); }); lightInit(); RP.City.on('drop', function (t) { X.list.forEach(function (r) { if (r.walls.some(function (w) { return w.t === t; })) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; else mendBox1(w); }); r.walls = []; go(r); } }); }); RP.City.on('far', function (t) { X.list.forEach(function (r) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; }); }); }); RP.City.on('near', function (t) { X.list.forEach(function (r) { if (r.st === 'in') cutBox(r); }); }); },
     // (a new start takes every prompt away, but the rooms round you stay: theirs come back)
     clear: function () { X.here = null; X.list.forEach(function (r) { r.uses = []; if (r.st === 'in') for (var k in RP.Use.all) if (k.indexOf('room.' + r.id + '.') === 0 || k.indexOf(r.id + '.') === 0) r.uses.push(RP.Use.all[k]); }); },
     start: function () { X.list.forEach(function (r) { if (r.st === 'in') (r.uses || []).forEach(function (u) { if (!RP.Use.all[u.id]) RP.Use.add(u); }); r.uses = []; }); },
@@ -449,7 +451,7 @@
       }
       if (jobs.length) work(RP.G.loading || X.now ? 400 : hurry(f)); daylight(E.uRmD.value);
       for (i = 0; i < X.list.length; i++) {
-        r = X.list[i]; if (r.st !== 'in') continue; r.d = Math.hypot(f.x - r.x, f.z - r.z); if (r.d < bd) { bd = r.d; best = r; }
+        r = X.list[i]; if (r.st !== 'in') continue; r.d = Math.hypot(f.x - r.x, f.z - r.z); if (r.d < bd && Math.abs((f.y || 0) - r.fl) < 40) { bd = r.d; best = r; }   // (not the lobby's, 94 floors up)
         if (r.la !== r.ta || r.lb !== r.tb) { var k = (r.lv || 1e9) * dt; r.la = M.clamp(r.ta, r.la - k, r.la + k); r.lb = M.clamp(r.tb, r.lb - k, r.lb + k); }
         mixLight(r); var sh = r.d < 32; if (r.sh !== sh) { r.sh = sh; r.meshes.forEach(function (m) { m.castShadow = sh && (m.kind === 'S' || m.kind === 'V'); }); } if (r.def.frame) r.def.frame(r, dt);
       }

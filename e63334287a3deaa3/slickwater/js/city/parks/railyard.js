@@ -25,19 +25,20 @@
     var lo = Math.floor((A.length - 1) * part / N), hi = Math.floor((A.length - 1) * (part + 1) / N), Q = A.slice(lo, hi + 1), x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9, B;
     Q.forEach(function (o) { x0 = Math.min(x0, o[0] - 7); x1 = Math.max(x1, o[0] + 7); z0 = Math.min(z0, o[1] - 7); z1 = Math.max(z1, o[1] + 7); }); B = [Math.floor(x0), Math.floor(z0), Math.ceil(x1), Math.ceil(z1)];
     function piece(k, pk, o, e, i) {
-      var y = high(o[4]), f = high(e[4]), l = Math.hypot(e[0] - o[0], e[1] - o[1]), yaw = Math.atan2(e[0] - o[0], e[1] - o[1]), low = y < 3.2, at = function (q, c, h) { var p = pt(q, c); return [p[0], h, p[1]]; };
+      var y = high(o[4]), f = high(e[4]), l = Math.hypot(e[0] - o[0], e[1] - o[1]), yaw = Math.atan2(e[0] - o[0], e[1] - o[1]), low = y < 3.2, door = o[0] < -939 && o[0] > -953 && o[1] > 1180, at = function (q, c, h) { var p = pt(q, c); return [p[0], h, p[1]]; };
       var strip = function (c0, c1, h, s) { K.face(k, [at(o, c0, y + h), at(o, c1, y + h), at(e, c1, f + h), at(e, c0, f + h)], s, [0, 1, 0]); };
-      strip(-HW, PATH - 1.5, 0.02, 'pkGrit'); strip(PATH - 1.5, PATH + 1.5, 0.05, 'pkPath'); strip(PATH + 1.5, HW, 0.02, 'pkGrit');
+      strip(-HW, PATH - 1.5, door ? 0.05 : 0.02, door ? 'pkPath' : 'pkGrit');   // (door: here the Spur's passage opens, spur.js: no railing, no rails, no plants)
+      strip(PATH - 1.5, PATH + 1.5, 0.05, 'pkPath'); strip(PATH + 1.5, HW, 0.02, 'pkGrit');
       if (!low) K.face(k, [at(o, -HW, y - 1.5), at(o, HW, y - 1.5), at(e, HW, f - 1.5), at(e, -HW, f - 1.5)], 'pkIron', [0, -1, 0]);
       [-1, 1].forEach(function (s) {   // girders with their ribs, legs, railings
-        var nn = [o[3] * s, 0, -o[2] * s], g0 = low ? 0 : y - 1.5, g1 = low ? 0 : f - 1.5; K.face(k, [at(o, s * HW, g0), at(e, s * HW, g1), at(e, s * HW, f + 0.16), at(o, s * HW, y + 0.16)], low ? 'pkConc' : 'pkIron', nn, true);
+        var nn = [o[3] * s, 0, -o[2] * s], g0 = low ? 0 : y - 1.5, g1 = low ? 0 : f - 1.5; var lip = door && s < 0 ? 0.02 : 0.16; K.face(k, [at(o, s * HW, g0), at(e, s * HW, g1), at(e, s * HW, f + lip), at(o, s * HW, y + lip)], low ? 'pkConc' : 'pkIron', nn, true);
         if (!low) { var r = at(o, s * (HW + 0.06), 0); k.box(r[0], r[2], 0.16, 0.12, y - 1.5, y + 0.14, 'pkIron', { yaw: yaw, plain: true }); if (i % 4 === 0 && !road(o)) { r = at(o, s * 3.6, 0); k.box(r[0], r[2], 0.42, 0.42, 0, y - 1.5, 'pkIron', { yaw: yaw, plain: true, top: null }); k.solid(r[0], r[2], 0.22, 0.22, 0, y - 1.5, yaw); } }
-        var c = s * (HW - 0.12); k.tube([at(o, c, y), at(o, c, y + 1.14)], 0.03, 4, 'pkIron'); k.tube([at(o, c, y + 1.14), at(e, c, f + 1.14)], 0.04, 5, 'pkSteel'); [0.3, 0.58, 0.86].forEach(function (u) { k.tube([at(o, c, y + u), at(e, c, f + u)], 0.012, 3, 'pkIron'); });
+        if (door && s < 0) return; var c = s * (HW - 0.12); k.tube([at(o, c, y), at(o, c, y + 1.14)], 0.03, 4, 'pkIron'); k.tube([at(o, c, y + 1.14), at(e, c, f + 1.14)], 0.04, 5, 'pkSteel'); [0.3, 0.58, 0.86].forEach(function (u) { k.tube([at(o, c, y + u), at(e, c, f + u)], 0.012, 3, 'pkIron'); });
         var q = pt(o, c), w = pt(e, c); k.solid((q[0] + w[0]) / 2, (q[1] + w[1]) / 2, 0.06, l / 2 + 0.05, low ? 0 : Math.min(y, f), Math.max(y, f) + 1.1, yaw);
         // the old rails, on their sleepers
-        c = RAIL + s * 0.75; K.face(k, [at(o, c - 0.035, y + 0.17), at(o, c + 0.035, y + 0.17), at(e, c + 0.035, f + 0.17), at(e, c - 0.035, f + 0.17)], 'pkRust', [0, 1, 0]); K.face(k, [at(o, c + 0.035, y), at(e, c + 0.035, f), at(e, c + 0.035, f + 0.17), at(o, c + 0.035, y + 0.17)], 'pkRust', [o[3], 0, -o[2]], true);
+        if (door) return; c = RAIL + s * 0.75; K.face(k, [at(o, c - 0.035, y + 0.17), at(o, c + 0.035, y + 0.17), at(e, c + 0.035, f + 0.17), at(e, c - 0.035, f + 0.17)], 'pkRust', [0, 1, 0]); K.face(k, [at(o, c + 0.035, y), at(e, c + 0.035, f), at(e, c + 0.035, f + 0.17), at(o, c + 0.035, y + 0.17)], 'pkRust', [o[3], 0, -o[2]], true);
       });
-      for (var j = 0; j < 5; j++) { var t = (j + 0.5) / 5, m = pt([o[0] + (e[0] - o[0]) * t, o[1] + (e[1] - o[1]) * t, o[2], o[3]], RAIL); k.box(m[0], m[1], 2.35, 0.21, y + (f - y) * t, y + (f - y) * t + 0.07, 'pkSleeper', { yaw: yaw, plain: true }); }
+      for (var j = 0; j < 5 && !door; j++) { var t = (j + 0.5) / 5, m = pt([o[0] + (e[0] - o[0]) * t, o[1] + (e[1] - o[1]) * t, o[2], o[3]], RAIL); k.box(m[0], m[1], 2.35, 0.21, y + (f - y) * t, y + (f - y) * t + 0.07, 'pkSleeper', { yaw: yaw, plain: true }); }
       k.solids.push({ x: (o[0] + e[0]) / 2, z: (o[1] + e[1]) / 2, hx: HW, hz: l / 2 + 0.25, y0: low ? 0 : Math.min(y, f) - 1.5, y1: Math.max(y, f) + 0.04, ramp: [y + 0.04, f + 0.04], yaw: yaw, mat: 'stone' });
       if (i % 12 === 5) {   // a bench of old timber
         var p = pt(o, PATH + 1.25); k.box(p[0], p[1], 0.5, 2.6, y + 0.34, y + 0.47, 'pkSleeper', { yaw: yaw, plain: true, under: true }); [-1, 1].forEach(function (s) { k.box(p[0] + Math.sin(yaw) * s, p[1] + Math.cos(yaw) * s, 0.42, 0.2, f - 0.2, y + 0.34, 'pkSleeper', { yaw: yaw, plain: true }); }); k.solid(p[0], p[1], 0.26, 1.3, y, y + 0.47, yaw); pk.kitSeats.push([p[0], y, p[1], yaw - Math.PI / 2]);
@@ -46,10 +47,10 @@
     K.add('highwest' + part, { box: B, near: 220, J: { b: B, g: [], l: [], t: [], e: [], p: {}, s: [], n: [], r: [] }, gate: 1,
       things: function (S, p, Lm) {
         Q.forEach(function (o, i) {
-          var y = high(o[4]) + 0.03, e = Q[i + 1]; if (!e) return;
-          for (var j = 0; j < 17; j++) { var r = h(o[4] + j * 3.3, j * 7.1), c = j < 6 ? RAIL + (r - 0.5) * 1.2 : j < 11 ? -HW + 0.25 + r * 1.25 : j < 13 ? PATH - 1.75 - r * 0.35 : PATH + 1.7 + r * 1.2, d = h(j, o[4]), x = o[0] + (e[0] - o[0]) * d + o[3] * c, z = o[1] + (e[1] - o[1]) * d - o[2] * c, u = h(Math.floor(o[4] / 9) + (j < 6 ? 3 : 8), 5) * 0.6 + r * 0.4, n = 0; if (h(x, z) < 0.2) continue; while (n < WILD.length - 1 && u > WILD[n][1]) { u -= WILD[n][1]; n++; } var s = WILD[n][2] * (0.6 + 0.5 * h(z, x)) * (j < 6 ? 0.75 : 1); S.add(WILD[n][0], x, high(o[4] + (e[4] - o[4]) * d) + 0.02, z, r * 40, s, s, P.tint(0.95 + 0.3 * h(x, 2), 0.95, 0.8)); }
+          var y = high(o[4]) + 0.03, e = Q[i + 1], door = o[0] < -939 && o[0] > -953 && o[1] > 1180; if (!e) return;
+          for (var j = 0; j < 17; j++) { var r = h(o[4] + j * 3.3, j * 7.1), c = j < 6 ? RAIL + (r - 0.5) * 1.2 : j < 11 ? -HW + 0.25 + r * 1.25 : j < 13 ? PATH - 1.75 - r * 0.35 : PATH + 1.7 + r * 1.2, d = h(j, o[4]), x = o[0] + (e[0] - o[0]) * d + o[3] * c, z = o[1] + (e[1] - o[1]) * d - o[2] * c, u = h(Math.floor(o[4] / 9) + (j < 6 ? 3 : 8), 5) * 0.6 + r * 0.4, n = 0; if (h(x, z) < 0.2 || door && c < PATH) continue; while (n < WILD.length - 1 && u > WILD[n][1]) { u -= WILD[n][1]; n++; } var s = WILD[n][2] * (0.6 + 0.5 * h(z, x)) * (j < 6 ? 0.75 : 1); S.add(WILD[n][0], x, high(o[4] + (e[4] - o[4]) * d) + 0.02, z, r * 40, s, s, P.tint(0.95 + 0.3 * h(x, 2), 0.95, 0.8)); }
           if (i % 7 === 3) { var q = pt(o, PATH - 1.4); Lm.push(q[0], y + 0.9, q[1], 1); }
-          if (h(o[4], 3) < 0.1 && y > 5) { q = pt(o, -HW + 0.9); RP.Flora.addTree(S, 'cherry', q[0], y, q[1], r * 6, 2.8 + h(o[4], 4) * 1.4, 1); }
+          if (h(o[4], 3) < 0.1 && y > 5 && !door) { q = pt(o, -HW + 0.9); RP.Flora.addTree(S, 'cherry', q[0], y, q[1], r * 6, 2.8 + h(o[4], 4) * 1.4, 1); }
         });
       },
       build: Q.map(function (o, a) { return a % 5 ? null : a; }).filter(function (a) { return a !== null && a < Q.length - 1; }).map(function (a) { return function (k, pk) { for (var i = a; i < a + 5 && i + 1 < Q.length; i++) piece(k, pk, Q[i], Q[i + 1], lo + i); }; })

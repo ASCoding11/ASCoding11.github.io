@@ -56,6 +56,8 @@
         }
       }
     });
+    SHUT.forEach(function (q) { R.E.forEach(function (e) { var a = R.N[e.a], b = R.N[e.b]; if (Math.hypot(a.x - q[0], a.z - q[1]) < 3 && Math.hypot(b.x - q[2], b.z - q[3]) < 3) e.ok = false; }); });
+    ONE.forEach(function (g) { for (var i = 1; i < g.length; i++) { var q = g[i], b = null, m = 5; R.N.forEach(function (n) { var d = Math.hypot(n.x - q[0], n.z - q[1]); if (n.sig && d < m) { m = d; b = n; } }); if (b) b.off = (g[0] + q[2]) % ROUND; } });
     edge();
   }
 
@@ -170,15 +172,29 @@
   // A round of 90 s: the main street has 45 s green, 3 amber, 2 all red; the cross street 35, 3, 2. Along a one-way avenue each
   // corner turns green as somebody at 25 miles an hour gets there. ca, cb: 1 on the main street, 2 on the cross street, 3 a stop sign.
   var ROUND = 90;
+  // no traffic there, from corner to corner: a slanting bit of the ramps at 96th Street that cuts across the lanes next to it
+  var SHUT = [[1735.2, -4128.7, 1741.6, -4134]];
+  // corners a car's length apart that are one junction keep one time: [seconds, [x, z, seconds later] ...]. E 96th Street at the FDR Drive: four
+  // sides of a square, one way round; the drive from both sides while 96th Street waits, and the other way about
+  var ONE = [[0, [1722.5, -4141.3, 43], [1723.3, -4128.6, 0], [1735.2, -4128.7, 43], [1734.1, -4141.4, 0]]];
   function tau(n, t) { t = (t - n.off) % ROUND; return t < 0 ? t + ROUND : t; }
   function ctl(n, e) { return e.b === n.i ? e.cb : e.ca; }
   R.ends = function (e, dir) { var c = dir > 0 ? e.cb : e.ca; return c === 1 || c === 2 ? 'lights' : c === 3 ? 'stop' : ''; };
+  // Lights on a circle. Nobody waits between them (its pieces are 20 m long): they keep one time, and who goes round has 62 s green, 3 amber; who
+  // wants in 18, 3. Where as many come from outside as are on it (8th Avenue into Columbus Circle) it is an ordinary corner, but in step
+  function ring(n) {
+    if (n.ring != null) return n.ring; n.ring = 0; var on = 0, out = 0; if (!n.sig) return 0; n.e.forEach(function (i) { var e = R.E[i], c = (e.b === n.i ? e.f : e.r).length; if (e.name === 'Columbus Cir') on += c; else out += c; });
+    if (on) { n.ring = out > 2 ? 1 : 2; n.off = n.ring > 1 ? RING + 4 : RING; } return n.ring;
+  }
+  var RING = 0;
+  R.lamp = function (n, e, c) { var g = ring(n); return (g > 1 ? (e.name === 'Columbus Cir' ? 3 : 4) : c) * 100 + n.off % 90; };   // (for the lamps in js/city/pool.js, which know the rounds below by heart)
   R.signal = function (n, e, t) {
-    if (typeof n === 'number') n = R.N[n]; var c = ctl(n, e); if (!n.sig || (c !== 1 && c !== 2)) return null; var k = tau(n, t);
+    if (typeof n === 'number') n = R.N[n]; var c = ctl(n, e); if (!n.sig || (c !== 1 && c !== 2)) return null; var g = ring(n), k = tau(n, t);
+    if (g > 1) return e.name === 'Columbus Cir' ? (k < 62 ? 'go' : k < 65 ? 'amber' : 'stop') : k >= 67 && k < 85 ? 'go' : k >= 85 && k < 88 ? 'amber' : 'stop';
     return c === 1 ? (k < 45 ? 'go' : k < 48 ? 'amber' : 'stop') : k >= 50 && k < 85 ? 'go' : k >= 85 && k < 88 ? 'amber' : 'stop';
   };
   R.walk = function (n, e, t) {
-    if (typeof n === 'number') n = R.N[n]; var c = ctl(n, e); if (!n.sig || (c !== 1 && c !== 2)) return 'walk'; var k = tau(n, t);
+    if (typeof n === 'number') n = R.N[n]; var c = ctl(n, e); if (!n.sig || (c !== 1 && c !== 2)) return 'walk'; var g = ring(n), k = tau(n, t); if (g > 1) return e.name !== 'Columbus Cir' ? (k < 44 ? 'walk' : k < 62 ? 'flash' : 'wait') : k >= 67 && k < 74 ? 'walk' : k >= 74 && k < 85 ? 'flash' : 'wait';
     return c === 2 ? (k < 27 ? 'walk' : k < 45 ? 'flash' : 'wait') : k >= 50 && k < 62 ? 'walk' : k >= 62 && k < 85 ? 'flash' : 'wait';   // (people cross e while the other street has green)
   };
 

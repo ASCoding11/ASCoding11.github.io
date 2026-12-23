@@ -18,7 +18,7 @@
   S('tsShop', { kind: 1, bay: 4.2, fh: 6, w: 3.95, h: 4.9, sill: 0.12, n: 2, mw: 0.08, dep: 0.25, px: 1, py: 1, fr: 0.06, tex: 'stucco', wall: '#2b2c2f', mu: '#a3a7a9', rough: 0.4, bl: 0, lit: 6, e: 0.2, grit: 0.3 });
   S('tsLobby', { bay: 3, fh: 9, w: 2.86, h: 8.2, sill: 0.1, n: 1, wall: '#80868a', lit: 5 }, 'tsShop');
   S('tsSteel', { kind: 0, tex: 'stucco', wall: '#8d9396', metal: 0.7, rough: 0.4, grit: 0.3 });
-  S('tsRoof', { kind: 0, tex: 'tar', wall: '#5c5a57' });
+  S('tsRoof', { top: 1, kind: 0, tex: 'tar', wall: '#5c5a57' });
   S('tsBrick', { kind: 1, bay: 2.6, fh: 3.7, w: 1.25, h: 1.95, sill: 0.85, n: 1, dep: 0.25, px: 1, py: 2, fr: 0.06, tex: 'brickbuff', wall: '#b79f7e', mu: '#3c3a34', bl: 0.45, e: 1.0 });
   S('tsConc', { kind: 1, bay: 4.2, fh: 3.05, w: 4.1, h: 1.5, sill: 1.05, n: 3, mw: 0.08, dep: 0.5, px: 1, py: 1, fr: 0.05, tex: 'concrete', wall: '#a7a299', sp: '#a7a299', mu: '#4d4f50', bl: 0.5, e: 0.5, lit: 1 });
   S('tsConcP', { kind: 0, tex: 'concrete', wall: '#a7a299', jw: 3, jh: 3.05, rough: 0.85 });
@@ -966,7 +966,7 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
   // ------------------------------------------------------------------ the old houses of Eighth Avenue: tin cornices on brackets, fire escapes, boards on the roofs. They hang on the fronts that the city builds
   S('eaIron', { kind: 0, tex: 'stucco', wall: '#23262a', rough: 0.7 }); S('eaGreen', { kind: 0, tex: 'stucco', wall: '#75857a', rough: 0.7, grit: 0.5 }); S('eaCream', { kind: 0, tex: 'stucco', wall: '#d2c8b0', rough: 0.8, grit: 0.5 }); S('eaBrown', { kind: 0, tex: 'stucco', wall: '#5a3a2c', rough: 0.7, grit: 0.5 });
   // cor: [x, z0, z1, side (1 west), top, style, band heights] · esc: [x, z, side, the sills it stops at, its width] · roof: [x, z0, z1, side, roof, adverts]
-  var OLD8 = { x: -276, z: 105, cor: [[-291.6, 124.8, 143.4, 1, 18, 'eaGreen', [5.95, 11.9]], [-292.05, 160.6, 183.6, 1, 23.4, 'eaBrown', []], [-292, 33.4, 63.5, 1, 16.8, 'eaCream', [5.6]], [-292, 2.6, 33.4, 1, 11.8, 'eaGreen', []]],
+  var OLD8 = { x: -276, z: 105, cor: [[-291.6, 124.8, 143.4, 1, 18, 'eaGreen', [5.95, 11.9]], [-292, 2.6, 33.4, 1, 11.8, 'eaGreen', []]],
     esc: [[-291.6, 121.85, 1, [5.2, 10.35], 3.9], [-291.6, 140.6, 1, [6.35, 12.75], 3.6], [-261.2, 85.8, -1, [6.3, 9.73, 13.3, 16.8], 3.8], [-261.2, 93.4, -1, [8.65, 12.05, 15.5], 3.4]], roof: [[-294.5, 125.6, 137.6, 1, 18, 'food'], [-295, 34.4, 47.4, 1, 16.8, 'shop']] };
   L.add('eighthOld', { x: OLD8.x, z: OLD8.z, near: 150, high: 30, cut: [],
     shell: function (k) {
