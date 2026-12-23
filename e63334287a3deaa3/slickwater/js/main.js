@@ -244,7 +244,7 @@
     var held = {};
     window.__RP__ = {
       start: function (how) { return Game.play(how || 'new'); }, go: function (x, z, yaw, o) { return Game.go({ x: x, z: z, yaw: yaw || 0 }, o); }, tick: function () { tick(1 / 60); },
-      step: function (n, dt) { dt = dt || 1 / 60; for (var i = 0; i < (n || 1); i++) { RP._fake = RP._fake || {}; for (var k in held) RP._fake[k] = held[k]; tick(dt); } return this.state(); },
+      step: function (n, dt) { dt = dt || 1 / 60; for (var i = 0; i < (n || 1); i++) { RP._fake = RP._fake || {}; for (var k in held) RP._fake[k] = held[k]; tick(dt); } if (R.stats.wide && !RP._noDraw && !G.loading) R.draw(0); return this.state(); },   // (counted: an ordinary frame)
       sim: function (n) { RP._noDraw = true; try { this.step(n); } finally { RP._noDraw = false; } this.step(1); return this.state(); },
       press: function (a, on) { held[a] = on; RP._fake = RP._fake || {}; RP._fake[a] = on; }, move: function (x, y) { RP._fakeMove = { x: x, y: y }; }, look: function (dx, dy) { RP.In.mouseDX += dx; RP.In.mouseDY += dy; },
       state: function () {
