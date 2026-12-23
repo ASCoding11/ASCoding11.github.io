@@ -462,6 +462,12 @@
     return o;
   };
 
+  // a great many plain faces, put straight into the finished form (T.cells[id].raw): for a mountain of stone blocks, where joining up would take too long
+  const Raw = EX.Raw = function (n) { this.n = 0; this.cap = n || 4096; this.pos = new Float32Array(this.cap * 3); this.nrm = new Int8Array(this.cap * 4); this.uv = new Float32Array(this.cap * 2); this.layer = new Uint8Array(this.cap); this.col = new Uint8Array(this.cap * 4); };
+  Raw.prototype.grow = function () { this.cap *= 2; for (const k of ['pos', 'nrm', 'uv', 'layer', 'col']) { const a = this[k], b = new a.constructor(a.length * 2); b.set(a); this[k] = b; } };
+  Raw.prototype.v = function (x, y, z, nx, ny, nz, u, v, L, r, g, b) { if (this.n >= this.cap) this.grow(); const n = this.n; this.pos[n * 3] = x; this.pos[n * 3 + 1] = y; this.pos[n * 3 + 2] = z; this.nrm[n * 4] = nx * 127; this.nrm[n * 4 + 1] = ny * 127; this.nrm[n * 4 + 2] = nz * 127; this.uv[n * 2] = u; this.uv[n * 2 + 1] = v; this.layer[n] = L; this.col[n * 4] = r; this.col[n * 4 + 1] = g; this.col[n * 4 + 2] = b; this.col[n * 4 + 3] = 255; this.n++; };
+  Raw.prototype.done = function () { const n = this.n, q = n / 4, idx = new Uint32Array(q * 6); if (!n) return null; for (let i = 0; i < q; i++) { const o = i * 4; idx.set([o, o + 1, o + 2, o, o + 2, o + 3], i * 6); } return { pos: this.pos.slice(0, n * 3), nrm: this.nrm.slice(0, n * 4), uv: this.uv.slice(0, n * 2), layer: this.layer.slice(0, n), col: this.col.slice(0, n * 4), idx }; };
+
   function ringArea(r) { let a = 0; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; a += r[i][0] * q[1] - q[0] * r[i][1]; } return a / 2; }
   function inside(x, y, rings) { let c = false; rings.forEach(r => { for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; }); return c; }
   function edgeDist(x, y, rings) { let d = 1e9; rings.forEach(r => r.forEach((p, i) => { const q = r[(i + 1) % r.length], dx = q[0] - p[0], dy = q[1] - p[1], t = Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy || 1))); d = Math.min(d, Math.hypot(p[0] + dx * t - x, p[1] + dy * t - y)); })); return d; }
@@ -479,11 +485,11 @@
   /* ---------- beyond the edge ---------- */
   // the buildings of the city past the survey (far.json), as plain blocks: [foot, height, style, outline as steps], in half metres
   TP.beyond = function (list, bridges) {
-    const T = this, ST = ['federal', 'limemodern', 'glass', 'brickmodern', 'concrete', 'haussmann', 'annexe', 'plain30s'], big = list.reduce((m, q) => Math.max(m, Math.abs(q[3] / 2), Math.abs(q[4] / 2)), 0) > 6000, C2 = big ? 2400 : 700, cells = {};   // a whole city goes into fewer, bigger pieces
+    const T = this, ST = ['federal', 'limemodern', 'glass', 'brickmodern', 'concrete', 'haussmann', 'annexe', 'plain30s', 'cairobrick', 'cairoplaster', , , , 'cairopaint'], big = list.reduce((m, q) => Math.max(m, Math.abs(q[3] / 2), Math.abs(q[4] / 2)), 0) > 6000, C2 = big ? 2400 : 700, cells = {};   // a whole city goes into fewer, bigger pieces
     const most = T.detail < 1 ? 4500 : T.detail < 2 ? 12000 : 1e9; if (list.length > most) list = list.slice(0, most);   // the ones that matter most come first
     list.forEach((q, no) => {
       const base = q[0] / 2, h = q[1] / 2, ring = [], yards = []; let x = 0, y = 0, to = ring; for (let i = 3; i < q.length; i += 2) { if (q[i] === null) { yards.push(to = []); i++; } x += q[i] / 2; y += q[i + 1] / 2; to.push([x, y]); } const r = ringArea(ring) < 0 ? ring.reverse() : ring;   // after a null: a courtyard
-      if (q[2] >= 10) {   // the spire (10 + 1) or dome (10 + 2) on a tower: its outline, drawn in to a point
+      if (q[2] === 11 || q[2] === 12) {   // the spire (10 + 1) or dome (10 + 2) on a tower: its outline, drawn in to a point
         const c = cells['far' + Math.floor(x / C2) + '_' + Math.floor(y / C2)] || (cells['far' + Math.floor(x / C2) + '_' + Math.floor(y / C2)] = T.cells['far' + Math.floor(x / C2) + '_' + Math.floor(y / C2)] = { w: new Walls(), b: new K.Builder(0), far: true }), b = c.b, m = q[2] === 12 ? 5 : 1; let cx = 0, cy = 0; r.forEach(p => { cx += p[0] / r.length; cy += p[1] / r.length; }); b.set(q[2] === 12 ? 'lead' : no % 3 ? 'slate' : 'patina'); b.tint(q[2] === 12 ? 1 : 0.9);
         for (let k = 0; k < m; k++) { const f = t => m > 1 ? Math.cos(t / m * Math.PI / 2) : 1 - t, z = t => base + h * (m > 1 ? Math.sin(t / m * Math.PI / 2) : t), a = f(k), e = f(k + 1), ya = z(k), ye = z(k + 1), P = (p, s, y) => [cx + (p[0] - cx) * s, y, -(cy + (p[1] - cy) * s)]; r.forEach((p, i) => { const s = r[(i + 1) % r.length]; if (e < 0.02) b.tri(...P(p, a, ya), ...P(s, a, ya), cx, ye, -cy); else b.quad(...P(p, a, ya), ...P(s, a, ya), ...P(s, e, ye), ...P(p, e, ye)); }); }
         return;
@@ -523,7 +529,7 @@
     T.doorways(); T.flights();
     const cells = [], transfer = [];
     Object.keys(T.cells).forEach(id => {
-      const c = T.cells[id], w = c.w.i.length ? c.w.done() : null, s = c.lace ? c.lace.done() : EX.joinSolid(c.b); cells.push({ id, far: c.far, walls: w, solid: s });
+      const c = T.cells[id], w = c.w.i.length ? c.w.done() : null, s = c.lace ? c.lace.done() : c.raw ? c.raw.done() : EX.joinSolid(c.b); cells.push({ id, far: c.far, walls: w, solid: s });
       [w, s].forEach(o => { if (o) for (const k in o) transfer.push(o[k].buffer); });
     });
     const solid = new Float32Array(T.solidWalls.length * 4); T.solidWalls.forEach((e, i) => solid.set(e.slice(0, 4), i * 4)); transfer.push(solid.buffer);

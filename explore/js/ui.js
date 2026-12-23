@@ -173,7 +173,9 @@
       { base.width = (w[1] - w[0]) * BS; base.height = (w[3] - w[2]) * BS; const c = base.getContext('2d', { alpha: false }); c.fillStyle = '#1E2420'; c.fillRect(0, 0, base.width, base.height); c.setTransform(BS, 0, 0, -BS, -w[0] * BS, w[3] * BS); c.lineJoin = c.lineCap = 'round'; const pl = W.place, poly = (r, f) => { c.fillStyle = f; c.beginPath(); r.forEach(x => { x.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); }); c.fill('evenodd'); }, col = { grass: '#26302A', turf: '#2C3A30', wood: '#1D2A22', water: '#1E3440', asphalt: '#2B2D30', paved: '#3A3A38', track: '#4A332B' };
         pl.areas.forEach(a => { if (col[a[0]]) poly(a[1], col[a[0]]); }); c.fillStyle = 'rgba(70,104,74,.42)'; for (let i = 0; i < pl.trees.length; i += 4) { c.beginPath(); c.arc(pl.trees[i], pl.trees[i + 1], pl.trees[i + 3] * 0.9, 0, 7); c.fill(); }
         pl.ways.forEach(q => { c.strokeStyle = q[0] === 'r' ? '#3B3E42' : '#77705F'; c.lineWidth = q[0] === 'r' ? q[2] : Math.max(1.2, q[2] * 0.7); c.beginPath(); q[4].forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); });
-        pl.buildings.forEach(b => { poly(b.p, b.n ? '#C9BFA9' : '#69655C'); }); }
+        pl.buildings.forEach(b => { poly(b.p, b.n ? '#C9BFA9' : '#69655C'); }); (pl.tombs || []).forEach(q => poly([q.p], '#8A8069'));
+        // pyramids (hulls): four faces, lit from the north-west as maps are
+        (P.hulls || []).forEach(q => { const [x, y, a, b] = [q.x, q.y, q.a, q.b], v = [[x - a, y + b], [x + a, y + b], [x + a, y - b], [x - a, y - b]]; ['#D8CBAA', '#A89B7C', '#8C8064', '#C4B794'].forEach((f, i) => poly([[v[i], v[(i + 1) % 4], [x, y]]], f)); }); }
       const sx = x => (x - cx) * k + cw / 2, sy = y => ch / 2 - (y - cy) * k;
       M.fit = () => { if (!M.on) return; dpr = Math.min(2, G.devicePixelRatio || 1); cw = sheet.clientWidth; ch = sheet.clientHeight; cv.width = cw * dpr; cv.height = ch * dpr; kMin = Math.min(cw / (w[1] - w[0]), ch / (w[3] - w[2])) * 0.95; k = Math.max(k, kMin); M.draw(); };
       M.draw = () => {

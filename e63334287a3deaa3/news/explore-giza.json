@@ -1,0 +1,28 @@
+{
+  "kind": "feature",
+  "title": "Explore: walk into the Great Pyramid",
+  "tags": [
+    "Explore"
+  ],
+  "link": {
+    "text": "Go to the pyramids",
+    "href": "/explore/giza/"
+  },
+  "items": [
+    "Walk the plateau of Giza, with nine pyramids laid block by block and more than 600 tombs in their rows.",
+    "Go inside the Great Pyramid: squeeze up the low passage, climb the Grand Gallery and stand in the King’s Chamber.",
+    "Stand between the paws of the Sphinx and read what a prince’s dream had carved there.",
+    "Come back after dark, when floodlights come on over the stones and Cairo lights up on the horizon.",
+    "Trees in every place look better too: leaves no longer tear as you walk past."
+  ],
+  "es": {
+    "Explore: walk into the Great Pyramid": "Explore: entra en la Gran Pirámide",
+    "Explore": "Explore",
+    "Go to the pyramids": "Ir a las pirámides",
+    "Walk the plateau of Giza, with nine pyramids laid block by block and more than 600 tombs in their rows.": "Recorre la meseta de Guiza, con nueve pirámides puestas bloque a bloque y más de 600 tumbas en sus filas.",
+    "Go inside the Great Pyramid: squeeze up the low passage, climb the Grand Gallery and stand in the King’s Chamber.": "Entra en la Gran Pirámide: sube agachado por el pasadizo, trepa por la Gran Galería y ponte en la Cámara del Rey.",
+    "Stand between the paws of the Sphinx and read what a prince’s dream had carved there.": "Ponte entre las patas de la Esfinge y descubre qué hizo grabar allí el sueño de un príncipe.",
+    "Come back after dark, when floodlights come on over the stones and Cairo lights up on the horizon.": "Vuelve de noche, cuando los focos iluminan las piedras y El Cairo se enciende en el horizonte.",
+    "Trees in every place look better too: leaves no longer tear as you walk past.": "Los árboles de todos los lugares también se ven mejor: las hojas ya no se rompen al pasar a su lado."
+  }
+}
