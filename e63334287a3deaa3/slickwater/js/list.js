@@ -15,7 +15,7 @@
 
     city: 'world city/city city/roads city/collide city/water city/far',
 
-    streets: 'city/pool city/shapes city/trees city/furniture city/props city/fronts city/streets city/shops city/parks',
+    streets: 'city/pool city/shapes city/trees city/furniture city/subway city/props city/fronts city/park city/streets city/shops city/parks',
 
     landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown city/bridges city/landmarks/midwest city/landmarks/midwest2 city/screens-map city/landmarks/timessquare city/screens city/landmarks/mideast-data es/timessquare city/landmarks/mideast city/landmarks/mideast-42 city/landmarks/mideast-5th city/landmarks/chelsea city/landmarks/chelsea-union city/landmarks/chelsea-herald city/landmarks/chelsea-mile city/landmarks/chelsea-west city/landmarks/villages city/landmarks/fidi city/landmarks/civic city/beyond es/landmarks',
 
