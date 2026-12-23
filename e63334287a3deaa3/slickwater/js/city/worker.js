@@ -55,6 +55,21 @@ function skipped(t, D) {
   for (b = 0; b < t.n_bI; b++) if (gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q)) (S = S || {})[b] = 1;
   return S;
 }
+// the roofs of what a hand-made one stands in for, so that it gets the same: eight numbers each: x, z of its middle, height, m2, what it is covered with, its colour (landmarks.js)
+function tops(t, D, ox, oz) {
+  var A = [], b, k, i, j, r = 0, rv = 0, ri = 0; if (!D.skip) return new Float32Array(0);
+  for (b = 0; b < t.n_bI; b++) for (k = 0; k < t.bC[b * 2 + 1]; k++, r++) {
+    var n = t.rC[r * 2], m = t.rC[r * 2 + 1], a = 0, x = 0, z = 0;
+    if (D.skip[b]) {
+      for (i = 0; i < m; i += 3) { var p = (rv + t.rI[ri + i]) * 2, q = (rv + t.rI[ri + i + 1]) * 2, s = (rv + t.rI[ri + i + 2]) * 2, w = Math.abs((t.rX[q] - t.rX[p]) * (t.rX[s + 1] - t.rX[p + 1]) - (t.rX[q + 1] - t.rX[p + 1]) * (t.rX[s] - t.rX[p])) / 2; a += w; x += w * (t.rX[p] + t.rX[q] + t.rX[s]) / 3; z += w * (t.rX[p + 1] + t.rX[q + 1] + t.rX[s + 1]) / 3; }
+      if (a * Q * Q > 6) A.push(ox + x / a * Q, oz + z / a * Q, t.rY[r] * Q, a * Q * Q, t.rK[r * 4], t.rK[r * 4 + 1], t.rK[r * 4 + 2], t.rK[r * 4 + 3]);
+    }
+    rv += n; ri += m;
+  }
+  return new Float32Array(A);
+}
+// what was put right after the tiles were made (assets/city/seen.bin): S = 5 bytes a building: its number, material, form, flags; nr: where a number stands in t.bI
+function repaint(t, S, nr) { if (S) for (var i = 0; i < S.length; i += 5) { var b = S[i] | S[i + 1] << 8, k; if (nr) b = nr[b]; if (b == null || b >= t.n_bI) continue; k = b * 8; t.bI[k + 1] = S[i + 2]; t.bI[k] = S[i + 3]; t.bI[k + 3] = S[i + 4]; } }
 function walls(t, D) {
   var N = t.n_wX, buf = new ArrayBuffer(N * 32), I = new Int16Array(buf), U = new Uint16Array(buf), B = new Uint8Array(buf), at = 0, ry = 0, b, i, j, k;
   for (b = 0; b < t.n_bI; b++) {
@@ -279,7 +294,9 @@ function far(m) {
       if (o >= all.byteLength) { self.postMessage({ id: m.id, end: 1 }); return; }
       var x = V.getInt8(o), z = V.getInt8(o + 1), n = V.getUint32(o + 4, true), part = all.slice(o + 8, o + 8 + n); o += 8 + n;
       return gunzip(new Response(part)).then(function (buf) {
-        var t = unpack(buf), W = walls(t, m), R = roofs(t, m), rn = new Uint32Array(t.n_bI), b, k, r = 0; for (b = 0; b < t.n_bI; b++) for (k = 0; k < t.bC[b * 2 + 1]; k++, r++) rn[b] += t.rC[r * 2 + 1];
+        var t = unpack(buf), nr = [], q; for (q = 0; q < t.n_bI; q++) (nr[t.bK[q] >> 12] = nr[t.bK[q] >> 12] || {})[t.bK[q] & 4095] = q;
+        for (q = 0; q < 16; q++) if (nr[q] && m.seen) repaint(t, m.seen[(x * 4 + (q & 3)) + '_' + (z * 4 + (q >> 2))], nr[q]);
+        var W = walls(t, m), R = roofs(t, m), rn = new Uint32Array(t.n_bI), b, k, r = 0; for (b = 0; b < t.n_bI; b++) for (k = 0; k < t.bC[b * 2 + 1]; k++, r++) rn[b] += t.rC[r * 2 + 1];
         self.postMessage({ id: m.id, x: x, z: z, walls: W, roofs: R, nb: t.n_bI, bC: t.bC, rn: rn, bH: t.bH, bK: t.bK, bX: t.bX }, [W, R.v, R.i.buffer, rn.buffer]);
         return new Promise(function (ok) { setTimeout(ok, 15); });
       }).then(next);
@@ -291,9 +308,9 @@ self.onmessage = function (ev) {
   var m = ev.data; if (m.far) { far(m); return; }
   if (m.file) { fetch(m.file).then(function (r) { if (!r.ok) throw 0; return gunzip(r); }).then(function (b) { self.postMessage({ id: m.id, buf: b }, [b]); }, function () { self.postMessage({ id: m.id, buf: null }); }); return; }
   fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + m.url); return gunzip(r); }).then(function (buf) {
-    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K;
+    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K; repaint(t, m.seen);
     m.skip = skipped(t, m); W = walls(t, m); R = roofs(t, m); H = heights(t, m); K = solid(kinds(t), H.h, H.cut); G = ground(t, K);
-    var bld = new Uint8Array(t.bI), msg = { id: m.id, walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
+    var bld = new Uint8Array(t.bI), msg = { id: m.id, tops: tops(t, m, ox, oz), walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
     var tr = [W, R.v, R.i.buffer, G.v, G.i.buffer, M.v, M.i.buffer, H.h.buffer, H.f.buffer, H.own.buffer, K.buffer, bld.buffer, t.bC.buffer, t.bH.buffer]; for (var k in P) tr.push(P[k].buffer);
     self.postMessage(msg, tr);
   }).catch(function (e) { self.postMessage({ id: m.id, error: String(e && e.message || e) }); });

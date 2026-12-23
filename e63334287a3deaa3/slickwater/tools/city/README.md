@@ -24,6 +24,7 @@ Run these inside an **empty working folder** (they read and write the current fo
 | `graph.py` | `out/roads.json`: the drivable streets with names, lanes, lights and bridge decks (read by `js/city/roads.js`): copy it into `assets/city/` |
 | `far.py` | `out/far.bin`, the skyline: every building again with a fifth of the walls, for everything further off than the tiles (read by `js/city/far.js`): copy it into `assets/city/` |
 | `fixes.py` (here) | puts right in the finished tiles and in `far.bin` what the tables get wrong, from the lists in `fixes/`: `towers.json` has the 78 buildings south of 59th Street the 3D survey lacks (built since about 2015), measured on aerial photos; a line without `tiers` only gives a building another front |
+| `seenbin.py` (here) | what the photographs from the air say, laid over the finished tiles as they load: `assets/city/seen.bin` (the material and form of single buildings, the far colour of buildings a hand-made one stands in for, and the roofs of the landmarks that stand for good). Run it again after a merge that brings hand-made houses: how at the top of the file. Raise `LOOKS` in `js/city/city.js` when `seen.bin` has changed since the last push |
 | `node over.js`, `node doors.js` (here) | `assets/city/over.bin` (buildings that reach into the next tile) and the `door` of each place in `js/places.js` |
 
 `drawt.py` draws the finished tiles as a flat map, which is the quickest way to see a mistake.

@@ -42,7 +42,7 @@
     init: function () { LOW = LOWS[R.qname] || LOWS.medium; C.on('tile', changed); C.on('drop', changed); },
     frame: function (dt) {
       var c = R.camera.position, i, s, n = 0, k; if (!asked) { if (C.count && !C.missing || !C.missing && (alone += dt || 0) > 4) {   // (out on the water there are no tiles to wait for)
-        asked = true; C.work({ far: new URL('assets/city/far.bin?v=' + VERSION, document.baseURI).href }, add); } return; }
+        asked = true; C.work({ far: new URL('assets/city/far.bin?v=' + VERSION, document.baseURI).href, seen: C.seen }, add); } return; }
       high = Math.min(1, Math.max(0, (c.y - 40) / 160)); high = Math.round(high * 4) / 4;
       k = Object.keys(C.cuts).length + ''; if (k !== cutKey) { cutKey = k; X.again(); }
       X.walls = 0;
