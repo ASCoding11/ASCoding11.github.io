@@ -201,8 +201,8 @@ body{--k:1} #touch{position:fixed;inset:0;z-index:12;touch-action:none}
 .tb.on{background:rgba(255,154,60,.5);border-color:var(--lamp)} .tb.lit{border-color:var(--lamp);color:var(--lamp)} .tb.hide{display:none}
 #tFire{--s:80px;--x:58px;--y:58px} #tAim{--x:146px;--y:52px} #tCover{--x:123px;--y:120px} #tJump{--x:56px;--y:146px}
 #tReload{--x:208px;--y:52px} #tMelee{--x:189px;--y:117px} #tThrow{--x:131px;--y:184px} #tStealth{--x:56px;--y:209px}
-#tGo{--s:84px;--x:60px;--y:62px} #tStop{--s:68px;--x:150px;--y:54px} #tHand{--x:56px;--y:152px} #tGo,#tStop,#tHand{display:none}
-body.driving #tGo,body.driving #tStop,body.driving #tHand{display:flex} body.driving :is(#tJump,#tCover,#tReload,#tMelee,#tThrow,#tStealth){display:none}
+#tGo{--s:84px;--x:60px;--y:62px} #tStop{--s:68px;--x:150px;--y:54px} #tHand{--x:56px;--y:152px} #tHorn{--s:46px;--x:220px;--y:46px} #tGo,#tStop,#tHand,#tHorn{display:none}
+body.driving :is(#tGo,#tStop,#tHand,#tHorn:not(.hide)){display:flex} body.driving :is(#tJump,#tCover,#tReload,#tMelee,#tThrow,#tStealth){display:none}
 body.driving #tFire{--s:56px;--x:126px;--y:130px} body.driving #tAim{--x:196px;--y:126px}
 #tThrow span{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--lamp);color:#1a1006;font:700 12px/18px var(--f);text-align:center;text-shadow:none}
 #tPause{--s:44px;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));bottom:auto}
@@ -222,7 +222,7 @@ body.touch :is(#br,#prompt,#feed){display:none}
 body.touch #bl{bottom:auto;top:var(--t)} body.touch #minimap{width:112px;height:112px}
 body.touch #tl{left:calc(var(--l) + 124px);width:min(280px,33vw)} body.touch #tl::before{left:calc(-124px - var(--l));width:min(560px,74vw);height:180px}
 body.touch #objective{padding-left:20px} body.touch #objective b{font-size:16px} body.touch #objective b::before{margin:6px 0 0 -20px;border-width:5px;border-top-width:9px} body.touch #objective.done b::before{margin:1px 0 0 -16px;border-width:0 3px 3px 0} body.touch #objective span{font-size:14px;margin-top:2px} body.touch #objective small{font-size:14px;left:20px} body.touch #objective.new{padding-top:18px} body.touch #objective.calm span{display:none}
-body.touch #meters{margin:4px 0 0 20px} body.touch #meters div{margin-top:5px} body.touch #meters span{font-size:14px;margin-bottom:3px} body.touch #meters i{width:154px;height:9px}
+body.touch #meters,body.touch #objective.calm~#meters{margin:4px 0 0 20px} body.touch #meters div{margin-top:5px} body.touch #meters span{font-size:14px;margin-bottom:3px} body.touch #meters i{width:154px;height:9px}
 body.touch #by{position:static;margin:6px 0 0;max-width:none;width:auto} body.touch :is(#by,#tr)>:not(.on){display:none} body.touch #way{grid-template-columns:30px auto;gap:0 8px;padding:5px 11px 6px 7px;width:max-content;max-width:100%} body.touch #way :is(i,svg){width:30px;height:30px} body.touch #way b{font-size:18px} body.touch #way span{font-size:14px}
 body.touch #here{margin-left:20px} body.touch #here b{font-size:17px} body.touch #here span{font-size:14px} body.touch #way.on~#here{display:none} body.touch #stealthTag{display:none}
 body.touch #tr{right:calc(228px + env(safe-area-inset-right));gap:6px} body.touch #patrol{gap:2px 7px;grid-template-columns:auto 64px} body.touch #patrol>svg{width:64px;height:35px} body.touch #patrol>b{font-size:21px} body.touch #patrol small{font-size:14px;display:none} body.touch #clues span{width:25px;height:27px} body.touch #clues svg{width:19px;height:19px} body.touch #clues{gap:4px} body.touch #alert span{font-size:14px} body.touch #purse{font-size:20px;gap:2px} body.touch #purse small{font-size:16px}
@@ -319,7 +319,7 @@ body.touch #tel{right:calc(10px + env(safe-area-inset-right));bottom:calc(10px +
 #tel .lr:not(:has(>span))>b{grid-row:1/3} #tel .lr:not(:has(>span))>em{grid-row:1/3}
 body.touch #touch .tb{scale:var(--ts,1)} @media (max-width:760px){ .binds.binds{columns:1} }
 #hint{position:fixed;z-index:10;right:max(24px,env(safe-area-inset-right));bottom:calc(176px*var(--ui,1));max-width:min(400px,60vw);display:flex;align-items:center;gap:6px;padding:11px 16px 11px 12px;background:rgba(12,17,22,.8);border-radius:3px;font:500 calc(17px*var(--ui,1))/1.3 var(--f);color:var(--chalk);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility 0s .25s;pointer-events:none} #hint.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s} #hint kbd{background:var(--chalk);color:var(--night)} #hint span{margin-left:6px} body:is(.inmenu,.phone,.shooting) #hint,[data-hud=off] #hint{display:none}
-body.touch #hint{bottom:auto;right:auto;left:50%;translate:-50% 0;top:calc(256px + env(safe-area-inset-top));width:max-content;max-width:min(320px,84vw);font-size:16px;padding:9px 14px} body.touch #hint span{margin:0} @media (orientation:landscape){ body.touch #hint{left:max(66vw,calc(var(--l) + 124px + min(280px,33vw) + 12px + 14vw));top:calc(12px + env(safe-area-inset-top));max-width:28vw} }
+body.touch #hint{bottom:auto;right:auto;left:50%;translate:-50% 0;top:calc(256px + env(safe-area-inset-top));width:max-content;max-width:min(320px,84vw);font-size:16px;padding:9px 14px} body.touch #hint span{margin:0} @media (orientation:landscape){ body.touch #hint{left:max(66vw,calc(var(--l) + 124px + min(280px,33vw) + 12px + 14vw));top:calc(66px + env(safe-area-inset-top));max-width:25vw} }
 
 /* the radio's own strip (js/radio.js): never over a menu, and under the round map where the screen is narrow */
 body.inmenu #radioTag,body.inmenu #radioBtn{display:none!important}
@@ -399,3 +399,4 @@ body:not(.touch) #tel{height:min(606px,calc(100vh/var(--ui,1) - 40px));bottom:mi
 @media (min-width:761px) and (min-height:481px) and (max-height:600px){ .title p{display:none} }
 @media (max-height:640px){ body:not(.touch):has(#card.on) :is(#here,#place){opacity:0!important} }
 @media (min-width:761px) and (min-height:481px) and (max-height:700px){ #mapPick:has(#mpTurns:not(:empty):not([hidden])) #mpPic{display:none} body:not(.touch) #card{top:calc(var(--t) + min(212px,34vh))} }
+@media (orientation:landscape) and (max-height:520px){ body.touch #hud:has(#objective.on.new):has(#way.on) #place{opacity:0!important} }   /* (a new job and the turn sign fill the place where the district's name would be) */
