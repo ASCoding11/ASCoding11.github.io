@@ -408,9 +408,11 @@ function wearOn(m,k){const u=m.userData;u.lk=worn(k)?Object.assign({},k):null;u.
 // ---------------- what this player wears ----------------
 const cat=()=>{const C=window.BackRoomCosmetics;return C&&C.gameItems?C:null};
 const FREE=()=>{const C=cat();return !(C&&C.on&&C.on())};
+const can=(slot,no)=>!window.GameShop||GameShop.has(CAT_SLOT[slot],no);   // while the shop is open, only what this player has won (../gameshop.js)
+const ownOf=k=>{for(const s of SLOTS)if(k[s]&&!can(s,k[s]))k[s]=0;return k};
 function mine(){
   if(!X.on)return parse('');
-  if(FREE())return parse(String(X.store.get('kit','')));
+  if(FREE())return ownOf(parse(String(X.store.get('kit',''))));
   const e=cat().gameEquipped(GAME)||{},k=parse('');
   for(const s of SLOTS){const it=e[CAT_SLOT[s]];if(it&&it.no>=1&&it.no<=N[s])k[s]=it.no}
   return k;
@@ -418,7 +420,7 @@ function mine(){
 let myKit=parse(''),myWire='';
 function refreshMine(){myKit=mine();myWire=wireOf(myKit);wearOn(X.player.model,myKit);X.publish()}
 function wear(slot,no){
-  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot])return false;
+  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot]||!can(slot,no))return false;
   if(FREE()){const k=parse(String(X.store.get('kit','')));k[slot]=no;X.store.set('kit',wireOf(k))}
   else{const C=cat(),it=no?C.gameItems(GAME,CAT_SLOT[slot]).find(i=>i.no===no):null;
     if(it){if(C.owned().items.indexOf(it.id)<0)return false;C.equip(it.id)}else C.unequip(GAME+':'+CAT_SLOT[slot])}
@@ -763,7 +765,7 @@ function build(){
   if(ui)return ui;css();
   if(!window.BackRoomCosmetics&&!document.querySelector('script[src$="/cosmetics.js"]')){const s=document.createElement('script');s.src='/e63334287a3deaa3/cosmetics.js';s.onload=()=>{thumbs.clear();if(ui&&!ui.sec.hidden)draw()};document.head.appendChild(s)}
   const row=document.createElement('div');row.className='group';row.id='lkRow';
-  row.innerHTML='<span class="label">'+X.esc(TX('Locker · captains only'))+'</span><div class="row"><button class="ghost-btn" id="lkOpen" type="button">'+X.esc(TX('Locker'))+'</button><small>'+X.esc(TX('Outfits, gun skins, build skins, eliminations and celebrations. Looks only.'))+'</small></div>';
+  row.innerHTML='<span class="label gs-cap">'+X.esc(TX('Locker · captains only'))+'</span><div class="row"><button class="ghost-btn" id="lkOpen" type="button">'+X.esc(TX('Locker'))+'</button><small>'+X.esc(TX('Outfits, gun skins, build skins, eliminations and celebrations. Looks only.'))+'</small></div>';
   const pg=$('play').closest('.group');pg.insertAdjacentElement('afterend',row);
   const sec=document.createElement('section');sec.id='lkLocker';sec.className='overlay center';sec.hidden=true;sec.setAttribute('role','dialog');sec.setAttribute('aria-label',TX('Locker'));
   sec.innerHTML='<div class="lk-card"><div class="lk-head"><h2 data-noi18n>LOCKER</h2><div class="seg" id="lkTabs" role="radiogroup" aria-label="'+X.esc(TX('Locker section'))+'">'+
@@ -771,7 +773,7 @@ function build(){
     '<div class="lk-body"><div class="lk-pv"><div class="lk-stage"><canvas id="lkCv" width="300" height="300" aria-hidden="true"></canvas></div>'+
     '<div class="seg lk-team" id="lkTeam" role="radiogroup" aria-label="'+X.esc(TX('Colours'))+'"><button type="button" role="radio" data-k="me">'+X.esc(TX('Practice'))+'</button><button type="button" role="radio" data-k="r">'+X.esc(TX('Red'))+'</button><button type="button" role="radio" data-k="b">'+X.esc(TX('Blue'))+'</button></div>'+
     '<p class="lk-info" id="lkInfo" data-noi18n></p></div><div class="lk-grid" id="lkGrid" role="group" aria-label="'+X.esc(TX('Items'))+'" data-noi18n></div></div>'+
-    '<p class="lk-note">'+X.esc(TX('Free to wear while the Locker is captains only. Looks only: every outfit is the same size as the plain suit and online it is always in your team colour.'))+'</p></div>';
+    '<p class="lk-note gs-cap">'+X.esc(TX('Free to wear while the Locker is captains only. Looks only: every outfit is the same size as the plain suit and online it is always in your team colour.'))+'</p></div>';
   $('menu').insertAdjacentElement('afterend',sec);
   $('lkOpen').addEventListener('click',open);$('lkClose').addEventListener('click',close);
   sec.addEventListener('click',e=>{if(e.target===sec)close()});
@@ -787,7 +789,7 @@ function draw(){
   for(const b of $('lkTeam').children)b.setAttribute('aria-checked',String(b.dataset.k===pvKey));
   $('lkTeam').style.visibility=tab==='g'||tab==='b'?'hidden':'';
   const grid=$('lkGrid');grid.textContent='';const cur=myKit[tab]|0;
-  for(const it of [{no:0,name:'Plain',rarity:''}].concat(items(tab))){const b=document.createElement('button');b.type='button';b.className='lk-tile';b.setAttribute('aria-pressed',String(it.no===cur));if(it.desc)b.title=TX(it.desc);
+  for(const it of [{no:0,name:'Plain',rarity:''}].concat(items(tab).filter(i=>can(tab,i.no)))){const b=document.createElement('button');b.type='button';b.className='lk-tile';b.setAttribute('aria-pressed',String(it.no===cur));if(it.desc)b.title=TX(it.desc);
     const img=document.createElement('img');img.alt='';img.src=thumb(tab,it.no,tab==='g'||tab==='b'?'me':pvKey);const n=document.createElement('span');n.textContent=TX(it.name);b.append(img,n);
     if(it.rarity){const r=document.createElement('i');r.style.setProperty('--rc',RAR[it.rarity]||'#b7ad8f');r.textContent=TX(it.rarity);b.append(r)}
     b.addEventListener('click',()=>{wear(tab,it.no);playT=0;draw()});grid.appendChild(b)}

@@ -76,7 +76,7 @@ async function sameAsServer(page, O, label) {
     for (const id of Object.keys(CATALOG.TYCOON.PASSES[g])) assert.equal(usdToMangos(got.ty['ty:' + g + ':' + id]), tycoonItem(g, id, O).price, label + ': ' + g + ':' + id);
     for (const id of Object.keys(CATALOG.TYCOON.PRODUCTS)) assert.equal(usdToMangos(got.ty['ty:' + id]), tycoonItem(g, id, O).price, label + ': ' + id);
   }
-  for (const id of Object.keys(got.packs)) assert.equal(got.packs[id], svPack(id, O).price, label + ': pack ' + id);
+  for (const id of Object.keys(got.drops)) assert.equal(got.drops[id], svPack(id === 'draw' ? 'draw-1' : id, O).price, label + ': drop ' + id);
   return n;
 }
 async function sign(page, o) {
@@ -105,7 +105,7 @@ await test('loads every price from the shop\'s own code, touching nothing but it
   assert.equal(c.products, Object.values(CATALOG.PRODUCTS).reduce((t, g) => t + Object.keys(g).length, 0));
   assert.equal(c.ty, Object.values(CATALOG.TYCOON.PASSES).reduce((t, g) => t + Object.keys(g).length, 0) + Object.keys(CATALOG.TYCOON.PRODUCTS).length);
   assert.equal(c.rows, CATALOG.PRICING.ROWS.length);
-  assert.equal(c.packs, Object.values(CATALOG.PACKS).filter(p => !p.contents.draws).length);
+  assert.equal(c.drops, Object.keys(CATALOG.DROPS).length);
   // The sandbox looked up nothing of the real page but these (each file checks for the others before they exist).
   const miss = await P(page, () => window.__pricing.miss);
   assert.deepEqual(miss.filter(k => ['BACKROOM_CATALOG', 'BackRoomCaptains', 'BackRoomCosmetics', 'BackRoomWallet', 'TycoonShop'].indexOf(k) < 0), [], miss.join(', '));
@@ -177,7 +177,7 @@ await test('editing: rows, currencies, the scale, an item, a product and a tycoo
   assert.deepEqual(d.usd, { ['item:' + ITEM]: 7.99, [PR]: 6.99, [TY]: 2.49 });
   assert.equal(await page.textContent('#pzCount'), '6 unsaved changes');
   // The scale moves the XP packs priced by their amount too (8,000 XP from $29.99 to the top price, $49.99).
-  assert.match(await page.textContent('.pz-fx'), /^Saving changes the price of [\d,]+ items, \d+ packs, 3 products, 1 tycoon price\.$/);
+  assert.match(await page.textContent('.pz-fx'), /^Saving changes the price of [\d,]+ items, \d+ drops, 3 products, 1 tycoon price\.$/);
   await shot(page, 'desktop-editing');
 });
 

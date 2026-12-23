@@ -1,6 +1,7 @@
 // WWII: Ironwing's Locker (js/locker.js), in a real browser. It serves the repo itself, so nothing else has to be running:
 //   NODE_PATH=/opt/node22/lib/node_modules node e63334287a3deaa3/ironwing/tests/locker.mjs        (SHOTS=<folder> keeps pictures)
-// Slow on a machine without a graphics card: allow it ten minutes.
+// Slow on a machine without a graphics card: allow it ten minutes, or name one part or more and run them side by side:
+//   gate, looks, fair, stand-in, save, drops, screens (or one of them: 1366, 390, 844)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -15,6 +16,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise(r => srv.listen(0, '127.0.0.1', r)); const BASE = 'http://localhost:' + srv.address().port;
+const ONLY = process.argv.slice(2), part = k => !ONLY.length || ONLY.includes(String(k));
 let n = 0; const ok = (name, c, more) => { assert.ok(c, name + (more === undefined ? '' : ': ' + JSON.stringify(more))); n++; console.log('ok', name); };
 
 // ---- the files agree
@@ -31,6 +33,7 @@ async function open(q, o = {}) {
   await c.route(u => u.hostname !== 'localhost', r => r.abort());
   await c.route('**/shop/catalog/ironwing.js', r => r.fulfill({ contentType: 'text/javascript', body: read('e63334287a3deaa3/shop/catalog/ironwing.js').replace("game: 'ironwing',", "game: 'ironwing', live: " + !!o.live + ',') }));      // (open for business only in here)
   await c.addInitScript(l => { if (!localStorage.getItem('ironwing:terms')) for (const k in l) localStorage.setItem(k, l[k]); }, Object.assign({ 'ironwing:preview': '1', 'ironwing:terms': '1' }, o.ls));
+  if (o.shop) await c.addInitScript(() => { window.__gameshopOpen = true; });      // as if payments were open (../../gameshop.js)
   const p = await c.newPage(), asked = [], errs = []; p.setDefaultTimeout(240000); p.on('request', r => asked.push(r.url())); p.on('pageerror', e => errs.push(String(e)));
   p.on('console', m => { if (/THREE\.|shader|GL_|INVALID/i.test(m.text()) && m.type() !== 'log' && !/GL_CLOSE_PATH_NV/.test(m.text())) errs.push(m.text().slice(0, 600)); });
   await p.goto(BASE + GAME + '?' + q, { waitUntil: 'commit' });
@@ -46,7 +49,7 @@ const KIT = () => { const K = window.K = { shots: {} }, W = IW.world;
 const QT = 'test&q=0&nocine&unlock';
 
 try {
-  { // ---- nobody but a captain sees a trace of it
+  if (part('gate')) { // ---- nobody but a captain sees a trace of it
     const { c, p, asked, errs } = await open('q=0&nocine', { ls: { 'ironwing:locker': '{"v":1,"wear":{"camo":"kalder-gold"}}' } });
     const r = await p.evaluate(() => ({ on: IW.lockerOn(), locker: !!IW.locker, btn: !!document.getElementById('mLocker'), any: /locker/i.test(document.body.innerText), css: !!document.getElementById('lkCss') }));
     if (pub[1] === 'false') ok('a player who is not a captain sees nothing', !r.on && !r.locker && !r.btn && !r.any && !r.css, r);
@@ -54,7 +57,7 @@ try {
     ok('the default aircraft draws with no errors', !errs.length, errs); await c.close();
     const q = await open('q=0&nocine'); ok('and no storage key is made', await q.p.evaluate(() => localStorage.getItem('ironwing:locker')) === null); await q.c.close();
   }
-  { // ---- every look
+  if (part('looks')) { // ---- every look
     const { c, p, errs } = await open(QT + '&locker=1'); await p.evaluate(() => __IW__.pauseLoop(true)); await p.evaluate(KIT);
     const list = await p.evaluate(() => IW.locker.LOOKS.map(l => ({ id: l.id, slot: l.slot, name: l.name, earn: !!l.earn, how: l.earn && l.earn.how, say: l.say })));
     const S = list.filter(l => !l.earn), E = list.filter(l => l.earn);
@@ -80,9 +83,9 @@ try {
     const is = (k, s) => ok('earned: ' + k, earn[k] === s.split(' ').filter(Boolean).sort().join(), earn[k]);
     is('none', ''); is('reef', 'reef-dazzle'); is('failed', ''); is('owl', 'night-owl'); is('owlNo', ''); is('three', 'paper-dart triple-gold storm-line'); is('v5', 'veterans-patchwork'); is('v4', ''); is('bronze', 'kalder-light reef-dazzle'); is('silver', 'kalder-light reef-dazzle night-owl kalder-laurel');
     is('vet', 'kalder-light reef-dazzle veterans-patchwork northern-lights'); is('nine', 'paper-dart triple-gold storm-line kalder-light reef-dazzle night-owl kalder-laurel'); is('gold', E.map(l => l.id).join(' '));
-    // shut: a captain wears it free, and the price is there
+    // shut: a captain wears it free
     const shut = await p.evaluate(() => { document.querySelector('#lkTabs [data-t=camo]').click(); document.querySelector('[data-id=iw-camo-sand-tan]').click(); return document.getElementById('lkAct').innerText; });
-    ok('shut: the price, "Not on sale yet", and a captain may wear it', /\d+ emeralds?\. Not on sale yet/.test(shut) && /WEAR/i.test(shut) && !/buy/i.test(shut), shut);
+    ok('shut: "Not on sale yet", and a captain may wear it', /Not on sale yet/.test(shut) && /WEAR/i.test(shut) && !/buy/i.test(shut), shut);
     await p.click('#lkAct .btn.cta'); ok('it is worn', await p.evaluate(() => IW.locker.on.camo) === 'iw-camo-sand-tan');
     ok('under ?test nothing is written', await p.evaluate(() => localStorage.getItem('ironwing:locker')) === null);
     await p.evaluate(() => { document.querySelector('[data-id=iw-camo-coral-reef]').click(); }); await p.keyboard.press('Escape');
@@ -103,7 +106,7 @@ try {
     ok('in flight every camouflage, badge and trail shows from the chase camera', !low.length && air.none < 40, air); ok('no trail once the aircraft is damaged', air.hurt === 0, air.hurt); ok('a broken wing keeps its paint', air.wreck[0] > 0 && air.wreck[1] === 0, air.wreck);
     ok('no page or shader errors', !errs.length, errs); await c.close();
   }
-  { // ---- the same flight with and without, each in a fresh page: nothing but looks
+  if (part('fair')) { // ---- the same flight with and without, each in a fresh page: nothing but looks
     const go = async w => { const { c, p } = await open(QT + '&locker=1'); await p.evaluate(() => { __IW__.pauseLoop(true); return IW.locker.loadShop(); });
       const r = await p.evaluate(async w => { const P = IW.player; let k = 7; Math.random = () => { k = (k * 16807) % 2147483647; return k / 2147483647; }; await __IW__.start('dawnstrike'); IW.time = 0; for (const i of w) IW.locker.wearNow(i);
         k = 7; __IW__.teleport(0, 800, 0, 0, 0, 1, 130); __IW__.aim(0.3, 0.1, 1); __IW__.press('fire', true); const o = [];
@@ -112,30 +115,30 @@ try {
     const a = await go([]), b = await go([]), d = await go(['iw-camo-midnight-silver', 'iw-decal-shark-grin', 'iw-badge-sea-serpent', 'iw-smoke-golden-streamer']);
     ok('the plain flight repeats exactly', a[0] === b[0] && a[1] === '{}'); ok('and is the same number for number with everything on', a[0] === d[0] && a[2] === d[2] && /shark/.test(d[1]), d[1]);
   }
-  { // ---- the code-built stand-in wears them too
+  if (part('stand-in')) { // ---- the code-built stand-in wears them too
     const { c, p, errs } = await open(QT + '&locker=1&standin'); await p.evaluate(() => __IW__.pauseLoop(true)); await p.evaluate(KIT); await p.click('#mLocker');
     const r = await p.evaluate(() => { const o = {}; for (const [id, s] of [['iw-camo-coral-reef', 'camo'], ['iw-decal-cartoon-fox', 'decal'], ['iw-badge-anchor-crest', 'badge']]) o[s] = K.diff(K.view('', s, 'fighter'), K.view(id, s, 'fighter')); return o; });
     ok('the stand-in aircraft wears paint, nose art and badge', Object.values(r).every(v => v > 700) && !errs.length, [r, errs]); await c.close();
   }
-  { // ---- a broken key at start-up; and one that is worn comes back
+  if (part('save')) { // ---- a broken key at start-up; and one that is worn comes back
     const a = await open('q=0&nocine&locker=1', { ls: { 'ironwing:locker': '{"v":1,"wear":{"camo":' } }); ok('a broken saved look starts as the plain aircraft', await a.p.evaluate(() => JSON.stringify(IW.locker.on)) === '{}' && !a.errs.length); await a.c.close();
     const b = await open('q=0&nocine&locker=1', { ls: { 'ironwing:locker': '{"v":1,"wear":{"camo":"iw-camo-sand-tan","badge":"triple-gold"}}' } }); await b.p.waitForFunction(() => IW.locker.on.camo);
     ok('worn looks come back', await b.p.evaluate(() => JSON.stringify(IW.locker.on)) === '{"camo":"iw-camo-sand-tan","badge":"triple-gold"}');
     const kept = await b.p.evaluate(() => { IW.locker.wearNow('night-owl'); return [localStorage.getItem('ironwing:locker'), localStorage.getItem('ironwing:save')]; }); ok('and are kept as { v: 1, wear }', kept[0] === '{"v":1,"wear":{"camo":"iw-camo-sand-tan","badge":"triple-gold","decal":"night-owl"}}', kept); await b.c.close();
   }
-  { // ---- buying (the catalogue is live only in this browser, with the browser-only test wallet)
-    const { c, p, errs } = await open(QT + '&locker=1&cosmetics=1', { live: true, w: 1000, h: 600 }); await p.evaluate(() => __IW__.pauseLoop(true)); await p.click('#mLocker'); await p.evaluate(() => IW.locker.loadShop());
+  if (part('drops')) { // ---- drops (the catalogue is live only in this browser, with the browser-only test wallet)
+    const { c, p, errs } = await open(QT + '&locker=1&cosmetics=1', { live: true, shop: true, w: 1000, h: 600 }); await p.evaluate(() => __IW__.pauseLoop(true)); await p.click('#mLocker'); await p.evaluate(() => IW.locker.loadShop());
     ok('the shop is open here', await p.evaluate(() => IW.locker.shopOpen && !BackRoomWallet.unlimited()));
-    const act = () => p.evaluate(() => document.getElementById('lkAct').innerText), id = 'iw-camo-sand-tan'; await p.click(`[data-id=${id}]`); let t = await act();
-    ok('without enough emeralds: a plain link to the shop, no Buy', /Open the shop/.test(t) && !/\bbuy\b/i.test(t), t); ok('trying it on shows it but does not keep it', await p.evaluate(i => IW.locker.on.camo === i && !IW.locker.wear.camo && !IW.locker.may(i) && IW.locker.wearNow(i) === false, id));
-    await p.evaluate(() => BackRoomWallet.earn(400, 'test')); const had = await p.evaluate(() => BackRoomWallet.balance()); await p.click(`[data-id=${id}]`); t = await act(); ok('with enough: Buy and the price', /buy · \d+ emeralds?/i.test(t), t);
-    await p.click('#lkAct .btn.cta'); t = await act(); ok('the first tap only asks: name, price and balance', /Buy Sand Tan\?/i.test(t) && /Price: \d+ emeralds?/.test(t) && /You have/.test(t) && await p.evaluate(b => BackRoomWallet.balance() === b, had), t);
-    await p.mouse.move(5, 5); await p.waitForTimeout(400); const bx = await p.evaluate(() => ['lkNo', 'lkYes'].map(i => { const e = document.getElementById(i), r = e.getBoundingClientRect(), s = getComputedStyle(e); return [Math.round(r.width), Math.round(r.height), s.backgroundColor, s.color, s.fontSize].join(); })); ok('Buy and Cancel are equal buttons', bx[0] === bx[1], bx);
-    await p.waitForTimeout(500); await p.keyboard.press('Escape'); ok('Escape cancels the question and stays', await p.evaluate(() => IW.menus.cur === 'locker' && !document.getElementById('lkYes'))); await p.click('#lkAct .btn.cta'); await p.waitForTimeout(550); if (SHOTS) await p.screenshot({ path: SHOTS + '/buy.png' }); await p.click('#lkYes');
-    await p.waitForFunction(i => IW.locker.wear.camo === i, id); ok('the second tap buys and wears it', await p.evaluate(b => BackRoomWallet.balance() < b, had)); t = await act(); ok('it can be taken off', /take off/i.test(t), t);
-    ok('no errors while buying', !errs.length, errs); await c.close();
+    const act = () => p.evaluate(() => document.getElementById('lkAct').innerText.replace(/\s+/g, ' ')), id = 'iw-camo-sand-tan'; await p.click(`[data-id=${id}]`); let t = await act();
+    ok('a look not won says its chance, its drop and what a drop costs', /\d% chance in .+ emeralds? .*to open/i.test(t) && !/\bbuy\b/i.test(t), t); ok('trying it on shows it but does not keep it', await p.evaluate(i => IW.locker.on.camo === i && !IW.locker.wear.camo && !IW.locker.may(i) && IW.locker.wearNow(i) === false, id));
+    if (SHOTS) await p.screenshot({ path: SHOTS + '/drop.png' });
+    await p.click('#lkShop'); await p.waitForSelector('#gameShop iframe'); ok('its button opens this game’s shop, and nothing is sold here', await p.evaluate(() => { const f = document.querySelector('#gameShop iframe').src; GameShop.close(); return /shop\/\?in=ironwing/.test(f) && !IW.locker.wear.camo; }));
+    await p.route('https://ascoding11.com/api/owned*', r => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ players: { winner1: [id] } }) }));
+    await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(i => GameShop.can(i), id, { timeout: 10000 });
+    await p.evaluate(i => document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id: i }, cancelable: true })), id); ok('a look just won is put on from the shop', await p.evaluate(i => IW.locker.wear.camo === i, id)); t = await act(); ok('it can be taken off', /take off/i.test(t), t);
+    ok('no errors in the shop part', !errs.length, errs); await c.close();
   }
-  for (const [w, h, touch] of [[1366, 768, 0], [390, 844, 1], [844, 390, 1]]) { // ---- three screens
+  for (const [w, h, touch] of [[1366, 768, 0], [390, 844, 1], [844, 390, 1]]) if (part('screens') || part(w)) { // ---- three screens
     const { c, p, errs } = await open(QT + '&locker=1', { w, h, touch }); await p.evaluate(() => { __IW__.pauseLoop(true); IW.S.motion = true; }); if (SHOTS) await p.screenshot({ path: `${SHOTS}/title-${w}.png` });
     const m = await p.evaluate(() => { const b = document.getElementById('mLocker'); b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); return [r.top >= 0 && r.bottom <= innerHeight + 1 && r.right <= innerWidth, document.documentElement.scrollWidth <= innerWidth]; }); ok(`${w}x${h}: the title has the button in reach`, m.every(Boolean), m);
     ok(`${w}x${h}: and still shows its whole menu`, await p.evaluate(() => { document.getElementById('title').scrollTop = 0; return [...document.querySelectorAll('#title .mi')].every(e => { const r = e.getBoundingClientRect(); return !r.height || r.top >= 0 && r.bottom <= innerHeight; }); }));

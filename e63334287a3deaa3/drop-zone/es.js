@@ -193,7 +193,7 @@
     'Your weapons in a pattern. The orange tip, the muzzle flash, the rarity band and the crosshair stay the same.': 'Tus armas con un diseño. La punta naranja, el fogonazo, la franja de rareza y la mira no cambian.',
     'What your walls, floors and ramps look like to everyone. They are just as strong, and just as hard to see through.': 'Cómo ven todos tus paredes, pisos y rampas. Son igual de fuertes e igual de difíciles de ver a través.',
     'None': 'Ninguno', 'Standard': 'Estándar', 'No skin': 'Sin pintura', 'No trail': 'Sin estela', 'Plywood': 'Madera', 'Outfit\'s own': 'La del traje',
-    'The outfit\'s own': 'La del traje', 'No victory pose': 'Sin pose de victoria', 'Standard glider': 'Planeador estándar', 'EMOTE': 'GESTO',
+    'The outfit\'s own': 'La del traje', 'No victory pose': 'Sin pose de victoria', 'No emote': 'Sin gesto', 'Standard glider': 'Planeador estándar', 'EMOTE': 'GESTO',
     // outfits
     'Pilgrim': 'Peregrino', 'Turkey Person': 'Persona pavo', 'Noob': 'Novato', 'Feathercap': 'Gorro de pluma', 'Pilot': 'Piloto', 'Golden': 'Dorado',
     'Fishface': 'Cara de pez', 'Army Soldier': 'Soldado', 'Airline Pilot': 'Piloto de avión', 'Soccer Player (Red/Blue)': 'Futbolista (rojo y azul)',
