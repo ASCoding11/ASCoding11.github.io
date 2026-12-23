@@ -29,10 +29,11 @@
   H.mark = function (id, pos, o) { H.marks[id] = Object.assign({ pos: pos, t: 0, k: 0 }, o); }; H.unmark = function (id) { delete H.marks[id]; };
   var tipT = 0; H.tip = function (s, sec, until) { var e = el.tip; if (!e) return; if (!s) { e.classList.remove('on'); tipT = 0; H.tipNow = null; return; } e.innerHTML = keyed(s); e.classList.add('on'); tipT = sec || 6; H.tipNow = s; H.tipDone = until || null; if (SR.Audio) SR.Audio.play('uiTick', { vol: .4 }); };
   H.toast = function (s, small) { var d = document.createElement('div'); d.textContent = SR.T(s); if (small) d.className = 'sm'; el.toasts.appendChild(d); while (el.toasts.children.length > 3) el.toasts.firstChild.remove(); setTimeout(function () { d.classList.add('out'); }, 2100); setTimeout(function () { d.remove(); }, 2700); };
-  var cardT = 0; H.card = function (a, b, sec, c) { var e = el.card; e.children[0].textContent = SR.T(a || ''); e.children[1].textContent = SR.T(b || ''); e.children[2].textContent = SR.T(c || ''); e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); cardT = sec || 4; };
+  var cardT = 0; H.card = function (a, b, sec, c) { var e = el.card; e.children[0].textContent = SR.T(a || ''); e.children[1].textContent = SR.T(b || ''); e.children[2].textContent = SR.T(c || ''); e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); cardT = sec || 4; }; H.uncard = function () { if (cardT > 0) cardT = .01; };
   H.sub = function (who, text, col) { var e = el.subs; if (!e) return; if (!who && !text) { e.classList.remove('on'); return; } if (!SR.settings.subtitles) return; e.children[0].textContent = who || ''; e.children[0].style.color = col || GOLD; e.children[1].textContent = text; e.classList.add('on'); };
   H.boss = function (f, name) { boss = f; bossHp = 1; el.bossn.textContent = f ? SR.T(name || '') : ''; };
-  H.boot = function (sec) { H.bootT = 0; H.bootD = sec || 2.6; };
+  // the gauges come up over sec. o: the whole helmet wakes: { name, list: [[what, how it is], …], tags: [[pos, label], …] }
+  H.boot = function (sec, o) { H.bootT = 0; H.bootD = sec || 2.6; H.wake = o || null; if (o) o.n = 0; };
   H.job = function (on) { if (root) root.classList.toggle('job', !!on); };
   H.bars = function (on) { if (root) root.classList.toggle('cine', !!on); };
 
@@ -52,7 +53,7 @@
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); if (H.count != null || el._c) { var c0 = H.count == null ? '' : String(Math.max(0, Math.ceil(H.count))); el._c = H.count != null; el.goal.querySelector('span').textContent = c0; el.goal.classList.toggle('hurry', H.count != null && H.count < 11); } var P = G.player; prompt(); if (H.over && P && H.on) { g.setTransform(S, 0, 0, S, 0, 0); H.over(g, W, HH, U); g.globalAlpha = 1; return; } if (!H.on || !P || G.cine) { H.k = 0; return; } H.k = M.approach(H.k, P.tether ? .35 : 1, 3, real); g.setTransform(S, 0, 0, S, 0, 0); g.lineCap = 'butt'; g.lineJoin = 'miter';
     // the glass lags a little behind the head
     sway.a = M.damp(sway.a, M.clamp(-SR.In.look.x * 260, -26, 26), 7, real); sway.b = M.damp(sway.b, M.clamp(SR.In.look.y * 260, -20, 20) + (P.v ? M.clamp(P.v.y * .25, -9, 9) : 0), 7, real); if (!SR.settings.shake) sway.a = sway.b = 0;
-    var kl = (P.kind === 'kettle' ? 'ket ' : '') + (boss ? 'bos' : ''); if (kl !== H.kl) { H.kl = kl; root.classList.toggle('ket', P.kind === 'kettle'); root.classList.toggle('bos', !!boss); } hpShow = M.damp(hpShow, P.hp / P.hpMax, 6, real); marks(P); if (P.kind === 'bird') bird(P, real); else if (P.kind === 'kettle') kettle(P, real); else foot(P, real); hurts(P, real); if (boss) bossbar(real); g.globalAlpha = 1;
+    var kl = (P.kind === 'kettle' ? 'ket ' : '') + (boss ? 'bos' : ''); if (kl !== H.kl) { H.kl = kl; root.classList.toggle('ket', P.kind === 'kettle'); root.classList.toggle('bos', !!boss); } hpShow = M.damp(hpShow, P.hp / P.hpMax, 6, real); marks(P); if (P.kind === 'bird') { if (H.wake) glass(); bird(P, real); if (H.wake) wake(real); } else if (P.kind === 'kettle') kettle(P, real); else foot(P, real); hurts(P, real); if (boss) bossbar(real); g.globalAlpha = 1;
   };
 
   function prompt() {
@@ -75,6 +76,20 @@
 
   // ---------------------------------------------------------------- Kittiwake: the weather chart
   function boot(a, b) { return H.bootT > (H.bootD || 0) ? 1 : M.smooth(M.inv(a, b, H.bootT / H.bootD)); }
+  // the helmet waking: isobars spread from the middle, her name, what Tern finds in order, then a tag on everything in the room
+  function glass() { var q = H.bootT / H.bootD, k = .80 * (1 - .22 * M.smooth(M.inv(.04, .3, q))) * (1 - M.smooth(M.inv(.62, .98, q))); if (k < .01) return; g.globalAlpha = 1; var gr = g.createRadialGradient(W / 2, HH / 2, HH * .1, W / 2, HH / 2, Math.hypot(W, HH) * .56); gr.addColorStop(0, 'rgba(6,14,20,' + (k * .86).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(3,8,12,' + Math.min(1, k * 1.2).toFixed(3) + ')'); g.fillStyle = gr; g.fillRect(0, 0, W, HH); }
+  function wake(real) {
+    var o = H.wake, q = H.bootT / H.bootD, cx = W / 2 + sway.a, cy = HH / 2 + sway.b, R = Math.min(W * .30, HH * .40), i, j, x, y, a, s; if (q > 1.12) { H.wake = null; return; }
+    for (i = 0; i < 7; i++) { s = M.inv(.01 + i * .045, .50 + i * .07, q); if (s <= 0 || s >= 1) continue; var r = R * (.10 + 2.1 * Math.pow(s, .75)), sw = TAU * M.smooth(Math.min(1, s * 2.4)); col(i % 2 ? ICE : IV, Math.sin(s * Math.PI) * .5); g.lineWidth = (2 - i * .15) * U; g.beginPath(); for (j = 0; j <= 56; j++) { var th = -Math.PI / 2 + i * .9 + sw * j / 56, rr = r * (1 + .055 * Math.sin(2 * th + i * 1.3 + t * .5) + .035 * Math.sin(3 * th - i * 2)); x = cx + Math.cos(th) * rr * 1.12; y = cy + Math.sin(th) * rr * .9; if (j) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); }
+    // a ring of ticks lights up round the glass, and turns
+    a = M.smooth(M.inv(.04, .12, q)) * (1 - M.smooth(M.inv(.56, .72, q))); if (a > 0) for (i = 0; i < 72; i++) { var on = i / 72 < M.inv(.05, .5, q), an = i * TAU / 72 - Math.PI / 2 + t * .12, l = i % 6 ? 6 : 13; col(on ? GOLD : IV, a * (on ? .85 : .16)); line(cx + Math.cos(an) * R * .86, cy + Math.sin(an) * R * .86, cx + Math.cos(an) * (R * .86 + l * U), cy + Math.sin(an) * (R * .86 + l * U), (i % 6 ? 1.4 : 2.2) * U); }
+    // her name, a letter at a time
+    a = 1 - M.smooth(M.inv(.62, .74, q)); if (o.name && a > 0 && q > .16) { var n = SR.T(o.name).toUpperCase(), fs = Math.min(74 * U, W * .11), wd = []; g.font = '800 ' + fs.toFixed(0) + 'px ' + F1; s = 0; for (i = 0; i < n.length; i++) { wd.push(g.measureText(n[i]).width + fs * .07); s += wd[i]; } x = cx - s / 2; g.textAlign = 'left'; g.textBaseline = 'middle'; for (i = 0; i < n.length; i++) { var f = M.smooth(M.inv(.16 + i * .024, .24 + i * .024, q)); col(f < 1 ? GOLD : IV, a * f); g.fillText(n[i], x, cy - R * .30 + (1 - f) * 12 * U); x += wd[i]; } col(GOLD, a * M.smooth(M.inv(.2, .5, q))); g.fillRect(cx - s / 2, cy - R * .30 + fs * .52, s * M.smooth(M.inv(.18, .46, q)), 3 * U); }
+    // everything in order, one after the other
+    if (o.list && W > 560) { a = 1 - M.smooth(M.inv(.84, .96, q)); var c = Math.ceil(o.list.length / 2), cw = Math.min(205 * U, W * .24), n0 = 0; for (i = 0; i < o.list.length; i++) { f = M.smooth(M.inv(.34 + i * .055, .39 + i * .055, q)); if (f <= 0) continue; n0++; x = cx + (i < c ? -cw - 14 * U : 14 * U); y = cy + R * .02 + (i % c) * 31 * U; col(ICE, a * f * .95); text(SR.T(o.list[i][0]), x, y, 20 * U, F2, 'left', 600); col(IV, a * f * .3); g.fillRect(x, y + 14 * U, cw * f, 1.2); col(GOLD, a * M.smooth(M.inv(.38 + i * .055, .43 + i * .055, q))); text(SR.T(o.list[i][1]), x + cw, y, 20 * U, F2, 'right', 700); } if (n0 > o.n) { o.n = n0; if (SR.Audio) SR.Audio.play('uiTick', { vol: .5, rate: 1 + n0 * .05 }); } }
+    // and she looks round the room
+    if (o.tags) o.tags.forEach(function (g0, i) { var f = M.smooth(M.inv(.56 + i * .06, .66 + i * .06, q)) * (1 - M.smooth(M.inv(1.0, 1.1, q))); if (f <= 0) return; proj(g0[0], v2); if (v2.z < 0) return; var d = g0[2] || 1, x0 = v2.x, y0 = v2.y, x1 = x0 + d * 20 * U, y1 = y0 - 24 * U; if (x0 < 20 || x0 > W - 20) return; col(GOLD, f * .95); g.save(); g.translate(x0, y0); g.rotate(Math.PI / 4 + (1 - f) * 2); var q0 = (7 + 14 * (1 - f)) * U; g.lineWidth = 1.8 * U; g.strokeRect(-q0, -q0, q0 * 2, q0 * 2); g.restore(); line(x0 + d * 6 * U, y0 - 7 * U, x1, y1, 1.4 * U); g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 5 * S; g.font = '700 ' + (18 * U).toFixed(1) + 'px ' + F2; var tx = SR.T(g0[1]), wt = g.measureText(tx).width; line(x1, y1, x1 + d * (wt + 8 * U) * f, y1, 1.4 * U); col(IV, f); text(tx.slice(0, Math.ceil(tx.length * f)), d > 0 ? x1 + 4 * U : x1 - 4 * U, y1 - 12 * U, 18 * U, F2, d > 0 ? 'left' : 'right', 700); g.shadowBlur = 0; });
+  }
   function bird(P, real) {
     var cx = W / 2 + sway.a, cy = HH / 2 + sway.b, k = H.k, C = SR.Combat, R = Math.min(W * .30, HH * .40), low = hpShow < .3, S_ = P.S, j = gust && SR.settings.shake ? (Math.random() - .5) * 7 * gust : 0; cx += j;
     // hull: four isobars on the left that break up as it falls
@@ -89,7 +104,7 @@
     // sprats: the shoal, as little fish
     var sn = SR.TUNING.fly.spratMax, rdy = P.spratT <= 0 ? 1 : 1 - Math.min(1, P.spratT / SR.TUNING.fly.spratCool); if (P.can && P.can.sprat !== false && SR.In.dev !== 'touch') for (i = 0; i < sn; i++) { var x = cx + (i - (sn - 1) / 2) * 11 * U, up = rdy * sn > i; col(up ? (rdy >= 1 ? GOLD : ICE) : IV, (up ? .9 : .22) * b3); poly([x - 3 * U, by, x, by - 5 * U, x + 3 * U, by, x + 1 * U, by + 5 * U, x + 3 * U, by + 8 * U, x - 3 * U, by + 8 * U, x - 1 * U, by + 5 * U], true); }
     if (SR.In.dev !== 'touch' && W > 900) keys([['fire', 'Blast', 1, P.can.fire !== false], ['aim', 'Heavy blast', 1, P.can.fire !== false], ['sprat', 'Sprats', rdy, P.can.sprat !== false], ['beam', 'Big Light', P.charge >= 1 ? 1 : P.charge, P.can.beam !== false], ['melee', P.height > 6 ? 'Dive strike' : 'Punch', 1, P.can.melee !== false], ['storm', 'Catch the storm', P.stormT <= 0 ? 1 : 1 - Math.min(1, P.stormT / SR.TUNING.fly.stormT), P.can.storm !== false && G.level && G.level.storm]], b3);
-    foes(P, k); rockets(P, k, real); reticle(P, cx - sway.a * .75 - j, cy - sway.b * .75, real, k);
+    foes(P, k); rockets(P, k, real); if (!H.wake || H.bootT > H.bootD * .95) reticle(P, cx - sway.a * .75 - j, cy - sway.b * .75, real, k);
     if (P.fast > .4) { col(ICE, .13 * P.fast * k); for (i = 0; i < 3; i++) arc(cx, cy, R * (1.18 + i * .13) + ((t * 60 + i * 20) % 20) * U, .2, Math.PI - .2, 1); }
   }
   function compass(P, cx, y, a) {

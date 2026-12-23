@@ -83,12 +83,19 @@
   C.launch = function (o) {
     var m = Object.assign({ t: 0, turn: 7, speed: 95, dmg: 34, r: 3.4, life: 6, mine: true, wob: Math.random() * 9, delay: .16 }, o); m.p = o.p.clone(); m.v = o.v.clone(); m.trail = F.trail(m.mine ? { col: [.85, .84, .82], w: .17, life: .95, n: 20, look: 2, a: .62, gap: .045 } : { col: [.62, .6, .58], w: .5, life: 1.9, n: 34, look: 2, a: .85, gap: .055 }); m.glow = F.halo({ pos: m.p, s: m.mine ? 1.3 : 2.4, far: m.mine ? .012 : .02, col: m.mine ? [5, 2.6, .8] : [6, 1.2, .3], k: 1 }); C.missiles.push(m); return m;
   };
+  // our sprats find their way round rock: they look ahead some twenty times a second, and run along the face of whatever is there
+  function dodge(m, dt) {
+    m.sk = Math.max(0, (m.sk || 0) - dt * 4.5); m.lk = (m.lk == null ? Math.random() * .05 : m.lk) - dt; if (m.lk > 0) return; m.lk = .045; var sv = m.v.length() || 1, ah = Math.min(38, 8 + sv * .28), tw = m.foe && m.foe.alive !== false ? m.foe.aim || m.foe.c : m.to; _d.copy(m.v).divideScalar(sv);
+    if (tw) { _v.subVectors(tw, m.p); var L = _v.length() || 1; ah = Math.min(ah, L - 2.5); _v.divideScalar(L); } else _v.copy(_d); if (ah < 1) return; var h = W.ray(m.p.x, m.p.y, m.p.z, _d.x, _d.y, _d.z, ah, NW); if (!h) return;
+    var n = _v.x * h.nx + _v.y * h.ny + _v.z * h.nz, s = m.sl || (m.sl = new V3()); s.set(_v.x - h.nx * n, _v.y - h.ny * n, _v.z - h.nz * n); if (s.lengthSq() < .3) { var q = Math.sin(m.wob * 7) > 0 ? .5 : -.5; s.x += -h.nz * q; s.z += h.nx * q; s.y += .8; } s.normalize(); s.x += h.nx * .55; s.y += h.ny * .55 + .12; s.z += h.nz * .55; s.normalize(); m.sk = 1; m.sn = 1 - h.t / ah;
+  }
   function stepMissiles(dt) {
     for (var i = C.missiles.length - 1; i >= 0; i--) {
       var m = C.missiles[i]; m.t += dt; var boom = m.t > m.life || m.shot, foe = null; if (m.shot) { m.trail.end(); F.drop(m.glow); C.missiles.splice(i, 1); F.boom(m.p, m.r * .8, { noMark: true }); if (SR.Audio) SR.Audio.at('boomS', m.p, { vol: .8 }); SR.emit('rocketShot', m.p); continue; }
+      if (m.mine) { dodge(m, dt); if (m.sk > 0) { var sv = m.v.length(); _w.copy(m.v).divideScalar(sv || 1).lerp(m.sl, 1 - Math.exp(-(9 + 30 * m.sn) * m.sk * dt)).normalize(); m.v.copy(_w).multiplyScalar(sv); } }
       if (m.t > m.delay) {
         var tg = m.foe && m.foe.alive !== false && !m.foe.dead ? m.foe.aim || m.foe.c || m.foe.cpos : m.to; if (m.foe && !m.mine) tg = m.foe.cpos;
-        if (tg) { _v.subVectors(tg, m.p); var L = _v.length(); if (m.foe && m.foe.vel && m.mine) _v.addScaledVector(m.foe.vel, Math.min(1, L / m.speed) * .8); _v.normalize(); if (!m.to2) m.to2 = tg.clone(); else m.to2.copy(tg); _w.copy(m.v).normalize(); var tk = m.turn * (1 + m.t * 1.6); _w.lerp(_v, 1 - Math.exp(-tk * dt)).normalize(); var sp = m.v.length(); sp = M.damp(sp, m.speed, 3.5, dt); m.v.copy(_w).multiplyScalar(sp); if (L < sp * dt + (m.mine ? .8 : 1.1) + (m.foe && m.foe.r ? m.foe.r * .5 : 0)) { boom = true; foe = m.foe; } } else { _w.copy(m.v).normalize(); m.v.copy(_w).multiplyScalar(M.damp(m.v.length(), m.speed, 3.5, dt)); }
+        if (tg) { _v.subVectors(tg, m.p); var L = _v.length(); if (m.foe && m.foe.vel && m.mine) _v.addScaledVector(m.foe.vel, Math.min(1, L / m.speed) * .8); _v.normalize(); if (!m.to2) m.to2 = tg.clone(); else m.to2.copy(tg); _w.copy(m.v).normalize(); var tk = m.turn * (1 + m.t * 1.6) * (1 - .85 * (m.sk || 0)); _w.lerp(_v, 1 - Math.exp(-tk * dt)).normalize(); var sp = m.v.length(); sp = M.damp(sp, m.speed, 3.5, dt); m.v.copy(_w).multiplyScalar(sp); if (L < sp * dt + (m.mine ? .8 : 1.1) + (m.foe && m.foe.r ? m.foe.r * .5 : 0)) { boom = true; foe = m.foe; } } else { _w.copy(m.v).normalize(); m.v.copy(_w).multiplyScalar(M.damp(m.v.length(), m.speed, 3.5, dt)); }
         // they weave like a shoal
         m.wob += dt * 9; _w.copy(m.v).normalize(); _o.set(-_w.z, 0, _w.x); m.v.addScaledVector(_o, Math.cos(m.wob) * 34 * dt * (m.mine ? 1 : .25)); m.v.y += Math.sin(m.wob * 1.3) * 26 * dt * (m.mine ? 1 : .2);
       } else m.v.y += (m.mine ? 9 : 2) * dt;
@@ -103,6 +110,6 @@
   C.step = function (dt) { stepShots(dt); stepMissiles(dt); };
   // drawn every frame: a bolt is a hot dart with a glow riding it
   var tail = new V3(), DARTS = { bolt: { w: .16, len: 5, col: [1.5, 3.1, 8] }, heavy: { w: .42, len: 8, col: [1.8, 3.6, 9] }, rivet: { w: .035, len: 2.4, col: [8, 3.4, .9] }, bullet: { w: .03, len: 4.5, col: [7, 4.2, 1.5] }, shell: { w: .10, len: 7, col: [9, 3.6, 1] }, flare: { w: .17, len: 2.4, col: [9, 2.4, .7] }, slag: { w: .8, len: 9, col: [7, 2.4, .45] }, spit: { w: .15, len: 2.6, col: [8, 3.4, .7] } };
-  SR.on('ribbons', function () { for (var i = 0; i < C.shots.length; i++) { var s = C.shots[i], k = DARTS[s.kind] || DARTS.bullet, L = Math.min(k.len, s.o.distanceTo(s.p)); if (L < .2) continue; tail.copy(s.p).addScaledVector(s.d, -L); if (s.kind === 'slag') { F.flame(s.p, tail, k.w, k.col, 1); F.glow(s.p.x, s.p.y, s.p.z, 1.7, [8, 3.2, .8], .035, 1); continue; } F.line(tail, s.p, k.w, k.col, 1, s.kind === 'bolt' || s.kind === 'heavy' ? 3 : 0); } });
+  SR.on('ribbons', function () { for (var i = 0; i < C.shots.length; i++) { var s = C.shots[i], k = DARTS[s.kind] || DARTS.bullet, L = Math.min(k.len, s.o.distanceTo(s.p)); if (L < .2) continue; tail.copy(s.p).addScaledVector(s.d, -L); if (s.kind === 'slag') { F.flame(s.p, tail, k.w, k.col, 1); F.glow(s.p.x, s.p.y, s.p.z, 1.7, [8, 3.2, .8], .035, 1); continue; } F.tracer(s.p, tail, k.w, k.col, s.kind === 'bolt' || s.kind === 'heavy' ? 3 : 0); } });
   C.clear = function () { C.shots.length = 0; C.missiles.forEach(function (m) { m.trail.end(); F.drop(m.glow); }); C.missiles.length = 0; C.aim.foe = C.aim.lock = null; };
 })();

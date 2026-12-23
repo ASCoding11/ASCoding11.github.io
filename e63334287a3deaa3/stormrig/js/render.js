@@ -183,9 +183,9 @@
       cloud: { cov: 0.5, soft: 0.22, scale: 1, k: 0.95, lit: [1.7, 1.16, 0.72], dark: [0.26, 0.27, 0.36] }, ceil: [620, 0.95], rain: 0, wet: 0.25, sea: { swell: 0.75, deep: '#0d3040', shallow: '#2f7f7c', foam: 0.8 }, env: 1,
       look: { exp: 1.02, lift: 1.3, sat: 1.1, cool: [-0.016, 0.003, 0.028], warm: [1.07, 1.0, 0.9], con: 1.08, vig: 0.3, bloom: 0.12, glow: 1.1 } },
     // the raid: storm at dusk. Slate blue, a sulphur break low in the west, every lamp a warm hole in it
-    storm: { beams: .6, sun: [-0.7, 0.26, -0.3], sunCol: '#c3b08a', sunI: 1.25, zenith: '#1d2836', horizon: '#8a8a72', ground: '#141b22', hemiSky: '#7f95b0', hemiGround: '#39424a', hemiI: 0.95, fog: '#6d7476', fogD: 0.0011, fogH: 220, haze: 0.9,
-      cloud: { cov: 0.26, soft: 0.42, scale: 1.25, k: 1, lit: [0.5, 0.52, 0.52], dark: [0.055, 0.07, 0.1] }, ceil: [430, 0.8], rain: 0.85, wet: 1, sea: { swell: 1.9, deep: '#0a1d26', shallow: '#2a4f50', foam: 1.3 }, env: 0.9,
-      look: { exp: 1.42, lift: 1.35, sat: 1.06, cool: [-0.018, 0.004, 0.036], warm: [1.08, 1.0, 0.88], con: 1.1, vig: 0.36, bloom: 0.16, glow: 0.9 } },
+    storm: { beams: .6, sun: [-0.66, 0.24, 0.42], sunCol: '#c99c5c', sunI: 1.05, zenith: '#0e1622', horizon: '#74613a', ground: '#0a0f14', hemiSky: '#6a84aa', hemiGround: '#262e38', hemiI: 1.0, fog: '#26313b', fogD: 0.0008, fogH: 220, haze: 0.34,
+      cloud: { cov: 0.09, soft: 0.45, scale: 1.25, k: 1, lit: [0.125, 0.14, 0.17], dark: [0.013, 0.019, 0.031] }, ceil: [430, 0.8], rain: 0.85, wet: 1, sea: { swell: 1.9, deep: '#0a1d26', shallow: '#2a4f50', foam: 1.3 }, env: 0.9,
+      look: { exp: 1.32, lift: 1.12, sat: 1.08, cool: [-0.018, 0.004, 0.036], warm: [1.08, 1.0, 0.88], con: 1.1, vig: 0.36, bloom: 0.16, glow: 0.9 } },
     // inside the storm: walls of cloud all round and one tall well of pale light down the middle
     eye: { beams: .5, sun: [0.18, 0.93, 0.3], sunCol: '#e8e6c6', sunI: 1.9, zenith: '#56707a', horizon: '#3d4a50', ground: '#10171c', hemiSky: '#9fb6b8', hemiGround: '#2c3a40', hemiI: 0.9, fog: '#5f6f73', fogD: 0.00125, fogH: 300, haze: 0.7,
       cloud: { cov: 0.18, soft: 0.45, scale: 1.1, k: 1, lit: [0.62, 0.66, 0.6], dark: [0.05, 0.065, 0.085] }, ceil: [520, 0.35], rain: 0.5, wet: 1, sea: { swell: 2.4, deep: '#08191f', shallow: '#305a58', foam: 1.5 }, env: 0.95,
@@ -199,8 +199,12 @@
       cloud: { cov: 0.9, soft: 0.1, scale: 1, k: 0, lit: [0, 0, 0], dark: [0, 0, 0] }, ceil: [600, 1], rain: 0, wet: 0.35, sea: { swell: 0.02, deep: '#06181b', shallow: '#0e3a3a', foam: 0 }, env: 0.5,
       look: { exp: 1.5, lift: 1.5, sat: 1.08, cool: [-0.012, 0.006, 0.026], warm: [1.08, 1.0, 0.86], con: 1.08, vig: 0.42, bloom: 0.17, glow: 0.85 } }
   };
-  R.setAtmos = function (name, over) {
-    var a = Object.assign({}, R.ATMOS[name] || R.ATMOS.home, over); R.atmos = a; R.atmosName = name;
+  R.setAtmos = function (name, over) { if (R._wx) { R._wx(); R._wx = null; } R.atmosName = name; wear(Object.assign({}, R.ATMOS[name] || R.ATMOS.home, over)); R.makeEnv(); SR.emit('atmos', R.atmos); };
+  // one weather turning into another over some seconds. What shiny things mirror is made again only four times on the way
+  function mix(a, b, k) { if (typeof b === 'number') return a + (b - a) * k; if (typeof b === 'string') { var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), c = function (s) { return Math.round(M.lerp(x >> s & 255, y >> s & 255, k)) << s; }; return '#' + (c(16) + c(8) + c(0) + 16777216).toString(16).slice(1); } if (Array.isArray(b)) return b.map(function (v, i) { return mix(a[i], v, k); }); if (b && typeof b === 'object') { var o = {}; for (var n in b) o[n] = a[n] == null ? b[n] : mix(a[n], b[n], k); return o; } return k < .5 ? a : b; }
+  R.weather = function (name, sec, over) { if (R._wx) { R._wx(); R._wx = null; } var A = R.atmos, B = Object.assign({}, R.ATMOS[name], over), t = 0, q = 0, h = { done: false }; R.atmosName = name; R._wx = SR.on('drawn', function (dt) { if (SR.G.paused) return; t += dt; var k = Math.min(1, t / sec), n = Math.floor(k * 4); wear(mix(A, B, M.smooth(k))); SR.emit('atmos', R.atmos); if (n !== q) { q = n; R.makeEnv(); } if (k >= 1) { h.done = true; R._wx(); R._wx = null; } }); return h; };
+  function wear(a) {
+    R.atmos = a;
     R.sunDir.set(a.sun[0], a.sun[1], a.sun[2]).normalize();
     var u = R.skyU; u.uSunDir.value.copy(R.sunDir); u.uZenith.value.copy(SR.col(a.zenith)); u.uHorizon.value.copy(SR.col(a.horizon)); u.uSunCol.value.copy(SR.col(a.sunCol)); if (a.inside) u.uSunCol.value.setScalar(0); u.uGround.value.copy(SR.col(a.ground)); u.uHaze.value = a.haze;
     var cu = R.cloudU, cl = a.cloud; cu.uCloud.value.set(cl.cov, cl.soft, cl.scale, cl.k); cu.uCloudLit.value.fromArray(cl.lit); cu.uCloudDark.value.fromArray(cl.dark); cu.uCeil.value.set(a.ceil[0], a.ceil[1], 0, 0);
@@ -209,8 +213,7 @@
     var f = R.fogU.value, z = u.uZenith.value, hz = u.uHorizon.value, sc = u.uSunCol.value;
     f[0] = z.r; f[1] = z.g; f[2] = z.b; f[3] = hz.r; f[4] = hz.g; f[5] = hz.b; f[6] = sc.r * a.haze; f[7] = sc.g * a.haze; f[8] = sc.b * a.haze; f[9] = R.sunDir.x; f[10] = R.sunDir.y; f[11] = R.sunDir.z; f[12] = 0; f[13] = 1 / a.fogH; f[14] = 0;
     R.renderer.toneMappingExposure = a.look.exp * 0.86; if (R.post) R.post.look(a.look); R.sky.visible = !a.inside;
-    R.makeEnv(); SR.emit('atmos', a);
-  };
+  }
   // what shiny things mirror. Outside, the sky; inside, darkness with a few warm lamps in it
   R.makeEnv = function () {
     var a = R.atmos, es = new T.Scene(), junk = [];

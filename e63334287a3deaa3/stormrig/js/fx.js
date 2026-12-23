@@ -115,6 +115,11 @@
   // a flame or jet: wide at a, gone at b
   var _fl = new Float32Array(18); F.flame = function (a, b, w, col, al, look) { for (var i = 0; i < 6; i++) { var u = i / 5; _fl[i * 3] = a.x + (b.x - a.x) * u; _fl[i * 3 + 1] = a.y + (b.y - a.y) * u; _fl[i * 3 + 2] = a.z + (b.z - a.z) * u; } strip(_fl, 6, function (i) { var u = i / 5; return w * (0.55 + 0.6 * Math.min(1, u * 5)) * (1 - 0.72 * u); }, col, function (i) { var u = i / 5; return al * (i ? 1 : 0.4) * (1 - u) * (1 - u * 0.3); }, look || 0); };
 
+  // a shot in the air: rounded at the head, drawn out thin behind, and never a plank across the eye when it passes close
+  var TW = [.25, 1, .92, .66, .38, .1], TA = [0, 1, .9, .55, .22, 0], TU = [0, .05, .2, .45, .72, 1]; F.tracer = function (a, b, w, col, look) {
+    var c = R.camera.position, dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, q = Math.max(0, Math.min(1, ((c.x - a.x) * dx + (c.y - a.y) * dy + (c.z - a.z) * dz) / (dx * dx + dy * dy + dz * dz + 1e-6))), k = Math.max(0, Math.min(1, (Math.hypot(a.x + dx * q - c.x, a.y + dy * q - c.y, a.z + dz * q - c.z) - .9) / 3.6)); if (k <= 0) return;
+    for (var i = 0; i < 6; i++) { _fl[i * 3] = a.x + dx * TU[i]; _fl[i * 3 + 1] = a.y + dy * TU[i]; _fl[i * 3 + 2] = a.z + dz * TU[i]; } strip(_fl, 6, function (i) { return w * TW[i]; }, col, function (i) { return k * TA[i]; }, look || 0); };
+
   // ---- trails: a line left behind something. t = F.trail({ col, w, life, n, look, a }); t.add(x, y, z, k); t.end() lets it fade away
   var trails = [];
   F.trail = function (o) {
@@ -147,7 +152,7 @@
   // ---- tracers: short bright darts that really cross the air
   var darts = [];
   F.dart = function (a, b, o) { o = o || {}; var L = a.distanceTo(b); if (L < 0.5) return; darts.push({ a: a.clone(), d: b.clone().sub(a).divideScalar(L), L: L, t: 0, sp: o.speed || 260, len: o.len || 5, w: o.w || 0.05, col: o.col || [6, 3.6, 1.3] }); if (darts.length > 60) darts.shift(); };
-  function drawDarts(dt) { for (var i = darts.length - 1; i >= 0; i--) { var d = darts[i]; d.t += dt * d.sp; var h = Math.min(d.L, d.t), t = Math.max(0, d.t - d.len); if (t >= d.L) { darts.splice(i, 1); continue; } _bp.copy(d.a).addScaledVector(d.d, t); _bq.copy(d.a).addScaledVector(d.d, h); F.line(_bp, _bq, d.w, d.col, 1, 0); } }
+  function drawDarts(dt) { for (var i = darts.length - 1; i >= 0; i--) { var d = darts[i]; d.t += dt * d.sp; var h = Math.min(d.L, d.t), t = Math.max(0, d.t - d.len); if (t >= d.L) { darts.splice(i, 1); continue; } _bp.copy(d.a).addScaledVector(d.d, t); _bq.copy(d.a).addScaledVector(d.d, h); F.tracer(_bq, _bp, d.w, d.col, 0); } }
 
   // ================================================================== light in the air: cones, and halos round lamps
   var CN = 48, CG, CP, cones = [], CMX = 0;
