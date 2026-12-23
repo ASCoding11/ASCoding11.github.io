@@ -57,7 +57,7 @@ def make():
                 u -= (cw + .24) * h
             neon(R, s, x, 3.55, -.376, PI, h, col, r=.011, off=.03, out=True, glow=7)
         for i in range(4): x = x0 + (x1 - x0) * (i + .5) / 4; R.cyl(x, 3.052, -.3, .07, .01, 'out:paint', '#ffe2b8', 12, glow=6); k = lin('#ffdcae'); p = R._p((x, 3.0, -.55)); R.signs.append([*[round(float(v), 3) for v in p], .75, *[round(float(v), 3) for v in k / k.max()]])
-    dress(R, -W + .1, W, [w1, dr, w2, kw], [("NELL'S", -3.1, .5, '#ff4a30'), ('DINER', 1.2, .5, '#ff4a30'), ('24 HOURS', 5.0, .24, '#63d8ff')], {dr: 1, 'low': {kw: 1.7}})
+    dress(R, -W + .1, W, [w1, dr, w2, kw], [("NELL'S", 1.7, .5, '#ff4a30'), ('DINER', -1.2, .5, '#ff4a30'), ('24 HOURS', -5.0, .24, '#63d8ff')], {dr: 1, 'low': {kw: 1.7}})
     im, d = pic(300, 420, '#f3e7c6'); d.rectangle([12, 12, 288, 408], outline='#8e1c1a', width=6); text(d, (150, 60), 'TODAY', font('AlfaSlabOne', 44), '#8e1c1a'); [text(d, (150, 125 + i * 52), t, font('Oswald', 32), '#3a2018') for i, t in enumerate(('Split pea soup', 'Meatloaf & mash', 'Tuna melt', 'Cherry pie', 'Bottomless cup'))]; f = R.decal(im, (2.95, 1.0, -.05), (2.3, 1.0, -.05), (2.3, 1.9, -.05), (2.95, 1.9, -.05), size=(200, 280)); f.out = True
     # ------------------------------------------------ the side street's front, and the room itself
     with S():
@@ -93,7 +93,7 @@ def make():
         for i, z in enumerate((.35, 2.6, 4.75, 7.0)): caddy(R, 6.0, z, PI / 2, 1.026)
         mug(R, 5.85, 1.026, 1.5); plate(R, 5.86, 1.026, 1.75); mug(R, 5.85, 1.026, 6.1); R.prop('strawberry_chocolate_cake', 6.05, 1.026, 3.7); R.lathe([(0, 0), (.17, 0), (.17, .012), (.02, .02)], 6.05, 1.02, 3.7, 'chrome', None, 18)
         # the end by the window: the till and the pastry case
-        R.box(7.0, 0, -1.35, 1.1, .95, .5, 'quilt', None, bevel=.004); R.box(7.0, .95, -1.35, 1.14, .04, .54, 'laminate2', '#d9d3c2', bevel=.006); R.solid(7.0, 0, -1.35, 1.1, 1.0, .5, 0, 'metal', cover=True); R.prop('CashRegister_01', 6.05, 1.026, -.95, -PI / 2)
+        R.box(7.0, 0, -1.35, 1.1, .95, .5, 'quilt', None, bevel=.004); R.box(7.0, .95, -1.35, 1.14, .04, .54, 'laminate2', '#d9d3c2', bevel=.006); R.solid(7.0, 0, -1.35, 1.1, 1.0, .5, 0, 'metal', cover=True); R.prop('CashRegister_01', 6.05, 1.026, -.95, -PI / 2, s=.72)
         for y in (.0, .2, .4): R.box(7.0, .99 + y, -1.35, 1.04, .008, .42, 'steel', bevel=0)
         for sx in (-.52, .52): R.box(7.0 + sx, .99, -1.35, .02, .42, .44, 'chrome', bevel=.002)
         R.glass((6.5, 1.0, -1.57), (7.5, 1.0, -1.57), (7.5, 1.4, -1.57), (6.5, 1.4, -1.57)); R.spot((7.0, 1.38, -1.35), (0, -1, 0), .35, '#ffe2b8', 80, .5, .05, 'A'); R.prop('croissant', 6.7, 1.0, -1.4, .4); R.prop('croissant', 6.88, 1.0, -1.32, 1.2); R.prop('carrot_cake', 7.25, 1.0, -1.35); R.prop('hamburger_buns', 6.8, 1.2, -1.35, .2)

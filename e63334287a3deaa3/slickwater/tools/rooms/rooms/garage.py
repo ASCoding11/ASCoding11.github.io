@@ -247,5 +247,5 @@ def make():
     for a_, b_ in (((-W, ZP + .15), (-W, ZB)), ((-W, ZB), (XM - .1, ZB)), ((XM + .06, ZB), (W, ZB)), ((W, ZB), (W, ZP + .15))): footdirt(R, a_, b_, .22)
     # ---- the places the game uses
     R.point('plan', cx, 0, cz - 1.05, 0, kind='plan'); R.point('bench', W - 1.15, 0, 5.2, PI / 2, kind='bench'); R.point('roller', 1.1, 1.25, .3, 0, kind='button'); R.point('light', .7, 1.3, .3, 0, kind='switch'); switch(R, .72, 1.3, .3, 0); switch(R, 3.0 - .08, 1.3, ZP + .16, 0); R.box(1.1, 1.16, .33, .1, .18, .06, 'paint', '#d9b33c', bevel=.008); R.cyl(1.1, 0, 0, .001, .001, 'paint') if False else [R.tube([(1.1, y, .355), (1.1, y, .372)], .02, 'plastic', c, n=12) for y, c in ((1.29, '#2f8a4a'), (1.21, '#b3261e'))]
-    for n_, x, z, q in (('odell', 7.6, 6.0, PI / 2), ('nell', 4.2, 12.6, 0), ('crew0', -3.4, 13.4, -2.6), ('crew1', -1.0, 12.9, 1.2), ('in', 0, 1.6, 0)): R.point(n_, x, 0, z, q, kind='stand')
+    for n_, x, z, q in (('odell', 7.6, 6.0, PI / 2), ('nell', 4.2, 12.6, 0), ('mara', 5.9, 7.6, -PI / 2), ('crew0', -3.4, 13.4, -2.6), ('crew1', -1.0, 12.9, 1.2), ('in', 0, 1.6, 0)): R.point(n_, x, 0, z, q, kind='stand')
     return R
