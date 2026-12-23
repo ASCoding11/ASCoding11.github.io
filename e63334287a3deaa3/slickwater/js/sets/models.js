@@ -200,7 +200,7 @@
   function truss(n) { return function (g) { [4.5, 6.62].forEach(function (y) { bar(g, [0, y, 0], [10.2, y, 0], 0.045, n, GALV, 'galv'); }); if (n > 4) for (var i = 0; i < 6; i++) bar(g, [i * 1.7, i % 2 ? 6.62 : 4.5, 0], [(i + 1) * 1.7, i % 2 ? 4.5 : 6.62, 0], 0.022, 5, GALV, 'galv'); }; }
   def('truss', [truss(7), truss(3)], [40, 240], { rad: 6, cy: 5.5 });
 
-  def('pipe', [function (g) { bar(g, [0, 0.2, 0], [0, 10.4, 0], 0.07, 7, sc(DARK, 2), 'dull'); [1.5, 4.5, 7.5].forEach(function (y) { box(g, 0, y, 0, 0.18, 0.06, 0.2, DARK, 'dull'); }); bar(g, [0, 0.3, 0], [0.18, 0.12, 0], 0.07, 7, sc(DARK, 2), 'dull'); }, function (g) { bar(g, [0, 0.2, 0], [0, 10.4, 0], 0.07, 3, sc(DARK, 2), 'dull'); }], [30, 160], { rad: 5.4, cy: 5.2 });
+  def('wallpipe', [function (g) { bar(g, [0, 0.2, 0], [0, 10.4, 0], 0.07, 7, sc(DARK, 2), 'dull'); [1.5, 4.5, 7.5].forEach(function (y) { box(g, 0, y, 0, 0.18, 0.06, 0.2, DARK, 'dull'); }); bar(g, [0, 0.3, 0], [0.18, 0.12, 0], 0.07, 7, sc(DARK, 2), 'dull'); }, function (g) { bar(g, [0, 0.2, 0], [0, 10.4, 0], 0.07, 3, sc(DARK, 2), 'dull'); }], [30, 160], { rad: 5.4, cy: 5.2 });
   def('walllamp', [function (g) { bar(g, [0, 0, 0], [0, 0.12, 0.5], 0.03, 6, DARK, 'dull'); S.lathe(g, 0, 0.55, [[0.24, -0.04], [0.2, 0.06], [0.07, 0.14], [0, 0.18]], 12, col('#33493f'), 'paint'); S.lathe(g, 0, 0.55, [[0.0, -0.1], [0.09, -0.07], [0.1, -0.02]], 8, LAMP, 'lamp'); }], [120], { rad: 0.8, cy: 0 });
 
   // ------------------------------------------------------------------ boards for pictures (Lot.sign goes in front): 1 by 1 m, made as big as you like

@@ -322,7 +322,7 @@
       if (yy < hh) { hitT = tt0; break; }
       prevT = tt0; tt0 += Math.max(0.4, (yy - hh) * 0.6);
     }
-    var res = _res;
+    var res = opts && opts.res || _res;   // (shared by every call: one who casts while another still reads theirs passes its own)
     if (hitT >= 0) {
       var a = prevT, c = hitT;
       for (var it = 0; it < 8; it++) { var m = (a + c) / 2; if (oy + dy * m < W.terrainH(ox + dx * m, oz + dz * m)) c = m; else a = m; }
@@ -350,9 +350,10 @@
   W.los = function (ax, ay, az, bx, by, bz) {
     var dx = bx - ax, dy = by - ay, dz = bz - az, L = Math.sqrt(dx * dx + dy * dy + dz * dz);
     if (L < 0.01) return true;
-    var h = W.ray(ax, ay, az, dx / L, dy / L, dz / L, L - 0.05, { noWater: true, skip: skipSoft });
+    var h = W.ray(ax, ay, az, dx / L, dy / L, dz / L, L - 0.05, LOS);
     return !h;
   };
+  var LOS = { noWater: true, skip: skipSoft, res: {} };   // (its own result: a bullet's sound asks this while the bullet's hit is still being read)
   function skipSoft(b) { return b.see; }   // see-through boxes (railings, foliage) don't block sight
 
   // ------------------------------------------------------------------ navigation grid (1 m cells) + A*

@@ -276,7 +276,7 @@
     const d = Math.max(0.01, Math.hypot(best.x - P.pos.x, best.z - P.pos.z)), tx = (P.pos.x - best.x) / d, tz = (P.pos.z - best.z) / d;
     const behind = Math.sin(best.h) * tx + Math.cos(best.h) * tz < 0.15, unaware = best.state !== 'combat';
     const killed = best.hit(behind || unaware ? 999 : 90, false, fx, fz, true, { x: best.x - fx * 0.25, y: best.y + 1.3 - best.crouch * 0.4, z: best.z - fz * 0.25, f: MO.TUNE.enemy.fall.melee, kind: 'melee' });
-    A && A.play('melee_hit', { x: best.x, y: best.y + 1.3, z: best.z, vol: 1 }); MO.fx.impact(best.x - fx * 0.3, best.y + 1.45 - best.crouch * 0.4, best.z - fz * 0.3, -fx, 0.2, -fz, 'cloth'); MO.emit('hit', false, killed);      // (dust off his coat: a blunt blow draws no blood)
+    A && A.play('melee_hit', { x: best.x, y: best.y + 1.3, z: best.z, vol: 1 }); MO.fx.impact(best.x - fx * 0.3, best.y + 1.45 - best.crouch * 0.4, best.z - fz * 0.3, -fx, 0.2, -fz, 'cloth'); MO.emit('hit', false, killed, killed && (behind || unaware));      // (dust off his coat: a blunt blow draws no blood)
     MO.buzz(110, 1); MO.fx.jolt(0.55); P.kickP -= 0.022; P.kickY -= 0.034; P.kickR -= 0.022; P.lungeT = 0; P.vel.x *= 0.15; P.vel.z *= 0.15;      // the blow stops you dead: the view knocked back the other way
     if (killed && (behind || unaware)) MO.emit('msg', MO.T('Silent takedown'));
   }

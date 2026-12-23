@@ -21,7 +21,7 @@ window.FlickerwoodWardrobe = function (X) {
 const { C, store, $, GLIM_A, GLIM_B, GLIM_PAL, turnCW, flipH, flipV } = X;
 const GAME = 'flickerwood';
 const SLOTS = [['kit', 'k', 'Kits'], ['hat', 'h', 'Hats'], ['face', 'f', 'Face'], ['trail', 't', 'Trails']];
-const LIST = {}; for (const [s] of SLOTS) LIST[s] = C.gameItems(GAME, s);
+const LIST = {}; for (const [s] of SLOTS) LIST[s] = window.GameShop ? GameShop.mine(C.gameItems(GAME, s)) : C.gameItems(GAME, s);   // while the shop is open, only what this player has won (../gameshop.js)
 
 // ================================================================ KITS
 // pal: new colours for Glim's letters (o, O middle; d head and antennae; e eyes; w, W wings; never y, Y, the glowing
@@ -186,7 +186,7 @@ function buildUI() {
   $('bar').insertBefore(b, $('bHelp'));
   b.addEventListener('click', e => { e.stopPropagation(); open(); b.blur(); });
   const sec = document.createElement('div'); sec.id = 'fwWr'; sec.hidden = true; sec.setAttribute('role', 'dialog'); sec.setAttribute('aria-modal', 'true'); sec.setAttribute('aria-labelledby', 'fwWrH');
-  sec.innerHTML = '<div class="card"><div class="hd"><h2 id="fwWrH">WARDROBE<span class="cap">CAPTAINS</span></h2><button id="fwWrDone" type="button" class="cta">DONE</button></div>' +
+  sec.innerHTML = '<div class="card"><div class="hd"><h2 id="fwWrH">WARDROBE<span class="cap gs-cap">CAPTAINS</span></h2><button id="fwWrDone" type="button" class="cta">DONE</button></div>' +
     '<div class="body"><div class="pv"><canvas id="fwWrPv" width="34" height="34"></canvas><div><b id="fwWrName"></b><small id="fwWrDesc"></small></div></div>' +
     '<div><div class="tabs" id="fwWrTabs" role="group"></div><div class="grid" id="fwWrGrid"></div></div></div></div>';
   document.body.appendChild(sec);
@@ -246,6 +246,7 @@ function drawPreview() {
   picture(g, worn, P[2], Math.floor(pvT * 14) % 2, P[0], P[1]);
 }
 function access() {
+  worn = readLook();
   const on = !!X.on;
   if (on) buildUI();
   const el = $('bWr'); if (el) el.hidden = !on;

@@ -118,7 +118,7 @@
 
   // ------------------------------------------------------------------ the one material
   var HEAD = [
-    'attribute vec4 aux; uniform highp sampler2D tCar; uniform highp sampler2D tMat; uniform float uNight; flat varying float vNum;',
+    'attribute vec4 aux; uniform highp sampler2D tCar; uniform highp sampler2D tMat; uniform float uNight; flat varying float vNum; flat varying ivec2 vHit;',
     'varying vec4 vCol; varying vec4 vSurf; varying vec4 vPos; varying vec3 vGlow; varying vec2 vDent;',
     'vec4 carAt(int row, int k){ return texelFetch(tCar, ivec2(k, row), 0); }'
   ].join('\n');
@@ -136,27 +136,29 @@
     '  if (g == 11) return vec3(1.0, 0.86, 0.55) * b.w * mix(0.9, 2.2, uNight); if (g == 12) return vec3(1.0, 0.42, 0.05) * a.y * 1.2;',
     '  return vec3(0.0);',
     '}'].join('\n');
-  // knocks push the skin in, in a rounded hollow with a crumpled edge. What lies behind goes along (e shrinks along the push), or the
+  // knocks push the skin in, in a rounded hollow with a crumpled edge. What lies behind goes along (the first 35 cm by exactly as much), or the
   // skin would come out through the grille; the folds are never deeper than a hand, or the metal would look like torn paper
   var DENT = [
-    'float crumple(vec3 p){ return sin(p.x * 9.0 + sin(p.y * 11.0) * 1.3) * 0.6 + sin(p.y * 13.0 + p.x * 5.0 + sin(p.z * 6.0) * 1.2) * 0.4; }',
+    'float crumple(vec3 p, float d){ vec2 q = d < 1.5 ? p.xy : d < 3.5 ? p.zy : p.xz; return sin(q.x * 9.0 + sin(q.y * 11.0) * 1.3) * 0.6 + sin(q.y * 13.0 + q.x * 5.0) * 0.4; }',
     'vec3 dented(vec3 p, int row, int n, out float amt){ vec3 o = p; amt = 0.0;',
-    '  for (int i = 0; i < 8; i++) { if (i >= n) break; vec4 q = carAt(row, 4 + i); float dirn = floor(q.w), dep = fract(q.w), r = 0.28 + dep * 1.5; vec3 e = p - q.xyz; if (dirn < 1.5) { e.x *= 0.62; e.z *= 0.45; } else if (dirn < 3.5) { e.z *= 0.62; e.x *= 0.45; } else e.y *= 0.45; float k = clamp(1.0 - dot(e, e) / (r * r), 0.0, 1.0); k = k * k * (3.0 - 2.0 * k);',
+    '  for (int i = 0; i < 8; i++) { if (i >= n) break; vec4 q = carAt(row, 4 + i); float dirn = floor(q.w), dep = fract(q.w), r = 0.28 + dep * 1.5; vec3 e = p - q.xyz; if (dirn < 1.5) { e.x *= 0.62; e.z = max(0.0, abs(e.z) - 0.35) * 0.6; } else if (dirn < 3.5) { e.z *= 0.62; e.x = max(0.0, abs(e.x) - 0.25) * 0.8; } else e.y = max(0.0, abs(e.y) - 0.2) * 0.8; float k = clamp(1.0 - dot(e, e) / (r * r), 0.0, 1.0); k = k * k * (3.0 - 2.0 * k);',
     '    vec3 v = dirn < 0.5 ? vec3(0., .12, -1.) : dirn < 1.5 ? vec3(0., .12, 1.) : dirn < 2.5 ? vec3(-1., 0., 0.) : dirn < 3.5 ? vec3(1., 0., 0.) : vec3(0., -1., 0.);',
-    '    float f = crumple(p); o += v * k * (dep * 1.15 + min(dep * 0.6, 0.12) * f); if (dirn < 1.5) o.y += k * dep * (0.42 * smoothstep(0.55, 0.95, p.y) * (1.0 + f) - 0.30 * smoothstep(0.5, 0.2, p.y)); amt = max(amt, k * min(1.0, dep * 6.0)); }',
+    '    float f = crumple(p, dirn); o += v * k * (dep * 1.15 + min(dep * 0.6, 0.12) * f); if (dirn < 1.5) o.y += k * dep * (0.42 * smoothstep(0.55, 0.95, p.y) * (1.0 + f) - 0.30 * smoothstep(0.5, 0.2, p.y)); amt = max(amt, k * min(1.0, dep * 6.0)); }',
     '  return o; }'].join('\n');
+  // the same hollow as a height for the light, pixel by pixel: a flat door has too few corners to show it by its shape alone
+  var HOLLOW = DENT.split('\n')[0] + '\nfloat hollow(vec3 p, int row, int n){ float h = 0.0; for (int i = 0; i < 8; i++) { if (i >= n) break; vec4 q = texelFetch(tCar, ivec2(4 + i, row), 0); float dirn = floor(q.w), dep = fract(q.w), r = 0.28 + dep * 1.5; vec3 e = p - q.xyz; if (dirn < 1.5) { e.x *= 0.62; e.z = max(0.0, abs(e.z) - 0.35) * 0.6; } else if (dirn < 3.5) { e.z *= 0.62; e.x = max(0.0, abs(e.x) - 0.25) * 0.8; } else e.y = max(0.0, abs(e.y) - 0.2) * 0.8; float k = clamp(1.0 - dot(e, e) / (r * r), 0.0, 1.0); k = k * k * (3.0 - 2.0 * k); h -= k * (dep * 1.15 + min(dep * 0.6, 0.12) * crumple(p, dirn)); } return h; }';
   function vert(sh, clear) {
     sh.vertexShader = HEAD + '\n' + GLOW + '\n' + DENT + '\n' + sh.vertexShader
       .replace('#include <begin_vertex>', ['#include <begin_vertex>',
         '  int row = int(getIndirectIndex(gl_DrawID)), mi = int(aux.x + 0.5); ivec2 mr = ivec2(0, mi); vec4 m0 = texelFetch(tMat, mr, 0), m1 = texelFetch(tMat, mr + ivec2(1, 0), 0), c0 = carAt(row, 0), c3 = carAt(row, 3);',
-        '  vec3 lp = position * ' + SC.toFixed(6) + '; float dam = 0.0; int nd = int(c3.w + 0.5); if (nd > 0) { vec3 dp = dented(lp, row, nd, dam); if (m1.z > 12.5 && m1.z < 15.5) dp = mix(lp, dp, 0.72); transformed = dp / ' + SC.toFixed(6) + '; }',
+        '  vec3 lp = position * ' + SC.toFixed(6) + '; float dam = 0.0; int nd = int(c3.w + 0.5); if (nd > 0) { bool pl = m1.z > 12.5 && m1.z < 16.5; vec3 at = pl ? vec3(0.0, lp.yz) : lp, dp = lp + dented(at, row, nd, dam) - at; if (pl) dp.z += sign(lp.z) * 0.035 * dam; transformed = dp / ' + SC.toFixed(6) + '; }',
         '  int part = int(aux.w + 0.5); bool gone = part > 0 && ((int(c3.z + 0.5) >> part) & 1) == 1;',
-        '  vCol = vec4(mi == 0 ? c0.rgb : m0.rgb, m1.z); vSurf = vec4(m0.a, m1.x, m1.y, aux.y / 255.0); vPos = vec4(lp, aux.z / 255.0); vDent = vec2(dam, fract(c0.a)); vNum = floor(c0.a);',
+        '  vCol = vec4(mi == 0 ? c0.rgb : m0.rgb, m1.z); vSurf = vec4(m0.a, m1.x, m1.y, aux.y / 255.0); vPos = vec4(lp, aux.z / 255.0); vDent = vec2(dam, fract(c0.a)); vNum = floor(c0.a); vHit = ivec2(row, nd);',
         '  bool burnt = c3.z > 511.5; if (burnt) { vDent.y = -1.0; vSurf.yz = vec2(0.0); if (vCol.a > 12.5 && vCol.a < 15.5) { vCol.a = 0.0; vSurf.w = 1.0; } }',
         clear ? '  vGlow = vec3(0.0); if (gone) transformed = vec3(0.0);' : '  vGlow = gone ? vec3(0.0) : glowOf(int(m1.z + 0.5), row, m0.rgb); if (gone) { vCol.rgb *= 0.25; vSurf.x = 0.7; vSurf.z = 0.0; }'].join('\n'));
   }
   var FHEAD = [
-    'varying vec4 vCol; varying vec4 vSurf; varying vec4 vPos; varying vec3 vGlow; varying vec2 vDent; float cGap, cDirt; flat varying float vNum; uniform sampler2D tGlyph;',
+    'varying vec4 vCol; varying vec4 vSurf; varying vec4 vPos; varying vec3 vGlow; varying vec2 vDent; float cGap, cDirt; flat varying float vNum; flat varying ivec2 vHit; uniform sampler2D tGlyph; uniform highp sampler2D tCar;',
     // the number on a plate: q is the place on it (0 to 1). BCDHJLMPRTVXYZ only, so that it never spells anything
     'vec3 plateAt(vec2 q, float kind, vec3 bg){ vec3 ink = vec3(0.010, 0.020, 0.055); uint n = uint(vNum) * 2654435761u; n ^= n >> 13; float c = q.x * 7.0, i = floor(clamp(c, 0.0, 6.99)), g; uint d = (n >> uint(i * 3.0)) % 10u, l = (n >> uint(4.0 + i * 4.0)) % 14u;',
     '  bool letter = kind < 13.5 ? i < 2.5 : kind < 14.5 ? i < 0.5 || i > 5.5 : i < 1.5; g = letter ? 10.0 + float(l) : float(d); if (kind > 13.5 && kind < 14.5 && letter) g = i < 0.5 ? 18.0 : 11.0; if (kind > 14.5 && letter) g = i < 0.5 ? 11.0 : 17.0;',
@@ -169,7 +171,7 @@
   var BUMP = 'vec3 bumped(vec3 n, vec3 vp, float h){ vec3 sx = dFdx(vp), sy = dFdy(vp), r1 = cross(sy, n), r2 = cross(n, sx); float d = dot(sx, r1); vec3 g = sign(d) * (dFdx(h) * r1 + dFdy(h) * r2); return normalize(abs(d) * n - g); }';
   function frag(sh, clear) {
     var q = RP.R.qname, mirror = q !== 'low' && RP.CityLight.MIRROR;
-    sh.fragmentShader = FHEAD + '\n' + BUMP + '\n' + sh.fragmentShader
+    sh.fragmentShader = FHEAD + '\n' + HOLLOW + '\n' + BUMP + '\n' + sh.fragmentShader
       .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + (mirror ? RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR : ''))
       .replace('#include <color_fragment>', clear ? '#include <color_fragment>\n diffuseColor.rgb = vCol.rgb;' : ['#include <color_fragment>',
         '  { float w = max(fwidth(vSurf.w), 1e-4), g = vSurf.w * 0.012; cGap = clamp((0.17 - vSurf.w) / w + 0.5, 0.0, 1.0) * min(1.0, 0.34 / w); float soft = 1.0 - smoothstep(0.1, 0.9, vSurf.w);',
@@ -179,7 +181,7 @@
         '    if (burnt) { float a = cn(lp * 5.0) * 0.65 + cn(lp * 19.0) * 0.35, b = cn(lp * 41.0); cDirt = 1.0; diffuseColor.rgb = mix(vec3(0.022, 0.019, 0.017), mix(vec3(0.062, 0.036, 0.024), vec3(0.085, 0.078, 0.072), smoothstep(0.35, 0.8, cn(lp * 3.1 + 7.0))), smoothstep(0.30, 0.85, a + (lp.y - 0.9) * 0.22)) * (0.8 + 0.4 * b) * (1.0 - 0.85 * cGap); } }'].join('\n'))
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(vSurf.x, 0.92, ' + (clear ? '0.0' : 'max(cGap, cDirt * 0.8)') + ');')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vSurf.y' + (clear ? '' : ' * (1.0 - 0.8 * cDirt)') + ';')
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (clear ? '' : '  { float s = vCol.a > 12.5 && vCol.a < 15.5 ? 1.0 : clamp(vSurf.w, 0.0, 1.0); float h = -0.0016 * (1.0 - s) * (1.0 - s) * (1.0 - s); if (vDent.x > 0.0) h += 0.006 * vDent.x * (cn(vPos.xyz * 21.0) + 0.5 * cn(vPos.xyz * 47.0)); if (s < 1.0 || vDent.x > 0.0) normal = bumped(normal, -vViewPosition, h); }'))
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (clear ? '' : '  { float s = vCol.a > 12.5 && vCol.a < 15.5 ? 1.0 : clamp(vSurf.w, 0.0, 1.0); float h = -0.0016 * (1.0 - s) * (1.0 - s) * (1.0 - s); if (vHit.y > 0 && s > 0.0) h += hollow(vPos.xyz, vHit.x, vHit.y) + 0.006 * vDent.x * (cn(vPos.xyz * 21.0) + 0.5 * cn(vPos.xyz * 47.0)); if (s < 1.0 || vHit.y > 0) normal = bumped(normal, -vViewPosition, h); }'))
       .replace('#include <clearcoat_normal_fragment_begin>', '#include <clearcoat_normal_fragment_begin>\n#ifdef USE_CLEARCOAT\n clearcoatNormal = normal;\n#endif')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vGlow;')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>' + (clear ? '' : '\n material.clearcoat = vSurf.z * (1.0 - cGap) * (1.0 - 0.85 * cDirt) * (1.0 - 0.5 * vDent.x);'))
@@ -212,7 +214,7 @@
   C.init = function () {
     addSkins(); var men = {}; ['car', 'motorbike', 'ebike'].forEach(function (k) { men[k] = []; for (var i = 0; i < SIX; i++) men[k].push(figure(i, RIDERS[k])); });
     var q = RP.R.qname, no = 0, io = 0, nc = 0, ic = 0, ns = 0, is = 0, k, i; N = MAX[q]; REACH = C.REACH[q] || REACH.medium;
-    for (k in C.kinds) C.kinds[k].geo.forEach(function (g, i) { if (i < 8 && i % 2) { nc += g[0]; ic += g[1]; } else { no += g[0]; io += g[1]; } if (i === 4) { ns += g[0]; is += g[1]; } }); no += 24 * 340; io += 24 * 510; for (k in men) men[k].forEach(function (g) { no += g.attributes.position.count; io += g.index.count; });
+    for (k in C.kinds) C.kinds[k].geo.forEach(function (g, i) { if (i < 8 && i % 2) { nc += g[0]; ic += g[1]; } else { no += g[0]; io += g[1]; } if (i === 4) { ns += g[0]; is += g[1]; } }); no += Object.keys(C.kinds).length * 340; io += Object.keys(C.kinds).length * 510; for (k in men) men[k].forEach(function (g) { no += g.attributes.position.count; io += g.index.count; });
     car = new Float32Array(N * ROW * 4); tCar = new T.DataTexture(car, ROW, N, T.RGBAFormat, T.FloatType); tCar.needsUpdate = true;
     var mt = new Float32Array(C.mats.length * 8); C.mats.forEach(function (m, j) { var c = RP.col(m[1]); mt.set([c.r, c.g, c.b, m[2], m[3] ? 1 : 0, m[4], m[5], 0], j * 8); if (m[5] >= 20) mt[j * 8 + 4] = m[4]; }); tMat = new T.DataTexture(mt, 2, C.mats.length, T.RGBAFormat, T.FloatType); tMat.needsUpdate = true;
     O = new T.BatchedMesh(N, no, io, material(false)); G = new T.BatchedMesh(N, nc, ic, material(true)); [O, G].forEach(function (b) { b.sortObjects = false; b.frustumCulled = false; b.receiveShadow = true; }); O.name = 'cars'; G.name = 'cars glass'; G.renderOrder = 2; G.receiveShadow = true;
@@ -243,14 +245,16 @@
     if (S) { if (l < 2 && h.s < 0 && freeS.length) { h.s = freeS.pop(); S.setGeometryIdAt(h.s, D.s); S.setVisibleAt(h.s, true); } else if (l >= 2 && h.s >= 0) { S.setVisibleAt(h.s, false); freeS.push(h.s); h.s = -1; } }
     if (h.who >= 0) seatOf(h, l); if (on) place(h);
   };
-  var _m = new T.Matrix4(), _m2 = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3(SC, SC, SC), ONE = new T.Vector3(1, 1, 1);
+  var _m = new T.Matrix4(), _m2 = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3(SC, SC, SC), ONE = new T.Vector3(1, 1, 1), _r3 = new T.Vector3();
   function place(h) {   // (h.m: without the scale of the stored numbers)
     _m.copy(h.m).scale(_s); O.setMatrixAt(h.i, _m); G.setMatrixAt(h.i, _m); if (h.s >= 0) { S.setMatrixAt(h.s, _m); S._matricesTexture.needsUpdate = true; }
     O._matricesTexture.needsUpdate = G._matricesTexture.needsUpdate = true; if (h.w) rims(h);
     if (h.p >= 0) { var se = h.K.seat, R2 = RIDERS[h.kind]; _m2.makeTranslation(R2 ? 0 : se[0], R2 ? R2.hip : se[1], se[2]); _m.multiplyMatrices(h.m, _m2).scale(_s); O.setMatrixAt(h.p, _m); }
   }
+  // a helicopter's two rotors are one shape that turns round x: lying flat on the mast, and small and faster on the tail
+  function rotors(h, W) { for (var k = 0; k < h.w.length; k++) { var a = W[k], s = SC * a[3]; if (a[4]) { _e.set(h.turn % 6.2832, 0, Math.PI / 2, 'ZYX'); } else _e.set((h.turn * 5.3) % 6.2832, 0, 0, 'YXZ'); _m2.compose(_p.set(a[0], a[1], a[2]), _q.setFromEuler(_e), _r3.set(s, s, s)); _m.multiplyMatrices(h.m, _m2); O.setMatrixAt(h.w[k], _m); } }
   function rims(h) {
-    var W = h.K.wheelAt; for (var k = 0; k < h.w.length; k++) { var a = W[k], r = a[0] < 0; _e.set(r ? -h.turn : h.turn, (a[2] > 0.3 ? h.steer * (a[3] == null ? 1 : a[3]) : 0) + (r ? Math.PI : 0), 0, 'YXZ'); _m2.compose(_p.set(a[0], a[1] + h.lift[k], a[2]), _q.setFromEuler(_e), _s); _m.multiplyMatrices(h.m, _m2); O.setMatrixAt(h.w[k], _m); }
+    var W = h.K.wheelAt; if (h.K.air) return rotors(h, W); for (var k = 0; k < h.w.length; k++) { var a = W[k], r = a[0] < 0; _e.set(r ? -h.turn : h.turn, (a[2] > 0.3 ? h.steer * (a[3] == null ? 1 : a[3]) : 0) + (r ? Math.PI : 0), 0, 'YXZ'); _m2.compose(_p.set(a[0], a[1] + h.lift[k], a[2]), _q.setFromEuler(_e), _s); _m.multiplyMatrices(h.m, _m2); O.setMatrixAt(h.w[k], _m); }
   }
   C.put = function (h, x, y, z, yaw, pitch, roll) { h.m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(pitch || 0, yaw, roll || 0, 'YXZ')), ONE); if (h.lvl < 4) place(h); };
   C.wheels = function (h, steer, turn, lift) { h.steer = steer; h.turn = turn; if (lift) for (var i = 0; i < lift.length; i++) h.lift[i] = lift[i]; };   // (before put)

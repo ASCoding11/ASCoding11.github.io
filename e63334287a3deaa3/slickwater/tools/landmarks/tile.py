@@ -25,7 +25,7 @@ def bld(x,z,r=0.0,verbose=1):
                     n=t['rC'][ry+k][0]; roofs.append((ys[k],t['rX'][rv:rv+n]/64.+[ox,oz])); rv+=n
                 ry+=nr
                 if nw==0: continue
-                c=W[:,:2].mean(0)
+                c=t['bX'][b]/64.+[ox,oz] if 'bX' in t else W[:,:2].mean(0)     # the point the building goes by (a landmark's cut names it)
                 res.append((np.hypot(c[0]-x,c[1]-z),c,W,Y,roofs,t['bI'][b],t['bH'][b]/64.,(tx,tz,b)))
     res.sort(key=lambda a:a[0]); return [q for q in res if q[0]<=r] if r else res[:1]
 if __name__=='__main__':

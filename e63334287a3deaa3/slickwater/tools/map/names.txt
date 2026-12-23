@@ -1,0 +1,97 @@
+# kind | English | Spanish (empty: the same) | latitude | longitude | from how far out it shows (1: the whole island, 2: a few quarters, 3: a few blocks)
+# kinds: q quarter, s square, w water, i island, b across the water, x a tunnel that is shut
+q|Lower Manhattan|Bajo Manhattan|40.7085|-74.0095|1
+q|Midtown||40.7565|-73.9790|1
+q|Upper West Side||40.7850|-73.9755|1
+q|Upper East Side||40.7725|-73.9585|1
+q|Harlem||40.8080|-73.9465|1
+q|Greenwich Village||40.7335|-73.9990|1
+q|Chelsea||40.7455|-74.0010|1
+q|Lower East Side||40.7168|-73.9855|1
+q|Financial District|Distrito Financiero|40.7068|-74.0100|2
+q|Battery Park City||40.7118|-74.0162|2
+q|Tribeca||40.7185|-74.0085|2
+q|Civic Center|Centro Cívico|40.7140|-74.0025|2
+q|Chinatown||40.7158|-73.9970|2
+q|Two Bridges||40.7112|-73.9935|2
+q|Little Italy||40.7192|-73.9973|3
+q|Nolita||40.7225|-73.9952|3
+q|SoHo||40.7238|-74.0008|2
+q|Hudson Square||40.7265|-74.0075|3
+q|NoHo||40.7285|-73.9925|3
+q|East Village||40.7275|-73.9845|2
+q|Alphabet City||40.7250|-73.9785|3
+q|West Village||40.7350|-74.0045|2
+q|Meatpacking District||40.7405|-74.0072|3
+q|Flatiron District||40.7405|-73.9905|2
+q|Gramercy||40.7375|-73.9840|2
+q|Stuyvesant Town||40.7318|-73.9780|3
+q|Kips Bay||40.7420|-73.9790|2
+q|NoMad||40.7450|-73.9865|3
+q|Rose Hill||40.7432|-73.9835|3
+q|Murray Hill||40.7480|-73.9775|2
+q|Koreatown||40.7478|-73.9868|3
+q|Garment District|Distrito de la Moda|40.7540|-73.9905|2
+q|Hudson Yards||40.7545|-74.0012|2
+q|Hell's Kitchen||40.7630|-73.9925|1
+q|Theater District|Distrito de los Teatros|40.7595|-73.9862|2
+q|Turtle Bay||40.7535|-73.9685|2
+q|Tudor City||40.7487|-73.9705|3
+q|Sutton Place||40.7575|-73.9608|2
+q|Lenox Hill||40.7670|-73.9610|2
+q|Yorkville||40.7765|-73.9510|2
+q|Carnegie Hill||40.7845|-73.9550|3
+q|Lincoln Square||40.7735|-73.9850|2
+q|Manhattan Valley||40.7985|-73.9665|2
+q|Morningside Heights||40.8085|-73.9630|2
+q|East Harlem||40.7955|-73.9400|2
+s|Times Square||40.7580|-73.9855|1
+s|Herald Square||40.7500|-73.9878|2
+s|Greeley Square||40.7486|-73.9884|3
+s|Union Square||40.7359|-73.9906|1
+s|Columbus Circle||40.7681|-73.9819|1
+s|Grand Army Plaza||40.7645|-73.9735|2
+s|Astor Place||40.7300|-73.9910|2
+s|Cooper Square||40.7281|-73.9908|3
+s|Father Duffy Square||40.7590|-73.9849|3
+s|Worth Square||40.7424|-73.9890|3
+s|Father Demo Square||40.7304|-74.0022|3
+s|Sheridan Square||40.7332|-74.0006|3
+s|Abingdon Square||40.7372|-74.0056|3
+s|Jackson Square||40.7393|-74.0024|3
+s|Petrosino Square||40.7220|-73.9976|3
+s|Foley Square||40.7145|-74.0031|2
+s|Chatham Square||40.7134|-73.9985|3
+s|Hanover Square||40.7048|-74.0092|3
+s|Bowling Green||40.7050|-74.0137|2
+s|Peter Minuit Plaza||40.7022|-74.0131|3
+s|Verdi Square||40.7786|-73.9816|3
+s|Dante Park||40.7716|-73.9822|3
+s|Pershing Square||40.7518|-73.9777|3
+s|Dag Hammarskjold Plaza||40.7525|-73.9688|3
+s|Sutton Place Park||40.7577|-73.9590|3
+w|Hudson River|Río Hudson|40.7520|-74.0170|1
+w|Hudson River|Río Hudson|40.7850|-73.9905|1
+w|East River|Río Este|40.7280|-73.9665|1
+w|East River|Río Este|40.7520|-73.9620|2
+w|Upper New York Bay|Bahía de Nueva York|40.6955|-74.0230|1
+w|The Lake|El Lago|40.7762|-73.9722|3
+w|The Reservoir|El Embalse|40.7851|-73.9626|2
+w|The Pond|El Estanque|40.7664|-73.9739|3
+w|Harlem Meer||40.7966|-73.9517|3
+w|Turtle Pond|Estanque de las Tortugas|40.7796|-73.9683|3
+i|Roosevelt Island||40.7605|-73.9512|2
+i|Governors Island||40.6905|-74.0165|2
+i|Liberty Island||40.6897|-74.0450|2
+i|Ellis Island||40.6995|-74.0396|2
+i|Randalls Island||40.7950|-73.9215|2
+b|Brooklyn||40.6975|-73.9835|1
+b|Queens||40.7520|-73.9385|1
+b|← New Jersey|← Nueva Jersey|40.7345|-74.0205|1
+b|Dumbo||40.7033|-73.9888|2
+b|Williamsburg||40.7145|-73.9595|2
+b|Long Island City||40.7450|-73.9540|2
+x|Holland Tunnel||40.7256|-74.0070|2
+x|Lincoln Tunnel||40.7595|-74.0005|2
+x|Midtown Tunnel|Túnel de Midtown|40.7463|-73.9728|2
+x|Battery Tunnel|Túnel de Battery|40.7063|-74.0155|2
