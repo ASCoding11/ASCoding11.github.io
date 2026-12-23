@@ -64,4 +64,3 @@ Mistakes already made:
 - **Flat bands on a wall** must lie clear of it (0.1 to 0.3 m), or they flicker from afar or vanish on a curve.
 - **`k.box` with `plain: true`** unless you want windows in a pillar.
 - **Beauty in the wrong place.** The outline, the colour, the rhythm of the windows and the one odd thing decide whether a New Yorker knows it. The door handles don't.
-Checks in the real game: `node tests/play.js tests/landmarks-check.js` (built, budget, walking over the Brooklyn Bridge) and `node tests/play.js tests/landmarks-drive.js` (a car over every bridge, the ramps round Grand Central). `node tests/play.js tests/downtown-check.js`: Downtown's triangles, the walk through the Municipal Building's arch, up the courthouse steps and into Castle Clinton, and the memorial's parapet (`ONLY=arch,steps` does some of them).
