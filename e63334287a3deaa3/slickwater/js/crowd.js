@@ -121,7 +121,7 @@
       if (lit) sh.fragmentShader = 'uniform highp sampler2DArray uAtlas; uniform vec3 uTints[8]; flat varying vec2 vWho; varying vec3 vC;\n' + sh.fragmentShader
         .replace('#include <map_fragment>', 'diffuseColor.rgb *= vC.x > 1.0 ? textureLod(uAtlas, vec3(0.998, 0.998, vWho.x), 0.0).rgb : texture(uAtlas, vec3(vC.xy, vWho.x)).rgb * mix(vec3(1.0), uTints[int(vWho.y + 0.5)], vC.z);');
     };
-    m.customProgramCacheKey = function () { return key; }; return m;
+    m.customProgramCacheKey = function () { return key; }; if (lit) RP.Through.on(m, true); return m;
   }
   function build() {
     var B = RP.Chars.BODIES, kinds = Object.keys(B).filter(function (n) { return B[n].ny || B[n].job || /^patrol/.test(n); }), low = !RP.R.q.shadow, nb = Math.min(kinds.length, 64), i;
