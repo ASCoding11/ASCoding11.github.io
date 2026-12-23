@@ -29,6 +29,10 @@ def loud(x, win=.1):
     """the loudest `win` seconds, in LUFS (short clips are measured over their own length)"""
     y = (kweight(x) ** 2).sum(1); n = min(len(y), int(win * SR)); c = np.concatenate([[0], np.cumsum(y)])
     return -0.691 + 10 * np.log10(((c[n:] - c[:-n]).max() / n) + 1e-12)
+def average(x):
+    """the loudness of a whole piece, in LUFS, as broadcasters measure it (0.4 s blocks, the quiet ones left out)"""
+    y = (kweight(x) ** 2).sum(1); n, h = int(.4 * SR), int(.1 * SR); c = np.concatenate([[0], np.cumsum(y)]); i = np.arange(0, max(1, len(y) - n), h); b = (c[np.minimum(i + n, len(y))] - c[i]) / n; b = b[b > 10 ** ((-70 + .691) / 10)]
+    return -0.691 + 10 * np.log10(b[b > b.mean() * .1].mean() + 1e-12) if len(b) else -99.
 def env(x, ms=5):
     h = int(SR * ms / 1000); m = np.abs(x).max(1); m = m[:len(m) // h * h].reshape(-1, h); return 20 * np.log10(np.sqrt((m ** 2).mean(1)) + 1e-7)
 
