@@ -31,6 +31,7 @@
     const key = done + '/' + total + word; if (last.os !== key) { last.os = key; const s = el['h-objs']; s.textContent = ''; if (total) { s.appendChild(document.createTextNode((word || '') + ' ')); for (let i = 0; i < total; i++) { const b = document.createElement('i'); if (i < done) b.className = 'on'; s.appendChild(b); } s.appendChild(document.createTextNode(' ' + done + '/' + total)); } }
   };
   /* radio subtitles, queued: who, text, seconds */
+  H.quiet = () => { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; };      // whatever was being said, and was waiting to be, is over
   H.say = (who, text, dur) => { radioQ.push({ who: who, text: text, dur: dur || Math.max(3, text.length * 0.06) }); };
   H.setMarks = (list) => { el.marks.textContent = ''; tags = []; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
   H.prompt = (text, k) => { const p = el['h-prompt']; if (!text) { if (last.pr) { last.pr = ''; p.classList.remove('on'); el['t-use'].classList.remove('show'); } return; }
@@ -111,9 +112,9 @@
     { id: 'hurt', on: (c) => c.hp < Math.min(50, c.cap - 8), text: 'Badly hurt: get behind cover. A few seconds out of fire and most of your health comes back.' },
     { id: 'cap', on: (c) => c.cap < 96 && !c.fight, text: MO.mp || window.IV_MP ? 'Every wound heals a little less than the one before, so your health stops short of full. Next time you come in it is full again.' : 'Every wound heals a little less than the one before, so your health stops short of full. The next checkpoint makes it full again.' },
     { id: 'move', on: (c) => c.t > 1.5 && !c.fight, did: 'move', keys: () => [[['W', 'A', 'S', 'D'], 'Move'], [['Mouse'], 'Look around']], touch: 'Drag on the left of the screen to move, on the right to look around' },
+    { id: 'aim', on: (c) => c.fight, did: 'aim', keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Tap Aim to look down the sights, then hold Fire' },
     { id: 'reload', on: (c) => c.low, did: 'reload', keys: () => [[['R'], 'Reload']], touch: 'Tap Load to reload' },
     { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], MO.mp ? 'Rifle butt: kills at once from behind' : 'Rifle butt: silent, and it kills at once from behind']], touch: MO.mp || window.IV_MP ? 'Tap Hit for the rifle butt: kills at once from behind' : 'Tap Hit for the rifle butt: silent, and it kills at once from behind' },
-    { id: 'aim', on: (c) => c.fight, did: 'aim', keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Tap Aim to look down the sights, then hold Fire' },
     { id: 'stealth', on: (c) => c.seen && !c.fight, did: 'low', keys: () => [[['C'], 'Crouch'], [['Z'], 'Go prone']], text: 'Stay low and out of the light: they take longer to see you.', touch: 'Tap Duck to crouch. Stay low and out of the light: they take longer to see you.' },
     { id: 'nade', on: (c) => c.fightT > 12 && c.nades > 0, did: 'nade', keys: () => [[['G'], 'Throw a grenade at men behind cover']], touch: 'Tap Nade to throw a grenade at men behind cover' },
     { id: 'sprint', on: (c) => c.t > 6 && c.ground && !c.fight, did: 'sprint', keys: () => [[[macKeys() ? 'Left Control' : 'Shift'], 'Hold to sprint'], [['W', 'W'], 'Or double-tap W and keep it held']], touch: 'Push your left thumb far forward to sprint' },

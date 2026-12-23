@@ -60,7 +60,7 @@
     'Gate': 'Puerta', 'Ditch': 'Zanja', 'Broken fence': 'Cerca rota', 'Bunker': 'Búnker', 'Searchlight': 'Reflector', 'Woods': 'Bosque',
     // ---- campaign
     'Full screen': 'Pantalla completa', 'Exit full screen': 'Salir de pantalla completa', 'For full screen on iPhone: tap the aA button in the address bar, then Hide Toolbar. Turn the phone sideways for the widest view.': 'Para pantalla completa en iPhone: toca el botón aA de la barra de direcciones y luego Ocultar barra de herramientas. Gira el teléfono para ver más.',
-    'Missions': 'Misiones', 'Ready': 'Lista', 'Play': 'Jugar', 'Locked': 'Bloqueada', 'Coming soon': 'Muy pronto', 'Done': 'Hecha', 'Next mission': 'Siguiente misión', 'Next: {t}': 'Siguiente: {t}', 'Building the map': 'Construyendo el mapa',
+    'Missions': 'Misiones', 'Ready': 'Lista', 'Play': 'Jugar', 'Locked': 'Bloqueada', 'Coming soon': 'Muy pronto', 'Cleared': 'Superada', 'Next mission': 'Siguiente misión', 'Next: {t}': 'Siguiente: {t}', 'Building the map': 'Construyendo el mapa',
     'The Clocktower': 'La torre del reloj', 'Sniper overwatch over an occupied town while a courier crosses the square.': 'Cubre con el fusil de precisión a un mensajero que cruza la plaza de un pueblo ocupado.',
     'Rail Yard': 'La playa de vías', 'Charges on a fuel train, a fuse already burning, and a truck out of the yard.': 'Cargas en un tren de combustible, una mecha ya encendida y un camión para salir de la estación.',
     'Exit': 'Salida', 'Treeline': 'Arboleda', 'Radio': 'Radio', 'Mast': 'Mástil', 'Power': 'Corriente', 'Charges': 'Cargas',
@@ -197,6 +197,7 @@
     'It has stopped at the hedgehogs. Go round through the gardens on the west side and come at it from behind.': 'Se ha parado en los erizos. Rodea por los jardines del lado oeste y atácalo por detrás.',
     'It is in the lane mouth, firing down the lane into the yard. Out the back of the farmhouse, round by the fields to the north road, and get behind it.': 'Está en la boca del camino, disparando por él hacia el corral. Sal por detrás de la casa, rodea por los campos hasta la carretera del norte y ponte detrás de él.',
     'Got it! But there is more armour on the way, and the barricade won\'t stop it. Everyone back to the farm west of the square. Move!': '¡Lo tenemos! Pero vienen más blindados, y la barricada no los va a parar. Todos a la granja al oeste de la plaza. ¡Rápido!',
+    'Into the yard and keep your head down. They will try the west side now.': 'Al corral, y con la cabeza agachada. Ahora probarán por el oeste.',
     'Into the yard and keep your heads down. They will try the west side now. Reyes, Abbott: a gate each.': 'Al corral, y con la cabeza agachada. Ahora probarán por el oeste. Reyes, Abbott: una puerta cada uno.',
     'Another tank, coming in by the east road. Stay out of sight of the lane until it stops.': 'Otro tanque, entrando por la carretera del este. No te dejes ver desde el camino hasta que se pare.',
     'That is both of them! And there is the relief column, on the north road. Go and meet them.': '¡Ya son los dos! Y ahí está la columna de relevo, en la carretera del norte. Ve a su encuentro.',
