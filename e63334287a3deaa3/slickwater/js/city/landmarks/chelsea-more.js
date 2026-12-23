@@ -95,4 +95,54 @@
       k.loft(lv(function (h) { return [c(h, 1, -1), c(h, -1, -1)]; }), 'bc', { win: true, flat: true }); k.loft(lv(function (h) { return [c(h, 1, 1), c(h, 1, -1)]; }), 'bc', { win: true, flat: true }); k.loft(lv(function (h) { return [c(h, -1, 1), c(h, 1, 1)]; }), 'bc', { win: true, flat: true }); k.loft(lv(function (h) { return [c(h, -1, -1), c(h, -1, 1)]; }), 'bc', { win: true, flat: true }); var t = H[6]; k.cap([x0 + t[1], z0 + t[1] * 0.5, x1 - t[3], z0 + t[1] * 0.5, x1 - t[3], z1 - t[2], x0 + t[1], z1 - t[2]], 66, 'bcQ'); k.box(1104, 1622, 30, 8, 65, 72, 'bcQ', { top: 'gravel' }); k.solid(1113.6, 1631.3, 51, 27.6, 0, 26); k.solid(1112, 1628, 46, 21, 26, 60);
     }
   });
+
+  // ------------------------------------------------------------------ the Asser Levy baths (1908): a little Roman bath house, brick and limestone, two great arches for men and women
+  S('al', { kind: 0, tex: 'brickold', wall: '#6b3f36' }); S('alW', { kind: 1, bay: 4.6, fh: 6, w: 2.4, h: 3, sill: 2, n: 2, dep: 0.25, wall: '#6b3f36', bl: 0, lit: 1 }, 'al'); S('alP', { kind: 0, tex: 'stone', wall: '#a59c8b', jw: 1.3, jh: 0.6 }); S('alC', { kind: 0, tex: 'stucco', wall: '#cdbf9c', rough: 0.6 }); S('alR', { kind: 0, tex: 'tar', wall: '#7d807c' });
+  var AL = [[-16.5, -12.9], [-5.1, -1.5], [1.5, 5.1], [12.9, 16.5]];
+  L.add('asserLevy', {
+    x: 1900, z: 1707, local: true, near: 190, cut: [[1906.6, 1706.9, 3]],
+    shell: function (k) {
+      var M = k.rect(1889.8, 1682, 1910.9, 1732.2), E = k.rect(1910.9, 1696.9, 1929.5, 1717.1), F = k.rect(1881.5, 1690.7, 1889.8, 1723.7); k.prism(M, 0, 1.6, 'alP'); k.prism(M, 1.6, 8.8, 'alW', { fl: 1 }); k.prism(E, 0, 8.8, 'alW', { fl: 1, top: 'alR' }); [M, E].forEach(function (P) { D.crown(k, P, 8.2, 'alP', 0.5); }); k.cap(M, 8.9, 'alR'); k.prism(F, 0, 9.2, 'al', { sides: [0, 2], top: 'alR' });
+      // the hall over the pool, lit from above
+      k.prism(k.rect(1890.5, 1699.9, 1914.5, 1714.3), 8.8, 11.6, 'glow', { sides: [0, 2] }); k.prism(k.rect(1890.5, 1699.9, 1914.5, 1714.3), 8.8, 11.6, 'alP', { sides: [1, 3] }); k.at(1902.5, 1707.1, 0); k.gable(-12, 12, -7.2, 7.2, 11.6, 14.9, 'alR', 'alP', 0.4);
+      k.at(1881.5, 1707.2, -PI / 2); k.face(-16.5, 0, 16.5, 0, 0, [0, 0, 33, 0, 33, 8.2, 0, 8.2], [k.arch(7.5, 1.6, 6.8, 2.5, 14), k.arch(25.5, 1.6, 6.8, 2.5, 14)], 'al', { deep: 0.6, fill: 'winBig', edge: 'alP' }); k.box(0, 0.35, 33, 0.7, 0, 1.6, 'alP');
+      AL.forEach(function (p) { var c = (p[0] + p[1]) / 2; k.box(c, 0.7, 3.6, 1.4, 0, 1.7, 'alP'); k.row([c - 0.95, c + 0.95], 0.85, 0.44, 1.7, 7.6, 'alP', { n: 8 }); k.box(c, 0.75, 3.5, 1.5, 7.6, 9.3, 'alP', { under: true }); k.box(c, 0.85, 3.9, 1.9, 9, 9.35, 'alP', { plain: true, under: true }); });
+      k.box(0, 0.2, 33, 0.6, 7.6, 9.1, 'alP', { under: true }); k.box(0, 0.35, 33.2, 1, 9, 9.3, 'alP', { plain: true, under: true });
+      // the arms of the city over the middle
+      k.box(0, 0.7, 2.4, 0.9, 9.3, 11.6, 'alP', { plain: true }); k.lathe(0, 0.7, [[1.1, 11.5], [0.8, 12.1], [0.3, 12.6], [0, 12.8]], 8, 'alP');
+      k.at(); k.solid(1900.3, 1707.1, 10.6, 25.1, 0, 9); k.solid(1885.6, 1707.2, 4.1, 16.5, 0, 9.3); k.solid(1920.2, 1707, 9.3, 10.1, 0, 9); k.at(1881.5, 1707.2, -PI / 2); AL.forEach(function (p) { k.solid(1880.8, 1707.2 + (p[0] + p[1]) / 2, 0.7, 1.8, 0, 9); });
+    },
+    detail: function (k) {
+      k.at(1881.5, 1707.2, -PI / 2); D.text(k, 'FREE PUBLIC BATHS', -9, 8, 0.52, 0.44, 'sash', { t: 1 }); D.text(k, 'CITY OF NEW YORK', 9, 8, 0.52, 0.44, 'sash', { t: 1 }); AL.forEach(function (p) { var c = (p[0] + p[1]) / 2; [-0.95, 0.95].forEach(function (d) { k.box(c + d, 0.8, 0.8, 0.8, 9.35, 10.6, 'alP', { plain: true }); k.lathe(c + d, 0.8, [[0.2, 10.6], [0.46, 11], [0.44, 11.6], [0.16, 11.8], [0, 12.2]], 7, 'alP'); }); });
+      [-9, 9].forEach(function (u, q) {
+        var i, x, y, h; k.steps(u, 1.4, 6.8, 1.6, 7, 'alP', 0.34); for (i = 0; i <= 14; i++) { var a = PI * i / 14, b = PI * (i + 1) / 14; if (i < 14) k.poly([[a, 3.42], [b, 3.42], [b, 4.05], [a, 4.05]].map(function (t) { return [u + Math.cos(t[0]) * t[1], 4.1 + Math.sin(t[0]) * t[1], 0.06]; }), 'alP', { n: [0, 0, 1] }); }
+        k.box(u, 0.2, 0.8, 0.5, 7.1, 8, 'alP', { plain: true, under: true });
+        // cream panels under a screen of small panes
+        k.box(u, -0.42, 6.8, 0.12, 1.6, 3.4, 'alC', { plain: true }); for (x = -3; x <= 3; x += 0.86) { h = 4.1 + Math.sqrt(Math.max(0, 3.4 * 3.4 - x * x)); k.box(u + x, -0.46, 0.09, 0.08, 3.4, h, 'alC', { plain: true, top: null }); } for (y = 4.2; y < 7.4; y += 0.8) { h = Math.sqrt(3.4 * 3.4 - Math.pow(y - 4.1, 2)); k.box(u, -0.46, h * 2, 0.08, y, y + 0.09, 'alC', { plain: true }); }
+        k.box(u, -0.2, 2, 0.4, 1.6, 4.4, 'alP', { plain: true }); k.quad([u - 0.7, 1.62, 0.02], [u + 0.7, 1.62, 0.02], [u + 0.7, 3.8, 0.02], [u - 0.7, 3.8, 0.02], 'door'); D.text(k, q ? 'WOMEN' : 'MEN', u, 3.95, 0.03, 0.26, 'sash', { t: 1 }); k.poly([[u - 1.3, 4.4, 0.05], [u + 1.3, 4.4, 0.05], [u, 5.1, 0.05]], 'alP', { n: [0, 0, 1] });
+      });
+      [[-11.9, -6.1], [6.1, 11.9]].forEach(function (r) { for (var x = r[0]; x <= r[1]; x += 0.5) k.box(x, 0.4, 0.2, 0.2, 9.3, 10.1, 'alP', { plain: true }); k.box((r[0] + r[1]) / 2, 0.4, r[1] - r[0] + 1.2, 0.4, 10.1, 10.35, 'alP', { plain: true, under: true }); });
+      k.quad([-1.1, 4.6, 0.05], [1.1, 4.6, 0.05], [1.1, 7, 0.05], [-1.1, 7, 0.05], 'alP'); k.poly(k.arch(0, 1.9, 1.7, 1.4, 8).reduce(function (o, v, i) { if (i & 1) o[o.length - 1].push(v, 0.06); else o.push([v]); return o; }, []), 'sash', { n: [0, 0, 1] });
+    }
+  });
+
+  // ------------------------------------------------------------------ St Francis Xavier (1882): grey granite, a Roman front, a porch you walk through on 16th Street
+  S('fx', { kind: 5, bay: 5.4, fh: 11, w: 2.2, h: 5.4, sill: 3, n: 2, dep: 0.4, tex: 'stone', wall: '#8b8a84', jw: 1.2, jh: 0.6, mu: '#4a4b49', gl: '#7a7fa0', bl: 0, lit: 1 }); S('fxQ', { kind: 0 }, 'fx'); S('fxP', { kind: 0, tex: 'stone', wall: '#9b9992', jw: 1.6, jh: 0.8 });
+  L.add('francisXavier', {
+    x: 351.7, z: 2326, local: true, near: 200, cut: [[351.7, 2326, 3]],
+    shell: function (k) {
+      var X = 351.7; k.at(); k.prism(k.rect(344.3, 2299.8, 359.4, 2346), 0, 27, 'fx', { fl: 2, sides: [1, 3] }); k.prism([333.5, 2330.1, 369.8, 2330.1, 369.8, 2344.4, 333.5, 2344.4], 0, 27, 'fx', { fl: 2 }); [k.rect(339.4, 2300.4, 344.3, 2330.1), k.rect(359.4, 2300.4, 363.5, 2330.1)].forEach(function (P) { k.prism(P, 0, 18.6, 'fx', { fl: 1 }); D.crown(k, P, 18, 'fxP', 0.5); k.cap(P, 18.7, 'slate'); });
+      var A = [344.3, 2344.4, 359.4, 2344.4, 357.6, 2353, 351.7, 2356, 345.8, 2353]; k.prism(A, 0, 27, 'fx', { fl: 2 }); k.at(X, 2322, PI / 2); k.gable(-24, 22, -7.6, 7.6, 27, 33.3, 'slate', 'fxQ', 0.5); k.at(X, 2337.2, 0); k.gable(-18.2, 18.2, -7.2, 7.2, 27, 33.3, 'slate', 'fxQ', 0.5); k.at(); for (var i = 1; i < 5; i++) { var a = i * 2, b = (i * 2 + 2) % 10; k.poly([[A[a], 27, A[a + 1]], [A[b], 27, A[b + 1]], [X, 33.2, 2344.4]], 'slate'); }
+      // the front: arched window between paired pilasters, a pediment
+      k.at(X, 2299.8, PI); k.face(-8.4, 0, 8.4, 0, 0, [0, 0, 16.8, 0, 16.8, 27, 0, 27], [k.arch(8.4, 15.2, 4.2, 5, 12), k.arch(8.4, 0.6, 2.6, 5.4, 10), k.arch(3.2, 0.6, 2, 4.2, 8), k.arch(13.6, 0.6, 2, 4.2, 8)], 'fxQ', { deep: 0.7, fill: 'winBig' }); [-7.4, -5.2, 5.2, 7.4].forEach(function (u) { k.box(u, 0.25, 1.1, 0.5, 13.4, 25, 'fxP', { plain: true }); k.box(u, 0.35, 1.4, 0.8, 24.2, 25, 'fxP', { plain: true, under: true }); }); [[-11.4, 5.6], [10.9, 5]].forEach(function (s) { k.box(s[0], -0.3, s[1], 0.8, 0, 18.7, 'fxQ', { top: 'fxP' }); k.box(s[0], -0.1, s[1] + 0.4, 1.4, 18.1, 18.9, 'fxP', { plain: true, under: true }); });
+      k.box(0, 0.3, 17.4, 1, 25, 27.2, 'fxP', { under: true }); k.pediment(0, 27.2, 0.2, 17.8, 5.6, 1.2, 'fxP'); k.box(0, 0, 0.3, 0.3, 32.6, 36.4, 'fxP', { plain: true }); k.box(0, 0, 1.9, 0.3, 35, 35.3, 'fxP', { plain: true, under: true }); D.disc(k, 0, 29.3, 0.86, 0.9, 'winBig', 14);
+      // the porch
+      k.face(-9, 4.3, 9, 4.3, 0, [0, 0, 18, 0, 18, 10.6, 0, 10.6], [k.arch(9, 0, 3.6, 5.2, 12), k.arch(3.6, 0, 2.8, 4.6, 10), k.arch(14.4, 0, 2.8, 4.6, 10)], 'fxQ', { deep: 1 }); [[-9, 1], [9, -1]].forEach(function (s) { var a = [s[0], s[1] > 0 ? 0 : 4.3], b = [s[0], s[1] > 0 ? 4.3 : 0]; k.face(a[0], a[1], b[0], b[1], 0, [0, 0, 4.3, 0, 4.3, 10.6, 0, 10.6], [k.arch(2.15, 0, 2.2, 4.8, 8)], 'fxQ', { deep: 0.8 }); }); k.row([-8.3, -3, 3, 8.3], 5, 0.5, 0, 9.6, 'fxP', { n: 8 }); k.box(0, 2.6, 18.8, 5.6, 9.6, 11.2, 'fxP', { under: true, top: 'fxP' }); k.box(0, 2.8, 19.6, 6.4, 11, 11.4, 'fxP', { plain: true, under: true }); k.box(0, 5.2, 18.4, 0.5, 12.2, 12.5, 'fxP', { plain: true, under: true });
+      k.at(); k.solid(X, 2322, 7.6, 22.2, 0, 30); k.solid(X, 2337.2, 18.2, 7.2, 0, 30); k.solid(X, 2349, 6, 6, 0, 27); k.solid(341.8, 2315.2, 2.5, 15, 0, 18.7); k.solid(361.5, 2315.2, 2.1, 15, 0, 18.7); [-8.3, -3, 3, 8.3].forEach(function (u) { k.solid(X - u, 2295.3, 0.8, 1, 0, 10); });
+    },
+    detail: function (k) {
+      k.at(351.7, 2299.8, PI); k.steps(0, 0, 13, 0.6, 3, 'fxP', 0.35); for (var x = -9; x <= 9; x += 0.6) k.box(x, 5.2, 0.24, 0.24, 11.4, 12.2, 'fxP', { plain: true }); [-8.6, -3, 3, 8.6].forEach(function (u) { k.box(u, 5.2, 0.8, 0.7, 11.4, 12.8, 'fxP', { plain: true }); k.lathe(u, 5.2, [[0.2, 12.8], [0.42, 13.2], [0.36, 13.8], [0, 14.4]], 8, 'fxP'); }); [[0, 2.6, 5.4], [-5.2, 2, 4.2], [5.2, 2, 4.2]].forEach(function (d) { k.quad([d[0] - d[1] / 2, 0.6, -0.6], [d[0] + d[1] / 2, 0.6, -0.6], [d[0] + d[1] / 2, 0.6 + d[2], -0.6], [d[0] - d[1] / 2, 0.6 + d[2], -0.6], 'door'); }); D.text(k, 'ST FRANCIS XAVIER', 0, 10.1, 5.42, 0.6, 'sash', { t: 1 });
+      [[-10.6, 1], [10.2, -1]].forEach(function (s) { k.tube([[s[0] - s[1] * 1.6, 19.4, 0], [s[0] - s[1] * 0.9, 20.6, 0], [s[0] + s[1] * 0.4, 21.6, 0], [s[0] + s[1] * 1.7, 24, 0]], 0.5, 6, 'fxP'); });
+    }
+  });
 })();

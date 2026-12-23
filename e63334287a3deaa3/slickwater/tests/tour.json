@@ -85,6 +85,8 @@
 { "area": "chelsea", "name": "Penn South", "at": [-275, 1.7, 1620, 270, 14] },
 { "area": "chelsea", "name": "Holy Apostles, Ninth Avenue", "at": [-566, 1.7, 1410, 45, 20] },
 { "area": "chelsea", "name": "The vertical campus, Lexington Avenue", "at": [1040, 1.7, 1672, 55, 20] },
+{ "area": "chelsea", "name": "The Asser Levy baths", "at": [1858, 1.7, 1707, 90, 10] },
+{ "area": "chelsea", "name": "St Francis Xavier, 16th Street", "at": [376, 1.7, 2284, 225, 28] },
 {
 "area": "midtown west",
 "name": "The Garden and Penn Station",
