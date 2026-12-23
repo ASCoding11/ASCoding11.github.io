@@ -105,13 +105,21 @@
   // ------------------------------------------------------------------ the other one, there with you
   function person(who, at, actor) {
     var a = actor || RP.Chars.spawn(who); a.isPlayer = false; if (!a.root.parent) RP.R.scene.add(a.root); a.stopFull(0.1); a.setAim(0, 0); a.weaponAim = 0; var k = state(who).kit, id = k && k.inv[k.cur] && k.cur !== 'fists' ? k.cur : 'corsa', d = RP.Weapons.DEFS[id]; if (!d || d.melee || d.taser || d.cat === 'throw') { id = 'corsa'; d = RP.Weapons.DEFS.corsa; }
-    var m = { who: who, actor: a, team: 'player', mate: true, alive: true, radius: RP.TUNING.radius, pos: new T.Vector3(at.x, at.y == null ? W.ground(at.x, at.z, 1.6).y : at.y, at.z), yaw: at.yaw || 0, moveYaw: at.yaw || 0, speed: 0, path: null, pathI: 0, repath: 0, stuckT: 0, hp: 100, down: 0, def: d, fireCd: 1, burst: 0, foe: null, follow: true, crouch: 0, uid: 9000 };
+    var m = { who: who, actor: a, team: 'player', mate: true, alive: true, radius: RP.TUNING.radius, pos: new T.Vector3(at.x, at.y == null ? W.ground(at.x, at.z, 1.6).y : at.y, at.z), yaw: at.yaw || 0, moveYaw: at.yaw || 0, speed: 0, path: null, pathI: 0, repath: 0, stuckT: 0, hp: 100, down: 0, def: d, fireCd: 1, burst: 0, foe: null, follow: true, crouch: 0, uid: 9000, ty: { aggr: 0.6 }, cover: null, atCover: false, peek: 0, peekT: 0, coverT: 0 };
+    m.crowd = function (c) { return crowd(m, c); };
     m.takeDamage = function (amt, info) { if (m.down > 0 || info && info.from && info.from.team === 'player') return; m.hp -= amt; if (info && info.dir) a.flinch(-info.dir.x, -info.dir.z, 0.7); if (m.hp <= 0) { m.down = 9; m.hp = 100; m.speed = 0; tell(m, 'Down! Give me a second!'); } };
     m.suppress = function () {}; m.scare = function () {}; a.root.position.copy(m.pos); a.root.rotation.y = m.yaw; a.root.visible = true; G.ents.push(m); return m;
   }
-  function drop(m) { var i = G.ents.indexOf(m); if (i >= 0) G.ents.splice(i, 1); m.alive = false; hold(m, false); m.actor.dispose(); }
+  // which cover suits the two of you: near you, not yours, not between you and what you are shooting at, nor right in your picture
+  function crowd(m, c) {
+    var p = G.player, x = c.x - p.pos.x, z = c.z - p.pos.z, d = Math.hypot(x, z), s = d > 9 ? (d - 9) * 1.2 : 0, f = m.foe; if (d < 1.8) s += 8;
+    if (f) { var fx = f.pos.x - p.pos.x, fz = f.pos.z - p.pos.z, fl = Math.hypot(fx, fz) || 1, along = (x * fx + z * fz) / fl, off = Math.abs(x * fz - z * fx) / fl; if (along > -3.2 && off < 1.3) s += 7; if (along > fl * 0.6) s += 6; }
+    return s;
+  }
+  function uncover(m) { if (m.cover && m.cover.taken === m) m.cover.taken = null; m.cover = null; m.atCover = false; m.peek = 0; m.crouch = 0; }
+  function drop(m) { uncover(m); var i = G.ents.indexOf(m); if (i >= 0) G.ents.splice(i, 1); m.alive = false; hold(m, false); m.actor.dispose(); }
   function hold(m, on) { if (!!m.model === on) return; m.model = on ? RP.Weapons.model(m.def.id) : null; m.actor.hold(m.model); }
-  function board(m, v) { m.car = v; hold(m, false); m.actor.playFull('sitIdle', { fade: 0, loop: true, hold: true }); m.actor.root.visible = !v.ty.two; }
+  function board(m, v) { uncover(m); m.car = v; hold(m, false); m.actor.playFull('sitIdle', { fade: 0, loop: true, hold: true }); m.actor.root.visible = !v.ty.two; }
   function tell(m, t) { RP.emit('sub', (RP.Talk && RP.Talk.NAMES[m.who] || m.who) + ': ' + RP.t(t), 2.2); }
   S.join = function (at) { var p = G.player, w = other(S.who()); if (S.mate) return S.mate; at = at || { x: p.pos.x - Math.sin(p.yaw) * 2, z: p.pos.z - Math.cos(p.yaw) * 2, yaw: p.yaw }; var n = W.navSnap ? W.navSnap(at.x, at.z, 8) : -1, N = W.nav; if (n >= 0 && !W.navOk(at.x, at.z)) at = { x: N.x0 + n % N.nx + 0.5, z: N.z0 + (n / N.nx | 0) + 0.5, yaw: at.yaw }; return S.mate = person(w, at); };
   S.leave = function () { var m = S.mate; if (!m) return; S.mate = null; drop(m); };
@@ -123,7 +131,7 @@
       if (v === m.car) { RP.Vehicles.seat(v, 1, m.pos); m.pos.y -= 0.63 * ((m.actor.height || 1.8) / 1.8) * 1.04; m.yaw = v.yaw; return; }
       var c = m.car; m.car = null; m.actor.stopFull(0.2); m.actor.root.visible = true; RP.Vehicles.door(c, m.pos, -1); if (W.blocked(m.pos.x, m.pos.y, m.pos.z, 0.33, 1.6)) RP.Vehicles.door(c, m.pos, 1); m.pos.y = W.ground(m.pos.x, m.pos.z, c.pos.y + 1.2).y; m.ppos = null; m.path = null;
     }
-    if (m.down > 0) { m.down -= dt; m.speed = 0; if (m.down <= 0) { m.path = null; tell(m, 'I\'m fine. Mostly.'); } return; }
+    if (m.down > 0) { uncover(m); m.down -= dt; m.speed = 0; if (m.down <= 0) { m.path = null; tell(m, 'I\'m fine. Mostly.'); } return; }
     dx = p.pos.x - m.pos.x; dz = p.pos.z - m.pos.z; d = Math.hypot(dx, dz);
     if (v && m.follow && d < 14 && Math.abs(v.v) < 9) { board(m, v); return; }
     if (d > 75) { state(m.who).at = { x: m.pos.x, y: m.pos.y, z: m.pos.z, yaw: m.yaw }; S.leave(); return; }     // left behind: they wait there
@@ -133,22 +141,30 @@
       if (!m.foe && hid) { m.foe = hid; m.blind = true; if (!(m.asideT > 0) && Math.random() < 0.2) { m.asideT = 1.1; m.aside = Math.random() < 0.5 ? 1 : -1; } }     // they are behind something: keep their heads down, and look for an angle
     }
     var f = m.foe; if (f && (!f.alive || f.ko || f.down)) f = m.foe = null; hold(m, !!f || m.calmT > 0); m.calmT = f ? 3 : Math.max(0, (m.calmT || 0) - dt);
-    var want = f ? 7 : m.follow ? 2.6 : 1e9;
-    if (d > want + (m.speed > 0.5 ? 0 : 1.2)) { var mv = RP.AI.goTo(m, p.pos.x, p.pos.z, dt); RP.AI.moveBody(m, mv.dx, mv.dz, d > 9 ? 6 : d > 5 ? 4 : 1.7, dt, !f); }
+    // behind something, near you: down, up for a few rounds, down again
+    m.coverT -= dt; if (!f || d > 16) uncover(m);
+    else if (m.coverT <= 0 || m.cover && m.cover.taken !== m || m.atCover && RP.AI.broken(m, f.pos)) { var was = m.cover, nc; uncover(m); nc = RP.AI.pickCover(m, f.pos); if (nc && Math.hypot(nc.x - p.pos.x, nc.z - p.pos.z) < 14) { m.cover = nc; nc.taken = m; if (nc === was) m.atCover = true; else m.path = null; } m.coverT = nc ? 6 + Math.random() * 5 : 1.5; }
+    var want = f ? 7 : m.follow ? 2.6 : 1e9, cv = m.cover, hide = false;
+    if (cv && !m.atCover) {
+      var go = RP.AI.goTo(m, cv.x, cv.z, dt); RP.AI.moveBody(m, go.dx, go.dz, 4.6, dt, false); if (go.d < 0.45 || go.d < 1.4 && m.stuckT > 0.8) { m.atCover = true; m.peek = 0; m.peekT = 0.2 + Math.random() * 0.5; } else if (m.stuckT > 1.5) { m.badCover = cv; m.stuckT = 0; uncover(m); }
+    } else if (cv) {
+      if ((m.peekT -= dt) <= 0) { m.peek = m.peek ? 0 : 1; m.burst = 0; m.peekT = m.peek ? 1.7 + Math.random() : 1 + Math.random() * 1.2; }
+      var pt = m.peek && RP.AI.peekAt(cv) || cv, ox = pt.x - m.pos.x, oz = pt.z - m.pos.z, od = Math.hypot(ox, oz); if (od > 0.12) RP.AI.moveBody(m, ox / od, oz / od, Math.min(2.6, od * 6), dt, false); else m.speed = M.approach(m.speed, 0, 14, dt); hide = !m.peek || od > 0.5; m.crouch = cv.low && !m.peek ? 1 : 0;
+    } else if (d > want + (m.speed > 0.5 ? 0 : 1.2)) { var mv = RP.AI.goTo(m, p.pos.x, p.pos.z, dt); RP.AI.moveBody(m, mv.dx, mv.dz, d > 9 ? 6 : d > 5 ? 4 : 1.7, dt, !f); }
     else if (m.asideT > 0 && f) { m.asideT -= dt; var fx = f.pos.x - m.pos.x, fz = f.pos.z - m.pos.z, fl = Math.hypot(fx, fz) || 1, nx = fz / fl * m.aside, nz = -fx / fl * m.aside; if (!W.navOk(m.pos.x + nx, m.pos.z + nz)) m.aside = -m.aside; else RP.AI.moveBody(m, nx, nz, 2.6, dt, false); }
     else { m.speed = M.approach(m.speed, 0, 9, dt); m.path = null; if (!f && d < 1 && d > 0.01) W.move(m.pos, -dx / d * dt, -dz / d * dt, m.radius, 1.7); if (!f && d < 8) m.yaw = M.approachAngle(m.yaw, Math.atan2(dx, dz), 3, dt); }
     m.pos.y = W.ground(m.pos.x, m.pos.z, m.pos.y + 0.4).y;
     if (!f) return; m.yaw = m.moveYaw = M.approachAngle(m.yaw, Math.atan2(f.pos.x - m.pos.x, f.pos.z - m.pos.z), 8, dt); m.fireCd -= dt;
-    if (m.fireCd <= 0 && m.model && m.speed < 3) {
-      m.model.userData.muzzle.getWorldPosition(_d); f.actor.chest(_e); if (m.blind) _e.y = f.pos.y + 1.45; _e.sub(_d).normalize(); if (_e.x * p.pos.x - _e.x * _d.x + _e.z * p.pos.z - _e.z * _d.z > 0 && line(p, _d, _e) < 0.6) { m.fireCd = 0.3; m.asideT = 0.9; m.aside = m.aside || (Math.random() < 0.5 ? 1 : -1); return; }     // (not past your ear: a few steps to the side first)
+    if (m.fireCd <= 0 && m.model && !hide && m.speed < 3) {
+      m.model.userData.muzzle.getWorldPosition(_d); f.actor.chest(_e); if (m.blind) _e.y = f.pos.y + 1.45; _e.sub(_d).normalize(); if (_e.x * p.pos.x - _e.x * _d.x + _e.z * p.pos.z - _e.z * _d.z > 0 && line(p, _d, _e) < 0.6) { m.fireCd = 0.3; m.asideT = 0.9; if (cv && m.peek) { m.badCover = cv; m.coverT = 0; } m.aside = m.aside || (Math.random() < 0.5 ? 1 : -1); return; }     // (not past your ear: a few steps to the side first)
       RP.Combat.fire(m, _d.clone(), _e.clone(), m.def, MATE); m.burst++; m.fireCd = m.burst % (m.blind ? 2 : 3) ? Math.max(0.22, 60 / m.def.rpm) : 1.3 + Math.random() * (m.blind ? 2 : 1);
     }
   }
   function line(p, o, d) { var x = p.pos.x - o.x, z = p.pos.z - o.z; return Math.abs(x * d.z - z * d.x) / (Math.hypot(d.x, d.z) || 1); }
   function mateFrame(m, dt) {
     var a = m.actor; if (m.car && m.car.g) { a.root.position.copy(m.pos); a.root.position.add(m.car.g.position).sub(m.car.pos); a.root.rotation.set(m.car.rpitch || 0, m.car.ryaw == null ? m.car.yaw : m.car.ryaw, m.car.rroll || 0, 'YXZ'); a.update(dt); return; }
-    a.root.position.copy(m.rpos || m.pos); a.root.rotation.set(0, m.ryaw != null ? m.ryaw : m.yaw, 0); var f = m.foe && m.model; a.setIdle(m.down > 0 ? 'cower' : null); a.setUpper(f ? 'aimIdle' : m.model ? 'holdRifle' : null, 0.2);
-    a.drive({ speed: m.speed, dir: M.wrap(m.moveYaw - m.yaw), strafe: f ? 1 : 0, ready: f ? 1 : 0, stealth: 0, sprint: m.speed > 5 ? 1 : 0, turnRate: 0 });
+    a.root.position.copy(m.rpos || m.pos); a.root.rotation.set(0, m.ryaw != null ? m.ryaw : m.yaw, 0); var one = m.def.oneHand, f = m.foe && m.model && !(m.atCover && !m.peek); a.setIdle(m.down > 0 ? 'cower' : m.crouch && m.speed < 0.3 ? 'hide' : null); a.setUpper(f ? one ? 'aimPistol' : 'aimIdle' : m.model ? one ? 'holdPistol' : 'holdRifle' : null, 0.2);
+    a.drive({ speed: m.speed, dir: M.wrap(m.moveYaw - m.yaw), strafe: m.foe ? 1 : 0, ready: m.foe ? 1 : 0, stealth: m.crouch || 0, sprint: m.speed > 5 ? 1 : 0, turnRate: 0 });
     if (f) { m.foe.actor.chest(_c); a.chest(_d); var up = Math.atan2(_c.y - _d.y, Math.hypot(_c.x - _d.x, _c.z - _d.z)); a.setAim(up, 0); a.weaponAim = 1; a.weaponPitch = up; } else { a.setAim(0, 0); a.weaponAim = 0; a.weaponPitch = 0; }
     a.update(dt);
   }
@@ -169,6 +185,8 @@
     S.slow = M.clamp(S.slow + (slow ? -dt / 3 : dt / 12), 0, 1); var show = p.vehicle && p.who === 'jonah' && S.slow < 1; if (show || S.shown) RP.HUD.meter('Focus', show ? S.slow : null, S.slow < 0.25); S.shown = show; if (slow) { RP.R.camera.fov -= 4; RP.R.camera.updateProjectionMatrix(); }
   };
 
+  // with the sights up, no offers to pick the lock of the car beside you
+  RP.sys.add('sights', { order: 88, step: function () { var p = G.player, b = RP.Use.best; if (p && p.aimW > 0.4 && !p.vehicle && (b ? b.id === 'kerb' : RP.Vehicles._near)) RP.HUD.interact = null; } });
   RP.sys.add('switch', { order: 59,
     start: function () { S.gifts(G.player); RP.Use.add(useMate); if (!RP.Run.cur) S.may = true; },
     step: function (dt) {

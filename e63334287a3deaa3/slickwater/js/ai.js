@@ -568,7 +568,7 @@
       else { var s = (g.uid % 2 ? 1 : -1), sx = (p.pos.x - g.pos.x) / dP, sz = (p.pos.z - g.pos.z) / dP, bk = dP < stop - 0.5 ? 0.9 : 0; moveBody(g, -sz * s - sx * bk, sx * s - sz * bk, g.hot ? 0.5 : 1, dt, false); }
     }
   }
-  AI.goTo = goTo; AI.moveBody = moveBody;
+  AI.goTo = goTo; AI.moveBody = moveBody; AI.pickCover = pickCover; AI.peekAt = peekAt; AI.broken = broken;   // (the partner uses them too: switch.js)
   function faceTo(g, pt, dt, rate) { g.yaw = M.approachAngle(g.yaw, Math.atan2(pt.x - g.pos.x, pt.z - g.pos.z), rate, dt); }
   var _m = new T.Vector3(), _d = new T.Vector3(), _o = new T.Vector3(), GF = { spread: 0.25, dmgMul: 0.62 };
   // Whether a round hits is decided here, not by chance in the barrel. The first three always go past you; then the longer he has had
