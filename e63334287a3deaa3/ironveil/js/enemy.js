@@ -406,7 +406,7 @@
         else if (this.state === 'alert') { this.searchT -= dt; if (this.searchT <= 0) { this.state = 'idle'; this.aware = 0; } }
       }
       else if (this.state === 'patrol') { if (this.wait > 0) this.wait -= dt; else { const w = this.route[this.ri]; if (Math.hypot(w[0] - this.x, w[1] - this.z) < 0.8) { this.ri = (this.ri + 1) % this.route.length; this.wait = 1.5 + Math.random() * 2; this.path = null; } else if (!this.path) this.goTo(w[0], w[1]); } }
-      else if (this.state === 'alert') { if (this.perch !== undefined) face = Math.atan2(this.seen.x - this.x, this.seen.z - this.z); this.searchT -= dt; if (this.searchT <= 0) { this.state = this.route ? 'patrol' : 'idle'; this.path = null; if (!this.route) this.goTo(this.post.x, this.post.z); this.aware = 0; } else if (!this.path && Math.hypot(this.seen.x - this.x, this.seen.z - this.z) > 2) this.goTo(this.seen.x, this.seen.z); }
+      else if (this.state === 'alert') { if (this.dash) run = true; if (this.perch !== undefined) face = Math.atan2(this.seen.x - this.x, this.seen.z - this.z); this.searchT -= dt; if (this.searchT <= 0) { this.state = this.route ? 'patrol' : 'idle'; this.path = null; if (!this.route) this.goTo(this.post.x, this.post.z); this.aware = 0; } else if (!this.path && Math.hypot(this.seen.x - this.x, this.seen.z - this.z) > 2) this.goTo(this.seen.x, this.seen.z); }
       else if (this.state === 'combat') { run = true;
         const back = this.job === 'officer', near = back ? 16 : this.kind === 's' ? 7 : 13, far = back ? 26 : this.kind === 's' ? 15 : 30, cv = this.cover;
         // --- you dropped out of sight a moment ago and he knows where: a grenade to flush you out
@@ -436,7 +436,7 @@
         else { this.repath -= dt; const ld = Math.hypot(this.seen.x - this.x, this.seen.z - this.z);
           if (MO.time - this.seen.t > 14 && ld < 4) { this.state = 'alert'; this.searchT = 7; this.path = null; this.aware = 0.5; }
           else if (!this.path || this.repath <= 0) this.goTo(this.seen.x + (Math.random() - 0.5) * 3, this.seen.z + (Math.random() - 0.5) * 3); } }
-      else if (this.state === 'idle') { if (Math.hypot(this.post.x - this.x, this.post.z - this.z) < 0.9) { this.path = null; face = this.post.face + Math.sin(MO.time * 0.25 + this.ph) * 0.5; } else if (!this.path) this.goTo(this.post.x, this.post.z); }
+      else if (this.state === 'idle') { if (Math.hypot(this.post.x - this.x, this.post.z - this.z) < 0.9) { this.path = null; this.dash = false; face = this.post.face + Math.sin(MO.time * 0.25 + this.ph) * 0.5; } else { if (this.dash) run = true; if (!this.path) this.goTo(this.post.x, this.post.z); } }      // (dash: a mission sent him running, there and back to his post)
       // --- on the ground with his legs shot from under him: he stays there, turns to you and, once he is sitting up, fights on
       if (this.downT >= 0) { this.downT += dt; this.path = null; this.cover = null; run = false; this.wantCrouch = this.wantDuck = false;
         if (hunt || this.state === 'combat') { face = hunt ? Math.atan2(Fo.x - this.x, Fo.z - this.z) : Math.atan2(dx, dz); wantAim = (hunt ? this.fLos : this.los) && this.downT > 1.1; } else wantAim = false; }
@@ -463,8 +463,9 @@
             if (od < apart) { nx += ox / od * (apart - od) * 0.5; nz += oz / od * (apart - od) * 0.5; } }
           if (side) { nx += -hz * side * this.speed * dt * 0.8; nz += hx * side * this.speed * dt * 0.8; } }
         if (P.alive && Math.abs(P.pos.y - this.y) < 1.4) { const ex = nx - P.pos.x, ez = nz - P.pos.z, ed = Math.hypot(ex, ez); if (ed < 1.15 && ed > 1e-3) { const k = Math.min(1.15 - ed, this.speed * 1.2 * dt) / ed; nx += ex * k; nz += ez * k; } }      // (nor through you: he stops at arm's length)
-        MO.phys.move(tmp, nx, 0, nz, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += this.speed * dt * (run ? 2.3 : 3.0);
-        this.y = MO.damp(this.y, MO.phys.floor(this.x, 0, this.z, 0.2), 14, dt); }
+        const ly = this.climb ? this.y + 0.05 : 0;      // (climb: a mission walks him up or down a stair the path grid does not know, with a path of its own; from the height he is at, not the ground's)
+        MO.phys.move(tmp, nx, ly, nz, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += this.speed * dt * (run ? 2.3 : 3.0);
+        this.y = MO.damp(this.y, MO.phys.floor(this.x, ly, this.z, 0.2), 14, dt); }
       // --- a hit's shove: a quick step or two the way it pushed him (not a man on a gun, on a perch or on the ground)
       { const sv = Math.hypot(this.svx, this.svz); this.stagK = sv;
         if (sv > 0.02 && !this.hold && this.perch === undefined && this.downT < 0) { MO.phys.move(tmp, this.x + this.svx * dt, 0, this.z + this.svz * dt, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += sv * dt * 3.2; this.y = MO.damp(this.y, MO.phys.floor(this.x, 0, this.z, 0.2), 14, dt); }
