@@ -231,6 +231,7 @@
       story/lines/orders
       story/lines/races
       story/lines/sights
+      story/lines/bounties
       story/kit
       story/tower
       story/m01
@@ -255,6 +256,7 @@
       story/orders
       story/races
       story/sights
+      story/bounties
       es/story`,
 
     screens: `
