@@ -13,7 +13,49 @@
   P.frame = (ox, oy, deg) => { const s = Math.sin(deg * RAD), c = Math.cos(deg * RAD); return (x, z) => [ox - c * x + s * z, oy + s * x + c * z]; };
   P.block = (T, F, pts) => { pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], a = F(p[0], p[1]), c = F(q[0], q[1]); T.solidWalls.push([a[0], a[1], c[0], c[1]]); }); };
   // somewhere to stand above the ground: in the frame at (ox, oy), from x0 to x1 and z0 to z1, h0 high at z0 and h1 at z1
-  P.deck = (T, ox, oy, deg, x0, x1, z0, z1, h0, h1) => { (T.decks = T.decks || []).push([ox, oy, Math.sin(deg * RAD), Math.cos(deg * RAD), x0, x1, z0, z1, h0, h1 === undefined ? h0 : h1]); };
+  P.deck = (T, ox, oy, deg, x0, x1, z0, z1, h0, h1) => { (T.decks = T.decks || []).push([ox, oy, Math.sin(deg * RAD), Math.cos(deg * RAD), x0, x1, z0, z1, h0, h1 === undefined ? h0 : h1, Math.hypot(Math.max(-x0, x1), Math.max(-z0, z1)) + 1]); };
+  // a walk going out along z from the middle of its top edge, x0 to x1 wide: prof [[z, height], ...], steps wherever it drops
+  // steeply. o: { key, tint, tread: the steps' own tint, deep: how far its sides go down, cheek: a low wall along each side, this high }
+  P.flight = (T, b, ox, oy, deg, x0, x1, prof, o) => {
+    o = o || {}; P.stand(b, ox, oy, 0, deg); b.set(o.key || 'granite'); const tn = o.tint || [1, 1, 1], tr = o.tread || tn, dp = o.deep || 0.7;
+    for (let i = 1; i < prof.length; i++) { const [z0, h0] = prof[i - 1], [z1, h1] = prof[i], dh = h0 - h1, up = Math.abs(dh) > 0.08 && Math.abs(dh) / (z1 - z0) > 0.12;
+      if (up) { const n = Math.max(1, Math.round(Math.abs(dh) / (o.rise || 0.155))); b.tint(...tr); b.push(); if (dh > 0) { b.move(0, h1, z1); b.steps(x0, x1, n, dh / n, (z1 - z0) / n); } else { b.move(0, h0, z0); b.turn(PI); b.steps(-x1, -x0, n, -dh / n, (z1 - z0) / n); } b.pop(); }
+      else { b.tint(...tn); b.quad(x0, h1, z1, x1, h1, z1, x1, h0, z0, x0, h0, z0); }
+      b.tint(...tn); if (!up) { b.quad(x1, h1 - dp, z1, x1, h0 - dp, z0, x1, h0, z0, x1, h1, z1); b.quad(x0, h0 - dp, z0, x0, h1 - dp, z1, x0, h1, z1, x0, h0, z0); } if (i === prof.length - 1) b.quad(x0, h1 - dp, z1, x1, h1 - dp, z1, x1, h1, z1, x0, h1, z1);
+      P.deck(T, ox, oy, deg, x0, x1, z0, z1, h0, h1);
+      if (o.cheek) for (const s of [x0 - 0.4, x1]) { b.tint(...tn); const H = o.cheek; b.quad(s, h0 + H, z0, s, h1 + H, z1, s + 0.4, h1 + H, z1, s + 0.4, h0 + H, z0); b.quad(s + 0.4, h1 - dp, z1, s + 0.4, h0 - dp, z0, s + 0.4, h0 + H, z0, s + 0.4, h1 + H, z1); b.quad(s, h0 - dp, z0, s, h1 - dp, z1, s, h1 + H, z1, s, h0 + H, z0); if (i === prof.length - 1) b.quad(s, h1 - dp, z1, s + 0.4, h1 - dp, z1, s + 0.4, h1 + H, z1, s, h1 + H, z1); if (i === 1) b.quad(s + 0.4, h0 - dp, z0, s, h0 - dp, z0, s, h0 + H, z0, s + 0.4, h0 + H, z0); } }
+    if (o.cheek) { const F = P.frame(ox, oy, deg), a = prof[0][0], c = prof[prof.length - 1][0]; [x0 - 0.2, x1 + 0.2].forEach(x => P.wall(T, F, [x, a], [x, c])); } b.pop();
+  };
+  // a column with real flutes, n of them, cut e of its radius deep, from y0 up to y1
+  P.fluted = (b, r0, r1, y0, y1, n, e) => {
+    const m = b.detail > 1 ? 4 : 2, N = n * m, H = b.detail > 1 ? [0, 0.3, 0.62, 1] : [0, 0.5, 1], z = b.size, R = [], sw = 0.018; e = e || 0.055;
+    H.forEach(t => { const r = r0 + (r1 - r0) * t + sw * r0 * Math.sin(PI * t), row = []; for (let i = 0; i <= N; i++) { const a = i / N * PI * 2, u = i / m % 1, d = r * (1 - e * Math.sin(PI * u)), dr = -r * e * PI * n / (2 * PI) * Math.cos(PI * u), s = Math.sin(a), c = Math.cos(a), at = v => { let x = s * d - c * v, w = c * d + s * v; const l = Math.hypot(x, w); return [x / l, w / l]; }; row.push([d * s, y0 + (y1 - y0) * t, d * c, at(u === 0 ? r * e * n / 2 : dr), at(dr), a * r0 / z, (y0 + (y1 - y0) * t) / z]); } R.push(row); });
+    for (let j = 1; j < R.length; j++) for (let i = 0; i < N; i++) { const p = R[j - 1][i], q = R[j - 1][i + 1], c = R[j][i + 1], d = R[j][i], v = (k, s) => { const nn = s ? k[3] : k[4]; b.vert(k[0], k[1], k[2], nn[0], 0, nn[1], k[5], k[6]); }; v(p, 0); v(q, 1); v(c, 1); v(p, 0); v(c, 1); v(d, 0); }
+  };
+  // points along a line on the map at most `step` apart, each with the way to its left (nx, ny) and how far along it is (s)
+  P.along = (pts, step) => {
+    const o = [], D = pts.slice(1).map((q, i) => { const p = pts[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / l, (q[1] - p[1]) / l, l]; }); let s = 0;
+    pts.forEach((p, i) => { const a = D[Math.max(0, i - 1)], c = D[Math.min(D.length - 1, i)], mx = -(a[1] + c[1]), my = a[0] + c[0], l = Math.hypot(mx, my) || 1, k = 1 / Math.max(0.35, (-a[1] * mx + a[0] * my) / l); o.push({ x: p[0], y: p[1], nx: mx / l * k, ny: my / l * k, s }); if (i < D.length) { const n = Math.ceil(c[2] / step); for (let j = 1; j < n; j++) o.push({ x: p[0] + c[0] * c[2] * j / n, y: p[1] + c[1] * c[2] * j / n, nx: -c[1], ny: c[0], s: s + c[2] * j / n }); s += c[2]; } }); o.len = s; return o;
+  };
+  const flat4 = (b, a, c, d, e) => b.quad(a[0], a[2], -a[1], c[0], c[2], -c[1], d[0], d[2], -d[1], e[0], e[2], -e[1]);
+  // a wall that holds up a bank, along a line whose ground the survey let down (RETAIN in the place's table). side: 1 if the bank is on the
+  // left. o: { paint(b), top(p, high): its height, foot(p), cap: { paint, h, w }, bank(b): what grows on top, back, step }
+  P.retain = (T, pts, side, o) => {
+    const A = P.along(pts, o.step || 3), k = o.back || 3.5, off = (p, d, h) => [p.x + p.nx * side * d, p.y + p.ny * side * d, h]; A.forEach(p => { const u = off(p, k, 0), d = off(p, -1.2, 0); p.hi = T.ground(u[0], u[1]); p.lo = o.foot ? o.foot(p, A.len) : T.ground(d[0], d[1]); }); const sm = o.smooth || 9;   // the top runs smoothly, whatever bushes the survey met
+    A.forEach(p => { let t = 0, n = 0; A.forEach(q => { const w = 1 - Math.abs(q.s - p.s) / sm; if (w > 0) { t += w * q.hi; n += w; } }); p.t = o.top ? o.top(p, t / n, A.len) : t / n + 0.12; });
+    for (let i = 1; i < A.length; i++) {
+      let p = A[i - 1], q = A[i]; if (side < 0) [p, q] = [q, p]; const b = T.cell((p.x + q.x) / 2, (p.y + q.y) / 2).b, tn = o.thick || 0.4; o.paint(b); flat4(b, off(p, 0, p.lo - 0.6), off(q, 0, q.lo - 0.6), off(q, 0, q.t), off(p, 0, p.t));
+      if (o.cap) { const c = o.cap; c.paint(b); const w = c.w || 0.5, f = -0.07; flat4(b, off(p, f, p.t), off(q, f, q.t), off(q, f, q.t + c.h), off(p, f, p.t + c.h)); flat4(b, off(q, f, q.t), off(p, f, p.t), off(p, 0, p.t), off(q, 0, q.t)); flat4(b, off(p, f, p.t + c.h), off(q, f, q.t + c.h), off(q, w, q.t + c.h), off(p, w, p.t + c.h)); flat4(b, off(q, w, q.hi - 0.4), off(p, w, p.hi - 0.4), off(p, w, p.t + c.h), off(q, w, q.t + c.h)); }
+      if (o.bank) { o.bank(b); const e = o.cap ? 0.1 : 0; flat4(b, off(p, e, Math.min(p.t, p.hi + 0.08)), off(q, e, Math.min(q.t, q.hi + 0.08)), off(q, k, q.hi + 0.02), off(p, k, p.hi + 0.02)); } T.solidWalls.push([p.x, p.y, q.x, q.y]);
+      if (i === 1 || i === A.length - 1) { const e = i === 1 ? A[0] : A[A.length - 1], f = i === 1 ? 1 : -1; o.paint(b); const c = [off(e, 0, e.lo - 0.6), off(e, k, Math.min(e.lo, e.hi) - 0.6), off(e, k, e.hi), off(e, 0, Math.min(e.t, e.hi + 0.08))]; if (f * side > 0) c.reverse(); flat4(b, ...c); }
+    } return A;
+  };
+  // a free-standing wall along a line: o { paint(b), h0(p), h1(p): its foot and its top, w: how thick, step, open: no collision }
+  P.along3 = P.polywall = (T, pts, o) => { const A = P.along(pts, o.step || 4), w = (o.w || 0.5) / 2, off = (p, d, h) => [p.x + p.nx * d, p.y + p.ny * d, h]; for (let i = 1; i < A.length; i++) { const p = A[i - 1], q = A[i], b = T.cell((p.x + q.x) / 2, (p.y + q.y) / 2).b, a0 = o.h0(p), a1 = o.h1(p), c0 = o.h0(q), c1 = o.h1(q); o.paint(b); flat4(b, off(p, -w, a0), off(q, -w, c0), off(q, -w, c1), off(p, -w, a1)); flat4(b, off(q, w, c0), off(p, w, a0), off(p, w, a1), off(q, w, c1)); flat4(b, off(p, -w, a1), off(q, -w, c1), off(q, w, c1), off(p, w, a1)); if (i === 1) flat4(b, off(p, w, a0), off(p, -w, a0), off(p, -w, a1), off(p, w, a1)); if (i === A.length - 1) flat4(b, off(q, -w, c0), off(q, w, c0), off(q, w, c1), off(q, -w, c1)); if (!o.open) T.solidWalls.push([p.x, p.y, q.x, q.y]); } return A; };
+  // a paved way between two lines on the map with the same number of points, h(x, y) high, that you can walk on
+  P.ribbon = (T, A, B, h, paint) => { for (let i = 1; i < A.length; i++) { const p = A[i - 1], q = A[i], c = B[i], d = B[i - 1], mx = (p[0] + q[0] + c[0] + d[0]) / 4, my = (p[1] + q[1] + c[1] + d[1]) / 4, b = T.cell(mx, my).b, z = v => [v[0], v[1], h(v[0], v[1])], o = (q[0] - p[0]) * (d[1] - p[1]) - (q[1] - p[1]) * (d[0] - p[0]) > 0; paint(b); if (o) flat4(b, z(p), z(q), z(c), z(d)); else flat4(b, z(q), z(p), z(d), z(c));
+    const e0 = [(p[0] + d[0]) / 2, (p[1] + d[1]) / 2], e1 = [(q[0] + c[0]) / 2, (q[1] + c[1]) / 2], L = Math.hypot(e1[0] - e0[0], e1[1] - e0[1]), g = Math.atan2(e1[0] - e0[0], e1[1] - e0[1]) / RAD, w = Math.max(Math.hypot(p[0] - d[0], p[1] - d[1]), Math.hypot(q[0] - c[0], q[1] - c[1])) / 2; P.deck(T, e0[0], e0[1], g, -w, w, -0.8, L + 0.8, h(...e0), h(...e1)); } };
+  P.quad = flat4;
   P.wall = (T, F, a, c) => { const p = F(a[0], a[1]), q = F(c[0], c[1]); T.solidWalls.push([p[0], p[1], q[0], q[1]]); };
   const gothic = o => K.gothic(Object.assign({ recess: 0.4 }, o));
 
@@ -82,6 +124,20 @@
     });
   };
 
+  /* ---------- figures sculpted beforehand (statues.bin, made by the place's sculpt script) ---------- */
+  // the file: how long the list is, the list [{ n: name, v: corners, t: triangles, s: metres to a step, lo: 1 for the plain copy }], then for each its corners (3 x int16), normals (3 x int8, 1 spare) and triangles
+  EX.readMeshes = (buf, detail) => {
+    const n = new Uint32Array(buf, 0, 1)[0], list = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), out = {}; let o = (4 + n + 7) & ~7;
+    list.forEach(m => { const p = new Int16Array(buf, o, m.v * 3); o = (o + m.v * 6 + 3) & ~3; const q = new Int8Array(buf, o, m.v * 4); o += m.v * 4; const big = m.v > 65535, i = new (big ? Uint32Array : Uint16Array)(buf, o, m.t * 3); o = (o + m.t * 3 * (big ? 4 : 2) + 7) & ~7; if (!!m.lo === detail < 1 || !out[m.n]) out[m.n] = { p, q, i, s: m.s }; });
+    return out;
+  };
+  P.mesh = (b, name, key) => {
+    const m = EX.meshes && EX.meshes[name]; if (!m) return; const k = m.s, z = K.SIZES[key] || 1, p = m.p, q = m.q; b.set(key);
+    for (let t = 0; t < m.i.length; t += 3) { let a = 0, c = 0, d = 0; for (let j = 0; j < 3; j++) { const v = m.i[t + j] * 4; a += q[v]; c += q[v + 1]; d += q[v + 2]; } const ax = Math.abs(a), ay = Math.abs(c), az = Math.abs(d), w = ay > ax && ay > az ? 1 : ax > az ? 0 : 2; for (let j = 0; j < 3; j++) { const v = m.i[t + j], x = p[v * 3] * k, y = p[v * 3 + 1] * k, e = p[v * 3 + 2] * k; b.vert(x, y, e, q[v * 4] / 127, q[v * 4 + 1] / 127, q[v * 4 + 2] / 127, (w === 0 ? e : x) / z, (w === 1 ? e : y) / z); } }
+  };
+  // carved or painted lettering, in the builder's own frame: the middle of the lines at x, y, z, facing out along z
+  P.label = (T, b, x, y, z, w, h, lines, o) => { const m = b.m, d = (i, j, k) => [m[0] * i + m[1] * j + m[2] * k, m[4] * i + m[5] * j + m[6] * k, m[8] * i + m[9] * j + m[10] * k], p = d(x, y, z), r = d(1, 0, 0), u = d(0, 1, 0), s = Math.hypot(...r); (T.labels = T.labels || []).push(Object.assign({ t: lines ? [].concat(lines) : [], at: [p[0] + m[3], p[1] + m[7], p[2] + m[11]], r: r.map(v => v / s), u: u.map(v => v / s), w: w * s, h: h * s, px: 90 }, o)); };
+
   /* ---------- on the ground ---------- */
   // an iron fence between stone posts along the line from p to q on the map, left open wherever a walk goes through
   P.fence = (T, p, q, o) => {
@@ -111,6 +167,35 @@
   // stone kerbs round the fountains and small pools on the map
   P.rims = (T, o) => { o = o || {}; T.place.areas.forEach(q => { if (q[0] !== 'water') return; const r = q[1][0]; let a = 0, x = 0, y = 0, g = 1e9; r.forEach((p, i) => { const c = r[(i + 1) % r.length]; a += p[0] * c[1] - c[0] * p[1]; x += p[0] / r.length; y += p[1] / r.length; g = Math.min(g, T.ground(p[0], p[1])); }); if (Math.abs(a) / 2 > (o.max || 900) || o.skip && o.skip(x, y)) return; const b = T.cell(x, y).b, s = a > 0 ? 1 : -1, w = 0.42, n = r.length, off = (i, d) => { const p = r[(i + n - 1) % n], c = r[i], e = r[(i + 1) % n], l1 = Math.hypot(c[0] - p[0], c[1] - p[1]) || 1, l2 = Math.hypot(e[0] - c[0], e[1] - c[1]) || 1, u = [(c[1] - p[1]) / l1 * s, -(c[0] - p[0]) / l1 * s], v = [(e[1] - c[1]) / l2 * s, -(e[0] - c[0]) / l2 * s], k = 1 / Math.max(0.4, 1 + u[0] * v[0] + u[1] * v[1]); return [c[0] + (u[0] + v[0]) * k * d, c[1] + (u[1] + v[1]) * k * d]; };
     b.set('trim'); b.tint(0.92, 0.9, 0.87); const top = g + (o.h || 0.42); for (let i = 0; i < n; i++) { const j = (i + 1) % n; let p = r[i], c = r[j], e = off(i, w), f = off(j, w); if (s < 0) { [p, c] = [c, p]; [e, f] = [f, e]; } b.quad(e[0], top, -e[1], f[0], top, -f[1], c[0], top, -c[1], p[0], top, -p[1]); b.quad(e[0], g - 0.6, -e[1], f[0], g - 0.6, -f[1], f[0], top, -f[1], e[0], top, -e[1]); b.quad(c[0], g - 0.6, -c[1], p[0], g - 0.6, -p[1], p[0], top, -p[1], c[0], top, -c[1]); T.solidWalls.push([p[0], p[1], c[0], c[1]]); } }); };
+  // a stone wall along the shore of a big sheet of water, with a coping you can walk on: ring is its outline, o { wl: the water, w: how wide the coping is, low, high: the least and most it stands above the water, paint, face, skip(x, y) }. It opens where a way crosses the line, and where there is water on both sides.
+  P.shore = (T, ring, o) => {
+    const n = ring.length, W = o.w || 1.6, pc = []; let a = 0; ring.forEach((p, i) => { const q = ring[(i + 1) % n]; a += p[0] * q[1] - q[0] * p[1]; }); const sg = (a > 0 ? 1 : -1) * (o.hole ? -1 : 1);
+    const x0 = Math.min(...ring.map(p => p[0])) - 5, x1 = Math.max(...ring.map(p => p[0])) + 5, y0 = Math.min(...ring.map(p => p[1])) - 5, y1 = Math.max(...ring.map(p => p[1])) + 5, cross = [];
+    T.place.ways.forEach(w => { for (let k = 1; k < w[4].length; k++) { const p = w[4][k - 1], q = w[4][k]; if (Math.max(p[0], q[0]) < x0 || Math.min(p[0], q[0]) > x1 || Math.max(p[1], q[1]) < y0 || Math.min(p[1], q[1]) > y1) continue; for (let i = 0; i < n; i++) { const c = ring[i], d = ring[(i + 1) % n], rx = q[0] - p[0], ry = q[1] - p[1], sx = d[0] - c[0], sy = d[1] - c[1], z = rx * sy - ry * sx; if (Math.abs(z) < 1e-6) continue; const t = ((c[0] - p[0]) * sy - (c[1] - p[1]) * sx) / z, u = ((c[0] - p[0]) * ry - (c[1] - p[1]) * rx) / z; if (t >= 0 && t <= 1 && u >= 0 && u <= 1) cross.push([p[0] + rx * t, p[1] + ry * t, w[2] / 2 + 1.2]); } } });
+    for (let i = 0; i < n; i++) { const p = ring[i], q = ring[(i + 1) % n], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l < 0.05) continue; const m = Math.max(1, Math.round(l / (o.step || 7))), ux = (q[0] - p[0]) / l, uy = (q[1] - p[1]) / l, nx = uy * sg, ny = -ux * sg; for (let k = 0; k < m; k++) pc.push({ x: p[0] + (q[0] - p[0]) * k / m, y: p[1] + (q[1] - p[1]) * k / m, nx, ny, l: l / m, ux, uy }); }
+    const N = pc.length, mt = i => pc[(i + N) % N], raw = pc.map(p => K.clamp(T.ground(p.x + p.nx * (W + 1.4), p.y + p.ny * (W + 1.4)) + 0.05, o.wl + (o.low || 0.35), o.wl + (o.high || 1.7)));
+    pc.forEach((p, i) => { const r = mt(i - 1), k = 1 / Math.max(0.45, 1 + p.nx * r.nx + p.ny * r.ny); p.h = (raw[(i + N - 1) % N] + 2 * raw[i] + raw[(i + 1) % N]) / 4; p.ox = p.x + (p.nx + r.nx) * k * W; p.oy = p.y + (p.ny + r.ny) * k * W; });
+    pc.forEach((p, i) => { const q = mt(i + 1), mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2; if (o.skip && o.skip(mx, my) || T.ground(mx + p.nx * 3, my + p.ny * 3) < o.wl - 0.25 || cross.some(c => Math.hypot(c[0] - mx, c[1] - my) < c[2] + p.l / 2)) return; const b = T.cell(mx, my).b, Q = (A, B, C, D) => { if (sg > 0) b.quad(A[0], A[2], -A[1], B[0], B[2], -B[1], C[0], C[2], -C[1], D[0], D[2], -D[1]); else b.quad(B[0], B[2], -B[1], A[0], A[2], -A[1], D[0], D[2], -D[1], C[0], C[2], -C[1]); };
+      o.paint(b); Q([q.x, q.y, q.h], [p.x, p.y, p.h], [p.ox, p.oy, p.h], [q.ox, q.oy, q.h]); Q([q.x, q.y, q.h - 0.32], [p.x, p.y, p.h - 0.32], [p.x, p.y, p.h], [q.x, q.y, q.h]); Q([p.ox, p.oy, p.h - 0.6], [q.ox, q.oy, q.h - 0.6], [q.ox, q.oy, q.h], [p.ox, p.oy, p.h]); o.face(b); Q([q.x + p.nx * 0.06, q.y + p.ny * 0.06, o.wl - 1.6], [p.x + p.nx * 0.06, p.y + p.ny * 0.06, o.wl - 1.6], [p.x + p.nx * 0.06, p.y + p.ny * 0.06, p.h - 0.3], [q.x + p.nx * 0.06, q.y + p.ny * 0.06, q.h - 0.3]);
+      P.deck(T, p.x, p.y, Math.atan2(p.ux, p.uy) / RAD, sg > 0 ? -W : -0.02, sg > 0 ? 0.02 : W, 0, p.l, p.h, q.h); T.solidWalls.push([p.x, p.y, q.x, q.y]); });
+  };
+  // a road bridge over water, from A to B: o { w: half its width, road: half its roadway, h: [deck height at each end], rise, n: spans, pier: how thick, wl: the water, arch: arches (or level beams), rail: true for a metal rail in place of a stone wall, paint, over: how far it runs on past each end }
+  P.bridge = (T, A, B, o) => {
+    const L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L, th = Math.atan2(uy, ux), W = o.w, R = o.road, wl = o.wl, ov = o.over === undefined ? 5 : o.over, n = o.n || 1, pw = o.pier || 1.6, H = o.h, deck = q => { const t = K.clamp(q / L, 0, 1); return H[0] + (H[1] - H[0]) * t + (o.rise || 0) * 4 * t * (1 - t); };
+    const put = (q, f) => { const x = A[0] + ux * q, y = A[1] + uy * q, b = T.cell(x, y).b; b.push(); b.move(x, 0, -y); b.turn(th); f(b); b.pop(); }, at2 = (q, z) => [A[0] + ux * q + uy * z, A[1] + uy * q - ux * z], paint = o.paint, clear = (L - (n - 1) * pw) / n, thick = o.thick || 0.8;
+    for (let i = 0; i < n; i++) {
+      const s = i * (clear + pw), m = o.arch ? 18 : 6, foot = wl + 0.25, y = u => { const d = deck(s + u * clear) - thick; return o.arch ? foot + (d - foot) * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(2 * u - 1), 2.2)), 0.5) : d; };
+      put(s, b => { for (let k = 0; k < m; k++) { const a = k / m * clear, c = (k + 1) / m * clear, y0 = y(k / m), y1 = y((k + 1) / m), d0 = deck(s + a) + 0.1, d1 = deck(s + c) + 0.1; paint(b, 1); b.quad(a, y0, W, c, y1, W, c, d1, W, a, d0, W); b.quad(c, y1, -W, a, y0, -W, a, d0, -W, c, d1, -W); paint(b, 0.82); b.quad(a, y0, W, a, y0, -W, c, y1, -W, c, y1, W);
+        if (o.arch) { paint(b, 1.12); const t0 = Math.min(d0, y0 + 0.5), t1 = Math.min(d1, y1 + 0.5); b.quad(a, y0, W + 0.07, c, y1, W + 0.07, c, t1, W + 0.07, a, t0, W + 0.07); b.quad(c, y1, -W - 0.07, a, y0, -W - 0.07, a, t0, -W - 0.07, c, t1, -W - 0.07); } } });
+      if (i < n - 1) put(s + clear + pw / 2, b => { paint(b, 1.04); const t = deck(s + clear) - (o.arch ? 0.5 : thick); b.box(-pw / 2, wl - 2.4, -W - 0.05, pw / 2, t, W + 0.05, 'yY'); for (const z of [W, -W]) { b.push(); b.move(0, 0, z); b.prism(10, pw / 2, pw / 2, wl - 2.4, Math.min(t, wl + (o.arch ? 1.1 : 0.7)), 0, 'Y'); b.pop(); } });
+    }
+    for (const [a, c] of [[-ov, 0], [L, L + ov]]) put(a, b => { paint(b, 1); b.box(0, wl - 2.4, -W, c - a, Math.min(deck(a), deck(c)) - 0.05, W, 'yY'); });
+    const step = 8, m = Math.ceil((L + 2 * ov) / step);
+    for (let i = 0; i < m; i++) { const q = -ov + i * step, e = Math.min(L + ov, q + step), l = e - q, y0 = deck(q), y1 = deck(e); P.deck(T, ...at2(q, 0), 90 - th / RAD, -W + 0.45, W - 0.45, 0, l, y0 + (R < W - 1 ? 0.06 : 0), y1 + (R < W - 1 ? 0.06 : 0));
+      put(q, b => { const strip = (z0, z1, h) => b.quad(0, y0 + h, z1, l, y1 + h, z1, l, y1 + h, z0, 0, y0 + h, z0); b.set(o.top || 'asphalt'); b.tint(1.05); strip(-R, R, 0.02); if (R < W - 1) { b.set('concrete'); b.tint(0.8, 0.79, 0.76); strip(-W, -R, 0.17); strip(R, W, 0.17); b.quad(l, y1, -R, 0, y0, -R, 0, y0 + 0.17, -R, l, y1 + 0.17, -R); b.quad(0, y0, R, l, y1, R, l, y1 + 0.17, R, 0, y0 + 0.17, R); }
+        if (o.rail) for (const z of [W - 0.12, -W + 0.12]) { if (o.top === 'wood') paint(b, 0.95); else { b.set('steel'); b.tint(0.62); } const bar = (h, r) => { b.quad(0, y0 + h - r, z + r, l, y1 + h - r, z + r, l, y1 + h + r, z + r, 0, y0 + h + r, z + r); b.quad(l, y1 + h - r, z - r, 0, y0 + h - r, z - r, 0, y0 + h + r, z - r, l, y1 + h + r, z - r); b.quad(0, y0 + h + r, z + r, l, y1 + h + r, z + r, l, y1 + h + r, z - r, 0, y0 + h + r, z - r); }; bar(1.1, 0.055); bar(0.78, 0.03); bar(0.5, 0.03); for (let k = 0; k < 4; k++) { const x = (k + 0.5) * l / 4, h = y0 + (y1 - y0) * (k + 0.5) / 4; b.box(x - 0.05, h + 0.1, z - 0.05, x + 0.05, h + 1.1, z + 0.05, 'yY'); } } }); }
+    for (const z of [W - 0.24, -W + 0.24]) { const a = at2(-ov, z), c = at2(L + ov, z); if (o.rail) T.solidWalls.push([a[0], a[1], c[0], c[1]]); else P.polywall(T, [a, c], { paint: b => paint(b, 1.06), h0: p => deck((p.x - A[0]) * ux + (p.y - A[1]) * uy) - 0.02, h1: p => deck((p.x - A[0]) * ux + (p.y - A[1]) * uy) + (o.wall || 0.95), w: 0.48, step: 6 }); }
+  };
   // lamp posts and benches along the walks: o { box: [x0, x1, y0, y1], gap, bench (one bench to so many lamps), skip(x, y) }
   P.furnish = (T, o) => {
     const pl = T.place, put = [], near = (x, y, d) => put.some(p => Math.abs(p[0] - x) < d && Math.hypot(p[0] - x, p[1] - y) < d), R = K.RNG(41), B = o.box, hash = {}, H = 10, key = (i, j) => i + '_' + j;

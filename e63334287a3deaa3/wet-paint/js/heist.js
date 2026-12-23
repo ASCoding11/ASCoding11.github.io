@@ -53,8 +53,8 @@
   var LEVELS = {
     thief: [{ name: 'Quiet morning', what: 'One guard is off sick.', short: 4 }, { name: 'Busy afternoon', what: 'More guards on duty, and paint runs sooner.', short: 3, dry: 0.8 },
       { name: 'Early closing', what: 'Paintings far apart, runny paint, 8 minutes.', far: true, shuts: 480, short: 1, dry: 0.6 }, { name: 'Sharp eyes', what: 'Guards everywhere, runny paint, 7 minutes.', far: true, shuts: 420, sight: 10, dry: 0.5 }],
-    guard: [{ name: 'Quiet morning', what: 'One thief. A ! marks them when you see them at it.', show: true, thieves: 1, fumble: 1.6, tip: 35, slips: 0.35 }, { name: 'Busy afternoon', what: 'Two thieves, no ! marks, and fewer radio calls.', tip: 50, quick: 0.9 },
-      { name: 'Radio silence', what: 'No radio, and visitors forget sooner.', tip: 1e9, quick: 0.55, wet: 24, recall: 35 }, { name: 'Old hands', what: 'No radio, and a new disguise after every picture.', tip: 1e9, quick: 0.35, wet: 10, recall: 35, disguise: true }]
+    guard: [{ name: 'Quiet morning', what: 'One thief. A ! marks them when you see them at it.', show: true, thieves: 1, fumble: 1.6, tip: 35, slips: 0.35 }, { name: 'Busy afternoon', what: 'Two thieves. A ! still marks them. Fewer radio calls.', show: true, tip: 80, quick: 0.7, wet: 22 },
+      { name: 'Radio silence', what: 'No ! marks and no radio. Visitors forget sooner.', tip: 1e9, quick: 1, wet: 40, recall: 45 }, { name: 'Old hands', what: 'No radio, and a new disguise after every picture.', tip: 1e9, quick: 0.35, wet: 10, recall: 35, disguise: true }]
   };
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -100,7 +100,7 @@
     'Level': 'Nivel', 'Level {n}': 'Nivel {n}', 'locked': 'bloqueado', 'best {t}': 'mejor {t}', 'not won yet': 'sin ganar', 'Level {n} is open.': 'Se abrió el nivel {n}.', 'Next level': 'Siguiente nivel', 'Shuts': 'Cierra',
     'Quiet morning': 'Mañana tranquila', 'One guard is off sick.': 'Un guardia está enfermo.', 'Busy afternoon': 'Tarde movida', 'More guards on duty, and paint runs sooner.': 'Más guardias, y la pintura chorrea antes.',
     'Early closing': 'Cierre temprano', 'Paintings far apart, runny paint, 8 minutes.': 'Cuadros muy separados, pintura líquida, 8 minutos.', 'Sharp eyes': 'Vista de lince', 'Guards everywhere, runny paint, 7 minutes.': 'Guardias por todas partes, pintura líquida, 7 minutos.',
-    'One thief. A ! marks them when you see them at it.': 'Un ladrón. Un ! lo marca cuando lo ves en acción.', 'Two thieves, no ! marks, and fewer radio calls.': 'Dos ladrones, sin marcas ! y con menos avisos por radio.', 'Radio silence': 'Radio en silencio', 'No radio, and visitors forget sooner.': 'Sin radio, y los visitantes olvidan antes.', 'Old hands': 'Manos expertas', 'No radio, and a new disguise after every picture.': 'Sin radio, y un disfraz nuevo después de cada cuadro.', 'A picture has left the building. The thief is changing into a new disguise.': 'Un cuadro salió del edificio. El ladrón se está cambiando de disfraz.',
+    'One thief. A ! marks them when you see them at it.': 'Un ladrón. Un ! lo marca cuando lo ves en acción.', 'Two thieves. A ! still marks them. Fewer radio calls.': 'Dos ladrones. El ! aún los marca. Menos avisos por radio.', 'Radio silence': 'Radio en silencio', 'No ! marks and no radio. Visitors forget sooner.': 'Sin marcas ! y sin radio. Los visitantes olvidan antes.', 'Old hands': 'Manos expertas', 'No radio, and a new disguise after every picture.': 'Sin radio, y un disfraz nuevo después de cada cuadro.', 'A picture has left the building. The thief is changing into a new disguise.': 'Un cuadro salió del edificio. El ladrón se está cambiando de disfraz.',
     'Closing time': 'Hora de cerrar', 'The museum shut with you still inside. You had {n} of the three.': 'El museo cerró contigo adentro. Tenías {n} de las tres.', 'The museum shuts in one minute.': 'El museo cierra en un minuto.',
     'A guard saw your hands on a picture.': 'Un guardia te vio tocando un cuadro.', 'A guard saw you painting.': 'Un guardia te vio pintando.', 'A guard saw you in the staff rooms.': 'Un guardia te vio en las salas del personal.', 'A guard saw you running.': 'Un guardia te vio corriendo.', 'A guard saw you drawing.': 'Un guardia te vio dibujando.', 'Somebody noticed a fake, and then a guard knew your face.': 'Alguien descubrió una copia y después un guardia reconoció tu cara.', 'A guard knew your face from before.': 'Un guardia ya conocía tu cara.',
     'Somebody saw something. Walk up to them.': 'Alguien vio algo. Acércate.', 'Look for': 'Busca', 'Blue tee': 'Camiseta azul', 'Red hoodie': 'Sudadera roja', 'White tee': 'Camiseta blanca',
@@ -441,10 +441,10 @@
       else { toast(job.known.indexOf(p.id) >= 0 ? 'That was a visitor! Many wear the same. See them do it first.' : p.tube ? 'That was a visitor! Plenty of them carry a tube.' : 'That was a visitor!', true); WP.sound.play('oops'); crowd.panic(p.x, p.z, 15, p); rogues.scare(p.x, p.z, 15); }
       hud(); if (job.arrests < 1) end('lost', 2.2);
     }
-    // What gives a thief away, as somebody can see it: visitors never do any of this. On the first level (rules.show) whoever you see at it gets
+    // What gives a thief away, as somebody can see it: visitors never do any of this. On the first two levels (rules.show) whoever you see at it gets
     // a ! over their head and a line on the card for a few seconds, so a new guard learns what to look for. No help on the others, or with friends
     var spots = [], SPOT = 3.5, taught = {};
-    // the first time in a round that you see each of them, one line about it
+    // the first time in a round that you see each of them, one line about it (the first level only: it is the lesson)
     var LESSON = { drawing: 'Visitors never draw. That is the thief: hold {key} beside them!', painting: 'Visitors never paint. That is the thief: hold {key} beside them!', 'hands on a painting': 'Visitors never touch the pictures. That is the thief!', 'in a staff room': 'Visitors never go in there. That is the thief!', running: 'Visitors never run. That is the thief: go!', 'leaving wet footprints': 'Wet paint on their shoes. That is the thief!' };
     function lesson(why) { if (taught[why] || toastFor > 2.4) return; taught[why] = 1; toast(L.t(LESSON[why]).replace('{key}', document.body.classList.contains('touch') ? L.t('the hand button') : 'F')); }
     function telltale(p) {
@@ -453,7 +453,7 @@
     }
     function spotting() {
       spots = spots.filter(function (s) { return job.time < s.till && !s.p.jailed && !s.p.gone && !(s.p.ctl && s.p.ctl.anim === 'caught'); }); if (!rules.show || net) return; var eye = { x: pos.x, z: pos.z, yaw: o.facing() };
-      crowd.people.forEach(function (p) { var why = telltale(p), s; if (!why || !sees(eye, p.x, p.z, 13 * dim(p.x, p.z), 0.85)) return; s = spots.filter(function (q) { return q.p === p; })[0]; if (!s) { if (spots.length > 1) return; spots.push(s = { p: p }); WP.sound.play('look'); } lesson(why); s.why = why; s.till = job.time + SPOT; });
+      crowd.people.forEach(function (p) { var why = telltale(p), s; if (!why || !sees(eye, p.x, p.z, 13 * dim(p.x, p.z), 0.85)) return; s = spots.filter(function (q) { return q.p === p; })[0]; if (!s) { if (spots.length > 1) return; spots.push(s = { p: p }); WP.sound.play('look'); } if (rules.thieves === 1) lesson(why); s.why = why; s.till = job.time + SPOT; });
     }
     // another guard saw hands on a picture. By then the thief is running (js/rogues.js), so the call is about where to: that room is on the card and the map for a while
     function tellAll(w, p, q) {

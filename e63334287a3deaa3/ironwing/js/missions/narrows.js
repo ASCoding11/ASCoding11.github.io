@@ -1,7 +1,7 @@
 /* Mission 8: The Narrows (the fjord run, flown in the Whistler jet). Skarn Island's radar watches the anchorage where
    the enemy carrier hides. Its beams cannot see into the fjord that cuts the island: fly up it below the ceiling
    (430 m) and the guns on the rim sleep; climb into the beams for more than a couple of seconds and they wake, and
-   the enemy's jets scramble early. Destroy both radar masts at the head of the fjord, then get out to the south
+   the enemy's jets scramble early, and the order to stay below it shows as failed. Destroy both radar masts at the head of the fjord, then get out to the south
    past the Wraiths. Checkpoints half-way up the fjord and when the radar is blind. */
 (function () {
   'use strict';
@@ -19,7 +19,7 @@
   ];
   const RIM = [[-1150, 6900], [1050, 8700], [-1300, 10500], [1100, 12100]];      // heavy guns on the fjord's rim, asleep until the radar sees you
   const seen = M => {
-    if (M.flags.seen) return; M.flags.seen = 1; M.alert = null;
+    if (M.flags.seen) return; M.flags.seen = 1; M.alert = null; M.lose('run');      // the order was to stay under it
     for (const g of IW.units.byTag('rim')) g.asleep = false;
     M.say('Hale', 'They have us on the radar! The guns on the rim are waking up. Get back down!');
   };
@@ -29,7 +29,7 @@
     briefing: [
       'Their carrier, the Hadrun, lies in the northern anchorage behind Skarn Island, and Skarn\'s radar sees everything that comes within sixty kilometres. Before the fleet can strike her, that radar has to go dark.',
       'You have the Whistler now. She is slow to wake up and wide in the turn, but nothing with a propeller will catch her. Keep the speed on and think further ahead than you did in the Kestrel.',
-      'The radar cannot see into the Narrows, the fjord that cuts Skarn from the south. Stay below four hundred metres between the walls and the guns on the rim will never know you came. Climb into the beams and everything on the island wakes up.',
+      'The radar cannot see into the Narrows, the fjord that cuts Skarn from the south. Stay below 430 metres between the walls and the guns on the rim will never know you came. Climb into the beams and everything on the island wakes up.',
       'Two masts stand at the head of the fjord. Rockets will do it. Their jets will be up before you are out: fight them or outrun them, and get clear to the south.'
     ],
     loadout: { bombs: 2, rockets: 8 },
@@ -73,8 +73,10 @@
           M.done('out'); M.say('Resolute', left('wraith') ? 'You are clear, Whistler. Skarn is dark. Come home.' : 'Skarn is dark and their jets are in the sea. Come home, Whistler.'); M.after(4, () => M.complete());
         }));
       };
-      M.obj('run', 'Fly up the Narrows below 430 m', { marker: () => { for (let i = 1; i < FJ.length; i++) if (P.pos.z < FJ[i][1] - 250) return pt(i).setY(120); return head.clone().setY(90); } });
-      M.obj('radar', 'Destroy both radar masts', { count: () => (2 - left('radar')) + '/2', marker: () => U.byTag('radar').filter(e => e.alive) });
+      const way = () => { for (let i = 1; i < FJ.length; i++) if (P.pos.z < FJ[i][1] - 250) return pt(i).setY(120); return head.clone().setY(90); };
+      M.obj('run', 'Fly up the Narrows below 430 m', { marker: way }); if (M.flags.seen) M.lose('run');
+      // (once that order has failed, the fjord is still the way in: its next bend is marked along with the masts)
+      M.obj('radar', 'Destroy both radar masts', { count: () => (2 - left('radar')) + '/2', marker: () => (M.flags.seen && P.pos.z < FJ[4][1] - 250 ? [way()] : []).concat(U.byTag('radar').filter(e => e.alive)) });
       M.obj('power', 'Destroy the fuel and the power bunker', { optional: true, count: () => (3 - left('power')) + '/3', marker: () => U.byTag('power').filter(e => e.alive) });
       if (!left('power')) M.done('power'); else M.when(() => left('power') === 0, () => { M.done('power'); M.say('Hale', 'Power bunker is gone. They will be a long time mending that.'); });
       if (cp >= 2) { M.done('run'); M.done('radar'); M.flags.jets = 0; M.say('Hale', 'Radar is down. Now we run.'); out(); return; }
