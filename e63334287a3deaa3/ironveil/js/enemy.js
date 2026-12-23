@@ -463,8 +463,9 @@
             if (od < apart) { nx += ox / od * (apart - od) * 0.5; nz += oz / od * (apart - od) * 0.5; } }
           if (side) { nx += -hz * side * this.speed * dt * 0.8; nz += hx * side * this.speed * dt * 0.8; } }
         if (P.alive && Math.abs(P.pos.y - this.y) < 1.4) { const ex = nx - P.pos.x, ez = nz - P.pos.z, ed = Math.hypot(ex, ez); if (ed < 1.15 && ed > 1e-3) { const k = Math.min(1.15 - ed, this.speed * 1.2 * dt) / ed; nx += ex * k; nz += ez * k; } }      // (nor through you: he stops at arm's length)
-        MO.phys.move(tmp, nx, 0, nz, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += this.speed * dt * (run ? 2.3 : 3.0);
-        this.y = MO.damp(this.y, MO.phys.floor(this.x, 0, this.z, 0.2), 14, dt); }
+        const ly = this.climb ? this.y + 0.05 : 0;      // (climb: a mission walks him up or down a stair the path grid does not know, with a path of its own; from the height he is at, not the ground's)
+        MO.phys.move(tmp, nx, ly, nz, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += this.speed * dt * (run ? 2.3 : 3.0);
+        this.y = MO.damp(this.y, MO.phys.floor(this.x, ly, this.z, 0.2), 14, dt); }
       // --- a hit's shove: a quick step or two the way it pushed him (not a man on a gun, on a perch or on the ground)
       { const sv = Math.hypot(this.svx, this.svz); this.stagK = sv;
         if (sv > 0.02 && !this.hold && this.perch === undefined && this.downT < 0) { MO.phys.move(tmp, this.x + this.svx * dt, 0, this.z + this.svz * dt, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += sv * dt * 3.2; this.y = MO.damp(this.y, MO.phys.floor(this.x, 0, this.z, 0.2), 14, dt); }
