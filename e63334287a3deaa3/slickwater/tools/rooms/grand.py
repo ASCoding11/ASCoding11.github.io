@@ -111,3 +111,14 @@ def mural(w, h, seed=7):   # a harbour at sunrise in flat tones: our own, for a 
         y = hz + h * .13 * s; L = h * .62 * s; P = lambda *q: [(x + f * a * L, y - b * L) for a, b in q]; d.polygon(P((-.5, .16), (.56, .2), (.46, 0), (-.44, 0)), fill='#26302f'); d.polygon(P((-.44, .04), (.475, .04), (.46, 0), (-.44, 0)), fill='#8e3a28'); d.polygon(P((-.3, .16), (.3, .18), (.26, .28), (-.26, .28)), fill='#efe3c4')
         for a in (-.14, .06): d.polygon(P((a, .27), (a + .09, .27), (a + .07, .48), (a - .02, .48)), fill='#8e3a28'); d.polygon(P((a, .43), (a + .08, .43), (a + .07, .48), (a - .02, .48)), fill='#26302f'); [d.ellipse([x + f * (a - .05 - j * .07) * L - (6 + j * 4) * s, y - (.54 + j * .045) * L - (4 + j * 3) * s, x + f * (a - .05 - j * .07) * L + (6 + j * 4) * s, y - (.54 + j * .045) * L + (4 + j * 3) * s], fill='#f1dcae') for j in range(5)]
     return im
+
+def safebox(R, x, z, yaw, y=0):   # a small safe with a dial, its back to the wall at x, z; parts safe, dial, cash
+    with R.frame(x, y, z, yaw):
+        R.box(0, 0, -.02, .5, .62, .02, 'paint', '#2d3833', bevel=.006); [R.box(s * .24, 0, .2, .02, .62, .42, 'paint', '#2d3833', bevel=.006) for s in (-1, 1)]; R.box(0, .6, .2, .5, .02, .42, 'paint', '#2d3833', bevel=.006); R.box(0, 0, .2, .5, .05, .42, 'paint', '#2d3833', bevel=.006); R.solid(0, 0, .2, .5, .64, .44, 0, 'metal'); R.box(0, .3, .17, .45, .012, .34, 'steel', bevel=0)
+        with R.part('cash', (0, .05, .2), kind='loot'): [R.box(-.12 + (i % 3) * .12, .05 + (i // 3) * .03, .2, .1, .028, .2, 'paper', '#7d9a78', yaw=.05 * i, bevel=.002) for i in range(6)]; R.box(0, .315, .2, .22, .06, .16, 'velvet', '#3c2450', bevel=.01)
+        with R.part('safe', (.23, .05, .41), kind='door', w=.46, h=.55, side=1, swing=1.9, auto=False, lock=True, mat='metal'):
+            R.box(0, .05, .41, .46, .55, .05, 'paint', '#33413b', bevel=.008); R.tube([(-.13, .3, .435), (-.13, .3, .47)], .016, 'chrome', n=10); [R.tube([(-.13 - .06 * math.cos(a), .3 - .06 * math.sin(a), .465), (-.13 + .06 * math.cos(a), .3 + .06 * math.sin(a), .465)], .007, 'chrome', n=6) for a in (.4, 1.97)]
+        with R.part('dial', (.03, .36, .437), kind='dial'):
+            im, d = pic(200, 200, '#16181a'); d.ellipse([4, 4, 196, 196], fill='#e9e6dc'); d.ellipse([52, 52, 148, 148], fill='#26292b')
+            for k in range(50): a = k * 2 * PI / 50; q = 92; p = 78 if k % 5 == 0 else 85; d.line([100 + q * math.sin(a), 100 - q * math.cos(a), 100 + p * math.sin(a), 100 - p * math.cos(a)], fill='#111111', width=3)
+            R.tube([(.03, .36, .436), (.03, .36, .456)], .058, 'chrome', n=20); R.decal(im, (-.02, .31, .4575), (.08, .31, .4575), (.08, .41, .4575), (-.02, .41, .4575), size=(100, 100))
