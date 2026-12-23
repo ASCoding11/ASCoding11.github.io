@@ -304,7 +304,7 @@
   function spoken(x, z, r, but, open) {   // open: a closed-in court or a big lot. Ordinary houses that Landmarks has built one by one (local) leave those to us, only the great ones keep their grounds
       // somebody else's ground: a mission's set, a landmark, a place with a name
     if (Math.hypot(x - 458, z - 5628) < 120) return true;   // the World Trade Center memorial: the map's data calls its two pools playgrounds. Nothing of ours stands there
-    if (RP.Sets && RP.Sets.has(x, z, r)) return true; var L = RP.LM && RP.LM.list || RP.Landmarks && RP.Landmarks.list || [], i; for (i = 0; i < L.length; i++) if (Math.hypot(L[i].x - x, L[i].z - z) < (L[i].r || 34) + r * 0.6 && !/Bridge|highLine/.test(L[i].id) && !(open && L[i].local) && !(but && but.test(L[i].id))) return true; return false;
+    if (RP.Sets && RP.Sets.has(x, z, r)) return true; var L = RP.Landmarks ? RP.Landmarks.housesBy(x, z, 260 + r) : [], i; for (i = 0; i < L.length; i++) if (Math.hypot(L[i].x - x, L[i].z - z) < (L[i].r || 34) + r * 0.6 && !/Bridge|highLine/.test(L[i].id) && !(open && L[i].local) && !(but && but.test(L[i].id))) return true; return false;
   }
   function tileIn(t) {
     var A = DATA && DATA[t.k], t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
@@ -332,7 +332,7 @@
   // ------------------------------------------------------------------ then build it, a little a frame, nearest first
   // Landmarks' houses reach over what the map calls open ground here and there: their walls (as [x, z, cos, sin, hx, hz]) round a tile, asked for when its square stands
   function walled(t) {
-    var A = [], q = RP.Landmarks && RP.Landmarks.list || [], i, j, b; for (i = 0; i < q.length; i++) { b = q[i].boxes; if (!b || Math.abs(q[i].x - t.x0 - 128) > 230 || Math.abs(q[i].z - t.z0 - 128) > 230) continue; for (j = 0; j < b.length; j++) if (b[j].y1 > 0.6 && b[j].y0 < 2) A.push(b[j].x, b[j].z, Math.cos(b[j].yaw || 0), Math.sin(b[j].yaw || 0), b[j].hx, b[j].hz); } return new Float32Array(A);
+    var A = [], q = RP.Landmarks ? RP.Landmarks.housesBy(t.x0 + 128, t.z0 + 128, 326) : [], i, j, b; for (i = 0; i < q.length; i++) { b = q[i].boxes; if (!b || Math.abs(q[i].x - t.x0 - 128) > 230 || Math.abs(q[i].z - t.z0 - 128) > 230) continue; for (j = 0; j < b.length; j++) if (b[j].y1 > 0.6 && b[j].y0 < 2) A.push(b[j].x, b[j].z, Math.cos(b[j].yaw || 0), Math.sin(b[j].yaw || 0), b[j].hx, b[j].hz); } return new Float32Array(A);
   }
   function within(A, x, z, m) { for (var i = 0; i < A.length; i += 6) { var dx = x - A[i], dz = z - A[i + 1]; if (Math.abs(dx) > 70 || Math.abs(dz) > 70) continue; if (Math.abs(dx * A[i + 2] - dz * A[i + 3]) < A[i + 4] + m && Math.abs(dx * A[i + 3] + dz * A[i + 2]) < A[i + 5] + m) return true; } return false; }
   function stuck(A, f, c) { if (within(A, f.wx(c[2], c[3]), f.wz(c[2], c[3]), 0.1)) return true; var S = Y.SOLID[c[1]], k, v; if (!S || !S.cx && !S.cz) return false; k = Math.cos(c[4] || 0); v = Math.sin(c[4] || 0); var x = c[2] + (S.cx || 0) * k + (S.cz || 0) * v, z = c[3] + (S.cz || 0) * k - (S.cx || 0) * v; return within(A, f.wx(x, z), f.wz(x, z), 0); }   // (a fence's origin is at its end)

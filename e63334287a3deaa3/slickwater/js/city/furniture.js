@@ -316,6 +316,14 @@
     });
   };
 
+  // where a shed ends: its boards turn the corner, and (0) the first two posts, which the piece above leaves to its neighbour
+  J.shedend = function (bare) {
+    return lv(3, function (g, l) {
+      var K = [0.02, 0.085, 0.05], d = 2.5, H = 3.0; if (!bare) [0.25, d].forEach(function (z) { box(g, 0, 0, z, 0.1, H, 0.1, K, 'paint', { skip: 'tb' }); if (l < 2) box(g, 0, 0, z, 0.26, 0.03, 0.26, [0.2, 0.14, 0.08], 'dull', { skip: 'b' }); });
+      box(g, 0, H + 0.09, d / 2 + 0.11, 0.03, 0.95, d + 0.22, K, 'dull', {}, L.boards, 0.8); if (l > 1) return; box(g, 0, H - 0.22, d / 2 + 0.12, 0.1, 0.22, d + 0.2, K, 'paint'); if (!bare) { S.tube(g, [[0, 0.5, 0.25], [0, 2.6, d]], 0.02, l ? 3 : 5, K, 'paint'); }
+    });
+  };
+
   // ------------------------------------------------------------------ roofs
   // the water tank: cedar staves held by hoops, a cone of a roof, on steel legs
   J.tank = function () {
@@ -330,6 +338,8 @@
   J.vent = function () { return lv(2, function (g, l) { var c = [0.4, 0.41, 0.41]; S.lathe(g, 0, 0, [[0.22, 0], [0.22, 0.55], [0.4, 0.62], [0.42, 0.75], [0.3, 0.9], [0.001, 0.95]], l ? 6 : 12, c, 'galv'); }); };
   J.pipe = function () { return lv(2, function (g, l) { S.tube(g, [[0, 0, 0], [0, 1.05, 0], [0.08, 1.2, 0], [0.24, 1.2, 0], [0.3, 1.05, 0]], 0.06, l ? 4 : 8, [0.12, 0.12, 0.12], 'dull'); }); };
   // The cabinet that runs the signals: a plain aluminum box on a concrete foot, two doors, vents, scraped stickers
+  // a flexible post, screwed to the road where only paint keeps cars out: a folded white strip with two silver bands
+  J.flex = function () { return lv(2, function (g, l) { box(g, 0, 0, 0, 0.2, 0.03, 0.2, [0.05, 0.05, 0.05], 'dull', { skip: 'b' }); box(g, 0, 0.03, 0, 0.085, 0.92, 0.035, [0.62, 0.61, 0.56], 'plastic', { skip: 'b' }); if (!l) [0.62, 0.8].forEach(function (y) { box(g, 0, y, 0, 0.09, 0.09, 0.04, [0.3, 0.3, 0.3], 'steel'); }); }); };
   J.cabinet = function () {
     return lv(3, function (g, l) {
       var c = [0.44, 0.45, 0.45], d = [0.3, 0.31, 0.31], i; box(g, 0, 0, 0, 0.9, 0.14, 0.56, [0.38, 0.37, 0.35], 'stone', { skip: 'b' }); box(g, 0, 0.14, 0, 0.78, 1.3, 0.46, c, 'galv', { skip: 'b' }); box(g, 0, 1.44, 0, 0.86, 0.05, 0.54, d, 'galv'); if (l > 1) return;

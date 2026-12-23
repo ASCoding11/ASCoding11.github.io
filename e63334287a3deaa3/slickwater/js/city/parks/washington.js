@@ -6,7 +6,8 @@
   'use strict';
   var K = RP.Parks, TAU = Math.PI * 2, Y = 0.15, FX = 580.2, FZ = 3116.5;
   K.add('washington', {
-    near: 200, cut: [[521.5, 3160, 5]], ground: [['pale', 0.012, K.disc(FX, FZ, 17.5, 56), true], ['water', 0.18, K.disc(FX, FZ, 10.6, 48), true]],
+    near: 200, cut: [[521.5, 3160, 5]], noTree: function (x, z) { return x > 568 && x < 600 && z > 3080 && z < 3096; },   // (the arch stands free from the fountain)
+    ground: [['pale', 0.012, K.disc(FX, FZ, 17.5, 56), true], ['water', 0.18, K.disc(FX, FZ, 10.6, 48), true]],
     things: function (S, p, L) {
       var i, a; for (i = 0; i < 16; i++) { a = i / 16 * TAU + 0.2; var r = 5.2, x = 442.4 + Math.sin(a) * (r + (i % 2) * 2.4), z = 3155.9 + Math.cos(a) * (r + (i % 2) * 2.4); if (p.mat(x, z) !== 'hexa') continue; S.add('pkchess', x, Y, z, a); K.solid(p, { x: x, z: z, hx: 0.45, hz: 0.45, y0: Y, y1: Y + 0.75, mat: 'stone' }); }
       // pianos and cases do not stand here at night; the drums' chairs do

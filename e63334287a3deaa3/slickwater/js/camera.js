@@ -109,6 +109,8 @@
   };
 
   // ---- aim assist
+  // from the camera, or from the player's own eyes
+  function shows(p, o, v) { return W.los(o.x, o.y, o.z, v.x, v.y, v.z) || W.los(p.pos.x, p.pos.y + 1.5, p.pos.z, v.x, v.y, v.z); }
   function targets(p) {
     var cam = RP.R.camera, list = [];
     RP.G.guards.forEach(function (g) {
@@ -119,10 +121,11 @@
       if (d > range) return;
       var sp = c.clone().project(cam);
       if (sp.z > 1 || Math.abs(sp.x) > 1 || Math.abs(sp.y) > 1) return;
-      if (!W.los(cam.position.x, cam.position.y, cam.position.z, c.x, c.y, c.z) && !W.los(p.pos.x, p.pos.y + 1.5, p.pos.z, c.x, c.y, c.z)) return;
+      // behind a car only his head shows: then that is what there is to aim at (without this the help let go of everybody behind anything)
+      var up = !shows(p, cam.position, c); if (up) { g.actor.head(c); if (!shows(p, cam.position, c)) return; sp = c.clone().project(cam); }
       // r: about a metre round the target at its range, on screen (in the same units as sx, sy)
       var r = M.clamp(1.1 / (d * Math.tan(cam.fov * Math.PI / 360)), 0.05, 0.3);
-      list.push({ g: g, c: c, sx: sp.x * cam.aspect, sy: sp.y, d: d, r: r });
+      list.push({ g: g, c: c, up: up, sx: sp.x * cam.aspect, sy: sp.y, d: d, r: r });
     });
     return list;
   }
@@ -193,7 +196,7 @@
     }
     // by touch, pressing Fire close to somebody brings the sights onto them: a thumb landing on the button has just lost its aim
     if (thumb && I.pressed('fire') && !C.lock && mode !== 'free') { bs = 9; best = null; list.forEach(function (t) { if (!t.left && t.s < bs && t.s < Math.min(0.3, t.r * 1.8)) { bs = t.s; best = t; } }); if (best) C.snapT = { g: best.g, t: 0.12 }; }
-    if (C.snapT) { C.snapT.t -= dt; if (C.snapT.t <= 0 || !C.snapT.g.alive) C.snapT = null; else aimAt(C.snapT.g.actor.chest(_tc), 22, dt); }
+    if (C.snapT) { C.snapT.t -= dt; if (C.snapT.t <= 0 || !C.snapT.g.alive) C.snapT = null; else { var st = null; for (q = 0; q < list.length; q++) if (list[q].g === C.snapT.g) st = list[q]; aimAt(st && st.up ? st.c : C.snapT.g.actor.chest(_tc), 22, dt); } }
     // somebody has just gone down: a quick look to one side goes on to the nearest one there
     C.flickT = Math.max(0, (C.flickT || 0) - dt);
     if (C.flickT > 0 && !C.lock && p.aiming && mode !== 'freeAssist' && Math.abs(lx) / Math.max(dt, 1e-3) > 5) { bs = 1.2; best = null; list.forEach(function (t) { var dx = Math.abs(t.sx); if (Math.sign(t.sx) === Math.sign(lx) && dx > 0.04 && dx < bs) { bs = dx; best = t; } }); if (best) { C.lock = { g: best.g, t: 0, away: 0 }; C.flickT = 0; C._wasAim = p.aiming; return; } }
@@ -217,7 +220,7 @@
       }
       L.away = Math.max(0, L.away - dt * 0.03);
       if (!full && L.t > A.snap + 0.02) { C.lock = null; return; }
-      aimAt(L.g.actor.chest(_tc).setY(_tc.y + (full ? 0.05 : 0)), L.t < A.snap ? 28 : 14, dt);
+      aimAt(tg.up || full ? tg.c : L.g.actor.chest(_tc), L.t < A.snap ? 28 : 14, dt);
       return;
     }
     // Beside a target. Moving toward him the look slows a little, so a sweep settles on him instead of running past, and
@@ -246,10 +249,10 @@
   // is left alone, so aimed head shots stay head shots; either way the shot counts as assisted (k) and the player's code
   // tightens its spread. Nobody the player has moved off, or is moving away from, draws a round. -> { dir, k } or null.
   var _m0 = new T.Vector3(), _m1 = new T.Vector3(), _m2 = new T.Vector3(), _m3 = new T.Vector3(), _mw = new T.Vector3();
-  var BODY = 0.22;
+  var BODY = 0.22, HEAD = 0.11;
   C.magnet = function (p, ray) {
     if (RP.settings.targeting === 'free') return null;
-    var o = ray.o, dr = ray.dir, best = null, bk = 1, bm = 0, bp = new T.Vector3(), A = AA[RP.In.lastDevice] || AA.kbm, now = RP.G.time;
+    var o = ray.o, dr = ray.dir, best = null, bk = 1, on = false, bp = new T.Vector3(), A = AA[RP.In.lastDevice] || AA.kbm, now = RP.G.time;
     var R0 = A.mag[p.aiming ? 0 : 1] * (RP.settings.targeting === 'freeAssist' ? 0.8 : 1), cam = RP.R.camera;
     RP.G.guards.forEach(function (g) {
       if (!g.alive || g.out || g.ghost || !g.actor.bones.pelvis) return;
@@ -258,18 +261,19 @@
       _mw.subVectors(o, a0); var u = _m2.subVectors(a1, a0), b = dr.dot(u), c = u.dot(u), dd = dr.dot(_mw), e = u.dot(_mw);
       var den = c - b * b, s = den > 1e-6 ? M.clamp((e - b * dd) / den, 0, 1) : 0, t = b * s - dd;
       if (t < 1.5 || t > 120) return;
-      var q = _m3.copy(a0).addScaledVector(u, s), miss = q.distanceTo(_mw.copy(o).addScaledVector(dr, t));
-      var R = Math.min(R0, t * 0.105), k = miss / R;
-      if (k >= bk) return;
-      if (miss > BODY) {
+      var q = _m3.copy(a0).addScaledVector(u, s), R = Math.min(R0, t * 0.105), up = false, miss = q.distanceTo(_mw.copy(o).addScaledVector(dr, t));
+      if (miss / R >= bk) return;
+      if (!shows(p, o, q)) {   // only his head, if anything: less of a pull
+        up = true; q.copy(a1 = g.actor.head(_m1)); t = _mw.subVectors(q, o).dot(dr); miss = q.distanceTo(_mw.copy(o).addScaledVector(dr, t)); R *= 0.6; if (miss / R >= bk || !shows(p, o, q)) return;
+      }
+      if (miss > (up ? HEAD : BODY)) {
         if (g._aaLeft > now && g._aaLeft < now + 2) return;
         var sp = _mw.copy(q).project(cam); if (leaving({ sx: sp.x * cam.aspect, sy: sp.y })) return;
       }
-      if (!W.los(o.x, o.y, o.z, q.x, q.y, q.z) && !W.los(p.pos.x, p.pos.y + 1.5, p.pos.z, q.x, q.y, q.z)) return;
-      bk = k; bm = miss; best = g; bp.copy(q).lerp(g.actor.chest(_m2), 0.3);
+      bk = miss / R; on = miss < (up ? HEAD : BODY); best = g; bp.copy(q); if (!up) bp.lerp(g.actor.chest(_m2), 0.3);
     });
     if (!best) return null;
-    if (bm < BODY) return { dir: dr.clone(), k: 1, g: best };   // already on him
+    if (on) return { dir: dr.clone(), k: 1, g: best };   // already on him
     return { dir: bp.sub(o).normalize(), k: 1, g: best };
   };
 

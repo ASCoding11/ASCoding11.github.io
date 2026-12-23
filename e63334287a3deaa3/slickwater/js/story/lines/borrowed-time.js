@@ -151,6 +151,36 @@ jonah: Honk why?
 odell phone: It just says honk.
   > Solo dice que la toques.
 
+== napkins chat
+jonah: I opened the glove box. There's forty napkins in here.
+  > Abrí la guantera. Hay cuarenta servilletas.
+odell phone: He used to say you never know.
+  > Él decía que uno nunca sabe.
+jonah: Never know what?
+  > ¿Nunca sabe qué?
+odell phone: He never said.
+  > Eso nunca lo dijo.
+
+== taxi chat
+jonah: A taxi just let me in. On purpose.
+  > Un taxi me acaba de dejar pasar. A propósito.
+odell phone: Nobody cuts off a hearse.
+  > Nadie se le cruza a un coche fúnebre.
+jonah: She's not a hearse.
+  > No es un coche fúnebre.
+odell phone: She is today.
+  > Hoy sí.
+
+== ticket chat
+jonah: There's a parking ticket up in the visor. It's older than I am.
+  > Hay una multa en el parasol. Es más vieja que yo.
+odell phone: He was going to fight that one.
+  > Esa la iba a pelear.
+jonah: Did he have a case?
+  > ¿Tenía razón?
+odell phone: He was parked on a hydrant. He had a hobby.
+  > Estaba parado frente a un hidrante. Lo que tenía era un pasatiempo.
+
 == clock story
 odell phone: How does she sound?
   > ¿Cómo suena?

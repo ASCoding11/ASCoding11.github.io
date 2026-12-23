@@ -49,3 +49,8 @@ The Seaport (js/city/landmarks/fultonstreet.js, downtownrows.js): Schermerhorn R
 The Commons (four buildings in downtownrows.js): African Burial Ground & The Commons Historic District, NYC Open Data gpmc-yuvp.
 Barclay-Vesey Building and 60 Hudson Street (downtowntowers.js): Landmarks Preservation Commission designation reports LP-1745 (1991) and LP-1749 (1991), texts, plans and photographs used as reference only.
 32 Sixth Avenue, 90 West Street and the Downtown Athletic Club (downtowntowers.js): designation reports LP-1747 (1991), LP-1984 (1998) and LP-2075 (2000), used as reference only.
+
+Open street photos, looked at only (no textures, signs or artworks taken over), from Panoramax (panoramax.xyz): City Hall Park's fountain, Trinity Church, the Custom House, the paving at Wall and Broad Street, the Trade Center's painted sheds (jg13, October 2025, Licence Ouverte 2.0), the school square and the ball court at Chambers and West Street (motocultrice, May 2024, CC BY-SA 4.0). The basin's outline: OpenStreetMap contributors (ODbL).
+Custom House, Bowling Green (fidi.js): designation report LP-0020 (1965), text used as reference only.
+
+Aerial photos of the National Agriculture Imagery Program (USDA, public domain; flights of 2019, 2022 and 2023), looked at with tools/photos/air.py for wall colours, window rhythm, setbacks and roofs, no picture used in the game: 29, 39, 45, 50, 52, 55, 290 and 401 Broadway, 2 Rector Street, 88 Greenwich Street, the savings bank on Church Street at Cortlandt Street, the two blocks on Greenwich Street from Chambers to Murray Street (downtownbway.js); colours of 376 and 395 Broadway (tools/city/fixes/downtown.json).

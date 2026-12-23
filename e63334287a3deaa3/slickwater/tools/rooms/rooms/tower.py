@@ -19,7 +19,7 @@ def lifts(R):
             if i in (0, 2, 3):   # its buttons; the third has none for ninety-four
                 bx = 1.1 if i else -1.1; R.box(bx, .95, .02, .2, .46, .03, 'brass', '#a9834a', bevel=.006)
                 if i == 2: im, d = pic(150, 300, '#a9834a'); [d.ellipse([75 - 21, 30 + k * 52, 75 + 21, 72 + k * 52], fill='#efe2bd', outline='#5a4420', width=3) for k in range(3)]; [text(d, (75, 51 + k * 52), t, font('Oswald', 24), '#2a2012') for k, t in enumerate(('93', '60', '41'))]; d.ellipse([53, 212, 97, 256], fill='#d8b878', outline='#3a2c14', width=4); d.ellipse([68, 222, 82, 236], fill='#0c0a06'); d.polygon([(72, 232), (78, 232), (82, 250), (68, 250)], fill='#0c0a06'); text(d, (75, 278), '94', font('Oswald', 26), '#2a2012'); wallpic(R, im, bx, 1.18, .037, .19, .4, 0)
-                else: [R.cyl(bx, 1.1 + k * .14, .034, .001, .001, 'paint', n=6) for k in ()]; R.box(bx, 1.14, .036, .06, .06, .012, 'paint', '#ffcf7a', bevel=.004, glow=.9)
+                else: R.box(bx, 1.14, .036, .06, .06, .012, 'paint', '#ffcf7a', bevel=.004, glow=.9)
 def globe(R):   # a meridian globe in bronze tubes on dark marble, lit from behind; the name under it
     y, r = 5.35, 2.05
     with onwall(R, 0, ZB, PI):
@@ -41,7 +41,7 @@ def lobby(R):
     # the floor: pale terrazzo in a dark border, and the meridian itself, a line of brass with its degrees, from the door to the globe
     R.poly([(X0, .02), (X1, .02), (X1, ZB), (X0, ZB)], 0, 'terrazzo', '#8f8778'); [R.box(s * (X1 - .5), .0005, 8.4, .4, .003, 15.4, 'marble', INK, bevel=0) for s in (-1, 1)]; [R.box(0, .0005, z, 28.6, .003, .4, 'marble', INK, bevel=0) for z in (.9, ZB - .5)]
     R.box(0, .001, 8.4, .07, .005, 15.6, 'brass', '#c79a4e', bevel=0); [R.box(0, .001, 1.6 + i * .5, 1.5 if i % 5 == 0 else .6, .0045, .025, 'brass', '#c79a4e', bevel=0) for i in range(28)]
-    for i in range(6): im, d = pic(150, 70, '#8f8778'); text(d, (75, 36), f'{40 + i} N', font('Oswald', 46), '#e0b868'); stain(R, im, 1.05, 1.6 + i * 2.5, .46, .2, y=.005, mul=False) if False else R.decal(im, (1.28, .005, 1.5 + i * 2.5), (.82, .005, 1.5 + i * 2.5), (.82, .005, 1.7 + i * 2.5), (1.28, .005, 1.7 + i * 2.5), size=(75, 35))
+    for i in range(6): im, d = pic(150, 70, '#8f8778'); text(d, (75, 36), f'{40 + i} N', font('Oswald', 46), '#e0b868'); R.decal(im, (1.28, .005, 1.5 + i * 2.5), (.82, .005, 1.5 + i * 2.5), (.82, .005, 1.7 + i * 2.5), (1.28, .005, 1.7 + i * 2.5), size=(75, 35))
     # the ceiling: three deep troughs of light
     xs = [X0, -9.4, -5.6, -1.9, 1.9, 5.6, 9.4, X1]; R.poly([(X0, .3), (X1, .3), (X1, ZB), (X0, ZB)], C0, 'plaster', '#d8d0bf', up=False)
     for x in (-7.5, 0, 7.5):
@@ -112,7 +112,6 @@ def back(R):
     R.solid(6.1, 0, 25.25, 2.9, 3, .6, 0, 'metal')
     for x in (9.6, 11.6):   # two pumps on their beds
         R.box(x, 0, 24.7, 1.5, .18, .8, 'concrete', '#7a776f', bevel=.01); R.solid(x, 0, 24.7, 1.5, 1.0, .8, 0, 'metal', cover=True)
-        with R.frame(x, .55, 24.7, PI / 2): R.upright and None
         R.tube([(x - .6, .55, 24.7), (x + .1, .55, 24.7)], .24, 'paint', '#4a6a8a', n=16); R.tube([(x + .1, .55, 24.7), (x + .55, .55, 24.7)], .31, 'paint', '#3f5a74', n=16); [R.box(x + q, .18, 24.7, .1, .2, .5, 'iron', '#2a2c2d', bevel=0) for q in (-.45, .3)]; R.tube([(x + .35, .8, 24.7), (x + .35, 2.4, 24.7), (x + .35, 2.4, 25.4)], .09, 'paint', '#3f6b5c', n=10); R.cyl(x + .35, 1.5, 24.7, .15, .05, 'paint', '#3f6b5c', n=14)
     [strip(R, x, C0 - .8, 23.4, PI / 2, 1.2, 16, '#eef2e8', drop=0) for x in (6.4, 9.6, 12.8)]
     # the Quiet Room's own cable: thick as an arm, in a tray, with a clock on its switch
@@ -142,7 +141,7 @@ def back(R):
     R.box(cx, .28, cz, L, .05, W3, 'chequer', '#8d9190', bevel=.004); R.solid(cx, 0, cz, L, 1.2, W3, 0, 'metal', cover=True)
     for y in (.32, .8, 1.3): [R.tube([(cx - L / 2, y, cz + s * W3 / 2), (cx + L / 2, y, cz + s * W3 / 2)], .022, 'paint', Y, n=7) for s in (-1, 1)]; [R.tube([(cx + s * L / 2, y, cz - W3 / 2), (cx + s * L / 2, y, cz + W3 / 2)], .022, 'paint', Y, n=7) for s in (-1, 1)]
     for i in range(6): x = cx - L / 2 + i * L / 5; [R.tube([(x, .3, cz + s * W3 / 2), (x, 1.3, cz + s * W3 / 2)], .022, 'paint', Y, n=7) for s in (-1, 1)]
-    [R.box(cx + s * 1.5, .5, cz - W3 / 2 - .012, 1.0, .55, .01, 'paint', Y, bevel=0) for s in ()]; im = sign(600, 90, Y, [('TWO PERSONS OR ONE AND A BUCKET', 'Oswald', '#1c1c1c', .52, .5)]); wallpic(R, im, cx, 1.05, cz - W3 / 2 - .03, 2.2, .33, PI); [R.tube([(cx + s * (L / 2 - .3), .1, cz + q * .35 - .05), (cx + s * (L / 2 - .3), .1, cz + q * .35 + .05)], .1, 'rubber', '#1a1b1c', n=12) for s in (-1, 1) for q in (-1, 1)]
+    im = sign(600, 90, Y, [('TWO PERSONS OR ONE AND A BUCKET', 'Oswald', '#1c1c1c', .52, .5)]); wallpic(R, im, cx, 1.05, cz - W3 / 2 - .03, 2.2, .33, PI); [R.tube([(cx + s * (L / 2 - .3), .1, cz + q * .35 - .05), (cx + s * (L / 2 - .3), .1, cz + q * .35 + .05)], .1, 'rubber', '#1a1b1c', n=12) for s in (-1, 1) for q in (-1, 1)]
     for s in (-1, 1):
         x = cx + s * (L / 2 - .15); R.tube([(x, 1.3, cz - .3), (x, 1.75, cz), (x, 1.3, cz + .3)], .03, 'paint', Y, n=7); R.box(x, 1.62, cz, .3, .3, .22, 'paint', '#8e2a1c', bevel=.02); t = '#a8a498' if s < 0 else '#7a5a34'; R.tube([(x, 1.9, cz), (x + .01, C1, cz)], .014 if s < 0 else .012, 'rusty' if s > 0 else 'steel', t, n=6)
         if s > 0: rr = np.random.default_rng(3); [R.tube([(x, 2.35, cz), (x + .07 * math.cos(q), 2.35 + .07 * k_, cz + .07 * math.sin(q))], .0025, 'rusty', t, n=3, caps=False) for q, k_ in zip(rr.random(14) * 6.28, rr.random(14) * 2 - 1)]

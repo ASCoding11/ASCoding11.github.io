@@ -1,3 +1,6 @@
 [
- {"name":"44 Wall St (a bank tower of 1927 faced in pale stone, not a red walk-up)","at":[990.1875, 5937.421875],"form":"limestone","mat":"limestone","trim":0}
+ {"name":"44 Wall St (a bank tower of 1927 faced in pale stone, not a red walk-up)","at":[990.1875, 5937.421875],"form":"limestone","mat":"limestone","trim":0},
+ {"name":"Stuyvesant High School, 345 Chambers St (tan brick, as in open photos of May 2024; was dark brown)","at":[70.90625,5034.09375],"mat":"ochre","trim":1},
+ {"name":"376 Broadway (pink-tan brick, not concrete: aerial photos of 2019 and 2023)","at":[886.5,4611.8],"mat":"pinkbeige","trim":1},
+ {"name":"395 Broadway (tan brick, not red: aerial photos of 2019 and 2023)","at":[814.7,4603.8],"mat":"tan","trim":1}
 ]
