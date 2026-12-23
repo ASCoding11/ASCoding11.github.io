@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.184', title: 'Explore: walk into the Colosseum', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to the Colosseum', href: '/explore/colosseum/'}, items: [
+      'Come in through one of the 80 gates and stand on the arena floor, where the gladiators stood.',
+      'Take the steel stair down into the tunnels where lions and scenery waited for their turn.',
+      'Ride the lift to the top terrace, 113 feet up, and look down on all of it.',
+      'Outside, walk under the arches of Constantine and Titus and down the old road to the Forum.',
+      'Stay until dark, when every arch lights up. 24 sights, each with its story, and a tour that flies you to all of them.']},
     {date: '2026-12-23', version: '2.183', title: 'Explore: step inside the Taj Mahal', kind: 'feature',
      tags: ['Explore'], link: {text: 'Go to the Taj Mahal', href: '/explore/taj-mahal/'}, items: [
       'See the Taj Mahal the way it was meant to be seen: framed in the dark doorway of the Great Gate.',
