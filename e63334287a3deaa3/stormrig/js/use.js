@@ -20,5 +20,5 @@
     if (!best.hold) { if (SR.In.pressed('use')) fire(best); return; }
     if (SR.In.down('use')) { U.k += dt / best.hold; if (best.each) best.each(U.k, best); if (U.k >= 1) { U.k = 0; U.wait = true; fire(best); } } else if (U.k > 0) { U.k = Math.max(0, U.k - dt * 3); if (best.each) best.each(U.k, best); }
   };
-  function fire(u) { if (u.once !== false) u.on = false; SR.haptic('tick'); u.act(u); }
+  function fire(u) { if (u.once !== false) { u.on = false; if (U.near === u) U.near = null; } SR.haptic('tick'); u.act(u); }
 })();

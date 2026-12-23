@@ -26,6 +26,7 @@ room(21.5, 17.5, 37, 32.5, 6.4); drift(curve([(10, 24.5), (16, 24.6), (22.5, 25)
 drift(curve([(31.5, 18.5), (33, 12.6), (31, 7)]), 2.6, 2.8)
 R_.append((Polygon([(22, -5), (25, -8.6), (32, -9), (39, -7), (41.5, -1), (40.5, 5), (36, 8.4), (28, 8), (23, 5.4)]).buffer(.6), 6.0, 2.0)); drift(curve([(9.4, -3), (15, -2), (23, -1)]), 3.4, 3.2)
 room(21.5, -28.5, 37, -16.5, 3.9); drift([(10, -22.5), (22.5, -22.5)], 3.4, 3.1); drift(curve([(31.6, -17.5), (33, -12.6), (32, -8)]), 2.4, 2.7)
+drift(curve([(-.3, -3.2), (1.0, -6.0), (4.2, -6.4), (9.4, -4.9)]), 2.0, 2.35, .5)   # the old drain: from beside the forge to across from the dive store
 room(-10.5, -31, 2.5, -18, 4.5); drift([(10, -24), (1.5, -24)], 3.2, 3.1); drift(curve([(-7.6, -19), (-9.4, -11.6), (-8.2, -3)]), 2.0, 2.35, .5)
 STOPE = Polygon([(10 + 20 * math.cos(a) * (1 + .05 * math.sin(3 * a)), 58.5 + 17 * math.sin(a) * (1 + .06 * math.cos(2 * a + 1))) for a in np.linspace(0, 2 * math.pi, 40, endpoint=False)]); R_.append((STOPE, 15., 5.))
 SHAFT = Point(10, 63.5).buffer(4.6)
@@ -99,7 +100,7 @@ W.add(stormcoil().at(-5.2, 0, 4.9, .5)); W.solid(-5.2, 4.9, 0, 1.85, .72, 1.3, .
 def forge(): return join([prism([(-.8, -.6), (.8, -.6), (.8, .6), (-.8, .6)], 0, .78, BRICK, side=BRICK), box(1.4, .08, 1.0, GRAVEL, tone(.35), bev=0).at(0, .80, 0)] + [rock(g.uniform(.05, .10), i, ROCK, glow(1, .32, .06)).lit(g.uniform(.3, .85)).at(g.uniform(-.35, .35), .85, g.uniform(-.25, .25)) for i in range(16)] + [lathe([(.85, 1.75), (.30, 2.35), (.24, 2.4), (.24, 4.6)], 8, RUST, tone(.6)).at(0, 0, -.05), lathe([(.24, 4.6), (.22, 4.6), (.22, 2.4), (.28, 2.33), (.83, 1.75), (.85, 1.75)], 8, RUST, tone(.4)).at(0, 0, -.05)])
 W.add(forge().at(-3.4, 0, -2.7)); b_solid(-3.4, -2.7, 1.6, 1.2, .85, mat='stone'); W.lamp(-3.4, 1.15, -2.7, (1, .36, .08), .55, 6, show=0, fire=1); W.spot('forge', -3.4, -2.7, 0, .9)
 W.add(join([box(.18, .16, .5, PLATE, tone(.8), bev=.03).at(0, .68, 0), box(.12, .16, .26, PLATE, tone(.7), bev=.02).at(0, .52, 0), box(.24, .10, .34, PLATE, tone(.7), bev=.02).at(0, .42, 0), cyl(.24, .38, .22, seg=12, lay=TIMBER, tint=W1, bev=.02)]).at(-5.4, 0, -1.6, .6)); W.solid(-5.4, -1.6, 0, .76, .22, .22, mat='metal')
-W.add(rack(2.0, 1.95, .45, 4, seed=2).at(-9.9, 0, -3.35, .05), crate(.8).at(-.6, 0, -2.4, .2), crate(.62).at(-.7, .69, -2.35, .6), barrel().at(.1, 0, -1.2), sack().at(-1.4, 0, -3.1, .4)); b_solid(-9.9, -3.35, 2.0, .45, 1.95, .05, mat='wood'); b_solid(-.6, -2.4, .85, .85, 1.2, .2, mat='wood'); W.solid(.1, -1.2, 0, .88, .28, .28, mat='wood')
+W.add(rack(2.0, 1.95, .45, 4, seed=2).at(-9.9, 0, -3.35, .05), crate(.8).at(.42, 0, -1.0, .2), crate(.62).at(.38, .69, -.95, .6), barrel().at(-1.95, 0, -3.25), sack().at(-1.45, 0, -3.35, .4)); b_solid(-9.9, -3.35, 2.0, .45, 1.95, .05, mat='wood'); b_solid(.42, -1.0, .85, .85, 1.2, .2, mat='wood'); W.solid(-1.95, -3.25, 0, .88, .28, .28, mat='wood')
 # the corner behind the canvas: where the Kettle gets built
 def canvas(w, h, seed=0, tint=paint(0x6b6250), folds=9, drop=.0):
     a = np.linspace(0, 1, folds * 4 + 1); b = np.linspace(0, 1, 7); q = np.random.default_rng(seed).random(4) * 6; P_ = []
@@ -124,7 +125,7 @@ coal = join([rock(g.uniform(.10, .26), i, GRAVEL, tone(.22)).at(*(lambda a, r_: 
 W.add(tub(load='ore').at(-18, 0, 30.4, 1.45), barrel().at(-9.6, 0, 30.9), barrel().at(-10.3, 0, 31.3), drum().at(-9.4, 0, 20.0)); b_solid(-18, 30.4, .85, 1.5, 1, 1.45, mat='metal'); W.solid(-9.95, 31.1, 0, .88, .62, .45, mat='wood'); W.solid(-9.4, 20.0, 0, .9, .3, .3, mat='metal')
 for x, z, yw in ((-24.2, 20, math.pi / 2), (-8.9, 29.2, -math.pi / 2), (-13.0, 31.9, math.pi), (-24.2, 27, math.pi / 2)): W.add(prism([(-.45, -.35), (.45, -.35), (.45, .35), (-.45, .35)], -.1, 5.2, BRICK).at(x, 0, z, yw)); W.solid(x, z, 0, 5.2, .45, .35, yw, mat='stone')
 def plates(n=3, w=.95, h=1.25): return join([join([box(w, h, .03, PLATE, tone(1.15), bev=.008)] + [cyl(.022, .02, .014, seg=6, lay=PLATE, tint=tone(1.3)).rot(rotX(math.pi / 2)).at(a * (w / 2 - .06), b, .012) for a in (-1, 1) for b in np.arange(-h / 2 + .08, h / 2, .16)]).rot(rotX(-.20 - .04 * i)).at(.10 * i, h / 2 * .97, .08 * i) for i in range(n)])
-W.add(plates(3).at(-23.9, 0, 23.0, math.pi / 2)); W.spot('plate', -23.0, 23.0, -math.pi / 2); W.solid(-23.9, 23.0, 0, 1.2, .25, .6, mat='metal'); W.moving('plateA', (-23.45, .64, 23.0), box(.95, 1.25, .035, PLATE, tone(1.5, 1.05, 1, .92), bev=.01).rot(rotX(-.16)), yaw=math.pi / 2)
+W.add(plates(3).at(-23.9, 0, 25.5, math.pi / 2)); W.spot('plate', -23.0, 25.5, -math.pi / 2); W.solid(-23.9, 25.5, 0, 1.2, .25, .6, mat='metal'); W.moving('plateA', (-23.45, .64, 25.5), box(.95, 1.25, .035, PLATE, tone(1.5, 1.05, 1, .92), bev=.01).rot(rotX(-.16)), yaw=math.pi / 2)
 lampat(-11.6, 3.4, 27.0, .75, r=8.5, hang=1.6); W.add(locker(tint=GREEN).at(-9.15, 0, 22.4, -math.pi / 2)); b_solid(-9.15, 22.4, .8, .95, 2.05, mat='metal', hide=1); W.spot('hide0', -9.15, 22.4, -math.pi / 2)
 W.spot('crawlN', -14.2, 9.4, 0)
 
@@ -168,6 +169,8 @@ W.spot('bottle', -8.6, -22.6, -math.pi / 2); W.moving('bottleA', (-9.6, .07, -22
 lampat(-4, 3.4, -22.4, .8, (1, .7, .36), r=8, hang=.9); lampat(-6.6, 3.2, -28.2, .5, (.55, .75, 1.), r=6.5, hang=1.2); W.add(locker(tint=RED).at(1.75, 0, -28.2, -math.pi / 2)); b_solid(1.75, -28.2, .8, .95, 2.05, mat='metal', hide=1); W.spot('hide3', 1.75, -28.2, -math.pi / 2); W.spot('crawlS', -8.2, -4.4, math.pi)
 # boards over the way out of the workshop: loose, if you know
 W.moving('boards', (-7.9, 0, -4.0), *[box(.26, 1.9, .04, PLANKS, tone(g.uniform(.6, .95), 1.05, .95, .8), bev=.008).at(x, .98 + g.normal() * .04, 0, 0, 0, g.normal() * .04) for x in np.arange(-.95, 1.0, .275)], box(2.1, .12, .05, TIMBER, DK).at(0, .55, .045), box(2.1, .12, .05, TIMBER, DK).at(0, 1.45, .045)); W.moving('boardsN', (-14.3, 0, 9.7), *[box(.26, 1.9, .04, PLANKS, tone(g.uniform(.6, .95), 1.05, .95, .8), bev=.008).at(x, .98, 0, 0, 0, g.normal() * .04) for x in np.arange(-.95, 1.0, .275)], box(2.1, .12, .05, TIMBER, DK).at(0, .6, -.045), box(2.1, .12, .05, TIMBER, DK).at(0, 1.4, -.045))
+
+g2 = np.random.default_rng(9); W.moving('boardsE', (-.3, 0, -4.1), *[box(.26, 1.9, .04, PLANKS, tone(g2.uniform(.6, .95), 1.05, .95, .8), bev=.008).at(x, .98 + g2.normal() * .04, 0, 0, 0, g2.normal() * .04) for x in np.arange(-.95, 1.0, .275)], box(2.1, .12, .05, TIMBER, DK).at(0, .5, .045), box(2.1, .12, .05, TIMBER, DK).at(0, 1.5, .045))
 
 # ---------------------------------------------------------------- the iron door, and the great stope with the lift
 for s in (-1, 1): W.add(slab(10 + s * 1.95 - .35, -.2, 36.6, 10 + s * 1.95 + .35, 4.2, 37.4, ASHLAR) if s < 0 else slab(10 + 1.6, -.2, 36.6, 10 + 2.3 + .35, 4.2, 37.4, ASHLAR)); W.solid(10 + s * 2.1, 37, 0, 4.2, .5, .4, mat='stone')

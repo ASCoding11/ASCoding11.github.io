@@ -927,6 +927,8 @@
       var tilt = Math.atan2(_wv.dot(AXF), _wv.y), dl = M.clamp((7 + 13 * this._cw) * D - tilt, -0.5, 0.6) * aimNow * free;
       if (Math.abs(dl) > 0.004) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, dl * 0.5)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, dl * 0.3)); rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, dl * 0.2)); }
     }
+    // creeping (this.deep: how much lower than the clips the hips go): the back bent over, the face still up
+    if (this.deep && this._cw > .01) { var dk = this._cw * free; rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, .24 * dk)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, .16 * dk)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, -.20 * dk)); if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXL, -.16 * dk)); }
     // lean into turns and with the pace; breathing when still
     if (lod < 2) {
       if (Math.abs(this._lean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, this._lean * 0.6 * free));
@@ -985,7 +987,7 @@
     var mW = this._mW, snap = this._snap;
     b.pelvis.getWorldPosition(_fpl);
     for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); }
-    var drop = 0, changed = false, hx = 0, hz = 0;
+    var drop = this.deep ? -this.deep * this._cw * free : 0, changed = false, hx = 0, hz = 0;
     // stride warping: each foot's reach ahead of or behind the hips along the way of travel, times k
     var k = this._k, sk = (k - 1) * mW * free;
     if (Math.abs(sk) > 0.01) {

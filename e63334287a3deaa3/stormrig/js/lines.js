@@ -45,6 +45,7 @@
     c1_45: ['kit', 'Like a kettle that lost its temper.'],
     c1_46: ['mor', "Then that's its name."],
     c1_50: ['mor', "There's a diving helmet in the old dive store. Mind the man at the door. He sleeps, but he sleeps badly."],
+    c1_55: ['mor', "There's an old drain by the forge, behind the boards. It comes out right across from the dive store."],
     c1_51: ['kit', 'Somebody looked after this. So will I.'],
     c1_52: ['kit', 'Tight. Not too tight.'],
     c1_53: ['mor', "You know the whole mine will hear that thing walk."],

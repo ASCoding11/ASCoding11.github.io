@@ -11,7 +11,7 @@
   var v0 = new V3(), v1 = new V3(), v2 = new V3(), q0 = new Q4(), snd = function (n, o) { if (SR.Audio) SR.Audio.play(n, o); };
 
   SR.Foot = function (o) {
-    o = o || {}; var actor = SR.Chars.spawn(o.body || 'kit', {}); actor.isPlayer = true; SR.R.scene.add(actor.root); actor.fists = { l: 0, r: 0 };
+    o = o || {}; var actor = SR.Chars.spawn(o.body || 'kit', {}); actor.isPlayer = true; actor.deep = .20; SR.R.scene.add(actor.root); actor.fists = { l: 0, r: 0 };
     var P = { kind: 'foot', actor: actor, pos: new V3(), pp: new V3(), vel: new V3(), cpos: new V3(), v: new V3(), dir: new V3(0, 0, 1), mode: 'ground', yaw: 0, hp: 100, hpMax: 100, hitR: .4, radius: .28, height: 0, fast: 0, bank: 0, lagK: .03, floorY: true, dead: false, frozen: false, crouch: false, lit: 0, noise: 0, carrying: null, canThrow: true, spd: 0, charge: 0, chargeMax: 1 }; P.c = P.cpos;
     var S = { rollT: 0, rollD: new V3(), aim: 0, throwT: 0, cool: 0, crK: 0, idleT: 0, stepN: 0, bench: 0, litS: 0, fall: 0 }, bodyYaw = 0, hands = actor.handAt = { l: { p: new V3(), w: 0, q: null, pole: new V3(.7, -.6, -.2) }, r: { p: new V3(), w: 0, q: null, pole: new V3(-.7, -.6, -.2) } }; P.S = S; P.hands = hands;
     var benchL = actor.layer('bench', { pose: SR.Poses.P.bench, rate: 4, mask: null }), slumpL = actor.layer('slump', { pose: SR.Poses.P.slump, rate: 1.6 });
@@ -20,7 +20,7 @@
     // what Kit can be seen by: the lamps on the wall (baked) and any guard's lamp pointed this way
     P.light = function () {
       var l = SR.R.lightAt(P.pos.x, P.pos.y + (P.crouch ? .55 : 1.1), P.pos.z), i; l = M.smooth(M.inv(.10, .52, l));
-      for (i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.cone || !f.alive) continue; v0.subVectors(P.cpos, f.cone.pos); var d = v0.length(); if (d > f.cone.len * 1.1) continue; var a = v0.divideScalar(d).dot(f.cone.dir); if (a > .93 && W.los(f.cone.pos.x, f.cone.pos.y, f.cone.pos.z, P.cpos.x, P.cpos.y, P.cpos.z)) l = Math.max(l, (1 - d / (f.cone.len * 1.1)) * M.inv(.93, .97, a) + .35); } return M.sat(l);
+      for (i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.cone || !f.alive) continue; v0.subVectors(P.cpos, f.cone.pos); var d = v0.length(); if (d > f.cone.len * 1.1) continue; var a = v0.divideScalar(d).dot(f.cone.dir); if (a > .93 && W.los(f.cone.pos.x, f.cone.pos.y, f.cone.pos.z, P.cpos.x, P.cpos.y, P.cpos.z)) l = Math.max(l, (1 - d / (f.cone.len * 1.1)) * M.inv(.93, .97, a) + .35); } if (P.moreLight) l = Math.max(l, P.moreLight(l)); return M.sat(l);
     };
     P.noiseAt = function (r, at) { P.noise = Math.max(P.noise, r); SR.emit('noise', at || P.pos, r, P); };
 
@@ -34,7 +34,7 @@
       if (hit('jump') && S.rollT <= 0 && !P.carrying && S.bench < .1 && wl > .1) { S.rollT = .58; S.rollD.copy(v0).normalize(); actor.move('roll', { speed: 1.05 }); P.noiseAt(4); snd('whooshS', { vol: .35 }); }
       if (S.rollT > 0) { S.rollT -= dt; var rk = 5.6 * M.smooth(S.rollT / .58 * 2.2); P.vel.x = S.rollD.x * rk; P.vel.z = S.rollD.z * rk; bodyYaw = P.yaw = M.dampAngle(P.yaw, Math.atan2(S.rollD.x, S.rollD.z), 16, dt); }
       else {
-        var top = (P.crouch ? TF.sneak : run ? TF.run : TF.walk) * (P.carrying ? P.crouch ? .85 : run ? .62 : .75 : 1) * (S.aim > .3 ? .55 : 1) * (P.auto && P.auto.speed || 1); v0.multiplyScalar(wl > 0 ? top * (P.auto ? 1 : 1) : 0); v1.set(v0.x - P.vel.x, 0, v0.z - P.vel.z); var ac = (wl > .05 ? TF.accel : TF.decel) * dt, dl = v1.length(); if (dl > ac) v1.multiplyScalar(ac / dl); P.vel.x += v1.x; P.vel.z += v1.z;
+        var top = (P.crouch ? TF.sneak : run ? TF.run : TF.walk) * (P.carrying ? P.crouch ? .9 : run ? .70 : .85 : 1) * (S.aim > .3 ? .55 : 1) * (P.auto && P.auto.speed || 1); v0.multiplyScalar(wl > 0 ? top * (P.auto ? 1 : 1) : 0); v1.set(v0.x - P.vel.x, 0, v0.z - P.vel.z); var ac = (wl > .05 ? TF.accel : TF.decel) * dt, dl = v1.length(); if (dl > ac) v1.multiplyScalar(ac / dl); P.vel.x += v1.x; P.vel.z += v1.z;
       }
       if (Math.abs(P.vel.x) + Math.abs(P.vel.z) > .001) { // nobody walks off an edge, or into black water: slide along it instead
         var x0 = P.pos.x, z0 = P.pos.z, drop = function () { return !S.fall && W.ground(P.pos.x, P.pos.z, P.pos.y, .5).y < P.pos.y - .5; }; W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .28, P.crouch ? 1.1 : 1.72);
@@ -65,7 +65,7 @@
     function carryPose(dt) {
       var c = P.carrying; S.carryK = M.damp(S.carryK || 0, c ? 1 : 0, 6, dt); if (!c) { if (S.bench < .02) { hands.l.w = M.damp(hands.l.w, 0, 9, dt); hands.r.w = M.damp(hands.r.w, 0, 9, dt); } return; }
       actor.bones.spine_03.getWorldPosition(chestP); var y = actor.root.rotation.y; cz.set(Math.sin(y), 0, Math.cos(y)); cx.set(cz.z, 0, -cz.x); M.spring(carS.y, chestP.y, 16, .5, Math.max(.001, dt)); var h = c.hold || { x: .24, y: -.30, z: .33, gy: -.10 };
-      c.mesh.position.copy(chestP).addScaledVector(cz, h.z).setY(carS.y.x + h.y); q0.setFromAxisAngle(cyv, y); c.mesh.quaternion.copy(q0); if (h.pitch) c.mesh.rotateX(h.pitch); var k = S.carryK; ['l', 'r'].forEach(function (s, i) { var sg = i ? -1 : 1; hands[s].p.copy(c.mesh.position).addScaledVector(cx, sg * h.x).addScaledVector(cz, h.gz == null ? -.02 : h.gz); hands[s].p.y += h.gy == null ? -.1 : h.gy; hands[s].w = k; hands[s].q = null; });
+      c.mesh.position.copy(chestP).addScaledVector(cz, h.z).setY(carS.y.x + h.y + .13 * S.crK); q0.setFromAxisAngle(cyv, y); c.mesh.quaternion.copy(q0); if (h.pitch) c.mesh.rotateX(h.pitch); var k = S.carryK; ['l', 'r'].forEach(function (s, i) { var sg = i ? -1 : 1; hands[s].p.copy(c.mesh.position).addScaledVector(cx, sg * h.x).addScaledVector(cz, h.gz == null ? -.02 : h.gz); hands[s].p.y += h.gy == null ? -.1 : h.gy; hands[s].w = k; hands[s].q = null; });
     }
 
     var gv = new V3(), dots = 16;
@@ -78,7 +78,7 @@
       if (aiming) { actor.bones.hand_l.getWorldPosition(v1); arc(gv).multiplyScalar(1); v2.copy(v1); var st = .055, done = false; for (var i = 0; i < 26 && !done; i++) { v0.copy(v2); gv.y -= 20 * st; v2.addScaledVector(gv, st); var d = v0.distanceTo(v2), h = W.ray(v0.x, v0.y, v0.z, (v2.x - v0.x) / d, (v2.y - v0.y) / d, (v2.z - v0.z) / d, d); if (h) { v2.set(h.x, h.y, h.z); done = true; F.ring(h.x + h.nx * .03, h.y + h.ny * .03, h.z + h.nz * .03, .26, .27, .04, [1.2, 1.0, .5], { a: .8 * S.aim }); } if (i & 1) continue; F.line(v0, v2, .012, [1.4, 1.15, .6], .5 * S.aim * (1 - i / 34), 0); } }
       if (!P.camMode) Cam.mode = S.bench > .5 ? 'bench' : aiming ? 'throw' : P.crouch ? 'sneak' : 'foot'; Cam.look = aiming ? .7 : 1; SR.R.speed = M.damp(SR.R.speed, 0, 6, dt);
     };
-    actor.onStep = function (s, at, sp) { if (P.spd < .3) return; var r = P.crouch ? NZ.sneak : P.spd > 3.2 ? NZ.run : NZ.walk; if (P.carrying) r *= 1.35; P.noiseAt(r, P.pos); if (SR.Audio) { var fl = W.floor(at.x, at.y + .4, at.z); SR.Audio.play('step' + (S.surface ? S.surface(at, fl) : 'Stone'), { vol: P.crouch ? .10 : P.spd > 3.2 ? .5 : .27, rate: M.rnd(.92, 1.08) }); } };
+    actor.onStep = function (s, at, sp) { if (P.spd < .3) return; var r = P.crouch ? NZ.sneak : P.spd > 3.2 ? NZ.run : NZ.walk; if (P.carrying) r *= P.crouch ? 1.1 : 1.35; P.noiseAt(r, P.pos); if (SR.Audio) { var fl = W.floor(at.x, at.y + .4, at.z); SR.Audio.play('step' + (S.surface ? S.surface(at, fl) : 'Stone'), { vol: P.crouch ? .10 : P.spd > 3.2 ? .5 : .27, rate: M.rnd(.92, 1.08) }); } };
     P.dispose = function () { P.carry(null); actor.dispose(); };
     return P;
   };
