@@ -271,9 +271,12 @@
       story/lines/sights
       story/lines/bounties
       story/lines/favours
+      story/lines/strangers
       story/kit
       story/points
       story/tower
+      story/tram
+      story/cctv
       story/m01
       story/m02
       story/m03
@@ -298,6 +301,7 @@
       story/sights
       story/bounties
       story/favours
+      story/strangers
       story/street
       story/recap
       es/story`,

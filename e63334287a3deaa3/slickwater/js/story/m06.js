@@ -35,7 +35,7 @@
 
   K.mission({
     id: 'shopping-list', num: 6, title: 'Shopping List', kind: 'story', who: 'jonah', giver: 'nell', at: 'diner', needs: ['golden-gull'], pay: 1500, reward: function (mm) { return 1500 + (mm.banked ? 1800 : 0); },
-    people: ['nell', 'nym21', 'odell', 'sentry'],
+    people: ['nell', 'nyf16', 'nym21', 'odell', 'sentry'],
     blurb: 'Walter left a list. A taxi, something armored, a garbage truck, and milk. It is either a robbery or a very odd Tuesday.',
     setup: function (mm) { K.be('jonah'); mm.worst = 100; mm.force = false; },
     steps: [
