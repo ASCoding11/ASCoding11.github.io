@@ -80,8 +80,8 @@ function walls(t, D) {
       for (k = 0; k < nr; k++) if (Math.abs(roofs[k] - y1) < 20) { par = 1; break; }
       B[e + 16] = style; B[e + 17] = t.bI[s + 1]; B[e + 18] = t.bI[s + 2]; B[e + 19] = t.bI[s + 3];
       B[e + 20] = t.bI[s + 4]; B[e + 21] = t.bI[s + 5]; B[e + 22] = t.bI[s + 6]; B[e + 23] = t.wF[w];
-      U[q + 12] = Math.min(65535, run[i]); U[q + 13] = Math.min(65535, len[i]);
-      B[e + 28] = par ? D.par[style] : 0; B[e + 29] = (run[i] < 1 ? 1 : 0) | (run[i] + Math.hypot(t.wX[w * 4 + 2] - t.wX[w * 4], t.wX[w * 4 + 3] - t.wX[w * 4 + 1]) > len[i] - 2 ? 2 : 0);
+      U[q + 12] = Math.min(65535, run[i] * (D.far ? 2 : 1)); U[q + 13] = Math.min(65535, len[i] * (D.far ? 2 : 1));
+      B[e + 28] = par ? D.par[style] : 0; B[e + 29] = (run[i] < 1 ? 1 : 0) | (run[i] + Math.hypot(t.wX[w * 4 + 2] - t.wX[w * 4], t.wX[w * 4 + 3] - t.wX[w * 4 + 1]) > len[i] - 2 ? 2 : 0) | (D.far ? 4 : 0);   // (4: a far square, whose places are in 1/32 m)
       B[e + 30] = b & 255; B[e + 31] = (w * 73 + 41) & 255;
     }
     if (D.skip && D.skip[b]) for (i = 0; i < nw; i++) B.fill(0, (at + i) * 32, (at + i) * 32 + 32);   // a wall of no size
@@ -102,7 +102,7 @@ function roofs(t, D) {
     if (D.skip && D.skip[b]) m = 0;   // (its corners stay, unused)
     for (j = 0; j < m; j += 3) { X[x++] = v + t.rI[ri + j]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 1 : 2)]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 2 : 1)]; }
     m = t.rC[r * 2 + 1];
-    for (j = 0; j < n; j++, v++) { I[v * 6] = t.rX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.rX[(rv + j) * 2 + 1]; B[v * 12 + 8] = t.bI[b * 8 + 7]; B[v * 12 + 9] = t.bI[b * 8 + 1]; B[v * 12 + 10] = t.bI[b * 8 + 2]; B[v * 12 + 11] = 1; }
+    for (j = 0; j < n; j++, v++) { I[v * 6] = t.rX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.rX[(rv + j) * 2 + 1]; B[v * 12 + 8] = t.bI[b * 8 + 7]; B[v * 12 + 9] = t.bI[b * 8 + 1]; B[v * 12 + 10] = t.bI[b * 8 + 2]; B[v * 12 + 11] = D.far ? 3 : 1; }
     rv += n; ri += m;
   }
   rv = ri = 0;
@@ -119,9 +119,38 @@ function area(X, o, a, b, c) { var ax = X[(o + a) * 2], az = X[(o + a) * 2 + 1];
 // ------------------------------------------------------------------ the ground: 12 bytes a corner: i16x4 x y z class*256+turn, i8x4 normal
 // classes: 0 road 1 sidewalk 2 curb 3 lot 4 grass 5 path 6 plaza 7 parking 8 median 9 pier 10 court 11 dirt 12 turf 13 playground 14 pool 15 lake 16 track 17 boardwalk
 var GY = [0, .15, .15, .15, .15, .15, .15, .02, .15, .15, .15, .15, .15, .15, .05, -.35, .15, .15];
-function ground(t) {
+// The tiles have an upright strip wherever the City's data has a curb or a sea wall, but not where a raised lot meets a parking lot, nor in
+// a few other places: there you would look through a crack into the river. This finds them (K: what the ground is, kinds below): the outer
+// edges of raised ground with something lower beside them and no strip on them yet. Gives [x0, z0, x1, z1, 0 curb 1 sea wall 2 lake] each
+function seams(t, K) {
+  var out = [], S = new Uint8Array(262144), D = Q * 2, i, j, r, rv = 0, ri = 0, a, c, x, z, n;
+  for (i = 0; i < t.n_cX; i++) {   // where strips are, half a metre a cell, a cell wider all round
+    var x0 = t.cX[i * 4] * D + 256, z0 = t.cX[i * 4 + 1] * D + 256, dx = t.cX[i * 4 + 2] * D + 256 - x0, dz = t.cX[i * 4 + 3] * D + 256 - z0; n = Math.ceil(Math.hypot(dx, dz) / 0.7) + 1;
+    for (j = 0; j <= n; j++) { x = Math.floor(x0 + dx * j / n); z = Math.floor(z0 + dz * j / n); for (a = Math.max(0, x - 1); a <= x + 1 && a < 512; a++) for (c = Math.max(0, z - 1); c <= z + 1 && c < 512; c++) S[c * 512 + a] = 1; }
+  }
+  for (r = 0; r < t.n_gC; r++) {
+    var m = t.gC[r * 2 + 1], y = GY[t.gK[r * 2]], E; n = t.gC[r * 2];
+    if (y >= 0.1) {
+      E = new Map(); for (j = 0; j < m; j++) { a = t.gI[ri + j]; c = t.gI[ri + (j % 3 === 2 ? j - 2 : j + 1)]; var key = a < c ? a * 65536 + c : c * 65536 + a; E.set(key, (E.get(key) || 0) + 1); }
+      for (j = 0; j < m; j++) {
+        a = t.gI[ri + j]; c = t.gI[ri + (j % 3 === 2 ? j - 2 : j + 1)]; if (E.get(a < c ? a * 65536 + c : c * 65536 + a) !== 1) continue;   // (an edge of two triangles lies inside)
+        var o = t.gI[ri + (j % 3 === 0 ? j + 2 : j - 1)], ax = t.gX[(rv + a) * 2], az = t.gX[(rv + a) * 2 + 1], bx = t.gX[(rv + c) * 2], bz = t.gX[(rv + c) * 2 + 1], L = Math.hypot(bx - ax, bz - az); if (L < 3) continue;
+        if ((t.gX[(rv + o) * 2] - ax) * (bz - az) - (t.gX[(rv + o) * 2 + 1] - az) * (bx - ax) > 0) { x = ax; ax = bx; bx = x; z = az; az = bz; bz = z; }   // so that (dz, -dx) points away from the ground it belongs to
+        var ux = (bz - az) / L * 0.9, uz = -(bx - ax) / L * 0.9, N = Math.max(1, Math.round(L * Q)), from = -1, was = -2;
+        for (var q = 0; q <= N; q++) {
+          var now = -1; if (q < N) { var f = (q + 0.5) / N, px = (ax + (bx - ax) * f) * D + 256, pz = (az + (bz - az) * f) * D + 256, ix = Math.floor(px + ux), iz = Math.floor(pz + uz);
+            if (ix >= 0 && iz >= 0 && ix < 512 && iz < 512 && !S[Math.min(511, Math.max(0, Math.floor(pz))) * 512 + Math.min(511, Math.max(0, Math.floor(px)))]) { var k = K[iz * 512 + ix]; if (k === 255) now = 1; else if (k !== 254 && GY[k] < y - 0.05) now = k === 15 ? 2 : 0; } }
+          if (now !== was || q === N) { if (from >= 0 && was >= 0) out.push(Math.round(ax + (bx - ax) * from / N), Math.round(az + (bz - az) * from / N), Math.round(ax + (bx - ax) * q / N), Math.round(az + (bz - az) * q / N), was); from = q; was = now; }
+        }
+      }
+    }
+    rv += n; ri += m;
+  }
+  return out;
+}
+function ground(t, K) {
   var nv = 0, ni = 0, i, j; for (i = 0; i < t.n_gC; i++) { nv += t.gC[i * 2]; ni += t.gC[i * 2 + 1]; }
-  var nc = t.n_cX; nv += nc * 4; ni += nc * 6;
+  var nc = t.n_cX, more = K ? seams(t, K) : []; nc += more.length / 5; nv += nc * 4; ni += nc * 6;
   var buf = new ArrayBuffer(nv * 12), I = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf), X = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), v = 0, x = 0, rv = 0, ri = 0;
   for (i = 0; i < t.n_gC; i++) {
     var n = t.gC[i * 2], m = t.gC[i * 2 + 1], k = t.gK[i * 2], code = k * 256 + t.gK[i * 2 + 1], y = Math.round(GY[k] * 64), cr = area(t.gX, rv, t.gI[ri], t.gI[ri + 1], t.gI[ri + 2]);
@@ -131,7 +160,7 @@ function ground(t) {
   }
   // curb faces, sea walls, the lip of a lake: upright strips
   for (i = 0; i < nc; i++) {
-    var c = t.cK[i], x0 = t.cX[i * 4], z0 = t.cX[i * 4 + 1], x1 = t.cX[i * 4 + 2], z1 = t.cX[i * 4 + 3], L = Math.hypot(x1 - x0, z1 - z0) || 1, nx = Math.round((z1 - z0) / L * 127), nz = Math.round(-(x1 - x0) / L * 127);
+    var e = (i - t.n_cX) * 5, own = e < 0, c = own ? t.cK[i] : more[e + 4], x0 = own ? t.cX[i * 4] : more[e], z0 = own ? t.cX[i * 4 + 1] : more[e + 1], x1 = own ? t.cX[i * 4 + 2] : more[e + 2], z1 = own ? t.cX[i * 4 + 3] : more[e + 3], L = Math.hypot(x1 - x0, z1 - z0) || 1, nx = Math.round((z1 - z0) / L * 127), nz = Math.round(-(x1 - x0) / L * 127);
     var lo = c === 0 ? 0 : c === 1 ? -192 : -23, hi = 10, q = [x0, lo, z0, x1, lo, z1, x1, hi, z1, x0, hi, z0];
     for (j = 0; j < 4; j++) { var g = v + j; I[g * 6] = q[j * 3]; I[g * 6 + 1] = q[j * 3 + 1]; I[g * 6 + 2] = q[j * 3 + 2]; U[g * 6 + 3] = (c === 0 ? 2 : 18) * 256 + (Math.round((Math.atan2(z1 - z0, x1 - x0) + 6.2832) * 40) % 250); N[g * 12 + 8] = nx; N[g * 12 + 10] = nz; }
     X[x++] = v; X[x++] = v + 1; X[x++] = v + 2; X[x++] = v; X[x++] = v + 2; X[x++] = v + 3; v += 4;
@@ -237,12 +266,28 @@ function props(t, ox, oz) {
   return out;
 }
 
+// the skyline (tools/city/far.py, far.js): every square of it, one after the other, so that tiles asked for meanwhile don't wait
+function far(m) {
+  fetch(m.far).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (all) {
+    var V = new DataView(all), o = 0;
+    function next() {
+      if (o >= all.byteLength) { self.postMessage({ id: m.id, end: 1 }); return; }
+      var x = V.getInt8(o), z = V.getInt8(o + 1), n = V.getUint32(o + 4, true), part = all.slice(o + 8, o + 8 + n); o += 8 + n;
+      return gunzip(new Response(part)).then(function (buf) {
+        var t = unpack(buf), W = walls(t, m), R = roofs(t, m), rn = new Uint32Array(t.n_bI), b, k, r = 0; for (b = 0; b < t.n_bI; b++) for (k = 0; k < t.bC[b * 2 + 1]; k++, r++) rn[b] += t.rC[r * 2 + 1];
+        self.postMessage({ id: m.id, x: x, z: z, walls: W, roofs: R, nb: t.n_bI, bC: t.bC, rn: rn, bH: t.bH, bK: t.bK, bX: t.bX }, [W, R.v, R.i.buffer, rn.buffer]);
+        return new Promise(function (ok) { setTimeout(ok, 15); });
+      }).then(next);
+    }
+    return next();
+  }).catch(function (e) { self.postMessage({ id: m.id, error: String(e && e.message || e) }); });
+}
 self.onmessage = function (ev) {
-  var m = ev.data;
+  var m = ev.data; if (m.far) { far(m); return; }
   if (m.file) { fetch(m.file).then(function (r) { if (!r.ok) throw 0; return gunzip(r); }).then(function (b) { self.postMessage({ id: m.id, buf: b }, [b]); }, function () { self.postMessage({ id: m.id, buf: null }); }); return; }
   fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + m.url); return gunzip(r); }).then(function (buf) {
-    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G = ground(t), M = marks(t), P = props(t, ox, oz), H, K;
-    m.skip = skipped(t, m); W = walls(t, m); R = roofs(t, m); H = heights(t, m); K = solid(kinds(t), H.h, H.cut);
+    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K;
+    m.skip = skipped(t, m); W = walls(t, m); R = roofs(t, m); H = heights(t, m); K = solid(kinds(t), H.h, H.cut); G = ground(t, K);
     var bld = new Uint8Array(t.bI), msg = { id: m.id, walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
     var tr = [W, R.v, R.i.buffer, G.v, G.i.buffer, M.v, M.i.buffer, H.h.buffer, H.f.buffer, H.own.buffer, K.buffer, bld.buffer, t.bC.buffer, t.bH.buffer]; for (var k in P) tr.push(P[k].buffer);
     self.postMessage(msg, tr);

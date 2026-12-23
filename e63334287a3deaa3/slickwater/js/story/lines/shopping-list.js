@@ -1,0 +1,239 @@
+/*
+ * 6. Shopping List: a taxi with a man in it, a rubbish truck with a crew, an armoured van with a fence, and milk. How to write: the top of js/talk.js.
+ * Saved for later: gusbridge (he told you about the walkway; mission 12), crewfed / crewrobbed (mission 10).
+ */
+RP.Talk.write('shopping-list', `
+== open story
+nell: It was in with his receipts. His writing. "Taxi. Something armoured. Rubbish truck. Milk."
+  > Estaba con sus recibos. Es su letra. «Taxi. Algo blindado. Camión de basura. Leche».
+jonah: Is that a plan or a week?
+  > ¿Eso es un plan o una semana?
+mara: It's what he thought he'd need and never went and got.
+  > Es lo que creyó que iba a necesitar y nunca fue a buscar.
+nell: He never got the milk either.
+  > La leche tampoco la trajo.
+[wait 0.5]
+odell phone: There's a taxi outside Nell's with its engine running. I'm only mentioning it.
+  > Hay un taxi afuera de lo de Nell con el motor andando. Yo nomás lo menciono.
+
+== gus story
+gus: Airport.
+  > Al aeropuerto.
+jonah: ... Hello.
+  > ... Hola.
+gus: You're not the same fella.
+  > Tú no eres el mismo señor.
+jonah: Shift change.
+  > Cambio de turno.
+gus: My flight's at four. My daughter's getting an award. For accounting. Don't laugh.
+  > Mi vuelo es a las cuatro. A mi hija le dan un premio. De contabilidad. No te rías.
+jonah: I'm not laughing.
+  > No me río.
+gus: You can laugh a bit.
+  > Puedes reírte un poquito.
+
+== gus2 story
+gus: You brake late. I like that. Shows you trust the thing.
+  > Frenas tarde. Me gusta. Se ve que confías en la máquina.
+? 14
+- Ask what he does -> gusjob
+  > Preguntarle a qué se dedica
+- Put him out here, politely -> gusout
+  > Bajarlo aquí, con educación
+* Keep driving -> gusjob
+  > Seguir manejando
+
+== gusjob
+gus: Forty years I inspected bridges. Know what's wrong with most of them? People.
+  > Cuarenta años inspeccioné puentes. ¿Sabes qué tienen de malo? La gente.
+gus: Brooklyn Bridge, now. That walkway up the middle? Everyone says it won't take a car.
+  > Mira el puente de Brooklyn. ¿El paso de peatones de en medio? Todos dicen que no aguanta un carro.
+jonah: Will it?
+  > ¿Lo aguanta?
+gus: One. If you don't stop. I wrote it down in 1988 and nobody's ever read it.
+  > Uno. Si no te paras. Lo escribí en 1988 y nadie lo ha leído nunca.
+[save gusbridge]
+
+== gusout
+jonah: Sir, this taxi's being... inspected.
+  > Señor, este taxi está en... inspección.
+gus: By who?
+  > ¿De quién?
+jonah: By me. Later.
+  > Mía. Más tarde.
+gus: I inspected things for forty years. That's not how we said it.
+  > Yo inspeccioné cosas cuarenta años. No se decía así.
+[do out]
+
+== gusend story
+gus: This isn't the airport.
+  > Esto no es el aeropuerto.
+jonah: No. But there's a bus from right there, and it's faster. Honestly.
+  > No. Pero de ahí mismo sale un autobús y es más rápido. De verdad.
+gus: What do I owe you?
+  > ¿Cuánto te debo?
+jonah: Tell her congratulations.
+  > Felicítela de mi parte.
+
+== between chat
+mara phone: Who was the man in the back?
+  > ¿Quién era el señor de atrás?
+jonah: Gus. Bridges. His daughter's won an award.
+  > Gus. Puentes. A su hija le dieron un premio.
+mara phone: You stole a taxi and got to know the passenger.
+  > Te robaste un taxi y te hiciste amigo del pasajero.
+jonah: He started it.
+  > Empezó él.
+
+== crew story
+crew: Morning. You're in the way of the rubbish.
+  > Buenas. Le estorba a la basura.
+? 0
+- Offer them Nell's lunch for the truck -> lunch
+  > Ofrecerles el almuerzo de Nell por el camión
+- Say the truck's been recalled -> recall
+  > Decir que el camión tiene un defecto de fábrica
+- Just get in and go -> grabit
+  > Subirte y arrancar
+
+== lunch
+jonah: What would you want for a loan of the truck?
+  > ¿Qué pedirían por prestarme el camión?
+crew: What've you got?
+  > ¿Qué traes?
+jonah: Three of Nell Haskins's pies.
+  > Tres pays de Nell Haskins.
+[wait 0.8]
+crew: Clutch sticks in second. Don't use the back while it's humming.
+  > El embrague se atora en segunda. No uses la parte de atrás cuando zumba.
+[save crewfed]
+[do given]
+
+== recall
+jonah: Recall. It's the... lifter. They fall off.
+  > Aviso de fábrica. Es el... elevador. Se caen.
+crew: It's held on with my belt.
+  > Está amarrado con mi cinturón.
+jonah: That's exactly what they said.
+  > Eso mismo dijeron.
+crew: ... Can I have my belt?
+  > ... ¿Me das mi cinturón?
+[do given]
+
+== grabit
+crew: Hey! HEY! That's full!
+  > ¡Oye! ¡OYE! ¡Va lleno!
+[save crewrobbed]
+[do taken]
+
+== truckride chat
+jonah: It handles like a building.
+  > Se maneja como un edificio.
+odell phone: Did you get the milk?
+  > ¿Trajiste la leche?
+jonah: I'm in a rubbish truck, Odell.
+  > Voy en un camión de basura, Odell.
+odell phone: There's shops.
+  > Hay tiendas.
+[wait 1.4]
+mara phone: What would he want a rubbish truck for?
+  > ¿Para qué querría él un camión de basura?
+jonah: Nobody stops one. Nobody even looks at one.
+  > Nadie los para. Nadie siquiera los mira.
+mara phone: ... That's quite clever.
+  > ... Eso es bastante listo.
+jonah: Me or him?
+  > ¿Yo o él?
+mara phone: I'll think about it.
+  > Lo voy a pensar.
+
+== milk bark once
+someone: Just the milk?
+  > ¿Nada más la leche?
+== yard story
+mara: Six guards, one fence, one armoured van. It's in the corner with its nose out.
+  > Seis guardias, una reja, un camión blindado. Está en la esquina, de frente.
+fenn radio: I can be Bastion. I've got their voice. It's mostly sighing.
+  > Puedo ser Bastion. Ya me sé su voz. Casi todo es suspirar.
+? 0
+- Let Fenn order it out -> order
+  > Que Fenn mande sacarlo
+- I'll walk in and start it -> sneak
+  > Entro caminando y lo arranco
+- Straight through the fence -> smash
+  > Directo por la reja
+
+== order
+fenn radio: Yard, this is Control. *Sigh.* Bring out the armoured. Form nine.
+  > Patio, aquí Control. *Suspiro.* Saquen el blindado. Formulario nueve.
+bastion radio: What's form nine?
+  > ¿Qué es el formulario nueve?
+fenn radio: It's the one you should've had before I called.
+  > El que ya deberían tener antes de que yo llamara.
+bastion radio: ... Bringing it out now.
+  > ... Ya va para allá.
+[do ordered]
+
+== sneak
+mara: They look left when the ferry goes past. All of them. I've been counting.
+  > Miran a la izquierda cuando pasa el ferry. Todos. Los estuve contando.
+jonah phone: How often's the ferry?
+  > ¿Cada cuánto pasa el ferry?
+mara: Not often enough.
+  > No tan seguido.
+
+== smash
+mara: That's a Jonah answer.
+  > Esa es una respuesta de Jonah.
+jonah phone: Thank you!
+  > ¡Gracias!
+mara: It was an observation.
+  > Era una observación.
+[do loudly]
+
+== got story
+mara: It's got a seat like a church bench and no mirrors.
+  > Tiene un asiento de banca de iglesia y no tiene espejos.
+odell phone: What's it got in the back?
+  > ¿Qué trae atrás?
+mara: Forms.
+  > Formularios.
+
+== home1 chat
+jonah phone: Have you got the radio on?
+  > ¿Traes la radio prendida?
+mara: It's armoured. It hasn't got a radio. It's got a slot.
+  > Está blindado. No tiene radio. Tiene una ranura.
+[wait 1]
+jonah phone: He used to sing in the car. Remember?
+  > Él cantaba en el carro. ¿Te acuerdas?
+mara: One song.
+  > Una canción.
+jonah phone: Half of one.
+  > Media canción.
+mara: The same half.
+  > Siempre la misma mitad.
+
+== home2 chat
+jonah phone: Do you know the other half?
+  > ¿Te sabes la otra mitad?
+mara: I looked it up, once. It's not as good.
+  > La busqué una vez. No es tan buena.
+
+== end story
+odell: Taxi. Armoured. Rubbish. That's three things I'll have to deny knowing about.
+  > Taxi. Blindado. Basura. Tres cosas que voy a tener que negar.
+{?milk} jonah: And milk.
+  > Y leche.
+{?milk} odell: ... Semi-skimmed. Good lad.
+  > ... Semidescremada. Buen muchacho.
+{?!milk} odell: Where's the milk?
+  > ¿Y la leche?
+{?!milk} jonah: ... Traffic.
+  > ... Tráfico.
+[wait 0.8]
+mara: He wrote a shopping list for a robbery, and he never did it. He never told us either.
+  > Escribió la lista de compras de un robo que nunca hizo. Y nunca nos dijo.
+nell: He was going to do it alone, love. That's why he never did it.
+  > Iba a hacerlo solo, mi vida. Por eso nunca lo hizo.
+`);

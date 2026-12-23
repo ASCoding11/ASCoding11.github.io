@@ -1,4 +1,4 @@
-# Credits: surfaces, signs and sky
+# Credits: surfaces and signs
 
 Every scan is CC0 (public domain): free to use, change and share, no credit asked. Thank you anyway.
 
@@ -26,5 +26,5 @@ Every scan is CC0 (public domain): free to use, change and share, no credit aske
 | tar | [tarred_gravel](https://polyhaven.com/a/tarred_gravel) |
 | rock | [rock_boulder_dry](https://polyhaven.com/a/rock_boulder_dry) |
 
-- **Sky photographs** come from Agent 00X (`../blacktie/CREDITS.md`): Poly Haven, CC0.
+- **The sky** is worked out by the graphics card (`js/sky.js`); no photograph is used.
 - **Shop signs** (`assets/tex/signs.webp`) are our own drawings of invented shops, lettered with fonts from Google Fonts under the SIL Open Font License: Abril Fatface, Alfa Slab One, Anton, Archivo Black, Bebas Neue, Bungee, Cinzel, Josefin Sans, Lobster, Montserrat, Oswald, Pacifico, Permanent Marker, Playfair Display, Righteous, Yellowtail.

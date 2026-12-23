@@ -44,7 +44,7 @@ New York today, summer. **Mara Quill** and **Jonah Vale** are half-siblings who 
 
 - **Metres, seconds, radians.** +X is crosstown east, +Z is downtown, −Z is uptown, +Y is up. The avenues run exactly along Z and the numbered streets along X. The middle of Times Square is (0, 0). `yaw` 0 faces +Z, and grows toward +X; forward is `(sin yaw, 0, cos yaw)`.
 - **What is there:** Manhattan from the Battery (z ≈ 6,700) to 110th Street (z ≈ −5,300), Central Park (z −5,278 to −1,155), and the Brooklyn and Queens waterfront as far as x ≈ 4,600. The land is flat: road at 0, sidewalks and lots 0.15, lakes drawn at −0.35 (you wade: the floor is −0.85), pools drawn at 0.05, the rivers and harbour at `RP.City.SEA` (−1.9; `js/city/water.js`), sea walls down to −3. Tunnels are closed. The rest of the city is scenery. The data covers x −1,792 to 4,864 and z −5,376 to 7,168: to the west it ends in open river, to the north, east and south in land that is cut off.
-- **Named places:** see `js/places.js` (`RP.PLACES.<id>` = `{x, z, yaw, name}`). Add places there (one line each, keep it sorted), and use them instead of bare numbers.
+- **Named places:** see `js/places.js` (`RP.PLACES.<id>` = `{ x, z, door: [x, z, yaw], name }`; `door` is where you stand in the street in front of it). Add places there (one line each, keep it sorted), run `node tools/city/doors.js`, which finds the `door` of new ones, and use them instead of bare numbers.
 - **A day** lasts 48 minutes (2 minutes an hour); one block between streets is about 80 m, between avenues 150 to 280 m.
 
 ### The city (`RP.City`, lead)
@@ -122,7 +122,8 @@ The rivers and the harbour, with a low swell and the skyline in them. `RP.Sea.he
 - **Sun, sky and haze are done for you.** Any lit material with fog on gets the whole city's sun shadows, the dimmer sky light at the bottom of a street and the haze (`js/city/light.js`, `js/sky.js` patch three's own shader chunks). Don't add lights: there is one sun, one sky, and a small fixed pool of point lights in `RP.FX.light`. Things that glow use emissive colour times `RP.night` (0 by day, 1 at night; a shared uniform `RP.nightU`).
 - `RP.windU` (a clock for wind; every plant, flag and awning uses it), `RP.wetU` (0 dry to 1 soaked; scripts read `RP.Weather.wet`), `RP.R.qname` (`low`, `medium`, `high`), `RP.R.q` (its numbers).
 - **Many of a thing is one draw call:** `InstancedMesh`, merged geometry, texture arrays. Three or four levels of detail, swapped by distance with a little overlap so nothing flickers on the line, and nothing pops into view closer than 60 m.
-- Shadows close to the player come from a 34 m map (`castShadow`, or a light stand-in on layer 2); everything further away is lit by the city's own shadow picture, which only knows buildings.
+- Shadows close to the player come from a 34 m map (`castShadow`, or a light stand-in on layer 2); everything further away is lit by the city's own shadow picture (`js/city/light.js`, on every quality), which only knows buildings. The sun moves, in steps of a tenth of a degree, and both follow it: never bake a shadow or a time of day into anything. `RP.R.sunDir` is the sun, or the moon at night.
+- The sky is computed, clouds included (`js/sky.js`); there is no reflection map. `skyAt(dir, lod)` and `skyLight(normal)` give what it mirrors and how it lights, and every standard material already uses both. Brightness follows an eye that gets used to the dark (`RP.Sky.X`), so judge your colours at several hours, not one.
 
 **What each part may cost** on Medium in a busy street (draw calls / thousand triangles / MB to download). Low is a third of it, High up to double.
 
@@ -130,6 +131,7 @@ The rivers and the harbour, with a low swell and the skyline in them. `RP.Sea.he
 |---|---|---|---|
 | City shell and ground | 90 | 150 k | streamed, 1 to 3 MB a minute |
 | Streets (trees, street things, near fronts) | 50 | 300 k | 8 MB |
+| Yards, piers, courts, sets | 25 | 100 k | 5 MB |
 | Landmarks, bridges, skyline, screens | 25 | 80 k | 15 MB |
 | People near / crowd | 90 / 6 | 250 k / 60 k | 45 MB |
 | Cars (yours, traffic, parked) | 45 | 250 k | 10 MB |
@@ -173,6 +175,7 @@ js/cars.js vehicles.js parked.js                  cars
 js/player.js camera.js weapons.js gunmodels.js combat.js ai.js items.js fx.js tex.js switch.js   action
 js/traffic.js peds.js police.js                   street life
 js/rooms.js rooms/                                rooms
+js/city/yards.js sets.js sets/                    yards
 js/story/ talk.js                                 story
 index.html game.css js/hud.js map.js phone.js input.js gps.js menu.js   screens
 js/audio.js music.js radio.js                     sound
@@ -200,16 +203,16 @@ Streaming, collisions, roads, the main loop, the mission runner, saves, places, 
 ### 2. Landmarks (what makes it New York from any distance)
 **Now:** every building is there at its true size and place with a generic front. The bridges have decks in the data but no towers or cables. Past the streamed tiles there is only haze.
 **Do, in order:**
-1. `far.js`: the skyline beyond the tiles in one or two draw calls (`assets/city/far.bin`, which the lead exports: the same walls for every building over a certain height), plus New Jersey, Harlem, Queens and Brooklyn as low shapes, so there is a city on every horizon and nothing pops in.
+1. The skyline of the real city is done (`js/city/far.js`, `assets/city/far.bin`: every building beyond the tiles, less what `RP.City.cut` leaves out). Yours: what lies beyond the map, New Jersey with the Jersey City towers, Harlem and the Bronx, Queens and Brooklyn, as low cheap shapes, so there is a city on every horizon.
 2. The great ones, near and far, each clearly itself: Empire State, Chrysler, One World Trade, Rockefeller Center, Flatiron, Grand Central, the Public Library (its own lions), St Patrick's, MetLife, the UN, Madison Square Garden (under its own name for a hall), the Vessel's site as an invented thing, the High Line, Washington Square Arch, Woolworth, City Hall, the Stock Exchange and Federal Hall, the Oculus, the Guggenheim, the Met, Natural History, Columbus Circle, Lincoln Center, the Intrepid as an invented carrier, South Street Seaport, the Statue of Liberty, and Hale Meridian (our own super-tall on 57th Street).
 3. `bridges.js`: Brooklyn, Manhattan, Williamsburg and Queensboro, with towers, cables, walkways and rails you can drive and walk across (the lead's deck strips give the road and its height); the FDR and West Side viaducts.
 4. `screens.js`: Times Square: animated screens on the real building fronts, dozens of them, all for invented companies and shows, a few with news about what you've done; theatre signs, the red steps, neon elsewhere in town.
 **Owns:** `js/city/{landmarks,bridges,far,screens}.js`, `js/city/landmarks/`, `assets/landmarks/`, `tools/landmarks/`. **Skills:** web-3d-building-map, game-3d-buildings-and-lighting, photoreal-materials-and-pipeline, game-models.
 
 ### 3. Light (graphics as a whole)
-**Now:** one good afternoon (photographed sky, sun shadows from a city-wide height picture, contact shading, bloom, film curve); a facade shader with recessed windows, blinds, rooms behind the glass and 27 building styles; scanned brick, stone, asphalt and paving. Known weak spots: shade is a little blue, plain curtain walls are nearly blank, plaza paving is blotchy, glass towers look the same as each other.
+**Now:** a running day with a computed sky and clouds, sun shadows from a city-wide height picture that follow the sun, contact shading, bloom, film curve); a facade shader with recessed windows, blinds, rooms behind the glass and 27 building styles; scanned brick, stone, asphalt and paving. Known weak spots: night is nearly black, plain curtain walls are nearly blank, plaza paving is blotchy, glass towers look the same as each other.
 **Do, in order:**
-1. `clock.js` and the sky: a day that runs (48 minutes), with the sun where it really is over Manhattan on 21 June, through dawn, noon, golden hour, dusk and night, without a jump; `RP.night`, `RP.Clock.h`.
+1. `clock.js` and the sky: a day that runs (48 minutes), with the sun where it really is over Manhattan in the second week of July (when it sets at the end of the numbered streets), through dawn, noon, golden hour, dusk and night, without a jump; `RP.night`, `RP.Clock.h`.
 2. Night: lit windows that go on and off building by building, street lamps that light the ground, walls, cars and people (painted into a light picture round the player, not real lights), shop windows spilling on the sidewalk, headlights, glow in the haze, a dark sky with the city's own glow. Night has to be beautiful **and** readable.
 3. `weather.js`: clear, cloudy, fog, rain (streaks, splashes, wet and mirrored streets, puddles in the gutters, drips under ledges), a thunderstorm. `RP.Weather.set(name, seconds)`.
 4. Fronts and ground: go through all 27 styles and make each look like the real thing from 2 m and from 200 m; glass that mirrors the street; less repetition; signs, dirt, stains.
@@ -299,6 +302,16 @@ Streaming, collisions, roads, the main loop, the mission runner, saves, places, 
 6. **Controls:** keyboard and mouse, gamepad with aim help and vibration, touch sideways and upright with nothing overlapping, all of them changeable; hints in the first ten minutes that go away once you've done it.
 7. **Spanish** for every word on the screens, and that it fits; readable colours, big text, subtitles with a background, no flashing.
 **Owns:** `index.html`, `game.css`, `js/{hud,map,phone,input,gps,menu}.js`, `assets/screens/`; the menus' code in `js/main.js` moves to `menu.js` (agree with the lead when). **Skills:** shooter-hud-and-menus, game-hud-and-feel, game-ui-graphic-design, game-ui-ux, input-systems, ascoding-art-direction.
+
+### 12. Yards (piers, lots, courts, building sites, mission sets, the edges of the map)
+**Now:** the ground says what every bit of land is (lot, parking, pier, court, playground, pool, dirt), but nothing stands on it: piers and lots are bare concrete, car parks have no lines or booths, courts no nets. The first mission starts in a car pound on Pier 36 that is an empty slab. And the map simply stops at its north, east and south edges.
+**Do, in order:**
+1. **The pound on Pier 36**, because it's the first thing anybody sees (`js/story/BIBLE.md`, section 4, and `js/story/m01.js`): a chain-link fence that a car goes through, a gate that closes, a booth, rows of towed cars, tyres, floodlights, a tow truck, a sign. Working parts: `RP.Sets.get('pound')`, events `broke`.
+2. **`yards.js`:** fills lots, car parks, piers and building sites near you, each kind by its own rules and never the same twice, from the tiles' ground classes, the buildings round it and a seed: fences and gates, painted bays and booths, dumpsters, pallets, containers, vans, generators, weeds, murals of our own, water-front railings, bollards, cranes, scaffolds, hoardings with peepholes. Things to drive through, jump on and hide behind, with their boxes (`near`, `far`).
+3. **Play:** basketball courts with hoops, handball walls, playgrounds, pools, running tracks, ball fields, dog runs, chess tables.
+4. **The edges:** where the land is cut off, a reason to turn round that a New Yorker would believe (a closed bridge ramp, road works, a police line, a tunnel mouth with a barrier) at every street that leaves the map, something behind it that looks like more city (agree with Landmarks), and in the river a current that brings you back.
+5. **Sets for the other missions** as the Story chat asks for them (each named in `js/story/*.js` by `K.spot` or by place): the yard on Pier 36 in Slow Tail, the Navy Yard, the car wash on Allen Street, the wedding under Washington Arch, the street outside the auction house, roofs with a way across.
+**Owns:** `js/city/yards.js`, `js/sets.js`, `js/sets/`, `assets/yards/`, `tools/yards/`. **Skills:** shooter-level-design, interiors-props-and-clutter, game-models, dusty-weathered-surfaces, destruction-and-bullet-damage.
 
 ## 9. Missions as data
 

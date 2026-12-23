@@ -53,7 +53,7 @@
     G.table = { value: table() }; G.time = { value: 0 };
     // ---- the ground
     G.mat = build('ground', 'attribute vec4 aP; attribute vec3 aN; flat varying vec4 vG; varying vec3 vGN;',
-      'vec3 transformed = aP.xyz / 64.0; { float k = aP.w < 0.0 ? aP.w + 65536.0 : aP.w; float a = mod(k, 256.0) / 2.8 * 0.0174533; vG = vec4(floor(k / 256.0), cos(a), sin(a), 0.0); }', 'vec3 objectNormal = normalize(aN + vec3(0.0, 1e-4, 0.0)); vGN = objectNormal;',
+      'vec3 transformed = aP.xyz / 64.0; if (abs(aN.y) < 0.5) transformed.y += transformed.y > 0.1 ? 0.006 : -0.03; { float k = aP.w < 0.0 ? aP.w + 65536.0 : aP.w; float a = mod(k, 256.0) / 2.8 * 0.0174533; vG = vec4(floor(k / 256.0), cos(a), sin(a), 0.0); }', 'vec3 objectNormal = normalize(aN + vec3(0.0, 1e-4, 0.0)); vGN = objectNormal;',
       'flat varying vec4 vG; varying vec3 vGN;',
       [
         'int cl = int(vG.x + 0.5); vec4 A = texelFetch(tGK, ivec2(0, cl), 0), B = texelFetch(tGK, ivec2(1, cl), 0), C = texelFetch(tGK, ivec2(2, cl), 0); gN = normalize(vGN); bool up = gN.y > 0.5;',
@@ -61,6 +61,7 @@
         'vec4 t = texture(uSA, vec3(uv, A.x)); vec3 c = t.rgb * B.rgb; float hgt = t.a; gRough = A.z;',
         'float n1 = vn(P.xz * 0.045), n2 = vn(P.xz * 0.31 + 7.0);',
         '#ifdef RELIEF', 'vec3 nb = texture(uSB, vec3(uv, A.x)).xyz; vec2 nn = (nb.xy * 2.0 - 1.0) * B.w; gRough = clamp(nb.z * C.w, 0.05, 1.0);', '#else', 'vec2 nn = vec2(0.0);', '#endif',
+        '{ if (A.w == 2.0) nn *= 0.45; if (!up) nn *= 0.35; float fl = 1.0 / (1.0 + w * w * 4000.0); gRough = sqrt(min(1.0, gRough * gRough + dot(nn, nn) * 0.35 * (1.0 - fl) + 0.30 * (1.0 - fl))); nn *= fl; }',   // (bumps too small for the pixel make it rougher instead of glittering)
         'c = mix(C.rgb, c, A.w == 2.0 ? 0.55 : 0.9);',
         'if (A.w == 2.0) {',                                          // asphalt: worn and patched differently from one stretch to the next
         '  vec4 t2 = texture(uSA, vec3(q / 6.0 + 0.37, SCAN_patchy)); float k = smoothstep(0.42, 0.8, n1 + (t2.a - 0.5) * 0.3); c = mix(c, mix(C.rgb, t2.rgb * C.rgb / vec3(0.0441, 0.0432, 0.0396), 0.6), k * 0.55); hgt = mix(hgt, t2.a, k);',
@@ -96,7 +97,7 @@
         'a *= 1.0 - wear; if (a < 0.004) discard; float kk = 0.0; vec3 cc = c * (k < 16 ? 0.72 + 0.35 * vn(P.xz * 0.9) : 1.0); wetDown(cc, gRough, gN, 0.6, P, 0.4); diffuseColor = vec4(cc, a);'].join('\n'),
       { transparent: true, depthWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
     // ---- roofs: tar, silver paint, gravel, white membrane, and the undersides of overhangs
-    G.roofMat = build('roofs', 'attribute vec4 aP; attribute vec4 aK; flat varying vec4 vK;', 'vec3 transformed = vec3(aP.x / 64.0, aP.y / 32.0, aP.z / 64.0); vK = aK;', 'vec3 objectNormal = vec3(0.0, aK.w > 0.5 ? 1.0 : -1.0, 0.0);', 'flat varying vec4 vK;',
+    G.roofMat = build('roofs', 'attribute vec4 aP; attribute vec4 aK; flat varying vec4 vK;', 'vec3 transformed = vec3(aP.x / 64.0, aP.y / 32.0, aP.z / 64.0); if (aK.w > 2.5) transformed.xz *= 2.0; vK = aK;', 'vec3 objectNormal = vec3(0.0, aK.w > 0.5 ? 1.0 : -1.0, 0.0);', 'flat varying vec4 vK;',
       [
         'int k = int(vK.x + 0.5); float r1 = vK.z / 255.0, tn = vK.y / 7.0; gN = vec3(0.0, vK.w > 0.5 ? 1.0 : -1.0, 0.0); vec2 q = P.xz * mat2(0.94, 0.34, -0.34, 0.94) + r1 * 50.0; float w = length(fwidth(q)) + 1e-4;',
         'vec4 t = texture(uSA, vec3(q / 2.2, SCAN_tar)); vec3 rel = t.rgb / vec3(0.0478, 0.0422, 0.0349); float n1 = vn(q * 0.17), n2 = vn(q * 0.8 + 3.0); vec3 c;',
@@ -113,5 +114,5 @@
   var STAND = null; function stand(g, n) { if (!STAND || STAND.count < n) STAND = new T.BufferAttribute(new Uint8Array(Math.max(n, 65536) * 4), 4); g.setAttribute('position', STAND); }
   G.ground = function (d, box) { var g = geo(d, box), i = new T.InterleavedBuffer(new Int16Array(d.v), 6), b = new T.InterleavedBuffer(new Int8Array(d.v), 12); g.setAttribute('aP', new T.InterleavedBufferAttribute(i, 4, 0)); g.setAttribute('aN', new T.InterleavedBufferAttribute(b, 3, 8, true)); stand(g, d.n); return mesh(g, G.mat, 'ground'); };
   G.marks = function (d, box) { var g = geo(d, box), i = new T.InterleavedBuffer(new Int16Array(d.v), 8), b = new T.InterleavedBuffer(new Uint8Array(d.v), 16); g.setAttribute('aP', new T.InterleavedBufferAttribute(i, 4, 0)); g.setAttribute('aK', new T.InterleavedBufferAttribute(b, 4, 8)); g.setAttribute('aL', new T.InterleavedBufferAttribute(i, 2, 6)); stand(g, d.n); var m = mesh(g, G.markMat, 'marks'); m.renderOrder = 1; return m; };
-  G.roofs = function (d, box) { var g = geo(d, box), i = new T.InterleavedBuffer(new Int16Array(d.v), 6), b = new T.InterleavedBuffer(new Uint8Array(d.v), 12); g.setAttribute('aP', new T.InterleavedBufferAttribute(i, 4, 0)); g.setAttribute('aK', new T.InterleavedBufferAttribute(b, 4, 8)); stand(g, d.n); var m = mesh(g, G.roofMat, 'roofs'); m.castShadow = true; m.customDepthMaterial = G.roofDepth; return m; };
+  G.roofs = function (d, box) { var g = geo(d, box), i = new T.InterleavedBuffer(new Int16Array(d.v), 6), b = new T.InterleavedBuffer(new Uint8Array(d.v), 12); g.setAttribute('aP', new T.InterleavedBufferAttribute(i, 4, 0)); g.setAttribute('aK', new T.InterleavedBufferAttribute(b, 4, 8)); stand(g, d.n); var m = mesh(g, G.roofMat, 'roofs'); return m; };   // (the walls under them cast their shadow)
 })();

@@ -1,0 +1,435 @@
+/*
+ * 3. Wedding Cake. A cake across the Village, then a speech by the wrong best man. How to write: the top of js/talk.js.
+ * The speech: rounds say1 to say6, played one after another while Mara is at the lock. [do room 20] warms the room, [do room -15] loses it.
+ */
+RP.Talk.write('wedding-cake', `
+== open story
+nell: Four tiers. Lemon, vanilla, lemon, and one that's just plaster to hold it up.
+  > Cuatro pisos. Limón, vainilla, limón, y uno que es puro yeso para sostenerlo.
+jonah: Which one's plaster?
+  > ¿Cuál es el de yeso?
+nell: The one they'll cut for the photograph. Mara, in the back with it.
+  > El que van a cortar para la foto. Mara, tú atrás, con el pastel.
+mara: In the back. With no window.
+  > Atrás. Sin ventana.
+nell: You two have got twenty minutes and a wall between you. It's more than I'd hoped for.
+  > Tienen veinte minutos y una pared de por medio. Es más de lo que esperaba.
+[do go]
+
+== open~2 story
+nell: Same cake. Don't ask how. Go.
+  > El mismo pastel. No preguntes cómo. Vayan.
+[do go]
+
+== ride story
+mara: Left turn. You could have said "left turn".
+  > Vuelta a la izquierda. Podías haber dicho "vuelta a la izquierda".
+jonah: Left turn.
+  > Vuelta a la izquierda.
+mara: Thank you.
+  > Gracias.
+[wait 1.5]
+jonah: So what have you been up to?
+  > ¿Y qué has hecho?
+mara: Since when?
+  > ¿Desde cuándo?
+jonah: ... Since the last time.
+  > ... Desde la última vez.
+mara: Fourteen months of it, I did a lot of reading.
+  > Catorce meses de ese tiempo leí mucho.
+[wait 1.6]
+jonah: I wrote to you.
+  > Te escribí.
+mara: I know. I sent them back.
+  > Ya sé. Las devolví.
+jonah: I thought maybe the address was wrong.
+  > Pensé que a lo mejor la dirección estaba mal.
+mara: It was a prison, Jonah. They're good with addresses.
+  > Era una cárcel, Jonah. Son buenos con las direcciones.
+[wait 1.2]
+jonah: How's the cake?
+  > ¿Cómo va el pastel?
+mara: Better than this conversation.
+  > Mejor que esta conversación.
+
+== slide bark any cool=8
+mara: Sliding. It's sliding. I'm hugging a cake.
+  > Se resbala. Se está resbalando. Estoy abrazando un pastel.
+== slide~2
+mara: That was a dove. We had two doves.
+  > Esa era una paloma. Teníamos dos palomas.
+== slide~3
+mara: I'm wearing the third tier.
+  > Llevo puesto el tercer piso.
+== slide~4
+mara: Is it raining sugar where you are?
+  > ¿Donde estás también llueve azúcar?
+
+== neat bark any cool=30
+mara: That was smooth. Who are you?
+  > Eso estuvo suave. ¿Quién eres?
+== neat~2
+mara: Not a crumb. Keep doing whatever that is.
+  > Ni una migaja. Sigue haciendo eso, sea lo que sea.
+
+== van story
+scanner radio: White bakery van, reported stolen by a bakery.
+  > Camioneta blanca de panadería, reportada como robada por una panadería.
+jonah: Nell. Whose van is this?
+  > Nell. ¿De quién es esta camioneta?
+nell phone: I left a note.
+  > Les dejé una nota.
+mara: Lose them. Gently.
+  > Piérdelos. Con suavidad.
+jonah: You can't lose people gently!
+  > ¡No se puede perder a la gente con suavidad!
+mara: You'd be surprised.
+  > Te sorprendería.
+
+== arrive story
+mara: That's his case. Under the top table, with the chain on.
+  > Ese es su maletín. Bajo la mesa principal, con la cadena puesta.
+jonah: And that's the cake table, right next to it. We carry it in, you drop a fork.
+  > Y esa es la mesa del pastel, justo al lado. Lo llevamos, se te cae un tenedor.
+mara: I need three minutes and nobody looking at me.
+  > Necesito tres minutos y que nadie me mire.
+{?ruined} guest: Is that... the cake?
+  > ¿Ese es... el pastel?
+{?ruined} jonah: It's modern.
+  > Es moderno.
+
+== mistake story
+guest: There you are! Everybody, he's here! The best man!
+  > ¡Ahí estás! ¡Todos, ya llegó! ¡El padrino!
+jonah: No, I'm the c—
+  > No, soy el del p...
+guest: Speech! Speech!
+  > ¡Que hable! ¡Que hable!
+mara radio: Jonah. They're all looking at you.
+  > Jonah. Todos te están mirando.
+jonah: I can see that!
+  > ¡Ya lo veo!
+mara radio: So keep them there.
+  > Pues que sigan así.
+[do speech]
+
+# --- the speech
+== say1 story
+jonah: Hello. Hi. For those who don't know me, that's... good. That's everyone.
+  > Hola. Buenas. Para los que no me conocen, o sea... qué bien. O sea, todos.
+? 9
+- (Kind) "Look at the two of them" -> k1
+  > (Tierno) "Mírenlos a los dos"
+- (Risky) "I've known Prentiss for years" -> r1
+  > (Arriesgado) "Conozco a Prentiss desde hace años"
+* (Fish) "This reminds me of a fish" -> f1
+  > (Pez) "Esto me recuerda a un pez"
+
+== k1
+jonah: Look at the two of them. She looks happy, and he looks... next to her.
+  > Mírenlos a los dos. Ella se ve feliz, y él se ve... al lado de ella.
+[do room 14]
+== r1
+jonah: I've known Prentiss since school. We called him...
+  > Conozco a Prentiss desde la escuela. Le decíamos...
+? 7
+- "Lucky" -> r1a
+  > "Suertudo"
+- "The defendant" -> r1b
+  > "El acusado"
+* "...Prentiss" -> r1c
+  > "...Prentiss"
+== r1a
+jonah: Lucky. We called him Lucky. And today, for the first time, I see why.
+  > Suertudo. Le decíamos Suertudo. Y hoy, por primera vez, entiendo por qué.
+guest: Awww!
+  > ¡Ayyy!
+[do room 26]
+== r1b
+jonah: The Defendant.
+  > El Acusado.
+philippa: Ha! ... Why?
+  > ¡Ja! ... ¿Por qué?
+jonah: He was very... defended.
+  > Es que era muy... defendido.
+[do room 30]
+== r1c
+jonah: We called him Prentiss. It was a small school.
+  > Le decíamos Prentiss. Era una escuela chica.
+[do room -8]
+== f1
+jonah: When I was nine I caught a fish. This big. And I named it after my sister.
+  > A los nueve años pesqué un pez. Así de grande. Y le puse el nombre de mi hermana.
+mara radio: What?
+  > ¿Qué?
+jonah: Because it looked at me like I'd done something.
+  > Porque me miraba como si yo hubiera hecho algo.
+[do room 24]
+[set fish]
+
+== say2 story
+jonah: Now, marriage. What is marriage?
+  > Ahora bien, el matrimonio. ¿Qué es el matrimonio?
+? 9
+- (Kind) "Turning up" -> k2
+  > (Tierno) "Llegar"
+- (Risky) "A contract" -> r2
+  > (Arriesgado) "Un contrato"
+* "It's a question I ask you" -> x2
+  > "Es una pregunta que les hago"
+== k2
+jonah: It's turning up. That's all. You can be late. But you turn up.
+  > Es llegar. Nada más. Puedes llegar tarde. Pero llegas.
+[wait 0.9]
+mara radio: ... Keep talking.
+  > ... Sigue hablando.
+[do room 18]
+[set turnup]
+== r2
+jonah: It's a contract! And who here has actually read theirs? Hands up?
+  > ¡Es un contrato! ¿Y quién de aquí leyó el suyo? ¿A ver esas manos?
+cole: As a lawyer, I'd advise—
+  > Como abogado, les aconsejo...
+philippa: Prentiss, put your hand down.
+  > Prentiss, baja la mano.
+[do room 28]
+== x2
+guest: Love?
+  > ¿Amor?
+jonah: Love! Yes. Somebody's been before.
+  > ¡Amor! Sí. Alguien ya estuvo en una de estas.
+[do room 6]
+
+== say3 story
+jonah: And Philippa. Philippa...
+  > Y Philippa. Philippa...
+? 8
+- (Kind) "You deserve someone wonderful" -> k3
+  > (Tierno) "Te mereces a alguien maravilloso"
+- (Risky) "Blink twice if you need help" -> r3
+  > (Arriesgado) "Parpadea dos veces si necesitas ayuda"
+* "What a dress" -> x3
+  > "Qué vestido"
+== k3
+jonah: You deserve someone wonderful. And I hope he's... I hope you've told him that.
+  > Te mereces a alguien maravilloso. Y espero que él... espero que se lo hayas dicho.
+[do room 16]
+== r3
+jonah: Philippa, blink twice if you need help.
+  > Philippa, parpadea dos veces si necesitas ayuda.
+[wait 1]
+philippa: It's the pollen!
+  > ¡Es el polen!
+[do room 32]
+[set blink]
+== x3
+jonah: What a dress! It's so... all of it's there.
+  > ¡Qué vestido! Es tan... está completo.
+[do room -6]
+
+== say4 story
+cole: Who invited this man?
+  > ¿Quién invitó a este hombre?
+? 7
+- (Risky) "You did, on Tuesday, crying" -> r4
+  > (Arriesgado) "Tú, el martes, llorando"
+{?fish} - (Fish) "Back to the fish" -> f4
+  > (Pez) "Volviendo al pez"
+{?!fish} - (Fish) "This reminds me of a fish" -> f1
+  > (Pez) "Esto me recuerda a un pez"
+* (Kind) "A friend" -> k4
+  > (Tierno) "Un amigo"
+== r4
+jonah: You did! On the phone, on Tuesday! Crying! And I said, Prentiss, let it out!
+  > ¡Tú! ¡Por teléfono, el martes! ¡Llorando! Y te dije: Prentiss, ¡desahógate!
+philippa: You cried?
+  > ¿Lloraste?
+cole: I had— yes. A little.
+  > Yo... sí. Un poquito.
+guest: Awww!
+  > ¡Ayyy!
+[do room 34]
+== f4
+jonah: So I'm holding this fish. And I think, do I keep you, or do I let you go?
+  > Entonces tengo el pez en las manos. Y pienso: ¿me lo quedo o lo suelto?
+[wait 0.8]
+jonah: And I let go. And I've regretted it for six years.
+  > Y lo solté. Y llevo seis años arrepentido.
+[wait 1.4]
+guest: You said you were nine.
+  > Dijiste que tenías nueve años.
+jonah: It's a long story.
+  > Es una historia larga.
+[do room 30]
+[set fishdone]
+== k4
+jonah: A friend. Everyone here's a friend. Turn to the person next to you. Not you two.
+  > Un amigo. Aquí todos somos amigos. Miren al de al lado. Ustedes dos no.
+[do room 10]
+
+== say5 story
+mara radio: It's stiff, this lock. Give me thirty seconds.
+  > Está dura, esta cerradura. Dame treinta segundos.
+jonah: Thirty seconds! That's how long I've got left. Of... feelings.
+  > ¡Treinta segundos! Es lo que me queda. De... sentimientos.
+? 8
+- (Risky) Sing -> sing
+  > (Arriesgado) Cantar
+- (Kind) Raise a glass -> toast
+  > (Tierno) Alzar la copa
+* Stand there -> stand
+  > Quedarse ahí parado
+== sing
+jonah: Laaa... laaa... everyone! You all know it! It goes like this, and then it does that!
+  > Laaa... laaa... ¡todos! ¡Se la saben! ¡Va así, y luego va así!
+guest: Laaa?
+  > ¿Laaa?
+[do room 34]
+== toast
+jonah: So raise a glass. To people who are stuck with each other.
+  > Así que alcen la copa. Por la gente que no tiene más remedio que aguantarse.
+[wait 0.8]
+mara radio: ... Very funny.
+  > ... Muy gracioso.
+[do room 22]
+== stand
+[wait 1.6]
+guest: Is he all right?
+  > ¿Está bien?
+[do room -10]
+
+== more any
+jonah: And another thing! Cake. We've all seen it. Isn't it... still there?
+  > ¡Y otra cosa! El pastel. Todos lo vimos. ¿No está... ahí todavía?
+[do room 12]
+== more~2
+jonah: Let's hear it for the chairs! Who did the chairs?
+  > ¡Un aplauso para las sillas! ¿Quién puso las sillas?
+guest: My cousin!
+  > ¡Mi primo!
+jonah: Stand up, chair cousin!
+  > ¡De pie, primo de las sillas!
+[do room 16]
+== more~3
+jonah: I'd like to read a poem. I haven't got one. Imagine it.
+  > Quisiera leer un poema. No traigo. Imagínenlo.
+[do room 14]
+
+== more~4
+jonah: Somebody here has the same tie as me. You. Sir. We should talk after.
+  > Alguien aquí trae la misma corbata que yo. Usted. Señor. Hablamos al rato.
+guest: You're not wearing a tie.
+  > No traes corbata.
+[do room 18]
+== more~5
+jonah: Prentiss, what's your favourite thing about Philippa? Quick!
+  > Prentiss, ¿qué es lo que más te gusta de Philippa? ¡Rápido!
+cole: Her... organisation.
+  > Su... organización.
+philippa: Prentiss.
+  > Prentiss.
+[do room 26]
+
+== pin1 bark once
+mara radio: One.
+  > Uno.
+== pin2 bark once
+mara radio: Two. This is good steel.
+  > Dos. Es buen acero.
+== pin3 story once
+mara radio: Three. It's open. I've got the book.
+  > Tres. Abierto. Tengo el libro.
+
+== drift bark any cool=16
+mara radio: Heads are turning. Say something. Anything.
+  > Están volteando. Di algo. Lo que sea.
+== drift~2
+mara radio: A waiter's looking at my feet, Jonah.
+  > Un mesero me está mirando los pies, Jonah.
+== drift~3
+mara radio: You're losing them. Do the fish.
+  > Los estás perdiendo. El pez, cuenta lo del pez.
+
+== drift~4
+mara radio: Your audience is looking at the pigeons.
+  > Tu público está mirando a las palomas.
+== drift~5
+mara radio: Jonah. Louder.
+  > Jonah. Más fuerte.
+
+== caught story
+cole: Excuse me! That woman has her arm in my briefcase!
+  > ¡Disculpen! ¡Esa mujer tiene el brazo en mi maletín!
+mara radio: Time to go.
+  > Hora de irnos.
+jonah: To the happy couple!
+  > ¡Por los novios!
+[do run]
+
+== bestman story
+bestman: Sorry I'm late, the bathroom door... I'm the best man.
+  > Perdón por la demora, la puerta del baño... Soy el padrino.
+[wait 1.1]
+guest: Then who's that?
+  > ¿Entonces quién es ese?
+jonah: And that's my time!
+  > ¡Y hasta aquí llegué!
+[do run]
+
+== car chat
+jonah: That one! It's got ribbons!
+  > ¡Ese! ¡Tiene moños!
+mara: That's the wedding car.
+  > Ese es el auto de los novios.
+jonah: Then they won't be needing it!
+  > ¡Entonces no lo van a necesitar!
+
+== cans chat
+scanner radio: Follow the tins. You can hear them from the bridge.
+  > Sigan las latas. Se oyen desde el puente.
+mara: There are eleven cans on this car.
+  > Este auto trae once latas.
+jonah: Is that bad luck?
+  > ¿Es de mala suerte?
+mara: It is now. Curb, or I climb out.
+  > Ahora sí. O un bordillo, o me trepo yo.
+
+== cansoff chat
+mara: That's the last one. Listen.
+  > Esa era la última. Escucha.
+[wait 1.4]
+jonah: That's a nice quiet car.
+  > Qué auto tan silencioso.
+
+== end story
+mara: Forty buildings. All with one L.
+  > Cuarenta edificios. Todos con una sola ele.
+jonah: And what's this? It's a catalogue.
+  > ¿Y esto? Es un catálogo.
+mara: An auction. He's put a ring round lot forty-seven. "A gilded gull."
+  > Una subasta. Marcó el lote cuarenta y siete. "Una gaviota dorada".
+[wait 0.8]
+odell phone: Say that again.
+  > Repite eso.
+mara: A gull. About so big. Ugly.
+  > Una gaviota. Más o menos así. Fea.
+odell phone: That's my gull. ... Walter had the base off that gull, the week before I lost her.
+  > Esa es mi gaviota. ... Walter le quitó la base a esa gaviota la semana antes de que yo la perdiera.
+jonah: Lost her how?
+  > ¿La perdiste cómo?
+odell phone: Fairly.
+  > Limpiamente.
+[do end]
+
+== endlost story
+mara: I had it. I had my hand on it.
+  > Lo tenía. Lo tenía en la mano.
+jonah: What did you get?
+  > ¿Qué sacaste?
+mara: This. It was sticking out. It's a catalogue. He's put a ring round a seagull.
+  > Esto. Sobresalía. Es un catálogo. Marcó una gaviota.
+[wait 0.8]
+odell phone: What sort of seagull?
+  > ¿Qué clase de gaviota?
+[do end]
+`);

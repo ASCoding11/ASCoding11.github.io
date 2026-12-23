@@ -76,11 +76,11 @@
     'flat varying vec4 vA; flat varying vec4 vB; flat varying vec4 vC; flat varying vec4 vD; varying vec2 vU;'].join('\n');
   // position.x: 0 at the wall's start, 1 at its end; position.y: 0 foot, 1 top
   var VBASE = [
-    'vec2 wd = (aSeg.zw - aSeg.xy) / 64.0; float wl = max(length(wd), 0.001); vec2 wt = -wd / wl;',   // wt: to the right, seen from outside
+    'float seg = aE.y > 3.5 ? 32.0 : 64.0; vec2 wd = (aSeg.zw - aSeg.xy) / seg; float wl = max(length(wd), 0.001); vec2 wt = -wd / wl;',   // wt: to the right, seen from outside
     'vec3 objectNormal = vec3(-wt.y, 0.0, wt.x);'].join('\n');
   var VPOS = [
     'float par = aE.x * 0.1, y0 = aY.x / 64.0, y1 = aY.y / 64.0 + par, run = max(aU.y / 64.0, wl);',
-    'vec3 transformed = vec3(mix(aSeg.x, aSeg.z, position.x) / 64.0, mix(y0, y1, position.y), mix(aSeg.y, aSeg.w, position.x) / 64.0);',
+    'vec3 transformed = vec3(mix(aSeg.x, aSeg.z, position.x) / seg, mix(y0, y1, position.y), mix(aSeg.y, aSeg.w, position.x) / seg);',
     'vA = aS; vB = vec4(aF.x * 0.02 + 2.0, aF.y * 0.1, aF.z, aF.w); vC = vec4(y0, y1, aY.z / 64.0, par); vD = vec4(run, aE.w, wt);',
     'vU = vec2(run - aU.x / 64.0 - position.x * wl, transformed.y);'].join('\n');
 
@@ -261,7 +261,7 @@
     var g = F.quad = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0], 3)); g.setIndex([0, 2, 1, 0, 3, 2]);
     var m = F.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0, side: T.DoubleSide });
     m.defines = { STANDARD: '' }; if (!low) { m.defines.RELIEF = 1; } if (high || !low) m.defines.ROOMS = 1; m.defines.MIRROR_N = high ? 7 : low ? 0 : 5; m.defines.MIRROR_K = high ? '1.75' : '2.1'; if (F.U.tSigns.value) m.defines.SIGNS = 1;
-    m.customProgramCacheKey = function () { return 'gb-facade'; };
+    m.customProgramCacheKey = function () { return 'gb-facade'; }; m.shadowSide = T.BackSide;   // (only the walls turned from the sun are drawn in the shadow map: the same shadow, and the lit ones can't speckle)
     var main = FMAIN.join('\n').replace('GROUNDFLOOR', FGROUND.join('\n'));
     m.onBeforeCompile = function (s) {
       Object.assign(s.uniforms, F.U, RP.Sky.U, { uSA: RP.Scans.uSA, uSB: RP.Scans.uSB });
