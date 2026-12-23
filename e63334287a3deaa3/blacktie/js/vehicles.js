@@ -292,7 +292,7 @@
             ov.hit = Math.max(ov.hit || 0, sp * hitK); ov.hp -= (sp * hitK - 3) * 0.6; if (ov.hp <= 0 && !ov.dead) kill(ov);
             ov.v = M.clamp(ov.v + Math.cos(ov.yaw - v.yaw) * sp * hitK * 0.35, -6, Math.max(ov.v, 14));   // shunted along its own heading (not flung backwards down the road)
             if (Math.abs(ov.v) < 7) { ov.box.off = true; W.move(ov.pos, dx * 0.5, dz * 0.5, ov.ty.wid / 2, 1.2, 0.32); ov.box.off = false; }   // and out of the way a little
-            if (ov.traffic && RP.Traffic) RP.Traffic.hit(ov, v.pos.clone());
+            if (ov.traffic && RP.Traffic) RP.Traffic.hit(ov, v.pos.clone(), true);
           }
         }
         v.v *= 1 - (hitBox && hitBox.veh ? 0.5 : 0.7) * hitK * hitK;   // (squarely: stopped in a few frames; at a slant: a scrape, and the wall turns you along it)

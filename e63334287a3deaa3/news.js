@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.170', title: 'New intro film on the home page', kind: 'feature',
+     tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
+      'The home page now opens with a half-minute film of two campuses, Chicago\'s Hyde Park and Princeton, drawn live in your browser.',
+      'It plays once. Skip it any time with the button or Esc, and watch it again from the link at the bottom of the home page.',
+      'On Chromebooks and older computers the home page opens straight away instead.']},
     {date: '2026-12-23', version: '2.169', title: 'Home page: five more sites to open', kind: 'feature',
      tags: ['Home page'], items: [
       'The Experiments tab now opens Movi, GeoHistory, Where Have You Been?, The Pantry and Avenue & Me.',

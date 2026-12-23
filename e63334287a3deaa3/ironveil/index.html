@@ -195,7 +195,7 @@ body.touch #scope .sc-hint{bottom:auto;top:calc(var(--gt) + 84px);font-size:11px
 .mk-e{border:2px solid #1f4f8a;border-radius:50%}.mk-y{background:#b98a2c;clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}.mk-p{background:#2e78c7;border-radius:50%}.mk-c{opacity:.7}
 .h-ammo #h-wo{opacity:.6;margin-top:2px}body.touch #h-wo{display:none}
 .h-mark i{width:11px;height:11px;border:1.5px solid var(--brass);transform:rotate(45deg);margin:3px}.h-mark.exit i{background:var(--brass)}.h-mark.opt{color:var(--dim)}.h-mark.opt i{border-style:dashed;border-color:var(--dim)}.h-mark b{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.1em}
-.h-mark span{font-family:var(--f-num);font-weight:500;font-size:16px;line-height:1;letter-spacing:.04em}
+.h-mark.bare b,.h-mark.bare span{visibility:hidden}.h-mark span{font-family:var(--f-num);font-weight:500;font-size:16px;line-height:1;letter-spacing:.04em}
 #radio{position:absolute;left:50%;bottom:calc(var(--gb) + 74px);transform:translateX(-50%);width:min(640px,76vw);text-align:center;opacity:0;transition:opacity .3s;text-shadow:var(--shadow);pointer-events:none}
 #radio.on{opacity:1}#radio.under{opacity:0}#radio b{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
 #radio span{font-family:var(--f-text);font-weight:500;font-size:clamp(16px,1.7vw,19px);line-height:1.35}
@@ -343,6 +343,7 @@ body.touch .t-keys{display:none}
   body.touch{--rs:84px}
   body.touch #h-radar{top:calc(var(--gt) + 58px)}body.touch .h-hp{top:calc(var(--gt) + 148px)}
   body.touch .h-clock,body.touch .h-esc{left:calc(var(--gl) + var(--rs) + 12px);top:calc(var(--gt) + 60px)}
+  body.touch #radio{top:calc(var(--gt) + 98px);width:min(570px,64vw)}body.touch #radio.on{padding:3px 10px 4px;background:rgba(9,11,13,.5)}body.touch #radio span{font-size:14px;line-height:1.3}body.touch #radio b{font-size:11px}      /* (clear of the crosshair and what you are aiming at) */
   .t-logo{font-size:clamp(30px,10vh,48px)}.n-head{font-size:clamp(24px,8vh,36px)}.t-tag{margin-top:6px}.t-menu{margin-top:12px;gap:2px}.t-menu .btn{height:32px;font-size:13px}.t-foot,.t-keys{display:none}.t-line,.t-desc{font-size:14px;margin-top:8px;min-height:0}.t-col{margin-top:0}
   /* a phone held sideways (its browser's bars can leave only 330 px): the bars two by two, the way in on its own row when there is only one */
   #title .t-col{width:min(520px,60vw)}#t-menu{display:grid;grid-template-columns:1fr 1fr}#t-menu .btn{height:38px;font-size:12px;letter-spacing:.2em;padding:0 10px}#b-cont[hidden]+#b-deploy{grid-column:1/-1}
