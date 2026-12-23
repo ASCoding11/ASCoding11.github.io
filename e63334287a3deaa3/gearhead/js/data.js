@@ -317,7 +317,7 @@
      stays life seconds, and holds secs seconds of income (at least least). */
   D.COMBO = { gap: 9, per: 0.1, max: 10, row: 3, rowGap: 25 };
   D.LUCKY = { min: 70, max: 130, mult: 4, tip: 20 };
-  D.GIFT = { min: 45, max: 90, life: 40, secs: 25, least: 25, spots: 8 };
+  D.GIFT = { min: 45, max: 90, life: 40, secs: 25, least: 25, spots: 8, goal: 3, near: 2 };   // goal: seconds until one turns up when the next step asks for it, on one of the first `near` spots, in front of the bays
 
   D.ACHIEVEMENTS = [
     { id: 'first', name: 'First dollar', text: 'Get paid for a job' },
