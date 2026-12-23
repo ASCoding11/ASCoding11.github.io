@@ -151,7 +151,7 @@
   var _p = new V3(), _q = new V3();
   // take out the cells a ball touches. fx: { dir, speed, quiet }
   BP.blow = function (p, r, fx) {
-    if (this.tough) return 0;
+    if (this.tough >= 9) return 0;
     var rr = r * r, i0 = Math.max(0, Math.floor((p.x - r - this.x) / CX)), i1 = Math.min(this.nx - 1, Math.floor((p.x + r - this.x) / CX)), j0 = Math.max(0, Math.floor((p.y - r - this.y0) / CH)), j1 = Math.min(this.ny - 1, Math.floor((p.y + r - this.y0) / CH)), k0 = Math.max(0, Math.floor((p.z - r - this.z) / CX)), k1 = Math.min(this.nz - 1, Math.floor((p.z + r - this.z) / CX)), n = 0;
     for (var j = j0; j <= j1; j++) for (var k = k0; k <= k1; k++) for (var i = i0; i <= i1; i++) { if (!this.has(i, j, k)) continue; var X = this.x + i * CX, Y = this.y0 + j * CH, Z = this.z + k * CX, cx = M.clamp(p.x, X, X + CX), cy = M.clamp(p.y, Y, Y + CH), cz = M.clamp(p.z, Z, Z + CX), d2 = (p.x - cx) * (p.x - cx) + (p.y - cy) * (p.y - cy) + (p.z - cz) * (p.z - cz); if (d2 > rr) continue; this.open(); this.lose(i, j, k, fx); n++; }
     if (n) { this.dirty = true; this.check(); C.count += n; if (C.onBreak) C.onBreak(this, n, p); } return n;

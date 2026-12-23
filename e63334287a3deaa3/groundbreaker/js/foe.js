@@ -54,7 +54,7 @@
 
   // ------------------------------------------------------------------ the kinds. wind: how long you are warned (s)
   var K = GB.FOES = {
-    collector: { hp: 230, r: .62, half: .8, scale: 1.26, speed: 16, mass: 1, reach: 2.4, dmg: 17, launch: 42, wind: .62, rest: [1.1, 2], acts: ['palm', 'palm', 'reckon', 'levy'], poise: 60 },
+    collector: { hp: 300, r: .62, half: .8, scale: 1.26, speed: 16, mass: 1, reach: 2.4, dmg: 17, launch: 42, wind: .62, rest: [1.1, 2], acts: ['palm', 'palm', 'reckon', 'levy'], poise: 60 },
     clerk: { hp: 85, r: .5, half: .75, scale: 1.05, speed: 21, mass: .8, reach: 2.1, dmg: 9, launch: 12, wind: .5, rest: [1.2, 2.4], acts: ['palm', 'mark', 'mark'], poise: 16, body: 'hush' },
     assessor: { hp: 900, r: 1.5, half: 2.2, scale: 2.7, speed: 13, mass: 2.6, reach: 4.6, dmg: 30, launch: 64, wind: .85, rest: [1.2, 2.2], acts: ['reckon', 'palm', 'mark', 'levy'], poise: 190 },
   };
@@ -68,7 +68,7 @@
     f.set = set; f.show = show; var mv = { r: k.r * .8, breakV: 26, br: 1.3 * Math.max(1, k.r), cost: 1.5, float: .8 };
 
     f.hurt = function (dmg, h) {
-      if (!f.alive || f.immune) { if (f.immune) { GB.emit('immune', f); C.smack(f.c, h.dir, .2); } return false; } if (f.guard) dmg *= f.guard; f.hp -= dmg; f.hitT = .12; var fo = (h.force || 0) / k.mass; f.poise += dmg + fo * .4;
+      if (!f.alive || f.immune) { if (f.immune) { GB.emit('immune', f); C.smack(f.c, h.dir, .2); } return false; } if (f.guard) dmg *= f.guard; var fo = (h.force || 0) / k.mass; if (f.firm > 0 && h.kind !== 'hay' && h.kind !== 'throw') { fo = Math.min(fo, 20); dmg *= .6; } f.hp -= dmg; f.hitT = .12; f.poise += dmg + fo * .4;
       if (fo > 24) { if (f.turn) { f.turn = false; turns--; } f.vel.copy(h.dir).multiplyScalar(fo); if (f.grounded && f.vel.y < 3) f.vel.y = 3; f.flungT = 1.5; f.st = 'flung'; f.t = 0; f.taken = false; show('knock', 20); f.bounced = 0; } else { f.vel.addScaledVector(h.dir, fo); a.flinch(-h.dir.x, -h.dir.z, 1); if (f.poise > k.poise && f.st !== 'flung') { f.poise = 0; if (f.turn) { f.turn = false; turns--; } set('stag'); f.stagT = 1.7; show('brake', 14); } else if (f.st === 'idle') set('come'); }
       if (f.hp <= 0) { if (f.floorHp) { f.hp = f.floorHp; GB.emit('foeFloor', f); } else { f.hp = 0; f.dying = true; if (fo <= 24) die(); } } return true;
     };
@@ -77,12 +77,12 @@
     f.die = die;
 
     f.step = function (dt) {
-      f.pp.copy(f.pos); f.t += dt; if (f.hitT > 0) f.hitT -= dt; f.poise = Math.max(0, f.poise - 9 * dt); if (f.taken) { f.pos.copy(f.c); f.pos.y -= f.mid; f.vel.set(0, 0, 0); f.pp.copy(f.pos); return; }
+      f.pp.copy(f.pos); f.t += dt; if (f.hitT > 0) f.hitT -= dt; if (f.firm > 0) f.firm -= dt; f.poise = Math.max(0, f.poise - 9 * dt); if (f.taken) { f.pos.copy(f.c); f.pos.y -= f.mid; f.vel.set(0, 0, 0); f.pp.copy(f.pos); return; }
       var P = f.foe || G.player, g; v0.copy(f.pos); v0.y += f.mid;
       if (f.st === 'flung') {
         f.flungT -= dt; f.vel.y -= 13 * dt; f.vel.multiplyScalar(1 - .22 * dt); var sp = f.vel.length(), R = C.move(v0, f.vel, dt, mv); f.pos.copy(v0); f.pos.y -= f.mid; f.c.copy(v0); GB.Bits.sweep(f.c, f.vel, .5); if (R.n) { A().at('wall', f.c, { k: 3 }); GB.Cam.quake(f.c, 8); GB.emit('smashed', R.n, f.c, f); } if (Math.random() < dt * 60 * M.sat(sp / 60)) F.puff(f.c.x, f.c.y, f.c.z, 1, { s0: .5, s1: 2.6, col: [.96, .94, .9], a: .6, life: .7 });
         if (R.into > 12) { C.impact(f.c, R.x, R.y, R.z, M.sat(R.into / 70), { sea: R.sea }); if (R.into > 18 && !R.sea) f.hp -= R.into * .22; f.vel.multiplyScalar(.35); f.bounced++; if (R.y > .6) f.vel.y = Math.min(9, R.into * .14); GB.emit('foeHitWall', f, R.into); }
-        if (f.flungT <= 0 || f.vel.length() < 9 || f.bounced > 2) { if (f.hp <= 0 || f.dying) return die(); g = W.floor(f.pos.x, f.pos.y + .6, f.pos.z); f.flungT = 0; if (f.pos.y - g.y < 1.6 && !g.water) { f.pos.y = g.y; f.vel.set(0, 0, 0); set('floor'); show('flat', 12); } else { set('come'); f.wait = .7; } } return;
+        if (f.flungT <= 0 || f.vel.length() < 9 || f.bounced > 2) { if (f.hp <= 0 || f.dying) return die(); g = W.floor(f.pos.x, f.pos.y + .6, f.pos.z); f.flungT = 0; if (f.pos.y - g.y < 1.6 && !g.water) { f.pos.y = g.y; f.vel.set(0, 0, 0); set('floor'); show('flat', 12); } else { set('come'); f.wait = .7; if (k.poise >= 60) { f.firm = 3.2; f.wait = .15; flash(1.4); A().at('tell', f.c, { k: 3 }); } } } return;
       }
       if (f.dying && f.st !== 'floor') return die(); if (f.st === 'floor') { if (f.t > (f.dying ? .5 : 1.05)) { if (f.dying) return die(); set('come'); f.wait = .4; } f.c.copy(v0); return; }
       if (f.st === 'stag') { f.stagT -= dt; f.vel.multiplyScalar(1 - 3 * dt); if (f.stagT <= 0) set('come'); }

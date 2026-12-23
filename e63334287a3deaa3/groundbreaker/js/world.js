@@ -92,6 +92,7 @@
   // ------------------------------------------------------------------ terrain heightfield
   W.setTerrain = function (hf) { W.hf = hf; };   // {x0, z0, cell, nx, nz, h: Float32Array}
   W.terrainH = function (x, z) {
+    if (GB.Water && GB.Water.on && z < GB.Water.z) return Math.max(-30, (z - GB.Water.z) * .19);
     var hf = W.hf; if (!hf) return 0;
     var fx = (x - hf.x0) / hf.cell, fz = (z - hf.z0) / hf.cell;
     fx = M.clamp(fx, 0, hf.nx - 1.001); fz = M.clamp(fz, 0, hf.nz - 1.001);

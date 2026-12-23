@@ -149,14 +149,14 @@
     }
     var KEY = ['airWindR', 'airHitR', 'airWindL', 'airHitL'];
     function punch() {
-      var f = C.pick(P, P.grounded() ? 7 : H.reach, 1.0), n = P.combo++ % 3, end = n === 2, L = n === 1; S.combT = 0; S.chain = 0; if (P.mode === 'fly') setMode('air'); A().play('swing', { rate: M.rnd(.95, 1.1) });
+      var f = C.pick(P, P.grounded() ? 7 : P.mode === 'fly' ? 24 : H.reach, 1.0), n = P.combo++ % 3, end = n === 2, L = n === 1; S.combT = 0; S.chain = 0; if (P.mode === 'fly') setMode('air'); A().play('swing', { rate: M.rnd(.95, 1.1) });
       S.atk = { kind: end ? 'end' : 'jab', f: f, t: 0, hit: end ? .19 : .12, dur: end ? .42 : .27, go: false, side: L ? 'l' : 'r' }; if (end) blow(Cam.fwd.y > .35 ? 'airWindR' : 'hayWind', Cam.fwd.y > .35 ? 'upHit' : 'hayHit', .14, .06, .22); else blow(L ? 'airWindL' : 'airWindR', L ? 'airHitL' : 'airHitR', .07, .055, .12);
-      if (f) { var d = f.c.distanceTo(P.cpos) - f.r - .75; if (d > .4) { S.atk.go = true; S.atk.lt = 0; } P.yaw = Math.atan2(f.c.x - P.cpos.x, f.c.z - P.cpos.z); } else { v0.copy(Cam.fwd); if (P.grounded()) v0.setY(0).normalize(); P.vel.addScaledVector(v0, 5); }
+      if (f) { var d = f.c.distanceTo(P.cpos) - f.r - .75; if (d > .4) { S.atk.go = true; S.atk.lt = 0; S.atk.spd = P.vel.length() + 14; } P.yaw = Math.atan2(f.c.x - P.cpos.x, f.c.z - P.cpos.z); } else { v0.copy(Cam.fwd); if (P.grounded()) v0.setY(0).normalize(); P.vel.addScaledVector(v0, 5); }
     }
     function hay(k) { var f = C.pick(P, 10 + 8 * k, .9); S.combT = 0; S.chain = 0; if (P.mode === 'fly') setMode('air'); S.atk = { kind: 'hay', f: f, k: k, t: .05, hit: .12, dur: .5, go: !!f && f.c.distanceTo(P.cpos) - f.r > 1.2, lt: 0, side: 'r' }; blow('hayWind', 'hayHit', S.atk.go ? .14 : .05, .06, .3); if (!f) { v0.copy(Cam.fwd); if (P.grounded()) v0.setY(0).normalize(); P.vel.addScaledVector(v0, 12 * k); } A().play('swingL'); P.safe = Math.max(P.safe, .25); }
     // she crosses the gap herself: the fist arrives with the body behind it
     function stepLunge(dt) {
-      var a = S.atk, f = a.f; a.lt += dt; if (!f.alive || a.lt > .5) { S.atk = null; return; } v0.subVectors(f.c, P.cpos.copy(P.pos).setY(P.pos.y + HIP)); var d = v0.length() - f.r - .75, sp = a.kind === 'hay' ? 62 : 44; v0.normalize(); P.yaw = Math.atan2(v0.x, v0.z);
+      var a = S.atk, f = a.f; a.lt += dt; if (!f.alive || a.lt > .5) { S.atk = null; return; } v0.subVectors(f.c, P.cpos.copy(P.pos).setY(P.pos.y + HIP)); var d = v0.length() - f.r - .75, sp = Math.max(a.kind === 'hay' ? 62 : 44, Math.min(80, a.spd || 0)); v0.normalize(); P.yaw = Math.atan2(v0.x, v0.z);
       if (S.show) S.show.t = Math.min(S.show.t, S.show.tw * .98); if (d < sp * dt * 1.5 + .1) { P.vel.copy(v0).multiplyScalar(Math.max(0, d) / dt * .5); if (P.grounded()) { P.vel.y = 0; W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .34, 1.7); } else go(dt); a.go = false; a.t = a.hit - .035; if (S.show) S.show.t = S.show.tw; P.vel.multiplyScalar(.1); return; }
       P.vel.copy(v0).multiplyScalar(sp); if (P.grounded()) { if (v0.y > .3) { setMode(P.can.fly ? 'air' : 'leap'); P.pos.y += .1; } else { P.vel.y = 0; W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .34, 1.7); stick(dt); return; } } go(dt);
     }
