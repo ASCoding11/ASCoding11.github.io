@@ -6,7 +6,7 @@
   'use strict';
   var L = RP.Landmarks, S = L.style, D = L.D, PI = Math.PI, V = RP.Villages, P0 = { plain: true }, U = { plain: true, under: true };
   function glass(n, frame, gl, o) { S(n, Object.assign({ kind: 1, bay: 3.1, fh: 3.6, w: 2.86, h: 3.3, sill: 0.12, n: 1, px: 1, py: 1, dep: 0.16, fr: 0.08, tex: 'stucco', wall: frame, mu: frame, bl: 0.3, lit: 1, e: 0, grit: 0.4, rough: 0.5 }, gl ? { gl: gl } : {}, o || {})); S(n + 'P', { kind: 0 }, n); S(n + 'G', { fh: 5, w: 2.94, h: 4.5, sill: 0.15, bl: 0, lit: 2.4 }, n); }
-  glass('nvS', '#3a4045'); S('nvBlue', { gl: '#274f8c', bl: 0 }, 'nvS'); S('nvRed', { gl: '#8c2f28', bl: 0 }, 'nvS'); glass('mwW', '#a9aca8'); glass('mwZ', '#575b5c', null, { bay: 2.6, w: 2.0, h: 2.7, sill: 0.45 }); glass('pvW', '#c9c8c2', null, { bay: 2.8, fh: 5.4, w: 2.66, h: 4.9, bl: 0, lit: 3 });
+  V.glass = glass; glass('nvS', '#3a4045'); S('nvBlue', { gl: '#274f8c', bl: 0 }, 'nvS'); S('nvRed', { gl: '#8c2f28', bl: 0 }, 'nvS'); glass('mwW', '#a9aca8'); glass('mwZ', '#575b5c', null, { bay: 2.6, w: 2.0, h: 2.7, sill: 0.45 }); glass('pvW', '#c9c8c2', null, { bay: 2.8, fh: 5.4, w: 2.66, h: 4.9, bl: 0, lit: 3 });
   // ------------------------------------------------------------------ Grand Street from Broadway to Mercer Street (2006): a dark steel frame as regular as the iron fronts around it, big sheets of glass, some blue, some red
   var B = [870.3, 4185.4, 868.9, 4206.4, 808.4, 4202.2, 809.8, 4181.2], T = [[[857.2, 4184.4, 856.5, 4194.3, 817.7, 4191.6, 818.4, 4181.8], 53.2, 9], [[866.9, 4185.1, 866.2, 4195, 856.5, 4194.3, 857.2, 4184.4], 45.5, 7], [[818.4, 4181.8, 817.7, 4191.6, 813.8, 4191.3, 814.4, 4181.5], 49.2, 8]];
   function tint(k, P, y0, y1, fl, seed) {   // coloured sheets in front of some of the windows

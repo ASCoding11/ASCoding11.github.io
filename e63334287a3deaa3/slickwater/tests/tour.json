@@ -364,5 +364,9 @@
 {"area": "midtown east", "name": "Fifth and 57th, west side", "at": [588, 1.8, -930, 290, 12]},
 {"area": "soho", "name": "478 Broadway, Hunt's iron store", "at": [884, 1.7, 4138, 85, 20]},
 {"area": "tribeca", "name": "Footbridge over Harrison Street", "at": [222, 1.7, 4831, 250, 6]},
+{"area": "chelsea", "name": "The Friends' meeting house, Rutherford Place", "at": [1345, 1.7, 2306, 215, 10]},
+{"area": "chelsea", "name": "The seminary's West Building", "at": [-705, 1.7, 1995, 330, 12]},
+{"area": "chelsea", "name": "The professors' houses on 20th Street", "at": [-668, 1.7, 1995, 40, 12]},
+{"area": "chelsea", "name": "The brick block on Sixth at 22nd", "at": [268, 1.7, 1775, 125, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

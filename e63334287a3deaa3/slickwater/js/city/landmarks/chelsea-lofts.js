@@ -77,6 +77,7 @@
       bays(r, q, i, m).forEach(function (v, a) {
         var x0 = X(a) + 0.5, x1 = X(a + 1) - 0.5, mid = (x0 + x1) / 2, h = q.h + a * 7 + i * 3;
         if (v.k === 'door') { V.slab(k, mid - 1.5, mid - 1.1, 0.1, 3.5, 0.34, tr + 'P'); V.slab(k, mid + 1.1, mid + 1.5, 0.1, 3.5, 0.34, tr + 'P'); V.slab(k, mid - 1.75, mid + 1.75, 3.5, 4.0, 0.5, tr + 'P', { under: true }); k.quad([mid - 1.1, 0.15, 0.06], [mid + 1.1, 0.15, 0.06], [mid + 1.1, 3.5, 0.06], [mid - 1.1, 3.5, 0.06], 'vDoor'); var num = /^\d+/.exec(r[0]); if (num) V.text(k, num[0], mid, 3.6, 0.28, 0.52, 'vBlack', { w: 1 }); if (h % 2) { V.lantern(k, mid - 1.3, 2.5, 0.5, 0.42); V.lantern(k, mid + 1.3, 2.5, 0.5, 0.42); } return; }
+        if (v.k === 'none') return;   // (a school or a parish house: windows, no shops)
         if (v.k === 'gate') { k.quad([x0, 0.15, 0.05], [x1, 0.15, 0.05], [x1, 3.6, 0.05], [x0, 3.6, 0.05], 'lfGate'); return; }
         var c = 's' + v.c + 'P', g = shopTop(q), n = Math.max(2, Math.round((x1 - x0) / 1.75)), w = (x1 - x0 - 0.2) / n, j;
         V.slab(k, x0, x1, g - 0.9, g - 0.22, 0.16, c, { under: true }); V.run(k, x0, x1, g - 0.24, [[0.16, 0], [0.3, 0.1], [0.3, 0.2], [0, 0.24]], c); V.slab(k, x0, x0 + 0.2, 0, g - 0.9, 0.14, c); V.slab(k, x1 - 0.2, x1, 0, g - 0.9, 0.14, c); V.slab(k, x0, x1, 0, 0.5, 0.1, c);
@@ -85,14 +86,14 @@
       });
     }); k.at();
   }
-  // what stands in each bay of side i: { k: 'door' to the lofts, 'gate' or 'shop', c: its paint, d: which of its panes is the door }
+  // what stands in each bay of side i: { k: 'door' to the lofts, 'gate', 'shop' or 'none' (windows: r[11]), c: its paint, d: which of its panes is the door }
   function bays(r, q, i, m) {
-    var door = m > 1 ? (q.h + i) % m : -1, out = [], a, h; for (a = 0; a < m; a++) { h = q.h + a * 7 + i * 3; out.push({ k: a === door ? 'door' : (q.meat ? h % 7 === 3 : q.west ? h % 3 === 0 : h % 5 === 4) ? 'gate' : 'shop', c: q.west ? ['grey', 'black', 'white'][h % 3] : PT[h % PT.length], d: h % 2 }); } return out;
+    var door = m > 1 ? (q.h + i) % m : -1, out = [], a, h; for (a = 0; a < m; a++) { h = q.h + a * 7 + i * 3; out.push({ k: a === door ? 'door' : r[11] ? 'none' : (q.meat ? h % 7 === 3 : q.west ? h % 3 === 0 : h % 5 === 4) ? 'gate' : 'shop', c: q.west ? ['grey', 'black', 'white'][h % 3] : PT[h % PT.length], d: h % 2 }); } return out;
   }
   function shopTop(q) { return Math.max(q.meat ? Math.min(q.g - 0.45, 3.6) : q.g - 0.45, Math.min(q.H - 0.3, 3.3)); }   // (under the meatpackers' awning, or nobody could read the name; and never lower than a door)
   // the same for the shops: one front a side, m bays wide, 0.7 m of pier at each end (loft: true)
   function lofts(r) {
-    var q = parts(r), out = []; if (q.t !== 'iron') r[8].forEach(function (i) { var s = V.side(r[3], i), l = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]), m = Math.max(1, Math.round((l - 1.4) / 5.4)); if (l >= 4) out.push({ a: s[0], b: s[1], H: q.H, g: q.g, n: m, e: 0.7, c: 'black', d: 0, loft: bays(r, q, i, m), top: shopTop(q), meat: q.meat }); }); return out;
+    var q = parts(r), out = []; if (q.t !== 'iron' && !r[11]) r[8].forEach(function (i) { var s = V.side(r[3], i), l = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]), m = Math.max(1, Math.round((l - 1.4) / 5.4)); if (l >= 4) out.push({ a: s[0], b: s[1], H: q.H, g: q.g, n: m, e: 0.7, c: 'black', d: 0, loft: bays(r, q, i, m), top: shopTop(q), meat: q.meat }); }); return out;
   }
   S('lfGate', { kind: 2, bay: 0, fh: 0.12, h: 0.03, mw: 0, wall: '#6d706e', sp: '#4b4e4d', tex: 'stucco', grit: 0.8, e: 0 });
   V.loft = { shell: shell, detail: detail, fronts: lofts };   // (SoHo's tall lofts too: chelsea-soho.js)
