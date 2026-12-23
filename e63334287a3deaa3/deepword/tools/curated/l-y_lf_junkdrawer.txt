@@ -1,0 +1,52 @@
+list: y_lf_junkdrawer
+# Name something you'd find in a junk drawer
+
+[said]
+Batteries
+Pens
+Scissors
+--- 3
+Tape
+Paper clips
+Keys
+Pencils
+Rubber bands
+Paper
+Screws
+--- 10
+Coins
+String
+Glue
+Charger
+Receipts
+Coupons
+Trash
+Screwdriver
+Matches
+Lighter
+Flashlight
+Sticky notes
+Toys
+Tacks
+Candles
+Markers
+Nails
+Takeout menus
+Stamps
+Ketchup packets
+--- 30
+
+[lure]
+Soy sauce packets
+Chip clip
+Tape measure
+Playing cards
+Hair ties
+
+[gem]
+Twist ties
+Bread clip
+Allen wrench
+Mystery key
+Expired coupon
+Dead batteries

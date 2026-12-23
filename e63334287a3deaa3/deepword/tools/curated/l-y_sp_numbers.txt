@@ -1,0 +1,44 @@
+list: y_sp_numbers
+# Name a sport where players have numbers on their shirts
+
+[said]
+basketball
+football
+soccer
+--- 3
+baseball
+hockey
+volleyball
+softball
+lacrosse
+rugby
+track
+--- 10
+running
+water polo
+field hockey
+cross country
+cricket
+flag football
+netball
+handball
+NASCAR
+cycling
+motocross
+triathlon
+futsal
+roller derby
+rowing
+skiing
+australian rules football
+beach volleyball
+ultimate frisbee
+bmx racing
+--- 30
+
+[gem]
+hurling
+kabaddi
+korfball
+floorball
+goalball

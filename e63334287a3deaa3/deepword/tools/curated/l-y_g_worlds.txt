@@ -1,0 +1,42 @@
+list: y_g_worlds
+# Name a kind of level or world you find in video games
+
+[said]
+ice level
+lava level
+water level
+--- 3
+desert
+boss level
+castle
+jungle
+space
+forest
+tutorial
+--- 10
+cave
+sky level
+bonus level
+haunted house
+beach
+final boss
+dungeon
+city
+underground
+grass level
+secret level
+maze
+swamp
+factory
+mountain
+island
+candy land
+race track
+space station
+
+[gem]
+sewer
+clockwork level
+pirate ship
+train level
+ancient ruins

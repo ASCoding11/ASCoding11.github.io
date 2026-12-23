@@ -1,0 +1,47 @@
+list: y_driedfood
+# Name a dried or powdered food
+
+[said]
+raisins
+beef jerky
+dried mango
+--- 3
+apples
+banana chips
+cranberries
+milk
+apricots
+strawberries
+sugar
+--- 10
+spices
+pasta
+rice
+beans
+prunes
+ramen
+flour
+protein powder
+dates
+cereal
+hot chocolate
+kool-aid
+pineapple
+garlic powder
+potato flakes
+oatmeal
+coffee
+chili powder
+figs
+freeze dried candy
+--- 30
+
+[gem]
+sun-dried tomatoes
+dried mushrooms
+biltong
+bonito flakes
+currants
+goji berries
+powdered eggs
+pemmican

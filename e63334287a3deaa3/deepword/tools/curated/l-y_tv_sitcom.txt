@@ -1,0 +1,44 @@
+list: y_tv_sitcom
+# Name a sitcom (a funny TV show with real actors)
+
+[said]
+Friends
+The Office
+The Big Bang Theory
+--- 3
+Young Sheldon
+Full House
+Modern Family
+Seinfeld
+Parks and Recreation
+Brooklyn Nine-Nine
+The Fresh Prince of Bel-Air
+--- 10
+Fuller House
+Abbott Elementary
+iCarly
+Family Matters
+Home Improvement
+George Lopez
+The Middle
+Black-ish
+Everybody Hates Chris
+Boy Meets World
+Everybody Loves Raymond
+The Goldbergs
+New Girl
+How I Met Your Mother
+Superstore
+Good Luck Charlie
+That '70s Show
+The King of Queens
+Malcolm in the Middle
+I Love Lucy
+--- 30
+
+[gem]
+Gilligan's Island
+The Brady Bunch
+Mork & Mindy
+Fawlty Towers
+Perfect Strangers

@@ -1,0 +1,47 @@
+list: y_sc_onmars
+# Name something that is on Mars, or a place on Mars
+
+[said]
+rocks
+dirt
+rover
+--- 3
+dust
+Curiosity
+Perseverance
+craters
+Olympus Mons
+ice
+sand
+--- 10
+volcano
+Opportunity
+mountains
+ice caps
+robot
+dust storm
+Ingenuity
+canyon
+Spirit
+hills
+Valles Marineris
+Matt Damon
+aliens
+Marvin the Martian
+rust
+water
+wheel tracks
+carbon dioxide
+Bruno Mars
+Jezero Crater
+--- 30
+
+[gem]
+Gale Crater
+face on Mars
+blueberries (tiny round rocks)
+blue sunset
+Sojourner
+dust devil
+parachute
+potatoes

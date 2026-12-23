@@ -1,0 +1,45 @@
+list: y_sp_poolword
+# Name a word used in pool, billiards or snooker
+
+[said]
+cue
+ball
+pocket
+--- 3
+cue ball
+break
+8 ball
+scratch
+table
+rack
+stripes
+--- 10
+solids
+chalk
+triangle
+hole
+side pocket
+black ball
+shot
+bank shot
+felt
+foul
+bridge
+call your shot
+nine ball
+pot
+bumper
+hit
+sink
+ball in hand
+angle
+combination
+--- 30
+
+[gem]
+masse
+english
+snookered
+kiss
+frame
+jump shot

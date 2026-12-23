@@ -1,0 +1,47 @@
+list: y_rollfood
+# Name a food that is rolled up
+
+[said]
+burrito
+sushi
+egg roll
+--- 3
+fruit roll-up
+cinnamon roll
+wrap
+pizza roll
+crepe
+taquito
+spring roll
+--- 10
+swiss roll
+tootsie roll
+pigs in a blanket
+croissant
+enchilada
+taco
+fruit by the foot
+pancake
+california roll
+flauta
+tortilla
+chimichanga
+ham and cheese roll up
+cannoli
+rolled ice cream
+bubble tape
+gyro
+dosa
+ho hos
+honey bun
+--- 30
+
+[gem]
+gimbap
+yule log
+rugelach
+stromboli
+braciole
+lumpia
+dolmas
+strudel

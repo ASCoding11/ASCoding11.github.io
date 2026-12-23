@@ -1,0 +1,47 @@
+list: y_famoushorses
+# Name a famous horse, real or made up
+
+[said]
+Secretariat
+Seabiscuit
+Black Beauty
+--- 3
+Spirit
+Pegasus
+Bullseye
+Mister Ed
+Rainbow Dash
+Trojan Horse
+Twilight Sparkle
+--- 10
+Maximus
+My Little Pony
+Pinkie Pie
+War Horse
+Rarity
+Trigger
+Applejack
+Silver
+Fluttershy
+BoJack Horseman
+Shadowfax
+Man o' War
+American Pharoah
+Ponyta
+Rapidash
+Epona
+Roach
+Khan
+Clydesdale
+Angus
+--- 30
+
+[gem]
+Bucephalus
+Sleipnir
+Misty
+Flicka
+Rocinante
+Marengo
+Artax
+Traveller

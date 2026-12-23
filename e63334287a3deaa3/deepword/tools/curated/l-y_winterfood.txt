@@ -1,0 +1,47 @@
+list: y_winterfood
+# Name a food or drink for a snowy winter day
+
+[said]
+hot chocolate
+soup
+chili
+--- 3
+coffee
+tea
+cookies
+grilled cheese
+ramen
+tomato soup
+mac and cheese
+--- 10
+stew
+snow ice cream
+oatmeal
+pancakes
+marshmallows
+mashed potatoes
+pasta
+pizza
+casserole
+apple cider
+popcorn
+pot roast
+lasagna
+waffles
+cinnamon rolls
+bread
+potato soup
+steak
+brownies
+s'mores
+--- 30
+
+[gem]
+french onion soup
+clam chowder
+shepherd's pie
+maple taffy
+fondue
+chicken and dumplings
+hot pot
+beef bourguignon

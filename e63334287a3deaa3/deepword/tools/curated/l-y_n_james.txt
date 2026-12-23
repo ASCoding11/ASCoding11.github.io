@@ -1,0 +1,42 @@
+list: y_n_james
+# Name a famous person called James, Jim, Jimmy or Jamie
+
+[said]
+Jimmy Fallon
+Jimmy Kimmel
+Jim Carrey
+--- 3
+Jimi Hendrix
+James Harden
+Jamie Foxx
+James Madison
+Jimmy Butler
+James Brown
+Jimmy Carter
+--- 10
+James Cameron
+James Corden
+Jimmy Garoppolo
+James Earl Jones
+Jamie Lee Curtis
+Jimmy Page
+Jim Parsons
+James Dean
+James Monroe
+Jim Thorpe
+James Gunn
+James Patterson
+James Taylor
+Jimmy Stewart
+James Naismith
+James McAvoy
+Jimmy Buffett
+James Marsden
+
+[gem]
+James Watt
+Jim Henson
+James Baldwin
+James Joyce
+James Cook
+Jim Lovell

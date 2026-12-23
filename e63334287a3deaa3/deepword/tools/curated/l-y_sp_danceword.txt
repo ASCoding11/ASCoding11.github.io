@@ -1,0 +1,45 @@
+list: y_sp_danceword
+# Name a ballet or dance word
+
+[said]
+tutu
+plie
+pointe
+--- 3
+pirouette
+spin
+tap
+leotard
+stage
+jump
+split
+--- 10
+arabesque
+costume
+music
+recital
+rhythm
+ballet shoes
+choreography
+barre
+step
+jazz
+hip hop
+twirl
+leap
+pointe shoes
+stretch
+mirror
+beat
+ballerina
+first position
+tights
+--- 30
+
+[gem]
+grand jete
+fouette
+pas de deux
+tendu
+chasse
+entrechat

@@ -1,0 +1,40 @@
+list: y_g_losangeles
+# Name a place that starts with "Los", "Las", "El" or "La"
+
+[said]
+Los Angeles
+Las Vegas
+El Paso
+--- 3
+El Salvador
+La Paz
+Las Cruces
+Los Alamos
+La Jolla
+Los Gatos
+El Dorado
+--- 10
+El Segundo
+La Crosse
+Las Palmas
+La Quinta
+La Mesa
+El Cajon
+La Habra
+La Brea Tar Pits
+El Monte
+Los Altos
+La Sagrada Familia
+El Capitan
+La Rochelle
+La Guardia
+Los Cabos
+Las Colinas
+
+[gem]
+Los Lunas
+El Centro
+La Grange
+El Chalten
+La Spezia
+Las Terrenas

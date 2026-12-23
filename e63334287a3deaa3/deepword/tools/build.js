@@ -963,6 +963,12 @@ function main() {
   let totalBefore = 0, totalAfter = 0, grew = 0, same = 0, tails = 0;
   for (const key of used.keys()) {
     if (key === '@words') continue;
+    // the year's lists (y_*, prompts-2.js) were not built here: their bank files are the source, so they go over as they are
+    if (/^y_/.test(key) && !FEEDS[key] && before[key]) {
+      const f = before[key][0], n = before[key][2] || 1;
+      for (let k = 1; k <= n; k++) { const name = f + (k > 1 ? '.' + k : '') + '.js'; files.set(name, fs.readFileSync(path.join(BANKDIR, name), 'utf8')); }
+      index[key] = before[key]; same++; totalBefore += before[key][1]; totalAfter += before[key][1]; tails += n - 1; continue;
+    }
     const out = build(key), L = layout(out, CURATED), f = fileOf(key);
     files.set(f + '.js', header + 'DW_EXT.add(' + q(key) + ',' + q(L.answers) + ',' + q(L.fame) + ');\n');
     L.chunks.forEach((c, i) => files.set(f + '.' + (i + 2) + '.js', header + 'DW_EXT.more&&DW_EXT.more(' + q(key) + ',' + (i + 2) + ',' + q(c) + ');\n'));

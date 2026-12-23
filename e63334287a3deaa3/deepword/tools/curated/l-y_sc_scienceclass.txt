@@ -1,0 +1,47 @@
+list: y_sc_scienceclass
+# Name something you'd learn about in science class
+
+[said]
+cells
+animals
+planets
+--- 3
+plants
+atoms
+chemicals
+gravity
+volcanoes
+space
+solar system
+--- 10
+human body
+periodic table
+elements
+energy
+rocks
+experiments
+weather
+electricity
+DNA
+biology
+matter
+water cycle
+magnets
+dinosaurs
+forces
+photosynthesis
+evolution
+food chain
+stars
+lab safety
+--- 30
+
+[gem]
+mitochondria
+plate tectonics
+metamorphosis
+Punnett square
+scientific method
+dissecting a frog
+Isaac Newton
+owl pellets

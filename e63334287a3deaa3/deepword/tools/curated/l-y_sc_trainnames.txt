@@ -1,0 +1,47 @@
+list: y_sc_trainnames
+# Name a train from real life, a story, a song or a movie
+
+[said]
+Thomas the Tank Engine
+Polar Express
+Hogwarts Express
+--- 3
+subway
+bullet train
+steam train
+Amtrak
+Lego train
+toy train
+freight train
+--- 10
+Orient Express
+monorail
+coal train
+passenger train
+Percy
+the Little Engine That Could
+metro
+electric train
+Disneyland Railroad
+light rail
+Dinosaur Train
+high-speed train
+cargo train
+Chattanooga Choo Choo
+Acela
+Shinkansen
+Minecart
+Gordon
+James
+Toby
+--- 30
+
+[gem]
+Snowpiercer
+Eurostar
+Flying Scotsman
+Trans-Siberian Express
+Zephyr
+Big Boy
+TGV
+Tom Thumb

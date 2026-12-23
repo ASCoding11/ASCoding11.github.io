@@ -125,7 +125,7 @@
       'Surf surf(vec2 uv){ Surf s; vec2 ed, sz; vec3 b = blocks(uv, 10.0, 9.0, 0.1, 0.0, ed, sz);',
       '  float gap = smoothstep(0.0015, 0.004, ed.x * SIZE), k = h21(vec2(b.z * 43.0, 6.0)), gr = fbm(uv * 70.0, vec2(70.0));',
       '  s.h = gap * (0.011 * (1.0 - b.y) + 0.004 * sin(3.1416 * b.x) + (b.z - 0.5) * 0.004 + gr * 0.0012);',
-      '  vec3 c = lin(vec3(0.57, 0.31, 0.22)); c = mix(c, lin(vec3(0.62, 0.37, 0.25)), step(0.35, k)); c = mix(c, lin(vec3(0.52, 0.27, 0.19)), step(0.6, k)); c = mix(c, lin(vec3(0.40, 0.23, 0.19)), step(0.82, k)); c = mix(c, lin(vec3(0.60, 0.42, 0.30)), step(0.94, k));',
+      '  vec3 c = lin(vec3(0.475, 0.285, 0.225)); c = mix(c, lin(vec3(0.52, 0.325, 0.25)), step(0.35, k)); c = mix(c, lin(vec3(0.435, 0.255, 0.205)), step(0.6, k)); c = mix(c, lin(vec3(0.36, 0.23, 0.20)), step(0.82, k)); c = mix(c, lin(vec3(0.52, 0.385, 0.30)), step(0.94, k));',
       '  c *= (0.84 + 0.3 * h21(vec2(b.z * 29.0, 8.0))) * (0.9 + 0.2 * gr) * mix(0.55, 1.0, smoothstep(0.0, 0.22, b.y)) * mix(0.7, 1.0, gap);',
       '  float moss = smoothstep(0.6, 0.76, fbm(uv * 18.0, vec2(18.0))) * smoothstep(0.5, 0.75, fbm(uv * 2.0 + 9.0, vec2(2.0))) * (1.0 - smoothstep(0.1, 0.5, b.y));',
       '  c = mix(c, lin(vec3(0.22, 0.26, 0.13)), moss * 0.7);',
@@ -155,8 +155,8 @@
       '  s.h = n * 0.0008 + r * 0.0006; s.col = mix(vec3(0.012, 0.012, 0.014) * (0.7 + 0.6 * n), lin(vec3(0.33, 0.17, 0.09)), r * 0.5); s.rough = 0.42 + 0.3 * n + r * 0.3; s.metal = 0.0; s.ao = 1.0; return s; }'
     ],
     bronze: [
-      'Surf surf(vec2 uv){ Surf s; float n = fbm(uv * 9.0, vec2(9.0)), f = fbm(uv * 60.0, vec2(60.0)), p = smoothstep(0.48, 0.72, fbm(uv * 5.0 + 9.0, vec2(5.0)));',
-      '  s.h = f * 0.0012 + n * 0.001; vec3 c = mix(lin(vec3(0.34, 0.235, 0.13)), lin(vec3(0.20, 0.145, 0.09)), n); c = mix(c, lin(vec3(0.30, 0.44, 0.38)), p * 0.6);',
+      'Surf surf(vec2 uv){ Surf s; float n = fbm(uv * 9.0, vec2(9.0)), f = fbm(uv * 60.0, vec2(60.0)), p = smoothstep(0.46, 0.82, 0.55 * fbm(uv * vec2(14.0, 4.0) + 9.0, vec2(14.0, 4.0)) + 0.45 * fbm(uv * 26.0, vec2(26.0)));',
+      '  s.h = f * 0.0012 + n * 0.001; vec3 c = mix(lin(vec3(0.34, 0.235, 0.13)), lin(vec3(0.20, 0.145, 0.09)), n); c = mix(c, lin(vec3(0.30, 0.42, 0.37)), p * 0.55);',
       '  s.col = c; s.rough = mix(0.36, 0.7, p) + 0.12 * f; s.metal = mix(0.95, 0.35, p); s.ao = 1.0; return s; }'
     ],
     gold: [
@@ -337,6 +337,13 @@
   const FA = {
     gothic:      { wall: 'schist', roof: 'slate', bay: 3.3, gf: 4.0, fh: 3.35, trim: [1, 0.98, 0.93], win: [['mull3', 1.75, 1.75, 1.25, 0, 0.26, 0.15, 0.0], ['mull3', 1.75, 1.65, 0.95, 0, 0.26, 0.15, 0.0], ['mull2', 1.2, 1.55, 0.95, 0, 0.26, 0.15, 0.0]], band: 1 },
     limegothic:  { wall: 'lime', roof: 'slate', bay: 3.9, gf: 4.6, fh: 4.3, trim: [1.02, 1.0, 0.96], win: [['mull3', 2.2, 2.3, 1.3, 1, 0.32, 0.18, 0.0], ['mull3', 2.2, 2.7, 0.9, 1, 0.32, 0.18, 0.0], ['mull2', 1.5, 2.0, 0.9, 1, 0.3, 0.16, 0.0]], band: 1 },
+    chicago:     { wall: 'lime', roof: 'tile', bay: 3.7, gf: 4.6, fh: 4.2, tint: [0.94, 0.94, 0.95], trim: [1.0, 0.99, 0.96], win: [['mull3', 2.1, 2.3, 1.3, 1, 0.32, 0.18, 0.0], ['mull3', 2.1, 2.6, 0.9, 1, 0.32, 0.18, 0.0], ['mull2', 1.5, 2.0, 0.9, 1, 0.3, 0.16, 0.0]], band: 1 },
+    greystone:   { wall: 'lime', roof: 'gravel', bay: 3.0, gf: 4.0, fh: 3.6, tint: [0.86, 0.86, 0.87], trim: [0.92, 0.92, 0.92], win: [['sash11', 1.15, 2.1, 1.0, 3, 0.26, 0.2, 0.06], ['sash11', 1.15, 2.0, 0.8, 0, 0.26, 0.2, 0.06], ['sash11', 1.1, 1.7, 0.8, 0, 0.26, 0.2, 0.06]], band: 1 },
+    walkup:      { wall: 'brick', roof: 'gravel', bay: 3.0, gf: 3.9, fh: 3.3, tint: [0.92, 0.88, 0.84], trim: [1.0, 0.97, 0.9], win: [['sash11', 1.25, 1.9, 0.9, 0, 0.2, 0.2, 0.05], ['sash11', 1.25, 1.8, 0.8, 0, 0.2, 0.2, 0.05], ['sash11', 1.2, 1.7, 0.8, 0, 0.2, 0.2, 0.05]], band: 1 },
+    regenstein:  { wall: 'lime', roof: 'gravel', bay: 2.1, gf: 4.2, fh: 3.9, tint: [0.8, 0.79, 0.78], trim: [1, 1, 1], win: [['alum', 0.62, 3.2, 0.5, 0, 0.75, 0.0, 0.0], ['alum', 0.62, 3.0, 0.45, 0, 0.75, 0.0, 0.0], ['alum', 0.62, 3.0, 0.45, 0, 0.75, 0.0, 0.0]] },
+    shaft:       { wall: 'brick', roof: 'gravel', bay: 4.4, gf: 5.0, fh: 4.4, tint: [0.8, 0.72, 0.66], trim: [1, 1, 1], win: [['curtain', 3.0, 3.8, 0.3, 0, 0.6, 0.0, 0.0], ['alum', 0.8, 3.0, 0.7, 0, 0.7, 0.0, 0.0], ['alum', 0.8, 3.0, 0.7, 0, 0.7, 0.0, 0.0]] },
+    fins:        { wall: 'concrete', roof: 'gravel', bay: 2.2, gf: 5.0, fh: 3.5, tint: [1.08, 1.07, 1.04], trim: [1, 1, 1], win: [['curtain', 1.75, 4.5, 0.2, 0, 0.5, 0.0, 0.0], ['alum', 1.35, 3.0, 0.25, 0, 0.55, 0.0, 0.0], ['alum', 1.35, 3.0, 0.25, 0, 0.55, 0.0, 0.0]] },
+    palevsky:    { wall: 'brick', roof: 'gravel', bay: 3.3, gf: 4.0, fh: 3.3, tint: [1.0, 0.82, 0.62], trim: [1, 1, 1], win: [['alum', 2.0, 2.4, 0.8, 0, 0.18, 0.0, 0.0], ['alum', 1.7, 1.9, 0.85, 0, 0.18, 0.0, 0.0], ['alum', 1.7, 1.9, 0.85, 0, 0.18, 0.0, 0.0]] },
     brickgothic: { wall: 'brick', roof: 'slate', bay: 3.6, gf: 4.4, fh: 4.0, trim: [1, 0.98, 0.93], win: [['mull3', 2.0, 2.0, 1.2, 0, 0.24, 0.24, 0.0], ['mull3', 2.0, 2.2, 0.9, 0, 0.24, 0.24, 0.0], ['mull2', 1.4, 1.8, 0.9, 1, 0.24, 0.2, 0.0]], band: 1 },
     firestone:   { wall: 'schist', roof: 'gravel', bay: 3.8, gf: 5.0, fh: 4.2, trim: [1, 0.98, 0.93], win: [['mull3', 2.2, 2.8, 1.2, 1, 0.3, 0.18, 0.0], ['mull3', 2.2, 2.3, 0.9, 0, 0.3, 0.18, 0.0], ['mull2', 1.4, 1.8, 0.9, 0, 0.3, 0.16, 0.0]], band: 1, crown: 1 },
     sandstone:   { wall: 'sand', roof: 'slate', bay: 3.2, gf: 4.0, fh: 3.5, trim: [0.86, 0.72, 0.54], win: [['sash66', 1.1, 2.1, 1.0, 0, 0.22, 0.16, 0.07], ['sash66', 1.1, 2.1, 0.85, 0, 0.22, 0.16, 0.07], ['sash66', 1.1, 1.8, 0.8, 0, 0.22, 0.16, 0.07]], band: 1 },
@@ -586,7 +593,7 @@
       '  float bw = L / bays, k = clamp(floor(s / bw), 0.0, bays - 1.0), x = s - (k + 0.5) * bw;',
       '  float nf = 1.0 + floor((H - A.y - 0.25) / A.z + 0.12); if (fl > nf - 0.5) return; float tier = fl < 0.5 ? 0.0 : (fl > nf - 1.5 && nf > 2.5 ? 2.0 : 1.0); int wi = int(tier + 0.5); vec4 W0 = texelFetch(uTab, ivec2(5 + wi, st), 0), W1 = texelFetch(uTab, ivec2(8 + wi, st), 0);',
       '  if (fy + W0.z + W0.y > H - 0.28) W0.y = H - 0.4 - fy - W0.z; if (W0.y < 0.7 || W0.x > bw - 0.02) return;',
-      '  vec2 p = vec2(x, v - fy - W0.z), wh = W0.xy; float id = h21v(vec2(k * 7.0 + fl * 131.0 + vS.y * 977.0, fl + vS.y * 311.0));',
+      '  vec2 p = vec2(x, v - fy - W0.z), wh = W0.xy; float sd = floor(vS.y * 1024.0 + 0.5), id = h21v(vec2(k * 7.0 + fl * 131.0 + sd * 0.75, fl + mod(sd, 61.0) * 3.0));',
       '  if (abs(p.x) > wh.x * 0.5 + 0.6 || p.y < -0.4 || p.y > wh.y + 0.5) return;',
       '  float d = sdOpen(p, wh, W0.w), aa = max(px * 0.7, 0.002);',
       // dressed stone round the opening, and a sill
@@ -684,7 +691,9 @@
       // the sun: three's one directional light, through our own shadows
       f = rep(f, '#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace(/getDirectionalLightInfo\(\s*directionalLight,\s*directLight\s*\);/, m => m + `\n { float nl = dot(gWN, uSunDir); float sv = gSun > 0.0 ${o.crown ? '' : '&& nl > -0.15'} ? asSun(vWPos, ${o.crown ? 'uSunDir * 8.0' : 'gWN'}) : 0.0; gShade = sv; directLight.color *= sv * gSun; }`).replace('#if ( NUM_DIR_LIGHTS > 0 )', 'float gShade = 1.0;\n#if ( NUM_DIR_LIGHTS > 0 )'));
       f = rep(f, '#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + (o.spec !== undefined ? 'reflectedLight.directSpecular *= ' + o.spec.toFixed(3) + ';' : ''));
-      f = rep(f, '#include <aomap_fragment>', 'float gSky = asSky(vWPos, gWN); float amb = gAO * mix(0.3, 1.0, gSky) * uSkyLight; reflectedLight.indirectDiffuse *= amb; reflectedLight.indirectSpecular *= mix(gAO, 1.0, 0.3) * mix(0.28, 1.0, gSky) * uSkyLight' + (o.crown ? ' * 0.25' : '') + ';');
+      f = rep(f, '#include <aomap_fragment>', 'float gSky = asSky(vWPos, gWN); float amb = gAO * mix(0.3, 1.0, gSky) * uSkyLight; reflectedLight.indirectDiffuse *= amb; reflectedLight.indirectSpecular *= mix(gAO, 1.0, 0.3) * mix(0.28, 1.0, gSky) * uSkyLight' + (o.crown ? ' * 0.25' : '') + ';' +
+        // still water mirrors the trees and walls round it, not the open sky, wherever the reflection leaves at a low angle: less of them out in the open
+        (o.wet ? ' { vec3 rr = reflect(normalize(vWPos - cameraPosition), inverseTransformDirection(normal, viewMatrix)); float op = smoothstep(0.45, 0.85, gSky), ln = (0.02 + 0.62 * texture2D(uNoise, normalize(rr.xz + 1e-4) * 0.27 + 0.5).x) * mix(1.0, 0.3, op); reflectedLight.indirectSpecular *= mix(mix(vec3(0.045, 0.05, 0.036), vec3(0.2, 0.21, 0.2), op), vec3(0.72), smoothstep(ln - 0.05, ln + 0.07, rr.y)); }' : ''));
       let trans = 'totalEmissiveRadiance += 0.0;';
       if (o.crown) trans = '{ vec3 vd = normalize(vWPos - cameraPosition); float bk = 0.22 + 0.78 * pow(max(dot(vd, uSunDir), 0.0), 3.0); outgoingLight += diffuseColor.rgb * uSunCol * gShade * bk * ' + o.crown.toFixed(2) + '; }';
       if (o.mode === 'facade') trans = 'outgoingLight += vec3(1.6, 0.98, 0.48) * uLit.g * gEmis;';
@@ -694,7 +703,7 @@
       if (miss.length) console.warn('explore: material patch missed', miss);
       sh.vertexShader = v; sh.fragmentShader = f;
     };
-    mat.customProgramCacheKey = () => 'ex' + JSON.stringify([o.mode, o.fade ? 1 : 0, o.sway, o.ivy, o.crown, o.cut, o.edge, o.spec, o.bump, o.key, o.worldN, o.vert ? o.vert[1].length : 0]);
+    mat.customProgramCacheKey = () => 'ex' + JSON.stringify([o.mode, o.fade ? 1 : 0, o.sway, o.ivy, o.crown, o.cut, o.edge, o.spec, o.bump, o.key, o.wet, o.worldN, o.vert ? o.vert[1].length : 0]);
     return mat;
   }
   S.patch = patch;

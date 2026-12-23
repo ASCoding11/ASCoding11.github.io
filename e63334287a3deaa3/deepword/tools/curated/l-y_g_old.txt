@@ -1,0 +1,42 @@
+list: y_g_old
+# Name an arcade game or a video game that came out before 1990
+
+[said]
+Pac-Man
+Pong
+Donkey Kong
+--- 3
+Space Invaders
+Super Mario Bros.
+Tetris
+Galaga
+Asteroids
+The Legend of Zelda
+Frogger
+--- 10
+Centipede
+Ms. Pac-Man
+Duck Hunt
+Mario Bros.
+Street Fighter
+Dig Dug
+Q*bert
+Mega Man
+Metroid
+Super Mario Bros. 2
+Pole Position
+Joust
+Defender
+Tron
+Final Fantasy
+Punch-Out!!
+Oregon Trail
+Missile Command
+
+[gem]
+Breakout
+Paperboy
+BurgerTime
+Excitebike
+Dragon's Lair
+Rampage

@@ -1,0 +1,47 @@
+list: y_w_dirty
+# Name a word that means DIRTY
+
+[said]
+Filthy
+Messy
+Gross
+--- 3
+Muddy
+Unclean
+Nasty
+Grimy
+Disgusting
+Stinky
+Dusty
+--- 10
+Grubby
+Stained
+Smelly
+Yucky
+Soiled
+Mucky
+Foul
+Unwashed
+Grungy
+Icky
+Contaminated
+Rotten
+Greasy
+Polluted
+Trashy
+Germy
+Moldy
+Unhygienic
+Crusty
+Dirt
+--- 30
+
+[gem]
+Begrimed
+Besmirched
+Squalid
+Dingy
+Sullied
+Slovenly
+Insanitary
+Mud-caked

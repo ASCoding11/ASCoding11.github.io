@@ -1,0 +1,36 @@
+list: y_w_rhboat
+# Name a word that rhymes with BOAT
+
+[said]
+Coat
+Goat
+Note
+--- 3
+Float
+Vote
+Throat
+Moat
+Wrote
+Quote
+Gloat
+--- 10
+Oat
+Tote
+Bloat
+Remote
+Promote
+Raincoat
+Devote
+Rowboat
+Sailboat
+Sore throat
+Footnote
+
+[gem]
+Antidote
+Anecdote
+Stoat
+Banknote
+Billy goat
+Mountain goat
+Petticoat

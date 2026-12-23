@@ -568,7 +568,7 @@
   "cat": "Puzzle",
   "players": "1 daily, or up to 12 in Blowfish Brawl",
   "tag": "A daily word game where the rarest right answer wins.",
-  "about": "Deepword is a daily \"rarest answer\" word game. Each prompt asks for something in a category, like a fruit or a capital city, and the best score goes to a correct answer few people would think of. There are nearly a thousand prompts with hand-written answer lists. Blowfish Brawl is the multiplayer mode for up to 12.",
+  "about": "Deepword is a daily \"rarest answer\" word game. Each prompt asks for something in a category, like a fruit or a capital city, and the best score goes to a correct answer few people would think of. There are over 3,000 prompts, many with a thousand or more right answers, and a new set of eight every day. Blowfish Brawl is the multiplayer mode for up to 12.",
   "how": [
    "Read the prompt and type an answer that fits.",
    "Common answers score little; rare correct answers score most.",

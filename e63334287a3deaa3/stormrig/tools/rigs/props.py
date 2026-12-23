@@ -1,0 +1,106 @@
+"""Things held in a hand, one plate each: the Wreckers' carbine, spanner, steam lance and flare pistol, Kit's hammer, cutting
+torch and the bolts Kit throws. Barrel or head along +Z, up +Y, the origin where the right hand closes.
+js/props.js cuts the file into separate meshes.   python props.py <out dir>"""
+import sys
+import hs
+from hs import *
+S_ = lambda a, b: (a, b)[hs.DETAIL]
+O = lambda p, y, z=(0, 0, 1): frame(p, y, z)
+Z = lambda x, y, z: frame((x, y, z), (0, 0, 1), (0, 1, 0))           # a lathe running along the barrel
+SIDE = lambda x, y, z: np.column_stack([V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0), V(x, y, z)])   # an outline drawn on the gun's side: (z, y)
+
+
+def side(poly, w, zone, x=0., r=.004, b=.0025, **k):
+    """An outline (z, y) as a slab w wide, middle at x."""
+    F = np.column_stack([V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0), V(x, 0, 0)]); G = np.column_stack([V(0, 0, -1), V(0, 1, 0), V(1, 0, 0), V(x, 0, 0)])
+    return join([prism(poly, w / 2, F, zone, r, b, back=False, **k), prism([(-a, c) for a, c in poly], w / 2, G, zone, r, b, back=False, **k)])
+
+
+def carbine():
+    m = []                                    # a sealing rifle cut short: brass receiver, side lever, wrapped fore-end, storm lamp clip
+    m.append(side([(-.245, -.075), (-.255, .012), (-.235, .036), (-.13, .040), (-.045, .046), (.008, .046), (.008, -.012), (-.028, -.030), (-.046, -.085), (-.078, -.082), (-.070, -.030), (-.12, -.030)], .036, SHELL, r=.010, b=.007))
+    m.append(side([(-.030, .020), (-.020, .072), (.150, .076), (.176, .060), (.176, .022), (.120, .010), (.02, .010)], .044, BRASS, r=.006, b=.004))
+    m.append(side([(.02, .024), (.03, .062), (.142, .064), (.152, .030)], .0465, STEEL, r=.004, b=.0015))
+    m += [cyl(.0105, .44, Z(0, .060, .16), IRON, .002, seg=S_(14, 7)), cyl(.0085, .33, Z(0, .034, .17), IRON, .002, seg=S_(12, 6)), lathe([(.0105, 0), (.016, .004), (.016, .05), (.0125, .058)], Z(0, .060, .565), BRASS, S_(14, 7))]
+    m.append(side([(.185, .018), (.19, .070), (.40, .068), (.415, .040), (.40, .020)], .040, STRAP, r=.008, b=.006))
+    for z in (.215, .30, .385): m.append(tube([(.0215, .022, z), (.0215, .066, z), (0, .074, z), (-.0215, .066, z), (-.0215, .022, z), (0, .014, z)], .0032, DARK, seg=S_(5, 3), n=2, closed=True))
+    m.append(tube([(0, .010, .040), (0, -.026, .034), (0, -.036, .004), (0, -.034, -.026), (0, -.022, -.030)], .0034, STEEL, seg=S_(7, 4), n=5))
+    m.append(tube([(0, .012, .012), (0, -.010, .010), (0, -.018, .016)], .0026, STEEL, seg=S_(6, 3), n=3))
+    m += [tube([(-.024, .050, .11), (-.045, .046, .105), (-.060, .030, .085)], .0045, STEEL, seg=S_(8, 4), n=5), cyl(.009, .016, frame((-.062, .024, .080), (-.4, -.8, -.4)), BRASS, .002, seg=S_(12, 6))]
+    m += [box(.006, .022, .012, frame((0, .088, .575), (0, 1, 0)), STEEL), box(.030, .012, .012, frame((0, .084, .04), (0, 1, 0)), STEEL), box(.034, .084, .014, frame((0, -.031, -.254)), DARK)]
+    m.append(tube([(.016, -.02, -.20), (.034, -.10, -.06), (.034, -.11, .12), (.018, .012, .36)], .006, UNDER, seg=S_(6, 3), n=8, flat=2.2))
+    return m, dict(muzzle=[0, .060, .63], gripL=[0, .044, .30], butt=.25)
+
+
+def lance():
+    m = []                                    # a boiler hose on a pole: two grips, valve wheel, gauge, a mouth with a pilot flame
+    m += [cyl(.0165, .86, Z(0, .045, -.20), COPPER, .003, seg=S_(16, 8)), cyl(.009, .78, Z(.030, .062, -.10), BRASS, .002, seg=S_(10, 6))]
+    m += [lathe([(.017, 0), (.030, .02), (.036, .11), (.030, .125), (.022, .125), (.020, .10), (0, .10)], Z(0, .045, .655), [IRON, IRON, IRON, IRON, DARK, DARK], S_(20, 9)), cyl(.021, .05, Z(0, .045, .60), BRASS, .003, seg=S_(16, 8))]
+    for a in range(6): t = a * math.pi / 3; m.append(box(.006, .012, .080, frame((math.sin(t) * .035, .045 + math.cos(t) * .035, .715), (math.sin(t), math.cos(t), 0)), IRON))
+    m.append(side([(-.026, -.085), (-.018, .030), (.020, .032), (.014, -.088)], .032, SHELL, r=.010, b=.006))
+    m.append(tube([(0, .030, .055), (0, -.020, .052), (0, -.034, .010)], .0035, STEEL, seg=S_(6, 4), n=5))
+    m.append(side([(.30, -.045), (.305, .030), (.345, .030), (.335, -.050)], .034, SHELL, r=.010, b=.006))
+    m += [lathe([(.030, 0), (.034, .003), (.034, .012), (.030, .015), (.026, .012), (.026, .003), (.030, 0)], frame((-.050, .050, .16), (-1, 0, 0), (0, 1, 0)), TRIM, S_(22, 10), .001), cyl(.006, .040, frame((-.012, .050, .16), (-1, 0, 0), (0, 1, 0)), STEEL, seg=8), box(.056, .006, .006, frame((-.058, .050, .16), (-1, 0, 0), (0, 1, 0)) if False else frame((-.058, .050, .16)), STEEL)]
+    m += [cyl(.026, .014, frame((0, .090, .20), (0, .5, -.86), (0, 1, 0)), BRASS, .002, seg=S_(20, 9)), cyl(.022, .0148, frame((0, .090, .20), (0, .5, -.86), (0, 1, 0)), WHITE, .0005, seg=S_(18, 8)), cyl(.007, .040, frame((0, .055, .21), (0, 1, 0)), BRASS, seg=8)]
+    m.append(tube([(0, .045, -.20), (0, .03, -.28), (.03, -.06, -.36), (.09, -.10, -.34)], .017, RUBBER, seg=S_(10, 5), n=8))
+    m += [box(.044, .030, .05, frame((0, .045, .02)), BRASS, r=.006, b=.004), box(.044, .030, .05, frame((0, .045, .322)), BRASS, r=.006, b=.004)]
+    return m, dict(muzzle=[0, .045, .79], gripL=[0, .010, .318], butt=.26)
+
+
+def flare():
+    m = []                                    # a harbour flare pistol: fat brass barrel, hinged, ringed butt
+    m += [lathe([(.017, 0), (.017, .02), (.0195, .024), (.0195, .15), (.023, .155), (.023, .175), (.0165, .175), (.0155, .10), (0, .10)], Z(0, .050, .02), [BRASS] * 6 + [DARK] * 2, S_(18, 8))]
+    m.append(side([(-.030, .015), (-.034, .058), (-.012, .074), (.050, .070), (.055, .022), (.03, .012)], .030, STEEL, r=.006, b=.003))
+    m.append(side([(-.052, -.085), (-.036, .024), (.012, .022), (-.012, -.090)], .030, SHELL, r=.010, b=.006))
+    m += [tube([(0, .018, .045), (0, -.014, .042), (0, -.022, .010), (0, -.014, -.008)], .003, BRASS, seg=S_(6, 4), n=5), tube([(0, .013, .012), (0, -.008, .014)], .0028, STEEL, seg=5, n=2), tube([(0, .066, -.026), (0, .084, -.040), (0, .088, -.050)], .0045, STEEL, seg=6, n=3)]
+    m.append(tube([(math.cos(a) * .013, -.103 + math.sin(a) * .013, -.034) for a in np.radians(np.arange(0, 360, 45))], .0022, BRASS, seg=4, n=1, closed=True))
+    return m, dict(muzzle=[0, .050, .20], oneHand=True)
+
+
+def wrench():
+    m = []                                    # a shipyard spanner as long as an arm: the handle through the fist, the jaw ahead
+    H = np.column_stack([V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0), V(0, 0, 0)])
+    m.append(side([(-.17, -.018), (-.17, .018), (.30, .014), (.36, .034), (.40, .066), (.468, .074), (.500, .052), (.440, .030), (.424, .0), (.440, -.028), (.492, -.050), (.462, -.072), (.392, -.062), (.352, -.032), (.30, -.014)], .024, IRON, r=.006, b=.005))
+    m.append(side([(-.10, -.007), (-.10, .007), (.28, .006), (.28, -.006)], .0275, DARK, r=.003, b=.001))
+    for z in np.linspace(-.13, .02, S_(9, 4)): m.append(tube([(.0145, .019, z), (-.0145, .019, z), (-.0145, -.019, z + .008), (.0145, -.019, z + .008)], .0048, UNDER, seg=S_(5, 3), n=2, closed=True))
+    m.append(cyl(.024, .030, frame((-.015, 0, -.175), (1, 0, 0), (0, 1, 0)), IRON, .004, seg=S_(18, 8)))
+    return m, dict(melee=True, tip=[0, 0, .47])
+
+
+def hammer():
+    m = [lathe([(.012, 0), (.016, .02), (.0145, .10), (.012, .22), (.0125, .30), (0, .30)], Z(0, 0, -.11), SHELL, S_(12, 6), .002)]
+    m += [box(.040, .052, .046, frame((0, 0, .20)), IRON, r=.006, b=.005), lathe([(.018, 0), (.024, .008), (.024, .045), (.020, .052), (0, .052)], frame((0, .024, .20), (0, 1, 0)), STEEL, S_(16, 8), .003), lathe([(.018, 0), (.022, .008), (.021, .036), (.006, .052), (0, .052)], frame((0, -.024, .20), (0, -1, 0)), STEEL, S_(16, 8), .003)]
+    return m, dict(melee=True, tip=[0, .075, .20])
+
+
+def torch():
+    m = [cyl(.0135, .15, Z(0, 0, -.07), BRASS, .003, seg=S_(14, 7)), tube([(0, 0, .08), (0, 0, .16), (0, -.012, .205), (0, -.036, .235)], .0062, COPPER, seg=S_(9, 5), n=6), lathe([(.0062, 0), (.0095, .006), (.0080, .030), (.0040, .032), (0, .022)], frame((0, -.036, .235), (0, -.62, .78), (0, 1, 0)), COPPER, S_(12, 6), .001)]
+    for x in (-.011, .011): m.append(tube([(x, 0, -.07), (x * 1.6, -.03, -.13), (x * 2, -.12, -.17)], .0062, (TRIM if x > 0 else UNDER), seg=S_(7, 4), n=6))
+    m += [lathe([(.004, 0), (.013, .002), (.013, .009), (.004, .011)], frame((.012, 0, -.045), (1, 0, 0), (0, 1, 0)), TRIM, S_(10, 6), .001), lathe([(.004, 0), (.013, .002), (.013, .009), (.004, .011)], frame((-.012, 0, -.030), (-1, 0, 0), (0, 1, 0)), UNDER, S_(10, 6), .001)]
+    return m, dict(tip=[0, -.056, .262], oneHand=True)
+
+
+def boltnut():
+    m = [cyl(.010, .075, Z(0, 0, -.02), STEEL, .002, seg=S_(10, 6)), prism([(math.cos(a) * .019, math.sin(a) * .019) for a in np.radians(np.arange(0, 360, 60))], .014, frame((0, 0, -.032)), IRON, r=.001, b=.002)]
+    return m, dict()
+
+
+ALL = dict(carbine=carbine, lance=lance, flare=flare, wrench=wrench, hammer=hammer, torch=torch, bolt=boltnut)
+
+
+def build():
+    R = Rig('props')
+    for n, f in ALL.items():
+        m, kw = f(); R.plate(n, 'root', **kw).add(*m)
+    return R
+
+
+lods = []
+for d in (0, 1):
+    hs.DETAIL = d; hs.SEED[0] = 3; R = build()
+    # shade each prop alone: move them apart
+    for i, p in enumerate(R.plates): p.parts = [q.shift((i * 3., 0, 0)) for q in p.parts]
+    lods.append(R)
+save(sys.argv[1], 'props', lods, reach=.12)
+import json as J
+f = f'{sys.argv[1]}/props.raw.json'; j = J.load(open(f)); j['extra'] = dict(step=3.); J.dump(j, open(f, 'w'))

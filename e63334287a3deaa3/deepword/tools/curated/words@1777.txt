@@ -1,0 +1,8 @@
+prompt: 1777 | Name a word that ends in -hood or -dom (like CHILDHOOD)
+
+[gem]
+officialdom
+dukedom
+serfdom
+sainthood
+selfhood

@@ -1,0 +1,47 @@
+list: y_sc_coolflowers
+# Name a blue, purple, pink or white flower
+
+[said]
+violet
+rose
+lavender
+--- 3
+tulip
+lily
+orchid
+hydrangea
+iris
+lilac
+daisy
+--- 10
+bluebell
+peony
+carnation
+cherry blossom
+petunia
+hibiscus
+bluebonnet
+pansy
+hyacinth
+forget-me-not
+morning glory
+magnolia
+jasmine
+crocus
+gardenia
+baby's breath
+wisteria
+lotus
+azalea
+dogwood
+--- 30
+
+[gem]
+edelweiss
+bleeding heart
+lily of the valley
+columbine
+periwinkle
+delphinium
+moonflower
+foxglove

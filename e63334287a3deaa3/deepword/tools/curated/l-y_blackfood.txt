@@ -1,0 +1,44 @@
+list: y_blackfood
+# Name a black food or drink
+
+[said]
+black beans
+olives
+oreos
+--- 3
+black licorice
+pepper
+blackberries
+coffee
+burnt toast
+coke
+dark chocolate
+--- 10
+grapes
+seaweed
+raisins
+black rice
+soy sauce
+caviar
+black sesame
+root beer
+dr pepper
+black tea
+pepsi
+squid ink pasta
+jelly beans
+chocolate
+burnt food
+prunes
+figs
+charcoal ice cream
+black garlic
+chocolate cake
+--- 30
+
+[gem]
+squid ink
+huitlacoche
+black pudding
+black truffles
+salmiakki

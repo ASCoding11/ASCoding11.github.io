@@ -1,0 +1,46 @@
+list: y_w_rhsnail
+# Name a word that rhymes with SNAIL
+
+[said]
+Tail
+Whale
+Mail
+--- 3
+Nail
+Sale
+Fail
+Jail
+Pail
+Hail
+Trail
+--- 10
+Rail
+Scale
+Kale
+Bail
+Stale
+Email
+Pigtail
+Ponytail
+Toenail
+Fingernail
+Inhale
+Exhale
+Female
+Fairy tale
+Garage sale
+Blue whale
+Yard sale
+Oxtail
+Blackmail
+Detail
+--- 30
+
+[gem]
+Nightingale
+Quail
+Assail
+Derail
+Holy Grail
+Cottontail
+Wholesale

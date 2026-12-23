@@ -1,0 +1,47 @@
+list: y_oddsleepers
+# Name an animal that sleeps standing up, upside down or in some other odd way
+
+[said]
+Bat
+Horse
+Sloth
+--- 3
+Cow
+Flamingo
+Elephant
+Giraffe
+Zebra
+Possum
+Cat
+--- 10
+Bird
+Fish
+Dolphin
+Owl
+Whale
+Shark
+Otter
+Chicken
+Duck
+Donkey
+Penguin
+Koala
+Monkey
+Sheep
+Goat
+Parrot
+Seal
+Snake
+Goldfish
+Rhino
+--- 30
+
+[gem]
+Parrotfish
+Walrus
+Frigatebird
+Swift
+Snail
+Ostrich
+Desert snail
+Bee

@@ -1,0 +1,43 @@
+list: y_b_play
+# Name a play that isn't a musical or by Shakespeare
+
+[said]
+Peter Pan
+Our Town
+Harry Potter and the Cursed Child
+--- 3
+Death of a Salesman
+The Crucible
+A Christmas Carol
+Oedipus Rex
+The Importance of Being Earnest
+Antigone
+A Raisin in the Sun
+--- 10
+Twelve Angry Men
+The Mousetrap
+The Miracle Worker
+War Horse
+Cyrano de Bergerac
+Pygmalion
+Waiting for Godot
+The Diary of Anne Frank
+Stranger Things: The First Shadow
+Clue
+The Glass Menagerie
+The Odd Couple
+Alice in Wonderland
+Peter and the Starcatcher
+The Play That Goes Wrong
+A Doll's House
+Charlotte's Web
+Fences
+The Best Christmas Pageant Ever
+
+[gem]
+Arsenic and Old Lace
+The Curious Incident of the Dog in the Night-Time
+Noises Off
+Faust
+You Can't Take It with You
+The Cherry Orchard

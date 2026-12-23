@@ -1,0 +1,47 @@
+list: y_g_subwaycity
+# Name a city that has a subway or metro system
+
+[said]
+New York City
+London
+Paris
+--- 3
+Boston
+Washington, D.C.
+Chicago
+Tokyo
+Los Angeles
+San Francisco
+Moscow
+--- 10
+Berlin
+Toronto
+Philadelphia
+Madrid
+Rome
+Seoul
+Atlanta
+Barcelona
+Beijing
+Shanghai
+Hong Kong
+Mexico City
+Montreal
+Athens
+Singapore
+Milan
+Vienna
+Amsterdam
+Prague
+Stockholm
+--- 30
+
+[gem]
+Pyongyang
+Tashkent
+Glasgow
+Rennes
+Medellin
+Nuremberg
+Samara
+Baku

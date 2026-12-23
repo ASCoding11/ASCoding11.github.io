@@ -1,0 +1,47 @@
+list: y_sp_footteam
+# Name a football team that is not an NFL team or a college team
+
+[said]
+St. Louis Battlehawks
+Birmingham Stallions
+DC Defenders
+--- 3
+Houston Roughnecks
+Arlington Renegades
+San Antonio Brahmas
+Michigan Panthers
+Memphis Showboats
+Philadelphia Soul
+Toronto Argonauts
+--- 10
+Dallas Texans
+Calgary Stampeders
+Edmonton Elks
+Orlando Guardians
+Montreal Alouettes
+New Jersey Generals
+Seattle Sea Dragons
+BC Lions
+Tampa Bay Vipers
+Winnipeg Blue Bombers
+Saskatchewan Roughriders
+Las Vegas Outlaws
+Hamilton Tiger-Cats
+Ottawa Redblacks
+Philadelphia Stars
+Rhein Fire
+Frankfurt Galaxy
+Barcelona Dragons
+Permian Panthers
+Miami Sharks
+--- 30
+
+[gem]
+Frankford Yellow Jackets
+Decatur Staleys
+Canton Bulldogs
+Orlando Rage
+Salt Lake Screaming Eagles
+Oorang Indians
+Pottsville Maroons
+New Orleans Breakers

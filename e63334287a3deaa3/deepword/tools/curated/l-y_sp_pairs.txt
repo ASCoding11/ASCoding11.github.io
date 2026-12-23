@@ -1,0 +1,44 @@
+list: y_sp_pairs
+# Name a sport that can be played by a team of just two people
+
+[said]
+tennis doubles
+beach volleyball
+badminton doubles
+--- 3
+table tennis doubles
+bobsled
+pickleball
+figure skating
+ice dance
+rowing
+synchronized diving
+--- 10
+luge
+padel
+cornhole
+squash
+spikeball
+canoeing
+kayaking
+sailing
+bocce
+ballroom dancing
+golf
+darts
+curling
+racquetball
+bridge
+beach tennis
+team roping
+foosball
+horseshoes
+can jam
+--- 30
+
+[gem]
+madison cycling
+sidecar racing
+platform tennis
+coxless pair
+footvolley

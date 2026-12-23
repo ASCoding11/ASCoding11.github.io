@@ -1,0 +1,36 @@
+list: y_g_portugal
+# Name a city or town in Portugal
+
+[said]
+Lisbon
+Porto
+Faro
+--- 3
+Sintra
+Braga
+Coimbra
+Lagos
+Albufeira
+Cascais
+Funchal
+--- 10
+Fatima
+Nazare
+Evora
+Aveiro
+Guimaraes
+Setubal
+Portimao
+Tavira
+Viseu
+Obidos
+Almada
+Estoril
+Ponta Delgada
+
+[gem]
+Tomar
+Elvas
+Sagres
+Viana do Castelo
+Monsaraz

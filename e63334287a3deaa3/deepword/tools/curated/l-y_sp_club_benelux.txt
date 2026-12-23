@@ -1,0 +1,42 @@
+list: y_sp_club_benelux
+# Name a soccer club from the Netherlands, Belgium or Portugal
+
+[said]
+Ajax
+Benfica
+Porto
+--- 3
+Sporting CP
+PSV Eindhoven
+Feyenoord
+Club Brugge
+Braga
+Anderlecht
+AZ Alkmaar
+--- 10
+Genk
+FC Twente
+Gent
+Vitória de Guimarães
+Boavista
+Utrecht
+Standard Liège
+Union Saint-Gilloise
+Antwerp
+Vitesse
+Heerenveen
+Groningen
+Go Ahead Eagles
+Sparta Rotterdam
+Marítimo
+Rio Ave
+
+[gem]
+Willem II
+Fortuna Sittard
+NEC Nijmegen
+Belenenses
+Casa Pia
+Cercle Brugge
+Famalicão
+ADO Den Haag

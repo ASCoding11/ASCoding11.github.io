@@ -1,0 +1,45 @@
+list: y_p_oldmusic
+# Name a singer or band that was already famous before 1980
+
+[said]
+Elvis Presley
+The Beatles
+Queen
+--- 3
+Michael Jackson
+Johnny Cash
+Frank Sinatra
+ABBA
+The Rolling Stones
+Elton John
+Dolly Parton
+--- 10
+Led Zeppelin
+Fleetwood Mac
+Stevie Wonder
+Bob Marley
+David Bowie
+AC/DC
+Pink Floyd
+The Jackson 5
+Aretha Franklin
+Bee Gees
+Buddy Holly
+Jimi Hendrix
+Billy Joel
+Chuck Berry
+The Beach Boys
+Cher
+Freddie Mercury
+Bob Dylan
+Ella Fitzgerald
+Louis Armstrong
+--- 30
+
+[gem]
+Little Richard
+The Monkees
+Roy Orbison
+Patsy Cline
+The Supremes
+Fats Domino

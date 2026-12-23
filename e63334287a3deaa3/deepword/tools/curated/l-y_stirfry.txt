@@ -1,0 +1,40 @@
+list: y_stirfry
+# Name something you put in a stir-fry
+
+[said]
+chicken
+broccoli
+rice
+--- 3
+soy sauce
+carrots
+beef
+peppers
+onions
+shrimp
+noodles
+--- 10
+snap peas
+mushrooms
+tofu
+egg
+garlic
+green beans
+peas
+cabbage
+pork
+zucchini
+corn
+ginger
+celery
+oil
+bean sprouts
+bok choy
+teriyaki sauce
+
+[gem]
+water chestnuts
+bamboo shoots
+oyster sauce
+cashews
+lotus root

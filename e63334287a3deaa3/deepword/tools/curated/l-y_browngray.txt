@@ -1,0 +1,47 @@
+list: y_browngray
+# Name an animal that is brown or gray
+
+[said]
+Bear
+Elephant
+Wolf
+--- 3
+Mouse
+Squirrel
+Dog
+Deer
+Horse
+Rabbit
+Rat
+--- 10
+Cow
+Rhino
+Hippo
+Monkey
+Koala
+Dolphin
+Cat
+Owl
+Bird
+Shark
+Raccoon
+Moose
+Donkey
+Kangaroo
+Seal
+Whale
+Pigeon
+Sloth
+Camel
+Otter
+--- 30
+
+[gem]
+Aardvark
+Wombat
+Capybara
+African grey parrot
+Brown pelican
+Chinchilla
+Dugong
+Kiwi

@@ -1,0 +1,47 @@
+list: y_weirdanimals
+# Name a weird-looking animal
+
+[said]
+Platypus
+Blobfish
+Sloth
+--- 3
+Axolotl
+Naked mole rat
+Giraffe
+Anteater
+Anglerfish
+Pufferfish
+Monkey
+--- 10
+Octopus
+Armadillo
+Ostrich
+Camel
+Bat
+Aye-aye
+Star-nosed mole
+Llama
+Hippo
+Jellyfish
+Hammerhead shark
+Narwhal
+Aardvark
+Stingray
+Frog
+Squid
+Lemur
+Pug
+Chameleon
+Emu
+--- 30
+
+[gem]
+Shoebill
+Pangolin
+Tapir
+Okapi
+Saiga antelope
+Thorny devil
+Matamata turtle
+Gerenuk

@@ -1,0 +1,44 @@
+list: y_sc_triangles
+# Name something with a triangle shape
+
+[said]
+pizza slice
+pyramid
+yield sign
+--- 3
+Doritos
+triangle
+roof
+hat
+tent
+mountain
+sandwich half
+--- 10
+nacho
+ice cream cone
+Christmas tree
+warning sign
+cone
+watermelon slice
+sail
+Illuminati
+sailboat
+pennant
+coat hanger
+Star of David
+pie slice
+ruler
+play button
+shark tooth
+bowling pins
+pool rack
+
+[gem]
+guitar pick
+Bermuda Triangle
+Toblerone
+samosa
+cat ears
+bridge truss
+arrowhead
+Triforce

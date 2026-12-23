@@ -1,0 +1,47 @@
+list: y_breathholders
+# Name an animal that can hold its breath for a long time
+
+[said]
+Whale
+Dolphin
+Seal
+--- 3
+Turtle
+Alligator
+Penguin
+Otter
+Hippo
+Walrus
+Sea lion
+--- 10
+Beaver
+Orca
+Duck
+Manatee
+Frog
+Human
+Sloth
+Snake
+Polar bear
+Platypus
+Elephant seal
+Narwhal
+Beluga whale
+Porpoise
+Elephant
+Salamander
+Scorpion
+Cockroach
+Lizard
+Moose
+--- 30
+
+[gem]
+Cuvier's beaked whale
+Marine iguana
+Weddell seal
+Emperor penguin
+Sea snake
+Muskrat
+Dugong
+Diving bell spider

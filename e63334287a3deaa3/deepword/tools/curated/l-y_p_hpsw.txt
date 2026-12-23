@@ -1,0 +1,45 @@
+list: y_p_hpsw
+# Name an actor who has been in a Star Wars or Harry Potter movie
+
+[said]
+Daniel Radcliffe
+Emma Watson
+Rupert Grint
+--- 3
+Harrison Ford
+Carrie Fisher
+Mark Hamill
+Daisy Ridley
+Alan Rickman
+Adam Driver
+John Boyega
+--- 10
+Ewan McGregor
+Hayden Christensen
+Natalie Portman
+Samuel L. Jackson
+Maggie Smith
+Tom Felton
+Robert Pattinson
+Helena Bonham Carter
+Oscar Isaac
+Gary Oldman
+Liam Neeson
+Ralph Fiennes
+Robbie Coltrane
+James Earl Jones
+Michael Gambon
+Bonnie Wright
+Richard Harris
+David Tennant
+Evanna Lynch
+Matthew Lewis
+--- 30
+
+[gem]
+Alec Guinness
+Peter Cushing
+Emma Thompson
+Kenneth Branagh
+Warwick Davis
+Domhnall Gleeson

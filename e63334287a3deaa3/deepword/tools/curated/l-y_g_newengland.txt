@@ -1,0 +1,39 @@
+list: y_g_newengland
+# Name a city or town in New England (Maine, Vermont, New Hampshire, Massachusetts, Rhode Island or Connecticut)
+
+[said]
+Boston
+Hartford
+Providence
+--- 3
+Portland
+New Haven
+Salem
+Cambridge
+Concord
+Burlington
+Bangor
+--- 10
+Newport
+Montpelier
+Manchester
+Stamford
+Augusta
+Greenwich
+Mystic
+Plymouth
+Bar Harbor
+Nashua
+Worcester
+Stowe
+Portsmouth
+Bridgeport
+Danbury
+Springfield
+
+[gem]
+Kennebunkport
+Woonsocket
+Skowhegan
+Meddybemps
+Woodstock

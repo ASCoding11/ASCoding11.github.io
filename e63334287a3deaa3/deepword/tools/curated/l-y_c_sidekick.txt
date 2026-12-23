@@ -1,0 +1,45 @@
+list: y_c_sidekick
+# Name a sidekick or a hero's best friend from a story, show, movie or game
+
+[said]
+Robin
+Chewbacca
+Luigi
+--- 3
+Ron Weasley
+Hermione Granger
+Patrick Star
+Dr. Watson
+Donkey
+Olaf
+Samwise Gamgee
+--- 10
+Piglet
+Tails
+Tonto
+Mushu
+Timon
+Pumbaa
+Scooby-Doo
+Bucky Barnes
+Barney Rubble
+Groot
+Rocket Raccoon
+Buzz Lightyear
+Mater
+Genie
+Tinker Bell
+Jiminy Cricket
+Gromit
+R2-D2
+Goofy
+Little John
+--- 30
+
+[gem]
+Sancho Panza
+Boo-Boo
+Short Round
+Rufus
+Toto
+Sebastian

@@ -1,0 +1,6 @@
+prompt: 1755 | Name a word with ACE hiding inside it (like spACE)
+
+[gem]
+grimace
+lacewing
+pinnace

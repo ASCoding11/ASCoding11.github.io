@@ -1,0 +1,40 @@
+list: y_withblueberry
+# Name a food or drink with blueberries, raspberries or blackberries
+
+[said]
+blueberry muffin
+blueberry pancakes
+blueberry pie
+--- 3
+smoothie
+raspberry jam
+blueberry bagel
+blueberry cheesecake
+raspberry sorbet
+blackberry cobbler
+raspberry lemonade
+--- 10
+blueberry waffles
+blueberry pop tarts
+blueberry yogurt
+fruit salad
+blue raspberry slushie
+blackberry pie
+blueberry cobbler
+acai bowl
+blackberry jam
+raspberry cheesecake
+blueberry scone
+blueberry jam
+raspberry danish
+raspberry tart
+blueberry donut
+raspberry iced tea
+blueberry red bull
+
+[gem]
+linzer torte
+peach melba
+blueberry grunt
+blueberry buckle
+cranachan

@@ -1,0 +1,41 @@
+list: y_sc_joints
+# Name a joint or a place where your body bends
+
+[said]
+knee
+elbow
+wrist
+--- 3
+ankle
+hip
+shoulder
+neck
+fingers
+toes
+waist
+--- 10
+knuckles
+back
+jaw
+thumb
+arm
+leg
+foot
+stomach
+armpit
+hand
+eyelid
+torso
+ball and socket joint
+hinge joint
+ear
+
+[gem]
+sacroiliac joint
+TMJ
+saddle joint
+pivot joint
+vertebrae
+instep
+tongue
+kneecap

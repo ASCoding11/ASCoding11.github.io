@@ -1,0 +1,45 @@
+list: y_sp_sportanime
+# Name a sports anime or manga, or a cartoon about sports
+
+[said]
+Haikyuu!!
+Kuroko's Basketball
+Blue Lock
+--- 3
+Slam Dunk
+Yuri on Ice
+Captain Tsubasa
+Free!
+Sk8 the Infinity
+Hajime no Ippo
+Ace of Diamond
+--- 10
+Prince of Tennis
+Ping Pong the Animation
+Megalo Box
+Initial D
+Run with the Wind
+Yowamushi Pedal
+Speed Racer
+Major
+Tomorrow's Joe
+Eyeshield 21
+Baki
+Inazuma Eleven
+Air Gear
+Uma Musume Pretty Derby
+Goofy
+Big Windup!
+Birdie Wing
+Hikaru no Go
+Chihayafuru
+
+[gem]
+Giant Killing
+Aim for the Ace!
+Touch
+Attack No. 1
+Tsurune
+Redline
+Cross Game
+Welcome to the Ballroom

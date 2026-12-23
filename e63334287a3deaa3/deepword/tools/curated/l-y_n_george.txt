@@ -1,0 +1,39 @@
+list: y_n_george
+# Name a famous person called George, Georgia or Georgina
+
+[said]
+George Washington
+George Clooney
+George W. Bush
+--- 3
+George Lucas
+George H. W. Bush
+King George III
+George Harrison
+George Foreman
+George Kittle
+George Washington Carver
+--- 10
+George Lopez
+George Takei
+George Michael
+Georgia O'Keeffe
+George Orwell
+George Strait
+George Springer
+George R. R. Martin
+George Patton
+George Gervin
+George Russell
+George Balanchine
+George Ezra
+George Carlin
+George Miller
+George Brett
+
+[gem]
+George Gershwin
+George Eastman
+George Eliot
+George Stephenson
+George Bernard Shaw

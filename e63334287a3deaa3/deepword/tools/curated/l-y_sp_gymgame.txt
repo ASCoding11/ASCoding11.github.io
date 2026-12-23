@@ -1,0 +1,44 @@
+list: y_sp_gymgame
+# Name a game people play in a school gym
+
+[said]
+dodgeball
+basketball
+volleyball
+--- 3
+kickball
+badminton
+capture the flag
+tag
+floor hockey
+soccer
+pickleball
+--- 10
+knockout
+handball
+table tennis
+four square
+wiffle ball
+freeze tag
+relay race
+crab soccer
+scooter tag
+sharks and minnows
+parachute games
+tug of war
+red light green light
+steal the bacon
+mat ball
+bench ball
+doctor dodgeball
+indoor cricket
+netball
+flag football
+--- 30
+
+[gem]
+gaga ball
+omnikin ball
+tchoukball
+pin guard
+bombardment

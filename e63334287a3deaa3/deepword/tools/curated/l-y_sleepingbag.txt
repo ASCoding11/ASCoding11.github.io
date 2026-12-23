@@ -1,0 +1,47 @@
+list: y_sleepingbag
+# Name an animal you would NOT want to find in your sleeping bag
+
+[said]
+Snake
+Spider
+Bear
+--- 3
+Skunk
+Scorpion
+Rat
+Mouse
+Ant
+Bee
+Raccoon
+--- 10
+Mosquito
+Tarantula
+Porcupine
+Wolf
+Bat
+Centipede
+Cockroach
+Tick
+Black widow
+Worm
+Alligator
+Lion
+Wasp
+Frog
+Slug
+Hornet
+Lizard
+Squirrel
+Possum
+Beetle
+--- 30
+
+[gem]
+Earwig
+Hedgehog
+Fire ant
+Bedbug
+Bullet ant
+Copperhead
+Gila monster
+Brown recluse

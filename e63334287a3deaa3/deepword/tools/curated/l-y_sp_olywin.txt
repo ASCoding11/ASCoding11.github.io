@@ -1,0 +1,45 @@
+list: y_sp_olywin
+# Name an athlete who has competed at the Winter Olympics
+
+[said]
+Shaun White
+Chloe Kim
+Lindsey Vonn
+--- 3
+Mikaela Shiffrin
+Eileen Gu
+Nathan Chen
+Bode Miller
+Tara Lipinski
+Apolo Ohno
+Michelle Kwan
+--- 10
+Johnny Weir
+Adam Rippon
+Red Gerard
+Eddie the Eagle
+Lolo Jones
+Kristi Yamaguchi
+Yuzuru Hanyu
+Sidney Crosby
+Yuna Kim
+Jamie Anderson
+Wayne Gretzky
+Gus Kenworthy
+Scott Hamilton
+Nancy Kerrigan
+Alysa Liu
+Picabo Street
+Sven Kramer
+Ilia Malinin
+Hilary Knight
+
+[gem]
+Pita Taufatofua
+Steven Bradbury
+Bonnie Blair
+Eric Heiden
+Dan Jansen
+Vonetta Flowers
+Shani Davis
+Sonja Henie

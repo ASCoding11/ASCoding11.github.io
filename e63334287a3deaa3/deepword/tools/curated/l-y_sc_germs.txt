@@ -1,0 +1,47 @@
+list: y_sc_germs
+# Name a germ or other living thing too small to see
+
+[said]
+bacteria
+virus
+E. coli
+--- 3
+flu
+COVID
+salmonella
+cold
+strep
+amoeba
+mold
+--- 10
+germs
+fungus
+cell
+chickenpox
+rabies
+Ebola
+parasite
+plankton
+dust mites
+measles
+yeast
+polio
+paramecium
+staph
+malaria
+stomach bug
+mumps
+plague
+smallpox
+lice
+--- 30
+
+[gem]
+lactobacillus
+rhinovirus
+botulism
+tetanus
+euglena
+listeria
+eyelash mites
+tuberculosis

@@ -1,0 +1,3 @@
+/* Deepword answer data for the year's questions: hand-written answers and free data (see tools/SOURCES.md). */
+DW_EXT.add("y_sc_symbols","H;O;He;C;N;Fe;Na;K;Ag;Cu;Ca;Cl;Mg;Li;Be;Ne;B;F;Al;Pb;Zn;Ni;S;P;Si;Hg;Ar;U;Ti;Sn;W;Sb;Es;Fm;Og;Kr;Bk;Sc;V;Cr;Mn;Co;Ga;Ge;As;Se;Br;Rb;Sr;Y;Zr;Nb;Mo;Tc;Ru;Rh;Pd;Cd;In;Te;I;Xe;Ba;La;Ce;Pr;Nd;Pm;Sm;Eu;Gd;Tb;Dy;Ho;Er;Tm;Yb;Lu;Hf;Ta;Re;Ir;Pt;Tl;Bi;Po;At;Rn;Fr;Ra;Ac;Th;Pa;Np;Pu;Am;Cm;Cf;Md;No;Lr;Rf;Db;Sg;Bh;Mt;Ds;Rg;Cn;Nh;Fl;Mc;Lv;Ts","");
+DW_EXT.rank&&DW_EXT.rank("y_sc_symbols",{v:1,s:"h;o;he;c;n;fe;na;k;ag;cu;ca;cl;mg;li;be;ne;b;f;al;pb;zn;ni;s;p;si;hg;ar;u;ti;sn",g:"w;sb;es;fm;og;kr;bk"});

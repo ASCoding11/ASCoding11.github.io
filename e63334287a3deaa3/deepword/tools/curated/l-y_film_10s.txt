@@ -1,0 +1,45 @@
+list: y_film_10s
+# Name a movie from the 2010s (2010 to 2019)
+
+[said]
+Frozen
+Avengers: Endgame
+Black Panther
+--- 3
+Moana
+Coco
+Inside Out
+Avengers: Infinity War
+The Hunger Games
+Despicable Me
+Zootopia
+--- 10
+Toy Story 3
+Star Wars: The Force Awakens
+Tangled
+Brave
+The Avengers
+The Lego Movie
+Spider-Man: Homecoming
+Jurassic World
+Minions
+Big Hero 6
+The Greatest Showman
+Frozen II
+Wreck-It Ralph
+La La Land
+Guardians of the Galaxy
+Wonder Woman
+Captain Marvel
+Despicable Me 2
+Spider-Man: Into the Spider-Verse
+Wonder
+--- 30
+
+[gem]
+Hugo
+Paddington 2
+Hidden Figures
+The Secret Life of Walter Mitty
+Moonrise Kingdom
+Super 8

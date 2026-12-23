@@ -1,0 +1,45 @@
+list: y_c_batspidey
+# Name a friend, enemy or helper of Batman or Spider-Man
+
+[said]
+Robin
+Joker
+Green Goblin
+--- 3
+Catwoman
+Mary Jane Watson
+Alfred Pennyworth
+Penguin
+Doctor Octopus
+Venom
+Harley Quinn
+--- 10
+Riddler
+Aunt May
+Bane
+Batgirl
+Two-Face
+Iron Man
+Superman
+Poison Ivy
+Miles Morales
+Sandman
+Lizard
+Gwen Stacy
+Mysterio
+Uncle Ben
+Scarecrow
+Mr. Freeze
+Ned Leeds
+Commissioner Gordon
+Electro
+Vulture
+--- 30
+
+[gem]
+Ace the Bat-Hound
+J. Jonah Jameson
+Killer Croc
+Spider-Ham
+Bat-Mite
+Kraven the Hunter

@@ -1,0 +1,43 @@
+list: y_p_latin
+# Name a Latin singer or band, or someone who sings in Spanish
+
+[said]
+Bad Bunny
+Shakira
+Daddy Yankee
+--- 3
+Karol G
+J Balvin
+Pitbull
+Peso Pluma
+Selena
+Luis Fonsi
+Enrique Iglesias
+--- 10
+Ozuna
+Maluma
+Jennifer Lopez
+Rosalía
+Becky G
+Ricky Martin
+Marc Anthony
+Rauw Alejandro
+Camila Cabello
+Anitta
+Fuerza Regida
+Romeo Santos
+Vicente Fernández
+Junior H
+Grupo Frontera
+Aventura
+Gloria Estefan
+Carlos Santana
+Natti Natasha
+
+[gem]
+Celia Cruz
+Juan Gabriel
+Rubén Blades
+Los Lobos
+Mercedes Sosa
+Gipsy Kings

@@ -1,0 +1,47 @@
+list: y_sp_ath_east
+# Name an athlete from Russia, Ukraine, Serbia, Croatia, Poland or another country in eastern Europe who is not a soccer player
+
+[said]
+Novak Djokovic
+Maria Sharapova
+Alexander Ovechkin
+--- 3
+Nikola Jokic
+Luka Doncic
+Nadia Comaneci
+Khabib Nurmagomedov
+Garry Kasparov
+Iga Swiatek
+Aryna Sabalenka
+--- 10
+Daniil Medvedev
+Anna Kournikova
+Simona Halep
+Oleksandr Usyk
+Kristaps Porzingis
+Domantas Sabonis
+Robert Kubica
+Vladimir Klitschko
+Vitali Klitschko
+Vasyl Lomachenko
+Evgeni Malkin
+Nikita Kucherov
+Marin Cilic
+Sergey Bubka
+Jaromir Jagr
+Bojan Bogdanovic
+Peja Stojakovic
+Dominik Hasek
+Boban Marjanovic
+Tadej Pogačar
+--- 30
+
+[gem]
+Emil Zátopek
+Larisa Latynina
+Olga Korbut
+Toni Kukoc
+Drazen Petrovic
+Nikita Mazepin
+Janja Garnbret
+Alexander Karelin

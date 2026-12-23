@@ -1,0 +1,40 @@
+list: y_porkdish
+# Name a food made from pork, bacon or ham
+
+[said]
+bacon
+pork chops
+ham
+--- 3
+pulled pork
+ribs
+hot dog
+sausage
+blt
+pepperoni
+ham sandwich
+--- 10
+pork tacos
+carnitas
+bacon cheeseburger
+pork belly
+bacon and eggs
+pork dumplings
+pork rinds
+honey baked ham
+bacon egg and cheese
+pork roast
+pork tenderloin
+salami
+chorizo
+sweet and sour pork
+spam
+green eggs and ham
+hawaiian pizza
+
+[gem]
+porchetta
+cochinita pibil
+tonkatsu
+carbonara
+head cheese

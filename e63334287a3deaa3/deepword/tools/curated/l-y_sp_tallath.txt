@@ -1,0 +1,47 @@
+list: y_sp_tallath
+# Name an athlete who is, or was, seven feet tall or close to it
+
+[said]
+Shaquille O'Neal
+Yao Ming
+Victor Wembanyama
+--- 3
+Kareem Abdul-Jabbar
+Wilt Chamberlain
+Giannis Antetokounmpo
+Kevin Durant
+Nikola Jokic
+Joel Embiid
+Rudy Gobert
+--- 10
+Hakeem Olajuwon
+Dirk Nowitzki
+Kristaps Porzingis
+Manute Bol
+Boban Marjanovic
+Tacko Fall
+Chet Holmgren
+Andre the Giant
+Karl-Anthony Towns
+David Robinson
+Patrick Ewing
+Bol Bol
+Brook Lopez
+Dikembe Mutombo
+Robin Lopez
+JaVale McGee
+DeAndre Jordan
+Big Show
+Zach Edey
+Tim Duncan
+--- 30
+
+[gem]
+Gheorghe Muresan
+Shawn Bradley
+Rik Smits
+Arvydas Sabonis
+Olivier Rioux
+Sun Mingming
+Randy Johnson
+Margo Dydek

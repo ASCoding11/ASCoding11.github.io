@@ -1,0 +1,55 @@
+list: y_lf_pages
+# Name something with pages
+
+[said]
+Book
+Notebook
+Magazine
+--- 3
+Newspaper
+Dictionary
+Journal
+Diary
+Bible
+Comic book
+Textbook
+--- 10
+Website
+Yearbook
+Calendar
+Phone book
+Photo album
+Coloring book
+Manga
+Cookbook
+Encyclopedia
+Atlas
+Planner
+Binder
+Harry Potter
+Menu
+Novel
+Passport
+Sketchbook
+Scrapbook
+Graphic novel
+Folder
+--- 30
+
+[lure]
+Diary of a Wimpy Kid
+Google
+Instruction manual
+Pamphlet
+Agenda
+Thesaurus
+
+[gem]
+Castle
+Sticker album
+Hymnal
+Flip book
+Photo flip calendar
+Medieval court
+Logbook
+User manual

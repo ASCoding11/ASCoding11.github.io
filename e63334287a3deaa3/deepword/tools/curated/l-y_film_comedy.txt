@@ -1,0 +1,45 @@
+list: y_film_comedy
+# Name a comedy movie
+
+[said]
+Home Alone
+Elf
+Shrek
+--- 3
+Mean Girls
+Grown Ups
+Jumanji: Welcome to the Jungle
+Despicable Me
+Barbie
+School of Rock
+Night at the Museum
+--- 10
+Ghostbusters
+Mrs. Doubtfire
+Minions
+The Mask
+Free Guy
+Happy Gilmore
+Diary of a Wimpy Kid
+Liar Liar
+Zoolander
+Dodgeball: A True Underdog Story
+Dumb and Dumber
+The Lego Movie
+Hocus Pocus
+Freaky Friday
+Paul Blart: Mall Cop
+Nacho Libre
+Napoleon Dynamite
+Big
+Legally Blonde
+Central Intelligence
+--- 30
+
+[gem]
+Galaxy Quest
+Airplane!
+The Princess Bride
+Spaceballs
+What's Up, Doc?
+Duck Soup

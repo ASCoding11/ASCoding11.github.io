@@ -1,0 +1,47 @@
+list: y_verbanimals
+# Name an animal whose name can also be something you do (like duck or fly)
+
+[said]
+Duck
+Fly
+Bear
+--- 3
+Seal
+Bat
+Fish
+Monkey
+Horse
+Swallow
+Ram
+--- 10
+Bug
+Crane
+Dog
+Pig
+Squirrel
+Badger
+Hog
+Chicken
+Ape
+Parrot
+Fox
+Wolf
+Weasel
+Snake
+Hawk
+Skunk
+Kid
+Worm
+Clam
+Hound
+--- 30
+
+[gem]
+Buffalo
+Quail
+Carp
+Flounder
+Skate
+Perch
+Grouse
+Beaver

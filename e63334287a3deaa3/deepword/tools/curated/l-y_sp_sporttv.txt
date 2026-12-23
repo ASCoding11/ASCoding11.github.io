@@ -1,0 +1,47 @@
+list: y_sp_sporttv
+# Name a TV show about sports, a sports team or sports people
+
+[said]
+Ted Lasso
+Friday Night Lights
+Cobra Kai
+--- 3
+All American
+SportsCenter
+Quarterback
+Drive to Survive
+The Last Dance
+Hard Knocks
+American Ninja Warrior
+--- 10
+Monday Night Football
+Sunday Night Football
+Full Swing
+Last Chance U
+First Take
+Welcome to Wrexham
+WWE Raw
+SmackDown
+Inside the NBA
+One Tree Hill
+Cheer
+Blue Mountain State
+Winning Time
+Coach
+Swagger
+Running Point
+The Mighty Ducks: Game Changers
+The League
+Receiver
+Big Shot
+--- 30
+
+[gem]
+Wipeout
+Sports Night
+Make It or Break It
+Battle of the Network Stars
+GLOW
+The White Shadow
+Kickin' It
+Rocket Power

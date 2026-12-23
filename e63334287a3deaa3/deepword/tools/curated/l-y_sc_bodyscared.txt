@@ -1,0 +1,47 @@
+list: y_sc_bodyscared
+# Name something that happens in your body when you are scared, nervous or excited
+
+[said]
+heart beats fast
+sweat
+sweaty palms
+--- 3
+shake
+butterflies
+goosebumps
+scream
+cry
+stomachache
+run
+--- 10
+blush
+breathe fast
+faint
+freeze
+jump
+dry mouth
+throw up
+adrenaline
+smile
+laugh
+stutter
+chills
+nausea
+dizzy
+hide
+wide eyes
+bite your nails
+need to go to the bathroom
+hair stands up
+talk fast
+--- 30
+
+[gem]
+pupils get bigger
+lump in your throat
+voice cracks
+fidget
+cold hands
+knees knock
+blood pressure goes up
+twitch

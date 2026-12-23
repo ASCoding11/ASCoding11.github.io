@@ -1,0 +1,47 @@
+list: y_bigears
+# Name an animal with big ears
+
+[said]
+Elephant
+Rabbit
+Donkey
+--- 3
+Bat
+Fox
+Dog
+Mouse
+Horse
+Hare
+Monkey
+--- 10
+Koala
+Kangaroo
+Deer
+African elephant
+Chihuahua
+Goat
+Mule
+Cow
+Cat
+Pig
+Giraffe
+Llama
+Hyena
+Rat
+Wolf
+Chinchilla
+Bloodhound
+Corgi
+Dachshund
+Lynx
+--- 30
+
+[gem]
+Long-eared jerboa
+Aardvark
+Caracal
+Serval
+Bilby
+Bat-eared fox
+Aye-aye
+Bush baby

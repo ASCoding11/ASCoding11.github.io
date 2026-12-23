@@ -1,0 +1,44 @@
+list: y_w_arabic
+# Name an English word that came from Arabic (like "algebra")
+
+[said]
+Algebra
+Coffee
+Sugar
+--- 3
+Cotton
+Lemon
+Zero
+Hummus
+Candy
+Sofa
+Mattress
+--- 10
+Giraffe
+Algorithm
+Orange
+Syrup
+Falafel
+Hijab
+Harem
+Safari
+Magazine
+Jar
+Genie
+Spinach
+Henna
+Halal
+Mummy
+Alchemy
+Sultan
+Average
+
+[gem]
+Ghoul
+Assassin
+Checkmate
+Tariff
+Saffron
+Monsoon
+Zenith
+Alcove

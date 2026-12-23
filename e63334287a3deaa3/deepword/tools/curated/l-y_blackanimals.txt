@@ -1,0 +1,47 @@
+list: y_blackanimals
+# Name a black animal
+
+[said]
+Panther
+Cat
+Bear
+--- 3
+Crow
+Dog
+Raven
+Bat
+Horse
+Spider
+Ant
+--- 10
+Snake
+Gorilla
+Skunk
+Cow
+Bird
+Penguin
+Rhino
+Whale
+Beetle
+Vulture
+Rat
+Bull
+Sheep
+Rabbit
+Squirrel
+Swan
+Monkey
+Scorpion
+Seal
+Mouse
+--- 30
+
+[gem]
+Chimpanzee
+Rottweiler
+Friesian
+Drongo
+Tasmanian devil
+Siamang
+Bombay
+Melanistic jaguar

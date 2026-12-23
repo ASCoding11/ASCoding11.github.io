@@ -1,0 +1,47 @@
+list: y_waterandland
+# Name an animal that spends time both in the water and on land
+
+[said]
+Frog
+Turtle
+Alligator
+--- 3
+Seal
+Penguin
+Duck
+Toad
+Hippo
+Crab
+Otter
+--- 10
+Beaver
+Salamander
+Snake
+Sea lion
+Walrus
+Platypus
+Polar bear
+Lizard
+Goose
+Newt
+Human
+Dog
+Swan
+Sea turtle
+Capybara
+Flamingo
+Pelican
+Water buffalo
+Moose
+Elephant
+--- 30
+
+[gem]
+Mudskipper
+Muskrat
+Marine iguana
+Lungfish
+Caiman
+Nutria
+Puffin
+Water monitor

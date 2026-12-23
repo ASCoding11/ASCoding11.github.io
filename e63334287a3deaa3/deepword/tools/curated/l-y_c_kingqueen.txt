@@ -1,0 +1,38 @@
+list: y_c_kingqueen
+# Name a king or queen from a story, movie, show or game
+
+[said]
+Elsa
+King Arthur
+Mufasa
+--- 3
+Simba
+Queen of Hearts
+Evil Queen
+Black Panther
+King Julien
+Bowser
+Aragorn
+--- 10
+King Kong
+Old King Cole
+Ice King
+King Midas
+Burger King
+King Dedede
+Queen Clarisse Renaldi
+Aslan
+King Harold
+Queen Lillian
+Scar
+King Boo
+Padmé Amidala
+White Queen
+
+[gem]
+Macbeth
+King Babar
+Queen Guinevere
+King Louie
+King Lear
+Snow Queen

@@ -1,0 +1,39 @@
+list: y_cows
+# Name a breed or kind of cow
+
+[said]
+Holstein
+Angus
+Jersey
+--- 3
+Longhorn
+Highland cow
+Hereford
+Guernsey
+Brahman
+Brown Swiss
+Red Angus
+--- 10
+Charolais
+Wagyu
+Belted Galloway
+Simmental
+Ayrshire
+Limousin
+Friesian
+Shorthorn
+Belgian Blue
+Dexter
+Black Baldy
+Brangus
+Zebu
+
+[gem]
+Watusi
+Gelbvieh
+Chianina
+Milking Shorthorn
+Randall Lineback
+Florida Cracker
+Nguni
+Galloway

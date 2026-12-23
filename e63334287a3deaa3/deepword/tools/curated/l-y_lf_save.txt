@@ -1,0 +1,57 @@
+list: y_lf_save
+# Name a way to save money
+
+[said]
+Use coupons
+Piggy bank
+Put it in the bank
+--- 3
+Don't spend it
+Budget
+Cook at home
+Buy things on sale
+Walk
+Get a job
+Turn off the lights
+--- 10
+Thrift
+Shop less
+Carpool
+Ride a bike
+Don't eat out
+Buy generic
+Buy in bulk
+Take the bus
+Pack a lunch
+Invest
+Grow your own food
+Put it in a jar
+Buy cheap things
+Hide it
+Recycle
+Stop buying coffee
+Use less water
+Use less electricity
+Cancel subscriptions
+Borrow from the library
+--- 30
+
+[lure]
+Live with your parents
+Compare prices
+Switch phone plans
+Sell old clothes
+Student discount
+Black Friday
+Meal prep
+Take shorter showers
+
+[gem]
+Hang clothes out to dry
+Round up your change
+Reuse gift bags
+Cut your own hair
+Hand-me-downs
+Water down the shampoo
+Put on a sweater instead of turning up the heat
+The envelope method

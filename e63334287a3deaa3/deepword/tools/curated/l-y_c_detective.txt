@@ -1,0 +1,43 @@
+list: y_c_detective
+# Name a detective, spy or mystery solver from a book, show, movie or game
+
+[said]
+Sherlock Holmes
+James Bond
+Nancy Drew
+--- 3
+Scooby-Doo
+Inspector Gadget
+Batman
+Perry the Platypus
+Kim Possible
+Detective Pikachu
+Velma Dinkley
+--- 10
+Benoit Blanc
+Enola Holmes
+Hercule Poirot
+Shaggy Rogers
+Jake Peralta
+Judy Hopps
+Dr. Watson
+Fred Jones
+Daphne Blake
+Olivia Benson
+Encyclopedia Brown
+Columbo
+Nick Wilde
+Frank Hardy
+Joe Hardy
+Miss Marple
+Ethan Hunt
+Inspector Clouseau
+Carmen Sandiego
+
+[gem]
+Harriet the Spy
+Basil of Baker Street
+Professor Layton
+Ace Ventura
+Conan Edogawa
+Cam Jansen

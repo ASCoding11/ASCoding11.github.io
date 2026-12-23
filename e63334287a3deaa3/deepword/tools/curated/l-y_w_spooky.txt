@@ -1,0 +1,47 @@
+list: y_w_spooky
+# Name a word that means SPOOKY (like EERIE)
+
+[said]
+Scary
+Creepy
+Haunted
+--- 3
+Frightening
+Ghostly
+Terrifying
+Weird
+Horrifying
+Chilling
+Dark
+--- 10
+Spine-chilling
+Strange
+Horror
+Mysterious
+Halloween
+Gloomy
+Freaky
+Unsettling
+Hair-raising
+Spine-tingling
+Uncanny
+Paranormal
+Ominous
+Supernatural
+Alarming
+Bloodcurdling
+Shocking
+Terrible
+Sinister
+Goosebumps
+--- 30
+
+[gem]
+Macabre
+Ghoulish
+Otherworldly
+Spectral
+Eldritch
+Unearthly
+Phantasmal
+Sepulchral

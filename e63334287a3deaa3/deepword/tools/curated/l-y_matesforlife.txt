@@ -1,0 +1,38 @@
+list: y_matesforlife
+# Name an animal that stays with the same partner for years, or even for life
+
+[said]
+Penguin
+Swan
+Wolf
+--- 3
+Human
+Bald eagle
+Lovebird
+Goose
+Beaver
+Albatross
+Dove
+--- 10
+Owl
+Seahorse
+Gibbon
+Macaw
+Fox
+Crane
+Pigeon
+Coyote
+Bird
+Raven
+Crow
+Hawk
+
+[gem]
+Prairie vole
+Black vulture
+French angelfish
+Shingleback lizard
+Dik-dik
+Titi monkey
+California mouse
+Atlantic puffin

@@ -1,0 +1,46 @@
+list: y_sp_manager
+# Name a soccer coach or manager
+
+[said]
+Pep Guardiola
+José Mourinho
+Jürgen Klopp
+--- 3
+Alex Ferguson
+Carlo Ancelotti
+Zinedine Zidane
+Arsène Wenger
+Mikel Arteta
+Lionel Scaloni
+Mauricio Pochettino
+--- 10
+Gregg Berhalter
+Xavi
+Thomas Tuchel
+Antonio Conte
+Luis Enrique
+Diego Simeone
+Gareth Southgate
+Hansi Flick
+Erik ten Hag
+Emma Hayes
+Jill Ellis
+Ruben Amorim
+Unai Emery
+Xabi Alonso
+Frank Lampard
+Steven Gerrard
+Didier Deschamps
+Roberto Mancini
+Claudio Ranieri
+Sarina Wiegman
+--- 30
+
+[gem]
+Johan Cruyff
+Brian Clough
+Rinus Michels
+Bill Shankly
+Vicente del Bosque
+Bora Milutinović
+Ange Postecoglou

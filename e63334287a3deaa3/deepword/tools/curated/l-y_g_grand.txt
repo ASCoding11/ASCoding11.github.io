@@ -1,0 +1,38 @@
+list: y_g_grand
+# Name a place with "Grand" in its name
+
+[said]
+Grand Canyon
+Grand Rapids
+Grand Central Station
+--- 3
+Rio Grande
+Grand Teton
+Grand Island
+Grand Forks
+Grand Prairie
+Grand Junction
+Grand Cayman
+--- 10
+Grand Bahama
+Casa Grande
+Grand Haven
+Grand Marais
+Grand Bazaar
+Grand Ledge
+Grand Blanc
+Grand Coulee
+Grand Canal
+Grand Lake
+Grand Palace
+Grand Isle
+Grand Terrace
+Grand Turk
+
+[gem]
+Grand Manan
+Grand Bank
+Grande Prairie
+Grand Portage
+Arroyo Grande
+Grand Falls-Windsor

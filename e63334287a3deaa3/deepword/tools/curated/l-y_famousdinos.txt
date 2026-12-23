@@ -1,0 +1,47 @@
+list: y_famousdinos
+# Name a famous dinosaur, dragon or giant monster
+
+[said]
+Barney
+Godzilla
+Toothless
+--- 3
+Yoshi
+Rex
+Littlefoot
+T. rex
+Smaug
+Spyro
+Charizard
+--- 10
+Mushu
+Indominus Rex
+Dino
+King Ghidorah
+Maleficent
+Puff the Magic Dragon
+Drogon
+Elliot
+Arlo
+Sisu
+Indoraptor
+Sue
+Trogdor
+Bowser
+Cera
+Spike
+Ord
+Ducky
+Petrie
+Haku
+--- 30
+
+[gem]
+Falkor
+Gertie the Dinosaur
+Fafnir
+Dippy
+Saphira
+Mothra
+Quetzalcoatl
+Rodan

@@ -1,0 +1,45 @@
+list: y_sp_shop
+# Name something you would buy at a sports shop
+
+[said]
+basketball
+shoes
+soccer ball
+--- 3
+football
+baseball bat
+jersey
+helmet
+tennis racket
+baseball
+gloves
+--- 10
+shorts
+socks
+water bottle
+weights
+golf clubs
+bike
+skateboard
+hat
+shin guards
+hockey stick
+swimsuit
+yoga mat
+volleyball
+goggles
+jump rope
+knee pads
+tent
+tennis balls
+running shoes
+backpack
+--- 30
+
+[gem]
+mouthguard
+fishing rod
+ball pump
+kayak
+resistance bands
+whistle

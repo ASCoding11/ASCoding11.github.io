@@ -1,0 +1,47 @@
+list: y_famousmice
+# Name a famous mouse, rat or other small furry animal (real or made up)
+
+[said]
+Mickey Mouse
+Minnie Mouse
+Jerry
+--- 3
+Remy
+Stuart Little
+Splinter
+Speedy Gonzales
+Alvin
+Simon
+Theodore
+--- 10
+Chuck E. Cheese
+Chip
+Dale
+Gus
+Jaq
+Rizzo the Rat
+Mighty Mouse
+Pikachu
+Rocky
+Sandy
+Scrat
+Scabbers
+Brain
+Pinky
+Geronimo Stilton
+Hamtaro
+Ralph S. Mouse
+Punxsutawney Phil
+Sonic the Hedgehog
+Hammy
+--- 30
+
+[gem]
+Despereaux
+Reepicheep
+Basil of Baker Street
+Danger Mouse
+Topo Gigio
+Templeton
+Mrs. Brisby
+Mrs. Tittlemouse

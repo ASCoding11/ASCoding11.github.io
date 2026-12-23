@@ -1,0 +1,47 @@
+list: y_sc_colorers
+# Name something people use to add color: a paint, dye, ink or anything that colors
+
+[said]
+crayon
+markers
+paint
+--- 3
+colored pencil
+food coloring
+hair dye
+chalk
+paintbrush
+pen
+watercolors
+--- 10
+dye
+spray paint
+ink
+highlighter
+Kool-Aid
+makeup
+Sharpie
+nail polish
+lipstick
+pastels
+glitter
+tie-dye
+acrylic paint
+gel pen
+oil paint
+face paint
+pencil
+berries
+Crayola crayons
+printer
+--- 30
+
+[gem]
+henna
+beet juice
+Photoshop
+turmeric
+PAAS egg dye
+indigo
+stained glass
+saffron

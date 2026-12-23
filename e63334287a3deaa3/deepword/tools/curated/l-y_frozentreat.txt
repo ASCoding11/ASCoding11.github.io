@@ -1,0 +1,46 @@
+list: y_frozentreat
+# Name a frozen treat
+
+[said]
+ice cream
+popsicle
+snow cone
+--- 3
+frozen yogurt
+ice cream sandwich
+slushie
+shaved ice
+milkshake
+sorbet
+fudgsicle
+--- 10
+dippin dots
+italian ice
+ice cream cone
+sherbet
+gelato
+ice cream cake
+freeze pops
+drumstick
+ice cream bar
+klondike bar
+creamsicle
+push pop
+frosty
+frozen grapes
+mcflurry
+frozen banana
+choco taco
+bomb pop
+smoothie
+mochi ice cream
+--- 30
+
+[gem]
+paleta
+granita
+semifreddo
+kulfi
+halo-halo
+bingsu
+spumoni

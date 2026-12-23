@@ -1,0 +1,47 @@
+list: y_showoffs
+# Name an animal that makes itself look bigger, or shows off its colors, feathers or frills
+
+[said]
+Peacock
+Pufferfish
+Cat
+--- 3
+Cobra
+Bird
+Lizard
+Turkey
+Rooster
+Bear
+Lion
+--- 10
+Frog
+Gorilla
+Butterfly
+Betta fish
+Dog
+Owl
+Chameleon
+Bird of paradise
+Parrot
+Bearded dragon
+Cockatoo
+Monkey
+Snake
+Pigeon
+Dilophosaurus
+Goose
+Swan
+Elephant
+Spider
+Octopus
+--- 30
+
+[gem]
+Frigatebird
+Blue-footed booby
+Hooded seal
+Anole
+Praying mantis
+Guppy
+Mandrill
+Lyrebird

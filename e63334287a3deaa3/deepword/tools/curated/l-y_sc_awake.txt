@@ -1,0 +1,47 @@
+list: y_sc_awake
+# Name something that can keep you awake at night
+
+[said]
+noise
+coffee
+phone
+--- 3
+TV
+snoring
+nightmares
+light
+baby
+dog
+video games
+--- 10
+storm
+stress
+soda
+scary movie
+music
+mosquito
+homework
+sugar
+energy drink
+cough
+hunger
+neighbors
+sibling
+monsters
+cars
+cat
+alarm
+party
+needing to use the bathroom
+heat
+--- 30
+
+[gem]
+itchy bug bite
+restless legs
+dripping faucet
+song stuck in your head
+daytime nap
+jet lag
+Christmas Eve
+full moon

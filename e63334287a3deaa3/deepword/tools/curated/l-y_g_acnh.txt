@@ -1,0 +1,45 @@
+list: y_g_acnh
+# Name something in Animal Crossing: a villager, an animal, an item or a place
+
+[said]
+Tom Nook
+Isabelle
+Raymond
+--- 3
+villager
+K.K. Slider
+bells
+fishing rod
+Timmy and Tommy
+Nook's Cranny
+shovel
+--- 10
+Blathers
+Museum
+house
+net
+balloon present
+axe
+Able Sisters
+sea bass
+Celeste
+fossil
+Nook Miles
+Resident Services
+tarantula
+Redd
+turnips
+cherry blossom
+island
+Brewster
+airplane
+peach
+--- 30
+
+[gem]
+Pascal
+coelacanth
+pitfall seed
+Zipper T. Bunny
+DIY recipe
+Gulliver

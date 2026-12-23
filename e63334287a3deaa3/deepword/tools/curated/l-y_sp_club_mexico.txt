@@ -1,0 +1,36 @@
+list: y_sp_club_mexico
+# Name a soccer club from Mexico or Central America
+
+[said]
+Club América
+Chivas
+Cruz Azul
+--- 3
+Pumas
+Tigres
+Monterrey
+Toluca
+Santos Laguna
+León
+Pachuca
+--- 10
+Atlas
+Necaxa
+Puebla
+Tijuana
+Querétaro
+Mazatlán
+Atlético San Luis
+Juárez
+Morelia
+Veracruz
+
+[gem]
+Alebrijes de Oaxaca
+Venados
+Correcaminos UAT
+Cimarrones de Sonora
+Lobos BUAP
+Dorados de Sinaloa
+Leones Negros
+Saprissa

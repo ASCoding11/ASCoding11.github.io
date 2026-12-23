@@ -1,0 +1,47 @@
+list: y_w_hardspell
+# Name a tricky word you might get in a spelling bee (like NECESSARY)
+
+[said]
+Onomatopoeia
+Supercalifragilisticexpialidocious
+Beautiful
+--- 3
+Mississippi
+Definitely
+Conscience
+Conscious
+Rhythm
+Embarrass
+Accommodate
+--- 10
+Separate
+Receive
+Restaurant
+Pharaoh
+Unnecessary
+Bureaucracy
+Pneumonia
+Colonel
+Entrepreneur
+Antidisestablishmentarianism
+Occurrence
+Pronunciation
+Tomorrow
+Weird
+Chrysanthemum
+Knowledge
+Mischievous
+Government
+Lieutenant
+Silhouette
+--- 30
+
+[gem]
+Bougainvillea
+Chihuahua
+Idiosyncrasy
+Appoggiatura
+Logorrhea
+Chauffeur
+Connoisseur
+Hors d'oeuvre

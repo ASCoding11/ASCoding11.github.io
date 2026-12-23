@@ -1,0 +1,45 @@
+list: y_c_bookchar
+# Name a character from a book
+
+[said]
+Harry Potter
+Hermione Granger
+Percy Jackson
+--- 3
+Katniss Everdeen
+Greg Heffley
+Dog Man
+Matilda
+Ron Weasley
+Winnie the Pooh
+Charlie Bucket
+--- 10
+Willy Wonka
+Alice
+Sherlock Holmes
+Peter Pan
+Junie B. Jones
+Frodo Baggins
+Captain Underpants
+The Cat in the Hat
+Clifford
+Nancy Drew
+Charlotte
+Wilbur
+Bilbo Baggins
+Gandalf
+Pippi Longstocking
+Jo March
+Stuart Little
+Atticus Finch
+August Pullman
+Ramona Quimby
+--- 30
+
+[gem]
+Amelia Bedelia
+Bunnicula
+Encyclopedia Brown
+Harriet the Spy
+Ferdinand
+Despereaux Tilling

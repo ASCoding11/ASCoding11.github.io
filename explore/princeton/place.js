@@ -17,7 +17,7 @@ EX.place = {
     { from: [[-180, -185.2, 35.8], [-155.2, -175, 5.4], [-141, -153.1, 3.5]], at: [[-130, -128, 14], [-131, -128, 10], [-131, -128, 7]], secs: 22 }
   ],
   sights: [
-    { id: 'nassau', name: 'Nassau Hall', by: '1756. Robert Smith', x: 3, y: 14, r: 30, go: [-14, 62, 160.7, 6], fly: { from: [[-40.9, 58.2, 1.8], [-13.2, 50.7, 4.5], [23.4, 56.5, 30]], at: [[0, 4, 8], [5, 2, 11], [8, 0, 13]] },
+    { id: 'nassau', name: 'Nassau Hall', by: '1756. Robert Smith', x: 3, y: 14, r: 30, go: [-11, 51, 159, 8], fly: { from: [[-40.9, 58.2, 1.8], [-13.2, 50.7, 4.5], [23.4, 56.5, 30]], at: [[0, 4, 8], [5, 2, 11], [8, 0, 13]] },
       text: 'The oldest building here, and for a while the capitol of the country: Congress met inside from June to November 1783. Fire gutted it in 1802 and again in 1855. The stone walls stood both times. A cannonball from the 1777 battle left a scar on the south side.' },
     { id: 'gate', name: 'FitzRandolph Gate', short: 'FitzRandolph Gate', by: '1905. McKim, Mead & White', x: -26, y: 95, r: 13, go: [-34.6, 117, 160.7, 3], fly: { from: [[-42.7, 123.2, 7.9], [-33.1, 112.2, 3.1], [-26.4, 97, 2.8]], at: [[-24, 90, 4], [-18, 72, 4], [3, 12, 9]] },
       text: 'It is named for Nathaniel FitzRandolph, who gave the first land. It stayed shut on most days until 1970, when that year’s graduates had it opened for good. Students say that anyone who walks out through the middle before they finish won’t graduate.' },
@@ -25,7 +25,7 @@ EX.place = {
       text: 'It is 277 feet long and seats nearly 2,000. Cram gave it Pennsylvania sandstone walls with Indiana limestone round the windows. It took the place of a chapel that burned down in 1920.' },
     { id: 'sundial', name: 'Mather Sundial', by: '1907. A copy of the Turnbull Sundial in Oxford', x: 232, y: -18, r: 15, go: [214, -26, 66, 6], fly: { from: [[203.3, -33.9, 6.2], [216.2, -28, 5.1], [225.9, -28.9, 4]], at: [[232, -18, 5], [232, -18, 5], [232, -18, 5.5]] },
       text: 'The first one has stood in Corpus Christi College, Oxford, since the 1580s. This copy was a gift from Sir William Mather. The pelican on top is that college’s emblem. Only seniors were allowed to sit on the steps.' },
-    { id: 'pyne', name: 'East Pyne', by: '1897. William Appleton Potter', x: 58, y: -15, r: 20, go: [36.1, -17.4, 87, 8], fly: { from: [[18.2, -31.5, 1.8], [36.2, -22, 5.6], [50, -17.1, 3.4]], at: [[64, -12, 14], [66, -12, 14], [80, -8, 5]] },
+    { id: 'pyne', name: 'East Pyne', by: '1897. William Appleton Potter', x: 58, y: -15, r: 20, go: [40, -14, 87, 11], fly: { from: [[18.2, -31.5, 1.8], [36.2, -22, 5.6], [50, -17.1, 3.4]], at: [[64, -12, 14], [66, -12, 14], [80, -8, 5]] },
       text: 'It was built as the university library. John Witherspoon and James McCosh, two of the university’s presidents, stand in niches over the west arch. Walk through it to reach the courtyard, then out through the arch on the far side.' },
     { id: 'firestone', name: 'Firestone Library', by: '1948. O’Connor and Kilham', x: 156, y: 36, r: 24, go: [150.5, 11.4, 5, 8], fly: { from: [[112, 7.9, 9.2], [138.8, 10, 13.2], [175.9, 6, 29.8]], at: [[160, 60, 14], [164, 70, 16], [168, 80, 14]] },
       text: 'Three of its floors are partly under the lawn, so it looks smaller than it is. The shelves run for more than 70 miles.' },

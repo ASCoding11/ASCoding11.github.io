@@ -1,0 +1,46 @@
+list: y_w_endball
+# Name a word or phrase that ends with BALL (like FOOTBALL)
+
+[said]
+Football
+Basketball
+Baseball
+--- 3
+Volleyball
+Softball
+Dodgeball
+Kickball
+Snowball
+Meatball
+Pinball
+--- 10
+Soccer ball
+Paintball
+Eyeball
+Fireball
+Cannonball
+Tennis ball
+Bouncy ball
+Golf ball
+Pickleball
+Dragon Ball
+Pokeball
+Handball
+Cotton ball
+Hairball
+Disco ball
+Bowling ball
+Gumball
+Beach ball
+Racquetball
+Crystal ball
+--- 30
+
+[gem]
+Mothball
+Curveball
+Stickball
+Wiffle ball
+Goofball
+Spitball
+Oddball
