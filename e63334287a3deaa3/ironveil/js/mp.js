@@ -354,7 +354,7 @@
   /* someone went down (you tell the room when it is you; everyone counts it the same way) */
   function killed(v, by, how, w) {
     if (!by || by === v || teamOf(by) === teamOf(v)) by = '';      // his own grenade, or nobody's doing: no score
-    if (by) { const t = teamOf(by); if (t === 0 || t === 1) sc[t]++; if (by === Net.uid) { me.k++; if (isBot(v)) me.bk++; else if (how === 'head') me.hk++; MO.emit('hit', how === 'head', true); MO.hud.msg(T('You got {n}', { n: nameOf(v) })); } }
+    if (by) { const t = teamOf(by); if (t === 0 || t === 1) sc[t]++; if (by === Net.uid) { me.k++; MP.record.down(how); if (isBot(v)) me.bk++; else if (how === 'head') me.hk++; MO.emit('hit', how === 'head', true); MO.hud.msg(T('You got {n}', { n: nameOf(v) })); } }
     feed.push({ a: by, b: v, how: how, t: MO.time + 6 }); if (feed.length > 4) feed.shift(); hudKey = '';
     if (isBot(by) && round && round.bt) MP.bots.scored(by);
     const o = who(v); if (o && o.pup && o.pup.alive) fall(o, by, how, w);
@@ -362,7 +362,7 @@
   }
   MO.on('dead', () => {
     if (MP.state !== 'match') return; const by = lastBy && MO.time - lastBy.t < 6 ? lastBy : null, P = MO.player;
-    if (!prac.on) falls.push(fellHow(by)); me.d++; respawnT = TV.respawn; MO.R.hideWeapon = true; deadBy = by && by.uid !== Net.uid ? nameOf(by.uid) : ''; deadUid = deadBy ? by.uid : '';
+    if (!prac.on) falls.push(fellHow(by)); me.d++; if (!prac.on) MP.record.fell(); respawnT = TV.respawn; MO.R.hideWeapon = true; deadBy = by && by.uid !== Net.uid ? nameOf(by.uid) : ''; deadUid = deadBy ? by.uid : '';
     if (prac.on) { me.d--; send(true); } else { const ev = { k: 'k', r: round.id, l: me.life, by: by ? by.uid : '', how: by ? by.how : '' }; Net.ev(ev); killed(Net.uid, ev.by, ev.how, ev); }
     MO.audio.play('mission_fail', { vol: 0.5 }); lastBy = null; void P;
   });
@@ -440,7 +440,7 @@
     if (MP.state === 'match' || !round) return; note(''); actT = performance.now(); doneAt = 0; if (MO.locker && MO.screen === 'locker') MO.locker.close(); const M = MO.mission, A = MO.audio; MP.state = 'match'; MP.menu = false; endSent = false;
     A.init(); A.setVolume(MO.settings.vol); A.play('ui_click'); $('fade').classList.add('on');
     setTimeout(() => { if (MP.state !== 'match') { $('fade').classList.remove('on'); return; }
-      UI.show(''); clearPups(); MO.enemies.clear(); MO.squad.clear(); MO.actions.reset(); me.k = me.d = me.hk = me.bk = 0; falls = []; thrown = 0; feed.length = 0; hudKey = boardKey = '';
+      UI.show(''); clearPups(); MO.enemies.clear(); MO.squad.clear(); MO.actions.reset(); me.k = me.d = me.hk = me.bk = 0; MP.record.start(); falls = []; thrown = 0; feed.length = 0; hudKey = boardKey = '';
       comeIn(); M.state = 'play'; M.time = 0; MO.R.warm();
       MO.hud.show(true); MO.hud.setMarks([]); MO.hud.objective('', T('Team Deathmatch'), 0, 0, ''); MO.hud.escort(''); MO.input.active = true; MO.input.lock();
       A.pause(false); A.setRain(1); A.setMusic(true); A.setIntensity(0.45); A.play('mission_start', { vol: 0.8 });
@@ -481,10 +481,11 @@
     const up = (k, n) => { t[k] = Math.min(1e6, Math.max(0, t[k] | 0) + n); }, won = sc[me.tm] > sc[1 - me.tm]; up('m', 1); up('k', me.k - me.bk); up('h', me.hk | 0); if (won) { up('w', 1); up(me.tm ? 'b' : 'a', 1); }
     try { localStorage.setItem('ironveil:mptally', JSON.stringify(t)); } catch (e) {} }
   function over() {
-    if (MP.state !== 'match') return; if (MP.bots) MP.bots.clear(); const lone = prac.on; stopPrac(); tally(); send(true); MP.state = 'over'; overAt = performance.now(); MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
+    if (MP.state !== 'match') return; if (MP.bots) MP.bots.clear(); const lone = prac.on; stopPrac(); tally(); MP.record.finish({ k: me.k, d: me.d, won: sc[me.tm] > sc[1 - me.tm], map: MAP, real: !lone }); send(true); MP.state = 'over'; overAt = performance.now(); MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
     const mine = sc[me.tm], theirs = sc[1 - me.tm]; $('mp-oh').textContent = T(lone && !mine && !theirs ? 'Practice over' : mine > theirs ? 'Victory' : mine < theirs ? 'Defeat' : 'Draw');
     const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }); board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
     lopsided(); const tp = mine < theirs ? tip() : ''; $('mp-tip').textContent = tp; $('mp-tip').hidden = !tp;
+    MP.record.results($('mp-rc2'));
     if (MO.locker) MO.locker.line($('mp-over').querySelector('.card'), () => UI.toTitle());
     MO.audio.play(mine >= theirs ? 'mission_done' : 'mission_fail', { vol: 0.9 }); MO.audio.setIntensity(0); UI.show(''); show('mp-over');
   }
@@ -573,7 +574,7 @@
   MP.ui = (u) => { UI = u; build(); findSpawns(); };
   const link = () => location.origin + PATH + '?map=' + MAP + '#' + Net.room;
   function lobby() {
-    MP.drawn = performance.now(); const inRoom = MP.state === 'lobby' && !!Net.refs; $('mp-join').hidden = inRoom; $('mp-room').hidden = !inRoom; if (!inRoom) return;
+    MP.drawn = performance.now(); const inRoom = MP.state === 'lobby' && !!Net.refs; $('mp-join').hidden = inRoom; $('mp-room').hidden = !inRoom; if (!inRoom) { MP.record.draw($('mp-rc')); return; }
     const host = Net.hostId(), list = [{ uid: Net.uid, n: me.name, tm: me.tm, j: Net.j, me: true }]; for (const [uid, o] of others) if (Net.here(o)) list.push({ uid: uid, n: o.n, tm: o.tm, j: o.j, in: inMatch(o) && round && round.st === 'play' });
     const isHost = host === Net.uid, ho = others.get(host), on0 = MP.leaving;
     if (!isHost && ho && !Net.pub && ho.mp !== '?' && !ho.old && ho.mp !== MAP && !on0 && performance.now() > backT) { reopen(ho.mp, { c: Net.code, j: Net.j, tm: me.tm }); return; }
@@ -663,6 +664,8 @@ body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
 body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touch.mp .h-clock{top:calc(var(--gt) + 66px)}body.touch #mp-feed{right:calc(var(--gr) + 104px);top:var(--gt)}body.touch #mp-feed div{font-size:13px}
 #mp-prac{position:absolute;left:50%;top:calc(var(--gt) + 84px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-hot);white-space:nowrap;display:none}#mp-prac.on{display:block}
 #mp-net{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);z-index:60;background:var(--solid);border:1px solid var(--line);color:var(--brass-hot);font-family:var(--f-ui);font-size:14px;letter-spacing:.08em;padding:7px 14px;white-space:nowrap;display:none}#mp-net.on{display:block}
+.rc{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-family:var(--f-text);font-size:15px;color:var(--dim)}.rc-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.rc-r{font-family:var(--f-ui);font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-hot)}.rc-n{font-variant-numeric:tabular-nums;text-align:right}#mp-rc2 .rc-n{white-space:nowrap}
+.rc-bar{height:4px;background:var(--line);margin:6px 0 8px}.rc-bar div{height:100%;background:var(--brass)}.rc-s.up{color:var(--ink)}.rc-k{font-family:var(--f-ui);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 4px}.rc-t{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--ink)}.rc-c{font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}.rc-t.on{color:var(--dim)}.rc-t.on .rc-c{color:var(--brass-hot)}
 #mp-note{color:var(--brass-hot);margin:0 0 10px}.mp-quick[hidden]{display:none!important}.mp-quick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px;font-family:var(--f-ui);font-size:13px;letter-spacing:.12em;color:var(--dim)}
 body.touch:has(#mp-board.on) #touch{opacity:.15}
 @media (max-width:560px){.mp-teams{grid-template-columns:1fr}#mp-lobby .card>h2:has(~ #mp-room:not([hidden]))+p,#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}
@@ -681,6 +684,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
         <label class="row"><span>Room code</span><input class="mp-in" id="mp-code" maxlength="11" autocomplete="off" spellcheck="false" placeholder="Blank for a new room"></label>
         <p id="mp-err" aria-live="polite" data-noi18n></p>
         <div class="t-btns"><button class="btn go" id="mp-go">Enter the room</button><button class="btn" id="mp-set1">Settings</button><button class="btn" id="mp-ctl1">Controls</button><a class="btn" href="/e63334287a3deaa3/">Back</a></div>
+        <div id="mp-rc" class="rc" data-noi18n></div>
       </div>
       <div id="mp-room" hidden>
         <p id="mp-note" aria-live="polite" data-noi18n hidden></p>
@@ -692,7 +696,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
         <div class="t-btns"><button class="btn go" id="mp-start" data-noi18n>Start the match</button><button class="btn go" id="mp-fight" hidden>Join the fight</button><button class="btn" id="mp-even" aria-pressed="false" hidden>Even the sides</button><button class="btn" id="mp-swap">Switch sides</button><button class="btn" id="mp-set2">Settings</button><button class="btn" id="mp-ctl2">Controls</button><button class="btn" id="mp-leave">Leave</button></div>
       </div></div></div>`), $('boot'));
     app.insertBefore(h(`<div class="screen card-wrap" id="mp-over"><div class="card">
-      <h2 id="mp-oh" data-noi18n></h2><p id="mp-ol" data-noi18n></p><div class="mp-teams" id="mp-ob" data-noi18n></div><p id="mp-tip" data-noi18n hidden></p>
+      <h2 id="mp-oh" data-noi18n></h2><p id="mp-ol" data-noi18n></p><div class="mp-teams" id="mp-ob" data-noi18n></div><div id="mp-rc2" class="rc" data-noi18n hidden></div><p id="mp-tip" data-noi18n hidden></p>
       <div class="t-btns"><button class="btn go" id="mp-back">Back to the room</button></div></div></div>`), $('boot'));
     const hud = $('hud'); ['<div id="mp-score" data-no-ad-refresh></div>', '<div id="mp-prac"></div>', '<div id="mp-feed" aria-live="polite"></div>', '<div id="mp-dead"><b id="mp-dk"></b><span id="mp-dt"></span></div>', '<div id="mp-safe"></div>', '<div id="mp-board"><div class="mp-teams" id="mp-bb"></div></div>'].forEach((x) => { const e = h(x); e.setAttribute('data-noi18n', ''); hud.appendChild(e); });
     const nt = el('div', '', T('Connection lost. Reconnecting...')); nt.id = 'mp-net'; nt.setAttribute('data-noi18n', ''); nt.setAttribute('role', 'status'); app.appendChild(nt); addEventListener('pointerdown', (e) => { if (!MO.touch || MP.state !== 'match' || MP.menu) return; const r = $('mp-score').getBoundingClientRect(), p = 10; if (e.clientX < r.left - p || e.clientX > r.right + p || e.clientY < r.top - p || e.clientY > r.bottom + p) return; e.stopPropagation(); tapT = performance.now() < tapT ? 0 : performance.now() + 4000; }, true);      // (the touch layer lies over the score, so the tap is caught before it; a second tap puts the table away)
