@@ -351,7 +351,7 @@
     'THE ARDENNES': 'LAS ARDENAS',
     // ---- WWII Frontline: Warzone (js/mp.js)
     'WWII Frontline: Warzone': 'WWII Frontline: Warzone', 'Team Deathmatch': 'Duelo por equipos', 'Team Deathmatch in the hamlet.': 'Duelo por equipos en la aldea.',
-    'Bot': 'Bot', 'Bots: on': 'Bots: sí', 'Bots: off': 'Bots: no', 'Bots fill the empty places, so you can start now. Send the link to bring friends in.': 'Los bots ocupan los puestos vacíos, así que ya puedes empezar. Envía el enlace para traer a tus amigos.',
+    'Bot': 'Bot', 'Your rifle': 'Tu fusil', 'Scoped': 'Con mira', 'Bots: on': 'Bots: sí', 'Bots: off': 'Bots: no', 'Bots fill the empty places, so you can start now. Send the link to bring friends in.': 'Los bots ocupan los puestos vacíos, así que ya puedes empezar. Envía el enlace para traer a tus amigos.',
     'You are all on one side: you will fight the bots together.': 'Estáis todos en el mismo bando: lucharéis juntos contra los bots.',
     'The hamlet, night': 'La aldea, de noche', 'The crossroads, day': 'El cruce, de día', 'Play {m}': 'Jugar en: {m}', 'Loading the map...': 'Cargando el mapa...',
     '{n} has an older copy of this page and can\'t come to this map. Ask them to reload it.': '{n} tiene una copia antigua de esta página y no puede venir a este mapa. Pídele que la recargue.',
@@ -390,6 +390,15 @@
     'Signing in timed out. Check your connection.': 'El inicio de sesión tardó demasiado. Comprueba tu conexión.', 'Menu': 'Menú', 'Rifle butt: kills at once from behind': 'Culatazo: por la espalda mata al instante',
     'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.': 'WWII Frontline: Warzone es un juego de guerra ambientado en 1944. Muestra soldados disparándose. La sangre está desactivada salvo que la actives aquí o más tarde en Ajustes.',
     'The fight goes on while this menu is open.': 'El combate sigue mientras este menú está abierto.',
+    // ---- Warzone's record (js/record.js)
+    'Recruit': 'Recluta', 'Private': 'Soldado', 'Private First Class': 'Soldado de primera', 'Corporal': 'Cabo', 'Sergeant': 'Sargento', 'Staff Sergeant': 'Sargento primero', 'Master Sergeant': 'Sargento mayor',
+    'Second Lieutenant': 'Alférez', 'First Lieutenant': 'Teniente', 'Captain': 'Capitán', 'Major': 'Comandante', 'Colonel': 'Coronel',
+    'Finish 2 matches': 'Termina 2 partidas', 'Finish a match at the crossroads': 'Termina una partida en el cruce', 'Finish a match in the hamlet': 'Termina una partida en la aldea', 'Win a match': 'Gana una partida',
+    'Bring down 15 soldiers': 'Derriba a 15 soldados', 'Bring down 8 with the rifle': 'Derriba a 8 con el fusil', 'Bring down 8 with the submachine gun': 'Derriba a 8 con el subfusil',
+    'Bring down 3 in one life': 'Derriba a 3 en una sola vida', 'Bring down 3 with a shot to the head': 'Derriba a 3 con un tiro en la cabeza', 'Bring one down with a grenade': 'Derriba a uno con una granada',
+    'Challenge done: {c}': 'Reto cumplido: {c}', '{n} points to {r}': '{n} puntos para {r}', 'The highest rank': 'El rango más alto', 'Completed': 'Cumplido', "Today's challenges": 'Retos de hoy',
+    'Matches: {m}. Won: {w}. Most brought down in one life: {r}.': 'Partidas: {m}. Ganadas: {w}. Más derribados en una vida: {r}.',
+    'Finish a match to start your record.': 'Termina una partida para empezar tu historial.', '+{n} points': '+{n} puntos', 'Promoted to {r}.': 'Asciendes a {r}.',
     // ---- the Locker (js/looks.js, js/locker.js)
     'Locker': 'Taquilla', 'Camos': 'Camuflajes', 'Charms': 'Colgantes', 'Sleeves': 'Mangas', 'Tracers': 'Trazadoras',
     'Common': 'Común', 'Uncommon': 'Poco común', 'Rare': 'Raro', 'Epic': 'Épico', 'Legendary': 'Legendario', 'Earned by playing': 'Se gana jugando',

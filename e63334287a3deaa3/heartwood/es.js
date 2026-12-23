@@ -18,10 +18,10 @@
     'Get cash': 'Conseguir dinero', '2x boost': 'Impulso 2x', 'Close': 'Cerrar', 'Done': 'Listo',
 
     // the goal pill and the tutorial
-    'Bring the logs to the sawmill': 'Lleva los troncos al aserradero', 'Pick up the planks': 'Recoge los tablones',
+    'Bring the logs to the sawmill': 'Lleva los troncos al aserradero', 'Pick up the planks': 'Recoge los tablones', 'Chop until your arms are full': 'Tala hasta llenarte los brazos',
     'Sell the planks at the market': 'Vende los tablones en el mercado', 'Collect your money': 'Recoge tu dinero',
     'Stand on a yellow pad to build': 'Párate en una placa amarilla para construir',
-    'Next: {n}': 'Siguiente: {n}', 'Ready! Stand on its pad': '¡Listo! Párate en su placa', 'Step off, then back on': 'Sal de la placa y vuelve a pisarla', '{m} to go': 'Faltan {m}',
+    'Next: {n}': 'Siguiente: {n}', 'Then: {n}': 'Después: {n}', 'Ready! Stand on its pad': '¡Listo! Párate en su placa', 'Step off, then back on': 'Sal de la placa y vuelve a pisarla', '{m} to go': 'Faltan {m}',
     'Order for {w}': 'Pedido para {w}', 'Order for {w} done: +{m}': 'Pedido para {w} listo: +{m}',
     'the school': 'la escuela', 'the bakery': 'la panadería', 'the boat yard': 'el astillero', 'the farm': 'la granja', 'the hotel': 'el hotel', 'the fire station': 'los bomberos', 'the library': 'la biblioteca', 'the music shop': 'la tienda de música',
     'Keep the camp growing': 'Sigue haciendo crecer el campamento',
@@ -57,7 +57,7 @@
     'Your helpers kept the camp going at {p}%.': 'Tus ayudantes mantuvieron el campamento al {p}%.',
 
     // Legacy
-    'Start a new camp': 'Empezar un campamento nuevo', '+{p}% sales, for good': '+{p}% en ventas, para siempre',
+    'Start a new camp': 'Empezar un campamento nuevo', 'Purple button under your cash: +{p}% sales': 'Botón morado bajo tu dinero: +{p}% en ventas',
     'New camp: +{p}%': 'Nuevo: +{p}%', 'Legacy {n}': 'Legado {n}', 'Legacy {p}%': 'Legado {p}%',
     'Start a fresh camp and keep what this one taught you: every sale pays more, for good.':
       'Empieza un campamento nuevo y quédate con lo que este te enseñó: cada venta paga más, para siempre.',
@@ -104,6 +104,16 @@
     'This deletes your whole camp, Legacy too. Click again to confirm.': 'Esto borra todo tu campamento, también el Legado. Haz clic otra vez para confirmar.',
     'Full screen': 'Pantalla completa',
 
+    // what a pad does (game.js DOES)
+    '{n} more trees to cut': '{n} árboles más para talar', 'You carry {n} more': 'Cargas {n} más', 'Your axe hits {n}% harder': 'Tu hacha pega un {n}% más fuerte',
+    'You walk {n}% faster': 'Caminas un {n}% más rápido', 'Planks come out {n}% faster': 'Los tablones salen un {n}% más rápido', 'Furniture comes out {n}% faster': 'Los muebles salen un {n}% más rápido',
+    'Customers are served {n}% faster': 'Se atiende un {n}% más rápido', '{n}% more customers and a longer line': '{n}% más clientes y una fila más larga', '{n}% more customers and bigger orders': '{n}% más clientes y pedidos más grandes',
+    'Every sale pays {n}% more': 'Cada venta paga un {n}% más', 'Furniture sells for {n}% more': 'Los muebles se venden un {n}% más caros', 'Trees grow back {n}% faster': 'Los árboles vuelven a crecer un {n}% más rápido',
+    'Every sale pays {n}% more, in every camp': 'Cada venta paga un {n}% más, en todos los campamentos', 'Helpers work {n}% faster and carry {m} more': 'Los ayudantes trabajan un {n}% más rápido y cargan {m} más',
+    'Helpers carry {n} more': 'Los ayudantes cargan {n} más', 'Helpers slack off less often': 'Los ayudantes flojean menos', 'Chops trees and brings the logs': 'Tala árboles y trae los troncos',
+    'Carries planks and furniture for you': 'Lleva los tablones y los muebles por ti', 'Serves the line and collects the money': 'Atiende la fila y cobra el dinero',
+    'Sawmill {n}% faster, and planks pay {m}% more': 'Aserradero un {n}% más rápido y los tablones pagan un {m}% más', 'Workshop {n}% faster, and furniture pays {m}% more': 'Taller un {n}% más rápido y los muebles pagan un {m}% más',
+    'Wakes up helpers who slack off': 'Despierta a los ayudantes que flojean', 'Carries {n} times as much as a carrier': 'Carga {n} veces más que un cargador', 'Makes furniture: it sells for {n}x as much as planks': 'Hace muebles: se venden {n} veces más caros que los tablones',
     // helpers, slacking and the Crew panel
     'Crew backpacks': 'Mochilas del equipo', 'Hire a sawyer': 'Contratar aserrador', 'Coffee stand': 'Puesto de café',
     'Hire a forklift driver': 'Contratar montacarguista', 'Hire a carpenter': 'Contratar carpintero', 'Hire a foreman': 'Contratar capataz',
@@ -134,7 +144,7 @@
 
     // rewarded ads (tycoon-ads.js)
     'Collect!': '¡Recoge!', 'Level {l}!': '¡Nivel {l}!', '+1 helper': '+1 ayudante', 'Buy now': 'Comprar ya',
-    'YOUR GEAR': 'TUS HERRAMIENTAS', 'SHOP': 'TIENDA', 'CREW': 'CUADRILLA',
+    'YOUR GEAR': 'TUS HERRAMIENTAS', 'SHOP': 'TIENDA', 'CREW': 'EQUIPO',
     'Free cash': 'Dinero gratis', '2x for 3 min': '2x por 3 min', 'AD': 'ANUNCIO', 'Watch ad: +25%': 'Ver anuncio: +25%',
     'Watch an ad for free cash': 'Ver un anuncio para dinero gratis', 'Watch an ad: 2x for 3 minutes': 'Ver un anuncio: 2x por 3 minutos'
   });

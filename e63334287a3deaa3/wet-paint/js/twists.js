@@ -40,6 +40,7 @@
     make: function (id, ids, seed) {
       var d = ALL.filter(function (q) { return q.id === id; })[0], rooms, t; if (!d) return null; rooms = ids.map(roomOf); seed = Math.abs(seed | 0);
       if (d.where === 'corner') { rooms = CORNERS.filter(function (r) { return rooms.indexOf(r) < 0; }); if (!rooms.length) return null; }
+      if (id === 'party') { var big = rooms.filter(function (r) { return CORNERS.indexOf(r) < 0; }); if (big.length) rooms = big; }      // the two small rooms have places for only a handful: a group there would not show
       t = { id: id, room: d.where ? rooms[seed % rooms.length] : '', holds: d.holds || 1, hang: d.hang || 1, seed: seed }; t.crowd = d.crowd ? d.crowd(t.room) : null; t.shut = id === 'closed' ? t.room : ''; t.dark = id === 'dark' ? t.room : ''; t.dog = id === 'dog';
       t.line = function () { return L.t(d.line).replace('{room}', L.t(t.room ? MAP.room[t.room].name : '')).replace(/\bthe Antiquities\b/, 'Antiquities'); }; return t;
     },

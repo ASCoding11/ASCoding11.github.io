@@ -191,6 +191,26 @@
     return padName(p);
   }
 
+  // what a pad does for you, in one short line, with the real numbers of its next level (core.adds). It shows by the pad
+  // you stand next to and in the Crew panel. Every kind of pad has one: test.js checks that.
+  var DOES = {
+    trees: '{n} more trees to cut', pack: 'You carry {n} more', axe: 'Your axe hits {n}% harder', boots: 'You walk {n}% faster',
+    'spd saw': 'Planks come out {n}% faster', 'spd shop': 'Furniture comes out {n}% faster', till: 'Customers are served {n}% faster',
+    sign: '{n}% more customers and a longer line', ads: '{n}% more customers and bigger orders', price: 'Every sale pays {n}% more',
+    kiln: 'Every sale pays {n}% more', carve: 'Furniture sells for {n}% more', nursery: 'Trees grow back {n}% faster', lodge: 'Every sale pays {n}% more, in every camp',
+    crew: 'Helpers work {n}% faster and carry {m} more', bags: 'Helpers carry {n} more', coffee: 'Helpers slack off less often',
+    jack: 'Chops trees and brings the logs', carry: 'Carries planks and furniture for you', cashier: 'Serves the line and collects the money',
+    'op saw': 'Sawmill {n}% faster, and planks pay {m}% more', 'op shop': 'Workshop {n}% faster, and furniture pays {m}% more', boss: 'Wakes up helpers who slack off',
+    fork: 'Carries {n} times as much as a carrier', build: 'Makes furniture: it sells for {n}x as much as planks'
+  };
+  function padDesc(p) {
+    if (p.kind === 'area') { var w = areaWood(p.area); return w ? woodLine(w) : ''; }
+    if (p.kind === 'wood') return woodLine(p.id);
+    var d = DOES[p.kind] || DOES[p.kind + ' ' + p.st]; return d ? t(d, core.adds(p.id)) : '';
+  }
+  // the wood that grows in an area when it opens
+  function areaWood(a) { var sp = null; D.TREES.forEach(function (x) { if (x.a === a && !x.req && !sp) sp = x.sp; }); return sp; }
+
   // the goal pill: the tutorial first, then the next big thing to build
   var TUT = [
     { ico: '🌲', txt: 'Walk up to a tree' },
@@ -209,30 +229,36 @@
     else k.style.bottom = '';
   }
   function updateGoal() {
-    var s = S(), ico, txt, sub = '', bar = -1;
+    var s = S(), ico, txt, sub = '', then = '', bar = -1;
     if (s.tut < TUT.length) {
       ico = TUT[s.tut].ico; txt = t(TUT[s.tut].txt);
-      if (s.tut === 5) { var np = core.nextPad(false); if (np) { sub = padName(np) + ' · ' + money(core.padLeft(np.id)); bar = Math.min(1, s.cash / Math.max(1, core.padLeft(np.id))); } }
+      // the words follow the arrow: at a tree with room left in your arms it is still "chop", and there is no pad to stand on until you can pay
+      if (s.tut === 1 && W.goal && W.goal.kind === 'tree') { ico = TUT[0].ico; txt = t('Chop until your arms are full'); sub = s.p.stack.length + '/' + core.stackCap(); bar = Math.min(1, s.p.stack.length / core.stackCap()); }
+      if (s.tut === 5) {
+        var np = core.aim(), nl = np ? core.padLeft(np.id) : 0;
+        if (np) { bar = Math.min(1, s.cash / Math.max(1, nl)); if (s.cash >= nl) sub = padName(np) + ' · ' + money(nl); else { txt = t('Next: {n}', { n: padName(np) }); sub = t('{m} to go', { m: money(nl - s.cash) }); } }
+      }
     } else {
-      var p = core.nextPad(false), lb = core.legacyBoost();
-      // the next big thing is minutes away? Then a new camp, once it would at least double your sales; else the
-      // cheapest pad there is, so there is always something close to aim for
-      var far = p && core.padLeft(p.id) - s.cash > Math.max(80, core.income() * 240);
-      if (far && lb < 1) { var cp = core.cheapPad(); if (cp && core.padLeft(cp.id) < core.padLeft(p.id)) { p = cp; far = false; } }
-      if (p && !(far && lb >= 1)) {
-        var left = core.padLeft(p.id);
-        ico = '⭐'; txt = t('Next: {n}', { n: padName(p) }); bar = Math.min(1, s.cash / Math.max(1, left));
-        sub = s.cash >= left ? t(s.p.padLock === p.id ? 'Step off, then back on' : 'Ready! Stand on its pad') : t('{m} to go', { m: money(left - s.cash) });
-      } else if (lb > 0) { ico = '💜'; txt = t('Start a new camp'); sub = t('+{p}% sales, for good', { p: pct(lb) }); }
+      // the pad the arrow leads to, or will once you can pay (core.aim); and, when that is an upgrade on the way, the next
+      // big thing under it, so the words never say one thing while the arrow says another
+      var p = core.aim(), big = core.nextPad(false), lb = core.legacyBoost(), left = p ? core.padLeft(p.id) : 0, can = p && s.cash >= left;
+      // the next big thing is minutes away? Then a new camp, once it would at least double your sales
+      var camp = lb >= 1 && (!big || core.farOff(core.padLeft(big.id)));
+      if (p && (can || !camp)) {
+        ico = '⭐'; txt = t('Next: {n}', { n: padTitle(p) }); bar = Math.min(1, s.cash / Math.max(1, left));
+        sub = can ? t(s.p.padLock === p.id ? 'Step off, then back on' : 'Ready! Stand on its pad') : t('{m} to go', { m: money(left - s.cash) });
+        if (camp) then = t('Then: {n}', { n: t('Start a new camp') });
+        else if (big && big !== p) then = t('Then: {n}', { n: padTitle(big) }) + ' · ' + money(core.padLeft(big.id));
+      } else if (lb > 0) { ico = '💜'; txt = t('Start a new camp'); sub = t('Purple button under your cash: +{p}% sales', { p: pct(lb) }); }
       else { ico = '🌳'; txt = t('Keep the camp growing'); sub = t('Legacy at {m} earned this run', { m: money(D.LEGACY.unit) }); bar = Math.min(1, s.run / D.LEGACY.unit); }
     }
     // under it, the big order (core.js D.ORDER): something that is always finished within a visit
     var o = s.tut < TUT.length ? null : s.ord, ord = o ? '📦 ' + t('Order for {w}', { w: t(D.ORDER.who[o.w]) }) + ': ' + Math.min(o.got, o.n) + '/' + o.n + (o.pay > 0 ? ' · +' + money(o.pay) : '') : '';
     if ($('gOrd').textContent !== ord) { $('gOrd').textContent = ord; $('gOrd').hidden = !ord; }
-    var key = [ico, txt, sub, bar >= 0 ? Math.round(bar * 100) : -1, lang()].join('|');
+    var key = [ico, txt, sub, then, bar >= 0 ? Math.round(bar * 100) : -1, lang()].join('|');
     if (key !== goalKey) {
       goalKey = key;
-      $('gIco').textContent = ico; $('gTxt').textContent = txt; $('gSub').textContent = sub;
+      $('gIco').textContent = ico; $('gTxt').textContent = txt; $('gSub').textContent = sub; $('gThen').textContent = then; $('gThen').hidden = !then;
       $('gSub').hidden = !sub; $('gBar').hidden = bar < 0; if (bar >= 0) $('gBar').firstChild.style.width = Math.round(bar * 100) + '%';
     }
     if (s.tut !== lastTut) { lastTut = s.tut; var g = $('goal'); g.classList.remove('done'); void g.offsetWidth; g.classList.add('done'); A.milestone(); }
@@ -309,18 +335,24 @@
     { id: 'z-shop-in', txt: 'Planks in', st: 'shop', w: 'in' }, { id: 'z-shop-out', txt: 'Furniture', st: 'shop', w: 'out' }
   ];
   // only the pads near you (and the next goal) have a label: the rest of the camp stays quiet
-  var PAD_NEAR = 6.5, ZONE_NEAR = 5.5;
+  var PAD_NEAR = 6.5, ZONE_NEAR = 5.5, PAD_TELL = [1.7, 2.6];   // walking past, standing
   function updateLabels() {
-    var s = S(), np = core.nextPad(false), gl = W.goal, gid = np ? np.id : gl && gl.kind === 'pad' ? gl.id : null;
+    var s = S(), np = core.aim(), gl = W.goal, gid = np ? np.id : gl && gl.kind === 'pad' ? gl.id : null;
     // the bouncing goal arrow sits on top of the goal pad's label (part of it), so the two never cover each other
     var arrowPad = gl && !gl.here && gl.kind === 'pad' ? gl.id : null;
+    // the pad right next to you also says what it does
+    var tell = null, td = PAD_TELL[s.p.moving ? 0 : 1];
+    D.PADS.forEach(function (p) { var d = Math.hypot(p.x - s.p.x, p.z - s.p.z); if (d < td && core.padVisible(p)) { td = d; tell = p.id; } });
     D.PADS.forEach(function (p) {
       if (!core.padVisible(p)) { hideLabel('pad-' + p.id); return; }
       // near pads (and the next goal) show their name and price; further ones just a price chip; far ones nothing
       var d = Math.hypot(p.x - s.p.x, p.z - s.p.z), arrow = p.id === arrowPad, goal = p.id === gid || arrow;
       if (!goal && d > PAD_NEAR) { hideLabel('pad-' + p.id); return; }
       var left = core.padLeft(p.id), can = s.cash >= left, again = can && s.p.padLock === p.id;   // just bought a level here: say how to buy the next
-      label('pad-' + p.id, 'plab' + (can ? ' can' : ''), (arrow ? '<span class="beacon"><i></i></span>' : '') + '<span class="nm">' + esc(again ? t('Step off, then back on') : padTitle(p)) + '</span><span class="pr"><span class="coinI">$</span>' + esc(money(left)) + '</span>', p.x, 0.3, p.z - 0.6, arrow && d > 4 ? 1.3 : goal ? 3 : 10 + d);
+      // its words go under the pad while you stand on it or behind it, so they don't cover you (on a phone held sideways
+      // the goal pill is down there: over your head instead)
+      var told = p.id === tell, low = innerHeight <= 520, under = told && !low && s.p.z < p.z + 1.3;
+      label('pad-' + p.id, 'plab' + (can ? ' can' : '') + (under ? ' under' : ''), (arrow && !under ? '<span class="beacon"><i></i></span>' : '') + '<span class="nm">' + esc(again ? t('Step off, then back on') : padTitle(p)) + '</span>' + (told ? '<span class="ds">' + esc(padDesc(p)) + '</span>' : '') + '<span class="pr"><span class="coinI">$</span>' + esc(money(left)) + '</span>', p.x, 0.3, p.z + (under ? 1.6 : told && low ? -2.4 : -0.6), told ? 1.25 : arrow && d > 4 ? 1.3 : goal ? 3 : 10 + d);
     });
     // the ground spots say what they are while you learn the loop, and later only when you're next to them
     var learn = s.tut < TUT.length;
@@ -349,15 +381,16 @@
       else hideLabel('sring');
     } else { hideLabel('order'); hideLabel('sring'); }
     // money waiting on the counter: no amount, just a nudge to go and grab it (the amount pops up when you do)
-    if (s.counter > 0 && !core.autoBank()) label('z-cash', 'zlab collect', esc(t('Collect!')), D.MARKET.cash[0], 0.6, D.MARKET.cash[1] - 1.4, 1.5);
+    if (s.counter > 0 && !core.autoBank()) label('z-cash', 'zlab collect', (gl && !gl.here && gl.kind === 'cash' ? '<span class="beacon"><i></i></span>' : '') + esc(t('Collect!')), D.MARKET.cash[0], 0.6, D.MARKET.cash[1] - 1.4, 1.5);
     else zoneLabel('z-cash', t('Cash'), D.MARKET.cash[0], 0.1, D.MARKET.cash[1] - 1.6);
     var lg = core.legacyGain();
     if (!W.legacyOn()) hideLabel('z-legacy');
     else if (lg >= 1) label('z-legacy', 'zlab', esc(t('Legacy: +{n}', { n: lg })), D.LEGACY.zone[0], 0.1, D.LEGACY.zone[1] + 1.55);
     else zoneLabel('z-legacy', t('Legacy'), D.LEGACY.zone[0], 0.1, D.LEGACY.zone[1] + 1.55);
     // the bouncing arrow over where to go next
-    if (gl && !gl.here && gl.kind !== 'wait' && gl.kind !== 'pad') {
-      var by = gl.kind === 'tree' ? W.treeTop(gl.tree) : gl.kind === 'pad' ? 1.2 : gl.kind === 'wake' ? 3.1 : 1.6;
+    // (part of the pad's or the Collect! label when there is one, so it never covers the words)
+    if (gl && !gl.here && gl.kind !== 'wait' && gl.kind !== 'pad' && !(gl.kind === 'cash' && s.counter > 0 && !core.autoBank())) {
+      var by = gl.kind === 'tree' ? W.treeTop(gl.tree) : gl.kind === 'wake' ? 3.1 : 1.6;
       label('beacon', 'beacon', '<i></i>', gl.x, by, gl.z, -1);
     } else hideLabel('beacon');
     // your stack
@@ -413,7 +446,7 @@
     D.AREAS.forEach(function (a) { out[a.id] = { name: t(a.name), rows: [] }; });
     function padRow(p) {
       var lv = core.padLv(p.id), max = core.padMax(p.id), left = core.padLeft(p.id), done = lv >= max;
-      return { pad: p.id, name: padName(p), lv: lv, max: max, cost: done ? '' : money(left), left: left, can: !done && s.cash >= left, vis: core.padVisible(p), done: done };
+      return { pad: p.id, name: padName(p), does: done ? '' : padDesc(p), lv: lv, max: max, cost: done ? '' : money(left), left: left, can: !done && s.cash >= left, vis: core.padVisible(p), done: done };
     }
     D.PADS.forEach(function (p) {
       var hire = core.HIRE[p.kind] && p.kind !== 'coffee', up = UPG.indexOf(p.id) >= 0;
@@ -442,7 +475,7 @@
         var extra = r.done && isHire && core.canExtra(r.pad) && av && nx ? '<button class="btn cMore" type="button" data-more="1" data-no-ad-refresh>' + esc(t('+1 helper')) + ' <span class="chip">' + esc(TycoonShop.price(nx)) + '</span></button>' : '';
         var quick = !r.done && !r.can && r.vis && av;
         h += '<div class="cPad"><div class="cTop"><b>' + esc(r.name) + '</b><span class="cLv">' + esc(lvTxt) + '</span>' +
-          (r.done ? '<span class="cMax">' + esc(t('MAX')) + '</span>' + extra : '<button class="btn cBuy' + (r.can ? ' can' : '') + (quick ? ' quick' : '') + '" type="button" data-buy="' + r.pad + '"' + ((r.can || quick) && r.vis ? '' : ' disabled') + ' data-no-ad-refresh>' + esc(isHire ? t('Hire') : r.lv ? t('Upgrade') : t('Build')) + ' · ' + esc(r.cost) + '</button>') + '</div>';
+          (r.done ? '<span class="cMax">' + esc(t('MAX')) + '</span>' + extra : '<button class="btn cBuy' + (r.can ? ' can' : '') + (quick ? ' quick' : '') + '" type="button" data-buy="' + r.pad + '"' + ((r.can || quick) && r.vis ? '' : ' disabled') + ' data-no-ad-refresh>' + esc(isHire ? t('Hire') : r.lv || r.pad !== 'coffee' ? t('Upgrade') : t('Build')) + ' · ' + esc(r.cost) + '</button>') + '</div>' + (r.does ? '<small class="cDs">' + esc(r.does) + '</small>' : '');
         key.push(r.pad, r.lv, r.can, r.vis, r.cost, r.max, free);
         r.helpers.forEach(function (i) {
           var hh = core.H[i], st = core.helperStatus(hh), ro = ROLE[hh.role === 'op' ? hh.st0 : hh.role] || ROLE.carry, slack = !!BUB[st] && st !== 'break';
@@ -584,7 +617,7 @@
         p = core.PAD[e.pad];
         if (p.kind === 'area') {
           // which wood grows there, and how much more it is worth than your best so far
-          var aw = null; D.TREES.forEach(function (tr0) { if (tr0.a === p.area && !tr0.req && !aw) aw = tr0.sp; });
+          var aw = areaWood(p.area);
           banner(t('{a} is open!', { a: t(core.AREA[p.area].name) }), aw ? woodLine(aw) : '');
         }
         else if (p.kind === 'jack') toast(esc(t('A lumberjack joined your camp!')), true);
