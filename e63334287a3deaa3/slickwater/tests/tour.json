@@ -265,5 +265,6 @@
 {"area": "downtown", "name": "The Cary Building, Reade Street", "at": [634, 1.7, 5019, 153, 20]},
 {"area": "midtown east", "name": "Grand Central from 42nd and Park", "at": [866, 1.7, 250, 28, 22]},
 {"area": "midtown east", "name": "Grand Central and the Chrysler, from Vanderbilt", "at": [832, 1.7, 240, 60, 18]},
+{"area": "villages", "name": "The old Essex Street market", "at": [1903, 1.7, 3845, 75, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
