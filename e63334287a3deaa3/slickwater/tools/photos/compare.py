@@ -65,11 +65,16 @@ if __name__ == '__main__':
     cut = np.array([q[3] >= 0 for q in B] + [False]); G = np.where(cut[TW], LT, np.maximum(T, LT)); print(len(B), 'houses of the City,', int(cut.sum()), 'of them built by hand')
     yb = {}
     if sys.argv[3] != '-': A = pickle.load(open(sys.argv[3], 'rb')); K = cKDTree([(o['cx'], o['cz']) for o in A]); yb = {n: int(A[i].get('yr') or 0) for n, (d, i) in enumerate(zip(*K.query([q[:2] for q in B]))) if d < 6}
+    # (under a bridge the laser met the deck, not the roof)
+    UN = np.zeros((H, W), bool); sys.path[:0] = [HERE + '/shape']; import shapely; from under import decks
+    for P, y, name in decks():
+        i0, j0, i1, j1 = (int(v) for v in np.clip([P.bounds[0] - X0, P.bounds[1] - Z0, P.bounds[2] - X0 + 1, P.bounds[3] - Z0 + 1], 0, [W, H, W, H]))
+        if i1 > i0 and j1 > j0: xx, zz = np.meshgrid(X0 + np.arange(i0, i1) + .5, Z0 + np.arange(j0, j1) + .5); UN[j0:j1, i0:i1] |= shapely.contains_xy(P, xx, zz)
     out = []; at = find_objects(TW + 1)
     for n, s in enumerate(at):
         if s is None: continue
         x, z, h, lm = B[n][:4]; m = TW[s] == n
-        if z < -1130 or m.sum() < 14 or yb.get(n, 0) >= 2015: continue
+        if z < -1130 or m.sum() < 14 or yb.get(n, 0) >= 2015 or UN[s][m].mean() > .4: continue
         e = binary_erosion(m, np.ones((3, 3))) if m.sum() > 60 else m; e &= np.isfinite(S[s])
         if e.sum() < 8: continue
         g, l = G[s], S[s]; d = np.where(e, l - g, 0.); tol = max(2.2, .04 * h); med = float(np.median(d[e])); off = e & (np.abs(d) > tol); share = off.sum() / e.sum(); say = []

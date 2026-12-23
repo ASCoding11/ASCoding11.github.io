@@ -5,6 +5,7 @@
 | `air.py` | The front of any building, stood up straight out of aerial photographs: colour, floors, windows, setbacks (how to at its top) | National Agriculture Imagery Program, US Department of Agriculture: public domain. Eight flights, 2015 to 2025, 0.3 to 0.6 m a pixel |
 | `scan.py` | **How high everything really is, to the centimetre**: the floors of a house (`floors x z`), its setbacks, bulkheads and tanks (`tiers`), a street wall seen from the side (`cut`), a block from above (`top`). As it stood in May 2017 | The laser scan of New York of 2017 (NOAA's Digital Coast, data set 9306, collected for the City and the U.S. Geological Survey): public |
 | `compare.py` | **What is wrong with our New York**: every house of the game laid over that scan from above, worst first; for one neighbourhood, for what is missing or too high only (how to at its top) | the scan |
+| `shape/` | **The true shape of every building** south of 59th Street, in flat blocks: setbacks, wings, penthouses, light courts, and the water tanks (below) | the scan |
 | `trees/` | Every tree south of 59th Street: where it stands, how high it is, how wide its crown (below) | the scan and the flights |
 | `near.py` | Street photographs near a point, with who took them and under which licence | Panoramax, CC BY-SA 4.0 or etalab 2.0; name the photographer in `credits/` when a building follows one |
 | `colour/` | The colour of 11,600 buildings' walls, measured in the eight flights | as `air.py` |
@@ -26,6 +27,21 @@ The City counted its street trees in 2015: 25,000 below 59th Street, their kind 
 Checked by eye against the photographs at five places, from Turtle Bay's gardens to Seward Park. What it can't do: tell a tree from the one that grew into it, or see a tree under a bigger one.
 
 To run it again: `WORK=<folder for 20 GB>`, with `gcache/` (from `tools/yards/ground.js`), `naip/` (the flights, from `colour/get.py`) and `lidar/ept.json` in it, then the scripts in the order above.
+
+## How the buildings got their shapes (`shape/`)
+
+The City's 3D model is from 2014 and simple: of 22,000 buildings south of 59th Street 5,100 had half of their roof more than 1.5 m too high or too low, mostly because setbacks, rear wings and penthouses were missing. The scan knows better.
+
+1. `tanks.py` finds the water tanks: round, 3 to 6 m wide, with a pointed lid, standing free. 1,800 of them. Nearly all that stand in the open, about half where walls stand round them (the Garment District).
+2. `blocks.py` cuts every footprint into flat blocks. A building's steps run along a few straight lines, nearly always parallel to its own walls: it finds those, cuts along them and joins what is level again. Down to a step of 1 m in
+   depth and in height. `draw x z out.jpg` shows one beside the scan.
+3. `leafy.py`: in low houses with a tree over the back, what the laser met lowest counts, or the tree becomes a wing.
+4. `choose.py` lays the City's roofs and the blocks over the scan and takes the blocks only where they are clearly better: 9,548 buildings. What was being built in 2017, or stands there since, keeps the City's; so do buildings under a bridge (the laser met the deck) and those with a room you can go into, which was
+   made for the City's own wall (`under.py`).
+5. `pack.py` keeps them in `blocks.npz` (1.4 MB), so that the tiles can be made again without the scan: `pack.py <folder of tools/city>/shape.pkl back`, then `tools/city/stage2d.py` and `style.py` take them.
+
+After that 380 buildings have half of their roof more than 1.5 m off, and nearly half of those were put up since (there the scan is out of date, not the tiles). Of all roof area 21 % is more than 1.5 m off, before it was 43 %. Checked by eye against the scan for eight buildings, from a tower with an eighth-turn corner to a 7 m wide house. What it can't do:
+slanted and round roofs (they become steps), ledges narrower than a metre, anything under a roof or a tree.
 
 ## How the walls' colours were measured (`colour/`)
 
