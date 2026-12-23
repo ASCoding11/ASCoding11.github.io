@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '5', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '1';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '5', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -699,7 +699,7 @@
     if (def.clip) {
       var sd = Math.sin(this.st.dir || 0), left = def.clipL && (Math.abs(sd) > 0.2 ? sd > 0 : Math.random() < 0.5);
       m.c = A.clips[left ? def.clipL : def.clip]; if (!m.c) return null;
-      if (this.role && !left) RP.Motion.own(this, m);           // (their own way of doing it: tools/people/roles.txt)
+      if (RP.Motion && !left) RP.Motion.own(this, m);           // (their own way of doing it: tools/people/roles.txt)
     }
     if (name === 'getUp') { var gu = GETUP[this._getUp] ? this._getUp : 'getUpB'; m.c = A.clips[gu]; m.g = GETUP[gu]; m.dur = m.g.end / m.g.speed; this._getUp = null; }
     this.moves.push(m);
