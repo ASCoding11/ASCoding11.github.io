@@ -25,6 +25,7 @@
  *   food    the Eat key takes what is always safe first, and wild food only on a second press
  *   boar    sword, axe, spear and knife all hit a boar at your feet while you look about where a player looks
  *   goals   each personal goal (js/goals.js) is reached by doing it and by nothing less, its title can be worn, and the list fits
+ *   survive safe wild food and sleep mend you, and an empty stomach weakens you without killing
  *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  */
@@ -121,6 +122,13 @@ const PARTS = {
     for (const [w, h] of [[1366, 768], [390, 844], [844, 390], [667, 320]]) { const q = await page(b, w, h, w < 1000), say = w + 'x' + h; await playing(q); await q.evaluate(() => { localStorage.setItem('hemlock:record', '{"v":1,"m":128,"w":17,"b":4}'); BackRoomLang.set('es'); const M = HK.Match; M.placed = null; M.finish(M.me.id); M.finish(M.me.id); HK.UI.end('Fin', 'x', false); }); await wait(q, 400);
       const e = await q.evaluate(() => { const r = document.querySelector('#endSum .rec:not(.goal)'), c = document.querySelector('#end .card'), a = document.getElementById('btnAgain').getBoundingClientRect(), t = r.textContent; return { t, fits: r.scrollWidth <= r.clientWidth + 1 && c.scrollWidth <= c.clientWidth + 1, again: a.bottom <= innerHeight || c.scrollHeight > c.clientHeight || document.getElementById('end').scrollHeight > innerHeight }; });
       ok(/129.*18.*: 1$/.test(e.t) && /mejor puesto hasta ahora/.test(e.t) && e.fits && e.again, say + ': the end screen shows it, once a match', e); await shot(q, 'end-' + say); await q.evaluate(() => HK.UI.show('menu')); await wait(q, 300); const m = await q.evaluate(() => { const r = document.getElementById('rec'); return [r.hidden, r.textContent, r.scrollWidth <= r.clientWidth + 1]; }); ok(!m[0] && /129/.test(m[1]) && m[2], say + ': and so does the menu', m); await shot(q, 'menu-' + say); await q.context().close(); }
+  },
+  async survive(b) {      // safe wild food and sleep mend you, bad food never does, and an empty stomach weakens and does not kill
+    const p = await page(b, 960, 540, false); await playing(p);
+    const r = await p.evaluate(() => { const K = __HK__, M = HK.Match, me = M.me, T = HK.TUNING, out = {}; K.manual(true); K.nodraw(true); M.chars.slice(1).forEach(q => q.pos.set(200, q.pos.y, 200)); M.zones = []; delete me.hurt;
+      const good = HK.FORAGE.find(t => !M.toxic[t]), ill = HK.FORAGE.find(t => M.toxic[t] === 1), eat = t => { me.belt.fill(null); me.sel = 0; me.give(t, 1); me.hp = 50; me.poison = null; me.sickT = 0; me.hunger = 50; me.consume('food', t); K.step(110); return Math.round(me.hp); };
+      out.good = eat(good); out.ill = eat(ill); me.sickT = 0; me.hp = 50; me.rest = 100; me.hunger = 50; me.sleep(); const slept = me.sleeping; K.step(600); out.sleep = [slept, me.sleeping, Math.round(me.hp)]; me.hunger = 0; me.hp = 50; K.step(300); out.empty = me.hp < 50; me.wake(); me.hp = 100; for (let i = 0; i < 20; i++) { me.hunger = 0; me.hp = Math.min(me.hp, 20); K.step(600); } out.starved = [me.alive, Math.round(me.hp)]; return out; });
+    ok(r.good === 62 && r.ill === 50, 'safe wild food mends, bad food does not', r); ok(r.sleep[0] && r.sleep[1] && r.sleep[2] >= 58 && r.sleep[2] <= 61, 'ten seconds of sleep mend about ten, though not tired', r); ok(r.empty, 'but not on an empty stomach', r); ok(r.starved[0] && r.starved[1] >= 14 && r.starved[1] <= 16, 'and an empty stomach never kills by itself', r); await p.context().close();
   },
   async goals(b) {      // each goal is reached by doing it and by nothing less; titles are worn and kept; the list and the end screen fit
     const p = await page(b, 960, 540, false); await playing(p);
