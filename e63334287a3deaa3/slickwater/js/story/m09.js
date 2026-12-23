@@ -11,13 +11,15 @@
   function sp(n, f, r) { return K.spot('jewel.' + n, J, f, r); }
   function front() { return K.curb({ x: K.at(J).x - 30, z: K.at(J).z }); }
   function ride(mm, at) { var r = RIDE[mm.plan], better = mm.friend === 'odell' && mm.plan !== 'loud'; return K.car(mm, better ? 'odells' : r[0], better ? 'coupe' : r[1], at || front(), better ? '#3b3f46' : r[2]); }
+  // the steps of the Public Library, at the lion on their south side (js/city/landmarks/midtown.js): somebody who sits there, z metres along them. js/spots.js seats the crowd farther along
+  function step(z) { return { x: 549.79, y: 0.58, z: z, yaw: Math.PI / 2 }; }   // (just behind an edge, and a little into it: the steps are lower than a chair)
   function out(mm) { for (var k in mm.men) K.gone(mm, k); }
   function flags(mm) { ['loud', 'clever', 'quiet'].forEach(function (p) { T.set(p, mm.plan === p); }); ['fenn', 'dov', 'odell'].forEach(function (f) { T.set(f, mm.friend === f); }); }
-  var DO = { plan: function (p) { K.now.plan = mem().plan = p; }, friend: function (f) { K.now.friend = mem().friend = f; RP.writeSave(); }, time: function (n) { K.now.extra += +n; }, free: function () { K.now.freeing = true; } };
+  var DO = { plan: function (p) { K.now.plan = mem().plan = p; }, friend: function (f) { K.now.friend = mem().friend = f; RP.writeSave(); }, time: function (n) { K.now.extra += +n; }, free: function () { K.now.freeing = true; }, stone: function (n) { K.now.stone = +n; if (!+n) K.now.take = Math.max(0, K.now.take - 4000); }, officer: function () { var o = K.now.men.officer; if (o) { o.path = [{ x: 552.6, z: 332.4 }]; o.pathI = 0; o.pace = 1.5; o.wait = 9; o.stuckT = 0; } } };
 
   K.mission({
     id: 'forty-seven', num: 9, title: 'Forty-Seven', kind: 'heist', who: 'jonah', giver: 'odell', at: 'jewelStreet', needs: ['evidence'], pay: LOAN,
-    people: ['dov', 'nell', 'nym19', 'odell'],
+    people: ['dov', 'nell', 'nym19', 'odell', 'patrol'],
     blurb: 'The loan is due on Friday: $58,000. A shop on 47th Street washes money for Hale. So Hale is going to pay himself.',
     setup: function (mm) { var m = mem(); K.be('jonah'); mm.plan = m.plan || 'loud'; mm.friend = m.friend || 'fenn'; mm.take = 0; mm.extra = 0; mm.gun = false; flags(mm); },
     steps: [
@@ -73,15 +75,31 @@
         },
         check: function (mm, dt) { if (mm.said.out && K.heat() === 0) K.fill(mm, dt, 14, mm.said.road ? 'road2' : 'road'); mm.clear = K.heat() === 0 && K.to(J) > CLEAR && K.car0() ? mm.clear + dt : 0; return mm.clear > 1.5 && !T.busy(1); } },
 
+      { id: 'steps', sights: false, text: '', at: null, checkpoint: true,
+        enter: function (mm) {
+          out(mm); mm.ate = false; if (mm.retry) mm.take = mm.take || LOAN; T.hush(); K.halt(K.car0());
+          mm.set = 0; K.fade(function () { if (K.now !== mm) return; delete T.as.mara; delete T.as.dov; if (RP.Clock) RP.Clock.set(12.8); K.be('jonah', step(333.8)); K.lock(true); mm.set = 1; });
+        },
+        check: function (mm) {
+          if (!mm.set || K.going) return false; var p = RP.G.player, o = mm.men.officer;
+          if (mm.set === 1) {                                                          // (only once the steps are there: the cut can take a while)
+            mm.set = 2; K.sitting(mm, 'mara', step(332.6)); K.person(mm, 'officer', { x: 555, z: 318, yaw: 0 }); p.yaw = Math.PI / 2; if (p.actor && p.actor.act) p.actor.act('sit', { fade: 0 });
+            if (RP.Cam) { RP.Cam.yaw = -Math.PI / 2 + 0.5; RP.Cam.pitch = -0.06; }      // (from the sidewalk: the two of them, the lion, the columns)
+            K.say(mm, 'steps', { do: DO, then: function () { K.say(mm, 'officer', { do: DO, then: function () { mm.ate = true; } }); } });
+          }
+          p.pos.y = step(0).y; p.pos.x = step(0).x; if (o && !(o.path && o.path.length)) K.face(o, step(333.2)); if (!mm.ate) return false; if (p.actor && p.actor.act) p.actor.act(null, { fade: 0 }); K.lock(false); return true;
+        } },
+
       { id: 'end', text: '',
-        enter: function (mm) { K.room('garage', function () { var v = K.car0(); if (v) K.halt(v); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; T.save('loanback'); if (mm.freed) T.save('pikefree'); } }); },
+        enter: function (mm) { out(mm); K.room('garage', function () { var v = K.car0(); if (v) K.halt(v); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; T.save('loanback'); if (mm.freed) T.save('pikefree'); } }); },
         check: function (mm) { return mm.over; } }
     ],
     reward: function (mm) { return Math.max(5000, mm.take); },
     medals: [
       { id: 'sixty', text: 'Sixty seconds: in and out inside a minute', test: function (mm) { return mm.full - mm.time <= 60 && mm.take > 0; } },
       { id: 'gentle', text: 'Gentle: no weapon drawn', test: function (mm) { return !mm.gun; } },
-      { id: 'peak', text: "Pike's peak: let him out, and got paid", test: function (mm) { return !!mm.freed; } }
+      { id: 'peak', text: "Pike's peak: let him out, and got paid", test: function (mm) { return !!mm.freed; } },
+      { id: 'glass', text: 'Told the glass from the diamonds', test: function (mm) { return mm.stone === 1; } }
     ]
   });
   RP.on('shot', function (by) { var mm = K.now; if (mm && mm.id === 'forty-seven' && by === RP.G.player) mm.gun = true; });
