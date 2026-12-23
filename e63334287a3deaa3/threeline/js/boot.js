@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var T3 = THREE, $ = function (id) { return document.getElementById(id); }, cv = $('view'), q = new URLSearchParams(location.search); window.__tl = { ready: false };
-  function fail(e) { console.error(e && e.stack || e); $('load').querySelector('b').textContent = TL.t('This game needs WebGL 2'); $('load').querySelector('small').textContent = TL.t('Try another browser, or turn on hardware acceleration.'); }
+  function fail(e) { console.error(e && e.stack || e); __tl.err = String(e && e.message || e); $('load').querySelector('b').textContent = TL.t('This game needs WebGL 2'); $('load').querySelector('small').textContent = TL.t('Try another browser, or turn on hardware acceleration.'); }
   if (TL.test) TL.Main.go = function () {};
   try { TL.R.init(cv); } catch (e) { fail(e); return; }
   document.body.classList.toggle('touch', TL.touch); TL.In.init(cv); if (TL.Hud) TL.Hud.init($('hud')); if (TL.Menu) TL.Menu.init($('screens')); else TL.Menu = { play: function (id) { TL.Main.start(TL.Levels[id](), {}).then(function () { $('load').classList.remove('on'); $('load').style.display = 'none'; }).catch(fail); } }; if (TL.Touch) TL.Touch.init($('touch'));

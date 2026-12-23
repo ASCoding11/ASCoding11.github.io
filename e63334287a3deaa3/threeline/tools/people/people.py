@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 import fbx
 from cast import CAST
+import gear as gearlib
 
 SK = json.load(open(os.path.join(HERE, 'skeleton.json')))
 NAMES = SK['names']; IDX = {n: i for i, n in enumerate(NAMES)}; PAR = SK['parents']; REFW = np.array(SK['W']); REFP = np.array(SK['P'])
@@ -36,7 +37,7 @@ def unit(v): return v / np.linalg.norm(v)
 def unit_rows(v): return v / np.maximum(1e-9, np.linalg.norm(v, axis=1, keepdims=True))
 def frame(y, x):
     y = unit(y); x = unit(x - y * np.dot(x, y)); return np.stack([x, y, np.cross(x, y)], 1)
-def bare(b): return b.replace('Bip01', '').strip()
+def bare(b): return b.replace('Bip01', '').replace('Bip02', '').strip()
 def game_name(b):
     n = bare(b)
     return TO_GAME.get(n) or ('pelvis' if n in ('', 'Footsteps', 'Root') else 'Head')   # the face's bones ride on the head
@@ -49,11 +50,13 @@ def bind(sc, me):
         if i == 0: return np.eye(4)
         if i not in memo: memo[i] = world(sc.parent(i)) @ sc.local(i)
         return memo[i]
+    ref = next(i for i in sc.models() if sc.name(i).startswith(('Bip01', 'Bip02')) and bare(sc.name(i)) == 'Spine' and 'Spine' in link); fit = link['Spine'] @ np.linalg.inv(world(ref))
     for i in sc.models():
         n = sc.name(i)
-        if n.startswith('Bip01') and bare(n) not in link: link[bare(n)] = U @ world(i)
+        if n.startswith(('Bip01', 'Bip02')) and bare(n) not in link: link[bare(n)] = fit @ world(i)
     V = (U @ M @ np.c_[me['V'], np.ones(len(me['V']))].T).T[:, :3]; NM = np.linalg.inv((U @ M)[:3, :3]).T
-    lo = V[:, 1].min(); V[:, 1] -= lo
+    feet = np.unique(me['vert'][me['tris']]); lo = V[feet, 1].min(); V[:, 1] -= lo; V[:, 1] = np.maximum(V[:, 1], 0)
+    if abs(lo) > .3: lo = 0                                       # one figure's mesh is stored a metre away from its own bones: the bones already stand on the floor
     rot = lambda b: link[b][:3, :3] / np.linalg.norm(link[b][:3, :3], axis=0)
     pos = lambda b: link[b][:3, 3] - np.array([0, lo, 0])
     W = REFW.copy(); P = REFP.copy()
@@ -127,6 +130,11 @@ def build(kind, root, outdir, over=None):
     hi = [i for i in sc.models() if sc.obj[i].props[2] == 'Mesh' and 'hipoly' in sc.name(i)][0]; me = sc.mesh(hi)
     V, NM, W, P, turn = bind(sc, me); jid, wgt = weights(me, len(V)); P, W = finish(P, W, V, jid, wgt)
     N = (NM @ me['N'].T).T; N /= np.linalg.norm(N, axis=1, keepdims=True)
+    if spec.get('puff'):                                          # stouter or slimmer: skin and cloth pushed along their own normals, joint by joint
+        amt = np.zeros(67)
+        for key, d in spec['puff'].items():
+            for q, nme in enumerate(NAMES): amt[q] = d if nme.startswith(key) else amt[q]
+        n2 = np.zeros_like(V); np.add.at(n2, me['vert'][me['tris'].reshape(-1)], N[me['tris'].reshape(-1)]); n2 /= np.maximum(1e-9, np.linalg.norm(n2, axis=1, keepdims=True)); V = V + n2 * (amt[jid] * wgt).sum(1)[:, None]
     eye = np.zeros(len(V))
     for b, w in me['W'].items():
         if bare(b) in ('LEye', 'REye'): np.add.at(eye, w['ix'], w['w'])
@@ -135,7 +143,7 @@ def build(kind, root, outdir, over=None):
     def find(m, what):
         c = sorted((f for f in files if f.startswith(m.lower() + '_' + what) or f.startswith(m.lower() + '_opacity_' + what)), key=len); return files[c[0]] if c else None
     part = lambda m: m.split('_', 1)[1].lower().replace('glasses', 'glasses_opacity')   # (the spectacles' own see-through texture)
-    size = {'body': 1024, 'head': 512, 'opacity': 512, 'equipment': 512, 'helmet': 512, 'pistol': 256, 'mask': 512, 'tools': 512, 'flashlight': 128, 'glasses_opacity': 256}; size.update(spec.get('size', {}))
+    size = {'body': 1024, 'head': 512, 'opacity': 512, 'equipment': 512, 'helmet': 512, 'pistol': 256, 'mask': 512, 'tools': 512, 'flashlight': 128, 'stetoskop': 128, 'glasses_opacity': 256}; size.update(spec.get('size', {}))
     skip = spec.get('skip', []); mats = [(i, m, part(m)) for i, m in enumerate(me['mats']) if part(m) not in skip]
     rects = {}; bw = size['body']; x, y, cw = bw, 0, 0
     for i, m, p in sorted(mats, key=lambda t: -size[t[2]]):
@@ -143,6 +151,8 @@ def build(kind, root, outdir, over=None):
         if p == 'body': rects[p] = (0, 0, w, h); continue
         if y + h > bw: x += cw; y = 0; cw = 0
         rects[p] = (x, y, w, h); y += h; cw = max(cw, w)
+    if spec.get('gear'):
+        gs = 256; y2 = y if y + gs <= bw else 0; x2 = x if y + gs <= bw else x + cw; rects['gear'] = (x2, y2, gs, gs)
     AW, AH = max(r[0] + r[2] for r in rects.values()), max(r[1] + r[3] for r in rects.values())
     atlas = np.zeros((AH, AW, 4), np.uint8); atlas[..., 3] = 255; nrm = np.zeros((AH // 2, AW // 2, 3), np.uint8); nrm[...] = (128, 128, 255); full = {}
     for i, m, p in mats:
@@ -154,6 +164,17 @@ def build(kind, root, outdir, over=None):
             im = pad(im.convert('RGB'), uv).resize((w, h), Image.LANCZOS).filter(ImageFilter.UnsharpMask(0.8, 40, 0)); atlas[y:y + h, x:x + w, :3] = np.asarray(im)
             f = find(m, 'normal')
             if f: nrm[y // 2:(y + h) // 2, x // 2:(x + w) // 2] = np.asarray(pad(Image.open(f).convert('RGB'), uv).resize((w // 2, h // 2), Image.LANCZOS))
+    if spec.get('gear'):
+        x, y, w, h = rects['gear']; ti, tn = gearlib.tile(w); atlas[y:y + h, x:x + w, :3] = ti; nrm[y // 2:(y + h) // 2, x // 2:(x + w) // 2] = np.asarray(Image.fromarray(tn).resize((w // 2, h // 2), Image.LANCZOS))
+    if spec.get('patch'):
+        for i, m, p in mats:
+            x, y, w, h = rects[p]; t = me['tris'][me['tmat'] == i]; uv = me['UV'][t]; Pm = np.zeros((h, w, 3)); dn = np.zeros((h, w), bool); Vp = V[me['vert'][t]]
+            for q in range(len(t)):
+                a, b, c = uv[q] * [w, -h] + [0, h]; lo = np.maximum(np.floor(np.minimum(np.minimum(a, b), c)).astype(int) - 1, 0); hi2 = np.minimum(np.ceil(np.maximum(np.maximum(a, b), c)).astype(int) + 1, [w, h]); d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+                if (hi2 <= lo).any() or abs(d) < 1e-9: continue
+                X, Y = np.meshgrid(np.arange(lo[0], hi2[0]) + .5, np.arange(lo[1], hi2[1]) + .5); u = ((b[1] - c[1]) * (X - c[0]) + (c[0] - b[0]) * (Y - c[1])) / d; v = ((c[1] - a[1]) * (X - c[0]) + (a[0] - c[0]) * (Y - c[1])) / d; w2 = 1 - u - v; ok = (u > -.2) & (v > -.2) & (w2 > -.2); S = np.s_[lo[1]:hi2[1], lo[0]:hi2[0]]; nw = ok & ~dn[S]
+                Pm[S][nw] = (u[..., None] * Vp[q][0] + v[..., None] * Vp[q][1] + w2[..., None] * Vp[q][2])[nw]; dn[S] |= ok
+            c2, n2 = spec['patch'](Pm, dn); atlas[y:y + h, x:x + w, :3] = c2; nrm[y // 2:(y + h) // 2, x // 2:(x + w) // 2] = np.asarray(Image.fromarray(n2).resize((w // 2, h // 2), Image.LANCZOS)); full[p] = np.dstack([np.asarray(Image.fromarray(c2).resize(full[p].shape[1::-1]))] * 1)
     # ---- per-vertex material: skin from the colour of the face, gloss from the specular map
     hm = [t for t in mats if t[2] == 'head'][0]; hc = full['head'].astype(np.float32); H = hc.shape[0]
     face = hc[int(H * .33):int(H * .37), int(H * .42):int(H * .58), :3].reshape(-1, 3); face = np.median(face, 0); fc = face / face.sum()
@@ -188,6 +209,14 @@ def build(kind, root, outdir, over=None):
         key = np.c_[vv, np.round(uv * 32768).astype(np.int64), np.round(nn * 128).astype(np.int64)]
         _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
         meshes.append({'name': gname, 'pos': V[vv[first]], 'nrm': nn[first], 'uv': uv[first], 'mat': mt[first], 'jnt': jid[vv[first]], 'wgt': wgt[vv[first]], 'idx': inv.reshape(-1)})
+    if spec.get('gear'):
+        bodyt = me['vert'][tri[np.isin(me['tmat'], [i for i, m, p in mats if not p.endswith('opacity')])]]; use = np.unique(bodyt); g = gearlib.Gear(V, N[:1], bodyt, P, W, IDX, jid, wgt); gearlib.WEAR[spec['gear']](g); B0 = meshes[0]; x, y, w, h = rects['gear']
+        for q in g.parts:
+            n0 = len(B0['pos']); m4 = np.zeros((len(q['pos']), 4)); m4[:, 1] = q['gloss']; u2 = np.c_[(x + q['uv'][:, 0] * w) / AW, (y + q['uv'][:, 1] * h) / AH]
+            for k2, v2 in (('pos', q['pos']), ('nrm', q['nrm']), ('uv', u2), ('mat', m4), ('jnt', q['jnt']), ('wgt', q['wgt'])): B0[k2] = np.concatenate([B0[k2], v2])
+            B0['idx'] = np.concatenate([B0['idx'], q['tri'].reshape(-1) + n0])
+        kk = np.c_[np.round(B0['pos'] * 1e5), np.round(B0['uv'] * 32768), np.round(B0['nrm'] * 64), B0['jnt']].astype(np.int64); _, first, inv = np.unique(kk, axis=0, return_index=True, return_inverse=True); inv = inv.reshape(-1); B0['idx'] = inv[B0['idx']]
+        for k2 in ('pos', 'nrm', 'uv', 'mat', 'jnt', 'wgt'): B0[k2] = B0[k2][first]
     k = spec.get('scale', 1.0)
     for m in meshes: m['pos'] = m['pos'] * k
     P = P * k

@@ -71,34 +71,48 @@ def notbox(*bs): return lambda a: 1 - np.clip(sum(box(*b)(a) for b in bs), 0, 1)
 def pale(a):                                                                          # the white trainers, not the denim beside them
     mx, mn = a[..., :3].max(2), a[..., :3].min(2); H = a.shape[0]
     return soft(ndimage.binary_closing(ndimage.binary_opening((mx - mn < 26) & (mx > 60), iterations=2), iterations=H // 90), 1.5)
-SHOES_KIT = both(either(box(.23, .60, .445, .925, 2), box(.57, .60, .785, .925, 2)), pale)
-HANDS_KIT = [(0, .83, .25, 1), (.76, .83, 1, 1)]
-TEE = box(.29, 0, .68, .115, 1)
 
-# Nobody may carry a real name, badge, flag or brand, or read as police or a fire service.
+def hem(P, on):
+    """the cloth folk: patches of three cities' stuffs, big running stitches where they meet"""
+    from scipy.spatial import cKDTree
+    from scipy import ndimage as nd
+    g = np.random.default_rng(8); S = g.uniform((-1, 0, -.3), (1, 1.95, .3), (520, 3)); d, ix = cKDTree(S).query(P, k=2); e = d[..., 1] - d[..., 0]; pal = np.array([(150, 74, 54), (172, 118, 88), (92, 102, 62), (206, 196, 172), (46, 44, 66), (150, 38, 92), (52, 112, 122), (206, 212, 206), (122, 152, 128), (196, 156, 62)], np.float32)
+    c = pal[g.integers(0, len(pal), len(S))][ix[..., 0]]; pt = g.integers(0, 4, len(S))[ix[..., 0]]; x, y, z = P[..., 0], P[..., 1], P[..., 2]; a = x + z
+    h = np.where(pt == 0, .5 + .5 * np.sin(y * 420), np.where(pt == 1, .5 + .5 * np.sin(a * 380) * np.sin(y * 380), np.where(pt == 2, .5 + .5 * np.sign(np.sin(a * 120)), .6))); c = c * (.80 + .28 * h[..., None])
+    seam = np.clip(1 - e / .010, 0, 1); st = (e < .014) & (np.sin((x + y * 1.3 + z) * 190) > .2) & (e > .002); c = c * (1 - .55 * seam[..., None]); c[st] = (236, 226, 200); c[~on] = (90, 80, 76); hh = h * .25 - seam * 1.2 + st * .8; hh = nd.gaussian_filter(hh, .7)
+    gx, gy = np.gradient(hh, axis=1), np.gradient(hh, axis=0); n = np.dstack([-gx * 1.6, gy * 1.6, np.ones_like(hh)]); n /= np.linalg.norm(n, axis=2, keepdims=True); return np.clip(c, 0, 255).astype(np.uint8), (n * 127.5 + 127.5).astype(np.uint8)
+
+HANDS_M = [(0, .82, .25, 1), (.76, .82, 1, 1)]; HANDS_F = [(0, 0, .19, .30), (.81, 0, 1, .30)]
+def inv(f): return lambda a: 1 - f(a)
+# Nobody may carry a real name, badge, flag or brand, or read as police or a fire service. None of them is made after an actor.
 CAST = {
-    # you: a lifeboat mechanic. The denim taken to a dark sea-navy work jacket, an orange crew shirt, brown boots
-    'kit':      {'src': 'Adults/Male_Adult_12', 'size': {'body': 1536, 'head': 768}, 'q': 82, 'ops': {'body': [
-                 tint((205, 88, 30), 1, TEE, .7), tint((92, 62, 40), 1, SHOES_KIT, .8),
-                 tint((33, 46, 60), 1, both(both(box(.30, .11, .70, .84, 2), notbox(*HANDS_KIT)), lambda a: 1 - SHOES_KIT(a)), .8), tint((34, 47, 61), 1, either(box(0, .43, .30, .83, 2), box(.70, .43, 1, .83, 2)), .8),
-                 tint((62, 58, 53), 1, either(box(0, 0, .30, .43, 2), box(.70, 0, 1, .43, 2)), .75), grime(.5, 4, where=notbox(*HANDS_KIT)), grime(.22, 9)]}},
-    # the engineer on the speaking pipes: the reflective waistcoat in lifeboat orange over grey-green overalls
-    'morwenna': {'src': 'Professions/Construction_Female_01', 'ops': {'body': [tint((214, 92, 28), 1, hue(40, 70, .35), .9), tint((54, 72, 74), 1, hue(190, 250, .3), .9), grime(.35, 2)], 'helmet': [grime(.4, 6)]}},
-    # the Harbourmaster: her own claret tweed and spectacles
-    'vane':     {'src': 'Professions/Business_Female_02', 'ops': {'body': [mul((.92, .84, 1.02), hue(330, 30, .3))]}},
-    # the Wreckers: tarred oilskins, a docker, a masked stoker, and the foreman who does the rounds
-    'lampman':  {'src': 'Professions/Fire_Male_02', 'skip': ['opacity'], 'ops': {
-                 'body': [heal(.435, .215, .555, .262), heal(.085, .565, .185, .66), heal(.81, .565, .915, .66), tint((58, 52, 40), 1, hue(28, 70, .4), .85), tint((128, 112, 82), 1, both(white, box(0, .1, 1, .88)), .9), grime(.55, 3)],
-                 'helmet': [heal(.40, .86, .49, .985), tint((52, 47, 38), 1, hue(28, 75, .4), .8), grime(.5, 5)]}},
-    'stoker':   {'src': 'Professions/Fire_Male_07', 'skip': ['opacity'], 'ops': {
-                 'body': [heal(.10, .565, .205, .66), heal(.80, .565, .905, .66), tint((112, 58, 34), 1, hue(28, 75, .4), .9), tint((120, 104, 76), 1, both(white, box(0, .1, 1, .88)), .85), mul((.92, .86, .78)), grime(.5, 7)],
-                 'helmet': [tint((86, 50, 34), 1, hue(28, 75, .4), .85), grime(.5, 8)], 'mask': [tint((74, 60, 44), 1, hue(350, 40, .4), .9), grime(.3, 2)]}},
-    'hand':     {'src': 'Professions/Delivery_Male_01', 'ops': {'body': [tint((70, 74, 58), 1, hue(335, 20, .45), 1.05), grime(.55, 11, where=notbox((0, .82, .26, 1), (.74, .82, 1, 1)))], 'head': [grime(.18, 3)]}},
-    'foreman':  {'src': 'Adults/Male_Adult_05', 'ops': {'body': [mul((.55, .47, .40), notskin2), grime(.4, 12)]}},
-    # the prisoners
-    'denzil':   {'src': 'Professions/Gardener_Male_01', 'ops': {'body': [grime(.45, 13)]}},
-    'jago':     {'src': 'Professions/Construction_Male_03', 'skip': ['tools'], 'ops': {'body': [tint((104, 70, 46), 1, hue(190, 250, .3), .9), grime(.5, 14)], 'helmet': [grime(.5, 15)]}},
-    'tamsin':   {'src': 'Adults/Female_Adult_07', 'ops': {'body': [grime(.5, 16, where=notskin2)]}},
-    # not a person in the game: the bare athletic body the rigs' plates are measured on and their under-suit is made from
-    'under':    {'src': 'Professions/Sports_Male_01', 'bare': True, 'size': {'body': 256, 'head': 128}},
+    'marlow': {'src': 'Adults/Male_Adult_05', 'gear': 'marlow', 'scale': 1.03, 'puff': {'spine': .020, 'upperarm': .016, 'lowerarm': .010, 'clavicle': .016, 'pelvis': .012, 'thigh': .010, 'calf': .008}, 'size': {'body': 1024, 'head': 768}, 'q': 84, 'ops': {'body': [
+                 tint((52, 60, 36), 1, hue(70, 160, .12, .06), .55), tint((224, 208, 170), 1, hue(28, 52, .22, .45), .9), grime(.35, 4, where=notbox(*HANDS_M)), tint((86, 58, 40), 1, either(*[box(*b, 2) for b in HANDS_M]), .7)]}},
+    'dez':    {'src': 'Adults/Male_Adult_04', 'gear': 'dez', 'scale': 1.0, 'puff': {'thigh': -.006, 'calf': -.008, 'upperarm': -.006, 'spine': -.004}, 'size': {'body': 1024, 'head': 768}, 'q': 84, 'ops': {'body': [
+                 tint((52, 52, 60), 1, both(either(box(0, 0, .29, .42, 2), box(.71, 0, 1, .42, 2)), lambda a: np.ones(a.shape[:2], np.float32)), .9), heal(.475, .50, .528, .575), tint((206, 36, 116), 1, hue(170, 215, .3, .12), .7), mul((1.25, 1.22, 1.35), box(.34, 0, .67, .84, 3))]}},
+    'pip':    {'src': 'Adults/Female_Adult_12', 'gear': 'pip', 'scale': .915, 'puff': {'spine': -.004}, 'size': {'body': 1024, 'head': 768}, 'q': 84, 'ops': {'body': [
+                 heal(.52, .555, .61, .645), tint((238, 238, 230), 1, both(either(hue(90, 160, .3, .15), hue(270, 330, .3, .15)), box(.33, 0, .67, .9)), .3), tint((222, 164, 30), 1.0, both(both(either(box(.325, 0, .675, .84, 2), box(0, .27, 1, .505, 2)), inv(hue(5, 40, .25, .35, 3))), lambda a: 1 - white(a)), .42),
+                 tint((92, 112, 128), 1, either(box(0, .50, .32, .775, 2), box(.68, .50, 1, .775, 2)), .7), tint((226, 226, 220), 1, either(box(0, .765, .34, 1, 2), box(.66, .765, 1, 1, 2)), .35), tint((240, 236, 226), 1.0, both(either(box(.15, 0, .34, .235, 2), box(.66, 0, .85, .235, 2)), lambda a: 1 - hue(5, 40, .25, .35)(a)), .35)]}},
+    'ada':    {'src': 'Adults/Female_Adult_14', 'gear': 'ada', 'size': {'body': 1024, 'head': 768}, 'q': 84, 'ops': {'body': [tint((66, 72, 112), 1, both(notbox(*HANDS_F), both(notskin2, lambda a: 1 - either(box(0, .54, .30, 1), box(.70, .54, 1, 1))(a))), .9)],
+                 'head': [tint((168, 164, 160), 1, both(both(box(0, 0, 1, 1), hue(5, 45, .12, .02)), lambda a: 1 - soft(_l(a) > 92, 5)), .5)], 'opacity': [tint((176, 172, 170), 1.05, None, .55)]}},
+    'nell':   {'src': 'Adults/Female_Adult_09', 'ops': {'body': [tint((96, 112, 84), 1, both(notskin2, inv(white)), .9)]}},
+    # those who are against you
+    'clipper': {'src': 'Professions/Wood_Male_01', 'gear': 'clipper', 'ops': {'body': [tint((84, 58, 48), 1, both(notskin2, box(0, 0, 1, 1)), .8), grime(.5, 3, where=notskin2)]}},
+    'clipper2': {'src': 'Professions/Construction_Male_04', 'skip': ['tools', 'helmet'], 'gear': 'clipper', 'ops': {'body': [tint((86, 78, 60), 1, hue(190, 250, .3), .9), tint((126, 92, 70), 1, both(white, box(.2, 0, .8, 1)), .8), grime(.5, 6)]}},
+    'brute':  {'src': 'Professions/Construction_Male_02', 'skip': ['tools'], 'gear': 'brute', 'scale': 1.12, 'puff': {'spine': .05, 'upperarm': .034, 'lowerarm': .022, 'clavicle': .034, 'pelvis': .036, 'thigh': .024, 'calf': .014}, 'ops': {'body': [tint((78, 52, 44), 1, hue(190, 250, .3), .9), grime(.5, 5)], 'helmet': [tint((150, 60, 40), 1, None, .8), grime(.4, 4)]}},
+    'crake':  {'src': 'Adults/Male_Adult_14', 'gear': 'crake', 'scale': 1.24, 'puff': {'spine': .058, 'upperarm': .042, 'lowerarm': .028, 'clavicle': .040, 'pelvis': .036, 'thigh': .026, 'calf': .014}, 'ops': {'body': [mul((.62, .48, .42), notskin2), grime(.5, 12, where=notskin2)]}},
+    'glow':   {'src': 'Professions/Police_Male_02', 'skip': ['pistol', 'equipment', 'opacity'], 'gear': 'glow', 'puff': {'thigh': -.004}, 'ops': {'body': [heal(.43, .245, .57, .32), heal(.39, .42, .49, .475), mul((1.5, 1.35, 1.95)), tint((28, 196, 214), 1.2, either(box(.28, .39, .72, .404, 1), box(0, .40, .33, .412, 1), box(.67, .40, 1, .412, 1), box(.05, .93, .3, .94)), .3)], 'helmet': [mul((1.5, 1.35, 1.95))]}},
+    'glow2':  {'src': 'Adults/Male_Adult_18', 'gear': 'glow', 'ops': {'body': [tint((52, 48, 70), 1, both(notskin, notbox(*HANDS_M)), .8)]}},
+    'hem':    {'src': 'Professions/Sports_Male_01', 'patch': hem, 'skip': ['opacity'], 'size': {'body': 768, 'head': 384}},
+    'hembig': {'src': 'Professions/Sports_Male_01', 'patch': hem, 'skip': ['opacity'], 'scale': 1.22, 'size': {'body': 768, 'head': 384}, 'puff': {'spine': .05, 'upperarm': .05, 'lowerarm': .046, 'clavicle': .04, 'pelvis': .03, 'thigh': .034, 'calf': .03, 'neck': .03, 'hand': .012}},
+    # families and friends
+    'benny':  {'src': 'Professions/Construction_Male_02', 'skip': ['tools'], 'ops': {'body': [tint((70, 86, 62), 1, hue(190, 250, .3), .9), grime(.4, 8)], 'helmet': [tint((206, 194, 160), 1, None, .8)]}},
+    'jo':     {'src': 'Adults/Female_Adult_11'},
+    'win':    {'src': 'Adults/Male_Adult_12', 'ops': {'body': [tint((120, 86, 60), 1, both(box(0, .10, 1, .86), hue(190, 250, .15, .05)), .8)]}},
+    'mags':   {'src': 'Adults/Female_Adult_04'},
+    'mum':    {'src': 'Professions/Medical_Female_02', 'ops': {'body': [blur(.0, .0, .0, .0) if False else (lambda a: a)]}},
+    'teo':    {'src': 'Children/Male_Child_01', 'scale': 1.0, 'ops': {'body': [heal(.38, .52, .62, .82), tint((206, 96, 62), 1, hue(185, 245, .4, .15), .9)]}},
+    # people of the streets
+    'pa': {'src': 'Adults/Male_Adult_13'}, 'pb': {'src': 'Adults/Female_Adult_05'}, 'pc': {'src': 'Adults/Male_Adult_10'}, 'pd': {'src': 'Children/Female_Child_02'}, 'pe': {'src': 'Professions/Business_Female_01'}, 'pf': {'src': 'Adults/Male_Adult_18'},
 }
+for _k in ('pa', 'pb', 'pc', 'pd', 'pe', 'pf'): CAST[_k]['size'] = {'body': 512, 'head': 256, 'opacity': 256}
