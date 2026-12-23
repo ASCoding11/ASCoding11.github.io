@@ -19,7 +19,10 @@ def front(R, xa, xb, H, C0, wins, dr, wall=('paint', '#d8d2c2'), stone=('out:mar
         R.glass((b, wy[0], .15), (a, wy[0], .15), (a, top, .15), (b, top, .15)); R.window((a, wy[0], .02), (b, wy[0], .02), (b, top, .02), (a, top, .02), bars=(n, rows))
     if not dr: return
     a, b = dr; m = (a + b) / 2; two = b - a > 1.6; leafs = [(names[0], m - (b - a) / 4 + .01, -1), (names[1], m + (b - a) / 4 - .01, 1)] if two else [(names[0], m, 1)]
+    n0 = len(R.F)
     for nm, x, s in leafs: door(R, nm, x, .15, PI, (b - a) / (2 if two else 1) - .06, dh, style, metal, msurf, side=-s, swing=1.5 * s, lock=lock)
+    for f in R.F[n0:]:   # the street's side of the leaves is lit by the street
+        if f.N[..., 2].mean() < -.7: f.out = True
     R.box(m, dh, .15, b - a, .1, .1, msurf, metal, bevel=.005); R.glass((b, dh + .1, .15), (a, dh + .1, .15), (a, top, .15), (b, top, .15)); R.window((a, .1, .02), (b, .1, .02), (b, top, .02), (a, top, .02), bars=(2, 1)); R.box(m, -.02, .15, b - a, .028, .34, msurf, metal, bevel=.004)
 def namesign(s, w=1400, h=90, bg='#2a2f33', col='#e2c27c', name='PlayfairDisplay', k=.84): im = Image.new('RGB', (w, h), bg); d = ImageDraw.Draw(im); text(d, (w / 2, h * .52), s, fit(d, s, name, w * .96, h * k), col); return im
 def bay(R, xa, xb, H, h, sh, brick='#7d5a4c', stone='out:brickwall', link='bay', tint='#8f9a96', sign=None, wall=('brickwall', '#96705e'), sh_h=3.3):   # a shutter in a wall: (xa, xb) its room, sh its opening
