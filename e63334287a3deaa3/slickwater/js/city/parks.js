@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 2, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
+  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 3, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
   K.add = function (id, o) { K.own[id] = Object.assign(K.own[id] || {}, o); };
 
   // ------------------------------------------------------------------ what lies there
@@ -38,6 +38,7 @@
   row('sand', 11, ['dirt', '#c4b08a', 0.98, 0, 0.6]);
   row('pale', 6, ['pavers', '#b3ada1', 0.7, 0, 0.7]);           // granite, light
   row('line', 13, ['pavers', '#c9c8c0', 0.8, 0, 3]);            // paint on a court
+  row('yline', 5, ['pavers', '#c8a02c', 0.8, 0, 3]);           // the line down a bicycle path
   row('dark', 6, ['pavers', '#6b6a67', 0.7, 0, 0.8]);           // granite, dark
 
   // ------------------------------------------------------------------ a park's data
@@ -51,6 +52,14 @@
       fill([[s[0], s[1], s[2], s[3], s[2] + nx * r, s[3] + nz * r, s[0] + nx * r, s[1] + nz * r]], w, h, function (i) { var x = (i % w + 0.5) * 50, z = (Math.floor(i / w) + 0.5) * 50, t = ((x - s[0]) * nx + (z - s[1]) * nz) / r; R[i] = 6; Y[i] = s[6] + (s[5] - s[6]) * Math.max(0, Math.min(1, t)); I[i] = 0; });
     });
     (p.own.ground || []).forEach(function (g) { if (g[3]) return; var c = MAT[g[0]][1]; fill([g[2].map(function (v, i) { return (v - b[i & 1]) * 100; })], w, h, function (i) { R[i] = c; Y[i] = g[1] * 100; if (g[1]) p.hilly = true; }); });
+    hills(p);
+  }
+  function hills(p) { var H = p.own.h, b = p.b, i; if (!H) return; p.hilly = true; for (i = 0; i < p.R.length; i++) if (p.R[i] !== 255) p.Y[i] += Math.round(H(b[0] + (i % p.w + 0.5) / 2, b[1] + (Math.floor(i / p.w) + 0.5) / 2) * 100); }
+  // the city's own ground (and its walls) inside [x0, z0, x1, z1] goes away: the park stands on something else there
+  function erase(t, p) {
+    var g = t.ground && t.ground.geometry, l = p.own.erase; if (!l || !g || !g.index) return; var A = g.attributes.aP, X = g.index.array, i, j, hit = false, x, z;
+    for (i = 0; i < X.length; i += 3) { x = (A.getX(X[i]) + A.getX(X[i + 1]) + A.getX(X[i + 2])) / 192 + t.x0 + 128; z = (A.getZ(X[i]) + A.getZ(X[i + 1]) + A.getZ(X[i + 2])) / 192 + t.z0 + 128; for (j = 0; j < l.length; j++) if (x > l[j][0] && z > l[j][1] && x < l[j][2] && z < l[j][3]) { X[i + 1] = X[i + 2] = X[i]; hit = true; } } if (hit) g.index.needsUpdate = true;
+    for (j = 0; j < l.length; j++) for (z = Math.max(l[j][1], t.z0) * 2; z < Math.min(l[j][3], t.z0 + 256) * 2; z++) for (x = Math.max(l[j][0], t.x0) * 2; x < Math.min(l[j][2], t.x0 + 256) * 2; x++) if (p.R[p.cell(x / 2 + 0.1, z / 2 + 0.1)] === 255 || p.cell(x / 2 + 0.1, z / 2 + 0.1) < 0) t.kinds[(z - t.z0 * 2) * 512 + x - t.x0 * 2] = 255;
   }
   // every cell whose middle lies inside the rings (even-odd), a line at a time
   function fill(rings, w, h, fn) {
@@ -68,7 +77,7 @@
   function patch(t, p) {
     var b = p.b, x0 = Math.max(b[0], t.x0), x1 = Math.min(b[2], t.x0 + 256), z0 = Math.max(b[1], t.z0), z1 = Math.min(b[3], t.z0 + 256); if (x0 >= x1 || z0 >= z1) return;
     for (var z = z0 * 2; z < z1 * 2; z++) for (var x = x0 * 2; x < x1 * 2; x++) { var c = p.R[(z - b[1] * 2) * p.w + x - b[0] * 2], o = (z - t.z0 * 2) * 512 + x - t.x0 * 2; if (c !== 255 && t.kinds[o] !== 254) t.kinds[o] = c; }
-    if (p.hilly) (t.gbHills = t.gbHills || []).push(p);
+    erase(t, p); if (p.hilly) (t.gbHills = t.gbHills || []).push(p);
   }
   var floor0 = C.floor;
   C.floor = function (x, z) {
@@ -79,7 +88,7 @@
   // ------------------------------------------------------------------ the ground
   function ground(p) {
     var b = p.J.b, cx = Math.round((b[0] + b[2]) / 2), cz = Math.round((b[1] + b[3]) / 2), V = [], X = [], n = 0, ang = p.J.ang || 0;
-    function vert(x, y, z, k, nx, ny, nz) { V.push(x, y, z, k, nx, ny, nz); return n++; }
+    var H = p.own.h; function vert(x, y, z, k, nx, ny, nz) { if (H) { var u = H(x + cx, z + cz); if (ny) { nx = u - H(x + cx + 0.6, z + cz); nz = u - H(x + cx, z + cz + 0.6); var nl = Math.hypot(nx, 0.6, nz); nx /= nl; nz /= nl; ny = 0.6 / nl; } y += u; } V.push(x, y, z, k, nx, ny, nz); return n++; }
     function piece(m, y, rings, raw) {
       var c = MAT[m] || MAT.conc, k = c[0] * 256 + Math.round(ang / 90 * 252), outer = [], holes = [], all = [], base = n, Y = 0.15 + y + (raw ? 0 : 0.016);
       rings.forEach(function (r, j) { var q = []; for (var i = 0; i < r.length; i += 2) { var v = new T.Vector2(raw ? r[i] - cx : r[i] / 100 + b[0] - cx, raw ? r[i + 1] - cz : r[i + 1] / 100 + b[1] - cz); q.push(v); all.push(v); } if (j) holes.push(q); else outer = q; });
@@ -92,7 +101,7 @@
     }
     p.J.g.forEach(function (g) { if (g[0] !== 'none') piece(g[0], g[1] / 100, g.slice(2)); }); (p.own.ground || []).forEach(function (g) { piece(g[0], g[1], [g[2]], true); }); (p.paint || []).forEach(function (g) { piece('line', g[1], [g[0]], true); });
     if (!n) return; var buf = new ArrayBuffer(n * 12), S = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf); for (var i = 0; i < n; i++) { for (var j = 0; j < 3; j++) { S[i * 6 + j] = Math.round(V[i * 7 + j] * 64); N[i * 12 + 8 + j] = Math.round(V[i * 7 + 4 + j] * 127); } U[i * 6 + 3] = V[i * 7 + 3]; }
-    var r = Math.max(b[2] - b[0], b[3] - b[1]) / 2 + 4, m = G.ground({ v: buf, i: n > 65535 ? new Uint32Array(X) : new Uint16Array(X), n: n }, new T.Box3(new T.Vector3(-r, -4, -r), new T.Vector3(r, 12, r)));
+    var r = Math.max(b[2] - b[0], b[3] - b[1]) / 2 + 4, m = G.ground({ v: buf, i: n > 65535 ? new Uint32Array(X) : new Uint16Array(X), n: n }, new T.Box3(new T.Vector3(-r, -4, -r), new T.Vector3(r, 24, r)));
     m.material = groundMat(); m.name = 'park ' + p.id; m.position.set(cx, 0, cz); m.updateMatrix(); C.root.add(m); m.updateMatrixWorld(true); p.ground = m; p.tris = X.length / 3;
   }
   // (the tiles' own material, drawn a hair nearer, so that it lies on their ground at any distance)
@@ -117,7 +126,7 @@
       for (i = 0; i < q.length; i += 2) { x0 = Math.min(x0, q[i]); x1 = Math.max(x1, q[i]); z0 = Math.min(z0, q[i + 1]); z1 = Math.max(z1, q[i + 1]); }
       for (var z = z0 + st * 0.4; z < z1; z += st) for (var x = x0 + st * 0.4; x < x1; x += st) {
         var a = b[0] + (x + (h(x, z, 1) - 0.5) * st * 0.8) / 100, c = b[1] + (z + (h(z, x, 2) - 0.5) * st * 0.8) / 100, o = p.cell(a, c); if (o < 0 || p.I[o] !== p.job + 1 || p.I[p.cell(a + 0.35, c)] !== p.job + 1 || p.I[p.cell(a - 0.35, c)] !== p.job + 1 || p.I[p.cell(a, c + 0.35)] !== p.job + 1 || p.I[p.cell(a, c - 0.35)] !== p.job + 1) continue;
-        var u = h(a, c, 3), n = 1; while (n < B.length - 1 && u > B[n][1]) { u -= B[n][1]; n++; } var e = B[n]; if (!e) continue; var s = e[2] * (1 - e[3] / 2 + e[3] * h(a, c, 4)), v = 0.85 + 0.3 * h(a, c, 5); S.add(e[0], a, y, c, h(a, c, 6) * TAU, s, s, P.tint(v * (0.94 + 0.12 * h(a, c, 7)), v, v * 0.95));
+        var u = h(a, c, 3), n = 1; while (n < B.length - 1 && u > B[n][1]) { u -= B[n][1]; n++; } var e = B[n]; if (!e) continue; var s = e[2] * (1 - e[3] / 2 + e[3] * h(a, c, 4)), v = 0.85 + 0.3 * h(a, c, 5); S.add(e[0], a, p.own.h ? p.y(a, c) : y, c, h(a, c, 6) * TAU, s, s, P.tint(v * (0.94 + 0.12 * h(a, c, 7)), v, v * 0.95));
       }
     }
     return true;
