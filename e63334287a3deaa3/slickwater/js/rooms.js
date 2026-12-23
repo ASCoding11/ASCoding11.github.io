@@ -42,7 +42,7 @@
   ].join('\n');
   var patch0 = S.patchFog;
   S.patchFog = function () {
-    patch0(); var C = T.ShaderChunk, k; C.lights_fragment_maps = C.lights_fragment_maps.replace('radiance *= roomK;', 'radiance = radiance * roomK + roomMirror( cameraPosition + vFogDir, inverseTransformDirection( reflect( - geometryViewDir, geometryNormal ), viewMatrix ) );');
+    patch0(); var C = T.ShaderChunk, k; C.lights_fragment_maps = C.lights_fragment_maps.replace(/\bradiance \*= roomK;/, 'radiance = radiance * roomK + roomMirror( cameraPosition + vFogDir, inverseTransformDirection( reflect( - geometryViewDir, geometryNormal ), viewMatrix ) );');
     for (k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) Object.assign(T.ShaderLib[k].uniforms, U); Object.assign(T.UniformsLib.fog, U);
   };
   var rooms0 = S.rooms, inK = 0;

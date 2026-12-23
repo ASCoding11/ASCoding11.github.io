@@ -86,7 +86,7 @@
     var c = R.cp, mm = R.cur, id = c ? c.id : mm && mm.id; if (!id) return; var s = c ? c.step : 0; tidy('retry');
     RP.Game.go(c || door(L[id].at) || G.player.pos, { fresh: true, then: function () { var p = G.player; if (c) { p.hp = c.hp; p.armour = c.armour; unkit(p, c.kit); } R.start(id, s); } });
   };
-  R.quit = function () { G.over = false; tidy('quit'); R.cp = null; };
+  R.quit = function () { G.over = false; tidy('quit'); R.cp = null; if (RP.Talk) RP.Talk.hush(); if (RP.HUD.cardT > 0.05) RP.HUD.cardT = 0.05; };
 
   // Agent 00X's old names, which some of the copied files still use
   R.interactable = function (label, at, r, fn) { RP.Use.add({ id: 'run', at: at, r: r, label: label, fn: function () { RP.Use.del('run'); fn(); } }); };
