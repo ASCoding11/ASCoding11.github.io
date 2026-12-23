@@ -1,10 +1,10 @@
 /*
  * 6. Shopping List: a taxi with a man in it, a rubbish truck with a crew, an armoured van with a fence, and milk. How to write: the top of js/talk.js.
- * Saved for later: gusbridge (he told you about the walkway; mission 12), crewfed / crewrobbed (mission 10).
+ * Saved for later: gusbridge (he told you about the raised road; mission 12), crewfed / crewrobbed (mission 10).
  */
 RP.Talk.write('shopping-list', `
 == open story
-nell: It was in with his receipts. His writing. "Taxi. Something armoured. Rubbish truck. Milk."
+nell: It was in with his receipts. His writing. "Taxi. Something armored. Garbage truck. Milk."
   > Estaba con sus recibos. Es su letra. «Taxi. Algo blindado. Camión de basura. Leche».
 jonah: Is that a plan or a week?
   > ¿Eso es un plan o una semana?
@@ -44,14 +44,16 @@ gus: You brake late. I like that. Shows you trust the thing.
   > Seguir manejando
 
 == gusjob
-gus: Forty years I inspected bridges. Know what's wrong with most of them? People.
-  > Cuarenta años inspeccioné puentes. ¿Sabes qué tienen de malo? La gente.
-gus: Brooklyn Bridge, now. That walkway up the middle? Everyone says it won't take a car.
-  > Mira el puente de Brooklyn. ¿El paso de peatones de en medio? Todos dicen que no aguanta un carro.
-jonah: Will it?
-  > ¿Lo aguanta?
-gus: One. If you don't stop. I wrote it down in 1988 and nobody's ever read it.
-  > Uno. Si no te paras. Lo escribí en 1988 y nadie lo ha leído nunca.
+gus: I inspect the bridges. All of them. Forty years. On Friday they retired me.
+  > Yo inspecciono los puentes. Todos. Cuarenta años. El viernes me jubilaron.
+gus: On Monday they shut every one. For inspection. So who's inspecting them?
+  > El lunes los cerraron todos. Por inspección. ¿Y quién los inspecciona?
+jonah: What's wrong with them?
+  > ¿Qué tienen?
+gus: Nothing! I know every rivet! It's that raised road by the river I'd worry about.
+  > ¡Nada! ¡Conozco cada remache! La que me preocupa es la autopista elevada del río.
+gus: It'll hold anything, if you don't stop. I wrote that down in 1988. Nobody's ever read it.
+  > Aguanta lo que sea, si no te paras. Lo escribí en 1988. Nadie lo ha leído nunca.
 [save gusbridge]
 
 == gusout
@@ -68,8 +70,10 @@ gus: I inspected things for forty years. That's not how we said it.
 == gusend story
 gus: This isn't the airport.
   > Esto no es el aeropuerto.
-jonah: No. But there's a bus from right there, and it's faster. Honestly.
-  > No. Pero de ahí mismo sale un autobús y es más rápido. De verdad.
+jonah: No. But there's a boat from right there. The bridges are shut.
+  > No. Pero de ahí mismo sale un barco. Los puentes están cerrados.
+gus: Don't you talk to me about the bridges.
+  > A mí no me hables de los puentes.
 gus: What do I owe you?
   > ¿Cuánto te debo?
 jonah: Tell her congratulations.
@@ -84,9 +88,21 @@ mara phone: You stole a taxi and got to know the passenger.
   > Te robaste un taxi y te hiciste amigo del pasajero.
 jonah: He started it.
   > Empezó él.
+== between2 chat
+jonah: There's garbage on every corner. How do I find one truck?
+  > Hay basura en cada esquina. ¿Cómo encuentro un solo camión?
+mara phone: Look for the corners with no garbage.
+  > Busca las esquinas sin basura.
+== between3 chat
+nell phone: They'll be hungry, that crew. They start at five.
+  > Esa cuadrilla ha de tener hambre. Empiezan a las cinco.
+jonah: Are you telling me how to rob them?
+  > ¿Me estás diciendo cómo robarles?
+nell phone: I'm telling you they like the pastrami.
+  > Te estoy diciendo que les gusta el pastrami.
 
 == crew story
-crew: Morning. You're in the way of the rubbish.
+crew: Morning. You're in the way of the garbage.
   > Buenas. Le estorba a la basura.
 ? 0
 - Offer them Nell's lunch for the truck -> lunch
@@ -131,16 +147,16 @@ jonah: It handles like a building.
   > Se maneja como un edificio.
 odell phone: Did you get the milk?
   > ¿Trajiste la leche?
-jonah: I'm in a rubbish truck, Odell.
+jonah: I'm in a garbage truck, Odell.
   > Voy en un camión de basura, Odell.
-odell phone: There's shops.
+odell phone: There's stores.
   > Hay tiendas.
 [wait 1.4]
-mara phone: What would he want a rubbish truck for?
+mara phone: What would he want a garbage truck for?
   > ¿Para qué querría él un camión de basura?
 jonah: Nobody stops one. Nobody even looks at one.
   > Nadie los para. Nadie siquiera los mira.
-mara phone: ... That's quite clever.
+mara phone: ... That's pretty smart.
   > ... Eso es bastante listo.
 jonah: Me or him?
   > ¿Yo o él?
@@ -151,7 +167,7 @@ mara phone: I'll think about it.
 someone: Just the milk?
   > ¿Nada más la leche?
 == yard story
-mara: Six guards, one fence, one armoured van. It's in the corner with its nose out.
+mara: Six guards, one fence, one armored van. It's in the corner with its nose out.
   > Seis guardias, una reja, un camión blindado. Está en la esquina, de frente.
 fenn radio: I can be Bastion. I've got their voice. It's mostly sighing.
   > Puedo ser Bastion. Ya me sé su voz. Casi todo es suspirar.
@@ -164,7 +180,7 @@ fenn radio: I can be Bastion. I've got their voice. It's mostly sighing.
   > Directo por la reja
 
 == order
-fenn radio: Yard, this is Control. *Sigh.* Bring out the armoured. Form nine.
+fenn radio: Yard, this is Control. *Sigh.* Bring out the armored. Form nine.
   > Patio, aquí Control. *Suspiro.* Saquen el blindado. Formulario nueve.
 bastion radio: What's form nine?
   > ¿Qué es el formulario nueve?
@@ -200,9 +216,9 @@ mara: Forms.
   > Formularios.
 
 == home1 chat
-jonah phone: Have you got the radio on?
+jonah phone: You got the radio on?
   > ¿Traes la radio prendida?
-mara: It's armoured. It hasn't got a radio. It's got a slot.
+mara: It's armored. It doesn't have a radio. It has a slot.
   > Está blindado. No tiene radio. Tiene una ranura.
 [wait 1]
 jonah phone: He used to sing in the car. Remember?
@@ -220,12 +236,35 @@ jonah phone: Do you know the other half?
 mara: I looked it up, once. It's not as good.
   > La busqué una vez. No es tan buena.
 
+== home3 chat
+jonah phone: What's it like to drive?
+  > ¿Y qué tal se maneja?
+mara: Like moving a bank.
+  > Como mudar un banco.
+[wait 1]
+mara: A man at the lights just saluted me.
+  > Un señor en el semáforo me hizo un saludo militar.
+jonah phone: What did you do?
+  > ¿Y qué hiciste?
+mara: I saluted. What was I going to do?
+  > Lo saludé. ¿Qué iba a hacer?
+== home4 chat
+odell phone: Somebody just called asking for their van.
+  > Llamó alguien preguntando por su camioneta.
+mara: What did you say?
+  > ¿Qué le dijiste?
+odell phone: I said what van. He said the gray one. I said define gray.
+  > Le dije: ¿qué camioneta? Dijo: la gris. Le dije: defina gris.
+[wait 0.8]
+odell phone: He's gone to look it up.
+  > Fue a buscarlo en el diccionario.
+
 == end story
-odell: Taxi. Armoured. Rubbish. That's three things I'll have to deny knowing about.
+odell: Taxi. Armored. Garbage. That's three things I'll have to deny knowing about.
   > Taxi. Blindado. Basura. Tres cosas que voy a tener que negar.
 {?milk} jonah: And milk.
   > Y leche.
-{?milk} odell: ... Semi-skimmed. Good lad.
+{?milk} odell: ... Two percent. Good boy.
   > ... Semidescremada. Buen muchacho.
 {?!milk} odell: Where's the milk?
   > ¿Y la leche?
@@ -234,6 +273,6 @@ odell: Taxi. Armoured. Rubbish. That's three things I'll have to deny knowing ab
 [wait 0.8]
 mara: He wrote a shopping list for a robbery, and he never did it. He never told us either.
   > Escribió la lista de compras de un robo que nunca hizo. Y nunca nos dijo.
-nell: He was going to do it alone, love. That's why he never did it.
+nell: He was going to do it alone, hon. That's why he never did it.
   > Iba a hacerlo solo, mi vida. Por eso nunca lo hizo.
 `);

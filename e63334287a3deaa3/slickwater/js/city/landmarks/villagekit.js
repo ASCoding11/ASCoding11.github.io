@@ -37,8 +37,21 @@
   // which side of an outline faces a point best
   V.facing = function (P, x, z) { P = L.wound(P); var n = P.length / 2, best = 0, bd = 1e9; for (var i = 0; i < n; i++) { var j = (i + 1) % n, dx = P[j * 2] - P[i * 2], dz = P[j * 2 + 1] - P[i * 2 + 1], l = Math.hypot(dx, dz); if (l < 2.5) continue; var t = Math.max(0, Math.min(1, ((x - P[i * 2]) * dx + (z - P[i * 2 + 1]) * dz) / l / l)), d = Math.hypot(P[i * 2] + dx * t - x, P[i * 2 + 1] + dz * t - z); if (((x - P[i * 2]) * dz - (z - P[i * 2 + 1]) * dx) < 0) d += 50; if (d < bd) { bd = d; best = i; } } return best; };
 
+  // what you bump into and stand on: the outline P (in the frame in hand) from y0 to y1, as one box where it is about a rectangle, else a thin wall along each side.
+  // An ordinary building that is left out takes its walls with it, so every hand-made one needs this: V.body does it itself, and every prism and big box of
+  // ours that has a cut gets it from V.harden (at the end of villagesmore.js)
+  V.hard = function (k, P, y0, y1) {
+    var m = k.m, W = [], i, j, A = 0, best = 0, u = 1, v = 0, n; for (i = 0; i < P.length; i += 2) W.push(m ? m[0] + P[i] * m[2] + P[i + 1] * m[3] : P[i], m ? m[1] - P[i] * m[3] + P[i + 1] * m[2] : P[i + 1]); if (m) { y0 += m[4]; y1 += m[4]; } if (y0 < 1) y0 = -1;
+    W = L.wound(W); n = W.length / 2; for (i = 0; i < n; i++) { j = (i + 1) % n; var dx = W[j * 2] - W[i * 2], dz = W[j * 2 + 1] - W[i * 2 + 1], l = Math.hypot(dx, dz); A += W[i * 2] * W[j * 2 + 1] - W[j * 2] * W[i * 2 + 1]; if (l > best) { best = l; u = dx / l; v = dz / l; } }
+    var a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (i = 0; i < n; i++) { var s = W[i * 2] * u + W[i * 2 + 1] * v, t = -W[i * 2] * v + W[i * 2 + 1] * u; a = Math.min(a, s); b = Math.max(b, s); c = Math.min(c, t); d = Math.max(d, t); }
+    if (Math.abs(A) / 2 > 0.95 * (b - a) * (d - c)) { var x = (a + b) / 2, z = (c + d) / 2; k.solids.push({ x: x * u - z * v, z: x * v + z * u, hx: (b - a) / 2, hz: (d - c) / 2, y0: y0, y1: y1, yaw: Math.atan2(-v, u), mat: 'stone', kind: 'building' }); return; }
+    for (i = 0; i < n; i++) { j = (i + 1) % n; dx = W[j * 2] - W[i * 2]; dz = W[j * 2 + 1] - W[i * 2 + 1]; l = Math.hypot(dx, dz); if (l < 0.1) continue; var nx = dz / l, nz = -dx / l; if (V.inside(W, W[i * 2] + dx / 2 + nx * 0.05, W[i * 2 + 1] + dz / 2 + nz * 0.05)) { nx = -nx; nz = -nz; } k.solids.push({ x: W[i * 2] + dx / 2 - nx * 0.15, z: W[i * 2 + 1] + dz / 2 - nz * 0.15, hx: l / 2, hz: 0.15, y0: y0, y1: y1, yaw: Math.atan2(-nx, -nz), mat: 'stone', kind: 'building', face: true }); }
+  };
+  V.inside = function (P, x, z) { var r = false, n = P.length / 2, i, j; for (i = 0, j = n - 1; i < n; j = i++) { var a = P[i * 2 + 1], b = P[j * 2 + 1]; if (a > z !== b > z && x < (P[j * 2] - P[i * 2]) * (z - a) / (b - a) + P[i * 2]) r = !r; } return r; };
+  V.first = L.list.length; V.mine = function (o) { return !!o.hard; };
+  V.harden = function () { var l = L.list.slice(V.first); (L.before = L.before || []).push(function () { l.forEach(function (o) { if (!o.shell || !(o.cut && o.cut.length || o.id === 'squareBacks')) return; var f = o.shell; o.hard = true; o.shell = function (k) { var p = k.prism, b = k.box; k.prism = function (P, y0, y1) { if (y1 - y0 > 1.5) V.hard(this, P, y0, y1); return p.apply(this, arguments); }; k.box = function (x, z, w, d, y0, y1, s, q) { if (w > 3 && d > 3 && y1 - y0 > 2) { var c = Math.cos(q && q.yaw || 0), e = Math.sin(q && q.yaw || 0), h = function (i, j) { return [x + i * w / 2 * c + j * d / 2 * e, z - i * w / 2 * e + j * d / 2 * c]; }; V.hard(this, [].concat(h(-1, -1), h(1, -1), h(1, 1), h(-1, 1)), y0, y1); } return b.apply(this, arguments); }; try { return f(k); } finally { o.hit = k.solids; k.prism = p; k.box = b; } }; }); }); };
   V.body = function (k, P, H, o) {
-    o = o || {}; P = L.wound(P); var n = P.length / 2, i, f = o.fronts || [];
+    o = o || {}; P = L.wound(P); if (o.hard !== false) V.hard(k, P, 0, H); var n = P.length / 2, i, f = o.fronts || [];
     for (i = 0; i < n; i++) { if (f.indexOf(i) >= 0) continue; var j = (i + 1) % n, back = (o.rear || []).indexOf(i) >= 0; k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], 0, H, back ? o.rearS || 'vRear' : o.s || 'vParty', back ? { b: 4 } : null); }
     k.cap(P, H, o.roof || 'vTar'); if (o.par !== 0) k.parapet(P, H, o.par || 0.7, o.s || 'vParty', 0.3); (o.top || []).forEach(function (t) { k.box(t[0], t[1], t[2], t[3], H, H + t[4], t[6] || o.s || 'vParty', { yaw: t[5] || 0, plain: true, top: 'vTar' }); }); return P;
   };

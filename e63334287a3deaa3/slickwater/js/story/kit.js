@@ -44,7 +44,7 @@
     });
     K.list.push(o.id); RP.missions.register(o); return o;
   };
-  K.clear = function (mm) {
+  K.clear = function (mm) { K.wrong = false;
     if (!mm) return; T.hush(); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
     var me = car(), k; for (k in mm.cars) { var v = mm.cars[k]; if (v === me) v.keep = false; else if (RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); } mm.cars = {};
     for (k in mm.men) K.gone(mm, k); T.as = {}; drivers.length = 0; if (K.now === mm) K.now = null;
@@ -62,7 +62,32 @@
   K.off = function (v) { return Math.hypot(here().x - v.pos.x, here().z - v.pos.z); };
   K.by = function (p, dx, dz) { p = K.at(p); return { x: p.x + dx, z: p.z + dz, yaw: p.yaw || 0 }; };
   // a parking place on the street nearest to p, on its right hand side
-  K.curb = function (p, yaw) { p = K.at(p); var s = RP.Roads && RP.Roads.snap(p.x, p.z, yaw); if (!s) return { x: p.x, z: p.z, yaw: yaw || 0 }; return { x: s.x, y: s.y, z: s.z, yaw: s.yaw }; };
+  K.curb = function (p, yaw) { p = K.at(p); var s = RP.Roads && RP.Roads.snap(p.x, p.z, yaw, null, p.y || 0); if (!s) return { x: p.x, z: p.z, yaw: yaw || 0 }; return { x: s.x, y: s.y, z: s.z, yaw: s.yaw }; };
+  // the raised road along the East River, from its foot at South Street up to the park: metres along it (-1: not on it) and the way it goes there
+  var RIVER = { from: { x: 1240, z: 6395 }, to: { x: 3016, z: 4226 }, P: null };
+  K.river = function (p) {
+    if (!RIVER.P) { var r = RP.Roads.route(RIVER.from.x, RIVER.from.z, RIVER.to.x, RIVER.to.z, 3, 0); if (!r) return { s: -1, yaw: 0 }; RIVER.P = r.P; }
+    var P = RIVER.P, s = 0, b = { s: -1, yaw: 0 }, bd = 40; p = p || (car() ? car().pos : here());
+    for (var i = 0; i < P.length - 2; i += 2) { var dx = P[i + 2] - P[i], dz = P[i + 3] - P[i + 1], l = Math.hypot(dx, dz) || 1e-6, t = Math.max(0, Math.min(1, ((p.x - P[i]) * dx + (p.z - P[i + 1]) * dz) / l / l)), d = Math.hypot(P[i] + dx * t - p.x, P[i + 1] + dz * t - p.z); if (d < bd) { bd = d; b.s = s + l * t; b.yaw = Math.atan2(dx, dz); } s += l; } return b;
+  };
+  K.RIVER = RIVER;
+  // K.wrong: back the way you came. No map sends anybody the wrong way down a one-way road (it would say to go on, 4 km, and round), so for one step (mission 12) the line on the
+  // map, and whoever K.drive drives, goes back down it. Only while a mission says so
+  K.wrong = false;
+  function way(x, z, gx, gz, y0, y1) {
+    var q = K.wrong && K.river({ x: x, z: z }); if (!q || q.s < 30 || K.river({ x: gx, z: gz }).s > 0) return RP.Roads.route(x, z, gx, gz, y0, y1);
+    var rest = RP.Roads.route(1201, 6424, gx, gz, 0, 0), P = RIVER.P, s = 0, back = [], i; if (!rest) return null;
+    for (i = 0; i < P.length - 2; i += 2) { if (s > q.s - 8) break; back.unshift(P[i], P[i + 1]); s += Math.hypot(P[i + 2] - P[i], P[i + 3] - P[i + 1]); }
+    return { P: [x, z].concat(back, rest.P), L: q.s + rest.L, E: [] };
+  }
+  function mapToo() {
+    var S = RP.Gps, find = S && S.find; if (!find || find.story) return;
+    S.find = function (x0, z0, x1, z1, foot) {
+      var a = K.wrong && !foot && K.river({ x: x0, z: z0 }).s > 30 && way(x0, z0, x1, z1, 7, 0); if (!a) return find.apply(S, arguments);
+      for (var P = a.P, m = [0], i = 2; i < P.length; i += 2) m.push(m[m.length - 1] + Math.hypot(P[i] - P[i - 2], P[i + 1] - P[i - 1])); return { P: P, S: m, L: m[m.length - 1], turns: [], to: { x: x1, z: z1 }, foot: false };
+    }; S.find.story = true;
+  }
+  K.backWay = function (on) { K.wrong = !!on; mapToo(); if (RP.Gps && RP.Gps.again) RP.Gps.again(); };
   // ------------------------------------------------------------------ cars
   K.type = function (t) { var V = RP.Vehicles.TYPES; return V[t] ? t : V.city ? 'city' : Object.keys(V)[0]; };   // (a car that isn't built yet: something that drives)
   K.car = function (mm, id, type, at, color) {
@@ -118,7 +143,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     } else if (d.t <= 0) { d.t = 0.8; if (d.P && (Math.hypot(d.gx - g.x, d.gz - g.z) > Math.max(12, dist * 0.12) || Math.hypot(d.P[d.i] - x, d.P[d.i + 1] - z) > (d.last || 0) + 25)) d.P = null; }
     if (d.P) { var pi = Math.max(2, d.i); d.last = Math.hypot(d.P[pi] - d.P[pi - 2], d.P[pi + 1] - d.P[pi - 1]); }
     if (!d.P && o.trail) { d.P = crumbsFrom(x, z, g); if (d.P) { d.i = 2; d.L = d.P.length * 2; d.gx = g.x; d.gz = g.z; } }
-    if (!d.P) { d.gx = g.x; d.gz = g.z; var r = dist > 25 && RP.Roads && RP.Roads.route(x, z, g.x, g.z); d.P = r && r.P.length > 3 ? iron(r.P) : [x, z, g.x, g.z]; d.i = 2; d.L = r ? r.L : dist; }
+    if (!d.P) { d.gx = g.x; d.gz = g.z; var r = dist > 25 && RP.Roads && way(x, z, g.x, g.z, v.pos.y, g.y || 0); d.P = r && r.P.length > 3 ? iron(r.P) : [x, z, g.x, g.z]; d.i = 2; d.L = r ? r.L : dist; }
     // the point to steer at: so far along the way from where the car is
     var P = d.P, look = 5 + sp * 0.55, n = P.length; while (d.i < n - 2 && ((P[d.i] - x) * (P[d.i] - P[d.i - 2]) + (P[d.i + 1] - z) * (P[d.i + 1] - P[d.i - 1]) < 0 || Math.hypot(P[d.i] - x, P[d.i + 1] - z) < 3)) d.i += 2;
     var i = d.i, left = look, px = x, pz = z, sg = Math.hypot(P[i] - x, P[i + 1] - z); while (sg < left && i < n - 2) { left -= sg; px = P[i]; pz = P[i + 1]; i += 2; sg = Math.hypot(P[i] - px, P[i + 1] - pz); }
@@ -159,7 +184,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   }
   K.iron = iron;
   // four goes and still there: back on the road, a little further along its way
-  function lift(v, P, i) { i = Math.min(i, P.length - 2); var o = RP.Roads && RP.Roads.snap(P[i], P[i + 1], v.yaw) || { x: P[i], z: P[i + 1], yaw: v.yaw }; if (i + 2 < P.length) o = { x: o.x, y: o.y, z: o.z, yaw: Math.atan2(P[i + 2] - P[i], P[i + 3] - P[i + 1]) }; K.put(v, o); }
+  function lift(v, P, i) { i = Math.min(i, P.length - 2); var o = RP.Roads && RP.Roads.snap(P[i], P[i + 1], v.yaw, null, v.pos.y) || { x: P[i], z: P[i + 1], yaw: v.yaw }; if (i + 2 < P.length) o = { x: o.x, y: o.y, z: o.z, yaw: Math.atan2(P[i + 2] - P[i], P[i + 3] - P[i + 1]) }; K.put(v, o); }
   function wrap(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
   // the nearest car ahead, in m; `by`: the nearest empty one that just stands there, so far ahead (f) and to the left (l)
   var by = null, _by = { f: 0, l: 0 };
