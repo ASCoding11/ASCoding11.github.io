@@ -42,3 +42,5 @@ After `paint.py` comes `python3 -B tools/city/lanes.py <ground cache> write` (ne
 - `widths.py`: streets of two ways whose lanes lay on top of each other in the middle (West 106th, East 106th, South Street by the bridge, East 59th). Finds them on the tiles' ground, gives each direction its half. Run after `lanes.py`, before `walks.py`.
 - `records.py`: kiosks, bus shelters and newsstands from the City's lists, into `assets/streets/records.json` (js/city/records.js).
 - `buses.py`: bus lanes that are red in life and Herald Square's broad crossing, from aerial photos. Run last; a second run changes nothing.
+- `crossings.py`: crossings still missing at lights where an island lies in the way (122, most on Twelfth Avenue). Needs `kinds.js` first; run after `buses.py`.
+- `lines.py`: lane lines for streets of two lanes and more that had none (8). Needs `kinds.js` first; run last.

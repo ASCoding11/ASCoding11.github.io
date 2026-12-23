@@ -18,7 +18,7 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=12').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=14').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
   // crossings of wide streets are painted 5 to 6 m deep, not the 3.3 m of a side street (measured on aerial photos): 1.4 m of it away from the junction, 1 m toward it. e.xa, e.xb: by how much an end was moved out

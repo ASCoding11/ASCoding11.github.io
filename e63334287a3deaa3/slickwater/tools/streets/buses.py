@@ -3,6 +3,7 @@
     python3 -B buses.py          after paint.py, lanes.py and widths.py; a second run changes nothing
 
 Madison Avenue from 42nd to 59th: the double lane is red. 42nd Street from Tenth to Third: red along both curbs, but not coloured beside Bryant Park.
+57th Street from Eighth to Second Avenue: the same.
 Also Herald Square's broad crossing of 34th Street, which the City's outlines lack.
 """
 import json, os
@@ -28,9 +29,22 @@ for i, e in enumerate(D['E']):
 have = lambda i, g: i in R and any(b[0] in (20, 25) and b[3] == g for b in R[i][7])
 for i, g, k in ((2410, 1, 20), (2410, -1, 20), (7628, 1, 20), (7628, -1, 20), (644, 1, 20), (8054, -1, 20), (8106, -1, 20), (1862, -1, 25), (9502, 1, 20), (5096, 1, 20), (7789, 1, 20), (10691, 1, 20)):
     if not have(i, g): side(i, g, k); n += 1
+for i in (9561, 1201, 8535, 5425, 6541, 3612, 236, 3348, 6559):                 # 57th Street from Eighth to Second Avenue: red along both curbs
+    for g in (1, -1):
+        if not have(i, g): side(i, g, 20); n += 1
 for i in (8106, 9502, 5096, 7789, 10691):
     for b in R[i][7]:
         if b[0] == 25: b[0] = 20; n += 1
+# Eleventh Avenue from 37th to 43rd Street: one lane each side of a long island where cars have two; measured on the ground of the tiles
+def wear(l): return [[17, v, 210, 0] for v in l]
+for i, f, r, pl, pr, B in (
+    (1142, [], [640, 330, -205, -540], 0, 912, [[1, 485, 13, 0], [0, 800, 10, 0], [1, -372, 13, 0], [21, -850, 250, -1]]),
+    (10228, [], [725, 405, -250, -645], -935, 1010, [[1, 565, 13, 0], [0, 885, 10, 0], [1, -447, 13, 0], [0, -815, 10, 0]]),
+    (591, [], [710, 390, -195, -535], 0, 1030, [[1, 550, 13, 0], [0, 870, 10, 0], [1, -365, 13, 0]]),
+    (364, [640, 960], [-215, -550], -990, 0, [[1, 800, 13, 0], [1, -382, 13, 0], [0, -725, 10, 0]]),
+    (5150, [410, 730], [-245, -580], -960, 1050, [[1, 570, 13, 0], [0, 900, 10, 0], [1, -412, 13, 0], [0, -755, 10, 0]])):
+    new = [i, R[i][1], R[i][2], f, r, pl, pr, wear(f + r) + B]
+    if R[i] != new: R[i][:] = new; n += 1
 for q in ([2435, 8707, 2435, 8866, 1, 66], [2502, 8707, 2502, 8866, 0, 66], [2569, 8707, 2569, 8866, 0, 66], [2652, 8707, 2652, 8866, 0, 46]):
     if q not in P['X']: P['X'].append(q); n += 1
 json.dump(P, open(F, 'w'), separators=(',', ':'), ensure_ascii=False); print(n, 'changes')

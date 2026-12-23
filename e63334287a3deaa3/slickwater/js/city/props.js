@@ -181,9 +181,10 @@
         var L = [], gx = Math.floor(c.x / 13), gz = Math.floor(c.z / 13), a, b; for (a = -1; a < 2; a++) for (b = -1; b < 2; b++) if (G[k0 = (gx + a) * 4096 + gz + b]) L = L.concat(G[k0]);
         if (L.some(function (w) { return TALL.test(P.models[S.l[w + 7]].name) && Math.hypot(S.l[w] - c.x, S.l[w + 2] - c.z) < 8; })) return;
         var q = hh(c.x, c.z, 71), arms = q < 0.5 ? [[c.i, 1], [c.j, -1]] : [[c.j, -1], [c.i, 1]];
-        for (var k = 0; k < 2; k++) for (var v = 4.8; v < 9.5; v += 0.6) {
+        for (var h = 0; h < 4; h++) for (var k = h & 1, soft = h > 1, v = soft ? 3.6 : 4.8; v < (soft ? 12 : 9.5); v += 0.6) {   // (the second time round: also on a plaza's paving, on a narrower sidewalk, closer to other things)
+         
           var m = arms[k][0]; if (m.e.L < v + 5) break; var x = c.x + m.ux * v, z = c.z + m.uz * v, cb = RP.Flora.curb(x, z); if (!cb || cb.d > 3) continue; x += Math.sin(cb.yaw) * (cb.d - 0.62); z += Math.cos(cb.yaw) * (cb.d - 0.62);
-          if (C.kind(x, z) !== 1 || !WALKS[C.kind(x - Math.sin(cb.yaw) * 2.1, z - Math.cos(cb.yaw) * 2.1)] || x > -47 && x < -3 && z > -160 && z < -18 || stands(t, x, z) || !free(t, x, z, 1.5) || L.some(function (w) { return Math.hypot(S.l[w] - x, S.l[w + 2] - z) < (/^(deck|cart|shelter|newsstand|subway|lift|kiosk)/.test(P.models[S.l[w + 7]].name) ? 2.9 : 1.15); })) continue;
+          if (C.kind(x, z) !== 1 && !(soft && C.kind(x, z) === 6) || !WALKS[C.kind(x - Math.sin(cb.yaw) * (soft ? 1.6 : 2.1), z - Math.cos(cb.yaw) * (soft ? 1.6 : 2.1))] || x > -47 && x < -3 && z > -160 && z < -18 || stands(t, x, z) || !free(t, x, z, soft ? 1.1 : 1.5) || L.some(function (w) { return Math.hypot(S.l[w] - x, S.l[w + 2] - z) < (/^(deck|cart|shelter|newsstand|subway|lift|kiosk)/.test(P.models[S.l[w + 7]].name) ? 2.9 : 1.15); })) continue;
           var u = hh(c.z, c.x, 72), what = !cab && u < 0.42 ? 'cabinet' : u > 0.42 && u < 0.62 ? 'mailbox' : u < 0.2 || u > 0.82 ? 'news1' : 'news2'; if (what === 'cabinet') cab = true; add(what, x, 0.15, z, cb.yaw + (what === 'cabinet' ? Math.PI : 0)); n0++; return;
         }
       });
