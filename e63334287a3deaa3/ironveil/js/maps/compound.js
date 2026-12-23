@@ -45,7 +45,7 @@
     line: 'A signals compound with three ways in. Silence the transmitter before it calls in the guns, then bring down the mast.',
     views: [[-34, 1.8, 34, -6, 5, -12], [16, 1.7, 2, 8, 14, -20], [-6, 1.65, -16, -18, 1.4, -27]],
     paint: paint, flow: [-0.5, 0], exitLabel: 'Treeline', exitTitle: 'Get to the treeline', par: [360, 540],
-    mood: 'snow',      // December 2026: the winter map (sky.js): snow lying and falling, a cold light, the floodlights full of flakes
+    mood: 'blizzard',      // December 2026: the winter map (sky.js): snow lying and falling, a cold light, the floodlights full of flakes
     via: [[0.5, 14.5], [-30, -12], [32, -21.2]],        // the three ways through the fence: a long path that fails is tried again through the nearest
     // wheel ruts in the snow (ground.js: snowField): down the road, through the gate to the lorry that burnt and the one parked
     ruts: [[[12, 77], [10.2, 60], [5.05, 45], [0.72, 30], [0, 18], [0, 13], [-2.2, 8.6], [-0.6, 3.6], [2.6, 0.6]], [[0, 13], [3.6, 11.4], [7.4, 11.6], [11.8, 6.6], [13.2, 4.8]]],

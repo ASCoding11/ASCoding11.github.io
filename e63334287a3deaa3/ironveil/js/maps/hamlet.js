@@ -57,7 +57,7 @@
       if (combat) { s.seen.x = P.pos.x; s.seen.z = P.pos.z; s.seen.t = MO.time; } else if (q[4]) s.alert(P.pos.x, P.pos.z, false); } };
 
   MO.missions.register({
-    id: 'nightdrop', num: 1, seed: 6644, title: 'Night Drop', place: 'Normandy, 6 June 1944', stamp: 'Normandy, France. 6 June 1944, 01:42',
+    id: 'nightdrop', num: 1, light: 'storm', seed: 6644, title: 'Night Drop', place: 'Normandy, 6 June 1944', stamp: 'Normandy, France. 6 June 1944, 01:42',
     line: 'You came down three miles off the drop zone. The flak battery in this hamlet is tearing up the second wave. Fight through its trenches, spike its three guns, then hold the rally point.',
     views: [[-21.6, 1.6, 31.6, -18.4, 1.35, 17], [2.5, 1.6, 4, -1, 1.5, -14], [1.5, 1.65, -27, -12, 2.2, -44]],      // from inside the farmhouse, out of its window at the gun; the lane; the church yard
     paint: paint, exitHold: true,
