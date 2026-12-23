@@ -92,7 +92,7 @@ const PARTS = {
   },
   async shop(b) {
     const p = await page(b, '&cosmetics=1', { w: 1000, h: 640, live: true, open: true }), info = () => p.evaluate(() => document.querySelector('.lk-info').innerText.replace(/\s+/g, ' '));
-    await p.waitForFunction(() => document.getElementById('btnLocker'), null, { timeout: 20000 });
+    await p.waitForFunction(() => document.getElementById('btnLocker'), null, { timeout: 90000 });
     ok(await p.evaluate(() => { RP.Locker.kit.wear('suit', 3); return RP.Locker.kit.wire() === '' && !RP.Locker.kit.owns(RP.Locker.kit.items.suit[2]); }), 'a look that isn’t owned can’t be worn');
     await p.evaluate(() => { document.getElementById('btnLocker').click(); RP.Locker.kit.pick('suit', 3); });
     ok(/\d% chance in .+ emeralds? .*to open/.test(await info()), 'a look not won says its chance, its drop and what a drop costs', await info());

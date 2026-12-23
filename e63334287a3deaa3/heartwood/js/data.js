@@ -142,11 +142,11 @@
 
   // THE TREEHOUSE, in the old maple in the south-west of the Autumn Hills, built by hand (house.js): bring logs to `drop`
   // (any wood: the piece is made of whichever you brought most of), then knock in `nails` nails, one spot after another.
-  // `day` new pieces a day, waiting for you however long you stay away (`first` on the day the hills open for the first
-  // time); each is about `sec` seconds of felling and carrying at your own axe, stack and boots, and +`per` on every
+  // `day` new pieces a day (until how many there have been: how many a day), waiting for you however long you stay away
+  // (`first` on the day the hills open for the first time); each is about `sec` seconds of felling and carrying at your own axe, stack and boots, and +`per` on every
   // sale for good, in every new camp too. body: the trunk. With the zip line up, `ride` is where you step on: up to the
   // lookout and down the wire to `land`, near the sawmill. A piece is only ever added at the end of `parts`.
-  D.HOUSE = { at: [-34.6, 5.0], body: [-35.2, -34.0, 4.4, 5.6], drop: [-29.4, 8.4], day: 3, first: 1, sec: 110, min: 15, max: 400, per: 0.01,
+  D.HOUSE = { at: [-34.6, 5.0], body: [-35.2, -34.0, 4.4, 5.6], drop: [-29.4, 8.4], day: [[13, 3], [19, 2], [22, 1]], first: 1, sec: 110, min: 15, max: 400, per: 0.01,
     nails: 5, blows: 3, spots: [[-32.1, 9.3], [-37.7, 8.4], [-31.4, 4.6], [-35.4, 9.6], [-38.2, 5.4]],
     ride: [-31.6, 6.3], top: [-33.0, 5.0, 5.0], land: [-2.6, 3.3, 4.5],
     parts: [['floor', 'Floor'], ['ladder', 'Ladder'], ['rail', 'Railing'], ['walls', 'Walls'], ['door', 'Front door'], ['roof', 'Roof'], ['swing', 'Swing'], ['lamps', 'Lanterns'], ['lookout', 'Lookout'], ['zip', 'Zip line'], ['slide', 'Slide'],
