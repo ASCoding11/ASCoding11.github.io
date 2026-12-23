@@ -113,6 +113,14 @@ const PARTS = {
     ok(await p.evaluate(() => { RP.Locker.kit.wear('car', 61); return RP.Locker.kit.wire() === 's3'; }), 'an unearned look can’t be worn');
     await p.reload(); await p.waitForFunction('window.__ready && window.__captains', null, { timeout: 90000 }); await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(() => RP.Locker.kit.wire() === 's3', null, { timeout: 15000 }).catch(() => {});
     ok(await p.evaluate(() => RP.Locker.kit.wire()) === 's3', 'still worn after a reload');
+    // the six for extra goals and medals: in no drop, told how, given when earned, kept and worn after a reload
+    const SIX = [['suit', 63], ['suit', 64], ['finish', 63], ['shades', 63], ['car', 63], ['car', 64]], six = () => p.evaluate(l => { const K = RP.Locker.kit; if (!K.isOpen()) document.getElementById('btnLocker').click(); return l.map(([s, n]) => { K.pick(s, n); const it = K.items[s].find(i => i && i.no === n), C = window.BackRoomCosmetics; return { owns: K.owns(it), told: document.querySelector('.lk-info').innerText.includes('To earn it: ' + it.how), shop: !!document.getElementById('lockerShop'), odds: !!(C && C.odds && C.odds(it.id)), name: it.name }; }); }, SIX);
+    const LISTS = ['e63334287a3deaa3/shop/catalog/blacktie.js', 'functions/_catalog.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join();
+    let q = await six(); ok(q.every(x => !x.owns && x.told && !x.shop && !x.odds && !LISTS.includes(x.name)), 'the six: how to earn them, and no way to win them', q);
+    await p.evaluate(() => localStorage.setItem('blacktie:save', JSON.stringify({ v: 1, done: { 'job-sprint': { done: true, best: 30 }, 'job-high': { done: true, best: 50 }, 'job-launch': { done: true, best: 55 } }, goals: Object.fromEntries(Object.entries(RP.Goals.list).map(([k, l]) => [k, l.map(g => g.id)])) })));
+    const back = async () => { await p.reload({ timeout: 120000 }); await p.waitForFunction('window.__ready && window.__captains', null, { timeout: 90000 }); await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(() => document.getElementById('btnLocker'), null, { timeout: 90000 }); };
+    await back(); q = await six(); ok(q.every(x => x.owns), 'the six are given once earned', q);
+    for (const w of ['s63f63g63c63', 's64f63g63c64']) { await p.evaluate(w => { const K = RP.Locker.kit, o = K.parse(w); Object.keys(o).forEach(s => K.wear(s, o[s])); }, w); ok(await p.evaluate(() => RP.Locker.kit.wire()) === w, w + ' can be worn'); await back(); await p.waitForFunction(w => RP.Locker.kit.wire() === w, w, { timeout: 15000 }).catch(() => {}); ok(await p.evaluate(() => RP.Locker.kit.wire()) === w, w + ' still worn after a reload'); }
   }
 };
 (async () => {

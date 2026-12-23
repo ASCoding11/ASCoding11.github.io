@@ -46,7 +46,8 @@
     if (!Array.isArray(RP.save.goals[m])) RP.save.goals[m] = [];
     RP.save.goals[m].push(id); fresh.push(id); RP.writeSave(); return true;
   }
-  function say(line, g) { RP.emit('toast', RP.t(line, { g: RP.t(g.text) })); }
+  // (one short line: the goal up to its first comma, the rest is on the card)
+  function say(line, g) { RP.emit('toast', RP.t(line, { g: RP.t(g.text).split(',')[0].replace(/\.$/, '') })); }
   function earn(id) { var g = here(id); if (g && !lost(id) && put(st.m.id, id)) say('Goal earned: {g}', g); }
   function lose(id) { var g = here(id); if (!g || lost(id)) return; st.lost.push(id); if (!own(st.m.id, id)) say('Goal lost: {g}', g); }
 
