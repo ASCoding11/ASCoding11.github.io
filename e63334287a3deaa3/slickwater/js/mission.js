@@ -1,6 +1,6 @@
 /* Slickwater: the mission runner. Missions are data plus three functions (missions/*.js register them):
      SW.missions.register({ id, title, giver, brief, start: placeName or { x, z }, requires: id, [ids] or null, reward,
-                            again: what a replay pays (without it, half the reward), hot: true if it can be played hot, 
+                            again: what a replay pays (without it, half the reward), medals: [gold, silver, bronze] times in s (or noMedal: why there is none), hot: true if it can be played hot, 
                             no: its place in the Jobs list, repeat: true for a job that never runs out,
                             setup(ctx), step(dt, ctx), cleanup(ctx), on: { eventName(ctx, a, b, c) } })
    A mission is started from its marker in the world: a coral ring on the ground with a turning chevron above it.
@@ -37,9 +37,9 @@
 (function () {
   'use strict';
   const SW = window.SW;
-  const T = SW.TUNING.mission = { startR: 4, startSpeed: 2, startHold: 0.7, rearm: 2, chevronY: 7, chevronSpin: 0.9, beaconH: 90, beaconOpacity: 0.4, ringOpacity: 0.85, replayPay: 0.5, hotLevel: 2, hotTip: 1, holdV: 0.35 };
+  const T = SW.TUNING.mission = { startR: 4, startSpeed: 2, startHold: 0.7, rearm: 2, chevronY: 7, chevronSpin: 0.9, beaconH: 90, beaconOpacity: 0.4, ringOpacity: 0.85, replayPay: 0.5, hotLevel: 2, hotTip: 1, holdV: 0.35, goldPay: 0.25 };
   // startR m (ring radius), startSpeed m/s, startHold s stopped in the ring, rearm m outside the ring before it can start again,
-  // chevronY m, chevronSpin rad/s, beaconH m, opacities 0..1, replayPay share of the reward, hotLevel the heat a hot run starts with, hotTip s the caller can still see the player, holdV m/s that still counts as standing still
+  // chevronY m, chevronSpin rad/s, beaconH m, opacities 0..1, replayPay share of the reward, hotLevel the heat a hot run starts with, hotTip s the caller can still see the player, holdV m/s that still counts as standing still, goldPay share of the reward the first gold time on a job pays
 
   const defs = [], byId = {};
   const MS = SW.missions = { list: defs, register: null, get: (id) => byId[id] || null };
@@ -164,15 +164,16 @@
     if (kind === 'done') {
       const own = arg && typeof arg === 'object', bonus = (own ? arg.bonus : arg) | 0, base = own && arg.share == null ? arg.pay | 0 : (M.replaying && !M.hot ? M.againPay(def) : def.reward | 0) * (own ? arg.share : 1);
       const reward = Math.round(base) + bonus, again = M.replaying, hot = M.hot;
-      teardown(def); M.phase = 'done'; M.replaying = M.hot = false; delete SW.save.left;
+      quiet = 6; teardown(def); M.phase = 'done'; M.replaying = M.hot = false; delete SW.save.left;
       const cool = M.best(def), hots = M.best(def, true), was = hot ? hots : cool, best = was ? Math.min(was, time) : time;
+      const prize = !hot && M.medal(def, time) === 3 && !paid(def) ? M.prize(def) : 0, sum = reward + prize; if (prize) pay(def);
       const rec = SW.save.missions[def.id] = { done: true, best: hot ? cool : best }, h = hot ? best : hots; if (h) rec.hot = h;      // hot: the best time of a hot run, there only once one has been finished
-      SW.save.cash = (SW.save.cash | 0) + reward;
-      const p = P(); if (p) p.cash = (p.cash | 0) + reward;
+      SW.save.cash = (SW.save.cash | 0) + sum;
+      const p = P(); if (p) p.cash = (p.cash | 0) + sum;
       SW.store();
-      SW.emit('mission:done', def, { reward: reward, bonus: bonus, time: time, best: was > 0 && time < was, bestTime: best, replay: again, hot: hot, note: (own && arg.note) || '' });
-      SW.emit('cash', reward, p ? p.cash : SW.save.cash);
-      if (SW.hud && SW.hud.banner) SW.hud.banner(SW.T('{t} done', { t: def.title }), '+$' + reward);
+      SW.emit('mission:done', def, { reward: reward, bonus: bonus, time: time, best: was > 0 && time < was, bestTime: best, replay: again, hot: hot, medal: hot ? 0 : M.medal(def, time), prize: prize, note: (own && arg.note) || '' });
+      SW.emit('cash', sum, p ? p.cash : SW.save.cash);
+      if (SW.hud && SW.hud.banner) SW.hud.banner(SW.T('{t} done', { t: def.title }), '+$' + sum);
     } else {
       M.lost = SW.state === 'caught' || SW.state === 'down' ? { id: def.id, hot: M.hot } : null;
       teardown(def); M.phase = 'failed'; tried[def.id] = 1; M.replaying = M.hot = false; leave(null);
@@ -226,6 +227,26 @@
      hot: true, where a chase at the start makes sense (DESIGN.md says why the others are not). Shaking them off early is fair play: the run stays hot. */
   M.canHot = (def) => !!def && !!def.hot && doneId(def.id);
   M.best = (def, hot) => { const r = SW.save.missions[def.id], t = r && r[hot ? 'hot' : 'best']; return typeof t === 'number' && isFinite(t) && t > 0 ? t : 0; };
+  /* Medals: on the time of an ordinary run, first or replayed; a hot run has a best time of its own and earns none. The best time decides which one a job
+     shows, so nothing about medals is saved but SW.save.gold[id]: its first gold has paid its prize. The flag, the time and the cash are one write,
+     so no reload and no second tab can keep the money without the flag. */
+  M.medal = (def, time) => { const m = def.medals; if (!m || !(time > 0)) return 0; return time <= m[0] ? 3 : time <= m[1] ? 2 : time <= m[2] ? 1 : 0; };
+  M.held = (def) => (doneId(def.id) ? M.medal(def, M.best(def)) : 0);
+  M.prize = (def) => (def.medals ? Math.round((def.reward | 0) * T.goldPay / 5) * 5 : 0);
+  /* The next medal up from the best time: { medal, time, prize } (prize only while it is still to be paid), or null. */
+  M.next = (def) => { const h = M.held(def); return !def.medals || h === 3 ? null : { medal: h + 1, time: def.medals[2 - h], prize: h === 2 && !paid(def) ? M.prize(def) : 0 }; };
+  function paid(def) { return !!SW.save.gold && Object.prototype.hasOwnProperty.call(SW.save.gold, def.id); }
+  function pay(def) { if (!SW.save.gold) SW.save.gold = {}; SW.save.gold[def.id] = 1; }
+  /* Gold times from before there were medals: paid once, together, at the first quiet moment. */
+  function mend() { const G = SW.save.gold; if (!G || !G['?']) return; delete G['?']; defs.forEach((d) => { if (M.held(d) === 3) pay(d); }); }      // a damaged list (core.js): never pay twice
+  let owed = true, quiet = 1.5;
+  function settle(dt) {
+    if (!owed || (quiet -= dt) > 0) return; owed = false;
+    const L = defs.filter((d) => M.held(d) === 3 && !paid(d)); if (!L.length) return;
+    let sum = 0; L.forEach((d) => { pay(d); sum += M.prize(d); }); const p = P(); SW.save.cash = (SW.save.cash | 0) + sum; if (p) p.cash = (p.cash | 0) + sum; SW.store();
+    SW.emit('cash', sum, p ? p.cash : SW.save.cash);
+    if (SW.hud && SW.hud.toast) SW.hud.toast(L.length > 1 ? SW.T('You already had {n} gold times. Their prizes, paid once: ${c}', { n: L.length, c: sum }) : SW.T('You already had a gold time on {t}. Its prize, paid once: ${c}', { t: SW.T(L[0].title), c: sum }), 8);
+  }
   /* Done before, tried and failed since the page was opened, or going on now (that starts it over). */
   M.canReplay = (def) => !!def && !def.repeat && canStart(def) && (doneId(def.id) || !!tried[def.id] || M.active === def);
   /* What the Jobs list shows for a job: 'done', 'open', or 'locked'; repeat jobs are 'open' for good. */
@@ -319,16 +340,16 @@
       materials(); geometry();
       beacon = new THREE.Mesh(colGeo, matCol); beacon.renderOrder = 2; beacon.visible = false; root.add(beacon);
       beaconRing = new THREE.Mesh(ringGeo, matRing); beaconRing.position.y = 0.07; beaconRing.renderOrder = 1; beaconRing.visible = false; root.add(beaconRing);
-      dirty = true; layout(); disarmAll();
+      dirty = true; layout(); disarmAll(); mend();
     },
     reset() {
       if (M.active) { const d = M.active; teardown(d); }
-      M.phase = ''; M.replaying = M.hot = false; suppress(false); hidePrompt();
+      M.phase = ''; M.replaying = M.hot = false; suppress(false); hidePrompt(); owed = true; quiet = 1.5;
       dirty = true; layout(); disarmAll();
     },
     step(dt) {
       const def = M.active;
-      if (!def) { if (dirty) layout(); checkStarts(dt); return; }
+      if (!def) { if (dirty) layout(); settle(dt); checkStarts(dt); return; }
       const ctx = M.ctx; ctx.time += dt;
       for (let i = 0; i < timers.length; i++) { const t = timers[i]; if (t.done || t.held) continue; t.left -= dt; if (t.left <= 0) { t.left = 0; t.done = true; } }
       if (def.step) { try { def.step(dt, ctx); } catch (e) { report(def, e); finish(def, 'fail', SW.T('Something went wrong')); } }

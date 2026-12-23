@@ -116,7 +116,7 @@
       }
       if (inp.throwIt) C.tryThrow(this);
       if (inp.drop && this.act.type === 'idle') this.dropHeld();
-      if (inp.eat) this.consume('food');
+      if (inp.eat) this.eatKey();
     } else if (this.act.type === 'guard' || this.act.type === 'draw') C.idle(this);
     C.tick(this, dt);
     // ---- movement ----
@@ -342,14 +342,27 @@
     if (this.isLocal) HK.emit('sfx', d.kind === 'food' ? 'eat' : 'cloth');
     return true;
   };
+  // the Eat key and button: whatever is always safe first (rations, meat). Wild food may be deadly, and the key can't tell which: with nothing
+  // else to eat it names what it would eat and asks for the logbook, and a second press eats it. (Food in your hands, eaten with a click, is
+  // your own choice, as before.)
+  P.eatKey = function () {
+    if (this.act.type !== 'idle') return false;
+    let safe = null, wild = null;
+    for (const g of [this.belt, this.pack]) if (g) for (const s of g) if (s && HK.ITEMS[s.type].kind === 'food') { if (HK.ITEMS[s.type].forage) wild = wild || s; else safe = safe || s; }
+    if (safe || !wild) return this.consume('food', safe && safe.type);
+    if (this.eatAsk === wild.type && HK.now() - this.eatAskT < 8000) { this.eatAsk = null; return this.consume('food', wild.type); }
+    this.eatAsk = wild.type; this.eatAskT = HK.now();
+    if (this.isLocal) HK.emit('msg', HK.t('{food}: check the logbook first, some wild food is deadly. Eat again to eat it.', { food: HK.t(HK.ITEMS[wild.type].name) }), 'bad');
+    return false;
+  };
   P.finishConsume = function (a) {
     const g = a.group ? this.pack : this.belt, s = g && g[a.slot];
     if (!s || s.type !== a.what) return;
     const d = HK.ITEMS[s.type];
     this.takeFromSlot(g, a.slot, 1);
     if (d.kind === 'food') {
-      if (this.isLocal) HK.emit('ate');
       const tox = d.forage ? (HK.Match.toxic[s.type] || 0) : 0;
+      if (this.isLocal) HK.emit('ate', a.what, tox, !!d.forage);
       this.hunger = Math.min(100, this.hunger + d.hunger);
       if (d.heal) this.hp = Math.min(T.HP, this.hp + d.heal);
       if (tox === 2) { this.poison = { t: T.POISON_DEADLY_TIME, dps: T.POISON_DEADLY_DPS, by: d.name }; if (this.isLocal) HK.emit('msg', HK.t('{food} — that was poisonous. Find charcoal root, fast.', { food: HK.t(d.name) }), 'bad'); }

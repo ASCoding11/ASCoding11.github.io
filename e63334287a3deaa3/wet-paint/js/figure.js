@@ -45,7 +45,7 @@
   // rotation order: the trunk turns, then nods, then tilts; an upper arm or thigh spins about its own length first
   var ORDER = { hips: 'YXZ', spine: 'YXZ', chest: 'YXZ', neck: 'YXZ', head: 'YXZ', armL: 'XZY', armR: 'XZY', thighL: 'XZY', thighR: 'XZY' };
   var POSED = ['hips', 'spine', 'chest', 'neck', 'head', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'thighL', 'shinL', 'footL', 'thighR', 'shinR', 'footR'];
-  var SCAL = ['px', 'py', 'pz', 'ground', 'seat', 'browY', 'browA', 'smile', 'open', 'eye', 'blink'];
+  var SCAL = ['px', 'py', 'pz', 'browY', 'browA', 'smile', 'open', 'eye', 'blink'];
   var BI = {}, SWAP = [];
   BONES.forEach(function (n, i) { BI[n] = i; });
   BONES.forEach(function (n, i) { var o = /L$/.test(n) ? n.slice(0, -1) + 'R' : /R$/.test(n) ? n.slice(0, -1) + 'L' : n; SWAP[i] = BI[o] === undefined ? i : BI[o]; });
@@ -240,6 +240,19 @@
   // baked into the mesh. o: any MeshLambertMaterial settings, plus
   //   baked   the mesh has the `soft` attribute: [open sky 0..1, gloss 0..1] at each corner
   //   gloss   one gloss for the whole mesh, when it has not
+  //   clear   what stands between the camera and the player is cut away round them, and so is what touches the camera, in dots
+  //           with a soft edge (only at corners whose `loose` attribute is 1). uClear: the player's middle, and how strong (0: off)
+  var uClear = { value: new T.Vector4(0, 0, 0, 0) }, CLEAR = [
+    '#ifdef SOFT_CLEAR', 'if ( vLoose > 0.5 && uClear.w > 0.0 ) {',
+    '  vec3 cd = vClear - cameraPosition, cm = uClear.xyz - cameraPosition; float cl = length( cm ), ck = dot( cd, cm ) / cl, cg = 0.0;',
+    '  if ( ck > 0.02 ) {', // where this line of sight passes the player: beside and above or below their middle, in body sizes
+    '    vec3 co = cd * ( cl / ck ) - cm, cr = normalize( vec3( - cm.z, 0.0, cm.x ) ); float cx = dot( co, cr ) / 0.62, cy = length( co - cr * dot( co, cr ) ) / 0.72;',
+    '    cg = ( 1.0 - smoothstep( 0.72, 1.12, length( vec2( cx, cy ) ) ) ) * ( 1.0 - smoothstep( cl - 0.2, cl - 0.06, ck ) );',
+    '  }',
+    '  cg = max( cg, 1.0 - smoothstep( 0.55, 1.15, length( cd ) ) ) * uClear.w;',
+    '  vec2 cp = mod( floor( gl_FragCoord.xy ), 4.0 ); vec2 cq = mod( cp, 2.0 ), cs = floor( cp * 0.5 );', // a 4 x 4 pattern of 16 steps, evenly spread
+    '  float ct = ( 4.0 * ( cq.x * 2.0 + cq.y * 3.0 - cq.x * cq.y * 4.0 ) + ( cs.x * 2.0 + cs.y * 3.0 - cs.x * cs.y * 4.0 ) + 0.5 ) / 16.0;',
+    '  if ( cg > ct ) discard;', '}', '#endif'].join('\n');
   var LAMBERT = T.ShaderChunk.lights_lambert_pars_fragment.replace(/void RE_Direct_Lambert[\s\S]*?\n}/, [
     'vec3 softSpec = vec3( 0.0 ); float softGloss = 0.0;',
     'void RE_Direct_Lambert( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in LambertMaterial material, inout ReflectedLight reflectedLight ) {',
@@ -248,10 +261,13 @@
     '  float h = saturate( dot( geometryNormal, normalize( directLight.direction + geometryViewDir ) ) );',
     '  softSpec += directLight.color * w * ( softGloss * softGloss * 0.5 * pow( h, 90.0 ) + softGloss * 0.10 * pow( h, 14.0 ) );',
     '}'].join('\n'));
+  var DARK = Fig.dark = { box: { value: new T.Vector4(0, 0, 0, 0) }, tint: { value: new T.Color(1, 1, 1) } };      // a room without light, [west, north, east, south], and what is left of the colours there (js/world.js)
   function softShader(sh) {
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n#ifdef SOFT_BAKED\nattribute vec2 soft;\n#endif\nvarying vec2 vSoft;')
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n#ifdef SOFT_BAKED\nattribute vec2 soft;\n#endif\nvarying vec2 vSoft; varying vec2 vFloor;\n#ifdef SOFT_CLEAR\nattribute float loose; varying float vLoose; varying vec3 vClear;\n#endif')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvFloor = ( modelMatrix * vec4( transformed, 1.0 ) ).xz;\n#ifdef SOFT_CLEAR\nvLoose = loose; vClear = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;\n#endif')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef SOFT_BAKED\nvSoft = soft;\n#else\nvSoft = vec2( 1.0, SOFT_GLOSS );\n#endif');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_lambert_pars_fragment>', 'varying vec2 vSoft;\n' + LAMBERT)
+    sh.uniforms.uClear = uClear; sh.uniforms.uDark = DARK.box; sh.uniforms.uDarkTint = DARK.tint; sh.fragmentShader = sh.fragmentShader.replace('#include <lights_lambert_pars_fragment>', 'varying vec2 vSoft; varying vec2 vFloor; uniform vec4 uDark; uniform vec3 uDarkTint;\n#ifdef SOFT_CLEAR\nuniform vec4 uClear; varying float vLoose; varying vec3 vClear;\n#endif\n' + LAMBERT)
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + CLEAR)
       .replace('#include <lights_lambert_fragment>', '#include <lights_lambert_fragment>\n\tsoftGloss = vSoft.y;')
       .replace('vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;', [
         'float sky = vSoft.x, edge = 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ); edge *= edge * edge;',
@@ -259,17 +275,18 @@
         // the shaded side stays rich instead of going grey, and the rim picks up the room
         'float dim = saturate( 1.0 - dot( outgoingLight, vec3( 0.333 ) ) / max( 0.02, dot( diffuseColor.rgb, vec3( 0.333 ) ) ) );',
         'outgoingLight *= mix( vec3( 1.0 ), pow( max( diffuseColor.rgb, vec3( 0.02 ) ), vec3( 0.35 ) ) / max( 0.05, dot( pow( max( diffuseColor.rgb, vec3( 0.02 ) ), vec3( 0.35 ) ), vec3( 0.333 ) ) ), dim * 0.7 );',
-        'outgoingLight += softSpec * sky + diffuseColor.rgb * edge * 0.22 * sky;'].join('\n\t'));
+        'outgoingLight += softSpec * sky + diffuseColor.rgb * edge * 0.22 * sky;',
+        'if ( vFloor.x > uDark.x && vFloor.x < uDark.z && vFloor.y > uDark.y && vFloor.y < uDark.w ) outgoingLight *= uDarkTint;'].join('\n\t'));
   }
   function soft(o) {
-    var p = {}, k, m; for (k in o) if (k !== 'baked' && k !== 'gloss') p[k] = o[k];
-    m = new T.MeshLambertMaterial(p); m.defines = {}; if (o.baked) m.defines.SOFT_BAKED = ''; else m.defines.SOFT_GLOSS = (o.gloss || 0.0001).toFixed(4);
+    var p = {}, k, m; for (k in o) if (k !== 'baked' && k !== 'gloss' && k !== 'clear') p[k] = o[k];
+    m = new T.MeshLambertMaterial(p); m.defines = {}; if (o.baked) m.defines.SOFT_BAKED = ''; else m.defines.SOFT_GLOSS = (o.gloss || 0.0001).toFixed(4); if (o.clear) m.defines.SOFT_CLEAR = '';
     m.onBeforeCompile = softShader; m.customProgramCacheKey = softKey; return m;
   }
   function softKey() { return 'soft'; }
   // a copy that keeps the shading (three.js leaves onBeforeCompile behind)
   function copyOf(m) { var c = m.clone(), k; c.defines = {}; for (k in m.defines) c.defines[k] = m.defines[k]; c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; return c; }
-  Fig.soft = soft; Fig.copyOf = copyOf;
+  Fig.soft = soft; Fig.copyOf = copyOf; Fig.clear = uClear.value;
 
   // The saved museum models (museummodels.html) keep the look they were made in: Fig.toon = true before the first figure is
   // built gives flat bands of light and an ink line, and nothing else on the site uses it.
@@ -322,6 +339,24 @@
     return [x, x * lerp(rd.depth, rd.headDepth === undefined ? rd.depth : rd.headDepth, up), (rd.fwd || 0) * Math.exp(-Math.pow((t - d.tb) / 0.3, 2)), lerp(d.sq, 2.12, up)];
   }
   Fig.roundDims = roundDims; Fig.roundShape = roundShape;
+  // carry(a, b): from a place on round body a to the same place on round body b (each { rd, bot }): the base, the widest place and the shoulders of one
+  // land on the other's, the head is the same head larger or smaller, and in between it eases. Above the crown and below the base it runs straight on
+  function carry(a, b) {
+    function marks(q) { var D = roundDims(q.rd), c = q.bot + D.th * q.rd.h, r = q.rd.h * (1 - D.th); return { c: c, r: r, at: [q.bot, q.bot + 0.17 * q.rd.h, q.bot + (D.tj - 0.1) * q.rd.h, q.bot + D.tj * q.rd.h, c - r * 0.45, c] }; }
+    var A = marks(a), B = marks(b), n = A.at.length, d = [], s = [], i, head = B.r / A.r;
+    for (i = 0; i < n - 1; i++) d.push((B.at[i + 1] - B.at[i]) / (A.at[i + 1] - A.at[i]));
+    for (i = 0; i < n; i++) s.push(i === 0 ? d[0] : i === n - 1 ? head : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]));      // slopes that never overshoot
+    function up(y) {
+      if (y >= A.c) return B.c + (y - A.c) * head; if (y <= A.at[0]) return B.at[0] * Math.max(0, y) / A.at[0];
+      for (i = 0; y > A.at[i + 1]; i++); var w = A.at[i + 1] - A.at[i], t = (y - A.at[i]) / w, u = t * t, v = u * t;
+      return (2 * v - 3 * u + 1) * B.at[i] + (v - 2 * u + t) * w * s[i] + (3 * u - 2 * v) * B.at[i + 1] + (v - u) * w * s[i + 1];
+    }
+    function place(p) {
+      var y = clamp(p[1], a.bot + 0.06 * a.rd.h, A.c), q = roundShape(a.rd, (y - a.bot) / a.rd.h), r = roundShape(b.rd, (up(y) - b.bot) / b.rd.h);
+      return [p[0] * r[0] / q[0], up(p[1]), r[2] + (p[2] - q[2]) * r[1] / q[1]];
+    }
+    return { y: up, p: place, head: head };
+  }
   Fig.toonRamp = toonRamp;
   // armCurve(len, a1, a2): the line of an arm at rest whose upper half leans out by a1 and whose forearm hangs at a2
   // (radians from straight down), easing from one to the other through the elbow. Returns f(d) = [across, down (negative),
@@ -343,9 +378,11 @@
   Fig.forget = function (id) { var t = TEMPLATES[id]; if (!t) return; t.geo.dispose(); t.geoFar.dispose(); t.tex.dispose(); t.mat.dispose(); delete TEMPLATES[id]; };
 
   function buildTemplate(def) {
-    var b = def.build, f = def.face, col = def.colors, A = new Atlas(def.atlas), parts = [], rest = {}, rd = b.round, rdBot = 0, rdD = rd && roundDims(rd);
+    var b = def.build, f = def.face, col = def.colors, A = new Atlas(def.atlas), parts = [], rest = {}, rd = b.round, rdBot = 0, rdD = rd && roundDims(rd), cutting = false, over = null, own = null;
     function roundAt(y) { return roundShape(rd, (y - rdBot) / rd.h); }
     function roundW(te) {                   // which bones carry the round shell at this height
+      if (cutting) te = (over.y(rdBot + te * rd.h) - own.rdBot) / own.rd.h;
+      var rdD = own ? own.rdD : roundDims(rd);
       var wh = smooth((te - (rdD.tj - 0.11)) / 0.2), wc = (1 - wh) * smooth((te - rdD.tj * 0.42) / 0.26), wsp = (1 - wh - wc) * smooth((te - rdD.tj * 0.08) / 0.3);
       return [BI.hips, 1 - wh - wc - wsp, BI.spine, wsp, BI.chest, wc, BI.head, wh];
     }
@@ -389,15 +426,30 @@
       return part;
     }
 
+    // THE CUT. Clothes, hair and hats are drawn on one standard body (BASE.CUT), whatever shape this one is. onCut(fn) runs fn with every measure
+    // in here (heights, the kit, the painters) taken on that body; add() then carries what was made over to the real one. over.y(height) and
+    // over.p([x, y, z]) do that for a place: the hips, the shoulders and the head go where this body has them, and widths follow
+    if (rd && b.cut) {
+      own = { rd: rd, rdBot: rdBot, rdD: rdD, TAB: TAB, hcy: hcy, hcz: hcz, hd: hd, hipY: hipY, b: b };
+      over = carry(b.cut, { rd: rd, bot: rdBot });
+    }
+    function onCut(fn) {
+      if (!over) return fn();
+      var c = b.cut, D = roundDims(c.rd), face, q, j; rd = c.rd; rdBot = c.bot; rdD = D; TAB = []; for (j = 0; j <= TN; j++) TAB.push(roundShape(rd, j / TN));
+      hipY = rdBot + (rd.drop || 0.105); face = rdBot + rd.h * D.th; q = roundAt(face); hcy = face; hcz = q[2]; hd = { rx: q[0], ry: rdBot + rd.h - face, rz: q[1], z: q[2], sq: q[3], taper: 0 };
+      b = Object.assign({}, own.b, { torso: rdBot + rd.h * (D.tj - 0.1) - hipY }); cutting = true;
+      try { fn(); } finally { cutting = false; rd = own.rd; rdBot = own.rdBot; rdD = own.rdD; TAB = own.TAB; hcy = own.hcy; hcz = own.hcz; hd = own.hd; hipY = own.hipY; b = own.b; }
+    }
+
     function add(part, paint, bone, ow) {
-      var i, uv = part.uv;
+      var i, uv = part.uv, q; if (cutting) for (i = 0; i < part.pos.length; i += 3) { q = over.p([part.pos[i], part.pos[i + 1], part.pos[i + 2]]); part.pos[i] = q[0]; part.pos[i + 1] = q[1]; part.pos[i + 2] = q[2]; }
       if (ow !== undefined) part.ow = ow;
       if (bone !== undefined && bone !== null) part.bone = typeof bone === 'string' ? BI[bone] : bone;
       if (typeof paint === 'string') { var s = A.swatch(paint); for (i = 0; i < uv.length; i += 2) { uv[i] = s[0]; uv[i + 1] = s[1]; } }
       else if (paint) for (i = 0; i < uv.length; i += 2) { uv[i] = (paint.x + clamp(uv[i], 0, 1) * paint.w) / AT; uv[i + 1] = 1 - (paint.y + (1 - clamp(uv[i + 1], 0, 1)) * paint.h) / AT; }
       parts.push(part); return part;
     }
-    function sym(part, paint, bone, ow) { var a = add(part, paint, bone, ow); add(mirror(a), null); return a; }
+    function sym(part, paint, bone, ow) { var a = add(part, paint, bone, ow); parts.push(mirror(a)); return a; }
 
     // ---- torso: a profile of [t, half width, half depth, forward shift], t = 0 at the hips, 1 at the shoulders
     var shape = b.shape;
@@ -420,7 +472,7 @@
       return [BI.hips, 1 - wc - ws, BI.spine, ws, BI.chest, wc];
     }
     var yBot = rd ? rdBot : hipY - crotch, yTop = rd ? rdBot + rd.h : neckY, s0 = shapeAt(0), s1 = shapeAt(1), nr = b.neck[1], rings = [], j;
-    function tv(y) { return (y - yBot) / (yTop - yBot); }
+    function tv(y) { return ((cutting ? over.y(y) : y) - yBot) / (yTop - yBot); }
     var n = hd.sq || 2, rT, PT, rH, PH;
     function headC(y) { return selli(clamp((y - hcy) / hd.ry, -0.985, 0.985), n); }
     function headRx(y) { if (rd) return roundAt(y)[0]; var s = clamp((y - hcy) / hd.ry, -0.985, 0.985); return hd.rx * headC(y) * (1 - (hd.taper || 0) * s); }
@@ -443,9 +495,9 @@
       PT.y = function (y) { return tv(y); };                                    // v for a height in metres
       PT.at = function (x, y) { var q = roundAt(y); return [0.5 + Math.asin(spow(clamp(x / q[0], -1, 1), q[3] / 2)) / TAU, tv(y)]; };
       PT.x = function (x, t) { return PT.at(x, hipY + t * b.torso)[0]; };
-      PT.fill(col.top); PT.band(0, tv(rdBot + rd.h * (b.waist === undefined ? rdD.tb * 0.85 : b.waist)), col.bottom);
+      onCut(function () { PT.fill(col.top); PT.band(0, tv(rdBot + rd.h * (b.waist === undefined ? rdD.tb * 0.85 : b.waist)), col.bottom);
       PT.band(tv(rdBot + rd.h * (b.collar === undefined ? rdD.tj : b.collar)), 1, def.skin);              // above the join it is all head
-      if (def.paint && def.paint.torso) def.paint.torso.call(def, PT);
+      if (def.paint && def.paint.torso) def.paint.torso.call(def, PT); });
     } else {
       [[1, 1e-4, 1e-4], [0.93, 0.42, 0.5], [0.55, 0.82, 0.85], [0.25, 0.95, 0.96]].forEach(function (c) {
         var y = hipY - crotch * c[0];
@@ -479,7 +531,7 @@
       PH.fill(def.skin);
     }
     if (f.blush) [1, -1].forEach(function (k) { var q = PH.at(k * (eyeX + 0.014), eyeY - 0.042); PH.dot(q[0], q[1], 11, f.blush, true); });
-    if (def.paint && def.paint.head) def.paint.head.call(def, PH, { eyeX: eyeX, eyeY: eyeY });
+    if (def.paint && def.paint.head) onCut(function () { def.paint.head.call(def, PH, over ? { eyeX: eyeX / over.head, eyeY: hcy + f.eyeY / over.head } : { eyeX: eyeX, eyeY: eyeY }); });
     if (rd) add(loft(rings, 32), rT, null, 1); else add(xf(ball({ rx: hd.rx, ry: hd.ry, rz: hd.rz, sq: hd.sq, taper: hd.taper, rings: 14, segs: 20 }), { p: [0, hcy, hcz] }), rH, 'head');
 
     // ---- the face of a round body: glossy oval eyes that lie in the head, soft brows, a nose and ears that grow out of it
@@ -751,9 +803,17 @@
       region: function (w, h, fill) { var r = A.region(w, h), P = new Painter(A, r); if (fill) P.fill(fill); return { r: r, P: P }; },
       arm: out,          // where a place on the straight arm (x, y, z) really is, once the arm is bent round the belly
       // where a hanging bone is hung from, and how long the thing on it is (for its swing)
-      pivot: function (name, p, len) { rest[name] = p; m.dangles[name] = len || 0.2; }
+      pivot: function (name, p, len) { rest[name] = cutting ? over.p(p) : p; m.dangles[name] = len || 0.2; }
     };
-    if (def.extras) def.extras.call(def, X);
+    m.over = over && over.p;
+    if (def.extras) onCut(function () {                // the kit's own measures, on the body the clothes are drawn on
+      if (cutting) {
+        var h = over.head, y = function (v) { return hcy + (v - own.hcy) / h; };
+        X.m = Object.assign({}, m, { head: { cx: 0, cy: hcy, cz: hcz, rx: hd.rx, ry: hd.ry, rz: hd.rz }, eye: { x: eyeX / h, y: y(eyeY), z: hcz + (eyeZ - own.hcz) / h }, mouthY: y(mY), noseY: y(noseY), noseZ: hcz + (noseZ - own.hcz) / h, earX: earX / h, earY: y(earY), belly: rd.belly });
+        X.round = { bot: rdBot, h: rd.h, join: rdBot + rdD.tj * rd.h, wide: rdBot + rdD.tb * rd.h };
+      }
+      def.extras.call(def, X);
+    });
 
     // ---- one geometry
     var nv = 0, ni = 0;
@@ -816,13 +876,13 @@
   // ------------------------------------------------------------------ gait: how one character carries itself
   var GAIT = { cadence: 0.92, stride: 0.42, knee: 0.95, kneeLift: 0, bounce: 0, sway: 0.012, drop: 0.035, twist: 0.09, lean: 0.03,
     armSwing: 0.4, armOut: 0.1, elbow: 0.18, elbowSwing: 0.35, toe: 0.07, arms: 'swing', stoop: 0, neck: 0, chin: 0, runCad: 1,
-    admire: 'gaze', smile: 0.45, headBob: 0.02, lapel: [-0.5, -1.0, 0.3, 2.3] };   // lapel: [swing, twist, out, elbow] of the hand-on-lapel arm
+    admire: 'gaze', smile: 0.45, headBob: 0.02, step: 1, lapel: [-0.5, -1.0, 0.3, 2.3] };   // lapel: [swing, twist, out, elbow] of the hand-on-lapel arm
 
   // ------------------------------------------------------------------ poses
-  function newPose() { var p = { post: 1 }; POSED.forEach(function (n) { p[n] = [0, 0, 0]; }); return p; }
+  function newPose() { var p = { post: 1, ftL: {}, ftR: {} }; POSED.forEach(function (n) { p[n] = [0, 0, 0]; }); return p; }
   function resetPose(p, g) {
     POSED.forEach(function (n) { var a = p[n]; a[0] = a[1] = a[2] = 0; });
-    p.px = p.py = p.pz = 0; p.ground = 1; p.seat = 0; p.browY = 0; p.browA = 0; p.smile = g.smile; p.open = 0; p.eye = 1; p.blink = 0; p.post = 1; p.ikL = p.ikR = null;
+    p.px = p.py = p.pz = 0; p.ground = 1; p.seat = 0; p.browY = 0; p.browA = 0; p.smile = g.smile; p.open = 0; p.eye = 1; p.blink = 0; p.post = 1; p.ikL = p.ikR = null; p.feet = p.stay = p.high = 0;
   }
   // arm(): values are for the LEFT arm (ry < 0 turns the elbow's bend in towards the body, rz > 0 lifts it out); the right mirrors
   function arm(p, S, rx, ry, rz, el, hand) {
@@ -843,14 +903,67 @@
   function hand(p, S, at, w, out) { p['ik' + S] = { at: at, w: w === undefined ? 1 : w, out: out || [S === 'L' ? 1 : -1, -0.5, -0.1] }; }
   // at(): hand() for a round body, with the place given on the standard one (1.24 m tall, belly 0.375) and scaled to this one.
   // Useful places: chin (0.07, 0.89, 0.27), heart (0.05, 0.79, 0.33), side of the belly (0.2, 0.66, 0.36), hip (0.39, 0.6, 0.06)
-  function at(p, f, S, x, y, z, w, out) { var kx = f.m.belly / 0.375, ky = f.m.H / 1.24; hand(p, S, [(S === 'L' ? x : -x) * kx, y * ky, z * kx], w, out && [S === 'L' ? out[0] : -out[0], out[1], out[2]]); }
+  function at(p, f, S, x, y, z, w, out) {
+    var kx = f.m.belly / 0.375, ky = f.m.H / 1.24, c = f.def.build.cut, q = [(S === 'L' ? x : -x) * kx, y * ky, z * kx]; if (c) { kx = c.rd.belly / 0.375; q = f.m.over([(S === 'L' ? x : -x) * kx, y * (c.bot + c.rd.h) / 1.24, z * kx]); }
+    hand(p, S, q, w, out && [S === 'L' ? out[0] : -out[0], out[1], out[2]]);
+  }
+  // ---- feet that stand on the floor. A round body's pose says where each foot is, not how each leg is bent: foot() gives the ankle's place
+  // (metres, the character's own space, y up from the floor), how far the toes point up (pitch) and out (yaw), and whether it carries any
+  // weight; update() then bends the legs to get there (Figure.plant). hips = how high the hips are if the legs reach.
+  function foot(p, S, x, y, z, pitch, yaw, held) { var q = p['ft' + S]; q.x = x; q.y = y; q.z = z; q.pitch = pitch; q.yaw = yaw; q.held = held; q.bow = 0; p.feet = 1; }
+  // roll(): the ankle of a foot that is tipped over its heel (pitch > 0) or its toes (pitch < 0) while that edge stays put: [up, forward]
+  var RL = [0, 0]; function roll(m, pitch) { var c = Math.cos(pitch), s = Math.sin(pitch), e = pitch > 0 ? m.heel : -m.toe * 0.92; RL[0] = m.ankleY * c + e * s; RL[1] = e * c - m.ankleY * s - e; return RL; }
+  // stride(): walking and running, for a round body. The ground a cycle covers follows from the speed (f.pace), and a foot on the floor moves back
+  // exactly as fast as the body goes forward, so it never slides. u = how far each foot is through its cycle: heel down at 0, toes off at D
+  function stride(p, t, g, f, run) {
+    var m = f.m, U = (m.thighLen + m.shinLen) / 0.51, v = f.pace, L, D, front, w, i, TA = TAU * f.ph, c, s2, k;
+    if (run) { L = 1.86 * Math.pow(v / 3.3, 0.55) * U; D = 0.31; front = 0.36; } else { L = 1.0 * g.step * Math.pow(v / 1.3, 0.55) * U; D = clamp(0.6 - 0.05 * (v - 1.3), 0.5, 0.64); front = 0.47; }
+    f.ph += f.dt * v / L; if (f.ph > 1e4) f.ph -= 1e4; var a = f.ph * TAU, up = run ? 0.05 : 0.38, off = run ? 1.0 : 0.8, wide = run ? 0.55 : 0.78, liftK = clamp(v / (run ? 3.3 : 1.3), 0.35, 1.25);
+    up *= Math.min(1, liftK); off *= Math.min(1, liftK);
+    ['L', 'R'].forEach(function (S, i) {
+      var u = f.ph + i * 0.5, x = (i ? -1 : 1) * m.hipX * wide, yaw = (i ? -1 : 1) * g.toe * (run ? 0.4 : 1), pitch, z, y, h, q; u -= Math.floor(u);
+      if (u < D) {                                     // on the floor: down on the heel, flat, up on the toes
+        h = u / D; pitch = h < 0.2 ? up * (1 - smooth(h / 0.2)) : h > 0.5 ? -off * Math.pow((h - 0.5) / 0.5, 1.7) : 0;
+        q = roll(m, pitch); foot(p, S, x, q[0], L * D * front - L * u + q[1], pitch, yaw, 1); return;
+      }
+      h = (u - D) / (1 - D); q = roll(m, -off); var y0 = q[0], z0 = L * D * (front - 1) + q[1]; q = roll(m, up); var y1 = q[0], z1 = L * D * front + q[1], h2 = h * h, h3 = h2 * h, T = -L * (1 - D) * (run ? 0.55 : 0.5);
+      z = (2 * h3 - 3 * h2 + 1) * z0 + (h3 - 2 * h2 + h) * T + (3 * h2 - 2 * h3) * z1 + (h3 - h2) * T;
+      k = run ? Math.sin(PI * Math.pow(h, 0.72)) * 0.2 : Math.sin(PI * Math.pow(h, 0.8)) * 0.055; y = lerp(y0, y1, smooth(h)) + (k + g.bounce) * liftK * Math.sin(PI * h);
+      pitch = lerp(-off - (run ? 0.45 : 0.15) * Math.sin(PI * Math.min(1, h * 1.6)), up, smooth((h - 0.12) / 0.75));
+      foot(p, S, x, y, z, pitch, yaw, 0);
+    });
+    c = Math.cos(a); s2 = Math.cos(a - TAU * D / 2);       // c: which leg is in front; s2: which one the weight is on (+ the left)
+    k = Math.cos(2 * (a - TAU * (run ? (D + 0.5) / 2 : D / 2)));      // up in the air between two steps of a run; over the standing leg of a walk
+    p.high = m.hipY * (run ? 0.935 : 0.985) + (run ? 0.034 : 0.009 + g.bounce) * k * liftK;
+    p.px = g.sway * s2 * (run ? 0.5 : 1); p.hips[1] = -g.twist * c * (run ? 1.7 : 1); p.hips[2] = g.drop * s2 * (run ? 0.8 : 1); p.hips[0] = run ? 0.1 + g.lean : 0.02 + g.lean * 0.6;
+    p.spine[2] = -g.drop * s2 * 2; p.chest[2] = -g.drop * s2 * 0.9; p.spine[1] = g.twist * c * (run ? 1.6 : 0.9); p.chest[1] = g.twist * c * (run ? 2.3 : 1.5); p.spine[0] = run ? 0.06 : g.lean * 0.8;
+    p.head[1] = -p.hips[1] - p.spine[1] - p.chest[1]; p.head[0] = (run ? -0.11 : -0.02) - g.lean * 0.6 + g.headBob * Math.cos(2 * a - 0.6); p.head[2] = g.drop * s2 * 0.35;
+    // the arms go against the legs, a touch late, and the elbow folds on the way forward and opens on the way back
+    var A = g.armSwing * (run ? 1.55 : 1) * Math.pow(liftK, 0.7), la = Math.cos(a - 0.3), lb = Math.cos(a - 0.75), e = run ? 1.45 : g.elbow, es = run ? 0.28 : 0.3 + g.elbow * 0.5;
+    A = run ? clamp(A, 0.7, 0.95) : A; var wideL = g.armOut + (run ? 0.1 + 0.14 * Math.max(0, la) : 0), wideR = g.armOut + (run ? 0.1 + 0.14 * Math.max(0, -la) : 0);
+    arm(p, 'L', A * la - (run ? 0.0 : 0.08), run ? -0.42 : -0.12, wideL, e + es * (0.5 - 0.5 * lb), 0.1 * lb); arm(p, 'R', -A * la - (run ? 0.0 : 0.08), run ? -0.42 : -0.12, wideR, e + es * (0.5 + 0.5 * lb), -0.1 * lb);
+    if (g.arms === 'bag') arm(p, 'L', -0.1, -0.35, g.armOut, 1.45);
+    if (run) { p.smile = 0; p.open = 0.3; p.browY = 0.5; }
+  }
+  // rest(): both feet flat under the hips and there they stay: the figure turns and drifts over them until one has to take a step (Figure.steps)
+  function rest(p, f, wide, toe) { var m = f.m; p.stay = 1; p.high = m.hipY * 0.997; foot(p, 'L', m.hipX * wide, m.ankleY, 0, 0, toe, 1); foot(p, 'R', -m.hipX * wide, m.ankleY, 0, 0, -toe, 1); }
+  // heels(): up on the toes (h > 0) or back on the heels (h < 0), both feet, in a standing pose
+  function heels(p, f, h) { var q = roll(f.m, -h); ['ftL', 'ftR'].forEach(function (n) { p[n].pitch = -h; p[n].y = q[0]; }); p.high += q[0] - f.m.ankleY; }
   function legIK(p, S, m, dz, dy) {                    // put a foot dz forward and dy below its hip, flat
     var L1 = m.thighLen, L2 = m.shinLen, d = clamp(Math.sqrt(dz * dz + dy * dy), 0.05, L1 + L2 - 0.003);
     var kn = PI - Math.acos(clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1)), th = -(Math.atan2(dz, dy) + Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)));
     p['thigh' + S][0] = th; p['shin' + S][0] = kn; p['foot' + S][0] = -(th + kn);
   }
   function stand(p, t, g, f, calm) {                   // weight from foot to foot, breathing, a wandering look
-    var w = Math.sin(t * 0.55 + f.seed * 9), k = calm === undefined ? 1 : calm;
+    var w, k = calm === undefined ? 1 : calm;
+    if (f.m.belly) {                                   // the weight goes over one leg for a while, then the other; that hip rides up, the shoulders lean back over it, the other knee gives
+      w = dwell(t + f.seed * 40, 9 + f.seed * 5, 0.75) * 2 - 1; var b = Math.sin(t * 1.55 + f.seed * 5);
+      rest(p, f, 1.0, g.toe + 0.04); p.px = 0.03 * w * k; p.hips[2] = 0.055 * w * k; p.spine[2] = -0.12 * w * k; p.head[2] = 0.03 * w * k; p.high -= 0.002 + 0.009 * k * Math.abs(w); p.hips[1] = 0.05 * w * k; p.chest[1] = -0.05 * w * k;
+      p.ftL.bow = w < 0 ? 0.35 * -w * k : 0; p.ftR.bow = w > 0 ? 0.35 * w * k : 0;
+      p.chest[0] = 0.028 * b; p.high += 0.0025 * b; p.head[1] = 0.42 * noise(t * 0.31 + f.seed * 20) * k; p.head[0] = 0.09 * noise(t * 0.37 + f.seed * 7) * k - 0.02 * b;
+      hang(p, g, 0.05 * Math.sin(t * 0.9) - 0.05, 0.05 * Math.sin(t * 0.9 + 1) - 0.05, g.elbow + 0.02 * b); p.armL[2] += 0.02 * b; p.armR[2] -= 0.02 * b; return;
+    }
+    w = Math.sin(t * 0.55 + f.seed * 9);
     p.hips[2] = 0.035 * w * k; p.px = -0.014 * w * k; p.spine[2] = -0.03 * w * k;
     p.thighL[2] = p.thighR[2] = -0.035 * w * k; p.thighL[1] = g.toe; p.thighR[1] = -g.toe;
     p.thighL[0] = p.thighR[0] = -0.03; p.shinL[0] = p.shinR[0] = 0.06; p.footL[0] = p.footR[0] = -0.03;
@@ -878,9 +991,20 @@
   }
 
   var ANIM = Fig.ANIM = {};
-  ANIM.idle = function (p, t, g, f) { stand(p, t, g, f); };
-  ANIM.walk = function (p, t, g) { locomote(p, t, g, false); };
-  ANIM.run = function (p, t, g) { locomote(p, t, g, true); };
+  // something small to do now and then, so that nobody stands like a post: rub the back of the head, look at the shoes, pull the hem straight, have a
+  // stretch. k: how far into it. Everybody does all of them, the player too, so none of it tells anybody apart
+  var FIDGET = [
+    function (p, t, f, k) { at(p, f, 'R', 0.2, 1.06 + 0.012 * Math.sin(t * 13), -0.12, k, [1, 0.2, 0]); p.head[0] += 0.16 * k; p.head[2] += 0.1 * k; },
+    function (p, t, f, k) { p.head[0] += 0.42 * k; p.ftR.pitch += 0.3 * k * Math.max(0, Math.sin(t * 6)); p.spine[0] += 0.1 * k; },
+    function (p, t, f, k) { at(p, f, 'L', 0.2, 0.5 - 0.02 * Math.sin(t * 7), 0.33, k, [1, 0, -0.3]); at(p, f, 'R', 0.2, 0.5 - 0.02 * Math.sin(t * 7), 0.33, k, [1, 0, -0.3]); p.head[0] += 0.3 * k; },
+    function (p, t, f, k) { at(p, f, 'L', 0.38, 0.6, 0.05, k, [1, 0.25, -0.5]); at(p, f, 'R', 0.38, 0.6, 0.05, k, [1, 0.25, -0.5]); p.spine[0] -= 0.2 * k; p.chest[0] -= 0.1 * k; p.head[0] -= 0.1 * k; p.browY += 0.4 * k; }
+  ];
+  function fidget(p, t, f) {
+    var T = 11 + f.seed * 6, x = (t + f.seed * 31) / T, n = Math.floor(x), k = (x - n) * T; if (k > 2.8) return; k = smooth(k / 0.6) * smooth((2.8 - k) / 0.7); if (k > 0.001) FIDGET[(n * 7 + Math.floor(f.seed * 50)) % FIDGET.length](p, t, f, k);
+  }
+  ANIM.idle = function (p, t, g, f) { stand(p, t, g, f); if (f.m.belly) fidget(p, t, f); };
+  ANIM.walk = function (p, t, g, f) { if (f.m.belly) stride(p, t, g, f, false); else locomote(p, t, g, false); };
+  ANIM.run = function (p, t, g, f) { if (f.m.belly) stride(p, t, g, f, true); else locomote(p, t, g, true); };
   ANIM.sneak = function (p, t, g, f) {                   // the tiptoe: bent low, knees high, hands up like paws, head darting
     var ph = t * 0.78 * TAU;
     ['L', 'R'].forEach(function (S, i) {
@@ -891,6 +1015,15 @@
     p.spine[0] = 0.42; p.neck[0] = -0.2; p.head[0] = -0.2; p.head[1] = 0.55 * dwell(t + 0.4, 2.6, 0.55) * 2 - 0.55;
     p.hips[1] = -0.08 * Math.sin(ph); p.px = -0.02 * Math.cos(ph);
     if (f.m.belly) { at(p, f, 'L', 0.17, 0.82 + 0.015 * Math.sin(ph), 0.33, 1, [1, -0.3, 0]); at(p, f, 'R', 0.17, 0.82 - 0.015 * Math.sin(ph), 0.33, 1, [1, -0.3, 0]); }
+    if (f.m.belly) {                                   // long, slow steps, toes down first, each knee lifted high
+      var m = f.m, L = 0.86, D = 0.62; f.pace = 0.62; f.ph += f.dt * f.pace / L; ph = f.ph * TAU;
+      ['L', 'R'].forEach(function (S, i) {
+        var u = f.ph + i * 0.5, h, q, x = (i ? -1 : 1) * m.hipX * 0.9, y; u -= Math.floor(u);
+        if (u < D) { h = u / D; h = h < 0.2 ? -0.5 * (1 - smooth(h / 0.2)) : -0.75 * smooth((h - 0.55) / 0.45); q = roll(m, h); foot(p, S, x, q[0], L * D * 0.55 - L * u + q[1], h, (i ? -1 : 1) * 0.1, 1); return; }
+        h = (u - D) / (1 - D); q = roll(m, lerp(-0.75, -0.5, h)); y = q[0] + 0.15 * Math.sin(PI * h); foot(p, S, x, y, lerp(L * D * -0.45, L * D * 0.55, smooth(h)) + q[1], lerp(-0.75, -0.5, h) + 0.45 * Math.sin(PI * h), (i ? -1 : 1) * 0.1, 0);
+      });
+      p.high = m.hipY * 0.84 + 0.012 * Math.cos(2 * ph); p.hips[0] = 0.24; p.hips[1] = -0.12 * Math.cos(ph); p.px = 0.03 * Math.cos(ph - TAU * D / 2); p.spine[0] = 0.5; p.head[0] = -0.42; p.neck[0] = 0;
+    }
     p.post = 0.3; p.browA = 0.28; p.browY = -0.3; p.smile = 0.1; p.eye = 0.85;
   };
   ANIM.reach = function (p, t, g, f) {                // up on tiptoe, one hand working high, the other steadying
@@ -898,7 +1031,7 @@
     var w = Math.sin(t * 5.5);
     if (f.m.belly) {
       at(p, f, 'R', 0.27 + 0.03 * Math.cos(t * 2.7), 1.17 + 0.03 * w, 0.2, 1, [1, -0.4, 0]); at(p, f, 'L', 0.3, 1.0, 0.32, 1, [1, -0.8, 0]);
-      p.footL[0] += 0.62; p.footR[0] += 0.62; p.spine[0] = -0.1; p.head[0] = -0.22; p.head[1] = -0.08; p.browA = 0.2; p.smile = 0.15; p.eye = 0.85; return;
+      heels(p, f, 0.62); p.spine[0] = -0.1; p.head[0] = -0.22; p.head[1] = -0.08; p.browA = 0.2; p.smile = 0.15; p.eye = 0.85; return;
     }
     arm(p, 'R', -2.55 + 0.05 * w, 0, 0.12, 0.22 + 0.16 * w, 0.2 * w); arm(p, 'L', -1.95, 0, 0.22, 0.55);
     p.footL[0] += 0.62; p.footR[0] += 0.62; p.spine[0] = -0.06; p.neck[0] = -0.2; p.head[0] = -0.3; p.head[1] = -0.08;
@@ -906,10 +1039,11 @@
   };
   ANIM.kneel = function (p, t, g, f) {                // down on one knee, working on the floor
     var m = f.m, w = Math.sin(t * 5), c = Math.cos(t * 5);
-    if (m.belly) {                                    // a ball with short legs squats instead, knees out, belly between them
-      p.ground = 0; if (f.def.build.skirt) p.seat = m.hipY * 0.66; else { p.seat = m.hipY * 0.62; legIK(p, 'L', m, 0.07, p.seat - m.ankleY); legIK(p, 'R', m, 0.07, p.seat - m.ankleY); p.thighL[1] = 0.75; p.thighR[1] = -0.75; }        // a skirt pools on the floor round the feet
-      p.spine[0] = 0.62; p.chest[0] = 0.3; p.pz = -0.05; p.head[0] = 0.12 + 0.08 * noise(t * 0.5);
-      at(p, f, 'L', 0.2 + 0.03 * c, 0.62 + 0.03 * w, 0.42); at(p, f, 'R', 0.2 - 0.03 * c, 0.62 - 0.03 * w, 0.42);
+    if (m.belly) {                                    // one knee down, the other foot flat in front
+      var h = m.thighLen * 0.97 + 0.05, back = -m.shinLen * 0.93;
+      foot(p, 'L', m.hipX * 1.25, m.ankleY, m.thighLen * 0.95, 0, 0.12, 1); foot(p, 'R', -m.hipX * 1.05, m.toe * 0.92 * Math.sin(1.15) + m.ankleY * Math.cos(1.15), back, -1.15, -0.05, 0); p.high = h; p.ftL.bow = 0.25;
+      p.spine[0] = 0.26; p.chest[0] = 0.16; p.head[0] = 0.16 + 0.08 * noise(t * 0.5);
+      at(p, f, 'L', 0.24 + 0.02 * c, 0.52 + 0.02 * w, 0.5); at(p, f, 'R', 0.1 - 0.09 * c, 0.6 - 0.05 * w, 0.54);
       p.post = 0.2; p.browA = 0.15; p.smile = 0.1; return;
     }
     p.ground = 0; p.seat = m.thighLen + 0.05;
@@ -944,7 +1078,7 @@
     arm(p, 'L', -0.25, 0, 2.5 + q * 3, 0.55); arm(p, 'R', -0.25, 0, 2.5 - q * 3, 0.55);
     p.thighL[0] = -0.3; p.thighR[0] = -0.3; p.shinL[0] = 0.6 + q * 6; p.shinR[0] = 0.6 - q * 6; p.footL[0] = -0.3; p.footR[0] = -0.3;
     p.thighL[2] = -0.14; p.thighR[2] = 0.14; p.thighL[1] = -0.2; p.thighR[1] = 0.2;
-    if (f.m.belly) { at(p, f, 'L', 0.42, 1.13 + q * 2, 0.1, 1, [1, -1, 0]); at(p, f, 'R', 0.42, 1.13 - q * 2, 0.1, 1, [1, -1, 0]); }
+    if (f.m.belly) { at(p, f, 'L', 0.42, 1.13 + q * 2, 0.1, 1, [1, -1, 0]); at(p, f, 'R', 0.42, 1.13 - q * 2, 0.1, 1, [1, -1, 0]); p.high = f.m.hipY * 0.955; p.ftL.bow = -0.55 + q * 9; p.ftR.bow = -0.55 - q * 9; }       // knock-kneed
     p.px = q * 0.5; p.spine[0] = -0.05; p.head[1] = 0.5 * Math.sin(t * 3.1); p.head[0] = -0.05;
     p.post = 0.3; p.browY = 1.2; p.browA = -0.3; p.open = 1; p.eye = 1.3; p.smile = -0.6;
   };
@@ -953,6 +1087,7 @@
     var ph = t * 5.2, h = Math.abs(Math.sin(ph)), low = 1 - h, w = Math.sin(ph);
     p.py = 0.15 * h * h; p.hips[1] = 0.45 * Math.sin(t * 2.6);
     p.thighL[0] = p.thighR[0] = -0.5 * low; p.shinL[0] = p.shinR[0] = 0.95 * low; p.footL[0] = p.footR[0] = -0.45 * low + 0.6 * h;
+    if (f.m.belly) { p.high -= 0.075 * low * low; heels(p, f, 0.75 * h); p.ftL.y += p.py; p.ftR.y += p.py; p.ftL.bow = p.ftR.bow = 0.5 * low; }
     arm(p, 'L', -0.2, 0, 2.3 + 0.35 * w, 0.6 - 0.45 * w); arm(p, 'R', -0.2, 0, 2.3 - 0.35 * w, 0.6 + 0.45 * w);
     p.spine[0] = -0.1 + 0.1 * low; p.head[0] = -0.2; p.head[2] = 0.12 * w;
     p.post = 0.2; p.browY = 0.9; p.smile = 1; p.open = 0.75;
@@ -1027,14 +1162,14 @@
     },
     hips: function (p, t, g, f) {                     // hands on hips, head one way, then the other
       var k = dwell(t, 6.4, 0.7) * 2 - 1; at(p, f, 'L', 0.385, 0.6, 0.1, 1, [1, 0.25, -0.5]); at(p, f, 'R', 0.385, 0.6, 0.1, 1, [1, 0.25, -0.5]);
-      p.head[2] = 0.16 * k; p.head[0] = -0.08; p.spine[2] = -0.05 * k; p.hips[2] = 0.05 * k; p.px = -0.015 * k; p.thighL[2] = p.thighR[2] = -0.05 * k; p.browY = 0.4; p.smile = 0.8;
+      p.head[2] = 0.16 * k; p.head[0] = -0.08; p.spine[2] = -0.05 * k; p.hips[2] = 0.06 * k; p.px = 0.03 * k; p.ftL.bow = Math.max(0, -k) * 0.35; p.ftR.bow = Math.max(0, k) * 0.35; p.browY = 0.4; p.smile = 0.8;
     },
     nod: function (p, t, g, f) {                      // eyes shut, nodding to something only he can hear, a finger on one earphone
-      var b = Math.sin(t * 6.2); p.head[0] = 0.02 + 0.13 * b; p.py = 0; p.shinL[0] += 0.14 * Math.max(0, b); p.shinR[0] += 0.14 * Math.max(0, b); p.thighL[0] -= 0.07 * Math.max(0, b); p.thighR[0] -= 0.07 * Math.max(0, b); p.footL[0] -= 0.07 * Math.max(0, b); p.footR[0] -= 0.07 * Math.max(0, b);
+      var b = Math.sin(t * 6.2); p.head[0] = 0.02 + 0.13 * b; p.py = 0; p.high -= 0.012 * Math.max(0, b);
       at(p, f, 'R', 0.29, 1.03, 0.05, 1, [1, -0.6, 0.2]); at(p, f, 'L', 0.33, 0.6 + 0.03 * b, 0.24); p.head[2] = 0.08 * Math.sin(t * 3.1); p.blink = dwell(t, 5, 0.7) * 0.95; p.smile = 0.8;
     },
     heels: function (p, t, g, f) {                    // hands behind him, rocking heel to toe, unconvinced
-      var r = Math.sin(t * 1.3); p.footL[0] += 0.2 * Math.max(0, r) - 0.12 * Math.max(0, -r); p.footR[0] = p.footL[0]; p.pz = 0.03 * r; p.spine[0] = -0.06 + 0.05 * r;
+      var r = Math.sin(t * 1.3); heels(p, f, 0.2 * r); p.pz = 0.03 * r; p.spine[0] = -0.06 + 0.05 * r;
       at(p, f, 'L', 0.17, 0.68, -0.34, 1, [1, 0, -0.3]); at(p, f, 'R', 0.17, 0.66, -0.34, 1, [1, 0, -0.3]); p.head[0] = -0.1; p.head[2] = 0.1 * Math.sin(t * 0.6); p.browA = 0.05; p.browY = 0.15; p.smile = 0.3;
     },
     tilt: function (p, t, g, f) {                     // hand to her chin, head right over on one side
@@ -1056,7 +1191,7 @@
       p.hips[2] = p.spine[2] = 0; p.px = 0; p.head[1] = 0.75 * s; p.chest[1] = 0.12 * s; p.head[0] = -0.03; p.spine[0] = -0.06; p.browA = 0.2; p.browY = -0.25; p.eye = 0.8; p.smile = -0.35;
     },
     tiptoe: function (p, t, g, f) {                   // up on her toes, a hand over her eyes, looking round over everyone's heads
-      var k = dwell(t, 5, 0.65); p.footL[0] += 0.6 * k; p.footR[0] += 0.6 * k; at(p, f, 'R', 0.15, 1.085, 0.225, k, [1, 0, 0]); at(p, f, 'L', 0.385, 0.6, 0.1, 1, [1, 0.25, -0.5]);
+      var k = dwell(t, 5, 0.65); heels(p, f, 0.6 * k); at(p, f, 'R', 0.15, 1.085, 0.225, k, [1, 0, 0]); at(p, f, 'L', 0.385, 0.6, 0.1, 1, [1, 0.25, -0.5]);
       p.head[1] = 0.6 * Math.sin(t * 1.25) * k; p.head[0] = -0.08 * k; p.browY = 0.7 * k; p.eye = lerp(1, 0.85, k); p.smile = 0.2;
     }
   };
@@ -1065,8 +1200,8 @@
   // a sketchbook held against the belly (js/gear.js), quick strokes, eyes up at the picture and down again
   ANIM.sketch = function (p, t, g, f) {
     stand(p, t, g, f, 0.2); if (!f.m.belly) { ADMIRE.sketch(p, t); return; }
-    var up = dwell(t, 2.4, 0.4), w = Math.sin(t * 13), z = f.def.build.round.belly * f.def.build.round.depth + 0.14, y = f.m.H * 0.58;
-    at(p, f, 'L', 0.12, y - 0.1, z - 0.03); at(p, f, 'R', 0.05 + 0.03 * w, y + 0.01 + 0.02 * Math.cos(t * 9), z - 0.045);
+    var up = dwell(t, 2.4, 0.4), w = Math.sin(t * 13), z = f.def.build.round.belly * f.def.build.round.depth + 0.14, y = 0.72;
+    at(p, f, 'L', 0.13, y - 0.1, z + 0.02); at(p, f, 'R', 0.09 + 0.03 * w, y - 0.01 + 0.02 * Math.cos(t * 9), z);
     p.head[0] = lerp(0.3, -0.1, up); p.browA = 0.14; p.smile = 0.2; p.post = 0.2;
   };
 
@@ -1102,18 +1237,22 @@
     this.pose = newPose(); this.q = POSED.map(function () { return new T.Quaternion(); }); this.qFrom = POSED.map(function () { return new T.Quaternion(); }); this.qTo = POSED.map(function () { return new T.Quaternion(); });
     this.s = {}; this.sFrom = {}; SCAL.forEach(function (k) { self.s[k] = self.sFrom[k] = 0; });
     this.anim = opts.anim || 'idle'; this.t = this.seed * 10; this.life = this.seed * 10; this.rate = 1; this.fade = 0; this.fadeT = 0; this.blinkAt = this.life + 1 + this.seed * 3;
+    this.ph = this.seed; this.pace = 0; this.dt = 0; this.hipsAt = tp.m.hipY; this.hipsFrom = tp.m.hipY; this.move = { x: 0, z: 0, yaw: 0, v: 0, a: 0, w: 0, on: false };
+    this.ft = [0, 1].map(function (i) { return { x: (i ? -1 : 1) * tp.m.hipX, y: tp.m.ankleY, z: 0, pitch: 0, yaw: 0, held: 1, bow: 0 }; }); this.ftFrom = [{}, {}]; this.down = [null, null];
     this.dangles = Object.keys(tp.m.dangles).map(function (n) {
       return { bone: self.bones[n], len: tp.m.dangles[n], ax: 0, az: 0, ox: 0, oz: 0, last: new T.Vector3(), vel: new T.Vector3(), acc: new T.Vector3(), init: false };
     });
     var st = 4 * tp.m.thighLen * 2 * Math.sin(this.g.stride) * 0.92;       // ground covered by one full cycle (two steps)
     this.walkSpeed = st * this.g.cadence;
-    this.runSpeed = 4 * tp.m.thighLen * 2 * Math.sin(clamp(this.g.stride * 1.75, 0.6, 0.95)) * 1.05 * this.g.cadence * 1.5 * this.g.runCad;
+    if (tp.m.belly) this.walkSpeed = 1.3;               // a round body's stride fits itself to the speed: these are only what a rate of 1 means
+    this.runSpeed = tp.m.belly ? 3.3 : 4 * tp.m.thighLen * 2 * Math.sin(clamp(this.g.stride * 1.75, 0.6, 0.95)) * 1.05 * this.g.cadence * 1.5 * this.g.runCad;
     this.update(0);
   }
   Figure.prototype.play = function (name, fade) {
     if (name === this.anim || !ANIM[name]) return this;
     for (var i = 0; i < POSED.length; i++) this.qFrom[i].copy(this.q[i]);
-    var self = this; SCAL.forEach(function (k) { self.sFrom[k] = self.s[k]; });
+    var self = this; SCAL.forEach(function (k) { self.sFrom[k] = self.s[k]; }); this.hipsFrom = this.hipsAt;
+    for (i = 0; i < 2; i++) for (var n in this.ft[i]) this.ftFrom[i][n] = this.ft[i][n];
     this.anim = name; this.fade = fade === undefined ? 0.3 : fade; this.fadeT = 0;
     return this;
   };
@@ -1132,15 +1271,56 @@
     IR.copy(IQ).invert(); IC.applyQuaternion(IR); IR.setFromUnitVectors(IB, IC);
     this.qTo[ia].slerp(IQ, o.w); this.qTo[jf].slerp(IR, o.w);
   };
+  // ---- the legs of a round body
+  // feel(): how it is being moved about, from its place in the world: speed, change of speed and turning, which it leans into
+  Figure.prototype.feel = function (dt) {
+    if (dt <= 0) return; var q = this.move, r = this.root, x = r.position.x, z = r.position.z, yaw = r.rotation.y, dx = x - q.x, dz = z - q.z, w = yaw - q.yaw, v; w -= TAU * Math.round(w / TAU); q.x = x; q.z = z; q.yaw = yaw;
+    if (!q.on || dx * dx + dz * dz > 0.36) { q.on = true; q.v = q.a = q.w = 0; return; }
+    v = (dx * Math.sin(yaw) + dz * Math.cos(yaw)) / dt; var k = 1 - Math.exp(-dt * 14), was = q.v; q.v += (v - q.v) * k; q.a += (clamp((q.v - was) / dt, -12, 12) - q.a) * (1 - Math.exp(-dt * 10)); q.w += (clamp(w / dt, -5, 5) - q.w) * (1 - Math.exp(-dt * 8));
+  };
+  // steps(): the feet of somebody standing stay where they are on the floor while the body turns or is pushed, until one is too far
+  // from where it belongs; then it takes a step there, one foot at a time. This is also how a walk ends: on the feet as they were
+  Figure.prototype.steps = function (dt, p) {
+    var r = this.root, X = r.position.x, Z = r.position.z, A = r.rotation.y, c = Math.cos(A), sn = Math.sin(A), i, d, q, far = 0, most = 0, busy = false, e, t, w = [];
+    for (i = 0; i < 2; i++) {
+      q = p[i ? 'ftR' : 'ftL']; w[i] = [X + q.x * c + q.z * sn, Z - q.x * sn + q.z * c, A + q.yaw]; d = this.down[i];
+      if (!d) { e = this.ft[i]; d = this.down[i] = { x: X + e.x * c + e.z * sn, z: Z - e.x * sn + e.z * c, a: A + e.yaw, k: 1, new: 1 }; if (!this.move.on) { d.x = w[i][0]; d.z = w[i][1]; d.a = w[i][2]; } }
+      t = d.a - w[i][2]; t -= TAU * Math.round(t / TAU); e = Math.sqrt((d.x - w[i][0]) * (d.x - w[i][0]) + (d.z - w[i][1]) * (d.z - w[i][1])); if (e > 0.75) { d.x = w[i][0]; d.z = w[i][1]; d.a = w[i][2]; d.k = 1; e = t = 0; }
+      d.turn = t; if (d.k < 1) busy = true; e = e / 0.11 + Math.abs(t) / 0.42; if (e > most) { most = e; far = i; }
+    }
+    if (!busy && most > (this.down[far].new ? 0.3 : 1)) { d = this.down[far]; d.new = 0; d.k = 0; d.x0 = d.x; d.z0 = d.z; d.t0 = d.turn; d.hurry = clamp(most * 0.7, 1, 1.9); }
+    for (i = 0; i < 2; i++) {
+      q = p[i ? 'ftR' : 'ftL']; d = this.down[i]; e = 0;
+      if (d.k < 1) { d.k = Math.min(1, d.k + dt / 0.3 * d.hurry); t = smooth(d.k); d.x = lerp(d.x0, w[i][0], t); d.z = lerp(d.z0, w[i][1], t); d.a = w[i][2] + d.t0 * (1 - t); e = Math.sin(PI * d.k); }
+      t = d.a - A; t -= TAU * Math.round(t / TAU); q.x = (d.x - X) * c - (d.z - Z) * sn; q.z = (d.x - X) * sn + (d.z - Z) * c; q.yaw = clamp(t, -1.3, 1.3); q.y += 0.05 * e; q.pitch -= 0.3 * e * (1 - d.k); p.high -= 0.008 * e;
+    }
+  };
+  // reach(): hips no higher than the legs that carry them are long, easing into the limit
+  Figure.prototype.reach = function (at, qh) {
+    var i, q, m = this.m, L = (m.thighLen + m.shinLen) * 0.997, y, d; for (i = 0; i < 2; i++) { q = this.ft[i]; if (!q.held) continue; VA.set((i ? -1 : 1) * m.hipX, 0, 0).applyQuaternion(qh); d = L * L - Math.pow(q.x - at.x - VA.x, 2) - Math.pow(q.z - at.z - VA.z, 2); y = q.y + Math.sqrt(Math.max(0.01, d)) - VA.y; d = clamp(0.5 + (at.y - y) / 0.016, 0, 1); at.y = lerp(at.y, y, d) - 0.004 * d * (1 - d) * 4; }
+  };
+  // leg(i): bend thigh, knee and ankle so that foot i is where this.ft[i] says, the knee over the toes (bow: turned out from there)
+  var XA = new T.Vector3(1, 0, 0), YA = new T.Vector3(0, 1, 0), ZA = new T.Vector3(0, 0, 1);
+  Figure.prototype.leg = function (i, at, qh) {
+    var m = this.m, q = this.ft[i], L1 = m.thighLen, L2 = m.shinLen, o = 11 + i * 3, bn = this.bones, S = i ? 'R' : 'L', d, z, y, A, B, tz;
+    QA.copy(qh).invert(); VA.set(q.x, q.y, q.z).sub(at).applyQuaternion(QA); VA.x -= (i ? -1 : 1) * m.hipX;
+    tz = Math.atan2(VA.x, -VA.y); y = Math.sqrt(VA.x * VA.x + VA.y * VA.y); z = VA.z; d = clamp(Math.sqrt(y * y + z * z), Math.abs(L1 - L2) + 0.02, L1 + L2 - 0.0015);
+    A = Math.atan2(z, y); B = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
+    this.q[o].setFromAxisAngle(ZA, tz).multiply(QB.setFromAxisAngle(XA, -A)).multiply(QB.setFromAxisAngle(YA, q.yaw * 0.7 + (i ? -1 : 1) * q.bow)).multiply(QB.setFromAxisAngle(XA, -B));
+    this.q[o + 1].setFromAxisAngle(XA, PI - Math.acos(clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1)));
+    QC.copy(qh).multiply(this.q[o]).multiply(this.q[o + 1]).invert(); this.q[o + 2].copy(QC).multiply(QB.setFromAxisAngle(YA, q.yaw)).multiply(QB.setFromAxisAngle(XA, -q.pitch));
+    bn['thigh' + S].quaternion.copy(this.q[o]); bn['shin' + S].quaternion.copy(this.q[o + 1]); bn['foot' + S].quaternion.copy(this.q[o + 2]);
+  };
   Figure.prototype.update = function (dt) {
     dt = Math.min(dt, 0.1);
     var p = this.pose, g = this.g, self = this, i, name, a, k = 1, s = this.s, bn = this.bones;
     this.t += dt * this.rate; this.life += dt;
-    resetPose(p, g); p.winkL = 0;
+    resetPose(p, g); p.winkL = 0; this.dt = dt; if (this.m.belly) { this.pace = this.anim === 'run' ? this.runSpeed * this.rate : this.walkSpeed * this.rate; this.feel(dt); }
     ANIM[this.anim](p, this.t, g, this);
     p.spine[0] += g.stoop * p.post; p.neck[0] += g.neck * p.post; p.head[0] += g.chin * p.post;
     var m = this.m;
     // a round body is one ball: it bends at the waist only so far (stiff: 0 bends as posed, 1 not at all), or it creases
+    if (p.feet && m.belly) { p.hips[0] += clamp(this.move.a * 0.03, -0.13, 0.17); p.hips[2] -= clamp(this.move.w * this.move.v * 0.028, -0.16, 0.16); p.head[2] += clamp(this.move.w * this.move.v * 0.014, -0.08, 0.08); if (p.stay) p.head[1] += clamp(this.move.w * 0.12, -0.4, 0.4); }       // into a start, back from a stop, into a turn
     if (m.stiff) { k = 1 - m.stiff; p.spine[0] *= k; p.spine[2] *= k; p.chest[0] *= k; p.chest[2] *= k; k = 1; }
     // arms that rest leaning out round a belly (armTilt, armHang): the poses are written for arms that hang straight
     // down, so as an arm lifts clear of hanging the lean is taken back out and the bend built into its elbow straightened,
@@ -1165,16 +1345,24 @@
     }
     SCAL.forEach(function (n) { s[n] = k < 1 ? lerp(self.sFrom[n], p[n], k) : p[n]; });
 
-    // stand the lowest heel or toe on the floor
-    var low = 1e9, qh = this.q[0];
+    var low = 1e9, qh = this.q[0], high;
+    if (p.feet) {                                       // the feet are where the pose wants them (or still where they stood): the legs bend to reach them
+      if (p.stay) this.steps(dt, p); else this.down[0] = this.down[1] = null;
+      for (i = 0; i < 2; i++) { a = p[i ? 'ftR' : 'ftL']; o = this.ft[i]; for (name in a) o[name] = k < 1 && name !== 'held' ? lerp(this.ftFrom[i][name], a[name], k) : a[name]; }
+      high = k < 1 ? lerp(this.hipsFrom, p.high, k) : p.high; if (dt > 0 || this.hipsAt) this.hipsAt = high; V.set(s.px, high + s.py, s.pz); this.reach(V, qh);
+      this.hipsAt = V.y - s.py; for (i = 0; i < 2; i++) this.leg(i, V, qh); bn.hips.position.copy(V);
+    } else {                                            // stand the lowest heel or toe on the floor
+    this.down[0] = this.down[1] = null;
     for (i = 0; i < 2; i++) {
       var o = 11 + i * 3, sg = i ? -1 : 1;
       QA.copy(qh).multiply(this.q[o]); QB.copy(QA).multiply(this.q[o + 1]); QC.copy(QB).multiply(this.q[o + 2]);
       V.copy(this.off.thigh); V.x *= sg; V.applyQuaternion(qh);
-      V.add(VA.copy(this.off.shin).applyQuaternion(QA)).add(VA.copy(this.off.foot).applyQuaternion(QB));
-      low = Math.min(low, V.y + VA.set(0, -this.m.ankleY, -this.m.heel).applyQuaternion(QC).y, V.y + VB.set(0, -this.m.ankleY, this.m.toe).applyQuaternion(QC).y);
+      V.add(VA.copy(this.off.shin).applyQuaternion(QA)).add(VA.copy(this.off.foot).applyQuaternion(QB)); a = this.ft[i]; a.x = V.x; a.y = V.y; a.z = V.z; a.held = 0; a.bow = 0;
+      low = Math.min(low, V.y + VA.set(0, -this.m.ankleY, -this.m.heel).applyQuaternion(QC).y, V.y + VB.set(0, -this.m.ankleY, this.m.toe).applyQuaternion(QC).y); VA.set(0, 0, 1).applyQuaternion(QC); a.pitch = Math.asin(clamp(VA.y, -1, 1)); a.yaw = Math.atan2(VA.x, VA.z);
     }
-    bn.hips.position.set(s.px, lerp(s.seat, -low, s.ground) + s.py, s.pz);
+    high = lerp(p.seat, -low, p.ground); if (k < 1) high = lerp(this.hipsFrom, high, k); this.hipsAt = high;
+    bn.hips.position.set(s.px, high + s.py, s.pz); for (i = 0; i < 2; i++) { a = this.ft[i]; a.x += s.px; a.y += high + s.py; a.z += s.pz; }
+    }
 
     // face
     if (this.life > this.blinkAt + 0.14) this.blinkAt = this.life + 1.8 + Math.random() * 3.5;

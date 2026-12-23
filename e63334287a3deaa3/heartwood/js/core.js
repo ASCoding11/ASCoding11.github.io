@@ -57,6 +57,7 @@
   'use strict';
   var T = root.Tycoon || (typeof require === 'function' ? require('../../tycoon.js') : null);
   var D = (root.HW && root.HW.DATA) || (typeof require === 'function' ? require('./data.js') : null);
+  var Daily = root.TycoonJobs || (typeof require === 'function' ? require('../../tycoon-jobs.js') : null), Jobs = root.HWJobs || (typeof require === 'function' ? require('./jobs.js') : null);
   var DT = 0.1, KIND_ORDER = ['log', 'plank', 'furn'];
   var EXTRA_KIND = { jack: 1, carry: 1, fork: 1, boss: 1 };   // hires an Extra Hands pass adds one more of
 
@@ -72,6 +73,8 @@
     var S, H = [], ev = [], perks = { x2: false, auto: false, speed: false, storage: false, offline: false, tool: false, mega: false, crew1: false, crew2: false, crew3: false };
     var offlineMode = false, offTally = 0, offBase = 0, revBuckets = [], revAcc = 0, revT = 0, autoT = 0, woodRev = {};
     core.ev = ev;
+    // the jobs of the day hear every event the moment it happens (js/jobs.js)
+    Object.defineProperty(ev, 'push', { value: function (e) { if (core.jobs) core.jobs.hear(e); return Array.prototype.push.call(ev, e); } });
     core.spOf = spOf;
     core.H = H;
 
@@ -88,6 +91,7 @@
         mk: { stock: [], n: 0, line: D.SHOP.start, t: 0, sv: 0 },
         ord: null,   // the big order (D.ORDER): { w: whose, n: pieces, got, t: seconds of play it has taken, pay }
         bal: D.BAL, lg0: 0, inc: 0, incT: 0,   // which price list this save was made with (see oldPrices), Legacy already earned under the old one, average income and the seconds behind it
+        jobs: null,   // today's three jobs (../tycoon-jobs.js); null = new today
         set: { q: '', sfx: 0.8, mus: 0.45, mute: false, sci: false }
       };
       for (var k in D.STATIONS) s.sts[k] = { inq: [], out: [], t: 0 };
@@ -96,7 +100,7 @@
     core.reset = function (keepLegacy) {
       var old = S;
       S = fresh();
-      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'lastT', 'set', 'redeemed', 'boosts', 'playTime', 'tut', 'tips'].forEach(function (k) { S[k] = old[k]; });
+      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'lastT', 'set', 'redeemed', 'boosts', 'playTime', 'tut', 'tips', 'jobs'].forEach(function (k) { S[k] = old[k]; });
       if (keepLegacy && old && old.pads.lodge) S.pads.lodge = { lv: old.pads.lodge.lv, paid: 0 };   // the Great Lodge stands for good
       core.S = S; woodRev = {};
       H.length = 0; syncHelpers(true); lineUp();
@@ -125,6 +129,7 @@
       if (o.set && typeof o.set === 'object') { f.set.q = /^(low|medium|high)$/.test(o.set.q) ? o.set.q : ''; f.set.sfx = Math.min(1, num(o.set.sfx, 0.8)); f.set.mus = Math.min(1, num(o.set.mus, 0.45)); f.set.mute = o.set.mute === true; f.set.sci = !!o.set.sci; }
       if (o.boosts && typeof o.boosts === 'object') for (var b in o.boosts) { var x = o.boosts[b]; if (x && num(x.t, 0) > 0 && num(x.mult, 0) > 0) f.boosts[b] = { mult: x.mult, t: x.t }; }
       if (o.ord && typeof o.ord === 'object' && num(o.ord.n, 0) >= 1) f.ord = { w: Math.floor(num(o.ord.w, 0)) % D.ORDER.who.length, n: Math.min(D.ORDER.max, Math.floor(o.ord.n)), got: Math.floor(num(o.ord.got, 0)), t: num(o.ord.t, 0), pay: num(o.ord.pay, 0) };
+      f.jobs = Daily.clean(o.jobs);
       if (Array.isArray(o.redeemed)) f.redeemed = o.redeemed.filter(function (s) { return typeof s === 'string'; }).slice(-200);
       if (o.pads && typeof o.pads === 'object') D.PADS.forEach(function (p) {
         var v = o.pads[p.id]; if (!Array.isArray(v)) return;
@@ -181,7 +186,7 @@
     }
     core.save = function () {
       var o = {};
-      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'runT', 'lastT', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed', 'bal', 'lg0', 'inc', 'incT', 'ord'].forEach(function (k) { o[k] = S[k]; });
+      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'runT', 'lastT', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed', 'bal', 'lg0', 'inc', 'incT', 'ord', 'jobs'].forEach(function (k) { o[k] = S[k]; });
       o.p = { x: +S.p.x.toFixed(2), z: +S.p.z.toFixed(2), stack: S.p.stack.map(function (it) { return [it[0], it[1]]; }) };
       o.trees = S.trees.map(function (t) { var a = [t.st, +t.hp.toFixed(2), t.left, +t.t.toFixed(1)]; if (t.g) a.push(1); return a; });
       o.pads = {}; D.PADS.forEach(function (p) { var v = S.pads[p.id]; if (v) o.pads[p.id] = [v.lv, v.paid]; });
@@ -992,7 +997,7 @@
     }
     core.step = function (dt, inp) {
       dt = dt || DT;
-      if (!offlineMode) { stepPlayer(dt, inp); S.playTime += dt; stepOrder(dt); }
+      if (!offlineMode) { stepPlayer(dt, inp); S.playTime += dt; stepOrder(dt); core.jobs.tick(dt); }
       stepHelpers(dt);
       stepTrees(dt);
       stepStations(dt);
@@ -1287,6 +1292,7 @@
     };
     core.dev = function (cash) { S.cash += T.safe(cash); };
     core.reset(false);
+    core.jobs = Jobs(core, Daily);   // the three jobs a day (js/jobs.js)
     return core;
   }
 

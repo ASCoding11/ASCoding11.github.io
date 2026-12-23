@@ -86,6 +86,10 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
 #goal .gb i{display:block;height:100%;background:linear-gradient(90deg,#6be04a,#22c55e);border-radius:4px;transition:width .25s}
 #goal .gr{flex:none;font-family:var(--f-d);font-size:14px;color:#16a34a;white-space:nowrap}
 #goal.done{animation:gdone .6s}
+/* today's jobs (../tycoon-jobs.js): one line under the goal, and the card */
+#app{--tj-ink:var(--ink);--tj-hi:#16a34a;--tj-dim:var(--dim);--tj-line:#d9cdea;--tj-row:#f6f1fc}
+#gcol{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+#jobLn{pointer-events:auto;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);max-width:min(380px,calc(100vw - 24px))}
 @keyframes gdone{30%{transform:scale(1.08);background:#fff6b0}}
 #boosts{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .chip{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:linear-gradient(180deg,#ff8fd0,#b04dff);color:#fff;border:2px solid var(--ink);font-size:13px;white-space:nowrap;box-shadow:0 2px 0 var(--ink)}
@@ -325,6 +329,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #dock .cb{min-width:58px;min-height:52px;font-size:12px;padding:3px 6px}
   #dock #shopBtn{min-width:72px;min-height:60px}
   #toasts{top:calc(116px + var(--st))}                       /* under the goal card, not over it */
+  body.jobln #toasts{top:calc(154px + var(--st))}
   #starBtn{min-height:44px;padding:3px 9px;font-size:15px;gap:4px}
   #starBtn .sl{font-size:12px}
   .sflow b{font-size:22px}
@@ -357,6 +362,9 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #boosts{margin-left:0;justify-content:flex-start}
   #goal{font-size:12px;padding:4px 8px 4px 4px}
   #goal .gi{width:26px;height:26px;font-size:14px}
+  #gcol{gap:4px}
+  #gcol .tj-line{font-size:12px;min-height:28px;padding:2px 8px}
+  body.jobln #toasts{top:calc(82px + var(--st))}
   #dock{left:auto;right:calc(8px + var(--sr));transform:none;flex-direction:column;bottom:calc(6px + var(--sb));top:calc(56px + var(--st));justify-content:flex-end;gap:5px}
   #dock .cb{min-width:56px;min-height:40px;font-size:11px;padding:2px 6px;flex-direction:row;gap:4px}
   #dock .cb i{font-size:17px}
@@ -442,7 +450,10 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   </header>
 
   <div id="sub">
+    <div id="gcol">
     <button id="goal" data-noi18n hidden><span class="gi">🎯</span><span class="gt"><span id="gtx"></span><span class="gb"><i id="gbar"></i></span></span><span class="gr" id="grw"></span></button>
+    <button id="jobLn" class="tj-line" type="button" data-noi18n hidden></button>
+    </div>
     <div id="boosts" data-noi18n></div>
   </div>
   <div id="toasts" data-noi18n></div>
@@ -481,6 +492,8 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 <script src="../tycoon-shop.js"></script>
 <script src="../tycoon-ads.js"></script>
 <script src="js/data.js"></script>
+<script src="../tycoon-jobs.js"></script>
+<script src="js/jobs.js"></script>
 <script src="js/core.js"></script>
 <script src="js/art.js"></script>
 <script src="js/audio.js"></script>

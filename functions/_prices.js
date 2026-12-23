@@ -7,7 +7,7 @@
  * A change is one JSON text, r, signed with the admin key (adminkey.js: only the admin page, unlocked with the two codes,
  * holds its private half; the server checks with the public half in _adminkey.js). It lists every change in force:
  *   { k: 'prices', v: 1, t: when it was signed (ms),
- *     scale  every price x this before it is rounded to a store price (PRICE_SCALE in the code; 1 = real-game prices)
+ *     scale  every price x this before it is rounded to a store price (PRICE_SCALE in the code, 0.6; 1 = real-game prices)
  *     bench  { currency: [n, dollars] }   a real game's smallest pack (BENCH), when that game changes it
  *     rows   { 'game:slot': [five amounts] }   a price-book row in its currency: 'locker:skin', 'boostball:decal',
  *            'tidewick:*' (CATALOG.PRICING.ROWS lists them)
@@ -16,7 +16,7 @@
  *              'ty:<game>:<pass>': dollars    a tycoon game's pass (in that game)
  *              'ty:<product>': dollars        a tycoon product (in every tycoon game) } }
  * Anything not named keeps the code's price. Chests, the duplicate refund and the emerald packs (Stripe prices) can't be
- * changed here: every item and product price stays a LADDER price, $0.49 or more, so a duplicate refund (48 mangos) stays
+ * changed here: every item and product price stays a LADDER price, $0.29 or more, so a duplicate refund (28 mangos) stays
  * below every price and no loop of buys and gifts can make mangos.
  *
  * Firestore (written only here, with the service account; the pages can't read or write it, so no rules change):

@@ -120,3 +120,7 @@ ol.bd{list-style:none;padding:0;margin:8px 0 16px}ol.bd li{display:grid;grid-tem
 .title .sub{text-shadow:0 1px 3px rgba(20,32,63,.9),0 0 16px rgba(20,32,63,.75)}
 @media (max-width:700px){.title{background:linear-gradient(to top,rgba(20,32,63,.84) 0,rgba(20,32,63,.68) 38%,rgba(20,32,63,0) 60%)}}
 @media (max-height:520px){.title{background:linear-gradient(to top,rgba(20,32,63,.84) 0,rgba(20,32,63,.6) 34%,rgba(20,32,63,0) 62%)}}
+/* the score and the distance sit on whatever the sky is doing: a soft shade in each top corner keeps them readable */
+#hud::before{content:'';position:absolute;left:0;right:0;top:0;height:210px;background:radial-gradient(ellipse 340px 170px at 100% 0,rgba(20,32,63,.5),rgba(20,32,63,.26) 50%,rgba(20,32,63,0)),radial-gradient(ellipse 380px 190px at 0 0,rgba(20,32,63,.5),rgba(20,32,63,.24) 50%,rgba(20,32,63,0))}
+#dist,#bst{text-shadow:0 1px 3px rgba(16,26,56,.8),0 0 14px rgba(16,26,56,.6)}
+@media (max-width:700px),(max-height:520px){#hud::before{height:130px;background:radial-gradient(ellipse 220px 110px at 100% 0,rgba(20,32,63,.6),rgba(20,32,63,.32) 50%,rgba(20,32,63,0)),radial-gradient(ellipse 240px 120px at 0 0,rgba(20,32,63,.48),rgba(20,32,63,.22) 50%,rgba(20,32,63,0))}}

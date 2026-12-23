@@ -811,8 +811,8 @@
       if (!g.alive || g.down) { if (a.rag || a.dead || g.ko) a.update(dt); return; }
       var hot = g.state === 'combat', fist = hot && g.slung, up = a._up || 'holdRifle', aim, low = g.crouch && g.speed < 0.3, blind = hot && g.blindN > 0 && g.act === 'hide';
       if (g.blockT > 0 && !fist) up = 'sprintRifle';                       // the gun held across to take a blow
-      // a pistol stays down at the side until there is trouble (on post or on patrol the arms hang and swing)
-      if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : g.state === 'idle' || g.state === 'patrol' ? null : 'holdPistol';
+      // a pistol is carried ready in one hand until there is trouble
+      if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : g.state === 'idle' || g.state === 'patrol' ? 'readyPistol' : 'holdPistol';
       a.setUpper(fist ? null : up, 0.22);
       if (fist && !a.moveOf('guard')) a.move('guard', { stack: true, w: 1 }); else if (!fist && a.moveOf('guard')) a.endMove('guard');
       if (blind && !a.moveOf('blindFire')) a.move('blindFire', { stack: true }); else if (!blind && a.moveOf('blindFire')) a.endMove('blindFire');

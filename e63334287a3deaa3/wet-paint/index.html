@@ -39,7 +39,7 @@ window.WP_PREVIEW = true;
      (--ox) is the danger colour, kept for the guards. Each gallery has one wall colour of its own, so a room is known at a
      glance (WP.MAP.PAL in js/map.js names every building colour; the furniture's are in js/props.js).
   3. Shape language: round and chunky, like a vinyl toy. One soft, slightly squared body, widest at the hips, with the head
-     rising out of it; thick smooth arms with mitten hands; short legs, small shoes. Visitors wear plain clothes. Panels
+     rising out of it; thick smooth arms with mitten hands; legs about two fifths of the height, with knees that bend; small shoes. Visitors wear plain clothes. Panels
      and buttons have the same soft corners.
   4. Lighting: smooth and soft, from one warm key light, with a little shine and no lines drawn round anything. Walls and
      floors are flat colour with painted-in shade where they meet, and painted pools of lamplight and window light.
@@ -78,6 +78,7 @@ window.WP_PREVIEW = true;
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16.4 3.2l4.4 4.4-2.1 2.1-4.4-4.4z"/><path d="M13.1 6.5l4.4 4.4L8 20.4 3 21.5l1-5.2z"/></symbol>
   <symbol id="i-brush" viewBox="0 0 24 24"><path d="M20.5 3.5c-4 1.4-8.6 5.3-11 9l2.6 2.6c3.7-2.4 7.5-7 9-11.1z"/><path d="M8.2 13.8c-2 .2-3 1.5-3.2 3.3-.1 1.2-.7 2-1.8 2.4 1 .9 2.5 1.3 4 1.1 2.3-.3 3.8-2 3.5-4.3z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 3.500v4h5a6.500 6.500 0 0 1 0 13H6.500v-3H14a3.500 3.500 0 0 0 0-7H9v4L2.500 9z"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M15.5 3.2l5 4.3-5 4.3V9H4V6h11.5z"/><path d="M8.5 12.2l-5 4.3 5 4.3V18H20v-3H8.5z"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M4 3h9v5h-2V5H6v14h5v-3h2v5H4z"/><path d="M16 7l5 5-5 5v-3.7H9v-2.6h7z"/></symbol>
   <symbol id="i-tick" viewBox="0 0 24 24"><path d="M9.6 19.2L3 12.6l2.4-2.4 4.2 4.2 9-9L21 7.800z"/></symbol>
@@ -125,6 +126,7 @@ window.WP_PREVIEW = true;
     <header><div class="mark"><b data-noi18n>Wet Paint</b></div><div id="sides" role="group" aria-label="Which side are you on?"><button type="button" id="sideThief">Thief</button><button type="button" id="sideGuard">Guard</button></div><button type="button" data-mute>Sound on</button><div data-lang-toggle></div></header>
     <h1 id="cardT"></h1><p id="cardS"></p>
     <div class="lvl"><span id="lvlH">Level</span><div id="levels" role="group" aria-labelledby="lvlH"></div><p id="lvlT"></p></div>
+    <p id="twist" hidden data-noi18n></p>
     <div id="cardPics"></div>
     <dl class="sum"><div><dt>Time</dt><dd id="sTime" data-noi18n></dd></div><div><dt id="sWhat">Fakes noticed</dt><dd id="sSeen" data-noi18n></dd></div><div><dt id="sBestT">Best for all three</dt><dd><span id="sBest" data-noi18n></span> <em id="sNew">New best</em></dd></div></dl>
     <ol class="how thief">
@@ -134,8 +136,8 @@ window.WP_PREVIEW = true;
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg><div><b>Escape</b><span>Follow the arrows out of the museum</span></div></li>
     </ol>
     <ol class="how guard">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><div><b>Watch</b><span>Look for sketching, painting or hands on a painting</span></div></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-say"/></svg><div><b>Listen</b><span>Walk up to visitors with a speech bubble</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><div><b>Watch</b><span>Who sketches or paints here?</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-say"/></svg><div><b>Listen</b><span>Go to people with a speech bubble</span></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg><div><b>Arrest</b><span class="k"><span>Get close and hold</span> <kbd data-noi18n>F</kbd></span><span class="t">Get close and hold the button</span></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cuffs"/></svg><div><b>Careful</b><span>You only have 3 arrests</span></div></li>
     </ol>
@@ -187,6 +189,7 @@ window.WP_PREVIEW = true;
 <script src="js/parts.js"></script>
 <script src="js/paint.js"></script>
 <script src="js/fake.js"></script>
+<script src="js/twists.js"></script>
 <script src="js/rogues.js"></script>
 <script src="js/guide.js"></script>
 <script src="js/heist.js"></script>

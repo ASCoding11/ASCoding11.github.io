@@ -173,7 +173,7 @@
   }
   var GLOW = { wash: [0.002, 0.002, 0.498, 0.998], pool: [0.502, 0.502, 0.998, 0.998], sun: [0.502, 0.002, 0.998, 0.498] };
   // light is laid over what is under it as a screen (glowMat, below: it can near white but never pass it); rooms with a pale floor or pale walls still take less
-  var FLOORGLOW = { cafe: 0.75, shop: 0.7, modern: 0.6, hall: 0.8, cloak: 0.8, court: 0.6, antiq: 0.8, corridor: 0.5, dock: 0.5, stores: 0.5, security: 0.6, studio: 0.6, staff: 0.6 }, WALLGLOW = { modern: 0.5, hall: 0.75, court: 0.75, studio: 0.4 };
+  var FLOORGLOW = { cafe: 0.75, shop: 0.7, modern: 0.6, hall: 0.8, cloak: 0.8, court: 0.6, antiq: 0.8, corridor: 0.5, dock: 0.5, stores: 0.5, security: 0.6, studio: 0.6, staff: 0.6 }, WALLGLOW = { studio: 0.6 };
   function Glow(id) { this.floor = FLOORGLOW[id] || 1; this.wall = WALLGLOW[id] || 1; this.p = []; this.c = []; this.uv = []; this.i = []; }
   Glow.prototype.quad = function (kind, q, hex, k) {
     if (kind !== 'wash') k *= this.floor; else k *= this.wall;
@@ -347,7 +347,7 @@
         if (!opt.unlit) {
           var gw = w + fw + 0.55, gt = Y1 + (F.screen ? 0.12 : 0.55), gb = Math.max(0.05, Y0 - 0.55); if (F.screen) gt = Math.min(gt, F.screen.h);
           var g0 = a - gw, g1 = a + gw; if (F.screen) { g0 = Math.max(g0, 0); g1 = Math.min(g1, F.L); }                                 // no light past the end of a screen: there is no wall there
-          o.glow.quad('wash', [on(F, g0, gb, 0.009), on(F, g1, gb, 0.009), on(F, g1, gt, 0.009), on(F, g0, gt, 0.009)], '#ffdc9c', 0.34);
+          o.glow.quad('wash', [on(F, g0, gb, 0.009), on(F, g1, gb, 0.009), on(F, g1, gt, 0.009), on(F, g0, gt, 0.009)], '#ffd98f', 0.58);
           o.glow.quad('pool', [on(F, a - gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 0.1), on(F, a - gw * 0.9, 0.034, 0.1)], '#ffcf86', 0.18);
           var K = o.kit, lamp = F.screen ? 'arm' : o.style.lamp, lw = Math.min(0.9, d.w * 0.42), H = MAP.room[roomId].h, xi;
           K.push(F.ox, 0, F.oz, F.ry); 
@@ -411,7 +411,7 @@
         g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o.floor.p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(o.floor.uv, 2)); g.setAttribute('color', new T.Float32BufferAttribute(o.floor.c, 3)); g.setIndex(o.floor.i);
         m = floorMats[o.R.floor] || (floorMats[o.R.floor] = new T.MeshBasicMaterial({ map: floorTexture(o.R.floor), vertexColors: true })); add(o, new T.Mesh(g, m), 'floor', o.floor.i.length / 3);
       }
-      if (o.kit.tris()) { m = o.kit.mesh(null, o.style.tint); add(o, m, 'things', o.kit.tris()); stats.propTris += o.kit.tris(); stats.meshes++; }
+      if (o.kit.tris()) { m = o.kit.mesh(null, o.style.tint, o.from); add(o, m, 'things', o.kit.tris()); stats.propTris += o.kit.tris(); stats.meshes++; }
       if (o.glass.tris()) add(o, o.glass.mesh('glass'), 'glass', o.glass.tris());
       if (o.glow.i.length) { g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o.glow.p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(o.glow.c, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(o.glow.uv, 2)); g.setIndex(o.glow.i); m = new T.Mesh(g, glowMat); m.renderOrder = 2; add(o, m, 'glow', o.glow.i.length / 3); }
       scene.add(o.group);
@@ -508,7 +508,20 @@
       if (MAP.door[c]) { d = MAP.DOORS[MAP.door[c] - 1]; return archY(d, Math.max(0, Math.min(1, ((d.ew ? x : z) - d.at[0]) / d.w))); }
       R = MAP.at(x, z); return R && !R.out ? R.h : 60;
     }
-    return { see: see, shown: shown, seen: seen, lift: lift, lifts: lifts, rooms: rooms, pictures: pictures, stats: stats, warm: warm, ready: ready, ceiling: ceiling, FLOORS: FLOORS };
+    // the lights go out in one room (null: on again everywhere): its walls and floor here, everything else in it through WP.Figure.dark. lit(id): what a plain material there is multiplied by
+    var NIGHT = new T.Color(0.2, 0.23, 0.36), DAY = new T.Color(1, 1, 1), out = null, nightFloor = null;
+    function dark(id) {
+      id = id || null; if (out === id) return; if (out) gloom(out, false); out = id; if (out) gloom(out, true); var b = WP.Figure.dark, r = out ? MAP.room[out].r : [0, 0, 0, 0]; b.box.value.set(r[0], r[1], r[2], r[3]); b.tint.value.copy(out ? NIGHT : DAY);
+    }
+    function gloom(id, on) {
+      rooms[id].group.children.forEach(function (m) {
+        var n = m.name.split('-')[0]; if (n === 'walls') m.material.color.copy(on ? NIGHT : DAY); else if (n === 'glow') m.visible = !on;
+        else if (n === 'floor') { if (on) { m.__day = m.material; nightFloor = m.material = m.material.clone(); m.material.color.copy(NIGHT); } else { m.material = m.__day; nightFloor.dispose(); } }
+      });
+      lifts.forEach(function (c) { c.parts.forEach(function (p) { if (p.m.parent !== rooms[id].group) return; var n = p.m.name.split('-')[0]; if (n === 'walls') p.q.material.color.copy(on ? NIGHT : DAY); else if (n === 'glow') p.q.material.color.setScalar(on ? 0 : 1); }); });      // and the copies that fade with a screen
+    }
+    function lit(id) { return id && id === out ? NIGHT : null; }
+    return { dark: dark, lit: lit, see: see, shown: shown, seen: seen, lift: lift, lifts: lifts, rooms: rooms, pictures: pictures, stats: stats, warm: warm, ready: ready, ceiling: ceiling, FLOORS: FLOORS };
   };
   WP.world.FLOORS = FLOORS;
 })();
