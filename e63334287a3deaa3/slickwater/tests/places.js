@@ -1,6 +1,6 @@
 // node tests/play.js tests/places.js: what each place sounds like. Twenty minutes of play are gone through in a second at each spot (no picture, no waiting) and what was
 // played is written down: every place must have its own sounds, none of its neighbours', and never too many at once.
-await ev(async () => { RP.Audio.init(); await __RP__.start('new'); RP.Audio.hold(false); await RP.Audio.load(['city', 'water', 'bells', 'bridge', 'town', 'hvac']); await RP.PlaceSound.fetch(); });
+await ev(async () => { RP.Audio.init(); await __RP__.start('new'); RP.Audio.hold(false); await RP.Audio.load(['city', 'far', 'water', 'bells', 'bridge', 'town', 'hvac']); await RP.PlaceSound.fetch(); });
 const visit = (name, x, z, h, o) => ev(([name, x, z, h, o]) => {
   const A = RP.Audio, C = RP.CitySound, S = RP.PlaceSound, play = A.play, loop = A.loop, free = A.free, load = A.load, N = {}, k0 = RP.Clock.h; let on = 0, most = 0, near = 0, T = 0; o = o || {}; RP.live = false; const in0 = A.indoor, pl = A.place; A.indoor = false; A.place = 'street'; const P = RP.G.player, veh = [P.vehicle, P.car]; P.vehicle = P.car = null;
   A.free = () => {}; A.load = () => Promise.resolve(); A.play = (n, q) => { if (!A.has(n)) return null; N[n] = (N[n] || 0) + 1; near = T; return { g: null }; };

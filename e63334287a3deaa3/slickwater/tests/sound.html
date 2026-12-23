@@ -103,6 +103,6 @@ SCRIPTS.then(function () {
   };
   window.__cases = function () { return order.map(function (n) { return { name: n, group: CASES[n].group, secs: CASES[n].secs }; }); };
   A.use(new OfflineAudioContext(2, 48000, 48000)); var t0 = performance.now();
-  A.load().then(function () { return A.load(Object.keys(CS.BEDS).concat(['bridge', 'bells', 'water', 'town', 'rotor', 'hall', 'platform', 'hvac', 'bar', 'play', 'cars', 'score', 'stings', 'voices'])); }).then(function () { var s = 0; for (var k in A.clips) s += A.clips[k].length; st.textContent = s + ' recordings in ' + Object.keys(A.clips).length + ' groups, ready in ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s'; window.__ready = true; });
+  A.load().then(function () { return A.load(Object.keys(CS.BEDS).concat(['far', 'jazzdoor', 'beatdoor', 'bridge', 'bells', 'water', 'town', 'rotor', 'hall', 'platform', 'hvac', 'bar', 'play', 'cars', 'score', 'stings', 'voices'])); }).then(function () { var s = 0; for (var k in A.clips) s += A.clips[k].length; st.textContent = s + ' recordings in ' + Object.keys(A.clips).length + ' groups, ready in ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s'; window.__ready = true; });
 }).catch(function (e) { console.error(e && e.stack || e); });
 </script></body></html>

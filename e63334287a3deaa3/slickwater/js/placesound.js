@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   var A = RP.Audio, CS = RP.CitySound, S = RP.PlaceSound = { on: true, now: [], seen: {}, drummer: { x: 23, z: -52, on: false }, played: 0, train: null }, P = null, t = 0, busy = {}, want = {}, slots = [null, null], bells = [], _p = { x: 0, y: 0, z: 0 }, _q = { x: 0, y: 0, z: 0, yaw: 0 };
-  var PACK = { fountain: 'water', falls: 'water', lapping: 'water', gull: 'water', ferry: 'water', creak: 'water', halyard: 'water', bell: 'bells', 'bell.small': 'bells', peal: 'bells', 'train.bridge': 'bridge' };      // (everything else: town)
+  var PACK = { fountain: 'water', falls: 'water', lapping: 'water', gull: 'water', ferry: 'water', creak: 'water', halyard: 'water', bell: 'bells', 'bell.small': 'bells', peal: 'bells', 'train.bridge': 'bridge', jazzdoor: 'jazzdoor', beatdoor: 'beatdoor' };      // (everything else: town)
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function dist(x, z, a, b) { return Math.sqrt((a - x) * (a - x) + (b - z) * (b - z)); }
   // is it there to be played? If not, ask for its pack: the first time something is near, it comes a few seconds later
@@ -41,6 +41,11 @@
     }
     // steam: from the city's own stacks
     var C = RP.City, T = C && C.at && C.at(x, z), q = T && T.stSteam, b = 26, bi = -1; if (q) for (i = 0; i < q.length; i += 3) { d = dist(x, z, q[i], q[i + 2]); if (d < b) { b = d; bi = i; } } if (bi >= 0 && ready('steam')) n = put(n, 'steam' + bi, 'steam', q[bi], q[bi + 1], q[bi + 2], STEAM, 0.35 * Math.min(1, (26 - b) / 10), b);
+    // music behind a door: jazz in the Village in the evening, a bass drum on the Lower East Side at night (our own pieces, from the radio). One door in every fourth side street
+    var a = f.air, dn = a === 'village' && (f.h >= 18.5 || f.h < 2) ? 'jazzdoor' : a === 'les' && (f.h >= 20.5 || f.h < 3.8) ? 'beatdoor' : null, R = RP.Roads; if (dn && R && R.near && y < 30) {
+      var N = R.near(x, z, 46), e = null, m = 40; for (i = 0; i < N.length; i++) { k = N[i].e; if (k.i % 4 || k.kind !== 'street' || k.deck || k.L < 40) continue; R.at(k, k.L * (0.3 + k.i % 5 * 0.1), (k.i % 8 ? 1 : -1) * ((k.wr || 4) + 3.6), _q); d = dist(x, z, _q.x, _q.z); if (d < m) { m = d; e = k; _d.x = _q.x; _d.z = _q.z; } }
+      if (e && ready(dn)) n = put(n, dn + e.i, dn, _d.x, 1.6, _d.z, DOOR, (dn === 'jazzdoor' ? 2 : 1.5) * Math.min(1, (40 - m) / 14), m);
+    }
     // the car wash while it runs (js/sets/carwash.js)
     var w = RP.Sets && RP.Sets.get && RP.Sets.get('carwash'); if (w && dist(x, z, 1748.7, 4110) < 45 && ready('wash') && w.run > 0) n = put(n, 'wash', 'wash', 1748.7, 1.6, 4110, WASH, 0.8, 0);
     // the two that would be loudest here play; one that is playing already stays unless another is clearly louder
@@ -52,20 +57,21 @@
       s.l.gain(g, 0.5); s.l.lp(inside < 0.9 ? 1200 : 20000 / (1 + Math.max(0, c.d - 20) / 40), 0.4);
     }
   }
-  var STEAM = [0, 0, 0, 3], WASH = [0, 0, 0, 7];
+  var DOOR = [0, 0, 0, 5], _d = { x: 0, z: 0 }, STEAM = [0, 0, 0, 3], WASH = [0, 0, 0, 7];
   function put(n, id, name, x, y, z, G, v, d) { var c = cand[n] || (cand[n] = {}); c.id = id; c.name = name; c.x = x; c.y = y; c.z = z; c.G = G; c.v = v; c.d = d; return n + 1; }
 
   // ------------------------------------------------------------------ now and then: how many an hour of play, and what it does (true when something was heard)
   function spot(k, x, z, a, b) { var L = P[k], m = b, w = -1; for (var i = 0; i < L.length; i += 3) { var d = dist(x, z, L[i], L[i + 1]); if (d < m) { m = d; w = i; } } return w >= 0 && (m > a || S.seen[k]) ? (S.d = m, w) : -1; }
   function vehicle(x, z, near, test) { var V = RP.Vehicles && RP.Vehicles.list, b = null, bd = near; if (V) for (var i = 0; i < V.length; i++) { var v = V[i], d = v.traffic ? dist(x, z, v.pos.x, v.pos.z) : 1e9; if (d < bd && test(v)) { bd = d; b = v; } } return b; }
-  function isBus(v) { return v.traffic.kind === 'bus' && Math.abs(v.v) < 0.5 && !v.knelt; } function isCab(v) { return v.traffic.cab && Math.abs(v.v) < 3; } function rolls(v) { return Math.abs(v.v) > 5; }
+  // a bus that kneels: standing for a second at least, in the lane by the kerb, and not twice in a minute and a half
+  function isBus(v) { var c = v.traffic, p = c.p; return c.kind === 'bus' && Math.abs(v.v) < 0.3 && c.still >= 0.9 && !!p && p.kind === 0 && p.rank === p.of - 1 && !(RP.G.time - v.knelt < 90); } function isCab(v) { return v.traffic.cab && Math.abs(v.v) < 3; } function rolls(v) { return Math.abs(v.v) > 5; }
   var ferry = 60, OFTEN = [
     [260, function (x, y, z, f) { if (f.water < 0.2 || !day(f, 5, 20)) return 0; var a = rnd(0, 6.28), d = rnd(9, 45); return once('gull', x + Math.cos(a) * d, y + rnd(5, 14), z + Math.sin(a) * d, { gain: 0.5 * Math.min(1, f.water * 1.6), ref: 9, roll: 0.9, vary: 0.08 }); }],
     [110, function (x, y, z, f) { var i = spot('slip', x, z, 0, 60); return i >= 0 && once(Math.random() < 0.45 ? 'creak' : 'halyard', P.slip[i] + rnd(-3, 3), y, P.slip[i + 1] + rnd(-3, 3), { gain: 0.28, ref: 7 }); }],
     [90, function (x, y, z, f) { var i = day(f, 9, 19) ? spot('kids', x, z, 28, 130) : -1; return i >= 0 && once('kids', P.kids[i], y, P.kids[i + 1], { gain: 0.55, ref: 16, roll: 1, rev: 0.5 }); }],
-    [500, function (x, y, z, f) { var i = day(f, 10, 22) && t % 90 < 50 ? spot('ball', x, z, 24, 90) : -1; if (i < 0 || !A.has('ball')) return 0; _p.x = P.ball[i] + rnd(-5, 5); _p.y = y - 1; _p.z = P.ball[i + 1] + rnd(-5, 5); return A.play('ball', { pos: _p, gain: 0.35 * inside, bus: 'amb', ref: 12, far: 300, rev: 0.4, wall: false, prio: 0 }); }],
+    [500, function (x, y, z, f) { var i = day(f, 10, 22) && t % 90 < 50 ? spot('ball', x, z, 24, 90) : -1; if (i < 0 ) return 0; _p.x = P.ball[i] + rnd(-5, 5); _p.y = y - 1; _p.z = P.ball[i + 1] + rnd(-5, 5); return A.play('ball', { pos: _p, gain: 0.35 * inside, bus: 'amb', ref: 12, far: 300, rev: 0.4, wall: false, prio: 0 }); }],
     [900, function (x, y, z, f) { var i = day(f, 9, 21) ? spot('chess', x, z, 5, 26) : -1; return i >= 0 && once('chess', P.chess[i] + rnd(-6, 6), y - 0.8, P.chess[i + 1] + rnd(-4, 4), { gain: 0.45, ref: 4, rev: 0.2 }); }],
-    [170, function (x, y, z, f) { var v = vehicle(x, z, 60, isBus); if (!v) return 0; v.knelt = true; return once('kneel', v.pos.x, 0.6, v.pos.z, { gain: 0.3, ref: 8, wall: null }); }],
+    [170, function (x, y, z, f) { var v = vehicle(x, z, 60, isBus); if (!v) return 0; v.knelt = RP.G.time; return once('kneel', v.pos.x, 0.6, v.pos.z, { gain: 0.3, ref: 8, wall: null }); }],
     [25, function (x, y, z, f) { var v = vehicle(x, z, 110, isCab); if (!v || !A.horn) return 0; _p.x = v.pos.x; _p.y = 1; _p.z = v.pos.z; A.horn(_p, 0.12, true); return 1; }],
     [120, function (x, y, z, f) { var v = vehicle(x, z, 30, rolls); return v && once('manhole', v.pos.x, 0, v.pos.z, { gain: 0.34, ref: 7, vary: 0.08, wall: null }); }],
     [22, function (x, y, z, f) { if (!(f.h > 6.5 && f.h < 10 || f.h > 18.5 && f.h < 22.5) || f.green > 0.3 || f.water > 0.5) return 0; var a = rnd(0, 6.28), d = rnd(22, 50); return once('rolldown', x + Math.cos(a) * d, y, z + Math.sin(a) * d, { gain: 0.45, ref: 12, rev: 0.7 }); }],
