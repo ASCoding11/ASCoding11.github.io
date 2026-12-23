@@ -242,7 +242,7 @@
     if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; }
     return false;
   }
-  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#lockerDone, #missionsBack, #setBack, #ctlBack, #mapBack, #pResume, #resMenu, #noteOk'); if (b) b.click(); }
+  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#lockerDone, #missionsBack, #setBack, #ctlBack, #mapBack, #pResume, #resMenu, #noteOk'); if (asked && scr.id === 'pause') b = $('pNo'); if (b) b.click(); }
   var mp = { dir: '', t: 0, a: false, b: false };
   function menuPad(dt) {
     if (!curScreen() || !navigator.getGamepads) return;
@@ -285,7 +285,7 @@
     if (!G.running || G.over) return;
     G.paused = on; sound();
     if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);
-    if (on) pauseText();
+    if (on) { ask(); pauseText(); }
     showScreen(on ? 'pause' : null);
     if (on) unlockPointer(); else lockPointer();
   }
@@ -296,10 +296,17 @@
     mapFrom = from; G.paused = true; sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);
     showScreen('map'); unlockPointer(); RP.Map.open();
   }
+  // the pause screen asks before it throws a run away: the question takes the menu's place, Go back (or Esc) is the safe answer
+  var asked = null;
+  function ask(q, yes, go, by) {
+    var b = $('pAsk'), m = b.previousElementSibling; b.hidden = !q; m.hidden = !!q; $('pRestart').hidden = !Run.cp;
+    if (q) { b.firstChild.textContent = RP.t(q); $('pYes').textContent = RP.t(yes); $('pYes').onclick = function () { asked = null; go(); }; asked = [q, yes, go, by]; $('pNo').focus({ preventScroll: true }); }
+    else { if (asked) asked[3].focus({ preventScroll: true }); asked = null; }
+  }
   function pauseText() { $('pObj').textContent = RP.again(RP.HUD.obj.text); $('pHint').textContent = RP.again(RP.HUD.obj.sub); if (RP.Goals) RP.Goals.paused(); }
   RP.on('wantPause', function () { pause(true); });
   // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
-  document.addEventListener('backroom:lang', function () { offer(); listMissions(); if (G.running) pauseText(); });
+  document.addEventListener('backroom:lang', function () { offer(); listMissions(); if (G.running) { pauseText(); if (asked) ask.apply(null, asked); } });
 
   // the missions, with what has been done in each (made again whenever the screen opens)
   function listMissions() {
@@ -327,10 +334,12 @@
     $('missionsBack').onclick = function () { showScreen('title'); };
     $('pResume').onclick = function () { pause(false); };
     $('pRestart').onclick = function () { Run.start(G.mission.id, Run.cp || 0); };
+    $('pAgain').onclick = function () { var go = function () { Run.start(G.mission.id, 0); }; if (G.mission.def.job) go(); else ask('Start again from the beginning? Your progress in this mission will be lost.', 'Restart mission', go, this); };
+    $('pNo').onclick = function () { ask(); };
     $('pSettings').onclick = function () { openSettings('pause'); };
     $('pMap').onclick = function () { openMap('pause'); }; $('mapBack').onclick = function () { pause(mapFrom === 'pause'); };
     $('pControls').onclick = function () { openControls('pause'); };
-    $('pQuit').onclick = function () { G.running = false; G.paused = true; toTitle(); };
+    $('pQuit').onclick = function () { ask('Quit to the title? Your progress in this mission will be lost.', 'Quit to title', function () { G.running = false; G.paused = true; toTitle(); }, this); };
     $('resMenu').onclick = function () { G.running = false; toTitle(); };
     $('noteOk').onclick = function () { try { localStorage.setItem('blacktie:note', '1'); } catch (e) {} showScreen('title'); };
     if (RP.touch) { $('tPause').addEventListener('click', function () { pause(true); }); $('tMap').addEventListener('click', function () { openMap(null); }); }
@@ -396,7 +405,7 @@
     menuPad(dt);
     var p = G.player;
     if (G.running && p) {
-      if (RP.In.take('pause')) { var sc = curScreen(); if (G.paused && sc && (sc.id === 'settings' || sc.id === 'controls' || sc.id === 'map')) goBack(); else pause(!G.paused); }   // (Esc in Settings goes back to the pause menu, not into the fight)
+      if (RP.In.take('pause')) { var sc = curScreen(); if (G.paused && sc && (sc.id === 'settings' || sc.id === 'controls' || sc.id === 'map' || asked)) goBack(); else pause(!G.paused); }   // (Esc in Settings goes back to the pause menu, not into the fight; and from its question to its menu)
       if (RP.In.take('map')) { var on = curScreen(); if (!on) openMap(null); else if (on.id === 'map') goBack(); else if (on.id === 'pause') openMap('pause'); }
       if (!G.paused) {
         // V: first person on and off (taken here, once per press: by the time the camera updates, the presses of
