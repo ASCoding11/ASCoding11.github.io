@@ -285,7 +285,6 @@
     for (const id of ['menu', 'lobby', 'end', 'pause']) $(id).hidden = id !== name;
     if (name !== 'menu' && UI.lookOpen) $('lookBox').open = false;
     if (name === 'menu' || name === 'pause') $(name === 'menu' ? 'setMenu' : 'setPause').appendChild($('setBox'));      // (one set of settings, on whichever of the two is up)
-    $('loading').hidden = name !== 'loading';
     $('hud').hidden = !!name && name !== 'pause';      // (the end screen says it all itself)
     $('touch').hidden = !HK.isTouch || !!name;
     if (name) { if (UI.packOpen) { UI.packOpen = false; $('pack').hidden = true; } UI.toggleLog(false); UI.toggleMap(false); }

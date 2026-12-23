@@ -40,7 +40,7 @@ async function page(b, w, h, touch) {
   const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch }), p = await c.newPage();
   p.on('pageerror', e => ok(false, 'page error', e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load|net::/.test(m.text())) ok(false, 'console error', m.text().slice(0, 400)); });
   await p.route(u => !u.href.startsWith(base), r => r.abort());
-  await p.goto(base + G + '?test&solo&seed=3'); await p.waitForFunction('window.__HK__ && HK.Match.phase !== "menu" && document.getElementById("loading").hidden', null, { timeout: 120000 }); return p;
+  await p.goto(base + G + '?test&solo&seed=3'); await p.waitForFunction('window.__HK__ && HK.Match.phase !== "menu" && !LoadScreen.up', null, { timeout: 120000 }); return p;
 }
 const SIZES = { tRun: 52, tCr: 52, tAtk: 84, tBlk: 68, tJmp: 60, tUse: 60, tMenu: 46, tPack: 46, tLog: 46, tMap: 46, tEat: 46, tSleep: 46, tThrow: 46 };
 const buttons = p => p.evaluate(() => [...document.querySelectorAll('#touch .tb')].map(e => {
