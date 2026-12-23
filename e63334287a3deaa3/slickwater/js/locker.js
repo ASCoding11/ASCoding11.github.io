@@ -14,7 +14,7 @@
   // [id, words, only when it was given]
   var ROWS = [
     ['outfit', 'Clothes', [['own', 'Your own'], ['suit', 'Suit'], ['works', 'Work clothes'], ['guard', 'Guard\'s uniform', 1]]],
-    ['hat', 'Hat', [['', 'None'], ['beanie', 'Beanie'], ['cap', 'Cap']]],
+    ['hat', 'Hats', [['', 'None'], ['beanie', 'Beanie'], ['cap', 'Cap']]],
     ['mask', 'Mask', [['', 'None'], ['scarf', 'Scarf'], ['ski', 'Balaclava']]],
     ['glasses', 'Glasses', [['', 'None'], ['clear', 'Clear lenses'], ['dark', 'Dark lenses']]],
     ['color', 'Color of hat and mask', [['#26282c', 'Black'], ['#7c2f2b', 'Brick red'], ['#2c4a3b', 'Bottle green'], ['#2b3f63', 'Navy'], ['#b08d57', 'Camel'], ['#c9c4b8', 'Cream']]]
