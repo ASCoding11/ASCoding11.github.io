@@ -9,6 +9,8 @@
  *   RP.Rooms.all[id]     the room: r.st 'far', 'coming', 'in' · r.points.till → { x, y, z, yaw } in the world · r.parts.safe (below) · r.head
  *        def.as: { 'shop.clever': 'fitting' }: what else a point of this room is called (RP.Rooms.spot, the story)
  *        def.stairs: [[x, z], …] the way up, from the foot to the floor above: walk it backwards to come down. r.stairs(down) gives it in the world
+ *        def.flights: [{ line: [[x, z], …], y: [0, 1.6] }, …] instead, for a house with more than two floors: each flight's line and the heights it leads between; one that
+ *        begins outside is a stoop
  *        r.at(x, y, z)   a place of the room's own (x to the left as you walk in, z inward) in the world, r.loc(x, z) the other way round
  *        r.light(a, b, seconds)   how bright: a the lamps of an open, waking room (1), b what burns when it is shut (0)
  *   RP.Rooms.here        the room the player is in, or null · RP.Rooms.of(x, z, y)  the room that covers a place · RP.Rooms.ready(id)
@@ -397,7 +399,7 @@
     stairs: function (down) { var r = this, L = (this.def.stairs || []).map(function (q) { return r.at(q[0], 0, q[1]); }); return down ? L.reverse() : L; },
     loc: function (x, z) { var dx = x - this.x, dz = z - this.z; return { x: dx * this.c - dz * this.s, z: dx * this.s + dz * this.c }; },
     light: function (a, b, sec) { this.ta = a; this.tb = b; this.lv = sec ? 1 / sec : 1e9; },
-    has: function (x, z, y) { if (this.st !== 'in') return false; var q = this.loc(x, z); return q.x > this.vlo[0] - 0.1 && q.x < this.vhi[0] + 0.1 && q.z > this.vlo[2] - 0.25 && q.z < this.vhi[2] + 0.1 && q.x * this.side[0] + q.z * this.side[1] < this.side[2] + 0.1 && (y == null || y < this.vhi[1] + 0.25 + this.fl); }
+    has: function (x, z, y) { if (this.st !== 'in') return false; var q = this.loc(x, z); return q.x > this.vlo[0] - 0.1 && q.x < this.vhi[0] + 0.1 && q.z > this.vlo[2] - 0.25 && q.z < this.vhi[2] + 0.1 && q.x * this.side[0] + q.z * this.side[1] < this.side[2] + 0.1 && (y == null || y < this.vhi[1] + 0.25 + this.fl && (!this.def.lift || y > this.fl - 1)); }
   };
   var AS = {};
   X.add = function (o) { var r = X.all[o.id] = new Room(o); X.list.push(r); for (var k in o.as || {}) AS[k] = o.id + '.' + o.as[k]; return r; };
@@ -424,12 +426,17 @@
   X.ready = function (id) { return !!X.all[id] && X.all[id].st === 'in'; };
   X.busy = function () { return X.list.some(function (r) { return r.st === 'coming'; }) || jobs.length > 0; };
 
-  // in a room with no window or door on the street (noWall) the whole city is put away while the eye is in it: nobody can see it, and it is most of what is drawn
+  // in a room with no window or door on the street (noWall, and not view: true, a flat high up that looks out over the roofs) the whole city is put away while the eye is in it: nobody can see it, and it is most of what is drawn
   var OUT = /^(city|landmarks|beyond|screens|transit|crowd|cars|cars glass|cars shade|under shade|shop signs|iron glass|grass|yard-.*|river|streets-.*)$/, away = null;
+  // from a flat with a view the backs of the city's walls aren't drawn, or its own house front would stand before the windows (only what the card leaves out changes: nothing is compiled again)
+  // (view: 'city': behind a landmark's own face; the landmarks are put away, the streets stay)
+  var open_ = false, OWN = /^landmarks/;
+  function outlook(on) { if (on === open_) return; open_ = on; [RP.Facade.mat, RP.Facade.first].forEach(function (m) { if (m) m.side = on ? T.FrontSide : T.DoubleSide; }); }
   function under() {
-    var c = RP.R.camera.position, r = null, i; for (i = 0; i < X.list.length; i++) if (X.list[i].noWall && X.list[i].st === 'in' && X.list[i].has(c.x, c.z, c.y)) r = X.list[i];
+    var c = RP.R.camera.position, r = null, i; outlook(X.list.some(function (q) { return q.def.view && q.st === 'in' && q.has(c.x, c.z, c.y); })); for (i = 0; i < X.list.length; i++) if (X.list[i].noWall && !X.list[i].def.view && X.list[i].st === 'in' && X.list[i].has(c.x, c.z, c.y)) r = X.list[i];
+    var own = !r && X.list.some(function (q) { return q.def.view === 'city' && q.st === 'in' && q.has(c.x, c.z, c.y); }), W = own ? OWN : OUT; if (own) r = true;
     if (!r) { if (away) { away.forEach(function (o) { o.visible = true; }); away = null; } return; }
-    away = away || []; RP.R.scene.children.forEach(function (o) { if (o.visible && OUT.test(o.name || o.material && o.material.name || '')) { o.visible = false; if (away.indexOf(o) < 0) away.push(o); } });
+    away = away || []; RP.R.scene.children.forEach(function (o) { if (o.visible && W.test(o.name || o.material && o.material.name || '')) { o.visible = false; if (away.indexOf(o) < 0) away.push(o); } });
   }
   X.under = function () { return !!away; };
   var tick = 0;
@@ -451,7 +458,7 @@
       }
       if (jobs.length) work(RP.G.loading || X.now ? 400 : hurry(f)); daylight(E.uRmD.value);
       for (i = 0; i < X.list.length; i++) {
-        r = X.list[i]; if (r.st !== 'in') continue; r.d = Math.hypot(f.x - r.x, f.z - r.z); if (r.d < bd && Math.abs((f.y || 0) - r.fl) < 40) { bd = r.d; best = r; }   // (not the lobby's, 94 floors up)
+        r = X.list[i]; if (r.st !== 'in') continue; r.d = Math.hypot(f.x - r.x, f.z - r.z); if (r.d < bd && Math.abs((f.y || 0) - r.fl) < 12) { bd = r.d; best = r; }   // (not the lobby's, 94 floors up)
         if (r.la !== r.ta || r.lb !== r.tb) { var k = (r.lv || 1e9) * dt; r.la = M.clamp(r.ta, r.la - k, r.la + k); r.lb = M.clamp(r.tb, r.lb - k, r.lb + k); }
         mixLight(r); var sh = r.d < 32; if (r.sh !== sh) { r.sh = sh; r.meshes.forEach(function (m) { m.castShadow = sh && (m.kind === 'S' || m.kind === 'V'); }); } if (r.def.frame) r.def.frame(r, dt);
       }

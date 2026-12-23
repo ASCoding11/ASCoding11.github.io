@@ -243,6 +243,9 @@
       rooms/station
       rooms/tower
       rooms/quiet
+      rooms/home
+      rooms/high
+      rooms/stacks
       es/rooms`,
 
     yards: `
