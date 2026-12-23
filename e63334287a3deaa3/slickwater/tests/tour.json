@@ -2079,5 +2079,27 @@
 95,
 20
 ]
+},
+{
+"area": "villages",
+"name": "St Marks Place",
+"at": [
+1345,
+1.7,
+2930,
+-60,
+12
+]
+},
+{
+"area": "villages",
+"name": "MacDougal Alley",
+"at": [
+440,
+1.7,
+2976.5,
+85,
+8
+]
 }
 ]
