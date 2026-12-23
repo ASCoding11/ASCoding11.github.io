@@ -166,6 +166,9 @@
       city/landmarks/mideast-tudor
       city/landmarks/mideast-first
       city/landmarks/mideast-lex2
+      city/landmarks/eastsidedata
+      city/landmarks/eastside
+      city/landmarks/eastsidetowers
       city/landmarks/mideast-corners
       city/landmarks/walls`,
 
