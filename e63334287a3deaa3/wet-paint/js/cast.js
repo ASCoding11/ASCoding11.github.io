@@ -1,7 +1,7 @@
 /*
  * Wet Paint: the cast (WP.CAST). Three visitors and two guards, all boys, everyone in the museum. Each one is the base body
  * (basebody.js) with its own colours, face, hair, clothes and walk. The visitors wear plain clothes: a blue tee, a red hoodie, a white tee. The three visitors are a fixed set: every museum, every
- * day, is full of exact doubles of each, about fifteen, and a thief is one more copy: only what they do gives them away.
+ * day, is full of exact doubles of each, about nineteen, and a thief is one more copy: only what they do gives them away.
  * Never more than three (owner decision): the fewer looks there are, the better everybody hides. (Six spares are in sparecast.js.)
  *
  *   WP.CAST                       the list, in line-up order: { id, name, role: 'visitor' | 'guard', tag, bio, walk, look, es, make() }

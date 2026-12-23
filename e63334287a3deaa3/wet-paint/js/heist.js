@@ -383,7 +383,7 @@
     // somebody has seen something: which room, on the radio and on the map for a while
     function tip(R, what) { job.tip = { room: R.id, x: R.cx, z: R.cz, till: job.time + 20 }; toast(what === 'paint' ? 'Radio, {room}: someone is painting.' : 'Radio, {room}: someone is drawing.', false, R.name); WP.sound.play('look'); }
     // ---- witnesses. A visitor who saw something waits for you to come by, for as long as they remember it: walk up and they tell you what
-    // the person was wearing (three sorts of visitor, a dozen or so of each, so it is never one name). What you know stays on the card, top left
+    // the person was wearing (three sorts of visitor, nineteen or so of each, so it is never one name). What you know stays on the card, top left
     var LOOKS = { milo: 'Blue tee', dev: 'Red hoodie', sam: 'White tee' }, REMEMBER = 70, EARSHOT = 2.8;
     var SAYS = { swap: '\u201c{look}, hands on a painting in {room}.\u201d', sketch: '\u201c{look}, drawing in {room}.\u201d', paint: '\u201c{look}, painting in {room}.\u201d', back: '\u201c{look}, back at the same painting in {room}.\u201d' };
     function told(t, c) { return L.t(t).replace('{look}', L.t(LOOKS[c.id])).replace('{room}', L.t(c.room)); }
