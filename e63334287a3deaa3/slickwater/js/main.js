@@ -119,6 +119,7 @@
   var VIEW = { x: 2, y: 17, z: 78, tx: -14, ty: 27, tz: -150 }, menuT = 0;
   function titlePlace() { RP.Clock.set(21.05);   /* dusk: the sky still violet, the screens and windows lit */ look(VIEW.x, VIEW.y, VIEW.z); }
   function menuCamera(dt) {
+    RP.Through.off();
     menuT += dt; var c = R.camera, a = menuT * 0.02; c.position.set(VIEW.x + Math.sin(a) * 9, VIEW.y + Math.sin(a * 0.7) * 5, VIEW.z + Math.cos(a) * 14); c.fov = 46; c.updateProjectionMatrix(); c.lookAt(VIEW.tx, VIEW.ty, VIEW.tz); c.updateMatrixWorld();
   }
 
