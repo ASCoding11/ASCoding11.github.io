@@ -1,0 +1,23 @@
+[
+ {"name":"brick","src":"polyhaven:red_brick","size":1.4,"ao":0.8,"flat":0.7},
+ {"name":"brickold","src":"polyhaven:red_bricks_04","size":2.5,"ao":0.7,"flat":0.7},
+ {"name":"brickmix","src":"polyhaven:brick_wall_001","size":1.7,"ao":0.7,"flat":0.6},
+ {"name":"brickbuff","src":"polyhaven:factory_brick","size":1.4,"ao":0.8,"flat":0.6},
+ {"name":"stone","src":"polyhaven:granular_concrete","size":2.4,"ao":0.6,"flat":0.8},
+ {"name":"stucco","src":"ambientcg:Concrete046","size":2.4,"ao":0.6,"flat":0.5},
+ {"name":"concrete","src":"polyhaven:concrete_wall_008","size":2.7,"ao":0.6,"flat":0.6},
+ {"name":"ashlar","src":"polyhaven:sandstone_blocks_05","size":3.0,"ao":0.8,"flat":0.5},
+ {"name":"asphalt","src":"ambientcg:Road012C","size":4.0,"ao":0.7,"flat":0.8},
+ {"name":"patchy","src":"ambientcg:Road015C","size":6.0,"ao":0.7,"flat":0.6},
+ {"name":"walk","src":"ambientcg:Concrete024","size":2.4,"ao":0.6,"flat":0.7},
+ {"name":"pavers","src":"ambientcg:PavingStones128","size":3.5,"ao":0.7,"flat":0.3,"joint":0.4,"gap":0.004},
+ {"name":"hex","src":"polyhaven:hexagonal_concrete_paving","size":1.6,"ao":0.8,"flat":0.7,"joint":0.4,"gap":0.006},
+ {"name":"setts","src":"ambientcg:PavingStones070","size":1.8,"ao":0.8,"flat":0.6,"joint":0.4},
+ {"name":"herring","src":"ambientcg:PavingStones114","size":1.6,"ao":0.8,"flat":0.6,"joint":0.3},
+ {"name":"lawn","src":"ambientcg:Grass004","size":1.6,"ao":0.6,"flat":0.7},
+ {"name":"meadow","src":"polyhaven:leafy_grass","size":2.0,"ao":0.6,"flat":0.6},
+ {"name":"dirt","src":"polyhaven:forest_ground_04","size":3.0,"ao":0.6,"flat":0.6},
+ {"name":"planks","src":"polyhaven:weathered_planks","size":2.0,"ao":0.7,"flat":0.3},
+ {"name":"tar","src":"polyhaven:tarred_gravel","size":2.2,"ao":0.7,"flat":0.7},
+ {"name":"rock","src":"polyhaven:rock_boulder_dry","size":4.0,"ao":0.7,"flat":0.4}
+]

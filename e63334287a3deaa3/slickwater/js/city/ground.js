@@ -1,0 +1,117 @@
+/*
+ * Everything underfoot and overhead that lies flat (RP.Ground): roads, sidewalks, parks and lots; the paint on the road;
+ * the roofs. One material each. The tile says what a piece of ground is (its class) and which way it runs, so sidewalk
+ * flags line up with their street; the surfaces are the scans (assets/tex). Rain wets all of it (F.U.uWet, facade.js).
+ */
+(function () {
+  'use strict';
+  var T = THREE, R = RP.R, G = RP.Ground = {};
+  // class: scan · colour (its average, sRGB) · roughness · pattern: 0 none, 1 sidewalk flags, 2 road, 3 grass, 4 water, 5 stone slabs · relief
+  G.KINDS = [
+    ['asphalt', '#565655', 0.88, 2, 1], ['walk', '#a5a19a', 0.9, 1, 0.8], ['walk', '#98958f', 0.8, 0, 0.8], ['walk', '#8a867e', 0.95, 0, 1], ['lawn', '#5c7034', 0.95, 3, 1.4],
+    ['hex', '#7d7a74', 0.92, 0, 1], ['pavers', '#a8a39a', 0.75, 0, 1], ['asphalt', '#605f5d', 0.92, 2, 1], ['walk', '#9a968f', 0.9, 0, 1], ['planks', '#7f6f5e', 0.85, 0, 1],
+    ['asphalt', '#4d6a55', 0.85, 0, 0.6], ['dirt', '#8a7455', 0.98, 0, 1.2], ['lawn', '#4f7a38', 0.9, 3, 0.8], ['asphalt', '#54606b', 0.92, 0, 0.6], ['stucco', '#3f8fa8', 0.08, 4, 0],
+    ['stucco', '#2c3a2e', 0.05, 4, 0], ['asphalt', '#9a5240', 0.92, 0, 0.6], ['planks', '#8a7864', 0.85, 0, 1], ['ashlar', '#7d776c', 0.9, 0, 1]
+  ];
+  function table() {
+    var W = 4, H = 32, A = new Float32Array(W * H * 4), S = RP.Scans;
+    G.KINDS.forEach(function (k, j) {
+      var i = S.id[k[0]], l = S.L[i], c = RP.col(k[1]); [[i, 1 / l[1], k[2], k[3]], [c.r / l[2], c.g / l[3], c.b / l[4], k[4]], [c.r, c.g, c.b, k[2] / l[5]]].forEach(function (v, x) { for (var q = 0; q < 4; q++) A[(j * W + x) * 4 + q] = v[q]; });
+    });
+    var t = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t;
+  }
+  var COMMON = [
+    'float h21(vec2 p){ p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }',
+    'float vn(vec2 p){ vec2 i = floor(p), f = p - i; f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + 1.0), f.x), f.y); }',
+    'float cov(float x, float a, float b, float w){ return clamp((min(x + w * 0.5, b) - max(x - w * 0.5, a)) / w, 0.0, 1.0); }',
+    'float grid(float x, float p, float t, float w){ float d = abs(fract(x / p + 0.5) - 0.5) * p; return mix(cov(d, -t * 0.5, t * 0.5, w), t / p, smoothstep(p * 0.4, p, w)); }'].join('\n');
+  // water on a surface: soaks in (darker), then lies in the low spots and mirrors the street
+  var WET = [
+    'void wetDown(inout vec3 c, inout float rough, inout vec3 n, float hgt, vec3 P, float flatness){',
+    '  if (uWet <= 0.0) return; float pud = smoothstep(0.62, 0.40, hgt * 0.35 + vn(P.xz * 0.21) * 0.45 + vn(P.xz * 1.3) * 0.2) * flatness * uWet;',
+    '  c *= mix(1.0, 0.50, uWet * 0.85); rough = mix(mix(rough, 0.34, uWet), 0.035, pud); n = normalize(mix(n, vec3(0.0, 1.0, 0.0), pud));',
+    '}'].join('\n');
+
+  function build(name, vh, vb, vn, fh, fm, extra, defs) {
+    var m = new T.MeshStandardMaterial(Object.assign({ roughness: 1, metalness: 0 }, extra || {})); m.name = name; m.customProgramCacheKey = function () { return 'gb-' + name; };   // (three would share one program between these: their onBeforeCompile reads the same)
+    m.defines = Object.assign({ STANDARD: '', MIRROR_N: 4, MIRROR_K: '2.4' }, R.qname === 'low' ? {} : { RELIEF: 1 }, defs || {});
+    m.onBeforeCompile = function (s) {
+      Object.assign(s.uniforms, RP.Facade.U, RP.Sky.U, { uSA: RP.Scans.uSA, uSB: RP.Scans.uSB, tGK: G.table, uTime: G.time });
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + vh).replace('#include <beginnormal_vertex>', vn).replace('#include <begin_vertex>', vb);
+      s.fragmentShader = s.fragmentShader
+        .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + RP.Scans.glsl() + RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR + '\nuniform float uWet; uniform float uNight; uniform float uTime; uniform highp sampler2D tGK; vec3 gN, gEmi; float gRough, gMetal, gOcc;\n' + COMMON + '\n' + WET + '\n' + fh)
+        .replace('#include <map_fragment>', '{\nvec3 P = cameraPosition + vFogDir, V = normalize(-vFogDir); gEmi = vec3(0.0); gMetal = 0.0; gOcc = 1.0;\n' + fm + '\n}')
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gMetal;')
+        .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize((viewMatrix * vec4(gN, 0.0)).xyz); vec3 nonPerturbedNormal = normal;').replace('#include <normal_fragment_maps>', '')
+        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += gEmi;')
+        .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= gOcc; reflectedLight.indirectSpecular *= gOcc * 0.7;');
+    };
+    return m;
+  }
+
+  G.init = function () {
+    G.table = { value: table() }; G.time = { value: 0 };
+    // ---- the ground
+    G.mat = build('ground', 'attribute vec4 aP; attribute vec3 aN; flat varying vec4 vG; varying vec3 vGN;',
+      'vec3 transformed = aP.xyz / 64.0; { float k = aP.w < 0.0 ? aP.w + 65536.0 : aP.w; float a = mod(k, 256.0) / 2.8 * 0.0174533; vG = vec4(floor(k / 256.0), cos(a), sin(a), 0.0); }', 'vec3 objectNormal = normalize(aN + vec3(0.0, 1e-4, 0.0)); vGN = objectNormal;',
+      'flat varying vec4 vG; varying vec3 vGN;',
+      [
+        'int cl = int(vG.x + 0.5); vec4 A = texelFetch(tGK, ivec2(0, cl), 0), B = texelFetch(tGK, ivec2(1, cl), 0), C = texelFetch(tGK, ivec2(2, cl), 0); gN = normalize(vGN); bool up = gN.y > 0.5;',
+        'vec2 q = up ? vec2(P.x * vG.y + P.z * vG.z, P.z * vG.y - P.x * vG.z) : vec2(dot(P.xz, vec2(-gN.z, gN.x)), P.y); vec2 uv = q * A.y; vec2 w2 = vec2(length(vec2(dFdx(q.x), dFdy(q.x))), length(vec2(dFdx(q.y), dFdy(q.y)))) + 1e-4; float w = max(w2.x, w2.y);',
+        'vec4 t = texture(uSA, vec3(uv, A.x)); vec3 c = t.rgb * B.rgb; float hgt = t.a; gRough = A.z;',
+        'float n1 = vn(P.xz * 0.045), n2 = vn(P.xz * 0.31 + 7.0);',
+        '#ifdef RELIEF', 'vec3 nb = texture(uSB, vec3(uv, A.x)).xyz; vec2 nn = (nb.xy * 2.0 - 1.0) * B.w; gRough = clamp(nb.z * C.w, 0.05, 1.0);', '#else', 'vec2 nn = vec2(0.0);', '#endif',
+        'c = mix(C.rgb, c, A.w == 2.0 ? 0.55 : 0.9);',
+        'if (A.w == 2.0) {',                                          // asphalt: worn and patched differently from one stretch to the next
+        '  vec4 t2 = texture(uSA, vec3(q / 6.0 + 0.37, SCAN_patchy)); float k = smoothstep(0.42, 0.8, n1 + (t2.a - 0.5) * 0.3); c = mix(c, mix(C.rgb, t2.rgb * C.rgb / vec3(0.0441, 0.0432, 0.0396), 0.6), k * 0.55); hgt = mix(hgt, t2.a, k);',
+        '  c *= 0.82 + 0.30 * n1 * n2 + 0.10 * n2; c = mix(c, c * vec3(1.05, 1.0, 0.93), n2 * 0.5); }',
+        'else if (A.w == 1.0 && up) {',                                // sidewalk: five-foot flags, a dark joint, every flag its own age
+        '  vec2 f = floor(q / 1.524); float j = max(grid(q.x, 1.524, 0.014, w2.x), grid(q.y, 1.524, 0.014, w2.y)); float a = h21(f); c *= (0.84 + 0.22 * a * smoothstep(1.2, 0.3, w)) * (0.86 + 0.24 * n2) * (0.90 + 0.18 * n1); c *= 1.0 - 0.55 * j; gN = gN;',
+        '  c = mix(c, c * vec3(0.92, 0.95, 1.02), step(0.8, a) * 0.7); if (a > 0.93) c *= 1.12;',
+        '  if (w < 0.03) { vec2 g = floor(q / 0.31), o = fract(q / 0.31) - 0.5; float s = h21(g + 3.0); if (s > 0.80) { vec2 d = o - (vec2(h21(g + 5.0), h21(g + 8.0)) - 0.5) * 0.7; c *= 1.0 - 0.42 * smoothstep(0.10, 0.06, length(d) * (1.0 + s)); } } }',   // old chewing gum
+        'else if (A.w == 3.0) { vec4 t2 = texture(uSA, vec3(P.xz / 2.0, SCAN_meadow)); c = mix(c, t2.rgb * C.rgb / vec3(0.2710, 0.1998, 0.0899), 0.25 + 0.45 * smoothstep(0.45, 0.8, n1)); c *= 0.72 + 0.5 * vn(P.xz * 0.11 + 3.0); }',
+        'else if (A.w == 0.0 && up) c *= (0.82 + 0.24 * n2) * (0.88 + 0.22 * n1);',
+        'if (cl == 2) { c *= up ? 0.96 + 0.08 * n2 : 0.80; c *= 1.0 - 0.4 * grid(q.x, 1.524, 0.012, w2.x); }',
+        'if (cl == 18) { c *= 0.75; c = mix(c, vec3(0.045, 0.055, 0.035), smoothstep(-1.2, -2.0, P.y + n2 * 0.5)); }',
+        'if (up) gN = normalize(vec3(nn.x * vG.y - nn.y * -vG.z, 1.0, nn.x * vG.z + nn.y * -vG.y)); else gN = normalize(gN + vec3(-gN.z, 0.0, gN.x) * nn.x + vec3(0.0, nn.y, 0.0));',
+        'if (A.w == 4.0) { vec2 s = P.xz; float t0 = uTime; vec2 d = vec2(vn(s * 1.7 + t0 * 0.35) - vn(s * 1.7 + 9.0 - t0 * 0.3), vn(s * 1.9 + 21.0 + t0 * 0.33) - vn(s * 1.5 + 4.0 - t0 * 0.28)) * 0.07 * exp(-w * 1.5); gN = normalize(vec3(d.x, 1.0, d.y)); c = C.rgb * 0.7; float Fr = 0.02 + 0.98 * pow(1.0 - max(dot(V, gN), 0.0), 5.0); gRough = 0.6; gEmi = cityMirror(P, reflect(-V, gN), 0.0) * Fr; c *= 1.0 - Fr; }',
+        'else if (up) { float ro = gRough; wetDown(c, gRough, gN, hgt, P, cl == 4 || cl == 11 ? 0.25 : 1.0);',
+        '#if MIRROR_N > 0', '  if (uWet > 0.0 && gRough < 0.3) { float Fr = (0.03 + 0.97 * pow(1.0 - max(dot(V, gN), 0.0), 5.0)) * smoothstep(0.3, 0.05, gRough); gEmi = cityMirror(P, reflect(-V, gN), 1.0) * Fr; c *= 1.0 - Fr; }', '#endif', '}',
+        'diffuseColor.rgb = c;'].join('\n'), { side: T.DoubleSide });
+    // ---- paint, manhole covers, patches
+    G.markMat = build('marks', 'attribute vec4 aP; attribute vec4 aK; attribute vec2 aL; varying vec2 vL; flat varying vec4 vK; flat varying float vLen;',
+      'vec3 transformed = vec3(aP.x / 64.0, 0.012, aP.y / 64.0); vL = aP.zw / 64.0; vK = aK; vLen = aL.x / 64.0;', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0);', 'varying vec2 vL; flat varying vec4 vK; flat varying float vLen;',
+      [
+        'float a = 0.0, l = vL.x, x = vL.y, hw = vK.y / 64.0, L = vLen; int k = int(vK.x + 0.5); vec2 w = vec2(length(vec2(dFdx(l), dFdy(l))), length(vec2(dFdx(x), dFdy(x)))) + 1e-4; vec3 c = vec3(0.70, 0.70, 0.67); gN = vec3(0.0, 1.0, 0.0); gRough = 0.6;',
+        'vec4 s = texture(uSA, vec3(P.xz / 4.0, SCAN_patchy)); float wear = 0.55 * smoothstep(0.30, 0.62, vn(P.xz * 1.7) * 0.5 + vn(P.xz * 6.0) * 0.25 + s.a * 0.35 + (vK.w / 255.0 - 0.5) * 0.25);',
+        'if (k == 0) a = cov(x, -hw, hw, w.y); else if (k == 1) a = cov(x, -hw, hw, w.y) * mix(cov(mod(l + vK.z / 20.0, 12.2), 0.0, 3.05, w.x), 0.25, smoothstep(3.0, 9.0, w.x));',
+        'else if (k == 2) { a = cov(abs(x), 0.06, 0.18, w.y); c = vec3(0.62, 0.36, 0.035); }',
+        'else if (k == 4) { a = mix(cov(abs(fract(l / 1.25) - 0.5) * 1.25, -1.0, 0.305, w.x), 0.49, smoothstep(0.6, 1.5, w.x)); wear *= 1.25; }',
+        'else if (k == 14) a = max(cov(x, -hw, -hw + 0.3, w.y), cov(x, hw - 0.3, hw, w.y));',
+        'else if (k == 5) a = cov(x, -hw, hw, w.y);',
+        'else if (k >= 8 && k <= 10) { float y = l, m = k == 8 ? x : (k == 9 ? -x : x); if (k == 8) { a = cov(m, -0.07, 0.07, w.y) * cov(y, 0.0, L - 0.9, w.x); float h = (L - y) * 0.42; a = max(a, cov(abs(m), -1.0, h, w.y) * cov(y, L - 0.95, L, w.x)); } else { a = cov(m, -0.07, 0.07, w.y) * cov(y, 0.0, L - 1.1, w.x); a = max(a, cov(y, L - 1.24, L - 1.1, w.x) * cov(m, -0.07, 0.28, w.y)); float h = (0.80 - m) * 0.62; a = max(a, cov(abs(y - (L - 1.17)), -1.0, h, w.x) * cov(m, 0.22, 0.80, w.y)); } }',
+        'else if (k == 16 || k == 18) { vec2 d = vec2(l - L * 0.5, x); float r = length(d), Rr = min(hw, L * 0.5); a = cov(r, -1.0, Rr, max(w.x, w.y)); float p = k == 16 ? grid(d.x, 0.075, 0.03, w.x) * grid(d.y, 0.075, 0.03, w.y) : 0.5 + 0.5 * sin(r * 90.0) * smoothstep(0.03, 0.01, w.x); c = vec3(0.075, 0.070, 0.064) * (0.75 + 0.6 * p) * (0.8 + 0.4 * vn(P.xz * 3.0)); c = mix(c, vec3(0.02), cov(abs(r - Rr + 0.035), -1.0, 0.012, w.x)); gRough = 0.42; gMetal = 0.55; wear = 0.0; }',
+        'else if (k == 17) { a = 0.30 * smoothstep(1.0, 0.25, abs(x) / hw) * smoothstep(0.0, 5.0, l) * smoothstep(L, L - 5.0, l); c = vec3(0.028, 0.028, 0.030); gRough = 0.55; wear = 0.0; }',
+        'else if (k == 19) { a = 0.9; c = vec3(0.040, 0.040, 0.041) * (0.8 + 0.4 * s.r / 0.0441) ; float e = min(min(l, L - l), hw - abs(x)); c = mix(vec3(0.012), c, smoothstep(0.02, 0.06, e + (s.a - 0.5) * 0.05)); wear = 0.0; gRough = 0.8; }',
+        'a *= 1.0 - wear; if (a < 0.004) discard; float kk = 0.0; vec3 cc = c * (k < 16 ? 0.72 + 0.35 * vn(P.xz * 0.9) : 1.0); wetDown(cc, gRough, gN, 0.6, P, 0.4); diffuseColor = vec4(cc, a);'].join('\n'),
+      { transparent: true, depthWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+    // ---- roofs: tar, silver paint, gravel, white membrane, and the undersides of overhangs
+    G.roofMat = build('roofs', 'attribute vec4 aP; attribute vec4 aK; flat varying vec4 vK;', 'vec3 transformed = vec3(aP.x / 64.0, aP.y / 32.0, aP.z / 64.0); vK = aK;', 'vec3 objectNormal = vec3(0.0, aK.w > 0.5 ? 1.0 : -1.0, 0.0);', 'flat varying vec4 vK;',
+      [
+        'int k = int(vK.x + 0.5); float r1 = vK.z / 255.0, tn = vK.y / 7.0; gN = vec3(0.0, vK.w > 0.5 ? 1.0 : -1.0, 0.0); vec2 q = P.xz * mat2(0.94, 0.34, -0.34, 0.94) + r1 * 50.0; float w = length(fwidth(q)) + 1e-4;',
+        'vec4 t = texture(uSA, vec3(q / 2.2, SCAN_tar)); vec3 rel = t.rgb / vec3(0.0478, 0.0422, 0.0349); float n1 = vn(q * 0.17), n2 = vn(q * 0.8 + 3.0); vec3 c;',
+        'if (k == 0) c = mix(vec3(0.050, 0.048, 0.046), vec3(0.105, 0.098, 0.090), tn); else if (k == 1) c = mix(vec3(0.36, 0.36, 0.35), vec3(0.24, 0.24, 0.24), tn); else if (k == 2) c = vec3(0.17, 0.085, 0.060); else if (k == 3) c = mix(vec3(0.20, 0.185, 0.165), vec3(0.13, 0.125, 0.12), tn); else if (k == 4) c = vec3(0.155, 0.155, 0.158); else c = vec3(0.24, 0.235, 0.225);',
+        'c *= mix(vec3(1.0), rel, k == 9 ? 0.2 : 0.7) * (0.82 + 0.20 * n1 + 0.14 * n2); if (k < 9 && k != 3) c *= 1.0 - 0.25 * grid(q.x, 0.95, 0.03, w);',            // laps of the felt
+        'c = mix(c, c * 0.72, smoothstep(0.50, 0.85, vn(q * 0.23 + 11.0)) * 0.6);', 'gRough = k == 1 || k == 4 ? 0.55 : 0.92; if (vK.w > 0.5) wetDown(c, gRough, gN, t.a, P, 0.6); else gOcc = 0.55; diffuseColor.rgb = c;'].join('\n'), { side: T.DoubleSide });
+    G.roofMat.shadowSide = T.DoubleSide;
+    var dep = function (vh, vb) { var d = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide }); d.customProgramCacheKey = function () { return 'gb-dep' + vh; }; d.onBeforeCompile = function (s) { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + vh).replace('#include <begin_vertex>', vb); }; return d; };
+    G.roofDepth = dep('attribute vec4 aP;', 'vec3 transformed = vec3(aP.x / 64.0, aP.y / 32.0, aP.z / 64.0);');
+  };
+  function geo(d, box) { var g = new T.BufferGeometry(); g.setIndex(new T.BufferAttribute(d.i, 1)); g.boundingBox = box; g.boundingSphere = box.getBoundingSphere(new T.Sphere()); g.setAttribute('position', new T.BufferAttribute(new Float32Array(3), 3)); return g; }
+  function mesh(g, m, name) { var o = new T.Mesh(g, m); o.matrixAutoUpdate = false; o.receiveShadow = true; o.castShadow = false; o.name = name; return o; }
+  // (three wants an attribute called position; none of these shaders reads it, so a stand-in of the right length is shared)
+  var STAND = null; function stand(g, n) { if (!STAND || STAND.count < n) STAND = new T.BufferAttribute(new Uint8Array(Math.max(n, 65536) * 4), 4); g.setAttribute('position', STAND); }
+  G.ground = function (d, box) { var g = geo(d, box), i = new T.InterleavedBuffer(new Int16Array(d.v), 6), b = new T.InterleavedBuffer(new Int8Array(d.v), 12); g.setAttribute('aP', new T.InterleavedBufferAttribute(i, 4, 0)); g.setAttribute('aN', new T.InterleavedBufferAttribute(b, 3, 8, true)); stand(g, d.n); return mesh(g, G.mat, 'ground'); };
+  G.marks = function (d, box) { var g = geo(d, box), i = new T.InterleavedBuffer(new Int16Array(d.v), 8), b = new T.InterleavedBuffer(new Uint8Array(d.v), 16); g.setAttribute('aP', new T.InterleavedBufferAttribute(i, 4, 0)); g.setAttribute('aK', new T.InterleavedBufferAttribute(b, 4, 8)); g.setAttribute('aL', new T.InterleavedBufferAttribute(i, 2, 6)); stand(g, d.n); var m = mesh(g, G.markMat, 'marks'); m.renderOrder = 1; return m; };
+  G.roofs = function (d, box) { var g = geo(d, box), i = new T.InterleavedBuffer(new Int16Array(d.v), 6), b = new T.InterleavedBuffer(new Uint8Array(d.v), 12); g.setAttribute('aP', new T.InterleavedBufferAttribute(i, 4, 0)); g.setAttribute('aK', new T.InterleavedBufferAttribute(b, 4, 8)); stand(g, d.n); var m = mesh(g, G.roofMat, 'roofs'); m.castShadow = true; m.customDepthMaterial = G.roofDepth; return m; };
+})();

@@ -1,0 +1,185 @@
+/*
+ * Grand Burglary's city, off the main thread: fetches a 256 m tile (assets/city/t/x_z.bin, written by
+ * tools/city/export.py), unpacks it and hands back buffers ready for the graphics card, a height picture of the roofs
+ * and the walls to bump into. city.js is the other end. Nothing here touches the page.
+ *
+ * A tile file: gzip( u32 length + JSON {a: [[name, rows, columns, bits (negative: signed), 1: differences]], txt} +
+ * the arrays, column after column, all low bytes first and then all high bytes ). Lengths are in 1/64 m from the
+ * middle of the tile. +X is crosstown east, +Z downtown (south), as everywhere in the game.
+ */
+'use strict';
+var Q = 1 / 64;
+
+function gunzip(res) {
+  if (typeof DecompressionStream === 'function') return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  importScripts('inflate.js');   // browsers from before 2023
+  return res.arrayBuffer().then(function (b) { return self.inflateGzip(new Uint8Array(b)).buffer; });
+}
+function unpack(buf) {
+  var dv = new DataView(buf), n = dv.getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), o = 4 + n, src = new Uint8Array(buf), out = { txt: head.txt || [] };
+  head.a.forEach(function (d) {
+    var rows = d[1], cols = d[2], w = Math.abs(d[3]) >> 3, m = rows * cols, delta = d[4], c, i, k;
+    var A = d[3] === 8 ? new Uint8Array(m) : d[3] === -8 ? new Int8Array(m) : d[3] === 16 ? new Uint16Array(m) : d[3] === -16 ? new Int16Array(m) : d[3] === 32 ? new Uint32Array(m) : new Int32Array(m);
+    for (c = 0; c < cols; c++) {
+      var acc = 0;
+      for (i = 0; i < rows; i++) {
+        var v = 0, at = o + c * rows + i;
+        for (k = 0; k < w; k++) v |= src[at + k * m] << (8 * k);
+        if (delta) { acc = (acc + v) | 0; v = acc; }
+        A[i * cols + c] = v;
+      }
+    }
+    o += m * w; out[d[0]] = A; out['n_' + d[0]] = rows;
+  });
+  return out;
+}
+
+// half floats, for the height picture
+var HB = new ArrayBuffer(4), HF = new Float32Array(HB), HU = new Uint32Array(HB);
+function half(v) {
+  if (v <= 0) return 0;
+  HF[0] = v; var x = HU[0], e = ((x >> 23) & 255) - 112; if (e <= 0) return 0; if (e > 30) return 0x7bff;
+  return (e << 10) | ((x >> 13) & 1023);
+}
+
+// ------------------------------------------------------------------ building walls: one instance a wall, 32 bytes
+//   0 i16x4  x0 z0 x1 z1        16 u8x4  style tint seed building-flags      24 u16x2  metres along its straight run, the run's length
+//   8 u16x4  y0 y1 main height, top height   20 u8x4  floor code, ground-floor code, floors, wall flags   28 u8x4  parapet (dm), run ends, number, wall seed
+// A run is a line of walls that carry straight on (a facade cut up by its neighbours' heights): windows are spaced over
+// the whole run, so they line up.
+function walls(t, D) {
+  var N = t.n_wX, buf = new ArrayBuffer(N * 32), I = new Int16Array(buf), U = new Uint16Array(buf), B = new Uint8Array(buf), at = 0, ry = 0, b, i, j, k;
+  for (b = 0; b < t.n_bI; b++) {
+    var nw = t.bC[b * 2], nr = t.bC[b * 2 + 1], s = b * 8, style = t.bI[s], roofs = t.rY.subarray(ry, ry + nr); ry += nr;
+    var run = new Float32Array(nw), len = new Float32Array(nw), first = 0, off = 0, ux = 0, uz = 0, px = 0, pz = 0, pl = 0;
+    for (i = 0; i <= nw; i++) {
+      var o = (at + i) * 4, x0, z0, dx, dz, L = 0, joined = false;
+      if (i < nw) {
+        x0 = t.wX[o]; z0 = t.wX[o + 1]; dx = t.wX[o + 2] - x0; dz = t.wX[o + 3] - z0; L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+        var turn = dx * ux + dz * uz; joined = i > first && Math.abs(x0 - px) < 5 && Math.abs(z0 - pz) < 5 && (turn > 0.9995 || (turn > 0.92 && Math.min(L, pl) < 420));   // (a curved front is many short walls)
+      }
+      if (!joined) { for (j = first; j < i; j++) len[j] = off; first = i; off = 0; }
+      if (i < nw) { run[i] = off; off += L; px = t.wX[o + 2]; pz = t.wX[o + 3]; ux = dx; uz = dz; pl = L; }
+    }
+    // the first and last walls of a loop may be one line too; leave those (a seam at a corner of a courtyard, never seen)
+    for (i = 0; i < nw; i++) {
+      var w = at + i, q = w * 16, e = w * 32, y1 = t.wY[w * 2 + 1], par = 0;
+      for (k = 0; k < 4; k++) I[q + k] = t.wX[w * 4 + k];
+      U[q + 4] = t.wY[w * 2]; U[q + 5] = y1; U[q + 6] = t.bH[b * 2]; U[q + 7] = t.bH[b * 2 + 1];
+      for (k = 0; k < nr; k++) if (Math.abs(roofs[k] - y1) < 20) { par = 1; break; }
+      B[e + 16] = style; B[e + 17] = t.bI[s + 1]; B[e + 18] = t.bI[s + 2]; B[e + 19] = t.bI[s + 3];
+      B[e + 20] = t.bI[s + 4]; B[e + 21] = t.bI[s + 5]; B[e + 22] = t.bI[s + 6]; B[e + 23] = t.wF[w];
+      U[q + 12] = Math.min(65535, run[i]); U[q + 13] = Math.min(65535, len[i]);
+      B[e + 28] = par ? D.par[style] : 0; B[e + 29] = (run[i] < 1 ? 1 : 0) | (run[i] + Math.hypot(t.wX[w * 4 + 2] - t.wX[w * 4], t.wX[w * 4 + 3] - t.wX[w * 4 + 1]) > len[i] - 2 ? 2 : 0);
+      B[e + 30] = b & 255; B[e + 31] = (w * 73 + 41) & 255;
+    }
+    at += nw;
+  }
+  return buf;
+}
+
+// ------------------------------------------------------------------ roofs, undersides: 12 bytes a corner: i16x4 x y z (code), u8x4 kind tint seed facing
+function roofs(t) {
+  var nv = 0, ni = 0, i, j, b;
+  for (i = 0; i < t.n_rC; i++) { nv += t.rC[i * 2]; ni += t.rC[i * 2 + 1]; }
+  for (i = 0; i < t.n_sC; i++) { nv += t.sC[i * 2]; ni += t.sC[i * 2 + 1]; }
+  var buf = new ArrayBuffer(nv * 12), I = new Int16Array(buf), B = new Uint8Array(buf), X = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), v = 0, x = 0, rv = 0, ri = 0, r = 0;
+  for (b = 0; b < t.n_bI; b++) for (var k = 0; k < t.bC[b * 2 + 1]; k++, r++) {
+    var n = t.rC[r * 2], m = t.rC[r * 2 + 1], y = Math.min(32767, t.rY[r] >> 1);   // heights here in 1/32 m
+    var a0 = t.rI[ri], a1 = t.rI[ri + 1], a2 = t.rI[ri + 2], cr = area(t.rX, rv, a0, a1, a2);
+    for (j = 0; j < m; j += 3) { X[x++] = v + t.rI[ri + j]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 1 : 2)]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 2 : 1)]; }
+    for (j = 0; j < n; j++, v++) { I[v * 6] = t.rX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.rX[(rv + j) * 2 + 1]; B[v * 12 + 8] = t.bI[b * 8 + 7]; B[v * 12 + 9] = t.bI[b * 8 + 1]; B[v * 12 + 10] = t.bI[b * 8 + 2]; B[v * 12 + 11] = 1; }
+    rv += n; ri += m;
+  }
+  rv = ri = 0;
+  for (i = 0; i < t.n_sC; i++) {
+    n = t.sC[i * 2]; m = t.sC[i * 2 + 1]; y = t.sY[i] >> 1; cr = area(t.sX, rv, t.sI[ri], t.sI[ri + 1], t.sI[ri + 2]);
+    for (j = 0; j < m; j += 3) { X[x++] = v + t.sI[ri + j]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 2 : 1)]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 1 : 2)]; }
+    for (j = 0; j < n; j++, v++) { I[v * 6] = t.sX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.sX[(rv + j) * 2 + 1]; B[v * 12 + 8] = 9; B[v * 12 + 11] = 0; }
+    rv += n; ri += m;
+  }
+  return { v: buf, i: X, n: nv };
+}
+function area(X, o, a, b, c) { var ax = X[(o + a) * 2], az = X[(o + a) * 2 + 1]; return (X[(o + b) * 2] - ax) * (X[(o + c) * 2 + 1] - az) - (X[(o + b) * 2 + 1] - az) * (X[(o + c) * 2] - ax); }
+
+// ------------------------------------------------------------------ the ground: 12 bytes a corner: i16x4 x y z class*256+turn, i8x4 normal
+// classes: 0 road 1 sidewalk 2 curb 3 lot 4 grass 5 path 6 plaza 7 parking 8 median 9 pier 10 court 11 dirt 12 turf 13 playground 14 pool 15 lake 16 track 17 boardwalk
+var GY = [0, .15, .15, .15, .15, .15, .15, .02, .15, .15, .15, .15, .15, .15, .05, -.35, .15, .15];
+function ground(t) {
+  var nv = 0, ni = 0, i, j; for (i = 0; i < t.n_gC; i++) { nv += t.gC[i * 2]; ni += t.gC[i * 2 + 1]; }
+  var nc = t.n_cX; nv += nc * 4; ni += nc * 6;
+  var buf = new ArrayBuffer(nv * 12), I = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf), X = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), v = 0, x = 0, rv = 0, ri = 0;
+  for (i = 0; i < t.n_gC; i++) {
+    var n = t.gC[i * 2], m = t.gC[i * 2 + 1], k = t.gK[i * 2], code = k * 256 + t.gK[i * 2 + 1], y = Math.round(GY[k] * 64), cr = area(t.gX, rv, t.gI[ri], t.gI[ri + 1], t.gI[ri + 2]);
+    for (j = 0; j < m; j += 3) { X[x++] = v + t.gI[ri + j]; X[x++] = v + t.gI[ri + j + (cr < 0 ? 1 : 2)]; X[x++] = v + t.gI[ri + j + (cr < 0 ? 2 : 1)]; }
+    for (j = 0; j < n; j++, v++) { I[v * 6] = t.gX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.gX[(rv + j) * 2 + 1]; U[v * 6 + 3] = code; N[v * 12 + 9] = 127; }
+    rv += n; ri += m;
+  }
+  // curb faces, sea walls, the lip of a lake: upright strips
+  for (i = 0; i < nc; i++) {
+    var c = t.cK[i], x0 = t.cX[i * 4], z0 = t.cX[i * 4 + 1], x1 = t.cX[i * 4 + 2], z1 = t.cX[i * 4 + 3], L = Math.hypot(x1 - x0, z1 - z0) || 1, nx = Math.round((z1 - z0) / L * 127), nz = Math.round(-(x1 - x0) / L * 127);
+    var lo = c === 0 ? 0 : c === 1 ? -192 : -23, hi = 10, q = [x0, lo, z0, x1, lo, z1, x1, hi, z1, x0, hi, z0];
+    for (j = 0; j < 4; j++) { var g = v + j; I[g * 6] = q[j * 3]; I[g * 6 + 1] = q[j * 3 + 1]; I[g * 6 + 2] = q[j * 3 + 2]; U[g * 6 + 3] = (c === 0 ? 2 : 18) * 256 + (Math.round((Math.atan2(z1 - z0, x1 - x0) + 6.2832) * 40) % 250); N[g * 12 + 8] = nx; N[g * 12 + 10] = nz; }
+    X[x++] = v; X[x++] = v + 1; X[x++] = v + 2; X[x++] = v; X[x++] = v + 2; X[x++] = v + 3; v += 4;
+  }
+  return { v: buf, i: X, n: nv };
+}
+
+// ------------------------------------------------------------------ paint on the road: 16 bytes a corner: i16x4 x z along across (1/64 m), u8x4 kind width phase -, i16x2 length -
+function marks(t) {
+  var n = t.n_mX, buf = new ArrayBuffer(n * 64), I = new Int16Array(buf), B = new Uint8Array(buf), X = new Uint16Array(n * 6), i, j;
+  for (i = 0; i < n; i++) {
+    var x0 = t.mX[i * 4], z0 = t.mX[i * 4 + 1], x1 = t.mX[i * 4 + 2], z1 = t.mX[i * 4 + 3], w = t.mK[i * 3 + 1] * 2 / 2, L = Math.hypot(x1 - x0, z1 - z0) || 1, px = -(z1 - z0) / L * w, pz = (x1 - x0) / L * w;
+    for (j = 0; j < 4; j++) {
+      var o = (i * 4 + j) * 8, b = (i * 4 + j) * 16, e = j === 1 || j === 2, s = j < 2 ? -1 : 1;
+      I[o] = Math.round((e ? x1 : x0) + px * s); I[o + 1] = Math.round((e ? z1 : z0) + pz * s); I[o + 2] = e ? Math.min(32767, L) : 0; I[o + 3] = s * w;
+      B[b + 8] = t.mK[i * 3]; B[b + 9] = t.mK[i * 3 + 1]; B[b + 10] = t.mK[i * 3 + 2]; B[b + 11] = (i * 37) & 255; I[o + 6] = Math.min(32767, L);
+    }
+    var v = i * 4, q = i * 6; X[q] = v; X[q + 1] = v + 1; X[q + 2] = v + 2; X[q + 3] = v; X[q + 4] = v + 2; X[q + 5] = v + 3;
+  }
+  return { v: buf, i: X, n: n * 4 };
+}
+
+// ------------------------------------------------------------------ the height picture: 256 x 256, a metre a step, in half floats and in 1/64 m
+function heights(t, ground) {
+  var H = new Uint16Array(65536), rv = 0, ri = 0, r, j, x, z;
+  for (r = 0; r < t.n_rC; r++) {
+    var n = t.rC[r * 2], m = t.rC[r * 2 + 1], y = t.rY[r];
+    for (j = 0; j < m; j += 3) {
+      var a = (rv + t.rI[ri + j]) * 2, b = (rv + t.rI[ri + j + 1]) * 2, c = (rv + t.rI[ri + j + 2]) * 2;
+      var ax = t.rX[a] * Q + 127.5, az = t.rX[a + 1] * Q + 127.5, bx = t.rX[b] * Q + 127.5, bz = t.rX[b + 1] * Q + 127.5, cx = t.rX[c] * Q + 127.5, cz = t.rX[c + 1] * Q + 127.5;
+      var z0 = Math.max(0, Math.ceil(Math.min(az, bz, cz))), z1 = Math.min(255, Math.floor(Math.max(az, bz, cz)));
+      for (z = z0; z <= z1; z++) {
+        var lo = 1e9, hi = -1e9;
+        var e = function (px, pz, qx, qz) { if ((pz <= z && qz >= z) || (qz <= z && pz >= z)) { if (Math.abs(qz - pz) < 1e-6) { lo = Math.min(lo, px, qx); hi = Math.max(hi, px, qx); } else { var k = px + (qx - px) * (z - pz) / (qz - pz); lo = Math.min(lo, k); hi = Math.max(hi, k); } } };
+        e(ax, az, bx, bz); e(bx, bz, cx, cz); e(cx, cz, ax, az);
+        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) if (H[z * 256 + x] < y) H[z * 256 + x] = y;
+      }
+    }
+    rv += n; ri += m;
+  }
+  var F = new Uint16Array(65536); for (j = 0; j < 65536; j++) if (H[j]) F[j] = half(H[j] * Q);
+  return { h: H, f: F };
+}
+
+// ------------------------------------------------------------------ props, sorted by kind: {kind: Float32Array of x y z yaw v1 v2}
+function props(t, ox, oz) {
+  var out = {}, i = 0, n = t.n_pK;
+  while (i < n) {
+    var k = t.pK[i], e = i; while (e < n && t.pK[e] === k) e++;
+    var A = new Float32Array((e - i) * 6);
+    for (var j = i, o = 0; j < e; j++, o += 6) { A[o] = ox + t.pX[j * 3] * Q; A[o + 1] = t.pX[j * 3 + 1] / 32; A[o + 2] = oz + t.pX[j * 3 + 2] * Q; A[o + 3] = t.pA[j * 3] / 40.7; A[o + 4] = t.pA[j * 3 + 1]; A[o + 5] = t.pA[j * 3 + 2]; }
+    out[k] = A; i = e;
+  }
+  return out;
+}
+
+self.onmessage = function (ev) {
+  var m = ev.data;
+  fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + m.url); return gunzip(r); }).then(function (buf) {
+    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W = walls(t, m), R = roofs(t), G = ground(t), M = marks(t), H = heights(t), P = props(t, ox, oz);
+    var bld = new Uint8Array(t.bI), msg = { id: m.id, walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
+    var tr = [W, R.v, R.i.buffer, G.v, G.i.buffer, M.v, M.i.buffer, H.h.buffer, H.f.buffer, bld.buffer, t.bC.buffer, t.bH.buffer]; for (var k in P) tr.push(P[k].buffer);
+    self.postMessage(msg, tr);
+  }).catch(function (e) { self.postMessage({ id: m.id, error: String(e && e.message || e) }); });
+};
