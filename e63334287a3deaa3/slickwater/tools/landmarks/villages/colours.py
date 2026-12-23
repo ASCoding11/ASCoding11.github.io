@@ -14,5 +14,5 @@ for l in open(sys.argv[1]):
     k = min(mine, key=lambda p: abs(p[0] - float(m[2])) + abs(p[1] - float(m[3])))
     if abs(k[0] - float(m[2])) + abs(k[1] - float(m[3])) < .3 and not (m[4] != 'white' and mine[k] in ('red', 'deep', 'orange', 'brown')): new[k] = m[4]
 q = {'%g,%g' % k: v for k, v in sorted(new.items()) if k in mine}
-open(OUT, 'w').write("/* Made by tools/landmarks/villages/colours.py from aerial photos (USDA, public domain). Don't edit. */\n(function () {\n  'use strict';\n  var V = RP.Villages, C = " + json.dumps(q, separators=(',', ':')) + ";\n  [V.ROWS, V.BLOCKS, V.MOREBLOCKS, V.BLOFTS, V.PLAINLOFTS].forEach(function (Q, i) { (Q || []).forEach(function (G) { G.forEach(function (r) { var c = C[r[1] + ',' + r[2]]; if (c) r[5] = c === 'white' && i > 2 ? 'marble' : c; }); }); });\n})();\n")
+open(OUT, 'w').write("/* Made by tools/landmarks/villages/colours.py from aerial photos (USDA, public domain). Don't edit. */\n(function () {\n  'use strict';\n  var V = RP.Villages, C = " + json.dumps(q, separators=(',', ':')) + ";\n  [V.ROWS, V.BLOCKS, V.MOREBLOCKS, V.BLOFTS, V.PLAINLOFTS].forEach(function (Q, i) { (Q || []).forEach(function (G) { G.forEach(function (r) { var c = C[r[1] + ',' + r[2]]; if (c) r[5] = c === 'white' && i > 2 ? 'marble' : c; }); }); });\n  V.split(V.CHLOFTS, 'lofts');\n})();\n")
 print(len(q), collections.Counter(q.values()))
