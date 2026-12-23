@@ -10,7 +10,7 @@
  *   RP.Escape.put({ x, z, yaw, w, Y: [floors from the bottom up], v: 1 })   one that a house of your own draws (landmarks): x, z its middle on
  *                          the wall, yaw the way out of the wall, w its width. It must have the shape of J.escape at the scale w / 3.9: flights that
  *                          all rise toward its right end (+x), a hole above each, the drop ladder at the left, the roof ladder at the right
- * The boxes are marked live: guards don't plan ways or take cover on them.
+ * The boxes are marked live: guards don't plan ways or take cover on them. They do climb after you: E.follow, below.
  */
 (function () {
   'use strict';
@@ -136,6 +136,103 @@
     }
   };
 
+  // ------------------------------------------------------------------ somebody follows you up
+  // A guard who knows where you went climbs after you (ai.js calls follow while g.fol is set): the ladder, the stairs, the roof ladder, then over the roofs in a
+  // straight line, over low walls and small drops. Slower than you everywhere. Two at most on one escape. When you are over two roofs and well ahead, out of sight for eight seconds,
+  // or down again, he turns round and climbs back to the street. The way is a list of places, not solid ground: it holds when the boxes are gone because you are far off.
+  //   g.fol { e, W: the way, i: the place he is at, leg: to | up | roof | back | down, on: off the street }     g.lad: his hands are on rungs (E.pose)
+  var TR = E.trail = { e: null, roofs: 0, id: null }, nextUp = 0, CLIMB = 1.15, STAIRS = 1.9, ROOF = 3.7, _q = new T.Vector3();
+  function trail(p, dt) {   // which way did you go up, and how many houses are you from it
+    TR.v = M.damp(TR.v || 0, Math.min(8, Math.hypot(p.pos.x - (TR.x || p.pos.x), p.pos.z - (TR.z || p.pos.z)) / dt), 6, dt); TR.x = p.pos.x; TR.z = p.pos.z;
+    var e = p.lad ? p.lad.e : p.esc; if (e) { TR.e = e; TR.roofs = 0; TR.id = null; return; }
+    if (!TR.e || p.state !== 'move') return; if (p.vehicle || p.pos.y < TR.e.Y[0] - 0.8) { TR.e = null; return; }
+    var b = RP.City.building && RP.City.building(p.pos.x, p.pos.z), id = b ? b.k + '_' + b.b : null; if (id && TR.id && id !== TR.id) TR.roofs++; if (id) TR.id = id;
+    TR.far = Math.max(TR.roofs, Math.floor(Math.hypot(p.pos.x - TR.e.x, p.pos.z - TR.e.z) / 22));
+  }
+  function way(e) {
+    var s = e.s, n = e.Y.length, R = [], D0 = e.down, U = e.up, i; function add(u, o, y, k, L) { var v = at(e, u, o, y); R.push({ x: v.x, y: y, z: v.z, k: k, L: L }); }
+    add(D0.u, D0.o + REACH, ground(e, D0), 'walk'); add(D0.u, D0.o + REACH, highest(e, D0), 'lad', D0); add(D0.u, 0.5 * s, e.Y[0], 'over');
+    for (i = 0; i < n - 1; i++) { var a = e.Y[i], b = e.Y[i + 1]; add(-1.72 * s, 0.84 * s, a, 'walk'); add(-1.72 * s, 0.34 * s, a, 'walk'); add(-1.5 * s, 0.34 * s, a, 'walk'); add(1.4 * s, 0.34 * s, b, 'walk'); add(1.72 * s, 0.34 * s, b, 'walk'); add(1.72 * s, 0.84 * s, b, 'walk'); }
+    add(U.u, out(e, U, U.y0), U.y0, 'walk'); add(U.u, out(e, U, highest(e, U)), highest(e, U), 'lad', U); add(U.u, -0.16, e.edge, 'over'); add(U.u, -0.95, e.roof, 'over'); return R;
+  }
+  function fits(g) { return g.alive && !g.ko && !g.down && !g.out && !g.fol && !g.mate && !g.asleep && !g.passive && !g.ty.stay && !g.ty.walk && !g.def.melee && !(g.blindT > 0) && g.hp > g.maxHp * 0.35 && (g.state === 'combat' || g.state === 'search') && !(g.noUp > RP.G.time); }
+  function send(p) {
+    var e = TR.e, now = RP.G.time, G = RP.G.guards, i, g, n = 0, best = null, bd = 26; if (!e || !p.alive || TR.far > 0 && !p.esc && !p.lad || p.pos.y < e.Y[0] - 0.3) return;
+    for (i = 0; i < G.length; i++) if (G[i].alive && G[i].fol && G[i].fol.e === e) n++; if (n > 1) return;
+    for (i = 0; i < G.length; i++) { g = G[i]; if (!fits(g) || Math.abs(g.pos.y - ground(e, e.down)) > 1.2) continue; var d = Math.hypot(g.pos.x - e.x, g.pos.z - e.z); if (d < bd) { bd = d; best = g; } }
+    if (!best) return; nextUp = now + 5; best.fol = { e: e, W: way(e), i: 0, leg: 'to', t: 0, u: 0, seen: now, stuck: 0, halt: 0, st: 0 }; RP.AI.drop(best); best.flank = false; best.path = null; best.stuckT = 0; RP.AI.say(best, 'up', true);
+  }
+  // his gun in his hand again, and off the way: he was hit, or he is back in the street
+  E.let = function (g) { var f = g.fol; if (!f) return; if (f.bare && g.model && g.alive) g.actor.hold(g.model); if (f.on) g.wasUp = f.e; g.fol = g.lad = null; g.bare = false; g.path = null; g.goal = null; g.stuckT = 0; };
+  function bare(g, on) { var f = g.fol; if (!!f.bare === on) return; f.bare = g.bare = on; if (g.model) g.actor.hold(on ? null : g.model); if (on) g.token = false; }
+  function done(g) { var w = g.fol.W[0]; g.pos.set(w.x, W.ground(w.x, w.z, w.y + 0.4, 0).y, w.z); g.fol.on = false; E.let(g); g.wasUp = null; g.noUp = RP.G.time + 12; g.state = 'search'; g.searchPt = null; g.lookedAt = false; g.looks = g.searchAll = 0; g.speed = 0; }
+  function tread(g, dt, every) { var f = g.fol; if ((f.st -= dt) <= 0) { f.st = every; RP.Audio.step(f.leg === 'roof' || f.leg === 'back' ? 'stone' : 'metal', g.pos, 0.7); } }
+  // one step along the way, dir 1 up, -1 down: true at its end
+  function along(g, dir, dt) {
+    var f = g.fol, R = f.W, j = f.i + dir; if (j < 0 || j >= R.length) return true; var a = R[f.i], b = R[j], s = dir > 0 ? b : a, len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z), slow = g.limpT > 0 ? 0.6 : 1, u, v;
+    if (s.k === 'lad') {
+      bare(g, true); f.u += dt * (dir > 0 ? CLIMB : CLIMB * 1.4) * slow / len; u = Math.min(1, f.u); var y = M.lerp(a.y, b.y, u); at(f.e, s.L.u, out(f.e, s.L, y), y, g.pos); var lo_ = dir > 0 ? a : b, near = M.clamp((y - lo_.y) / 0.5, 0, 1); g.pos.x = M.lerp(lo_.x, g.pos.x, near); g.pos.z = M.lerp(lo_.z, g.pos.z, near); g.lad = g.lad || { e: f.e, L: s.L, w: 0 }; g.lad.w = Math.min(1, g.lad.w + dt * 4); g.speed = 0; g.yaw = M.approachAngle(g.yaw, Math.atan2(-f.e.N.x, -f.e.N.z), 9, dt); tread(g, dt, 0.32);
+    } else if (s.k === 'over') {   // over the rail or the edge of the roof: up first, then across
+      if (f.u === 0) { g.lad = null; bare(g, true); if (dir > 0 && b.y > a.y + 0.3) g.actor.move(b.y - a.y > 1.4 ? 'climb' : 'mantle', { speed: b.y - a.y > 1.4 ? 1 : 0.65 }); }
+      f.u += dt / 0.95; u = Math.min(1, f.u); v = dir > 0 ? u : 1 - u; var lo = dir > 0 ? a : b, hi = dir > 0 ? b : a, rise = hi.y >= lo.y; var ky = rise ? M.smooth(M.clamp((v - 0.05) / 0.75, 0, 1)) : M.smooth(M.clamp((v - 0.4) / 0.6, 0, 1)), kh = rise ? M.smooth(M.clamp((v - 0.5) / 0.45, 0, 1)) : M.smooth(M.clamp(v / 0.6, 0, 1));
+      g.pos.set(M.lerp(lo.x, hi.x, kh), M.lerp(lo.y, hi.y, ky), M.lerp(lo.z, hi.z, kh)); g.speed = 0;
+    } else {
+      g.lad = null; bare(g, false); v = STAIRS * slow * (dir < 0 ? 1.1 : 1); f.u += len > 0.01 ? dt * v / len : 1; u = Math.min(1, f.u); g.pos.set(M.lerp(a.x, b.x, u), M.lerp(a.y, b.y, u), M.lerp(a.z, b.z, u)); g.speed = M.approach(g.speed, v, 6, dt);
+      var h = Math.hypot(b.x - a.x, b.z - a.z); if (h > 0.05) { g.moveYaw = Math.atan2(b.x - a.x, b.z - a.z); g.yaw = M.approachAngle(g.yaw, g.moveYaw, 9, dt); } tread(g, dt, 0.42);
+    }
+    if (f.u >= 1) { f.u = 0; f.i = j; } return false;
+  }
+  // over the roofs in a straight line. False: no way on here
+  function roofTo(g, x, z, speed, dt) {
+    var f = g.fol, dx = x - g.pos.x, dz = z - g.pos.z, d = Math.hypot(dx, dz) || 1, y = g.pos.y, h = f.hop; dx /= d; dz /= d;
+    if (h) { h.t += dt / h.dur; var k = Math.min(1, h.t); g.pos.x = M.lerp(h.a.x, h.b.x, M.smooth(M.clamp((k - 0.15) / 0.75, 0, 1))); g.pos.z = M.lerp(h.a.z, h.b.z, M.smooth(M.clamp((k - 0.15) / 0.75, 0, 1))); g.pos.y = k < 0.5 ? M.lerp(h.a.y, h.top, M.smooth(k * 2)) : M.lerp(h.top, h.b.y, M.smooth(k * 2 - 1)); g.speed = 0; if (k >= 1) { f.hop = null; RP.Audio.step('stone', g.pos, 1.2); } return true; }
+    if (f.turnT > 0) { f.turnT -= dt; var c = Math.cos(f.turn), s = Math.sin(f.turn), t = dx * c - dz * s; dz = dx * s + dz * c; dx = t; }   // (round something)
+    var ax = g.pos.x + dx * 0.6, az = g.pos.z + dz * 0.6, hy = W.ground(ax, az, y + 2.25, 0).y, q, ly, ok = false;
+    if (hy > y + 0.42 || hy < y - 0.5) {
+      for (q = 0.9; q < 2.2 && !ok; q += 0.45) { var lx = g.pos.x + dx * q, lz = g.pos.z + dz * q; ly = W.ground(lx, lz, Math.max(hy, y) + 0.05, 0).y; ok = ly > y - 2.8 && !(hy > y + 0.42 && Math.abs(ly - hy) < 0.05 && q < 1.7) && !W.blocked(lx, ly + 0.05, lz, 0.25, 1.6); if (ok) { f.hop = { a: g.pos.clone(), b: new T.Vector3(lx, ly, lz), top: Math.max(hy, y) + 0.05, t: 0, dur: hy > y + 1.3 ? 1.5 : hy > y + 0.42 ? 0.9 : 0.45 + (y - ly) * 0.1 }; g.yaw = Math.atan2(dx, dz); if (hy > y + 1.3) g.actor.move('climb', { speed: 0.95 / 1.5 }); else if (hy > y + 0.42) g.actor.move('mantle', { speed: 0.6 / 0.9 }); else g.actor.move('jump', { w: 0.5 }); } }
+      if (ok) return true;
+    } else { RP.AI.moveBody(g, dx, dz, speed, dt, true); tread(g, dt, 0.34); if (!(g.stuckT > 0.5)) { f.stuck = Math.max(0, f.stuck - dt); return true; } g.stuckT = 0; }
+    g.speed = M.approach(g.speed, 0, 14, dt); f.stuck += dt * 1.5; if (!(f.turnT > 0)) { f.turn = (f.turn > 0 ? -1 : 1) * (0.7 + Math.random() * 0.7); f.turnT = 0.7; } return false;
+  }
+  // ai.js: his step while g.fol is set
+  E.follow = function (g, p, dt, dP, maxTok, df) {
+    var f = g.fol, e = f.e, A = RP.AI, now = RP.G.time, w, up = TR.e === e && p.alive, last = f.W.length - 1; f.t += dt; g.crouch = 0; g.running = false; g.state = 'combat'; g.actor._up = 'holdRifle'; if (!g.lastSeen) g.lastSeen = p.pos.clone();
+    if (g.sees || up && (p.lad || p.esc) && dP < 25) { g.lastSeen.copy(p.pos); g.lastSeenT = f.seen = now; }   // (iron stairs can be heard)
+    if (f.on && dP > 60 && !A.inView(g.pos)) { done(g); return; }
+    if (f.leg === 'to') {
+      w = f.W[0]; if (!up || f.t > 14) { g.noUp = now + 15; E.let(g); return; } var mv = A.goTo(g, w.x, w.z, dt); if (mv.d > 0.45 && !(mv.d < 1.3 && g.stuckT > 0.5)) { A.moveBody(g, mv.dx, mv.dz, 4.4 * (g.limpT > 0 ? 0.55 : 1), dt, true); g.running = g.speed > 2.6; return; }
+      w.x = g.pos.x; w.y = g.pos.y; w.z = g.pos.z; f.leg = 'up'; f.on = true; f.i = 0; f.u = 0; return;
+    }
+    if (f.leg === 'up') {
+      if (!up && f.u === 0) { f.leg = 'down'; return; }
+      // you are close, and he has a floor under him: he stops to shoot, but not for long
+      if (f.i > 1 && f.W[Math.min(last, f.i + 1)].k === 'walk' && g.sees && dP < 11 && f.halt < 3) { f.halt += dt; g.speed = M.approach(g.speed, 0, 12, dt); A.faceTo(g, p.pos, dt, 9); g.actor._up = 'aimIdle'; A.turn(g, p, true, maxTok, dt, dP, df); return; }
+      f.halt = Math.max(0, f.halt - dt * 0.4); if (along(g, 1, dt)) { f.leg = 'roof'; bare(g, false); f.stuck = 0; } return;
+    }
+    if (f.leg === 'down') { if (along(g, -1, dt)) done(g); return; }
+    bare(g, false);
+    if (f.leg === 'roof') {
+      if (!up || TR.far >= 2 && dP > 18 || now - f.seen > 8 || f.stuck > 4) { f.leg = 'back'; f.stuck = 0; f.hop = f.hop || null; if (up) A.say(g, 'toofar', true); return; }
+      if (p.lad || p.esc) { f.leg = 'back'; f.stuck = 0; return; }   // you went down again: so does he
+      if (f.hop) { roofTo(g, g.lastSeen.x, g.lastSeen.z, ROOF, dt); return; }
+      if (A.strike(g, p, dt)) return; if (dP < 1.6 && g.meleeCd <= 0) { g.meleeCd = 1.6; g.windup = 0.38; g.actor.move('gunWhip', { speed: 0.22 / 0.38 }); g.blow = 16; return; }
+      if (g.mag <= 0 && !(g.reloadT > 0)) { g.reloadT = g.reloadT0 = (g.def.rtype === 'shell' ? 2.6 : g.def.reload) * 1.3; RP.Audio.mech('magOut', g.pos); } if (g.reloadT > 0) { g.reloadT -= dt; g.actor.reloadU = g.reloadT > 0 ? 1 - g.reloadT / g.reloadT0 : -1; if (g.reloadT <= 0) { g.mag = g.def.mag; RP.Audio.mech('magIn', g.pos); } }
+      if (g.sees && dP < (TR.v > 2 ? 7 : 13)) { g.speed = M.approach(g.speed, 0, 12, dt); A.faceTo(g, p.pos, dt, 9); g.actor._up = 'aimIdle'; A.turn(g, p, true, maxTok, dt, dP, df); return; }
+      if (Math.hypot(g.lastSeen.x - g.pos.x, g.lastSeen.z - g.pos.z) < 1.2) { g.speed = M.approach(g.speed, 0, 12, dt); g.yaw += dt * 1.2; return; }
+      roofTo(g, g.lastSeen.x, g.lastSeen.z, ROOF * (g.limpT > 0 ? 0.55 : 1), dt); g.running = g.speed > 2.6; return;
+    }
+    // back the way he came
+    if (g.sees && up && (TR.far < 2 || dP < 12) && !p.lad && !p.esc && dP < 25) { f.leg = 'roof'; f.stuck = 0; return; }
+    w = f.W[last]; if (!f.hop && Math.hypot(w.x - g.pos.x, w.z - g.pos.z) < 0.5 && Math.abs(w.y - g.pos.y) < 0.6) { f.leg = 'down'; f.i = last; f.u = 0; w = f.W[last] = Object.assign({}, w, { x: g.pos.x, y: g.pos.y, z: g.pos.z }); return; }
+    if (f.stuck > 6 && !A.inView(g.pos) && dP > 20) { done(g); return; } roofTo(g, w.x, w.z, 2, dt);
+  };
+  // got up again after a fall that left him up there: down he goes
+  function strand(g) {
+    var e = g.wasUp, f, i, b = -1, bd = 1e9; g.wasUp = null; if (g.pos.y < e.Y[0] - 0.8) return; f = g.fol = { e: e, W: way(e), i: 0, leg: 'back', on: true, t: 0, u: 0, seen: RP.G.time, stuck: 0, halt: 0, st: 0 }; g.path = null;
+    if (g.pos.y > e.edge - 2.5) return; for (i = 2; i < f.W.length - 3; i++) { var q = f.W[i], d = Math.hypot(q.x - g.pos.x, (q.y - g.pos.y) * 2, q.z - g.pos.z); if (d < bd) { bd = d; b = i; } } f.i = b; f.leg = 'down'; f.W[b] = Object.assign({}, f.W[b], { x: g.pos.x, y: g.pos.y, z: g.pos.z });
+  }
+  function followers(p, dt) { trail(p, dt); if (RP.G.time < nextUp) return; nextUp = RP.G.time + 0.7; var G = RP.G.guards; for (var i = 0; i < G.length; i++) if (G[i].wasUp && G[i].alive && !G[i].down && !G[i].ko && !G[i].fol) strand(G[i]); if (TR.e) send(p); }
+
   // ------------------------------------------------------------------ a shop's awning under a fall
   // Called by player.js while falling fast: y0 the height a step ago. The cloth takes the fall and throws you off toward the street
   E.cloth = function (p, y0) {
@@ -158,11 +255,12 @@
     order: 19,
     init: function () { RP.City.on('drop', function () { wait = 0; }); },
     start: use,
-    clear: function () { E.list.slice().forEach(drop); seen = {}; wait = 0; },
+    clear: function () { E.list.slice().forEach(drop); seen = {}; wait = 0; TR.e = null; TR.roofs = TR.far = nextUp = 0; },
     step: function (dt) {
       var p = RP.G.player; if (!p) return; if ((wait -= dt) <= 0) { wait = E.list.length ? 0.8 : 0.5; scan(p.pos.x, p.pos.z); }
       p.esc = p.state === 'move' || p.state === 'air' ? on(p) : null; p.radius = p.esc ? 0.15 : RP.TUNING.radius;   // a fire escape is as narrow as they come
       ready = p.state === 'move' && !p.vehicle ? reach(p) : null;
+      followers(p, dt);
     }
   });
   function use() { RP.Use.add({ id: 'escape', r: 1.6, rank: -1, label: 'Climb', at: function () { if (!ready) return null; var p = RP.G.player; at(ready.L.e, ready.L.u, ready.top && ready.L.roof ? 0 : ready.L.o, p.pos.y, _o); return { x: _o.x, y: p.pos.y, z: _o.z }; }, when: function (p) { return ready && p.state === 'move'; }, fn: function (p) { var r = reach(p); if (r) hold(p, r); } }); }
