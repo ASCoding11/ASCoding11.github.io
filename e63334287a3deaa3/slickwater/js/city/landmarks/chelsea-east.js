@@ -1,5 +1,6 @@
 /* The east side, Gramercy Park to the river (see chelsea.js for the shared pieces, L.D): the big brick estates, the hospital, the power station,
-   the towers on the water. The outlines of STUY are the city's own building footprints: middle x, z, roof height, outline, and what stands on the roof. */
+   the towers on the water. (Made in a loop, so named here for tools/landmarks/known.py: L.add('stuyTown', L.add('kipsBay', L.add('waterside'.)
+   The outlines of STUY are the city's own building footprints: middle x, z, roof height, outline, and what stands on the roof. */
 (function () {
   'use strict';
   var L = RP.Landmarks, S = L.style, PI = Math.PI, D = L.D;
@@ -71,16 +72,20 @@
   // ------------------------------------------------------------------ Stuyvesant Town and Peter Cooper Village (1947): plain brick crosses, no shops, round an oval with a fountain
   S('st', { kind: 1, bay: 3.35, fh: 2.86, w: 1.3, h: 1.45, sill: 0.85, n: 2, dep: 0.16, px: 1, py: 1, tex: 'brickold', wall: '#64503f', mu: '#5d6b62', bl: 0.45, e: 1.1 }); S('stQ', { kind: 0 }, 'st'); S('stB', { kind: 0, tex: 'concrete', wall: '#8b8276' });
   S('fnS', { kind: 0, tex: 'stone', wall: '#a69c8a' }); S('fnW', { kind: 0, tex: 'stucco', wall: '#4c6f78', rough: 0.08, grit: 0.05 });
+  // blocks of flats from their footprints: a stone foot, plain walls, a coping, the lift houses on top; solid in slices as wide as the building is there
+  D.crosses = function (k, list, wall, quiet, foot, fh) {
+    list.forEach(function (b) {
+      var P = b[3], T = b[4], Y = b[2], i, n = Math.round(Y / fh); k.prism(P, 0, 0.7, foot); k.prism(P, 0.7, Y, wall, { fl: n }); k.cap(P, Y, 'gravel'); D.band(k, P, Y + 0.1, foot, 0.14); for (i = 0; i < T.length; i += 6) k.box(T[i], T[i + 1], T[i + 2], T[i + 3], Y, T[i + 5], quiet, { yaw: T[i + 4], top: 'gravel' });
+      var a = 0, best = 0, j, l; for (i = 0; i < P.length; i += 2) { j = (i + 2) % P.length; l = Math.hypot(P[j] - P[i], P[j + 1] - P[i + 1]); if (l > best) { best = l; a = -Math.atan2(P[j + 1] - P[i + 1], P[j] - P[i]); } }
+      // solid: boxes along the longest direction, one for each stretch of the outline as wide as it is there
+      var c = Math.cos(a), s = Math.sin(a), U = [], lo = 1e9, hi = -1e9; for (i = 0; i < P.length; i += 2) { var u = P[i] * c - P[i + 1] * s, v = P[i] * s + P[i + 1] * c; U.push([u, v]); lo = Math.min(lo, u); hi = Math.max(hi, u); } for (var t = lo; t < hi - 0.5; t += 4) { var m = Math.min(t + 2, hi - 0.2), X = [], w = Math.min(4, hi - t); for (i = 0; i < U.length; i++) { var A = U[i], B = U[(i + 1) % U.length]; if ((A[0] > m) !== (B[0] > m)) X.push(A[1] + (B[1] - A[1]) * (m - A[0]) / (B[0] - A[0])); } X.sort(function (p, r) { return p - r; }); for (i = 0; i + 1 < X.length; i += 2) { var cu = t + w / 2, cv = (X[i] + X[i + 1]) / 2; k.solid(cu * c + cv * s, -cu * s + cv * c, w / 2, (X[i + 1] - X[i]) / 2, 0, Y, a); } }
+    });
+  };
   Object.keys(STUY).forEach(function (q) {
     var list = STUY[q], g = q.split('_'), home = q === '7_8'; L.add(home ? 'stuyTown' : 'stuyTown' + g[0] + g[1], {
       x: +g[0] * 256 + 128, z: +g[1] * 256 + 128, local: true, near: 170, cut: list.map(function (b) { return [b[0], b[1], 2]; }),
       shell: function (k) {
-        list.forEach(function (b) {
-          var P = b[3], T = b[4], Y = b[2], i, n = Math.round(Y / 2.86); k.prism(P, 0, 0.7, 'stB'); k.prism(P, 0.7, Y, 'st', { fl: n }); k.cap(P, Y, 'gravel'); D.band(k, P, Y + 0.1, 'stB', 0.14); for (i = 0; i < T.length; i += 6) k.box(T[i], T[i + 1], T[i + 2], T[i + 3], Y, T[i + 5], 'stQ', { yaw: T[i + 4], top: 'gravel' });
-          var a = 0, best = 0, j, l; for (i = 0; i < P.length; i += 2) { j = (i + 2) % P.length; l = Math.hypot(P[j] - P[i], P[j + 1] - P[i + 1]); if (l > best) { best = l; a = -Math.atan2(P[j + 1] - P[i + 1], P[j] - P[i]); } }
-          // solid: boxes along the longest direction, one for each stretch of the outline as wide as it is there
-          var c = Math.cos(a), s = Math.sin(a), U = [], lo = 1e9, hi = -1e9; for (i = 0; i < P.length; i += 2) { var u = P[i] * c - P[i + 1] * s, v = P[i] * s + P[i + 1] * c; U.push([u, v]); lo = Math.min(lo, u); hi = Math.max(hi, u); } for (var t = lo; t < hi - 0.5; t += 4) { var m = Math.min(t + 2, hi - 0.2), X = [], w = Math.min(4, hi - t); for (i = 0; i < U.length; i++) { var A = U[i], B = U[(i + 1) % U.length]; if ((A[0] > m) !== (B[0] > m)) X.push(A[1] + (B[1] - A[1]) * (m - A[0]) / (B[0] - A[0])); } X.sort(function (p, r) { return p - r; }); for (i = 0; i + 1 < X.length; i += 2) { var cu = t + w / 2, cv = (X[i] + X[i + 1]) / 2; k.solid(cu * c + cv * s, -cu * s + cv * c, w / 2, (X[i + 1] - X[i]) / 2, 0, Y, a); } }
-        });
+        D.crosses(k, list, 'st', 'stQ', 'stB', 2.86);
         if (home) { var ov = function (rx, rz) { var o = [], i; for (i = 0; i < 28; i++) o.push(1979.2 + Math.cos(i * PI / 14) * rx, 2194.6 + Math.sin(i * PI / 14) * rz); return o; }; k.prism(ov(13, 7.3), 0, 0.62, 'fnS', { top: 'fnS' }); k.cap(ov(12.1, 6.5), 0.64, 'fnW'); k.solid(1979.2, 2194.6, 9.4, 6.4, 0, 0.6); }
       },
       detail: home ? function (k) { var i, a; k.lathe(1979.2, 2194.6, [[0.5, 0.64], [0.12, 0.75], [0.03, 5]], 6, 'white'); for (i = 0; i < 16; i++) { a = i * PI / 8; var X = Math.cos(a) * 1.5, Z = Math.sin(a), p = [], t; for (t = 0; t <= 6; t++) p.push([1979.2 + X * (0.8 + t * 0.62), 0.66 + 2.7 * (1 - Math.pow(t / 3 - 1, 2)), 2194.6 + Z * (0.8 + t * 0.62)]); k.tube(p, 0.035, 3, 'white'); } } : null

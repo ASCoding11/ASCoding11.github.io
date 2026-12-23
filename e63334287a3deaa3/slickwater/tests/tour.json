@@ -78,6 +78,13 @@
 { "area": "chelsea", "name": "Bellevue, First Avenue", "at": [1650, 1.7, 1480, 45, 18] },
 { "area": "chelsea", "name": "The copper towers", "at": [1640, 1.7, 800, 50, 40] },
 { "area": "chelsea", "name": "Waterside from the river", "at": [2130, 12, 1470, 270, 14] },
+{ "area": "chelsea", "name": "Chelsea Piers, the river road", "at": [-1035, 1.7, 2060, 260, 8] },
+{ "area": "chelsea", "name": "Chelsea Piers, the corner at 23rd Street", "at": [-1150, 1.7, 1805, 195, 14] },
+{ "area": "chelsea", "name": "The golf nets on Pier 59", "at": [-1140, 30, 2260, 300, 4] },
+{ "area": "chelsea", "name": "Pier 57", "at": [-915, 1.7, 2385, 285, 8] },
+{ "area": "chelsea", "name": "Penn South", "at": [-275, 1.7, 1620, 270, 14] },
+{ "area": "chelsea", "name": "Holy Apostles, Ninth Avenue", "at": [-566, 1.7, 1410, 45, 20] },
+{ "area": "chelsea", "name": "The vertical campus, Lexington Avenue", "at": [1040, 1.7, 1672, 55, 20] },
 {
 "area": "midtown west",
 "name": "The Garden and Penn Station",
