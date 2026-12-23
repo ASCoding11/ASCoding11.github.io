@@ -429,7 +429,13 @@
     // street floor: a row of glass doors under the marquee, posters in frames to each side
     k.wall(mid - lob / 2, F, a, F, 0, g, tr, { plain: true }); k.wall(b, F, mid + lob / 2, F, 0, g, tr, { plain: true }); doors(k, mid - lob / 2, mid + lob / 2, -0.44, 3.1); sg([mid - lob / 2, -0.5, mid + lob / 2, -0.5], 0.12, 3.97, { kind: 'shops', ads: ['lobby'], b: 7, off: 0, rim: 0 }); k.wall(mid + lob / 2, F, mid - lob / 2, F, 3.1, g, tr, { plain: true }); k.quad([mid - lob / 2, 3.1, -0.5], [mid + lob / 2, 3.1, -0.5], [mid + lob / 2, 3.1, F], [mid - lob / 2, 3.1, F], 'tsWarm', { plain: true, n: [0, -1, 0] });
     k.quad([mid - lob / 2, 0, F], [mid - lob / 2, 0, -0.5], [mid - lob / 2, 3.1, -0.5], [mid - lob / 2, 3.1, F], tr, { plain: true }); k.quad([mid + lob / 2, 0, -0.5], [mid + lob / 2, 0, F], [mid + lob / 2, 3.1, F], [mid + lob / 2, 3.1, -0.5], tr, { plain: true });
-    [[a + 0.6, mid - lob / 2 - 0.4], [mid + lob / 2 + 0.4, b - 0.6]].forEach(function (r) { var c = Math.min(4, Math.floor((r[1] - r[0]) / 1.9)); for (var j = 0; j < c; j++) { var q = r[0] + (r[1] - r[0]) * (j + 0.5) / c; sg([q - 0.72, F, q + 0.72, F], 0.85, 3.0, { kind: 'poster', ads: [j % 3 === 1 ? SHOWS[(t.i + j) % SHOWS.length] : t.ad], off: 0.1, rim: 0.1, k: 0.8 }); } });
+    var side = [[a + 0.6, mid - lob / 2 - 0.4], [mid + lob / 2 + 0.4, b - 0.6]], sd = t.sd == null ? (side[0][1] - side[0][0] > side[1][1] - side[1][0] ? 0 : 1) : t.sd;
+    // at the far end of the front the stage door, where the crowd waits after the show: grey steel, a lamp in a cage, the words over it, a barrier to lean on
+    if (side[sd] && side[sd][1] - side[sd][0] > 4) { var se = sd ? side[1][1] : side[0][0], sv = sd ? -1 : 1, sx = se + sv * 0.8; side[sd][sd ? 1 : 0] += sv * 2.1;
+      k.box(sx, F + 0.05, 1.5, 0.14, 0, 2.5, 'tsSteel', { plain: true }); k.box(sx, F + 0.1, 1.16, 0.14, 0.06, 2.3, 'sdDoor', { plain: true }); k.box(sx + sv * 0.36, F + 0.2, 0.05, 0.1, 1, 1.3, 'gold40', { plain: true }); k.box(sx, F + 0.12, 0.34, 0.12, 1.45, 1.85, 'tsWarm', { plain: true });
+      k.box(sx + sv * 0.15, F + 0.12, 2.1, 0.2, 2.72, 3.16, 'tsDark', { plain: true, under: true }); k.letters('STAGE DOOR', sx + sv * 0.15, 2.84, F + 0.23, 0.19, 'tsWarm', { r: 0.4 }); k.lathe(sx, F + 0.42, [[0.02, 3.62], [0.2, 3.5], [0.15, 3.32], [0.05, 3.24], [0, 3.23]], 7, 'tsWarm'); k.box(sx, F + 0.24, 0.05, 0.4, 3.6, 3.65, 'tsSteel', { plain: true });
+      for (i = 0; i < 2; i++) { var bx = sx + sv * (1.4 + i * 2.2); if (Math.abs(bx + sv - mid) < lob / 2) break; [0.25, 1.05].forEach(function (y) { k.box(bx, F + 1.55, 2, 0.04, y, y + 0.04, 'tsSteel', { plain: true, under: true }); }); for (u = -1; u < 1.01; u += 0.25) k.box(bx + u, F + 1.55, 0.03, 0.03, u * u > 0.9 ? 0 : 0.25, 1.05, 'tsSteel', { plain: true }); } }
+    side.forEach(function (r) { var c = Math.min(4, Math.floor((r[1] - r[0]) / 1.9)); for (var j = 0; j < c; j++) { var q = r[0] + (r[1] - r[0]) * (j + 0.5) / c; sg([q - 0.72, F, q + 0.72, F], 0.85, 3.0, { kind: 'poster', ads: [j % 3 === 1 ? SHOWS[(t.i + j) % SHOWS.length] : t.ad], off: 0.1, rim: 0.1, k: 0.8 }); } });
     k.box(0, F / 2, W, F + 0.36, g, g + 0.4, tr, { plain: true, under: true });
     // the front over it
     var ws = W / n, ord = t.o || 'flat', y0 = g + 0.4;
@@ -563,6 +569,7 @@
     c = (w - 2) / n; for (i = 0; i < n; i++) sg(1 - a + c * i + 0.12, 1 - a + c * (i + 1) - 0.12, 0.5, 3.35, 5.6, { kind: 'poster', ads: [ads[i]], off: 0.1, rim: 0.06, k: 0.95 });
     (glow || []).forEach(function (g, j) { var u = a - 0.12 - j * 0.24; sg(-u - 0.06, -u + 0.06, 1.05, 0.2, 5.95 - j * 0.24, { kind: 'glow', c: g, off: 0.03, rim: 0 }); sg(u - 0.06, u + 0.06, 1.05, 0.2, 5.95 - j * 0.24, { kind: 'glow', c: g, off: 0.03, rim: 0 }); });
   }
+  S('sdDoor', { kind: 0, tex: 'stucco', wall: '#59636a', metal: 0.3, rough: 0.6 });
   S('flame', { kind: 0, tex: 'stucco', wall: '#ffa02c', glow: 1.6, grit: 0 });
   // a candle as tall as a door, wax running down it: what else would stand before a wax museum
   function candle(k, x, z, h) {
@@ -1113,6 +1120,25 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
   });
   S('red40', { kind: 0, tex: 'stucco', wall: '#8e2b2a', rough: 0.8 }); S('gold40', { kind: 0, tex: 'stucco', wall: '#b98f3e', metal: 0.8, rough: 0.3 });
   S('subBr', { kind: 0, tex: 'brickbuff', wall: '#8c7f72', grit: 0.6 });
+  // hotels in the side streets: a canopy to the curb with the name on it, doors of brass, bay trees, a rope, flags; or only the tall sign, where a scaffold stands
+  // [x of the door, front z, f: 1 looks downtown, name, canopy's width, colour, blade: its x, foot, height, how far the canopy reaches]
+  S('cnBlue', { kind: 0, tex: 'stucco', wall: '#20304f', rough: 0.9 }); S('cnOrange', { kind: 0, tex: 'stucco', wall: '#c4602a', rough: 0.9 });
+  var HOTELS = {
+    hotels44: [385, 66, [[378, 63.9, 1, null, 0, null, 368.2, 11, 11]]],
+    hotels46: [-180, -170, [[-150, -156.8, -1, null, 0, null, -150, 14, 17], [-172, -96.1, 1, null, 0, null, -173.5, 13, 15], [-204.6, -237, -1, 'THE VICE PRESIDENT', 3.6, 'cnBlue', -196.5, 13, 13, 2.9]]],
+    hotels56: [190, -890, [[182.5, -895.6, 1, 'LE MERINGUE', 4.6, 'cnOrange']]],
+    hotels55: [475, -812, [[476.4, -811.9, 1, 'THE SHOREBIRD', 3, 'cnBlue']]]
+  };
+  Object.keys(HOTELS).forEach(function (id) { var D = HOTELS[id]; L.add(id, { x: D[0], z: D[1], near: 230, high: 30, cut: [], shell: function (k) { D[2].forEach(function (h) {
+    if (h[6] != null) bladeZ(k, h[6], h[1], h[2], h[7], h[8], 'HOTEL'); var w = h[4], c = h[5], d = h[9] || 3.7, e, i; if (!w) return; k.at(h[0], h[1], h[2] > 0 ? 0 : Math.PI);
+    // the cloth: two slopes and a scalloped edge, on brass posts at the curb
+    k.quad([-w / 2, 2.75, d], [-w / 2, 2.75, 0], [0, 3.6, 0], [0, 3.6, d], c, { plain: true }); k.quad([0, 3.6, d], [0, 3.6, 0], [w / 2, 2.75, 0], [w / 2, 2.75, d], c, { plain: true }); k.quad([w / 2, 2.74, d], [w / 2, 2.74, 0], [0, 3.58, 0], [0, 3.58, d], c, { plain: true, n: [0, -1, 0] }); k.quad([0, 3.58, d], [0, 3.58, 0], [-w / 2, 2.74, 0], [-w / 2, 2.74, d], c, { plain: true, n: [0, -1, 0] });
+    k.box(0, d - 0.02, w, 0.05, 2.35, 2.78, c, { plain: true, under: true }); k.poly([[-w / 2, 2.75, d + 0.01], [w / 2, 2.75, d + 0.01], [0, 3.6, d + 0.01]], c, { plain: true }); [-1, 1].forEach(function (e) { k.box(e * w / 2, d / 2, 0.05, d, 2.35, 2.78, c, { plain: true, under: true }); k.box(e * (w / 2 - 0.06), d - 0.1, 0.07, 0.07, 0.1, 2.7, 'gold40', { plain: true });
+      k.box(e * (w / 2 + 0.55), 0.5, 0.6, 0.6, 0.1, 0.6, 'tsStoneP', { plain: true }); k.box(e * (w / 2 + 0.55), 0.5, 0.06, 0.06, 0.6, 1.2, 'nyWd', { plain: true }); k.lathe(e * (w / 2 + 0.55), 0.5, [[0, 1.1], [0.32, 1.3], [0.4, 1.6], [0.3, 1.95], [0, 2.1]], 8, 'nyGr');
+      for (i = 0; i < 3; i++) k.box(e * (w / 2 - 0.35), 0.9 + i, 0.05, 0.05, 0.1, 1.05, 'gold40', { plain: true }); for (i = 0; i < 2; i++) k.tube([[e * (w / 2 - 0.35), 1, 0.9 + i], [e * (w / 2 - 0.35), 0.8, 1.4 + i], [e * (w / 2 - 0.35), 1, 1.9 + i]], 0.025, 4, 'red40');
+      strut(k, [e * w * 0.75, 5.6, 0], [e * w * 0.75, 7.6, 1.9], 0.045, 'tsSteel'); k.box(e * w * 0.75, 1.35, 0.04, 1, 5.9, 6.9, e > 0 ? 'red40' : 'tsBlue', { plain: true }); });
+    k.box(0, d / 2, w - 1.1, d - 0.1, 0.1, 0.13, 'red40', { plain: true }); k.letters(h[3], 0, 2.44, d + 0.02, Math.min(0.26, w * 0.9 / h[3].length / 0.8), 'gold40', { r: 0.5 }); k.box(0, d / 2, 0.4, d - 0.8, 3.1, 3.14, 'tsWarm', { plain: true, under: true }); k.at();
+  }); } }); });
   L.add('substation42', { x: -968, z: 292, near: 220, high: 17, cut: [[-1031.2, 298.8, 3], [-984, 306.1, 3], [-954.2, 300.6, 3], [-911.4, 282.3, 3]],
     shell: function (k) {
       var x0 = -1052, x1 = -900.5, n = 11, b = (x1 - x0) / n, i, j; k.box((x0 + x1) / 2, 313, x1 - x0, 0.7, 0, 5.2, 'elCon', { plain: true }); k.solid((x0 + x1) / 2, 301, (x1 - x0) / 2, 12.6, 0, 9);
