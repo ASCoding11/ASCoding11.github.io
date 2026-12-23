@@ -39,10 +39,10 @@
       heat: 0.45, miss: 0.3, from: 0.5,   // how fast their aim settles on you once they fire (a second), below which every round goes past, and what part of his best a man starts from
       still: 1.3, walk: 0.9, jog: 0.62, sprint: 0.4, roll: 0.25, cover: 0.45, near: 4, pace: { easy: 1.25, normal: 1, hard: 0.85 }
     },
-    // what each gun is good for: the distance he wants (from, best, to), rounds in a burst, the pause after one
+    // what each gun is good for: the distance he wants (from, best, to), rounds in a burst, the pause after one (dmg: its own share of the gun's damage, in place of fire.dmg)
     guns: {
-      vespa: { d: [7, 13, 20], burst: [4, 6], pause: [0.7, 1.3] }, tern: { d: [9, 17, 28], burst: [3, 5], pause: [0.7, 1.3] }, gale: { d: [11, 20, 34], burst: [3, 4], pause: [0.7, 1.2] },
-      breaker: { d: [4, 7, 12], burst: [1, 1], pause: [0.95, 1.4], spread: 4.6 }, twinbore: { d: [4, 7, 11], burst: [1, 2], pause: [1.1, 1.6], spread: 5.5 }, mauler: { d: [13, 20, 32], burst: [8, 14], pause: [1, 1.7] },
+      vespa: { d: [7, 13, 20], burst: [4, 6], pause: [0.7, 1.3] }, tern: { d: [9, 17, 28], burst: [3, 5], pause: [0.7, 1.3] }, gale: { d: [11, 20, 34], burst: [3, 4], pause: [0.7, 1.2], dmg: 0.5 },
+      breaker: { d: [4, 7, 12], burst: [1, 1], pause: [0.95, 1.4], spread: 4.6 }, twinbore: { d: [4, 7, 11], burst: [1, 2], pause: [1.1, 1.6], spread: 5.5 }, mauler: { d: [13, 20, 32], burst: [8, 14], pause: [1, 1.7], dmg: 0.42 },
       corsa: { d: [6, 12, 20], burst: [2, 3], pause: [0.6, 1.1], gap: 0.24 }, bastion: { d: [6, 13, 24], burst: [1, 2], pause: [0.8, 1.3], gap: 0.6 }, longreach: { d: [15, 45, 90], burst: [1, 1], pause: [2.6, 3.6] }
     },
     // bold: nobody has shot at them for a while: hidden this much of the time, out this much longer, and a burst more
@@ -448,7 +448,7 @@
       }
     }
     var dir = _to.clone().sub(mz).normalize();
-    RP.Combat.fire(g, mz, dir, d, { spread: gun.spread || 0.3, dmgMul: F.dmg });
+    RP.Combat.fire(g, mz, dir, d, { spread: gun.spread || 0.3, dmgMul: gun.dmg || F.dmg });
     RP.FX.muzzle(mz, dir, d.dmg > 50 || !!d.pellets); RP.Audio.shot(d.snd, mz.clone(), { gain: 0.9 });
     g.actor.playUpper(d.oneHand ? 'firePistol' : 'fire', { fade: 0.03, speed: 1.3 });
     if (d.pump) RP.after(0.35, function () { if (g.alive) RP.Audio.mech('pump', g.pos); });

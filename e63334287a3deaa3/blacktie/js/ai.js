@@ -15,12 +15,12 @@
   var T = THREE, M = RP.M, W = RP.W, TU = RP.TUNING, WP = RP.Weapons;
   var AI = RP.AI = { _uid: 0 };
   var TYPES = {
-    sentry:   { kind: 'sentry', hp: 100, armour: 0, acc: 0.42, react: 0.9, aggr: 0.35, coord: 0.2, weapon: 'vespa', sight: 34, fov: 110, name: 'Sentry' },
-    enforcer: { kind: 'enforcer', hp: 120, armour: 40, acc: 0.55, react: 0.65, aggr: 0.7, coord: 0.6, weapon: 'tern', sight: 40, fov: 120, name: 'Enforcer', grenades: 1 },
-    shotgunner: { kind: 'enforcer', hp: 130, armour: 40, acc: 0.6, react: 0.6, aggr: 0.9, coord: 0.5, weapon: 'breaker', sight: 30, fov: 120, name: 'Enforcer', grenades: 1 },
-    elite:    { kind: 'elite', hp: 150, armour: 70, acc: 0.68, react: 0.45, aggr: 0.8, coord: 0.9, weapon: 'gale', sight: 46, fov: 130, name: 'Elite', grenades: 2 },
-    gunner:   { kind: 'elite', hp: 170, armour: 80, acc: 0.5, react: 0.55, aggr: 0.6, coord: 0.7, weapon: 'mauler', sight: 46, fov: 120, name: 'Elite', grenades: 1 },
-    marksman: { kind: 'marksman', hp: 90, armour: 0, acc: 0.8, react: 0.8, aggr: 0.2, coord: 0.4, weapon: 'longreach', sight: 90, fov: 80, name: 'Marksman', stay: true }
+    sentry:   { kind: 'sentry', hp: 80, armour: 0, acc: 0.42, react: 0.9, aggr: 0.35, coord: 0.2, weapon: 'vespa', sight: 34, fov: 110, name: 'Sentry' },
+    enforcer: { kind: 'enforcer', hp: 100, armour: 30, acc: 0.55, react: 0.65, aggr: 0.7, coord: 0.6, weapon: 'tern', sight: 40, fov: 120, name: 'Enforcer', grenades: 1 },
+    shotgunner: { kind: 'enforcer', hp: 110, armour: 30, acc: 0.6, react: 0.6, aggr: 0.9, coord: 0.5, weapon: 'breaker', sight: 30, fov: 120, name: 'Enforcer', grenades: 1 },
+    elite:    { kind: 'elite', hp: 120, armour: 50, acc: 0.68, react: 0.45, aggr: 0.8, coord: 0.9, weapon: 'gale', sight: 46, fov: 130, name: 'Elite', grenades: 2 },
+    gunner:   { kind: 'elite', hp: 140, armour: 60, acc: 0.5, react: 0.55, aggr: 0.6, coord: 0.7, weapon: 'mauler', sight: 46, fov: 120, name: 'Elite', grenades: 1 },
+    marksman: { kind: 'marksman', hp: 80, armour: 0, acc: 0.8, react: 0.8, aggr: 0.2, coord: 0.4, weapon: 'longreach', sight: 90, fov: 80, name: 'Marksman', stay: true }
   };
   AI.TYPES = TYPES;
   // what they call out: every decision that matters to you is said aloud. (A new line needs its Spanish in es.js.)
