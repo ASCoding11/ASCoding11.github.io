@@ -346,7 +346,8 @@
         flat(a - tw + 0.012, ty - th - 0.018, a + tw + 0.012, ty + th - 0.008, 0.01, tone(F.screen ? PAL[F.screen.wall] : hex, 0.8)); flat(a - tw, ty - th, a + tw, ty + th, 0.018, [1, 1, 1], tl);
         if (!opt.unlit) {
           var gw = w + fw + 0.55, gt = Y1 + (F.screen ? 0.12 : 0.55), gb = Math.max(0.05, Y0 - 0.55); if (F.screen) gt = Math.min(gt, F.screen.h);
-          o.glow.quad('wash', [on(F, a - gw, gb, 0.009), on(F, a + gw, gb, 0.009), on(F, a + gw, gt, 0.009), on(F, a - gw, gt, 0.009)], '#ffe3b0', 0.3);
+          var g0 = a - gw, g1 = a + gw; if (F.screen) { g0 = Math.max(g0, 0); g1 = Math.min(g1, F.L); }                                 // no light past the end of a screen: there is no wall there
+          o.glow.quad('wash', [on(F, g0, gb, 0.009), on(F, g1, gb, 0.009), on(F, g1, gt, 0.009), on(F, g0, gt, 0.009)], '#ffe3b0', 0.3);
           o.glow.quad('pool', [on(F, a - gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 0.1), on(F, a - gw * 0.9, 0.034, 0.1)], '#ffe3b0', 0.14);
           var K = o.kit, lamp = F.screen ? 'arm' : o.style.lamp, lw = Math.min(0.9, d.w * 0.42), H = MAP.room[roomId].h, xi;
           K.push(F.ox, 0, F.oz, F.ry); 
