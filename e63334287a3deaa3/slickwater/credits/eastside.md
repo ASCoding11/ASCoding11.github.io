@@ -15,6 +15,11 @@
 
 ## Measured in the laser scan of 2017 (NOAA data set 9306, "2017 NYC Topobathy Lidar", public domain; read with `tools/photos/scan.py`)
 
+- **Shapes** (`eastsidedata.js`): base, setbacks, wings and penthouses of 478 houses follow the bodies the scan measured, in at most seven steps each. Compared with those bodies, about a twentieth of the roof area is still more
+  than 3 m off (it was over a quarter). Ten towers keep the City's outline because the scan's body took their balconies for wall. What was built after 2017 has the City's shape. Two houses drawn twice (230 East 18th, 167 Third) are left to
+  `chelsearest.js`.
+- **Water tanks** (`eastsidebays.js`): on 50 houses where the scan found a tank (`tools/photos/shape/blocks.npz`: place, top, radius). On 32 more the scan shows something of a tank's size and height on the roof; that it is a tank is a
+  guess. 43 I had put up from memory are gone: nothing like it stands there in the scan.
 - **Balconies** (`eastsidebays.js`, worked out by `tools/landmarks/eastside/balconies.py`): 240 houses from 1946 to 2015 were looked at. Of the 105 houses I had given balconies from memory only a handful had them on the sides
   I had put them; on 76 the scan shows none, and they are gone. 39 houses now have them where the scan has them (side, place, width, depth, height). A few by hand from the plan of the points: 157 E 32, 134 E 22, 34 E 47,
   319 E 24, 105 Lexington, 290 Third, 151 E 31. The finder misses about one in four, so some houses still lack a few. Low houses of the fifties and sixties: what stands out there is taken for a fire escape (judged by its depth).

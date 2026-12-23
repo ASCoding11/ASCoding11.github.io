@@ -4,14 +4,16 @@
  */
 RP.Talk.write('shopping-list', `
 == open story
-nell: It was in with his receipts. His writing. "Taxi. Something armored. Garbage truck. Milk."
-  > Estaba con sus recibos. Es su letra. «Taxi. Algo blindado. Camión de basura. Leche».
+nell: It was in with his receipts. "Taxi. Something armored. Garbage truck. Milk. And a minute."
+  > Estaba con sus recibos. «Taxi. Algo blindado. Camión de basura. Leche. Y un minuto».
 jonah: Is that a plan or a week?
   > ¿Eso es un plan o una semana?
 mara: It's what he thought he'd need and never went and got.
   > Es lo que creyó que iba a necesitar y nunca fue a buscar.
-nell: He never got the milk either.
-  > La leche tampoco la trajo.
+jonah: A minute of what?
+  > ¿Un minuto de qué?
+nell: It just says a minute, hon. He never got the milk either.
+  > Nada más dice un minuto, mi vida. La leche tampoco la trajo.
 [wait 0.5]
 odell phone: There's a taxi outside Nell's with its engine running. I'm only mentioning it.
   > Hay un taxi afuera de lo de Nell con el motor andando. Yo nomás lo menciono.
@@ -162,6 +164,89 @@ jonah: Me or him?
   > ¿Yo o él?
 mara phone: I'll think about it.
   > Lo voy a pensar.
+
+# --- "and a minute": the loft behind the clock of Grand Central (js/rooms/high.js) and Ida, who has kept one for him
+== clock story
+odell phone: "And a minute." I know what that is, now. It's six feet long and it's made of brass.
+  > «Y un minuto». Ya sé qué es. Mide casi dos metros y es de bronce.
+jonah: A minute hand?
+  > ¿Un minutero?
+odell phone: There's a spare one behind the big clock. He went up there once and asked for it.
+  > Hay uno de repuesto detrás del reloj grande. Una vez subió a pedirlo.
+jonah: He asked?
+  > ¿Lo pidió?
+odell phone: I know. I was worried about him too.
+  > Ya sé. A mí también me preocupó.
+
+== ida story
+ida: You're late.
+  > Llegas tarde.
+jonah: ... For what?
+  > ... ¿A qué?
+ida: Nobody climbs up here but the repairman. I called him in 1988.
+  > Aquí nadie sube más que el del taller. Lo llamé en 1988.
+? 12
+- Say you're the repairman -> idafix
+  > Decir que eres el del taller
+- Say you came to borrow a minute -> idaask
+  > Decir que vienes a pedir un minuto prestado
+* Say nothing and look at the brass hand -> idalook
+  > No decir nada y mirar la manecilla
+jonah: What did he want it for?
+  > ¿Para qué la quería?
+ida: Every train downstairs leaves one minute late. On purpose. So people make it.
+  > Allá abajo, todos los trenes salen un minuto tarde. A propósito. Para que la gente alcance.
+ida: He said he'd been one minute short his whole life, and he'd heard we had extra.
+  > Dijo que toda la vida le había faltado un minuto, y que había oído que aquí sobraban.
+[wait 0.8]
+jonah: Did you give it to him?
+  > ¿Se lo dio?
+ida: I said come back when you need it. I've polished it every Friday since.
+  > Le dije: vuelve cuando lo necesites. Desde entonces la pulo todos los viernes.
+ida: Open the window for me, down in the six. My knees don't do it anymore. Then it's yours.
+  > Ábreme la ventana, la que está en el seis. Mis rodillas ya no pueden. Y es tuya.
+
+== idafix
+jonah: That's me. Sorry. Traffic.
+  > Soy yo. Perdón. El tráfico.
+ida: With that face? You're Walter's boy. He told me the same lie, on the same spot.
+  > ¿Con esa cara? Eres el hijo de Walter. Me dijo la misma mentira, ahí mismo.
+
+== idaask
+jonah: I came to borrow a minute.
+  > Vengo a pedir un minuto prestado.
+ida: ... That's just how he said it. You're Walter's boy.
+  > ... Así mismo lo dijo él. Tú eres el hijo de Walter.
+
+== idalook
+ida: Everybody looks at it. Only one man ever asked. You've got his ears.
+  > Todos la miran. Solo un hombre la pidió. Tienes sus orejas.
+
+== idaview story
+[wait 1.2]
+jonah: ... That's the whole of Park Avenue.
+  > ... Se ve toda la Avenida Park.
+ida: Forty-four years. Everybody down there thinks they're late.
+  > Cuarenta y cuatro años. Todos allá abajo creen que llegan tarde.
+ida: Mind my milk, on the ledge. Coldest spot in the building.
+  > Cuidado con mi leche, en la cornisa. Es el lugar más frío del edificio.
+
+== idamilk bark once
+ida: Take it. I always end up drinking it alone.
+  > Llévatela. Siempre termino tomándomela sola.
+
+== minute story
+jonah: It's heavier than it looks.
+  > Pesa más de lo que parece.
+ida: A minute always is.
+  > Un minuto siempre pesa más.
+[wait 0.6]
+ida: He isn't coming back for it himself, is he?
+  > Él ya no va a venir por ella, ¿verdad?
+jonah: No. He'd have been late, anyway.
+  > No. De todos modos habría llegado tarde.
+ida: Tell him it was ready.
+  > Dile que estaba lista.
 
 == milk bark once
 someone: Just the milk?
@@ -319,6 +404,10 @@ odell: Taxi. Armored. Garbage. That's three things I'll have to deny knowing abo
   > ¿Y la leche?
 {?!milk} jonah: ... Traffic.
   > ... Tráfico.
+mara: And what is THAT?
+  > ¿Y ESO qué es?
+jonah: A minute. A lady in a clock was keeping it for him.
+  > Un minuto. Se lo guardaba una señora en un reloj.
 [wait 0.8]
 mara: He wrote a shopping list for a robbery, and he never did it. He never told us either.
   > Escribió la lista de compras de un robo que nunca hizo. Y nunca nos dijo.

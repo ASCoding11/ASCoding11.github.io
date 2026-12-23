@@ -552,5 +552,9 @@
 {"area": "lower east side", "name": "Rutgers Street, St Teresa", "at": [2078, 26, 4478, -128, -4]},
 {"area": "lower east side", "name": "Stanton Street synagogue", "at": [2156, 1.7, 3613, -5, 14]},
 {"area": "lower east side", "name": "Hester and Elizabeth, the Italian School", "at": [1386, 1.7, 4350, 215, 28]},
+{"area": "midtown east", "name": "The East River walk, 57th Street", "at": [1961.5, 1.9, -874, 178, -3]},
+{"area": "midtown east", "name": "The bridge to the East River walk, 54th Street", "at": [1990, 22, -640, -55, -16]},
+{"area": "midtown west", "name": "The Hudson greenway, 47th Street", "at": [-1329, 1.7, -329, 180, -14]},
+{"area": "central park", "name": "Belvedere Castle from the transverse road", "at": [60, 1.8, -2728, 8, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

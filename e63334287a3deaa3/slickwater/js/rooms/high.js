@@ -12,7 +12,7 @@
   H.open = function () { return want > 0; };
   RP.Rooms.add({
     id: 'clock', at: { x: 894, z: 208.2, yaw: PI }, lift: 38.45, noWall: true, view: 'city', a: 1, b: 1,
-    rob: { goods: 'goods', things: { hand: { cash: [420, 520], sec: 1.6, label: 'Take the gilded clock hand' }, milk: { cash: [1, 1], sec: 0.4, label: 'Take the milk off the ledge' } } },
+    rob: { goods: 'goods', not: ['shopping-list'], things: { hand: { cash: [420, 520], sec: 1.6, label: 'Take the gilded clock hand' }, milk: { cash: [1, 1], sec: 0.4, label: 'Take the milk off the ledge' } } },
     use: function (room) {
       r = room; var p = r.points; ids = [];
       use('up', { at: DOOR, r: 1.6, hold: 1.8, get label() { return RP.t('Pick the lock and climb to the clock'); }, when: function () { return !RP.G.player.vehicle; }, fn: function () { play('mech.open', RP.G.player.pos, 0.5); RP.emit('crime', { kind: 'trespass', pos: RP.G.player.pos, by: RP.G.player, loud: 0 }); put(p.ladder, 0); } });

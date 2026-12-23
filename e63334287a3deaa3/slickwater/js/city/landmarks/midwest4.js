@@ -139,7 +139,9 @@
         });
         F.forEach(function (f) {
           k.at(f.at[0], f.at[1], f.yaw); var h = f.w / 2; f.L.forEach(function (b) { if (b.c) G.course(k, f.w, b.y, b.out, b.h, b.m); else k.wall(h, 0, -h, 0, b.y, b.y1, b.s, b.n ? { n: b.n, fl: b.fl, e: 0 } : { plain: true }); });
-          if (tol) { k.wall(h, -tol, h, 0, 0, f.H, side, { plain: true }); k.wall(-h, 0, -h, -tol, 0, f.H, side, { plain: true }); }   // round the ends, back to the party walls
+          // (not at a corner: there it would stand in the other front's plane and flicker with it)
+          var end = function (e) { var x = f.at[0] + e * Math.cos(f.yaw), z = f.at[1] - e * Math.sin(f.yaw); return !F.some(function (g) { return g !== f && g.axis !== f.axis && Math.abs((x - g.at[0]) * Math.sin(g.yaw) + (z - g.at[1]) * Math.cos(g.yaw)) < 0.3; }); };
+          if (tol && end(h)) k.wall(h, -tol, h, 0, 0, f.H, side, { plain: true }); if (tol && end(-h)) k.wall(-h, 0, -h, -tol, 0, f.H, side, { plain: true });   // round the ends, back to the party walls
           if (f.H < top + 0.1 && !o.mans) k.box(0, -0.2, f.w, 0.4, f.H, f.H + 0.7, 'f_' + (o.par || o.m || 'red'), { plain: true });
         }); k.at();
         if (o.mans) { var A = F.length > 1 || o.mans[4] ? rect(Math.min.apply(null, bx), Math.min.apply(null, bz), Math.max.apply(null, bx), Math.max.apply(null, bz)) : null, f = F[0], q = o.mans; if (!A) { var t = f.axis ? [f.w / 2, Math.min(f.w, q[3] || 8)] : [Math.min(f.w, q[3] || 8), f.w / 2]; A = f.axis ? rect(f.at[0] - t[0], f.at[1] - (f.sign > 0 ? t[1] : 0), f.at[0] + t[0], f.at[1] + (f.sign > 0 ? 0 : t[1])) : rect(f.at[0] - (f.sign > 0 ? t[0] : 0), f.at[1] - t[1], f.at[0] + (f.sign > 0 ? 0 : t[0]), f.at[1] + t[1]); }
