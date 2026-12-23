@@ -11,9 +11,10 @@ def height(x, z):
     # the road up to it, between banks of snow
     s = np.abs(x + 3 * np.sin(z * .07) * sstep(-44, -60, z)) + 1.2 * ns(x, z, 11, 3); road = np.interp(z, [-120, -80, -44], [-3, -1.2, 0]) + sstep(4.5, 13, s) * (7 + 3 * ns(x, z, 20, 4)) + .18 * ns(x, z, 5, 8)
     k = sstep(-39.5, -42.5, z); r = 1 - np.abs(ns(x, z, 150, 9, 5)); m = sstep(90, 380, np.hypot(x, z)); return np.maximum(cave * (1 - k) + np.maximum(road, (hill * sstep(2.6, 5, np.abs(x) + .4 * w)) * sstep(-52, -43, z)) * k, m * 170 * r ** 3 + m * 8)
-def cover(x, z, h, ny): out = sstep(-40, -42, z); top = (h > 6) * 1.; return (1 - out) * (1 - top) * 1., 0 * x, np.maximum(out, top)
+def cover(x, z, h, ny): out = sstep(-40, -42, z); top = (h > 6) * (inner(x, z) > 2.4) * 1.; return (1 - out) * (1 - top) * 1., 0 * x, np.maximum(out, top)
 L = Land('mound', (-24, -96, 48, 52), height, cover, far=900, farcell=22., grass=(.5, .5, .55))
 
+L.farsink = 60.   # there are rooms in there
 # ---------------------------------------------------------------- the roof: a hanging country of its own
 def ceil(x, z):
     w = .8 * ns(x, z, 4, 11) + .9 * ns(x, z, 11, 12); c = np.full(np.shape(x), -9.)
@@ -59,7 +60,7 @@ for x, z in ((-10, -20), (10, -20), (-10, -9), (10, -9), (-10, 2), (10, 2), (-4,
 for x, z, y in ((0, -35, 4.0), (15.5, 4.4, 3.7), (28, 16, 3.6), (18.5, 27.8, 3.5), (0, 22.5, 3.6), (-7, 30, 5.2), (7.5, 36.5, 5.2), (24, 28, 4.2)): hang(x, z, y, .8, 9)
 WIN = [(-3, 9), (9, -14.5), (-9, -2), (8, 10), (0, -21), (0, 33)]
 for x, z in WIN:
-    c = C(x, z); a = np.linspace(0, 2 * math.pi, 8)[:-1]; L.put(join([prism([(math.cos(t) * (1.5 + .4 * math.sin(t * 3 + x)), math.sin(t) * (1.2 + .3 * math.cos(t * 2 + z))) for t in a], -.25, .1, ICE, tone(1.6)).lit(.5)]), x, z, x, c - .05, shadow=False); L.fire(x, c - 1.4, z, 1, 2.6, 17, col=(.42, .62, .85), draw=False, abs_=True)
+    c = C(x, z); a = np.linspace(0, 2 * math.pi, 8)[:-1]; L.put(join([prism([(math.cos(t) * (1.5 + .4 * math.sin(t * 3 + x)), math.sin(t) * (1.2 + .3 * math.cos(t * 2 + z))) for t in a], -.25, .1, ICE, tone(1.1)).lit(.22)]), x, z, x, c - .05, shadow=False); L.fire(x, c - 3.6, z, 1, 2.0, 17, col=(.42, .62, .85), draw=False, abs_=True)
 L.extra['win'] = [[x, round(C(x, z), 2), z] for x, z in WIN]; L.extra['post'] = [[x, z] for x, z in POST]; L.extra['lid'] = list(LID)
 
 # ---------------------------------------------------------------- the hall

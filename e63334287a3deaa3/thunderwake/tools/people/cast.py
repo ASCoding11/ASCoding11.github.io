@@ -96,6 +96,8 @@ WEATHER = grime(.16, 21, (120, 62, 44))
 CAST = {
     'magni':   who('Professions/Sports_Male_01', [WEATHER], [WEATHER], skip=['opacity'], scale=1.05),
     'modi':    who('Adults/Male_Adult_01', [], [], [tint((44, 33, 27), 1)], scale=1.0),
+    'bride':   who('Professions/Sports_Male_01', [WEATHER], [WEATHER], skip=['opacity'], scale=1.05),
+    'maid':    who('Adults/Male_Adult_01', [], [], [tint((44, 33, 27), 1)], scale=1.0),
     'ragna':   who('Adults/Female_Adult_02', [mul((1.0, .95, .93)), grime(.3, 5, (112, 66, 52))], [], [grey(1.0, (186, 184, 178))]),
     'bersi':   who('Professions/Business_Male_07', [mul((1.02, .93, .88)), grime(.4, 6, (60, 40, 30))], [grime(.4, 7, (60, 40, 30))], scale=1.03),
     'tove':    who('Children/Female_Child_01', [WEATHER], [], []),

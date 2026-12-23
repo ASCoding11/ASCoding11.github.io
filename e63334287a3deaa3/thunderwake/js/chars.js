@@ -25,7 +25,7 @@
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
   var BODIES = {
-    magni: {}, modi: {}, ragna: { fem: true }, bersi: {}, tove: { fem: true }, lad: {}, fisher: {}, netter: { fem: true }, weaver: { fem: true }, drengr: {},
+    magni: {}, bride: {}, modi: {}, maid: {}, ragna: { fem: true }, bersi: {}, tove: { fem: true }, lad: {}, fisher: {}, netter: { fem: true }, weaver: { fem: true }, drengr: {},
     thrym: { foe: true, big: 1.72 }, busla: { fem: true, foe: true, big: 1.5 }, jotun: { foe: true, big: 1.45 }, jotunb: { foe: true, big: 1.32 }, draug: { foe: true }, draugb: { foe: true }
   };
   var KINDS = {}; Object.keys(BODIES).forEach(function (k) { KINDS[k] = [k]; });

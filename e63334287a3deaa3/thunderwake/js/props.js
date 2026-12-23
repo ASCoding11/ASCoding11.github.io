@@ -16,6 +16,7 @@
     o = o || {}; var src = parts[name], d = P.info[name] || {}, g = new T.Group(), u = g.userData, m = new T.Mesh(src[0].geometry, o.mat || (/^(hammer|belt|cuff)$/.test(name) ? hot : mat)); m.position.copy(src[0].position); m.scale.copy(src[0].scale); m.castShadow = true; m.receiveShadow = true; g.name = name; g.add(m); u.mesh = m; u.src = src; u.keep = true;
     ['muzzle', 'tip', 'gripL'].forEach(function (k) { if (!d[k]) return; var q = new T.Object3D(); q.position.fromArray(d[k]); g.add(q); u[k] = q; }); u.melee = !!d.melee; u.oneHand = !!d.oneHand; return g;
   };
+  P.add = function (name, o) { o.geometry.userData.keep = true; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); parts[name] = [o]; };   // a piece of a map, to be thrown
   P.far = function (g, far) { var u = g.userData, s = u.src && u.src[far ? 1 : 0]; if (s) { u.mesh.geometry = s.geometry; u.mesh.position.copy(s.position); u.mesh.scale.copy(s.scale); } };
   P.src = function (name, far) { var s = parts[name]; return s[far && s[1] ? 1 : 0]; };
 })();

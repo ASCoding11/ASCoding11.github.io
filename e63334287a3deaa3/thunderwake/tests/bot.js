@@ -13,9 +13,10 @@ window.Bot = (function () {
   function aimAt(p, dt, k) { var C = TW.Cam, e = C.pos, dx = p.x - e.x, dz = p.z - e.z, dy = p.y - e.y; C.yaw = M.dampAngle(C.yaw, Math.atan2(dx, dz), k || 10, dt); C.pitch = M.damp(C.pitch, M.clamp(Math.atan2(dy, Math.hypot(dx, dz)), -.6, .7), k || 10, dt); return Math.abs(M.wrap(Math.atan2(dx, dz) - C.yaw)); }
   window.__bot = function (dt) {
     var P = TW.G.player, G = TW.G, In = TW.In, f = {}, c, i; B.t += dt; In.fake = f; if (!P || !B.on) return; if (G.cine) { if (B.skip) f.jump = 1; return; } if (P.dead) return; if (B.look && B.look(dt, f)) return; c = P.can; var h = P.flyer(), pulse = B.t % .3 < .15;
+    if (TW.Kit.choice) { if (Math.random() < .03) TW.Kit.choice.pick(B.rude ? 1 : 0); return; }
     var job = TW.Kit.job && TW.Kit.job(), car = TW.Kit.carrying && TW.Kit.carrying(); if (job) { if (job.o.act === 'fire' && job.o.n > 50 && TW.G.foes.some(function (q) { return q.alive && !(q.netT > 0) && q.pos.distanceTo(P.pos) < 3.6; })) { f.dodge = 1; return; } if (Math.abs(job.t - job.every) < .05) f[job.o.act] = 1; return; }
     if (car) { if (!car.up && car.b > .9 && Math.hypot(P.pos.x - car.at.x, P.pos.z - car.at.z) < 3.8 || car.up && car.b < .2) { if (pulse) f.use = 1; } if (!car.up) return; }
-    else if (TW.Hud.pressing) { if (TW.Hud.pressText === 'Answer') { } else if (TW.Hud.pressText === 'Catch it') { if (TW.Hud.pressK > .90) f.aim = 1; return; } else if (pulse) f[TW.Hud.pressing] = 1; }
+    else if (TW.Hud.pressing) { if (TW.Hud.pressText === 'Answer') { } else if (TW.Hud.pressText === 'Catch it') { if (TW.Hud.pressK > .90) f.aim = 1; return; } else if (/^(Eat|Drink)$/.test(TW.Hud.pressText)) { if ((TW.Hud.marks.eye || {}).label === 'He is talking') f.fire = 1; return; } else if (TW.Hud.pressText === 'Hold on') { f.fire = 1; return; } else if (TW.Hud.pressText === 'Let go') { return; } else if (pulse) f[TW.Hud.pressing] = 1; }
     if (P.frozen) return; if (TW.Use.near && !TW.G.foes.some(function (q) { return q.alive && !(q.netT > 0) && q.pos.distanceTo(P.pos) < 6; })) { f.use = 1; return; }
     var best = null, bd = 1e9, n = 0; G.foes.forEach(function (q) { if (!q.alive || q.ghost || q.untouch || q.o && q.o.hush || q.hush) return; var d = q.near ? q.near(P.cpos) : q.c.distanceTo(P.cpos); if (d < 5) n++; if (d < bd) { bd = d; best = q; } });
     for (i = 0; i < TW.Combat.shots.length; i++) { var s = TW.Combat.shots[i]; if (s.mine === false && s.p.distanceTo(P.cpos) < 14 && c.whirl && P.home() && P.hammer && P.hammer.n > .1 && s.d.dot(P.cpos.clone().sub(s.p)) > 0) { f.whirl = 1; } }
@@ -33,6 +34,12 @@ window.Bot = (function () {
       if (best.att && !best.att.done && bd < 4.5 && c.dodge && B.t % 1.7 < .2) { f.dodge = 1; f.stick = [.7, -.7]; return; }
       if (bd > reach) walk(P, f, best.c.x, best.c.z, reach); if (bd < reach + 1 && pulse) f.fire = 1; return;
     }
+    if (P.sneak && G.level.watchers) { // go while nobody would see the next step; wait, or back off, when somebody would
+      var ws = G.level.watchers(), sees = function (x, z, more) { return ws.some(function (w) { if (w.gone || w.off) return false; var dx = x - w.pos.x, dz = z - w.pos.z, d = Math.hypot(dx, dz); return d < 2.4 || d < w.see + more && Math.abs(M.wrap(Math.atan2(dx, dz) - w.yaw)) < 1.2 && TW.W.los(w.pos.x, w.pos.y + 1.55 * w.big, w.pos.z, x, P.pos.y + .72, z); }); }, g2 = goalAt();
+      if (g2) { aimAt({ x: g2.p.x, y: P.cpos.y, z: g2.p.z }, dt, 3); walk(P, f, g2.p.x, g2.p.z, 1); f.sprint = 0; var st = f.stick || [0, 0], y = TW.Cam.yaw, wx = Math.sin(y) * st[1] - Math.cos(y) * st[0], wz = Math.cos(y) * st[1] + Math.sin(y) * st[0]; f.stick = null; B.sk = 0; if (!sees(P.pos.x + wx * 1.2, P.pos.z + wz * 1.2, .6)) f.stick = st; else if (G.level.peek()[0] < .3) f.stick = st; else if (sees(P.pos.x, P.pos.z, .3)) { var bst = null, bv = 0; for (i = 0; i < 12; i++) { var an = i / 12 * 6.283, q = TW.W.los(P.pos.x, P.pos.y + .6, P.pos.z, P.pos.x + Math.sin(an) * 2.4, P.pos.y + .6, P.pos.z + Math.cos(an) * 2.4), sc = !q ? -9 : sees(P.pos.x + Math.sin(an) * 2, P.pos.z + Math.cos(an) * 2, .3) ? .5 : 2; ws.forEach(function (w) { sc += .05 * Math.min(9, Math.hypot(P.pos.x + Math.sin(an) * 2 - w.pos.x, P.pos.z + Math.cos(an) * 2 - w.pos.z)); }); if (sc > bv) { bv = sc; bst = an; } } if (bst != null) { var r2 = M.wrap(bst - y); f.stick = [-Math.sin(r2), Math.cos(r2)]; } } }
+      return;
+    }
+    var fr = G.foes.filter(function (q) { return q.kind === 'ice' && q.alive && q.pos.distanceTo(P.pos) < 9; })[0]; if (fr) { }
     var m = goalAt(); if (m) { aimAt({ x: m.p.x, y: P.cpos.y + .4, z: m.p.z }, dt, 5); if (walk(P, f, m.p.x, m.p.z, 1.9) && pulse) f.fire = 1; }
     else if (c.throw && P.camMode === 'last' && B.t % 2 < .6) f.aim = 1;
   }; return B;
