@@ -516,6 +516,15 @@
     'Try the lock': 'Probar la cerradura',
     'A box of Walter’s': 'Una caja de Walter',
     'Your dad hid twelve little safes around town, in the gray boxes on the sidewalk that say OUT OF ORDER. He said you’d both hate it.': 'Su papá escondió doce cajitas fuertes por la ciudad, en esas cajas grises de la banqueta que dicen NO FUNCIONA. Dijo que los dos lo iban a odiar.',
+    // races (js/story/races.js)
+    'Get in. Any car will do': 'Súbete. Sirve cualquier auto', 'There is one at the line for you, if you came without.': 'Si llegaste sin auto, hay uno para ti en la salida.', 'Be there first': 'Llega primero', 'Any way you like.': 'Por donde quieras.', 'Go!': '¡Ya!',
+    'Two clear blocks in front at the end': 'Dos cuadras de ventaja al final', 'Hardly a scratch on yours': 'El tuyo casi sin un rayón', 'In front': 'Adelante', 'Behind': 'Atrás',
+    'Pete’s Day Off': 'El día libre de Pete', 'Pete says he could catch you if it wasn’t for the paperwork. Today there’s no paperwork.': 'Pete dice que te alcanzaría si no fuera por el papeleo. Hoy no hay papeleo.',
+    'River or Avenue': 'Río o avenida', 'The crew of the garbage truck have heard you can drive. They would like to see that from the front.': 'La cuadrilla del camión de basura oyó que sabes manejar. Quieren verlo desde adelante.',
+    'Dov, Briefly': 'Dov, por un momento', 'Dov has worked out that if you never stop for anything, you get there sooner. He wants to check.': 'Dov calculó que si no te detienes por nada, llegas antes. Quiere comprobarlo.',
+    'Everybody': 'Todos', 'Down through the old streets, all of them, all at once. Fenn is selling tickets.': 'Por las calles viejas, todos ellos, todos a la vez. Fenn está vendiendo boletos.',
+    'Pete won. He keeps asking if you’re all right': 'Ganó Pete. No deja de preguntar si estás bien', 'You were beaten by a garbage truck': 'Te ganó un camión de basura', 'Pete won. He would like that in writing': 'Ganó Pete. Lo quiere por escrito',
+    'Dov won. He has made a chart': 'Ganó Dov. Hizo una gráfica', 'Pete won. He is crying a bit': 'Ganó Pete. Está llorando un poquito', 'Dov won. The chart was right': 'Ganó Dov. La gráfica tenía razón', 'You were beaten by a garbage truck. Again': 'Te ganó un camión de basura. Otra vez',
     // car orders (js/story/orders.js)
     'Somebody wants a hatchback. Any hatchback. She’s lost hers and she hasn’t told her husband.': 'Alguien quiere un hatchback. Cualquiera. Perdió el suyo y no le ha dicho a su esposo.',
     'A minivan, and not a mark on it. Four kids. They’ve all got opinions.': 'Una minivan, y sin una sola marca. Cuatro hijos. Todos opinan.',

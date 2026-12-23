@@ -23,7 +23,7 @@ odell: Forty-nine and eleven hours. Look at him go. ... He's stalled it.
   > Cuarenta y nueve años y once horas. Míralo cómo sale. ... Se le apagó.
 
 == mud chat
-odell phone: Has it got mud on it? If it hasn't, find a puddle. I'm serious. He's an accountant.
+odell phone: Is there mud on it? If there isn't, find a puddle. I'm serious. He's an accountant.
   > ¿Tiene lodo? Si no, busca un charco. Es en serio. Es contador.
 == mud-z chat
 odell: He wants to know where the hay goes. I said the front seat.

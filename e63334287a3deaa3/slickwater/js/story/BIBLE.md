@@ -511,7 +511,7 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 
 **Money.** Early missions pay hundreds, the first heist $9,000, the last up to $400,000. Side work should always be worth about $400 to $800 a minute's attention late on and $100 early. Nothing in the story ever *needs* money: it buys nicer ways to do things. (The $58,000 in mission 9 comes from the mission.)
 
-*Built so far:* cab fares (twelve) and Nell's deliveries (eight), both in `js/story/errands.js`, car orders (eleven, `js/story/orders.js`: Odell writes, you get into any car of that kind, the way to him shows), and Walter's boxes. Not yet: shops, burglaries, races, bounties, Marlow's favours, views, the small things in the street.
+*Built so far:* cab fares (twelve) and Nell's deliveries (eight), both in `js/story/errands.js`, car orders (eleven, `js/story/orders.js`: Odell writes, you get into any car of that kind, the way to him shows), Walter's boxes, and four races (`js/story/races.js`: first to a place, any way you like; Fenn does the commentary). Not yet: shops, burglaries, races, bounties, Marlow's favours, views, the small things in the street.
 
 ## 8. The city answers
 
