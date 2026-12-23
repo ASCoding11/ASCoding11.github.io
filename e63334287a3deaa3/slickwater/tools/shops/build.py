@@ -247,11 +247,11 @@ def grand(f, q, i):
 GRAND = 'souvenir clothes candy sneakers burger coffee cosmetics toys menswear electronics pharmacy bakery bank souvenir american'.split()
 def before(n):
     """the shops that are in the game now (assets/city/shops.bin), so that they keep their names and trades when the tiles are made again: {30 m square: [front, …]}, a front
-    being [x, z, length, [(look, cells, sign), …] from its left end, trades upstairs, taken, (tile, its place in the tile)]. Empty with --new, or when the looks or the sheet of signs have changed."""
+    being [x, z, length, [(look, cells, sign), …] from its left end, trades upstairs, taken, (tile, its place in the tile)]. Empty with --new, or when the looks or the sheet of signs have changed (a few signs renamed in their own places are no change)."""
     p = ROOT + '/assets/city/shops.bin'; G = collections.defaultdict(list)
     if '--new' in sys.argv or not os.path.exists(p): return G
     b = gzip.open(p).read(); m = struct.unpack_from('<I', b, 0)[0]; J = json.loads(b[4:4 + m]); o = 4 + m; o += -o & 3; t = struct.unpack_from('<I', b, o)[0]; o += 4
-    if J['looks'] != json.loads(json.dumps(LOOKS)) or [q[0] for q in J['signs']] != [q['words'] for q in SF] or J['kinds'] != list(K): print('other looks, signs or kinds than in the game now: every shop is dealt anew'); return G
+    if J['looks'] != json.loads(json.dumps(LOOKS)) or len(J['signs']) != len(SF) or sum(q[0] != r['words'] for q, r in zip(J['signs'], SF)) > 9 or J['kinds'] != list(K): print('other looks, signs or kinds than in the game now: every shop is dealt anew'); return G
     for _ in range(t):
         tx, tz, k = struct.unpack_from('<bbH', b, o); o += 4
         for slot in range(k):
