@@ -24,7 +24,7 @@
   var T = THREE, M = RP.M, C = RP.Crowd = { list: [], MAX: 224, near: 0, drawn: 0 }, W = 256, NB = 67;
   // (js/peds.js has actors of its own for those on their way: these are for the others, js/idlers.js)
   //        full actors at most, within so many metres; how far the finer of the two far shapes goes; how far anybody is drawn
-  var Q = { low: [2, 11, 13, 90, 26], medium: [6, 17, 12, 150, 38], high: [10, 28, 42, 200, 75] };   // (near ones, how near; the finer far shape up to; seen up to; the simplest shape from)
+  var Q = { low: [2, 11, 13, 90, 24, 48], medium: [6, 17, 12, 150, 33, 65], high: [10, 28, 42, 200, 75, 130] };   // (near ones, how near; the finer far shape up to; seen up to; the simple shape from; the simplest, some 25 pixels tall, from)
   var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24, lean: 40, leanText: 40, sit: 40, film: 16, handsUp: 32 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3, lean: 5, leanText: 5, sit: 5, film: 3, handsUp: 5 };
   var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0, packed = null, coming = {};
 
@@ -62,7 +62,7 @@
   // A body's two far shapes, stood in the reference skeleton of its sex, so that all share one table of poses; and round the head,
   // where the hair is, a plain shell in the hair's colour, or a woman with an afro would lose it at 25 metres.
   function shape(name, lod, tpl, R) {
-    var src = null, hair = null, S = skeleton(tpl), fix = [], i, k, j; tpl.traverse(function (o) { if (o.name === 'LOD' + lod) src = o; if (o.name === 'Hair') hair = o; });
+    var src = null, hair = [], S = skeleton(tpl), fix = [], i, k, j; tpl.traverse(function (o) { if (o.name === 'LOD' + lod) src = o; if (/^HairT?$/.test(o.name)) hair.push(o); });      // (Hair: the fur; HairT: long hair, a tail or a bun, which are cards)
     for (i = 0; i < NB; i++) { j = S.names.indexOf(R.names[i]); fix[i] = R.inv[i].clone().invert().multiply(S.inv[j]); }
     var toR = S.names.map(function (n) { return R.names.indexOf(n); }), g = src.geometry, I = g.index, at = g.attributes, map = new Map(), out = { p: [], n: [], u: [], b: [], i: [] }, v = new T.Vector3(), n = new T.Vector3(), a = new T.Vector3(), q = new T.Vector3(), mats = at._mat;
     for (i = 0; i < I.count; i++) {
@@ -76,26 +76,26 @@
       out.i.push(y);
     }
     var hat = RP.Chars.hatOf ? RP.Chars.hatOf(name) : null, hd = R.names.indexOf('Head'); if (hat) shell(out, hat, fix[hd].clone().multiply(new T.Matrix4().makeTranslation(hat.at.x, hat.at.y, hat.at.z)), hd, lod);
-    else if (hair) shell(out, hair, fix[R.names.indexOf('Head')], R.names.indexOf('Head'), lod);
+    else if (hair.length) shell(out, hair, fix[R.names.indexOf('Head')], R.names.indexOf('Head'), lod);
     var o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(new Float32Array(out.p), 3)); o.setAttribute('normal', new T.BufferAttribute(new Float32Array(out.n), 3)); o.setAttribute('uv', new T.BufferAttribute(new Float32Array(out.u), 2));
     o.setAttribute('aB', new T.BufferAttribute(new Uint8Array(out.b), 4)); o.setIndex(new T.BufferAttribute(new Uint32Array(out.i), 1)); o.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.3); return o;
   }
   // The simplest shape, for people some forty pixels tall: the points of the one before it that share a cell of CELL metres become one. (Points far
   // apart in the picture stay apart, at the same place, so that no sleeve takes on the colour of the trousers.)
   var CELL = 0.085;
-  function simple(g) {
+  function simple(g, size) {
     var P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, B = g.attributes.aB, I = g.index, cells = {}, pts = {}, of = [], cell = [], out = { p: [], n: [], u: [], b: [], i: [] }, i, k, c, v, no = 0;
-    for (i = 0; i < P.count; i++) { var fine = P.getY(i) > 1.4 ? 0.7 : 1, z = CELL * fine; k = Math.round(P.getX(i) / z) + ',' + Math.round(P.getY(i) / z) + ',' + Math.round(P.getZ(i) / z); c = cells[k] || (cells[k] = { p: [0, 0, 0], n: 0, id: k, b: B.getX(i) }); c.p[0] += P.getX(i); c.p[1] += P.getY(i); c.p[2] += P.getZ(i); c.n++; cell[i] = k; }
+    for (i = 0; i < P.count; i++) { var fine = P.getY(i) > 1.4 ? 0.7 : 1, z = (size || CELL) * fine; k = Math.round(P.getX(i) / z) + ',' + Math.round(P.getY(i) / z) + ',' + Math.round(P.getZ(i) / z); c = cells[k] || (cells[k] = { p: [0, 0, 0], n: 0, id: k, b: B.getX(i) }); c.p[0] += P.getX(i); c.p[1] += P.getY(i); c.p[2] += P.getZ(i); c.n++; cell[i] = k; }
     for (i = 0; i < P.count; i++) { k = cell[i] + '/' + Math.round(U.getX(i) * 6) + ',' + Math.round(U.getY(i) * 6); v = pts[k]; c = cells[cell[i]]; if (!v) { v = pts[k] = { i: no++, n: [0, 0, 0] }; v.at = v.i * 3; out.p.push(c.p[0] / c.n, c.p[1] / c.n, c.p[2] / c.n); out.u.push(U.getX(i), U.getY(i)); out.b.push(B.getX(i), B.getY(i), B.getZ(i), B.getW(i)); } v.n[0] += N.getX(i); v.n[1] += N.getY(i); v.n[2] += N.getZ(i); of[i] = v; }
     for (k in pts) { v = pts[k]; var l = Math.hypot(v.n[0], v.n[1], v.n[2]) || 1; out.n[v.at] = v.n[0] / l; out.n[v.at + 1] = v.n[1] / l; out.n[v.at + 2] = v.n[2] / l; }
     var had = {}; for (i = 0; i < I.count; i += 3) { var a = I.getX(i), b = I.getX(i + 1), d = I.getX(i + 2); if (cell[a] === cell[b] || cell[b] === cell[d] || cell[a] === cell[d]) continue; k = [cell[a], cell[b], cell[d]].sort().join('|'); if (had[k]) continue; had[k] = 1; out.i.push(of[a].i, of[b].i, of[d].i); }
     var o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(new Float32Array(out.p), 3)); o.setAttribute('normal', new T.BufferAttribute(new Float32Array(out.n), 3)); o.setAttribute('uv', new T.BufferAttribute(new Float32Array(out.u), 2)); o.setAttribute('aB', new T.BufferAttribute(new Uint8Array(out.b), 4)); o.setIndex(new T.BufferAttribute(new Uint32Array(out.i), 1)); o.boundingSphere = g.boundingSphere.clone(); return o;
   }
   function shell(out, hair, fx, head, lod) {
-    var P = hair.geometry.attributes.position, nu = lod === 1 ? 16 : 10, nv = lod === 1 ? 9 : 6, v = new T.Vector3(), c = new T.Vector3(), i, j, B = new T.Box3(), D = [];
-    for (i = 0; i < P.count; i += 2) B.expandByPoint(v.fromBufferAttribute(P, i).applyMatrix4(fx)); B.getCenter(c); c.y = Math.max(c.y, B.max.y - 0.13);
+    var P = null, L = [].concat(hair), nu = lod === 1 ? 16 : 10, nv = lod === 1 ? 9 : 6, v = new T.Vector3(), c = new T.Vector3(), i, j, B = new T.Box3(), D = [];
+    L.forEach(function (o) { P = o.geometry.attributes.position; for (i = 0; i < P.count; i += 2) B.expandByPoint(v.fromBufferAttribute(P, i).applyMatrix4(fx)); }); B.getCenter(c); c.y = Math.max(c.y, B.max.y - 0.13);
     for (i = 0; i < nu * (nv + 1); i++) D.push([]);
-    for (i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(fx).sub(c); var r = v.length(); j = Math.round(Math.acos(M.clamp(v.y / r, -1, 1)) / Math.PI * nv) * nu + (Math.round(Math.atan2(v.x, v.z) / 6.2832 * nu) + nu) % nu; D[j].push(r); }
+    L.forEach(function (o) { P = o.geometry.attributes.position; for (i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(fx).sub(c); var r = v.length(); j = Math.round(Math.acos(M.clamp(v.y / r, -1, 1)) / Math.PI * nv) * nu + (Math.round(Math.atan2(v.x, v.z) / 6.2832 * nu) + nu) % nu; D[j].push(r); } });
     var base = out.p.length / 3, rad = D.map(function (L) { if (L.length < 5) return 0.04; L.sort(function (a, b) { return a - b; }); return L[Math.floor(L.length * 0.72)]; });
     [0, nv].forEach(function (r) { var m = 0, k; for (k = 0; k < nu; k++) m = Math.max(m, rad[r * nu + k]); for (k = 0; k < nu; k++) rad[r * nu + k] = m; });
     for (j = 0; j <= nv; j++) for (i = 0; i < nu; i++) {
@@ -135,7 +135,10 @@
     var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 3200, nb * 13000, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
     brollies = new T.InstancedMesh(RP.Motion.farUmbrella(), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: T.DoubleSide }), C.MAX); brollies.setColorAt(0, new T.Color(1, 1, 1)); brollies.count = 0; brollies.visible = false; brollies.frustumCulled = false; brollies.castShadow = !low; RP.R.scene.add(brollies);
     var many = function (g, n, name) { var o = new T.InstancedMesh(g, new T.MeshStandardMaterial({ vertexColors: !!g.attributes.color, roughness: 0.75, side: name === 'prams' ? T.DoubleSide : T.FrontSide }), n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; }; things = many(RP.Motion.farThing(), C.MAX, 'things'); prams = many(RP.Motion.farStroller(), 24, 'prams');
-    if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-crowd-shade', false); }
+    if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-crowd-shade', false);
+      // (a shadow does not show how many corners a person has: for its picture everybody is one of the simple shapes)
+      var was = [], draw = mesh.onBeforeShadow; mesh.onBeforeShadow = function () { was.length = 0; C.list.forEach(function (h) { if (h.seen && h.lod < 2) { was.push(h); mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[2]); } }); draw.apply(this, arguments); };
+      mesh.onAfterShadow = function () { was.forEach(function (h) { mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[h.lod]); }); was.length = 0; }; }
   }
   // one more body: its shapes, its small picture; the first of each sex also gives the poses
   function take(name) {
@@ -144,7 +147,7 @@
       REF[sex] = skeleton(tpl); REF[sex].todo = Object.keys(ACTS); REF[sex].body = name; REF[sex].done = {};
     }
     var R = REF[sex], ac = null; R.todo.some(function (t) { return t === 'walk' || t === 'run' || t === 'stand' || RP.Motion.has(sex, t) ? (ac = t) : false; }); if (ac) { record(sex, R.body, ac, ROW[sex + ac]); R.todo.splice(R.todo.indexOf(ac), 1); R.done[ac] = true; bones.needsUpdate = true; return true; }
-    var g1 = shape(name, 1, tpl, R), g2 = shape(name, 2, tpl, R), gs = [g1, g2, simple(g2)], id = gs.map(function (g) { return mesh.addGeometry(g); });
+    var g1 = shape(name, 1, tpl, R), g2 = shape(name, 2, tpl, R), gs = [g1, g2, simple(g2), simple(g2, 0.135)], id = gs.map(function (g) { return mesh.addGeometry(g); });
     tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map; }); cx.clearRect(0, 0, W, W); if (col.userData.small) { cx.putImageData(new ImageData(new Uint8ClampedArray(col.userData.small.buffer), W, W), 0, 0); col.userData.small = null; } else if (col.isCompressedTexture) { console.warn('crowd: no small picture of ' + name + ' (chars.js, small)'); cx.fillStyle = '#777'; cx.fillRect(0, 0, W, W); } else cx.drawImage(col.image, 0, 0, W, W);
     var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); var ht = RP.Chars.hatOf && RP.Chars.hatOf(name); if (ht) hx = ht.color; if (hx) { cx.fillStyle = hx; cx.fillRect(W - 4, W - 4, 4, 4); }
     var px = cx.getImageData(0, 0, W, W).data, S = { id: id, tris: gs.map(function (g) { return g.index.count / 3; }), layer: made++, sex: sex, h: tpl.userData.h / R.h }; coming[name] = 1;
@@ -214,7 +217,7 @@
       if (act === 'walk' || act === 'run') h.phase = (h.phase + h.speed * dt / (REF[S.sex][act] * h.size * S.h)) % 1; else h.off = (h.off + dt / SEC[act]) % 1;
       var f = r + Math.min(0.9999, act === 'walk' || act === 'run' ? h.phase : h.off) * N; if (h.was !== act) { if (h.was) { h.f1 = h.f0; h.w = 1; } h.was = act; } h.f0 = f; if (h.w > 0) h.w = Math.max(0, h.w - dt / 0.33);
       var o = h.id * 4; D[o] = f; D[o + 1] = h.f1; D[o + 2] = S.layer; D[o + 3] = h.w; D[C.MAX * 4 + o] = h.tint;
-      var l = h.d < q[2] * (h.lod === 0 ? 1.1 : 1) ? 0 : h.d > q[4] * (h.lod === 2 ? 0.93 : 1) ? 2 : 1; if (l !== h.lod) { h.lod = l; mesh.setGeometryIdAt(h.id, S.id[l]); }
+      var l = h.d < q[2] * (h.lod === 0 ? 1.1 : 1) ? 0 : h.d > q[5] * (h.lod === 3 ? 0.93 : 1) ? 3 : h.d > q[4] * (h.lod >= 2 ? 0.93 : 1) ? 2 : 1; if (l !== h.lod) { h.lod = l; mesh.setGeometryIdAt(h.id, S.id[l]); }
       _m.compose(h.pos, _q.setFromAxisAngle(UP, h.yaw), _s.setScalar(S.h * h.size)); mesh.setMatrixAt(h.id, _m);
       var w = h.d < 110 ? holds(h) : null, F = w && h.d < (w === 'coffee' ? 40 : 75) && RP.Motion.FAR[w];
       if (w === 'stroller' && np < 24) { _s.set(0, 0, 0.4 * S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.setScalar(S.h * h.size)); prams.setMatrixAt(np, _m); prams.setColorAt(np++, _c.copy(RP.col(hue(h, w)))); }

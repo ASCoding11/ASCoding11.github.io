@@ -59,6 +59,19 @@
         var c = RP.Anim.clips[name]; if (!c) return name + '?'; t0 = t0 || 0; t1 = t1 || c.dur; ppl.forEach(function (a, i) { a.noFootIK = true; a.fulls = []; a.playFull(name, { loop: true, fade: 0, speed: 1e-6, start: Math.min(c.dur - 0.002, t0 + (t1 - t0) * i / Math.max(1, ppl.length - 1)) }); });
         still = 0; window.__ready = false; return name + ' ' + t0.toFixed(2) + '-' + t1.toFixed(2) + ' s ' + (c.speed ? c.speed.toFixed(1) + ' m/s ' : '') + (c.src || '');
       };
+      // for tests/moves.js: everybody lives through the same few seconds as the player's own code would have it (js/player.js: speeds, weight, turning) and stops at a moment of their own,
+      // from t0 on the left to t1 on the right. steps: [[from second, speed wanted, way wanted in degrees, 1: sprinting], ...]
+      window.__live = function (steps, t0, t1) {
+        var U = RP.TUNING, M = RP.M, out = []; ppl.forEach(function (a, i) {
+          var T1 = t0 + (t1 - t0) * i / Math.max(1, ppl.length - 1), t = 0, v = 0, y = 0, dt = 1 / 60, s, pos = a.root.position, home = pos.clone(); a.frozen = false; a.isPlayer = true; a.fulls = []; a.moves = []; a._fresh = 3; a._mW = 0; a.phase = 0; a.drive({ speed: 0, sprint: 0, turnRate: 0, accel: 0 }); pos.set(0, 0, 0); a.root.rotation.y = 0; for (var k = 0; k < 40; k++) a.update(dt);
+          for (; t < T1 - 1e-6; t += dt) {
+            s = steps[0]; steps.forEach(function (q) { if (t >= q[0] - 1e-6) s = q; }); var face = s[1] > 0 ? s[2] * Math.PI / 180 : y, y0 = y, v0 = v, sp = !!s[3];
+            y = M.approachAngle(y, face, s[1] > 0 && v < 0.6 ? 7 : sp ? U.sprintTurnRate : U.turnRate, dt); v = M.approach(v, s[1], s[1] > v ? (sp ? U.sprintAccel : U.accel) : v > U.jog + 0.5 ? U.sprintDecel : U.decel, dt);
+            pos.x += Math.sin(y) * v * dt; pos.z += Math.cos(y) * v * dt; a.root.rotation.y = y; a.drive({ speed: v, sprint: sp ? 1 : 0, turnRate: M.wrap(y - y0) / dt, accel: (v - v0) / dt, wish: s[1] > 0 ? M.wrap(face - y) : 0 }); a.update(dt);
+          }
+          out.push([T1.toFixed(2), v.toFixed(1)]); a.frozen = true; pos.copy(home); a.root.rotation.y = y + cam.yaw * Math.PI / 180; a.root.updateMatrixWorld(true);
+        }); still = 0; window.__ready = false; return out.map(function (q) { return q[0] + 's ' + q[1]; }).join(' | ');
+      };
       // act=lean,sit;carry=coffee,umbrella;gait=cool,slow: one for each of `who` (js/motion.js)
       ['act', 'carry', 'gait'].forEach(function (k) { if (P.get(k)) { var l = P.get(k).split(','); ppl.forEach(function (a, i) { var v = l[i % l.length]; if (v) a[k](v, k === 'act' ? { fade: 0 } : undefined); }); } });
       // wear=mask:ski,hat:cap;glasses:clear: one list for each of `who`, split by ;  (js/wear.js)
@@ -78,7 +91,7 @@
         var base = STREET ? RP.City.floor(at.x, at.z) || 0 : 0; row.position.y = base;
         look.set(cam.z * gap, cam.y, 0).applyAxisAngle(new T.Vector3(0, 1, 0), at.yaw).add(row.position);
         R.camera.position.set(cam.z * gap, cam.y, cam.x).applyAxisAngle(new T.Vector3(0, 1, 0), at.yaw).add(row.position); R.camera.lookAt(look); R.camera.updateMatrixWorld();
-        for (var k = 0, t0 = performance.now(); k < (test && !still ? 24 : 1); k++) ppl.forEach(function (a) { a.root.rotation.y = at.yaw + cam.yaw * Math.PI / 180; a.root.position.y = base; a.update(dt); }); t0 = performance.now() - t0;
+        for (var k = 0, t0 = performance.now(); k < (test && !still ? 24 : 1); k++) ppl.forEach(function (a) { if (a.frozen) return; a.root.rotation.y = at.yaw + cam.yaw * Math.PI / 180; a.root.position.y = base; a.update(dt); }); t0 = performance.now() - t0;
         CR.forEach(function (h) { if (h.pr) { h.act = DO[cam.pitch] === 'walk' ? 'walk' : 'stand'; h.speed = 1.35; h.pos.y = base; h.yaw = at.yaw + cam.yaw * Math.PI / 180; } else if (h.act === 'walk') h.pos.addScaledVector(fw, h.sg * h.speed * dt); });
         RP.sys.run('frame', dt, dt, false); if (STREET && test && RP.City.missing) { window.__miss = RP.City.missing; return; }
         RP.Sky.dome.position.copy(R.camera.position); RP.Sky.dome.scale.setScalar(R.camera.far * 0.9); R.followSun(R.camera.position); R.draw(dt);
