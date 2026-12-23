@@ -59,3 +59,18 @@
   // a small round dome on a drum
   K.dome = function (x, z, r, y, h, n, s, o) { var P = [], i, m = 7; for (i = 0; i <= m; i++) { var a = Math.PI / 2 * i / m; P.push([Math.cos(a) * r, y + Math.sin(a) * h]); } P[m][0] = 0; return this.lathe(x, z, P, n, s, o); };
 })();
+(function () {
+  'use strict';
+  var L = RP.Landmarks, K = L.Kit.prototype;
+  // a skin over ribs: secs = [[[x, y, z] ...] ...], each with the same number of points. o.flip turns it inside out, o.close joins the last point to the first,
+  // o.flat keeps the edges
+  K.loft = function (secs, s, o) {
+    o = o || {}; var n = secs[0].length, m = secs.length, i, j, self = this, q = o.flip ? -1 : 1, N = [], w = o.close ? n : n - 1;
+    var P = function (i, j) { return secs[Math.max(0, Math.min(m - 1, i))][o.close ? (j + n) % n : Math.max(0, Math.min(n - 1, j))]; }, sub = function (a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; };
+    if (o.flat) { for (i = 0; i + 1 < m; i++) for (j = 0; j < w; j++) { var c = [P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j)]; if (o.flip) c.reverse(); var nn = L.norm(L.cross(sub(c[1], c[0]), sub(c[3], c[0]))); if (Math.hypot(nn[0], nn[1], nn[2]) < 0.5) nn = L.norm(L.cross(sub(c[2], c[1]), sub(c[0], c[1]))); this.quad(c[0], c[1], c[2], c[3], s, { n: nn, plain: !o.win }); } return this; }
+    var b = this.n, u = 0; for (i = 0; i < m; i++) { u = 0; for (j = 0; j <= w; j++) { var p = P(i, j), a = L.norm(L.cross(sub(P(i, j + 1), P(i, j - 1)), sub(P(i + 1, j), P(i - 1, j)))); if (j) u += Math.hypot.apply(null, sub(p, P(i, j - 1))); this.v(p[0], p[1], p[2], a[0] * q, a[1] * q, a[2] * q, u, o.v ? i * o.v : p[1], s, o.win ? 0 : 1); } }
+    for (i = 0; i + 1 < m; i++) for (j = 0; j < w; j++) { var t = b + i * (w + 1) + j, e = t + w + 1; if (o.flip) { self.t(t, e + 1, t + 1); self.t(t, e, e + 1); } else { self.t(t, t + 1, e + 1); self.t(t, e + 1, e); } } return this;
+  };
+  // both sides of a flat piece
+  K.leaf = function (pts, s) { this.poly(pts, s); this.poly(pts.slice().reverse(), s); return this; };
+})();

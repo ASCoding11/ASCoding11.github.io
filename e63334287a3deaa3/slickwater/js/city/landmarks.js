@@ -45,7 +45,7 @@
   L.style = function (name, o, from) { var s = {}, b = from ? L.S[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k]; if (!L.S[name]) { s.i = names.length; names.push(name); } else s.i = L.S[name].i; L.S[name] = s; return name; };
   var tS = { value: null }, uNear = { value: new Float32Array(MAXN) }, uFar = { value: 4000 };
   function table() {
-    var W = 16, H = 128, A = new Float32Array(W * H * 4), S = RP.Scans;
+    var W = 16, H = 256, A = new Float32Array(W * H * 4), S = RP.Scans;
     names.forEach(function (nm, j) {
       var s = L.S[nm], q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = (j * W + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, a) { var c = RP.col(h); put(i, c.r, c.g, c.b, a); };
       put(0, s.bay, s.fh, s.w, s.h); put(1, s.sill, s.dep, s.kind, s.span); put(2, s.px, s.py, s.fr, s.n); put(3, q, 1 / l[1], s.rough, s.metal); put(4, s.f0, s.bl, s.lit, s.mw); put(5, s.jw, s.jh, s.grit, s.glow); put(6, 1 / l[2], 1 / l[3], 1 / l[4], 1 / l[5]); put(7, s.bn, s.bh, s.tiny, 0);
