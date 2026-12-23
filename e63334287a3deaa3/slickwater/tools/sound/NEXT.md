@@ -15,8 +15,8 @@ Room left: 34.3 MB of 35 is used. The 18 radio songs are 13 MB of that; the firs
 
 - `RP.Audio.play`: `page drip chair turnstile swipe.bad chime lift.ding lift.doors pick pick.open case.break phone.buzz phone.msg shutter squelch crackle kneel rolldown manhole`, and from before `door.shop lock lift glass.big caralarm coins`. `RP.Audio.ui('message')`, `ui('buzz')`, `ui('cash')`.
 - `RP.Audio.alarm(true)` is the old bell on the wall.
-- The set opens and closes with a squelch for the patrol's calls. `js/talk.js` could do the same for a line marked `via: 'radio'`.
-- Still missing: the sound of doors in rooms (`RP.emit('door', room, part, open)` isn't listened to).
+- The set opens and closes with a squelch for the patrol's calls.
+- Doors: `RP.emit('door', room, part, open)` is heard by itself, by the part's `mat` (wood, metal, glass). A story line with `via: 'radio'` too: the set opens and closes.
 
 ## 3. The weakest things we have
 

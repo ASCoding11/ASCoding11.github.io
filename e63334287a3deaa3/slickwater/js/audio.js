@@ -282,6 +282,16 @@
   });
   // what the player does to people is answered: by the one it happens to, or by somebody across the street if there are people about
   var CRY = { carjack: 'driver.taken', robbery: 'crowd.rob', theft: 'crowd.rob', assault: 'crowd.gun', brandish: 'crowd.gun', shot: 'crowd.fright', hitrun: 'crowd.car', crash: 'driver.hit' }, cried = -9;
+  // doors in rooms, by what they're made of (js/rooms.js: RP.emit('door', room, part, open)); the story's own doors have a name and
+  // no part: heard two steps in front of you. The safe has its own sound (js/rooms/rob.js).
+  var set = null; A.doors = 0; if (RP.on) RP.on('door', function (room, part, to) {
+    if (!ctx || part === 'safe') return; var r = RP.Rooms && RP.Rooms.all[room], p = r && r.parts[part], open = p ? to : part, q, roll = p && p.kind === 'roll', m, id;
+    if (p) { if (roll && p.q.i) return; q = r.at(p.q.at[0], 1.1, p.q.at[2]); if (dist(q) > 45) return; m = p.q.mat || (roll ? 'metal' : 'wood'); } else { q = { x: L.x + 1, y: L.y, z: L.z + 1 }; m = 'metal'; }
+    A.doors++; id = /glass/.test(m) ? 'door.shop' : /metal|steel|iron/.test(m) ? 'door.metal' : open ? 'door.wood.open' : 'door.wood.shut';
+    A.play(id, { pos: q, gain: 0.55, ref: 3, vary: 0.05, rev: 0.4, delay: open || roll ? 0 : 0.3 }); if (roll) A.play('door.metal', { pos: q, gain: 0.5, ref: 3, rate: 0.85, rev: 0.4, delay: 2.35 });      // (it takes 2.4 s to go up)
+  });
+  // a story line over the radio: the set opens, and closes behind it
+  if (RP.on) RP.on('line', function (o) { var on = !!(o && o.via === 'radio'); if (on && !set) { A.play('squelch', { bus: 'ui', gain: 0.34 }); A.play('crackle', { bus: 'ui', gain: 0.3, delay: 0.1 }); } else if (set && !on) A.play('squelch', { bus: 'ui', gain: 0.28 }); set = on; });
   A.cries = true; if (RP.on) RP.on('crime', function (e) {
     var k = e && CRY[e.kind], v = e && e.victim, at = v && v.alive !== false && v.pos, S = RP.CitySound && RP.CitySound.last, a; if (!A.ok || !A.cries || !k || talking || ctx.currentTime - cried < 5) return; if (e.kind === 'theft' && !at) return;
     if (!at) { if (!e.pos || !S || S.room || S.people < 0.2) return; a = Math.random() * 6.3; at = { x: e.pos.x + Math.cos(a) * 14, y: (e.pos.y || 0) + 1.6, z: e.pos.z + Math.sin(a) * 14 }; if (e.kind !== 'shot') k = e.kind === 'hitrun' ? 'crowd.fright' : k; }
