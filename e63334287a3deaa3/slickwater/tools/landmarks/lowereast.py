@@ -124,6 +124,8 @@ def tint(g):
         if m in seen.KIND and seen.KIND[m] < 7: v.setdefault(GROUP[seen.KIND[m]], []).append(l[i])
     q = {a: math.exp(np.mean(sorted(b)[-3:]) - l.max()) * USUAL[a] for a, b in v.items()}; t = sum(q.values()); a = max(q, key=q.get); return a, q[a] / t, bool(SR[k[0]][2]), q
 seenC = collections.Counter()
+# houses the City's lots call a church: the owner's name says Buddhist (PLUTO, `ownername`). They are old houses with a hall on the street floor (LE.TEMPLES draws it)
+TEMPLE = {'235 8', '271 55', '277 13', '279 62', '281 22', '282 78', '293 7', '293 17', '299 35', '310 38'}
 CHURCH = {'206 1', '470 13', '164 37', '292 8', '344 60'}      # real ones: Baxter, Broome, Mott, Forsyth and Pitt Street (lowereastchurch.js has four of them)
 
 # ---- the tiers of every building as the laser scan of 2017 measured them: [height, outline]; so a house steps down to its wings and courts at the back
@@ -164,7 +166,7 @@ for i, q in enumerate(B):
     f = read(TXT[lot]) if lot in TXT else None; hm = float(q[6][0]); year = int(p.get('yearbuilt') or 0)
     if f and f['new']: why['new, by the nomination'] += 1; continue
     # a tenement with a temple or a synagogue in it is a church to the City's list, and would be drawn as one tall blind window
-    pray = form == 'church' and float(p.get('numfloors') or 0) >= 3 and U[i].area < 420 and hm > 12 and lot not in CHURCH
+    pray = lot in TEMPLE or form == 'church' and float(p.get('numfloors') or 0) >= 3 and U[i].area < 420 and hm > 12 and lot not in CHURCH
     if pray: form = 'tenement'
     if form not in OLD and not (f and form not in ('church', 'school', 'theatre', 'civic', 'firehouse')) or re.search('glass|metal|panel', mat): why['form ' + form] += 1; continue
     if not pray and not f and (year > 1945 or p.get('bldgclass', 'C')[0] in 'MWYPQEGU'): why['late or public'] += 1; continue
