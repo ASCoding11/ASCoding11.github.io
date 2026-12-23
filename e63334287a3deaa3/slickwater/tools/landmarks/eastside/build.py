@@ -38,6 +38,7 @@ for r, S in sorted(zip(db, sh), key=lambda a: (a[0]['H'] * a[0]['A'] < least, a[
     if i == 'es38e9': r['P'] = [(h, p.difference(shapely.box(660, 480, 690, 518))) for h, p in r['P']]   # (its wing on 39th Street gave way to the hotel of 2018)
     T = tiers(r['P'], 1.2, 30)
     if not T: continue
+    if i == 'es35e34': T = [[a * 64 / T[-1][1], b * 64 / T[-1][1], *o] for a, b, *o in T]; T = [[round(a, 1), round(b, 1), *o] for a, b, *o in T]   # the City measured it half built (27 m); it has 18 floors, 64 m is reckoned from them
     if i == 'es21e200':   # too new for the scan: published descriptions have it step back above the 14th and the 17th floor (how far: a guess)
         q = Polygon(np.array(T[0][2]).reshape(-1, 2)); y = T[0][1] / 21; T = [[a * y, b * y, [round(v, 1) for c in q.buffer(-d, join_style=2).exterior.coords[:-1] for v in c]] for a, b, d in ((0, 14, 0), (14, 17, 2), (17, 21, 4))]; T = [[round(a, 1), round(b, 1), o] for a, b, o in T]
     sides = []
