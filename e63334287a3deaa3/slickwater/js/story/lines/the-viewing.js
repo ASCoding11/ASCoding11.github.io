@@ -65,7 +65,7 @@ hale: Do look around. I'll be right beside you. All the time.
 
 == nothing
 [do believe 15]
-hale: Oh, I do sympathise.
+hale: Oh, I do sympathize.
   > Ay, cómo la comprendo.
 == hills
 [do believe 10]
