@@ -61,3 +61,9 @@ No picture generator was used. Every brand, film and show is invented; theatres 
 - Our own judgement, without a source and maybe wrong: the materials, colours, window sizes and cornices of all the others, above all 910, 888, 856, 854, 848, 828, 841, 729, 727, 725 and 721 Seventh, 171 and 162 West 57th, 162 West 54th, 1767, 1755, 1717, 1701, 1697, 1691, 1651, 1724, 1672 and 1628 Broadway. No photograph of these was at hand.
 - 1710 Broadway was still being built in December 2026; here it is finished.
 - Which shops stand where is the game's own list; at 856 Seventh, 1691 and 1701 Broadway, for which it has none, a row from another house is used. All names are invented.
+
+## Sixth Avenue, 42nd Street to the park (same file)
+
+- Outlines, addresses, years, floors: as above (the City's footprints and PLUTO).
+- From general knowledge, not from a document read for this: 106 Central Park South's gilded crown, the hotel at 58th Street whose first floors are grown over, brick and limestone for the hotels at 50 Central Park South and 65 West 54th, stone piers at 1290 and dark glass at 1330.
+- Our own judgement, maybe wrong: colours, window sizes and mouldings of all of them, and everything about 1409, 1370, 1212, 1200, 1192, 1190, 1188, 1156 and 1150.
