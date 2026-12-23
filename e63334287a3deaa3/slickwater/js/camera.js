@@ -19,7 +19,7 @@
   // what the camera stays clear of, and by how much: not see-through things (railings, glass), low things or thin
   // posts (lamp posts and tree trunks pass through the view instead of throwing it forward), nor the car you are in.
   // (A house's wall is a box 24 cm thick and many metres long: only what is thin BOTH ways is a post)
-  var own = null, CAM_R = 0.22, CAST = { noWater: true, skip: function (b) { return b.see || b === own || b.y1 - b.y0 < 0.6 || Math.max(b.hx, b.hz) < 0.3; } };
+  var own = null, CAM_R = 0.22, CAST = { noWater: true, skip: function (b) { return b.see || b === own || b.y1 - b.y0 < 0.6 && !(b.kind === 'escape' && b.hx > 0.3 && b.hz > 0.3) || Math.max(b.hx, b.hz) < 0.3; } };
   var _from = new T.Vector3(), _to = new T.Vector3(), _nb = [], _pl = { x: 0, z: 0 }, _pw = { x: 0, z: 0 };
   // move a point out of any box it is inside or within r of, by the shortest way (a side, the top, or down from under a ceiling)
   function pushOut(pos, r) {
@@ -38,6 +38,22 @@
       }
       if (!moved) break;
     }
+  }
+
+  // What hangs over the sidewalk and has no box: scaffold decks, awnings, canopies. The view never goes through one: { x, z, s, c: the way out of the
+  // wall, a, b: from and to along the wall, d: how far out, y0, y1: its height at the wall and at its front }. Listed anew twice a second or so
+  var sheets = [], shT = 0, shX = 1e9, shZ = 0;
+  function hang(x, z, dt) {
+    shT -= dt; if (shT > 0 && Math.abs(x - shX) + Math.abs(z - shZ) < 2) return; shT = 0.5; shX = x; shZ = z; sheets.length = 0; var P = RP.Pool, k, i;
+    if (P && P.near) P.near(x, z, 9, function (s, i) { var a = s.a, w = i * 10, m = a[w + 7], sh = m === P.id.shed; if (!sh && m !== P.id.canopy) return; var y = a[w + 1]; sheets.push({ x: a[w], z: a[w + 2], s: Math.sin(a[w + 3]), c: Math.cos(a[w + 3]), a: sh ? 0 : -1.15, b: sh ? 3 : 1.15, d: sh ? 2.75 : 3.6, y0: y + (sh ? 2.85 : 2.5), y1: y + (sh ? 2.85 : 2.5) }); });
+    var S = RP.Shops && RP.Shops.sets; for (k in S) { var t = S[k], a = t.signs; if (!a || Math.abs(t.x - x) > 140 || Math.abs(t.z - z) > 140) continue; for (i = 0; i < a.length; i += 20) if (a[i + 7] > 1.5 && Math.abs(a[i] - x) + Math.abs(a[i + 2] - z) < 11) sheets.push({ x: a[i], z: a[i + 2], s: Math.sin(a[i + 3]), c: Math.cos(a[i + 3]), a: -a[i + 4] / 2, b: a[i + 4] / 2, d: a[i + 6], y0: a[i + 1] + a[i + 5] - 0.05, y1: a[i + 1] - 0.02 }); }
+  }
+  // how far from o along d (length L) the first of them is, 0 for none; r is kept free before it
+  function under(o, d, L) {
+    var best = 0; for (var i = 0; i < sheets.length; i++) {
+      var h = sheets[i], x = o.x - h.x, z = o.z - h.z, u = x * h.s + z * h.c, v = x * h.c - z * h.s, du = d.x * h.s + d.z * h.c, dv = d.x * h.c - d.z * h.s, k = (h.y1 - h.y0) / h.d, den = d.y - k * du; if (Math.abs(den) < 1e-4) continue;
+      var t = (h.y0 + k * u - o.y) / den; if (t <= 0 || t > L || best && t >= best) continue; var U = u + du * t, V = v + dv * t; if (U > -0.1 && U < h.d + 0.1 && V > h.a - 0.1 && V < h.b + 0.1) best = t;
+    } return best;
   }
 
   C.reset = function (p) { C.yaw = p.yaw; C.pitch = -0.1; first = true; C.auto = C.pref; C.side = C.pref; C.dip = 0; C.lock = null; C.recP = C.recY = 0; C.kickP = C.kickY = 0; };
@@ -312,6 +328,7 @@
       _to.subVectors(want, _from); var L = _to.length(); _to.divideScalar(L || 1);
       var hit = W.ray(_from.x, _from.y, _from.z, _to.x, _to.y, _to.z, L + CAM_R, CAST);
       cut = hit ? L - Math.max(0.05, hit.t - CAM_R) : 0;
+      hang(cur.x, cur.z, dt); if (sheets.length) { var un = under(_from, _to, L + CAM_R); if (un) cut = Math.max(cut, L - Math.max(0.05, un - CAM_R)); }
       // feelers 17 and 34 degrees to each side: what they meet brings the camera part of the way in before it has to be
       var soft = 0; if (!p.aiming) for (var fi = 0; fi < 4; fi++) {
         var fa = FEEL[fi], fc = Math.cos(fa), fs = Math.sin(fa), fh = W.ray(_from.x, _from.y, _from.z, _to.x * fc + _to.z * fs, _to.y, _to.z * fc - _to.x * fs, L, CAST);
@@ -321,6 +338,12 @@
       C.dCut = cut > C.dCut ? cut : M.damp(C.dCut, cut, 5, dt);
       want.copy(_from).addScaledVector(_to, Math.max(0.05, L - C.dCut));
       if (!p.vehicle && L - C.dCut < 1.3) want.y += (1.3 - L + C.dCut) * 0.3;   // close behind him: over the shoulder from above, so he isn't all there is to see
+      // a car's roof or a low wall between the camera and your chest: look over it from higher up
+      var lf = 0; if (!p.aiming && !cover && !p.vehicle && p.state === 'move' && L - C.dCut > 1.2) {
+        _to.set(tgtPos.x - want.x, tgtPos.y + 0.95 - want.y, tgtPos.z - want.z); var ll2 = _to.length(); _to.divideScalar(ll2 || 1);
+        if (W.ray(want.x, want.y, want.z, _to.x, _to.y, _to.z, ll2 - 0.3, CAST)) { lf = 0.85; var up = W.ray(want.x, want.y, want.z, 0, 1, 0, lf + CAM_R, CAST); if (up) lf = Math.max(0, up.t - CAM_R); _to.set(0, 1, 0); up = sheets.length ? under(want, _to, lf + CAM_R) : 0; if (up) lf = Math.min(lf, Math.max(0, up - CAM_R)); }
+      }
+      C.lift = M.damp(C.lift || 0, lf, 5, dt); want.y += C.lift;
       want.y -= C.dip;
       pushOut(want, CAM_R * 0.9);
       // round a corner the way out over the shoulder and back can be clear while the straight line to his head isn't:

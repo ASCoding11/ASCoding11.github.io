@@ -113,3 +113,10 @@ The fire escapes the city draws are now real: Space or E at the foot of the drop
 - With somebody after you, a wall between you and them beats the nearest wall.
 - Anything solid in the street that is big enough to crouch behind counts as cover for guards too (`js/inside.js`, `W.coverNear`).
 - Test: `tests/cover-check.js` (`SEED`, `IN`, `V=1`). At 20 random corners the nearest real cover is still further than four steps from about half the sides. That needs things at the corners (a mailbox, news boxes, a signal cabinet), which the streets place.
+
+## The camera in narrow places
+
+- Scaffold decks, awnings and canopies have no box; the camera keeps its own list of them (`hang`, `under` in `js/camera.js`), so it stays under them with you. The floors of fire escapes stop it too.
+- A car's roof or a low wall between the camera and your chest lifts the view up to 0.85 m (not while aiming or in cover).
+- With your back to a wall the camera comes in over your shoulder and you leave the picture.
+- Test: `tests/tight-check.js` draws every view with you and without, and counts the pixels that are you.
