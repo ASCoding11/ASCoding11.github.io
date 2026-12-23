@@ -28,6 +28,9 @@
     skin(0, 1, 0, c, 'gloss'); var t = R(1, 0.06); S.panel(g, t[1], t[0], t[3], t[2], sc(c, 1.02), 'paint'); if (g1) { skin(g0, g1, 0.015, GL, 'gloss', true); if (lit) skin(g0 + (g1 - g0) * 0.3, g0 + (g1 - g0) * 0.62, 0.022, sc(mk.LAMP, 0.3), 'glow', true); }
   }
   function rail(g, A, z0, z1, h, n, m, end) { var i, s, P; for (s = -1; s < 2; s += 2) { P = []; for (i = 0; i <= n; i++) { var z = z0 + (z1 - z0) * i / n, a = A.at(z); P.push([s * (a[0] - 0.08), a[1] + h, z]); if (m > 3) bar(g, [s * (a[0] - 0.08), a[1] - 0.03, z], [s * (a[0] - 0.08), a[1] + h, z], 0.014, 4, ALU, 'steel'); } S.tube(g, P, 0.016, m, ALU, 'steel'); if (m > 3) S.tube(g, P.map(function (p) { return [p[0], p[1] - h / 2, p[2]]; }), 0.008, 3, ALU, 'steel'); if (end) end(P[P.length - 1]); } }
+  // a telescope for a quarter, on its post, looking out over +z
+  mk.def('viewer', [function (g) { var G = [0.30, 0.32, 0.33], i; S.lathe(g, 0, 0, [[0.2, 0], [0.2, 0.05], [0.07, 0.12], [0.06, 1.05], [0.12, 1.12]], 10, G, 'paint'); mk.box(g, 0, 1.32, 0, 0.3, 0.32, 0.26, G, 'paint'); [-0.09, 0.09].forEach(function (x) { mk.bar(g, [x, 1.36, -0.22], [x, 1.34, 0.3], 0.065, 9, G, 'paint'); mk.bar(g, [x, 1.34, 0.3], [x, 1.34, 0.31], 0.05, 9, [0.01, 0.012, 0.015], 'gloss'); }); mk.box(g, 0, 1.12, 0.14, 0.12, 0.1, 0.04, mk.YELLOW, 'paint'); mk.box(g, 0, 0.08, -0.35, 0.42, 0.16, 0.34, G, 'stone'); },
+    function (g) { mk.box(g, 0, 0.55, 0, 0.12, 1.1, 0.12, [0.3, 0.32, 0.33], 'paint'); mk.box(g, 0, 1.33, 0.02, 0.3, 0.32, 0.5, [0.3, 0.32, 0.33], 'paint'); }], [16, 110], { rad: 0.9, cy: 0.7 }, { hx: 0.16, hz: 0.2, h: 1.5, mat: 'metal', see: true });
   RP.Boatyard = { hull: hull, house: house, rail: rail };   // (landings.js builds its ferry with them)
   function sloop(c, cover) {
     return [0, 1, 2].map(function (d) { return function (g) {
