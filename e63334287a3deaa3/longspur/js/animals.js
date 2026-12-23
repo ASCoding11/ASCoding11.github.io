@@ -280,24 +280,30 @@ for (const k in K) K[k].id = k;
 // surf: roughness, how furry, how much pattern. Patterns: 1 stripes across the limb, 2 giraffe net, 3 rosettes, 4 spots.
 // ---------- Longspur's own: horses, cattle, bison, coyote, jackrabbit ----------
 const ZB = K.zebra;
-// A horse is the zebra's build, bigger and plain coloured, with a full mane and tail. tack: a striped blanket, a stock
-// saddle with stirrups and a bedroll, and a halter. o: body, top, belly, muz, leg, mane, sock, blaze, blanket, blanket2
+// A horse stands on the zebra's frame with a stock horse's build: a deep chest, round quarters, a heavy neck, a longer
+// head and thick legs, and it is a good deal bigger, so its back is level with a rider's eyes when he stands beside it.
+// tack: a striped blanket, a stock saddle with stirrups and a bedroll, and a halter.
+// o: body, top, belly, muz, leg, mane, sock, blaze, blanket, blanket2
+const HB = [B(-.86, 1.12, .95, .07, 0), B(-.8, 1.27, .8, .2, 0), B(-.6, 1.36, .68, .285, 0), B(-.25, 1.3, .64, .285, .3), B(.1, 1.29, .62, .288, .7), B(.4, 1.37, .6, .26, 1),
+  N(.6, 1.13, 25, .245, .285, .19, 1.4), N(.74, 1.3, 45, .195, .21, .135, 2), N(.88, 1.48, 48, .158, .166, .106, 2.6), N(.99, 1.6, 38, .132, .138, .094, 3.3), N(1.08, 1.67, 5, .118, .13, .094, 4), N(1.17, 1.65, -30, .102, .122, .09, 4),
+  N(1.28, 1.56, -40, .08, .1, .07, 4), N(1.4, 1.45, -42, .064, .072, .058, 4), N(1.47, 1.385, -42, .055, .055, .055, 4), N(1.5, 1.355, -42, .024, .024, .028, 4)];
+const HL = { f: { top: 1.1, z: .38, x: .155, r: 1.24, sh: 1.42 }, h: { top: 1.14, z: -.6, x: .15, r: 1.24, th: 1.45 } };
 function horse(name, o, tack) {
   const body = (q) => { if (q.k > 3.8) { if (o.blaze && Math.abs(q.x) < .026 && q.ny > .15 && q.z > 1.08 && q.z < 1.42) return '#ece6da'; return mix(o.body, o.muz || '#1c1714', smooth(1.33, 1.44, q.z)); }
     const c = mix(mix(o.body, o.belly || o.body, smooth(-.2, -.9, q.ny)), o.top || o.body, .6 * smooth(.3, 1, q.ny)); return mix(c, '#000000', .06 + .1 * n3(q.x * 7, q.y * 7, q.z * 5)); };
-  return { name, size: 1.14, horse: true, tack: !!tack, body: ZB.body, legs: ZB.legs, J: ZB.J, eye: ZB.eye, nose: ZB.nose, hoof: o.hoof || '#1a1512', fur: .5,
+  return { name, size: 1.24, horse: true, tack: !!tack, body: HB, legs: HL, J: ZB.J, eye: [.085, 1.662, 1.19, .019], nose: ZB.nose, hoof: o.hoof || '#1a1512', fur: .5,
     legCol: (q) => (o.sock && q.y < .3 ? '#e6dfd2' : mix(o.leg || o.body, o.body, smooth(.4, .8, q.y))), col: body,
     more: (put, c) => { put(ear('earL', .06, 1.75, 1.04, .15, .045, -.1, .3, o.body, '#2a241f')); put(ear('earR', -.06, 1.75, 1.04, .15, .045, -.1, .3, o.body, '#2a241f'));
       put(c.crest(5.3, 10.9, .13, .032, o.mane)); put(tuft(.98, -.84, 1.12, o.mane, c, 2.3));
       if (!tack) return;
-      const bl = [2.5, 2.9, 3.3, 3.7, 4.1, 4.4].map((t) => { const r = ringAt(ZB.body, t); r[4] += .016; r[5] += .016; r[6] += .016; return r; }), z0 = bl[0][2], z1 = bl[5][2], b1 = o.blanket || '#8f2f25', b2 = o.blanket2 || '#2b2f3a';
+      const bl = [2.5, 2.9, 3.3, 3.7, 4.1, 4.4].map((t) => { const r = ringAt(HB, t); r[4] += .016; r[5] += .016; r[6] += .016; return r; }), z0 = bl[0][2], z1 = bl[5][2], b1 = o.blanket || '#8f2f25', b2 = o.blanket2 || '#2b2f3a';
       put(skin(bl, BODY, c.o({ fur: 0, rough: .9, col: (q) => (q.v > -.12 ? (Math.abs(q.z - z0) < .04 || Math.abs(q.z - z1) < .04 || Math.sin(q.z * 46) > .55 ? b2 : b1) : Math.abs(q.z - (z0 + z1) / 2 - .06) < .05 ? '#2a1d14' : body(q)) })));
       const lea = '#5a3320', dark = '#2f1c12', sad = (g, bone, col, r) => put(part(g, bone || 'chest', col || lea, { rough: r || .62 }));
-      sad(MK.at(MK.ball(.17, .05, .25, 10), 0, 1.335, -.13)); sad(MK.at(MK.ball(.278, .2, .2, 10), 0, 1.15, -.12), 'chest', dark); sad(MK.at(MK.ball(.075, .07, .05, 8), 0, 1.385, .1)); sad(MK.at(MK.ball(.024, .05, .024, 6), 0, 1.455, .11), 'chest', dark);
+      sad(MK.at(MK.ball(.17, .05, .25, 10), 0, 1.335, -.13)); sad(MK.at(MK.ball(.3, .2, .2, 10), 0, 1.15, -.12), 'chest', dark); sad(MK.at(MK.ball(.075, .07, .05, 8), 0, 1.385, .1)); sad(MK.at(MK.ball(.024, .05, .024, 6), 0, 1.455, .11), 'chest', dark);
       sad(MK.at(MK.ball(.155, .085, .04, 8), 0, 1.395, -.37)); sad(MK.tube([[-.21, 1.375, -.47], [0, 1.39, -.47], [.21, 1.375, -.47]], .058, 8), 'root', '#7a735f', .95);
-      both([[[[.275, 1.2, -.1], [.305, .95, -.08], [.305, .74, -.07]], .016, 5]], (g) => sad(g, 'chest', dark)); for (const sd of [1, -1]) sad(MK.at(MK.ball(.05, .022, .075, 6), sd * .305, .72, -.05), 'chest', '#3b3a38', .4);
-      const nb = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * TAU; nb.push([Math.cos(a) * .071, 1.555 + Math.sin(a) * .092 * .77, 1.29 + Math.sin(a) * .092 * .64]); } sad(MK.tube(nb, .009, 4), 'head', dark);
-      both([[[[.068, 1.56, 1.29], [.086, 1.64, 1.17], [.072, 1.745, 1.03]], .008, 4]], (g) => sad(g, 'head', dark)); } };
+      both([[[[.29, 1.2, -.08], [.318, 1.02, .04], [.322, .87, .13]], .016, 5]], (g) => sad(g, 'chest', dark)); for (const sd of [1, -1]) sad(MK.at(MK.ball(.05, .022, .075, 6), sd * .322, .845, .15), 'chest', '#3b3a38', .4);
+      const nb = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * TAU; nb.push([Math.cos(a) * .078, 1.555 + Math.sin(a) * .102 * .77, 1.29 + Math.sin(a) * .102 * .64]); } sad(MK.tube(nb, .009, 4), 'head', dark);
+      both([[[[.075, 1.56, 1.29], [.095, 1.64, 1.17], [.08, 1.752, 1.03]], .008, 4]], (g) => sad(g, 'head', dark)); } };
 }
 const COATS = { bay: { body: '#6b3f22', top: '#5a341c', belly: '#7a4a2a', leg: '#17120f', mane: '#15110e', blaze: 1, blanket: '#8f2f25', blanket2: '#2b2f3a' },
   chestnut: { body: '#8a4a25', top: '#7a3f1f', belly: '#96552d', leg: '#7a3f1f', mane: '#6d3618', sock: 1, blaze: 1, blanket: '#31506b', blanket2: '#d8cfb8' },

@@ -75,6 +75,19 @@ function travel(p, dx, dz, r, tall, slope, deep, nofloor) {
 }
 folk.travel = travel;
 
+// A rider's leg goes round the horse: the ankle to a place beside its barrel (`to`, in the world), the knee forward and
+// `out` to the side, the foot level with the heel down. The same two-bone reach MK.reach does for an arm.
+const LT = new T.Vector3(), LA = new T.Vector3(), LB = new T.Vector3(), LC = new T.Vector3(), LM1 = new T.Matrix4(), LM2 = new T.Matrix4(), LIM = new T.Matrix4(), LQ = new T.Quaternion(), LQ2 = new T.Quaternion(), LE = new T.Euler(0, 0, 0, 'YXZ');
+function basis(m, a, b) { a.normalize(); b.addScaledVector(a, -a.dot(b)).normalize(); LC.crossVectors(a, b); return m.makeBasis(a, b, LC); }
+function legTo(rig, left, to, out) {
+  const B = rig.B, th = left ? B.thL : B.thR, kn = left ? B.knL : B.knR, ft = left ? B.ftL : B.ftR, l1 = rig.thigh, l2 = rig.shin, sg = left ? 1 : -1;
+  B.hips.updateWorldMatrix(true, false); LIM.copy(B.hips.matrixWorld).invert(); LT.copy(to).applyMatrix4(LIM).sub(th.position);
+  const d = clamp(LT.length(), Math.abs(l1 - l2) + 0.02, l1 + l2 - 0.004), e = PI - Math.acos(clamp((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2), -1, 1));
+  basis(LM1, LA.set(0, -l1 - l2 * Math.cos(e), -l2 * Math.sin(e)), LB.set(0, 0, 1)); basis(LM2, LA.copy(LT), LB.set(sg * out, 0.1, 1));
+  th.quaternion.setFromRotationMatrix(LM2.multiply(LM1.transpose())); kn.rotation.set(e, 0, 0);
+  kn.updateWorldMatrix(true, false); kn.getWorldQuaternion(LQ).invert(); rig.g.getWorldQuaternion(LQ2); ft.quaternion.copy(LQ).multiply(LQ2).multiply(LQ2.setFromEuler(LE.set(-0.16, sg * 0.3, 0)));
+}
+
 // ---------- a person ----------
 class Actor {
   constructor(look, x, z, a) {
@@ -121,6 +134,9 @@ class Actor {
       P.float = true; P.ll = P.rl = 1.02 - 0.1 * gal; P.lz = P.rz = 0.42; P.lk = P.rk = 1.12 + 0.12 * gal; P.lf = P.rf = 0.25; P.sx = 0.06 + 0.2 * gal + 0.03 * bob * mv; P.cx = 0.05 + 0.12 * gal; P.nx = -0.1 - 0.3 * gal; P.up = (0.02 + 0.05 * gal) * (0.5 + 0.5 * bob) * mv;
       P.la = 0.62 + 0.1 * gal; P.ra = 0.62 + 0.1 * gal; P.le = 1.0; P.re = 1.0; P.lo = 0.12; P.ro = 0.12; P.cy = 0;
       MK.pose(rig, P, ease(12, dt)); m.seat.getWorldPosition(V1); g.position.set(V1.x, V1.y - 0.5 * H, V1.z); const tw = this.aimK > 0.3 ? clamp(wrap(this.aimYaw - m.a), -2.2, 2.2) : 0; g.rotation.set(-m.g.rotation.x * 0.6, m.a + tw * 0.75, 0); this.a = m.a + tw;
+      // the legs stay round the horse whichever way the body turns: ankles beside the barrel, a little higher and further back at a gallop
+      g.updateMatrixWorld(true); const lo = 0.322 * m.size, ct = Math.cos(tw * 0.75), st = Math.sin(tw * 0.75);
+      for (let sd = 1; sd >= -1; sd -= 2) { const lx = sd * lo, lz = 0.25 - 0.07 * gal; legTo(rig, sd > 0, V2.set(lx * ct - lz * st, rig.hipY - 0.6 + 0.05 * gal, lx * st + lz * ct).applyMatrix4(g.matrixWorld), 0.55); }
     } else {
       if (this.sp > 0.18) { this.phase += MK.cadence(this.sp, H) * dt; MK.stride(P, this.phase, this.sp, { back: this.back }); } else MK.idle(P, t);
       const cr = Math.max(this.cower, this.crouch * 0.7);
