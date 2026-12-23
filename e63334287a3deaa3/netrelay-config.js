@@ -16,7 +16,7 @@ NetRelay.config({ url: 'wss://us-ewr-5c9eb0da.colyseus.cloud' });
     cl: 'Slither Snake', pa: 'Patch Attack', ss: 'Slipstream', bb: 'Boostball', kw: 'Kartwheel', sc: 'Shell Crackers', br: 'Backrooms 1v1',
     dz: 'Battle Royale', bs: 'Blockstorm', vq: 'Sky Duel', hm: 'Hail Mary', up: 'Updraft', tw: 'Spire',
     ko: 'Tumble Trials', sr: 'Turbo Trail', er: 'Escapade', cf: 'Chromaflage', hp: 'Hush Pools', qg: 'Putt Putt',
-    gd: 'Lokop', lh: 'Tower Defense', bf: 'Bed Battles', mo: 'WWII: Frontline', rs: 'Rimshot', gr: 'Curb Club', df: 'Slide Squad', wp: 'Wet Paint'
+    gd: 'Lokop', lh: 'Tower Defense', bf: 'Bed Battles', mo: 'WWII: Frontline', rs: 'Rimshot', gr: 'Curb Club', df: 'Slide Squad', wp: 'Wet Paint', fp: 'Full Paddock'
   };
   // Rumble Karts' rooms have no prefix (rooms/lobby-2, rooms/maple42).
   var RELAY_RUMBLE_KARTS = true;
