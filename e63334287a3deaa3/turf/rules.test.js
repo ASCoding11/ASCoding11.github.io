@@ -33,6 +33,11 @@ T('patch inside another land is not swallowed by a far loop',()=>{const S=mk(),a
 T('edge: slide round the whole hoop, corners get claimed',()=>{for(const sh of['round','square','ring']){const S=mk({shape:sh}),a=put(S,'a',0,-700,Nn);run(S,a,[[Nn,300],[E,400],[W,700]]);for(let i=0;i<S.grid.length;i++);assert(Math.max(P.edge(sh,a.x,a.y))<=-P.EDGE+.01);if(a.alive)check(S)}});
 T('team: base cannot be taken, team-mates pass through',()=>{const S=mk({mode:'team',shape:'round'}),a=put(S,'a',300,-200,Sx,{team:1}),c=P.addBody(S,{id:'c',team:1}),b=P.addBody(S,{id:'b',team:2});P.spawn(S,c);P.spawn(S,b);c.driven=b.driven=true;const n=S.count[2];
   a.driven=true;const bx=S.bases[2].x;P.disc(S,-300,0,350,k=>P.give(S,k,1));P.recount(S);a.x=0;a.y=0;const go=[];for(let x=0;x<=880;x+=5)go.push([x,-160,0]);for(let y=-155;y<=160;y+=5)go.push([880,y,Sx]);for(let x=875;x>=0;x-=5)go.push([x,160,W]);for(const p of go){a.q.push(p);P.step(S)}assert(a.alive);for(let k=0;k<S.lock.length;k++)if(S.lock[k])assert.equal(S.grid[k],S.lock[k]);check(S)});
+T('safe for the first seconds: no snip then, a snip after',()=>{
+  for(const wait of [60,200]){const S=mk({calm:3});const a=put(S,'a',-300,0,-Math.PI/2),b=put(S,'b',300,0,Math.PI/2);for(let i=0;i<wait;i++){a.want=b.want=i/8;P.step(S)}
+    a.out=true;a.tr=[-120,-200,-120,-150,-120,-100,-120,-50,-120,0,-120,50];a.tb=[-120,-200,-120,50];a.x=-120;a.y=60;a.h=a.want=Math.PI/2;b.x=-100;b.y=-100;b.h=b.want=Math.PI;b.out=false;b.tr=[];
+    for(let i=0;i<12;i++)P.step(S);assert.equal(a.alive,wait===60)}
+});
 T('same seed, same match',()=>{const h=()=>{const S=mk({seed:9});for(let i=0;i<8;i++){const b=P.addBody(S,{id:'b'+i,bot:true});P.spawn(S,b)}for(let i=0;i<4000;i++)P.step(S);let q=0;for(const o of S.grid)q=(q*31+o)|0;return q+':'+S.bodies.map(b=>b.x).join()};assert.equal(h(),h())});
 // fuzz
 const N=+process.argv[2]||9;let ko={},len=0,steps=0,worst=0,tot=0,maxS=[],evs=0;const t0=Date.now();

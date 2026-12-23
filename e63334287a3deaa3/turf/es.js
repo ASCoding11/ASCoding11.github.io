@@ -38,6 +38,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'You claimed': 'Tomaste', 'Biggest loop': 'Mayor vuelta', 'Times snipped': 'Te cortaron', 'New best!': '¡Nuevo récord!', 'Most land': 'Máximo', 'Time': 'Tiempo',
   'Your land through the round': 'Tu tierra durante la ronda', 'New creature: {n}': 'Criatura nueva: {n}', 'New ribbon: {n}': 'Cinta nueva: {n}',
   'Play again': 'Jugar otra vez', 'Next round in {n}': 'Otra ronda en {n}', 'Menu': 'Menú',
+  'While the white ring is round you, just after a start, nobody can snip you.': 'Mientras tengas el anillo blanco, justo después de empezar, nadie puede cortarte.',
   // pause
   'Paused': 'En pausa', "The arena keeps going while you're here.": 'La arena sigue mientras estás aquí.', 'The arena is waiting for you.': 'La arena te espera.',
   'You run this room. Changes start a new round.': 'Tú manejas esta sala. Los cambios empiezan una ronda nueva.', 'Bots on': 'Con bots', 'No bots': 'Sin bots',
