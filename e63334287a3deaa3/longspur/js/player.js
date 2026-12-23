@@ -46,7 +46,7 @@ pl.unlock = () => { if (document.pointerLockElement && document.exitPointerLock)
 // ---------- you and your horse ----------
 pl.spawn = function (x, z, a) {
   if (pl.a) pl.a.remove(); const s = LS.save;
-  const p = pl.a = new folk.Actor({ seed: 77, hat: '#5a4632', vest: '#4b3a2c', shirt: '#b8a98c', pants: '#3a3530', boots: '#3a2618', skin: '#c68a62', hair: '#3d2b1c', beard: 0.45, holster: 1, detail: 2, hp: TU.player.hp, team: 'player', name: 'you' }, x, z, a || 0);
+  const p = pl.a = new folk.Actor({ seed: 77, hat: '#5a4632', vest: '#4b3a2c', shirt: '#b8a98c', pants: '#3a3530', boots: '#3a2618', skin: '#c68a62', hair: '#3d2b1c', beard: 0.45, holster: 1, detail: 2, hp: TU.player.hp, team: 'player', name: 'you', moves: 'drifter' }, x, z, a || 0);
   p.hp = clamp(s.hp || TU.player.hp, 20, TU.player.hp); p.lastHurt = -99; pl.slot = s.guns[pl.slot] ? pl.slot : 'revolver'; p.setGun(pl.slot); pl.yaw = (a || 0) + PI; pl.pitch = -0.1; pl.downT = 0; pl.pv.set(x, p.y, z); pl.steadyOn = false; LS.time.scale = 1;
   for (const k of SLOTS) pl.mag[k] = s.guns[k] ? Math.min(LS.guns ? LS.guns.G[k].mag : 6, pl.mag[k] || (LS.guns ? LS.guns.G[k].mag : 6)) : 0;
   LS.focus.set(x, p.y, z); return p;
@@ -84,7 +84,7 @@ LS.system({ name: 'player', order: 20,
       if (want) { v = I.sprint && m.stam > 1 ? gt[4] : I.slow ? (mag > 0.6 ? gt[2] : gt[1]) : mag < 0.45 ? gt[1] : mag < 0.8 ? gt[2] : gt[3]; if (Math.cos(Math.atan2(dx, dz) - m.a) < -0.3 && m.v < 2) v = Math.min(v, gt[2]); }
       m.ctl.v = v; a.mvx = a.mvz = 0; pl.stam = m.stam;
     } else {
-      const sprint = I.sprint && mag > 0.5 && pl.stam > 0 && !aim && a.crouch < 0.5; let v = aim ? TU.player.aim : a.crouch > 0.5 ? TU.player.crouch : sprint ? TU.player.sprint : I.slow ? TU.player.walk : TU.player.jog; v *= mag < 0.5 && !sprint ? Math.max(0.47, mag * 1.6) : 1;
+      const sprint = I.sprint && mag > 0.5 && pl.stam > 0 && !aim && a.crouch < 0.5; const mo = a.mo; let v = aim ? Math.min(TU.player.aim, mo.walk) : a.crouch > 0.5 ? TU.player.crouch : sprint ? mo.sprint : I.slow ? mo.walk : mo.run;      // the speeds the Drifter's own captured walk, jog and sprint cover the ground at v *= mag < 0.5 && !sprint ? Math.max(0.47, mag * 1.6) : 1;
       a.mvx = dx / (mag || 1) * (mag > 0.08 ? v : 0); a.mvz = dz / (mag || 1) * (mag > 0.08 ? v : 0);
       if (sprint && a.sp > 4) { pl.stam = Math.max(0, pl.stam - TU.player.sprintCost * dt); pl.stamT = t; } else if (t - pl.stamT > TU.player.staminaWait) pl.stam = Math.min(TU.player.stamina, pl.stam + TU.player.staminaBack * dt);
     }

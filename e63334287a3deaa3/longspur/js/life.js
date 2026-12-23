@@ -24,14 +24,14 @@ function go(a, x, z, v, stop) { const dx = x - a.x, dz = z - a.z, d = Math.hypot
 // ---------- townsfolk ----------
 function townStep(a, dt) {
   const b = a.data, p = pla(); b.t -= dt;
-  if (b.fear > 0) { b.fear -= dt; if (b.fear > 5) { a.mvx = Math.sin(b.fa) * 4.6; a.mvz = Math.cos(b.fa) * 4.6; a.cower = 0; } else { a.mvx = a.mvz = 0; a.cower = lerp(a.cower, 1, ease(6, dt)); } if (b.fear <= 0) { b.t = 0; } return; }
+  if (b.fear > 0) { b.fear -= dt; if (b.fear > 5) { const fv = lerp(a.mo.run, a.mo.sprint, 0.45); a.mvx = Math.sin(b.fa) * fv; a.mvz = Math.cos(b.fa) * fv; a.cower = 0; } else { a.mvx = a.mvz = 0; a.cower = lerp(a.cower, 1, ease(6, dt)); } if (b.fear <= 0) { b.t = 0; } return; }
   a.cower = lerp(a.cower, 0, ease(5, dt));
   if (b.in) { if (!isNight() || b.owl) { b.in = false; a.hidden = false; b.t = 0; } return; }
   if (b.to) { if (go(a, b.to.x, b.to.z, b.v, 0.7)) { if (b.door) { b.in = true; a.hidden = true; a.mvx = a.mvz = 0; b.to = null; return; } a.face = b.to.a != null ? b.to.a + PI : null; b.to = null; b.t = 3 + rnd() * 12; }
     else { b.st += dt; if (b.st > 1.5) { b.st = 0; const mv = Math.hypot(a.x - b.lx, a.z - b.lz); b.lx = a.x; b.lz = a.z; if (mv < 0.5) { b.to = null; b.t = 0.5; } } } return; }
   if (p && Math.hypot(p.x - a.x, p.z - a.z) < 4) a.face = Math.atan2(p.x - a.x, p.z - a.z);
-  if (b.t <= 0) { const S = LS.town.spots; a.face = null; b.st = 0; b.lx = a.x; b.lz = a.z; b.v = 1.25 + rnd() * 0.5;
-    if (isNight() && !b.owl) { const sh = pick(LS.town.shops.slice(0, 9)); b.to = { x: sh.x, z: sh.z }; b.door = true; b.v = 1.7; return; }
+  if (b.t <= 0) { const S = LS.town.spots; a.face = null; b.st = 0; b.lx = a.x; b.lz = a.z; b.v = a.mo.walk * (0.94 + rnd() * 0.12);
+    if (isNight() && !b.owl) { const sh = pick(LS.town.shops.slice(0, 9)); b.to = { x: sh.x, z: sh.z }; b.door = true; b.v = a.mo.walk * 1.12; return; }
     b.door = false; const near = S.porch.concat(S.street).filter((q) => Math.abs(q.x - a.x) < 75 && Math.hypot(q.x - a.x, q.z - a.z) > 6); b.to = pick(near.length ? near : S.street); }
 }
 function makeTown() {
@@ -53,7 +53,7 @@ function gangStep(a, dt) {
   const dx = p.x - a.x, dz = p.z - a.z, d = Math.hypot(dx, dz);
   if (b.state !== 'fight') {
     a.aiming = false; if (b.los <= 0) { b.los = 0.3 + rnd() * 0.2; const see = (isNight() ? TU.fight.seeNight : TU.fight.see) * (p.crouch > 0.5 ? 0.5 : 1) * (b.asleep ? 0.4 : 1); if (d < see && (d < 6 || (Math.cos(Math.atan2(dx, dz) - a.a) > -0.2 && sees(a, p)))) rouse(a, p); }
-    if (b.post) { if (go(a, b.post.x, b.post.z, 1.4, 1)) { a.face = b.post.a + Math.sin(LS.time.t * 0.3 + b.k * 9) * 0.9; } else a.face = null; } if (m) m.ctl.v = 0; return;
+    if (b.post) { if (go(a, b.post.x, b.post.z, a.mo.walk, 1)) { a.face = b.post.a + Math.sin(LS.time.t * 0.3 + b.k * 9) * 0.9; } else a.face = null; } if (m) m.ctl.v = 0; return;
   }
   a.face = null; if (b.los <= 0) { b.los = 0.22 + rnd() * 0.12; b.can = d < 130 && sees(a, p); if (b.can) { b.seen = LS.time.t; b.lx = p.x; b.lz = p.z; } }
   if (LS.time.t - b.seen > TU.fight.lose && d > 30) { b.state = 'idle'; a.aiming = false; b.post = { x: b.lx, z: b.lz, a: a.a }; if (b.tok) { b.tok = false; firing--; } return; }
@@ -62,11 +62,12 @@ function gangStep(a, dt) {
     const far = d > 30, tang = ty + (b.side > 0 ? 1.25 : -1.25); m.ctl.a = far ? ty : d < 11 ? ty + PI * 0.8 * b.side : tang; m.ctl.v = far ? TU.horse.gaits[4] * 0.86 : TU.horse.gaits[3] * 0.8; if (b.think <= 0) { b.think = 4 + rnd() * 4; if (rnd() < 0.3) b.side = -b.side; }
   } else {
     if (b.think <= 0) { b.think = 1.1 + rnd() * 1.6; const want = lerp(R[0], R[1], b.k), side = (rnd() < 0.5 ? -1 : 1) * (3 + rnd() * 6), gx = b.can ? p.x : b.lx, gz = b.can ? p.z : b.lz, ux = (a.x - gx) / (d || 1), uz = (a.z - gz) / (d || 1);
-      b.gx = gx + ux * want - uz * side; b.gz = gz + uz * want + ux * side; b.gv = !b.can || d > R[1] ? 4.2 : d < R[0] * 0.7 ? 3.2 : 2.1; if (b.can && d > R[0] && d < R[1] && rnd() < 0.35) b.gv = 0; }
+      b.gx = gx + ux * want - uz * side; b.gz = gz + uz * want + ux * side; b.gv = !b.can || d > R[1] ? lerp(a.mo.run, a.mo.sprint, 0.33) : d < R[0] * 0.7 ? a.mo.run : a.mo.walk * 1.35; if (b.can && d > R[0] && d < R[1] && rnd() < 0.35) b.gv = 0; }
     if (b.gv > 0) go(a, b.gx, b.gz, b.gv, 1.2); else a.mvx = a.mvz = 0;
   }
   // aim and fire, a few at a time
   const inReach = b.can && d < R[1] * (m ? 1.1 : 1.35); a.aiming = inReach || (b.can && d < 70); if (a.aiming) { a.aimYaw = ty; a.aimPitch = Math.atan2(p.y + 1.1 - a.y - 1.45, d); }
+  if (a.stun > 0) { a.aiming = false; b.aimT = Math.max(b.aimT, 0.45); if (b.tok) { b.tok = false; firing--; } return; }      // knocked off their aim by a hit: the gun comes down while they stagger, and takes a moment to come back up
   if (b.load > 0) { b.load -= dt; if (b.tok) { b.tok = false; firing--; } return; }
   if (!inReach) { b.aimT = Math.max(b.aimT, 0.35); if (b.tok) { b.tok = false; firing--; } return; }
   if (!b.tok) { if (firing >= life.TOKENS + (b.boss ? 1 : 0)) return; b.tok = true; firing++; b.aimT = Math.max(b.aimT, 0.3 + rnd() * 0.4); }

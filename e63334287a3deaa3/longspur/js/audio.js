@@ -14,7 +14,7 @@
 'use strict';
 const LS = window.LS, { clamp, lerp, smooth, land, gfx } = LS, PI = Math.PI, rnd = Math.random;
 const audio = LS.audio = { ctx: null, on: false };
-let ctx = null, master, sfx, mus, duck, echo, noiseB, plucks = {}, windG, windF, crickG, riverG, fireG, tense, tenseG, stepD = 0, hoofT = 0, hoofN = 0, songT = 6, phrase = null, phraseI = 0, phraseT = 0, fightK = 0, calmT = 0;
+let ctx = null, master, sfx, mus, duck, echo, noiseB, plucks = {}, windG, windF, crickG, riverG, fireG, tense, tenseG, hoofT = 0, hoofN = 0, songT = 6, phrase = null, phraseI = 0, phraseT = 0, fightK = 0, calmT = 0;
 const set = () => LS.save.set, now = () => ctx.currentTime;
 
 function noise(sec) { const n = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return b; }
@@ -88,7 +88,7 @@ function bed(dt) {
   if (!play || !a || a.dead) return;
   if (m) { // hoofbeats: the faster the gait, the closer together and the more of them to a stride
     const v = Math.abs(m.v); if (v > 0.4) { hoofT -= dt; if (hoofT <= 0) { const gal = v > 10, can = v > 6, trot = v > 3, stride = gal ? 0.42 : can ? 0.5 : trot ? 0.34 : 0.56, pat = gal ? [0.07, 0.07, 0.07, stride - 0.21] : can ? [0.11, 0.11, stride - 0.22] : trot ? [stride] : [stride]; SFX.hoof(0.6 + 0.4 * smooth(2, 12, v), (hoofN % 2 ? 0.2 : -0.2), LS.col.kind === 'wood'); hoofT += pat[hoofN % pat.length]; hoofN++; } } else hoofT = 0;
-  } else { const v = a.sp; if (v > 0.5 && !a.fall) { stepD += v * dt; const len = v > 5 ? 1.25 : v > 2.5 ? 0.98 : 0.72; if (stepD > len) { stepD = 0; SFX.step(LS.col.ground(a.x, a.z, a.y + 0.4) > land.h(a.x, a.z) + 0.12 ? 'wood' : 'dirt'); } } else stepD = 0.5; }
+  }
   // other riders close by
   if (LS.folk) for (const h of LS.folk.mounts) { if (h === m || h.dead || !h.rider || Math.abs(h.v) < 3) continue; const d = Math.hypot(h.x - c.x, h.z - c.z); if (d < 70 && rnd() < dt * (3 + Math.abs(h.v) * 0.5)) { const p = place(h.x, h.y, h.z, 26); SFX.hoof(p[0] * 0.8, p[1], false); } }
 }
@@ -110,6 +110,8 @@ audio.wake = function () {
 audio.play = function (name, a, x, y, z, by) { if (!audio.on || ctx.state !== 'running' || !SFX[name]) return; try { SFX[name](a, x, y, z, by); } catch (e) {} };
 LS.on('sfx', audio.play);
 LS.on('hurt', (a) => { if (LS.player && a === LS.player.a) audio.play('hurt'); });
+// your own footfalls, each on the frame the captured step lands (motion.js), on boards or on dirt
+LS.on('step', (who) => { const p = LS.player && LS.player.a; if (who === p && !p.dead && !p.mount && LS.state === 'play') audio.play('step', LS.col.ground(p.x, p.z, p.y + 0.4) > LS.land.h(p.x, p.z) + 0.12 ? 'wood' : 'dirt'); });
 LS.on('jobStart', () => { songT = 1.5; }); LS.on('began', () => { songT = 4; });
 LS.on('horseDown', () => audio.play('snort'));
 for (const ev of ['pointerdown', 'keydown', 'touchend']) addEventListener(ev, () => audio.wake(), { passive: true });
