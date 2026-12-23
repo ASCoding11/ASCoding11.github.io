@@ -53,7 +53,8 @@
   // for materials with windows and other mirrors (needs skyAt, sky.js): the sky, or what stands in the way of it
   L.MIRROR = [
     '#ifndef MIRROR_E', '#define MIRROR_E 1.0', '#endif',   // how soft a rough mirror's edges are
-    'vec3 cityMirror(vec3 p, vec3 r, float lod){',
+    'float mirrorFar = 1e4;',   // how far off the wall is that the last cityMirror met
+    'vec3 cityMirror(vec3 p, vec3 r, float lod){ mirrorFar = 1e4;',
     '  vec3 sky = skyAt(vec3(r.x, max(r.y, 0.015), r.z), lod); sky = mix(sky, hazeAt(r), exp(-max(r.y, 0.0) * 14.0) * 0.85);',
     '  if (uCity.w < 0.5) return sky; if (cityOut(p.xz)) return r.y < 0.0 ? mix(sky, uSkyC * 0.055, 1.0 - exp(r.y * 60.0)) : sky;',
     '  float hit = 0.0, t = 9.0, near = 1.0; vec3 q = p; float l = -log2(uCity2.x);',
@@ -61,6 +62,7 @@
     '    vec3 s = p + r * t; float h = textureLod(tCityH, s.xz * uCity.z, max(0.0, log2(t * 0.09 * (1.0 + lod * MIRROR_E)) + l)).r, k = smoothstep(-0.5, 0.5 + lod * 4.0 * MIRROR_E, (h - s.y) / (1.0 + t * 0.045)) * smoothstep(0.6, 2.4, h);',
     '    if (k > hit) { q = mix(s, q, hit); near = 1.0 - t / 700.0; hit = k; } t *= MIRROR_K;',
     '  }',
+    '  if (hit > 0.5) mirrorFar = length(q - p);',
     // what stands there: masonry with rows of dark windows, in the sun or not
     '  float lit = citySun(q - vec3(r.x, 0.0, r.z) * 6.0, vec3(0.0)) * max(0.0, -dot(normalize(r.xz + 1e-4), uSunDir.xz));',
     '  vec3 alb = mix(vec3(0.30, 0.245, 0.20), vec3(0.36, 0.34, 0.31), fract(sin(dot(floor(q.xz / 34.0), vec2(12.9, 78.2))) * 437.5));',
@@ -146,6 +148,66 @@
     }
     r.setRenderTarget(old); r.autoClear = ac;
   }
+  // Famous buildings stand in front of one another and of the ordinary ones, and each has a long shader. So those near you are drawn twice, like the
+  // walls (facade.js): first only how far away they are, then the picture, once a pixel. At Times Square that is a third of the frame. The screens
+  // there come before the walls they hang on. Called once a frame; a landmark that goes takes its twin with it
+  var first = null, box = new T.Box3();
+  L.first = function () {
+    var M = RP.Landmarks, i, m, f, c = R.camera.position; if (!M || !M.root || !M.mat) return;
+    if (!first) {
+      var own = { uniforms: {}, vertexShader: '', fragmentShader: '' }; M.mat.onBeforeCompile(own);   // (the list of who is seen from near is theirs)
+      first = L.firstMat = new T.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2, fog: false }); first.side = M.mat.side; first.customProgramCacheKey = function () { return 'gb-landmark-first'; };
+      var n = own.uniforms.uNear.value.length / 4; first.onBeforeCompile = function (s) {
+        s.uniforms.uNear = own.uniforms.uNear; s.uniforms.uFarP = own.uniforms.uFarP;
+        s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aS; uniform vec4 uNear[' + n + ']; uniform float uFarP;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (mod(floor(aS.w * 0.5), 2.0) > 0.5 && uNear[int(aS.z + 0.5) / 4][int(aS.z + 0.5) % 4] > 0.5) transformed = vec3(0.0, -50.0, 0.0);').replace('#include <project_vertex>', '#include <project_vertex>\n' + M.SQUEEZE);
+      };
+    }
+    for (i = 0; i < M.root.children.length; i++) {
+      m = M.root.children[i]; if (m.material !== M.mat || m.name === 'landmarks memorial') continue; f = m.userData.first;   // (the memorial's pit is cut out of the ground first of all: fidi.js)
+      if (!f) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); f = m.userData.first = new T.Mesh(m.geometry, first); f.matrixAutoUpdate = false; f.renderOrder = -5; f.name = 'landmarks first'; m.add(f); }
+      f.visible = box.copy(m.geometry.boundingBox).distanceToPoint(c) < 220;
+    }
+    if (RP.Screens && RP.Screens.mesh) RP.Screens.mesh.renderOrder = -2;
+  };
+  // The screens of Times Square in the wet street: the flat pieces of the ones nearest you, sixteen at a time, which the ground's shader meets with its
+  // mirrored ray. Each shows the picture its screen shows just then, as soft as the road is rough. uSp: four a piece: [middle, brightness]
+  // [way it faces x, z, half its width and height] [colour, how much picture] [sheet, x, y, -]
+  var SPN = 16, panels = null, slot = [], spT = 0;
+  L.spots = { uSp: { value: new Float32Array(SPN * 16) }, uSpN: { value: 0 }, tSp: { value: null } };
+  L.SCREENS = ['uniform vec4 uSp[' + SPN * 4 + ']; uniform int uSpN; uniform highp sampler2DArray tSp;',
+    'vec4 screensIn(vec3 p, vec3 r, float rough, float far){ vec4 o = vec4(0.0); int n = uWet > 0.02 ? uSpN : 0; for (int i = 0; i < n; i++) { vec4 a = uSp[i * 4], b = uSp[i * 4 + 1]; float dn = dot(r.xz, b.xy); if (dn > -0.02 || a.w <= 0.0) continue; float t = dot(a.xz - p.xz, b.xy) / dn; if (t <= 0.0) continue;',
+    '  vec2 h = vec2(dot(p.xz + r.xz * t - a.xz, vec2(b.y, -b.x)), p.y + r.y * t - a.y), s = vec2(0.15, 0.2) + t * vec2(0.012 + 0.13 * rough, 0.03 + 0.95 * rough), e = smoothstep(-s, s, b.zw - abs(h)); float k = e.x * e.y * smoothstep(far * 1.2 + 16.0, far * 1.1 + 4.0, t); if (k < 0.003) continue;',
+    '  vec4 c = uSp[i * 4 + 2], d = uSp[i * 4 + 3]; if (c.w > 0.0) { vec2 g = s / b.zw, m = clamp(g * 0.5, 0.03, 0.45), q = clamp(h / b.zw * 0.5 + 0.5, m, 1.0 - m); c.rgb = mix(c.rgb, textureLod(tSp, vec3((d.yz + vec2(q.x, 1.0 - q.y) * 512.0) / 2048.0, d.x), clamp(log2(max(g.x, g.y) * 200.0), 1.0, 6.0)).rgb, c.w); }',
+    '  o += vec4(c.rgb * a.w, 1.0) * k * (1.0 - o.a); } return o; }'].join('\n');
+  function pieces() {   // out of the mesh itself, so that a screen round a corner or on a curve lies where it does
+    var S = RP.Screens, g = S.mesh.geometry, P = g.attributes.position.array, I = g.attributes.aI.array, n = P.length / 12, i, q, last = null, at = 0; panels = [];
+    for (q = 0; q < n; q++) {
+      i = q * 12; var s = S.list[Math.round(I[q * 4])]; if (!s || s.kind > 5) continue; var dx = P[i + 3] - P[i], dz = P[i + 5] - P[i + 2], l = Math.hypot(dx, dz), h = P[i + 7] - P[i + 1]; if (l < 0.3 || h < 0.8 || Math.abs(P[i + 4] - P[i + 1]) > 0.5) continue; dx /= l; dz /= l;
+      if (last && last.s === s && Math.abs(last.x1 - P[i]) + Math.abs(last.z1 - P[i + 2]) < 0.1 && dx * last.dx + dz * last.dz > 0.93) { last.x1 = P[i + 3]; last.z1 = P[i + 5]; } else panels.push(last = { s: s, x0: P[i], z0: P[i + 2], x1: P[i + 3], z1: P[i + 5], dx: dx, dz: dz, y: (P[i + 1] + P[i + 7]) / 2, h: h / 2 });
+    }
+    panels = panels.filter(function (p) { var ex = p.x1 - p.x0, ez = p.z1 - p.z0, l = Math.hypot(ex, ez), k = p.s.kind; p.w = l / 2; p.x = (p.x0 + p.x1) / 2; p.z = (p.z0 + p.z1) / 2; p.nx = -ez / l; p.nz = ex / l; p.k = k === 0 ? 1 : k === 1 ? 0.5 : k === 4 ? 0.8 : k === 5 ? 0.24 : k === 3 ? 0.5 : 0.3; p.a = l * p.h * 2 * p.k * p.s.k; return p.a > 12; });
+    for (i = 0; i < SPN; i++) slot.push({ p: null, k: 0 });
+  }
+  var _sc = [0, 0, 0];
+  L.shine = function (dt) {
+    var S = RP.Screens, f = R.camera.position, U = L.spots, V = U.uSp.value, i, j, p; if (!S || !S.mesh || !S.U) return; U.tSp.value = S.U.tSc.value;
+    if (!(RP.wetU.value > 0.02) || Math.hypot(f.x, f.z) > 700) { U.uSpN.value = 0; return; }
+    if (!panels) pieces(); spT -= dt;
+    if (spT <= 0 || L.now) {   // four times a second: which ones
+      spT = 0.25; var E = R.camera.matrixWorld.elements; for (i = 0; i < panels.length; i++) { p = panels[i]; var dx = f.x - p.x, dz = f.z - p.z, d2 = dx * dx + dz * dz; p.v = d2 > 202500 || dx * p.nx + dz * p.nz < 0.5 ? 0 : p.a / (d2 + 500) * (p.on ? 1.25 : 1) * (0.12 + Math.max(0, (E[8] * dx + E[10] * dz) / Math.sqrt(d2))); }
+      var best = panels.filter(function (q) { return q.v > 0.02; }).sort(function (a, b) { return b.v - a.v; }).slice(0, SPN); panels.forEach(function (q) { q.want = false; }); best.forEach(function (q) { q.want = true; });
+      if (L.now) slot.forEach(function (s) { if (s.p && !s.p.want) { s.p.on = false; s.p = null; } });
+      best.forEach(function (q) { if (q.on) return; for (var j = 0; j < SPN; j++) if (!slot[j].p) { slot[j].p = q; slot[j].k = 0; q.on = true; break; } });
+    }
+    var n = 0, night = RP.Facade.U.uNight.value, tw = S.U.uT.value; for (i = 0; i < SPN; i++) {
+      var s = slot[i]; j = i * 16; if (!s.p) { V[j + 3] = 0; continue; } p = s.p; s.k += ((p.want ? 1 : 0) - s.k) * (L.now ? 1 : 1 - Math.exp(-dt * 5)); if (!p.want && s.k < 0.02) { p.on = false; s.p = null; V[j + 3] = 0; continue; } n = i + 1;
+      var q = p.s, pic = null; S.colour(q, tw, _sc); if (q.kind === 0 && S.U.uHas.value) { var t = tw / q.t + q.seed * 7, A = RP.ScreenMap.ads[q.ads[Math.floor(t) % q.ads.length]]; pic = A && A.pics && RP.ScreenMap.at['p:' + A.pics[0]]; if (pic) { if (!A.rc) A.rc = RP.col(A.c); _sc[0] = A.rc.r; _sc[1] = A.rc.g; _sc[2] = A.rc.b; } }
+      V[j] = p.x; V[j + 1] = p.y; V[j + 2] = p.z; V[j + 3] = s.k * q.k * Math.exp(-Math.hypot(p.x - f.x, p.z - f.z) / 420) * (q.kind === 0 ? 0.95 + 0.4 * night : p.k * (q.kind === 5 ? 0.15 + 1.6 * night : 0.6 + 1.2 * night)); V[j + 4] = p.nx; V[j + 5] = p.nz; V[j + 6] = p.w; V[j + 7] = p.h;
+      V[j + 8] = _sc[0]; V[j + 9] = _sc[1]; V[j + 10] = _sc[2]; V[j + 11] = pic ? 0.65 : 0; if (pic) { V[j + 12] = pic[0]; V[j + 13] = pic[1]; V[j + 14] = pic[2]; }
+    }
+    U.uSpN.value = n;
+  };
   // the light of the moment, for what the shaders work out themselves (mirrored streets, rooms): called by RP.Sky.update
   L.light = function (sun, up) {
     var D = R.sunDir, c = sun.color, k = sun.intensity, U = L.U, d = U.uSunDir.value, s = U.uSunC.value, u = U.uSkyC.value;
