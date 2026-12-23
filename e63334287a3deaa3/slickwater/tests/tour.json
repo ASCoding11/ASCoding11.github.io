@@ -254,5 +254,6 @@
 {"area": "downtown", "name": "Pier 25: sand courts and mini golf", "at": [-140, 26, 4885, -5, -30]},
 {"area": "downtown", "name": "Pier 26, the tide deck", "at": [-300, 9, 4818, 45, -20]},
 {"area": "downtown", "name": "The Elevated Acre", "at": [1262, 12.2, 6276, 10, -4]},
-{"end": "add your views above this line, one a line, each with a comma"}
+{"end": "add your views above this line, one a line, each with a comma"},
+ {"area": "villages", "name": "The old Essex Street market", "at": [1903, 1.7, 3845, 75, 8]}
 ]
