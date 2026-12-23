@@ -48,7 +48,7 @@
     for (i = 1; i < E.length; i++) {
       var w = M.wrap(yawAt(E[i], false) - yawAt(E[i - 1], true)), n = RP.Roads.N[E[i - 1][1] > 0 ? E[i - 1][0].b : E[i - 1][0].a], b = 1e9, at = from; if (Math.abs(w) < 0.62) continue;
       for (j = from; j < Sm.length; j++) { var d = Math.hypot(P[j * 2] - n.x, P[j * 2 + 1] - n.z); if (d < b) { b = d; at = j; } else if (d > b + 200) break; } from = at;
-      var nm = '', k; for (k = i; k < Math.min(i + 3, E.length) && !nm; k++) nm = clean(E[k][0].name); var last = out[out.length - 1], dir = w > 0 ? 'left' : 'right';
+      var nm = '', k; for (k = i; k < Math.min(i + 3, E.length) && !nm; k++) nm = S.nice(clean(E[k][0].name)); var last = out[out.length - 1], dir = w > 0 ? 'left' : 'right';
       if (last && Sm[at] - last.s < 22 && last.dir === dir) { last.dir = 'uturn'; last.name = nm; continue; }                       // (two lefts across a median are a turn back)
       out.push({ s: Sm[at], dir: Math.abs(w) > 2.6 ? 'uturn' : dir, name: nm, x: n.x, z: n.z });
     }
@@ -56,6 +56,10 @@
   }
   function clean(n) { return !n || n === 'Alley' || n === 'Unnamed St' || n === 'Connector' || /Entrance|Exit| Rp | Ramp/.test(n) ? '' : n; }
   S.clean = clean;
+  // 'W 45 St' is how the signs in the street have it; on the screen it reads 'W 45th St', '6th Ave'
+  var said = {}; function th(n) { var a = n % 100, b = n % 10; return n + (a > 10 && a < 14 ? 'th' : b === 1 ? 'st' : b === 2 ? 'nd' : b === 3 ? 'rd' : 'th'); }
+  S.nice = function (n) { return said[n] || (said[n] = !n ? '' : /^Ed Koch|^Queensboro/.test(n) ? 'Queensboro Bridge' : n.replace(/\b(\d+)(?= (St|Av|Pl|Dr)\b)/, function (a) { return th(+a); }).replace(/\bAv\b/, 'Ave').replace('Mac Dougal', 'MacDougal')); };
+  S.corner = function (x, z) { return (RP.Roads.corner(x, z) || '').split(' & ').map(S.nice).join(' & '); };
 
   var askT = 0, offT = 0, idx = 0, drawn = -1, forId = null, wasCar = false;
   // where you are on the line: only a little way on from where you were, so that a loop doesn't jump

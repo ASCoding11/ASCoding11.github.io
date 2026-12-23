@@ -1,0 +1,421 @@
+# id | sort | English name (empty: the one in known.json) | Spanish name (empty: the same) | one line | the same in Spanish
+# sorts: t tower, c church or temple, m museum or gallery, e stage or show, s shop, f food and drink, g city, state and courts, h homes, k school or library, r trains and boats, l hotel, o old building, p park or square, w work
+municipal|g||Edificio Municipal|A palace for clerks, with a gilded figure at the very top.|Un palacio para oficinistas, con una figura dorada en lo más alto.
+surrogate|g||Tribunal de Sucesiones|Where wills are read, under a marble staircase fit for an opera.|Donde se leen los testamentos, con una escalera de mármol digna de una ópera.
+tweed|g|||Built by crooked politicians who padded every bill. Now schools are run from it.|Lo levantaron políticos corruptos que inflaban cada factura. Hoy dirige las escuelas.
+supremeCourt|g||Tribunal del Condado|Six sides and a flight of steps every courtroom drama wants.|Seis lados y unas escaleras que todo drama judicial quiere.
+usCourthouse|g||Tribunal Federal|A temple with a tower on its back and a gold pyramid on that.|Un templo con una torre encima, y sobre ella una pirámide dorada.
+criminalCourts|g||Tribunales Penales|Court runs through the night here. Best seen from outside.|Aquí se juzga hasta de noche. Mejor verlo desde fuera.
+federalPlaza|g||Edificio Federal|Forty floors of forms, dressed as a chessboard.|Cuarenta pisos de formularios, vestidos de tablero de ajedrez.
+pearlCourt|g||Tribunal Moynihan|Two pale curves over the park in Chinatown.|Dos curvas claras sobre el parque de Chinatown.
+policePlaza|g|City Patrol headquarters|Central de City Patrol|A brick cube with small deep windows. They can see you fine.|Un cubo de ladrillo con ventanas hondas. Ellos sí te ven.
+spruce8|h|The rippling tower|La torre ondulada|Steel pressed into folds, like a curtain somebody just touched.|Acero en pliegues, como una cortina que alguien acaba de tocar.
+parkRow15|t|||Once the tallest offices anywhere. The two copper caps still think so.|Fueron las oficinas más altas del mundo. Sus dos cúpulas aún lo creen.
+potter|o|||Dressed in terracotta because the one before it burned down.|Vestido de terracota porque el anterior ardió.
+beekman5|o|||A nine-floor skylit well inside, two green points on top.|Dentro, un patio de luz de nueve pisos; arriba, dos puntas verdes.
+trinity|c||Iglesia de la Trinidad|A brown spire looking straight down Wall Street, with a very old churchyard.|Una aguja parda que mira a Wall Street, con un cementerio muy antiguo.
+stPauls|c||Capilla de San Pablo|The oldest church standing on the island. George Washington had a pew.|La iglesia más antigua en pie de la isla. George Washington tenía su banco.
+wall40|t|||Lost the race for the tallest by a hidden spire uptown.|Perdió la carrera por ser la más alta por una aguja escondida.
+pine70|t|||A stone rocket with a glass lantern for a nose.|Un cohete de piedra con un farol de cristal en la punta.
+exchange20|t|||Stone giants in helmets look down from the corners.|Gigantes de piedra con casco miran desde las esquinas.
+wall1|t|||The limestone hangs in folds. Inside is a room of red mosaic.|La piedra cae en pliegues. Dentro hay una sala de mosaico rojo.
+wall14|t|||The stepped pyramid that everybody copied.|La pirámide escalonada que todos copiaron.
+equitable|t|||So big and so dark at the foot that the city wrote a law about it.|Tan grande y sombrío que la ciudad escribió una ley por su culpa.
+fedReserve|g|Federal Reserve Bank|Banco de la Reserva Federal|A fortress with a great deal of gold under it. Don't even think about it.|Una fortaleza con muchísimo oro debajo. Ni lo pienses.
+liberty28|t|||A plain silver slab on a plaza that sits above the street.|Un bloque plateado y sobrio sobre una plaza elevada.
+broadway140|t|||Black glass, and something red balancing on one corner in front.|Cristal negro y, delante, algo rojo en equilibrio sobre una esquina.
+trinityTwin1|o|||One of two gothic twins, joined high up by a little bridge.|Una de dos gemelas góticas, unidas en lo alto por un puentecito.
+trinityTwin2|o|||The other gothic twin.|La otra gemela gótica.
+wall23|o|The Corner Bank|El Banco de la Esquina|Small, plain and very sure of itself. No sign was ever needed.|Pequeño, sobrio y muy seguro de sí. Nunca necesitó letrero.
+liberty65|o||Cámara de Comercio|A little marble palace for merchants.|Un pequeño palacio de mármol para comerciantes.
+customHouse|m||Antigua Aduana|Four seated giants guard the steps. A museum of Native peoples lives inside.|Cuatro gigantes sentados cuidan la entrada. Dentro hay un museo de pueblos originarios.
+broadway26|t|Oil Trust Building|Edificio del Petróleo|Bends with Broadway below, turns to the grid above, and used to light a lamp for ships.|Abajo se curva con Broadway; arriba se alinea con la cuadrícula y daba luz a los barcos.
+broadway25|o|Ocean Liner Building|Edificio de los Transatlánticos|People bought their passage to Europe in its painted hall.|En su salón pintado se compraban los pasajes a Europa.
+broadway1|o|||Where Broadway starts counting.|Donde Broadway empieza a contar.
+state17|t|||A quarter circle of mirror that catches the whole harbor.|Un cuarto de círculo de espejo que atrapa todo el puerto.
+seton|c||Santuario Seton|A brick house with a curved wooden porch, left over from the 1790s.|Una casa de ladrillo con un porche curvo, resto de la década de 1790.
+ferry|r|Staten Island Ferry|Ferry de Staten Island|Free, orange, every half hour, and the best view of the harbor.|Gratis, naranja, cada media hora y con la mejor vista del puerto.
+maritime|r|Battery Maritime Building|Terminal Marítima de Battery|Green cast iron. The boats to Governors Island leave from here.|Hierro fundido verde. De aquí salen los botes a Governors Island.
+castleClinton|o|||Built to keep ships out. Later it let eight million people in.|Se hizo para frenar barcos. Después dejó entrar a ocho millones de personas.
+pierA|o|||The last of the old piers, with a clock that strikes ship's bells.|El último muelle antiguo, con un reloj que toca campanas de barco.
+plaza1ny|w|||Fifty floors that look like a waffle iron.|Cincuenta pisos que parecen una waflera.
+water55|w|||One of the largest offices anywhere, with a lawn hidden above the street.|Una de las oficinas más grandes, con un césped escondido sobre la calle.
+fraunces|o|||Washington said goodbye to his officers upstairs.|Washington se despidió aquí de sus oficiales, en el piso de arriba.
+stone|f||Calle Stone|Cobbles, low brick houses and tables all down the middle.|Adoquines, casas bajas de ladrillo y mesas por todo el centro.
+delmonico|f|The Rounded Corner|La Esquina Redonda|A restaurant with columns by the door, on a corner like a slice of cake.|Un restaurante con columnas en la puerta, en una esquina como rebanada de pastel.
+hanover1|o||Casa India|A brownstone palace that has been a bank, a cotton exchange and a club.|Un palacio de piedra parda que fue banco, bolsa de algodón y club.
+wall120|t|||A white wedding cake at the river end of Wall Street.|Un pastel de bodas blanco donde Wall Street llega al río.
+schermerhorn|m||Hilera Schermerhorn|Counting houses from the days when bowsprits hung over the street.|Casas de comercio de cuando las proas asomaban sobre la calle.
+pier17|e||Muelle 17|A glass box on the water with concerts on the roof.|Una caja de cristal sobre el agua con conciertos en la azotea.
+tin|f||Mercado de Hojalata|The old fish market, scrubbed clean.|El viejo mercado de pescado, bien lavado.
+fultonMarket|s||Mercado de Fulton|Fish at dawn, once. Films at night, now.|Antes, pescado al alba. Ahora, cine de noche.
+wtc3|t|||The braces run across its sides like the strings of a parcel.|Los tirantes cruzan sus lados como el cordel de un paquete.
+wtc4|t|||Smooth mirror that takes the color of the sky.|Un espejo liso que toma el color del cielo.
+wtc7|t|||A clear glass block with words of light at its foot.|Un bloque de cristal claro con palabras de luz al pie.
+perelman|e|Performing Arts Cube|Cubo de las Artes|Marble cut so thin that the whole box glows after dark.|Mármol tan fino que toda la caja brilla al anochecer.
+stNicholas|c||Santuario de San Nicolás|A small white dome in a garden above the street, lit from inside.|Una pequeña cúpula blanca en un jardín elevado, iluminada desde dentro.
+brookfield1|w|Hudson Place South|Hudson Place Sur|Stone at the foot, all glass by the top.|Piedra abajo, puro cristal arriba.
+brookfield2|w|Hudson Place, the Dome|Hudson Place, la Cúpula|You can tell the four apart by their hats. This one is round.|Las cuatro se distinguen por el sombrero. Esta lo lleva redondo.
+brookfield3|w|Hudson Place, the Pyramid|Hudson Place, la Pirámide|The tallest of the four, with the pointed hat.|La más alta de las cuatro, la del sombrero en punta.
+brookfield4|w|Hudson Place North|Hudson Place Norte|The one with steps on its hat.|La del sombrero escalonado.
+winterGarden|e||Jardín de Invierno|Palm trees under a glass vault, looking out at the boats.|Palmeras bajo una bóveda de cristal, frente a los barcos.
+goldman|w|The Long Curve|La Curva Larga|A very quiet, very expensive tower. No name by the door.|Una torre muy callada y muy cara. Sin nombre en la puerta.
+barclayVesey|t|Telephone Building|Edificio de la Telefónica|A brick mountain. The arcade on Vesey Street has a painted ceiling.|Una montaña de ladrillo. La arcada de Vesey Street tiene el techo pintado.
+church90|g|Church Street Post Office|Correos de Church Street|Two towers' worth of letters.|Dos torres llenas de cartas.
+park30|h|||Limestone, very thin, and much younger than it looks.|Caliza, muy delgada y mucho más joven de lo que parece.
+west90|o|||Gargoyles under a green roof, right at the edge of the site.|Gárgolas bajo un techo verde, justo al borde del recinto.
+west20|h|||Bricks laid like cloth, dark at the foot and light at the top.|Ladrillos puestos como tela, oscuros abajo y claros arriba.
+jewishMuseum|m|Museum of Jewish Heritage|Museo de la Herencia Judía|Six sides and six steps to the roof, facing the harbor. A place to be quiet.|Seis lados y seis escalones en el techo, frente al puerto. Un lugar para guardar silencio.
+leonard56|h|||Glass boxes stacked by somebody in a hurry, sixty floors high.|Cajas de cristal apiladas con prisa, sesenta pisos de alto.
+thomas33|w|The Tower Without Windows|La Torre sin Ventanas|Twenty-nine floors and not one window. It was built for telephone machines.|Veintinueve pisos y ni una ventana. Se hizo para máquinas de teléfono.
+americas32|w|||Cables from across the ocean come up inside.|Por dentro suben cables que cruzan el océano.
+hudson60|w|||The brick changes shade as it climbs, from dark red to pink.|El ladrillo cambia de tono al subir, del rojo oscuro al rosa.
+firehouse8|g|The Tribeca Firehouse|Los Bomberos de Tribeca|One red door and a small crowd taking its picture.|Una puerta roja y un grupito tomándole fotos.
+leonard108|o||Edificio de la Torre del Reloj|The clock at the end was wound by hand, once a week.|El reloj del extremo se daba cuerda a mano, una vez por semana.
+broadway280|o||El Palacio de Mármol|The first department store. Its clocks still hang on the corner.|La primera tienda por departamentos. Sus relojes siguen en la esquina.
+chambers49|o|The Eagle Bank|El Banco del Águila|A savings bank for immigrants, with stained glass over the counters.|Una caja de ahorros para inmigrantes, con vitrales sobre los mostradores.
+harrison2|o|||Butter, cheese and eggs were traded under that tower.|Bajo esa torre se negociaban mantequilla, queso y huevos.
+harrisonRow|h||Casas de Harrison Street|Nine little brick houses. Some came here on wheels.|Nueve casitas de ladrillo. Algunas llegaron sobre ruedas.
+greenwich310|h|||Three towers that get wider as they go up.|Tres torres que se ensanchan al subir.
+confucius|h|||Forty-four curved floors, with a school at the foot.|Cuarenta y cuatro pisos curvos, con una escuela al pie.
+bowery58|o|The Domed Bank|El Banco de la Cúpula|A white dome where Canal Street meets the Bowery.|Una cúpula blanca donde Canal Street se cruza con el Bowery.
+bowery18|o||Casa Mooney|Built in 1789, when this was the edge of town.|De 1789, cuando esto era el borde de la ciudad.
+mahayana|c||Templo Budista|A great golden Buddha sits behind that red front.|Tras esa fachada roja se sienta un gran Buda dorado.
+canal241|o|The Pagoda Corner|La Esquina de la Pagoda|Three roofs, all curling up at the ends.|Tres tejados con las puntas hacia arriba.
+mott25|c||Iglesia de la Transfiguración|Irish, then Italian, then Chinese. Same small church.|Irlandesa, luego italiana, luego china. La misma iglesita.
+pearl375|w|The Blank Slab|El Bloque Mudo|Drivers on the bridge have been complaining about it for fifty years.|Los conductores del puente llevan cincuenta años quejándose de él.
+south252|h|||Blue, eighty floors, and nothing near it even half as tall.|Azul, ochenta pisos, y nada cerca llega ni a la mitad.
+william130|h|||New, though the arches make it look as if it had always been here.|Nueva, aunque sus arcos la hacen parecer de siempre.
+maiden161|h||La Torre Inclinada|It leans a few inches north, so nobody ever moved in.|Se inclina unos centímetros al norte, así que nadie se mudó.
+haughwout|o|||The first building with a passenger elevator, to sell china on five floors.|El primero con ascensor para pasajeros, para vender porcelana en cinco pisos.
+greene72|o||El Rey de Greene Street|Columns in cream-painted iron, bolted together like a kit.|Columnas de hierro color crema, atornilladas como un juego de piezas.
+greene28|o||La Reina de Greene Street|The blue one with the enormous roof.|La azul del techo enorme.
+singer561|o|||Iron lace, red clay and glass, decades ahead of its time.|Encaje de hierro, barro rojo y cristal, décadas adelantado.
+spring101|m|||A sculptor bought all five floors and kept them just so.|Un escultor compró los cinco pisos y los dejó tal cual.
+broadway495|o|||Look up: the roof is a great green copper wave.|Mira arriba: el techo es una gran ola de cobre verde.
+puck|o|||A small gilded figure over the corner, holding a mirror up to you.|Una figurita dorada en la esquina te pone un espejo delante.
+cable|o|||Its cellar once pulled the cable cars along Broadway.|Desde su sótano se tiraba de los tranvías de cable de Broadway.
+centre240|h|Old Police Headquarters|Antigua Central de Policía|A baroque dome over what used to be the cells. Now apartments.|Una cúpula barroca sobre lo que fueron celdas. Hoy son apartamentos.
+oldStPats|c||Antigua San Patricio|The first cathedral, behind a long brick wall. There are catacombs.|La primera catedral, tras un largo muro de ladrillo. Tiene catacumbas.
+bowery130|o|Bowery Savings Bank|Caja de Ahorros del Bowery|A Roman temple for small change.|Un templo romano para el cambio menudo.
+newMuseum|m||Nuevo Museo|Mesh boxes piled a little crooked, on purpose.|Cajas de malla apiladas un poco torcidas, a propósito.
+bowery190|o|The Tagged Bank|El Banco Pintado|One photographer had all seventy-two rooms to himself for years.|Un fotógrafo tuvo para él solo sus setenta y dos cuartos durante años.
+bleecker65|o|||White clay, with angels holding up the roof.|Barro blanco, con ángeles que sostienen el techo.
+cooper|k|||Free lessons for working people. Lincoln made his name in the hall below.|Clases gratis para trabajadores. Lincoln se hizo famoso en su salón de abajo.
+cooper41|k|||Steel mesh with a great tear in it.|Malla de acero con un gran desgarro.
+astor51|w|||Black and faceted. People gave it a villain's nickname.|Negro y tallado en facetas. La gente le puso apodo de villano.
+lafayette445|h|The Green Wave|La Ola Verde|Wavy green glass next to all that brown stone.|Cristal verde ondulado junto a tanta piedra parda.
+publicTheater|e||Teatro Público|It was built as a library. The plays in the park start here.|Se hizo como biblioteca. Aquí nacen las obras del parque.
+colonnade|h|||Four houses left of nine, with columns worn soft by the weather.|Quedan cuatro casas de nueve, con columnas gastadas por el tiempo.
+broadway770|w|The Great Store|El Gran Almacén|A department store that took the whole block.|Un almacén que ocupó toda la manzana.
+grace|c|||The white spire you see from half a mile off, because Broadway bends here.|La aguja blanca que se ve de lejos, porque aquí Broadway se tuerce.
+strand|s|Eighteen Miles|Dieciocho Millas|Used books to the ceiling and carts of them on the sidewalk.|Libros usados hasta el techo y carritos llenos en la acera.
+stMarksChurch|c|||Stuyvesant's own farm chapel stood here. He is still in the wall.|Aquí estaba la capilla de la granja de Stuyvesant. Él sigue en el muro.
+merchant|m||Casa del Comerciante|One family's rooms, left as they were in the 1800s.|Las habitaciones de una familia, tal como estaban en el siglo XIX.
+bowery330|e|||A bank that became a playhouse.|Un banco que se volvió teatro.
+webster|e|||Dancing since 1886, whatever the law said at the time.|Se baila desde 1886, dijera lo que dijera la ley.
+mcsorley|f|The Old Ale House|La Vieja Cervecería|Sawdust on the floor. Two kinds of ale: light and dark.|Aserrín en el suelo. Dos cervezas: clara y oscura.
+katz|f|The Deli on Houston|El Deli de Houston|Take a ticket. Do not lose the ticket.|Toma un boleto. No pierdas el boleto.
+russ|f|The Smoked-Fish Shop|La Tienda de Ahumados|Four generations of slicing salmon very, very thin.|Cuatro generaciones cortando salmón muy, muy fino.
+houston250|h|The Mixed-Up Clock|El Reloj Revuelto|The numbers on the clock are in any order they like.|Los números del reloj están en el orden que quieren.
+orchard97|m||Museo del Tenement|Seven thousand people lived in this one house, a family or so to a room.|Siete mil personas vivieron en esta casa, casi una familia por cuarto.
+eldridge|c||Sinagoga de Eldridge Street|A great blue window full of stars.|Una gran ventana azul llena de estrellas.
+forward|o|||Ten floors and a clock for a newspaper in Yiddish.|Diez pisos y un reloj para un periódico en yidis.
+canal54|l|The Banker's Corner|La Esquina del Banquero|A bank for people fresh off the boat. It failed; the cupola came back.|Un banco para recién llegados. Quebró; la cúpula volvió.
+norfolk105|h|||Blue squares that lean out over the street.|Cuadros azules que se asoman sobre la calle.
+rivington107|l|The Glass Hotel, Rivington|El Hotel de Cristal, Rivington|Glass, twenty floors, in a street of fire escapes.|Cristal y veinte pisos, en una calle de escaleras de incendio.
+sewardLibrary|k||Biblioteca Seward Park|Children once lined down the street here to borrow a book.|Los niños hacían cola en la calle para pedir un libro.
+orensanz|c||Antigua sinagoga, Norfolk Street|One of the oldest synagogues in the city, red as a brick can be.|Una de las sinagogas más antiguas de la ciudad, rojísima.
+bowery335|l|The Hotel on the Bowery|El Hotel del Bowery|Big factory windows on a building that was never a factory.|Grandes ventanas de fábrica en algo que nunca fue fábrica.
+theRow|h|||Brick, white columns and a hundred and ninety years of good manners.|Ladrillo, columnas blancas y ciento noventa años de buenos modales.
+judson|c|||A yellow bell tower. It has always let the dancers in.|Un campanario amarillo. Siempre dejó entrar a los bailarines.
+bobst|k|University Library|Biblioteca de la Universidad|A red cube with a hollow middle twelve floors tall.|Un cubo rojo hueco por dentro, de doce pisos.
+kimmel|k||Centro Estudiantil|The stairs have the best view of the arch.|Desde la escalera está la mejor vista del arco.
+silver|h||Torres de la Universidad|Three concrete towers around one very large face.|Tres torres de concreto alrededor de una cara muy grande.
+fifth1|h|||The tower that stands right behind the arch in every photograph.|La torre que sale justo detrás del arco en cada foto.
+ascension|c||Iglesia de la Ascensión|The doors used to stay open day and night.|Sus puertas quedaban abiertas día y noche.
+presbyterian|c|||A whole lawn on Fifth Avenue, behind an iron fence.|Un jardín entero en la Quinta Avenida, tras una verja.
+jefferson|k||Biblioteca Jefferson Market|It was a courthouse. Voted one of the prettiest buildings in the country.|Fue un tribunal. Lo eligieron entre los edificios más bonitos del país.
+fifth63|k|||Brass outside, and staircases you can watch people climb.|Latón por fuera, y escaleras donde se ve subir a la gente.
+stonewall|o|||In June 1969 people here said no more. A national monument now.|En junio de 1969 aquí dijeron basta. Hoy es monumento nacional.
+dispensary|o|||Three-sided, and on a corner where Waverly Place meets Waverly Place.|De tres lados, donde Waverly Place se cruza con Waverly Place.
+bedford90|h|The Corner from the Sitcom|La Esquina de la Serie|They never filmed here. People come all the same.|Nunca filmaron aquí. La gente viene igual.
+bedford75|h||La casa más estrecha|Nine and a half feet wide. A poet lived in it.|Menos de tres metros de ancho. Vivió aquí una poeta.
+commerce39|h||Las casas gemelas|Two of the same, with a garden between, where the street bends.|Dos iguales con un jardín en medio, donde la calle se curva.
+stLuke|c||San Lucas del Campo|When it was built there really were fields.|Cuando se construyó, de verdad había campo.
+vanguard|e|The Cellar on Seventh|El Sótano de la Séptima|Down fifteen steps to the best-sounding small room in jazz.|Quince escalones abajo, la salita que mejor suena en el jazz.
+macdougal119|f|MacDougal Street cafes|Cafés de MacDougal Street|Coffee downstairs, somebody trying out jokes next door.|Café abajo y, al lado, alguien probando chistes.
+pompeii|c||Nuestra Señora de Pompeya|Bells for a square that smells of bread.|Campanas para una plaza que huele a pan.
+hudson567|f|The Old Corner Tavern|La Vieja Taberna|Poets argued here until closing time.|Aquí discutían los poetas hasta el cierre.
+perry66|h||La escalinata famosa|Somebody lives here. The chain across the steps is for you.|Aquí vive alguien. La cadena de la escalera es por ti.
+chupi|h|||A pink palace from Venice, standing on an old stable.|Un palacio rosa de Venecia sobre un viejo establo.
+perry173|h||Torres de cristal, Perry Street|Clear glass all the way up. Bring curtains.|Cristal claro de arriba abajo. Trae cortinas.
+westbeth|h|||Sound films were first made to talk here. Now artists live in it.|Aquí hablaron por primera vez las películas. Hoy viven artistas.
+jane113|l||El hotel de los marineros|Rooms the size of a cabin. Survivors of the Titanic stayed here.|Cuartos como camarotes. Aquí durmieron sobrevivientes del Titanic.
+whitney|m||Museo Whitney|A ship of pale steel, with stairs on the outside.|Un barco de acero claro, con escaleras por fuera.
+standard|l|The Hotel over the High Line|El Hotel sobre el High Line|It stands on legs so the park can walk under it.|Tiene patas para que el parque pase por debajo.
+hudson675|o||El pequeño flatiron|The triangle at 14th Street, a good deal older than the famous one.|El triángulo de la calle 14, bastante mayor que el famoso.
+washington550|w|||Freight trains used to run in at the third floor.|Los trenes de carga entraban por el tercer piso.
+spring246|l|||Slim, silver and forty-odd floors up from the tunnel traffic.|Delgado, plateado y cuarenta y tantos pisos sobre la fila del túnel.
+spring326|f|The Old Pub, Spring Street|El Viejo Pub, Spring Street|The river once came up to the door. The ghost is called Mickey.|El río llegaba a la puerta. El fantasma se llama Mickey.
+saltShed|g||El Depósito de Sal|Salt for the winter streets, kept in a concrete crystal.|Sal para las calles en invierno, dentro de un cristal de concreto.
+seventh36|w|||Built for sailors, so of course it has portholes.|Se hizo para marineros, así que tiene ojos de buey.
+secondAve189|e||Antiguo teatro yidis|The last of the big houses of the Yiddish Broadway.|El último de los grandes del Broadway yidis.
+avenueB143|h|||Sixteen floors over Tompkins Square, with a pool in the cellar.|Dieciséis pisos sobre Tompkins Square, con piscina en el sótano.
+stMarks96|h||Las casas de la portada|You've seen them on a record sleeve.|Las viste en la portada de un disco.
+decker|o|||Look for the little minaret above Union Square.|Busca el pequeño minarete sobre Union Square.
+conEd|t|The Tower of Light|La Torre de la Luz|The power company's clock tower. Naturally the lights are always on.|La torre del reloj de la eléctrica. Claro, siempre está encendida.
+zeckendorf|h|||Four towers, four lit pyramids.|Cuatro torres, cuatro pirámides con luz.
+unionSouth1|h|The Wall with the Numbers|El Muro de los Números|It is telling the time. Most people never work that out.|Está dando la hora. Casi nadie se da cuenta.
+east17_33|s||Edificio Century|Four floors of books in red brick, right on the market.|Cuatro pisos de libros en ladrillo rojo, junto al mercado.
+parkSouth200|o|||The plain one on the corner of the square.|El sobrio de la esquina de la plaza.
+parkSouth201|l|The Big Sign, Union Square|El Gran Letrero, Union Square|A tall French roof with tall letters on it.|Un alto techo francés con letras altas encima.
+tammany|o|||The old political machine built it. The glass turtle shell came later.|Lo hizo la vieja maquinaria política. El caparazón de cristal vino después.
+siegel|s|The Big Store, Sixth Avenue|El Gran Almacén, Sexta Avenida|"Meet me at the fountain" started here in 1896.|Aquí nació, en 1896, lo de «nos vemos en la fuente».
+oneill|o|||Two gold domes. They were gone for a century before somebody put them back.|Dos cúpulas doradas. Faltaron un siglo, hasta que alguien las repuso.
+ehrich|o|||Iron, painted white, and a block long.|Hierro pintado de blanco, a lo largo de una cuadra.
+limelight|e|The Church That Was a Club|La Iglesia que Fue Discoteca|Pews out, dance floor in. It has settled down since.|Fuera bancos, dentro pista de baile. Ya se calmó.
+stern23|o|||The widest shopfront of its day.|El escaparate más ancho de su época.
+broadway901|o|The Tower on the Corner|La Torre de la Esquina|A tall slate roof over an iron corner on Ladies' Mile.|Un alto techo de pizarra sobre una esquina de hierro en Ladies' Mile.
+broadway881|o|||The roof alone is two floors.|Solo el techo tiene dos pisos.
+fifth200|o|||The gold clock on the sidewalk is older than anybody who sets a watch by it.|El reloj dorado de la acera es más viejo que cualquiera que lo mire.
+metLifeTower|t|The Clock Tower, Madison Square|La Torre del Reloj, Madison Square|Four clocks, each three floors tall, on a tower borrowed from Venice.|Cuatro relojes de tres pisos cada uno, en una torre prestada de Venecia.
+madison11|w|||Meant to have a hundred floors. The money stopped at thirty.|Iba a tener cien pisos. El dinero paró en treinta.
+nyLife|w|The Gold Roof, Madison Square|El Techo de Oro, Madison Square|Under the gold pyramid stood the first Garden.|Bajo la pirámide dorada estuvo el primer Garden.
+madisonOne|h|||Sixty floors, a apartment or so to each.|Sesenta pisos, más o menos un apartamento en cada uno.
+appellate|g||Tribunal de Apelaciones|More statues than some museums, on a very small courthouse.|Más estatuas que algunos museos, en un tribunal muy pequeño.
+armory|g||Cuartel del Regimiento 69|A drill hall that shocked the city with modern art in 1913.|Una sala de instrucción que escandalizó a la ciudad con arte moderno en 1913.
+gilsey|h|||Iron columns, a huge roof and a clock that took a century off.|Columnas de hierro, un techo enorme y un reloj que descansó un siglo.
+nomad|l|The Domed Hotel|El Hotel de la Cúpula|A small gold-topped dome above Broadway.|Una pequeña cúpula rematada en oro sobre Broadway.
+marbleChurch|c|||White marble and an iron fence tied with ribbons.|Mármol blanco y una verja llena de cintas.
+littleChurch|c||La Iglesita de la Esquina|Actors were turned away elsewhere. Here they were welcome.|A los actores los echaban de otras. Aquí eran bienvenidos.
+fifth262|h|||So thin that one apartment fills a floor, or three.|Tan delgada que un apartamento ocupa un piso, o tres.
+east30_15|h|||A bundle of pale reeds, sixty floors high.|Un haz de juncos claros, de sesenta pisos.
+artsClub|m||Club Nacional de las Artes|The heads of poets look out between the windows.|Entre las ventanas asoman cabezas de poetas.
+gramercy36|h|||Two silver knights hold the door.|Dos caballeros plateados cuidan la puerta.
+petes|f|The Gramercy Tavern Corner|La Taberna de Gramercy|During Prohibition you came in through the flower shop.|En la Ley Seca se entraba por la florería.
+stGeorge|c||Iglesia de San Jorge|Two broad brown towers over Stuyvesant Square.|Dos anchas torres pardas sobre Stuyvesant Square.
+stuyTown|h|||A hundred red towers, no streets between, and a lawn in the middle.|Cien torres rojas, sin calles entre ellas, y un césped en medio.
+powerStation|w||Central del East River|When the lights go out downtown, this is why.|Cuando se va la luz en el centro, es por esto.
+copper|h|The Copper Towers|Las Torres de Cobre|Two leaning towers with a swimming pool in the bridge.|Dos torres inclinadas con una piscina en el puente.
+kipsBay|h|||Concrete honeycombs with a garden you would never guess at.|Panales de concreto con un jardín que nadie sospecha.
+bellevue|g|Bellevue Hospital|Hospital Bellevue|The oldest public hospital in the country. It turns nobody away.|El hospital público más antiguo del país. No rechaza a nadie.
+waterside|h|||Four brown towers standing in the river, on rubble shipped over from Bristol nearby.|Cuatro torres pardas plantadas en el río, junto a escombros traídos de Bristol.
+chelseaHotel|l|The Hotel with the Iron Flowers|El Hotel de las Flores de Hierro|Songwriters paid the rent in pictures. The lobby is still full of them.|Los músicos pagaban la renta con cuadros. El vestíbulo sigue lleno.
+londonTerrace|h|||One whole block of apartments. The doormen once dressed as London policemen.|Una manzana entera de apartamentos. Los porteros vestían como policías de Londres.
+seminary|k||Seminario General|A quiet garden inside a very loud city.|Un jardín tranquilo dentro de una ciudad muy ruidosa.
+market|f|Chelsea Market|Mercado de Chelsea|A biscuit factory, now full of lunch.|Una fábrica de galletas, hoy llena de almuerzos.
+eighth111|w|||So big that trucks used to ride up in the elevators.|Tan grande que los camiones subían en ascensor.
+maritimeHotel|l|The Porthole Hotel, Ninth Avenue|El Hotel de los Ojos de Buey, Novena Avenida|White tiles and round windows. It was built for sailors too.|Azulejos blancos y ventanas redondas. También se hizo para marineros.
+dream|l|The Steel Porthole Hotel|El Hotel de Acero|Steel sheets with round holes, one wall tilted.|Chapas de acero con agujeros redondos y un muro inclinado.
+iac|w|The White Sails|Las Velas Blancas|Milky glass, bellied out as if the wind had got in.|Cristal lechoso, hinchado como si le entrara el viento.
+eleventh100|h|||Every pane is tilted its own way, so it glitters.|Cada cristal se inclina a su manera, y todo destella.
+zaha|h|||Steel lines that split and join like tram tracks.|Líneas de acero que se separan y se unen como rieles.
+starrett|w|||Miles of ribbon windows. Trains once ran in downstairs.|Kilómetros de ventanas en cinta. Los trenes entraban por abajo.
+terminalWarehouse|w|||The great arch was for trains; the tunnel behind it for parties.|El gran arco era para trenes; el túnel de atrás, para fiestas.
+west18_515|h|||Bay windows like lanterns, on both sides of the High Line.|Miradores como faroles, a los dos lados del High Line.
+xi|h||Las torres giradas|Two towers turning politely out of each other's way.|Dos torres que giran para no estorbarse.
+west23_515|h|||It leans over the High Line to have a look.|Se inclina sobre el High Line para curiosear.
+empireDiner|f|The Chrome Diner|El Diner Cromado|Black, silver and rounded, like a train that stopped for pie.|Negro, plateado y redondeado, como un tren que paró por pastel.
+joyce|e||Teatro Joyce|Dance, in an old movie house.|Danza, en un viejo cine.
+farley|r|The Train Hall|La Sala de Trenes|Two blocks of columns. The post office shares it with the trains now.|Dos cuadras de columnas. Correos lo comparte ahora con los trenes.
+newYorker|l|The Red Letters Hotel|El Hotel de las Letras Rojas|Nikola Tesla lived on the 33rd floor, with pigeons.|Nikola Tesla vivió en el piso 33, con palomas.
+penn1|w|||A black slab over the busiest station in the country.|Un bloque negro sobre la estación más concurrida del país.
+penn2|w|||Glass and columns, where the commuters pour out.|Cristal y columnas, por donde sale la marea de viajeros.
+bigStore|s|The Biggest Store|La Tienda Más Grande|Some of the escalators are still wooden.|Algunas escaleras mecánicas todavía son de madera.
+martinique|l|The Mansard on Broadway|La Mansarda de Broadway|A French roof with a great many little windows.|Un techo francés con muchísimas ventanitas.
+herald|h|||It was the largest hotel in the world for a while.|Durante un tiempo fue el hotel más grande del mundo.
+mall33|s|The Mall on Herald Square|El Centro Comercial de Herald Square|Glass, neon and somewhere warm to wait.|Cristal, neón y un lugar tibio para esperar.
+fifth365|k|The Limestone Store|El Almacén de Caliza|A department store turned into a university.|Un gran almacén convertido en universidad.
+morgan|m||Biblioteca Morgan|One rich man's books, in three rooms of marble and gold.|Los libros de un hombre rico, en tres salas de mármol y oro.
+fifth401|o|The Venetian Jeweler|El Joyero Veneciano|A palace from the Grand Canal, set down on 37th Street.|Un palacio del Gran Canal, puesto en la calle 37.
+incarnation|c||Iglesia de la Encarnación|Stained glass worth stepping in for.|Tiene vitrales por los que vale la pena entrar.
+unionLeague|o|||Leather chairs and a dress code.|Sillones de cuero y código de vestimenta.
+park3|w|||Orange brick, set at an angle to everything else.|Ladrillo naranja, en diagonal a todo lo demás.
+vanderbilt1|t|||The tallest near the station, with mirrors for floors at the top.|La más alta junto a la estación, con suelos de espejo arriba.
+helmsley|t|The Gate on Park Avenue|La Puerta de Park Avenue|Cars drive straight through it, under a gold lantern.|Los autos la atraviesan bajo un farol dorado.
+east42_60|w|||A gothic crown that lights up opposite the station.|Una corona gótica que se enciende frente a la estación.
+chanin|t|||A bronze band at the foot tells the story of evolution.|Una banda de bronce al pie cuenta la evolución.
+east42_110|e|The Arch on 42nd Street|El Arco de la Calle 42|A savings bank built like a cathedral. Now they hold weddings.|Una caja de ahorros hecha como catedral. Ahora hay bodas.
+graybar|w|||Three iron rats climb the ropes over the door.|Tres ratas de hierro trepan por los cabos sobre la puerta.
+socony|w|The Steel Panels|Los Paneles de Acero|Seven thousand steel panels, pressed so the wind cleans them.|Siete mil paneles de acero, prensados para que el viento los limpie.
+dailyNews|t|||A globe the size of a room turns in the lobby.|En el vestíbulo gira un globo del tamaño de una sala.
+tudorCity|h|||A small town on a ledge over 42nd Street, with its own parks.|Un pueblito en una repisa sobre la calle 42, con sus propios parques.
+ford|m|The Garden Offices|Las Oficinas del Jardín|Twelve floors of offices look into one indoor forest.|Doce pisos de oficinas miran a un solo bosque interior.
+un1|l|||Folded green glass across from the flags.|Cristal verde doblado frente a las banderas.
+unPlaza845|h|||Seventy-two floors of dark glass and no frills whatever.|Setenta y dos pisos de cristal oscuro y ningún adorno.
+mitchell3|l|||Built for women who had just finished college.|Se construyó para mujeres recién graduadas.
+riverHouse|h|||There used to be a yacht landing at the bottom of the garden.|Al fondo del jardín había un muelle para yates.
+park270|w|The Bronze Giant|El Gigante de Bronce|Sixty floors balanced on fans of steel.|Sesenta pisos en equilibrio sobre abanicos de acero.
+madison383|w|||Eight sides and a glass crown.|Ocho lados y una corona de cristal.
+madisonRoosevelt|l|The Clock Hotel, Madison Avenue|El Hotel del Reloj, Madison Avenue|A whole block, with a tunnel to the station.|Una manzana entera, con un túnel a la estación.
+fredFrench|t|||Babylon on Fifth Avenue: griffins and a rising sun in tiles.|Babilonia en la Quinta: grifos y un sol naciente en azulejo.
+fifth597|s|The Iron Bookshop|La Librería de Hierro|Black iron, gold trim and one great arch of glass.|Hierro negro, filo de oro y un gran arco de cristal.
+saks|s|The Store by the Cathedral|La Tienda junto a la Catedral|Flags on the roof. In December the whole wall sings.|Banderas en el techo. En diciembre canta todo el muro.
+olympic|h|||Brown glass, chosen so the cathedral shows in it.|Cristal pardo, para que la catedral se refleje.
+fifth651|s||La mansión del joyero|Swapped for a string of pearls, the story goes.|Dicen que se cambió por un collar de perlas.
+villard|l|The Brownstone Palace|El Palacio de Piedra Parda|A Roman courtyard with a tower standing behind it.|Un patio romano con una torre detrás.
+madison488|w|||White bands and round corners, like a radio.|Bandas blancas y esquinas redondas, como una radio.
+waldorf|l|The Twin Lanterns|Los Faroles Gemelos|Two copper caps, and a railway platform nobody talks about.|Dos remates de cobre y un andén del que nadie habla.
+stBart|c||San Bartolomé|A tiled dome with fifty floors of office behind it.|Una cúpula de azulejos con cincuenta pisos de oficinas detrás.
+lex570|t|The Radio Crown|La Corona de Radio|The top is meant to be radio waves. It nearly crackles.|La cima representa ondas de radio. Casi chisporrotea.
+seagram|t|||Bronze, whisky-colored, and brave enough to leave half its land empty.|Bronce color whisky, y el valor de dejar vacío medio terreno.
+lever|w|||The first glass box on the avenue. All the others followed.|La primera caja de cristal de la avenida. Las demás la siguieron.
+park370|o|||A club with no windows where the courts are.|Un club sin ventanas donde están las canchas.
+park345|w|||A pale giant on a brick step.|Un gigante claro sobre un escalón de ladrillo.
+park425|w|||Three steel blades above the roof.|Tres aletas de acero sobre el techo.
+citigroup|t|The Slanted Roof|El Techo Inclinado|It stands on four legs, in the middle of each side. The corners just hang there.|Se apoya en cuatro patas, en medio de cada lado. Las esquinas cuelgan.
+synagogue|c||Sinagoga Central|Stripes, arches and two onion domes, from 1872.|Franjas, arcos y dos cúpulas bulbosas, de 1872.
+lipstick|w|||Red, round and in three sizes. You'll see why.|Rojo, redondo y en tres tamaños. Ya verás por qué lo llaman lápiz labial.
+bloomingdale|s|The Black-and-White Store|La Tienda Blanca y Negra|Everybody leaves with a brown paper bag.|Todos salen con una bolsa de papel marrón.
+lex731|w|||There is a round courtyard inside that lights up like a stage.|Dentro hay un patio redondo que se ilumina como un escenario.
+madison550|t|||A skyscraper with the top of a grandfather's cupboard.|Un rascacielos con remate de armario de abuelo.
+madison590|w|||A dark wedge with bamboo growing inside.|Una cuña oscura con bambú dentro.
+fifth725|w|The Saw-Toothed Tower|La Torre Dentada|Dark bronze glass that steps back like a staircase, with trees on the steps.|Cristal bronce que retrocede como escalera, con árboles en los peldaños.
+fifth727|s|The Jeweler at 57th|El Joyero de la 57|A figure over the door has carried that clock since 1853.|La figura sobre la puerta carga ese reloj desde 1853.
+fuller|o|||Black stone, white stone, and galleries on most floors.|Piedra negra, piedra blanca y galerías en casi todos los pisos.
+east57_57|l|The Limestone Hotel|El Hotel de Caliza|Slim, pale and very quiet at the door.|Delgado, claro y muy callado en la puerta.
+gm|w|The White Piers and the Cube|Las Columnas Blancas y el Cubo|A glass cube on the plaza, with the shop underneath.|Un cubo de cristal en la plaza, con la tienda debajo.
+sherry|l|The Minaret on Fifth|El Minarete de la Quinta|A slim tower with a clock outside that says meet me here.|Una torre delgada con un reloj afuera para citarse.
+pierre|l|The Copper Roof on the Park|El Techo de Cobre del Parque|In 1972 thieves in dinner jackets emptied the safe boxes. Nobody was hurt.|En 1972 unos ladrones de esmoquin vaciaron las cajas. Nadie salió herido.
+metClub|o||Club Metropolitano|Founded by a banker whose friend was turned down elsewhere.|Lo fundó un banquero porque a un amigo lo rechazaron en otro.
+stRegis|l|The Butler's Hotel|El Hotel de los Mayordomos|Every floor has its own butler.|Cada piso tiene su propio mayordomo.
+pj|f|The Little Brick Bar|El Barcito de Ladrillo|They would not sell, so the tower was built around them.|No quisieron vender, y la torre se hizo a su alrededor.
+third797|f|The Green and White House|La Casa Verde y Blanca|A steakhouse that looks as if it blew in from the country.|Una casa de carnes que parece traída del campo.
+tram|r|Roosevelt Island Tramway|Teleférico de Roosevelt Island|A red cabin over the East River for the price of a subway ride.|Una cabina roja sobre el East River al precio del metro.
+barclayHotel|l|The Railway Hotel|El Hotel del Ferrocarril|Built on top of the tracks, like everything along here.|Construido sobre las vías, como todo por aquí.
+oneTimes|t|||Behind the signs it is nearly empty. The ball comes down the pole at New Year.|Tras los anuncios está casi vacío. En Año Nuevo la bola baja por el poste.
+fourTimes|w|||The corner is one round screen, seven floors tall.|La esquina es una sola pantalla redonda de siete pisos.
+threeTimes|w|||Glass that bends around the corner to be looked at.|Cristal que dobla la esquina para que lo miren.
+fiveTimes|w|||Signs on every ledge, by order of the city.|Letreros en cada cornisa, por orden de la ciudad.
+sevenTimes|w|||A curved corner with a barrel roof on top.|Una esquina curva con techo de barril.
+paramount|t|||A glass globe on top, and four clocks with stars for numbers.|Un globo de cristal arriba y cuatro relojes con estrellas por números.
+broadway1515|w|||A dark slab with four fins, built where a grand hotel stood.|Un bloque oscuro con cuatro aletas, donde hubo un gran hotel.
+marquis|l|The Big Hotel|El Gran Hotel|There is a hollow in the middle almost fifty floors deep.|En medio hay un hueco de casi cincuenta pisos.
+broadway1540|w|||Blue glass wearing a great many signs.|Cristal azul cubierto de letreros.
+twoTimes|l|||The north end of the square: screens all the way up.|El extremo norte de la plaza: pantallas hasta arriba.
+redSteps|p|The Red Steps|Las Escaleras Rojas|Cheap theatre tickets underneath, the best free seat in town on top.|Abajo, boletos baratos; arriba, el mejor asiento gratis de la ciudad.
+tsx|e|||They lifted a whole theatre thirty feet to put shops under it.|Subieron un teatro entero diez metros para poner tiendas debajo.
+broadway1585|w|||Prices run around the foot all night long.|Los precios corren alrededor del pie toda la noche.
+broadway1601|l|The Curved Glass Hotel|El Hotel de Cristal Curvo|Try to sleep. Go on.|Intenta dormir. A ver.
+brill|w|||Half the songs your parents know were written here, in tiny rooms.|La mitad de las canciones de tus padres se escribió aquí, en cuartitos.
+knickerbocker|l|The Hotel with the Hidden Door|El Hotel de la Puerta Escondida|On the subway platform there is still a door with its name.|En el andén del metro queda una puerta con su nombre.
+broadway1500|e|||Breakfast television, live, behind glass.|Televisión de la mañana, en vivo, tras un cristal.
+seventh701|l|The Wall-to-Wall Screen|La Pantalla de Lado a Lado|One screen the size of a playing field.|Una pantalla del tamaño de una cancha.
+portAuthority|r||Terminal de Autobuses|Two hundred thousand people a day, and not one of them smiling.|Doscientas mil personas al día, y ninguna sonríe.
+timesTower|w|The Newspaper Tower|La Torre del Periódico|Wrapped in pale rods. At least three people have climbed them.|Envuelta en varillas claras. Al menos tres personas las han escalado.
+west42_330|h|The Green Building|El Edificio Verde|Blue-green all over. The painters were told to make it vanish into the sky.|Azul verdoso entero. Querían que se perdiera en el cielo.
+westin|l|The Two-Colored Hotel|El Hotel de Dos Colores|Pink and blue, split by a beam of light.|Rosa y azul, partido por un rayo de luz.
+elevenTimes|w|||Cut glass above, screens below.|Cristal tallado arriba, pantallas abajo.
+newAmsterdam|e|||Peacocks and roses inside. A ghost in green, they say.|Pavos reales y rosas por dentro. Dicen que hay un fantasma de verde.
+candler|t|||Built on soda money, in white terracotta.|Hecho con dinero de refrescos, en terracota blanca.
+lyric|e||Teatro Lyric|A front on 42nd, another on 43rd, one big house between.|Una fachada en la 42, otra en la 43 y una gran sala en medio.
+shubert|e|Shubert Theatre and the alley|Teatro Shubert y el callejón|Actors waited in the alley for work. Now people wait for actors.|Los actores esperaban trabajo en el callejón. Ahora la gente espera a los actores.
+stJames|e|The theatres of 44th Street|Los teatros de la calle 44|Marquees down both sides. Curtain at eight.|Marquesinas a los dos lados. Telón a las ocho.
+sardi|f|The Theatre Restaurant|El Restaurante del Teatro|Hundreds of drawn faces on the walls. Some of them are flattering.|Cientos de caras dibujadas en las paredes. Algunas salen favorecidas.
+lyceum|e||Teatro Lyceum|The manager had a small door in his apartment to watch the show.|El dueño tenía una puertita en su casa para ver la función.
+belasco|e||Teatro Belasco|He is said to come back when a play is good.|Dicen que él vuelve cuando la obra es buena.
+musicBox|e|The theatres of 45th Street|Los teatros de la calle 45|White columns, little balconies, a line at every door.|Columnas blancas, balconcitos y cola en cada puerta.
+eighth700|l|Hotel Row|Hilera de Hoteles|Two brick towers side by side, over Eighth Avenue.|Dos torres de ladrillo lado a lado, sobre la Octava Avenida.
+worldwide|t|||Copper pyramid, glass point. The third Garden stood here.|Pirámide de cobre y punta de cristal. Aquí estuvo el tercer Garden.
+winterGardenTheatre|e|Winter Garden Theatre|Teatro Winter Garden|It started as a horse market. The cats came much later.|Empezó como mercado de caballos. Los gatos llegaron mucho después.
+sullivan|e|The Late-Show Theatre|El Teatro del Show Nocturno|A big blue sign and a line around the corner.|Un gran letrero azul y una fila que da la vuelta.
+bofa|t|The Crystal Tower|La Torre de Cristal|Cut like a quartz, with a spire that lights up white.|Tallada como un cuarzo, con una aguja que se enciende en blanco.
+graceBuilding|w|The Swoop|La Rampa|It slides out at the bottom like a ski jump.|Se desliza abajo como un trampolín de esquí.
+radiator|l|||Black brick with a gold top: a coal, glowing.|Ladrillo negro con la cima de oro: un carbón encendido.
+fifth500|t|||Sixty floors on a very small corner.|Sesenta pisos en una esquina muy pequeña.
+west40_80|o|||Tall windows to the north, for painters.|Ventanales al norte, para pintores.
+fifth424|w|The Old Store, 38th Street|El Viejo Almacén, Calle 38|A rounded corner with a copper cornice.|Una esquina cortada con cornisa de cobre.
+yachtClub|o||Club de Yates|The windows are the sterns of three old ships.|Las ventanas son las popas de tres barcos antiguos.
+algonquin|l|The Round Table|La Mesa Redonda|Writers had lunch here for ten years. There has always been a cat.|Unos escritores almorzaron aquí diez años. Siempre ha habido un gato.
+americas1271|w|||Its sidewalk is laid in waves.|Su acera está hecha de olas.
+americas1251|w|||Stone stripes that never seem to stop.|Franjas de piedra que parecen no acabar.
+americas1221|w|||Red stripes and a sunken court that tells the time by the sun.|Franjas rojas y un patio hundido que marca la hora con el sol.
+americas1211|w|||The news goes by at ankle height.|Las noticias pasan a ras de suelo.
+blackRock|w|||Black granite piers and nothing else at all.|Pilares de granito negro y absolutamente nada más.
+seventh787|w|||One round window at the very top, big as a house.|Una ventana redonda en lo más alto, grande como una casa.
+americas1335|l|The Big Hotel, 53rd Street|El Gran Hotel, Calle 53|Two thousand rooms in a thin blue slab.|Dos mil habitaciones en un delgado bloque azul.
+carnegie|e|||How do you get here? Practice.|¿Cómo se llega? Practicando.
+carnegieTower|w|||Fifty feet wide and sixty floors high.|Quince metros de ancho y sesenta pisos de alto.
+west57_142|w|||A black glass wedge with a sharp edge to the street.|Una cuña de cristal negro con el filo hacia la calle.
+cityspire|h|||The dome used to whistle when it was windy.|Cuando hacía viento, la cúpula silbaba.
+cityCenter|e|||A Moorish dome built by a secret society, saved by dancers.|Una cúpula morisca de una sociedad secreta, salvada por bailarines.
+one57|h|||In one storm its crane hung over 57th Street for days.|En una tormenta su grúa quedó colgando días sobre la calle 57.
+west57_111|h||La torre más delgada|Twenty-four times as tall as it is wide.|Veinticuatro veces más alta que ancha.
+west57_217|h||El edificio de apartamentos más alto|Part of it hangs out over its neighbor.|Una parte cuelga sobre el edificio vecino.
+cps220|h|||New limestone, pretending to be old, for very old money.|Caliza nueva que se hace la antigua, para dinero antiguo.
+alwyn|h|||There is a salamander wearing a crown. There are dozens of them.|Hay una salamandra con corona. Hay decenas.
+essexHouse|l|The Red Sign on the Park|El Letrero Rojo del Parque|Its red letters have been over the trees since the thirties.|Sus letras rojas están sobre los árboles desde los años treinta.
+hampshire|h|||A steep green roof with two tall chimneys.|Un techo verde muy empinado con dos chimeneas altas.
+plaza|l|The Château on the Park|El Castillo del Parque|A French castle with taxis in front.|Un castillo francés con taxis delante.
+west57_9|w|The Ski Slope|La Pista de Esquí|The front sweeps down like a slide, to a big red number.|La fachada baja como un tobogán hasta un gran número rojo.
+bergdorf|s|The Windows on Fifth|Las Vitrinas de la Quinta|People come just for the windows.|Hay quien viene solo por las vitrinas.
+crown730|l|||Gold leaf at the top, and it shows from the Park.|Pan de oro en la cima, y se ve desde el parque.
+stThomas|c||Iglesia de Santo Tomás|One tower, not two, and no steel in it at all.|Una torre, no dos, y nada de acero.
+universityClub|o|||A palace nine floors high that is trying to look like three.|Un palacio de nueve pisos que quiere parecer de tres.
+moma|m||Museo de Arte Moderno|Water lilies, a starry night and soup cans, two streets from the subway.|Nenúfares, una noche estrellada y latas de sopa, a dos calles del metro.
+west53_53|h||La torre del museo|Black lines all over, closing to a point.|Líneas negras por todas partes, que se cierran en punta.
+columbus10|s|The Towers on the Circle|Las Torres del Círculo|Shops below, jazz in the middle, dear views on top.|Tiendas abajo, jazz en medio y vistas caras arriba.
+cpw1|l|||Bronze glass, and a steel globe on the corner.|Cristal bronce y un globo de acero en la esquina.
+columbus2|m||Museo de la Plaza|Craft and design in a small white tower with cuts in it.|Artesanía y diseño en una torrecita blanca con cortes.
+hearst|w|The Diamond Tower|La Torre de Diamantes|Steel triangles growing out of a stone box from 1928.|Triángulos de acero que nacen de una caja de piedra de 1928.
+javits|e||Centro Javits|Boats one week, comics the next. Bees live on the roof.|Una semana barcos, otra cómics. En el techo viven abejas.
+hudson30|t|||A triangle of floor sticks out a hundred floors up. You can stand on it.|A cien pisos sobresale un triángulo de suelo. Te puedes parar en él.
+hudson10|w|||It leans the other way from its big neighbor.|Se inclina al lado contrario que su gran vecina.
+hudson15|h|||Square at the foot, four round corners at the top.|Cuadrada al pie, cuatro esquinas redondas arriba.
+hudson35|h|||Stone and glass in steps, with a hotel in the middle.|Piedra y cristal en escalones, con un hotel en medio.
+shed|e|||The whole hall rolls out on wheels when there's a big show.|Todo el salón sale sobre ruedas cuando hay un gran espectáculo.
+spiral|w|||A garden that climbs all the way around, one terrace to a floor.|Un jardín que sube dando vueltas, una terraza por piso.
+west34_50|w|||Big blocks, each set back from the last.|Grandes bloques, cada uno más atrás que el anterior.
+manhattanWest1|w|||Rounded glass, on a deck laid over the tracks.|Cristal redondeado, sobre una losa encima de las vías.
+via57|h||La pirámide junto al río|Half a pyramid with a garden cut out of the slope.|Media pirámide con un jardín recortado en la ladera.
+powerhouse|w||La central, Calle 59|A palace that makes steam. The first subways ran on it.|Un palacio que hace vapor. Movió los primeros metros.
+west42_620|h||Torres del río|Two plain glass slabs at the very end of 42nd Street.|Dos bloques lisos de cristal al final de la calle 42.
+battery|p||The Battery|Where the island begins, or ends. Ferries, gardens and gulls.|Donde la isla empieza, o acaba. Ferris, jardines y gaviotas.
+belvedere|p||Castillo Belvedere|A small castle on the highest rock. The city's weather is measured here.|Un castillito en la roca más alta. Aquí se mide el tiempo de la ciudad.
+bethesda|p||Terraza Bethesda|An angel over the fountain, and somebody always playing a cello.|Un ángel sobre la fuente, y siempre alguien tocando el chelo.
+bowBridge|p||Puente Bow|Low, white and responsible for a great many proposals.|Bajo, blanco y culpable de muchas propuestas de matrimonio.
+bryantPark|p||Bryant Park|Green chairs you may move. Under the lawn, miles of books.|Sillas verdes que puedes mover. Bajo el césped, kilómetros de libros.
+chelseaPiers|e|The Sports Piers|Los Muelles Deportivos|Golf into a net, over the Hudson.|Golf contra una red, sobre el Hudson.
+chrysler|t||Edificio Chrysler|The crown was built in secret and pushed up through the roof.|La corona se armó en secreto y salió por el techo.
+cityHall|g||Ayuntamiento|White in front, brown behind: nobody would look from the north, they thought.|Blanco delante y pardo detrás: pensaron que nadie lo vería desde el norte.
+domino|p||Domino Park|Across the river, where the sugar was made.|Al otro lado del río, donde se hacía el azúcar.
+eastRiverPark|p||East River Park|Ball courts and barbecues between the drive and the water.|Canchas y parrillas entre la autopista y el agua.
+empireState|t||Edificio Empire State|A hundred and two floors in just over a year. You can see it from nearly everywhere.|Ciento dos pisos en poco más de un año. Se ve desde casi todas partes.
+federalHall|g||Federal Hall|The first president took his oath on this spot.|En este sitio juró el primer presidente.
+flatiron|t||Edificio Flatiron|Six and a half feet wide at the point. The wind on this corner has a history.|Dos metros de ancho en la punta. El viento de esta esquina tiene historia.
+gallery|m|The 24th Street galleries|Las galerías de la Calle 24|White rooms, one painting to a wall. Going in is free.|Salas blancas, un cuadro por pared. Entrar es gratis.
+garden|e||Madison Square Garden|A round arena on top of a railway station.|Una arena redonda encima de una estación de tren.
+grandCentral|r||Terminal Grand Central|The stars on the ceiling are painted back to front.|Las estrellas del techo están pintadas al revés.
+greatLawn|p||Great Lawn|Eight ball fields and room for half a million at a concert.|Ocho campos de béisbol y sitio para medio millón en un concierto.
+guggenheim|m||Museo Guggenheim|Take the elevator up and walk down the spiral.|Sube en ascensor y baja caminando por la espiral.
+haleMeridian|t||Hale Meridian|Corwin Hale's tower. He can see your house from here.|La torre de Corwin Hale. Desde ahí ve tu casa.
+highLine|p||High Line|A railway in the air that turned into a garden.|Un ferrocarril en el aire que se volvió jardín.
+hudsonYards|p|The Lantern, Hudson Yards|El Farol, Hudson Yards|Stairs that go up and only up.|Escaleras que suben y solo suben.
+intrepid|m||El portaaviones|A warship with jets on the roof, tied up for good.|Un buque de guerra con jets en cubierta, amarrado para siempre.
+jewelStreet|s||Calle 47, la calle de las joyas|Millions in stones change hands here on a handshake.|Aquí cambian de mano millones en piedras con un apretón de manos.
+koreatown|f|Koreatown, 32nd Street|Koreatown, Calle 32|Dinner at midnight, singing until four.|Cena a medianoche, canto hasta las cuatro.
+library|k||Biblioteca Pública|Two lions, called Patience and Fortitude.|Dos leones, llamados Paciencia y Fortaleza.
+lincolnCenter|e||Lincoln Center|Opera, ballet and the orchestra, around one fountain.|Ópera, ballet y orquesta alrededor de una fuente.
+littleItaly|f||Little Italy, Mulberry Street|Red checked tables. Every one of them claims the best cannoli.|Manteles de cuadros rojos. Todos dicen tener el mejor cannoli.
+madisonPark|p||Madison Square Park|A line for burgers under old trees.|Una fila para hamburguesas bajo árboles viejos.
+meatpacking|p|Gansevoort Plaza|Plaza Gansevoort|Cobbles that once ran with something worse than rain.|Adoquines por los que corrió algo peor que lluvia.
+memorial|p|World Trade Center Memorial|Memorial del World Trade Center|Two pools where the towers stood.|Dos estanques donde estaban las torres.
+met|m||Museo Metropolitano|Two million things in one house. Wear good shoes.|Dos millones de cosas en una casa. Ponte buenos zapatos.
+metLife|t|The Slab over the Station|El Bloque sobre la Estación|It shuts the view down Park Avenue. New Yorkers have nearly forgiven it.|Cierra la vista de Park Avenue. Los neoyorquinos casi lo perdonaron.
+naturalHistory|m||Museo de Historia Natural|Dinosaurs, a blue whale and a planetarium in a glass cube.|Dinosaurios, una ballena azul y un planetario en un cubo de cristal.
+oculus|r||El Oculus|A white bird over the trains.|Un pájaro blanco sobre los trenes.
+reservoir|p||El Embalse|A mile and a half around. Run it the way the others do.|Dos kilómetros y medio de vuelta. Corre en el sentido de los demás.
+rockefeller|t||Rockefeller Center|An ice rink, a golden giant and a very big tree in December.|Una pista de hielo, un gigante dorado y un árbol enorme en diciembre.
+seaport|m||El Puerto Viejo|Cobbles, gulls and a tall ship.|Adoquines, gaviotas y un velero alto.
+sheepMeadow|p||Sheep Meadow|There really were sheep, until 1934.|De verdad hubo ovejas, hasta 1934.
+soho|s||SoHo, Broadway y Prince|Iron fronts, big windows, small bags with big prices.|Fachadas de hierro, ventanales y bolsitas con precios grandes.
+stMarks|f||St Mark's Place|Punk was sold here by the T-shirt.|Aquí se vendió el punk por camiseta.
+stockExchange|w||Bolsa de Valores|Six columns and a bell at half past nine.|Seis columnas y una campana a las nueve y media.
+stPatricks|c||Catedral de San Patricio|White spires that once stood over everything here.|Agujas blancas que un día sobresalían de todo.
+tompkins|p||Tompkins Square Park|Old elms, chess and a parade for dogs in costume.|Olmos viejos, ajedrez y un desfile de perros disfrazados.
+unitedNations|g||Naciones Unidas|A hundred and ninety-three flags. Strictly speaking, not New York.|Ciento noventa y tres banderas. En rigor, no es Nueva York.
+washingtonArch|p||Arco de Washington|Once some artists climbed up and declared the Village a free republic.|Una vez unos artistas subieron y declararon al Village república libre.
+woolworth|t||Edificio Woolworth|Paid for in cash, with coins from the five-and-dime.|Pagado al contado, con monedas de las tiendas de baratijas.
+worldTrade|t||One World Trade Center|1,776 feet to the tip. The number is no accident.|541 metros hasta la punta: 1.776 pies. El número no es casual.
+liberty|o||Estatua de la Libertad|She stands on her island, green since about 1920.|Está en su isla, verde desde hacia 1920.
