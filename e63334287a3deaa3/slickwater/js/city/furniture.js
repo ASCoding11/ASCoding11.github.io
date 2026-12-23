@@ -329,23 +329,6 @@
   J.cool = function () { return lv(3, function (g, l) { var c = [0.42, 0.43, 0.42], i; box(g, 0, 0.05, 0, 1, 0.83, 1, c, 'galv', { skip: 'b' }); if (l < 2) { for (i = 0; i < (l ? 4 : 9); i++) { var y = 0.12 + i / (l ? 4 : 9) * 0.5; [0, Math.PI].forEach(function (a) { flat(g, 0, y, Math.cos(a) * 0.503, 0.9, l ? 0.05 : 0.028, a, [0, 0, 1, 1], L.paint, 'dull', [0.03, 0.03, 0.03]); }); } } S.lathe(g, 0, 0, [[0.4, 0.88], [0.4, 1.0], [0.37, 1.0], [0.36, 0.9], [0.001, 0.9]], [16, 9, 6][l], c, 'galv', null, 1, { c: [c, c, c, [0.03, 0.03, 0.03]] }); if (!l) for (i = 0; i < 4; i++) S.box(g, 0, 0.96, 0, 0.35, 0.006, 0.05, [0.1, 0.1, 0.1], 'dull', null, 1, { yaw: i / 4 * Math.PI }); }); };
   J.vent = function () { return lv(2, function (g, l) { var c = [0.4, 0.41, 0.41]; S.lathe(g, 0, 0, [[0.22, 0], [0.22, 0.55], [0.4, 0.62], [0.42, 0.75], [0.3, 0.9], [0.001, 0.95]], l ? 6 : 12, c, 'galv'); }); };
   J.pipe = function () { return lv(2, function (g, l) { S.tube(g, [[0, 0, 0], [0, 1.05, 0], [0.08, 1.2, 0], [0.24, 1.2, 0], [0.3, 1.05, 0]], 0.06, l ? 4 : 8, [0.12, 0.12, 0.12], 'dull'); }); };
-  // The little house over the stairs: brick (0) or stucco (1), a steel door, a tin cap that falls to the back
-  J.stairhead = function (v) {
-    return lv(2, function (g, l) {
-      var c = v ? [0.36, 0.34, 0.31] : [0.2, 0.095, 0.06], w = 2.5, d = 3.8, h = 2.55; box(g, 0, 0, 0, w, h, d, c, 'stone', { skip: 'b' }, v ? undefined : P.SCAN + RP.Scans.id.brick, 0.7); box(g, 0, h, 0, w + 0.16, 0.1, d + 0.16, [0.3, 0.3, 0.29], 'galv');
-      box(g, 0.25, 0.1, d / 2, 1.0, 2.08, 0.07, [0.07, 0.07, 0.07], 'dull', { skip: 'b' }); box(g, 0.25, 0.14, d / 2 + 0.03, 0.88, 1.98, 0.05, v ? [0.12, 0.13, 0.14] : [0.16, 0.05, 0.04], 'dull', { skip: 'b' }); if (l) return;
-      box(g, 0.25, 0, d / 2 + 0.3, 1.1, 0.1, 0.55, [0.34, 0.33, 0.31], 'stone', { skip: 'b' }); box(g, -0.08, 1.02, d / 2 + 0.07, 0.05, 0.14, 0.05, [0.4, 0.4, 0.38], 'steel'); box(g, -0.62, 2.0, d / 2 + 0.07, 0.16, 0.2, 0.14, [0.5, 0.48, 0.42], 'lamp');
-      for (var i = 0; i < 6; i++) box(g, w / 2 + 0.01, 1.35 + i * 0.09, -0.5, 0.03, 0.045, 0.7, [0.13, 0.13, 0.13], 'dull');
-    });
-  };
-  // A skylight: a tin curb and a pitched roof of dark wired glass
-  J.skylight = function () {
-    return lv(2, function (g, l) {
-      var t = [0.3, 0.31, 0.3], k = [0.05, 0.065, 0.075], i; box(g, 0, 0, 0, 1.3, 0.42, 2.1, t, 'galv', { skip: 'b' });
-      [-1, 1].forEach(function (s) { S.panel(g, [0.6 * s, 0.42, s], [0.6 * s, 0.42, -s], [0, 0.86, -s], [0, 0.86, s], k, 'steel', null, null); if (!l) for (i = -1; i < 2; i++) S.tube(g, [[0.6 * s, 0.43, i * 0.5], [0, 0.88, i * 0.5]], 0.02, 3, t, 'galv'); });
-      [-1, 1].forEach(function (s) { S.panel(g, [-0.6 * s, 0.42, s], [0.6 * s, 0.42, s], [0, 0.86, s], [0, 0.86, s], t, 'galv', null, null); }); box(g, 0, 0.84, 0, 0.1, 0.06, 2.1, t, 'galv');
-    });
-  };
   J.stack = function () { return lv(2, function (g, l) { var b = [0.2, 0.09, 0.055], sc = P.SCAN + RP.Scans.id.brick; box(g, 0, 0, 0, 0.95, 1.7, 0.6, b, 'stone', { skip: 'b' }, sc, 0.7); box(g, 0, 1.7, 0, 1.08, 0.12, 0.72, [0.26, 0.25, 0.23], 'stone'); [-0.25, 0.25].forEach(function (x) { S.lathe(g, x, 0, [[0.13, 1.82], [0.11, 2.2], [0.08, 2.2], [0.07, 1.9]], l ? 5 : 10, [0.32, 0.13, 0.07], 'stone'); }); }); };
   J.dish = function () { return lv(2, function (g, l) { S.tube(g, [[0, 0, 0], [0, 0.75, 0]], 0.025, l ? 3 : 6, GALV, 'galv'); var n = l ? 6 : 14, c = Math.cos(0.7), s = Math.sin(0.7), i, j, id = [], b = []; for (j = 0; j < 3; j++) for (i = 0; i <= n; i++) { var a = i / n * TAU, r = j * 0.21, d = r * r * 0.55, x = Math.cos(a) * r, y = Math.sin(a) * r * 1.1, f = function (z) { return [x, 0.95 + y * c + z * s, 0.05 - y * s + z * c]; }, p = f(d), q = f(d - 0.012); id.push(g.v(p[0], p[1], p[2], -x, s, c, [0.42, 0.42, 0.41], 1, x, y, L.paint, 'dull')); b.push(g.v(q[0], q[1], q[2], x, -s, -c, [0.36, 0.36, 0.36], 1, x, y, L.paint, 'dull')); } for (j = 0; j < 2; j++) for (i = 0; i < n; i++) { var k = j * (n + 1) + i; g.q(id[k], id[k + n + 1], id[k + n + 2], id[k + 1]); g.q(b[k + 1], b[k + n + 2], b[k + n + 1], b[k]); } if (!l) S.tube(g, [[0, 0.62, 0.1], [0, 0.92, 0.55], [0, 1.2, 0.42]], 0.013, 4, GALV, 'galv'); }); };
   J.hvac = function () { return lv(2, function (g, l) { var c = [0.2, 0.205, 0.2]; box(g, 0, 0.2, 0, 2.1, 1.1, 1.3, c, 'dull'); box(g, 0, 0, 0, 1.9, 0.2, 1.1, [0.05, 0.05, 0.05], 'dull', { skip: 'b' }); S.lathe(g, 0.5, 0, [[0.42, 1.3], [0.42, 1.4], [0.38, 1.4], [0.001, 1.32]], l ? 7 : 14, [0.06, 0.06, 0.06], 'dull'); if (!l) for (var i = 0; i < 8; i++) flat(g, -0.5, 0.32 + i * 0.11, 0.655, 0.9, 0.05, 0, [0, 0, 1, 1], L.paint, 'dull', [0.04, 0.04, 0.04]); }); };
