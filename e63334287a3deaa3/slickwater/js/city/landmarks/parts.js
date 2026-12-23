@@ -9,11 +9,11 @@
   S('lime', { kind: 0, tex: 'stone', wall: '#cfc5b1', jw: 1.6, jh: 0.7, rough: 0.82 });
   S('limeP', { jw: 0, jh: 0 }, 'lime');
   S('limeF', { kind: 6, jw: 0, jh: 0 }, 'lime');                       // fluted
-  S('marble', { kind: 0, tex: 'stucco', wall: '#dcd7cb', jw: 1.8, jh: 0.75, rough: 0.6, grit: 0.7 });
+  S('marble', { kind: 0, tex: 'stucco', wall: '#c2bdb0', jw: 1.8, jh: 0.75, rough: 0.6, grit: 0.7 });
   S('marbleP', { jw: 0, jh: 0 }, 'marble');
   S('marbleF', { kind: 6, jw: 0, jh: 0 }, 'marble');
   S('granite', { kind: 0, tex: 'stone', wall: '#a79f93', jw: 1.8, jh: 0.8, rough: 0.7 });
-  S('copper', { kind: 0, tex: 'stucco', wall: '#7fae9b', rough: 0.72, grit: 0.8 });
+  S('copper', { kind: 0, tex: 'stucco', wall: '#718579', rough: 0.72, grit: 0.8 });
   S('slate', { kind: 0, tex: 'tar', wall: '#565b60', rough: 0.8 });
   S('winBig', { kind: 1, bay: 1.7, fh: 2.4, w: 1.6, h: 2.3, sill: 0.05, n: 1, mw: 0.08, dep: 0.08, px: 2, py: 2, fr: 0.05, wall: '#3a3d38', mu: '#3f423c', e: 0, bl: 0, lit: 2.2, tex: 'stucco', grit: 0.4 });
   S('winStd', { kind: 1, bay: 3.4, fh: 4.4, w: 1.4, h: 2.5, sill: 1.0, n: 1, dep: 0.35, px: 2, py: 2, wall: '#cfc5b1', mu: '#3a3630', tex: 'stone', jw: 1.6, jh: 0.7, bl: 0.35, e: 1 });
@@ -41,10 +41,10 @@
   K.balustrade = function (x0, x1, z, y, h, s) { var n = Math.max(2, Math.round((x1 - x0) / 0.42)), i; this.box((x0 + x1) / 2, z, x1 - x0, 0.34, y, y + h * 0.18, s, { plain: true }); this.box((x0 + x1) / 2, z, x1 - x0, 0.38, y + h * 0.84, y + h, s, { plain: true, under: true }); for (i = 0; i < n; i++) this.lathe(x0 + (i + 0.5) * (x1 - x0) / n, z, [[0.07, y + h * 0.18], [0.12, y + h * 0.36], [0.05, y + h * 0.66], [0.08, y + h * 0.84]], 5, s); return this; };
   // a standing figure in a robe, h high (a plain stand-in for a sculptor's work: holds up from the street, not nose to nose). o.arm: [right, left] angle of the arms (0 down, 1 out, 2 up)
   K.figure = function (x, y, z, h, s, o) {
-    o = o || {}; var a = o.arm || [0.2, 0.2], u = h / 7.6, self = this;
-    this.lathe(x, z, [[1.05 * u, y], [0.98 * u, y + 0.3 * u], [0.72 * u, y + 2.2 * u], [0.62 * u, y + 3.9 * u], [0.55 * u, y + 4.5 * u], [0.74 * u, y + 5.4 * u], [0.78 * u, y + 5.9 * u], [0.3 * u, y + 6.35 * u], [0.2 * u, y + 6.6 * u]], 10, s, { sq: 0.72 });
+    o = o || {}; var a = o.arm || [0.2, 0.2], u = h / 7.6, self = this, g = o.w || 1;
+    this.lathe(x, z, [[1.05 * u * g, y], [0.98 * u * g, y + 0.3 * u], [0.72 * u * g, y + 2.2 * u], [0.62 * u * g, y + 3.9 * u], [0.55 * u * g, y + 4.5 * u], [0.74 * u * g, y + 5.4 * u], [0.78 * u * g, y + 5.9 * u], [0.3 * u * g, y + 6.35 * u], [0.2 * u * g, y + 6.6 * u]], 10, s, { sq: 0.72 });
     this.lathe(x, z, [[0, y + 6.45 * u], [0.3 * u, y + 6.6 * u], [0.4 * u, y + 7.0 * u], [0.36 * u, y + 7.35 * u], [0, y + 7.6 * u]], 8, s);
-    [1, -1].forEach(function (q, i) { var t = a[i] * Math.PI / 2, d = [Math.sin(t) * q, -Math.cos(t)], sx = x + q * 0.72 * u, sy = y + 5.75 * u; self.tube([[sx, sy, z], [sx + d[0] * 1.35 * u, sy + d[1] * 1.35 * u, z + 0.15 * u], [sx + d[0] * 2.5 * u, sy + d[1] * 2.5 * u, z + 0.5 * u]], [0.27 * u, 0.2 * u, 0.12 * u], 6, s); }); return this;
+    [1, -1].forEach(function (q, i) { var t = a[i] * Math.PI / 2, d = [Math.sin(t) * q, -Math.cos(t)], sx = x + q * 0.72 * u * g, sy = y + 5.75 * u; self.tube([[sx, sy, z], [sx + d[0] * 1.35 * u, sy + d[1] * 1.35 * u, z + 0.15 * u], [sx + d[0] * 2.5 * u, sy + d[1] * 2.5 * u, z + 0.5 * u]], [0.27 * u * g, 0.2 * u * g, 0.12 * u * g], 7, s); }); return this;
   };
   // a lion lying on its block, head toward +z, l long
   K.lion = function (x, y, z, l, s) {
