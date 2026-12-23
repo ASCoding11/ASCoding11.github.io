@@ -822,6 +822,7 @@
     if (d.taser) RP.FX.zapSound(mz); else RP.Audio.shot(d.snd, mz.clone(), { suppressed: d.suppressed, own: true });
     // weight: the view is pushed back a touch, and the phone or pad kicks with it
     RP.Cam.punch(d.suppressed ? 0.3 : (big ? 2.2 : d.auto ? 0.55 : 1.1) * (p.aiming ? 0.7 : 1));
+    if (!d.taser) RP.Cam.jolt((d.suppressed ? 0.25 : big ? 1.4 : d.auto ? 0.5 : 0.7) * (p.aiming ? 0.8 : 1));
     RP.haptic(big ? 'fireBig' : 'fire', d.auto ? 0.8 : 1);
     if (!d.pellets && d.rtype !== 'revolver' && !d.taser && !d.bolt) casing(p, d, mz);
     // recoil (after WWII: Frontline): the first six rounds climb hard, then half as much. Sideways each gun follows a path of its own that

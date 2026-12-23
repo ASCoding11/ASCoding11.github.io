@@ -56,6 +56,8 @@
   // C.fire(shooter, origin, dir (unit), def, { spread, suppressed, dmgMul }) -> { point, ent, region } of the round, or of the pellet that mattered most
   var UPY = new T.Vector3(0, 1, 0), UPX = new T.Vector3(1, 0, 0), _u = new T.Vector3(), _v = new T.Vector3(), _bd = new T.Vector3(), _hp = new T.Vector3(), _np = new T.Vector3(), _end = new T.Vector3();
   var _wh = {};     // (W.ray gives back the same object every time, and the dust asks it whether the sun gets there: keep our own copy)
+  var _on = new T.Vector3();
+  function now2(g) { var t = RP.G.time, n = t - (g._trT == null ? -9 : g._trT) > 0.3 ? 0 : g._trN + 1; g._trT = t; g._trN = n; return n; }   // which round of the burst this is
   C.fire = function (shooter, origin, dir, def, opts) {
     opts = opts || {};
     var pellets = def.pellets || 1, last = null, tan = Math.tan((opts.spread || 0) * D2R), maxT = def.reach || (def.range ? def.range[1] * 2.2 : 300), fall = 0, ents = RP.G.ents;
@@ -64,17 +66,25 @@
       _bd.copy(dir); if (tan > 0) { var a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * tan; _bd.addScaledVector(_u, Math.cos(a) * r).addScaledVector(_v, Math.sin(a) * r).normalize(); }
       var wh = W.ray(origin.x, origin.y, origin.z, _bd.x, _bd.y, _bd.z, maxT), eh = C.hitEnts(origin, _bd, wh ? wh.t : maxT, shooter);
       if (eh) {
+        var on = shooter.team === 'player' && !def.taser && (def.cat === 'rifle' || def.cat === 'sniper'); if (on) wh = wh ? Object.assign(_wh, wh) : null;   // (hurting somebody may cast a ray of its own)
         _end.copy(eh.point); fall = def.range ? M.clamp((eh.t - def.range[0]) / Math.max(1, def.range[1] - def.range[0]), 0, 1) : 0; var d = _bd.clone();   // (kept by whoever is hit)
         if (def.taser && eh.ent.zap) eh.ent.zap(def.taser, { from: shooter, dir: d, point: eh.point, region: eh.region, weapon: def });
         else eh.ent.takeDamage(def.dmg * (1 - fall * (1 - (def.minFrac || 0.5))) * eh.mult * (opts.dmgMul || 1), { from: shooter, dir: d, point: eh.point, region: eh.region, weapon: def, bullet: true, force: (def.pellets ? 1.4 : def.dmg > 80 ? 4 : def.dmg > 50 ? 2.8 : 1.8) });
         RP.FX.impact({ x: _end.x, y: _end.y, z: _end.z, nx: -d.x, ny: -d.y, nz: -d.z, mat: eh.ent.hitMat || 'flesh' }, d.x, d.y, d.z);
         if (!last || !last.ent || !eh.ent.alive || eh.region === 'head') last = { point: eh.point, ent: eh.ent, region: eh.region };
+        // a rifle round goes on through: whoever stands behind takes over half of it, or the wall there shows it
+        if (on) {
+          _on.copy(eh.point).addScaledVector(_bd, 0.05); var e2 = C.hitEnts(_on, _bd, wh ? wh.t - eh.t : 40, eh.ent); if (e2 && (e2.ent === shooter || e2.ent.team === 'player' || e2.ent.team === 'civ')) e2 = null;
+          if (e2) { e2.ent.takeDamage(def.dmg * 0.55 * e2.mult * (opts.dmgMul || 1), { from: shooter, dir: d, point: e2.point, region: e2.region, weapon: def, bullet: true, force: 1.4 }); RP.FX.impact({ x: e2.point.x, y: e2.point.y, z: e2.point.z, nx: -d.x, ny: -d.y, nz: -d.z, mat: e2.ent.hitMat || 'flesh' }, d.x, d.y, d.z); _end.copy(e2.point); }
+          else if (wh && wh.t - eh.t < 12) { if (RP.Scars) RP.Scars.by = shooter; RP.FX.impact(wh, _bd.x, _bd.y, _bd.z, {}); _end.set(wh.x, wh.y, wh.z); }
+        }
       } else {
         if (wh) { wh = Object.assign(_wh, wh); _end.set(wh.x, wh.y, wh.z); if (RP.Scars) RP.Scars.by = shooter; if (!def.taser) RP.FX.impact(wh, _bd.x, _bd.y, _bd.z, { heavy: def.dmg > 50, quiet: p > 2 }); if (wh.box && wh.box.onHit) wh.box.onHit(wh, _bd, def); }
         else _end.copy(origin).addScaledVector(_bd, Math.min(maxT, 220));
         if (!last) last = { point: _end.clone() };
       }
-      if (p === 0 || p % 3 === 0) RP.FX.tracer(origin, _end);
+      // one round in three leaves a streak from a gun that keeps firing, the first of a burst always; every one of a single shot's
+      if (p === 0 ? !def.auto || now2(shooter) % 3 === 0 : p % 3 === 0) RP.FX.tracer(origin, _end);
       // a round that goes past somebody's head: you hear it crack, they keep down
       if (p === 0 && !def.taser) { var L = _end.distanceTo(origin); for (var i = 0; i < ents.length; i++) {
         var e = ents[i]; if (e === shooter || !e.alive || !e.suppress || eh && eh.ent === e) continue; _hp.set(e.pos.x, e.pos.y + 1.5, e.pos.z); var t = _np.subVectors(_hp, origin).dot(_bd); if (t < 1 || t > L + 1) continue;
