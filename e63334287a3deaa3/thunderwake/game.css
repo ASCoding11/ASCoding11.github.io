@@ -56,3 +56,6 @@ kbd{font:800 .86em/1 var(--txt);display:inline-block;min-width:1.8em;text-align:
 #hud.cine #purse{opacity:0}
 #choice small{display:block;font:500 17px/1.25 "Alegreya Sans",sans-serif;opacity:.86;margin-top:5px;white-space:normal}#choice.two{align-items:stretch;width:min(820px,92vw)}#choice.two button{flex:1 1 0;text-align:left;font-size:24px}#choice.two kbd{flex:none}
 @media (max-width:620px){#choice.two{flex-direction:column}#choice.two button{flex:none}#choice.two small{font-size:16px}}
+/* the counter, the purse, the words and the tip each keep to their own strip of a small screen */
+@media (max-width:760px) and (orientation:portrait){#run{top:98px}#toasts{top:37.5%}}
+@media (max-height:480px){#tip,#hud.boss #tip{right:calc(max(26px,env(safe-area-inset-right)) + 108px);max-width:min(330px,42vw)}}

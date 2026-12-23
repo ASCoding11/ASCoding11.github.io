@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var TW = window.TW = window.TW || {};
-  TW.GAME_NAME = 'Thunderwake'; TW.SLUG = 'thunderwake'; TW.ASSET_V = '1';
+  TW.GAME_NAME = 'Thunderwake'; TW.SLUG = 'thunderwake'; TW.ASSET_V = '2';
   TW.STEP = 1 / 60;
 
   // ------------------------------------------------------------------ tuning: every number that decides how it feels

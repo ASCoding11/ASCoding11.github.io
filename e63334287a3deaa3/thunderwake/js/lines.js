@@ -218,6 +218,9 @@
     c3_71: ['thrym', 'Then go home, bride. And do not throw that thing away again. Something is out there. It came past my field last week. It took nine days to go by.'],
     c3_72: ['modi', 'Nine days. How long is something that takes nine days to go by?'],
     c3_73: ['magni', 'Long. Come on. Whose goats are those?'],
+    c3_74: ['modi', "Magni! Catch! You're no use to anybody on an empty stomach."],
+    c3_75: ['magni', "That is the kindest thing you've ever thrown at me."],
+    c3_76: ['modi', 'Last of the ox! Do not chew. Just fight.'],
 
     // ================================================================ 4 Wheels
     c4_01: ['modi', "Gnash. Snarl. They were Father's. They have not forgiven you for the leg."],
