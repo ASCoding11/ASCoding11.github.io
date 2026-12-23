@@ -28,6 +28,7 @@
       { const b = document.createElement('canvas'); b.width = 1024; b.height = 200; const g = b.getContext('2d'); g.font = 'italic 800 150px "Barlow Condensed","Arial Narrow",Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#ff5a1f'; g.shadowBlur = 34; g.fillStyle = '#ffd9c4'; g.fillText('SLIDE SQUAD', 512, 108); const bt = new T.CanvasTexture(b); bt.encoding = T.sRGBEncoding; this.sign = new T.Mesh(new T.PlaneGeometry(4.4, 0.86), new T.MeshBasicMaterial({ map: bt, transparent: true, depthWrite: false, fog: false })); this.sign.position.set(0, 2.68, -6.1); s.add(this.sign); }
       this.a = 0.7; this.v = 0.16; this.view = null; this.drop = 0; this.cam = new T.PerspectiveCamera(34, 1, 0.1, 60); this.zoom = 0; this.cy = 0;
     }
+    dispose() { if (this.view) this.view.dispose(); this.view = null; this.scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); this.scene.environment.dispose(); this.scene.clear(); }
     show(id, look, hop) { if (this.view) this.view.dispose(); this.view = new window.CarLook.CarView(id, look, 1); this.table.add(this.view.g); this.id = id; if (hop) this.drop = 0.35; }
     // focus: 'body' or 'wheel'; free: the part of the window the menus leave clear, { x, y, w, h } from 0 to 1
     update(dt, w, h, free, focus) {

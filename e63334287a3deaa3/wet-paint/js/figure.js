@@ -240,6 +240,19 @@
   // baked into the mesh. o: any MeshLambertMaterial settings, plus
   //   baked   the mesh has the `soft` attribute: [open sky 0..1, gloss 0..1] at each corner
   //   gloss   one gloss for the whole mesh, when it has not
+  //   clear   what stands between the camera and the player is cut away round them, and so is what touches the camera, in dots
+  //           with a soft edge (only at corners whose `loose` attribute is 1). uClear: the player's middle, and how strong (0: off)
+  var uClear = { value: new T.Vector4(0, 0, 0, 0) }, CLEAR = [
+    '#ifdef SOFT_CLEAR', 'if ( vLoose > 0.5 && uClear.w > 0.0 ) {',
+    '  vec3 cd = vClear - cameraPosition, cm = uClear.xyz - cameraPosition; float cl = length( cm ), ck = dot( cd, cm ) / cl, cg = 0.0;',
+    '  if ( ck > 0.02 ) {', // where this line of sight passes the player: beside and above or below their middle, in body sizes
+    '    vec3 co = cd * ( cl / ck ) - cm, cr = normalize( vec3( - cm.z, 0.0, cm.x ) ); float cx = dot( co, cr ) / 0.62, cy = length( co - cr * dot( co, cr ) ) / 0.72;',
+    '    cg = ( 1.0 - smoothstep( 0.72, 1.12, length( vec2( cx, cy ) ) ) ) * ( 1.0 - smoothstep( cl - 0.2, cl - 0.06, ck ) );',
+    '  }',
+    '  cg = max( cg, 1.0 - smoothstep( 0.55, 1.15, length( cd ) ) ) * uClear.w;',
+    '  vec2 cp = mod( floor( gl_FragCoord.xy ), 4.0 ); vec2 cq = mod( cp, 2.0 ), cs = floor( cp * 0.5 );', // a 4 x 4 pattern of 16 steps, evenly spread
+    '  float ct = ( 4.0 * ( cq.x * 2.0 + cq.y * 3.0 - cq.x * cq.y * 4.0 ) + ( cs.x * 2.0 + cs.y * 3.0 - cs.x * cs.y * 4.0 ) + 0.5 ) / 16.0;',
+    '  if ( cg > ct ) discard;', '}', '#endif'].join('\n');
   var LAMBERT = T.ShaderChunk.lights_lambert_pars_fragment.replace(/void RE_Direct_Lambert[\s\S]*?\n}/, [
     'vec3 softSpec = vec3( 0.0 ); float softGloss = 0.0;',
     'void RE_Direct_Lambert( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in LambertMaterial material, inout ReflectedLight reflectedLight ) {',
@@ -249,9 +262,11 @@
     '  softSpec += directLight.color * w * ( softGloss * softGloss * 0.5 * pow( h, 90.0 ) + softGloss * 0.10 * pow( h, 14.0 ) );',
     '}'].join('\n'));
   function softShader(sh) {
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n#ifdef SOFT_BAKED\nattribute vec2 soft;\n#endif\nvarying vec2 vSoft;')
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n#ifdef SOFT_BAKED\nattribute vec2 soft;\n#endif\nvarying vec2 vSoft;\n#ifdef SOFT_CLEAR\nattribute float loose; varying float vLoose; varying vec3 vClear;\n#endif')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n#ifdef SOFT_CLEAR\nvLoose = loose; vClear = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;\n#endif')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef SOFT_BAKED\nvSoft = soft;\n#else\nvSoft = vec2( 1.0, SOFT_GLOSS );\n#endif');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_lambert_pars_fragment>', 'varying vec2 vSoft;\n' + LAMBERT)
+    sh.uniforms.uClear = uClear; sh.fragmentShader = sh.fragmentShader.replace('#include <lights_lambert_pars_fragment>', 'varying vec2 vSoft;\n#ifdef SOFT_CLEAR\nuniform vec4 uClear; varying float vLoose; varying vec3 vClear;\n#endif\n' + LAMBERT)
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + CLEAR)
       .replace('#include <lights_lambert_fragment>', '#include <lights_lambert_fragment>\n\tsoftGloss = vSoft.y;')
       .replace('vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;', [
         'float sky = vSoft.x, edge = 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ); edge *= edge * edge;',
@@ -262,14 +277,14 @@
         'outgoingLight += softSpec * sky + diffuseColor.rgb * edge * 0.22 * sky;'].join('\n\t'));
   }
   function soft(o) {
-    var p = {}, k, m; for (k in o) if (k !== 'baked' && k !== 'gloss') p[k] = o[k];
-    m = new T.MeshLambertMaterial(p); m.defines = {}; if (o.baked) m.defines.SOFT_BAKED = ''; else m.defines.SOFT_GLOSS = (o.gloss || 0.0001).toFixed(4);
+    var p = {}, k, m; for (k in o) if (k !== 'baked' && k !== 'gloss' && k !== 'clear') p[k] = o[k];
+    m = new T.MeshLambertMaterial(p); m.defines = {}; if (o.baked) m.defines.SOFT_BAKED = ''; else m.defines.SOFT_GLOSS = (o.gloss || 0.0001).toFixed(4); if (o.clear) m.defines.SOFT_CLEAR = '';
     m.onBeforeCompile = softShader; m.customProgramCacheKey = softKey; return m;
   }
   function softKey() { return 'soft'; }
   // a copy that keeps the shading (three.js leaves onBeforeCompile behind)
   function copyOf(m) { var c = m.clone(), k; c.defines = {}; for (k in m.defines) c.defines[k] = m.defines[k]; c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; return c; }
-  Fig.soft = soft; Fig.copyOf = copyOf;
+  Fig.soft = soft; Fig.copyOf = copyOf; Fig.clear = uClear.value;
 
   // The saved museum models (museummodels.html) keep the look they were made in: Fig.toon = true before the first figure is
   // built gives flat bands of light and an ink line, and nothing else on the site uses it.

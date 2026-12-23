@@ -56,11 +56,21 @@
   // ---------- the world ----------
   class World {
     constructor(M, scene, q, G) {
-      this.M = M; this.scene = scene; this.q = q; this.G = G; this.g = new T.Group(); scene.add(this.g); this.ch = new Map(); this.jobs = []; this.free = []; this.feats = new Map(); this.view = q > 1 ? 11 : q > 0 ? 10 : 8;
+      this.M = M; this.scene = scene; this.q = q; this.G = G; this.g = new T.Group(); scene.add(this.g); this.ch = new Map(); this.jobs = []; this.start(); this.free = []; this.feats = new Map(); this.view = q > 1 ? 11 : q > 0 ? 10 : 7;
       const c = [], step = q > 0 ? 1.7 : 2.6, edge = 40; for (let u = step / 2; u < edge; u += step) c.push(u); for (let u = edge + 2, s = 4; u < 112; u += s, s *= 1.3) c.push(u); c.push(118);
       this.u = c.slice().reverse().map((v) => -v).concat(c); this.nc = this.u.length; this.rs = q > 0 ? 1.5 : 2.4; this.nr = Math.round(CH / this.rs) + 1;
       const I = []; for (let j = 0; j < this.nr - 1; j++) for (let i = 0; i < this.nc - 1; i++) { const a = j * this.nc + i, b = a + 1, e = a + this.nc, f = e + 1; I.push(a, b, e, b, f, e); } this.index = new T.BufferAttribute(new Uint16Array(I), 1);
       this.H = new Float32Array((this.nr + 2) * this.nc); this.X = new Float32Array((this.nr + 2) * this.nc);
+    }
+    // strings of pennants down both sides of the start, and three across it: the first things to go past you
+    start() {
+      const M = this.M, P = [], C = [], I = [], cs = ['#ff6a2c', '#f7f2ea', '#22315a', '#ffb066'].map((c) => PF.lin(c)), rope = PF.lin('#3a3340'), wood = PF.lin('#8a6a45'), v = (p, c) => { P.push(p[0], p[1], p[2]); C.push(c[0], c[1], c[2]); return P.length / 3 - 1; };
+      const tri = (a, b, c, k) => { const i = v(a, k), j = v(b, k), l = v(c, k); I.push(i, j, l); const m = v(a, k), n = v(b, k), o = v(c, k); I.push(m, o, n); }, quad = (a, b, c, d, k) => { tri(a, b, c, k); tri(a, c, d, k); };
+      const line = (a, b, n, sag, h) => { let p = a; for (let i = 1; i <= n; i++) { const t = i / n, q = [lerp(a[0], b[0], t), lerp(a[1], b[1], t) - sag * 4 * t * (1 - t), lerp(a[2], b[2], t)]; quad(p, q, [q[0], q[1] - 0.03, q[2]], [p[0], p[1] - 0.03, p[2]], rope); const m = (k) => [lerp(p[0], q[0], k), lerp(p[1], q[1], k) - 0.02, lerp(p[2], q[2], k)], e = m(0.5); e[1] -= h * (0.9 + 0.2 * Math.sin(i * 7.3)); e[0] += 0.1 * Math.sin(i * 3.1); tri(m(0.16), m(0.84), e, cs[i % 4]); p = q; } };
+      const post = (x, d, h) => { const y = M.height(x, d), r = 0.055, z = -d; for (let k = 0; k < 4; k++) { const a = k * PI / 2, b = a + PI / 2; quad([x + Math.cos(a) * r, y - 1, z + Math.sin(a) * r], [x + Math.cos(b) * r, y - 1, z + Math.sin(b) * r], [x + Math.cos(b) * r, y + h, z + Math.sin(b) * r], [x + Math.cos(a) * r, y + h, z + Math.sin(a) * r], wood); } return [x, y + h, z]; };
+      for (const s of [-1, 1]) { let p = null; for (let d = 12; d <= 150; d += 9) { const q = post(M.at(M.C, d) + s * (M.at(M.W, d) * 0.62 + 1.5), d, 1.55); if (p) line(p, q, 9, 0.3, 0.42); p = q; } }
+      for (const d of [34, 78, 124]) { const w = M.at(M.W, d) + 2, c = M.at(M.C, d); line(post(c - w, d, 5.4), post(c + w, d, 5.4), 30, 1.5, 0.62); }
+      this.st = new T.Mesh(geom(P, C, I), this.G.mWood); this.st.frustumCulled = false; this.g.add(this.st);
     }
     static kit() { // shapes and materials shared by every run
       const L = { fir: [fir(3, 1, 0), fir(8, 1, 1)], firLo: [fir(3, 0, 0), fir(8, 0, 1)], rock: [rock(4), rock(11)], shard: shard(5), pillar: pillar(2), cabin: [cabin(0), cabin(1), cabin(2)], lamp: lamp(), wand: wand() };
@@ -114,7 +124,7 @@
       }); yield;
       c.lamps = []; const glow = [];
       if (place !== 2 && place !== 4) { // route wands down both sides
-        const w = I.w = this.inst(c, 'w', K.wand, K.mWood, 8); for (let d = Math.ceil(d0 / 24) * 24; d < d1; d += 24) if (d > 30) for (const s of [-1, 1]) { const x = M.at(M.C, d) + s * (M.at(M.W, d) + 0.6); this.add(w, x, M.height(x, d), -d, d, 1, 1, 1, 1, 1); }
+        const w = I.w = this.inst(c, 'w', K.wand, K.mWood, 8); for (let d = Math.ceil(d0 / 24) * 24; d < d1; d += 24) if (d > 158) for (const s of [-1, 1]) { const x = M.at(M.C, d) + s * (M.at(M.W, d) + 0.6); this.add(w, x, M.height(x, d), -d, d, 1, 1, 1, 1, 1); }
       }
       if (place === 5) {
         const w = I.l = this.inst(c, 'l', K.lamp, K.mWood, 8); for (let d = Math.ceil(d0 / 16) * 16; d < d1; d += 16) { const s = (d / 16) % 2 ? 1 : -1, x = M.at(M.C, d) + s * (M.at(M.W, d) - 0.5); if (M.blocked(x, d, 1)) continue; const y = M.height(x, d); this.add(w, x, y, -d, 0, 1, 1, 1, 1, 1); c.lamps.push([x, d, 8.5, 1]); glow.push(x, y + 3.7, -d, 1, 0.55, 0.2, 5.2); }
@@ -204,11 +214,11 @@
       if (a !== this.la) { this.la = a; for (const [f, g] of this.feats) if (f.d < d - 80) { this.drop(g); this.feats.delete(f); } }
       for (let k = a; k <= b; k++) if (!this.ch.has(k)) { const c = this.free.pop() || this.newChunk(); if (!c.in) { c.in = true; this.g.add(c.mesh); } c.ready = false; c.mesh.visible = false; c.near = k * CH - d < 150; c.I = null; this.ch.set(k, c); c.k = k; c.job = this.build(c, k); this.jobs.push([c, c.job]); }
       const t0 = performance.now(); while (this.jobs.length && performance.now() - t0 < ms) { const [c, j] = this.jobs[0]; if (c.job !== j || j.next().done) this.jobs.shift(); }
-      const nk = Math.floor(d / 12); if (nk !== this.nk) { this.nk = nk; for (const [k, c] of this.ch) { c.near = k * CH - d < (this.q > 1 ? 130 : 70); if (c.ready) this.lod(c); } }
+      this.st.visible = d < 170; const nk = Math.floor(d / 12); if (nk !== this.nk) { this.nk = nk; for (const [k, c] of this.ch) { c.near = k * CH - d < (this.q > 1 ? 130 : this.q > 0 ? 70 : 30); if (c.ready) this.lod(c); } }
     }
     hide(c) { c.job = null; c.ready = false; c.mesh.visible = false; for (const k in c.inst) c.inst[k].visible = false; if (c.pts) c.pts.visible = false; if (c.shell) c.shell.visible = false; if (c.shafts) c.shafts.forEach((s) => { s.visible = false; }); }
     drop(g) { this.g.remove(g); (g.userData.own || []).forEach((q) => q.dispose()); }
-    dispose() { this.scene.remove(this.g); for (const c of [...this.ch.values(), ...this.free]) { c.mesh.geometry.dispose(); c.mesh.material.dispose(); c.tx.dispose(); for (const k in c.inst) { c.inst[k].dispose(); } if (c.pts) c.pts.geometry.dispose(); if (c.shell) c.shell.geometry.dispose(); } for (const g of this.feats.values()) this.drop(g); this.ch.clear(); this.feats.clear(); }
+    dispose() { this.scene.remove(this.g); this.st.geometry.dispose(); for (const c of [...this.ch.values(), ...this.free]) { c.mesh.geometry.dispose(); c.mesh.material.dispose(); c.tx.dispose(); for (const k in c.inst) { c.inst[k].dispose(); } if (c.pts) c.pts.geometry.dispose(); if (c.shell) c.shell.geometry.dispose(); } for (const g of this.feats.values()) this.drop(g); this.ch.clear(); this.feats.clear(); }
   }
   PF.World = World;
 

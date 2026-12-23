@@ -16,7 +16,7 @@
       'Todos empiezan sobre una piedra alrededor del círculo, con las manos vacías. Las armas y las provisiones están en el centro y por todo el bosque. Gana quien quede en pie. Una hoja solo hiere lo que de verdad atraviesa: apunta tus cortes, sube la guardia cuando venga un golpe (súbela en el último momento y lo desvías) y cuida tu aguante.',
     'The forest is as dangerous as the others in it. Storms, scalding vents, wildfires, crows, a hunting pack, a gale, a stampede and a flash flood break out as the match goes on, more often near anyone who stays in one place for long. Each is announced and shown on the map, and each can put you out: the logbook says how to get through them.':
       'El bosque es tan peligroso como los demás. A medida que avanza la partida aparecen tormentas, fumarolas hirvientes, incendios, cuervos, una jauría de caza, un vendaval, una estampida y una crecida repentina, y más a menudo cerca de quien se queda mucho tiempo en un sitio. Cada uno se anuncia y aparece en el mapa, y cualquiera puede dejarte fuera: el diario explica cómo superarlos.',
-    'Look speed': 'Velocidad de la vista', 'Sound': 'Sonido', 'Screen shake': 'Temblor de pantalla', 'Flash when hit': 'Destello al recibir un golpe',
+    'Look speed': 'Velocidad de la vista', 'Sound': 'Sonido', 'Music': 'Música', 'Screen shake': 'Temblor de pantalla', 'Flash when hit': 'Destello al recibir un golpe',
     'Turn to face the nearest foe when you swing': 'Girar hacia el rival más cercano al golpear',
     'Invert look up and down': 'Invertir la vista arriba y abajo', 'Graphics': 'Gráficos',
     'Auto': 'Auto', 'Fast': 'Rápidos', 'Balanced': 'Equilibrados', 'Pretty': 'Bonitos',
@@ -193,6 +193,7 @@
     'Out of breath.': 'Sin aliento.', 'No arrows.': 'Sin flechas.',
     'You are up in the branches. Wolves can\'t reach you here.': 'Estás entre las ramas. Aquí los lobos no te alcanzan.',
     'You are not tired enough to sleep.': 'Todavía no tienes sueño.',
+    '{food}: check the logbook first, some wild food is deadly. Eat again to eat it.': '{food}: mira antes el cuaderno, hay comida silvestre mortal. Pulsa comer otra vez para comerlo.',
     'You have nothing to eat.': 'No tienes nada para comer.', 'You have no bandages.': 'No tienes vendas.', 'You have no charcoal root.': 'No tienes raíz de carbón.',
     'You are not hurt.': 'No tienes heridas.',
     '{food} — that was poisonous. Find charcoal root, fast.': '{food}: era venenoso. Busca raíz de carbón, rápido.',

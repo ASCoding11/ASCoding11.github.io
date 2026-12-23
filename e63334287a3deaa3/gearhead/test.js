@@ -6,6 +6,7 @@ const assert = require('assert');
 const T = require('../tycoon.js');
 const D = require('./js/data.js');
 const { makeCore, makeSaver, sanitize, migrate, VERSION } = require('./js/core.js');
+require('../tycoon-jobs.js').now = () => new Date(2026, 11, 20, 12).getTime();   // today's jobs change with the date; a test must not
 
 let pass = 0, fail = 0;
 function test(name, fn) {
@@ -939,6 +940,81 @@ test('pacing: the late prices keep climbing, and Motor Valley is out of reach wi
   if (process.argv.includes('--pace')) console.log('one company, no founding: ' + ['hypershow', 'tower', 'estate', 'marina', 'valley'].map(k => k + ' ' + (at[k] ? m(at[k]) : 'never')).join(' · '));
   assert.ok(at.tower && at.estate > at.tower); assert.ok(!at.valley || at.valley > 5 * 3600, 'without founding, Motor Valley is far off');
 });
+
+// ---------- today's jobs (js/jobs.js, ../tycoon-jobs.js)
+// a player's hands doing one job: walking and driving are times and straight lines here (the page has the real ones), the rest are the
+// calls the page makes. One step of 0.1 s; w is this player's own memory
+function hands(c, j, w) {
+  const S = c.S, d = c.jobs.def(j.i), step = () => { c.clock.t += 100; c.step(0.1); }, wait = n => { w.wait = n; };
+  c.mine = ''; if (w.wait > 0) { w.wait -= 0.1; if (w.keep) c.mine = w.keep; step(); return; }
+  if (d.on === 'fix') { w.keep = c.mine = 'bay:0'; const x = c.bayList()[0].cust; if (x && x.t >= 1.6) c.work(0, 0.1); }
+  else if (d.on === 'stage') {
+    w.keep = c.mine = 'resto';
+    if (c.restoreReady()) { c.finishRestore(!c.has('show')); wait(1); } else if (!S.resto) { const id = c.jobs.wreck() || c.wrecks().filter(x => c.wreckPrice(x.id) <= S.cash * 0.2).slice(-1)[0].id; c.buyWreck(id); wait(1); } else c.restoreWork(0.1);
+  } else if (d.on === 'race') {
+    if (!w.run) { w.run = j.i === 'ridge' ? 'ridge' : 'sprint'; w.t = 0; w.k = 0; assert.ok(c.raceStart(w.run, 6)); }
+    const r = D.RACES.find(x => x.id === w.run), n = 6 * r.laps, T1 = j.a ? j.a - 1 : r.bronze + 5; w.t += 0.1; c.jobs.drove(0.1, { uid: 1, x: 0, z: 0, speed: 20, slip: 0, impact: 0 });
+    while (w.k < n && w.t >= T1 * (w.k + 1) / n) c.raceCheckpoint(w.k++); if (w.k === n) { c.raceFinish(w.t); w.run = null; wait(14); }
+  } else if (d.on === 'drop' || d.on === 'metre' || d.on === 'drift') {
+    if (!w.v) { w.v = { uid: 1, x: 40, z: 48, speed: 0, slip: 0, impact: 0 }; w.n = 0; }
+    const v = w.v, sp = c.driveStats(v.uid).top * 0.75 * 0.4, at = c.jobs.drop(); w.n++;
+    if (d.on === 'drop' && at) { const dx = at.x - v.x, dz = at.z - v.z, m = Math.hypot(dx, dz) * 1.2 || 1; v.x += dx / m * sp * 0.1; v.z += dz / m * sp * 0.1; }
+    v.speed = sp + 3; v.slip = d.on === 'drift' && w.n % 60 < 12 ? 6 : 0; if (j.i === 'tour' && j.s && j.s[v.uid] >= d.per) { v.uid = c.S.cars.find(x => !(j.s[x.uid] >= d.per)).uid; wait(10); }
+    c.jobs.drove(0.1, v);
+  } else if (d.on === 'gift') { if (c.gift && c.gift.t > 7) c.openGift(); }
+  else if (d.on === 'sell') { w.keep = c.mine = 'show'; const b = S.buyers.find(x => x.t > 3); if (b && c.sellTo(b.id)) wait(3); else if (S.stock.length < c.displays()) c.buyStock(D.CARS.find(x => x.tier === 1 && !x.starter && x.forSale !== false).id); }
+  else if (d.on === 'custom') { const p = Object.keys(D.CUSTOM).find(x => !(j.s && j.s[x])); c.customize(1, p, c.S.cars[0].c[p] === 1 ? 2 : 1); wait(12); }
+  step();
+}
+function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) { hands(c, j, w); c.ev.length = 0; t += 0.1; } c.mine = ''; return t; }
+{
+  const Daily = require('../tycoon-jobs.js'), Jobs = require('./js/jobs.js'), ES = {}; new Function('window', 'BackRoomLang', require('fs').readFileSync(__dirname + '/es.js', 'utf8'))({ BackRoomLang: 1 }, { add: o => Object.assign(ES, o) });
+  const ok = (c, name) => test(name, () => assert.ok(c, name)), copy = o => JSON.parse(JSON.stringify(o)), NOON = new Date(2026, 11, 20, 12).getTime();
+  const make = o => { const c = mk(o && copy(o)); c.save = () => copy(c.S); return c; }, day = c => { c.S.jobs = { t: Daily.WAIT, d: 0, j: [], p: [], b: 0 }; return copy(c.S); }, today = (o, ids) => { const c = make(o); c.jobs.now = () => NOON; c.jobs.only(ids); return c; };
+  // twenty minutes into a first company; and one with everything up to the pavilion, a full crew and points to found with
+  const a = mk(); buildAll(a, 'expand'); a.S.cash = 3000; run(a, 30); const e0 = day(a);
+  const b = mk(); buildAll(b, 'hypershow'); b.S.cash = 1e12; D.STAFF.forEach(r => { while (b.S.staff[r.id] < b.staffCap(r.id)) b.S.staff[r.id]++; }); b.S.up.gear = 30; b.S.life = b.S.cycle = 1e13; ['sprig', 'meridian'].forEach(id => b.S.cars.push({ uid: ++b.S.uidN, id, c: Object.assign({}, b.S.cars[0].c), gal: false }));
+  ['sprig', 'haulwell', 'meridian', 'sprig'].forEach(id => b.S.stock.push({ uid: ++b.S.uidN, id, c: Object.assign({}, b.S.cars[0].c), gal: false })); b.S.races = { sprint: { best: 40, medal: 2, ghost: null } }; run(b, 60); const l0 = day(b);
+  const took = require('../tycoon-jobs-test.js')({
+    ok, make, early: () => e0, late: () => l0, es: ES, step: (c, s) => { for (let i = 0; i < s * 10; i++) { c.clock.t += 100; c.step(0.1); } c.ev.length = 0; },
+    away: (c, s) => { c.S.lastSeen = c.clock.t; c.clock.t += s * 1000; c.welcomeBack(); c.ev.length = 0; },
+    hands: (c, id) => doJob(c, c.jobs.today().find(x => x.i === id), 900),
+    coin: c => c.S.fp, gain: c => c.prestigeGain(), on: c => !!c.S.boosts.job && c.S.boosts.job.mult === 2 && c.S.boosts.job.until - c.clock.t > c.jobs.mins * 50000 });
+  if (process.argv.includes('--pace')) console.log('jobs done by hand, seconds: ' + Object.keys(took).map(i => i + ' ' + Math.round(took[i])).join(', '));
+
+  test('jobs: the crew fixes, restores and sells while the same jobs are on, and none of it counts', () => {
+    const c = today(l0, ['fix', 'steps', 'sell']), n = {}; for (let i = 0; i < 1800; i++) { c.clock.t += 100; c.step(0.1); c.ev.forEach(e => { n[e.t] = (n[e.t] || 0) + 1; }); c.ev.length = 0; }
+    assert.ok(n.jobdone > 50 && n.stage > 20 && n.sold > 3, JSON.stringify(n)); assert.ok(c.jobs.today().every(j => j.n === 0));
+  });
+  test('jobs: the crew steps back only where you stand, only for a job that asks for it, and not while away', () => {
+    const free = (ids, mine, secs) => { const c = today(l0, ids); let n = 0; for (let i = 0; i < (secs || 40) * 10; i++) { c.mine = mine; c.clock.t += 100; c.step(0.1); c.ev.forEach(e => { if (e.t === 'jobdone' && e.bay === 0) n++; }); c.ev.length = 0; } return n; };
+    const all = free(['races', 'sell', 'parts'], 'bay:0'); assert.ok(all > 10); assert.strictEqual(free(['fix', 'sell', 'parts'], 'bay:0'), 0); assert.ok(free(['fix', 'sell', 'parts'], 'bay:0', 90) > 10, 'and goes on when nothing is done there'); assert.ok(free(['fix', 'sell', 'parts'], 'bay:1') > 10); assert.ok(free(['fix', 'sell', 'parts'], '') > 10);
+    const c = today(l0, ['fix', 'steps', 'sell']), k = today(l0, ['races', 'parts', 'gifts']); [c, k].forEach(x => { x.mine = 'bay:0'; x.S.lastSeen = x.clock.t; x.clock.t += 36e5; x.r = x.welcomeBack(); }); near(c.r.total, k.r.total, 0.05, 'away pay is the same');
+  });
+  test('jobs: the wreck a job names comes in while the player is at the bay; one a restorer touched does not count; and a job skipped costs nothing', () => {
+    const c = today(l0, ['wreck', 'races', 'gifts']), id = c.S.jobs.j[0].a; assert.ok(c.wrecks().some(w => w.id === id)); assert.strictEqual(c.jobs.wreck(), '');
+    c.mine = 'resto'; let k = 0; while (!(c.S.resto && c.S.resto.id === id) && k++ < 300) { c.clock.t += 100; c.step(0.1); } assert.ok(k < 300 && c.jobs.wreck() === id, 'it comes in'); run(c, 10); assert.strictEqual(c.S.resto.stage, 0, 'and waits');
+    c.mine = ''; while (c.S.resto.stage < 2 && k++ < 900) { c.clock.t += 100; c.step(0.1); } c.mine = 'resto'; const uid = c.S.resto.uid; while (c.S.resto && c.S.resto.uid === uid && !c.restoreReady()) { c.restoreWork(0.1); c.step(0.1); } assert.strictEqual(c.S.jobs.j[0].n, 0, 'a restorer had begun it');
+    const stages = (ids, mine) => { const x = today(l0, ids); let n = 0; for (let i = 0; i < 1800; i++) { x.mine = mine; x.clock.t += 100; x.step(0.1); x.ev.forEach(e => { if (e.t === 'stage') n++; }); x.ev.length = 0; } return n; };
+    const all = stages(['races', 'gifts', 'parts'], ''); assert.ok(all > 20); near(stages(['wreck', 'steps', 'parts'], ''), all, 0.1, 'skipped'); assert.ok(stages(['wreck', 'steps', 'parts'], 'resto') > all * 0.6, 'standing there with idle hands');
+  });
+  test('jobs: races count only under the time, or without a crash; a bump starts the metres again; parts go from place to place', () => {
+    const c = today(e0, ['sprint', 'neat', 'clean']), [s, n, m] = c.S.jobs.j, race = (secs, bump) => { c.raceStart('sprint', 6); for (let i = 0; i < 6; i++) c.raceCheckpoint(i); c.jobs.drove(0.1, { uid: 1, x: 0, z: 0, speed: 10, slip: 0, impact: bump ? 9 : 0 }); c.raceFinish(secs); };
+    race(s.a + 0.5, true); assert.ok(!s.n && !n.n); race(s.a + 0.5); assert.ok(!s.n && n.n === 1); race(s.a - 0.5, true); assert.ok(s.n === 1 && n.n === 1); assert.strictEqual(s.a, 55);
+    for (let i = 0; i < 100; i++) c.jobs.drove(0.1, { uid: 1, x: 0, z: 0, speed: 20, slip: 0, impact: 0 }); assert.ok(m.n > 190); c.jobs.drove(0.1, { uid: 1, x: 0, z: 0, speed: 20, slip: 0, impact: 9 }); assert.strictEqual(m.n, 0);
+    const p = today(e0, ['parts']), at = [p.jobs.drop()]; assert.ok(at[0]); p.jobs.drove(0.1, { uid: 1, x: at[0].x + 20, z: at[0].z, speed: 9, slip: 0, impact: 0 }); assert.strictEqual(p.S.jobs.j[0].n, 0);
+    while (p.jobs.drop()) { const d = p.jobs.drop(); at.push(d); p.jobs.drove(0.1, { uid: 1, x: d.x, z: d.z, speed: 9, slip: 0, impact: 0 }); } assert.ok(p.S.jobs.j[0].d); at.slice(2).forEach((q, i) => { const g = Math.hypot(q.x - at[i + 1].x, q.z - at[i + 1].z); assert.ok(g > 90 && g < 240, 'places ' + g); });
+    // every place is on a road of the open town (world.js needs a page, so its list is read from the file), clear of the buildings' side of it
+    const roads = JSON.parse(require('fs').readFileSync(__dirname + '/js/world.js', 'utf8').match(/var ROADS = (\[\[.*?\]\])/)[1]); Jobs.DROPS.forEach(q => assert.ok(roads.some(r => q[0] > r[0] + 3 && q[0] < r[2] - 3 && q[1] > r[1] + 3 && q[1] < r[3] - 3), 'on a road: ' + q));
+  });
+  test('jobs: founding a new company keeps today and the boosts, and swaps what it can no longer do', () => {
+    const c = today(l0, ['steps', 'races', 'fix']); c.S.jobs.j[1].n = 1e9; c.jobs.look(); assert.ok(c.prestige().ok); run(c, 3); const now = c.jobs.today();
+    assert.ok(now.length === 3 && now.some(j => j.i === 'races' && j.d) && !now.some(j => j.i === 'steps') && c.jobs.kept() === 1, JSON.stringify(now));
+  });
+  test('jobs: the page loads them before core.js, and has the line and the tab', () => {
+    const h = require('fs').readFileSync(__dirname + '/index.html', 'utf8'); assert.ok(/<script src="\.\.\/tycoon-jobs\.js"><\/script>\s*<script src="js\/jobs\.js"><\/script>\s*<script src="js\/core\.js">/.test(h)); assert.ok(h.includes('id="jobLn"') && h.includes('data-tab="jobs"'));
+  });
+}
 
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

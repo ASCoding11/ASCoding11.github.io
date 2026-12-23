@@ -64,7 +64,7 @@ const cam = S.cam, C = { d: new T.Vector3(0, 0, 1), p: new T.Vector3(), l: new T
 function camera(dt, s, p) {
   // which way to look: along the roll on the flat, at the ramp while up on it, round behind again on the way down
   let x, z, ramp = 0; const n = s.n; if (s.st === 'air' && s.vert >= 0 || (s.st !== 'air' && n[1] < 0.55 && s.f[1] > -0.2) || s.st === 'lip') { x = s.st === 'lip' ? s.f[0] : -n[0]; z = s.st === 'lip' ? s.f[2] : -n[2]; ramp = 1; } else { x = s.f[0]; z = s.f[2]; } if (s.st === 'bail') { x = Math.sin(C.ang); z = Math.cos(C.ang); }
-  const l = Math.hypot(x, z); if (l > 0.3) { const want = Math.atan2(x, z), e = CC.wrap(want - C.ang), k = 1 - Math.exp(-dt * (ramp ? 3.4 : Math.abs(e) > 1.6 ? 4.2 : 5)); C.ang = C.snap ? want : C.ang + clamp(e * k, -dt * 5, dt * 5); }
+  const l = Math.hypot(x, z); if (l > 0.3) { let want = Math.atan2(x, z); const w = dt > 0 && !C.snap && s.st === 'ground' && !ramp ? clamp(CC.wrap(want - (C.head == null ? want : C.head)) / dt, -3, 3) : 0; C.head = want; C.lead = C.snap ? 0 : lerp(C.lead || 0, w, 1 - Math.exp(-dt * 6)); want += C.lead * 0.13; /* look into the turn, not at where you came from */ const e = CC.wrap(want - C.ang), k = 1 - Math.exp(-dt * (ramp ? 3.4 : Math.abs(e) > 1.6 ? 4.6 : 6.2)); C.ang = C.snap ? want : C.ang + clamp(e * k, -dt * 5, dt * 5); }
   const vt = s.st === 'air' && s.vert >= 0 ? 1 : 0, lipY = vt ? s.takeoff[1] : 0; C.vt = C.snap ? 0 : lerp(C.vt || 0, vt, 1 - Math.exp(-dt * 4)); C.over = C.snap ? 0 : lerp(C.over || 0, vt ? clamp(p[1] - lipY, 0, 8) : 0, 1 - Math.exp(-dt * 6)); const sp = s.speed(), tall = innerHeight > innerWidth, dist = (tall ? 5.6 : 4.3) + sp * 0.06 + ramp * 1.3 + C.over * 0.34, up = 1.95 + ramp * 0.8 + C.over * 0.12, hy = p[1]; C.y = C.snap ? hy : lerp(C.y, hy, 1 - Math.exp(-dt * (hy < C.y ? 10 : 7)));
   C.dist = C.snap ? dist : lerp(C.dist, dist, 1 - Math.exp(-dt * 3)); V.set(p[0], C.y + 1.15, p[2]); V2.set(p[0] - Math.sin(C.ang) * C.dist, C.y + up, p[2] - Math.cos(C.ang) * C.dist);
   const h = G.B.w.ray(V.x, V.y, V.z, V2.x - V.x, V2.y - V.y, V2.z - V.z); if (h) { const k = Math.max(0.22, h.t - 0.07); V2.lerpVectors(V, V2, k); V2.y += (1 - k) * 0.9; } const u = G.B.w.under(V2.x, V2.y + 1.2, V2.z, 2); const drop = u ? clamp(u.y - p[1], 0, 2.5) : 0; /* dropping in: look over the rim, not at it */ C.rim = C.snap ? 0 : lerp(C.rim || 0, drop, 1 - Math.exp(-dt * 9)); if (u && V2.y < u.y + 0.4 + C.rim) V2.y = u.y + 0.4 + C.rim;
@@ -78,11 +78,11 @@ function menuCamera(t) {
 
 // ---------- starting things ----------
 function begin(mode, L, o) {
-  o = o || {}; load(L); clearSkaters(); hideShow(); back = []; G.mode = mode; G.over = false; G.paused = false; G.t = 0; G.acc = 0; G.lesson = null; G.match = o.match || null; G.left = mode === 'run' ? 120 : mode === 'battle' && G.match.mode === 'score' ? 120 : 0; G.lastSec = -1;
+  o = o || {}; load(L); clearSkaters(); hideShow(); back = []; G.mode = mode; G.over = false; G.paused = false; G.t = 0; G.acc = 0; G.lesson = null; G.match = o.match || null; G.left = mode === 'run' ? 120 : mode === 'battle' && G.match.mode === 'score' ? 120 : 0; G.lastSec = -1; coachT = 0; $('tip').hidden = true;
   for (const q in S.picks) S.picks[q].visible = mode === 'run' || mode === 'free'; const n = G.match ? G.match.bots.length + 1 : 1; G.s = mySkater({ spawn: spawnAt(G.match ? G.match.slot || 0 : 0, G.match ? Math.max(n, 4) : 1) }); if (mode === 'battle' || mode === 'lesson') for (const q of G.B.w.pick) G.s.got[q.id] = 1;
   G.me = new CG.Rider(S, look(), S.low ? 0 : 1); G.run = { tr: {}, let: 0, items: 0, sig: 0, done: [], man: 0 };
   if (G.match) for (const [i, b] of G.match.bots.entries()) { const s = new CC.Skater(G.B.w, { seed: b.seed, stats: CG.CREW[b.look.crew].stats, sig: CC.SIGS[CG.CREW[b.look.crew].sig], spawn: spawnAt(i + 1, Math.max(n, 4)) }); for (const q of G.B.w.pick) s.got[q.id] = 1; G.bots.push({ id: b.id, n: b.n, s, view: new CG.Rider(S, b.look, 0), bot: new CC.Bot(s, G.B, { skill: b.skill, seed: b.seed }), score: 0, best: 0 }); }
-  C.snap = true; C.dist = 6; show(''); hud(true); CA.play(L.song); lastCombo = null; $('cl').textContent = $('cm').textContent = ''; $('toast').className = ''; $('tip').hidden = true; $('dl').hidden = true; $('lb').innerHTML = ''; $('bPause').hidden = false;
+  S.art.clear(); C.snap = true; C.dist = 6; show(''); hud(true); CA.play(L.song); lastCombo = null; $('cl').textContent = $('cm').textContent = ''; $('toast').className = ''; $('tip').hidden = true; $('dl').hidden = true; $('lb').innerHTML = ''; $('bPause').hidden = false;
   if (mode === 'run' || mode === 'free') toast(tr(L.name), mode === 'run' ? tr('Two minutes. Go!') : tr('No clock. Skate all you like.')); if (mode === 'lesson') startLesson(); drawHave(); if (LOCAL && QS.has('cam')) G.freeze = 0;
 }
 function again() { if (G.match) return; begin(G.mode, G.L); }
@@ -105,10 +105,11 @@ function onEvent(e, s, mine, b) {
   if (e.t === 'ollie') CA.fx('pop'); if (e.t === 'land') CA.fx('land', e.hard); if (e.t === 'caught') CA.fx('caught'); if (e.t === 'trick' && e.k === 'flip') CA.fx('flip'); if (e.t === 'grind') { CA.fx('grind'); C.shake = Math.max(C.shake, 0.04); } if (e.t === 'wall') { CA.fx('wall'); C.shake = Math.max(C.shake, Math.min(0.16, e.v * 0.014)); } if (e.t === 'revert') CA.fx('caught');
   if (e.t === 'hot') { CA.fx('hot'); toast(tr('Special!'), touchUI() ? tr('Tap Special in the air or near a rail') : tr('{k} in the air, or near a rail', { k: KB.short('special') })); } if (e.t === 'sig') { CA.fx('sig'); toast(tr(e.n)); G.slow = 0.55; if (G.match) G.slow = 1; }
   if (e.t === 'gap') { CA.fx('gap'); toast(tr(e.g.n), '+' + num(e.g.p)); }
-  if (e.t === 'bail') { CA.fx('bail'); C.shake = 0.3; lost = { t: 1.4, v: e.lost }; for (let i = 0; i < 12; i++) FX.add(p[0], p[1] + 0.5, p[2], (Math.random() - 0.5) * 5, Math.random() * 4, (Math.random() - 0.5) * 5, 0.14, 0.5, i % 2 ? '#ff4f4a' : '#fff6e0', 9, 8); }
-  if (e.t === 'bank') bank(e, s); if (G.lesson) lessonEvent(e);
+  if (e.t === 'gap' || e.t === 'sig') S.art.cheer(0.8); if (e.t === 'bail') { CA.fx('bail'); C.shake = 0.3; lost = { t: 1.4, v: e.lost }; for (let i = 0; i < 12; i++) FX.add(p[0], p[1] + 0.5, p[2], (Math.random() - 0.5) * 5, Math.random() * 4, (Math.random() - 0.5) * 5, 0.14, 0.5, i % 2 ? '#ff4f4a' : '#fff6e0', 9, 8); }
+  if (e.t === 'bank') { bank(e, s); coach(e); } if (G.lesson) lessonEvent(e);
 }
 function bank(e, s) {
+  if (e.total > 1500) S.art.cheer(clamp(0.35 + e.total / 25000, 0, 1)); // the stands like a big one
   bankT = 1.5; bankV = e; CA.fx('bank', e.mult); const R = G.run; duelReport('me', e.list); if (G.mode === 'run' || G.mode === 'free' || G.mode === 'battle') { stat('max', 'combo', e.total); if (e.total > (PROG.c[G.L.id] || 0) && G.mode !== 'battle') { PROG.c[G.L.id] = e.total; saveProg(); } }
   let sig = 0; for (const q of e.list) { R.tr[q.n] = 1; if (q.k === 'sig') sig++; if (q.spin) goal((g) => g.k === 'spin' && q.spin >= g.v); if (q.k === 'man') goal((g) => g.k === 'man' && q.time >= g.v); if (q.k === 'grind' || q.k === 'sig' && q.time) goal((g) => g.k === 'grind' && q.time >= g.v); if (q.k === 'gap') goal((g) => g.k === 'gap' && q.n === G.B.w.gaps.find((w) => w.id === g.id).n); }
   R.sig += sig; goal((g) => g.k === 'combo' && e.total >= g.v || g.k === 'trick' && g.list.filter((n) => R.tr[n]).length >= g.v || g.k === 'special' && R.sig >= g.v); goal((g) => g.k === 'score' && s.score >= g.v);
@@ -126,8 +127,15 @@ const STEPS = [
   { t: () => tr('Ride up the ramp, let go of {o} at the top, and hold {g} in the air.', { o: key('ollie', 'Ollie'), g: key('grab', 'Grab') }), h: 'Let go of the grab before you land, or you will bail.', ev: (e) => e.t === 'bank' && e.list.some((q) => q.k === 'grab') },
   { t: () => tr('Last one. Do any trick off the ramp and hold {k} as you come down.', { k: key('manual', 'Manual') }), h: 'That is a revert. It carries your combo from a ramp into a manual.', ev: (e) => e.t === 'revert' }
 ];
+// The coach: until a player has linked three combos, landing a single trick shows how to carry it on. Not in battles.
+let linked = store.get('linked', 0), coachT = 0;
+function coach(e) {
+  if (linked >= 3 || (G.mode !== 'run' && G.mode !== 'free')) return;
+  if (e.mult > 1) { linked++; store.set('linked', linked); coachT = 0; $('tip').hidden = true; if (linked < 3) toast(tr('Linked!'), tr('Two tricks, double points. Keep adding more.')); return; }
+  $('tip').innerHTML = `${tr('Hold {k} as you land to keep the combo going.', { k: key('manual', 'Manual') })}<small>${esc(tr('Then ollie into another trick. Each one raises the multiplier.'))}</small>`; coachT = 4.5; $('tip').className = 'coach';
+}
 function startLesson() { G.lesson = { i: 0, n: 0 }; G.lt = 0; tip(); }
-function tip() { const q = STEPS[G.lesson.i], e = $('tip'); if (!q) return; e.hidden = false; e.innerHTML = `${q.t()}<small>${esc(tr(q.h))}${q.n > 1 ? ' ' + G.lesson.n + '/' + q.n : ''}</small>`; }
+function tip() { const q = STEPS[G.lesson.i], e = $('tip'); if (!q) return; e.className = ''; e.hidden = false; e.innerHTML = `${q.t()}<small>${esc(tr(q.h))}${q.n > 1 ? ' ' + G.lesson.n + '/' + q.n : ''}</small>`; }
 function lessonEvent(e) { const q = STEPS[G.lesson.i]; if (q && q.ev && q.ev(e)) { if (++G.lesson.n >= (q.n || 1)) stepDone(); else tip(); } }
 function stepDone() { CA.fx('goal'); G.lesson.i++; G.lesson.n = 0; G.lt = 0; if (G.lesson.i < STEPS.length) { toast(tr('Nice!')); tip(); } else { $('tip').hidden = true; PROG.l = 1; saveProg(); toast(tr('You can skate!'), tr('Every long combo is just those moves in a row.')); later(() => { if (G.mode === 'lesson') { G.s = null; clearSkaters(); hud(false); toMenu(); show('levels'); back = ['title']; } }, 3200); } }
 
@@ -276,6 +284,7 @@ function step() {
   const J = readInput(); if (G.over && G.mode !== 'free') { for (const k in J) J[k] = typeof J[k] === 'number' ? 0 : false; J.y = -1; }
   prevP[0] = s.p[0]; prevP[1] = s.p[1]; prevP[2] = s.p[2]; const st = s.st; s.step(J); G.t += DT; if (s.st === 'bail' && st !== 'bail') prevP = s.p.slice(); for (const e of s.ev) { onEvent(e, s, true); if (e.t === 'up' || e.t === 'fell') { prevP = s.p.slice(); C.snap = e.t === 'fell'; } if (!G.s) return; } s.ev.length = 0;
   for (const b of G.bots) { if (!G.over) b.s.step(b.bot.think()); for (const e of b.s.ev) onEvent(e, b.s, false, b); b.s.ev.length = 0; }
+  if (coachT > 0 && !G.lesson) { const wait = toastT > 0; if (!wait) coachT -= DT; $('tip').hidden = wait || coachT <= 0; } // the tip waits for the big words to clear
   if (G.lesson) { G.lt += DT; const q = STEPS[G.lesson.i]; if (q && q.ok && q.ok(null, s)) stepDone(); }
   if (G.over) return; if (G.mode === 'run' || m && m.mode === 'score') { G.left -= DT; const c = Math.ceil(G.left); if (c !== G.lastSec && c <= 5 && c > 0) CA.fx('tick'); G.lastSec = c; if (G.left <= 0 && (!s.combo || G.left < (m ? -5 : -14))) { if (s.combo) s.bank(); for (const e of s.ev) onEvent(e, s, true); s.ev.length = 0; if (m) endMatch(); else endRun(); } } // time's up, but a combo you are in the middle of may finish
   if (G.duel) { if (!online() || NET.host()) if (G.duel.tick(now())) duelChanged(); if (G.duel.d.ph === 'over') endMatch(); }
@@ -284,12 +293,12 @@ function frame(t) {
   requestAnimationFrame(frame); let dt = Math.min(0.1, (t - last) / 1000 || 0); last = t; CG.U.time.value += dt; menuT += dt; const live = G.s && !G.paused;
   if (live && (!screen || G.match)) { G.slow = Math.min(1, G.slow + dt * 1.4); G.acc += dt * G.slow; let n = 0; while (G.acc >= DT && n++ < 14 && G.s) { step(); G.acc -= DT; } if (n >= 14) G.acc = 0; }
   if (G.s) {
-    const s = G.s, k = G.paused ? 1 : clamp(G.acc / DT, 0, 1); for (let i = 0; i < 3; i++) Pp[i] = lerp(prevP[i], s.p[i], k); if (!G.paused) { G.me.draw(s, dt, Pp); camera(dt, s, Pp); }
+    const s = G.s, k = G.paused ? 1 : clamp(G.acc / DT, 0, 1); for (let i = 0; i < 3; i++) Pp[i] = lerp(prevP[i], s.p[i], k); if (!G.paused) { G.me.draw(s, dt, Pp); camera(dt, s, Pp); S.art.ride(s, Pp, dt); S.art.tick(dt); }
     if (!G.paused && s.st === 'grind' && !S.low) for (let i = 0; i < 2; i++) FX.add(Pp[0], Pp[1] + 0.03, Pp[2], -s.v[0] * 0.25 + (Math.random() - 0.5) * 3, 1 + Math.random() * 2.6, -s.v[2] * 0.25 + (Math.random() - 0.5) * 3, 0.055, 0.28, s.rail.kind === 'ledge' ? '#fff6e0' : '#ffc531', 14);
     let ti = 0; for (const b of G.bots) { b.view.draw(b.s, dt); clearLens(b.view, b.s.p); tag(ti++, b.n, b.s.p[0], b.s.p[1] + 2.25, b.s.p[2]); }
     if (online()) { NET.pub(); const T0 = NET.now(); for (const [u, o] of G.others) { const on = G.match && o.mi === G.match.id && o.snaps.length && NET.live(u); if (!on) { if (o.view) { o.view.dispose(); o.view = null; } continue; } if (!o.view) o.view = new CG.Rider(S, o.look, 0); const tt = o.lag.time(T0), q = o.ps; NetSmooth.sample(o.snaps, tt, o.sm, ['x', 'y', 'z']); let sn = o.snaps[0]; for (const w of o.snaps) if (w.t <= tt) sn = w; const was = q.st; unpack(q, sn.q, clamp((tt - sn.t) / 1000, 0, 0.3)); if (was === 'air' && q.st === 'ground') q.landT = 0; else q.landT += dt; const P = [o.sm.x, o.sm.y, o.sm.z]; if (o.lp && dt > 0) q.v = P.map((v, i) => lerp(q.v[i], (v - o.lp[i]) / dt, 0.3)); o.lp = P; q.p = P; o.view.draw(q, dt, P); clearLens(o.view, P); tag(ti++, o.n, P[0], P[1] + 2.25, P[2]); } } for (; ti < tags.length; ti++) tags[ti].visible = false;
     if (!G.paused) { drawHud(dt); CA.ride({ st: s.st, speed: s.speed(), man: s.man, metal: s.rail && s.rail.kind !== 'ledge' }); }
-  } else { if (screen === 'crew' && !G.show) { const v = G.B.spawn; G.show = { view: new CG.Rider(S, look(), 2), at: [v.x, v.y, v.z, v.h] }; } else if (screen !== 'crew') hideShow(); if (G.show) { const a = G.show.at[3] + 0.9; G.show.view.draw({ st: 'ground', p: G.show.at, n: [0, 1, 0], f: [Math.sin(a), 0, Math.cos(a)], v: [0, 0, 0], landT: 9, pushing: false }, dt); } menuCamera(menuT); if (online() && NET.auto && NET.host() && NET.now() > NET.auto && screen === 'online') { const o = CC.LEVELS[(Math.random() * 4) | 0]; Object.assign(NET.cfg, { level: o.id, mode: Math.random() < 0.7 ? 'score' : 'slam', fill: 5 }); hostStart(); } }
+  } else { if (S.art) S.art.tick(dt); if (screen === 'crew' && !G.show) { const v = G.B.spawn; G.show = { view: new CG.Rider(S, look(), 2), at: [v.x, v.y, v.z, v.h] }; } else if (screen !== 'crew') hideShow(); if (G.show) { const a = G.show.at[3] + 0.9; G.show.view.draw({ st: 'ground', p: G.show.at, n: [0, 1, 0], f: [Math.sin(a), 0, Math.cos(a)], v: [0, 0, 0], landT: 9, pushing: false }, dt); } menuCamera(menuT); if (online() && NET.auto && NET.host() && NET.now() > NET.auto && screen === 'online') { const o = CC.LEVELS[(Math.random() * 4) | 0]; Object.assign(NET.cfg, { level: o.id, mode: Math.random() < 0.7 ? 'score' : 'slam', fill: 5 }); hostStart(); } }
   for (const q in S.picks) { const m = S.picks[q]; if (m.visible) { m.rotation.y += dt * 2.2; m.position.y = m.userData.q.y + Math.sin(menuT * 2.4 + m.position.x) * 0.1; } }
   if (!G.paused) FX.tick(dt); S.render(foc);
 }

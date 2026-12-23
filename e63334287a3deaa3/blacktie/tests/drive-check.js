@@ -23,11 +23,11 @@ run({
     ok(!side.length, 'never on its side', at(side).slice(0, 12)); // (in the far town, x 1340 on, the gaps between the houses are garden slopes: a car rolls down those, it doesn't fall)
     const cliff = l => l.filter(o => o.at[0] < 1340 && !(o.at[0] > 830 && o.at[0] < 850)); ok(!cliff(fell).length, 'nobody goes over the cliff road\'s edge', at(cliff(fell))); ok(fell.length <= 22, 'few roll away in the far town', at(fell)); ok(stuck.length <= r.length * 0.035, 'gets going again', at(stuck).slice(0, 20));
   },
-  // the launch against the pier, the breakwaters and the lighthouse mole: from all round, straight at them; the hull must never be inside one
+  // the launch against the pier, the breakwaters with their boulders and the lighthouse mole: from all round, straight at them; the hull must never be inside one
   async boat(b) {
     const p = await page(b), r = await p.evaluate(() => {
       const t = __RP__, V = RP.Vehicles, W = RP.W; t.start('job-launch'); RP._noDraw = true; t.step(10); const v = V.list.find(o => o.ty.water), h = [v.pos.x, v.pos.z], bad = []; let n = 0; for (let k = 0; k < 120; k++) { V.drive(v, 1 / 60, 0, 0, false); V.syncBox(v); } const moved = Math.hypot(v.pos.x - h[0], v.pos.z - h[1]);
-      const moles = W.boxes.filter(q => q.kind === 'mole'), inside = (x, z) => moles.some(q => { const dx = x - q.x, dz = z - q.z, c = Math.cos(q.yaw), s = Math.sin(q.yaw); return Math.abs(dx * c - dz * s) < q.hx && Math.abs(dx * s + dz * c) < q.hz; });
+      const moles = W.boxes.filter(q => q.kind === 'mole' || q.kind === 'rocks'), inside = (x, z) => moles.some(q => { const dx = x - q.x, dz = z - q.z, c = Math.cos(q.yaw), s = Math.sin(q.yaw); return Math.abs(dx * c - dz * s) < q.hx && Math.abs(dx * s + dz * c) < q.hz; });
       for (const m of moles) for (let a = 0; a < 12; a++) { const A = a * Math.PI / 6, R = Math.max(m.hx, m.hz) + 14, x = m.x + Math.sin(A) * R, z = m.z + Math.cos(A) * R; if (W.ground(x, z, 0.3).y > -1.5 || W.near(x, z, 4, []).some(q => q !== v.box && q.y0 < 1)) continue; n++;
         Object.assign(v, { yaw: A + Math.PI, v: 12, slip: 0, steer: 0 }); v.pos.x = x; v.pos.z = z; V.syncBox(v); for (let k = 0; k < 240; k++) { V.drive(v, 1 / 60, 1, 0, false); V.syncBox(v); if (inside(v.pos.x, v.pos.z)) { bad.push([Math.round(m.x), Math.round(m.z), a * 30]); break; } } }
       return { n, bad, moved, moles: moles.length };

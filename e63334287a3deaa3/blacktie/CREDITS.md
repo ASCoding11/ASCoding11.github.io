@@ -1,12 +1,13 @@
 # Agent 00X credits
 
 Every outside asset in this game, where it came from and its licence. Everything else is made in code in `js/`: the
-town, buildings, sea, sky, textures, weapons, props, sounds, the animation layers laid over the clips (aiming, weapon
-grips, reloads, draws, planted feet, the fingers) and the clothes tints.
+land, the two towns and every building, the sea, trees (their shapes; the leaves are photographs), cars, boats, weapons,
+furniture and props, signs, paintings and tiles, sounds, the animation layers laid over the clips (aiming, weapon grips,
+reloads, draws, planted feet, the fingers) and the clothes tints.
 
 ## Characters (`assets/*.glb`)
 
-All twelve people are avatars from the **Microsoft Rocketbox Avatar Library**
+All seventeen people are avatars from the **Microsoft Rocketbox Avatar Library**
 (https://github.com/microsoft/microsoft-rocketbox), MIT License, Copyright (c) 2020 Microsoft (the full notice is at the
 end of this file). They were changed for this game by `tools/chars/`: bound to the game's own skeleton, given lower-detail
 copies, their textures packed into one atlas each and resized, some clothes recoloured, and lettering, badges and flags
@@ -20,6 +21,9 @@ painted out. The library's people are made-up characters, not real ones.
 | `enforcer.glb` | Professions/Police_Male_02 | `civf1.glb` | Adults/Female_Adult_03 |
 | `elite.glb` | Professions/Business_Male_05 | `civf2.glb` | Adults/Female_Adult_13 |
 | `marksman.glb` | Professions/Military_Male_06 | `civf3.glb` | Adults/Female_Adult_17 |
+| `partym1.glb` | Professions/Business_Male_01 | `partyf1.glb` | Adults/Female_Adult_11 |
+| `partym2.glb` | Professions/Business_Male_02 | `partyf2.glb` | Adults/Female_Party_02 |
+| `waiter.glb` | Professions/Business_Male_06 | | |
 
 The skeleton's bone names and rest orientations are those of the Universal Animation Library by Quaternius (CC0).
 
@@ -34,6 +38,49 @@ clip here is therefore a changed copy of its source.
 | Standing, walking and sidestepping with a weapon up | **The 100STYLE Dataset - Ian Mason**, https://ianxmason.github.io/100style/, https://zenodo.org/record/8127870 (Mason, Starke and Komura, "Real-Time Style Modelling of Human Locomotion via Feature-Wise Transformations and Local Motion Phases", 2022): takes `Swat_ID`, `Swat_FW`, `Swat_BW`, `Swat_SW`, `Neutral_SR`, cut, looped and changed for this game | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ |
 | The jog, walking backwards, crouched standing, walking, running and sidestepping, cowering, the rifle aim, the hooks, uppercut and kick, the swings and the chop, the throw, both jumps, the dodges, the vault, the stumble, the fall forward, the fall onto the side and the get-up from face down | CMU Graphics Lab Motion Capture Database, https://mocap.cs.cmu.edu/, trials 09_02, 14_01, 16_03, 22_12, 49_04, 77_03, 77_09, 77_10, 79_96, 80_71, 83_01, 124_07, 127_25, 135_04, 136_09, 136_11, 139_14, 139_16, 139_18, 143_20, 143_39; as glTF on each capture's own skeleton (joint rotations unchanged) from https://huggingface.co/datasets/codepawl/cmu-mocap-glb | Free to use, including in products; the data itself may not be resold (https://mocap.cs.cmu.edu/faqs.php). The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
 | The jab and the cross and their guard, the pistol aim, driving, swimming, landings, the roll, climbing up, picking up, being hit, the stagger, the fall back, the fall from a blast, the get-up from face up, and both sides of the takedown (made in `tools/anims/pair.py` from `Idle_Shield_Break` and `LayToIdle`) | Universal Animation Library and Universal Animation Library 2, Standard editions, by Quaternius (https://quaternius.com/), from OpenGameArt | CC0 |
+
+## Surfaces (`assets/tex/`)
+
+Scanned materials, all **CC0**, made smaller, evened out and packed by `tools/tex/` (`layers.json` says which scan is which
+surface). From **Poly Haven** (https://polyhaven.com/a/ and the name):
+
+| Scan | Made by | Used for |
+|---|---|---|
+| `marble_cliff_05`, `marble_cliff_06`, `marble_rock_01` | Amal Kumar | cliffs and rock |
+| `ganges_river_pebbles` | Amal Kumar | the shingle beaches |
+| `clay_roof_tiles_02` | Amal Kumar | tiled roofs |
+| `rocks_ground_03` | Rob Tuytel | earth and stones |
+| `castle_wall_slates` | Rob Tuytel | dry-stone terrace walls |
+| `sandstone_blocks_08` | Rob Tuytel | dressed stone |
+| `floor_tiles_02`, `large_grey_tiles` | Rob Tuytel | paving |
+| `stone_wall` | Dario Barresi, Charlotte Baglioni | rubble walls |
+| `cobblestone_pavement` | Charlotte Baglioni | setts |
+| `bark_willow_02` | Charlotte Baglioni | olive and lemon bark |
+| `pine_bark` | Dimitrios Savva | pine bark |
+| `palm_tree_bark`, `concrete_wall_003` | Dimitrios Savva, Rico Cilliers | palm trunks; old plaster |
+| `asphalt_04` | Jenelle van Heerden, Sergej Majboroda | roads |
+| `weathered_planks` | Dario Barresi, Dimitrios Savva | wood |
+| `concrete_wall_007` | Dario Barresi, Rico Cilliers, Charlotte Baglioni | concrete |
+
+From **ambientCG** (https://ambientcg.com/view?id= and the name), created by Lennart Demes: `Plaster006` (house walls),
+`Ground037` (dry meadow), `Grass004` (lawns).
+
+The leaf pictures (`leaves.2048.webp`, `leaves.low.webp`) are drawn by `tools/flora/sprays.py` from photographs of single
+leaves and stalks, also ambientCG, **CC0**: `LeafSet002`, `LeafSet013`, `LeafSet017`, `LeafSet018`, `LeafSet019`,
+`LeafSet022`, `LeafSet024`, `LeafSet025`, `Foliage001`, `Foliage002`, `Foliage004`, `Foliage006`, `Foliage008`.
+
+## Rocks (`assets/rocks.bin`)
+
+Scanned rocks from Poly Haven, **CC0**, thinned to four levels of detail and drawn in the coast's own limestone
+(`tools/rocks/`): `namaqualand_cliff_02`, `rock_face_02` and `mountainside` (Dario Barresi, Rico Cilliers), `rock_face_01`
+(Dario Barresi), `boulder_01` (Rico Cilliers), `namaqualand_boulder_05` (Jenelle van Heerden, Dario Barresi) and
+`rock_moss_set_01` (Kless Gyzen).
+
+## Skies (`assets/sky/`)
+
+Photographed skies from Poly Haven, **CC0**, unrolled and packed by `tools/sky/`: `kloofendal_48d_partly_cloudy_puresky`
+(afternoon) and `kloppenheim_06_puresky` (golden hour), both by Greg Zaal and Jarod Guest, and `belfast_sunset_puresky`
+(dusk) by Greg Zaal, Dimitrios Savva and Jarod Guest.
 
 ## Code in `assets/`
 

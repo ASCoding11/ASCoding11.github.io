@@ -249,6 +249,12 @@
       scan(M.chars); scan(M.animals);
       if (best) { const ty = best.isAnimal ? best.J.sh.y : best.J.chest.y; inp.yaw = Math.atan2(best.pos.x - me.pos.x, best.pos.z - me.pos.z); inp.pitch = clamp(Math.atan2(ty - (me.pos.y + 1.3), Math.max(0.6, bd)), -1, 1); }
     }
+    // a boar or a wolf right in front stands lower than a level swing: the blow goes down to it, whoever aims it
+    if (me.item !== 'bow' && !me.climb && (inp.pitch > -1.1) && (mouseL || tc.atk || edge.attack || edge.heavy || me.act.type === 'attack')) for (const o of M.animals) {
+      if (!o.alive || o.hidden || o.kind === 'deer') continue;
+      const dx = o.pos.x - me.pos.x, dz = o.pos.z - me.pos.z, d = Math.hypot(dx, dz);
+      if (d < 2.3 && Math.abs(HK.angDiff(Math.atan2(dx, dz), inp.yaw)) < 0.9) inp.pitch = Math.min(inp.pitch, clamp(-1.1 + (d - 0.9) * 0.45, -1.1, -0.45) + clamp(o.pos.y - me.pos.y, -0.4, 0.8) * 0.6);
+    }
     inp.sprint = (wRun && !!keys.KeyW) || (tc.run && tc.mz > 0.6);
     inp.crouch = !!(keys.KeyC || keys.ControlLeft) || tc.crouch;
     // the guard (a bow: aim) on Shift as well as the right button, so it can be held on a laptop's trackpad
@@ -512,6 +518,7 @@
     if (G.freeCam) { const f = G.freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); camera.fov = f[6] || 40; camera.updateProjectionMatrix(); if (M.me) M.me.hidden = false; }
     const menu = M.phase === 'menu';
     HK.Sky.update(menu ? 45 : Math.max(0, M.time()), camera.position);
+    if (!menu && heroK > 0.01) { const w = M.byId(M.winner); if (w) HK.Sky.winner(heroK * heroK * (3 - 2 * heroK), w.pos, camera.position.x - w.pos.x, camera.position.z - w.pos.z); }
     HK.Arena.draw(camera.position, dt);
     HK.FX.fogView(menu ? null : M.zone, camera.position);
     const now = performance.now() / 1000;
@@ -535,6 +542,8 @@
     }
     HK.Sfx.listener(camera.position.x, camera.position.y, camera.position.z, viewYaw);
     HK.Sfx.tick(dt, HK.Sky.night, !menu);
+    // the music: none on the menu; it tightens over the last half minute before the fog moves and while it does (its own tune for a win)
+    const zn = M.zone; HK.Sfx.score(M.phase === 'play' && zn ? (zn.shrinking ? 1 : zn.nextIn > 0 ? clamp(1 - zn.nextIn / 30, 0, 1) : 0) : M.phase === 'count' ? 0 : -1);
   }
 
   // ------------------------------------------------------------------ test hooks (?test)
