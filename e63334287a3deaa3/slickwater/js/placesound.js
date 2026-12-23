@@ -68,8 +68,8 @@
   // ------------------------------------------------------------------ now and then: how many an hour of play, and what it does (true when something was heard)
   function spot(k, x, z, a, b) { var L = P[k], m = b, w = -1; for (var i = 0; i < L.length; i += 3) { var d = dist(x, z, L[i], L[i + 1]); if (d < m) { m = d; w = i; } } return w >= 0 && (m > a || S.seen[k]) ? (S.d = m, w) : -1; }
   function vehicle(x, z, near, test) { var V = RP.Vehicles && RP.Vehicles.list, b = null, bd = near; if (V) for (var i = 0; i < V.length; i++) { var v = V[i], d = v.traffic ? dist(x, z, v.pos.x, v.pos.z) : 1e9; if (d < bd && test(v)) { bd = d; b = v; } } return b; }
-  // a bus that kneels: standing for a second at least, in the lane by the kerb, and not twice in a minute and a half
-  function isBus(v) { var c = v.traffic, p = c.p; return c.kind === 'bus' && Math.abs(v.v) < 0.3 && c.still >= 0.9 && !!p && p.kind === 0 && p.rank === p.of - 1 && !(RP.G.time - v.knelt < 90); } function isCab(v) { return v.traffic.cab && Math.abs(v.v) < 3; } function rolls(v) { return Math.abs(v.v) > 5; }
+  // a bus that kneels anywhere by the kerb: only as long as there are no stops (js/stops.js has them; what is heard there: 'bus' below)
+  function isBus(v) { var c = v.traffic, p = c.p; return !RP.Stops && c.kind === 'bus' && Math.abs(v.v) < 0.3 && c.still >= 0.9 && !!p && p.kind === 0 && p.rank === p.of - 1 && !(RP.G.time - v.knelt < 90); } function isCab(v) { return v.traffic.cab && Math.abs(v.v) < 3; } function rolls(v) { return Math.abs(v.v) > 5; }
   var ferry = 60, OFTEN = [
     [260, function (x, y, z, f) { if (f.water < 0.2 || !day(f, 5, 20)) return 0; var a = rnd(0, 6.28), d = rnd(9, 45); return once('gull', x + Math.cos(a) * d, y + rnd(5, 14), z + Math.sin(a) * d, { gain: 0.5 * Math.min(1, f.water * 1.6), ref: 9, roll: 0.9, vary: 0.08 }); }],
     [110, function (x, y, z, f) { var i = spot('slip', x, z, 0, 60); return i >= 0 && once(Math.random() < 0.45 ? 'creak' : 'halyard', P.slip[i] + rnd(-3, 3), y, P.slip[i + 1] + rnd(-3, 3), { gain: 0.28, ref: 7 }); }],
@@ -121,6 +121,14 @@
     if (!to || !A.ok || !BELL.test(room)) return; var r = RP.Rooms.all[room], q = r && r.parts[part]; if (!q || q.kind !== 'door' || /glass/.test(q.q.mat || '') || !street(r, q)) return; A.play('door.shop', { pos: r.at(q.q.at[0], 2.2, q.q.at[2]), gain: 0.45, ref: 3, rev: 0.4, vary: 0.02, wall: false });
   });
   function street(r, q) { var best = 1e9, k, p; for (k in r.parts) { p = r.parts[k]; if (p.kind === 'door' && p.q.at[2] < best) best = p.q.at[2]; } return q.q.at[2] < best + 0.6; }      // (the way in is the door nearest the street, z being the way in)
+  // a bus at its shelter: lets itself down with a hiss and a beep while the two doors fold open; they shut; the brakes let go and it pulls out
+  RP.on('bus', function (e) {
+    if (!A.ok || !S.on || !e || !e.pos) return; var q = e.pos; if (!(dist2(q) < 3600)) return; function at(n, y, g, o) { o = o || {}; o.wall = null; o.gain = g; o.ref = o.ref || 8; once(n, q.x, y, q.z, o); }
+    if (e.do === 'doors') { e.v.knelt = RP.G.time; at('kneel', 0.6, 0.3); A.play('lift.doors', { pos: { x: q.x, y: 1.4, z: q.z }, gain: 0.2, rate: 1.35, ref: 6, bus: 'amb', rev: 0.3, len: 1.3 }); }
+    else if (e.do === 'shut') A.play('lift.doors', { pos: { x: q.x, y: 1.4, z: q.z }, gain: 0.22, rate: 1.2, ref: 6, bus: 'amb', rev: 0.3, len: 1.5 });
+    else if (e.do === 'off') A.play('airbrake', { pos: { x: q.x, y: 0.6, z: q.z }, gain: 0.3, ref: 9, bus: 'amb', rev: 0.4 });
+  });
+  function dist2(q) { var c = RP.R && RP.R.camera.position; return c ? (q.x - c.x) * (q.x - c.x) + (q.z - c.z) * (q.z - c.z) : 1e9; }
   RP.on('cash', function (n) { var h = RP.Rooms && RP.Rooms.here; if (n < 0 && h && /^(tailor|bodyshop|hardware|deli|diner)$/.test(h.id) && A.ok) { var c = h.points && (h.points.till || h.points.counter || h.points.clerk); A.play('till', { pos: c ? { x: c.x, y: (c.y || 0) + 1, z: c.z } : null, gain: 0.4, ref: 3, rev: 0.3, wall: false }); } });
 
   S.tick = function (x, y, z, dt) {
