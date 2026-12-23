@@ -32,7 +32,7 @@ TABLE['Tiger Inn']=dict(s='tudor',roof='pitch'); TABLE['Terrace Club']=dict(s='t
 TABLE['Wawa']=dict(s='shop'); TABLE['The Kiosk']=dict(drop=True); TABLE['Wyman Cottage']=dict(drop=True)
 TABLE['Cogeneration Plant']=dict(s='brickmodern',roof='flat'); TABLE['Chilled Water Plant']=dict(s='brickmodern',roof='flat')
 AT=[((-103,-6),dict(s='romanesque',hand='alexander')),   # Richardson Auditorium, not the seminary's hall of the same name
-]
+    ((126,-534),dict(s='gothic',name='Whitman College'))]   # fieldstone and slate; the map has no name for it
 NOPASS={'glass','brickmodern','concrete','shop','house','garage','steel','aggregate','limemodern','robertson','temple','tudor','brick'}
 AREAS=[]
 def default(b):
