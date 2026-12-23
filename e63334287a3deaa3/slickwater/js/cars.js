@@ -108,7 +108,7 @@
     var G2 = new T.BufferGeometry(); G2.setAttribute('position', new T.BufferAttribute(new Int16Array(P), 3, true)); G2.setAttribute('normal', new T.BufferAttribute(new Int16Array(Q), 3, true)); G2.setAttribute('aux', new T.BufferAttribute(new Uint8Array(A), 4, false)); G2.setIndex(new T.BufferAttribute(new Uint16Array(X), 1)); G2.computeBoundingBox(); G2.computeBoundingSphere(); return G2;
   }
   // (from the hips: hands, ankles, how far the back leans)
-  var RIDERS = { motorbike: { full: true, hip: 0.93, lean: 0.34, hand: [0.32, 0.135, 0.56], foot: [0.175, -0.50, 0.08] }, ebike: { hip: 1.01, lean: 0.20, hand: [0.275, 0.11, 0.38], foot: [0.13, -0.62, 0.10] } }, WHO = {};
+  var RIDERS = { motorbike: { full: true, hip: 0.93, lean: 0.34, hand: [0.32, 0.135, 0.56], foot: [0.175, -0.50, 0.08] }, ebike: { hip: 1.01, lean: 0.20, hand: [0.275, 0.11, 0.38], foot: [0.13, -0.62, 0.10] }, scooter: { full: true, hip: 0.87, lean: 0.10, hand: [0.29, 0.185, 0.435], foot: [0.12, -0.50, 0.44] } }, WHO = {};
   // somebody at the wheel of h (n: which of the six), or nobody (-1)
   C.person = function (h, n) { if (h.who === n) return; h.who = n; seatOf(h, h.lvl); };
   function seatOf(h, l) {
@@ -235,7 +235,7 @@
 
   // ------------------------------------------------------------------ the pool
   C.init = function () {
-    addSkins(); var men = {}; ['car', 'motorbike', 'ebike'].forEach(function (k) { men[k] = []; for (var i = 0; i < SIX; i++) men[k].push(figure(i, RIDERS[k])); });
+    addSkins(); var men = {}; ['car', 'motorbike', 'ebike', 'scooter'].forEach(function (k) { men[k] = []; for (var i = 0; i < SIX; i++) men[k].push(figure(i, RIDERS[k])); });
     var q = RP.R.qname, no = 0, io = 0, nc = 0, ic = 0, ns = 0, is = 0, k, i; N = MAX[q]; REACH = C.REACH[q] || REACH.medium;
     for (k in C.kinds) C.kinds[k].geo.forEach(function (g, i) { if (i < 8 && i % 2) { nc += g[0]; ic += g[1]; } else { no += g[0]; io += g[1]; } if (i === 4) { ns += g[0]; is += g[1]; } }); no += Object.keys(C.kinds).length * 340; io += Object.keys(C.kinds).length * 510; for (k in men) men[k].forEach(function (g) { no += g.attributes.position.count; io += g.index.count; });
     car = new Float32Array(N * ROW * 4); tCar = new T.DataTexture(car, ROW, N, T.RGBAFormat, T.FloatType); tCar.needsUpdate = true;

@@ -7,6 +7,8 @@
  *   RP.Run.fail(why)       lost: the 'Try again' screen · RP.Run.retry() from the last checkpoint · RP.Run.quit() leave it
  *   RP.Run.open(id)        may it be played now (its `needs` are done) · RP.Run.done(id) has it been
  *   RP.Run.offers()        the ones that wait for you now: [{ id, def, x, z }]
+ *   RP.Run.cast(id)        fetches the bodies of its people (its `people: ['nell', 'patrol', ...]`, kinds of js/chars.js) and gives a Promise.
+ *                          Asked for as soon as a mission is offered, and waited for before one starts
  *
  * Progress is in RP.save.story = { done: { id: { n: times, best: seconds, medals: { id: 1 } } }, cur: { id, step } }. The first version of
  * the game kept its own in RP.save.missions; that stays as it is.
@@ -26,6 +28,10 @@
   R.place = function (at) { if (typeof at === 'function') at = at(); if (typeof at === 'string') { var o = RP.PLACES[at]; if (!o) console.error('[missions] no place ' + at); return o || null; } return at || null; };
   function door(at) { var o = R.place(at); if (!o || !o.door) return o; return { x: o.door[0], z: o.door[1], yaw: o.door[2], y: o.y }; }
 
+  R.cast = function (id) { var d = L[id], l = d && d.people, C = RP.Chars; if (!l || !C || !C.need) return Promise.resolve(); return C.need.apply(C, l).catch(function () {}); };
+  // from the street: at once, nearly always; on a slow line its people get four more seconds to arrive
+  function go(id) { var on = true; if (R.waits) return; R.waits = id; function now() { if (!on) return; on = false; R.waits = null; if (!R.cur && G.player && !G.over) R.start(id); } R.cast(id).then(now); setTimeout(now, 4000); }
+
   // ------------------------------------------------------------------ the ones that wait for you: a mark, and E when you stand there
   var shown = '', FRESH = 1.0, offT = 0;
   R.offers = function () { return RP.missions.order.filter(function (id) { return R.open(id) && !R.done(id); }).map(function (id) { var d = L[id], o = door(d.at) || { x: 0, z: 0 }; return { id: id, def: d, x: o.x, z: o.z }; }); };
@@ -33,9 +39,9 @@
     var on = !R.cur && !!G.player, l = on ? R.offers() : [], key = l.map(function (o) { return o.id + (R.hour(o.def) ? '' : '!'); }).join(); if (key === shown) return; shown = key;
     for (var k in RP.Marks.all) if (k.indexOf('job.') === 0) RP.Marks.del(k); for (k in RP.Use.all) if (k.indexOf('job.') === 0) RP.Use.del(k);
     l.forEach(function (o, i) {
-      var d = o.def, open = R.hour(d);
+      var d = o.def, open = R.hour(d); R.cast(o.id);
       RP.Marks.add({ id: 'job.' + o.id, x: o.x, z: o.z, icon: d.kind === 'heist' ? 'heist' : d.kind === 'side' ? 'side' : 'job', name: d.title, keep: true, edge: i === 0, goal: i === 0 && !RP.Marks.route });
-      RP.Use.add({ id: 'job.' + o.id, at: { x: o.x, z: o.z }, r: 3.2, rank: 1, label: open ? RP.t('Start: {title}', { title: RP.t(d.title) }) : RP.t('Come back after {h}:00', { h: d.hours[0] }), when: function () { return !R.cur; }, fn: function () { if (R.hour(d)) R.start(o.id); } });
+      RP.Use.add({ id: 'job.' + o.id, at: { x: o.x, z: o.z }, r: 3.2, rank: 1, label: open ? RP.t('Start: {title}', { title: RP.t(d.title) }) : RP.t('Come back after {h}:00', { h: d.hours[0] }), when: function () { return !R.cur; }, fn: function () { if (R.hour(d)) d.people ? go(o.id) : R.start(o.id); } });
     });
   }
 

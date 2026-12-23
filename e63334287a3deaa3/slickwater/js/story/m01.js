@@ -52,7 +52,7 @@
           if (mm.washing || K.heat() > 0) return false; K.unmark(mm, 'wash'); if (!mm.washed) K.say(mm, 'lost'); return true;
         }, fail: wreck },
 
-      leg({ id: 'hall', text: 'Drive the way Walter wrote down', sub: { keys: 'First down Broadway, past City Hall. It says to honk: H.', pad: 'First down Broadway, past City Hall. It says to honk.', touch: 'First down Broadway, past City Hall. It says to honk.' }, at: HALL, from: WASH,
+      leg({ id: 'hall', sights: false, text: 'Drive the way Walter wrote down', sub: { keys: 'First down Broadway, past City Hall. It says to honk: H.', pad: 'First down Broadway, past City Hall. It says to honk.', touch: 'First down Broadway, past City Hall. It says to honk.' }, at: HALL, from: WASH,
         talk: function (mm, dt) { K.once(mm, 'plan'); K.fill(mm, dt, 9, mm.said.clock ? 'hands' : mm.said.streets ? 'clock' : 'streets'); },
         done: function (mm, dt) {
           var d = mm.cars.duchess; if (!K.in(d)) return false; if (K.near(HALL, 130) && hoots) mm.hooted = true; if (!K.near(HALL, 26) && !(mm.by && !K.near(HALL, 60))) return false; mm.by = true;

@@ -25,13 +25,16 @@
   function pickFrom(s, list, tag) { var L = list.filter(function (x) { return s.last.indexOf(x) < 0; }); if (!L.length) { s.last = s.last.filter(function (x) { return list.indexOf(x) < 0; }); L = list; } var x = L[Math.floor(rnd(s) * L.length)]; s.last.push(x); if (s.last.length > 40) s.last.shift(); return x; }
   function lines(k) { var I = A.index ? A.index() : null, P = I && I['talk.' + k]; return P ? Object.keys(P.clips) : []; }
   function secs(name) { var I = A.index(), k = 'talk.' + name.split('.')[1]; return I[k].clips[name][0][1]; }
+  function over() { var d = (RP.save.story || {}).done; return !!(d && d['the-quiet-room']); }                       // the story is finished: Hale is no longer news, and the bridge inspector is back
+  function hour() { return RP.Clock ? RP.Clock.h : 12; }
   // what comes after what: S a piece, h the host, a an advert
   var ORDER = ['S', 'h', 'S', 'a', 'i', 'S', 'h', 'a'], TALK = ['i', 'n', 'n', 'a', 'n', 'n', 'a', 'a'];
   function follow(id, s) {
     var kind = (S[id].songs ? ORDER : TALK)[s.i++ % 8], all = lines(id), is = function (re) { return all.filter(function (n) { return re.test(n.split('.')[2]); }); }, I = A.index();
     if (kind === 'S') { var n = pickFrom(s, Object.keys(S[id].songs)); return { song: n, d: I.songs && I.songs[n] ? I.songs[n][0] : 60 }; }
     var L = kind === 'a' ? lines(S[id].ads) : kind === 'i' ? is(/^id/) : null, extra;
-    if (!L) { extra = T - hot < 240 && rnd(s) < 0.7 ? is(/^hot/) : RP.Weather && RP.Weather.rain > 0.2 && rnd(s) < 0.5 ? is(/^rain/) : RP.night > 0.5 && rnd(s) < 0.4 ? is(/^night/) : []; L = extra.length ? extra : is(/^(?!id|hot|rain|night)/); }
+    if (!L) { extra = T - hot < 240 && rnd(s) < 0.7 ? is(/^hot/) : RP.Weather && RP.Weather.rain > 0.2 && rnd(s) < 0.5 ? is(/^rain/) : RP.night > 0.5 && rnd(s) < 0.4 ? is(/^night/) : []; if (!extra.length && id === 'desk' && rnd(s) < 0.25) extra = is(over() ? /^rivet/ : hour() < 5 || hour() >= 20 ? /^shut3/ : hour() < 12 ? /^shut1/ : /^shut2/).filter(function (x) { return s.last.slice(-9).indexOf(x) < 0; });      // (the bridges)
+      L = extra.length ? extra : is(over() ? /^(?!id|hot|rain|night|shut|rivet|hale)/ : /^(?!id|hot|rain|night|shut|rivet)/); }
     if (!L.length) return { d: 0.1 }; var c = pickFrom(s, L); return { say: c, d: secs(c) + 0.35 };
   }
   function catchUp(id) {
