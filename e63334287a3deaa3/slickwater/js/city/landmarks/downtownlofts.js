@@ -83,7 +83,7 @@
   V.GRAND = V.GRAND || []; V.LOFTS.forEach(function (G) { G.forEach(function (r) { if (r[5] === 'i') fronts(r).forEach(function (f) { V.GRAND.push(f); }); }); });   // (what is between their columns: shopfront.js)
   V.LOFTS.forEach(function (G, gi) {
     var all = null, fs = function () { return all || (all = G.map(fronts)); };
-    L.add('dlofts' + gi, { local: true, x: G[0][1], z: G[0][2], near: 78, high: 30, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
+    L.add('dlofts' + gi, { local: true, rows: G, x: G[0][1], z: G[0][2], near: 78, high: 30, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
       shell: function (k) { G.forEach(function (r, i) { k.at(); var F = fs()[i], pitched = r[5] === 'h' && F[0].dorm; V.body(k, r[3], r[4], { fronts: r[10].filter(function (v, j) { return j % 2 === 0; }), par: pitched ? 0 : 0.45, s: r[5] === 'h' ? 'vParty' : 'vRear', top: r[11] }); F.forEach(function (f) { draw(k, r, f, false); }); }); },
       detail: G.map(function (r, i) { return function (k) { fs()[i].forEach(function (f) { draw(k, r, f, true); }); }; }) });
   });

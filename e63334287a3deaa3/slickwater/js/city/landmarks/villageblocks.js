@@ -101,6 +101,6 @@
   }
   V.BLOCKS.forEach(function (G, gi) {
     var c = G[0], hi = 0; G.forEach(function (r) { hi = Math.max(hi, r[4]); });
-    L.add('vblock' + gi, { local: true, x: c[1], z: c[2], near: 62, high: Math.min(hi, 14), cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });
+    L.add('vblock' + gi, { local: true, rows: G, x: c[1], z: c[2], near: 62, high: Math.min(hi, 14), cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });
   });
 })();
