@@ -153,7 +153,7 @@
     // (the colours of a building's trim and dark parts: look())
   }
   // a building's trim and dark colour as tints, k: how much of the colour stays
-  function look(si, tint, sd) { var id = si * 65536 + tint * 256 + sd, o = SEEN[id]; if (!o) { var c = RP.Facade.look(si, tint, sd); o = SEEN[id] = c.mat ? { trim: lin(c.trim, 1, 1), dark: lin(c.dark, 1, 1), step: lin(c.trim, 0.9, 0.95) } : { trim: lin(c.trim, 0.75, 0.9), dark: lin(c.dark, 1, 1), step: lin(c.trim, 0.7, 0.85) }; } return o; }
+  function look(si, tint, sd) { var id = si * 65536 + tint * 256 + sd, o = SEEN[id]; if (!o) { var c = RP.Facade.look(si, tint, sd); o = SEEN[id] = c.mat ? { trim: lin(c.trim, 1, 1), dark: lin(c.dark, 1, 1), corn: lin(c.corn, 1, 1), step: lin(c.trim, 0.9, 0.95) } : { trim: lin(c.trim, 0.75, 0.9), dark: lin(c.dark, 1, 1), corn: lin(c.corn, 1, 1), step: lin(c.trim, 0.7, 0.85) }; } return o; }
   var q = {};
   function lay(t, j, i) {   // wall i of the tile
     var I = j.I, U = j.U, b = j.B, o = i * 16, e = i * 32, dx = (I[o + 2] - I[o]) / 64, dz = (I[o + 3] - I[o + 1]) / 64, wl = Math.sqrt(dx * dx + dz * dz); if (wl < 0.3) return null;
@@ -182,7 +182,7 @@
     var edge = o.edge, nb = o.nb, bw = o.bw, wh = o.wh, nf = 0; while (nf < 40 && H - corH * 0.7 - (q.gh + nf * q.fh) >= s.sill + wh * 0.85) nf++;
     // the cornice, in lengths that fill this wall
     if (corH && s.cor < 3 && q.wl > 0.9) {
-      n = Math.max(1, Math.round(q.wl / CW)); var cw = q.wl / n, col = s.cor === 1 ? C.dark : C.trim;
+      n = Math.max(1, Math.round(q.wl / CW)); var cw = q.wl / n, col = s.cor === 1 ? C.corn : C.trim;
       for (k = 0; k < n; k++) S.add(s.cor === 1 ? 'cor0' : 'cor1', q.x0 + q.dx * (k + 0.5) * cw + q.nx * 0.01, q.y1 - corH + 0.02, q.z0 + q.dz * (k + 0.5) * cw + q.nz * 0.01, q.yaw, cw / CW, corH, col);
     }
     // the fire escape: two bays wide, from the first floor over the shops to the last

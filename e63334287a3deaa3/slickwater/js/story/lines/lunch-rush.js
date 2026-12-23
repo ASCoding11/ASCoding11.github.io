@@ -37,13 +37,20 @@ nell phone: He kept your room, by the way.
   > Te guardó tu cuarto, por cierto.
 mara: I didn't ask.
   > No pregunté.
-nell phone: He kept it full of tyres. But he kept it.
+nell phone: He kept it full of tires. But he kept it.
   > Lo tenía lleno de llantas. Pero te lo guardó.
 [wait 1.2]
-mara: Winter tyres?
+mara: Winter tires?
   > ¿Llantas de invierno?
-nell phone: All kinds, love.
+nell phone: All kinds, hon.
   > De todo tipo, mi vida.
+== mid1b chat
+nell phone: Is it still hot?
+  > ¿Sigue caliente?
+mara: It's soup, Nell. It's been four minutes.
+  > Es sopa, Nell. Han pasado cuatro minutos.
+nell phone: I'm not asking you. I'm asking the soup.
+  > No te pregunto a ti. Le pregunto a la sopa.
 
 == mid2 chat
 nell phone: What have you been doing for money, all this time?
@@ -79,7 +86,7 @@ nell phone: They'll be at their meeting. They have it at the bar.
   > Estarán en su reunión. La hacen en el bar.
 mara: So who's the soup for?
   > ¿Y para quién es la sopa?
-nell phone: The door, love. Knock, wait, look patient. Then do what your father taught you.
+nell phone: The door, hon. Knock, wait, look patient. Then do what your father taught you.
   > Para la puerta, linda. Toca, espera, pon cara de paciencia. Y luego lo que te enseñó tu padre.
 
 == lock bark once
@@ -109,7 +116,7 @@ mara: You didn't tell me they'd bought yours.
   > No me dijiste que también compraron la tuya.
 nell phone: I was going to. I was going to bake something first.
   > Te lo iba a decir. Primero iba a hornear algo.
-mara: How long have you got?
+mara: How long do you have?
   > ¿Cuánto tiempo tienes?
 nell phone: Same as Odell. End of the month. They're very tidy.
   > Lo mismo que Odell. Fin de mes. Son muy ordenados.

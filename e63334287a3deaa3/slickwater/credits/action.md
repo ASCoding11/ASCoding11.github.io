@@ -31,3 +31,25 @@ Own code; the bodies are the People part's. Until now you always had Mara's body
 ## What stays behind (js/scars.js, `tests/scars-check.js`)
 Own code; the sixteen pictures of holes, cracks and scorch marks are worked out when the game loads, nothing is downloaded. Which pane a round hit is found with
 the same sums the city's wall shader uses (js/city/facade.js, shopfront.js): if the windows change there, `RP.Scars.pane` must change with them.
+
+## The river (js/shore.js, `tests/shore-check.js`, `tools/action/shore.py`)
+Own code. The shore points and pier landings are made from `assets/city/map.png`; run the tool again when that picture changes.
+
+## What each gun still needs from an animator
+No new clips are being made for now. Today every gun shares one set of motions: the left hand is steered by sums (`js/chars.js`, "reloading: to the magazine well"),
+the gun's own parts by `GM.pose` and `GM.work` (`js/gunmodels.js`), and the timing comes from `reload` in `js/weapons.js`. A new clip must fit that time, or be stretched to it.
+
+| Gun | Seconds | Used now | Still needed |
+|---|---|---|---|
+| Corsa 9, Hush 22 | 1.5, 1.6 | hand to the grip, belt and back; a small kick | magazine reload with one round left, and one from empty that lets the slide go; draw and holster |
+| Marrow .44 | 2.7 | the same hand path as a pistol with a magazine | swing the cylinder out, tip the cases, load, close; a heavy kick with both arms; cocking |
+| Wren | 1.6 | pistol pose and path | reload under the grip; bracing for long bursts |
+| Vespa SMG | 2.0 | rifle pose and path | reload with a charging handle at the end when empty |
+| Tern Carbine, Gale AR | 2.3, 2.5 | rifle pose and path | reload with one left and from empty (bolt catch, charging handle), one set may serve both |
+| Breaker Pump | 0.5 a shell | `shellLoad` for each shell | a start and an end to loading; the pump stroke seen in both arms |
+| Twinbore Short | 2.1 | hand path only | break it open, two shells out, two in, snap shut |
+| Longreach | 3.0 | rifle path, `boltCycle` | reload with the bolt open; a slower bolt with the cheek leaving the stock |
+| Volt Stun Gun | 1.3 | pistol path | change the cartridge at the front |
+| Things to throw | - | one `throw` for all | underarm for the coin and the smoke, a push for the door charge |
+
+For all of them: turning on the spot with the sights up, walking backwards and sideways while aiming, leaning out of cover to each side, and going from running to aiming.

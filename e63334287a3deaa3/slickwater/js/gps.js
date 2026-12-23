@@ -10,7 +10,7 @@
  *
  * In the street: chevrons on the road before and through every turn when you drive (Settings: turns, all the way, off), and at the goal a dial
  * of light on the ground with a soft column over it. Two draw calls, 500 triangles.
- * A person on foot may walk against the traffic and through a park, but not along a highway (route's fifth argument).
+ * A person on foot may walk against the traffic and through a park, but not along a highway (route's last argument).
  */
 (function () {
   'use strict';
@@ -36,8 +36,8 @@
   }
 
   // ------------------------------------------------------------------ the route
-  S.find = function (x0, z0, x1, z1, foot) {
-    var a = RP.Roads.route(x0, z0, x1, z1, foot), i; if (!a || a.P.length < 4) return null;
+  S.find = function (x0, z0, x1, z1, foot, y0, y1) {
+    var a = RP.Roads.route(x0, z0, x1, z1, y0, y1, foot), i; if (!a || a.P.length < 4) return null;
     var P = a.P, s = [0]; for (i = 2; i < P.length; i += 2) s.push(s[s.length - 1] + Math.hypot(P[i] - P[i - 2], P[i + 1] - P[i - 1])); return { P: P, S: s, L: s[s.length - 1], turns: turns(a, P, s), to: { x: x1, z: z1 }, foot: !!foot };
   };
   function yawAt(q, end) { var e = q[0], d = q[1], l = Math.min(9, e.L / 2), s = end === (d > 0) ? e.L - l : l, a = RP.Roads.at(e, s, 0, _a); return d > 0 ? a.yaw : a.yaw + Math.PI; }
@@ -83,7 +83,7 @@
     if (far < (car ? 24 : 34) || car && (p.vehicle.ty.water || p.vehicle.ty.air)) { drop(); S.left = far; return; }
     var off = w ? follow(w, at.x, at.z) : 0; offT = w && off > (car ? 26 : 45) ? offT + dt : 0;
     var moved = w && Math.hypot(w.to.x - g.x, w.to.z - g.z) > 14;
-    if (askT <= 0 && (!w || moved || offT > 0.5 || (car !== wasCar && w.foot === car))) { askT = moved ? 1.6 : 2.2; offT = 0; idx = 0; drawn = -1; S.way = w = S.find(at.x, at.z, g.x, g.z, !car); if (w) follow(w, at.x, at.z); }
+    if (askT <= 0 && (!w || moved || offT > 0.5 || (car !== wasCar && w.foot === car))) { askT = moved ? 1.6 : 2.2; offT = 0; idx = 0; drawn = -1; S.way = w = S.find(at.x, at.z, g.x, g.z, !car, at.y, g.y); if (w) follow(w, at.x, at.z); }
     wasCar = car; if (!w) { S.left = far; S.next = null; return; }
     S.left = Math.max(far * 0.98, w.L - S.at + Math.hypot(w.P[w.P.length - 2] - g.x, w.P[w.P.length - 1] - g.z)); S.next = null;
     for (var i = 0; i < w.turns.length; i++) if (w.turns[i].s > S.at - 7) { S.next = w.turns[i]; S.next.d = Math.max(0, S.next.s - S.at); break; }

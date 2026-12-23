@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk, A = 'auction', VAN = '#e4e6e8';
-  var PICS = [['lift', 'Service lift', 0, 5], ['sky', 'Skylight', 6, 7], ['desk', "Guards' desk", -5, 5], ['list', 'Sale list', -9, 5], ['gull', 'Lot 47', 10, 6]];
+  var PICS = [['lift', 'Service elevator', 0, 5], ['sky', 'Skylight', 6, 7], ['desk', "Guards' desk", -5, 5], ['list', 'Sale list', -9, 5], ['gull', 'Lot 47', 10, 6]];
   var ERRAND = { loud: { x: 1560, z: -1950 }, clever: { x: 1240, z: -1720 }, quiet: { x: 1420, z: -2300 } };
   var CLOCK = 90, SWAP = 48, QUICK = 28, WALK = 2.7, CREEP = 2.2, NERVE = 3, CLEAR = 900;       // s before Patrol; s for the swap, and if Hale smells it; m/s that looks like walking; that keeps the floor quiet; how much of Hale's nerve must go; m away
   var DAY = { loud: 13, clever: 15, quiet: 1 };
@@ -53,16 +53,16 @@
       // ---------------------------------------------------------------- loud
       { id: 'ram', plan: 'loud', text: 'Drive in by the loading bay', sub: 'The shutter is thin. Do not brake.', at: function () { var b = bay(); return { x: b.x, z: b.z, r: 8 }; }, checkpoint: true,
         enter: function (mm) { K.be('jonah'); drop(mm); T.as.mara = van(mm); if (mm.retry) K.put(mm.cars.van, K.curb(ERRAND.loud)); K.sit(mm.cars.van); K.say(mm, 'ram'); },
-        check: function (mm) { if (!K.near(bay(), 9)) return false; RP.emit('broke', { kind: 'shutter', pos: bay(), by: mm.cars.van }); return true; },
+        check: function (mm, dt) { if (mm.said.ram && K.speed() > 3) K.fill(mm, dt, 11, mm.said.ram1 ? 'ram2' : 'ram1'); if (!K.near(bay(), 9)) return false; RP.emit('broke', { kind: 'shutter', pos: bay(), by: mm.cars.van }); return true; },
         fail: function (mm) { return mm.cars.van.dead ? 'The van is done for' : null; } },
       { id: 'grab', plan: 'loud', text: 'Get the gull from the third floor', sub: 'Ninety seconds before City Patrol.', at: function () { return K.now.have ? sp('lift', 0, 5) : sp('case', 14, 6); }, checkpoint: true,
         enter: function (mm) {
           mm.clock = CLOCK; mm.have = mm.down = false; van(mm); if (mm.retry) K.put(mm.cars.van, bay()); K.halt(mm.cars.van); K.be('jonah', sp('bay', 1, 4.5)); crew(mm, 4); K.say(mm, 'inside');
           K.use(mm, 'case', sp('case', 14, 6), 'Take the gull', 1.2, function () { hands(mm); RP.emit('broke', { kind: 'glass', pos: sp('case', 14, 6), by: RP.G.player }); K.say(mm, 'gotloud'); });
-          K.use(mm, 'lift', sp('lift', 0, 5), 'Take the lift down', 0, function () { mm.down = true; }, function () { return mm.have; });
+          K.use(mm, 'lift', sp('lift', 0, 5), 'Take the elevator down', 0, function () { mm.down = true; }, function () { return mm.have; });
         },
         check: function (mm, dt) { tick(mm, dt); return mm.down; } },
-      { id: 'stuck', plan: 'loud', text: 'Get the lift moving', at: function () { return sp('lever', 1, 5); }, checkpoint: true,
+      { id: 'stuck', plan: 'loud', text: 'Get the elevator moving', at: function () { return sp('lever', 1, 5); }, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { mm.clock = 35; van(mm); K.put(mm.cars.van, bay()); K.be('jonah', sp('lift', 0, 5)); } hands(mm); K.say(mm, 'stuck');
           K.use(mm, 'lever', sp('lever', 1, 5), 'Pull the red lever', 0.8, function () { RP.emit('drop', 'auction.lift'); K.say(mm, 'unstuck', { prio: 3, then: function () { mm.free = true; } }); }, function () { return mm.said.stuck; });
@@ -76,9 +76,9 @@
           var L = ['sale', 'bid1', 'bid2', 'nose', 'bid3'], i = 0; (function next() { if (K.now !== mm) return; var n = L[i++]; if (n === 'nose' && !mm.bear) n = L[i++]; if (n) return K.say(mm, n, { do: DO, then: next }); mm.win = mm.nerve <= 5 - NERVE && mm.eyes < 3; K.say(mm, mm.win ? 'won' : 'rumbled', { then: function () { mm.sold = true; } }); })();
         },
         check: function (mm) { K.meter(mm.sold ? null : "Hale's patience", mm.nerve / 5, mm.eyes > 1); if (!mm.sold) return false; K.lock(false); return true; } },
-      { id: 'swap', plan: 'clever', text: 'Swap the gull in the lift', at: function () { return sp('lift', 0, 5); }, checkpoint: true,
+      { id: 'swap', plan: 'clever', text: 'Swap the gull in the elevator', at: function () { return sp('lift', 0, 5); }, checkpoint: true,
         enter: function (mm) {
-          drop(mm); if (mm.retry) mm.win = true; mm.left = mm.win ? SWAP : QUICK; mm.most = mm.left; mm.alarm = false; mm.have = false; K.be('mara', sp('hall', -10, 5)); K.tip('Mara, by the service lift');
+          drop(mm); if (mm.retry) mm.win = true; mm.left = mm.win ? SWAP : QUICK; mm.most = mm.left; mm.alarm = false; mm.have = false; K.be('mara', sp('hall', -10, 5)); K.tip('Mara, by the service elevator');
           K.use(mm, 'swap', sp('lift', 0, 5), 'Swap the birds', 2.4, function () { hands(mm); K.say(mm, 'swap', { then: function () { mm.swapped = true; } }); });
         },
         check: function (mm, dt) { if (!mm.have) { mm.left -= dt; K.meter('Paperwork', Math.max(0, mm.left / mm.most), mm.left < 12); if (mm.left < 0) mm.alarm = true; } else K.meter(null); return mm.swapped; } },

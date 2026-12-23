@@ -8,7 +8,7 @@ odell phone: Fifty-eight thousand by Friday, or he gets the garage.
   > Cincuenta y ocho mil para el viernes, o se queda con el garaje.
 mara: So we pay Hale with Hale's money. It's in there.
   > Pues le pagamos a Hale con dinero de Hale. Está ahí adentro.
-jonah: How do we look round a ring shop?
+jonah: How do we look around a ring store?
   > ¿Cómo revisamos una joyería?
 [wait 0.8]
 mara: No.
@@ -31,7 +31,7 @@ pike: ... Childhood sweethearts. How lovely.
 == ring2 story
 pike: This one's two carats. It's very sincere.
   > Este es de dos quilates. Es muy sincero.
-jonah: Have you got one that says "sorry I'm late"?
+jonah: Do you have one that says "sorry I'm late"?
   > ¿Tiene uno que diga «perdón por la demora»?
 pike: They all say that, sir.
   > Todos dicen eso, señor.
@@ -59,7 +59,7 @@ odell phone: Well? Which of you's getting married?
 mara: Nobody. Ever.
   > Nadie. Nunca.
 ? 0
-- Loud: the rubbish truck, through the front -> goloud
+- Loud: the garbage truck, through the front -> goloud
   > A lo bruto: el camión de basura, por el frente
 - Clever: Dov inspects the stones -> goclever
   > Con maña: Dov inspecciona las piedras
@@ -68,7 +68,7 @@ mara: Nobody. Ever.
 
 == goloud
 [do plan loud]
-jonah: Nobody looks at a rubbish truck.
+jonah: Nobody looks at a garbage truck.
   > Nadie mira un camión de basura.
 mara: They'll look at this one.
   > A este sí lo van a mirar.
@@ -112,8 +112,21 @@ odell phone: I'll wait. I've been waiting outside places for forty years. I'll b
   > Yo espero. Llevo cuarenta años esperando afuera de lugares. Llevo un cojín.
 
 # --- in
+== smash1 chat
+mara: Slow down. We're supposed to be collecting garbage.
+  > Más despacio. Se supone que recogemos basura.
+jonah: I'm late collecting garbage.
+  > Voy tarde a recoger basura.
+== smash2 chat
+mara: A woman's just thrown a bag in the back.
+  > Una señora acaba de echar una bolsa atrás.
+jonah: Did you say thank you?
+  > ¿Le diste las gracias?
+mara: I gave her a thumbs up. I think we work here now.
+  > Le hice así con el pulgar. Creo que ya trabajamos aquí.
+
 == loudin story
-jonah: Rubbish collection!
+jonah: Garbage collection!
   > ¡La basura!
 pike: It's not Tuesday!
   > ¡Hoy no es martes!
@@ -145,7 +158,7 @@ mara: He won't say. He just draws it.
 [do time 20]
 
 == form
-dov: Form nine! In three colours! You keep the pink.
+dov: Form nine! In three colors! You keep the pink.
   > ¡Formulario nueve! ¡En tres colores! Usted se queda con el rosa.
 [do time 30]
 
@@ -184,7 +197,7 @@ dov: Glass. Pretty glass. Leave it.
 == pike story
 pike: Hello? I've locked myself in the vault. With the good ones.
   > ¿Hola? Me encerré en la bóveda. Con las buenas.
-mara: That was clever.
+mara: That was smart.
   > Muy listo.
 pike: It was! And now I can't get out.
   > ¡Sí! Y ahora no puedo salir.
@@ -243,6 +256,15 @@ jonah: Dad would've bought you one. If you'd ever wanted one.
   > Papá te habría comprado uno. Si alguna vez hubieras querido.
 mara: He'd have made it. And it would've had a combination.
   > Lo habría hecho él. Y habría tenido combinación.
+== road2 chat
+mara: You're still wearing the ring.
+  > Todavía traes puesto el anillo.
+jonah: It's stuck.
+  > Se atoró.
+mara: Since when?
+  > ¿Desde cuándo?
+jonah: Since "how lovely".
+  > Desde el «qué lindo».
 
 == end story
 [wait 0.5]
@@ -250,11 +272,11 @@ odell: "Dear Mr. Odell. Thank you for your kind payment, which I am returning."
   > «Estimado señor Odell: Gracias por su amable pago, el cual le devuelvo».
 jonah: Returning?
   > ¿Lo devuelve?
-odell: "The garage was never about the money. With warm regards, M. Hale." He's put a biscuit in.
+odell: "The garage was never about the money. With warm regards, M. Hale." He's put a cookie in.
   > «El garaje nunca fue por el dinero. Con afecto, M. Hale». Puso una galleta.
 [wait 1]
 mara: Then what does he want with a garage?
   > ¿Entonces para qué quiere un garaje?
-nell: He's not buying garages, love. He's looking for something.
+nell: He's not buying garages, hon. He's looking for something.
   > No está comprando garajes, mi vida. Está buscando algo.
 `);

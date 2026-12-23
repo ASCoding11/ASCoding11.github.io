@@ -29,12 +29,14 @@
   S.run = function (fn, a, b, c) {
     for (var i = 0; i < L.length; i++) {
       var o = L[i]; if (!o[fn] || o.off) continue; var t = performance.now(); try { o[fn](a, b, c); } catch (e) { fail(o, fn, e); }
-      t = performance.now() - t; if (fn === 'step' || fn === 'frame') o.t = (o.t || 0) + t; if (fn === 'frame') { o.ms = (o.ms || 0) * 0.97 + o.t * 0.03; if (o.t > (o.max || 0)) o.max = o.t; o.t = 0; }
+      t = performance.now() - t; if (fn === 'init') o.initMs = t; if (fn === 'step' || fn === 'frame') o.t = (o.t || 0) + t; if (fn === 'frame') { o.ms = (o.ms || 0) * 0.97 + o.t * 0.03; if (o.t > (o.max || 0)) o.max = o.t; o.t = 0; }
     }
   };
   S.cost = function (reset) { var s = L.filter(function (o) { return o.ms > 0.02 || o.max > 1; }).map(function (o) { return o.name + ' ' + (o.ms || 0).toFixed(1) + '/' + (o.max || 0).toFixed(1); }).join('  '); if (reset) L.forEach(function (o) { o.max = 0; }); return s; };
+  // (S.boot(): what took long before the title: 'city load 900, streets init 120 …', ms)
+  S.boot = function () { var l = []; L.forEach(function (o) { if (o.loadMs > 40) l.push([o.loadMs, o.name + ' load']); if (o.initMs > 15) l.push([o.initMs, o.name + ' init']); }); return l.sort(function (a, b) { return b[0] - a[0]; }).map(function (q) { return q[1] + ' ' + Math.round(q[0]); }).join(', '); };
   S.load = function (tell) {
-    var n = 0, k = 0; return Promise.all(L.filter(function (o) { return o.load; }).map(function (o) { n++; return Promise.resolve().then(function () { return o.load(); }).catch(function (e) { fail(o, 'load', e); o.off = true; }).then(function () { k++; if (tell) tell(k / n); }); }));
+    var n = 0, k = 0; return Promise.all(L.filter(function (o) { return o.load; }).map(function (o) { n++; var t = performance.now(); return Promise.resolve().then(function () { return o.load(); }).catch(function (e) { fail(o, 'load', e); o.off = true; }).then(function () { o.loadMs = performance.now() - t; k++; if (tell) tell(k / n); }); }));
   };
 
   // ------------------------------------------------------------------ saves

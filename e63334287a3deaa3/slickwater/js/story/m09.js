@@ -20,7 +20,7 @@
     blurb: 'The loan is due on Friday: $58,000. A shop on 47th Street washes money for Hale. So Hale is going to pay himself.',
     setup: function (mm) { var m = mem(); K.be('jonah'); mm.plan = m.plan || 'loud'; mm.friend = m.friend || 'fenn'; mm.take = 0; mm.extra = 0; mm.gun = false; flags(mm); },
     steps: [
-      { id: 'scout', text: 'Look round the shop, as a happy couple', sub: 'Three things: the alarm, the real stones, the back way.', at: function () { return sp('door', 0, 5); },
+      { id: 'scout', text: 'Look around the shop, as a happy couple', sub: 'Three things: the alarm, the real stones, the back way.', at: function () { return sp('door', 0, 5); },
         enter: function (mm) { K.person(mm, 'mara', K.spot('jewel.outside', J, -8, 5)); mm.saw = 0; K.say(mm, 'open'); },
         check: function (mm, dt) {
           if (!mm.inside || mm.men.mara) K.along(mm, 'mara', dt, 1.8);
@@ -36,9 +36,9 @@
         enter: function (mm) { out(mm); T.hush(); K.fade(function () { K.be('jonah', K.spot('park.table', 'bryantPark', 0, 6)); K.person(mm, 'mara', K.spot('park.chair', 'bryantPark', 1.4, 6)); K.lock(true); K.say(mm, 'plan', { do: DO, then: function () { K.say(mm, 'friend', { do: DO, then: function () { mm.set = true; } }); } }); }); },
         check: function (mm) { if (!mm.set) return false; K.lock(false); flags(mm); return true; } },
 
-      { id: 'smash', plan: 'loud', text: 'Rubbish collection', sub: 'Through the front. Speed helps.', at: function () { return sp('window', 0, 4); }, checkpoint: true,
+      { id: 'smash', plan: 'loud', text: 'Garbage collection', sub: 'Through the front. Speed helps.', at: function () { return sp('window', 0, 4); }, checkpoint: true,
         enter: function (mm) { out(mm); if (RP.Clock) RP.Clock.set(HOUR.loud); var v = K.car(mm, 'truck', 'rubbishTruck', K.curb('bryantPark'), RIDE.loud[2]); K.put(v, K.curb('bryantPark')); K.be('jonah'); K.sit(v); T.as.mara = v; },
-        check: function (mm) { var s = K.curb(sp('window', 0, 4)); if (K.to(s) > 11) return false; K.say(mm, 'loudin'); RP.emit('broke', { kind: 'shopfront', pos: sp('window', 0, 4), by: mm.cars.truck }); K.halt(mm.cars.truck); return true; },
+        check: function (mm, dt) { var s = K.curb(sp('window', 0, 4)); if (K.speed() > 3) K.fill(mm, dt, 9, mm.said.smash1 ? 'smash2' : 'smash1'); if (K.to(s) > 11) return false; K.say(mm, 'loudin'); RP.emit('broke', { kind: 'shopfront', pos: sp('window', 0, 4), by: mm.cars.truck }); K.halt(mm.cars.truck); return true; },
         fail: function (mm) { return mm.cars.truck.dead ? 'Collection day is cancelled' : null; } },
       { id: 'count', plan: 'clever', text: 'Let Dov inspect', at: null, checkpoint: true,
         enter: function (mm) { out(mm); mm.extra = 0; K.fade(function () { if (RP.Clock) RP.Clock.set(HOUR.clever); K.be('jonah', sp('counter', 6, 5)); K.lock(true); K.person(mm, 'mara', sp('counter2', 5, 6)); K.person(mm, 'dov', sp('counter3', 7, 5.4)); K.face(K.person(mm, 'pike', sp('pike', 8, 6))); K.say(mm, 'cleverin', { do: DO, then: function () { mm.done = true; } }); }); },
@@ -70,7 +70,7 @@
           CASES.forEach(function (c) { K.unuse(mm, 'case' + c[0]); }); K.unuse(mm, 'leave'); K.unuse(mm, 'vault'); K.meter(null); out(mm); T.hush(); var v = ride(mm); if (mm.retry) { K.put(v, front()); mm.take = mm.take || LOAN; } K.be('jonah'); K.sit(v); T.as.mara = v; v.car = v; if (mm.plan === 'clever' || mm.friend === 'dov') T.as.dov = v; K.say(mm, 'out');
           var car = { kind: mm.cars.odells ? 'coupe' : mm.plan === 'loud' ? 'truck' : 'van', color: '#808080' }, lv = mm.plan === 'loud' ? 2 : mm.loud2 ? 2 : mm.plan === 'clever' && !mm.freed ? 1 : 0; if (lv) K.wanted({ level: lv, car: car }); mm.clear = 0;
         },
-        check: function (mm, dt) { if (mm.said.out && K.heat() === 0) K.fill(mm, dt, 14, 'road'); mm.clear = K.heat() === 0 && K.to(J) > CLEAR && K.car0() ? mm.clear + dt : 0; return mm.clear > 1.5 && !T.busy(1); } },
+        check: function (mm, dt) { if (mm.said.out && K.heat() === 0) K.fill(mm, dt, 14, mm.said.road ? 'road2' : 'road'); mm.clear = K.heat() === 0 && K.to(J) > CLEAR && K.car0() ? mm.clear + dt : 0; return mm.clear > 1.5 && !T.busy(1); } },
 
       { id: 'end', text: '',
         enter: function (mm) { K.room('garage', function () { var v = K.car0(); if (v) K.halt(v); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; T.save('loanback'); if (mm.freed) T.save('pikefree'); } }); },
