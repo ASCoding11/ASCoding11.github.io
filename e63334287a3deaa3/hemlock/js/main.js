@@ -58,7 +58,10 @@
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
 
-  G.init = function () {
+  // (in steps, each one said on the loading screen: ../loadscreen.js)
+  G.init = async function () {
+    const LS = window.LoadScreen, step = t => { LS.step(t); return LS.painted(); };
+    await step('Growing the forest');
     canvas = document.getElementById('gl');
     const q = quality();
     renderer = G.renderer = new THREE.WebGLRenderer({ canvas, antialias: q.aa, powerPreference: 'high-performance' });
@@ -69,7 +72,9 @@
     camera = G.camera = new THREE.PerspectiveCamera(62, 1, 0.12, 900);
     HK.Sky.init(scene);
     W.init(); W.build(scene);
+    await step('Hiding weapons and supplies');
     HK.Items.build(scene); HK.Rig.build(scene); HK.FX.build(scene); HK.FX.buildExtras(scene); HK.Arena.build(scene);
+    await step('Waiting for daylight');
     G.applyQuality();
     resize();
     window.addEventListener('resize', resize);
@@ -127,6 +132,12 @@
     endTimer = 0; G.endInfo = null; heroK = 0; heroT = 0;
     G.relock();
     // the first couple of matches: the essentials, while you wait on your stone
+    const show = !HK.params.has('test') || HK.params.has('card');
+    // the controls first (howto.js), and the tips once they are out of the way
+    if (show && M.phase === 'count') { G.howto(M.mode === 'online' ? 'count' : 'solo', firstTips); return; }
+    firstTips();
+  }
+  function firstTips() {
     const st = HK.settings;
     if ((st.tips || 0) < 2 && !HK.params.has('test')) {
       st.tips = (st.tips || 0) + 1; HK.saveSettings();
@@ -140,6 +151,7 @@
   G.again = function () { if (M.mode === 'online' && HK.Net.room) HK.Net.backToLobby(); else G.startSolo(G.lastName); };
   G.toMenu = function () {
     if (HK.Net.room) HK.Net.leave();
+    G.howtoOff();
     M.phase = 'menu'; M.chars.length = 0; M.animals.length = 0; M.me = null; M.net = null; M.mode = 'solo'; G.paused = false; G.hush();
     HK.Body.clear(scene);
     HK.Fauna.clear(scene);
@@ -323,7 +335,7 @@
     requestAnimationFrame(frame);
     const ms = now - last, dt = clamp(ms / 1000 || 0, 0, 0.1);
     last = now; frames++;
-    if (frames === 2) document.getElementById('loading').hidden = true;
+    if (frames === 2) window.LoadScreen.done();
     if (!G.manual && !HK.params.has('test')) G.watchFrames(ms);
     tick(dt);
   }
@@ -574,6 +586,6 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     // let the "Growing the forest" line paint before the land is built
-    setTimeout(() => { try { G.init(); } catch (e) { console.error(e); document.getElementById('loadT').textContent = /WebGL/i.test(e.message) ? HK.t('This browser has 3D graphics switched off, so the game can\'t draw. Try another browser or device.') : HK.t('Something went wrong starting the game: {e}', { e: e.message }); } }, 30);
+    setTimeout(async () => { try { await G.init(); } catch (e) { console.error(e); window.LoadScreen.fail(/WebGL/i.test(e.message) ? HK.t('This browser has 3D graphics switched off, so the game can\'t draw. Try another browser or device.') : HK.t('Something went wrong starting the game: {e}', { e: e.message })); } }, 30);
   });
 })();
