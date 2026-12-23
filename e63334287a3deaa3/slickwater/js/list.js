@@ -207,6 +207,7 @@
       sets/tunnels
       sets/ships
       sets/marina
+      sets/landings
       sets/under
       sets/wedding
       city/yards
