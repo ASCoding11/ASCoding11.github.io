@@ -272,7 +272,7 @@
     k.face(-w / 2, 0, w / 2, 0, 0, [0, 0, w, 0, w, 18, w / 2, 22.9, 0, 18], H, 'smVar', { off: 0.35, deep: -0.13, fill: 'smVarS' });
   }
   L.add('armenianCathedral', {
-    x: 1452.4, z: 816.7, near: 170, high: 20, cut: [[1452.4, 816.7, 2]],
+    x: 1452.4, z: 816.7, near: 170, local: true, high: 20, cut: [[1452.4, 816.7, 2]],
     shell: function (k) {
       var x = VC[0], z = VC[1], we = box4(1437.2, 807.6, 1462, 821.4), ns = box4(1442.6, 802.1, 1456.3, 831.5), W = function (P, y, s) { k.prism(P, 0, y, s); k.cap(P, y, 'gravel'); k.parapet(P, y, 0.5, 'smVar', 0.3); };
       k.flood = ['#ffe2b0', 0.7, 0.4, 2, 30]; k.prism(we, 0, 18, 'smVar'); k.prism(ns, 0, 18, 'smVar'); k.at((1437.2 + 1462) / 2, z - 0.1, 0); k.gable(-12.4, 12.4, -6.9, 6.9, 18, 22.9, 'limeP', 'smVar', 0.3); k.at(x - 0.25, 816.8, PI / 2); k.gable(-14.7, 14.7, -6.85, 6.85, 18, 22.9, 'limeP', 'smVar', 0.3); k.at();

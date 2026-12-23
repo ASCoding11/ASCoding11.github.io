@@ -97,7 +97,7 @@
 
   // ------------------------------------------------------------------ the Town House (1930), 108 East 38th: brick from dark red-brown to golden orange as it climbs, sharp ribs, coloured terracotta on the steps
   S('twA', { kind: 1, bay: 1.95, fh: 2.95, w: 1.15, h: 1.55, sill: 0.8, n: 1, span: 1, dep: 0.25, px: 1, py: 2, tex: 'brick', wall: '#6f4031', sp: '#5a3429', mu: '#3f3a33', bl: 0.4, e: 0.7 }); S('twB', { wall: '#8b5238', sp: '#6f4031' }, 'twA'); S('twC', { wall: '#a8683f', sp: '#84503a' }, 'twA'); S('twD', { wall: '#c08047', sp: '#9a6039' }, 'twA'); S('twP', { kind: 0 }, 'twC'); S('twG', { kind: 0, tex: 'stucco', wall: '#2f7d78', rough: 0.3, grit: 0.3 }); S('twR', { wall: '#c9522f' }, 'twG'); S('twY', { wall: '#dba63a' }, 'twG'); S('twL', { kind: 4, sp: '#c4a267', wall: '#ffb45e', tex: 'stucco', glow: 1.6, grit: 0 });
-  L.add('townHouse38', { x: 966, z: 580, near: 180, high: 50, local: false, cut: [[967.1, 579.6, 3]],
+  L.add('townHouse38', { x: 966, z: 580, near: 180, high: 50, local: true, cut: [[967.1, 579.6, 3]],
     shell: function (k) {
       var T = D.townHouse38, Z = [[0, 19.1, 'twA'], [19.1, 36.5, 'twB'], [36.5, 57.5, 'twC'], [57.5, 90, 'twD']]; k.flood = ['#ffc98a', 0.7, 0.4, 52, 82]; T.forEach(function (t) { var W = L.wound(t[2]); Z.forEach(function (q) { var a = Math.max(t[0], q[0]), b = Math.min(t[1], q[1]); if (b - a > 0.3) k.prism(W, a, b, q[2]); }); k.cap(W, t[1], 'gravel'); k.parapet(W, t[1], 1, 'twP'); });
       k.prism(R(961.5, 576, 969.5, 583), 75.6, 79.6, 'twL', { top: 'gravel' }); [[961.5, 576], [969.5, 576], [961.5, 583], [969.5, 583]].forEach(function (c) { k.box(c[0], c[1], 0.9, 0.9, 75.6, 81.2, 'twG', { plain: true, top: 'twY' }); }); k.flood = null;
