@@ -107,7 +107,7 @@
      Settings > Control hints turns them off; turning them back on shows them all again (H.resetHints). */
   const macKeys = () => MO.settings.keys === 'mac';
   const HINTS = [      // in order of urgency. on(c): when it may show; did: what the player does that retires it; keys: rows of [[key caps], label]
-    { id: 'hurt', on: (c) => c.hp < Math.min(50, c.cap - 8), text: 'Badly hurt: get behind cover. A few seconds out of fire and your health comes back.' },
+    { id: 'hurt', on: (c) => c.hp < Math.min(50, c.cap - 8), text: 'Badly hurt: get behind cover. A few seconds out of fire and most of your health comes back.' },
     { id: 'move', on: (c) => c.t > 1.5 && !c.fight, did: 'move', keys: () => [[['W', 'A', 'S', 'D'], 'Move'], [['Mouse'], 'Look around']], touch: 'Drag on the left of the screen to move, on the right to look around' },
     { id: 'reload', on: (c) => c.low, did: 'reload', keys: () => [[['R'], 'Reload']], touch: 'Tap Load to reload' },
     { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], MO.mp ? 'Rifle butt: kills at once from behind' : 'Rifle butt: silent, and it kills at once from behind']], touch: MO.mp || window.IV_MP ? 'Tap Hit for the rifle butt: kills at once from behind' : 'Tap Hit for the rifle butt: silent, and it kills at once from behind' },
@@ -226,7 +226,7 @@
   H.update = (dt) => {
     const P = MO.player, W = MO.weapon, cam = MO.R.camera;
     // ammunition
-    set('am', el['h-am'], String(W.ammo)); set('ar', el['h-ar'], '/ ' + W.reserve); el['h-am'].classList.toggle('low', W.ammo <= 6);
+    set('am', el['h-am'], String(W.ammo)); set('ar', el['h-ar'], '/ ' + W.reserve); el['h-am'].classList.toggle('low', W.ammo <= Math.min(6, Math.ceil(W.mag / 4)));
     const pk = W.ammo + '/' + W.mag; if (last.pp !== pk) { last.pp = pk; for (let i = 0; i < 30; i++) pips[i].className = i >= W.mag ? 'none' : i < W.ammo ? '' : 'off'; el['h-pips'].classList.toggle('big', W.mag <= 10); }
     set('wn', el['h-wn'], W.reloading ? MO.T('Reloading') : W.name); set('wo', el['h-wo'] || (el['h-wo'] = document.getElementById('h-wo')), 'Q  ' + W.other);
     // health: the bar while hurt; its far end, past the cap you can no longer heal beyond (player.js, worn down), hatched; dim while whole but worn
@@ -292,8 +292,8 @@
     if (MO.input.mapP) { mapOn = !mapOn; document.getElementById('h-map').classList.toggle('on', mapOn); el.touch.classList.toggle('map', mapOn); el.radio.classList.toggle('under', mapOn); if (mapOn) mapKey(); MO.audio && MO.audio.play('cloth', { vol: 0.4 }); }
     if (mapOn) drawMap();
     const so = MO.input.status; if (last.so !== so) { last.so = so; document.getElementById('h-status').classList.toggle('on', so); }
-    if (so) { const M = MO.mission, acc = P.shots ? Math.round(P.hits / P.shots * 100) + '%' : '-', tm = Math.floor(M.time / 60) + ':' + String(Math.floor(M.time % 60)).padStart(2, '0');
-      const rows = [[MO.T('Time'), tm], [MO.T('Ammunition'), W.ammo + ' / ' + W.reserve], [MO.T('Grenades'), W.nades], [MO.T('Enemies down'), MO.enemies.kills], [MO.T('Accuracy'), acc], [MO.T('Health'), Math.round(P.hp) + ' / ' + Math.round(P.cap || 100)]];
+    if (so) { const M = MO.mission, tl = M.tally(), acc = tl.s ? Math.round(tl.h / tl.s * 100) + '%' : '-', tm = Math.floor(M.time / 60) + ':' + String(Math.floor(M.time % 60)).padStart(2, '0');
+      const rows = [[MO.T('Time'), tm], [MO.T('Ammunition'), W.ammo + ' / ' + W.reserve], [MO.T('Grenades'), W.nades], [MO.T('Enemies down'), tl.k], [MO.T('Accuracy'), acc], [MO.T('Health'), Math.round(P.hp) + ' / ' + Math.round(P.cap || 100)]];
       const key = rows.map((r) => r[1]).join('|'); if (last.sk !== key) { last.sk = key; document.getElementById('hs-t').textContent = el['h-objt'].textContent;      // (headed with the objective, not the mission's name)
         const dl = document.getElementById('hs-l'); dl.textContent = '';
         for (const r of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); } } }
