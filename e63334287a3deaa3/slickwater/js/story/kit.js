@@ -229,9 +229,9 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   };
   // somebody on a chair: `at` is where the feet are, facing away from the seat (js/motion.js, 'sit')
   K.sitting = function (mm, id, at, look) {
-    at = K.at(at); var e = K.person(mm, id, at, look); if (!e) return null; e.seat = { x: at.x, z: at.z, yaw: at.yaw || 0 }; keep(e); if (e.actor && e.actor.act) e.actor.act('sit', { fade: 0 }); return e;
+    at = K.at(at); var e = K.person(mm, id, at, look); if (!e) return null; e.seat = { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }; keep(e); if (e.actor && e.actor.act) e.actor.act('sit', { fade: 0 }); return e;
   };
-  function keep(e) { var s = e.seat; if (s && e.state !== 'flee') { e.pos.x = s.x; e.pos.z = s.z; e.yaw = s.yaw; } }   // (js/ai.js turns people who have nothing to do, and pushes them off what is solid)
+  function keep(e) { var s = e.seat; if (s && e.state !== 'flee') { e.pos.x = s.x; e.pos.z = s.z; e.yaw = s.yaw; if (s.y != null && Math.abs(e.pos.y - s.y) < 0.3) e.pos.y = s.y; } }   // (js/ai.js turns people who have nothing to do, and pushes them off what is solid)
   function seats(mm) { for (var k in mm.men) if (mm.men[k].seat) keep(mm.men[k]); }
   K.guard = function (mm, id, at, o) {
     var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z, yaw: at.yaw || 0 }; if (at.room) e.inAt = at; } return e;
