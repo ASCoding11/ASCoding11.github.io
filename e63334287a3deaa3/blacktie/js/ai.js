@@ -329,7 +329,7 @@
   // is anybody after you: men on foot, a car with its crew still in it, the helicopter?
   AI.hunted = function () {
     if (AI.squad && AI.squad.on) return true;
-    var p = RP.G.player, h = RP.Heli && RP.Heli.h; if (h && (h.state === 'in' || h.state === 'orbit')) return true;
+    var p = RP.G.player, h = RP.Heli && RP.Heli.h; if (h && h.state !== 'out' && h.state !== 'down') return true;
     return !!p && RP.Vehicles.list.some(function (v) { return v.ai && !v.dead && !v.ai.out && v.pos.distanceTo(p.pos) < 140; });
   };
   AL.step = function (dt) {

@@ -420,7 +420,7 @@
         blend(acc / STEP);
         RP.Cam.update(dt, p);
         RP.Player.frame(p, sdt);
-        RP.AI.frame(sdt); RP.Map.watch(sdt);
+        RP.AI.frame(sdt); RP.Heli.frame(sdt); RP.Map.watch(sdt);
         RP.FX.update(sdt);
         RP.HUD.update(dt, p);
         RP.Audio.frame(dt, p, R.camera);
@@ -448,9 +448,9 @@
     for (i = 0; i < V.length; i++) { e = V[i]; if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); } else e.ppos.copy(e.pos); e.pyaw = e.yaw || 0; e.ppitch = e.pitch || 0; e.proll = e.roll || 0; }
     RP.Rag.keep();
     // things in flight (grenades, rockets) and the helicopter
-    var PJ = RP.Combat.projs, hh = RP.Heli.h;
+    var PJ = RP.Combat.projs;
     for (i = 0; i < PJ.length; i++) { e = PJ[i]; if (e.pp) e.pp.copy(e.p); else e.pp = e.p.clone(); }
-    if (hh && hh.pos) { if (hh.ppos) hh.ppos.copy(hh.pos); else hh.ppos = hh.pos.clone(); }
+    RP.Heli.keep();
   }
   function blend(a) {
     var E = G.ents, V = RP.Vehicles.list, i, e;
@@ -470,9 +470,9 @@
       if (e.driver || e.traffic || e.crew || e.men) { e.g.updateMatrixWorld(true); if (e.traffic && RP.Traffic.reseat) RP.Traffic.reseat(e); }   // hands reach for the wheel where it is drawn
     }
     RP.Rag.blend(a);
-    var PJ = RP.Combat.projs, hh = RP.Heli.h;
+    var PJ = RP.Combat.projs;
     for (i = 0; i < PJ.length; i++) { e = PJ[i]; if (e.pp && e.m && !e.stuck && e.pp.distanceToSquared(e.p) < 9) e.m.position.lerpVectors(e.pp, e.p, a); }
-    if (hh && hh.g && hh.ppos && hh.ppos.distanceToSquared(hh.pos) < 9) hh.g.position.lerpVectors(hh.ppos, hh.pos, a);
+    RP.Heli.blend(a);
   }
   RP.blend = blend;
   function simStep(dt) {

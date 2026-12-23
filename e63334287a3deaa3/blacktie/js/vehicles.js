@@ -135,17 +135,17 @@
   V.fling = function (v, x, y, z) {
     if (v.fly || v.ty.water) return; v.dead = true; v.hp = 0; v.fuse = null; v.box.off = true; v.kx = v.kz = v.kw = 0; if (v.crew) RP.Pursuit.lost(v, 'edge');
     var side = x * Math.cos(v.yaw) - z * Math.sin(v.yaw), on = x * Math.sin(v.yaw) + z * Math.cos(v.yaw);   // (it trips over the wall: it turns the way it is going)
-    v.fly = { x: x, y: y, z: z, wx: M.clamp(on * 0.16, -2.2, 2.2), wz: M.clamp(-side * 0.5, -3.6, 3.6), n: 0, wet: 0 }; bang(v, 1.3); RP.FX.chunks(v.pos.x, v.pos.y + 0.7, v.pos.z, 0, 1, 0, '#b8ab94', 16);
+    v.fly = { x: x, y: y, z: z, wx: M.clamp(on * 0.16, -2.2, 2.2), wz: M.clamp(-side * 0.5, -3.6, 3.6), n: 0, wet: 0, t: 0, y0: v.pos.y }; bang(v, 1.3); RP.FX.chunks(v.pos.x, v.pos.y + 0.7, v.pos.z, 0, 1, 0, '#b8ab94', 16);
   };
   function stepFly(v, dt) {
     var f = v.fly, P = v.pos, g;
     if (f.wet) { f.wet += dt; f.x *= 0.97; f.z *= 0.97; P.x += f.x * dt; P.z += f.z * dt; P.y -= Math.min(1.1, 0.25 + f.wet * 0.3) * dt; v.pitch = M.damp(v.pitch, 0.7, 0.8, dt); if (f.wet > 7) { v.gone = true; v.g.visible = false; } return; }   // it floats a moment, then sinks by the nose
     f.y -= 12 * dt; P.x += f.x * dt; P.y += f.y * dt; P.z += f.z * dt; v.pitch += f.wx * dt; v.roll += f.wz * dt; v.yaw += (f.wy || 0) * dt;
-    g = W.ground(P.x, P.z, P.y + 2, 0.5, _g).y;
+    f.t += dt; g = W.ground(P.x, P.z, P.y + 2, 0.5, _g).y; if (f.t < 0.9 && P.y > f.y0 - 1.5) return;   // (it scrapes over the wall: only the ground beyond stops it)
     if (g < W.water - 0.6 && P.y < W.water + 0.1) { RP.FX.splash(P.x, W.water, P.z, 4.5); RP.Audio.splash(P, 1.6); f.x *= 0.3; f.z *= 0.3; f.wet = 0.01; P.y = W.water; return; }
     if (g >= W.water - 0.6 && P.y < g + 0.5) {
-      P.y = g + 0.5; f.n++; bang(v, 1.4); if (!v.burnt) V.blow(v);
-      var n = W.terrainN(P.x, P.z, _a), vn = f.x * n.x + f.y * n.y + f.z * n.z; if (vn < 0) { f.x -= 1.35 * vn * n.x; f.y -= 1.35 * vn * n.y; f.z -= 1.35 * vn * n.z; } f.x *= 0.72; f.y *= 0.72; f.z *= 0.72;
+      P.y = g + 0.5; f.n++; bang(v, 1.4);
+      var n = W.terrainN(P.x, P.z, _a), vn = f.x * n.x + f.y * n.y + f.z * n.z; if (!v.burnt && (vn < -7 || f.n > 1)) V.blow(v); if (vn < 0) { f.x -= 1.35 * vn * n.x; f.y -= 1.35 * vn * n.y; f.z -= 1.35 * vn * n.z; } f.x *= 0.72; f.y *= 0.72; f.z *= 0.72;
       if (f.n > 7 || (f.n > 2 && f.x * f.x + f.y * f.y + f.z * f.z < 6)) { v.fly = null; v.gone = true; v.pos.y -= 0.2; }
     }
   }
@@ -166,7 +166,7 @@
   // a push in metres a second: along the car it changes its speed, across it sends it sideways. at: 1 at the front axle, -1 at the rear one
   function shove(v, x, z, at) {
     var h = v.yaw - v.slip, s = Math.sin(h), c = Math.cos(h), f = x * s + z * c, lx = x - f * s, lz = z - f * c;
-    v.v += f; v.kx += lx; v.kz += lz; v.kw = M.clamp(v.kw + (lx * Math.cos(v.yaw) - lz * Math.sin(v.yaw)) * at * 0.15, -2.6, 2.6);
+    v.v += f; v.kx += lx; v.kz += lz; v.kw = M.clamp(v.kw + (lx * Math.cos(v.yaw) - lz * Math.sin(v.yaw)) * (at || 0) * 0.15, -2.6, 2.6);
   }
   V.shove = shove;
   // Two cars touching: n points from the other one (o) to this one (v), at: the axle of v that met it. They part, each with its

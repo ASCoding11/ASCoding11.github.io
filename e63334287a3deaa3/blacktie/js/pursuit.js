@@ -112,6 +112,7 @@
     D.guns = g; D.rest -= dt || 0; if (D.turn && (!D.turn.crew || D.turn.dead || D.turn.ai.role === 'tail' || D.turn.ai.role === 'halt')) endTurn();
     D.rank = PU.cars().sort(function (a, b) { return Math.abs(PL.s - a._rs) - Math.abs(PL.s - b._rs); });
   }
+  PU.you = function () { survey(0); return PL; };   // (where you are along the road: s, n, h, v, dir, off)
   function endTurn() { D.turn = null; D.rest = rng(TN.rest[level()]) * (RP.G.time - D.t0 < 3 ? 0.35 : 1); }
   // the cars that are after you, with somebody in them
   PU.cars = function () { return V.list.filter(function (v) { return v.crew && !v.dead; }); };
@@ -330,7 +331,8 @@
   function walled(v, q, out, x, z) {
     var now = RP.G.time, yours = now - q.ramT < 0.6, w = v.wall; if (!(w || v.hit > 2.5) || !(yours || q.role === 'wild')) return;
     if (w && w.kind === 'parapet' && Math.abs(out) > 3.4) {   // over it, if there is a drop behind
-      var d = Math.sign(out), lx = -Math.cos(v._rh) * d, lz = Math.sin(v._rh) * d; if (W.ground(v.pos.x + lx * 4.5, v.pos.z + lz * 4.5, v.pos.y + 1).y < v.pos.y - 3) { if (yours) v.by = RP.G.player; return V.fling(v, x + lx * 1.5, 3.6, z + lz * 1.5); }
+      var d = Math.sign(out), lx = -Math.cos(v._rh) * d, lz = Math.sin(v._rh) * d, on = x * Math.sin(v._rh) + z * Math.cos(v._rh), far = Math.max(6.8, Math.abs(out) * 1.1);   // (the bank slopes for some metres first: it has to clear that)
+      if (W.ground(v.pos.x + lx * 7.5, v.pos.z + lz * 7.5, v.pos.y + 1).y < v.pos.y - 3.5) { if (yours) v.by = RP.G.player; return V.fling(v, Math.sin(v._rh) * on * 0.85 + lx * far, 4.4, Math.cos(v._rh) * on * 0.85 + lz * far); }
     }
     if (now - (q.crushT || -9) < 0.9) return; q.crushT = now;
     V.harm(v, 16 + 4.5 * Math.min(6, q.ramK), yours ? RP.G.player : v.by); RP.FX.sparks(v.pos.x, v.pos.y + 0.6, v.pos.z, 0, 0.6, 0, 22); RP.Audio.crash(v.pos, 1);

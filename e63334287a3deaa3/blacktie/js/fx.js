@@ -11,13 +11,14 @@
   var F = RP.FX = {};
   var R = RP.R;
 
-  // One sheet of four particle shapes (2 x 2 tiles): 0 a soft round blob (glow, dust), 1 a muzzle flash (a hot core
-  // with ragged spikes), 2 a billowing puff (smoke, plaster dust), 3 a hard-edged chip (splinters, stone, glass).
+  // One sheet of six particle shapes (2 x 3 tiles): 0 a soft round blob (glow, dust), 1 a muzzle flash (a hot core
+  // with ragged spikes), 2 a billowing puff (smoke, plaster dust), 3 a hard-edged chip (splinters, stone, glass),
+  // 4 and 5 tongues of flame (the top is the tip).
   // Alpha is the shape; red and green are which way the surface faces there (for the light), blue how open it lies
   function atlas() {
-    var N = 256, c = document.createElement('canvas'); c.width = c.height = N * 2;
+    var N = 256, c = document.createElement('canvas'); c.width = N * 2; c.height = N * 3;
     var x = c.getContext('2d', { willReadFrequently: true }), rr = M.rng(77), g, i, j;
-    function at(t) { return [(t % 2) * N + N / 2, (1 - Math.floor(t / 2)) * N + N / 2]; }   // tile centre (canvas y runs down, v runs up)
+    function at(t) { return [(t % 2) * N + N / 2, (2 - Math.floor(t / 2)) * N + N / 2]; }   // tile centre (canvas y runs down, v runs up)
     var o = at(0); g = x.createRadialGradient(o[0], o[1], 0, o[0], o[1], N / 2 - 4);
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.5, 'rgba(255,255,255,0.5)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     x.fillStyle = g; x.fillRect(o[0] - N / 2, o[1] - N / 2, N, N);
@@ -33,10 +34,10 @@
     o = at(3); x.fillStyle = 'rgba(255,255,255,1)'; x.beginPath();
     [[-0.3, -0.12], [-0.05, -0.34], [0.32, -0.16], [0.24, 0.2], [-0.1, 0.33], [-0.34, 0.14]].forEach(function (q, k) { if (k) x.lineTo(o[0] + q[0] * N, o[1] + q[1] * N); else x.moveTo(o[0] + q[0] * N, o[1] + q[1] * N); });
     x.closePath(); x.fill();
-    var src = x.getImageData(0, 0, N * 2, N * 2).data, D = new Uint8Array(N * N * 16), W2 = N * 2;
-    for (j = 0; j < W2; j++) for (i = 0; i < W2; i++) {   // (the canvas's rows run the other way)
-      var p = (j * W2 + i) * 4, q = ((W2 - 1 - j) * W2 + i) * 4; D[p] = D[p + 1] = 128; D[p + 2] = 255; D[p + 3] = src[q + 3];
-      if (i > N && j < N && (i - N * 1.5) * 0.5 + (j - N * 0.5) > N * 0.02) D[p + 2] = 178;   // a chip's darker facet
+    var W2 = N * 2, H2 = N * 3, src = x.getImageData(0, 0, W2, H2).data, D = new Uint8Array(W2 * H2 * 4);
+    for (j = 0; j < H2; j++) for (i = 0; i < W2; i++) {   // (the canvas's rows run the other way)
+      var p = (j * W2 + i) * 4, q = ((H2 - 1 - j) * W2 + i) * 4; D[p] = D[p + 1] = 128; D[p + 2] = 255; D[p + 3] = src[q + 3];
+      if (i > N && j > N && j < N * 2 && (i - N * 1.5) * 0.5 + (j - N * 1.5) > N * 0.02) D[p + 2] = 178;   // a chip's darker facet
     }
     // the puff: a ball of smaller balls, the edge eaten away by noise
     var H = new Float32Array(N * N), A = new Float32Array(N * N), B = [[0, 0, 0.6]], u, v, h, k;
@@ -53,7 +54,21 @@
       var t = ((N + j) * W2 + i) * 4; D[t] = Math.round(128 + gx / gl * 126); D[t + 1] = Math.round(128 + gy / gl * 126); D[t + 2] = Math.round(M.clamp(0.52 + H[k] * 0.75, 0, 1) * 255); D[t + 3] = Math.round(al * al * (3 - 2 * al) * 235);
     }
     for (i = 0; i < N; i++) [[i, 0], [i, N - 1], [0, i], [N - 1, i]].forEach(function (e) { D[((N + e[1]) * W2 + e[0]) * 4 + 3] = 0; });
-    var tx = new T.DataTexture(D, W2, W2, T.RGBAFormat); tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.generateMipmaps = true; tx.needsUpdate = true;
+    // the flames: a few licks each, round at the foot, drawn out to a point, swaying more the higher they get; torn by noise
+    [[[-0.05, 0.03, 0.94, 0.42, 0.24, 0.4], [-0.42, 0.05, 0.56, 0.24, -0.2, 2.1], [0.4, 0.04, 0.66, 0.26, 0.22, 4.4]],
+      [[0.14, 0.03, 0.9, 0.38, -0.3, 1.3], [-0.3, 0.03, 0.74, 0.32, 0.26, 3.2], [0.5, 0.08, 0.42, 0.2, 0.16, 5.6]]].forEach(function (licks, col) {
+      for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) {
+        var u = (i + 0.5) / N * 2 - 1, v = (j + 0.5) / N, no = 1;
+        for (var k = 0; k < 3; k++) {
+          var q = licks[k], t = (v - q[1]) / q[2]; if (t <= 0 || t >= 1) continue;
+          var wd = q[3] * (t < 0.24 ? Math.sqrt(1 - Math.pow(1 - t / 0.24, 2)) : Math.pow(1 - (t - 0.24) / 0.76, 0.85)), cx = q[0] + (Math.sin(q[5] + t * 4.2) - Math.sin(q[5])) * q[4] * t + (M.fbm(t * 4 + q[5] * 7, col * 9 + k * 3) - 0.5) * 0.5 * t, d = (u - cx) / Math.max(0.01, wd);
+          no *= 1 - Math.max(0, 1 - d * d) * (1 - 0.4 * t);
+        }
+        var a = 1 - no; a = M.clamp((a - (M.fbm(u * 4 + 3 + col * 7, v * 5 + 8) - 0.36) * (0.3 + 1.1 * v)) * 1.35, 0, 1) * M.clamp((1 - Math.abs(u)) * 8, 0, 1) * M.clamp((1 - v) * 8, 0, 1) * M.clamp(v * 14, 0, 1);
+        D[((N * 2 + j) * W2 + col * N + i) * 4 + 3] = Math.round(a * a * (3 - 2 * a) * 255);
+      }
+    });
+    var tx = new T.DataTexture(D, W2, H2, T.RGBAFormat); tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.generateMipmaps = true; tx.needsUpdate = true;
     return tx;
   }
   var ATLAS = null, _vm = null;
@@ -86,22 +101,23 @@
     g.instanceCount = 0;
     var mat = new T.ShaderMaterial({
       uniforms: { tMap: { value: ATLAS || (ATLAS = atlas()) }, uHazeRing: RP.Sky.fogU, uSunV: LIGHT.dir, uSun: LIGHT.sun, uSky: LIGHT.sky, uGnd: LIGHT.gnd },
-      // (Low draws straight to the screen, where flames added up would clip to flat white: there each one covers part of what is behind it)
-      transparent: true, depthWrite: false, blending: !additive ? T.NormalBlending : R.q.post ? T.AdditiveBlending : T.CustomBlending, blendSrc: additive && !R.q.post ? T.OneFactor : T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor,
+      // (a flash adds its light to the picture; a flame also covers part of what is behind it, or it would be nothing but a glare
+      // against a bright sky. Low draws straight to the screen, where light added up clips to flat white: there everything covers)
+      transparent: true, depthWrite: false, blending: additive ? T.CustomBlending : T.NormalBlending, blendSrc: additive ? T.OneFactor : T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor,
       vertexShader: [
-        'attribute vec4 iPos; attribute vec4 iCol; attribute vec4 iSt; attribute vec2 iFl; varying vec2 vUv; varying vec4 vCol; varying vec3 vAt; varying vec4 vTurn; varying float vHot;',
-        'void main(){ vUv = (uv * 0.94 + 0.03 + vec2(mod(iSt.z, 2.0), floor(iSt.z * 0.5))) * 0.5; vCol = iCol;',
+        'attribute vec4 iPos; attribute vec4 iCol; attribute vec4 iSt; attribute vec2 iFl; varying vec2 vUv; varying vec4 vCol; varying vec3 vAt; varying vec4 vTurn; varying float vHot; varying float vTile;',
+        'void main(){ vUv = (uv * 0.94 + 0.03 + vec2(mod(iSt.z, 2.0), floor(iSt.z * 0.5))) * vec2(0.5, 1.0 / 3.0); vCol = iCol; vTile = iSt.z;',
         '  vec4 mv = viewMatrix * vec4(iPos.xyz, 1.0);',
         '  float c = cos(iSt.x), s = sin(iSt.x); vec2 p = position.xy; p.y *= iSt.y; p = vec2(c*p.x - s*p.y, s*p.x + c*p.y);',
         '  mv.xy += p * iPos.w; vAt = mv.xyz * mat3(viewMatrix); vTurn = vec4(c, s, iSt.w, (vAt.y + cameraPosition.y - iFl.x) / max(0.02, min(0.7, iPos.w * 0.3))); vHot = iFl.y;',
         '  gl_Position = projectionMatrix * mv; }'
       ].join('\n'),
       fragmentShader: [
-        'uniform sampler2D tMap; varying vec2 vUv; varying vec4 vCol; varying vec3 vAt; varying vec4 vTurn; varying float vHot;', RP.Sky.HAZE_GLSL,
+        'uniform sampler2D tMap; varying vec2 vUv; varying vec4 vCol; varying vec3 vAt; varying vec4 vTurn; varying float vHot; varying float vTile;', RP.Sky.HAZE_GLSL,
         'uniform vec3 uSunV, uSun, uSky, uGnd;',
         'void main(){ vec4 t = texture2D(tMap, vUv); float a = t.a * vCol.a * clamp(vTurn.w, 0.0, 1.0); if (a < 0.004) discard;',
         '  float f = hazeOver(vAt);',
-        (additive ? '  gl_FragColor = vec4(vCol.rgb * a * (1.0 - f)' + (R.q.post ? ', 1.0);' : ' * 0.36, a * 0.8);') : [
+        (additive ? '  gl_FragColor = vec4(vCol.rgb * a * (1.0 - f)' + (R.q.post ? ', vTile > 3.5 ? a * 0.72 : 0.0);' : ' * 0.36, a * 0.8);') : [
           // lit like a cloud: which way each part of the puff faces, the sky above it and the ground below; the sun wraps
           // round it, and shines through where it is thin when it stands between the camera and the sun
           '  vec2 q = t.rg * 2.0 - 1.0; q = vec2(vTurn.x*q.x - vTurn.y*q.y, vTurn.y*q.x + vTurn.x*q.y); vec3 n = vec3(q, sqrt(max(0.0, 1.0 - dot(q, q))));',
@@ -323,6 +339,11 @@
       emit(F.alpha, { x: v.pos.x + s * f + c * sd * w, y: y, z: v.pos.z + c * f - s * sd * w, vx: s * d + c * sd * o, vy: rnd(0.7, 2.3) * k, vz: c * d - s * sd * o, max: rnd(0.3, 0.6), size0: rnd(0.05, 0.12), size1: rnd(0.16, 0.42), r: 0.88, g: 0.93, b: 0.96, a0: 0.75, a1: 0, grav: 9.8, drag: 0.8, tile: 0 });
     }
   };
+  // the air a helicopter blows down: a ring of spray off the sea, dust off the ground. h: how high over it
+  F.wash = function (p, h, sea, dt) {
+    F._wsh = (F._wsh || 0) + dt * 60 * R.q.particles * (1 - h / 17); var y = p.y - h + 0.15, q = R.qname === 'low' ? 1.3 : 1;
+    while (F._wsh >= 1) { F._wsh--; var a = Math.random() * 6.283, r = rnd(3, 6.5), v = rnd(5, 11), c = Math.cos(a), s = Math.sin(a); emit(F.alpha, { x: p.x + c * r, y: y, z: p.z + s * r, vx: c * v, vy: rnd(0.4, 1.8), vz: s * v, max: rnd(0.7, 1.4), size0: rnd(0.4, 0.8) * q, size1: rnd(1.8, 3.4) * q, r: sea ? 0.86 : 0.6, g: sea ? 0.9 : 0.54, b: sea ? 0.93 : 0.46, a0: sea ? 0.3 : 0.2, a1: 0, drag: 1.7, fadeIn: 0.12, tile: 2, spin: rnd(-0.8, 0.8), soft: y - 0.1, lit: 1 }); }
+  };
   F.splash = function (x, y, z, k) {
     k = k || 1;
     for (var i = 0; i < 14 * R.q.particles * k; i++) emit(F.alpha, { x: x, y: y, z: z, vx: rnd(-1, 1) * k, vy: rnd(2, 5) * k, vz: rnd(-1, 1) * k, max: rnd(0.4, 0.8), size0: 0.08 * k, size1: 0.25 * k, r: 0.85, g: 0.92, b: 0.95, a0: 0.8, a1: 0, grav: 9.8, drag: 0.5 });
@@ -425,6 +446,7 @@
   // dark; flames once it burns; and the burnt shell goes on smouldering for v.ash seconds, a black column over it
   var _fireT = 0;
   F.burn = function (v, dt) {
+    function tip(x, y, z) { var e = R.camera.matrixWorldInverse.elements; return Math.atan2(-(e[0] * x + e[4] * y + e[8] * z), e[1] * x + e[5] * y + e[9] * z); }   // (turned so that its tip points that way on screen)
     if (v.gone || (v.fly && v.fly.wet)) return;
     var P = v.pos, now = RP.G.time, D = P.distanceTo(R.camera.position), q = Math.min(1, R.q.particles * 1.25) * (D > 140 ? 0.4 : D > 70 ? 0.7 : 1), c = Math.cos(v.yaw), s = Math.sin(v.yaw), L = v.ty.len, h = v.ty.h;
     var ash = v.ash || 0, fire = v.burnt ? M.clamp((ash - 6) / 14, 0, 1) : v.dead || v.hp < v.full * 0.2 ? 1 : 0, bad = M.smooth(M.clamp((0.45 - v.hp / v.full) / 0.3, 0, 1)), sp = Math.abs(v.v), vx = Math.sin(v.yaw) * v.v, vz = Math.cos(v.yaw) * v.v;
@@ -439,16 +461,16 @@
         r: g * 1.04, g: g, b: g * 0.97, a0: 0.3 + 0.45 * k, hold: 0.25, drag: 0.7, grav: -0.35, fadeIn: 0.12, spin: rnd(-0.6, 0.6) });
     }
     if (!fire) return;
-    // the flames, over the engine first, all over it once it has gone up, and sparks off them
-    v._flm = (v._flm || 0) + dt * q * (v.burnt ? 12 + 22 * fire : 30);
+    // the flames, over the engine first, all over it once it has gone up, streaming back when it moves; a glow at their feet, and sparks off them
+    v._flm = (v._flm || 0) + dt * q * (v.burnt ? 16 + 26 * fire : 30);
     while (v._flm >= 1) {
-      v._flm--; var on = v.burnt, w = on ? 0.6 + 0.4 * fire : 0.85;
-      puff(rnd(-0.55, 0.55), h * (on ? rnd(0.35, 0.8) : rnd(0.5, 0.66)), on ? rnd(-L * 0.38, L * 0.38) : L * rnd(0.2, 0.42), { vx: vx * 0.72 + WIND.x + rnd(-0.35, 0.35), vy: rnd(1.3, 2.9), vz: vz * 0.72 + WIND.z + rnd(-0.35, 0.35), max: rnd(0.38, 0.72), size0: 0.34 * w, size1: rnd(0.75, 1.3) * w,
-        r: 0.16, g: 0.145, b: 0.135, a0: 0.92, hold: 0.3, drag: 0.8, grav: -1.8, hot: rnd(0.26, 0.5), spin: rnd(-1.6, 1.6) });
+      v._flm--; var on = v.burnt, w = on ? 0.55 + 0.6 * fire : 0.85, ux = WIND.x + rnd(-0.3, 0.3) - vx * 0.34, uy = rnd(1.5, 2.9), uz = WIND.z + rnd(-0.3, 0.3) - vz * 0.34, big = Math.random(), fl = big < 0.2 ? null : 1;
+      var fall = v.fly ? v.fly.y * 0.72 : 0, o = { vx: vx + ux, vy: uy + fall, vz: vz + uz, max: rnd(0.34, 0.66), tile: fl ? (big < 0.6 ? 4 : 5) : 0, stretch: fl ? rnd(1.25, 1.75) : 1, rot: tip(ux, uy - fall * 0.4, uz) + rnd(-0.22, 0.22), spin: rnd(-0.6, 0.6), drag: 0.5, grav: -1.4, size0: 0.42 * w, size1: rnd(0.95, 1.6) * w * (fl ? 1 : 1.3), grow: 0.16, r: fl ? 4.2 : 1.5, g: fl ? 1.62 : 0.5, b: fl ? 0.36 : 0.1, a0: fl ? 0.95 : 0.4, a1: 0, hold: 0.35 };
+      var lx = rnd(-0.6, 0.6), lz = on ? rnd(-L * 0.4, L * 0.4) : L * rnd(0.18, 0.42); o.x = P.x + lx * c + lz * s; o.y = P.y + h * (on ? rnd(0.45, 0.95) : rnd(0.58, 0.72)) + 0.12; o.z = P.z - lx * s + lz * c; emit(F.add, o);
       if (Math.random() < 0.16) emit(F.add, { x: P.x + rnd(-0.6, 0.6), y: P.y + h * 0.8, z: P.z + rnd(-0.6, 0.6), vx: vx * 0.6 + rnd(-1, 1), vy: rnd(1.5, 4), vz: vz * 0.6 + rnd(-1, 1), max: rnd(0.6, 1.5), size0: 0.045, size1: 0.015, r: 6, g: 2.4, b: 0.5, a0: 1, a1: 0, grav: -0.4, drag: 0.7 });
     }
     // and their light on whatever is round it (the nearest fire only: there are two such lights for everything)
-    if (R.qname !== 'low' && D < 42 && !(now < _fireT && _fireT < now + 1)) { _fireT = now + 0.07; F.light(_bp.set(P.x, P.y + h + 0.3, P.z), rnd(7, 13) * (0.4 + 0.6 * fire), 0.075, '#ff9440'); }
+    if (R.qname !== 'low' && D < 42 && !(now < _fireT && _fireT < now + 1)) { _fireT = now + 0.07; F.light(_bp.set(P.x, P.y + h + 0.3, P.z), rnd(2.4, 4.8) * (0.4 + 0.6 * fire), 0.075, '#ffa04c'); }
   };
   F.smokeCloud = function (pos, radius, dur) {
     var s = { p: pos.clone(), r: radius, t: 0, dur: dur || 18, acc: 0 }; F.smokes.push(s); return s;
