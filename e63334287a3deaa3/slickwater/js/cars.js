@@ -242,7 +242,7 @@
     sh.fragmentShader = FHEAD + '\n' + (clear ? '' : WEAR0 + '\n') + HOLLOW + '\n' + BUMP + '\n' + sh.fragmentShader
       .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + (mirror ? RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR : ''))
       .replace('#include <color_fragment>', clear ? '#include <color_fragment>\n diffuseColor.rgb = vCol.rgb;' : ['#include <color_fragment>',
-        '  { float w = max(fwidth(vSurf.w), 1e-4), g = vSurf.w * 0.012; cGap = clamp((0.17 - vSurf.w) / w + 0.5, 0.0, 1.0) * min(1.0, 0.34 / w); float soft = 1.0 - smoothstep(0.1, 0.9, vSurf.w);',
+        '  { float w = max(fwidth(vSurf.w), 1e-4), g = vSurf.w * 0.012; cGap = clamp((0.17 - vSurf.w) / w + 0.5, 0.0, 1.0) * min(1.0, 0.7 / w); float soft = 1.0 - smoothstep(0.1, 0.9, vSurf.w);',
         '    vec3 lp = vPos.xyz; bool burnt = vDent.y < 0.0; float low = smoothstep(0.62, 0.12, lp.y), spat = cn(lp * vec3(9.0, 14.0, 9.0)) * 0.6 + cn(lp * 37.0) * 0.4; cDirt = vDent.y * clamp(low * 1.3 * (0.35 + spat) + 0.10 * spat * (1.0 - low) + (1.0 - vPos.w) * 0.35, 0.0, 1.0);',
         '    diffuseColor.rgb = vCol.rgb; if (vCol.a > 12.5 && vCol.a < 15.5) { cGap = 0.0; soft = 0.0; cDirt = vDent.y * 0.3 * spat; diffuseColor.rgb = mix(plateAt(vec2(vSurf.w, vPos.w), vCol.a, vCol.rgb), vec3(0.125, 0.112, 0.094), cDirt); } else if (vCol.a < 0.5 || vCol.a > 20.0) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.125, 0.112, 0.094), cDirt * 0.72); diffuseColor.rgb *= mix(1.0, 0.80, soft) * (1.0 - 0.94 * cGap);',
         // burnt out: bare metal, rusting in patches, soot above the windows and the wheels
