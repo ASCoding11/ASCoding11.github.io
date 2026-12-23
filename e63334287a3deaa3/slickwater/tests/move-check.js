@@ -19,8 +19,9 @@ const r = await ev(async part => {
   // the walk: along both sidewalks of streets in five quarters, looking ahead, at the wall and across; the camera is measured after each step
   const cam = RP.R.camera, solid = b => !b.see && b.y1 - b.y0 >= 0.6 && Math.min(b.hx, b.hz) >= 0.05, L = {}, rows = [];
   const inside = (x, y, z, r) => { const l = W.near(x, z, r + 0.1, []); for (const b of l) { if (!solid(b)) continue; W.toLocal(b, x, z, L); if (Math.abs(L.x) < b.hx + r && Math.abs(L.z) < b.hz + r && y > b.y0 - r && y < W.topAt(b, L.z) + r) return b; } return null; };
-  // (behind a wall: something solid between the head and the camera)
-  const behind = c => { const o = p.pos, dx = c.x - o.x, dy = c.y - o.y - 1.6, dz = c.z - o.z, d = Math.hypot(dx, dy, dz); return d > 0.05 && W.ray(o.x, o.y + 1.6, o.z, dx / d, dy / d, dz / d, d, { noWater: true, skip: b => !solid(b) || Math.max(b.hx, b.hz) < 0.3 }); };
+  // (behind a wall: something solid between the camera and both sides of the head; a corner that covers one ear is fine)
+  const post = b => !solid(b) || Math.max(b.hx, b.hz) < 0.3, behind = c => { const o = p.pos, l = Math.hypot(c.x - o.x, c.z - o.z) || 1, sx = (c.z - o.z) / l * 0.22, sz = -(c.x - o.x) / l * 0.22; let hit = null;
+    for (const k of [1, -1]) { const x = o.x + sx * k, z = o.z + sz * k, dx = c.x - x, dy = c.y - o.y - 1.6, dz = c.z - z, d = Math.hypot(dx, dy, dz); hit = d > 0.05 && W.ray(x, o.y + 1.6, z, dx / d, dy / d, dz / d, d, { noWater: true, skip: post }); if (!hit) return null; } return hit; };
   for (const [name, x, z] of [['Village', -549, 3164], ['FiDi', 500, 5908], ['LES', 1542, 4295], ['Midtown', 300, -723]]) {
     if (part && part !== name) continue;
     const s = RP.Roads.snap(x, z), mid = {}, sd = {}; let at = null; await R.go(x, z, 0); R.sim(10); p = G.player;

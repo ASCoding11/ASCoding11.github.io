@@ -251,11 +251,14 @@
     var right = new T.Vector3(-Math.cos(C.yaw), 0, Math.sin(C.yaw));
     var tgtPos = p.state === 'ragdoll' || p.state === 'dead' ? p.actor.pelvis(new T.Vector3()) : (p.rpos || p.pos);   // where the player is drawn this frame
     pivot.set(tgtPos.x, (p.state === 'ragdoll' || p.state === 'dead' ? tgtPos.y - 0.6 : tgtPos.y) + C.h, tgtPos.z);
+    // hanging on a ledge he is right against it: look from a little further out, or the view starts inside the stone
+    if (p.state === 'climb' && p.trav) { var tk = 0.55 * M.clamp((p.trav.to.y - p.pos.y) / 0.8, 0, 1); pivot.x -= p.trav.n.x * tk; pivot.z -= p.trav.n.z * tk; }
     if (first || cur.distanceToSquared(pivot) > 9) { cur.copy(pivot); first = false; C.shCut = 0; C.dCut = 0; C.tooClose = false; }
     // the pivot follows smoothly vertically (stairs), tightly horizontally
     // and trails a hand's breadth or two behind a runner, which is what gives him weight; with the sights up it is exact
     var lx = cur.x - pivot.x, lz = cur.z - pivot.z, lk = Math.exp(-dt * M.lerp(20, 60, aim)), ll = Math.hypot(lx, lz) * lk, lm = p.vehicle ? 0.9 : 0.4; if (ll > lm) lk *= lm / ll;
-    if (C.fp) lk = 0; cur.x = pivot.x + lx * lk; cur.z = pivot.z + lz * lk; cur.y = M.damp(cur.y, pivot.y, 14, dt);
+    if (C.fp) lk = 0; lx *= lk; lz *= lk; ll = Math.hypot(lx, lz); if (ll > 0.02) { var lh = W.ray(pivot.x, cur.y, pivot.z, lx / ll, 0, lz / ll, ll + 0.15, CAST); if (lh) { lk = Math.max(0, lh.t - 0.15) / ll; lx *= lk; lz *= lk; } }   // (never round a corner from him)
+    cur.x = pivot.x + lx; cur.z = pivot.z + lz; cur.y = M.damp(cur.y, pivot.y, 14, dt);
     C.dip *= Math.exp(-dt * 7); own = p.vehicle ? p.vehicle.box : null;
     if (C.fp || C.scoped) {
       // first person / scope: at the eyes
@@ -307,7 +310,7 @@
       var gy = W.terrainH(want.x, want.z) + 0.25; if (want.y < gy) want.y = gy;
       // over water the view stays above the surface (looking up while swimming used to dip it under, where there is no
       // water to see, only the dry sea bed)
-      if (gy < 0.25 && want.y < 0.5) want.y = 0.5;
+      if (gy < W.water + 0.4 && want.y < W.water + 0.4) want.y = W.water + 0.4;
       cam.position.copy(want);
       C.fovK = (C.fovK || 0) * Math.exp(-dt * 16);
       cam.fov = narrowFov(C.fov + C.fovK, cam.aspect);
