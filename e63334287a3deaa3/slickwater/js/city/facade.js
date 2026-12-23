@@ -391,6 +391,7 @@
 
   F.init = function () {
     table(); RP.Shopfront.init();
+    R.scene.onBeforeRender = before; R.scene.onAfterRender = after;
     var low = R.qname === 'low', high = R.qname === 'high';
     var g = F.quad = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0], 3)); g.setIndex([0, 2, 1, 0, 3, 2]);
     var m = F.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0, side: T.DoubleSide });
@@ -416,6 +417,53 @@
   };
   // (the walls are drawn twice: first only how far away they are, which costs next to nothing, so that the long shader runs once a pixel
   // and never for a wall that another one hides: a fifth to a third off the whole frame, tests/light-cost.js)
+  // Only the walls that can face you are drawn. What costs most in a wall is not its pixels but that there are a hundred thousand of them, and
+  // half of them look the other way. So what is drawn is a copy: first the walls that face the camera, then the rest (which only the shadow map
+  // draws), both in the list's order; the list itself (wallBuf, which shops, rooms and collisions count on) stays as it is. A wall counts as
+  // facing you from SLACK metres behind its plane already, so a tile is gone through again only when you have moved about that far. A wall with
+  // a parapet is drawn from above its top as well: there you see the parapet's back. The copy takes the list's place while the picture is drawn.
+  var WALLS = [], SLACK = 8;
+  F.facing = true;   // (tests/walls-facing.js turns it off to compare)
+  function all() { var v = this.geometry; if (v.wAll) v.instanceCount = v.wAll; }
+  function some(r, s, c, g) { if (g.wAll) g.instanceCount = g.wSome; }
+  function gone(m) { var i = WALLS.indexOf(m); if (i >= 0) WALLS.splice(i, 1); scrap(m); }
+  function scrap(m) { var c = m.runs; m.runs = null; if (c && c.v) { c.v.index = null; c.v.deleteAttribute('position'); c.v.dispose(); } }
+  function runs(g) {
+    var A = g.attributes, i16 = A.aSeg.data.array, u16 = A.aY.data.array, u8 = A.aS.data.array, n = g.instanceCount, i, t = 0, P = new Float32Array(n * 4), src = new Uint32Array(n);
+    for (i = 0; i < n; i++) {
+      var o = i * 16, q = i * 32, f = u8[q + 29] > 3.5 ? 1 / 32 : 1 / 64, x = i16[o] * f, z = i16[o + 1] * f, dx = i16[o + 2] * f - x, dz = i16[o + 3] * f - z, l = Math.hypot(dx, dz); if (l < 1e-4) continue;   // (an empty place)
+      P[t * 4] = dz / l; P[t * 4 + 1] = -dx / l; P[t * 4 + 2] = (dz * x - dx * z) / l - SLACK; P[t * 4 + 3] = u8[q + 28] ? u16[o + 5] / 64 - SLACK : 1e9; src[t++] = i;   // the way it looks, its plane, and the height from where its back can be seen
+    }
+    var c = { shop: A.aShop, ver: A.aSeg.data.version, n: t, P: P, src: src, i16: i16, u16: u16, u8: u8, sh: A.aShop ? A.aShop.array : null, v: null, x: 1e9, y: 0, z: 0, ord: new Uint32Array(t).fill(4294967295), nxt: new Uint32Array(t) }; if (!t) return c;
+    c.S = new T.InstancedInterleavedBuffer(new Int16Array(t * 4), 4); c.Y = new T.InstancedInterleavedBuffer(new Uint16Array(t * 6), 6); c.B = new T.InstancedInterleavedBuffer(new Uint8Array(t * 12), 12); c.H = c.sh && new T.InstancedInterleavedBuffer(new Float32Array(t * 2), 2);
+    var v = c.v = new T.InstancedBufferGeometry(), at = function (n, d, k, e) { v.setAttribute(n, new T.InterleavedBufferAttribute(d, k, e)); }; v.index = F.quad.index; v.setAttribute('position', F.quad.attributes.position);
+    at('aSeg', c.S, 4, 0); at('aY', c.Y, 4, 0); at('aU', c.Y, 2, 4); at('aS', c.B, 4, 0); at('aF', c.B, 4, 4); at('aE', c.B, 4, 8); if (c.H) at('aShop', c.H, 2, 0); v.boundingBox = g.boundingBox; v.boundingSphere = g.boundingSphere; v.wAll = t; return c;
+  }
+  // the camera is at x y z, in the tile's own metres
+  function turn(c, x, y, z) {
+    var P = c.P, n = c.n, N = c.nxt, O = c.ord, i, k = 0, lo, hi, b = 0; c.x = x; c.y = y; c.z = z;
+    for (i = 0; i < n; i++) if (P[i * 4] * x + P[i * 4 + 1] * z > P[i * 4 + 2] || y > P[i * 4 + 3]) N[k++] = i; c.v.wSome = b = k;
+    for (i = 0; i < n; i++) if (!(P[i * 4] * x + P[i * 4 + 1] * z > P[i * 4 + 2] || y > P[i * 4 + 3])) N[k++] = i;
+    for (lo = 0; lo < n && N[lo] === O[lo]; lo++); if (lo === n) return; for (hi = n; N[hi - 1] === O[hi - 1]; hi--);
+    var S = c.S.array, Y = c.Y.array, B = c.B.array, H = c.H && c.H.array;
+    for (k = lo; k < hi; k++) {
+      i = c.src[N[k]]; var o = i * 16, q = i * 32, e = k * 4, j; for (j = 0; j < 4; j++) { S[e + j] = c.i16[o + j]; }
+      e = k * 6; for (j = 0; j < 4; j++) Y[e + j] = c.u16[o + 4 + j]; Y[e + 4] = c.u16[o + 12]; Y[e + 5] = c.u16[o + 13];
+      e = k * 12; for (j = 0; j < 8; j++) B[e + j] = c.u8[q + 16 + j]; for (j = 0; j < 4; j++) B[e + 8 + j] = c.u8[q + 28 + j];
+      if (H) { H[k * 2] = c.sh[i * 2]; H[k * 2 + 1] = c.sh[i * 2 + 1]; }
+    }
+    [c.S, c.Y, c.B, c.H].forEach(function (d) { if (d) { d.addUpdateRange(lo * d.stride, (hi - lo) * d.stride); d.needsUpdate = true; } }); c.nxt = O; c.ord = N;
+  }
+  function before(r, s, cam) {
+    if (!F.facing) return; var p = cam.matrixWorld.elements, i, m, g, c, A, ahead = 4;
+    for (i = 0; i < WALLS.length; i++) {
+      m = WALLS[i]; g = m.geometry; if (!m.parent || !m.visible || m.list || !g.instanceCount) continue; A = g.attributes; c = m.runs; if (!c || c.shop !== A.aShop || c.ver !== A.aSeg.data.version) { scrap(m); c = m.runs = runs(g); } if (!c.n) continue;
+      var e = m.matrixWorld.elements, x = p[12] - e[12], y = p[13] - e[13], z = p[14] - e[14], d = Math.hypot(x - c.x, y - c.y, z - c.z); if (d > SLACK - 0.1 || d > SLACK * 0.4 && ahead-- > 0) turn(c, x, y, z);   // (a few a frame before they have to be, so that they don't all come at once)
+      c.v.instanceCount = c.v.wSome; m.list = g; m.geometry = c.v; if (m.first) m.first.geometry = c.v;
+    }
+  }
+  function after() { for (var i = 0; i < WALLS.length; i++) { var m = WALLS[i]; if (m.list) { m.geometry = m.list; if (m.first) m.first.geometry = m.list; m.list = null; } } }
+
   // a mesh of walls: buf from the worker, 32 bytes each
   F.mesh = function (buf, box) {
     var g = new T.InstancedBufferGeometry(), n = buf.byteLength / 32; g.index = F.quad.index; g.setAttribute('position', F.quad.attributes.position); g.instanceCount = n;
@@ -424,8 +472,9 @@
     g.setAttribute('aF', new T.InterleavedBufferAttribute(u8, 4, 20)); g.setAttribute('aU', new T.InterleavedBufferAttribute(u16, 2, 12)); g.setAttribute('aE', new T.InterleavedBufferAttribute(u8, 4, 28));
     g.boundingBox = box; g.boundingSphere = box.getBoundingSphere(new T.Sphere());
     var m = new T.Mesh(g, F.mat); m.customDepthMaterial = F.depth; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'walls';
+    m.onBeforeShadow = all; m.onBeforeRender = some; WALLS.push(m); g.addEventListener('dispose', function () { gone(m); });
     if (box.max.x - box.min.x > 400) return m;   // (the far-off city, far.js: behind the tiles near you, which have hidden it already)
-    var f = new T.Mesh(g, F.first); f.matrixAutoUpdate = false; f.renderOrder = -5; f.name = 'walls first'; m.add(f);
+    var f = new T.Mesh(g, F.first); f.matrixAutoUpdate = false; f.renderOrder = -5; f.name = 'walls first'; f.onBeforeRender = some; m.first = f; m.add(f);
     return m;
   };
 })();
