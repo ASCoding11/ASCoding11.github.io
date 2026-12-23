@@ -218,6 +218,7 @@
       traffic
       peds
       spots
+      outings
       police
       events
       es/life`,
