@@ -41,6 +41,11 @@ and plant after it moves. So:
 surface that must be brighter needs a `def` with a higher `mean`. The table in `maptex.js` has a fixed number of slots
 (`IDS`); `def` throws when it is full or a name comes twice.
 
+**Low draws the same town more cheaply.** All of one kind of scenery (walls, small things, cloth, the shade under things, land) is one mesh for the
+whole map there, and `pickLow` in `build.js` draws only the 32 m pieces of it that are in the picture. `B.lite` tells the makers of small
+things to use plainer shapes. They may change shapes only: a builder must use up the same random numbers at every quality, and boxes that
+stop people stay as they are, or the town would differ from one quality to the next. `tests/draw-check.js whole` checks that nothing goes missing.
+
 **Collision is separate from what is drawn.** `B.box(…, { collide })`, `W.addBox` and the heightfield are all that people, cars and
 bullets touch. `ramp` slopes a box's top, `deck: true` lets the path grid walk on it, `cover: true` offers it as cover. Plants never
 collide; trunks, pots and big boulders have boxes of their own. `K.steps` are laid on the land and walked on as land; where such a flight stands
@@ -111,9 +116,12 @@ Measured in this repo's test browser (software drawing, so only counts are meani
 
 | | Low | Medium | High |
 |---|---|---|---|
-| draw calls | 155 | 320 | 355 |
-| triangles | 525,000 | 1.57 million | 2.13 million |
+| draw calls | 140 | 320 | 355 |
+| triangles | 300,000 | 1.57 million | 2.13 million |
 | scenery downloaded | 1.6 MB | 5.0 MB | 11.5 MB |
+
+Low has a budget, about 115 draw calls and 285,000 triangles for most views, and `tests/draw-check.js` holds it to that. Run it after adding
+anything to the map.
 
 ## Making the assets again
 

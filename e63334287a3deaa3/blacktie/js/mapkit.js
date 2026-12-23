@@ -1013,9 +1013,12 @@
     var CELL = 48, cells = {};
     W.boxes.forEach(function (b) {
       if (b.y1 - b.y0 < 2.5 || b.kind === 'stairs' || b.kind === 'ramp' || b.kind === 'tunnel' || b.kind === 'bridge' || b.see) return;
-      var k = b.kind === 'church' || b.kind === 'tower' ? 'mark' : 'house', cs = Math.cos(b.yaw), sn = Math.sin(b.yaw), done = {};
+      var k = b.kind === 'church' || b.kind === 'tower' ? 'mark' : 'house', cs = Math.cos(b.yaw), sn = Math.sin(b.yaw), done = {}, za = -b.hz, zb = b.hz;
+      if (b.kind === 'terrace') {   // only its wall, along the lower side: the rest is ground
+        var q0 = b.hz + 0.7, dn = W.terrainH(b.x + sn * q0, b.z + cs * q0) < W.terrainH(b.x - sn * q0, b.z - cs * q0) ? 1 : -1; za = dn * (b.hz - 0.9); zb = dn * b.hz;
+      }
       // a building goes into every cell one of its corners is in
-      var P = [[-b.hx, -b.hz], [b.hx, -b.hz], [b.hx, b.hz], [-b.hx, b.hz]].map(function (q) { return [b.x + q[0] * cs + q[1] * sn, b.z - q[0] * sn + q[1] * cs]; });
+      var P = [[-b.hx, za], [b.hx, za], [b.hx, zb], [-b.hx, zb]].map(function (q) { return [b.x + q[0] * cs + q[1] * sn, b.z - q[0] * sn + q[1] * cs]; });
       P.concat([[b.x, b.z]]).forEach(function (q) {
         var id = Math.floor(q[0] / CELL) + ',' + Math.floor(q[1] / CELL); if (done[id]) return; done[id] = 1;
         var ce = cells[id] || (cells[id] = {}), pa = ce[k] || (ce[k] = new Path2D());
