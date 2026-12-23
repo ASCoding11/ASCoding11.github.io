@@ -257,7 +257,7 @@
     Net.lastMS = ms;
     // (np: the bots and animals of the match before go, or someone who joined since would take them for these)
     A.update({ ms, np: null });
-    startMatch(ms);
+    startMatch(ms, HK.settings.bots);
   };
   Net.matchState = function () {
     if (!Net.isHost || !Net.lastMS) return;
@@ -270,6 +270,15 @@
     const az = Object.assign({}, Net.lastMS.az);
     az[e.i] = [e.x, e.z, e.r];
     Net.lastMS = Object.assign({}, Net.lastMS, { az });
+    A.update({ ms: Net.lastMS });
+  };
+  // host: the fog hurries from this moment on (match.js). An older page would not know, and would show its player the fog
+  // standing where it no longer is, so it only does when every page still in the match has said it can (FOG_OK, the number
+  // after the match's in "st")
+  Net.canHurry = () => M.chars.every(c => c.isBot || c.isLocal || !c.present || !c.alive || c.fogOK);
+  Net.hurry = function (at) {
+    if (!Net.isHost || !Net.lastMS) return;
+    Net.lastMS = Object.assign({}, Net.lastMS, { hu: at });
     A.update({ ms: Net.lastMS });
   };
   Net.backToLobby = function () {
@@ -285,7 +294,7 @@
     document.getElementById('sleep').classList.remove('on');
     UI.show('lobby'); refreshLobby();
   }
-  function startMatch(ms) {
+  function startMatch(ms, level) {
     Net.matchId = ms.id; Net.lastMS = ms;
     UI.lobbyWarn('');
     outs.clear();
@@ -297,7 +306,7 @@
     const bots = ms.bots.map(b => ({ id: b[0], name: b[1], color: M.COLORS[b[2] % M.COLORS.length], bot: true, owned: Net.isHost, skill: b[3] }));
     M.net = Net; M.mode = 'online';
     HK.clockOffset = A.offset || 0;
-    M.start({ seed: ms.seed, roster: players.concat(bots), t0: ms.t0, isHost: Net.isHost, mode: 'online', id: ms.id });
+    M.start({ seed: ms.seed, roster: players.concat(bots), t0: ms.t0, isHost: Net.isHost, mode: 'online', id: ms.id, level });
     for (const c of M.chars) if (!c.owned) c.net = { snaps: [], last: 0 };
     npSent = {}; claims = []; lastSend = 0;
     HK.Game.enter();
@@ -311,6 +320,7 @@
     for (const u of list(m.ro)) if (typeof u === 'string' && u && u.length <= 64 && !ids[u] && ro.length < HK.MAX_PLAYERS) { ids[u] = 1; ro.push(u); }
     for (const b of list(m.bots)) if (Array.isArray(b) && /^bot\d{1,2}$/.test(b[0]) && !ids[b[0]] && ro.length + bots.length < HK.MAX_PLAYERS) { ids[b[0]] = 1; bots.push([b[0], cleanName(b[1]), Math.abs(b[2] | 0), HK.clamp(+b[3] || 0, 0, 1)]); }
     const o = { id, ph: m.ph, t0, seed: seed | 0, ro, bots, win: typeof m.win === 'string' ? m.win.slice(0, 64) : '' };
+    if (+m.hu > 0 && +m.hu < 1200) o.hu = +m.hu;
     if (m.az && typeof m.az === 'object') {
       o.az = {};
       for (const k in m.az) { const v = m.az[k]; if (/^\d{1,3}$/.test(k) && Array.isArray(v) && v.length >= 3 && isFinite(+v[0]) && isFinite(+v[1]) && isFinite(+v[2])) o.az[k] = [HK.clamp(+v[0], -300, 300), HK.clamp(+v[1], -300, 300), HK.clamp(+v[2], 1, 80)]; }
@@ -328,6 +338,7 @@
     if (ms.ph === 'play' && ms.id !== Net.matchId && ms.t0 > Net.now() - 5000 && ms.ro.indexOf(Net.uid) >= 0) startMatch(ms);
     else if (ms.id === Net.matchId && M.net === Net) {
       if (ms.az) HK.Arena.sync(ms.az);
+      if (ms.hu) M.hurry(ms.hu);
       if (ms.ph === 'end' && M.phase !== 'end') M.finish(ms.win || null);
       else if (ms.ph === 'lobby' && (!prev || prev.ph !== 'lobby')) toLobby();
     }
@@ -409,6 +420,7 @@
         if (noteLag(o.lag, o.ts, Net.now())) { c.net.snaps.push({ t: o.ts, x: at(v.x, 400), y: at(f[0], 200), z: at(v.z, 400), h: +v.h || 0, p: f[1] }); if (c.net.snaps.length > 40) c.net.snaps.shift(); }
         c.net.src = o; c.net.np = false;
         applyState(c, f);
+        c.fogOK = f[19] === FOG_OK;
       }
     }
     // the host's bots and animals (only the host's; and nothing stamped before the match was called, which is the last
@@ -477,6 +489,7 @@
     }
     c.drawK = f[13] / 100; c.arrowsN = f[14]; c.kills = f[15]; c.carry = f[17] | 0;
   }
+  const FOG_OK = 1;
   function encState(c) {
     const a = c.act;
     const flags = (c.crouch ? 1 : 0) | (c.sprinting ? 2 : 0) | (c.grounded ? 4 : 0) | (c.swimming ? 8 : 0) | (c.sleeping ? 16 : 0) | (!c.alive ? 32 : 0) | (c.aiming ? 64 : 0) | (c.hasPack ? 128 : 0) | (c.climb ? 256 : 0) | (!c.alive && c.lieSide < 0 ? 512 : 0) | (!c.alive && c.pf ? c.pf.bits : 0);
@@ -700,7 +713,7 @@
     if (pnow - lastSend >= iv || evDirty) {
       send = true; lastSend = pnow;
       patch.ts = Math.round(now);
-      if (me) { patch.x = r2(me.pos.x); patch.z = r2(me.pos.z); patch.h = r3(me.yaw); patch.st = encState(me) + ',' + Net.matchId; Net.sentSeq = me.act.seq; Net.sentYaw = me.yaw; }
+      if (me) { patch.x = r2(me.pos.x); patch.z = r2(me.pos.z); patch.h = r3(me.yaw); patch.st = encState(me) + ',' + Net.matchId + ',' + FOG_OK; Net.sentSeq = me.act.seq; Net.sentYaw = me.yaw; }
       if (evDirty) { patch.ev = JSON.stringify(evOut.map(o => [o.s].concat(o.e))); evDirty = false; }
     }
     // host: bots and animals, the ones near a person often, the rest now and then

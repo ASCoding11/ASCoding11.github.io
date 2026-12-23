@@ -270,7 +270,7 @@
   };
 
   // ------------------------------------------------------------------ screens
-  const recLine = () => { const o = HK.record(); return o.m ? L('Matches: {m} · Wins: {w} · Best place: {b}', { m: o.m, w: o.w, b: o.b }) : ''; };
+  const recLine = () => { const o = HK.record(); return o.m ? L(o.b ? 'Matches: {m} · Wins: {w} · Best place: {b}' : 'Matches: {m} · Wins: {w}', { m: o.m, w: o.w, b: o.b }) : ''; };      // (no best place yet: nothing was done in any of them)
   // your name with the title you wear (goals.js)
   const titled = name => { const t = HK.Goals.title(); return t ? L('{name}, {title}', { name, title: t }) : ''; };
   const recHtml = name => { const t = titled(name), r = recLine(); return (t ? '<b>' + esc(t) + '</b>' + (r ? '<br>' : '') : '') + esc(r); };
@@ -303,6 +303,8 @@
   // something you need to know when you find yourself back in the lobby (net.js)
   UI.lobbyWarn = function (text) { UI.lobbyMsg = text; $('lobbyErr').textContent = text ? L(text) : ''; };
   UI.end = function (title, line, canWatch) {
+    const pl = HK.Match.placed ? HK.Match.placed.p : 0, n = HK.Match.chars.length;
+    $('end').className = $('end').className.replace(/ ?\bp[123]\b/g, '') + (pl >= 1 && pl <= 3 && n > 3 ? ' p' + pl : '');      // (the first three: gold, silver, bronze)
     $('endTitle').textContent = title; $('endLine').textContent = line;
     $('btnWatch').hidden = !canWatch;
     $('endSum').innerHTML = summary();
@@ -358,6 +360,9 @@
     });
     $('watch').innerHTML = h + '</ol><p>' + esc(L(HK.isTouch ? 'Tap a name to follow them' : 'Click to switch, or press their number')) + '</p>';
   }
+  // (the same words in the title that comes up as something is let loose and in the line at the top: HK.Arena.where)
+  const WHERE = { in: 'you are in it', path: 'in its path', high: 'on high ground', clear: 'out of its path' };
+  let wayT = 0, way = null;
   UI.update = function (dt, me, camYaw, view) {
     const M = HK.Match;
     if (bigT > 0 && !(HK.Game.paused && M.mode !== 'online')) { bigT -= dt; if (bigT <= 0) { $('big').innerHTML = ''; document.body.classList.remove('banner'); } }
@@ -395,13 +400,12 @@
     let gf = null;
     if (hz) {
       const d = HK.Arena.DEF[hz.kind], dist = Math.hypot(hz.x - hp.x, hz.z - hp.z), secs = Math.ceil(hz.ts - tn);
-      const inside = hz.kind !== 'pack' && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === hz;
+      const w = HK.Arena.where(hz, hp.x, hp.z, tn);
       const far = L('{m} m {dir}', { m: Math.round(Math.max(0, dist - (hz.kind === 'pack' ? 0 : hz.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(hz.x - hp.x, hz.z - hp.z))) });
-      // a stampede: in the lane of a group still to come (and how long until it gets here), or out of the way
-      const eta = hz.kind === 'herd' ? HK.Arena.herdAt(hz, hp.x, hp.z, tn) : null;
-      if (hz.kind === 'herd' && (eta != null || dist < hz.r)) set('hazLine', 'text', L(d.name) + ' · ' + (eta != null ? L('in its path') + (eta > 0.5 ? ' · ' + Math.ceil(eta) + ' s' : '') : L('out of its path') + (secs > 0 ? ' · ' + secs + ' s' : '')));
-      else set('hazLine', 'text', L(d.name) + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · ' + L('on the hunt')) : inside ? ' · ' + L('you are in it') + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + (hz.kind === 'flood' && dist < hz.r ? L('on high ground') : far) + (secs > 0 ? ' · ' + secs + ' s' : '')));
-      set('hazLine', 'cls', inside || eta != null ? 'bad' : '');
+      // (in the way of a stampede: how long until it gets here; of a fire: how far off the flames are)
+      const wait = w.k === 'path' && w.s != null ? (w.s > 0.5 ? ' · ' + Math.ceil(w.s) + ' s' : '') : w.k === 'path' && secs <= 0 ? ' · ' + L('flames {m} m off', { m: Math.max(5, Math.round(w.m / 5) * 5) }) : secs > 0 ? ' · ' + secs + ' s' : '';
+      set('hazLine', 'text', L(d.name) + ' · ' + (hz.kind === 'pack' && secs <= 0 ? L('on the hunt') : WHERE[w.k] ? L(WHERE[w.k]) : far) + wait);
+      set('hazLine', 'cls', w.k === 'in' || w.k === 'path' ? 'bad' : '');
     } else if ((gf = M.phase === 'play' ? HK.Arena.gift(hp.x, hp.z, tn) : null)) {
       const secs = Math.ceil(gf.ts - tn), under = secs > 0 && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === gf;
       const far = L('{m} m {dir}', { m: Math.round(Math.hypot(gf.x - hp.x, gf.z - hp.z) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(gf.x - hp.x, gf.z - hp.z))) });
@@ -414,7 +418,7 @@
       const box = $('compass');
       for (const c of COMPASS) { const s = document.createElement('span'); s.dataset.en = c[0]; if (c[2]) s.className = 'cd'; box.appendChild(s); cmp.push({ el: s, a: c[1] }); }
       const mk = document.createElement('span'); mk.className = 'mk'; mk.dataset.en = '◆ ring'; box.appendChild(mk); cmp.ring = mk;
-      const zn = document.createElement('span'); zn.className = 'mk zn'; zn.dataset.en = '● safe'; box.appendChild(zn); cmp.zone = zn;
+      const zn = document.createElement('span'); zn.className = 'mk zn'; zn.dataset.en = '● no fog'; box.appendChild(zn); cmp.zone = zn;
       const hm = document.createElement('span'); hm.className = 'mk hz'; hm.dataset.en = '▲ danger'; box.appendChild(hm); cmp.haz = hm;
       const gm = document.createElement('span'); gm.className = 'mk gf'; gm.dataset.en = '■ crate'; box.appendChild(gm); cmp.gift = gm;
       cmp.label = () => { for (const e of box.children) e.textContent = L(e.dataset.en); };
@@ -425,7 +429,9 @@
     for (const c of cmp) place(c.el, c.a);
     const p = view || me.pos;
     place(cmp.ring, Math.atan2(-p.x, -p.z), Math.hypot(p.x, p.z) > 40);
-    if (z) place(cmp.zone, Math.atan2(z.nx - p.x, z.nz - p.z), z.nr < 290 && Math.hypot(z.nx - p.x, z.nz - p.z) > z.nr * 0.6);
+    // (where there will be no fog, and that is all it says: round anything on the way there, or not at all if there is no way round)
+    if ((wayT -= dt) <= 0 && z) { wayT = 0.5; way = HK.Arena.wayRound(p.x, p.z, z.nx, z.nz, tn); }
+    if (z) place(cmp.zone, way || 0, way != null && z.nr < 290 && Math.hypot(z.nx - p.x, z.nz - p.z) > z.nr * 0.6);
     place(cmp.haz, hz ? Math.atan2(hz.x - p.x, hz.z - p.z) : 0, !!hz && Math.hypot(hz.x - p.x, hz.z - p.z) > (hz.kind === 'pack' ? 6 : hz.r * 0.5));
     const gc = M.phase === 'play' ? HK.Arena.gift(p.x, p.z, tn) : null;
     place(cmp.gift, gc ? Math.atan2(gc.x - p.x, gc.z - p.z) : 0, !!gc && Math.hypot(gc.x - p.x, gc.z - p.z) > 8);
@@ -654,12 +660,13 @@
     HK.on('kill', name => UI.big('<small>' + esc(L('You felled {name}', { name })) + '</small>', 2.5));
     HK.on('sleep', on => { $('sleep').classList.toggle('on', on); });
     HK.on('go', () => { UI.big(L('GO'), 1.2); });
+    HK.on('hurry', () => { const M = HK.Match; UI.big('<small>' + esc(L('Only {n} left. The fog is hurrying!', { n: M.aliveCount() })) + '</small>', 3); });
     // something has been let loose (arena.js): what, and where it is from you
     HK.on('arena', e => {
       const M = HK.Match, me = M.me, d = HK.Arena.DEF[e.kind];
       if (!me || M.phase !== 'play') return;
       const s = me.alive ? me : (M.byId(M.spec) || me), dist = Math.hypot(e.x - s.pos.x, e.z - s.pos.z), pack = e.kind === 'pack';
-      const where = !pack && dist < e.r ? L('right on top of you') : L('{m} m to the {dir}', { m: Math.round(Math.max(0, dist - (pack || d.gift ? 0 : e.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(e.x - s.pos.x, e.z - s.pos.z))) });
+      const w = HK.Arena.where(e, s.pos.x, s.pos.z, M.time()), where = WHERE[w.k] ? L(WHERE[w.k]) : L('{m} m to the {dir}', { m: Math.round(Math.max(0, dist - (pack || d.gift ? 0 : e.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(e.x - s.pos.x, e.z - s.pos.z))) });
       UI.big('<span class="az' + (d.gift ? ' gift' : '') + '">' + L(d.name) + '</span><small>' + where + '</small>', 3.6);
       if (me.alive && dist < e.r + (pack ? 70 : d.gift ? 160 : 45)) UI.msg(L(d.tip), d.gift ? 'good' : 'bad');
     });
