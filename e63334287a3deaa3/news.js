@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.169', title: 'Home page: five more sites to open', kind: 'feature',
+     tags: ['Home page'], items: [
+      'The Experiments tab now opens Movi, GeoHistory, Where Have You Been?, The Pantry and Avenue & Me.',
+      'Avenue & Me is for students who were emailed a code.']},
     {date: '2026-12-23', version: '2.168.8', title: 'Pitchside is lighter to draw', kind: 'fix',
      tags: ['Pitchside'], items: [
       'The match draws about half as many shapes on computers and a third fewer on phones, which helps slow laptops.',
