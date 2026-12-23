@@ -62,6 +62,11 @@
 
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
   var REF_PELVIS = 0.8961;
+  // a cloak hangs from the shoulders: what is behind the back lets go of the thighs, or it stands up when they sit
+  function hang(o) {
+    var g = o.geometry, p = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, names = o.skeleton.bones.map(function (b) { return b.name; }), pel = names.indexOf('pelvis'); g.computeBoundingBox(); var v = new T.Vector3(), n = 0;
+    for (var i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.bindMatrix); if (v.y > 1.25 || !(v.z < -.155 || v.z < .06 && Math.hypot(v.x, v.z) > .215)) continue; for (var k = 0; k < 4; k++) if (/^(thigh|calf)/.test(names[si.getComponent(i, k)]) && sw.getComponent(i, k) > 0) { si.setComponent(i, k, pel); n++; } } o.userData.hung = n;
+  }
   function template(name, g) {
     var root = g.scene, u = root.userData, low = TW.R.q && TW.R.q.small, jobs = [], done = [], big = BODIES[name].big || 1;
     // giants are people made larger as a whole: every joint further from the next, and the skin with it
@@ -70,6 +75,7 @@
       if (o.name === 'Armature') { u.h = o.userData.h * big; u.eyes = o.userData.eyes; }
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
+      if (name === 'modi' && o.isSkinnedMesh) hang(o);
       var hair = o.name === 'Hair', L = /^LOD(\d)/.exec(o.name);
       o.castShadow = !hair; o.receiveShadow = true;
       o.userData.lods = hair ? [1, 1, 0] : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];

@@ -18,7 +18,7 @@
   function stepScripts(dt) {
     for (var i = 0; i < scripts.length; i++) {
       var s = scripts[i], n = 0; if (s.done) continue;
-      while (n++ < 20) { var w = s.w; if (typeof w === 'number') { w -= dt; s.w = w; if (w > 0) break; dt = dt; } else if (typeof w === 'function') { if (!w(dt)) break; } else if (w && w.done === false) break; var r = s.g.next(w); if (r.done) { s.done = true; break; } s.w = r.value == null ? 0 : r.value; if (typeof s.w === 'number' && s.w <= 0) s.w = 1e-6; }
+      while (n++ < 20) { var w = s.w; if (G.skipping && s.tag !== 'storm') { if (typeof w === 'number') w = s.w = 0; else if (w && w.done === false && w.id) { TW.hush(); } } if (typeof w === 'number') { w -= dt; s.w = w; if (w > 0) break; dt = dt; } else if (typeof w === 'function') { if (!w(dt)) break; } else if (w && w.done === false) break; var r = s.g.next(w); if (r.done) { s.done = true; break; } s.w = r.value == null ? 0 : r.value; if (typeof s.w === 'number' && s.w <= 0) s.w = 1e-6; }
     }
     scripts = scripts.filter(function (s) { return !s.done; });
   }

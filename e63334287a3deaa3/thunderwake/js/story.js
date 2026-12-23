@@ -15,7 +15,7 @@
   };
   TW.hush = function () { if (cur) { if (cur.clip) cur.clip.stop(); cur.done = true; cur = null; } q.forEach(function (h) { h.done = true; }); q = []; TW.talking = false; if (TW.Hud && TW.Hud.sub) TW.Hud.sub(null); };
   function next() {
-    cur = q.shift() || null; TW.talking = !!cur; if (!cur) { if (TW.Hud) TW.Hud.sub(null); TW.emit('line', null, null); return; } var l = TW.LINES[cur.id], w = WHO[l[0]] || ['', '#fff'], s = TW.T(l[1]); cur.t = 0; cur.dur = Math.max(1.3, .55 + s.length * .055); cur.clip = TW.Audio && TW.Audio.voice ? TW.Audio.voice(cur.id, l[0]) : null; if (cur.clip && cur.clip.dur) cur.dur = cur.clip.dur + .22; if (TW.Hud) TW.Hud.sub(TW.T(w[0]), s, w[1]); TW.emit('line', cur.id, l[0]);
+    cur = q.shift() || null; TW.talking = !!cur; if (!cur) { if (TW.Hud) TW.Hud.sub(null); TW.nowWho = null; TW.emit('line', null, null); return; } var l = TW.LINES[cur.id], w = WHO[l[0]] || ['', '#fff'], s = TW.T(l[1]); cur.t = 0; cur.dur = Math.max(1.3, .55 + s.length * .055); cur.clip = TW.Audio && TW.Audio.voice ? TW.Audio.voice(cur.id, l[0]) : null; if (cur.clip && cur.clip.dur) cur.dur = cur.clip.dur + .22; if (TW.Hud) TW.Hud.sub(TW.T(w[0]), s, w[1]); TW.nowWho = l[0]; TW.emit('line', cur.id, l[0]);
   }
   TW.storyFrame = function (real) { if (!cur || TW.G.paused) return; cur.t += real; if (cur.t >= cur.dur) { cur.done = true; next(); } };
   TW.resetLines = function () { TW.hush(); times = {}; };

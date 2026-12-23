@@ -66,7 +66,7 @@ def strands(w, h, seed, root, tip, n=70, spread=.9, thick=2.6, curl=5., dense=1.
     """a lock of hair, root at the top: many tapering hairs, darker underneath"""
     r = np.random.default_rng(seed); im = np.zeros((h, w, 4)); y = np.arange(h)[:, None]; x = np.arange(w)[None, :] + .5
     for i in range(n):
-        u = i / n; x0 = w * (.5 + (r.random() - .5) * spread * .86); ln = h * (.55 + .43 * r.random()) * (1 - .35 * abs(x0 / w - .5) * 2); a = r.uniform(-1, 1) * curl; ph = r.uniform(0, 6.28); q = y / ln; cx = x0 + (w * .5 - x0) * .34 * q ** 1.6 + a * np.sin(q * 3 + ph) * q; th = thick * (1 - .8 * np.clip(q, 0, 1)) * r.uniform(.7, 1.3); m = np.clip(th - np.abs(x - cx), 0, 1) * (q < 1); sh = (.50 + .5 * u) * r.uniform(.86, 1.12); c = (np.array(root) * (1 - np.clip(q, 0, 1)[..., None]) + np.array(tip) * np.clip(q, 0, 1)[..., None]) * sh * (1 - .28 * np.abs(x - cx) / th)[..., None]
+        u = i / n; x0 = w * (.5 + (r.random() - .5) * spread * .86); ln = h * (.55 + .43 * r.random()) * (1 - .35 * abs(x0 / w - .5) * 2); a = r.uniform(-1, 1) * curl; ph = r.uniform(0, 6.28); q = y / ln; cx = x0 + (w * .5 - x0) * .34 * q ** 1.6 + a * np.sin(q * 3 + ph) * q; th = thick * (1 - .8 * np.clip(q, 0, 1)) * r.uniform(.7, 1.3); m = np.clip(th - np.abs(x - cx), 0, 1) * (q < 1); sh = (.66 + .34 * u) * r.uniform(.86, 1.12); c = (np.array(root) * (1 - np.clip(q, 0, 1)[..., None]) + np.array(tip) * np.clip(q, 0, 1)[..., None]) * sh * (1 - .28 * np.abs(x - cx) / th)[..., None]
         im[..., :3] = im[..., :3] * (1 - m[..., None]) + c * m[..., None]; im[..., 3] = np.maximum(im[..., 3], m)
     return im
 def bleed(im):
@@ -87,6 +87,12 @@ def picture(folder, tex, grade, hair, horn=0x6d6454, seed=1, metal=0xb58a34):
     st = strands(160, H, seed + 9, srgb(0xb9954a) * .8, srgb(0xd8bb6c), n=90, spread=1.1, thick=3.2, curl=3); out[TOP:, 640:800] = bleed(st)
     g = (.62 + .5 * np.array(Image.fromarray((r.random((24, 12)) * 255).astype('u1')).resize((96, H), Image.BICUBIC), float) / 255); out[TOP:, 800:896, :3] = srgb(metal) * g[..., None]; out[TOP:, 800:896, 3] = 1
     out[TOP:, 896:1024] = bleed(strands(128, H, seed + 20, *hair[:2], n=120, spread=1.05, thick=2.2, curl=9)); return np.clip(out, 0, 255 * np.ones(4)) * [1, 1, 1, 255]
+def eye(im, x, y, a, b, iris, slit):
+    """paints an eye over the photographed one (and over its mirror image): a dark rim, a lit iris, the pupil, a glint"""
+    Y, X = np.mgrid[0:TOP, 0:SW]
+    for yy, m in ((y, 1), (TOP - y, -1)):
+        q = np.hypot((X - x) / a, (Y - yy) / b)[..., None]; k = np.clip((1.45 - q) / .25, 0, 1); im = im * (1 - k) + 14 * k; k = np.clip((1 - q) / .12, 0, 1); im = im * (1 - k) + np.array(iris, float) * (1.12 - .5 * q) * k; w = np.hypot((X - x) / (a * slit[0]), (Y - yy) / (b * slit[1]))[..., None]; k = np.clip((1 - w) / .3, 0, 1); im = im * (1 - k) + 6 * k; k = np.clip(1.7 - np.hypot(X - x + a * .3, Y - yy + m * b * .4), 0, 1)[..., None]; im = im * (1 - k) + 250 * k
+    return im
 def lum(im): return (im @ [.3, .59, .11])[..., None]
 def curve(im, lo, hi, a, b, g=1.): return np.clip((lum(im) - lo) / (hi - lo), 0, 1.25) ** g * (np.array(b) - a) + a
 
@@ -116,7 +122,8 @@ def hair(B, mask, n, ln, wd, lift=.25, back=.3, seed=0, tile=('lock0', 'lock1', 
     return len(keep)
 class Skin:
     """rays against the body as it now stands, to lay straps on it"""
-    def __init__(s, B): s.B = B; s.R = Rays(B.P, B.vt)
+    def __init__(s, B, *no):
+        m = B.w(*no) if no else np.zeros(len(B.P)); s.B = B; s.vt = B.vt[m[B.vt].mean(1) < .35]; s.R = Rays(B.P, s.vt); s.own = np.unique(s.vt)
     def loop(s, c, u, v, wide, off, seg, tile='leather', far=3., a0=0, a1=2 * math.pi, col=(1, 1, 1), thick=.02, back=0):
         """a strap round the body: seen from c, in the plane of u and v, from angle a0 to a1"""
         c, u, v = V(*c), unit(V(*u)), unit(V(*v)); n = np.cross(u, v); a = np.linspace(a0, a1, seg + 1); D = np.outer(np.cos(a), u) + np.outer(np.sin(a), v); P = [];
@@ -125,7 +132,7 @@ class Skin:
         for e, hh in ((-.5, -thick), (-.5, 0), (.5, 0), (.5, -thick)): vv.append(c + n * e * wide + D * (h + hh)[:, None]); nn.append(D * (1. if hh == 0 else .3) + n * (.0 if hh == 0 else np.sign(e))); q = ln / (wide * 2.4); uv.append(tuv(tile, np.full(seg + 1, .5 + e * .94), np.abs((q % 2) - 1) * .98 + .01))
         vv, nn, uv = np.concatenate(vv), np.concatenate(nn), np.concatenate(uv); k = seg + 1; t = [q for r in range(3) for j in range(seg) for q in ((r * k + j, r * k + j + 1, (r + 1) * k + j + 1), (r * k + j, (r + 1) * k + j + 1, (r + 1) * k + j))]; fn = np.cross(vv[t[0][1]] - vv[t[0][0]], vv[t[0][2]] - vv[t[0][0]]); t = [x[::-1] for x in t] if fn @ nn[t[0][0]] < 0 else t
         from scipy.spatial import cKDTree
-        I = cKDTree(s.B.P).query(vv, k=3)[1]; W = s.B.W[I].mean(1); s.B.add(vv, nn, uv, t, W, col); return mid
+        I = s.own[cKDTree(s.B.P[s.own]).query(vv, k=3)[1]]; W = s.B.W[I].mean(1); s.B.add(vv, nn, uv, t, W, col); return mid
 
 # ---------------------------------------------------------------- putting it together
 LEGS = {'L UpperArm': 'fl1', 'L Forearm': 'fl2', 'L Hand': 'fl3', 'L Finger0': 'fl4', 'R UpperArm': 'fr1', 'R Forearm': 'fr2', 'R Hand': 'fr3', 'R Finger0': 'fr4', 'L Thigh': 'hl1', 'L Calf': 'hl2', 'L Foot': 'hl3', 'L Toe0': 'hl4', 'R Thigh': 'hr1', 'R Calf': 'hr2', 'R Foot': 'hr3', 'R Toe0': 'hr4', 'L Clavicle': 'fl0', 'R Clavicle': 'fr0'}
@@ -143,7 +150,7 @@ def finish(B, name, pic, meta, simp=None, tex=1024, q=80, tintf=None):
     P, N = B.P, B.normals(); key = np.round(np.c_[B.vt.reshape(-1, 1), B.uv.reshape(-1, 2) * 8192]).astype(int); u, ix, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); vi = B.vt.reshape(-1)[ix]; uv = B.uv.reshape(-1, 2)[ix]; uv = np.column_stack([uv[:, 0], (1 - uv[:, 1]) * TOP / SW]); v, n, W, t = P[vi], N[vi], B.W[vi], inv.reshape(-1, 3); c = np.ones((len(v), 3)) if tintf is None else tintf(v, n, W); hr = np.zeros(len(v)); o = len(v)
     body = len(t); vs, ns, us, ts, ws, cs, hs = [v], [n], [uv], [t], [W], [c], [hr]
     for e in B.extra: vs.append(e[0]); ns.append(e[1]); us.append(e[2]); ts.append(e[3] + o); ws.append(e[4]); cs.append(e[5]); hs.append(np.full(len(e[0]), e[6])); o += len(e[0])
-    v, n, uv, t, W, c, hr = (np.concatenate(z) for z in (vs, ns, us, ts, ws, cs, hs)); solid = np.concatenate([np.ones(body, bool)] + [np.full(len(e[3]), not e[6]) for e in B.extra]); fl = np.array([[-9, 0, -9], [9, 0, -9], [9, 0, 9], [-9, 0, 9]], float); R = Rays(np.vstack([v, fl]), np.vstack([t[solid], np.array([[0, 2, 1], [0, 3, 2]]) + len(v)])); ao = np.zeros(len(v)); g = hr < .5; ao[g] = openness(R, v[g], n[g], 40, .9 * meta['h'], .012); ao[~g] = np.clip(openness(R, v[~g], n[~g], 24, .9 * meta['h'], .05) + .1, 0, 1); ao = .38 + .62 * np.clip(ao * 1.25, 0, 1)
+    v, n, uv, t, W, c, hr = (np.concatenate(z) for z in (vs, ns, us, ts, ws, cs, hs)); solid = np.concatenate([np.ones(body, bool)] + [np.full(len(e[3]), not e[6]) for e in B.extra]); fl = np.array([[-9, 0, -9], [9, 0, -9], [9, 0, 9], [-9, 0, 9]], float); R = Rays(np.vstack([v, fl]), np.vstack([t[solid], np.array([[0, 2, 1], [0, 3, 2]]) + len(v)])); ao = np.zeros(len(v)); g = hr < .5; ao[g] = openness(R, v[g], n[g], 40, .9 * meta['h'], .012); from scipy.spatial import cKDTree; ao[~g] = np.clip(ao[:len(vi)][cKDTree(v[:len(vi)]).query(v[~g], k=4)[1]].mean(1) + .12, 0, 1) if (~g).any() else 0; ao = .38 + .62 * np.clip(ao * 1.25, 0, 1)
     o4 = np.argsort(-W, 1)[:, :4]; w4 = np.take_along_axis(W, o4, 1); w4 /= w4.sum(1, keepdims=True); o4 = np.where(w4 > 0, o4, 0); R_ = Raw(name, image=1, copyright='From Microsoft Rocketbox (c) 2020 Microsoft, MIT License')
     k = dict(lods=simp) if simp else {}; R_.mesh('Body', v, n, uv, np.column_stack([np.clip(c * ao[:, None] * .5, 0, 1), hr]), t, None, o4, w4, **k); R_.man['joints'] = [dict(n=b, p=B.names.index(B.par[b]) if B.par[b] else -1, t=[round(float(x), 4) for x in B.j[b]]) for b in B.names]; R_.man['extra'] = dict(meta, ears=1); R_.write(RAW); im = Image.fromarray(np.clip(pic, 0, 255).astype('u1'), 'RGBA'); im = im if tex == SW else im.resize((tex, tex), Image.LANCZOS); im.save(f'{RAW}/{name}.webp', quality=q, method=6, exact=True, alpha_quality=70)
 def lin(a, b, x): return np.clip((x - a) / (b - a), 0, 1)
@@ -163,7 +170,7 @@ def goat(name, folder, tex, black):
     jaw(B, lambda z: 55.9 + (z - 75) * -.12, (0, 58.5, 66)); s = 2.32; TO = {'neck': (0, 50, 25), 'neck1': (0, 64.5, 38), 'neck2': (0, 78, 46.5), 'head': (0, 88, 56), 'jaw': (0, 76.5, 58.6), 'tail': (0, 69, -45)}
     d0 = unit(V(0, -12, 17)); q = lambda p: V(*p)  # the head keeps its slant but tips down a little: nose from (0, 57, 80)
     hd = q(TO['head']) - B.j['head']; ea = {e: B.j[e] + hd + V(0, .3, 0) for e in ('earL', 'earR')}; TO.update(ea); T = tails(B, ((0, -10, 17), (0, -12.2, 16.6)), dict(f=((0, -7.8, 3), (0, -7.8, 3)), h=((0, -9, 3), (0, -9, 3)))); T['jaw'] = ((0, -3, 14), (0, -4.9, 13.6)); T['earL'] = ((1, .6, 0), (1, .35, -.25)); T['earR'] = ((-1, .6, 0), (-1, .35, -.25)); T['tail'] = ((0, .1, -1), (0, .8, -1))
-    leg = 1.42; F = dict(body=(1.16, 1.12), loin=(1.24, 1.20), chest=(1.30, 1.24), neck=(1.42, 1.30), neck1=(1.40, 1.25), neck2=(1.28, 1.18), head=(1.14, 1.10), jaw=(1.14, 1.1), tail=1.5); F.update({l + str(i): leg for l in ('fl', 'fr', 'hl', 'hr') for i in range(1, 5)}); F.update({'fl0': 1.25, 'fr0': 1.25, 'hl1': 1.2, 'hr1': 1.2, 'fl1': 1.25, 'fr1': 1.25}); B.repose(TO, F, T); B.scale(s / 100); H = B.j['head']
+    leg = 1.55; F = dict(body=(1.16, 1.12), loin=(1.24, 1.20), chest=(1.30, 1.24), neck=(1.55, 1.42), neck1=(1.52, 1.36), neck2=(1.36, 1.24), head=(1.14, 1.10), jaw=(1.14, 1.1), tail=1.5); F.update({l + str(i): leg for l in ('fl', 'fr', 'hl', 'hr') for i in range(1, 5)}); F.update({'fl0': 1.25, 'fr0': 1.25, 'hl1': 1.2, 'hr1': 1.2, 'fl1': 1.25, 'fr1': 1.25}); B.repose(TO, F, T); B.scale(s / 100); H = B.j['head']
     hw = B.bind({'head': 1}); R = np.random.default_rng(3)
     for sd in (1, -1):           # horns: up, back, out and round, ridged like a ram's; Snarl's right one stops short
         n = 27; u = np.linspace(0, 1, n); base = H + V(sd * .088, .175, .075); ang = .55 + 3.05 * u ** .92; rr = .40 + .10 * u; cx = base + V(0, 0, 0); path = np.stack([sd * (.0 + .13 * u + .30 * u ** 2.2), .36 * np.sin(u * 2.35 + .25) - .36 * math.sin(.25), -.05 - .86 * (u ** 1.12) + .10 * np.sin(u * 3.0)], 1) + base; r0 = .098 * (1 - u ** 1.35 * .88)
@@ -171,26 +178,26 @@ def goat(name, folder, tex, black):
         path[0] -= V(0, .06, -.02); ridge = lambda i, a: (1 + (.10 if i % 2 else -.035) * (.55 + .45 * math.cos(a - 1.57)) * (1 - i / 34)); c = (1.0, .98, .95) if not black else (.62, .58, .54); tubeat(B, path, r0, 7, 'horn', hw, c, ridge, vs=n / 27, flat=1.22, cap=(3.0, 2.6, 2.1) if black and sd < 0 else (.8, .75, .7))
     base = (.96, .95, .92) if not black else (1, 1, 1); Wt = lambda *n: (lambda p, N, b: b.w(*n))
     # beard, then the coat: long under the neck and chest, along the flanks and behind the thighs, short on the back
-    cnt = 0; chin = lambda p, N, b: b.w('jaw', 'head') * (p[:, 1] < H[1] - .20) * (N[:, 1] < .1) * lin(H[2] + .16, H[2] + .22, p[:, 2]) * (p[:, 2] < H[2] + .40)
-    cnt += hair(B, chin, 14, .52, .13, lift=.02, back=.12, seed=5, tint=base, sink=.02, gap=.035, rows=3, droop=.7)
+    cnt = 0; chin = lambda p, N, b: b.w('jaw', 'head') * (p[:, 1] < H[1] - .20) * (N[:, 1] < .1) * lin(H[2] + .16, H[2] + .22, p[:, 2]) * (p[:, 2] < H[2] + .33)
+    cnt += hair(B, chin, 14, .52, .13, lift=-.04, back=.30, seed=5, tint=base, sink=.02, gap=.035, rows=3, droop=.7)
     th = lambda p, N, b: b.w('neck', 'neck1', 'chest', 'fl0', 'fr0') * lin(.25, -.35, N[:, 1]) * lin(-.1, .25, p[:, 2]) * (p[:, 1] > .75) + b.w('neck1', 'neck2') * lin(.0, -.5, N[:, 1]) * .8
-    cnt += hair(B, th, 78, .40, .19, lift=.14, back=.25, seed=6, tint=base, gap=.092)
-    fl = lambda p, N, b: b.w('body', 'loin', 'chest') * np.exp(-((N[:, 1] + .30) / .38) ** 2) * (np.abs(N[:, 0]) > .35) * (p[:, 2] < .55); cnt += hair(B, fl, 74, .40, .21, lift=.10, back=.35, seed=7, tint=base, gap=.105)
+    cnt += hair(B, th, 92, .50, .20, lift=.16, back=.15, seed=6, tint=base, gap=.088)
+    fl = lambda p, N, b: b.w('body', 'loin', 'chest') * np.exp(-((N[:, 1] + .30) / .38) ** 2) * (np.abs(N[:, 0]) > .35) * (p[:, 2] < .55); cnt += hair(B, fl, 84, .46, .21, lift=.10, back=.35, seed=7, tint=base, gap=.105)
     bl = lambda p, N, b: b.w('body', 'loin', 'chest') * (N[:, 1] < -.72) * (np.abs(p[:, 0]) < .34); cnt += hair(B, bl, 26, .30, .24, lift=.3, back=.4, seed=8, tint=base, gap=.13)
     hq = lambda p, N, b: b.w('hl1', 'hr1', 'hl2', 'hr2') * lin(.35, -.3, N[:, 2]) * (p[:, 1] > .62); cnt += hair(B, hq, 46, .33, .18, lift=.12, back=.1, seed=9, tint=base, gap=.09)
     fa = lambda p, N, b: b.w('fl1', 'fr1', 'fl2', 'fr2') * (p[:, 1] > .62) * lin(.7, .0, N[:, 1]); cnt += hair(B, fa, 34, .28, .15, lift=.12, back=.2, seed=10, tint=base, gap=.09)
     ma = lambda p, N, b: b.w('neck', 'neck1', 'neck2', 'chest') * lin(.45, .85, N[:, 1]) * (np.abs(p[:, 0]) < .13); cnt += hair(B, ma, 26, .26, .16, lift=.30, back=1.6, seed=11, tint=base, gap=.075, down=.4)
     fk = lambda p, N, b: b.w('head') * lin(.5, .9, N[:, 1]) * (p[:, 2] < H[2] + .13); cnt += hair(B, fk, 7, .20, .11, lift=.35, back=-1.4, seed=12, tint=base, gap=.045, down=.6); cnt += hair(B, lambda p, N, b: b.w('tail') + .0, 9, .24, .13, lift=.3, back=.8, seed=13, tint=base, gap=.03)
-    S = Skin(B); C = (B.j['chest'] + B.j['neck']) / 2; col = (1.15, 1.1, 1.05) # a breast band, a girth, a strap over the withers: what a cart goat wears
-    S.loop((0, 1.30, .30), (1, 0, 0), (0, 1, -.12), .10, .045, 26, col=col); S.loop((0, 1.18, .40), (0, 0, 1), (1, 0, 0), .12, .055, 13, a0=-1.75, a1=1.75, col=col)
+    LOW = [l + i for l in ('fl', 'fr', 'hl', 'hr') for i in '234']; S = Skin(B, *LOW, 'fl1', 'fr1'); col = (1.15, 1.1, 1.05) # a breast band, a girth, a strap over the withers: what a cart goat wears
+    S.loop((0, 1.30, .30), (1, 0, 0), (0, 1, -.12), .10, .045, 26, col=col); S = Skin(B, *LOW); S.loop((0, 1.18, .40), (0, 0, 1), (1, 0, 0), .12, .055, 13, a0=-1.75, a1=1.75, col=col)
     for sd in (1, -1): a = np.linspace(0, 6.283, 9); q = S.R.dist(np.array([[sd * 3, 1.20, .28]]), np.array([[-sd * 1., 0, 0]])); x = sd * (3 - q[0] + .075); tubeat(B, np.column_stack([np.full(9, x), 1.20 + .062 * np.sin(a), .28 + .062 * np.cos(a)]), .014, 5, 'metal', B.bind({'chest': .8, 'fl0' if sd > 0 else 'fr0': .2}), (.42, .42, .45)); B.meta['trace' + 'LR'[sd < 0]] = [round(x, 3), 1.20, .28]
     if black:
         def grade(im):
             y, x = np.mgrid[0:TOP, 0:SW]; o = curve(im, 25, 210, (16, 12, 10), (104, 78, 58), 1.35); r = np.random.default_rng(8); from PIL import ImageDraw; M = Image.new('L', (SW, TOP)); D = ImageDraw.Draw(M)   # old scars, where hair never grew back
             for (cx, cy, l, a) in ((92, 252, 34, .5), (104, 268, 30, .62), (420, 262, 84, -.35), (438, 286, 70, -.30), (456, 306, 44, -.33), (640, 250, 60, 1.0), (250, 312, 52, .2), (300, 470, 70, .5), (560, 492, 60, -.6), (585, 505, 48, -.55), (88, 520, 26, -.4)): D.line([(cx + l * t * math.cos(a) + r.normal() * 1.2, cy + l * t * math.sin(a) + 5 * math.sin(t * 3)) for t in np.linspace(-.5, .5, 9)], fill=230, width=4)
             m = np.asarray(M.filter(ImageFilter.GaussianBlur(1.3)), float)[..., None] / 255; return o * (1 - m * .85) + np.array([134, 96, 84]) * m * .85
-        pic = picture(folder, tex, grade, (srgb(0x1b1411), srgb(0x5a4433)), 0x6a5c4a, 4)
-    else: pic = picture(folder, tex, lambda im: np.clip(im * .30 + .70 * curve(im, 20, 215, (58, 50, 44), (238, 232, 220), .85), 0, 255), (srgb(0xa79d8d), srgb(0xf2ece0)), 0x8c7f68, 3)
+        pic = picture(folder, tex, lambda im: eye(grade(im), 92, 325, 8.5, 4.6, (176, 112, 34), (.6, .42)), (srgb(0x1b1411), srgb(0x5a4433)), 0x6a5c4a, 4)
+    else: pic = picture(folder, tex, lambda im: eye(np.clip(im * .30 + .70 * curve(im, 20, 215, (58, 50, 44), (238, 232, 220), .85), 0, 255), 92, 325, 8.5, 4.6, (168, 122, 52), (.6, .42)), (srgb(0xcfc7b8), srgb(0xf2ece0)), 0x8c7f68, 3)
     B.meta.update(h=1.7, name=name, mouth=[0, round(H[1] - .24, 3), round(H[2] + .38, 3)], hoof=.0); finish(B, name, pic, B.meta)
 
 def ox():
@@ -198,23 +205,23 @@ def ox():
     for i in np.unique(isl): m = isl == i; c = B.uv[m].reshape(-1, 2).mean(0); cv = min(c[1], 1 - c[1]); d |= m if .09 < c[0] < .16 and .19 < cv < .29 else False
     B.drop(d); jaw(B, lambda z: 101. + (z - 172) * -.05, (0, 112, 140)); T = tails(B, ((0, -20, 46), (0, -22, 46)), dict(f=((0, -11, 5), (0, -11, 5)), h=((0, -12, 5), (0, -12, 5)))); T.update({'tail': 'tail1', 'tail1': 'tail2', 'tail2': 'tail3', 'tail3': 'tail4', 'tail4': ((0, -15, 0), (0, -15, 0)), 'jaw': ((0, -6, 30), (0, -7, 30))}); B.repose({}, dict(neck=1.06, chest=(1.05, 1.0)), T); B.scale(1.08 / 100); H = B.j['head']; hw = B.bind({'head': 1})
     for sd in (1, -1): # horns: out, forward and up, gilded for the feast, with a dark tip
-        u = np.linspace(0, 1, 13); p = H + V(sd * .10, .175, .17) + np.stack([sd * (.52 * np.sin(u * 1.9) ** 1.), .02 + .55 * u ** 2.1 - .04 * np.sin(u * 3), .10 * np.sin(u * 2.6)], 1); tubeat(B, p, .058 * (1 - .82 * u ** 1.4), 7, 'metal', hw, (1.25, 1.15, 1.0))
-    S = Skin(B); c = (B.j['neck1'] * .45 + B.j['neck'] * .55) + V(0, .02, .0); d = unit(B.j['head'] - B.j['neck']); up = unit(np.cross(V(1, 0, 0), d)); r = np.random.default_rng(2); ring = S.loop(c, (1, 0, 0), up, .10, .05, 20, 'straw', thick=.08)
+        u = np.linspace(0, 1, 13); p = H + V(sd * .10, .175, .17) + np.stack([sd * (.40 * np.sin(u * 2.0) ** 1.), .02 + .36 * u ** 2.0 - .04 * np.sin(u * 3), .13 * np.sin(u * 2.2)], 1); tubeat(B, p, .058 * (1 - .82 * u ** 1.4), 7, 'metal', hw, (.95, .82, .62))
+    S = Skin(B, 'fl2', 'fr2', 'loin', 'body', 'head'); c = (B.j['neck1'] * .85 + B.j['neck'] * .15) + V(0, .03, .0); d = unit(B.j['head'] - B.j['neck']); up = unit(np.cross(V(1, 0, 0), d)); r = np.random.default_rng(2); ring = S.loop(c, (1, 0, 0), up, .10, .05, 20, 'straw', thick=.08)
     W = B.bind({'neck1': .6, 'neck': .4})                      # the wreath: straw twisted round, with ears of barley sticking out
     a = np.linspace(0, 2 * math.pi, 27); cen = c; q = np.array([ring[int(round(k / 26 * 20)) % 20] for k in range(27)]); q[-1] = q[0]; q = (q + np.roll(q, 1, 0) + np.roll(q, -1, 0)) / 3; q[-1] = q[0]; tubeat(B, q, .075 * (1 + .12 * np.sin(np.arange(27) * 2.1)), 6, 'straw', W, (1.1, 1.05, .9), vs=6)
     for i in range(26): k = r.integers(26); o = unit(q[k] - cen); dd = unit(o * r.uniform(.3, 1) + d * r.normal() * .9 + r.normal(size=3) * .2); x = unit(np.cross(dd, o)) * .05; L = r.uniform(.12, .24); P = [q[k] - x * .6, q[k] + x * .6, q[k] + dd * L + x, q[k] + dd * L - x]; B.add(P, [o] * 4, tuv('straw', [0, .4, .4, 0], [0, 0, 1, 1]), [(0, 1, 2), (0, 2, 3)], W, (1.2, 1.1, .9), 1)
     hair(B, lambda p, N, b: b.w('head') * lin(.2, .7, N[:, 1]) * (p[:, 2] < H[2] + .26) * (np.abs(p[:, 0]) < .1), 12, .20, .13, lift=.3, back=-1.2, seed=3, gap=.05, tint=(.9, .8, .75)); hair(B, lambda p, N, b: b.w('tail4'), 6, .30, .10, lift=.1, back=0, seed=4, gap=.02, tint=(.6, .5, .5))
     hair(B, lambda p, N, b: b.w('neck', 'neck1', 'chest') * lin(-.2, -.7, N[:, 1]) * (p[:, 2] > .6), 24, .24, .20, lift=.15, back=.2, seed=5, gap=.10, tint=(.8, .75, .7))
-    B.meta.update(h=1.55, mouth=[0, 1.08, 1.86]); pic = picture('Bull_Brown_01', 'bull_brown', lambda im: im * [1.12, 1.02, .92], (srgb(0x4a2c1c), srgb(0x8a5a38)), metal=0xe0a83a, seed=5); finish(B, 'ox', pic, B.meta, [dict(k=.80, e=.02)])
+    B.meta.update(h=1.55, mouth=[0, 1.08, 1.86]); pic = picture('Bull_Brown_01', 'bull_brown', lambda im: im * [1.12, 1.02, .92], (srgb(0x4a2c1c), srgb(0x8a5a38)), metal=0xb98a3c, seed=5); finish(B, 'ox', pic, B.meta, [dict(k=.80, e=.02)])
 
 def hound():
     B = quad('Dog_GermanShepard_01', 'dog', tail=4); jaw(B, lambda z: 60.4 + (z - 64) * -.02, (0, 65.5, 54)); T = tails(B, ((0, -9, 18), (0, -10, 18)), dict(f=((0, -4.7, 4), (0, -4.7, 4)), h=((0, -5.8, 4), (0, -5.8, 4)))); T.update({'tail': 'tail1', 'tail1': 'tail2', 'tail2': 'tail3', 'tail3': ((0, -8, -6), (0, -2, -9)), 'earL': ((.35, 1, 0), (.9, .30, -.35)), 'earR': ((-.35, 1, 0), (-.9, .30, -.35)), 'jaw': ((0, -4, 12), (0, -4.6, 12))})
     leg = {l + str(i): 1.10 for l in ('fl', 'fr', 'hl', 'hr') for i in range(1, 5)}; B.repose({'tail1': (0, 46, -43), 'tail2': (0, 40, -53), 'tail3': (0, 38, -64)}, dict(chest=(1.10, 1.06), neck=1.15, neck1=1.12, earL=.8, earR=.8, tail=1.3, tail1=1.3, tail2=1.2, **leg), T); B.scale(.95 / 62.); H = B.j['head']; k = 1.53; g = (1, 1, 1)
-    hair(B, lambda p, N, b: b.w('neck', 'neck1', 'neck2', 'chest') * lin(.8, .2, N[:, 1]), 70, .20, .13, lift=.14, back=.9, seed=1, gap=.07, tint=g); hair(B, lambda p, N, b: b.w('body', 'loin', 'chest') * np.exp(-((N[:, 1] + .25) / .4) ** 2), 60, .20, .14, lift=.12, back=.9, seed=2, gap=.075, tint=g); hair(B, lambda p, N, b: b.w('body', 'loin', 'chest', 'neck') * lin(.7, .95, N[:, 1]), 40, .17, .12, lift=.18, back=1.6, seed=3, gap=.07, down=.3, tint=(.85, .85, .85))
-    hair(B, lambda p, N, b: b.w('hl1', 'hr1', 'hl2', 'hr2', 'fl1', 'fr1', 'fl2', 'fr2') * lin(.4, -.4, N[:, 2]) * (p[:, 1] > .3), 46, .15, .10, lift=.12, back=.5, seed=4, gap=.05, tint=g); hair(B, lambda p, N, b: b.w('tail', 'tail1', 'tail2', 'tail3') * (N[:, 1] < .5), 24, .20, .10, lift=.1, back=.6, seed=5, gap=.04, tint=g)
-    hair(B, lambda p, N, b: b.w('head', 'jaw') * (p[:, 1] < H[1] - .03) * lin(.4, -.2, N[:, 1]), 22, .11, .07, lift=.15, back=.6, seed=6, gap=.035, tint=(1.05, 1.05, 1.05)); hair(B, lambda p, N, b: b.w('head') * lin(.55, .9, N[:, 1]) * (p[:, 2] < H[2] + .12), 9, .09, .07, lift=.4, back=.2, seed=7, gap=.03, tint=g)
+    hair(B, lambda p, N, b: b.w('neck', 'neck1', 'neck2', 'chest') * lin(.8, .2, N[:, 1]), 80, .30, .14, lift=.18, back=.7, seed=1, gap=.07, tint=g); hair(B, lambda p, N, b: b.w('body', 'loin', 'chest') * np.exp(-((N[:, 1] + .25) / .4) ** 2), 66, .27, .14, lift=.12, back=.6, seed=2, gap=.075, tint=g); hair(B, lambda p, N, b: b.w('body', 'loin', 'chest', 'neck') * lin(.7, .95, N[:, 1]), 46, .22, .12, lift=.24, back=1.6, seed=3, gap=.07, down=.3, tint=(.85, .85, .85))
+    hair(B, lambda p, N, b: b.w('hl1', 'hr1', 'hl2', 'hr2', 'fl1', 'fr1', 'fl2', 'fr2') * lin(.4, -.4, N[:, 2]) * (p[:, 1] > .3), 60, .20, .10, lift=.16, back=.4, seed=4, gap=.05, tint=g); hair(B, lambda p, N, b: b.w('tail', 'tail1', 'tail2', 'tail3') * (N[:, 1] < .5), 30, .24, .11, lift=.05, back=.9, seed=5, gap=.045, tint=g)
+    hair(B, lambda p, N, b: b.w('head', 'jaw') * (p[:, 1] < H[1] - .03) * lin(.4, -.2, N[:, 1]), 26, .15, .08, lift=.12, back=.3, seed=6, gap=.035, tint=(1.05, 1.05, 1.05)); hair(B, lambda p, N, b: b.w('head') * lin(.55, .9, N[:, 1]) * (p[:, 2] < H[2] + .12), 9, .09, .07, lift=.4, back=.2, seed=7, gap=.03, tint=g)
     def grade(im): l = curve(im, 8, 205, (26, 27, 29), (150, 146, 138), .62); keep = np.clip((im[..., 0:1] - im[..., 2:3]) / 90 - .55, 0, 1) * (np.mgrid[0:TOP, 0:SW][1][..., None] < 380) * 0; return l * (1 - keep) + im * keep
-    B.meta.update(h=.95, mouth=[0, .98, 1.05]); finish(B, 'hound', picture('Dog_GermanShepard_01', 'shepherd_dog', grade, (srgb(0x34353a), srgb(0xa19e96)), seed=7), B.meta, [dict(k=.86, e=.02)])
+    B.meta.update(h=.95, mouth=[0, .98, 1.05]); finish(B, 'hound', picture('Dog_GermanShepard_01', 'shepherd_dog', lambda im: eye(grade(im), 108, 292, 8, 5.6, (170, 126, 56), (.42, .5)), (srgb(0x34353a), srgb(0xa19e96)), seed=7), B.meta, [dict(k=.86, e=.02)])
 
 def sheep():
     B = quad('Sheep_White_01', 'sheep', neck=2); jaw(B, lambda z: 81. + (z - 68) * -.1, (0, 84, 58)); T = tails(B, ((0, -10, 18), (0, -10, 18)), dict(f=((0, -10, 3), (0, -10, 3)), h=((0, -10, 3), (0, -10, 3)))); T['jaw'] = ((0, -2, 10), (0, -2, 10)); T['earL'] = ((1, 0, .2), (1, -.2, 0)); T['earR'] = ((-1, 0, .2), (-1, -.2, 0)); B.repose({}, dict(chest=(1.12, 1.05), loin=(1.12, 1.05), body=(1.08, 1.02), neck=1.1), T); B.scale(.80 / 100)

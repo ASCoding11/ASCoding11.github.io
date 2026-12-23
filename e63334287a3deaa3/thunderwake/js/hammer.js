@@ -35,7 +35,7 @@
       return list.map(function (e) { return { foe: e[0], t: e[1], part: e[2], at: a.clone().addScaledVector(v3, e[1]), dir: v3.clone(), dmg: dmg, kind: kind }; });
     }
     function strike(e) {
-      var heavy = h.full && h.st === 'out', dm = e.dmg * h.k * (heavy ? 1.35 : 1), solid = e.foe.solid; C.hit(e.foe, dm, { kind: e.kind, from: h.p.clone(), dir: e.dir, at: e.at, force: heavy ? 16 : 11, part: e.part, full: heavy }); var k = heavy ? 1.4 : 1;
+      var heavy = h.full && h.st === 'out', dm = e.dmg * h.k * (heavy ? 1.35 : 1), solid = e.foe.solid; C.hit(e.foe, dm, { kind: e.kind, from: h.p.clone(), dir: e.dir, at: e.at, force: heavy ? 16 : 11, part: e.part, full: heavy }); if (e.foe.blocked) { e.foe.blocked = false; solid = true; } var k = heavy ? 1.4 : 1;
       F.sparks(e.at.x, e.at.y, e.at.z, -e.dir.x, .5, -e.dir.z, 12 * k, { col: [3, 5, 9], speed: 9 }); F.ring(e.at.x, e.at.y, e.at.z, .15, 1.9 * k, .18, [1.5, 2.1, 3], { n: e.dir, a: .8 }); F.puff(e.at.x, e.at.y, e.at.z, 3, { s0: .2, s1: 1.2, speed: 2.4, a: .35, col: [.75, .8, .85] }); F.light(e.at, 14, .12, [.6, .8, 1], 8); A('hamHit', e.at, { rate: M.rnd(.93, 1.07) }); Cam.shake(.14 * k); TW.hitstop(.045); TW.haptic('hammer'); if (h.P && h.P.earn) h.P.earn(dm * .0005, dm); return solid;
     }
     function smashBox(b, at, d, kind) { if (b.smash) { b.smash(h.P, kind, at.clone(), d); return b.off || b.frail; } if (b.hit) b.hit(TH.dmg * h.k, kind, at.clone(), d); return false; }

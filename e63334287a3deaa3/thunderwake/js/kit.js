@@ -13,7 +13,7 @@
   K.use = function (L, lv) {
     var d = lv.data; W.setTerrain(d.hf); W.surfaceMat = surf; if (d.light) TW.R.setVolume(d.light); L.root.add(lv.root); K.fires.length = 0; K.lv = lv; lv.boxes = d.boxes.map(function (b) { return W.addBox(Object.assign({}, b)); });
     for (var n in d.insts) (function (n) { var p = d.protos[n], I = lv.inst[n]; if (!p || !p.hx) return; d.insts[n].forEach(function (i, k) { var s = i[4], b = W.addBox({ x: i[0], z: i[2], y0: i[1], y1: i[1] + p.h * s, hx: p.hx * s, hz: p.hz * s, yaw: i[3], mat: p.mat || (p.frail === 'iron' ? 'iron' : 'wood'), kind: n, frail: p.frail }); b.ix = k; if (p.frail) b.smash = function (P, kind, at, dir) { K.burst(b, at, dir, kind); I.setMatrixAt(k, m0); I.instanceMatrix.needsUpdate = true; }; }); })(n);
-    (d.fires || []).forEach(function (f) { K.fire(f[0], f[1], f[2], f[3], { blue: !!f[4], baked: true }); }); (lv.boxes || []).forEach(function (b) { if (b.frail && b.dyn) b.smash = function (P, kind, at, dir) { K.burst(b, at, dir, kind); var g = lv.dyn[b.dyn]; if (g) g.visible = false; }; });
+    (d.fires || []).forEach(function (f) { K.fire(f[0], f[1], f[2], f[3], { blue: !!f[4], baked: true }); }); (lv.boxes || []).forEach(function (b) { if (b.frail && b.dyn) b.smash = function (P, kind, at, dir) { K.burst(b, at, dir, kind); var g = lv.dyn[b.dyn]; if (g) g.visible = false; if (W.nav) K.nav(); }; });
     lv.spot = K.spot = function (n) { var s = d.spots[n]; if (!s) { console.warn('no spot ' + n); s = [0, 0, 0, 0]; } var y = Math.max(s[1] || 0, W.terrainH(s[0], s[2])); return { x: s[0], y: y, z: s[2], yaw: s[3], v: new V3(s[0], y, s[2]) }; }; return lv;
   };
   var SURF = ['grass', 'dirt', 'shingle', 'snow', 'rock']; function surf(x, z) { var h = W.hf; if (!h || !h.s) return 'dirt'; var i = M.clamp(Math.round((x - h.x0) / h.cell), 0, h.nx - 1), j = M.clamp(Math.round((z - h.z0) / h.cell), 0, h.nz - 1); if (TW.Water && TW.Water.on && h.h[j * h.nx + i] < TW.Water.level + .05) return 'water'; return SURF[h.s[j * h.nx + i]] || 'dirt'; }
@@ -38,7 +38,7 @@
   });
 
   // ------------------------------------------------------------------ people coming, people going, places
-  K.wave = function (list, tag) { return list.map(function (e) { var m = TW.Foes.man(e[0], e[1], null, e[2], Object.assign({ tag: tag, yaw: G.player ? Math.atan2(G.player.pos.x - e[1], G.player.pos.z - e[2]) : 0 }, e[3])); return m; }); };
+  K.wave = function (list, tag) { return list.map(function (e) { var o = e[3] || {}, m = TW.Foes.man(e[0], e[1], o.y != null ? o.y : W.ground(e[1], e[2], W.terrainH(e[1], e[2]) + .9, .5).y, e[2], Object.assign({ tag: tag, yaw: G.player ? Math.atan2(G.player.pos.x - e[1], G.player.pos.z - e[2]) : 0 }, e[3])); return m; }); };
   K.clear = function (tag) { return function () { return !TW.Foes.alive(tag); }; };
   K.left = function (tag, n) { return function () { return TW.Foes.alive(tag) <= n; }; };
   K.at = function (s, r) { s = typeof s === 'string' ? K.spot(s) : s; return function () { var P = G.player; return P && Math.hypot(P.pos.x - s.x, P.pos.z - s.z) < (r || 3) && !P.dead; }; };

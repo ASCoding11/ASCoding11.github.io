@@ -1,13 +1,34 @@
-window.Bot=(function(){var B={path:null,i:0,use:0,q:[],log:[]};
-B.go=function(x,z,o){var P=TW.G.player,p=TW.W.path(P.pos.x,P.pos.z,x,z,20000,P.pos.y);o=o||{};B.o=o;if(!p){B.log.push('NO PATH to '+x+','+z);B.path=[[x,z]];}else B.path=p.map(function(a){return Array.isArray(a)?[a[0],a[1]]:[a.x,a.z];}).concat([[x,z]]);B.i=0;B.stuck=0;B.done=false;return B.path.length;};
-B.line=function(l,o){B.o=o||{};B.path=l;B.i=0;B.stuck=0;B.done=false;};
-B.hold=function(a,s){B.act=a;B.actT=s;};
-window.__bot=function(dt){var P=TW.G.player,In=TW.In;if(!P)return;var f={};if(B.actT>0){B.actT-=dt;f[B.act]=1;}if(B.fake)Object.assign(f,B.fake);
- B.job(f);if(B.pilot&&!TW.Build.cur)B.step(dt,f);if(B.skip&&TW.G.cine&&!TW.Build.cur)f.jump=1;if(B.path){var p=B.path[B.i],dx=p[0]-P.pos.x,dz=p[1]-P.pos.z,d=Math.hypot(dx,dz);if(d<(B.i===B.path.length-1?.3:.55)){B.i++;B.stuck=0;if(B.i>=B.path.length){B.path=null;B.done=true;P.auto=null;}}else{B.stuck+=dt;if(B.stuck>6){B.log.push('stuck at '+P.pos.x.toFixed(1)+','+P.pos.z.toFixed(1)+' wanting '+p.map(function(v){return v.toFixed(1);}));B.path=null;B.done=true;P.auto=null;}else{var want=Math.atan2(dx,dz);TW.Cam.yaw=TW.M.dampAngle(TW.Cam.yaw,want,5,dt);var r=TW.M.wrap(want-TW.Cam.yaw);f.stick=[-Math.sin(r),Math.cos(r)];if(B.o.run)f.sprint=1;}}}
- In.fake=f;};
-// plays the building jobs, and (B.pilot) walks the story by jumping to whatever has to be used next
-B.job=function(f){var g=TW.Build.cur;if(!g||g.win)return;if(g.kind==='hammer'){if(Math.abs(g.c-g.T)<.02&&g.sw>.4)f.fire=1;}else if(g.kind==='weld'){var s=g.seams[g.si],p=s.c.getPointAt(Math.min(1,s.s/s.L+.02));g.cur.x=p.x;g.cur.z=p.z;f.fire=1;}else if(g.kind==='bolts'||g.kind==='press'){if(g.wait<=0&&g.k<(g.lo+g.hi)/2)f.fire=1;}else if(g.kind==='boil'){if(g.k+g.v*.35<(g.lo+g.hi)/2)f.fire=1;}else if(g.kind==='wind'){var a=g.t*9;f.look=[Math.cos(a)*.02,Math.sin(a)*.02];}else if(g.kind==='lens'){f.stick=[-g.x*2-g.vx*.2,-g.y*2-g.vy*.2];}};
-B.st=0;B.pilotT=0;B.step=function(dt,f){var P=TW.G.player,G=TW.G,U=TW.Use;if(G.cine||P.frozen||TW.Menu.at)return;P.unseen=true;var l=U.list.filter(function(u){return u.on&&(!u.when||u.when(u))&&u.label!=='Hide'&&!(B.not&&B.not.test(u.label));});if(!l.length)return;var m=TW.Hud.marks.goal,mp=m?(typeof m.pos==='function'?m.pos():m.pos):P.pos;l.sort(function(a,b){return a.pos.distanceTo(mp)-b.pos.distanceTo(mp);});var u=l[0];B.pilotT-=dt;if(B.u!==u){B.u=u;B.st=0;B.pilotT=0;}
- if(B.st===0){var W=TW.W,best=null,bd=9;for(var i=0;i<16;i++){for(var r=.7;r<Math.min(1.6,u.r);r+=.3){var a=i/16*6.283,x=u.pos.x+Math.sin(a)*r,z=u.pos.z+Math.cos(a)*r,y=W.ground(x,z,u.pos.y,0).y;if(Math.abs(u.pos.y-y-1)>1||W.caveD&&W.cave&&W.caveD(x,z)<.35||W.blocked(x,y+.2,z,.3,1.5))continue;if(r<bd){bd=r;best=[x,y,z,a+Math.PI];}}}if(!best){B.log.push('no place by '+u.label);B.st=9;return;}P.place(best[0],best[1],best[2],best[3]);TW.Cam.snap(best[3],-.1);B.st=1;B.pilotT=B.wait||.35;}
- else if(B.st===1&&B.pilotT<=0){B.st=2;B.pilotT=(u.hold||0)+.35;}else if(B.st===2){f.use=1;if(B.pilotT<=0){B.st=3;B.pilotT=.5;}}else if(B.st===3&&B.pilotT<=0){B.log.push('did nothing: '+u.label);B.st=0;}};
-return B;})();'bot ready'
+// A player made of a few rules, for playing a chapter through without anybody there. Load it into the page: {do: <this file's text>}.
+//   Bot.on = 1 (it plays) · Bot.skip = 1 (runs through scenes) · Bot.log (what happened) · Bot.look = fn(dt, f): a chapter's own trick, returns true when it has taken over
+window.Bot = (function () {
+  var B = { on: 1, skip: 1, log: [], t: 0, dmg: 0, by: {} }, M = TW.M;
+  function say(s) { B.log.push(TW.G.time.toFixed(1) + ' ' + s); }
+  ['playerDown', 'pinned', 'slam', 'bolt', 'whirl', 'beltOn', 'clayStage', 'clayDone', 'hotStrike'].forEach(function (n) { var last = -9; TW.on(n, function (a) { if (TW.G.time - last < 4 && TW.G.time > last) return; last = TW.G.time; say(n + (typeof a === 'number' ? ' ' + a : '')); }); });
+  TW.on('hurt', function (d, h) { B.dmg += d; var k = h && h.kind || '?'; B.by[k] = Math.round((B.by[k] || 0) + d); }); TW.on('ko', function (f) { say('ko ' + f.kind); });
+  function goalAt() { var m = TW.Hud.marks; for (var k in m) { var p = typeof m[k].pos === 'function' ? m[k].pos() : m[k].pos; if (p) return { p: p, k: k }; } return null; }
+  function walk(P, f, x, z, near) {
+    var W = TW.W, d = Math.hypot(x - P.pos.x, z - P.pos.z); if (d < near) { B.pt = null; return true; } B.rp = (B.rp || 0) - 1 / 60; if (B.rp <= 0 || !B.pt) { B.rp = .8; var q = W.nav ? W.path(P.pos.x, P.pos.z, x, z, 20000, P.pos.y) : null; B.pt = q && q.length ? q.slice() : [{ x: x, z: z }]; }
+    while (B.pt.length > 1 && Math.hypot(B.pt[0].x - P.pos.x, B.pt[0].z - P.pos.z) < 1) B.pt.shift(); var w = Math.atan2(B.pt[0].x - P.pos.x, B.pt[0].z - P.pos.z), r = M.wrap(w - TW.Cam.yaw); f.stick = [-Math.sin(r), Math.cos(r)]; if (d > 12) f.sprint = 1; B.sk = (B.sk || 0) * .98 + (P.spd < .6 ? .02 : 0); if (B.sk > .6) { B.sk = 0; say('stuck at ' + P.pos.x.toFixed(1) + ',' + P.pos.y.toFixed(1) + ',' + P.pos.z.toFixed(1) + ' for ' + x.toFixed(1) + ',' + z.toFixed(1)); f.jump = 1; } return false;
+  }
+  function aimAt(p, dt, k) { var C = TW.Cam, e = C.pos, dx = p.x - e.x, dz = p.z - e.z, dy = p.y - e.y; C.yaw = M.dampAngle(C.yaw, Math.atan2(dx, dz), k || 10, dt); C.pitch = M.damp(C.pitch, M.clamp(Math.atan2(dy, Math.hypot(dx, dz)), -.6, .7), k || 10, dt); return Math.abs(M.wrap(Math.atan2(dx, dz) - C.yaw)); }
+  window.__bot = function (dt) {
+    var P = TW.G.player, G = TW.G, In = TW.In, f = {}, c, i; B.t += dt; In.fake = f; if (!P || !B.on) return; if (G.cine) { if (B.skip) f.jump = 1; return; } if (P.dead) return; if (B.look && B.look(dt, f)) return; c = P.can; var h = P.flyer(), pulse = B.t % .3 < .15;
+    if (TW.Hud.pressing) { if (pulse) f[TW.Hud.pressing] = 1; }
+    if (P.frozen) return; if (TW.Use.near) { f.use = 1; return; }
+    var best = null, bd = 1e9, n = 0; G.foes.forEach(function (q) { if (!q.alive || q.ghost || q.untouch || q.o && q.o.hush || q.hush) return; var d = q.near ? q.near(P.cpos) : q.c.distanceTo(P.cpos); if (d < 5) n++; if (d < bd) { bd = d; best = q; } });
+    for (i = 0; i < TW.Combat.shots.length; i++) { var s = TW.Combat.shots[i]; if (s.mine === false && s.p.distanceTo(P.cpos) < 14 && c.whirl && P.home() && P.hammer && P.hammer.n > .1 && s.d.dot(P.cpos.clone().sub(s.p)) > 0) { f.whirl = 1; } }
+    if (h && !P.home()) { B.out = (B.out || 0) + dt; if (h.o.keep && c.throw && (h.st === 'stuck' || h.st === 'pin' && bd < 4 || B.out > 1.1) && pulse) f.aim = 1; } else B.out = 0;
+    if (c.belt && P.belt >= 1 && best) f.belt = 1;
+    if (best && bd < 60) {
+      var a = best.aim || best.c, off = aimAt(a, dt), reach = 2.6; B.cd = (B.cd || 0) - dt; if (f.whirl) { return; }
+      if (B.hold > 0) { B.hold -= dt; f.aim = B.hold > 0 ? 1 : 0; return; }
+      if (c.slam && P.home() && bd < 3.6 && (n > 1 || best.shield) && B.cd <= 0) { f.slam = 1; B.cd = 2.2; return; }
+      if (c.bolt && P.hammer && P.hammer.n >= 1 && bd < 32 && off < .1 && B.cd <= 0 && (n > 1 || bd > 9)) { f.bolt = 1; B.cd = 1.6; return; }
+      if (c.throw && P.home() && h && bd > 5 && bd < 34 && off < .06 && B.cd <= 0 && !best.shield) { B.hold = bd > 9 ? .75 : .05; f.aim = 1; B.cd = 2; return; }
+      if (best.att && !best.att.done && bd < 4.5 && c.dodge && B.t % 1.7 < .2) { f.dodge = 1; f.stick = [.7, -.7]; return; }
+      if (bd > reach) walk(P, f, best.c.x, best.c.z, reach); if (bd < reach + 1 && pulse) f.fire = 1; return;
+    }
+    var m = goalAt(); if (m) { aimAt({ x: m.p.x, y: P.cpos.y + .4, z: m.p.z }, dt, 5); if (walk(P, f, m.p.x, m.p.z, 1.9) && pulse) f.fire = 1; }
+    else if (c.throw && P.camMode === 'last' && B.t % 2 < .6) f.aim = 1;
+  }; return B;
+})(); 'bot ready';

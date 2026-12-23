@@ -25,7 +25,7 @@
   };
   H.show = function (on) { H.on = on; if (root) root.classList.toggle('on', on); };
   H.clear = function () { H.marks = {}; boss = null; el.bossn.textContent = ''; H.goal(null); H.tip(null); el.toasts.innerHTML = ''; el.card.classList.remove('on'); H.bars(false); H.sub(null); gau = prs = null; H.count = null; H.over = null; H.foes = true; };
-  H.gauge = function (o) { gau = o; }; H.press = function (a, s, k) { prs = a ? { a: a, s: s, k: k == null ? 0 : k, t: prs && prs.a === a ? prs.t : 0 } : null; };
+  H.gauge = function (o) { gau = o; }; H.press = function (a, s, k) { H.pressing = a; prs = a ? { a: a, s: s, k: k == null ? 0 : k, t: prs && prs.a === a ? prs.t : 0 } : null; };
   H.goal = function (s, n) { var G_ = el.goal; if (!G_) return; if (!s) { G_.classList.remove('on'); H.goalText = null; return; } if (s !== H.goalText) { G_.classList.remove('new'); void G_.offsetWidth; G_.classList.add('new'); if (TW.Audio) TW.Audio.play('goal', { vol: .5 }); } H.goalText = s; G_.classList.add('on'); G_.querySelector('b').textContent = TW.T(s); G_.querySelector('span').textContent = n ? n.n + ' / ' + n.of : ''; };
   H.mark = function (id, pos, o) { H.marks[id] = Object.assign({ pos: pos, t: 0, k: 0 }, o); }; H.unmark = function (id) { delete H.marks[id]; };
   var tipT = 0; H.tip = function (s, sec, until) { var e = el.tip; if (!e) return; if (!s) { e.classList.remove('on'); tipT = 0; H.tipNow = null; return; } e.innerHTML = keyed(s); e.classList.add('on'); tipT = sec || 6; H.tipNow = s; H.tipDone = until || null; if (TW.Audio) TW.Audio.play('uiTick', { vol: .4 }); };
