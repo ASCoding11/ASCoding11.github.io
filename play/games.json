@@ -445,16 +445,18 @@
   "cat": "Sports",
   "players": "1 or 2, local or online",
   "tag": "Air hockey seen from above.",
-  "about": "Glidepuck is air hockey for one player against a bot (Easy to Expert), two players online, or two players on one computer or one touch screen lying flat between them. A match is first to 7, or first to 5 in Quick mode. The puck is simulated in small steps, so a fast shot never passes through a mallet.",
+  "about": "Glidepuck is air hockey for one player against a bot (Easy to Expert), two players online, or two players on one computer or one touch screen lying flat between them. There is also a ladder of eight rivals, each with a style of their own, and practice for shooting and saving. A face-off opens the match, games go to 7 (or 5 in Quick mode), and a match can be one game or a best of three, five or seven, with the players changing ends in between. You have seven seconds to send the puck back over the centre line before it goes to the other player.",
   "how": [
    "Move your mallet to hit the puck into the other goal.",
    "Bank shots off the rails to get around a defender.",
-   "Stay between the puck and your goal when you are not attacking."
+   "Stay between the puck and your goal when you are not attacking.",
+   "Send the puck back over the centre line within seven seconds."
   ],
   "controls": "Player 1: WASD or the mouse. Player 2: arrows or IJKL. Keys can be changed; controllers and touch work.",
   "tips": [
    "A shot off the side rail is harder to block than a straight one.",
-   "Don't chase the puck into the corner: wait in front of your goal."
+   "Don't chase the puck into the corner: wait in front of your goal.",
+   "At a face-off, get close to the puck and hit it the moment it drops."
   ]
  },
  {
@@ -479,19 +481,22 @@
  {
   "slug": "ringout",
   "folder": "ringout",
-  "name": "Ringout",
+  "name": "Sumo Duel",
   "cat": "Fighting",
   "players": "1 or 2, local or online",
-  "tag": "A push-out wrestling duel: shove the other wrestler out of the ring.",
-  "about": "Ringout is a push-out wrestling duel in a round ring. Pick one of six animal wrestlers and a ring in a courtyard, on an ice floe or on a rooftop. Shove, brace and sidestep to push your opponent over the edge. A match is first to 3 bouts, or first to 2 in Quick mode.",
+  "tag": "A sumo wrestling duel: push them out of the ring or put them on the floor.",
+  "about": "Sumo Duel is a sumo wrestling duel in a round ring. Pick one of six animal wrestlers and a ring in a courtyard, on an ice floe or on a rooftop. You lose a bout by leaving the ring or by touching the floor with anything but your feet. A match is first to 3 bouts, or first to 2 in Quick mode, and a tournament is 15 bouts: win 8 and you move up a rank.",
   "how": [
+   "Wait on your line for the ring to close, then press Shove to charge.",
    "Shove to push your opponent toward the edge.",
    "Brace when they shove, so you don't slide.",
-   "Sidestep at the right moment and let them charge out of the ring."
+   "Sidestep at the right moment and let them fall past you.",
+   "Walk into them to take a grip, then drive them out, throw them, dig in or break free."
   ],
-  "controls": "Player 1: WASD to move, Space to shove, Q to brace, E to sidestep. Player 2: arrows, / or U to shove, . or O to brace. Keys can be changed; controllers work.",
+  "controls": "Player 1: WASD to move, Space to shove, Q to brace, E to sidestep. Player 2: arrows, / or U to shove, . or O to brace, , or ; to sidestep. In a grip the same three keys throw, dig in and break free. Keys can be changed; controllers work.",
   "tips": [
-   "A sidestep near the edge beats a shove every time.",
+   "A brace stops a shove, but not a grip.",
+   "A throw works best on someone who is pushing hard.",
    "Keep yourself near the middle; the edge is where bouts are lost."
   ]
  },

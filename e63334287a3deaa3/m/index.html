@@ -35,8 +35,8 @@
 <script src="/e63334287a3deaa3/wallet.js" defer></script>
 <script src="/e63334287a3deaa3/miles.js" defer></script>
 <script src="/e63334287a3deaa3/layout.js?v=20261223a" defer></script>
-<script src="/gamefind.js?v=20261223a" defer></script> <!-- finds games from what's typed (for gamesearch.js) -->
-<script src="/e63334287a3deaa3/gamesearch.js?v=20261223a" defer></script>
+<script src="/gamefind.js?v=20261223b" defer></script> <!-- finds games from what's typed (for gamesearch.js) -->
+<script src="/e63334287a3deaa3/gamesearch.js?v=20261223b" defer></script>
 <script src="/e63334287a3deaa3/newest.js" defer></script> <!-- which games go in the New tab, from What's new (newest.js) -->
 <script src="/e63334287a3deaa3/door.js" defer></script> <!-- the secret door to the admin page (see door.js) -->
 <style>
@@ -277,7 +277,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['lunge-line','Lokop','Pixel sword duels. Win, run, and drop into the pit.',1],
       ['bunkfall','Bed Battles','Team bed defence on sky islands: bridge across, break their beds, don\'t fall.',1],
       ['tread-duel','Tank Duel','A top-down tank duel against a bot or a friend online: bank shots, crates and mines.',1],
-      ['ringout','Sumo Duel','Push the other wrestler out of the ring: shove, brace and sidestep.',0]
+      ['ringout','Sumo Duel','Sumo wrestling: shove, grip and throw, and a 15-bout tournament.',0]
     ],'fighting'],
     ['Snakes, runners and more',[
       ['coil','Slither Snake','Grow your snake and cut off the bigger ones.',0],
@@ -544,7 +544,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   $('myReplays').onclick=function(){openGame({id:'replays',name:'My replays',url:B+'replays/',noLast:1})};
 
   // An invite link (#<room>) opens its game straight away. Room codes start with the game's prefix; any other code is a Rumble Karts room.
-  var PREFIX={tv:'trivium',sk:'sketchy',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',bf:'bunkfall',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle',gk:'glidepuck',td:'tread-duel',rg:'ringout',vb:'sandspike',rs:'rimshot'};
+  var PREFIX={tv:'trivium',sk:'sketchy',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',bf:'bunkfall',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle',gk:'glidepuck',td:'tread-duel',rg:'ringout',vb:'sandspike',rs:'rimshot',gr:'skate',df:'drift',pa:'turf'};
   // Party invites (#pt-<code>) don't open a game: they join the party in the Party panel below. Aisle invites (#xj-) open the Aisle window (aisles.js).
   // A typed game address (ascoding11.com/slipstream) opened on a phone arrives here from the home page as #play=<folder>.
   var typedGame=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);

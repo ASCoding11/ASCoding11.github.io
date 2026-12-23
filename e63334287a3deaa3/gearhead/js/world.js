@@ -682,7 +682,7 @@
         [-2.6, 2.6].forEach(function (sx) { var po = mesh(box(0.14, 0.8, 0.14), std(0x7a5a3a, 0.9), cx + sx, h + 0.6, z1 + 0.22, false); g.add(po); W.garageTop.parts.push(po); });
       }
       if (theme) dressGarage(g, x0, x1, z1, h, slots);
-      W.garageTop.parts.forEach(function (o) { o.userData.keep = true; }); M.bake(g);
+      W.garageTop.parts.forEach(function (o) { o.userData.keep = true; }); M.bake(g); M.solid(g);
       return true;
     }
 
@@ -696,7 +696,7 @@
       g.add(mesh(box(0.8, 0.5, 0.6), std(0xffd21f, 0.4), 0, 1.35, 0));
       g.add(mesh(cyl(0.06, 0.06, 2.4, 6), steel, 1.2, 1.2, 0));
       var s = sign('$', '#ffc21f', '#fff', 0.9, 0.9, '900'); s.position.set(1.2, 2.6, 0.02); g.add(s); var s2 = s.clone(); s2.rotation.y = Math.PI; s2.position.z = -0.02; g.add(s2);
-      var pad = mesh(cyl(1.4, 1.4, 0.08, 28), new THREE.MeshStandardMaterial({ color: 0xffc21f, emissive: 0xff9a00, emissiveIntensity: 0.4, roughness: 0.4, metalness: 0.3 }), 0, 0.05, L.REGPAD.z - L.REG.z, false);
+      var pad = mesh(cyl(1.4, 1.5, 0.2, 28), new THREE.MeshStandardMaterial({ color: 0xffc21f, emissive: 0xff9a00, emissiveIntensity: 0.4, roughness: 0.4, metalness: 0.3 }), 0, 0.1, L.REGPAD.z - L.REG.z, false);   // (as thick as the pads: a thin one sank into the paint on the lot, which is drawn a little nearer than it is)
       pad.userData.keep = true; g.add(pad); W.regPad = pad; M.bake(g);
     }
     // the Kettle's spot, a dealer's desk is in the showroom, the start arches
@@ -785,7 +785,7 @@
       // (clone() copies userData through JSON, and a sign's holds its canvas: put it aside, nothing needs it here)
       var ud = []; g.traverse(function (o) { ud.push([o, o.userData]); o.userData = {}; });
       var c = g.clone(true); ud.forEach(function (x) { x[0].userData = x[1]; });
-      c.traverse(function (o) { if (o.isMesh || o.isSprite) { o.material = gm; o.castShadow = false; o.receiveShadow = false; } });
+      c.traverse(function (o) { if (o.isMesh || o.isSprite) { o.material = gm; o.renderOrder = 0; o.castShadow = false; o.receiveShadow = false; } });
       return c;
     }
     function buildStruct(id) {
@@ -795,7 +795,7 @@
       g.traverse(function (o) { if (o.isMesh && !o.material.transparent) { o.castShadow = true; } });
       // fold the building into a few shapes; roofs that lift off and parts that move stay on their own
       var own = [W.turntable, W.jet, W.truck, W.washCar, W.fan, W.yacht].concat(W.brushes || [], W.flags || [], W.roofs, W.cupG || []).filter(function (o) { return o && o.parent === g; });
-      own.forEach(function (o) { g.remove(o); }); M.bake(g); own.forEach(function (o) { g.add(o); if (o === W.fan || o === W.yacht) M.bake(o); });
+      own.forEach(function (o) { g.remove(o); }); M.bake(g); own.forEach(function (o) { g.add(o); if (o === W.fan || o === W.yacht) M.bake(o); }); M.solid(g);
       W.structs[id] = { g: g, cl: cl };
       return W.structs[id];
     }
@@ -822,7 +822,9 @@
           pad.base.material.color.setHex(col); pad.glow.material.color.setHex(col); pad.arrow.material.color.setHex(col);
           pad.fill.geometry = st === 'locked' ? padRing : ringPart(aff);
           pad.beam.material.color.setHex(st === 'locked' ? 0x8a6aff : aff >= 1 ? 0x6fffb0 : 0xffc870);
-          pad.beam.visible = st === 'open'; pad.arrow.visible = st === 'open' && aff >= 1;
+          // the very first job comes first: until it is paid, the tool rack's board and beam stay down, or they stand in front of the car
+          var hush = !core.S.stats.serve; pad.label.visible = !hush;
+          pad.beam.visible = st === 'open' && !hush; pad.arrow.visible = st === 'open' && aff >= 1;
         } else if (pad) { pad.g.visible = false; }
       });
       if (core.has('arena')) W.setCups(core.S.cups);

@@ -1,0 +1,350 @@
+Opening Powder Flip to everyone
+===============================
+
+Powder Flip (ski/) is an admin-only preview: an owner wants to test the new games before players see them (23 December 2026).
+Opening it is the owners' decision. Nothing in this file is live. This text sits on top of a ready-made patch, and git skips it.
+
+1. In ski/index.html set SKI_PREVIEW to false, and change the robots line to
+     <meta name="robots" content="index,follow">
+   with this under it:
+     <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/ski/">
+2. From the repo root: git apply --3way e63334287a3deaa3/ski-launch.patch
+   It adds the Back Room card, phone row, typed addresses, search words, Leaderboards, miles, Party and suggestion box rows, the
+   Spanish, the sitemap, _routes.json, the Games page entry and the What's new entry. Where a line has changed since, git marks the
+   conflict: keep what is there now and add this game.
+3. Recount the numbers: "N games" in the Sports heading, "Forty-nine games" (50 cards were showing on that day, without this one) in the Back Room intro (and in es.js, in English and
+   Spanish), and "all N games" in the home page's index.html. Set today's date on the two sitemap lines.
+4. Run python3 .claude/scripts/gen_play_pages.py
+5. Check that preview.jpg, m/thumbs/ski.jpg and all the words still match the game.
+6. README.md and .claude/agents/powder-flip.md: take out the preview notes. Take its button off the admin page. Delete this file.
+
+diff --git a/404.html b/404.html
+index 2b63f778d96d9fe0084b7e22f162492f422cca84..04d81afb6a47905a64bbdb8284997dce591b8b16 100644
+--- a/404.html
++++ b/404.html
+@@ -15,8 +15,8 @@
+   var GO = ('2048 asteroid-run backroom backrooms backrooms-1v1 backrooms-1v1-4v4 backrooms-escape beatvault blackwade blitzline blockstorm boostball bunkfall ' +
+     'chromaflage chromeline coil daily deepword driftfall drop-zone ebbwork escapade fairwild fastbreak flipline flood-crew forkful ' +
+     'glidepuck gridpop halfsky hotspot hunch hush-pools kerfuffle lanternhold leaf-sweep lokop long-hunt longhunt lunge-line mainstream melon-merge nearword ' +
+-    'ninefold sudoku odd-one-out overdrop pitchside poopdle puffer-party pulsebox putterby quizstream rampline rimshot ringout rollaway rumble-karts ' +
+-    'sandspike shell-crackers showdown sketchy sky-duel slipstream smash-dudes spire stackfall stringwatch thereabouts tread-duel trivium tumble-trials turbo-trail ' +
++    'ninefold sudoku odd-one-out overdrop pitchside poopdle powder-flip puffer-party pulsebox putterby quizstream rampline rimshot ringout rollaway rumble-karts ' +
++    'sandspike shell-crackers showdown ski sketchy sky-duel slipstream smash-dudes spire stackfall stringwatch thereabouts tread-duel trivium tumble-trials turbo-trail ' +
+     'updraft windrow yardstick ' +
+     'scribble-live dark-splash slither-snake geometry-run tower-defense bed-battles tank-duel sumo-duel golf-tour props-vs-hunters putt-putt sloped battle-royale flip-rider').split(' ');
+   var m = /^\/([A-Za-z0-9-]{1,40})\/?$/.exec(location.pathname), w = m && m[1].toLowerCase();
+diff --git a/_routes.json b/_routes.json
+index 5bbf24133eb67771b56f3a2c37a3a2d62b776893..f54cdc14a09242c58902a07c4f43d6224544db89 100644
+--- a/_routes.json
++++ b/_routes.json
+@@ -51,6 +51,7 @@
+     "/play/tread-duel/",
+     "/play/ringout/",
+     "/play/sandspike/",
++    "/play/powder-flip/",
+     "/play/gridpop/",
+     "/play/stackfall/",
+     "/play/deepword/",
+diff --git a/e63334287a3deaa3/es.js b/e63334287a3deaa3/es.js
+index cca804570d00caf997bdcf0a68127226dfe506b3..67e811a072113097ac70732e3a9e0a2a45883678 100644
+--- a/e63334287a3deaa3/es.js
++++ b/e63334287a3deaa3/es.js
+@@ -18,6 +18,20 @@
+     'Archive': 'Archivo', 'Every game we took off the lists. They still open, with your saves.': 'Todos los juegos que sacamos de las listas. Todavía se abren, con tu progreso.',
+     'Online · up to {n}': 'En línea · hasta {n}', 'Online': 'En línea',
+     // Card links (aria-labels).
++    "Open Powder Flip": "Abrir Powder Flip",
++    "More about Powder Flip": "Más sobre Powder Flip",
++    "Skiing": "Esquí",
++    "Daily mountain": "Montaña del día",
++    "Ski, spin, flip, land it. One fall ends the run.": "Esquía, gira, da la voltereta y cae bien. Una caída termina la bajada.",
++    "One mountain, one life, one score. Carve down fresh snow, tuck for speed and let go right at the lip, then spin, flip and grab your way to the landing. Harder tricks are worth more, linking them builds a multiplier, and one fall ends the run.": "Una montaña, una vida, una puntuación. Gira sobre nieve fresca, agáchate para ganar velocidad y suelta justo en el borde; después da vueltas, volteretas y agarres hasta caer. Los trucos más difíciles valen más, enlazarlos sube el multiplicador y una caída termina la bajada.",
++    "Spins, frontflips, backflips and corks, with five grabs, on one stick and one button": "Giros, frontflips, backflips y corks, con cinco agarres, con una palanca y un botón",
++    "Seven places down one endless mountain, from a sunrise ridge through pines, a frozen lake and an ice cave to a lantern-lit village and the northern lights": "Siete lugares en una montaña sin fin: una cresta al amanecer, pinos, un lago helado, una cueva de hielo, un pueblo con faroles y la aurora boreal",
++    "A ring on the snow shows where you'll land and whether you're lined up": "Un anillo en la nieve muestra dónde vas a caer y si vienes derecho",
++    "Rails, logs, rooftops, crevasses and bells to ring on the way down": "Barandillas, troncos, techos, grietas y campanas para tocar en la bajada",
++    "A new mountain every run, plus a daily one that's the same for everyone, with its own ranking": "Una montaña nueva en cada bajada, y una del día igual para todos, con su propio ranking",
++    "39 goals that unlock skiers, outfits and skis, all by playing": "39 objetivos que desbloquean esquiadores, ropa y esquís, todo jugando",
++    "Arrow keys or WASD to carve and spin, Space to tuck, jump and grab. On a phone, slide your left thumb and hold the button. Your bests and unlocks save in this browser.": "Flechas o WASD para girar, Espacio para agacharte, saltar y agarrar. En el teléfono, desliza el pulgar izquierdo y mantén el botón. Tus récords y premios se guardan en este navegador.",
++    "Ski down an endless mountain, land spins and flips, and don't fall: one life, one score.": "Baja una montaña sin fin, haz giros y volteretas y no te caigas: una vida, una puntuación.",
+     "Open Slipstream": "Abrir Slipstream", "More about Slipstream": "Más sobre Slipstream",
+     "Open Boostball": "Abrir Boostball", "More about Boostball": "Más sobre Boostball",
+     "Open Rampline": "Abrir Rampline", "More about Rampline": "Más sobre Rampline",
+diff --git a/e63334287a3deaa3/feedback.js b/e63334287a3deaa3/feedback.js
+index aee112912ae1809922b02febbe406057049984d7..6baacdd9668cc5860bbab1a08f5db2e6a62c104f 100644
+--- a/e63334287a3deaa3/feedback.js
++++ b/e63334287a3deaa3/feedback.js
+@@ -48,7 +48,7 @@
+   var GAMES = [
+     ['site', 'The website, not a game'],
+     ['rumble-karts', 'Rumble Karts'], ['shell-crackers', 'Shell Crackers'], ['backrooms-1v1', 'Backrooms 1v1–4v4'],
+-    ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Slither Snake'], ['trivium', 'Trivium'],
++    ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Slither Snake'], ['ski', 'Powder Flip'], ['trivium', 'Trivium'],
+     ['showdown', 'Showdown'], ['chromaflage', 'Chromaflage'], ['spire', 'Spire'], ['turbo-trail', 'Turbo Trail'],
+     ['escapade', 'Escapade'], ['updraft', 'Updraft'], ['odd-one-out', 'Props vs Hunters'], ['tumble-trials', 'Tumble Trials'],
+     ['puffer-party', 'Puffer Party'], ['blockstorm', 'Blockstorm'], ['lanternhold', 'Tower Defense'], ['bunkfall', 'Bed Battles'], ['hush-pools', 'Dark Splash'], ['sky-duel', 'Sky Duel'], ['putterby', 'Putt Putt'], ['kerfuffle', 'Smash Dudes'], ['fairwild', 'Golf Tour'], ['blitzline', 'Blitzline'], ['fastbreak', 'Fastbreak'], ['pitchside', 'Pitchside'], ['daily', 'Daily Puzzles (any daily puzzle)'], ['other', 'Something else (the site, parties…)']
+diff --git a/e63334287a3deaa3/gamesearch.js b/e63334287a3deaa3/gamesearch.js
+index 6ed8530bdbc845529840c198a480913123399b52..898ed2040732c27eefb2403e1cc1787c579eedea 100644
+--- a/e63334287a3deaa3/gamesearch.js
++++ b/e63334287a3deaa3/gamesearch.js
+@@ -117,6 +117,7 @@
+     'blitzline': 'american football gridiron quarterback touchdown sports',
+     'pitchside': 'soccer football futbol sports goals',
+     'fastbreak': 'basketball hoops 3v3 sports',
++    'ski': 'skiing snow mountain downhill tricks flips spins jumps winter sports freestyle',
+     'fairwild': 'golf golfing sports clubs courses',
+     'hush-pools': 'horror scary creepy pools liminal stealth quiet',
+     'stringwatch': 'horror scary creepy puppets night survive',
+@@ -230,7 +231,7 @@
+     'deepword': 'od', 'trivium': 'od', 'nearword': 'sd', 'hotspot': 'sd', 'ninefold': 'sd', 'hunch': 'sd', 'poopdle': 'sd',
+     'forkful': 'sd', 'mainstream': 'sd', 'thereabouts': 'sd', 'yardstick': 'sd',
+     'stackfall': 's', 'melon-merge': 's', '2048': 's', 'gridpop': 's',
+-    'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o',
++    'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o', 'ski': 's',
+     'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2',
+     'coil': 'o', 'beatvault': 's', 'halfsky': 's', 'lanternhold': 'osc', 'windrow': 's', 'ebbwork': 's',
+     'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's',
+@@ -260,7 +261,7 @@
+       'How do you want to play?': '¿Cómo quieres jugar?', 'Every game': 'Todos', 'Online with friends': 'En línea con amigos', 'Solo': 'Solo',
+       'Two on one computer': 'Dos en una computadora', 'Co-op': 'Cooperativo', 'Daily': 'Diarios', '{n} games': '{n} juegos',
+       'Party games': 'Juegos de fiesta', 'Sports': 'Deportes', 'Fighting': 'Peleas',
+-      'Basketball, soccer, football, volleyball, air hockey and golf, big and mini.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire y golf, grande y mini.',
++      'Basketball, soccer, football, volleyball, air hockey, golf big and mini, and skiing.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire, golf grande y mini, y esquí.',
+       'Swords, sumo, tanks, platform brawls and team bed battles.': 'Espadas, sumo, tanques, peleas en plataformas y batallas de camas por equipos.',
+       'Quick games with a joystick feel: a snake arena, two one-button runners, tower defense, a garden to sweep and a flood to clear.':
+         'Juegos rápidos con sensación de joystick: una arena de serpientes, dos juegos de correr con un botón, defensa de torres, un jardín que barrer y una inundación que despejar.',
+diff --git a/e63334287a3deaa3/index.html b/e63334287a3deaa3/index.html
+index 9dd3514d3dbe96d11e985d45069c143ecc88006b..3c9d508017a28af0dc3086f5106ac780f2bcb2cc 100644
+--- a/e63334287a3deaa3/index.html
++++ b/e63334287a3deaa3/index.html
+@@ -1029,8 +1029,8 @@
+     <section class="gs gs-sports is-off" id="gs-sports-sec" role="tabpanel" aria-labelledby="gs-sports">
+       <div class="gs-head">
+         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M5.8 5.5c3.4 3.6 3.4 9.4 0 13M18.2 5.5c-3.4 3.6-3.4 9.4 0 13"/></svg></span>
+-        <div class="gs-tt"><h2 id="gs-sports">Sports</h2><p>Basketball, soccer, football, volleyball, air hockey and golf, big and mini.</p></div>
+-        <span class="gs-n">8 games</span>
++        <div class="gs-tt"><h2 id="gs-sports">Sports</h2><p>Basketball, soccer, football, volleyball, air hockey, golf big and mini, and skiing.</p></div>
++        <span class="gs-n">9 games</span>
+       </div>
+       <div class="gc-grid">
+       <article class="project gc">
+@@ -1275,6 +1275,36 @@
+           </div>
+         </div>
+       </article>
++      <article class="project gc">
++        <a class="shot" href="/e63334287a3deaa3/ski/" aria-label="Open Powder Flip" tabindex="-1">
++          <img src="/e63334287a3deaa3/ski/preview.jpg" srcset="/e63334287a3deaa3/ski/preview-640.webp 640w, /e63334287a3deaa3/ski/preview-1280.webp 1280w, /e63334287a3deaa3/ski/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Powder Flip in play at sunset: a skier in an orange jacket hangs upside down in the middle of a backflip above a frozen lake, one hand on the tails of the skis. A dashed red ring on the ice marks the landing, snowy pines line both shores, and jagged pink and violet peaks stand behind a sea of cloud. The score reads 24,714 with a times 4 multiplier." width="1920" height="1200" loading="lazy">
++          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Skiing</span>
++          <span class="gc-cover" aria-hidden="true">Powder Flip</span>
++        </a>
++        <div class="body">
++          <h3>Powder Flip</h3>
++          <p class="gc-blurb">Ski, spin, flip, land it. One fall ends the run.</p>
++          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>Daily mountain</li></ul>
++          <details class="gc-more">
++            <summary aria-label="More about Powder Flip"><span aria-hidden="true"></span></summary>
++            <div class="gc-info">
++              <p class="gc-long">One mountain, one life, one score. Carve down fresh snow, tuck for speed and let go right at the lip, then spin, flip and grab your way to the landing. Harder tricks are worth more, linking them builds a multiplier, and one fall ends the run.</p>
++              <ul class="feats">
++                <li>Spins, frontflips, backflips and corks, with five grabs, on one stick and one button</li>
++                <li>Seven places down one endless mountain, from a sunrise ridge through pines, a frozen lake and an ice cave to a lantern-lit village and the northern lights</li>
++                <li>A ring on the snow shows where you'll land and whether you're lined up</li>
++                <li>Rails, logs, rooftops, crevasses and bells to ring on the way down</li>
++                <li>A new mountain every run, plus a daily one that's the same for everyone, with its own ranking</li>
++                <li>39 goals that unlock skiers, outfits and skis, all by playing</li>
++              </ul>
++              <p class="note">Arrow keys or WASD to carve and spin, Space to tuck, jump and grab. On a phone, slide your left thumb and hold the button. Your bests and unlocks save in this browser.</p>
++            </div>
++          </details>
++          <div class="actions">
++            <a class="btn primary" href="/e63334287a3deaa3/ski/">▶ Play</a>
++          </div>
++        </div>
++      </article>
+       </div>
+     </section>
+     <section class="gs gs-fighting is-off" id="gs-fighting-sec" role="tabpanel" aria-labelledby="gs-fighting">
+diff --git a/e63334287a3deaa3/leaderboard.js b/e63334287a3deaa3/leaderboard.js
+index bf12e7982b7faf607de8d9153908e36f92032ca1..5e677e3142ecc2f0efdc6049debf5098e4c6cc98 100644
+--- a/e63334287a3deaa3/leaderboard.js
++++ b/e63334287a3deaa3/leaderboard.js
+@@ -436,6 +436,13 @@
+     { d: 'stringwatch', n: 'Stringwatch', st: [
+       { k: 'night', l: 'Furthest night survived', chip: 'Furthest night', f: 'n', u: 'night', lo: 1, hi: 6 },
+       { k: 'nights', l: 'Nights survived (all time)', chip: 'Nights survived', f: 'n', u: 'night', rate: 1 / 270 }] },
++    // Powder Flip: one run, one life. Skilled test skiers score about 75,000 in 5 km and 155,000 at most; the ceilings leave
++    // room for a very long clean run. A flip takes 0.84 s in the air, plus the ride to the next jump.
++    { d: 'ski', n: 'Powder Flip', st: [
++      { k: 'score', l: 'Best run', chip: 'Best run', f: 'n', hi: 5000000 },
++      { k: 'dist', l: 'Farthest run (m)', chip: 'Farthest (m)', f: 'n', hi: 100000 },
++      { k: 'trick', l: 'Best single trick', chip: 'Best trick', f: 'n', hi: 100000 },
++      { k: 'flips', l: 'Flips landed (all time)', chip: 'Flips', f: 'n', u: 'flip', rate: 1 / 2 }] },
+     // Long Hunt: open is the best Open Season score (always three minutes long), far the longest heart, head or bird shot; the land
+     // ends at 600 m. A bolt takes at least 0.7 s, and the quickest hunt about ten seconds with its walk to the hide.
+     { d: 'longhunt', n: 'Long Hunt', st: [
+@@ -1119,7 +1126,7 @@
+   ['daily', 'hunch', 'fourcast', 'quartets', 'crosslet', 'sleight', 'nearword', 'warmer', 'hotspot', 'outline', 'unfurl', 'overland', 'ninefold', 'poopdle', 'forkful',
+     'deadline-day', 'journeyman', 'scout-report', 'crossbar', 'teamsheet', 'back-four', 'top-bins'].forEach(function (d) { TOP_PICK[d] = 'streak'; });
+   var ELO_START = 1000;
+-  var TOP_MIN = { blockstorm: 5, coil: 300, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
++  var TOP_MIN = { blockstorm: 5, coil: 300, ski: 3000, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
+     rampline: 5, flipline: 200, tidewick: 1000, longhunt: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
+     'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10, 'tread-duel': 3, ringout: 3, glidepuck: 3, sandspike: 3 };
+   // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putt Putt card at most 36 strokes,
+diff --git a/e63334287a3deaa3/m/index.html b/e63334287a3deaa3/m/index.html
+index ab9a0e8e6bda2e5b6d4387f8b45455778d3c6132..ea86adba0cccd68fda7400a356ba41bbc65e877f 100644
+--- a/e63334287a3deaa3/m/index.html
++++ b/e63334287a3deaa3/m/index.html
+@@ -208,7 +208,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
+   // puzzle tile what it is in plain words (shown under its cover, which carries the name), and 1 if that tile
+   // is a game of its own (Deepword, Trivium) and so counts towards the number of games].
+   // daily (Daily Puzzles), the last puzzle tile, is the dashboard for every daily puzzle and the streak.
+-  var MODES={cars:['Cars','Racing, car soccer, kart battles and stunt time trials.'],shooters:['Shooters','Aim, build and outlast.'],parkour:['Parkour','Obbies, towers, climbs and runs.'],partygames:['Party games','Hide, bluff and shout out answers with friends.'],puzzles:['Puzzles','Every puzzle one tap away, then block and number games.'],sports:['Sports','Basketball, soccer, football, volleyball, air hockey and golf, big and mini.'],fighting:['Fighting','Swords, sumo, tanks, platform brawls and team bed battles.'],arcade:['Arcade','Snakes, runners, tower defense and more.'],horror:['Horror','Sneak, hide and make it to morning.']};
++  var MODES={cars:['Cars','Racing, car soccer, kart battles and stunt time trials.'],shooters:['Shooters','Aim, build and outlast.'],parkour:['Parkour','Obbies, towers, climbs and runs.'],partygames:['Party games','Hide, bluff and shout out answers with friends.'],puzzles:['Puzzles','Every puzzle one tap away, then block and number games.'],sports:['Sports','Basketball, soccer, football, volleyball, air hockey, golf big and mini, and skiing.'],fighting:['Fighting','Swords, sumo, tanks, platform brawls and team bed battles.'],arcade:['Arcade','Snakes, runners, tower defense and more.'],horror:['Horror','Sneak, hide and make it to morning.']};
+   var GROUPS=[
+     ['Racing and car games',[
+       ['slipstream','Slipstream','22-car open-wheel races. Draft, brake late, pass.',1],
+@@ -270,7 +270,8 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
+       ['pitchside','Pitchside','Eleven-a-side soccer from the TV camera: pass, cross, power up a shot and beat the keeper.',1],
+       ['fastbreak','Fastbreak','Three-on-three, full-court basketball: drive, dish, and let it go at the top.',1],
+       ['putterby','Putt Putt','Mini golf for up to 8: loops, ramps, gates and ponds, plus a new hole every day.',0],
+-      ['fairwild','Golf Tour','Full-length golf on five wild courses: drives, irons, wedges and greens you have to read.',0]
++      ['fairwild','Golf Tour','Full-length golf on five wild courses: drives, irons, wedges and greens you have to read.',0],
++      ['ski','Powder Flip','Ski down an endless mountain, land spins and flips, and don\'t fall: one life, one score.',0]
+     ],'sports'],
+     ['Duels, brawls and battles',[
+       ['kerfuffle','Smash Dudes','A platform fighter for up to 4 with powers and Supers: knock everyone off the stage.',1],
+diff --git a/e63334287a3deaa3/miles.js b/e63334287a3deaa3/miles.js
+index 9ddb6b1dc39ce4d20cad694d7ab1834f81192c77..b2d8186876a0a23d031e0d5385258dad81e140de 100644
+--- a/e63334287a3deaa3/miles.js
++++ b/e63334287a3deaa3/miles.js
+@@ -164,6 +164,7 @@
+     'stackfall': { classic: { div: 200, cap: 1000 }, sand: { div: 200, cap: 1000 }, lines: [5, 1000] },
+     'melon-merge': { score: { div: 10, cap: 1500 }, melons: [50, 1500] },
+     'puffer-party': { wins: [20, 2000], answers: [1, 1000] },
++    'ski': { score: { div: 50, cap: 2000 }, dist: { div: 5, cap: 1000 }, goals: [25, 1000] },
+     'longhunt': { stars: [25, 1500], open: { div: 10, cap: 1500 } },
+     'daily': { done: [5, 2000], streak: [10, 1000] }   // every daily puzzle at once, through the Daily Puzzles page's counts
+   };
+@@ -302,6 +303,7 @@
+     'sandspike': { c: '#1F7FA6', e: '<path d="M2.8 12.4h10.4" stroke="#FFE2A0" stroke-width="1.4" stroke-linecap="round"/><path d="M8 12.2V6.6" stroke="#fff" stroke-width=".8"/><circle cx="8" cy="5.6" r="2.9" fill="#fff"/><path d="M8 2.7c-1.4 1.3-1.4 4.4 0 5.8M5.2 4.9c1.8.4 3.9.3 5.6-.2" fill="none" stroke="#FFC94A" stroke-width=".8"/>' },
+     'fairwild': { c: '#2F6B3E', e: '<path d="M2.8 12.2c2.6-1.6 7.8-1.6 10.4 0" fill="#7FC46A" stroke="#fff" stroke-width=".6"/><path d="M8.6 11.2V3.6" stroke="#fff" stroke-width=".8" stroke-linecap="round"/><path d="M8.9 3.7l3.4 1.3-3.4 1.3z" fill="#E8463A"/><circle cx="5.4" cy="10.6" r="1.05" fill="#fff"/>' },
+     'stringwatch': { c: '#5A1622', e: '<path d="M4.2 4.4h7.6M8 3.4v3.2" stroke="#D9A441" stroke-width="1.2" stroke-linecap="round"/><path d="M5 4.6v3.6M11 4.6v3.6M8 6.6v1" stroke="#fff" stroke-width=".5"/><circle cx="8" cy="9.6" r="2.4" fill="#EFE3CF"/><circle cx="7.1" cy="9.4" r=".45" fill="#1A0D0D"/><circle cx="8.9" cy="9.4" r=".45" fill="#1A0D0D"/><path d="M7.2 10.8h1.6" stroke="#8A1220" stroke-width=".6"/>' },
++    'ski': { c: '#223B73', e: '<path d="M1.6 13.2 6.4 4.6l2.3 3.6 1.5-1.9 4.2 6.9z" fill="#F2ECE6"/><path d="M4.9 7.3 6.4 4.6l1.7 2.7-1.7.8z" fill="#FF8A3C"/><path d="M8.6 13.2c1.4-.5 1.6-1.5.6-2.2s-.8-1.6.3-2.2" fill="none" stroke="#223B73" stroke-width=".9" stroke-linecap="round"/>' },
+     'longhunt': { c: '#2B3A2C', e: '<circle cx="8" cy="8" r="4.3" fill="none" stroke="#fff" stroke-width=".9"/><path d="M8 2.4v3.4M8 10.2v3.4M2.4 8h3.4M10.2 8h3.4" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><circle cx="8" cy="8" r="1.1" fill="#FF7A3C"/>' },
+     'daily': { c: '#3E525C', e: '<rect x="4" y="4.4" width="8" height="7.4" rx="1" fill="#fff"/><rect x="4" y="4.4" width="8" height="2.1" fill="#FF6B5B"/><path d="M5.9 9.1l1.4 1.3 2.8-2.6" fill="none" stroke="#3E525C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>' },
+     'hunch': { c: '#5547C9', e: '<path d="M8 3.4a3 3 0 0 1 1.8 5.4v1.3H6.2V8.8A3 3 0 0 1 8 3.4z" fill="#FFE066"/><rect x="6.4" y="10.6" width="3.2" height="1.3" rx=".4" fill="#fff"/>' },
+diff --git a/e63334287a3deaa3/news/powder-flip-claude-ski-game.json b/e63334287a3deaa3/news/powder-flip-claude-ski-game.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b0133739dc5f914d3fa13fb47800cab53501b601
+--- /dev/null
++++ b/e63334287a3deaa3/news/powder-flip-claude-ski-game.json
+@@ -0,0 +1,34 @@
++{
++  "kind": "game",
++  "title": "Powder Flip",
++  "games": [
++    "Powder Flip:ski"
++  ],
++  "img": "m/thumbs/ski.jpg",
++  "tags": [
++    "Powder Flip",
++    "Skiing",
++    "Tricks",
++    "Daily"
++  ],
++  "items": [
++    "Ski down an endless mountain and turn every jump into spins, flips, corks and grabs.",
++    "One life. Harder tricks score more, linking them builds a multiplier, and one fall ends the run.",
++    "Seven places, from sunrise on the ridge to the northern lights.",
++    "A daily mountain that's the same for everyone, with its own ranking.",
++    "Finish goals to unlock skiers, outfits and skis.",
++    "Open it by typing ascoding11.com/powder-flip."
++  ],
++  "es": {
++    "Powder Flip": "Powder Flip",
++    "Skiing": "Esquí",
++    "Tricks": "Trucos",
++    "Daily": "Diario",
++    "Ski down an endless mountain and turn every jump into spins, flips, corks and grabs.": "Baja una montaña sin fin y convierte cada salto en giros, volteretas, corks y agarres.",
++    "One life. Harder tricks score more, linking them builds a multiplier, and one fall ends the run.": "Una vida. Los trucos más difíciles dan más puntos, enlazarlos sube el multiplicador y una caída termina la bajada.",
++    "Seven places, from sunrise on the ridge to the northern lights.": "Siete lugares, desde el amanecer en la cresta hasta la aurora boreal.",
++    "A daily mountain that's the same for everyone, with its own ranking.": "Una montaña del día igual para todos, con su propio ranking.",
++    "Finish goals to unlock skiers, outfits and skis.": "Cumple objetivos para desbloquear esquiadores, ropa y esquís.",
++    "Open it by typing ascoding11.com/powder-flip.": "Ábrelo escribiendo ascoding11.com/powder-flip."
++  }
++}
+\ No newline at end of file
+diff --git a/e63334287a3deaa3/party.js b/e63334287a3deaa3/party.js
+index 4521dea9a7c76fd04993a4bfc90988740d11aa81..6ce8b8921b933c5c10a48a3d7f570ffa880473de 100644
+--- a/e63334287a3deaa3/party.js
++++ b/e63334287a3deaa3/party.js
+@@ -200,6 +200,7 @@
+     { k: 's-stringwatch', n: 'Stringwatch', d: 'stringwatch', solo: 1 },
+     { k: 's-brescape', n: 'Backrooms Escape', d: 'backrooms-escape', solo: 1 },
+     { k: 's-longhunt', n: 'Long Hunt', d: 'longhunt', solo: 1 },
++    { k: 's-ski', n: 'Powder Flip', d: 'ski', solo: 1 },
+     { k: 's-nearword', n: 'Nearword', d: 'nearword', solo: 1 },
+     { k: 's-hotspot', n: 'Hotspot', d: 'hotspot', solo: 1 },
+     { k: 's-sudoku', n: 'Sudoku', d: 'ninefold', solo: 1 },
+diff --git a/play/games.json b/play/games.json
+index 69fe92a09b56a6045d339e7c737090c189c105ac..1903b1349be14023e7a55bea6265108411178b9c 100644
+--- a/play/games.json
++++ b/play/games.json
+@@ -706,6 +706,28 @@
+    "Eat what a crashed snake leaves behind, but watch for others doing the same."
+   ]
+  },
++ {
++  "slug": "powder-flip",
++  "folder": "ski",
++  "name": "Powder Flip",
++  "cat": "Sports",
++  "players": "One player, with a shared daily ranking",
++  "tag": "Ski down an endless mountain, land spins and flips, and don't fall.",
++  "about": "Powder Flip is a freestyle ski game with one life and one score. You carve down a mountain that never ends, tuck to build speed, jump at the lip and turn the time in the air into spins, flips, corks and grabs. The harder the trick, the more it pays, and linking tricks builds a multiplier. Fall once and the run is over. On the way down the day goes by, from sunrise on the ridge to the northern lights.",
++  "how": [
++   "Carve left and right to follow the slope and line up a jump.",
++   "Hold the button to tuck and go faster, and let go right at the lip to jump higher.",
++   "In the air, sideways spins, up is a frontflip and down is a backflip. Hold a corner for a cork, and hold the button to grab your skis.",
++   "Let go before you land. The ring on the snow turns whole and teal when you're lined up."
++  ],
++  "controls": "Arrow keys or WASD to steer and spin, Space or Shift to tuck, jump and grab, R to start again. On a phone, slide your left thumb and hold the button on the right.",
++  "tips": [
++   "The same trick twice in a row pays less, so mix spins, flips and grabs.",
++   "Land something small between big jumps to keep the multiplier alive.",
++   "A wobbly landing still counts, but it scores less. Straighten out a moment earlier.",
++   "The daily mountain is the same all day, so learn where its big jumps are."
++  ]
++ },
+  {
+   "slug": "asteroid-run",
+   "folder": "asteroid-run",
+@@ -782,4 +804,4 @@
+    "A high guard stops thrown swords."
+   ]
+  }
+-]
+\ No newline at end of file
++]
+diff --git a/sitemap.xml b/sitemap.xml
+index d0913019e16437a57197b63e73aa20499871a69a..5e75674ee55b5ad0036fb8012cbd3f9f539b9f72 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -56,6 +56,7 @@
+   <url><loc>https://ascoding11.github.io/play/leaf-sweep/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+   <url><loc>https://ascoding11.github.io/play/flood-crew/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+   <url><loc>https://ascoding11.github.io/play/coil/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
++  <url><loc>https://ascoding11.github.io/play/powder-flip/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+   <url><loc>https://ascoding11.github.io/play/asteroid-run/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+   <url><loc>https://ascoding11.github.io/play/pulsebox/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+   <url><loc>https://ascoding11.github.io/play/trivium/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+@@ -111,6 +112,7 @@
+   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/shell-crackers/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/showdown/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/sketchy/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
++  <url><loc>https://ascoding11.github.io/e63334287a3deaa3/ski/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/sky-duel/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/slipstream/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/spire/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>

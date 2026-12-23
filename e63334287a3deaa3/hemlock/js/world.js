@@ -199,7 +199,7 @@
   W.rayKind = ''; W.rayRef = null;
   W.ray = function (ox, oy, oz, dx, dy, dz, maxD, pad, step, noTrees) {
     pad = pad || 0; step = step || 0.3;
-    W.rayKind = ''; W.rayRef = null;
+    W.rayKind = ''; W.rayRef = null; W.raySee = null;      // (noTrees 2, the camera's boom: through the tall stones too, saying which: W.seeThrough)
     let t = 0;
     while (t < maxD) {
       t = Math.min(maxD, t + step);
@@ -210,7 +210,7 @@
         const c = cell[k];
         if (y < c.y0 || y > c.y1 || (noTrees && c.kind === 'tree')) continue;
         const ex = x - c.x, ez = z - c.z, rr = c.r + pad;
-        if (ex * ex + ez * ez < rr * rr) { W.rayKind = c.kind; W.rayRef = c; return Math.max(0, t - step * 0.5); }
+        if (ex * ex + ez * ez < rr * rr) { if (noTrees === 2 && c.see != null) { W.raySee = W.raySee || c; continue; } W.rayKind = c.kind; W.rayRef = c; return Math.max(0, t - step * 0.5); }
       }
     }
     return maxD;
@@ -314,13 +314,13 @@
     // the stone ring in the middle
     const ch = W.CENTER_H;
     addCollider({ x: 0, z: 0, r: 6.2, y0: ch - 2, y1: ch + 0.5, top: true, kind: 'stone' });
-    addCollider({ x: 0, z: 0, r: 1.05, y0: ch, y1: ch + 9.6, top: false, kind: 'stone' });
+    addCollider({ x: 0, z: 0, r: 1.05, y0: ch, y1: ch + 9.6, top: false, kind: 'stone', see: ch + 0.54 });      // (see: a tall stone the camera goes through, drawn as a haze of dots from this height up)
     W.pillars = [];
     const ph = [1.4, 3.3, 2.2, 0.9, 2.8];
     for (let i = 0; i < 5; i++) {
       const a = i / 5 * Math.PI * 2 + 0.5, x = Math.cos(a) * 4.9, z = Math.sin(a) * 4.9;
       W.pillars.push({ x, z, h: ph[i] });
-      addCollider({ x, z, r: 0.52, y0: ch, y1: ch + 0.5 + ph[i], top: false, kind: 'stone' });
+      addCollider({ x, z, r: 0.52, y0: ch, y1: ch + 0.5 + ph[i], top: false, kind: 'stone', see: ch + 0.54 });
     }
     for (let i = 0; i < 12; i++) {
       const a = i / 12 * Math.PI * 2, x = Math.sin(a) * W.MARK_R, z = Math.cos(a) * W.MARK_R;
@@ -341,7 +341,7 @@
       return best;
     };
     const spire = find(() => true, (x, z, h) => h);
-    if (spire) { spire.kind = 'spire'; spire.name = 'The Spire'; lm.push(spire); addCollider({ x: spire.x, z: spire.z, r: 2.3, y0: spire.y - 3, y1: spire.y + 15, top: false, kind: 'rock' }); }
+    if (spire) { spire.kind = 'spire'; spire.name = 'The Spire'; lm.push(spire); addCollider({ x: spire.x, z: spire.z, r: 2.3, y0: spire.y - 3, y1: spire.y + 15, top: false, kind: 'rock', see: -99 }); }
     const elder = find((x, z) => W.forest(x, z) > 0.5, (x, z) => W.forest(x, z) * 10 - Math.abs(Math.hypot(x, z) - 165) * 0.03);
     if (elder) { elder.kind = 'elder'; elder.name = 'Elder Oak'; lm.push(elder); }
     const arch = find((x, z) => W.forest(x, z) < 0.45, (x, z) => -Math.abs(Math.hypot(x, z) - 150));
@@ -2013,13 +2013,16 @@
     return m;
   }
   // (how the leaves move, and who the lens is following: x, y, z, and 1 if anyone; main.js sets it through W.watch)
-  const FL = HK.Flora, lookU = { uLfT: { value: 0 }, uLfWatch: { value: new THREE.Vector4(0, 0, 0, 0) } };
+  const FL = HK.Flora, lookU = { uLfT: { value: 0 }, uLfWatch: { value: new THREE.Vector4(0, 0, 0, 0) }, uSee: { value: new THREE.Vector4(0, 0, 0, 0) }, uSeeY: { value: 0 } };
+  // the tall stone (a collider with `see`) between the lens and whoever it follows: k 0 as solid as ever, 1 nearly gone
+  W.seeing = () => lookU.uSee.value.w;
+  W.seeThrough = function (c, k) { if (c) { lookU.uSee.value.set(c.x, c.z, c.r * 1.7, k); lookU.uSeeY.value = c.see; } else lookU.uSee.value.w = 0; };
   W.watch = function (p) { if (p) lookU.uLfWatch.value.set(p.x, p.y, p.z, 1); else lookU.uLfWatch.value.w = 0; };
   function windy(m) {
     m.onBeforeCompile = function (sh) {
       Object.assign(sh.uniforms, galeU, lookU);
       sh.uniforms.uBarkOn = barkU; sh.uniforms.uLeafTex = leafU; sh.uniforms.uCards = FL.sheetU; sh.uniforms.uCardPx = FL.sizeU; sh.uniforms.uCardSoft = FL.softU;
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFootY;\nvarying vec2 vCuv; varying vec3 vCardW; varying vec2 vCardK; uniform vec4 uLfWatch;\n' + BARK_GLSL + '\n' + LEAF_GLSL + '\n' + STONE_GLSL + '\n' + FL.CARD_GLSL)
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFootY;\nvarying vec2 vCuv; varying vec3 vCardW; varying vec2 vCardK; uniform vec4 uLfWatch; uniform vec4 uSee; uniform float uSeeY;\n' + BARK_GLSL + '\n' + LEAF_GLSL + '\n' + STONE_GLSL + '\n' + FL.CARD_GLSL)
         .replace('#include <color_fragment>', [
           '#include <color_fragment>',
           // (the slopes of things across the screen are taken here, outside any branch, where they are always right)
@@ -2028,6 +2031,8 @@
           // a spray of leaves (flora.js): which of the pixel is leaf, and its colour. It is not drawn right in front of the
           // lens, nor between the lens and whoever it is following (uLfWatch), so nobody up a tree or walking under one is
           // lost behind its leaves; and as a tree burns its leaves go, first here and there and then nearly all of them.
+          // a tall stone the lens looks through (W.seeThrough)
+          'if (vBark < -0.5 && uSee.w > 0.01 && vBarkP.y > uSeeY && distance(vBarkP.xz, uSee.xy) < uSee.z && cardDots(gl_FragCoord.xy) < uSee.w * 0.975) discard;',
           'vec3 cdT = texture2D(uCards, vCuv).rgb; float cdA = cardCut(cdT, vCuv);',
           'if (cdOn) {',
           // (first the gaps between the leaves, which are most of a card: nothing more is worked out for them)
