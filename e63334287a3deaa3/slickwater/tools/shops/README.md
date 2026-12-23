@@ -50,4 +50,4 @@ A picture is 3 m by 1.5; its number is the `display` of KINDS in `js/city/shopfr
 - The City's storefront register gives numbers of shops and of vacant ones. Its trades are mixed up and are not used.
 - Everything here is measured from `x0, z0`, which is a front's **right** end as you stand before it; the game lays shops out from the left. `build.py` turns the order round once, when it writes.
 - `byhand.json` is for a shop that somebody knows and the lists have wrong: `[x, z on the building line, kind, why]`. It goes before everything else at that spot.
-- `ironfloors.py` makes `ironfloors.json`: how high the shop floor of SoHo's iron fronts really is, from the laser scan of 2017 (`tools/photos/scan.py floors`, credit in `credits/city.md`). Nothing in the game reads it yet; the fronts are drawn at 5 m.
+- `ironfloors.py` makes `ironfloors.json`: how high the shop floor of SoHo's iron fronts really is, from the laser scan of 2017 (`tools/photos/scan.py floors`, credit in `credits/city.md`). `js/city/landmarks/villageironfloors.js` puts these heights on the houses (`q.g`), and `hand()` in `shopfront.js` follows them.
