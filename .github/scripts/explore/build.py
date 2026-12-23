@@ -190,6 +190,9 @@ for typ in('land_use','infrastructure','land','water'):
             q=q.simplify(0.25); areas.append(['grass' if k=='bed' and q.area>260 else k,[ [[R1(x),R1(y)] for x,y in rr.coords[:-1]] for rr in [q.exterior,*q.interiors]]])
             if k=='water' and hasattr(T,'LEVEL'): z=T.LEVEL(q,ground,Z0); up=isinstance(z,tuple); z=z[0] if up else z; areas[-1]+=[R2(z)] if z is not None else []; big.append((q,z)) if z is not None and not up else None   # (level,) stands for a raised basin: the ground stays as it is
 areas=[a for i,a in enumerate(areas) if a not in areas[:i]]+T.AREAS   # some ponds are listed twice
+for x,y,r,w in getattr(T,'JOIN',[]):   # sheets of water the map keeps a few metres apart, under a bridge: the smaller one runs on to the other
+    c=Point(x,y).buffer(r); L_=sorted([(i,Polygon(a[1][0],a[1][1:])) for i,a in enumerate(areas) if a[0]=='water' and len(a)>2 and Polygon(a[1][0]).intersects(c)],key=lambda e:e[1].area); U_=unary_union([g for _,g in L_]); fill=U_.buffer(w,join_style=2).buffer(-w-0.2,join_style=2).buffer(0.2).difference(U_.buffer(-0.05)).intersection(c)
+    i,g=L_[0]; g=unary_union([g,fill.buffer(0.15)]).difference(unary_union([o for _,o in L_[1:]])); g=max(getattr(g,'geoms',[g]),key=lambda e:e.area).simplify(0.2); areas[i][1]=[[[R1(u),R1(v)] for u,v in rr.coords[:-1]] for rr in [g.exterior,*g.interiors]]; big.append((g,areas[i][2]))
 pts=[]
 for s in load(pl,'infrastructure'):
     if s['g'].geom_type=='Point' and Wb.contains(s['g']) and s['class'] in('artwork','bench','fountain','bicycle_parking','fire_hydrant','post_box','bus_stop','flagpole','traffic_signals'): pts.append([s['class'],R1(s['g'].x),R1(s['g'].y)]+([nm(s)] if nm(s) else []))
@@ -230,7 +233,9 @@ for ring_,how in getattr(T,'FLAT',[]):   # building sites and the like: smoothed
 for pts,side,deep,foot in getattr(T,'RETAIN',{}).values():   # walls that hold up a bank (built in landmarks.js): the ground is let down to the wall's foot, from a little in front of it to `deep` metres behind it, and the wall's own cap covers the gap
     l=LineString(pts); I=near_(l.buffer(deep+1),0); P=np.stack([gx[I],gy[I]],1); s_=shapely.line_locate_point(l,shapely.points(P)); a_=shapely.get_coordinates(shapely.line_interpolate_point(l,np.maximum(s_-0.05,0))); b_=shapely.get_coordinates(shapely.line_interpolate_point(l,np.minimum(s_+0.05,l.length))); t_=b_-a_; t_/=np.linalg.norm(t_,axis=1,keepdims=True)+1e-9; n_=np.stack([-t_[:,1],t_[:,0]],1)*side; q_=(a_+b_)/2; d_=((P-q_)*n_).sum(1); off=np.abs(((P-q_)*t_).sum(1)); m=(d_>-1.7)&(d_<deep)&(off<0.6)
     J=(I[0][m],I[1][m]); Z[J]=(ground(q_[m,0]-n_[m,0]*3.2,q_[m,1]-n_[m,1]*3.2)-Z0) if foot is None else foot
-for g,z in big:
+by_={}
+for g,z in big: by_.setdefault(z,[]).append(g.buffer(0.1))
+for g,z in [(g,z) for z,l in by_.items() for u in [unary_union(l)] for g in getattr(u,'geoms',[u])]:      # sheets at one level that touch are one: no bank between them
     I=near_(g,8); d=dist_in(g,shapely.points(gx[I],gy[I])); h_=Z[I]; Z[I]=np.where(d>0,z-np.minimum(d*0.7,1.4),np.where(d>-6,np.clip(h_,z+np.minimum(-d*0.15,0.25),np.maximum(z+0.3,z-d*0.9)),h_))
 q=np.round(Z*100).astype(np.int32)
 dl=np.diff(np.concatenate([np.zeros((ny,1),int),q],1),axis=1); dl[:,0]=np.diff(np.concatenate([[0],q[:,0]])); assert abs(dl).max()<32767

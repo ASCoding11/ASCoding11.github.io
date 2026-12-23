@@ -36,6 +36,7 @@ def trees(t):
 def LEVEL(g,ground,z0):            # still water: how high it stands, from the survey, for anything bigger than a fountain
     if -130<g.centroid.x<90 and -780<g.centroid.y<-650 and g.area<300: return (float(fdr_floor(g.centroid.x))+0.27,)
     if g.area<1000: return None
+    if g.area>400000 or g.centroid.x>800 and g.centroid.y<-600: return -0.27      # the Potomac, the Tidal Basin and its outlet: one level, so they meet under the bridges
     c=g.buffer(-3); p=[c.representative_point()]+[q for q in [g.centroid] if c.contains(q)]
     import numpy as np; x0,y0,x1,y1=c.bounds; r=np.random.default_rng(1); P=[(x,y) for x,y in zip(r.uniform(x0,x1,900),r.uniform(y0,y1,900)) if c.contains(type(p[0])(x,y))]
     h=ground([q[0] for q in P],[q[1] for q in P])-z0; return float(np.median(h))
@@ -63,6 +64,7 @@ _oval=_west+_east+_se[::-1]+_sw[::-1]
 def _wwii(x,y,z): return _n.where((_n.abs(x-189)<22)&(_n.abs(y)<36),z,-1.75)
 FLAT+=[(_oval,_wwii),(_box(224,259,-16.6,18.2),_down(0.5)),(_c(646,8.4,33),9.8)]
 FLAT+=[(_c(532.4,-892.3,30),4.0),(_box(508,558,-866,-852),3.4),(_box(501,565,-854,-838),_down(0.8)),(_box(503,563,-836,-824.6),_down(0.5)),(_c(-69,-200.4,8.5),1.0)]
+JOIN=[(160,-1085,75,9),(828,-738,50,16)]      # x, y, how far round it, half the widest gap
 # walls that hold up a bank: the line of the wall, which side is high (1 left, -1 right), how far behind it the ground is let down, the height of its foot
 RETAIN=dict(viet=([(-487.2,156.4),(-433.8,209.7),(-359.8,196.6)],1,2.7,None),mlkn=([(-168.6,-306.5),(-157.8,-322.5),(-148.0,-335.9),(-141.5,-334.2),(-135.1,-329.0),(-128.1,-324.7),(-122.5,-321.9),(-116.7,-319.6),(-109.5,-317.2),(-101.9,-315.3),(-94.6,-314.2),(-87.2,-313.7),(-80.5,-313.9),(-74.2,-314.7),(-68.3,-315.7)],1,2.7,None),
   mlks=([(-181.5,-327.5),(-170.2,-333.9),(-154.6,-343.2),(-155.9,-349.2),(-158.8,-353.4),(-161.9,-359.5),(-165.2,-365.9),(-167.7,-372.0),(-169.8,-378.2),(-171.4,-385.8),(-172.2,-391.3),(-172.8,-397.6),(-172.9,-404.1),(-172.3,-411.0)],-1,2.7,None),
@@ -85,4 +87,5 @@ _A=lambda k,r:[k,[[[round(float(x),2),round(float(y),2)] for x,y in r[:-1]]]]
 AREAS+=[_A('paved',_c(646,8.4,38)),_A('paved',_c(532.4,-892.3,31)),_A('paved',_c(-396.5,-185.4,11)),_A('paved',_c(-69,-200.4,11))]
 AREAS+=[['paved',[[[x,y] for x,y in _oval]]],['paved',[[[-156.4,-345.8],[-146.8,-335.4],[-127,-347],[-119,-357],[-124.5,-366],[-137.5,-367.5],[-153.5,-354]]]]]
 AREAS+=[['paved',[[[x,y] for x,y in FDR+_plaza[::1]]]]]
+FLAT+=[(_c(-497.7,333.6,5.4),5.05)]; AREAS+=[_A('paved',_c(-497.7,333.6,5.8))]
 FLAT+=[([(96,-767),(73,-768),(61,-763),(44,-751.5),(31.5,-746),(19.5,-734.5),(14.5,-727.5),(5.6,-725.5),(-7,-714),(-26,-717.5),(-37,-708),(-49,-700.5),(-55,-694.5),(-64,-683),(-73,-683.5),(-82.5,-675),(-86.5,-660),(-99,-643),(-118,-631)]+_plaza,lambda x,y,z:fdr_floor(x))]

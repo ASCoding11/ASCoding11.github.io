@@ -13,12 +13,12 @@
   // near-white tints: the colour of the season is laid over them, tree by tree
   const T0 = [[1, 1, 1], [1.0, 0.92, 0.78], [0.9, 1.0, 0.95], [1, 0.97, 0.86]];
   const broad = o => Object.assign({ levels: 4, kids: [5, 3, 3, 3], ratio: 0.73, taper: 0.6, up: 0.13, tints: T0, leaf: 'leaf' }, o);
-  // sheet: which picture of leaves it wears (0 elm, 1 maple, 3 oak, 4 needles)
+  // sheet: which picture of leaves it wears (0 elm, 1 maple, 3 oak, 4 needles, 5 blossom in spring and elm the rest of the year)
   F.KINDS = [
     { id: 'maple', sheet: 1, sp: broad({ h: 17, trunk: 0.29, fork: 0.27, spread: [0.5, 0.6, 0.75, 0.9], up: 0.14, droop: 0.12, ratio: 0.72, leaves: 5.0, card: 1.4 }) },
     { id: 'elm', sheet: 0, sp: broad({ h: 24, trunk: 0.4, fork: 0.3, spread: [0.4, 0.52, 0.72, 0.85], droop: 0.2, leaves: 4.6, card: 1.55 }) },
     { id: 'oak', sheet: 3, sp: broad({ h: 21, trunk: 0.4, fork: 0.26, spread: [0.6, 0.62, 0.78, 0.9], up: 0.1, droop: 0.1, ratio: 0.74, leaves: 4.6, card: 1.5, taper: 0.62 }) },
-    { id: 'small', sheet: 0, sp: broad({ h: 7, trunk: 0.13, fork: 0.2, spread: [0.75, 0.7, 0.8], levels: 3, kids: [6, 4, 3], ratio: 0.68, droop: 0.05, leaves: 7, card: 0.85 }) },
+    { id: 'small', sheet: 5, sp: broad({ h: 7, trunk: 0.13, fork: 0.2, spread: [0.75, 0.7, 0.8], levels: 3, kids: [6, 4, 3], ratio: 0.68, droop: 0.05, leaves: 7, card: 0.85 }) },
     { id: 'pine', sheet: 4, fir: { h: 17, r: 3.4 } }
   ];
   // the colours of a kind in a season: [colour, share]
@@ -38,8 +38,8 @@
     },
     spring: {
       maple: [[[0.20, 0.27, 0.05], 3], [[0.24, 0.26, 0.06], 2]], elm: [[[0.19, 0.27, 0.06], 1], [[0.16, 0.25, 0.05], 1]], oak: [[[0.21, 0.24, 0.07], 1], [[0.17, 0.23, 0.05], 1]],
-      cherry: [[[0.74, 0.60, 0.62], 4], [[0.76, 0.66, 0.66], 4], [[0.68, 0.46, 0.51], 2]],
-      small: [[[0.62, 0.40, 0.44], 3], [[0.70, 0.62, 0.60], 3], [[0.58, 0.28, 0.38], 1], [[0.18, 0.26, 0.05], 2]], pine: [[[0.06, 0.105, 0.045], 1], [[0.075, 0.12, 0.05], 1]], grass: [0.9, 0.95, 0.8], leafy: 0
+      cherry: [[[0.66, 0.53, 0.55], 4], [[0.68, 0.59, 0.59], 4], [[0.61, 0.41, 0.46], 2]],
+      small: [[[0.58, 0.37, 0.41], 3], [[0.64, 0.57, 0.55], 3], [[0.58, 0.28, 0.38], 1]], pine: [[[0.06, 0.105, 0.045], 1], [[0.075, 0.12, 0.05], 1]], grass: [0.9, 0.95, 0.8], leafy: 0
     }
   };
 

@@ -157,8 +157,8 @@
     ],
     bronze: [
       'Surf surf(vec2 uv){ Surf s; float n = fbm(uv * 9.0, vec2(9.0)), f = fbm(uv * 60.0, vec2(60.0)), p = smoothstep(0.50, 0.92, 0.55 * fbm(uv * vec2(14.0, 4.0) + 9.0, vec2(14.0, 4.0)) + 0.45 * fbm(uv * 26.0, vec2(26.0)));',
-      '  s.h = f * 0.0012 + n * 0.001; vec3 c = mix(lin(vec3(0.34, 0.235, 0.13)), lin(vec3(0.20, 0.145, 0.09)), n); c = mix(c, lin(vec3(0.30, 0.42, 0.37)), p * 0.55);',
-      '  s.col = c; s.rough = mix(0.36, 0.7, p) + 0.12 * f; s.metal = mix(0.95, 0.35, p); s.ao = 1.0; return s; }'
+      '  s.h = f * 0.0012 + n * 0.001; vec3 c = mix(lin(vec3(0.40, 0.31, 0.215)), lin(vec3(0.27, 0.21, 0.15)), n); c = mix(c, lin(vec3(0.33, 0.39, 0.35)), p * 0.4);',
+      '  s.col = c; s.rough = mix(0.40, 0.68, p) + 0.12 * f; s.metal = mix(0.62, 0.3, p); s.ao = 1.0; return s; }'
     ],
     gold: [
       'Surf surf(vec2 uv){ Surf s; float n = fbm(uv * 30.0, vec2(30.0)); s.h = n * 0.0005; s.col = vec3(1.0, 0.72, 0.27) * (0.85 + 0.2 * n); s.rough = 0.24 + 0.2 * n; s.metal = 1.0; s.ao = 1.0; return s; }'
@@ -248,7 +248,7 @@
     ],
     pale: [   // pale granite, a touch of pink in it, in big slabs
       'Surf surf(vec2 uv){ Surf s; vec2 ed, sz; vec3 b = blocks(uv, 4.0, 2.0, 0.0, 0.0, ed, sz); float jd = min(ed.x, ed.y) * SIZE, m = smoothstep(0.002, 0.006, jd), sp = fbm3(uv * 150.0, vec2(150.0)), sp2 = fbm3(uv * 110.0 + 9.0, vec2(110.0)), n = fbm(uv * 4.0 + b.z * 5.0, vec2(4.0)), st = fbm(uv * vec2(9.0, 7.0) + 3.0, vec2(9.0, 7.0));',
-      '  s.h = m * 0.0035 + sp * 0.0004; vec3 c = lin(vec3(0.735, 0.695, 0.665)); c = mix(c, lin(vec3(0.84, 0.81, 0.79)), smoothstep(0.5, 0.8, sp) * 0.6); c = mix(c, lin(vec3(0.42, 0.39, 0.385)), smoothstep(0.62, 0.8, sp2) * 0.42); c *= (0.86 + 0.24 * n) * (0.93 + 0.13 * b.z) * mix(0.55, 1.0, m); c *= 1.0 - smoothstep(0.52, 0.85, st) * 0.14;',
+      '  s.h = m * 0.0035 + sp * 0.0004; vec3 c = lin(vec3(0.735, 0.695, 0.665)); c = mix(c, lin(vec3(0.84, 0.81, 0.79)), smoothstep(0.5, 0.8, sp) * 0.6); c = mix(c, lin(vec3(0.42, 0.39, 0.385)), smoothstep(0.62, 0.8, sp2) * 0.42); c *= 0.74 * (0.84 + 0.26 * n) * (0.88 + 0.22 * b.z) * mix(0.42, 1.0, m); c *= 1.0 - smoothstep(0.50, 0.82, st) * 0.18;',
       '  s.col = c; s.rough = 0.80 + 0.12 * sp; s.metal = 0.0; s.ao = mix(0.65, 1.0, m); return s; }'
     ],
     steel: [   // cast steel, left out in the weather
@@ -543,6 +543,21 @@
       for (var j = 0; j < 9; j++) { var f = (j + 0.3) / 9, y = s * (0.97 - f * 0.86), r = s * (0.44 - 0.3 * f) * (0.85 + rnd() * 0.25); twig(s / 2, y, s / 2 - r, y - r * 0.62, s * 0.05, 26); twig(s / 2, y, s / 2 + r, y - r * 0.62, s * 0.05, 26); }
       twig(s / 2, s, s / 2, s * 0.03, s * 0.055, 60);
     }, 'rgb(170,180,160)');
+    if (kind === 5) return sheet(Q > 0 ? 1024 : 512, function (ctx, alpha, cell, s, rnd) {   // blossom: bunches of five-petalled flowers along bare twigs
+      function flower(x, y, r, tilt, v) {
+        var a0 = rnd() * 6.283, p; ctx.save(); ctx.translate(x, y); ctx.rotate(rnd() * 6.283); ctx.scale(1, tilt);
+        for (p = 0; p < 5; p++) { var a = a0 + p * 1.2566, px = Math.cos(a) * r * 0.52, py = Math.sin(a) * r * 0.52, w = Math.min(255, Math.round(v * (0.9 + rnd() * 0.16))); ctx.fillStyle = alpha ? '#fff' : 'rgb(' + w + ',' + Math.round(w * 0.985) + ',' + Math.round(w * 0.99) + ')'; ctx.beginPath(); ctx.ellipse(px, py, r * 0.5, r * 0.37, a, 0, 6.283); ctx.fill(); }
+        if (!alpha) { ctx.fillStyle = 'rgba(196,92,112,0.55)'; ctx.beginPath(); ctx.arc(0, 0, r * 0.2, 0, 6.283); ctx.fill(); ctx.fillStyle = 'rgb(236,206,128)'; for (p = 0; p < 5; p++) { var b = a0 + p * 1.2566 + 0.6; ctx.fillRect(Math.cos(b) * r * 0.3 - r * 0.045, Math.sin(b) * r * 0.3 - r * 0.045, r * 0.09, r * 0.09); } }
+        ctx.restore();
+      }
+      var n = far ? 15 : 12, t, i, j;
+      for (t = 0; t < n; t++) {
+        var a = t * 2.4 + cell * 1.7 + rnd() * 0.7, r1 = s * (0.09 + 0.34 * Math.sqrt((t + rnd()) / n)) * (0.8 + rnd() * 0.25), sx = s / 2 + (rnd() - 0.5) * s * 0.16, sy = s / 2 + (rnd() - 0.5) * s * 0.16, x1 = s / 2 + Math.cos(a) * r1, y1 = s / 2 + Math.sin(a) * r1;
+        ctx.strokeStyle = alpha ? '#fff' : '#3a2f2a'; ctx.lineWidth = s * 0.006; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo((sx + x1) / 2 + (rnd() - 0.5) * s * 0.1, (sy + y1) / 2 + (rnd() - 0.5) * s * 0.1, x1, y1); ctx.stroke();
+        var m = 4 + Math.floor(rnd() * 3), fr = s * (far ? 0.017 : 0.0235);
+        for (i = 0; i < m; i++) { var f = 0.15 + 0.85 * (i + 0.5) / m, px = sx + (x1 - sx) * f + (rnd() - 0.5) * s * 0.05, py = sy + (y1 - sy) * f + (rnd() - 0.5) * s * 0.05, q = (far ? 9 : 6) + Math.floor(rnd() * 4); for (j = 0; j < q; j++) { var e = rnd() * 6.283, d = Math.sqrt(rnd()) * s * 0.045; flower(px + Math.cos(e) * d, py + Math.sin(e) * d, fr * (0.8 + rnd() * 0.4), 0.55 + rnd() * 0.45, 150 + 105 * Math.pow((j + 1) / q, 0.7)); } }
+      }
+    }, 'rgb(214,206,208)');
     return sheet(Q > 0 ? 1024 : 512, function (ctx, alpha, cell, s, rnd) {
       // twigs of every length going every way, so the edge of a cluster is ragged leaf by leaf and never star-shaped
       var n = far ? 17 : 14, t, i;
@@ -684,13 +699,14 @@
    * Rooms: places under a roof, where the sky's light thins out with the distance from the way in, and floodlights that
    * come on at dusk. place.js lists them: { box: [x0, x1, y0, y1] on the map or disc: [x, y, r], h: [low, high] heights,
    * dark: how much sky is left at the back, way: [x, y] where the light comes in, reach: how fast it falls off (m),
-   * lamp: [x, y, height, strength, how far it carries] } or, for a flood, { disc, h, flood: [strength at the foot, share left at the top] }.
+   * lamp: [x, y, height, strength, how far it carries] } or, for a flood, { disc, h, flood: [strength at the foot, share left at the top],
+   * reach: over how many metres it fades at its edge }. Floods come after the rooms, and stay out of them.
    */
   let ROOMS = [];
   S.rooms = (three, list) => {
     ROOMS = list || []; const V4 = three.Vector4, v = f => ({ value: ROOMS.map(r => new V4(...f(r))) }); if (!ROOMS.length) return;
     U.uRmA = v(r => r.box ? [r.box[0], -r.box[3], r.box[1], -r.box[2]] : [r.disc[0], -r.disc[1], r.disc[2], 0]);
-    U.uRmB = v(r => [r.h[0], r.h[1], r.flood ? 1 : r.dark, r.reach || 8]);
+    U.uRmB = v(r => [r.h[0], r.h[1], r.flood ? 1 : r.dark, r.reach || (r.flood ? 0.3 : 8)]);
     U.uRmC = v(r => [r.way ? r.way[0] : 0, r.way ? -r.way[1] : 0, r.lamp ? r.lamp[4] : 1, (r.box ? 0 : 1) + (r.flood ? 2 : 0)]);
     U.uRmD = v(r => r.flood ? [r.flood[1], 0, 0, r.flood[0]] : r.lamp ? [r.lamp[0], r.lamp[2], -r.lamp[1], r.lamp[3]] : [0, 0, 0, 0]);
   };
@@ -698,9 +714,9 @@
   S.indoors = (x, y, z) => { let o = 1; ROOMS.forEach(r => { if (r.flood || y < r.h[0] || y > r.h[1]) return; const d = r.box ? Math.min(x - r.box[0], r.box[1] - x, -z - r.box[2], r.box[3] + z) : r.disc[2] - Math.hypot(x - r.disc[0], -z - r.disc[1]); if (d <= 0) return; const s = r.dark + (1 - r.dark) * Math.exp(-Math.hypot(x - r.way[0], -z - r.way[1]) / (r.reach || 8)); o = Math.min(o, 1 + (s - 1) * Math.min(1, d / 2)); }); return o; };
   const F_ROOM = [
     'uniform vec4 uRmA[NROOM]; uniform vec4 uRmB[NROOM]; uniform vec4 uRmC[NROOM]; uniform vec4 uRmD[NROOM]; float gRoom; vec3 gLamp;',
-    'void asRoom(vec3 p, vec3 n){ gRoom = 1.0; gLamp = vec3(0.0); for (int i = 0; i < NROOM; i++) { vec4 a = uRmA[i], b = uRmB[i], c = uRmC[i], e = uRmD[i]; if (p.y < b.x || p.y > b.y) continue; float d = mod(c.w, 2.0) > 0.5 ? a.z - distance(p.xz, a.xy) : min(min(p.x - a.x, a.z - p.x), min(p.z - a.y, a.w - p.z)); float k = smoothstep(0.0, 0.3, d); if (k <= 0.0) continue;',
-    '  if (c.w > 1.5) { gLamp += vec3(1.0, 0.86, 0.66) * k * e.w * uLit.z * uLit.z * mix(1.0, e.x, clamp((p.y - b.x) / (b.y - b.x), 0.0, 1.0)) * (0.55 + 0.45 * abs(n.x + n.z * 0.35)); continue; }',
-    '  gRoom *= mix(1.0, b.z + (1.0 - b.z) * exp(-distance(p.xz, c.xy) / b.w), k); vec3 l = e.xyz - p; float r = max(length(l), 0.3), nl = dot(n, l) / r * 0.5 + 0.5; gLamp += vec3(1.0, 0.83, 0.62) * k * e.w * nl * nl / (1.0 + r * r / (c.z * c.z)); } }'
+    'void asRoom(vec3 p, vec3 n){ gRoom = 1.0; gLamp = vec3(0.0); float ins = 0.0; for (int i = 0; i < NROOM; i++) { vec4 a = uRmA[i], b = uRmB[i], c = uRmC[i], e = uRmD[i]; if (p.y < b.x || p.y > b.y) continue; float d = mod(c.w, 2.0) > 0.5 ? a.z - distance(p.xz, a.xy) : min(min(p.x - a.x, a.z - p.x), min(p.z - a.y, a.w - p.z)); float k = smoothstep(0.0, c.w > 1.5 ? b.w : 0.3, d); if (k <= 0.0) continue;',
+    '  if (c.w > 1.5) { gLamp += vec3(1.0, 0.86, 0.66) * k * (1.0 - ins) * (1.0 - 0.72 * smoothstep(0.5, 0.95, n.y)) * e.w * uLit.z * uLit.z * mix(1.0, e.x, clamp((p.y - b.x) / (b.y - b.x), 0.0, 1.0)) * (0.55 + 0.45 * abs(n.x + n.z * 0.35)); continue; }',
+    '  ins = max(ins, k); gRoom *= mix(1.0, b.z + (1.0 - b.z) * exp(-distance(p.xz, c.xy) / b.w), k); vec3 l = e.xyz - p; float r = max(length(l), 0.3), nl = dot(n, l) / r * 0.5 + 0.5; gLamp += vec3(1.0, 0.83, 0.62) * k * e.w * mix(1.0, 0.34, uLit.z) * nl * nl / (1.0 + r * r / (c.z * c.z)); } }'
   ].join('\n');
 
   function patch(mat, o) {
@@ -760,7 +776,7 @@
       f = rep(f, '#include <aomap_fragment>', 'float gSky = asSky(vWPos, gWN); float amb = gAO * mix(0.3, 1.0, gSky) * uSkyLight; reflectedLight.indirectDiffuse *= amb; reflectedLight.indirectSpecular *= mix(gAO, 1.0, 0.3) * mix(0.28, 1.0, gSky) * uSkyLight' + (o.crown ? ' * 0.25' : '') + ';' +
         // still water mirrors the trees and walls round it, not the open sky, wherever the reflection leaves at a low angle: less of them out in the open
         (o.wet ? ' { vec3 rr = reflect(normalize(vWPos - cameraPosition), inverseTransformDirection(normal, viewMatrix)); float op = smoothstep(0.45, 0.85, gSky), ln = (0.02 + 0.62 * texture2D(uNoise, normalize(rr.xz + 1e-4) * 0.27 + 0.5).x) * mix(1.0, 0.3, op); reflectedLight.indirectSpecular *= mix(mix(vec3(0.045, 0.05, 0.036), vec3(0.2, 0.21, 0.2), op), vec3(0.72), smoothstep(ln - 0.05, ln + 0.07, rr.y)); }' : '') +
-        (ROOMS.length ? ' asRoom(vWPos, gWN); reflectedLight.indirectDiffuse = reflectedLight.indirectDiffuse * gRoom + diffuseColor.rgb * gLamp * gAO; reflectedLight.indirectSpecular *= gRoom;' : ''));
+        (ROOMS.length ? ' asRoom(vWPos, gWN); reflectedLight.indirectDiffuse = reflectedLight.indirectDiffuse * gRoom + diffuseColor.rgb * gLamp * gAO * (1.0 + 1.4 * metalnessFactor); reflectedLight.indirectSpecular *= gRoom;' : ''));
       let trans = 'totalEmissiveRadiance += 0.0;';
       if (o.mirror) {   // look the reflection up in the picture drawn from under the water (vista.js); each ripple tilts it, and beyond the ripples you can make out it is drawn out downwards
         Object.assign(sh.uniforms, o.mirror); f = rep(f, '#include <clipping_planes_pars_fragment>', '#include <clipping_planes_pars_fragment>\nuniform sampler2D uMir; uniform mat4 uMirM; uniform float uMirOn; uniform vec4 uMirP; varying float vCalm;'); v = v.replace('#include <common>', '#include <common>\nattribute float aCalm; varying float vCalm;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCalm = aCalm;');

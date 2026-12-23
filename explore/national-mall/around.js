@@ -68,6 +68,29 @@
     for (const [x, y, dg, n] of [[-811, -101, 65, 'valor'], [-823.5, -74.5, 65, 'valor'], [-821, 43, 100, 'pegasus'], [-810, 72, 100, 'pegasus']]) { const b = T.cell(x, y).b, g = Math.max(T.ground(x, y), 3.2); stand(b, x, y, g, dg); stone(b, 1.06); b.box(-2.6, -2, -3.4, 2.6, 0.7, 3.4, 'y'); b.box(-2.1, 0.7, -2.9, 2.1, 3.2, 2.9, 'y'); b.box(-2.35, 3.2, -3.1, 2.35, 3.6, 3.1); for (let i = 0; i < 9; i++) for (const e of [1, -1]) at(b, -1.9 + i * 0.475, 2.9, e * 2.92, _ => b.ball(0.13, 6)); b.move(0, 3.9, 0); b.scale(1.95); gold(b, 0.72); P.mesh(b, n, 'gold'); b.pop(); P.block(T, P.frame(x, y, dg), [[-2.6, -3.4], [2.6, -3.4], [2.6, 3.4], [-2.6, 3.4]]); }
   });
 
+  /* ==================== round the Tidal Basin: its stone walls and its three bridges ==================== */
+  X.push(T => {
+    const wl = -0.27, coping = b => set(b, 'pale', 0.86, 0.85, 0.82), face = b => set(b, 'rubble', 0.80, 0.79, 0.76), stone = (b, v) => set(b, 'pale', 0.92 * (v || 1), 0.90 * (v || 1), 0.86 * (v || 1)), W = T.place.world, edge = (x, y) => x < W[0] + 3 || x > W[1] - 3 || y < W[2] + 3 || y > W[3] - 3;
+    T.place.areas.forEach(q => { if (q[0] !== 'water' || q[2] === undefined) return; const r = q[1][0]; let a = 0; r.forEach((p, i) => { const c = r[(i + 1) % r.length]; a += p[0] * c[1] - c[0] * p[1]; }); a = Math.abs(a) / 2; if (a < 8000 || Math.abs(q[2] - 0.02) < 0.01) return;
+      const o = { wl: q[2], w: a > 60000 ? 1.8 : 1.1, low: a > 60000 ? 0.5 : 0.3, high: a > 60000 ? 1.8 : 0.9, paint: coping, face, skip: edge }; q[1].forEach((g, i) => P.shore(T, g, Object.assign({ hole: i > 0 }, o))); });
+    P.bridge(T, [188.8, -1012.0], [232.8, -1042.6], { w: 9.6, road: 5.6, h: [1.32, 1.32], rise: 0.75, n: 3, pier: 1.8, wl, arch: true, paint: stone, over: 7 });      // the Inlet Bridge, over the gates that let the river in
+P.bridge(T, [846.7, -724.9], [827.3, -760.3], { w: 12.8, road: 8.6, h: [1.52, 1.52], rise: 0.15, n: 3, pier: 1.7, wl, arch: true, paint: stone, over: 7 });      // the Outlet Bridge
+    // Fourteenth Street, up on piers over the channel, and the slip road beside it
+    [[[919.5, -632], [905.5, -677], 5.2, 5.55, 2], [[905.5, -677], [885, -722], 5.55, 5.9, 2], [[885, -722], [852.5, -780], 5.9, 6.1, 3]].forEach((q, i) => P.bridge(T, q[0], q[1], { w: 12.4, road: 11.6, h: [q[2], q[3]], n: q[4], pier: 1.3, wl, thick: 1.3, rail: true, paint: stone, over: i === 1 ? 0.5 : i ? 6 : 1 }));
+    P.bridge(T, [913, -705], [868, -785], { w: 5.4, road: 4.8, h: [4.6, 6.0], n: 4, pier: 1.2, wl, thick: 1.2, rail: true, paint: stone, over: 5 });
+    P.bridge(T, [158, -273.4], [399, -273.0], { w: 8.6, road: 6.0, h: [0.42, 0.42], rise: 0.95, n: 9, pier: 1.8, wl, thick: 0.75, rail: true, paint: stone, over: 6 });      // the Kutz Bridge, low over the north end
+  });
+
+  /* ==================== the island in Constitution Gardens: a footbridge, and a granite block for each of the 56 signers ==================== */
+  X.push(T => {
+    const wood = (b, v) => { b.set('wood'); b.tint(0.62 * (v || 1), 0.58 * (v || 1), 0.52 * (v || 1)); }, ox = -14.6, oy = 189.6, g = Math.max(1.2, T.ground(ox, oy) + 0.03);
+    P.bridge(T, [-14.75, 213.4], [-14.65, 198.6], { w: 1.75, road: 1.75, h: [T.ground(-14.7, 216) + 0.05, T.ground(-14.6, 196) + 0.05], rise: 0.25, n: 4, pier: 0.4, wl: 0.76, thick: 0.4, rail: true, top: 'wood', paint: wood, over: 1.6 });
+    const b = T.cell(ox, oy).b; stand(b, ox, oy, g, 180); set(b, 'granite', 0.62, 0.60, 0.60); b.prism(40, 7.4, 7.4, -0.8, 0, 0, 'Y'); T.decks.push([ox, oy, 7.4, g]);
+    // thirteen groups, one to a state, in two rings that open towards the water
+    const n = [3, 5, 1, 4, 4, 5, 9, 3, 4, 7, 3, 4, 4]; let k = 0; const tot = 56 + 12 * 0.7, span = 4.5; n.forEach((c, i) => { for (let j = 0; j < c; j++) { const a = PI - span / 2 + (k + 0.5 + i * 0.7) / tot * span, far = (j + i) % 2; k++; b.push(); b.turn(a); b.move(0, 0, far ? 6.35 : 5.35); set(b, 'granite', 0.86, 0.72, 0.68); const w = 0.27, h0 = far ? 0.62 : 0.40, h1 = h0 + 0.2, d = 0.3; b.quad(-w, 0, d, w, 0, d, w, h1, d, -w, h1, d); b.quad(w, 0, -d, -w, 0, -d, -w, h0, -d, w, h0, -d); b.quad(w, 0, d, w, 0, -d, w, h0, -d, w, h1, d); b.quad(-w, 0, -d, -w, 0, d, -w, h1, d, -w, h0, -d); b.quad(-w, h1, d, w, h1, d, w, h0, -d, -w, h0, -d); b.set('gold'); b.tint(0.9); const m = (h0 + h1) / 2 + 0.004; b.quad(-0.2, m + 0.03, 0.09, 0.2, m + 0.03, 0.09, 0.2, m + 0.01, 0.03, -0.2, m + 0.01, 0.03); b.quad(-0.13, m - 0.02, -0.06, 0.13, m - 0.02, -0.06, 0.13, m - 0.035, -0.105, -0.13, m - 0.035, -0.105); b.pop(); } });
+    b.pop(); T.doors.push([ox, oy], [ox, 197]);
+  });
+
   /* ==================== far off ==================== */
   const colonnade = (b, x0, x1, z, y0, y1, n, r) => { for (let i = 0; i < n; i++) b.cyl ? at(b, x0 + (x1 - x0) * (n < 2 ? 0.5 : i / (n - 1)), 0, z, _ => b.prism(8, r, r * 0.86, y0, y1, 0, '')) : 0; };
   const windows = (b, x0, x1, z, rows, gap, w) => { set(b, 'panel', 0.16, 0.18, 0.2); const n = Math.floor((x1 - x0) / gap); for (const [y, h] of rows) for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * (x1 - x0) / n; b.quad(x - w / 2, y, z + 0.06, x + w / 2, y, z + 0.06, x + w / 2, y + h, z + 0.06, x - w / 2, y + h, z + 0.06); } };
