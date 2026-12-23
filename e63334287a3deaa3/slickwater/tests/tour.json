@@ -377,5 +377,12 @@
 {"area": "chelsea", "name": "The Goelets' arches, Broadway and 20th", "at": [700, 1.7, 1985, 130, 28]},
 {"area": "chelsea", "name": "The druggist's tower, Broadway and 18th", "at": [730, 1.7, 2142, 55, 32]},
 {"area": "chelsea", "name": "The humour magazine's building, Fifth and 16th", "at": [592, 1.7, 2296, 305, 28]},
+{"area": "chelsea", "name": "The carpet store, Broadway and 19th", "at": [712, 1.7, 2060, 115, 22]},
+{"area": "chelsea", "name": "The cut corner, Broadway and 20th", "at": [700, 1.7, 1994, 300, 14]},
+{"area": "chelsea", "name": "The six ladies on Fifth", "at": [580, 20, 2238, 90, 13]},
+{"area": "chelsea", "name": "The woollen merchant's building, Fifth and 21st", "at": [592, 1.7, 1908, 232, 26]},
+{"area": "chelsea", "name": "The dry goods house, Fifth to Broadway", "at": [584, 1.7, 1833, 130, 18]},
+{"area": "chelsea", "name": "The Masons' tower, 23rd and Sixth", "at": [270, 1.7, 1765, 45, 42]},
+{"area": "chelsea", "name": "The iron store on 23rd", "at": [352, 1.7, 1764, 0, 24]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
