@@ -21,7 +21,7 @@
 
   // ------------------------------------------------------------------ where, and how likely by day, at night, in the rain
   //            by day, late (after 21), night (after 1), rain
-  var ODDS = { bench: [0.42, 0.2, 0.03, 0.03], stoop: [0.3, 0.26, 0.02, 0.02], bus: [0.8, 0.4, 0.08, 0.9], chess: [0.75, 0.08, 0, 0], wall: [0.3, 0.3, 0.05, 0.1] };
+  var ODDS = { bench: [0.42, 0.2, 0.03, 0.03], stoop: [0.3, 0.26, 0.02, 0.02], bus: [0.8, 0.4, 0.08, 0.9], chess: [0.75, 0.08, 0, 0], wall: [0.7, 0.6, 0.08, 0.15] };
   var SHARE = { bench: 0.45, stoop: 0.4, bus: 0.4, chess: 0.5, wall: 0.2 };
   function odds(kind) { var h = hour(), o = ODDS[kind], a = h >= 1 && h < 6 ? o[2] : h >= 21 || h < 1 ? o[1] : h < 8 ? (o[0] + o[2]) / 2 : o[0]; return M.lerp(a, Math.min(a, o[3]) + (kind === 'bus' ? 0.1 : 0), Math.min(1, wet() * 4)); }
   var KIND = { parkbench: 'bench', bench: 'bench', ybench: 'bench', stoop0: 'stoop', stoop1: 'stoop', shelter: 'bus', pkchess: 'chess' }, IDS = null;
@@ -49,11 +49,11 @@
   // a plain stretch of wall by the sidewalk: looked for from the middle of the sidewalk, a few tries a turn
   var _a = { x: 0, y: 0, z: 0, yaw: 0 }, walls = {}, wallN = 0;
   function wall(x, z, r) {
-    var R = RP.Roads, N = R && R.near ? R.near(x, z, Math.min(r, 70)) : []; if (!N.length) return; var e = N[Math.floor(Math.random() * N.length)].e; if (e.kind !== 'street' || !e.ok || e.L < 40) return; var n = Math.floor(Math.random() * (e.L - 24) / 12), sd = Math.random() < 0.5 ? 1 : -1, key = e.i + '_' + n * sd + (sd > 0 ? 'r' : 'l'); if (walls[key] !== undefined) return;
+    var R = RP.Roads, N = R && R.near ? R.near(x, z, Math.min(r, 70)) : []; if (!N.length) return; var e = N[Math.floor(Math.random() * N.length)].e; if (e.kind !== 'street' && e.kind !== 'park' || e.deck || e.far || e.L < 40) return; var n = Math.floor(Math.random() * (e.L - 24) / 12), sd = Math.random() < 0.5 ? 1 : -1, key = e.i + '_' + n * sd + (sd > 0 ? 'r' : 'l'); if (walls[key] !== undefined) return;
     R.at(e, 12 + n * 12 + hash(e.i, n, 3) * 6, sd * ((sd > 0 ? e.wr : e.wl) + 1.8), _a); if (Math.hypot(_a.x - G.focus.x, _a.z - G.focus.z) > 60 || !RP.City.at(_a.x, _a.z)) return; var K = RP.City.kind(_a.x, _a.z); walls[key] = null; if (++wallN > 900) { walls = {}; wallN = 0; } if (K !== 1 && K !== 6) return;
     var y = RP.W.ground(_a.x, _a.z, 1.5).y, t = _a.yaw + sd * Math.PI / 2, dx = Math.sin(t), dz = Math.cos(t), cx = Math.cos(t) * 0.45, cz = -Math.sin(t) * 0.45, d = null, i, h; if (hash(e.i, n, 5) > 0.5) { dx = -dx; dz = -dz; }
     for (var turn = 0; turn < 2 && d == null; turn++) {      // (which side of the street's line the houses are on)
-      for (i = 0; i < 5; i++) { h = RP.W.ray(_a.x + (i === 1 ? cx : i === 2 ? -cx : 0), y + (i === 3 ? 0.45 : i === 4 ? 1.75 : 1.2), _a.z + (i === 1 ? cz : i === 2 ? -cz : 0), dx, 0, dz, 7); if (!h || h.terrain || Math.abs(h.ny) > 0.2 || /glass|metal/.test(h.mat || '') || h.t < 0.9 || d != null && Math.abs(h.t - d) > 0.06) { d = null; break; } if (d == null) d = h.t; }
+      for (i = 0; i < 5; i++) { h = RP.W.ray(_a.x + (i === 1 ? cx : i === 2 ? -cx : 0), y + (i === 3 ? 0.45 : i === 4 ? 1.75 : 1.2), _a.z + (i === 1 ? cz : i === 2 ? -cz : 0), dx, 0, dz, 7); if (!h || h.terrain || Math.abs(h.ny) > 0.2 || /glass|metal|car/.test(h.mat || '') || h.box && (h.box.dyn || h.box.kind === 'car') || h.t < 0.9 || d != null && Math.abs(h.t - d) > 0.06) { d = null; break; } if (d == null) d = h.t; }
       if (d == null) { dx = -dx; dz = -dz; }
     }
     if (d == null) return; var px = _a.x + dx * (d - 0.34), pz = _a.z + dz * (d - 0.34), g = RP.W.ground(px, pz, y + 0.6).y; if (Math.abs(g - y) > 0.25 || RP.W.blocked(px - dx * 0.15, g + 0.1, pz - dz * 0.15, 0.2, 1.5)) return;

@@ -48,7 +48,7 @@
     var g = geometry(), low = !RP.R.q.shadow; gait = new T.InstancedBufferAttribute(new Float32Array(MAX * 4), 4); gait.setUsage(T.DynamicDrawUsage); g.setAttribute('aG', gait);
     mesh = new T.InstancedMesh(g, patch(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 }), 'gb-dog'), MAX); mesh.setColorAt(0, new T.Color(1, 1, 1)); mesh.count = 0; mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.name = 'dogs';
     if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-dog-shade'); }
-    lead = new T.InstancedMesh(new T.CylinderGeometry(0.006, 0.006, 1, 4, 1, true), new T.MeshStandardMaterial({ color: RP.col('#4a1c1c'), roughness: 0.8 }), MAX * 3); lead.count = 0; lead.frustumCulled = false; mesh.visible = lead.visible = false; RP.R.scene.add(mesh); RP.R.scene.add(lead);
+    lead = new T.InstancedMesh(new T.CylinderGeometry(0.006, 0.006, 1, 4, 1, true), new T.MeshStandardMaterial({ color: RP.col('#4a1c1c'), roughness: 0.8 }), MAX * 3); lead.name = 'leads'; lead.count = 0; lead.frustumCulled = false; mesh.visible = lead.visible = false; RP.R.scene.add(mesh); RP.R.scene.add(lead);
   }
 
   // ------------------------------------------------------------------ whose
