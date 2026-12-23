@@ -113,3 +113,10 @@ ol.bd{list-style:none;padding:0;margin:8px 0 16px}ol.bd li{display:grid;grid-tem
 
 .opt select{font:inherit;color:inherit;background:#fff;border:1.5px solid #cfd4e2;border-radius:8px;padding:8px 10px;min-height:44px;max-width:60%}
 .opt+.note{margin:0 0 12px}
+/* the title's small words sit on pale snow, so the snow behind them is darkened */
+.title{background:linear-gradient(to top,rgba(20,32,63,.82) 0,rgba(20,32,63,.62) 17%,rgba(20,32,63,0) 40%)}
+.panel .act{box-shadow:0 -12px 12px -2px var(--snow)}
+@media (max-height:520px){.items{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.items button{min-height:62px;padding:8px 9px 7px;font-size:14px;gap:5px}.sw{height:11px}.tabs{margin:4px 0 8px}.tabs button{padding:5px 14px}.panel h2{font-size:28px;margin-bottom:0}}
+.title .sub{text-shadow:0 1px 3px rgba(20,32,63,.9),0 0 16px rgba(20,32,63,.75)}
+@media (max-width:700px){.title{background:linear-gradient(to top,rgba(20,32,63,.84) 0,rgba(20,32,63,.68) 38%,rgba(20,32,63,0) 60%)}}
+@media (max-height:520px){.title{background:linear-gradient(to top,rgba(20,32,63,.84) 0,rgba(20,32,63,.6) 34%,rgba(20,32,63,0) 62%)}}

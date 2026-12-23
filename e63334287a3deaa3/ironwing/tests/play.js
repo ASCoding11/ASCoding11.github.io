@@ -8,15 +8,20 @@
    Everything goes through the ?test hooks (window.__IW__) and the game's own inputs, stepped without waiting.
    landing   by hand with the mouse, direct mouse and touch; what must still go wrong; the wire holds whatever you do to the
              stick; short landings still catch it; auto-land is quick, hands back control and is left alone by fighters.
+   deck      the camera stays above the deck however far up you look; the first prompts are launch and gear; the flaps go with the gear; and
+             out of rounds near home you are told how to rearm.
    helper    the mouse helper: the nose keeps up with a moving circle, hard turns hold their height, a dive at a target stays
              yours until the last safe moment, and the sea and a mountain range are still cleared with the aim held into them.
    rockets   with the HUD's rocket mark on a flak pit, a rocket from under either wing hits it, from 400 to 1,100 m.
+   bombs     a bomb lands where its ring was; with the ring on a ship under way, it hits her.
    keys      with the mouse still, the arrows and A D fly a turn that holds when you let go; with it moving, they roll as before.
-   drones    the fleet leaves Flight School's target drones to you.
+   drones    the fleet leaves Flight School's target drones to you, and the radio says which mark to put on them and what to press.
+   marks     one distance at your target, not two over each other; a base's targets are named; the compass can be read; the count of what is left reads right.
    home      in every mission that ends on a deck, an enemy on your tail and no rounds left never keeps you from auto-land.
    finish    your side cripples enemy aircraft and leaves you the finish; one nobody finishes goes in by itself.
    fight     enemy fighters can be beaten: no faster than you flat out, slower round a long turn, and only 1 / 2 / 3 on you at
-             once; a new save starts on Recruit and a saved difficulty is left alone.
+             once; a new save starts on Recruit and a saved difficulty is left alone; each difficulty
+             has better enemies than the one before.
    ending    pausing just after a win or a death still brings the results or the failed screen.
    layout    on a phone, upright (390x844 down to 360x640) and sideways (844x390, 667x375), in English and Spanish, with the longest words
              up: no control, panel or line of text lies over another or leaves the screen, also after the phone is turned; in a hard
@@ -102,6 +107,26 @@ const PARTS = {
     for (const o of [{ mode: 'touch', slope: 3.5 }, { mode: 'touch', slope: 3.5, pull: 1 }]) { r = await land(o); ok(r.end === 'landed', 'touch: a hand landing ' + JSON.stringify(o), r); }
     ok(!p.errs.length, 'no errors on touch', p.errs); await p.context().close();
   },
+  async deck(b) {
+    const p = await open(b); await start(p, 'school');
+    // the camera, on the deck, with the circle pushed up by 0 to 80 degrees
+    let r = await p.evaluate(() => { const C = IW.camera, d = IW.units.decks()[0], P = IW.player, out = []; for (const e of [0, 10, 20, 35, 50, 80]) { C.point(d.heading, e * Math.PI / 180); __IW__.render(); const c = IW.world.camera.position; out.push([e, +(c.y - d.y).toFixed(1), +c.distanceTo(P.render).toFixed(1)]); } C.point(d.heading, 0); return out; });
+    ok(r.every(x => x[1] > 1.5 && x[2] > 8), 'on the deck the camera stays above it and behind you, however far up you look', r);
+    // the prompts, from a standing start to the first climb
+    const words = () => p.evaluate(() => { for (let i = 0; i < 3; i++) __IW__.render(); const e = document.getElementById('prompt'); return e.hidden ? '' : document.getElementById('promptKey').textContent + '|' + document.getElementById('promptTx').textContent; });
+    ok(await words() === 'W|Full throttle to launch', 'waiting on the deck you are told how to launch, though the ship is under way', await words());
+    const fly = n => p.evaluate(n => { const C = IW.camera, d = IW.units.decks()[0]; IW.input.sim('thrUp', true); C.point(d.heading, 0.16); __IW__.step(n); return { up: Math.round(IW.player.pos.y - d.y), low: IW.player.low() }; }, n);
+    const seen = []; for (let i = 0; i < 24; i++) { r = await fly(30); const w = await words(); if (w && w !== seen[seen.length - 1]) seen.push(w); if (/Raise/.test(w)) break; }
+    ok(!seen.some(w => /auto-land/.test(w)) && /^G\|Raise the gear/.test(seen[seen.length - 1]) && r.up < 40, 'off the deck the first prompt is the gear, at once, and never the way back down', [seen, r]);
+    // the flaps go with the gear, and F still sets them
+    r = await p.evaluate(() => { const P = IW.player, tap = a => { IW.input.sim(a, true); __IW__.step(2); IW.input.sim(a, false); __IW__.step(1); }, out = [P.flaps]; tap('gear'); for (let i = 0; i < 20; i++) { IW.camera.point(0, 0.05); __IW__.step(30); } out.push([P.gear, P.flaps]);
+      tap('flaps'); __IW__.step(120); out.push(P.flaps); tap('gear'); __IW__.step(200); out.push([P.gear, P.flaps]); tap('flaps'); tap('flaps'); __IW__.step(200); out.push(P.flaps); tap('gear'); __IW__.step(240); out.push([P.gear, P.flaps]); tap('gear'); __IW__.step(240); tap('gear'); tap('flaps'); __IW__.step(300); out.push([P.gear, P.flaps]); return out; });
+    ok(JSON.stringify(r) === '[0.5,[0,0],0.5,[1,0.5],0,[0,0],[0,1]]', 'the flaps come in after the wheels and are half out again with them; F still sets them by hand', r);
+    // out of rounds, near home
+    r = await p.evaluate(() => { const P = IW.player, d = IW.units.decks()[0], w = d.toWorld(500, 500, -4000); __IW__.teleport(w.x, w.y, w.z, d.dir.x, 0, d.dir.z, 110); P.bombs = 0; __IW__.step(2); return 1; }); const full = await words(); await p.evaluate(() => { IW.player.ammo = 0; });
+    ok(full === '' && await words() === 'L|Out of rounds: hold to land and rearm', 'out of rounds near home, you are told how to get more', [full, await words()]);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
   async helper(b) {
     const p = await open(b);
     for (const [kind, id, v, lag, near] of [['Kestrel', 'atoll', 125, 1, 420], ['jet', 'narrows', 200, 2.2, 620]]) { await start(p, id);
@@ -128,6 +153,22 @@ const PARTS = {
     ok(!r.none && Object.values(r).every(x => x[0]), 'the mark finds the pit from 400, 700 and 1,100 m', r); ok(!r.none && Object.values(r).every(x => x[1] === 1), 'and the rocket, from either wing, hits what the mark is on', r);
     ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
+  async bombs(b) {
+    const p = await open(b); await start(p, 'dawnstrike');
+    const r = await p.evaluate(() => {
+      __IW__.god(true); const V = THREE.Vector3, P = IW.player, C = IW.combat, out = { sea: [], ship: [] }; for (const e of IW.units.planes) if (!e.isPlayer) e.gone = true; IW.save.cp = null;
+      const fall = () => { const b = C.bombs[C.bombs.length - 1]; let l = b.pos.clone(); for (let i = 0; i < 1200 && C.bombs.includes(b); i++) { l.copy(b.pos); __IW__.step(1); } return l; };
+      for (const [y, dy] of [[100, 0], [300, 0], [700, -0.5]]) { __IW__.teleport(-20000, y, -20000, 0, dy, 1, 120); const r = C.predictBomb(P); C.dropBomb(P); __IW__.teleport(-20000, 1500, -20000, 0, 0, 1, 120); const l = fall(); out.sea.push(Math.round(Math.hypot(l.x - r.p.x, l.z - r.p.z))); }
+      // a player's drop: steer the ring (as the HUD draws it) over the middle of a destroyer under way, and let go when it is there
+      const s = IW.units.ships.find(s => s.team === 'red' && s.kind === 'destroyer'), f = s.vel.clone().normalize(), side = new V(f.z, 0, -f.x); let hit = 0, lead = new V(); s.damage = (a, w, k) => { if (k === 'bomb' && a > 300) hit++; }; out.speed = +s.vel.length().toFixed(1);
+      for (const [y, h] of [[100, side], [250, side], [400, side], [250, f], [400, f], [250, f.clone().add(side).normalize()]]) {
+        const st = s.pos.clone().addScaledVector(h, -2600); __IW__.teleport(st.x, y, st.z, h.x, 0, h.z, 125); hit = 0; lead.set(0, 0, 0); let done = null;
+        for (let i = 0; i < 2400 && !done; i++) { const to = s.pos.clone().add(lead).sub(P.pos).setY(0); if (to.length() > 250) IW.camera.aim.copy(to.normalize().setY((y - P.pos.y) * 0.002)).normalize(); __IW__.step(1); const r = C.predictBomb(P); if (r && r.show) lead.copy(r.p).sub(r.show); if (r && (r.show || r.p).clone().sub(s.pos).dot(h) > 0) { C.dropBomb(P); fall(); done = 1; } }
+        out.ship.push([y, h === side ? 'beam' : h === f ? 'astern' : 'quarter', hit]); }
+      return out; });
+    ok(r.sea.every(m => m <= 9), 'a bomb lands where the ring was, level or in a dive', r.sea); ok(r.speed > 5 && r.ship.every(x => x[2] === 1), 'with the ring on a ship under way, the bomb hits her, from any side and height', r);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
   async keys(b) {
     const p = await open(b); await start(p, 'atoll');
     const fly = (keys, moving, s) => p.evaluate(([keys, moving, s]) => { __IW__.god(true); const D = 180 / Math.PI, P = IW.player; for (const e of IW.units.planes) if (!e.isPlayer) e.gone = true; __IW__.teleport(-20000, 1500, -20000, 0, 0, 1, 120); P.throttle = 1; IW.camera.mouse(moving ? 1 : 0, 0); __IW__.step(moving ? 30 : 240);
@@ -144,6 +185,32 @@ const PARTS = {
     const r = await p.evaluate(() => { __IW__.god(true); const P = IW.player, U = IW.units; P.pos.y += 0; for (let i = 0; i < 4; i++) { const cv = U.ships.find(s => s.team === 'blue'), a = i * 1.57; U.spawnPlane({ kind: 'raider', team: 'red', role: 'drone', pos: cv.pos.clone().add(new THREE.Vector3(Math.cos(a) * 900, 300, Math.sin(a) * 900)), dir: new THREE.Vector3(-Math.sin(a), 0, Math.cos(a)), home: cv.pos.clone(), ring: 900, tag: 'near' }); }
       __IW__.step(60 * 60); const left = U.byTag('near').filter(d => d.alive), hp = left.reduce((s, d) => s + d.hp, 0), n = left.length; if (left[0]) left[0].damage(500, P, 'gun'); return { left: n, hp, mine: left[0] && !left[0].alive }; });
     ok(r.left === 4 && r.hp === 88, 'a minute beside the fleet leaves four drones untouched', r); ok(r.mine, 'and your own guns still bring one down', r);
+    // flown for real from the last ring on: the radio names the mark to use and the button for it, and what falls is a target drone
+    const w = await p.evaluate(async () => { await __IW__.start('school', 0); const P = IW.player, M = IW.mission, U = IW.units, said = [], say = M.say; M.say = (who, t) => { said.push(t); return say(who, t); }; __IW__.god(true); __IW__.step(5);
+      __IW__.teleport(0, 200, 900, 0, 0, 1, 110); __IW__.step(5); for (const g of M.gates) { __IW__.teleport(g.p.x, g.p.y, g.p.z, g.n.x, g.n.y, g.n.z, 110); __IW__.step(3); } const shoot = said[said.length - 1];
+      document.getElementById('feed').innerHTML = ''; U.byTag('drone')[0].damage(500, P, 'gun'); __IW__.step(5); const feed = document.getElementById('feed').textContent; for (const d of U.byTag('drone')) d.damage(500, P, 'gun'); __IW__.step(5); M.say = say; return { shoot, feed, drop: said[said.length - 1] }; });
+    ok(/cross on the orange circle/.test(w.shoot) && /left button or Space/.test(w.shoot) && /\(B\) when the ring/.test(w.drop), 'the radio says which mark to use and what to press', w); ok(/target drone/.test(w.feed), 'and a drone shot down is called one', w.feed);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async marks(b) {
+    const p = await open(b, { vp: { width: 960, height: 540 } }); await start(p, 'school');
+    let r = await p.evaluate(async () => { __IW__.god(true); const P = IW.player; __IW__.teleport(0, 200, 900, 0, 0, 1, 110); __IW__.step(5); for (const g of IW.mission.gates) { __IW__.teleport(g.p.x, g.p.y, g.p.z, g.n.x, g.n.y, g.n.z, 110); __IW__.step(3); } const e = IW.units.byTag('drone')[1]; for (const d of IW.units.byTag('drone')) if (d !== e) d.gone = true; __IW__.step(30); const w = e.pos.clone().addScaledVector(e.dir, -700); __IW__.teleport(w.x, w.y, w.z, e.dir.x, 0, e.dir.z, 90); __IW__.step(2);
+      const g = document.getElementById('hudc').getContext('2d'), f0 = g.fillText; let rec = []; g.fillText = function (t, x, y) { if (/^[\d.,]+ k?m$/.test(t)) rec.push([t, Math.round(x), Math.round(y)]); return f0.apply(g, arguments); }; for (let i = 0; i < 3; i++) __IW__.render(); rec = []; __IW__.render(); g.fillText = f0;
+      const c = e.pos.clone().project(IW.world.camera), x = (c.x + 1) / 2 * innerWidth, y = (1 - c.y) / 2 * innerHeight; return { at: [Math.round(x), Math.round(y)], near: rec.filter(q => Math.hypot(q[1] - x, q[2] - y) < 70), all: rec.length }; });
+    ok(r.near.length === 1, 'one distance stands at your target, not two over each other', r);
+    // over a base each kind of target is named, and no two of the lines lie over each other
+    await start(p, 'reefraid'); r = await p.evaluate(() => { __IW__.god(true); const P = IW.player, U = IW.units; __IW__.teleport(-1500, 900, 8000, 0.7, 0, 0.7, 110); __IW__.step(30); for (const e of U.planes) if (!e.isPlayer) e.gone = true; const f = U.byTag('fuel')[0].pos, out = {}, g = document.getElementById('hudc').getContext('2d'), f0 = g.fillText;
+      for (const d of [6000, 3000, 1200, -3000]) { const from = f.clone().add(new THREE.Vector3(-0.5, 0.3, -0.8).multiplyScalar(d)), to = f.clone().sub(from).normalize().multiplyScalar(d < 0 ? -1 : 1); __IW__.teleport(from.x, from.y, from.z, to.x, to.y, to.z, 110); let rec = []; g.fillText = function (t, x, y) { if (/k?m$/.test(t) && t.length > 3 && g.fillStyle === '#d8ac4e') { const w = g.measureText(t).width; rec.push([t, x - w / 2, y, x + w / 2]); } return f0.apply(g, arguments); }; __IW__.render(); rec = []; __IW__.render(); g.fillText = f0;
+        out[d] = { lines: rec.map(q => q[0]), over: rec.some((a, i) => rec.some((b, j) => j > i && Math.abs(a[2] - b[2]) < 11 && a[1] < b[3] && b[1] < a[3])) }; }
+      return out; });
+    ok(/^fuel tank/.test(r[1200].lines[0]) && /^fuel tank/.test(r[3000].lines[0]) && r[6000].lines.length && r[-3000].lines.length && !Object.values(r).some(q => q.over), 'Kalder Reef: the nearest target of a kind is named, and no line lies over another', r);
+    // the compass has a dark strip behind it, so that it can be read against a bright sky
+    r = await p.evaluate(() => { __IW__.render(); const c = document.getElementById('hudc'), q = c.width / innerWidth, k = Math.min(1.25, Math.max(0.62, Math.min(innerWidth, innerHeight) / 760)), d = c.getContext('2d').getImageData(Math.round((innerWidth / 2 - 90 * k) * q), Math.round(9 * k * q), Math.round(180 * k * q), 2).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 85) n++; return +(n * 4 / d.length).toFixed(2); });
+    ok(r > 0.98, 'the compass stands on a dark strip', r);
+    // how many are left, in words that fit the number
+    r = {}; for (const id of ['atoll', 'fleetshield']) for (const l of ['en', 'es']) { await start(p, id); r[id + l] = await p.evaluate(l => { BackRoomLang.set(l); __IW__.god(true); const U = IW.units, M = IW.mission, w = IW.player.pos; __IW__.teleport(w.x, 900, w.z, 0, 0, 1, 120); __IW__.step(60 * 8); const o = M.objs.find(o => /^wave/.test(o.id)), out = [];
+      for (let i = 0; i < 9; i++) { out.push(IW.t(o.count())); const e = U.byTag('w0').find(e => e.alive && e.role !== 'fighter' && e.st !== 'egress'); if (!e) break; e.alive = false; } IW.combat.torps.push({}); out.push(IW.t(o.count())); IW.combat.torps.length = 0; BackRoomLang.set('en'); return out; }, l); }
+    const last = k => r[k].slice(-3).join(); ok(last('atollen') === '1 bomber,0 bombers,0 bombers' && last('atolles') === '1 bombardero,0 bombarderos,0 bombarderos' && last('fleetshielden') === '1 bomber,0 bombers,torpedoes running' && last('fleetshieldes') === '1 bombardero,0 bombarderos,torpedos en el agua', 'one bomber is a bomber, and with torpedoes still running the list says so', r);
     ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   async home(b) {
@@ -195,6 +262,15 @@ const PARTS = {
     let r = await run('raider', true); ok(r.speed > 130 && r.speed <= 148, 'a Raider chasing from far off is no faster than the Kestrel (148 m/s)', r);
     r = await run('ejet', true); ok(r.speed > 170, 'a Wraith jet still is', r);
     r = await run('raider', false); ok(r.degPerS > 8 && r.degPerS < 24.5, 'a Raider that keeps turning is out-turned by the Kestrel (24.5 degrees a second)', r);
+    // the difficulties: each step up has the better enemies, and Regular's first mission keeps gentler ones than its others
+    r = await p.evaluate(() => { const D = IW.TUNING.diff, up = k => D[0][k] < D[1][k] && D[1][k] < D[2][k]; return { up: ['aiAim', 'aiTurn', 'aaAim', 'dmgTaken', 'onYou'].filter(k => !up(k)), first: IW.diff().aiAim, rest: D[1].aiAim }; });
+    ok(!r.up.length && r.first < r.rest, 'Recruit, Regular, Veteran: better aim, harder turns and more damage each time; Dawn Strike on Regular is gentler than the rest', r);
+    r = await p.evaluate(() => { const D = IW.TUNING.diff, bad = []; for (const id in IW.missions.byId) { const g = Object.assign({}, D[1], IW.missions.byId[id].regular); for (const k of ['aiAim', 'aiTurn', 'aaAim']) if (g[k] < D[0][k] || g[k] > D[2][k]) bad.push(id + ' ' + k); } return bad; });
+    ok(!r.length, 'and in no mission do they aim or turn better on Recruit than on Regular', r);
+    // whom does a fighter pick with your wingman nearer to it than you are?
+    const pick = async diff => { await start(p, 'atoll', diff); return p.evaluate(() => { __IW__.god(true); const V = THREE.Vector3, U = IW.units; for (const e of U.planes) if (!e.isPlayer) e.gone = true; __IW__.teleport(-20000, 1500, -20000, 0, 0, 1, 110); __IW__.step(2); const P = IW.player, mk = (team, x, z) => U.spawnPlane({ kind: team === 'red' ? 'raider' : 'fighter', role: 'fighter', team, pos: P.pos.clone().add(new V(x, 0, z)), dir: new V(0, 0, 1) });
+      mk('blue', 300, 500); const e = mk('red', 0, 1400); e.pickTarget(); return e.tgt === P ? 'you' : 'wingman'; }); };
+    r = [await pick(0), await pick(1)]; ok(r.join() === 'wingman,you', 'on Recruit a fighter takes your wingman if he is nearer; on Regular it goes for you', r);
     ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   async ending(b) {
@@ -413,18 +489,19 @@ const PARTS = {
     // Kalder Reef, a tank at a time
     const at = () => p.evaluate(() => ({ cp: IW.mission.cp, objs: IW.mission.objs.map(o => o.id + ':' + o.state).join(' '), left: ['fuel', 'radar', 'flak'].map(t => IW.units.byTag(t).filter(e => e.alive).length).join(), air: !IW.player.grounded, menu: (IW.menus.show('title'), document.getElementById('tNowL').textContent) }));
     const burn = tag => p.evaluate(tag => { const e = IW.units.byTag(tag).find(e => e.alive); e.damage(1e6, IW.player, 'bomb', e.pos); __IW__.step(4); return IW.save.cp && JSON.parse(JSON.stringify(IW.save.cp)); }, tag);
-    await start(p, 'reefraid', 1); await p.evaluate(() => { __IW__.god(true); const w = IW.player.pos; __IW__.teleport(w.x, 700, w.z, 0, 0, 1, 130); __IW__.step(10); }); const saves = []; for (const t of ['fuel', 'fuel', 'fuel', 'radar', 'flak', 'flak', 'flak']) { const c = await burn(t); saves.push(c && c.idx); if (saves.length === 1) saves.first = c; if (saves.length === 4) saves.radar = c; }
-    ok(saves.join() === '0.3,0.6,1,1.5,1.5,1.5,2', 'Kalder Reef: every tank is kept, then the radar or the flak, then all', saves);
+    await start(p, 'reefraid', 1); await p.evaluate(() => { __IW__.god(true); const w = IW.player.pos; __IW__.teleport(w.x, 700, w.z, 0, 0, 1, 130); __IW__.step(10); }); const saves = []; for (const t of ['fuel', 'fuel', 'radar', 'flak', 'flak', 'flak']) { const c = await burn(t); saves.push(c && c.idx); if (saves.length === 1) saves.first = c; if (saves.length === 3) saves.radar = c; }
+    ok(saves.join() === '0.6,1,1.5,1.5,1.5,2', 'Kalder Reef: every tank is kept, then the radar or the flak, then all', saves);
     const back = async (cp, want) => { await p.evaluate(cp => { IW.app.toMenu(); IW.save.cp = cp; IW.menus.show('title'); }, cp); await p.evaluate(() => IW.app.continueGame()); await p.waitForFunction(() => IW.state() === 'play'); await p.evaluate(() => __IW__.step(5)); const g = await at(); ok(g.cp === cp.idx && g.left === want.left && want.objs.test(g.objs) && g.air && g.menu === want.menu, want.what, g); };
-    await back(saves.first, { left: '2,1,3', objs: /fuel:active radar:active flak:active/, menu: 'Checkpoint 1 is saved.', what: 'Continue after one tank: two are left' }); await back(saves.radar, { left: '0,0,3', objs: /fuel:done radar:done flak:active/, menu: 'Checkpoint 2 is saved.', what: 'Continue with the radar down: the flak is left' });
+    await back(saves.first, { left: '1,1,3', objs: /fuel:active radar:active flak:active/, menu: 'Checkpoint 1 is saved.', what: 'Continue after one tank: one is left' }); await back(saves.radar, { left: '0,0,3', objs: /fuel:done radar:done flak:active/, menu: 'Checkpoint 2 is saved.', what: 'Continue with the radar down: the flak is left' });
     const old = (idx, dead) => ({ mission: 'reefraid', diff: 1, idx, data: { flags: { second: 1 }, time: 700, stats: { time: 0, kills: 2, killsBy: {}, shots: 300, hits: 40, damage: 80, bombs: 4, bombHits: 0, rockets: 6, rocketHits: 2, landedByHand: 0, autolands: 2, wingLost: 0, sunk: 0, destroyed: 3 }, dead } });      // as the game wrote them before
     await back(old(1, ['f1', 'f2', 'f3', 'k2']), { left: '0,1,2', objs: /fuel:done radar:active flak:active/, menu: 'Checkpoint 1 is saved.', what: 'an older checkpoint 1 opens where it was: the fuel gone, the radar and two guns left' });
+    await back(old(0.3, ['f3']), { left: '2,1,3', objs: /fuel:active radar:active flak:active/, menu: 'Checkpoint 1 is saved.', what: 'one kept when there were three tanks, with the third burnt: both are still to do' });
     await back(old(2, ['f1', 'f2', 'f3', 'r1', 'k1', 'k2', 'k3']), { left: '0,0,0', objs: /land:active/, menu: 'Checkpoint 2 is saved.', what: 'an older checkpoint 2: only the way home is left' });
     // the time medals: the words and the clock agree, the shortened missions ask for the shorter time, and a medal once won is kept
     const m = await p.evaluate(() => { const o = { bad: [], min: {} }; for (const d of IW.missions.list) for (const g of d.medals) { const t = (g.text.match(/under (\d+) minutes/) || [])[1]; if (!t) continue; o.min[d.id] = +t; if (!g.ok({ time: t * 60 - 1 }) || g.ok({ time: t * 60 })) o.bad.push(d.id); }
       IW.save.missions.dawnstrike = { done: true, medal: 'gold', best: 800, diff: 1 }; return o; });
     await start(p, 'dawnstrike'); m.kept = await p.evaluate(() => { IW.mission.time = 5000; IW.mission.complete(); return IW.save.missions.dawnstrike; });
-    ok(!m.bad.length && m.min.dawnstrike === 11 && m.min.blackwater === 9 && m.min.lastlight === 9 && m.min.reefraid === 16 && m.kept.medal === 'gold' && m.kept.best === 800, 'the time medals ask for what they say; gold won under the older times is kept', m);
+    ok(!m.bad.length && m.min.dawnstrike === 11 && m.min.blackwater === 9 && m.min.lastlight === 9 && m.min.reefraid === 12 && m.kept.medal === 'gold' && m.kept.best === 800, 'the time medals ask for what they say; gold won under the older times is kept', m);
     ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   async low(b) {

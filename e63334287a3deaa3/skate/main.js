@@ -64,7 +64,7 @@ const cam = S.cam, C = { d: new T.Vector3(0, 0, 1), p: new T.Vector3(), l: new T
 function camera(dt, s, p) {
   // which way to look: along the roll on the flat, at the ramp while up on it, round behind again on the way down
   let x, z, ramp = 0; const n = s.n; if (s.st === 'air' && s.vert >= 0 || (s.st !== 'air' && n[1] < 0.55 && s.f[1] > -0.2) || s.st === 'lip') { x = s.st === 'lip' ? s.f[0] : -n[0]; z = s.st === 'lip' ? s.f[2] : -n[2]; ramp = 1; } else { x = s.f[0]; z = s.f[2]; } if (s.st === 'bail') { x = Math.sin(C.ang); z = Math.cos(C.ang); }
-  const l = Math.hypot(x, z); if (l > 0.3) { const want = Math.atan2(x, z), e = CC.wrap(want - C.ang), k = 1 - Math.exp(-dt * (ramp ? 3.4 : Math.abs(e) > 1.6 ? 4.2 : 5)); C.ang = C.snap ? want : C.ang + clamp(e * k, -dt * 5, dt * 5); }
+  const l = Math.hypot(x, z); if (l > 0.3) { let want = Math.atan2(x, z); const w = dt > 0 && !C.snap && s.st === 'ground' && !ramp ? clamp(CC.wrap(want - (C.head == null ? want : C.head)) / dt, -3, 3) : 0; C.head = want; C.lead = C.snap ? 0 : lerp(C.lead || 0, w, 1 - Math.exp(-dt * 6)); want += C.lead * 0.13; /* look into the turn, not at where you came from */ const e = CC.wrap(want - C.ang), k = 1 - Math.exp(-dt * (ramp ? 3.4 : Math.abs(e) > 1.6 ? 4.6 : 6.2)); C.ang = C.snap ? want : C.ang + clamp(e * k, -dt * 5, dt * 5); }
   const vt = s.st === 'air' && s.vert >= 0 ? 1 : 0, lipY = vt ? s.takeoff[1] : 0; C.vt = C.snap ? 0 : lerp(C.vt || 0, vt, 1 - Math.exp(-dt * 4)); C.over = C.snap ? 0 : lerp(C.over || 0, vt ? clamp(p[1] - lipY, 0, 8) : 0, 1 - Math.exp(-dt * 6)); const sp = s.speed(), tall = innerHeight > innerWidth, dist = (tall ? 5.6 : 4.3) + sp * 0.06 + ramp * 1.3 + C.over * 0.34, up = 1.95 + ramp * 0.8 + C.over * 0.12, hy = p[1]; C.y = C.snap ? hy : lerp(C.y, hy, 1 - Math.exp(-dt * (hy < C.y ? 10 : 7)));
   C.dist = C.snap ? dist : lerp(C.dist, dist, 1 - Math.exp(-dt * 3)); V.set(p[0], C.y + 1.15, p[2]); V2.set(p[0] - Math.sin(C.ang) * C.dist, C.y + up, p[2] - Math.cos(C.ang) * C.dist);
   const h = G.B.w.ray(V.x, V.y, V.z, V2.x - V.x, V2.y - V.y, V2.z - V.z); if (h) { const k = Math.max(0.22, h.t - 0.07); V2.lerpVectors(V, V2, k); V2.y += (1 - k) * 0.9; } const u = G.B.w.under(V2.x, V2.y + 1.2, V2.z, 2); const drop = u ? clamp(u.y - p[1], 0, 2.5) : 0; /* dropping in: look over the rim, not at it */ C.rim = C.snap ? 0 : lerp(C.rim || 0, drop, 1 - Math.exp(-dt * 9)); if (u && V2.y < u.y + 0.4 + C.rim) V2.y = u.y + 0.4 + C.rim;
@@ -78,7 +78,7 @@ function menuCamera(t) {
 
 // ---------- starting things ----------
 function begin(mode, L, o) {
-  o = o || {}; load(L); clearSkaters(); hideShow(); back = []; G.mode = mode; G.over = false; G.paused = false; G.t = 0; G.acc = 0; G.lesson = null; G.match = o.match || null; G.left = mode === 'run' ? 120 : mode === 'battle' && G.match.mode === 'score' ? 120 : 0; G.lastSec = -1;
+  o = o || {}; load(L); clearSkaters(); hideShow(); back = []; G.mode = mode; G.over = false; G.paused = false; G.t = 0; G.acc = 0; G.lesson = null; G.match = o.match || null; G.left = mode === 'run' ? 120 : mode === 'battle' && G.match.mode === 'score' ? 120 : 0; G.lastSec = -1; coachT = 0; $('tip').hidden = true;
   for (const q in S.picks) S.picks[q].visible = mode === 'run' || mode === 'free'; const n = G.match ? G.match.bots.length + 1 : 1; G.s = mySkater({ spawn: spawnAt(G.match ? G.match.slot || 0 : 0, G.match ? Math.max(n, 4) : 1) }); if (mode === 'battle' || mode === 'lesson') for (const q of G.B.w.pick) G.s.got[q.id] = 1;
   G.me = new CG.Rider(S, look(), S.low ? 0 : 1); G.run = { tr: {}, let: 0, items: 0, sig: 0, done: [], man: 0 };
   if (G.match) for (const [i, b] of G.match.bots.entries()) { const s = new CC.Skater(G.B.w, { seed: b.seed, stats: CG.CREW[b.look.crew].stats, sig: CC.SIGS[CG.CREW[b.look.crew].sig], spawn: spawnAt(i + 1, Math.max(n, 4)) }); for (const q of G.B.w.pick) s.got[q.id] = 1; G.bots.push({ id: b.id, n: b.n, s, view: new CG.Rider(S, b.look, 0), bot: new CC.Bot(s, G.B, { skill: b.skill, seed: b.seed }), score: 0, best: 0 }); }
@@ -106,7 +106,7 @@ function onEvent(e, s, mine, b) {
   if (e.t === 'hot') { CA.fx('hot'); toast(tr('Special!'), touchUI() ? tr('Tap Special in the air or near a rail') : tr('{k} in the air, or near a rail', { k: KB.short('special') })); } if (e.t === 'sig') { CA.fx('sig'); toast(tr(e.n)); G.slow = 0.55; if (G.match) G.slow = 1; }
   if (e.t === 'gap') { CA.fx('gap'); toast(tr(e.g.n), '+' + num(e.g.p)); }
   if (e.t === 'bail') { CA.fx('bail'); C.shake = 0.3; lost = { t: 1.4, v: e.lost }; for (let i = 0; i < 12; i++) FX.add(p[0], p[1] + 0.5, p[2], (Math.random() - 0.5) * 5, Math.random() * 4, (Math.random() - 0.5) * 5, 0.14, 0.5, i % 2 ? '#ff4f4a' : '#fff6e0', 9, 8); }
-  if (e.t === 'bank') bank(e, s); if (G.lesson) lessonEvent(e);
+  if (e.t === 'bank') { bank(e, s); coach(e); } if (G.lesson) lessonEvent(e);
 }
 function bank(e, s) {
   bankT = 1.5; bankV = e; CA.fx('bank', e.mult); const R = G.run; duelReport('me', e.list); if (G.mode === 'run' || G.mode === 'free' || G.mode === 'battle') { stat('max', 'combo', e.total); if (e.total > (PROG.c[G.L.id] || 0) && G.mode !== 'battle') { PROG.c[G.L.id] = e.total; saveProg(); } }
@@ -126,6 +126,13 @@ const STEPS = [
   { t: () => tr('Ride up the ramp, let go of {o} at the top, and hold {g} in the air.', { o: key('ollie', 'Ollie'), g: key('grab', 'Grab') }), h: 'Let go of the grab before you land, or you will bail.', ev: (e) => e.t === 'bank' && e.list.some((q) => q.k === 'grab') },
   { t: () => tr('Last one. Do any trick off the ramp and hold {k} as you come down.', { k: key('manual', 'Manual') }), h: 'That is a revert. It carries your combo from a ramp into a manual.', ev: (e) => e.t === 'revert' }
 ];
+// The coach: until a player has linked three combos, landing a single trick shows how to carry it on. Not in battles.
+let linked = store.get('linked', 0), coachT = 0;
+function coach(e) {
+  if (linked >= 3 || (G.mode !== 'run' && G.mode !== 'free')) return;
+  if (e.mult > 1) { linked++; store.set('linked', linked); coachT = 0; $('tip').hidden = true; if (linked < 3) toast(tr('Linked!'), tr('Two tricks, double points. Keep adding more.')); return; }
+  $('tip').innerHTML = `${tr('Hold {k} as you land to keep the combo going.', { k: key('manual', 'Manual') })}<small>${esc(tr('Then ollie into another trick. Each one raises the multiplier.'))}</small>`; coachT = 4.5;
+}
 function startLesson() { G.lesson = { i: 0, n: 0 }; G.lt = 0; tip(); }
 function tip() { const q = STEPS[G.lesson.i], e = $('tip'); if (!q) return; e.hidden = false; e.innerHTML = `${q.t()}<small>${esc(tr(q.h))}${q.n > 1 ? ' ' + G.lesson.n + '/' + q.n : ''}</small>`; }
 function lessonEvent(e) { const q = STEPS[G.lesson.i]; if (q && q.ev && q.ev(e)) { if (++G.lesson.n >= (q.n || 1)) stepDone(); else tip(); } }
@@ -276,6 +283,7 @@ function step() {
   const J = readInput(); if (G.over && G.mode !== 'free') { for (const k in J) J[k] = typeof J[k] === 'number' ? 0 : false; J.y = -1; }
   prevP[0] = s.p[0]; prevP[1] = s.p[1]; prevP[2] = s.p[2]; const st = s.st; s.step(J); G.t += DT; if (s.st === 'bail' && st !== 'bail') prevP = s.p.slice(); for (const e of s.ev) { onEvent(e, s, true); if (e.t === 'up' || e.t === 'fell') { prevP = s.p.slice(); C.snap = e.t === 'fell'; } if (!G.s) return; } s.ev.length = 0;
   for (const b of G.bots) { if (!G.over) b.s.step(b.bot.think()); for (const e of b.s.ev) onEvent(e, b.s, false, b); b.s.ev.length = 0; }
+  if (coachT > 0 && !G.lesson) { const wait = toastT > 0; if (!wait) coachT -= DT; $('tip').hidden = wait || coachT <= 0; } // the tip waits for the big words to clear
   if (G.lesson) { G.lt += DT; const q = STEPS[G.lesson.i]; if (q && q.ok && q.ok(null, s)) stepDone(); }
   if (G.over) return; if (G.mode === 'run' || m && m.mode === 'score') { G.left -= DT; const c = Math.ceil(G.left); if (c !== G.lastSec && c <= 5 && c > 0) CA.fx('tick'); G.lastSec = c; if (G.left <= 0 && (!s.combo || G.left < (m ? -5 : -14))) { if (s.combo) s.bank(); for (const e of s.ev) onEvent(e, s, true); s.ev.length = 0; if (m) endMatch(); else endRun(); } } // time's up, but a combo you are in the middle of may finish
   if (G.duel) { if (!online() || NET.host()) if (G.duel.tick(now())) duelChanged(); if (G.duel.d.ph === 'over') endMatch(); }

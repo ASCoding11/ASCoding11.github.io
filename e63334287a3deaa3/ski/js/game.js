@@ -1,7 +1,7 @@
 /*
  * Powder Flip: the game. Steps the core 120 times a second, draws it, listens to keys, touch and pads, and runs the screens.
  * Saved in this browser as powderflip:v1 = { v: 1, best: { s, d, n, p }, runs, done: { <goal id>: 1 }, kit: { r, o, s }, told: { <hint>: 1 },
- * day: { <YYYYMMDD>: best score } (the last 10), set: { gfx, music, sfx, calm } }.
+ * day: { <YYYYMMDD>: best score } (the last 10), set: { gfx, music, sfx, calm }, slow: steps down that Auto graphics has taken }.
  * powderflip:test holds the testers' switch while the game is a preview.
  */
 (function () {
@@ -11,7 +11,7 @@
   const COARSE = matchMedia('(pointer: coarse)').matches, REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- the save ----------
-  const KEY = 'powderflip:v1', S0 = { v: 1, best: { s: 0, d: 0, n: '', p: 0 }, runs: 0, done: {}, kit: { r: 0, o: 0, s: 0 }, told: {}, day: {}, set: { gfx: 'auto', music: 0.7, sfx: 0.9, calm: REDUCE } };
+  const KEY = 'powderflip:v1', S0 = { v: 1, slow: 0, best: { s: 0, d: 0, n: '', p: 0 }, runs: 0, done: {}, kit: { r: 0, o: 0, s: 0 }, told: {}, day: {}, set: { gfx: 'auto', music: 0.7, sfx: 0.9, calm: REDUCE } };
   let save = JSON.parse(JSON.stringify(S0)); try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 1) for (const k in S0) if (o[k] != null) save[k] = typeof S0[k] === 'object' ? Object.assign({}, S0[k], o[k]) : o[k]; } catch (e) {}
   // While the game is a preview, testers get "Unlock everything" in Settings (powderflip:test = { on, at, kit }): every skier, outfit and ski, and a start
   // in any part of the mountain. It plays on a copy of the save, so only settings are written back: no bests, goals, stats or daily scores.
@@ -25,7 +25,7 @@
   const auto = () => { let q = COARSE || (navigator.hardwareConcurrency || 4) <= 4 ? 1 : 2; if (save.slow) q = Math.max(0, q - save.slow); return q; };
   const q = Q.has('gfx') && TEST ? +Q.get('gfx') : { low: 0, medium: 1, high: 2 }[save.set.gfx] == null ? auto() : { low: 0, medium: 1, high: 2 }[save.set.gfx];
   let R; try { R = new T.WebGLRenderer({ canvas: $('gl'), antialias: q < 2, powerPreference: 'high-performance', preserveDrawingBuffer: false }); } catch (e) { $('nogl').hidden = false; $('load').hidden = true; return; }
-  R.autoClear = true; R.setClearColor(0x33466f, 1); const dpr = () => Math.min(window.devicePixelRatio || 1, [1, 1.25, 1.6][q]); R.setPixelRatio(dpr()); R.outputEncoding = T.LinearEncoding;
+  R.autoClear = true; R.setClearColor(0x33466f, 1); let res = 1; const dpr = () => Math.min(window.devicePixelRatio || 1, [1, 1.25, 1.6][q]) * res; R.setPixelRatio(dpr()); R.outputEncoding = T.LinearEncoding;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(62, 1, 0.25, 5200), U = PF.U; PF.makeTextures(Math.min(q > 1 ? 8 : q > 0 ? 4 : 1, R.capabilities.getMaxAnisotropy())); PF.setLight(0, 0, 0);
   const sky = PF.sky(q), peaks = PF.peaks(11, q), KIT = PF.World.kit(), post = q > 1 ? new PF.Post(R) : null, shadow = new PF.Shadow(R, q > 1 ? 384 : 192), trail = new PF.Trail(scene, q > 0 ? 520 : 260), pow = new PF.Powder(scene, [220, 480, 900][q]), flakes = PF.flakes([240, 700, 1300][q]); KIT.mGold = KIT.mWood; scene.add(sky, peaks, flakes);
   const skier = new PF.Skier(scene, save.kit, q); let W = null, S = null, M = null, vw = 0, vh = 0;
@@ -181,8 +181,15 @@
     U.uSkOn.value = M.placeAt(d).i === 4 ? 0 : 1; cam.updateMatrixWorld(); shadow.draw(skier); if (post) post.render(scene, cam, save.set.calm ? 0 : pl && !S.over ? smooth(20, 36, S.v) : 0); else { R.setRenderTarget(null); R.render(scene, cam); }
     A.tick(S.v, clamp(Math.abs(S.skid) * 2.6 + Math.abs(S.edge) * 0.3 + (S.brake || 0) * 0.5, 0, 1), !S.g && !S.rail, M.at(M.ice, S.d), !!S.rail, S.mult, mode === 'play' && !S.over); fr++;
   }
+  // too slow for this machine? On the title, with Graphics on Auto, step down to Medium or Low (that needs a reload). autores.js lowers the resolution
+  // during a run, but it skips frames over 250 ms, so the slowest machines get theirs here
+  let pN = -6, pT = 0, pS = 0;
+  function pace(dt) {
+    if (document.hidden || dt <= 0 || dt > 3 || (TEST && !Q.has('pace'))) return; if (++pN <= 0) return; pT += dt; if (pT < 1 || pN < 3) return; const ms = pT / pN * 1000; pT = pN = 0; pS = ms > 60 ? pS + 1 : 0; if (pS < 2) return;
+    if (mode === 'title' && q > 0 && save.set.gfx !== 'low' && save.set.gfx !== 'medium' && save.set.gfx !== 'high' && !Q.has('gfx')) { save.slow = Math.min(2, (save.slow || 0) + (ms > 130 ? 2 : 1)); store(); pS = -1e9; let ok = false; try { ok = JSON.parse(localStorage.getItem(KEY)).slow === save.slow; } catch (e) {} if (ok) location.reload(); } else if (ms > 240 && res > 0.5) { res = Math.max(0.5, res - 0.25); pS = 0; vw = 0; size(); }
+  }
   function frame(t) {
-    if (window.__pfStop) return; requestAnimationFrame(frame); if (!last) last = t; let dt = (t - last) / 1000; last = t; if (dt < 0) dt = 0; dt = Math.min(dt, 0.1); tick(dt);
+    if (window.__pfStop) return; requestAnimationFrame(frame); if (!last) last = t; let dt = (t - last) / 1000; last = t; pace(dt); if (dt < 0) dt = 0; dt = Math.min(dt, 0.1); tick(dt);
   }
   function tick(dt) {
     size(); if (mode === 'load') return; if (mode !== 'pause') tNow += dt; if (mode === 'play') { sim(dt); if (S.over) { over += dt; slow += (1 - slow) * (over > 0.5 ? 1 - Math.exp(-4 * dt) : 0); if (over > 0.95) { mode = 'over'; over = 0; $('hud').hidden = true; show('over'); } } else { teach(dt); hud(false, dt); } } else if (mode === 'over') over += dt; if (mode === 'pause') dt = 0; if (mode === 'over' && over > 6 && !dirtyShot) return; draw(dt);
