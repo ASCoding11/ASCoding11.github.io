@@ -180,6 +180,18 @@
     return R;
   };
   // o.open: the openings are left open, without glass, doors, names or awnings of ours (see V.ironBays)
+  // a shop's or a hall's door between iron columns, over the shop glass that stands there anyway (js/city/shops.js, glass()): two leaves with tall panes and a light above, in the front's own
+  // paint P; of eight, one is of dark wood, one a gallery's plain steel door; three have the bells of the floors above beside them
+  V.ironDoor = function (k, x, y, P, q) {
+    var v = q % 8, s = v === 5 ? 'vIron' : v === 2 ? 'vBrown' : P, h = 2.35, b = function (x0, x1, y0, y1, z, st) { V.slab(k, x + x0, x + x1, y + y0, y + y1, z, st || s, { z0: 0.02 }); };
+    [-1, 1].forEach(function (d) { b(d * 0.7 - 0.05, d * 0.7 + 0.05, 0, 3.05, 0.16); }); b(-0.65, 0.65, h, h + 0.12, 0.16); b(-0.65, 0.65, 2.95, 3.05, 0.16);
+    if (v === 5) { b(-0.65, 0.65, 0, h, 0.09, 'vSteel'); b(0.44, 0.48, 0.9, 1.3, 0.16, 'vIron'); b(-0.65, 0.65, 0.02, 0.2, 0.1, 'vIron'); }
+    else {
+      b(-0.65, 0.65, 0, v % 3 ? 0.62 : 0.3, 0.09); b(-0.65, 0.65, h - 0.14, h, 0.09); b(-0.1, -0.008, 0.3, h - 0.14, 0.09); b(0.008, 0.1, 0.3, h - 0.14, 0.09); b(-0.65, -0.55, 0.3, h - 0.14, 0.09); b(0.55, 0.65, 0.3, h - 0.14, 0.09);
+      if (v % 3) { b(-0.52, -0.16, 0.12, 0.5, 0.115); b(0.16, 0.52, 0.12, 0.5, 0.115); } [-0.055, 0.055].forEach(function (d) { b(d - 0.015, d + 0.015, 0.85, 1.35, 0.15, 'vSteel'); });
+    }
+    if (v % 3 === 1) { b(0.8, 0.95, 1.15, 1.5, 0.07, 'vSteel'); for (var i = 0; i < 4; i++) b(0.83, 0.86, 1.2 + i * 0.075, 1.23 + i * 0.075, 0.085, 'vIron'); }
+  };
   V.iron = function (k, o, near) {
     var len = V.front(k, o.a, o.b), n = o.n, t = o.t || 'c', c = 'i' + (o.c || 'cream'), P = c + 'P', e = o.e || 0.42, hc = o.h || 1.25, g = o.g || 5, bw = (len - 2 * e) / n, top = o.H - hc, f = (top - g) / (o.st - 1), i, j, y, x, W = c + (t === 'v' ? 'A' : t === 's' ? 'S' : t === 'w' ? 'T' : 'W'), nb = t === 'w' ? Math.max(1, Math.round(n / 3)) : n;
     if (!near) {
@@ -193,7 +205,7 @@
     var heavy = function (i) { return o.heavy ? o.heavy.indexOf(i) >= 0 : o.k && i % o.k === 0; }, pier = function (x, w, y0, y1, d) { V.slab(k, x - w / 2, x + w / 2, y0, y1, d, P, { top: false }); }, X = function (i) { return e + i * bw; };
     // the street floor: columns, a moulding, bulkheads and doors, the iron step
     for (i = 0; i <= n; i++) { x = i === 0 ? e / 2 : i === n ? len - e / 2 : X(i); if (i === 0 || i === n || heavy(i)) { pier(x, e * 0.94, 0, g - 0.7, 0.22); V.slab(k, x - e * 0.6, x + e * 0.6, 0, 0.6, 0.3, P); V.slab(k, x - e * 0.6, x + e * 0.6, g - 1.1, g - 0.7, 0.32, P, { under: true }); } else V.half(k, x, 0.17, 0.15, g - 0.7, P, { cor: t !== 'p' && t !== 'w', cap: 0.5, foot: 0.4 }); }
-    for (i = 0; i < n; i++) { x = X(i + 0.5); if ((i + (o.d || 0)) % 3 === 1 || n < 3 && i === n - 1) { if (!o.open) k.quad([x - 0.62, 0.32, 0.06], [x + 0.62, 0.32, 0.06], [x + 0.62, 2.9, 0.06], [x - 0.62, 2.9, 0.06], 'vDoor'); V.slab(k, x - 0.95, x + 0.95, 0.1, 0.32, 0.75, 'vIron'); } }
+    for (i = 0; i < n; i++) { x = X(i + 0.5); if ((i + (o.d || 0)) % 3 === 1 || n < 3 && i === n - 1) { if (!o.open) V.ironDoor(k, x, 0.32, P, Math.abs(Math.floor(o.a[0] * 7 + o.a[1] * 3)) + i * 5); V.slab(k, x - 0.95, x + 0.95, 0.1, 0.32, 0.75, 'vIron'); } }
     if (o.shop && !o.open) { var sh = o.shop; if (sh % 3 === 0 && n > 2) { V.text(k, sh === 0 ? 'ATELIER' : V.SHOPS[sh % V.SHOPS.length], len / 2, g - 0.56, 0.3, 0.1, /dark|black|olive|red/.test(c) ? 'vWhite' : 'vIron', { sp: 2.6, w: 0.8 }); } else if (sh % 3 === 1) { x = X(1) + 0.02; k.box(x, 0.62, 0.06, 0.95, g - 1.75, g - 1.0, sh % 2 ? 'vBlack' : 'vWhite', { plain: true, under: true }); k.tube([[x, g - 0.92, 0], [x, g - 0.92, 1.15]], 0.02, 3, 'vIron'); } else V.awning(k, X(0) + 0.2, X(Math.min(n, 3)) - 0.2, g - 0.9, 1.3, sh % 4 ? 'vBlack' : 'vCream', { h: 0.75, fall: 0.2 }); }
     // fire stairs, as many have them
     if (o.esc) V.escape(k, X(Math.floor(n / 2) + (n % 2 ? 0.5 : 0)), Math.min(3.4, len * 0.45), Array.apply(null, Array(o.st - 1)).map(function (v, i) { return g + i * f + 0.32; }), { s: P, bars: 0.4 });

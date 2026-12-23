@@ -184,5 +184,11 @@ TYPICAL = {
  'trib': 'furniture french coffee boutique bar cleaner school', 'ues': 'cleaner nails pharmacy italian bakery hair florist gourmet deli coffee', 'uws': 'bagel pharmacy cleaner chinese nails coffee supermarket books bar', 'har': 'bodega hair chicken barber church laundry latin pharmacy dollar phone', '*': 'deli cleaner nails pizza coffee laundry bodega hair pharmacy'}
 TYPICAL['whole'] = 'wholesale perfume wigs watches luggage hats jewelry wholesale wigs perfume coffee'   # Broadway and its side streets, 26th to 30th
 TYPICAL['cars'] = 'autobody garage autobody garage autobody gallery bodega'                               # Eleventh Avenue and west of it, 24th to 34th
+# streets that are not like the neighbourhood round them, by the name fronts have: the big crosstown streets' discount shops, the avenues' restaurants
+STREET = {
+ '14st': 'clothes phone shoes pharmacy dollar nails cosmetics electronics sandwich bank luggage barber pizza optician menswear',
+ '23st': 'nails phone optician pharmacy bagel hair deli bank cleaner shoes print clothes sandwich barber',
+ 'lexingtonav': 'shoes salad optician deli menswear pharmacy bank coffee nails jewelry sandwich cleaner florist', '3av': 'furniture bank pharmacy pub salad nails optician deli cleaner coffee bagel',
+ '2av': 'pub thai cleaner nails pizza deli chinese laundry italian bagel liquor', 'delanceyst': 'shoes clothes phone chicken pharmacy dollar menswear bodega bank luggage', 'orchardst': 'leather menswear clothes gallery bar vintage leather coffee tailor luggage'}
 FOCUS = dict(curryhill={'indian', 'spices'}, curry={'indian'}, whole={'wholesale', 'perfume', 'wigs', 'watches', 'luggage', 'hats', 'jewelry', 'cosmetics'}, cars={'garage', 'autobody'})   # these come first when a building has more names than room
 TYPICAL['garment'] = TYPICAL['garment'].replace('parkinglot ', '')
