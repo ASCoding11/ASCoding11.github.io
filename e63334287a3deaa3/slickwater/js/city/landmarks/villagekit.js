@@ -40,6 +40,7 @@
   V.body = function (k, P, H, o) {
     o = o || {}; P = L.wound(P); var n = P.length / 2, i, f = o.fronts || [];
     for (i = 0; i < n; i++) { if (f.indexOf(i) >= 0) continue; var j = (i + 1) % n, back = (o.rear || []).indexOf(i) >= 0; k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], 0, H, back ? o.rearS || 'vRear' : o.s || 'vParty', back ? { b: 4 } : null); }
+    if (!o.open) for (i = 0; i < n; i++) { var q = (i + 1) % n, m = k.m || [0, 0, 1, 0, 0], dx = P[q * 2] - P[i * 2], dz = P[q * 2 + 1] - P[i * 2 + 1], l = Math.hypot(dx, dz), x = (P[i * 2] + P[q * 2]) / 2 - dz / l * 0.12, z = (P[i * 2 + 1] + P[q * 2 + 1]) / 2 + dx / l * 0.12; if (l > 0.06) k.solid(m[0] + x * m[2] + z * m[3], m[1] - x * m[3] + z * m[2], l / 2, 0.12, -1, H, Math.atan2(-dz, dx) + Math.atan2(m[3], m[2])); }   // its walls stop you: a cut building has none of its own left
     k.cap(P, H, o.roof || 'vTar'); if (o.par !== 0) k.parapet(P, H, o.par || 0.7, o.s || 'vParty', 0.3); (o.top || []).forEach(function (t) { k.box(t[0], t[1], t[2], t[3], H, H + t[4], t[6] || o.s || 'vParty', { yaw: t[5] || 0, plain: true, top: 'vTar' }); }); return P;
   };
 

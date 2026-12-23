@@ -1927,6 +1927,50 @@
 ]
 },
 {
+"area": "chelsea",
+"name": "Fifth Avenue lofts from 16th Street",
+"at": [
+587,
+1.7,
+2300,
+340,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "West 18th Street lofts",
+"at": [
+420,
+1.7,
+2137,
+60,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Sixth Avenue, Ladies' Mile",
+"at": [
+273,
+1.7,
+1990,
+180,
+12
+]
+},
+{
+"area": "chelsea",
+"name": "The gallery street, West 26th",
+"at": [
+-930,
+1.7,
+1510,
+270,
+10
+]
+},
+{
 "area": "villages",
 "name": "Washington Square North and the arch",
 "at": [
