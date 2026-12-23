@@ -58,7 +58,9 @@ Look and measure (a server on the repo's root first: `python3 -m http.server 897
 Mistakes already made:
 
 - **Two styles with one name.** Styles are shared by all files, and the later one repaints the earlier one's buildings: Rockefeller Center turned black granite this way. Begin yours with letters of your area (`chBrick`). The console warns.
-- **Too much colour.** The brick and tar scans come out far stronger than the hex you write. Pick a greyer, darker one and look.
+- **Which colour?** A wall comes out on average in the hex you write (the scan only brings the variation), a little warmer in the sun. Red tenements on open photographs of Ninth Avenue: hue 11 to 17 degrees, (max - min) / max
+  .45 to .57 in the sun, so write bricks of about .44 (`#815548`, dark `#664239`, orange `#946653`): less looks like dust, more like toys. Which house is red, tan or pale is not for the dice: `tools/looks/check.py` compares every hand-made
+  front with what eight flights of the government's aerial photographs show, and `tile.py` gives the measured material (`tools/looks/measured.bin`) to everything that makes fronts from the tiles.
 - **Windows gone.** `k.face` laid over a wall of the shell needs `deep` around -0.1 to -0.15, or the glass in its openings lies behind that wall.
 - **A picture that is all brick or all black**: the camera stands inside a house. Take a point in the street.
 - **k.solid counts in the world's metres**, whatever `k.at` says, and takes half sizes.

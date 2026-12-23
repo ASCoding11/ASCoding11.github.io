@@ -25,7 +25,7 @@
   var L = RP.Landmarks, S = L.style, V = RP.Villages, P0 = { plain: true };
   V.LOOK = {}; function look(n, o, from) { S(n, o, from); V.LOOK[n] = Object.assign({}, V.LOOK[from] || { bay: 2.4, fh: 3.3 }, o); return n; }
   V.look = look;
-  V.WALLS = { red: ['brick', '#7b594f'], deep: ['brick', '#634a43'], orange: ['brick', '#8e6c5d'], buff: ['brickbuff', '#a09280'], tan: ['brickbuff', '#877868'], brown: ['stone', '#665248'], grey: ['stucco', '#8c8e8d'], white: ['stucco', '#c9c6bd'], cream: ['stucco', '#bcb094'], pink: ['stucco', '#b08a7e'], dark: ['stucco', '#404243'], lime: ['stone', '#b5aa94'] };
+  V.WALLS = { red: ['brick', '#815548'], deep: ['brick', '#664239'], orange: ['brick', '#946653'], buff: ['brickbuff', '#a09280'], tan: ['brickbuff', '#877868'], brown: ['stone', '#665248'], grey: ['stucco', '#8c8e8d'], white: ['stucco', '#c9c6bd'], cream: ['stucco', '#bcb094'], pink: ['stucco', '#b08a7e'], dark: ['stucco', '#404243'], lime: ['stone', '#b5aa94'] };
   V.wallset = function (c, tex, wall, mu, more) {
     var n = 'h' + c; mu = mu || '#d5d2c8'; look(n + 'W', Object.assign({ kind: 1, bay: 2.4, fh: 3.3, w: 1.04, h: 1.95, sill: 0.7, dep: 0.17, px: 1, py: 2, fr: 0.07, tex: tex, wall: wall, mu: mu, bl: 0.5, lit: 0.9, e: 0.25, rough: 0.9 }, more));
     look(n + 'G', { px: 3, py: 4, fr: 0.045 }, n + 'W'); look(n + 'A', { kind: 5 }, n + 'W'); look(n + 'L', { fh: 3.8, h: 2.6, sill: 0.42 }, n + 'W'); look(n + 'M', { fh: 3.8, h: 2.6, sill: 0.42, px: 3, py: 6, fr: 0.045 }, n + 'W'); S(n + 'P', { kind: 0 }, n + 'W'); return n;

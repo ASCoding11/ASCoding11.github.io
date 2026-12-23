@@ -47,7 +47,7 @@
     wall: '#c4baa7', sp: '#6d6c69', mu: '#8b8c8c', gl: '#ffffff', glow: 1, tiny: 0 };
   // A style belongs to the file it stands in: a name that another file uses already is kept beside it, seen by this file's landmarks (and by those of the
   // files that share its first word: chelsea, chelsea-mile). So nobody repaints anybody else's buildings; the same name twice in one file is a mistake (made from itself, S('a', { ... }, 'a'), it is a change)
-  var rows = [], KIN = {}, OWN = {}; L.STYLES = 65536; L.same = [];
+  var rows = L.looks = [], KIN = {}, OWN = {}; L.STYLES = 65536; L.same = [];
   function here() { var c = document.currentScript; return c ? c.src.replace(/[?#].*$/, '').replace(/^.*\//, '').replace(/\.js$/, '') : ''; }
   function kin(f) { return f.replace(/-.*$/, '').replace(/(kit|data|s|\d)+$/, ''); }
   function scope(f) { if (!f) return L.S; var m = kin(f); return OWN[f] || (OWN[f] = Object.create(KIN[m] || (KIN[m] = Object.create(L.S)))); }
