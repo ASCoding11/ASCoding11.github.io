@@ -18,9 +18,11 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=11').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=12').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
+  // crossings of wide streets are painted 5 to 6 m deep, not the 3.3 m of a side street (measured on aerial photos): 1.4 m of it away from the junction, 1 m toward it. e.xa, e.xb: by how much an end was moved out
+  var OUT = 1.4, IN = 1; function deep(e) { var w = e.wl + e.wr; return e.kind === 'street' && e.L > 45 && (w >= 11 || w >= 7 && /\bAv\b|^Av |Broadway|Bowery/.test(e.name)); }
 
   A.init = function () {
     var R = RP.Roads, D = A.data; if (!R.E.length) return;
@@ -33,7 +35,7 @@
     });
     R.E.forEach(function (e) {
       if (e.kind !== 'street' && !sec[e.i]) return; var x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, i; for (i = 0; i < e.P.length; i += 2) { x0 = Math.min(x0, e.P[i]); x1 = Math.max(x1, e.P[i]); z0 = Math.min(z0, e.P[i + 1]); z1 = Math.max(z1, e.P[i + 1]); }
-      e.box = [x0 - 20, z0 - 20, x1 + 20, z1 + 20]; if (!sec[e.i] && Math.max(e.f.length, e.r.length) < 3) return;
+      e.box = [x0 - 20, z0 - 20, x1 + 20, z1 + 20]; if (!sec[e.i] && Math.max(e.f.length, e.r.length) < 3 && !deep(e)) return;
       for (var x = Math.floor((x0 - 16) / TILE); x <= Math.floor((x1 + 16) / TILE); x++) for (var z = Math.floor((z0 - 16) / TILE); z <= Math.floor((z1 + 16) / TILE); z++) { var k = x + '_' + z, l = lots.get(k); if (!l) lots.set(k, l = []); l.push(e); }
     });
     // crossings the City's outlines had no paint for: [x, z, x, z] from curb to curb
@@ -42,8 +44,9 @@
     A.moved = 0; if (D && D.X && !A.lost) { var near = new Map(); R.E.forEach(function (e) { if (e.kind !== 'street' && e.kind !== 'highway') return; [0, 1].forEach(function (w) { var j = w ? e.P.length - 2 : 0, k = Math.floor(e.P[j] / 32) + '_' + Math.floor(e.P[j + 1] / 32), l = near.get(k); if (!l) near.set(k, l = []); l.push([e, w]); }); });
       D.X.forEach(function (q) {
         var x = (q[0] + q[2]) / 20, z = (q[1] + q[3]) / 20, hl = Math.hypot(q[2] - q[0], q[3] - q[1]) || 1, hx = (q[2] - q[0]) / hl, hz = (q[3] - q[1]) / hl, a = Math.floor(x / 32), b = Math.floor(z / 32), best = hl / 20, E = null, W = 0, at = 0;
-        for (var i = -1; i < 2; i++) for (var j = -1; j < 2; j++) (near.get((a + i) + '_' + (b + j)) || []).forEach(function (c) { var e = c[0]; if (!on(e, x, z) || _p.s < 0 || _p.s > e.L) return; var s = c[1] ? e.L - _p.s : _p.s, o = Math.abs(_p.o); if (s > 24 || s > e.L * 0.5 || o > best) return; R.at(e, Math.max(0.5, Math.min(e.L - 0.5, _p.s)), 0, _a); var m = R.at(e, Math.min(e.L, Math.max(0.5, _p.s) + 0.5), 0, _b), dx = m.x - _a.x, dz = m.z - _a.z, l = Math.hypot(dx, dz) || 1; if (Math.abs(dx * hx + dz * hz) / l > 0.6) return; best = o; E = e; W = c[1]; at = s; });
-        if (!E) return; var v = at + 1.7; if (W) { if (v > (E.sb || E.db)) { E.sb = v; A.moved++; } } else if (v > (E.sa || E.da)) { E.sa = v; A.moved++; } }); }
+        for (var i = -1; i < 2; i++) for (var j = -1; j < 2; j++) (near.get((a + i) + '_' + (b + j)) || []).forEach(function (c) { var e = c[0]; if (!on(e, x, z) || _p.s < 0 || _p.s > e.L) return; var s = c[1] ? e.L - _p.s : _p.s, o = Math.abs(_p.o); if (s > (q[5] ? 40 : 24) || s > e.L * 0.5 || o > best) return; R.at(e, Math.max(0.5, Math.min(e.L - 0.5, _p.s)), 0, _a); var m = R.at(e, Math.min(e.L, Math.max(0.5, _p.s) + 0.5), 0, _b), dx = m.x - _a.x, dz = m.z - _a.z, l = Math.hypot(dx, dz) || 1; if (Math.abs(dx * hx + dz * hz) / l > 0.6) return; best = o; E = e; W = c[1]; at = s; });
+        if (!E) return; var v = at + (q[5] ? q[5] / 20 : 1.7); if (q[5]) E[W ? 'xb' : 'xa'] = 0; if (W) { if (v > (E.sb || E.db)) { E.sb = v; A.moved++; } } else if (v > (E.sa || E.da)) { E.sa = v; A.moved++; } }); }
+    R.E.forEach(function (e) { if (!deep(e)) return; if (e.sa > 0 && e.xa !== 0) { e.xa = OUT; e.sa += OUT; } if (e.sb > 0 && e.xb !== 0) { e.xb = OUT; e.sb += OUT; } });
     if (tex.value && RP.Ground.markMat) material();
   };
 
@@ -108,6 +111,19 @@
     // two crossings painted over each other (at slanting corners): the striped one stays before the plain one, the shorter before the longer
     var Z = [], dead = {}; for (i = 0; i < n; i++) { k = U[i * 64 + 8]; if (k !== 4 && k !== 14) continue; var c4 = []; for (var c = 0; c < 4; c++) c4.push(I[i * 32 + c * 8] / 64 + ox, I[i * 32 + c * 8 + 1] / 64 + oz); Z.push({ i: i, k: k, p: c4, l: Math.max(Math.hypot(c4[2] - c4[0], c4[3] - c4[1]), Math.hypot(c4[6] - c4[0], c4[7] - c4[1])) }); }
     Z.sort(function (a, b) { return a.k - b.k || a.l - b.l; }); var laid = []; Z.forEach(function (q) { if (laid.some(function (o) { return over(q.p, o.p) > 0.12 || over(o.p, q.p) > 0.12; })) dead[q.i] = true; else laid.push(q); });
+    // the way out of the junction at a mark `back` metres from where a deepened crossing ended, or null; h: the mark's own direction
+    function outward(x, z, hx, hz, back, tol) {
+      for (var j = 0; j < L.length; j++) { var e = L[j], b = e.box; if (!e.xa && !e.xb || x < b[0] || z < b[1] || x > b[2] || z > b[3]) continue; on(e, x, z); var s = _p.s; if (_p.o < -e.wl - 1 || _p.o > e.wr + 1) continue;
+        var w = e.xa && Math.abs(s - (e.sa - e.xa + back)) < tol ? 1 : e.xb && Math.abs(e.L - s - (e.sb - e.xb + back)) < tol ? -1 : 0; if (!w) continue; var m = Math.max(0.5, Math.min(e.L - 0.5, s)), p = R.at(e, m - 0.5, 0, _a), q = R.at(e, m + 0.5, 0, _b), ux = (q.x - p.x) * w, uz = (q.z - p.z) * w; if (Math.abs(ux * hx + uz * hz) < 0.5) return [ux, uz]; }
+      return null;
+    }
+    // a strip from curb to curb [x, z, x, z, width] made deeper; o: its own entry in `laid`
+    function deeper(q, o) {
+      var hx = q[2] - q[0], hz = q[3] - q[1], l = Math.hypot(hx, hz) || 1; hx /= l; hz /= l; var d = outward((q[0] + q[2]) / 2, (q[1] + q[3]) / 2, hx, hz, -1.65, 1.6); if (!d) return null; var nx = -hz, nz = hx; if (nx * d[0] + nz * d[1] < 0) { nx = -nx; nz = -nz; }
+      for (var k = 0; k < 2; k++) { var inn = k ? 0 : IN, m = (OUT - inn) / 2, w = q[4] + OUT + inn, a = [q[0] + nx * m, q[1] + nz * m, q[2] + nx * m, q[3] + nz * m, w], x = -hz * w / 2, z = hx * w / 2, p = [a[0] - x, a[1] - z, a[2] - x, a[3] - z, a[2] + x, a[3] + z, a[0] + x, a[1] + z]; if (!k && laid.some(function (c) { return c !== o && over(p, c.p) > 0.03; })) continue; o.p = p; return a; }
+    }
+    laid.forEach(function (o) { var p = o.p, w = Math.hypot(p[6] - p[0], p[7] - p[1]); if (w > 4.4) return; var a = deeper([(p[0] + p[6]) / 2, (p[1] + p[7]) / 2, (p[2] + p[4]) / 2, (p[3] + p[5]) / 2, w], o); if (a) { dead[o.i] = true; top.push(o.k, a[0], a[1], a[2], a[3], a[4], 0, o.i); } });
+    for (i = 0; i < n; i++) { if (U[i * 64 + 8] !== 5) continue; var g = i * 32, gx = (I[g] + I[g + 24]) / 128 + ox, gz = (I[g + 1] + I[g + 25]) / 128 + oz, hx = (I[g + 8] + I[g + 16]) / 128 + ox, hz = (I[g + 9] + I[g + 17]) / 128 + oz, gl = Math.hypot(hx - gx, hz - gz) || 1, go = outward((gx + hx) / 2, (gz + hz) / 2, (hx - gx) / gl, (hz - gz) / gl, 1.3, 1.5); if (go) { dead[i] = true; top.push(5, gx + go[0] * OUT, gz + go[1] * OUT, hx + go[0] * OUT, hz + go[1] * OUT, U[i * 64 + 9] / 32, 0, i); } }
     for (i = 0; i < n; i++) {
       k = U[i * 64 + 8]; if (dead[i] || k >= 8 && k <= 10) continue; if (k < 3 || k === 17) { var a = i * 32, x = (I[a] + I[a + 8] + I[a + 16] + I[a + 24]) / 256 + ox, z = (I[a + 1] + I[a + 9] + I[a + 17] + I[a + 25]) / 256 + oz, gone = false; for (var j = 0; j < S.length && !gone; j++) gone = inside(S[j], x, z, 1); if (gone) continue; }
       keep.push(i);
@@ -159,7 +175,10 @@
       var c = o.p, h = hash(c[0], c[1]), n = h < 0.35 ? 0 : h < 0.8 ? 1 : 2; for (var j = 0; j < n; j++) { var u = 0.15 + 0.7 * hash(c[0] + j, c[1]), v = -0.6 + 2.2 * hash(c[0], c[1] + j + 3), x = (c[0] * (1 - u) + c[2] * u) * (1 - v) + (c[6] * (1 - u) + c[4] * u) * v, z = (c[1] * (1 - u) + c[3] * u) * (1 - v) + (c[7] * (1 - u) + c[5] * u) * v; if (x < t.x0 + 1 || z < t.z0 + 1 || x > t.x0 + 255 || z > t.z0 + 255 || RP.City.kind(x, z) !== 0 || RP.City.kind(x + 1, z) !== 0 || RP.City.kind(x - 1, z) !== 0 || RP.City.kind(x, z + 1) !== 0 || RP.City.kind(x, z - 1) !== 0) continue;
         var l = Math.hypot(c[2] - c[0], c[3] - c[1]) || 1, ux = (c[2] - c[0]) / l, uz = (c[3] - c[1]) / l, q = 0.62 + 0.5 * hash(x, z), e = hash(z, x) < 0.45 ? 29 : 19; open.push(e, x - ux * q, z - uz * q, x + ux * q, z + uz * q, 1.3 + 0.6 * hash(x + 1, z), 0, i, h * 31 % 1 < 0.6 ? 16 : 18, x - ux * 0.36, z - uz * 0.36, x + ux * 0.36, z + uz * 0.36, 0.72, 0, i); }
     });
-    if (more) more.forEach(function (q, i) { var hx = (q[2] - q[0]) / 10, hz = (q[3] - q[1]) / 10, hl = Math.hypot(hx, hz) || 1, wx = -hz / hl * 1.7, wz = hx / hl * 1.7, a = q[0] / 10, b = q[1] / 10, m = [a + wx, b + wz, a + hx + wx, b + hz + wz, a + hx - wx, b + hz - wz, a - wx, b - wz]; if (laid.some(function (o) { return over(m, o.p) > 0.12 || over(o.p, m) > 0.12; })) return; laid.push({ p: m }); top.push(4, q[0] / 10, q[1] / 10, q[2] / 10, q[3] / 10, 3.4, 0, i); if (q[4]) { var bx = wx / 1.7 * 3.2, bz = wz / 1.7 * 3.2; top.push(5, a - bx, b - bz, a + hx - bx, b + hz - bz, 0.5, 0, i); } });
+    if (more) more.forEach(function (q, i) {
+      var W = (q[5] || 34) / 10, hx = (q[2] - q[0]) / 10, hz = (q[3] - q[1]) / 10, hl = Math.hypot(hx, hz) || 1, wx = -hz / hl, wz = hx / hl, a = q[0] / 10, b = q[1] / 10, v = W / 2, m = [a + wx * v, b + wz * v, a + hx + wx * v, b + hz + wz * v, a + hx - wx * v, b + hz - wz * v, a - wx * v, b - wz * v]; if (laid.some(function (o) { return over(m, o.p) > 0.12 || over(o.p, m) > 0.12; })) return;
+      var o = { p: m }, d = q[5] ? null : deeper([a, b, a + hx, b + hz, W], o), c = d || [a, b, a + hx, b + hz, W]; laid.push(o); top.push(4, c[0], c[1], c[2], c[3], c[4], 0, i);
+      if (q[4]) { var u = v + 1.5, y = d ? outward(a + hx / 2, b + hz / 2, hx / hl, hz / hl, -1.65, 1.6) : null; a += y ? y[0] * OUT : 0; b += y ? y[1] * OUT : 0; if (q[5]) { wx = Math.abs(wx); } top.push(5, a - wx * u, b - wz * u, a + hx - wx * u, b + hz - wz * u, 0.5, 0, i); } });
     top = top.concat(open, bay); var N = low.length / 8 + keep.length + top.length / 8, buf = new ArrayBuffer(N * 64), V = new Int16Array(buf), B = new Uint8Array(buf), X = new Uint16Array(N * 6), at = 0;
     function put(l) {
       for (var i = 0; i < l.length; i += 8, at++) {
@@ -203,7 +222,8 @@
   function cars(t, S) {
     var B = t.props && t.props[3], out = []; if (!B || !S.length) return;
     for (var i = 0; i < B.length; i += 6) {
-      var x = B[i], z = B[i + 2], e = null, o; for (var j = 0; j < S.length && !e; j++) if (inside(S[j], x, z, 4)) e = S[j]; if (!e && S.some(function (h) { return inBikes(h, x, z); })) continue; if (!e) { var g = RP.City.kind(x, z); if (g === 1 || g === 3 || g === 4 || g === 6) continue; for (j = 0; j < 6; j++) out.push(B[i + j]); continue; }
+      var x = B[i], z = B[i + 2], e = null, o; if (S.some(function (h) { return inside(h, x, z, Math.max(h.sa, h.sb)) && _p.s > 0 && _p.s < h.L && (h.sa && _p.s < h.sa + 2.6 || h.sb && _p.s > h.L - h.sb - 2.6); })) continue;   // (none on a crossing)
+      for (var j = 0; j < S.length && !e; j++) if (inside(S[j], x, z, 4)) e = S[j]; if (!e && S.some(function (h) { return inBikes(h, x, z); })) continue; if (!e) { var g = RP.City.kind(x, z); if (g === 1 || g === 3 || g === 4 || g === 6) continue; for (j = 0; j < 6; j++) out.push(B[i + j]); continue; }
       o = sec[e.i]; var p = _p.o < 0 ? o.pl : o.pr, s = _p.s; if (!p) continue;
       if (float(o, p)) { var way = e.f.length ? 1 : -1, d = way > 0 ? e.L - e.sb - s : s - e.sa; if (d < (turns(e, way).l ? 24 : 12)) continue; }   // (the last metres are for those who turn, or kept clear to see)
       var q = RP.Roads.at(e, s, p, _a); if (q.x >= t.x0 && q.z >= t.z0 && q.x < t.x0 + TILE && q.z < t.z0 + TILE && (RP.City.kind(q.x, q.z) !== 0 || RP.City.kind(q.x + Math.cos(B[i + 3]) * 0.6, q.z - Math.sin(B[i + 3]) * 0.6) !== 0 || RP.City.kind(q.x - Math.cos(B[i + 3]) * 0.6, q.z + Math.sin(B[i + 3]) * 0.6) !== 0)) continue; out.push(q.x, B[i + 1], q.z, B[i + 3], B[i + 4], B[i + 5]);
