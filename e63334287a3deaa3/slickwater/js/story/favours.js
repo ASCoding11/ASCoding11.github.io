@@ -28,7 +28,7 @@
 
   // ------------------------------------------------------------------ 1: a notary who hears shoes
   var A = 'cityHall', B = 'federalHall', LONG = 210, W = null;
-  favour({ id: 'favour-stamp', title: 'Walking Distance', at: A, needs: ['evidence'], pay: 600, blurb: 'Detective Marlow has lost a file on a bench. She is very careless. It is about a notary who knows her face, and doesn’t know yours.',
+  favour({ id: 'favour-stamp', people: ['marlow', 'nym23'], title: 'Walking Distance', at: A, needs: ['evidence'], pay: 600, blurb: 'Detective Marlow has lost a file on a bench. She is very careless. It is about a notary who knows her face, and doesn’t know yours.',
     steps: [
       { id: 'file', text: 'Find the file on the bench', at: function () { return on(A, 2, 5.6); },
         enter: function (mm) { start(mm); seat(mm, A); K.say(mm, 'open'); K.use(mm, 'file', on(A, 2, 5.6), 'Pick up the file', 0.4, function () { K.say(mm, 'file', { then: function () { mm.read = true; } }); }, function () { return !!mm.said.open && !G.player.vehicle; }); },
@@ -58,7 +58,7 @@
   // ------------------------------------------------------------------ 2: her own car
   function P(n) { return K.spot('pound.' + n, { x: 2693.7, y: 0, z: 4605.7 }, n === 'out' ? 60 : 0, n === 'car' ? 0 : 6); }
   function grey(mm) { return K.car(mm, 'grey', 'saloon', P('car'), '#7d8185'); }
-  favour({ id: 'favour-tow', title: 'Eleven Tickets', at: function () { return P('out'); }, needs: ['favour-stamp'], pay: 700, blurb: 'A detective’s car has been towed. She can’t report it: she would be the one taking the report. You know the way in.',
+  favour({ id: 'favour-tow', people: ['marlow', 'nym22'], title: 'Eleven Tickets', at: function () { return P('out'); }, needs: ['favour-stamp'], pay: 700, blurb: 'A detective’s car has been towed. She can’t report it: she would be the one taking the report. You know the way in.',
     steps: [
       { id: 'pete', text: 'Get the gray sedan out of the pound', sub: 'You could just ask.', at: function () { var m = K.now.men.pete; return m ? m.pos : P('pete'); },
         enter: function (mm) { start(mm); T.set('read', false); grey(mm); K.face(K.person(mm, 'pete', P('pete'), 'guard')); mm.bell = mm.nice = mm.asked = false; K.say(mm, 'open');
@@ -79,7 +79,7 @@
   // ------------------------------------------------------------------ 3: a man of doors
   var D = 'lincolnCenter', E = 'bryantPark', FREE = 9;
   function chase(mm) { K.drive(mm, K.car(mm, 'van', 'bastionTruck', at(D, -46), '#8d9094'), mm.go = { to: function () { return K.car0() || G.player; }, near: 16, speed: 14.5, wild: 0.4, trail: true }); }
-  favour({ id: 'favour-door', title: 'A Man of Doors', at: D, needs: ['favour-tow'], pay: 800, blurb: 'Cyril opened the same door for forty-one years, and he remembers who came through it. Bastion would like him not to.',
+  favour({ id: 'favour-door', people: ['marlow', 'nym16'], title: 'A Man of Doors', at: D, needs: ['favour-tow'], pay: 800, blurb: 'Cyril opened the same door for forty-one years, and he remembers who came through it. Bastion would like him not to.',
     steps: [
       { id: 'word', text: 'Find Cyril', at: function () { return K.now.men.cyril ? K.now.men.cyril.pos : on(D, 6); },
         enter: function (mm) { start(mm); K.face(K.person(mm, 'cyril', on(D, 6))); wheels(mm, at(D, -8)); K.say(mm, 'open'); K.use(mm, 'word', function () { return mm.men.cyril && mm.men.cyril.pos; }, 'Hold the door for him', 0, function () { K.face(mm.men.cyril); K.say(mm, 'word', { then: function () { mm.met = true; } }); }, function () { return !!mm.said.open && !G.player.vehicle; }); },

@@ -21,8 +21,8 @@ mara: It's upside down.
 [wait 0.6]
 mara: Key two-one-nine. What does it open?
   > La llave dos diecinueve. ¿Qué abre?
-dov: A box, two floors down. I signed your father in. Eleven times. He always asked if I liked my job.
-  > Una caja, dos pisos abajo. Yo registraba a tu papá. Once veces. Siempre me preguntaba si me gustaba mi trabajo.
+dov: A box in the vault, at the back. I signed your father in. Eleven times. He always asked if I liked my job.
+  > Una caja en la bóveda, al fondo. Yo registraba a tu papá. Once veces. Siempre me preguntaba si me gustaba mi trabajo.
 mara: What did you say?
   > ¿Qué le decías?
 dov: I said it was indoors.
@@ -35,10 +35,10 @@ dov: That's Harold. Nineteen years, same sandwich. If you smile at Harold he thi
 dov: Two keys to a box. Yours, and the bank's. The bank's is on the manager's belt. Under the manager.
   > Dos llaves por caja. La tuya y la del banco. La del banco va en el cinturón del gerente. Debajo del gerente.
 == seewall chat
-mara: What's behind the basement next door?
-  > ¿Qué hay detrás del sótano de al lado?
-dov: Boilers. Then a wall. Then boxes two hundred to... oh, no.
-  > Calderas. Luego una pared. Luego las cajas de la doscientos a la... ay, no.
+mara: What's in there?
+  > ¿Qué hay ahí adentro?
+dov: Lockers. A broom. Then a wall. Then boxes two hundred to... oh, no.
+  > Casilleros. Una escoba. Luego una pared. Luego las cajas de la doscientos a la... ay, no.
 == seeall chat
 dov: I gave them nineteen years. I'd like to rob it politely.
   > Les di diecinueve años. Quisiera robarles con educación.
@@ -215,8 +215,8 @@ mara: You've got ice cream on your ear.
 jonah: You put it there.
   > Tú me lo pusiste.
 [wait 1.6]
-fenn radio: Don't come up.
-  > No suban.
+fenn radio: Don't come out.
+  > No salgan.
 mara: What did we trip?
   > ¿Qué activamos?
 fenn radio: Nothing. There are nine Bastion vans outside. They were parked before you went in.

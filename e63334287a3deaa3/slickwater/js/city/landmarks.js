@@ -382,14 +382,15 @@
   function away(o) { if (o.mesh) drop(o.mesh); o.mesh = null; if (o.near_in) RP.W.drop(o.near_in); o.near_in = null; }   // a detail, and what was solid in it
   // What one part has made by hand no other part's list makes again (o.rows: the list a group is made from, one line for each of its cuts and details); between two lists the first wins
   function once() {
-    var H = {}, W = {}, q = function (x, z) { return Math.floor(x / 8) + ',' + Math.floor(z / 8); };
+    var H = {}, W = {}, out = function (r) { return r[3] && r[3].length > 5 && typeof r[3][0] === 'number' ? r[3] : null; }, q = function (x, z) { return Math.floor(x / 8) + ',' + Math.floor(z / 8); };
     function put(M, c) { var k = q(c[0], c[1]); (M[k] = M[k] || []).push(c); }
-    function met(M, c, r, kind) { for (var a = -8; a <= 8; a += 8) for (var b = -8; b <= 8; b += 8) { var l = M[q(c[0] + a, c[1] + b)] || [], i; for (i = 0; i < l.length; i++) if (Math.hypot(l[i][0] - c[0], l[i][1] - c[1]) <= (r || l[i][2] || 2) && (!kind || l[i][3] !== kind)) return true; } return false; }
-    L.list.forEach(function (o) { if (!o.rows) (o.cut || []).forEach(function (c) { if ((c[2] || 2) <= 5) put(H, c); }); }); L.twice = [];
+    // (one list may split a building of the City's into several houses, so inside a list only the same outline counts as the same house)
+    function met(M, c, r, kind, P) { for (var a = -8; a <= 8; a += 8) for (var b = -8; b <= 8; b += 8) { var l = M[q(c[0] + a, c[1] + b)] || [], i; for (i = 0; i < l.length; i++) if (Math.hypot(l[i][0] - c[0], l[i][1] - c[1]) <= (r || l[i][2] || 2) && (!kind || l[i][3] !== kind || P && l[i][4] && Math.hypot(l[i][4][0] - P[0], l[i][4][1] - P[1]) < 0.6)) return true; } return false; }
+    L.list.forEach(function (o) { if (!o.rows) (o.cut || []).forEach(function (c) { if ((c[2] || 2) <= 5) put(H, c); }); }); L.spared = [];
     L.list.forEach(function (o) {
       if (!o.rows) return; var kind = o.id.replace(/\d+$/, '');
-      for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || met(W, o.cut[i], 0.8, kind)) { L.twice.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
-      o.cut.forEach(function (c) { put(W, [c[0], c[1], 1, kind]); });
+      for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || met(W, o.cut[i], 0.8, kind, out(o.rows[i]))) { L.spared.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
+      o.cut.forEach(function (c, i) { put(W, [c[0], c[1], 1, kind, out(o.rows[i])]); });
     });
     L.list = L.list.filter(function (o) { return !o.rows || o.rows.length; });
   }

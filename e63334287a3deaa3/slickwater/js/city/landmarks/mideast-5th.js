@@ -112,7 +112,7 @@
   });
   S('p3', { kind: 1, bay: 2.9, fh: 3.75, w: 1.5, h: 2.6, sill: 0.6, n: 1, span: 1, dep: 0.35, px: 1, py: 1, tex: 'brick', wall: '#9c6145', sp: '#5e3c2e', mu: '#3c302a', gl: '#c2a184', bl: 0.35, e: 0.9 }); S('p3P', { kind: 0 }, 'p3');
   L.add('park3', {
-    x: 951, z: 922, near: 170, high: 60, cut: [[946.9, 924.5, 3]],
+    x: 951, z: 922, near: 170, local: true, high: 60, cut: [[946.9, 924.5, 3]],
     shell: function (k) { var T = D.park3; E.stack(k, T, function (a, b) { return a < 1 ? ['p3', { b: 6 }] : 'p3'; }, { par: 'p3P', ph: 1.6 }); k.prism(L.grow(L.wound(T[0][2]), 0.06), 0, 6, 'shop', { fl: 1 }); [896, 946].forEach(function (z) { k.solid(942, z, 3, 2, 0, 48); }); E.solid(k, T, 160); }
   });
 
@@ -252,7 +252,7 @@
   // ------------------------------------------------------------------ 550 Madison (1984): the pink cupboard with the broken pediment
   S('pink', { kind: 1, bay: 2.55, fh: 4.0, w: 1.35, h: 2.35, sill: 0.85, n: 1, dep: 0.4, px: 1, py: 1, tex: 'stone', wall: '#b89a88', mu: '#4b4642', jw: 1.27, jh: 0.8, bl: 0.35, e: 1.4, rough: 0.6 }); S('pinkT', { span: 1, w: 1.5, sp: '#7e6a60', jw: 0 }, 'pink'); S('pinkP', { kind: 0 }, 'pink'); S('pinkS', { jw: 0, jh: 0 }, 'pinkP');
   L.add('madison550', {
-    x: 710, z: -842, near: 210, high: 60, cut: [[694.1, -847.2, 3]],
+    x: 710, z: -842, near: 210, local: true, high: 60, cut: [[694.1, -847.2, 3]],
     shell: function (k) {
       var x0 = 695.8, x1 = 726.5, z0 = -872.2, z1 = -811, zm = -841.6, H = 181, i, q; k.prism(R(x0, z0, x1, z1), 31, H, 'pinkT', { t: 3, sides: [1, 3] }); k.wall(x0, z0, x1, z0, 31, H, 'pink', { t: 3 }); k.wall(x1, z1, x0, z1, 31, H, 'pink', { t: 3 }); k.cornice(R(x0, z0, x1, z1), H - 1.6, [[0, 0], [0.4, 0.2], [0.8, 0.9], [0.9, 1.6], [0, 1.8]], 'pinkS');
       // the pediment: two slopes, and the round bite out of the middle that goes right through
