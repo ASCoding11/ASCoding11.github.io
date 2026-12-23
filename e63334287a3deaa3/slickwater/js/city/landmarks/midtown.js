@@ -62,30 +62,37 @@
   });
 
   // ------------------------------------------------------------------ Flatiron Building (1902)
-  S('flatBase', { kind: 1, bay: 3.0, fh: 4.2, w: 1.7, h: 2.6, sill: 0.8, n: 1, dep: 0.4, px: 1, py: 2, tex: 'stone', wall: '#b9ae99', mu: '#2f3733', jw: 0, jh: 0.62, bl: 0.4, e: 0.9 });
-  S('flat', { kind: 1, bay: 3.0, fh: 3.95, w: 2.0, h: 2.05, sill: 0.85, n: 2, mw: 0.42, dep: 0.3, tex: 'brickbuff', wall: '#c4b699', sp: '#b3a486', mu: '#c4b699', bn: 1, bh: 0.35, bl: 0.45, e: 0.6 }); S('flatP', { kind: 0, bn: 0, tex: 'stone', wall: '#c0b397' }, 'flat');
-  S('flatArch', { kind: 5, fh: 7.8, w: 2.1, h: 6.2, sill: 0.8, n: 1, bn: 0, dep: 0.5, px: 2, py: 4 }, 'flat'); S('flatShop', { kind: 1, bay: 3.9, fh: 5.6, w: 3.1, h: 4.3, sill: 0.5, n: 1, px: 2, py: 2, fr: 0.1, dep: 0.4, lit: 3, bl: 0, jh: 0.8 }, 'flatBase');
+  S('flatBase', { kind: 1, bay: 2.78, fh: 4.2, w: 1.55, h: 2.7, sill: 0.75, n: 1, dep: 0.45, px: 1, py: 2, tex: 'stone', wall: '#b9b09e', mu: '#33413a', jw: 1.39, jh: 0.6, bl: 0.35, e: 0.4 });
+  S('flat', { kind: 1, bay: 2.78, fh: 3.95, w: 1.5, h: 2.4, sill: 0.75, n: 1, dep: 0.35, px: 1, py: 2, tex: 'stone', wall: '#bdb29c', mu: '#33413a', jw: 1.39, jh: 0.44, bl: 0.4, e: 0.4 }); S('flatP', { kind: 0, bn: 0, jw: 1.4, jh: 0.6, wall: '#c0b6a1' }, 'flat');
+  S('flatArch', { kind: 5, fh: 7.8, w: 1.75, h: 6.5, sill: 0.6, n: 1, bn: 0, dep: 0.6, px: 1, py: 4 }, 'flat'); S('flatTop', { fh: 4.2, w: 1.1, h: 1.9, sill: 1.1, bn: 0 }, 'flat'); S('flatShop', { kind: 1, bay: 5.56, fh: 5.6, w: 4.5, h: 4.5, sill: 0.45, n: 1, px: 3, py: 2, fr: 0.1, dep: 0.5, lit: 3, bl: 0, jh: 0.75 }, 'flatBase');
+  S('flatBay', { bay: 1.75, w: 1.3, e: 0.12, dep: 0.2 }, 'flat');
+  (function () { for (var a = ['flatBase', 'flat', 'flatArch', 'flatTop', 'flatShop'], i = 0; i < 5; i++) S(a[i] + 'N', { bay: 2.2, w: 1.5, e: 0, px: 1 }, a[i]); })();   // the same round the prow, three windows to a floor
+  // the oriels: three to a side, from the sixth floor to the seventeenth, so that both fronts ripple
+  var FLAT_W = [[[597.7, 1777.2, 597.7, 1827.8], -Math.PI / 2, [9.2, 25.2, 41.2]], [[603.9, 1776.9, 626.3, 1827.3], null, [11, 27.6, 44.2]]];
+  function flatWall(f) { FLAT_W.forEach(function (w) { var p = w[0], dx = p[2] - p[0], dz = p[3] - p[1], l = Math.hypot(dx, dz); f(p, dx / l, dz / l, l, w[1] == null ? Math.atan2(dz / l, -dx / l) : w[1], w[2]); }); }
   L.add('flatiron', {
     x: 607, z: 1807, near: 240, cut: [[608, 1806.8, 3]],
     shell: function (k) {
-      var W = [598.2, 1776.2], P = [597.7, 1777.6, 598.2, 1776, 599.6, 1775, 601.6, 1774.7, 603, 1775.3, 603.9, 1776.6, 626.3, 1827.3, 624.6, 1830.1, 600.3, 1830.1, 597.7, 1827.8];
-      k.prism(P, 0, 6, 'flatShop', { e: 0.6 }); k.prism(P, 6, 18.4, 'flatBase', { fl: 3 }); k.prism(P, 18.4, 74.2, 'flat', { fl: 14 }); k.prism(P, 74.2, 82.4, 'flatArch', { fl: 1 }); k.prism(P, 82.4, 86.6, 'flat', { fl: 1 }); k.cap(P, 86.6, 'gravel');
-      k.cornice(P, 5.6, [[0, 0], [0.4, 0.2], [0.4, 0.6], [0, 0.7]], 'flatP'); k.cornice(P, 17.6, [[0, 0], [0.5, 0.3], [0.55, 0.8], [0, 1]], 'flatP'); k.cornice(P, 73.6, [[0, 0], [0.55, 0.35], [0.6, 0.9], [0, 1.1]], 'flatP');
-      k.cornice(P, 85, [[0, 0], [0.35, 0.5], [0.5, 1.2], [1.5, 1.7], [1.75, 2.2], [1.8, 2.7], [0.1, 2.9], [0.1, 4.1], [-0.4, 4.1], [-0.4, 1.6]], 'flatP');
-      k.prism([601.3, 1784, 603.3, 1784, 620.8, 1825.6, 601.3, 1825.6], 86.6, 93.4, 'flat', { fl: 1, t: 1.5, b: 1 }); k.cap([601.3, 1784, 603.3, 1784, 620.8, 1825.6, 601.3, 1825.6], 93.4, 'gravel');
-      k.lathe(601, 1777.6, [[0.05, 86.6], [0.05, 102]], 4, 'steel'); k.solid(604, 1803, 6.4, 26, 0, 86); k.solid(615, 1815, 6, 14, 0, 86); void W;
+      var P = L.wound([597.7, 1777.2, 598.9, 1775.3, 602.2, 1774.8, 603.9, 1776.9, 626.3, 1827.3, 624.6, 1830.1, 600.3, 1830.1, 597.7, 1827.8]), n = P.length;
+      function ring(y0, y1, st, fl) { k.prism(P, y0, y1, st, { each: function (i) { var l = Math.hypot(P[(i * 2 + 2) % n] - P[i * 2], P[(i * 2 + 3) % n] - P[i * 2 + 1]), nose = P[i * 2 + 1] < 1778 && P[(i * 2 + 3) % n] < 1778; return nose ? { s: st + 'N', n: 1, fl: fl, e: 0 } : l < 4 ? { plain: true } : { fl: fl }; } }); }
+      ring(0, 6, 'flatShop', 1); ring(6, 18.4, 'flatBase', 3); ring(18.4, 74.2, 'flat', 14); ring(74.2, 82.4, 'flatArch', 1); ring(82.4, 86.6, 'flatTop', 1); k.cap(P, 86.6, 'gravel');
+      k.cornice(P, 5.6, [[0, 0], [0.4, 0.2], [0.4, 0.6], [0, 0.7]], 'flatP'); k.cornice(P, 17.6, [[0, 0], [0.6, 0.3], [0.65, 0.8], [0, 1]], 'flatP'); k.cornice(P, 21.9, [[0, 0], [0.3, 0.15], [0.3, 0.5], [0, 0.6]], 'flatP'); k.cornice(P, 73.4, [[0, 0], [0.6, 0.35], [0.7, 0.9], [0, 1.2]], 'flatP');
+      k.cornice(P, 84.6, [[0, 0], [0.4, 0.6], [0.6, 1.3], [1.7, 1.8], [1.95, 2.3], [2, 2.9], [0.1, 3.1], [0.1, 4.3], [-0.4, 4.3], [-0.4, 2]], 'flatP');
+      flatWall(function (p, dx, dz, l, yaw, at) { at.forEach(function (s) { var O = [-4.2, 0, 4.2, 0, 2.7, 1.05, -2.7, 1.05]; k.at(p[0] + dx * s, p[1] + dz * s, yaw); k.prism(O, 26.3, 70.3, 'flatBay', { fl: 11, sides: [1, 2, 3] }); k.cap(O, 70.3, 'flatP'); k.cap(O, 26.3, 'flatP', { down: true }); }); }); k.at();
+      k.prism([601.3, 1784, 603.3, 1784, 620.8, 1825.6, 601.3, 1825.6], 86.6, 93.4, 'flatTop', { fl: 1, t: 1.5, b: 1 }); k.cap([601.3, 1784, 603.3, 1784, 620.8, 1825.6, 601.3, 1825.6], 93.4, 'gravel');
+      k.lathe(601, 1777.6, [[0.05, 86.6], [0.05, 102]], 4, 'steel'); k.solid(604, 1803, 6.4, 26, 0, 86); k.solid(615, 1815, 6, 14, 0, 86);
     },
     detail: function (k) {
-      // three rows of shallow bays, as the real front ripples; brackets under the cornice; the little glass shop at the prow
-      var A = [597.7, 1777.6, 597.7, 1827.8], B = [603.9, 1776.6, 626.3, 1827.3]; [[A, -PI / 2, [9, 25, 41]], [B, null, [13, 28, 43]]].forEach(function (w) {
-        var p = w[0], dx = p[2] - p[0], dz = p[3] - p[1], l = Math.hypot(dx, dz), yaw = w[1] == null ? Math.atan2(dz / l, -dx / l) : w[1], i;
-        w[2].forEach(function (s) { k.at(p[0] + dx * s / l, p[1] + dz * s / l, yaw); k.prism([-3.4, 0, 3.4, 0, 2.2, 0.75, -2.2, 0.75], 26.3, 70.3, 'flatBay', { fl: 11, e: 0.15, sides: [1, 2, 3] }); k.cap([-3.4, 0, 3.4, 0, 2.2, 0.75, -2.2, 0.75], 70.3, 'flatP'); k.cap([-3.4, 0, 3.4, 0, 2.2, 0.75, -2.2, 0.75], 26.3, 'flatP', { down: true }); });
-        for (i = 0; i < l / 1.1; i++) { k.at(p[0] + dx * (i + 0.5) * 1.1 / l, p[1] + dz * (i + 0.5) * 1.1 / l, yaw); k.box(0, 0.75, 0.42, 1.5, 85.7, 86.7, 'flatP', { plain: true, under: true }); }
+      // brackets under the cornice, keystones and piers of the arched floors, a ledge under every oriel; columns at the doors; the little glass shop at the prow
+      flatWall(function (p, dx, dz, l, yaw, at) {
+        var i, n = Math.round(l / 1.1), m = Math.round((l - 0.8) / 2.78); for (i = 0; i < n; i++) { k.at(p[0] + dx * (i + 0.5) * l / n, p[1] + dz * (i + 0.5) * l / n, yaw); k.box(0, 0.85, 0.42, 1.7, 85.3, 86.5, 'flatP', { plain: true, under: true }); }
+        for (i = 0; i <= m; i++) { var s = 0.4 + (l - 0.8) * i / m; k.at(p[0] + dx * s, p[1] + dz * s, yaw); k.box(0, 0.16, 0.5, 0.32, 74.6, 80, 'flatP', { plain: true }); k.box(0, 0.24, 0.75, 0.48, 80, 80.6, 'flatP', { plain: true, under: true }); if (i < m) { s += (l - 0.8) / m / 2; k.at(p[0] + dx * s, p[1] + dz * s, yaw); k.box(0, 0.2, 0.36, 0.4, 81.2, 82.3, 'flatP', { plain: true, under: true }); k.lathe(0, 0.02, [[0.05, 83.0], [0.3, 82.8], [0.05, 82.5]], 6, 'flatP'); } }
+        at.forEach(function (s) { k.at(p[0] + dx * s, p[1] + dz * s, yaw); k.box(0, 0.45, 7.4, 0.9, 25.5, 26.3, 'flatP', { plain: true, under: true }); [-2.9, -1, 1, 2.9].forEach(function (u) { k.box(u, 0.35, 0.4, 0.7, 24.6, 25.5, 'flatP', { plain: true, under: true }); }); });
+        k.at(p[0] + dx * l / 2, p[1] + dz * l / 2, yaw); [-2, 2].forEach(function (u) { k.column(u, 0.7, 0.42, 0, 5, 'flatP', { order: 0 }); }); k.box(0, 0.7, 5.6, 1.4, 5, 5.8, 'flatP', { plain: true, under: true }); k.quad([-1.4, 0.05, 0.16], [1.4, 0.05, 0.16], [1.4, 4, 0.16], [-1.4, 4, 0.16], 'door');
       });
       k.at(); k.prism([597.3, 1776, 599, 1770.6, 600.6, 1770, 602.4, 1770.8, 604.6, 1776], 0, 4.4, 'winBig', { sides: [0, 1, 2, 3, 4] }); k.cap([597.3, 1776, 599, 1770.6, 600.6, 1770, 602.4, 1770.8, 604.6, 1776], 4.4, 'copper'); k.cornice([597.3, 1776, 599, 1770.6, 600.6, 1770, 602.4, 1770.8, 604.6, 1776], 4.0, [[0, 0], [0.3, 0.15], [0.3, 0.5], [0, 0.6]], 'copper');
     }
   });
-  S('flatBay', { bay: 1.5, w: 1.0, n: 1, e: 0.15 }, 'flat');
 
   // ------------------------------------------------------------------ the Public Library on Fifth Avenue (1911)
   S('lib', { kind: 5, bay: 5.6, fh: 11.5, w: 2.9, h: 7.4, sill: 2.4, n: 1, dep: 0.7, px: 2, py: 4, tex: 'stucco', wall: '#bdb7a9', mu: '#3b3a34', jw: 1.8, jh: 0.72, rough: 0.6, grit: 0.75, bl: 0.2, e: 1.8 }); S('libW', { kind: 1, bay: 5.6, fh: 4.6, w: 1.6, h: 2.3, sill: 1.1, py: 2 }, 'lib');
