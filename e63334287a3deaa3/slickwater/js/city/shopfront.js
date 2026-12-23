@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 15;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 17;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -122,7 +122,7 @@
   // ------------------------------------------------------------------ shops.bin: tiles[key] = { q: DataView, o: where its fronts begin, n }
   var tiles = null, head = null, view = null, U = S.U = { tShop: { value: null }, tSigns: { value: null }, tWin: { value: null } };
   S.head = function () { return head; }; S.rnd = rnd; S.hex = hex;
-  S.every = function (fn) { for (var k in tiles) tiles[k].f.forEach(function (f) { f.shops.forEach(function (s) { fn(f, s); }); }); };   // all of them
+  S.every = function (fn) { for (var k in tiles) list(tiles[k], true).forEach(function (f) { f.shops.forEach(function (s) { fn(f, s); }); }); };   // all of them
   function front(t) {   // a tile's fronts, with every shop's place, width and dice: once a tile, from the bytes
     var o = t.o, n = t.n, i, j, l = [];
     for (i = 0; i < n; i++) {
@@ -131,6 +131,14 @@
       for (j = 0; j < k; j++, o++) f.ups.push(view.getUint8(o)); l.push(f);
     }
     t.end = o; return l;
+  }
+  // The fronts of one tile, dressed. The city's 50,000 shops would take 28 MB as objects, and a player ever sees a few blocks: so they are read from the bytes (660 KB) when
+  // a tile is asked for, and the last 64 tiles stay. Reading one again gives the very same shops. (once: only to look at, not kept)
+  var held = [];
+  function list(t, once) {
+    if (t.f) { if (held[held.length - 1] !== t) { held.splice(held.indexOf(t), 1); held.push(t); } return t.f; }
+    var l = front(t), b = t.base, n = t.first; l.forEach(function (f) { f.base = b; b += f.nc; f.first = n; n += f.shops.length; f.shops.forEach(function (s, j) { dress(f, s, j); }); }); if (once) return l;
+    t.f = l; held.push(t); if (held.length > 64) held.shift().f = null; return l;
   }
   // shops that stick prices, offers and notices all over their glass, and the streets where nearly every one does
   var PAPER = /^(deli|pizza|fast|phone|smoke|souvenir|electronics|liquor|dollar|pharmacy|supply|wholesale|laundry|cleaner|nails|hair|barber|juice|super|print|hardware|chinese|diner)$/, LOUD = /^(hk|tsq|34|garment|can|ct|les|har|bow|jm|kt)$/;
@@ -162,9 +170,9 @@
   }
   function read(buf) {
     view = new DataView(buf); var n = view.getUint32(0, true), o = 4 + n, i, j, l = [], cells = 0, shops = 0, W = 1024; o += -o & 3; head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))); tiles = {};
-    for (n = view.getUint32(o, true), o += 4, i = 0; i < n; i++) { var t = { o: o + 4, n: view.getUint16(o + 2, true), id: (view.getInt8(o) + 64) * 128 + view.getInt8(o + 1) + 64 }; tiles[view.getInt8(o) + '_' + view.getInt8(o + 1)] = t; t.f = front(t); o = t.end; t.f.forEach(function (f) { f.base = cells; cells += f.nc; f.first = shops; shops += f.shops.length; }); l.push(t); }
+    for (n = view.getUint32(o, true), o += 4, i = 0; i < n; i++) { var t = { o: o + 4, n: view.getUint16(o + 2, true), id: (view.getInt8(o) + 64) * 128 + view.getInt8(o + 1) + 64 }; tiles[view.getInt8(o) + '_' + view.getInt8(o + 1)] = t; t.base = cells; t.first = shops; front(t).forEach(function (f) { cells += f.nc; shops += f.shops.length; }); o = t.end; l.push(t); }
     var H0 = Math.ceil(cells / W), H = H0 + Math.ceil(shops * 8 / W), A = new Uint8Array(W * H * 4); S.count = shops;
-    l.forEach(function (t) { t.f.forEach(function (f) { f.shops.forEach(function (s, j) { dress(f, s, j); var id = f.first + j, q; for (q = 0; q < s.c; q++) { var a = (f.base + s.at + q) * 4; A[a] = id & 255; A[a + 1] = id >> 8; A[a + 2] = q; A[a + 3] = s.c; } pack(A, (H0 * W + id * 8) * 4, s); }); }); });
+    l.forEach(function (t) { list(t, true).forEach(function (f) { f.shops.forEach(function (s, j) { var id = f.first + j, q; for (q = 0; q < s.c; q++) { var a = (f.base + s.at + q) * 4; A[a] = id & 255; A[a + 1] = id >> 8; A[a + 2] = q; A[a + 3] = s.c; } pack(A, (H0 * W + id * 8) * 4, s); }); }); });
     var x = new T.DataTexture(A, W, H, T.RGBAFormat, T.UnsignedByteType); x.minFilter = x.magFilter = T.NearestFilter; x.generateMipmaps = false; x.unpackAlignment = 4; x.needsUpdate = true; U.tShop.value = x; S.ROW = H0;
   }
   // the sheets of letters: six layers, one byte a point
@@ -197,7 +205,7 @@
   var irons = null;
   // one vacant shop is not to stand twice, once in its own house and once in the neighbour's that borrows its shops: a shop of the same tile and quarter moves in there
   function let_(D, f, s) {
-    var L = []; D.f.forEach(function (q) { if (q.a[0] === f.a[0]) q.shops.forEach(function (e) { if (/^(boutique|clothes|shoes|furniture|gallery|cafe|cosmetics)$/.test(e.K.name)) L.push(e); }); }); if (!L.length) return s;
+    var L = []; list(D).forEach(function (q) { if (q.a[0] === f.a[0]) q.shops.forEach(function (e) { if (/^(boutique|clothes|shoes|furniture|gallery|cafe|cosmetics)$/.test(e.K.name)) L.push(e); }); }); if (!L.length) return s;
     return Object.assign({}, L[Math.floor(rnd(f.id, s.at + 7) * L.length)], { c: s.c });
   }
   function hand(t, D) {
@@ -208,11 +216,11 @@
     }
     irons.forEach(function (h) {
       var mx = (h.x + h.x1) / 2 - t.x0 - 128, mz = (h.z + h.z1) / 2 - t.z0 - 128, L = Math.hypot(h.x1 - h.x, h.z1 - h.z), f = null, best = 3; if (Math.abs(mx) > 200 || Math.abs(mz) > 200) return;
-      D.f.forEach(function (q) { var d = Math.hypot(q.x - mx, q.z - mz) + Math.abs(q.L - L) * 0.5; if (d < best) { best = d; f = q; } });
+      list(D).forEach(function (q) { var d = Math.hypot(q.x - mx, q.z - mz) + Math.abs(q.L - L) * 0.5; if (d < best) { best = d; f = q; } });
       if (!f && Math.abs(mx) <= 128 && Math.abs(mz) <= 128 && !S.near([h.x, h.z], [h.x1, h.z1])) {   // the City's outline is cut up otherwise than the commission's: the shops of the nearest front on the same line, back to front, so two neighbours don't get the same one first
-        best = 1e9; D.f.forEach(function (q) { var u = ((q.x - mx) * (h.x1 - h.x) + (q.z - mz) * (h.z1 - h.z)) / L, v = ((q.x - mx) * (h.z1 - h.z) - (q.z - mz) * (h.x1 - h.x)) / L; u = Math.abs(u); if (Math.abs(v) < 2.5 && u < (L + q.L) / 2 + 2 && u < best) { best = u; f = q; } });
+        best = 1e9; list(D).forEach(function (q) { var u = ((q.x - mx) * (h.x1 - h.x) + (q.z - mz) * (h.z1 - h.z)) / L, v = ((q.x - mx) * (h.z1 - h.z) - (q.z - mz) * (h.x1 - h.x)) / L; u = Math.abs(u); if (Math.abs(v) < 2.5 && u < (L + q.L) / 2 + 2 && u < best) { best = u; f = q; } });
         if (f) f = Object.assign({}, f, { id: f.id + 7777, shops: f.shops.slice().reverse().map(function (s) { var at = f.nc - s.at - s.c; if (s.K.name === 'empty') s = let_(D, f, s); return Object.assign({}, s, { at: at, c: s.c }); }) });
-        else { D.f.some(function (q) { return q.shops.some(function (s) { return s.K.name === 'lobby' && (f = Object.assign({}, q, { id: Math.abs(Math.round(h.x * 7 + h.z * 13)) + 90000, nc: 1, ups: [], shops: [Object.assign({}, s, { at: 0, c: 1 })] })); }); }); }   // a back street, with no shops in the City's register: the lofts' own lobby and workroom behind the glass
+        else { list(D).some(function (q) { return q.shops.some(function (s) { return s.K.name === 'lobby' && (f = Object.assign({}, q, { id: Math.abs(Math.round(h.x * 7 + h.z * 13)) + 90000, nc: 1, ups: [], shops: [Object.assign({}, s, { at: 0, c: 1 })] })); }); }); }   // a back street, with no shops in the City's register: the lofts' own lobby and workroom behind the glass
       }
       if (!f) return; if (f.shops.some(function (s) { return s.K.name === 'empty'; })) f = Object.assign({}, f, { shops: f.shops.map(function (s) { return s.K.name === 'empty' && rnd(f.id, s.at + 3) < 0.6 ? Object.assign({}, let_(D, f, s), { at: s.at }) : s; }) });   // (the register counts a shop as vacant for years: by now more than half are let)
       var dx = (h.x1 - h.x) / L, dz = (h.z1 - h.z) / L; t.fronts.push({ x: h.x - t.x0 - 128, z: h.z - t.z0 - 128, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: h.g, H: h.H, b: -1, si: 2, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: [], id: f.id, wall: -1, n: 0, iron: { n: h.n, e: h.e, d: h.d, c: h.c, loft: h.loft, top: h.top, meat: h.meat, gap: h.gap } });
@@ -222,21 +230,27 @@
   // the front of the list that runs from a to b (its left and right end, seen from outside): { f, t: its tile's key }, or null
   S.near = function (a, b) {
     if (!tiles) return null; var x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, L = Math.hypot(b[0] - a[0], b[1] - a[1]), i = Math.floor(x / 256), j = Math.floor(z / 256), best = 2.5, r = null, p, q, k;
-    for (p = -1; p < 2; p++) for (q = -1; q < 2; q++) { k = (i + p) + '_' + (j + q); if (!tiles[k]) continue; var mx = x - (i + p) * 256 - 128, mz = z - (j + q) * 256 - 128; if (Math.abs(mx) > 200 || Math.abs(mz) > 200) continue; for (var F = tiles[k].f, m = 0; m < F.length; m++) { var f = F[m], ax = f.x - mx, az = f.z - mz; if (ax > 2.5 || ax < -2.5 || az > 2.5 || az < -2.5) continue; var d = Math.sqrt(ax * ax + az * az) + Math.abs(f.L - L) * 0.5; if (d < best) { best = d; r = { f: f, t: k }; } } }
+    for (p = -1; p < 2; p++) for (q = -1; q < 2; q++) { k = (i + p) + '_' + (j + q); if (!tiles[k]) continue; var mx = x - (i + p) * 256 - 128, mz = z - (j + q) * 256 - 128; if (Math.abs(mx) > 200 || Math.abs(mz) > 200) continue; for (var F = list(tiles[k]), m = 0; m < F.length; m++) { var f = F[m], ax = f.x - mx, az = f.z - mz; if (ax > 2.5 || ax < -2.5 || az > 2.5 || az < -2.5) continue; var d = Math.sqrt(ax * ax + az * az) + Math.abs(f.L - L) * 0.5; if (d < best) { best = d; r = { f: f, t: k }; } } }
     return r;
   };
   // The same for the old houses (V.ROWS, villagehouse.js): they leave their street floor open, and it is put back here as a wall of the tile, V.G metres high, in one of
   // the places that the buildings taken out have left in the list of walls (all noughts). So it is a shopfront like any other: glass, goods, gate, lights, bullet holes.
+  // And for the lofts, rows and office blocks made by hand whose street floor was bare glass (tools/shops/floors.py chose them, one by one or by their kind): the same
+  // wall, just before the building's own.
+  var floor = null;
+  function floors() {
+    if (floor || !head) return floor || []; floor = []; (head.floors || []).forEach(function (o) { var a = [o[0], o[1]], b = [o[2], o[3]], q = S.near(a, b); if (q) floor.push({ r: ['', 0, 0, 0, o[5], 'grey'], a: a, b: b, f: q.f, t: q.t, g: o[4], front: false }); }); return floor;
+  }
   var BRICK = { red: 0, orange: 1, deep: 2, pink: 3, buff: 4, tan: 4, brown: 6, lime: 7, white: 7, cream: 7, grey: 5, dark: 2 };
   function houses(t, D, A, W, I, U, B) {
-    var V = RP.Villages; if (!V || !V.realShops) return; var w = 0, n = B.length / 32, has = {}; t.fronts.forEach(function (f) { has[f.id] = 1; });
-    V.realShops().forEach(function (h) {
+    var V = RP.Villages, w = 0, n = B.length / 32, has = {}; t.fronts.forEach(function (f) { has[f.id] = 1; });
+    (V && V.realShops ? V.realShops() : []).concat(floors()).forEach(function (h) {
       if (h.t !== t.k || has[h.f.id]) return; while (w < n && (I[w * 16] || I[w * 16 + 1] || I[w * 16 + 2] || I[w * 16 + 3] || U[w * 16 + 13])) w++; if (w >= n) { console.warn('shops: no wall left for ' + h.r[0]); return; }
-      var ox = t.x0 + 128, oz = t.z0 + 128, f = h.f, L = Math.hypot(h.b[0] - h.a[0], h.b[1] - h.a[1]), dx = (h.b[0] - h.a[0]) / L, dz = (h.b[1] - h.a[1]) / L, a = w * 16, e = w * 32, g = Math.round(V.G * 64), sd = Math.floor(rnd(f.id, 91) * 255);
+      var ox = t.x0 + 128, oz = t.z0 + 128, f = h.f, L = Math.hypot(h.b[0] - h.a[0], h.b[1] - h.a[1]), dx = (h.b[0] - h.a[0]) / L, dz = (h.b[1] - h.a[1]) / L, a = w * 16, e = w * 32, G = h.g || V.G, g = Math.round(G * 64), sd = Math.floor(rnd(f.id, 91) * 255);
       I[a] = Math.round((h.b[0] - ox) * 64); I[a + 1] = Math.round((h.b[1] - oz) * 64); I[a + 2] = Math.round((h.a[0] - ox) * 64); I[a + 3] = Math.round((h.a[1] - oz) * 64); U[a + 5] = U[a + 6] = U[a + 7] = g; U[a + 13] = Math.round(L * 64);
-      B[e + 17] = BRICK[h.r[5]] || 0; B[e + 18] = sd; B[e + 19] = 128; B[e + 20] = 60; B[e + 21] = Math.round(V.G * 10); B[e + 22] = 1; B[e + 23] = 1 | 128; B[e + 29] = 3; B[e + 31] = sd ^ 85;   // (128 in 19: no scaffold)
+      B[e + 17] = BRICK[h.r[5]] || 0; B[e + 18] = sd; B[e + 19] = 128; B[e + 20] = 60; B[e + 21] = Math.round(G * 10); B[e + 22] = 1; B[e + 23] = 1 | 128; B[e + 29] = 3; B[e + 31] = sd ^ 85;   // (128 in 19: no scaffold)
       A[w * 2] = f.base; A[w * 2 + 1] = f.nc; W[w] = t.fronts.length;
-      t.fronts.push({ x: h.a[0] - ox, z: h.a[1] - oz, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: V.G, H: h.r[4], b: 0, si: 0, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: f.ups, id: f.id, wall: w, n: 1, house: true, cellar: L >= 5 && h.r[11] & 1 && h.r[1] * 10 % 3 < 1.6 && h.front }); w++;
+      t.fronts.push({ x: h.a[0] - ox, z: h.a[1] - oz, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: G, H: h.r[4], b: 0, si: 0, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: h.g ? [] : f.ups, id: f.id, wall: w, n: 1, house: true, cellar: L >= 5 && h.r[11] & 1 && h.r[1] * 10 % 3 < 1.6 && h.front }); w++;
     });
   }
 
@@ -244,7 +258,7 @@
   S.tile = function (t) {
     if (!t.walls) return; var g = t.walls.geometry, B = t.wallBuf, n = B.byteLength / 32, A = new Float32Array(n * 2), I = new Int16Array(B), U16 = new Uint16Array(B), U8 = new Uint8Array(B), D = tiles && tiles[t.k], i, j; t.shopWall = null; t.fronts = [];
     if (D) {
-      var G = {}, key = function (x, z) { return Math.round(x / 2) * 1000 + Math.round(z / 2); }; D.f.forEach(function (f) { var k = key(f.x, f.z); (G[k] = G[k] || []).push(f); }); var W = t.shopWall = new Int16Array(n).fill(-1);
+      var G = {}, key = function (x, z) { return Math.round(x / 2) * 1000 + Math.round(z / 2); }; list(D).forEach(function (f) { var k = key(f.x, f.z); (G[k] = G[k] || []).push(f); }); var W = t.shopWall = new Int16Array(n).fill(-1);
       for (i = 0; i < n; i = j) {   // a run: from a wall at 0 to the next one at 0
         for (j = i + 1; j < n && U16[j * 16 + 12] > 0; j++); if (!(U8[i * 32 + 16 + 7] & 128) && !(U8[(j - 1) * 32 + 23] & 128)) continue; var a = i * 16, b = (j - 1) * 16, x0 = I[a] / 64, z0 = I[a + 1] / 64, x1 = I[b + 2] / 64, z1 = I[b + 3] / 64, x = (x0 + x1) / 2, z = (z0 + z1) / 2, L = U16[a + 13] / 64, f = null, best = 1.5, m, k, p, q;
         for (p = -1; p < 2; p++) for (q = -1; q < 2; q++) { m = G[key(x + p * 2, z + q * 2)]; if (m) for (k = 0; k < m.length; k++) { var d = Math.hypot(m[k].x - x, m[k].z - z) + Math.abs(m[k].L - L); if (d < best && !m[k].used) { best = d; f = m[k]; } } }
