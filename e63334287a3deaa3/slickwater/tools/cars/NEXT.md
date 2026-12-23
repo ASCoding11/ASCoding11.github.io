@@ -43,6 +43,10 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 - The ships' wakes are one flat sheet each: straight behind a ship that turns, and they don't bend with the swell.
 - The helicopter's rotor goes through trees, lamp posts and people.
 - The flanks of the plainer cars are flat, and drivers' faces are weak close up.
+- The buses carry nobody but the driver, which shows at night now that they are lit inside. People who board just go.
+- Bus lines (`js/lines.js`): about a tenth of the wide streets has no line (FDR, E End Av, Pearl St, Broome St) and says NOT IN SERVICE.
+- Traffic (`js/traffic.js`): E 96 St at the FDR (1800,-4000) still knots: a chain of pieces 1 to 2 m long. Columbus Circle, Canal St, Cooper Sq and
+  5 Av at 53 St queue for two or three rounds of the lights. A few joints still make a car cross at an angle where the data jumps over 6 m sideways.
 - The school bus is the short kind on a van's nose, not the long one. The sightseeing bus has nobody on its top deck.
 - Lettering near a door's edge is cut on the fire engine ("ENGINE 54", "CITY FIRE").
 
@@ -57,5 +61,6 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 
 `node tests/cars-check.js <kind>` (handling), and with `node tests/play.js`: `tests/smoke.js`, `tests/cars-take.js`, `tests/boats.js`,
 `tests/helis.js` (5 minutes), `tests/helis-phone.js` (needs `TOUCH=1`), `tests/edge.js`, `tests/roofs.js` (10 minutes), `tests/garage.js`,
-`tests/cans.js`, `tests/couriers.js` (`ROUNDS=6`: short), `tests/stops.js` (`PLACE=x,z`; `BARE=1` is the control in which buses break the shelters), `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
+`tests/cans.js`, `tests/couriers.js` (`ROUNDS=6`: short), `tests/stops.js` (`PLACE=x,z`; `BARE=1` is the control in which buses break the shelters), `tests/lines.js` (bus boards and the bus lane; `SHORT=1`, `HOUR=22`), `tests/joints.js` (cars don't swing round where lanes shift, 7 minutes),
+`tests/traffic-check.js x,z minutes seed` (plain node; `LOG=swing` says where cars swing), `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
 `tests/cars-cost.js` (triangles the cars cost, `Q=low`), `tests/stand.js` (every kind stands on the road in a real street: run it whenever `RP.W.ground` changes). New materials go at the end of the table in `materials.mjs` only.

@@ -130,6 +130,7 @@
       city/landmarks/chelsea-soho2
       city/landmarks/chelsea-left
       city/landmarks/chelsea-fifth
+      city/landmarks/chelsea-gramercy
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
@@ -150,6 +151,7 @@
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
       city/landmarks/fultonstreet
+      city/landmarks/downtownplaces
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -161,6 +163,7 @@
       city/landmarks/mideast-tudor
       city/landmarks/mideast-first
       city/landmarks/mideast-lex2
+      city/landmarks/mideast-corners
       city/landmarks/walls`,
 
     sound: `
@@ -264,6 +267,7 @@
       sets/westpads
       sets/sights
       sets/terminal
+      sets/slips
       sets/under
       sets/wedding
       city/yards

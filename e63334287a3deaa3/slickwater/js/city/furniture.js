@@ -338,6 +338,8 @@
   J.vent = function () { return lv(2, function (g, l) { var c = [0.4, 0.41, 0.41]; S.lathe(g, 0, 0, [[0.22, 0], [0.22, 0.55], [0.4, 0.62], [0.42, 0.75], [0.3, 0.9], [0.001, 0.95]], l ? 6 : 12, c, 'galv'); }); };
   J.pipe = function () { return lv(2, function (g, l) { S.tube(g, [[0, 0, 0], [0, 1.05, 0], [0.08, 1.2, 0], [0.24, 1.2, 0], [0.3, 1.05, 0]], 0.06, l ? 4 : 8, [0.12, 0.12, 0.12], 'dull'); }); };
   // The cabinet that runs the signals: a plain aluminum box on a concrete foot, two doors, vents, scraped stickers
+  // a flexible post, screwed to the road where only paint keeps cars out: a folded white strip with two silver bands
+  J.flex = function () { return lv(2, function (g, l) { box(g, 0, 0, 0, 0.2, 0.03, 0.2, [0.05, 0.05, 0.05], 'dull', { skip: 'b' }); box(g, 0, 0.03, 0, 0.085, 0.92, 0.035, [0.62, 0.61, 0.56], 'plastic', { skip: 'b' }); if (!l) [0.62, 0.8].forEach(function (y) { box(g, 0, y, 0, 0.09, 0.09, 0.04, [0.3, 0.3, 0.3], 'steel'); }); }); };
   J.cabinet = function () {
     return lv(3, function (g, l) {
       var c = [0.44, 0.45, 0.45], d = [0.3, 0.31, 0.31], i; box(g, 0, 0, 0, 0.9, 0.14, 0.56, [0.38, 0.37, 0.35], 'stone', { skip: 'b' }); box(g, 0, 0.14, 0, 0.78, 1.3, 0.46, c, 'galv', { skip: 'b' }); box(g, 0, 1.44, 0, 0.86, 0.05, 0.54, d, 'galv'); if (l > 1) return;

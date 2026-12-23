@@ -465,6 +465,7 @@
     [c.S, c.Y, c.B, c.H].forEach(function (d) { if (d) { d.addUpdateRange(lo * d.stride, (hi - lo) * d.stride); d.needsUpdate = true; } }); c.nxt = O; c.ord = N;
   }
   function before(r, s, cam) {
+    if (cam === R.camera && RP.Landmarks && RP.Landmarks.view) RP.Landmarks.view(cam);
     if (!F.facing) return; var p = cam.matrixWorld.elements, i, m, g, c, A, ahead = 4;
     for (i = 0; i < WALLS.length; i++) {
       m = WALLS[i]; g = m.geometry; if (!m.parent || !m.visible || m.list || !g.instanceCount) continue; A = g.attributes; c = m.runs; if (!c || c.shop !== A.aShop || c.ver !== A.aSeg.data.version) { scrap(m); c = m.runs = runs(g); } if (!c.n) continue;
