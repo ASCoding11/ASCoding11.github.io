@@ -341,7 +341,7 @@
   ['menu', 'banner', 'banner2', 'cream', 'plan', 'wet', 'name'].forEach(function (id) { WORKS[id].words = 1; });
 
   // ------------------------------------------------------------------ the sheets
-  var sheets = {}, EDGE = { gold: C.gold, wood: C.wood, black: '#201c22', white: '#f2efe8', board: C.wood, stone: C.stone, none: null, bare: '#e9e2d2' };
+  var sheets = {}, LINEN = '#c9bda6', EDGE = { gold: C.gold, wood: C.wood, black: '#201c22', white: '#f2efe8', board: C.wood, stone: C.stone, none: null, bare: '#e9e2d2' };
   function Sheet(name) { this.name = name; this.items = []; this.by = {}; this.done = 0; this.w = 0; this.h = 0; this.texture = null; this.canvas = null; }
   Sheet.prototype.use = function (id) {
     var u = this.by[id]; if (u) return u;
@@ -361,26 +361,28 @@
     }
     while ((h = lay(w)) > w * 1.25 && w < 2048) w *= 2;
     this.w = w; this.h = Math.ceil(h / 4) * 4;
-    var c = this.canvas = document.createElement('canvas'); c.width = this.w; c.height = this.h; var g = c.getContext('2d'); g.fillStyle = '#c9bda6'; g.fillRect(0, 0, c.width, c.height);      // bare linen until it is painted
+    var c = this.canvas = document.createElement('canvas'); c.width = this.w; c.height = this.h; var g = c.getContext('2d'); g.fillStyle = LINEN; g.fillRect(0, 0, c.width, c.height);      // bare linen until it is painted
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, 16, 16);                          // whiteAt(): every plain wall, ceiling and frame in the room takes its colour through this patch, so it must be white
     var t = this.texture = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter;
     return this;
   };
   Sheet.prototype.uv = function (u) { return { u0: (u.x + 0.5) / this.w, u1: (u.x + u.pw - 0.5) / this.w, v0: 1 - (u.y + u.ph - 0.5) / this.h, v1: 1 - (u.y + 0.5) / this.h }; };
   Sheet.prototype.whiteAt = function () { return [6 / this.w, 1 - 6 / this.h]; };
+  // A picture with no frame has its own edge run on into the margin. It is drawn on a small canvas first and laid down from there: copying the sheet onto itself
+  // makes the browser duplicate all of it, several times a picture, and that alone was half the time the museum took to open
+  var spare = null;
   Sheet.prototype.draw = function (u) {
-    var g = this.canvas.getContext('2d'), d = u.def, e = d.frame === 'none' ? null : EDGE[d.frame];
-    g.save(); g.setTransform(1, 0, 0, 1, u.x, u.y); g.globalAlpha = 1;
-    g.beginPath(); g.rect(-PAD, -PAD, u.pw + 2 * PAD, u.ph + 2 * PAD); g.clip();
-    if (e) { g.fillStyle = e; g.fillRect(-PAD, -PAD, u.pw + 2 * PAD, u.ph + 2 * PAD); }          // the frame's colour runs round the picture, so nothing foreign bleeds in when it is drawn small
-    if (e) { g.beginPath(); g.rect(0, 0, u.pw, u.ph); g.clip(); }
-    draw(u.id, g, u.pw, u.ph);
-    g.restore();
-    if (!e && !d.tile) {                                                       // no frame: the picture's own edge runs on into the margin
-      var c = this.canvas, x = u.x, y = u.y, w = u.pw, h = u.ph; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
-      g.drawImage(c, x, y, w, 1, x, y - PAD, w, PAD); g.drawImage(c, x, y + h - 1, w, 1, x, y + h, w, PAD);
-      g.drawImage(c, x, y - PAD, 1, h + 2 * PAD, x - PAD, y - PAD, PAD, h + 2 * PAD); g.drawImage(c, x + w - 1, y - PAD, 1, h + 2 * PAD, x + w, y - PAD, PAD, h + 2 * PAD); g.restore();
+    var g = this.canvas.getContext('2d'), d = u.def, e = d.frame === 'none' ? null : EDGE[d.frame], x = u.x, y = u.y, w = u.pw, h = u.ph, c, s;
+    if (e || d.tile) {
+      g.save(); g.setTransform(1, 0, 0, 1, x, y); g.globalAlpha = 1;
+      g.beginPath(); g.rect(-PAD, -PAD, w + 2 * PAD, h + 2 * PAD); g.clip();
+      if (e) { g.fillStyle = e; g.fillRect(-PAD, -PAD, w + 2 * PAD, h + 2 * PAD); g.beginPath(); g.rect(0, 0, w, h); g.clip(); }          // the frame's colour runs round the picture, so nothing foreign bleeds in when it is drawn small
+      draw(u.id, g, w, h); g.restore(); return;
     }
+    c = spare = spare || document.createElement('canvas'); c.width = w; c.height = h; s = c.getContext('2d'); s.fillStyle = LINEN; s.fillRect(0, 0, w, h); draw(u.id, s, w, h);
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(c, x, y);
+    [[0, -PAD, 0], [w - 1, w, 0], [0, -PAD, h - 1], [w - 1, w, h - 1]].forEach(function (q) { g.drawImage(c, q[0], q[2], 1, 1, x + q[1], y + (q[2] ? h : -PAD), PAD, PAD); });
+    g.drawImage(c, 0, 0, w, 1, x, y - PAD, w, PAD); g.drawImage(c, 0, h - 1, w, 1, x, y + h, w, PAD); g.drawImage(c, 0, 0, 1, h, x - PAD, y, PAD, h); g.drawImage(c, w - 1, 0, 1, h, x + w, y, PAD, h); g.restore();
   };
   // blank(): show the sheet as it stands, white where nothing is painted yet: the walls look right and the pictures follow
   Sheet.prototype.blank = function () { if (this.blanked || !this.items.length) return; this.blanked = true; this.pack(); this.texture.needsUpdate = true; };

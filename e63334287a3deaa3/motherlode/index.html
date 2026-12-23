@@ -394,7 +394,10 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #dock #shopBtn i{font-size:20px}
   #panel{left:auto;right:calc(8px + var(--sr));top:calc(6px + var(--st));bottom:calc(6px + var(--sb));width:min(340px,46vw);max-height:none}
   body.panel #dock{display:none}
+  /* beside an open panel only the goal, on two lines if it must: the box stays above a crystal in the top shaft */
   body.panel #goal{max-width:calc(100vw - min(340px,46vw) - 216px - var(--sl) - var(--sr))}
+  body.panel #goal :is(#gTwo,#jobLn){display:none}
+  body.panel #goal .gt span{white-space:normal;line-height:1.05}
   /* the panel sideways: compact, with the buy button always on screen while the rest scrolls under it */
   #panel .hd{padding:4px 10px}
   #panel .hd .ic{width:36px;height:36px}

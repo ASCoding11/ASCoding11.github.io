@@ -68,7 +68,12 @@ run({
   },
   async snap(b) {
     const p = await range(b), r = await p.evaluate(() => {
-      const t = window.__RP__, o = {}, go = (m, dev, d, off) => { R(m, dev, d, off, false); const e0 = err().x; t.press('aim', true); t.step(45); return [e0, err().x, err().a].map(v => +v.toFixed(2)); };
+      const t = window.__RP__, o = {}, D = 180 / Math.PI; R('free', 'kbm', 5, 0, false); const yaw0 = RP.Cam.yaw, pitch0 = RP.Cam.pitch;
+      // Pulling in over the shoulder moves the camera, so a guard 20 degrees off at the hip is 24.2 off when aimed at 5 m, assist or
+      // not. The two are told apart by 0.05 degrees, which at 5 m is 4 mm, less than he sways as he breathes: so every
+      // case starts from the same view, and he holds his breath while it is measured. Last number: how far the view turned itself.
+      const go = (m, dev, d, off) => { RP.Cam.yaw = yaw0; RP.Cam.pitch = pitch0; const g = R(m, dev, d, off, false), breathe = g.actor.update; g.actor.update = function () { return breathe.call(this, 0); }; t.step(1);
+        const e0 = err().x, y0 = RP.Cam.yaw, p0 = RP.Cam.pitch; t.press('aim', true); t.step(45); const out = [e0, err().x, err().a, Math.hypot(RP.Cam.yaw - y0, RP.Cam.pitch - p0) * D].map(v => +v.toFixed(2)); delete g.actor.update; return out; };
       for (const dev of ['kbm', 'touch']) for (const d of [5, 15, 30]) { const near = { 5: 3, 15: 2, 30: 1 }[d]; for (const s of [-1, 1]) o[dev + ' ' + d + (s < 0 ? ' left' : ' right')] = go('assistPartial', dev, d, near * s); o[dev + ' ' + d + ' wide'] = go('assistPartial', dev, d, 20); o[dev + ' ' + d + ' off'] = go('free', dev, d, 20); }
       o.light = go('freeAssist', 'kbm', 15, 2); o.none = go('free', 'kbm', 15, 2);
       // a snap broken: the mouse goes the other way as it starts
@@ -77,7 +82,8 @@ run({
     });
     show('snap', r);
     for (const k in r) if (/left|right/.test(k)) ok(r[k][2] < 0.8, 'the target ends up on the crosshair: ' + k, r[k]);
-    for (const k in r) if (/wide/.test(k)) ok(Math.abs(r[k][1] - r[k.replace('wide', 'off')][1]) < 0.05, 'nobody well off the crosshair is snapped to: ' + k, r[k]);
+    for (const k in r) if (/wide/.test(k)) ok(Math.abs(r[k][1] - r[k.replace('wide', 'off')][1]) < 0.05, 'nobody well off the crosshair is snapped to: ' + k, [r[k], r[k.replace('wide', 'off')]]);
+    for (const k in r) if (/wide/.test(k)) ok(r[k][3] < 0.01, 'and the view does not turn by itself: ' + k, r[k]);
     ok(Math.abs(r.light[1] - r.none[1]) < 0.05, 'Light never snaps', [r.light, r.none]); ok(r.broken[1] > r.broken[0] * 0.8 && r.broken[2] > r.broken[0] * 0.8, 'a snap gives way to the mouse', r.broken);
   },
   async shots(b) {
