@@ -55,7 +55,7 @@
   mix({ prio: 3, jit: 0, ref: 70, roll: 0.5, lpd: 400, max: 400 }, { 'ui.glint': 0.26 });
   mix({ prio: 2, jit: 0, ref: 5, roll: 1.1, lpd: 45, max: 90, rev: 0.1 }, { 'eng.city': 0.5, 'eng.spider': 0.5, 'eng.berlina': 0.5, 'eng.boat': 0.5, squeal: 0.42, scrub: 0.5, wash: 0.4 });
   mix({ prio: 2, jit: 0 }, { road: 0.34, rush: 0.32 });
-  mix({ prio: 3, jit: 0, ref: 26, lpd: 120, max: 500, rev: 0.1 }, { rotor: 1.6 });
+  mix({ prio: 3, jit: 0, ref: 40, lpd: 160, max: 500, rev: 0.1 }, { rotor: 1.7 });
   mix({ prio: 2, jit: 0, ref: 14, lpd: 140, max: 260, rev: 0.2 }, { alarm: 0.4 });
   mix({ prio: 1, jit: 0.01, ref: 7, lpd: 90, max: 130, rev: 0.4 }, { 'horn.city': 0.5, 'horn.spider': 0.5, 'horn.berlina': 0.5 });
   mix({ prio: 2, ref: 6, lpd: 50, max: 110, rev: 0.25 }, { crash: 0.95, bump: 0.6, 'door.open': 0.4, 'door.shut': 0.55, starter: 0.45, splash: 0.75, stroke: 0.34 });
