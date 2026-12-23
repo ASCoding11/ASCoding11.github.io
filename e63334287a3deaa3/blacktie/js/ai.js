@@ -51,7 +51,13 @@
     hurt: ['I\'m hit!', 'I\'m hurt, falling back!'],
     brawl: ['Fists? Fine by me.', 'Come on, then!', 'No gun? Bad idea.'],
     line: ['Lining up the shot.', 'I\'ve got them in my sights.'],
-    won: ['They\'re down. It\'s over.', 'Got them. Call it in.']
+    won: ['They\'re down. It\'s over.', 'Got them. Call it in.'],
+    // from one of their cars (pursuit.js)
+    side: ['Bring us alongside!', 'Closer! Get me closer!', 'Hold it steady!'],
+    ram: ['Into the wall with them!', 'Hang on to something!', 'Push them off the road!'],
+    front: ['Get in front of them!', 'Cut them off!'],
+    out: ['They\'ve stopped. Everybody out!', 'Out, out, out!'],
+    hit: ['We\'re sliding!', 'Hold on!', 'I can\'t hold it!']
   };
   var RADIO = ['Control to all teams: intruder on the grounds.', 'All units, the {p}. Converge.', 'Bringing in the response team. Hold them there.', 'Send the elite squad. Now.', 'Every team we have, move. Do not let them reach the harbour.'];
   var RADIO_DOWN = ['Control: we have lost them. Search the area.', 'Control: sweep the area, stay sharp.', 'Control: all clear, back to posts.'];
@@ -156,7 +162,7 @@
 
   // ------------------------------------------------------------------ speaking (subtitle + sound)
   // one voice at a time as far as it can be: the calls you can act on are always heard, the rest only when it is quiet
-  var MAIN = { spot: 1, again: 1, body: 1, callin: 1, nade: 1, nadeIn: 1, lost: 1, flank: 1, push: 1, hunt: 1, brawl: 1, won: 1 }, lastT = -9, lastLine = '';
+  var MAIN = { spot: 1, again: 1, body: 1, callin: 1, nade: 1, nadeIn: 1, lost: 1, flank: 1, push: 1, hunt: 1, brawl: 1, won: 1, side: 1, ram: 1, front: 1, out: 1 }, lastT = -9, lastLine = '';
   function say(g, key) {
     var now = RP.G.time, main = MAIN[key]; if (lastT > now) lastT = -9;   // (a new run starts the clock again)
     if (now - g.barkT < (main ? 1.2 : 3) || (!main && now - lastT < 2.4)) return;

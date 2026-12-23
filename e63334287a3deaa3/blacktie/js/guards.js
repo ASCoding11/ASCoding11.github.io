@@ -363,7 +363,7 @@
     if (now - SQ.t > 0.8) SQ.heat = Math.max(0, SQ.heat - 1.2 * dt); else if (now - SQ.t < 0.5 && now - SQ.shotT < 1.5) SQ.heat = Math.min(1, SQ.heat + TN.fire.heat * (level() === 'easy' ? 0.7 : level() === 'hard' ? 1.5 : 1) * dt);
     SQ.tick -= dt; if (SQ.tick > 0) return; SQ.tick = 0.22;
     var men = SQ.men; men.length = 0; SQ.seek.length = 0;
-    for (i = 0; i < RP.G.guards.length; i++) { g = RP.G.guards[i]; if (!g.alive) continue; if (g.state === 'search') SQ.seek.push(g); if (g.state !== 'combat' || g.down) continue; men.push(g); if (g.sees) any = true; var d = flat(g.pos, p.pos); if (d < near) near = d; }
+    for (i = 0; i < RP.G.guards.length; i++) { g = RP.G.guards[i]; if (!g.alive || g.seat) continue; if (g.state === 'search') SQ.seek.push(g); if (g.state !== 'combat' || g.down) continue; men.push(g); if (g.sees) any = true; var d = flat(g.pos, p.pos); if (d < near) near = d; }
     if (!men.length) { SQ.on = false; SQ.brawl = 0; return; }
     if (!SQ.on) { SQ.on = true; SQ.pushT = now + rnd(9, 14); SQ.flankT = now + rnd(3, 6); SQ.nadeT = Math.max(SQ.nadeT || 0, now + rnd(9, 15)); SQ.camp.copy(p.pos); SQ.campT = now; }
     // how long you have stayed in one place
@@ -794,6 +794,7 @@
   var CALM = { idle: 1, patrol: 1, suspicious: 1 };
   AI.damage = function (g, amt, info) {
     info = info || {};
+    if (g.seat) return RP.Pursuit.hurt(g, amt, info);
     if (!g.alive) { if (g.actor.rag && info.dir) RP.Rag.push(g.actor, info.dir.clone().multiplyScalar(info.force || 1), info.point); return; }
     if (g.ko) return;
     var from = info.from, p = RP.G.player, his = !!from && from.team === 'player', now = RP.G.time, blade = info.weapon && info.weapon.melee;
@@ -883,7 +884,7 @@
     SQ.tok = 0; for (i = 0; i < L.length; i++) if (L[i].alive && L[i].token) SQ.tok++;
     squad(p, dt);
     for (i = 0; i < L.length; i++) {
-      g = L[i]; if (!g.alive) continue;
+      g = L[i]; if (!g.alive || g.seat) continue;   // (sitting in a car: pursuit.js)
       if (g.down) {   // knocked over: he lies until he has come to rest, then gets up
         g.downT -= dt; if (g.actor.rag) g.pos.set(g.actor.rag.p.pelvis.x, g.pos.y, g.actor.rag.p.pelvis.z);
         if (g.downT > 0 || !RP.Rag.settled(g.actor)) continue;
@@ -917,6 +918,7 @@
   AI.frameGuards = function (dt) {
     var p = RP.G.player;
     RP.G.guards.forEach(function (g) {
+      if (g.seat) return RP.Pursuit.frame(g, dt);
       var a = g.actor; if (RP.Rag.atRest(a)) return;   // a body lying still stays as it was last posed
       a.root.position.copy(g.rpos || g.pos); a.root.rotation.y = g.ryaw != null ? g.ryaw : g.yaw;
       if (!g.alive || g.down) { if (a.rag || a.dead || g.ko) a.update(dt); return; }

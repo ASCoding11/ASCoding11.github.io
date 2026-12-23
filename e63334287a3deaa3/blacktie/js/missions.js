@@ -137,7 +137,6 @@
   }
 
   // ------------------------------------------------------------------ mission 3: the coast road
-  function chasers() { return RP.Vehicles.list.filter(function (v) { return v.ai && !v.dead && !v.ai.out; }).length; }
   RP.missions.stranded = stranded;   // (jobs.js too)
   function stranded(m, dt) {
     // on foot, or sitting in a wreck, with nothing to drive: after 8 s a car stands on the road, near enough to run to, out of sight if it can be
@@ -148,9 +147,7 @@
   }
   function pursuit(m, dt, want, level) {
     stranded(m, dt);
-    // keep Halcyon on your tail: up to `want` cars, a new one every so often from behind; the alert stays up
-    m.chT = (m.chT == null ? 4 : m.chT) - dt;
-    if (m.chT <= 0 && chasers() < want && RP.G.player.vehicle) { RP.Vehicles.chaser(75 + Math.random() * 30); m.chT = 11 + Math.random() * 6; RP.AI.line && RP.emit('sub', 'Radio: ' + ['He is on the coast road, heading east!', 'Second car, close up on him!', 'Run him off the road!'][Math.floor(Math.random() * 3)], 3); }
+    RP.Pursuit.direct(dt, want);   // up to `want` of Halcyon's saloons on your tail; the alert stays up
     m.alT = (m.alT || 0) - dt; if (m.alT <= 0) { m.alT = 2; RP.Alert.floor = level; if (RP.Alert.level < level) RP.Alert.set(level); RP.Alert.seen(RP.G.player.pos); }
   }
   function spareCar(p) {
@@ -178,13 +175,13 @@
       { text: 'Take the Brezza Spider', sub: { keys: 'Any car will do. E by the door. W and S drive, A and D steer, Space is the handbrake.', pad: 'Any car will do. Y by the door. The left stick drives and steers, A is the handbrake.', touch: 'Any car will do. Tap Drive by the door. The left thumb steers; Go and Brake are on the right.' }, at: V(30, 17.5, 2.9),
         check: function (m) { return !!RP.G.player.vehicle; } },
       { text: 'Take the coast road east', sub: 'Through the first tunnel to the belvedere', at: V(466, 36, 33.8), checkpoint: true,
-        enter: function (m) { ensureCar(); m.chT = 9; },
-        check: function (m, dt) { pursuit(m, dt, 1, 2); return RP.G.player.pos.x > 440; } },
+        enter: function (m) { ensureCar(); },
+        check: function (m, dt) { pursuit(m, dt, RP.G.player.pos.x > 190 ? 2 : 1, 2); return RP.G.player.pos.x > 440; } },
       { text: 'Keep going: over the viaduct', sub: 'They have called in the helicopter', at: V(880, 16, 32), checkpoint: true,
-        enter: function (m) { ensureCar(); m.chT = 3; },
+        enter: function (m) { ensureCar(); },
         check: function (m, dt) { pursuit(m, dt, 2, 4); return RP.G.player.pos.x > 870; } },
       { text: 'Through the second tunnel and down into the town', sub: 'Follow the street down to the piazzetta', at: V(1458, -56, 20), checkpoint: true,
-        enter: function (m) { ensureCar(); m.chT = 3; },
+        enter: function (m) { ensureCar(); },
         check: function (m, dt) { pursuit(m, dt, 2, 4); return near(RP.G.player, { x: 1458, z: -56 }, 16); } },
       { text: 'Get down to the pier', sub: 'The stair lane by the piazzetta leads to the church and the beach. The launch is at the gangway.', at: V(1361.9, 40, 1), checkpoint: true, boat: true,
         enter: function (m) { RP.Alert.floor = 0; RP.Alert.set(Math.max(RP.Alert.level, 3)); },

@@ -625,7 +625,7 @@
     if (!p.stealth || p.state !== 'move' || def(p).cat === 'heavy') return null;
     var best = null;
     RP.G.guards.forEach(function (g) {
-      if (!g.alive || g.ko || g.aware > 0.7) return;
+      if (!g.alive || g.ko || g.seat || g.aware > 0.7) return;
       var to = g.pos.clone().sub(p.pos); if (Math.abs(to.y) > 0.6) return; to.y = 0;
       var d = to.length(); if (d > 1.6) return;
       var gf = fwdOf(g.yaw), behind = to.clone().normalize().dot(gf);   // > 0: we're behind them
@@ -838,7 +838,7 @@
   function foeFor(p, r, way, wide, was) {
     var best = null, bs = 1e9;
     RP.G.guards.forEach(function (g) {
-      if (!g.alive || g.down || g.actor.rag) return;
+      if (!g.alive || g.down || g.seat || g.actor.rag) return;
       var dx = g.pos.x - p.pos.x, dz = g.pos.z - p.pos.z, d = Math.hypot(dx, dz); if (d > r || Math.abs(g.pos.y - p.pos.y) > 1) return;
       var a = Math.abs(M.wrap(Math.atan2(dx, dz) - way)); if (a > wide && d > 1.7) return;
       var s = d + a * 1.3 - (g === was ? 0.6 : 0); if (s < bs) { bs = s; best = g; }

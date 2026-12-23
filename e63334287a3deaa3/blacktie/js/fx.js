@@ -421,6 +421,35 @@
     RP.Audio.explosion(pos, k);
   };
   var WIND = { x: 0.32, z: -0.14 };   // m/s: smoke drifts a little
+  // A car in trouble (V.update calls this for each, every step): smoke from under the bonnet, thin and pale at first, then thick and
+  // dark; flames once it burns; and the burnt shell goes on smouldering for v.ash seconds, a black column over it
+  var _fireT = 0;
+  F.burn = function (v, dt) {
+    if (v.gone || (v.fly && v.fly.wet)) return;
+    var P = v.pos, now = RP.G.time, D = P.distanceTo(R.camera.position), q = Math.min(1, R.q.particles * 1.25) * (D > 140 ? 0.4 : D > 70 ? 0.7 : 1), c = Math.cos(v.yaw), s = Math.sin(v.yaw), L = v.ty.len, h = v.ty.h;
+    var ash = v.ash || 0, fire = v.burnt ? M.clamp((ash - 6) / 14, 0, 1) : v.dead || v.hp < v.full * 0.2 ? 1 : 0, bad = M.smooth(M.clamp((0.45 - v.hp / v.full) / 0.3, 0, 1)), sp = Math.abs(v.v), vx = Math.sin(v.yaw) * v.v, vz = Math.cos(v.yaw) * v.v;
+    if (v.fly) { vx = v.fly.x; vz = v.fly.z; } if (v.ash) v.ash = Math.max(0, ash - dt); if (v.burnt && !ash) return;
+    if (!(v._sunT > now && v._sunT < now + 1)) { v._sunT = now + 0.5; v._sun = sunny(P.x, P.y + h + 0.6, P.z); }
+    function puff(lx, ly, lz, o) { o.x = P.x + lx * c + lz * s; o.y = P.y + ly; o.z = P.z - lx * s + lz * c; o.tile = 2; o.lit = v._sun; emit(F.alpha, o); }
+    // the smoke
+    v._smk = (v._smk || 0) + dt * q * (v.burnt ? 8.5 : 9 + sp * 0.5 + bad * 5);
+    while (v._smk >= 1) {
+      v._smk--; var k = v.burnt ? M.clamp(ash / 12, 0.35, 1) : 0.35 + 0.65 * bad, g = v.burnt ? 0.075 : M.lerp(0.5, 0.1, bad), carry = 0.3;
+      puff(rnd(-0.35, 0.35), h * (v.burnt ? 0.85 : 0.62), v.burnt ? rnd(-L * 0.25, L * 0.25) : L * rnd(0.24, 0.36), { vx: vx * carry + WIND.x + rnd(-0.3, 0.3), vy: rnd(1.1, 2) * (0.7 + 0.5 * k), vz: vz * carry + WIND.z + rnd(-0.3, 0.3), max: (v.burnt ? rnd(2.8, 4.6) : rnd(1.1, 1.9)) * (0.6 + 0.4 * k), size0: v.burnt ? 0.8 : 0.3 + 0.25 * bad, size1: (v.burnt ? rnd(3, 4.4) : rnd(1.5, 2.6)) * (0.55 + 0.45 * k),
+        r: g * 1.04, g: g, b: g * 0.97, a0: 0.3 + 0.45 * k, hold: 0.25, drag: 0.7, grav: -0.35, fadeIn: 0.12, spin: rnd(-0.6, 0.6) });
+    }
+    if (!fire) return;
+    // the flames, over the engine first, all over it once it has gone up, and sparks off them
+    v._flm = (v._flm || 0) + dt * q * (v.burnt ? 12 + 22 * fire : 30);
+    while (v._flm >= 1) {
+      v._flm--; var on = v.burnt, w = on ? 0.6 + 0.4 * fire : 0.85;
+      puff(rnd(-0.55, 0.55), h * (on ? rnd(0.35, 0.8) : rnd(0.5, 0.66)), on ? rnd(-L * 0.38, L * 0.38) : L * rnd(0.2, 0.42), { vx: vx * 0.72 + WIND.x + rnd(-0.35, 0.35), vy: rnd(1.3, 2.9), vz: vz * 0.72 + WIND.z + rnd(-0.35, 0.35), max: rnd(0.38, 0.72), size0: 0.34 * w, size1: rnd(0.75, 1.3) * w,
+        r: 0.16, g: 0.145, b: 0.135, a0: 0.92, hold: 0.3, drag: 0.8, grav: -1.8, hot: rnd(0.26, 0.5), spin: rnd(-1.6, 1.6) });
+      if (Math.random() < 0.16) emit(F.add, { x: P.x + rnd(-0.6, 0.6), y: P.y + h * 0.8, z: P.z + rnd(-0.6, 0.6), vx: vx * 0.6 + rnd(-1, 1), vy: rnd(1.5, 4), vz: vz * 0.6 + rnd(-1, 1), max: rnd(0.6, 1.5), size0: 0.045, size1: 0.015, r: 6, g: 2.4, b: 0.5, a0: 1, a1: 0, grav: -0.4, drag: 0.7 });
+    }
+    // and their light on whatever is round it (the nearest fire only: there are two such lights for everything)
+    if (R.qname !== 'low' && D < 42 && !(now < _fireT && _fireT < now + 1)) { _fireT = now + 0.07; F.light(_bp.set(P.x, P.y + h + 0.3, P.z), rnd(7, 13) * (0.4 + 0.6 * fire), 0.075, '#ff9440'); }
+  };
   F.smokeCloud = function (pos, radius, dur) {
     var s = { p: pos.clone(), r: radius, t: 0, dur: dur || 18, acc: 0 }; F.smokes.push(s); return s;
   };

@@ -70,6 +70,7 @@
   // Bullets go through balustrades and railings, as you can see through them, both ways; only the one the player has taken cover
   // behind still keeps other people's out. (Feet, thrown and launched things and the camera meet them as before.) For W.ray's skip
   C.through = function (b, shooter) {
+    if (b.veh && shooter && shooter.seat && shooter.seat.v === b.veh) return true;   // (a man leaning out of a car doesn't hit the car he sits in)
     var p = RP.G.player; return (b.kind === 'balustrade' || b.kind === 'railing') && !(p && p.cover && p.cover.box === b && shooter !== p);
   };
   C.theirs = { noWater: true, skip: function (b) { return C.through(b, null); } }; C.yours = { noWater: true, skip: function (b) { return C.through(b, RP.G.player); } };
@@ -89,12 +90,17 @@
       }
       var maxT = def.range ? def.range[1] * 2.2 : 300;
       var wh = W.ray(origin.x, origin.y, origin.z, d.x, d.y, d.z, maxT, gaps);
-      var eh = C.hitEnts(origin, d, wh ? wh.t : maxT, shooter);
+      var eh = C.hitEnts(origin, d, wh ? wh.t : maxT, shooter), cr = !eh && wh && wh.box && wh.box.veh, pane = 1;
+      // one of Halcyon's cars: above the doors a round goes in through the glass, to whoever sits there
+      if (cr && cr.crew && wh.y > cr.pos.y + RP.Vehicles.belt(cr)) {
+        var into = new T.Vector3(wh.x, wh.y, wh.z), who = C.hitEnts(into, d, 3.4, shooter);
+        if (who && who.ent.seat && who.ent.seat.v === cr) { who.t += wh.t; eh = who; pane = 0.85; RP.FX.glassBurst(into.x, into.y, into.z, wh.nx || 0, wh.nz || 0); }
+      }
       var end;
       if (eh) {
         end = eh.point;
         var dist = eh.t, fall = def.range ? M.clamp((dist - def.range[0]) / Math.max(1, def.range[1] - def.range[0]), 0, 1) : 0;
-        var dmg = def.dmg * (1 - fall * (1 - (def.minFrac || 0.5))) * (eh.region === 'head' ? eh.ent.headMult || eh.mult : eh.mult) * (opts.dmgMul || 1);
+        var dmg = def.dmg * (1 - fall * (1 - (def.minFrac || 0.5))) * (eh.region === 'head' ? eh.ent.headMult || eh.mult : eh.mult) * (opts.dmgMul || 1) * pane;
         eh.ent.takeDamage(dmg, { from: shooter, dir: d, point: end, region: eh.region, weapon: def, bullet: true, force: (def.pellets ? 1.4 : def.dmg > 80 ? 4 : 1.8) });
         RP.FX.impact({ x: end.x, y: end.y, z: end.z, nx: -d.x, ny: -d.y, nz: -d.z, mat: eh.ent.hitMat || 'flesh' }, d.x, d.y, d.z);
         last = { point: end, ent: eh.ent, region: eh.region };
@@ -157,13 +163,14 @@
   };
 
   // ------------------------------------------------------------------ explosions
-  C.explode = function (pos, radius, dmg, owner) {
-    RP.FX.explosion(pos, radius);
+  // (but: a car whose tank this is. It is a bigger fire than its reach, and spares nobody but the car itself)
+  C.explode = function (pos, radius, dmg, owner, but) {
+    RP.FX.explosion(pos, but ? radius * 1.35 : radius);
     C.noise(pos, 160, 'explosion', owner);
     var pp = RP.G.player, pd = pp ? pp.pos.distanceTo(pos) : 1e9;
     if (pd < radius * 4) RP.haptic('boom', 1.2 - pd / (radius * 4));   // felt as well as heard
     RP.G.ents.forEach(function (e) {
-      if (!e.alive && !(e.actor && e.actor.rag)) return;
+      if (!e.alive && !(e.actor && e.actor.rag) || e.seat) return;   // (men in a car: the car takes it, V.blast)
       var c = e.pos.clone(); c.y += 1; var d = c.distanceTo(pos);
       if (d > radius) return;
       // walls shield
@@ -171,11 +178,12 @@
       // the full force over the inner third, then less and less out to the edge (it fell off so fast that a grenade had to
       // land within a metre and a half of a man to put him down); the guards' own are filled lighter, and so is a wreck coming
       // down; your own costs you half
-      var k = 1 - d / radius, hurt = Math.min(1, 1.5 * k) * (!owner || owner.team === 'guard' ? 0.6 : owner === e ? 0.5 : 1);
+      var k = 1 - d / radius, hurt = Math.min(1, 1.5 * k) * (!owner || owner.team === 'guard' ? 0.6 : owner === e ? 0.5 : 1) * (e.vehicle ? 0.4 : 1);
       var dir = c.clone().sub(pos).normalize();
-      if (e.team !== 'civ') e.takeDamage(dmg * hurt + 5, { from: owner, dir: dir, point: c, region: 'torso', explosion: true, force: 6 + 10 * k });
+      if (e.team !== 'civ') e.takeDamage(dmg * hurt + 5, { from: owner, dir: dir, point: c, region: 'torso', explosion: true, force: e.vehicle ? 4 : 6 + 10 * k });
       else if (e.scare) e.scare(pos, 3);
     });
+    RP.Vehicles.blast(pos, radius, dmg, owner, but);
     if (RP.Cam) RP.Cam.shake(Math.max(0, 1 - pos.distanceTo(RP.R.camera.position) / (radius * 6)) * 1.4);
   };
 

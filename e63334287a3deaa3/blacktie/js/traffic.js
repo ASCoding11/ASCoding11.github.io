@@ -16,7 +16,8 @@
   var COUNT = { low: 4, medium: 7, high: 10 }, LANE = 1.65, WINDOW = 260;
   var line = null, cum = null;
   var TYPES = ['city', 'city', 'berlina', 'spider'];
-  var COLS = { city: ['#c8402f', '#e9e2cf', '#7fb2c4', '#e2b23a', '#3d6b4f', '#2d3f6b', '#9b9ea3'], berlina: ['#15171a', '#1d2026', '#6b6e72', '#d9d4c6', '#3a2a22'], spider: ['#8f1d22', '#1c2a3f', '#d9d4c6', '#1d1d1f'] };
+  var COLS = { city: ['#c8402f', '#e9e2cf', '#7fb2c4', '#e2b23a', '#3d6b4f', '#2d3f6b', '#9b9ea3'], berlina: ['#6b6e72', '#d9d4c6', '#4d5a50', '#7a3b2e', '#8a8f93'],   // (black ones are Halcyon's)
+    spider: ['#8f1d22', '#1c2a3f', '#d9d4c6', '#1d1d1f'] };
 
   function prep() {
     line = RP.map && RP.map.driveLine;
@@ -170,7 +171,7 @@
     var p = RP.G.player;
     if (p && p.alive) { if (p.vehicle) { if (p.vehicle !== v) test(p.vehicle.pos.x, p.vehicle.pos.z, p.vehicle.pos.y, p.vehicle.ty.wid / 2, p.vehicle.ty.len / 2, 'player', p.vehicle); } else test(p.pos.x, p.pos.z, p.pos.y, 0.4, 0.4, 'player'); }
     RP.Vehicles.list.forEach(function (o) { if (o !== v && o !== (p && p.vehicle)) test(o.pos.x, o.pos.z, o.pos.y, o.ty.wid / 2, o.ty.len / 2, 'car', o); });
-    RP.G.guards.forEach(function (g) { if (g.alive) test(g.pos.x, g.pos.z, g.pos.y, 0.4, 0.4, 'person'); });
+    RP.G.guards.forEach(function (g) { if (g.alive && !g.seat) test(g.pos.x, g.pos.z, g.pos.y, 0.4, 0.4, 'person'); });
     RP.G.civilians.forEach(function (cv) { test(cv.pos.x, cv.pos.z, cv.pos.y, 0.4, 0.4, 'person'); });
     t.who = who;
     return gap;

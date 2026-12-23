@@ -76,13 +76,14 @@
       if (v.dead) return; harm(v, (def && def.dmg || 10) * (v.ai && !v.driver ? 0.55 : 0.22), v.driver ? null : RP.G.player);
       if (v.traffic && RP.Traffic) RP.Traffic.hit(v, v.pos.clone().addScaledVector(dir || _a.set(0, 0, 1), -10));
       // through the glass (or over the side of an open car or the launch): the driver is hit too
-      var belt = v.ty.water ? 0.5 : v.ty.open ? 0.72 : 0.88;
-      if (v.driver && v.driver.alive && hit && hit.y > v.pos.y + belt && v.driver.takeDamage) {
+      if (v.driver && v.driver.alive && hit && hit.y > v.pos.y + V.belt(v) && v.driver.takeDamage) {
         v.driver.takeDamage((def && def.dmg || 10) * 0.6, { dir: dir, bullet: true, weapon: def, point: new T.Vector3(hit.x, hit.y, hit.z) });
       }
     };
     v.full = v.hp; V.list.push(v); return v;
   };
+  // above this (metres over the road) there is glass, or nothing: a round goes in to whoever sits there
+  V.belt = function (v) { return v.ty.water ? 0.5 : v.ty.open ? 0.72 : 0.88; };
   // ------------------------------------------------------------------ damage, and how a car ends
   // by: whose doing it was (the player, or null); how: 'blast' for an explosion
   function harm(v, amt, by, how) {
@@ -101,7 +102,7 @@
     if (v.burnt || v.ty.water) return; v.dead = v.burnt = true; v.hp = 0; v.fuse = null;
     var p = v.driver, at = new T.Vector3(v.pos.x, v.pos.y + 0.7, v.pos.z), s = Math.random() < 0.5 ? 1 : -1, c = Math.cos(v.yaw) * s, d = -Math.sin(v.yaw) * s;
     if (p) { V.exit(p, false); if (p.vehicle) { p.vehicle = null; v.driver = null; } if (p.alive) RP.Player.tumble(p, new T.Vector3(c * 4, 4, d * 4)); }
-    if (v.crew) RP.Pursuit.burnt(v);
+    if (v.men) RP.Pursuit.burnt(v);
     v.box.off = true; RP.Combat.explode(at, 5.5, 105, v.by || null, v); v.box.off = !!v.fly;
     char(v); if (!v.fly) { v.vy = 4.4; v.air = true; v.pos.y += 0.27; v.kx += (Math.random() - 0.5) * 2.4; v.kz += (Math.random() - 0.5) * 2.4; v.kw += s * 0.9; }
     v.ash = 26;
@@ -231,7 +232,7 @@
   V.fits = function (id) { var d = RP.Weapons.DEFS[id]; return !!d && (d.oneHand && !d.melee || d.cat === 'smg' || !!d.unarmed); };
   V.enter = function (p, v) {
     if (p.state !== 'move' || v.driver || p.st < 0.3) return false;   // (not on the frame you got out)
-    var cold = !v.traffic && !v.ai;
+    var cold = !v.traffic && !v.ai; if (v.men) RP.Pursuit.empty(v);
     if (v.traffic && RP.Traffic) RP.Traffic.eject(v, p.pos);           // the driver is pulled out and runs
     v.driver = p; v.had = true; p.vehicle = v; RP.Player.setState(p, 'drive');
     v.box.see = true;   // sight passes through the glass to the driver (bullets still hit the bodywork; see onHit)

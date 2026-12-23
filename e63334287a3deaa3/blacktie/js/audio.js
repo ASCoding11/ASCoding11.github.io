@@ -320,7 +320,7 @@
   var near = [];
   function traffic(dt, p) {
     var V = RP.Vehicles, i, v, h = RP.Heli && RP.Heli.h, pr = RP.Combat.projs; near.length = 0;
-    for (i = 0; i < V.list.length; i++) { v = V.list[i]; if (v.dead || !(v.driver || v.traffic || v.ai)) continue; v.ear = v === p.vehicle ? -1 : L.distanceToSquared(v.pos); if (v.ear < 8100) near.push(v); }
+    for (i = 0; i < V.list.length; i++) { v = V.list[i]; if (v.dead || !(v.driver || v.traffic || v.crew)) continue; v.ear = v === p.vehicle ? -1 : L.distanceToSquared(v.pos); if (v.ear < 8100) near.push(v); }
     near.sort(function (a, b) { return a.ear - b.ear; });
     for (i = 0; i < Math.min(near.length, lite ? 2 : 4); i++) engine(near[i], p, dt, near[i] === p.vehicle);
     if (h && h.pos) loop('rotor', 'rotor', h.pos, { vol: 1, rate: h.state === 'down' ? 0.86 : 1 + 0.05 * Math.sin(RP.G.time * 0.7), slow: 0.3 });
