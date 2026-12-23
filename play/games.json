@@ -350,11 +350,11 @@
   "cat": "Sports",
   "players": "1 or 2, local or online",
   "tag": "One-on-one arcade basketball at a single hoop.",
-  "about": "Rimshot is one-on-one basketball at a single hoop in side view. Pick one of nine ballers and play against a bot (Easy to Expert), a friend on the same computer, or a player online. Time your jump shot by letting go at the top of the jump, drive in for dunks, and block and steal on defence. Matches last 45, 60 or 90 seconds.",
+  "about": "Rimshot is one-on-one basketball at a single hoop in side view. Pick one of nine ballers or six superheroes and play against a bot (Easy to Expert), a friend on the same computer, or a player online. Time your jump shot by letting go at the top of the jump, step back to make room, drive in for dunks, and block and steal on defence. Matches last 45, 60 or 90 seconds, or go to 11, 15 or 21, and a twelve-stop Street Tour takes you through all six courts.",
   "how": [
    "Hold shoot to jump and let go at the top of the jump for a perfect shot.",
    "Dash past your defender for a layup or dunk.",
-   "On defence, steal or jump to block."
+   "On defence, steal or jump to block, but don't swipe at a player who has gone up to shoot: that's a free throw."
   ],
   "controls": "Player 1: A and D to move, W or Space to shoot, S to steal, Q to dash, E for Heat. Player 2: arrows to move, U to dash, O for Heat. Keys can be changed, and controllers work.",
   "tips": [
