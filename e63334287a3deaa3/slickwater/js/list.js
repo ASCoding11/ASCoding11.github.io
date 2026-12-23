@@ -15,7 +15,7 @@
 
     city: 'world city/city city/roads city/collide',
 
-    streets: 'city/trees',
+    streets: 'city/pool city/shapes city/trees city/streets',
 
     landmarks: '',
 
