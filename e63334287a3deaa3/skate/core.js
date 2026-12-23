@@ -158,7 +158,7 @@ class Skater {
     this.p = [x, u ? u.y : y, z]; this.n = u ? u.n.slice() : [0, 1, 0]; this.f = [Math.sin(h), 0, Math.cos(h)]; this.v = [0, 0, 0]; this.orth();
     this.st = 'ground'; this.T = u ? u.T : null; this.t = 0; this.spin = 0; this.om = 0; this.sw = false; this.vert = -1; this.crouch = 0; this.chg = 0;
     this.flip = null; this.grab = null; this.man = null; this.rev = 0; this.link = 0; this.bal = 0; this.bv = 0; this.balT = 0; this.rail = null; this.lastRail = -1; this.lastRailT = 9; this.slipped = false; this.lip = null;
-    this.prev = this.prev || {}; this.buf = { ollie: 9, flip: 9, grab: 9, grind: 9, manual: 9, special: 9 }; this.air = 0; this.airTricks = []; this.airPts = 0; this.combo = null; this.safe = [this.p[0], this.p[1], this.p[2], h]; this.safeT = 0; this.since = 0; this.offT = 9; this.stuck = 0; this.wallT = 9; this.kick = 0; this.pu = 0; this.pd = 0; this.wish = null; this.toRail = 0; this.left = 9; this.leftN = 0; this.rs2 = { n: 0, t: 0 }; this.sense = { n: 0, k: 0, t: 0 }; this.landT = 9; this.hard = 0;
+    this.prev = this.prev || {}; this.buf = { ollie: 9, flip: 9, grab: 9, grind: 9, manual: 9, special: 9 }; this.air = 0; this.airTricks = []; this.airPts = 0; this.combo = null; this.safe = [this.p[0], this.p[1], this.p[2], h]; this.safeT = 0; this.since = 0; this.offT = 9; this.stuck = 0; this.wallT = 9; this.kick = 0; this.pu = 0; this.pd = 0; this.wish = null; this.seek = 0; this.toRail = 0; this.left = 9; this.leftN = 0; this.rs2 = { n: 0, t: 0 }; this.sense = { n: 0, k: 0, t: 0 }; this.landT = 9; this.hard = 0;
   }
   orth() { const f = this.f, n = this.n, d = f[0] * n[0] + f[1] * n[1] + f[2] * n[2]; f[0] -= n[0] * d; f[1] -= n[1] * d; f[2] -= n[2] * d; const l = Math.hypot(f[0], f[1], f[2]); if (l > 1e-5) { f[0] /= l; f[1] /= l; f[2] /= l; } else { f[0] = n[1]; f[1] = -n[0]; f[2] = 0; const m = Math.hypot(f[0], f[1]) || 1; f[0] /= m; f[1] /= m; } }
   speed() { return Math.hypot(this.v[0], this.v[1], this.v[2]); }
@@ -258,7 +258,8 @@ class Skater {
   // A trick key pressed while rolling pops the board by itself. On the way up a ramp it waits for the top.
   wants(I) {
     const b = this.buf, late = DT * 1.5; let k = b.flip < 0.2 ? 'flip' : b.grab < late ? 'grab' : b.special < 0.2 && this.hot ? 'special' : ''; if (k) { this.wish = { k, t: 0.9 }; b[k] = 9; }
-    if (b.grind < late && !I.ollie && this.n[1] > 0.9 && !(this.T && this.T.kind === 1)) { const r = this.railNear(); if (r) { b.grind = 9; if (!this.man && this.combo) { this.link = 0; this.bank(); } this.chg = Math.max(this.chg, PH.charge * 0.35); this.jump(I); this.easy = 1; this.toRail = 0.9; return true; } if (this.man == null) this.emit('norail'); }
+    if (b.grind < late) this.seek = 1.1; // pressed a little early: it hops when a rail comes into reach
+    if (this.seek > 0 && !I.ollie && this.n[1] > 0.9 && !(this.T && this.T.kind === 1)) { const r = this.railNear(); if (r) { b.grind = 9; if (!this.man && this.combo) { this.link = 0; this.bank(); } this.chg = Math.max(this.chg, PH.charge * 0.35); this.jump(I); this.easy = 1; this.seek = 0; this.toRail = 0.9; return true; } if ((this.seek -= DT) <= 0 && !this.man) this.emit('norail'); }
     const w = this.wish; if (!w) return false; if ((w.t -= DT) <= 0) { this.wish = null; return false; }
     if (this.T && this.T.kind === 1 && (this.n[1] < 0.93 || this.f[1] > 0.1) || this.rev > 0) return false;
     if (!this.man && this.combo) { this.link = 0; this.bank(); } // linking still takes a balance, a revert or a timed ollie: a trick key alone starts afresh
@@ -337,7 +338,7 @@ class Skater {
     this.v[0] += this.n[0] * pop * 0.25; this.v[2] += this.n[2] * pop * 0.25; this.v[1] = Math.max(this.v[1] * 0.9, 0) + pop; this.leave(I, true, !!(this.T && this.T.kind === 1));
   }
   leave(I, popped, noVert) {
-    this.st = 'air'; this.easy = this.tap = 0; this.pu = 0; this.air = 0; this.spin = 0; this.om = 0; this.vert = -1; this.airTricks = []; this.airPts = 0; this.takeoff = this.p.slice(); this.popped = popped; this.offT = 0; this.man = null; this.rev = 0; this.peak = this.p[1];
+    this.seek = 0; this.st = 'air'; this.easy = this.tap = 0; this.pu = 0; this.air = 0; this.spin = 0; this.om = 0; this.vert = -1; this.airTricks = []; this.airPts = 0; this.takeoff = this.p.slice(); this.popped = popped; this.offT = 0; this.man = null; this.rev = 0; this.peak = this.p[1];
     if (this.link > 0) this.link = 0; this.from = null; this.side = 0; this.left = 9; this.leftN = 0; this.toRail = 0; if (this.wish) { this.buf[this.wish.k] = 0; this.wish = null; }
     const T = this.T, p = this.p, v = this.v;
     if (T && T.kind === 1 && !noVert) {
