@@ -83,8 +83,9 @@
   function worldYaw(o) { var e = o.matrixWorld.elements; return Math.atan2(e[8], e[10]); }
 
   var AP = RP.Chars.Actor.prototype;
-  AP.say = function (x) { var f = F.of(this); if (!f) return 0; var s = typeof x === 'string' ? Math.max(0.6, x.length / 15.5) : +x || 0; f.talk = s; f.segT = 0; f.pause = false; f.stress = 1; return s; };
+  AP.say = function (x, mood) { var f = F.of(this); if (!f) return 0; if (mood && this.setMood) this.setMood(mood); var s = typeof x === 'string' ? Math.max(0.6, x.length / 15.5) : +x || 0; f.talk = s; f.segT = 0; f.pause = false; f.stress = 1; return s; };
   AP.setMood = function (m, k) { var f = F.of(this); if (f) { f.mood = MOOD[m] || MOOD.calm; f.k = k == null ? 1 : k; } };
   AP.lookAt = function (v) { var f = F.of(this); if (f) { f.look = v || null; f.jumpT = 0; } };
+  AP.look = AP.lookAt; AP.mood = AP.setMood;      // (the names DESIGN.md uses)
   F.MOODS = Object.keys(MOOD);
 })();

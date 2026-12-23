@@ -34,8 +34,9 @@ class Face:   # a grid of n x m points: P, N, uv; how it is lit is a little pict
 
 class Room:
     def __init__(R, id, at=(0, 0, 0), props=(), h=3.2, name=''):
-        R.id, R.at, R.h, R.name = id, at, h, name; R.F = []; R.props = []; R.solids = []; R.signs = []; R.lights = []; R.wins = []; R.points = []; R.parts = [None]; R.cur = 0; R.G = []; R.pages = list(props); R.M = [np.eye(4)]; R.prints = {}; R.info = {}; R.rng = np.random.default_rng(sum(map(ord, id))); R.probe = None; R.zones = []; R.hole = None; R._lib = {}
+        R.id, R.at, R.h, R.name = id, at, h, name; R.F = []; R.props = []; R.solids = []; R.signs = []; R.lights = []; R.wins = []; R.points = []; R.parts = [None]; R.cur = 0; R.G = []; R.pages = list(props); R.M = [np.eye(4)]; R.prints = {}; R.info = {}; R.rng = np.random.default_rng(sum(map(ord, id))); R.probe = None; R.zones = []; R.hole = None; R.sides = []; R._lib = {}
     # ---------------------------------------------------------------- frames: with R.frame(x, y, z, yaw): everything inside is in that frame
+    def side(R, x, z, yaw, w, h): """a second street front (a corner shop): x, z its middle on the wall's outside, yaw the way you face as you look in"""; R.sides.append(dict(x=round(x, 3), z=round(z, 3), yaw=round(yaw, 5), w=w, h=h))
     @contextlib.contextmanager
     def frame(R, x=0, y=0, z=0, yaw=0):
         m = np.eye(4); m[:3, :3] = rot(yaw); m[:3, 3] = (x, y, z); R.M.append(R.M[-1] @ m)

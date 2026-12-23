@@ -21,7 +21,7 @@
 
     sound: 'audio citysound motor music radio es/sound',
 
-    people: 'anim chars faces ragdoll',
+    people: 'anim chars faces ragdoll crowd',
 
     cars: 'cars vehicles parked',
 
@@ -29,13 +29,13 @@
 
     life: 'traffic',
 
-    rooms: 'rooms rooms/garage',
+    rooms: 'rooms rooms/garage rooms/diner',
 
-    yards: '',
+    yards: 'sets/kit sets/models sets sets/pound',
 
     story: 'talk story/lines/any story/lines/borrowed-time story/lines/lunch-rush story/lines/wedding-cake story/lines/slow-tail story/lines/golden-gull story/lines/shopping-list story/lines/keep-it-running story/lines/evidence story/lines/forty-seven story/lines/dust-to-dust story/kit story/m01 story/m02 story/m03 story/m04 story/m05 story/m06 story/m07 story/m08 story/m09 story/m10',
 
-    screens: 'input hud map',
+    screens: 'prefs icons input gps map hud phone es/screens',
 
     main: 'tex stand missions main'
   };
