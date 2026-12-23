@@ -241,4 +241,16 @@
       tick: (S, k, dt) => { every(S, 'af', dt, 2.4, () => { const x = rr(90), z = -200 - R() * 60; F().add.add({ x: x, y: 20 + R() * 20, z: z, life: 0.35, size: 60, grow: 120, r: 2.2, g: 2, b: 1.8 }); S.sfx('explosion_far', { x: x, y: 10, z: z, vol: 0.6, delay: 0.7 }); }); } }),
     arrive(L, { squad: false, cap: [[0.8, 'I went in alone.']] })
   ] }; });
+
+  // ------------------------------------------------------------------------------------------ the end of it
+  /* The film that closes the campaign, after mission 8 (main.js plays it before the grade; the Story screen has it again).
+     The count is kept with the rest of the story: twelve landed; four were lost where the glider came down, Finn and Cole at
+     Les Quatre-Chemins (Abbott and Reyes were 'down to two' there), Abbott in the autumn; five are left. */
+  C.film('end', (L) => { const V = L.def.views; return { music: 0.15, shots: [
+    viewShot(V[0], { t: 9, d: 4, fadeIn: 1.4, squad: false, slug: MO.T('The Ardennes. 22 December 1944, before dawn'), cap: [[1.2, 'Their guns were blind until dawn.'], [4.8, 'By dawn the line had held.']] }),
+    walkShot(L, { t: 9, f0: -18, f1: -6, n: 4, speed: 1.15, cap: [[0.8, 'We walked back the way we had come. Dunning switched the set off, and for once nobody had anything to say.']] }),
+    mapShot({ sheet: 'normandy', from: 'crossroads', to: 'chateau', done: ['nightdrop', 'bridge', 'railyard', 'clocktower', 'battery', 'crossroads'], kicker: 'June to December 1944', title: 'The twelve' },
+      [[0.8, 'Four of us never left the field where the glider came down.'], [4.6, 'Finn and Cole are at Les Quatre-Chemins. Abbott got as far as the autumn.'], [9, 'Rowan, Dunning, Hale, Marsh and Reyes. Five, out of twelve.']], 13),
+    { t: 11, black: true, slug: '', cap: [[1, 'Midnight was a small job, done in the dark, and it will not be in the histories.'], [6, 'But the ships came in, and the bridge is still standing.']] }
+  ] }; });
 })();

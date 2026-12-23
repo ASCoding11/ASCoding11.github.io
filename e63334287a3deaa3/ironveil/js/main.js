@@ -72,7 +72,13 @@
     if (deployT) { clearTimeout(deployT); deployT = 0; $('fade').classList.remove('on'); }      // (Retry, then Quit before the fade is over: quitting wins)
     if (MO.cine && MO.cine.on) { M.state = 'title'; MO.cine.stop(true); }
     M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.squad.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
-  MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; MO.input.unlock(); show(s); });
+  MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; const end = s === 'done' && !MO.mp && !MO.params.has('nocine') && MO.missions.current.num === MO.missions.list.length;
+    if (end && ending(() => { MO.input.unlock(); show('done'); })) return;      // (the last mission: the film that closes the campaign, then the grade)
+    MO.input.unlock(); show(s); });
+  /* the closing film (story.js 'end'), over the last mission's own world; false if there is none. M.state stays 'cine' while it runs */
+  function ending(then) { const f = MO.cine && MO.cine.films.end; if (!f || MO.cine.on) return false; const back = M.state;
+    MO.hud.clock(''); MO.enemies.clear(); MO.squad.clear(); MO.audio.setIntensity(0); M.state = 'cine'; show('');
+    MO.cine.play(f, () => { if (M.state !== 'cine') return; M.state = back; then(); last = performance.now(); }); return true; }
 
   function titleText(def) {
     $('t-num').textContent = 'M' + def.num; $('t-title').textContent = MO.T(def.title); $('t-place').textContent = MO.T(def.place); $('t-line').textContent = MO.T(def.line);
@@ -98,7 +104,7 @@
     for (const d of C.list) { const open = C.unlocked(d), ch = ST.chapters[d.id]; if (!ch) continue;
       const e = add(open ? (d === C.current ? 'cur' : '') : 'lock', 'M' + d.num, open ? MO.T(d.title) + '  ·  ' + MO.T(d.place) : MO.T('Locked'), open ? MO.T(ch.before) + (C.rec(d.id).done ? ' ' + MO.T(ch.after) : '') : MO.T('Finish the mission before it to read on.'));
       if (d === C.current) setTimeout(() => { try { e.scrollIntoView({ block: 'nearest' }); } catch (x) {} }, 80); }
-    $('b-ywatch').hidden = !(MO.cine && MO.cine.films[C.current.id]);
+    $('b-ywatch').hidden = !(MO.cine && MO.cine.films[C.current.id]); $('b-yend').hidden = !(MO.cine && MO.cine.films.end && C.current.num === C.list.length && C.rec(C.current.id).done);
     resetArm(false);
     show('story');
   }
@@ -143,7 +149,7 @@
     const fullText = () => { $('b-full').textContent = MO.T(isFull() ? 'Exit full screen' : 'Full screen'); };
     on('b-full', () => { try { if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const p = (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } } catch (e) {} setTimeout(() => { fullText(); if (!isFull()) $('p-tip').hidden = false; }, 500); });
     document.addEventListener('fullscreenchange', fullText); document.addEventListener('webkitfullscreenchange', fullText); fullText();
-    on('b-missions', missionList); on('b-story', storyCard); on('b-yclose', () => show('title')); on('b-yreset', resetStory); on('b-ywatch', () => deploy(false, false, true)); on('b-mclose', () => show('title')); on('b-next', () => { const n = MO.missions.list.find((d) => d.num === MO.missions.current.num + 1); if (n) go(n.id); });
+    on('b-missions', missionList); on('b-story', storyCard); on('b-yclose', () => show('title')); on('b-yreset', resetStory); on('b-ywatch', () => deploy(false, false, true)); on('b-yend', () => { MO.audio.init(); MO.audio.setVolume(MO.settings.vol); ending(storyCard); }); on('b-mclose', () => show('title')); on('b-next', () => { const n = MO.missions.list.find((d) => d.num === MO.missions.current.num + 1); if (n) go(n.id); });
     on('b-resume', () => pause(false)); on('b-dquit', toTitle); on('b-gquit', toTitle);
     const open = (which) => () => { back = MO.screen; show(which); };
     on('b-settings', open('settings')); on('b-psettings', open('settings')); on('b-controls', open('controls')); on('b-pcontrols', open('controls'));
