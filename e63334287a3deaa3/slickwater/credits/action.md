@@ -87,3 +87,14 @@ the gun's own parts by `GM.pose` and `GM.work` (`js/gunmodels.js`), and the timi
 | Things to throw | - | one `throw` for all | underarm for the coin and the smoke, a push for the door charge |
 
 For all of them: turning on the spot with the sights up, walking backwards and sideways while aiming, leaning out of cover to each side, and going from running to aiming.
+
+## Up to the roofs (js/escape.js)
+
+The fire escapes the city draws are now real: Space or E at the foot of the drop ladder, up the stairs, the ladder to the roof, and all of it back down.
+- On a ladder: forward and back climb, sprint is faster, sprint and back slides, Space lets go and pushes off. The gun is put away and comes back.
+- Floors, stairs and rails are solid boxes, only for the ones within 26 m. Bullets and sight go through the rails. They are marked `live`, so guards don't plan ways or take cover there: nobody follows you up on foot yet.
+- `js/city/fronts.js` is not touched: the places are read from what it drew. If its model changes (3.9 wide, 1.05 deep, 3.2 from floor to floor), change the numbers at the top of `escape.js`.
+- Where the drawn ladder ends below the roof, `escape.js` draws the missing piece in the same paint.
+- There is no climbing clip: hands and feet are put on the rungs by arm and leg IK over the standing pose. A real clip (ladder up, ladder down, stepping over the rail, stepping off at the top) would add the weight in the hips.
+- `js/world.js`, one line (the lead's file): beside a higher roof the height picture starts before the wall does, and the player fell through the lower roof to the street.
+- Tests: `tests/escape-check.js` (street, roof and back; `AT=x,z;x,z PER=2 PICS=1`), `tests/street-check.js` (jumps at everything between knee and arm's reach at random corners).

@@ -119,10 +119,19 @@
       // the two lions
       [-15.8, 15.8].forEach(function (x) { k.box(x, 6.4, 2.5, 6.4, 0, 0.5, 'granite', { plain: true }); k.box(x, 6.4, 2.1, 5.8, 0.5, 2.3, 'marbleP', { plain: true }); k.cornice([x - 1.05, 3.5, x + 1.05, 3.5, x + 1.05, 9.3, x - 1.05, 9.3], 2.0, [[0, 0], [0.2, 0.12], [0.2, 0.32], [0, 0.32]], 'marbleP'); k.lion(x, 2.3, 6.4, 4.4, 'marbleP'); });
     }, function (k) {
-      k.flood = ['#ffe9c8', 0.6, 0.25, 1, 24]; for (var s = -1; s < 2; s += 2) { k.at(538.6, 320.9 - s * 32, PI / 2); for (var i = -2; i < 4; i++) { var x = (i - 0.5) * 5.6; k.column(x, 0.75, 0.55, 4.4, 17.4, 'marbleP', { order: 1, fluted: 'marbleF', n: 10 }); k.box(x, 0.7, 1.7, 1.5, 0, 4.4, 'marbleP'); } k.box(0, 0.7, 31, 1.6, 17.4, 18.7, 'marbleP', { plain: true, under: true }); }
+      k.flood = ['#ffe9c8', 0.6, 0.25, 1, 24]; for (var s = -1; s < 2; s += 2) { k.at(538.6, 320.9 - s * 32, PI / 2); for (var i = -2; i < 4; i++) { var x = (i - 0.5) * 5.6; k.column(x, 0.75, 0.55, 4.4, 17.4, 'marbleP', { order: 1, fluted: 'marbleF', n: 8 }); k.box(x, 0.7, 1.7, 1.5, 0, 4.4, 'marbleP'); } k.box(0, 0.7, 31, 1.6, 17.4, 18.7, 'marbleP', { plain: true, under: true }); }
       k.at(538.6, 320.9, PI / 2); [-40, 40].forEach(function (x) { k.balustrade(x - 17, x + 17, 10, 0.15, 1.1, 'marbleP'); });
+    }, function (k) {   // LP-0246: a figure over a fountain in a niche on either side of the portico, flagpoles on bronze bases, the terrace's low wall along the avenue
+      [-1, 1].forEach(function (s) {
+        k.at(538.6, 320.9 + s * 16.5, PI / 2); k.flood = ['#ffe9c8', 0.6, 0.25, 1, 24]; k.face(-1.65, 0, 1.65, 0, 0, [0, 0, 3.3, 0, 3.3, 11.6, 0, 11.6], [k.arch(1.65, 2.0, 2.2, 6.2, 10)], 'marbleP', { off: 0.5, deep: 0.9, fill: 'marble', noFoot: true }); k.box(0, 0.3, 3.3, 1.7, 11.6, 12.2, 'marbleP', { plain: true, under: true });
+        k.lathe(0, 1.0, [[0.5, 0], [0.45, 0.9], [1.5, 1.35], [1.6, 1.7], [1.45, 1.7], [1.3, 1.5], [0, 1.45]], 14, 'marbleP'); k.box(0, 0.35, 1.5, 0.8, 1.2, 2.8, 'marbleP', { plain: true }); k.solid(540, 320.9 + s * 16.5, 1.4, 1.6, 0, 2.6); if (RP.Parks && RP.Parks.man) RP.Parks.man(k, 538.95, 2.8, 320.9 + s * 16.5, PI / 2, 3.1, 'marbleP', { robe: true, arm: [4, 0] }); k.flood = null;
+        var z = 320.9 + s * 38; k.at(559, z, PI / 2); k.box(0, 0, 3.4, 3.4, 0, 0.6, 'granite', { plain: true }); k.lathe(0, 0, [[1.35, 0.6], [1.3, 0.85], [0.95, 1.05], [0.9, 2.3], [1.1, 2.5], [0.75, 2.75], [0.5, 3.6], [0.62, 3.8], [0.3, 4.3], [0.17, 4.6], [0.09, 28.4], [0.26, 28.6], [0, 29]], 12, 'libBronze'); flag3(k, s > 0 ? 1 : 3); k.solid(559, z, 1.7, 1.7, 0, 3);
+        k.at(); k.box(567.4, 320.9 + s * 38.6, 0.5, 40, 0, 0.85, 'granite', { plain: true }); k.box(567.4, 320.9 + s * 38.6, 0.7, 40.2, 0.85, 1.0, 'marbleP', { plain: true, under: true }); k.solid(567.4, 320.9 + s * 38.6, 0.3, 20, 0, 1.0);
+      });
     }]
   });
+  S('libBronze', { kind: 0, tex: 'stucco', wall: '#4a4636', rough: 0.4, metal: 0.6, grit: 0.6 });
+  function flag3(k, n) { var W = [0, 1.6, 3.2, 4.8], D = [0, 0.35, -0.15, 0.3], i, j; for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) { var y = 24.4 + j * 1.05 - i * 0.12, c = j === 1 ? 'flag4' : 'flag' + n, a = [W[i] + 0.1, y, D[i]], b = [W[i + 1] + 0.1, y - 0.12, D[i + 1]], e = [b[0], b[1] + 1.05, b[2]], f = [a[0], a[1] + 1.05, a[2]]; k.quad(a, b, e, f, c); k.quad(b, a, f, e, c); } }
   S('libDoor', { kind: 1, bay: 2.2, fh: 4.4, w: 2.0, h: 4.2, sill: 0.1, n: 1, px: 2, py: 2, fr: 0.1, dep: 0.1, wall: '#5a4a2e', mu: '#6b5732', sp: '#3a3024', tex: 'stucco', metal: 0.5, rough: 0.45, lit: 3, bl: 0, e: 0 });
 
   // ------------------------------------------------------------------ St Patrick's Cathedral (1879), spires 100 m
@@ -178,10 +187,9 @@
       k.solid(368, -364, 82, 28.6, 0, 40); k.solid(406, -285, 47, 30.3, 0, 23); k.solid(424.6, -444, 28.6, 30.4, 0, 40); k.solid(485.4, -282.5, 13.3, 27.5, 0, 60); k.solid(537, -344.7, 29.7, 10.3, 0, 24); k.solid(537, -384.7, 29.7, 10.3, 0, 24);
     },
     detail: function (k) {
-      // 30 Rock's door on the plaza, the gilded figure over its fountain, the flags round the rink
+      // the tower's door on the plaza
       k.at(449.9, -364.3, PI / 2); k.face(-10, 0, 10, 0, 0, [0, 0, 20, 0, 20, 13, 0, 13], [[1.6, 0.1, 6, 0.1, 6, 9, 1.6, 9], [7.4, 0.1, 12.6, 0.1, 12.6, 9, 7.4, 9], [14, 0.1, 18.4, 0.1, 18.4, 9, 14, 9]], 'rockP', { off: 0.8, deep: -0.1, noFoot: true, fill: 'winBig' }); k.box(0, 0.9, 5.4, 0.3, 9.4, 12.2, 'gold');
-      k.box(0, 14, 20, 1.2, 0, 3.2, 'granite'); k.box(0, 15.6, 11, 2.2, 0, 0.7, 'granite'); k.flood = ['#ffe6b0', 1, 1, 0, 8]; k.lathe(0, 15.6, [[1.2, 0.7], [0.8, 1.6], [0, 1.7]], 8, 'granite'); k.tube([[-1.1, 2.0, 15.8], [-0.2, 2.6, 15.8], [0.9, 2.9, 15.8]], [0.3, 0.42, 0.36], 8, 'gold'); k.tube([[0.9, 2.9, 15.8], [1.3, 3.4, 15.9], [1.5, 3.8, 15.9]], [0.2, 0.26, 0.12], 7, 'gold'); k.tube([[0.9, 3, 15.8], [1.6, 3.6, 16], [2.2, 4.1, 16.2]], 0.1, 5, 'gold'); k.tube([[-1.1, 2, 15.8], [-2, 2.3, 16], [-2.7, 1.8, 16]], [0.22, 0.17, 0.09], 6, 'gold'); k.flood = null;
-      [[-19, 12, 38], [19, 12, 38]].forEach(function (r) { for (var z = r[1]; z <= r[2]; z += 3.2) { k.flagpole(r[0], 0.15, z, 9); flag(k, r[0], 7.4, z, (z * 7 + r[0]) | 0); } }); for (var x = -16; x < 17; x += 3.2) { k.flagpole(x, 0.15, 40, 9); flag(k, x, 7.4, 40, (x * 3) | 0); }
+      // (the rink, its flags and the gold figure are plaza.js)
     }
   });
   ['#8a1f27', '#1d3c78', '#b88d2c', '#1c5a3c', '#cbc7bc', '#a8521f'].forEach(function (c, i) { S('flag' + i, { kind: 0, tex: 'stucco', wall: c, rough: 0.8, grit: 0.2 }); });
