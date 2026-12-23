@@ -117,3 +117,13 @@ Fifth round, same photographs: the forty largest ordinary buildings left on the 
 - 135 East 47th was still being built in the photographs; its dark glass and piers are partly a guess.
 - Missing: the rounded glass bays on 222 East 44th, all balconies, all ornament.
 - 499 Park Avenue is still ordinary: only its roof can be seen.
+
+Sixth round: **Fifth Avenue's east side, 42nd to 59th Street**, the 31 fronts that were still ordinary buildings: 505, 507, 511, 529, 545, 555, 565, 581, 585, 587 (two parts), 589, 595, 601, 603, 605, 609, 655, 659, 665, 673, 675, 677, 681, 685, 693, 697, 711, 717, 737 and 743. Compared with the same photographs, now also the New Jersey flight of 2023, which shows fronts that look west (in shade). Addresses of the small houses are approximate.
+
+- **711**: limestone, arched openings on the second and third floors between columns two storeys high ([Daytonian in Manhattan](https://daytoninmanhattan.blogspot.com/2026/03/the-1927-national-broadcasting-co-bldg.html)). Missing: the capitals' leaves and the two entrances under pediments.
+- **505**: glass, set back at an angle on Fifth ([KPF](https://www.kpf.com/project/505-fifth-avenue)); its metal spine and the overhang above its base are missing. **511**: limestone, 18 floors ([Commercial Observer](https://commercialobserver.com/2023/11/beaux-arts-office-511-fifth-avenue-renovation-wharton-aurora-capital/)).
+- **665**: glass with fine upright folds, four steps ([Commercial Observer](https://commercialobserver.com/2026/09/new-rolex-building-new-york/), search summaries). The colour of its glass and ribs is a guess: it was a building site in every photograph.
+- **685**: raised to 350 ft in 2021-22 ([Skyscraper Center](https://www.skyscrapercenter.com/building/685-fifth-avenue/44692)); the outline and look of the new floors are ours. **693**: the great window and green vaulted roof were seen in the photographs. **717**: green glass and aluminium.
+- **609** and **555**: limestone, terracotta ornament on the first; what that ornament shows is ours.
+- **737** (1 East 57th) and 743 are shown as they stood until 2025: a new tower is being built there ([New York YIMBY](https://newyorkyimby.com/2025/12/demolition-underway-for-louis-vuittons-new-flagship-tower-at-1-east-57th-street-in-midtown-manhattan.html), search summary only).
+- Ours on all of them unless said above: windows in a bay, floor heights, cornices and belts, shop fronts. 585, 587, 595 to 605, 659, 673 to 677 and 697 are the least sure: little more than colour and height could be seen.
