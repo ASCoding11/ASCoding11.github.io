@@ -53,7 +53,11 @@ item('cuff', cuff); item('plate', loft([[(x, y, .012 + .016 * (1 - (x / w) ** 2)
 a = np.linspace(0, 2 * math.pi, 29); item('belt', loft([[(math.cos(t) * .185 * q, y, math.sin(t) * .148 * q) for t in a] for y, q in ((-.032, 1), (-.028, 1.03), (.028, 1.03), (.032, 1))], IRON, tone(1.1, 1.05, 1, .9), closed=False, sharp=60, two=True), *[box(.05, .06, .016, IRON, SILVER, bev=.008).at(0, 0, .152, 0) if i == 0 else box(.036, .05, .012, IRON, BRONZE, bev=.006).rot(rotY(t)).at(math.sin(t) * .190, 0, math.cos(t) * .153) for i, t in enumerate(np.arange(12) * math.pi / 6)], tube(np.column_stack([np.cos(a) * .193, .0 + .010 * np.sin(a * 9), np.sin(a) * .156]), .004, 5, PAINT, GL, caps=False).lit(.62), lathe([(0, .012), (.03, .010), (.036, 0)], 14, PAINT, GL).rot(rotX(math.pi / 2)).at(0, 0, .160).lit(.62))
 # ---- loose things that break off, fly and lie about
 for i in range(3): item('stone%d' % i, lump(.5, 3 + i * 4, ROCK, tone(1.1), (1, .85, .9), 2))
-for i in range(3): item('ice%d' % i, lump(.5, 8 + i * 3, ICE, tone(1.3), (1, .7, .8), 1))
+def chunk(r, seed, tint):   # a broken block of ice: flat faces, hard edges
+    import trimesh
+    g = np.random.default_rng(seed); q = g.normal(size=(15, 3)); q /= np.linalg.norm(q, axis=1)[:, None]; h = trimesh.convex.convex_hull(q * (.75 + .3 * g.random((15, 1))) * [1, .72, .86]); v = np.array(h.vertices)[h.faces].reshape(-1, 3); n = np.repeat(np.array(h.face_normals), 3, 0); a = np.abs(n).argmax(1); uv = np.where((a == 1)[:, None], v[:, [0, 2]], np.where((a == 0)[:, None], v[:, [2, 1]], v[:, [0, 1]]))
+    return Mesh(v * r, n, uv * r / TILE[ICE], np.arange(len(v)).reshape(-1, 3), ICE, tint)
+for i in range(3): item('ice%d' % i, chunk(.56, 8 + i * 3, tone(.62, .86, 1, 1.06)))
 item('plank', box(.18, .03, .9, PLANKS, OAK, bev=.006)); item('clay', lump(.5, 9, MUD, tone(1.7, 1.15, 1, .85), (1, .8, .9), 2)); item('keg', cask(.2, .5).at(0, -.25, 0)); item('skull', lump(.12, 2, PAINT, BONE, (1, 1.1, 1.2), 2)); item('goldpiece', lathe([(0, 0), (.022, 0), (.026, .006), (.014, .022), (.018, .034), (.010, .046), (0, .05)], 12, PAINT, paint(0xe0a83a)))
 RAY = None
 for k, d in W.dyn.items(): m = wrapuv(join(d['ms'])); R = Rays(m.v, m.t); W.rec('dyn_' + k, m, np.maximum(.45, openness(R, m.v, m.n, 24, .25, .004, t=m.t)), 'dyn', piv=[0, 0, 0], yaw=0, lods=[dict(k=1, e=.0004), dict(k=.2, e=.02)] if len(m.t) > 260 else None)

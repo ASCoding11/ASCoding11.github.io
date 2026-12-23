@@ -102,8 +102,10 @@
       a[2].scene.updateMatrixWorld(true); a[2].scene.children.slice().forEach(function (m) {
         var e = m.userData; if (!m.isMesh) return; m.material = e.kind === 'land' ? land : world; m.receiveShadow = true; m.castShadow = sh && !!e.shadow && !e.fine; m.matrixAutoUpdate = false; m.updateMatrix(); m.geometry.computeBoundingSphere();
         if (e.kind === 'dyn') { var g = new T.Group(), id = m.name.replace(/^dyn_/, ''); g.name = id; g.position.fromArray(e.piv); g.rotation.y = e.yaw || 0; g.add(m); m.castShadow = sh; out.root.add(g); out.dyn[id] = g; return; }
-        if (e.kind === 'inst') { // many of one thing: one draw, and each can be taken away
-          var nm = m.name.replace(/^inst_/, ''), l = d.insts[nm], I = new T.InstancedMesh(m.geometry, world, l.length); I.name = nm; I.castShadow = sh; I.receiveShadow = true; l.forEach(function (i, k) { m4.compose(p3.set(i[0], i[1], i[2]), q.setFromEuler(e3.set(0, i[3], 0)), s3.setScalar(i[4])).multiply(m.matrix); I.setMatrixAt(k, m4); }); I.computeBoundingSphere(); I.matrixAutoUpdate = false; I.userData.base = m.matrix.clone(); out.root.add(I); out.inst[nm] = I; return; }
+        if (e.kind === 'inst') { // many of one thing: one draw for each 40 m of ground, so that what is behind you costs nothing, and each can be taken away
+          var nm = m.name.replace(/^inst_/, ''), l = d.insts[nm], tr = m.geometry.index.count / 3 * l.length, cells = {}, at = []; l.forEach(function (i, k) { var c = tr < 5000 ? '' : Math.floor(i[0] / 40) + '_' + Math.floor(i[2] / 40); (cells[c] = cells[c] || []).push(k); });
+          Object.keys(cells).forEach(function (c) { var ks = cells[c], I = new T.InstancedMesh(m.geometry, world, ks.length); I.name = nm; I.castShadow = sh; I.receiveShadow = true; ks.forEach(function (k, j) { var i = l[k]; at[k] = [I, j]; m4.compose(p3.set(i[0], i[1], i[2]), q.setFromEuler(e3.set(0, i[3], 0)), s3.setScalar(i[4])).multiply(m.matrix); I.setMatrixAt(j, m4); }); I.computeBoundingSphere(); I.matrixAutoUpdate = false; out.root.add(I); });
+          out.inst[nm] = { set: function (k, mm) { at[k][0].setMatrixAt(at[k][1], mm); at[k][0].instanceMatrix.needsUpdate = true; } }; return; }
         m.matrixWorld.copy(m.matrix); m.matrixWorldAutoUpdate = false; out.root.add(m); (e.kind === 'land' ? out.land : e.fine ? out.fine : out.still).push(m);
       });
       return Mt.fields(name, d);

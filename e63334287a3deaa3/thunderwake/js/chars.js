@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   var T = THREE, M = TW.M, A = TW.Anim, D = Math.PI / 180;
-  var C = TW.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
+  var C = TW.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30], casters: [] };
   var ASSETS = 'assets/people/', VERSION = TW.ASSET_V, ANIM_VERSION = '2';
   var TEMPLATES = {};
 
@@ -381,6 +381,8 @@
       meshes.push(o); o.visible = !!o.userData.lods[0];
     });
     this.lodLevel = 0;
+    // near people cast the shadow of their simplest model: half the triangles of a fight were in the shadow map
+    var far = meshes.filter(function (m) { return m.userData.lods[2]; }), all = meshes, me = this; if (far.length) C.casters.push({ a: me, far: far, all: all });
     this.height = tpl.userData.h; this.hs = this.height / 1.8;
     this.sc = tpl.userData.sc || 1;
     this.jb = A.bones.map(function (n) { return bones[n] || null; });
@@ -623,6 +625,12 @@
   };
   AP.setVisible = function (v) { this.root.visible = v; this.visibleFlag = v; };
 
+  // called by render.js round the shadow pass: what is drawn has been listed by then, so this changes only the shadows
+  var swapped = [];
+  C.shadowSwap = function (on) {
+    var i, k, c, m; if (on) { swapped.length = 0; for (i = C.casters.length - 1; i >= 0; i--) { c = C.casters[i]; if (!c.a.root.parent) { if (c.gone && TW.R.frame - c.gone > 600) C.casters.splice(i, 1); else c.gone = c.gone || TW.R.frame; continue; } c.gone = 0; if (c.a.lodLevel === 2 || !c.a.root.visible) continue; for (k = 0; k < c.all.length; k++) { m = c.all[k]; if (m.visible) { swapped.push(m); m.visible = false; } } for (k = 0; k < c.far.length; k++) { m = c.far[k]; m.visible = true; } swapped.push(c); } }
+    else for (i = swapped.length - 1; i >= 0; i--) { m = swapped[i]; if (m.far) m.far.forEach(function (f) { f.visible = false; }); else m.visible = true; }
+  };
   // ------------------------------------------------------------------ per frame
   AP.update = function (dt) {
     if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }

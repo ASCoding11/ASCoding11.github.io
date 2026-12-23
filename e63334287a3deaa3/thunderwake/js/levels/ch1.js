@@ -26,6 +26,8 @@
     function leg(m) { var p = TW.Props.make('leg'); p.userData.single = true; p.scale.setScalar(.8); m.a ? m.a.hold(p) : m.actor.hold(p); return p; }
 
     L.begin = function () {
+      // the roof: the camera stays under it while he is under it
+      TW.Cam.lid = function (x, z) { return P && P.inside && Math.abs(z - HZ) < 15 && Math.abs(P.pos.x - HX) < 5.9 ? HY + 8.4 - 5.4 * Math.min(1, Math.abs(x - HX) / 6.5) - .15 : 1e9; };
       var cp = L.opts.cp || 0, s; P = G.player = TW.Hero({}); L.lv.data.extra.iron.forEach(function (p, i, l) { var o = { p: new V3(p[0], p[1], p[2]), r: .3, links: [] }, I = TW.Storm.iron; if (i) { o.links.push(I[I.length - 1]); I[I.length - 1].links.push(o); } I.push(o); });
       offs('playerDown', function () { if (G.level === L) TW.Menu.fail(); }); offs('threw', function () { stats.thrown++; }); offs('ko', function (f) { if (f.big > 1.2) stats.floored++; });
       var c = P.can; c.bolt = cp > 2; c.whirl = cp > 2; c.slam = cp > 1; c.belt = false; c.throw = cp > 0; doors(1); L.sky = cp > 2 ? undefined : false; barks();
@@ -56,7 +58,7 @@
       K.wave([['jotun', HX - 2.8, HZ + 12.6, { weapon: null, hp: 190 }], ['jotunb', HX + 2.4, HZ + 12.8, { weapon: 'greataxe', hp: 190 }], ['jotun', HX - 3.8, HZ + 8.8, { weapon: 'club', hp: 190 }]], 'h2').forEach(rise); yield K.left('h2', 1); yield function () { return TW.Foes.alive() <= 2; };
       K.wave([['jotun', HX - 2.8, HZ - 12.4, { hp: 200 }], ['jotunb', HX + 2.8, HZ + 12.4, { hp: 200 }], ['jotunb', HX - 1.2, HZ + 12.8, { hp: 200 }], ['jotun', HX + 1.4, HZ + 9.4, { hp: 200 }]], 'h3').forEach(rise); yield K.clear(); cnt && cnt(); TW.Hud.goal('Throw out the guests', { n: 11, of: 11 }); yield 1.2;
       // out through the wall
-      var g = K.spot('gap'), hole = lv.boxes.filter(function (b) { return b.dyn === 'wall'; })[0]; TW.Hud.goal('Get outside'); TW.Hud.mark('wall', new V3(g.x, HY + 1.7, g.z), { label: 'Not much of a wall', kind: 'go' }); TW.Hud.tip('The doors have jammed. That wall looks thin', 8); yield function () { return hole.off; }; TW.Hud.unmark('wall'); breakWall(g); yield S('c1_15'); yield S('c1_16'); K.keep({ z0: -44, z1: 36.5, x0: -30, x1: 34, say: 'Finish here first' }); TW.Hud.mark('yard', new V3(11, 7.4, -12), { kind: 'go' }); TW.Hud.goal('Get outside'); yield K.at({ x: 9, z: -14 }, 7); TW.Hud.unmark('yard');
+      var g = K.spot('gap'), hole = lv.boxes.filter(function (b) { return b.dyn === 'wall'; })[0]; TW.Hud.goal('Get outside'); TW.Hud.mark('wall', new V3(g.x, HY + 1.7, g.z), { label: 'Not much of a wall', kind: 'go' }); TW.Hud.tip('The doors have jammed. That wall looks thin', 8); yield function () { return hole.off; }; TW.Hud.tip(null); TW.Hud.unmark('wall'); breakWall(g); yield S('c1_15'); yield S('c1_16'); K.keep({ z0: -44, z1: 36.5, x0: -30, x1: 34, say: 'Finish here first' }); TW.Hud.mark('yard', new V3(11, 7.4, -12), { kind: 'go' }); TW.Hud.goal('Get outside'); yield K.at({ x: 9, z: -14 }, 7); TW.Hud.unmark('yard');
     }
     // the leg of whatever it was, up to the mouth and down again
     function E_() { return TW.nowWho === 'magni'; }

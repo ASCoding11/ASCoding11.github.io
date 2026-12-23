@@ -12,7 +12,7 @@
   K.load = function (name, prog) { return TW.Mat.level(name, prog); };
   K.use = function (L, lv) {
     var d = lv.data; W.setTerrain(d.hf); W.surfaceMat = surf; if (d.light) TW.R.setVolume(d.light); L.root.add(lv.root); K.fires.length = 0; K.lv = lv; lv.boxes = d.boxes.map(function (b) { return W.addBox(Object.assign({}, b)); });
-    for (var n in d.insts) (function (n) { var p = d.protos[n], I = lv.inst[n]; if (!p || !p.hx) return; d.insts[n].forEach(function (i, k) { var s = i[4], b = W.addBox({ x: i[0], z: i[2], y0: i[1], y1: i[1] + p.h * s, hx: p.hx * s, hz: p.hz * s, yaw: i[3], mat: p.mat || (p.frail === 'iron' ? 'iron' : 'wood'), kind: n, frail: p.frail }); b.ix = k; if (p.frail) b.smash = function (P, kind, at, dir) { K.burst(b, at, dir, kind); I.setMatrixAt(k, m0); I.instanceMatrix.needsUpdate = true; }; }); })(n);
+    for (var n in d.insts) (function (n) { var p = d.protos[n], I = lv.inst[n]; if (!p || !p.hx) return; d.insts[n].forEach(function (i, k) { var s = i[4], b = W.addBox({ x: i[0], z: i[2], y0: i[1], y1: i[1] + p.h * s, hx: p.hx * s, hz: p.hz * s, yaw: i[3], mat: p.mat || (p.frail === 'iron' ? 'iron' : 'wood'), kind: n, frail: p.frail }); b.ix = k; if (p.frail) b.smash = function (P, kind, at, dir) { K.burst(b, at, dir, kind); I.set(k, m0); }; }); })(n);
     (d.fires || []).forEach(function (f) { K.fire(f[0], f[1], f[2], f[3], { blue: !!f[4], baked: true }); }); (lv.boxes || []).forEach(function (b) { if (b.frail && b.dyn) b.smash = function (P, kind, at, dir) { K.burst(b, at, dir, kind); var g = lv.dyn[b.dyn]; if (g) g.visible = false; if (W.nav) K.nav(); }; });
     lv.spot = K.spot = function (n) { var s = d.spots[n]; if (!s) { console.warn('no spot ' + n); s = [0, 0, 0, 0]; } var y = Math.max(s[1] || 0, W.terrainH(s[0], s[2])); return { x: s[0], y: y, z: s[2], yaw: s[3], v: new V3(s[0], y, s[2]) }; }; return lv;
   };
@@ -43,5 +43,5 @@
   K.left = function (tag, n) { return function () { return TW.Foes.alive(tag) <= n; }; };
   K.at = function (s, r) { s = typeof s === 'string' ? K.spot(s) : s; return function () { var P = G.player; return P && Math.hypot(P.pos.x - s.x, P.pos.z - s.z) < (r || 3) && !P.dead; }; };
   K.dist = function (s) { return Math.hypot(G.player.pos.x - s.x, G.player.pos.z - s.z); };
-  K.reset = function () { K.fires.length = 0; K.lv = null; };
+  K.reset = function () { if (TW.Cam) TW.Cam.lid = null; K.fires.length = 0; K.lv = null; };
 })();
