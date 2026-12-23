@@ -127,7 +127,8 @@
     'The shore of New Jersey and Staten Island': 'La costa de Nueva Jersey y Staten Island',
     'What old fronts look like': 'Cómo son las fachadas antiguas',
     'Cut, filtered and looped for the game.': 'Cortado, filtrado y repetido para el juego.',
-    'Under a bridge': 'Bajo un puente',
+    'Under a bridge': 'Bajo un puente', 'A street market': 'Un mercado en la calle', 'A kitchen': 'Una cocina', 'Lunch hour': 'La hora del almuerzo', 'A highway': 'Una autopista', 'A street before sunrise': 'Una calle antes del amanecer',
+    'What each house is, how old and how high': 'Qué es cada casa, su edad y su altura', 'Who drew the old buildings': 'Quién diseñó los edificios antiguos', 'Roofs and yards, seen from the air': 'Techos y patios, vistos desde el aire',
     'Fountains': 'Fuentes',
     'New York, recorded in the street': 'Nueva York, grabada en la calle',
     'Guns': 'Armas',
@@ -162,6 +163,10 @@
     '+ Health': '+ Salud', '+ Armour': '+ Chaleco', '+ Ammo': '+ Munición', 'Hold a gun it fits first': 'Primero toma un arma en la que quepa', 'Get alongside a quay first': 'Primero arrímate a un muelle', 'Flooded': 'Se inundó', 'No cover nearby': 'No hay dónde cubrirse', 'Counter': 'Contraataque', 'Damage': 'Daño', 'Reach': 'Alcance', 'Speed': 'Rapidez', 'Radius': 'Radio', 'Fire rate': 'Cadencia', 'Accuracy': 'Precisión', 'Range': 'Alcance',
     // ---- the map
     'Your mark': 'Tu marca', 'Take me there': 'Llévame', 'Street, corner or place': 'Calle, esquina o lugar', 'Nothing by that name on the island.': 'No hay nada con ese nombre en la isla.', 'One moment…': 'Un momento…', 'Across the water. The bridges are shut tonight.': 'Al otro lado del agua. Los puentes están cerrados esta noche.', 'Shut tonight. Nobody drives off the island.': 'Cerrado esta noche. Nadie sale de la isla en auto.',
+    // what a house is (the City's own list), and how it was drawn
+    'House': 'Casa', 'One-family house': 'Casa para una familia', 'Two-family house': 'Casa para dos familias', 'Walk-up apartments': 'Apartamentos sin ascensor', 'Apartment house': 'Edificio de apartamentos', 'Warehouse': 'Almacén', 'Factory': 'Fábrica', 'Garage': 'Garaje', 'Health': 'Salud', 'Theater': 'Teatro', 'Store': 'Tienda', 'Lofts': 'Lofts', 'Home for care': 'Residencia', 'Culture and clubs': 'Cultura y clubes', 'Park or playground': 'Parque o área de juegos', 'Homes over shops': 'Viviendas sobre tiendas', 'Transport': 'Transporte', 'City service': 'Servicio público', 'School': 'Escuela', 'Government': 'Gobierno', 'Firehouse': 'Bomberos', 'Police': 'Policía', 'Library': 'Biblioteca', 'Condominiums': 'Condominio', 'Gas station': 'Gasolinera',
+    'about {y}': 'hacia {y}', '1 floor': '1 piso', '{n} floors': '{n} pisos',
+    'International Style': 'Estilo internacional', 'Victorian Gothic': 'Gótico victoriano', 'Renaissance Revival': 'Neorrenacentista', 'Modern': 'Moderno', 'Queen Anne': 'Reina Ana', 'Gothic Revival': 'Neogótico', 'Romanesque Revival': 'Neorrománico', 'Classical': 'Clásico', 'Georgian Revival': 'Neogeorgiano', 'Moorish': 'Morisco', 'Greek Revival': 'Neogriego', 'Federal': 'Federal', 'Italianate': 'Italianizante', 'Second Empire': 'Segundo Imperio', 'Arts and Crafts': 'Arts and Crafts', 'Baroque': 'Barroco', 'Chicago School': 'Escuela de Chicago',
     'Tower': 'Torre', 'Place of worship': 'Lugar de culto', 'Museum': 'Museo', 'Stage and show': 'Escenario', 'Shop': 'Tienda', 'Food and drink': 'Comida y bebida', 'Public building': 'Edificio público', 'Homes': 'Viviendas', 'Library or school': 'Biblioteca o escuela', 'Station': 'Estación', 'Hotel': 'Hotel', 'Old building': 'Edificio antiguo', 'Park or square': 'Parque o plaza', 'Offices': 'Oficinas', 'Place': 'Lugar', 'Neighborhood': 'Barrio', 'Street': 'Calle', 'Corner': 'Esquina', 'Subway stop': 'Parada de metro', 'Shut': 'Cerrado',
     'Lincoln Tunnel': 'Túnel Lincoln', 'Holland Tunnel': 'Túnel Holland', 'Midtown Tunnel': 'Túnel de Midtown', 'Battery Tunnel': 'Túnel de Battery',
     'On the way there': 'En camino', 'Take it off': 'Quitarla',
