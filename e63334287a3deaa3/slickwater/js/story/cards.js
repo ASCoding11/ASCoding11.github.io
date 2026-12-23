@@ -22,7 +22,7 @@
     ['bethesda', 212, -2138, 3.14, 0.05],   // under the arcade
     ['bowBridge', 70, -2275, -2.85, 0.01],   // the south shore
     ['guggenheim', 575, -3480, 2.467, 0.16],   // across Fifth Avenue
-    ['dumbo', 2655, 5490, -2.88, 0.2],   // Washington Street, looking at the bridge
+    ['brooklynBridge', 1502.1, 5323.2, 1.195, 0.087],   // nearly under it, on the Manhattan side (the bridges are shut: nobody can get to Brooklyn)
     ['diner', 1985, 4425, -2.38, 0.05]   // the other side of Canal Street
   ];
   function S() { var s = RP.part('story', { flags: {} }); return s.cards || (s.cards = { i: 0 }); }
@@ -55,7 +55,7 @@
     washingtonArch: 'Dear Nell. It is an arch. You can go through it. I went through it. Walter.',
     bethesda: 'Dear Nell. They have put an angel on the plumbing. I approve of that. Walter.',
     bowBridge: 'Dear Nell. A man was proposing here. I held his coat. She is thinking about it. Walter.',
-    dumbo: 'Dear Nell. A man offered to sell me this bridge. I asked to see the lock. Walter.',
+    brooklynBridge: 'Dear Nell. A man offered to sell me this bridge. I asked to see the lock. Walter.',
     grandCentral: 'Dear Nell. Went to look at the trains. Did not take one. Is it soup tomorrow? Walter.',
     library: 'Dear Nell. Millions of books. I asked for one on locks. They had heard of me. Walter.',
     timesSquare: 'Dear Nell. Too loud to write. WALTER.',
@@ -73,7 +73,7 @@
   }
   X.WHERE = {
     flatiron: 'Postcard: the Flatiron, seen from the north. Take the same picture with your phone. The card shows when the camera is up.', washingtonArch: 'Next postcard: the arch in Washington Square.', bethesda: 'Next postcard: the angel in Central Park. The one on the fountain.', bowBridge: 'Next postcard: Bow Bridge, across the water.',
-    dumbo: 'Next postcard: Dumbo, in Brooklyn. The bridge between the brick walls. He called it a trip abroad.', grandCentral: 'Next postcard: Grand Central, from the street.', library: 'Next postcard: the library with the lions.', timesSquare: 'Next postcard: Times Square. He hated it there.', guggenheim: 'Next postcard: the museum that looks like a cup.', columbusCircle: 'Next postcard: Columbus Circle.', rockefeller: 'Next postcard: Rockefeller Center.', diner: 'Last one in the box, hon. I know where that is. So do you.'
+    brooklynBridge: 'Next postcard: the Brooklyn Bridge, from below, on our side. He never saw the point of the other side.', grandCentral: 'Next postcard: Grand Central, from the street.', library: 'Next postcard: the library with the lions.', timesSquare: 'Next postcard: Times Square. He hated it there.', guggenheim: 'Next postcard: the museum that looks like a cup.', columbusCircle: 'Next postcard: Columbus Circle.', rockefeller: 'Next postcard: Rockefeller Center.', diner: 'Last one in the box, hon. I know where that is. So do you.'
   };
   X.next = function () { wait = 0; };   // (the next card is asked for now)
   X.step = function (dt) {
