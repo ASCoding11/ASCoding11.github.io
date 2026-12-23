@@ -15,6 +15,8 @@
   function scan(n) { return P.SCAN + RP.Scans.id[n]; }
   function sc(c, k) { return [c[0] * k, c[1] * k, c[2] * k]; }
 
+  Y.make = { def: def, bar: bar, box: box, sc: sc, scan: scan, wheel: function () { wheel.apply(null, arguments); }, GALV: GALV, BLACK: BLACK, DARK: DARK, WOOD: WOOD, PLY: PLY, CONC: CONC, RUST: RUST, WHITE: WHITE, ORANGE: ORANGE, YELLOW: YELLOW, LAMP: LAMP, GLASS: GLASS, RUBBER: RUBBER, STEEL: STEEL };
+
   // ------------------------------------------------------------------ fences and gates (their wire: Lot.net)
   function bay(n, low) { return function (g) { var H = 2.44, w = 3.05; bar(g, [0, 0, 0], [0, H + 0.04, 0], 0.030, n, GALV, 'galv'); if (n > 4) S.lathe(g, 0, 0, [[0.036, H + 0.03], [0.036, H + 0.06], [0, H + 0.085]], n, GALV, 'galv'); if (n > 3) { bar(g, [0, H, 0], [w, H, 0], 0.021, n > 4 ? 6 : 3, GALV, 'galv'); bar(g, [0, low ? H * 0.5 : 0.07, 0], [w, low ? H * 0.5 : 0.07, 0], low ? 0.021 : 0.006, 3, GALV, 'galv'); } else bar(g, [0, H, 0], [w, H, 0], 0.021, 3, GALV, 'galv'); }; }
   def('bay', [bay(8), bay(4), bay(3)], [14, 45, 230], { rad: 3.4, cy: 1.2, cast: 1 });

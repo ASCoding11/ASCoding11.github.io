@@ -65,8 +65,8 @@
 
   // ------------------------------------------------------------------ nets
   // iA: foot of its left end, yaw · iB: width, height, type, colour · iC: lean and which way (when knocked down), bulge (m), seed
-  Y.NET = { link: 0, cloth: 1, razor: 2, barb: 3, orange: 4, tennis: 5, goal: 6, debris: 7, rope: 8 };
-  var nets = Y.nets = new Layer('yard-nets', 240), paints = Y.paints = new Layer('yard-paint', 170);
+  Y.NET = { link: 0, cloth: 1, razor: 2, barb: 3, orange: 4, tennis: 5, goal: 6, debris: 7, rope: 8, iron: 9 };
+  var nets = Y.nets = new Layer('yard-nets', 240), paints = Y.paints = new Layer('yard-paint', 170), slabs = Y.slabs = new Layer('yard-slabs', 900);   // slabs: whole surfaces, seen from far
   function netMat() {
     return lit('yard-net', { side: T.DoubleSide }, ['void part(){ vec2 e = position.xy; vT = vec4(iB.z, iC.w, iB.xy); vQ = vec4(e * iB.xy, 0.0, 0.0); vCol = u24(iB.w); vCol *= vCol;',
       ' vec3 p = vec3(e * iB.xy, 0.0); float b = sin(3.14159 * e.x), t = iB.z; p.z += iC.z * b * (1.0 - 0.45 * e.y); p.y -= abs(iC.z) * 0.3 * b * e.y;',
@@ -80,13 +80,14 @@
       'else if (t == 4) { vec2 g = vec2(grid(q.x, 0.062, 0.020, w), grid(q.y, 0.090, 0.024, w)); a = 1.0 - (1.0 - g.x) * (1.0 - g.y); a = max(a, step(abs(q.y - h * 0.97), 0.03)); }',
       'else if (t == 5) { a = 1.0 - (1.0 - grid(q.x, 0.045, 0.0045, w)) * (1.0 - grid(q.y, 0.045, 0.0045, w)); c = vec3(0.02); if (q.y > h - 0.065) { a = 0.97; c = vec3(0.62); } }',
       'else if (t == 6 || t == 8) { float p = t == 6 ? 0.11 : 0.25, e = t == 6 ? 0.006 : 0.022; a = 1.0 - (1.0 - grid(q.x + sin(q.y * 9.0) * 0.008, p, e, w)) * (1.0 - grid(q.y + sin(q.x * 7.0) * 0.01, p, e, w)); }',
+      'else if (t == 9) { a = grid(q.x, 0.125, 0.016, w) * step(q.y, h - 0.02); float r = min(abs(q.y - h * 0.10), abs(q.y - h + 0.09)); a = max(a, ln(r, 0.034, w)); a = max(a, grid(q.x, 2.0, 0.05, w)); }',
       'else { float s = grid(q.x, 2.4, 0.04, W2.x) + grid(q.y, 1.9, 0.05, W2.y); a = 0.80 + 0.18 * s; c *= 0.75 + 0.45 * vn(q * vec2(0.6, 0.35) + vT.y * 3.0) + 0.25 * s; }',
       'float far = length(vFogDir); a *= 1.0 - smoothstep(200.0, 240.0, far); if (a < 0.01) discard; diffuseColor = vec4(c, min(a, 1.0));'].join('\n'));
   }
 
   // ------------------------------------------------------------------ paint
   // iA: its middle (or, standing up, the middle of its foot), yaw · iB: width, length, type, colour · iC: wear 0 to 1, p (see below), standing up 1, seed
-  Y.PAINT = { line: 0, dash: 1, ring: 2, hoops: 3, oil: 4, hatch: 5, pic: 6, tyres: 7, patch: 8, cracks: 9, tennis: 10, handball: 11, field: 12, under: 13, grime: 14, arc: 15, lanes: 16, dirt: 17, gravel: 18, slab: 19 };
+  Y.PAINT = { line: 0, dash: 1, ring: 2, hoops: 3, oil: 4, hatch: 5, pic: 6, tyres: 7, patch: 8, cracks: 9, tennis: 10, handball: 11, field: 12, under: 13, grime: 14, arc: 15, lanes: 16, dirt: 17, gravel: 18, slab: 19, bays: 20 };
   var SHEET = { pics: [], rect: [], N: 2048 };
   // Y.pic('bastion', w, h, fn(ctx, w, h)): a picture of w by h points on the sheet (2048 across; on Low half of that). Before init
   Y.pic = function (name, w, h, fn) { SHEET.pics.push({ name: name, w: w, h: h, fn: fn }); };
@@ -131,14 +132,16 @@
         'else if (t == 17 || t == 18) { float n = vn(q * 0.8 + vT.w * 11.0) * 0.6 + vn(q * 3.1 + vT.w) * 0.4; vec2 e = min(u, 1.0 - u) * vQ.zw; float d = min(e.x, e.y); a = smoothstep(0.0, 1.0, d * (0.35 + n) - 0.12) * (t == 17 ? 0.92 : 0.96); vec2 g = floor(wp * 22.0); c = vCol * (0.70 + 0.45 * n) * (0.86 + 0.28 * mix(h21(g), 0.5, smoothstep(0.02, 0.08, w))); keep = 1.0; }',
         // a surface of its own (p: which scan of RP.Scans), broken up by stains so it never repeats
         'else if (t == 19) { int id = int(p1 + 0.5); float z = SIZE[id]; vec3 s = textureGrad(uSA, vec3(wp / z, p1), hX / z, hY / z).rgb, s2 = textureGrad(uSA, vec3(wp.yx / z * 0.37 + 0.31, p1), hX / z * 0.37, hY / z * 0.37).rgb; s = mix(s, s2, 0.35) / MEAN[id]; float n = vn(wp * 0.13) * 0.5 + vn(wp * 0.45 + 7.0) * 0.3 + vn(wp * 1.9) * 0.2; c = vCol * mix(vec3(1.0), s, 0.85) * (0.72 + 0.56 * n); c *= 1.0 - 0.35 * smoothstep(0.60, 0.78, vn(wp * 0.31 + 19.0)) * (0.5 + 0.5 * rub); vec2 e = min(u, 1.0 - u) * vQ.zw; a = smoothstep(0.0, 0.05 + wear, min(e.x, e.y) - wear * 0.6 * rub); keep = 1.0; }',
+        'else if (t == 20) { float d = abs(fract((q.y + vQ.w * 0.5) / p1 + 0.5) - 0.5) * p1; a = max(ln(d, 0.10, W2.y), 0.0); a = max(a, step(vQ.w * 0.5 - 0.05, abs(q.y))); }',   // parking bays: lines across, p metres apart
         'else a = 0.0;',
-        'a *= keep * (1.0 - smoothstep(135.0, 168.0, length(vFogDir))); if (a < 0.008) discard; c *= 1.0 - 0.4 * uWetY; diffuseColor = vec4(c, a);'].join('\n'), { tPic: Y.sheetU, uRect: { value: SHEET.rect }, uWetY: RP.wetU, uSA: RP.Scans.uSA });
+        'a *= keep * (t == 19 ? 1.0 - smoothstep(780.0, 890.0, length(vFogDir)) : 1.0 - smoothstep(135.0, 168.0, length(vFogDir))); if (a < 0.008) discard; c *= 1.0 - 0.4 * uWetY; diffuseColor = vec4(c, a);'].join('\n'), { tPic: Y.sheetU, uRect: { value: SHEET.rect }, uWetY: RP.wetU, uSA: RP.Scans.uSA });
   }
   Y.sheetU = { value: null };
 
   // ------------------------------------------------------------------ a lot
-  function Lot(key, o) { this.key = key; this.x = o.x; this.z = o.z; this.yaw = o.yaw || 0; this.y = o.y == null ? null : o.y; this.c = Math.cos(this.yaw); this.s = Math.sin(this.yaw); this.set = P.set(); this.N = []; this.G = []; this.B = []; this.H = []; this.n = 0; }
+  function Lot(key, o) { this.key = key; this.x = o.x; this.z = o.z; this.yaw = o.yaw || 0; this.y = o.y == null ? null : o.y; this.c = Math.cos(this.yaw); this.s = Math.sin(this.yaw); this.passing = !!o.passing; this.set = P.set(); this.N = []; this.G = []; this.K = []; this.B = []; this.H = []; this.n = 0; }
   Y.lot = function (key, o) { return new Lot(key, o); };
+  Lot.prototype.frame = function (x, z, yaw) { this.x = x; this.z = z; this.yaw = yaw; this.c = Math.cos(yaw); this.s = Math.sin(yaw); };   // go on in another place (yards.js: one lot a tile)
   Lot.prototype.at = function (x, z, yaw, y) { return { x: this.x + x * this.c + z * this.s, y: y, z: this.z + z * this.c - x * this.s, yaw: M.wrap ? M.wrap(this.yaw + (yaw || 0)) : this.yaw + (yaw || 0) }; };
   Lot.prototype.floor = function (w) { return this.y != null ? this.y : RP.City.floor(w.x, w.z); };
   Lot.prototype.rnd = function () { this.n++; var s = Math.sin(this.n * 12.9898 + this.x * 0.7331 + this.z * 1.3177) * 43758.5453; return s - Math.floor(s); };
@@ -152,7 +155,7 @@
   Lot.prototype.box = function (b, h, brk) { if (!b.ramp) delete b.ramp; b.kind = b.kind || 'yard'; if (brk && h) { b.brk = brk; b.h = h; h.lot = this; } this.B.push(b); return b; };
   Lot.prototype.solid = function (o) { var w = this.at(o.x, o.z, o.yaw || 0), f = this.floor(w); return this.box(Object.assign({}, o, { x: w.x, z: w.z, yaw: w.yaw, y0: f + (o.y0 == null ? -0.1 : o.y0), y1: f + o.y1 })); };
   Lot.prototype.net = function (t, x, y, z, yaw, w, h, o) { o = o || {}; var a = this.at(x, z, yaw || 0), k = this.N.length; this.N.push(a.x, this.floor(a) + y, a.z, a.yaw, w, h, Y.NET[t], pack(rgb(o.tint || '#a9adb0')), 0, 0, o.bulge || 0, this.rnd()); return k; };
-  Lot.prototype.paint = function (t, x, z, w, l, yaw, o) { o = o || {}; var a = this.at(x, z, yaw || 0); this.G.push(a.x, this.floor(a) + (o.y == null ? 0.012 : o.y), a.z, a.yaw, w, l, Y.PAINT[t], pack(rgb(o.c || '#d9d6cc')), o.wear == null ? 0.3 : o.wear, o.p || 0, 0, this.rnd()); };
+  Lot.prototype.paint = function (t, x, z, w, l, yaw, o) { o = o || {}; var a = this.at(x, z, yaw || 0); (t === 'slab' ? this.K : this.G).push(a.x, this.floor(a) + (o.y == null ? 0.012 : o.y), a.z, a.yaw, w, l, Y.PAINT[t], pack(rgb(o.c || '#d9d6cc')), o.wear == null ? 0.3 : o.wear, o.p || 0, 0, this.rnd()); };
   // the ground itself: slab('asphalt', x, z, w, l, yaw, { c: '#8a8985' })
   Lot.prototype.slab = function (scan, x, z, w, l, yaw, o) { o = Object.assign({ y: 0.006, wear: 0.0 }, o); o.p = RP.Scans.id[scan]; this.paint('slab', x, z, w, l, yaw || 0, o); };
   Lot.prototype.line = function (x0, z0, x1, z1, w, o) { this.paint('line', (x0 + x1) / 2, (z0 + z1) / 2, w || 0.1, Math.hypot(x1 - x0, z1 - z0), Math.atan2(x1 - x0, z1 - z0), o); };
@@ -180,11 +183,12 @@
   };
   Lot.prototype.done = function () {
     var x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, eat = function (x, z, r) { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); z0 = Math.min(z0, z - r); z1 = Math.max(z1, z + r); }, i, l = this.set.l, N = P.N;
-    for (i = 0; i < this.set.n; i++) eat(l[i * N], l[i * N + 2], 1); for (i = 0; i < this.N.length; i += F) eat(this.N[i], this.N[i + 2], this.N[i + 4]); for (i = 0; i < this.G.length; i += F) eat(this.G[i], this.G[i + 2], Math.max(this.G[i + 4], this.G[i + 5]) / 2);
-    this.mx = (x0 + x1) / 2; this.mz = (z0 + z1) / 2; this.r = Math.hypot(x1 - x0, z1 - z0) / 2; this.N = new Float32Array(this.N); this.G = new Float32Array(this.G);
+    for (i = 0; i < this.set.n; i++) eat(l[i * N], l[i * N + 2], 1); for (i = 0; i < this.N.length; i += F) eat(this.N[i], this.N[i + 2], this.N[i + 4]); for (i = 0; i < this.G.length; i += F) eat(this.G[i], this.G[i + 2], Math.max(this.G[i + 4], this.G[i + 5]) / 2); for (i = 0; i < this.K.length; i += F) eat(this.K[i], this.K[i + 2], Math.max(this.K[i + 4], this.K[i + 5]) / 2);
+    this.mx = (x0 + x1) / 2; this.mz = (z0 + z1) / 2; this.r = Math.hypot(x1 - x0, z1 - z0) / 2; this.N = new Float32Array(this.N); this.G = new Float32Array(this.G); this.K = new Float32Array(this.K);
     // (put sorts them into cells: find each again by where it stands)
+    if (this.passing) this.H = this.H.filter(function (h) { return h.b && h.b.brk; });   // (only what can break is ever looked for again)
     var at = {}, s = this.set, key = 'yard ' + this.key; if (s.n) { P.put(key, s); for (i = 0; i < s.n; i++) { var w = i * N, id = s.a[w] + ' ' + s.a[w + 2] + ' ' + s.a[w + 7] + ' ' + s.a[w + 1]; (at[id] = at[id] || []).push(w); } this.H.forEach(function (h) { var q = at[Math.fround(h.x) + ' ' + Math.fround(h.z) + ' ' + P.id[h.m] + ' ' + Math.fround(h.y)]; h.a = s.a; h.w = q && q.length ? q.shift() : -1; }); }
-    nets.put(key, this.N, this.mx, this.mz, this.r); paints.put(key, this.G, this.mx, this.mz, this.r); Y.lots[this.key] = this; this.keep(); return this;
+    slabs.put(key, this.K, this.mx, this.mz, this.r); nets.put(key, this.N, this.mx, this.mz, this.r); paints.put(key, this.G, this.mx, this.mz, this.r); Y.lots[this.key] = this; this.keep(); return this;
   };
   Lot.prototype.near = function (on) {
     if (!!this.on === !!on) return; this.on = !!on; var W = RP.W, i; if (on) for (i = 0; i < this.B.length; i++) { if (!this.B[i].gone) W.addBox(this.B[i]); } else for (i = 0; i < this.B.length; i++) W.drop(this.B[i]); if (W.nav && Math.abs(this.mx - W.nav.x0 - 84) < 84 + this.r && Math.abs(this.mz - W.nav.z0 - 84) < 84 + this.r) W.navStale = true;
@@ -199,7 +203,7 @@
   Lot.prototype.slide = function (h, dx, dz) { if (!h || h.w < 0 || h.b && h.b.gone) return; var wx = dx * this.c + dz * this.s, wz = dz * this.c - dx * this.s, b = h.b; shift(h, wx, 0, wz); if (b) { if (b.x0 == null) { b.x0 = b.x; b.z0 = b.z; } if (this.on) RP.W.shift(b, b.x + wx, b.z + wz); else { b.x += wx; b.z += wz; } } Y.dirty(); };
   // a car of the same make every time: body in its colour, the rest as it is
   Lot.prototype.car = function (m, x, z, yaw, tint, o) { o = o || {}; var h = this.add(m, x, z, yaw, Object.assign({ tint: tint }, o)); this.add(m + '+', x, z, yaw, { s: o.s, y: o.y, solid: false }); return h; };
-  Lot.prototype.drop = function () { this.near(false); var key = 'yard ' + this.key; P.drop(key); nets.drop(key); paints.drop(key); delete Y.lots[this.key]; for (var i = moving.length - 1; i >= 0; i--) if (moving[i].h.lot === this) moving.splice(i, 1); };
+  Lot.prototype.drop = function () { this.near(false); var key = 'yard ' + this.key; P.drop(key); nets.drop(key); paints.drop(key); slabs.drop(key); delete Y.lots[this.key]; for (var i = moving.length - 1; i >= 0; i--) if (moving[i].h.lot === this) moving.splice(i, 1); };
   Y.dirty = function () { P.dirty(); nets.stale = paints.stale = true; };
 
   RP.City.on('tile', function (t) { Y.LAMPS.forEach(function (r) { if (r[0] >= t.x0 && r[0] < t.x0 + 256 && r[1] >= t.z0 && r[1] < t.z0 + 256) t.lamps = (t.lamps || []).concat(r); }); });
@@ -245,8 +249,8 @@
   RP.sys.add('yardkit', {
     order: 11.5,
     load: function () { var i = 0, t0 = performance.now(); return (function next() { var t = performance.now(); while (i < Y.jobs.length && performance.now() - t < 12) Y.jobs[i++](); if (i < Y.jobs.length) return new Promise(function (ok) { setTimeout(ok, 0); }).then(next); Y.buildMs = performance.now() - t0; })(); },
-    init: function () { Y.sheetU.value = sheet(); nets.make(netMat(), 4, 3).renderOrder = 4; paints.make(paintMat(), 1, 1).renderOrder = 1; },
+    init: function () { Y.sheetU.value = sheet(); var pm = paintMat(); nets.make(netMat(), 4, 3).renderOrder = 4; slabs.make(pm, 1, 1).renderOrder = 1; paints.make(pm, 1, 1).renderOrder = 2; },
     step: function (dt) { Y.step(dt); },
-    frame: function () { var f = RP.R.camera.position; nets.frame(f.x, f.z); paints.frame(f.x, f.z); }
+    frame: function () { var f = RP.R.camera.position; nets.frame(f.x, f.z); slabs.frame(f.x, f.z); paints.frame(f.x, f.z); }
   });
 })();
