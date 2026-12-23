@@ -70,7 +70,7 @@
   }
   function loft(r) { return r.loft || (r.loft = [r[0], r[1], r[2], r[3], r[4], r[6], r[7], r[8], r[9].filter(function (v, i) { return i % 2 === 0; }), r[11]]); }
   V.SOHO.forEach(function (G, gi) {
-    G.forEach(function (r) { if (r[5] !== 'l') sides(r, function (s, n, l, i) { var o = front(r, s, n, l, i); if (l > 2.6) V.GRAND.push({ a: o.a, b: o.b, H: o.H, g: o.g, n: n, c: o.c, d: o.d }); }); });   // (the shops between the columns: shopfront.js)
+    G.forEach(function (r) { if (r[5] === 'l') V.loft.fronts(loft(r)).forEach(function (o) { o.r = r; o.G = G; V.GRAND.push(o); }); else sides(r, function (s, n, l, i) { var o = front(r, s, n, l, i); if (l > 2.6) V.GRAND.push({ a: o.a, b: o.b, H: o.H, g: o.g, n: n, c: o.c, d: o.d, r: r, G: G }); }); });   // (the shops between the columns: shopfront.js)
     L.add('soho' + gi, { local: true, rows: G, x: G[0][1], z: G[0][2], near: 90, high: 18, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });
   });
 })();
