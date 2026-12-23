@@ -71,7 +71,8 @@
       city/parks/through
       city/parks/piers
       city/parks/eastriver
-      city/parks/hills`,
+      city/parks/hills
+      city/parks/upper`,
 
     landmarks: `
       city/landmarks
