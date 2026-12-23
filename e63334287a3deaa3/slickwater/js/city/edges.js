@@ -3,7 +3,8 @@
  *   the houses across the way   a row of buildings in the city's own fronts along each cut, so no street ends at the horizon (one draw call a chunk for walls, one for roofs)
  *   the closures                every street that leaves is shut 14 m inside the cut, each for a reason: road works, a police line, a burst main, a building site; fences between them.
  *                               None of it can be broken: this is the end
- *   the current                 beyond the rivers' far water a current carries a swimmer back
+ *   the current                 from the middle of the East River on, and beyond the Hudson's far water, a current carries a swimmer back (E.pull(x, z): one rule for all who swim)
+ * The bridges are shut in js/sets/bridges.js.
  * assets/yards/edge.json is made by tools/yards/edge.js (its format is described there); raise ?v= when it changes.
  */
 (function () {
@@ -83,9 +84,11 @@
   var X0 = -12, Z0 = -26, NX = 36, NZ = 60, SEA = null, said = -99;
   function sea() { SEA = new Uint8Array(NX * NZ); var q = [0], i, x, z; SEA[0] = 1; while (q.length) { i = q.pop(); x = i % NX; z = (i - x) / NX; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var a = x + d[0], b = z + d[1], k = b * NX + a; if (a < 0 || b < 0 || a >= NX || b >= NZ || SEA[k] || C.listed((a + X0) * 256 + 128, (b + Z0) * 256 + 128)) return; SEA[k] = 1; q.push(k); }); } }
   E.outer = function (x, z) { if (!SEA) sea(); var a = Math.floor(x / 256) - X0, b = Math.floor(z / 256) - Z0; return a < 0 || b < 0 || a >= NX || b >= NZ || SEA[b * NX + a] === 1; };
-  // how hard, and which way, the water pulls at (x, z): nothing in the rivers, stronger than anybody swims (2.7 m/s) at the end of them
+  // how hard, and which way, the water pulls at (x, z) → { x, z, v }: nothing in the Hudson and on Manhattan's side of the East River, stronger than anybody swims (2.7 m/s) at the end of them
   var _p = { x: 0, z: 0, v: 0 };
   E.pull = function (x, z) {
+    // the middle of the East River is the end of the game (RP.Roads.over): it starts 15 m before the line, nobody swims against it 5 m past it, and it runs straight back to Manhattan's side
+    var o = RP.Roads && RP.Roads.over ? RP.Roads.over(x, z) : -1e3; if (o > -15) { var gx = RP.Roads.over(x + 4, z) - o, gz = (RP.Roads.over(x, z + 20) - RP.Roads.over(x, z - 20)) / 10, gl = Math.hypot(gx, gz) || 1; _p.x = -gx / gl; _p.z = -gz / gl; _p.v = Math.min(3.8, (o + 15) * 0.14); return _p; }
     var i, out = 0; _p.x = _p.z = _p.v = 0; for (i = 0; i < 8; i++) { var a = i * PI / 4, s = Math.sin(a), c = Math.cos(a); if (E.outer(x + s * 90, z + c * 90)) out++; if (E.outer(x + s * 30, z + c * 30)) out++; } if (!out) return _p;
     // towards the middle of the nearest tile that has city or river in it (its own, when it is in one): that way always leads out of here
     var tx = Math.floor(x / 256), tz = Math.floor(z / 256), best = 1e18, r, j; for (r = 0; r < 14 && best > 1e17; r++) for (i = -r; i <= r; i++) for (j = -r; j <= r; j++) { if (Math.max(Math.abs(i), Math.abs(j)) !== r) continue; var mx = (tx + i) * 256 + 128, mz = (tz + j) * 256 + 128, d = (mx - x) * (mx - x) + (mz - z) * (mz - z); if (d < best && !E.outer(mx, mz)) { best = d; _p.x = mx - x; _p.z = mz - z; } }
