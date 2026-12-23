@@ -33,7 +33,7 @@
       ['sigpost0', 'sigpost', 0, [22, 70, 300], 6.5, 3.5, 1], ['sigpost1', 'sigpost', 1, [22, 70, 300], 5.4, 3.5, 1], ['shortpost', 'shortpost', 0, [18, 110], 1.8, 1.6, 1], ['sighead', 'sighead', 0, [18, 60, 330], 0.8, 0, 1], ['pedhead', 'pedhead', 0, [16, 110], 0.4, 0.2, -1], ['blade', 'blade', 0, [30, 130], 1.1, 0.1, -1], ['oneway0', 'oneway', 0, [30, 110], 0.6, 0.2, -1], ['oneway1', 'oneway', 1, [30, 110], 0.6, 0.2, -1],
       ['bistro0', 'bistro', 0, [9, 26, 90], 1, 0.4, 1], ['bistro1', 'bistro', 1, [9, 26, 90], 1, 0.4, 1], ['bistro2', 'bistro', 2, [11, 34, 140], 1.5, 1.2, 1], ['bistro3', 'bistro', 3, [11, 34, 140], 1.5, 1.2, 1], ['granite', 'granite', 0, [14, 110], 0.7, 0.25, 1], ['dock', 'dock', 0, [12, 80], 0.6, 0.4, 1], ['dockpost', 'dockpost', 0, [16, 130], 1.2, 1, 1],
       ['cart0', 'cart', 0, [14, 45, 170], 1.8, 1.2, 1], ['cart1', 'cart', 1, [14, 45, 200], 2.2, 1.3, 1], ['steamstack', 'steamstack', 0, [14, 45, 260], 1.7, 1.4, 1], ['cone', 'cone', 0, [12, 70], 0.4, 0.35, 1], ['shed', 'shed', 0, [22, 70, 280], 2.9, 2, 1],
-      ['tank', 'tank', 0, [45, 120, 700], 4.2, 3.7, 1], ['cool', 'cool', 0, [30, 90, 420], 0.95, 0.5, 1], ['vent', 'vent', 0, [35, 200], 0.6, 0.5, -1], ['pipe', 'pipe', 0, [35, 160], 0.7, 0.6, -1], ['stack', 'stack', 0, [45, 320], 1.3, 1.1, 1], ['stairhead0', 'stairhead', 0, [50, 420], 2.4, 1.3, 1], ['stairhead1', 'stairhead', 1, [50, 420], 2.4, 1.3, 1], ['skylight', 'skylight', 0, [35, 240], 1.2, 0.4, 1], ['dish', 'dish', 0, [30, 170], 0.8, 0.8, -1], ['hvac', 'hvac', 0, [35, 320], 1.4, 0.7, 1]]));
+      ['tank', 'tank', 0, [45, 120, 700], 4.2, 3.7, 1], ['cool', 'cool', 0, [30, 90, 420], 0.95, 0.5, 1], ['vent', 'vent', 0, [35, 200], 0.6, 0.5, -1], ['pipe', 'pipe', 0, [35, 160], 0.7, 0.6, -1], ['stack', 'stack', 0, [45, 320], 1.3, 1.1, 1], ['dish', 'dish', 0, [30, 170], 0.8, 0.8, -1], ['hvac', 'hvac', 0, [35, 320], 1.4, 0.7, 1]]));
     return [F.prints].concat(L.map(function (d) { return function () { P.model(d[0], { levels: J[d[1]](d[2]), lines: d[3].map(function (v) { return v * k; }), rad: d[4], cy: d[5], cast: q === 'low' ? -1 : d[6] }); }; }), function () { fxMake(); });
   };
 
@@ -69,7 +69,7 @@
 
   // ------------------------------------------------------------------ a tile's things
   var TX = [''], txId = {}; function word(s) { if (txId[s] == null) { txId[s] = TX.length; TX.push(s); } return txId[s]; }
-  var SOLID = { stairhead0: [1.25, 1.9, 2.6, 'brick'], stairhead1: [1.25, 1.9, 2.6, 'brick'], skylight: [0.65, 1.05, 0.7, 'metal'], deckrail: [1.5, 0.16, 0.95, 'wood'], deckend: [0.16, 1.27, 0.95, 'wood'], bistro0: [0.33, 0.33, 0.74, 'metal'], bistro1: [0.33, 0.33, 0.74, 'metal'], bistro2: [0.33, 0.33, 0.74, 'metal'], bistro3: [0.33, 0.33, 0.74, 'metal'], granite: [0.6, 0.3, 0.5, 'stone'], dock: [0.4, 0.2, 0.75, 'metal'], dockpost: [0.4, 0.22, 2.1, 'metal'], hydrant: [0.17, 0.17, 0.9, 'metal'], lamp: [0.13, 0.13, 8.5, 'metal'], crook: [0.18, 0.18, 6, 'metal'], basket: [0.3, 0.3, 0.86, 'metal'], mailbox: [0.31, 0.31, 1.27, 'metal'], meter: [0.15, 0.12, 1.55, 'metal'], news0: [0.45, 0.2, 1.14, 'metal'], news1: [0.7, 0.2, 1.14, 'metal'], news2: [0.93, 0.2, 1.14, 'metal'],
+  var SOLID = { deckrail: [1.5, 0.16, 0.95, 'wood'], deckend: [0.16, 1.27, 0.95, 'wood'], bistro0: [0.33, 0.33, 0.74, 'metal'], bistro1: [0.33, 0.33, 0.74, 'metal'], bistro2: [0.33, 0.33, 0.74, 'metal'], bistro3: [0.33, 0.33, 0.74, 'metal'], granite: [0.6, 0.3, 0.5, 'stone'], dock: [0.4, 0.2, 0.75, 'metal'], dockpost: [0.4, 0.22, 2.1, 'metal'], hydrant: [0.17, 0.17, 0.9, 'metal'], lamp: [0.13, 0.13, 8.5, 'metal'], crook: [0.18, 0.18, 6, 'metal'], basket: [0.3, 0.3, 0.86, 'metal'], mailbox: [0.31, 0.31, 1.27, 'metal'], meter: [0.15, 0.12, 1.55, 'metal'], news0: [0.45, 0.2, 1.14, 'metal'], news1: [0.7, 0.2, 1.14, 'metal'], news2: [0.93, 0.2, 1.14, 'metal'],
     bench: [1.05, 0.26, 0.46, 'metal'], parkbench: [1.15, 0.28, 0.46, 'wood'], planter0: [0.45, 0.45, 0.6, 'stone'], planter1: [0.55, 0.25, 0.63, 'metal'], planter2: [0.45, 0.45, 0.6, 'stone'], link: [0.14, 0.43, 2.9, 'metal'], newsstand: [1.85, 0.9, 2.7, 'metal'], sigpost0: [0.17, 0.17, 5.8, 'metal'], sigpost1: [0.17, 0.17, 5.8, 'metal'], shortpost: [0.1, 0.1, 3.2, 'metal'], cart0: [0.95, 0.43, 1, 'metal'], cart1: [1.5, 0.8, 2.6, 'metal'], steamstack: [0.35, 0.35, 2.9, 'metal'], tank: [1.75, 1.75, 6, 'wood'], hvac: [1.05, 0.65, 1.3, 'metal'], stack: [0.48, 0.3, 1.8, 'stone'], cool: [0.5, 0.5, 0.9, 'metal'] };
   function tile(t) {
     var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; RP.Subway.tile(t); t.stLamps = []; var lamps = [], busy = [];
@@ -101,7 +101,6 @@
     each(19, function (x, y, z, yaw) { add(hh(x, z, 1) < 0.5 ? 'vent' : 'pipe', x, y, z, yaw, 0.8 + hh(x, z, 2) * 0.6); });
     each(21, function (x, y, z, yaw) { add('stack', x, y, z, yaw, 0.85 + hh(x, z, 2) * 0.3); });
     each(22, function (x, y, z, yaw) { add('dish', x, y, z, yaw); });
-    roofs(t, add);
     extras(t, near, add, R); t.gr = []; plazas(t, add); if (RP.Dining) RP.Dining.put(t, add); near.forEach(function (n) { docks(n, t, S, add); });
     P.put('prop ' + t.k, S); if (t.near) solids(t, S, P.sets['tree ' + t.k]); t.stLamps = new Float32Array(t.stLamps); nameAt = 0;
   }
@@ -172,34 +171,6 @@
     if (a.e.L < w + m * 0.8 + 18) return; for (i = 0; i <= m; i++) { var x = c.x + a.ux * (w + i * 0.8), z = c.z + a.uz * (w + i * 0.8), cb = RP.Flora.curb(x, z); if (!cb || cb.d > 3 || !free(t, x, z, 0.9)) continue; x += Math.sin(cb.yaw) * (cb.d - 0.55); z += Math.cos(cb.yaw) * (cb.d - 0.55); var bx = x - Math.sin(cb.yaw) * 3.6, bz = z - Math.cos(cb.yaw) * 3.6, k = RP.City.kind(bx, bz); if (k !== 1 && k !== 6 || RP.City.kind(x, z) !== 1 || x < t.x0 || z < t.z0 || x > t.x0 + 256 || z > t.z0 + 256) continue; l.push([x, z, cb.yaw]); }
     if (l.length < 6) return; l.forEach(function (d, i) { if (!i) { add('dockpost', d[0], 0.15, d[1], d[2]); return; } add('dock', d[0], 0.15, d[1], d[2]); if (hh(d[0], d[1], 23) < 0.66) bike(S, d[0] - Math.sin(d[2]) * 0.72, 0.15, d[1] - Math.cos(d[2]) * 0.72, d[2], [0.0, 0.16, 0.30], 0); });
   }
-  // ------------------------------------------------------------------ roofs
-  // The map has water tanks on every second old house and nothing over the stairs. Here nearly every house from before the war with seven floors and more gets
-  // its tank, a flat roof its stair head, a row house its skylight. Worked out once for a tile (t.stRoof) and kept.
-  var OLDTOP = { 0: 1, 2: 1, 3: 1, 4: 1, 5: 1, 21: 1, 27: 1, 28: 1, 29: 1, 30: 1, 31: 1, 32: 1, 33: 1, 40: 1, 41: 1 }, ROWTOP = { 1: 1, 22: 1 }, NOTOP = { 11: 1, 13: 1, 14: 1, 17: 1, 24: 1, 25: 1, 26: 1, 38: 1 };   // (styles by number: js/city/facade.js)
-  function roofs(t, add) {
-    if (!t.wallBuf || !t.wallBuf.byteLength) return; if (!t.stRoof || t.stRoofOf !== t.wallBuf) { t.stRoofOf = t.wallBuf; t.stRoof = plan(t); } t.stRoof.forEach(function (o) { add(o[0], o[1], o[2], o[3], o[4], o[5], null, o[6]); });
-  }
-  function plan(t) {
-    var b = new Uint8Array(t.wallBuf), U = new Uint16Array(t.wallBuf), I = new Int16Array(t.wallBuf), H = {}, C = RP.City, T = t.props[17] || [], out = [], i, k, h, ox = t.x0 + 128, oz = t.z0 + 128;
-    for (i = 0; i < b.length / 32; i++) {
-      var si = b[i * 32 + 16], ax = I[i * 16] / 64, az = I[i * 16 + 1] / 64, bx = I[i * 16 + 2] / 64, bz = I[i * 16 + 3] / 64, l = (bx - ax) * (bx - ax) + (bz - az) * (bz - az); if (NOTOP[si]) continue; k = b[i * 32 + 30] * 256 + b[i * 32 + 18];
-      h = H[k] || (H[k] = { y: 0, l: 0, si: si, x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 }); h.y = Math.max(h.y, U[i * 16 + 5] / 64); if (l > h.l) { h.l = l; h.a = Math.atan2(bx - ax, bz - az); }
-      h.x0 = Math.min(h.x0, ax, bx); h.x1 = Math.max(h.x1, ax, bx); h.z0 = Math.min(h.z0, az, bz); h.z1 = Math.max(h.z1, az, bz);
-    }
-    for (k in H) {
-      h = H[k]; var w = h.x1 - h.x0, d = h.z1 - h.z0; if (h.y < 9 || h.y > 90 || w < 5 || d < 5) continue; var X = ox + h.x0, Z = oz + h.z0, q = hh(X, Z, 61), has = false, up = false, own = [], P0 = [];
-      for (i = 0; i < T.length && !has; i += 6) has = T[i] > X - 2 && T[i] < X + w + 2 && T[i + 2] > Z - 2 && T[i + 2] < Z + d + 2 && T[i + 1] > 14;
-      for (i = 0; i < 24; i++) { var x = X + 1.5 + hh(k * 1, i, 62) * (w - 3), z = Z + 1.5 + hh(i, k * 1, 63) * (d - 3), y = C.height(x, z); if (y > h.y - 4 && y < h.y + 9) P0.push([x, y, z]); }
-      if (!P0.length) continue; P0.sort(function (a, b) { return a[1] - b[1]; }); var main = P0[P0.length >> 1][1]; up = P0[P0.length - 1][1] > main + 1.6;
-      var place = function (r, gap, top) { for (var n = 0; n < P0.length; n++) { var p = P0[top ? P0.length - 1 - n : n]; if (!top && Math.abs(p[1] - main) > 0.7) continue; if (roofed(p[0], p[1], p[2], r) && !crowded(t, p[0], p[2], gap) && !own.some(function (o) { return Math.hypot(o[0] - p[0], o[2] - p[2]) < gap + 1.6; })) { own.push(p); return p; } } }, p, u;
-      if (OLDTOP[h.si] && !has && h.y > 21 && h.y < 75 && w > 8 && d > 8 && q < 0.88 && (p = place(2.7, 3.4, true))) { u = hh(p[0], p[2], 1); out.push(['tank', p[0], p[1], p[2], hh(p[0], p[2], 64) * TAU, 0.88 + hh(p[0], p[2], 65) * 0.3, P.tint(0.8 + u * 0.5, 0.8 + u * 0.42, 0.8 + u * 0.36)]); }
-      u = hh(X, Z, 66); var a = h.a + Math.floor(u * 4) * Math.PI / 2, g = 0.82 + u * 0.36;
-      if (!ROWTOP[h.si] && !up && w > 7 && d > 9 && u < 0.85 && (p = place(2.3, 2.7))) out.push([OLDTOP[h.si] && u < 0.6 ? 'stairhead0' : 'stairhead1', p[0], p[1], p[2], a, 1, P.tint(g, g, g)]);
-      if ((ROWTOP[h.si] || h.si === 0 || h.si === 27) && hh(X, Z, 67) < 0.7 && (p = place(1.4, 1.6))) out.push(['skylight', p[0], p[1], p[2], h.a, 0.85 + u * 0.3, null]);
-    }
-    return out;
-  }
-  function crowded(t, x, z, r) { for (var k = 17; k < 23; k++) { var A = t.props[k]; if (A) for (var i = 0; i < A.length; i += 6) if (Math.hypot(A[i] - x, A[i + 2] - z) < r) return true; } return false; }
   // roof all round, r metres out (nothing big hangs over an edge)
   function roofed(x, y, z, r) { for (var a = 0; a < 8; a++) if (Math.abs(RP.City.height(x + Math.sin(a * 0.785) * r, z + Math.cos(a * 0.785) * r) - y) > 1.2) return false; return true; }
   function free(t, x, z, r) { var ok = true; [1, 4, 5, 6, 7, 8, 9, 10, 15, 2, 0].forEach(function (k) { var A = t.props[k]; if (A && ok) for (var i = 0; i < A.length; i += 6) if (Math.hypot(A[i] - x, A[i + 2] - z) < (k === 7 || k === 6 || k === 5 ? r + 1.6 : k ? r : 1.6)) { ok = false; break; } }); return ok; }

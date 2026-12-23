@@ -338,7 +338,7 @@
     '#endif',
     '      ins += mix(vec3(1.0, 0.70, 0.40), vec3(0.85, 0.92, 1.0), step(0.75, h21(id + 7.7))) * occ * 0.30;',
     // blinds and shades (facade.js): people's homes have more of them, white, cream or dark; offices one kind for the whole house
-    '      bool home = A4.y >= 0.4; float drop = pk < (home ? min(A4.y * 1.3, 0.82) : A4.y) ? 0.15 + 0.85 * (home ? ph : ph * ph) : 0.0, bl = mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
+    '      bool home = A4.y >= 0.4 && ow * wh < 6.5; float drop = pk < (home ? min(A4.y * 1.3, 0.82) : A4.y) ? 0.15 + 0.85 * (home ? ph : ph * ph) : 0.0, bl = mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
     '      vec3 cB = home ? (cz < 0.62 ? vec3(0.74, 0.73, 0.69) : cz < 0.86 ? vec3(0.64, 0.58, 0.46) : vec3(0.36, 0.36, 0.35)) : mix(vec3(0.66, 0.66, 0.63), vec3(0.58, 0.53, 0.44), step(0.5, h11(seed + 23.0))) * (0.84 + 0.16 * cz); ins = mix(ins, cB * vec3(1.0, 0.75, 0.48) * occ * 0.55, bl); cBl = cB * 0.66 * bl;',
     '      vec2 pn = max(A2.xy, vec2(1.0)), pane = floor(g / (gs / pn)) + id * 5.0; vec2 tip = (vec2(h21(pane + seed), h21(pane.yx + seed + 9.0)) - 0.5) * 0.035; nG = normalize(N + Tn * (tip.x + 0.008 * sin(g.x * 2.4 + ph * 6.0)) + Bn * (tip.y + 0.008 * sin(g.y * 1.9 + pk * 6.0)));',
     '      vec3 rev = wall * 0.85, inside = mix(rev, mix(back, cM * 0.9, win * f), inP); float sl = 0.0; if (sk > 0.0) { vec2 s = vec2(strip ? q.x : ox, oy) + sn.xy * sk * dep; sl = strip ? cov(s.x, -ww * 0.5, ww * 0.5, w.x + 0.01) : cov(s.x, -ow * 0.5, ow * 0.5, w.x + 0.01) * cov(s.y, y0, y1, w.y + 0.01); } sl = mix(sl, 0.8, far);',
