@@ -171,11 +171,6 @@
     var q = R.q;
     F.add = makePool(Math.round(700 * q.particles), true);
     F.alpha = makePool(Math.round(1200 * q.particles), false);
-    // decals
-    F.decals = []; F.decalMax = q.decals; F.decalI = 0;
-    var dg = new T.PlaneGeometry(1, 1);
-    F.decalMat = new T.MeshStandardMaterial({ map: RP.tex.hole, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, roughness: 1 });
-    F.decalGeo = dg;
     // tracers
     F.tracers = [];
     var tg = new T.BoxGeometry(0.016, 0.016, 1); tg.translate(0, 0, 0.5);
@@ -183,7 +178,7 @@
     for (var i = 0; i < 24; i++) { var m = new T.Mesh(tg, F.tracerMat); m.visible = false; m.frustumCulled = false; R.scene.add(m); F.tracers.push({ m: m, t: 1 }); }
     // shells
     var sg = new T.CylinderGeometry(0.005, 0.005, 0.02, 7); sg.rotateZ(Math.PI / 2);
-    F.shellMesh = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ color: 0xffffff, metalness: 0.7, roughness: 0.36 }), 60);
+    F.shellMesh = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ color: 0xffffff, metalness: 0.7, roughness: 0.36 }), nCase = { low: 40, medium: 110, high: 160 }[R.qname] || 90);
     F.shellMesh.count = 0; F.shellMesh.frustumCulled = false; R.scene.add(F.shellMesh); F.shells = [];
     // point lights: muzzle flashes and explosions; lamps at dusk (fixed counts per quality)
     F.flashLights = [];
@@ -237,13 +232,17 @@
     emit(F.alpha, { x: x, y: y + 0.05, z: z, vx: 0, vy: 0, vz: 0, max: 0.9, size0: 0.3 * k, size1: 1.6 * k, r: 0.9, g: 0.95, b: 0.97, a0: 0.5, a1: 0, rot: 0 });
   };
   F.glassBurst = function (x, y, z, nx, nz) {
-    for (var i = 0; i < 20 * R.q.particles; i++) emit(F.add, { x: x, y: y, z: z, vx: nx * rnd(0.5, 3) + rnd(-1, 1), vy: rnd(-0.5, 2.5), vz: nz * rnd(0.5, 3) + rnd(-1, 1), max: rnd(0.5, 1.1), size0: rnd(0.025, 0.06), size1: 0.02, r: 1.2, g: 1.4, b: 1.5, a0: 0.9, a1: 0.4, grav: 9.8, spin: rnd(-12, 12), floor: RP.W.terrainH(x, z), tile: 3 });
+    if (RP.Scars) RP.Scars.shards(x, y, z, nx * 1.6, 0.4, nz * 1.6, 12);
+    for (var i = 0; i < 9 * R.q.particles; i++) emit(F.add, { x: x, y: y, z: z, vx: nx * rnd(0.5, 3) + rnd(-1, 1), vy: rnd(-0.5, 2.5), vz: nz * rnd(0.5, 3) + rnd(-1, 1), max: rnd(0.5, 1.1), size0: rnd(0.012, 0.024), size1: 0.008, r: 1.2, g: 1.4, b: 1.5, a0: 0.9, a1: 0.4, grav: 9.8, spin: rnd(-12, 12), floor: RP.W.terrainH(x, z), tile: 3 });
   };
   // the surface reaction to a bullet: by material
   var _at = new T.Vector3(), SUNRAY = { noWater: true, res: {} };   // (its own result: the bullet's is still being read, and lost what it had hit)
   F.impact = function (h, dx, dy, dz, opts) {
     var x = h.x, y = h.y, z = h.z, nx = h.nx || 0, ny = h.ny || 1, nz = h.nz || 0, mat = h.mat || 'stone';
-    var heavy = opts && opts.heavy ? 1.6 : 1;
+    var heavy = opts && opts.heavy ? 1.6 : 1, dn = dx * nx + dy * ny + dz * nz;
+    if (RP.Scars && mat !== 'flesh' && !(opts && opts.noDecal)) { mat = RP.Scars.hit(h, dx, dy, dz, heavy > 1); if (mat === 'air') return; var on = RP.Scars.last; if (on) { x = on.x; y = on.y; z = on.z; } }
+    // what flies off goes the way a ball would bounce, not straight back
+    nx = nx * 0.75 + (dx - 2 * dn * nx) * 0.45; ny = ny * 0.75 + (dy - 2 * dn * ny) * 0.45; nz = nz * 0.75 + (dz - 2 * dn * nz) * 0.45;
     switch (mat) {
       case 'metal': case 'car': F.sparks(x, y, z, nx, ny, nz, 12 * heavy); F.dust(x, y, z, nx, ny, nz, '#6f6a66', 2, 0.15, 1); break;
       case 'glass': F.glassBurst(x, y, z, -dx, -dz); break;
@@ -258,18 +257,9 @@
       default: F.dust(x, y, z, nx, ny, nz, mat === 'plaster' ? '#e8dfcf' : '#c9bfae', 8 * heavy, 0.2, 2.6); F.chunks(x, y, z, nx, ny, nz, '#bfb5a4', 4 * heavy);
         emit(F.alpha, { x: x + nx * 0.04, y: y + ny * 0.04, z: z + nz * 0.04, vx: nx * 5, vy: ny * 5, vz: nz * 5, max: 0.16, size0: 0.1, size1: 0.5 * heavy, r: 0.93, g: 0.9, b: 0.84, a0: 0.75, a1: 0, drag: 9, tile: 2 });
     }
-    if (mat !== 'water' && mat !== 'cloth' && !(opts && opts.noDecal)) F.decal(x, y, z, nx, ny, nz, mat === 'glass' ? 0.12 : 0.09);
     if (!(opts && opts.quiet)) RP.Audio.impact(mat, _at.set(x, y, z));
   };
-  F.decal = function (x, y, z, nx, ny, nz, size) {
-    if (!F.decalMax) return;
-    var d;
-    if (F.decals.length < F.decalMax) { d = new T.Mesh(F.decalGeo, F.decalMat); d.renderOrder = 1; R.scene.add(d); F.decals.push(d); }
-    else { d = F.decals[F.decalI]; F.decalI = (F.decalI + 1) % F.decalMax; }
-    d.position.set(x + nx * 0.01, y + ny * 0.01, z + nz * 0.01);
-    d.lookAt(x + nx, y + ny, z + nz); d.rotateZ(Math.random() * 6.28);
-    d.scale.setScalar(size * rnd(0.8, 1.2));
-  };
+  F.decal = function (x, y, z, nx, ny, nz, size, kind) { return RP.Scars ? RP.Scars.add(kind || 'stone', x, y, z, nx, ny, nz, size) : null; };
   F.tracer = function (a, b, hot) {
     var t = null;
     for (var i = 0; i < F.tracers.length; i++) if (F.tracers[i].t >= 1) { t = F.tracers[i]; break; }
@@ -292,6 +282,26 @@
     emit(F.alpha, { x: x + dir.x * 0.2, y: y + dir.y * 0.2, z: z + dir.z * 0.2, vx: dir.x * (big ? 3 : 1.6) + rnd(-0.2, 0.2), vy: 0.35 + dir.y, vz: dir.z * (big ? 3 : 1.6) + rnd(-0.2, 0.2), max: rnd(0.6, 1.1), size0: 0.08, size1: big ? 0.9 : quiet ? 0.4 : 0.5, r: 0.72, g: 0.72, b: 0.72, a0: quiet ? 0.16 : 0.22, a1: 0, drag: 2.6, tile: 2, spin: rnd(-1, 1) });
   };
   F.wisp = function (p, k) { emit(F.alpha, { x: p.x, y: p.y, z: p.z, vx: WIND.x * 0.4 + rnd(-0.05, 0.05), vy: rnd(0.3, 0.5), vz: WIND.z * 0.4 + rnd(-0.05, 0.05), max: rnd(0.7, 1.2), size0: 0.018, size1: 0.17, r: 0.75, g: 0.75, b: 0.76, a0: 0.3 * k, a1: 0, tile: 2, spin: rnd(-1.5, 1.5), lit: 0.6 }); };
+  // something burns here (called again and again while it does): flames that lick up and tear off, black smoke over them, embers, a light that flickers
+  var fireN = 0;
+  F.fire = function (x, y, z, k) {
+    k = k || 1; fireN++; var gy = y - 1.2 * k, i, q = R.q.particles; if (q < 0.7 && fireN % 2) return;
+    for (i = 0; i < 2; i++) emit(F.alpha, { x: x + rnd(-0.3, 0.3) * k, y: y + rnd(-0.25, 0.1) * k, z: z + rnd(-0.3, 0.3) * k, vx: WIND.x * 0.6 + rnd(-0.3, 0.3), vy: rnd(1.6, 3.1) * k, vz: WIND.z * 0.6 + rnd(-0.3, 0.3), max: rnd(0.45, 0.85), size0: rnd(0.35, 0.6) * k, size1: rnd(0.7, 1.2) * k, r: 0.1, g: 0.09, b: 0.085, a0: 0.9, a1: 0, hot: rnd(0.4, 0.75), drag: 0.8, grav: -0.8, tile: 2, spin: rnd(-1.6, 1.6), soft: gy, stretch: 1.25, lit: 0.3 });
+    if (fireN % 3 === 0) emit(F.alpha, { x: x + rnd(-0.2, 0.2) * k, y: y + 0.9 * k, z: z + rnd(-0.2, 0.2) * k, vx: WIND.x * 2 + rnd(-0.2, 0.2), vy: rnd(1.7, 2.6), vz: WIND.z * 2 + rnd(-0.2, 0.2), max: rnd(2.6, 4.2), size0: 0.7 * k, size1: rnd(2.4, 3.6) * k, r: 0.075, g: 0.07, b: 0.068, a0: 0.62, hold: 0.25, drag: 0.35, grav: -0.1, fadeIn: 0.3, hot: 0.2, tile: 2, spin: rnd(-0.4, 0.4), soft: gy });
+    if (fireN % 4 === 0) emit(F.add, { x: x, y: y + 0.4, z: z, vx: rnd(-0.8, 0.8), vy: rnd(2, 4.2), vz: rnd(-0.8, 0.8), max: rnd(0.7, 1.7), size0: 0.035, size1: 0.01, r: 6, g: 2.4, b: 0.5, a0: 1, a1: 0, grav: -0.6, drag: 0.6 });
+    var f = F.flashLights[F.flashLights.length - 1]; if (F.flashLights.length > 1 && (f.t >= f.max || f.fire)) { f.fire = true; f.l.position.set(x + rnd(-0.12, 0.12), y + 0.9 * k, z + rnd(-0.12, 0.12)); f.t = 0; f.max = 0.16; f.i0 = f.l.intensity = rnd(7, 11) * k; f.l.color.copy(RP.col('#ff8a3a')); }
+  };
+  // a tyre goes: the bang, dust off the road, rags of rubber, and it hisses itself flat
+  F.tyre = function (x, y, z, nx, nz) {
+    F.dust(x, y, z, nx, 0.2, nz, '#8f8a82', 9, 0.3, 3.4); F.chunks(x, y, z, nx, 0.4, nz, '#141414', 7); RP.Audio.impact('car', _at.set(x, y, z), 0.5); RP.Audio.impact('dirt', _at, 1.6);
+    for (var i = 1; i < 8; i++) RP.after(i * 0.16, function () { emit(F.alpha, { x: x, y: y - 0.1, z: z, vx: nx * 2.4 + rnd(-0.3, 0.3), vy: rnd(0, 0.4), vz: nz * 2.4 + rnd(-0.3, 0.3), max: 0.4, size0: 0.07, size1: 0.42, r: 0.75, g: 0.74, b: 0.72, a0: 0.3, a1: 0, drag: 3, tile: 2 }); });
+  };
+  function tyres() {     // (whoever or whatever burst it: seen here, so shots, spikes and kerbs all count)
+    var V = RP.Vehicles && RP.Vehicles.list; if (!V) return; for (var i = 0; i < V.length; i++) {
+      var v = V[i], a = v.tyres, m = 0, j; if (!a) continue; for (j = 0; j < 4; j++) if (a[j]) m |= 1 << j; var was = v._tyres == null ? 15 : v._tyres; v._tyres = m; if (was === m || v.burnt || v.dead) continue;
+      for (j = 0; j < 4; j++) if (was >> j & 1 && !(m >> j & 1)) { var c = Math.cos(v.yaw), s = Math.sin(v.yaw), sd = j & 1 ? -1 : 1, lx = v.ty.two ? 0 : sd * v.ty.wid * 0.5, lz = (j < 2 ? 0.5 : -0.5) * v.ty.wb; F.tyre(v.pos.x + lx * c + lz * s, v.pos.y + 0.3, v.pos.z - lx * s + lz * c, sd * c, -sd * s); }
+    }
+  }
   // the stun gun: a blue snap at the front, and along the two wires to where the darts are
   F.zap = function (a, b) {
     F.light(a, 2.2, 0.09, '#9fc4ff'); for (var i = 0; i < 7; i++) emit(F.add, { x: a.x, y: a.y, z: a.z, vx: rnd(-3, 3), vy: rnd(-2, 3), vz: rnd(-3, 3), max: rnd(0.05, 0.12), size0: 0.03, size1: 0.008, r: 2.2, g: 3.6, b: 7, a0: 1, a1: 0, stretch: 4, align: true });
@@ -303,13 +313,13 @@
     var best = F.flashLights[0];
     for (var i = 0; i < F.flashLights.length; i++) if (F.flashLights[i].t >= F.flashLights[i].max) { best = F.flashLights[i]; break; }
     if (!best) return;
-    best.l.position.copy(pos); best.t = 0; best.max = dur; best.i0 = intensity; best.l.intensity = intensity;
+    best.l.position.copy(pos); best.t = 0; best.fire = false; best.max = dur; best.i0 = intensity; best.l.intensity = intensity;
     best.l.color.copy(colHex ? RP.col(colHex) : RP.col('#ffc27a'));
   };
-  // empty cases: sixty of them, used over and over. kind 0 short brass, 1 long brass, 2 a red hull; side: the way they are thrown (unit, level)
-  var CASE = [{ s: [1, 1, 1], c: '#d2a548' }, { s: [1.7, 1.05, 1.05], c: '#c99a3c' }, { s: [2.7, 2, 2], c: '#a8281c' }], shellI = 0;
+  // empty cases: a fixed number, used over and over. kind 0 short brass, 1 long brass, 2 a red hull; side: the way they are thrown (unit, level)
+  var CASE = [{ s: [1, 1, 1], c: '#d2a548' }, { s: [1.7, 1.05, 1.05], c: '#c99a3c' }, { s: [2.7, 2, 2], c: '#a8281c' }], shellI = 0, nCase = 60;
   F.shell = function (pos, side, kind, hard) {
-    var s = F.shells[shellI]; if (!s) s = F.shells[shellI] = { p: new T.Vector3(), v: new T.Vector3(), r: new T.Euler(), n: shellI }; shellI = (shellI + 1) % 60; var h = rnd(1.5, 2.6) * (hard || 1);
+    var s = F.shells[shellI]; if (!s) s = F.shells[shellI] = { p: new T.Vector3(), v: new T.Vector3(), r: new T.Euler(), n: shellI }; shellI = (shellI + 1) % nCase; var h = rnd(1.5, 2.6) * (hard || 1);
     s.p.copy(pos); s.v.set(side.x * h + rnd(-0.4, 0.4), rnd(1.6, 2.8) * (hard || 1), side.z * h + rnd(-0.4, 0.4)); s.r.set(rnd(0, 3), rnd(0, 3), 0); s.w = rnd(10, 25); s.t = 0; s.k = kind || 0; s.floor = RP.W.ground(pos.x + side.x * 0.8, pos.z + side.z * 0.8, pos.y).y; s.bounced = 0; s.on = true;
     F.shellMesh.setColorAt(s.n, RP.col(CASE[s.k].c)); if (F.shellMesh.instanceColor) F.shellMesh.instanceColor.needsUpdate = true;
   };
@@ -331,7 +341,8 @@
     for (i = 0; i < 18 * R.q.particles * k; i++) emit(F.add, { x: pos.x, y: pos.y + 0.5, z: pos.z, vx: rnd(-4, 4) * k, vy: rnd(2, 7) * k, vz: rnd(-4, 4) * k, max: rnd(0.9, 2.3), size0: 0.05, size1: 0.015, r: 6, g: 2.4, b: 0.5, a0: 1, a1: 0, grav: 2.2, drag: 0.9, floor: gy + 0.03 });
     F.chunks(pos.x, pos.y + 0.3, pos.z, 0, 1, 0, '#5e5850', 14 * k);
     F.light(pos, 40 * k, 0.35, '#ffb066');
-    F.decal(pos.x, RP.W.ground(pos.x, pos.z, pos.y + 1).y + 0.02, pos.z, 0, 1, 0, radius * 0.8);
+    F.decal(pos.x, RP.W.ground(pos.x, pos.z, pos.y + 1).y + 0.02, pos.z, 0, 1, 0, radius * 1.15, 'scorch');
+    emit(F.alpha, { x: pos.x, y: gy + 0.5, z: pos.z, vx: 0, vy: 0, vz: 0, max: 0.24, size0: radius * 0.4, size1: radius * 2.6, r: 0.8, g: 0.76, b: 0.7, a0: 0.26, a1: 0, tile: 0, soft: gy, lit: lit });     // the push of the air
     R.flash.set(0.2, 0.12, 0.045).multiplyScalar(Math.max(0, 1 - pos.distanceTo(R.camera.position) / 60));
     RP.Audio.explosion(pos, k);
   };
@@ -345,7 +356,7 @@
   var ZERO = new T.Matrix4().makeScale(0, 0, 0), _eu = new T.Euler(), _e = new T.Matrix4(), _q = new T.Quaternion(), _bq = new T.Quaternion(), _bp = new T.Vector3(), _bsv = new T.Vector3(), _up = new T.Vector3(0, 1, 0);
   var _ly = { head: new T.Vector3(), feet: new T.Vector3(), pelvis: new T.Vector3() };
   F.update = function (dt) {
-    relight(); stepPool(F.add, dt); stepPool(F.alpha, dt);
+    tyres(); relight(); stepPool(F.add, dt); stepPool(F.alpha, dt);
     for (var i = 0; i < F.tracers.length; i++) {
       var t = F.tracers[i]; if (t.t >= 1) continue;
       t.t += dt * t.speed;
@@ -358,7 +369,7 @@
     var live = 0, top = 0;
     for (i = 0; i < F.shells.length; i++) {
       var s = F.shells[i]; if (!s.on) continue; s.t += dt; top = i + 1;
-      if (s.t > 14) { s.on = false; F.shellMesh.setMatrixAt(i, ZERO); live = 1; continue; } if (s.bounced > 3) continue; live = 1;
+      if (s.t > 45) { s.on = false; F.shellMesh.setMatrixAt(i, ZERO); live = 1; continue; } if (s.bounced > 3) continue; live = 1;
       s.v.y -= 9.8 * dt; s.p.addScaledVector(s.v, dt); s.r.x += s.w * dt; s.r.y += s.w * 0.6 * dt; var rad = 0.0055 * CASE[s.k].s[1];
       if (s.p.y < s.floor + rad) { s.p.y = s.floor + rad; s.v.y *= -0.35; s.v.x *= 0.5; s.v.z *= 0.5; s.w *= 0.5; s.bounced++; if (s.bounced === 1 && s.k < 2) RP.Audio.mech('brass', s.p); if (s.bounced > 3) { s.r.x = 0; s.r.z = 0; } }
       _q.setFromEuler(s.r); _e.compose(s.p, _q, _bsv.set(CASE[s.k].s[0], CASE[s.k].s[1], CASE[s.k].s[2])); F.shellMesh.setMatrixAt(i, _e);

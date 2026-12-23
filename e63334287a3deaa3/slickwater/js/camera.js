@@ -77,7 +77,7 @@
   function targets(p) {
     var cam = RP.R.camera, list = [];
     RP.G.guards.forEach(function (g) {
-      if (!g.alive) return;
+      if (!g.alive || g.out) return;
       var c = g.actor.chest(new T.Vector3()); c.y += 0.05;
       var d = c.distanceTo(cam.position), def = RP.Weapons.DEFS[p.cur];
       var range = def.range && def.range[1] ? def.range[1] * 1.3 : 60;
@@ -167,7 +167,7 @@
     if (RP.settings.targeting === 'free') return null;
     var o = ray.o, dr = ray.dir, best = null, bk = 1, bp = new T.Vector3();
     RP.G.guards.forEach(function (g) {
-      if (!g.alive || g.ghost || !g.actor.bones.pelvis) return;
+      if (!g.alive || g.out || g.ghost || !g.actor.bones.pelvis) return;
       var a0 = g.actor.bones.pelvis.getWorldPosition(_m0), a1 = g.actor.head(_m1);
       // closest points between the sight line (o + t dr) and the segment a0..a1
       _mw.subVectors(o, a0); var u = _m2.subVectors(a1, a0), b = dr.dot(u), c = u.dot(u), dd = dr.dot(_mw), e = u.dot(_mw);

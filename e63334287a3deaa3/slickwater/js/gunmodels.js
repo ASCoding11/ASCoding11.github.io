@@ -293,6 +293,16 @@
   };
   B.sticky = function () { add('tan', [box(0.062, 0.028, 0.05, 0, 0, -0.022, 0.004), box(0.062, 0.028, 0.05, 0, 0, 0.03, 0.004)]); add('black', [box(0.0635, 0.0295, 0.007, 0, 0, -0.022), box(0.0635, 0.0295, 0.007, 0, 0, 0.03)]); add('poly', box(0.034, 0.011, 0.046, 0, 0.019, 0.004, 0.002)); add('red', box(0.0062, 0.004, 0.0062, 0.009, 0.0255, 0.018)); fine('glass', function () { return box(0.02, 0.0012, 0.013, -0.003, 0.0248, -0.004); }); return { muzzle: [0, 0, 0.06], oneHand: true, len: 0.11 }; };
   B.brick = function () { add('clay', box(0.094, 0.058, 0.2, 0, 0, 0.02, 0.0035)); fine('black', function () { return [-0.045, 0.02, 0.085].map(function (z) { var g = new T.CylinderGeometry(0.0135, 0.0135, 0.0588, 12); g.translate(0, 0, z); return g; }); }); return { muzzle: [0, 0, 0.1], oneHand: true, len: 0.2 }; };
+  // the bag for what they carry: on the back from about 4 kilos (player.js). Lies along the gun's axis, pushed off the back
+  B.lootbag = function () {
+    // [z, height of the middle, half width, half thickness, squareness]: full at the low end, slack at the top, a dent where the straps pull
+    var R = [[-0.2, 0.05, 0.135, 0.078, 3.2], [-0.12, 0.052, 0.158, 0.094, 2.9], [-0.03, 0.048, 0.15, 0.084, 2.8], [0.06, 0.053, 0.163, 0.096, 2.8], [0.16, 0.05, 0.152, 0.088, 2.7], [0.25, 0.044, 0.142, 0.076, 2.7], [0.34, 0.038, 0.118, 0.06, 3]];
+    add('green', round(R, 0.03));
+    add('rubber', [2, 4].map(function (k) { var r = R[k]; return loft([-0.019, 0.019].map(function (z) { return [r[0] + z, r[1], r[2] + 0.004, r[3] + 0.004, r[4]]; })); }));   // the webbing, flat on the cloth
+    fine('steel', function () { return box(0.006, 0.003, 0.36, 0, 0.1405, 0.07); });                                             // the zip
+    fine('rubber', function () { return [-0.05, 0.05].map(function (x) { return box(0.03, 0.007, 0.2, x, 0.146, 0.065, 0.003); }); });       // both handles, lying down
+    return { muzzle: [0, 0, 0.36], len: 0.56 };
+  };
   B.coin = function () { add('steel', rot(lathe([[0, -0.0011], [0.0122, -0.0011], [0.0128, 0], [0.0122, 0.0011], [0, 0.0011]], 0, 0), 'x', Math.PI / 2)); return { muzzle: [0, 0, 0.02], oneHand: true, len: 0.026 }; };
 
   // ------------------------------------------------------------------ putting one together
