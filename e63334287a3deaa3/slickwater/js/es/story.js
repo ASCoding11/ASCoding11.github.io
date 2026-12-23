@@ -489,6 +489,20 @@
     'Pay Nell’s bill': 'Pagar la cuenta de Nell',
     'Nell’s bill': 'La cuenta de Nell',
     'Nothing owing': 'No se debe nada',
-    'You paid it? All of it? Are you ill?': '¿La pagaste? ¿Toda? ¿Te sientes mal?'
+    'You paid it? All of it? Are you ill?': '¿La pagaste? ¿Toda? ¿Te sientes mal?',
+    // Walter's boxes (js/story/boxes.js)
+    'Turn it slowly. Where it goes heavy, set it.': 'Gíralo despacio. Donde se ponga pesado, fíjalo.',
+    'Walter’s boxes': 'Las cajas de Walter',
+    'From Walter': 'De parte de Walter',
+    'Walter’s boxes: {n} of {m}': 'Las cajas de Walter: {n} de {m}',
+    'OUT OF ORDER': 'NO FUNCIONA',
+    'Set it': 'Fijar',
+    'Leave': 'Salir',
+    'Left stick turns · Y sets · Stick down leaves': 'Palanca izquierda gira · Y fija · Hacia abajo sale',
+    'A and D turn · E sets · S leaves': 'A y D giran · E fija · S sale',
+    'Listen again': 'Oír otra vez',
+    'Try the lock': 'Probar la cerradura',
+    'A box of Walter’s': 'Una caja de Walter',
+    'Your dad hid twelve little safes round town, in the grey boxes on the pavement that say OUT OF ORDER. He said you’d both hate it.': 'Su papá escondió doce cajitas fuertes por la ciudad, en esas cajas grises de la banqueta que dicen NO FUNCIONA. Dijo que los dos lo iban a odiar.'
   });
 })();
