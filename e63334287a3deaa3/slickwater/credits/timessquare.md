@@ -53,17 +53,9 @@ No picture generator was used. Every brand, film and show is invented; theatres 
 | gold | https://stocksnap.io/photo/teatrocolon-buenosaires_B1234F8746 |
 | clouds | https://stocksnap.io/photo/sky-clouds_MH6QL5VQHI |
 
-## Seventh Avenue and Broadway, 48th Street to the park (`js/city/landmarks/timessquare-avenues.js`)
+## Sixth and Seventh Avenue and Broadway, 42nd Street to the park (`js/city/landmarks/timessquare-avenues.js`)
 
-- Outlines, heights and setbacks: the City's building footprints and height model, as everywhere (tools/landmarks/plans.py).
-- Address, year, floors and use of every house: PLUTO, the City's lot records (NYC Department of City Planning, open data).
-- What a front is made of was read, as facts, in public descriptions for: 810 Seventh (glass, grey aluminium, brick to the south), 870 Seventh, 761 Seventh (a hotel of 1926 with a new granite foot), 180 Central Park South, 1745 Broadway (grey granite and dark glass), 1740 Broadway (cast aluminium, a weather star on a mast), 1775 Broadway (brick wrapped in mirror glass), 1710 Broadway (pale green glass).
-- Our own judgement, without a source and maybe wrong: the materials, colours, window sizes and cornices of all the others, above all 910, 888, 856, 854, 848, 828, 841, 729, 727, 725 and 721 Seventh, 171 and 162 West 57th, 162 West 54th, 1767, 1755, 1717, 1701, 1697, 1691, 1651, 1724, 1672 and 1628 Broadway. No photograph of these was at hand.
-- 1710 Broadway was still being built in December 2026; here it is finished.
-- Which shops stand where is the game's own list; at 856 Seventh, 1691 and 1701 Broadway, for which it has none, a row from another house is used. All names are invented.
-
-## Sixth Avenue, 42nd Street to the park (same file)
-
-- Outlines, addresses, years, floors: as above (the City's footprints and PLUTO).
-- From general knowledge, not from a document read for this: 106 Central Park South's gilded crown, the hotel at 58th Street whose first floors are grown over, brick and limestone for the hotels at 50 Central Park South and 65 West 54th, stone piers at 1290 and dark glass at 1330.
-- Our own judgement, maybe wrong: colours, window sizes and mouldings of all of them, and everything about 1409, 1370, 1212, 1200, 1192, 1190, 1188, 1156 and 1150.
+- Outlines, heights and setbacks: the City's building footprints and height model, as everywhere (tools/landmarks/plans.py). Address, year, floors and use: PLUTO, the City's lot records (NYC Department of City Planning, open data).
+- What a front is made of was read, as facts, in public descriptions for: 810 Seventh (glass, grey aluminium), 761 Seventh (a hotel of 1926 with a new granite foot), 180 Central Park South, 1745 Broadway (grey granite and dark glass), 1740 Broadway (a weather star on a mast), 1775 Broadway (brick wrapped in mirror glass), 1710 Broadway (pale green glass; still being built in December 2026, finished here).
+- From general knowledge, not from a document read for this: 106 Central Park South's gilded crown, the hotel at 58th and Sixth whose first floors are grown over, the piers and glass of 1285, 1290, 1330, 1350 and 1100 Sixth, the three red doors of the firehouse at 48th and Eighth, the red letters on the roof at 55th and Seventh, the rice cart at 53rd and Sixth and its line. Colours, window sizes, which corner of 53rd exactly, and the wording of every sign are our own.
+- All the other houses of these avenues are the city's own, from its records and the common set of fronts. The brick of 21 of them, on Sixth, Seventh, Eighth and the corners between, was put right in `tools/city/fixes/timessquare.json` after looking at the National Agriculture Imagery Program's photos (USDA, public domain, by way of Microsoft's Planetary Computer; `tools/photos/air.py`). Those show a wall's colour, not its ornament; nothing of them is in the game.
