@@ -72,6 +72,33 @@
     orbit(x, y, z, a, d, h, fov) { const cam = this.cam; cam.up.set(0, 1, 0); cam.position.set(x + Math.sin(a) * d, y + h, z + Math.cos(a) * d); cam.lookAt(x, y + 0.55, z); this.yaw = null; this.vy = null; if (cam.fov !== fov) { this.fov = cam.fov = fov; cam.updateProjectionMatrix(); } }
   }
 
+  /* ---------- things a licence test puts on the road ----------
+   * A band across the road at the finish, a red box to stop in, or cones with an arrow on the side to pass. */
+  class Props {
+    constructor(scene, t, d) {
+      this.g = new T.Group(); this.t = t; this.cones = []; scene.add(this.g); const at = (s) => { const i = ((Math.floor(s / t.ds) % t.n) + t.n) % t.n; return i; };
+      const band = (s0, s1, lat0, lat1, col, op) => { const pos = [], ix = [], n = Math.max(1, Math.round((s1 - s0) / 1)), k = Math.max(2, Math.ceil(Math.abs(lat1 - lat0) / 1.5)); for (let a = 0; a <= n; a++) for (let b = 0; b <= k; b++) { const s = lerp(s0, s1, a / n), i = at(s), u = (s / t.ds) - Math.floor(s / t.ds), j = (i + 1) % t.n, l = lerp(lat0, lat1, b / k); pos.push(lerp(t.px[i], t.px[j], u) + t.tz[i] * l, t.y(i, u, l) + 0.035, lerp(t.pz[i], t.pz[j], u) - t.tx[i] * l); } for (let a = 0; a < n; a++) for (let b = 0; b < k; b++) { const p = a * (k + 1) + b; ix.push(p, p + 1, p + k + 1, p + 1, p + k + 2, p + k + 1); }
+        const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(ix); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: new T.Color().setRGB(...MK.rgb(col)), transparent: true, opacity: op, side: T.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.renderOrder = 2; this.g.add(m); };
+      const w = (s) => t.hw[at(s)];
+      if (d.kind === 'stop') { const a = d.s1, b = d.s1 + d.len, W = w(a); band(a, b, -W, W, '#e8431f', 0.5); band(a, a + 0.5, -W, W, '#f3efe6', 0.95); band(b - 0.5, b, -W, W, '#f3efe6', 0.95); band(a, b, W - 0.4, W, '#f3efe6', 0.95); band(a, b, -W, -W + 0.4, '#f3efe6', 0.95); }
+      else { const W = w(d.s1); for (let r = 0; r < 2; r++) for (let q = 0; q < 10; q++) band(d.s1 + r * 0.8, d.s1 + r * 0.8 + 0.8, -W + q * W / 5, -W + (q + 1) * W / 5, (q + r) & 1 ? '#f3efe6' : '#15171a', 0.95); }
+      if (d.cones) {
+        const cg = new T.CylinderGeometry(0.05, 0.19, 0.72, 12).translate(0, 0.38, 0), bg = new T.BoxGeometry(0.46, 0.05, 0.46).translate(0, 0.025, 0), rg = new T.CylinderGeometry(0.105, 0.14, 0.17, 12).translate(0, 0.44, 0), om = new T.MeshLambertMaterial({ color: new T.Color().setRGB(...MK.rgb('#e8501a')) }), wm = new T.MeshLambertMaterial({ color: '#f4f1ea' }); this.own = [cg, bg, rg, om, wm];
+        for (const [s, k] of d.cones) { const i = at(s), c = new T.Group(); for (const [g, m] of [[cg, om], [bg, om], [rg, wm]]) { const e = new T.Mesh(g, m); e.castShadow = true; c.add(e); } c.position.set(t.px[i], t.y(i, 0, 0), t.pz[i]); this.g.add(c); this.cones.push({ g: c, s, v: null }); this.arrow(i, k); }
+      }
+    }
+    arrow(i, k) { const t = this.t, s = i * t.ds, pos = [], P = (ds, l) => { const j = ((Math.round((s + ds) / t.ds) % t.n) + t.n) % t.n; pos.push(t.px[j] + t.tz[j] * l, t.y(j, 0, l) + 0.04, t.pz[j] - t.tx[j] * l); }; for (const o of [-13, -9, -5]) { P(o, k * 1.0); P(o + 2.2, k * 2.0); P(o + 1, k * 2.0); P(o + 1, k * 2.0); P(o - 0.2, k * 2.0); P(o, k * 1.0); P(o, k * 3.0); P(o + 1, k * 2.0); P(o + 2.2, k * 2.0); P(o, k * 3.0); P(o - 0.2, k * 2.0); P(o + 1, k * 2.0); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: new T.Color().setRGB(...MK.rgb('#38c172')), side: T.DoubleSide, transparent: true, opacity: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.renderOrder = 2; this.g.add(m); }
+    knock(n, vx, vz) { const c = this.cones[n]; if (c && !c.v) c.v = { x: vx * 0.9, z: vz * 0.9, y: 3.2, a: 0, y0: c.g.position.y }; }
+    update(dt) { for (const c of this.cones) if (c.v) { const v = c.v, p = c.g.position; v.y -= 9.8 * dt; p.x += v.x * dt; p.z += v.z * dt; p.y += v.y * dt; if (p.y < v.y0 + 0.16) { p.y = v.y0 + 0.16; v.y = Math.abs(v.y) * 0.3; v.x *= 0.86; v.z *= 0.86; } v.a = Math.min(PI / 2, v.a + dt * 9); c.g.rotation.set(v.a, Math.atan2(v.x, v.z), 0, 'YXZ'); } }
+    dispose() { if (this.g.parent) this.g.parent.remove(this.g); this.g.traverse((m) => { if (m.geometry) { m.geometry.dispose(); m.material.dispose(); } }); }
+  }
+
+  /* ---------- trackside cameras for the replay ---------- one every so often, on the outside, at about head height or on a stand */
+  class Trackside {
+    constructor(cam, t) { this.cam = cam; this.t = t; this.k = -1; this.fov = 30; this.at = null; const n = Math.max(6, Math.round(t.L / 210)); this.spots = []; for (let i = 0; i < n; i++) { const j = Math.round((i + 0.5) / n * t.n) % t.n; let k = 0; for (let q = -20; q < 30; q += 5) k += t.k[(j + q + t.n) % t.n]; const side = k > 0 ? -1 : 1, wall = (side > 0 ? t.wl : t.wr)[j], l = side * (wall - 1.0); this.spots.push({ s: j * t.ds, x: t.px[j] + t.tz[j] * l, z: t.pz[j] - t.tx[j] * l, y: t.y(j, 0, side * t.hw[j]) + [1.7, 4.2, 2.4][i % 3] }); } }
+    update(v, dist, dt) { const t = this.t, s = ((dist % t.L) + t.L) % t.L; let k = 0, b = 1e9; this.spots.forEach((q, i) => { let d = Math.abs(q.s - (s + 18)); d = Math.min(d, t.L - d); if (d < b) { b = d; k = i; } }); const q = this.spots[k], cam = this.cam, cut = k !== this.k; this.k = k; const d = Math.hypot(v.x - q.x, v.z - q.z), want = clamp(2 * Math.atan(3.4 / Math.max(6, d)) * 180 / PI, 9, 52); this.fov = cut ? want : lerp(this.fov, want, 1 - Math.exp(-dt * 5)); v3.set(v.x, v.y + 0.6, v.z); if (cut || !this.at) this.at = v3.clone(); else this.at.lerp(v3, 1 - Math.exp(-dt * 16)); cam.up.set(0, 1, 0); cam.position.set(q.x, q.y, q.z); cam.lookAt(this.at); if (Math.abs(cam.fov - this.fov) > 0.02 || cam.near !== 0.35) { cam.fov = this.fov; cam.near = 0.35; cam.updateProjectionMatrix(); } }
+  }
+
   /* ---------- the studio ---------- a photographer's cove: pale curved wall, big soft lights overhead, one car */
   class Studio {
     constructor(r, tier) {
@@ -87,5 +114,5 @@
     update(cam, dt, tall) { this.idle = (this.idle || 0) + dt; if (this.idle > 4) this.auto = Math.min(1, this.auto + dt * 0.4); this.va *= Math.exp(-dt * 3); this.a += (this.va + this.auto * 0.10) * dt; this.d = lerp(this.d, this.want || 7, 1 - Math.exp(-dt * 5)); const f = tall ? 38 : 30, d = Math.min(12.6, this.d * (tall ? 2.25 : 1.12)); cam.up.set(0, 1, 0); cam.position.set(Math.sin(this.a) * d, 0.35 + this.h, Math.cos(this.a) * d); cam.lookAt(0, 0.52, 0); if (cam.fov !== f || cam.near !== 0.35) { cam.fov = f; cam.near = 0.35; cam.updateProjectionMatrix(); } }
     drop() { if (this.car) { this.car.dispose(); this.car = null; this.key = ''; } }
   }
-  window.FPView = { Car, Line, Rig, Studio, CAMS, trim, kind, used: (l) => new Set(l.map((c) => c.k.key)) };
+  window.FPView = { Car, Line, Rig, Studio, Props, Trackside, CAMS, trim, kind, used: (l) => new Set(l.map((c) => c.k.key)) };
 })();
