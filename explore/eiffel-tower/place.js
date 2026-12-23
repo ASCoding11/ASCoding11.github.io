@@ -15,7 +15,7 @@
   'use strict';
   const EX = G.EX, UP = 314.24, WL = -6.8, E1 = 57.63, E2 = 115.73, E3 = 276.13, OPEN = 279.95, VIEW = 22.3;
   let pj = null; const genus = {};
-  const one = ['1st floor', 16.6, 15.4, 236, -4, E1], two = ['2nd floor', 8.2, 18.8, 12, -9, E2], top = ['Top', 1.5, 6.9, 8, -8, E3], down = ['Ground', 33.4, 33.4, 225, 24, 0];
+  const one = ['1st floor', 15.2, 14.6, 225, -7, E1], two = ['2nd floor', 8.2, 18.8, 12, -9, E2], top = ['Top', 1.5, 6.9, 8, -8, E3], down = ['Ground', 33.4, 33.4, 225, 24, 0];
 
   /* ---------- the lifts that go up and down by themselves, and the boats ---------- */
   // how far the middle of a leg is from the middle of the tower, both ways, at each height (see C in floors.js)
@@ -44,7 +44,7 @@
     close: [[-38, -38, 26, 0, E2 + 3], [0, 0, 11, E3 - 1, OPEN + 4]],      // the stairs and the top: the camera may come nearer to things here
     // Gustave Eiffel's room; then the lamps that come on at dusk. They are laid out our own way: a band of light at each floor, not the tower's real show
     rooms: [
-      { box: [-3.6, 3.6, -3.62, -0.6], h: [OPEN - 0.1, OPEN + 2.75], dark: 0.55, way: [0, -5], reach: 5, lamp: [0.2, -2.3, OPEN + 2.5, 0.9, 3.2] },
+      { box: [-3.6, 3.6, -3.62, -0.6], h: [OPEN - 0.1, OPEN + 2.75], dark: 0.55, way: [0, -5], reach: 5, lamp: [0.2, -2.6, OPEN + 2.5, 1.7, 3.4] },
       { disc: [0, 0, 40], h: [50, 65], flood: [0.26, 0.8], reach: 3 },
       { disc: [0, 0, 24], h: [108, 121], flood: [0.26, 0.8], reach: 2 },
       { disc: [0, 0, 12], h: [264, 290], flood: [0.30, 0.9], reach: 1 },
@@ -88,21 +88,21 @@
         text: 'Lots of people like this view best: high enough to see everything, and low enough to still make out the café tables. The lift to the top leaves from the hall in the middle. A restaurant from the summit was once shipped to New Orleans, bolt by bolt, because it was too heavy to keep up there.' },
       { id: 'top', name: 'The top', short: 'Top', by: '906 feet up', x: 0, y: 0, r: 10, z: [E3, OPEN + 4], pin: [0, 20], go: top.slice(1), fly: { from: [[46, 30, 286], [24, 34, 286], [-6, 36, 288]], at: [[0, 0, 278], [0, 0, 280], [-1, 0, 281]] },
         text: 'Stairs inside the glass lead to an open deck. Look for the Arc de Triomphe, the gold dome where Napoleon is buried, and the white church on its hill. In a strong wind the tower sways up to three and a half inches. The sun moves it more: the warm side stretches, and the tip leans up to seven inches away.' },
-      { id: 'room', name: 'Eiffel’s room at the top', short: 'Eiffel’s room', by: 'Open deck, south-east side', x: 0, y: -5.2, r: 3, small: true, z: [OPEN, OPEN + 4], pin: [0, -20], go: [0.4, -6.4, 0, -3, OPEN], fly: { from: [[10, -15, 283], [4, -11, 282.4], [0.5, -8.4, 281.8]], at: [[0, -2, 281.4], [0, -2, 281.3], [0, -2, 281.2]] },
+      { id: 'room', name: 'Eiffel’s room at the top', short: 'Eiffel’s room', by: 'Open deck, south-east side', x: 0, y: -5.2, r: 3, small: true, z: [OPEN, OPEN + 4], pin: [0, -20], go: [0.2, -5.4, 0, -4, OPEN], fly: { from: [[10, -15, 283], [4, -11, 282.4], [0.5, -8.4, 281.8]], at: [[0, -2, 281.4], [0, -2, 281.3], [0, -2, 281.2]] },
         text: 'Eiffel kept this little room for himself, and plenty of rich people offered him money for a night in it. He always said no. Thomas Edison did get an invitation, in September 1889. In the real room, wax figures of the two of them and of Eiffel’s daughter Claire still sit here talking.' },
       { id: 'bridge', name: 'Pont d’Iéna', by: '1814. Widened for the fair of 1937', x: 0, y: 248, r: 74, z: [-3, 14], go: [8, 318, 184, 13], fly: { from: [[92, 300, 4], [66, 270, 6], [40, 232, 12]], at: [[0, 250, 0], [0, 240, 1], [0, 200, 8]] },
         text: 'Napoleon had this bridge built and named it for a battle he had won against the Prussians. When he lost his throne, they wanted to blow it up. The four stone warriors with their horses are a Gaul, a Roman, a Greek and an Arab. Since 2024 only walkers and bikes can cross.' },
-      { id: 'river', name: 'The Seine', by: 'Port de la Bourdonnais', x: 104, y: 196, r: 40, z: [-7, 0.5], go: [62, 186, 62, 0], fly: { from: [[36, 236, 3], [76, 240, 4], [120, 244, 7]], at: [[104, 216, -4], [146, 216, -4], [210, 214, -3]] },
+      { id: 'river', name: 'The Seine', by: 'Port de la Bourdonnais', x: 104, y: 196, r: 40, z: [-7, 0.5], go: [60, 195, 50, 0], fly: { from: [[36, 236, 3], [76, 240, 4], [120, 244, 7]], at: [[104, 216, -4], [146, 216, -4], [210, 214, -3]] },
         text: 'The long boats with glass roofs take people past Notre-Dame and back. In July 2024 the Olympic Games opened on this river: instead of marching into a stadium, the teams came by boat, in the pouring rain, and the last of them got off right by this bridge.' },
       { id: 'fountain', name: 'Warsaw Fountain', short: 'Fountain', by: '1937. Roger-Henri Expert', x: 0, y: 470, r: 74, z: [-3, 14], go: [-24, 497, 60, 4], fly: { from: [[-40, 392, 8], [-34, 450, 14], [-4, 540, 20]], at: [[0, 480, 6], [0, 510, 6], [0, 0, 100]], secs: 14 },
         text: 'The twenty bronze cannons really do fire water, 164 feet down the pool towards the tower. They were made for the world’s fair of 1937, the last one Paris has held. Hitler’s Germany and Stalin’s Soviet Union put up their pavilions at the bottom of this garden, one on each side, facing each other.' },
       { id: 'view', name: 'The view from the Trocadéro', short: 'Trocadéro view', by: 'Where everyone takes the picture', x: 0, y: 604, r: 44, z: [VIEW, VIEW + 7], pin: [0, 596], go: [0, 588.4, 180, 6, VIEW], fly: { from: [[-30, 640, 30], [-12, 612, 27], [0, 584, 26]], at: [[0, 0, 90], [0, 0, 100], [0, 0, 110]] },
         text: 'You are standing on the roof of a theater. The two curved wings on either side of you are the Palais de Chaillot, full of museums. In December 1948 the United Nations met here and adopted the Universal Declaration of Human Rights, and the square behind you is named for it.' },
-      { id: 'gilt', name: 'The golden statues', by: '1937. By eight different sculptors', x: 0, y: 655, r: 28, z: [VIEW, VIEW + 9], go: [-13, 642, 312, 5, 24.5], fly: { from: [[-8, 634, 28], [-12, 648, 27.4], [-12, 664, 27.4]], at: [[-23, 650, 27], [-23, 660, 27], [-23, 671, 27]] },
+      { id: 'gilt', name: 'The golden statues', by: '1937. By eight different sculptors', x: 0, y: 655, r: 28, z: [VIEW, VIEW + 9], go: [15.5, 641, 44, 5, 24.5], fly: { from: [[8, 634, 28], [12, 648, 27.4], [12, 664, 27.4]], at: [[23, 650, 27], [23, 660, 27], [23, 671, 27]] },
         text: 'There are eight of these, four to a side. Each was made by a different sculptor and has a name of its own, such as Morning, Spring, Youth and Birds. In the late afternoon they catch the sun and you can see them shining from the first floor of the tower.' },
-      { id: 'mars', name: 'Champ de Mars', by: 'The Field of Mars', x: 0, y: -400, r: 200, z: [-3, 14], go: [30, -330, 352, 11], fly: { from: [[60, -560, 14], [30, -470, 10], [8, -372, 12]], at: [[0, 0, 100], [0, 0, 110], [0, 0, 120]] },
+      { id: 'mars', name: 'Champ de Mars', by: 'The Field of Mars', x: 0, y: -400, r: 200, z: [-3, 14], go: [0, -468, 0, 12], fly: { from: [[60, -560, 14], [30, -470, 10], [8, -372, 12]], at: [[0, 0, 100], [0, 0, 110], [0, 0, 120]] },
         text: 'Mars was the Roman god of war, and this was a drill ground for soldiers. In August 1783 the first balloon filled with hydrogen took off here, with nobody in it. It came down in a village fifteen miles away, where the frightened farmers attacked it with pitchforks.' },
-      { id: 'school', name: 'École Militaire', by: '1751. Ange-Jacques Gabriel', x: 0, y: -850, r: 60, z: [-3, 14], pin: [0, -900], go: [8, -806, 184, 8], fly: { from: [[-70, -800, 14], [-30, -812, 16], [20, -806, 22]], at: [[0, -900, 14], [0, -900, 15], [0, -900, 16]] },
+      { id: 'school', name: 'École Militaire', by: '1751. Ange-Jacques Gabriel', x: 0, y: -850, r: 60, z: [-3, 14], pin: [0, -900], go: [8, -834, 185, 11], fly: { from: [[-70, -800, 14], [-30, -812, 16], [20, -806, 22]], at: [[0, -900, 14], [0, -900, 15], [0, -900, 16]] },
         text: 'King Louis XV founded this school to train officers from poor noble families. Its most famous student was fifteen when he arrived in 1784, with a strong Corsican accent. Napoleon Bonaparte finished the two-year course in one year, and it is still a military school today.' }
     ]
   };

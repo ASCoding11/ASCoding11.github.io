@@ -22,6 +22,10 @@
   X.push(T => {
     const river = T.place.areas.filter(q => q[0] === 'water' && q[2] === WL)[0]; if (!river) return; const w = T.place.world;
     P.shore(T, river[1][0], { wl: WL, w: 4.2, low: 2.6, high: 2.75, step: 9, paint: b => set(b, 'ashlar', 0.60, 0.57, 0.52), face: b => wall(b, 0.62), skip: (x, y) => x < w[0] + 0.5 || x > w[1] - 0.5 || Math.abs(x) < 17.2 });
+    const side = EX.ringArea(river[1][0]) > 0 ? 1 : -1;
+    // nobody on the quay steps off its edge; the bridge overhead is clear of this
+    river[1][0].forEach((p, i, r) => { const q = r[(i + 1) % r.length], o = r[(i + r.length - 1) % r.length], n = (a, c) => { const l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; return [(c[1] - a[1]) / l * side, (a[0] - c[0]) / l * side]; }, u = n(o, p), v = n(p, q);
+      T.solidWalls.push([p[0], p[1], q[0], q[1], -7, QUAY + 1]); if (Math.abs(p[0]) > 17) (T.decks = T.decks || []).push([p[0] + (u[0] + v[0]) * 1.35, p[1] + (u[1] + v[1]) * 1.35, 2.6, QUAY + 0.03]); });   // and the kerb's corners are filled in
     // rings to tie up to, and bollards
     P.along(river[1][0].slice(0, 18), 24).forEach((p, i) => { if (Math.abs(p.x) < 24 || !inW(T, p.x, p.y, 4)) return; const b = T.cell(p.x, p.y).b, y = p.y - 1.3; at(b, p.x, QUAY + 0.05, -y, _ => { set(b, 'iron', 0.5); b.lathe([[0.17, 0], [0.13, 0.1], [0.12, 0.42], [0.2, 0.5], [0.17, 0.6], [0, 0.63]], 12); }); block(T, p.x, y, 0.2, 4); });
     [...LEFT, ...RIGHT].forEach(pts => { const north = pts[0][1] > 250, up = p => T.ground(p.x, p.y + (north ? 3.4 : -3.4)), h = p => Math.max(0.05, up(p)); P.polywall(T, pts, { paint: b => wall(b, 0.92), h0: () => QUAY - 0.8, h1: p => h(p) + 0.02, w: 0.9, step: 6 }); P.polywall(T, pts, { paint: b => stone(b, 0.95), h0: p => h(p), h1: p => h(p) + 0.92, w: 0.5, step: 6 }); P.polywall(T, pts, { paint: b => stone(b, 1.06), h0: p => h(p) + 0.92, h1: p => h(p) + 1.06, w: 0.66, step: 6, open: true }); });
@@ -120,13 +124,14 @@
     const win = (x, y, w, h, z, arch) => { set(b, 'pane', 0.45); b.box(x - w / 2, y, z - 0.3, x + w / 2, y + h, z - 0.24, 'xXyYZ'); stone(b, 1.02); b.box(x - w / 2 - 0.22, y - 0.1, z - 0.02, x - w / 2, y + h, z + 0.12, 'y'); b.box(x + w / 2, y - 0.1, z - 0.02, x + w / 2 + 0.22, y + h, z + 0.12, 'y'); b.box(x - w / 2 - 0.3, y + h, z - 0.02, x + w / 2 + 0.3, y + h + 0.32, z + 0.24, ''); b.box(x - w / 2 - 0.3, y - 0.24, z - 0.02, x + w / 2 + 0.3, y - 0.05, z + 0.2, ''); white(b, 0.8); b.box(x - 0.05, y, z - 0.24, x + 0.05, y + h, z - 0.18, 'yY'); for (let i = 1; i < 4; i++) b.box(x - w / 2, y + h * i / 4 - 0.03, z - 0.24, x + w / 2, y + h * i / 4 + 0.03, z - 0.19, 'xX'); };
     at(b, 0, g, 893.6, _ => {
       // z runs towards the tower from the face of the middle block
+      b.turn(PI);
       const H = 15.6, W = 15.2; stone(b, 0.94); b.box(-W, -0.6, -24, W, H, -1.0, 'y'); b.box(-W - 0.3, -0.6, -24.2, W + 0.3, 1.5, 0.9, 'y');
       for (let i = 0; i < 5; i++) b.box(-6 - i * 0.4, -0.6, 0.9, 6 + i * 0.4, 1.5 - (i + 1) * 0.28, 1.3 + i * 0.4, 'y');
       const xs = [-13.6, -10.2, -6.4, -2.3, 2.3, 6.4, 10.2, 13.6]; xs.forEach(x => at(b, x, 1.5, -0.1, c => { stone(c, 1.0); P.column(c, 0.62, 11.0, 'ionic'); c.lathe([[0.56, 9.7], [0.62, 9.9], [0.60, 10.2], [0.78, 10.45], [0.68, 10.5], [0.72, 10.7], [0.95, 10.95]], 16); }));
       stone(b, 1.0); b.box(-W, 12.5, -1.2, W, 13.4, 0.55, ''); b.box(-W, 13.4, -1.2, W, 14.4, 0.45, ''); b.box(-W - 0.7, 14.4, -24.6, W + 0.7, 14.75, 1.2, ''); b.box(-W - 0.4, 14.75, -24.4, W + 0.4, 15.0, 0.9, '');
       for (let i = -3; i <= 3; i++) { const x = [0, 4.35, 8.3, 11.9][Math.abs(i)] * Math.sign(i || 1); win(x, 2.2, i ? 1.7 : 2.3, i ? 4.0 : 5.0, -1.0); if (i) win(x, 7.9, 1.6, 2.9, -1.0); else win(x, 8.3, 1.8, 2.6, -1.0); }
       // the storey over the columns, with its pediment and the clock between two figures
-      stone(b, 0.96); b.box(-W + 0.4, 15.0, -23.6, W - 0.4, 18.6, -0.6, 'y'); [-11.6, 11.6].forEach(x => win(x, 15.8, 1.7, 2.0, -0.6)); b.box(-7.6, 15.0, -4, 7.6, 18.2, 0.5, 'y'); b.box(-W, 18.6, -24, W, 19.05, -0.1, ''); b.box(-8.2, 18.2, -4, 8.2, 18.65, 1.0, '');
+      stone(b, 0.96); b.box(-W + 0.4, 15.0, -23.6, W - 0.4, 18.6, -0.6, 'y'); [-11.6, 11.6].forEach(x => win(x, 15.8, 1.7, 2.0, -0.6)); stone(b, 1.0); b.box(-7.6, 15.0, -4, 7.6, 18.2, 0.5, 'y'); b.box(-W, 18.6, -24, W, 19.05, -0.1, ''); b.box(-8.2, 18.2, -4, 8.2, 18.65, 1.0, '');
       b.extrude([[-7.6, 18.65], [7.6, 18.65], [0, 21.4]], [], -3.5, 0.3, { sides: false, back: true }); for (const s of [-1, 1]) { b.push(); if (s > 0) b.mirror(); b.move(-8.3, 18.65, 0); b.roll(Math.atan2(2.85, 8.3)); b.box(0, 0, -3.6, 8.78, 0.42, 0.95, ''); b.pop(); }
       at(b, 0, 16.7, 0.55, c => { c.pitch(PI / 2); stone(c, 1.05); c.lathe([[1.25, -0.05], [1.25, 0.14], [1.0, 0.18], [0.95, 0.08]], 24); white(c, 1); c.lathe([[0.95, 0.08], [0, 0.081]], 24); }); dark(b); b.box(-0.035, 16.7, 0.64, 0.035, 17.35, 0.66, ''); b.box(0, 16.66, 0.64, 0.45, 16.73, 0.66, '');
       [-3.4, 3.4].forEach((x, i) => at(b, x, 15.1, 0.7, c => { c.scale(1.35); stone(c, 1); P.mesh(c, i ? 'femme' : 'homme', 'pale'); }));
@@ -134,12 +139,12 @@
       [-5, 5].forEach(x => { set(b, 'zinc', 0.9); b.box(x - 1.3, 20.4, -4.6, x + 1.3, 23.4, -1.0, 'y'); set(b, 'pane', 0.4); b.box(x - 0.7, 20.9, -1.0, x + 0.7, 22.9, -0.95, 'xXyYZ'); });
     });
     // the lower blocks at either end, each with a pediment towards the park
-    for (const s of [-1, 1]) at(b, s * 71.4, g, 909.0, _ => { stone(b, 0.95); b.box(-6.6, -0.6, -3, 6.6, top + 1.2, 0.3, 'y'); b.box(-7.0, top - 0.1, -3, 7.0, top + 0.35, 0.8, ''); b.box(-7.2, top + 1.2, -6, 7.2, top + 1.65, 1.0, ''); b.extrude([[-6.8, top + 1.65], [6.8, top + 1.65], [0, top + 4.2]], [], -5.5, 0.4, { sides: false, back: true }); for (const u of [-1, 1]) { b.push(); if (u > 0) b.mirror(); b.move(-7.3, top + 1.65, 0); b.roll(Math.atan2(2.6, 7.3)); b.box(0, 0, -5.6, 7.75, 0.4, 0.95, ''); b.pop(); } [-4, 0, 4].forEach(x => { win(x, 1.2, 1.7, 3.6, 0.3); win(x, 6.4, 1.6, 2.9, 0.3); }); [-6.1, -2, 2, 6.1].forEach(x => { stone(b, 1.02); b.box(x - 0.42, 0, 0.3, x + 0.42, top - 0.1, 0.5, 'y'); }); });
+    for (const s of [-1, 1]) at(b, s * 71.4, g, 909.0, _ => { b.turn(PI); stone(b, 0.95); b.box(-6.6, -0.6, -3, 6.6, top + 1.2, 0.3, 'y'); b.box(-7.0, top - 0.1, -3, 7.0, top + 0.35, 0.8, ''); b.box(-7.2, top + 1.2, -6, 7.2, top + 1.65, 1.0, ''); b.extrude([[-6.8, top + 1.65], [6.8, top + 1.65], [0, top + 4.2]], [], -5.5, 0.4, { sides: false, back: true }); for (const u of [-1, 1]) { b.push(); if (u > 0) b.mirror(); b.move(-7.3, top + 1.65, 0); b.roll(Math.atan2(2.6, 7.3)); b.box(0, 0, -5.6, 7.75, 0.4, 0.95, ''); b.pop(); } [-4, 0, 4].forEach(x => { win(x, 1.2, 1.7, 3.6, 0.3); win(x, 6.4, 1.6, 2.9, 0.3); }); [-6.1, -2, 2, 6.1].forEach(x => { stone(b, 1.02); b.box(x - 0.42, 0, 0.3, x + 0.42, top - 0.1, 0.5, 'y'); }); });
   };
 
   /* ---------- the bandstand ---------- */
   X.push(T => L.bandstand(T, { p: [[[75, -647], [77, -647], [77, -645], [75, -645]]] }));
 
   /* ---------- the gilt head of Gustave Eiffel by the north leg ---------- */
-  X.push(T => { const x = 34.2, y = 66.5, g = T.ground(x, y), b = T.cell(x, y).b; P.stand(b, x, y, g, 0); stone(b, 0.95); b.box(-0.7, -0.4, -0.7, 0.7, 0.35, 0.7, 'y'); b.taper(-0.42, 0.35, -0.42, 0.42, 2.7, 0.42, 0.05, 0.05, 'y'); at(b, 0, 0.62, 0.02, _ => { b.scale(2.0); gold(b); P.mesh(b, 'eiffel', 'gold', (px, py) => py < 1.045); }); P.label(T, b, 0, 1.75, 0.41, 0.72, 0.5, ['EIFFEL', '1832–1923'], { px: 128, size: 0.62, col: '#4b4336' }); b.pop(); block(T, x, y, 0.75, 4); });
+  X.push(T => { const x = 34.2, y = 66.5, g = T.ground(x, y), b = T.cell(x, y).b; P.stand(b, x, y, g, 0); stone(b, 0.95); b.box(-0.7, -0.4, -0.7, 0.7, 0.35, 0.7, 'y'); b.taper(-0.42, 0.35, -0.42, 0.42, 2.7, 0.42, 0.05, 0.05, 'y'); at(b, 0, 0.62, 0.02, _ => { b.scale(2.0); gold(b); b.tint(0.50, 0.40, 0.25); P.mesh(b, 'eiffel', 'gold', (px, py, pz) => py < 1.045 || pz < -0.14 && py < 1.12); }); P.label(T, b, 0, 1.75, 0.41, 0.72, 0.5, ['EIFFEL', '1832–1923'], { px: 128, size: 0.62, col: '#4b4336' }); b.pop(); block(T, x, y, 0.75, 4); });
 })(typeof self !== 'undefined' ? self : this);

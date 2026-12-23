@@ -65,7 +65,7 @@
         const w = W.place.world; A.x = clamp(A.x, w[0] - 60, w[1] + 60); A.y = clamp(A.y, w[2] - 60, w[3] + 60); A.z = clamp(A.z, W.ground(A.x, A.y) + 1.2, W.ground(A.x, A.y) + (EX.place.ceiling || 260)); A.speed = 0;
       } else {
         const v = run ? 6.4 : 2.15, a = 1 - Math.exp(-dt * 9); vx += ((sy * f + cy * s) * v - vx) * a; vy += ((cy * f - sy * s) * v - vy) * a; const x0 = A.x, y0 = A.y, n = Math.max(1, Math.ceil(Math.hypot(vx, vy) * dt / 0.25)); for (let i = 0; i < n; i++) [A.x, A.y] = push(A.x + vx * dt / n, A.y + vy * dt / n);
-        if (W.deep(A.x, A.y) && !W.deep(x0, y0)) { A.x = x0; A.y = y0; vx = vy = 0; }
+        if (W.deep(A.x, A.y, h) && !W.deep(x0, y0, h)) { A.x = x0; A.y = y0; vx = vy = 0; }
         const w = W.place.world; A.x = clamp(A.x, w[0] + 12, w[1] - 12); A.y = clamp(A.y, w[2] + 12, w[3] - 12); const moved = Math.hypot(A.x - x0, A.y - y0); A.speed = dt > 0 ? moved / dt : 0; A.dist += moved; h += (W.floor(A.x, A.y, h) - h) * (1 - Math.exp(-dt * 14)); bob += moved * (run ? 1.9 : 3.3);
         const b = A.still ? 0 : Math.min(1, A.speed / 2) * (run ? 0.034 : 0.02), goal = h + EYE + Math.sin(bob * 2) * b; A.z = A.z > goal + 0.6 ? A.z - Math.min(A.z - goal, dt * 26) : goal; if (Math.floor(bob / Math.PI) !== A.stepNo) { A.stepNo = Math.floor(bob / Math.PI); if (A.speed > 0.4 && opts.onStep) opts.onStep(A.x, A.y, run); }
       }
