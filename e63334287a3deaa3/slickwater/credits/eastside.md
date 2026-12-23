@@ -24,6 +24,10 @@
   I had put them; on 76 the scan shows none, and they are gone. 39 houses now have them where the scan has them (side, place, width, depth, height). A few by hand from the plan of the points: 157 E 32, 134 E 22, 34 E 47,
   319 E 24, 105 Lexington, 290 Third, 151 E 31. The finder misses about one in four, so some houses still lack a few. Low houses of the fifties and sixties: what stands out there is taken for a fire escape (judged by its depth).
   The kind of rail (glass, bars) is still a guess, and so is every balcony on what was built after 2017. Balconies set back INTO the wall don't show in this reading.
+- **Lost wings:** the tiles of December 23, 2026 (d5e8e112) lack 55 pieces of buildings here that the scan shows standing. In my own houses they are back: outline from the older City footprint, height from the scan.
+- **Stuyvesant Town and Peter Cooper Village** (`STUY` in `chelsea-east.js`, written by `tools/landmarks/eastside/stuy.py`): roofs, lower wings and lift houses from the tiles; three arms of Peter Cooper Village put back from the older
+  outline at the scan's height. One low piece of about 300 m2 at First Avenue (240 First) is still missing.
+- **Bellevue** (same file): heights of the 1973 tower (95 m, was 103), the brick pavilions and the low yard buildings from the tiles; the plan of the pavilions is still simplified to rectangles.
 - **Storeys of the bigger houses:** 444 were tried, about a quarter gave a clear reading; 46 houses got another storey height, street floor or number of window rows from it (some postwar houses had up to three rows too few).
   Everywhere else the storeys are still worked out from the City's number of floors and the height of the roof.
 - **Storeys of the low houses** (`tools/city/fixes/eastside.json`): 347 ordinary houses on the avenues and side streets get the height of their ground floor and storeys as measured. The number of storeys follows the City's
@@ -38,6 +42,8 @@
   Kips Bay Court, the Phipps houses, East Midtown Plaza, the V.A. hospital, 141 E 25, 149 E 23, 340 and 300 E 23, 381 Second, 205 E 20, 305 Second, Beth Israel, 38 Irving Place, 17 Lexington.
 - **A fair guess from age, use and height (white, red or beige brick for the houses of 1950 to 1975, brown for the seventies, stone and brick for the twenties):** all the others in `eastsidetowers.js`.
 - **Newest houses (538 Third, 729 Second, 34 E 35, 201 E 23, 34th at Second):** finished after anything I know; a plain modern front stands there.
+- **From published descriptions, no picture used:** 200 E 20 (bronze-coloured front; its curved glass corner is NOT made, ours is square), 200 E 21 (grey masonry grid, steps back above the 14th and 17th floor; how far is a guess),
+  501 Third (all glass; its overhanging parts are not made), 368 Third (glass, pale metal grid, bronze accents). Read at cityrealty.com, newyorkyimby.com, bkskarch.com and fieldcondition.com.
 - **The 150 middling houses and the ten small ones at the end of the table:** a fair guess, one and all, except the inn at 56 Irving Place (two plain fronts of 1834, steps, no sign) and 167 Third (the City's
   landmarks report gives 1890-91, late Romanesque, brick; the front here is simpler than that).
 - **Made by hand in `eastside-own.js`, from memory:** the tunnel's mouth at 36th/37th with its sign bridge, the ventilation building's louvres, the ferry landing, the heliport (its two pads stand where the river deck is on the
