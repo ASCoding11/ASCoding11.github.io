@@ -361,3 +361,8 @@ body.touch #place{top:calc(var(--t) + 130px);max-width:44vw} body.touch #place b
 #hud:has(#place.on) #here{opacity:0}
 /* the shop's button in our menus: its gem in our lamp's place */
 #gameShopBtn svg{width:16px;height:16px;margin-inline-end:10px!important}
+/* the title's line under Continue; the map with a controller */
+#goOnWhere{margin:-8px 0 8px;color:var(--dim);font-size:16px!important;line-height:1.35;max-width:36ch!important} #goOnWhere[hidden]{display:none}
+#mapFound .hd{padding:10px 24px 6px var(--l);font-size:15px;color:var(--dim)}
+#mapPad{display:none;position:absolute;left:calc(330px*var(--ui,1) + 24px);bottom:var(--b);gap:20px;font:500 15.5px var(--f);color:var(--chalk);background:var(--plate);border-radius:3px;padding:9px 14px} .padnav #mapPad{display:flex} #mapPad kbd{margin-inline-end:8px}
+@media (max-width:760px),(max-height:480px){ .title .menu .sure{grid-column:1/-1} .title .menu #goOnWhere{display:block;grid-column:1/-1;margin:-6px 0 4px;font-size:15px!important} .title .menu #goOnWhere[hidden]{display:none} .padnav #mapPad{display:none} }

@@ -110,7 +110,7 @@
   Mp.zoom = zoom; Mp.view = view; Mp.picked = function () { return pick; };
   Mp.go = function (x, z, s) { view.x = x - (w > 760 ? 165 * ui() : 0) / (s || view.s); view.z = z; if (s) view.s = s; limits(); ask(); };
   Mp.open = function (id) {
-    cv = $('mapView'); c = cv.getContext('2d'); size(); pick = null; clearFind(); At.load().then(function () { ask(); say(); }, function () {}); Mp.centre(); list(); say(); $('map').style.setProperty('--top', $('mapTop').offsetHeight + 'px'); if (document.activeElement === $('mapFind')) $('mapBack').focus({ focusVisible: false }); if (id && K.all[id]) choose(K.all[id], true);
+    cv = $('mapView'); c = cv.getContext('2d'); size(); pick = null; clearFind(); At.load().then(function () { ask(); say(); }, function () {}); Mp.centre(); help(); list(); say(); $('map').style.setProperty('--top', $('mapTop').offsetHeight + 'px'); if (document.activeElement === $('mapFind')) $('mapBack').focus({ focusVisible: false }); if (id && K.all[id]) choose(K.all[id], true);
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 13px "Hanken Grotesk"'), document.fonts.load('600 20px Jost')]).then(ask, function () {});
   };
   function size() { var k = Math.min(2, window.devicePixelRatio || 1); w = window.innerWidth; h = window.innerHeight; cv.width = Math.round(w * k); cv.height = Math.round(h * k); cv.k = k; }
@@ -160,9 +160,12 @@
   }
 
   // ---- looking something up
-  function clearFind() { var f = $('mapFind'); f.value = ''; found = []; sel = -1; $('mapFound').textContent = ''; $('map').classList.remove('finding'); }
+  var browse = false;   // (nothing typed yet: the known places, nearest first)
+  function known(p) { return At.places.filter(function (o) { return o.tier === 0 && At.reach(o.x, o.z); }).sort(function (a, b) { return Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z); }).slice(0, 16); }
+  function clearFind() { var f = $('mapFind'); browse = false; f.value = ''; found = []; sel = -1; $('mapFound').textContent = ''; $('map').classList.remove('finding'); }
   function look() {
-    var f = $('mapFind'), box = $('mapFound'), p = you(), txt = f.value; found = txt.trim() ? At.find(txt, p.x, p.z) : []; sel = found.length ? 0 : -1; box.textContent = ''; $('map').classList.toggle('finding', !!txt.trim());
+    var f = $('mapFind'), box = $('mapFound'), p = you(), txt = f.value; found = txt.trim() ? At.find(txt, p.x, p.z) : browse && At.ready ? known(p) : []; sel = found.length ? 0 : -1; box.textContent = ''; $('map').classList.toggle('finding', !!txt.trim() || browse && !!found.length);
+    if (!txt.trim() && found.length) { var hd = document.createElement('p'); hd.className = 'hd'; hd.textContent = t('Known places, nearest first'); box.appendChild(hd); }
     found.forEach(function (o, i) {
       var b = document.createElement('button'), a = At.words(o), z = o.sort === 'n' ? '' : t(RP.Gps.zone(o.x, o.z)); b.className = 'pl'; b.innerHTML = '<i>' + RP.Icons.svg(At.icon(o)) + '</i><b></b><span></span><em></em>'; b.children[1].textContent = a[0]; b.children[2].textContent = RP.HUD.dist(Math.hypot(o.x - p.x, o.z - p.z)); b.children[3].textContent = [At.what(o), z].filter(Boolean).join(' · '); b.onclick = function () { take(i); }; box.appendChild(b);
     });
@@ -170,6 +173,16 @@
   }
   function light() { Array.prototype.forEach.call($('mapFound').querySelectorAll('.pl'), function (b, i) { b.classList.toggle('on', i === sel); if (i === sel) b.scrollIntoView({ block: 'nearest' }); }); }
   function take(i) { var o = found[i]; if (!o) return; clearFind(); $('mapFind').blur(); choose(o, true, o.sort === 'n' ? 0.55 : o.sort === 'a' ? Math.max(view.s, 0.7) : 1.7); }
+  // a controller: the stick moves the map under the ring, A takes what is in it, X lists the known places, Y is back to you, B goes one step back.
+  // js/menu.js asks here first; true: that was it
+  Mp.pad = function (b) {
+    var here = $('map').classList.contains('finding'), way = $('mapWay');
+    if (b === 'a') { if (here && found.length) take(Math.max(0, sel)); else if (Mp.aim) Mp.press(); else return false; Mp.aim = false; if (pick && !way.hidden && !way.disabled) way.focus(); ask(); return true; }
+    if (b === 'b') { if (here) clearFind(); else if (pick) { pick = null; list(); say(); } else return false; ask(); return true; }
+    if (b === 'x') { if (here) clearFind(); else { browse = true; look(); } return true; } if (b === 'y') { clearFind(); Mp.centre(); return true; }
+    Mp.aim = false; ask(); if (!here || !found.length) return false; if (b === 'u' || b === 'd') { sel = (sel + (b === 'd' ? 1 : found.length - 1)) % found.length; light(); } return true;
+  };
+  function help() { $('mapPad').innerHTML = [[0, 'Choose'], [2, 'Known places'], [3, 'Back to you'], [1, 'Close']].map(function (q) { return '<span><kbd>' + RP.In.padName(q[0]) + '</kbd>' + t(q[1]) + '</span>'; }).join(''); }
   Mp.press = function () { hit(w / 2 + (w > 760 ? 165 * ui() : 0), h / 2); };
 
   function draw() {
@@ -216,9 +229,10 @@
     window.addEventListener('keydown', function (e) {
       if (!shown() || e.target === $('mapFind')) return; if (e.key === '/') { e.preventDefault(); $('mapFind').focus(); } else if (DIR[e.code]) { held[e.code] = DIR[e.code]; e.preventDefault(); } else if (e.key === '+' || e.key === '=') zoom(1.5); else if (e.key === '-') zoom(1 / 1.5); else if (e.code === 'KeyX') { Mp.pin(null); pick = null; list(); say(); ask(); }
     });
-    var f = $('mapFind'); f.addEventListener('input', look);
+    var f = $('mapFind'), open = function () { if (!f.value.trim() && !browse) { browse = true; look(); } }; f.addEventListener('input', look); f.addEventListener('click', open); $('mapFound').addEventListener('mousedown', function (e) { e.preventDefault(); });
+    f.addEventListener('blur', function () { setTimeout(function () { if (browse && !f.value.trim() && document.activeElement !== f && !document.body.classList.contains('padnav')) clearFind(); }, 200); });
     f.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (found.length) { sel = (sel + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length; light(); } e.preventDefault(); } else if (e.key === 'Enter') { take(Math.max(0, sel)); e.preventDefault(); } else if (e.key === 'Escape') { if (f.value) clearFind(); f.blur(); e.preventDefault(); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!found.length) open(); else { sel = (sel + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length; light(); } e.preventDefault(); } else if (e.key === 'Enter') { take(Math.max(0, sel)); e.preventDefault(); } else if (e.key === 'Escape') { clearFind(); f.blur(); e.preventDefault(); }
       e.stopPropagation();
     }); f.addEventListener('keyup', function (e) { e.stopPropagation(); });
     window.addEventListener('keyup', function (e) { delete held[e.code]; }); window.addEventListener('blur', function () { held = {}; });
@@ -229,7 +243,7 @@
   Mp.move = function (dt) {
     if (!shown()) { held = {}; return; } var x = 0, y = 0, k; for (k in held) { x += held[k][0]; y += held[k][1]; }
     var L = navigator.getGamepads ? navigator.getGamepads() : [], g = null, i; for (i = 0; i < L.length; i++) if (L[i] && L[i].connected) { g = L[i]; break; }
-    if (g) { var gx = g.axes[0] || 0, gy = g.axes[1] || 0; if (Math.hypot(gx, gy) > 0.18) { x += gx; y += gy; Mp.aim = true; } var z = (g.buttons[7] ? g.buttons[7].value : 0) - (g.buttons[6] ? g.buttons[6].value : 0); if (Math.abs(z) > 0.1) zoom(Math.exp(z * 1.6 * dt)); }
+    if (g) { var gx = g.axes[0] || 0, gy = g.axes[1] || 0; if (Math.hypot(gx, gy) > 0.18) { if (!browse) { x += gx; y += gy; Mp.aim = true; } if (!document.body.classList.contains('padnav')) document.body.classList.add('padnav'); } var z = (g.buttons[7] ? g.buttons[7].value : 0) - (g.buttons[6] ? g.buttons[6].value : 0); if (Math.abs(z) > 0.1) zoom(Math.exp(z * 1.6 * dt)); }
     if (x || y) { var v = 760 * dt / view.s; view.x += x * v; view.z += y * v; limits(); ask(); }
   };
   RP.sys.add('map', { order: 90, load: P.load, init: function () { P.init(); init(); }, frame: function (dt, sdt, on) { P.step(); if (on && sdt) Mp.watch(sdt); Mp.move(dt); } });
