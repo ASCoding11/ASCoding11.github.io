@@ -128,7 +128,7 @@ A joke may return at most once a mission, and never in the same words.
 
 1. **Out of the pound.** As in part 4. You start in the driving seat. *Checkpoint: outside the gate.*
 2. **Lose Bastion's truck.** It is slow and it announces everything it's about to do. Any hard corner beats it. It's here so the first crash of the game is somebody else's.
-3. **Get away from City Patrol.** One car, on its easiest settings. They have a description of a green coupe. Three ways out: outrun it, get out of sight and stay there, or pull into a car wash on Allen Street, where the dust washes off the Duchess and "grey coupe" becomes "green coupe" (she was so dirty that the report said grey). *Checkpoint: clean.*
+3. **Get away from City Patrol.** One car, on its easiest settings. The Duchess has stood in the pound for a month under so much dust that the report says "grey coupe". Three ways out: outrun it, get out of sight and stay there, or go through the car wash on Allen Street and come out dark green, which nobody's looking for. *Checkpoint: clean.*
 4. **Over the bridge.** The breather, and the view. Odell explains why the car was taken: the debt. Jonah asks whether Mara is coming. A long pause. "She's here."
 5. **The garage.** Eleven people, folding chairs, sandwiches. Mara in the doorway. She looks at the car, not at him.
 
@@ -325,7 +325,7 @@ No clock. Two of the three hidden in the garage by the time you're done; the thi
 
 The tin has a dent now, and rattles. A false bottom. A cassette. The Duchess has a cassette player. Drive wherever you like; the marker says only *Listen*.
 
-> **Walter** *(tape)*: Is it— it's going. Right. Mara. The night at the Corbin Building. I told the boy you were out. I said, she's out, go. I'd miscounted. I counted wrong. He wanted to go back and I said that's an order. And then I asked him to say it was him. Because you'd forgive a brother. I didn't think you'd forgive me. ... I'd have liked to say this with my face.
+> **Walter** *(tape)*: Is it— it's going. Right. Mara. The night of the Harcourt job. I told the boy you were out. I said, she's out, go. I'd miscounted. I counted wrong. He wanted to go back and I said that's an order. And then I asked him to say it was him. Because you'd forgive a brother. I didn't think you'd forgive me. ... I'd have liked to say this with my face.
 
 Then the engine, for a while.
 
