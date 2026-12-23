@@ -116,11 +116,15 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     // the point to steer at: so far along the way from where the car is
     var P = d.P, look = 5 + sp * 0.55, n = P.length; while (d.i < n - 2 && ((P[d.i] - x) * (P[d.i] - P[d.i - 2]) + (P[d.i + 1] - z) * (P[d.i + 1] - P[d.i - 1]) < 0 || Math.hypot(P[d.i] - x, P[d.i + 1] - z) < 3)) d.i += 2;
     var i = d.i, left = look, px = x, pz = z, sg = Math.hypot(P[i] - x, P[i + 1] - z); while (sg < left && i < n - 2) { left -= sg; px = P[i]; pz = P[i + 1]; i += 2; sg = Math.hypot(P[i] - px, P[i + 1] - pz); }
-    var k = sg > 0.01 ? Math.min(1, left / sg) : 1, ax = px + (P[i] - px) * k, az = pz + (P[i + 1] - pz) * k, w = M.wrap ? M.wrap(Math.atan2(ax - x, az - z) - v.yaw) : wrap(Math.atan2(ax - x, az - z) - v.yaw);
+    var k = sg > 0.01 ? Math.min(1, left / sg) : 1, ax = px + (P[i] - px) * k, az = pz + (P[i + 1] - pz) * k, ahead = blocked(v, fx, fz, 6 + sp * 0.9), w;
+    if (by && !(o.near && dist < o.near + 8)) {                                // past it on the side the lane is: aim for the gap there
+      var af = Math.max(1, (ax - x) * fx + (az - z) * fz), al = ((ax - x) * fz - (az - z) * fx) * Math.min(1, by.f / af), sd = al >= by.l - 0.2 ? 1 : -1; if (Math.abs(al - by.l) < 2.6) { al = by.l + sd * 2.6; ax = x + fx * by.f + fz * al; az = z + fz * by.f - fx * al; } else by = null;
+    } else by = null;
+    w = M.wrap ? M.wrap(Math.atan2(ax - x, az - z) - v.yaw) : wrap(Math.atan2(ax - x, az - z) - v.yaw);
     var wild = o.wild == null ? 0.5 : o.wild, bend = Math.abs(w), want = Math.min(o.speed || 14, bend > 0.9 ? 4 + 3 * wild : bend > 0.35 ? 7 + 5 * wild : 99);
     if (o.near && dist < o.near) want = 0; else if (o.near) want = Math.min(want, 2 + (dist - o.near) * 0.6);
-    var ahead = blocked(v, fx, fz, 6 + sp * 0.9); if (ahead < 99) want = Math.min(want, Math.max(0, (ahead - 5.5) * 0.7));
-    var stood = ahead < 99 && stands && sp < 0.8 && !(o.near && dist < o.near);                                        // nobody in that one: go round it
+    if (by) want = Math.min(want, 8); if (ahead < 99) want = Math.min(want, Math.max(0, (ahead - 5.5) * 0.7));
+    var stood = by && sp < 0.8;
     // stuck against something: back out with the wheel the other way, then go on
     // (measured by where it gets to: a car pushing at a wall shakes, so its speed is never quite nothing)
     if (d.ax == null || Math.hypot(x - d.ax, z - d.az) > 2.5) { if (d.ax != null && d.back <= 0) d.tries = Math.max(0, (d.tries || 0) - 0.25); d.ax = x; d.az = z; d.stuck = 0; } else if (want > 2 || stood) d.stuck += dt;
@@ -131,11 +135,12 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   // four goes and still there: back on the road, a little further along its way
   function lift(v, P, i) { i = Math.min(i, P.length - 2); var o = RP.Roads && RP.Roads.snap(P[i], P[i + 1], v.yaw) || { x: P[i], z: P[i + 1], yaw: v.yaw }; if (i + 2 < P.length) o = { x: o.x, z: o.z, yaw: Math.atan2(P[i + 2] - P[i], P[i + 3] - P[i + 1]) }; K.put(v, o); }
   function wrap(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
-  var stands = false;                                                              // is the nearest one ahead an empty car standing there?
+  // the nearest car ahead, in m; `by`: the nearest empty one that just stands there, so far ahead (f) and to the left (l)
+  var by = null, _by = { f: 0, l: 0 };
   function blocked(v, fx, fz, far) {
-    var L = RP.Vehicles.list, best = 99; stands = false; for (var i = 0; i < L.length; i++) {
-      var u = L[i]; if (u === v) continue; var dx = u.pos.x - v.pos.x, dz = u.pos.z - v.pos.z, f = dx * fx + dz * fz; if (f < 0 || f > far || Math.abs(dx * fz - dz * fx) >= 1.7 || f >= best) continue;
-      best = f; stands = !u.driver && !u.driven && !u.traffic && Math.abs(u.v || 0) < 0.3;
+    var L = RP.Vehicles.list, best = 99, near = 99; by = null; for (var i = 0; i < L.length; i++) {
+      var u = L[i]; if (u === v) continue; var dx = u.pos.x - v.pos.x, dz = u.pos.z - v.pos.z, f = dx * fx + dz * fz, l = dx * fz - dz * fx, a = Math.abs(l); if (f < 0.5 || f > Math.max(far, 18) || a > 2.6) continue;
+      if (!u.driver && !u.driven && !u.traffic && Math.abs(u.v || 0) < 0.3) { if (f < near) { near = _by.f = f; _by.l = l; by = _by; } if (a < 1.5 && f < 5) best = Math.min(best, f); } else if (a < 1.7 && f < far) best = Math.min(best, f);
     } return best;
   }
   // ------------------------------------------------------------------ people
