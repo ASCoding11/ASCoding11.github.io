@@ -309,7 +309,7 @@
 {"area": "soho", "name": "Wooster Street from Broome Street", "at": [657, 1.7, 4060, 4, 10]},
 {"area": "soho", "name": "Broadway at Prince Street", "at": [912, 1.7, 3765, 184, 10]},
 {"area": "soho", "name": "Crosby Street", "at": [985, 1.7, 3870, 184, 14]},
-{"area": "soho", "name": "SoHo's roofs and water tanks", "at": [720, 60, 4120, 20, -14]}
+{"area": "soho", "name": "SoHo's roofs and water tanks", "at": [720, 60, 4120, 20, -14]},
 {"area": "downtown", "name": "1 Broadway from Bowling Green", "at": [768, 1.7, 6325, 285, 24]},
 {"area": "downtown", "name": "The synagogue in Pike Street", "at": [1874, 1.7, 4600, 40, 18]},
 {"area": "downtown", "name": "Church of Sea and Land, Market and Henry", "at": [1762, 1.7, 4690, 215, 16]},
