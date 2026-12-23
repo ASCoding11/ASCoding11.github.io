@@ -95,6 +95,14 @@ jonah: That's not a crime, Dov.
   > Eso no es un delito, Dov.
 dov: You haven't seen the tie.
   > No has visto la corbata.
+== notyet chat
+dov: Don't stop here! They're RIGHT behind us!
+  > ¡Aquí no pares! ¡Vienen PEGADOS!
+jonah: Then where?
+  > ¿Entonces dónde?
+dov: I don't know! Around! People go AROUND!
+  > ¡No sé! ¡Da la vuelta! ¡La gente da la VUELTA!
+
 == crimes3 chat
 dov: Five. This is a different pen from the one I signed out.
   > Cinco. Esta pluma no es la misma que saqué del almacén.

@@ -337,12 +337,10 @@
   A.punch = function (pos, k) { if (!A.ok) return; if (!A.play('punch', { pos: pos, gain: 0.8 * (k || 1), rev: 0.15, prio: 7, vary: 0.06, ref: 5 })) return SYN.punch(pos, k); if ((k || 1) >= 1) A.play('slap', { pos: pos, gain: 0.25, prio: 3, ref: 5 }); };
   A.thud = function (pos, k) { if (!A.ok) return; var g = RP.G && RP.G.player && RP.G.player.gmat; if (!A.play(g === 'wood' ? 'body.wood' : g === 'grass' || g === 'dirt' ? 'body.grass' : 'body.stone', { pos: pos, gain: 0.32 * (k || 1), rev: 0.2, prio: 6, ref: 5 })) SYN.thud(pos, k); };
   var STEP = { stone: 'stone', plaster: 'stone', glass: 'stone', wood: 'wood', metal: 'metal', car: 'metal', dirt: 'dirt', sand: 'dirt', gravel: 'gravel', grass: 'grass', water: 'water', cloth: 'cloth', carpet: 'cloth' };
-  // Belgian block: the picture the ground is painted from (assets/tex/paving.png, js/city/ground.js; red over half: stones), a window of 128 m of it at a time
-  var pave = null; A.stones = function (x, z) {
-    var m = RP.Ground && RP.Ground.pave && RP.Ground.pave.value, i, j; m = m && m.image; if (!m || !(m.width > 1)) return false; x = (x + 1536) / 4 - 0.5; z = (z + 1400) / 4 - 0.5; if (x < 1 || z < 1 || x > m.width - 2 || z > m.height - 2) return false;
-    if (!pave) { var c = document.createElement('canvas'); c.width = c.height = 32; pave = { g: c.getContext('2d', { willReadFrequently: true }), x: -99, z: -99, d: null }; }
-    if (x < pave.x + 1 || z < pave.z + 1 || x > pave.x + 30 || z > pave.z + 30) { pave.x = Math.max(0, Math.floor(x) - 15); pave.z = Math.max(0, Math.floor(z) - 15); pave.g.fillRect(0, 0, 32, 32); pave.g.drawImage(m, pave.x, pave.z, 32, 32, 0, 0, 32, 32); pave.d = pave.g.getImageData(0, 0, 32, 32).data; }
-    i = x - pave.x; j = z - pave.z; var a = Math.floor(i), b = Math.floor(j), u = i - a, v = j - b, q = function (k, l) { return pave.d[(l * 32 + k) * 4]; };
+  // Belgian block: the picture the ground is painted from (assets/tex/paving.png, js/city/ground.js; its first number over half: stones)
+  A.stones = function (x, z) {
+    var m = RP.Ground && RP.Ground.stones; if (!m) return false; x = (x + 1536) / 4 - 0.5; z = (z + 1400) / 4 - 0.5; if (x < 1 || z < 1 || x > m.w - 2 || z > m.h - 2) return false;
+    var a = Math.floor(x), b = Math.floor(z), u = x - a, v = z - b, q = function (k, l) { return m.d[l * m.w + k]; };
     return (q(a, b) * (1 - u) + q(a + 1, b) * u) * (1 - v) + (q(a, b + 1) * (1 - u) + q(a + 1, b + 1) * u) * v > 128 && !(RP.City && RP.City.kind && RP.City.kind(x * 4 - 1534, z * 4 - 1398) !== 0);
   };
   A.step = function (mat, pos, loud) {

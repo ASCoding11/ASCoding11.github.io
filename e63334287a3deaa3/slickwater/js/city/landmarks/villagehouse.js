@@ -121,7 +121,9 @@
       if (bh) { V.stoop(k, x, 1.75, bh, { s: o.stoop || (t === 'fed' ? 'tstone' : 'vBrown'), run: 0.27, land: 0.55 }); var f0 = x - 0.95, f1 = x + 0.95, zf = Math.min(1.7, 0.55 + bh * 0.9); if (f0 > 1) V.fence(k, 0.05, zf, f0, zf, 0.15, 0.95, { gap: 0.26 }); if (len - f1 > 1) V.fence(k, f1, zf, len - 0.05, zf, 0.15, 0.95, { gap: 0.26 }); }
       else V.slab(k, x - 0.8, x + 0.8, 0, 0.14, 0.45, 'tstone');
     } else { var hw = o.shop.half ? len * o.shop.half : len; V.shop(k, 0, hw, l.g, o.shop, true); if (hw < len) { if (o.shop.two) V.shop(k, hw, len, l.g, o.shop.two, true); else { x = (hw + len) / 2; [-1, 1].forEach(function (q) { V.slab(k, x + q * 0.72 - 0.12, x + q * 0.72 + 0.12, 0, 2.8, 0.18, s); }); V.slab(k, x - 0.95, x + 0.95, 2.8, 3.15, 0.3, s, { under: true }); } } V.run(k, 0, len, l.g - 0.05, [[0, 0], [0.18, 0.06], [0.18, 0.18], [0, 0.22]], s); }
-    if (o.esc) V.escape(k, len / 2 + (o.escx || 0), Math.min(o.escw || 3.4, len * 0.62), l.F.filter(function (f) { return f[0] > 2; }).map(function (f) { return f[0] + 0.45; }), { s: o.es || 'vIron', bars: 0.45, d: 0.95 });
+    if (o.esc) { var ew = Math.min(o.escw || 3.9, len * 0.62), ex = len / 2 + (o.escx || 0), lx = ew * (0.42 / 3.9 - 0.5), sx = l.e + (l.di + 0.5) * l.bw;   // (its drop ladder comes down beside the stoop, not on it)
+      if (bh && !o.shop && l.di >= 0 && Math.abs(ex + lx - sx) < 1.35) { var er = sx + 1.35 - lx, el = sx - 1.35 - lx; if (er + ew / 2 < len - 0.05) ex = er; else if (el - ew / 2 > 0.05) ex = el; else { ew = Math.max(2.6, Math.min(ew, len - 0.1 - sx - 1.0)); ex = len - 0.05 - ew / 2; } }
+      V.escape(k, ex, ew, l.F.filter(function (f) { return f[0] > 2; }).map(function (f) { return f[0] + 0.45; }), { s: o.es || 'vIron', bars: 0.45, cor: l.top }); }
     if (o.vine) V.ivy(k, o.vine[0] * len, o.vine[1] * len, o.vine[2] || 0, o.vine[3] * H, o.seed || 1);
     if (o.flag) V.flag(k, len * 0.5, l.g + 0.5, 0.1, 1.4, 0.9, o.flag);
     return len;

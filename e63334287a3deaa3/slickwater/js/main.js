@@ -212,6 +212,13 @@
   Game.boot = function () {
     var canvas = $('view'), L = window.LoadScreen || { step: function () {}, part: function () {}, fail: function () {}, done: sleep, painted: sleep }, t0 = performance.now();
     try { R.init(canvas); } catch (e) { console.error(e); L.fail('This device could not start 3D graphics (WebGL).'); return; }
+    // the graphics card gives up (no room left, its driver starts anew): what was on it is gone, and the page keeps no copies. Save (pagehide, below) and start again, one quality
+    // lower if that happened a moment ago as well
+    canvas.addEventListener('webglcontextlost', function () {
+      var k = 'slickwater:lost', was = 0, now = Date.now(), low = { high: 'medium', medium: 'low' }[R.qname]; if (RP.test) return; try { was = +sessionStorage.getItem(k) || 0; sessionStorage.setItem(k, now); } catch (e) {}
+      if (now - was > 180000) return location.reload(); if (low) return R.setQuality(low);
+      if (G.running && !RP.Run.cur) Game.keep(); G.running = false; var d = document.createElement('div'); d.className = 'screen'; d.style.zIndex = 99; d.innerHTML = '<div class="wrap"><h2></h2><button class="btn primary"></button></div>'; d.querySelector('h2').textContent = RP.t('The graphics card has no room left. Close other tabs, then go on.'); var b = d.querySelector('button'); b.textContent = RP.t('Go on'); b.onclick = function () { location.reload(); }; document.body.appendChild(d); unlockPointer();
+    });
     if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false; G.focus = null;
     S.load(null, !!RP.test).then(function () {
       RP.loadMs = performance.now(); L.step('Laying the streets'); return L.painted();

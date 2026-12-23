@@ -335,7 +335,7 @@
       // 27 steps of red glass, wider toward the top
       var n = 16, z0 = -139.6, z1 = -155.6, y1 = 4.9, i; for (i = 0; i < n; i++) { var t = i / n, t2 = (i + 1) / n, za = z0 + (z1 - z0) * t, zb = z0 + (z1 - z0) * t2, xa = -25.9 - 3.4 * t, y = 0.15 + (y1 - 0.15) * t2, y0 = 0.15 + (y1 - 0.15) * t; k.quad([xa, y0, za], [-14.6, y0, za], [-14.6, y, za], [xa, y, za], 'tsRed', { plain: true }); k.quad([xa, y, za], [-14.6, y, za], [-14.6, y, zb], [-25.9 - 3.4 * t2, y, zb], 'tsRed', { plain: true }); k.solid((xa - 14.6) / 2, (za + z1) / 2, (-14.6 - xa) / 2, Math.abs(za - z1) / 2, 0, y);
         if (i % 2) { k.solid(-14.5, za, 0.1, 1, 0, y + 1.05); k.solid(-25.95 - 3.4 * t, za, 0.1, 1.02, 0, y + 1.05, 0); } }
-      k.solid(-22, -156, 7.5, 0.3, 0, 6);
+      k.solid(-22, -155.75, 7.5, 0.65, 0, 6);   // (far enough forward that nobody's legs go through the board)
       // white glass sides, the booth's windows under the high end, its name along the top
       k.poly([[-14.55, 0.15, -139.6], [-14.55, 0.15, -156], [-14.55, 5.9, -156], [-14.55, 5.9, -155.6], [-14.55, 1.2, -139.6]], 'tsGlassS'); k.poly([[-25.95, 0.15, -139.6], [-25.95, 1.2, -139.6], [-29.4, 5.9, -155.6], [-29.5, 5.9, -156], [-29.5, 0.15, -156]], 'tsGlassS');
       [[-14.5, -14.5], [-25.98, -29.45]].forEach(function (e) { strut(k, [e[0], 1.2, -139.6], [e[1], 5.9, -155.6], 0.07, 'tsRed'); });
@@ -690,6 +690,9 @@
       var P = [-260.4, 337.9, -260.3, 383.4, -245.8, 383.3, -245.7, 391.1, -227.4, 391, -227.3, 382.2, -212.7, 382.1, -212.8, 338.2, -228.2, 338.2, -228.3, 332.5, -246.5, 332.5, -246.6, 337.9], i, j;
       for (i = 0; i < P.length; i += 2) { var x0 = P[i], z0 = P[i + 1], x1 = P[(i + 2) % P.length], z1 = P[(i + 3) % P.length], l = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(l / 2.9)), h = Math.abs(x1 - x0) > Math.abs(z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; [[0.1, 0.32], [2.95, 3.1], [6.95, 7.4]].forEach(function (y) { k.box(mx, mz, h ? l : 0.14, h ? 0.14 : l, y[0], y[1], 'nyFr', { plain: true, under: true }); });
         for (j = 0; j < n; j++) { k.box(x0 + (x1 - x0) * j / n, z0 + (z1 - z0) * j / n, 0.12, 0.12, 0.1, 7.2, 'nyFr', { plain: true }); } }
+      // who is in the hall: somebody at the desk, two who talk, two who wait with a phone, one by the birches (js/spots.js sees to them)
+      if (RP.Spots && !RP.Spots.LIST.some(function (o) { return o.id === 'timeshall'; })) RP.Spots.LIST.push({ id: 'timeshall', m: [], x: -237, z: 361, n: function (h) { return h >= 8 && h < 20 ? 7 : h >= 6 && h < 23 ? 3 : 1; },
+        at: function (i) { var q = [[-247.9, 361, -1.57, 'idle'], [-254.6, 348.2, 0.4, 'talk'], [-254.2, 349.2, 3.54, 'listen'], [-250.6, 358.6, 1.57, 'text'], [-223.6, 350, 1.57, 'phone'], [-252.6, 374.4, 0.9, 'text'], [-224.4, 369, 1.2, 'idle']][i]; return q ? { x: q[0], z: q[1], y: 0.17, yaw: q[2], pose: q[3] } : null; } });
       // doors on Eighth Avenue, the desk, the birches
       for (i = 0; i < 6; i++) { k.box(-260.5, 353.4 + i * 2.4, 0.1, 0.09, 0.2, 2.95, 'nyFr', { plain: true }); k.box(-260.72, 354.2 + i * 2.4, 0.05, 0.05, 0.8, 1.9, 'tsSteel', { plain: true }); } k.box(-249, 361, 1.1, 6.5, 0.15, 1.2, 'nyWd');
       [[-219, 345], [-217.5, 351], [-220.4, 356.5], [-217.2, 362], [-219.6, 368], [-217.8, 374.5]].forEach(function (b, n) { k.lathe(b[0], b[1], [[0.11, 0.15], [0.08, 3.4], [0.04, 6.9]], 6, 'nyBi'); }); k.box(-218.6, 360, 5.6, 34, 0.16, 0.42, 'nyGr', { plain: true });

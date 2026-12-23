@@ -96,11 +96,11 @@
   }
   function loadGLB(name, prog) {
     return new Promise(function (res, rej) {
-      var l = new T.GLTFLoader(); if (window.MeshoptDecoder) l.setMeshoptDecoder(window.MeshoptDecoder);
+      var l = new T.GLTFLoader(); if (window.MeshoptDecoder) l.setMeshoptDecoder(window.MeshoptDecoder); if (RP.Squeeze) l.register(RP.Squeeze.model({ low: !!RP.R.q && !RP.R.q.shadow, small: BODIES[name].ny || /^patrol/.test(name) ? 256 : 0 }));     // (small: crowd.js draws these from far off)
       l.load((BODIES[name].own ? OWN : ASSETS) + name + '.glb?v=' + VERSION, res, function (e) { prog(name, e.loaded, e.total); }, rej);
     });
   }
-  // phones take the pictures at half size: a quarter of the memory, and nobody can tell on a screen that small
+  // phones take the pictures at half size: a quarter of the memory, and nobody can tell on a screen that small (squeeze.js does it as it reads them; this is for a browser where it can't)
   function halve(tex) {
     var im = tex && tex.image; if (!im || !window.createImageBitmap || !im.width) return Promise.resolve();
     return createImageBitmap(im, { resizeWidth: im.width >> 1, resizeHeight: im.height >> 1, resizeQuality: 'medium', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
@@ -164,7 +164,7 @@
       o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.5); o.boundingSphere = o.geometry.boundingSphere.clone();
       if (o.name === 'Face') o.material = o.material.clone(); if (hair && BODIES[name].own) { o.material = strandsOf(o.userData.hair || rootHair(root)); return; }
       var m = o.material; if (done.indexOf(m) >= 0) return; done.push(m);
-      if (low) { m.normalMap = null; if (jobs.indexOf(m.map) < 0) jobs.push(m.map); }
+      if (low) { m.normalMap = null; if (!m.map.userData.packed && jobs.indexOf(m.map) < 0) jobs.push(m.map); }
       m.map.anisotropy = low ? 2 : 6; if (m.normalMap) m.normalScale.set(1, 1);
       if (BODIES[name].own) shadeOwn(m, hair, u); else if (hair) shadeHair(m); else shade(m);
     });

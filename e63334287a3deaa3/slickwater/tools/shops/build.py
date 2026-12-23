@@ -10,7 +10,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = HERE + '/../..'
 sys.path[:0] = [HERE, HERE + '/../city']
 from common import wll
-from kinds import K, BYCAT, BYCUI, WIDE, THIN, TYPICAL, FOCUS
+from kinds import K, BYCAT, BYCUI, WIDE, THIN, TYPICAL, FOCUS, STREET
 W = sys.argv[1]; CELL = 1.55
 def h(*a):
     v = 2166136261
@@ -158,9 +158,12 @@ BUSY = set('whole curryhill hk stm chelsea gram ct can li kt j47 stm curry flo s
 LONOF = {id(f): LON[i] for i, f in enumerate(FR)}
 CLOTH = {'w35st', 'w36st', 'w37st', 'w38st', 'w39st'}
 def always(f, ar, la):
-    a = set(ar); return 'garment' in a and f.name in CLOTH and f.L < 60 or 'curry' in a and f.nz < -0.5 and not f.stoop or f.name == 'broadway' and 40.7185 < la < 40.7480 or 'soho' in a and f.name in ('princest', 'springst', 'wbroadway', 'greenest', 'woosterst', 'mercerst', 'broomest', 'grandst') or a & {'can', 'j47', 'li'} != set() or f.name in ('mottst', 'baxterst', 'bayardst', 'elizabethst') and 'ct' in a or f.name == '5av' and 40.7365 < la < 40.7640 or f.name in ('8av', '9av') and 40.7530 < la < 40.7665 or f.name == '2av' and 40.7220 < la < 40.7345 or a & {'whole', 'curryhill'} != set() or 'cars' in a and h(round(f.x), round(f.z), 77) < 0.4 or f.name == 'stmarkspl' or f.name in ('w14st', 'e14st', 'w34st', 'w23st', 'e23st') and -74.0010 < LONOF.get(id(f), 0) < -73.9840
+    a = set(ar); return 'garment' in a and f.name in CLOTH and f.L < 60 or 'curry' in a and f.nz < -0.5 and not f.stoop or f.name == 'broadway' and 40.7185 < la < 40.7480 or 'soho' in a and f.name in ('princest', 'springst', 'wbroadway', 'greenest', 'woosterst', 'mercerst', 'broomest', 'grandst') or a & {'can', 'j47', 'li'} != set() or f.name in ('mottst', 'baxterst', 'bayardst', 'elizabethst') and 'ct' in a or f.name == '5av' and 40.7365 < la < 40.7640 or f.name in ('8av', '9av') and 40.7530 < la < 40.7665 or f.name == '2av' and 40.7220 < la < 40.7345 or a & {'whole', 'curryhill'} != set() or 'cars' in a and h(round(f.x), round(f.z), 77) < 0.4 or f.name in ('stmarkspl', 'delanceyst') or f.name == 'orchardst' and 'les' in a or f.name in ('w14st', 'e14st', 'w34st', 'w23st', 'e23st') and -74.0010 < LONOF.get(id(f), 0) < -73.9840
+BIG = {'14st', '23st', 'delanceyst', 'orchardst'}
+def street(f): n = re.sub(r'^[we](?=\d)', '', f.name); return n if n in STREET and not {'ct', 'can', 'li', 'curry', 'curryhill', 'kt', 'har', 'stm', 'meat', 'cars', 'ues'} & set(f.ar) else ''
+def typical(f): return (STREET.get(street(f)) or next((TYPICAL[a] for a in f.ar if a in TYPICAL), TYPICAL['*'])).split()
 def lay(f, i):
-    ar = area(f, LAT[i], LON[i]); sd = h(round(f.x * 4), round(f.z * 4), 7); seed = int(sd * 1e9); f.ar = ar; typ = next((TYPICAL[a] for a in ar if a in TYPICAL), TYPICAL['*']).split()
+    ar = area(f, LAT[i], LON[i]); sd = h(round(f.x * 4), round(f.z * 4), 7); seed = int(sd * 1e9); f.ar = ar; typ = typical(f)
     if f.stoop or f.L < 2.6 or f.gh < 2.5: return None
     yr = max([r[0] for r in f.reg] or [0]); rows = [r for r in f.reg if r[0] == yr]; nr = len(rows); vac = sum(r[1] for r in rows); foc = next((FOCUS[a] for a in ar if a in FOCUS), set()); dear = {'soho', 'nolita', 'fifth', 'mad'} & set(ar); row = 'curry' in ar and f.nz < -0.5; c = sorted([tuple(q[:1]) + ('boutique',) + tuple(q[2:]) if dear and q[1] in ('dollar', 'wholesale') or 'mad' in ar and q[1] == 'clothes' else tuple(q[:1]) + ('indian',) + tuple(q[2:]) if row and K[q[1]][0] in ('rest', 'chinese', 'fast', 'sushi') and h(round(q[2]), sd, 41) < 0.75 else q for q in f.cand], key=lambda q: -q[0] - (0.6 if q[1] in foc else 0)); got = []; up = []
     cloth = 'garment' in ar and f.name in CLOTH   # the blocks of fabric, buttons and showrooms
@@ -175,6 +178,7 @@ def lay(f, i):
     most = max(1, int(room / 3.0)); n = nr if nr else min(len(got), max(1, round(f.L / 6.5))) or 1
     if nr and len(got) > n: n = min(len(got), n + 1 if f.L / (n + 1) > 4.5 else n)   # (the register misses some)
     if {'ct', 'can', 'j47', 'curryhill', 'whole'} & set(ar): n = max(n, min(int(room / 5.0), len(got)))
+    if street(f) in BIG and always(f, ar, LAT[i]) and not f.flag: n = max(n, round(room / 8))   # (the big crosstown streets: more shops than the lists of restaurants know of)
     n = min(n, most); live = got[:n]
     # what is missing: empty shops as the register has them, then upstairs trades that may well be downstairs, then what is usual here
     e = 0
@@ -227,7 +231,7 @@ def main():
             else: t = (u + w / 2) * CELL; sg = sign(kk, f.ar, f.x0 + f.dx * t, f.z0 + f.dz * t, q[2] + u) + 1; lk = look(K[kk][0]); kinds[kk] += 1; total += 1
             if sg and rec and rec[-1][2] == sg and rec[-1][1] + w < 250: rec[-1] = (lk, rec[-1][1] + w, sg); u += w; NEAR[sg - 1].pop(); total -= 1; continue   # twice in a row is one wide shop
             if sg and kk not in ('empty',) and close(kk, sg - 1, f.x0 + f.dx * t, f.z0 + f.dz * t):   # the same name down the block: something else that is usual here
-                typ = next((TYPICAL[a] for a in f.ar if a in TYPICAL), TYPICAL['*']).split(); x, z = f.x0 + f.dx * t, f.z0 + f.dz * t; NEAR[sg - 1].pop()
+                typ = typical(f); x, z = f.x0 + f.dx * t, f.z0 + f.dz * t; NEAR[sg - 1].pop()
                 for n in range(6):
                     k2 = typ[int(h(q[2], u, 31 + n) * len(typ))]; s2 = sign(k2, f.ar, x, z, q[2] + u + n)
                     if not close(k2, s2, x, z): sg = s2 + 1; lk = look(K[k2][0]); stat['another trade, the name was next door'] += 1; break

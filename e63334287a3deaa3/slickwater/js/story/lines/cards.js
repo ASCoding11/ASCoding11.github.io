@@ -41,7 +41,7 @@ walter: Dear Nell. A man was proposing here. I held his coat. She is thinking ab
 nell phone: She thought about it. They've got four grandkids. Walter still had the coat.
   > Lo pensó. Tienen cuatro nietos. Walter se quedó con el abrigo.
 
-== dumbo story
+== brooklynBridge story
 [wait 2.6]
 walter: Dear Nell. A man offered to sell me this bridge. I asked to see the lock. Walter.
   > Querida Nell. Un señor me quiso vender este puente. Le pedí ver la cerradura. Walter.
