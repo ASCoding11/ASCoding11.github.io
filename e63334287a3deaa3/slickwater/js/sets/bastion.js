@@ -1,5 +1,5 @@
 /*
- * Bastion Security's vehicle yard on East 14th Street, across from the power station (RP.PLACES.bastionYard; RP.Sets.get('bastion')), for Shopping List (mission 6): the armoured van stands under the canopy in the middle.
+ * Bastion Security's vehicle yard on East 14th Street, across from the power station (RP.PLACES.bastionYard; RP.Sets.get('bastion')), for Shopping List (mission 6): the armored van stands under the canopy in the middle.
  * In its own frame z = 0 lies in the street's parking lane, the yard is x -36 to 2 and z 9 to 66, +x runs east along the street; the brick tower on legs stands over its corner x -36 to -29, z 9.5 to 17.5. Ways in, for people who plan:
  *   the barrier   x -18 to -10 in the front fence. It opens by itself for Bastion's own vans (kinds in OWN) and for a car a mission drives (v.driven); anybody else can hit it
  *                 at 4 m/s or more, and on foot there is a way round it past the booth

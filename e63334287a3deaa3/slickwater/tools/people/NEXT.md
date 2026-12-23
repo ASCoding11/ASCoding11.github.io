@@ -30,7 +30,8 @@ passed the jump check but have not all been looked at.
 
 ## People who are not on their way (`js/idlers.js`) and dogs (`js/dogs.js`)
 
-Benches, stoops, bus shelters, chess tables and walls have people; some walkers have a dog. `tests/idlers-check.js` goes to four districts and
+Street benches, café tables, stoops, bus shelters, chess tables and walls have people; some walkers have a dog. The benches and chairs of the parks,
+the red steps and the famous places are `js/spots.js`'s (Street life); where both know a seat, ours gets up. `tests/idlers-check.js` goes to four districts and
 takes pictures. Not good yet:
 - They sit down out of sight and never come or go by themselves: nobody walks up to a bench, no bus picks anybody up.
 - Chess players sit like anybody else: no hand goes to the board, and there are no pieces on it.

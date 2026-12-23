@@ -44,7 +44,7 @@
     S = part(); if (now) { left -= dt; if (now.dev !== RP.In.lastDevice) draw(); }
     if ((tick -= dt) > 0) return; tick = 0.25; if (RP.settings.hints === false) { hide(0); return; } look(p);
     for (i = 0; i < L.length; i++) { h = L[i]; if (!S.done[h.id] && (!h.on || h.on === (v ? 'car' : 'foot')) && h.done(p, v)) { S.done[h.id] = 1; if (h === now) { RP.Audio.ui('tick'); hide(2); } } }
-    var busy = RP.Phone && RP.Phone.up || RP.HUD.wheelOn || RP.Talk && RP.Talk.choice || p.locked || !p.alive || document.getElementById('card').classList.contains('on') || document.getElementById('ping').classList.contains('on');
+    var busy = RP.Phone && RP.Phone.up || RP.HUD.wheelOn || RP.Talk && RP.Talk.choice || RP.Story && RP.Story.scene && RP.Story.scene() || p.locked || !p.alive || document.getElementById('card').classList.contains('on') || document.getElementById('ping').classList.contains('on');
     if (now) { if (left <= 0 || busy || S.done[now.id] || now.on && now.on !== (v ? 'car' : 'foot')) hide(6); return; }
     pause -= 0.25 * Hi.rate; for (i = 0; i < L.length; i++) {
       h = L[i]; if (S.done[h.id] || (S.n[h.id] || 0) >= 2 || h.on && h.on !== (v ? 'car' : 'foot') || touching() && !h.touch) continue;
