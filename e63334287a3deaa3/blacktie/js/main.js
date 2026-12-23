@@ -25,7 +25,7 @@
   RP.after = function (sec, fn) { later.push({ t: G.time + sec, fn: fn }); };
   function runLater() { for (var i = 0; i < later.length; i++) if (later[i].t <= G.time) { var f = later[i].fn; later.splice(i--, 1); f(); } }
   function clearWorld() {
-    later.length = 0;
+    later.length = 0; RP.Audio.clear();
     G.ents.forEach(function (e) { if (e.actor) e.actor.dispose(); });
     if (G.mission && G.mission.def.clear) G.mission.def.clear();
     $('clock').hidden = true;
@@ -392,9 +392,7 @@
         RP.AI.frame(sdt); RP.Map.watch(sdt);
         RP.FX.update(sdt);
         RP.HUD.update(dt, p);
-        RP.Audio.indoor = !!W.indoor(p.pos.x, p.pos.y + 1, p.pos.z);
-        RP.Audio.listen(R.camera);
-        RP.Audio.ambient(M.clamp(1 - (p.pos.y - 2) / 30, 0, 1) * M.clamp(1 - Math.abs(p.pos.z - 40) / 80, 0, 1), !G.night, RP.Alert.level > 0 ? 1 : 0);
+        RP.Audio.frame(dt, p, R.camera);
         RP.Music.update(dt);
       }
       R.followSun(p.pos);
@@ -477,6 +475,7 @@
     buildMenus();
     if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false;
     Promise.all([RP.Chars.load(), RP.Scans.load(), RP.Flora.load(), RP.Sky.load(), RP.Rocks.load()]).then(function () {
+      if (!RP.test) RP.Audio.load();                       // behind everything that has to be there first
       L.step('Building the coast');
       return L.painted();
     }).then(function () {
