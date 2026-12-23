@@ -192,7 +192,7 @@
     var dx = tgt.x - g.pos.x, dz = tgt.z - g.pos.z, d = Math.hypot(dx, dz);
     if (g.pathI < g.path.length - 1 && W.passed(g.pos, g.path, g.pathI, g.stuckT > 0.5 ? 1.6 : 0.6)) { g.pathI++; return goTo(g, x, z, 0); }   // (someone standing on a waypoint can't be walked onto: go on to the next one)
     // stuck below the way they are on (in the gap beside a flight of steps, at the foot of a kerb): up onto it, by the hands if need be
-    if (g.stuckT > 0.9 && tgt.y != null && d < 2.6 && tgt.y - g.pos.y > 0.3 && tgt.y - g.pos.y < 2.1 && !g.lift) {
+    if (g.stuckT > 0.9 && tgt.y != null && d < 2.6 && tgt.y - g.pos.y > 0.3 && tgt.y - g.pos.y < 2.1 && !g.lift && W.los(g.pos.x, tgt.y + 0.7, g.pos.z, tgt.x, tgt.y + 0.7, tgt.z)) {
       var up = tgt.y - g.pos.y; g.lift = { t: 0, dur: 0.45 + up * 0.35, x: g.pos.x, y: g.pos.y, z: g.pos.z, tx: tgt.x, ty: tgt.y, tz: tgt.z };
       if (g.actor && g.actor.move) g.actor.move(up > 1 ? 'climb' : 'mantle', { speed: (up > 1 ? 0.95 : 0.6) / g.lift.dur });
     }

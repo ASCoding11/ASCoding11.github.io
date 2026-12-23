@@ -887,7 +887,7 @@
     for (i = 0; i < L.length; i++) {
       g = L[i]; if (!g.alive || g.seat) continue;   // (sitting in a car: pursuit.js)
       if (g.down) {   // knocked over: he lies until he has come to rest, then gets up
-        g.downT -= dt; if (g.actor.rag) g.pos.set(g.actor.rag.p.pelvis.x, g.pos.y, g.actor.rag.p.pelvis.z);
+        g.lift = null; g.downT -= dt; if (g.actor.rag) g.pos.set(g.actor.rag.p.pelvis.x, g.pos.y, g.actor.rag.p.pelvis.z);
         if (g.downT > 0 || !RP.Rag.settled(g.actor)) continue;
         var r = RP.Rag.release(g.actor); g.pos.set(r.x, W.ground(r.x, r.z, g.pos.y + 1).y, r.z); g.yaw = r.yaw; g.actor.move('getUp'); g.down = false; g.stagger = 1; g.speed = 0; if (g.state !== 'combat') { guess(p.pos, 4); rouse(g, 0.3); alarm(g, TN.call); }
       }
