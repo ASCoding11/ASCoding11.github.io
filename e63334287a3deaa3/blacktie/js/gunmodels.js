@@ -10,9 +10,9 @@
  * Contract: barrel along +Z, up +Y, +X the gun's LEFT (its right side, where the shells come out, is -X), the origin in the
  * middle of the right hand's grip; userData.muzzle, .gripL (left hand, long guns), .eject, .mag (the magazine, a group, for
  * reloads), .parts (what else moves, each a group about its own pivot: slide, drum, pump, brk (barrels that break open),
- * bolt), .load (how it is loaded and where the hand goes for it: see LOAD in chars.js), .oneHand, .len. Three levels of
+ * bolt, sight), .load (how it is loaded and where the hand goes for it: see LOAD in chars.js), .oneHand, .len. Three levels of
  * detail (GM.setFar): 0 in the hand (two to six meshes), 1 a few metres off and 2 far away (one mesh each, nothing moves).
- * GM.round(kind): a round in the fingers.
+ * GM.round(kind): a round in the fingers. GM.fit(gun, mods): a silencer, a sight, a foregrip, a longer magazine.
  */
 (function () {
   'use strict';
@@ -339,16 +339,17 @@
     // the butt on its tube: cheek, toe, a slot through it, the catch under it, a ribbed pad
     p.push(loft([[-192, 20, 62, 16, 3.6], [-202, 8, 65, 18, 3.4], [-232, -4, 66.5, 18.8, 3.2], [-286, -26, 67.5, 19.2, 3.2], [-334, -45, 68, 19.6, 3.4]], { sub: 3 }), loft([[-334.6, -47, 69, 20.2, 3.4], [-346, -48, 68.5, 20, 3.4], [-351, -43, 63, 16.5, 3.2]], { sub: 2, k: 0.6 }), slab([[-222, 0, 3], [-228, -10, 5], [-196, 2, 4], [-196, 12, 2]], 10, { fine: true }));
     // the sight: a tube on a riser, its lamp dial and cap, the lens with a tint of green
-    s.push(block(24, 11, 46, 0, 75, 28), block(12, 14, 34, 0, 84, 28), turn([[2, 0], [2, 15], [-6, 15.5], [-6, 18.4], [2, 19], [5, 17.6], [52, 17.6], [55, 19.4], [66, 19.4], [66, 16.4], [56, 15.4], [56, 0]], 101, { n: 18, k: 0.8 }), post(7.5, 118, 127, 0, 28, { fine: true }), pin(9, -31, -16, 101, 30, { k: 0.9 }));
+    var d = [];
+    d.push(block(24, 11, 46, 0, 75, 28), block(12, 14, 34, 0, 84, 28), turn([[2, 0], [2, 15], [-6, 15.5], [-6, 18.4], [2, 19], [5, 17.6], [52, 17.6], [55, 19.4], [66, 19.4], [66, 16.4], [56, 15.4], [56, 0]], 101, { n: 18, k: 0.8 }), post(7.5, 118, 127, 0, 28, { fine: true }), pin(9, -31, -16, 101, 30, { k: 0.9 }));
     g.push(rod(15.4, 1.2, 2.6, 101, { n: 16 }), rod(15.6, 55, 57, 101, { n: 16 }));
-    return { p: { blued: s, poly: p, glass: g }, mag: { poly: mag(-2, 119, 172, 60, 40, 23) }, o: { muzzle: [0, 42, 516], gripL: [0, 18, 300], eject: [-24, 46, 66], len: 0.86 }, load: { how: 'mag', take: [0, -126, 134], act: [52, 44, 50], pull: [-26, 0, 0], hold: 'side' } };
+    return { p: { blued: s, poly: p }, sub: { sight: { p: { blued: d, glass: g } } }, mag: { poly: mag(-2, 119, 172, 60, 40, 23) }, o: { muzzle: [0, 42, 516], gripL: [0, 18, 300], eject: [-24, 46, 66], len: 0.86 }, load: { how: 'mag', take: [0, -126, 134], act: [52, 44, 50], pull: [-26, 0, 0], hold: 'side' } };
   };
   // battle rifle: tan furniture, a deep handguard, a straight magazine, a long barrel with a brake, a low-power scope
   B.gale = function () {
     var s = [], p = [], d = [], i, z, sc = scope(-104, 196, 109, 14, 71);
     s.push(slab([[-108, 8, 4], [-114, 36, 8], [-104, 62, 9], [-88, 67, 3], [200, 67, 2], [202, 8, 3], [168, 4, 4], [-84, 4, 6]], 37, { b: 3.4 }), slab([[84, 6, 1], [87, -13, 2], [166, -15, 2], [168, 6, 1]], 41, { b: 2 }));
     s.push(hole(3, 18, 66, -18, 48, 74, { k: 0.02 }), block(4, 14, 60, -17.6, 48, 74, { k: 1.7, c: 2, fine: true }), pin(5, 16, 36, 55, 128), ball(7.5, 38, 55, 128), pin(4.4, -19.6, 19.6, 18, -66, { k: 2, fine: true }), pin(4.4, -19.6, 19.6, 18, 176, { k: 2, fine: true }), both(function (x) { return block(3, 7, 22, x * 19, 19, -4, { k: 1.8, fine: true }); }));
-    s.push.apply(s, rail(-86, 196, 67)); s.push.apply(s, sc[0]);
+    s.push.apply(s, rail(-86, 196, 67));
     s.push(turn([[452, 9.6], [536, 9.6], [537, 8.4], [545, 8.4], [546, 13.6], [552, 14.8], [594, 14.8], [601, 12.4], [601, 5.4], [580, 5.4]], 42, { n: 14, k: 1.15 }), rod(5.4, 588, 589, 42, { k: 0.02, fine: true }));
     for (i = 0; i < 3; i++) s.push(hole(30.4, 9, 7, 0, 42, 561 + i * 12, { fine: true }));
     s.push(slab([[484, 28, 2], [486, 58, 2], [494, 64, 2], [510, 58, 3], [512, 28, 2]], 22, { b: 2 }), slab([[492, 60], [496, 84, 1], [502, 84, 1], [510, 60]], 5));
@@ -357,7 +358,7 @@
     p.push(grip(6, 20));
     p.push(loft([[-106, 10, 63, 17, 3.4], [-112, 4, 65, 19.5, 3.3], [-150, -2, 63, 19.6, 3], [-220, -18, 61, 20.4, 2.9], [-310, -42, 62, 21.4, 2.9], [-388, -62, 63, 22, 3]], { n: 18, sub: 3 }), loft([[-364, 56, 68, 13, 3], [-352, 56, 78, 16.4, 3], [-250, 56, 78, 16.4, 3], [-236, 56, 66, 13, 3]], { n: 14, sub: 2 }));
     d.push(loft([[-388.6, -64, 64.5, 22.6, 3], [-404, -66, 64, 22.4, 3], [-410, -60, 58, 18.5, 3]], { sub: 2, k: 0.7 })); d.push.apply(d, guard(24, 86, 5, 25)); d.push(block(6, 16, 6, 0, -34, -262, { fine: true }));
-    return { p: { blued: s, tan: p, poly: d, glass: sc[1] }, mag: { blued: mag(-2, 126, 128, 70, 9, 26) }, o: { muzzle: [0, 42, 601], gripL: [0, 28, 318], eject: [-26, 48, 74], len: 1.0 }, load: { how: 'mag', take: [0, -96, 130], act: [40, 55, 128], pull: [0, 0, -60], hold: 'side' } };
+    return { p: { blued: s, tan: p, poly: d }, sub: { sight: { p: { blued: sc[0], glass: sc[1] } } }, mag: { blued: mag(-2, 126, 128, 70, 9, 26) }, o: { muzzle: [0, 42, 601], gripL: [0, 28, 318], eject: [-26, 48, 74], len: 1.0 }, load: { how: 'mag', take: [0, -96, 130], act: [40, 55, 128], pull: [0, 0, -60], hold: 'side' } };
   };
   // pump shotgun: a milled receiver, a ribbed barrel over the magazine tube, walnut furniture
   B.breaker = function () {
@@ -494,6 +495,36 @@
     return { p: { alu: [turn([[-22, 0], [-22, 28], [-18, 30], [-14, 28.4], [90, 28.4], [94, 30], [98, 28], [100, 14], [112, 12], [112, 0]], 0, { n: 18 })], steel: [turn([[10, 28.6], [10, 29.2], [26, 29.2], [26, 28.6]], 0, { n: 18, k: 0.5, fine: true }), slab([[112, 6, 2], [116, 12, 3], [104, 34, 4], [30, 38, 2], [30, 35, 2], [102, 30, 4]], 10, { b: 0.8 })] }, o: { muzzle: [0, 0, 100], oneHand: true, len: 0.13 } };
   };
 
+  // ------------------------------------------------------------------ add-ons (RP.Weapons.MODS), each made to measure for the guns it goes on
+  // where they go: a silencer over the muzzle [where it starts, how thick, how long], a sight on the rail [its middle, the rail's top], a post
+  // for the left hand under the handguard [where, the handguard's underside]
+  var CAN = { corsa: [159, 14.6, 126], vespa: [262, 17.4, 148], tern: [470, 18.6, 166], gale: [540, 19.6, 176], longreach: [694, 21, 188] };
+  var OPTIC = { vespa: [30, 69], tern: [26, 71], gale: [40, 74] }, POST = { vespa: [167, -8], tern: [238, 17], gale: [252, 0], breaker: [292, -1], mauler: [262, -7] };
+  var ADD = {
+    // a knurled collar, a long can with two bands turned into it, a cap with a dark bore
+    suppressor: function (id) {
+      var c = CAN[id]; if (!c) return null; var a = c[0], r = c[1], z = a + c[2], y = MADE[id].o.muzzle[1], s = [], i, t;
+      s.push(turn([[a, 0], [a, r - 4.4], [a + 1.4, r - 3], [a + 22, r - 3], [a + 22.6, r - 4.4], [a + 24.6, r - 4.4], [a + 25.4, r - 0.8], [a + 27, r], [a + 46, r], [a + 46.6, r - 1], [a + 49, r - 1], [a + 49.6, r], [z - 26, r], [z - 25.4, r - 1], [z - 23, r - 1], [z - 22.4, r], [z - 3.4, r], [z, r - 3], [z, 5.6], [z - 14, 5.6]], y, { n: 22 }));
+      for (i = 0; i < 14; i++) { t = i / 14 * 360; s.push(block(1.5, 1.5, 18, Math.sin(t * D) * (r - 2.7), y + Math.cos(t * D) * (r - 2.7), a + 11.6, { k: 1.5, c: 0 })); }
+      s.push(rod(5.6, z - 9, z - 8, y, { k: 0.02, n: 10 }));
+      return { blued: s };
+    },
+    // a compact prism sight: an eyepiece, a square-shouldered body, a wide front lens, on a mount with two clamp screws.
+    // (The battle rifle, which comes with a low-power scope, gets a long one.)
+    scope: function (id) {
+      var o = OPTIC[id]; if (!o) return null; var c = o[0], b = o[1], y = b + 34; if (id === 'gale') { var q = scope(-112, 218, 115, 16.4, 74); return { blued: q[0], glass: q[1] }; }
+      return { blued: [block(27, 9, 82, 0, b + 4.5, c - 2), block(15, 10, 60, 0, b + 13, c - 2), both(function (x) { return block(3, 5, 74, x * 14, b + 3, c - 2, { k: 0.7, fine: true }); }), pin(5.4, 12, 21, b + 5, c - 27, { k: 1.4 }), pin(5.4, 12, 21, b + 5, c + 22, { k: 1.4 }),
+        loft([[c - 66, y - 17.6, y + 17.6, 17.6, 2], [c - 63, y - 19, y + 19, 19, 2], [c - 47, y - 19, y + 19, 19, 2], [c - 46.4, y - 15.6, y + 15.6, 15.6, 2.1], [c - 34, y - 15.6, y + 15.6, 15.6, 2.2], [c - 28, y - 19, y + 17.6, 17, 3.8], [c + 16, y - 19, y + 17.6, 17, 3.8], [c + 34, y - 18.4, y + 19, 18.6, 2.5], [c + 50, y - 20.6, y + 20.6, 20.6, 2], [c + 64, y - 21, y + 21, 21, 2], [c + 68, y - 19.6, y + 19.6, 19.6, 2]], { n: 20, sub: 2 }),
+        rod(17.2, c - 66.6, c - 65.8, y, { n: 18, k: 0.03 }), rod(18.6, c + 67.8, c + 68.6, y, { n: 18, k: 0.03 }), post(8, y + 17, y + 27, 0, c - 6, { n: 14 }), post(5.6, y + 27, y + 28, 0, c - 6, { n: 10, k: 1.6 }), pin(8, -27, -16, y, c - 6, { n: 14 }), pin(5.6, -28, -27, y, c - 6, { k: 1.6 }), slab([[c + 14, y + 17], [c + 18, y + 24, 2], [c + 48, y + 26, 2], [c + 54, y + 20]], 6, { b: 1 })],
+        glass: [rod(14.6, c - 67.2, c - 66.4, y, { n: 18 }), rod(16.4, c + 68.4, c + 69.2, y, { n: 18 })] };
+    },
+    // a short post to hold on to: a foot on the handguard, a swell for the palm, rings cut round it, a cap
+    grip: function (id) {
+      var o = POST[id]; if (!o) return null; var z = o[0], y = o[1], up = { rx: 90, at: [0, y, z] };
+      return { poly: [block(27, 7, 52, 0, y - 1.5, z, { c: 2 }), loft([[2, -17, 17, 13, 2.6], [8, -14.4, 14.4, 12.6, 2.4], [24, -15.8, 15.8, 14, 2.3], [44, -15, 15, 13.4, 2.3], [62, -16.4, 16.4, 14.8, 2.3], [68, -16.4, 16.4, 14.8, 2.3], [71, -13.6, 13.6, 12.4, 2.3]], Object.assign({ n: 16, sub: 2 }, up)), [16, 22, 28, 34, 40, 46, 52].map(function (h) { var r = 14.9 + 0.7 * Math.sin((h - 8) / 14); return loft([[h, -r - 0.7, r + 0.7, r - 1, 2.3], [h + 2.4, -r - 0.7, r + 0.7, r - 1, 2.3]], Object.assign({ n: 14, sub: 1, k: 1.5, fine: true }, up)); }), pin(3.6, -14.6, 14.6, y - 2, z - 16, { k: 1.8, fine: true }), pin(3.6, -14.6, 14.6, y - 2, z + 16, { k: 1.8, fine: true })] };
+    }
+  };
+
   // ------------------------------------------------------------------ parts into models
   // sets of parts [parts, how much paler their edges are, their colour] into one shape: each part keeps its own normals; the
   // vertex colours carry its tone
@@ -515,10 +546,10 @@
   // every shot of a fight that brings somebody new, and stay on the graphics card after it
   var MADE = {};
   function vec(a) { return new T.Vector3().fromArray(a).multiplyScalar(MM); }
+  function near(set) { var out = []; for (var k in set) out.push([merge([[set[k], WORN[k]]]), k]); return out; }
   function make(id) {
     var M = mats(), r = { mesh: [], mag: [], sub: {} }, d;
     function far(l) { L = l; var s = [], q = B[id](), all = [q.p, q.mag || {}]; for (var n in q.sub) all.push(q.sub[n].p); all.forEach(function (set) { for (var k in set) s.push([set[k], WORN[k], k === 'wood' ? RP.col('#5b3b26') : M[k].color]); }); return merge(s); }
-    function near(set) { var out = []; for (var k in set) out.push([merge([[set[k], WORN[k]]]), k]); return out; }
     L = 0; d = B[id](); r.o = d.o; r.mesh = near(d.p); r.mag = near(d.mag);
     for (var n in d.sub) { var at = vec(d.sub[n].at || [0, 0, 0]); r.sub[n] = { at: at, mesh: near(d.sub[n].p) }; r.sub[n].mesh.forEach(function (q) { q[0].translate(-at.x, -at.y, -at.z); }); }
     if (d.load) { r.load = { how: d.load.how, hold: d.load.hold, round: d.load.round, open: (d.load.open || 0) * D }; ['take', 'act', 'pull', 'port', 'push', 'seat', 'knob'].forEach(function (k) { if (d.load[k]) r.load[k] = vec(d.load[k]); }); }
@@ -551,11 +582,26 @@
     [['far', r.far], ['far2', r.far2]].forEach(function (f) { m = new T.Mesh(f[1], RP.farMat()); m.name = f[0]; m.castShadow = false; m.visible = false; g.add(m); u[f[0]] = m; });
     if (o.oneHand) u.oneHand = true; u.len = o.len || 0.5; u.id = id; u.long = !u.oneHand; return g;
   };
+  // Add-ons put on a gun (mods: {suppressor, scope, grip, extmag}). The muzzle moves to the end of a silencer; another sight takes the place of
+  // the gun's own; a post gives the left hand something to close round (userData.post: see _post in chars.js) and goes with a pump. Left out far away.
+  var FIT = {};
+  GM.fit = function (g, mods) {
+    var u = g.userData, id = u.id, M = mats();
+    ['suppressor', 'scope', 'grip'].forEach(function (k) {
+      if (!mods[k]) return; var key = k + ':' + id, r = FIT[key], set; if (r === undefined) { L = 0; set = ADD[k](id); r = FIT[key] = set ? near(set) : null; } if (!r) return;
+      r.forEach(function (q) { var m = new T.Mesh(q[0], M[q[1]]); m.castShadow = true; m.name = 'add'; (k === 'grip' && u.parts.pump || g).add(m); });
+      if (k === 'suppressor') u.muzzle.position.z = (CAN[id][0] + CAN[id][2]) * MM;
+      if (k === 'scope' && u.parts.sight) { g.remove(u.parts.sight); delete u.parts.sight; }
+      if (k === 'grip') { u.gripL.position.set(0, (POST[id][1] - 36) * MM, POST[id][0] * MM); u.post = true; }
+    });
+    if (mods.extmag && u.mag) u.mag.scale.y = 1.32;
+    return g;
+  };
   // show the full model (0 or false), the merged one (1 or true) or the plain one (2)
   GM.setFar = function (g, lvl) {
     lvl = lvl === true ? 1 : lvl === false ? 0 : lvl; var u = g.userData;
     if (!u.far || u._far === lvl) return; u._far = lvl;
-    g.children.forEach(function (c) { if (c === u.far) c.visible = lvl === 1; else if (c === u.far2) c.visible = lvl === 2; else if (c.name === 'round') c.visible = false; else if (c.isMesh || c.name === 'mag' || c.name === 'part') c.visible = lvl === 0; });
+    g.children.forEach(function (c) { if (c === u.far) c.visible = lvl === 1; else if (c === u.far2) c.visible = lvl === 2; else if (c.name === 'round') c.visible = false; else if (c.name === 'add') c.visible = lvl < 2; else if (c.isMesh || c.name === 'mag' || c.name === 'part') c.visible = lvl === 0; });
   };
   GM.ids = Object.keys(B);
 })();

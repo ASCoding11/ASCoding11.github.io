@@ -216,11 +216,11 @@
   function finishMat(no, part) {
     var k = no + part; if (finMat[k]) return finMat[k];
     var d = FIN[no], c = d[part]; if (!c) return (finMat[k] = null);
-    var m = new T.MeshStandardMaterial({ color: col(c[0]), roughness: c[1], metalness: c[2] }), metal = part === 'metal';
+    var m = new T.MeshStandardMaterial({ color: col(c[0]), roughness: c[1], metalness: c[2], vertexColors: true }), metal = part === 'metal';
     var K = new T.Vector4(metal && d.cut ? 1 : 0, metal ? d.brush || 0 : 0, !metal && d.grain ? 1 : 0, !metal ? d.pearl || 0 : 0), A = col(metal ? d.cut || '#000000' : d.grain || '#000000'), F = metal && d.flip ? col(d.flip) : new T.Color(0, 0, 0);
     m.onBeforeCompile = function (sh) {
       sh.uniforms.ljK = { value: K }; sh.uniforms.ljA = { value: A }; sh.uniforms.ljF = { value: F }; sh.uniforms.ljTex = { value: scrollTex() };
-      sh.vertexShader = 'varying vec3 ljO, ljN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n ljO = position; ljN = normal;');
+      sh.vertexShader = 'varying vec3 ljO, ljN;\n' + sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = min(vColor.rgb, vec3(1.3));').replace('#include <begin_vertex>', '#include <begin_vertex>\n ljO = position; ljN = normal;');   // (vents and bores stay dark, edges a little paler)
       sh.fragmentShader = 'uniform vec4 ljK; uniform vec3 ljA, ljF; uniform sampler2D ljTex; varying vec3 ljO, ljN; float ljCut = 0.0;\n' + sh.fragmentShader
         .replace('#include <color_fragment>', [
           '{ vec2 q = abs(ljN.x) > 0.5 ? ljO.zy : ljO.zx;',
@@ -231,7 +231,7 @@
           '#include <color_fragment>'].join('\n'))
         .replace('#include <lights_physical_fragment>', 'roughnessFactor = mix(roughnessFactor, 0.6, ljCut); metalnessFactor *= 1.0 - 0.6 * ljCut; diffuseColor.rgb = mix(diffuseColor.rgb, ljF, step(0.0001, ljF.r) * (1.0 - ljCut) * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 1.6));\n#include <lights_physical_fragment>');
     };
-    m.customProgramCacheKey = function () { return 'rp-finish'; }; m.name = 'finish'; return (finMat[k] = m);
+    m.customProgramCacheKey = function () { return 'rp-finish2'; }; m.name = 'finish'; return (finMat[k] = m);
   }
   function dressGun(id, g, no) {
     var D = RP.Weapons.DEFS[id]; if (!g || !D || D.melee || D.cat === 'throw' || !FIN[no]) return g;

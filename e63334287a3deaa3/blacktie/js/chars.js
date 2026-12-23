@@ -697,19 +697,20 @@
   // every frame in the torso's own frame (up: pelvis to chest; across: shoulder to shoulder; out: behind the back),
   // so it lies on the back in any pose (a crouch, a lean, a fall), whatever the clips do to the spine bones.
   // (spine_03 sits mid-back, about 0.68 of the height; the shoulder joints give the across direction)
-  AP.setBack = function (id) {
+  // make: a function that gives the gun as it is worn, its finish and add-ons on (else a plain one)
+  AP.setBack = function (id, make) {
     if (this._backId === id) return;
     this._backId = id;
     if (this._back) { this._back.parent && this._back.parent.remove(this._back); this._back = null; }
     if (!id || !this.bones.spine_03 || !this.bones.upperarm_l) return;
-    var m = RP.Weapons.model(id); if (!m) return;
-    if (!SPAN[id]) { m.updateMatrixWorld(true); var bx = new T.Box3().setFromObject(m); SPAN[id] = [bx.min.z, bx.max.z]; }
-    this._backMid = (SPAN[id][0] + SPAN[id][1]) / 2; this._backHalf = (SPAN[id][1] - SPAN[id][0]) / 2;
+    var m = make ? make(id) : RP.Weapons.model(id); if (!m) return;
+    var bx = _span.setFromObject(m); this._backMid = (bx.min.z + bx.max.z) / 2; this._backHalf = (bx.max.z - bx.min.z) / 2;   // how far it reaches behind and in front of its grip
     this.root.add(m); this._back = m;
     this._placeBack();
-    if (m.userData.far && RP.GunModels) RP.GunModels.setFar(m, this.lodLevel || 0);
+    if (m.userData.far && RP.GunModels) RP.GunModels.setFar(m, backLod(this));
   };
-  var SPAN = {};   // how far each gun reaches behind and in front of its grip
+  function backLod(a) { return Math.max(a.lodLevel || 0, RP.R && RP.R.qname === 'low' ? 1 : 0); }   // (nobody sees much of it there)
+  var _span = new T.Box3();
   var _bu = new T.Vector3(), _bl = new T.Vector3(), _bf = new T.Vector3(), _bp = new T.Vector3(), _bz = new T.Vector3(), _by = new T.Vector3(), _bx = new T.Vector3(), _bm = new T.Matrix4();
   AP._placeBack = function () {
     var b = this.bones, g = this._back;
@@ -741,7 +742,7 @@
         this.lodLevel = lvl;
         this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
         if (this.held && this.held.userData.far) RP.GunModels.setFar(this.held, lvl);
-        if (this._back && this._back.userData.far) RP.GunModels.setFar(this._back, lvl);
+        if (this._back && this._back.userData.far) RP.GunModels.setFar(this._back, backLod(this));
       }
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
@@ -1343,6 +1344,7 @@
     wrap: [[-0.62, 0.2, 0.75], [0.05, 0.97, -0.2], 0.95, 0.035, 0.9], base: [[-0.72, -0.19, 0.66], [0.69, -0.2, 0.69], 0.85, 0.022, 0.45], flat: [[-0.6, 0, 0.8], [0.8, 0, 0.6], 0.85, 0.022, 0.3],
     side: [[-0.2, 0.3, 0.93], [0, 0.95, -0.3], 0.95, 0.024, 0.55], over: [[-0.93, -0.1, 0.34], [-0.34, 0, -0.93], 1, 0.02, 0.6], tips: [[-0.82, -0.05, 0.56], [-0.56, 0.1, -0.82], 1.16, 0.052, 0.5, [0.9, -0.55, 0]],
     knob: [[-0.78, -0.05, 0.6], [-0.6, 0.1, -0.78], 1.2, 0.054, 0.6, [0.85, -0.65, 0]], cup: [[-0.85, -0.05, 0.3], [0.3, 0.05, 0.95], 1.09, 0.056, 0.75], nose: [[-0.72, 0.42, 0.4], [0, 0.2, 1], 0.9, 0.052, 0.55],
+    post: [[-0.4, 0.05, 0.92], [0.03, 0.99, 0.1], 0.92, 0.033, 1.15],
     pocket: [[-0.12, -0.9, 0.3], [0.1, 0.3, 0.95], 0.85, 0.03, 0.7, [0.3, -0.45, -0.85]], back: [[-0.1, -0.95, 0.15], [0.55, 0.1, 0.8], 0.9, 0.052, 0.55, [0.35, -0.2, -0.9]]
   };
   // which hold at which place, by kind of gun
@@ -1466,15 +1468,17 @@
     // the left hand: the handguard of a long gun, the support grip of a pistol, or busy loading
     var melee = held && held.userData.oneHandMelee;
     if (held && !melee && b.upperarm_l && this.lhW > 0.02) {
-      var ud = held.userData, fore = ud.gripL, H = _H, brk = ud.parts && ud.parts.brk;
+      var ud = held.userData, fore = ud.gripL, H = _H, brk = ud.parts && ud.parts.brk, hv, hl;
       if (fore) {
         // on the handguard, but no further along it than leaves the elbow bent (a hand's reach less than 9/10 of the arm)
-        H.p.copy(fore.position).add(_v.set(0.068, -0.058, -0.035)); b.upperarm_l.getWorldPosition(_lp); held.worldToLocal(_lp);
+        if (ud.post) { hv = HOLD.post; hl = leftHand(this.body); handTurn(hl, _fa.fromArray(hv[0]), _fb.fromArray(hv[1]), H.q); H.p.copy(hl.fd).multiplyScalar(hl.len * hv[2]).addScaledVector(hl.palm, hv[3]).applyQuaternion(H.q); H.p.subVectors(fore.position, H.p); }
+        else H.p.copy(fore.position).add(_v.set(0.068, -0.058, -0.035));
+        b.upperarm_l.getWorldPosition(_lp); held.worldToLocal(_lp);
         var rch = 0.9 * this._armLen(), off2 = (H.p.x - _lp.x) * (H.p.x - _lp.x) + (H.p.y - _lp.y) * (H.p.y - _lp.y), zMax = _lp.z + Math.sqrt(Math.max(0, rch * rch - off2));
         if (!ud.parts || !ud.parts.pump) H.p.z = Math.min(H.p.z, Math.max(zMax, Math.min(H.p.z, 0.16))); else H.p.z += ud.parts.pump.position.z;
         if (brk) H.p.sub(brk.userData.at);
       } else H.p.fromArray(PIST_L);
-      H.p.applyMatrix4((brk || held).matrixWorld); foreHand(this, brk || held, !fore, H.q); H.e.set(0.45, -0.9, -0.15); H.c = 1;
+      H.p.applyMatrix4((brk || held).matrixWorld); if (hv) H.q.premultiply(held.getWorldQuaternion(_fhq)); else foreHand(this, brk || held, !fore, H.q); H.e.set(0.45, -0.9, -0.15); H.c = hv ? hv[4] : 1;
       if (we.reload > 0.01 && this._lu != null && ud.load) this._loading(H, this._lu, M.smooth(we.reload));
       b.upperarm_l.getWorldPosition(_lp); _lp.add(rv(rq, H.e.x, H.e.y, H.e.z, _v)); this._curlL = H.c;
       ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, H.p, _lp, this.lhW); setHandWorld(b.lowerarm_l, b.hand_l, H.q, this.lhW, 0.5);
@@ -1580,10 +1584,11 @@
         else if (st) { _kp.copy(L.seat); if (m !== held) { _kp.sub(m.userData.at).applyQuaternion(m.quaternion).add(m.position); rd.quaternion.copy(m.quaternion); } else rd.quaternion.identity(); rd.position.copy(_kp); }
       }
     }
-    // spent cases: thrown up out of the barrels as they drop, shaken out of the drum
+    // spent cases: thrown up out of the barrels as they drop, shaken out of the drum (ud.bare: already out, the reload was broken off)
     if (S.open && RP.FX && was >= 0) {
-      if (L.how === 'break' && was < 0.19 && ru >= 0.19) for (i = 0; i < (L.round === 'gl' ? 1 : 2); i++) RP.FX.shell(m.localToWorld(_kp.copy(L.seat).sub(m.userData.at).add(_k1.set(L.round === 'gl' ? 0 : i ? 0.013 : -0.013, 0, -0.02))), v.set(i ? -0.15 : -0.5, 1.2 + Math.random() * 0.4, -1.3).applyAxisAngle(UP, yaw).add(_k1.set(Math.sin(go) * sp, 0, Math.cos(go) * sp)), { k: L.round === 'gl' ? 3.4 : 2.3, c: L.round === 'gl' ? 2 : 1 });
-      if (L.how === 'drum' && was < 0.27 && ru >= 0.27) for (i = 0; i < 6; i++) RP.FX.shell(m.localToWorld(_kp.set(Math.cos(i) * 0.014 - m.userData.at.x, 0.04 + Math.sin(i) * 0.014 - m.userData.at.y, -0.03 - m.userData.at.z)), v.set((Math.random() - 0.5) * 0.4 + Math.sin(go) * sp, -0.4 - Math.random() * 0.5, (Math.random() - 0.5) * 0.4 + Math.cos(go) * sp), { k: 1.1 });
+      if (L.how === 'break' && was < 0.19 && ru >= 0.19 && !ud.bare) for (i = 0; i < (L.round === 'gl' ? 1 : 2); i++) RP.FX.shell(m.localToWorld(_kp.copy(L.seat).sub(m.userData.at).add(_k1.set(L.round === 'gl' ? 0 : i ? 0.013 : -0.013, 0, -0.02))), v.set(i ? -0.15 : -0.5, 1.2 + Math.random() * 0.4, -1.3).applyAxisAngle(UP, yaw).add(_k1.set(Math.sin(go) * sp, 0, Math.cos(go) * sp)), { k: L.round === 'gl' ? 3.4 : 2.3, c: L.round === 'gl' ? 2 : 1 });
+      if (L.how === 'drum' && was < 0.27 && ru >= 0.27 && !ud.bare) for (i = 0; i < 6; i++) RP.FX.shell(m.localToWorld(_kp.set(Math.cos(i) * 0.014 - m.userData.at.x, 0.04 + Math.sin(i) * 0.014 - m.userData.at.y, -0.03 - m.userData.at.z)), v.set((Math.random() - 0.5) * 0.4 + Math.sin(go) * sp, -0.4 - Math.random() * 0.5, (Math.random() - 0.5) * 0.4 + Math.cos(go) * sp), { k: 1.1 });
+      if (ru >= S.in) ud.bare = false; else if (ru >= (L.how === 'break' ? 0.19 : 0.27)) ud.bare = true;
     }
   };
   // The parts that move: barrels break open and a drum swings out to load; a slide kicks with every shot and stays back on an empty gun until
