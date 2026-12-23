@@ -387,7 +387,19 @@ details ul{margin:8px 0;padding-left:20px;font:600 15px/1.35 var(--f)}
      6. knocked-out players' land turns back to bare cloth (not in teams), and people come back after a wait. */
 (function (G) {
 'use strict';
-const CELL = 8, TICK = 1 / 60, SPEED = 152, TURN = 8.2, HIT_R = 11, SELF_R = 5, SELF_SKIP = 58, EDGE = 7;
+const CELL = 8, TICK = 1 / 60, HIT_R = 11, SELF_R = 5, SELF_SKIP = 58, EDGE = 7;
+/* How fast a match goes. Speed, turning, bot reactions, waits and where people start belong together, so they are picked
+   together, by S.pace. 0 is how it was until December 2026: an online room plays it when anyone in it has a page from
+   before then, because everyone steers in their own browser and an older one only knows that speed.
+   ease: the last bit of a turn is done this share at a time, so it runs out smoothly; quick: bots' thinking and resting time;
+   bold, big: how often bots hunt and how far they go; back: [least, spread] seconds before a bot returns; near: how far from
+   the nearest rival a start is best (0: as far as possible); kind: how often a bot lets people's ribbons be and
+   steers round them at S.mild 1 (Easy, and someone's first three rounds; half that on Normal and online), so a quicker match isn't a harder one for someone new. */
+const PACES = [
+  { speed: 152, turn: 8.2, ease: 1, quick: 1, bold: 1, big: 1, back: [2.5, 4], respawn: 3, near: 0, kind: 0 },
+  { speed: 184, turn: 10, ease: .3, quick: .8, bold: 1.3, big: 1.1, back: [1.5, 2.5], respawn: 2, near: 460, kind: .9 }
+];
+const paceOf = S => PACES[S.pace] || PACES[0];
 const SPAWN_R = 60, BASE_R = 92, OUT = 255, TAU = Math.PI * 2;
 const SHAPES = {
   round: { name: 'Hoop', half: 980 },
@@ -431,14 +443,14 @@ function maskOf(shape) {
 }
 
 // ---------- match ----------
-/* cfg: { calm (seconds of safety after a start), lift (bigger patches for late starts), shape, mode: 'endless'|'match'|'team', seed, time (seconds, match and team), respawn (seconds) } */
+/* cfg: { calm (seconds of safety after a start), lift (bigger patches for late starts), shape, mode: 'endless'|'match'|'team', pace (see PACES), mild (0 to 1: how much bots go easy on people), seed, time (seconds, match and team), respawn (seconds) } */
 function newMatch(cfg) {
   const m = maskOf(cfg.shape || 'round');
   const S = {
     shape: cfg.shape || 'round', mode: cfg.mode || 'endless', seed: (cfg.seed >>> 0) || 1, t: 0,
     W: m.W, org: m.org, total: m.total, grid: m.grid.slice(), lock: null,
     count: new Int32Array(64), box: [], bodies: [], ev: [], rnd: rng((cfg.seed >>> 0) || 1),
-    left: cfg.mode === 'endless' || !cfg.mode ? Infinity : (cfg.time || 180), respawn: cfg.respawn == null ? 3 : cfg.respawn,
+    left: cfg.mode === 'endless' || !cfg.mode ? Infinity : (cfg.time || 180), pace: cfg.pace | 0, mild: cfg.mild || 0,
     calm: cfg.calm || 0, lift: !!cfg.lift, over: false, level: cfg.level == null ? .4 : cfg.level, press: 0, sh: null
   };
   for (let i = 0; i < 64; i++) S.box.push(null);
@@ -530,7 +542,7 @@ function spotFor(S, b, force, R) {
       if (e.out) for (let i = 0; i < e.tr.length; i += 6) near = Math.min(near, Math.hypot(e.tr[i] - x, e.tr[i + 1] - y) + 40);
     }
     if (near < 150) continue;
-    const sc = Math.min(near, 520) - taken * 3 + S.rnd() * 60;
+    const best0 = paceOf(S).near, sc = (best0 ? best0 - Math.abs(near - best0) * (near > best0 ? .5 : 1) : Math.min(near, 520)) - taken * 3 + S.rnd() * 60;
     if (sc > bs) { bs = sc; best = { x, y }; }
   }
   return best;
@@ -557,8 +569,8 @@ function spawn(S, b, at) {
 
 // ---------- moving ----------
 function advance(S, b, dt) {
-  const d = wrap(b.want - b.h), m = TURN * dt;
-  b.h = wrap(Math.abs(d) <= m ? b.want : b.h + (d < 0 ? -m : m));
+  const Q = paceOf(S), SPEED = Q.speed, d = wrap(b.want - b.h), a = Math.abs(d), m = Math.min(Q.turn * dt, a < .02 ? a : a * Q.ease);
+  b.h = wrap(a <= m ? b.want : b.h + (d < 0 ? -m : m));
   let nx = b.x + Math.cos(b.h) * SPEED * dt, ny = b.y + Math.sin(b.h) * SPEED * dt;
   let e = edge(S.shape, nx, ny);
   if (e > -EDGE) {                         // slide along the edge at full speed
@@ -689,7 +701,7 @@ function claim(S, land, tr) {
 // ---------- knock-outs ----------
 function knock(S, b, by, why, quiet) {
   if (!b.alive) return;
-  b.alive = false; b.kos++; b.wait = S.t + Math.round((b.bot && S.mode === 'endless' ? 2.5 + S.rnd() * 4 : S.respawn) * 60);
+  b.alive = false; b.kos++; b.wait = S.t + Math.round((b.bot && S.mode === 'endless' ? paceOf(S).back[0] + S.rnd() * paceOf(S).back[1] : paceOf(S).respawn) * 60);
   if (by && by !== b) by.kills++;
   const cells = [];
   if (S.mode !== 'team' && S.count[b.land]) {
@@ -784,9 +796,9 @@ function reach(e, b) {
   return d;
 }
 function think(S, b) {
-  const R = b.br, sk = skillOf(S, b), K = KINDS[R.kind];
+  const R = b.br, sk = skillOf(S, b), K = KINDS[R.kind], Q = paceOf(S);
   if (S.t >= R.next) {
-    R.next = S.t + Math.round(16 - sk * 10);
+    R.next = S.t + Math.round((16 - sk * 10) * Q.quick);
     let danger = false, homeD = 0, hx = 0, hy = 0;
     if (b.out) {
       const nl = nearLand(S, b.land, b.x, b.y); if (nl) { hx = nl[0]; hy = nl[1]; homeD = nl[2]; }
@@ -801,10 +813,10 @@ function think(S, b) {
     }
     // Go for someone's ribbon if it can be reached well before they are home.
     if (R.hunt) { const v = bodyOf(S, R.hunt); if (!v || !v.alive || !v.out || S.t > R.huntT) R.hunt = null; }
-    if (!R.hunt && !danger && S.rnd() < K.hunt * (.02 + sk * .3)) {
+    if (!R.hunt && !danger && S.rnd() < K.hunt * Q.bold * (.02 + sk * .3)) {
       let bv = null, bs = 0;
       for (const v of S.bodies) {
-        if (!v.alive || !v.out || !enemies(v, b) || safe(S, v)) continue;
+        if (!v.alive || !v.out || !enemies(v, b) || safe(S, v) || R.mild && !v.bot) continue;
         const d = reach(v, b === v ? b : v) , mine = reachMe(b, v); if (mine > 230 + sk * 270) continue;
         const nl = nearLand(S, v.land, v.x, v.y, 900); const vh = nl ? nl[2] : 900;
         if (mine * (1.25 - sk * .2) > vh + 40) continue;
@@ -815,7 +827,7 @@ function think(S, b) {
     if (b.out) {
       if (danger) { R.go = 'home'; if (R.hunt) { const v = bodyOf(S, R.hunt); if (!v || reachMe(b, v) > 90) R.hunt = null; } }
       if (R.go !== 'home' && b.tr.length > R.max) R.go = 'home';
-    } else if (R.go !== 'rest' && R.go !== 'loop') { R.go = 'rest'; R.rest = (4 + S.rnd() * 26) * (1.5 - sk); }
+    } else if (R.go !== 'rest' && R.go !== 'loop') { R.go = 'rest'; R.rest = (4 + S.rnd() * 26) * (1.5 - sk) * Q.quick; }
     if (!b.out && R.go === 'rest') {
       R.rest -= 16 - sk * 10;
       if (R.rest <= 0) { plan(S, b, K, sk); }
@@ -834,7 +846,7 @@ function think(S, b) {
   }
   let a = Math.atan2(R.ty - b.y, R.tx - b.x);
   if (b.out && (S.t + b.slot) % 3 === 0 || !b.out) R.safe = clearWay(S, b, a, sk) - a;
-  b.want = a + (b.out ? R.safe || 0 : 0);
+  b.want = a + (b.out || R.mild ? R.safe || 0 : 0);
 }
 const reachMe = (b, v) => reach(b, v);
 function aimAt(b, v) {                     // the nearest point of v's ribbon, leaning toward its head
@@ -845,13 +857,14 @@ function aimAt(b, v) {                     // the nearest point of v's ribbon, l
 }
 const TRY = [0, .35, -.35, .7, -.7, 1.1, -1.1, 1.6, -1.6, 2.2, -2.2, 2.8, -2.8];
 function clearWay(S, b, a) {               // the direction nearest to a that doesn't run into our own ribbon
-  let best = a, bd = -1;
+  const shun = b.br && b.br.mild ? S.bodies.filter(v => !v.bot && v.alive && v.out && enemies(v, b)) : [];
+  const TS = paceOf(S).turn * 14 / paceOf(S).speed; let best = a, bd = -1;
   for (const o of TRY) {
     const c = a + o, q = wrap(c - b.h); let free = 0, x = b.x, y = b.y, h = b.h;
     for (let s = 0; s < 6; s++) {          // roll the turn forward: 6 stretches of 14 units
-      h += clamp(wrap(c - h), -TURN * 14 / SPEED, TURN * 14 / SPEED);
+      h += clamp(wrap(c - h), -TS, TS);
       const nx = x + Math.cos(h) * 14, ny = y + Math.sin(h) * 14;
-      if (touches(b.tr, x, y, nx, ny, 13, 78)) break;
+      if (touches(b.tr, x, y, nx, ny, 13, 78) || shun.some(v => touches(v.tr, x, y, nx, ny, 24, 0))) break;
       if (s > 1 && ownerAt(S, nx, ny) === b.land) { free = 9; break; }
       x = nx; y = ny; free++;
     }
@@ -861,14 +874,14 @@ function clearWay(S, b, a) {               // the direction nearest to a that do
   return best;
 }
 function plan(S, b, K, sk) {
-  const R = b.br; let best = null, bs = 0;
+  const R = b.br; let best = null, bs = 0; R.mild = S.rnd() < S.mild * paceOf(S).kind;
   const share = Math.sqrt(S.count[b.land] / 900);
   for (let n = 0; n < 5 + sk * 8; n++) {
     const a = S.rnd() * TAU, dx = Math.cos(a), dy = Math.sin(a); let ex = b.x, ey = b.y, s = 0;
     while (s++ < 160 && ownerAt(S, ex, ey) === b.land) { ex += dx * 12; ey += dy * 12; }
     if (edge(S.shape, ex, ey) > -20) continue;
     const walk = Math.hypot(ex - b.x, ey - b.y);
-    let L = (70 + S.rnd() * 150) * K.size * (.85 + Math.min(share, 2.2) * .35), w = L * (.7 + S.rnd() * .9), side = S.rnd() < .5 ? -1 : 1;
+    let L = (70 + S.rnd() * 150) * K.size * paceOf(S).big * (.85 + Math.min(share, 2.2) * .35), w = L * (.7 + S.rnd() * .9), side = S.rnd() < .5 ? -1 : 1;
     while (L > 40 && edge(S.shape, ex + dx * L, ey + dy * L) > -14) L -= 20;
     const px = -dy * side, py = dx * side;
     while (w > 40 && edge(S.shape, ex + dx * L * .7 + px * w, ey + dy * L * .7 + py * w) > -14) w -= 20;
@@ -884,7 +897,7 @@ function plan(S, b, K, sk) {
     if (sc > bs) {
       bs = sc; best = [];
       for (let k = 1; k <= 7; k++) { const q = Math.PI * k / 8, u = Math.pow(Math.sin(q), .8), v = (1 - Math.cos(q)) / 2; best.push([ex + dx * L * u + px * w * v, ey + dy * L * u + py * w * v]); }
-      R.max = (2 * L + w) * 1.6 / 7 * 2;
+      R.max = (2 * L + w) * 1.6 / 7 * 2 * (S.pace ? .83 : 1);   // points on the line: they lie further apart at speed
     }
   }
   if (!best) { R.rest = 20; R.wander = S.rnd() * TAU; return; }
@@ -900,7 +913,7 @@ function rank(S) {                         // [{ land, n, body }], biggest first
   return out.sort((a, b) => b.n - a.n || a.land - b.land);
 }
 
-G.PACore = { CELL, TICK, SPEED, TURN, HIT_R, SPAWN_R, BASE_R, OUT, EDGE, SHAPES, KINDS, KIND_LIST, rng, wrap, edge, N, maskOf, newMatch, addBody, removeBody, bodyOf, spawn, step, advance, lay, claim, tidy, recount, give, disc, knock, touches, segD2, ownerAt, cellAt, nearLand, rank, skillOf, newBrain };
+G.PACore = { CELL, TICK, PACES, HIT_R, SPAWN_R, BASE_R, OUT, EDGE, SHAPES, KINDS, KIND_LIST, rng, wrap, edge, N, maskOf, newMatch, addBody, removeBody, bodyOf, spawn, step, advance, lay, claim, tidy, recount, give, disc, knock, touches, segD2, ownerAt, cellAt, nearLand, rank, skillOf, newBrain };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
@@ -1330,7 +1343,7 @@ function decLook(s){const m=/^(\d{1,2})\.(\d)\.(\d{1,2})$/.exec(String(s||''));r
 let V=null,S=null,mode='menu',state='menu',paused=false,online=false;
 let me=null,run=null,cam={x:0,y:0,z:1,zv:0,ox:0,oy:0,vx:0,vy:0,k:0,kv:0,who:null},clock=0,setup={mode:store.get('mode','endless'),shape:store.get('shape','round'),level:store.get('level',1)};
 if(!P.SHAPES[setup.shape])setup.shape='round';if(!['endless','match','team'].includes(setup.mode))setup.mode='endless';
-const LEVELS=[.08,.36,.72],BOTS=9;
+const LEVELS=[.08,.36,.72],BOTS=11,PACE=1;     // PACE: the fastest pace (PACES in the core) this page knows
 const BOT_NAMES=['Button','Bobbin','Tilly','Mr Thimble','Velcro','Patches','Fuzz','Needles','Corduroy','Denim','Pom Pom','Tweed','Zipper','Yarnold','Scraps','Flannel','Muffin','Tassel','Quilty','Lint','Sir Snips','Doily','Gingham','Hemma','Loopy','Tangle','Muslin','Biscuit','Pocket','Wooly'];
 let landCol=new Uint8Array(64);
 const colOf=l=>V.mode==='team'?TEAM[l]:landCol[l];
@@ -1348,17 +1361,17 @@ function addView(b){const v=view(b);V.bodies.set(b.id,v);if(V.mode!=='team')land
 function freeCol(want){const used=new Set();for(const b of V?V.bodies.values():[])used.add(landCol[b.land]);if(want!=null&&!used.has(want))return want;const f=[...Array(12).keys()].filter(c=>!used.has(c));return f.length?f[Math.floor(Math.random()*f.length)]:Math.floor(Math.random()*12)}
 function resetFx(){sparks.length=0;floats.length=0;waves.length=0;ghosts.length=0;cam.k=cam.kv=0;$('feed').textContent='';$('toast').classList.remove('on');dropTiles();miniDirty=true}
 
-function mkView(s){return{shape:s.shape,mode:s.mode,W:s.W,org:s.org,total:s.total,grid:s.grid,lock:s.lock,count:s.count,box:s.box,calm:s.calm,mark:s.mark,stack:s.stack,comp:s.comp,bodies:new Map(),left:s.left}}
+function mkView(s){return{shape:s.shape,mode:s.mode,W:s.W,org:s.org,total:s.total,grid:s.grid,lock:s.lock,count:s.count,box:s.box,calm:s.calm,pace:s.pace,mark:s.mark,stack:s.stack,comp:s.comp,bodies:new Map(),left:s.left}}
 const botName=()=>{const used=new Set([...(V?V.bodies.values():[])].map(b=>b.name));const f=BOT_NAMES.filter(n=>!used.has(n));return f[Math.floor(Math.random()*f.length)]||'Scrap'};
 // A bot never looks like one of the people playing (no).
 const botLook=(no=[look.cr])=>{const f=[...CRS.keys()].filter(i=>i&&!no.includes(i));return encLook({cr:f[Math.floor(Math.random()*f.length)]||1,rb:Math.random()<.6?0:1+Math.floor(Math.random()*4),col:freeCol()})};
 const CALM=5;                              // seconds of safety after each start; a new player's first rounds get four more
 function startLocal(m,attract){
   online=false;resetFx();clock=0;over=null;
-  S=P.newMatch({shape:attract?'round':setup.shape,mode:m,seed:(Math.random()*4294967296)>>>0,time:180,respawn:3,calm:attract?0:ST.rounds<4?CALM+4:CALM,lift:true,level:attract?.5:LEVELS[setup.level]});
+  S=P.newMatch({shape:attract?'round':setup.shape,mode:m,seed:(Math.random()*4294967296)>>>0,time:180,calm:attract?0:ST.rounds<4?CALM+4:CALM,lift:true,level:attract?.5:LEVELS[setup.level],pace:PACE,mild:ST.rounds<4?1:[1,.55,0][setup.level]});
   V=mkView(S);me=null;
   if(!attract){const b=P.addBody(S,{id:'me',name:myName||LT('You'),look:encLook(look),team:1});b.auto=m!=='endless';addView(b);P.spawn(S,b);me=V.bodies.get('me')}
-  for(let i=0,n=m==='team'?7:BOTS;i<n;i++){const b=P.addBody(S,{id:'b'+i,bot:true,name:botName(),look:botLook()});addView(b);P.spawn(S,b)}
+  for(let i=0,n=m==='team'?7:attract?9:BOTS;i<n;i++){const b=P.addBody(S,{id:'b'+i,bot:true,name:botName(),look:botLook()});addView(b);P.spawn(S,b)}
   drainLocal();state=attract?'menu':'play';mode=attract?'menu':m;
   if(!attract)newRun();
   const f=me||[...V.bodies.values()][0];camAt(f);cam.z=wantZoom();cam.px=0;
@@ -1434,7 +1447,7 @@ function onMyKo(b,by,why){
   const n=by&&by!==b?by.name:'';
   const line=why==='self'?LT('You crossed your own ribbon.'):why==='cover'?LT('{n} covered your whole patch.',{n}):why==='left'?'':LT('{n} snipped your ribbon.',{n});
   run.marks.push({t:run.t,k:'dead'});run.last=line;
-  if(V.mode==='endless'){state='dead';run.tl.push([run.t,run.lastPct||0]);run.tl.push([run.t+.01,0]);const r=run;setTimeout(()=>{if(run===r&&state==='dead')showEnd()},TEST?200:1150)}
+  if(V.mode==='endless'){state='dead';run.tl.push([run.t,run.lastPct||0]);run.tl.push([run.t+.01,0]);const r=run;r.deadAt=clock;setTimeout(()=>{if(run===r&&state==='dead')showEnd()},TEST?200:800)}
   else{$('back').hidden=false;$('backWhy').textContent=line}
 }
 let over=null;
@@ -1455,7 +1468,7 @@ const sparks=[],floats=[],waves=[],ghosts=[];let trauma=0,shakeOn=store.get('sha
 function shake(a){if(shakeOn&&!calm.matches)trauma=Math.min(1,trauma+a)}
 function wave(cells,e){
   const p=cellsPath(cells),x=e?e.x:(p.x0+p.x1)/2,y=e?e.y:(p.y0+p.y1)/2,R=Math.max(Math.hypot(p.x0-x,p.y0-y),Math.hypot(p.x1-x,p.y0-y),Math.hypot(p.x0-x,p.y1-y),Math.hypot(p.x1-x,p.y1-y))+10;
-  return{p,x,y,R,t:0,T:clamp(R/1500,.16,.55)};
+  return{p,x,y,R,t:0,T:clamp(R/2000,.14,.42)};
 }
 function scraps(x,y,b,tr){
   const F=COLS[colOf(b.land)],n=calm.matches?6:18;
@@ -1514,7 +1527,7 @@ const zoomBase=()=>Math.sqrt(W*H)/(Math.min(W,H)<520?660:790);
 function wantZoom(){const w=cam.who,n=w&&V&&V.mode!=='team'?V.count[w.land]:V&&V.mode==='team'?1400:0;const s=Math.sqrt(n*64/Math.PI);return zoomBase()*790/(790+Math.min(s,900)*.42)}
 /* The camera hangs on the creature by a spring: what eases is the offset between them, not the camera's own place, so on a
    straight line the creature stays on exactly the same pixel whatever the frame rate, and the view only swings when it turns. */
-const LEAD=46;
+const LEAD=54;
 // One step of a critically damped spring from x (speed v) toward `to`, exact for any dt. Returns [x, v].
 const spring=(x,v,to,w,dt)=>{const d=x-to,q=(v+w*d)*dt,e=Math.exp(-w*dt);return[to+(d+q)*e,(v-w*q)*e]};
 const punch=a=>{cam.kv=Math.min(cam.kv+a*16,16)};           // the view pulls back a touch, peaking at about a, and settles
@@ -1685,6 +1698,8 @@ addEventListener('keydown',e=>{
   if(c==='Escape'){if(!$('ward').hidden)closeWard();else if(!$('pause').hidden)unpause();else openPause();return}
   if(KB.is('mute',c)){setMuted(!muted);return}
   if(!$('end').hidden&&(c==='Enter'||c==='Space')&&!e.repeat&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();again();return}
+  // Snipped: straight back in, without waiting for the card (which still does the counting).
+  if(state==='dead'&&(c==='Space'||c==='Enter')&&!e.repeat&&run&&clock-run.deadAt>.25){e.preventDefault();showEnd();again();return}
   if(state!=='play'&&state!=='dead'&&state!=='over')return;
   for(const k of['up','left','down','right'])if(KB.is(k,c)){held.add(k);held.delete({up:'down',down:'up',left:'right',right:'left'}[k]);keyAim();e.preventDefault()}
 });
@@ -1809,9 +1824,9 @@ function paintMenu(){
    set from how late people's updates really arrive), and every path point carries the time it was made, so whose loop
    closed first is judged by when it happened, not by who has the better Wi-Fi; the runner gets no head start.
    Each browser writes only its own node, rooms/pa-<code>/players/<uid>: n, c, x, z, h, ts (required by the shared rules),
-   j (join time), lk (look), sp (which of its spawns it is steering), rq (asks to be put back in, Endless), p (its last
+   j (join time), lk (look), g (the fastest pace its page knows), sp (which of its spawns it is steering), rq (asks to be put back in, Endless), p (its last
    half second of path). The runner adds:
-     s  the round: { r round id, h arena, m mode, f bots on, o over, b [[id, slot, land, name, look, bot], ...] }
+     s  the round: { r round id, h arena, m mode, f bots on, g pace, o over, b [[id, slot, land, name, look, bot], ...] }
      b  12 times a second: "T,left;slot,flags,x,y,h,t0,spawn,kills,wait;..." at match time T
      e/<n>  numbered events: land changes (as runs of cells), claims, snips, spawns, the end
      m  the whole map every 5 s: { r, q (last event in it), d (runs) }, for people who join late, come back, or missed one.
@@ -1833,7 +1848,7 @@ function packMap(g){const o=[];for(let i=0;i<g.length;){const v=g[i];let j=i+1;w
 function unpackMap(s,g,base){let p=0;const it=nums(String(s||''));for(;;){const a=it.next();if(a.done)break;const b=it.next();if(b.done)break;if(a.value!==63)for(let i=0;i<b.value&&p+i<g.length;i++)if(base[p+i]!==255)g[p+i]=a.value;p+=b.value}return p===g.length}
 const packLine=t=>{const o=[];let x=0,y=0;const z=n=>n<0?-n*2-1:n*2;for(let i=0;i<t.length;i+=(i+4<t.length?4:2)){const a=Math.round(t[i]),b=Math.round(t[i+1]);vPut(o,z(a-x));vPut(o,z(b-y));x=a;y=b}return o.join('')};
 const unpackLine=s=>{const o=[],u=n=>n&1?-(n+1)/2:n/2;let x=0,y=0,k=0;for(const n of nums(String(s||''))){if(k++%2){y+=u(n);o.push(x,y)}else x+=u(n);if(o.length>4000)break}return o};
-const SEND=80,FILL=8,MAXP=8,SEND_PTS=12;
+const SEND=80,FILL=10,MAXP=8,SEND_PTS=12;
 const MAXMSG=2900;                         // characters in one update; the relay's limit is 4,096 bytes with its own wrapping
 const linesOf=t=>{const o=[''];for(const l of t.split(';')){const a=o[o.length-1];if(a&&a.length+l.length>MAXMSG-200)o.push(l);else o[o.length-1]=a?a+';'+l:l}return o};
 const NEXT=12;                             // seconds between rounds online
@@ -1864,7 +1879,7 @@ const Net={
     const up=s=>{if(s.key!==this.uid)this.node(s.key,s.val())};this.all.on('child_added',up);this.all.on('child_changed',up);this.all.on('child_removed',s=>{if(s.key===this.uid)this.resend();else{this.others.delete(s.key);this.elect()}});
     if(!pub)try{history.replaceState(null,'','#'+room)}catch(e){}
   },
-  base(){const l=this.L;return{n:myName||'Guest',c:COLS[look.col].c,x:l?Math.round(l.x):0,z:l?Math.round(l.y):0,h:l?Math.round(l.h*100)/100:0,ts:Math.round(this.now()),j:this.j,lk:encLook(look),sp:this.sp,rq:this.rq,p:this.packPath()}},
+  base(){const l=this.L;return{n:myName||'Guest',c:COLS[look.col].c,x:l?Math.round(l.x):0,z:l?Math.round(l.y):0,h:l?Math.round(l.h*100)/100:0,ts:Math.round(this.now()),j:this.j,g:PACE,lk:encLook(look),sp:this.sp,rq:this.rq,p:this.packPath()}},
   packPath(){const a=this.path.slice(-SEND_PTS);if(!a.length)return'';let t=a[0][0],o=[t.toString(36)];for(const q of a){o.push((q[0]-t).toString(36),Math.round(q[1]*4).toString(36),Math.round(q[2]*4).toString(36),Math.round((wrap(q[3])+Math.PI)*100).toString(36));t=q[0]}return o.join(',')},
   readPath(s){const f=String(s||'').split(',');if(f.length<5)return[];let t=parseInt(f[0],36);const o=[];for(let i=1;i+3<f.length&&o.length<40;i+=4){t+=parseInt(f[i],36);const x=parseInt(f[i+1],36)/4,y=parseInt(f[i+2],36)/4,h=parseInt(f[i+3],36)/100-Math.PI;if(![t,x,y,h].every(isFinite)||Math.abs(x)>1500||Math.abs(y)>1500)break;o.push([t,x,y,h])}return o},
   humans(){const t=this.now();let n=1;for(const o of this.others.values())if(t-o.ts<9000)n++;return n},
@@ -1876,7 +1891,7 @@ const Net={
       const vb=V&&V.bodies.get(uid);
       for(const q of pts)if(q[0]>o.lastP&&q[0]<now+1500){o.lastP=q[0];q.push(+v.sp|0);o.pts.push(q);if(vb&&vb.sp===(+v.sp|0))vb.snaps.push({t:q[0],x:q[1],y:q[2],h:q[3]})}
       if(vb&&pts.length&&vb.lag)vb.lag.note(o.lastP,now);if(o.pts.length>300)o.pts.splice(0,o.pts.length-300)}
-    o.ts=v.ts;o.j=+v.j||v.ts;o.name=safeName(v.n)||'Guest';o.look=encLook(decLook(v.lk));o.sp=+v.sp|0;o.rq=+v.rq|0;o.v=v.s?v:null;
+    o.ts=v.ts;o.j=+v.j||v.ts;o.name=safeName(v.n)||'Guest';o.look=encLook(decLook(v.lk));o.sp=+v.sp|0;o.rq=+v.rq|0;o.g=+v.g|0;o.v=v.s?v:null;
     if(uid===this.hostId&&!this.host&&v.s)this.fromHost(v);
   },
   elect(){
@@ -1896,7 +1911,7 @@ const Net={
       if(!m||m.r!==s.r)return;
       if(s.r!==this.rid)this.newRound(s);this.fresh=false;this.loadMap(m);
     }
-    this.roster(s);
+    this.roster(s);V.pace=clamp(s.g|0,0,PACE);
     // Each event names its round (r), so one left over from the round before is never drawn on this one's map.
     const e=v.e||{},next=()=>{let q=null;try{q=JSON.parse(e[this.seq+1]||'null')}catch(_){}return q&&q.r===s.r?q:null};
     if(m&&m.r===s.r&&m.q>this.seq&&!next())this.loadMap(m);
@@ -2035,7 +2050,7 @@ const Net={
   // Pick the match up from this browser's own copy of it.
   carryOn(){
     const H=this.H,s=this.sObj,now=this.now();this.unguess();this.cfg={m:s.m,h:s.h,f:s.f};
-    const S1=P.newMatch({shape:s.h,mode:s.m,seed:(Math.random()*4e9)>>>0,time:Math.max(1,V.left===Infinity?1:V.left),calm:CALM,lift:true,level:.42});S1.grid.set(V.A);P.recount(S1);H.S=S1;H.t0=now-H.D;
+    const S1=P.newMatch({shape:s.h,mode:s.m,seed:(Math.random()*4e9)>>>0,time:Math.max(1,V.left===Infinity?1:V.left),calm:CALM,lift:true,level:.42,mild:.55,pace:V.pace});S1.grid.set(V.A);P.recount(S1);H.S=S1;H.t0=now-H.D;
     for(const v of V.bodies.values()){const b=P.addBody(S1,{id:v.id,slot:v.slot,team:v.land,name:v.name,look:v.lk,bot:v.bot,driven:!v.bot});b.land=v.land;b.spawn=Math.max(0,v.sp);b.born=-Math.round((clock-v.born)*60);b.kills=v.kills;b.x=v.x;b.y=v.y;b.h=b.want=v.h;b.alive=v.alive;b.auto=s.m!=='endless'&&!v.bot;
       if(!v.alive){b.wait=S1.t+Math.round((v.wait>0?v.wait:1)*60);continue}
       if(v.out&&v.tr.length>=4){b.out=true;b.tr=v.tr.slice();b.t0=Math.round((v.t0-H.t0)/1000/P.TICK);const q=b.tb=[1e9,1e9,-1e9,-1e9];for(let i=0;i<b.tr.length;i+=2){q[0]=Math.min(q[0],b.tr[i]);q[1]=Math.min(q[1],b.tr[i+1]);q[2]=Math.max(q[2],b.tr[i]);q[3]=Math.max(q[3],b.tr[i+1])}}
@@ -2043,13 +2058,15 @@ const Net={
     H.seq=this.seq;H.first=true;
   },
   newMatch(){
-    const H=this.H,c=this.cfg,now=this.now();this.rid=Math.round(now);for(const q of H.evs)H.out['e/'+q[0]]=null;H.evs=[];H.loc=[];H.S=P.newMatch({shape:c.h,mode:c.m,seed:(Math.random()*4e9)>>>0,time:180,respawn:3,calm:CALM,lift:true,level:.42});H.t0=now-H.D;H.over=0;H.seq=0;this.seq=0;H.first=true;H.minePt=0;
+    const H=this.H,c=this.cfg,now=this.now();this.rid=Math.round(now);for(const q of H.evs)H.out['e/'+q[0]]=null;H.evs=[];H.loc=[];H.S=P.newMatch({shape:c.h,mode:c.m,seed:(Math.random()*4e9)>>>0,time:180,calm:CALM,lift:true,level:.42,mild:.55,pace:PACE});H.t0=now-H.D;H.over=0;H.seq=0;this.seq=0;H.first=true;H.minePt=0;
     this.newRound({r:this.rid,h:c.h,m:c.m});this.seq=0;this.people();
   },
   // Bodies follow who is really here: people in and out, bots making up the numbers.
   people(){
     const H=this.H,S1=H.S,now=this.now(),want=new Map([[this.uid,{name:myName||'Guest',look:encLook(look)}]]);
     for(const [k,o] of this.others)if(now-o.ts<9000&&want.size<MAXP)want.set(k,o);
+    // One pace for the whole room: the fastest one everybody's page knows (an older page says nothing, which is 0).
+    S1.pace=V.pace=Math.min(PACE,...[...want].map(([k,o])=>k===this.uid?PACE:o.g|0));
     for(const b of S1.bodies.slice())if(!b.bot&&!want.has(b.id))P.removeBody(S1,b.id);
     const cols=()=>new Set(S1.bodies.map(b=>decLook(b.look).col)),fix=l=>{const u=cols(),q=decLook(l);if(u.has(q.col)){const f=[...Array(12).keys()].filter(c=>!u.has(c));if(f.length)q.col=f[Math.floor(Math.random()*f.length)]}return encLook(q)};
     const room=b=>{const S2=S1.bodies.filter(q=>q.bot&&(!b||q.land===b)).sort((p,q)=>S1.count[p.land]-S1.count[q.land]);if(S2[0])P.removeBody(S1,S2[0].id)};
@@ -2080,7 +2097,7 @@ const Net={
     this.emit();const O=H.out,R=x=>Math.round(x);
     if(H.minePt&&this.path.length>1500){}
     O.b=R(H.t0)+','+(S1.left===Infinity?-1:R(S1.left*10))+S1.bodies.map(b=>';'+[b.slot,(b.alive?1:0)|(b.out?2:0),R(b.x*4),R(b.y*4),R(b.h*100),b.out?R((b.t0-S1.t)*P.TICK*1000):0,b.spawn,b.kills,b.alive?0:Math.max(0,R((b.wait-S1.t)/6))].join(',')).join('');
-    const s=JSON.stringify({r:this.rid,h:S1.shape,m:S1.mode,f:this.cfg.f,o:S1.over?1:0,b:S1.bodies.map(b=>[b.id,b.slot,b.land,b.name,b.look,b.bot?1:0])});if(s!==H.roster){H.roster=O.s=s;this.sObj=JSON.parse(s);this.roster(this.sObj)}
+    const s=JSON.stringify({r:this.rid,h:S1.shape,m:S1.mode,f:this.cfg.f,g:S1.pace,o:S1.over?1:0,b:S1.bodies.map(b=>[b.id,b.slot,b.land,b.name,b.look,b.bot?1:0])});if(s!==H.roster){H.roster=O.s=s;this.sObj=JSON.parse(s);this.roster(this.sObj)}
     if(now>H.mapT){H.mapT=now+5000;this.sendMap(O,packMap(S1.grid));while(H.evs.length&&H.evs[0][1]<now-7000){O['e/'+H.evs[0][0]]=null;H.evs.shift()}if(H.first){H.first=false}}
     if(now>H.trT){H.trT=now+1500;O.t=S1.bodies.filter(b=>b.alive&&b.out).map(b=>b.slot+':'+packLine(b.tr)).join(';')||null}
     if(H.loc.length){const l=H.loc;H.loc=[];for(const [n,q] of l){this.seq=n;this.event(q)}}
