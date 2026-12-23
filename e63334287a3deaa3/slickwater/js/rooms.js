@@ -32,7 +32,7 @@
   var U = X.U = { uRm: { value: new Float32Array(24) }, tRmVol: { value: null } }, S = RP.Sky;
   S.ROOM_GLSL = S.ROOM_GLSL.replace('float roomLight(vec3 p)', 'float roomLight0(vec3 p)').replace('vec3 roomLamps(vec3 p, vec3 n)', 'vec3 roomLamps0(vec3 p, vec3 n)') + '\n' + [
     'uniform vec4 uRm[6]; uniform highp sampler3D tRmVol;',
-    'vec3 rmIn(vec3 p){ vec2 d = p.xz - uRm[0].xy; return vec3(d.x * uRm[0].z - d.y * uRm[0].w, p.y - 0.15, d.x * uRm[0].w + d.y * uRm[0].z); }',
+    'vec3 rmIn(vec3 p){ vec2 d = p.xz - uRm[0].xy; return vec3(d.x * uRm[0].z - d.y * uRm[0].w, p.y - 0.15 - uRm[5].w, d.x * uRm[0].w + d.y * uRm[0].z); }',
     'bool rmHas(vec3 q){ return uRm[1].w > 0.5 && all(greaterThan(q, uRm[1].xyz - vec3(0.3, 0.6, 0.2))) && all(lessThan(q, uRm[2].xyz + 0.3)) && dot(q.xz, uRm[5].xy) - uRm[5].z < 0.2; }',
     'vec3 rmVol(vec3 q, vec3 n){',
     '  vec3 u = clamp((q - uRm[1].xyz) / (uRm[2].xyz - uRm[1].xyz), 0.0, 1.0) * (uRm[3].xyz - uRm[4].xyz) + 0.5 * uRm[4].xyz, m = vec3(n.x * uRm[0].z - n.z * uRm[0].w, n.y, n.x * uRm[0].w + n.z * uRm[0].z) * 2.0;',
@@ -255,7 +255,7 @@
     }).then(function () { return job(function () { on(); build(r, p); }, 'build'); }).then(function () { return Promise.all('01234567'.split('').map(function () { return job(function () { on(); mixLight(r); }, 'mirror'); })); }).then(function () { return job(function () { on(); while (r.mix.at < SL) mixLight(r); stand(r); }, 'stand'); }).catch(function (e) { if (e === 'gone') return; r.st = 'broken'; r.why = String(e && e.stack || e); if (RP.sys.errors.length < 60) RP.sys.errors.push('room ' + r.id + ': ' + r.why); console.error('[room ' + r.id + ']', e); });
   }
   function build(r, p) {
-    var H = r.head, G = r.root = new T.Group(), i, k; r.fronts = H.fronts || [{ x: 0, z: 0, yaw: 0, w: H.hole.w, h: H.hole.h }]; if (r.fronts[1]) { var f1 = r.fronts[1], nx = -Math.sin(f1.yaw), nz = -Math.cos(f1.yaw); r.side = [nx, nz, f1.x * nx + f1.z * nz]; } G.name = 'room ' + r.id; G.matrixAutoUpdate = false; G.matrix.makeRotationY(r.yaw); G.matrix.setPosition(r.x, FLOOR + 0.01, r.z);
+    var H = r.head, G = r.root = new T.Group(), i, k; r.fronts = H.fronts || [{ x: 0, z: 0, yaw: 0, w: H.hole.w, h: H.hole.h }]; if (r.fronts[1]) { var f1 = r.fronts[1], nx = -Math.sin(f1.yaw), nz = -Math.cos(f1.yaw); r.side = [nx, nz, f1.x * nx + f1.z * nz]; } G.name = 'room ' + r.id; G.matrixAutoUpdate = false; G.matrix.makeRotationY(r.yaw); G.matrix.setPosition(r.x, r.fl + 0.01, r.z);
     var lo = H.box[0], hi = H.box[1]; r.bbox = new T.Box3(new T.Vector3().fromArray(lo), new T.Vector3().fromArray(hi)); r.sphere = r.bbox.getBoundingSphere(new T.Sphere());
     r.vlo = H.vol.lo; r.vhi = H.vol.hi; var n = H.vol.n, src = new Int8Array(p.buf, p.A.vol[0], p.A.vol[1]), N = n[0] * n[1] * n[2]; r.vol = src; r.volN = N; r.env = new Uint8Array(p.buf, p.A.env[0], p.A.env[1]);
     var et = r.envT = new T.DataTexture(new Uint16Array(128 * 64 * 4), 128, 64, T.RGBAFormat, T.HalfFloatType); et.wrapS = T.RepeatWrapping; et.magFilter = T.LinearFilter; et.minFilter = T.LinearMipmapLinearFilter; et.generateMipmaps = true; r.tex.push(et);
@@ -295,7 +295,7 @@
   function stand(r) {   // the wall opens, and there it is
     r.lost = r.found = 0; openWall(r);
     r.root.visible = true; r.boxes = []; r.head.solids.forEach(function (q) {
-      var a = r.at(q.x, 0, q.z), b = { x: a.x, z: a.z, y0: q.y0 + FLOOR, y1: q.y1 + FLOOR, hx: q.hx, hz: q.hz, yaw: q.yaw + r.yaw, mat: q.mat, cover: !!q.cover, see: !!q.see, kind: q.kind || 'room', room: r.id }; if (b.y0 < 0.3) b.y0 = -0.5; else if (b.y1 - b.y0 < 0.62) b.deck = true; r.boxes.push(RP.W.addBox(b)); if (q.part) r.partL[q.part - 1].boxes.push([b, q]); });
+      var a = r.at(q.x, 0, q.z), b = { x: a.x, z: a.z, y0: q.y0 + r.fl, y1: q.y1 + r.fl, hx: q.hx, hz: q.hz, yaw: q.yaw + r.yaw, mat: q.mat, cover: !!q.cover, see: !!q.see, kind: q.kind || 'room', room: r.id }; if (b.y0 < 0.3) b.y0 = -0.5; else if (b.y1 - b.y0 < 0.62) b.deck = true; r.boxes.push(RP.W.addBox(b)); if (q.part) r.partL[q.part - 1].boxes.push([b, q]); });
     r.partL.forEach(function (p) { p.ready(); }); r.st = 'in'; if (RP.W.nav) RP.W.navStale = true; if (r.def.use) r.def.use(r); RP.emit('roomin', r.id);
   }
   function go(r) {
@@ -325,7 +325,7 @@
   function useVol(r) {   // the grid of the room that is nearest goes on the graphics card: three colours of four numbers each, one of the twelve in a picture
     var u = U.uRm.value; if (!r) { u[7] = 0; volOf = vj = null; return; }
     var n = r.head.vol.n; if (volOf !== r) {   // (where the room lies, at once: its mirrors need that. u[7]: whether the grid is in, for people)
-      volOf = r; vj = null; u.set([r.x, r.z, r.c, r.s, r.vlo[0], r.vlo[1], r.vlo[2], 0, r.vhi[0], r.vhi[1], r.vhi[2], 0, n[0] / VX, n[1] / VY, n[2] / (VZ * 3), 0, 1 / VX, 1 / VY, 1 / (VZ * 3), 0].concat(r.side, 0)); }
+      volOf = r; vj = null; u.set([r.x, r.z, r.c, r.s, r.vlo[0], r.vlo[1], r.vlo[2], 0, r.vhi[0], r.vhi[1], r.vhi[2], 0, n[0] / VX, n[1] / VY, n[2] / (VZ * 3), 0, 1 / VX, 1 / VY, 1 / (VZ * 3), 0].concat(r.side, r.fl - FLOOR)); }
     if (!vj || vj.at === 12) { var v = levels(r); if (vj && !moved(vj.v, v)) return; vj = { v: v, at: 0 }; }
     var N = r.volN, s = r.vol, m = r.head.vol.m / 16129, a = vj.v[0] * m, b = vj.v[1] * m, ch = vj.at / 4 | 0, q = vj.at % 4, dc = vj.v[2 + ch] * m, oa = (ch * 4 + q) * N, ob = ((ch + 3) * 4 + q) * N, od = (24 + q) * N; if (!volB || volB.length < N * 4) volB = new Uint16Array(N * 4);
     for (var i = 0; i < N; i++) { var A = s[oa + i], B = s[ob + i], C = s[od + i]; volB[i * 4 + q] = half((A < 0 ? -A * A : A * A) * a + (B < 0 ? -B * B : B * B) * b + (C < 0 ? -C * C : C * C) * dc); }
@@ -355,9 +355,9 @@
     },
     ready: function () {
       var p = this, r = this.r, q = this.q; if (p.kind === 'door') {
-        var w = q.w, c = Math.cos(q.yaw), s = Math.sin(q.yaw), mid = { x: q.at[0] - q.side * w / 2 * c, z: q.at[2] + q.side * w / 2 * s }, a = r.at(mid.x, 0, mid.z), y = FLOOR + q.at[1], b = RP.W.addBox({ x: a.x, z: a.z, y0: y, y1: y + q.h, hx: w / 2, hz: 0.03, yaw: q.yaw + r.yaw, mat: q.mat || 'wood', kind: 'door', room: r.id }); r.boxes.push(b); p.boxes.push([b, { x: mid.x, z: mid.z, yaw: q.yaw }]); b.part = p;
+        var w = q.w, c = Math.cos(q.yaw), s = Math.sin(q.yaw), mid = { x: q.at[0] - q.side * w / 2 * c, z: q.at[2] + q.side * w / 2 * s }, a = r.at(mid.x, 0, mid.z), y = r.fl + q.at[1], b = RP.W.addBox({ x: a.x, z: a.z, y0: y, y1: y + q.h, hx: w / 2, hz: 0.03, yaw: q.yaw + r.yaw, mat: q.mat || 'wood', kind: 'door', room: r.id }); r.boxes.push(b); p.boxes.push([b, { x: mid.x, z: mid.z, yaw: q.yaw }]); b.part = p;
         p.id = 'room.' + r.id + '.' + p.name; if (q.auto === false) return; RP.Use.add({ id: p.id, at: { x: a.x, y: y + 1, z: a.z }, r: 1.6, rank: -1, get label() { return p.want ? RP.t('Close the door') : typeof p.locked === 'string' ? RP.t(p.locked) : RP.t('Open the door'); }, when: function () { return p.locked !== true; }, fn: function (who) { if (p.locked) { RP.emit('locked', r.id, p.name); return; } p.open(p.want ? 0 : 1, who.pos); } });
-      } else if (p.kind === 'roll' && q.i === 0) { a = r.at(q.at[0], 0, q.at[2]); b = RP.W.addBox({ x: a.x, z: a.z, y0: FLOOR, y1: FLOOR + q.h, hx: q.w ? q.w / 2 : 2.1, hz: 0.05, yaw: q.yaw + r.yaw, mat: 'metal', kind: 'door', room: r.id }); r.boxes.push(b); p.gate = b; }
+      } else if (p.kind === 'roll' && q.i === 0) { a = r.at(q.at[0], 0, q.at[2]); b = RP.W.addBox({ x: a.x, z: a.z, y0: r.fl, y1: r.fl + q.h, hx: q.w ? q.w / 2 : 2.1, hz: 0.05, yaw: q.yaw + r.yaw, mat: 'metal', kind: 'door', room: r.id }); r.boxes.push(b); p.gate = b; }
     },
     gone: function () { if (this.id) RP.Use.del(this.id); },
     step: function (dt) {
@@ -366,19 +366,19 @@
       else if (p.kind === 'slide') { p.move(p.q.dx * e, 0, 0); if (p.t === w) RP.W.navStale = true; }
       else if (p.kind === 'roll') {   // up the track and along under the ceiling
         var ph = p.q.h / p.q.n, s = p.q.at[1] + p.t * p.q.h, top = p.q.h - 0.16, R0 = 0.42, L = R0 * Math.PI / 2, y, z, a; if (s < top) { y = s; z = 0; a = 0; } else if (s < top + L) { a = (s - top) / R0; y = top + Math.sin(a) * R0; z = (1 - Math.cos(a)) * R0; } else { a = Math.PI / 2; y = top + R0; z = R0 + s - top - L; }
-        p.o = [0, y - p.q.at[1], z]; p.tl = a; p.lay(); if (p.gate) { p.gate.y0 = FLOOR + p.t * p.q.h; p.gate.off = p.t > 0.94; if ((p.t > 0.94) !== (was > 0.94)) RP.W.navStale = true; }
+        p.o = [0, y - p.q.at[1], z]; p.tl = a; p.lay(); if (p.gate) { p.gate.y0 = p.r.fl + p.t * p.q.h; p.gate.off = p.t > 0.94; if ((p.t > 0.94) !== (was > 0.94)) RP.W.navStale = true; }
       }
     }
   };
 
   // ------------------------------------------------------------------ the list
-  function Room(o) { this.def = o; this.id = o.id; this.pack = o.pack || o.id; this.st = 'far'; this.la = o.a == null ? 1 : o.a; this.lb = o.b == null ? 0 : o.b; this.ta = this.la; this.tb = this.lb; this.partL = []; this.parts = {}; this.points = {}; this.noWall = o.noWall; this.walls = []; this.side = [0, 0, 1]; if (o.at) { this.x = o.at.x; this.z = o.at.z; this.yaw = o.at.yaw; this.set = true; this.c = Math.cos(this.yaw); this.s = Math.sin(this.yaw); } }
+  function Room(o) { this.def = o; this.fl = FLOOR + (o.lift || 0); this.id = o.id; this.pack = o.pack || o.id; this.st = 'far'; this.la = o.a == null ? 1 : o.a; this.lb = o.b == null ? 0 : o.b; this.ta = this.la; this.tb = this.lb; this.partL = []; this.parts = {}; this.points = {}; this.noWall = o.noWall; this.walls = []; this.side = [0, 0, 1]; if (o.at) { this.x = o.at.x; this.z = o.at.z; this.yaw = o.at.yaw; this.set = true; this.c = Math.cos(this.yaw); this.s = Math.sin(this.yaw); } }
   Room.prototype = {
-    at: function (x, y, z) { return { x: this.x + x * this.c + z * this.s, y: y + FLOOR, z: this.z - x * this.s + z * this.c }; },
+    at: function (x, y, z) { return { x: this.x + x * this.c + z * this.s, y: y + this.fl, z: this.z - x * this.s + z * this.c }; },
     stairs: function (down) { var r = this, L = (this.def.stairs || []).map(function (q) { return r.at(q[0], 0, q[1]); }); return down ? L.reverse() : L; },
     loc: function (x, z) { var dx = x - this.x, dz = z - this.z; return { x: dx * this.c - dz * this.s, z: dx * this.s + dz * this.c }; },
     light: function (a, b, sec) { this.ta = a; this.tb = b; this.lv = sec ? 1 / sec : 1e9; },
-    has: function (x, z, y) { if (this.st !== 'in') return false; var q = this.loc(x, z); return q.x > this.vlo[0] - 0.1 && q.x < this.vhi[0] + 0.1 && q.z > this.vlo[2] - 0.25 && q.z < this.vhi[2] + 0.1 && q.x * this.side[0] + q.z * this.side[1] < this.side[2] + 0.1 && (y == null || y < this.vhi[1] + 0.4); }
+    has: function (x, z, y) { if (this.st !== 'in') return false; var q = this.loc(x, z); return q.x > this.vlo[0] - 0.1 && q.x < this.vhi[0] + 0.1 && q.z > this.vlo[2] - 0.25 && q.z < this.vhi[2] + 0.1 && q.x * this.side[0] + q.z * this.side[1] < this.side[2] + 0.1 && (y == null || y < this.vhi[1] + 0.25 + this.fl); }
   };
   var AS = {};
   X.add = function (o) { var r = X.all[o.id] = new Room(o); X.list.push(r); for (var k in o.as || {}) AS[k] = o.id + '.' + o.as[k]; return r; };
@@ -392,18 +392,27 @@
     });
   }
   // is this stretch of a wall a room's own front? Then the street puts no awning, sign or stall there (js/city/)
+  // def.lift: its floor is so many metres over the street (a platform over its track) · def.lazy: fn: it is fetched when that says so, or when somebody is put down in it, not whenever you pass
   // def.low: how high the view may stay in this room (m over the floor) while somebody drives in it, or a camera's place in it does. 0: no limit
-  X.low = function (p, c) { for (var i = 0; i < X.list.length; i++) { var r = X.list[i], q; if (!r.def.low || r.st !== 'in' || Math.abs(p.x - r.x) + Math.abs(p.z - r.z) > 40) continue; q = r.loc(c.x, c.z); if (r.bbox && q.z > -0.6 && q.z < r.bbox.max.z && q.x > r.bbox.min.x && q.x < r.bbox.max.x) return FLOOR + r.def.low; } return 0; };
+  X.low = function (p, c) { for (var i = 0; i < X.list.length; i++) { var r = X.list[i], q; if (!r.def.low || r.st !== 'in' || Math.abs(p.x - r.x) + Math.abs(p.z - r.z) > 40) continue; q = r.loc(c.x, c.z); if (r.bbox && q.z > -0.6 && q.z < r.bbox.max.z && q.x > r.bbox.min.x && q.x < r.bbox.max.x) return r.fl + r.def.low; } return 0; };
   X.front = function (x, z, d) { return X.list.some(function (r) { if (!r.box || Math.abs(x - r.x) + Math.abs(z - r.z) > 80) return false; var q = r.loc(x, z); return r.box.fronts.some(function (f) { var c = Math.cos(f.yaw), s = Math.sin(f.yaw), dx = q.x - f.x, dz = q.z - f.z; return Math.abs(dx * c - dz * s) < f.w / 2 && Math.abs(dx * s + dz * c) < (d || 1.5); }); }); };
   // ms a frame for bringing rooms in: more as you come up to the door, and all of it if you are already where the floor should be (one long frame beats an empty shell)
   function hurry(f) { var k = 1.5; X.list.forEach(function (r) { if (r.st !== 'coming' || !r.box) return; var q = r.loc(f.x, f.z), b = r.box; if (q.x > b.lo[0] && q.x < b.hi[0] && q.z > -1 && q.z < b.hi[2]) k = 400; else if (r.d < 45 && k < 3) k = 3; }); return k; }
   // may somebody be put down here? Not in a room that is still coming, nor in the street before one (RP.Game.go waits for this, with the picture dark)
-  X.settled = function (x, z) { return X.list.every(function (r) { if (!r.set || !r.box || r.st === 'in' || r.st === 'broken') return true; var q = r.loc(x, z), b = r.box; var w = q.z < 0 ? 25 : 2; return q.x < b.lo[0] - w || q.x > b.hi[0] + w || q.z < -30 || q.z > b.hi[2] + 2; }); };
+  X.settled = function (x, z) { return X.list.every(function (r) { if (!r.set || !r.box || r.st === 'in' || r.st === 'broken') return true; var q = r.loc(x, z), b = r.box; if (r.def.lazy && !r.asked2) { if (r.st === 'coming' || q.x < b.lo[0] || q.x > b.hi[0] || q.z < b.lo[2] || q.z > b.hi[2]) return true; r.asked2 = true; } var w = q.z < 0 && !r.noWall ? 25 : 2; return q.x < b.lo[0] - w || q.x > b.hi[0] + w || q.z < -30 || q.z > b.hi[2] + 2; }); };
   X.spot = function (name) { if (AS[name]) name = AS[name]; var i = String(name).indexOf('.'), r = i > 0 && X.all[name.slice(0, i)]; return r && r.points[name.slice(i + 1)] || null; };
   X.at = function (x, y, z) { return X.of(x, z, y); };   // the room this spot is in, or null
   X.ready = function (id) { return !!X.all[id] && X.all[id].st === 'in'; };
   X.busy = function () { return X.list.some(function (r) { return r.st === 'coming'; }) || jobs.length > 0; };
 
+  // in a room with no window or door on the street (noWall) the whole city is put away while the eye is in it: nobody can see it, and it is most of what is drawn
+  var OUT = /^(city|landmarks|beyond|screens|transit|crowd|cars|cars glass|cars shade|under shade|shop signs|iron glass|grass|yard-.*|river|streets-.*)$/, away = null;
+  function under() {
+    var c = RP.R.camera.position, r = null, i; for (i = 0; i < X.list.length; i++) if (X.list[i].noWall && X.list[i].st === 'in' && X.list[i].has(c.x, c.z, c.y)) r = X.list[i];
+    if (!r) { if (away) { away.forEach(function (o) { o.visible = true; }); away = null; } return; }
+    away = away || []; RP.R.scene.children.forEach(function (o) { if (o.visible && OUT.test(o.name || o.material && o.material.name || '')) { o.visible = false; if (away.indexOf(o) < 0) away.push(o); } });
+  }
+  X.under = function () { return !!away; };
   var tick = 0;
   RP.sys.add('rooms', {
     order: 70,
@@ -418,7 +427,7 @@
     frame: function (dt, sdt, on) {
       var f = RP.G.focus, i, r, best = null, bd = 60; if (!f) return;
       if (--tick < 0) {
-        tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (r.st === 'far' && r.d < NEAR && t && t.walls) come(r); else if (r.st === 'in' && r.d < FAR) openWall(r); else if ((r.st === 'in' || r.st === 'coming' || r.st === 'broken') && r.d > FAR) go(r); }
+        tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (r.st === 'far' && r.d < NEAR && t && t.walls && (!r.def.lazy || r.asked2 || r.def.lazy())) come(r); else if (r.st === 'in' && r.d < FAR) openWall(r); else if ((r.st === 'in' || r.st === 'coming' || r.st === 'broken') && r.d > FAR) { r.asked2 = false; go(r); } }
       }
       if (jobs.length) work(RP.G.loading || X.now ? 400 : hurry(f)); daylight(E.uRmD.value);
       for (i = 0; i < X.list.length; i++) {
@@ -426,7 +435,7 @@
         if (r.la !== r.ta || r.lb !== r.tb) { var k = (r.lv || 1e9) * dt; r.la = M.clamp(r.ta, r.la - k, r.la + k); r.lb = M.clamp(r.tb, r.lb - k, r.lb + k); }
         mixLight(r); var sh = r.d < 32; if (r.sh !== sh) { r.sh = sh; r.meshes.forEach(function (m) { m.castShadow = sh && (m.kind === 'S' || m.kind === 'V'); }); } if (r.def.frame) r.def.frame(r, dt);
       }
-      if (best) { E.uRmL.value.set(best.la * X.K.lamp, best.lb * X.K.lamp, 1); } useVol(best);
+      if (best) { E.uRmL.value.set(best.la * X.K.lamp, best.lb * X.K.lamp, 1); } useVol(best); under();
     }
   });
 })();

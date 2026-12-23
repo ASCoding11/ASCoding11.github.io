@@ -20,14 +20,14 @@
   function more(r, rows) {
     var g = r.navG || start(r), i, j, e = Math.min(g.nz, g.row + rows);
     // free floor: the room's own, the step in front of it, or street under the open sky. 2: with room to spare, 1: a tight fit
-    for (j = g.row; j < e; j++) for (i = 0; i < g.nx; i++) { var p = r.at(g.x0 + (i + 0.5) * S, 0, g.z0 + (j + 0.5) * S); g.ok[j * g.nx + i] = r.has(p.x, p.z, 0.65) || Math.abs(g.z0 + (j + 0.5) * S - r.vlo[2] + 0.45) < 0.5 || !(W.roofAt && W.roofAt(p.x, p.z) > 0.5) ? 2 : 0; }
+    for (j = g.row; j < e; j++) for (i = 0; i < g.nx; i++) { var p = r.at(g.x0 + (i + 0.5) * S, 0, g.z0 + (j + 0.5) * S); g.ok[j * g.nx + i] = r.has(p.x, p.z, 0.65) || Math.abs(g.z0 + (j + 0.5) * S - r.vlo[2] + 0.45) < 0.5 || !r.noWall && !(W.roofAt && W.roofAt(p.x, p.z) > 0.5) ? 2 : 0; if (r.def.nav && !r.def.nav(g.x0 + (i + 0.5) * S, g.z0 + (j + 0.5) * S)) g.ok[j * g.nx + i] = 0; }
     g.row = e; return e === g.nz;
   }
   function make(r) {
     more(r, 1e9); var g = r.nav = r.navG, ok = g.ok, i, j, k; r.navG = null;
     var c = r.at(g.x0 + g.nx * S / 2, 0, g.z0 + g.nz * S / 2), l = W.near(c.x, c.z, Math.hypot(g.nx, g.nz) * S / 2, _n), m = W.nearN;
     for (k = 0; k < m; k++) {
-      var b = l[k]; if (b.nocol || b.live || b.off || b.part && !b.part.locked || b.y0 > Y + 1.6 || b.y1 < Y + 0.4) continue;
+      var b = l[k]; if (b.nocol || b.live || b.off || b.part && !b.part.locked || b.y0 > r.fl + 1.6 || b.y1 < r.fl + 0.4) continue;
       var q = r.loc(b.x, b.z), a = b.yaw - r.yaw, cs = Math.cos(a), sn = Math.sin(a), ex = Math.abs(cs) * b.hx + Math.abs(sn) * b.hz + 0.45, ez = Math.abs(sn) * b.hx + Math.abs(cs) * b.hz + 0.45;
       var i1 = Math.min(g.nx - 1, Math.floor((q.x + ex - g.x0) / S)), j1 = Math.min(g.nz - 1, Math.floor((q.z + ez - g.z0) / S));
       for (j = Math.max(0, Math.floor((q.z - ez - g.z0) / S)); j <= j1; j++) for (i = Math.max(0, Math.floor((q.x - ex - g.x0) / S)); i <= i1; i++) {
@@ -93,15 +93,15 @@
   // ------------------------------------------------------------------ cover
   function cover(r, g) {
     var out = [], F = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-    function add(x, z, dx, dz, low, edge, box, o) { var c = cell(r, g, x, z); if (c < 0 || !g.ok[c]) return null; var p = { x: x, z: z, y: Y, dx: dx, dz: dz, low: low, edge: edge, box: box, room: r.has(x, z, 0.65) ? r.id : null, taken: null }; for (var k in o) p[k] = o[k]; out.push(p); return p; }
+    function add(x, z, dx, dz, low, edge, box, o) { var c = cell(r, g, x, z); if (c < 0 || !g.ok[c]) return null; var p = { x: x, z: z, y: r.fl, dx: dx, dz: dz, low: low, edge: edge, box: box, room: r.has(x, z, 0.65) ? r.id : null, taken: null }; for (var k in o) p[k] = o[k]; out.push(p); return p; }
     r.boxes.forEach(function (b) {
-      var h = b.y1 - Y; if (b.kind === 'door' || b.see || b.off || b.y0 > 0.5 || h < 0.8 || Math.max(b.hx, b.hz) < 0.3 || !b.cover && Math.max(b.hx, b.hz) > 2.5) return; var c = Math.cos(b.yaw), s = Math.sin(b.yaw);
+      var h = b.y1 - r.fl; if (b.kind === 'door' || b.see || b.off || b.y0 > r.fl + 0.35 || h < 0.8 || Math.max(b.hx, b.hz) < 0.3 || !b.cover && Math.max(b.hx, b.hz) > 2.5) return; var c = Math.cos(b.yaw), s = Math.sin(b.yaw);
       F.forEach(function (f) { var half = f[0] ? b.hz : b.hx, off = (f[0] ? b.hx : b.hz) + 0.36, n = Math.max(1, Math.floor(half * 2 / 1)); if (half < 0.28) return; for (var i = 0; i <= n; i++) { var u = (half - 0.12) * (2 * i / n - 1), lx = f[0] ? f[0] * off : u, lz = f[1] ? f[1] * off : u; add(b.x + lx * c + lz * s, b.z - lx * s + lz * c, -f[0] * c - f[1] * s, f[0] * s - f[1] * c, h < 1.45, i === 0 || i === n, b); } });
     });
     // beside each doorway, on both sides of the wall: a step across and they look through
     g.doors.forEach(function (d) { if (d.p.locked) return; [-1, 1].forEach(function (n) { [-1, 1].forEach(function (t) {
       var tx = d.nz * t, tz = -d.nx * t, a = d.w / 2 + 0.42, q = d.w / 2 - 0.22, x = d.x + d.nx * n * 0.5, z = d.z + d.nz * n * 0.5, c = cell(r, g, x + tx * q, z + tz * q); if (c < 0 || !g.ok[c]) return;
-      add(x + tx * a, z + tz * a, -d.nx * n, -d.nz * n, false, true, d.p.boxes[0][0], { door: d, fix: true, pk: { x: x + tx * q, z: z + tz * q, y: Y } });
+      add(x + tx * a, z + tz * a, -d.nx * n, -d.nz * n, false, true, d.p.boxes[0][0], { door: d, fix: true, pk: { x: x + tx * q, z: z + tz * q, y: r.fl } });
     }); }); });
     return out;
   }
