@@ -24,8 +24,8 @@ passed the jump check but have not all been looked at.
 
 - More kinds of New Yorker: couriers, doormen, street vendors, students, tourists, more old people, winter coats. The 44 there are repeat
   in a street of 100.
-- Close up: hats are smooth shapes, the ski mask looks like thin stretch cloth, some short hair is flaky, a wide open mouth is black
-  inside. The enforcer and the marksman wear the same uniform. Odell's beard is thin; Fenn wears shorts; Mara's hair is pale on the crown.
+- Close up: hats are smooth shapes, the ski mask looks like thin stretch cloth, a wide open mouth is black
+  inside. The enforcer and the marksman wear the same uniform. Odell's beard is thin; Fenn wears shorts.
 - Far away: nobody under an umbrella raises an arm, a coffee is a plain box, big hair is a smooth shape.
 
 ## People who are not on their way (`js/idlers.js`) and dogs (`js/dogs.js`)
@@ -46,8 +46,8 @@ takes pictures. Not good yet:
 
 ## Faces, hair and kinds
 
-- Under a street lamp skin still goes orange, and grey hair from 1.5 m is a little leafy (Odell). Nell has a dark smudge before the ear, Marlow a notch in the
-  hairline. The neck is a little darker than the face. New faces: look at every side view first, a coloured light in one of them stays on the nose.
+- The front edge of a bob is a hard line, like a cap's; a few strands stray across the face at an angle. nyf02 and nyf12 have moles from their photographs. nyf06 has a streaky patch at the side of
+  the neck. The neck is a little darker than the face. New faces: look at every side view first, a coloured light in one of them stays on the nose.
 - Kinds still missing: riders with a box on their back, somebody walking five dogs, street cleaners, cooks on a break, people dressed for the cold, students with
   backpacks, Hasidic and Muslim New Yorkers in their own dress (with care, not as a costume), wheelchairs and canes. All are adults of one or two builds.
 - `people-check`: "a walker from the crowd handed to the AI" failed in 2 of about 17 runs, cause unknown; it now prints who was near.

@@ -47,7 +47,7 @@ CAST.update({
     'dov':    dict(src='Adults/Male_Adult_03', face='id0226', hair='messy', hairc='#3a2c22'),
     'fenn':   dict(src='Adults/Female_Adult_12', face='b_id0363', hair=dict(like='curly', top=.06, sides=.045, nape=.035), hairc='#1a1310', bare=1),
     'hale':   dict(src='Professions/Business_Male_03', face='id0803', hair='back', hairc='#6f6a66'),
-    'marlow': dict(src='Professions/Medical_Female_02', face='b_id0564', hair=dict(like='bob', nape=.14, top=.25), hairc='#241812', skip=['stetoskop'], drop=[(.545, 0, .66, .036), (.572, .036, .605, .072)], bare=1, ops={'body': [dye((.17, .18, .21))]}),
+    'marlow': dict(src='Professions/Medical_Female_02', face='b_id0564', hair=dict(like='bob', nape=.075, sides=.15, top=.25), hairc='#241812', skip=['stetoskop'], drop=[(.545, 0, .66, .036), (.572, .036, .605, .072)], bare=1, slim=1, ops={'body': [dye((.17, .18, .21))]}),
 })
 # ---- New Yorkers: kind, body, face, hair, its colour, anything else. They get smaller pictures and a lighter face than the cast.
 BLACK, DARK, BROWN, CHEST, SAND, BLOND, GREY, SILVER, WHITE_, RED = '#15110f', '#1f1612', '#33231a', '#4a3021', '#6b5138', '#8f7248', '#6d6a67', '#8d8a86', '#b5b2ad', '#4d1f12'
@@ -82,18 +82,18 @@ NY = [
     # women
     ('nyf01', A_ + 'Female_Adult_01', 'b_id1234', 'tied', DARK, dict(bare=1)),
     ('nyf02', A_ + 'Female_Adult_02', 'b_id0672', 'short', CHEST, dict(bare=1)),
-    ('nyf03', A_ + 'Female_Adult_03', 'id0195', dict(like='curly', top=.12, sides=.11, nape=.09), DARK, dict(bare=1)),
+    ('nyf03', A_ + 'Female_Adult_03', 'id0195', dict(like='curly', top=.085, sides=.07, nape=.055), DARK, dict(bare=1, slim=1, yoke=1)),
     ('nyf04', A_ + 'Female_Adult_04', 'b_id0552', 'buzz', BROWN, dict(bare=1)),
     ('nyf05', A_ + 'Female_Adult_05', 'id0237', 'bob', DARK, dict(bare=1)),
-    ('nyf06', A_ + 'Female_Adult_08', 'b_id1271', 'wavy', CHEST, dict(bare=1)),
+    ('nyf06', A_ + 'Female_Adult_08', 'b_id1271', 'wavy', CHEST, dict(bare=1, slim=1, yoke=1)),
     ('nyf07', A_ + 'Female_Adult_09', 'b_id1067', 'bob', BLOND, {}),
     ('nyf08', A_ + 'Female_Adult_11', 'b_id0191', 'coils', BLACK, dict(bare=1)),
     ('nyf09', A_ + 'Female_Adult_13', 'id0246', dict(like='curly', top=.07, sides=.06, nape=.05), BROWN, dict(bare=1)),
     ('nyf10', A_ + 'Female_Adult_14', 'b_id0471', dict(like='curly', top=.06, sides=.05, nape=.04), GREY, dict(bare=1)),
-    ('nyf11', A_ + 'Female_Adult_15', 'id0390', 'bob', BROWN, {}),
+    ('nyf11', A_ + 'Female_Adult_15', 'id0390', 'bob', BROWN, dict(slim=1)),
     ('nyf12', A_ + 'Female_Adult_17', 'b_id0071', 'long', BROWN, dict(bare=1)),
     ('nyf13', P_ + 'Business_Female_01', 'b_id1306', dict(like='afro', top=.045), BLACK, {}),
-    ('nyf14', P_ + 'Business_Female_02', 'id0610', 'bob', BLACK, {}),
+    ('nyf14', P_ + 'Business_Female_02', 'id0610', 'bob', BLACK, dict(slim=1)),
     ('nyf15', P_ + 'Business_Female_03', 'b_id0461', dict(like='curly', top=.06, sides=.05, nape=.03), BROWN, dict(bare=1)),
     ('nyf16', P_ + 'Business_Female_04', 'id0450', 'bob', BLACK, dict(bare=1)),
     ('nyf17', P_ + 'Construction_Female_01', 'b_id1129', 'tied', GREY, {}),
