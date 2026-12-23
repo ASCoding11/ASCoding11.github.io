@@ -119,7 +119,7 @@
   // ------------------------------------------------------------------ the one material
   var HEAD = [
     'attribute vec4 aux; uniform highp sampler2D tCar; uniform highp sampler2D tMat; uniform float uNight; flat varying float vNum; flat varying ivec2 vHit;',
-    'varying vec4 vCol; varying vec4 vSurf; varying vec4 vPos; varying vec3 vGlow; varying vec2 vDent;',
+    'varying vec4 vCol; varying vec4 vSurf; varying vec4 vPos; varying vec3 vGlow; varying vec2 vDent; varying vec3 vON;',
     'vec4 carAt(int row, int k){ return texelFetch(tCar, ivec2(k, row), 0); }'
   ].join('\n');
   // what a lamp group shines with now
@@ -153,7 +153,7 @@
         '  int row = int(getIndirectIndex(gl_DrawID)), mi = int(aux.x + 0.5); ivec2 mr = ivec2(0, mi); vec4 m0 = texelFetch(tMat, mr, 0), m1 = texelFetch(tMat, mr + ivec2(1, 0), 0), c0 = carAt(row, 0), c3 = carAt(row, 3);',
         '  vec3 lp = position * ' + SC.toFixed(6) + '; float dam = 0.0; int nd = int(c3.w + 0.5); if (nd > 0) { bool pl = m1.z > 12.5 && m1.z < 16.5; vec3 at = pl ? vec3(0.0, lp.yz) : lp, dp = lp + dented(at, row, nd, dam) - at; if (pl) dp.z += sign(lp.z) * 0.035 * dam; transformed = dp / ' + SC.toFixed(6) + '; }',
         '  int part = int(aux.w + 0.5); bool gone = part > 0 && ((int(c3.z + 0.5) >> part) & 1) == 1;',
-        '  vCol = vec4(mi == 0 ? c0.rgb : m0.rgb, m1.z); vSurf = vec4(m0.a, m1.x, m1.y, aux.y / 255.0); vPos = vec4(lp, aux.z / 255.0); vDent = vec2(dam, fract(c0.a)); vNum = floor(c0.a); vHit = ivec2(row, nd);',
+        '  vCol = vec4(mi == 0 ? c0.rgb : m0.rgb, mi == 0 ? m1.z - 1.0 : m1.z); vON = normal; vSurf = vec4(m0.a, m1.x, m1.y, aux.y / 255.0); vPos = vec4(lp, aux.z / 255.0); vDent = vec2(dam, fract(c0.a)); vNum = floor(c0.a); vHit = ivec2(row, nd);',
         '  bool burnt = c3.z > 511.5; if (burnt) { vDent.y = -1.0; vSurf.yz = vec2(0.0); if (vCol.a > 12.5 && vCol.a < 15.5) { vCol.a = 0.0; vSurf.w = 1.0; } }',
         clear ? '  vGlow = vec3(0.0); if (gone) transformed = vec3(0.0);' : '  vGlow = gone ? vec3(0.0) : glowOf(int(m1.z + 0.5), row, m0.rgb); if (gone) { vCol.rgb *= 0.25; vSurf.x = 0.7; vSurf.z = 0.0; }'].join('\n'));
   }
@@ -167,11 +167,33 @@
     'float ch(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }',
     'float cn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(ch(i), ch(i + vec3(1,0,0)), f.x), mix(ch(i + vec3(0,1,0)), ch(i + vec3(1,1,0)), f.x), f.y), mix(mix(ch(i + vec3(0,0,1)), ch(i + vec3(1,0,1)), f.x), mix(ch(i + vec3(0,1,1)), ch(i + vec3(1,1,1)), f.x), f.y), f.z); }'
   ].join('\n');
+  // what the player's own car wears (C.dress, js/garage.js): paint that shifts, fades and glitters, and a livery laid on from the side and the
+  // top in the car's own metres. One car at a time, by its row
+  var OWN = { uOwn: { value: -1 }, tOwn: { value: null } }; ['A', 'B', 'C', 'D', 'K', 'F', 'S', 'U', 'L'].forEach(function (k) { OWN['uO' + k] = { value: new T.Vector4() }; });
+  var WEAR0 = ['varying vec3 vON; uniform int uOwn; uniform sampler2D tOwn; uniform vec4 uOA, uOB, uOC, uOD, uOK, uOF, uOS, uOU, uOL; uniform float uOwnT;',
+    'float oh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }'].join('\n');
+  var WEAR = ['if (vHit.x == uOwn && vCol.a < -0.5 && vDent.y >= 0.0) {',
+    '  vec3 p = vPos.xyz, n = abs(vON), c = uOA.rgb, l3; float f = 1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), z = p.z / uOD.x + 0.5, y = clamp((p.y - uOD.z) / (uOD.y - uOD.z), 0.0, 1.0), far = 1.0 - smoothstep(12.0, 34.0, length(vViewPosition)), e2 = 0.0;',
+    '  vec2 q = n.x > max(n.y, n.z) ? p.zy : n.y > n.z ? p.zx : p.xy; c = mix(c, uOB.rgb, uOK.x * smoothstep(0.12, 0.85, f + uOK.y * sin(z * 6.2 + y * 2.2)));',
+    '  if (uOF.z > 0.5) { float h = 0.7 + 0.045 * sin(p.z * 5.0 + uOwnT * 0.9) + 0.025 * sin(p.z * 11.0 - uOwnT * 0.7), hy = p.y / uOD.w, l = n.y > max(n.x, n.z) ? 1.0 : hy - h, w = fwidth(hy) + 0.01; c = mix(uOC.rgb * (0.75 + 0.5 * hy), c, smoothstep(-w, w, l)); c = mix(c, vec3(0.85), smoothstep(0.065 + w, 0.065 - w, abs(l - 0.03))); }',
+    '  else c = mix(c, uOC.rgb, uOK.z * (1.0 - smoothstep(0.02, 0.62, y)));',
+    '  if (uOK.w > 0.0) { vec2 g = q * 260.0; float s = oh(floor(g)); s = smoothstep(0.86, 1.0, s) * (0.35 + 0.65 * fract(s * 57.0 + f * 5.0)) * (1.0 - smoothstep(0.3, 1.0, max(fwidth(g.x), fwidth(g.y)))); c += (uOB.rgb * 0.5 + 0.1) * s * uOK.w; }',
+    '  if (uOF.x > 0.5) { vec2 g = q * 11.0, i = floor(g); float s = oh(i), t = 0.55 + 0.45 * sin(uOwnT * 1.6 + s * 40.0), r = length(fract(g) - vec2(oh(i + 3.1), oh(i + 7.7)) * 0.6 - 0.2); totalEmissiveRadiance += vec3(0.8, 0.85, 1.0) * step(0.62, s) * t * smoothstep(0.07, 0.02, r) * far; }',
+    '  float sweep = fract(uOwnT * 0.16) * 2.4 - 0.7, gl = exp(-pow(abs(z + y * 0.22 - sweep) * 9.0, 2.0)); if (uOF.y > 0.5) c += vec3(1.0, 0.8, 0.45) * gl * 0.25;',
+    '  if (uOS.x >= 0.0) { metalnessFactor = uOS.x * (1.0 - cDirt); roughnessFactor = mix(uOS.y, 0.92, max(cGap, cDirt * 0.8)); }',
+    '  if (uOL.x > 0.5) { vec2 uv = vec2(p.z / uOU.x + 0.5, 0.0); if (n.x > max(n.y, n.z)) uv.y = 1.0 - (uOU.y - p.y) / uOU.x; else { uv.y = 1.0 - (uOU.z + p.x) / uOU.x; if (n.z > n.y) uv.x = sign(vON.z) * (uOD.x * 0.5 - abs(p.y - uOD.w)) / uOU.x + 0.5; }',
+    '    vec4 t = texture2D(tOwn, uv); l3 = pow(t.rgb / max(t.a, 0.01), vec3(2.2)); float br = smoothstep(0.22, 0.5, max(l3.r, max(l3.g, l3.b))); c = mix(c, l3, t.a); totalEmissiveRadiance += l3 * br * uOL.y * t.a * (0.10 + (uOF.w > 0.5 ? gl * 0.5 : 0.0)) * (1.0 - 0.8 * cDirt);',
+    '    metalnessFactor = mix(metalnessFactor, uOL.z * br * 0.8, t.a); roughnessFactor = mix(roughnessFactor, 0.32 - uOL.z * br * 0.1, t.a); }',
+    '  diffuseColor.rgb = mix(c * 0.72, vec3(0.125, 0.112, 0.094), cDirt * 0.72) * mix(1.0, 0.80, 1.0 - smoothstep(0.1, 0.9, vSurf.w)) * (1.0 - 0.94 * cGap); }'].join('\n');
+  C.dressed = function () { return OWN.uOwn.value; };   // (its row: tests)
+  C.dress = function (h, o) {
+    if (!h || h.i < 0) { OWN.uOwn.value = -1; return; } var v = function (k, a) { OWN['uO' + k].value.set(a[0], a[1], a[2] || 0, a[3] || 0); }; OWN.uOwn.value = h.i; v('A', o.a); v('B', o.b); v('C', o.c); v('D', o.dim); v('K', o.k); v('F', o.fx); v('S', o.surf); v('U', o.uv); v('L', o.lay); OWN.tOwn.value = o.map || glyphs();
+  };
   // the paint's bump from its gaps and dents: h is a height in metres
   var BUMP = 'vec3 bumped(vec3 n, vec3 vp, float h){ vec3 sx = dFdx(vp), sy = dFdy(vp), r1 = cross(sy, n), r2 = cross(n, sx); float d = dot(sx, r1); vec3 g = sign(d) * (dFdx(h) * r1 + dFdy(h) * r2); return normalize(abs(d) * n - g); }';
   function frag(sh, clear) {
     var q = RP.R.qname, mirror = q !== 'low' && RP.CityLight.MIRROR;
-    sh.fragmentShader = FHEAD + '\n' + HOLLOW + '\n' + BUMP + '\n' + sh.fragmentShader
+    sh.fragmentShader = FHEAD + '\n' + (clear ? '' : WEAR0 + '\n') + HOLLOW + '\n' + BUMP + '\n' + sh.fragmentShader
       .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + (mirror ? RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR : ''))
       .replace('#include <color_fragment>', clear ? '#include <color_fragment>\n diffuseColor.rgb = vCol.rgb;' : ['#include <color_fragment>',
         '  { float w = max(fwidth(vSurf.w), 1e-4), g = vSurf.w * 0.012; cGap = clamp((0.17 - vSurf.w) / w + 0.5, 0.0, 1.0) * min(1.0, 0.34 / w); float soft = 1.0 - smoothstep(0.1, 0.9, vSurf.w);',
@@ -182,6 +204,7 @@
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(vSurf.x, 0.92, ' + (clear ? '0.0' : 'max(cGap, cDirt * 0.8)') + ');')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vSurf.y' + (clear ? '' : ' * (1.0 - 0.8 * cDirt)') + ';')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (clear ? '' : '  { float s = vCol.a > 12.5 && vCol.a < 15.5 ? 1.0 : clamp(vSurf.w, 0.0, 1.0); float h = -0.0016 * (1.0 - s) * (1.0 - s) * (1.0 - s); if (vHit.y > 0 && s > 0.0) h += hollow(vPos.xyz, vHit.x, vHit.y) + 0.006 * vDent.x * (cn(vPos.xyz * 21.0) + 0.5 * cn(vPos.xyz * 47.0)); if (s < 1.0 || vHit.y > 0) normal = bumped(normal, -vViewPosition, h); }'))
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + (clear ? '' : '\n' + WEAR))
       .replace('#include <clearcoat_normal_fragment_begin>', '#include <clearcoat_normal_fragment_begin>\n#ifdef USE_CLEARCOAT\n clearcoatNormal = normal;\n#endif')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vGlow;')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>' + (clear ? '' : '\n material.clearcoat = vSurf.z * (1.0 - cGap) * (1.0 - 0.85 * cDirt) * (1.0 - 0.5 * vDent.x);'))
@@ -199,7 +222,7 @@
     var m = new T.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.035, specularIntensity: clear ? 1 : 0.5 }); m.name = clear ? 'car-glass' : 'car';
     if (clear) { m.transparent = true; m.depthWrite = false; m.clearcoat = 0; m.premultipliedAlpha = true; }
     m.onBeforeCompile = function (sh) {
-      Object.assign(sh.uniforms, RP.Sky.U, { tCar: { value: tCar }, tMat: { value: tMat }, tGlyph: { value: glyphs() }, uNight: RP.nightU }); vert(sh, clear); frag(sh, clear);
+      Object.assign(sh.uniforms, RP.Sky.U, { tCar: { value: tCar }, tMat: { value: tMat }, tGlyph: { value: glyphs() }, uNight: RP.nightU }, clear ? null : OWN, clear ? null : { uOwnT: RP.windU }); vert(sh, clear); frag(sh, clear);
       // glass: what it mirrors is added over the car behind it, and it hides as much as it is dark. The shade on the road is only dark
       if (clear) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', [
         '  float c1 = clamp(abs(dot(geometryNormal, geometryViewDir)), 0.0, 1.0), fr = 0.04 + 0.96 * pow(1.0 - c1, 5.0), kind = vCol.a, al;',
