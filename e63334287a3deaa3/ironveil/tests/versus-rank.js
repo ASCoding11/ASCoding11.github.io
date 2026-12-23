@@ -1,0 +1,35 @@
+/* WWII Frontline: Warzone: a rank's badge and title by a player's name (js/record.js, js/mp.js), two players and the computer's soldiers on a stand-in
+   database (fakedb.js). SHOTS=<folder> also takes pictures.
+     BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-rank.js */
+const { chromium } = require('playwright');
+const URL = (process.env.BASE || 'http://localhost:8765') + '/e63334287a3deaa3/warzone/?map=hamlet', DB = require('./fakedb.js')(), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok ? '  ok   ' : '  FAIL ') + s + (ok || x === undefined ? '' : ': ' + JSON.stringify(x))); };
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'] }), errs = [];
+  const open = async (uid, name, points, size, lang) => { const p = await (await browser.newContext({ viewport: size })).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
+    await p.addInitScript(([uid, db, points, lang]) => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:mprecord')) localStorage.setItem('ironveil:mprecord', JSON.stringify({ v: 1, m: 3, p: points }));
+      localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} }));
+      const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script, points, lang]);
+    await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await p.goto(URL); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await p.evaluate((n) => { document.getElementById('mp-name').value = n; document.getElementById('mp-code').value = '7301'; document.getElementById('mp-go').click(); }, name); await p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 90000 }); return p; };
+  const until = async (p, f, ms) => { try { await p.waitForFunction(f, null, { timeout: ms || 30000 }); return true; } catch (e) { return false; } }, shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/rank-' + n + '.png', timeout: 90000 }); };
+  const names = (p, q) => p.evaluate((q) => [...document.querySelectorAll(q + ' svg.rk')].map((e) => e.getAttribute('aria-label')), q);
+  console.log('WWII Frontline: Warzone, ranks beside names');
+  const a = await open('ua', 'Alder', 3100, { width: 1366, height: 768 }), b = await open('ub', 'Birch', 41000, { width: 390, height: 844 }, 'es');
+  check(await until(a, () => /Birch/.test(document.getElementById('mp-room').innerText)), 'both are in the room'); await sleep(800);
+  { const l = (await names(a, '#mp-room')).sort(); check(l.join() === 'Colonel,Sergeant', 'the room shows both ranks', l); } { const l = (await names(b, '#mp-room')).sort(); check(l.join() === 'Coronel,Sargento', 'the other sees them too, in his own language', l); }
+  await shot(a, 'room'); await shot(b, 'room-phone');
+  DB.write([['rooms/mo-7301/players/uz', { n: 'Zeder', j: Date.now(), tm: 1, sz: 4, bt: 1, hv: 1, mp: 'hamlet', ts: Date.now() }], ['rooms/mo-7301/players/uy', { n: 'Yew', j: Date.now(), tm: 0, sz: 4, bt: 1, hv: 1, mp: 'hamlet', rk: 'x<b>', ts: Date.now() }]]); await until(a, () => /Zeder/.test(document.getElementById('mp-room').innerText) && /Yew/.test(document.getElementById('mp-room').innerText));
+  check((await names(a, '#mp-room')).length === 2, 'a row with no rank, or an odd one, shows none', await names(a, '#mp-room')); DB.write([['rooms/mo-7301/players/uz', null], ['rooms/mo-7301/players/uy', null]]); await sleep(500);
+  await b.evaluate(() => document.getElementById('mp-swap').click()); await until(a, () => /Birch/.test(document.getElementById('mp-t1').innerText)); await sleep(500);
+  await a.evaluate(() => document.getElementById('mp-start').click()); for (const p of [a, b]) await p.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 120000 }); await sleep(3000);
+  await a.evaluate(() => { MO.mp._.protect(0); MO.player.god = false; }); await b.evaluate(() => { const _ = MO.mp._; _.protect(0); });
+  await b.evaluate(() => { const P = MO.player; P.god = false; MO.mp._.botGotMe('ua', 900, 'rifle', P.pos.x + 9, P.pos.z + 9); });
+  await until(b, () => document.getElementById('mp-dead').classList.contains('on'), 10000); check((await names(b, '#mp-dead')).join() === 'Sargento', 'the card when he falls has the rank of the one who got him', await names(b, '#mp-dead')); await shot(b, 'fell-phone');
+  check(await until(a, () => document.querySelectorAll('#mp-feed svg.rk').length >= 2, 6000), 'the list of who got whom has both badges', await names(a, '#mp-feed')); await shot(a, 'feed');
+  await a.evaluate(() => { MO.mp.me.k = 9; const c = MO.mp._.sc(); c[MO.mp.me.tm] = 30; }); check(await until(a, () => MO.mp.state === 'over', 30000), 'the match ends'); await sleep(900);
+  { const l = await names(a, '#mp-ob'); check(l.length >= 1 && l.length <= 2 && l.indexOf('Sergeant') >= 0, 'the table has the badges of the players and none for the computer', l); } await shot(a, 'over');
+  await a.evaluate(() => { const R = MO.mp.record, o = R.read(); o.p = 4790; R.write(o); R.start(); R.finish({ k: 5, d: 1, won: true, map: 'hamlet', real: true }); R.results(document.getElementById('mp-rc2')); }); check(/Promoted to Staff Sergeant/i.test(await a.evaluate(() => document.getElementById('mp-rc2').innerText)), 'going up a rank is said on the last screen', await a.evaluate(() => document.getElementById('mp-rc2').innerText)); await shot(a, 'up');
+  if (process.env.SHOTS) { await a.evaluate(() => { const d = document.createElement('div'); d.id = 'bdg'; d.style.cssText = 'position:fixed;inset:0;z-index:999;background:#0b0d0f;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:40px;font:20px sans-serif'; MO.mp.record.RANKS.forEach((r, i) => { const c = document.createElement('div'); for (const z of [96, 18]) { const e = MO.mp.record.badge(i); e.style.width = e.style.height = z + 'px'; c.appendChild(e); } c.append(r[1]); d.appendChild(c); }); document.body.appendChild(d); }); await shot(a, 'badges'); }
+  check(!errs.length, 'no errors on either page', errs); await browser.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);
+})().catch((e) => { console.log(e); process.exit(1); });
