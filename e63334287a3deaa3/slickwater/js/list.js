@@ -164,6 +164,7 @@
       city/landmarks/mideast-lex2
       city/landmarks/lowereastdata
       city/landmarks/lowereast
+      city/landmarks/lowereastown
       city/landmarks/mideast-corners
       city/landmarks/walls`,
 

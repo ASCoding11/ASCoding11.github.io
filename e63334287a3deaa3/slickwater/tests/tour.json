@@ -442,6 +442,9 @@
 {"area": "downtown", "name": "The school square on West Street", "at": [128, 1.7, 5055, 338, -2]},
 {"area": "downtown", "name": "Painted sheds at the Trade Center", "at": [500, 1.7, 5530, 70, 6]},
 {"area": "downtown", "name": "The painted wall on Chambers Street", "at": [250, 1.7, 5068, 290, 2]},
+{"area": "lower east side", "name": "the shops in the bridge's vaults", "at": [1735, 1.7, 4590, -150, 6]},
+{"area": "lower east side", "name": "Delancey and Essex, the new blocks", "at": [1915, 1.7, 3925, 140, 18]},
+{"area": "lower east side", "name": "Mott and Canal, the merchants' hall", "at": [1322, 1.7, 4480, -150, 20]},
 {"end": "add your views above this line, one a line, each with a comma"},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

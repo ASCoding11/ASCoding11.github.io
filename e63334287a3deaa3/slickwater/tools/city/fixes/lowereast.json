@@ -1,0 +1,16 @@
+[
+ {"name":"Knickerbocker Village, 1 of 10: one estate in one brick, no shops in fancy stone","at":[1749.4,4952.0],"form":"postwar","mat":"lightbrown","floors":13,"ground":3.4,"trim":1,"dark":1},
+ {"name":"Knickerbocker Village, 2 of 10: one estate in one brick, no shops in fancy stone","at":[1716.3,4975.4],"form":"postwar","mat":"lightbrown","floors":13,"ground":3.4,"trim":1,"dark":1},
+ {"name":"Knickerbocker Village, 3 of 10: one estate in one brick, no shops in fancy stone","at":[1781.6,4976.6],"form":"postwar","mat":"lightbrown","floors":13,"ground":3.4,"trim":1,"dark":1},
+ {"name":"Knickerbocker Village, 4 of 10: one estate in one brick, no shops in fancy stone","at":[1737.1,5013.5],"form":"postwar","mat":"lightbrown","floors":13,"ground":3.4,"trim":1,"dark":1},
+ {"name":"Knickerbocker Village, 5 of 10: one estate in one brick, no shops in fancy stone","at":[1802.6,5014.2],"form":"postwar","mat":"lightbrown","floors":13,"ground":3.4,"trim":1,"dark":1},
+ {"name":"Knickerbocker Village, 6 of 10: one estate in one brick, no shops in fancy stone","at":[1771.7,5041.1],"form":"postwar","mat":"lightbrown","floors":13,"ground":3.4,"trim":1,"dark":1},
+ {"name":"Knickerbocker Village, 7 of 10: one estate in one brick, no shops in fancy stone","at":[1822.5,4947.2],"form":"postwar","mat":"lightbrown","floors":13,"ground":3.4,"trim":1,"dark":1},
+ {"name":"Knickerbocker Village, 8 of 10: one estate in one brick, no shops in fancy stone","at":[1805.8,4912.3],"form":"postwar","mat":"lightbrown","floors":13,"ground":3.4,"trim":1,"dark":1},
+ {"name":"Knickerbocker Village, 9 of 10: one estate in one brick, no shops in fancy stone","at":[1849.8,4972.4],"form":"postwar","mat":"lightbrown","floors":13,"ground":3.4,"trim":1,"dark":1},
+ {"name":"Knickerbocker Village, 10 of 10","at":[1841.1,4887.9],"form":"postwar","mat":"lightbrown","floors":13,"ground":3.4,"trim":1,"dark":1},
+ {"name":"Grand Street towers of 1973, Broome St: three alike","at":[2218.7,4078.6],"form":"postwar","mat":"tan","floors":26,"ground":4,"trim":1,"dark":1,"bal":1},
+ {"name":"Grand Street towers of 1973, Grand St, west: three alike","at":[2334.8,4015.4],"form":"postwar","mat":"tan","floors":26,"ground":4,"trim":1,"dark":1,"bal":1},
+ {"name":"Grand Street towers of 1973, Grand St, east: three alike","at":[2363.0,4061.8],"form":"postwar","mat":"tan","floors":26,"ground":4,"trim":1,"dark":1,"bal":1},
+ {"name":"the co-operative houses on Grand St (1930), red brick like their neighbours","at":[2434.1,3993.1],"form":"postwar","mat":"red","floors":11,"ground":3.6,"trim":1,"dark":0}
+]
