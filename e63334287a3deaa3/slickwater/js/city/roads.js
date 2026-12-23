@@ -10,14 +10,16 @@
  *                   the far side of the crossing (stop lines are 1.3 m further), ok: true where traffic may go, cut: true when no street leads there,
  *                   kind: 'street' | 'highway' | 'ramp' | 'deck' (bridges, viaducts) | 'park' (Central Park's drives) }
  *   RP.Roads.N[i]   a junction: { i, x, z, y, e: [numbers of its pieces of street], sig: true when it has lights }
+ *   RP.Roads.cuts   where the four bridges are shut, over the middle of the East River: [{ name, e, s: metres along it, x, y, z, yaw: the way across, hw: half its width }]
+ *   over(x, z)      how many metres past that line a place is (below 0: on Manhattan's side, where the whole game happens). Streets beyond have e.far
  *   RP.Roads.decks  the bridges and viaducts: { name, style, rail, hw: half their width, e: its piece of street }
  *
  *   near(x, z, r)          the pieces of street within r metres, nearest first: [{ e, s: metres along it, d: metres from its middle }]
  *   at(e, s, off, out)     s metres along e and off metres to the right of its middle, facing from a to b: { x, y, z, yaw }
  *   lane(e, dir, n)        how far to the right of the middle lane n runs (0: the one nearest the middle), dir 1: a to b, -1: b to a
  *   next(e, dir)           where you can go on at the end of e: [{ e, dir, turn: -1 left … 0 straight on … 1 right (sine) , back }]
- *   snap(x, z, yaw)        the lane nearest a place that goes most nearly that way (yaw may be left out): { e, s, dir, n, off, x, y, z, yaw }
- *   route(x0, z0, x1, z1)  the way there by car, keeping to one-way streets: { P: [x, z ...], L: metres, E: [[e, dir] ...] } or null
+ *   snap(x, z, yaw, r, y)  the lane nearest a place that goes most nearly that way (yaw may be left out): { e, s, dir, n, off, x, y, z, yaw }; y: how high you are, so that the road above or below isn't taken for yours
+ *   route(x0, z0, x1, z1, y0, y1)  the way there by car (the heights may be left out), keeping to one-way streets: { P: [x, z ...], L: metres, E: [[e, dir] ...] } or null
  *   name(x, z)             the street you're in: 'Broadway'. corner(x, z): 'Broadway & W 45 St'
  *   ends(e, dir)           what waits at the end of e going dir: 'lights' | 'stop' | '' (nothing: go on, or give way when turning)
  *   signal(n, e, t)        what the lights of junction n show to traffic that comes along e at time t (RP.G.time): 'go' | 'amber' | 'stop',
@@ -54,6 +56,21 @@
         }
       }
     });
+    edge();
+  }
+
+  // ------------------------------------------------------------------ where the game ends
+  // Everything happens on Manhattan. The edge is the middle of the East River (z, x of the line, from uptown to the harbour); the bridges are shut where they cross it, so nobody drives on
+  // them (ok is false), nor on the ramps that lead nowhere else, nor beyond. js/city/edges.js puts up what shuts them and turns boats and swimmers round.
+  var EDGE = [-5376, 2070, -4992, 2045, -4480, 2055, -4352, 1990, -4224, 1935, -4096, 1950, -3968, 2015, -3840, 2215, -3712, 2270, -3584, 2400, -3328, 2420, -3200, 2345, -2944, 2290, -2688, 2260, -2304, 2230, -1920, 2195, -1536, 2150, -1152, 2100, -768, 2070, -512, 2050,
+    -256, 2035, 128, 2030, 512, 2015, 768, 1990, 896, 2005, 1152, 2110, 1408, 2215, 1536, 2295, 1664, 2285, 1920, 2380, 2048, 2485, 2176, 2735, 2304, 2820, 2560, 2925, 2816, 3020, 3072, 3110, 3328, 3190, 3584, 3255, 3840, 3295, 4096, 3335, 4224, 3310, 4352, 3200, 4480, 3085,
+    4608, 2925, 4736, 2750, 4864, 2420, 4992, 2270, 5120, 2120, 5248, 1965, 5376, 1880, 5504, 1820, 5632, 1815, 5760, 1880, 5888, 1760, 6016, 1680, 6272, 1600, 6528, 1500, 7168, 1500], RAMPS = [10768, 10769, 10787, 10788];
+  R.over = function (x, z) { var i = 0, n = EDGE.length - 4; while (i < n && z > EDGE[i + 2]) i += 2; var t = M.clamp((z - EDGE[i]) / (EDGE[i + 2] - EDGE[i]), 0, 1); return x - EDGE[i + 1] - (EDGE[i + 3] - EDGE[i + 1]) * t; };
+  function edge() {
+    R.cuts = []; R.E.forEach(function (e) {
+      if (e.P[0] < 1450 && e.P[e.P.length - 2] < 1450) return; var a = R.over(e.P[0], e.P[1]), b = R.over(e.P[e.P.length - 2], e.P[e.P.length - 1]); if (a > 0 && b > 0) { e.far = true; e.ok = false; return; }
+      if (a <= 0 && b > 0 && e.deck) { var s = 0, p = { x: 0, y: 0, z: 0, yaw: 0 }; while (s < e.L && R.over(R.at(e, s, 0, p).x, p.z) < 0) s += 2; e.shut = s; e.ok = false; R.cuts.push({ name: e.name, e: e, s: s, x: p.x, y: p.y, z: p.z, yaw: p.yaw, hw: e.deck.hw }); }
+    }); RAMPS.forEach(function (i) { R.E[i].ok = false; });
   }
 
   // the nearest point of each piece within r: _hit collects them, one for each piece
@@ -87,13 +104,13 @@
     return l;
   };
   function linked(h) { return !h.e.cut; }
-  R.snap = function (x, z, yaw, r) {
+  R.snap = function (x, z, yaw, r, y) {   // (y: how high you are; a road more than 4 m above or below it only counts when there is no other)
     var L = R.near(x, z, r || 45).filter(linked), b = null, bs = 1e9; if (!L.length && !r) L = R.near(x, z, 160).filter(linked); if (!L.length && !r) L = R.near(x, z, 500).filter(linked);
     for (var i = 0; i < L.length; i++) {
-      var h = L[i], e = h.e, y = Math.atan2(sU[h.k], sV[h.k]); if (h.d > bs) break;
+      var h = L[i], e = h.e, a = Math.atan2(sU[h.k], sV[h.k]), up = y != null && Math.abs((e.Y ? R.at(e, h.s, 0, _d).y : 0) - y) > 4 ? 60 : 0; if (h.d > bs) break;
       [1, -1].forEach(function (dir) {
-        var l = dir > 0 ? e.f : e.r, c = yaw == null ? 1 : Math.cos(yaw - (dir > 0 ? y : y + Math.PI));
-        for (var n = 0; n < l.length; n++) { var d = Math.abs(h.side - l[n]) + Math.max(0, h.d - Math.abs(h.side)) + (1 - c) * 9 + (e.kind === 'park' ? 6 : 0); if (d < bs) { bs = d; b = { e: e, s: h.s, dir: dir, n: n, off: l[n] }; } }
+        var l = dir > 0 ? e.f : e.r, c = yaw == null ? 1 : Math.cos(yaw - (dir > 0 ? a : a + Math.PI));
+        for (var n = 0; n < l.length; n++) { var d = Math.abs(h.side - l[n]) + Math.max(0, h.d - Math.abs(h.side)) + (1 - c) * 9 + (e.kind === 'park' ? 6 : 0) + up; if (d < bs) { bs = d; b = { e: e, s: h.s, dir: dir, n: n, off: l[n] }; } }
       });
     }
     if (!b) return null; R.at(b.e, b.s, b.off, b); if (b.dir < 0) b.yaw += Math.PI; return b;
@@ -107,13 +124,14 @@
   };
 
   // ------------------------------------------------------------------ the way there: A* over junctions, in seconds of driving
-  // Going the wrong way up a one-way street is allowed but costs as much as a kilometre's detour, so there always is a way.
+  // Going the wrong way up a one-way street is allowed but costs as much as a kilometre's detour, so there always is a way. A street
+  // that cars don't use (closed to them, a dead end, a shut bridge) is only taken when the goal is in it.
   var g, from, stamp, mark = 0, heap = [], hk = [];
   function push(n, f) { var i = heap.length; heap.push(n); hk.push(f); while (i) { var p = (i - 1) >> 1; if (hk[p] <= f) break; heap[i] = heap[p]; hk[i] = hk[p]; i = p; } heap[i] = n; hk[i] = f; }
   function pop() { var n = heap[0], m = heap.pop(), f = hk.pop(), i = 0, l = heap.length; if (l) { for (;;) { var c = i * 2 + 1; if (c >= l) break; if (c + 1 < l && hk[c + 1] < hk[c]) c++; if (hk[c] >= f) break; heap[i] = heap[c]; hk[i] = hk[c]; i = c; } heap[i] = m; hk[i] = f; } return n; }
-  function cost(e, dir, part) { var ok = dir > 0 ? e.f.length : e.r.length, v = e.kind === 'highway' || e.kind === 'deck' ? 22 : e.w > 14 ? 14 : 10.5; return (part == null ? 1 : part) * (ok ? e.L / v : e.L / 3) * (e.kind === 'park' ? 4 : 1) + (ok ? 1.5 : 75); }
-  R.route = function (x0, z0, x1, z1) {
-    var A = R.snap(x0, z0), B = R.snap(x1, z1), n = R.N.length, i; if (!A || !B) return null;
+  function cost(e, dir, part) { var ok = dir > 0 ? e.f.length : e.r.length, v = e.kind === 'highway' || e.kind === 'deck' ? 22 : e.w > 14 ? 14 : 10.5; return (part == null ? 1 : part) * (ok ? e.L / v : e.L / 3) * (e.kind === 'park' || !e.ok ? 4 : 1) + (ok ? 1.5 : 75) + (e.ok || part != null ? 0 : e.far ? 4000 : 90); }
+  R.route = function (x0, z0, x1, z1, y0, y1) {
+    var A = R.snap(x0, z0, null, null, y0), B = R.snap(x1, z1, null, null, y1), n = R.N.length, i; if (!A || !B) return null;
     if (!g) { g = new Float32Array(n); from = new Int32Array(n); stamp = new Int32Array(n); }
     if (A.e === B.e && ((B.s >= A.s && A.e.f.length) || (B.s <= A.s && A.e.r.length))) return line([[A.e, B.s >= A.s ? 1 : -1]], A, B);
     mark++; heap.length = hk.length = 0; var T = R.N, bx = B.x, bz = B.z, h = function (k) { return Math.hypot(T[k].x - bx, T[k].z - bz) / 22; };

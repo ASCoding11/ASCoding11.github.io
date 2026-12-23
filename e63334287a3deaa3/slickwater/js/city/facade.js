@@ -39,7 +39,7 @@
   F.STYLES = [
     /* 0 tenement   */ st({ back: PLAIN, bay: 1.9, w: 0.95, h: 1.72, sill: 0.72, lint: 2, lh: 0.32, tex: 'brick', ac: 0.22, cor: 1, ch: 1.0, bl: 0.6 }, '#8c4b3a #9c5a44 #7a3b30 #a9705a #b58a68 #8a5846 #6e3a30 #b7a184', '#cbbd9c #b5a588 #8a5a48 #d6ccb6 #ddd5c4 #a39374 #6d4c3e #c8b99e', '#3c4a3e #4a3029 #262a2b #57473a #2c3a34 #3a2a24 #6f6a5c #1f2223'),
     /* 1 brownstone */ st({ back: PLAIN, bay: 1.95, w: 1.05, h: 1.95, sill: 0.62, dep: 0.17, lint: 2, lh: 0.34, tex: 'stone', cor: 1, ch: 0.85, ac: 0.12, bl: 0.6, belt: 1, bh: 0.1 }, '#6d4a3b #7a5242 #5f4035 #83604d #8b6a55 #70503f #917259 #79594a', '#654436 #735040 #573a30 #7b5947 #82634f #694a3a #896b53 #70523f', '#2b2320 #35281f #1f2223 #4a382c #2a2a28 #3d2f27 #26211e #433227'),
-    /* 2 cast iron  */ st({ back: PLAIN, bay: 2.15, w: 1.68, h: 2.65, sill: 0.62, dep: 0.38, lint: 3, lh: 0.3, tex: 'stucco', cor: 1, ch: 1.35, belt: 1, bh: 0.42, rough: 0.55, edge: 0.3, bl: 0.3, base: 2 }, '#d6d0c1 #e2ded4 #bcc2bd #c5b89f #909b94 #d1c8b3 #a5a294 #46524f', '#cdc6b5 #d9d4c8 #b0b7b1 #b9ab90 #86918a #c6bca4 #999685 #3d4946', BLACK),
+    /* 2 cast iron  */ st({ back: PLAIN, bay: 2.15, w: 1.7, h: 2.85, sill: 0.56, dep: 0.38, lint: 3, lh: 0.3, tex: 'stucco', cor: 1, ch: 1.35, belt: 1, bh: 0.42, rough: 0.55, edge: 0.3, bl: 0.3, base: 2 }, '#d6d0c1 #e2ded4 #bcc2bd #c5b89f #909b94 #d1c8b3 #a5a294 #46524f', '#cdc6b5 #d9d4c8 #b0b7b1 #b9ab90 #86918a #c6bca4 #999685 #3d4946', BLACK),
     /* 3 loft       */ st({ back: LIGHT, bf: 2, cf: 1, bay: 3.1, w: 2.45, h: 2.15, sill: 0.8, dep: 0.24, type: 1, px: 3, py: 2, lint: 1, lh: 0.28, tex: 'brickbuff', belt: 3, bh: 0.35, cor: 2, ch: 1.1, edge: 0.6, bl: 0.35, base: 2 }, '#b7a386 #8f5b47 #a8947a #744636 #c2b196 #997a61 #80695a #ae8d70', STONE, '#2a3330 #3a3630 #23282a #4a4438 #1f2422 #38302a #55584f #2b2b2b'),
     /* 4 prewar     */ st({ bf: 2, cf: 1, bay: 2.75, w: 1.25, h: 1.62, sill: 0.8, dep: 0.16, type: 2, px: 3, py: 4, lint: 0, sills: 1, tex: 'brickbuff', belt: 5, bh: 0.35, cor: 2, ch: 0.95, ac: 0.2, base: 2, edge: 0.7 }, '#a67a5d #8d5b48 #b59879 #7b4b3d #be a688 #98694f #ac896a #704639'.replace('#be a688', '#bea688'), STONE, '#2a2a28 #3a3d3a #4a463e #242628 #5a5a54 #302c28 #1e2020 #43403a'),
     /* 5 limestone  */ st({ back: LIGHT, bf: 2, cf: 2, bay: 2.15, w: 1.2, h: 1.95, sill: 0.8, dep: 0.3, type: 1, lint: 1, lh: 0.25, tex: 'stone', jw: 1.5, jh: 0.62, belt: 4, bh: 0.45, cor: 2, ch: 1.35, edge: 0.8, rough: 0.8, bl: 0.4, base: 2 }, '#c6baa1 #d1c7b1 #bab097 #ccc0a8 #b2a68d #d7ceba #c0b59c #aa9e87', '#cfc4ad #d9d0bc #c4baa3 #d5cab3 #bdb199 #dfd7c4 #cabfa7 #b5a992', '#3a4038 #2b2c2b #4b4a40 #22262a #55503f #2f3a36 #1e2022 #3a332c'),
@@ -114,10 +114,14 @@
     RP.Shopfront.TRADE.split(' ').forEach(function (w, row) { for (var k = 0; k < 4; k++) A[((TRADES + k) * W + row) * 4] = w.charCodeAt(k) - 97; });
     var t = F.U.tSt.value = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
   }
+  // what a pressed metal cornice is painted, by the building's seed: like the frames, brown, like the stone, green, red or drab (F.look().corn; the shader throws the same dice)
+  var CORN = [[0.34, 'dark'], [0.54, '#4b3a2e'], [0.74, 'trim'], [0.86, '#56634f'], [0.94, '#6b4236'], [9, '#8c8672']];
+  function corn(si, sd, L) { var r = RP.Fronts.h11(sd * 0.73 + 5), c = 'trim', k; if (si !== 2 || r < 0.2) { for (k = 0; r >= CORN[k][0]; k++); c = CORN[k][1]; } return L[c] || c; }
   // a building's colours as the shader has them (tint and seed: its bytes in the tile), as '#hex'; mat: its material or null
   F.look = function (si, tint, sd) {
-    var s = F.STYLES[si], m = RP.Walls.of(tint); if (!m) return { wall: s.wall[tint & 7], trim: s.trim[(tint + (sd & 1)) & 7], dark: s.dark[(sd >> 2) & 7], mat: null };
-    return { wall: m.wall, trim: m.trim[(sd & 3) % m.trim.length], dark: m.dark[((sd >> 2) & 3) % m.dark.length], mat: m };
+    var s = F.STYLES[si], m = RP.Walls.of(tint), o = m ? { wall: m.wall, trim: m.trim[(sd & 3) % m.trim.length], dark: m.dark[((sd >> 2) & 3) % m.dark.length], mat: m }
+      : { wall: s.wall[tint & 7], trim: s.trim[(tint + (sd & 1)) & 7], dark: s.dark[(sd >> 2) & 7], mat: null };
+    o.corn = corn(si, sd, o); return o;
   };
   // where a wall's windows are, as the shader lays them out, for whatever is built onto it. L: the length of its run, H: its height without the parapet, fh gh: from the tile,
   // front: it faces a street, foot: it stands on the ground. Gives fh (stretched), nfl floors over the street floor, bfl cfl of them base and crown, nb bays bw wide from edge on,
@@ -256,7 +260,7 @@
     '#ifdef RELIEF', '  { vec4 nb4 = texture(uSB, vec3(uv, P3.x)); nt = (nb4.rg * 2.0 - 1.0); fRough = clamp(P5.w * nb4.b * P6.w, 0.05, 1.0); }', '#endif',
     '  if (P5.y > 0.0) {',                                              // stone joints
     '    float row = floor(y / P5.y), ux = u + (P5.x > 0.0 ? fract(row * 0.5) * P5.x : 0.0), jt = low ? 0.030 : 0.011, j = grid(y, P5.y, jt, w.y); if (P5.x > 0.0) j = max(j, grid(ux, P5.x, jt, w.x) * (low ? 0.6 : 1.0)); if (!low) j *= 0.75;',
-    '    wall *= (1.0 - 0.45 * j) * (0.93 + 0.14 * h21(vec2(P5.x > 0.0 ? floor(ux / P5.x) : 0.0, row) + seed) * smoothstep(0.5, 0.1, w.y)); }',
+    '    wall *= (1.0 - 0.45 * j) * (0.93 + 0.14 * h21(vec2(P5.x > 0.0 ? floor(ux / P5.x) : 0.0, row) + seed) * smoothstep(0.5, 0.1, w.y)); if (low && w.y < 0.06) { float dj = (fract(y / P5.y + 0.5) - 0.5) * P5.y; nt.y += (cov(dj, -0.035, 0.0, w.y) - cov(dj, 0.0, 0.035, w.y)) * 0.8; } }',   // (the blocks of a base stand proud of their joints)
     // age: stretches of brick laid again in another batch, soot washed down in runs, splashes at the foot
     '  float age = K2.w > 0.5 ? 0.12 : 0.35 + 0.65 * h11(seed + 77.0);',
     '  if (brick && P3.x < 4.0) { vec2 c = vec2(u * 0.17 + vA.z, y * 0.29), i = floor(c), f = fract(c); float r = h21(i + seed), a = step(0.10 + 0.3 * h21(i + 3.0), f.x) * step(f.x, 0.95 - 0.35 * h21(i + 5.0)) * step(0.12 + 0.3 * h21(i + 7.0), f.y) * step(f.y, 0.95 - 0.3 * h21(i + 9.0)); if (r < 0.16 * age + 0.03) wall *= mix(vec3(1.0), r < 0.09 ? vec3(1.20, 1.16, 1.12) : vec3(0.80, 0.79, 0.82), a); }',
@@ -284,7 +288,7 @@
     '  if (P1.y != 7.0 && room4 < ws + wh + 0.1) { wh = room4 - ws - 0.1; if (wh < 0.85) open = false; }',
     '  if (ground) open = false;',
     // ---- band courses, the bands over the base and under the crown, corner stones, what is between the floors
-    '  if (P3.z > 0.0 && !ground && front) { float k = P3.z * fh, d = y - gh; float b = mix(cov(mod(d + P3.w * 0.5, k), 0.0, P3.w, w.y), P3.w / k, smoothstep(k * 0.3, k, w.y)); b *= step(y, H - 1.0); wall = mix(wall, cT * tS, b); nt.y += b * (cov(mod(d + P3.w * 0.5, k), P3.w - 0.06, P3.w, w.y) - cov(mod(d + P3.w * 0.5, k), 0.0, 0.07, w.y)) * 0.9; }',
+    '  if (P3.z > 0.0 && !ground && front) { float k = P3.z * fh, d = y - gh; float b = mix(cov(mod(d + P3.w * 0.5, k), 0.0, P3.w, w.y), P3.w / k, smoothstep(k * 0.3, k, w.y)); b *= step(y, H - 1.0); wall = mix(wall, cT * tS, b); nt.y += b * (cov(mod(d + P3.w * 0.5, k), P3.w - 0.06, P3.w, w.y) - cov(mod(d + P3.w * 0.5, k), 0.0, 0.07, w.y)) * 0.9; if (P3.w > 0.4) fSun *= 1.0 - cov(mod(d + P3.w * 0.5, k), k - 0.24 * sn.y * sk, k, w.y) * 0.8 * step(0.02, sn.z) * step(y, H - 1.0); }',
     '  if (bfl + cfl > 0.5) { float d = bfl > 0.5 && y < yB + 0.1 ? yB - y : cfl > 0.5 ? yC - y : 9.0, b = cov(d, 0.0, 0.40, w.y); wall = mix(wall, cT * tS, b); nt.y += b * (cov(d, 0.0, 0.09, w.y) * 1.1 - cov(d, 0.28, 0.40, w.y) * 0.9); fSun *= 1.0 - cov(d, 0.40, 0.40 + 0.22 * sn.y * sk, w.y) * 0.8 * step(0.02, sn.z); }',
     '  if (K1.z > 0.5 && front && !ground && y < H - corH) { float row = floor(y / 0.44), q = min(u, L - u), qw = mod(row, 2.0) < 0.5 ? 0.66 : 0.42, k = cov(q, -1.0, qw, w.x); wall = mix(wall, cT * tS * (1.0 - 0.4 * grid(y, 0.44, 0.02, w.y)), k * 0.92); nt *= 1.0 - k * 0.6; }',
     '  if ((P2.w == 1.0 || P2.w > 2.5) && open && shaft) { float s = mix(cov(xb, -hw, hw, w.x), 2.0 * hw / bw, farB) * (1.0 - mix(cov(fy, ws, ws + wh, w.y), wh / fh, smoothstep(fh * 0.4, fh, w.y))); bool glassy = P1.y == 5.0;',
@@ -346,6 +350,9 @@
     '      float sl = 0.0; if (sk > 0.0) { vec2 s = q + sn.xy * sk * dep; sl = cov(s.x, x0, x1, w.x + 0.01) * cov(s.y, y0, y1, w.y + 0.01); } sl = mix(sl, 0.75, far);',
     '      fSun = mix(fSun, mix(0.35, sl, inP), inO); fOcc *= mix(1.0, mix(0.62, 0.85, inP), inO * (1.0 - far)); fN = normalize(mix(N, mix(rn, N, inP), inO * (1.0 - far)));',
     '    } else fN = N;',
+    // cast iron: a round column before every pier, with a base and a capital
+    '    if (si == 2 && front && shaft && w.x < 0.16) { float pw = bw - ww, px = xb - sign(xb) * bw * 0.5, ra = min(0.17, pw * 0.38), ye = ws + wh - ww * 0.14, t = clamp(px / ra, -1.0, 1.0), up = cov(fy, ws, ye, w.y), base2 = cov(fy, ws, ws + 0.30, w.y), cap = cov(fy, ye - 0.24, ye, w.y), wid = ra * (1.0 + 0.32 * max(base2, cap)), on = cov(px, -wid, wid, w.x) * up, body = on * (1.0 - max(base2, cap)), nr = smoothstep(0.16, 0.05, w.x);',
+    '      wall *= mix(1.0, 0.66, up * (1.0 - on) * cov(px, -pw * 0.5, pw * 0.5, w.x)); wall = mix(wall, cT * tS, on); wall *= 1.0 - on * 0.45 * max(line(fy, ws + 0.30, 0.03, w.y), max(line(fy, ye - 0.24, 0.03, w.y), line(fy, ye - 0.12, 0.02, w.y))); nt.x = mix(nt.x, nr * t / sqrt(max(1.0 - t * t, 0.10)), body); nt.y -= cap * on * 0.35; }',
     '    if (si == 7 || si == 21 || si == 43) { float a = step(ph, P4.z) * cov(x, -0.33, 0.33, w.x) * cov(fy, y0 - 0.62, y0 - 0.22, w.y) * (1.0 - far) * (1.0 - balc); wall = mix(wall, vec3(0.34, 0.33, 0.31) * (0.7 + 0.3 * step(0.5, fract(fy * 22.0))), a); }',
     '  } else fN = N;',
     // the piers: their flanks, and the shadow they throw into the bays
@@ -365,7 +372,8 @@
     '  }',
     // ---- the cornice
     '  if (corH > 0.0 && !inner) { float d = corTop - y; if (d < corH + 0.6) {',
-    '    vec3 cc = P6.x == 1.0 ? cD : cT; float k = d / corH, on = cov(d, -1.0, corH, w.y);',
+    '    vec3 cc = cT; if (P6.x == 1.0) { float r = h11(float(sd) * 0.73 + 5.0); if (si != 2 || r < 0.2) cc = ' + CORN.map(function (c, i) { var h = c[1], q = h.charAt(0) === '#' && RP.col(h); return (i < CORN.length - 1 ? 'r < ' + c[0].toFixed(2) + ' ? ' : '') + (h === 'dark' ? 'cD' : h === 'trim' ? 'cT' : 'vec3(' + [q.r, q.g, q.b].map(function (v) { return v.toFixed(4); }) + ')'); }).join(' : ') + '; }',
+    '    float k = d / corH, on = cov(d, -1.0, corH, w.y);',
     '    if (P6.x < 2.5) { float br = mix(step(0.34, abs(fract(u / 0.62) - 0.5) * 2.0), 0.6, smoothstep(0.2, 0.6, w.x)); float z1 = cov(k, 0.0, 0.26, w.y / corH), z2 = cov(k, 0.26, 0.42, w.y / corH), z3 = cov(k, 0.42, 0.78, w.y / corH), z4 = cov(k, 0.78, 1.0, w.y / corH);',
     '      vec3 c = cc * (z1 * 1.05 + z2 * 0.55 + z3 * mix(0.30, 0.85, br) + z4 * 0.95); wall = mix(wall, c * (0.8 + 0.2 * streak), on); nt = mix(nt, vec2(0.0, z1 * 0.35 - z2 * 1.1), on); fSun *= mix(1.0, z1 + z2 * 0.4 + z3 * 0.12 + z4 * 0.7, on * step(0.02, sn.z)); fSun *= 1.0 - (1.0 - on) * cov(d, corH, corH + 0.45 * sn.y * sk, w.y) * step(0.02, sn.z) * 0.9; fRough = mix(fRough, 0.7, on); wGlass *= 1.0 - on; }',
     '    else { on = cov(d, -1.0, 0.28, w.y); wall = mix(wall, cT * tS, on); nt.y += 0.5 * on; } } }',
