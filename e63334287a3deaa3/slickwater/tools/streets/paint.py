@@ -5,7 +5,7 @@ What a street HAS, on which side of traffic and in what colour comes from the Ci
 City's usual sizes. Where the ground has a raised island with a strip of road behind it, that strip is the bike lane: its place, width and side are
 the City's own survey. Elsewhere a one-way street's bike lane goes on the left of traffic (the City's habit), which nobody has checked block by block.
 
-{ v: 1, E: number of pieces of street in roads.json, R: [[i, x, z, f, r, pl, pr, bands] ...], X: [[x, z, x, z] ...] crossings that were missing, from curb to curb (dm) }
+{ v: 1, E: number of pieces of street in roads.json, R: [[i, x, z, f, r, pl, pr, bands] ...], X: [[x, z, x, z, 1 with a stop line] ...] crossings that were missing, from curb to curb (dm) }
   Streets without such lanes are in it too where the plain lanes ran over a curb or an island: those are divided anew between the curbs as they are.
   i: piece of street, x z: its middle (dm, to check that i still means the same), f r: its new lanes, pl pr: the middle of the parked cars on the left and right
   (0: none), all in cm to the right of its middle seen from a to b (as RP.Roads), bands: [kind, middle, width, way] with way 1: read by those who go from a to b, -1 from b to a, 0 both
@@ -42,13 +42,13 @@ def strip(e, d, at=2.5):
     if n < 4 or len(got) < 3 or len(got) < .12 * n: return None
     q = np.median(np.array(got), axis=0); return len(got) / n, float(q[0]), float(q[1])
 R = json.load(open(os.path.join(G, 'city', 'roads.json'))); N = np.array(R['N']).reshape(-1, 4) / 10
-E = []
+E = []; WIDE = []                                                         # WIDE: West St, 12 Av and 11 Av, wide roads that still stop at lights: only their crossings are ours
 for i, e in enumerate(R['E']):
-    if e[3] not in (0,): continue
+    if e[3] != 0 and not (e[3] == 1 and R['names'][e[2]] in ('West St', '12 Av', '11 Av')): continue
     q = [tuple(N[e[0]][:2])]; x, z = np.round(np.array(q[0]) * 10)
     for k in range(0, len(e[18]), 2): x += e[18][k]; z += e[18][k + 1]; q.append((x / 10, z / 10))
     q.append(tuple(N[e[1]][:2])); l = sg.LineString(q)
-    if l.length > 8 and (e[16] or e[17]): E.append(dict(i=i, l=l, name=R['names'][e[2]], wl=e[5] / 100, wr=e[6] / 100, pk=e[7], f=[v / 100 for v in e[16]], r=[v / 100 for v in e[17]], da=e[11] / 100, db=e[12] / 100, sa=e[13] / 100, sb=e[14] / 100, bus={1: collections.Counter(), -1: collections.Counter()}, bike={1: collections.Counter(), -1: collections.Counter()}))
+    if l.length > 8 and (e[16] or e[17]): (E if e[3] == 0 else WIDE).append(dict(i=i, l=l, name=R['names'][e[2]], wl=e[5] / 100, wr=e[6] / 100, pk=e[7], f=[v / 100 for v in e[16]], r=[v / 100 for v in e[17]], da=e[11] / 100, db=e[12] / 100, sa=e[13] / 100, sb=e[14] / 100, bus={1: collections.Counter(), -1: collections.Counter()}, bike={1: collections.Counter(), -1: collections.Counter()}))
 T = shapely.STRtree([e['l'] for e in E])
 def lay(feature):
     """the pieces of street a record runs along: (piece, metres of it, 1 if the record is drawn from a to b)"""
@@ -248,8 +248,8 @@ for e in left:                                                           # the r
     m = e['l'].interpolate(.5, normalized=True); out.append([e['i'], cm(m.x) // 10, cm(m.y) // 10, [cm(v) for v in e['f']], [cm(v) for v in e['r']], 0, 0, []])
 print(dict(did)); print('still over a curb:', collections.Counter(e['name'] for e in left).most_common(30))
 # ---- crossings that are missing: at an end with lights, where the ground has two curbs and nothing is painted within 8 m
-CR = np.array(json.load(open(os.path.join(D, 'cross.json')))); CT = shapely.STRtree(shapely.points(CR[:, :2])); deg = collections.Counter(n for e in R['E'] for n in e[:2]); X = []; names = collections.Counter()
-for e in E:
+CR = np.array(json.load(open(os.path.join(D, 'cross.json')))); CT = shapely.STRtree(shapely.points(CR[:, :2])); deg = collections.Counter(n for e in R['E'] for n in e[:2]); wide = {e['i'] for e in WIDE}; X = []; names = collections.Counter()
+for e in E + WIDE:
     q = R['E'][e['i']]
     if any(w in e['name'] for w in ('Drive', 'Connector', 'Transverse', 'Loop', 'Entrance', 'Exit', 'Unnamed', 'Alley')) or e['l'].length < 25: continue
     for end, n, da in ((0, q[0], e['da']), (1, q[1], e['db'])):
@@ -268,7 +268,7 @@ for e in E:
             ok = all(ground(p.x + nx * o + dx / h * k, p.y + nz * o + dz / h * k) == 0 for o in np.arange(-t[0][0] + 1.2, t[1][0] - 1.2, .5) for k in (-1.5, 1.5))      # flat road all over
             if not ok: continue
             if len(CT.query(c.buffer(8), predicate='intersects')) or any(c.distance(sg.LineString([x[:2], x[2:4]])) < 60 and c.distance(sg.LineString([(x[0] / 10, x[1] / 10), (x[2] / 10, x[3] / 10)])) < 8 for x in X): break
-            X.append([int(round(k * 10)) for k in (*a, *b)]); names[e['name']] += 1; break
+            X.append([int(round(k * 10)) for k in (*a, *b)] + ([1] if e['i'] in wide and (e['f'] and not e['r'] if end else e['r'] and not e['f']) else [])); names[e['name']] += 1; break      # (a fifth number: cars come up to it, so a stop line too)
 print(len(X), 'crossings added:', names.most_common(20))
 json.dump({'v': 1, 'E': len(R['E']), 'R': out, 'X': X}, open(os.path.join(G, 'streets', 'paint.json'), 'w'), separators=(',', ':'))
 print('behind islands: %.1f km' % have['behind islands', '']); print(len(out), 'pieces of street,', no, 'too narrow; km:', {k: round(v, 1) for k, v in sorted(km.items())}); print(os.path.getsize(os.path.join(G, 'streets', 'paint.json')) // 1024, 'KB')

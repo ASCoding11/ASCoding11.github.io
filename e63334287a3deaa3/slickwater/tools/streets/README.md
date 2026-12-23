@@ -30,3 +30,10 @@ of street by number. `js/city/paint.js` drops a record that no longer fits and `
 Granite block: `python3 setts.py permits.json` writes `tools/tex/setts.json` (which piece of street the City calls cobblestone or asphalt); then `python3 ../tex/paving.py` without a file draws only that part of `assets/tex/paving.png` again. Raise its `?v=` in `js/city/ground.js`.
 
 After `paint.py` comes `python3 -B tools/city/lanes.py <ground cache> write` (needs scipy; `node -e "require('./tools/yards/ground.js')('<cache>')"` makes the cache). It moves lanes that lie off the roadway, in roads.json too. Do not run `paint.py` a second time on roads it has already moved: pieces lose their edge lines. When only signals or crossings changed, keep the old `R` and take the new `X`.
+
+## Wear, covers and parking lots (js/city/paint.js, no data of their own)
+
+- White and yellow paint is cracked and chipped in the shader (`material()`): how old it is comes from the place, so whole streets are older than others. The plates are only worked out near the camera; from afar the average of what is left counts.
+- Covers on crossings get a patch (kind 19) or a square of concrete (kind 29) under them, and big junctions get a few covers more: our own, by chance from the place.
+- `lot()`: ground of the class "parking" gets bays and cars in two of three, in line with the nearest street, none in a mission's set (`RP.Sets.has`). The class is the City's, the arrangement ours.
+- Crossings on West St, 12 Av and 11 Av come from the same step as the others (`WIDE` in paint.py); a fifth number in `X` means a stop line. They are put where the lights and curbs are, not taken from a record of crossings.
