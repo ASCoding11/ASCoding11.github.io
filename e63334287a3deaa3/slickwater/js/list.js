@@ -19,7 +19,7 @@
 
     landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown',
 
-    sound: 'audio citysound motor music',
+    sound: 'audio citysound motor music radio es/sound',
 
     people: 'anim chars ragdoll',
 

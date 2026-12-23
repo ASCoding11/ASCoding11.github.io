@@ -61,7 +61,7 @@
     var list = want || ORDER, p = wait; list.forEach(function (n) { p = p.then(function () { return pack(n); }).then(function () { if (n === 'foley') A.ready = true; }); }); return p;
   };
   // (the city is hours of quiet recordings: they are kept at 32 kHz everywhere, 24 on a phone; the guns and steps at the full rate, 32 on a phone)
-  function decoder(n) { var hz = /^(foley|hits|guns|tails)$/.test(n) ? (small ? 32000 : 0) : small ? 24000 : 32000; if (!hz || !window.OfflineAudioContext) return ctx; try { return decs[hz] || (decs[hz] = new OfflineAudioContext(1, 1, hz)); } catch (e) { return ctx; } }
+  function decoder(n) { var hz = /^(foley|hits|guns|tails|score|stings)$/.test(n) ? (small ? (n === 'score' ? 24000 : 32000) : n === 'score' ? 32000 : 0) : small ? 24000 : 32000; if (!hz || !window.OfflineAudioContext) return ctx; try { return decs[hz] || (decs[hz] = new OfflineAudioContext(1, 1, hz)); } catch (e) { return ctx; } }
   function pack(n) {
     if (packs[n] || !index[n]) return packs[n]; var D = decoder(n);
     return packs[n] = fetch(base + n + '.mp3?v=' + (index[n].v || 1)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (b) {
@@ -73,7 +73,7 @@
   }
   var decs = {};
   A.free = function (n) { if (!packs[n] || !index[n]) return; for (var m in index[n].clips) delete clips[m]; delete packs[n]; };       // let a pack go (it comes back when it is asked for)
-  A.has = function (name) { return !!clips[name]; }; A.clips = clips;
+  A.has = function (name) { return !!clips[name]; }; A.clips = clips; A.base = base; A.index = function () { return index; };
   function choose(name) {
     var c = clips[name]; if (!c) { A.missing[name] = (A.missing[name] || 0) + 1; return null; }
     var i = Math.floor(Math.random() * c.length); if (c.length > 1 && i === last[name]) i = (i + 1 + Math.floor(Math.random() * (c.length - 1))) % c.length; last[name] = i; return c[i];
@@ -92,7 +92,7 @@
   function walled(pos, d) { if (d < 2 || d > 120 || !RP.W || !RP.W.los) return false; try { return !RP.W.los(L.x, L.y, L.z, pos.x, pos.y + 0.4, pos.z); } catch (e) { return false; } }
   // the way out for a sound at pos (null: at your ears): what to connect it into
   function out(pos, gain, rev, o) {
-    o = o || {}; var g = ctx.createGain(), end = g, b = buses[o.bus || 'fx']; g.gain.value = gain == null ? 1 : gain;
+    o = o || {}; var g = ctx.createGain(), end = g, b = o.out || buses[o.bus || 'fx']; g.gain.value = gain == null ? 1 : gain;
     var lp = o.lp || 0, d = pos ? dist(pos) : 0; if (pos && o.wall !== false && walled(pos, d)) { g.gain.value *= 0.55; lp = Math.min(lp || 9e9, 1100); }
     if (pos && d > 30) lp = Math.min(lp || 9e9, 20000 / (1 + (d - 30) / 45));                    // air takes the top off
     if (lp && lp < 16000) { var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; f.Q.value = 0.4; end.connect(f); end = f; }
