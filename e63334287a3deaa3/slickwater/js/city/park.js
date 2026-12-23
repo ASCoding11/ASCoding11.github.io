@@ -168,7 +168,7 @@
     m.customProgramCacheKey = function () { return 'gb-grass' + n; }; G.mesh = new T.Mesh(g, m); G.mesh.frustumCulled = false; G.mesh.renderOrder = 50; G.mesh.receiveShadow = RP.R.q.shadow > 0; G.mesh.matrixAutoUpdate = false; G.mesh.visible = false; RP.R.scene.add(G.mesh);
   }
   var _d = new T.Vector3();
-  K.stale = function () { mx = 1e9; };
+  K.stale = function () { if (RP.Paint) RP.Paint.late(); mx = 1e9; };
   // the picture of where grass grows, made 16 rows a frame and swapped in when done. Little grows in the shade of a thick wood
   // (a figure every two metres is enough)
   var row0 = -1, bx = 0, bz = 0, bAny = 0, _w = new Float32Array(32);

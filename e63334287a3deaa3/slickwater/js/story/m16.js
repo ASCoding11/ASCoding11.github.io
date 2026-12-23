@@ -28,6 +28,7 @@
 
   K.mission({
     id: 'the-quiet-room', num: 16, title: 'The Quiet Room', kind: 'heist', who: 'jonah', giver: 'mara', at: 'diner', needs: ['the-viewing'], pay: 0,
+    people: ['dov', 'enforcer', 'fenn', 'hale', 'marlow', 'nell', 'odell', 'sentry'],
     blurb: 'Ten past four in the morning. Two locks, thirty feet apart, turned together. Walter built a door that only opens for two people.',
     setup: function (mm) { mm.m = mem(); mm.plan = mm.from >= 9 ? 'dn' + mm.m.down : 'up' + mm.m.up; mm.slips = 0; mm.letgo = 0; mm.loads = 0; mm.deeds = 0; mm.cash = 0; if (mm.from >= 9) { mm.deeds = mm.m.deeds || 40; mm.cash = mm.m.cash || 0; mm.letgo = mm.m.letgo || 0; } flags(mm); },
     clear: function () { A.clear(); K.dark(0); RP.emit('music', 'on'); },

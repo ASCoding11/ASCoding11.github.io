@@ -10,7 +10,7 @@
  *       'handsUp'    both hands up
  *       once each, then back:  'hail' (a cab), 'wave', 'shrug', 'laugh', 'knock', 'tryDoor', 'around', 'stretch', 'face', 'yawn'
  *   actor.startle()            a flinch, on the move or not, and a frightened face for a while
- *   actor.carry(what, color)   (or null) 'umbrella', 'coffee' (with a sip now and then), 'bag' (paper), 'case', 'duffel' (loot); null: nothing. Stays while
+ *   actor.carry(what, color)   (or null) 'umbrella', 'coffee' (with a sip now and then), 'bag' (paper), 'case', 'duffel' (loot), 'stroller' (pushed, for walking only); null: nothing. Stays while
  *                              they walk, run and sit. The umbrella is in the left hand and the coffee in the right, the bags in the left
  *   actor.role                 'mara', 'jonah', 'guard', 'patrol', 'robber', 'office', 'tourist', 'old', 'young' or null: their own way of standing, walking,
  *                              running, jumping and hitting, worked out from who they are (K.roleOf). Written down in tools/people/roles.txt
@@ -93,6 +93,22 @@
   function tube(pts, r, n) { return new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); })), n || 12, r, 5); }
   // y up from the middle of the grip; z the way they face
   var MAKE = {
+    // (this one stands on the ground: the bar they push is at the origin, 1 m up; lo: as seen from far away)
+    stroller: function (hex, lo) {
+      var L = [], n = lo ? 5 : 14, F = '#23252a', r = lo ? 2 : 10, i;
+      [-1, 1].forEach(function (s) { var x = s * 0.24; L.push(tint(tube([[x * 0.86, 1.0, 0], [x, 0.94, 0.05], [x, 0.55, 0.36], [x, 0.13, 0.78]], 0.011, r), F)); L.push(tint(tube([[x, 0.66, 0.27], [x, 0.4, 0.26], [x, 0.13, 0.22]], 0.011, lo ? 1 : 5), F));
+        [[0.13, 0.22, 0.13], [0.095, 0.8, 0.095]].forEach(function (w) { var g = new T.CylinderGeometry(w[0], w[0], 0.045, lo ? 7 : 18); g.rotateZ(Math.PI / 2); L.push(tint(at(g, x * 1.08, w[2], w[1]), '#141416')); if (lo) return; g = new T.CylinderGeometry(w[0] * 0.55, w[0] * 0.55, 0.05, 12); g.rotateZ(Math.PI / 2); L.push(tint(at(g, x * 1.08, w[2], w[1]), '#8d9096')); }); });
+      var b = new T.CylinderGeometry(0.0165, 0.0165, 0.41, lo ? 4 : 10); b.rotateZ(Math.PI / 2); L.push(tint(at(b, 0, 1.0, 0), '#1a1613'));
+      // the seat, laid back, a blanket over the front of it, the hood up and turned away: nobody can be seen inside
+      var q = new T.BoxGeometry(0.4, 0.07, 0.4); q.rotateX(0.16); L.push(tint(at(q, 0, 0.47, 0.54), hex, 0.75)); q = new T.BoxGeometry(0.4, 0.5, 0.06); q.rotateX(-0.42); L.push(tint(at(q, 0, 0.7, 0.29), hex, 0.75)); q = new T.BoxGeometry(0.385, 0.24, 0.44, lo ? 1 : 4, 1, lo ? 1 : 4); var p = q.attributes.position; for (i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setY(i, 0.12 - 0.3 * Math.pow(p.getX(i) / 0.2, 2) * 0.35 - Math.max(0, p.getZ(i)) * 0.35); q.computeVertexNormals(); L.push(tint(at(q, 0, 0.6, 0.55), '#cfc8ba'));
+      // the hood: cloth over three hoops that fan out from a hinge on either side, a little hollow between them, and the dark under it
+      var P = [], na = lo ? 4 : 18, nx = lo ? 3 : 8, a0 = -0.35, a1 = 2.35, HY = 0.7, HZ = 0.47, V = function (u, w) { var t = a0 + (a1 - a0) * u, x = w * 2 - 1, r = 0.27 * (1 - 0.16 * Math.pow(Math.abs(x), 5)) * (1 - 0.05 * Math.abs(Math.sin(u * Math.PI * 3)) * (1 - x * x * 0.5)); return [x * 0.215, HY + Math.sin(t) * r * 1.02, HZ - Math.cos(t) * r]; }, tri = function (a, b, c) { P.push.apply(P, a.concat(b, c)); }, jx;
+      for (i = 0; i < na; i++) { for (jx = 0; jx < nx; jx++) { var A0 = V(i / na, jx / nx), B0 = V((i + 1) / na, jx / nx), C0 = V((i + 1) / na, (jx + 1) / nx), D0 = V(i / na, (jx + 1) / nx); tri(A0, C0, B0); tri(A0, D0, C0); } [0, 1].forEach(function (w) { var c = [(w * 2 - 1) * 0.215, HY, HZ], a = V(i / na, w), b = V((i + 1) / na, w); if (w) tri(c, b, a); else tri(c, a, b); }); }
+      var h = new T.BufferGeometry(); h.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); h.computeVertexNormals(); L.push(tint(h, hex));
+      q = new T.PlaneGeometry(0.38, 0.24); q.rotateX(-0.75); L.push(tint(at(q, 0, 0.75, 0.53), '#08080a'));
+      if (!lo) [0.34, 0.67, 1].forEach(function (u) { var a = []; for (i = 0; i <= 8; i++) { var e = V(u, i / 8); a.push([e[0] * 1.015, HY + (e[1] - HY) * 1.02, HZ + (e[2] - HZ) * 1.02]); } L.push(tint(tube(a, 0.006, 12), hex, 0.55)); });
+      q = new T.BoxGeometry(0.36, 0.12, 0.42); L.push(tint(at(q, 0, 0.24, 0.45), '#191b1f')); return join(L);
+    },
     umbrella: function (hex) {
       var L = [], N = 8, R = 0.54, y0 = 0.6, H = 0.2, i, j, k, m = 4, pos = [], V = function (a, u) { var in_ = a / (Math.PI * 2 / N), w = in_ - Math.floor(in_), s = Math.sin(w * Math.PI), r = R * u * (1 - 0.075 * s * u), y = y0 + H * (1 - Math.pow(u, 1.9)) + 0.022 * s * u * u; return [Math.sin(a) * r, y, Math.cos(a) * r]; };
       for (i = 0; i < N; i++) for (j = 0; j < m; j++) for (k = 0; k < 5; k++) { var a0 = (i + j / m) * Math.PI * 2 / N, a1 = (i + (j + 0.999) / m) * Math.PI * 2 / N, u0 = k / 5, u1 = (k + 1) / 5, p = V(a0, u0), q = V(a1, u0), r = V(a0, u1), s = V(a1, u1); pos.push.apply(pos, [].concat(p, r, s, p, s, q)); }
@@ -119,13 +135,17 @@
   };
   var HOLD = {   // side: which hand; c: the clip the arm is taken from; up: how far it keeps upright by itself rather than going with the hand; swing: hangs
     umbrella: { side: 'l', c: 'umbrella', up: 0.82, colors: ['#15171c', '#15171c', '#1c2740', '#5a1a20', '#20382c'] }, coffee: { side: 'r', c: 'cup', up: 0.7, colors: ['#8a5a34', '#2f5a45', '#3a3a42'] },
-    bag: { side: 'l', c: 'bag', swing: 1, colors: ['#a98558', '#e6e2da', '#2a2c33'] }, 'case': { side: 'l', c: 'bag', swing: 0.5, colors: ['#2b1b12', '#17171a', '#4a2d1b'] }, duffel: { side: 'l', c: 'bag', swing: 0.7, colors: ['#23262b', '#2c3324'] }
+    bag: { side: 'l', c: 'bag', swing: 1, colors: ['#a98558', '#e6e2da', '#2a2c33'] }, 'case': { side: 'l', c: 'bag', swing: 0.5, colors: ['#2b1b12', '#17171a', '#4a2d1b'] }, duffel: { side: 'l', c: 'bag', swing: 0.7, colors: ['#23262b', '#2c3324'] }, stroller: { side: 'l', c: 'umbrella', two: 'cup', colors: ['#2b3140', '#3a3d42', '#5a2a2e', '#2f4a44', '#8a7a62'] }
   };
   var GEO = {}, mat = null, MASK = {}, GRIP = {};
   function geo(what, hex) { var k = what + hex; return GEO[k] || (GEO[k] = MAKE[what](hex)); }
   K.geo = geo; K.HOLD = HOLD;
   // an umbrella seen from far away: the canopy and its stick, for many at once (js/crowd.js); white, to be given each one's colour
   K.farUmbrella = function () { var g = new T.ConeGeometry(0.54, 0.2, 8, 1, true), s = new T.CylinderGeometry(0.008, 0.008, 0.62, 3, 1, true); return join([tint(at(g, 0, 0.7, 0), '#ffffff'), tint(at(s, 0, 0.3, 0), '#ffffff')]); };
+  K.farStroller = function () { return MAKE.stroller('#ffffff', true); };
+  // anything carried in a hand, seen from far away: a tapered box that hangs from it, to be given a size (FAR) and a colour
+  K.farThing = function () { var g = new T.BoxGeometry(1, 1, 1), p = g.attributes.position; for (var i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setX(i, p.getX(i) * 0.7); g.computeVertexNormals(); return at(g, 0, -0.5, 0); };
+  K.FAR = { bag: [0.12, 0.42, 0.27, 0], 'case': [0.09, 0.33, 0.41, 0], duffel: [0.29, 0.42, 0.6, 0], coffee: [0.08, 0.13, 0.08, 0.07] };
   function masks() { ['l', 'r'].forEach(function (s) { var re = new RegExp('^(clavicle|upperarm|lowerarm|hand|thumb|index|middle|ring|pinky)_.*' + s + '$'); MASK[s] = A.mask(function (n) { return re.test(n) ? 1 : 0; }); }); }
   AP.carry = function (what, hex, now) {
     what = what || null; if ((this._holds || null) === what && !hex && !now) return; this._holds = what;
@@ -155,6 +175,7 @@
     var c = a._carry, s = a._startle; if (a._fromW > 0) A.mix(P, a._from, M.smooth(a._fromW)); if (!MASK.l && A.NB) masks();
     if (c && c.w > 0.001) {
       var n = clipOf(a, c.def.c), w = M.smooth(c.w); if (n) A.mix(P, A.sample(A.clips[c.def.side === 'l' && c.def.c === 'bag' ? 'bag' : n], c.t, T1), w, MASK[c.def.side]);
+      if (c.def.two && (n = clipOf(a, c.def.two))) A.mix(P, A.sample(A.clips[n], c.t, T1), w, MASK.r);
       if (c.what === 'coffee' && c.sip < 0 && (n = clipOf(a, 'sip'))) A.mix(P, A.sample(A.clips[n], -c.sip, T1), w * M.smooth(-c.sip / 0.6) * M.smooth((5.8 + c.sip) / 0.6), MASK.r);
     }
     if (s > 0) { var e = s > 0.85 ? (1 - s) / 0.15 : M.smooth(s / 0.85); A.mix(P, A.sample(A.clips.cower, 0.3, T1), 0.5 * e); }
@@ -171,12 +192,24 @@
     ['l', 'r'].forEach(function (s) { var g = grip(a, s); a.bones['hand_' + s].getWorldQuaternion(_q); a.bones['hand_' + s].getWorldPosition(_l); _l.addScaledVector(_f.copy(g.fd).applyQuaternion(_q), g.len * 1.15).addScaledVector(_f.copy(g.palm).applyQuaternion(_q), 0.02); _p.addScaledVector(_l, 0.5); if (s === 'l') _x.copy(_l); else _x.sub(_l); });
     _x.normalize(); _f.set(0, 0, 1).applyQuaternion(a.root.quaternion); _f.addScaledVector(_x, -_f.dot(_x)).normalize(); _u.crossVectors(_f, _x); _q.setFromRotationMatrix(_m.makeBasis(_x, _u, _f)); a.root.worldToLocal(_p); m.position.copy(_p); m.quaternion.copy(a.root.quaternion).invert().multiply(_q); m.updateMatrixWorld(true);
   }
+  // both hands on the bar of what they push: each turned until it lies across the bar, palm down, then brought there
+  var _h = new T.Vector3(), _k = new T.Vector3(), _r = new T.Quaternion(), _w = new T.Quaternion();
+  function push(a, c) {
+    var m = c.mesh, B = a.bones; m.position.set(0, 0, 0.4); m.quaternion.identity(); m.updateMatrixWorld(true); if (a.lodLevel > 1) return;
+    ['l', 'r'].forEach(function (s) {
+      var g = grip(a, s), k = s === 'l' ? 1 : -1, H = B['hand_' + s]; _h.set(k * 0.15, 1.0, 0.4); a.root.localToWorld(_h); _x.set(-k, 0, 0).applyQuaternion(a.root.quaternion);
+      H.getWorldQuaternion(_q); _r.setFromUnitVectors(_k.copy(g.kn).applyQuaternion(_q).normalize(), _x); _w.copy(_r).multiply(_q);
+      _p.copy(_h).addScaledVector(_f.copy(g.fd).applyQuaternion(_w), -g.len * 0.98).addScaledVector(_f.copy(g.palm).applyQuaternion(_w), -0.03); _u.set(k * 0.6, -0.8, -0.3).applyQuaternion(a.root.quaternion);
+      C.twoBone(B['upperarm_' + s], B['lowerarm_' + s], H, _p, 1, _u); H.parent.getWorldQuaternion(_q); H.quaternion.copy(_q.invert().multiply(_w)); H.updateMatrixWorld(true);
+    });
+  }
   K.post = function (a, dt) {
     if (a._act && a._act.name === 'film' || a._film && a._film.visible) film(a);
     var c = a._carry; if (!c) return;
     // sitting, a bag stands on the ground beside them
     if (c.def.swing && a._act && a._act.name === 'sit' && c.w < 0.5) { c.mesh.visible = true; c.mesh.position.set(0.36, c.what === 'case' ? 0.35 : c.what === 'bag' ? 0.45 : 0.43, -0.12); c.mesh.quaternion.identity(); return; }
     var show = c.w > 0.45; c.mesh.visible = show; if (!show) return;
+    if (c.def.two) { push(a, c); return; }
     var d = c.def, g = grip(a, d.side), hand = a.bones['hand_' + d.side]; hand.getWorldQuaternion(_q); hand.getWorldPosition(_p);
     _p.addScaledVector(_f.copy(g.fd).applyQuaternion(_q), g.len * 0.98).addScaledVector(_f.copy(g.palm).applyQuaternion(_q), 0.036);
     _u.copy(g.kn).applyQuaternion(_q); if (d.up) { if (c.what === 'coffee' && c.sip < 0) _u.lerp(UP, 0.45); else _u.lerp(UP, d.up); } else _u.copy(UP); _u.normalize();

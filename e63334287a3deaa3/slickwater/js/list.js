@@ -46,6 +46,7 @@
       city/subway
       city/paint
       city/props
+      city/dining
       city/fronts
       city/park
       city/medians
@@ -84,6 +85,8 @@
       city/landmarks/midwest3
       city/landmarks/midwest4
       city/landmarks/midwest5
+      city/landmarks/plaza
+      city/landmarks/roofs
       city/screens-map
       city/landmarks/timessquare
       city/screens
@@ -120,6 +123,7 @@
       city/landmarks/villagesown
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
+      city/landmarks/chelsea-own
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
@@ -133,12 +137,15 @@
       city/landmarks/mideast-towersdata
       city/landmarks/mideast-towers
       city/landmarks/mideast-small
+      city/landmarks/mideast-reg
+      city/landmarks/mideast-tudor
       city/landmarks/walls`,
 
     sound: `
       audio
       citysound
       placesound
+      passers
       motor
       music
       radio
@@ -176,6 +183,7 @@
       combat
       shore
       inside
+      escape
       player
       camera
       ai
@@ -204,6 +212,7 @@
       rooms/loan
       rooms/records
       rooms/law
+      rooms/tailor
       es/rooms`,
 
     yards: `
@@ -257,6 +266,7 @@
       story/lines/bounties
       story/lines/favours
       story/kit
+      story/points
       story/tower
       story/m01
       story/m02

@@ -104,6 +104,10 @@
       o: [].concat(row([-5.2, 5.2], 0.4, 3.6, 5, 'p'), [[0, 0, 3.6, 5.4, 'p']]),
       more: function (k) { [-7.7, -2.65, 2.65, 7.7].forEach(function (x) { V.slab(k, x - 0.3, x + 0.3, 0, 47.2, 0.4, 'limeP'); k.lathe(x, 0.05, [[0.42, 47.2], [0.34, 48.6], [0, 51]], 4, 'limeP', { flat: true }); }); V.slab(k, -7.9, 7.9, 8.6, 9.2, 0.45, 'limeP', { under: true }); V.slab(k, -7.9, 7.9, 47, 47.6, 0.35, 'limeP', { under: true }); for (var i = 0; i < 9; i++) k.pediment(-7.1 + i * 1.77, 47.6, -0.2, 1.5, 1.5, 0.3, 'limeP'); [-2.6, 2.6].forEach(function (x, j) { E.flag(k, x, 9.8, 0.5, 5, j ? ['clothB', 'clothW', 'clothB'] : 'us'); }); } },
     // ---- from the city's register of protected buildings: what still stood as plain boxes
+    // 336 East 43rd (1870), a row house that outlived the rest of the hill, its stoop gone (338, 340 and 337 East 41st are in mideast-rows.js)
+    e43_336: { f: ['n', 1545.6, 161.9], P: [1543.0, 161.9, 1548.1999999999998, 161.9, 1548.1999999999998, 177.6, 1543.0, 177.6], y: 14.2, s: 'smBrown', cut: [1545.6, 169.8],
+      o: [[1.5, 0, 1.1, 2.2, 'da'], [-0.7, 0.5, 2.2, 1.5, 'w']].concat(row([-1.65, 0, 1.65], 4, 0.95, 1.9), row([-1.65, 0, 1.65], 7.5, 0.95, 1.8), row([-1.65, 0, 1.65], 11, 0.9, 1.6)),
+      more: function (k) { V.run(k, -2.6, 2.6, 14.2, V.crown(0.8, 0.7), 'smBrown'); [-2.2, -0.75, 0.75, 2.2].forEach(function (x) { V.slab(k, x - 0.13, x + 0.13, 13.5, 14.2, 0.5, 'smBrown', { under: true }); }); for (var y = 0.4; y < 2.8; y += 0.6) V.slab(k, -2.6, 2.6, y, y + 0.05, 0.06, 'smBrown'); [7.5, 11].forEach(function (y) { [-1.65, 0, 1.65].forEach(function (x) { V.slab(k, x - 0.7, x + 0.7, y + 1.8, y + 2.05, 0.2, 'smBrown', { under: true }); V.slab(k, x - 0.65, x + 0.65, y - 0.18, y, 0.16, 'smBrown', { under: true }); }); }); } },
     // 647 Fifth Avenue (1905): the last of the marble twins: a colonnade of flat fluted piers over a wide show window, two later floors above
     fifth647: { f: ['w', 598.5, -533], P: [598.5, -538.6, 625.6, -538.6, 625.6, -527.4, 598.5, -527.4], y: 27, y2: 33.6, s: 'limeP', cut: [607.7, -532.8],
       o: [[0, 0.5, 5, 3.6, 'w'], [-4.1, 0.1, 1.7, 3.3, 'd'], [4.1, 0.1, 1.7, 3.3, 'd']].concat(row([-3.3, 0, 3.3], 6.3, 1.6, 4.2), row([-3.3, 0, 3.3], 12.7, 1.5, 2.6), row([-3.3, 0, 3.3], 19.6, 1.45, 2.3), row([-3.3, 0, 3.3], 23.3, 1.4, 1.9)),
@@ -268,7 +272,7 @@
     k.face(-w / 2, 0, w / 2, 0, 0, [0, 0, w, 0, w, 18, w / 2, 22.9, 0, 18], H, 'smVar', { off: 0.35, deep: -0.13, fill: 'smVarS' });
   }
   L.add('armenianCathedral', {
-    x: 1452.4, z: 816.7, near: 170, high: 20, cut: [[1452.4, 816.7, 2]],
+    x: 1452.4, z: 816.7, near: 170, local: true, high: 20, cut: [[1452.4, 816.7, 2]],
     shell: function (k) {
       var x = VC[0], z = VC[1], we = box4(1437.2, 807.6, 1462, 821.4), ns = box4(1442.6, 802.1, 1456.3, 831.5), W = function (P, y, s) { k.prism(P, 0, y, s); k.cap(P, y, 'gravel'); k.parapet(P, y, 0.5, 'smVar', 0.3); };
       k.flood = ['#ffe2b0', 0.7, 0.4, 2, 30]; k.prism(we, 0, 18, 'smVar'); k.prism(ns, 0, 18, 'smVar'); k.at((1437.2 + 1462) / 2, z - 0.1, 0); k.gable(-12.4, 12.4, -6.9, 6.9, 18, 22.9, 'limeP', 'smVar', 0.3); k.at(x - 0.25, 816.8, PI / 2); k.gable(-14.7, 14.7, -6.85, 6.85, 18, 22.9, 'limeP', 'smVar', 0.3); k.at();
