@@ -436,7 +436,6 @@
 {"area": "downtown", "name": "The school square on West Street", "at": [128, 1.7, 5055, 338, -2]},
 {"area": "downtown", "name": "Painted sheds at the Trade Center", "at": [500, 1.7, 5530, 70, 6]},
 {"area": "downtown", "name": "The painted wall on Chambers Street", "at": [250, 1.7, 5068, 290, 2]},
-{"end": "add your views above this line, one a line, each with a comma"},
 {"area": "chelsea", "name": "Toy makers' tower, Madison Square", "at": [575, 1.7, 1625, 270, 35]},
 {"area": "chelsea", "name": "Madison Green beside the Flatiron", "at": [640, 1.7, 1745, 155, 38]},
 {"area": "chelsea", "name": "Madison Green from above", "at": [600, 70, 1720, 140, -5]},
@@ -458,7 +457,7 @@
 {"area": "chelsea", "name": "Sixth Avenue at 27th, beige tower", "at": [330, 90, 1550, 315, -2]},
 {"area": "chelsea", "name": "Sixth Avenue at 28th, curved bay", "at": [262, 1.7, 1430, 50, 30]},
 {"area": "chelsea", "name": "Sixth Avenue at 30th, laced tower", "at": [130, 120, 1330, 50, 5]},
-{"area": "chelsea", "name": "Sixth Avenue's row of towers", "at": [290, 150, 1800, 358, -12]}
+{"area": "chelsea", "name": "Sixth Avenue's row of towers", "at": [290, 150, 1800, 358, -12]},
 {"area": "downtown", "name": "The Custom House, its front", "at": [757, 1.7, 6322, 130, 14]},
 {"area": "downtown", "name": "Broad Street towards Federal Hall", "at": [887, 1.7, 6040, 356, 8]},
 {"area": "villages", "name": "Avenue A from 11th Street", "at": [1870, 1.7, 2700, -145, 8]},
