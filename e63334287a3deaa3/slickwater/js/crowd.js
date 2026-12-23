@@ -132,7 +132,7 @@
     }
     var R = REF[sex], ac = null; R.todo.some(function (t) { return t === 'walk' || t === 'run' || t === 'stand' || RP.Motion.has(sex, t) ? (ac = t) : false; }); if (ac) { record(sex, R.body, ac, ROW[sex + ac]); R.todo.splice(R.todo.indexOf(ac), 1); R.done[ac] = true; bones.needsUpdate = true; return true; }
     var id = [1, 2].map(function (l) { return mesh.addGeometry(shape(name, l, tpl, R)); });
-    tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map.image; }); cx.clearRect(0, 0, W, W); cx.drawImage(col, 0, 0, W, W);
+    tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map; }); cx.clearRect(0, 0, W, W); if (col.userData.small) { cx.putImageData(new ImageData(new Uint8ClampedArray(col.userData.small.buffer), W, W), 0, 0); col.userData.small = null; } else cx.drawImage(col.image, 0, 0, W, W);
     var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); if (hx) { cx.fillStyle = hx; cx.fillRect(W - 4, W - 4, 4, 4); }
     atlas.image.data.set(cx.getImageData(0, 0, W, W).data, made * W * W * 4); if (atlas.addLayerUpdate) atlas.addLayerUpdate(made); atlas.needsUpdate = true;
     SHAPE[name] = { id: id, layer: made++, sex: sex, h: tpl.userData.h / R.h }; return true;

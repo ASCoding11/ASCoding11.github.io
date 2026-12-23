@@ -220,9 +220,9 @@
     this.box(x, z, t * 3.0, t * 3.0, y1 - c * 0.14, y1, s, { plain: true }); return this;
   };
   K.solid = function (x, z, hx, hz, y0, y1, yaw) { this.solids.push({ x: x, z: z, hx: hx, hz: hz, y0: y0, y1: y1, yaw: yaw || 0, mat: 'stone' }); return this; };
-  K.geometry = function () {
+  K.geometry = function (keep) {
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.N), 4, true)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(this.U), 2)); g.setAttribute('aS', new T.BufferAttribute(new Uint16Array(this.Q), 4)); g.setAttribute('aL', new T.BufferAttribute(new Uint8Array(this.F), 4, true));
-    g.setIndex(new T.BufferAttribute(this.n > 65535 ? new Uint32Array(this.X) : new Uint16Array(this.X), 1)); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
+    g.setIndex(new T.BufferAttribute(this.n > 65535 ? new Uint32Array(this.X) : new Uint16Array(this.X), 1)); g.computeBoundingBox(); g.computeBoundingSphere(); return RP.upOnly(g, keep);
   };
   L.Kit = Kit;
 
@@ -368,7 +368,8 @@
 
   // ------------------------------------------------------------------ all of them
   L.add = function (id, o) { if (L.by[id]) console.warn('landmark ' + id + ' twice'); o.id = id; o.file = here(); o.near = o.near || 260; L.list.push(o); L.by[id] = o; return o; };
-  function mesh(k, cast) { var m = new T.Mesh(k.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
+  // (of a shell the corners and the triangles stay: tops.js, night.js and compose() read them)
+  function mesh(k, cast) { var m = new T.Mesh(k.geometry(cast ? null : ['position', 'index']), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
   L.uFar = uFar;
   // a number for the shader's list of who is seen from near; only those with parts for the distance (k.far) need one, taken when the first is drawn; local ones give it back
   var free = []; for (var fi = 0; fi < MAXN - 1; fi++) free.push(MAXN - 2 - fi);
@@ -405,12 +406,13 @@
     L.list.forEach(function (o, j) {
       o.j = j; if (only && only.indexOf(o.id) < 0) { o.off = true; return; } (o.cut || []).forEach(function (c, n) { var id = 'lm-' + o.id + n; C.cut(id, c[0], c[1], c[2] || 2); if (o.local) C.cuts[id].local = true; });
       if (o.local) { var q = C.key(o.x, o.z); (L.squares[q] = L.squares[q] || { k: q, x: o.x, z: o.z, list: [], state: 0, mesh: null, cells: [] }).list.push(o); return; }
-      var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { k: new Kit(null, 0), seen: 0, list: [] }); g.seen = Math.max(g.seen, o.seen || 1e9); g.list.push(o); shell(g.k, o, j);
+      var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { seen: 0, list: [] }); g.seen = Math.max(g.seen, o.seen || 1e9); g.list.push(o);
     });
-    for (var key in G) { var g = G[key], m; if (!g.k.n) continue; m = mesh(g.k); thin(m, g.list); m.name = 'landmarks ' + key; m.userData.seen = g.seen; L.shells.push(m); L.tris += g.k.X.length / 3; } L.shell = L.shells[0];
+    // (one after the other: the lists of numbers a mesh is made from take six times its own room, 120 MB for all of them together, so each goes as soon as its mesh stands)
+    Object.keys(G).forEach(function (key) { var g = G[key], k = new Kit(null, 0), m; g.list.forEach(function (o) { shell(k, o, o.j); }); if (!k.n) return; m = mesh(k); thin(m, g.list); m.name = 'landmarks ' + key; m.userData.seen = g.seen; L.shells.push(m); L.tris += k.X.length / 3; }); L.shell = L.shells[0]; G = null;
     L.cells = cells(L.list.filter(function (o) { return o.on; }));
     C.on('tile', function (t) { var q = L.squares[t.k]; if (q && !q.state) q.state = 1; }); C.on('drop', function (t) { var q = L.squares[t.k]; if (q) leave(q); });
-    for (key in C.tiles) if (L.squares[key]) L.squares[key].state = 1;
+    for (var key in C.tiles) if (L.squares[key]) L.squares[key].state = 1;
   };
   // the local ones of a square: state 0 not here, 1 wanted, 2 there
   var job = null, now = 0, at = { x: 1e9, z: 1e9 };

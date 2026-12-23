@@ -17,6 +17,7 @@
 
     light: `
       render
+      squeeze
       city/light
       sky
       scans
