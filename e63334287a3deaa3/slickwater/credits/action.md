@@ -145,3 +145,19 @@ Agent 00X had moved on since its aiming was taken over. Only two differences wer
 - A stick pushed half way crawled at 0.55 m/s and jumped to nearly 3 at eight tenths: the push was counted twice. Now one curve (`pace` in `js/player.js`): 1.05, 1.3, 1.7, 2.8, 3.9 m/s at 0.3, 0.45, 0.6, 0.8 and all the way. The same for the thumb's stick on a phone and while aiming or sneaking; keys are as they were. Agent 00X has the same double count.
 - **Getting into a car did nothing on a pad and on a phone.** The prompt said Drive, but only F was listened to on foot. Now their one button for everything does it, after things on the ground and things to use, in the order of the prompt (`P.step` in `js/player.js`). A locked car at the kerb is still picked by holding it; breaking its window (F) has no button of its own there yet.
 - `tests/long-play.js` (`DEV=pad|touch MIN=20 SEED=1`): goes round ten quarters with only that device's own controls. 32 rounds of one to one and a half minutes on the two devices: never hung on foot, no errors. It is a simulator: nobody has held a real pad or phone.
+
+## What beats a thumb (`tests/thumb-fights.js`)
+Real fights by touch with damage on: three guards awake, five streets, standing still or using cover, 60 fights a version (Low, simulated thumb).
+
+| | won | died | nobody won in 45 s |
+|---|---|---|---|
+| before | 32 | 7 | 21 |
+| aim help sees heads | 42 | 3 | 15 |
+| and guards fight nearer | 41 | 10 | 9 |
+
+- **The cause was the aim help, not the thumb.** It only knew somebody whose chest showed. A guard behind a parked car shows his head, so the help let go of him just where most fights are. Now it takes the chest, or the head when that is all there is, with a smaller catch (`shows`, `targets` and `C.magnet` in camera.js). **Agent 00X has the same gap** (its camera.js, `targets` and the magnet).
+- Guards: `comfort` in ai.js is how far off each gun likes to fight (pistol 16 m, rifle 22 m). They used to go back from car to car and shoot from 35 m. One who sees you and finds no cover he could fire from stays on his feet and moves, and looks for cover every few seconds, not at every step. This wins nobody more fights: they are shorter and more dangerous.
+- Every mission's fights, careful, twice each: 38 of 48 won, 39 before. The last mission's way down (nine guards, all awake) is too hard for the bot either way: 0 of 6, 1 before.
+- Try several streets. On one of them alone the guards' change looked like 8 of 8 against 1 of 8, and over three it was no better at all.
+
+Corners where nothing gives cover within four steps on three sides or more (`tests/cover-check.js`), for Streets: Hell's Kitchen -840,486 (nothing at all: Q finds no cover from any side), Lower East Side 749,2633, Chelsea -807,1205, Upper West Side -814,-1918.
