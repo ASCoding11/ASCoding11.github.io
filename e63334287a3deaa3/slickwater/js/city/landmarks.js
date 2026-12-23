@@ -45,7 +45,7 @@
   L.style = function (name, o, from) { var s = {}, b = from ? L.S[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k]; if (!L.S[name]) { s.i = names.length; names.push(name); } else s.i = L.S[name].i; L.S[name] = s; return name; };
   var tS = { value: null }, uNear = { value: new Float32Array(MAXN) }, uFar = { value: 4000 };
   function table() {
-    var W = 16, H = 256, A = new Float32Array(W * H * 4), S = RP.Scans;
+    var W = 16, H = 1024, A = new Float32Array(W * H * 4), S = RP.Scans;
     names.forEach(function (nm, j) {
       var s = L.S[nm], q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = (j * W + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, a) { var c = RP.col(h); put(i, c.r, c.g, c.b, a); };
       put(0, s.bay, s.fh, s.w, s.h); put(1, s.sill, s.dep, s.kind, s.span); put(2, s.px, s.py, s.fr, s.n); put(3, q, 1 / l[1], s.rough, s.metal); put(4, s.f0, s.bl, s.lit, s.mw); put(5, s.jw, s.jh, s.grit, s.glow); put(6, 1 / l[2], 1 / l[3], 1 / l[4], 1 / l[5]); put(7, s.bn, s.bh, s.tiny, 0);
@@ -65,7 +65,7 @@
   // one corner; nx..: which way it faces
   K.v = function (x, y, z, nx, ny, nz, u, v, s, flag) {
     var m = this.m; if (m) { var a = x * m[2] + z * m[3], b = -x * m[3] + z * m[2]; x = m[0] + a; z = m[1] + b; y += m[4]; a = nx * m[2] + nz * m[3]; nz = -nx * m[3] + nz * m[2]; nx = a; }
-    this.P.push(x, y, z); this.N.push(nx * 127, ny * 127, nz * 127, 0); this.U.push(u, v); this.Q.push(L.S[s].i, this.seed & 255, this.i, flag | this.isFar);
+    this.P.push(x, y, z); this.N.push(nx * 127, ny * 127, nz * 127, 0); this.U.push(u, v); this.Q.push(L.S[s].i & 255, this.seed & 255, this.i, flag | this.isFar | (L.S[s].i >> 8) << 4);   // (more than 256 styles: the rest of the number stands in the flags)
     var f = this.flood; if (f) { var c = f.c || (f.c = RP.col(f[0])), t = Math.max(0, Math.min(1, (y - f[3]) / (f[4] - f[3]))), k = (f[1] + (f[2] - f[1]) * Math.pow(t, f[5] || 0.6)) * 0.25; this.F.push(c.r * 255, c.g * 255, c.b * 255, Math.min(255, k * 255)); } else this.F.push(0, 0, 0, 0);
     return this.n++;
   };
@@ -226,7 +226,7 @@
     'vec3 scan(vec2 uv, float layer, vec3 inv){ vec3 c = texture(uSA, vec3(uv, layer)).rgb * inv; return mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.45); }'].join('\n');
   var FM = [
     '{',
-    '  int si = int(vS.x + 0.5), fg = int(vS.w + 0.5); float seed = vS.y;',
+    '  int fg = int(vS.w + 0.5), si = int(vS.x + 0.5) + 256 * (fg >> 4); float seed = vS.y;',
     '  vec4 A0 = texelFetch(tSt, ivec2(0, si), 0), A1 = texelFetch(tSt, ivec2(1, si), 0), A2 = texelFetch(tSt, ivec2(2, si), 0), A3 = texelFetch(tSt, ivec2(3, si), 0), A4 = texelFetch(tSt, ivec2(4, si), 0), A5 = texelFetch(tSt, ivec2(5, si), 0), A6 = texelFetch(tSt, ivec2(6, si), 0), A7 = texelFetch(tSt, ivec2(7, si), 0);',
     '  vec3 cW = texelFetch(tSt, ivec2(8, si), 0).rgb, cS = texelFetch(tSt, ivec2(9, si), 0).rgb, cM = texelFetch(tSt, ivec2(10, si), 0).rgb, cG = texelFetch(tSt, ivec2(11, si), 0).rgb;',
     '  float u = vUm.x, y = vUm.y, kind = A1.z;',
