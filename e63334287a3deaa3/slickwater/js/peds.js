@@ -128,7 +128,7 @@
     } else if (m.stuck > 0) m.stuck = Math.max(0, m.stuck - dt * 0.7);
     m.moved += Math.hypot(x - p.x, z - p.z); p.x = x; p.z = z; settle(m, dt);
   }
-  function settle(m, dt) { if (m.near < 60 || (m.id + tick) % 6 === 0) m.fl = floor(m.pos.x, m.pos.z); m.y = M.damp(m.y, m.fl == null ? 0.15 : m.fl, 14, dt); m.pos.y = m.y; }
+  function settle(m, dt) { if (m.fy != null) m.fl = m.fy; else if (m.near < 60 || (m.id + tick) % 6 === 0) m.fl = floor(m.pos.x, m.pos.z); m.y = M.damp(m.y, m.fl == null ? 0.15 : m.fl, 14, dt); m.pos.y = m.y; }
   function part(m) { if (m.lead) { m.lead.mate = null; m.lead = null; } if (m.mate) { m.mate.lead = null; m.mate = null; } if (m.state === 'mate' || m.state === 'cross') { m.state = 'go'; m.q.length = 0; join(m); } }
 
   // now and then: something to do, somebody to look out for

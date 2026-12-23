@@ -113,7 +113,7 @@ fare: I've lived here for thirty years and I don't know where I am. Don't tell a
 fare: I told a tourist the way this morning. They seemed so happy. They'll be in the sea.
   > Hoy en la mañana le di indicaciones a un turista. Se veía contento. Ya debe estar en el mar.
 == f-lost-z chat
-fare: Oh, it's HERE! I've been walking round it since Sunday.
+fare: Oh, it's HERE! I've been walking around it since Sunday.
   > ¡Ah, es AQUÍ! Llevo dándole vueltas desde el domingo.
 
 == f-hale chat
@@ -123,14 +123,14 @@ fare: Smoothly, please. I have eleven letters to hand out and none of them is ni
 fare: Rent. I only carry them. That's what I tell my mother.
   > Son de la renta. Yo solo las llevo. Eso le digo a mi mamá.
 == f-hale-z chat
-fare: You know what? Take me round the block. I think I might lose these.
+fare: You know what? Take me around the block. I think I might lose these.
   > ¿Sabes qué? Dale la vuelta a la cuadra. Creo que se me van a perder.
 
 == d-soup chat
 nell: Soup. It's hot now. Keep it that way.
   > Sopa. Ahora está caliente. Que siga así.
 == d-soup-m chat
-nell phone: He's rung twice. He says his spoon's getting cold.
+nell phone: He's called twice. He says his spoon's getting cold.
   > Ya llamó dos veces. Dice que se le está enfriando la cuchara.
 == d-soup-z chat
 buyer: Still steaming! Tell Nell I'm sorry about what I said about the bread.
@@ -163,7 +163,7 @@ nell: Birthday cake. The candles are lit. Don't ask, she wants it lit.
 nell phone: There's ninety-one of them. Drive fast, it's mostly candle.
   > Son noventa y una. Apúrate, que ya es casi pura vela.
 == d-cake-z chat
-buyer: Mum! It's here! Mum, stand back! Mum, blow!
+buyer: Mom! It's here! Mom, stand back! Mom, blow!
   > ¡Mamá! ¡Ya llegó! ¡Mamá, hazte para atrás! ¡Mamá, sopla!
 
 == d-teeth chat

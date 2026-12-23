@@ -124,6 +124,8 @@
       if (best && mode !== 'freeAssist') C.lock = { g: best.g, t: 0 };
       else if (best && mode === 'freeAssist') C.snapT = { c: best.c, t: 0.12 };
     }
+    // by touch, pressing Fire close to somebody brings the sights onto them: a thumb landing on the button has just lost its aim
+    if (I.lastDevice === 'touch' && I.pressed('fire') && !C.lock && mode !== 'free') { var tb = null, ts = 0.3; list.forEach(function (t) { var s = Math.hypot(t.sx, t.sy); if (s < ts) { ts = s; tb = t; } }); if (tb) C.snapT = { c: tb.c, t: 0.14 }; }
     C._wasAim = p.aiming;
     C.flickT = Math.max(0, (C.flickT || 0) - dt);
     // somebody has just gone down: a quick look to one side goes on to the nearest one there

@@ -91,14 +91,18 @@
   S.loadRooms = function () {
     var q = RP.R.qname, w = q === 'high' ? 768 : q === 'low' ? 384 : 512, h = w / 2, n = 36, t = new T.DataArrayTexture(null, w, h, n);
     t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 2; t.encoding = T.sRGBEncoding; t.source.dataReady = false; t.needsUpdate = true;
-    return picture(DIR + 'rooms.webp?v=1').then(function (im) {
+    return picture(DIR + 'rooms.webp?v=1').then(function (im) { return im.decode ? im.decode().then(function () { return im; }, function () { return im; }) : im; }).then(function (im) {
       RP.R.renderer.initTexture(t); var c = document.createElement('canvas'), x, i; c.width = w; c.height = h; x = c.getContext('2d', { willReadFrequently: true }); x.setTransform(1, 0, 0, -1, 0, h); x.imageSmoothingQuality = 'high';
-      withTex(t, function (gl) {
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
-        for (i = 0; i < n; i++) { x.drawImage(im, (i % 4) * 1024, (i >> 2) * 512, 1024, 512, 0, 0, w, h); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(x.getImageData(0, 0, w, h).data.buffer)); }
-        gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+      return new Promise(function (ok) {   // (two rooms a picture: people may be playing already)
+        i = 0; (function some() {
+          withTex(t, function (gl) {
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+            for (var k = 0; k < (RP.test ? n : 2) && i < n; k++, i++) { x.drawImage(im, (i % 4) * 1024, (i >> 2) * 512, 1024, 512, 0, 0, w, h); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(x.getImageData(0, 0, w, h).data.buffer)); }
+            if (i >= n) gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+          });
+          if (i < n) return setTimeout(some, 30); S.uSR.value = t; c.width = c.height = 1; ok();
+        })();
       });
-      S.uSR.value = t;
     });
   };
 

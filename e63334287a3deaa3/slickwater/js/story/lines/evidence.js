@@ -37,7 +37,7 @@ officer: Don't lean on the car, sir. ... He's still leaning.
   > No se recargue en el carro, señor. ... Sigue recargado.
 
 == hydrant bark once
-officer: Sir! That's city water! ... I'm soaked. I'm not even cross. I'm just wet.
+officer: Sir! That's city water! ... I'm soaked. I'm not even mad. I'm just wet.
   > ¡Señor! ¡Esa agua es de la ciudad! ... Estoy empapado. Ni enojado estoy. Solo mojado.
 
 == insult bark once
@@ -336,8 +336,24 @@ scanner: Oh, that poor man.
   > Ay, pobre hombre.
 
 # --- the notebook
+== out1 chat
+mara: You can stop driving like Ed.
+  > Ya puedes dejar de manejar como Ed.
+jonah: I like driving like Ed. Nobody honks.
+  > Me gusta manejar como Ed. Nadie te pita.
+== out2 chat
+jonah: She offered me a cookie. Marlow.
+  > Me ofreció una galleta. Marlow.
+mara: Did you take it?
+  > ¿La agarraste?
+jonah: It was a trap.
+  > Era una trampa.
+[wait 1]
+jonah: I took two.
+  > Agarré dos.
+
 == end story
-mara: A door. Two locks, nine metres apart. You'd need two people.
+mara: A door. Two locks, thirty feet apart. You'd need two people.
   > Una puerta. Dos cerraduras, a nueve metros una de otra. Hacen falta dos personas.
 jonah: At the same time?
   > ¿Al mismo tiempo?

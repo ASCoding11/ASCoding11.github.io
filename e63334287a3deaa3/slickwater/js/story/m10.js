@@ -18,7 +18,7 @@
     blurb: "Nell's nephew has tidied the diner. He has thrown out the bottles, the old papers and a coffee tin. That coffee tin.",
     setup: function (mm) { K.be('jonah'); mm.wrong = 0; mm.hurt = false; },
     steps: [
-      { id: 'chase', text: 'Cut off the rubbish truck', sub: 'It has a round to do. You do not.', at: function () { var t = K.now.cars.truck; return t ? { x: t.pos.x, z: t.pos.z, r: 10 } : null; },
+      { id: 'chase', text: 'Cut off the garbage truck', sub: 'It has a route to do. You do not.', at: function () { var t = K.now.cars.truck; return t ? { x: t.pos.x, z: t.pos.z, r: 10 } : null; },
         enter: function (mm) { K.person(mm, 'nell', K.spot('diner.counter', 'diner', 2, 4.5)); K.person(mm, 'mara', K.spot('diner.booth', 'diner', 0, 5)); duchess(mm); truck(mm); K.say(mm, 'open', { do: { go: function () { mm.go = true; roll(mm, mm.cars.truck); } } }); },
         check: function (mm, dt) {
           if (!mm.go) return false; var v = K.car0(), t = mm.cars.truck; if (v && !mm.off) { mm.off = true; K.gone(mm, 'mara'); T.as.mara = v; v.car = v; K.say(mm, 'drive'); }
