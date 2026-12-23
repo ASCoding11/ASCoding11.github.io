@@ -223,6 +223,11 @@
     if (!this.live.halo) { var g = new T.CircleGeometry(1.35, 20); g.rotateX(-PI / 2); var c = new Float32Array(g.attributes.position.count * 3); c[0] = 0.34; c[1] = 0.29; c[2] = 0.17; g.setAttribute('color', new T.BufferAttribute(c, 3)); this.live.halo = new Batch(this.scene, g, this.glowMat, 8, { recv: false, order: 2 }); }
     this.live.halo.add(x, 0.09, z);
   };
+  // A white ring on the ground under your own character, so you never lose it among the traffic.
+  P.ring = function (x, y, z) {
+    if (!this.live.ring) { var g = new T.RingGeometry(0.47, 0.56, 28); g.rotateX(-PI / 2); this.live.ring = new Batch(this.scene, g, new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85, depthWrite: false }), 2, { recv: false, order: 3 }); }
+    this.live.ring.add(x, y + 0.035, z);
+  };
   P.pool = function (x, z) {
     if (!this.still.pool) { var g = new T.CircleGeometry(1.7, 20); g.rotateX(-PI / 2); var n = g.attributes.position.count, c = new Float32Array(n * 3); c[0] = 0.42; c[1] = 0.32; c[2] = 0.14; g.setAttribute('color', new T.BufferAttribute(c, 3)); this.still.pool = new Batch(this.scene, g, this.glowMat, 16, { recv: false, order: 2 }); }
     this.still.pool.add(x, 0.1, z);
@@ -266,6 +271,7 @@
       if (p.bump > t) { k = (p.bump - t) / 0.07; x += R.DX[p.dir] * 0.12 * k; z += R.DR[p.dir] * 0.12 * k; }
       B.visible = !(p.inv > t && p.inv < t + 9 && ((t * 14 | 0) & 1));
       if (this.lift.value > 0.05 && !a.ghost) this.halo(x, -z);
+      if (a.me && !this.menuOn) this.ring(x, this.laneY(this.C.lane(Math.max(0, Math.round(z))), x, t), -z);
       if (!this.high && y < 3) this.shade(x, -z, 0.3, 0.3, this.laneY(this.C.lane(Math.max(0, Math.round(z))), x, t));
     } else {
       if (!a.dead) { a.dead = 1; a.x0 = x; a.z0 = z; a.y0 = y; this.killFx(a, p, l, w); }
@@ -320,6 +326,8 @@
     // on the menu, slide the picture into the space the buttons leave
     var W = this.canvas.clientWidth, H = this.canvas.clientHeight, mx = !f.menu ? 0 : W <= 760 && H > 520 ? 0 : H <= 520 ? Math.min(450, W * 0.5) / 2 : W <= 1060 ? 205 : 50, my = f.menu && W <= 760 && H > 520 ? -H * 0.1 : 0;
     if (f.menu) this.cam.setViewOffset(W, H, -mx * f.menu, -my * f.menu, W, H); else if (this.cam.view && this.cam.view.enabled) this.cam.clearViewOffset();
+    // a marker's sign fades out before it slides under the score
+    this.menuOn = f.menu > 0.5; if (this.markers.length) { this.cam.updateMatrixWorld(); for (var mi = 0; mi < this.markers.length; mi++) { var sg = this.markers[mi].g.children[0], pv = (this.pv = this.pv || new T.Vector3()).set(-8.3, 0.75, this.markers[mi].g.position.z).project(this.cam); sg.material.opacity = (pv.x + 1) * W / 2 < 380 ? R.clamp(((1 - pv.y) * H / 2 - 110) / 40, 0, 1) : 1; } }
     this.scene.fog.near = D + 7; this.scene.fog.far = D + (this.portrait ? 30 : 21);
     // the sun follows in whole steps of a shadow pixel, so shadows don't shimmer
     var px = 34 / 2048 * 4, sx = Math.round(g.x / px) * px, szz = Math.round((g.z - 4) / px) * px; s.position.set(sx - 9, 20, szz + 7); s.target.position.set(sx, 0, szz);

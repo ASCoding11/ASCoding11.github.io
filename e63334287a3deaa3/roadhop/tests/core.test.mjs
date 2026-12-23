@@ -38,7 +38,7 @@ for (let s = 1; s <= 1500; s++) { const C = new R.Course(s * 104729, { world: s 
     for (let i = 0; i < 13; i++) if (at[i] && open[i]) { for (let j = i; j < 13 && open[j]; j++) next[j] = 1; for (let j = i; j >= 0 && open[j]; j--) next[j] = 1; }
     at = next; } }
 console.log('no dead ends in 1500 courses');
-for (let s = 1; s <= 500; s++) { const C = new R.Course(s * 919, { world: s % 5, finish: 60, one: true }); for (let r = 60; r < 70; r++) assert.equal(C.lane(r).k, 'grass'); assert.ok(C.lane(60).fin); }
+for (let s = 1; s <= 500; s++) { const C = new R.Course(s * 919, { world: s % 5, finish: 60, one: true }); for (let r = 60; r < 70; r++) assert.equal(C.lane(r).k, 'grass'); assert.ok(C.lane(60).fin); for (let r = 0; r < 60; r++) assert.ok(!C.lane(r).gate); }
 
 // The same seed always gives the same course, whatever order rows are asked for in.
 { const a = new R.Course(42, {}), b = new R.Course(42, {}); b.lane(300); for (let r = 0; r <= 300; r++) assert.deepEqual(a.lane(r), b.lane(r)); }

@@ -75,7 +75,7 @@
   }
   function markBest() { if (sv.best > 5) V.setMarkers([{ row: sv.best, label: T('Your best {n}', { n: sv.best }), color: '#0d6b52' }]); }
   function play() {
-    document.body.classList.remove('menu'); document.body.classList.add('playing'); S.boot(); S.music(G.Rn.C.lane(0).w); hud(true); G.misCur = {};
+    document.body.classList.remove('menu'); document.body.classList.add('playing'); S.boot(); S.music(G.Rn.C.lane(0).w); hud(true); G.misCur = {}; G.bumps = 0;
     if (sv.runs < 3 && (G.mode === 'endless' || G.mode === 'daily')) hint(TOUCH ? T('Tap to hop. Swipe to go another way.') : T('Hop with the arrow keys or WASD'));
   }
   function startEndless() { if (G.mode === 'menu' && G.Rn && !G.over && G.me.hops === 0) { G.mode = 'endless'; G.me.dir = 0; } else { fresh({ seed: (Math.random() * 4294967296) >>> 0, world: home() }); G.mode = 'endless'; G.me = G.Rn.ps[0]; mine(G.me); markBest(); G.snap = 1; G.menu = 0; } play(); }
@@ -158,10 +158,10 @@
   function event(a, p, e) {
     var me = !!a.me, v = me ? 1 : near(p), l = G.Rn.C.lane(p.r), x = R.posX(p), z = -R.posZ(p);
     switch (e.e) {
-      case 'hop': if (v > 0.05) S.hop(a.c.voice, e.a, v); if (me && a.c.fx === 'sparkle') V.burst(x, 0.2, z, 4, { c: ['#ffc93c', '#fff3b8'], up: 2, sp: 0.8, s: 0.08 }); break;
+      case 'hop': if (me && G.bumps) { G.bumps = 0; hideHint(); } if (v > 0.05) S.hop(a.c.voice, e.a, v); if (me && a.c.fx === 'sparkle') V.burst(x, 0.2, z, 4, { c: ['#ffc93c', '#fff3b8'], up: 2, sp: 0.8, s: 0.08 }); break;
       case 'shoved': V.burst(x, 0.4, z, 8, { c: ['#fbf7ee', '#ffc93c'], up: 2 }); if (me) { S.shove(); V.shake = Math.max(V.shake, 0.25); if (p.by != null && G.Rn.ps[p.by] && G.Rn.ps[p.by].nm) toast(T('{n} shoved you!', { n: G.Rn.ps[p.by].nm }), 1100); } break;
       case 'shove': if (me) { S.shove(); live(); } break;
-      case 'bump': if (me) S.bump(); break;
+      case 'bump': if (me) { S.bump(); if (++G.bumps > 1 || sv.runs < 3) hint(TOUCH ? T('Something’s in the way. Swipe to go round it.') : T('Something’s in the way. Go round it.')); } break;
       case 'row': if (me) { hud(); live(); if (G.mode === 'endless' && G.best0 > 5 && e.a === G.best0 + 1) { S.best(); toast(T('New best!'), 1300); } if (G.mode === 'daily' && sv.day && e.a === sv.day.s + 1 && sv.day.s > 4) { S.best(); toast(T('Best today!'), 1300); } } land(a, p, l, me); break;
       case 'log': if (me) S.land(l.w === 4 ? 'metal' : 'wood'); V.land(a); if (l.w !== 4) V.burst(x, -0.1, z, 4, { c: ['#ffffff', '#bdeaff'], up: 1.6, sp: 1.4, s: 0.08, life: 0.35 }); break;
       case 'touch': V.land(a, 1); if (me) S.land('soft'); V.burst(x, 0.05, z, 10, { c: ['#fbf7ee', '#c3bfe4'], up: 1.6, sp: 2.4 }); break;
@@ -262,7 +262,7 @@
     for (; n < tagEls.length; n++) tagEls[n].hidden = true;
   }
   var tt = 0; function toast(s, ms) { var e = $('toast'); e.textContent = s; e.hidden = false; clearTimeout(tt); tt = setTimeout(function () { e.hidden = true; }, ms || 2600); }
-  function hint(s) { $('hint').textContent = s; $('hint').hidden = false; $('hint').classList.remove('gone'); } function hideHint() { if (!$('hint').hidden) { $('hint').classList.add('gone'); setTimeout(function () { $('hint').hidden = true; }, 420); } }
+  function hint(s) { $('hint').textContent = s; $('hint').hidden = false; $('hint').classList.remove('gone'); } function hideHint() { if (!$('hint').hidden) { $('hint').classList.add('gone'); setTimeout(function () { if ($('hint').classList.contains('gone')) $('hint').hidden = true; }, 420); } }
   function show(id, on) { $(id).hidden = !on; }
   function closeAll() { ['ovCast', 'ovMore', 'ovRace', 'ovDuo', 'ovNet'].forEach(function (id) { show(id, false); }); if (N.on && G.mode !== 'online') { N.leave(); lobby(); } }
   function pause() { if (G.mode === 'menu' || G.res) return; G.paused = G.mode !== 'online'; show('ovPause', true); $('pTitle').textContent = G.paused ? 'Paused' : 'The round goes on'; $('pMenu').textContent = G.mode === 'online' ? 'Leave room' : 'Menu'; S.hush(G.paused); segs(); }

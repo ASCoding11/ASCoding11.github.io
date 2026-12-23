@@ -62,6 +62,7 @@
     }
   }
 
+  var CLEAR = 16;      // for this many rows nothing stands in the way straight ahead of the start, so a first go can be all taps
   var BACK = { k: 'grass', w: 0, r: -1, b: full(), coins: [] };
   function Course(seed, o) {
     o = o || {};
@@ -79,7 +80,7 @@
     var r = this.L.length, d = diff(r), rnd = this.rnd, T = this.todo, i, n, k, m;
     if (r === 0) { T.push({ k: 'grass', clear: 1 }, { k: 'grass', clear: 1 }, { k: 'grass', dens: 0.1 }, { k: 'road', easy: 1 }, { k: 'grass' }); return; }
     if (this.finish && r >= this.finish) { T.push({ k: 'grass', clear: 1, fin: r === this.finish ? 1 : 0 }); return; }
-    if (r - this.wr >= WLEN) { this.wi++; this.wr = r; this.seg = 0; this.last = ''; T.push({ k: 'grass', gate: 1 }, { k: 'grass' }); return; }
+    if (r - this.wr >= WLEN && !this.one) { this.wi++; this.wr = r; this.seg = 0; this.last = ''; T.push({ k: 'grass', gate: 1 }, { k: 'grass' }); return; }
     var mix = MIX[WORLDS[this.world(this.wi)]];
     this.seg++;
     if (this.seg === 2 && this.o.show !== 0) k = this.pick(mix.own);
@@ -133,6 +134,7 @@
         }
       }
       out.forEach(function (q) { l.b[q] = 0; open[q] = 1; });
+      if (r < CLEAR) { l.b[W] = 0; open[W] = 1; }
       exits(this.reach, open, rnd, function (q) { l.b[q] = 0; });
       if (s.up) { l.up = none(); s.up.forEach(function (q) { l.up[q] = 1; }); }
       this.reach = flood(this.reach, open);
@@ -189,6 +191,7 @@
       l.b = none(); l.q = none(); l.hold = 1.25 - 0.45 * d;
       for (i = 0; i < COLS; i++) { if (rnd() < 0.07 + d * 0.08) { l.b[i] = 1 + Math.floor(rnd() * 6); open[i] = 0; } else l.q[i] = rnd() < 0.86 ? 1 : 0; }
       for (tries = 0; tries < 30 && count(flood(this.reach, open)) < need; tries++) { c = Math.floor(rnd() * COLS); if (l.b[c]) { l.b[c] = 0; l.q[c] = 1; open[c] = 1; } }
+      if (r < CLEAR && l.b[W]) { l.b[W] = 0; l.q[W] = 1; open[W] = 1; }
       exits(this.reach, open, rnd, function (q) { l.b[q] = 0; l.q[q] = 1; });
       this.reach = flood(this.reach, open);
       if (rnd() < 0.3) this.coin(l, this.reach, 1);
@@ -201,6 +204,7 @@
         if (rnd() < 0.13 + d * 0.12 && this.way.indexOf(i) < 0) { l.b[i] = 1 + Math.floor(rnd() * 6); open[i] = 0; }
         else l.i[i] = rnd() < 0.9 ? 1 : 0;
       }
+      if (r < CLEAR && l.b[W]) { l.b[W] = 0; l.i[W] = 1; open[W] = 1; }
       exits(this.reach, open, rnd, function (q) { l.b[q] = 0; l.i[q] = 1; });
       this.reach = flood(this.reach, open);
       if (rnd() < 0.35) this.coin(l, this.reach, 1);
