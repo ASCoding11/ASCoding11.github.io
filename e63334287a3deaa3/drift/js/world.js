@@ -62,7 +62,7 @@
     }
     // ground: a tiled picture, darkened and lightened by the same picture at a ninth of the scale so the tiling never shows
     gmat(map, o) {
-      const m = new T.MeshLambertMaterial({ map, vertexColors: true }); m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n { vec3 mm = texture2D(map, vMapUv * 0.113 + 0.31).rgb; float ml = dot(mm, vec3(0.333)); vec3 m2 = texture2D(map, vMapUv * 0.029 + 0.7).rgb; diffuseColor.rgb *= 0.55 + 0.45 * clamp(ml / max(0.001, ' + (o && o.avg || 0.08).toFixed(3) + '), 0.4, 1.8) * clamp(dot(m2, vec3(0.333)) / ' + (o && o.avg || 0.08).toFixed(3) + ', 0.6, 1.5); }'); }; m.customProgramCacheKey = () => 'ssg' + (o && o.avg); this.own(m); return m;
+      const m = new T.MeshLambertMaterial({ map, vertexColors: true }); m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n { vec3 mm = texture2D(map, vMapUv * 0.113 + 0.31).rgb; float ml = dot(mm, vec3(0.333)); ' + (this.q ? 'vec3 m2 = texture2D(map, vMapUv * 0.029 + 0.7).rgb;' : 'vec3 m2 = mm;') + ' diffuseColor.rgb *= 0.55 + 0.45 * clamp(ml / max(0.001, ' + (o && o.avg || 0.08).toFixed(3) + '), 0.4, 1.8) * clamp(dot(m2, vec3(0.333)) / ' + (o && o.avg || 0.08).toFixed(3) + ', 0.6, 1.5); }'); }; m.customProgramCacheKey = () => 'ssg' + (this.q > 0) + (o && o.avg); this.own(m); return m;
     }
     put(g, cast) { g.computeBoundingBox(); const b = g.boundingBox, k = (cast ? 'c' : 'n') + Math.round((b.min.x + b.max.x) / 180) + ',' + Math.round((b.min.z + b.max.z) / 180); if (!this.std.has(k)) this.std.set(k, []); this.std.get(k).push(g); return g; }
     box(w, h, d, x, y, z, c, o) { o = o || {}; const g = o.r ? MK.box(w, h, d, o.r) : new T.BoxGeometry(w, h, d).deleteAttribute('uv'); this.put(MK.at(MK.paint(g, c, { r: 0.9, e: o.e || 0 }), x, y + h / 2, z, o.rx || 0, o.a || 0, o.rz || 0), o.cast !== false && !o.e); }
@@ -318,6 +318,7 @@
       for (const [k, l] of this.std) add(MK.join(l), this.wm, k[0] === 'c'); this.std.clear();
       if (this.sc) { const t = this.own(texOf(this.sc, { an: 8 })); this.uvm = this.uvm || {}; this.uvm.sign = this.own(new T.MeshLambertMaterial({ map: t, vertexColors: true, alphaTest: 0.35 })); this.uvm.neon = this.own(new T.MeshBasicMaterial({ map: t, vertexColors: true })); this.uvm.neon.color.setScalar(1.25); this.uvm.neon.toneMapped = true; }
       for (const [k, l] of this.uv) add(mergeUV(l), this.uvm[k], k === 'cont' || /^t\d/.test(k)); this.uv.clear();
+      if (!this.q) this.scene.traverse((m) => { const t = m.material && m.material.map; if (t && t.anisotropy > 2) t.anisotropy = 2; }); // Low graphics: the ground fills most of the screen, so its picture is read more simply
       this.glow(); this.scene.updateMatrixWorld(true);
     }
     under(me) { if (me.geometry.boundingSphere == null) me.geometry.computeBoundingSphere(); const s = me.geometry.boundingSphere; if (Math.hypot(s.center.x, s.center.z) - s.radius > 170) return; const u = new T.Mesh(me.geometry, me.material); u.scale.y = -1; u.position.y = -0.02; u.updateMatrix(); u.matrixAutoUpdate = false; u.renderOrder = -5; this.scene.add(u); }
