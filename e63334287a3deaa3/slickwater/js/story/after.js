@@ -16,11 +16,11 @@
     'borrowed-time': [['Hearse leaves tow pound without paying', 'Bastion says the car was “released”. The gate says otherwise.'], 'Tea, three. Sandwich, one. Petrol, some. That’s ${n} so far.', 31],
     'lunch-rush': [['Lawyer praises soup', 'Prentiss Cole’s office reports a missing invitation and an excellent lunch.'], 'Soup, three. Jacket, one. Bicycle, bent. That’s ${n} so far.', 74],
     'wedding-cake': [['Wedding ends at the cake', 'Guests at Washington Square stayed for two more hours. The groom did not.'], 'Cake, one, four tiers. Van, one. That’s ${n} so far.', 410],
-    'slow-tail': [['Traffic jam blamed on one polite van', 'A grey van crossed Chinatown at nine miles an hour. Drivers behind it have started a club.'], 'Noodles for Fenn, two. Noodles for Pete, one. That’s ${n} so far.', 38],
+    'slow-tail': [['Traffic jam blamed on one polite van', 'A gray van crossed Chinatown at nine miles an hour. Drivers behind it have started a club.'], 'Noodles for Fenn, two. Noodles for Pete, one. That’s ${n} so far.', 38],
     'golden-gull': [{
       loud: ['Van enters auction by the wrong door', 'It bid nothing and left with Lot 47. The shutter is being replaced.'], clever: ['Auction house sells gull, loses gull', 'Somebody bid for Lot 47, somebody won it, and nobody has paid for it.'], quiet: ['Auction house loses gull, finds rope', 'Nobody heard a thing. The guard, who may be called Tony, has been asked again.']
     }, 'Supper, five. Bear, feeding of. That’s ${n} so far.', 96],
-    'shopping-list': [['Rubbish not collected on the Lower East Side', 'The truck is missing. So is an armoured van, a taxi, and, one shop says, some milk.'], 'Milk, returned. Breakfast, all day. That’s ${n} so far.', 52],
+    'shopping-list': [['Garbage not collected on the Lower East Side', 'The truck is missing. So is an armored van, a taxi, and, one shop says, some milk.'], 'Milk, returned. Breakfast, all day. That’s ${n} so far.', 52],
     'keep-it-running': [['Accountant resigns, loudly', 'Hale’s bank has confirmed that a man left at noon. It will not discuss the chair.'], 'Dov, bed and board. Fish, one, not eaten. That’s ${n} so far.', 120],
     'evidence': [['Officer Ed “sure it was here a minute ago”', 'City Patrol has lost a notebook, a uniform and a sandwich. Only the sandwich is urgent.'], 'Soup, sent to the cells. Spoon, not returned. That’s ${n} so far.', 27],
     'forty-seven': [{
@@ -32,14 +32,15 @@
       loud: ['Two ducks and an open gate at bank', 'The ducks are helping with enquiries. The bank says one box is empty and will not say whose.'], clever: ['Bank customer rents box, takes the one beside it', 'Staff called the pair “very ordinary”, which is now the official description.'], quiet: ['Bank wall leaks bricks', 'Six of them, all since Monday. The bank blames the subway. The subway blames the bank.']
     }, 'Plasters. Tea, a lot. No charge for the sitting up. That’s ${n} so far.', 45],
     'three-stories': [['Bastion raids an empty address', 'Forty guards surrounded nobody for an hour. Nobody has not been arrested.'], 'Coffee, Odell, one. That’s ${n} so far.', 2],
-    'closing-time': [['Garage in Dumbo closed for “improvements”', 'Neighbours say a man read aloud to it for some time first.'], 'Camp beds, five. Soup, thrown. Pot, dented. That’s ${n} so far.', 140],
+    'closing-time': [['Garage under the bridge closed for “improvements”', 'Neighbours say a man read aloud to it for some time first.'], 'Camp beds, five. Soup, thrown. Pot, dented. That’s ${n} so far.', 140],
     'the-viewing': [['Zurich heiress charms Hale Meridian', 'Zurich has been asked and does not know her.'], 'Coat, two days. “Zurich.” That’s ${n} so far.', 89],
-    'the-quiet-room': [['Forty buildings wake up belonging to themselves', 'The papers came by hand, before breakfast. Corwin Hale has no comment. He asked for a chair.'], null, 0]
+    'the-quiet-room': [['Forty buildings wake up belonging to themselves', 'The papers came by hand, before breakfast. Corwin Hale has no comment. He asked for a chair.'], null, 0],
+    'bridges': [['Bridges were fine all along', 'Hale Meridian signed the order that shut them. Gus, 71, has his old job back and will open them when he has looked at every rivet.'], null, 0]
   };
   K.AFTER = A;
   K.bill = function () { return S().bill; };
   function calm() { return !RP.Run.cur && !G.over && !G.loading && !G.paused && G.player && !RP.Talk.busy() && !(RP.Alert && RP.Alert.level > 0) && !(RP.Police && RP.Police.level > 0) && !(RP.Phone && RP.Phone.up); }
-  K.after = function (id) { var s = S(); if (!A[id] || s.told[id]) return; s.ring = id; s.papers.push(id); quiet = 0; RP.writeSave(); };
+  K.after = function (id) { var s = S(); if (!A[id] || s.told[id]) return; s.ring = id; s.papers.push(id); if (id === 'the-quiet-room') s.papers.push('bridges'); quiet = 0; RP.writeSave(); };
   function paper(id) { var n = A[id][0]; if (!Array.isArray(n)) n = n[S().how[id]] || n.quiet; if (RP.Phone) RP.Phone.news(n[0], n[1]); }
   function owe(id) {
     var s = S(), a = A[id]; s.bill += a[2]; if (!RP.Phone) return;

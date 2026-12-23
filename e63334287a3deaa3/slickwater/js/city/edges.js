@@ -95,7 +95,8 @@
     if (best > 1e17) { _p.x = 1500 - x; _p.z = 900 - z; } var l = Math.hypot(_p.x, _p.z) || 1; _p.x /= l; _p.z /= l; _p.v = Math.min(3.8, out * 0.76); return _p;
   };
   function step(dt) {
-    var p = RP.G.player; if (!p || p.state !== 'swim') return; var f = E.pull(p.pos.x, p.pos.z); if (!f.v) return; RP.W.move(p.pos, f.x * f.v * dt, f.z * f.v * dt, p.radius, 1.2, 0.1);
+    var p = RP.G.player; if (!p || p.state !== 'swim' || RP.Shore) return;   /* js/shore.js brings swimmers back to Manhattan: two currents would add up */
+    var f = E.pull(p.pos.x, p.pos.z); if (!f.v) return; RP.W.move(p.pos, f.x * f.v * dt, f.z * f.v * dt, p.radius, 1.2, 0.1);
     if (f.v > 1.5 && RP.G.time - said > 25) { said = RP.G.time; RP.emit('callout', 'The current is taking you back'); }
   }
   RP.sys.add('edges', {
