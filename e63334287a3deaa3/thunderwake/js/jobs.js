@@ -30,11 +30,11 @@
   var L = null; K.job = function () { return L; }; K.carrying = function () { return carry; };
 
   // ------------------------------------------------------------------ one thing or the other, and not all day to think about it
-  // var n = yield* K.choose('Look down', 'Stare', { sec: 5, or: 1 })      left mouse the first, right mouse the second; on a phone, tap. or: what happens if nobody answers
+  // var n = yield* K.choose('Look down', 'Stare', { sec: 5, or: 1, subs: ['a line under each', '...'] })      left mouse the first, right mouse the second; on a phone, tap. or: what happens if nobody answers
   var box = null, pick = null; K.choice = null;
   function boxed() { if (box) return box; box = document.createElement('div'); box.id = 'choice'; box.setAttribute('data-no-ad-refresh', ''); for (var i = 0; i < 2; i++) (function (i) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<kbd></kbd><span></span>'; b.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); pick = i; }); box.appendChild(b); })(i); box.appendChild(document.createElement('i')); (document.getElementById('hud') || document.body).appendChild(box); return box; }
   K.choose = function* (a, b, o) {
-    o = Object.assign({ sec: 6, or: 1 }, o); var e = boxed(), t = 0, P = G.player, fz = P.frozen; pick = null; [a, b].forEach(function (s, i) { e.children[i].children[0].textContent = TW.Hud.key(i ? 'aim' : 'fire'); e.children[i].children[1].textContent = TW.T(s); e.children[i].className = ''; }); e.classList.add('on'); P.frozen = true; K.choice = { a: a, b: b, pick: function (i) { pick = i; } }; if (TW.Audio) TW.Audio.play('uiTick');
+    o = Object.assign({ sec: 6, or: 1 }, o); var e = boxed(), t = 0, P = G.player, fz = P.frozen; pick = null; [a, b].forEach(function (s, i) { e.children[i].children[0].textContent = TW.Hud.key(i ? 'aim' : 'fire'); var w = e.children[i].children[1]; w.textContent = TW.T(s); if (o.subs) { var m = document.createElement('small'); m.textContent = TW.T(o.subs[i]); w.appendChild(m); } e.children[i].className = ''; }); e.classList.toggle('two', !!o.subs); e.classList.add('on'); P.frozen = true; K.choice = { a: a, b: b, pick: function (i) { pick = i; } }; if (TW.Audio) TW.Audio.play('uiTick');
     yield function (dt) { t += dt || 1 / 60; if (TW.In.pressed('fire')) pick = 0; else if (TW.In.pressed('aim')) pick = 1; if (t > o.sec || G.skipping) pick = pick == null ? o.or : pick; e.children[2].style.transform = 'scaleX(' + Math.max(0, 1 - t / o.sec) + ')'; return pick != null; };
     var n = pick; pick = null; K.choice = null; e.children[n].className = 'got'; TW.haptic('tick'); if (TW.Audio) TW.Audio.play('uiOk'); yield .32; e.classList.remove('on'); P.frozen = fz; return n;
   };

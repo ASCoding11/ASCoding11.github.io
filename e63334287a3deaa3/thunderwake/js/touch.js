@@ -14,7 +14,7 @@
   } };
   function set(a, on, cls, word) { var b = B[a]; b.classList.toggle('hide', !on); b.classList.toggle('lit', cls === 1); b.classList.toggle('dim', cls === -1); if (word && b._w !== word) { b._w = word; b.textContent = TW.t(word); } }
   function frame() {
-    var P = TW.G.player, G = TW.G; host.classList.toggle('off', !P || G.cine || !G.running); if (!P) return; buttons(P); var pr = TW.Hud.pressing; if (pr && B[pr]) set(pr, true, 1);   // whatever the ring asks for has a button, lit
+    var P = TW.G.player, G = TW.G; host.classList.toggle('off', !P || G.cine || !G.running || !!TW.Kit.choice); if (!P) return; buttons(P); var pr = TW.Hud.pressing; if (pr && B[pr]) set(pr, true, 1);   // whatever the ring asks for has a button, lit
   }
   function buttons(P) {
     if (P.touch) { for (var k in B) set(k, !!P.touch[k], 0, P.touch[k] === true ? null : P.touch[k]); return; } // (a boat, a table and a chariot have their own few)
