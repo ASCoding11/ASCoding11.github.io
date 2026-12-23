@@ -76,7 +76,9 @@
     }); k.at();
   }
   S('lfGate', { kind: 2, bay: 0, fh: 0.12, h: 0.03, mw: 0, wall: '#6d706e', sp: '#4b4e4d', tex: 'stucco', grit: 0.8, e: 0 });
-  V.LOFTS.forEach(function (G, gi) {
-    var c = G[0]; L.add('lofts' + gi, { local: true, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });
+  V.GRAND = V.GRAND || []; V.CHLOFTS.forEach(function (G) { G.forEach(function (r) { var q = parts(r); if (q.t === 'iron') r[8].forEach(function (i) {   // (what is between their columns: shopfront.js)
+    var s = V.side(r[3], i), l = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]); if (l > 2.6) V.GRAND.push({ a: s[0], b: s[1], H: q.H, g: q.g, n: Math.max(2, Math.round(l / 2.6)), c: ['cream', 'white', 'grey', 'tan'][q.h % 4] }); }); }); });
+  V.CHLOFTS.forEach(function (G, gi) {
+    var c = G[0]; L.add('lofts' + gi, { local: true, rows: G, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });
   });
 })();

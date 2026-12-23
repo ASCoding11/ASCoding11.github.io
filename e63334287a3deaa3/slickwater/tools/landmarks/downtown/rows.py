@@ -57,8 +57,8 @@ for x, i, geo, addr in J:
     F.sort(key=lambda f: (f[0], f[1], -f[3]))
     if not F: why['no front'] += 1; lost.append(addr); continue
     done.add(k); h = hsh(addr); st, bt, m1, m = x['style_prim'], x['build_type'], x['mat_prim'], ' '.join(x[k] for k in ('mat_prim', 'mat_sec', 'mat_third', 'mat_four', 'mat_other')); y = int(re.search(r'1[789]\d\d|20\d\d', x['date_combo'] + ' 1865').group(0))
-    w = F[0][3]; old = x['d'] != 'Tribeca'; pick = lambda a, n=1: a[(h // n) % len(a)]
-    if (old or re.search('Federal|Dwelling', st + bt) and hm < 14) and hm < 22:                                                                      # a house or a counting house: V.house
+    w = F[0][3]; old = x['d'] not in ('Tribeca', 'Individual'); pick = lambda a, n=1: a[(h // n) % len(a)]
+    if (old or re.search('Federal|Dwelling', st + bt) and hm < (17 if x['d'] == 'Individual' else 14)) and hm < 22:                                                                      # a house or a counting house: V.house
         k = 'ten' if y > 1862 and 'Tene' in bt else 'ital' if y > 1845 and 'Greek' not in st else 'fed' if y < 1830 and 'Greek' not in st else 'greek'; c = 'brown' if m1 == 'Brownstone' else 'tan' if 'Yellow' in m1 else pick(['red', 'red', 'orange', 'deep', 'red', 'deep', 'orange', 'red', 'white' if old else 'grey'])
         g0 = 3.6; hc = .7; s = max(2, round((hm - hc - g0) / 2.95) + 1); roof = 1 if y < 1842 and w < 11 and hm < 18 else 0; nb = [max(2, min(12, round((f[3] - .5) / 2.2))) for f in F]
         kind = 'h'; look = k; fl = roof * 1 + (4 if re.search('Granite', m) or k == 'greek' else 0)

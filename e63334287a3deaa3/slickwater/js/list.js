@@ -41,12 +41,14 @@
       city/pool
       city/shapes
       city/trees
+      city/notrees
       city/furniture
       city/subway
       city/paint
       city/props
       city/fronts
       city/park
+      city/medians
       city/streets
       city/shops
       city/parks
@@ -66,7 +68,8 @@
       city/parks/central
       city/parks/memorial
       city/parks/through
-      city/parks/piers`,
+      city/parks/piers
+      city/parks/eastriver`,
 
     landmarks: `
       city/landmarks
@@ -109,13 +112,17 @@
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
+      city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
+      city/landmarks/villageblocks
       city/landmarks/chelsea-street
+      city/landmarks/chelsea-corners
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
       city/landmarks/downtownrows
       city/landmarks/downtownlofts
+      city/landmarks/downtownmarks
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -141,7 +148,9 @@
       ragdoll
       wear
       motion
-      crowd`,
+      crowd
+      idlers
+      dogs`,
 
     cars: `
       cars
@@ -152,6 +161,7 @@
       tops
       garage
       cans
+      transit
       es/cars`,
 
     action: `
@@ -172,6 +182,7 @@
     life: `
       traffic
       peds
+      spots
       police
       events
       es/life`,
@@ -179,10 +190,17 @@
     rooms: `
       rooms
       rooms/rob
+      rooms/lift
       rooms/garage
       rooms/diner
       rooms/deli
       rooms/jewel
+      rooms/bank
+      rooms/auction
+      rooms/precinct
+      rooms/loan
+      rooms/records
+      rooms/law
       es/rooms`,
 
     yards: `
@@ -235,6 +253,7 @@
       story/lines/races
       story/lines/sights
       story/lines/bounties
+      story/lines/favours
       story/kit
       story/tower
       story/m01
@@ -260,6 +279,9 @@
       story/races
       story/sights
       story/bounties
+      story/favours
+      story/street
+      story/recap
       es/story`,
 
     screens: `
