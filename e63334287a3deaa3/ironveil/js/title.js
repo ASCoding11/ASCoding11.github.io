@@ -371,7 +371,7 @@ void main(){
     'b-controls': 'Every key, and how to play on a phone or tablet.', 'b-back': 'Leave for the Back Room.' };
   function bootInfo() {
     const MO = window.MO; if (!MO || !MO.missions || !MO.missions.pick) return; const d = MO.missions.pick(), t = $('boot-tag'), tip = $('boot-tip');
-    if (t && d) t.textContent = 'M' + d.num + '  ·  ' + MO.T(d.title) + '  ·  ' + MO.T(d.stamp || d.place || '');
+    if (t && d) t.textContent = (d.num ? 'M' + d.num + '  ·  ' + MO.T(d.title) + '  ·  ' : '') + MO.T(d.stamp || d.place || '');      // (Warzone's maps have no number, and the name is already above)
     if (tip) tip.textContent = MO.T(TIPS[Math.floor(Math.random() * TIPS.length)]);
   }
   /* a stack of bars (the title's menu, and the content note's two): up and down (or W and S) move the lit bar while its
