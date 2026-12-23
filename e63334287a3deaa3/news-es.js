@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New intro film on the home page": "Nueva película de introducción en la página de inicio",
+    "Home page": "Página de inicio",
+    "The home page now opens with a half-minute film of two campuses, Chicago's Hyde Park and Princeton, drawn live in your browser.": "La página de inicio ahora abre con una película de medio minuto de dos campus, Hyde Park en Chicago y Princeton, dibujada en directo en tu navegador.",
+    "It plays once. Skip it any time with the button or Esc, and watch it again from the link at the bottom of the home page.": "Se reproduce una sola vez. Sáltala cuando quieras con el botón o con Esc, y vuelve a verla desde el enlace al final de la página de inicio.",
+    "On Chromebooks and older computers the home page opens straight away instead.": "En Chromebooks y computadoras más antiguas, la página de inicio se abre directamente.",
+    "Watch the intro": "Ver la introducción",
     "Home page: five more sites to open": "Página de inicio: cinco sitios más para abrir",
     "Home page": "Página de inicio",
     "The Experiments tab now opens Movi, GeoHistory, Where Have You Been?, The Pantry and Avenue & Me.": "La pestaña Experiments ahora abre Movi, GeoHistory, Where Have You Been?, The Pantry y Avenue & Me.",
