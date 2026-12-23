@@ -48,7 +48,7 @@
     PB = new T.InstancedInterleavedBuffer(PD, S); PB.setUsage(T.DynamicDrawUsage); PB.onUpload(function () { pLo = 1e9; pHi = -1; pWrap = false; });   // kept until the card has them: a frame may be worked out and never drawn
    
     for (i = 0; i < 6; i++) g.setAttribute('a' + i, new T.InterleavedBufferAttribute(PB, 4, i * 4)); g.instanceCount = PN;
-    var m = blend(new T.ShaderMaterial({ uniforms: uni({ tMap: { value: F.sheet }, uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() }, uSunV: { value: V(0, 1, 0) }, uWind: { value: V() }, tVolA: R.vol.tVolA, uVolO: R.vol.uVolO, uVolS: R.vol.uVolS, uVolK: R.vol.uVolK, uPL: PL, uPC: PC, uHL: HL, uHD: HD, uFire: FK }),
+    var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ tMap: { value: F.sheet }, uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() }, uSunV: { value: V(0, 1, 0) }, uWind: { value: V() }, tVolA: R.vol.tVolA, uVolO: R.vol.uVolO, uVolS: R.vol.uVolS, uVolK: R.vol.uVolK, uPL: PL, uPC: PC, uHL: HL, uHD: HD, uFire: FK }),
       vertexShader: ['attribute vec4 a0; attribute vec4 a1; attribute vec4 a2; attribute vec4 a3; attribute vec4 a4; attribute vec4 a5;', 'uniform float uT; uniform vec3 uWind; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL;', ROOM,
         'void main(){ float t = uT - a0.w, u = t / a1.w; if (t < 0.0 || u >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }',
         ' float tile = mod(a4.w, 16.0), mode = mod(floor(a4.w / 16.0), 4.0), look = floor(a4.w / 64.0);',
@@ -82,19 +82,20 @@
   F.p = p;
 
   // ================================================================== ribbons
-  // a strip: points with a width and a colour. look 0: a soft glowing line · 1: the Big Light (churning core) · 2: smoke · 3: hard-cored lightning
+  // a strip: points with a width and a colour. look 0: a soft glowing line · 1: the Big Light (churning core) · 2: smoke · 3: hard-cored lightning · 4: a standing wave
   var RV = 5200, RD, RB, rN = 0, RG, RX, rI = 0, RSM, RS = 14;
   function buildRibbons() {
     RD = new Float32Array(RV * RS); RB = new T.InterleavedBuffer(RD, RS); RB.setUsage(T.DynamicDrawUsage); RG = new T.BufferGeometry(); RG.setAttribute('position', new T.InterleavedBufferAttribute(RB, 3, 0)); RG.setAttribute('aDir', new T.InterleavedBufferAttribute(RB, 3, 3)); RG.setAttribute('aCol', new T.InterleavedBufferAttribute(RB, 4, 6)); RG.setAttribute('aSd', new T.InterleavedBufferAttribute(RB, 4, 10));
     RX = new Uint16Array(RV * 3); RG.setIndex(new T.BufferAttribute(RX, 1)); RG.index.setUsage(T.DynamicDrawUsage);
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() } }),
       vertexShader: ['attribute vec3 aDir; attribute vec4 aCol; attribute vec4 aSd; varying vec4 vC; varying vec4 vS; varying vec3 vD;', 'void main(){ vec4 mv = viewMatrix * vec4(position, 1.0); vec3 d = mat3(viewMatrix) * aDir; vec3 sd = cross(d, mv.xyz); float l = length(sd); sd = l > 1e-5 ? sd / l : vec3(1.0, 0.0, 0.0);',
-        ' float w = max(aSd.y, -mv.z * 0.0011); mv.xyz += sd * aSd.x * w; vC = aCol; vC.a *= aSd.y / w * smoothstep(aSd.y * 1.2, aSd.y * 4.0 + 0.25, -mv.z); vS = aSd; vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
+        ' float w = max(aSd.y, -mv.z * 0.0011); mv.xyz += sd * aSd.x * w; vC = aCol; vS = aSd; if (aSd.w > 3.5) vS.x *= sd.y < 0.0 ? -1.0 : 1.0; else vC.a *= aSd.y / w * smoothstep(aSd.y * 1.2, aSd.y * 4.0 + 0.25, -mv.z); vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
       fragmentShader: ['uniform float uT; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uAmb; varying vec4 vC; varying vec4 vS; varying vec3 vD;', HAZE,
         'void main(){ float u = abs(vS.x), f = hazeF(vD), a = 0.0; vec3 c;',
         ' if (vS.w < 0.5) { float g = 1.0 - u; g *= g; c = vC.rgb * g * vC.a * (1.0 - f); }',
         ' else if (vS.w < 1.5) { float n = texture2D(tNoise, vec2(vS.z * 0.013 - uT * 2.1, vS.x * 0.22 + uT * 0.13)).r, n2 = texture2D(tNoise, vec2(vS.z * 0.04 - uT * 4.7, vS.x * 0.5 - uT * 0.31)).g; float core = smoothstep(0.42 + n * 0.12, 0.10, u), g = pow(max(0.0, 1.0 - u), 2.2); c = (vC.rgb * g * (0.45 + 1.1 * n * n2 * 2.0) + (vC.rgb * 0.45 + 3.2) * core * (0.75 + 0.5 * n2)) * vC.a * (1.0 - f * 0.7); }',
         ' else if (vS.w < 2.5) { float n = texture2D(tNoise, vec2(vS.z * 0.09, vS.x * 0.18 + vS.z * 0.013)).r; a = smoothstep(0.0, 0.75, (1.0 - u) - (1.0 - n) * 0.45) * vC.a; c = mix(vC.rgb * (uAmb + uSun * (0.55 + 0.3 * vS.x)), hazeC(vD), f) * a; }',
+        ' else if (vS.w > 3.5) { float y = vS.x * 0.5 + 0.5, z = vS.z, n1 = texture2D(tNoise, vec2(z * 0.0105, uT * 0.05)).r, n2 = texture2D(tNoise, vec2(z * 0.041, y * 0.30 - uT * 0.42)).g, n3 = texture2D(tNoise, vec2(z * 0.13 + n2 * 0.1, y * 0.42 - uT * 0.95)).r, top = 0.36 + 0.85 * n1 + 0.30 * (n2 - 0.5); a = smoothstep(top, top - 0.10 - 0.30 * n3, y) * smoothstep(0.0, 0.10, y); float w = clamp((smoothstep(top - 0.62, top - 0.06, y + (n2 - 0.5) * 0.55) + 0.8 * smoothstep(0.26, 0.02, y)) * (0.30 + 1.25 * n3), 0.0, 1.0); a *= vC.a * (0.72 + 0.28 * w); c = mix(vC.rgb * mix(vec3(0.045, 0.125, 0.125), vec3(1.0), w) * (uAmb + uSun * (0.4 + 0.35 * y)), hazeC(vD), f) * a; }',
         ' else { float core = smoothstep(0.24, 0.05, u), g = 1.0 - u; g = g * g * g; c = (vC.rgb * g * 0.5 + (vC.rgb * 0.5 + 2.4) * core) * vC.a * (1.0 - f * 0.6); }',
         ' gl_FragColor = vec4(c, a);', OUT, '}'].join('\n') }));
     RSM = new T.Mesh(RG, m); RSM.frustumCulled = false; RSM.renderOrder = 21; R.scene.add(RSM);

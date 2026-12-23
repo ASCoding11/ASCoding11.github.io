@@ -67,7 +67,7 @@
 
   // ================================================================== what it does
   var MODE = {
-    sleep: function () { this.fwd = this.rate = 0; }, act: function (P, dt) { this.fwd = this.rate = 0; if (this.lead) this.lead(P, dt); },   // act: a scene leads it (b.lead) dead: function (P, dt) { this.dying(P, dt); },
+    sleep: function () { this.fwd = this.rate = 0; }, act: function (P, dt) { this.fwd = this.rate = 0; if (this.lead) this.lead(P, dt); }, dead: function (P, dt) { this.dying(P, dt); },   // act: a scene leads it (b.lead)
     // up out of the sea: the lamp first, then the ship, pouring
     rise: function (P, dt) {
       var T0 = this.riseT, u = M.sat(this.mt / T0); this.fwd = 0; this.rate = 0; this.lift = M.lerp(-44, 0, M.smooth(M.smooth(u))); this.liftTo = this.lift; this.jit = .012 * (1 - u); this.L.on = M.sat((u - .06) * 6); this.pitTo = -.10 * M.bell(u); this.arms.l.to.set(9.5, 6 + 6 * u, 5); this.arms.r.to.set(-9.5, 6 + 6 * u, 5); if (!this.said && u > .3) { this.said = true; snd('bwHorn', this.c); }
@@ -140,6 +140,14 @@
   BW.idle = function () { this.rest('l'); this.rest('r'); this.pitTo = .02 + .015 * Math.sin(this.t * .8); this.rolTo = 0; this.twTo = M.clamp(this.b, -.4, .4); this.liftTo = 0; };
   BW.rise = function (sec) { this.riseT = sec || 7; this.lift = -44; this.L.m = 'seek'; this.go('rise'); snd('bwRise', this.home); };
   BW.stun = function (sec, pit) { var a = this.arms; if (this.mode === 'held') this.free(); if (this.lump) { SR.Foes.toss(this.lump, a0.set(0, 2, 0), 6, { r: 3, ws: 1 }); this.lump = null; } a.l.hard = a.r.hard = false; a.l.zz = a.r.zz = 0; this.hit1 = 0; this.wh = 0; this.fast = false; this.spark = 0; this.legs[0].up = this.legs[1].up = 0; this.L.m = 'seek'; this.L.t = 0; this.stT = sec; this.stP = pit || .16; this.go('stagger'); };
+
+  // as it stands when everything but the lamp is gone (a save point starts here)
+  BW.strip = function () {
+    var me = this; ['l', 'r'].forEach(function (k) { var a = me.arms[k], n = k === 'l' ? ['arm_l', 'fore_l', 'grab_l', 'claw0_l', 'claw1_l', 'claw2_l', 'claw3_l', 'claw4_l'] : ['arm_r', 'fore_r', 'bucket']; a.alive = a.weak.alive = a.weak.open = false; a.weak.hp = 0; me.parts['arm_' + k].alive = me.parts['fore_' + k].alive = false; me.chain[k] = false; n.forEach(function (q) { if (me.by[q]) me.by[q].on = false; }); if (k === 'r') for (var i = 1; i < 14; i++) if (me.by['bucket' + i]) me.by['bucket' + i].on = false; });
+    this.masts.forEach(function (m, i) { m.alive = m.open = false; m.hp = 0; me.by['mast' + i].on = false; }); this.hp = this.lamp.hp; this.rage = 5; this.stage = 'lamp'; this.lamp.open = this.told = true;
+  };
+  // it has put them in the sea: what is broken stays broken, what is only dented gets seen to
+  BW.again = function () { var me = this; if (this.has) this.free(); this.strikes.length = this.waves.length = 0; this.L.m = 'seek'; this.L.t = 0; this.weak.forEach(function (w) { if (!w.alive || w.hp <= 0) return; var up = (w.max - w.hp) * .4; w.hp += up; me.hp += up; }); if (this.lump) { this.lump.removeFromParent(); this.lump = null; } this.end(2.4); this.heldT = Math.max(this.heldT, 14); this.close = 0; };
 
   // ------------------------------------------------------------------ in its hand
   BW.seize = function (P) { this.go('held'); this.arms.l.jawTo = .28; this.brk = 0; P.frozen = true; P.auto = {}; if (P.S) { P.S.lunge = null; P.S.beam = 0; } if (P.drop) P.drop(); snd('bwChain', P.cpos, { rate: 1.3 }); snd('clank', P.cpos); Cam.shake(.6); SR.hitstop(.1); this.has = true; SR.emit('bwHeld', this, true); };
@@ -290,7 +298,7 @@
     if (dt > 0) this.weak.forEach(function (w, j) { var k = w.tag === 'arm' && !w.alive ? 1 : w.alive ? M.sat(1 - w.hp / w.max * 1.7) : 0; if (k && w.tag !== 'mast' && Math.random() < dt * 9 * k) { F.puff(w.c.x, w.c.y + 1, w.c.z, 1, { s0: 1.2, s1: 7, speed: 1.6, col: [.11, .105, .1], a: .7 * k, life: 2.2 }); if (Math.random() < .4) F.sparks(w.c.x, w.c.y, w.c.z, 0, 1, 0, 6, { speed: 9 }); } });
     if (this.wet > 0 && dt > 0) for (i = 0; i < 6; i++) if (Math.random() < this.wet * (i < 3 || this.mode === 'rise' ? 1 : .3)) { this.at(b0.set(M.rnd(-3.8, 3.8), M.rnd(12.5, 17), M.rnd(-6.5, 8.5)), b1); if (b1.y > 1) F.p({ x: b1.x, y: b1.y, z: b1.z, vx: 0, vy: -4, vz: 0, life: 1.1, s0: .3, s1: 1.4, r: .75, g: .82, b: .85, a: .5 * this.wet, grav: 13, drag: .3, tile: F.TILE.SPLASH, look: 1, mode: 1, stretch: .05 }); }
   };
-  var WP = new Float32Array(41 * 3); function wall(w) { var k = w.r / w.max, h = 7.5 * (1 - k * .55), i, a, al = Math.min(1, w.r / 9) * M.sat((1 - k) * 4); for (var j = 0; j < 2; j++) { var r = w.r - j * 2.6; if (r < 1) return; for (i = 0; i <= 40; i++) { a = i / 40 * 6.2832; var x = w.x + Math.cos(a) * r, z = w.z + Math.sin(a) * r; WP[i * 3] = x; WP[i * 3 + 1] = sea(x, z) + h * (j ? .16 : .34); WP[i * 3 + 2] = z; } F.strip(WP, 41, h * (j ? .5 : .62), j ? [.62, .74, .76] : [.95, 1.05, 1.08], al * (j ? .6 : .95), 2); } }
+  var WP = new Float32Array(97 * 3); function wall(w) { var k = w.r / w.max, h = 8.5 * (1 - k * .55) * Math.min(1, .35 + w.r / 14), i, a, al = Math.min(1, w.r / 9) * M.sat((1 - k) * 4); for (var j = 0; j < 2; j++) { var r = w.r - j * 3.2; if (r < 1) return; for (i = 0; i <= 96; i++) { a = i / 96 * 6.2832; var x = w.x + Math.cos(a) * r, z = w.z + Math.sin(a) * r; WP[i * 3] = x; WP[i * 3 + 1] = sea(x, z) + h * (j ? .26 : .40); WP[i * 3 + 2] = z; } F.strip(WP, 97, h * (j ? .42 : .58), j ? [.62, .74, .76] : [.92, 1.0, 1.02], al * (j ? .7 : 1), 4); } }
   BW.ribbons = function () {
     if (!this.gone) this.waves.forEach(wall); var L = this.L; if (this.gone || L.m === 'off') return; if (L.m === 'tell') { b2.copy(L.p).addScaledVector(L.d, 330); F.line(L.p, b2, .10 + .16 * M.sat(L.t), [3.4, 2.4, .9], .35 + .5 * M.sat(L.t), 0); }
     if (L.m === 'burn' && L.len) { var k = Math.min(1, L.t * 10) * Math.min(1, (L.T - L.t) * 6), n = 12, B = this.bv || (this.bv = new Float32Array(n * 3)), i; for (i = 0; i < n; i++) { var u = i / (n - 1); B[i * 3] = L.p.x + (L.end.x - L.p.x) * u; B[i * 3 + 1] = L.p.y + (L.end.y - L.p.y) * u; B[i * 3 + 2] = L.p.z + (L.end.z - L.p.z) * u; } var w = (1.45 + .15 * Math.sin(this.t * 60)) * k; F.strip(B, n, w, [4.2, 3.7, 1.4], k, 1); F.strip(B, n, w * 2.2, [.5, .42, .14], k * .6, 0); F.glow(L.end.x, L.end.y, L.end.z, 9 * k, [4, 3.4, 1.4], .035, 1); }

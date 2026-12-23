@@ -188,8 +188,12 @@
       look: { exp: 1.32, lift: 1.12, sat: 1.08, cool: [-0.018, 0.004, 0.036], warm: [1.08, 1.0, 0.88], con: 1.1, vig: 0.36, bloom: 0.16, glow: 0.9 } },
     // inside the storm: walls of cloud all round and one tall well of pale light down the middle
     eye: { disc: 0, beams: .5, sun: [0.18, 0.93, 0.3], sunCol: '#e8e6c6', sunI: 1.9, zenith: '#56707a', horizon: '#3d4a50', ground: '#10171c', hemiSky: '#9fb6b8', hemiGround: '#2c3a40', hemiI: 0.9, fog: '#5f6f73', fogD: 0.00125, fogH: 300, haze: 0.7,
-      cloud: { cov: 0.18, soft: 0.45, scale: 1.1, k: 1, lit: [0.62, 0.66, 0.6], dark: [0.05, 0.065, 0.085] }, ceil: [520, 0.35], rain: 0.5, wet: 1, sea: { swell: 2.4, deep: '#08191f', shallow: '#305a58', foam: 1.5 }, env: 0.95,
+      cloud: { cov: 0.18, soft: 0.45, scale: 1.1, k: 1, lit: [0.62, 0.66, 0.6], dark: [0.05, 0.065, 0.085] }, ceil: [520, 0.35], rain: 0.02, wet: 0.9, sea: { swell: 1.25, deep: '#08191f', shallow: '#2c5352', foam: 0.75 }, env: 0.95,
       look: { exp: 1.3, lift: 1.3, sat: 1.04, cool: [-0.016, 0.008, 0.03], warm: [1.05, 1.01, 0.9], con: 1.1, vig: 0.34, bloom: 0.16, glow: 0.95 } },
+    // in the wall of it: nothing to see but the next thing coming at you
+    wall: { disc: 0, beams: 1, sun: [-0.3, 0.8, 0.3], sunCol: '#a9bccb', sunI: 1.15, zenith: '#35424c', horizon: '#4b5b66', ground: '#1d252c', hemiSky: '#93a7ba', hemiGround: '#3c4852', hemiI: 1.1, fog: '#42515b', fogD: 0.0068, fogH: 4000, haze: 0,
+      cloud: { cov: 0.9, soft: 0.1, scale: 1, k: 0, lit: [0.1, 0.1, 0.1], dark: [0.05, 0.05, 0.05] }, ceil: [520, 1], rain: 1, wet: 1, sea: { swell: 2.6, deep: '#0a1a20', shallow: '#26474a', foam: 1.4 }, env: 0.8,
+      look: { exp: 1.12, lift: 1.15, sat: 1.05, cool: [-0.014, 0.004, 0.03], warm: [1.07, 1.0, 0.9], con: 1.12, vig: 0.4, bloom: 0.17, glow: 0.9 } },
     // the morning after
     dawn: { disc: 1, beams: .15, sun: [0.72, 0.17, 0.5], sunCol: '#ffd3a6', sunI: 3.1, zenith: '#5a86b8', horizon: '#f7d9c0', ground: '#4b5660', hemiSky: '#b7c9de', hemiGround: '#8a8272', hemiI: 1.0, fog: '#ecd6c6', fogD: 0.0003, fogH: 260, haze: 1.6,
       cloud: { cov: 0.62, soft: 0.2, scale: 0.8, k: 0.8, lit: [1.7, 1.3, 1.08], dark: [0.5, 0.46, 0.56] }, ceil: [900, 0.95], rain: 0, wet: 0.35, sea: { swell: 0.5, deep: '#0f3b4e', shallow: '#3d9a93', foam: 0.7 }, env: 1,

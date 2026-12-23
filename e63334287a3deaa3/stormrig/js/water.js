@@ -115,10 +115,10 @@
   };
   H.look = function () { var a = R.atmos; if (!a || !U) return; U.uDeep.value.copy(SR.col(a.sea.deep)); U.uShal.value.copy(SR.col(a.sea.shallow)); U.uFoam.value = a.sea.foam; U.uIn.value = a.inside ? 1 : 0; if (H.swellTo == null) H.swellTo = a.sea.swell; };
   SR.on('atmos', function (a) { H.swellTo = a.sea.swell; H.look(); });
-  H.clear = function () { if (mesh && mesh.parent) mesh.parent.remove(mesh); if (U) ['tS', 'tH'].forEach(function (k) { if (U[k].value) { U[k].value.dispose(); U[k].value = null; } }); H.on = false; H.shore = H.map = null; H.lamps = []; H.brk = []; H.swellTo = null; };
+  H.clear = function () { if (mesh && mesh.parent) mesh.parent.remove(mesh); if (U) ['tS', 'tH'].forEach(function (k) { if (U[k].value) { U[k].value.dispose(); U[k].value = null; } }); H.on = H.hide = false; H.shore = H.map = null; H.lamps = []; H.brk = []; H.swellTo = null; };
   var full, lite;   // the sea's mesh, and a coarser one for when it is only seen through a door or a window
   H.update = function (dt) {
-    if (!H.on) return; H.t += dt; if (H.swellTo != null) H.swell = M.damp(H.swell, H.swellTo, .5, dt); var c = R.camera.position; U.uT.value = H.t; U.uSwell.value = H.swell; U.uLevel.value = H.level; U.uC.value.set(c.x, 0, c.z); U.uRain.value = SR.FX.rain * (1 - SR.FX.roof);
+    if (!H.on) return; mesh.visible = !H.hide; H.t += dt; if (H.swellTo != null) H.swell = M.damp(H.swell, H.swellTo, .5, dt); var c = R.camera.position; U.uT.value = H.t; U.uSwell.value = H.swell; U.uLevel.value = H.level; U.uC.value.set(c.x, 0, c.z); U.uRain.value = SR.FX.rain * (1 - SR.FX.roof);
     var geo = H.map && W.indoor(c.x, c.y, c.z) ? lite : full; if (mesh.geometry !== geo) { mesh.geometry = geo; U.uStep.value = Math.max(geo.userData.step, .07); }
     lampsNear(c); breakers(c); U.uAmb.value.copy(R.hemi.color).multiplyScalar(R.hemi.intensity * .42); U.uSunK.value = R.atmos ? R.atmos.sunI * .33 : 1;
   };

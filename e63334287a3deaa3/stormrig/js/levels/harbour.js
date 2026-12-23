@@ -32,6 +32,7 @@
   // ================================================================== made here, in the machines' own paint
   var WOOD = { 0: { c: 0x6e4c2d, r: .82, k: 0, w: .7, u: 0x94744c }, 1: { c: 0x8d7852, r: .96, k: 0, w: .2, u: 0xa8946c, p: 2 }, 9: { c: 0x33373b, r: .6 }, 10: { c: 0x74382a, r: .7, k: 0 } }, bar = SR.Rig.bar, box = function (w, h, d, z, x, y, l, a, b, c) { return [new T.BoxGeometry(w, h, d), z, x, y, l, a, b, c, .5]; };
   function made(parts, key) { var mt = made.m || (made.m = SR.Rig.material({ coat: false, dirt: .55, key: 'w', zones: WOOD })); mt.userData.keep = true; mt.userData.u.uWet = SR.R.wet; var m = new T.Mesh(SR.Rig.bake(parts), mt); m.castShadow = m.receiveShadow = true; return m; }
+  K.follow = follow; K.Hull = Hull; K.aboard = aboard; K.made = made; K.box = box;
   // Sheerlegs: two spars lashed at the top and leaning out over the harbour, a winch at the foot, and what the Wreckers have hung from them
   function Sheers(L, x, z) {
     var Q = 3.2, g = new T.Group(), o = [], i, H = vec(0, 26.2, -12.65), p = []; g.position.set(x, Q, z); L.root.add(g);
@@ -82,7 +83,7 @@
   }
 
   Lv[4] = function () {
-    var P, boat = null, ferry = null, hold = null, hoot = null, men = [], boats = [], wisps = [], crew = [], strikes = K.strikes(), stat = { ko: 0, boats: 0, gap: 0 }, vane = null, mor = null, ket = null, lens = null, lantern = null, sheers = null, fleet = [], bw = null, night = 0, shell = [];
+    var P, boat = null, ferry = null, hold = null, hoot = null, men = [], boats = [], wisps = [], crew = [], strikes = K.strikes(), stat = { ko: 0, boats: 0, gap: 0 }, vane = null, mor = null, ket = null, lens = null, lantern = null, sheers = null, fleet = [], bw = null, night = 0, shell = [], wall = null;
     var L = Lv._coast({ begin: begin, step: step, draw: draw, end: end, level: { atmos: 'storm', storm: true, people: ['morwenna', 'vane', 'tamsin', 'denzil', 'jago', 'hand', 'lampman', 'stoker', 'foreman'], rigs: ['kittiwake', 'kettle', 'wisp', 'gunboat', 'props', 'breakwater'] } });
     var S = function (n) { return L.spots[n]; }, sp = function (n, up) { var s = S(n); return vec(s[0], s[1] + (up || 0), s[2]); };
 
@@ -96,7 +97,7 @@
       if (cp === 0) P.place(150, 78, 20, .335); if (cp === 1) { P.place(410, 3.2, 708, .87); Cam.snap(.87, -.03); } if (cp === 2) { P.place(420, 3.2, 703, PI); Cam.snap(PI, 0); } if (cp === 3) { P.place(500, 34, 590, 2.1); Cam.snap(2.1, -.06); } if (cp === 4) { ferryAt(); ferry.put(S('ferrySafe')[0], S('ferrySafe')[2], S('ferrySafe')[3]); P.place(604, 16, 392, -.9); Cam.snap(-.75, -.05); }
       music(cp > 4 ? null : 'fight'); heat(0); SR.run(story(cp), 'story');
     }
-    function end() { if (boat) boat.end(); if (ferry) ferry.end(); if (sheers) sheers.end(); fleet.forEach(function (b) { b.end(); }); SR.Hud.extra = null; if (hoot) hoot.stop(); if (lantern) F.drop(lantern); SR.R.vol.uVolK.value = 1; SR.Mat.u.uGlowK.value = 1; }
+    function end() { if (boat) boat.end(); if (ferry) ferry.end(); if (sheers) sheers.end(); fleet.forEach(function (b) { b.end(); }); SR.Hud.extra = null; if (hoot) hoot.stop(); if (lantern) F.drop(lantern); if (wall) wall.end(); SR.R.vol.uVolK.value = 1; SR.Mat.u.uGlowK.value = 1; }
     function cageBox() { W.addBox({ x: sheers.p.x, z: sheers.p.z, y0: 3.2, y1: 5.5, hx: 1.4, hz: 1.1, yaw: sheers.yaw, mat: 'metal', cover: 1 }); }
     function all(on) { ['beam', 'sprat', 'storm', 'dash', 'fly', 'melee', 'fire', 'jump'].forEach(function (k) { P.can[k] = !!on; }); }
     function goal(s, p, o) { SR.Hud.goal(s, o && o.n); if (p) SR.Hud.mark('goal', p, o); else SR.Hud.unmark('goal'); }
@@ -363,7 +364,7 @@
 
     // ---------------------------------------------------------------- and somewhere to fill it
     function* fill() {
-      all(false); P.can.fly = P.can.jump = P.can.dash = P.can.storm = true; P.sky = .0001; P.charge = .3; P.stormT = 1e6; L.storm = true; P.god = false; P.planted = false; music('fly', 2); heat(0); goal('Climb into the storm', vec(-300, 118, -30)); SR.Hud.tip('Hold {jump} to rise, {sprint} to fly', 6); var got = false; L.on('stormCatch', function () { got = true; });
+      if (!wall) wall = K.wall(L); all(false); P.can.fly = P.can.jump = P.can.dash = P.can.storm = true; P.sky = .0001; P.charge = .3; P.stormT = 1e6; L.storm = true; P.god = false; P.planted = false; music('fly', 2); heat(0); goal('Climb into the storm', vec(-300, 118, -30)); SR.Hud.tip('Hold {jump} to rise, {sprint} to fly', 6); var got = false; L.on('stormCatch', function () { got = true; });
       yield function () { return P.pos.y > 62; }; goal('Fill it up'); P.stormT = 0; SR.Hud.tip('Hold {storm}', 60, function () { return got; }); heat(1); yield function () { P.stormT = Math.min(P.stormT, .3); return got; }; goal(null);
       yield* scene(function* () {
         P.god = true; P.frozen = true; P.S.storm = 0; P.S.drink = 0; var p = P.cpos, a = Math.atan2(p.x + 300, p.z - 120) + .5; P.catchStorm(); P.S.stormT = .2; P.auto = { storm: 1 }; shot(function () { return P0.set(p.x + Math.sin(a) * 13, p.y - 5.5, p.z + Math.cos(a) * 13).clone(); }, function () { return P1.set(p.x, p.y + 2.2, p.z).clone(); }, 56); yield 1.0;
@@ -384,7 +385,7 @@
       if (ferry) { if (ferry.hold) holdStep(dt); else { if (ferry.drift) { ferry.gap = Math.max(30, ferry.gap - ferry.drift * dt); setGap(0); } if (ferry.away > 0) { ferry.away = M.damp(ferry.away, 0, .25, dt); ferry.p.addScaledVector(LF, -ferry.away * dt); } if (ferry.ahead) { ferry.spd = M.damp(ferry.spd || 0, ferry.ahead, .5, dt); ferry.p.x += Math.sin(ferry.yaw) * ferry.spd * dt; ferry.p.z += Math.cos(ferry.yaw) * ferry.spd * dt; if (ferry.p.x < S('ferrySafe')[0] - 60) ferry.ahead = .01; } ferry.step(dt); } }
     }
     function draw(L_, dt, real, al) {
-      al = al == null ? 1 : al; if (boat && boat.g.visible) { boat.draw(al); boat.lamp(dt); } else if (boat) boat.light.draw(dt);
+      al = al == null ? 1 : al; if (wall) wall.draw(dt); if (boat && boat.g.visible) { boat.draw(al); boat.lamp(dt); } else if (boat) boat.light.draw(dt);
       if (ferry) { ferry.draw(al); ferry.lit.forEach(function (h) { ferry.g.localToWorld(h.pos.set(4.0, 6.5, h.z)); h.k = M.damp(h.k, .5, 1.2, dt); }); }
       if (sheers) sheers.draw(al, dt); fleet.forEach(function (b) { b.draw(al); b.g.localToWorld(b.halo.pos.set(0, 5.4, .4)); }); if (P && P.led) P.led(); if (mor && mor.show) mor.show(); if (vane && vane.show) vane.show();
       if (lens) { if (lens.fist && bw) { bw.hand(bw.arms.l, P0); lens.position.copy(P0); } else if (P.reach) { lens.position.copy(P.reach.r.p); P1.copy(lens.position).add(P.suit.chestF); lens.lookAt(P1); } lens.halo.pos.copy(lens.position); }
