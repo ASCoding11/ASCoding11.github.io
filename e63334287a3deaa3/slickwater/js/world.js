@@ -1,6 +1,15 @@
 /*
- * The gameplay world: collision boxes, the terrain heightfield, ground queries, character movement against walls,
- * ray casts (bullets, sight lines), a navigation grid with A*, and cover points for the AI.
+ * The gameplay world: collision boxes, the ground, character movement against walls, ray casts (bullets, sight lines), a
+ * navigation grid with A* round the player, and cover points for the AI. In the city, js/city/collide.js supplies the ground
+ * (W.base), the roofs (W.roofAt) and the boxes of the walls near the player; everybody adds and drops boxes of their own.
+ *
+ *   W.addBox(b) → b · W.drop(b or list) · W.shift(b, x, z, yaw, y0, y1) moves one      W.near(x, z, r, out)      W.blocked(x, y, z, r, height)
+ *   W.ground(x, z, yFrom, step) → { y, box, mat, water }: the highest thing to stand on that is not more than a step above yFrom
+ *   W.move(p, dx, dz, r, height, step)       a body with its feet at p.y slides along walls; W.lastHit says what it touched
+ *   W.ray(ox, oy, oz, dx, dy, dz, max, { skip(box), noWater }) → { t, x, y, z, nx, ny, nz, mat, box, terrain, water } or null
+ *   W.los(ax, ay, az, bx, by, bz)            a clear line between two points
+ *   W.navFocus(x, z)                         keep the paths ready round here (160 m across); W.path(ax, az, bx, bz) inside it
+ *   W.coverNear(x, z, r)                     places to take cover, from boxes with cover: true (all sides) or 'ends' (its two ends)
  *
  * Everything here comes from map data, never from what was rendered, so a lower quality preset can't change where
  * you can walk, what stops a bullet or where a guard takes cover.
@@ -11,6 +20,7 @@
  *   cover: true to make AI cover points along its sides. kind: free text ('house', 'wall', 'crate', ...).
  *   deck: true for a bridge or pier deck: the navigation grid stands on it even where the ground is far below.
  *   see: true for things sight lines pass (railings, foliage). nocol: true for boxes that only stop bullets.
+ *   face: true for a thin wall with a building behind it: whoever gets into it is pushed out on its street side (local -z).
  */
 (function () {
   'use strict';
@@ -18,52 +28,62 @@
   var W = RP.W = {};
   var CELL = 8;   // m, broad-phase grid
 
-  // The broad phase is a flat array of lists, one per 8 m cell over the map bounds (plus a margin), so a lookup is an
-  // index, not a string key: the long coast map makes a million of them while it builds its navigation grid.
-  var GX0 = 0, GZ0 = 0, GW = 1, GH = 1, GRID = [];
-  function cellList(gx, gz) { return gx < GX0 || gz < GZ0 || gx >= GX0 + GW || gz >= GZ0 + GH ? null : GRID[(gz - GZ0) * GW + (gx - GX0)]; }
-  function keyIdx(k) {
-    if (typeof k !== 'string') return -1;
-    var c = k.indexOf(','); if (c < 0) return -1;
-    var gx = +k.slice(0, c), gz = +k.slice(c + 1);
-    return gx >= GX0 && gz >= GZ0 && gx < GX0 + GW && gz < GZ0 + GH ? (gz - GZ0) * GW + (gx - GX0) : -1;
-  }
+  // The broad phase: 8 m cells, 32 by 32 of them to a block of 256 m (a tile of the city), blocks made when something stands in
+  // them. A lookup is two array reads, and an empty part of the city costs nothing.
+  var BLK = new Array(4096);
+  function block(gx, gz) { var i = gx >> 5, j = gz >> 5; return i < -24 || i > 39 || j < -32 || j > 31 ? -1 : (j + 32) * 64 + i + 24; }
+  function cellList(gx, gz) { var k = block(gx, gz), b = k < 0 ? undefined : BLK[k]; return b ? b[((gz & 31) << 5) | (gx & 31)] : undefined; }
+  function cellMake(gx, gz) { var k = block(gx, gz); if (k < 0) return null; var b = BLK[k] || (BLK[k] = new Array(1024).fill(undefined)), i = ((gz & 31) << 5) | (gx & 31); return b[i] || (b[i] = []); }
   W.reset = function (bounds) {
     W.boxes = []; W.bounds = bounds;   // {x0, z0, x1, z1}
-    GX0 = Math.floor(bounds.x0 / CELL) - 2; GZ0 = Math.floor(bounds.z0 / CELL) - 2;
-    GW = Math.ceil(bounds.x1 / CELL) + 2 - GX0; GH = Math.ceil(bounds.z1 / CELL) + 2 - GZ0;
-    GRID = new Array(GW * GH);
-    // W.grid['gx,gz'] still reads and writes a cell's list (vehicles move their box through it this way)
-    W.grid = new Proxy({}, {
-      get: function (t, k) { var i = keyIdx(k); return i < 0 ? undefined : GRID[i]; },
-      set: function (t, k, v) { var i = keyIdx(k); if (i >= 0) GRID[i] = v; return true; }
-    });
-    W.hf = null; W.coverPts = []; W.coverGrid = {}; W.nav = null; W.water = -1e9; W.zones = [];
+    BLK = new Array(4096);
+    W.hf = null; W.nav = null; W.water = -1e9; W.zones = [];
+    W.base = null; W.roofAt = null; W.fine = null; W.surfaceMat = null;
     W._q = 0;
   };
+  // set by collide.js: W.base(x, z) the height of the bare ground, W.roofAt(x, z) of the roof over it (0: open), W.fine(x, z)
+  // whether the walls there are in as boxes (further away a ray stops at the roofs' height picture instead)
+  var UID = 0, ROOF = { mat: 'stone', roof: true, hx: 0, hz: 0, yaw: 0, c: 1, s: 0, x: 0, z: 0, y0: 0, y1: 0 };
 
   // ------------------------------------------------------------------ boxes
   W.addBox = function (b) {
     b.c = Math.cos(b.yaw || 0); b.s = Math.sin(b.yaw || 0); b.yaw = b.yaw || 0;
-    b.mat = b.mat || 'stone';
+    b.mat = b.mat || 'stone'; b.off = false; b.uid = ++UID;
     b.id = W.boxes.length;
-    // world-space bounding radius on the ground plane
-    b.r = Math.sqrt(b.hx * b.hx + b.hz * b.hz);
-    W.boxes.push(b);
-    var gx0 = Math.floor((b.x - b.r) / CELL), gx1 = Math.floor((b.x + b.r) / CELL);
-    var gz0 = Math.floor((b.z - b.r) / CELL), gz1 = Math.floor((b.z + b.r) / CELL);
-    gx0 = Math.max(gx0, GX0); gz0 = Math.max(gz0, GZ0); gx1 = Math.min(gx1, GX0 + GW - 1); gz1 = Math.min(gz1, GZ0 + GH - 1);
-    for (var gx = gx0; gx <= gx1; gx++) for (var gz = gz0; gz <= gz1; gz++) {
-      var k = (gz - GZ0) * GW + (gx - GX0); (GRID[k] = GRID[k] || []).push(b);
-    }
+    b.r = Math.sqrt(b.hx * b.hx + b.hz * b.hz);   // how far it reaches from its middle on the ground
+    W.boxes.push(b); put(b);
     return b;
   };
-  // take a box (or a list of them) away again: out of every cell it stands in
+  // which cells a box stands in: those its own rectangle comes within a metre and a half of (a long wall at an angle isn't in every cell its circle touches)
+  function put(b) {
+    var ax = Math.abs(b.c) * b.hx + Math.abs(b.s) * b.hz, az = Math.abs(b.s) * b.hx + Math.abs(b.c) * b.hz;
+    var gx0 = Math.floor((b.x - ax) / CELL), gx1 = Math.floor((b.x + ax) / CELL), gz0 = Math.floor((b.z - az) / CELL), gz1 = Math.floor((b.z + az) / CELL), many = (gx1 - gx0) * (gz1 - gz0) > 2, H = CELL / 2, l;
+    b._gx0 = gx0; b._gx1 = gx1; b._gz0 = gz0; b._gz1 = gz1;
+    for (var gx = gx0; gx <= gx1; gx++) for (var gz = gz0; gz <= gz1; gz++) {
+      if (many) { var dx = (gx + 0.5) * CELL - b.x, dz = (gz + 0.5) * CELL - b.z, e = H * (Math.abs(b.c) + Math.abs(b.s)); if (Math.abs(dx * b.c - dz * b.s) > b.hx + e || Math.abs(dx * b.s + dz * b.c) > b.hz + e) continue; }
+      if ((l = cellMake(gx, gz))) l.push(b);
+    }
+  }
+  function lift(b) {
+    for (var gx = b._gx0; gx <= b._gx1; gx++) for (var gz = b._gz0; gz <= b._gz1; gz++) { var l = cellList(gx, gz), i = l ? l.indexOf(b) : -1; if (i >= 0) { l[i] = l[l.length - 1]; l.pop(); } }
+  }
+  // (the old way to move a box: W.grid['gx,gz'] reads and writes a cell's list. New code: W.shift)
+  W.grid = new Proxy({}, {
+    get: function (t, k) { var c = String(k).split(','); return c.length === 2 ? cellList(+c[0], +c[1]) : undefined; },
+    set: function (t, k, v) { var c = String(k).split(','), l = cellMake(+c[0], +c[1]); if (l && l !== v) { l.length = 0; for (var i = 0; i < v.length; i++) l.push(v[i]); } return true; }
+  });
+  // take a box (or a list of them) away again
   W.drop = function (b) {
     if (Array.isArray(b)) { for (var q = 0; q < b.length; q++) W.drop(b[q]); return; }
-    b.off = true; var gx0 = Math.floor((b.x - b.r) / CELL), gx1 = Math.floor((b.x + b.r) / CELL), gz0 = Math.floor((b.z - b.r) / CELL), gz1 = Math.floor((b.z + b.r) / CELL);
-    for (var gx = gx0; gx <= gx1; gx++) for (var gz = gz0; gz <= gz1; gz++) { var l = cellList(gx, gz), i = l ? l.indexOf(b) : -1; if (i >= 0) { l[i] = l[l.length - 1]; l.pop(); } }
-    if (W.boxes[b.id] === b) { var e = W.boxes.pop(); if (e !== b) { W.boxes[b.id] = e; e.id = b.id; } }
+    if (!b || W.boxes[b.id] !== b) return;
+    b.off = true; lift(b); var e = W.boxes.pop(); if (e !== b) { W.boxes[b.id] = e; e.id = b.id; }
+  };
+  // move a box that is in the world (a car): cheap when it stays in the same cells
+  W.shift = function (b, x, z, yaw, y0, y1) {
+    b.x = x; b.z = z; if (yaw != null && yaw !== b.yaw) { b.yaw = yaw; b.c = Math.cos(yaw); b.s = Math.sin(yaw); } if (y0 != null) { b.y0 = y0; b.y1 = y1; }
+    var ax = Math.abs(b.c) * b.hx + Math.abs(b.s) * b.hz, az = Math.abs(b.s) * b.hx + Math.abs(b.c) * b.hz;
+    if (Math.floor((x - ax) / CELL) === b._gx0 && Math.floor((x + ax) / CELL) === b._gx1 && Math.floor((z - az) / CELL) === b._gz0 && Math.floor((z + az) / CELL) === b._gz1 && (b._gx1 - b._gx0) * (b._gz1 - b._gz0) <= 2) return;
+    lift(b); put(b);
   };
   // local coordinates of a world point in box b
   function toLocal(b, x, z, out) { var dx = x - b.x, dz = z - b.z; out.x = dx * b.c - dz * b.s; out.z = dx * b.s + dz * b.c; return out; }
@@ -96,6 +116,7 @@
   // ------------------------------------------------------------------ terrain heightfield
   W.setTerrain = function (hf) { W.hf = hf; };   // {x0, z0, cell, nx, nz, h: Float32Array}
   W.terrainH = function (x, z) {
+    if (W.base) return W.base(x, z);
     var hf = W.hf; if (!hf) return 0;
     var fx = (x - hf.x0) / hf.cell, fz = (z - hf.z0) / hf.cell;
     fx = M.clamp(fx, 0, hf.nx - 1.001); fz = M.clamp(fz, 0, hf.nz - 1.001);
@@ -104,6 +125,7 @@
     return (a + (b - a) * tx) * (1 - tz) + (c + (d - c) * tx) * tz;
   };
   W.terrainN = function (x, z, out) {
+    if (W.base) return (out || new THREE.Vector3()).set(0, 1, 0);
     var e = 0.6, hx = W.terrainH(x + e, z) - W.terrainH(x - e, z), hz = W.terrainH(x, z + e) - W.terrainH(x, z - e);
     out = out || new THREE.Vector3(); out.set(-hx, 2 * e, -hz).normalize(); return out;
   };
@@ -125,6 +147,7 @@
     if (!out) { out = _gRing[_gI]; _gI = (_gI + 1) & 63; }
     step = step == null ? TUN.stepUp : step;
     var th = W.terrainH(x, z), best = th, bb = null;
+    if (W.roofAt) { var rh = W.roofAt(x, z); if (rh > best && rh <= yRef + step) { best = rh; bb = ROOF; } }
     var l = W.near(x, z, 0.1, _nb), ln = W.nearN;
     for (var i = 0; i < ln; i++) {
       var b = l[i]; toLocal(b, x, z, _l);
@@ -166,7 +189,8 @@
           else {
             // centre inside the box: push out along the shallowest axis
             var px = b.hx - Math.abs(_l.x), pz = b.hz - Math.abs(_l.z);
-            if (px < pz) { nx = Math.sign(_l.x) || 1; nz = 0; pen = px + r; } else { nx = 0; nz = Math.sign(_l.z) || 1; pen = pz + r; }
+            if (b.face) { nx = 0; nz = -1; pen = _l.z + b.hz + r; }
+            else if (px < pz) { nx = Math.sign(_l.x) || 1; nz = 0; pen = px + r; } else { nx = 0; nz = Math.sign(_l.z) || 1; pen = pz + r; }
           }
           var w = toWorldDir(b, nx, nz, _w);
           p.x += w.x * pen; p.z += w.z * pen; pushed = true; hits++;
@@ -178,6 +202,7 @@
       // that carries on up (over 0.95 m higher 0.6 m further on, about 58 degrees). The first test alone let any
       // slope through taken a little at a time, so pushing against a cliff walked you straight up it.
       var gy = W.terrainH(p.x, p.z), steep = gy > p.y + step + 0.05;
+      if (W.base) { if (steep) { p.x -= dx / steps; p.z -= dz / steps; hits++; var bl = Math.hypot(dx, dz) || 1; W.lastHit.box = null; W.lastHit.nx = -dx / bl; W.lastHit.nz = -dz / bl; W.lastHit.top = gy; } continue; }   // (the city's ground is flat: a rise is a kerb of water or a pit)
       if (!steep && gy > p.y - 0.2) { var ml = Math.sqrt(dx * dx + dz * dz); steep = ml > 1e-6 && W.terrainH(p.x + dx / ml * 0.6, p.z + dz / ml * 0.6) > p.y + 0.95; }
       if (steep) {
         var n = W.terrainN(p.x, p.z);
@@ -264,10 +289,24 @@
         }
       }
     }
-    // terrain: adaptive march, then bisection
-    var tt0 = 0, prevT = 0, hitT = -1;
-    while (tt0 < bt) {
-      var yy = oy + dy * tt0, hh = W.terrainH(ox + dx * tt0, oz + dz * tt0);
+    // the ground: an adaptive march, then bisection. In the city it is flat, and the same march meets the roofs: from above
+    // everywhere, and from the side where the walls aren't in as boxes (W.fine)
+    var tt0 = 0, prevT = 0, hitT = -1, roofT = -1, roofTop = false;
+    if (W.base && W.roofAt) {
+      var pH = W.roofAt(ox, oz), pin = pH > oy + 0.05, py = oy, pt = 0;
+      while (tt0 < bt) {
+        var yy = oy + dy * tt0, X = ox + dx * tt0, Z = oz + dz * tt0, H = W.roofAt(X, Z), hh = W.base(X, Z);
+        if (yy < hh) { hitT = tt0; break; }
+        // (a roof counts when the ray came from over it, or over a lower roof next to it; from the side only where the walls aren't in)
+        if (H > yy) { if (!pin && tt0 > 0) { roofTop = py >= H - 0.05; if (roofTop || (pH > 0 && py >= pH - 0.05) || !W.fine || !W.fine(X, Z)) { roofT = tt0; break; } } pin = true; } else pin = false;
+        pH = H; py = yy; pt = tt0; prevT = tt0; tt0 += yy > 420 ? Math.max(1, (yy - 420) * 0.6) : Math.max(0.4, Math.min(1, (yy - hh) * 0.6));
+      }
+      if (roofT >= 0) {
+        for (var ri = 0, ra = pt, rc = roofT; ri < 7; ri++) { var rm = (ra + rc) / 2; if (W.roofAt(ox + dx * rm, oz + dz * rm) > oy + dy * rm) rc = rm; else ra = rm; }
+        if (rc < bt) { bt = rc; bb = ROOF; bn = roofTop ? [0, 1, 0] : [-dx, 0, -dz]; }
+      }
+    } else while (tt0 < bt) {
+      yy = oy + dy * tt0; hh = W.terrainH(ox + dx * tt0, oz + dz * tt0);
       if (yy < hh) { hitT = tt0; break; }
       prevT = tt0; tt0 += Math.max(0.4, (yy - hh) * 0.6);
     }
@@ -305,45 +344,45 @@
   function skipSoft(b) { return b.see; }   // see-through boxes (railings, foliage) don't block sight
 
   // ------------------------------------------------------------------ navigation grid (1 m cells) + A*
+  // The grid is 168 m square and follows the player (navFocus): it is made anew, over a few frames, when they have gone 30 m from its
+  // middle or changed floor. It stands on the level the player is on: the street, a roof, a bridge deck, the storey of a building.
   var NAV_RISE = 0.72;   // m between neighbouring cells that can still be walked: stepped lanes and stairs climb about 0.6 per metre
-  W.buildNav = function (cell) {
-    cell = cell || 1;
-    var B = W.bounds, nx = Math.ceil((B.x1 - B.x0) / cell), nz = Math.ceil((B.z1 - B.z0) / cell);
-    var h = new Float32Array(nx * nz), ok = new Uint8Array(nx * nz), boxy = new Uint8Array(nx * nz), ramp = new Int32Array(nx * nz);
-    for (var j = 0; j < nz; j++) for (var i = 0; i < nx; i++) {
-      var x = B.x0 + (i + 0.5) * cell, z = B.z0 + (j + 0.5) * cell;
-      var th = W.terrainH(x, z), g = th, wall = false;
-      var l = W.near(x, z, 0.4 + cell * 0.25, _nb), ln = W.nearN;
-      if (!ln) {   // nothing built here: open ground or open sea
-        h[j * nx + i] = g; ok[j * nx + i] = g < W.water + 0.05 ? 0 : 1; continue;
-      }
-      boxy[j * nx + i] = 1;
-      // stand on the highest surface reachable from the terrain (or from a box top we step onto); a bridge or pier
-      // deck (b.deck) is stood on however far below it the ground is
-      for (var pass = 0; pass < 2; pass++) {
-        for (var k = 0; k < ln; k++) {
-          var b = l[k]; if (b.nocol) continue;
-          toLocal(b, x, z, _l);
-          if (Math.abs(_l.x) > b.hx + 0.3 || Math.abs(_l.z) > b.hz + 0.3) continue;
-          var inside = Math.abs(_l.x) <= b.hx && Math.abs(_l.z) <= b.hz;
-          var top = topAt(b, M.clamp(_l.z, -b.hz, b.hz));
-          if (inside && top > g && (top <= g + 0.45 || b.deck)) { g = top; ramp[j * nx + i] = b.ramp ? b.id + 1 : 0; }
-        }
-      }
-      for (k = 0; k < ln; k++) {
-        b = l[k]; if (b.nocol) continue;
-        toLocal(b, x, z, _l);
-        // 0.3 m clearance round walls; across a thin wall, half a cell, so a wall that runs along a cell boundary
-        // (both cell centres 0.5 m from it) still blocks (a balustrade on a whole-metre line used to be invisible)
-        if (Math.abs(_l.x) > b.hx + (b.hx < 0.5 ? cell * 0.5 : 0.3) || Math.abs(_l.z) > b.hz + (b.hz < 0.5 ? cell * 0.5 : 0.3)) continue;
-        top = topAt(b, M.clamp(_l.z, -b.hz, b.hz));
-        if (top > g + 0.45 && b.y0 < g + 1.7) { wall = true; break; }
-      }
-      h[j * nx + i] = g;
-      ok[j * nx + i] = wall || g < W.water + 0.05 ? 0 : 1;
+  var NN = 168, spare = null, making = null, NAVV = 0, _nl = [];
+  function navNew() { var n = NN * NN; return { cell: 1, nx: NN, nz: NN, h: new Float32Array(n), ok: new Uint8Array(n), boxy: new Uint8Array(n), ramp: new Int32Array(n), edge: new Uint8Array(n * 8), x0: 0, z0: 0, y: 0, v: 0, warmI: 0, row: 0 }; }
+  function navBase(N, r0, r1) {
+    for (var j = r0; j < r1; j++) for (var i = 0; i < NN; i++) {
+      var x = N.x0 + i + 0.5, z = N.z0 + j + 0.5, c = j * NN + i, g = W.terrainH(x, z), r = W.roofAt ? W.roofAt(x, z) : 0;
+      N.boxy[c] = 0; N.ramp[c] = 0; N.h[c] = g; N.ok[c] = g < W.water + 0.05 ? 0 : 1;
+      if (r > g) { if (N.y > 2.5 && r < N.y + 2.6) N.h[c] = r; else N.ok[c] = 0; }
     }
-    W.nav = { cell: cell, nx: nx, nz: nz, h: h, ok: ok, x0: B.x0, z0: B.z0, edge: new Uint8Array(nx * nz * 8), boxy: boxy, ramp: ramp };
-    W.nav.warmI = 0;
+  }
+  function cellsUnder(N, b, m, fn) {
+    var ax = Math.abs(b.c) * b.hx + Math.abs(b.s) * b.hz + m, az = Math.abs(b.s) * b.hx + Math.abs(b.c) * b.hz + m;
+    var i0 = Math.max(0, Math.floor(b.x - ax - N.x0)), i1 = Math.min(NN - 1, Math.floor(b.x + ax - N.x0)), j0 = Math.max(0, Math.floor(b.z - az - N.z0)), j1 = Math.min(NN - 1, Math.floor(b.z + az - N.z0));
+    var mx = m ? (b.hx < 0.5 ? 0.5 : 0.3) : 0, mz = m ? (b.hz < 0.5 ? 0.5 : 0.3) : 0;
+    for (var j = j0; j <= j1; j++) for (var i = i0; i <= i1; i++) {
+      toLocal(b, N.x0 + i + 0.5, N.z0 + j + 0.5, _l);
+      if (Math.abs(_l.x) <= b.hx + mx && Math.abs(_l.z) <= b.hz + mz) fn(N, j * NN + i, b, topAt(b, M.clamp(_l.z, -b.hz, b.hz)));
+    }
+  }
+  function stand(N, c, b, top) { if (top > N.h[c] && ((b.deck || b.ramp) ? top <= N.y + 2.6 : top <= N.h[c] + 0.45)) { N.h[c] = top; N.ramp[c] = b.ramp ? b.uid : 0; N.ok[c] = 1; } N.boxy[c] = 1; }
+  function stop(N, c, b, top) { N.boxy[c] = 1; if (top > N.h[c] + 0.45 && b.y0 < N.h[c] + 1.7) N.ok[c] = 0; }
+  function navBoxes(N) {
+    var l = W.near(N.x0 + NN / 2, N.z0 + NN / 2, NN / 2, _nl), f = [], i, b;
+    for (i = 0; i < l.length; i++) { b = l[i]; if (b.nocol || b.live) continue; if (b.deck || b.ramp || b.y1 - b.y0 < 0.6 || b.y1 < 1) f.push(b); }
+    f.sort(function (p, q) { return p.y1 - q.y1; }); for (i = 0; i < f.length; i++) cellsUnder(N, f[i], 0, stand);
+    for (i = 0; i < l.length; i++) { b = l[i]; if (!b.nocol && !b.live) cellsUnder(N, b, 0.5, stop); }
+    N.edge.fill(0); N.warmI = 0; N.v = ++NAVV;
+  }
+  // all at once (loading, a jump to another place); `y`: the level to stand on
+  W.buildNav = function (x, z, y) { var N = making || spare || navNew(); making = null; N.x0 = Math.floor(x) - NN / 2; N.z0 = Math.floor(z) - NN / 2; N.y = y || 0; navBase(N, 0, NN); navBoxes(N); spare = W.nav; W.nav = N; };
+  // every frame: a bit at a time
+  W.navStale = false;   // set it when something that stands still has changed (a door, a barrier)
+  W.navFocus = function (x, z, y) {
+    var N = W.nav; if (!N) { W.buildNav(x, z, y); return; }
+    if (making) { N = making; var r = N.row; if (r < NN) { navBase(N, r, Math.min(NN, r + 42)); N.row = r + 42; } else { navBoxes(N); making = null; spare = W.nav; W.nav = N; } return; }
+    if (!W.navStale && Math.abs(x - N.x0 - NN / 2) < 30 && Math.abs(z - N.z0 - NN / 2) < 30 && Math.abs(y - N.y) < 1.4) return;
+    W.navStale = false; making = spare || navNew(); spare = null; making.x0 = Math.floor(x) - NN / 2; making.z0 = Math.floor(z) - NN / 2; making.y = y; making.row = 0;
   };
   // check ledge-like edges a little at a time (from main.js, ~1.5 ms a frame) so path searches rarely meet an unchecked
   // one; any they do meet are checked on the spot (edgeOk)
@@ -393,7 +432,9 @@
   var heap = [], gScore = null, came = null, closedS = null, stampA = 0;
   W.path = function (ax, az, bx, bz, maxNodes, ay) {
     var N = W.nav; if (!N) return null;
-    var s = W.navSnap(ax, az, 4, ay), g = W.navSnap(bx, bz, 8);
+    var ex = N.nx * N.cell - 3, ez = N.nz * N.cell - 3, out = bx < N.x0 + 3 || bz < N.z0 + 3 || bx > N.x0 + ex || bz > N.z0 + ez;   // (somewhere beyond the grid: as far as its edge, that way)
+    if (out) { var f = 1; if (bx < N.x0 + 3) f = Math.min(f, (N.x0 + 3 - ax) / (bx - ax)); if (bx > N.x0 + ex) f = Math.min(f, (N.x0 + ex - ax) / (bx - ax)); if (bz < N.z0 + 3) f = Math.min(f, (N.z0 + 3 - az) / (bz - az)); if (bz > N.z0 + ez) f = Math.min(f, (N.z0 + ez - az) / (bz - az)); if (!(f > 0.02)) return null; bx = ax + (bx - ax) * f; bz = az + (bz - az) * f; }
+    var s = W.navSnap(ax, az, 4, ay), g = W.navSnap(bx, bz, out ? 24 : 8);
     if (s < 0 || g < 0) return null;
     var n = N.nx * N.nz;
     if (!gScore || gScore.length !== n) { gScore = new Float32Array(n); came = new Int32Array(n); closedS = new Uint32Array(n); }
@@ -475,38 +516,36 @@
   }
 
   // ------------------------------------------------------------------ cover points for the AI
-  // Along every side of each cover box, every ~1.3 m: a point just outside the face, the direction it protects from
-  // (into the box), its height class (low: crouch behind, high: stand) and whether it is at an edge (can peek round).
-  W.buildCover = function () {
-    W.coverPts = []; W.coverGrid = {};
-    W.boxes.forEach(function (b) {
-      if (!b.cover) return;
-      var faces = [[1, 0, b.hz], [-1, 0, b.hz], [0, 1, b.hx], [0, -1, b.hx]];
-      faces.forEach(function (f) {
-        var half = f[2], n = Math.max(1, Math.floor(half * 2 / 1.3)), off = (f[0] ? b.hx : b.hz) + 0.45;
-        for (var i = 0; i <= n; i++) {
-          var u = -half + (half * 2) * (n ? i / n : 0.5);
-          var lx = f[0] ? f[0] * off : u, lz = f[1] ? f[1] * off : u;
-          var w = toWorldDir(b, lx, lz, { x: 0, z: 0 }), nd = toWorldDir(b, -f[0], -f[1], { x: 0, z: 0 });
-          var x = b.x + w.x, z = b.z + w.z;
-          if (!W.navOk(x, z)) continue;
-          var gy = W.nav.h[W.navCell(x, z)];
-          var hgt = (b.ramp ? W.topAt(b, M.clamp(lz, -b.hz, b.hz)) : b.y1) - gy;
-          if (hgt < 0.85) continue;
-          if (W.blocked(x, gy + 0.1, z, TUN.radius, 1.5)) continue;   // a bollard, post or crate stands on the spot
-          var p = { x: x, z: z, y: gy, dx: nd.x, dz: nd.z, low: hgt < 1.5, edge: i === 0 || i === n, box: b, taken: null };
-          W.coverPts.push(p);
-          var k = Math.floor(x / 16) + ',' + Math.floor(z / 16); (W.coverGrid[k] = W.coverGrid[k] || []).push(p);
-        }
-      });
+  // Along the sides of each cover box, every 1.3 m or so (of a building's wall only the corners: cover: 'ends', b.ends 1 its -x end, 2 its
+  // +x end, 3 both): a point just outside the face, the direction it protects from (into the box), its height class (low: crouch behind,
+  // high: stand) and whether it is at an edge (can peek round). Worked out when somebody first asks, again when the grid has moved.
+  var FACES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  function coverOf(b) {
+    var old = b._cv, pts = [], id = 0;
+    FACES.forEach(function (f) {
+      var ends = b.cover === 'ends'; if (ends && f[1] !== -1) return;
+      var half = f[0] ? b.hz : b.hx, n = Math.max(1, Math.floor(half * 2 / 1.3)), off = (f[0] ? b.hx : b.hz) + 0.45;
+      for (var i = 0; i <= n; i++, id++) {
+        if (ends && !(i === 0 && (b.ends & 1)) && !(i === n && (b.ends & 2))) continue;
+        var u = -half + half * 2 * i / n; if (ends) u = i ? half - 0.25 : 0.25 - half;
+        var lx = f[0] ? f[0] * off : u, lz = f[1] ? f[1] * off : u;
+        var w = toWorldDir(b, lx, lz, { x: 0, z: 0 }), nd = toWorldDir(b, -f[0], -f[1], { x: 0, z: 0 }), x = b.x + w.x, z = b.z + w.z;
+        if (!W.navOk(x, z)) continue;
+        var gy = W.nav.h[W.navCell(x, z)], hgt = (b.ramp ? topAt(b, M.clamp(lz, -b.hz, b.hz)) : b.y1) - gy;
+        if (hgt < 0.85 || b.y0 > gy + 0.6 || W.blocked(x, gy + 0.1, z, TUN.radius, 1.5)) continue;   // (too low, hanging above, or a bollard, post or crate stands on the spot)
+        var was = null; if (old) for (var q = 0; q < old.length; q++) if (old[q].id === id) was = old[q].taken;
+        pts.push({ x: x, z: z, y: gy, dx: nd.x, dz: nd.z, low: hgt < 1.5, edge: i === 0 || i === n, box: b, taken: was, id: id });
+      }
     });
-  };
+    b._cv = pts; b._cvn = W.nav.v; return pts;
+  }
+  var _cn = []; _cn._raw = true;
   W.coverNear = function (x, z, r, out) {
-    out = out || []; out.length = 0;
-    var g0 = Math.floor((x - r) / 16), g1 = Math.floor((x + r) / 16), h0 = Math.floor((z - r) / 16), h1 = Math.floor((z + r) / 16);
-    for (var gx = g0; gx <= g1; gx++) for (var gz = h0; gz <= h1; gz++) {
-      var l = W.coverGrid[gx + ',' + gz]; if (!l) continue;
-      for (var i = 0; i < l.length; i++) { var p = l[i], dx = p.x - x, dz = p.z - z; if (dx * dx + dz * dz < r * r) out.push(p); }
+    out = out || []; out.length = 0; if (!W.nav) return out;
+    var l = W.near(x, z, r + 1, _cn), n = W.nearN;
+    for (var i = 0; i < n; i++) {
+      var b = l[i]; if (!b.cover || b.live) continue; var pts = b._cv && b._cvn === W.nav.v ? b._cv : coverOf(b);
+      for (var k = 0; k < pts.length; k++) { var p = pts[k], dx = p.x - x, dz = p.z - z; if (dx * dx + dz * dz < r * r) out.push(p); }
     }
     return out;
   };
