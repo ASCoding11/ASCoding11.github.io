@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.156.2', title: 'Search: type a game we don\'t have and it shows our closest one', kind: 'fix',
+     items: [
+      'Looking for a game from somewhere else? Search its name to see the ASCoding game most like it.']},
     {date: '2026-12-22', version: '2.156.1', title: 'Marketplace: nothing explicit', kind: 'fix',
      items: [
       'Explicit listings and offer notes are now refused on the Marketplace, and any that were already up are taken down.']},
