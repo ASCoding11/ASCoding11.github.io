@@ -86,9 +86,9 @@
         [['enforcer', -6, -52], ['shotgunner', -2, -50], ['enforcer', 4, -54], ['sentry', -9, -58], ['marksman', 27.5, -36, 13, 29.6, -15.6]],   // (the marksman: behind the north terrace's balustrade or between two of the porch's columns, whichever you are not beside)
         [['elite', 28, -14, 13], ['elite', 28, -26, 13], ['gunner', 31.2, -20, 13], ['elite', 20, -12, 9.5]]
       ];
-      m.waves[0].late = 3; m.waves[2].late = 2;   // (these fights build up: the second half of them comes once the first has been met)
+      m.waves[0].late = 3; m.waves[1].late = m.waves[2].late = 2; m.waves[1].gap = 14; m.waves[2].gap = 22;   // (the fights build up: the second half of them comes `gap` s after the first, or once the first are nearly all down)
       // with you up at the porch already, they come for it across the square instead
-      m.waves[2].alt = [['elite', 8, -12, 5], ['elite', 8, -30, 5], ['gunner', 1, -21, 5], ['elite', -4, -28, 5]]; m.waves[2].alt.late = 2;
+      m.waves[2].alt = [['elite', 8, -12, 5], ['elite', 8, -30, 5], ['gunner', 1, -21, 5], ['elite', -4, -28, 5]]; m.waves[2].alt.late = 2; m.waves[2].alt.gap = 22;
       pickup('armour', -14, 12, 2.6); pickup('mod:grip', 3.2, 12.5, 2.6); pickup('mod:extmag', -2.4, 12.5, 2.6); pickup('ammo', -16, -10, 5); pickup('health', 9, -40, 5); pickup('ammo', 12, -6, 5);
     },
     steps: [
@@ -115,7 +115,7 @@
   function spawnWave(m, i) {
     var P = RP.G.player.pos, L = m.waves[i]; m.waveGuards = m.waveGuards || [];
     if (L.alt && L.some(function (w) { return Math.hypot(w[1] - P.x, w[2] - P.z) < 16 && Math.abs((w[3] || P.y) - P.y) < 5; })) L = L.alt;
-    var n = L.length - (L.late || 0); m.waveGuards[i] = L.slice(0, n).map(comes); m.late = L.late ? { t: 11, men: L.slice(n) } : null;
+    var n = L.length - (L.late || 0); m.waveGuards[i] = L.slice(0, n).map(comes); m.late = L.late ? { t: L.gap || 11, men: L.slice(n) } : null;
     RP.Alert.set(Math.max(RP.Alert.level, 2 + i));
   }
   // a breath between two fights: time to reload, heal and find a place before the next men come
