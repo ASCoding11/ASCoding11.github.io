@@ -79,7 +79,7 @@
   // a start chosen in a menu: the loading screen (../loadscreen.js) with the mission's name on it while the start holds the page.
   // Only from the menus: trying again from a checkpoint goes straight back in
   Run.open = function (id, step) {
-    var m = RP.missions.list[id]; if (!m) return;
+    var m = RP.missions.list[id]; if (!m) return; if (RP.test) return Run.start(id, step);   // (the checks step the game by hand, at once)
     window.LoadScreen.again({ line: m.title, say: 'Setting the scene' }).then(function () { Run.start(id, step); window.LoadScreen.done(); });
   };
   function enterStep(mm) {

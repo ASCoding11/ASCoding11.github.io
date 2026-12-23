@@ -18,8 +18,9 @@ const INIT = () => {
 };
 const HELP = SAME => {
   const t = window.__RP__, $ = id => document.getElementById(id), rx = s => new RegExp('^' + s.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '.+?') + '$'), norm = s => s.replace(/\s+/g, ' ').trim();
-  const vague = k => k.replace(/\{\w+\}/g, '').replace(/[^A-Za-z]/g, '').length < 3, D = __dict, keys = Object.keys(D);        // ('{a} of {b}' would pass for anything)
-  const pat = l => l.filter(k => /\{/.test(k) && !vague(k)).map(rx), EN = pat(keys), ES = pat(Object.values(D)), es = new Set(Object.values(D).map(norm));
+  const vague = k => k.replace(/\{\w+\}/g, '').replace(/[^A-Za-z]/g, '').length < 3, LS = LoadScreen.es, D = Object.assign({}, LS, __dict), keys = Object.keys(D);   // (LS: the loading screen keeps its Spanish to itself)
+         // ('{a} of {b}' would pass for anything)
+  const pat = l => l.filter(k => /\{/.test(k) && !vague(k)).map(rx), EN = pat(keys), ES = pat(Object.values(D)), es = new Set(Object.values(D).concat(Object.values(LS)).map(norm));
   const plain = s => !/[A-Za-zÁ-ú]{2}/.test(s) || SAME.includes(s) || /^(\d+|x\d+)?\s?(m|km\/h)$/.test(s) || /^\d+ de \d+$/.test(s);
   const spanish = s => { s = norm(s); return plain(s) || es.has(s) || ES.some(r => r.test(s)) || (/ · |: /.test(s) && s.split(/ · |: /).every(q => plain(q) || es.has(q) || ES.some(r => r.test(q)))) || /^(Oro|Plata|Bronce) [\d:.]+$/.test(s); };
   const seen = e => { if (e.closest('#fps')) return false; for (let x = e; x && x.nodeType === 1; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05) return false; } return true; };

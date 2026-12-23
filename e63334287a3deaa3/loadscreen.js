@@ -182,6 +182,7 @@
         });
       });
     },
-    get up() { return up; }
+    get up() { return up; },
+    es: ES      // (for a game's own check that every word has its Spanish)
   };
 })();
