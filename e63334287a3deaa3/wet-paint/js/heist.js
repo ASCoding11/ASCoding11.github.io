@@ -166,8 +166,11 @@
     }
     function work(p) { return { p: p, id: p.id, step: 0, copy: null, fake: null, prog: 0, drawn: 0 }; }
     // the sketches of the three are worked out while the list is on the screen, one at a time
-    function prepare() { var w = job.wanted.filter(function (q) { return !q.copy; })[0]; if (w && (job.state === 'list' || job.state === 'on')) { ART.when(w.id, function () { if (!w.copy) w.copy = WP.easel.copy(w.id); setTimeout(prepare, 60); }); } }
-    function copyOf(w) { if (w.copy) return w.copy; var c = WP.easel.copy(w.id); if (ART.loaded(w.id)) w.copy = c; return c; }       // before its picture has arrived there is nothing to copy yet: don't keep that one
+    // fewer colours on the first levels of the thief (HELP in js/paint.js); everything else, an online round too, has all six
+    function pots() { return !net && side === 'thief' ? WP.easel.pots(lvl) : 6; }
+    function stale(w) { return !w.copy || (!w.copy.like && w.copy.most !== pots()); }
+    function prepare() { var w = job.wanted.filter(stale)[0]; if (w && (job.state === 'list' || job.state === 'on')) { ART.when(w.id, function () { if (stale(w)) w.copy = WP.easel.copy(w.id, pots()); setTimeout(prepare, 60); }); } }
+    function copyOf(w) { if (!stale(w)) return w.copy; var c = WP.easel.copy(w.id, pots()); if (ART.loaded(w.id)) w.copy = c; return c; }       // before its picture has arrived there is nothing to copy yet: don't keep that one
     // ---- the twist of this round (js/twists.js): `twist`, or null. turn(id, seed) sets the museum up for it, and puts right what the last one changed
     var twist = null, dog = null, signs = [], drawn = '', TURNS = 25;
     WP.twist.pictures = world.pictures;
@@ -404,7 +407,7 @@
     function settle(w, dt) { job.wanted.forEach(function (v) { if (v.step !== 2 || !v.fake) return; if (!(act === 'swap' && v === w)) v.prog = net ? net.prog(v, dt) : Math.max(0, v.prog - dt / SWAP * 1.6); v.fake.show(v.prog); v.fake.group.visible = world.seen(v.p); }); }
     function easel(todo) {
       painting = true; toastFor = 0; toastEl.classList.remove('on'); o.stop(); o.aside(true); hud();
-      WP.easel.open(todo.map(copyOf), { done: function (c) { job.wanted.forEach(function (w) { if (w.copy === c && w.step === 1) { if (net) net.painted(w); w.step = 2; } }); toast(stage() === 1 ? 'That will do. Now the next one.' : 'That will do. Now swap it.'); WP.sound.play('swap'); hud(); }, close: function () { painting = false; o.aside(false); hud(); if (!job.card && job.state === 'on') o.go(); } });
+      WP.easel.open(todo.map(copyOf), { level: net ? 2 : lvl, done: function (c) { job.wanted.forEach(function (w) { if (w.copy === c && w.step === 1) { if (net) net.painted(w); w.step = 2; } }); toast(stage() === 1 ? 'That will do. Now the next one.' : 'That will do. Now swap it.'); WP.sound.play('swap'); hud(); }, close: function () { painting = false; o.aside(false); hud(); if (!job.card && job.state === 'on') o.go(); } });
     }
     // the original, rolled up, flies into your tube
     var flying = null;
@@ -572,7 +575,7 @@
       LEVELS[side].forEach(function (q, i) {
         var b = el('button'), ok = unlocked(saved, side, i), t = saved[side][i], s = el('span', '', ok && t ? clock(t) : ''); b.type = 'button'; b.disabled = !ok; b.setAttribute('aria-pressed', i === lvl); b.appendChild(el('b', '', String(i + 1))); s.setAttribute('data-noi18n', ''); if (!ok) s.appendChild(icon('shut')); b.appendChild(s);
         b.setAttribute('aria-label', L.t('Level {n}').replace('{n}', i + 1) + ', ' + L.t(q.name) + ', ' + (!ok ? L.t('locked') : t ? L.t('best {t}').replace('{t}', clock(t)) : L.t('not won yet')));
-        b.addEventListener('click', function () { if (i === lvl) return; WP.sound.play('tap'); var far = rules.far; level(i); if (!far !== !rules.far) list(); else steps(); lvls.children[i].focus({ preventScroll: true }); }); lvls.appendChild(b);
+        b.addEventListener('click', function () { if (i === lvl) return; WP.sound.play('tap'); var far = rules.far; level(i); if (!far !== !rules.far) list(); else { steps(); prepare(); } lvls.children[i].focus({ preventScroll: true }); }); lvls.appendChild(b);
       });
       lvlT.__said = ''; say(lvlT, L.t(rules.name) + '. ' + L.t(rules.what));
     }
@@ -592,7 +595,7 @@
     }
     function today(on) { var t = $('twist'); t.hidden = !on || !twist; if (twist) t.textContent = twist.line(); }
     function openList() { open(); words(); fill(false); $('go').focus({ preventScroll: true }); }
-    sides.forEach(function (b, i) { b.addEventListener('click', function () { WP.sound.play('tap'); var was = side, far = rules.far; side = i ? 'guard' : 'thief'; if (was !== side) { lvl = saved[side + 'At']; rules = LEVELS[side][lvl]; } if (job.state === 'list') { if (!far !== !rules.far) list(); else words(); } }); });
+    sides.forEach(function (b, i) { b.addEventListener('click', function () { WP.sound.play('tap'); var was = side, far = rules.far; side = i ? 'guard' : 'thief'; if (was !== side) { lvl = saved[side + 'At']; rules = LEVELS[side][lvl]; } if (job.state === 'list') { if (!far !== !rules.far) list(); else { words(); prepare(); } } }); });
     function best(key) { var v = parseFloat(stored(key)); return v > 0 && isFinite(v) ? v : 0; }        // a damaged time counts as none
     var ending = null;                                  // says how it ended, again, when the language changes
     function openEnd() {
