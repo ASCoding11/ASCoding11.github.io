@@ -14,6 +14,8 @@
   function barge(mm) { var t = mm.cars.truck, b = K.at(BARGE); return mm.go !== false && Math.hypot(t.pos.x - b.x, t.pos.z - b.z) < 60 ? 'The barge has gone. With him on it' : null; }
   function mood() { return T.flag('crewfed') ? 'crewfed' : T.flag('crewrobbed') ? 'crewrobbed' : 'crewplain'; }
 
+  K.more.arch = { star1: [1.15, 0, 11.1, Math.PI], star3: [0.1, 0, 8.3, 0] };
+
   K.mission({
     id: 'dust-to-dust', num: 10, title: 'Dust to Dust', kind: 'story', who: 'jonah', giver: 'nell', at: 'diner', needs: ['forty-seven'], pay: 1000,
     people: ['marlow', 'nell'],
@@ -70,20 +72,27 @@
         fail: function (mm) { return mm.cars.duchess && mm.cars.duchess.dead ? "Walter's car. With Walter in it" : null; } },
 
       // one corner each, and the wall between them
-      { id: 'corner', sights: false, text: 'Go to your corner', sub: 'Across from hers. Nose to the wall', at: null, checkpoint: true,
+      { id: 'corner', sights: false, text: 'Go to your corner', sub: 'Across from hers. Nose to the wall', at: function () { var mm = K.now, q; if (!mm || !mm.said.corners || mm.walled) return null; q = K.spot('arch.jonah', 'arch', -4, 6); return { x: q.x, y: q.y, z: q.z, r: 1 }; }, checkpoint: true,
         enter: function (mm) {
-          K.patrol(false); mm.inArch = true; mm.over = false;
+          K.patrol(false); mm.inArch = true; mm.over = mm.walled = false;
           K.room('arch', function () {
             var v = K.car0(), at = function (n, f, r) { return K.spot('arch.' + n, 'arch', f, r); }; if (v) K.halt(v); K.be('jonah', at('in', 0, 4)); K.person(mm, 'mara', at('mara', 5, 4)); K.say(mm, 'corners');
-            K.use(mm, 'wall', at('jonah', -4, 6), 'Talk to the wall', 0, function () {
-              var p = RP.G.player, c = at('jonah', -4, 6); p.pos.x = c.x; p.pos.z = c.z; p.yaw = c.yaw || 0; if (RP.Cam && RP.Cam.reset) { RP.Cam.reset(p); RP.Cam.yaw = p.yaw + 0.5; } K.lock(true); T.hush();
-              K.say(mm, 'wall', { do: {
-                third: function () { K.person(mm, 'marlow', at('marlow', 5, 8)); },                 // (behind your back: you're facing the wall)
-                turn: function () { ['marlow', 'mara'].forEach(function (k) { K.face(mm.men[k]); }); var m = mm.men.marlow; if (m) { p.yaw = Math.atan2(m.pos.x - p.pos.x, m.pos.z - p.pos.z); if (RP.Cam && RP.Cam.reset) { RP.Cam.reset(p); RP.Cam.yaw = p.yaw - 0.32; } } },
-                left: function () { K.fade(function () { K.gone(mm, 'marlow'); }); }
-              }, then: function () { mm.over = true; } });
-            }, function () { return !!mm.said.corners; });
+            K.use(mm, 'wall', at('jonah', -4, 6), 'Talk to the wall', 0, function () { mm.walled = true; }, function () { return !!mm.said.corners; });
           });
+        },
+        check: function (mm) { return mm.walled; } },
+
+      { id: 'wall', sights: false, text: '', at: null,
+        enter: function (mm) {
+          var p = RP.G.player, at = function (n, f, r) { return K.spot('arch.' + n, 'arch', f, r); }, c = at('jonah', -4, 6); p.pos.x = c.x; p.pos.z = c.z; p.yaw = c.yaw || 0; if (RP.Cam && RP.Cam.reset) { RP.Cam.reset(p); RP.Cam.yaw = p.yaw + 0.5; } K.lock(true); T.hush();
+          K.say(mm, 'wall', { do: {
+            // (one cut: Marlow and Jonah on the star in the middle, Mara still in her corner)
+            turn: function () { K.fade(function () {
+              if (K.now !== mm) return; var a = at('star1', 1, 7), m; p.pos.x = a.x; p.pos.z = a.z; K.person(mm, 'marlow', at('star3', 3, 8)); m = mm.men.marlow; p.yaw = Math.atan2(m.pos.x - p.pos.x, m.pos.z - p.pos.z);
+              ['marlow', 'mara'].forEach(function (k) { K.face(mm.men[k], k === 'mara' ? m.pos : null); }); if (RP.Cam && RP.Cam.reset) { RP.Cam.reset(p); RP.Cam.yaw = p.yaw + 0.42; }
+            }); },
+            left: function () { K.fade(function () { K.gone(mm, 'marlow'); K.face(mm.men.mara); }); }
+          }, then: function () { mm.over = true; } });
         },
         check: function (mm) { if (!mm.over) return false; K.lock(false); K.patrol(true); return true; } }
     ],
