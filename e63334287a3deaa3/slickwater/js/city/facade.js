@@ -264,7 +264,7 @@
     '  SHOPFIND float base = P5.z;',
     // glass towers, each its own rhythm (unless its flag 8 says to do as the table does): 1 wide panes, 2 bands of panels, 3 uprights
     '  if (si == 11 && (bf & 8) == 0) { float r = floor(h11(seed + 91.0) * 3.999); P4.x *= 0.75 + 0.5 * h11(seed + 92.0); if (r == 1.0) P0.xy *= 1.9; else if (r == 2.0) { P0.z = min(P0.z, 1.8); P0.w = 0.95; P2.w = 1.0; } else if (r == 3.0) K2.x = 0.30; }',
-    '  float wGlass = 0.0; vec3 cGlass = vec3(0.0), nG = N; float f0 = P4.x; vec3 gTint = vec3(1.0);',
+    '  float wGlass = 0.0; vec3 cGlass = vec3(0.0), nG = N; float f0 = P4.x; vec3 gTint = vec3(1.0), gLean = vec3(0.0);',
     // ---- the windows' grid: which bay, which floor, which window of its group
     '  float G = K0.x, gap = K0.y, edge = min(P4.w, L * 0.12), nb = max(1.0, floor((L - 2.0 * edge) / P0.x + 0.5)), bw = (L - 2.0 * edge) / nb, bx = (u - edge) / bw, bb = clamp(floor(bx), 0.0, nb - 1.0), xb = (bx - bb - 0.5) * bw, pmin = P1.y == 5.0 || P1.y == 4.0 ? 0.0 : 0.34;',
     '  G = min(G, max(1.0, floor((bw - pmin + gap) / (P0.y * 0.8 + gap)))); float ww = min(P0.y * min(bw / P0.x, 1.25), (bw - pmin - (G - 1.0) * gap) / G), gw = G * ww + (G - 1.0) * gap, sb = bw / G, hw = gw * 0.5 + 0.03, farB = smoothstep(bw * 0.4, bw, w.x), xf = xb;',
@@ -318,7 +318,8 @@
     '      vec2 id = vec2(bi, fl);',
     // what is behind the glass
     '      vec3 ins = vec3(0.012, 0.013, 0.014) * uSkyC * 2.0; bool home = si == 0 || si == 1 || si == 4 || si == 22 || si == 7 || si == 12 || si == 8 || si == 21 || si == 27 || si == 28 || si == 35 || si == 41 || si == 43 || ((si == 3 || si == 2 || si == 29 || si == 30 || si == 42) && (sd & 1) == 1);',
-    '      vec2 ro = home ? id : vec2(floor(bi / 3.0), fl); float h1 = h21(ro * 1.7 + seed + 31.0), h2 = h21(ro * 2.3 + seed + 57.0), h3 = h21(ro * 1.1 + seed + 83.0), occ = P1.y == 7.0 ? 0.0 : home ? litHome(uHr.x, h1, h2, h3) : litWork(uHr.x, h1, h21(id * 1.9 + seed));',
+    // (an office floor is often one firm's, and its lamps go on and off together)
+    '      vec2 ro = home ? id : vec2(floor(bi / 3.0), fl); float h1 = h21(ro * 1.7 + seed + 31.0); if (!home && h21(vec2(fl * 1.9, seed + 11.0)) < 0.55) h1 = h21(vec2(fl, seed + 19.0)); float h2 = h21(ro * 2.3 + seed + 57.0), h3 = h21(ro * 1.1 + seed + 83.0), occ = P1.y == 7.0 ? 0.0 : home ? litHome(uHr.x, h1, h2, h3) : litWork(uHr.x, h1, h21(id * 1.9 + seed));',
     '      occ = mix(occ, home ? uHr.z : uHr.w, smoothstep(0.55, 1.4, max(w.x / sb, w.y / fh))); float lamp = occ * uHr.y * (home ? 0.35 + 1.3 * h2 * h2 : 0.8 + 0.4 * h3); vec3 lc = home ? mix(vec3(1.0, 0.62, 0.30), vec3(1.0, 0.84, 0.62), h1) : mix(vec3(1.0, 0.84, 0.62), vec3(0.88, 0.95, 1.0), step(0.5, h3));',
     '      if (home && h3 > 0.62 && h3 < 0.70) { lc = vec3(0.35, 0.55, 1.0); lamp *= 0.35 + 0.35 * h11(floor(uHr.x * 420.0) * 0.13 + h1); }',
     '#ifdef ROOMS',
@@ -336,6 +337,7 @@
     '      if (P2.w == 2.0) ins = mix(ins, cD * 0.35 * uSkyC, 0.35);',
     // every pane leans its own way a little, which breaks the mirrored street up as it does in life
     '      vec2 pane = floor(g / (P1.y >= 4.0 ? vec2(ww, wh) : cell)) + id * 5.0; vec2 tip = (1.0 - wee) * (vec2(h21(pane + seed), h21(pane.yx + seed + 9.0)) - 0.5) * (P1.y == 5.0 ? 0.030 : 0.055);',
+    '      gLean = vec3((vec2(h21(pane + seed + 5.0), h21(pane.yx + seed + 14.0)) - 0.5) * 0.034, wee);',
     '      nG = normalize(N + Tn * (tip.x + 0.010 * sin(g.x * 2.4 + ph * 6.0)) + vec3(0.0, tip.y + 0.010 * sin(g.y * 1.9 + pk * 6.0), 0.0));',
     '      float acu = P4.z > 0.0 && ph < P4.z && P1.y != 5.0 ? 1.0 : 0.0; vec3 cA = vec3(0.55, 0.54, 0.50);',
     '      if (acu > 0.5 && far < 0.5) { bool sleeve = si == 7 || si == 21 || si == 43; if (!sleeve) { float a = cov(q.x, -0.31, 0.31, w.x) * cov(g.y, 0.0, 0.42, w.y); cF = mix(cF, cA * (0.75 + 0.25 * step(0.5, fract(g.y * 26.0))) , a); f = max(f, a); } }',
@@ -377,7 +379,10 @@
     // ---- put it together
     '  if (uWet > 0.0 && !inner) { float st = h21(vec2(floor(u * 2.3), seed)), run = st * smoothstep(0.0, 12.0, y) * smoothstep(0.5, 0.1, w.x); wall *= 1.0 - uWet * (0.24 + 0.10 * run); fRough = mix(fRough, 0.42, uWet * 0.6 * (1.0 - fMetal)); }',   // rain soaks in, more in some stretches than others
     '  fN = normalize(fN + (Tn * nt.x + vec3(0.0, nt.y, 0.0)) * (inner ? 0.0 : 0.9)); fCol = wall * (1.0 - wGlass);',
-    '  if (wGlass > 0.002) { float c = clamp(dot(V, nG), 0.0, 1.0), Fr = f0 + (1.0 - f0) * pow(1.0 - c, 5.0); vec3 r = reflect(-V, nG); vec3 m = cityMirror(P, r, 0.0); fEmi += wGlass * (Fr * m * gTint + (1.0 - Fr) * cGlass * mix(vec3(1.0), gTint, 0.5)); }',
+    '  if (wGlass > 0.002) { float c = clamp(dot(V, nG), 0.0, 1.0), Fr = f0 + (1.0 - f0) * pow(1.0 - c, 5.0); vec3 r = reflect(-V, nG); vec3 m = cityMirror(P, r, 0.0); fEmi += wGlass * (Fr * m * gTint + (1.0 - Fr) * cGlass * mix(vec3(1.0), gTint, 0.5));',
+    // the low sun in the glass: every pane hangs a little differently, so a few flash at a time and others as you move; panes smaller than a pixel share one faint gleam
+    '    if (uSunDir.y > 0.0 && uSunDir.y < 0.36) { vec3 r2 = reflect(-V, normalize(N + Tn * gLean.x + vec3(0.0, gLean.y, 0.0))); float s1 = smoothstep(5.0e-4, 1.2e-4, 1.0 - dot(r2, uSunDir)), s2 = 0.12 * exp((dot(reflect(-V, N), uSunDir) - 1.0) * 900.0), s = mix(s1, s2, gLean.z) * smoothstep(0.36, 0.20, uSunDir.y);',
+    '      if (s > 0.002) fEmi += wGlass * (Fr + 0.08) * uSunC * s * 70.0 * citySun(P, N); } }',
     '  diffuseColor.rgb = fCol;',
     '}'];
 
