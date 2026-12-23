@@ -643,6 +643,9 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     // and the games use in this browser) never changes. The Firestore rules decide whose Google account may read members.
     gUser:function(){return gApp().then(function(a){var u=a.auth().currentUser;return u&&!u.isAnonymous?u.email||u.displayName||'a Google account':''})},
     gSignIn:function(){return gApp().then(function(a){var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});return a.auth().signInWithPopup(pr)}).then(function(r){return r.user.email||r.user.displayName||'a Google account'})},
+    // An ID token for a price save: the server wants a captain's Google account as well as the admin key's signature.
+    gToken:function(){return gApp().then(function(a){var u=a.auth().currentUser;if(u&&!u.isAnonymous)return u.getIdToken();
+      var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});return a.auth().signInWithPopup(pr).then(function(r){return r.user.getIdToken()})})},
     gSignOut:function(){return gApp().then(function(a){return a.auth().signOut()})},
     member:function(uid){return gApp().then(function(a){return a.firestore().collection('members').doc(uid).get()}).then(function(d){return d.exists?d.data():null})},
     // The signed resets in force (leaderboard.js checks the signatures), or the ones it had if the read fails.
@@ -682,7 +685,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   // ================= Pricing (pricing.js draws the tab; a save is signed here with the admin key) =================
   function loadPrices(){
     var P=window.BackRoomPricing;if(!P||!P.admin){$('p-prices').textContent='Couldn\'t load pricing.js.';return}
-    P.admin($('p-prices'),{sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to save prices.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
+    P.admin($('p-prices'),{token:function(){return api.gToken()},forget:function(){return api.gSignOut()},sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to save prices.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
   }
 
   // ================= Stats =================
@@ -1965,6 +1968,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
           saveResets:o.denyWrite?deny:function(r,sig,now){rsNodes['admin-test']={n:'Admin',ts:now,v:1,r:r,sig:sig};saves.push(JSON.parse(r));return Promise.resolve()},
           gUser:function(){return Promise.resolve(gUserT)},
           gSignIn:function(){gUserT=data.gUser||'admin@example.com';return Promise.resolve(gUserT)},
+          gToken:function(){return Promise.resolve(window.__testToken||'')},
           gSignOut:function(){gUserT='';return Promise.resolve()},
           member:function(uid){if(o.denyMembers)return deny();var m=(data.members||{})[uid];return Promise.resolve(m?JSON.parse(JSON.stringify(m)):null)}
         };
