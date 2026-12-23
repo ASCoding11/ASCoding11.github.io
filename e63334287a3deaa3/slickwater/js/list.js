@@ -47,6 +47,7 @@
       city/props
       city/fronts
       city/park
+      city/medians
       city/streets
       city/shops
       city/parks
