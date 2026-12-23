@@ -232,7 +232,7 @@
       var v = L[i], q = v.v || 0, sp = Math.abs(q); if (sp < 1.2 || !v.ty || v.ty.water) continue; var s = Math.sin(v.yaw - (v.slip || 0)), c = Math.cos(v.yaw - (v.slip || 0)), d = q < 0 ? -1 : 1, r = v.ty.wid / 2 + 0.12, e = v.ty.len / 2 - v.ty.wid / 2 + 0.15 + sp / 45;
       RP.W.near(v.pos.x, v.pos.z, v.ty.len / 2 + 3, buf); var n = RP.W.nearN; for (var j = 0; j < n; j++) {
         var b = buf[j]; if (!b.brk || b.gone || sp < b.brk.v || b.y0 > v.pos.y + 1.6 || b.y1 < v.pos.y + 0.1) continue; var hit = false; for (var k = 0; k < 3 && !hit; k++) { RP.W.toLocal(b, v.pos.x + s * d * e * k / 2, v.pos.z + c * d * e * k / 2, _l); hit = Math.abs(_l.x) < b.hx + r * 0.8 && Math.abs(_l.z) < b.hz + r; } if (!hit) continue;
-        Y.smash(b, s * q, c * q, v.driver || null); if (b.brk.how === 'bay') neighbours(b, s * q, c * q); v.v *= 1 - b.brk.drag; if (v.hit != null || b.brk.drag > 0.05) v.hit = Math.max(v.hit || 0, sp * b.brk.drag); if (b.brk.drag > 0.05 && v.hp) v.hp -= Math.min(4, sp * b.brk.drag);
+        Y.smash(b, s * q, c * q, v.driver || null); if (b.brk.how === 'bay') neighbours(b, s * q, c * q); v.v *= 1 - b.brk.drag; if (v.vx != null) { v.vx *= 1 - b.brk.drag; v.vz *= 1 - b.brk.drag; } if (v.hit != null || b.brk.drag > 0.05) v.hit = Math.max(v.hit || 0, sp * b.brk.drag); if (b.brk.drag > 0.05 && v.hp) v.hp -= Math.min(4, sp * b.brk.drag);
       }
     }
   }
