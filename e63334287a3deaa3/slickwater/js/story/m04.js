@@ -50,14 +50,15 @@
           // her chair is warm and she isn't in it: she's in the water tank. And somebody has followed you up the stairs, a long way behind
           var calm = function () { return K.up(mm, 'stair') === 0 || !fighting(mm); };
           K.use(mm, 'desk', K.spot('noodle.roof', ROOF, 12, 5.5), 'Look for Fenn', 0, function () {
-            T.hush(); K.say(mm, 'empty'); K.mark(mm, 'tank', K.tank.at('ladder'), 'Water tank', 'dot');
+            T.hush(); K.wantedOff(); K.patrol(false); K.say(mm, 'empty');       // (nobody looks for you up here: this is their one quiet minute)
+            K.mark(mm, 'tank', K.tank.at('ladder'), 'Water tank', 'dot');
             K.use(mm, 'tank', K.tank.at('ladder'), 'Knock on the water tank', 0, function () {
               K.unmark(mm, 'tank'); T.hush(); K.say(mm, 'roof', { do: {
                 out: function () { K.face(K.person(mm, 'fenn', K.tank.at('fenn'))); },
                 pete: function () { K.face(K.person(mm, 'pete', K.tank.at('pete'), 'guard')); var p = RP.G.player, m = mm.men.pete; p.yaw = Math.atan2(m.pos.x - p.pos.x, m.pos.z - p.pos.z); if (RP.Cam && RP.Cam.reset) { RP.Cam.reset(p); RP.Cam.yaw = p.yaw - 0.4; } },
                 gone: function () { K.fade(function () { K.gone(mm, 'pete'); }); }
               }, then: function () { mm.fenn = true; } });
-            }, calm);
+            }, function () { return !!mm.said.empty; });
           }, calm);
         },
         check: function (mm, dt) {
@@ -69,7 +70,7 @@
       { id: 'yard', text: "Take Bastion's big radio van", sub: 'Pier 36. Ram the gate, climb it, or call them up and be Pete.', at: function () { var y = K.at(YARD); return { x: y.x, z: y.z, r: 60 }; }, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) K.sit(K.car(mm, 'mine', 'hatch', K.curb(ROOF), '#3d6b8f')); else if (!K.car0()) K.car(mm, 'mine', 'hatch', K.curb(ROOF), '#3d6b8f');
-          K.gone(mm, 'fenn'); K.gone(mm, 'pete'); mm.there = false; RP.emit('door', 'yard', false); K.car(mm, 'big', 'bastionVan', VAN, '#e4e6e8'); for (var i = 0; i < 6; i++) K.guard(mm, 'yard' + i, RP.Sets && RP.Sets.spot('pound', 'yard' + i) || VAN, { calm: true });
+          K.patrol(true); K.gone(mm, 'fenn'); K.gone(mm, 'pete'); mm.there = false; RP.emit('door', 'yard', false); K.car(mm, 'big', 'bastionVan', VAN, '#e4e6e8'); for (var i = 0; i < 6; i++) K.guard(mm, 'yard' + i, RP.Sets && RP.Sets.spot('pound', 'yard' + i) || VAN, { calm: true });
         },
         check: function (mm, dt) {
           if (!mm.there && K.speed() > 3) K.fill(mm, dt, mm.said.drive ? 24 : 14, mm.said.drive2 ? 'drive3' : mm.said.drive ? 'drive2' : 'drive');
