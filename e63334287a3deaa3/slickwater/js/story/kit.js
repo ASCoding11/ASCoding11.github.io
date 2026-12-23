@@ -47,6 +47,7 @@
   K.clear = function (mm) { K.wrong = false;
     if (!mm) return; T.hush(); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
     var me = car(), k; for (k in mm.cars) { var v = mm.cars[k]; if (v === me) v.keep = false; else if (RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); } mm.cars = {};
+    (mm.lots || []).forEach(function (l) { l.drop(); }); mm.lots = [];
     for (k in mm.men) K.gone(mm, k); T.as = {}; drivers.length = 0; if (K.now === mm) K.now = null;
   };
   // ------------------------------------------------------------------ where
@@ -205,11 +206,12 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     e = mm.men[id] = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (!e) return null; if (o.calm !== false && e.scare) e.scare = function () {}; if (T.NAMES[id]) T.as[id] = e; return e;
   };
   K.guard = function (mm, id, at, o) {
-    var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) e.foe = true; return e;
+    var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z }; } return e;
   };
   K.rouse = function (g) { if (g && g.pos && RP.AI.alertGuard && G.player.pos.clone) RP.AI.alertGuard(g, G.player.pos, false); return g; };      // he knows you're here, and comes
   K.floor = function (g) { if (!g || !g.alive || g.ko) return; if (RP.AI.takenDown && g.actor && g.actor.playFull) RP.AI.takenDown(g, { yaw: g.yaw }); if (g.alive) { g.ko = true; g.alive = false; } };   // down, without the player
-  K.up = function (mm, pre) { var n = 0; for (var k in mm.men) if (k.indexOf(pre) === 0 && mm.men[k] && mm.men[k].alive && !mm.men[k].ko) n++; return n; };
+  function strayed(m) { var q = m.post, h = here(); return !!q && Math.hypot(m.pos.x - q.x, m.pos.z - q.z) > 40 && Math.hypot(m.pos.x - h.x, m.pos.z - h.z) > 35; }   // (run off after somebody: nobody has to go and look for them)
+  K.up = function (mm, pre, by, r) { var n = 0, m; by = by && (by.pos || by); for (var k in mm.men) if (k.indexOf(pre) === 0 && (m = mm.men[k]) && m.alive && !m.ko && !strayed(m) && (!by || Math.hypot(m.pos.x - by.x, m.pos.z - by.z) < r)) n++; return n; };
   K.gone = function (mm, id) { var e = mm.men[id]; if (!e) return; delete mm.men[id]; if (T.as[id] === e) delete T.as[id]; e.alive = false; ['ents', 'guards', 'civilians'].forEach(function (k) { var L = G[k]; if (L) { var i = L.indexOf(e); if (i >= 0) L.splice(i, 1); } }); if (e.actor && e.actor.dispose) e.actor.dispose(); };
   // somebody who comes along on foot, `gap` metres behind: walks, or runs when you do; left far behind, turns up again behind your back
   K.along = function (mm, id, dt, gap) {
@@ -220,6 +222,18 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     if (m.lagT <= 0) { m.lagT = 0.35; var P = p.pos.y > 90 ? null : W.path(m.pos.x, m.pos.z, p.pos.x, p.pos.z, 2500, m.pos.y); m.path = P && P.length > 1 ? P : [{ x: p.pos.x, z: p.pos.z }]; m.pathI = P && P.length > 1 && !P.snapped ? 1 : 0; m.stuckT = 0; }
   };
   K.face = function (e, at) { if (!e) return; at = at || here(); e.yaw = Math.atan2(at.x - e.pos.x, at.z - e.pos.z); };
+  // things that stand about for this mission only, out of the Yards part's models: fn(lot) with +z along the street from the kerb at p, f metres on
+  K.dress = function (mm, id, p, f, fn) {
+    mm.lots = mm.lots || []; if (!RP.Yard || !RP.Yard.lot || mm.lots.some(function (l) { return l.id === id; })) return null; var c = K.curb(p), L;
+    try { L = RP.Yard.lot('story ' + id, { x: c.x + Math.sin(c.yaw) * f, z: c.z + Math.cos(c.yaw) * f, yaw: c.yaw }); fn(L); L.done(); L.near(true); L.id = id; mm.lots.push(L); } catch (e) { console.error(e); } return L;
+  };
+  function soon(fn) { if (RP.after) RP.after(0.02, fn); else fn(); }
+  // the end of a job: out of the car, and face to face with somebody. face: the way they look (they don't turn round), for whoever sits
+  K.meet = function (mm, id, at, gap, face, side) {
+    var m = K.person(mm, id, at); at = K.at(at); var a = face == null ? at.yaw || 0 : face, x = at.x + Math.sin(a) * (gap || 2.2), z = at.z + Math.cos(a) * (gap || 2.2);
+    K.fade(function () { if (K.now !== mm) return; if (car()) K.halt(car()); trip({ x: x, y: at.y, z: z, yaw: a + Math.PI }, function () { soon(function () { if (K.now === mm && RP.Cam && RP.Cam.reset) { RP.Cam.reset(G.player); RP.Cam.yaw += side || 0.62; } }); }); }); if (m) m.yaw = a;   // (from the side, or you'd stand in front of them)
+    return m;
+  };
   // ------------------------------------------------------------------ talk, prompts, marks
   K.say = function (mm, scene, o) { o = o || {}; var then = o.then; o.then = function (y) { mm.said[scene] = true; if (then) then(y); }; if (!T.S[mm.id + '/' + scene]) { console.error('[story] no scene ' + scene); o.then(false); return null; } return T.play(mm.id + '/' + scene, o); };
   K.once = function (mm, scene, o) { mm.begun = mm.begun || {}; if (mm.begun[scene]) return false; mm.begun[scene] = true; K.say(mm, scene, o); return true; };

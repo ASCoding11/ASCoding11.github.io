@@ -73,7 +73,7 @@
       [[-304.6, 832.4, PI / 2], [-331.2, 832.4, -PI / 2]].forEach(function (f) { k.at(f[0], f[1], f[2]); for (var i = 0; i < 2; i++) { var y = i ? 128.4 : 134; D.text(k, i ? 'YORKISH' : 'NEW', 0, y, 0.3, i ? 4.4 : 4.4, 'neonR', { t: 1.15, wide: 0.86, deep: 0.35, both: true }); } for (var x = -15; x < 16; x += 5) { k.box(x, -0.4, 0.2, 0.2, 127, 138.6, 'steel', { plain: true }); } k.box(0, -0.4, 31, 0.2, 133.2, 133.5, 'steel'); }); k.at();
       D.block(k, B, 62);
     },
-    detail: function (k) { k.at(-291.3, 832.5, PI / 2); k.box(0, 1.6, 16, 3.2, 4.6, 5.4, 'bronze', { under: true }); D.text(k, 'THE NEW YORKISH', 0, 5.5, 3.1, 0.8, 'neonR', { t: 1.1 }); k.quad([-4, 0.15, 0.12], [4, 0.15, 0.12], [4, 4.4, 0.12], [-4, 4.4, 0.12], 'door'); var B = [-344.2, 802.5, -291.3, 802.5, -291.3, 862.5, -344.2, 862.5]; D.along(k, B, 6, function () { k.box(0, 0.15, 0.8, 0.5, 6.4, 18.4, 'nyP', { plain: true }); }, { ends: true, e: 1, only: [0, 1, 2] }); }
+    detail: function (k) { k.at(-291.3, 832.5, PI / 2); k.box(0, 1.6, 16, 3.2, 4.6, 5.4, 'bronze', { under: true }); D.text(k, 'THE INSOMNIAC', 0, 5.5, 3.1, 0.8, 'neonR', { t: 1.1 }); k.quad([-4, 0.15, 0.12], [4, 0.15, 0.12], [4, 4.4, 0.12], [-4, 4.4, 0.12], 'door'); var B = [-344.2, 802.5, -291.3, 802.5, -291.3, 862.5, -344.2, 862.5]; D.along(k, B, 6, function () { k.box(0, 0.15, 0.8, 0.5, 6.4, 18.4, 'nyP', { plain: true }); }, { ends: true, e: 1, only: [0, 1, 2] }); }
   });
 
   // ------------------------------------------------------------------ 1 Penn Plaza (1972), 2 Penn (1968, its glass front of 2023)
@@ -112,7 +112,7 @@
     },
     detail: function (k) {
       var B = [371.1, 1031.6, 335.4, 1031.6, 332.8, 1029.2, 323.2, 1005.5]; [[353.2, 1031.6, 0, 35.7], [328, 1017.3, Math.atan2(-23.7, 9.6), 25.6]].forEach(function (f) { k.at(f[0], f[1], f[2]); var n = Math.round((f[3] - 2) / 3.2), i, y; for (i = 0; i < n; i++) { var x = (i - (n - 1) / 2) * (f[3] - 2) / n; [17.9, 45.1].forEach(function (y) { k.box(x, 0.5, 1.9, 0.9, y, y + 0.14, 'mqP', { plain: true, under: true }); for (var j = -4; j < 5; j++) k.box(x + j * 0.22, 0.9, 0.04, 0.04, y, y + 1, 'sash', { plain: true, top: null }); k.box(x, 0.9, 1.9, 0.07, y + 0.95, y + 1.02, 'sash', { plain: true }); }); k.box(x, 0.15, 2.1, 0.4, 24, 24.4, 'mqP', { plain: true }); k.box(x + (f[3] - 2) / n / 2, 0.5, 0.5, 1, 48.4, 50.4, 'mqP', { plain: true, under: true }); } void y; }); void B;
-      k.at(353.2, 1031.6, 0); k.box(0, 1.5, 6, 3, 4, 4.4, 'black', { under: true }); D.text(k, 'MARTINIQUE', 0, 4.5, 2.9, 0.6, 'neonW');
+      k.at(353.2, 1031.6, 0); k.box(0, 1.5, 6, 3, 4, 4.4, 'black', { under: true }); D.text(k, 'HERALD ARMS', 0, 4.5, 2.9, 0.6, 'neonW');
     }
   });
 
