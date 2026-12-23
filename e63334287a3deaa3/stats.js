@@ -934,14 +934,18 @@
       p.type = 'button'; p.id = 'brlb-pin'; p.setAttribute('aria-haspopup', 'dialog'); p.setAttribute('data-no-ad-refresh', '');
       p.innerHTML = ICON + '<span>Leaderboard</span>'; p.setAttribute('aria-label', 'Leaderboard');
       p.style.cssText = 'display:inline-flex;position:static;' + LOOK + 'padding:9px 16px 9px 13px;min-height:38px';
-      // on a phone, either way up, the copy is the round trophy only, so it covers less of the menu under it
-      var nar = window.matchMedia ? matchMedia('(max-width:560px),(max-height:480px)') : null;
-      function slim() { var n = !!(nar && nar.matches); p.lastChild.style.display = n ? 'none' : ''; p.style.padding = n ? '0' : '9px 16px 9px 13px'; p.style.width = n ? '40px' : 'auto'; p.style.minHeight = n ? '40px' : '38px'; }
-      slim(); if (nar && nar.addEventListener) nar.addEventListener('change', slim);
       // pinned together with a copy of the Ranked | Unranked switch
-      var pw = document.createElement('div');
+      var pw = document.createElement('div'), ps = rankSwitch();
+      // on a phone, either way up, the copy is the round trophy only (with gameshop.js's round shop button above it) and no
+      // switch, so the menu buttons under it can be pressed; the switch itself is in the real row at the end of the menu
+      var nar = window.matchMedia ? matchMedia('(max-width:560px),(max-height:480px)') : null;
+      function slim() {
+        var n = !!(nar && nar.matches); p.lastChild.style.display = n ? 'none' : ''; p.style.padding = n ? '0' : '9px 16px 9px 13px'; p.style.width = n ? '40px' : 'auto'; p.style.minHeight = n ? '40px' : '38px';
+        ps.style.display = n ? 'none' : 'inline-flex'; pw.style.flexDirection = n ? 'column-reverse' : 'row-reverse';
+      }
       pw.style.cssText = 'position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:2147481000;display:none;align-items:center;gap:8px;flex-direction:row-reverse;margin:0;padding:0';
-      pw.appendChild(p); pw.appendChild(rankSwitch());
+      pw.appendChild(p); pw.appendChild(ps);
+      slim(); if (nar && nar.addEventListener) nar.addEventListener('change', slim);
       p.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); b.click(); });
       function shown() {
         if (open || seen || !laid) return false;

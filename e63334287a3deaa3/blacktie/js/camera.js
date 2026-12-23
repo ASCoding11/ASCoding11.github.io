@@ -17,7 +17,7 @@
   // what the camera stays clear of, and by how much: not see-through things (railings, glass), low things or thin
   // posts (lamp posts and palm trunks pass through the view instead of throwing it forward)
   var CAM_R = 0.22, CAST = { noWater: true, skip: function (b) { return b.see || b.y1 - b.y0 < 0.6 || Math.min(b.hx, b.hz) < 0.2; } };
-  var _from = new T.Vector3(), _to = new T.Vector3(), _nb = [], _pl = { x: 0, z: 0 }, _pw = { x: 0, z: 0 };
+  var _from = new T.Vector3(), _to = new T.Vector3(), _lo = new T.Vector3(), _nb = [], _pl = { x: 0, z: 0 }, _pw = { x: 0, z: 0 };
   // move a point out of any box it is inside or within r of, by the shortest way (a side, the top, or down from under a ceiling)
   function pushOut(pos, r) {
     for (var pass = 0; pass < 2; pass++) {
@@ -270,7 +270,7 @@
     var right = new T.Vector3(-Math.cos(C.yaw), 0, Math.sin(C.yaw));
     var tgtPos = p.state === 'ragdoll' || p.state === 'dead' ? p.actor.pelvis(new T.Vector3()) : (p.rpos || p.pos);   // where the player is drawn this frame
     pivot.set(tgtPos.x, (p.state === 'ragdoll' || p.state === 'dead' ? tgtPos.y - 0.6 : tgtPos.y) + C.h, tgtPos.z);
-    if (first) { cur.copy(pivot); first = false; C.shCut = 0; C.dCut = 0; C.tooClose = false; }
+    if (first) { cur.copy(pivot); first = false; C.shCut = 0; C.dCut = 0; C.loCut = 0; C.shIn = 0; C.tooClose = false; }
     // the pivot follows smoothly vertically (stairs), tightly horizontally
     cur.x = pivot.x; cur.z = pivot.z; cur.y = M.damp(cur.y, pivot.y, 14, dt);
     if (C.fp || C.scoped) {
@@ -293,6 +293,15 @@
       var sSide = C.shoulder * C.side, sgn = sSide < 0 ? -1 : 1, sAbs = Math.abs(sSide), cut;
       var hs = sAbs > 0.02 ? W.ray(cur.x, cur.y, cur.z, right.x * sgn, 0, right.z * sgn, sAbs + CAM_R, CAST) : null;
       cut = hs ? sAbs - Math.max(0, hs.t - CAM_R) : 0;
+      // Both ways can be clear with the end of a wall between the two of you (you in a doorway, the camera along the other
+      // side of the wall): then the shoulder comes in, eased, and the camera is straight behind you. Worked out for where the
+      // camera would stand, not for where it is, or it would swing in and out
+      var end = false;
+      if (sAbs > 0.1 && aim < 0.5 && !p.vehicle && p.state !== 'dead' && p.state !== 'ragdoll') {
+        _from.copy(cur).addScaledVector(right, sgn * Math.max(0, sAbs - cut)); var h0 = W.ray(_from.x, _from.y, _from.z, -fwd.x, -fwd.y, -fwd.z, C.dist + CAM_R, CAST);
+        _lo.copy(_from).addScaledVector(fwd, -(h0 ? Math.max(0.05, h0.t - CAM_R) : C.dist)).sub(cur); var l0 = _lo.length() || 1; end = l0 > 1 && !!W.ray(cur.x, cur.y, cur.z, _lo.x / l0, _lo.y / l0, _lo.z / l0, l0 - 0.05, CAST);
+      }
+      C.shIn = M.damp(C.shIn || 0, end ? sAbs : 0, end ? 12 : 5, dt); if (C.shIn > cut) cut = C.shIn;
       C.shCut = cut > C.shCut ? cut : M.damp(C.shCut, cut, 6, dt);
       _from.copy(cur).addScaledVector(right, sgn * Math.max(0, sAbs - C.shCut));
       want.copy(_from).addScaledVector(fwd, -C.dist);
@@ -301,6 +310,14 @@
       _to.subVectors(want, _from); var L = _to.length(); _to.divideScalar(L || 1);
       var hit = W.ray(_from.x, _from.y, _from.z, _to.x, _to.y, _to.z, L + CAM_R, CAST);
       cut = hit ? L - Math.max(0.05, hit.t - CAM_R) : 0;
+      // something broad whose top is just under the view (the pier at the foot of a stair, the roof of a car) would fill
+      // the lower half of it and hide the player: the camera comes in over it, eased, to no less than a metre behind
+      var lc = 0;
+      if (!p.vehicle && p.state !== 'dead' && p.state !== 'ragdoll') {
+        _lo.subVectors(want, cur); var ll = _lo.length() || 1, lo = W.ray(cur.x, cur.y - 0.42, cur.z, _lo.x / ll, _lo.y / ll, _lo.z / ll, ll + CAM_R, CAST);
+        if (lo) lc = Math.max(0, L - Math.max(1, L * (lo.t - CAM_R) / ll));
+      }
+      C.loCut = M.damp(C.loCut || 0, lc, lc > (C.loCut || 0) ? 14 : 5, dt); if (C.loCut > cut) cut = C.loCut;
       C.dCut = cut > C.dCut ? cut : M.damp(C.dCut, cut, 7, dt);
       want.copy(_from).addScaledVector(_to, Math.max(0.05, L - C.dCut));
       pushOut(want, CAM_R * 0.9);

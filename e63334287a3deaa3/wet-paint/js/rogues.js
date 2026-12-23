@@ -6,6 +6,7 @@
  *   var r = WP.rogues(k)     k: what js/heist.js lends them (its walking, its eyes, its fakes)
  *   r.step(dt)
  *   r.of(p)                  the thief this visitor is, or null
+ *   r.wet(p)                 still leaving wet footprints? (js/prints.js)
  *   r.catch(t)               arrested: gives up what they carry. Returns how many are still free
  *   r.lock(t)                off to the Security Office, behind bars
  *   r.scare(x, z, far)       everybody is running: run too
@@ -25,7 +26,7 @@
 (function () {
   'use strict';
   if (window.WP_LOCKED) return;
-  var WP = window.WP, MAP = WP.MAP, PI = Math.PI, SKETCH = 4.2, PAINT = 16, SWAP = 4, WIND = 18, NERVE = 20, RUN = 3.42, CLOSE = 5, EYES = 11;
+  var WP = window.WP, MAP = WP.MAP, PI = Math.PI, SKETCH = 4.2, PAINT = 16, SWAP = 4, WIND = 18, NERVE = 20, RUN = 3.42, CLOSE = 5, EYES = 11, WET = ['#ff9a8c', '#7cc4ff', '#ffc44d', '#d3b0ff', '#62e6b0'];
   function wrap(a) { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
@@ -36,7 +37,7 @@
 
     (function pickTwo() {
       var able = crowd.people.filter(function (p) { return !p.guard && !p.ctl && p.sit < 0.05 && !p.seated && (p.x - pos.x) * (p.x - pos.x) + (p.z - pos.z) * (p.z - pos.z) > 60; }), n, p, t;
-      for (n = 0; n < 2 && able.length; n++) { p = able.splice(Math.floor(Math.random() * able.length), 1)[0]; crowd.take(p); p.flee = null; t = { p: p, was: p.id, change: false, i: n, vx: 0, vz: 0, path: null, k: 0, ask: 0, gx: 0, gz: 0, plan: 'roam', at: 'going', to: null, w: null, wait: 0, left: 0, roams: n ? 2 : 1, dare: 0, breath: WIND, hot: 0, paint: 0, carry: null, caught: false, stuck: 0, seen: 0, tube: p.tube }; list.push(t); }
+      for (n = 0; n < (k.level.thieves || 2) && able.length; n++) { p = able.splice(Math.floor(Math.random() * able.length), 1)[0]; crowd.take(p); p.flee = null; t = { p: p, was: p.id, change: false, i: n, vx: 0, vz: 0, path: null, k: 0, ask: 0, gx: 0, gz: 0, plan: 'roam', at: 'going', to: null, w: null, wait: 0, left: 0, roams: n ? 2 : 1, dare: 0, breath: WIND, hot: 0, paint: 0, carry: null, caught: false, stuck: 0, seen: 0, tube: p.tube }; list.push(t); }
     })();
 
     function kind(t) { var R = MAP.at(t.p.x, t.p.z); return (R && R.staff) || !R || (t.to && t.to.staff) ? 'guard' : 'visitor'; }
@@ -104,9 +105,9 @@
         if (!(w.prog > 0)) {
           p.ctl.anim = 'admire'; if (w.by === t) clue(t, 'back'); seen = eyed(t, EYES) || badge(t); if (t.wait > 1.2 && !k.watched(w, p) && (!seen || (t.dare > 40 && away(p) > 5))) { if (!w.fake) k.hang(w); roll(w, 0.001); t.seen = 0; } else if (t.wait > 12) { t.dare += 12; t.roams = 1; plan(t); } return;
         }
-        p.ctl.anim = 'reach'; if (q) k.face(t, Math.atan2(-w.p.nx, -w.p.nz), dt); roll(w, w.prog + dt / SWAP / quick / k.slow);
-        if (eyed(t, EYES)) { t.seen += dt; if (t.seen > 0.7) { flee(t); return; } } else if (badge(t)) { t.seen += dt; if (t.seen > 0.9) { k.radio(w, p.id); flee(t); return; } } else t.seen = Math.max(0, t.seen - dt);
-        if (w.prog >= 1) { w.step = 3; w.fake.done = true; w.fake.roll.visible = false; t.carry = w; p.tube = true; t.dare = 0; t.roams = Math.random() < 0.5 ? 1 : 0; if (t.roams) { t.roams = 0; roam(t); } else plan(t); }
+        p.ctl.anim = 'reach'; if (q) k.face(t, Math.atan2(-w.p.nx, -w.p.nz), dt); roll(w, w.prog + dt / SWAP / quick / k.slow / (k.level.fumble || 1));
+        if (eyed(t, EYES)) { t.seen += dt; if (t.seen > 0.7) { flee(t); return; } } else if (badge(t)) { t.seen += dt; if (t.seen > 0.9) { flee(t); k.radio(w, p, t.to); return; } } else t.seen = Math.max(0, t.seen - dt);
+        if (w.prog >= 1) { w.step = 3; w.fake.done = true; w.fake.roll.visible = false; t.carry = w; p.tube = true; k.prints.wet(p, WET[Math.floor(Math.random() * WET.length)], k.level.wet); t.dare = 0; t.roams = Math.random() < 0.5 ? 1 : 0; if (t.roams) { t.roams = 0; roam(t); } else plan(t); }
       }
     }
     return {
@@ -118,13 +119,15 @@
           // you, running straight at somebody who has something to hide
           if (t.plan !== 'flee' && t.breath > 3 && k.o.speed() > 2.3 && (t.hot > 0 || t.carry || t.p.pad || t.p.easel || (t.w && t.w.prog > 0)) && away(t.p) < 8 && eyed(t, 8.5)) flee(t);
         });
+        k.prints.step(dt);
         job.wanted.forEach(function (w) { if (w.fake && w.step < 3) w.fake.group.visible = w.prog > 0 && k.world.seen(w.p); });
       },
       of: function (p) { return list.filter(function (t) { return t.p === p && !t.caught; })[0] || null; },
-      catch: function (t) { t.caught = true; t.p.jailed = true; if (t.carry) { k.putBack(t.carry); t.carry.told = false; } else if (t.w && t.w.step === 2 && t.w.fake) k.putBack(t.w); t.carry = t.w = null; k.hud(); return list.filter(function (u) { return !u.caught; }).length; },
+      wet: function (p) { return k.prints.on(p); },
+      catch: function (t) { k.prints.dry(t.p); t.caught = true; t.p.jailed = true; if (t.carry) { k.putBack(t.carry); t.carry.told = false; } else if (t.w && t.w.step === 2 && t.w.fake) k.putBack(t.w); t.carry = t.w = null; k.hud(); return list.filter(function (u) { return !u.caught; }).length; },
       lock: function (t) { var p = t.p; p.tube = t.tube; p.ctl.anim = null; p.go = 0; p.x = t.i ? 20.8 : 21.8; p.z = 2.95; p.yaw = 0; job.barsUp(true); },
       scare: function (x, z, far) { list.forEach(function (t) { var dx = t.p.x - x, dz = t.p.z - z; if (!t.caught && dx * dx + dz * dz < far * far) { flee(t, 5); t.breath = WIND; } }); },
-      free: function () { list.forEach(function (t) { t.p.jailed = t.p.pad = t.p.easel = false; t.p.tube = t.tube; crowd.disguise(t.p, t.was); crowd.back(t.p); }); list = []; }
+      free: function () { list.forEach(function (t) { t.p.jailed = t.p.pad = t.p.easel = false; t.p.tube = t.tube; crowd.disguise(t.p, t.was); crowd.back(t.p); }); list = []; k.prints.clear(); }
     };
   };
 })();

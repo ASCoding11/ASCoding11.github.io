@@ -305,6 +305,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     <div id="app" hidden>
       <div class="pvs" aria-label="Unreleased games"> <!-- unreleased games: each button sets that game's preview flag (see README, WWII: Frontline, WWII: Ironwing, Agent 00X, Hunger Trials, Road Rascals, Curb Club, Patch Attack, Slide Squad, Full Paddock, Groundbreaker, Threeline and Stormrig); WWII Frontline: Warzone is the team multiplayer game made from WWII: Frontline, behind the same flag; the tycoon games (Idle Mine Tycoon, Idle Woodshop Tycoon, Idle Garage Tycoon) share one flag, tycoons:preview, see ../tycoon-gate.js -->
         <a class="pv" id="swPreview" href="/e63334287a3deaa3/slickwater/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('slickwater:preview','1');localStorage.setItem('slickwater:preview','1')}catch(e){}"><img src="thumbs/slickwater.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Grand Burglary <i>preview</i></span><span class="pv-d">Open-world harbor town, cars and police chases</span></a>
+        <a class="pv" id="lsPreview" href="/e63334287a3deaa3/longspur/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('longspur:preview','1');localStorage.setItem('longspur:preview','1')}catch(e){}"><img src="thumbs/longspur.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Longspur <i>preview</i></span><span class="pv-d">Open-world Western: a horse, a town and the Kell gang</span></a>
         <a class="pv" id="ivPreview" href="/e63334287a3deaa3/ironveil/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironveil:preview','1');localStorage.setItem('ironveil:preview','1')}catch(e){}"><img src="thumbs/ironveil.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">WWII: Frontline <i>preview</i></span><span class="pv-d">1944 night-time war shooter, story missions</span></a>
         <a class="pv" id="wzPreview" href="/e63334287a3deaa3/warzone/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironveil:preview','1');localStorage.setItem('ironveil:preview','1')}catch(e){}"><img src="thumbs/warzone.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">WWII Frontline: Warzone <i>preview</i></span><span class="pv-d">Team deathmatch online, 1v1 to 4v4</span></a>
         <a class="pv" id="iwPreview" href="/e63334287a3deaa3/ironwing/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironwing:preview','1');localStorage.setItem('ironwing:preview','1')}catch(e){}"><img src="thumbs/ironwing.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">WWII: Ironwing <i>preview</i></span><span class="pv-d">War-series air combat campaign over the sea</span></a>
@@ -642,6 +643,9 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     // and the games use in this browser) never changes. The Firestore rules decide whose Google account may read members.
     gUser:function(){return gApp().then(function(a){var u=a.auth().currentUser;return u&&!u.isAnonymous?u.email||u.displayName||'a Google account':''})},
     gSignIn:function(){return gApp().then(function(a){var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});return a.auth().signInWithPopup(pr)}).then(function(r){return r.user.email||r.user.displayName||'a Google account'})},
+    // An ID token for a price save: the server wants a captain's Google account as well as the admin key's signature.
+    gToken:function(){return gApp().then(function(a){var u=a.auth().currentUser;if(u&&!u.isAnonymous)return u.getIdToken();
+      var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});return a.auth().signInWithPopup(pr).then(function(r){return r.user.getIdToken()})})},
     gSignOut:function(){return gApp().then(function(a){return a.auth().signOut()})},
     member:function(uid){return gApp().then(function(a){return a.firestore().collection('members').doc(uid).get()}).then(function(d){return d.exists?d.data():null})},
     // The signed resets in force (leaderboard.js checks the signatures), or the ones it had if the read fails.
@@ -681,7 +685,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   // ================= Pricing (pricing.js draws the tab; a save is signed here with the admin key) =================
   function loadPrices(){
     var P=window.BackRoomPricing;if(!P||!P.admin){$('p-prices').textContent='Couldn\'t load pricing.js.';return}
-    P.admin($('p-prices'),{sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to save prices.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
+    P.admin($('p-prices'),{token:function(){return api.gToken()},forget:function(){return api.gSignOut()},sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to save prices.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
   }
 
   // ================= Stats =================
@@ -1964,6 +1968,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
           saveResets:o.denyWrite?deny:function(r,sig,now){rsNodes['admin-test']={n:'Admin',ts:now,v:1,r:r,sig:sig};saves.push(JSON.parse(r));return Promise.resolve()},
           gUser:function(){return Promise.resolve(gUserT)},
           gSignIn:function(){gUserT=data.gUser||'admin@example.com';return Promise.resolve(gUserT)},
+          gToken:function(){return Promise.resolve(window.__testToken||'')},
           gSignOut:function(){gUserT='';return Promise.resolve()},
           member:function(uid){if(o.denyMembers)return deny();var m=(data.members||{})[uid];return Promise.resolve(m?JSON.parse(JSON.stringify(m)):null)}
         };

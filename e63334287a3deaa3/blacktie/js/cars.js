@@ -698,7 +698,7 @@
   // ------------------------------------------------------------------ parked
   var PARK = [], LOTS = {}, last = new T.Vector3(1e9, 0, 0);
   // how near a thing has to be to be drawn in full, and how far off it is still drawn, in metres (n, at the quality's own scale)
-  var NEAR = { low: 0.5, medium: 1, high: 1.6 }, REACH = C.REACH = { city: [50, 1], berlina: [50, 1], spider: [50, 1] };
+  var NEAR = { low: 0.42, medium: 1, high: 1.6 }, REACH = C.REACH = { city: [50, 1], berlina: [50, 1], spider: [50, 1] };
   C.parked = function () { return PARK; };
   C.clear = function () { PARK.forEach(function (o) { if (o.g && o.g.parent) o.g.parent.remove(o.g); }); Object.keys(LOTS).forEach(function (k) { if (LOTS[k].parent) LOTS[k].parent.remove(LOTS[k]); }); PARK = []; LOTS = {}; last.set(1e9, 0, 0); };
   C.park = function (type, hex, x, y, z, yaw, o) {
