@@ -45,10 +45,14 @@
   // A weapon's outline, side on, drawn once by the game's own renderer from the real model (with its fitted parts) and
   // kept as a picture. Long guns fill the width; smaller things keep some of their real size next to them.
   var guns = {}, IW = 512, IH = 192, gi = null, LEAST = { melee: 0.5, pistol: 0.46, smg: 0.7, throw: 0.26 };
-  H.gunIcon = function (id, mods, soon) {
+  H.gunIcon = function (id, mods, soon, fresh) {
     var on = mods ? Object.keys(mods).filter(function (k) { return mods[k]; }).sort() : [], key = id + ':' + on.join('+');
-    if (guns[key] !== undefined) return guns[key];
+    if (!fresh && guns[key] !== undefined) return guns[key];
     if (id === 'fists') return (guns[key] = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 64 24" fill="none" stroke="#eef0ec" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + RP.Icons.L.fist + '"/></svg>'));
+    if (gunSheet && !on.length && !fresh) {   // the plain ones were drawn beforehand: tools/screens/guns.js
+      if (!gunSheet.ok) return '';   // (on its way)
+      if (gunSheet.at[id]) { var q = gunSheet.at[id], sc = document.createElement('canvas'); sc.width = gunSheet.w; sc.height = gunSheet.h; sc.getContext('2d').drawImage(gunSheet.img, -q[0] * gunSheet.w, -q[1] * gunSheet.h); return (guns[key] = sc.toDataURL()); }
+    }
     var g = null; try { g = WP.model(id); } catch (e) {}
     if (!g) return (guns[key] = ''); g.userData.icon = id;
     if (on.length) WP.dress(g, mods);
@@ -81,8 +85,9 @@
     var cv = document.createElement('canvas'); cv.width = IW / 2; cv.height = IH / 2; var y = cv.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(gi.cv, 0, 0, IW / 2, IH / 2);
     return cv.toDataURL('image/png');
   };
-  // one outline a frame while the title shows, so the first wheel of a game opens without a hitch
-  H.warmIcons = function () { for (var k in WP.DEFS) if (guns[k + ':'] === undefined) { H.gunIcon(k, null, true); return; } };
+  H.warmIcons = function () {};   // (main.js still asks; the sheet needs no warming)
+  var gunSheet = {};
+  fetch('assets/screens/guns.json').then(function (r) { return r.json(); }).then(function (o) { var m = new Image(); m.onload = function () { gunSheet.at = o.at; gunSheet.w = o.w; gunSheet.h = o.h; gunSheet.img = m; gunSheet.ok = true; }; m.onerror = function () { gunSheet = null; }; m.src = 'assets/screens/guns.webp'; }, function () { gunSheet = null; });
 
   // ------------------------------------------------------------------ set-up
   H.init = function () {
@@ -138,7 +143,7 @@
     H.obj = { text: '', sub: '', hintT: 0, swapT: 0, next: null }; H.lineNow = null; renderSubs(); H.meter(null); H.hereT = 0; H.cashT = 0; H.heatT = 0; choice(null); cls(e.dip, 'on', false);
     ['on', 'new', 'done', 'calm'].forEach(function (c) { cls(e.objective, c, false); });
     cls(e.card, 'on', false); cls(e.callout, 'on', false); cls(e.alert, 'on', false);
-    H.cardT = H.callT = H.lostT = 0; H.calls = []; H._al = 0; H.interact = null; H.hurtK = 0; H._wKey = null; H.lastAction = 0; H.hpLag = null; H.span = null;
+    H.cardT = H.callT = H.lostT = 0; H.calls = []; H._al = 0; H.interact = null; H.hurtK = 0; H._wKey = null; H.lastAction = -99; H.seen = 0; H.hpLag = null; H.span = null;
     H.wheelPick = {}; if (H.wheelOn) H.closeWheel(false);
   };
 
@@ -324,7 +329,7 @@
       var t = ev.changedTouches[0], r = e.objective.getBoundingClientRect();
       if (t.clientX > r.left && t.clientX < r.right && t.clientY > r.top - 8 && t.clientY < r.bottom + 8) { H.obj.hintT = 6; cls(e.objective, 'calm', false); }
     }, { passive: true });
-    H.tb = {}; ['tReload', 'tCover', 'tStealth', 'tThrow', 'tFire'].forEach(function (id) { H.tb[id] = $(id); });
+    H.tb = {}; ['tReload', 'tCover', 'tStealth', 'tThrow', 'tFire', 'tWheel'].forEach(function (id) { H.tb[id] = $(id); });
   };
   // the one contextual button: what it would do is written on it
   function useButton(act, text) {
@@ -352,7 +357,7 @@
     if (H._sc !== !!RP.Cam.scoped) { H._sc = !!RP.Cam.scoped; document.body.classList.toggle('scoped', H._sc); }
     // ---- weapon: its outline and rounds; gone after a few quiet seconds (phones keep it, it is a button)
     var key = p.cur + (inv.mods ? JSON.stringify(inv.mods) : '');
-    if (key !== H._wKey) { H._wKey = key; H._wIcon = null; txt(e.wName, t(d.name)); H.nameT = 3; H.lastAction = RP.G.time; }
+    if (key !== H._wKey) { var had = H._wKey; H._wKey = key; H._wIcon = null; txt(e.wName, t(d.name)); if (had) { H.nameT = 2.5; H.lastAction = RP.G.time; } }   // (not for the one you start with)
     if (H.nameT > 0) H.nameT -= dt; cls(e.wName, 'on', H.nameT > 0 || p.aiming);
     cls(e.wAmmo, 'none', d.melee);
     if (!d.melee) { txt(e.wMag, inv.mag); txt(e.wRes, inv.reserve); cls(e.wAmmo, 'low', inv.mag <= Math.ceil(d.mag * 0.25)); cls(e.wAmmo, 'out', inv.mag === 0); }
@@ -363,8 +368,8 @@
     if (H._wIcon === null) { var ps = H.gunIcon(p.cur, inv.mods, true); if (ps) { H._wIcon = 1; e.wIcon.src = ps; } }
     if (H._tw !== p.throwId) { var ts = H.gunIcon(p.throwId, null, true); if (ts) { H._tw = p.throwId; e.wThrowI.src = ts; } }
     txt(e.wThrowN, tn); cls(e.wThrow, 'none', !tn);
-    var active = RP.G.time - H.lastAction < 6 || p.aiming || A.level > 0 || H.nameT > 0 || p.reload;
-    H.seen = M.approach(H.seen, active ? 1 : 0, active ? 6 : 1.2, dt); css(e.br, 'opacity', H.seen.toFixed(2));
+    var active = RP.G.time - H.lastAction < (p.cur === 'fists' ? 0 : 3.5) || p.aiming || H.nameT > 0 || p.reload || (A.level > 0 && !p.vehicle && p.cur !== 'fists');   // only while it matters
+    H.seen = M.approach(H.seen, active ? 1 : 0, active ? 6 : 1.2, dt); css(e.br, 'opacity', H.seen.toFixed(2)); if (RP.touch) css(H.tb.tWheel, 'opacity', (0.5 + 0.5 * H.seen).toFixed(2));
     // ---- map and ring; faint while aiming, when your back is over that corner
     if (!RP.touch) css(e.bl, 'opacity', (1 - 0.62 * p.aimW).toFixed(2));
     drawMap(p, dt); beside(p, dt); patrol(dt); cls(e.stealthTag, 'on', p.stealth);

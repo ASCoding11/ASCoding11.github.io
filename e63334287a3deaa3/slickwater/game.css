@@ -133,8 +133,8 @@ kbd{font:600 15px/1.2 var(--f);background:rgba(238,240,236,.13);border-radius:3p
 #purse{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font:600 28px/1 var(--f-head);font-variant-numeric:tabular-nums} #purse small{font:600 19px/1 var(--f-head);color:var(--lamp-2);opacity:0;transition:opacity .4s} #purse small.on{opacity:1} #purse small.out{color:#ff9f99}
 
 /* the mission's name, for its first seconds */
-#card{position:absolute;left:var(--l);bottom:calc(var(--b) + 312px);max-width:min(680px,72vw);opacity:0;transition:opacity .6s} #card.on{opacity:1} #card>*{display:block;transform:translateY(10px);opacity:0;transition:opacity .5s,transform .5s} #card.on>*{opacity:1;transform:none} #card.on b{transition-delay:.12s} #card.on span{transition-delay:.26s}
-#card small{font:500 19px/1 var(--f);color:var(--lamp-2)} #card b{font:600 66px/1 var(--f-head);letter-spacing:-.035em;margin:8px 0 8px -3px} #card span{font-size:19px;font-weight:500}
+#card{position:absolute;left:var(--l);top:calc(var(--t) + 104px);max-width:min(560px,34vw);opacity:0;transition:opacity .6s} #card.on{opacity:1} #card>*{display:block;transform:translateY(10px);opacity:0;transition:opacity .5s,transform .5s} #card.on>*{opacity:1;transform:none} #card.on b{transition-delay:.12s} #card.on span{transition-delay:.26s}
+#card small{font:500 19px/1 var(--f);color:var(--lamp-2)} #card b{font:600 54px/1 var(--f-head);letter-spacing:-.035em;margin:8px 0 8px -3px} #card span{font-size:19px;font-weight:500}
 /* the map and what stands beside it */
 #bl{position:absolute;left:var(--l);bottom:var(--b)} #minimap{display:block;width:216px;height:216px}
 #by{position:absolute;left:0;bottom:100%;margin-bottom:12px;width:max-content;max-width:300px;display:flex;flex-direction:column;gap:8px} #by>*{opacity:0;transition:opacity .35s} #by>:not(.on){position:absolute;bottom:0} #by>.on{opacity:1}
@@ -196,7 +196,7 @@ body.driving #tFire{--s:56px;--x:126px;--y:130px} body.driving #tAim{--x:196px;-
 #tWheel #wIcon{width:74px;height:28px} #tWheel #wAmmo{font-size:15px} #tWheel #wAmmo b{font-size:24px;margin-right:5px;line-height:1} #tWheel #wAmmo.none{display:none} #tWheel #wLoad{position:absolute;left:18px;right:18px;bottom:3px;width:auto;margin:0;transform-origin:left}
 #tUse{position:absolute;right:calc(244px*var(--k) + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));max-width:240px;min-height:46px;padding:8px 20px;border-radius:3px;border:0;box-shadow:inset 4px 0 var(--lamp);background:rgba(12,17,22,.84);color:#fff;font:600 16px/1.15 var(--f);text-shadow:0 1px 2px rgba(8,11,15,.9);display:none} #tUse.show{display:block} #tUse.on{background:rgba(255,154,60,.5)}
 /* a very low window on a computer: a smaller title over the map, clear of the objective */
-@media (max-height:520px){ body:not(.touch) #card b{font-size:34px} body:not(.touch) #card{bottom:calc(var(--b) + 290px)} }
+@media (max-height:520px){ body:not(.touch) #card b{font-size:34px} }
 /* sideways: map, then objective and the next turn top left; patrol and money beside the weapon; one stack between the two thumbs (choices,
    talk, and under them the contextual button) */
 body.touch{--m:12px} body.touch #hud{--m:12px;gap:7px;padding:0 calc(250px*var(--k) + env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) calc(min(200px,24vw) + env(safe-area-inset-left))}
