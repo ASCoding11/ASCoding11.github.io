@@ -24,7 +24,7 @@
   var T = THREE, M = RP.M, C = RP.Crowd = { list: [], MAX: 160, near: 0, drawn: 0 }, W = 256, NB = 67;
   //        full actors at most, within so many metres; how far the finer of the two far shapes goes; how far anybody is drawn
   var Q = { low: [5, 13, 16, 90], medium: [14, 21, 30, 150], high: [22, 30, 42, 200] };
-  var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24, lean: 40, leanText: 40, sit: 40, film: 16, handsUp: 32 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3, lean: 5, leanText: 5, sit: 5, film: 3, handsUp: 5 }, STYLES = ['own', 'own', 'cool', 'brisk', 'stroll'];
+  var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24, lean: 40, leanText: 40, sit: 40, film: 16, handsUp: 32 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3, lean: 5, leanText: 5, sit: 5, film: 3, handsUp: 5 };
   var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0;
 
   // ------------------------------------------------------------------ poses: 67 bones by 3 numbers of 4 a row, one row a moment
@@ -144,7 +144,7 @@
   }
   C.add = function (o) {
     if (!mesh || C.list.length >= C.MAX) return null; var n = o.body && SHAPE[o.body] ? o.body : pick(o.kind, o.x, o.z); if (!n) return null; count[n] = (count[n] || 0) + 1;
-    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? 1 + Math.floor(Math.random() * (C.TINTS.length - 1)) : 0, phase: Math.random(), carry: o.carry === undefined ? (Math.random() < 0.13 ? 'coffee' : Math.random() < 0.17 ? 'bag' : null) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || STYLES[Math.floor(Math.random() * STYLES.length)], hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
+    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? 1 + Math.floor(Math.random() * (C.TINTS.length - 1)) : 0, phase: Math.random(), carry: o.carry === undefined ? (Math.random() < 0.13 ? 'coffee' : Math.random() < 0.17 ? 'bag' : null) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || RP.Motion.styleOf(n), hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
     h.id = mesh.addInstance(SHAPE[n].id[1]); h.lod = 1; mesh.setVisibleAt(h.id, false); h.seen = false; C.list.push(h); return h;
   };
   C.remove = function (h) { var i = C.list.indexOf(h); if (i < 0) return; C.list.splice(i, 1); count[h.body]--; if (h.actor && !h.own) store(h); mesh.deleteInstance(h.id); };

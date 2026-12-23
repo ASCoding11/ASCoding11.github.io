@@ -9,7 +9,10 @@
  * For other parts of the game:
  *   A.play('door.metal', { pos, gain, rate, bus, ref, delay, lp, rev, prio })   one shot of a random take, never the same one twice running
  *   A.loop('car.idle', { pos, gain, rate, bus, ref })  -> { gain(v, seconds), rate(v, seconds), at(x, y, z), lp(hz), stop(seconds) }, or null if it can't be played yet
- *   A.has('door.metal')  A.place: 'street' | 'open' | 'room' | 'hall' | 'tunnel' | 'car'   A.roomIs('hall' | null): a room that isn't a small one says so
+ *   A.has('door.metal')  A.place: which echo (SPACE below)   A.roomIs('hall' | null): a room that isn't a small one says so. Rooms and indoor zones whose name says what
+ *       they are (central, library, station, garage, church, vault) get their echo and their background by themselves: js/citysound.js KNOWN
+ *   things people use (pack 'things'): page drip chair turnstile swipe.bad chime lift.ding lift.doors pick pick.open case.break alarm.bell phone.buzz phone.msg shutter
+ *       squelch crackle tube, and A.ui('message' | 'buzz') for the telephone
  *   A.dip(k, seconds): the city and the music step back for a moment
  * Loudness: every clip is levelled when it is cut (build.py), so gains here are the mix: GUN, MIX and the numbers in each call.
  * tests/sound.html plays each one; tests/sound-check.js renders and measures them.
@@ -18,7 +21,7 @@
   'use strict';
   var A = RP.Audio = { ok: false, indoor: 0, place: 'street', missing: {}, dropped: 0 };
   var ctx, master, world, music, under, under2, talking = false, buses = {}, noiseBuf, L = { x: 0, y: 0, z: 0 }, live = [], packs = {}, index = null, clips = {}, last = {}, spaces = {}, space = null, roomKind = null, small = false;
-  var MIX = { guns: 1.9, fx: 0.9, steps: 1, cars: 0.8, amb: 0.7, voice: 1, ui: 0.7 };
+  var MIX = { guns: 1.9, fx: 0.9, steps: 1, cars: 0.8, amb: 1.1, voice: 1.25, ui: 0.7 };
   var MAX = 44;                                          // sounds at once; the least important, quietest one gives way
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function dist(p) { var x = p.x - L.x, y = p.y - L.y, z = p.z - L.z; return Math.sqrt(x * x + y * y + z * z); }
@@ -34,7 +37,7 @@
   };
   // everything on one audio clock: the game's, or a test's OfflineAudioContext (which also lifts the pause)
   A.use = function (c) {
-    ctx = A.ctx = c; small = !!RP.touch; if (small) MAX = 26; live = []; last = {}; spaces = {}; space = null; buses = {}; alarmNode = null;
+    ctx = A.ctx = c; small = !!RP.touch; if (small) MAX = 26; live = []; last = {}; spaces = {}; space = null; buses = {}; alarmNode = null; hitV = null; hitSend = null;
     master = ctx.createGain(); master.gain.value = RP.settings.volume * RP.settings.volume;   // squared: the slider then sounds even along its length (a straight gain is nearly all in the bottom third)
     // the limiter: 20:1 above -9 dB, then a last soft corner so that no peak can pass 0.97. (The browser's compressor lifts everything by a gain of its own: `back` takes that off again.)
     var comp = ctx.createDynamicsCompressor(), back = ctx.createGain(), clip = ctx.createWaveShaper(), n = 2049, cv = new Float32Array(n);
@@ -59,7 +62,7 @@
   // ------------------------------------------------------------------ packs
   // one at a time, the ones needed first; index.json says where each clip starts. A click at 0.05 s in each file shows how much
   // silence this browser's decoder put in front of it. Phones decode at a lower rate, which halves the memory.
-  var ORDER = ['foley', 'hits', 'guns', 'tails', 'city'], base = (document.currentScript && document.currentScript.src || '').replace(/js\/audio\.js.*$/, '') + 'assets/sound/', wait = null;
+  var ORDER = ['foley', 'hits', 'guns', 'tails', 'city', 'things'], base = (document.currentScript && document.currentScript.src || '').replace(/js\/audio\.js.*$/, '') + 'assets/sound/', wait = null;
   A.load = function (want) {
     if (!wait) wait = fetch(base + 'index.json').then(function (r) { return r.json(); }).then(function (j) { index = j; }).catch(function (e) { console.warn('sound: no index', e); index = {}; });
     var list = want || ORDER, p = wait; list.forEach(function (n) { p = p.then(function () { return pack(n); }).then(function () { if (n === 'foley') A.ready = true; }); }); return p;
@@ -110,15 +113,17 @@
     var g = out(pos, (o.gain == null ? 1 : o.gain) * rnd(0.92, 1.06) * c.v, o.rev, o), s = ctx.createBufferSource(); s.buffer = c.b; s.playbackRate.value = r; s.connect(g); s.start(t, c.t, c.d); if (o.len) { g.gain.setValueAtTime(g.gain.value, t + len * 0.7); g.gain.linearRampToValueAtTime(0, t + len); s.stop(t + len + 0.02); }
     v.g = g; v.src = s; return v;
   };
+  A.not = {};                                           // loops another part starts and that are done better somewhere else: { heli: true } (js/motor.js)
   A.loop = function (name, o) {
-    if (!A.ok || !clips[name]) return null; o = o || {}; var c = choose(name), s = ctx.createBufferSource(), g = ctx.createGain(), f = null, p = null, end = g, t = ctx.currentTime, dead = false;
+    if (!A.ok || !clips[name] || A.not[name]) return null; o = o || {}; var c = choose(name), s = ctx.createBufferSource(), g = ctx.createGain(), f = null, p = null, end = g, t = ctx.currentTime, dead = false;
     s.buffer = c.b; s.loop = true; s.loopStart = c.t + 0.12; s.loopEnd = c.t + 0.12 + (c.loop || c.d - 0.24); s.playbackRate.value = o.rate || 1; g.gain.value = 0; g.gain.setTargetAtTime((o.gain == null ? 1 : o.gain) * c.v, t, o.fade || 0.15);
     s.connect(g); if (o.lp) { f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; f.Q.value = 0.4; g.connect(f); end = f; }
-    if (o.rev && space) { var sd = ctx.createGain(); sd.gain.value = o.rev; end.connect(sd); sd.connect(space.inp); }
-    if (o.pos) { p = panner(o.pos, o.ref, o.roll, o.hrtf); end.connect(p); end = p; } end.connect(o.out || buses[o.bus || 'fx']); s.start(t, s.loopStart + Math.random() * (s.loopEnd - s.loopStart));
+    var sd = null, rf = o.ref || 4, back = function (d) { return o.rev * rf / Math.max(rf, d * 0.8); };                  // (the echo of something far off is far off too)
+    if (o.rev && space) { sd = ctx.createGain(); sd.gain.value = o.pos ? back(dist(o.pos)) : o.rev; end.connect(sd); sd.connect(space.inp); }
+    if (o.pos) { p = panner(o.pos, o.ref, o.roll, o.hrtf); end.connect(p); end = p; } end.connect(o.out || buses[o.bus || 'fx']); s.start(t, o.start != null ? s.loopStart + o.start : s.loopStart + Math.random() * (s.loopEnd - s.loopStart));
     return {
       name: name, gain: function (v, k) { if (!dead) g.gain.setTargetAtTime(v * c.v, ctx.currentTime, k || 0.1); }, rate: function (v, k) { if (!dead) s.playbackRate.setTargetAtTime(v, ctx.currentTime, k || 0.06); },
-      at: function (x, y, z) { if (p) { if (p.positionX) { var n = ctx.currentTime; p.positionX.setTargetAtTime(x, n, 0.03); p.positionY.setTargetAtTime(y, n, 0.03); p.positionZ.setTargetAtTime(z, n, 0.03); } else p.setPosition(x, y, z); } },
+      at: function (x, y, z) { if (p) { if (sd) sd.gain.setTargetAtTime(back(Math.sqrt((x - L.x) * (x - L.x) + (y - L.y) * (y - L.y) + (z - L.z) * (z - L.z))), ctx.currentTime, 0.1); if (p.positionX) { var n = ctx.currentTime; p.positionX.setTargetAtTime(x, n, 0.03); p.positionY.setTargetAtTime(y, n, 0.03); p.positionZ.setTargetAtTime(z, n, 0.03); } else p.setPosition(x, y, z); } },
       lp: function (hz, k) { if (f) f.frequency.setTargetAtTime(hz, ctx.currentTime, k || 0.15); }, stop: function (k) { if (dead) return; dead = true; k = k || 0.15; g.gain.setTargetAtTime(0, ctx.currentTime, k); s.stop(ctx.currentTime + k * 6); }
     };
   };
@@ -128,7 +133,11 @@
   var SPACE = {   // length s, decay (how fast), first wash s, tone Hz, loudness, slaps [seconds, gain, side]
     street: [1.3, 5, 0.03, 3200, 0.5, [[0.052, 0.5, -0.7], [0.088, 0.42, 0.7], [0.14, 0.3, 0], [0.19, 0.2, -0.4], [0.28, 0.14, 0.4], [0.47, 0.1, 0]]], open: [1.2, 6, 0.12, 1400, 0.16, [[0.28, 0.12, -0.8], [0.41, 0.1, 0.6]]],
     room: [0.55, 7, 0.004, 4200, 0.55, [[0.009, 0.4, -0.5], [0.014, 0.35, 0.6], [0.022, 0.25, 0]]], hall: [2.4, 5, 0.03, 3400, 0.6, [[0.04, 0.25, -0.6], [0.06, 0.25, 0.6]]], tunnel: [1.9, 5, 0.015, 2000, 0.7, [[0.022, 0.4, -0.6], [0.044, 0.35, 0.6], [0.066, 0.3, -0.6], [0.09, 0.25, 0.6]]],
-    car: [0.16, 7, 0.002, 2600, 0.4, [[0.004, 0.4, -0.5], [0.006, 0.4, 0.5]]]
+    car: [0.16, 7, 0.002, 2600, 0.4, [[0.004, 0.4, -0.5], [0.006, 0.4, 0.5]]],
+    // rooms that people know: a marble hall 40 m high answers late and long; a reading room is as big but full of wood, books and hush; tiles and rails ring bright and flutter between
+    // two walls; a garage is low bare concrete: hard, dark and quick; a church is the longest; a vault is steel all round
+    concourse: [2.8, 5.6, 0.05, 2700, 0.62, [[0.075, 0.22, -0.7], [0.11, 0.2, 0.7], [0.16, 0.14, 0]]], library: [1.8, 5.6, 0.035, 2300, 0.42, [[0.05, 0.16, -0.6], [0.075, 0.14, 0.6]]], station: [2.1, 4.8, 0.012, 4300, 0.7, [[0.03, 0.42, -0.7], [0.06, 0.36, 0.7], [0.09, 0.3, -0.7], [0.12, 0.24, 0.7], [0.15, 0.18, -0.6]]],
+    garage: [1.4, 4.6, 0.006, 2300, 0.72, [[0.012, 0.45, -0.6], [0.019, 0.4, 0.6], [0.034, 0.32, -0.3], [0.055, 0.25, 0.5]]], church: [3.6, 5.2, 0.05, 2000, 0.6, [[0.06, 0.2, -0.6], [0.09, 0.18, 0.6]]], vault: [0.7, 4.5, 0.002, 5600, 0.65, [[0.006, 0.5, -0.5], [0.009, 0.45, 0.6], [0.015, 0.36, -0.3], [0.021, 0.3, 0.4]]]
   };
   function impulse(k) {
     var q = SPACE[k], sr = ctx.sampleRate, n = Math.floor(sr * (small ? Math.min(1, q[0]) : q[0])), b = ctx.createBuffer(2, n, sr), a = 1 - Math.exp(-6.283 * q[3] / sr), pre = Math.floor(q[2] * sr), up = pre * 0.8 + 1;
@@ -142,9 +151,9 @@
   function go(k) {
     var t = ctx.currentTime; A.place = k; if (space) space.out.gain.setTargetAtTime(0, t, 0.12);
     var s = spaces[k]; if (!s) { s = spaces[k] = { inp: ctx.createGain(), cv: ctx.createConvolver(), out: ctx.createGain() }; s.cv.normalize = false; s.cv.buffer = impulse(k); s.inp.connect(s.cv); s.cv.connect(s.out); s.out.gain.value = 0; s.out.connect(world); }
-    s.out.gain.setTargetAtTime(SPACE[k][4], t, 0.12); space = s;
+    s.out.gain.setTargetAtTime(SPACE[k][4], t, 0.12); space = s; if (hitSend) { hitSend.disconnect(); hitSend.connect(s.inp); }
   }
-  A.roomIs = function (k) { roomKind = k || null; };
+  A.roomIs = function (k) { roomKind = k || null; }; A.SPACE = SPACE;
   // from the ground you stand on and the roofs round you: eight looks, at a pavement's, a street's and an avenue's width
   A.look = function (x, y, z) {
     var p = RP.G && RP.G.player; if (A.indoor) return roomKind || 'room'; if (y < -4) return 'tunnel'; if (!RP.City || !RP.City.height) return A.place === 'room' || A.place === 'hall' ? 'street' : A.place;
@@ -169,10 +178,11 @@
     pistol: ['small', 'small', 1.1, 105, 0.35, 0.045], revolver: ['mid', 'big', 1.15, 80, 0.6, 0], smg: ['small', 'auto', 0.8, 115, 0.28, 0.03], rifle: ['mid', 'rifle', 0.92, 92, 0.45, 0.04], rifle2: ['mid', 'rifle', 0.95, 84, 0.5, 0.045],
     shotgun: ['big', 'big', 1.1, 66, 0.8, 0], shotgun2: ['big', 'big', 1.15, 60, 0.9, 0], sniper: ['big', 'big', 1.15, 64, 0.85, 0], mg: ['big', 'rifle', 0.95, 80, 0.5, 0.05], gl: ['small', 'big', 0.8, 72, 0.6, 0.05], rl: ['big', 'big', 1, 55, 0.9, 0]
   };
+  var TAIL = { street: 'street', open: 'open', room: 'room', vault: 'room', car: 'street' };      // (every other room is a big one)
   A.shot = function (profile, pos, o) {
     if (!A.ok) return; o = o || {}; var P = GUN[profile] || GUN.pistol, name = 'own.' + (o.suppressed ? 'quiet' : GUN[profile] ? profile : 'pistol'), d = pos && !o.own ? dist(pos) : 0, k = P[2] * (o.gain || 1), t = ctx.currentTime;
     if (!clips[name]) return SYN.shot(profile, pos, o);
-    var near = 1 - clamp((d - 35) / 85, 0, 1), where = A.place === 'car' ? 'street' : A.place === 'tunnel' ? 'hall' : A.place;
+    var near = 1 - clamp((d - 35) / 85, 0, 1), where = TAIL[A.place] || 'hall';
     if (o.suppressed) { A.play(name, { pos: o.own ? null : pos, gain: 0.23 * k, bus: 'guns', prio: 6, ref: 3 }); A.play('mech.dry', { pos: o.own ? null : pos, gain: 0.4, bus: 'guns', delay: 0.05, prio: 3 }); return; }
     if (o.own) {
       A.play(name, { gain: k, bus: 'guns', prio: 9, vary: 0.025 }); tone(out(null, 1, 0, { bus: 'guns' }), t, 0.12 + P[4] * 0.1, P[3] * 1.7, P[3] * 0.5, 'sine', P[4] * k * 0.6);
@@ -194,13 +204,27 @@
 
   // ------------------------------------------------------------------ impacts, fists, falls, steps
   var HIT = { glass: ['glass.small', 0.45], water: ['bullet.water', 0.4], metal: ['bullet.metal', 0.28], car: ['bullet.metal', 0.32], cloth: ['cloth', 0.35], stone: ['bullet.stone', 0.3], plaster: ['bullet.stone', 0.24], wood: ['bullet.wood', 0.32], dirt: ['bullet.dirt', 0.34], sand: ['bullet.dirt', 0.3], grass: ['bullet.dirt', 0.3], gravel: ['bullet.dirt', 0.34] };
+  // Bullets and knocks come many at a time, so they don't build a way out of their own as other sounds do: a dozen are kept, each a volume, a filter and a place,
+  // and only the recording is new. Whether a wall is between is looked up once for each two metres and quarter of a second. More than eight in 40 ms is a noise nobody can count.
+  var hitV = null, hitSend = null, hitN = 0, hitT = 0, wallAt = new Float64Array(64), wallIs = new Uint8Array(64);
+  function hitVoices() {
+    hitV = []; hitSend = ctx.createGain(); hitSend.gain.value = 0.2; if (space) hitSend.connect(space.inp);
+    for (var i = 0; i < (small ? 7 : 12); i++) { var g = ctx.createGain(), f = ctx.createBiquadFilter(), p = panner(L, 4, 1.1); f.type = 'lowpass'; f.Q.value = 0.4; g.connect(f); f.connect(p); f.connect(hitSend); p.connect(buses.fx); hitV.push({ g: g, f: f, p: p, end: 0, src: null }); }
+  }
+  function behind(pos, d, t) { if (d < 2) return false; var k = ((pos.x * 0.5 | 0) * 7 + (pos.z * 0.5 | 0) * 13 + (pos.y * 0.5 | 0) * 29) & 63; if (t - wallAt[k] > 0.25 || t < wallAt[k]) { wallAt[k] = t; wallIs[k] = walled(pos, d) ? 1 : 0; } return !!wallIs[k]; }
+  function strike(name, pos, d, gain, ref, vary) {
+    var c = choose(name); if (!c) return; if (!hitV) hitVoices(); var t = ctx.currentTime, v = hitV[0], i; for (i = 1; i < hitV.length; i++) if (hitV[i].end < v.end) v = hitV[i];
+    if (v.end > t && v.src) v.src.stop(); var w = behind(pos, d, t), at = t + (d > 12 ? d / 343 : 0), r = rnd(1 - vary, 1 + vary), s = ctx.createBufferSource(); s.buffer = c.b; s.playbackRate.value = r; s.connect(v.g); v.g.gain.value = gain * c.v * rnd(0.92, 1.06) * (w ? 0.55 : 1); v.f.frequency.value = Math.min(w ? 1100 : 18000, d > 30 ? 20000 / (1 + (d - 30) / 45) : 18000);
+    v.p.refDistance = ref; place3(v.p, pos); s.start(at, c.t, c.d); v.src = s; v.end = at + c.d / r;
+  }
   A.impact = function (mat, pos, k) {
-    if (!A.ok || !pos || dist(pos) > 120) return; k = k || 1; var m = HIT[mat || 'stone'], g = Math.min(1.6, k);
+    if (!A.ok || !pos) return; var d = dist(pos); if (d > 120) return; k = k || 1; var m = HIT[mat || 'stone'], g = Math.min(1.6, k);
     // a car against something: the heavier the hit, the more of it is torn metal and glass
     if (mat === 'car' && k > 0.55 && clips['crash.big']) { if (k > 1.2) A.play('crash.big', { pos: pos, gain: Math.min(1.1, k * 0.5), ref: 9, rev: 0.5, prio: 8 }); A.play('clang', { pos: pos, gain: Math.min(0.7, k * 0.42), rate: 0.7, ref: 7, rev: 0.3, prio: 6 }); return; }
     if (mat === 'metal' && k > 1.4) m = ['clang.big', 0.35];
-    if (m && clips[m[0]]) A.play(m[0], { pos: pos, gain: m[1] * g, rev: 0.2, prio: 3, vary: 0.08, bus: mat === 'cloth' ? 'steps' : 'fx' }); else SYN.impact(mat, pos, k);
-    if ((mat === 'metal' || mat === 'car' || !mat || mat === 'stone') && k >= 1 && Math.random() < (mat === 'metal' ? 0.45 : 0.22)) A.play('rico', { pos: pos, gain: 0.2, rev: 0.4, prio: 3, vary: 0.12, ref: 5 });
+    var now = ctx.currentTime; if (now - hitT > 0.04 || now < hitT) { hitT = now; hitN = 0; } if (++hitN > 8 && !ctx.startRendering) return;
+    if (m && clips[m[0]]) strike(m[0], pos, d, m[1] * g, 4, 0.08); else SYN.impact(mat, pos, k);
+    if ((mat === 'metal' || mat === 'car' || !mat || mat === 'stone') && k >= 1 && hitN < 5 && Math.random() < (mat === 'metal' ? 0.45 : 0.22)) strike('rico', pos, d, 0.2, 5, 0.12);
   };
   A.whiz = function (pos) { if (A.ok && !A.play('whiz', { pos: pos, gain: 0.6, ref: 3, rev: 0.25, prio: 6, vary: 0.08, hrtf: true, wall: false })) SYN.whiz(pos); };
   A.punch = function (pos, k) { if (!A.ok) return; if (!A.play('punch', { pos: pos, gain: 0.8 * (k || 1), rev: 0.15, prio: 7, vary: 0.06, ref: 5 })) return SYN.punch(pos, k); if ((k || 1) >= 1) A.play('slap', { pos: pos, gain: 0.25, prio: 3, ref: 5 }); };
@@ -237,6 +261,7 @@
     var n = 0, t = ctx.currentTime, radio = line.indexOf('radio.') === 0, d = o.pos ? dist(o.pos) : 0; if (!radio && (d > 70 || !o.pos)) return null;
     talkers = talkers.filter(function (x) { return x.end > t; }); if (!radio && talkers.length > 2 || talkers.some(function (x) { return radio ? x.radio : t - x.at < 0.5; })) return null;
     while (clips['say.' + line + '.' + n]) n++; if (!n) return null; var name = 'say.' + line + '.' + voiceOf(o.who) % n, r = A.play(name, { pos: radio ? null : o.pos, bus: radio ? 'ui' : 'voice', gain: (o.gain || 1) * (radio ? 0.22 : 0.32), rev: radio ? 0 : 0.25, ref: 5, far: 70, vary: 0.02, prio: 7, hrtf: !radio });
+    if (r && radio) { A.play('squelch', { bus: 'ui', gain: 0.34 }); A.play('crackle', { bus: 'ui', gain: 0.32, delay: 0.1 }); A.play('squelch', { bus: 'ui', gain: 0.28, delay: r.end - t }); }      // (the set opens, and closes)
     if (r) talkers.push({ at: t, end: t + clips[name][0].d, radio: radio }); return r;
   }
   A.say = function (key, o) {
@@ -257,6 +282,16 @@
   });
   // what the player does to people is answered: by the one it happens to, or by somebody across the street if there are people about
   var CRY = { carjack: 'driver.taken', robbery: 'crowd.rob', theft: 'crowd.rob', assault: 'crowd.gun', brandish: 'crowd.gun', shot: 'crowd.fright', hitrun: 'crowd.car', crash: 'driver.hit' }, cried = -9;
+  // doors in rooms, by what they're made of (js/rooms.js: RP.emit('door', room, part, open)); the story's own doors have a name and
+  // no part: heard two steps in front of you. The safe has its own sound (js/rooms/rob.js).
+  var set = null; A.doors = 0; if (RP.on) RP.on('door', function (room, part, to) {
+    if (!ctx || part === 'safe') return; var r = RP.Rooms && RP.Rooms.all[room], p = r && r.parts[part], open = p ? to : part, q, roll = p && p.kind === 'roll', m, id;
+    if (p) { if (roll && p.q.i) return; q = r.at(p.q.at[0], 1.1, p.q.at[2]); if (dist(q) > 45) return; m = p.q.mat || (roll ? 'metal' : 'wood'); } else { q = { x: L.x + 1, y: L.y, z: L.z + 1 }; m = 'metal'; }
+    A.doors++; id = /glass/.test(m) ? 'door.shop' : /metal|steel|iron/.test(m) ? 'door.metal' : open ? 'door.wood.open' : 'door.wood.shut';
+    A.play(id, { pos: q, gain: 0.55, ref: 3, vary: 0.05, rev: 0.4, delay: open || roll ? 0 : 0.3 }); if (roll) A.play('door.metal', { pos: q, gain: 0.5, ref: 3, rate: 0.85, rev: 0.4, delay: 2.35 });      // (it takes 2.4 s to go up)
+  });
+  // a story line over the radio: the set opens, and closes behind it
+  if (RP.on) RP.on('line', function (o) { var on = !!(o && o.via === 'radio'); if (on && !set) { A.play('squelch', { bus: 'ui', gain: 0.34 }); A.play('crackle', { bus: 'ui', gain: 0.3, delay: 0.1 }); } else if (set && !on) A.play('squelch', { bus: 'ui', gain: 0.28 }); set = on; });
   A.cries = true; if (RP.on) RP.on('crime', function (e) {
     var k = e && CRY[e.kind], v = e && e.victim, at = v && v.alive !== false && v.pos, S = RP.CitySound && RP.CitySound.last, a; if (!A.ok || !A.cries || !k || talking || ctx.currentTime - cried < 5) return; if (e.kind === 'theft' && !at) return;
     if (!at) { if (!e.pos || !S || S.room || S.people < 0.2) return; a = Math.random() * 6.3; at = { x: e.pos.x + Math.cos(a) * 14, y: (e.pos.y || 0) + 1.6, z: e.pos.z + Math.sin(a) * 14 }; if (e.kind !== 'shot') k = e.kind === 'hitrun' ? 'crowd.fright' : k; }
@@ -268,7 +303,10 @@
   if (RP.on) RP.on('heat', function (l) { l = +l || 0; if (l > hot) central('up' + Math.min(5, l)); else if (l < hot && !(RP.G && RP.G.over)) central(l ? 'lost' : 'clear'); hot = l; });
   var alarmNode = null;
   A.alarm = function (on) {
-    if (!A.ok) return;
+    if (!A.ok) return; if (on && alarmNode) return;
+    // the old bell on the wall: loud at first, then it goes on more quietly, because it goes on for a while
+    if (on && clips['alarm.bell']) { var b = A.loop('alarm.bell', { gain: 0.16, bus: 'fx', rev: 0.25, start: 0, fade: 0.01 }); alarmNode = { bell: b }; setTimeout(function () { if (alarmNode && alarmNode.bell === b) b.gain(0.07, 2); }, 6000); return; }
+    if (!on && alarmNode && alarmNode.bell) { alarmNode.bell.stop(0.05); alarmNode = null; return; }
     if (on && !alarmNode) {
       var o = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), g = ctx.createGain();
       o.type = 'triangle'; o.frequency.value = 700; lfo.frequency.value = 0.8; lg.gain.value = 220; lfo.connect(lg); lg.connect(o.frequency);
@@ -278,7 +316,8 @@
   var UI = { tick: 2.2, ok: 0.45, hit: 1.4, head: 1.2, kill: 0.7, alert: 1.8, objective: 0.4, cash: 0.4 };
   A.ui = function (kind) {
     if (!A.ok || held && !ctx.startRendering) return; var t = ctx.currentTime, d = out(null, UI[kind] || 0.6, 0, { bus: 'ui' });
-    if (kind === 'tick') tone(d, t, 0.03, 1800, 1500, 'triangle', 0.2);
+    if (kind === 'message' || kind === 'buzz') { if (!A.play(kind === 'buzz' ? 'phone.buzz' : 'phone.msg', { bus: 'ui', gain: 0.5, vary: 0 })) tone(d, t, 0.12, 1046, 1046, 'sine', 0.2); }
+    else if (kind === 'tick') tone(d, t, 0.03, 1800, 1500, 'triangle', 0.2);
     else if (kind === 'ok') { tone(d, t, 0.08, 880, 880, 'triangle', 0.25); tone(d, t + 0.08, 0.12, 1320, 1320, 'triangle', 0.25); }
     // hits: a dull body thwack under the tick, so a hit sounds like it struck something; a head shot rings; a kill lands with a deep thump
     else if (kind === 'hit') { tone(d, t, 0.05, 2400, 2000, 'square', 0.05); noise(d, t, 0.07, 'bandpass', 750, 1.1, 0.55); tone(d, t, 0.08, 170, 80, 'sine', 0.6); }

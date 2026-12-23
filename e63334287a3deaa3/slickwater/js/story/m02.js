@@ -21,7 +21,7 @@
     setup: function (mm) { K.be('mara'); },
     steps: [
       ride({ id: 'one', first: true, mid: 'mid1', text: 'Take the first lunch to the loan office in Chinatown', sub: 'Your delivery bike is outside. Hot soup, better tip.', from: 'diner', to: 'chinatown', spot: 'loan.door',
-        enter: function (mm) { if (!mm.retry) K.person(mm, 'nell', K.spot('diner.back', 'diner', 1, 4)); K.say(mm, 'open', { then: function () { K.say(mm, 'ride'); } }); } }),
+        enter: function (mm) { if (!mm.retry) K.person(mm, 'nell', K.spot('street', 'diner', 1, 4)); K.say(mm, 'open', { then: function () { K.say(mm, 'ride'); } }); } }),
 
       { id: 'loan', text: 'Find out who bought the loan', sub: 'Everyone is out. The door is locked, and it is not much of a lock.', at: function () { return K.spot('loan.door', 'chinatown'); }, checkpoint: true,
         enter: function (mm) {

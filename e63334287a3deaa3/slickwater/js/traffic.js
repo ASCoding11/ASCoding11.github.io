@@ -259,7 +259,7 @@
   function waits(c, why) { return why === 'yield' || why === 'exit' ? c.vs : c.before && c.before.car; }
   function ring3(c, why) { var o = waits(c, why), n = 0; c.knots = []; while (o && o !== c && n++ < 9) { if (o.id < c.id || o.sp > 0.5 || o.st || o.why === 'light' || o.why === '') return false; c.knots.push(o); o = waits(o, o.why); } return o === c; }
   // how far a car may move over within the street: s 1 right, -1 left
-  function edge(c, s) { var p = c.p, e = p.e; if (!e) return 0; var wr = p.dir > 0 ? e.wr : e.wl, wl = p.dir > 0 ? e.wl : e.wr, pr = p.dir > 0 ? e.park & 2 : e.park & 1, pl = p.dir > 0 ? e.park & 1 : e.park & 2; return Math.max(0, s > 0 ? wr - (pr ? 2.35 : 0.3) - p.off - c.hw : wl - (pl ? 2.35 : 0.3) + p.off - c.hw); }
+  function edge(c, s) { var p = c.p, e = p.e; if (!e) return 0; var wr = p.dir > 0 ? e.wr : e.wl, wl = p.dir > 0 ? e.wl : e.wr, pr = p.dir > 0 ? e.park & 2 : e.park & 1, pl = p.dir > 0 ? e.park & 1 : e.park & 2; var kr = p.dir > 0 ? e.kr : e.kl, kl = p.dir > 0 ? e.kl : e.kr; return Math.max(0, s > 0 ? wr - (kr || (pr ? 2.35 : 0.3)) - p.off - c.hw : wl - (kl || (pl ? 2.35 : 0.3)) + p.off - c.hw); }
   // into the lane beside: side as the driver sees it. must: something stands in ours
   function shift(c, side, must) {
     var p = c.p, ord = order(p.dir > 0 ? p.e.f : p.e.r, p.dir), n = p.rank + side; if (n < 0 || n >= ord.length || p.stop - c.s < (must ? 7 : 22) || c.holds.length && holds(c, c.q[1])) return false;

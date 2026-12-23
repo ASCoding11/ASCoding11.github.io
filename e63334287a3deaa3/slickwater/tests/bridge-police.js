@@ -1,0 +1,9 @@
+// The shut bridges are no hiding place, and nobody goes past the cut (node tests/play.js tests/bridge-police.js; B=0..3 which one)
+const r = await ev(async i => {
+  await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Clock.set(13); RP.Events.off = true; const G = WebGL2RenderingContext.prototype; G.drawArrays = function () {};
+  const c = RP.Roads.cuts[i], e = c.e, lane = (e.f.length ? e.f : e.r)[0], a = RP.Roads.at(e, Math.max(20, c.s - 90), lane), o = { name: c.name, s: c.s, y: +a.y.toFixed(1) }; await RP.Game.go({ x: a.x, y: a.y + 0.1, z: a.z, yaw: a.yaw }, { fresh: true }); const p = RP.G.player; RP._noDraw = true; __RP__.step(60);
+  o.stand = +p.pos.y.toFixed(1); const q = RP.Roads.near(980, 5000, 400).map(h => h.e).find(e => e.ok && e.kind === 'street');
+  o.way = (w => w && Math.round(w.L))(RP.Police.way(q ? RP.Roads.at(q, 5, 0).x : 1037, q ? RP.Roads.at(q, 5, 0).z : 5238, a.x, a.z, null, 0, a.y)); RP.Police.report({ level: 3, x: a.x, z: a.z, clothes: true }); o.line = []; o.past = 0; let best = 1e9;
+  for (let k = 0; k < 100 && !(o.out); k++) { p.hp = 100; __RP__.step(60); for (const u of RP.Police.units) if (u.v) { const v = u.v.pos; if (RP.Roads.over(v.x, v.z) > 0) o.past++; if (Math.abs(v.y - p.pos.y) < 5) best = Math.min(best, Math.hypot(v.x - p.pos.x, v.z - p.pos.z)); } for (const m of RP.Police.cops) if (Math.hypot(m.pos.x - p.pos.x, m.pos.z - p.pos.z) < 12 && Math.abs(m.pos.y - p.pos.y) < 3) o.out = k; if (k % 12 === 0) o.line.push(RP.Police.units.map(u => u.v ? Math.round(Math.hypot(u.v.pos.x - p.pos.x, u.v.pos.z - p.pos.z)) + '@' + Math.round(u.v.pos.y) : '-').join('/')); if (!RP.Police.level) break; }
+  o.best = Math.round(best); RP._noDraw = false; return o; }, +(process.env.B || 0));
+log(JSON.stringify(r)); ok('standing on the deck', Math.abs(r.stand - r.y) < 1); ok(`they come up onto it: within ${r.best} m`, r.best < 40); ok('nobody past the cut', r.past === 0);

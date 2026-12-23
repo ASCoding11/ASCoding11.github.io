@@ -35,3 +35,10 @@ person's own head, so they need no files. See them: `tests/people.html?who=mara,
 `moves.py` lists the clips `js/motion.js` plays and bakes them into `assets/people/moves.*` with Agent 00X's build scripts, for the same
 skeleton. Bump `MOVES_VERSION` in `js/chars.js` after a rebuild. See them: `tests/people.html?who=nym02,nyf07&act=sit,film&carry=bag,`,
 `&gait=cool,slow`, or any one clip held at a second with `&clip=wave@1.2`. In a street in the rain: `?street=les&crowd=100&sky=rain`.
+
+## One character each: `roles.txt`
+
+`roles.txt` says how Mara, Jonah, guards, City Patrol, robbers and four kinds of passer-by move, in MotionKit's words. `node kit.js build`
+bakes it into `assets/people/roles.*` on our own skeleton, so a player never downloads MotionKit; then bump `ROLES_VERSION` in `js/chars.js`.
+`node kit.js try /tmp/x "my_walk armSwing=40"` tries one, `node kit.js audit` measures. Look at them: `node tests/strip.js out.jpg
+'{"rows":[["jonah.walk","jonah"]]}'`. Who has which role is in `js/motion.js` (`ROLE`, `LOOK`). What was compared and chosen is in `MOVES.md`.

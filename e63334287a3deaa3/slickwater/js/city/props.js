@@ -147,16 +147,18 @@
   // Broadway's plazas (Times Square to Union Square): tables and chairs in groups, some under parasols, and granite blocks where they meet the road
   var BWAY = [[-40, -420], [0, 0], [240, 850], [600, 1800], [765, 2330]];
   function broadway(x, z) { for (var i = 1; i < BWAY.length; i++) { var a = BWAY[i - 1], b = BWAY[i]; if (z >= a[1] && z < b[1]) return Math.abs(x - a[0] - (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1])) < 48; } return false; }
+  // what others furnish: the squares of RP.Parks, and the middle of Times Square (landmarks/timessquare.js)
+  function taken(x, z) { if (x > -47 && x < -3 && z > -160 && z < -18) return true; var K = RP.Parks && RP.Parks.by; for (var k in K) { var b = K[k].b; if (b && x > b[0] - 1 && x < b[2] + 1 && z > b[1] - 1 && z < b[3] + 1) return true; } return false; }
   function plazas(t, add) {
     if (t.x0 > 800 || t.x0 < -400 || t.z0 > 2330 || t.z0 < -700) return; var K = t.kinds, i, j, tb = []; function kd(x, z) { return K[clamp(Math.floor((z - t.z0) * 2), 0, 511) * 512 + clamp(Math.floor((x - t.x0) * 2), 0, 511)]; }
     function all(x, z, r) { for (var a = 0; a < 8; a++) if (kd(x + Math.sin(a * 0.785) * r, z + Math.cos(a * 0.785) * r) !== 6) return false; return kd(x, z) === 6; }
     for (j = 0; j < 80; j++) for (i = 0; i < 80; i++) {
-      var X = t.x0 + i * 3.2, Z = t.z0 + j * 3.2, x = X + 0.5 + hh(X, Z, 91) * 2.2, z = Z + 0.5 + hh(X, Z, 92) * 2.2; if (kd(x, z) !== 6 || !broadway(x, z) || Math.min(x - t.x0, z - t.z0, t.x0 + 256 - x, t.z0 + 256 - z) < 1.1) continue;   // (off the tile's edge: the next tile's tables may be there)
+      var X = t.x0 + i * 3.2, Z = t.z0 + j * 3.2, x = X + 0.5 + hh(X, Z, 91) * 2.2, z = Z + 0.5 + hh(X, Z, 92) * 2.2; if (kd(x, z) !== 6 || !broadway(x, z) || taken(x, z) || Math.min(x - t.x0, z - t.z0, t.x0 + 256 - x, t.z0 + 256 - z) < 1.1) continue;   // (off the tile's edge: the next tile's tables may be there)
       var g = hh(Math.floor(X / 13), Math.floor(Z / 13), 93), q = hh(X, Z, 94), c = hh(Math.floor(X / 40), Math.floor(Z / 40), 95) < 0.6 ? 0 : 1;
       if (g < 0.62 && q < 0.75 && all(x, z, 1.9) && free(t, x, z, 1.6) && !tb.some(function (o) { return Math.hypot(o[0] - x, o[1] - z) < 2.3; }) && tb.push([x, z])) add('bistro' + (c + (q < 0.2 ? 2 : 0)), x, 0.15, z, hh(X, Z, 96) * TAU, 1);
     }
     // along the road: a block every 2.4 m
-    for (j = 0; j < 512; j += 5) for (i = 0; i < 512; i += 5) { if (K[j * 512 + i] !== 6) continue; x = t.x0 + i / 2; z = t.z0 + j / 2; if (!broadway(x, z)) continue; var cb = RP.Flora.curb(x, z); if (!cb || cb.d > 2.4 || cb.d < 0.2) continue; x += Math.sin(cb.yaw) * (cb.d - 0.75); z += Math.cos(cb.yaw) * (cb.d - 0.75); if (kd(x, z) !== 6 || t.gr.some(function (o) { return Math.hypot(o[0] - x, o[1] - z) < 2.35; }) || !free(t, x, z, 1)) continue; t.gr.push([x, z]); add('granite', x, 0.15, z, cb.yaw, 1); }
+    for (j = 0; j < 512; j += 5) for (i = 0; i < 512; i += 5) { if (K[j * 512 + i] !== 6) continue; x = t.x0 + i / 2; z = t.z0 + j / 2; if (!broadway(x, z)) continue; var cb = RP.Flora.curb(x, z); if (!cb || cb.d > 2.4 || cb.d < 0.2) continue; x += Math.sin(cb.yaw) * (cb.d - 0.75); z += Math.cos(cb.yaw) * (cb.d - 0.75); if (kd(x, z) !== 6 || taken(x, z) || t.gr.some(function (o) { return Math.hypot(o[0] - x, o[1] - z) < 2.35; }) || !free(t, x, z, 1)) continue; t.gr.push([x, z]); add('granite', x, 0.15, z, cb.yaw, 1); }
   }
   // the bicycle share: a row of docks along the curb of a wide sidewalk, near a big junction
   function docks(n, t, S, add) {
