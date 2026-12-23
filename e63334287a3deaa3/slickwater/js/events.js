@@ -61,7 +61,7 @@
   S.car = function (kind, p, hex) { var v = RP.Vehicles.spawn(kind, p.x, p.z, p.yaw, hex || null, p.y); if (!v) return null; v.keep = true; v.scene = this; this.cars.push(v); return v; };
   S.prop = function (name, p, yaw) { var g = mesh(name); g.position.set(p.x, p.y, p.z); g.rotation.y = yaw == null ? p.yaw || 0 : yaw; RP.R.scene.add(g); this.props.push(g); return g; };
   S.unprop = function (g) { var i = this.props.indexOf(g); if (i >= 0) this.props.splice(i, 1); RP.R.scene.remove(g); };
-  S.use = function (k, at, label, hold, fn, when) { var id = 'event.' + k, e = this; if (this.uses.indexOf(id) < 0) this.uses.push(id); RP.Use.add({ id: id, at: at, r: 2, label: RP.t(label), hold: hold, rank: 1, when: function (p) { return p.state === 'move' && !p.vehicle && (!when || when()); }, fn: function (p) { e.unuse(k); fn(p); } }); };
+  S.use = function (k, at, label, hold, fn, when) { var id = 'event.' + k, e = this; if (this.uses.indexOf(id) < 0) this.uses.push(id); RP.Use.add({ id: id, at: at, r: 2, label: RP.t(label), hold: hold, rank: 1, when: function (p) { return p.state === 'move' && !p.vehicle && (!when || when()); }, fn: function (p) { e.unuse(k); e.lines.length = 0; fn(p); } }); };
   S.unuse = function (k) { var id = 'event.' + k, i = this.uses.indexOf(id); if (i >= 0) { this.uses.splice(i, 1); RP.Use.del(id); } };
   S.say = function (m, s) { if (m && !m.gone && m.state !== 'down' && m.near < 24) RP.Peds.say(m, s, true); };
   // lines one after the other while you're near enough to hear them
