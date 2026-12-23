@@ -44,7 +44,7 @@
     for (i = 0; i < (l ? 1 : 2); i++) { p = q(0, l ? 0.72 : 0.64 + i * 0.13, l ? -0.21 : -0.19 - i * 0.035); S.box(g, p[0], p[1], p[2], 0.19, l ? 0.1 : 0.036, 0.007, c, 'paint', null, 1, { yaw: yaw }); }
   }
   function table(g, l, x, z, c, r) { S.lathe(g, x, z, [[0.0001, 0.70], [r, 0.70], [r, 0.72], [0.0001, 0.72]], [16, 9, 6][l], c, 'paint', null, 1, { flat: true }); if (l > 1) return; for (var i = 0; i < 4; i++) { var a = i * TAU / 4 + 0.4; tube(g, [[x + Math.sin(a) * r * 0.85, 0, z + Math.cos(a) * r * 0.85], [x - Math.sin(a) * r * 0.5, 0.7, z - Math.cos(a) * r * 0.5]], 0.011, 3, c); } }
-  function set(seed, n, t) { return lv(3, function (g, l) { var R = M.rng(seed), i, c = CHAIR; if (t) table(g, l, 0, 0, c, 0.3); for (i = 0; i < n; i++) { var a = (i + (R() - 0.5) * 0.5) / Math.max(n, 2) * TAU + seed, d = (t ? 0.62 : 0.5) + R() * 0.25; chair(g, l, Math.sin(a) * d, Math.cos(a) * d, a + Math.PI + (R() - 0.5) * 1.1, c); } }); }
+  function set(seed, n, t, col) { return lv(3, function (g, l) { var R = M.rng(seed), i, c = col || CHAIR; if (t) table(g, l, 0, 0, c, 0.3); for (i = 0; i < n; i++) { var a = (i + (R() - 0.5) * 0.5) / Math.max(n, 2) * TAU + seed, d = (t ? 0.62 : 0.5) + R() * 0.25; chair(g, l, Math.sin(a) * d, Math.cos(a) * d, a + Math.PI + (R() - 0.5) * 1.1, c); } }); }
   function chess(g, l) {   // a concrete table with its board, and stools
     var c = [0.4, 0.39, 0.37], sc = P.SCAN + RP.Scans.id.concrete, i, j; S.lathe(g, 0, 0, [[0.2, 0], [0.13, 0.1], [0.12, 0.62], [0.22, 0.68]], l ? 6 : 12, c, 'stone', sc, 0.8); box(g, 0, 0.68, 0, 0.8, 0.07, 0.8, c, 'stone', {}, sc, 0.8); if (l < 2) for (i = 0; i < 8; i++) for (j = 0; j < 8; j++) { if (l && (i > 0 || j > 0)) break; if (l) { box(g, 0, 0.75, 0, 0.44, 0.003, 0.44, [0.2, 0.2, 0.19], 'gloss', { skip: 'blrfk' }); continue; } var k = (i + j) & 1 ? [0.55, 0.53, 0.48] : [0.035, 0.035, 0.037]; box(g, (i - 3.5) * 0.055, 0.75, (j - 3.5) * 0.055, 0.055, 0.003, 0.055, k, 'gloss', { skip: 'blrfk' }); }
     for (i = 0; i < 4; i++) { var a = i * TAU / 4; S.lathe(g, Math.sin(a) * 0.78, Math.cos(a) * 0.78, [[0.17, 0], [0.13, 0.08], [0.14, 0.4], [0.18, 0.42], [0.18, 0.47], [0.0001, 0.47]], l ? 6 : 12, c, 'stone', sc, 0.8); }
@@ -80,7 +80,7 @@
       function () { m('pkhoop', hoops(1.2), D(9, 40), 0.8, 0.2, -1); m('pklink', link(3, 3), D(9, 28, 140), 2.3, 1.5, -1); m('pkchain', chain(2, 0.2), D(9, 60), 1.2, 0.4); m('pkpost', chain(2, 0.03), D(9, 60), 1.2, 0.4); },
       function () { m('pkrail', rail(2), D(11, 34, 190), 1.3, 0.6); m('pkbal', balustrade(1.5, 0.9), D(12, 36, 220), 1, 0.45); m('pknewel', lv(2, newel), D(20, 220), 0.8, 0.6); m('pkglobe', lv(3, globe), D(14, 45, 220), 1.6, 1.5); },
       function () { m('pkset0', set(1, 2, true), D(8, 24, 95), 1, 0.4); m('pkset1', set(2, 3, true), D(8, 24, 95), 1.1, 0.4); m('pkset2', set(3, 4, true), D(8, 24, 95), 1.1, 0.4); m('pkchair1', set(4, 1, false), D(8, 24, 85), 0.9, 0.4); m('pkchair2', set(5, 2, false), D(8, 24, 85), 0.9, 0.4); },
-      function () { m('pkchess', lv(3, chess), D(8, 28, 110), 1, 0.4); m('pkumb', parasol(2.7), D(12, 40, 200), 1.9, 1.5); m('pktent', lv(1, tent), D(320), 2.6, 1.5, c < 0 ? -1 : 0); m('pkstall0', stall(5), D(8, 24, 130), 1.5, 0.5); m('pkstall1', stall(9), D(8, 24, 130), 1.5, 0.5); },
+      function () { m('pkwire1', set(6, 2, true, [0.72, 0.72, 0.7]), D(8, 24, 95), 1, 0.4); m('pkwire2', set(7, 3, true, [0.72, 0.72, 0.7]), D(8, 24, 95), 1.1, 0.4); m('pkchess', lv(3, chess), D(8, 28, 110), 1, 0.4); m('pkumb', parasol(2.7), D(12, 40, 200), 1.9, 1.5); m('pktent', lv(1, tent), D(320), 2.6, 1.5, c < 0 ? -1 : 0); m('pkstall0', stall(5), D(8, 24, 130), 1.5, 0.5); m('pkstall1', stall(9), D(8, 24, 130), 1.5, 0.5); },
       function () { m('pkdrink', lv(3, drink), D(9, 28, 80), 0.6, 0.5); m('pkflag', lv(3, flag), D(30, 90, 500), 6.6, 6); m('pkbollard', lv(3, bollard), D(9, 28, 110), 0.55, 0.45); m('pkboat', lv(3, boat), D(16, 50, 240), 2.3, 0.2); m('pkpot', lv(3, bucket), D(12, 34, 110), 0.6, 0.3); },
       function () {
         m('pkhosta', fan(201, { cell: 'herb', w: 0.24, h: 0.42, out: 1.1, r: 0.08, lo: G.lo, hi: [1.35, 1.35, 1.2] }, 11, 5), D(11, 36), 0.6, 0.2, -1); m('pkgrass', fan(202, { cell: 'straw', w: 0.2, h: 0.95, out: 0.55, r: 0.14, lo: [0.5, 0.5, 0.38], hi: [1.1, 1.05, 0.78] }, 10, 4), D(14, 50), 0.8, 0.45, -1);
@@ -89,6 +89,7 @@
       }, function () {
         m('pkcone', [8, 4].map(function (n) { var g = new Geo(), R = M.rng(205), i; F.fan(g, M.rng(206), { cell: 'herb', n: n, w: 0.16, h: 0.5, out: 0.5, r: 0.15, lo: G.lo, hi: G.hi }); void i; void R; return [[P.leaf, g]]; }), D(12, 38), 0.6, 0.3, -1);
         m('pkyew', mound(207, [[0, 0.9, 0, 0.75, 1.15], [0.2, 0.5, 0.3, 0.6, 0.9]], { cell: 'yew', s: 0.26, dens: 1 }, [0, 1, 2]), D(12, 36, 120), 1.4, 0.8);
+        m('pkivy', mound(208, [[-0.5, 0.3, 0.02, 0.36, 1], [0.05, 0.35, 0, 0.36, 1], [0.5, 0.3, 0.03, 0.36, 1], [-0.45, 0.85, 0, 0.38, 1], [0.1, 0.9, 0.04, 0.38, 1], [0.55, 0.8, 0, 0.34, 1], [-0.2, 1.3, 0, 0.32, 1], [0.4, 1.3, 0.02, 0.3, 1]], { cell: 'ivy', s: 0.2, dens: 0.5 }, [0, 1, 2]), D(10, 26, 130), 1.2, 0.8, -1);
       }];
   };
 })();

@@ -102,6 +102,10 @@ def main():
                 L.append((8, 0, SURF.get(t.get('surface', ''), None) if t.get('surface') not in (None, 'paving_stones') else c.get('pave', 'hexa'), w.buffer((k or c['paths']) / 2).intersection(O)))
         L = [(a, b, c.get('mats', {}).get(m, m) or c.get('pave', 'hexa'), shapely.simplify(q, 0.05)) for a, b, m, q in L]; L.sort(key=lambda e: (e[0], e[1]))
         if c.get('base'): L.insert(0, (-1, 0, c['base'], O))
+        # a strip of sidewalk round it (the city's own lawns reach a little further), kept off the roads and off other parks
+        rd = [sg.LineString(W[i][0]).buffer({'motorway': 10, 'trunk': 10, 'primary': 9, 'secondary': 9, 'tertiary': 7}.get(W[i][1]['highway'], 5.5)) for i in near if len(W[i][0]) > 1 and W[i][1].get('highway') in ('motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street')]
+        ot = [poly(W[i][0]) for i in near if W[i][1].get('leisure') == 'park' and len(W[i][0]) > 3 and np.allclose(W[i][0][0], W[i][0][-1])]
+        sk = O.buffer(c.get('skirt', 1.7), join_style='mitre').difference(so.unary_union([O] + rd + ot)); L.insert(0, (-2, 0, 'conc', sk)) if c.get('skirt', 1.7) and not sk.is_empty else None
         top = sg.Polygon(); G = []
         for tier, _, m, q in reversed(L):
             r = q.difference(top); top = so.unary_union([top, q.buffer(0.005)])
@@ -160,7 +164,7 @@ def main():
             if c.get('edgeAll') is None: e = e.intersection(O.buffer(-0.5))
             F.append((k, h, e))
         gates = so.unary_union([w.buffer(1.8) for w, t in walks if w.crosses(O.boundary.buffer(0.6))] or [sg.Polygon()])
-        if c.get('rim'): k, h = c['rim']; F.append((k, h, shapely.simplify(O.buffer(-c.get('inset', 0.4)), 0.1).boundary.difference(gates)))
+        if c.get('rim'): k, h = c['rim']; F.append((k, h, shapely.simplify(O.buffer(-c.get('inset', 0.4)), 0.1).boundary.difference(sg.Polygon() if c.get('locked') else gates)))
         for k, h, q in F:
             for q in lines(q):
                 if q.length < 0.6: continue
