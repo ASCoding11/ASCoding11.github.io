@@ -369,17 +369,19 @@
   // which kinds there are: by names the Cars part may bring, with what stands in until then. A share for each kind of place
   var KIND = {
     patrol: ['patrol'], cab: ['cab', 'berlina'], cabSuv: ['cabsuv', 'cab', 'berlina'], sedan: ['saloon', 'berlina'], hatch: ['hatch', 'city'], suv: ['crossover'], big: ['suv'], black: ['blackcar', 'berlina'], old: ['duchess'],
-    pickup: ['pickup'], minivan: ['minivan'], sport: ['sports'], muscle: ['muscle'], van: ['van'], truck: ['boxtruck'], bus: ['bus'], trash: ['garbage'], food: ['foodtruck'], moto: ['motorbike']
+    pickup: ['pickup'], minivan: ['minivan'], sport: ['sports'], muscle: ['muscle'], van: ['van'], truck: ['boxtruck'], bus: ['bus'], trash: ['garbage'], food: ['foodtruck'], moto: ['motorbike'],
+    ice: ['icecream'], tagged: ['tagtruck', 'boxtruck'], school: ['schoolbus'], tour: ['topdeck'], scooter: ['scooter']
   };
   var PAINT = { cab: ['#f0b01e', '#eeb127', '#f2b522'], cabSuv: ['#f0b01e', '#eeb127'], black: ['#0d0e10', '#121315'], van: ['#e9e9e6', '#dcdcd8', '#c9ccce', '#3f5a78'], truck: ['#e9e9e6', '#d8d3c8'], any: ['#17181b', '#1b1c1f', '#e8e8e6', '#dfe0e0', '#8d9298', '#a4a8ac', '#5b6067', '#5b6067', '#2a3345', '#6d1f22', '#33413a', '#8c7f6a'] };
   var has = {}; function kind(k) { if (has[k] !== undefined) return has[k]; var V = RP.Vehicles, l = KIND[k]; for (var i = 0; i < l.length; i++) if (V.type ? V.type(l[i]) : V.TYPES[l[i]]) return (has[k] = l[i]); return (has[k] = null); }
+  var N96 = -4120;   // 96th Street
   X.MIX = {
-    midtown: { patrol: 1.6, cab: 24, cabSuv: 10, sedan: 14, suv: 14, black: 12, big: 6, van: 7, truck: 5, hatch: 3, bus: 3, minivan: 2, pickup: 1, sport: 1, moto: 1 },
-    uptown: { patrol: 1.6, cab: 15, cabSuv: 7, sedan: 20, suv: 20, black: 14, big: 9, van: 4, truck: 3, hatch: 4, bus: 3, minivan: 4, sport: 2 },
-    village: { patrol: 1.6, cab: 9, cabSuv: 4, sedan: 24, suv: 18, black: 6, big: 5, van: 8, truck: 5, hatch: 12, minivan: 4, pickup: 3, sport: 2, moto: 3 },
-    finance: { patrol: 1.6, cab: 14, cabSuv: 7, sedan: 16, suv: 13, black: 22, big: 8, van: 8, truck: 6, hatch: 3, bus: 2 },
-    china: { patrol: 1.6, cab: 7, cabSuv: 3, sedan: 20, suv: 15, black: 4, big: 4, van: 18, truck: 14, hatch: 8, minivan: 7, pickup: 3, moto: 3 },
-    brooklyn: { patrol: 1.6, cab: 3, cabSuv: 1, sedan: 26, suv: 22, black: 5, big: 6, van: 8, truck: 6, hatch: 13, bus: 2, minivan: 5, pickup: 5, muscle: 2, moto: 2 },
+    midtown: { patrol: 1.6, cab: 24, cabSuv: 10, sedan: 14, suv: 14, black: 12, big: 6, van: 7, truck: 5, hatch: 3, bus: 3, minivan: 2, pickup: 1, sport: 1, moto: 1, tour: 1.5, ice: 0.6, tagged: 1.5, school: 0.6, scooter: 1 },
+    uptown: { patrol: 1.6, cab: 15, cabSuv: 7, sedan: 20, suv: 20, black: 14, big: 9, van: 4, truck: 3, hatch: 4, bus: 3, minivan: 4, sport: 2, school: 1.5, ice: 0.6 },
+    village: { patrol: 1.6, cab: 9, cabSuv: 4, sedan: 24, suv: 18, black: 6, big: 5, van: 8, truck: 5, hatch: 12, minivan: 4, pickup: 3, sport: 2, moto: 3, tagged: 3, ice: 0.6, school: 0.6, scooter: 3 },
+    finance: { patrol: 1.6, cab: 14, cabSuv: 7, sedan: 16, suv: 13, black: 22, big: 8, van: 8, truck: 6, hatch: 3, bus: 2, tour: 1.5, tagged: 1 },
+    china: { patrol: 1.6, cab: 7, cabSuv: 3, sedan: 20, suv: 15, black: 4, big: 4, van: 18, truck: 10, hatch: 8, minivan: 7, pickup: 3, moto: 3, tagged: 6, scooter: 3 },
+    brooklyn: { patrol: 1.6, cab: 3, cabSuv: 1, sedan: 26, suv: 22, black: 5, big: 6, van: 8, truck: 6, hatch: 13, bus: 2, minivan: 5, pickup: 5, muscle: 2, moto: 2, tagged: 3, school: 1.5, ice: 0.6, scooter: 2 },
     fast: { patrol: 1.6, cab: 7, cabSuv: 3, sedan: 30, suv: 26, black: 8, big: 10, van: 7, hatch: 6, minivan: 5, pickup: 4, sport: 3 }
   };
   X.district = function (x, z) { return x > 2300 && z > 3000 || x > 2400 ? 'brooklyn' : z > 5000 ? 'finance' : z > 4100 && x > 850 ? 'china' : z > 2250 ? 'village' : z < -1150 ? 'uptown' : 'midtown'; };
@@ -392,15 +394,16 @@
   // waiting for the bankers, cabs when the theaters let out, food on motorbikes at dinner; on Sunday hardly a truck
   function moment(k, d, h, r) {
     if (k === 'cab' || k === 'cabSuv') return (h > 22 || h < 5 ? 1.7 : 1) * (d === 'midtown' && h > 21.5 && h < 24 ? 1.4 : 1);
-    if (k === 'truck' || k === 'van') return (h > 20 || h < 5 ? 0.4 : h > 5 && h < 11 ? 1.6 : 1) * (r === 2 ? 0.25 : r ? 0.6 : 1);
+    if (k === 'truck' || k === 'van' || k === 'tagged') return (h > 20 || h < 5 ? 0.4 : h > 5 && h < 11 ? 1.6 : 1) * (r === 2 ? 0.25 : r ? 0.6 : 1);
     if (k === 'black') return d === 'finance' ? (r ? 0.35 : h > 17 && h < 22 || h > 6.5 && h < 9 ? 1.8 : 1) : d === 'uptown' && h > 7 && h < 9.5 && !r ? 1.5 : 1;
     if (k === 'moto') return h > 17.5 && h < 22 && d !== 'finance' ? 3 : 1; if (k === 'sport' || k === 'muscle') return h > 20 || h < 3 ? 2.2 : 1; if (k === 'bus') return h < 5.5 ? 0.3 : r === 2 ? 0.6 : 1;
+    if (k === 'tour') return h > 9 && h < 20.5 ? 1.2 : 0; if (k === 'ice') return h > 11 && h < 22 ? 1 : 0; if (k === 'school') return r || !(h > 7 && h < 9.3 || h > 14.3 && h < 17) ? 0 : 1; if (k === 'scooter') return h < 6 ? 0.3 : 1;   // (it's summer: school buses are day camp's)
     return 1;
   }
   X.want = function () { var f = G.focus, h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), n = A.many[RP.R && RP.R.qname || 'medium'] || 36; if (RP.touch) n = Math.min(n, 18); var a = X.district(f.x, f.z), r = X.rest(); if (r) d *= h > 5 && h < 10 ? 0.6 : r === 2 ? 0.85 : 0.95; if (r && a === 'finance') d *= 0.55; return Math.round(n * d * AREA[a] * X.density / 1.1); };
   function choose(p) {
     var a = X.district(p.X[0], p.Z[0]), m = X.MIX[p.e.kind === 'highway' || p.e.kind === 'deck' ? 'fast' : a], t = 0, k, h = hour(), r = X.rest(); var w = {};
-    for (k in m) if (kind(k)) { w[k] = m[k]; if (k === 'bus' && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; w[k] *= moment(k, a, h, r); if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
+    for (k in m) if (kind(k)) { w[k] = m[k]; if ((k === 'bus' || k === 'tour') && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; w[k] *= moment(k, a, h, r); if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
   }
   // is the spot on the screen? 0 not, 1 it is. Buildings hide what is behind them
   var cam = { x: 0, y: 1.7, z: 0, fx: 0, fz: -1, tan: 1.2, flat: false };
@@ -426,7 +429,8 @@
     for (i = 0; i < obN; i++) { var o = OB[i]; if (!o.man && Math.abs(o.x - _q.x) < 16 && Math.abs(o.z - _q.z) < 16 && Math.hypot(o.x - _q.x, o.z - _q.z) < 11 + o.hl) return false; }
     for (i = 0; i < p.cars.length; i++) if (Math.abs(p.cars[i].s - s) < 13) return false;
     var k = choose(p), ty = kind(k); if (!ty) return false; var T = RP.Vehicles.TYPES[ty]; if (T.len > 7 && (s < T.len || p.stop - s < T.len)) return false; var P = PAINT[k] || PAINT.any, v = RP.Vehicles.spawn(ty, _q.x, _q.z, _q.yaw, NEW() ? null : P[Math.floor(Math.random() * P.length)], _q.y); if (!v) return false;
-    var c = record(v); v.traffic = c; c.p = p; c.s = s; c.q = [p]; c.kind = k; c.cab = k === 'cab' || k === 'cabSuv'; c.van = k === 'van' || k === 'truck'; c.line = k === 'bus' || Math.random() < 0.25; if (k === 'bus' || k === 'truck' || k === 'trash') c.pace = rnd(0.7, 0.85); if (c.cab) c.pace = rnd(1, 1.2); p.cars.push(c); cars.push(c); plan(c);
+    var c = record(v); v.traffic = c; c.p = p; c.s = s; c.q = [p]; c.kind = k; c.cab = k === 'cab' || k === 'cabSuv'; c.van = k === 'van' || k === 'truck' || k === 'tagged'; if (c.cab && _q.z < N96 && RP.Vehicles.paint && Math.random() < 0.6) RP.Vehicles.paint(v, '#6a9f3a');   // the green cabs, which may only be hailed up there
+    c.line = k === 'bus' || k === 'tour' || Math.random() < 0.25; if (k === 'bus' || k === 'tour' || k === 'school' || k === 'tagged' || k === 'ice' || k === 'truck' || k === 'trash') c.pace = rnd(0.7, 0.85); if (c.cab) c.pace = rnd(1, 1.2); p.cars.push(c); cars.push(c); plan(c);
     c.sp = Math.min(p.C[(s / p.h) | 0] * 0.85, p.ctl === 'lights' && R().signal(p.node, p.e, G.time) !== 'go' ? Math.sqrt(2 * 1.6 * Math.max(0, p.stop - s - c.hl)) : 99); for (i = 0; i < p.cars.length; i++) { o = p.cars[i]; if (o !== c && o.s > s) c.sp = Math.min(c.sp, Math.sqrt(o.sp * o.sp + 3 * Math.max(0, o.s - s - 9))); }
     place(c, 1 / 60, 0.01, 0); v.yaw = _q.yaw; if (v.g) { v.g.position.set(v.pos.x, v.pos.y, v.pos.z); v.g.rotation.y = v.yaw; } X.spawned++; if (X.onSpawn) X.onSpawn(c, d); obN = Math.min(obN, 250); return true;
   }
