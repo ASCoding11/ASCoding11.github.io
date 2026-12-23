@@ -294,7 +294,9 @@
     moving += (went - moving) * (1 - Math.exp(-dt * 14));
     if (!hinted && moving > 0.6) { hinted = true; document.body.classList.add('moved'); }                 // the how-to line has done its job
     if (speed > 0) { var want = Math.atan2(ix, iz), dy = want - yaw; while (dy > PI) dy -= 2 * PI; while (dy < -PI) dy += 2 * PI; yaw += dy * (1 - Math.exp(-dt * 12)); }
-    if (speed > 0 && !held && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
+    // while the guard has somebody by the collar the view stays on the two of them
+    var grab = lone() && keys.act && job.hands, gy; if (grab) { gy = wrap(Math.atan2(grab.x - pos.x, grab.z - pos.z) - aimYaw); if (Math.abs(gy) > 0.5) aimYaw = wrap(aimYaw + (gy - (gy > 0 ? 0.5 : -0.5)) * (1 - Math.exp(-dt * 6))); }
+    if (speed > 0 && !held && !grab && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
     if (pose && pose.yaw !== null) yaw = wrap(yaw + wrap(pose.yaw - yaw) * (1 - Math.exp(-dt * 12)));
     if (pose && pose.anim === 'caught') { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1.35 : -1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
     if (pose) { me.play(pose.anim, 0.2); me.rate = 1; }
