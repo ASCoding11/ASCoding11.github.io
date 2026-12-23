@@ -169,8 +169,16 @@
     });
     S.mat.name = 'river'; S.step = INNER * 2 / seg; var m = S.mesh = new T.Mesh(g, S.mat); m.frustumCulled = false; m.renderOrder = 2; m.position.y = RP.City.SEA; R.scene.add(m);   // (last of the solid things: most of it is under the city and never drawn)
   };
+  // From a street in the middle of the island the river is a flat thing at the end of it: the fine grid is only for those near it (39,000 triangles less)
+  var fine = null, flat = null, lookT = 0;
+  function wet(x, z) { var i = Math.floor((x - X0) / PX * PN), j = Math.floor((z - Z0) / PX * PN); return i < 0 || j < 0 || i >= NX * PN || j >= NZ * PN || PLAN[(j * NX * PN + i) * 2] < 200; }
+  function near(x, z) { for (var r = 0; r <= 420; r += 70) for (var a = 0; a < 6.28; a += r ? 0.39 : 7) if (wet(x + Math.sin(a) * r, z + Math.cos(a) * r)) return true; return false; }
+  function pick(cam) {
+    if (!PLAN || R.q.sea === 0) return; var t = performance.now(); if (t - lookT < 600) return; lookT = t; if (!fine) { fine = S.mesh.geometry; flat = new T.PlaneGeometry(18000, 18000, 24, 24); flat.rotateX(-Math.PI / 2); }
+    S.mesh.geometry = near(cam.position.x, cam.position.z) ? fine : flat;
+  }
   S.update = function (t, cam) {
-    if (!S.mesh) return; S.mat.uniforms.uTime.value = S.t = t; if (!RP._noDraw) wakes(); var st = S.step; S.mesh.position.set(Math.round(cam.position.x / st) * st, RP.City.SEA, Math.round(cam.position.z / st) * st);
+    if (!S.mesh) return; pick(cam); S.mat.uniforms.uTime.value = S.t = t; if (!RP._noDraw) wakes(); var st = S.step; S.mesh.position.set(Math.round(cam.position.x / st) * st, RP.City.SEA, Math.round(cam.position.z / st) * st);
   };
   RP.sys.add('water', { order: 12, load: mask, init: S.build, clear: S.calm, frame: function () { S.update(RP.G.time + (RP.G.running ? 0 : performance.now() / 1000 % 3600), R.camera); } });
 })();

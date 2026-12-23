@@ -20,7 +20,7 @@
   var L = RP.Landmarks, S = L.style, PI = Math.PI, V = RP.Villages = {};
 
   // ------------------------------------------------------------------ materials they share
-  S('vBrick', { kind: 0, tex: 'brick', wall: '#7d584d', rough: 0.9 }); S('vBrickD', { wall: '#634842' }, 'vBrick'); S('vBrickT', { tex: 'brickbuff', wall: '#a98f6c' }, 'vBrick'); S('vParty', { tex: 'brickold', wall: '#7d5a48' }, 'vBrick');
+  S('vBrick', { kind: 0, tex: 'brick', wall: '#7d584d', rough: 0.9 }); S('vBrickD', { wall: '#634842' }, 'vBrick'); S('vBrickT', { tex: 'brickbuff', wall: '#a98f6c' }, 'vBrick'); S('vParty', { tex: 'brickold', wall: '#6d5247' }, 'vBrick'); S('vWash', { tex: 'brickold', wall: '#9c9180' }, 'vBrick'); S('vWashInk', { tex: 'brickold', wall: '#3c4550' }, 'vBrick');
   S('vRear', { kind: 1, bay: 3, fh: 3.8, w: 1.2, h: 2.1, sill: 0.8, py: 2, dep: 0.15, tex: 'brickold', wall: '#7d5a48', mu: '#5b5a55', bl: 0.5 });
   S('vBrown', { kind: 0, tex: 'stone', wall: '#6d564c', rough: 0.85 }); S('vLime', { kind: 0, tex: 'stone', wall: '#c4b9a3', rough: 0.8 }); S('vWhite', { kind: 0, tex: 'stucco', wall: '#d9d6cd', rough: 0.6, grit: 0.4 }); S('vCream', { wall: '#d3c8b0' }, 'vWhite');
   S('vBlack', { kind: 0, tex: 'stucco', wall: '#1d1f20', rough: 0.45, grit: 0.3, metal: 0.1 }); S('vIron', { wall: '#2a2c2c' }, 'vBlack'); S('vGreen', { wall: '#22402f' }, 'vBlack'); S('vRed', { wall: '#8f2018', rough: 0.7 }, 'vBlack'); S('vSteel', { wall: '#9aa0a2', metal: 0.7, rough: 0.35 }, 'vBlack');

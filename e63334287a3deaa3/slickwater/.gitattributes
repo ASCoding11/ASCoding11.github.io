@@ -1,0 +1,4 @@
+# files every part adds lines to: when two have, git keeps both (each entry is a line of its own)
+js/list.js merge=union
+tests/tour.json merge=union
+tools/landmarks/README.md merge=union

@@ -30,7 +30,7 @@
   Hi.add('go', { on: 'car', keys: ['up', 'down'], pad: [7, 6], t: 'Go and brake', wait: 1.5, when: function (p, v) { return speed(v) < 3; }, done: function (p, v) { return speed(v) > 7; } });
   Hi.add('hand', { on: 'car', keys: ['jump'], pad: [5], t: 'Handbrake: the back steps out', wait: 14, when: function (p, v) { return speed(v) > 9; }, done: function () { return RP.In.down('jump'); } });
   Hi.add('map', { keys: ['map'], pad: ['map'], t: 'The whole map', touch: 'Tap the small map for the whole one', wait: 40, when: function () { return !!RP.Marks.route; }, done: function () { var m = document.getElementById('map'); return !!m && !m.hidden; } });
-  Hi.add('wheel', { on: 'foot', keys: ['wheel'], pad: ['wheel'], t: 'Hold to choose a weapon', touch: 'Tap the gun to see everything you carry', wait: 4, when: function (p) { return guns(p) > 1; }, done: function () { return RP.HUD.wheelOn; } });
+  Hi.add('wheel', { on: 'foot', keys: ['wheel'], pad: ['wheel'], t: 'Hold to choose a weapon', touch: 'Tap the gun to see everything you carry', wait: 4, when: function (p) { return guns(p) > 1 && (moved > 120 || !!part().done.sprint); }, done: function () { return RP.HUD.wheelOn; } });
 
   function caps(h) {
     var I = RP.In, pad = I.lastDevice === 'pad'; return (pad ? h.pad : h.keys).map(function (a) { var s = typeof a === 'number' ? I.padName(a) : /^[A-Z]/.test(a) ? RP.t(a) : pad ? I.label(a, true) : RP.t(I.label(a, false)); return s ? '<kbd' + (pad ? ' class="pad"' : '') + '>' + esc(s) + '</kbd>' : ''; }).join('');
