@@ -117,7 +117,6 @@
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
       city/landmarks/bridgefoot
-      city/landmarks/bridgefoot
       city/beyond
       es/landmarks
       city/landmarks/mideast-quiet
