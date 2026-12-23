@@ -271,5 +271,11 @@
 {"area": "midtown east", "name": "The Shelton, 49th and Lexington", "at": [1048, 1.7, -330, 140, 14]},
 {"area": "midtown east", "name": "The Armenian cathedral, Second Avenue at 34th", "at": [1412, 1.7, 863, 30, 14]},
 {"area": "chelsea", "name": "The college's old building, 23rd and Lexington", "at": [1036, 1.7, 1741, 135, 24]},
+{"area": "villages", "name": "The Brown Building, Washington Place", "at": [805, 1.7, 3134, -48, 22]},
+{"area": "villages", "name": "The Bowery Bank at Grand", "at": [1437, 1.7, 4212, -55, 14]},
+{"area": "villages", "name": "The old savings bank at Cooper Square", "at": [1204, 1.7, 3014, 55, 14]},
+{"area": "villages", "name": "St Nicholas, Avenue A", "at": [1868, 1.7, 2776, -125, 18]},
+{"area": "villages", "name": "First Houses, Avenue A", "at": [1868, 1.7, 3336, -120, 6]},
+{"area": "villages", "name": "St Mary's, Grand Street", "at": [2326, 1.7, 4110, -35, 16]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
