@@ -444,7 +444,7 @@
       for (var k = 0; k < 8; k++) {
         var x = cx + DX[k], z = cz + DZ[k]; if (x < 0 || z < 0 || x >= N.nx || z >= N.nz) continue;
         var nc = z * N.nx + x; if (!N.ok[nc] || closedS[nc] === stampA || busy[nc] === busyK && nc !== g) continue;
-        if (!riseOk(cur, nc) || k >= 4 && (!N.ok[cz * N.nx + x] || !N.ok[z * N.nx + cx]) || !stepOk(cur, nc, k)) continue;   // no corner cutting
+        if (!riseOk(cur, nc) || k >= 4 && (!N.ok[cz * N.nx + x] || !N.ok[z * N.nx + cx]) || !slantOk(cur, nc, k)) continue;   // no corner cutting
         var ng = gScore[cur] + DC[k] + Math.max(0, N.h[nc] - ch) * 0.5 + N.rim[nc] * 0.8;
         if (visit.get(nc) === stampA && ng >= gScore[nc]) continue;
         visit.set(nc, stampA); gScore[nc] = ng; came[nc] = cur; push(nc, ng + hfun(nc) * 1.05);
@@ -470,22 +470,33 @@
   var _ep = new THREE.Vector3();
   function edgeOk(a, b, k) {
     var N = W.nav, dh = N.h[b] - N.h[a]; if (Math.abs(dh) <= 0.3 || !(N.boxy[a] || N.boxy[b])) return true;   // (bare hillside: the mover climbs whatever the grid allows)
-    var e = N.edge[a * 8 + k]; if (e) return e === 1;
-    var pa = cellPt(a), pb = cellPt(b), p = _ep.set(pa.x, pa.y, pa.z), ok = false;
+    var e = N.edge[a * 8 + k] & 3; if (e) return e === 1;
+    var ok = tryStep(a, b, 0, 0); N.edge[a * 8 + k] |= ok ? 1 : 2; return ok;
+  }
+  // one step from cell to cell, walked with the real mover ox, oz beside the cells' middles
+  function tryStep(a, b, ox, oz) {
+    var pa = cellPt(a), pb = cellPt(b), p = _ep.set(pa.x + ox, pa.y, pa.z + oz), tx = pb.x + ox, tz = pb.z + oz;
     for (var i = 0; i < 16; i++) {
-      var dx = pb.x - p.x, dz = pb.z - p.z, d = Math.hypot(dx, dz);
-      if (d < 0.12) { ok = Math.abs(p.y - pb.y) < 0.5; break; }
+      var dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); if (d < 0.12) return Math.abs(p.y - pb.y) < 0.5;
       var st = Math.min(d, 0.2); W.move(p, dx / d * st, dz / d * st, TUN.radius, 1.7);
-      var g = W.ground(p.x, p.z, p.y + 0.05).y; if (p.y - g > 1.3) break; p.y = g;
+      var g = W.ground(p.x, p.z, p.y + 0.05).y; if (p.y - g > 1.3) return false; p.y = g;
     }
-    N.edge[a * 8 + k] = ok ? 1 : 2;
-    return ok;
+    return false;
   }
   // and slantwise only where the way straight on and the way sideways are open too: the corner between them may be the side of
   // a flight of steps, level with the ground at its foot and a wall a metre further up
   function stepOk(a, b, k) {
     if (!edgeOk(a, b, k)) return false; if (k < 4) return true;
     var s = a + WDX[k], t = a + WDZ[k] * W.nav.nx, ks = WDX[k] > 0 ? 0 : 1, kt = WDZ[k] > 0 ? 2 : 3; return edgeOk(a, s, ks) && edgeOk(s, b, kt) && edgeOk(a, t, kt) && edgeOk(t, b, ks);
+  }
+  // A slanting step past such a corner is still a way if it can be walked: down the middle and a little to either side of it
+  // (the walker goes to the middle of both cells then, and cuts nothing: see walkLine and W.passed)
+  function slantOk(a, b, k) {
+    if (stepOk(a, b, k)) return true; if (k < 4 || !edgeOk(a, b, k)) return false;
+    var N = W.nav, e = N.edge[a * 8 + k] & 12; if (e) return e === 4;
+    var ox = WDZ[k] * 0.16, oz = -WDX[k] * 0.16, c = cellPt(a), ok = tryStep(a, b, 0, 0);
+    for (var s = -1; s < 2 && ok; s += 2) if (!W.blocked(c.x + ox * s, c.y + 0.45, c.z + oz * s, TUN.radius, 1.2)) ok = tryStep(a, b, ox * s, oz * s);
+    N.edge[a * 8 + k] |= ok ? 4 : 8; return ok;
   }
   // Cars standing about aren't in the grid (they come and go): the cells they stand on, marked afresh when somebody asks for a way
   // (a man sent past a parked car used to walk against its nose until he gave up)
