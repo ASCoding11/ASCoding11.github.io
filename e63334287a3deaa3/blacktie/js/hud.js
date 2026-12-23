@@ -324,8 +324,14 @@
       var t = ev.changedTouches[0], r = e.objective.getBoundingClientRect();
       if (t.clientX > r.left && t.clientX < r.right && t.clientY > r.top - 8 && t.clientY < r.bottom + 8) { H.obj.hintT = 6; cls(e.objective, 'calm', false); }
     }, { passive: true });
-    H.tb = {}; ['tReload', 'tCover', 'tStealth', 'tThrow', 'tFire'].forEach(function (id) { H.tb[id] = $(id); });
+    H.tb = {}; ['tReload', 'tCover', 'tStealth', 'tThrow', 'tFire', 'tJump'].forEach(function (id) { H.tb[id] = $(id); });
   };
+  // the big button shows a fist while nothing in the hands shoots, and in a fist fight Jump is the way to dodge
+  function fightButtons(melee, brawl) {
+    var f = H.tb.tFire, j = H.tb.tJump;
+    if (f && H._tm !== melee) { H._tm = melee; f.innerHTML = H.icon(melee ? 'melee' : 'fire'); f.setAttribute('aria-label', melee ? 'Strike' : 'Fire'); }
+    if (j && H._tj !== brawl) { H._tj = brawl; j.lastChild.textContent = brawl ? 'Dodge' : 'Jump'; j.setAttribute('aria-label', brawl ? 'Dodge' : 'Jump'); }
+  }
   // the one contextual button: what it would do is written on it
   function useButton(act, text) {
     var b = H.el.tUse, on = !!text; if (!b) return;
@@ -366,6 +372,7 @@
     txt(e.wThrowN, tn); cls(e.wThrow, 'none', !tn);
     var active = RP.G.time - H.lastAction < 6 || p.aiming || A.level > 0 || H.nameT > 0 || p.reload;
     H.fade = M.approach(H.fade, active ? 1 : 0, active ? 6 : 1.2, dt); css(e.br, 'opacity', H.fade.toFixed(2));
+    if (RP.touch) fightButtons(!!d.melee, !!(d.melee && RP.AI.squad.brawl));
     // ---- map and ring; faint while aiming, when your back is over that corner
     if (!RP.touch) css(e.bl, 'opacity', (1 - 0.62 * p.aimW).toFixed(2));
     drawMap(p, dt); cls(e.stealthTag, 'on', p.stealth);
