@@ -24,3 +24,18 @@ Acre); `forms` are shapes of our own one can walk on (skate bowls, boulders).
 After `bake.py`: `python3 tools/parks/shore.py` lays a railing along every stretch of quay on the East River that no park has railed (`shore<n>.json`, lines only; ferry slips, the heliport and the marina
 stay open). `rings.py` finds the strips of grass the City has round small squares and `bake.py` paves them (`rings.json`). Pier 15 and the Seaport's piers are in `js/city/parks/eastriver.js`: Pier 15's
 upper decks are slabs (solids) one can walk on and under, its stairs and ramp slopes in the ground (`steps` in `parks.py`, a hidden form).
+
+## Central Park's knolls
+
+`hills.py` writes `assets/parks/hills.json`: how far each lawn between 59th and 72nd Street stands above the paths round it. Paths, drives, lakes, courts and what we built stay level.
+The ground heights come from the U.S. Geological Survey in one picture (keep it outside the repo):
+
+    curl -o dem.tif "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-73.9845,40.7625,-73.9615,40.7785&bboxSR=4326&imageSR=4326&size=1940,1780&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+    node tools/parks/kinds.js -270 -2470 572 -1140 kinds.bin
+    python3 -B -I tools/parks/hills.py dem.tif kinds.bin assets/parks/hills.json '<boxes>'
+
+`<boxes>` are the places in `js/city/parks/central.js` that stay level, [x0, z0, x1, z1] each:
+
+    [[150,-2235,262,-2105],[200,-2050,345,-1965],[22,-2325,90,-2272],[255,-2400,345,-2280],[355,-1385,402,-1330],[92,-1614,134,-1570],[240,-1455,322,-1370],[495,-1600,530,-1562],[205,-1196,316,-1143],[416,-1776,432,-1758],[470,-2455,494,-2432],[416,-2348,432,-2332],[-160,-2160,-130,-2130]]
+
+Run it again when a building or a rock is added there. `js/city/parks/hills.js` reads the file and lifts the floor, the lawn, the trees and the undergrowth.

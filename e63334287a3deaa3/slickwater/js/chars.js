@@ -833,6 +833,10 @@
   AP.setVisible = function (v) { this.root.visible = v; this.visibleFlag = v; };
 
   // ------------------------------------------------------------------ per frame
+  // passers-by in their finest shape (18,000 triangles): only so many at once, or a tight crowd costs more than the street. Whoever has it keeps
+  // it until they are further off or gone; somebody right in front of you always has it
+  var FINE = { low: 1, medium: 2, high: 6 }, fine = [];
+  function fineOne(a) { var now = performance.now(), i; for (i = fine.length - 1; i >= 0; i--) if (fine[i] !== a && (fine[i].lodLevel || now - fine[i]._fineT > 400)) fine.splice(i, 1); a._fineT = now; i = fine.indexOf(a); if (i < 0 && fine.length < (FINE[RP.R.qname] || 2)) { fine.push(a); i = 0; } return i >= 0; }
   AP.update = function (dt) {
     if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
     // ---- LOD by camera distance
@@ -841,6 +845,7 @@
       var d = cam.position.distanceTo(this.root.position), L = RP.R.q ? RP.R.q.lod : C.lod; // (on Low the camera behind you sees the lighter one: 6,000 triangles, not 28,000; passers-by take theirs sooner than people who matter)
       var light = this.isPlayer && RP.R.qname === 'low', near = light ? 3.1 : this.def.civ ? L[0] * 0.6 : L[0];
       var lvl = d < near * (this.lodLevel ? 1 : 1.1) || this.isPlayer && !light ? 0 : light ? 1 : d < L[1] ? 1 : 2;
+      if (!lvl && this.def.civ && !this.isPlayer && d > 1.8 && !fineOne(this)) lvl = 1;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
         this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
