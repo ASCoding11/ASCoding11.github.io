@@ -227,6 +227,10 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     var e = mm.men[id]; if (e && e.alive !== false) return e; at = K.at(at); o = Object.assign({ wander: 0 }, face(id, look), o || {});
     e = mm.men[id] = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (!e) return null; if (o.calm !== false && e.scare) e.scare = function () {}; if (at.room) e.inAt = at; if (T.NAMES[id]) T.as[id] = e; return e;
   };
+  // somebody on a chair: `at` is where the feet are, facing away from the seat (js/motion.js, 'sit')
+  K.sitting = function (mm, id, at, look) {
+    at = K.at(at); var e = K.person(mm, id, at, look); if (!e) return null; e.pos.x = at.x; e.pos.z = at.z; e.home = { x: at.x, z: at.z }; e.rpos = e.pos.clone ? e.pos.clone() : { x: at.x, y: e.pos.y, z: at.z }; e.ryaw = at.yaw || 0; if (e.actor && e.actor.act) e.actor.act('sit', { fade: 0 }); return e;
+  };
   K.guard = function (mm, id, at, o) {
     var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z, yaw: at.yaw || 0 }; if (at.room) e.inAt = at; } return e;
   };

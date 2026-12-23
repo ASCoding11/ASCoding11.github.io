@@ -178,7 +178,7 @@
   };
   function renderSubs() {
     var l = H.lineNow, L = l && RP.settings.subtitles !== false ? [[l.name, l.text, l.via, l.who]] : H.subs.map(function (s) { var i = s.text.indexOf(': '), who = i > 0 && i < 18 ? s.text.slice(0, i) : ''; return [who && again(who), again(who ? s.text.slice(i + 2) : s.text)]; });
-    H.el.subs.innerHTML = L.map(function (s) { return '<div' + (s[3] === 'mara' || s[3] === 'jonah' ? ' class="' + s[3] + '"' : '') + '>' + (s[0] ? '<b>' + (s[2] && s[2] !== 'tape' ? RP.Icons.svg(s[2] === 'radio' ? 'horn' : 'phone') : '') + esc(s[0]) + '</b> ' : '') + '<span>' + esc(s[1]) + '</span></div>'; }).join('');
+    H.el.subs.innerHTML = L.map(function (s) { return '<div' + (s[3] === 'mara' || s[3] === 'jonah' ? ' class="' + s[3] + '"' : '') + '>' + (s[0] ? '<b>' + (s[2] && s[2] !== 'tape' ? RP.Icons.svg(s[2] === 'radio' || s[2] === 'loud' ? 'horn' : 'phone') : '') + esc(s[0]) + '</b> ' : '') + '<span>' + esc(s[1]) + '</span></div>'; }).join('');
   }
   // ---- an answer to give: 1 to 4, the cross of a gamepad, or a tap. js/talk.js counts the time and takes the keys
   var CROSS = ['left', 'up', 'right', 'down'];
