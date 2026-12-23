@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.177.3', title: 'Boostball\'s menu is ready to click sooner', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The menu no longer freezes for up to a second while the arena gets ready behind it.']},
     {date: '2026-12-23', version: '2.177.2', title: 'Blitzline: more points, fewer interceptions', kind: 'fix',
      tags: ['Blitzline'], items: [
       'More drives end in points: short games now average about 13 points, up from 10, and fewer go to overtime.',

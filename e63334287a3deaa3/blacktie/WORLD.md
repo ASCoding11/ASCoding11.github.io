@@ -47,7 +47,10 @@ things to use plainer shapes. They may change shapes only: a builder must use up
 stop people stay as they are, or the town would differ from one quality to the next. `tests/draw-check.js whole` checks that nothing goes missing.
 
 **Collision is separate from what is drawn.** `B.box(…, { collide })`, `W.addBox` and the heightfield are all that people, cars and
-bullets touch. `ramp` slopes a box's top, `deck: true` lets the path grid walk on it, `cover: true` offers it as cover. Plants never
+bullets touch. `ramp` slopes a box's top, `deck: true` lets the path grid walk on it, `cover: true` offers it as cover
+(a hiding place every 1.3 m along each side somebody can stand at). A floor laid over a hollow, such as a porch or a terrace on a slope, needs
+`deck: true`: the grid takes the land for the floor wherever the floor is more than 0.45 m above it, and closes the place to guards. The top of
+a hedge (`kind: 'hedge'`) is never a floor. Plants never
 collide; trunks, pots and big boulders have boxes of their own. `K.steps` are laid on the land and walked on as land; where such a flight stands
 clear of it, `K.holdSteps` (run at the end) gives it a sloping box to walk on.
 
@@ -104,7 +107,9 @@ no final pass.
   marksman). The garden falls to about 20 m; its north wall is 2.2 m high over the lemon terrace and can be climbed, with the service gate
   at x -172.6..-169.4. The first step counts you in above 19.5 m.
 - **Cathedral square:** the great stair's side walls and end piers are cover with sloping tops. The porch floor starts at the top step
-  (x 26.5): anything higher than 0.42 m there stops people.
+  (x 26.5): anything higher than 0.42 m there stops people. A wall and balustrades close its north edge and the end of its south one
+  (one could step off there and walk down under the slab). The square's cover (boxes, flower troughs, planters, urns on the stair)
+  stands where the three fights were measured; move a piece and measure again.
 - **The harbour and the far pier:** the launch lies at (30.2, 52) and (1361.9, 40), beside a gap in the railing; `V.near` boards a boat
   from up to 2.6 m above it.
 - **Second town:** the last leg of the chase goes on foot from the square (1458, -56) down the stair lane whose head is at (1452.4, -49.8).

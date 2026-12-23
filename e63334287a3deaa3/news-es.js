@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball's menu is ready to click sooner": "El menú de Boostball responde antes",
+    "Boostball": "Boostball",
+    "The menu no longer freezes for up to a second while the arena gets ready behind it.": "El menú ya no se congela hasta un segundo mientras el estadio se prepara detrás.",
     "Blitzline: more points, fewer interceptions": "Blitzline: más puntos, menos intercepciones",
     "More drives end in points: short games now average about 13 points, up from 10, and fewer go to overtime.": "Más ataques terminan en puntos: los partidos cortos ahora promedian unos 13 puntos, antes 10, y menos van a tiempo extra.",
     "The computer intercepts about half as many of your throws, and its runners gain real yards now, so watch the run.": "La computadora intercepta más o menos la mitad de tus pases que antes, y sus corredores ahora sí ganan yardas, así que cuidado con la carrera.",
