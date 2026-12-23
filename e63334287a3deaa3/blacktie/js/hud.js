@@ -172,6 +172,7 @@
     cls(c, 'on', true); H.cardT = secs || 5;
   };
   function renderSubs() {
+    H._subRect = null;
     H.el.subs.innerHTML = H.subs.map(function (s) {
       var i = s.text.indexOf(': '), who = i > 0 && i < 18 ? s.text.slice(0, i) : '';
       return '<div>' + (who ? '<b>' + esc(again(who)) + '</b>' + esc(again(s.text.slice(i + 2))) : esc(again(s.text))) + '</div>';
@@ -395,6 +396,7 @@
   }
   // Where the objective is: a gold diamond over it with the distance; off screen it waits at the edge with a pointer the
   // way to go, stepping round whatever is in the corners. Hidden once you are there and through a scope, faint while aiming.
+  function room(r) { var ui = RP.uiScale || 1; return [r.left - 22 * ui, r.top - 30 * ui, r.right + 22 * ui, r.bottom + 16 * ui]; }   // the diamond has its distance under it
   function marker(p) {
     var ob = RP.G.objPos, om = H.el.objMark, on = false;
     if (ob && p.alive && !RP.G.over && !RP.Cam.scoped) {
@@ -411,11 +413,13 @@
         var x = sw / 2 + ox, y = sh / 2 + oy;
         if (H._inCar !== !!p.vehicle) { H._inCar = !!p.vehicle; H._rects = null; }
         if (!H._rects) {   // measured once per window size and objective
-          H._rects = (RP.touch ? ['tl', 'bl', 'tWheel', 'tPause'] : ['tl', 'bl', 'br']).concat(p.vehicle ? 'speed' : []).map(function (id) { var r = $(id).getBoundingClientRect(); return [r.left - 16, r.top - 16, r.right + 16, r.bottom + 34]; });
+          H._rects = (RP.touch ? ['tl', 'bl', 'tWheel', 'tPause'] : ['tl', 'bl', 'br']).concat(p.vehicle ? 'speed' : []).map(function (id) { var r = $(id).getBoundingClientRect(); return room(r); });
           if (RP.touch) { var bk = 246 * (parseFloat(getComputedStyle(document.body).getPropertyValue('--k')) || 1); H._rects.push([sw - bk, sh - bk, sw + 99, sh + 99]); }   // the thumb's buttons
         }
-        for (var i = 0; i < H._rects.length; i++) {
-          var q = H._rects[i]; if (x < q[0] || x > q[2] || y < q[1] || y > q[3]) continue;
+        // and round the words somebody is saying, whenever they change
+        if (!H._subRect) { var sb = H.el.subs, s0 = sb.firstChild, u = [1e9, 0, 0, 0]; for (; s0; s0 = s0.nextSibling) { var sr = s0.getBoundingClientRect(); u = [Math.min(u[0], sr.left), u[1] || sr.top, Math.max(u[2], sr.right), sr.bottom]; } H._subRect = room({ left: u[0], top: u[1], right: u[2], bottom: u[3] }); }
+        for (var i = 0; i <= H._rects.length; i++) {
+          var q = H._rects[i] || H._subRect; if (x < q[0] || x > q[2] || y < q[1] || y > q[3]) continue;
           var up = y - q[1], dn = q[3] - y, lf = x - q[0], rt = q[2] - x; if (q[1] < mg) up = 1e9; if (q[3] > sh - mg) dn = 1e9; if (q[0] < mg) lf = 1e9; if (q[2] > sw - mg) rt = 1e9;
           var m = Math.min(up, dn, lf, rt); if (m === up) y = q[1]; else if (m === dn) y = q[3]; else if (m === lf) x = q[0]; else x = q[2];
         }

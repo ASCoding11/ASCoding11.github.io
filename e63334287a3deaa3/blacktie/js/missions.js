@@ -93,7 +93,7 @@
         enter: function (m) { spawnWave(m, 0); },
         check: function (m) { return waveDone(m, 0); } },
       { text: 'More of them from the main street', sub: 'Wave 2 of 3 · watch the cathedral porch', at: null, checkpoint: true,
-        enter: function (m) { spawnWave(m, 1); RP.AI.say(RP.G.guards[RP.G.guards.length - 1], 'flank'); },
+        enter: function (m) { spawnWave(m, 1); RP.AI.say(m.waveGuards[1][0], 'push'); },
         check: function (m) { return waveDone(m, 1); } },
       { text: 'The elite squad holds the steps', sub: 'Wave 3 of 3', at: V(19, -20, 9), checkpoint: true,
         enter: function (m) { spawnWave(m, 2); },

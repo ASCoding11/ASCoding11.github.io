@@ -435,7 +435,7 @@
       [[x0 - 0.3, y0], [x1 + 0.3, y1]].forEach(function (p) {
         var t = p[1] + 1.36; B.box('stone', p[0], g, z, 1.06, t - g, 1.06, 0, { col: wall, uvs: 1.5, ao: 0.2, cls: 'shell', noTop: true });
         K.run('dressed', K.rect(p[0], z, 1.06, 1.06), t - 0.02, fit(CORNICE, 0.34), base, { cls: 'shell' }); B.box('dressed', p[0], t + 0.1, z, 1.2, 0.1, 1.2, 0, { col: base, uvs: 2, ao: 0, cls: 'shell' });
-        urn({ x: p[0], z: z }, t + 0.2, 0.46, base); W.addBox({ x: p[0], z: z, y0: g, y1: t + 0.2, hx: 0.56, hz: 0.56, mat: 'stone', kind: 'wall', cover: true });
+        urn({ x: p[0], z: z }, t + 0.2, 0.46, base); W.addBox({ x: p[0], z: z, y0: t + 0.2, y1: t + 1.05, hx: 0.27, hz: 0.27, mat: 'stone', kind: 'pot' }); W.addBox({ x: p[0], z: z, y0: g, y1: t + 0.2, hx: 0.56, hz: 0.56, mat: 'stone', kind: 'wall', cover: true });
       });
     });
   };

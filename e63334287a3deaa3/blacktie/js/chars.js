@@ -57,7 +57,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var ASSETS = 'assets/', VERSION = '2', ANIM_VERSION = '2';
+  var ASSETS = 'assets/', VERSION = '3', ANIM_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -423,15 +423,26 @@
   var FULL_META = { sitIdle: { upper: true, keep: true, seat: true }, hit: { keep: true, wMax: 0.8 } };
 
   // ------------------------------------------------------------------ the actor
+  // Who comes next is dealt like cards: everyone in the list has their turn before anyone comes round again. (Picked
+  // freely, three women in the same purple top stood side by side.)
+  var DEALT = {};
+  function deal(key, list) {
+    var d = DEALT[key], was = d && d.was;
+    if (!d || !d.length) {
+      d = DEALT[key] = list.slice(); for (var i = d.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = d[i]; d[i] = d[j]; d[j] = t; }
+      if (d[d.length - 1] === was) d.unshift(d.pop());
+    }
+    return (d.was = d.pop());
+  }
   function Actor(kind, opts) {
     opts = opts || {};
-    var list = KINDS[kind] || [kind]; if (!TEMPLATES[list[0]]) list = KINDS.guest;
-    var name = opts.body || list[Math.floor(Math.random() * list.length)]; if (!TEMPLATES[name]) name = list[0]; var def = BODIES[name], tpl = TEMPLATES[name];
+    var list = KINDS[kind] || [kind]; if (!TEMPLATES[list[0]]) { list = KINDS.guest; kind = 'guest'; }
+    var name = opts.body || deal(kind, list); if (!TEMPLATES[name]) name = list[0]; var def = BODIES[name], tpl = TEMPLATES[name];
     this.kind = kind; this.body = name; this.def = def;
     this.root = new T.Group();
     var model = this.model = T.SkeletonUtils.clone(tpl);
     this.root.add(model);
-    var bones = this.bones = {}, meshes = this.meshes = [], tn = def.tints || TINTS, tint = def.civ ? opts.tint || tn[Math.floor(Math.random() * tn.length)] : null;
+    var bones = this.bones = {}, meshes = this.meshes = [], tn = def.tints || TINTS, tint = def.civ ? opts.tint || deal('tint ' + name, tn) : null;
     model.traverse(function (o) {
       if (o.isBone) bones[o.name] = o;
       if (!o.isMesh) return;
@@ -677,7 +688,7 @@
       this.root.add(obj);
     }
   };
-  // a long gun slung across the back: butt behind the right hip, muzzle up over the left shoulder blade. It is placed
+  // a long gun slung down the back: butt behind the right hip, muzzle by the left shoulder. It is placed
   // every frame in the torso's own frame (up: pelvis to chest; across: shoulder to shoulder; out: behind the back),
   // so it lies on the back in any pose (a crouch, a lean, a fall), whatever the clips do to the spine bones.
   // (spine_03 sits mid-back, about 0.68 of the height; the shoulder joints give the across direction)
@@ -687,10 +698,13 @@
     if (this._back) { this._back.parent && this._back.parent.remove(this._back); this._back = null; }
     if (!id || !this.bones.spine_03 || !this.bones.upperarm_l) return;
     var m = RP.Weapons.model(id); if (!m) return;
+    if (!SPAN[id]) { m.updateMatrixWorld(true); var bx = new T.Box3().setFromObject(m); SPAN[id] = [bx.min.z, bx.max.z]; }
+    this._backMid = (SPAN[id][0] + SPAN[id][1]) / 2; this._backHalf = (SPAN[id][1] - SPAN[id][0]) / 2;
     this.root.add(m); this._back = m;
     this._placeBack();
     if (m.userData.far && RP.GunModels) RP.GunModels.setFar(m, this.lodLevel || 0);
   };
+  var SPAN = {};   // how far each gun reaches behind and in front of its grip
   var _bu = new T.Vector3(), _bl = new T.Vector3(), _bf = new T.Vector3(), _bp = new T.Vector3(), _bz = new T.Vector3(), _by = new T.Vector3(), _bx = new T.Vector3(), _bm = new T.Matrix4();
   AP._placeBack = function () {
     var b = this.bones, g = this._back;
@@ -699,12 +713,12 @@
     b.upperarm_l.getWorldPosition(_bl); b.upperarm_r.getWorldPosition(_bf); _bl.sub(_bf);                       // across, to the left
     _bf.crossVectors(_bl, _bu).normalize(); _bl.crossVectors(_bu, _bf).normalize();                              // forward; square
     // barrel up and to the left; the gun's top faces out from the back
-    _bz.copy(_bl).multiplyScalar(0.6).addScaledVector(_bu, 0.8).normalize();
+    _bz.copy(_bl).multiplyScalar(0.45).addScaledVector(_bu, 0.89).addScaledVector(_bf, 0.07).normalize();
     _by.copy(_bf).negate(); _bx.crossVectors(_by, _bz).normalize(); _by.crossVectors(_bz, _bx);
-    // the grip a hand right of the spine at mid-back, so the stock rides over the right hip and the muzzle shows over
-    // the left shoulder, the gun a hand's breadth off the back
-    var h = this.height || 1.8;
-    _bp.addScaledVector(_bu, -0.02 * h).addScaledVector(_bl, -0.1).addScaledVector(_bf, -0.075 * h);
+    // The middle of the gun lies on the spine, a hand's breadth off the back, and only as high as brings the muzzle to
+    // the top of the shoulder: any higher and, with the camera over that shoulder, the barrel stood next to the crosshair.
+    var h = this.height || 1.8, up = M.clamp(0.185 * h - 0.89 * this._backHalf, -0.095 * h, -0.01 * h);
+    _bp.addScaledVector(_bu, up).addScaledVector(_bz, -this._backMid).addScaledVector(_bf, -0.075 * h);
     _bm.makeBasis(_bx, _by, _bz).setPosition(_bp).premultiply(_m.copy(this.root.matrixWorld).invert());
     _bm.decompose(g.position, g.quaternion, _bx); g.updateMatrixWorld(true);
   };

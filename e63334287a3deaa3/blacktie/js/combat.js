@@ -100,7 +100,7 @@
         end = origin.clone().addScaledVector(d, Math.min(maxT, 220));
         last = { point: end };
       }
-      if (p === 0 || Math.random() < 0.3) RP.FX.tracer(origin, end);
+      if (p === 0) RP.FX.tracer(origin, end, shooter);
       var pl = RP.G.player;
       if (p === 0 && shooter === pl && RP.AI.nearMiss) RP.AI.nearMiss(origin, d, end.distanceTo(origin));   // (a guard it goes past, or lands by, ducks or wakes up)
       // near-miss: a crack past the player's head
