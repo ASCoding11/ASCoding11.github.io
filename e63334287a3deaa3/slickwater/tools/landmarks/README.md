@@ -5,6 +5,9 @@
 
 They need Python 3 with `numpy` and `shapely`.
 
+- `tiers.py` makes clean outlines, tier by tier, for `js/city/landmarks/mideast-data.js` from `mideast.json`
+- `mend.py` puts back walls that the tiles lack (see its first lines); it only writes to a folder you name
+
 - `highline.py` the High Line's middle line and outline from the City's parks data (needs pyproj)
 - `under.py` what lies under each East River bridge, metre by metre: land, water or no data (where its towers and piers can stand)
 - `onroad.py` which of the City's buildings stand through a bridge's or viaduct's deck (they are cut in `js/city/bridges.js`)

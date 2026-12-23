@@ -58,7 +58,7 @@
   // ------------------------------------------------------------------ Church of the Incarnation (1864), Union League Club (1931), 3 Park Avenue (1973)
   S('brown', { kind: 5, bay: 4.6, fh: 8, w: 1.5, h: 4.8, sill: 1.6, n: 1, dep: 0.4, px: 1, py: 4, tex: 'stone', wall: '#7c6352', mu: '#4b3f36', jw: 0.9, jh: 0.42, bl: 0, e: 1.2, lit: 2, gl: '#b9a4d0' }); S('brownP', { kind: 0, jw: 0, jh: 0 }, 'brown');
   L.add('incarnation', {
-    x: 770, z: 768, near: 170, local: true, cut: [[769.9, 767.9, 3]],
+    x: 770, z: 767, near: 170, local: true, cut: [[769.9, 767.9, 3]],
     shell: function (k) {
       var P = D.incarnation[0][2], x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, i; for (i = 0; i < P.length; i += 2) { x0 = Math.min(x0, P[i]); x1 = Math.max(x1, P[i]); z0 = Math.min(z0, P[i + 1]); z1 = Math.max(z1, P[i + 1]); } var zm = (z0 + z1) / 2, w = Math.min(8, (z1 - z0) / 2 - 0.4); k.prism(P, 0, 9, 'brown', { fl: 1 }); k.cap(L.wound(P), 9, 'slate'); k.at(0, zm, 0); k.gable(x0, x1, -w, w, 9, 19, 'slate', 'brownP', 0.3); k.at();
       E.front(k, 'w', x0, zm); k.face(-w, 0, w, 0, 0, [0, 0, 2 * w, 0, 2 * w, 9, w, 19.6, 0, 9], [k.arch(w, 0, 2.6, 2.6, 10), k.arch(w, 6.6, 4, 3.6, 12)], 'brownP', { off: 0.4, deep: 0.3, fill: 'stained', noFoot: true }); k.at(); var tx = x0 + 3, tz = z0 + 3; k.box(tx, tz, 6, 6, 0, 24, 'brown', { fl: 3 }); k.lathe(tx, tz, [[3.3, 24], [0.3, 49], [0.1, 51]], 8, 'brownP', { flat: true, turn: PI / 8 }); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { k.lathe(tx + c[0] * 2.7, tz + c[1] * 2.7, [[0.6, 24], [0, 28]], 4, 'brownP', { flat: true, turn: PI / 4 }); });
@@ -78,13 +78,13 @@
   });
 
   // ------------------------------------------------------------------ Fred F. French Building (1927)
-  S('ffr', { kind: 1, bay: 2.75, fh: 3.35, w: 1.25, h: 1.8, sill: 0.85, n: 1, dep: 0.24, px: 1, py: 2, tex: 'brick', wall: '#a5795a', sp: '#8c5b42', mu: '#45443f', bl: 0.45, e: 1 }); S('ffrP', { kind: 0 }, 'ffr');
-  S('faiG', { kind: 0, tex: 'stucco', wall: '#3f7d5f', rough: 0.22, grit: 0.5 }); S('faiR', { wall: '#a8432f' }, 'faiG'); S('faiY', { wall: '#d9a441' }, 'faiG'); S('faiB', { wall: '#26221f' }, 'faiG'); S('faiC', { wall: '#d6c8a4' }, 'faiG'); S('faiL', { wall: '#78a7b5' }, 'faiG');
+  S('ffr', { kind: 1, bay: 2.75, fh: 3.35, w: 1.25, h: 1.8, sill: 0.85, n: 1, dep: 0.24, px: 1, py: 2, tex: 'brick', wall: '#94705a', sp: '#7c5442', mu: '#45443f', bl: 0.45, e: 1 }); S('ffrP', { kind: 0 }, 'ffr');
+  S('faiG', { kind: 0, tex: 'stucco', wall: '#3f7d5f', rough: 0.22, grit: 0.5 }); S('faiR', { wall: '#a8432f' }, 'faiG'); S('faiY', { wall: '#c08d3c' }, 'faiG'); S('brzF', { kind: 0, tex: 'stucco', wall: '#7d6035', metal: 0.5, rough: 0.4, grit: 0.5 }); S('faiB', { wall: '#26221f' }, 'faiG'); S('faiC', { wall: '#d6c8a4' }, 'faiG'); S('faiL', { wall: '#78a7b5' }, 'faiG');
   L.add('fredFrench', {
     x: 628, z: -31, near: 210, high: 50, cut: [[627.6, -28.4, 3]],
     shell: function (k) {
       var T = D.fredFrench; E.stack(k, T, function (a, b) { return a < 1 ? ['ffr', { b: 13.4 }] : a > 113 ? 'ffrP' : 'ffr'; }); var P = L.wound(T[0][2]); k.prism(L.grow(P, 0.08), 0, 12.6, 'baseL', { fl: 2 }); k.cornice(P, 12.4, [[0, 0], [0.4, 0.2], [0.4, 0.8], [0, 1]], 'faiY');
-      T.forEach(function (t) { if (t[1] > 38 && t[1] < 122) { var Q = L.wound(t[2]); k.cornice(Q, t[1] - 0.9, [[0.02, 0], [0.12, 0], [0.12, 0.5]], 'faiR'); k.cornice(Q, t[1] - 0.4, [[0.12, 0], [0.12, 0.6]], 'faiY'); k.cornice(Q, t[1] + 0.2, [[0.12, 0], [0.12, 0.9], [-0.35, 0.9], [-0.35, 0]], 'faiB'); } });
+      T.forEach(function (t) { if (t[1] > 38 && t[1] < 122) { var Q = L.wound(t[2]); k.cornice(Q, t[1] - 0.9, [[0.1, 0], [0.1, 0.5]], 'faiR'); k.cornice(Q, t[1] - 0.4, [[0.1, 0], [0.1, 0.6]], 'faiY'); k.cornice(Q, t[1] + 0.2, [[0.1, 0], [0.1, 0.9], [-0.35, 0.9]], 'faiB'); } });
       // the head: glazed tiles on all four sides, a rising sun between two beasts, beehives
       k.flood = ['#ffe3ae', 0.9, 1.1, 108, 132]; var c = [626.6, -31.4]; [['n', 0, -37.5, 24.4], ['s', 0, -25.3, 24.4]].forEach(function (f) {
         E.front(k, f[0], c[0], f[2], 0); var w = f[3] / 2, z = 0.12, i; k.quad([-w, 114.4, z], [w, 114.4, z], [w, 121.6, z], [-w, 121.6, z], 'faiG'); k.quad([-w + 0.7, 115.2, z + 0.05], [w - 0.7, 115.2, z + 0.05], [w - 0.7, 120.9, z + 0.05], [-w + 0.7, 120.9, z + 0.05], 'faiC');
@@ -93,7 +93,7 @@
       }); [['w', 614.4, -31.4], ['e', 644.3, -31.4]].forEach(function (f) { E.front(k, f[0], f[1], f[2]); k.quad([-5.6, 114.4, 0.12], [5.6, 114.4, 0.12], [5.6, 121.6, 0.12], [-5.6, 121.6, 0.12], 'faiG'); for (var i = -2; i < 3; i++) k.quad([i * 2 - 0.6, 115.2, 0.2], [i * 2 + 0.6, 115.2, 0.2], [i * 2 + 0.6, 120.8, 0.2], [i * 2 - 0.6, 120.8, 0.2], i & 1 ? 'faiY' : 'faiR'); }); k.at(); k.cornice(R(614.4, -37.5, 644.3, -25.3), 121.4, [[0, 0], [0.4, 0.1], [0.4, 0.9], [-0.4, 0.9]], 'faiY'); k.cornice(R(614.4, -37.5, 638.8, -25.3), 128, [[0, 0], [0.3, 0.1], [0.3, 0.9], [-0.4, 0.9]], 'faiR'); k.flood = null; E.solid(k, T, 90);
     },
     detail: function (k) {
-      E.front(k, 'w', 598.3, -27.8); portal(k, 0, 5, 7.4, 8.6, 12.4, 'faiY', { arch: true, off: 0.45, door: 'door' }); for (var i = 0; i < 7; i++) { k.box(-3.6, 0.5, 0.9, 0.2, 0.6 + i * 1.5, 1.5 + i * 1.5, i & 1 ? 'faiB' : 'faiG', { plain: true }); k.box(3.6, 0.5, 0.9, 0.2, 0.6 + i * 1.5, 1.5 + i * 1.5, i & 1 ? 'faiB' : 'faiG', { plain: true }); } shops(k, -11.4, -4.8, 6.6, 5); shops(k, 4.8, 11.4, 6.6, 5); E.front(k, 's', 629, -16.1); shops(k, -29, 28, 5.6, 5, 'clothG');
+      E.front(k, 'w', 598.3, -27.8); portal(k, 0, 5, 7.4, 8.6, 12.4, 'brzF', { arch: true, off: 0.45, door: 'door' }); for (var i = 0; i < 7; i++) { k.box(-3.6, 0.5, 0.9, 0.2, 0.6 + i * 1.5, 1.5 + i * 1.5, i & 1 ? 'faiB' : 'faiG', { plain: true }); k.box(3.6, 0.5, 0.9, 0.2, 0.6 + i * 1.5, 1.5 + i * 1.5, i & 1 ? 'faiB' : 'faiG', { plain: true }); } shops(k, -11.4, -4.8, 6.6, 5); shops(k, 4.8, 11.4, 6.6, 5); E.front(k, 's', 629, -16.1); shops(k, -29, 28, 5.6, 5, 'clothG');
     }
   });
 
@@ -109,7 +109,7 @@
   });
 
   // ------------------------------------------------------------------ the department store by the cathedral (1924): "Ansel & Vane"
-  S('saks', { kind: 1, bay: 5.05, fh: 4.75, w: 1.75, h: 2.7, sill: 1, n: 1, dep: 0.4, px: 2, py: 3, tex: 'stone', wall: '#c3b8a2', mu: '#45413a', jw: 1.6, jh: 0.75, bl: 0.25, e: 2 }); S('saksB', { wall: '#a9977f', tex: 'brickbuff', jw: 0, jh: 0 }, 'saks'); S('storeW', { kind: 1, bay: 4.4, fh: 4.4, w: 4.1, h: 3.9, sill: 0.3, n: 1, dep: 0.25, px: 1, py: 1, fr: 0.07, tex: 'stucco', wall: '#6d5a38', mu: '#8a7244', metal: 0.6, bl: 0, e: 0, lit: 12, f0: 0.06 });
+  S('saks', { kind: 1, bay: 5.05, fh: 4.75, w: 1.75, h: 2.7, sill: 1, n: 1, dep: 0.4, px: 2, py: 3, tex: 'stone', wall: '#b3a893', mu: '#45413a', jw: 1.6, jh: 0.75, bl: 0.25, e: 2 }); S('saksB', { wall: '#a9977f', tex: 'brickbuff', jw: 0, jh: 0 }, 'saks'); S('storeW', { kind: 1, bay: 4.4, fh: 4.4, w: 4.1, h: 3.9, sill: 0.3, n: 1, dep: 0.25, px: 1, py: 1, fr: 0.07, tex: 'stucco', wall: '#6d5a38', mu: '#8a7244', metal: 0.6, bl: 0, e: 0, lit: 12, f0: 0.06 });
   L.add('saks', {
     x: 629, z: -364, near: 210, cut: [[634.3, -360, 3]],
     shell: function (k) {
@@ -157,7 +157,7 @@
 
   // ------------------------------------------------------------------ the Look Building (1950): white bands round the corners
   S('look', { kind: 1, bay: 1.42, fh: 3.28, w: 1.42, h: 1.55, sill: 0.95, n: 1, mw: 0.09, dep: 0.12, px: 1, py: 1, fr: 0.05, tex: 'brickbuff', wall: '#d3cfc4', mu: '#77797a', bl: 0.35, e: 0, grit: 0.5 }); S('lookP', { kind: 0 }, 'look');
-  L.add('madison488', { x: 708, z: -519, near: 170, high: 40, cut: [[710.2, -519.8, 3]], shell: function (k) { var T = D.madison488.map(function (t) { return [t[0], t[1], E.round(t[2], 4, 4, function (x) { return x > 690; })]; }); E.stack(k, T, function (a, b) { return a < 1 ? ['look', { b: 6 }] : a > 74 ? 'lookP' : 'look'; }, { par: 'lookP' }); k.prism(L.grow(T[0][2], 0.05), 0, 6, 'storeW', { fl: 1, plain: false }); k.cornice(T[0][2], 5.8, [[0, 0], [0.7, 0], [0.7, 0.4], [0, 0.4]], 'chrome'); E.solid(k, D.madison488); }, detail: function (k) { E.front(k, 'e', 726.1, -523); E.doors(k, 0, 5, 3.2, 'glassDoor', 0.12); E.canopy(k, 0, 7, 2, 4.2, 'chrome', { t: 0.3 }); } });
+  L.add('madison488', { x: 708, z: -519, near: 170, local: true, high: 40, cut: [[710.2, -519.8, 3]], shell: function (k) { var T = D.madison488.map(function (t) { return [t[0], t[1], E.round(t[2], 4, 4, function (x) { return x > 690; })]; }); E.stack(k, T, function (a, b) { return a < 1 ? ['look', { b: 6 }] : a > 74 ? 'lookP' : 'look'; }, { par: 'lookP' }); k.prism(L.grow(T[0][2], 0.05), 0, 6, 'storeW', { fl: 1, plain: false }); k.cornice(T[0][2], 5.8, [[0, 0], [0.7, 0], [0.7, 0.4], [0, 0.4]], 'chrome'); E.solid(k, D.madison488); }, detail: function (k) { E.front(k, 'e', 726.1, -523); E.doors(k, 0, 5, 3.2, 'glassDoor', 0.12); E.canopy(k, 0, 7, 2, 4.2, 'chrome', { t: 0.3 }); } });
 
   // ------------------------------------------------------------------ St Regis (1904)
   S('reg', { kind: 1, bay: 3.3, fh: 4.1, w: 1.35, h: 2.6, sill: 0.8, n: 1, dep: 0.32, px: 2, py: 2, tex: 'stone', wall: '#c5bba7', mu: '#4b463e', bl: 0.35, e: 1.3, jw: 0, jh: 0.68 }); S('regD', { kind: 5, bay: 3.3, fh: 5, w: 1.3, h: 2.8, sill: 0.8, n: 1, dep: 0.3, tex: 'stucco', wall: '#6b7f76', mu: '#4b463e', bl: 0.3, e: 1.2 });
@@ -196,7 +196,7 @@
   });
 
   // ------------------------------------------------------------------ 590 Madison (1983): a wedge of dark green stone and glass hanging over its corner
-  S('ibm', { kind: 1, bay: 60, fh: 3.95, w: 59.9, h: 1.95, sill: 1, n: 40, mw: 0.04, dep: 0.04, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#46514b', mu: '#2c3330', gl: '#a9c2b6', f0: 0.16, bl: 0.2, e: 0, rough: 0.25, grit: 0.4, lit: 0.9 }); S('ibmP', { kind: 0, jw: 1.5, jh: 0.98 }, 'ibm'); S('atri', { kind: 1, bay: 1.5, fh: 1.5, w: 1.44, h: 1.44, sill: 0.03, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#cfd5d3', mu: '#d6dbd9', gl: '#cfe6da', bl: 0, e: 0, f0: 0.1, lit: 6, grit: 0.1 });
+  S('ibm', { kind: 1, bay: 1.5, fh: 3.95, w: 1.5, h: 1.95, sill: 1, n: 1, mw: 0.04, dep: 0.04, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#46514b', mu: '#2c3330', gl: '#a9c2b6', f0: 0.16, bl: 0.2, e: 0, rough: 0.25, grit: 0.4, lit: 0.9 }); S('ibmP', { kind: 0, jw: 1.5, jh: 0.98 }, 'ibm'); S('atri', { kind: 1, bay: 1.5, fh: 1.5, w: 1.44, h: 1.44, sill: 0.03, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#cfd5d3', mu: '#d6dbd9', gl: '#cfe6da', bl: 0, e: 0, f0: 0.1, lit: 6, grit: 0.1 });
   L.add('madison590', {
     x: 696, z: -922, near: 190, high: 60, cut: [[700.1, -924.2, 3]],
     shell: function (k) {
@@ -251,7 +251,7 @@
   S('fsn', { kind: 1, bay: 3.05, fh: 3.5, w: 1.45, h: 2.1, sill: 0.8, n: 1, dep: 0.4, px: 1, py: 1, tex: 'stone', wall: '#cbbfa6', mu: '#4b463e', bl: 0.4, e: 1.6, jw: 1.5, jh: 0.87 }); S('fsnP', { kind: 0 }, 'fsn');
   L.add('east57_57', {
     x: 817, z: -1013, near: 170, high: 60, cut: [[815.6, -1008.9, 3]],
-    shell: function (k) { var T = D.east57_57; E.stack(k, T, function (a, b) { return a < 1 ? ['fsn', { b: 14 }] : 'fsn'; }, { par: 'limeP', ph: 1.4 }); k.flood = ['#ffe9c4', 1.1, 0.9, 150, 214]; T.forEach(function (t) { if (t[0] < 100) return; var P = L.wound(t[2]), i; for (i = 0; i < P.length; i += 2) if (i % 6 === 0) k.lathe(P[i], P[i + 1], [[0.9, t[1] - 1], [0.9, t[1] + 2.6], [0, t[1] + 4]], 4, 'limeP', { flat: true, turn: PI / 4 }); }); k.flood = null; E.solid(k, T, 190); },
+    shell: function (k) { var T = D.east57_57; E.stack(k, T, function (a, b) { return a < 1 ? ['fsn', { b: 14 }] : 'fsn'; }, { par: 'limeP', ph: 1.4, thin: 1 }); k.flood = ['#ffe9c4', 1.1, 0.9, 150, 214]; T.forEach(function (t) { if (t[0] < 100) return; var P = L.wound(t[2]), i; for (i = 0; i < P.length; i += 2) if (i % 6 === 0) k.lathe(P[i], P[i + 1], [[0.9, t[1] - 1], [0.9, t[1] + 2.6], [0, t[1] + 4]], 4, 'limeP', { flat: true, turn: PI / 4 }); }); k.flood = null; E.solid(k, T, 190); },
     detail: function (k) { E.front(k, 's', 817, -982.6); k.at(817, zMax(D.east57_57[0][2]), 0); portal(k, 0, 7, 8.4, 16, 13.4, 'fsnP', { off: 1.2, glass: 'walGr' }); E.canopy(k, 0, 9, 4, 4.6, 'brass', { t: 0.6 }); E.disc(k, 0, 11, 1.3, 1.1, 'blackstone'); [-6, 6].forEach(function (x) { k.box(x, 2, 0.9, 0.9, 2.2, 4.4, 'glow', { plain: true }); }); }
   });
   function zMax(P) { var z = -1e9; for (var i = 1; i < P.length; i += 2) z = Math.max(z, P[i]); return z; }

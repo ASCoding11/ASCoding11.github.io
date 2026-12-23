@@ -242,6 +242,204 @@
 ]
 },
 {
+"area": "midtown east",
+"name": "Park Avenue from 52nd, downtown",
+"at": [
+894,
+3,
+-565,
+180,
+12
+]
+},
+{
+"area": "midtown east",
+"name": "The bronze tower and its fountains",
+"at": [
+906,
+1.7,
+-690,
+60,
+14
+]
+},
+{
+"area": "midtown east",
+"name": "42nd Street from Third Avenue, uptown side",
+"at": [
+1230,
+1.7,
+232,
+270,
+14
+]
+},
+{
+"area": "midtown east",
+"name": "The bridge over 42nd Street",
+"at": [
+1500,
+1.7,
+232,
+90,
+12
+]
+},
+{
+"area": "midtown east",
+"name": "The newspaper tower and its globe",
+"at": [
+1290,
+1.7,
+238,
+150,
+16
+]
+},
+{
+"area": "midtown east",
+"name": "The store with ten flags",
+"at": [
+572,
+1.7,
+-364,
+90,
+14
+]
+},
+{
+"area": "midtown east",
+"name": "The glass cube and the hotel clock",
+"at": [
+570,
+1.7,
+-1140,
+115,
+18
+]
+},
+{
+"area": "midtown east",
+"name": "The jeweller's clock at 57th",
+"at": [
+572,
+1.7,
+-938,
+90,
+10
+]
+},
+{
+"area": "midtown east",
+"name": "The brownstone court on Madison",
+"at": [
+738,
+1.7,
+-444,
+90,
+14
+]
+},
+{
+"area": "midtown east",
+"name": "The arch at 55th and Madison",
+"at": [
+740,
+1.7,
+-780,
+350,
+24
+]
+},
+{
+"area": "midtown east",
+"name": "The tower on four legs",
+"at": [
+1050,
+1.7,
+-615,
+40,
+26
+]
+},
+{
+"area": "midtown east",
+"name": "The striped synagogue",
+"at": [
+1056,
+1.7,
+-775,
+262,
+20
+]
+},
+{
+"area": "midtown east",
+"name": "The red oval tower",
+"at": [
+1200,
+1.7,
+-640,
+40,
+22
+]
+},
+{
+"area": "midtown east",
+"name": "The little brick saloon",
+"at": [
+1205,
+1.7,
+-803,
+70,
+8
+]
+},
+{
+"area": "midtown east",
+"name": "The green and white steakhouse",
+"at": [
+1205,
+1.7,
+-318,
+50,
+8
+]
+},
+{
+"area": "midtown east",
+"name": "The store at 59th and Lexington",
+"at": [
+1045,
+1.7,
+-1130,
+55,
+15
+]
+},
+{
+"area": "midtown east",
+"name": "The red cabins to the island",
+"at": [
+1440,
+20,
+-1215,
+95,
+14
+]
+},
+{
+"area": "midtown east",
+"name": "The plaza beside the terminal",
+"at": [
+832,
+1.7,
+232,
+0,
+6
+]
+},
+{
 "area": "flatiron, gramercy, chelsea",
 "name": "Flatiron",
 "at": [
