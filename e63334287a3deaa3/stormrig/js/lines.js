@@ -93,9 +93,12 @@
     c2_36: ['mor', 'Kit! The whole level is flooding!'],
     c2_37: ['kit', 'Good. I could do with the water.'],
     c2_38: ['kit', 'One boiler. One shaft. Straight up.'],
+    c2_39: ['wr', 'Can you hear a kettle?'],
     c2_40: ['kit', 'Too high. Far too high.'],
     c2_41: ['kit', "It's not burning me. It's filling up."],
+    c2_43: ['kit', "That's my lifeboat."],
     c2_42: ['mor', 'There! In the water! Get a line on him!'],
+    c2_44: ['jago', "He's got one on us!"],
 
     // ================================================================ 3 The Penny Light
     c3_01: ['tern', 'Attention all shipping. This is the general forecast from the Penny Light, read to nobody, as usual.'],

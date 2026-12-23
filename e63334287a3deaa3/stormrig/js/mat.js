@@ -126,6 +126,9 @@
     });
   };
 
+  // a world that will be wanted soon: its files are fetched now and wait in the browser's own store
+  Mt.warm = function (name) { ['.json', '.glb.gz', '.hf.webp', '.sea.webp', '.vol.webp'].forEach(function (e) { fetch(url + name + e).then(function (r) { return r.arrayBuffer(); }).catch(function () {}); }); };
+
   // ---------------------------------------------------------------- a world file: <name>.glb (still pieces, moving pieces), .json (collision, places, lamps)
   Mt.level = function (name, prog) {
     prog = prog || function () {}; var out = { root: new T.Group(), dyn: {}, fine: [], still: [], rock: [], data: null }, u = url + name;

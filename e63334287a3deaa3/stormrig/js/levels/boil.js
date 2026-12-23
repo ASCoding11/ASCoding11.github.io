@@ -3,6 +3,7 @@
  * sea, and up the shaft on one boiler of steam. The same mine as chapter 1 (levels/mine.js has what the two share).
  *
  *   save points: 1 the haulage way · 2 the cells are open · 3 the iron door · 4 the great stope · 5 the Hermit · 6 the sea is in
+ *   · 7 the top of the shaft (levels/crown.js)
  */
 (function () {
   'use strict';
@@ -12,6 +13,7 @@
   function away(m) { if (m && !m.gone) { m.dispose(); m.gone = true; } }
 
   Lv[2] = function () {
+    if (SR.Menu.cp >= 7) return Lv._crown();
     var P, h = null, kos = 0, men = [], den, jago, tam, mor, riders = [], cage = null, bottles = [], sea = null, shaft = null, lampK = .28, L = Lv._mine({ begin: begin, step: step, draw: draw, end: end, level: { people: ['hand', 'lampman', 'stoker', 'foreman', 'morwenna', 'denzil', 'jago', 'tamsin'], rigs: ['kettle', 'props', 'hermit'] } });
 
     // ---------------------------------------------------------------- things that break
@@ -116,6 +118,7 @@
 
     // ---- the Hermit
     function* hermit() {
+      SR.Mat.warm('coast');
       var s = L.spots.hermit, f; h = SR.Hermit(s[0] + 3.4, s[2] - 2.4, { yaw: Math.PI + .5, hush: true, onDie: function () { L.dead = true; } }); lamps(.85); men.forEach(function (m) { if (!m.alive && m.goneT > 6) m.goneT = 6; });
       yield* scene(function* () {
         f = SR.Foes.friend('foreman', 4.6, null, 72.2, { yaw: 2.6, say: 'fore' }); f.watch = P.pos; P.place(9.0, null, 52.0, .1); shot(vec(6.0, 1.5, 70.0), X.head(f, -.05), 34); yield say('c2_30'); f.watch = null; f.go(-6, 67, 4.4, .5); shot(vec(10.6, .75, 65.4), vec(16.2, 2.7, 68.6), 50); yield .45; h.eye = 1.6; snd('hermitDoor'); yield .5; h.hush = false; h.go('rise'); h.struck = true; at('hermitRoar', h.c); yield 1.1; drift(vec(6.6, 2.0, 49.6), vec(6.2, 2.4, 49.2), vec(14, 3, 66), vec(14, 3.2, 64), 3, 52); say('c2_31'); yield 1.9; h.hush = false; h.go('sleep'); h.go('stalk');
@@ -138,7 +141,7 @@
     function* up() {
       if (!sea) { flood(vec(28.6, 4.2, 57.0)); sea.y = .3; lamps(.8); } if (SR.Audio) { SR.Audio.through('mor', 'horn'); SR.Audio.heat(.7); } say('c2_36'); say('c2_37'); goal('Get under the shaft', vec(10, 1.6, 63.5)); yield near(10, 63.5, 1.25); goal(null); P.frozen = true; P.god = true; for (var n in P.can) P.can[n] = false; P.place(10, null, 63.5, P.yaw); say('c2_38'); SR.Hud.tip('Hold {jump} to fill the boiler', 20); var k = 0, tk = 0; P.steam = 0;
       yield function (dt) { var on = SR.In.down('jump') || SR.In.down('use') || SR.In.down('fire'); k = M.sat(k + (on ? dt / 3 : -dt * .25)); P.steam = k; Cam.shake(on ? .035 * k * 2 : 0); if (on && Math.random() < .5 + k) { P0.set(M.rnd(-1, 1), .3, M.rnd(-1, 1)).add(P.pos); F.steam(P0.x, P0.y, P0.z, P1.set(M.rnd(-2, 2), 3 + 5 * k, M.rnd(-2, 2)), 1, 1); } tk -= dt; if (on && tk <= 0) { tk = .5 - .3 * k; snd('jobTick', { rate: .7 + .7 * k }); } return k >= 1; };
-      SR.Hud.tip(null); snd('whistle', { rate: 1.2 }); snd('shaftGo'); Cam.shake(.9); SR.hitstop(.08); for (var i = 0; i < 40; i++) { var a = Math.random() * 6.28; F.steam(P.pos.x, P.pos.y + .3, P.pos.z, P1.set(Math.cos(a) * 12, M.rnd(0, 3), Math.sin(a) * 12), 1.7, 1); } F.boom(P.pos, 4, { noMark: true }); shaft = { t: 0, v: 5, y: P.pos.y, x: 0, z: 0, hit: 0, rocks: [], next: .8 }; if (SR.Audio) shaft.loop = SR.Audio.loop('shaftLoop'); SR.Hud.tip('{move} to steer. Mind the falling timber', 4); yield function () { return shaft.y > 45; }; SR.R.flash.set(6, 7, 9); snd('lightningBig'); yield SR.fade(1, .16); yield .5; SR.Menu.done([['Knocked cold', kos]]);
+      SR.Hud.tip(null); snd('whistle', { rate: 1.2 }); snd('shaftGo'); Cam.shake(.9); SR.hitstop(.08); for (var i = 0; i < 40; i++) { var a = Math.random() * 6.28; F.steam(P.pos.x, P.pos.y + .3, P.pos.z, P1.set(Math.cos(a) * 12, M.rnd(0, 3), Math.sin(a) * 12), 1.7, 1); } F.boom(P.pos, 4, { noMark: true }); shaft = { t: 0, v: 5, y: P.pos.y, x: 0, z: 0, hit: 0, rocks: [], next: .8 }; if (SR.Audio) shaft.loop = SR.Audio.loop('shaftLoop'); SR.Hud.tip('{move} to steer. Mind the falling timber', 4); yield function () { return shaft.y > 42; }; snd('whistle', { rate: 1.3 }); yield SR.fade(1, .3); Lv.cold = kos; SR.Menu.swap(7);
     }
     var ST = new V3(), SA = new V3(); function rise(dt) {
       var s = shaft, In = SR.In, i; s.t += dt; s.v = M.damp(s.v, 9.5 + 2 * Math.sin(s.t * 1.3), .9, dt); s.hit = Math.max(0, s.hit - dt); s.y += s.v * (1 - .7 * s.hit) * dt; var cy = Cam.yaw, mx = In.move.x, my = In.move.y; s.vx = M.damp(s.vx || 0, (Math.sin(cy) * my - Math.cos(cy) * mx) * 4.2, 6, dt); s.vz = M.damp(s.vz || 0, (Math.cos(cy) * my + Math.sin(cy) * mx) * 4.2, 6, dt); s.x = M.clamp(s.x + s.vx * dt, -1.0, 1.0); s.z = M.clamp(s.z + s.vz * dt, -1.0, 1.0); P.pos.set(10 + s.x, s.y, 63.5 + s.z); P.S.fall = 0; P.S.air = true; P.S.y0 = s.y; P.steam = Math.max(.05, 1 - s.t / 7); SR.R.speed = .8;
