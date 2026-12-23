@@ -39,3 +39,5 @@ Drawn from the database alone, without a report: Mariners' Temple, the First Pre
 100 Broadway (LP-1934), 65 Broadway (LP-1932), 71 Broadway (LP-1933) and 25 Broad Street (LP-2074): bays, storeys, bases and tops after the designation reports.
 
 1 Broadway (LP-1926), the Church of Sea and Land (LP-0094), the Pike Street synagogue (LP-1960) and the Chatham Square library (LP-2098): after the designation reports and the photographs in them.
+
+SoHo (js/city/landmarks/sohorows.js): the building records of the two SoHo-Cast Iron historic districts, NYC Open Data gpmc-yuvp, joined to the City's 3D model. Shades of brick, shops, fire stairs, water tanks and painted advertisements are ours, and so are the firms on them.

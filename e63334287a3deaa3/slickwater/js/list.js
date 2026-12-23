@@ -133,6 +133,7 @@
       city/landmarks/fidi
       city/landmarks/civic
       city/landmarks/downtownrows
+      city/landmarks/sohorows
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
       city/landmarks/bridgefoot
