@@ -166,8 +166,8 @@
   var K = ['exp', 'lift', 'sat', 'con', 'vig', 'bloom', 'glow', 'hue'];
   R.LOOK = [
     [-9, { exp: 1.05, lift: 1.35, sat: 1.06, cool: [-0.002, 0.002, 0.010], warm: [1.03, 1.0, 0.96], con: 1.08, vig: 0.26, bloom: 0.2, glow: 1.0, hue: 0.45 }],
-    [-4, { exp: 1.05, lift: 1.25, sat: 1.08, cool: [-0.004, 0.001, 0.014], warm: [1.04, 1.0, 0.95], con: 1.08, vig: 0.26, bloom: 0.18, glow: 1.1, hue: 0.45 }],
-    [1, { exp: 0.98, lift: 1.15, sat: 1.08, cool: [-0.004, 0.002, 0.012], warm: [1.05, 1.0, 0.93], con: 1.08, vig: 0.24, bloom: 0.14, glow: 1.4, hue: 0.45 }],
+    [-4, { exp: 1.18, lift: 1.15, sat: 1.08, cool: [-0.004, 0.001, 0.014], warm: [1.04, 1.0, 0.95], con: 1.08, vig: 0.26, bloom: 0.18, glow: 1.1, hue: 0.45 }],
+    [1, { exp: 1.08, lift: 1.15, sat: 1.08, cool: [-0.004, 0.002, 0.012], warm: [1.05, 1.0, 0.93], con: 1.08, vig: 0.24, bloom: 0.14, glow: 1.4, hue: 0.45 }],
     [12, { exp: 0.92, lift: 1.1, sat: 1.08, cool: [-0.004, 0.002, 0.010], warm: [1.04, 1.0, 0.95], con: 1.1, vig: 0.22, bloom: 0.12, glow: 1.5, hue: 0.4 }],
     [35, { exp: 0.86, lift: 1.1, sat: 1.08, cool: [-0.002, 0.002, 0.006], warm: [1.03, 1.0, 0.96], con: 1.1, vig: 0.2, bloom: 0.1, glow: 1.6, hue: 0.35 }]
   ];
@@ -237,11 +237,11 @@
   function buildAO(P, dt) {
     var o = { type: T.HalfFloatType, format: T.RGFormat, depthBuffer: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter };
     P.aoA = new T.WebGLRenderTarget(4, 4, o); P.aoB = new T.WebGLRenderTarget(4, 4, o);
-    P.aoU = { tD: { value: dt }, uV: { value: new T.Vector2(1, 1) }, uNF: { value: new T.Vector2(0.08, 650) } };
+    P.aoU = { tD: { value: dt }, uV: { value: new T.Vector2(1, 1) }, uS: { value: new T.Vector2() }, uNF: { value: new T.Vector2(0.08, 650) } };
     P.ao = pass(DEPTH + [
       'uniform vec2 uPx; uniform vec2 uHp; uniform vec2 uR; uniform float uK;',
       // (from the middle of a depth texel, or a wall seen edge-on speckles)
-      'vec3 pos(vec2 uv){ uv = (floor(uv / uPx) + 0.5) * uPx; float z = dist(uv); return vec3((uv * 2.0 - 1.0) * uV * z, z); }',
+      'uniform vec2 uS; vec3 pos(vec2 uv){ uv = (floor(uv / uPx) + 0.5) * uPx; float z = dist(uv); return vec3((uv * 2.0 - 1.0 + uS) * uV * z, z); }',
       'void main(){',
       '  vec2 c = vUv + 0.25 * uPx; vec3 p = pos(c); if (p.z > 420.0) { gl_FragColor = vec4(1.0, p.z, 0.0, 1.0); return; }',
       // the surface's own direction, from whichever neighbours lie on it
@@ -401,7 +401,7 @@
       if (w !== P.w || h !== P.h) P.size(w, h);
       r.setRenderTarget(P.hdr); r.clear(); r.render(R.scene, R.camera);
       if (P.fin.uniforms.uAO.value > 0) {
-        var cam = R.camera, pe = cam.projectionMatrix.elements; P.aoU.uV.value.set(1 / pe[0], 1 / pe[5]); P.aoU.uNF.value.set(cam.near, cam.far);
+        var cam = R.camera, pe = cam.projectionMatrix.elements; P.aoU.uV.value.set(1 / pe[0], 1 / pe[5]); P.aoU.uS.value.set(pe[8], pe[9]); P.aoU.uNF.value.set(cam.near, cam.far);
         P.blit(P.ao, P.aoA);
         P.aoBlur.uniforms.tA.value = P.aoA.texture; P.aoBlur.uniforms.uDir.value.set(1 / P.aoA.width, 0); P.blit(P.aoBlur, P.aoB);
         P.aoBlur.uniforms.tA.value = P.aoB.texture; P.aoBlur.uniforms.uDir.value.set(0, 1 / P.aoA.height); P.blit(P.aoBlur, P.aoA);

@@ -617,8 +617,9 @@ const GROUPS=[['normal','Normal cars'],['work','Work vehicles'],['toy','Toy cars
 // ======================= what you wear (rampline:cos) and what goes online =======================
 const MAX={car:CARS.length-1,paint:PAINTS.length-1,wheels:WHEELS.length-1,smoke:SMOKES.length-1,horn:HORNS.length-1};
 const SLOTS=Object.keys(MAX);
+const can=(slot,n)=>!window.GameShop||GameShop.has(slot,n);   // while the shop is open, only what this player has won (../gameshop.js)
 function load(){const o=store.get('cos',null),w={v:1,car:0,paint:0,wheels:0,smoke:0,horn:0};
-  if(o&&typeof o==='object')for(const k of SLOTS){const n=o[k];if(n===(n|0)&&n>=0&&n<=MAX[k])w[k]=n}return w}
+  if(o&&typeof o==='object')for(const k of SLOTS){const n=o[k];if(n===(n|0)&&n>=0&&n<=MAX[k]&&can(k,n))w[k]=n}return w}
 let cs=load();
 const saveCs=()=>store.set('cos',cs);
 // the look you send: '' when you wear nothing from here that shows on a ghost (car, paint, wheels)
@@ -699,6 +700,7 @@ function snapWheel(cv,k){const m=k?new THREE.Mesh(wheelGeo(k),wheelMat):new THRE
 // ======================= the Captain's garage screen =======================
 const css=document.createElement('style');
 css.textContent=`
+html:not(.gs-player) #garage .cg-won{display:none}
 #garage .cg-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
 #garage .cg-pv{background:linear-gradient(#d8ecff,#f7fbff);border:3px solid var(--ink);border-radius:14px;position:relative;overflow:hidden}
 #garage .cg-pv canvas{width:100%;height:auto;aspect-ratio:8/5;display:block}
@@ -720,8 +722,8 @@ css.textContent=`
 document.head.appendChild(css);
 const HORN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l7 5V5L6 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const ov=document.createElement('section');ov.id='garage';ov.className='overlay';ov.hidden=true;
-ov.innerHTML='<div class="wrap card" style="max-width:860px"><div class="pick-head"><h2>Captain’s garage</h2><button class="btn sm alt" type="button" data-back>Back</button></div>'+
-  '<p class="sub">Not public yet: only the site’s captains can see this, and everything here is free to wear. Your car, paint and wheels show on the online boards and as your ghost; smoke and horn are just for you.</p>'+
+ov.innerHTML='<div class="wrap card" style="max-width:860px"><div class="pick-head"><h2 class="gs-cap">Captain’s garage</h2><h2 class="cg-won">Prize garage</h2><button class="btn sm alt" type="button" data-back>Back</button></div>'+
+  '<p class="sub gs-cap">Not public yet: only the site’s captains can see this, and everything here is free to wear. Your car, paint and wheels show on the online boards and as your ghost; smoke and horn are just for you.</p>'+
   '<div class="cg-top"><div class="cg-pv"><canvas width="320" height="200"></canvas><span>Front</span></div><div class="cg-pv"><canvas width="320" height="200"></canvas><span>Back</span></div></div>'+
   '<p class="cg-now" aria-live="polite"></p><div class="seg cg-tabs" role="tablist"></div><div class="cg-list"></div></div>';
 (X.$('app')||document.body).appendChild(ov);
@@ -739,7 +741,7 @@ function nowText(){const b=[cs.car?_t(CARS[cs.car].name):_t('{c} (garage car)',{
   if(cs.horn)b.push(/horn/i.test(HORNS[cs.horn].name)?_t('{h} ({k})',{h:_t(HORNS[cs.horn].name),k:X.touch?_t('the horn button'):'H'}):_t('{h} horn ({k})',{h:_t(HORNS[cs.horn].name),k:X.touch?_t('the horn button'):'H'}));return _t('Wearing: {w}',{w:b.join(' · ')})}
 document.addEventListener('backroom:lang',()=>{if(nowP)nowP.textContent=nowText()});
 function preview(){nowP.textContent=nowText();const x=wire();queue(pv[1],()=>snapCar(pv[1],x,1),1);queue(pv[0],()=>snapCar(pv[0],x,0),1)}
-function item(slot,n,label,pic){const b=document.createElement('button');b.type='button';b.className='cg-it';b.setAttribute('aria-pressed',String(cs[slot]===n));
+function item(slot,n,label,pic){if(!can(slot,n))return document.createDocumentFragment();const b=document.createElement('button');b.type='button';b.dataset.n=n;b.className='cg-it';b.setAttribute('aria-pressed',String(cs[slot]===n));
   b.append(pic,document.createTextNode(label));b.addEventListener('click',()=>pick(slot,n));return b}
 function canvas(){const c=document.createElement('canvas');c.width=160;c.height=100;return c}
 function renderList(){
@@ -749,7 +751,7 @@ function renderList(){
   if(tab==='car'){
     let d=grid();const c0=canvas();d.appendChild(item('car',0,'Garage car',c0));queue(c0,()=>snapCar(c0,lk(0,cs.paint,cs.wheels),0));
     for(const [gk,gn] of GROUPS){const h=document.createElement('h3');h.textContent=gn;list.appendChild(h);d=grid();
-      CARS.forEach((c,n)=>{if(!c||c.grp!==gk)return;const cv=canvas();d.appendChild(item('car',n,c.name,cv));queue(cv,()=>snapCar(cv,lk(n,cs.paint,cs.wheels),0))})}
+      CARS.forEach((c,n)=>{if(!c||c.grp!==gk)return;const cv=canvas();d.appendChild(item('car',n,c.name,cv));queue(cv,()=>snapCar(cv,lk(n,cs.paint,cs.wheels),0))});if(!d.firstChild){d.remove();h.remove()}}
   }else if(tab==='paint'){const d=grid(),own=cs.car&&CARS[cs.car].own!=null?CARS[cs.car].own:PAINT[X.gar.col];
     const sw=c=>{const i=document.createElement('i');i.className='sw';i.style.background=hex(c);return i};
     d.appendChild(item('paint',0,cs.car&&CARS[cs.car].own!=null?'The car’s own':'Garage colour',sw(own)));
@@ -774,7 +776,7 @@ function pick(slot,n){
   if(slot==='car'||slot==='paint'||slot==='wheels'){X.rebuildCars();preview()}else nowP.textContent=nowText();
   smokeSet();hornButton();
   if(was!==n&&(slot==='paint'||slot==='wheels'||(slot==='car'&&tab!=='car'))){renderList();return}
-  [...list.querySelectorAll('.cg-it')].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+  list.querySelectorAll('.cg-it').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
 }
 function open(){if(!X.on)return;cs=load();X.showOverlay('garage');ov.scrollTop=0;renderList();preview()}
 // the touch screen's horn button, beside the steering (only while a horn is worn)
@@ -785,12 +787,12 @@ function hornButton(){
   else if(!want&&b)b.remove();
 }
 // X.on may have changed (a captain signed in or out): show or hide what is yours
-function access(){if(!X.on&&X.G.overlay==='garage')X.showOverlay('menu');smokeSet();hornButton()}
+function access(){if(!X.on&&X.G.overlay==='garage')X.showOverlay('menu');const w=wire();cs=load();if(wire()!==w)X.rebuildCars();smokeSet();hornButton()}
 
 Object.assign(api,{build,parse,wire,honk,access,open,
   // the way in, at the end of the Garage card (index.html asks only while X.on)
   button(box){const r=document.createElement('div');r.className='row';r.style.marginTop='12px';
-    const b=X.mkBtn('Captain’s garage','sm coral',open);b.title='Hidden for now: only the site’s captains see this';r.appendChild(b);
+    const won=document.documentElement.classList.contains('gs-player'),b=X.mkBtn(won?'Prize garage':'Captain’s garage','sm coral',open);b.id='gxOpen';if(!won)b.title='Hidden for now: only the site’s captains see this';r.appendChild(b);
     if(cs.car||cs.paint||cs.wheels||cs.smoke||cs.horn){const s=document.createElement('span');s.className='note';s.textContent=cs.car?CARS[cs.car].name:'Extras on';r.appendChild(s)}
     box.appendChild(r)},
   CARS,PAINTS,WHEELS,SMOKES,HORNS,GROUPS});

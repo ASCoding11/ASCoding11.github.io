@@ -5,7 +5,9 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk;
-  var LOCKUP = { x: 2190, z: 4860 }, CREW = { x: 1640, z: 4180 }, SHOP = { x: 2140, z: 4770 }, YARD = 'navyYard', YELLOW = '#e8b420', GREEN = '#4f7a4a', GREY = '#6f7680';
+  var LOCKUP = { x: 2190, z: 4860 }, CREW = { x: 1640, z: 4180 }, SHOP = { x: 2140, z: 4770 }, YARD = 'bastionYard', YELLOW = '#e8b420', GREEN = '#4f7a4a', GREY = '#6f7680';
+  // Bastion's yard by the power station (js/sets/bastion.js); while it isn't built there (tests/story-check.js): the street beside it
+  function yard(k) { var o = RP.Sets && RP.Sets.spot('bastion', k); if (o && Math.hypot(o.x - K.at(YARD).x, o.z - K.at(YARD).z) < 300) return o; var c = K.curb(YARD), f = k === 'start' ? -34 : k === 'van' ? 0 : 6 + k.slice(4) * 3; return { x: c.x + Math.sin(c.yaw) * f, z: c.z + Math.cos(c.yaw) * f, yaw: c.yaw }; }
   function lock() { return K.curb(LOCKUP); }
   function route(i) { var R = [{ x: 1640, z: 4180 }, { x: 1640, z: 4330 }, { x: 1520, z: 4230 }]; return R[i % 3]; }
   function milk(mm) { if (mm.milk) return; K.use(mm, 'milk', K.spot('deli.counter', SHOP, 2, 5.5), 'Buy milk', 0, function () { mm.milk = true; T.set('milk'); RP.Cash.add(-2, 'milk'); K.bark('milk'); }); }
@@ -50,18 +52,18 @@
         enter: function (mm) { var v = K.car(mm, 'truck', 'rubbishTruck', K.curb(CREW), GREEN); if (mm.retry) K.sit(v); ['crew', 'crew1', 'crew2'].forEach(function (n) { if (mm.force) return; K.gone(mm, n); }); milk(mm); },
         on: function (mm, dt) { if (K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 9, 'truckride'); } }),
 
-      { id: 'yard', text: "Get Bastion's armoured van", sub: 'Navy Yard. Fenn has an idea. So does Jonah.', at: function () { var v = K.now.cars.armour; return v ? { x: v.pos.x, z: v.pos.z, r: 4 } : YARD; }, checkpoint: true,
+      { id: 'yard', text: "Get Bastion's armoured van", sub: 'East 14th Street, by the power station. Fenn has an idea. So does Jonah.', at: function () { var v = K.now.cars.armour; return v ? { x: v.pos.x, z: v.pos.z, r: 4 } : YARD; }, checkpoint: true,
         enter: function (mm) {
           K.unuse(mm, 'milk'); T.hush(); ['crew', 'crew1', 'crew2', 'nell'].forEach(function (n) { K.gone(mm, n); });
           K.fade(function () {
-            var y = K.at(YARD), c = K.curb(YARD); K.be('mara', { x: c.x + Math.sin(c.yaw) * -34, z: c.z + Math.cos(c.yaw) * -34, yaw: c.yaw }); K.car(mm, 'armour', 'armouredVan', c, GREY); for (var i = 0; i < 6; i++) K.guard(mm, 'yard' + i, { x: y.x - 8 + (i % 3) * 8, z: y.z - 6 + (i > 2 ? 12 : 0) }, { calm: true });
+            K.be('mara', yard('start')); K.car(mm, 'armour', 'armouredVan', yard('van'), GREY); for (var i = 0; i < 6; i++) K.guard(mm, 'yard' + i, yard('yard' + i), { calm: true });
             K.say(mm, 'yard', { do: { ordered: function () { mm.ordered = true; for (var k in mm.men) mm.men[k].passive = true; K.drive(mm, mm.cars.armour, { to: function () { return RP.G.player; }, near: 9, speed: 6, wild: 0 }); }, loudly: function () { mm.force = true; for (var k in mm.men) if (RP.AI.alertGuard) RP.AI.alertGuard(mm.men[k], RP.G.player.pos, false); } } });
           });
         },
         check: function (mm) { for (var k in mm.men) if (/^yard/.test(k) && !mm.men[k].alive) mm.force = true; return K.in(mm.cars.armour); },
         fail: function (mm) { return mm.cars.armour && mm.cars.armour.dead ? 'Armoured, but not enough' : null; } },
       stash('armour', "Take it to Odell's garage", { to: function () { return K.curb('garage'); }, lost: 'Armoured, but not enough',
-        enter: function (mm) { var v = K.car(mm, 'armour', 'armouredVan', K.curb(YARD), GREY); if (mm.retry) { K.be('mara'); K.sit(v); } K.halt(v); T.hush(); K.say(mm, 'got'); if (!mm.ordered && !mm.retry) K.wanted({ level: 1, car: { kind: 'van', color: GREY } }); },
+        enter: function (mm) { var v = K.car(mm, 'armour', 'armouredVan', yard('van'), GREY); if (mm.retry) { K.be('mara'); K.sit(v); } K.halt(v); T.hush(); K.say(mm, 'got'); if (!mm.ordered && !mm.retry) K.wanted({ level: 1, car: { kind: 'van', color: GREY } }); },
         on: function (mm, dt) { if (K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 16, mm.said.home1 ? 'home2' : 'home1'); } }),
 
       { id: 'end', text: '',

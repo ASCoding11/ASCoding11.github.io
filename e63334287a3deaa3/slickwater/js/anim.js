@@ -43,8 +43,14 @@
     return A._p;
   };
 
+  // more clips of the same kind for the same skeleton, beside those already here (js/motion.js)
+  A.more = function (url, ver) {
+    return Promise.all([A._p, fetch(url + '.json?v=' + ver).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }), getBin(url + '.bin?v=' + ver)])
+      .then(function (r) { if (r[1].bones.join() !== A.bones.join()) throw new Error(url + ': another skeleton'); decode(r[1], r[2]); return A; });
+  };
+
   function decode(j, buf) {
-    A.bones = j.bones; NB = A.NB = j.bones.length; A.bytes = buf.byteLength;
+    A.bones = j.bones; NB = A.NB = j.bones.length; A.bytes += buf.byteLength;
     j.bones.forEach(function (n, i) { A.idx[n] = i; });
     var dv = new DataView(buf), ps = j.posScale, off = 0, R = new Float32Array(4), IR2 = Math.SQRT1_2;
     // one packed rotation at `off` into R
@@ -63,7 +69,7 @@
     });
     // which way the hips face in each frame (rad, + to the character's left): the strikes turn the hips into the blow
     var pi = A.idx.pelvis; if (pi == null) return;
-    Object.keys(A.clips).forEach(function (name) {
+    Object.keys(j.clips).forEach(function (name) {
       var c = A.clips[name], hd = new Float32Array(c.n), r0 = A.clips.idle || c;
       // the hips' forward in the pelvis joint's own frame, from the standing idle's first frame (facing +Z)
       var ax = rot(inv(quatAt(r0, 0, pi)), [0, -1, 0]);

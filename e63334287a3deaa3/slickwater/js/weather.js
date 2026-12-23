@@ -13,11 +13,11 @@
  */
 (function () {
   'use strict';
-  var T = THREE, R = RP.R, W = RP.Weather = { name: 'clear', wet: 0, rain: 0, fog: 0, dark: 0, flash: 0, wind: [1.2, 0.5], haze: [0.00042, 220, 0.5] };
+  var T = THREE, R = RP.R, W = RP.Weather = { name: 'clear', wet: 0, rain: 0, fog: 0, dark: 0, flash: 0, wind: [1.2, 0.5], haze: [0.00020, 260, 0.5] };
   // cover, dens, base, thick, high, gloom: the clouds (sky.js) · haze: how dense, the height over which it thins, how much of it covers the sky itself
   var K = {
-    clear: { cover: 0.42, dens: 1, base: 1300, thick: 1100, high: 0.35, gloom: 0, h0: 0.00042, h1: 220, h2: 0.5, rain: 0, fog: 0, dark: 0, wx: 1.2, wz: 0.5 },
-    cloudy: { cover: 0.80, dens: 1, base: 1100, thick: 900, high: 0.5, gloom: 0.35, h0: 0.00060, h1: 260, h2: 0.8, rain: 0, fog: 0, dark: 0.1, wx: 2.2, wz: 0.9 },
+    clear: { cover: 0.42, dens: 1, base: 1300, thick: 1100, high: 0.35, gloom: 0, h0: 0.00020, h1: 260, h2: 0.5, rain: 0, fog: 0, dark: 0, wx: 1.2, wz: 0.5 },
+    cloudy: { cover: 0.80, dens: 1, base: 1100, thick: 900, high: 0.5, gloom: 0.35, h0: 0.00038, h1: 260, h2: 0.8, rain: 0, fog: 0, dark: 0.1, wx: 2.2, wz: 0.9 },
     fog: { cover: 0.95, dens: 1, base: 700, thick: 500, high: 0, gloom: 0.4, h0: 0.0080, h1: 150, h2: 1.2, rain: 0, fog: 1, dark: 0.3, wx: 0.5, wz: 0.2 },
     rain: { cover: 1.0, dens: 1.1, base: 800, thick: 1300, high: 0, gloom: 0.7, h0: 0.0017, h1: 420, h2: 1, rain: 0.6, fog: 0.2, dark: 0.4, wx: 2.6, wz: 1.1 },
     storm: { cover: 1.0, dens: 1.5, base: 650, thick: 2200, high: 0, gloom: 1, h0: 0.0027, h1: 420, h2: 1, rain: 1, fog: 0.35, dark: 0.75, wx: 5.0, wz: 2.2 }
@@ -90,7 +90,7 @@
   // before the sky looks at it (order 4); the camera has its place of the frame before, which is near enough
   W.frame = function (dt) {
     time += dt; if (at < 1) { at = Math.min(1, at + dt / Math.max(0.01, over)); var k = at * at * (3 - 2 * at), b = K[W.name], i; for (i = 0; i < KEYS.length; i++) now[KEYS[i]] = from[KEYS[i]] + (b[KEYS[i]] - from[KEYS[i]]) * k; put(); }
-    if (now.rain > 0.02) W.wet = Math.min(1, W.wet + dt * (0.012 + 0.030 * now.rain)); else W.wet = Math.max(0, W.wet - dt / 240);
+    if (now.rain > 0.02) W.wet = Math.min(1, W.wet + dt * (0.012 + 0.030 * now.rain)); else W.wet = Math.max(0, W.wet - dt / 240); RP.Night.U.uNK.value[2] = W.wet;
     if (W.name === 'storm' && at > 0.7) { if (next < time - 60) next = time + 4; if (time > next) strike(); } W.flash = flash();
     var u = RP.Facade.U.uRain; if (u) u.value = now.rain; if (!rain) return;
     var c = R.camera, on = now.rain > 0.02; rain.visible = splash.visible = on; drip.visible = on || W.wet > 0.75;

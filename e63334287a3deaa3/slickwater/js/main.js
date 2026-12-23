@@ -1,5 +1,5 @@
 /*
- * Starts the game and runs it (RP.Game): the loop, the title, jumping between places, the menus.
+ * Starts the game and runs it (RP.Game): the loop, the title, jumping between places. The screens are js/menu.js.
  *
  * Loop: a fixed 60 Hz simulation (at most 6 steps a frame; the rest is dropped so a stall never snowballs), then one picture with the
  * camera, animation, effects and HUD. Everything that happens in the city is a system (js/sys.js); this file only calls them in order.
@@ -37,13 +37,13 @@
   var keepT = 0;
 
   // ------------------------------------------------------------------ the city that is there, and getting to another part of it
-  function here(x, z) { return RP.City.nearMissing === 0 && RP.Collide.ready(x, z); }
+  function here(x, z) { return RP.City.nearMissing === 0 && RP.Collide.ready(x, z) && (!RP.Rooms || RP.Rooms.settled(x, z)); }
   function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   function dark(on) { var f = $('fade'); f.classList.toggle('on', on); f.classList.remove('slow'); clearTimeout(dark.t); if (on) dark.t = setTimeout(function () { f.classList.add('slow'); }, 1400); }
   function look(x, y, z) { focus.x = x; focus.y = y; focus.z = z; focus.vx = focus.vz = 0; }
   // waits until the streets round there are in (the loop goes on turning meanwhile; tests turn it themselves)
-  function wait(x, z) {
-    var t0 = performance.now(), n = 0; return new Promise(function (ok) { (function again() { if (RP.test && !RP.live) tick(1 / 60, true); if (++n > 3 && here(x, z) || performance.now() - t0 > 40000) return ok(); setTimeout(again, RP.test ? 8 : 30); })(); });
+  function wait(x, z, tell) {
+    var t0 = performance.now(), n = 0; return new Promise(function (ok) { (function again() { if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); if (++n > 3 && here(x, z) || performance.now() - t0 > 40000) return ok(); setTimeout(again, RP.test ? 8 : 30); })(); });
   }
   Game.go = function (at, o) {
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;
@@ -75,7 +75,7 @@
     return Game.go(at, { fresh: true, then: function (p) { if (how === 'load') p.hp = M.clamp(+y.hp || 100, 40, TU.maxHealth); if (!warmed) { warmed = true; R.warm(); } sound(); if (go) RP.Run.start(go.id, go.step || 0); else RP.emit('alert', RP.Alert.level); } });
   };
   var warmed = false;
-  Game.title = function () { G.running = false; G.paused = true; G.loading = false; dark(false); clearWorld(); sound(); titlePlace(); offer(); showScreen('title'); unlockPointer(); };
+  Game.title = function () { G.running = false; G.paused = true; G.loading = false; dark(false); clearWorld(); sound(); titlePlace(); RP.Menu.offer(); showScreen('title'); unlockPointer(); };
 
   // ------------------------------------------------------------------ knocked out
   // in a mission: try again from its last checkpoint. Otherwise you wake up outside the nearest hospital, a little poorer
@@ -95,38 +95,8 @@
   var lostN = 0;
   function leave() { var p = G.player, dead = !p || !p.alive; showScreen(null); G.paused = false; if (!RP.test) lockPointer(); RP.Run.quit(); if (dead) wasted(); sound(); }
 
-  // ------------------------------------------------------------------ screens
-  function showScreen(id) {
-    document.querySelectorAll('.screen').forEach(function (s) { s.hidden = s.id !== id; }); document.body.classList.toggle('inmenu', !!id); $('hud').hidden = !!id && id !== 'pause'; if (RP.touch) $('touch').hidden = !!id;
-    // every screen opens with a control focused (keyboard and gamepad start from it); the game itself has none
-    if (id) focusFirst(id); else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  }
-  RP.showScreen = showScreen;
-  // ---- menus without a mouse: arrows, the d-pad or the left stick move between a screen's controls, Enter or A presses, Esc or B goes
-  // back, left and right change a setting
-  function curScreen() { return document.querySelector('.screen:not([hidden])'); }
-  function focusables(scr) { return Array.prototype.filter.call(scr.querySelectorAll('button, a.btn, select, input'), function (el) { return !el.hidden && el.offsetParent !== null; }); }
-  function focusFirst(id) { var scr = $(id), el = scr && (scr.querySelector('.btn.primary:not([hidden]), .mcard') || focusables(scr)[0]); if (el) try { el.focus({ preventScroll: true }); } catch (e) {} }
-  function moveFocus(d) { var scr = curScreen(); if (!scr) return; var L = focusables(scr), i = L.indexOf(document.activeElement); i = i < 0 ? (d > 0 ? 0 : L.length - 1) : (i + d + L.length) % L.length; if (L[i]) { L[i].focus(); if (L[i].scrollIntoView) L[i].scrollIntoView({ block: 'nearest' }); } }
-  function adjust(d) {   // left / right on a setting; false if the focused control is not one
-    var el = document.activeElement; if (!el) return false;
-    if (el.tagName === 'SELECT') { var n = M.clamp(el.selectedIndex + d, 0, el.options.length - 1); if (n !== el.selectedIndex) { el.selectedIndex = n; el.dispatchEvent(new Event('change', { bubbles: true })); } return true; }
-    if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; } return false;
-  }
-  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#lockerDone, #missionsBack, #setBack, #ctlBack, #mapBack, #pResume, #noteOk'); if (b) b.click(); }
-  var mp = { dir: '', t: 0, a: false, b: false };
-  function menuPad(dt) {
-    if (!curScreen() || !navigator.getGamepads) return; var pads = navigator.getGamepads(), gp = null, i; for (i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) { gp = pads[i]; break; } if (!gp) return;
-    var B = function (n) { return !!(gp.buttons[n] && gp.buttons[n].pressed); }, ax = gp.axes[0] || 0, ay = gp.axes[1] || 0, dir = B(12) || ay < -0.6 ? 'u' : B(13) || ay > 0.6 ? 'd' : B(14) || ax < -0.6 ? 'l' : B(15) || ax > 0.6 ? 'r' : '', go = false;
-    if (dir !== mp.dir) { mp.dir = dir; mp.t = 0.38; go = !!dir; } else if (dir) { mp.t -= dt; if (mp.t <= 0) { mp.t = 0.13; go = true; } }
-    if (go) { document.body.classList.add('padnav'); if (dir === 'u') moveFocus(-1); else if (dir === 'd') moveFocus(1); else if (!adjust(dir === 'r' ? 1 : -1)) moveFocus(dir === 'r' ? 1 : -1); }
-    var a = B(0), b = B(1); if (a && !mp.a && document.activeElement && document.activeElement !== document.body) { document.body.classList.add('padnav'); document.activeElement.click(); } if (b && !mp.b) goBack(); mp.a = a; mp.b = b;
-  }
-  window.addEventListener('keydown', function (e) {
-    if (!curScreen() || e.defaultPrevented) return; var el = document.activeElement, plain = !el || el === document.body || el.tagName === 'BUTTON' || el.tagName === 'A';
-    if (e.code === 'ArrowDown' || (plain && e.code === 'ArrowRight')) { moveFocus(1); e.preventDefault(); } else if (e.code === 'ArrowUp' || (plain && e.code === 'ArrowLeft')) { moveFocus(-1); e.preventDefault(); } else if (e.code === 'Escape' && !G.running) goBack();
-  });
-  window.addEventListener('mousemove', function () { document.body.classList.remove('padnav'); });
+  // ------------------------------------------------------------------ paused, or not (the screens themselves: js/menu.js)
+  function showScreen(id) { RP.Menu.show(id); }
   // one size rule for the HUD and the weapon wheel: drawn for a 900 px tall window, larger on taller ones
   function uiScale() { RP.uiScale = RP.touch ? 1 : M.clamp(window.innerHeight / 900, 1, 1.6); document.documentElement.style.setProperty('--ui', RP.uiScale.toFixed(3)); }
   uiScale(); window.addEventListener('resize', uiScale);
@@ -135,59 +105,12 @@
   function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused); }
   document.addEventListener('visibilitychange', function () { sound(); if (document.hidden && G.running && !G.paused && !G.loading && !RP.test) pause(true); });
   function pause(on) {
-    if (!G.running || G.over || G.loading) return; G.paused = on; sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false); if (on) { pauseText(); Game.keep(); } showScreen(on ? 'pause' : null); if (on) unlockPointer(); else lockPointer();
+    if (!G.running || G.over || G.loading) return; G.paused = on; sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false); if (on) { RP.Menu.pauseText(); Game.keep(); } showScreen(on ? 'pause' : null); if (on) unlockPointer(); else lockPointer();
   }
-  Game.pause = pause;
-  // the full map: the game waits behind it, and Close goes back to where it was opened from
-  var mapFrom = null;
-  function openMap(from) { if (!G.running || G.over || G.loading) return; mapFrom = from; G.paused = true; sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false); showScreen('map'); unlockPointer(); RP.Map.open(); }
-  function pauseText() { var o = RP.HUD.obj || {}, m = RP.Run.cur; $('pObj').textContent = o.text ? RP.again(o.text) : RP.Roads.corner(focus.x, focus.z); $('pHint').textContent = RP.again(o.sub || ''); $('pRestart').hidden = $('pLeave').hidden = !m; }
+  Game.pause = pause; Game.leave = leave; Game.sound = sound; Game.lock = function () { if (!RP.test) lockPointer(); }; Game.unlock = unlockPointer;
   RP.on('wantPause', function () { pause(true); });
-  // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
-  document.addEventListener('backroom:lang', function () { offer(); listJobs(); if (G.running) pauseText(); });
   function saved() { return you().x != null; }
-  function offer() { var on = saved(); $('btnGoOn').hidden = !on; $('btnPlay').classList.toggle('primary', !on); $('btnPlay').textContent = RP.t('New game'); sure = false; }
-  var sure = false;
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
-  // the jobs that have been done, to play again, and the one that waits
-  function listJobs() {
-    var done = (RP.save.story || {}).done || {}, L = RP.missions.list, ids = RP.missions.order.filter(function (id) { return done[id] || RP.Run.open(id); });
-    $('missionList').innerHTML = ids.map(function (id) {
-      var d = L[id], o = done[id], won = o ? (d.medals || []).filter(function (m) { return o.medals && o.medals[m.id]; }).length : 0;
-      return '<button class="mcard" data-m="' + id + '"><span class="mnum">' + esc(d.kind === 'heist' ? RP.t('Heist') : d.kind === 'side' ? RP.t('Side job') : RP.t('Mission {n}', { n: d.num })) + '</span><b>' + esc(RP.t(d.title)) + '</b><p>' + esc(RP.t(d.blurb || '')) + '</p>' + (o ? '<span class="mdone">' + esc(RP.t('Completed') + ' · ' + RP.t('Best {v}', { v: mmss(o.best) }) + ((d.medals || []).length ? ' · ' + RP.t('{n} of {m} medals', { n: won, m: d.medals.length }) : '')) + '</span>' : '') + '</button>';
-    }).join('') || '<p>' + esc(RP.t('Nothing yet. The first one finds you.')) + '</p>';
-    $('missionList').querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-m'), at = RP.Run.place(L[id].at), run = function () { showScreen(null); G.paused = false; if (!RP.test) lockPointer(); Game.go(at, { fresh: true, then: function () { sound(); RP.Run.start(id, 0); } }); }; RP.Audio.init(); if (!G.running) { G.running = true; RP.Clock.set(you().h); } run(); }; });
-  }
-  function buildMenus() {
-    offer(); listJobs();
-    $('btnGoOn').onclick = function () { Game.play('load'); };
-    $('btnPlay').onclick = function () { if (saved() && !sure) { sure = true; $('btnPlay').textContent = RP.t('Start over? Press again'); return; } Game.play('new'); };
-    $('btnMissions').onclick = function () { listJobs(); showScreen('missions'); }; $('missionsBack').onclick = function () { showScreen('title'); };
-    $('btnSettings').onclick = function () { RP.Audio.init(); openSettings('title'); }; $('btnControls').onclick = function () { openControls('title'); };
-    $('pResume').onclick = function () { pause(false); }; $('pRestart').onclick = function () { showScreen(null); G.paused = false; lockPointer(); RP.Run.retry(); }; $('pLeave').onclick = leave;
-    $('pSettings').onclick = function () { openSettings('pause'); }; $('pMap').onclick = function () { openMap('pause'); }; $('mapBack').onclick = function () { pause(mapFrom === 'pause'); }; $('pControls').onclick = function () { openControls('pause'); };
-    $('pQuit').onclick = function () { Game.keep(); Game.title(); };
-    $('noteOk').onclick = function () { try { localStorage.setItem('slickwater:note', '2'); } catch (e) {} showScreen('title'); };
-    if (RP.touch) { $('tPause').addEventListener('click', function () { pause(true); }); $('tMap').addEventListener('click', function () { openMap(null); }); }
-    $('setBack').onclick = function () { RP.saveSettings(); if (qWant && qWant !== R.qname) { if (G.running) Game.keep(); R.setQuality(qWant); return; } showScreen(setFrom); };
-  }
-  // the controls of the device in hand first, the others a tab away
-  function openControls(from) { showTab(RP.touch && RP.In.lastDevice !== 'pad' ? 'touch' : RP.In.lastDevice === 'pad' ? 'pad' : 'keys'); $('ctlBack').onclick = function () { showScreen(from); }; showScreen('controls'); }
-  function showTab(k) {
-    document.querySelectorAll('#ctlTabs .btn').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-c') === k); b.onclick = function () { showTab(b.getAttribute('data-c')); }; });
-    document.querySelectorAll('.ctl').forEach(function (c) { c.hidden = c.getAttribute('data-c') !== k; }); document.querySelectorAll('.ctl [data-ic]').forEach(function (s) { if (!s.firstChild) s.innerHTML = RP.HUD.icon(s.getAttribute('data-ic')); });
-  }
-  var setFrom = 'title', qWant = null;
-  function openSettings(from) {
-    setFrom = from; qWant = null; showScreen('settings'); var S = RP.settings, f = $('setForm'), i, el;
-    for (i = 0; i < f.elements.length; i++) { el = f.elements[i]; if (!el.name) continue; var v = el.name === 'quality' ? R.qname : S[el.name]; if (el.type === 'checkbox') el.checked = !!v; else if (v != null) el.value = v; }
-    f.onchange = function (e) {
-      var t = e.target; if (!t.name) return; if (t.name === 'quality') { qWant = t.value; $('qNote').hidden = qWant === R.qname; return; }   // applied by Done (the page reloads)
-      S[t.name] = t.type === 'checkbox' ? t.checked : t.type === 'range' ? parseFloat(t.value) : t.value; if (t.name === 'volume') RP.Audio.setVolume(S.volume); if (t.name === 'music' && RP.Music.setVolume) RP.Music.setVolume(); RP.saveSettings(); RP.emit('setting', t.name);
-    };
-  }
-
+  Game.saved = saved; Game.hour = function () { return you().h; };
   // ------------------------------------------------------------------ the title: a slow look up Broadway
   var VIEW = { x: 2, y: 17, z: 78, tx: -14, ty: 27, tz: -150 }, menuT = 0;
   function titlePlace() { RP.Clock.set(18.6); look(VIEW.x, VIEW.y, VIEW.z); }
@@ -199,10 +122,10 @@
   var acc = 0, last = 0, STEP = TU.step;
   function loop(now) { requestAnimationFrame(loop); var dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now; if (document.hidden || (RP.test && !RP.live)) return; tick(dt); }
   function tick(dt) {
-    var p, on, sdt = 0; RP.In.update(dt); RP.In.edges(); menuPad(dt); p = G.player; on = G.running && !!p;
+    var p, on, sdt = 0; RP.In.update(dt); RP.In.edges(); RP.Menu.pad(dt); p = G.player; on = G.running && !!p;
     if (on && !G.loading) {
-      if (RP.In.take('pause')) { var sc = curScreen(); if (G.paused && sc && sc.id !== 'pause') goBack(); else pause(!G.paused); }   // (Esc in Settings goes back to the pause menu, not into the street)
-      if (RP.In.take('map')) { var s2 = curScreen(); if (!s2) openMap(null); else if (s2.id === 'map') goBack(); else if (s2.id === 'pause') openMap('pause'); }
+      if (RP.In.take('pause')) { var sc = RP.Menu.open(); if (G.paused && sc && sc.id !== 'pause') RP.Menu.back(); else pause(!G.paused); }   // (Esc in Settings goes back to the pause menu, not into the street)
+      if (RP.In.take('map')) { var s2 = RP.Menu.open(); if (!s2) RP.Menu.map(null); else if (s2.id === 'map') RP.Menu.back(); else if (s2.id === 'pause') RP.Menu.map('pause'); }
     }
     if (on && !G.paused && !G.loading) {
       // V: first person on and off (taken here, once per press: by the time the camera updates, this frame's presses have gone to the simulation)
@@ -210,7 +133,7 @@
       RP.HUD.stepWheel(p); sdt = dt * G.scale; if (G.hitstop > 0) { G.hitstop -= dt; sdt *= 0.05; }
       acc += sdt; var n = 0; while (acc >= STEP && n < 6) { keepPrev(); simStep(STEP); acc -= STEP; n++; } if (n >= 6) acc = 0; if (n > 0) RP.In.clearEdges(); blend(acc / STEP);
       p = G.player; if (p && !G.loading) { var at = p.rpos || p.pos, v = p.vehicle; focus.x = at.x; focus.y = at.y; focus.z = at.z; focus.vx = v ? Math.sin(v.yaw) * (v.v || 0) : p.vel.x; focus.vz = v ? Math.cos(v.yaw) * (v.v || 0) : p.vel.z; RP.Cam.update(dt, p); }
-      if ((keepT += dt) > 25 && !RP.Run.cur && p && p.alive && p.onGround && !p.vehicle && RP.Alert.level === 0) { keepT = 0; Game.keep(); }
+      if ((keepT += dt) > 25 && !RP.Run.cur && p && p.alive && p.onGround && !p.vehicle && RP.Alert.level === 0 && !(RP.Police && RP.Police.level)) { keepT = 0; Game.keep(); }
     } else { RP.In.clearEdges(); if (!on) menuCamera(dt); }
     S.run('frame', dt, sdt, on);
     var c = R.camera.position; if (RP.Sky.dome) { RP.Sky.dome.position.copy(c); if (RP.Sky.dome.scale.x < 50) RP.Sky.dome.scale.setScalar(R.camera.far * 0.9); }
@@ -252,11 +175,11 @@
   // ------------------------------------------------------------------ the files that came from Agent 00X, as systems, until their parts take them over
   function adapt() {
     function add(name, o) { if (!S.get(name)) S.add(name, o); }
-    var P = function () { return G.player; }, was = null, hit = false;
+    var P = function () { return G.player; }, hit = false;
+    RP.on('enter', function (v) { v.used = true; });   // (yours now: nobody tidies it away)
     add('player', { order: 20, step: function (dt) { RP.Player.step(P(), dt); }, frame: function (dt, sdt, on) { if (on && sdt) RP.Player.frame(P(), sdt); } });
     add('people', { order: 21, load: function () { return RP.Chars.load(); }, init: function () { RP.Chars.loadLate().then(function () { window.__late = true; }); }, step: function (dt) { RP.AI.step(dt); RP.AI.stepCivs(dt); }, frame: function (dt, sdt, on) { if (on && sdt) RP.AI.frame(sdt); }, clear: function () { RP.Rag.list = []; } });
-    add('cars', { order: 30, init: function () { if (RP.Cars.finish) RP.Cars.finish(); }, clear: function () { RP.Vehicles.clear(); was = null; },
-      step: function (dt) { RP.Vehicles.update(dt); var v = P().vehicle || null; if (v !== was) { if (was) RP.emit('leave', was); if (v) { v.used = true; RP.emit('enter', v); } was = v; } },
+    add('cars', { order: 30, init: function () { if (RP.Cars.finish) RP.Cars.finish(); }, clear: function () { RP.Vehicles.clear(); }, step: function (dt) { RP.Vehicles.update(dt); },
       frame: function (dt) { var t = G.time + (G.running ? 0 : performance.now() / 1000); if (RP.Cars.stream) RP.Cars.stream(R.camera.position, t); } });
     add('fights', { order: 60, init: function () { RP.FX.init(); }, start: function () { RP.Alert.reset(true); }, clear: function () { RP.Items.clear(); RP.Combat.projs.forEach(function (q) { R.scene.remove(q.m); }); RP.Combat.projs = []; RP.Combat.noises = []; RP.FX.smokes = []; },
       step: function (dt) { RP.Combat.step(dt); RP.Rag.update(dt); RP.Alert.step(dt); RP.Items.update(dt); }, frame: function (dt, sdt, on) { if (!on) RP.FX.update(dt); else if (sdt) RP.FX.update(sdt); } });
@@ -269,7 +192,7 @@
     add('hud', { order: 90, init: function () { RP.HUD.init(); purse(); }, frame: function (dt, sdt, on) { if (!on) RP.HUD.warmIcons(); else if (sdt) RP.HUD.update(dt, P()); } });
     add('map', { order: 90, frame: function (dt, sdt, on) { if (on && sdt) RP.Map.watch(sdt); } });
     add('sound', { order: 91, start: function () { RP.Music.start(); }, clear: function () { RP.Audio.alarm(false); }, frame: function (dt, sdt, on) {
-      if (!on || !sdt) return; var p = P(); RP.Audio.indoor = !!W.indoor(p.pos.x, p.pos.y + 1, p.pos.z); RP.Audio.listen(R.camera); RP.Audio.ambient(0, RP.night < 0.5, RP.Alert.level > 0 ? 1 : 0); RP.Music.update(dt);
+      if (!on || !sdt) return; var p = P(); RP.Audio.indoor = !!W.indoor(p.pos.x, p.pos.y + 1, p.pos.z); RP.Audio.listen(R.camera); RP.Audio.ambient(0, RP.night < 0.5, RP.Alert.level > 0 || RP.Police && RP.Police.level ? 1 : 0); RP.Music.update(dt);
     } });
   }
   // money, top right: shown for a few seconds when it changes
@@ -280,19 +203,21 @@
   }
 
   // ------------------------------------------------------------------ boot
+  // (the screen while it loads is the Back Room's own, ../loadscreen.js: the download fills its first part by itself)
   Game.boot = function () {
-    var canvas = $('view'), bar = $('loadBar'), say = function (t) { $('loadText').textContent = RP.t(t); };
-    try { R.init(canvas); } catch (e) { console.error(e); say('This device could not start 3D graphics (WebGL).'); return; }
-    if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false; say('Loading the city');
-    var t0 = performance.now(); G.focus = null;
-    S.load(function (k) { bar.style.width = Math.round(k * 70) + '%'; }).then(function () {
-      say('Building the streets'); bar.style.width = '74%'; return sleep(20);
+    var canvas = $('view'), L = window.LoadScreen || { step: function () {}, part: function () {}, fail: function () {}, done: sleep, painted: sleep }, t0 = performance.now();
+    try { R.init(canvas); } catch (e) { console.error(e); L.fail('This device could not start 3D graphics (WebGL).'); return; }
+    if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false; G.focus = null;
+    S.load().then(function () {
+      RP.loadMs = performance.now(); L.step('Laying the streets'); return L.painted();
     }).then(function () {
-      S.run('init'); buildMenus(); G.focus = focus; titlePlace(); G.loading = true; menuCamera(0); requestAnimationFrame(loop); return wait(focus.x, focus.z);
+      S.run('init'); RP.Menu.build(); G.focus = focus; titlePlace(); G.loading = true; menuCamera(0); requestAnimationFrame(loop); L.step('Putting up the buildings'); return L.painted();
     }).then(function () {
-      G.loading = false; bar.style.width = '100%'; RP.buildMs = performance.now() - t0; $('loading').hidden = true; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
-      showScreen(seen || RP.test ? 'title' : 'note'); window.__ready = true;
-    }).catch(function (e) { console.error(e); $('loadText').textContent = RP.t('Something failed to load: {e}. Try reloading the page.', { e: e && e.message || e }); });
+      return wait(focus.x, focus.z, function () { L.part(RP.City.share()); });
+    }).then(function () {
+      G.loading = false; RP.buildMs = performance.now() - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
+      showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) return up; if ($('ls')) $('ls').style.display = 'none';
+    }).then(function () { window.__ready = true; }).catch(function (e) { console.error(e); L.fail('The game stopped while it was starting.'); });
   };
   window.addEventListener('pointerdown', function () { RP.Audio.init(); }, { once: false }); window.addEventListener('keydown', function () { RP.Audio.init(); }, { once: true });
   window.addEventListener('pagehide', function () { if (G.running && !RP.Run.cur) Game.keep(); });

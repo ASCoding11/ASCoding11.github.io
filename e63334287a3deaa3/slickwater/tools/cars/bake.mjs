@@ -27,11 +27,13 @@ function levels(sp, near, far, W3, W4) {   // near: { half, both } triangles wit
     const kept = L => l < 2 ? L.filter(t => t.keep) : []; half = half.filter(t => !t.keep); const letters = kept(both); both = both.filter(t => !t.keep); const go = (L, tgt) => { if (!L.length) return []; const M = weld(num(L)); return tris(simplify(M, Math.max(60, tgt), E[l], { normal: [0.012, 0.03, 0.03, 0.05][l], seam: [0.1, 0.1, 0, 0][l], flags: l >= 2 ? ['Prune'] : [] })); };
     const tot = half.length * 2 + both.length, hO = half.filter(t => !isClear(t)), hC = half.filter(isClear), bO = both.filter(t => !isClear(t)), bC = both.filter(isClear); const k = Math.min(1, T[l] / tot);
     const O = back(mirror(name(go(hO, hO.length * k)))).concat(go(bO, bO.length * k), num(letters)), C = back(mirror(name(go(hC, hC.length * Math.min(1, k * 1.4))))).concat(bC.length ? go(bC, bC.length) : []);
-    if (l >= 2) for (const a of sp.wheelAt || axles(sp)) for (const t of tris(l > 2 ? W4 : W3)) O.push(Object.assign({}, t, { p: t.p.map(p => [a[0] < 0 ? a[0] - p[0] : a[0] + p[0], a[1] + p[1], a[0] < 0 ? a[2] - p[2] : a[2] + p[2]]), n: t.n.map(n => a[0] < 0 ? [-n[0], n[1], -n[2]] : n) }));
+    if (l >= 2) for (const a of sp.wheelAt || axles(sp)) for (const t of tris(l > 2 ? W4 : W3)) O.push(sp.air ? rotor(a, t) : Object.assign({}, t, { p: t.p.map(p => [a[0] < 0 ? a[0] - p[0] : a[0] + p[0], a[1] + p[1], a[0] < 0 ? a[2] - p[2] : a[2] + p[2]]), n: t.n.map(n => a[0] < 0 ? [-n[0], n[1], -n[2]] : n) }));
     out.push([weld(O), weld(C)]);
   }
   return out;
 }
+// a helicopter's rotor (scale a[3]) where it belongs: lying flat on the mast (a[4]), or upright on the tail
+function rotor(a, t) { const f = p => a[4] ? [-p[1], p[0], p[2]] : p; return Object.assign({}, t, { p: t.p.map(p => { const q = f(p); return [a[0] + q[0] * a[3], a[1] + q[1] * a[3], a[2] + q[2] * a[3]]; }), n: t.n.map(f) }); }
 // where the wheels are: [x, y, z] of each one's middle
 function axles(sp) { const x = sp.track / 2, L = []; for (const z of sp.axles || [sp.wb / 2, -sp.wb / 2]) L.push([x, sp.R, z], [-x, sp.R, z]); return L; }
 const NM = TABLE.map(t => t[0]), name = L => L.map(t => Object.assign(t, { m: NM[t.m] })), back = L => L.map(t => Object.assign(t, { m: ID[t.m] }));
@@ -58,9 +60,9 @@ for (const kind of want.length ? want : Object.keys(KINDS)) {
   const FLAT = new Set(['decal', 'decalw', 'navy', 'ink', 'band', 'cream'].map(m => ID[m])), solidM = n => { const M = L[n][0], i = []; for (let k = 0; k < M.i.length; k += 3) if (!FLAT.has(M.v[M.i[k]].m)) i.push(M.i[k], M.i[k + 1], M.i[k + 2]); return compact({ v: M.v, i }); };   // (writing shades nothing)
   L.forEach((l, i) => { if (l[0].v.length) occlude(l[0], solidM(i), { rays: fast ? 12 : i ? 40 : 56, far: 1.3 }); if (l[1].v.length) l[1].v.forEach(v => { v.ao = 1; }); });
   const PN = new Set([ID.plateno, ID.platetaxi, ID.platecity]); for (const l of L) for (const e of [-1, 1]) { const Q = l[0].v.filter(v => PN.has(v.m) && v.p[2] * e > 0), y = Q.map(v => v.p[1]), lo = Math.min(...y), hi = Math.max(...y); Q.forEach(v => { v.ao = v.p[1] > (lo + hi) / 2 ? 1 : 0; }); }
-  L.forEach((l, i) => { l[1] = under(l[1], sp, i); });
+  if (!sp.water && !sp.air) L.forEach((l, i) => { l[1] = under(l[1], sp, i); });
   const geos = [].concat(...L, [W, W2]), r = write(kind, geos);
-  save(kind, { name: sp.name, color: sp.color, W: sp.W, H: sp.H, L: +(sp.wb + sp.nose + sp.tail).toFixed(3), oz: +((sp.nose - sp.tail) / 2).toFixed(3), wb: sp.wb, axles: sp.axles, R: sp.R, wide: sp.wide, track: sp.track, seat: sp.seat, wheelAt: sp.wheelAt || axles(sp), twin: sp.twin, any: sp.any, geo: r.meta, kb: r.kb, exhaust: sp.exhaustAt, box: sp.box });
+  save(kind, { name: sp.name, color: sp.color, W: sp.W, H: sp.H, L: +(sp.wb + sp.nose + sp.tail).toFixed(3), oz: +((sp.nose - sp.tail) / 2).toFixed(3), wb: sp.wb, axles: sp.axles, R: sp.R, wide: sp.wide, track: sp.track, seat: sp.seat, wheelAt: sp.wheelAt || axles(sp), twin: sp.twin, any: sp.any, water: sp.water, air: sp.air, geo: r.meta, kb: r.kb, exhaust: sp.exhaustAt, box: sp.box });
   console.log(kind, 'carve', t1 - t0, 'simplify', t2 - t1, 'shade', Date.now() - t2, 'ms;', r.kb + ' KB; triangles', geos.map(g => g.i.length / 3).join(' '));
 }
 // a soft dark shape on the road under the car, part of the clear pass
