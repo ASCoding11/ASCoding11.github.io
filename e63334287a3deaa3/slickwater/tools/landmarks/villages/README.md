@@ -23,3 +23,5 @@ lists what nobody makes, `python3 -B blocks.py <file>` writes `js/city/landmarks
 between `chelsealofts` and `chelsea-lofts`. `byhand.json`: the points it leaves for buildings of their own. A record of an old house on a tower's outline (before 1880, over 24 m) is taken as a post-war block.
 
 `left.json` and `left.py`: what the City's register still had plain in the area after the houses, flats and lofts (121 churches, schools, clubs, banks, shops). `python3 -B tools/landmarks/villages/left.py` writes their outlines, street fronts and higher and lower parts to `js/city/landmarks/villagesleftdata.js`; `villagesleft.js` draws them.
+
+`plain.py`: the ordinary buildings between Houston and 14th Street, Third Avenue to Avenue D, that no record of the commission's names (some 1,700) -> `js/city/landmarks/villageplain.js`: houses for `V.ROWS`, wide ones for `V.MOREBLOCKS`. Their shops stay the City's own (`V.realShops`). How to run it: its first lines. For another district change `X0, Z0, X1, Z1`.

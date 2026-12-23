@@ -438,5 +438,7 @@
 {"area": "downtown", "name": "The painted wall on Chambers Street", "at": [250, 1.7, 5068, 290, 2]},
 {"area": "downtown", "name": "The Custom House, its front", "at": [757, 1.7, 6322, 130, 14]},
 {"area": "downtown", "name": "Broad Street towards Federal Hall", "at": [887, 1.7, 6040, 356, 8]},
+{"area": "villages", "name": "Avenue A from 11th Street", "at": [1870, 1.7, 2700, -145, 8]},
+{"area": "villages", "name": "First Avenue below 11th Street", "at": [1652, 1.7, 2700, 180, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
