@@ -132,7 +132,7 @@
     return null;
   }
   K.pane = function (x, y, z, dx, dy, dz) {     // (where the panes are: RP.Facade.pane)
-    if (!wallAt(x, y, z)) return null; var into = Math.max(0.15, -(dx * w.nx + dz * w.nz)), p = RP.Facade.pane(w, w.L - w.off - w.s, y, -(dx * w.dx + dz * w.dz) / into, dy / into, q);
+    if (!wallAt(x, y, z)) return null; w.shops = RP.Shopfront.at(w.t, w.i); var into = Math.max(0.15, -(dx * w.nx + dz * w.nz)), p = RP.Facade.pane(w, w.L - w.off - w.s, y, -(dx * w.dx + dz * w.dz) / into, dy / into, q);
     if (p && p !== 'metal') p.key = w.t.k + '.' + w.b + '.' + w.si + '.' + Math.round(w.x0 + w.z0 * 3) + '.' + p.id; return p;
   };
   function ptOf(u, y, dep, v) { var s = w.L - w.off - u; return v.set(w.x0 + w.dx * s - w.nx * dep, y, w.z0 + w.dz * s - w.nz * dep); }
