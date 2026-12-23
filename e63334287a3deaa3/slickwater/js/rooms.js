@@ -55,17 +55,20 @@
   function Pool(kind, n, size, nsize) {
     var P = { n: n, size: size, nsize: nsize, slot: {}, uA: { value: null }, uB: { value: null }, q: [] }, free = [], i, stamp = 0; for (i = n - 1; i >= 0; i--) free.push(i);
     function make(N, srgb) { var t = new T.DataArrayTexture(null, N, N, n); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = R.aniso || 4; if (srgb) t.encoding = T.sRGBEncoding; t.source.dataReady = false; t.needsUpdate = true; R.renderer.initTexture(t); t.isTexture = false; return t; }
-    P.init = function () { if (P.uA.value) return; P.uA.value = make(size, true); if (nsize) P.uB.value = make(nsize, false); };
+    // packed where the card can read it (squeeze.js): a quarter of the room, and the smaller sizes come with it
+    function packed(N, k) { var a = RP.Squeeze && RP.Squeeze.array(N, N, n, k, { repeat: true, aniso: R.aniso || 4 }); if (a) { a.tex.isTexture = false; a.now = function (f) { return job(f, k === 'c' ? 'picture' : 'relief'); }; } return a; }
+    P.init = function () { if (P.uA.value) return; P.A = packed(size, 'c'); P.uA.value = P.A ? P.A.tex : make(size, true); if (nsize) { P.B = packed(nsize, 'd'); P.uB.value = P.B ? P.B.tex : make(nsize, false); } };
+    function lay(A, t, i, N, url, nm) { return A ? A.lay(i, { url: url }) : bmp(url).then(function (b) { return job(function () { put(t, i, N, b); }, nm); }); }
     P.take = function (name) {   // → { i: its layer, ok: a promise }
       var s = P.slot[name]; if (!s) {
         if (!free.length) { var old = null; for (var k in P.slot) if (!P.slot[k].use && (!old || P.slot[k].at < P.slot[old].at)) old = k; if (!old) throw new Error('rooms: no room for picture ' + name); free.push(P.slot[old].i); delete P.slot[old]; }
         s = P.slot[name] = { i: free.pop(), use: 0 }; var u = DIR + 'tex/' + kind + name + '.';
-        s.ok = Promise.all([bmp(u + size + '.webp?v=' + VERSION).then(function (b) { return job(function () { put(P.uA.value, s.i, size, b); }, 'picture'); }), nsize ? bmp(u + nsize + '.nr.webp?v=' + VERSION).then(function (b) { return job(function () { put(P.uB.value, s.i, nsize, b); }, 'relief'); }) : 0]);
+        s.ok = Promise.all([lay(P.A, P.uA.value, s.i, size, u + size + '.webp?v=' + VERSION, 'picture'), nsize ? lay(P.B, P.uB.value, s.i, nsize, u + nsize + '.nr.webp?v=' + VERSION, 'relief') : 0]);
       }
       s.use++; s.at = ++stamp; return s;
     };
     P.give = function (name) { var s = P.slot[name]; if (s) s.use--; };
-    P.mips = function () { [P.uA.value, P.uB.value].forEach(function (t) { if (t) withTex(t, function (gl, k) { gl.generateMipmap(k); }); }); };
+    P.mips = function () { [P.A || P.uA.value, P.B || P.uB.value].forEach(function (t) { if (t && !t.lay) withTex(t, function (gl, k) { gl.generateMipmap(k); }); }); };
     return P;
   }
   function bmp(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); }); }

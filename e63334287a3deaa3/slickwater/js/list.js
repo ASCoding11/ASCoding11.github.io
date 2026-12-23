@@ -17,6 +17,7 @@
 
     light: `
       render
+      squeeze
       city/light
       sky
       scans
@@ -66,7 +67,10 @@
       city/parks/pocket
       city/parks/little
       city/parks/highline
+      city/parks/railyard
       city/parks/central
+      city/parks/zoo
+      city/parks/reservoir
       city/parks/memorial
       city/parks/through
       city/parks/piers
@@ -118,13 +122,14 @@
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
-      city/landmarks/chelsealeft
+      city/landmarks/chelsearest
       city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2
       city/landmarks/chelsea-left
+      city/landmarks/chelsea-fifth
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
@@ -133,6 +138,7 @@
       city/landmarks/villagesleft
       city/landmarks/chelsea-own
       city/landmarks/villagesmarks
+      city/landmarks/villagesabc
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
@@ -141,6 +147,7 @@
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
       city/landmarks/downtownmore
+      city/landmarks/downtowntowers
       city/landmarks/fultonstreet
       city/landmarks/bridgefoot
       city/beyond
@@ -151,6 +158,8 @@
       city/landmarks/mideast-small
       city/landmarks/mideast-reg
       city/landmarks/mideast-tudor
+      city/landmarks/mideast-first
+      city/landmarks/mideast-lex2
       city/landmarks/walls`,
 
     sound: `
@@ -185,6 +194,8 @@
       cans
       transit
       stops
+      couriers
+      lines
       es/cars`,
 
     action: `
@@ -207,6 +218,7 @@
       traffic
       peds
       spots
+      outings
       police
       events
       es/life`,
@@ -251,10 +263,12 @@
       sets/landings
       sets/westpads
       sets/sights
+      sets/terminal
       sets/under
       sets/wedding
       city/yards
       city/rooftops
+      city/boards
       city/riverside
       city/edges
       city/play
@@ -286,6 +300,7 @@
       story/lines/orders
       story/lines/races
       story/lines/sights
+      story/lines/road
       story/lines/bounties
       story/lines/favours
       story/lines/strangers

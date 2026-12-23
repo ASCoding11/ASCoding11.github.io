@@ -19,7 +19,7 @@
 
       { id: 'tail', text: 'Lead the van past the three places', sub: 'A quarter of a minute near each. Do not lose him. He is not good at this.', at: null, checkpoint: true,
         enter: function (mm) {
-          if (mm.retry) { K.sit(K.car(mm, 'mine', 'hatch', K.curb('diner'), '#3d6b8f')); } pete(mm); follow(mm); mm.stall = mm.t + 32; mm.lost = false; K.say(mm, 'fenn');
+          if (mm.retry) { K.sit(K.car(mm, 'mine', 'hatch', K.curb('diner'), '#3d6b8f')); } pete(mm); follow(mm); mm.stall = mm.t + 32; mm.lost = false; K.patrol(false); K.say(mm, 'fenn');   // (you have to stop and wait for Pete: a dent may not end that in handcuffs)
           SPOTS.forEach(function (s, i) { if (mm.heard[i] < NEED) K.mark(mm, 'ear' + i, K.curb(s), s.n, 'ear'); });
         },
         check: function (mm, dt) {
@@ -39,7 +39,7 @@
         fail: function (mm) { return mm.cars.tail.dead ? "You broke Pete's van. He was so happy" : null; } },
 
       { id: 'go', text: 'Get to Fenn before Bastion do', sub: 'The corner of Bayard Street', at: { x: ROOF.x, z: ROOF.z, r: 16 }, checkpoint: true,
-        enter: function (mm) { K.meter(null); T.hush(); K.halt(mm.cars.tail); K.say(mm, 'guns', { do: { gun: function () { mm.gun = true; if (RP.Player && RP.Player.give) RP.Player.give(RP.G.player, 'corsa', 30); } } }); },
+        enter: function (mm) { K.patrol(true); K.meter(null); T.hush(); K.halt(mm.cars.tail); K.say(mm, 'guns', { do: { gun: function () { mm.gun = true; if (RP.Player && RP.Player.give) RP.Player.give(RP.G.player, 'corsa', 30); } } }); },
         check: function (mm) { return K.near(ROOF, 18) && (mm.gun || mm.said.guns); } },
 
       { id: 'roof', text: 'Get Fenn off the roof', sub: 'Two guards on the stairs, two further up. The fuse box is by the trash cans.', at: function () { return K.spot('noodle.roof', ROOF, 12, 6); }, checkpoint: true,

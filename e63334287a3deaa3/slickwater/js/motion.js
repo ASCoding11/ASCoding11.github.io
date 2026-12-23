@@ -9,6 +9,8 @@
  *       'film'       holds a phone up and films.   'text', 'phone', 'chat', 'cower', 'nervous', 'angry', 'excited', 'clap'
  *       'handsUp'    both hands up
  *       once each, then back:  'hail' (a cab), 'wave', 'shrug', 'laugh', 'knock', 'tryDoor', 'around', 'stretch', 'face', 'yawn'
+ *   actor.speak(secs)          talks with their hands and mouth over whatever else they do (sitting too); others look on. speak(0) stops
+ *   actor.reach(point, w)      the right hand goes to a point of the world, w 0..1 of the way (each frame; null: no more): a chess piece, a cup
  *   actor.startle()            a flinch, on the move or not, and a frightened face for a while
  *   actor.carry(what, color)   (or null) 'umbrella', 'coffee' (with a sip now and then), 'bag' (paper), 'case', 'duffel' (loot), 'stroller' (pushed, for walking only); null: nothing. Stays while
  *                              they walk, run and sit. The umbrella is in the left hand and the coffee in the right, the bags in the left
@@ -52,6 +54,8 @@
     else if (s.def.alt) { a.playFull(clipOf(a, s.def.alt[Math.floor(Math.random() * s.def.alt.length)]), { fade: 0.9, loop: true, hold: true }); }
     s.t = 0; s.till = s.def.alt ? 9 + Math.random() * 14 : 1e9;
   }
+  AP.speak = function (secs) { this._speak = secs || 0; if (this.say) this.say(this._speak); };
+  AP.reach = function (p, w) { if (!p || !(w > 0)) { this._to = null; return; } var r = this._to || (this._to = { p: new T.Vector3(), w: 0 }); r.p.copy(p); r.w = Math.min(1, w); };
   AP.startle = function () { this._startle = 1; this._fear = 6; if (this.mood) this.mood('afraid'); };
 
   // ------------------------------------------------------------------ who moves how (tools/people/roles.txt -> assets/people/roles.*)
@@ -167,6 +171,7 @@
       L.y = yw; L.v = v; a.st.turnRate = L.t; a.st.accel = L.a;
     }
     step(a, dt); var c = a._carry, k;
+    if (a._speak > 0) a._speak -= dt; if (a._speak > 0 || a._spW > 0) { a._spW = M.approach(a._spW || 0, a._speak > 0 && !a.dead ? 1 : 0, 2.5, dt); a._spT = (a._spT || Math.random() * 6) + dt; }
     if (a._startle > 0) a._startle = Math.max(0, a._startle - dt / 0.75);
     if (a._fear > 0 && (a._fear -= dt) <= 0 && a.mood) a.mood('calm');
     if (c) { k = c.next || a.dead || a._act && a._act.def.busy || c.def.swing && a._act && a._act.name === 'sit' && !a._act.over || a._MF > 0.5 || a.held && (c.def.side === 'l' ? !a.held.userData.oneHand : true) ? 0 : 1; c.w = a._snap ? k : M.approach(c.w, k, 4, dt); c.t += dt; c.sip -= dt; if (c.sip < -5.8) c.sip = 10 + Math.random() * 18; if (c.next && c.w <= 0.02) a.carry(c.next[0], c.next[1], true); }
@@ -178,6 +183,7 @@
       if (c.def.two && (n = clipOf(a, c.def.two))) A.mix(P, A.sample(A.clips[n], c.t, T1), w, MASK.r);
       if (c.what === 'coffee' && c.sip < 0 && (n = clipOf(a, 'sip'))) A.mix(P, A.sample(A.clips[n], -c.sip, T1), w * M.smooth(-c.sip / 0.6) * M.smooth((5.8 + c.sip) / 0.6), MASK.r);
     }
+    if (a._spW > 0.001 && A.clips.talk) { var sw = M.smooth(a._spW) * 0.85, st = A.sample(A.clips[clipOf(a, 'talk')], a._spT, T1); if (!(c && c.def.side === 'l' && c.w > 0.5)) A.mix(P, st, sw, MASK.l); if (!(c && c.def.side === 'r' && c.w > 0.5)) A.mix(P, st, sw, MASK.r); }
     if (s > 0) { var e = s > 0.85 ? (1 - s) / 0.15 : M.smooth(s / 0.85); A.mix(P, A.sample(A.clips.cower, 0.3, T1), 0.5 * e); }
   };
   // a hand's own directions and the middle of its grip, in its bone's frame
@@ -203,8 +209,16 @@
       C.twoBone(B['upperarm_' + s], B['lowerarm_' + s], H, _p, 1, _u); H.parent.getWorldQuaternion(_q); H.quaternion.copy(_q.invert().multiply(_w)); H.updateMatrixWorld(true);
     });
   }
+  // the hand to something in front of them: a little out of the back, the fingers forward and down, the rest from the arm
+  function turn(b, q) { b.getWorldQuaternion(_q); _q.premultiply(q); b.parent.getWorldQuaternion(_w); b.quaternion.copy(_w.invert().multiply(_q)); b.updateMatrixWorld(true); }
+  function grab(a, r) {
+    var B = a.bones, g = grip(a, 'r'), H = B.hand_r, w = M.smooth(r.w); _x.set(1, 0, 0).applyQuaternion(a.root.quaternion); turn(B.spine_01, _r.setFromAxisAngle(_x, 0.2 * w)); turn(B.spine_03, _r.setFromAxisAngle(_x, 0.12 * w));
+    _f.set(0, -0.72, 0.7).applyQuaternion(a.root.quaternion); H.getWorldQuaternion(_q); _r.setFromUnitVectors(_k.copy(g.fd).applyQuaternion(_q).normalize(), _f); _h.copy(r.p).addScaledVector(_f, -g.len * 1.9); H.getWorldPosition(_p); _p.lerp(_h, w); B.upperarm_r.getWorldPosition(_u); _u.add(_x.set(-0.35, -0.9, -0.15).applyQuaternion(a.root.quaternion));
+    var h0 = _r.clone().multiply(_q), hq = _q.clone().slerp(h0, w); C.ikPole(B.upperarm_r, B.lowerarm_r, H, _p, _u, w); H.parent.getWorldQuaternion(_q); H.quaternion.copy(_q.invert().multiply(hq)); H.updateMatrixWorld(true);
+  }
   K.post = function (a, dt) {
     if (a._act && a._act.name === 'film' || a._film && a._film.visible) film(a);
+    if (a._to && a.lodLevel < 2) grab(a, a._to);
     var c = a._carry; if (!c) return;
     // sitting, a bag stands on the ground beside them
     if (c.def.swing && a._act && a._act.name === 'sit' && c.w < 0.5) { c.mesh.visible = true; c.mesh.position.set(0.36, c.what === 'case' ? 0.35 : c.what === 'bag' ? 0.45 : 0.43, -0.12); c.mesh.quaternion.identity(); return; }

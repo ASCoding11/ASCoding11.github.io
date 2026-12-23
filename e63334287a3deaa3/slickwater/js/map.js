@@ -229,7 +229,7 @@
   // ---- moving it about
   var trail = [], fingers = {}, far = 0, held = {}, hs = {};
   function init() {
-    var v = $('mapView'); $('mapFind').placeholder = t('Street, corner or place'); $('mapIn').onclick = function () { glide(11, function () { zoom(1.6); }); }; $('mapLess').onclick = function () { glide(11, function () { zoom(1 / 1.6); }); }; $('mapYou').onclick = function () { glide(7, Mp.centre); };
+    var v = $('mapView'); $('mapFind').placeholder = t('Address, corner, stop or place'); $('mapIn').onclick = function () { glide(11, function () { zoom(1.6); }); }; $('mapLess').onclick = function () { glide(11, function () { zoom(1 / 1.6); }); }; $('mapYou').onclick = function () { glide(7, Mp.centre); };
     v.addEventListener('pointerdown', function (e) { if (e.button) return; if (!Object.keys(fingers).length) far = 0; else far = 99; fingers[e.pointerId] = [e.clientX, e.clientY]; Mp.aim = false; halt(); trail.length = 0; try { v.setPointerCapture(e.pointerId); } catch (x) {} });
     v.addEventListener('pointermove', function (e) {
       var f = fingers[e.pointerId], ids = Object.keys(fingers), o, d0, d1; if (!f) return; far += Math.abs(e.clientX - f[0]) + Math.abs(e.clientY - f[1]);
@@ -253,7 +253,7 @@
     }); f.addEventListener('keyup', function (e) { e.stopPropagation(); });
     window.addEventListener('keyup', function (e) { delete held[e.code]; }); window.addEventListener('blur', function () { held = {}; });
     window.addEventListener('resize', function () { fingers = {}; if (!shown()) return; if (document.activeElement === $('mapFind')) { size(); ask(); } else { size(); Mp.centre(); } });
-    document.addEventListener('backroom:lang', function () { $('mapFind').placeholder = t('Street, corner or place'); if (shown()) { list(); say(); ask(); } });
+    document.addEventListener('backroom:lang', function () { $('mapFind').placeholder = t('Address, corner, stop or place'); if (shown()) { list(); say(); ask(); } });
   }
   // keys and the stick, held: called once a picture by the 'map' system, also while the game waits
   Mp.move = function (dt) {

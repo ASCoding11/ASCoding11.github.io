@@ -75,19 +75,26 @@
     else o = null; asideOf.set(e.i, o); return o;
   }
   function aside(o, e, s) { if (!o) return 0; var f = M.clamp(s / e.L, 0, 1) * (o.length - 1), i = Math.min(o.length - 2, f | 0); return o[i] + (o[i + 1] - o[i]) * (f - i); }
+  // Where one piece of street simply goes on as the next, their lanes may lie a metre or two beside one another: both bend to the middle between
+  // them over the last metres. end: true at the end of this lane. Metres to add to the lane's place across the street, there
+  function joint(e, dir, n, end) {
+    var N = R().N[(dir > 0) === end ? e.b : e.a], L = N.e.filter(function (i) { return R().E[i].ok; }), l = dir > 0 ? e.f : e.r; if (L.length !== 2 || e.Y || e.L < 12) return 0; var o = R().E[L[0] === e.i ? L[1] : L[0]]; if (o === e || o.Y || o.L < 12 || o.kind !== e.kind) return 0;
+    var d2 = (o.a === N.i) === end ? 1 : -1, l2 = d2 > 0 ? o.f : o.r; if (l2.length !== l.length) return 0; var n2 = order(l2, d2)[order(l, dir).indexOf(n)], s = N.i === e.a ? trim(e, false) : e.L - trim(e, true), s2 = N.i === o.a ? trim(o, false) : o.L - trim(o, true);
+    R().at(e, s, l[n], _p); var x = _p.x, z = _p.z, rx = -Math.cos(_p.yaw), rz = Math.sin(_p.yaw), y = _p.yaw; R().at(o, s2, l2[n2], _p); if (Math.abs(Math.cos(_p.yaw - y)) < 0.9) return 0; return M.clamp(((_p.x - x) * rx + (_p.z - z) * rz) / 2, -1.6, 1.6);
+  }
   X.lane = lane; X.shift = shift;   // (for tests; and js/stops.js, which brings a bus back to the kerb)
   function lane(e, dir, n) {
     var k = e.i * 16 + (dir > 0 ? 0 : 8) + n, o = pieces.get(k); if (o) return o;
     var l = dir > 0 ? e.f : e.r, off = l[n], ta = trim(e, false), tb = trim(e, true); if (ta + tb > e.L - 1) { var q = Math.max(0.05, e.L - 1) / (ta + tb); ta *= q; tb *= q; }
-    var t0 = dir > 0 ? ta : tb, t1 = dir > 0 ? tb : ta, L = e.L - ta - tb, m = Math.max(2, Math.ceil(L / 3) + 1), P = [], Y = [], i, j, sh = shifts(e);
-    for (i = 0; i < m; i++) { var s = t0 + L * i / (m - 1); if (dir < 0) s = e.L - s; R().at(e, s, off + aside(sh, e, s), _p); P.push(_p.x, _p.z); Y.push(_p.y); }
+    var t0 = dir > 0 ? ta : tb, t1 = dir > 0 ? tb : ta, L = e.L - ta - tb, m = Math.max(2, Math.ceil(L / 3) + 1), P = [], Y = [], i, j, sh = shifts(e), j0 = joint(e, dir, n, false), j1 = joint(e, dir, n, true), jl = Math.min(18, L / 2);
+    for (i = 0; i < m; i++) { var s = t0 + L * i / (m - 1), to = L * i / (m - 1), bend = (j0 ? j0 * M.smooth(1 - to / jl) : 0) + (j1 ? j1 * M.smooth(1 - (L - to) / jl) : 0); if (dir < 0) s = e.L - s; R().at(e, s, off + bend + aside(sh, e, s), _p); P.push(_p.x, _p.z); Y.push(_p.y); }
     if (e.S.length > 2) for (j = 0; j < 4; j++) { var x = P[0], z = P[1]; for (i = 1; i < m - 1; i++) { var nx = (x + P[i * 2] * 2 + P[i * 2 + 2]) / 4, nz = (z + P[i * 2 + 1] * 2 + P[i * 2 + 3]) / 4; x = P[i * 2]; z = P[i * 2 + 1]; P[i * 2] = nx; P[i * 2 + 1] = nz; } }
     o = make(P, 0, 0, e.Y ? function (t) { t *= m - 1; var a = Math.min(m - 2, Math.floor(t)); return Y[a] + (Y[a + 1] - Y[a]) * (t - a); } : null); speeds(o, e.v);
     o.kind = 0; o.e = e; o.dir = dir; o.n = n; o.off = off * dir; o.rank = order(l, dir).indexOf(n); o.of = l.length; o.node = R().N[dir > 0 ? e.b : e.a]; o.ctl = R().ends(e, dir); o.go = null;
     o.plain = o.node.e.filter(function (i) { return R().E[i].ok; }).length < 3 && o.ctl !== 'lights' && o.ctl !== 'stop';
-    if (o.plain && o.of > 1) { var on = R().next(e, dir).filter(function (q) { return q.e.ok && !q.back; }); if (on.length === 1 && (on[0].dir > 0 ? on[0].e.f : on[0].e.r).length < o.of) o.plain = false; }      // (fewer lanes go on: they take turns)
+    if (o.plain && o.of > 1) { var on = R().next(e, dir).filter(function (q) { return q.e.ok && !q.back; }); if (on.length === 1 && (on[0].dir > 0 ? on[0].e.f : on[0].e.r).length < o.of) { o.plain = false; o.merge = true; } }      // (fewer lanes go on: they take turns)
     var cross = dir > 0 ? e.sb : e.sa, d1 = dir > 0 ? e.db : e.da;
-    o.stop = o.plain ? o.L : Math.max(0, o.L - Math.max(0, Math.max(cross, d1 + 0.4) + 1.3 - t1)); if (!o.plain) o.stop = Math.min(o.stop, apart(o)); o.tight = !o.plain && o.stop < (o.ctl === 'lights' ? 11 : 6.5);     // (tight: no room to wait between two junctions that belong together)
+    o.stop = o.plain ? o.L : Math.max(0, o.L - Math.max(0, Math.max(cross, d1 + 0.4) + 1.3 - t1)); if (!o.plain) o.stop = Math.min(o.stop, apart(o)); if (o.merge) o.stop = Math.min(o.stop, Math.max(o.L * 0.5, o.L - 8)); o.tight = !o.plain && o.stop < (o.ctl === 'lights' ? 11 : 6.5);     // (tight: no room to wait between two junctions that belong together)
     pieces.set(k, o); return o;
   }
   // where streets run together at a sharp angle (a slip road): one waits where there still is a car's width between them
@@ -198,7 +205,7 @@
   function enter(c, k) { if (holds(c, k)) return; c.holds.push(k); var l = inside.get(k.node.i); if (!l) inside.set(k.node.i, l = []); l.push({ c: c, k: k }); }
   function free(c, k) { var i = c.holds.indexOf(k); if (i >= 0) c.holds.splice(i, 1); var l = inside.get(k.node.i); if (l) for (i = l.length - 1; i >= 0; i--) if (l[i].c === c && l[i].k === k) l.splice(i, 1); }
   function freeAll(c) { while (c.holds.length) free(c, c.holds[0]); }
-  function rank(c, p, k) { return c.wait > 10 ? 4 + c.wait : (p.ctl === 'stop' ? 0 : k.turn < -0.45 ? 1 : k.turn > 0.45 ? 2 : 3); }
+  function rank(c, p, k) { var w = c.wait + (c.owed || 0); return w > 10 ? 4 + w : (p.ctl === 'stop' ? 0 : k.turn < -0.45 ? 1 : k.turn > 0.45 ? 2 : 3); }
   // is somebody in there across our way, or coming who goes first?
   function clear(c, p, k, dist) {
     var l = inside.get(k.node.i), i, r, o, d; if (l) for (i = 0; i < l.length; i++) { o = l[i]; if (o.c === c || o.c.before && o.c.before.car === c && o.c.sp < 0.5) continue; r = meet(k, o.k); if (r < 0) continue; if (o.c.p === o.k && o.c.s - o.c.hl > r + 0.5) continue; if (o.k.to === k.to && o.c.p === o.k.to && o.c.s > o.c.hl + 3) continue; c.vs = o.c; return false; }
@@ -209,6 +216,8 @@
     }
     return true;
   }
+  // no room for this one to wait between two junctions: a bus on a short piece would stand with its tail in the first
+  function snug(c, p) { return p.tight || p.kind === 0 && !p.plain && p.stop < c.hl * 2 + 2; }
   // is there room behind the junction, beyond everybody who is already on the way there?
   function room(c, k) {
     var t = k.to, want = c.hl * 2 + 2.5, l = inside.get(k.node.i), i, tail = 1e9, slow = true, o, who = null; for (i = 0; i < t.cars.length; i++) { o = t.cars[i]; if (o === c) continue; var e = o.s - o.hl; if (e < tail) { tail = e; slow = o.sp < 3.5; who = o; } } if (l) for (i = 0; i < l.length; i++) if (l[i].c !== c && l[i].k.to === t && l[i].c.p !== t) { want += l[i].c.hl * 2 + 2; slow = true; who = who || l[i].c; }
@@ -219,12 +228,12 @@
   // may c go in at the end of lane c.q[i]? dist: metres from the bumper to the stop line
   function ask(c, i, dist) {
     var p = c.q[i], k = c.q[i + 1], got = [], j = i, m; if (!k) return 'exit';
-    for (m = 0; m < p.cars.length; m++) { var f = p.cars[m]; if (f !== c && (i || f.s > c.s) && !f.holds.length) return 'queue'; }      // (first those in front)
-    if (p.ctl === 'lights' && !p.tight && c.fear <= 0 && !c.v.siren && !(c.shoo > 0)) { var s = R().signal(p.node, p.e, G.time); if (s === 'stop') return 'light'; if (s === 'amber' && dist > c.sp * c.sp / (2 * 3.4)) return 'light'; }
+    for (m = 0; m < p.cars.length; m++) { var f = p.cars[m]; if (f !== c && (i || f.s > c.s) && !f.holds.length && !(Math.abs(f.lat - c.lat) > 2.3)) return 'queue'; }      // (first those in front)
+    if (p.ctl === 'lights' && !snug(c, p) && c.fear <= 0 && !c.v.siren && !(c.shoo > 0)) { var s = R().signal(p.node, p.e, G.time); if (s === 'stop') return 'light'; if (s === 'amber' && dist > c.sp * c.sp / (2 * 3.4)) return 'light'; }
     if (p.ctl === 'stop' && !p.tight && c.fear <= 0 && c.halted !== p) { if (dist < 1.6 && c.sp < 0.5) { c.halted = p; } return 'stop'; }
     // junctions that belong together are taken in one go
-    for (;;) { if (!clear(c, p, k, dist)) return 'yield'; got.push(k); var t = k.to; if (!t.tight || !c.q[j + 3]) { if (!room(c, k)) return 'exit'; break; } j += 2; p = t; k = c.q[j + 1]; dist += 10; if (got.length > 3) break; }
-    for (j = 0; j < got.length; j++) enter(c, got[j]); c.lineT = 1e9; c.wait = 0; return '';
+    for (;;) { if (!clear(c, p, k, dist)) return 'yield'; got.push(k); var t = k.to; if (!snug(c, t) || !c.q[j + 3]) { if (!room(c, k)) return 'exit'; break; } j += 2; p = t; k = c.q[j + 1]; dist += 10; if (got.length > 3) break; }
+    for (j = 0; j < got.length; j++) enter(c, got[j]); c.lineT = 1e9; c.wait = c.owed = 0; return '';
   }
 
   // ------------------------------------------------------------------ one car, some ten times a second
@@ -244,9 +253,9 @@
     d = -c.s; for (i = 0; i < q.length && d < 55; i++) {
       var o = q[i]; if (o.kind === 1 || o.plain || !q[i + 1]) { d += o.L; continue; } var g = d + o.stop - c.hl; if (holds(c, q[i + 1])) {
         // the light changed and there is room to stop: not this time
-        if (i === 0 && o.ctl === 'lights' && !o.tight && c.fear <= 0 && !(c.shoo > 0) && g > 0.5) { var sg = R().signal(o.node, o.e, G.time); if (sg === 'stop' && g > v * v / 14 || sg === 'amber' && g > v * v / (2 * 3) + 1) { var kk = q[i + 1]; free(c, kk); for (var j = i + 3; j < q.length; j += 2) if (holds(c, q[j])) free(c, q[j]); } else { d += o.L; continue; } } else { d += o.L; continue; } }
+        if (i === 0 && o.ctl === 'lights' && !snug(c, o) && c.fear <= 0 && !(c.shoo > 0) && g > 0.5) { var sg = R().signal(o.node, o.e, G.time); if (sg === 'stop' && g > v * v / 14 || sg === 'amber' && g > v * v / (2 * 3) + 1) { var kk = q[i + 1]; free(c, kk); for (var j = i + 3; j < q.length; j += 2) if (holds(c, q[j])) free(c, q[j]); } else { d += o.L; continue; } } else { d += o.L; continue; } }
       if (g < -2.5 && i === 0) { if (clear(c, o, q[1], 0) || c.wait > 3) { enter(c, q[1]); d += o.L; continue; } a = Math.min(a, -4); why = 'yield'; break; }
-      var brake = v * v / (2 * A.brake) + 5; var red = o.ctl === 'lights' && !o.tight && c.fear <= 0 && R().signal(o.node, o.e, G.time) !== 'go' || o.ctl === 'stop' && !o.tight && c.fear <= 0;
+      var brake = v * v / (2 * A.brake) + 5; var red = o.ctl === 'lights' && !snug(c, o) && c.fear <= 0 && R().signal(o.node, o.e, G.time) !== 'go' || o.ctl === 'stop' && !o.tight && c.fear <= 0;
       if (g > brake && !red) { d += o.L; continue; } if (g < 14 && c.lineT > 1e8) c.lineT = G.time;
       why = g <= brake ? ask(c, i, g) : 'light'; if (!why) { d += o.L; continue; }
       a = Math.min(a, barrier(c, Math.max(0, g - 0.1))); if (why !== 'light') c.stopAt = o; break;
@@ -254,21 +263,22 @@
     c.at = why; if (c.go > 0) { c.go -= dt; if (q[1] && c.p.kind !== 1 && !c.p.plain) { enter(c, q[1]); why = ''; a = Math.max(a, 1); } }
     // what is in the way
     var range = 9 + v * 2.6, to = c.lt; scan(c, to, range, null); var hg = hit.g, hv = hit.v, ho = hit.o; c.gap = hg; c.lead = hv; c.before = ho;
-    if (ho) { var b = idm(c, hg, hv, ho.man ? 1.7 : A.gap); if (b < a) { a = b; if (v < 2) why = ho.car && ho.car.st === 0 && !ho.car.task ? 'queue' : 'block'; } }
+    if (ho) { var b = idm(c, hg, hv, ho.man ? 1.7 : !ho.car && hv < 0.3 && ho.ref && !ho.ref.driver && c.p.kind !== 1 && c.p.stop - c.s > 14 ? 6.5 : A.gap); if (b < a) { a = b; if (v < 2) why = ho.car && ho.car.st === 0 && !ho.car.task ? 'queue' : 'block'; } }
     // something that stands there and isn't waiting for anything: round it
     if (ho && hv < 0.6 && hg < 22 && (!ho.car || ho.car.task || ho.car.st || ho.car.why === 'block') && !(why === 'light')) {
       c.block += dt; if (c.block > A.honk && v < 1.5 && (c.honkT -= dt) <= 0 && ho.car !== c) { honk(c, ho.man ? 0.2 : 0.45); c.honkT = rnd(2.5, 7); }
       if (c.task && !c.task.on && c.block > 4) { c.task = null; c.lt = 0; }   // (its place is taken: never mind)
       if (!c.task && (!ho.man || c.block > A.dodge * 1.6) && !(c.p.kind === 1)) if (!shift(c, -1, true) && !shift(c, 1, true) && c.block > (ho.car && !ho.car.task ? 5 : 0.8)) around(c, ho);
     } else if (!ho || hv > 1) { c.block = Math.max(0, c.block - dt * 2); }
-    if (c.lt && !c.task && c.give <= 0) { scan(c, 0, 9 + c.hl, null); if (!hit.o && c.p.kind !== 1) c.lt = 0; }
-    if (c.give > 0 && !c.p.kind) { c.lt = Math.min(1.3, edge(c, 1)); } 
+    var hm = home(c); if (c.lt !== hm && !c.task && (c.give <= 0 || hm)) { scan(c, hm, 9 + c.hl, null); if (!hit.o && c.p.kind !== 1) c.lt = hm; }
+    if (c.give > 0 && !c.p.kind && !hm) { c.lt = Math.min(1.3, edge(c, 1)); } 
     // a slower car ahead, or a lane that suits them better: change
-    if (c.p.kind !== 1 && !c.task && c.p.of > 1 && Math.abs(c.lat) < 0.4 && (c.swapT -= dt) < 0) { c.swapT = rnd(2, 5); if (ho && hv < c.top * 0.7 && hg < 28 && why !== 'light' && c.p.stop - c.s > 30 || Math.random() < 0.05) if (!shift(c, Math.random() < 0.5 ? -1 : 1)) c.swapT = 1; }
+    if (c.kind === 'bus' && c.p.kind !== 1 && !c.task) { if (c.p.rank < c.p.of - 1 && Math.abs(c.lat) < 0.4 && (c.swapT -= dt) < 0) c.swapT = shift(c, 1) ? 4 : 1; }   // (a bus belongs by the kerb)
+    else if (c.p.kind !== 1 && !c.task && c.p.of > 1 && Math.abs(c.lat) < 0.4 && (c.swapT -= dt) < 0) { c.swapT = rnd(2, 5); if (ho && hv < c.top * 0.7 && hg < 28 && why !== 'light' && c.p.stop - c.s > 30 || Math.random() < 0.05) if (!shift(c, Math.random() < 0.5 ? -1 : 1)) c.swapT = 1; }
     if (c.task) a = Math.min(a, chore(c, dt));
     c.held = Math.abs(c.lt - c.lat) > 0.05 && beside(c, c.lt > c.lat ? 1 : -1);
     // standing about: whose fault it is, and since when
-    if (v < 0.3) { c.wait += dt; c.still += dt; c.jam += dt; } else { c.still = 0; if (v > 3) c.wait = c.jam = 0; } if (why === 'light') { c.still = Math.min(c.still, 1); c.wait = 0; }
+    if (v < 0.3) { c.wait += dt; c.still += dt; c.jam += dt; } else { c.still = 0; if (v > 3) c.wait = c.jam = 0; } if (why === 'light') { c.still = Math.min(c.still, 1); c.owed = Math.min(90, (c.owed || 0) + c.wait); c.wait = 0; }   // (owed: what it waited in vain on earlier greens)
     if ((c.wait > 9 || c.jam > 60) && (why === 'yield' || why === 'exit') && c.p.kind !== 1 && !c.holds.length && ways(c.p).length > 1) { replan(c, 0, c.q[1]); c.wait = 4; c.jam = Math.min(c.jam, 45); }
     if (v < 0.4 && q[1] && c.p.kind !== 1 && holds(c, q[1]) && ho && ho.car && ho.car.p === c.p && !ho.car.holds.length && c.p.stop > c.s + c.hl) freeAll(c);      // let in too early: somebody in front hasn't been
     if (c.still > 9 && why !== 'light') { if (ring3(c, why, ho)) { if ((c.knot += dt) > 1.5) { c.go = 3.5; c.knot = 0; c.still = 0; X.knots++; } } else c.knot = 0; }
@@ -307,6 +317,11 @@
   function honk(c, len) { c.v.honk = G.time; if (RP.Audio && RP.Audio.horn && c.near < 90) RP.Audio.horn(c.v.pos, len, Math.random() < 0.3); }
 
   // ------------------------------------------------------------------ cabs that pull over, vans that stop to unload
+  // where a car keeps within its lane when nothing is in the way, metres to the right: 0, but a bus takes the bus lane beside the lane by the kerb
+  function red(p) {
+    if (p.red != null) return p.red; p.red = 0; var o = p.kind === 0 && p.rank === p.of - 1 && RP.Paint && RP.Paint.of(p.e); if (o) o.B.forEach(function (b) { if ((b[0] === 20 || b[0] === 25) && b[3] === p.dir) { var d = b[1] * p.dir - p.off; if (d > 1.5 && d < 5.5) p.red = d; } }); return p.red;
+  }
+  function home(c) { if (c.kind !== 'bus') return 0; var p = c.p, k = c.q[1]; if (p.kind === 1) return p.turn > -0.45 && p.turn < 0.45 ? red(p.to) : 0; return k && Math.abs(k.turn) > 0.45 && p.stop - c.s < 45 ? 0 : red(p); }
   function chore(c, dt) {
     var t = c.task, g = t.s - c.s; if (c.p !== t.p) { c.task = null; c.lt = 0; return A.acc; } if (g < 26) c.lt = t.lat; if (g > 0.4 && !t.on) return barrier(c, g);
     if (c.sp < 0.3) { t.on = true; t.t -= dt; if (t.then) { t.then(c); t.then = null; } if (t.t <= 0) { c.task = null; c.lt = 0; c.swapT = 1; } } return -3;
@@ -326,7 +341,7 @@
     while (c.s > c.p.L && c.q.length > 1) { gone(c.p, c); c.s -= c.p.L; c.q.shift(); c.last = c.p; c.p = c.q[0]; c.p.cars.push(c); c.lat *= 1; if (c.p.kind !== 1) { c.halted = null; c.lineT = 1e9; } if (c.task && c.task.p !== c.p) { c.task = null; c.lt = 0; } }
     if (c.s > c.p.L) { c.s = c.p.L; c.sp = 0; }
     if (c.holds.length && c.s > c.hl + 0.3) { for (var i = c.holds.length - 1; i >= 0; i--) if (c.q.indexOf(c.holds[i]) < 0) free(c, c.holds[i]); }
-    var r = (0.05 + 0.3 * ds / Math.max(dt, 1e-3)) * dt, l0 = c.lat; if (c.p.kind === 1 && c.lt) c.lt = 0; if (c.sp > 0.15 && !c.held) c.lat += M.clamp(c.lt - c.lat, -Math.min(r, 1.9 * dt), Math.min(r, 1.9 * dt)); place(c, dt, ds, ds > 1e-4 ? (c.lat - l0) / ds : 0);
+    var r = (0.05 + 0.3 * ds / Math.max(dt, 1e-3)) * dt, l0 = c.lat; if (c.p.kind === 1) c.lt = home(c); if (c.sp > 0.15 && !c.held) c.lat += M.clamp(c.lt - c.lat, -Math.min(r, 1.9 * dt), Math.min(r, 1.9 * dt)); place(c, dt, ds, ds > 1e-4 ? (c.lat - l0) / ds : 0);
   }
   var _q = { x: 0, y: 0, z: 0, yaw: 0, slope: 0 };
   function NEW() { return !!RP.Vehicles.place; }                 // (the Cars part's vehicles: v.rail, v.owner, V.place)
@@ -423,7 +438,7 @@
   X.want = function () { var f = G.focus, h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), n = A.many[RP.R && RP.R.qname || 'medium'] || 36; if (RP.touch) n = Math.min(n, 18); var a = X.district(f.x, f.z), r = X.rest(); if (r) d *= h > 5 && h < 10 ? 0.6 : r === 2 ? 0.85 : 0.95; if (r && a === 'finance') d *= 0.55; return Math.round(n * d * AREA[a] * X.density / 1.1); };
   function choose(p) {
     var a = X.district(p.X[0], p.Z[0]), m = X.MIX[p.e.kind === 'highway' || p.e.kind === 'deck' ? 'fast' : a], t = 0, k, h = hour(), r = X.rest(); var w = {};
-    for (k in m) if (kind(k) && !(RP.Cars && RP.Cars.has && !RP.Cars.has(kind(k)))) { w[k] = m[k]; if ((k === 'bus' || k === 'tour') && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; w[k] *= moment(k, a, h, r); if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
+    for (k in m) if (kind(k) && !(RP.Cars && RP.Cars.has && !RP.Cars.has(kind(k)))) { w[k] = m[k]; if ((k === 'bus' || k === 'tour') && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; if (k === 'bus') w[k] *= p.rank === p.of - 1 ? p.of : 0; w[k] *= moment(k, a, h, r); if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
   }
   // is the spot on the screen? 0 not, 1 it is. Buildings hide what is behind them
   var cam = { x: 0, y: 1.7, z: 0, fx: 0, fz: -1, tan: 1.2, flat: false };
@@ -462,7 +477,30 @@
 
   // ------------------------------------------------------------------ the system
   var tick = 0, comeT = 0, goI = 0;
+  // The street data has two flaws that make cars meet head-on; both are put right once, before the first lane is made (X.divided: how many).
+  // A two-way street so narrow that both ways lie on one strip becomes one-way: southward, or eastward. And where two roads that run
+  // opposite ways lie on one roadway (the FDR's two levels, drawn as one), each keeps to its own right half.
+  function divide() {
+    var E = R().E, todo = []; X.divided = 0; E.forEach(function (e) {
+      if (!e.ok || e.kind === 'park') return; var a = R().at(e, e.L / 2, 0, _p), sn = Math.sin(a.yaw), cs = Math.cos(a.yaw);
+      if (e.f.length && e.r.length) { if (Math.min.apply(null, e.f) - Math.max.apply(null, e.r) < 1.6) todo.push([e, Math.abs(cs) > Math.abs(sn) ? cs > 0 : sn > 0]); return; }
+      if (e.L < 8 || !e.f.length && !e.r.length) return; var dir = e.f.length ? 1 : -1, n = e.kind === 'street' ? 3 : Math.max(3, Math.min(60, Math.round(e.L / 25))), met = 0, c = -1e9, i, j;
+      for (i = 0; i < n; i++) {
+        a = R().at(e, e.L * (0.08 + 0.84 * i / (n - 1)), 0, _p); var x = a.x, z = a.z, y = a.y, w = a.yaw + (dir > 0 ? 0 : Math.PI), dx = Math.sin(w), dz = Math.cos(w), L = R().near(x, z, 22), any = false;
+        for (j = 0; j < L.length; j++) {
+          var o = L[j].e; if (o === e || !o.ok || o.kind === 'park' || o.f.length > 0 === o.r.length > 0 || L[j].s < 0.5 || L[j].s > o.L - 0.5) continue; a = R().at(o, L[j].s, 0, _p); if (Math.abs(a.y - y) > 3) continue;
+          var od = o.f.length ? 1 : -1; if (Math.cos(a.yaw + (od > 0 ? 0 : Math.PI) - w) > -0.95) continue; var d = (a.z - z) * dx - (a.x - x) * dz;       // (d: its middle, metres to our right)
+          var lo = Math.max(dir > 0 ? -e.wl : -e.wr, d - (od > 0 ? o.wr : o.wl)), hi = Math.min(dir > 0 ? e.wr : e.wl, d + (od > 0 ? o.wl : o.wr)); if (hi - lo < 1.5) continue; any = true; c = Math.max(c, (lo + hi) / 2);
+        } if (any) met++;
+      }
+      if (e.kind === 'deck' ? !met : met * 2 < n) return; var l = (dir > 0 ? e.f : e.r).map(function (q) { return q * dir; }), keep = l.filter(function (q) { return q > c + 1.3; }), wide = (dir > 0 ? e.wr : e.wl) - c; if (keep.length === l.length || wide < 2) return;
+      if (keep.length < 2) keep = wide > 5.4 && l.length > 1 ? [c + wide * 0.27, c + wide * 0.76] : [c + wide / 2]; todo.push([e, null, dir, keep.map(function (q) { return q * dir; })]);
+    });
+    todo.forEach(function (q) { var e = q[0]; X.divided++; if (q[1] === true) e.r = []; else if (q[1] === false) e.f = []; else if (q[2] > 0) e.f = q[3]; else e.r = q[3]; });
+  }
+  X.divide = divide;
   X.start = function () {
+    if (X.divided == null && RP.Roads.E.length) divide();
     look(); gather(); lanes(G.focus.x, G.focus.z); ringUp(1e9); var n = X.want(), i; for (i = 0; i < 600 && cars.length < n; i++) come(true); for (i = 0; i < 260; i++) X.run(1 / 30, true);
   };
   X.clear = function () { while (cars.length) { var c = cars[0]; drop(c); c.v.traffic = null; c.v.owner = null; } inside.clear(); calms = {}; pieces.forEach(function (p) { p.cars.length = 0; }); links.forEach(function (p) { p.cars.length = 0; }); X.density = 1; ring = []; todo = null; ringX = 1e9; };

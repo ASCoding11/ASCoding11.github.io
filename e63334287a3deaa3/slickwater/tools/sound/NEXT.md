@@ -1,7 +1,7 @@
 # Sound: what comes next
 
 Written 23 December 2026, when the map took over. Sound stands as a first full version (see `tests/sound-listen.md` for what is doubtful). The order below is the order to work in.
-Room left: 33.4 MB of 35 is used. The 18 radio songs are 10 MB of that (72 kbit/s at 32 kHz). To make them again, run `radio.py assets/sound songs`: never from old WAV files.
+Room left: next to none, 34.95 MB of 35 is used. Something has to shrink before anything is added. The 18 radio songs are 10 MB of that (72 kbit/s at 32 kHz). To make them again, run `radio.py assets/sound songs`: never from old WAV files.
 
 ## 1. Places: done, and what is missing
 
@@ -18,6 +18,8 @@ Room left: 33.4 MB of 35 is used. The 18 radio songs are 10 MB of that (72 kbit/
 - **Passers-by**: `js/passers.js`, words in `tools/sound/passers.py`, ten a district and ten for everywhere. More lines are the cheapest gain there is: whoever stands still for ten minutes has heard them all. `RP.Passers.on = false` silences them.
 - **Loading** (`js/audio.js`, "packs"): one queue, one file at a time, nothing before the title. A clip that is asked for and missing fetches its pack. `tests/sound-load.js` measures it.
 
+- **What tells one neighborhood from the next**: `SIGN` in `js/citysound.js` (backgrounds by the hour, small sounds, more or fewer people and cars). `tests/soundmap.js` compares all 31 below 59th at noon and at 11 pm; it compares what is played and how often, which is not the same as what an ear notices.
+
 ## 2. By name, for other parts
 
 - `RP.Audio.play`: `page drip chair turnstile swipe.bad chime lift.ding lift.doors pick pick.open case.break phone.buzz phone.msg shutter squelch crackle kneel rolldown manhole`, and from before `door.shop lock lift glass.big caralarm coins`. `RP.Audio.ui('message')`, `ui('buzz')`, `ui('cash')`.
@@ -30,7 +32,7 @@ Room left: 33.4 MB of 35 is used. The 18 radio songs are 10 MB of that (72 kbit/
 1. **The rock station.** Needs recordings of a real electric guitar with a free licence. FreePats has CC0 ones, but the files are on GitHub, outside what the session could reach; its request for access was refused. An owner would have to allow that. Two attempts to model a guitar in code were no better.
 2. **Hip-hop** is heard as electronic music by a genre tagger; nobody raps on it.
 3. **Shouted lines** come from a voice that can't shout.
-4. **Subtitles with a place in them** ("Intruder! By the {p}!") are still a murmur.
+4. **Whoever rewrites a line** in `js/ai.js`, `js/peds.js`, `js/police.js` or `js/events.js` leaves it a murmur until `node tests/play.js tools/sound/said.js` and `python3 tools/sound/street.py assets/sound` are run again. `tests/voices.js` fails when that is due.
 5. **Not tried:** a real phone, Safari, a street packed with traffic and police at once.
 
 ## 4. Before calling it finished

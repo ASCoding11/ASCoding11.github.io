@@ -43,7 +43,7 @@
   C.due = function (h) { return !!(h && h.want && GEO[h.want]); };
   C.stand = function (k) { if (GEO[k]) return k; var s = LIKE[k] == null ? (GEO.van ? 'van' : 'crossover') : LIKE[k]; return s && GEO[s] ? s : null; };
   C.load = function (all) {
-    var v = 'v=' + (C.version || 1);
+    var v = 'v=' + (C.version || 2);
     return fetch(DIR + 'fleet.json?' + v).then(function (r) { return r.json(); }).then(function (F) {
       C.kinds = F.kinds; C.mats = F.mats;
       function get(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; }); }
@@ -145,7 +145,7 @@
     '  if (g == 4) return vec3(1.0, 0.045, 0.035) * max(a.y * 0.7, a.z * 5.0);',
     '  if (g == 5) return vec3(1.0, 0.97, 0.92) * a.w * 3.0;',
     '  if (g == 6) return vec3(1.0, 0.42, 0.04) * b.x * 4.5; if (g == 7) return vec3(1.0, 0.42, 0.04) * b.y * 4.5;',
-    '  if (g == 8) return c * b.z * mix(0.5, 1.6, uNight); if (g == 9) return vec3(1.0, 0.03, 0.03) * d.x * 14.0; if (g == 10) return vec3(0.04, 0.16, 1.0) * d.y * 14.0;',
+    '  if (g == 8) return c * min(b.z, 1.0) * mix(0.5, 1.6, uNight); if (g == 9) return vec3(1.0, 0.03, 0.03) * d.x * 14.0; if (g == 10) return vec3(0.04, 0.16, 1.0) * d.y * 14.0;',
     '  if (g == 11) return vec3(1.0, 0.86, 0.55) * b.w * mix(0.9, 2.2, uNight); if (g == 12) return vec3(1.0, 0.42, 0.05) * a.y * 1.2;',
     '  return vec3(0.0);',
     '}'].join('\n');
@@ -161,14 +161,14 @@
   // the same hollow as a height for the light, pixel by pixel: a flat door has too few corners to show it by its shape alone
   var HOLLOW = DENT.split('\n')[0] + '\nfloat hollow(vec3 p, int row, int n){ float h = 0.0; for (int i = 0; i < 8; i++) { if (i >= n) break; vec4 q = texelFetch(tCar, ivec2(4 + i, row), 0); float dirn = floor(q.w), dep = fract(q.w), r = 0.28 + dep * 1.5; vec3 e = p - q.xyz; if (dirn < 1.5) { e.x *= 0.62; e.z = max(0.0, abs(e.z) - 0.35) * 0.6; } else if (dirn < 3.5) { e.z *= 0.62; e.x = max(0.0, abs(e.x) - 0.25) * 0.8; } else e.y = max(0.0, abs(e.y) - 0.2) * 0.8; float k = clamp(1.0 - dot(e, e) / (r * r), 0.0, 1.0); k = k * k * (3.0 - 2.0 * k); h -= k * (dep * 1.15 + min(dep * 0.6, 0.12) * crumple(p, dirn)); } return h; }';
   function vert(sh, clear) {
-    sh.vertexShader = HEAD + '\n' + GLOW + '\n' + DENT + '\n' + sh.vertexShader
+    sh.vertexShader = '#define FARG ' + C.mats.findIndex(function (m) { return m[0] === 'farglass'; }) + '\n' + HEAD + '\n' + GLOW + '\n' + DENT + '\n' + sh.vertexShader
       .replace('#include <begin_vertex>', ['#include <begin_vertex>',
         '  int row = int(getIndirectIndex(gl_DrawID)), mi = int(aux.x + 0.5); ivec2 mr = ivec2(0, mi); vec4 m0 = texelFetch(tMat, mr, 0), m1 = texelFetch(tMat, mr + ivec2(1, 0), 0), c0 = carAt(row, 0), c3 = carAt(row, 3);',
         '  vec3 lp = position * ' + SC.toFixed(6) + '; float dam = 0.0; int nd = int(c3.w + 0.5); if (nd > 0) { bool pl = m1.z > 12.5 && m1.z < 16.5; vec3 at = pl ? vec3(0.0, lp.yz) : lp, dp = lp + dented(at, row, nd, dam) - at; if (pl) dp.z += sign(lp.z) * 0.035 * dam; transformed = dp / ' + SC.toFixed(6) + '; }',
         '  int part = int(aux.w + 0.5); bool gone = part > 0 && ((int(c3.z + 0.5) >> part) & 1) == 1;',
         '  vCol = vec4(mi == 0 ? c0.rgb : m0.rgb, mi == 0 ? m1.z - 1.0 : m1.z); vON = normal; vSurf = vec4(m0.a, m1.x, m1.y, aux.y / 255.0); vPos = vec4(lp, aux.z / 255.0); vDent = vec2(dam, fract(c0.a)); vNum = floor(c0.a); vHit = ivec2(row, nd);',
         '  bool burnt = c3.z > 511.5; if (burnt) { vDent.y = -1.0; vSurf.yz = vec2(0.0); if (vCol.a > 12.5 && vCol.a < 15.5) { vCol.a = 0.0; vSurf.w = 1.0; } }',
-        clear ? '  vGlow = vec3(0.0); if (gone) transformed = vec3(0.0);' : '  vGlow = gone ? vec3(0.0) : glowOf(int(m1.z + 0.5), row, m0.rgb); if (gone) { vCol.rgb *= 0.25; vSurf.x = 0.7; vSurf.z = 0.0; }'].join('\n'));
+        clear ? '  vGlow = vec3(0.0); if (gone) transformed = vec3(0.0);' : '  vGlow = gone ? vec3(0.0) : glowOf(int(m1.z + 0.5), row, m0.rgb); if (carAt(row, 2).z > 1.5 && !gone) { if (mi == FARG) { if (lp.y > 0.5) vGlow += vec3(1.0, 0.93, 0.80) * (abs(lp.x) > 1.0 ? 0.30 : 0.10); } else if (abs(lp.x) < 1.2 && lp.y > 0.42 && lp.y < 3.0 && lp.z > -5.7 && lp.z < 5.0 && !(lp.y > 2.5 && normal.y > 0.05)) vGlow += (m0.rgb + 0.07) * vec3(1.0, 0.95, 0.86) * mix(1.0, 2.2, smoothstep(0.6, 2.6, lp.y)); }   /* a bus with its lights on inside */ if (gone) { vCol.rgb *= 0.25; vSurf.x = 0.7; vSurf.z = 0.0; }'].join('\n'));
   }
   var FHEAD = [
     'varying vec4 vCol; varying vec4 vSurf; varying vec4 vPos; varying vec3 vGlow; varying vec2 vDent; float cGap, cDirt; flat varying float vNum; flat varying ivec2 vHit; uniform sampler2D tGlyph; uniform highp sampler2D tCar;',
@@ -304,7 +304,7 @@
   }
   C.put = function (h, x, y, z, yaw, pitch, roll) { h.m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(pitch || 0, yaw, roll || 0, 'YXZ')), ONE); if (h.lvl < 4) place(h); };
   C.wheels = function (h, steer, turn, lift) { h.steer = steer; h.turn = turn; if (lift) for (var i = 0; i < lift.length; i++) h.lift[i] = lift[i]; };   // (before put)
-  var LN = { head: 0, tail: 1, brake: 2, reverse: 3, left: 4, right: 5, inside: 6, sign: 7, red: 8, blue: 9 };
+  var LN = { head: 0, tail: 1, brake: 2, reverse: 3, left: 4, right: 5, inside: 6 /* 2: a bus lit inside at night */, sign: 7, red: 8, blue: 9 };
   C.lamps = function (h, o) { var ch = false; for (var k in o) { var i = LN[k]; if (i != null && h.l[i] !== o[k]) { h.l[i] = o[k]; ch = true; } } if (!ch) return; var l = h.l; row(h.i, 1, l[0], l[1], l[2], l[3]); row(h.i, 2, l[4], l[5], l[6], l[7]); row(h.i, 3, l[8], l[9], h.bits, h.dents); };
   C.broken = function (h, bits) { h.bits = bits; row(h.i, 3, h.l[8], h.l[9], bits, h.dents); };
   C.dent = function (h, x, y, z, depth, dir) {
