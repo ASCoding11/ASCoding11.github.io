@@ -235,12 +235,22 @@
   // for whoever lights the night: every car with its headlamps on near a point, as [x, y, z of its nose, yaw, half its width] one after
   // the other in out (a Float32Array); gives back how many
   V.beams = function (x, z, r, out) { var n = 0, L = V.list; for (var i = 0; i < L.length && (n + 1) * 5 <= out.length; i++) { var v = L[i]; if (!v.h || !(v.h.l[0] > 0) || (v.bits & 96) === 96) continue; var P = v.rpos || v.pos, a = v.ryaw == null ? v.yaw : v.ryaw, f = v.ty.len / 2 + v.ty.oz, bx = P.x + Math.sin(a) * f, bz = P.z + Math.cos(a) * f; if (Math.abs(bx - x) > r || Math.abs(bz - z) > r) continue; out[n * 5] = bx; out[n * 5 + 1] = P.y + v.ty.h * 0.45; out[n * 5 + 2] = bz; out[n * 5 + 3] = a; out[n * 5 + 4] = v.ty.wid / 2; n++; } return n; };
+  // what its lamps do to the street (night.js paints it): two pools of light in one beam, the glow of each lens, and the bar on a roof
+  function shine(v, P, d) {
+    var N = RP.Night, l = v.h.l; if (!N || !N.glow) return; var bar = l[8] > 0 || l[9] > 0, night = RP.night > 0.2; if (!bar && (!night || !(l[0] > 0 || l[1] > 0.1))) return;
+    var t = v.ty, a = v.ryaw == null ? v.yaw : v.ryaw, s = Math.sin(a), c = Math.cos(a), f = t.len / 2 + t.oz, k = t.len / 2 - t.oz, K = v.h.K, w = t.two ? 0 : K.head ? K.head[0] : t.wid * 0.37, y = P.y + (K.head ? K.head[1] : 0.8), w2 = t.two ? 0 : K.tail ? K.tail[0] : w, y2 = P.y + (K.tail ? K.tail[1] : 0.85), b = v.bits, i, m, n = t.two ? 1 : 2;
+    if (night) {
+      if (l[0] > 0 && (b & 96) !== 96 && d < 70) N.beam(P.x + s * f, y, P.z + c * f, s, c, 32, 0.34, 3.0, 2.8, 2.45);
+      for (i = 0; i < n; i++) { m = i ? -1 : 1; if (l[0] > 0 && !(b >> (i ? 6 : 5) & 1)) N.glow(P.x + s * f + c * w * m, y, P.z + c * f - s * w * m, 0.42, 0.9, 0.87, 0.8); if (l[1] > 0.1 && !(b >> (i ? 8 : 7) & 1)) { var q = l[2] > 0 ? 0.42 : 0.22; N.glow(P.x - s * k + c * w2 * m, y2, P.z - c * k - s * w2 * m, q, 0.9, 0.05, 0.03); } }
+    }
+    if (bar && d < 110) { var h = P.y + t.h; if (l[8] > 0) { N.spot(P.x + c * 0.4, h, P.z - s * 0.4, 15, 1.3, 0.05, 0.04); N.glow(P.x + c * 0.4, h, P.z - s * 0.4, 0.7, 1, 0.05, 0.05); } if (l[9] > 0) { N.spot(P.x - c * 0.4, h, P.z + s * 0.4, 15, 0.06, 0.16, 1.5); N.glow(P.x - c * 0.4, h, P.z + s * 0.4, 0.7, 0.08, 0.2, 1); } }
+  }
   V.frame = function (dt, sdt) {
     var cam = RP.R.camera.position, p = RP.G.player; clock += sdt == null ? dt : sdt; if (!RP.blend) V.blend(RP.G.alpha == null ? 1 : RP.G.alpha);
     for (var i = 0; i < V.list.length; i++) {
       var v = V.list[i], P = v.rpos || v.pos, d = Math.hypot(P.x - cam.x, P.y - cam.y, P.z - cam.z); if (!v.h) { v.h = C.add(v.type, v.hex, v.num); if (!v.h) continue; C.dirt(v.h, v.dirt); C.broken(v.h, v.bits); }
       var l = v.driver && v.driver === p ? 0 : C.lodAt(d, v.h.lvl); if (l > 3.5 && v.h.lvl > 3.5) continue; C.lod(v.h, l); if (l > 3.5) continue;
-      if (l < 2) C.wheels(v.h, v.steer, v.turn, v.lift); if (!v.asleep || v.drawn !== l) { C.put(v.h, P.x, P.y, P.z, v.ryaw == null ? v.yaw : v.ryaw, v.rpitch || 0, v.rroll || 0); v.drawn = v.asleep ? l : -1; } lamps(v);
+      if (l < 2) C.wheels(v.h, v.steer, v.turn, v.lift); if (!v.asleep || v.drawn !== l) { C.put(v.h, P.x, P.y, P.z, v.ryaw == null ? v.yaw : v.ryaw, v.rpitch || 0, v.rroll || 0); v.drawn = v.asleep ? l : -1; } lamps(v); C.person(v.h, !v.driver && !v.dead && !v.empty && (v.ctl || v.rail) ? v.uid % 6 : -1); if (d < 160) shine(v, P, d);
       if (v.driver) { v.g.position.copy(P); v.g.rotation.set(v.rpitch || 0, v.ryaw == null ? v.yaw : v.ryaw, v.rroll || 0, 'YXZ'); v.g.userData.wheel.rotation.z = -M.clamp(v.steer * 1.6, -0.7, 0.7); v.g.updateMatrixWorld(true); }
     }
   };
