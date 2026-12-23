@@ -75,12 +75,16 @@
     // the Bastion's guards; City Patrol; robbers
     sentry: { own: 1, late: true }, sentry2: { own: 1, fem: true, late: true }, enforcer: { own: 1, late: true }, marksman: { own: 1, late: true }, elite: { own: 1, shades: 1, late: true },
     patrol1: { own: 1, late: true, wear: { hat: 'patrol' } }, patrol2: { own: 1, late: true }, patrolf: { own: 1, fem: true, late: true, wear: { hat: 'patrol' } }, rob1: { own: 1, late: true }, rob2: { own: 1, fem: true, late: true },
+    // people at work (tools/people/who.py, JOBS): doormen stand at their doors (js/idlers.js), the others are now and then among the passers-by
+    door1: { own: 1, late: true, job: 1, wear: { hat: 'door' } }, door2: { own: 1, late: true, job: 1, wear: { hat: 'door' } },
+    scrubsm: { own: 1, late: true, civ: true, ny: 1, job: 1, tints: [null] }, scrubsf: { own: 1, fem: true, late: true, civ: true, ny: 1, job: 1, tints: [null] }, medicm: { own: 1, late: true, civ: true, ny: 1, job: 1, tints: [null] }, medicf: { own: 1, fem: true, late: true, civ: true, ny: 1, job: 1, tints: [null] },
+    build1: { own: 1, late: true, civ: true, ny: 1, job: 1, tints: [null], wear: { hat: 'hard' } }, build2: { own: 1, late: true, civ: true, ny: 1, job: 1, tints: [null], wear: { hat: 'hard', color: '#e2b32c' } }, parks1: { own: 1, late: true, civ: true, ny: 1, job: 1, tints: [null], wear: { hat: 'cap', color: '#24402a' } },
     // other clothes for Mara and Jonah (js/wear.js): fetched when they are first put on
     mara_suit: { own: 1, fem: true, ask: 1 }, mara_guard: { own: 1, fem: true, ask: 1 }, mara_works: { own: 1, fem: true, ask: 1 }, jonah_suit: { own: 1, ask: 1 }, jonah_guard: { own: 1, ask: 1 }, jonah_works: { own: 1, ask: 1 }
   };
   var KINDS = {
     mara: ['mara'], jonah: ['jonah'], odell: ['odell'], nell: ['nell'], dov: ['dov'], fenn: ['fenn'], hale: ['hale'], marlow: ['marlow'],
-    agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'], patrol: ['patrol1', 'patrol2', 'patrolf'], robber: ['rob1', 'rob2'],
+    agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'], patrol: ['patrol1', 'patrol2', 'patrolf'], robber: ['rob1', 'rob2'], doorman: ['door1', 'door2'], nurse: ['scrubsm', 'scrubsf'], medic: ['medicm', 'medicf'], builder: ['build1', 'build2'], gardener: ['parks1'],
     guest: [], party: [], waiter: []                                         // New Yorkers: filled below, and as they arrive
   };
   // New Yorkers (tools/people/who.py, NY): 25 men and 19 women. Four small ones come with the game; the rest arrive while it runs, a different
@@ -143,7 +147,7 @@
     function put(n, rank) { P.push(RP.sys.later('people:' + n, function () { return C.fetch(n).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }); }, rank)); }
     P.push(RP.sys.later('moves', function () { return A.more(OWN + 'moves', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }); }, 4));
     ny.forEach(function (n, i) { put(n, i < 6 ? 5 : 20); });
-    all.forEach(function (n) { if (!BODIES[n].ny) put(n, n === 'mara' || n === 'jonah' ? 4 : /^patrol/.test(n) ? 40 : /^rob/.test(n) ? 45 : RP.Talk && RP.Talk.NAMES && RP.Talk.NAMES[n] || 'odell nell dov fenn hale marlow'.indexOf(n) >= 0 ? 30 : 60); });
+    all.forEach(function (n) { if (!BODIES[n].ny) put(n, n === 'mara' || n === 'jonah' ? 4 : /^patrol/.test(n) ? 40 : /^door/.test(n) ? 42 : /^rob/.test(n) ? 45 : RP.Talk && RP.Talk.NAMES && RP.Talk.NAMES[n] || 'odell nell dov fenn hale marlow'.indexOf(n) >= 0 ? 30 : 60); });
     C._late = Promise.all(P);
   }
   C.loadLate = function () { return C.load().then(function () { return C._late; }); };
@@ -227,7 +231,8 @@
         .replace('#include <lights_physical_pars_fragment>', OWNLIT)
         .replace('#include <map_fragment>', '#include <map_fragment>\n float skinK = smoothstep(0.35, 0.65, vMat.x), eyeK = vMat.z, clothK = (1.0 - skinK) * (1.0 - eyeK); vec3 pore = texture2D(uPore, vMapUv * 34.0).xyz; float poreK = skinK * (1.0 - eyeK) * clamp(1.6 - length(vViewPosition) * 0.75, 0.0, 1.0);\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w * clothK) * (1.0 + (pore.z - 0.45) * 0.10 * poreK); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15))), 0.24 * skinK);')
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y), mix(0.62, 0.36, vMat.y), skinK); float hairK = skinK * step(vMat.y, 0.02) * (1.0 - eyeK); roughnessFactor = mix(roughnessFactor, 0.9, hairK); roughnessFactor = mix(roughnessFactor, 0.07, eyeK);')
-        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n#ifdef USE_NORMALMAP_TANGENTSPACE\n if (poreK > 0.0) normal = normalize(normal + tbn * vec3((pore.xy - 0.5) * 0.55 * poreK, 0.0));\n#endif')
+        // (the photographs' relief, taken as it is, turns cheeks to leather in a low light: on skin only its broader forms count, and steep ones less)
+        .replace('#include <normal_fragment_maps>', T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;', 'mapN.xy *= normalScale; if (skinK > 0.0) { vec2 sn = texture2D(normalMap, vNormalMapUv, 1.6).xy * 2.0 - 1.0; sn = mix(sn, mapN.xy, 0.22); mapN.xy = mix(mapN.xy, sn * 0.62 / (1.0 + 1.1 * length(sn)), skinK); }') + '\n#ifdef USE_NORMALMAP_TANGENTSPACE\n if (poreK > 0.0) normal = normalize(normal + tbn * vec3((pore.xy - 0.5) * 0.55 * poreK, 0.0));\n#endif')
         .replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
           '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);',
@@ -252,7 +257,10 @@
       sh.fragmentShader = 'varying vec4 vMat; vec3 hairT; vec3 hairC;\n' + sh.fragmentShader
         .replace('#include <lights_physical_pars_fragment>', OWNLIT)
         // (small copies of the picture lose the thin strands: they are given back some of their width with distance)
-        .replace('#include <map_fragment>', 'vec4 hs = texture2D(map, vMapUv); vec2 hd = fwidth(vMapUv) * vec2(1024.0, 512.0); float hl = clamp(0.5 * log2(max(dot(hd, hd) * 0.5, 1.0)), 0.0, 5.0); hs.a *= 1.0 + hl * 0.32; float hk = hs.r * 1.25 + 0.25; diffuseColor.rgb *= hk * (0.42 + 0.68 * vMat.x) * (0.94 + 0.12 * vMat.y) * (0.9 + 0.35 * vMat.z); diffuseColor.a = hs.a; hairC = diffuseColor.rgb;')
+        .replace('#include <map_fragment>', 'vec4 hs = texture2D(map, vMapUv); vec2 hd = fwidth(vMapUv) * vec2(1024.0, 512.0); float hl = clamp(0.5 * log2(max(dot(hd, hd) * 0.5, 1.0)), 0.0, 5.0); hs.a *= 1.0 + hl * 0.32; float hk = hs.r * 1.25 + 0.25; float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix(hk * (0.42 + 0.68 * vMat.x) * (0.9 + 0.35 * vMat.z), 0.34 + 0.34 * hs.r + 0.16 * vMat.x, pale) * (0.94 + 0.12 * vMat.y); diffuseColor.a = hs.a;'
+          // a tuft of short hair is a few pixels wide: its strands run together into one leaf. So it is parted into streaks two or three pixels wide, each as long and as light as chance has it
+          + ' { float cu = vMapUv.x * 16.0, pw = 1.0 / max(length(vec2(dFdx(cu), dFdy(cu))), 1e-4), ns = exp2(clamp(floor(log2(pw * 0.42)), 0.0, 4.0)), id = floor(fract(cu) * ns) + floor(vMat.y * 977.0) * 17.0; vec2 rn = fract(sin(vec2(id, id + 41.3) * 12.9898) * 43758.5453);'
+          + ' float few = smoothstep(1.0, 3.0, ns); diffuseColor.a *= 1.0 - few * smoothstep(-0.06, 0.06, vMat.z - (0.38 + 0.66 * rn.x)); diffuseColor.rgb *= 1.0 + few * (rn.y - 0.5) * mix(0.75, 0.36, pale); } hairC = diffuseColor.rgb;')
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = dFdx(vViewPosition), py = dFdy(vViewPosition); vec3 t = px * dFdy(vMapUv.x) - py * dFdx(vMapUv.x); hairT = normalize(t + vec3(1e-7)); hairT = normalize(hairT + normal * ((vMat.y - 0.5) * 0.12 + (hs.r - 0.5) * 0.35)); }')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
@@ -869,7 +877,7 @@
     if (this._blendFrom) this._ragBlend(dt);
     this.root.updateMatrixWorld(true);
     this._post(dt);
-    if (this._carry || this._act || this._film) RP.Motion.post(this, dt);
+    if (this._carry || this._act || this._film || this._to) RP.Motion.post(this, dt);
     if (this.lodLevel === 0 && RP.Faces) RP.Faces.update(this, dt);
     if (this.dead) this._deadFit(dt);
     if (this._back && this.lodLevel < 2) this._placeBack();
