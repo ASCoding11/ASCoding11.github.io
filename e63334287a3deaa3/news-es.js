@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Glidepuck: a bot ladder, longer matches and practice": "Glidepuck: una escalera de bots, partidos más largos y práctica",
+    "Climb the bot ladder": "Sube la escalera de bots",
+    "Glidepuck": "Glidepuck",
+    "Eight new rivals to beat in order: blockers, bank-shot players, hard hitters and one who does it all.": "Ocho rivales nuevos que vencer en orden: muros, tiradores de banda, pegadas fuertes y uno que lo hace todo.",
+    "Play one game or a best of three, five or seven, against a bot, on one screen or online.": "Juega un solo juego o al mejor de tres, cinco o siete, contra un bot, en una misma pantalla o en línea.",
+    "Practice your shooting and saving, with three stars to earn in each.": "Practica tus tiros y tus atajadas, con tres estrellas que ganar en cada práctica.",
+    "Fight for the puck at the opening face-off, then send it back over the line within seven seconds.": "Pelea el disco en el saque neutral y luego devuélvelo por la línea en menos de siete segundos.",
+    "The results show shots on goal, saves, goals off a rail and your fastest shot, after another look at the winning goal.": "Los resultados muestran tiros a la ranura, atajadas, goles de banda y tu tiro más rápido, después de ver otra vez el gol ganador.",
     "Search: type a game we don't have and it shows our closest one": "Buscador: escribe un juego que no tenemos y te muestra el nuestro más parecido",
     "Looking for a game from somewhere else? Search its name to see the ASCoding game most like it.": "¿Buscas un juego de otro sitio? Escribe su nombre para ver el juego de ASCoding que más se le parece.",
     "Marketplace: nothing explicit": "Marketplace: nada explícito",

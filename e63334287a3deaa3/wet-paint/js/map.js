@@ -29,12 +29,12 @@
   var PAL = {
     paper: '#f3ece0', ink: '#231d24', inkSoft: '#4a4048', brass: '#b8892f', brassLight: '#d9b566',
     // walls
-    plaster: '#e9dfcc', stone: '#ddd5c4', teal: '#4f7f78', rose: '#c79a93', sky: '#a9bfcc', ochre: '#d7b46a', white: '#f2efe8',
+    plaster: '#efcdaa', stone: '#cbc3d6', teal: '#4f7f78', rose: '#c79a93', sky: '#a9bfcc', ochre: '#d7b46a', white: '#f2efe8',
     night: '#465171', sage: '#b7c3a3', butter: '#ecd9a0', forest: '#5f7a62', grey: '#cfcabd', outside: '#c9bda6',
     // floors
-    woodA: '#c59a66', woodB: '#b3854f', woodC: '#d2ab7a', marbleA: '#efe9dc', marbleB: '#c6cdcc', slabA: '#e1d9c8', slabB: '#d3cab6',
-    concrete: '#cfccc4', tileA: '#f0ead9', tileB: '#9bb5a6', carpetA: '#3f4b6b', carpetB: '#4a5879', carpetC: '#6e5a7a',
-    lino: '#c9c5b4', walnutA: '#8a5c40', walnutB: '#754a33', walnutC: '#9a6b4b', mossA: '#7d9463', mossB: '#8ba271', slateA: '#8f9ba3', slateB: '#7f8c95', terrazzo: '#efe6d6',
+    woodA: '#c59a66', woodB: '#b3854f', woodC: '#d2ab7a', marbleA: '#e6dfd0', marbleB: '#b9c6c9', slabA: '#e1d9c8', slabB: '#d3cab6',
+    concrete: '#b3b0b2', tileA: '#ebe4d2', tileB: '#9bb5a6', carpetA: '#3f4b6b', carpetB: '#4a5879', carpetC: '#6e5a7a',
+    lino: '#c9c5b4', walnutA: '#8a5c40', walnutB: '#754a33', walnutC: '#9a6b4b', mossA: '#7d9463', mossB: '#8ba271', slateA: '#8f9ba3', slateB: '#7f8c95', terrazzo: '#e8dcc6',
     tarmac: '#8d8a86', paving: '#d8cfbd', grass: '#a9bb8a'
   };
 
