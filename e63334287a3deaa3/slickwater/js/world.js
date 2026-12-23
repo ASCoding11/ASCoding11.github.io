@@ -15,6 +15,7 @@
  * you can walk, what stops a bullet or where a guard takes cover.
  *
  * Box: { x, z, y0, y1, hx, hz, yaw, mat, cover, kind, ramp }  (centre x/z, bottom y0, top y1, half sizes in its own frame)
+ *   prof: [z, h, z, h, …] a top with a profile along local z, back to front, h above y0 (a car: boot, roof, bonnet).
  *   ramp: [topAtBack, topAtFront] makes the top slope along the box's local z (stairs, ramps): y1 is then the max.
  *   mat: 'stone' | 'plaster' | 'metal' | 'wood' | 'glass' | 'dirt' | 'water' | 'car' | 'cloth' (impact effects + sound)
  *   cover: true to make AI cover points along its sides. kind: free text ('house', 'wall', 'crate', ...).
@@ -91,7 +92,11 @@
   W.toLocal = toLocal; W.toWorldDir = toWorldDir;
   // top surface height of a box at a local point (ramps slope along local z)
   function topAt(b, lz) {
-    if (!b.ramp) return b.y1;
+    if (!b.ramp) {
+      var q = b.prof; if (!q) return b.y1;
+      for (var i = 2; i < q.length; i += 2) if (lz < q[i]) { var u = Math.max(0, (lz - q[i - 2]) / (q[i] - q[i - 2])); return b.y0 + q[i - 1] + (q[i + 1] - q[i - 1]) * u; }
+      return b.y0 + q[q.length - 1];
+    }
     var t = M.clamp((lz + b.hz) / (2 * b.hz), 0, 1);
     return b.ramp[0] + (b.ramp[1] - b.ramp[0]) * t;
   }
@@ -202,7 +207,7 @@
       // that carries on up (over 0.95 m higher 0.6 m further on, about 58 degrees). The first test alone let any
       // slope through taken a little at a time, so pushing against a cliff walked you straight up it.
       var gy = W.terrainH(p.x, p.z), steep = gy > p.y + step + 0.05;
-      if (W.base) { if (steep) { p.x -= dx / steps; p.z -= dz / steps; hits++; var bl = Math.hypot(dx, dz) || 1; W.lastHit.box = null; W.lastHit.nx = -dx / bl; W.lastHit.nz = -dz / bl; W.lastHit.top = gy; } continue; }   // (the city's ground is flat: a rise is a kerb of water or a pit)
+      if (W.base) { if (steep) { p.x -= dx / steps; p.z -= dz / steps; if (dx && W.terrainH(p.x + dx / steps, p.z) <= p.y + step + 0.05) p.x += dx / steps; else if (dz && W.terrainH(p.x, p.z + dz / steps) <= p.y + step + 0.05) p.z += dz / steps; hits++; var bl = Math.hypot(dx, dz) || 1; W.lastHit.box = null; W.lastHit.nx = -dx / bl; W.lastHit.nz = -dz / bl; W.lastHit.top = gy; } continue; }   // (the city's ground is flat: a rise is a kerb of water or a pit)
       if (!steep && gy > p.y - 0.2) { var ml = Math.sqrt(dx * dx + dz * dz); steep = ml > 1e-6 && W.terrainH(p.x + dx / ml * 0.6, p.z + dz / ml * 0.6) > p.y + 0.95; }
       if (steep) {
         var n = W.terrainN(p.x, p.z);
@@ -257,7 +262,14 @@
       if (t0 > t1) return null;
     }
     if (t0 <= 0) return null;   // origin inside the box: ignore it (a muzzle poking into cover)
-    if (b.ramp) {
+    if (b.prof) {
+      if (oy + dy * t0 > topAt(b, lz + ldz * t0)) {   // it comes in over the lower part: find where it meets the top
+        for (var pk = 1, pa = t0, pt = 0; pk <= 12 && !pt; pk++) { var pb = t0 + (t1 - t0) * pk / 12; if (oy + dy * pb <= topAt(b, lz + ldz * pb)) pt = pb; else pa = pb; }
+        if (!pt) return null;
+        for (pk = 0; pk < 4; pk++) { pb = (pa + pt) / 2; if (oy + dy * pb <= topAt(b, lz + ldz * pb)) pt = pb; else pa = pb; }
+        _hit.t = pt; _hit.nl = [0, 1, 0]; return _hit;
+      }
+    } else if (b.ramp) {
       // sloped top: step along the hit span and find where the ray goes under the slope
       var tEnter = t0, steps = 12;
       for (var k = 0; k <= steps; k++) {
