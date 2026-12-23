@@ -221,7 +221,7 @@
   function tileIn(t) {
     var A = DATA && DATA[t.k], t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
     for (i = 0; i < A.length; i += 7) {
-      f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); if (spoken(f.x, f.z, Math.min(f.w, f.d) / 2)) continue; k = use(f); if (!k) continue;
+      f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); if (spoken(f.x, f.z, Math.min(f.w, f.d) / 2) || RP.Play && RP.Play.on(f.x, f.z, f.c, f.s, f.w, f.d)) continue; k = use(f); if (!k) continue;
       // a place a mission needs is in it, or at its edge: nothing that shuts it off
       for (j = 0; j < KEEP.length; j += 2) { var kx = KEEP[j] - f.x, kz = KEEP[j + 1] - f.z; if (Math.abs(kx * f.c - kz * f.s) < f.w / 2 + 3 && Math.abs(kx * f.s + kz * f.c) < f.d / 2 + 3) { f.kept = true; if (/site|vacant|works|garden|estate|backyards|front/.test(k)) k = 'court'; break; } } f.kind = k;
       // what the city has put there already

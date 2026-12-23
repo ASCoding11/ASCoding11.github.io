@@ -10,3 +10,7 @@ Run it again (and raise `?v=` in `js/city/yards.js`) when the city's tiles chang
 ## The edges of the map
 
 `node --max-old-space-size=4000 tools/yards/edge.js [cache folder]` (2 s with the cache) writes `assets/yards/edge.json` for `js/city/edges.js`: the fences and closed streets along the three straight cuts (north, east, south), the row of houses across the way (each borrows its looks from a real building nearby) and the pieces of street where no traffic goes. Raise `?v=` in `edges.js` when it changes. Checks: `tests/edges-check.js` and `tests/edges-current.js`, both through `tests/play.js`.
+
+## Pools and running tracks
+
+`node tools/yards/play.js` (1 s) writes `assets/yards/play.json` for `js/city/play.js`: the exact outline of every pool and the lanes of every track, out of the tiles. Which pools are for swimming is the list `SWIM` in it. Raise `?v=` in `play.js` when it changes. Check: `node tests/play.js tests/play-check.js`.
