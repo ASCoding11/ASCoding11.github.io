@@ -34,7 +34,7 @@ es = open(os.path.join(JS, 'es.js'), encoding='utf8').read(); cut = es.index('wi
 for f in sorted(glob.glob(JS + '/*.js') + glob.glob(JS + '/levels/*.js')):
     if os.path.basename(f) in SKIP: continue
     for t, before in strings(open(f, encoding='utf8').read()):
-        if t in keys or t in NOT_WORDS or not re.search(r'[A-Za-z]{2}', t) or re.search(r'[<>;=]|gl_|vec[234]|^#|assets/|https?:|rgba|Condensed|Display', t) or re.match(r'^[a-z][A-Za-z0-9_\-./:#%*]*$', t) or re.match(r'^(Key|Arrow|Digit|Numpad|Mouse|Shift|Enter|Escape|Space|Tab|Backspace|Mesh)', t): continue
+        if t in keys or t in NOT_WORDS or not re.search(r'[A-Za-z]{2}', t) or re.search(r'[<>;=]|gl_|vec[234]|^#|assets/|https?:|rgba|Condensed|Display', t) or re.match(r'^[a-z_][A-Za-z0-9_\-./:#%*]*$', t) or re.match(r'^(Key|Arrow|Digit|Numpad|Mouse|Shift|Enter|Escape|Space|Tab|Backspace|Mesh)[A-Za-z0-9]*$', t): continue
         if re.match(r'^[a-z0-9 _\-.#:,()\[\]%]*$', t) and not re.search(r'(SR\.T|SR\.t|txt|btn|tip|goal|toast)\($|label: $', before): continue
         miss.append(os.path.basename(f) + ': ' + t)
 lines = set(re.findall(r'\b((?:c\d|x)_\w+): \[', open(os.path.join(JS, 'lines.js'), encoding='utf8').read())); miss += ['line ' + i for i in sorted(lines - ids)] + ['no such line ' + i for i in sorted(ids - lines)]

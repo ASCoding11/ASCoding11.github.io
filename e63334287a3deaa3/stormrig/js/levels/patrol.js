@@ -165,7 +165,7 @@
 
     // down, and straight back up
     function* down() {
-      stat.down++; SR.Hud.tip(null); SR.Hud.card('', 'The rig is down', 2.2); say(stat.down % 2 ? 'x_down1' : 'x_down2', { soft: 1 }); G.noPause = true; yield 1.0; SR.fade(1, .9); yield 1.15; P.revive(); P.S.stun = 0; C.missiles.length = 0; strikes.list.length = 0; if (b && b.stage !== 'dead') { if (b.stage === 'last') { b.strikes.length = b.waves.length = 0; b.mt = 0; b.L.m = 'seek'; } else b.again(); }
+      stat.down++; SR.Hud.tip(null); SR.Hud.card('', 'The rig is down', 2.2); say(stat.down % 2 ? 'x_down1' : 'x_down2', { soft: 1 }); G.noPause = true; yield 1.0; if (!P.dead) { G.noPause = false; return; } SR.fade(1, .9); yield 1.15; P.revive(); P.S.stun = 0; C.missiles.length = 0; strikes.list.length = 0; if (b && b.stage !== 'dead') { if (b.stage === 'last') { b.strikes.length = b.waves.length = 0; b.mt = 0; b.L.m = 'seek'; } else b.again(); }
       var q = safe ? safe() : [P.pos.x, 46, P.pos.z], c = SR.Hud.marks.goal, m = c && (typeof c.pos === 'function' ? c.pos() : c.pos), g = W.floor(q[0], 300, q[2], {}); put(q[0], Math.max(q[1], g ? g.y + 12 : 0), q[2], m ? Math.atan2(m.x - q[0], m.z - q[2]) : b ? Math.atan2(b.pos.x - q[0], b.pos.z - q[2]) : P.yaw); P.vel.set(0, 0, 0); P.safe = 3; P.stormT = 0; G.noPause = false; SR.fade(0, .5);
     }
 

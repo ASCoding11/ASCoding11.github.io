@@ -161,7 +161,7 @@
 
     // down, and straight back up: nothing they have broken is mended
     function* down() {
-      stat.down++; SR.Hud.tip(null); SR.Hud.card('', 'The rig is down', 2.2); say(stat.down % 2 ? 'x_down1' : 'x_down2', { soft: 1 }); G.noPause = true; yield 1.0; SR.fade(1, .9); yield 1.15; P.revive(); P.S.stun = 0; P.frozen = false; P.vel.set(0, 0, 0); C.missiles.length = 0;
+      stat.down++; SR.Hud.tip(null); SR.Hud.card('', 'The rig is down', 2.2); say(stat.down % 2 ? 'x_down1' : 'x_down2', { soft: 1 }); G.noPause = true; yield 1.0; if (!P.dead) { G.noPause = false; return; } SR.fade(1, .9); yield 1.15; P.revive(); P.S.stun = 0; P.frozen = false; P.vel.set(0, 0, 0); C.missiles.length = 0;
       if (tube) { road.s = Math.max(0, road.best - 260); road.best = road.s; junk.live.slice().forEach(junk.drop); posts.list.length = 0; next = 1.6; bolt = 3; road.at(road.s, P1, P2); put(P1.x, P1.y - .95, P1.z, Math.atan2(P2.x, P2.z)); P.vel.copy(P2).multiplyScalar(40); }
       else if (where === 'sea') { strikes.list.length = 0; put(P.pos.x - 60, 40, P.pos.z + 130, 2.69); Cam.snap(Math.atan2(WC.x - P.pos.x, WC.z - P.pos.z), 0); }
       else if (b && b.stage !== 'dead') { var a = b.yaw + (Math.random() < .5 ? 1 : -1) * .9; strikes.list.length = 0; if (b.stage === 'last') { b.strikes.length = b.waves.length = 0; b.mt = 0; b.L.m = 'seek'; } else b.again(); put(b.pos.x + Math.sin(a) * 118, 34, b.pos.z + Math.cos(a) * 118, a + PI); }

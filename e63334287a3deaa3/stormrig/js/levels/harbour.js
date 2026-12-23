@@ -89,7 +89,7 @@
 
     function begin() {
       var cp = L.opts.cp || 0, k = S('kettle'); SR.Hud.show(true); SR.Guard.on = false; if (SR.Audio) { SR.Audio.through('mor', cp > 5 ? 'room' : 'radio'); }
-      L.on('ko', function (f) { if (f.kind === 'gunboat') { stat.boats++; if (stat.boats < 3) say('x_boat', { soft: 1 }); } else if (f.D && !f.friend) stat.ko++; }); L.on('playerDown', function () { if (ferry && ferry.hold) ferry.hold = null; });
+      L.on('ko', function (f) { if (f.kind === 'gunboat') { stat.boats++; if (stat.boats < 3) say('x_boat', { soft: 1 }); } else if (f.D && !f.friend) stat.ko++; }); K.downs(L, stat, function () { var a = function (b) { return b.alive; }; strikes.list.length = 0; if (boat && boat.run && !boat.stopped) return [boat.p.x - Math.sin(boat.yaw) * 140, 36, boat.p.z - Math.cos(boat.yaw) * 140, boat.yaw, 55]; return boats.some(a) ? [420, 30, 655, PI] : [408, 26, 676, .5]; });
       ket = SR.Build.statue('kettle', k[0], k[1], k[2], k[3], { whole: true, pose: false }); ket.suit.want.port = 0;
       sheers = Sheers(L, 420, 703.8); if (cp > 0) { sheers.mode = 'set'; sheers.p.set(403, 3.2, 707.4); sheers.yaw = .2; sheers.open = 1; cageBox(); }
       if (cp < 5) { boat = Launch(L); boat.light.on = 1; }
@@ -238,7 +238,7 @@
     }
     // the bolt goes through Kit and into four hundred tonnes of ferry
     function arcOver() { var z = M.rnd(-20, 18); ferry.at(4.7, M.rnd(1, 2.6), z, P0); ferry.at(M.rnd(-2.6, 3.6), M.rnd(5, 9), z + M.rnd(-6, 6), P1); F.bolt(P0, P1, { w: .10, life: .13, k: 1.1, fork: 1 }); }
-    function bolted() { SR.slow(.35, .7); for (var i = 0; i < 12; i++) arcOver(); ferry.lit.forEach(function (h) { h.k = 1.1; }); P0.copy(ferry.p).addScaledVector(LF, 9).setY(5); F.light(P0, 46, .35, [.65, .8, 1], 46); snd('lightningBig'); snd('ferryHorn', { rate: 1.05 }); snd('jetKick'); }
+    function bolted() { SR.slow(.35, .7); for (var i = 0; i < 12; i++) arcOver(); ferry.lit.forEach(function (h) { h.k = 1.1; }); P0.copy(ferry.p).addScaledVector(LF, 9).setY(5); F.light(P0, 24, .35, [.65, .8, 1], 46); snd('lightningBig'); snd('ferryHorn', { rate: 1.05 }); snd('jetKick'); }
     function gauge(g, w, h, U) {
       var q = hold; if (!q || !ferry.hold) return; var n = Math.max(0, q.g), c = q.v > .2 ? '#ffc65c' : n < 11 ? '#ff5a3c' : '#f6eddc', x = w / 2, y = Math.max(92 * U, 84); g.globalAlpha = .62; g.fillStyle = '#0a0f16'; g.beginPath(); g.moveTo(x - 92 * U, y - 42 * U); g.lineTo(x + 92 * U, y - 42 * U); g.lineTo(x + 78 * U, y + 38 * U); g.lineTo(x - 78 * U, y + 38 * U); g.closePath(); g.fill(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = 8; g.globalAlpha = .92; g.fillStyle = '#a9dcec'; g.font = '600 ' + (16 * U) + 'px "Barlow Condensed","Arial Narrow",sans-serif'; g.fillText(SR.T('TO THE TEETH'), x, y - 26 * U); g.fillStyle = c; g.font = '800 ' + ((n < 11 && q.v < 0 ? 50 + 3 * Math.sin(q.t * 12) : 48) * U) + 'px "Barlow Condensed","Arial Narrow",sans-serif'; g.fillText(n.toFixed(n < 10 ? 1 : 0) + ' m', x, y + 8 * U); g.shadowBlur = 0;
       // the mark on her side: be there

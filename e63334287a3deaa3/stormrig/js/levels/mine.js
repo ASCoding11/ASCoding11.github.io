@@ -36,7 +36,7 @@
   // a thing slides, turns or falls to where it is going over some seconds
   function tween(sec, f, ease) { var t = 0, h = { done: false }; SR.run(function* () { while (t < sec) { var dt = yield function (d) { t += d; f((ease || M.smooth)(Math.min(1, t / sec))); return t >= sec; }; } h.done = true; }, 'tween'); return h; }
   // cinematic help: cut or glide to a view, black bars, nobody in control
-  function cine(on) { G.cine = !!on; SR.Hud.bars(!!on); G.noPause = false; if (!on) Cam.cine = null; }
+  function cine(on) { if (on && G.player && G.player.dead && G.player.kind === 'bird') { G.player.revive(); SR.fade(0, .2); } G.cine = !!on; SR.Hud.bars(!!on); G.noPause = false; if (!on) Cam.cine = null; }
   function shot(p, a, fov, o) { Cam.cine = Object.assign({ pos: p, at: a, fov: fov || 40, cut: true, cutOut: true }, o); }
   function drift(p0, p1, a0, a1, sec, fov) { var t0 = G.time, p = new V3(), a = new V3(), k = function () { return M.smooth((G.time - t0) / sec); }; shot(function () { return p.lerpVectors(p0, p1, k()); }, function () { return a.lerpVectors(a0, a1, k()); }, fov); }
   function head(m, up) { return function () { var h = (m.a || m.actor).bones.head || (m.a || m.actor).bones.Head; return h.getWorldPosition(P2).setY(P2.y + (up == null ? .06 : up)); }; }

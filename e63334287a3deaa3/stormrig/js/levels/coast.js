@@ -118,6 +118,15 @@
   K.unmark = function () { Object.keys(SR.Hud.marks).forEach(function (k) { if (/^f\d+$/.test(k)) SR.Hud.unmark(k); }); };
   // Kit in the air somewhere, for a scene
   K.pose = function (P, x, y, z, yaw) { P.place(x, y, z, yaw); Cam.snap(yaw, 0); P.vel.set(0, 0, 0); };
+  // The rig goes down, and gets straight back up: a breath of black, then near the fight again with all that was won still won.
+  // back() says where: [x, y, z, yaw, speed]. If a scene has begun meanwhile it has already picked Kit up
+  K.downs = function (L, stat, back) {
+    L.on('playerDown', function () { SR.run(function* () {
+      var P = G.player; stat.down = (stat.down || 0) + 1; SR.Hud.tip(null); SR.Hud.card('', 'The rig is down', 2.2); say(stat.down % 2 ? 'x_down1' : 'x_down2', { soft: 1 }); G.noPause = true; yield 1.0; if (!P.dead) { G.noPause = false; return; }
+      SR.fade(1, .9); yield 1.15; if (P.dead) { P.revive(); P.S.stun = 0; P.frozen = false; C.missiles.length = 0; var b = back(), g = W.floor(b[0], 300, b[2], {}); K.pose(P, b[0], Math.max(b[1], g ? g.y + 12 : 0), b[2], b[3]); P.vel.set(Math.sin(b[3]) * (b[4] || 0), 0, Math.cos(b[3]) * (b[4] || 0)); P.safe = 3; }
+      G.noPause = false; SR.fade(0, .5);
+    }, 'down'); });
+  };
   K.first = function* (P, sec) { Cam.cine = null; yield sec || .01; };
 
   // ================================================================== 3  THE PENNY LIGHT
@@ -127,7 +136,7 @@
     var P, st, su, ket, mor, vane, tern, gates = null, buoys = [], wreck = [], wisps = [], ferry = null, fl = null, stat = { gates: 0, ko: 0 }, L = Lv._coast({ begin: begin, nav: false, step: step, draw: draw, end: function () { if (gates) gates.end(); }, level: { people: ['kit', 'kitsuit', 'morwenna', 'vane'], rigs: ['kittiwake', 'kettle', 'wisp'] } });
 
     function begin() {
-      var cp = L.opts.cp || 0, k = L.spots.kettle; SR.Hud.show(true); SR.Guard.on = false; L.on('ko', function (f) { if (f.kind === 'wisp') stat.ko++; }); L.on('line', function (id, w) { who = w; });
+      var cp = L.opts.cp || 0, k = L.spots.kettle; SR.Hud.show(true); SR.Guard.on = false; L.on('ko', function (f) { if (f.kind === 'wisp') stat.ko++; }); K.downs(L, stat, function () { return [P.pos.x, Math.max(50, P.pos.y + 24), P.pos.z, Cam.yaw]; }); L.on('line', function (id, w) { who = w; });
       ket = SR.Build.statue('kettle', k[0], k[1], k[2], k[3], { whole: true, pose: false }); tern = [0, 1, 2, 3].map(function (i) { return F.halo({ pos: vec(-296.13 - i * .08, 6.10, 82.33), s: .17, col: i === 2 ? [2.6, 1.6, .6] : [.8, 2.0, 2.6], k: .15, far: .004, max: .5 }); }); mor = SR.Foes.friend('morwenna', -297.35, 4.6, 81.35, { yaw: .75, say: 'mor' });
       wreck = [0, 1, 2, 3, 4].map(function (i) { return hulk(L.dyn['wreck' + i], i); });
       if (cp < 2) { P = G.player = SR.Foot({ body: 'kit' }); st = SR.Build.statue('kittiwake', -300, 4.6, 74.2, PI, {}); if (cp === 1) st.show(both(SHELL.concat(COIL, LENS)), 1); P.place(-298.2, 4.6, 78.2, .4); Cam.snap(.6, -.05); }

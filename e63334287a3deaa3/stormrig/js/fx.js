@@ -25,9 +25,14 @@
   var HAZE = ['uniform vec3 uSkyFog[5]; uniform float uFogD;', 'float hazeF(vec3 d){ float fy = d.y * uSkyFog[4].y; float k = abs(fy) > 0.002 ? (1.0 - exp(-fy)) / fy : 1.0; return 1.0 - exp(-uFogD * length(d) * min(1.6, exp((uSkyFog[4].z - cameraPosition.y) * uSkyFog[4].y)) * k); }',
     'vec3 hazeC(vec3 dv){ vec3 d = normalize(dv); vec3 c = mix(uSkyFog[0], uSkyFog[1], pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0)); return c + uSkyFog[2] * (pow(max(dot(d, uSkyFog[3]), 0.0), 6.0) * 0.28) + vec3(0.55, 0.62, 0.8) * uSkyFog[4].x; }'].join('\n');
   F.HAZE = HAZE;
-  var OUT = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
+  // The last step of every see-through effect. With the picture kept in real light (Medium and up) there is nothing to do. On Low they
+  // go straight onto the screen, where light no longer adds up as light: what is added is worked out over a typical background (uBg),
+  // or a soft glow would turn into a hard white ball and thin smoke into chalk. And the brighter a layer is, the more it covers
+  var OUT = ['', '#if defined( TONE_MAPPING )', '{ float qa = 1.0 - gl_FragColor.a; vec3 q0 = linearToOutputTexel( vec4( toneMapping( vec3( uBg ) ), 1.0 ) ).rgb, q1 = linearToOutputTexel( vec4( toneMapping( vec3( uBg * qa ) + gl_FragColor.rgb ), 1.0 ) ).rgb; vec3 qd = q1 - q0 * qa; qa *= 1.0 - 0.8 * clamp( max( qd.r, max( qd.g, qd.b ) ), 0.0, 1.0 ); gl_FragColor = vec4( max( vec3( 0.0 ), q1 - q0 * qa ), 1.0 - qa ); }',
+    '#else', '#include <colorspace_fragment>', '#endif', ''].join('\n'), BG = { value: .05 };
+  SR.on('atmos', function () { var c = R.fog.color; BG.value = M.clamp((c.r * .3 + c.g * .59 + c.b * .11) * .8, .008, .25); });
   function uni(o) { return Object.assign({ uSkyFog: R.fogU, uFogD: F.fogD, tNoise: { value: R.noise } }, o); }
-  function blend(m) { m.transparent = true; m.depthWrite = false; m.blending = T.CustomBlending; m.blendSrc = T.OneFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendEquation = T.AddEquation; m.blendSrcAlpha = T.ZeroFactor; m.blendDstAlpha = T.OneFactor; m.premultipliedAlpha = true; return m; }
+  function blend(m) { m.fragmentShader = 'uniform float uBg;\n' + m.fragmentShader; m.uniforms.uBg = BG; m.transparent = true; m.depthWrite = false; m.blending = T.CustomBlending; m.blendSrc = T.OneFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendEquation = T.AddEquation; m.blendSrcAlpha = T.ZeroFactor; m.blendDstAlpha = T.OneFactor; m.premultipliedAlpha = true; return m; }
 
   // smoke, steam and dust stand in the same light as the rock: the room's baked lamps, the four strongest moving lights, the headlamp
   var NL = 4, PL = { value: [] }, PC = { value: [] }, HL = { value: new T.Vector4(0, 0, 0, 0) }, HD = { value: new T.Vector4(0, 0, 1, .9) }; for (var li_ = 0; li_ < NL; li_++) { PL.value.push(new T.Vector4(0, -500, 0, 1)); PC.value.push(V()); }
@@ -36,7 +41,7 @@
     ' for (int i = 0; i < ' + NL + '; i++) { vec3 d = uPL[i].xyz - p; float r2 = dot(d, d), w = max(0.0, 1.0 - r2 / (uPL[i].w * uPL[i].w)); l += uPC[i] * w * w / (1.5 + r2); }',
     ' if (uHL.w > 0.0) { vec3 d = p - uHL.xyz; float r2 = dot(d, d) + 1e-4, c = dot(d, uHD.xyz) / sqrt(r2); l += vec3(1.0, 0.86, 0.62) * uHL.w * smoothstep(uHD.w, uHD.w + 0.06, c) / (1.0 + r2 * 0.25); } return min(l, vec3(1.5)); }'].join('\n');
   // eyes used to the dark are blinded by less: how bright fire burns in this air (an atmosphere's fireK)
-  var FK = { value: 1 }; SR.on('atmos', function (a) { FK.value = a.fireK || 1; });
+  var FK = { value: 1 }; SR.on('atmos', function (a) { FK.value = (a.fireK || 1) * (R.post ? 1 : .4); });   // without the glow of the better settings, fire that hot is only white
   // the headlamp in use: a SpotLight, or null
   F.spot = null;
 

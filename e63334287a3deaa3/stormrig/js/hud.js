@@ -30,7 +30,7 @@
   var tipT = 0; H.tip = function (s, sec, until) { var e = el.tip; if (!e) return; if (!s) { e.classList.remove('on'); tipT = 0; H.tipNow = null; return; } e.innerHTML = keyed(s); e.classList.add('on'); tipT = sec || 6; H.tipNow = s; H.tipDone = until || null; if (SR.Audio) SR.Audio.play('uiTick', { vol: .4 }); };
   H.toast = function (s, small) { var d = document.createElement('div'); d.textContent = SR.T(s); if (small) d.className = 'sm'; el.toasts.appendChild(d); while (el.toasts.children.length > 3) el.toasts.firstChild.remove(); setTimeout(function () { d.classList.add('out'); }, 2100); setTimeout(function () { d.remove(); }, 2700); };
   var cardT = 0; H.card = function (a, b, sec, c) { var e = el.card; e.children[0].textContent = SR.T(a || ''); e.children[1].textContent = SR.T(b || ''); e.children[2].textContent = SR.T(c || ''); e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); cardT = sec || 4; }; H.uncard = function () { if (cardT > 0) cardT = .01; };
-  H.sub = function (who, text, col) { var e = el.subs; if (!e) return; if (!who && !text) { e.classList.remove('on'); return; } if (!SR.settings.subtitles) return; e.children[0].textContent = who || ''; e.children[0].style.color = col || GOLD; e.children[1].textContent = text; e.classList.add('on'); };
+  H.sub = function (who, text, col) { var e = el.subs; if (!e) return; if (!who && !text) { e.classList.remove('on'); return; } if (!SR.settings.subtitles) return; e.children[0].textContent = who || ''; e.children[0].style.color = col || GOLD; e.children[1].textContent = text; e.classList.add('on'); var q = e.getBoundingClientRect(), a = e.children[0].getBoundingClientRect(), b = e.children[1].getBoundingClientRect(); H.subBox = [q.top, q.bottom, Math.min(a.left || b.left, b.left), Math.max(a.right, b.right)]; };
   H.boss = function (f, name) { boss = f; bossHp = 1; el.bossn.textContent = f ? SR.T(name || '') : ''; };
   // the gauges come up over sec. o: the whole helmet wakes: { name, list: [[what, how it is], …], tags: [[pos, label], …] }
   H.boot = function (sec, o) { H.bootT = 0; H.bootD = sec || 2.6; H.wake = o || null; if (o) o.n = 0; };
@@ -57,8 +57,10 @@
   };
 
   function prompt() {
-    var u = SR.Use && SR.Use.near, e = el.prompt; if (!u || !H.on || G.cine || G.paused || G.player && G.player.frozen) { if (!e.hidden) e.hidden = true; return; } if (e.hidden) e.hidden = false; var lab = SR.T(typeof u.label === 'function' ? u.label() : u.label), k = H.key('use'); if (e._l !== lab + k) { e._l = lab + k; e.children[1].textContent = k; e.children[2].textContent = lab; e.classList.toggle('hold', !!u.hold); }
-    e.querySelector('.a').style.strokeDashoffset = 119.4 * (1 - SR.Use.k); proj(u.pos, v); var x = M.clamp(v.x, W * .2, W * .8), y = M.clamp(v.y, HH * .22, HH * .74); if (v.z < 0) { x = W / 2; y = HH * .66; } e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    var u = SR.Use && SR.Use.near, e = el.prompt; if (!u || !H.on || G.cine || G.paused || G.player && G.player.frozen) { if (!e.hidden) e.hidden = true; return; } if (e.hidden) e.hidden = false; var lab = SR.T(typeof u.label === 'function' ? u.label() : u.label), k = H.key('use'); if (e._l !== lab + k) { e._l = lab + k; e.children[1].textContent = SR.touch ? '' : k; e.children[2].textContent = lab; e.classList.toggle('hold', !!u.hold); }
+    e.querySelector('.a').style.strokeDashoffset = 119.4 * (1 - SR.Use.k); proj(u.pos, v); var x = M.clamp(v.x, W * .2, W * .8), y = M.clamp(v.y, HH * .22, HH * .74); if (v.z < 0) { x = W / 2; y = HH * .66; }
+    var s = H.subBox; if (s && el.subs.classList.contains('on')) { var w = 40 + lab.length * 10; if (y > s[0] - 30 && y < s[1] + 28 && x + w > s[2] && x - 24 < s[3]) y = s[0] > HH * .4 ? s[0] - 32 : s[1] + 30; }   // never on top of what is being said
+    e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
   }
 
   // places to go: a small storm-warning cone (a triangle, the way harbours hoist them) with the distance under it

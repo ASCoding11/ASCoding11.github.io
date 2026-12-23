@@ -56,6 +56,8 @@
     if (busy) return; busy = true; N.time = fresh ? 0 : (N.time || 0) + G.time; N.cp = cp; if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = cp; SR.writeSave(); } SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } bar(0); var late = setTimeout(function () { if (busy) curtain(1, N.id, N.CH[N.id][0]); }, 2500);
     setTimeout(function () { SR.Main.start(SR.Levels[N.id](), { cp: cp }, bar).then(function () { clearTimeout(late); busy = false; curtain(0); if (SR.Hud) SR.Hud.show(true); }).catch(oops); }, 0);   // not from inside a step: the world it is standing in goes away
   };
+  // nobody picks the player up (a chapter that did not think of it): back to the last save point after a while
+  SR.on('playerDown', function () { var L = G.level; setTimeout(function () { if (G.level === L && G.player && G.player.dead && !N.failing && !busy) N.fail('The rig is down'); }, 9000); });
   N.retry = function () { N.play(N.id, N.cp || 0); };
   function oops(e) { console.error(e && e.stack || e); busy = false; curtain(0); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('That did not load'))); b.appendChild(h('p', '', txt('Check the connection and try again.'))); b.appendChild(btn('Try again', function () { location.reload(); }, 'go')); show('oops', b); }
   function curtain(on, n, name) { load.classList.toggle('on', !!on); if (on) { load.querySelector('small').textContent = n ? SR.T('Chapter {n}', { n: n }) : ''; load.querySelector('b').textContent = name ? SR.T(name) : ''; } }

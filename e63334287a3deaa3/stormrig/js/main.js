@@ -56,12 +56,12 @@
   H.start = function (L, opts, prog) {
     prog = prog || function () {}; G.paused = true; H.clear(); G.level = L; L.opts = opts || {}; L.root = new T.Group(); R.scene.add(L.root); var a = 0, b = 0, c = 0, say = function () { prog(.05 + .4 * a + .2 * b + .25 * c); };
     return Promise.all([SR.Chars.load(['kitsuit'].concat(L.people || []), function (x) { a = x; say(); }), SR.Suit.load(L.rigs || [], function (x) { b = x; say(); }), L.assets ? L.assets(function (x) { c = x; say(); }) : null]).then(function () { a = b = c = 1; say(); return pause(); })
-      .then(function () { R.setAtmos(L.atmos || 'home'); SR.W.reset(L.bounds || { x0: -200, x1: 200, z0: -200, z1: 200 }); return L.build(L); }).then(function () { prog(.93); return pause(); }).then(function () { if (L.water) SR.Water.build(L.water); if (L.begin) L.begin(L); G.time = 0; acc = 0; G.hit = 0; G.slowT = 0; SR.In.reset(); draw(1, 1 / 60, 1 / 60); R.warm(); prog(1); return pause(); })
+      .then(function () { R.setAtmos(L.atmos || 'home'); SR.W.reset(L.bounds || { x0: -200, x1: 200, z0: -200, z1: 200 }); return L.build(L); }).then(function () { prog(.93); return pause(); }).then(function () { if (L.water) SR.Water.build(L.water); H.asked = false; if (L.begin) L.begin(L); if (!H.asked && H.fadeV > 0) SR.fade(0, .7); G.time = 0; acc = 0; G.hit = 0; G.slowT = 0; SR.In.reset(); draw(1, 1 / 60, 1 / 60); R.warm(); prog(1); return pause(); })
       .then(function () { G.running = true; G.paused = false; H.go(); SR.emit('begin', L); return L; });
   };
   function pause() { return new Promise(function (ok) { setTimeout(ok, 30); }); }
   H.pause = function (on) { G.paused = on; if (!on) { SR.In.reset(); SR.In.lock(); } SR.emit('pause', on); };
-  // the picture to black and back (0..1 over seconds of real time)
-  SR.fade = function (to, dur) { var u = R.post && R.post.fin.uniforms.uFade, el = document.getElementById('fade'), f = { done: false }, from = H.fadeV || 0, t = 0; if (H._fade) H._fade(); H._fade = SR.on('drawn', function (real) { t += real; var k = Math.min(1, t / (dur || .5)); H.fadeV = from + (to - from) * k; if (el) el.style.opacity = H.fadeV; if (k >= 1) { f.done = true; if (H._fade) { H._fade(); H._fade = null; } } }); return f; };
+  // the picture to black and back (0..1 over seconds of real time). A level that starts in black, after a fall, comes up by itself unless it asks for something else
+  SR.fade = function (to, dur) { H.asked = true; var u = R.post && R.post.fin.uniforms.uFade, el = document.getElementById('fade'), f = { done: false }, from = H.fadeV || 0, t = 0; if (H._fade) H._fade(); H._fade = SR.on('drawn', function (real) { t += real; var k = Math.min(1, t / (dur || .5)); H.fadeV = from + (to - from) * k; if (el) el.style.opacity = H.fadeV; if (k >= 1) { f.done = true; if (H._fade) { H._fade(); H._fade = null; } } }); return f; };
   var d0 = R.draw; R.draw = function (dt) { SR.emit('drawn', dt); d0(dt); };
 })();
