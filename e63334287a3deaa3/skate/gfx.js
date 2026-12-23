@@ -57,7 +57,7 @@ const towers = (wall, win, lit, cols, rows) => (g, s, r) => { fill(g, s, wall); 
 const tiles = (cols, line, n) => (g, s, r) => { fill(g, s, line); const q = s / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = cols[(r() * cols.length) | 0]; g.fillRect(i * q + 1.5, j * q + 1.5, q - 3, q - 3); } };
 const MATS = { // name: [paint function, metres one picture covers, options]
   asphalt: [(g, s, r) => { fill(g, s, '#c9a9a0'); speck(g, s, r, 900, ['#b79a9a', '#d8bbae'], 1, 3); scuffs(g, s, r, 22, '#7d6278'); }, 9],
-  conc: [slab(['#ead9c3', '#e4d2bc', '#efdfca'], '#b79f95', 2, '#a08a86'), 6], tile: [slab(['#f0d2b8', '#e9c6ac', '#f4dcc6'], '#b98f86', 4, '#b08a80'), 6], slab: [slab(['#cfc6a8', '#c7bea0', '#d6cdb0'], '#93906f', 2, '#7c7b63'), 9],
+  conc: [slab(['#ead9c3', '#e4d2bc', '#efdfca'], '#b79f95', 2, '#a08a86'), 6], tile: [slab(['#f0d2b8', '#e9c6ac', '#f4dcc6'], '#b98f86', 4, '#b08a80'), 6], slab: [slab(['#e9dcc4', '#e2d4bb', '#f0e4ce'], '#a79c8c', 2, '#948b80'), 9],
   ply: [planks(['#f2c078', '#eeb86c', '#f6c986'], '#a4683c', 2, 1), 4.88], ply2: [planks(['#d99a58', '#d08f50'], '#8a5534', 4), 3], wood: [planks(['#f08a4b', '#e87f42', '#f59658'], '#8f4a30', 4), 1.4],
   marble: [(g, s, r) => { fill(g, s, '#fbf0e4'); scuffs(g, s, r, 40, '#c9a7a8'); }, 3], marble2: [(g, s, r) => { fill(g, s, '#e8c3c8'); scuffs(g, s, r, 34, '#a87a96'); }, 3],
   brick: [bricks(['#e2604a', '#d95642', '#ea6c52', '#cf4d40'], '#ffd9ae', 12), 2.6], bricktower: [towers('#b8485e', '#5a2a5c', ['#ffd27a', '#ffb35c'], 6, 7), 20], glass: [towers('#4a53a8', '#6f7fd0', ['#ffe39a', '#9fe0e8', '#ffc26b'], 8, 9), 24], glass2: [towers('#a34a8a', '#5d2f77', ['#ffe39a', '#ffa07a'], 7, 8), 20],
@@ -138,7 +138,7 @@ CG.ringMat = null;
 CG.level = function (S, B) {
   if (S.world) { S.scene.remove(S.world); S.world.traverse((o) => { if (o.geometry && !o.geometry.keep) o.geometry.dispose(); }); }
   const K = INKS[B.id], G = S.world = new T.Group(), tint = TINT[B.id] || {}; S.K = K; S.scene.add(G); S.dir.set(...K.dir).normalize(); S.scene.fog = new T.Fog(K.fog, K.near, K.far); S.scene.background = new T.Color(K.fog);
-  U.shade.value.set(K.shade).lerp(new T.Color('#ffffff'), 0.14); U.sun.value.set(K.sun).multiplyScalar(1.06); U.dots.value = 1;
+  U.shade.value.set(K.shade).lerp(new T.Color('#ffffff'), 0.14); U.sun.value.set(K.sun).multiplyScalar(1.06); U.dots.value = B.indoor ? 0.15 : 1; // dots on every ramp side were too busy indoors
   if (S.sky) S.scene.remove(S.sky); S.sky = null; if (K.disc) { S.sky = skyDome(K); S.scene.add(S.sky); } if (K.back) G.add(backdrop(K.back, K));
   const edges = [];
   for (const name in B.mesh) {
@@ -157,6 +157,7 @@ CG.level = function (S, B) {
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(V), 3)); g.computeVertexNormals(); const m = new T.Mesh(g, ink(new T.MeshLambertMaterial({ color: '#fff6e0', side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }))); m.receiveShadow = true; G.add(m);
   }
   if (B.indoor) { const m = new T.Mesh(new T.PlaneGeometry(82, 54), new T.MeshBasicMaterial({ color: '#2a5558' })); m.rotation.x = PI / 2; m.position.y = 13; G.add(m); const v = document.createElement('canvas'); v.width = 64; v.height = 128; const g = v.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(255,241,194,.34)'); gr.addColorStop(1, 'rgba(255,241,194,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 128); const t = new T.CanvasTexture(v), bm = new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: T.DoubleSide, fog: false, blending: T.AdditiveBlending }); if (!S.low) for (const x of [-24, -8, 8, 24]) for (const z of [-12, 12]) { const c = new T.Mesh(new T.CylinderGeometry(0.6, 3, 8.6, 16, 1, true), bm); c.position.set(x, 4.9, z); c.renderOrder = 5; G.add(c); } }
+  if (CG.dress) CG.dress(S, B, K, G); // art.js: painted ground, people, things in the air
   // things to pick up
   S.picks = {}; for (const q of B.w.pick) { const m = pickMesh(q); m.position.set(q.x, q.y, q.z); G.add(m); S.picks[q.id] = m; }
   S.scene.traverse((o) => { if (o.isMesh && o.material && o.material.fog === undefined) o.material.fog = true; });
