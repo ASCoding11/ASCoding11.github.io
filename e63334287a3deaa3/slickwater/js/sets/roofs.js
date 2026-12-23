@@ -91,9 +91,9 @@
   });
   // ---- the way over: in the world's own directions, x = 1293, z = 4655 in the middle, heights from the road
   RP.Sets.define('roofline', {
-    x: 1293, z: 4655, yaw: 0, y: 0, r: 26, area: [[0, 0], [0, 0.01], [0.01, 0]], spots: { planks: [3.6, 5.6, HP, 20.7], over: [12, 6.3, HP, 17.6], low: [17, -2, 0, 8.0] },
+    x: 1293, z: 4655, yaw: 0, y: 0, r: 32, area: [[0, 0], [0, 0.01], [0.01, 0]], roof: [[-36, -14], [26, -14], [26, 11], [-36, 11]], spots: { planks: [3.6, 5.6, HP, 20.7], over: [12, 6.3, HP, 17.6], low: [17, -2, 0, 8.0] },
     build: function (L, S) {
-      var a = 1.727, X = -8.5, Z = -3; over(L, X - 0.12, Z, a - PI, 16.2, 1.4); over(L, X + 0.12, Z, a, 16.8, 0.8);   // (its yaw 1.727 looks east)
+      var a = 1.727, X = -8.5, Z = -3; over(L, -23.72, -2.38, a - PI, 16.28, 0.86); over(L, -23.48, -2.42, a, 16.2, 0.94); over(L, X - 0.12, Z, a - PI, 16.2, 1.4); over(L, X + 0.12, Z, a, 16.8, 0.8);   // (its yaw 1.727 looks east)
       RP.Stairs(L, -0.02, 4.2, 1.675 - PI, 16.8, 21.6, 2); over(L, 0.0 + 0.1, 1.8, 1.675, 20.7, 0.9);
       over(L, 5.3, 5.8, 1.676 - PI, 20.7, 0.9); var p = [7.63, 5.98], w = 1.675; L.add('planksway', p[0], p[1], w, { y: 18.5 }); L.solid({ x: p[0], z: p[1], yaw: w, hx: 0.48, hz: 2.7, y0: 18.3, y1: 21.6, ramp: [21.6, 18.55], mat: 'wood', see: true }); over(L, 9.86, 6.2, 1.676, 17.6, 0.9);
       RP.Stairs(L, 18.5, 3.33, 0.104 - PI, 8.0, 18.5, 3); over(L, 16.05, 3.85, 0.104, 17.6, 0.9);

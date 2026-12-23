@@ -85,7 +85,7 @@
   ];
   F.PAR = F.STYLES.map(function (s) { return Math.round(s.par * 10); });   // (the worker writes these on the walls)
   F.load = function () { return RP.Shopfront.load(); };   // the shop signs
-  F.U = { tSt: { value: null }, tShop: RP.Shopfront.U.tShop, tSigns: RP.Shopfront.U.tSigns, uWet: RP.wetU, uSR: RP.Scans.uSR, uRain: { value: 0 }, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
+  F.U = { tSt: { value: null }, tShop: RP.Shopfront.U.tShop, tSigns: RP.Shopfront.U.tSigns, tWin: RP.Shopfront.U.tWin, uWet: RP.wetU, uSR: RP.Scans.uSR, uRain: { value: 0 }, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
   // dice without a sine: graphics cards round a sine each in its own way, and fronts.js has to throw the very same numbers as the shader (h11 there)
   F.HASH = 'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }';
 
@@ -389,7 +389,7 @@
     var low = R.qname === 'low', high = R.qname === 'high';
     var g = F.quad = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0], 3)); g.setIndex([0, 2, 1, 0, 3, 2]);
     var m = F.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0, side: T.DoubleSide });
-    m.defines = { STANDARD: '' }; if (!low) { m.defines.RELIEF = 1; } m.defines.ROOMS = 1; m.defines.MIRROR_N = high ? 7 : low ? 0 : 5; m.defines.MIRROR_K = high ? '1.75' : '2.1'; 
+    m.defines = { STANDARD: '' }; if (!low) { m.defines.RELIEF = 1; } m.defines.ROOMS = 1; m.defines.SHOPWIN = 1; m.defines.MIRROR_N = high ? 7 : low ? 0 : 5; m.defines.MIRROR_K = high ? '1.75' : '2.1'; 
     m.customProgramCacheKey = function () { return 'gb-facade'; }; m.shadowSide = T.BackSide;   // (only the walls turned from the sun are drawn in the shadow map: the same shadow, and the lit ones can't speckle)
     var sl = RP.Scans.L[RP.Scans.id.stone], fx = function (v) { return v.toFixed(4); };
     var main = FMAIN.join('\n').replace('SHOPFIND', RP.Shopfront.FIND).replace('GROUNDFLOOR', RP.Shopfront.GLSL).replace('SHOPWINDOW', RP.Shopfront.WINDOW || '').replace(/\bSHOPROW\b/g, fx(RP.Shopfront.ROW || 0)).replace('STONE_S', fx(1 / sl[1])).replace('STONE_C', 'vec3(' + [2, 3, 4].map(function (i) { return fx(1 / sl[i]); }) + ')').replace('STONE_R', fx(1 / sl[5])).replace('REAR', 'vec4(' + REAR.map(fx) + ')').replace(/\bCOMP\b/g, String(COMP)).replace(/\bMATS\b/g, String(MATS)).replace(/\bTRADES\b/g, String(TRADES));
