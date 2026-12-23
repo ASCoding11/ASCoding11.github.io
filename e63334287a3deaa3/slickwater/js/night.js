@@ -34,7 +34,7 @@
     '    vec2 u = (q - uNW.xy) * uNW.z, e = abs(u - 0.5); float in1 = smoothstep(0.5, 0.45, max(e.x, e.y)); vec4 s = vec4(0.30, 0.21, 0.125, 0.0);',   // (further off than the picture reaches: what a street gets on average)
     '    if (in1 > 0.0) s = mix(s, textureLod(tNight, vec2(clamp(u.x, 0.002, 0.998) * uNT.x, u.y), 0.0), in1);',
     '    float h = p.y - s.a / max(s.r + s.g + s.b, 1e-4), up = n.y > 0.0 ? mix(0.62, 1.0, n.y) : mix(0.62, 0.16, -n.y);',
-    '    c = s.rgb * uNK.x * up * (0.90 * smoothstep(12.0, 3.5, h) + 0.10 * exp(-max(h, 0.0) * 0.03)) + uNK.x * vec3(0.080, 0.064, 0.048) * exp(-max(h, 0.0) * 0.022); }',
+    '    c = s.rgb * uNK.x * up * (0.90 * smoothstep(12.0, 3.5, h) + 0.10 * exp(-max(h, 0.0) * 0.03)) + uNK.x * vec3(0.150, 0.122, 0.096) * exp(-max(h, 0.0) * 0.022); }',
     '  if (uND.w > 0.0) { vec2 u = (q - uND.xy) * uND.z; if (all(greaterThan(u, vec2(0.004))) && all(lessThan(u, vec2(0.996)))) { vec4 s = textureLod(tNight, vec2(uNT.x + u.x * uNT.y, u.y * uNT.z), 0.0); float h = p.y - s.a / max(s.r + s.g + s.b, 1e-4); c += s.rgb * uNK.y * mix(1.5, 0.75, abs(n.y)) * exp(-max(h - 0.6, 0.0) * 0.55); } }',
     '  return c;',
     '}'].join('\n');
@@ -130,8 +130,16 @@
   };
   // a tile's lamps and shop walls, once: [x, z, dx, dz, reach, h, radius, y, r, g, b, seed] · [x0, z0, x1, z1, run, offset, seed, -]
   function of(t) {
-    if (t.night) return t.night; var a = (t.props && t.props[2]) || [], l = [], s = [], i, c = [0, 0, 0], hw = Math.fround;
+    if (t.night) return t.night; var q4 = t.stLamps, a = (!q4 && t.props && t.props[2]) || [], l = [], s = [], i, c = [0, 0, 0], hw = Math.fround;
     for (i = 0; i < a.length; i += 6) { var w = a[i + 4] > 0.5 ? 1 : 0, h = N.HEAD[w], sd = Math.abs(Math.sin(a[i] * 12.9898 + a[i + 2] * 78.233) * 43758.5453) % 1, yw = a[i + 3], I = (w ? 1.25 : 1.0) * (0.85 + 0.3 * ((sd * 13.7) % 1)); N.color(sd, w, c); if (sd > 0.985) I = 0; l.push(a[i], a[i + 2], Math.sin(yw), Math.cos(yw), h.reach, h.h, w ? 27 : 22, a[i + 1], c[0] * I, c[1] * I, c[2] * I, sd); }
+    // the lamps that stand there (RP.Props.lamps): x, y, z of the light, and 0 side street, 1 crook, 2 park, 3 avenue. A lamp faces the road beside it
+    if (q4) for (i = 0; i < q4.length; i += 4) {
+      var X = q4[i], Z = q4[i + 2], v = q4[i + 3] | 0, dx = 0, dz = 0; sd = Math.abs(Math.sin(X * 12.9898 + Z * 78.233) * 43758.5453) % 1;
+      if (v !== 2) for (var j = 0; j < 8; j++) { var ux = Math.cos(j * 0.7854), uz = Math.sin(j * 0.7854); if (RP.City.kind(X + ux * 4, Z + uz * 4) === 0) { dx += ux; dz += uz; } }
+      var dl = Math.hypot(dx, dz); if (dl > 0.1) { dx /= dl; dz /= dl; } else { dx = 1; dz = 0; }
+      if (v === 0 && dl > 0.1 && RP.City.kind(X + dx * 11, Z + dz * 11) === 0) v = 3;   // (a road that wide is an avenue)
+      I = sd > 0.985 ? 0 : [1.0, 0.9, 0.75, 1.25][v] * (0.85 + 0.3 * ((sd * 13.7) % 1)); N.color(sd, v === 3 ? 1 : 0, c); l.push(X, Z, dx, dz, 0, q4[i + 1] - 0.15, [22, 18, 13, 27][v], 0, c[0] * I, c[1] * I, c[2] * I, sd);
+    }
     if (t.wallBuf) {
       var I16 = new Int16Array(t.wallBuf), U16 = new Uint16Array(t.wallBuf), U8 = new Uint8Array(t.wallBuf), ox = t.x0 + 128, oz = t.z0 + 128;
       for (i = 0; i < U8.length; i += 32) if ((U8[i + 19] & 1) && (U8[i + 23] & 144) === 144 && (U8[i + 23] & 3)) { var q = i >> 1; s.push(ox + I16[q] / 64, oz + I16[q + 1] / 64, ox + I16[q + 2] / 64, oz + I16[q + 3] / 64, U16[q + 13] / 64, U16[q + 12] / 64, U8[i + 18] + U8[i + 16] * 7, U8[i + 21] * 0.1); }

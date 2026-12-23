@@ -131,7 +131,7 @@
     if (RP.Sky.roomU) u.uRooms = RP.Sky.roomU;
     var wv = WAVES.map(function (w) { return 'vec4(' + w.map(function (n) { return n.toFixed(3); }).join(',') + ')'; });
     S.mat = new T.ShaderMaterial({
-      uniforms: u, fog: true, defines: Object.assign({ MIRROR_N: q > 1 ? 8 : 6, MIRROR_K: q > 1 ? '1.8' : '2.2' }, q > 0 ? { SEA_FINE: '' } : {}),
+      uniforms: u, fog: true, defines: Object.assign({ MIRROR_N: q > 1 ? 8 : 6, MIRROR_K: q > 1 ? '1.8' : '2.2', MIRROR_E: '0.0' }, q > 0 ? { SEA_FINE: '' } : {}),
       vertexShader: [
         'uniform float uTime; uniform float uSwell; varying vec3 vW; varying float vH;', '#include <fog_pars_vertex>', 'const vec4 WV[4] = vec4[4](' + wv.join(',') + ');',
         'void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vec3 p = w.xyz; float h = 0.0;',
