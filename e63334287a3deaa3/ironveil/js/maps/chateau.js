@@ -502,11 +502,11 @@
       //     them, the maps on the operations room's table
       const safeOpen = () => tg('S').destroyed;
       L.targets = [
-        { id: 'S', label: 'Safe', kind: 'safe', x: SAFE.x, z: SAFE.z, ry: -PI / 2, reach: 2.4, big: 0.7, verb: 'Hold to set the charge on the safe door', cp: { x: 13.5, z: -20.5, yaw: -PI / 2 } },
+        { id: 'S', label: 'Safe', kind: 'safe', later: (M) => phase(M.state_()) < 1, x: SAFE.x, z: SAFE.z, ry: -PI / 2, reach: 2.4, big: 0.7, verb: 'Hold to set the charge on the safe door', cp: { x: 13.5, z: -20.5, yaw: -PI / 2 } },
         { id: 'P', label: 'Plans', kind: 'papers', x: SAFE.x, z: SAFE.z, ry: -PI / 2, py: 0.52, reach: 2.3, instant: true, verb: 'Hold to take the plans', doneMsg: 'Plans taken',
           locked: () => !safeOpen(), hidden: () => !safeOpen(), cp: { x: 18, z: -20, yaw: -PI / 2 } },
-        { id: 'R', label: 'Radio', kind: 'radio', x: 37, z: -9.0, ry: PI / 2, my: 2.2, light: ol, reach: 2.8, cp: { x: 37, z: -12, yaw: 0 } },
-        { id: 'O', label: 'Maps', kind: 'papers', x: 9, z: -21.5, py: 0.9, flat: true, optional: true, instant: true, reach: 2.2, verb: 'Hold to take the maps', doneMsg: 'Maps taken', cp: { x: 7.4, z: -21.5, yaw: -PI / 2 } }
+        { id: 'R', label: 'Radio', kind: 'radio', later: (M) => phase(M.state_()) < 3, x: 37, z: -9.0, ry: PI / 2, my: 2.2, light: ol, reach: 2.8, cp: { x: 37, z: -12, yaw: 0 } },
+        { id: 'O', label: 'Maps', kind: 'papers', later: (M) => phase(M.state_()) !== 1, x: 9, z: -21.5, py: 0.9, flat: true, optional: true, instant: true, reach: 2.2, verb: 'Hold to take the maps', doneMsg: 'Maps taken', cp: { x: 7.4, z: -21.5, yaw: -PI / 2 } }
       ];
       b.col(37, 0.9, -8.95, 2.3, 1.8, 0.6, 'metal');      // the radio's cabinets (the target has no collider of its own)
       // --- the soldiers (see PART)
