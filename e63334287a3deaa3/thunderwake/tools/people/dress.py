@@ -258,10 +258,10 @@ def strands(p, seed, f, pole=None, axis=None):
     w = noise3(p * 26, seed + 4)
     if pole is None: a, b, l = (p[:, 0] + .006 * w) * f, (p[:, 2] + .006 * noise3(p * 26, seed + 5)) * f, p[:, 1] * 9
     else: d = p - pole; z = unit(np.asarray(axis, float)); x = unit(np.cross(z, [0, 0, 1.] if abs(z[2]) < .9 else [0, 1., 0])); y = np.cross(z, x); th = np.arctan2(d @ y, d @ x) + .10 * w; a, b, l = np.cos(th) * f * .085, np.sin(th) * f * .085, np.linalg.norm(d, axis=1) * 9
-    return noise3(np.column_stack([a, b, l]), seed) * .6 + noise3(np.column_stack([a * 2.3, b * 2.3, l * 1.4]), seed + 1) * .4
+    return noise3(np.column_stack([a, b, l]), seed) * (.30 if f > 170 else .6) + noise3(np.column_stack([a * 2.3, b * 2.3, l * 1.4]), seed + 1) * .32 + noise3(np.column_stack([a * 5.6, b * 5.6, l * 1.8]), seed + 2) * (.38 if f > 170 else 0)
 def hairpaint(c, st, seed):
     c = np.asarray(c, float)
-    def paint(p, n): s = st(p); l = noise3(p * 24, seed + 6); return c * np.clip(1 + .75 * s + .16 * l, .2, 2)[:, None], s * 2.2, np.full(len(p), .30)
+    def paint(p, n): s = st(p); l = noise3(p * 24, seed + 6); return c * np.clip(1 + .42 * s + .20 * l, .35, 1.7)[:, None] + np.clip(s, 0, 1)[:, None] * .035, s * 1.15, np.full(len(p), .30)
     return paint
 def face(B):
     """where the features are: eyes, nose, chin, from the shape of the head"""

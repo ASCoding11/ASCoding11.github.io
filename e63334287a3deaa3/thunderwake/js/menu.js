@@ -22,7 +22,7 @@
   // a pad can work the menus too
   var padWait = 0; N.frame = function (real) { if (!N.at || TW.In.dev !== 'pad') return; padWait -= real; var l = Array.prototype.slice.call(root.querySelectorAll('button,input')), i = l.indexOf(document.activeElement), d = TW.In.move.y > .5 ? -1 : TW.In.move.y < -.5 ? 1 : 0; if (d && padWait <= 0) { padWait = .22; (l[(i + d + l.length) % l.length] || l[0]).focus(); } if (!d) padWait = 0; if (TW.In.take('jump') && l[i]) l[i].click(); };
 
-  function mark() { return '<div class="word"><svg viewBox="0 0 220 92" aria-hidden="true"><path d="M110 9a6 6 0 1 1 .1 0M103 20v23c-7 3-22 4-40 10l4 17c16-3 30-2 43 10 13-12 27-13 43-10l4-17c-18-6-33-7-40-10V20z"/><path class="b" d="M74 60c10-1 18 4 24 1s4-10-2-9 2 11 14 13c12-2 20-14 14-13s-8 6-2 9 14-2 24-1"/><path d="M4 74c12 0 14-10 24-10s10 9 20 9M216 74c-12 0-14-10-24-10s-10 9-20 9"/></svg><h1>' + TW.GAME_NAME + '</h1></div>'; }
+  function mark() { return '<div class="word"><svg viewBox="0 -7 220 99" aria-hidden="true"><path d="M110 9a6 6 0 1 1 .1 0M103 20v23c-7 3-22 4-40 10l4 17c16-3 30-2 43 10 13-12 27-13 43-10l4-17c-18-6-33-7-40-10V20z"/><path class="b" d="M74 60c10-1 18 4 24 1s4-10-2-9 2 11 14 13c12-2 20-14 14-13s-8 6-2 9 14-2 24-1"/><path d="M4 74c12 0 14-10 24-10s10 9 20 9M216 74c-12 0-14-10-24-10s-10 9-20 9"/></svg><h1>' + TW.GAME_NAME + '</h1></div>'; }
   N.title = function () {
     busy = true; TW.hush(); if (TW.Hud) { TW.Hud.show(false); TW.Hud.clear(); } TW.In.unlock(); G.paused = false; curtain(1); var go = function () { busy = false; curtain(0); draw(); };
     if (TW.Levels.title) TW.Main.start(TW.Levels.title(), {}, bar).then(function () { G.cine = true; go(); }).catch(oops); else { TW.Main.clear(); go(); }

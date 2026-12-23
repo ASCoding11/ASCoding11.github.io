@@ -42,7 +42,7 @@ if (window.TW_LOCKED) { document.getElementById('app').remove(); document.getEle
 else {
   /* Load order matters: three.js, the shared slow-computer helper, then one file per system (see DESIGN.md), the levels, and boot.js. */
   ['/lib/three/r187/three.min.js', '/lib/three/r187/three-addons.min.js', '../autores.js'].concat(
-    ['core', 'render', 'world', 'mat', 'input', 'anim', 'rag', 'poses', 'chars', 'fx', 'water', 'cam', 'combat', 'props', 'foes', 'use', 'kit', 'scene', 'jobs', 'beasts', 'clay', 'serpent', 'hammer', 'hero', 'veil', 'audio', 'hud', 'lines', 'story', 'main', 'menu', 'touch', 'levels/yard', 'levels/ch1', 'levels/ch2', 'levels/ch3', 'levels/ch4', 'levels/ch5', 'boot'].map(function (f) { return 'js/' + f + '.js?v=1'; })
+    ['core', 'render', 'world', 'mat', 'input', 'anim', 'rag', 'poses', 'chars', 'fx', 'water', 'cam', 'combat', 'props', 'foes', 'use', 'kit', 'scene', 'jobs', 'beasts', 'clay', 'serpent', 'hammer', 'hero', 'veil', 'audio', 'hud', 'lines', 'es', 'story', 'main', 'menu', 'touch', 'levels/yard', 'levels/ch1', 'levels/ch2', 'levels/ch3', 'levels/ch4', 'levels/ch5', 'boot'].map(function (f) { return 'js/' + f + '.js?v=1'; })
   ).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
 }
 </script>
