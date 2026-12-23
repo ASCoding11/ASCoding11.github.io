@@ -137,7 +137,7 @@ async function shopTests() {
     const done = new Set(), core = { cash: 0, got: [], cashFor: s => income.v * s, grant(c) { core.cash += c; core.got.push(c); }, addBoost() {}, setPerks() {}, redeem(id, fn) { if (done.has(id)) return false; done.add(id); fn(); return true; } };
     Object.assign(core, more); win.TycoonShop.attach({ game: game || 'heartwood', core, toast() {} });
     const panel = () => made.find(e => e.className === 'ts-ov');
-    return { win, core, html: () => panel().innerHTML, tap: (a, k) => panel().on.click[0]({ target: { closest: () => ({ getAttribute: x => x === 'data-a' ? a : k }) } }), msg: () => (panel().msg || {}).textContent };
+    return { win, core, html: () => panel().innerHTML, tap: (a, k) => panel().on.click[0]({ target: { closest: q => q === '[data-a]' && ({ getAttribute: x => x === 'data-a' ? a : k }) } }), msg: () => (panel().msg || {}).textContent };
   }
   const settle = async () => { for (let i = 0; i < 30; i++) await null; await new Promise(r => setImmediate(r)); };
   function wallet(opts) {   // a small copy of the server: it refuses a price it was not shown, like functions/_wallet.js
@@ -262,7 +262,11 @@ async function shopTests() {
   }
   {
     const P = page(wallet().answer, { v: 1 }), C = P.win.TycoonShop.CATALOG;
-    Object.keys(C.PASSES).forEach(g => { const c = C.PASSES[g].filter(p => /^crew/.test(p.id)); ok(c.length === 3 && c.every(p => (g === 'heartwood' ? /free extra lumberjack/.test(p.desc) && /20% more/.test(p.desc) : g === 'motherlode' ? /free extra miner in every shaft/.test(p.desc) && /15% more/.test(p.desc) : /free extra helper of every kind/.test(p.desc) && /35% more/.test(p.desc)) && !/every helper/.test(p.desc)), g + ': Extra Hands says who it adds and what it costs'); });
+    Object.keys(C.PASSES).forEach(g => { const c = C.PASSES[g].filter(p => /^crew/.test(p.id)); ok(c.length === 3 && c.every(p => (g === 'heartwood' ? /One more lumberjack in every area/.test(p.desc) && /20% more/.test(p.desc) : g === 'motherlode' ? /One more miner in every shaft/.test(p.desc) && /15% more/.test(p.desc) : /One more helper of every kind/.test(p.desc) && /35% more/.test(p.desc)) && !/every helper|\bfree\b/i.test(p.desc)), g + ': Extra Hands says who it adds and what it costs'); });
+    // nothing you pay for is called free: every text with that word in the shop is about captains, and in the games about ads or the crew Stars bring
+    { const fs = require('fs'), rd = f => fs.readFileSync(require('path').join(__dirname, f), 'utf8'), said = t => [...t.replace(/^\s*(\/\/|\*).*$/gm, '').matchAll(/'((?:[^'\\\n]|\\.)*)'/g)].map(m => m[1]).filter(x => /\bfree\b|gratis/i.test(x));
+      const bad = said(rd('tycoon-shop.js')).filter(x => !/captain|capitán|account|cuenta/i.test(x)); ['motherlode', 'gearhead', 'heartwood'].forEach(g => ['js/game.js', 'es.js'].forEach(f => bad.push(...said(rd(g + '/' + f)).filter(x => /extra|helper|ayudante|\+/i.test(x)))));
+      ok(!bad.length, 'a pass is never called free' + (bad.length ? ': ' + bad.slice(0, 3).join(' | ') : '')); }
     const ctx = { document: { createElement: () => ({}), addEventListener() {}, querySelectorAll: () => [] }, navigator: {}, location: { hostname: 'localhost' }, addEventListener() {}, setInterval: () => 0, setTimeout: () => 0, clearTimeout() {} };
     const w = ctx.window = Object.create(ctx, { localStorage: { get() { throw new Error('denied'); } } });   // what a browser with site data blocked does
     vm.runInContext(src, vm.createContext(ctx)); ok(typeof w.TycoonShop.perksNow === 'function' && w.TycoonShop.perksNow('heartwood').x2 === false, 'blocked storage: the shop still loads');

@@ -216,6 +216,7 @@ Back Room card:
                 <li>Six mines, from Sunny Hollow to Prism Deep, with 10 shafts each and 13 ores from coal to opal</li>
                 <li>Hire a manager for every shaft, the lift and the minecart, each with a timed power: Dig Rush, Express or Hustle</li>
                 <li>Catch slackers napping or on their phones and tap them back to work, hire extra hands for every shaft, then a Foreman, a Supervisor and a break room to keep things running</li>
+                <li>Drive a little digger under the mine and dig up six old creatures bone by bone, from a triceratops to a dragon</li>
                 <li>Upgrade x1, x10, x50 or Max; every milestone level doubles output and adds miners</li>
                 <li>Cash in for Stars that raise all income and buy Star Powers, plus 39 goals and 32 trophies</li>
                 <li>Earns while you're away, at half speed, for up to 3 hours, from every part with a manager</li>
@@ -244,6 +245,7 @@ Spanish for the card and the phone row (`es.js`):
     "Six mines, from Sunny Hollow to Prism Deep, with 10 shafts each and 13 ores from coal to opal": "Seis minas, de Hondonada Soleada a Abismo Prisma, con 10 pozos cada una y 13 minerales, del carbón al ópalo",
     "Hire a manager for every shaft, the lift and the minecart, each with a timed power: Dig Rush, Express or Hustle": "Contrata un gerente para cada pozo, el ascensor y la vagoneta, cada uno con un poder temporal",
     "Catch slackers napping or on their phones and tap them back to work, hire extra hands for every shaft, then a Foreman, a Supervisor and a break room to keep things running": "Pilla a los vagos durmiendo o con el móvil y tócalos para que vuelvan al trabajo, contrata ayudantes extra para cada pozo, y luego un capataz, una supervisora y una sala de descanso para que todo siga en marcha",
+    "Drive a little digger under the mine and dig up six old creatures bone by bone, from a triceratops to a dragon": "Maneja una pequeña excavadora bajo la mina y desentierra hueso a hueso seis criaturas antiguas, de un triceratops a un dragón",
     "Upgrade x1, x10, x50 or Max; every milestone level doubles output and adds miners": "Mejora x1, x10, x50 o Máx; cada nivel clave duplica la producción y suma mineros",
     "Cash in for Stars that raise all income and buy Star Powers, plus 39 goals and 32 trophies": "Canjea por Estrellas que suben todos los ingresos y compran Poderes Estelares, además de 39 objetivos y 32 trofeos",
     "Earns while you're away, at half speed, for up to 3 hours, from every part with a manager": "Gana mientras no estás, a media velocidad, hasta 3 horas, con cada parte que tenga gerente",

@@ -3,8 +3,10 @@
  *   MLAudio.start()            after the first tap or key (browsers block sound before that)
  *   MLAudio.set(sfx, music)    volumes 0..1;  MLAudio.suspend(true/false) mutes everything (while an ad plays)
  *   MLAudio.play(name, x)      pick, chunk, coin, cash, buy, big, milestone, goal, trophy, hire, build, power, whoosh, wake, whistle, yawn,
- *                              click, error, welcome; x (0..1) nudges the pitch so repeats don't sound the same
- * Music: a bouncy loop of marimba-like plucks on a major pentatonic scale over a soft bass, quiet under the effects.
+ *                              click, error, welcome, and in the dig drill, bang, bit, lamp, roar; x (0..1) nudges the pitch so repeats don't sound the same
+ *   MLAudio.tune(t)            the music of the mine on view: data.js tune { key, beat, minor }; it changes with the next bar
+ * Music: a bouncy loop of marimba-like plucks on a pentatonic scale over a soft bass, quiet under the effects. Every mine has it in
+ * its own key and at its own speed, the two darkest ones in minor.
  */
 (function () {
   'use strict';
@@ -79,27 +81,34 @@
       case 'whistle': tone('sine', 2100, now, 0.12, 0.08, null, 2500); tone('sine', 2300, now + 0.14, 0.18, 0.08, null, 1900); break;
       case 'yawn': tone('sine', 420, now, 0.5, 0.08, null, 220); break;
       case 'error': tone('square', 220, now, 0.12, 0.08); tone('square', 180, now + 0.1, 0.16, 0.08); break;
+      // the dig: the drill in earth (x 0) or stone (1), a blast, a piece of bone, the lamp (warmer is higher), a creature's roar
+      case 'drill': noise(now, 0.1, 0.16, 300 + x * 900, 1.4); tone('sawtooth', 70 + x * 50, now, 0.1, 0.03); break;
+      case 'bang': noise(now, 0.7, 0.7, 240, 0.7, 'lowpass'); tone('sine', 120, now, 0.5, 0.3, null, 38); break;
+      case 'bit': [0, 7].forEach(function (s, i) { tone('triangle', hz(s + Math.round(x * 12)), now + i * 0.07, 0.24, 0.17); tone('sine', hz(s + 12 + Math.round(x * 12)), now + i * 0.07, 0.3, 0.06); }); break;
+      case 'lamp': tone('sine', 380 + x * 620, now, 0.09, 0.07); if (x > 0.9) tone('sine', 1180, now + 0.1, 0.12, 0.07); break;
+      case 'roar': tone('sawtooth', 150 - x * 60, now, 0.9, 0.16, null, 60, 0.12); tone('square', 96 - x * 30, now, 0.8, 0.07, null, 44, 0.12); noise(now + 0.05, 0.8, 0.3, 420, 0.8); break;
       case 'welcome': [0, 4, 7, 11, 12, 16, 19, 24].forEach(function (s, i) { tone('triangle', hz(s), now + i * 0.06, 0.25, 0.14); }); break;
     }
   };
 
-  // ---- music: two-bar phrases picked from the scale, a bass on the beat
-  var CH = [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]];
+  // ---- music: two-bar phrases picked from the scale, a bass on the beat. TN: the mine's own key, speed and mood
+  var CH = [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]], CHM = [[0, 3, 7], [-4, 0, 3], [-7, -4, 0], [-5, -2, 2]], SCM = [0, 3, 5, 7, 10, 12, 15], TN = { key: 0, beat: 0.3 };
+  A.tune = function (t) { if (t) TN = t; };
   function music() {
-    var beat = 0.3, t = ctx.currentTime + 0.1, bar = 0;
+    var t = ctx.currentTime + 0.1, bar = 0;
     function sched() {
       if (!ctx) return;
       while (t < ctx.currentTime + 1.2) {
-        var ch = CH[bar % CH.length];
-        tone('triangle', hz(ch[0] - 24), t, beat * 1.8, 0.22, musBus);
+        var beat = TN.beat, k = TN.key, ch = (TN.minor ? CHM : CH)[bar % 4];
+        tone('triangle', hz(k + ch[0] - 24), t, beat * 1.8, 0.22, musBus);
         for (var b = 0; b < 8; b++) {
           var tt = t + b * beat / 2;
           if (Math.random() < 0.55) {
-            var n = SC[Math.floor(Math.random() * 7)] + (Math.random() < 0.3 ? 12 : 0);
+            var n = k + (TN.minor ? SCM : SC)[Math.floor(Math.random() * 7)] + (Math.random() < 0.3 ? 12 : 0);
             tone('sine', hz(n), tt, 0.22, 0.09, musBus);
             tone('triangle', hz(n + 12), tt, 0.08, 0.03, musBus);
           }
-          if (b % 2 === 0) { tone('sine', hz(ch[1 + (b / 2) % 2] - 12), tt, 0.2, 0.05, musBus); }
+          if (b % 2 === 0) { tone('sine', hz(k + ch[1 + (b / 2) % 2] - 12), tt, 0.2, 0.05, musBus); }
         }
         t += beat * 4; bar++;
       }
