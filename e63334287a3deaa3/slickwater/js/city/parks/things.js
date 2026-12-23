@@ -38,12 +38,12 @@
   // ---- tables and chairs
   function chair(g, l, x, z, yaw, c, tip) {   // a folding chair of steel and slats, its back away from where it looks
     var ca = Math.cos(yaw), sa = Math.sin(yaw), q = function (a, y, b) { return [x + a * ca + b * sa, y, z + b * ca - a * sa]; }, i;
-    if (l > 1) { S.box(g, x, 0.44, z, 0.19, 0.015, 0.19, c, 'paint', null, 1, { yaw: yaw }); var b0 = q(0, 0.68, -0.21); S.box(g, b0[0], 0.68, b0[2], 0.19, 0.12, 0.012, c, 'paint', null, 1, { yaw: yaw }); return; }
+    if (l > 1) { S.box(g, x, 0.44, z, 0.19, 0.015, 0.19, c, 'paint', null, 1, { yaw: yaw }); var b0 = q(0, 0.68, -0.21); S.box(g, b0[0], 0.68, b0[2], 0.19, 0.12, 0.012, c, 'paint', null, 1, { yaw: yaw }); [-0.17, 0.17].forEach(function (a) { tube(g, [q(a, 0, 0.2), q(a, 0.7, -0.21)], 0.014, 3, c); tube(g, [q(a, 0, -0.22), q(a, 0.44, 0.16)], 0.014, 3, c); }); return; }
     [-0.19, 0.19].forEach(function (a) { tube(g, [q(a, 0.0, 0.2), q(a, 0.45, -0.13), q(a, 0.82, -0.235)], 0.011, l ? 3 : 4, c); tube(g, [q(a * 0.9, 0, -0.24), q(a * 0.9, 0.44, 0.17)], 0.011, l ? 3 : 4, c); });
     for (i = 0; i < (l ? 1 : 6); i++) { var p = q(0, 0.45, l ? 0.01 : -0.15 + i * 0.066); S.box(g, p[0], p[1], p[2], 0.195, 0.007, l ? 0.17 : 0.025, c, 'paint', null, 1, { yaw: yaw }); }
     for (i = 0; i < (l ? 1 : 2); i++) { p = q(0, l ? 0.72 : 0.64 + i * 0.13, l ? -0.21 : -0.19 - i * 0.035); S.box(g, p[0], p[1], p[2], 0.19, l ? 0.1 : 0.036, 0.007, c, 'paint', null, 1, { yaw: yaw }); }
   }
-  function table(g, l, x, z, c, r) { S.lathe(g, x, z, [[0.0001, 0.70], [r, 0.70], [r, 0.72], [0.0001, 0.72]], [16, 9, 6][l], c, 'paint', null, 1, { flat: true }); if (l > 1) return; for (var i = 0; i < 4; i++) { var a = i * TAU / 4 + 0.4; tube(g, [[x + Math.sin(a) * r * 0.85, 0, z + Math.cos(a) * r * 0.85], [x - Math.sin(a) * r * 0.5, 0.7, z - Math.cos(a) * r * 0.5]], 0.011, 3, c); } }
+  function table(g, l, x, z, c, r) { S.lathe(g, x, z, [[0.0001, 0.70], [r, 0.70], [r, 0.72], [0.0001, 0.72]], [16, 9, 6][l], c, 'paint', null, 1, { flat: true }); for (var i = 0; i < (l > 1 ? 2 : 4); i++) { var a = i * TAU / (l > 1 ? 2 : 4) + 0.4; tube(g, [[x + Math.sin(a) * r * 0.85, 0, z + Math.cos(a) * r * 0.85], [x - Math.sin(a) * r * 0.5, 0.7, z - Math.cos(a) * r * 0.5]], 0.011, 3, c); } }
   K.CHAIRS = { pkchess: [0, 1, 2, 3].map(function (i) { var a = i * TAU / 4; return [Math.sin(a) * 0.78, Math.cos(a) * 0.78, a + Math.PI]; }) };
   function seats(seed, n, t) { var R = M.rng(seed), l = [], i; for (i = 0; i < n; i++) { var a = (i + (R() - 0.5) * 0.5) / Math.max(n, 2) * TAU + seed, d = (t ? 0.62 : 0.5) + R() * 0.25; l.push([Math.sin(a) * d, Math.cos(a) * d, a + Math.PI + (R() - 0.5) * 1.1]); } return l; }   // (as set)
   [['pkset0', 1, 2, 1], ['pkset1', 2, 3, 1], ['pkset2', 3, 4, 1], ['pkchair1', 4, 1], ['pkchair2', 5, 2], ['pkwire1', 6, 2, 1], ['pkwire2', 7, 3, 1]].forEach(function (q) { K.CHAIRS[q[0]] = seats(q[1], q[2], q[3]); });

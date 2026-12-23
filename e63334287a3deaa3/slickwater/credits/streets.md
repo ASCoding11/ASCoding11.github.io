@@ -29,3 +29,5 @@ Where restaurants have tables in the parking lane or on the sidewalk (`assets/st
 Which buildings have scaffolding over the sidewalk (`assets/streets/sheds.json`, made by `tools/streets/sheds.py`): **NYC Open Data**, https://data.cityofnewyork.us/d/rbx6-tga4 : "DOB NOW: Build – Approved Permits", sidewalk sheds with a permit on 23 December 2026. Only the places are used.
 
 Which streets are granite block (`tools/tex/setts.json`, made by `tools/streets/setts.py`, drawn into the red of `assets/tex/paving.png`): **NYC Open Data**, https://data.cityofnewyork.us/d/tqtj-sjs8 : "Street Construction Permits (2022 - Present)", the pavement each permit names for its block, as of 23 December 2026. That Ericsson Place still has its blocks: Landmarks Preservation Commission, Tribeca West Historic District report (LP-1713, 1991).
+
+**Looked at, not used:** street photos on [Panoramax](https://panoramax.xyz) by motocultrice, iragersh1 and cquest (CC BY-SA 4.0 or the French open licence): how road paint cracks and chips, the greens of the bike lanes, the squares of concrete round manhole covers. Nothing in the game is made from the photos themselves.

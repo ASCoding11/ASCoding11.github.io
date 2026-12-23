@@ -9,7 +9,7 @@ odell: Friday. Nine o'clock. I called them, same as always.
   > Viernes. Nueve en punto. Los llamé, igual que siempre.
 mara: And?
   > ¿Y?
-odell: He said, thank you, Mister Odell, we shan't be needing you after tonight.
+odell: He said, thank you, Mister Odell, we won't be needing you after tonight.
   > Dijo: gracias, señor Odell, después de esta noche ya no lo vamos a necesitar.
 [wait 1]
 fenn radio: Eleven vans on Madison Street. One of them's got a lectern.

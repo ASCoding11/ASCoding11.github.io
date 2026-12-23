@@ -234,7 +234,7 @@
   var clock = 0, L0 = { head: 0, tail: 0, brake: 0, reverse: 0, left: 0, right: 0, inside: 0, sign: 0, red: 0, blue: 0 };
   function lamps(v) {
     var o = L0, on = !v.dead && (v.driver || v.ctl || v.rail), dark = v.lights != null ? v.lights : RP.night > 0.25 || RP.Weather && RP.Weather.wet > 0.4 ? 1 : 0, bl = clock % 0.72 < 0.38 ? 1 : 0, q = v.ctl;
-    o.head = on && dark ? 1 : 0; o.tail = on ? (dark ? 1 : 0.02) : 0; o.brake = on && (q ? (q.brake > 0.05 || q.throttle < 0 && v.v > 0.7 || q.hand) : v.braking) || on && v.rail && v.braking ? 1 : 0; o.reverse = on && v.v < -0.4 && q && q.throttle < 0 ? 1 : 0; o.left = (v.ind === 1 || v.ind === 2) && bl ? 1 : 0; o.right = (v.ind === -1 || v.ind === 2) && bl ? 1 : 0; o.inside = on ? 1 : 0; o.sign = on && !v.taken && !(v.driver && v.driver === RP.G.player) ? 1 : 0;
+    o.head = on && dark ? 1 : 0; o.tail = on ? (dark ? 1 : 0.02) : 0; o.brake = on && (q ? (q.brake > 0.05 || q.throttle < 0 && v.v > 0.7 || q.hand) : v.braking) || on && v.rail && v.braking ? 1 : 0; o.reverse = on && v.v < -0.4 && q && q.throttle < 0 ? 1 : 0; o.left = (v.ind === 1 || v.ind === 2) && bl ? 1 : 0; o.right = (v.ind === -1 || v.ind === 2) && bl ? 1 : 0; o.inside = on ? (dark && v.type === 'bus' ? 2 : 1) : 0; o.sign = on && !v.taken && !(v.driver && v.driver === RP.G.player) ? 1 : 0;
     if ((v.siren || v.beacon) && !v.dead) { var f = (clock * 1.6 + v.uid * 0.37) % 1; o.red = f < 0.10 || f > 0.16 && f < 0.26 || f > 0.32 && f < 0.42 ? 1 : 0; f = (f + 0.5) % 1; o.blue = f < 0.10 || f > 0.16 && f < 0.26 || f > 0.32 && f < 0.42 ? 1 : 0; } else o.red = o.blue = 0; C.lamps(v.h, o);
   }
   // for whoever lights the night: every car with its headlamps on near a point, as [x, y, z of its nose, yaw, half its width] one after

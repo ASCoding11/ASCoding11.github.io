@@ -5,6 +5,8 @@
  *   OUT=/tmp/shots/a_ W=960 H=540 node tests/play.js my.js  pictures go to /tmp/shots/a_<name>.jpg
  *   TOUCH=1 W=844 H=390 …  a phone on its side · Q=low|medium|high · LIVE=1 the game's own loop runs too (slow here) · PORT=8972 · LANG=es
  *
+ *   INIT=file.js  runs in the page before anything else does (a counter, a stand-in)
+ *
  * The script is the inside of an async function with: p (the Playwright page), shot(name), ev(fn, arg) (runs fn in the page), log(...), ok(what, test).
  * In the page, window.__RP__ (end of js/main.js) has: await start('new'|'load'), await go(x, z, yaw, { car, fresh }), sim(n) n steps of 1/60 s
  * drawing only the last, step(n) drawing all, press('fire', true/false), move(x, y) the left stick (y 1 = forward), look(dx, dy) the mouse, state().
@@ -16,7 +18,7 @@ const { chromium } = require('playwright'), fs = require('fs'), E = process.env,
   const c = await b.newContext({ viewport: { width: +(E.W || 960), height: +(E.H || 540) }, hasTouch: touch, isMobile: touch }), p = await c.newPage();
   p.on('pageerror', e => errs.push('PAGE ' + e.stack)); p.on('requestfailed', r => errs.push('FAILED ' + r.url())); p.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
   p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning' && !/GPU stall|GL Driver Message|swiftshader|deprecat/i.test(m.text())) errs.push(m.type() + ' ' + m.text().slice(0, 600)); });
-  if (E.LANG === 'es') await p.addInitScript(() => localStorage.setItem('lang:v1', 'es'));
+  if (E.LANG === 'es') await p.addInitScript(() => localStorage.setItem('lang:v1', 'es')); if (E.INIT) await p.addInitScript({ path: E.INIT });
   await p.goto(`http://localhost:${E.PORT || 8971}/e63334287a3deaa3/slickwater/?test&q=${E.Q || 'medium'}${E.PART ? '&part=' + E.PART : ''}`); const ready = await p.waitForFunction('window.__ready', null, { timeout: 150000 }).then(() => true, () => false);
   console.log(ready ? 'ready in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' : 'NEVER READY: ' + await p.evaluate(() => (document.getElementById('ls') || {}).innerText)); if (!ready) bad.push('ready');
   const shot = n => p.screenshot({ path: OUT + n + '.jpg', type: 'jpeg', quality: 84, timeout: 90000 }), ev = (f, a) => p.evaluate(f, a), ok = (what, test) => { console.log((test ? 'ok   ' : 'FAIL ') + what); if (!test) bad.push(what); };

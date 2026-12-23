@@ -7,3 +7,5 @@ The ground of a yard uses the site's own set of surface scans (`RP.Scans`), cred
 Names and signs are invented (Bastion Security, Form 88-C). "Pier 36" is a real place name.
 
 Where lots, courts and piers lie (`assets/yards/lots.json`) is worked out by tools/yards/find.js from the city's own tiles, credited with the map.
+
+The Hudson greenway by the cruise terminal, West 46th to 54th Street (js/sets/terminal.js): what stands there, how high and which color, was looked up in street photos by motocultrice and iragersh1 (Panoramax, May 2024, CC BY-SA 4.0). They were looked at only: no part of a photo is in the game.

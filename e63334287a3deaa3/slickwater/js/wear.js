@@ -6,7 +6,7 @@
  *               clothes change when it is here: wear() gives back a Promise. RP.Chars.fetchOutfit(who, outfit) fetches it early
  *     mask      'ski' (a balaclava: only the eyes show), 'scarf' (over nose and mouth). It is the person's own face mesh a few
  *               millimetres out, so it fits everybody and moves when they talk
- *     hat       'beanie', 'cap', 'patrol' (City Patrol's cap)
+ *     hat       'beanie', 'cap', 'patrol' (City Patrol's cap), 'door' (a doorman's), 'hard' (a builder's)
  *     glasses   'clear' or 'dark'
  *     color     '#hex' of the mask and the beanie or cap (dark grey if left out)
  *   actor.worn  what they have on now
@@ -50,25 +50,31 @@
   // ------------------------------------------------------------------ hats, made to measure
   function hatGeo(name, kind) {
     var k = name + kind; if (GEO[k]) return GEO[k]; var f = fit(name), w = f.w + 0.006, l = (f.front - f.back) / 2 + 0.007, cz = (f.front + f.back) / 2, h = f.top - f.line + 0.012, list = [], g, p, i, x, y, z;
-    if (kind === 'patrol') {
+    if (kind === 'patrol' || kind === 'door') {
       // a band, a wide flat top that rises to the front, and a short stiff visor
-      g = new T.CylinderGeometry(1.0, 1.0, 1, 28, 1, true); g.scale(w + 0.003, 0.036, l + 0.003); g.translate(0, f.line + 0.012, cz); list.push(paint(g, 0.5));
+      g = new T.CylinderGeometry(1.0, 1.0, 1, 28, 1, true); g.scale(w + 0.003, 0.036, l + 0.003); g.translate(0, f.line + 0.012, cz); list.push(paint(g, kind === 'door' ? 5 : 0.5));
       var P = [[1.0, 0.030], [1.30, 0.062], [1.34, 0.070], [1.22, 0.086], [0.6, 0.094], [0.001, 0.095]].map(function (q) { return new T.Vector2(q[0], q[1]); }); g = new T.LatheGeometry(P, 28); g.scale(w + 0.003, 1, l + 0.003); p = g.attributes.position;
       for (i = 0; i < p.count; i++) p.setY(i, p.getY(i) + Math.max(0, p.getZ(i)) * 0.17 * Math.min(1, (p.getY(i) - 0.03) / 0.03)); g.computeVertexNormals(); g.translate(0, f.line, cz); list.push(paint(g, 1));
       g = new T.SphereGeometry(0.014, 12, 8); g.scale(1, 1.25, 0.35); g.translate(0, f.line + 0.058, cz + (l + 0.003) * 1.2); list.push(paint(g, 5));
+    } else if (kind === 'hard') {   // a hard hat: a dome that stands off the head, a brim all round and longer in front
+      g = new T.SphereGeometry(1, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2); p = g.attributes.position; for (i = 0; i < p.count; i++) { x = p.getX(i); y = p.getY(i); z = p.getZ(i); p.setXYZ(i, x * (w + 0.016), Math.pow(y, 0.9) * (h + 0.018), z * (l + 0.018)); } g.computeVertexNormals(); g.translate(0, f.line + 0.004, cz); list.push(paint(g, 1));
+      g = new T.RingGeometry(0.96, 1.2, 32, 1); g.rotateX(-Math.PI / 2); p = g.attributes.position; for (i = 0; i < p.count; i++) { x = p.getX(i); z = p.getZ(i); var o = Math.hypot(x, z) > 1.1, e2 = o ? 0.35 + 0.65 * Math.max(0, z) * Math.max(0, z) : 0; if (o) { x /= 1.2; z /= 1.2; } p.setXYZ(i, x * (w + 0.016 + e2 * 0.03), -0.005 * e2, z * (l + 0.018 + e2 * 0.042)); } g.computeVertexNormals(); g.translate(0, f.line + 0.005, cz); list.push(paint(g, 0.92));
     } else {
       var cap = kind === 'cap'; g = new T.SphereGeometry(1, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2); p = g.attributes.position;
       for (i = 0; i < p.count; i++) { x = p.getX(i); y = p.getY(i); z = p.getZ(i); var r = Math.hypot(x, z), q = r > 1e-4 ? Math.pow(r, cap ? 0.82 : 0.74) / r : 1; p.setXYZ(i, x * q * (w + (cap ? 0.002 : 0.008)), y * (h + (cap ? 0.004 : 0.044)), z * q * (l + (cap ? 0.002 : 0.008)) - (cap ? 0 : y * 0.018)); }
       g.computeVertexNormals(); g.translate(0, f.line - (cap ? 0.004 : 0.020), cz); list.push(paint(g, 1));
       if (!cap) { g = new T.CylinderGeometry(1, 1, 1, 28, 1, true); g.scale(w + 0.0105, 0.05, l + 0.0105); g.translate(0, f.line - 0.004, cz); list.push(paint(g, 1)); g = new T.TorusGeometry(1, 0.04, 6, 28); g.rotateX(Math.PI / 2); g.scale(w + 0.0085, 0.08, l + 0.0085); g.translate(0, f.line + 0.021, cz); list.push(paint(g, 0.9)); }
     }
-    if (kind !== 'beanie') {   // the visor: a bent leaf, a few millimetres thick
+    if (kind !== 'beanie' && kind !== 'hard') {   // the visor: a bent leaf, a few millimetres thick
       var long = kind === 'cap' ? 0.072 : 0.045, sh = new T.PlaneGeometry(2, 1, 16, 4); p = sh.attributes.position; var a, s;
-      for (i = 0; i < p.count; i++) { a = p.getX(i) * 1.12; s = p.getY(i) + 0.5; var e = Math.sqrt(Math.max(0, 1 - Math.pow(p.getX(i), 2))); p.setXYZ(i, Math.sin(a) * (w + 0.002) * (1 - 0.06 * s), -s * (kind === 'cap' ? 0.010 : 0.022) - 0.020 * a * a * (0.3 + s) * 0.8, Math.cos(a) * (l + 0.002) + s * long * e); }
+      for (i = 0; i < p.count; i++) { a = p.getX(i) * 1.12; s = p.getY(i) + 0.5; var e = Math.sqrt(Math.max(0, 1 - Math.pow(p.getX(i), 2))); p.setXYZ(i, Math.sin(a) * (w + 0.002) * (1 - 0.06 * s), (-s * (kind === 'cap' ? 0.010 : 0.022) - 0.020 * a * a * (0.3 + s) * 0.8) * e, Math.cos(a) * (l + 0.002) + s * long * e); }
       sh.computeVertexNormals(); sh.translate(0, f.line + 0.004, cz); list.push(paint(sh, kind === 'cap' ? 0.85 : 0.25)); 
     }
     return (GEO[k] = join(list));
   }
+  // what a body of the crowd has on its head by itself, for the shapes it has far away (js/crowd.js)
+  C.hatOf = function (name) { var w = C.BODIES[name].wear; if (!w || !w.hat) return null; return { geometry: hatGeo(name, w.hat), at: fit(name).at, color: HATC[w.hat] || w.color || (w.hat === 'hard' ? '#e9e6dc' : '#26282c') }; };
+  var HATC = { patrol: '#1b2230', door: '#121316' };
   function paint(g, k) { g = g.index ? g.toNonIndexed() : g; var n = g.attributes.position.count, c = new Float32Array(n * 3).fill(Math.min(1, k)); if (k === 5) for (var i = 0; i < n; i++) { c[i * 3] = 60; c[i * 3 + 1] = 30; c[i * 3 + 2] = 7; } g.setAttribute('color', new T.BufferAttribute(c, 3)); return g; }
   function join(L) { var n = 0, o = new T.BufferGeometry(); L.forEach(function (g) { n += g.attributes.position.count; }); ['position', 'normal', 'color'].forEach(function (k) { var a = new Float32Array(n * 3), i = 0; L.forEach(function (g) { a.set(g.attributes[k].array, i); i += g.attributes[k].array.length; }); o.setAttribute(k, new T.BufferAttribute(a, 3)); }); return o; }
   function onHead(a, m, lods) { var f = fit(a.body); m.quaternion.copy(f.q); m.userData.lods = lods; m.castShadow = true; a.bones.Head.add(m); return m; }
@@ -98,7 +104,7 @@
   function put(a) {
     off(a); var w = a.worn, L = [], hex = w.color || '#26282c', f; if (!C.template(a.body) || !C.template(a.body).userData.eyes) return; f = fit(a.body);
     if (w.mask && CUT[w.mask]) L = L.concat(mask(a, w.mask, hex));
-    if (w.hat) { var hm = HATM[w.hat + hex] = HATM[w.hat + hex] || new T.MeshStandardMaterial({ color: RP.col(w.hat === 'patrol' ? '#1b2230' : hex), vertexColors: true, roughness: w.hat === 'patrol' ? 0.7 : 0.95, side: T.DoubleSide }); L.push(onHead(a, new T.Mesh(hatGeo(a.body, w.hat), hm), [1, 1, 1])); }
+    if (w.hat) { var hm = HATM[w.hat + hex] = HATM[w.hat + hex] || new T.MeshStandardMaterial({ color: RP.col(HATC[w.hat] || (w.hat === 'hard' && !w.color ? '#e9e6dc' : hex)), vertexColors: true, roughness: HATC[w.hat] ? 0.7 : w.hat === 'hard' ? 0.38 : 0.95, side: T.DoubleSide }); L.push(onHead(a, new T.Mesh(hatGeo(a.body, w.hat), hm), [1, 1, 1])); }
     if (w.glasses === 'clear') L = L.concat(glasses(a)); else if (w.glasses) L.push(C.darkGlasses(a));
     if (w.mask === 'ski' || w.hat) a.meshes.forEach(function (m) { if (/^Hair/.test(m.name)) { m._hair = m.material; m.material = hairOf(m.material, f, w.mask === 'ski' ? 'ski' : 'hat'); } });
     a._worn = L; L.forEach(function (m) { if (a.meshes.indexOf(m) < 0) a.meshes.push(m); m.visible = !!m.userData.lods[a.lodLevel]; });

@@ -220,9 +220,9 @@
     this.box(x, z, t * 3.0, t * 3.0, y1 - c * 0.14, y1, s, { plain: true }); return this;
   };
   K.solid = function (x, z, hx, hz, y0, y1, yaw) { this.solids.push({ x: x, z: z, hx: hx, hz: hz, y0: y0, y1: y1, yaw: yaw || 0, mat: 'stone' }); return this; };
-  K.geometry = function () {
+  K.geometry = function (keep) {
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.N), 4, true)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(this.U), 2)); g.setAttribute('aS', new T.BufferAttribute(new Uint16Array(this.Q), 4)); g.setAttribute('aL', new T.BufferAttribute(new Uint8Array(this.F), 4, true));
-    g.setIndex(new T.BufferAttribute(this.n > 65535 ? new Uint32Array(this.X) : new Uint16Array(this.X), 1)); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
+    g.setIndex(new T.BufferAttribute(this.n > 65535 ? new Uint32Array(this.X) : new Uint16Array(this.X), 1)); g.computeBoundingBox(); g.computeBoundingSphere(); return RP.upOnly(g, keep);
   };
   L.Kit = Kit;
 
@@ -232,6 +232,23 @@
   // thinner than THICK[n - 1] metres is gone. A piece is what one call of the kit makes. What stands up against the sky (a mast, a finial) and all of
   // a bridge counts three times, a tall narrow piece (the fins that give a tower its stripes) nearly as much. Strips that go on from one another (a round tower made of narrow ones) are one piece, however narrow each is
   var THICK = [0.2, 0.35, 0.6, 1, 1.6, 2.5, 4, 6.5], NOT = { v: 1, t: 1, tn: 1, at: 1, far: 1, style: 1, rect: 1, arch: 1, solid: 1, geometry: 1, on: 1, side: 1, mass: 1, row: 1, steps: 1, fence: 1, graves: 1, letters: 1, balustrade: 1, hull: 1 }, FLAT = { quad: 4, wall: 1, poly: 2, face: 1, leaf: 2 };
+  // Past the last of those (two miles off on a small screen, three on a large one) the corners that are left are drawn together, all of one cell of a
+  // grid to one of them, and what has no breadth then goes: a round tower of two hundred strips is one of twenty (o.low: its triangles)
+  var STEP = THICK.concat(7.4), GRID = [1, 2, 3.5, 5.5];
+  function coarse(k, o, l, all) {
+    var P = k.P, N = k.N, Q = k.Q, M = GRID.map(function () { return new Map(); }), low = []; o.low = null;
+    l.forEach(function (q) {
+      var g = 1, w = q.w || 4, m, R = [0, 0, 0], c, h; while (g < GRID.length && GRID[g] <= w / 2) g++; m = M[--g]; g = GRID[g];
+      for (h = q[0]; h < q[1]; h += 3) {
+        for (c = 0; c < 3; c++) {
+          var v = k.X[h + c], nx = N[v * 4], ny = N[v * 4 + 1], a = ny > 90 ? 8 : ny < -90 ? 9 : Math.round(Math.atan2(nx, N[v * 4 + 2]) / 0.7854 + 8) & 7,
+            key = (((Math.floor((P[v * 3] - o.x) / g) + 2048) * 4096 + Math.floor((P[v * 3 + 2] - o.z) / g) + 2048) * 1024 + Math.floor(P[v * 3 + 1] / g + 16)) * 65536 + Q[v * 4] * 16 + a, r = m.get(key); if (r === undefined) m.set(key, r = v); R[c] = r;
+        }
+        if (R[0] !== R[1] && R[1] !== R[2] && R[2] !== R[0]) low.push(R[0], R[1], R[2]);
+      }
+    });
+    if (low.length < all * 0.7) o.low = new Uint32Array(low);
+  }
   function wide(p) { var a = 1e9, b = -1e9, c = 1e9, d = -1e9; p.forEach(function (q) { a = Math.min(a, q[0]); b = Math.max(b, q[0]); c = Math.min(c, q[1]); d = Math.max(d, q[1]); }); return Math.max(b - a, d - c); }   // (of a profile swept along a road)
   function pieces() {   // the outermost call counts
     Object.keys(K).forEach(function (n) {
@@ -257,7 +274,13 @@
     var cls = [], at = x0; for (i = 0; i <= n; i++) cls.push([]); parts.push([k.X.length, 0]);
     for (i = 0; i < parts.length; i++) { q = parts[i]; if (q[0] > at) cls[n].push([at, q[0]]); if (!q[1]) break; w = q.w * (span || q.y > roof + 1.5 ? 3 : q.b && q.b[3] - q.b[2] > 12 ? 2.5 : 1); for (j = n; j > 0 && w < THICK[j - 1]; j--); cls[j].push(q); at = q[1]; }
     var X = [], many = []; for (i = n; i >= 0; i--) { cls[i].forEach(function (q) { for (var h = q[0]; h < q[1]; h++) X.push(k.X[h]); }); many[i] = X.length; }
-    for (i = 0; i < X.length; i++) k.X[x0 + i] = X[i]; o.x0 = x0; o.many = many; o.lv = 0; o.close = true; o.rad = B[0] > 1e8 ? 0 : Math.max(Math.hypot(Math.max(o.x - B[0], B[1] - o.x), Math.max(o.z - B[2], B[3] - o.z)), 0);
+    if (!o.local && many[n] > 900) coarse(k, o, cls[n], many[n]); many[n + 1] = o.low ? o.low.length : many[n];
+    for (i = 0; i < X.length; i++) k.X[x0 + i] = X[i]; o.x0 = x0; ball(o, P, X); o.many = many; o.lv = 0; o.close = true; o.rad = B[0] > 1e8 ? 0 : Math.max(Math.hypot(Math.max(o.x - B[0], B[1] - o.x), Math.max(o.z - B[2], B[3] - o.z)), 0);
+  }
+  // the ball round everything it draws (o.x is where it says it is, which for some is a corner), and how high it goes
+  function ball(o, P, X) {
+    var a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9], i, j, v; for (i = 0; i < X.length; i++) for (j = 0; j < 3; j++) { v = P[X[i] * 3 + j]; if (v < a[j]) a[j] = v; if (v > b[j]) b[j] = v; }
+    o.ball = X.length ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 2 + 1, b[1]] : null; o.out = false;
   }
   // narrow strips that share an edge and nearly face the same way
   function join(k, S) {
@@ -276,13 +299,30 @@
   var thins = [];
   function thin(m, list) {
     var g = m.geometry, X = g.index.array, n = new T.BufferGeometry(), h = m.userData.thin = { m: m, all: X.slice(), X: X, list: list, near: n, dirty: true }, k; for (k in g.attributes) n.setAttribute(k, g.attributes[k]); n.setIndex(g.index); n.boundingBox = g.boundingBox; n.boundingSphere = g.boundingSphere; n.setDrawRange(0, 0);
-    g.index.setUsage(T.DynamicDrawUsage); list.forEach(function (o) { o.home = h; }); thins.push(h);
+    g.index.setUsage(T.DynamicDrawUsage); list.forEach(function (o) { o.home = h; }); thins.push(h); L.seen++;
   }
   function compose(h) {
     var n = 0, p, i, o, c, l = h.list, near = 0; h.dirty = false;
-    for (p = 0; p < 2; p++) { for (i = 0; i < l.length; i++) { o = l[i]; if (!o.many || !!o.close !== !p) continue; c = L.whole ? o.many[0] : o.many[o.lv]; h.X.set(h.all.subarray(o.x0, o.x0 + c), n); n += c; } if (!p) near = n; }
+    for (p = 0; p < 2; p++) { for (i = 0; i < l.length; i++) { o = l[i]; if (!o.many || o.out || !!o.close !== !p) continue; c = L.whole ? o.many[0] : o.many[o.lv]; h.X.set(o.low && o.lv === STEP.length && !L.whole ? o.low : h.all.subarray(o.x0, o.x0 + c), n); n += c; } if (!p) near = n; }
     var g = h.m.geometry; g.index.clearUpdateRanges(); g.index.addUpdateRange(0, n); g.index.needsUpdate = true; g.setDrawRange(0, n); h.near.setDrawRange(0, near); h.n = n;
   }
+
+  // Those out of the picture are left out of the list. Looked at when the camera has turned by TURN or moved by 12 m since the last time, with
+  // MARGIN to spare on every side, so what comes into the picture is there before you see it. facade.js calls it just before each picture is
+  // drawn, so a cut to another camera is right from its first picture.
+  var TURN = 0.18, MARGIN = 0.32, was = { x: 1e9, y: 0, z: 0, dx: 0, dy: 0, dz: 0, w: 0 };
+  L.cull = true;   // (tests/walls-facing.js turns it off to compare)
+  L.view = function (cam) {
+    var e = cam.matrixWorld.elements, x = e[12], y = e[13], z = e[14], fx = -e[8], fy = -e[9], fz = -e[10], V = Math.atan(1 / cam.projectionMatrix.elements[5]), H = Math.atan(1 / cam.projectionMatrix.elements[0]), i, o, d, on = L.cull && !L.whole;
+    if (on === was.on && was.n === L.seen && H <= was.w + 0.05 && fx * was.dx + fy * was.dy + fz * was.dz > Math.cos(TURN) && Math.hypot(x - was.x, y - was.y, z - was.z) < 12) return;
+    was.on = on; was.n = L.seen; was.w = H; was.x = x; was.y = y; was.z = z; was.dx = fx; was.dy = fy; was.dz = fz; H += MARGIN; V += MARGIN; var ch = Math.cos(H), sh = Math.sin(H), cv = Math.cos(V), sv = Math.sin(V);
+    for (i = 0; i < L.list.length; i++) {
+      o = L.list[i]; if (!o.on || !o.home || !o.ball) continue; var b = o.ball, X = b[0] - x, Y = b[1] - y, Z = b[2] - z, r = b[3] + 12, f = X * fx + Y * fy + Z * fz; d = X * X + Y * Y + Z * Z;
+      var out = on && d > r * r && (Math.abs(X * e[0] + Y * e[1] + Z * e[2]) * ch - f * sh > r || Math.abs(X * e[4] + Y * e[5] + Z * e[6]) * cv - f * sv > r); if (out !== o.out) { o.out = out; o.home.turn = true; }
+    }
+    for (i = 0; i < thins.length; i++) if (thins[i].turn) { thins[i].turn = false; compose(thins[i]); }
+  };
+  L.seen = 0;   // (goes up when another square's landmarks have come)
 
   // ------------------------------------------------------------------ the material
   // for a vertex shader that has aS (light.js too): L.NEARS declares, L.HIDE takes a shell's far-only part away while its detail stands there
@@ -368,7 +408,8 @@
 
   // ------------------------------------------------------------------ all of them
   L.add = function (id, o) { if (L.by[id]) console.warn('landmark ' + id + ' twice'); o.id = id; o.file = here(); o.near = o.near || 260; L.list.push(o); L.by[id] = o; return o; };
-  function mesh(k, cast) { var m = new T.Mesh(k.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
+  // (of a shell the corners and the triangles stay: tops.js, night.js and compose() read them)
+  function mesh(k, cast) { var m = new T.Mesh(k.geometry(cast ? null : ['position', 'index']), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
   L.uFar = uFar;
   // a number for the shader's list of who is seen from near; only those with parts for the distance (k.far) need one, taken when the first is drawn; local ones give it back
   var free = []; for (var fi = 0; fi < MAXN - 1; fi++) free.push(MAXN - 2 - fi);
@@ -396,6 +437,8 @@
       o.cut.forEach(function (c, i) { put(W, [c[0], c[1], 1, kind, out(o.rows[i])]); });
     });
     L.list = L.list.filter(function (o) { return !o.rows || o.rows.length; });
+    // a group is as far off as its middle, not as its first house: else the last ones of a long row never got their close work (never into another tile: what is local goes with its own)
+    L.list.forEach(function (o) { if (!o.rows) return; var X = o.cut.map(function (c) { return c[0]; }), Z = o.cut.map(function (c) { return c[1]; }), x = (Math.min.apply(0, X) + Math.max.apply(0, X)) / 2, z = (Math.min.apply(0, Z) + Math.max.apply(0, Z)) / 2; if (Math.floor(x / 256) === Math.floor(o.x / 256) && Math.floor(z / 256) === Math.floor(o.z / 256)) { o.x = x; o.z = z; } });
   }
   L.init = function () {
     once(); table(); material(); pieces(); L.root = new T.Group(); L.root.name = 'landmarks'; L.root.matrixAutoUpdate = false; R.scene.add(L.root);
@@ -405,12 +448,13 @@
     L.list.forEach(function (o, j) {
       o.j = j; if (only && only.indexOf(o.id) < 0) { o.off = true; return; } (o.cut || []).forEach(function (c, n) { var id = 'lm-' + o.id + n; C.cut(id, c[0], c[1], c[2] || 2); if (o.local) C.cuts[id].local = true; });
       if (o.local) { var q = C.key(o.x, o.z); (L.squares[q] = L.squares[q] || { k: q, x: o.x, z: o.z, list: [], state: 0, mesh: null, cells: [] }).list.push(o); return; }
-      var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { k: new Kit(null, 0), seen: 0, list: [] }); g.seen = Math.max(g.seen, o.seen || 1e9); g.list.push(o); shell(g.k, o, j);
+      var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { seen: 0, list: [] }); g.seen = Math.max(g.seen, o.seen || 1e9); g.list.push(o);
     });
-    for (var key in G) { var g = G[key], m; if (!g.k.n) continue; m = mesh(g.k); thin(m, g.list); m.name = 'landmarks ' + key; m.userData.seen = g.seen; L.shells.push(m); L.tris += g.k.X.length / 3; } L.shell = L.shells[0];
+    // (one after the other: the lists of numbers a mesh is made from take six times its own room, 120 MB for all of them together, so each goes as soon as its mesh stands)
+    Object.keys(G).forEach(function (key) { var g = G[key], k = new Kit(null, 0), m; g.list.forEach(function (o) { shell(k, o, o.j); }); if (!k.n) return; m = mesh(k); thin(m, g.list); m.name = 'landmarks ' + key; m.userData.seen = g.seen; L.shells.push(m); L.tris += k.X.length / 3; }); L.shell = L.shells[0]; G = null;
     L.cells = cells(L.list.filter(function (o) { return o.on; }));
     C.on('tile', function (t) { var q = L.squares[t.k]; if (q && !q.state) q.state = 1; }); C.on('drop', function (t) { var q = L.squares[t.k]; if (q) leave(q); });
-    for (key in C.tiles) if (L.squares[key]) L.squares[key].state = 1;
+    for (var key in C.tiles) if (L.squares[key]) L.squares[key].state = 1;
   };
   // the local ones of a square: state 0 not here, 1 wanted, 2 there
   var job = null, now = 0, at = { x: 1e9, z: 1e9 };
@@ -441,7 +485,7 @@
     var c = R.camera, dot = 1.3 * 2 * Math.tan(c.fov * Math.PI / 360) / Math.max(300, R.renderer.domElement.height), lv, e, far = Math.hypot(f.x - at.x, f.z - at.z) > 60; at.x = f.x; at.z = f.z;   // (dot: how big a piece must be at one metre to be more than a dot of the screen)
     for (i = 0; i < L.list.length; i++) {
       o = L.list[i]; if (!o.on) continue; d = Math.hypot(o.x - f.x, o.z - f.z, Math.max(0, (f.y || 0) - (o.high || 60))); o.d = d;
-      if (o.home) { e = Math.max(0, d - o.rad); lv = o.lv; while (lv < THICK.length && e * dot > THICK[lv]) lv++; while (lv && e * dot < THICK[lv - 1] * 0.8) lv--; var cl = e < (o.close ? 280 : 230); if (lv !== o.lv || cl !== o.close) { if (cl !== o.close || o.many[lv] !== o.many[o.lv]) o.home.dirty = true; o.lv = lv; o.close = cl; } }
+      if (o.home) { e = Math.max(0, d - o.rad); lv = o.lv; while (lv < STEP.length && e * dot > STEP[lv]) lv++; while (lv && e * dot < STEP[lv - 1] * 0.8) lv--; var cl = e < (o.close ? 280 : 230); if (lv !== o.lv || cl !== o.close) { if (cl !== o.close || o.many[lv] !== o.many[o.lv]) o.home.dirty = true; o.lv = lv; o.close = cl; } }
       if (d > o.near + 70 && o.mesh) { away(o); near(o.i, false); }
       if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
     }

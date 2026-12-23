@@ -53,3 +53,34 @@ What is ours: the pattern in the Villard Houses' court (the report does not desc
 The Landmarks Preservation Commission's designation reports print the City's own black-and-white photographs. We looked at them to count windows and to see which part stands where, and drew every part again in our own shapes; no photograph was traced or used as a picture in the game. Buildings: 570 Lexington Avenue (1985), 651 Fifth Avenue, the Graybar Building, the Windsor, Tudor and Prospect Towers (Tudor City, LP-1579: the river walls of the last two were left blank against the stockyards), 125 East 38th Street (Murray Hill, LP-2102, photograph of 2001) and Amster Yard, 211 to 215 East 49th Street (1966, text only).
 
 What is ours: colours (the photographs have none), the plants, beds, benches, windows and garden walls of Amster Yard, the number of window columns on the blank river walls, the carving everywhere, and the shops.
+
+## First Avenue's east side, 53rd Street to the bridge (street photographs)
+
+Looked at to see what stands there (material, colour, floors, windows, what the ground floor is): 27 street photographs of 6 June 2015 by the contributor `cquest` on Panoramax (panoramax.xyz), licence CC BY-SA 4.0. No photograph is in the game, none was traced and no texture was made from one; every wall is drawn again in our own shapes, on the City's outlines.
+
+What is ours: all shop names (the photographs' shops and brands are not in the game), the shops' goods, the pattern of the pierced tile and the shield on the bridge's piers, the exact number of window columns where a tree or a scaffold hid them, the ground floor of the white house at 54th (behind a scaffold in 2015), the whole ground floor of the grey house at 55th (boarded up in 2015), and the north side of the market hall, drawn like the south side. The road over First Avenue is lower in our map than the real one, so the great arch is flatter.
+
+## Lexington Avenue, five more (`mideast-lex2.js`)
+
+Outlines and heights: the City's 3D model; years and floors: PLUTO. Looks, from published descriptions only (no free photograph could be had):
+
+- **450 Lexington:** the post office of 1909 by the terminal's architects under a tower of 1992; "Sardinian gray granite" with "a repeating diamond motif" at the setbacks and the crown ([Wikipedia](https://en.wikipedia.org/wiki/450_Lexington_Avenue)); [Superstructures](https://www.superstructures.com/projects/450-lexington-avenue/). Ours: the number of bays, the tall windows' bars, the portal.
+- **501 Lexington:** brick, pairs of bronze figures at the door ([Wikipedia](https://en.wikipedia.org/wiki/Roger_Smith_Hotel)); the figures are a living artist's, so plain bronze posts stand there. The lantern on the roof is from memory, not from a source.
+- **560 Lexington:** 22 floors of red brick (1981), the foot in limestone and white granite since 2015 ([SOM](https://www.som.com/projects/560-lexington-avenue-public-spaces-renovation/)). The curved glass over the subway stairs is missing.
+- **750 Lexington:** granite base with blue-green glass and metal, bowed shop windows two floors high on the avenue ([Newyorkitecture](https://www.newyorkitecture.com/international-plaza/)); the round tower is the City's outline. The top's details are ours.
+- **541 Lexington:** only outline, year and floors are known; brick over stone is a guess from its neighbours of the same years.
+- **979 Third:** white brick, L-shaped, stepping back, 17 floors, 1966 ([Newyorkitecture](https://www.newyorkitecture.com/tag/979-third-avenue/)); the windows' width is ours.
+- Looked up and left as it is, because nothing free says how its front looks: 600 Lexington.
+
+## Third, Second, First and Madison Avenue: towers and corners (`mideast-towers.js`, `mideast-corners.js`)
+
+Outlines: the City's 3D model. Looks: descriptions found by web search, no photographs. Window sizes, exact shades and street floors are ours.
+
+- **711 Third** (Lescaze, 1955/56): six floors of white glazed brick with bands of windows, a tower of grey brick set back on it. Sources differ on the tower's shade (grey, charcoal, blue glaze); ours is grey.
+- **733 Third** (1961): tinted glass, dark panels, thin silver mullions. **757 Third** (1964): grey-brown steel and glass over white stone. **641 Lexington** (1964): dark glass, black and silver aluminium.
+- **845 Third** (1963): light grey curtain wall ([Emporis](https://www.emporis.com/buildings/116363/845-third-avenue-new-york-city-ny-usa)). **850 Third**: the lighter front it is getting in 2026 ([Commercial Observer](https://commercialobserver.com/2025/10/850-third-avenue-office/)); the shade is ours.
+- **685 Third**: brick on the lower floors, glass above ([Bone/Levine](https://bonelevine.net/685-third-ave/)); the brick's colour is a guess.
+- **343 Madison**: steel frame and three cranes as reported in December 2026 ([New York YIMBY](https://newyorkyimby.com/2026/12/343-madison-avenues-steel-superstructure-rises-in-midtown-east-manhattan.html)); how high it stands, nine floors here, is a guess.
+- **340, 510, 545 Madison**: glass fronts of 2003, 2010 and 2007 ([MdeAS](https://www.mdeas.com/545-madison-avenue), [SLCE](https://www.slcearch.com/project/510-madison-avenue/)).
+- **351 East 51st**: school of 1892, tower of wine-coloured brick, stepping back ([Newyorkitecture](https://www.newyorkitecture.com/beekman-regent/), [CityRealty](https://www.cityrealty.com/nyc/midtown-east/the-beekman-regent-351-east-51st-street/review/14861)); gables, arches and stone colour are ours.
+- **1011 First**: aluminium front ([Propmodo](https://propmodo.com/playbook/vanbarton-to-turn-former-archdiocese-hq-into-420-unit-midtown-residential-tower/)). **240 East 47th**, **255 East 49th**, **300 East 56th**, **303 East 57th**: [CityRealty](https://www.cityrealty.com/)'s reviews.

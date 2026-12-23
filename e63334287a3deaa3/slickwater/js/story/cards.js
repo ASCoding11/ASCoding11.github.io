@@ -3,7 +3,7 @@
  * One card at a time: she says which place it is, and you go and stand where he stood and take the same picture with your phone. Nothing on the map
  * shows the spot. With the phone's camera up, the card is in the corner to compare; a picture that is nearly right says which way to go.
  *
- *   RP.Story.cards   { LIST, now(): the card you're looking for or null, look(x, z, yaw): how good a picture from there is, step(dt) }
+ *   RP.Story.cards   { LIST, now(): the card you're looking for or null, look(x, z, yaw): how good a picture from there is, next(): ask for one now, step(dt) }
  *
  * LIST: [place, x, z, yaw, pitch]. The pictures (assets/story/cards/<place>.jpg) are taken there in the game: tools/story/cards.js, then cards.py.
  * Words: js/story/lines/cards.js. Save, in the story's part: cards { i: how many are done }.
@@ -22,7 +22,7 @@
     ['bethesda', 212, -2138, 3.14, 0.05],   // under the arcade
     ['bowBridge', 70, -2275, -2.85, 0.01],   // the south shore
     ['guggenheim', 575, -3480, 2.467, 0.16],   // across Fifth Avenue
-    ['dumbo', 2655, 5490, -2.88, 0.2],   // Washington Street, looking at the bridge
+    ['brooklynBridge', 1502.1, 5323.2, 1.195, 0.087],   // nearly under it, on the Manhattan side (the bridges are shut: nobody can get to Brooklyn)
     ['diner', 1985, 4425, -2.38, 0.05]   // the other side of Canal Street
   ];
   function S() { var s = RP.part('story', { flags: {} }); return s.cards || (s.cards = { i: 0 }); }
@@ -40,7 +40,7 @@
   // the card in the corner while the phone's camera is up
   function corner(on) {
     if (!can()) return; if (!on) { if (thumb) { thumb.remove(); thumb = null; } return; } if (thumb) return; thumb = document.createElement('img'); thumb.alt = ''; thumb.src = src(X.now());
-    thumb.style.cssText = 'position:fixed;right:max(18px,3vw);top:max(18px,9vh);width:min(34vw,300px);z-index:60;pointer-events:none;transform:rotate(2deg);box-shadow:0 6px 24px rgba(0,0,0,.45)'; document.body.appendChild(thumb);
+    thumb.style.cssText = 'position:fixed;left:max(22px,4vw);top:max(64px,15vh);width:min(32vw,290px);z-index:60;pointer-events:none;transform:rotate(-2deg);box-shadow:0 6px 24px rgba(0,0,0,.45)'; document.body.appendChild(thumb);
   }
   // the card itself: the picture, then the back with what he wrote
   function show(c) {
@@ -55,7 +55,7 @@
     washingtonArch: 'Dear Nell. It is an arch. You can go through it. I went through it. Walter.',
     bethesda: 'Dear Nell. They have put an angel on the plumbing. I approve of that. Walter.',
     bowBridge: 'Dear Nell. A man was proposing here. I held his coat. She is thinking about it. Walter.',
-    dumbo: 'Dear Nell. A man offered to sell me this bridge. I asked to see the lock. Walter.',
+    brooklynBridge: 'Dear Nell. A man offered to sell me this bridge. I asked to see the lock. Walter.',
     grandCentral: 'Dear Nell. Went to look at the trains. Did not take one. Is it soup tomorrow? Walter.',
     library: 'Dear Nell. Millions of books. I asked for one on locks. They had heard of me. Walter.',
     timesSquare: 'Dear Nell. Too loud to write. WALTER.',
@@ -73,8 +73,9 @@
   }
   X.WHERE = {
     flatiron: 'Postcard: the Flatiron, seen from the north. Take the same picture with your phone. The card shows when the camera is up.', washingtonArch: 'Next postcard: the arch in Washington Square.', bethesda: 'Next postcard: the angel in Central Park. The one on the fountain.', bowBridge: 'Next postcard: Bow Bridge, across the water.',
-    dumbo: 'Next postcard: Dumbo, in Brooklyn. The bridge between the brick walls. He called it a trip abroad.', grandCentral: 'Next postcard: Grand Central, from the street.', library: 'Next postcard: the library with the lions.', timesSquare: 'Next postcard: Times Square. He hated it there.', guggenheim: 'Next postcard: the museum that looks like a cup.', columbusCircle: 'Next postcard: Columbus Circle.', rockefeller: 'Next postcard: Rockefeller Center.', diner: 'Last one in the box, hon. I know where that is. So do you.'
+    brooklynBridge: 'Next postcard: the Brooklyn Bridge, from below, on our side. He never saw the point of the other side.', grandCentral: 'Next postcard: Grand Central, from the street.', library: 'Next postcard: the library with the lions.', timesSquare: 'Next postcard: Times Square. He hated it there.', guggenheim: 'Next postcard: the museum that looks like a cup.', columbusCircle: 'Next postcard: Columbus Circle.', rockefeller: 'Next postcard: Rockefeller Center.', diner: 'Last one in the box, hon. I know where that is. So do you.'
   };
+  X.next = function () { wait = 0; };   // (the next card is asked for now)
   X.step = function (dt) {
     if (hush) return; if (!open()) { corner(false); return; } if (!free()) { corner(false); return; } var c = RP.Phone && RP.Phone.cam;
     if (!told) { if (RP.Police && RP.Police.level > 0) return; wait -= dt; if (wait <= 0 && !T.busy()) ask(); return; }

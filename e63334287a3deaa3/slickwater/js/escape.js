@@ -19,7 +19,7 @@
 
   // ------------------------------------------------------------------ finding them
   var own = {};
-  E.put = function (o) { var s = o.w / 3.9, v = o.v || 1, n = o.Y.length; own[o.x.toFixed(1) + ',' + o.z.toFixed(1)] = o.Y.map(function (y, i) { return { q: i === n - 1 ? 1 : i ? 0 : 2, x: o.x, y: y, z: o.z, yaw: o.yaw, s: s, v: v, c: o.c || 2105376 }; }); };
+  E.put = function (o) { var s = o.w / 3.9, v = o.v || 1, n = o.Y.length; own[o.x.toFixed(1) + ',' + o.z.toFixed(1)] = o.Y.map(function (y, i) { return { q: i === n - 1 ? 1 : i ? 0 : 2, x: o.x, y: y, z: o.z, yaw: o.yaw, s: s, v: v, c: o.c || 2105376, drop: o.drop, cor: o.cor }; }); };
   function scan(x, z) {
     var P = RP.Pool, k; if (!P || !P.near || !P.id) return; if (!ids) { ids = [P.id.fe0, P.id.fe1, P.id.fe2, P.id.cor0, P.id.cor1]; if (ids[0] == null) { ids = null; return; } }
     var by = {}, cor = [];
@@ -53,8 +53,9 @@
       if (i < n - 1) { var a0 = x0 + 0.45 * s, h = e.Y[i + 1] - y, m = 6; for (j = 0; j < m; j++) box(a0 + (end - a0) * j / m, a0 + (end - a0) * (j + 1) / m, 0.06, in0, Math.max(y, y + h * j / m - 0.06), y + h * (j + 1) / m, { ramp: [y + h * j / m, y + h * (j + 1) / m] }); for (j = 0; j < m; j++) box(a0 + (end - a0) * j / m, a0 + (end - a0) * (j + 1) / m, in0 - 0.02, in0 + 0.02, y + h * j / m, y + h * (j + 0.5) / m + 0.85); }
     }
     // a cornice over the top floor: the ladder leads out round it
+    if (a.cor > top) e.cor = a.cor;
     for (i = 0; i < cor.length; i += 3) { var dx = cor[i] - e.x, dz = cor[i + 2] - e.z; if (Math.abs(dx * e.N.x + dz * e.N.z) < 0.4 && Math.abs(dx * e.X.x + dz * e.X.z) < 3 && cor[i + 1] > top) { e.cor = cor[i + 1]; break; } }
-    e.down = { e: e, u: x0 + 0.42 * s, o: d + 0.06, y0: e.Y[0] - 2.35 * v, y1: e.Y[0] + 0.95 * v, step: 0.31 * v, street: true };
+    e.down = { e: e, u: x0 + 0.42 * s, o: d + 0.06, y0: e.Y[0] - (a.drop || 2.35 * v), y1: e.Y[0] + 0.95 * v, step: 0.31 * v, street: true };
     e.up = { e: e, u: x1 - 0.55 * s, o: 0.16 * s, y0: top, y1: top + 3.9 * v, step: 0.31 * v, roof: true };
     if (e.up.y1 < e.edge - 0.5) { e.mesh = longer(e, e.up, e.edge + 0.1); e.up.y1 = e.edge; }
     seen[k] = e; E.list.push(e);
