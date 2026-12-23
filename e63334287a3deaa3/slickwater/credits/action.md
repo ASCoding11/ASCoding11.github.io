@@ -165,4 +165,3 @@ Corners where nothing gives cover within four steps on three sides or more (`tes
 - Windows, partitions and door panes in a room crack, go on the third round (or one heavy and one more), and let the next round through, for guards too. Teeth stay round the frame, except on a door, which swings. The glass is whole again when the room is next loaded. Mirrors and cooler doors that are not glass quads stay; the cases of js/rooms/rob.js break as before.
 - What is painted or hung on a pane (a poster, a neon sign) stays where it was when the pane has gone. The hole is for rounds only: nobody climbs through yet.
 - The event is `broke` with kind `pane`, not `glass`: js/rooms/auction.js takes any `glass` for the gull's case.
-- Found on the way: the lobby of the Hale Meridian didn't load at all, because the numbers of its landmark's mesh are thrown away once they are on the graphics card. js/city/landmarks.js keeps them now for a landmark with a room in it.

@@ -102,10 +102,9 @@
   // ------------------------------------------------------------------ on a car: where the round meets the bodywork itself, not the box round it
   var _inv = new T.Matrix4(), _o = new T.Vector3(), _d = new T.Vector3(), budget = 0;
   function onCar(h, hx, hy, hz, dx, dy, dz, size) {
-    var O = RP.Cars.O; if (!O || !h || h.lvl > 3 || budget <= 0 || !O.getGeometryRangeAt) return false; budget--;
-    var id = O.getGeometryIdAt(h.i), q = O.getGeometryRangeAt(id), P = O.geometry.attributes.position.array, X = O.geometry.index.array; if (!q) return false;     // (numbers as they are stored: 1 / 4096 m)
-    _inv.copy(h.m).invert(); _o.set(hx - dx * 0.4, hy - dy * 0.4, hz - dz * 0.4).applyMatrix4(_inv).multiplyScalar(4096); _d.set(dx, dy, dz).transformDirection(_inv); var ox = _o.x, oy = _o.y, oz = _o.z, ex = _d.x, ey = _d.y, ez = _d.z, bt = 1.9 * 4096, bx = 0, by = 0, bz = 0, e = q.start + q.count;
-    for (var i = q.start; i < e; i += 3) {
+    var q = budget > 0 && h && RP.Cars.skin(h); if (!q) return false; budget--; var P = q.P, X = q.X;     // (numbers as they are stored: 1 / 4096 m)
+    _inv.copy(h.m).invert(); _o.set(hx - dx * 0.4, hy - dy * 0.4, hz - dz * 0.4).applyMatrix4(_inv).multiplyScalar(4096); _d.set(dx, dy, dz).transformDirection(_inv); var ox = _o.x, oy = _o.y, oz = _o.z, ex = _d.x, ey = _d.y, ez = _d.z, bt = 1.9 * 4096, bx = 0, by = 0, bz = 0, e = X.length;
+    for (var i = 0; i < e; i += 3) {
       var a = X[i] * 3, b = X[i + 1] * 3, c = X[i + 2] * 3, ax = P[a], ay = P[a + 1], az = P[a + 2], ux = P[b] - ax, uy = P[b + 1] - ay, uz = P[b + 2] - az, vx = P[c] - ax, vy = P[c + 1] - ay, vz = P[c + 2] - az, px = ey * vz - ez * vy, py = ez * vx - ex * vz, pz = ex * vy - ey * vx, det = ux * px + uy * py + uz * pz;
       if (det > -1e-3 && det < 1e-3) continue; var tx = ox - ax, ty = oy - ay, tz = oz - az, iu = (tx * px + ty * py + tz * pz) / det; if (iu < 0 || iu > 1) continue; var qx = ty * uz - tz * uy, qy = tz * ux - tx * uz, qz = tx * uy - ty * ux, iv = (ex * qx + ey * qy + ez * qz) / det; if (iv < 0 || iu + iv > 1) continue;
       var t = (vx * qx + vy * qy + vz * qz) / det; if (t > 0 && t < bt) { bt = t; bx = uy * vz - uz * vy; by = uz * vx - ux * vz; bz = ux * vy - uy * vx; }

@@ -38,9 +38,14 @@
     F.water = Math.max(w > 4 ? 0.35 : 0, near_);
     // the highway along the river
     F.drive = 0; if (R && R.near && (F.water > 0.1 || x > 1500 || x < -900)) { L = R.near(x, z, 110); for (i = 0; i < L.length; i++) if (ROAD.test(L[i].e.name || '')) F.drive = Math.max(F.drive, 1 - sm(12, 110, Math.sqrt(L[i].d2))); F.drive *= 0.35 + 0.65 * Math.min(1, day(h, 2)); }
-    F.high = sm(18, 90, y); sign(F); if (F.sign && F.inPark < 0.5) { P *= F.sign.k[0]; T *= F.sign.k[1]; } F.under = A.under(x, y, z) ? 1 : 0; if (F.cables) P = 0; F.kind = A.indoor || y < -4 ? S.known(x, y, z) : null; F.room = F.kind === 'station' ? 'tunnel' : A.indoor ? (F.kind && F.kind !== 'room' || !F.kind && A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(75, 150, Math.hypot(x - 458, z - 5628));          // (the memorial at the World Trade Center: the city steps back there)
-    F.people = Math.max(P * day(h, 1), late * 0.62) * (1 - F.rain * 0.65) * (1 - F.inPark * 0.75) * (1 - fear); F.cars = T * day(h, 2) * (1 - F.inPark * 0.8); S.last = F; return F;
+    F.high = sm(18, 90, y); F.x = x; F.z = z; sign(F); if (F.sign && F.inPark < 0.5) { P *= F.sign.k[0]; T *= F.sign.k[1]; } F.under = A.under(x, y, z) ? 1 : 0; if (F.cables) P = 0; F.kind = A.indoor || y < -4 ? S.known(x, y, z) : null; F.room = F.kind === 'station' ? 'tunnel' : A.indoor ? (F.kind && F.kind !== 'room' || !F.kind && A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(75, 150, Math.hypot(x - 458, z - 5628));          // (the memorial at the World Trade Center: the city steps back there)
+    F.show = show(x, z, h); F.people = Math.max(P * day(h, 1), late * 0.62, F.show * 1.2) * (1 - F.rain * 0.65) * (1 - F.inPark * 0.75) * (1 - fear); F.cars = T * day(h, 2) * (1 - F.inPark * 0.8); S.last = F; return F;
   };
+  // the theatres, West 44th to 48th between Seventh and Eighth: everybody arrives at once for the curtain at eight and is let out at half past ten; matinees on Wednesday and Saturday; dark on Monday
+  function show(x, z, h) {
+    if (x < -285 || x > 12 || z < -275 || z > 100) return 0; var d = RP.Clock ? RP.Clock.day % 7 : 3, m = 99, i; if (d === 1) return 0; for (i = 0; i < 5; i++) m = Math.min(m, Math.abs(z - 72 + i * 79.3));
+    var k = d === 0 ? Math.max(hump(h, 14.7, 0.75), hump(h, 17.6, 0.6)) : Math.max(hump(h, 19.75, 0.8), hump(h, 22.55, 0.6), d === 3 || d === 6 ? Math.max(hump(h, 13.75, 0.7), hump(h, 16.6, 0.6)) * 0.85 : 0); return k * (1 - 0.65 * sm(12, 32, m));
+  }
   function hump(h, at, wide) { var d = Math.abs(h - at); return d >= wide ? 0 : 0.5 + 0.5 * Math.cos(Math.PI * d / wide); }
   var ROAD = /F ?D ?R|Franklin D|Henry Hudson|West Side Hwy|West St|Harlem River Dr|South St|^12 Av/i;
   // district -> [whose it is (also which passers-by: js/passers.js), how much of a market]
@@ -73,7 +78,7 @@
   }, PLACE = { rolldown: 1, kids: 1, hoof: 1, chess: 1, 'bell.small': 1, peal: 1, gull: 1, creak: 1, halyard: 1 }, sg = { bar: 0 };      // (PLACE: js/placesound.js looks after their files)
   function within(h, a, b) { return a <= b ? h >= a && h < b : h >= a || h < b; }
   // how loud each of its backgrounds is just now, coming up and going down over half an hour
-  function sign(f) { var q = SIGN[f.zone], i, b, h = f.h; for (i in sg) sg[i] = 0; f.sign = q || null; if (!q) return; for (i = 0; i < q.beds.length; i++) { b = q.beds[i]; if (b[4] === 'market' && !(RP.Clock && { 1: 1, 3: 1, 5: 1, 6: 1 }[RP.Clock.day % 7])) continue; if (b[1] === 0 && b[2] === 24) sg[b[0]] = b[3]; else if (within(h, b[1], b[2])) sg[b[0]] = b[3] * Math.min(1, 0.15 + Math.min((h - b[1] + 24) % 24, (b[2] - h + 24) % 24) * 2); } }
+  function sign(f) { var q = SIGN[f.zone], i, b, h = f.h; for (i in sg) sg[i] = 0; if ((b = show(f.x, f.z, h)) > 0) { sg.lunch = b * 0.6; sg.shoes = b * 0.4; } f.sign = q || null; if (!q) return; for (i = 0; i < q.beds.length; i++) { b = q.beds[i]; if (b[4] === 'market' && !(RP.Clock && { 1: 1, 3: 1, 5: 1, 6: 1 }[RP.Clock.day % 7])) continue; if (b[1] === 0 && b[2] === 24) sg[b[0]] = b[3]; else if (within(h, b[1], b[2])) sg[b[0]] = b[3] * Math.min(1, 0.15 + Math.min((h - b[1] + 24) % 24, (b[2] - h + 24) % 24) * 2); } }
   // rooms people know, by what they are called (RP.Rooms' id, or the name of an indoor zone in RP.W): which echo (RP.Audio SPACE), which background, and what is heard now and then:
   // [clip, how many an hour, how near, how far, loudness]
   var KNOWN = S.KNOWN = [
@@ -138,6 +143,7 @@
       a = Math.random() * 6.283; d = e[4] + Math.random() * (e[5] - e[4]); _p.x = x + Math.cos(a) * d; _p.z = z + Math.sin(a) * d; _p.y = e[0] === 'flag' || e[0] === 'peal' || e[0] === 'bell.small' ? 14 : e[0] === 'step.heel' ? 0.1 : 1.4;
       if (A.play(e[0], { pos: _p, gain: e[6] * (f.car ? 0.6 : 1), bus: 'amb', ref: Math.max(3, e[4] * 0.7), roll: 0.9, far: 400, rev: 0.6, prio: 0, wall: false, vary: 0.06 })) { S.events++; S.hush = e[0] === 'step.heel' || e[0] === 'chess' ? 0.5 : 1.2; } break;
     }
+    if (f.show > 0.25 && !(S.hush > 0) && !f.room && Math.random() < f.show * 0.09 * dt) { a = Math.random() * 6.283; d = 12 + Math.random() * 45; _p.x = x + Math.cos(a) * d; _p.y = 1.4; _p.z = z + Math.sin(a) * d; if (A.play(Math.random() < 0.65 ? 'horn' : 'step.heel', { pos: _p, gain: 0.36, bus: 'amb', ref: 10, roll: 0.9, far: 200, rev: 0.6, prio: 0, wall: false, vary: 0.1 })) { S.events++; S.hush = 1; } }      // (every cab in town, all at once)
     trains(f, x, y, z, dt);
   }
   // the subway: under the nearest of the city's 2,900 real gratings, clearer the nearer you stand; or felt near a station's stairs; and loud on a platform

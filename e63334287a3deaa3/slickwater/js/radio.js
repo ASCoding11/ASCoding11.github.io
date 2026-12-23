@@ -56,7 +56,7 @@
     var i = s.item, at = Math.max(0, T - s.t); if (i.song && i.d - at < 25 && level > 0) fetchTalk(S[R.station].ads);      // (the adverts are only fetched when one is near)
     if (cur === i) { if (i.song && !el.seeking && el.readyState > 2 && Math.abs(el.currentTime - at) > 1.5) s.t = T - el.currentTime; return; }      // (a slow line, or a server that can't jump into a file: the station waits for its song)
     hush(); cur = i; if (i.song) { var v = A.index().songs[i.song]; el.src = A.base + i.song + '.mp3?v=' + (v ? v[1] : 0); el.onloadedmetadata = function () { if (cur === i) { var a = T - s.t; if (a > 0.4) el.currentTime = Math.min(a, i.d - 0.5); } }; go(); }
-    else if (i.say) { var c = A.clips[i.say]; if (!c) { fetchTalk(i.say.split('.')[1]); cur = null; return; } c = c[0]; if (at > c.d) return; talk = A.ctx.createBufferSource(); talk.buffer = c.b; talk.connect(speech); talk.start(0, c.t + at, c.d - at); }
+    else if (i.say) { var c = A.clips[i.say]; if (!c) { fetchTalk(i.say.split('.')[1]); cur = null; return; } c = c[0]; if (at > c.d) return; talk = A.track(i.say, speech, { from: at }); }
     if (level > 0.5) { label(); if (at < 2 && i.song && shown < T) show(3.2); }
   }
   function fetchTalk(k) { if (loading[k] || A.has(lines(k)[0])) return; loading[k] = 1; A.load(['talk.' + k]).then(function () { loading[k] = 0; }); }

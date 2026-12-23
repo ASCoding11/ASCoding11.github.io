@@ -13,3 +13,10 @@
 | The land beyond the map: borough outlines and tall buildings of Harlem, the Bronx, Queens and Brooklyn (`tools/landmarks/beyond.py`) | [NYC Open Data](https://opendata.cityofnewyork.us/) | free to use |
 | The shore of New Jersey and Staten Island | US Census Bureau, cartographic boundary files 2023 | public domain |
 | Stone, brick, metal and roof surfaces | the scans in `assets/tex` (see the Light part's credits) | CC0 |
+
+**The West Side's ordinary buildings, 34th to 59th Street** (`js/city/landmarks/midwest-rows.js`, `midwest-blocks.js`, made by `tools/landmarks/westrows.py`): class, year, floors and address from the City's tax lots (PLUTO, NYC Open Data 64uk-42ks); outline, height and colour from our own tiles. Style, trim, fire stairs and shops are our own guess at what is usual for the kind and year, not a record of each house.
+
+**From the government's aerial photos** (NAIP, USDA, flights of 2019, 2022 and 2023, public domain; read with `tools/photos/air.py`, no picture in the repo):
+- The apartment houses, pavilions and fountain of Worldwide Plaza, 49th to 50th Street (`midwest7.js`): colour, cream stripes, terraces, the green pyramids and the fountain's place compared by eye with the 2022 and 2023 flights; windows, shops, doors, the garden's planters and the fountain's height are our guess.
+- Roofs of the West Side's ordinary buildings, 34th to 59th Street (`midwest-blocks.js`): kind and colour as in our tiles. Compared by script with the 2023 flight on 2,153 roofs of the area, lightness agrees at 0.77 (1 would be perfect).
+- Their wall colours are NOT corrected from the photos: on these streets the flights show a front with 0.5 to 0.7 pixels for a metre of height, and two flights disagree about the same front's colour (0.1 for hue, 0.4 for lightness). They stay as our tiles have them.

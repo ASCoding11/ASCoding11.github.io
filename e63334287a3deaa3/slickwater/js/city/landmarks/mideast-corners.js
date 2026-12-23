@@ -63,4 +63,12 @@
       for (y = 0; y < 44; y += 2.2) k.box(-20.4, -10, 0.1, 1.8, y, y + 0.1, 'coCr'); [-10.9, -9.1].forEach(function (z) { k.box(-20.4, z, 0.14, 0.14, 0, 45, 'coCr'); }); k.box(-21.4, -10, 1.7, 3, 22, 24.8, 'coNt'); [-20, 18].forEach(function (z) { k.box(-22.56, z, 0.1, 6, 0.1, 3.1, 'coCr'); for (i = 0; i < 6; i++) k.box(-22.64, z - 2.5 + i, 0.04, 0.5, 0.3, 2.9, i & 1 ? 'coNt' : 'coPl'); });
       for (i = 0; i < 9; i++) k.box(-14 + (i % 3) * 0.5, 14 + (i % 2) * 0.3, 0.3, 9, (N - 2) * FH + 0.3 + Math.floor(i / 3) * 0.32, (N - 2) * FH + 0.6 + Math.floor(i / 3) * 0.32, 'coFe'); k.box(12, -20, 6, 2.5, (N - 2) * FH + 0.3, (N - 2) * FH + 2.9, 'coPl'); k.at();
     } });
+
+  // ------------------------------------------------------------------ 815 Second Avenue (1963), the church's headquarters: thin vaults over its entrance, gold mosaic on their undersides, and the chapel's coloured glass on the street
+  S('coGo', { kind: 0, tex: 'stucco', wall: '#c99a35', rough: 0.3, metal: 0.6, grit: 0.8 }); S('coCh', { kind: 0, tex: 'stucco', wall: '#c9c4b8', rough: 0.85 }); ['#571d24', '#1b2c55', '#7d5f24', '#23443a', '#2a3f6b'].forEach(function (c, i) { S('coGl' + i, { kind: 0, tex: 'stucco', wall: c, rough: 0.2, metal: 0.1, grit: 0.1 }); });
+  L.add('chapel815', { x: 1407, z: 123, near: 140, local: true, shell: function () {}, detail: function (k) {
+    E.front(k, 'e', 1406.02, 123); var i, j, r = RP.M.rng(815); for (i = 0; i < 4; i++) { var c = -7.2 + i * 4.8; for (j = 0; j < 8; j++) { var a = PI * j / 8, b = PI * (j + 1) / 8, A = [c + Math.cos(a) * 2.3, 3.5 + Math.sin(a) * 1.5], B = [c + Math.cos(b) * 2.3, 3.5 + Math.sin(b) * 1.5]; k.quad([A[0], A[1], 0.1], [A[0], A[1], 3], [B[0], B[1], 3], [B[0], B[1], 0.1], 'coGo', P0); k.quad([A[0], A[1] + 0.16, 3], [A[0], A[1] + 0.16, 0.1], [B[0], B[1] + 0.16, 0.1], [B[0], B[1] + 0.16, 3], 'coCh', P0); k.quad([A[0], A[1], 3], [A[0], A[1] + 0.16, 3], [B[0], B[1] + 0.16, 3], [B[0], B[1], 3], 'coCh', P0); } }
+    for (i = 0; i < 5; i++) k.box(-9.6 + i * 4.8, 2.9, 0.24, 0.24, 0, 3.6, 'coCh', P0);
+    for (i = 0; i < 4; i++) { var x = -7.2 + i * 4.8; if (i === 1) { E.doors(k, x, 3, 2.9, 'glassDoor', 0.2); continue; } k.box(x, 0.16, 3.9, 0.08, 0.5, 3.4, 'coDk'); var u = x - 1.85; while (u < x + 1.7) { var w = Math.min(0.16 + r() * 0.24, x + 1.85 - u), y = 0.58; while (y < 3.2) { var h = Math.min(0.2 + r() * 0.5, 3.32 - y); k.quad([u, y, 0.22], [u + w, y, 0.22], [u + w, y + h, 0.22], [u, y + h, 0.22], 'coGl' + Math.floor(r() * 5), P0); y += h + 0.04; } u += w + 0.04; } } k.at();
+  } });
 })();

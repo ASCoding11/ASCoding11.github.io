@@ -54,6 +54,7 @@
   }
 
   X.step = function (dt) {
+    if (fled.length) out(dt);
     var L = RP.Traffic && RP.Traffic.cars, i; if (!L || !RP.City || !RP.City.tiles) return;
     if (++tick % 12 === 0) for (i = 0; i < L.length; i++) if (L[i].kind === 'bus') { keep(L[i]); look(L[i]); }
     for (i = X.at.length - 1; i >= 0; i--) {
@@ -95,6 +96,11 @@
     if (n) { var u = matIn.uniforms, N = RP.night || 0; u.uL.value.setScalar(0.1 + 0.55 * (1 - N)); u.uI.value = 0.10 + 0.25 * N; }
     for (; n < pool.length; n++) pool[n].visible = false;
   };
-  X.clear = function () { X.at.forEach(function (o) { if (!o.props) delete o.v.props; }); X.at.length = 0; X.frame(); };
+  // somebody takes the bus: those who ride in it come out by both doors, one after the other, and run
+  var fled = []; function flee(v, pos) { if (!(v.ride >= 0) || !RP.Peds || !RP.Peds.add) return; fled.push({ v: v, n: Math.min(RP.R.qname === 'low' ? 4 : 7, 2 + v.ride * 2), t: 0.2, pos: { x: pos.x, y: pos.y, z: pos.z }, k: 0 }); v.ride = -1; }
+  RP.on('crime', function (e) { if (e.kind === 'carjack' && e.vehicle && (e.vehicle.type === 'bus' || e.vehicle.type === 'topdeck')) flee(e.vehicle, e.pos || e.vehicle.pos); });
+  function out(dt) { for (var i = fled.length - 1; i >= 0; i--) { var f = fled[i]; if ((f.t -= dt) > 0) continue; if (!f.n-- || RP.Vehicles.list.indexOf(f.v) < 0 || Math.abs(f.v.v) > 2.5) { fled.splice(i, 1); continue; } f.t = 0.35 + Math.random() * 0.4; door(f.v, f.k++ % 2, _a, 0.05); var m = RP.Peds.add({ x: _a.x, y: RP.W.ground(_a.x, _a.z, _a.y + 1.2).y, z: _a.z, yaw: f.v.yaw - Math.PI / 2 }, { mood: 'run', at: f.pos }); if (m) X.fled = (X.fled || 0) + 1; if (m && m.scare) m.scare(f.pos, 4); } }
+
+  X.clear = function () { fled.length = 0;  X.at.forEach(function (o) { if (!o.props) delete o.v.props; }); X.at.length = 0; X.frame(); };
   RP.sys.add('stops', { order: 41, step: X.step, frame: X.frame, clear: X.clear });
 })();

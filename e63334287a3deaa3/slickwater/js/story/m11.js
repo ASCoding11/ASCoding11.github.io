@@ -67,7 +67,7 @@
           K.gone(mm, 'stroud'); if (mm.retry) { K.be('mara', sp('far', 56, -9)); mm.across = true; } fenn(mm, sp('far', 54, -9)); K.dark(0); K.say(mm, mm.across ? 'across' : 'late');
           for (var k in mm.men) if (k[0] === 'p') { K.gone(mm, k); } if (!mm.across) [0, 1, 2].forEach(function (i) { var g = K.guard(mm, 'late' + i, sp('late' + i, 40 - i * 2, 4 + i)); if (g && RP.AI.alertGuard && RP.G.player.pos.clone) RP.AI.alertGuard(g, RP.G.player.pos, false); });
         },
-        check: function (mm, dt) { K.along(mm, 'fenn', dt, 2); K.fill(mm, dt, 5, mm.said.tunnel1 ? 'tunnel2' : 'tunnel1'); return K.near(K.curb(NEXT), 9) && !T.busy(1); } },
+        check: function (mm, dt) { K.along(mm, 'fenn', dt, 2); K.fill(mm, dt, 5, mm.said.tunnel1 ? 'tunnel2' : 'tunnel1'); if (!K.near(K.curb(NEXT), 14)) return false; T.hush(); return true; } },   // (what they say about the train belongs in the tunnel: up in the street it is over)
 
       { id: 'end', text: '',
         enter: function (mm) { for (var k in mm.men) if (mm.men[k].foe) K.gone(mm, k); mm.took = mm.t; K.face(K.person(mm, 'jonah', K.by(K.curb(NEXT), 2, 1.5))); K.person(mm, 'someone', K.by(K.curb(NEXT), -2, 2.5), 'guest'); K.say(mm, 'end', { then: function () { mm.over = true; T.save('partner'); T.save('tenpast'); } }); },

@@ -14,6 +14,10 @@
   function kind(t, x, z) { var i = Math.floor((x - t.x0) * 2), j = Math.floor((z - t.z0) * 2); if (i < 0 || j < 0 || i > 511 || j > 511) return C.at(x, z) ? C.kind(x, z) : 0; return t.h[(j >> 1) * 256 + (i >> 1)] > 64 ? 254 : t.kinds[j * 512 + i]; }
   function parks(t) { var l = [], k, p, b; for (k in RP.Parks.by) { p = RP.Parks.by[k]; b = p.b; if (b[0] < t.x0 + 256 && b[2] > t.x0 && b[1] < t.z0 + 256 && b[3] > t.z0) l.push(p); } return l; }
 
+  // a ladder down the bulkhead: its rails 0.3 m out from the wall (z = 0, the river at +z), bent over the top; y = 0 is the walk
+  var mk = Y.make, YL = [0.62, 0.36, 0.03], RS = [0.10, 0.07, 0.05];
+  mk.def('quayladder', [0, 1].map(function (d) { return function (g) { var i, n = d ? 3 : 6; [-0.24, 0.24].forEach(function (x) { mk.bar(g, [x, -3.4, 0.3], [x, 0.1, 0.3], 0.03, n, RS, 'dull'); mk.bar(g, [x, 0.1, 0.3], [x, 0.42, 0.16], 0.03, n, YL, 'paint'); mk.bar(g, [x, 0.42, 0.16], [x, 0.36, -0.3], 0.03, n, YL, 'paint'); mk.bar(g, [x, 0.36, -0.3], [x, 0, -0.4], 0.03, n, YL, 'paint'); [-0.35, -1.7].forEach(function (y) { mk.bar(g, [x, y, 0.3], [x, y, -0.45], 0.022, 3, RS, 'dull'); }); }); for (i = 0; i < 11; i++) mk.bar(g, [-0.24, -0.1 - i * 0.3, 0.3], [0.24, -0.1 - i * 0.3, 0.3], 0.018, d ? 3 : 5, i < 1 ? YL : RS, 'dull'); }; }), [30, 170], { rad: 2, cy: -1.4, cast: -1 });
+
   // ------------------------------------------------------------------ a tile's work, a little a frame
   function* plan(o) {
     var t = o.t, A = [], X, Z, i, k, n;
@@ -30,7 +34,7 @@
     for (k in t.props) { if (+k > 16 && +k < 23) continue; var B = t.props[k]; for (i = 0; i < B.length; i += 6) put(B[i], B[i + 2], +k === 3 ? 2.2 : 0.7); } yield;
     var box = function (b) { if (b.y0 > 2.2 || b.y1 < 0.3 || b.x < t.x0 - 40 || b.x > t.x0 + 296 || b.z < t.z0 - 40 || b.z > t.z0 + 296) return; W.push([b.x, b.z, Math.cos(b.yaw || 0), Math.sin(b.yaw || 0), b.hx, b.hz]); };
     o.parks.forEach(function (p) { (p.cells || []).forEach(function (c) { c.b.forEach(box); }); }); yield;
-    (RP.Landmarks && RP.Landmarks.list || []).forEach(function (l) { if (l.boxes && Math.abs(l.x - t.x0 - 128) < 260 && Math.abs(l.z - t.z0 - 128) < 260) l.boxes.forEach(box); }); yield;
+    (RP.Landmarks ? RP.Landmarks.housesBy(t.x0 + 128, t.z0 + 128, 368) : []).forEach(function (l) { if (l.boxes && Math.abs(l.x - t.x0 - 128) < 260 && Math.abs(l.z - t.z0 - 128) < 260) l.boxes.forEach(box); }); yield;
     var KEEP = RP.Yards && RP.Yards.keep || [], L = o.L, S = o.S;
     function free(x, z, r) {
       if (x < t.x0 || z < t.z0 || x >= t.x0 + 256 || z >= t.z0 + 256) return false; var a, b, q, i, k, u, v; for (i = 0; i < 5; i++) { u = x + (i === 1 ? r : i === 2 ? -r : 0) * 0.8; v = z + (i === 3 ? r : i === 4 ? -r : 0) * 0.8; if (!PAVED[kind(t, u, v)]) return false; }
@@ -47,7 +51,7 @@
         Q.push(x, z); if (share && hash(x, z) > share) continue; put(x, z, r); PUT[what](L, S, x, z, Math.atan2(a[2], a[3]), o); o.put.push([what, x, z]);
       }
     }
-    yield* pass('lamp', 24, 0.2, 3, 0.5, 0); yield* pass('ring', 75, -1.3, 3, 0.2, 0); yield* pass('viewer', 64, -0.7, 5, 0.5, 2); yield* pass('bin', 34, 0.3, 4, 0.5, 1.2); yield* pass('bench', 6.5, 0, 5, 1.0, 0, 0.86);
+    yield* pass('lamp', 24, 0.2, 3, 0.5, 0); yield* pass('ring', 75, -1.3, 3, 0.2, 0); yield* pass('ladder', 58, -1.3, 3, 0.2, 9); yield* pass('viewer', 64, -0.7, 5, 0.5, 2); yield* pass('bin', 34, 0.3, 4, 0.5, 1.2); yield* pass('bench', 6.5, 0, 5, 1.0, 0, 0.86);
     yield* pass('lamp', 26, 8.5, 13, 0.5, 5); yield* pass('tree', 11, 9.5, 15, 1.3, 0); yield* pass('planter', 13, 7, 11, 1.4, 0); yield* pass('bench', 8, 11.8, 17, 1.0, 0, 0.7);
     yield* pass('tree', 12, 18.5, 23, 1.3, 5); yield* pass('lamp', 28, 16, 21, 0.5, 0);   // (a second row on the widest squares)
   }
@@ -57,6 +61,7 @@
     bin: function (L, S, x, z, yaw) { add(L, S, 'basket', x, z, 0, 1, 0.28, 0.28, 0.86, 'metal'); },
     bench: function (L, S, x, z, yaw, o) { add(L, S, 'parkbench', x, z, yaw, 0.9, 1.02, 0.27, 0.6, 'wood'); var p = RP.Parks.at(x, z); if (p && p.seats) p.seats.push([x, 0.15, z, yaw]); },
     tree: function (L, S, x, z) { var k = TREES[Math.floor(hash(x, z) * 5)], H = RP.Flora.KIND[k].H * (0.42 + hash(z, x) * 0.3); L.add('pzpit', x, z, 0); RP.Flora.addTree(S, k, x, 0.13, z, hash(x + 1, z) * 6.28, H); L.solid({ x: x, z: z, hx: 0.013 * H, hz: 0.013 * H, y1: 3.2, mat: 'wood', cover: true }); },
+    ladder: function (L, S, x, z, yaw) { x += Math.sin(yaw) * 0.95; z += Math.cos(yaw) * 0.95; L.add('quayladder', x, z, yaw, { y: 0.15 - C.floor(x, z), solid: false }); },
     ring: function (L, S, x, z, yaw) { L.add('ring', x, z, yaw + PI); }, viewer: function (L, S, x, z, yaw) { L.add('viewer', x, z, yaw); },
     planter: function (L, S, x, z, yaw) { var c = Math.cos(yaw), s = Math.sin(yaw); L.add('planter', x, z, yaw, { s: 1.05 }); L.add('bush', x - c * 0.6, z + s * 0.6, x, { y: 0.3, s: 0.75 }); L.add('bedYellow', x + c * 0.5, z - s * 0.5, z, { y: 0.3, s: 0.7 }); }
   };
