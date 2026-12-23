@@ -4,7 +4,7 @@
    the map's list in two languages on small phones, and what it costs to draw. */
 const { open } = require('./bot.js');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; return c; };
-const DONE = { 'borrowed-time': { done: true, best: 90 } }, SAVE = (f, more) => Object.assign({ v: 1, cash: 500, missions: DONE, hints: Object.assign({ move: 1, jobs: 1, heat: 1, search: 1, drive: 1, map: 1, camera: 1, wreck: 1, radio: 1 }, f === undefined ? {} : { finds: f }) }, more);
+const DONE = { 'borrowed-time': { done: true, best: 90 } }, SAVE = (f, more) => Object.assign({ v: 1, cash: 500, missions: DONE, gold: { 'borrowed-time': 1 }, hints: Object.assign({ move: 1, jobs: 1, heat: 1, search: 1, drive: 1, map: 1, camera: 1, wreck: 1, radio: 1 }, f === undefined ? {} : { finds: f }) }, more);
 (async () => {
   const o = await open({ q: 'low', save: SAVE() }), p = o.p, b = o.b;
   // ---- 1. where things stand
