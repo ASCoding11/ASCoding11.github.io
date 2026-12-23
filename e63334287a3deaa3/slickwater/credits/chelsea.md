@@ -1,0 +1,15 @@
+# Chelsea, Flatiron, Union Square, Gramercy, Herald Square, Kips Bay: notes and credits
+
+The buildings in `js/city/landmarks/chelsea*.js` are made in code. Nothing was downloaded into the game: no models, pictures, textures or fonts.
+
+## What was measured, and from what
+
+- **Outlines and heights:** the city's own building footprints and 3D building model (NYC Open Data), as they are in this game's tiles (`assets/city/t/`), read with `tools/landmarks/sect.py`. The outlines of Stuyvesant Town and Peter Cooper Village in `chelsea-east.js`, and of Penn South in `chelsea-more.js`, are those footprints, rounded to half a metre.
+- **Roofs, courts, chimneys:** New York State's aerial photograph of 2024 (NYS GIS Program Office), looked at with `tools/landmarks/aerial.py`. The power station's stacks were measured by their shadows (about 115 m), so they may be several metres out.
+- **Fronts:** photographs on Wikimedia Commons, only looked at, to see how many bays, what stone, where the sign hangs. None is copied. For a few buildings no photograph was found and the front is from general knowledge: the arts club, 36 Gramercy Park East, St George's, the power station, the road front of Pier 57, the vertical campus on Lexington Avenue, Penn South's balconies, and St Francis Xavier.
+
+No Google Maps, Street View or Google 3D buildings were used.
+
+## Names
+
+Public buildings, churches, streets and historic names are real. Shops, hotels, bars and companies have names of our own (DAISY'S, CHELSIE, NEW YORKISH, THE REJOYCE, UMPIRE DINER, PEAT'S TAVERN and others), and no real logo or slogan is used.

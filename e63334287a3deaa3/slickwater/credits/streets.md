@@ -4,5 +4,13 @@ Trees, plants, street furniture and the parks are our own work, built in code. T
 
 - **ambientCG** (Lennart Demes), https://ambientcg.com/ , CC0: LeafSet001, 002, 004, 010, 013, 014, 016, 017, 018, 019, 020, 024, 029 and Foliage001, 002, 004, 006, 008. Cut apart, dyed and put together again as sprays of leaves by `tools/streets/leaves.py` (`assets/streets/leaves.*.webp`). Each is at https://ambientcg.com/view?id= followed by its name.
 - **Poly Haven**, https://polyhaven.com/textures , CC0: `bark_platanus`, `bark_brown_02`, `sakura_bark`, `trident_maple_bark`. Reworked by `tools/streets/surf.py` (`assets/streets/surf.*.webp`).
+- The pictures of far trees (`assets/streets/far.webp`) are taken from the game's own trees by `tools/streets/far.js`.
+
+Where the subway comes up (`assets/streets/subway.json`, made by `tools/streets/subway.py`):
+
+- **State of New York open data**, https://data.ny.gov/d/i9wp-a4ja : "MTA Subway Entrances and Exits: 2024", the Metropolitan Transportation Authority's list of every entrance, its kind, station and lines.
+- **NYC Open Data**, https://data.cityofnewyork.us/d/dwer-xbgx : "Planimetric Database: Railroad Structure", the City's outlines of stairs, ventilation grates and emergency exits; and the borough's outline (gthc-hcne).
+
+The kiosk at Astor Place was modelled after a photograph of 1905 in the Library of Congress, https://www.loc.gov/ (Detroit Publishing Co., det 4a12443, no known restrictions). The photograph itself is not in the game.
 
 Where the trees stand and how thick their trunks are comes from the City's street tree census: see `credits/city.md`.

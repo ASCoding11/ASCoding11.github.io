@@ -18,12 +18,13 @@
     four: { at: [990, 2000, 3500, 5600], idle: 850, red: 6100, gears: [0.2, 0.38, 0.6, 0.82, 1.08], g: 0.5 }, sport: { at: [860, 2400, 4400, 7200], idle: 900, red: 7600, gears: [0.24, 0.42, 0.61, 0.8, 1.06], g: 0.6 }, v8: { at: [800, 1700, 3100, 5200], idle: 700, red: 5600, gears: [0.26, 0.46, 0.72, 1.08], g: 0.62 },
     diesel: { at: [620, 1100, 1700, 2400], idle: 620, red: 2500, gears: [0.12, 0.22, 0.36, 0.54, 0.76, 1.06], g: 0.65 }, bike: { at: [1150, 2800, 5000, 8000], idle: 1200, red: 8800, gears: [0.25, 0.42, 0.6, 0.8, 1.05], g: 0.55 }, boat: { at: [650, 1400, 2500, 3900], idle: 700, red: 4100, gears: [1.02], g: 0.6 }
   };
-  M.kind = function (v) { var t = v.ty || {}, n = (v.type || '') + ' ' + (t.name || ''); return KIND[t.engine] ? t.engine : t.water ? 'boat' : /truck|bus|van|lorry|fire|garbage/i.test(n) ? 'diesel' : /bike|moto|scoot/i.test(n) ? 'bike' : /spider|sport|super/i.test(n) ? 'sport' : /polic|cruiser|muscle|suv|pick/i.test(n) ? 'v8' : t.top > 42 ? 'sport' : 'four'; };
+  KIND.ebike = Object.assign({}, KIND.bike, { g: 0.035, as: 'bike' });      // (an electric one: the motorcycle's hum, a long way down)
+  M.kind = function (v) { var t = v.ty || {}, n = (v.type || t.kind || ''); if (/ebike/.test(n + (t.kind || ''))) return 'ebike'; n = (v.type || '') + ' ' + (t.name || ''); return KIND[t.engine] ? t.engine : t.water ? 'boat' : /truck|bus|van|lorry|fire|garbage/i.test(n) ? 'diesel' : /bike|moto|scoot/i.test(n) ? 'bike' : /spider|sport|super/i.test(n) ? 'sport' : /polic|cruiser|muscle|suv|pick/i.test(n) ? 'v8' : t.top > 42 ? 'sport' : 'four'; };
   function pack() { if (A.has('eng.four.1')) return true; if (!loading) { loading = true; A.load(['cars']).then(function () { loading = false; }); } return false; }
 
   // ------------------------------------------------------------------ yours
   function start(v) {
-    var k = M.kind(v), K = KIND[k], L = []; for (var i = 0; i < 4; i++) L.push(A.loop('eng.' + k + '.' + i, { gain: 0, bus: 'cars', lp: 3000, fade: 0.05 }));
+    var k = M.kind(v), K = KIND[k], L = []; for (var i = 0; i < 4; i++) L.push(A.loop('eng.' + (K.as || k) + '.' + i, { gain: 0, bus: 'cars', lp: 3000, fade: 0.05 }));
     me = { v: v, k: K, L: L, rpm: 0, want: 0, gear: 0, load: 0, cut: 0, was: v.v, road: A.loop('road', { gain: 0, bus: 'cars', lp: 900 }), air: A.loop('air', { gain: 0, bus: 'cars', lp: 2500 }), wet: A.loop('wet', { gain: 0, bus: 'cars' }), skid: A.loop('skid', { gain: 0, bus: 'cars', fade: 0.02 }), slip: 0 };
     if (!v.dead) A.play('eng.start', { bus: 'cars', gain: 0.4 }); me.hold = 0.45;
   }
@@ -58,7 +59,7 @@
     for (i = others.length - 1; i >= 0; i--) { o = others[i]; if (L.indexOf(o.v) < 0) { o.eng.stop(0.2); if (o.tyre) o.tyre.stop(0.2); others.splice(i, 1); } }
     for (i = 0; i < L.length; i++) {
       v = L[i]; o = null; for (j = 0; j < others.length; j++) if (others[j].v === v) { o = others[j]; break; }
-      if (!o) { var k = M.kind(v), K = KIND[k]; o = { v: v, K: K, n: 0, was: v.v || 0, load: 0.3, eng: A.loop('eng.' + k + '.1', { pos: v.pos, gain: 0, bus: 'cars', ref: 4, roll: 1.15, lp: 2500, rev: 0.12, fade: 0.2 }), tyre: A.loop('tyre', { pos: v.pos, gain: 0, bus: 'cars', ref: 3.5, roll: 1.2, fade: 0.2 }) }; if (!o.eng) return; others.push(o); }
+      if (!o) { var k = M.kind(v), K = KIND[k]; o = { v: v, K: K, n: 0, was: v.v || 0, load: 0.3, eng: A.loop('eng.' + (K.as || k) + '.1', { pos: v.pos, gain: 0, bus: 'cars', ref: 4, roll: 1.15, lp: 2500, rev: 0.12, fade: 0.2 }), tyre: A.loop('tyre', { pos: v.pos, gain: 0, bus: 'cars', ref: 3.5, roll: 1.2, fade: 0.2 }) }; if (!o.eng) return; others.push(o); }
       var sp = Math.abs(v.v || 0), u = sp / ((v.ty && v.ty.top) || 30), G = o.K.gears, q = 0; while (q < G.length - 1 && u > G[q] * 0.7) q++; var r = Math.max(o.K.idle, o.K.red * Math.min(1, u / G[q]) * 0.8), dx = v.pos.x - ear.x, dz = v.pos.z - ear.z, d = Math.hypot(dx, dz) || 1;
       o.load += (((v.v - o.was) * 10 > 0.6 ? 1 : 0.25) - o.load) * 0.25; o.was = v.v; var away = ((Math.sin(v.yaw || 0) * (v.v || 0) - evx) * dx + (Math.cos(v.yaw || 0) * (v.v || 0) - evz) * dz) / d, dop = 343 / Math.max(250, 343 + away);
       o.eng.at(v.pos.x, v.pos.y + 0.5, v.pos.z); o.eng.rate(Math.min(2.2, Math.max(0.42, r / o.K.at[1])) * dop, 0.12); o.eng.gain(o.K.g * (0.24 + 0.3 * o.load + 0.16 * u), 0.15); o.eng.lp(900 + 2600 * o.load, 0.2); if (o.tyre) { o.tyre.at(v.pos.x, v.pos.y, v.pos.z); o.tyre.gain(Math.min(1.3, sp / 13) * (1 + (RP.Weather && RP.Weather.wet || 0) * 0.5), 0.15); o.tyre.rate((0.8 + u * 0.5) * dop, 0.12); }

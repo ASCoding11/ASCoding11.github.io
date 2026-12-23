@@ -16,8 +16,9 @@ const r = await ev(async part => {
   p.yaw = q.yaw; hold(0, 0, 30); y0 = p.yaw; out.turnStanding90 = hold(1, 0, 60, () => Math.abs(RP.M.wrap(p.yaw - y0)) < 1.45) * 1000 / 60 | 0; hold(0, 0, 40);
   R.press('aim', true); out.aimUp = hold(0, 0, 60, () => p.aimW < 0.98) * 1000 / 60 | 0; R.press('aim', false); hold(0, 0, 30);
   }
+  // (posts and tree trunks pass through the view on purpose, see js/camera.js, so they don't count)
   // the walk: along both sidewalks of streets in five quarters, looking ahead, at the wall and across; the camera is measured after each step
-  const cam = RP.R.camera, solid = b => !b.see && b.y1 - b.y0 >= 0.6 && Math.min(b.hx, b.hz) >= 0.05, L = {}, rows = [];
+  const cam = RP.R.camera, solid = b => !b.see && b.y1 - b.y0 >= 0.6 && Math.min(b.hx, b.hz) >= 0.05 && Math.max(b.hx, b.hz) >= 0.3, L = {}, rows = [];
   const inside = (x, y, z, r) => { const l = W.near(x, z, r + 0.1, []); for (const b of l) { if (!solid(b)) continue; W.toLocal(b, x, z, L); if (Math.abs(L.x) < b.hx + r && Math.abs(L.z) < b.hz + r && y > b.y0 - r && y < W.topAt(b, L.z) + r) return b; } return null; };
   // (behind a wall: something solid between the camera and both sides of the head; a corner that covers one ear is fine)
   const post = b => !solid(b) || Math.max(b.hx, b.hz) < 0.3, behind = c => { const o = p.pos, l = Math.hypot(c.x - o.x, c.z - o.z) || 1, sx = (c.z - o.z) / l * 0.22, sz = -(c.x - o.x) / l * 0.22; let hit = null;

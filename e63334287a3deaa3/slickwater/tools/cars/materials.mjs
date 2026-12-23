@@ -13,10 +13,13 @@ const M = {
   dash: ['#1b1c1e', 0.75, 0, 0, 0], trim: ['#2b2c2e', 0.7, 0, 0, 0], roofing: ['#8f8d87', 0.95, 0, 0, 0], carpet: ['#151516', 1, 0, 0, 0], leather: ['#1f1f21', 0.5, 0, 0, 0], cloth: ['#3a3b3e', 0.92, 0, 0, 0], tan: ['#7c5c3d', 0.55, 0, 0, 0], vinyl: ['#26282a', 0.45, 0, 0, 0], screen: ['#1c4a63', 0.12, 0, 0, 8], belt: ['#29292b', 0.9, 0, 0, 0],
   // (the last three: a number of its own for every car, written by the shader: private, taxi, city)
   plateno: ['#e8dfb8', 0.5, 0, 0, 13], platetaxi: ['#e8dfb8', 0.5, 0, 0, 14], platecity: ['#e8dfb8', 0.5, 0, 0, 15],
-  plate: ['#e8dfb8', 0.5, 0, 0, 0], ink: ['#16233f', 0.5, 0, 0, 0], band: ['#c78a16', 0.5, 0, 0, 0], decal: ['#111214', 0.55, 0, 0, 0], decalw: ['#ececea', 0.55, 0, 0, 0], sign: ['#f4eccb', 0.4, 0, 0, 11], sirenred: ['#a81216', 0.15, 0, 0.8, 9], sirenblue: ['#1a45a8', 0.15, 0, 0.8, 10], sirenbase: ['#1a1b1d', 0.4, 0, 0, 0], partition: ['#4b4e50', 0.5, 0, 0, 0],
+  plate: ['#e8dfb8', 0.5, 0, 0, 16], ink: ['#16233f', 0.5, 0, 0, 0], band: ['#c78a16', 0.5, 0, 0, 0], decal: ['#111214', 0.55, 0, 0, 0], decalw: ['#ececea', 0.55, 0, 0, 0], sign: ['#f4eccb', 0.4, 0, 0, 11], sirenred: ['#a81216', 0.15, 0, 0.8, 9], sirenblue: ['#1a45a8', 0.15, 0, 0.8, 10], sirenbase: ['#1a1b1d', 0.4, 0, 0, 0], partition: ['#4b4e50', 0.5, 0, 0, 0],
   dest: ['#f7a93a', 0.4, 0, 0, 11], poster: ['#d8cfae', 0.6, 0, 0, 0], teal: ['#1c7c86', 0.5, 0, 0.8, 0], redpaint: ['#a01316', 0.45, 0, 1, 0], hiviz: ['#c9d21c', 0.4, 0, 0.2, 0], cityblue: ['#1d4f8f', 0.5, 0, 0.9, 0],
   wood: ['#7b6246', 0.8, 0, 0, 0], ribbed: ['#b9bcbd', 0.42, 1, 0, 0], boxwhite: ['#dcdcd6', 0.55, 0, 0.25, 0], green: ['#1f5b3c', 0.5, 0, 0.7, 0], orange: ['#d95d14', 0.5, 0, 0.7, 0], cream: ['#dfd6bd', 0.5, 0, 0.6, 0], farglass: ['#0c1213', 0.04, 0, 0.7, 0], farlamp: ['#8d9498', 0.12, 0, 1, 1],
   // these are drawn as clear glass (in the second pass): colour, roughness, how much of what is behind it hides, tint group
-  glass: ['#0d1312', 0.02, 0, 0.42, 20], privacy: ['#060807', 0.02, 0, 0.86, 20], lens: ['#dfe6ea', 0.03, 0, 0.1, 21], lensred: ['#8a0a0d', 0.06, 0, 0.72, 22], shade: ['#000000', 1, 0, 1, 23]
+  glass: ['#0d1312', 0.02, 0, 0.42, 20], privacy: ['#060807', 0.02, 0, 0.86, 20], lens: ['#dfe6ea', 0.03, 0, 0.1, 21], lensred: ['#8a0a0d', 0.06, 0, 0.72, 22], shade: ['#000000', 1, 0, 1, 23],
+  // new ones at the end only: the baked files know these by their number
+  satinwhite: ['#f3f1ec', 0.45, 0, 0.2, 0], gel: ['#e9e7e0', 0.28, 0, 0.8, 0], teak: ['#86602f', 0.62, 0, 0.1, 0], cushion: ['#dcd7ca', 0.62, 0, 0.12, 0], navyvinyl: ['#1c2b3d', 0.55, 0, 0.12, 0], navred: ['#c01018', 0.2, 0, 0.6, 0], navgreen: ['#0f8a4a', 0.2, 0, 0.6, 0],
+  tipyellow: ['#d9a514', 0.5, 0, 0.1, 0]
 };
 export const NAMES = Object.keys(M), TABLE = NAMES.map(n => [n, ...M[n]]), ID = Object.fromEntries(NAMES.map((n, i) => [n, i])), CLEAR = new Set(['glass', 'privacy', 'lens', 'lensred', 'shade']);

@@ -502,17 +502,18 @@
       //     them, the maps on the operations room's table
       const safeOpen = () => tg('S').destroyed;
       L.targets = [
-        { id: 'S', label: 'Safe', kind: 'safe', x: SAFE.x, z: SAFE.z, ry: -PI / 2, reach: 2.4, big: 0.7, verb: 'Hold to set the charge on the safe door', cp: { x: 13.5, z: -20.5, yaw: -PI / 2 } },
+        { id: 'S', label: 'Safe', kind: 'safe', later: (M) => phase(M.state_()) < 1, x: SAFE.x, z: SAFE.z, ry: -PI / 2, reach: 2.4, big: 0.7, verb: 'Hold to set the charge on the safe door', cp: { x: 13.5, z: -20.5, yaw: -PI / 2 } },
         { id: 'P', label: 'Plans', kind: 'papers', x: SAFE.x, z: SAFE.z, ry: -PI / 2, py: 0.52, reach: 2.3, instant: true, verb: 'Hold to take the plans', doneMsg: 'Plans taken',
           locked: () => !safeOpen(), hidden: () => !safeOpen(), cp: { x: 18, z: -20, yaw: -PI / 2 } },
-        { id: 'R', label: 'Radio', kind: 'radio', x: 37, z: -9.0, ry: PI / 2, my: 2.2, light: ol, reach: 2.8, cp: { x: 37, z: -12, yaw: 0 } },
-        { id: 'O', label: 'Maps', kind: 'papers', x: 9, z: -21.5, py: 0.9, flat: true, optional: true, instant: true, reach: 2.2, verb: 'Hold to take the maps', doneMsg: 'Maps taken', cp: { x: 7.4, z: -21.5, yaw: -PI / 2 } }
+        { id: 'R', label: 'Radio', kind: 'radio', later: (M) => phase(M.state_()) < 3, x: 37, z: -9.0, ry: PI / 2, my: 2.2, light: ol, reach: 2.8, cp: { x: 37, z: -12, yaw: 0 } },
+        { id: 'O', label: 'Maps', kind: 'papers', later: (M) => phase(M.state_()) !== 1, x: 9, z: -21.5, py: 0.9, flat: true, optional: true, instant: true, reach: 2.2, verb: 'Hold to take the maps', doneMsg: 'Maps taken', cp: { x: 7.4, z: -21.5, yaw: -PI / 2 } }
       ];
       b.col(37, 0.9, -8.95, 2.3, 1.8, 0.6, 'metal');      // the radio's cabinets (the target has no collider of its own)
       // --- the soldiers (see PART)
-      const post = (part, k, x, z, o) => { L.posts.push(Object.assign({ part: part, k: k, x: x, z: z }, o)); };
-      post('lawn', 'r', -44.5, -48.5, { path: [[-44.5, -48.5], [-12.5, -48.5]], lag: 2 }); post('lawn', 'r', 14.5, -35.5, { path: [[14.5, -35.5], [-24.5, -35.5]], lag: 5 });
-      post('lawn', 'r', -17.5, -32.5, { face: PI }); post('lawn', 'r', -27.5, -38.5, { face: PI / 2 }); post('lawn', 'r', 14.5, -42.5, { face: 0.3 });
+      const post = (part, k, x, z, o) => { L.posts.push(Object.assign({ part: part, k: k, x: x, z: z }, part === 'lawn' ? { drowsy: 0.6 } : {}, o)); };      // (the lawn's five: Dunning says quietly, and kept low you have a chance of it)
+      post('lawn', 'r', -44.5, -48.5, { path: [[-44.5, -48.5], [-12.5, -48.5]], lag: 2 }); post('lawn', 'r', 14.5, -35.5, { path: [[14.5, -35.5], [-8.5, -35.5]], lag: 5 });
+      post('lawn', 'r', -17.5, -32.5, { face: PI / 2 }); post('lawn', 'r', -27.5, -38.5, { face: -PI / 2 });      // (each looks along the house and away from the way in, so his back can be reached)
+      post('lawn', 'r', 14.5, -42.5, { face: 0.3 });
       post('house', 'r', -17.5, -21.5, { face: -PI / 2 }); post('house', 's', -14.5, -25.5, { face: PI / 2 });
       post('house', 'r', -10.5, -27.5, { path: [[-10.5, -27.5], [17.5, -27.5]], lag: 3 });
       post('house', 's', -10.5, -23.5, { face: PI / 2 }); post('house', 'r', -7.5, -18.5, { face: -PI / 2 });
@@ -586,6 +587,9 @@
       //     there is still room by room (a 60 m call from the breach used to bring the whole house out onto the lawn)
       if (ph === 0 && !st.alarm && EN.onYou > 0) { st.alarm = 1; A.play('alarm', { x: 30, y: 6, z: 30, vol: 0.7 }); MO.hud.wave(MO.T('Reinforcements')); EN.shout(p.x, p.z, 30, p.x, p.z); EN.wave(2, 1, [G_HUT, G_W]);
         M.say(WHO, 'They have seen us! Never mind quiet now: into the house, fast.', 4); }
+      // --- the lawn is held for you: past the first beat unseen, or three more of theirs down and nobody shooting, and you come back in
+      //     at the breach (never among them) with those men still down and the alarm not raised a second time
+      if (ph === 0 && P.alive && !EN.onYou) { const n = (st.dead || '').split(',').filter(Boolean).length; if (n >= (st.lawnN || 0) + 3 || (!st.lawnN && !n && !st.alarm && !st.past && p.z > -46)) { st.past = 1; st.lawnN = n; M.checkpoint({ x: START.x, z: START.z, yaw: PI }); } }
       // --- in (by the kitchen door, or any door)
       if (ph === 0 && inHouse(p.x, p.z)) { st.phase = 'house'; M.checkpoint(entry(p)); M.objective();
         M.say(WHO, 'We are in. The corridor runs along the back of the house, all the way to the study at the far end.', 5); }

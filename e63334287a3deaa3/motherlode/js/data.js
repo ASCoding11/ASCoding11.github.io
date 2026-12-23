@@ -110,15 +110,16 @@
   // THE RULE: a new mine makes the one before it small change. Each mult is x50,000 the last mine's or more (a shaft
   // is x8, so that is over five shafts' worth), while the price is what the old mine earns in a few minutes. The old
   // mine is still cheap to finish, but it stops mattering, until Stars speed a fresh run through it.
+  // tune: what the mine's music sounds like (audio.js): key, how many semitones above or below Sunny Hollow's; beat, seconds; minor.
   // ores: the ore of each shaft (index into ORES). pal: the mine's colours (sky, grass, rock layers, tunnel, accents).
   D.MINES = [
-    { id: 'sunny', name: 'Sunny Hollow', mult: 1, cost: 0, shafts: 10, ores: [0, 1, 1, 2, 3, 4, 4, 5, 6, 7],
+    { id: 'sunny', name: 'Sunny Hollow', mult: 1, cost: 0, tune: { key: 0, beat: 0.3 }, shafts: 10, ores: [0, 1, 1, 2, 3, 4, 4, 5, 6, 7],
       pal: { sky: ['#3fb6ff', '#9be3ff'], hill: '#5fd35a', hill2: '#36b04a', grass: '#7ee04f', dirt: '#c98a4b',
              rock: ['#d9874a', '#c06d36', '#a85a2c', '#8e4a26'], tunnel: '#5a3420', tunnel2: '#7a4a2c', beam: '#ffb43a', accent: '#ff7a1a' } },
-    { id: 'ruby', name: 'Ruby Ridge', mult: 5e4, cost: 1e7, unlockG: 14, rule: { tap: 3 }, ruleTx: 'Soft rock: every tap chips off 3 times as much.', shafts: 10, ores: [2, 3, 3, 4, 4, 5, 5, 6, 6, 7],
+    { id: 'ruby', name: 'Ruby Ridge', tune: { key: 2, beat: 0.27 }, mult: 5e4, cost: 1e7, unlockG: 14, rule: { tap: 3 }, ruleTx: 'Soft rock: every tap chips off 3 times as much.', shafts: 10, ores: [2, 3, 3, 4, 4, 5, 5, 6, 6, 7],
       pal: { sky: ['#ff8a5c', '#ffd27a'], hill: '#ff9e6b', hill2: '#e8744b', grass: '#ffcf6a', dirt: '#e0784a',
              rock: ['#e8604f', '#cf4a45', '#b33a43', '#93303f'], tunnel: '#4a1830', tunnel2: '#6c2440', beam: '#ffd23a', accent: '#ff2e6c' } },
-    { id: 'frost', name: 'Frostfang Peak', mult: 2.5e9, cost: 1e11, unlockG: 16, rule: { cart: 1.4 }, ruleTx: 'Icy rails: the minecart runs 40% faster.', shafts: 10, ores: [3, 4, 4, 5, 5, 6, 6, 7, 7, 7],
+    { id: 'frost', name: 'Frostfang Peak', tune: { key: 5, beat: 0.35 }, mult: 2.5e9, cost: 1e11, unlockG: 16, rule: { cart: 1.4 }, ruleTx: 'Icy rails: the minecart runs 40% faster.', shafts: 10, ores: [3, 4, 4, 5, 5, 6, 6, 7, 7, 7],
       pal: { sky: ['#6b7bff', '#b8c8ff'], hill: '#e8f4ff', hill2: '#b8d8ff', grass: '#f4fbff', dirt: '#9fc2ff',
              rock: ['#7fb0ff', '#5f8fef', '#4a72d6', '#3a58b8'], tunnel: '#1c2460', tunnel2: '#2c3a88', beam: '#8ff0ff', accent: '#46e6ff' } },
     // The deep mines step further still (x2M, x100M, x10B). They are priced for a company with Stars (a first run
@@ -128,13 +129,13 @@
     // prices before December 2026, for the run a save from then is in.
     // rule: the one thing that is different down there (core.js rule); ruleTx says it on the mine's card.
     // tree: the scenery beside the mine; night: a moon and stars instead of the sun; flowers: false leaves the grass bare.
-    { id: 'cinder', name: 'Cinder Gorge', mult: 5e15, cost: 2e20, unlockG: 23, old: 2e19, oldG: 20, rule: { lift: 1.4 }, ruleTx: 'Hot air: the lift runs 40% faster.', shafts: 10, ores: [2, 4, 8, 8, 5, 9, 9, 6, 7, 9], tree: 'spire', flowers: false,
+    { id: 'cinder', name: 'Cinder Gorge', tune: { key: -3, beat: 0.25, minor: true }, mult: 5e15, cost: 2e20, unlockG: 23, old: 2e19, oldG: 20, rule: { lift: 1.4 }, ruleTx: 'Hot air: the lift runs 40% faster.', shafts: 10, ores: [2, 4, 8, 8, 5, 9, 9, 6, 7, 9], tree: 'spire', flowers: false,
       pal: { sky: ['#4a1d4f', '#ff8a4a'], hill: '#7a3350', hill2: '#55233f', grass: '#b06a5a', dirt: '#6e3a3c',
              rock: ['#7c4152', '#693648', '#582c40', '#472437'], tunnel: '#22101c', tunnel2: '#42202e', beam: '#ff9a3a', accent: '#ff5a1f' } },
-    { id: 'comet', name: 'Comet Crater', mult: 5e23, cost: 8e28, unlockG: 53, old: 2e28, oldG: 34, rule: { load: 1.5 }, ruleTx: 'Low gravity: the lift and every wagon carry half as much again.', shafts: 10, ores: [3, 10, 10, 4, 11, 11, 6, 7, 11, 10], tree: 'boulder', flowers: false, night: true,
+    { id: 'comet', name: 'Comet Crater', tune: { key: -5, beat: 0.4, minor: true }, mult: 5e23, cost: 8e28, unlockG: 53, old: 2e28, oldG: 34, rule: { load: 1.5 }, ruleTx: 'Low gravity: the lift and every wagon carry half as much again.', shafts: 10, ores: [3, 10, 10, 4, 11, 11, 6, 7, 11, 10], tree: 'boulder', flowers: false, night: true,
       pal: { sky: ['#101642', '#4b3fa6'], hill: '#5d6ed0', hill2: '#3d4a9a', grass: '#93a6f5', dirt: '#5a66b8',
              rock: ['#5f6cc8', '#4f5ab2', '#414a9a', '#343c82'], tunnel: '#131739', tunnel2: '#252c61', beam: '#ffd86a', accent: '#ffd21f' } },
-    { id: 'prism', name: 'Prism Deep', mult: 5e33, cost: 1.2e41, unlockG: 68, old: 1e39, oldG: 60, rule: { every: 10, pays: 3 }, ruleTx: 'Crystal echo: every 10th sale pays 3 times as much.', shafts: 10, ores: [5, 6, 11, 11, 7, 12, 12, 7, 12, 12], tree: 'crystal', flowers: false,
+    { id: 'prism', name: 'Prism Deep', tune: { key: 7, beat: 0.32 }, mult: 5e33, cost: 1.2e41, unlockG: 68, old: 1e39, oldG: 60, rule: { every: 10, pays: 3 }, ruleTx: 'Crystal echo: every 10th sale pays 3 times as much.', shafts: 10, ores: [5, 6, 11, 11, 7, 12, 12, 7, 12, 12], tree: 'crystal', flowers: false,
       pal: { sky: ['#ff9ad5', '#b8f4ff'], hill: '#c9acff', hill2: '#a184f2', grass: '#b8ffe0', dirt: '#a5d6ff',
              rock: ['#b79cf5', '#a488ea', '#9274dc', '#8062cc'], tunnel: '#3a2470', tunnel2: '#5a3aa0', beam: '#fff07a', accent: '#ff6ad5' } }
   ];
@@ -157,6 +158,25 @@
   // THE GOLDEN HEADFRAME: opens once every mine is open, one floor at a time, each +`per` on every sale for good. Never full.
   D.TOWER = { per: 0.1, c0: 5e52, g: 1.25, max: 999 };
   D.TROPHY = 0.02;                                 // each trophy: +2% income for good
+  D.FULL = 0.25;                                   // a mine whose every shaft has been built once sells for this much more, for good
+
+  // THE DIG (dig.js): old bones to bring up with your own hands from under the mine, `first` of them to start with and another
+  // every `every` hours. A patch of rock is w x h tiles; a bone lies there in `bits` pieces, at least `apart` tiles from each other.
+  // lamp: how near (in tiles) the nearest piece is for the lamp to show 5, 4, 3, 2 (else 1). earth, stone, drive: seconds to cut a
+  // tile or to drive through a dug one. start: the tile the digger stands on at first. Each creature has `parts` bones, named in the
+  // order they turn up (bones.js draws them in the same order); stone, boulder, cave, bang: how many lumps of stone, boulders,
+  // hollows and crackling rocks its patches have; mine: whose colours the rock has. Every bone pays `per` on all sales, for good.
+  D.DIG = {
+    w: 13, h: 19, start: 6, bits: 7, apart: 4, lamp: [1.5, 3, 5, 8], earth: 0.7, stone: 1.4, drive: 0.12, every: 6, first: 2, parts: 7, per: 0.01,
+    list: [
+      { id: 'tri', name: 'Triceratops', mine: 0, stone: 3, boulder: 5, cave: 3, bang: 0, bones: ['Tail', 'Back legs', 'Ribs', 'Backbone', 'Front legs', 'Frill', 'Skull'] },
+      { id: 'steg', name: 'Stegosaurus', mine: 1, stone: 5, boulder: 7, cave: 3, bang: 2, bones: ['Tail', 'Back legs', 'Ribs', 'Front legs', 'Back plates', 'Backbone', 'Skull'] },
+      { id: 'mam', name: 'Mammoth', mine: 2, stone: 4, boulder: 6, cave: 6, bang: 2, bones: ['Back legs', 'Ribs', 'Front legs', 'Backbone', 'Tail', 'Skull', 'Tusks'] },
+      { id: 'elas', name: 'Elasmosaurus', mine: 3, stone: 6, boulder: 9, cave: 4, bang: 3, bones: ['Tail', 'Back flippers', 'Ribs', 'Front flippers', 'Backbone', 'Neck', 'Skull'] },
+      { id: 'rex', name: 'T. rex', mine: 4, stone: 7, boulder: 10, cave: 4, bang: 4, bones: ['Tail', 'Legs', 'Ribs', 'Backbone', 'Arms', 'Jaw', 'Skull'] },
+      { id: 'drag', name: 'Dragon', mine: 5, stone: 8, boulder: 10, cave: 5, bang: 6, bones: ['Tail', 'Back legs', 'Ribs', 'Front legs', 'Backbone', 'Wings', 'Skull'] }
+    ]
+  };
 
   // STAR POWERS: permanent upgrades bought with Stars. Spending Stars never lowers the income bonus: every Star ever
   // earned still counts (S.stars), and the Stars left to spend are S.stars minus the price of the levels owned.

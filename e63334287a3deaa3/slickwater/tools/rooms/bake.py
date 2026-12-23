@@ -286,6 +286,7 @@ def run(id, q):
     t = time.time(); sp = importlib.util.spec_from_file_location('room_' + id.replace('-', '_'), f'{HERE}/rooms/{id}.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); R = m.make(); print(id, flush=True); sheet(R)
     b0 = getattr(R, 'inside', None)
     P = np.concatenate([f.P.reshape(-1, 3) for f in R.F if not f.out]); R.bounds = b0 or (P.min(0) - 0, P.max(0)); pack(Bake(R, q)); print(f'  {time.time() - t:.0f} s in all', flush=True)
+import spots as _spots
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if x[0] != '-']
     for i in a: run(i, QUICK if '--quick' in sys.argv else Q)

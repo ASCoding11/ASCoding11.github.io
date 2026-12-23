@@ -16,7 +16,7 @@
     calm:  [0.9, 1,   0,    0,   0,   0,    0,    0], job: [0.7, 0.55, 0.75, 0.7, 0, 0, 0, 0], tense: [0.9, 0, 1, 1, 0.9, 0, 0, 0], fight: [0.5, 0, 0, 0.8, 0.7, 1, 1, 0], fight2: [0.5, 0, 0, 0.8, 0.8, 1, 1, 0.9], none: [0, 0, 0, 0, 0, 0, 0, 0]
   };
   var A = RP.Audio, M = RP.Music = { mood: 0, name: 'calm', playing: 'none', force: null, radio: 0, booked: 0, PLAY: PLAY }, bus = null, L = null, t0 = 0, quiet = 0, over = false, heat = 0, job = false, up = 0, clock = 20, asked = false, now = '';
-  function vol() { var v = +RP.settings.music; return v > 0 ? Math.pow(Math.min(1, v), 1.5) * 1.5 : 0; }        // (the slider starts at 0.5 or so: about -24 LUFS)
+  function vol() { var v = +RP.settings.music; return v > 0 ? Math.pow(Math.min(1, v), 1.5) * 1.8 : 0; }        // (the slider starts at 0.5 or so: about -24 LUFS)
   M.vol = vol;
   // what is going on: 0 nobody minds you, 1 suspicious or searching, 2 fighting or after you
   M.read = function () {

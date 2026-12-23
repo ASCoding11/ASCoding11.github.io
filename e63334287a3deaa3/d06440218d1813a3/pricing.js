@@ -16,7 +16,8 @@
  * card) and charges it at once. It also sends it with every wallet state, so open shop pages switch to it the next time
  * they read the wallet, and a purchase at a price that has gone up since the page showed it is refused, not charged.
  * A save names the change it started from (base), so one owner's save never quietly undoes the other's.
- * Chests, the duplicate refund and the emerald packs (Stripe prices) can't be changed here. To make a change part of the
+ * Items are only won from drops, and a drop is priced from the items in it (shop/PRICING.md), so an item's price moves its
+ * drops. The skin chest, the duplicate refund and the emerald packs (Stripe prices) can't be changed here. To make a change part of the
  * code, put it in cosmetics.js (shop/PRICING.md says how), deploy, then clear it here.
  */
 (function () {
@@ -85,7 +86,7 @@
     return fetch(BR + path, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(path + ': ' + r.status); return r.text(); });
   }
   var SB = null;
-  // -> the model: every item, row, currency, product, tycoon price and pack, as the code prices them.
+  // -> the model: every item, row, currency, product, tycoon price and drop, as the code prices them.
   async function loadCode() {
     var files = JSON.parse(await text('shop/catalog/files.json'));
     if (!Array.isArray(files) || !files.every(function (f) { return typeof f === 'string' && /^[a-z0-9][a-z0-9-]*\.js$/.test(f); })) throw new Error('shop/catalog/files.json is not a list of files');
@@ -156,7 +157,7 @@
       (T.PASSES[gid] || []).forEach(function (it) { var X = { key: 'ty:' + gid + ':' + it.id, it: it, game: gid, gameName: T.GAMES[gid], name: it.name, kind: 'Pass', code: it.usd }; M.ty.push(X); M.tyBy[X.key] = X; });
     });
     T.PRODUCTS.forEach(function (it) { var X = { key: 'ty:' + it.id, it: it, game: '', gameName: 'Every tycoon game', name: it.name, kind: 'Product', code: it.usd }; M.ty.push(X); M.tyBy[X.key] = X; });
-    M.packs = C.PACKS.filter(function (p) { return p.kind !== 'draws'; });
+    M.drops = [''].concat(Object.keys(C.GAMES)).reduce(function (l, g) { return l.concat(C.drops(g)); }, []);
     // Which games use each currency (for the Currencies card).
     M.benchUse = {};
     M.rows.forEach(function (r) { var u = M.benchUse[r.bench] || (M.benchUse[r.bench] = {}); u[r.game] = 1; });
@@ -207,12 +208,12 @@
   function evaluate(M, d) {
     var C = M.C, T = M.T, O = d ? toO(d, 1) : null;
     C.setPrices(O); T.reprice(O);
-    var out = { items: new Float64Array(M.items.length), rows: {}, products: {}, byAmount: {}, ty: {}, packs: {} };
+    var out = { items: new Float64Array(M.items.length), rows: {}, products: {}, byAmount: {}, ty: {}, drops: {} };
     M.items.forEach(function (x, i) { out.items[i] = C.priceUsd(x.it); });
     M.rows.forEach(function (r) { out.rows[r.key] = r.probe.map(function (p) { return C.priceUsd(p); }); });
     M.products.forEach(function (p) { out.products[p.key] = C.productUsd(p.p); out.byAmount[p.key] = C.productUsd(p.probe); });
     M.ty.forEach(function (x) { out.ty[x.key] = x.it.usd; });
-    M.packs.forEach(function (p) { out.packs[p.id] = p.price; });
+    M.drops.forEach(function (p) { out.drops[p.id] = p.price; });
     return out;
   }
   // A short list of what a set of changes holds ("scale 1.1, 2 currencies, 5 rows, 12 prices").
@@ -236,7 +237,8 @@
     var note = el('p', 'ro', 'Every price in the shop, as the code sets it, and your changes on top. A save is signed with the admin key. '
       + 'The server charges the new prices at once, and open shop pages show them the next time they check the wallet. '
       + 'A player never pays more than the price they saw: a purchase at a price that has gone up is refused. '
-      + 'Chests, the duplicate refund and emerald packs can’t be changed here.');
+      + 'Items are only won from drops, and a drop costs a share of what is in it, so an item’s price here moves its drops. '
+      + 'The skin chest, the duplicate refund and the emerald packs can’t be changed here.');
     var bar = el('div', 'pz-bar'), cnt = el('span', 'pz-n', 'Loading…'), fx = el('span', 'pz-fx');
     var saveB = btn('Save', 'sm pz-save'), discB = btn('Discard'), loadB = btn('Reload');
     saveB.id = 'pzSave'; discB.id = 'pzDiscard'; loadB.id = 'pzReload'; cnt.id = 'pzCount';
@@ -282,10 +284,10 @@
         for (var i = 0; i < E.items.length; i++) if (E.items[i] !== L.items[i] && !M.items[i].give) ni++;
         M.products.forEach(function (p) { if (E.products[p.key] !== L.products[p.key]) np++; });
         M.ty.forEach(function (x) { if (E.ty[x.key] !== L.ty[x.key]) nt++; });
-        M.packs.forEach(function (p) { if (E.packs[p.id] !== L.packs[p.id]) nk++; });
+        M.drops.forEach(function (p) { if (E.drops[p.id] !== L.drops[p.id]) nk++; });
         var w = [];
         if (ni) w.push(ni.toLocaleString('en-US') + (ni === 1 ? ' item' : ' items'));
-        if (nk) w.push(nk + (nk === 1 ? ' pack' : ' packs'));
+        if (nk) w.push(nk + (nk === 1 ? ' drop' : ' drops'));
         if (np) w.push(np + (np === 1 ? ' product' : ' products'));
         if (nt) w.push(nt + ' tycoon ' + (nt === 1 ? 'price' : 'prices'));
         parts.push(w.length ? 'Saving changes the price of ' + w.join(', ') + '.' : 'Saving changes no price (the same prices, set another way).');
@@ -315,7 +317,7 @@
     // Scale
     var scaleIn, scaleOut, scaleReset;
     function drawScale() {
-      var c = card('Scale', 'Every price worked out from the price book is multiplied by this, then rounded to the nearest store price ($0.49 to $49.99). '
+      var c = card('Scale', 'Every price worked out from the price book is multiplied by this, then rounded to the nearest store price ($0.29 to $49.99). '
         + '1 is the real games’ prices. Items and products with a price of their own, and the tycoon prices, don’t follow it.');
       var f = el('div', 'filters'), lab = el('label', null, 'Scale');
       scaleIn = box('Scale', String(D.scale != null ? D.scale : M.C.PRICE_SCALE), 'pz-scale'); scaleIn.id = 'pzScale';
@@ -549,20 +551,20 @@
       });
     }
 
-    // Packs: what a pack costs follows its items
-    function drawPacks() {
-      var c = card('Packs', null), d = el('details'), sm = el('summary', null, M.packs.length + ' packs. Each costs the sum of its items’ prices, so it follows them.');
+    // Drops: what a drop costs follows its items
+    function drawDrops() {
+      var c = card('Drops', null), d = el('details'), sm = el('summary', null, M.drops.length + ' drops, the only way to get an item. Each costs ' + Math.round(M.C.DROP_SHARE * 100) + '% of what its average roll is worth, so it follows its items’ prices.');
       var sc = el('div', 'scroll'), tb = el('table', 'pz-t'), hd = el('tr');
-      [['Pack'], ['Items', 'num opt'], ['Code', 'num opt'], ['Live', 'num'], ['After saving', 'num']].forEach(function (h) { hd.append(el('th', h[1] || null, h[0])); });
+      [['Drop'], ['Items', 'num opt'], ['Code', 'num opt'], ['Live', 'num'], ['After saving', 'num']].forEach(function (h) { hd.append(el('th', h[1] || null, h[0])); });
       tb.append(hd); sc.append(tb); d.append(sm, sc); c.append(d);
-      M.packs.forEach(function (p) {
-        var ids = p.contents.skins || p.contents.acc || p.contents.items || [];
+      M.drops.forEach(function (p) {
+        var ids = p.items;
         var tr = el('tr'), now = el('td', 'num'), aft = el('td', 'num'), code = el('td', 'num opt');
         var t0 = el('td'); t0.append(el('span', 'pz-nm', p.name), el('small', 'pz-id', p.id));
         tr.append(t0, el('td', 'num opt', String(ids.length)), code, now, aft); tb.append(tr);
-        painter('packs', function () {
-          code.textContent = mgText(K.packs[p.id]); now.textContent = mgText(L.packs[p.id]); aft.textContent = mgText(E.packs[p.id]);
-          tr.classList.toggle('pz-uns', E.packs[p.id] !== L.packs[p.id]);
+        painter('drops', function () {
+          code.textContent = mgText(K.drops[p.id]); now.textContent = mgText(L.drops[p.id]); aft.textContent = mgText(E.drops[p.id]);
+          tr.classList.toggle('pz-uns', E.drops[p.id] !== L.drops[p.id]);
         });
       });
     }
@@ -572,8 +574,9 @@
       var C = M.C, W = M.W;
       var c = card('Fixed prices', 'Set in the code only. The emerald packs are Stripe prices: changing one needs a new Stripe price as well (wallet.js says how).');
       var ul = el('ul', 'pz-fixed');
-      [['Chest', usd(C.CHEST_USD) + ' · ' + mg(C.CHEST_USD) + ' for one skin at the chest odds'],
-        ['Duplicate refund', C.DUP_REFUND + ' mangos back for an item already owned (below every price, so nothing can be bought for a profit)'],
+      [['Skin chest', usd(C.CHEST_USD) + ' · ' + mg(C.CHEST_USD) + ' for one skin at the chest odds'],
+        ['Duplicate refund', Math.round(C.REFUND_SHARE * 100) + '% of the drop’s price back for something already owned, so opening drops never makes mangos'],
+        ['Reroll', 'One a month for each player: one roll swapped for another of the same drop, free. Unused ones don’t add up.'],
         ['The shop', W.PAYMENTS && W.PAYMENTS.enabled ? 'Open: every signed-in player can buy.' : 'Closed to players (PAYMENTS.enabled is false in wallet.js): only Captains can buy, as a preview, and they are never charged.']]
         .forEach(function (x) { var li = el('li'); li.append(el('b', null, x[0] + ': '), x[1]); ul.append(li); });
       var sc = el('div', 'scroll'), tb = el('table', 'pz-t'), hd = el('tr');
@@ -620,7 +623,7 @@
     function redraw() {
       paints = {}; body.textContent = '';
       E = evaluate(M, D);
-      drawScale(); drawBench(); drawGames(); drawProducts(); drawTycoon(); drawPacks(); drawFixed(); drawHistory();
+      drawScale(); drawBench(); drawGames(); drawProducts(); drawTycoon(); drawDrops(); drawFixed(); drawHistory();
       drawBar();
     }
     async function readServer() {
@@ -685,14 +688,14 @@
       get ready() { return !!M && !!E && !busy; }, get busy() { return busy; },
       get draft() { return JSON.parse(JSON.stringify(D)); }, get live() { return JSON.parse(JSON.stringify(S.live)); }, get t() { return S.t; },
       get unsaved() { return M ? diff(D, S.d) : []; }, get bad() { return Object.keys(bad); }, get miss() { return SB ? Object.keys(SB.miss).sort() : []; },
-      get counts() { return M ? { items: M.items.length, rows: M.rows.length, games: M.games.length, products: M.products.length, ty: M.ty.length, packs: M.packs.length } : null; },
+      get counts() { return M ? { items: M.items.length, rows: M.rows.length, games: M.games.length, products: M.products.length, ty: M.ty.length, drops: M.drops.length } : null; },
       item: function (id) { var x = M.byId[id]; return x ? { code: K.items[x.i], live: L.items[x.i], draft: E.items[x.i], row: x.row, mangos: M.C.usdToMangos(E.items[x.i]) } : null; },
       row: function (k) { return { code: K.rows[k], live: L.rows[k], draft: E.rows[k] }; },
       product: function (k) { return { code: K.products[k], live: L.products[k], draft: E.products[k] }; },
       ty: function (k) { return { code: K.ty[k], live: L.ty[k], draft: E.ty[k] }; },
-      pack: function (id) { return { code: K.packs[id], live: L.packs[id], draft: E.packs[id] }; },
+      drop: function (id) { return { code: K.drops[id], live: L.drops[id], draft: E.drops[id] }; },
       // Every price with a set of changes, for comparing with the server's arithmetic.
-      prices: function (d) { var P = evaluate(M, d ? fromO(M, d) : null), o = { items: {}, products: P.products, ty: P.ty, packs: P.packs }; M.items.forEach(function (x) { if (!x.give) o.items[x.id] = M.C.usdToMangos(P.items[x.i]); }); E = evaluate(M, D); return o; }
+      prices: function (d) { var P = evaluate(M, d ? fromO(M, d) : null), o = { items: {}, products: P.products, ty: P.ty, drops: P.drops }; M.items.forEach(function (x) { if (!x.give) o.items[x.id] = M.C.usdToMangos(P.items[x.i]); }); E = evaluate(M, D); return o; }
     };
     start();
   }

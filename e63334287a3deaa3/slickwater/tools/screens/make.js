@@ -1,0 +1,11 @@
+// node make.js <folder with the pictures>: draws screens.html (every advert, wordmark and sign: ads.json) and saves assets/screens/<n>.webp and js/city/screens-map.js.
+// The pictures (<id>.jpg, credits/timessquare.md lists them) are not in the repo; without one the advert gets a plain ground. Needs the network for the fonts.
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http'), pics = path.resolve(process.argv[2]), here = __dirname, root = path.join(here, '..', '..');
+(async () => {
+  const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = u.startsWith('/pics/') ? path.join(pics, path.basename(u)) : path.join(here, path.basename(u)); if (!fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', f.endsWith('html') ? 'text/html' : f.endsWith('json') ? 'application/json' : 'image/jpeg'); r.end(fs.readFileSync(f)); }).listen(0);
+  const b = await chromium.launch(), p = await b.newPage(); p.on('console', m => console.log(m.text())); p.on('pageerror', e => console.log('ERROR', e)); await p.goto('http://127.0.0.1:' + s.address().port + '/screens.html'); await p.waitForFunction(() => window.DONE, null, { timeout: 50000 });
+  const [O, M, D] = await p.evaluate(() => [window.OUT, window.MAP, window.ADS]); fs.mkdirSync(path.join(root, 'assets/screens'), { recursive: true }); let t = 0; O.forEach((o, i) => { const d = Buffer.from(o.split(',')[1], 'base64'); t += d.length; fs.writeFileSync(path.join(root, 'assets/screens', i + '.webp'), d); });
+  const A = D.ads.filter(a => a.name).concat(D.text).map(a => ({ id: a.id, c: a.c[0], c2: a.c[1], pics: M['p:' + a.id] ? [a.id].concat(a.reel || []) : [] }));
+  fs.writeFileSync(path.join(root, 'js/city/screens-map.js'), '/* Where everything lies on the sheets of assets/screens/: made by tools/screens/make.js, do not edit. [layer, x, y, w, h, average colour] in pixels of 2048. */\nRP.ScreenMap = { layers: ' + O.length + ',\n  at: ' + JSON.stringify(M).replace(/\],/g, '],\n    ') + ',\n  ads: ' + JSON.stringify(A).replace(/\},/g, '},\n    ') + ' };\n');
+  console.log(O.length + ' sheets, ' + (t / 1e6).toFixed(2) + ' MB, ' + A.length + ' adverts'); await b.close(); s.close();
+})();

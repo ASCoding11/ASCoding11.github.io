@@ -1,0 +1,14 @@
+# The Villages, SoHo, Little Italy, the Lower East Side: what the buildings are based on
+
+Looked at and read, never copied into the game (everything is drawn by our own code):
+
+- Outlines, heights and setbacks: the City of New York's 3D building model and building footprints (NYC Open Data), as for the rest of the city.
+- SoHo's iron fronts (which building is iron, its storeys, bays, date and kind of front): New York City Landmarks Preservation Commission, *SoHo–Cast Iron Historic District Designation Report* (LP-0768, 1973), and the commission's open data on individual landmarks and historic district buildings (NYC Open Data). Where the report gives no colour, bays or storeys, ours are estimated.
+- The houses of the historic districts: the commission's building records of individual landmarks and historic districts (NYC Open Data, gpmc-yuvp): address, date, style, kind, material. Windows across, storeys, trim, brick shades and shops are estimated.
+- Judson Memorial Church, Jefferson Market, Washington Square North, Grace Church, St Mark's in the Bowery, Cooper Union, the Astor Library, Colonnade Row, the police headquarters, the Tenement Museum: photographs in the Library of Congress (Detroit Publishing Company, Historic American Buildings Survey, Carol M. Highsmith Archive; no known restrictions).
+- The other buildings: outlines and heights from the city's model, looks from written descriptions and general knowledge, not checked against a photograph.
+- Haughwout Building, Bayard-Condict Building and others: photographs of the Historic American Buildings Survey and of the Detroit Publishing Company, Library of Congress (no known restrictions).
+
+The sculpture before the Mercer Street towers is our own, of the size of the one that stands there; the figure on the roof of 250 East Houston Street likewise.
+
+Shops, bars, hotels and brands have names of our own.

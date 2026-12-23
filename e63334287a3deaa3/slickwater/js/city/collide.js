@@ -63,7 +63,7 @@
 
   K.init = function () {
     W.reset({ x0: -2300, z0: -5376, x1: 4864, z1: 7168 }); W.base = base; W.roofAt = roof; W.fine = fine; W.surfaceMat = mat; W.water = C.SEA; jobs = []; free = [];
-    (RP.Facade.STYLES || []).forEach(function (s, i) { if (s.metal > 0.5) GLASS[i] = 1; });
+    (RP.Facade.STYLES || []).forEach(function (s, i) { if (s.metal > 0.5 || s.type === 5) GLASS[i] = 1; });
     decks(); C.on('drop', del);
   };
   K.ready = function (x, z) { for (var i = -1; i <= 1; i++) for (var j = -1; j <= 1; j++) { var X = x + i * 60, Z = z + j * 60, t = C.at(X, Z); if (C.listed(X, Z) && !(t && t.near)) return false; } return true; };

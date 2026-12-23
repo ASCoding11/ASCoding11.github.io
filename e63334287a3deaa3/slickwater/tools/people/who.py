@@ -117,3 +117,14 @@ FORCE = [
     ('rob2', A_ + 'Female_Adult_04', 'b_id1203', 'crop', BLACK, dict(bare=1)),
 ]
 for k, src, face, hair, hairc, more in FORCE: CAST[k] = dict(src=src, face=face, hair=hair, hairc=hairc, hs=512, lite=1, skip=['pistol', 'hat'], **more)
+
+# ---- other clothes for the two leads (actor.wear({ outfit })): the same head on another body
+def outfit(who, src, **more): d = {k: v for k, v in CAST[who].items() if k in ('face', 'hs', 'hair', 'hairc')}; d.update(src=src, **more); return d
+CAST.update({
+    'mara_suit':  outfit('mara', P_ + 'Business_Female_01'),
+    'mara_guard': outfit('mara', P_ + 'Security_Female_01', nape=.052, skip=['pistol', 'hat'], ops=CAST['sentry2']['ops']),
+    'mara_works': outfit('mara', P_ + 'Construction_Female_01', skip=['helmet']),
+    'jonah_suit':  outfit('jonah', P_ + 'Business_Male_02'),
+    'jonah_guard': outfit('jonah', P_ + 'Security_Male_01', skip=['pistol', 'hat'], ops=CAST['sentry']['ops']),
+    'jonah_works': outfit('jonah', P_ + 'Construction_Male_07', skip=['helmet']),
+})
