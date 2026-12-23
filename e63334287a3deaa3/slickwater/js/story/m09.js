@@ -17,6 +17,7 @@
 
   K.mission({
     id: 'forty-seven', num: 9, title: 'Forty-Seven', kind: 'heist', who: 'jonah', giver: 'odell', at: 'jewelStreet', needs: ['evidence'], pay: LOAN,
+    people: ['dov', 'nell', 'nym19', 'odell'],
     blurb: 'The loan is due on Friday: $58,000. A shop on 47th Street washes money for Hale. So Hale is going to pay himself.',
     setup: function (mm) { var m = mem(); K.be('jonah'); mm.plan = m.plan || 'loud'; mm.friend = m.friend || 'fenn'; mm.take = 0; mm.extra = 0; mm.gun = false; flags(mm); },
     steps: [

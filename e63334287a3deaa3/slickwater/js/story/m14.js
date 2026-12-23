@@ -21,6 +21,7 @@
 
   K.mission({
     id: 'closing-time', num: 14, title: 'Closing Time', kind: 'story', who: 'mara', giver: 'odell', at: H, needs: ['three-stories'], pay: 0,
+    people: ['dov', 'enforcer', 'nell', 'odell', 'sentry'],
     blurb: 'Hale has stopped being polite. An eviction, on a Friday night, with forty guards and a lectern.',
     setup: function (mm) { K.be('mara'); mm.done = {}; mm.soups = 0; mm.read = 0; mm.page = 0; if (RP.Clock) RP.Clock.set(21); },
     clear: function () { K.dark(0); },

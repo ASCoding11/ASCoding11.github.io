@@ -180,8 +180,8 @@ mara: Right. There'll be a window.
 [do nopass]
 
 == windowin chat once
-mara: Fire escape. Third floor. Nobody ever locks the way out.
-  > Escalera de incendios. Tercer piso. Nadie le pone llave a la salida.
+mara: Fire escape. Second floor. Nobody ever locks the way out.
+  > Escalera de incendios. Segundo piso. Nadie le pone llave a la salida.
 
 == lift bark once
 mara: And somebody has left their pass on a tray. People are so kind.

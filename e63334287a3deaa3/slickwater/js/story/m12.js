@@ -36,6 +36,7 @@
 
   K.mission({
     id: 'safe-deposit', num: 12, title: 'Safe Deposit', kind: 'heist', who: 'mara', giver: 'dov', at: B, needs: ['last-stop'], pay: 20000,
+    people: ['dov', 'enforcer', 'nell', 'nyf13', 'nyf16', 'odell', 'sentry'],
     blurb: "Key 219 opens a box on Wall Street. Walter's own key to the Quiet Room is in it. Dov used to work there. Dov is in Portugal.",
     setup: function (mm) { var m = mem(); mine(); K.be('mara'); mm.plan = m.plan || 'loud'; mm.friend = m.friend || 'fenn'; mm.take = 0; mm.extra = 0; T.set('turned', false); flags(mm); },
     steps: [
