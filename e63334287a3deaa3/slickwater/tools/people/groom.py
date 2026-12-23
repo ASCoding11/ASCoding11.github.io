@@ -59,7 +59,52 @@ class Head:
     def out(s, X):
         d, i = s.t.query(X, 4); w = 1 / (d + 1e-4) ** 2; w /= w.sum(1, keepdims=True); n = unit((s.N[i] * w[..., None]).sum(1)); p = (s.P[i] * w[..., None]).sum(1); return ((X - p) * n).sum(1), n
 
+# Short hair is no cards: from a metre off its hairs are thinner than a pixel and a card of them runs together into a leaf. It is fur instead: the scalp again and
+# again, each time a little further out and further along the way the hair lies; which hair of which layer a pixel shows is worked out in the game (furOf in js/chars.js).
+#   uv    where on the scalp the hair grows: .5 + metres / .6, flat from the crown out        mat    how far out (0..1), how far inside the hairline, and how far the hair runs on
+#   from one layer to the next, along the scalp (x, y: .5 + metres / .016)
+FUR = {     # stand: how upright it is, 1 straight up; shells: how many layers
+    'buzz': dict(stand=.85, shells=5), 'crop': dict(stand=.55, shells=9), 'short': dict(stand=.34, shells=11), 'coils': dict(stand=.95, shells=10), 'afro': dict(stand=.97, shells=13),
+    'messy': dict(stand=.36, shells=13), 'curly': dict(stand=.80, shells=13), 'back': dict(stand=.20, shells=12), 'part': dict(stand=.20, shells=12), 'tied': dict(stand=.15, shells=6), 'bun': dict(stand=.15, shells=6)}
+def fur(h, kind, st, put, a):
+    fu = {**FUR[kind], **{k: v for k, v in st.items() if k in ('stand', 'shells')}}; V, L = h['V'], h['L']; hd = Head(V); brow = L[[105, 334], 1].mean(); ear = (L[234] + L[454]) / 2; top = V[:13380, 1].max(); mid = np.array([0, brow + .01, ear[2] - .035]); ax = unit(np.array([0, 1., -.30])); ex = np.array([1., 0, 0]); ey = np.cross(ax, ex); R = .098
+    def flat(X): d = unit(X - mid); th = np.arccos(np.clip(d @ ax, -1, 1)); p = np.stack([d @ ex, d @ ey], -1); return unit(p) * (R * th)[..., None]
+    q = F[G == 'body']; q = q[(V[q][:, :, 1].min(1) > brow - .13) & (np.abs(V[q][:, :, 0]).max(1) < .22) & (S.EAR[q].max(1) < .05)]; T = mh.tri(q); Nv = mh.normals(V, T); u2 = flat(V)
+    # an even net of triangles over the flat picture of the scalp, laid back on the head
+    s = st.get('net', .0215); n = int(.24 / s); I, J = np.meshgrid(np.arange(-n, n + 1), np.arange(-n, n + 1), indexing='ij'); g = np.stack([(I + .5 * (J % 2)) * s, J * s * .866], -1).reshape(-1, 2); W_ = 2 * n + 1
+    tr = u2[T]; c0, e1, e2 = tr[:, 0], tr[:, 1] - tr[:, 0], tr[:, 2] - tr[:, 0]; det = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]; ok_ = (np.abs(det) > 1e-10) & (np.linalg.norm(tr - tr.mean(1, keepdims=True), axis=2).max(1) < .03); P = np.full((len(g), 3), np.nan); N = np.zeros((len(g), 3))
+    for i, x in enumerate(g):
+        r = x - c0; b = (r[:, 0] * e2[:, 1] - r[:, 1] * e2[:, 0]) / np.where(det == 0, 1, det); c = (e1[:, 0] * r[:, 1] - e1[:, 1] * r[:, 0]) / np.where(det == 0, 1, det); z = np.nonzero(ok_ & (b >= -1e-4) & (c >= -1e-4) & (b + c <= 1 + 1e-4))[0]
+        if not len(z): continue
+        w = np.stack([1 - b[z] - c[z], b[z], c[z]], 1); p = (V[T[z]] * w[..., None]).sum(1); k = np.linalg.norm(p - mid, axis=1).argmax(); P[i] = p[k]; N[i] = unit((Nv[T[z[k]]] * w[k][:, None]).sum(0))
+    # how far inside the hairline (.5 on it, 1 two centimetres in): the corners are too far apart to say more than that, and the game thins the hair out from it
+    have = ~np.isnan(P[:, 0]); on = np.zeros(len(g)); on[have] = np.clip(.5 + S.scalp(P[have][None], V, a, raw=True)[0] / .04, 0, 1)
+    q0 = (I * W_ * 0 + (I + n) * W_ + (J + n)); T0 = []
+    for i in range(2 * n):
+        for j in range(2 * n):
+            A, B, C, D = q0[i, j], q0[i + 1, j], q0[i, j + 1], q0[i + 1, j + 1]; T0 += [(A, B, D), (A, D, C)] if (j - n) % 2 else [(A, B, C), (B, D, C)]
+    T0 = np.array(T0); T0 = T0[have[T0].all(1) & (on[T0].max(1) > .49)]; us, iv = np.unique(T0, return_inverse=True); T0 = iv.reshape(-1, 3); P, N, on, g = P[us], N[us], on[us], g[us]; fc = np.cross(P[T0[:, 1]] - P[T0[:, 0]], P[T0[:, 2]] - P[T0[:, 0]]); T0 = np.where(((fc * N[T0[:, 0]]).sum(1) < 0)[:, None], T0[:, ::-1], T0)
+    hgt = sm(P[:, 1], brow + .008, brow + .062); back = sm(-P[:, 2], -(ear[2] - .02), -(ear[2] - .07)); low = 1 - hgt; ln = st['top'] * hgt + low * (st['sides'] * (1 - back) + st['nape'] * back); ln = ln * (1 - .55 * low * (1 - sm(P[:, 1], brow - .085, brow - .01))); front = sm(P[:, 2], L[10][2] - .05, L[10][2] - .012); ln = ln * (1 - .30 * front * (kind != 'afro')); X_, Y_, Z_ = np.eye(3); cr = np.array([.008, top, ear[2] - .035]); comb = st['comb']
+    if comb == 'forward': D = np.tile([.28, 0, 1.], (len(P), 1)) * hgt[:, None] - Y_ * low[:, None] * 1.4 + Z_ * low[:, None] * (.35 * (1 - back) - .2 * back)[:, None]
+    elif comb == 'crown': D = unit(P - cr) + unit(np.cross(Y_, P - cr) + 1e-6) * .35 - Y_ * low[:, None]
+    elif comb == 'back': D = np.tile([0, .1, -1.], (len(P), 1)) + X_ * (P - mid)[:, :1] * 1.5 + Y_ * (low * (1.6 * sm(P[:, 2], ear[2] + .03, ear[2] + .06) - .9))[:, None]
+    elif comb == 'side': sg = np.tanh((P[:, :1] - .028) / .008); D = sg * X_ * hgt[:, None] + np.array([0, 0, .25]) * front[:, None] - Z_ * .45 * (1 - front[:, None]) - Y_ * low[:, None] * 1.3 - Z_ * low[:, None] * .4
+    elif comb == 'tied': knot = np.array([0, brow + st.get('knoty', .012), ear[2] - .105]); D = knot - P; ln = np.minimum(.036, np.linalg.norm(D, axis=1) * .8)
+    else: D = N * .2 - Y_
+    tang = lambda d, no: unit(d - no * (d * no).sum(1, keepdims=True)); D = tang(D, N); K = fu['shells']; sd = fu['stand'] + (1 - fu['stand']) * .0; run = np.sqrt(1 - sd ** 2); x = P.copy(); no = N; Pp, Nn, U, M = [], [], [], []; step = ln * run / K
+    dr = (flat(P + D * .002) - flat(P)) / .002; dv = np.clip(.5 + dr * step[:, None] / .016, 0, 1)
+    for k in range(1, K + 1):
+        f = k / K; x = x + tang(D, no) * step[:, None]; s2, no = hd.out(x); x = x + no * (.0004 + ln * sd * f - s2)[:, None]
+        Pp.append(x.copy()); Nn.append(unit(no + tang(D, no) * .25 * run)); U.append(np.clip(.5 + g / .6, 0, 1)); M.append(np.c_[np.full(len(P), f), on, dv])
+    m = len(P); lay = lambda ks: np.concatenate([T0 + (k - 1) * m for k in ks]); far = [K, max(1, round(K * .6)), max(1, round(K * .25))]; print('fur', kind, 'net', len(T0), 'layers', K)
+    return dict(pos=put(np.concatenate(Pp)), nrm=np.concatenate(Nn), uv=np.concatenate(U), mat=np.concatenate(M), idx=lay(range(K, 0, -1)), idx2=lay(far), long=False, fur='curl' if kind in ('coils', 'afro', 'curly') else 'hair')
+
 def grow(h, style, put, a, body=None):
+    k_ = style if isinstance(style, str) else style.get('kind') or style.get('like')
+    if k_ in FUR:
+        st = {**STYLES[k_], **(style if isinstance(style, dict) else {})}; g_ = fur(h, k_, st, put, a)
+        if st.get('tail') or st.get('bun'): g_['more'] = grow(h, {**st, 'like': k_, 'kind': '-', 'n': 60, 'knotted': 1}, put, a)      # (what hangs from the knot is cards)
+        return g_
     st = dict(STYLES[style] if isinstance(style, str) else {**STYLES[style['like']], **style}); g = np.random.default_rng(st.get('seed', 11)); V, L = h['V'], h['L']; hd = Head(V); hd.add(body) if body is not None else None; eyey = (L[33, 1] + L[263, 1]) / 2; brow = L[[105, 334], 1].mean(); ear = (L[234] + L[454]) / 2; top = V[:13380, 1].max(); mid = np.array([0, brow + .01, ear[2] - .035]); half = abs(L[234][0] - L[454][0]) / 2
     if max(st['top'], st['sides']) < .0105 and st['comb'] != 'out': return None
     if st.get('lite'): st['n'] = int(st['n'] * .62); st['w'] *= 1.25
@@ -112,7 +157,7 @@ def grow(h, style, put, a, body=None):
     # cut closer than this it is painted on the skin (skin.py), not grown
     if comb != 'out': ok = fine | (ln > st.get('least', .0105)); pts, nr, lay, hgt, fine = pts[ok], nr[ok], lay[ok], hgt[ok], fine[ok]; n = len(pts)
     if not n: return None
-    cards = [(pts, nr, np.full(n, st['w']) * g.uniform(.8, 1.2, n) * (1 if comb == 'out' else (.75 + .35 * hgt)) * np.where(fine, .62, 1), STRIPS[st['strip']], lay, 1.0)]
+    cards = [] if st.get('knotted') else [(pts, nr, np.full(n, st['w']) * g.uniform(.8, 1.2, n) * (1 if comb == 'out' else (.75 + .35 * hgt)) * np.where(fine, .62, 1), STRIPS[st['strip']], lay, 1.0)]
     if st.get('tail'): cards.append(tail(knot, kn[0], st['tail'], g, hd, st))
     if st.get('bun'): cards.append(bun(knot, kn[0], st['bun'], g))
     Pp, Nn, U, M, I, I2, base = [], [], [], [], [], [], 0; C0 = mid + np.array([0, .02, 0])
