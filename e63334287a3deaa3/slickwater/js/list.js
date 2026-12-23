@@ -176,6 +176,7 @@
       city/landmarks/lowereast
       city/landmarks/lowereastown
       city/landmarks/eastsidedata
+      city/landmarks/eastsidebays
       city/landmarks/eastside
       city/landmarks/eastsidetowers
       city/landmarks/eastside-own

@@ -9,18 +9,27 @@
 
 - Every house in the table was looked for from every flight; where a taller neighbour stands in the way was worked out from the heights, and those points were left out. 300 of 476 show enough of a wall to measure
   a colour. Each measured colour that differed was then judged by eye: about 150 houses got another brick, among them many this file used to call sure (330 E 39, 604 and 747 Second, 34 E 47, 368 Third, East Midtown Plaza).
-- Not changed: 25 or so houses from before 1946 whose photo shows only the plain side wall and not the front, and all that no flight shows (about 175). Those colours are still guesses.
-- The photos have about 0.6 pixels a metre here: good for colour and big stripes, NOT for counting windows or balconies. Those stay judged.
+- A second, independent reading (`tools/looks/seen.txt`, eight flights) covers 320 of them: 225 agreed, 95 didn't. Those were looked at once more, now with the 2024 flight; 45 were corrected and the rest kept, where the
+  picture is clear or the two readings contradict each other (597 First, 463 First, 240 E 38, 42 E 214 and others). A dozen more that only the 2024 flight shows were corrected too. About 60 show in no flight: still guesses.
+- The photos have about 0.6 pixels a metre here: good for colour and big stripes, not for counting windows. The rhythm of the windows stays judged.
+
+## Measured in the laser scan of 2017 (NOAA data set 9306, "2017 NYC Topobathy Lidar", public domain; read with `tools/photos/scan.py`)
+
+- **Balconies** (`eastsidebays.js`, worked out by `tools/landmarks/eastside/balconies.py`): 240 houses from 1946 to 2015 were looked at. Of the 105 houses I had given balconies from memory only a handful had them on the sides
+  I had put them; on 76 the scan shows none, and they are gone. 39 houses now have them where the scan has them (side, place, width, depth, height). A few by hand from the plan of the points: 157 E 32, 134 E 22, 34 E 47,
+  319 E 24, 105 Lexington, 290 Third, 151 E 31. The finder misses about one in four, so some houses still lack a few. Low houses of the fifties and sixties: what stands out there is taken for a fire escape (judged by its depth).
+  The kind of rail (glass, bars) is still a guess, and so is every balcony on what was built after 2017. Balconies set back INTO the wall don't show in this reading.
+- **Storeys of the low houses** (`tools/city/fixes/eastside.json`): 347 ordinary houses on the avenues and side streets get the height of their ground floor and storeys as measured. The number of storeys follows the City's
+  record, but for eight houses where every floor in the scan says otherwise. Brownstones and row houses on the side streets were left alone: their stoops are made for the old height.
 
 ## How sure the looks are
 
-(This is about character and balconies; for colour the photos above come first.)
+(This is about character; for colour and balconies the two measurements above come first.)
 
 - **From memory of the real one (material and character meant to be right, details simplified):** 655 and 630 Third, 214 E 42, 222 E 41, 235 and 250 E 40, 300 E 40, 330 E 39, 260/261/270/285 Madison,
   591 Third, 560 Third, 45, 64 and 77 Park, 630 First, 415 E 37, 155 E 34, 200 Madison, 10 Park, 604 Second, 400 E 35, 151 E 31, 200 E 32, the N.Y.U. hospital blocks, 516 and 520 First, 430 E 29,
   Kips Bay Court, the Phipps houses, East Midtown Plaza, the V.A. hospital, 141 E 25, 149 E 23, 340 and 300 E 23, 381 Second, 205 E 20, 305 Second, Beth Israel, 38 Irving Place, 17 Lexington.
 - **A fair guess from age, use and height (white, red or beige brick for the houses of 1950 to 1975, brown for the seventies, stone and brick for the twenties):** all the others in `eastsidetowers.js`.
-  Which fronts have balconies, and where along them, is mostly judged and not measured.
 - **Newest houses (538 Third, 729 Second, 34 E 35, 201 E 23, 34th at Second):** finished after anything I know; a plain modern front stands there.
 - **The 150 middling houses and the ten small ones at the end of the table:** a fair guess, one and all, except the inn at 56 Irving Place (two plain fronts of 1834, steps, no sign) and 167 Third (the City's
   landmarks report gives 1890-91, late Romanesque, brick; the front here is simpler than that).
