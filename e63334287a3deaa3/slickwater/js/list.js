@@ -29,7 +29,7 @@
 
     life: '',
 
-    rooms: '',
+    rooms: 'rooms rooms/garage',
 
     story: '',
 

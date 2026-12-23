@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+  One room at a time, in its place in the city: rooms.html?room=garage&q=medium&x=0&y=1.6&z=1&yaw=0&pitch=0
+    x, y, z are the room's own (x to the LEFT as you walk in, z inward, y above its floor; z < 0 is the street); yaw 0 looks inward, 90 to the left
+    a, b: its two groups of lamps (1 and 0) · open: names of parts to open, with commas (roll0, street, office) · world=1: x z yaw as in fly.html
+    q low|medium|high · reach: how far tiles come in (m) · fov · h: the hour (0 to 24) · weather: clear, rain … · wet, night, lit: 0 to 1
+    with: the lines of js/list.js to load (base light city streets landmarks)
+  yaw and pitch are the camera's own, in degrees: 0 looks uptown (-z), 90 looks east (+x). Drag to look, WASD to fly, Q and E down and up.
+  window.__go({ x, y, z, yaw, pitch }) moves it; window.__ready is true once everything near it is in and drawn.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><title>Room camera</title><base href="../">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#111}canvas{width:100%;height:100%;display:block}#i{position:fixed;left:8px;top:6px;font:12px monospace;color:#fff;text-shadow:0 1px 2px #000;white-space:pre}</style></head>
+<body><canvas id="view"></canvas><div id="i"></div>
+<script src="/lib/three/r187/three.min.js"></script><script src="/lib/three/r187/three-addons.min.js"></script>
+<script>
+(function () {
+  var P = new URLSearchParams(location.search), n = function (k, d) { return P.get(k) == null ? d : +P.get(k); }, s = document.createElement('script');
+  var cam = { x: n('x', 0), y: n('y', 1.7), z: n('z', 20), yaw: n('yaw', 0) * Math.PI / 180, pitch: n('pitch', 0) * Math.PI / 180, vx: 0, vz: 0 }, keys = {}, still = 0;
+  window.__cam = cam; window.__ready = false; window.__go = function (o) { for (var k in o) cam[k] = k === 'yaw' || k === 'pitch' ? o[k] * Math.PI / 180 : o[k]; still = 0; window.__ready = false; placed = false; };
+  var id = P.get('room') || 'garage', placed = false; function place() { var r = RP.Rooms.all[id]; if (placed || P.get('world')) return; placed = true; var a = r.at(cam.x, cam.y, cam.z); cam.x = a.x; cam.y = a.y; cam.z = a.z; cam.yaw = Math.PI - (cam.yaw + r.yaw); }
+  s.src = 'js/list.js'; s.setAttribute('data-with', P.get('with') || 'base light city streets rooms'); s.onload = function () { SCRIPTS.then(go).catch(function (e) { console.error(e && e.stack || e); }); }; document.head.appendChild(s);
+  function go() {
+    var R = RP.R; R.init(document.getElementById('view')); R.renderer.debug.checkShaderErrors = true; RP.G.focus = cam;
+    return RP.sys.load().then(function () {
+      RP.sys.run('init'); if (P.get('h')) RP.Clock.set(+P.get('h')); if (P.get('weather')) RP.Weather.set(P.get('weather'), 0); if (P.get('wet')) RP.Weather.wet = +P.get('wet'); if (P.get('night')) RP.night = +P.get('night'); if (P.get('lit')) RP.Facade.U.uLitWin.value = +P.get('lit');
+      R.camera.far = 4000; R.camera.near = 0.2; R.camera.fov = n('fov', 62); R.camera.updateProjectionMatrix(); if (P.get('reach')) RP.City.reach = [+P.get('reach'), 320]; RP.CityLight.now = true; RP.Rooms.now = true; var rm = RP.Rooms.all[id]; rm.la = rm.ta = n('a', 1); rm.lb = rm.tb = n('b', 0); place(); var done = false;
+      var last = performance.now(), info = document.getElementById('i'), t = 0;
+      (function frame() {
+        requestAnimationFrame(frame); var now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now; var v = (keys.ShiftLeft ? 90 : 18) * dt, f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0), r = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+        cam.x += (Math.sin(cam.yaw) * f + Math.cos(cam.yaw) * r) * v; cam.z += (-Math.cos(cam.yaw) * f + Math.sin(cam.yaw) * r) * v; cam.y = Math.max(0.3, cam.y + ((keys.KeyE ? 1 : 0) - (keys.KeyQ ? 1 : 0)) * v);
+        place(); R.camera.position.set(cam.x, cam.y, cam.z); R.camera.rotation.set(cam.pitch, -cam.yaw, 0, 'YXZ'); R.camera.updateMatrixWorld();
+        RP.sys.run('frame', dt, dt, false); if (rm.st === 'in' && !done) { done = true; (P.get('open') || '').split(',').forEach(function (q) { if (rm.parts[q]) rm.parts[q].open(1); }); for (var i = 0; i < 300; i++) rm.partL.forEach(function (p) { p.step(1 / 60); }); RP.CityLight.now = true; }
+        RP.sys.run('step', 1 / 60);
+        if (P.get('test') && RP.City.missing) { window.__miss = RP.City.missing + ' room ' + rm.st; return; }
+        RP.Sky.dome.position.copy(R.camera.position); RP.Sky.dome.scale.setScalar(3500); R.followSun(R.camera.position); R.draw(dt);
+        info.textContent = 'x ' + cam.x.toFixed(0) + ' z ' + cam.z.toFixed(0) + ' y ' + cam.y.toFixed(1) + ' yaw ' + (cam.yaw * 57.3).toFixed(0) + ' | tiles ' + RP.City.count + ' calls ' + R.stats.calls + ' tris ' + (R.stats.tris / 1000 | 0) + 'k ' + (1000 / Math.max(1, dt * 1000) | 0) + ' fps' + (P.get('test') ? '' : '\nms of script, average/worst: ' + RP.sys.cost());
+        if (!RP.City.missing && (rm.st === 'in' || rm.st === 'broken') && !RP.Rooms.busy() && ++still > 3) window.__ready = true;
+      })();
+    });
+  }
+  addEventListener('keydown', function (e) { keys[e.code] = 1; }); addEventListener('keyup', function (e) { keys[e.code] = 0; });
+  var d = null; addEventListener('pointerdown', function (e) { d = [e.clientX, e.clientY]; }); addEventListener('pointerup', function () { d = null; });
+  addEventListener('pointermove', function (e) { if (!d) return; cam.yaw -= (e.clientX - d[0]) * 0.004; cam.pitch += (e.clientY - d[1]) * 0.004; d = [e.clientX, e.clientY]; });
+})();
+</script></body></html>
