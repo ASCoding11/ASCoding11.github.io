@@ -109,6 +109,14 @@
     build: [function (k) { k.prism(RP.Landmarks.wound([-1430, 1513.2, -1486, 1514.8, -1486, 1512.6, -1520.8, 1513.7, -1528.6, 1517, -1528.2, 1527.8, -1489.6, 1526.8, -1430, 1524.5]), -2.8, 0.38, 'pkRust'); for (var i = 0; i < 7; i++) [1511, 1525.5].forEach(function (z) { k.tube([[-1378 - i * 8, -4, z], [-1378 - i * 8, 0.2, z]], 0.22, 7, 'pkSleeper'); }); }],
     things: function (S, p) { var q = [-1377.5, 1509.6, -1430, 1513.6, -1486, 1515.2, -1486, 1513, -1520.8, 1514.1, -1528.2, 1517.2, -1527.8, 1527.4, -1489.6, 1526.4, -1430, 1524.1, -1431, 1524.1, -1396.4, 1527.4, -1377.5, 1526.6], i; for (i = 0; i + 3 < q.length; i += 2) if (q[i] - q[i + 2] !== 1) K.run(p, S, 'rail', q[i], q[i + 1], q[i + 2], q[i + 3], i > 1 && i < 16 ? 0.39 : 0.27, 1.1);
       K.scatter(p, S, ['pkset2', 'pkset1', 'pkset2'], -1522, 1516, -1436, 1524, 3.6, 0.6, ['wood']); K.umb(p, S, [[-1515, 1521], [-1505, 1519], [-1494, 1522], [-1482, 1519], [-1470, 1521], [-1458, 1518], [-1447, 1521]], [0.55, 0.2, 0.16]); } });
+  // ------------------------------------------------------------------ Pier 34: two fingers of concrete on piles, the river between them
+  K.water = [[-223.6, 4124.4, -471, 4223.4, -472.6, 4227, -462, 4256.6, -457, 4258.6, -450, 4255.8, -266, 4184.4, -250, 4178.6, -234, 4174.8, -215, 4172.6, -205.4, 4172]];
+  K.add('pier34', { near: 320, touch: true, erase: [[-512, 4180, -440, 4280], [-440, 4164, -330, 4262], [-330, 4146, -270, 4214], [-270, 4128, -232, 4190]], build: [function (k, pk) {
+    var b = pk.b; pk.J.g.forEach(function (g) { if (g[0] !== 'conc') return; for (var r = 2; r < g.length; r++) { var q = g[r], n = q.length, run = 0; for (var i = 0; i < n; i += 2) {
+      var x0 = b[0] + q[i] / 100, z0 = b[1] + q[i + 1] / 100, x1 = b[0] + q[(i + 2) % n] / 100, z1 = b[1] + q[(i + 3) % n] / 100, L = Math.hypot(x1 - x0, z1 - z0); if (L < 0.05) continue;
+      K.face(k, [[x0, -1.0, z0], [x1, -1.0, z1], [x1, 0.15, z1], [x0, 0.15, z0]], 'pkConc', [-(z1 - z0) / L, 0, (x1 - x0) / L], true); for (run += L; run > 6; run -= 6) { var t = 1 - (run - 6) / L; if (t >= 0 && t <= 1) k.tube([[x0 + (x1 - x0) * t, -3.6, z0 + (z1 - z0) * t], [x0 + (x1 - x0) * t, -0.9, z0 + (z1 - z0) * t]], 0.24, 6, 'pkConc'); }
+    } } });
+  }] });
   // ------------------------------------------------------------------ Pier 34: the tower that breathes for the tunnel under the river: tan brick, piers
   // from the foot to the top, tall louvres between them, no windows to live behind (the City's plain box there goes)
   RP.City.cuts['pk-vent34'] = { k: '-2_16', b: 0 };
