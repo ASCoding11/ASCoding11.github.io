@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Spire, Turbo Trail and Escapade: blocky again": "Spire, Turbo Trail y Escapade: otra vez en bloques",
+    "Spire": "Spire",
+    "Turbo Trail": "Turbo Trail",
+    "Escapade": "Escapade",
+    "The box people are back in all three games, with square heads, arms and legs.": "Vuelven los personajes de bloques en los tres juegos, con cabeza, brazos y piernas cuadrados.",
+    "Blocks, towers, desks and scenery are plain and chunky again too.": "Los bloques, las torres, los pupitres y el paisaje también vuelven a ser sencillos y macizos.",
+    "Your levels, times, hats and stars are just as you left them.": "Tus niveles, tiempos, gorros y estrellas siguen como los dejaste.",
+    "Backrooms 1v1–4v4: blocky again": "Backrooms 1v1–4v4: otra vez en bloques",
+    "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
+    "The box people are back: square hazmat suits, chunky guns and a square-headed Entity.": "Vuelven los personajes de bloques: trajes cuadrados, armas toscas y una Entidad de cabeza cuadrada.",
+    "Level 0 is plain again too, with simple walls, builds and carpet.": "El Nivel 0 también vuelve a ser sencillo, con paredes, construcciones y moqueta simples.",
+    "Your rating, wins and settings are just as you left them.": "Tu puntuación, tus victorias y tus ajustes siguen como los dejaste.",
+    "Leaf Sweep: friendlier garden gloves": "Leaf Sweep: guantes de jardín más simpáticos",
+    "Leaf Sweep": "Leaf Sweep",
+    "Your hands now wear padded cream gloves with green fingertips, red cuffs and a leaf sewn on the back, with every tool.": "Ahora llevas guantes acolchados de color crema con las puntas verdes, puños rojos y una hoja cosida en el dorso, con todas las herramientas.",
     "Slipstream: a new view on every track": "Slipstream: nuevas vistas en cada circuito",
     "New scenery everywhere!": "¡Paisajes nuevos en todos!",
     "Slipstream": "Slipstream",
