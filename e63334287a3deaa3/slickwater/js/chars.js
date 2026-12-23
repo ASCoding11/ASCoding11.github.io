@@ -100,7 +100,7 @@
   }
   function loadGLB(name, prog) {
     return new Promise(function (res, rej) {
-      var l = new T.GLTFLoader(); if (window.MeshoptDecoder) l.setMeshoptDecoder(window.MeshoptDecoder); if (RP.Squeeze) l.register(RP.Squeeze.model({ low: !!RP.R.q && !RP.R.q.shadow, small: BODIES[name].ny || /^patrol/.test(name) ? 256 : 0 }));     // (small: crowd.js draws these from far off)
+      var l = new T.GLTFLoader(); if (window.MeshoptDecoder) l.setMeshoptDecoder(window.MeshoptDecoder); if (RP.Squeeze) l.register(RP.Squeeze.model({ low: !!RP.R.q && !RP.R.q.shadow, small: BODIES[name].ny || BODIES[name].job || /^patrol/.test(name) ? 256 : 0 }));     // (small: crowd.js draws these from far off)
       l.load((BODIES[name].own ? OWN : ASSETS) + name + '.glb?v=' + VERSION, res, function (e) { prog(name, e.loaded, e.total); }, rej);
     });
   }
