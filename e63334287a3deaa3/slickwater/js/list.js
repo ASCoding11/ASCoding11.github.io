@@ -210,6 +210,7 @@
       rooms/loan
       rooms/records
       rooms/law
+      rooms/tailor
       es/rooms`,
 
     yards: `

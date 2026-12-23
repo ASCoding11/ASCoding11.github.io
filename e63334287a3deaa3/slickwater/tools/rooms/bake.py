@@ -27,7 +27,7 @@ class Bake:
     def __init__(B, R, q):
         B.R, B.q = R, q; B.rng = np.random.default_rng(7); B.tris, B.tri_kind = [], []
         t0 = time.time(); B.charts(); B.samples(); print(f'  {len(R.F)} faces, {len(R.props)} props, light map {B.W}x{B.H}, {len(B.SP)} light samples', flush=True)
-        B.scene(); B.light(); B.volume(); B.env(); print(f'  lit in {time.time() - t0:.0f} s', flush=True)
+        B.scene(); B.light(); B.volume(); B.env(); B.mirrors(); print(f'  lit in {time.time() - t0:.0f} s', flush=True)
     # ------------------------------------------------ light map charts: whole numbers of texels, their middles on the face's edges
     def charts(B):
         R, ts = B.R, B.q['ts']; L = []
@@ -79,7 +79,7 @@ class Bake:
             I = p['I']; V.append(p['P'][I]); n = len(I); base.append(p['C'][I].mean(1).clip(0, .85)); emA.append(np.zeros((n, 3))); src.append(np.full(n, 1)); C = np.zeros((n, 9)); C[:, :3] = I + s0; ch.append(C)
         B.V = np.concatenate(V).astype(np.float32); B.base, B.em, B.src, B.ch = map(np.concatenate, (base, emA, src, ch))
         e1, e2 = B.V[:, 1] - B.V[:, 0], B.V[:, 2] - B.V[:, 0]; B.gn = np.cross(e1, e2); B.gn /= np.maximum(np.linalg.norm(B.gn, axis=1, keepdims=True), 1e-12)
-        glowlamp = np.concatenate([np.full(len(v), bool(f.lamp)) for f, v in zip(R.T, V)] + [np.zeros(len(p['I']), bool) for p in R.props]); B.glow = np.concatenate([np.broadcast_to(f.tint * f.glow, (len(v), 3)) for f, v in zip(R.T, V)] + [np.zeros((len(p['I']), 3)) for p in R.props]); B.gA = np.concatenate([np.full(len(v), 1 if f.lamp == 'B' else 0) for f, v in zip(R.T, V)] + [np.zeros(len(p['I']), int) for p in R.props])
+        glowlamp = np.concatenate([np.full(len(v), bool(f.lamp)) for f, v in zip(R.T, V)] + [np.zeros(len(p['I']), bool) for p in R.props]); B.glow = np.concatenate([np.broadcast_to(f.tint * f.glow * (1 if f.print is None else B.R.avg.get(f.print, .5)), (len(v), 3)) for f, v in zip(R.T, V)] + [np.zeros((len(p['I']), 3)) for p in R.props]); B.gA = np.concatenate([np.full(len(v), 1 if f.lamp == 'B' else 0) for f, v in zip(R.T, V)] + [np.zeros(len(p['I']), int) for p in R.props])
         B.S = rs.EmbreeScene(); keep = ~glowlamp; B.map = np.nonzero(keep)[0]; B.M = TriangleMesh(B.S, B.V[keep]); B.S2 = rs.EmbreeScene(); B.M2 = TriangleMesh(B.S2, B.V)   # (S: without the lamps' own shapes, S2: with them)
     def hit(B, o, d, far=1e6, full=False):
         r = (B.S2 if full else B.S).run(o.astype(np.float32), d.astype(np.float32), np.full(len(o), far, np.float32) if np.isscalar(far) else far.astype(np.float32), query='INTERSECT', output=True); p = r['primID'].astype(int)
@@ -180,6 +180,15 @@ class Bake:
         p = np.array(B.R.probe if B.R.probe is not None else (B.vlo + B.vhi) / 2 + [0, .1, 0]); W, H = 128, 64; ss = 3; y, x = np.mgrid[0:H * ss, 0:W * ss]; th = (y + .5) / (H * ss) * np.pi; ph = (x + .5) / (W * ss) * 2 * np.pi - np.pi; d = np.stack([np.sin(th) * np.cos(ph), np.cos(th), np.sin(th) * np.sin(ph)], -1).reshape(-1, 3)
         pr, u, v, t = B.hit(np.broadcast_to(p, d.shape), d, full=True); I = np.nonzero(pr >= 0)[0]; q = pr[I]; alb = np.concatenate([B.base, B.base, B.base.mean(1, keepdims=True)], 1); o = np.zeros((len(d), 7)); o[I] = B.look(q, u[I], v[I], B.L) * alb[q]; g = B.glow[q]; isB = B.gA[q][:, None]; o[I, :3] += g * (1 - isB); o[I, 3:6] += g * isB; M = np.nonzero(pr < 0)[0]; o[M, 6] = B.sky(d[M])
         B.envp = p; B.envi = np.minimum(o, 7).reshape(H, ss, W, ss, 7).mean((1, 3))
+
+    def mirrors(B):   # each looking glass (kit.mirror): the room behind you, painted from where you would stand
+        R = B.R
+        for f in R.F:
+            if not hasattr(f, 'mirror'): continue
+            eye, far = f.mirror; a, b, d = f.P[0, 0], f.P[0, 1], f.P[1, 0]; n = f.N[0, 0]; c = (a + b) / 2; e = c + n * far; e[1] = eye; V = e - 2 * n * np.dot(e - c, n); x0, y0, w, h = R.rects[f.print]; W, H = round(w * R.sheet.width), round(h * R.sheet.height); ss = 3
+            y, x = np.mgrid[0:H * ss, 0:W * ss]; q = a + (b - a) * ((x + .5) / (W * ss)).reshape(-1, 1) + (d - a) * (1 - (y + .5) / (H * ss)).reshape(-1, 1); dr = q - V; dr /= np.linalg.norm(dr, axis=1, keepdims=True)
+            pr, u, v, t = B.hit(q + n * .02, dr, full=True); I = np.nonzero(pr >= 0)[0]; o = np.zeros((len(q), 3)); k = pr[I]; o[I] = B.look(k, u[I], v[I], B.L)[:, :3] * B.base[k] + B.glow[k] * (1 - B.gA[k][:, None]); o[pr < 0] = 1.1 * np.array([.8, .9, 1])
+            o = np.minimum(o, 3.9).reshape(H, ss, W, ss, 3).mean((1, 3)) * [.74, .78, .77]; im = Image.fromarray((np.clip(o / f.glow, 0, 1) ** (1 / 2.2) * 255 + .5).astype(np.uint8)); X, Y = round(x0 * R.sheet.width), round(y0 * R.sheet.height); R.sheet.paste(im.resize((W + 4, H + 4)), (X - 2, Y - 2)); R.sheet.paste(im, (X, Y))
 
 CTX = multiprocessing.get_context('fork'); _fn = _B = None
 def _piece(s): _B.rng = np.random.default_rng(7 + s.start); return _fn(s)

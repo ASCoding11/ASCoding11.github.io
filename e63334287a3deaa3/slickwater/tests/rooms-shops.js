@@ -1,0 +1,10 @@
+// What you can do in the shops that aren't for robbing.   node tests/play.js tests/rooms-shops.js
+await ev(async () => { await __RP__.start('new'); RP.Rooms.now = true; });
+const go = (id, pt) => ev(async ([id, pt]) => { const r = RP.Rooms.all[id], a = r.points[pt]; await __RP__.go(a.x, a.z, 0, { fresh: true }); for (let i = 0; i < 300 && r.st !== 'in'; i++) { __RP__.step(1); if (i % 10 === 0) await new Promise(q => setTimeout(q, 30)); } RP.G.player.teleport(a.x, a.y == null ? .2 : a.y + .05, a.z); __RP__.step(12); return [r.st, RP.Use.cur ? RP.Use.cur.id : null]; }, [id, pt]);
+log(await go('tailor', 'chair'));
+const cut = await ev(() => { RP.save.cash = 100; const P = RP.G.player; RP.Police.report({ face: true, level: 1, x: P.pos.x + 200, z: P.pos.z }); const had = RP.Police.clues.some(c => c.kind === 'face'); const u = RP.Use.all ? (RP.Use.all.find ? RP.Use.all.find(x => x.id === 'tailor.chair') : RP.Use.all['tailor.chair']) : null; if (!u) return ['no use', Object.keys(RP.Use)]; const w = u.when(); u.fn(); return [had, w, RP.save.cash, RP.Police.clues.some(c => c.kind === 'face'), u.when()]; });
+ok('chair ' + JSON.stringify(cut), cut[0] === true && cut[1] && cut[2] === 70 && cut[3] === false && !cut[4]);
+const poor = await ev(() => { RP.save.cash = 5; RP.G.time += 100; const u = RP.Use.all.find ? RP.Use.all.find(x => x.id === 'tailor.chair') : RP.Use.all['tailor.chair']; u.fn(); return RP.save.cash; }); ok('chair, no money: ' + poor, poor === 5);
+await ev(() => { RP.Police.forget('all'); RP.emit('x'); }); log(await go('tailor', 'fitting'));
+const m = await ev(() => { const u = RP.Use.all.find ? RP.Use.all.find(x => x.id === 'tailor.mirror') : RP.Use.all['tailor.mirror']; const w = u.when(); u.fn(); return [w, !!RP.Locker.on || !!RP.Locker.isOpen || !!RP.G.paused || [...document.querySelectorAll('[id*=lock],[class*=lock]')].filter(e => e.offsetParent).length]; }); ok('mirror ' + JSON.stringify(m), m[0] && m[1]); await shot('mirror');
+const sp = await ev(() => ['shop.clever', 'shop.tailor'].map(n => !!RP.Rooms.spot(n))); ok('names ' + sp, sp.every(Boolean));
