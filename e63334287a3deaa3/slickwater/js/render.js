@@ -1,5 +1,5 @@
 /*
- * Rendering (RP.R): the renderer and its quality presets, the sun, the times of day (R.ATMOS) and the frame path (the
+ * Rendering (RP.R): the renderer and its quality presets, the sun, the grade by the time of day (R.LOOK) and the frame path (the
  * sky, its light and the haze are sky.js). Since December 2026 the frame path works the way Midnight Ops' does (ironveil/js/render.js):
  *
  *   scene -> one half-float (HDR) target, multisampled, with its depth kept as a texture
@@ -9,7 +9,7 @@
  *            (so shade stays readable without washing out the light), the ACES filmic curve with highlights drawn back
  *            toward neutral, a cool-shadow / warm-highlight grade, contrast, vignette, the hit and low-health edges, grain
  *
- * Every number a look needs is in its R.ATMOS entry: change a time of day there, not in the shaders. Low has no post
+ * Every number a look needs is in R.LOOK: change it there, not in the shaders. Low has no post
  * stack: the same curve and an average grade run as the renderer's own tone mapping, and the red edge is the HUD's.
  *
  * The page runs three.js r187 through the site's r128 layer (/lib/three/README.md): colour management off, so every
@@ -24,12 +24,12 @@
     // pr: pixel-ratio cap · shadow: the size of the sun's shadow map close to the player · wide: the one for the whole
     // town (its size, how far it reaches each way in metres) · post: the HDR frame path · msaa: samples in its target · sea: sea detail · far: draw distance (m) ·
     // ao: samples of the contact shading (0: none) · lod: people's mid and far distances (m) · fol: foliage density · decals · particles · aniso: texture sharpness
-    low:    { pr: 0.85, shadow: 0,    wide: null, post: false, msaa: 0, ao: 0, sea: 0, far: 420, lod: [5, 13],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
-    medium: { pr: 1.25, shadow: 1024, wide: [2048, 190], post: true,  msaa: 2, ao: 9, sea: 1, far: 650, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
-    high:   { pr: 1.5,  shadow: 2048, wide: [3072, 220], post: true,  msaa: 4, ao: 15, sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
+    low:    { pr: 0.85, shadow: 0,    wide: null, post: false, msaa: 0, ao: 0, sea: 0, far: 12000, lod: [5, 13],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
+    medium: { pr: 1.25, shadow: 1024, wide: [2048, 190], post: true,  msaa: 2, ao: 9, sea: 1, far: 12000, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
+    high:   { pr: 1.5,  shadow: 2048, wide: [3072, 220], post: true,  msaa: 4, ao: 15, sea: 2, far: 12000, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
   };
 
-  var R = RP.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, stats: { calls: 0, tris: 0 },
+  var R = RP.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), frame: 0, stats: { calls: 0, tris: 0 },
     flash: new T.Vector3(),   // an added flash of light over the whole picture (explosions); it fades by itself
     hurt: 0, low: 0 };        // the red edge of a hit, and how near death (0..1): hud.js sets them
 
@@ -95,19 +95,18 @@
     R.camera.aspect = w / h; R.camera.updateProjectionMatrix();
   };
 
-  // Low draws straight to the canvas, so the final pass's curve and an average of the grades run inside every
+  // Low draws straight to the canvas, so the final pass's own steps, with an average of the grades, run inside every
   // material as three's custom tone mapping: a few sums a pixel, no extra pass
   function lowToneMapping() {
     var tm = [
       'vec3 CustomToneMapping( vec3 color ) {',
-      '\tvec3 x = color * toneMappingExposure;',
-      '\tfloat l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tx *= mix( 1.2, 1.0, smoothstep( 0.012, 0.09, l0 ) );',
-      '\tvec3 c = clamp( ( x * ( 2.51 * x + 0.03 ) ) / ( x * ( 2.43 * x + 0.59 ) + 0.14 ), 0.0, 1.0 );',
-      '\tfloat l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tc = mix( vec3( l ), c, 1.1 );',
-      '\tc += vec3( -0.012, 0.003, 0.024 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
-      '\tc *= mix( vec3( 1.0 ), vec3( 1.05, 1.0, 0.92 ), smoothstep( 0.45, 1.0, l ) );',
+      '\tvec3 x = color * toneMappingExposure; float l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
+      '\tx *= mix( 1.12, 1.0, smoothstep( 0.012, 0.09, l0 ) ); x = max( mix( vec3( l0 ), x, 1.08 ), 0.0 );',
+      '\tfloat m = max( x.r, max( x.g, x.b ) ); vec4 y = vec4( x, m ), k = clamp( ( y * ( 2.51 * y + 0.03 ) ) / ( y * ( 2.43 * y + 0.59 ) + 0.14 ), 0.0, 1.0 );',
+      '\tvec3 c = mix( k.rgb, x / max( m, 1e-5 ) * k.a, 0.4 ); float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
+      '\tc = mix( vec3( l ), c, 1.0 - 0.22 * smoothstep( 0.6, 1.0, l ) ); c += vec3( -0.003, 0.002, 0.008 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
+      '\tc *= mix( vec3( 1.0 ), vec3( 1.04, 1.0, 0.95 ), smoothstep( 0.45, 1.0, l ) );',
+      '\tc = clamp( ( sqrt( max( c, 0.0 ) ) - 0.5 ) * 1.1 + 0.5, 0.0, 1.0 ); c *= c;',   // (the contrast, on the picture as seen: a square root stands in for the screen's curve)
       '\treturn clamp( c, 0.0, 1.0 );',
       '}'].join('\n');
     var tp = T.ShaderChunk.tonemapping_pars_fragment, ti = tp.indexOf('vec3 CustomToneMapping'), te = ti >= 0 ? tp.indexOf('}', ti) : -1;
@@ -159,37 +158,32 @@
       '#endif'].join('\n');
   }
 
-  // ------------------------------------------------------------------ times of day
-  // Each has its photograph of the sky (RP.Sky.PIC, by the same name). sun: direction toward it (the light may stand a
-  // little higher than in the photograph, or everything would be in shadow) · sunCol (sRGB), sunI: its light · sky: the
-  // photograph's strength · amb: how much more light it gives than it shows (a street is also lit by the houses across
-  // it) · fill: how much of the sky's average light plants get · bounce: light off the ground (linear) ·
-  // lit: how many rooms have a light on (0 to 1) · haze: how bright it is against the sky · fogD: haze per metre at sea level · fogH: the height over which it thins.
-  // Together they are set so that a grey card (18%) in the sun comes out near 165 of 255, a white wall (60%) near 235
-  // and a dark leaf (6%) near 85, as in a well exposed photograph.
-  // look: the final pass's grade (Midnight Ops' moods in daylight): exp exposure, lift how much the dark part of the
-  // picture is raised, sat saturation, cool added to the shadows, warm multiplied into the highlights, con contrast,
-  // vig vignette, bloom (its strength) and glow (how bright a thing must be, in sunlit-white-walls, to bloom)
-  R.ATMOS = {
-    afternoon: { sun: [0.55, 0.66, 0.62], sunCol: '#fff0dc', sunI: 1.27, sky: 0.95, amb: 1.85, fill: 0.75, bounce: [0.28, 0.235, 0.175], haze: 0.92, fogD: 0.00046, fogH: 200,
-      look: { exp: 0.84, lift: 1.05, sat: 1.1, cool: [-0.004, 0.002, 0.01], warm: [1.04, 1.0, 0.95], con: 1.1, vig: 0.2, bloom: 0.1, glow: 1.6 } },
-    golden: { sun: [-0.62, 0.23, 0.56], sunCol: '#ffd3a4', sunI: 1.32, lit: 0.2, sky: 1, amb: 1.35, fill: 0.9, bounce: [0.20, 0.145, 0.105], haze: 1, fogD: 0.0006, fogH: 180,
-      look: { exp: 0.96, lift: 1.12, sat: 1.06, cool: [-0.005, 0.003, 0.013], warm: [1.05, 1.0, 0.94], con: 1.09, vig: 0.24, bloom: 0.12, glow: 1.5 } },
-    // dusk: the sun almost in the sea in the west, warm and low, the shade a soft violet blue
-    dusk: { sun: [-0.74, 0.18, 0.44], sunCol: '#ffb780', sunI: 1.1, lit: 1, sky: 0.8, amb: 1.3, fill: 0.95, bounce: [0.12, 0.095, 0.085], haze: 0.6, fogD: 0.00058, fogH: 180,
-      look: { exp: 1.26, lift: 1.18, sat: 1.05, cool: [-0.006, 0.002, 0.018], warm: [1.06, 1.0, 0.91], con: 1.08, vig: 0.34, bloom: 0.16, glow: 1.35 } }
+  // ------------------------------------------------------------------ the grade
+  // How bright things are is the sky's business (sky.js: the day's light and the eye that follows it). This is the film:
+  // R.LOOK, by the height of the sun in degrees. exp exposure, lift how much the dark part of the picture is raised, sat
+  // saturation, cool added to the shadows, warm multiplied into the highlights, con contrast, vig vignette, bloom (its
+  // strength) and glow (how bright a thing must be, in sunlit white walls, to bloom)
+  var K = ['exp', 'lift', 'sat', 'con', 'vig', 'bloom', 'glow', 'hue'];
+  R.LOOK = [
+    [-9, { exp: 1.05, lift: 1.35, sat: 1.06, cool: [-0.002, 0.002, 0.010], warm: [1.03, 1.0, 0.96], con: 1.08, vig: 0.26, bloom: 0.2, glow: 1.0, hue: 0.45 }],
+    [-4, { exp: 1.05, lift: 1.25, sat: 1.08, cool: [-0.004, 0.001, 0.014], warm: [1.04, 1.0, 0.95], con: 1.08, vig: 0.26, bloom: 0.18, glow: 1.1, hue: 0.45 }],
+    [1, { exp: 0.98, lift: 1.15, sat: 1.08, cool: [-0.004, 0.002, 0.012], warm: [1.05, 1.0, 0.93], con: 1.08, vig: 0.24, bloom: 0.14, glow: 1.4, hue: 0.45 }],
+    [12, { exp: 0.92, lift: 1.1, sat: 1.08, cool: [-0.004, 0.002, 0.010], warm: [1.04, 1.0, 0.95], con: 1.1, vig: 0.22, bloom: 0.12, glow: 1.5, hue: 0.4 }],
+    [35, { exp: 0.86, lift: 1.1, sat: 1.08, cool: [-0.002, 0.002, 0.006], warm: [1.03, 1.0, 0.96], con: 1.1, vig: 0.2, bloom: 0.1, glow: 1.6, hue: 0.35 }]
+  ];
+  var _look = { cool: [0, 0, 0], warm: [1, 1, 1] };
+  R.look = _look;
+  R.grade = function (el, W) {   // (called by RP.Sky.update)
+    var L = R.LOOK, i = 1, j, a, b, k; while (i < L.length - 1 && el > L[i][0]) i++;
+    k = Math.max(0, Math.min(1, (el - L[i - 1][0]) / (L[i][0] - L[i - 1][0]))); a = L[i - 1][1]; b = L[i][1];
+    for (j = 0; j < K.length; j++) _look[K[j]] = a[K[j]] + (b[K[j]] - a[K[j]]) * k;
+    for (j = 0; j < 3; j++) { _look.cool[j] = a.cool[j] + (b.cool[j] - a.cool[j]) * k; _look.warm[j] = a.warm[j] + (b.warm[j] - a.warm[j]) * k; }
+    if (W && W.grade) W.grade(_look);
+    if (R.post) R.post.look(_look);
   };
-
-  R.setAtmos = function (name) {
-    if (!R.ATMOS[name]) name = 'afternoon';
-    var a = R.atmos = R.ATMOS[name]; R.atmosName = name;
-    R.sunDir.set(a.sun[0], a.sun[1], a.sun[2]).normalize();
-    R.sun.color.copy(RP.col(a.sunCol)); R.sun.intensity = a.sunI;
-    RP.Sky.set(name, a);
-    RP.CityLight.atmos(a);
-    R.renderer.toneMappingExposure = a.look.exp * 0.8;   // (Low: with no shadows everything stands in full sun)
-    if (R.post) R.post.look(a.look);
-  };
+  // the old names for a time of day, for scenes that ask for one: they set the clock
+  var NAMED = { afternoon: 15.5, golden: 19.3, dusk: 20.6, night: 23 };
+  R.setAtmos = function (name) { if (RP.Clock && RP.Clock.set) RP.Clock.set(NAMED[name] == null ? NAMED.afternoon : NAMED[name]); };
 
   // the sun's shadow camera follows a point, snapped to shadow texels in light space so edges don't swim
   var _ax = new T.Vector3(), _ay = new T.Vector3();
@@ -212,7 +206,7 @@
   var _wp = new T.Vector3(1e9, 0, 0), _wd = new T.Vector3(), _wm = new T.Vector3();
   function wideSun(p) {
     var D = R.sunDir, w = R.wide, dx = p.x - _wp.x, dz = p.z - _wp.z;
-    if (dx * dx + dz * dz < 2025 && _wd.equals(D)) return;
+    if (dx * dx + dz * dz < 2025 && _wd.dot(D) > 0.99998) return;
     _wp.copy(p); _wd.copy(D);
     var X = R.q.wide[1], Y = X * D.y + 85 * Math.sqrt(1 - D.y * D.y), c = w.shadow.camera, sx = 2 * X / R.q.wide[0], sy = 2 * Y / R.q.wide[0];
     c.left = -X; c.right = X; c.top = Y; c.bottom = -Y; c.updateProjectionMatrix();
@@ -326,18 +320,21 @@
       // swamp its neighbours: canvas antialiasing never reaches a render target, and multisampling misses cut-out leaves
       'vec3 aaT(vec3 c){ return c / (1.0 + max(c.r, max(c.g, c.b))); }',
       'vec3 aaI(vec3 c){ return c / max(1.0 - max(c.r, max(c.g, c.b)), 1e-4); }',
+      // it walks along an edge to where it ends and shifts the sample by how far along this pixel is; (a fixed blur along
+      // the edge is longer than a far-off window is wide, and turned every lit one into an X)
+      'float lumAt(vec2 uv){ return luma(aaT(texture2D(tA, uv).rgb)); }',
       'vec3 scene(vec2 uv){',
       '  vec3 raw = texture2D(tA, uv).rgb; if (uAA < 0.5) return raw;',
-      '  vec3 nw = aaT(texture2D(tA, uv + vec2(-1.0, -1.0) * uPx).rgb), ne = aaT(texture2D(tA, uv + vec2(1.0, -1.0) * uPx).rgb);',
-      '  vec3 sw = aaT(texture2D(tA, uv + vec2(-1.0, 1.0) * uPx).rgb), se = aaT(texture2D(tA, uv + vec2(1.0, 1.0) * uPx).rgb);',
-      '  float lM = luma(aaT(raw)), lNW = luma(nw), lNE = luma(ne), lSW = luma(sw), lSE = luma(se);',
-      '  float lMin = min(lM, min(min(lNW, lNE), min(lSW, lSE))), lMax = max(lM, max(max(lNW, lNE), max(lSW, lSE)));',
-      '  if (lMax - lMin < max(0.02, lMax * 0.11)) return raw;',
-      '  vec2 dir = vec2(-((lNW + lNE) - (lSW + lSE)), (lNW + lSW) - (lNE + lSE));',
-      '  dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + max((lNW + lNE + lSW + lSE) * 0.03125, 0.0078)), -8.0, 8.0) * uPx;',
-      '  vec3 a = 0.5 * (aaT(texture2D(tA, uv - dir / 6.0).rgb) + aaT(texture2D(tA, uv + dir / 6.0).rgb));',
-      '  vec3 b = a * 0.5 + 0.25 * (aaT(texture2D(tA, uv - dir * 0.5).rgb) + aaT(texture2D(tA, uv + dir * 0.5).rgb));',
-      '  float lB = luma(b); return aaI((lB < lMin || lB > lMax) ? a : b);',
+      '  float m = luma(aaT(raw)), n = lumAt(uv + vec2(0.0, uPx.y)), s = lumAt(uv - vec2(0.0, uPx.y)), e = lumAt(uv + vec2(uPx.x, 0.0)), w = lumAt(uv - vec2(uPx.x, 0.0));',
+      '  float lo = min(m, min(min(n, s), min(e, w))), hi = max(m, max(max(n, s), max(e, w))), ct = hi - lo; if (ct < max(0.012, hi * 0.10)) return raw;',
+      '  float ne = lumAt(uv + uPx), sw = lumAt(uv - uPx), nw = lumAt(uv + vec2(-uPx.x, uPx.y)), se = lumAt(uv + vec2(uPx.x, -uPx.y));',
+      '  float eh = abs(nw + sw - 2.0 * w) + 2.0 * abs(n + s - 2.0 * m) + abs(ne + se - 2.0 * e), ev = abs(nw + ne - 2.0 * n) + 2.0 * abs(w + e - 2.0 * m) + abs(sw + se - 2.0 * s); bool hz = eh >= ev;',
+      '  float l1 = hz ? s : w, l2 = hz ? n : e, g1 = abs(l1 - m), g2 = abs(l2 - m), st = hz ? uPx.y : uPx.x, av; if (g1 >= g2) { st = -st; av = 0.5 * (l1 + m); } else av = 0.5 * (l2 + m);',
+      '  vec2 c = uv + (hz ? vec2(0.0, st) : vec2(st, 0.0)) * 0.5, o = hz ? vec2(uPx.x, 0.0) : vec2(0.0, uPx.y), p1 = c, p2 = c; float g = max(g1, g2) * 0.25, e1 = 0.0, e2 = 0.0; bool d1 = false, d2 = false;',
+      '  for (int i = 0; i < 7; i++) { float k = i < 2 ? 1.0 : i < 5 ? 2.0 : 4.0; if (!d1) { p1 -= o * k; e1 = lumAt(p1) - av; d1 = abs(e1) >= g; } if (!d2) { p2 += o * k; e2 = lumAt(p2) - av; d2 = abs(e2) >= g; } if (d1 && d2) break; }',
+      '  float a1 = hz ? uv.x - p1.x : uv.y - p1.y, a2 = hz ? p2.x - uv.x : p2.y - uv.y; bool near1 = a1 < a2; bool good = ((near1 ? e1 : e2) < 0.0) != (m < av);',
+      '  float off = good ? 0.5 - min(a1, a2) / (a1 + a2) : 0.0, sub = clamp(abs((2.0 * (n + s + e + w) + ne + nw + se + sw) / 12.0 - m) / ct, 0.0, 1.0); sub = smoothstep(0.0, 1.0, sub); off = max(off, sub * sub * 0.5);',
+      '  return aaI(aaT(texture2D(tA, uv + (hz ? vec2(0.0, st) : vec2(st, 0.0)) * off).rgb));',
       '}',
       'void main(){',
       '  vec2 d = vUv - 0.5; float r2 = dot(d, d);',
@@ -358,7 +355,7 @@
       '  t = pow(max(t, 0.0), vec3(1.0 / 2.2));',
       '  t = clamp((t - 0.5) * uCon + 0.5, 0.0, 1.0); t = mix(t, t * t * (3.0 - 2.0 * t), 0.15);',
       '  t *= mix(1.0 - uVig, 1.0, smoothstep(0.95, 0.25, sqrt(r2) * 1.2));',
-      '  float g = hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 91.7) - 0.5; t += g * (0.03 * (1.0 - luma(t)) + 0.008);',   // grain, mostly in the darks; also dithers
+      '  float g = hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 91.7) - 0.5; t += g * (0.016 * (1.0 - luma(t)) + 0.008);',   // grain, mostly in the darks; also dithers
       '  gl_FragColor = vec4(t, 1.0);',
       '}'
     ].join('\n'), {
@@ -395,7 +392,7 @@
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var eye = R.atmos ? R.atmos.look.exp * (1 + 0.55 * RP.Sky.inside) : 1; if (P) P.fin.uniforms.uExp.value = eye; else r.toneMappingExposure = eye * 0.8;
+    var eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside); if (P) P.fin.uniforms.uExp.value = eye; else r.toneMappingExposure = eye * 0.9;
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it

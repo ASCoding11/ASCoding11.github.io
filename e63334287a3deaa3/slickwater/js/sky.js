@@ -1,72 +1,125 @@
 /*
- * The sky (RP.Sky): a photograph of the whole sky for each time of day (assets/sky, packed by tools/sky; Poly Haven,
- * CC0). Everything that depends on the sky reads the same picture, so it all agrees:
+ * The sky (RP.Sky), worked out from the air itself, so the sun can stand anywhere: blue at noon, gold, red, the blue hour,
+ * and a city's own glow at night. Nothing is photographed. Everything that depends on the sky reads the same numbers:
  *
- *   the dome     S.dome, drawn behind everything
- *   the light    S.env, the reflection map: what every standard material is lit by in the shade, and mirrors. Plants
- *                and other Lambert materials take the sky's average light from the hemisphere light instead (R.hemi)
- *   the haze     distant things fade into the sky's own colour in that direction (warm toward the sun, blue away from
- *                it). three's fog chunks are replaced once, before any material compiles, so every material gets it
- *   the sea      mirrors it through skyAt() (sea.js)
+ *   the air      a small table of the clear sky's light in every direction (sunlight scattered by air, haze and ozone, with
+ *                the light that bounces on and on in it), worked out in script a few rows a frame
+ *   the picture  S.live, once round the compass and from the horizon to overhead: the air with real clouds in it, marched
+ *                through on the graphics card a strip a frame. A new one takes about four seconds and is faded in over the
+ *                next four, so clouds drift and turn colour without a step. Alpha: how much of the sun comes through there
+ *   the dome     S.dome, drawn behind everything: the picture, the sun or moon, a few stars
+ *   the light    nine numbers of light by direction (S.sh, in the haze's uniforms) are what every material is lit by in the
+ *                shade; mirrors read the picture through skyAt(). There is no reflection map to rebuild. Lambert materials
+ *                take the average from the hemisphere light (R.hemi)
+ *   the haze     distant things fade into the sky's own colour in that direction. three's fog chunks are replaced once,
+ *                before any material compiles, so every material gets it
  *
- * The pictures hold the sky above the horizon only: once round from left to right with the sun in the middle, from the
- * horizon up to straight overhead, more rows near the horizon. tools/sky/pack.py describes how light is stored and
- * prints S.PIC. R.ATMOS (render.js) says which picture goes with which time of day, and how strong it is.
+ * Brightness: from noon to midnight a street loses nine tenths of its light forty times over, and the eye follows.
+ * S.X is that eye: the light of the day is multiplied by it, and so is the electric light (S.lampK, 0 by day to 1 at
+ * night), so lamps fade in as the sky fades out just as they do in life. S.EYE says how bright a clear sky should look.
+ *
+ *   S.update(dt)  every frame (clock.js) · S.jump()  the clock was set: be ready at once · S.sunAt(h, out)  where the sun is
  */
 (function () {
   'use strict';
-  var T = THREE, R = RP.R, S = RP.Sky = {};
-  var DIR = '../blacktie/assets/sky/', VERSION = 1;
-  // printed by tools/sky/pack.py: up, the sky's average light on level ground; ring, its colour all the way round at two
-  // heights (2 to 7 and 18 to 32 degrees), each as sixteen colours from left to right with the sun at number 8
-  S.PIC = {
-    afternoon: { up: [0.343, 0.402, 0.593], ring: [   // sun at 45.6 degrees
-      0.273, 0.276, 0.346, 0.275, 0.282, 0.348, 0.3, 0.302, 0.367, 0.273, 0.295, 0.378, 0.302, 0.326, 0.409, 0.4, 0.434, 0.532, 0.537, 0.588, 0.71, 0.704, 0.778, 0.938, 0.727, 0.824, 1.014, 0.647, 0.714, 0.854, 0.518, 0.573, 0.686, 0.414, 0.439, 0.529, 0.316, 0.336, 0.411, 0.297, 0.302, 0.356, 0.267, 0.268, 0.323, 0.254, 0.261, 0.33,
-      0.099, 0.141, 0.289, 0.113, 0.157, 0.305, 0.208, 0.246, 0.381, 0.209, 0.248, 0.389, 0.165, 0.215, 0.373, 0.362, 0.425, 0.611, 0.357, 0.458, 0.724, 0.566, 0.697, 1.072, 0.553, 0.727, 1.172, 0.407, 0.523, 0.842, 0.236, 0.35, 0.637, 0.282, 0.345, 0.532, 0.311, 0.348, 0.485, 0.111, 0.156, 0.303, 0.134, 0.171, 0.306, 0.14, 0.175, 0.308] },
-    golden: { up: [0.222, 0.274, 0.357], ring: [   // sun at 8.9 degrees
-      0.299, 0.294, 0.291, 0.248, 0.253, 0.264, 0.164, 0.18, 0.214, 0.171, 0.178, 0.2, 0.201, 0.194, 0.196, 0.331, 0.281, 0.232, 0.519, 0.406, 0.283, 0.831, 0.513, 0.282, 1.119, 0.56, 0.247, 0.505, 0.347, 0.242, 0.378, 0.296, 0.231, 0.165, 0.157, 0.168, 0.121, 0.14, 0.175, 0.139, 0.156, 0.189, 0.191, 0.206, 0.234, 0.256, 0.265, 0.275,
-      0.233, 0.346, 0.5, 0.228, 0.337, 0.485, 0.202, 0.299, 0.434, 0.196, 0.266, 0.369, 0.213, 0.264, 0.342, 0.32, 0.341, 0.372, 0.526, 0.536, 0.523, 1.045, 1.095, 1.046, 0.759, 0.819, 0.854, 0.41, 0.511, 0.619, 0.346, 0.441, 0.546, 0.251, 0.301, 0.371, 0.184, 0.25, 0.346, 0.178, 0.256, 0.37, 0.202, 0.298, 0.435, 0.225, 0.33, 0.476] },
-    dusk: { up: [0.301, 0.278, 0.364], ring: [   // sun at 4.8 degrees
-      0.072, 0.069, 0.09, 0.053, 0.051, 0.068, 0.046, 0.047, 0.065, 0.05, 0.049, 0.066, 0.064, 0.059, 0.074, 0.118, 0.099, 0.111, 0.421, 0.285, 0.204, 3.117, 1.809, 0.698, 4, 3.896, 1.457, 3.988, 2.991, 1.077, 2.413, 1.291, 0.558, 0.99, 0.552, 0.326, 0.364, 0.239, 0.21, 0.201, 0.165, 0.177, 0.135, 0.134, 0.16, 0.098, 0.097, 0.12,
-      0.155, 0.144, 0.197, 0.155, 0.141, 0.188, 0.148, 0.139, 0.187, 0.151, 0.143, 0.193, 0.143, 0.135, 0.181, 0.171, 0.156, 0.201, 0.212, 0.188, 0.232, 0.333, 0.28, 0.331, 0.748, 0.505, 0.534, 1.302, 1.11, 1.19, 0.953, 0.861, 0.992, 0.531, 0.496, 0.619, 0.338, 0.319, 0.419, 0.27, 0.25, 0.335, 0.242, 0.219, 0.299, 0.214, 0.193, 0.262] }
-  };
-  var pics = {};
-  // uSky: the sun's direction round the compass (in turns), strength, the brightest light kept, 1: the ground below
-  S.U = { tSky: { value: null }, uSky: { value: new T.Vector4(0, 1, 14, 0) }, uGround: { value: new T.Color() }, uHazeRing: { value: null } };
+  var T = THREE, M = RP.M, R = RP.R, S = RP.Sky = {};
+  function ss(x, a, b) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+  var PI = Math.PI, TAU = PI * 2, RAD = PI / 180;
+
+  // ------------------------------------------------------------------ where the sun is
+  // Manhattan (40.75 N), the second week of July, when the sun goes down exactly at the end of the numbered streets. The avenues
+  // run 29 degrees east of north. The clock is New York's summer time: noon by the sun is at four minutes to one
+  var LAT = 40.75 * RAD, DECL = 22.0 * RAD, TURN = 29 * RAD;
+  function place(H, D, out) {   // H: hour angle, D: declination
+    var y = Math.sin(LAT) * Math.sin(D) + Math.cos(LAT) * Math.cos(D) * Math.cos(H), e = -Math.cos(D) * Math.sin(H), n = Math.cos(LAT) * Math.sin(D) - Math.sin(LAT) * Math.cos(D) * Math.cos(H);
+    return out.set(e * Math.cos(TURN) - n * Math.sin(TURN), y, -(n * Math.cos(TURN) + e * Math.sin(TURN)));   // (up the avenue is -z, east across town +x)
+  }
+  S.sunAt = function (h, out) { return place((h - 13.02) / 24 * TAU, DECL, out); };
+  // a nearly full moon, a good deal higher than it would stand in July, so its light gets into the streets
+  S.moonAt = function (h, out) { return place((h - 1.2) / 24 * TAU, 6 * RAD, out); };
+
+  // ------------------------------------------------------------------ the air
+  // kilometres; r: from the middle of the earth. Air, haze (more of it over a city) and ozone, for the broad bands of red, green and
+  // blue a screen has (the usual three single wavelengths make every dusk purple)
+  var RG = 6360, RT = 6440, BR = [0.0085, 0.01356, 0.0275], BM = 0.0062, BMX = 0.0070, BO = [0.0020, 0.0018, 0.00018], HR = 8, HM = 1.2, G = 0.78;
+  var NH = 24, NU = 64, TL = new Float32Array(NH * NU * 3), MH = 12, MU = 40, ML = new Float32Array(MH * MU * 3), _t = [0, 0, 0], _m = [0, 0, 0];
+  function mu2x(u) { return u < 0 ? 0.5 - 0.5 * Math.sqrt(-u) : 0.5 + 0.5 * Math.sqrt(u); }   // finer round the horizon
+  function x2mu(x) { x = x * 2 - 1; return x < 0 ? -x * x : x * x; }
+  function look2(A, nh, nu, h, u, o) {
+    var y = Math.sqrt(Math.max(0, Math.min(1, h / 80))) * (nh - 1), x = mu2x(Math.max(-1, Math.min(1, u))) * (nu - 1), j = Math.min(nh - 2, y | 0), i = Math.min(nu - 2, x | 0), b = y - j, a = x - i, k = (j * nu + i) * 3, l = k + nu * 3;
+    for (var c = 0; c < 3; c++) o[c] = (A[k + c] * (1 - a) + A[k + 3 + c] * a) * (1 - b) + (A[l + c] * (1 - a) + A[l + 3 + c] * a) * b; return o;
+  }
+  function exitTop(r, u) { return -r * u + Math.sqrt(Math.max(0, r * r * (u * u - 1) + RT * RT)); }
+  function hitsGround(r, u) { return u < 0 && r * r * (u * u - 1) + RG * RG >= 0; }
+  function tables() {
+    var i, j, k, c, s;
+    for (j = 0; j < NH; j++) for (i = 0; i < NU; i++) {
+      var h = Math.pow(j / (NH - 1), 2) * 80, r = RG + h + 0.001, u = x2mu(i / (NU - 1)), o = (j * NU + i) * 3, dR = 0, dM = 0, dO = 0;
+      if (hitsGround(r, u)) continue;
+      var L = exitTop(r, u), n = 60, ds = L / n;
+      for (s = 0; s < n; s++) { var t = (s + 0.5) * ds, hh = Math.sqrt(r * r + t * t + 2 * r * u * t) - RG; dR += Math.exp(-hh / HR) * ds; dM += Math.exp(-hh / HM) * ds; dO += Math.max(0, 1 - Math.abs(hh - 25) / 15) * ds; }
+      for (c = 0; c < 3; c++) TL[o + c] = Math.exp(-(BR[c] * dR + BMX * dM + BO[c] * dO));
+    }
+    // light that has bounced more than once (after Hillaire 2020): the same from every side, by height and the sun's height
+    for (j = 0; j < MH; j++) for (i = 0; i < MU; i++) {
+      h = Math.pow(j / (MH - 1), 2) * 80; r = RG + h + 0.01; u = x2mu(i / (MU - 1)); var su = Math.sqrt(1 - u * u), L2 = [0, 0, 0], F = [0, 0, 0], ND = 24;
+      for (k = 0; k < ND; k++) {
+        var z = 1 - 2 * (k + 0.5) / ND, q = Math.sqrt(1 - z * z), a = k * 2.39996, dx = q * Math.cos(a), g = hitsGround(r, z); L = g ? -r * z - Math.sqrt(r * r * (z * z - 1) + RG * RG) : exitTop(r, z); n = 14; ds = L / n; var tr = [1, 1, 1];
+        for (s = 0; s < n; s++) {
+          t = (s + 0.5) * ds; var rr = Math.sqrt(r * r + t * t + 2 * r * z * t), hs = rr - RG, us = (r * u + t * (z * u + dx * su)) / rr, eR = Math.exp(-hs / HR), eM = Math.exp(-hs / HM), eO = Math.max(0, 1 - Math.abs(hs - 25) / 15); look2(TL, NH, NU, hs, us, _t);
+          for (c = 0; c < 3; c++) { var sc = BR[c] * eR + BM * eM, ex = BR[c] * eR + BMX * eM + BO[c] * eO + 1e-7, st = Math.exp(-ex * ds), w = tr[c] * (1 - st) / ex * sc; L2[c] += w * _t[c] / (4 * PI) / ND; F[c] += w / ND; tr[c] *= st; }
+        }
+        if (g) { look2(TL, NH, NU, 0, u, _t); for (c = 0; c < 3; c++) L2[c] += tr[c] * _t[c] * Math.max(0, u) * 0.15 / PI / ND; }
+      }
+      for (c = 0; c < 3; c++) ML[(j * MU + i) * 3 + c] = L2[c] / (1 - Math.min(0.95, F[c]));
+    }
+  }
+  // the clear sky's light in one direction (sunlight outside the air: 1), from 60 m up. el, az: up from the horizon, round from the sun
+  var _o = [0, 0, 0];
+  function air(el, az, sy, o) {
+    var r = RG + 0.06, sp = Math.sqrt(Math.max(0, 1 - sy * sy)), y = Math.sin(el), x = Math.cos(el), nu = y * sy + x * sp * Math.cos(az), L = Math.min(exitTop(r, y), 420), n = 22, T0 = 1, T1 = 1, T2 = 1, s, last = 0;
+    var pR = 3 / (16 * PI) * (1 + nu * nu), pM = 3 / (8 * PI) * (1 - G * G) * (1 + nu * nu) / ((2 + G * G) * Math.pow(1 + G * G - 2 * G * nu, 1.5)); o[0] = o[1] = o[2] = 0;
+    for (s = 0; s < n; s++) {
+      var f = (s + 1) / n, t1 = L * f * f, ds = t1 - last, t = last + ds * 0.5; last = t1;
+      var rr = Math.sqrt(r * r + t * t + 2 * r * y * t), h = rr - RG, us = (r * sy + t * nu) / rr, eR = Math.exp(-h / HR), eM = Math.exp(-h / HM), eO = Math.max(0, 1 - Math.abs(h - 25) / 15);
+      look2(TL, NH, NU, h, us, _t); look2(ML, MH, MU, h, us, _m);
+      var m = BM * eM, x0 = BMX * eM, a0 = Math.exp(-(BR[0] * eR + x0 + BO[0] * eO) * ds), a1 = Math.exp(-(BR[1] * eR + x0 + BO[1] * eO) * ds), a2 = Math.exp(-(BR[2] * eR + x0 + BO[2] * eO) * ds);
+      o[0] += T0 * ((BR[0] * eR * pR + m * pM) * _t[0] + (BR[0] * eR + m) * _m[0]) * (1 - a0) / (BR[0] * eR + x0 + BO[0] * eO + 1e-7); T0 *= a0;
+      o[1] += T1 * ((BR[1] * eR * pR + m * pM) * _t[1] + (BR[1] * eR + m) * _m[1]) * (1 - a1) / (BR[1] * eR + x0 + BO[1] * eO + 1e-7); T1 *= a1;
+      o[2] += T2 * ((BR[2] * eR * pR + m * pM) * _t[2] + (BR[2] * eR + m) * _m[2]) * (1 - a2) / (BR[2] * eR + x0 + BO[2] * eO + 1e-7); T2 *= a2;
+    }
+    return o;
+  }
+
+  // ------------------------------------------------------------------ the numbers of the moment
+  // E0: sunlight outside the air, in the game's units (a white wall in full sun comes out near 1.3)
+  var E0 = 5.4, NA = 32, NE = 32, sky = new Float32Array(NA * NE * 3), next = new Float32Array(NA * NE * 3), prev = new Float32Array(NA * NE * 3), row = 0, rowSun = 0.9;
+  function elOf(v) { var a = v * 0.9 + 0.55; return (a * a - 0.3025) / 1.8 * PI / 2; }
+  function vOf(el) { return (Math.sqrt(0.3025 + 1.8 * Math.max(0, el) / (PI / 2)) - 0.55) / 0.9; }
+  S.ready = false; S.X = 1; S.lampK = 0; S.true = new T.Vector3(0, 1, 0); S.moon = new T.Vector3(0, 1, 0); S.elev = 60;
+  // how bright a clear sky's light on the ground should look, by the sun's height in degrees. Below about -8 the eye can open no further
+  S.EYE = [[-9, 0.05], [-7, 0.085], [-5, 0.13], [-3, 0.19], [-1, 0.25], [2, 0.28], [8, 0.30], [20, 0.32], [40, 0.34], [75, 0.36]]; S.XMAX = 5200;
+  function curve(K, x) { if (x <= K[0][0]) return K[0][1]; for (var i = 1; i < K.length; i++) if (x < K[i][0]) { var a = (x - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * a; } return K[K.length - 1][1]; }
+  S.curve = curve;
+
+  // uSky: how far the compass is turned (always 0 now), strength, the brightest light kept, 1: the ground below
+  S.U = { tSky: { value: null }, uSky: { value: new Float32Array([0, 1, 30, 0]) }, uGround: { value: new T.Color() }, uHazeRing: { value: null } };
   // skyAt(direction, lod): the sky's light; a higher lod is a softer picture (rough reflections)
   S.GLSL = [
+    '#ifndef SKY_AT', '#define SKY_AT',
     'uniform sampler2D tSky; uniform vec4 uSky; uniform vec3 uGround;',
-    'vec3 skyAt(vec3 d, float lod){',
-    '  float e = asin(clamp(d.y, 0.0, 1.0)) * 0.63662;',
-    '  vec2 uv = vec2(0.5 + atan(d.z, d.x) * 0.1591549 - uSky.x, (sqrt(0.3025 + 1.8 * e) - 0.55) / 0.9);',
-    '  vec3 s = pow(textureLod(tSky, uv, lod).rgb, vec3(2.2));',
-    '  return min(s / (1.004 - s), vec3(uSky.z)) * uSky.y;',
-    '}'
+    'vec2 skyUV(vec3 d){ return vec2(0.5 + atan(d.z, d.x) * 0.1591549, (sqrt(0.3025 + 1.8 * asin(clamp(d.y, 0.0, 1.0)) * 0.63662) - 0.55) / 0.9); }',
+    'vec3 skyAt(vec3 d, float lod){ return min(textureLod(tSky, skyUV(d), lod).rgb, vec3(uSky.z)); }',
+    '#endif'
   ].join('\n');
 
-  S.load = function () {
-    var low = R.qname === 'low';
-    return Promise.all(Object.keys(S.PIC).map(function (k) {
-      return new Promise(function (res, rej) {
-        var im = new Image();
-        im.onerror = function () { rej(new Error('sky ' + k)); };
-        im.onload = function () {
-          var t = pics[k] = new T.Texture(im);   // plain numbers, not a colour picture: the shader undoes its own curve
-          t.wrapS = T.RepeatWrapping; t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true;
-          t.needsUpdate = true; R.renderer.initTexture(t); res();
-        };
-        im.src = DIR + k + (low ? '.low' : '') + '.webp?v=' + VERSION;
-      });
-    }));
-  };
-
   // ------------------------------------------------------------------ the haze
-  // S.fogU, 34 vec3s: [0..15] the lower ring and [16..31] the upper one, sixteen colours round the compass joined by a
+  // S.fogU, 43 vec3s: [0..15] the lower ring and [16..31] the upper one, sixteen colours round the compass from the sun (number 8) joined by a
   // smooth curve, [32] (how dense, 1 / the height over which it thins, how much of it lies over the sky's own picture,
-  // which has some already), [33] the sun's direction in turns. It thins with height, so hilltops stay clear above a hazy sea
-  S.fogU = S.U.uHazeRing = { value: new Float32Array(102) };
+  // which has some already), [33] the sun's direction in turns, [34..42] the light from every side (S.sh). It thins with height
+  S.fogU = S.U.uHazeRing = { value: new Float32Array(129) };
   S.HAZE_GLSL = [
-    'uniform vec3 uHazeRing[34];',
+    'uniform vec3 uHazeRing[43];',
     'vec3 hazeAt(vec3 d){',
     '  float t = (atan(d.z, d.x) * 0.1591549 - uHazeRing[33].x + 2.5) * 16.0, f = fract(t), g = 1.0 - f; int n = int(t) + 15;',
     '  vec4 w = vec4(g * g * g, 3.0 * f * f * f - 6.0 * f * f + 4.0, 3.0 * g * g * g - 6.0 * g * g + 4.0, f * f * f) / 6.0;',
@@ -75,19 +128,31 @@
     '  vec3 hi = uHazeRing[a + 16] * w.x + uHazeRing[b + 16] * w.y + uHazeRing[c + 16] * w.z + uHazeRing[e + 16] * w.w;',
     '  return mix(lo, hi, smoothstep(0.0, 0.42, d.y));',
     '}',
+    // the light that falls on a surface facing n, from the sky and off the ground (spherical harmonics, already spread)
+    'vec3 skyLight(vec3 n){ return max(vec3(0.0), uHazeRing[34] + uHazeRing[35] * n.y + uHazeRing[36] * n.z + uHazeRing[37] * n.x + uHazeRing[38] * (n.x * n.y) + uHazeRing[39] * (n.y * n.z) + uHazeRing[40] * (3.0 * n.z * n.z - 1.0) + uHazeRing[41] * (n.x * n.z) + uHazeRing[42] * (n.x * n.x - n.y * n.y)); }',
     'float hazeOver(vec3 v){',   // how much of what lies at v (from the camera) the haze hides
     '  float dy = v.y * uHazeRing[32].y, k = abs(dy) > 0.002 ? (1.0 - exp(-dy)) / dy : 1.0;',
     '  return 1.0 - exp(-uHazeRing[32].x * length(v) * min(1.6, exp(-cameraPosition.y * uHazeRing[32].y)) * k);',
     '}'
   ].join('\n');
   S.patchFog = function () {
-    var SC = T.ShaderChunk;
+    var SC = T.ShaderChunk, ep = SC.envmap_physical_pars_fragment;
+    // what lights and mirrors in every standard material: the nine numbers and the sky's picture in place of a reflection map
+    // (so it follows the day without ever being rebuilt). Below the horizon it mirrors the ground
+    SC.envmap_physical_pars_fragment = '#if defined( USE_ENVMAP ) && defined( USE_FOG )\n' + S.GLSL + '\nvec3 skyLight(vec3 n);\n' + [
+      'vec3 getIBLIrradiance( const in vec3 normal ) { return PI * skyLight( inverseTransformDirection( normal, viewMatrix ) ) * envMapIntensity; }',
+      'vec3 getIBLRadiance( const in vec3 viewDir, const in vec3 normal, const in float roughness ) {',
+      '\tvec3 r = inverseTransformDirection( normalize( mix( reflect( - viewDir, normal ), normal, pow4( roughness ) ) ), viewMatrix );',
+      '\tvec3 soft = skyLight( r ); if ( roughness > 0.62 ) return soft * envMapIntensity;',
+      '\tvec3 c = mix( uGround, skyAt( r, 1.0 + 9.0 * sqrt( roughness ) ), smoothstep( - 0.06 - roughness * 0.5, 0.05 + roughness * 0.4, r.y ) );',
+      '\treturn mix( c, soft, smoothstep( 0.35, 0.62, roughness ) ) * envMapIntensity;',
+      '}'].join('\n') + '\n#else\n' + ep + '\n#endif\n';
     SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
     SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.CityLight.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
     SC.lights_fragment_maps += [
-      '', '#ifdef USE_FOG', '\tfloat roomK = roomLight( cameraPosition + vFogDir ); { float cityK = citySky( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); roomK *= cityK; }',
-      '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
+      '', '#ifdef USE_FOG', '\tvec3 roomK = vec3( roomLight( cameraPosition + vFogDir ) ); { float cityK = citySky( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); roomK *= cityK * mix( vec3( 1.22, 1.0, 0.74 ), vec3( 1.0 ), cityK ); }',
+      '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + cityLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ) + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
     SC.fog_fragment = [
       '#ifdef USE_FOG',
       '\tvec3 fCol = hazeAt( normalize( vFogDir ) );',
@@ -98,8 +163,8 @@
       '\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fCol, hazeOver( vFogDir ) );',
       '#endif'
     ].join('\n');
-    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) { Object.assign(T.ShaderLib[k].uniforms, { uHazeRing: S.fogU, uRooms: S.roomU }, RP.CityLight.U); }
-    Object.assign(T.UniformsLib.fog, { uHazeRing: S.fogU, uRooms: S.roomU }, RP.CityLight.U);
+    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) { Object.assign(T.ShaderLib[k].uniforms, S.share(), RP.CityLight.U); }
+    Object.assign(T.UniformsLib.fog, S.share(), RP.CityLight.U);
     // a material lit by the reflection map takes all its shade light from there: the hemisphere light is for the rest
     var lf = SC.lights_fragment_begin, key = '#if ( NUM_HEMI_LIGHTS > 0 )';
     if (lf.indexOf(key) >= 0) SC.lights_fragment_begin = lf.replace(key, '#if ( NUM_HEMI_LIGHTS > 0 ) && ! ( defined( STANDARD ) && defined( USE_ENVMAP ) )');
@@ -152,36 +217,204 @@
     var to = 1 - roomLight(cam); S.inside += (to - S.inside) * (dt > 0.2 ? 1 : 1 - Math.exp(-dt * 2.2));   // the eye takes a moment to get used to it
   };
 
-  // ------------------------------------------------------------------ the dome and the reflection map
+  // the uniforms every material with haze gets (cloned per material, so textures and arrays must stay the same objects)
+  S.share = function () { return { uHazeRing: S.fogU, uRooms: S.roomU, tSky: S.U.tSky, uSky: S.U.uSky, uGround: { value: S.groundV } }; };
+
+  // ------------------------------------------------------------------ clouds
+  // One picture of the sky is drawn strip by strip: uAir (the clear sky from the table), clouds marched between two heights,
+  // thin high cloud, a city's glow. cloud: cover 0..1, dense, base (m), thick (m), dark (how heavy), high (thin high cloud)
+  S.cloud = { cover: 0.42, dens: 1, base: 1300, thick: 1100, high: 0.35, haze: 1 };
+  var CLOUD_FS = [
+    'uniform sampler2D tAir; uniform highp sampler3D tN; uniform vec3 uS; uniform vec3 uSunCl; uniform vec3 uUp; uniform vec3 uBelow; uniform vec4 uC; uniform vec4 uC2; uniform vec2 uWind; uniform vec3 uGlow; uniform vec3 uDark; uniform float uMoonK; varying vec2 vUv;',
+    'float n3(vec3 p){ return texture(tN, p).r; }',
+    'float remap(float x, float a, float b){ return clamp((x - a) / (b - a), 0.0, 1.0); }',
+    // how thick the cloud is at p (metres; y above the sea)
+    'float dens(vec3 p, bool fine){ float h = (p.y - uC.z) / uC.w; if (h < 0.0 || h > 1.0) return 0.0; vec2 q = p.xz + uWind;',
+    '  float big = texture(tN, vec3(q / 23000.0, 0.31)).g * 0.62 + texture(tN, vec3(q / 9000.0, 0.72)).g * 0.38, cov = uC.x;',
+    '  float c = smoothstep(1.0 - cov - 0.10, 1.0 - cov + 0.22, big); if (c <= 0.16) return 0.0; c = (c - 0.16) / 0.84;',
+    '  float shape = smoothstep(0.0, 0.10, h) * (1.0 - smoothstep(0.35 * c + 0.1, 1.0 * c + 0.08, h));',
+    '  float d = remap(n3(vec3(q.x, p.y * 1.25, q.y) / 3600.0) * shape, 0.62 - 0.34 * c - 0.42 * uC2.y * c, 1.0) ; if (d <= 0.0) return 0.0;',
+    '  if (fine) { float e = n3(vec3(q.x, p.y - uWind.x * 0.2, q.y) / 760.0); float e2 = n3(vec3(q.x, p.y, q.y) / 210.0); d = remap(d, (1.0 - e * 0.72 - e2 * 0.28) * 0.52 * (1.0 - 0.35 * c) * (1.0 - 0.6 * uC2.y), 1.0); }',
+    '  return d * uC.y * smoothstep(0.02, 0.30, c); }',
+    'float hg(float c, float g){ return (1.0 - g * g) / (12.566 * pow(1.0 + g * g - 2.0 * g * c, 1.5)); }',
+    'void main(){',
+    '  float a = vUv.x * 6.2831853 - 3.1415927, e = ((vUv.y * 0.9 + 0.55) * (vUv.y * 0.9 + 0.55) - 0.3025) / 1.8 * 1.5707963; vec3 d = vec3(cos(a) * cos(e), sin(e), sin(a) * cos(e));',
+    '  float sa = atan(uS.z, uS.x), ra = abs(mod(a - sa + 3.1415927, 6.2831853) - 3.1415927) / 3.1415927; vec3 bg = texture(tAir, vec2((ra * float(AIR_A - 1) + 0.5) / float(AIR_A), (vUv.y * float(AIR_E - 1) + 0.5) / float(AIR_E))).rgb;',
+    '  bg += uDark + uGlow * (0.03 + 1.1 * exp(-max(d.y, 0.0) * 7.0));',      // the city's light in the haze over it
+    '  vec3 col = vec3(0.0); float tr = 1.0, mu = dot(d, uS);',
+    // thin high cloud
+    '  if (uC2.x > 0.0) { float t = 7500.0 / max(d.y + 0.06, 0.03); vec2 q = d.xz * t + uWind * 1.7; float w = texture(tN, vec3(q.x / 31000.0, q.y / 9000.0, 0.1)).r * 0.6 + texture(tN, vec3(q.x / 12000.0 + 0.3, q.y / 3300.0, 0.5)).r * 0.4, m = texture(tN, vec3(q / 61000.0, 0.9)).g; float ci = smoothstep(0.42, 0.95, w) * smoothstep(0.35, 0.7, m) * uC2.x * 0.55 * smoothstep(0.0, 0.10, d.y); vec3 cc = uSunCl * (0.16 + 0.9 * hg(mu, 0.7)) + uUp * 0.55; bg = mix(bg, cc, ci); tr *= 1.0 - ci * 0.6; }',
+    '  float open = tr; tr = 1.0;',
+    '  if (uC.x > 0.01) {',
+    '    float R0 = 6371000.0, b = R0 * d.y, t0 = -b + sqrt(b * b + 2.0 * R0 * uC.z + uC.z * uC.z), hh = uC.z + uC.w, t1 = -b + sqrt(b * b + 2.0 * R0 * hh + hh * hh); t1 = min(t1, t0 + uC.w * 5.0);',
+    '    if (t0 < 60000.0) { float ds = (t1 - t0) / float(STEPS), j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))), t = t0 + ds * j, far = 0.0, w = 0.0;',
+    '      float ph = mix(hg(mu, 0.75), hg(mu, -0.15), 0.45) * 12.566;',
+    '      for (int i = 0; i < STEPS; i++) { vec3 p = d * t; p.y += t * t * (1.0 - d.y * d.y) / (2.0 * R0); float s = dens(p, true);',
+    '        if (s > 0.003) { float od = 0.0, l = 60.0; vec3 q = p; for (int k = 0; k < LSTEPS; k++) { q += uS * l; od += dens(q, k < 2) * l; l *= 1.9; }',
+    '          float h = clamp((p.y - uC.z) / uC.w, 0.0, 1.0), x = od * 0.030; float beam = exp(-x) * 0.80 + exp(-x * 0.25) * 0.24 + exp(-x * 0.06) * 0.05 * (1.0 - uC2.y); beam *= 1.0 - 0.45 * exp(-s * 18.0);',
+    '          vec3 lit = uSunCl * beam * (0.34 + 0.34 * ph) + uUp * (0.30 + 0.62 * h) * (1.0 - 0.5 * uC2.y) + (uBelow + uGlow * 2.2) * (1.0 - h) * 0.55;',
+    '          float k = exp(-s * ds * 0.030); col += tr * (1.0 - k) * lit; far += tr * (1.0 - k) * t; w += tr * (1.0 - k); tr *= k; if (tr < 0.015) break; }',
+    '        t += ds; }',
+    '      if (w > 0.0) { float f = exp(-(far / w) * uC2.z / 26000.0) ; col = mix(bg * w, col, f); tr = min(tr, 1.0); }',
+    '    } }',
+    '  float thin = smoothstep(0.04, 0.35, 1.0 - tr); gl_FragColor = vec4(mix(bg, bg * tr + col, thin), open * mix(1.0, tr, thin));',
+    '}'].join('\n');
+  var NOISE_FS = [   // red: billowy 3D noise for the clouds' shape; green: the same at large scale, for where there are any. Both repeat
+    'uniform float uZ; varying vec2 vUv;',
+    'vec3 h3(vec3 p){ uvec3 q = uvec3(ivec3(p) + 1024) * uvec3(1597334673u, 3812015801u, 2798796415u); q = (q.x ^ q.y ^ q.z) * uvec3(1597334673u, 3812015801u, 2798796415u); return vec3(q) / 4294967295.0; }',
+    'float worley(vec3 p, float n){ p *= n; vec3 i = floor(p), f = p - i; float m = 1.0; for (int x = -1; x < 2; x++) for (int y = -1; y < 2; y++) for (int z = -1; z < 2; z++) { vec3 o = vec3(x, y, z), r = o + h3(mod(i + o, n)) - f; m = min(m, dot(r, r)); } return 1.0 - sqrt(m); }',
+    'float grad(vec3 i, vec3 f, float n){ vec3 g = h3(mod(i, n) + 77.0) * 2.0 - 1.0; return dot(normalize(g + 1e-4), f); }',
+    'float perlin(vec3 p, float n){ p *= n; vec3 i = floor(p), f = p - i, u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0); float r = 0.0; for (int k = 0; k < 8; k++) { vec3 o = vec3(k & 1, (k >> 1) & 1, k >> 2), w = mix(1.0 - u, u, o); r += w.x * w.y * w.z * grad(i + o, f - o, n); } return r; }',
+    'void main(){ vec3 p = vec3(vUv, uZ); float w = worley(p, 4.0) * 0.625 + worley(p, 8.0) * 0.25 + worley(p, 16.0) * 0.125, q = (perlin(p, 4.0) + 0.5 * perlin(p, 8.0) + 0.25 * perlin(p, 16.0)) * 0.75 + 0.5;',
+    '  float a = clamp((q - (w - 1.0)) / (2.0 - w) , 0.0, 1.0); float g = (perlin(p + 0.37, 3.0) + 0.55 * perlin(p, 6.0) + 0.3 * perlin(p, 12.0)) * 0.95 + 0.5;',
+    '  gl_FragColor = vec4(smoothstep(0.25, 0.95, w * 0.62 + a * 0.38), smoothstep(0.12, 0.88, g), 0.0, 1.0); }'].join('\n');
+  var A, B, live, airT, quad, scene, cam, cloudM, mixM, strip = -1, STRIPS = 240, fade = 1, wx = 0, wz = 0, _c = new T.Color();
+  S.groundV = new Float32Array(3);
+  function pass(fs, u, defs) { return new T.ShaderMaterial({ uniforms: u, defines: defs || {}, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'precision highp float; precision highp sampler3D;\n' + fs, depthTest: false, depthWrite: false, toneMapped: false, blending: T.NoBlending }); }
+
+  S.load = function () { tables(); return Promise.resolve(); };
+  // (called by R.init before anything compiles)
   S.build = function () {
+    var low = R.qname === 'low', high = R.qname === 'high', W = low ? 1024 : high ? 3072 : 2048, H = low ? 320 : high ? 896 : 640, r = R.renderer;
+    var o = { type: T.HalfFloatType, format: T.RGBAFormat, depthBuffer: false, wrapS: T.RepeatWrapping, wrapT: T.ClampToEdgeWrapping, minFilter: T.LinearFilter, magFilter: T.LinearFilter };
+    A = new T.WebGLRenderTarget(W, H, o); B = new T.WebGLRenderTarget(W, H, o); live = S.live = new T.WebGLRenderTarget(W, H, Object.assign({}, o, { minFilter: T.LinearMipmapLinearFilter, generateMipmaps: true }));
+    r.initRenderTarget(live); live.texture.isTexture = false; S.U.tSky.value = live.texture; S.U.uGround.value = S.groundV;
+    airT = new T.DataTexture(new Uint16Array(NA * NE * 4), NA, NE, T.RGBAFormat, T.HalfFloatType); airT.minFilter = airT.magFilter = T.LinearFilter; airT.generateMipmaps = false;
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); g.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 2, 0, 0, 2], 2));
+    quad = new T.Mesh(g); quad.frustumCulled = false; scene = new T.Scene(); scene.add(quad); cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    // the noise, once
+    var N = 64, nt = new T.WebGL3DRenderTarget(N, N, N, { format: T.RGFormat, type: T.UnsignedByteType, depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter });
+    nt.texture.wrapS = nt.texture.wrapT = nt.texture.wrapR = T.RepeatWrapping; var nm = pass(NOISE_FS, { uZ: { value: 0 } }); quad.material = nm;
+    for (var i = 0; i < N; i++) { nm.uniforms.uZ.value = (i + 0.5) / N; r.setRenderTarget(nt, i); r.render(scene, cam); } r.setRenderTarget(null); nm.dispose(); S.noise = nt.texture;
+    cloudM = pass(CLOUD_FS, { tAir: { value: airT }, tN: { value: nt.texture }, uS: { value: new T.Vector3(0, 1, 0) }, uSunCl: { value: new T.Vector3() }, uUp: { value: new T.Vector3() }, uBelow: { value: new T.Vector3() }, uC: { value: new T.Vector4() }, uC2: { value: new T.Vector4() }, uWind: { value: new T.Vector2() }, uGlow: { value: new T.Vector3() }, uDark: { value: new T.Vector3() }, uMoonK: { value: 0 } }, { AIR_A: NA, AIR_E: NE, STEPS: low ? 16 : high ? 40 : 28, LSTEPS: low ? 3 : 5 });
+    mixM = pass('uniform sampler2D tA; uniform sampler2D tB; uniform float uK; varying vec2 vUv; void main(){ gl_FragColor = mix(texture2D(tA, vUv), texture2D(tB, vUv), uK); }', { tA: { value: null }, tB: { value: null }, uK: { value: 1 } });
+
+    S.domeU = { uSunD: { value: new T.Vector3(0, 1, 0) }, uSunK: { value: new T.Vector3() }, uMoonD: { value: new T.Vector3(0, 1, 0) }, uMoonC: { value: new T.Vector3() }, uStar: { value: 0 }, uFl: { value: 0 }, tN: { value: nt.texture }, uSize: { value: new T.Vector2(W, H) } };
     var mat = S.mat = new T.ShaderMaterial({
-      uniforms: S.U, side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
+      uniforms: Object.assign({}, S.U, S.domeU), side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
       vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
-      fragmentShader: S.GLSL + '\n' + S.HAZE_GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec3 c = skyAt(d, 0.0);\n c = mix(c, hazeAt(d), (1.0 - uSky.w) * (1.0 - exp(-uHazeRing[32].z * uHazeRing[32].x / (uHazeRing[32].y * max(d.y, 0.004)))));\n c = mix(c, uGround, uSky.w * smoothstep(0.03, -0.09, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
+      fragmentShader: 'precision highp sampler3D;\n' + S.GLSL + '\n' + S.HAZE_GLSL + [
+        '', 'uniform vec3 uSunD; uniform vec3 uSunK; uniform vec3 uMoonD; uniform vec3 uMoonC; uniform float uStar; uniform float uFl; uniform sampler3D tN; uniform vec2 uSize; varying vec3 vD;',
+        'vec4 at(vec2 uv){ vec2 p = uv * uSize - 0.5, i = floor(p), f = p - i; vec2 a = f * f, b = a * f, w0 = (1.0 - 3.0 * f + 3.0 * a - b) / 6.0, w1 = (4.0 - 6.0 * a + 3.0 * b) / 6.0, w3 = b / 6.0, w2 = 1.0 - w0 - w1 - w3, g0 = w0 + w1, g1 = w2 + w3, h0 = (i - 0.5 + w1 / g0) / uSize, h1 = (i + 1.5 + w3 / g1) / uSize;',
+        '  return (textureLod(tSky, vec2(h0.x, h0.y), 0.0) * g0.x + textureLod(tSky, vec2(h1.x, h0.y), 0.0) * g1.x) * g0.y + (textureLod(tSky, vec2(h0.x, h1.y), 0.0) * g0.x + textureLod(tSky, vec2(h1.x, h1.y), 0.0) * g1.x) * g1.y; }',
+        'float h(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }',
+        'void main(){ vec3 d = normalize(vD); vec2 uv = skyUV(d);',
+        // the picture is a few times coarser than the screen: small noise pushes its edges about, which reads as wisps
+        '  vec4 s = at(uv); if (s.a < 0.985) { vec3 q = d * 9.0; vec2 n = vec2(texture(tN, q).r, texture(tN, q.zxy + 0.4).r) - 0.5, m = vec2(texture(tN, q * 3.1).r, texture(tN, q.yzx * 3.1 + 0.2).r) - 0.5; s = at(uv + (n * 5.0 + m * 2.2) * smoothstep(0.05, 0.6, 1.0 - s.a) / uSize); }',
+        '  vec3 c = s.rgb; float a = s.a * s.a;',
+        '  float x = dot(d, uSunD), g = max(1.0 - x, 0.0); c += uSunK * a * (smoothstep(0.0000135, 0.0000095, g) * 60.0 + 0.5 * exp(-g * 9000.0) + 0.05 * exp(-g * 700.0));',
+        '  float mg = 1.0 - dot(d, uMoonD); if (mg < 0.0004) { vec3 mx = normalize(cross(uMoonD, vec3(0.0, 1.0, 0.0))), my = cross(mx, uMoonD); vec2 q = vec2(dot(d, mx), dot(d, my)) / 0.0052; float r = length(q); float mare = texture(tN, vec3(q * 0.11 + 0.3, 0.4)).r; c += uMoonC * a * (smoothstep(1.0, 0.94, r) * (0.55 + 0.6 * mare) * 9.0 + 0.12 * exp(-r * 0.9)); }',
+        '  if (uStar > 0.0 && d.y > 0.05) { vec3 q = d * 190.0, i = floor(q); float k = h(i); if (k > 0.9965) { vec3 o = fract(q) - 0.5; c += vec3(0.9, 0.95, 1.0) * uStar * a * smoothstep(0.055, 0.0, length(o)) * (k - 0.9965) * 240.0 * smoothstep(0.05, 0.4, d.y); } }',
+        '  c += uFl * vec3(0.42, 0.48, 0.66) * (0.35 + 0.9 * texture(tN, d * 0.8).r) * (1.0 - s.a);',
+        '  c = mix(c, hazeAt(d), 1.0 - exp(-uHazeRing[32].z * uHazeRing[32].x / (uHazeRing[32].y * max(d.y, 0.004))));',
+        '  c *= mix(1.0, 0.14, smoothstep(-0.006, -0.03, d.y) * smoothstep(40.0, 12.0, cameraPosition.y));',   // (from the street, what shows below the horizon is a hairline gap between two pieces of ground: as dark as they are)
+        '  gl_FragColor = vec4(min(c, vec3(60.0)), 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'].join('\n')
     });
+    mat.customProgramCacheKey = function () { return 'gb-dome'; };
     S.dome = new T.Mesh(new T.SphereGeometry(1, 32, 16), mat);
     S.dome.scale.setScalar(1000); S.dome.frustumCulled = false; S.dome.renderOrder = -10;
     R.scene.add(S.dome);
-    S.pmrem = new T.PMREMGenerator(R.renderer);
+    // three only lights a material from the surroundings when it is given a reflection map: a tiny empty one, never read
+    var pm = new T.PMREMGenerator(r), es = new T.Scene(); es.background = new T.Color(0); S.rt = pm.fromScene(es, 0, 0.1, 10, { size: 16 }); pm.dispose(); R.scene.environment = S.rt.texture; R.scene.environmentIntensity = 1;
   };
-  // the time of day: a is an R.ATMOS entry. The sun's own light is R.sun; this sets everything the sky gives
-  S.set = function (name, a) {
-    var p = S.PIC[name], sun = R.sunDir, turn = Math.atan2(sun.z, sun.x), u = S.U, k = a.sky, i, c;
-    u.tSky.value = pics[name]; u.uSky.value.set(turn / (2 * Math.PI), k, 14, 0); u.uGround.value.setRGB(a.bounce[0], a.bounce[1], a.bounce[2]);
-    var f = S.fogU.value, mean = [0, 0, 0];
-    for (i = 0; i < 96; i++) { f[i] = p.ring[i] * k * a.haze; if (i < 48) mean[i % 3] += f[i] / 16; }
-    f[96] = a.fogD; f[97] = 1 / a.fogH; f[98] = a.veil == null ? 0.55 : a.veil; f[99] = turn / (2 * Math.PI);
-    R.fog.color.setRGB(mean[0], mean[1], mean[2]); R.fog.density = a.fogD;
-    R.hemi.color.setRGB(p.up[0] * k, p.up[1] * k, p.up[2] * k); R.hemi.groundColor.copy(u.uGround.value); R.hemi.intensity = a.fill * (a.amb || 1);
-    R.rimU.value.copy(R.hemi.color).multiplyScalar(0.34);
-    // the reflection map: the same dome with the sun's glare held down (its light is R.sun's; twice would be too much)
-    // and the ground below
-    var em = S.mat.clone(), scene = new T.Scene(), m2 = new T.Mesh(S.dome.geometry, em);
-    em.uniforms = { tSky: u.tSky, uGround: u.uGround, uHazeRing: S.fogU, uSky: { value: new T.Vector4(u.uSky.value.x, k, 3, 1) } };
-    m2.scale.setScalar(100); scene.add(m2);
-    if (S.rt) S.rt.dispose();
-    S.rt = S.pmrem.fromScene(scene, 0);
-    em.dispose();
-    R.scene.environment = S.rt.texture; R.scene.environmentIntensity = a.amb || 1;
+
+  // ------------------------------------------------------------------ every frame
+  var _s = [0, 0, 0], up = [0, 0, 0], sunT = [0, 0, 0], clT = [0, 0, 0], airUp = [0, 0, 0], WB = [1, 1, 1], jump = true, lum = function (c) { return c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722; };
+  // a new table is finished every NE / 2 frames, and at dusk each is much darker than the last: until the next one, the sky goes over from the one before (prev) to it; go: how far
+  var go = 1, _p = [0, 0, 0], _q = [0, 0, 0], raw = [0, 0, 0], rawP = [0, 0, 0];
+  function tap(t, k, l, a, b, o) { for (var c = 0; c < 3; c++) o[c] = (t[k + c] * (1 - a) + t[k + 3 + c] * a) * (1 - b) + (t[l + c] * (1 - a) + t[l + 3 + c] * a) * b; }
+  function clear(el, az, o) {
+    var x = Math.abs(((az + PI) % TAU + TAU) % TAU - PI) / PI * (NA - 1), y = vOf(el) * (NE - 1), i = Math.min(NA - 2, x | 0), j = Math.min(NE - 2, y | 0), a = x - i, b = y - j, k = (j * NA + i) * 3, l = k + NA * 3;
+    tap(sky, k, l, a, b, _p); if (go < 1) { tap(prev, k, l, a, b, _q); for (var c = 0; c < 3; c++) _p[c] = _q[c] + (_p[c] - _q[c]) * go; } o[0] = _p[0]; o[1] = _p[1]; o[2] = _p[2]; return o;
+  }
+  function airRows(n) {   // true when a new table is finished
+    for (; n > 0; n--) {
+      if (row === 0) rowSun = S.true.y;
+      for (var i = 0; i < NA; i++) { air(Math.max(0.002, elOf(row / (NE - 1))), i / (NA - 1) * PI, rowSun, _o); var k = (row * NA + i) * 3; next[k] = _o[0] * E0; next[k + 1] = _o[1] * E0; next[k + 2] = _o[2] * E0; }
+      if (++row === NE) { var t = prev; prev = sky; sky = next; next = t; row = 0; publish(); return true; }
+    }
+    return false;
+  }
+  function publish() {   // the table's average light on level ground
+    go = 1; for (var c = 0; c < 3; c++) { rawP[c] = raw[c]; raw[c] = 0; }
+    for (var j = 0; j < 8; j++) { var el = (j + 0.5) / 8 * PI / 2, w = Math.sin(el) * Math.cos(el) * PI / 8; for (var i = 0; i < 12; i++) { clear(el, i / 12 * TAU, _s); for (c = 0; c < 3; c++) raw[c] += _s[c] * w / 12; } } go = 0;
+  }
+  S.jump = function () { jump = true; };
+  // the grade: R.LOOK (render.js) by the sun's height. w: RP.Weather's numbers of the moment
+  S.update = function (dt) {
+    var h = RP.Clock.h, W = RP.Weather, C = S.cloud, i, j, c, k, first = jump || S.now;
+    S.sunAt(h, S.true); S.moonAt(h, S.moon); var el = S.elev = Math.asin(S.true.y) / RAD;
+    if (first) { row = 0; airRows(NE); go = 1; } else { airRows(2); go = Math.min(1, go + 2 / NE); }
+    for (c = 0; c < 3; c++) airUp[c] = rawP[c] + (raw[c] - rawP[c]) * go;
+    var X = Math.min(S.XMAX, curve(S.EYE, el) / Math.max(1e-7, lum(airUp))); S.X = X; S.lampK = Math.min(1, X / S.XMAX); S.lampK = Math.pow(S.lampK, 0.5);
+    RP.night = ss(-el, -1, 5);
+    look2(TL, NH, NU, 0.03, S.true.y, sunT); look2(TL, NH, NU, 2.2, S.true.y, clT);
+    var disc = ss(el, -0.8, 0.9), cov = C.cover, thick = ss(cov, 0.55, 0.95), grey = C.gloom || 0;
+    // (a photograph of a street in evening sun is exposed for the sun: its light is held to about three times the shade's)
+    var full = E0 / PI * X, hold = 1 / Math.max(1, Math.max(lum(sunT) * full / 1.5, sunT[0] * full / 2.3)), sk = full * hold * disc * (1 - thick);
+    // the eye gets used to the colour of the light as well, but only half way: an evening stays warm without everything turning red
+    var wl = lum(airUp) * X + lum(sunT) * sk * 0.35 + 1e-6; for (c = 0; c < 3; c++) WB[c] = Math.min(1.6, Math.pow(wl / (airUp[c] * X + sunT[c] * sk * 0.35 + 1e-6), 0.36)); k = 1 / Math.max(1e-3, lum(WB)); for (c = 0; c < 3; c++) { WB[c] *= k; sunT[c] *= WB[c]; clT[c] *= WB[c]; }
+    var moonK = ss(-el, 6, 10) * (1 - thick) * ss(S.moon.y, 0.05, 0.25) * 0.065, useMoon = el < -2.5;
+    var glow = S.lampK; S.glow = [0.060 * glow * (1 + 0.35 * thick), 0.045 * glow * (1 + 0.35 * thick), 0.036 * glow * (1 + 0.35 * thick)]; var dark = S.dark = [0.0045 * glow, 0.0065 * glow, 0.0135 * glow];   // (warm over the roofs, deep blue higher up)
+    // the directional light moves in steps too small to see: shadows keep still between them (and the trees need not be sorted again)
+    var D = useMoon ? S.moon : S.true, held = R.sunDir;
+    if (first || held.dot(D) < 0.9999985 || S.wasMoon !== useMoon) { held.copy(D); if (held.y < 0.035) { held.y = 0.035; held.normalize(); } R.sunMoved = true; } S.wasMoon = useMoon;
+    if (useMoon) { R.sun.color.setRGB(0.62, 0.78, 1.0); R.sun.intensity = moonK; } else { var mx = Math.max(sunT[0], sunT[1], sunT[2], 1e-4); R.sun.color.setRGB(sunT[0] / mx, sunT[1] / mx, sunT[2] / mx); R.sun.intensity = mx * sk; }
+    // light from the clouds: they are lit by the sun and the air and hide the blue
+    var sunUp = Math.max(0, S.true.y), cl = [0, 0, 0], sc = full * (el > 2 ? hold : 1 / Math.max(1, lum(clT) * full / 1.3)) * ss(el, -4.5, 1), opaq = ss(cov, 0.1, 0.95); 
+    for (c = 0; c < 3; c++) cl[c] = (clT[c] * sc * (0.16 + 0.22 * sunUp) * (1 - 0.72 * grey) + airUp[c] * X * WB[c] * 0.75 * (1 - 0.5 * grey) + S.glow[c] * 1.6 + (W.flash || 0) * (0.5 + 0.12 * c));
+    var f = S.fogU.value, amb = 1.12 * (1 + 0.8 * S.lampK), sh = [], n = 0, gr = S.groundV, bare = M.lerp(1, 0.75, thick);
+    for (i = 0; i < 27; i++) sh.push(0);
+    up[0] = up[1] = up[2] = 0;
+    var turn = Math.atan2(S.true.z, S.true.x);
+    for (j = 0; j < 7; j++) {   // up the sky
+      var e2 = (j + 0.5) / 7 * PI / 2, ce = Math.cos(e2), se = Math.sin(e2), dw = ce * (PI / 2 / 7) * (TAU / 12), hide = opaq * M.lerp(0.95, 0.8, se);
+      for (i = 0; i < 12; i++) {
+        var az = i / 12 * TAU, x = Math.cos(az) * ce, z = Math.sin(az) * ce; clear(e2, az - turn, _s);
+        for (c = 0; c < 3; c++) { var v = Math.min(_s[c] * X * WB[c], 6) * (1 - hide) + cl[c] * hide + dark[c] + S.glow[c] * (0.03 + 1.1 * Math.exp(-se * 7)); up[c] += v * se * dw / PI; add(sh, c, x, se, z, v * dw); }
+      }
+    }
+    var lit = useMoon ? moonK : R.sun.intensity, sc3 = R.sun.color;
+    for (c = 0; c < 3; c++) { var alb = c === 0 ? 0.20 : c === 1 ? 0.185 : 0.165; gr[c] = alb * (up[c] + (c === 0 ? sc3.r : c === 1 ? sc3.g : sc3.b) * lit * held.y * 0.55); }
+    for (j = 0; j < 4; j++) { e2 = -(j + 0.5) / 4 * PI / 2; ce = Math.cos(e2); for (i = 0; i < 6; i++) { az = i / 6 * TAU; for (c = 0; c < 3; c++) add(sh, c, Math.cos(az) * ce, Math.sin(e2), Math.sin(az) * ce, gr[c] * 1.35 * ce * (PI / 8) * (TAU / 6)); } }
+    for (i = 0; i < 27; i++) f[102 + i] = sh[i] * amb;
+    // the haze: the sky near the horizon and higher up, less bright straight into the sun than the sky itself
+    var hz = W.haze || [0.00042, 220, 0.5];
+    for (i = 0; i < 16; i++) for (j = 0; j < 2; j++) {
+      clear(j ? 0.42 : 0.10, (i - 8) / 16 * TAU, _s); k = (j * 16 + i) * 3; hide = opaq * (j ? 0.8 : 0.72);
+      var sq = 1 / (1 + lum(_s) * X * 0.24); for (c = 0; c < 3; c++) { v = _s[c] * X * WB[c] * sq; f[k + c] = (v * (1 - hide) + cl[c] * hide * 0.96) * (j ? 0.97 : 0.94) + dark[c] + S.glow[c] * (j ? 0.10 : 0.62); }
+    }
+    f[96] = hz[0]; f[97] = 1 / hz[1]; f[98] = hz[2]; f[99] = turn / TAU;
+    R.fog.density = hz[0]; R.fog.color.setRGB(f[0], f[1], f[2]);
+    R.hemi.color.setRGB(up[0], up[1], up[2]); R.hemi.groundColor.setRGB(gr[0], gr[1], gr[2]); R.hemi.intensity = amb; R.rimU.value.copy(R.hemi.color).multiplyScalar(0.34);
+    var q = S.domeU; q.uSunD.value.copy(S.true); q.uSunK.value.set(sunT[0], sunT[1], sunT[2]).multiplyScalar(sk * 1.2); q.uMoonD.value.copy(S.moon); q.uMoonC.value.set(0.9, 0.95, 1).multiplyScalar(0.06 + 0.2 * S.lampK).multiplyScalar(ss(S.moon.y, 0, 0.1)); q.uFl.value = W.flash || 0; q.uStar.value = 0.10 * ss(-el, 8, 13);
+    RP.CityLight.light(R.sun, up);
+    R.grade(el, W, dt);
+    // the picture
+    wx += dt * 14; wz += dt * 5; S.cl = cl; S.clT = clT; S.sc = sc;
+    if (first) { start(); while (strip >= 0) draw1(STRIPS); A.done = B.done; fade = 1; blend(); jump = false; S.ready = true; return; }
+    if (strip < 0 && fade >= 1) start();
+    if (strip >= 0) draw1(1);
+    if (strip < 0 && fade < 1) { fade = Math.min(1, fade + dt / 4); if (fade >= 1 || (R.frame & 3) === 0) blend(); }
   };
+  function add(sh, c, x, y, z, v) {   // one more bit of light into the nine numbers (Ramamoorthi and Hanrahan), as white-surface brightness
+    var k = v / PI; sh[c] += k * 0.25; sh[3 + c] += k * 0.5 * y; sh[6 + c] += k * 0.5 * z; sh[9 + c] += k * 0.5 * x;
+    sh[12 + c] += k * 0.9375 * x * y; sh[15 + c] += k * 0.9375 * y * z; sh[18 + c] += k * 0.078125 * (3 * z * z - 1); sh[21 + c] += k * 0.9375 * x * z; sh[24 + c] += k * 0.234375 * (x * x - y * y);
+  }
+  function start() {
+    var X = S.X, d = airT.image.data, i, u = cloudM.uniforms, C = S.cloud, H = T.DataUtils.toHalfFloat; for (i = 0; i < NA * NE; i++) { d[i * 4] = H(Math.min(6000, (prev[i * 3] + (sky[i * 3] - prev[i * 3]) * go) * X * WB[0])); d[i * 4 + 1] = H(Math.min(6000, (prev[i * 3 + 1] + (sky[i * 3 + 1] - prev[i * 3 + 1]) * go) * X * WB[1])); d[i * 4 + 2] = H(Math.min(6000, (prev[i * 3 + 2] + (sky[i * 3 + 2] - prev[i * 3 + 2]) * go) * X * WB[2])); d[i * 4 + 3] = 15360; } airT.needsUpdate = true;
+    u.uS.value.copy(S.true); if (u.uS.value.y < 0.03) { u.uS.value.y = 0.03; u.uS.value.normalize(); }
+    var k = S.sc * 1.15; u.uSunCl.value.set(S.clT[0] * k, S.clT[1] * k, S.clT[2] * k); u.uUp.value.set(airUp[0] * X * WB[0], airUp[1] * X * WB[1], airUp[2] * X * WB[2]); u.uBelow.value.fromArray(S.groundV); u.uGlow.value.fromArray(S.glow); u.uDark.value.fromArray(S.dark);
+    if (S.wasMoon) { u.uS.value.copy(S.moon); if (u.uS.value.y < 0.1) { u.uS.value.y = 0.1; u.uS.value.normalize(); } u.uSunCl.value.addScalar(0.02 * S.lampK); }
+    u.uC.value.set(C.cover, C.dens, C.base, C.thick); u.uC2.value.set(C.high, C.gloom || 0, C.haze, 0); u.uWind.value.set(wx, wz); strip = 0;
+  }
+  function draw1(n) {   // n strips of the new picture
+    var r = R.renderer, old = r.getRenderTarget(), ac = r.autoClear, h = B.width / STRIPS; r.autoClear = false;
+    B.scissorTest = true; B.scissor.set(Math.floor(strip * h), 0, Math.ceil(h * n) + 1, B.height); quad.material = cloudM; r.setRenderTarget(B); r.render(scene, cam); r.setRenderTarget(old); r.autoClear = ac;
+    strip += n; if (strip >= STRIPS) { strip = -1; fade = 0; }
+  }
+  function blend() {   // A, the picture before, into B, the new one
+    var r = R.renderer, old = r.getRenderTarget(), k = fade * fade * (3 - 2 * fade); mixM.uniforms.tA.value = A.texture; mixM.uniforms.tB.value = B.texture; mixM.uniforms.uK.value = k; quad.material = mixM; r.setRenderTarget(live); r.render(scene, cam); r.setRenderTarget(old);
+    if (fade >= 1) { var t = A; A = B; B = t; }
+  }
 })();

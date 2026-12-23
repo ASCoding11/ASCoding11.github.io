@@ -1,21 +1,19 @@
 /*
- * The time of day and the weather (RP.Clock, RP.Weather), as everyone else reads them. A placeholder until the Light part has built
- * the running day: one fine afternoon.
+ * The time of day (RP.Clock): a day of 48 minutes, two for each hour. RP.Sky.update (sky.js) turns it into light.
  *
  *   RP.Clock.h        the hour, 0 to 24 (15.5 is half past three) · RP.Clock.day  1, 2, 3 …
- *   RP.Clock.set(h)   jump to an hour · RP.Clock.rate  game hours for each second (0: the clock stands still)
- *   RP.night          0 by day to 1 at night · RP.Weather.name, .wet (0 dry to 1 soaked), .rain (0 to 1), .set(name, seconds)
+ *   RP.Clock.set(h)   jump to an hour · RP.Clock.rate  game hours for each second (0: the clock stands still; a mission may hold it)
+ *   RP.night          0 by day to 1 when only the lamps light the street · event 'hour' with the hour when it strikes
  */
 (function () {
   'use strict';
-  var K = RP.Clock = { h: 15.5, day: 1, rate: 0 }, W = RP.Weather = { name: 'clear', wet: 0, rain: 0 };
-  K.set = function (h) { K.h = ((h % 24) + 24) % 24; };
-  W.set = function (name) { if (W.name !== name) { W.name = name; RP.emit('weather', name); } };
+  var K = RP.Clock = { h: 15.5, day: 1, rate: 1 / 120 };
+  K.set = function (h) { K.h = ((h % 24) + 24) % 24; RP.Sky.jump(); };
   RP.sys.add('light', {
     order: 5,
-    load: function () { return Promise.all([RP.Scans.load(), RP.Facade.load(), RP.Sky.load()]); },
-    init: function () { RP.Facade.init(); RP.Ground.init(); RP.R.setAtmos('afternoon'); },
+    load: function () { return Promise.all([RP.Scans.load(), RP.Scans.loadRooms(), RP.Facade.load(), RP.Sky.load()]); },
+    init: function () { RP.Facade.init(); RP.Ground.init(); RP.Night.init(); RP.Sky.update(0); },
     step: function (dt) { var was = Math.floor(K.h); K.h += dt * K.rate; if (K.h >= 24) { K.h -= 24; K.day++; } if (Math.floor(K.h) !== was) RP.emit('hour', Math.floor(K.h)); },
-    frame: function (dt) { RP.windU.value += dt; RP.wetU.value = W.wet; RP.Ground.time.value = RP.windU.value; }
+    frame: function (dt) { RP.windU.value += dt; RP.wetU.value = RP.Weather.wet; RP.Ground.time.value = RP.windU.value; RP.Sky.update(dt); }
   });
 })();

@@ -1,0 +1,327 @@
+/*
+ * The buildings that make it New York (RP.Landmarks): hand-made ones that stand where the generic ones are left out.
+ *
+ * Each landmark (js/city/landmarks/*.js) is a small program that builds it out of the kit below, in the world's metres, from its
+ * real outline and heights (tools/landmarks/sect.py prints them from the City's 3D model). It has two halves:
+ *
+ *   shell(k)    what it looks like from anywhere: a few hundred to a few thousand triangles. All shells of the city are one mesh, one draw
+ *               call, always there. Windows, joints, spandrels, blinds, lit rooms are worked out per pixel from the style table below
+ *   detail(k)   what you see from close by: doors, columns, cornices, eagles. Built when you come within `near` metres, a piece a frame
+ *               (detail may be a list of functions), and thrown away when you leave. k.far(true) marks parts of the shell that give
+ *               way to the detail
+ *
+ *   L.add('empireState', { x, z, near: 300, cut: [[x, z, r]...], shell: fn, detail: fn or [fn...], solid: [[outline], y0, y1]... })
+ *
+ * The kit (k): outlines are flat lists [x, z, x, z ...] in either direction, heights are metres above the road, o is optional:
+ *   k.prism(P, y0, y1, style, o)      walls all round (o.top: a roof style, o.sides: only these, by number)
+ *   k.wall(x0, z0, x1, z1, y0, y1, style, o)  one wall; outside is on the left as you walk from 0 to 1 with +Z toward you (the same as an
+ *                                     outline of positive area). o.n: windows across, o.fl: floors, o.e: blank at the corners, o.t, o.b:
+ *                                     blank at the top and foot, o.v0: where the first floor starts, o.plain: no windows
+ *   k.cap(P, y, style, o)             a flat roof (o.holes, o.down: seen from below) · k.box(x, z, w, d, y0, y1, style, o)
+ *   k.cornice(P, y, [[out, up]...], style, o)   a moulding all round, mitred: the profile from bottom to top (o.open: not closed)
+ *   k.lathe(x, z, [[r, y]...], n, style, o)     round things (o.flat: faceted) · k.tube(points, r, n, style) · k.column(x, z, r, y0, y1, style, o)
+ *   k.face(x0, z0, x1, z1, y0, outline, holes, style, o)   a wall of any shape, [u, v ...] from its left foot as seen from outside; o.deep:
+ *                                     how far its holes and edges go in, o.fill: a style for what stands at the back of the holes
+ *   k.arch(u, v, w, h, n)             an arched opening for face(): middle, foot, width, height to the springing
+ *   k.poly(points, style, o)          a flat piece in space (o.n: the way it faces) · k.quad(a, b, c, d, style, o)
+ *   k.at(x, z, yaw, y)                from here on x and z are measured from there (+z is its front); k.at() ends it
+ *   k.flood = [colour, at the foot, at the top, y0, y1]     the floodlights at night on what follows (null: none)
+ *   k.solid(x, z, hx, hz, y0, y1, yaw) something to bump into
+ */
+(function () {
+  'use strict';
+  var T = THREE, R = RP.R, L = RP.Landmarks = { list: [], by: {}, S: {}, tris: 0 };
+  var MAXN = 256;
+
+  // ------------------------------------------------------------------ styles
+  // bay fh: metres from bay to bay and floor to floor (walls are stretched a little so whole ones fit) · w h sill: the opening, and how
+  // high it sits · n: windows side by side in it, mw: the mullions between them · dep: how deep · px py fr: panes, frame · kind: 0 plain,
+  // 1 windows, 2 louvres, 4 glows at night (sp: its colour by day), 5 round-headed windows, 6 fluted · span: between floors 0 wall, 1 a dark panel, so that piers run up ·
+  // tex: scan · jw jh: stone joints · bl: share of blinds · f0: how much the glass mirrors · lit: share of the city's lit rooms ·
+  // bn bh: a band every bn floors · e: blank at corners · wall, sp, mu, gl: colours of wall, panel, mullions and frames, glass
+  var D = { bay: 3, fh: 3.6, w: 1.4, h: 1.8, sill: 0.8, n: 1, mw: 0.12, dep: 0.2, px: 1, py: 2, fr: 0.06, kind: 1, span: 0, tex: 'stone', rough: 0.8, metal: 0, jw: 0, jh: 0, bl: 0.4, f0: 0.08, lit: 0.8, bn: 0, bh: 0.3, e: 0.8, grit: 0.85,
+    wall: '#c4baa7', sp: '#6d6c69', mu: '#8b8c8c', gl: '#ffffff', glow: 1, tiny: 0 };
+  var names = [];
+  L.style = function (name, o, from) { var s = {}, b = from ? L.S[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k]; if (!L.S[name]) { s.i = names.length; names.push(name); } else s.i = L.S[name].i; L.S[name] = s; return name; };
+  var tS = { value: null }, uNear = { value: new Float32Array(MAXN) }, uFar = { value: 4000 };
+  function table() {
+    var W = 16, H = 256, A = new Float32Array(W * H * 4), S = RP.Scans;
+    names.forEach(function (nm, j) {
+      var s = L.S[nm], q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = (j * W + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, a) { var c = RP.col(h); put(i, c.r, c.g, c.b, a); };
+      put(0, s.bay, s.fh, s.w, s.h); put(1, s.sill, s.dep, s.kind, s.span); put(2, s.px, s.py, s.fr, s.n); put(3, q, 1 / l[1], s.rough, s.metal); put(4, s.f0, s.bl, s.lit, s.mw); put(5, s.jw, s.jh, s.grit, s.glow); put(6, 1 / l[2], 1 / l[3], 1 / l[4], 1 / l[5]); put(7, s.bn, s.bh, s.tiny, 0);
+      col(8, s.wall); col(9, s.sp); col(10, s.mu); col(11, s.gl);
+    });
+    var t = tS.value = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
+  }
+  L.table = table;
+
+  // ------------------------------------------------------------------ the kit
+  function Kit(lm, index) {
+    this.lm = lm; this.i = index; this.P = []; this.N = []; this.U = []; this.Q = []; this.F = []; this.X = []; this.n = 0; this.flood = null; this.isFar = 0; this.solids = []; this.m = null; this.seed = 7;
+  }
+  var K = Kit.prototype;
+  K.at = function (x, z, yaw, y) { this.m = x == null ? null : [x, z, Math.cos(yaw || 0), Math.sin(yaw || 0), y || 0]; return this; };
+  K.far = function (b) { this.isFar = b ? 2 : 0; return this; };
+  // one corner; nx..: which way it faces
+  K.v = function (x, y, z, nx, ny, nz, u, v, s, flag) {
+    var m = this.m; if (m) { var a = x * m[2] + z * m[3], b = -x * m[3] + z * m[2]; x = m[0] + a; z = m[1] + b; y += m[4]; a = nx * m[2] + nz * m[3]; nz = -nx * m[3] + nz * m[2]; nx = a; }
+    this.P.push(x, y, z); this.N.push(nx * 127, ny * 127, nz * 127, 0); this.U.push(u, v); this.Q.push(L.S[s].i, this.seed & 255, this.i, flag | this.isFar);
+    var f = this.flood; if (f) { var c = f.c || (f.c = RP.col(f[0])), t = Math.max(0, Math.min(1, (y - f[3]) / (f[4] - f[3]))), k = (f[1] + (f[2] - f[1]) * Math.pow(t, f[5] || 0.6)) * 0.25; this.F.push(c.r * 255, c.g * 255, c.b * 255, Math.min(255, k * 255)); } else this.F.push(0, 0, 0, 0);
+    return this.n++;
+  };
+  K.t = function (a, b, c) { this.X.push(a, b, c); };
+  function st(s) { var o = L.S[s]; if (!o) throw new Error('no style ' + s); return o; }
+
+  // a, b, c, d go round; the first edge is its foot from left to right as seen from outside. u0, v0: where its picture starts
+  K.quad = function (a, b, c, d, s, o) {
+    o = o || {}; var e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = o.n || norm(cross(e1, e2)), w = Math.hypot(e1[0], e1[1], e1[2]), h = Math.hypot(e2[0], e2[1], e2[2]), u = o.u || 0, v = o.v || 0, f = o.plain ? 1 : 0;
+    var i = this.v(a[0], a[1], a[2], n[0], n[1], n[2], u, v, s, f); this.v(b[0], b[1], b[2], n[0], n[1], n[2], u + w, v, s, f); this.v(c[0], c[1], c[2], n[0], n[1], n[2], u + w, v + h, s, f); this.v(d[0], d[1], d[2], n[0], n[1], n[2], u, v + h, s, f);
+    this.t(i, i + 1, i + 2); this.t(i, i + 2, i + 3); return this;
+  };
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function norm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  L.cross = cross; L.norm = norm;
+
+  K.wall = function (x0, z0, x1, z1, y0, y1, s, o) {
+    o = o || {}; var S = st(s), dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz); if (len < 0.01 || y1 - y0 < 0.01) return this; dx /= len; dz /= len;
+    var nx = dz, nz = -dx, e = o.e == null ? S.e : o.e, t = o.t || 0, b = o.b || 0, self = this, win = S.kind === 1 || S.kind === 5 || S.kind === 2, v0 = o.v0 == null ? y0 + b : o.v0;
+    if (len - 2 * e < S.w * 0.9 || o.plain) win = false;
+    // d: metres from the left-hand end (seen from outside), so u grows to the right
+    function piece(a, c, ya, yb, ua, uc, va, vb, plain) {
+      if (c - a < 0.004 || yb - ya < 0.004) return; var xa = x1 - dx * a, za = z1 - dz * a, xc = x1 - dx * c, zc = z1 - dz * c, f = plain ? 1 : 0, i = self.v(xa, ya, za, nx, 0, nz, ua, va, s, f);
+      self.v(xc, ya, zc, nx, 0, nz, uc, va, s, f); self.v(xc, yb, zc, nx, 0, nz, uc, vb, s, f); self.v(xa, yb, za, nx, 0, nz, ua, vb, s, f); self.t(i, i + 1, i + 2); self.t(i, i + 2, i + 3);
+    }
+    if (!win) { piece(0, len, y0, y1, o.u || 0, len + (o.u || 0), y0, y1, true); return this; }
+    var li = len - 2 * e, n = o.n || Math.max(1, Math.round(li / S.bay)), h = y1 - t - v0, fl = o.fl || Math.max(1, Math.round(h / S.fh)), k = fl * S.fh / h, yb = y0 + b;
+    var u0 = (o.u || 0) * S.bay;
+    piece(e, len - e, yb, y1 - t, u0, u0 + n * S.bay, (yb - v0) * k, (y1 - t - v0) * k, false);
+    piece(0, e, y0, y1, 0, e, y0, y1, true); piece(len - e, len, y0, y1, len - e, len, y0, y1, true);
+    piece(e, len - e, y1 - t, y1, e, len - e, y1 - t, y1, true); piece(e, len - e, y0, yb, e, len - e, y0, yb, true);
+    return this;
+  };
+  function area(P) { var a = 0, n = P.length, i; for (i = 0; i < n; i += 2) { var j = (i + 2) % n; a += P[i] * P[j + 1] - P[j] * P[i + 1]; } return a / 2; }
+  function wound(P) { if (area(P) > 0) return P; var Q = [], i; for (i = P.length - 2; i >= 0; i -= 2) Q.push(P[i], P[i + 1]); return Q; }
+  L.wound = wound; L.area = area;
+  K.prism = function (P, y0, y1, s, o) {
+    o = o || {}; P = wound(P); var n = P.length / 2, i;
+    for (i = 0; i < n; i++) { if (o.sides && o.sides.indexOf(i) < 0) continue; var j = (i + 1) % n, q = o.each ? o.each(i, P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1]) : null; if (q === false) continue; q = q ? Object.assign({}, o, q) : o; this.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], y0, y1, q.s || s, q); }
+    if (o.top) this.cap(P, y1, o.top, o); return this;
+  };
+  K.rect = function (x0, z0, x1, z1) { return [x0, z0, x1, z0, x1, z1, x0, z1]; };
+  K.box = function (x, z, w, d, y0, y1, s, o) {
+    o = Object.assign({ e: 0.2 }, o || {}); var c = Math.cos(o.yaw || 0), q = Math.sin(o.yaw || 0), P = [[-w, -d], [w, -d], [w, d], [-w, d]].reduce(function (a, p) { a.push(x + (p[0] * c + p[1] * q) / 2, z + (-p[0] * q + p[1] * c) / 2); return a; }, []);
+    if (o.top === undefined) o.top = s; this.prism(P, y0, y1, s, o); if (o.under) this.cap(P, y0, s, { down: true }); return this;
+  };
+  function tri2(P, holes) {
+    var c = [], h = [], i; for (i = 0; i < P.length; i += 2) c.push(new T.Vector2(P[i], P[i + 1])); (holes || []).forEach(function (q) { var a = []; for (var j = 0; j < q.length; j += 2) a.push(new T.Vector2(q[j], q[j + 1])); h.push(a); });
+    return T.ShapeUtils.triangulateShape(c, h);
+  }
+  K.cap = function (P, y, s, o) {
+    o = o || {}; var A = P.slice(), i, self = this, ny = o.down ? -1 : 1, b = this.n, F = tri2(P, o.holes); (o.holes || []).forEach(function (h) { A = A.concat(h); });
+    for (i = 0; i < A.length; i += 2) this.v(A[i], y, A[i + 1], 0, ny, 0, A[i], A[i + 1], s, 1);
+    F.forEach(function (f) { var q = (A[f[1] * 2] - A[f[0] * 2]) * (A[f[2] * 2 + 1] - A[f[0] * 2 + 1]) - (A[f[1] * 2 + 1] - A[f[0] * 2 + 1]) * (A[f[2] * 2] - A[f[0] * 2]); if ((q > 0) === (ny > 0)) self.t(b + f[0], b + f[2], b + f[1]); else self.t(b + f[0], b + f[1], b + f[2]); });
+    return this;
+  };
+  // the outline moved out by d, corners mitred
+  L.grow = function (P, d) {
+    P = wound(P); var n = P.length / 2, Q = [], i; if (!(d instanceof Array)) d = [d];
+    for (i = 0; i < n; i++) { var m = mitre(P, i, true); Q.push(P[i * 2] + m[0] * d[0], P[i * 2 + 1] + m[1] * d[0]); } return Q;
+  };
+  function mitre(P, i, closed) {
+    var n = P.length / 2, a = (i + n - 1) % n, b = (i + 1) % n, d1 = dir(P, a, i), d2 = dir(P, i, b); if (!closed && i === 0) d1 = d2; if (!closed && i === n - 1) d2 = d1;
+    var x = d1[1] + d2[1], z = -d1[0] - d2[0], k = 1 / Math.max(0.3, 1 + d1[0] * d2[0] + d1[1] * d2[1]); return [x * k, z * k];
+  }
+  function dir(P, a, b) { var x = P[b * 2] - P[a * 2], z = P[b * 2 + 1] - P[a * 2 + 1], l = Math.hypot(x, z) || 1; return [x / l, z / l]; }
+  K.cornice = function (P, y, prof, s, o) {
+    o = o || {}; if (!o.open) P = wound(P); var n = P.length / 2, M = [], i, j, u = 0, self = this; for (i = 0; i < n; i++) M.push(mitre(P, i, !o.open));
+    for (i = 0; i < (o.open ? n - 1 : n); i++) {
+      var q = (i + 1) % n, d = dir(P, i, q), len = Math.hypot(P[q * 2] - P[i * 2], P[q * 2 + 1] - P[i * 2 + 1]), v = 0; if (len < 0.02) continue;
+      for (j = 0; j + 1 < prof.length; j++) {
+        var A = prof[j], B = prof[j + 1], dq = B[0] - A[0], dy = B[1] - A[1], h = Math.hypot(dq, dy); if (h < 1e-4) continue; var nx = d[1] * dy / h, nz = -d[0] * dy / h, ny = -dq / h, pt = function (k, a, uu, vv) { return self.v(P[k * 2] + M[k][0] * a[0], y + a[1], P[k * 2 + 1] + M[k][1] * a[0], nx, ny, nz, uu, vv, s, 1); };
+        var i0 = pt(q, A, u, v); pt(i, A, u + len, v); pt(i, B, u + len, v + h); pt(q, B, u, v + h); this.t(i0, i0 + 1, i0 + 2); this.t(i0, i0 + 2, i0 + 3); v += h;
+      }
+      u += len;
+    }
+    return this;
+  };
+  K.lathe = function (x, z, prof, n, s, o) {
+    o = o || {}; var i, j, a0 = o.a0 || 0, a1 = o.a1 == null ? a0 + Math.PI * 2 : o.a1, sq = o.sq || 1, tw = o.turn || 0; if (typeof n !== 'number') n = 12; var v = 0, plain = o.win ? 0 : 1, R0 = o.ru || Math.max.apply(null, prof.map(function (p) { return p[0]; }));
+    for (j = 0; j + 1 < prof.length; j++) {
+      var A = prof[j], B = prof[j + 1], h = Math.hypot(B[0] - A[0], B[1] - A[1]); if (h < 1e-4) continue; var nr = (B[1] - A[1]) / h, ny = -(B[0] - A[0]) / h, uw = o.win ? o.win : R0 * (a1 - a0);
+      for (i = 0; i < n; i++) {
+        // angle a: toward +z at 0, to the right (from outside) as it grows
+        var p = a0 + (a1 - a0) * i / n + tw, q = a0 + (a1 - a0) * (i + 1) / n + tw, m = (p + q) / 2, np = o.flat ? m : p, nq = o.flat ? m : q, k = this.n;
+        this.v(x + Math.sin(p) * A[0], A[1], z + Math.cos(p) * A[0] * sq, Math.sin(np) * nr, ny, Math.cos(np) * nr, uw * i / n, v, s, plain); this.v(x + Math.sin(q) * A[0], A[1], z + Math.cos(q) * A[0] * sq, Math.sin(nq) * nr, ny, Math.cos(nq) * nr, uw * (i + 1) / n, v, s, plain);
+        this.v(x + Math.sin(q) * B[0], B[1], z + Math.cos(q) * B[0] * sq, Math.sin(nq) * nr, ny, Math.cos(nq) * nr, uw * (i + 1) / n, v + h, s, plain); this.v(x + Math.sin(p) * B[0], B[1], z + Math.cos(p) * B[0] * sq, Math.sin(np) * nr, ny, Math.cos(np) * nr, uw * i / n, v + h, s, plain);
+        if (A[0] > 1e-3) this.t(k, k + 1, k + 2); if (B[0] > 1e-3) this.t(k, k + 2, k + 3);
+      }
+      v += h;
+    }
+    return this;
+  };
+  // a round bar through points [[x, y, z] ...]
+  K.tube = function (pts, r, n, s, o) {
+    o = o || {}; var rings = [], i, j, u = 0;
+    for (i = 0; i < pts.length; i++) {
+      var a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], d = norm([b[0] - a[0], b[1] - a[1], b[2] - a[2]]), up = Math.abs(d[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0], sx = norm(cross(d, up)), sy = cross(sx, d), rr = r instanceof Array ? r[i] : r; if (i) u += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
+      var ring = this.n; rings.push(ring); for (j = 0; j <= n; j++) { var t = j / n * Math.PI * 2 + (o.turn || 0), c = Math.cos(t), q = Math.sin(t), N = [sx[0] * c + sy[0] * q, sx[1] * c + sy[1] * q, sx[2] * c + sy[2] * q]; this.v(pts[i][0] + N[0] * rr, pts[i][1] + N[1] * rr, pts[i][2] + N[2] * rr, N[0], N[1], N[2], j / n * rr * 6.28, u, s, 1); }
+    }
+    for (i = 0; i + 1 < rings.length; i++) for (j = 0; j < n; j++) { var p = rings[i] + j, w = rings[i + 1] + j; this.t(p, w + 1, p + 1); this.t(p, w, w + 1); } return this;
+  };
+  // a flat piece in space from points [[x, y, z] ...]
+  K.poly = function (pts, s, o) {
+    o = o || {}; var n = o.n, i; if (!n) { n = [0, 0, 0]; for (i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; n[0] += (a[1] - b[1]) * (a[2] + b[2]); n[1] += (a[2] - b[2]) * (a[0] + b[0]); n[2] += (a[0] - b[0]) * (a[1] + b[1]); } n = norm(n); }
+    var tx = Math.abs(n[1]) > 0.999 ? [1, 0, 0] : norm([n[2], 0, -n[0]]), ty = cross(n, tx), P = [], b0 = this.n, self = this;
+    for (i = 0; i < pts.length; i++) { var p = pts[i], u = p[0] * tx[0] + p[1] * tx[1] + p[2] * tx[2] - (o.u || 0), v = p[0] * ty[0] + p[1] * ty[1] + p[2] * ty[2] - (o.v || 0); P.push(u, v); this.v(p[0], p[1], p[2], n[0], n[1], n[2], u * (o.ku || 1), v * (o.kv || 1), s, o.win ? 0 : 1); }
+    if (pts.length === 3) this.tn(b0, b0 + 1, b0 + 2, P, 0, 1, 2); else tri2(P).forEach(function (f) { self.tn(b0 + f[0], b0 + f[1], b0 + f[2], P, f[0], f[1], f[2]); }); return this;
+  };
+  K.tn = function (a, b, c, P, i, j, k) { var q = (P[j * 2] - P[i * 2]) * (P[k * 2 + 1] - P[i * 2 + 1]) - (P[j * 2 + 1] - P[i * 2 + 1]) * (P[k * 2] - P[i * 2]); if (q > 0) this.t(a, b, c); else this.t(a, c, b); };
+  K.arch = function (u, v, w, h, n, rise) { var P = [u - w / 2, v, u + w / 2, v], i; n = n || 10; rise = rise == null ? w / 2 : rise; for (i = 0; i <= n; i++) { var a = Math.PI * i / n; P.push(u + Math.cos(a) * w / 2, v + h + Math.sin(a) * rise); } return P; };
+  // a wall of any outline. (x0,z0) .. (x1,z1): its foot from left to right as seen from outside; outline and holes in metres from there
+  K.face = function (x0, z0, x1, z1, y0, O, holes, s, o) {
+    o = o || {}; var dx = x1 - x0, dz = z1 - z0, l = Math.hypot(dx, dz); dx /= l; dz /= l; var nx = -dz, nz = dx, self = this, A = O.slice(), b = this.n, i, F; holes = holes || []; holes.forEach(function (h) { A = A.concat(h); });
+    var pt = function (u, v, d) { return [x0 + dx * u - nx * d, y0 + v, z0 + dz * u - nz * d]; }, off = o.off || 0, deep = o.deep || 0;
+    for (i = 0; i < A.length; i += 2) { var p = pt(A[i], A[i + 1], -off); this.v(p[0], p[1], p[2], nx, 0, nz, A[i], y0 + A[i + 1], s, o.win ? 0 : 1); }
+    tri2(O, holes).forEach(function (f) { self.tn(b + f[0], b + f[1], b + f[2], A, f[0], f[1], f[2]); });
+    function edge(H, inward) {
+      var a = area(H) > 0, n = H.length / 2, u = 0; for (var i = 0; i < n; i++) { var j = (i + 1) % n, p = a === inward ? j : i, q = a === inward ? i : j, U = H[q * 2] - H[p * 2], V = H[q * 2 + 1] - H[p * 2 + 1], L2 = Math.hypot(U, V); if (L2 < 1e-3) continue; if (!inward && o.noFoot && Math.abs(H[p * 2 + 1]) + Math.abs(H[q * 2 + 1]) < 0.01) continue;
+        var N = [V / L2, -U / L2], nn = [dx * N[0], N[1], dz * N[0]], P = [pt(H[p * 2], H[p * 2 + 1], -off), pt(H[p * 2], H[p * 2 + 1], deep), pt(H[q * 2], H[q * 2 + 1], deep), pt(H[q * 2], H[q * 2 + 1], -off)], k = self.n, dd = deep + off;
+        [[0, u], [dd, u], [dd, u + L2], [0, u + L2]].forEach(function (t, m) { self.v(P[m][0], P[m][1], P[m][2], nn[0], nn[1], nn[2], t[0], t[1], o.edge || s, 1); }); self.t(k, k + 1, k + 2); self.t(k, k + 2, k + 3); u += L2; }
+    }
+    if (deep) { holes.forEach(function (h) { edge(h, true); }); if (o.rim !== false) edge(O, false); }
+    if (o.fill) holes.forEach(function (h) { var b2 = self.n, u0 = 1e9, u1 = -1e9, v0 = 1e9; for (var i = 0; i < h.length; i += 2) { u0 = Math.min(u0, h[i]); u1 = Math.max(u1, h[i]); v0 = Math.min(v0, h[i + 1]); } var S = st(o.fill), w = S.kind === 1 || S.kind === 5, k = w ? Math.max(1, Math.round((u1 - u0) / S.bay)) * S.bay / (u1 - u0) : 1;
+      for (i = 0; i < h.length; i += 2) { var p = pt(h[i], h[i + 1], deep); self.v(p[0], p[1], p[2], nx, 0, nz, (h[i] - u0) * k, h[i + 1] - v0, o.fill, w ? 0 : 1); } tri2(h).forEach(function (f) { self.tn(b2 + f[0], b2 + f[1], b2 + f[2], h, f[0], f[1], f[2]); }); });
+    return this;
+  };
+  // a column with a base and a capital. o.order: 0 plain (Tuscan), 1 Corinthian (a bell of leaves), 2 Ionic · o.n sides
+  K.column = function (x, z, r, y0, y1, s, o) {
+    o = o || {}; var n = o.n || 14, h = y1 - y0, c = o.order === 1 ? r * 2.3 : o.order === 2 ? r * 0.9 : r * 0.8, b = r * 0.9, t = r * 0.85, fl = o.fluted || s, yc = y1 - c;
+    this.box(x, z, r * 2.7, r * 2.7, y0, y0 + b * 0.35, s, { plain: true });
+    this.lathe(x, z, [[r * 1.32, y0 + b * 0.35], [r * 1.34, y0 + b * 0.5], [r * 1.2, y0 + b * 0.62], [r * 1.08, y0 + b * 0.72], [r * 1.18, y0 + b * 0.86], [r * 1.04, y0 + b], [r, y0 + b * 1.1]], n, s);
+    this.lathe(x, z, [[r, y0 + b * 1.1], [r * 0.99, y0 + h * 0.4], [t, yc]], n, fl, { ru: r, win: 20 });
+    if (o.order === 1) this.lathe(x, z, [[t * 1.08, yc], [t * 1.02, yc + c * 0.08], [t * 1.25, yc + c * 0.3], [t * 1.1, yc + c * 0.36], [t * 1.42, yc + c * 0.62], [t * 1.18, yc + c * 0.68], [t * 1.62, yc + c * 0.9]], n, o.cap || s);
+    else this.lathe(x, z, [[t * 1.1, yc], [t * 1.0, yc + c * 0.15], [t * 1.05, yc + c * 0.35], [t * 1.35, yc + c * 0.75]], n, s);
+    if (o.order === 2) for (var i = -1; i < 2; i += 2) { this.tube([[x + i * t * 1.15, yc + c * 0.35, z - t * 1.15], [x + i * t * 1.15, yc + c * 0.35, z + t * 1.15]], t * 0.42, 8, s); }
+    this.box(x, z, t * 3.0, t * 3.0, y1 - c * 0.14, y1, s, { plain: true }); return this;
+  };
+  K.solid = function (x, z, hx, hz, y0, y1, yaw) { this.solids.push({ x: x, z: z, hx: hx, hz: hz, y0: y0, y1: y1, yaw: yaw || 0, mat: 'stone' }); return this; };
+  K.geometry = function () {
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.N), 4, true)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(this.U), 2)); g.setAttribute('aS', new T.BufferAttribute(new Uint8Array(this.Q), 4)); g.setAttribute('aL', new T.BufferAttribute(new Uint8Array(this.F), 4, true));
+    g.setIndex(new T.BufferAttribute(this.n > 65535 ? new Uint32Array(this.X) : new Uint16Array(this.X), 1)); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
+  };
+  L.Kit = Kit;
+
+  // ------------------------------------------------------------------ the material
+  var VH = 'attribute vec4 aS; attribute vec4 aL; flat varying vec4 vS; varying vec4 vL; varying vec3 vNw; varying vec2 vUm; uniform vec4 uNear[' + (MAXN / 4) + ']; uniform float uFarP;';
+  var VP = 'if (mod(floor(aS.w * 0.5), 2.0) > 0.5 && uNear[int(aS.z + 0.5) / 4][int(aS.z + 0.5) % 4] > 0.5) transformed = vec3(0.0, -50.0, 0.0);\n vS = aS; vL = vec4(aL.rgb, aL.a * 4.0); vNw = normal; vUm = uv;';
+  // (what lies beyond the camera's far plane is drawn all the same, squeezed into the last bit of depth)
+  L.SQUEEZE = '{ float dz = gl_Position.w, d0 = uFarP * 0.8; if (dz > d0) { float a = (projectionMatrix[2][2] * -d0 + projectionMatrix[3][2]) / d0; gl_Position.z = dz * (a + (1.0 - a) * (1.0 - d0 / dz) * 0.998); } }';
+  var FH = [
+    'uniform highp sampler2D tSt; uniform float uNight; uniform float uLitWin; uniform float uWet; flat varying vec4 vS; varying vec4 vL; varying vec3 vNw; varying vec2 vUm;',
+    'vec3 fCol, fN, fEmi, fN0; float fRough, fMetal, fSun, fOcc;',
+    'float h11(float n){ return fract(sin(n * 127.1) * 43758.5453); }',
+    'float h21(vec2 p){ p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }',
+    'float cov(float x, float a, float b, float w){ return clamp((min(x + w * 0.5, b) - max(x - w * 0.5, a)) / w, 0.0, 1.0); }',
+    'float grid(float x, float p, float t, float w){ float d = abs(fract(x / p + 0.5) - 0.5) * p; return mix(cov(d, -t * 0.5, t * 0.5, w), t / p, smoothstep(p * 0.4, p, w)); }',
+    'vec3 scan(vec2 uv, float layer, vec3 inv){ vec3 c = texture(uSA, vec3(uv, layer)).rgb * inv; return mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.45); }'].join('\n');
+  var FM = [
+    '{',
+    '  int si = int(vS.x + 0.5), fg = int(vS.w + 0.5); float seed = vS.y;',
+    '  vec4 A0 = texelFetch(tSt, ivec2(0, si), 0), A1 = texelFetch(tSt, ivec2(1, si), 0), A2 = texelFetch(tSt, ivec2(2, si), 0), A3 = texelFetch(tSt, ivec2(3, si), 0), A4 = texelFetch(tSt, ivec2(4, si), 0), A5 = texelFetch(tSt, ivec2(5, si), 0), A6 = texelFetch(tSt, ivec2(6, si), 0), A7 = texelFetch(tSt, ivec2(7, si), 0);',
+    '  vec3 cW = texelFetch(tSt, ivec2(8, si), 0).rgb, cS = texelFetch(tSt, ivec2(9, si), 0).rgb, cM = texelFetch(tSt, ivec2(10, si), 0).rgb, cG = texelFetch(tSt, ivec2(11, si), 0).rgb;',
+    '  float u = vUm.x, y = vUm.y, kind = A1.z;',
+    '  vec3 N = normalize(vNw); if (!gl_FrontFacing) N = -N; vec3 Tn = abs(N.y) > 0.995 ? vec3(1.0, 0.0, 0.0) : normalize(vec3(N.z, 0.0, -N.x)), Bn = cross(N, Tn), P = cameraPosition + vFogDir, V = -vFogDir; float dist = length(V); V /= dist; fN0 = N;',
+    '  vec2 w = max(vec2(length(vec2(dFdx(u), dFdy(u))), length(vec2(dFdx(y), dFdy(y)))), vec2(1e-4));',
+    '  vec3 v = vec3(dot(V, Tn), dot(V, Bn), max(dot(V, N), 0.02)), sn = vec3(dot(uSunDir, Tn), dot(uSunDir, Bn), dot(uSunDir, N)); fSun = 1.0; fOcc = 1.0; fEmi = vec3(0.0); fMetal = A3.w; float sk = sn.z > 0.02 ? 1.0 / sn.z : 0.0;',
+    '  vec2 uv = vec2(u, y) * A3.y; uv.x += seed * 0.37; vec3 tex = mix(vec3(1.0), scan(uv, A3.x, A6.xyz), A5.z); float big = texture(uSA, vec3(vec2(u, y) * 0.031 + seed, SCAN_stucco)).g * 1.62, streak = texture(uSA, vec3(u * 0.23 + seed, y * 0.021, SCAN_stucco)).g * 1.62;',
+    '  float grime = mix(1.0, (0.76 + 0.24 * big) * (0.82 + 0.18 * streak), A5.z); vec3 wall = cW * tex * grime; fRough = A3.z; vec2 nt = vec2(0.0);',
+    '#ifdef RELIEF', '  { vec4 nb = texture(uSB, vec3(uv, A3.x)); nt = (nb.rg * 2.0 - 1.0) * A5.z * 0.9; fRough = mix(A3.z, clamp(A3.z * nb.b * A6.w, 0.05, 1.0), A5.z); }', '#endif',
+    '  if (A5.y > 0.0) { float row = floor(y / A5.y), ux = u + (A5.x > 0.0 ? fract(row * 0.5) * A5.x : 0.0), j = grid(y, A5.y, 0.016, w.y); if (A5.x > 0.0) j = max(j, grid(ux, A5.x, 0.016, w.x)); wall *= (1.0 - 0.42 * j) * mix(1.0, 0.93 + 0.14 * h21(vec2(A5.x > 0.0 ? floor(ux / A5.x) : 0.0, row) + seed), smoothstep(0.6, 0.15, w.y)); }',
+    '  bool open = (fg & 1) == 0 && gl_FrontFacing; float wGlass = 0.0; vec3 cGlass = vec3(0.0), nG = N, gT = vec3(1.0); fN = N;',
+    '  if (kind == 6.0) { float a = u * 6.2832, k = smoothstep(0.6, 0.2, w.x); nt.x += cos(a) * 0.55 * k; wall *= 1.0 - 0.28 * (0.5 - 0.5 * sin(a)) * k - 0.14 * (1.0 - k); }',
+    '  if (kind == 2.0 && open) { float g = grid(y, A0.y, A0.w, w.y); wall = mix(wall, cS * tex, g); nt.y += (cov(mod(y, A0.y), 0.0, A0.w * 0.5, w.y) - 0.3) * 0.5; if (A0.x > 0.0) wall = mix(wall, cM, grid(u, A0.x, A4.w, w.x)); }',
+    '  if (kind == 4.0) { fEmi += cW * A5.w * uNight; wall = cS; }',
+    '  if (A7.x > 0.0 && open) { float k = A7.x * A0.y; wall = mix(wall, cS * tex, mix(cov(mod(y + A7.y * 0.5, k), 0.0, A7.y, w.y), A7.y / k, smoothstep(k * 0.3, k, w.y))); }',
+    '  if ((kind == 1.0 || kind == 5.0) && open) {',
+    '    float bay = A0.x, fh = A0.y, ww = A0.z, wh = A0.w, ws = A1.x, dep = A1.y, nw = A2.w, cw = ww / nw, mw = A4.w; bool strip = A1.w > 0.5;',
+    '    float bi = floor(u / bay), x = u - (bi + 0.5) * bay, far = smoothstep(0.30, 0.75, max(w.x / cw, w.y / fh)); vec2 q = vec2(x, y) - v.xy / v.z * dep * (1.0 - far);',
+    '    float inX = mix(cov(x, -ww * 0.5, ww * 0.5, w.x), ww / bay, smoothstep(bay * 0.35, bay, w.x));',
+    '    float yy = strip ? q.y : y, fl = floor(yy / fh), fy = yy - fl * fh, qy = q.y - fl * fh; float qx = strip ? q.x : x, ci = clamp(floor((qx + ww * 0.5) / cw), 0.0, nw - 1.0), cx = qx + ww * 0.5 - (ci + 0.5) * cw;',
+    '    float ow = cw - mw, y0 = ws, y1 = ws + wh; if (kind == 5.0) { float a = ow * 0.5, xn = clamp(cx / a, -1.0, 1.0); y1 -= a * (1.0 - sqrt(max(0.0, 1.0 - xn * xn))); }',
+    '    float mu = nw > 1.5 || strip ? mix(1.0 - cov(cx, -ow * 0.5, ow * 0.5, w.x), mw / cw, smoothstep(cw * 0.35, cw, w.x)) : 0.0;',
+    '    float inH = mix(cov(fy, y0, y1, w.y), wh / fh, smoothstep(fh * 0.4, fh, w.y));',
+    '    float op = strip ? inX : inX * inH * (1.0 - mu), ox = strip ? cx : cx - v.x / v.z * dep * (1.0 - far), oy = strip ? fy : qy;',
+    '    if (op > 0.001) {',
+    '      vec2 id = vec2(bi * nw + ci, fl); float ph = h21(id + seed * 0.71), pk = h21(id * 1.3 + seed + 4.0);',
+    '      float inP = strip ? mix(cov(q.x, -ww * 0.5, ww * 0.5, w.x), 1.0, far) : mix(cov(ox, -ow * 0.5, ow * 0.5, w.x) * cov(oy, y0, y1, w.y), 1.0, far);',
+    '      vec3 back = strip ? mix(cS * (0.8 + 0.2 * tex) * grime, cM * grime, mu) : cM; float win = strip ? inH * (1.0 - mu) : 1.0; vec2 g = vec2(ox + ow * 0.5, oy - y0), gs = vec2(ow, max(y1 - y0, 0.05));',
+    '      float fr = A2.z, f = max(1.0 - cov(g.x, fr, gs.x - fr, w.x), 1.0 - cov(g.y, fr, gs.y - fr, w.y)); if (A2.x > 1.5) f = max(f, grid(g.x, ow / A2.x, fr * 0.8, w.x)); if (A2.y > 1.5) f = max(f, grid(g.y, wh / A2.y, fr * 0.8, w.y));',
+    '      f = mix(f, min(0.5, 2.0 * fr / ow + 2.0 * fr / wh), far); float gl = (1.0 - f) * win * inP;',
+    '      vec3 ins = vec3(0.012, 0.013, 0.014) * uSkyC * 2.0; float occ = step(pk, uLitWin * A4.z);',
+    '#ifdef ROOMS',
+    '      if (w.x < 0.14 && far < 0.5) { float rw = max(bay, 3.0); ins = room(vec2(clamp(q.x + rw * 0.5, 0.01, rw - 0.01), clamp(oy, 0.01, fh - 0.01)), vec3(-v.x, -v.y, v.z), vec3(rw, fh, 4.5), bi * 3.1 + fl * 17.0 + seed, step(h21(vec2(bi, fl) * 1.3 + seed + 4.0), uLitWin * A4.z)); } else',
+    '#endif',
+    '      ins += mix(vec3(1.0, 0.70, 0.40), vec3(0.85, 0.92, 1.0), step(0.75, h21(id + 7.7))) * occ * 0.30;',
+    '      float drop = pk < A4.y ? 0.15 + 0.85 * ph * ph : 0.0, bl = mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far); vec3 cB = mix(vec3(0.62, 0.59, 0.52), vec3(0.50, 0.47, 0.42), h21(id + 2.0)); ins = mix(ins, cB * (uSkyC * 0.30 + vec3(1.0, 0.75, 0.48) * occ * 0.55), bl);',
+    '      vec2 pn = max(A2.xy, vec2(1.0)), pane = floor(g / (gs / pn)) + id * 5.0; vec2 tip = (vec2(h21(pane + seed), h21(pane.yx + seed + 9.0)) - 0.5) * 0.035; nG = normalize(N + Tn * (tip.x + 0.008 * sin(g.x * 2.4 + ph * 6.0)) + Bn * (tip.y + 0.008 * sin(g.y * 1.9 + pk * 6.0)));',
+    '      vec3 rev = wall * 0.85, inside = mix(rev, mix(back, cM * 0.9, win * f), inP); float sl = 0.0; if (sk > 0.0) { vec2 s = vec2(strip ? q.x : ox, oy) + sn.xy * sk * dep; sl = strip ? cov(s.x, -ww * 0.5, ww * 0.5, w.x + 0.01) : cov(s.x, -ow * 0.5, ow * 0.5, w.x + 0.01) * cov(s.y, y0, y1, w.y + 0.01); } sl = mix(sl, 0.8, far);',
+    '      wall = mix(wall, inside, op); fRough = mix(fRough, 0.5, op); fMetal = mix(fMetal, 0.0, op); nt *= 1.0 - op; wGlass = gl * op; cGlass = ins; gT = cG;',
+    '      fSun = mix(1.0, mix(0.4, sl, inP), op); fOcc = mix(1.0, mix(0.66, 0.88, inP), op * (1.0 - far)); vec3 rn = strip || abs(ox) > ow * 0.5 ? (q.x < x ? Tn : -Tn) : vec3(0.0, oy < y0 ? 1.0 : -1.0, 0.0); fN = normalize(mix(N, mix(rn, N, inP), op * (1.0 - far)));',
+    '    }',
+    '  }',
+    '  fN = normalize(fN + (Tn * nt.x + Bn * nt.y)); fCol = wall * (1.0 - wGlass);',
+    '  fEmi += fCol * vL.rgb * vL.a * uNight * 0.5;',
+    '  if (wGlass > 0.002) { float c = clamp(dot(V, nG), 0.0, 1.0), Fr = A4.x + (1.0 - A4.x) * pow(1.0 - c, 5.0); vec3 m = cityMirror(P, reflect(-V, nG), 0.0); fEmi += wGlass * (Fr * m * gT + (1.0 - Fr) * cGlass * mix(vec3(1.0), gT, 0.5)); }',
+    '  diffuseColor.rgb = fCol;',
+    '}'].join('\n');
+  function material() {
+    var low = R.qname === 'low', high = R.qname === 'high', m = L.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 });
+    m.defines = { STANDARD: '', MIRROR_N: high ? 7 : low ? 0 : 5, MIRROR_K: high ? '1.75' : '2.1', SUN_PART: 'fSun', CITY_N: 'fN0' }; if (!low) { m.defines.RELIEF = 1; m.defines.ROOMS = 1; }
+    m.customProgramCacheKey = function () { return 'gb-landmark'; };
+    m.onBeforeCompile = function (s) {
+      Object.assign(s.uniforms, RP.Facade.U, RP.Sky.U, { uSA: RP.Scans.uSA, uSB: RP.Scans.uSB, tSt: tS, uNear: uNear, uFarP: uFar });
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VH).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + VP).replace('#include <project_vertex>', '#include <project_vertex>\n' + L.SQUEEZE);
+      s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + RP.Scans.glsl() + RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR + '\n' + FH + '\n' + RP.Facade.ROOM)
+        .replace('#include <map_fragment>', FM).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = fRough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = fMetal;')
+        .replace('#include <normal_fragment_begin>', 'float faceDirection = gl_FrontFacing ? 1.0 : -1.0; vec3 normal = normalize((viewMatrix * vec4(fN, 0.0)).xyz); vec3 nonPerturbedNormal = normal;').replace('#include <normal_fragment_maps>', '')
+        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += fEmi;').replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= fOcc; reflectedLight.indirectSpecular *= fOcc;');
+    };
+  }
+
+  // ------------------------------------------------------------------ all of them
+  L.add = function (id, o) { o.id = id; o.i = L.list.length; o.near = o.near || 260; L.list.push(o); L.by[id] = o; return o; };
+  function mesh(k, cast) { var m = new T.Mesh(k.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
+  L.init = function () {
+    table(); material(); L.root = new T.Group(); L.root.name = 'landmarks'; L.root.matrixAutoUpdate = false; R.scene.add(L.root);
+    var only = /[?&]lm=([^&]+)/.exec(location.search), k = new Kit(null, 0); only = only && only[1].split(','); (L.before || []).forEach(function (f) { try { f(); } catch (e) { console.error('landmarks', e); } });
+    // one mesh for each part of town and each bridge, so what is behind you costs nothing (o.group, o.seen: metres from which it is left out)
+    var G = {}; L.shells = []; L.tris = 0; void k;
+    L.list.forEach(function (o) {
+      if (only && only.indexOf(o.id) < 0) return; (o.cut || []).forEach(function (c, j) { RP.City.cut('lm-' + o.id + j, c[0], c[1], c[2] || 2); });
+      var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { k: new Kit(null, 0), seen: 0 }), k = g.k; g.seen = Math.max(g.seen, o.seen || 1e9);
+      var n = k.X.length; k.lm = o; k.i = o.i; k.solids = o.boxes = []; k.flood = null; k.at(); k.far(false); k.seed = 7 + o.i * 13;
+      try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } o.tris = (k.X.length - n) / 3; o.on = true;
+    });
+    for (var key in G) { var g = G[key], m; if (!g.k.n) continue; m = mesh(g.k); m.name = 'landmarks ' + key; m.userData.seen = g.seen; L.shells.push(m); L.tris += g.k.X.length / 3; } L.shell = L.shells[0];
+    var Q = {}; L.cells = []; L.list.forEach(function (o) { (o.boxes || []).forEach(function (b) { var x = Math.floor(b.x / 128), z = Math.floor(b.z / 128), q = x + '_' + z; if (!Q[q]) L.cells.push(Q[q] = { x: x * 128 + 64, z: z * 128 + 64, b: [], in: null }); Q[q].b.push(b); }); });
+  };
+  var job = null;
+  L.frame = function () {
+    var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null;
+    for (i = 0; i < L.shells.length; i++) { o = L.shells[i]; if (o.userData.seen < 1e8) { d = o.geometry.boundingSphere; o.visible = Math.hypot(d.center.x - f.x, d.center.z - f.z) - d.radius < o.userData.seen; } }
+    // what is solid, by squares of 128 m: in within 170 m, out beyond 260
+    if (RP.W && RP.W.boxes) for (i = 0; i < L.cells.length; i++) { o = L.cells[i]; d = Math.hypot(Math.max(0, Math.abs(o.x - f.x) - 64), Math.max(0, Math.abs(o.z - f.z) - 64)); if (d < 170 && !o.in) o.in = o.b.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); else if (d > 260 && o.in) { RP.W.drop(o.in); o.in = null; } }
+    for (i = 0; i < L.list.length; i++) {
+      o = L.list[i]; if (!o.on) continue; d = Math.hypot(o.x - f.x, o.z - f.z, Math.max(0, (f.y || 0) - (o.high || 60))); o.d = d;
+      if (d > o.near + 70 && o.mesh) { L.root.remove(o.mesh); o.mesh.geometry.dispose(); o.mesh = null; uNear.value[i] = 0; }
+      if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
+    }
+    if (!job && best) { job = { o: best, k: new Kit(best, best.i), n: 0, F: [].concat(best.detail) }; job.k.seed = 7 + best.i * 13; }
+    if (job) {
+      var t0 = performance.now(); o = job.o;
+      do { if (job.n < job.F.length) { try { job.k.at(); job.k.flood = null; job.F[job.n](job.k); } catch (e) { console.error('landmark ' + o.id, e); } job.n++; }
+        else { if (job.k.n) o.mesh = mesh(job.k, true); else o.detail = null; uNear.value[o.i] = 1; o.dtris = job.k.X.length / 3; job = null; } } while (job && (L.now || performance.now() - t0 < 1.5));
+    }
+  };
+  RP.sys.add('landmarks', { order: 12, init: L.init, frame: L.frame });
+})();

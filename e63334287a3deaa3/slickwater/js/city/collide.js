@@ -11,7 +11,7 @@
   var C = RP.City, W = RP.W, K = RP.Collide = { n: 0 }, NEAR = 230, FAR = 330, jobs = [], free = [];
 
   function base(x, z) { return C.floor(x, z); }
-  function roof(x, z) { return C.height(x, z); }
+  function roof(x, z) { var h = C.height(x, z); return h > 0.3 ? h : -99; }   // (0 is no roof at all: over the river it was a floor to walk on)
   function fine(x, z) { var t = C.at(x, z); return !!(t && t.near); }
   var MAT = ['stone', 'stone', 'stone', 'stone', 'dirt', 'stone', 'stone', 'stone', 'dirt', 'wood', 'stone', 'dirt', 'dirt', 'stone', 'water', 'water', 'stone', 'wood'];
   function mat(x, z) { var k = C.kind(x, z); return k < 18 ? MAT[k] : k === 255 ? 'water' : 'stone'; }
