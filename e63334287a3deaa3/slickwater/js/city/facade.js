@@ -79,7 +79,7 @@
     /* 37 panels    */ st({ bay: 1.5, w: 1.4, h: 1.95, sill: 0.95, dep: 0.07, type: 5, px: 1, py: 1, lint: 0, sills: 0, span: 1, fin: 0.07, f0: 0.13, bl: 0.45, edge: 0.15, cor: 0, base: 3, par: 0.4, all: 1 }, STONE, STONE, BLACK),
     /* 38 firehouse */ st({ bay: 2.3, w: 1.15, h: 1.95, sill: 0.8, dep: 0.2, type: 2, px: 2, py: 2, lint: 5, lh: 0.4, cf: 1, arc: 1, cor: 1, ch: 0.9, quoin: 1, edge: 0.7, bl: 0.5, base: 5, back: PLAIN }, REDS, STONE, BLACK),
     /* 39 decks     */ st({ bay: 5.2, w: 4.7, h: 1.5, sill: 1.15, dep: 0.35, type: 8, px: 1, py: 1, lint: 0, sills: 0, f0: 0, bl: 0, edge: 0.4, cor: 3, ch: 0.4, base: 4, par: 1.0, all: 1 }, STONE, STONE, BLACK),
-    /* 40 deco brick*/ st({ bay: 3.5, w: 1.15, h: 1.75, sill: 0.8, dep: 0.16, grp: 2, gap: 0.42, lint: 0, sills: 1, span: 3, pd: 0.2, bf: 2, cf: 2, cor: 3, ch: 1.1, edge: 1.0, bl: 0.45, ac: 0.12, base: 2 }, REDS, STONE, BLACK),
+    /* 40 deco brick*/ st({ mix: [0.25, 0.62, 0], bay: 3.5, w: 1.15, h: 1.75, sill: 0.8, dep: 0.16, grp: 2, gap: 0.42, lint: 0, sills: 1, span: 3, pd: 0.2, bf: 2, cf: 2, cor: 3, ch: 1.1, edge: 1.0, bl: 0.45, ac: 0.12, base: 2 }, REDS, STONE, BLACK),
     /* 41 grand     */ st({ mix: [0.14, 0.6, 0.2], bay: 3.05, w: 1.18, h: 1.85, sill: 0.72, dep: 0.2, type: 1, lint: 5, lh: 0.4, bf: 3, cf: 2, crown: 1, arc: 2, quoin: 1, cor: 2, ch: 1.5, edge: 0.9, bl: 0.5, ac: 0.1, base: 2 }, REDS, STONE, BLACK),
     /* 42 new loft  */ st({ bay: 3.6, w: 3.05, h: 2.6, sill: 0.42, dep: 0.26, type: 6, px: 3, py: 2, lint: 0, sills: 0, f0: 0.13, bl: 0.3, edge: 0.4, cor: 3, ch: 0.3, base: 3, par: 0.7, all: 1 }, STONE, STONE, BLACK),
     /* 43 bay fronts*/ st({ flats: 1, bay: 5.6, w: 4.6, h: 1.55, sill: 0.85, dep: 0.1, type: 6, px: 4, py: 1, lint: 0, sills: 1, ac: 0.5, cor: 3, ch: 0.35, edge: 0.6, bl: 0.6, base: 3 }, REDS, STONE, BLACK)
@@ -142,10 +142,10 @@
     q.n = Math.max(1, Math.floor((L - 2 * ed) / gb + 0.5)); q.sw = (L - 2 * ed) / q.n; q.dk = main && L > 3.5 && b !== 5 ? Math.floor(q.n * (b === 1 && ends ? (h(seed + 1) < 0.5 ? 0.02 : 0.98) : 0.5)) : -1; q.du = ed + (q.dk + 0.5) * q.sw;
     q.rise = F.rise(si, bf, wf); q.dw = b === 1 ? 1.25 : b === 4 ? Math.min(3.4, q.sw - 0.8) : Math.min(2.4, q.sw - 0.5); q.dh = Math.min(b === 1 ? 2.75 : 2.9, o.gh - q.rise - 0.35); return q;
   };
-  // how wide the windows of column b are (times ww): the same from floor to floor, most houses alike to the left and the right of their middle. Under 1: a small one, shorter too (its head level with the others)
+  // how wide the windows of column b are (times ww): the same from floor to floor, most houses alike to the left and the right of their middle. Under 1: one small one (of a pair too), shorter as well (its head level with the others)
   F.col = function (si, o, seed, b, bf) {
-    var m = F.STYLES[si].mix, h = RP.Fronts.h11, q = b, r; if (!m || o.nb < 4 || o.G > 1 || bf & 4) return 1; if (h(seed + 71) < 0.65) q = Math.min(b, o.nb - 1 - b);
-    r = h(q % (3 + Math.floor(h(seed + 72) * 2.999)) * 3.7 + seed + 73); return r < m[0] ? m[1] : r < m[0] + m[2] ? Math.min((o.bw - 0.34) / o.ww, 1.6) : 1;
+    var m = F.STYLES[si].mix, h = RP.Fronts.h11, q = b, r; if (!m || o.nb < 4 || bf & 4) return 1; if (h(seed + 71) < 0.65) q = Math.min(b, o.nb - 1 - b);
+    r = h(q % (3 + Math.floor(h(seed + 72) * 2.999)) * 3.7 + seed + 73); return r < m[0] ? m[1] : o.G < 2 && r < m[0] + m[2] ? Math.min((o.bw - 0.34) / o.ww, 1.6) : 1;
   };
   F.win = function (o, b, j) { return o.edge + (b + 0.5) * o.bw - o.gw / 2 + (j + 0.5) * o.ww + j * o.gap; };
   // which pane of glass is at a place of a wall, as the shader draws them (js/scars.js breaks them). q: { si, sd, bf, wf: the wall's bytes, L: its run's length, H: its height
@@ -175,7 +175,7 @@
     if (bf & 4 && face && L > 6 && o.nb > 1 && fl > 0) { r = h11(seed + 91); if (r < 0.4 ? (bi + Math.floor(h11(seed + 93) * 2)) % 2 : r < 0.65 ? Math.min(bi, o.nb - 1 - bi) < 0.5 : r < 0.85 ? (bi + 1) % 4 >= 1.5 : true) { wh = Math.min(o.fh - 0.42, Math.max(wh + ws - 0.08, 2.05)); ws = 0.08; } }
     if (room < ws + wh + 0.1) { wh = room - ws - 0.1; if (wh < 0.85) return null; }
     sx = u + al * dep; var cs = rear ? 1 : F.col(q.si, o, seed, bi, bf), nx = rear ? 1 : Math.max(1, s.px), hw; if (cs < 1) { ws += wh * 0.36; wh *= 0.64; nx = 1; } else if (cs > 1.2) nx = s.type === 6 ? nx + 1 : nx < 2 ? 3 : nx * 2;
-    var j = Math.min(o.G - 1, Math.max(0, Math.floor((sx - (o.edge + (bi + 0.5) * o.bw - o.gw / 2) + o.gap / 2) / (o.ww + o.gap)))), c = F.win(o, bi, j);
+    var j = Math.min(o.G - 1, Math.max(0, Math.floor((sx - (o.edge + (bi + 0.5) * o.bw - o.gw / 2) + o.gap / 2) / (o.ww + o.gap)))), c = cs < 1 ? o.edge + (bi + 0.5) * o.bw : F.win(o, bi, j);
     if (!face && !s.all && !(s.flats && q.H > 40)) { r = h11(q.id + seed); if (r < 0.5 || r < 0.85 && h21((bi * o.G + j) * 1.7 + 3, seed) < 0.55) return null; }     // (a wall at the back: half of them have none)
     hw = o.ww * cs / 2; return pane(c - hw, c + hw, g + fl * o.fh + ws, g + fl * o.fh + ws + wh, nx, rear ? 2 : Math.max(1, s.py), dep, 'w' + bi + '.' + j + '.' + fl);
   };
@@ -282,7 +282,7 @@
     // some bays have a balcony, and a door behind it
     '  float balc = 0.0; if ((bf & 4) != 0 && face != 0 && !inner && L > 6.0 && nb > 1.5) { float r = h11(seed + 91.0); balc = r < 0.4 ? mod(bb + floor(h11(seed + 93.0) * 2.0), 2.0) : r < 0.65 ? step(min(bb, nb - 1.0 - bb), 0.5) : r < 0.85 ? step(1.5, mod(bb + 1.0, 4.0)) : 1.0; if (balc > 0.5 && !ground && fl > 0.5) { wh = min(fh - 0.42, max(wh + ws - 0.08, 2.05)); ws = 0.08; } }',
     // windows of several widths (F.col): a small one for the bathroom, a wide one for the living room
-    '  float cs = 1.0; if (K3.y > 0.0 && !plain && nb > 3.5 && G < 1.5 && (bf & 4) == 0) { float q9 = h11(seed + 71.0) < 0.65 ? min(bb, nb - 1.0 - bb) : bb, r9 = h11(mod(q9, 3.0 + floor(h11(seed + 72.0) * 2.999)) * 3.7 + seed + 73.0); if (r9 < K3.y) { cs = K3.z; ws += wh * 0.36; wh *= 0.64; P1.z = 1.0; } else if (r9 < K3.y + K3.w) { cs = min((bw - pmin) / ww, 1.6); if (cs > 1.2) P1.z = P1.y == 6.0 ? P1.z + 1.0 : P1.z < 1.5 ? 3.0 : P1.z * 2.0; } ww *= cs; gw = ww; hw = gw * 0.5 + 0.03; }',
+    '  float cs = 1.0; if (K3.y > 0.0 && !plain && nb > 3.5 && (bf & 4) == 0) { float q9 = h11(seed + 71.0) < 0.65 ? min(bb, nb - 1.0 - bb) : bb, r9 = h11(mod(q9, 3.0 + floor(h11(seed + 72.0) * 2.999)) * 3.7 + seed + 73.0); if (r9 < K3.y) { cs = K3.z; G = 1.0; sb = bw; ws += wh * 0.36; wh *= 0.64; P1.z = 1.0; } else if (G < 1.5 && r9 < K3.y + K3.w) { cs = min((bw - pmin) / ww, 1.6); if (cs > 1.2) P1.z = P1.y == 6.0 ? P1.z + 1.0 : P1.z < 1.5 ? 3.0 : P1.z * 2.0; } ww *= cs; gw = G * ww + (G - 1.0) * gap; hw = gw * 0.5 + 0.03; }',
     // the bays lie behind the piers: seen from the side, a pier's flank hides a part of them, and the rest moves over
     '  float pd = shaft && open && (front || K2.w > 0.5) ? K1.w : 0.0, inR = 0.0, flank = 0.0;',
     '  if (pd > 0.0) { inR = mix(cov(xb, -hw, hw, w.x), 2.0 * hw / bw, farB); float d = min(abs(lean) * pd, 2.0 * hw); flank = mix(lean > 0.0 ? cov(xb, -hw, -hw + d, w.x) : cov(xb, hw - d, hw, w.x), d / bw, farB); if (abs(xb) < hw) xb -= lean * pd; }',
@@ -336,11 +336,11 @@
     '        if (home) { float more = max(0.0, 3.4 - rw); ins = photo(vec2(en.x + more * 0.5, en.y), vec3(-v.x, -v.y, v.z), vec3(rw + more, fh, 4.5), 20.0 + floor(h11(rid * 3.1 + fl * 17.0 + seed) * 11.99), h2 < 0.5 ? 1.0 : -1.0, lc * lamp * 1.45); } else ins = room(en, vec3(-v.x, -v.y, v.z), vec3(rw, fh, 6.0), rid * 3.1 + fl * 17.0 + seed, lamp); } else',
     '#endif',
     '      ins += lc * lamp * mix(0.34, 1.05, far);',
-    // blinds, shades and curtains: cloth behind the glass. Sun and sky light it as they light the wall (cBl goes into the wall's own colour), the lamp lights it from inside
-    '      float wee = smoothstep(0.30, 0.90, max(w.x / sb, w.y / fh)), many = home ? min(P4.y * 1.3, 0.82) : P4.y, drop = mix(pk < many ? (home ? 0.16 + 0.84 * ph : 0.15 + 0.85 * ph * ph) : 0.0, many * (home ? 0.58 : 0.43), wee), bl = P1.y == 7.0 ? 0.0 : mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
+    // blinds, shades and curtains: cloth behind the glass (an office has the same at all its panes; dark glass lets less light in and out again). Sun and sky light it as they light the wall (cBl goes into the wall's own colour), the lamp lights it from inside
+    '      float wee = smoothstep(0.30, 0.90, max(w.x / sb, w.y / fh)), many = home ? min(P4.y * 1.3, 0.82) : P4.y; vec2 of = home ? vec2(ph, pk) : vec2(h21(ro * 1.9 + seed + 41.0), h21(ro * 2.9 + seed + 43.0)); float drop = mix(of.y < many ? (home ? 0.16 + 0.84 * ph : 0.12 + 0.88 * of.x * of.x) : 0.0, many * (home ? 0.58 : 0.43), wee), bl = P1.y == 7.0 ? 0.0 : mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
     '      vec3 cB = home ? (cz < 0.62 ? vec3(0.74, 0.73, 0.69) : cz < 0.86 ? vec3(0.64, 0.58, 0.46) : vec3(0.36, 0.36, 0.35)) : mix(vec3(0.66, 0.66, 0.63), vec3(0.58, 0.53, 0.44), step(0.5, h11(seed + 23.0))) * (0.84 + 0.16 * cz); cB = mix(cB, vec3(0.62, 0.60, 0.55), wee) * (0.9 + 0.1 * cos(g.y * 95.0) * smoothstep(0.03, 0.01, w.y));',
     '      if (h21(id + 11.0) < 0.35 && P1.y < 3.0) { float cu = cov(abs(q.x), ww * (0.22 + 0.2 * ph), ww, w.x); bl = max(bl, cu * (1.0 - far)); cB = mix(cB, cz < 0.6 ? vec3(0.68, 0.66, 0.61) : mix(vec3(0.52, 0.44, 0.34), vec3(0.28, 0.20, 0.19), ph), cu) * (0.88 + 0.12 * sin(q.x * 60.0) * smoothstep(0.03, 0.01, w.x)); }',
-    '      if (cs < 1.0 && ph < 0.6) { bl = 1.0; cB = vec3(0.60, 0.63, 0.61); } ins = mix(ins, cB * lc * lamp * 0.62, bl); cBl = cB * 0.66 * bl;',   // (a bathroom's frosted glass)
+    '      if (cs < 1.0 && ph < 0.6) { bl = 1.0; cB = vec3(0.60, 0.63, 0.61); } ins = mix(ins, cB * lc * lamp * 0.62, bl); float thr = max(0.3, 1.0 - 2.2 * f0); cBl = cB * bl * thr * thr;',   // (a bathroom's frosted glass)
     '      if (P1.y == 7.0) { vec2 cg = floor(g / 0.16); ins = mix(vec3(0.05, 0.07, 0.16), mix(vec3(0.20, 0.03, 0.03), vec3(0.16, 0.12, 0.03), h21(cg + 3.0)), h21(cg)) * (0.35 * uSkyC + uHr.y * uHr.z * 1.3); }',
     '      if (P1.y == 8.0) ins = vec3(0.05, 0.05, 0.048) * uSkyC * smoothstep(-0.4, 1.4, g.y) + vec3(1.0, 0.86, 0.62) * uHr.y * 0.10 * (0.5 + 0.5 * step(0.6, h1));',   // an open parking deck
     '      gTint = mix(vec3(1.0), cT / max(max(cT.r, cT.g), cT.b), P1.y == 5.0 ? 0.9 : 0.15);',
