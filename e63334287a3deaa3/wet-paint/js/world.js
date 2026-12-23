@@ -172,8 +172,8 @@
     g.putImageData(img, 0, 0); var t = new T.CanvasTexture(c); return t;                 // straight values, not a picture: no colour conversion
   }
   var GLOW = { wash: [0.002, 0.002, 0.498, 0.998], pool: [0.502, 0.502, 0.998, 0.998], sun: [0.502, 0.002, 0.998, 0.498] };
-  // light is added to what is under it, so rooms with a pale floor or pale walls take less, or it burns out to white
-  var FLOORGLOW = { cafe: 0.42, shop: 0.36, modern: 0.4, hall: 0.5, cloak: 0.7, court: 0.38, antiq: 0.6, corridor: 0.5, dock: 0.5, stores: 0.5, security: 0.6, studio: 0.45, staff: 0.5 }, WALLGLOW = { modern: 0.5, hall: 0.75, court: 0.75, studio: 0.4 };
+  // light is laid over what is under it as a screen (glowMat, below: it can near white but never pass it); rooms with a pale floor or pale walls still take less
+  var FLOORGLOW = { cafe: 0.75, shop: 0.7, modern: 0.6, hall: 0.8, cloak: 0.8, court: 0.6, antiq: 0.8, corridor: 0.5, dock: 0.5, stores: 0.5, security: 0.6, studio: 0.6, staff: 0.6 }, WALLGLOW = { modern: 0.5, hall: 0.75, court: 0.75, studio: 0.4 };
   function Glow(id) { this.floor = FLOORGLOW[id] || 1; this.wall = WALLGLOW[id] || 1; this.p = []; this.c = []; this.uv = []; this.i = []; }
   Glow.prototype.quad = function (kind, q, hex, k) {
     if (kind !== 'wash') k *= this.floor; else k *= this.wall;
@@ -347,8 +347,8 @@
         if (!opt.unlit) {
           var gw = w + fw + 0.55, gt = Y1 + (F.screen ? 0.12 : 0.55), gb = Math.max(0.05, Y0 - 0.55); if (F.screen) gt = Math.min(gt, F.screen.h);
           var g0 = a - gw, g1 = a + gw; if (F.screen) { g0 = Math.max(g0, 0); g1 = Math.min(g1, F.L); }                                 // no light past the end of a screen: there is no wall there
-          o.glow.quad('wash', [on(F, g0, gb, 0.009), on(F, g1, gb, 0.009), on(F, g1, gt, 0.009), on(F, g0, gt, 0.009)], '#ffe3b0', 0.3);
-          o.glow.quad('pool', [on(F, a - gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 0.1), on(F, a - gw * 0.9, 0.034, 0.1)], '#ffe3b0', 0.14);
+          o.glow.quad('wash', [on(F, g0, gb, 0.009), on(F, g1, gb, 0.009), on(F, g1, gt, 0.009), on(F, g0, gt, 0.009)], '#ffdc9c', 0.34);
+          o.glow.quad('pool', [on(F, a - gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 0.1), on(F, a - gw * 0.9, 0.034, 0.1)], '#ffcf86', 0.18);
           var K = o.kit, lamp = F.screen ? 'arm' : o.style.lamp, lw = Math.min(0.9, d.w * 0.42), H = MAP.room[roomId].h, xi;
           K.push(F.ox, 0, F.oz, F.ry); 
           if (lamp === 'arm') { K.bar(a, Y1 + 0.02, 0.02, a, Y1 + 0.12, 0.17, 0.012, brass, 5); K.bar(a - lw / 2, Y1 + 0.13, 0.18, a + lw / 2, Y1 + 0.13, 0.18, 0.026, brass, 8); }
@@ -380,7 +380,7 @@
         [-1, 1].forEach(function (s) { for (i = 0; i < 3; i++) K.cyl(a + s * (hw + 0.06 + i * 0.11), 0.06, 0.13, 0.075, 0.055, y0 + h + 0.18, q.curtain, 8, { sz: 0.8, bottom: true }); });
       }
       K.pop();
-      if (!q.dark) o.glow.quad('sun', [on(F, a - hw - 0.5, 0.036, 2.9), on(F, a + hw - 0.3, 0.036, 2.9), on(F, a + hw + 0.05, 0.036, 0.5), on(F, a - hw - 0.05, 0.036, 0.5)], '#fff1cf', side === 's' ? 0.34 : 0.2);
+      if (!q.dark) o.glow.quad('sun', [on(F, a - hw - 0.5, 0.036, 2.9), on(F, a + hw - 0.3, 0.036, 2.9), on(F, a + hw + 0.05, 0.036, 0.5), on(F, a - hw - 0.05, 0.036, 0.5)], '#ffdf9e', side === 's' ? 0.56 : 0.34);
       if (side === 's') facade.push({ x: u, w: w, h: h, y: y0 });
     }
 
@@ -402,7 +402,7 @@
     });
 
     // ---- into the scene
-    var floorMats = {}, glowMat = new T.MeshBasicMaterial({ map: glowTexture(), vertexColors: true, blending: T.AdditiveBlending, transparent: true, depthWrite: false });
+    var floorMats = {}, glowMat = new T.MeshBasicMaterial({ map: glowTexture(), vertexColors: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcColorFactor, premultipliedAlpha: true, transparent: true, depthWrite: false });
     function add(o, m, name, tris) { m.name = name + '-' + o.id; o.group.add(m); stats.meshes++; stats.tris += tris; }
     Object.keys(rooms).forEach(function (id) {
       var o = rooms[id], g, m;
