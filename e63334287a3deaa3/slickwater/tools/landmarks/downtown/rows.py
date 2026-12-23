@@ -52,7 +52,7 @@ for x, i, geo, addr in J:
     k = (i, addr if geo is not U[i] else '')
     if i in own or k in done or (i, '') in done: why['taken'] += 1; continue
     p = big(geo).buffer(-.25, join_style='mitre').buffer(.25, join_style='mitre'); p = big(p if not p.is_empty else geo).simplify(.5); P = np.array(sg.polygon.orient(p, 1).exterior.coords)[:-1]; hm = float(B[i][6][0]); sk = key(re.sub(r'^[\d½.&/ ,-]+(?:Rear )?', '', addr)); F = []; aka = x['des_addres'].lower()
-    if not 6.5 < hm < (66 if SOHO else 48) or len(P) > 26 or p.area < 25: why['height or shape'] += 1; lost.append(addr); continue
+    if not 6.5 < hm < (66 if SOHO else 74 if x['d'] != 'Individual' and 'Front' not in addr and not re.search(r'19[4-9]\d|20\d\d', x['date_combo']) else 48) or len(P) > 26 or p.area < 25: why['height or shape'] += 1; lost.append(addr); continue
     for j in range(len(P)):
         a, b = P[j], P[(j + 1) % len(P)]; l = float(np.hypot(*(b - a)))
         if l < 3.4: continue
@@ -75,7 +75,7 @@ for x, i, geo, addr in J:
         elif brick: kind, look, c = 'b', 'ware' if ware else 'loft', 'buff' if re.search('Buff|Yellow|Tan|Light', m) else pick(['red', 'deep', 'red', 'rust', 'red', 'umber', 'buff' if y > 1895 else 'red'])
         else: kind, look, c = 's', 'emp' if 'Empire' in st else 'neo' if 'Grec' in st or y > 1876 else 'ital', 'marble' if 'Marble' in m else 'brown' if re.search('Brownstone', m) else 'sand' if 'Sandstone' in m else pick(['marble', 'white', 'sand', 'lime', 'marble', 'grey', 'sand', 'white', 'brown'])
         bay = 2.3 if iron else 2.0 if kind == 's' else 2.55 if y < 1895 else 3.0; nb = [max(2, min(24, round((f[3] - .9) / bay))) for f in F]; fl = arch * 2 + (8 if h % 3 == 0 and hm < 30 or SOHO and h % 2 and hm < 34 else 0)
-        if SOHO and not iron:   # iron and glass at the street all round; the big stores of 1885 to 1915 in three parts with tall arches; brick of every shade, some of it painted long ago
+        if (SOHO or hm >= 48) and not iron:   # iron and glass at the street all round; the big stores of 1885 to 1915 in three parts with tall arches; brick of every shade, some of it painted long ago
             big1 = 1885 <= y <= 1916 and (w > 13 or hm > 29) and hm > 21; fl += 16
             if kind == 'b':
                 if ware and not ('Utilitarian' in st or h % 5 == 0): look = 'loft'
@@ -107,4 +107,5 @@ for g in G.values():
     Q.append(cur)
 f = open(OUT, 'w'); f.write("/* Made by tools/landmarks/downtown/rows.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, kind (h house, i iron, b brick, s stone), look, colour, storeys, flags (1 pitched roof, 2 round arches, 4 granite shop, 8 fire stairs), [side, bays ...], what stands on the roof, SoHo: [side with a painted advertisement, from what height]]\n  RP.Villages.LOFTS = " + ('RP.Villages.LOFTS.concat(' if SOHO else '') + "[\n")
 f.write(',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ]' + (')' if SOHO else '') + ';\n})();\n'); f.close()
+if len(sys.argv) > 3: print([(o['r'][0], o['r'][4:10]) for o in out if o['r'][4] >= 48])
 print(sum(len(o['r']) > 12 for o in out), 'painted walls'); print(len(D), 'in the data,', len(out), 'in', len(Q), 'groups;', os.path.getsize(OUT), 'bytes; left out:', dict(why)); print(collections.Counter((o['r'][5], o['r'][6]) for o in out), max(o['w'] for o in out)); print('\n'.join(sorted(lost)) if len(sys.argv) > 3 else '')
