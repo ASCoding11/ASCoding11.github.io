@@ -13,3 +13,5 @@
 | The land beyond the map: borough outlines and tall buildings of Harlem, the Bronx, Queens and Brooklyn (`tools/landmarks/beyond.py`) | [NYC Open Data](https://opendata.cityofnewyork.us/) | free to use |
 | The shore of New Jersey and Staten Island | US Census Bureau, cartographic boundary files 2023 | public domain |
 | Stone, brick, metal and roof surfaces | the scans in `assets/tex` (see the Light part's credits) | CC0 |
+
+**The West Side's ordinary buildings, 34th to 59th Street** (`js/city/landmarks/midwest-rows.js`, `midwest-blocks.js`, made by `tools/landmarks/westrows.py`): class, year, floors and address from the City's tax lots (PLUTO, NYC Open Data 64uk-42ks); outline, height and colour from our own tiles. Style, trim, fire stairs and shops are our own guess at what is usual for the kind and year, not a record of each house.

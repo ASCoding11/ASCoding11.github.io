@@ -116,6 +116,7 @@
       city/landmarks/villagedata
       city/landmarks/villagerows
       city/landmarks/mideast-rows
+      city/landmarks/midwest-rows
       city/landmarks/villages
       city/landmarks/villageswest
       city/landmarks/villageseast
@@ -124,6 +125,7 @@
       city/landmarks/chelsealofts
       city/landmarks/chelsearest
       city/landmarks/villageblocksdata
+      city/landmarks/midwest-blocks
       city/landmarks/chelsea-lofts
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
