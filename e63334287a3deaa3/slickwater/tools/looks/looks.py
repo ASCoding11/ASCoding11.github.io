@@ -1,7 +1,8 @@
 # What every building in Manhattan looks like: its form (F.STYLES in js/city/facade.js) and its material (js/city/walls.js).
-#   python3 -B looks.py <folder of the map pipeline> <all.pkl>      -> looks.pkl, read by tools/city/style.py
+#   python3 -B looks.py <folder of the map pipeline> <all.pkl> [--no-photos]      -> looks.pkl, read by tools/city/style.py
 # In this order: 1 picks.txt, set by hand for the buildings people know · 2 the register of the Landmarks Preservation Commission (material, style, kind of
 # building, date) · 3 the facade inspections (what the walls are made of) · 4 the tax lot (class, year, floors) and what was usual in New York then.
+# All of them are weighed against what the walls look like on photographs from the air (seen.txt), which overrule a wrong entry by hand as well.
 # Where a record leaves a choice (which red, which trim), the building's number decides, the same way every time; rows built together stay alike.
 import sys, os, re, pickle, math, collections, subprocess, json
 HERE=os.path.dirname(os.path.abspath(__file__)); W=sys.argv[1] if len(sys.argv)>1 else '.'; ALL=sys.argv[2] if len(sys.argv)>2 else 'all.pkl'
@@ -243,6 +244,27 @@ def picks():
             else: raise SystemExit('picks.txt line %d: what is %s?'%(n+1,e))
         for i in q[0].split(','): P[int(i)]=d
     return P
+# ---- what the photographs from the air say (seen.txt, seen.py)
+WALLS=dict(red=26,darkred=7,orangered=8,salmon=3,brownred=6,tan=14,buff=11,lightbrown=7,brown=6,darkbrown=3,cream=6,greybrick=4,whitebrick=5,greyglazed=2,pinkbeige=2,limestone=8,limegrey=7,terracream=3,terrawhite=2,concretelight=2,concrete=2,precast=3,paintwhite=3,paintcream=3,paintgrey=2,paintred=2,brownstone=3,brownlight=2,granite=2,granitelight=2,blackbrick=1,ochre=2)
+def import_seen(A):
+    if '--no-photos' in sys.argv or not os.path.exists(HERE+'/seen.txt'): return {}
+    sys.path.insert(0,HERE); import seen; global SEEN; SEEN=seen; return seen.read({o['id'] for o in A if o['hm']>30})
+def told(o,mat,trust,h,form,S,fam,A):
+    """the record's chances times what the photographs show; None (or the name by hand) where they show nothing of this building or it is glass and metal"""
+    one=mat if isinstance(mat,str) else None
+    if not S or form in GLASSF or form in('castiron','church') and one is None or one in GLASS or one in PANEL or one in DARK or not fam: return one
+    import numpy as np
+    own=S.get(o['id']); others=[S[A[i]['id']] for i in fam if A[i]['id']!=o['id']]
+    if own is None and not others: return one
+    w=mat if isinstance(mat,dict) else {mat:1}; w={k:v for k,v in w.items() if k not in GLASS and k not in SEEN.GLASS} or w; t=sum(w.values()); u=sum(WALLS.values()); names=list(dict.fromkeys(list(w)+list(WALLS)))
+    l=(own if own is not None else 0)+(sum(others)*min(.6,1.2/len(others)) if others else 0)          # (a row built together: the neighbours count for one more look)
+    c={k:trust*w.get(k,0)/t+(1-trust)*WALLS.get(k,0)/u for k in names}; q=np.array([l[SEEN.NAMES.index(k)] for k in names]); q=np.exp(q-q.max()); c={k:c[k]*float(v) for k,v in zip(names,q)}
+    if one and c[one]>=.5*max(c.values()): return one
+    e=2 if own is not None and SEEN.LIT.get(o['id']) else .4; b=collections.Counter()          # (which colour it is: the likeliest nearly always; which brick of that colour: the dice as before)
+    for k,v in c.items(): b[SEEN.KIND.get(k,k)]+=v
+    t=sum(b.values()) or 1; c={k:v*(b[SEEN.KIND.get(k,k)]/t)**e for k,v in c.items()}
+    return pick(c,h(51))
+def house(form,mat): return 'brownstone' if mat in('brownstone','brownlight','sandstone','redsandstone') else 'limestone' if mat in('limestone','marble') and form!='rowhouse' else 'rowhouse' if form!='limestone' or mat not in('limegrey','terracream','stuccobeige','cream','buff','concretelight','marble','limestone') else form
 def main():
     A=pickle.load(open(ALL,'rb')); P=picks() if os.path.exists(HERE+'/picks.txt') else {}
     # rows built together: neighbours of one year, height and width
@@ -261,24 +283,35 @@ def main():
         if j<=i or j not in ss: continue
         p,q=A[i],A[j]; same=(p['lpc'] and q['lpc'] and p['lpc'].get('arch_build') not in(None,'Not determined') and p['lpc'].get('arch_build')==q['lpc'].get('arch_build') and p['lpc'].get('date_combo')==q['lpc'].get('date_combo'))
         if same and abs(p['hm']-q['hm'])<1.5 or p['yr']==q['yr'] and (p['cls'] or '-')[0]==(q['cls'] or '-')[0] and abs(p['hm']-q['hm'])<.45 and abs(p['front']-q['front'])<.4: par[root(j)]=root(i)
-    L={}; cnt=collections.Counter(); src=collections.Counter()
+    # housing estates: towers of one owner and year that stand together are of one brick
+    big=[i for i,o in enumerate(A) if o['hm']>=20 and (o['yr'] or 0)>1933 and (o['own'] or '') and (o['cls'] or ' ')[0] in 'CDR']; by=collections.defaultdict(list)
+    for i in big: by[A[i]['own'],A[i]['cls'][0]].append(i)
+    for l in by.values():
+        for n,i in enumerate(l):
+            for j in l[:n]:
+                p,q=A[i],A[j]
+                if abs(p['yr']-q['yr'])<3 and abs(p['cx']-q['cx'])+abs(p['cz']-q['cz'])<260: par[root(j)]=root(i)
+    L={}; cnt=collections.Counter(); src=collections.Counter(); seen=import_seen(A); fam=collections.defaultdict(list); told_n=0
+    for i,o in enumerate(A):
+        if o['id'] in seen: fam[root(i)].append(i)
     for i,o in enumerate(A):
         g=A[root(i)]['id']; h=lambda k,g=g: hsh(g,k); own=lambda k: hsh(o['id'],k); d=P.get(o['id']); trim=None; y=o['yr']
-        if d: form,mat=d['form'],d['mat']; src['hand']+=1
+        if d: form,mat=d['form'],d['mat']; src['hand']+=1; mat=told(o,mat,.93,h,form,seen,fam[root(i)],A); told_n+=mat!=d['mat']
         else:
             d={}; r=by_register(o,h) 
             if r: form,mat,trim,y=r; src['register']+=1
             else: form,mat=usual(o,h); src['inspected' if o['fisp'] else 'tax lot']+=1
             if form in('brownstone',) and isinstance(mat,dict): mat={k:v for k,v in mat.items() if k in('brownstone','brownlight','sandstone','redsandstone','limegrey','stuccobeige','stuccogrey')} or 'brownstone'
-            mat=pick(mat,h(51))
+            dice=pick(mat,h(51)); mat=told(o,mat,.96 if r else .85,h,form,seen,fam[root(i)],A) or dice; told_n+=mat!=dice
             if form in GLASSF and mat not in GLASS and mat not in PANEL and mat not in DARK: mat=pick(GLASS,h(51))
+            if mat!=dice and form in('rowhouse','brownstone','limestone') and o['hm']<24: form=house(form,mat)
         t=d.get('trim'); 
         if t is None and trim and MAT[mat]<MAT['limestone']: t=near(mat,STONES[trim])
         if t is None: t=int(h(52)*4)
         dk=d.get('dark'); dk=int(h(53)*4) if dk is None else dk
         bal=d.get('bal') if P.get(o['id']) else 1 if form in('postwar','bays','condo','slabs','concrete') and (o['cls'] or ' ')[0] in 'DR' and o['hm']>24 and h(54)<(0 if y<1955 else .22 if y<1965 else .42 if y<2000 else .3) else 0
         L[o['id']]=dict(form=F[form],mat=MAT[mat],trim=t,dark=dk,bal=bal,keep=d.get('keep',0),nocor=d.get('nocor',0),shop=1 if d.get('shop') else -1 if d.get('noshop') else 0,fh=d.get('fh'),gh=d.get('gh'),y=y); cnt[form,mat]+=1
-    pickle.dump(L,open(W+'/looks.pkl','wb'),protocol=5); print(len(L),dict(src))
+    pickle.dump(L,open(W+'/looks.pkl','wb'),protocol=5); print(len(L),dict(src),'another material than without the photographs:',told_n)
     f=collections.Counter(); m=collections.Counter()
     for (a,b),n in cnt.items(): f[a]+=n; m[b]+=n
     print(f.most_common()); print(m.most_common())

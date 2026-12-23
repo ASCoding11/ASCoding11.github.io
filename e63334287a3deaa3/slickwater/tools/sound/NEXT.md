@@ -20,6 +20,13 @@ Room left: next to none, 34.95 MB of 35 is used. Something has to shrink before 
 
 - **What tells one neighborhood from the next**: `SIGN` in `js/citysound.js` (backgrounds by the hour, small sounds, more or fewer people and cars). `tests/soundmap.js` compares all 31 below 59th at noon and at 11 pm; it compares what is played and how often, which is not the same as what an ear notices.
 
+## 1c. Memory
+
+- Packs stay packed: `js/unpack.js` cuts a piece out of an mp3, `js/audio.js` ("packs") unpacks a clip when it is first played and lets the one unheard for longest go at `CAP` (36 MB on Low and phones, 48, 56). Over 7 s long (`LONG`): heard in pieces of four seconds, `A.stream`.
+- `A.track(name, into, { at, from, loop, exact })` for anything that used to take `A.clips[name][0].b` itself: that buffer may not be there. `A.warm(/^own\\./)` unpacks ahead. `A.whole` is the old way: tests on an OfflineAudioContext, and browsers whose decoder can't be tuned.
+- New files need frames of a steady length (constant bit rate), as `cut.py` makes them.
+- `tests/sound-pieces.js`: the pieces against the recording. `tests/sound-memory.js`: megabytes, late sounds, gaps.
+
 ## 2. By name, for other parts
 
 - `RP.Audio.play`: `page drip chair turnstile swipe.bad chime lift.ding lift.doors pick pick.open case.break phone.buzz phone.msg shutter squelch crackle kneel rolldown manhole`, and from before `door.shop lock lift glass.big caralarm coins`. `RP.Audio.ui('message')`, `ui('buzz')`, `ui('cash')`.

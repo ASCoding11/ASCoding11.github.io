@@ -38,7 +38,7 @@
   };
   // everything on one audio clock: the game's, or a test's OfflineAudioContext (which also lifts the pause)
   A.use = function (c) {
-    ctx = A.ctx = c; if (c.startRendering) unlock(); small = !!RP.touch; if (small) MAX = 26; live = []; last = {}; spaces = {}; space = null; buses = {}; alarmNode = null; hitV = null; hitSend = null;
+    streams.slice().forEach(function (q) { q.stop(); }); ctx = A.ctx = c; if (c.startRendering) { if (!A.ready) A.whole = true; unlock(); } small = !!RP.touch; if (small) MAX = 26; live = []; last = {}; spaces = {}; space = null; buses = {}; alarmNode = null; hitV = null; hitSend = null;
     master = ctx.createGain(); master.gain.value = RP.settings.volume * RP.settings.volume;   // squared: the slider then sounds even along its length (a straight gain is nearly all in the bottom third)
     // the limiter: 20:1 above -9 dB, then a last soft corner so that no peak can pass 0.97. (The browser's compressor lifts everything by a gain of its own: `back` takes that off again.)
     var comp = ctx.createDynamicsCompressor(), back = ctx.createGain(), clip = ctx.createWaveShaper(), n = 2049, cv = new Float32Array(n);
@@ -88,30 +88,86 @@
   function bytes(n, keep) {
     var b = early[n] || fetch(base + n + '.mp3?v=' + (index[n].v || 1)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }); if (keep) { early[n] = b; b.catch(function () { delete early[n]; }); } else delete early[n]; return b;
   }
-  // (the city is hours of quiet recordings: they are kept at 32 kHz everywhere, 24 on a phone; the guns and steps at the full rate, 32 on a phone)
-  function decoder(n) { var hz = /^(foley|hits|guns|tails|score|stings)$/.test(n) ? (small ? (n === 'score' ? 24000 : 32000) : n === 'score' ? 32000 : 0) : small ? 24000 : 32000; if (!hz || !window.OfflineAudioContext) return ctx; try { return decs[hz] || (decs[hz] = new OfflineAudioContext(1, 1, hz)); } catch (e) { return ctx; } }
+  // Packs stay packed (js/unpack.js): 1 MB a minute of mp3 instead of 7 to 21 unpacked. A clip is unpacked when it is first played, which takes 1 to 13 ms, and is let go
+  // when CAP is reached, the one unheard for longest first. What lasts longer than LONG seconds (a street, the score, a siren) is never whole: it is heard in pieces of
+  // four seconds, the next one ready before the last begins. `whole`: everything unpacked at once, for a test's OfflineAudioContext and for a browser that can't do it.
+  // The city is quiet recordings: 32 kHz everywhere, 24 on a phone; guns and steps as they were recorded, 32 on a phone; never more than the file has.
+  var CAP = { low: 36, medium: 48, high: 56 }, LONG = 7, PIECE = 4, JOIN = 0.03, SOON = 0.15, OWN = /^(rotor|cars)$/, cached = [], streams = [], mem = A.mem = { clips: 0, pieces: 0, top: 0, late: 0, slow: 0, gaps: 0, played: 0, unpacked: 0 }, primed = [], priming = false;
+  function rate(n, hz) { return Math.min(hz, /^(foley|hits|guns|tails|score|stings)$/.test(n) ? n === 'score' ? small ? 24000 : 32000 : small ? 32000 : 48000 : small ? 24000 : 32000); }
+  function size(b) { return b.length * b.numberOfChannels * 4 / 1e6; }
+  A.cap = function () { return small ? CAP.low : CAP[RP.R && RP.R.qname] || CAP.medium; };
+  A.unpacked = function () { var m = mem.clips + mem.pieces, k; for (k in spaces) m += size(spaces[k].cv.buffer); if (noiseBuf) m += size(noiseBuf); return m; };      // MB
+  A.packed = function () { var L = [], m = 0; for (var k in clips) { var f = clips[k][0].p; if (f && L.indexOf(f) < 0) { L.push(f); m += f.b.byteLength / 1e6; } } return m; };      // MB of mp3 kept
+  function note() { var m = A.unpacked(); if (m > mem.top) mem.top = m; return m; }
+  function drop(c) { if (!c.b) return; mem.clips -= size(c.b); c.b = null; var i = cached.indexOf(c); if (i >= 0) cached.splice(i, 1); }
+  function tidy() {
+    var over = note() - A.cap(), t = ctx.currentTime, i; if (over <= 0) return; over += 3; cached.sort(function (a, b) { return a.use - b.use; });
+    for (i = 0; i < cached.length && over > 0; i++) { var c = cached[i]; if (c.held > 0 || c.busyTill > t && c.busyTill < t + 60) continue; over -= size(c.b); drop(c); i--; }
+  }
+  // the sound of a clip: then(now) is called at once when it is there
+  function need(c, then) {
+    c.use = performance.now(); if (c.b) { then(true); return; } if (c.wait) { c.wait.push(then); return; } c.wait = then ? [then] : [];
+    RP.Unpack.cut(c.p, c.t, c.d, c.hz).then(function (b) { if (c.gone) { c.wait = null; return; } c.b = b; c.o = 0; cached.push(c); mem.clips += size(b); mem.unpacked++; var w = c.wait; c.wait = null; w.forEach(function (f) { f(false); }); tidy(); }, function (e) { c.wait = null; console.warn('sound: a piece of ' + c.n, e); });
+  }
+  function nothing() {}
+  // One take of everything short that a fight, a fall or a step may ask for is unpacked ahead, one at a time
+  function prime() {
+    if (priming || !primed.length || !ctx) return; var c = primed.shift(); if (c.b || c.gone || c.wait || A.unpacked() > A.cap() - 12) { if (primed.length) setTimeout(prime, 0); return; }
+    priming = true; need(c, function () { priming = false; setTimeout(prime, 30); }); setTimeout(function () { priming = false; }, 2000);
+  }
+  A.warm = function (re) { for (var m in clips) if (re.test(m) && !clips[m][0].long) primed.push(clips[m][0]); prime(); };      // unpacked soon: what is about to be needed
   function pack(n) {
-    if (packs[n] || !index[n]) return packs[n]; var D = decoder(n);
+    if (packs[n] || !index[n]) return packs[n];
     got[n] = bytes(n); return packs[n] = got[n].then(function (b) {
-      return new Promise(function (ok, no) { var q = D.decodeAudioData(b, ok, no); if (q && q.catch) q.catch(no); });
-    }).then(function (buf) {
-      var d = buf.getChannelData(0), k = 0, e = Math.min(d.length, buf.sampleRate * 0.18), c, m; while (k < e && Math.abs(d[k]) < 0.3) k++; k = k < e ? k / buf.sampleRate - 0.05 : 0;
-      for (m in c = index[n].clips) clips[m] = c[m].map(function (q) { return { b: buf, t: q[0] + k, d: q[1], loop: q[2] || 0, v: q[3] == null ? 1 : q[3] }; }); return buf;
+      if (A.whole || !RP.Unpack) return all(n, b); var f = RP.Unpack.open(b); if (!f) return all(n, b);
+      return (A.tuned || (A.tuned = RP.Unpack.tune(f, 0.05))).then(function (good) { if (!good) { console.warn('sound: pieces can\'t be cut here'); A.whole = true; return all(n, b); } if (!packs[n]) return; list(n, function (q) { return { p: f, n: n, hz: rate(n, f.hz), t: q[0], d: q[1], long: q[1] > LONG && !OWN.test(n), use: 0, held: 0, busyTill: 0 }; }); if (/^(foley|hits|guns)$/.test(n)) for (var m in index[n].clips) primed.push(clips[m][0]); prime(); });
     }).catch(function (e) { console.warn('sound: ' + n, e); });
   }
+  function list(n, f) { var c = index[n].clips, m; for (m in c) clips[m] = c[m].map(function (q) { var o = f(q); o.loop = q[2] || 0; o.v = q[3] == null ? 1 : q[3]; return o; }); }
+  function all(n, b) {
+    var hz = rate(n, 48000), D; try { D = decs[hz] || (decs[hz] = new OfflineAudioContext(1, 1, hz)); } catch (e) { D = ctx; }
+    return new Promise(function (ok, no) { var q = D.decodeAudioData(b, ok, no); if (q && q.catch) q.catch(no); }).then(function (buf) {
+      var d = buf.getChannelData(0), k = 0, e = Math.min(d.length, buf.sampleRate * 0.18); while (k < e && Math.abs(d[k]) < 0.3) k++; k = k < e ? k / buf.sampleRate - 0.05 : 0;
+      list(n, function (q) { return { b: buf, o: q[0] + k, d: q[1], n: n, use: 0, held: 0, busyTill: 0 }; }); return buf;
+    });
+  }
   var decs = {};
-  A.free = function (n) { if (!packs[n] || !index[n]) return; for (var m in index[n].clips) delete clips[m]; delete packs[n]; };       // let a pack go (it comes back when it is asked for)
+  A.free = function (n) { if (!packs[n] || !index[n]) return; for (var m in index[n].clips) { (clips[m] || []).forEach(function (c) { c.gone = true; if (c.p) drop(c); }); delete clips[m]; } delete packs[n]; delete got[n]; };       // let a pack go (it comes back when it is asked for)
+  // Something long, piece after piece into `dest`. o: { at: when (s on the clock), from: seconds into the clip, loop: goes round, rate, exact: keeps its place on the clock when a piece is late }
+  A.stream = function (c, dest, o) {
+    var S = { dead: false, stop: stop }, r = o.rate || 1, end = c.loop && o.loop ? 0.12 + c.loop : c.d, pos = o.from || 0, next = Math.max(o.at || 0, ctx.currentTime), on = [], busy = false, first = true, begun = false;
+    if (c.b) {      // (whole: as it always was)
+      var s = ctx.createBufferSource(); s.buffer = c.b; s.playbackRate.value = r; s.connect(dest); if (o.loop) { s.loop = true; s.loopStart = c.o + 0.12; s.loopEnd = c.o + 0.12 + (c.loop || c.d - 0.24); s.start(next, c.o + pos); } else s.start(next, c.o + pos, Math.max(0, c.d - pos)); S.stop = function (t) { if (S.dead) return; S.dead = true; s.stop(t || 0); }; return S;
+    }
+    function gone(x) { var i = on.indexOf(x); if (i < 0) return; on.splice(i, 1); mem.pieces -= x.mb; x.s.disconnect(); if (!o.loop && !on.length && pos >= end - 0.01) kill(); }
+    function kill() { S.dead = true; var i = streams.indexOf(S); if (i >= 0) streams.splice(i, 1); }
+    function stop(t) { if (S.dead) return; kill(); on.slice().forEach(function (x) { x.s.stop(t || 0); }); }
+    S.fill = function () {
+      if (S.dead || busy || next > ctx.currentTime + PIECE * 0.9 / r) return; if (pos >= end - 0.01) { if (!o.loop) return; pos -= c.loop || c.d - 0.24; if (pos < 0) pos = 0; } var len = Math.min(PIECE, end - pos), from = pos; busy = true; if (end - pos - len < 0.5) len = end - pos;
+      RP.Unpack.cut(c.p, c.t + from, Math.min(len + JOIN, c.d - from), c.hz, { in: first ? 0 : JOIN, out: o.loop || from + len < end - 0.01 ? JOIN : 0 }).then(function (b) {
+        busy = false; if (S.dead) return; var s = ctx.createBufferSource(), t = ctx.currentTime + 0.005, x = { s: s, mb: size(b) }, skip = 0; s.buffer = b; s.playbackRate.value = r; s.connect(dest);
+        if (t > next) { if (begun) mem.gaps++; if (o.exact || begun && o.loop) skip = (t - next) * r; else next = t; } first = false; begun = true;
+        if (skip < len) { s.start(next + skip / r, skip); on.push(x); mem.pieces += x.mb; s.onended = function () { gone(x); }; } next += len / r; pos = from + len; tidy(); S.fill();
+      }, function (e) { busy = false; kill(); console.warn('sound: a piece of ' + c.n, e); });
+    };
+    streams.push(S); setTimeout(S.fill, 0); return S;      // (a moment later: whoever is sent away at once, as the news when somebody turns the knob, costs nothing)
+  };
+  if (window.setInterval) setInterval(function () { for (var i = streams.length - 1; i >= 0; i--) streams[i].fill(); }, 200);
+  // a clip by its name, from a certain place on and at a certain time: the score, the radio's hosts
+  A.track = function (name, dest, o) { var c = clips[name]; return c ? A.stream(c[0], dest, o || {}) : null; };
   A.has = function (name) { return !!clips[name]; }; A.clips = clips; A.base = base; A.index = function () { return index; };
   function choose(name) {
     var c = clips[name]; if (!c) { A.missing[name] = (A.missing[name] || 0) + 1; missing(name); return null; }
-    var i = Math.floor(Math.random() * c.length); if (c.length > 1 && i === last[name]) i = (i + 1 + Math.floor(Math.random() * (c.length - 1))) % c.length; last[name] = i; return c[i];
+    var i = Math.floor(Math.random() * c.length); if (c.length > 1 && i === last[name]) i = (i + 1 + Math.floor(Math.random() * (c.length - 1))) % c.length; 
+    if (!c[i].b && !c[i].long && c.length > 1) for (var j = 0; j < c.length; j++) if (c[j].b && j !== last[name]) { need(c[i], nothing); i = j; break; }      // (another take that is there already; this one next time)
+    last[name] = i; c[i].use = performance.now(); return c[i];
   }
 
   // ------------------------------------------------------------------ playing
   // room for one more? The least important, soonest over gives way
   function room(prio, until) {
     var t = ctx.currentTime, n = 0, w = null, i, v; for (i = 0; i < live.length; i++) { v = live[i]; if (v.end > t) { live[n++] = v; if (!w || v.prio < w.prio || (v.prio === w.prio && v.end < w.end)) w = v; } } live.length = n;
-    if (n >= MAX) { if (w.prio > prio) { A.dropped++; return null; } if (w.g) { w.g.gain.cancelScheduledValues(t); w.g.gain.setTargetAtTime(0, t, 0.012); } w.end = t; w.src && w.src.stop(t + 0.08); live.splice(live.indexOf(w), 1); }
+    if (n >= MAX) { if (w.prio > prio) { A.dropped++; return null; } if (w.g) { w.g.gain.cancelScheduledValues(t); w.g.gain.setTargetAtTime(0, t, 0.012); } w.end = t; w.off = true; w.src && w.src.stop(t + 0.08); live.splice(live.indexOf(w), 1); }
     v = { prio: prio, end: until, g: null, src: null }; live.push(v); return v;
   }
   function place3(p, pos) { if (p.positionX) { p.positionX.value = pos.x; p.positionY.value = pos.y; p.positionZ.value = pos.z; } else p.setPosition(pos.x, pos.y, pos.z); }
@@ -131,21 +187,29 @@
     if (!A.ok) return null; o = o || {}; var c = choose(name); if (!c) return null;
     var pos = o.pos, d = pos ? dist(pos) : 0; if (pos && !(d <= (o.far || 130))) return null;   // (also a place that is no number)
     var r = (o.rate || 1) * rnd(1 - (o.vary == null ? 0.03 : o.vary), 1 + (o.vary == null ? 0.03 : o.vary)), t = (o.when || ctx.currentTime) + (o.delay || 0) + (d > 12 ? d / 343 : 0), len = Math.min(o.len || 99, c.d / r), v = room(o.prio == null ? 1 : o.prio, t + len); if (!v) return null;
-    var g = out(pos, (o.gain == null ? 1 : o.gain) * rnd(0.92, 1.06) * c.v, o.rev, o), s = ctx.createBufferSource(); s.buffer = c.b; s.playbackRate.value = r; s.connect(g); s.start(t, c.t, c.d); if (o.len) { g.gain.setValueAtTime(g.gain.value, t + len * 0.7); g.gain.linearRampToValueAtTime(0, t + len); s.stop(t + len + 0.02); }
-    v.g = g; v.src = s; v.at = o.follow && g.p ? { p: g.p, o: o.follow, y: o.up || 0 } : null; return v;
+    var g = out(pos, (o.gain == null ? 1 : o.gain) * rnd(0.92, 1.06) * c.v, o.rev, o), C = ctx; mem.played++; if (o.len) { g.gain.setValueAtTime(g.gain.value, t + len * 0.7); g.gain.linearRampToValueAtTime(0, t + len); }
+    if (c.long) v.src = A.stream(c, g, { at: t, rate: r }); else { c.busyTill = Math.max(c.busyTill, t + len); need(c, function (now) {
+      if (v.off || C !== ctx) return; var w = t; if (!now && ctx.currentTime > t) { if (ctx.currentTime - t > (o.late || SOON)) { mem.late++; v.end = 0; return; } mem.slow++; w = ctx.currentTime; }      // (too late is worse than not at all)
+      var s = ctx.createBufferSource(); s.buffer = c.b; s.playbackRate.value = r; s.connect(g); s.start(w, c.o, c.d); if (o.len) s.stop(w + len + 0.02); v.src = s;
+    }); }
+    v.g = g; v.at = o.follow && g.p ? { p: g.p, o: o.follow, y: o.up || 0 } : null; return v;
   };
   A.not = {};                                           // loops another part starts and that are done better somewhere else: { heli: true } (js/motor.js)
   A.loop = function (name, o) {
-    if (!A.ok || A.not[name]) return null; if (!clips[name]) { missing(name); return null; } o = o || {}; var c = choose(name), s = ctx.createBufferSource(), g = ctx.createGain(), f = null, p = null, end = g, t = ctx.currentTime, dead = false;
-    s.buffer = c.b; s.loop = true; s.loopStart = c.t + 0.12; s.loopEnd = c.t + 0.12 + (c.loop || c.d - 0.24); s.playbackRate.value = o.rate || 1; g.gain.value = 0; g.gain.setTargetAtTime((o.gain == null ? 1 : o.gain) * c.v, t, o.fade || 0.15);
-    s.connect(g); if (o.lp) { f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; f.Q.value = 0.4; g.connect(f); end = f; }
+    if (!A.ok || A.not[name]) return null; if (!clips[name]) { missing(name); return null; } o = o || {}; var c = choose(name), s = null, was = o.rate || 1, g = ctx.createGain(), f = null, p = null, end = g, t = ctx.currentTime, dead = false;
+    g.gain.value = 0; g.gain.setTargetAtTime((o.gain == null ? 1 : o.gain) * c.v, t, o.fade || 0.15);
+    if (o.lp) { f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; f.Q.value = 0.4; g.connect(f); end = f; }
     var sd = null, rf = o.ref || 4, back = function (d) { return o.rev * rf / Math.max(rf, d * 0.8); };                  // (the echo of something far off is far off too)
     if (o.rev && space) { sd = ctx.createGain(); sd.gain.value = o.pos ? back(dist(o.pos)) : o.rev; end.connect(sd); sd.connect(space.inp); }
-    if (o.pos) { p = panner(o.pos, o.ref, o.roll, o.hrtf); end.connect(p); end = p; } end.connect(o.out || buses[o.bus || 'fx']); s.start(t, o.start != null ? s.loopStart + o.start : s.loopStart + Math.random() * (s.loopEnd - s.loopStart));
+    if (o.pos) { p = panner(o.pos, o.ref, o.roll, o.hrtf); end.connect(p); end = p; } end.connect(o.out || buses[o.bus || 'fx']);
+    if (c.long) { var len = c.loop || c.d - 0.24; s = A.stream(c, g, { at: t, loop: true, rate: was, from: 0.12 + (o.start != null ? o.start : Math.random() * len) }); }
+    else { c.held++; var C = ctx; need(c, function () {
+      if (dead || C !== ctx) return; s = ctx.createBufferSource(); s.buffer = c.b; s.loop = true; s.loopStart = c.o + 0.12; s.loopEnd = c.o + 0.12 + (c.loop || c.d - 0.24); s.playbackRate.value = was; s.connect(g); s.start(ctx.currentTime, o.start != null ? s.loopStart + o.start : s.loopStart + Math.random() * (s.loopEnd - s.loopStart));
+    }); }
     return {
-      name: name, gain: function (v, k) { if (!dead) g.gain.setTargetAtTime(v * c.v, ctx.currentTime, k || 0.1); }, rate: function (v, k) { if (!dead) s.playbackRate.setTargetAtTime(v, ctx.currentTime, k || 0.06); },
+      name: name, gain: function (v, k) { if (!dead) g.gain.setTargetAtTime(v * c.v, ctx.currentTime, k || 0.1); }, rate: function (v, k) { was = v; if (!dead && s && s.playbackRate) s.playbackRate.setTargetAtTime(v, ctx.currentTime, k || 0.06); },
       at: function (x, y, z) { if (p) { if (sd) sd.gain.setTargetAtTime(back(Math.sqrt((x - L.x) * (x - L.x) + (y - L.y) * (y - L.y) + (z - L.z) * (z - L.z))), ctx.currentTime, 0.1); if (p.positionX) { var n = ctx.currentTime; p.positionX.setTargetAtTime(x, n, 0.03); p.positionY.setTargetAtTime(y, n, 0.03); p.positionZ.setTargetAtTime(z, n, 0.03); } else p.setPosition(x, y, z); } },
-      lp: function (hz, k) { if (f) f.frequency.setTargetAtTime(hz, ctx.currentTime, k || 0.15); }, stop: function (k) { if (dead) return; dead = true; k = k || 0.15; g.gain.setTargetAtTime(0, ctx.currentTime, k); s.stop(ctx.currentTime + k * 6); }
+      lp: function (hz, k) { if (f) f.frequency.setTargetAtTime(hz, ctx.currentTime, k || 0.15); }, stop: function (k) { if (dead) return; dead = true; k = k || 0.15; g.gain.setTargetAtTime(0, ctx.currentTime, k); if (s) s.stop(ctx.currentTime + k * 6); if (!c.long) c.held--; }
     };
   };
 
@@ -172,8 +236,10 @@
   function go(k) {
     var t = ctx.currentTime; A.place = k; if (space) space.out.gain.setTargetAtTime(0, t, 0.12);
     var s = spaces[k]; if (!s) { s = spaces[k] = { inp: ctx.createGain(), cv: ctx.createConvolver(), out: ctx.createGain() }; s.cv.normalize = false; s.cv.buffer = impulse(k); s.inp.connect(s.cv); s.cv.connect(s.out); s.out.gain.value = 0; s.out.connect(world); }
-    s.out.gain.setTargetAtTime(SPACE[k][4], t, 0.12); space = s; if (hitSend) { hitSend.disconnect(); hitSend.connect(s.inp); }
+    s.out.gain.setTargetAtTime(SPACE[k][4], t, 0.12); space = s; s.t = t; tail(k); if (hitSend) { hitSend.disconnect(); hitSend.connect(s.inp); }
   }
+  // (three echoes are kept: here and the last two)
+  function tail(k) { var K = Object.keys(spaces); if (K.length < 4 || ctx.startRendering) return; K.sort(function (a, b) { return spaces[a].t - spaces[b].t; }); for (var i = 0; i < K.length - 3; i++) { var q = spaces[K[i]]; if (K[i] === k || ctx.currentTime - q.t < 4) continue; q.inp.disconnect(); q.cv.disconnect(); q.out.disconnect(); delete spaces[K[i]]; } }
   A.roomIs = function (k) { roomKind = k || null; }; A.SPACE = SPACE;
   // streets that go through under a building [x from, x to, z from, z to, how high]: West 41st under the bus terminal
   var UNDER = [[-397, -293, 314, 332, 6.6]]; A.under = function (x, y, z) { for (var i = 0; i < UNDER.length; i++) { var u = UNDER[i]; if (x > u[0] && x < u[1] && z > u[2] && z < u[3] && y < u[4] && y > -3) return u; } return null; };
@@ -251,9 +317,12 @@
   }
   function behind(pos, d, t) { if (d < 2) return false; var k = ((pos.x * 0.5 | 0) * 7 + (pos.z * 0.5 | 0) * 13 + (pos.y * 0.5 | 0) * 29) & 63; if (t - wallAt[k] > 0.25 || t < wallAt[k]) { wallAt[k] = t; wallIs[k] = walled(pos, d) ? 1 : 0; } return !!wallIs[k]; }
   function strike(name, pos, d, gain, ref, vary) {
-    var c = choose(name); if (!c) return; if (!hitV) hitVoices(); var t = ctx.currentTime, v = hitV[0], i; for (i = 1; i < hitV.length; i++) if (hitV[i].end < v.end) v = hitV[i];
-    if (v.end > t && v.src) v.src.stop(); var w = behind(pos, d, t), at = t + (d > 12 ? d / 343 : 0), r = rnd(1 - vary, 1 + vary), s = ctx.createBufferSource(); s.buffer = c.b; s.playbackRate.value = r; s.connect(v.g); v.g.gain.value = gain * c.v * rnd(0.92, 1.06) * (w ? 0.55 : 1); v.f.frequency.value = Math.min(w ? 1100 : 18000, d > 30 ? 20000 / (1 + (d - 30) / 45) : 18000);
-    v.p.refDistance = ref; place3(v.p, pos); s.start(at, c.t, c.d); v.src = s; v.end = at + c.d / r;
+    var c = choose(name), t0 = ctx.currentTime, C = ctx, q = pos; if (!c) return; if (!c.b) q = { x: pos.x, y: pos.y, z: pos.z }; mem.played++;
+    need(c, function () {
+      if (C !== ctx) return; if (!hitV) hitVoices(); var t = ctx.currentTime, v = hitV[0], i; if (t - t0 > SOON) { mem.late++; return; } for (i = 1; i < hitV.length; i++) if (hitV[i].end < v.end) v = hitV[i];
+      if (v.end > t && v.src) v.src.stop(); var w = behind(q, d, t), at = t + (d > 12 ? d / 343 : 0), r = rnd(1 - vary, 1 + vary), s = ctx.createBufferSource(); s.buffer = c.b; s.playbackRate.value = r; s.connect(v.g); v.g.gain.value = gain * c.v * rnd(0.92, 1.06) * (w ? 0.55 : 1); v.f.frequency.value = Math.min(w ? 1100 : 18000, d > 30 ? 20000 / (1 + (d - 30) / 45) : 18000);
+      v.p.refDistance = ref; place3(v.p, q); s.start(at, c.o, c.d); v.src = s; v.end = at + c.d / r; c.busyTill = Math.max(c.busyTill, v.end);
+    });
   }
   A.impact = function (mat, pos, k) {
     if (!A.ok || !pos) return; var d = dist(pos); if (d > 120) return; k = k || 1; var m = HIT[mat || 'stone'], g = Math.min(1.6, k);
@@ -309,7 +378,7 @@
     var n = 0, t = ctx.currentTime, d = o.pos ? dist(o.pos) : 0; if (d > 70 || !o.pos) return null;
     talkers = talkers.filter(function (x) { return x.end > t; }); if (talkers.length > 2 || talkers.some(function (x) { return t - x.at < 0.5; })) return null;
     while (clips['say.' + line + '.' + n]) n++; if (!n) return null; var id = voiceOf(o.who), sex = sexOf(o.who), v = n === 2 && sex != null ? sex : id % n, name = 'say.' + line + '.' + v;
-    var r = A.play(name, { pos: o.pos, bus: 'voice', gain: (o.gain || 1) * 0.32, rev: 0.25, ref: 5, far: 70, rate: 0.95 + (id * 7 % 11) * 0.01, vary: 0.01, prio: 7, hrtf: true });      // (each a little higher or lower than the next: two voices, eleven people)
+    var r = A.play(name, { pos: o.pos, bus: 'voice', gain: (o.gain || 1) * 0.32, rev: 0.25, ref: 5, far: 70, rate: 0.95 + (id * 7 % 11) * 0.01, vary: 0.01, prio: 7, hrtf: true, late: 0.4 });      // (each a little higher or lower than the next: two voices, eleven people)
     if (r) talkers.push({ at: t, end: t + clips[name][0].d }); return r;
   }
   // The radio of City Patrol and of the guards' control room: one set, one voice, so one line at a time. The words are the game's (index.json, dispatch.said: every sentence in
@@ -325,7 +394,7 @@
     var t = ctx.currentTime, at = 0.16, said = 0, L = index.dispatch.said[x.t], id = x.t + '|' + (x.p || '') + '|' + (x.c || ''); if (!L) return false; if (talking) return false;
     if (t - (air.words[id] || -99) < 30 || t - (air.kind[x.t] || -99) < 12) return false; if (t < air.end) { x.until = t + 5; air.next = x; return true; }
     A.play('squelch', { bus: 'ui', gain: 0.34 }); L.forEach(function (k) {
-      (k === '{p}' ? place(x.p) : k === '{c}' ? ['c:' + String(x.c || '').replace(', tagged', '')] : [k]).forEach(function (c) { var q = clips['air.' + c]; if (!q) { A.play('crackle', { bus: 'ui', gain: 0.5, delay: at, len: 0.45, vary: 0 }); at += 0.4; return; } A.play('air.' + c, { bus: 'ui', gain: 0.27, delay: at, vary: 0, rev: 0, prio: 8 }); said++; at += q[0].d - (k[0] === '{' ? 0.07 : 0); });
+      (k === '{p}' ? place(x.p) : k === '{c}' ? ['c:' + String(x.c || '').replace(', tagged', '')] : [k]).forEach(function (c) { var q = clips['air.' + c]; if (!q) { A.play('crackle', { bus: 'ui', gain: 0.5, delay: at, len: 0.45, vary: 0 }); at += 0.4; return; } A.play('air.' + c, { bus: 'ui', gain: 0.27, delay: at, vary: 0, rev: 0, prio: 8, late: 0.25 }); said++; at += q[0].d - (k[0] === '{' ? 0.07 : 0); });
     });
     for (var h = 0.05; h < at; h += 0.9) A.play('crackle', { bus: 'ui', gain: 0.2, delay: h, prio: 1 }); A.play('squelch', { bus: 'ui', gain: 0.28, delay: at + 0.05 }); air.end = t + at + 0.35; air.words[id] = air.kind[x.t] = t; air.log.push([t, air.end, x.text]); if (air.log.length > 40) air.log.shift();
     if (x.show) RP.emit('sub', x.text, Math.max(2.5, at + 0.4)); return said > 0;
