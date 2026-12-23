@@ -12,6 +12,9 @@
   MO.smooth = (a, b, x) => { const t = MO.sat((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   MO.smoother = (t) => { t = MO.sat(t); return t * t * t * (t * (t * 6 - 15) + 10); };
   MO.damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));          // frame-rate independent ease
+  /* a follows b at rate ka while b itself fades at rate kb (a shot's kick, and the view behind it): the exact step, for any length of frame, then b's own.
+     Two damps one after the other look the same and are not: the longer the frame, the further a goes. g: how much of b it feels. */
+  MO.chase = (a, b, ka, kb, dt, g) => { const ea = Math.exp(-ka * dt), eb = Math.exp(-kb * dt); return a * ea + b * g * ka / (ka - kb) * (eb - ea); };
   MO.angDiff = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
   MO.rng = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
   MO.hash2 = (x, y) => { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };

@@ -44,7 +44,7 @@
     close: 20,                  // a match to this many or fewer (two a side at most) comes in closer together: the ends are 130 m apart, a long walk to look for one man
     limit: 30,                  // kills that win
     time: 480,                  // seconds a match lasts
-    respawn: 5,                 // seconds down before you are back
+    respawn: 2.5,               // seconds down before you are back
     protect: 2.5,               // seconds after coming back when nothing can hurt you (over as soon as you fire)
     send: 50,                   // milliseconds between position updates in a match (20 a second)
     idle: 2000,                 // the same in the lobby (only to say you are still there)
@@ -695,7 +695,7 @@ body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
 #mp-feed div{background:var(--plate);padding:2px 9px;font-family:var(--f-text);font-weight:600;font-size:15px;letter-spacing:.03em;white-space:nowrap;text-shadow:none;animation:mpf .25s ease-out}
 #mp-feed i{font-style:normal;font-family:var(--f-ui);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 8px}
 @keyframes mpf{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-#mp-dead{position:absolute;left:50%;top:34%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .3s}#mp-dead.on{opacity:1}
+#mp-dead{position:absolute;left:50%;top:34%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .15s;padding:12px 20px;width:max-content;max-width:86vw;box-sizing:border-box;background:rgba(8,10,12,.78);border-top:2px solid var(--danger)}#mp-dead.on{opacity:1}
 #mp-dead b{display:block;font-family:var(--f-stencil);font-weight:400;font-size:clamp(22px,3.2vw,34px);letter-spacing:.08em;text-transform:uppercase;color:var(--danger)}
 #mp-dead span{display:block;margin-top:6px;font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase}
 #mp-dead em{display:block;margin-top:6px;font-style:normal;font-family:var(--f-text);font-weight:600;font-size:16px;color:var(--ink)}#mp-dead em:empty{display:none}#hud:has(#h-map.on) #mp-dead{opacity:0}

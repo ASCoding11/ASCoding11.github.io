@@ -13,7 +13,7 @@ self.onmessage = e => {
     if (d.job === 'trees') { need([at('flora.js')]); const r = self.EX.flora.grow(self.ASKit, d.detail); self.postMessage({ trees: r.trees }, r.transfer); return; }
     need([at('surfaces.js')]); d.names.forEach((n, i) => { self.EX.surf.layer[n] = i; });
     need([at('build.js'), at('parts.js'), ...d.sets]);
-    const r = self.EX.buildPlace(d.place, d.ground, d.detail, f => self.postMessage({ step: f })), t = r.transfer; delete r.transfer;
+    if (d.statues) self.EX.meshes = self.EX.readMeshes(d.statues, d.detail); d.place.far = d.far; const r = self.EX.buildPlace(d.place, d.ground, d.detail, f => self.postMessage({ step: f })), t = r.transfer; delete r.transfer;
     self.postMessage({ built: r }, t);
   } catch (err) { self.postMessage({ error: String((err && err.stack) || err) }); }
 };
