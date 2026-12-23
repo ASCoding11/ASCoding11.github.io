@@ -41,10 +41,31 @@
     }
 
     // ---------------------------------------------------------------- who is about
-    function man(kind, x, z, o) { var m = SR.Foes.man(kind, x, null, z, Object.assign({ yaw: Math.atan2(P.pos.x - x, P.pos.z - z), lampLen: 10 }, o)); men.push(m); return m; }
-    function squad(l) { var s = { all: l.map(function (e) { return man(e[0], e[1], e[2], e[3]); }) }; s.left = function () { var n = 0; s.all.forEach(function (m) { if (m.alive) n++; }); return n; }; s.to = function (n) { return function () { return s.left() <= n; }; }; return s; }
-    function sp(n) { var s = L.spots['sp' + n]; return [s[0] + M.rnd(-1, 1), s[2] + M.rnd(-1, 1)]; }
-    function wave(l) { return squad(l.map(function (e) { var q = sp(e[1]); return [e[0], q[0], q[1], e[2]]; })); }
+    function man(kind, x, z, o) { var m = SR.Foes.man(kind, x, o && o.y != null ? o.y : null, z, Object.assign({ yaw: Math.atan2(P.pos.x - x, P.pos.z - z), lampLen: 10 }, o)); men.push(m); if (o && o.top) m.rope(o.top, o.wait); return m; }
+    // some men, and how they are doing. asleep: they are standing about somewhere down the tunnel until s.wake(), or until somebody comes
+    // near or shoots at them: made well before the player can see that far, so nobody turns up out of thin air
+    function squad(l, asleep) {
+      var s = { all: l.map(function (e) { return man(e[0], e[1], e[2], Object.assign({}, e[3], asleep ? { hush: true } : null)); }), up: !asleep };
+      s.hit = function () { return s.all.some(function (m) { return !m.alive || m.hp < m.hpMax || m.pos.distanceTo(P.pos) < 12; }); }; s.wake = function () { if (s.up) return; s.up = true; s.all.forEach(function (m) { m.o.hush = false; m.wait = Math.random() * .8; }); };
+      if (asleep) SR.run(function* () { yield function () { return s.up || s.hit(); }; s.wake(); });
+      s.left = function () { var n = 0; s.all.forEach(function (m) { if (m.alive) n++; }); return n; }; 
+      // until only n are standing. The last one or two that nobody finds are marked after a while: one man with a carbine at the dark end is not worth a search
+      s.to = function (n) { var k0 = -1, t = 0, on = false; return function () { var k = s.left(); if (k !== k0) { k0 = k; t = G.time; } if (k <= n) { if (on) Lv.coast.unmark(); return true; } on = on || k - n < 3 && G.time - t > 6; if (on) Lv.coast.marks(s.all); return false; }; }; return s; }
+    // where a rope comes down: in from the wall by sp n, nothing in its way from the roof to the floor, the floor open to the rest of
+    // the stope (this fight waits for every man, so nobody may land where he cannot get out), and never two on one line
+    function land(n, used) {
+      var s = L.spots['sp' + n], N = W.nav, mx = 10 - s[0], mz = 59 - s[2], d = Math.hypot(mx, mz), best = null; mx /= d; mz /= d;
+      for (var i = 0; i < 40; i++) {
+        var k = M.rnd(2.5, 6), a = M.rnd(-3.2, 3.2), q = W.navSnap(s[0] + mx * k - mz * a, s[2] + mz * k + mx * a, 3); if (q < 0) continue;
+        var x = N.x0 + (q % N.nx + .5) * N.cell, z = N.z0 + ((q / N.nx | 0) + .5) * N.cell, y = N.h[q], top = W.ceiling(x, z), clear = top - y > 7 && Math.hypot(P.pos.x - x, P.pos.z - z) > 2.5;
+        if (!clear || !W.path(x, z, 10, 57, 6000)) continue; best = best || [x, y, z, top]; if (used.some(function (u) { return Math.hypot(u[0] - x, u[2] - z) < 1.7; })) continue;
+        for (var j = 0; j < 5 && clear; j++) if (W.ray(x + [0, .5, -.5, 0, 0][j], top - .4, z + [0, 0, 0, .5, -.5][j], 0, -1, 0, top - y - .9)) clear = false; if (clear) { best = [x, y, z, top]; break; }
+      }
+      best = best || [10, W.ground(10, 52, 5, 0).y, 52, W.ceiling(10, 52)]; used.push(best); return best;
+    }
+    L.land = land;   // (tests/ropes.js asks it a thousand times over)
+    // in on ropes, a few at a time
+    function wave(l) { var used = []; return squad(l.map(function (e, i) { var q = land(e[1], used); return [e[0], q[0], q[2], Object.assign({ top: q[3], y: q[1], wait: i * .32 + Math.random() * .25 }, e[2])]; })); }
     function near(x, z, r) { return function () { return Math.hypot(P.pos.x - x, P.pos.z - z) < r; }; }
     function goal(t, p, o) { SR.Hud.goal(t); if (p) SR.Hud.mark('goal', p, o); else SR.Hud.unmark('goal'); }
     // the three from the cells keep up, a little way behind, and stop when it stops
@@ -79,23 +100,24 @@
         four.forEach(function (m) { m.a.flinch(1, 0, .6); m.go(m.pos.x + 1.6, m.pos.z, 2.4, .2); }); shot(vec(-1.4, .55, 4.6), vec(-7.0, 1.5, 2.9), 46); P.pose = null; P.auto = { x: 0, y: 0, to: vec(-5.2, 0, 2.9) }; yield 1.15; P.auto = null; yield say('c2_03'); lamps(.5, .8);
       }); fl.k = 1; P.auto = null; P.pose = null; P.noLamp = false; P.steam = Math.max(P.steam, .8); s.want.door = 0; SR.fade(0, .3); P.place(P.pos.x, null, P.pos.z, HPI); Cam.snap(HPI, -.06); four.forEach(function (m) { m.o.hush = false; m.armed = 1; m.wait = M.rnd(.2, 1); }); lampK = .5; R1(.5);
       goal('Out of the way'); SR.Hud.tip('{fire} is the ram. Three in a row, and the third one throws them', 9); var n0 = kos; yield function () { return kos > n0; }; SR.Hud.tip('{melee} puts both fists on the floor', 6); yield function () { return four.every(function (m) { return !m.alive; }); };
-      if (SR.Audio) SR.Audio.through('mor', 'pipe'); say('c2_04'); say('c2_05'); yield .6; man('hand', 5.0, 1.2, { hush: true, yaw: -HPI }); man('hand', 5.6, 2.8, { hush: true, yaw: -HPI });
+      if (SR.Audio) SR.Audio.through('mor', 'pipe'); say('c2_04'); say('c2_05'); yield .3; [[10.6, 8.4, 5.0, 1.2], [9.4, 9.6, 5.6, 2.8]].forEach(function (q) { man('hand', q[0], q[1], { hush: true, yaw: Math.PI }).go(q[2], q[3], 4.4, .3); });   // two come running round the corner to see
+      yield .3;
       var g = L.dyn.gate, q = sturdy(L.solid.gate, 2, { dent: function (k) { shudder(g, 1.6); g.position.x = 1.75 + .16 * k; g.rotation.z = -.05 * k; }, go: function (d) { fly('gate', P1.copy(d).multiplyScalar(17).setY(4.5), { ws: 2.6 }); men.forEach(function (m) { m.o.hush = false; }); } });
       goal('Go through the gate', vec(1.75, 1.4, 2)); P.give('charge'); SR.Hud.tip('Hold {sprint} and go forward to charge. The gate will not mind', 9); yield q; SR.Hud.tip(null); SR.Hud.unmark('goal'); SR.Menu.checkpoint(1);
     }
 
     // ---- the haulage way: rivets, then the hook
     function* haulage(cp) {
-      if (cp === 1) { P.steam = .8; } lamps(.8, 1.6); var a = squad([['lampman', 10.9, 15.5], ['hand', 9.2, 12.5], ['lampman', 9.0, -11.5], ['hand', 10.6, -8]]); say('c2_06'); say('c2_07'); goal('Find the cells', spot(L, 'cell', 1.4)); yield near(6, 2, 2.6); P.give('rivet'); SR.Hud.tip('Hold {aim} for rivets. Good for anyone who keeps their distance', 8); yield a.to(2); say('c2_08', { soft: 1 }); yield a.to(1);
-      var b = squad([['lampman', 10.8, -24.6], ['hand', 9, -22.5], ['stoker', 10, -26], ['hand', 13.5, -22.6]]); yield function () { return P.pos.z < -4 || b.left() < 3; }; P.give('hook'); SR.Hud.tip('{sprat} throws the winch hook. It brings them to you', 8); yield function () { return b.left() <= 1 || P.pos.z < -15 && P.pos.x > 13; };
-      squad([['lampman', 25.0, -21.2], ['hand', 24.2, -23.4], ['hand', 23.4, -22.4]]); if (!den) crew([[32.2, -23.8, -HPI], [33.4, -21.2, -HPI], [31.4, -20.2, -HPI]]); yield near(24.5, -22.5, 4.2); say('c2_10'); say('c2_11'); [den, jago, tam].forEach(function (m) { m.watch = P.pos; m.go(m.pos.x + 1.6, m.pos.z, 1.8, .2); }); goal('Break the bars', vec(27.77, 1.4, -22.5)); var g = L.dyn.cell;
+      if (cp === 1) { P.steam = .8; } lamps(.8, 1.6); var a = squad([['lampman', 10.9, 15.5], ['hand', 9.2, 12.5], ['lampman', 9.0, -11.5], ['hand', 10.6, -8]]); say('c2_06'); yield .1; var b = squad([['lampman', 10.8, -24.6], ['hand', 9, -22.5], ['stoker', 10, -26], ['hand', 13.5, -22.6]], true); yield .1; var c = squad([['lampman', 25.0, -21.2], ['hand', 24.2, -23.4], ['hand', 23.4, -22.4]], true); yield .1; if (!den) crew([[32.2, -23.8, -HPI], [33.4, -21.2, -HPI], [31.4, -20.2, -HPI]]); say('c2_07'); goal('Find the cells', spot(L, 'cell', 1.4)); yield near(6, 2, 2.6); P.give('rivet'); SR.Hud.tip('Hold {aim} for rivets. Good for anyone who keeps their distance', 8); yield a.to(2); say('c2_08', { soft: 1 }); yield a.to(1);
+      b.wake(); yield function () { return P.pos.z < -4 || b.left() < 3; }; P.give('hook'); SR.Hud.tip('{sprat} throws the winch hook. It brings them to you', 8); yield function () { return b.left() <= 1 || P.pos.z < -15 && P.pos.x > 13; };
+      c.wake(); yield near(24.5, -22.5, 4.2); say('c2_10'); say('c2_11'); [den, jago, tam].forEach(function (m) { m.watch = P.pos; m.go(m.pos.x + 1.6, m.pos.z, 1.8, .2); }); goal('Break the bars', vec(27.77, 1.4, -22.5)); var g = L.dyn.cell;
       yield sturdy(L.solid.cell, 1, { go: function (d) { at('cellBurst', g.position); fly('cell', P1.copy(d).multiplyScalar(9).setY(3), { ws: 2.4, each: null }); } }); SR.Hud.unmark('goal'); yield .8; say('c2_12'); yield say('c2_13'); [den, jago, tam].forEach(function (m, i) { m.watch = null; follow(m, i); }); SR.Menu.checkpoint(2);
     }
 
     // ---- back up the haulage way, and they come from both ends at once
     function* cells(cp) {
-      if (cp === 2) { crew([[29.6, -23.4, -HPI], [30.6, -21.6, -HPI], [29.0, -21.2, -HPI]]); [den, jago, tam].forEach(follow); } say('c2_14'); goal('Take them to the iron door', vec(10, 1.7, 36.6)); yield function () { return P.pos.z > -13.5 && P.pos.x < 13; };
-      var a = squad([['hand', 9.2, 3.2], ['hand', 10.8, 5.0], ['hand', 7.6, 2.0], ['hand', 9.6, 7.5], ['stoker', 10.4, 10.5], ['lampman', 9.6, 13.5]]); P.steam = Math.max(P.steam, .55); SR.after(1.2, function () { P.give('boil'); SR.Hud.tip('{beam} opens every valve at once. Use it when they are all round you', 9); }); yield a.to(1); yield near(10, 30, 7); SR.Menu.checkpoint(3);
+      if (cp === 2) { crew([[29.6, -23.4, -HPI], [30.6, -21.6, -HPI], [29.0, -21.2, -HPI]]); [den, jago, tam].forEach(follow); } say('c2_14'); goal('Take them to the iron door', vec(10, 1.7, 36.6));
+      var a = squad([['hand', 9.2, 3.2], ['hand', 10.8, 5.0], ['hand', 7.6, 2.0], ['hand', 9.6, 7.5], ['stoker', 10.4, 10.5], ['lampman', 9.6, 13.5]], true); yield function () { return P.pos.z > -13.5 && P.pos.x < 13 || a.up; }; a.wake(); P.steam = Math.max(P.steam, .55); SR.after(1.2, function () { P.give('boil'); SR.Hud.tip('{beam} opens every valve at once. Use it when they are all round you', 9); }); yield a.to(1); yield near(10, 30, 7); SR.Menu.checkpoint(3);
     }
 
     // ---- "It's a foot thick." "So am I."
@@ -108,12 +130,14 @@
     function board(m, x, z) { m.watch = null; m.script = function (q) { if (q.aboard) { q.turnTo(P.pos.x, P.pos.z); return true; } if (!q.path) q.go(x, z, 3.0, .3); if (Math.hypot(q.pos.x - x, q.pos.z - z) < .7) { q.stop(); q.aboard = true; riders.push(q); } return true; }; }
     function* lift() {
       if (!den || den.gone) crew([[8.6, 36.2, 0], [11.2, 36.6, 0], [10, 35, 0]]); if (SR.Audio) SR.Audio.through('mor', 'room'); mor = SR.Foes.friend('morwenna', 11.2, null, 59.6, { yaw: Math.PI, say: 'mor' }); mor.watch = P.pos; cage = { y: 0, v: 0, k: 0 }; lamps(.85, 1);
+      var w = null; function first() { return wave([['hand', 0], ['hand', 0], ['lampman', 0], ['hand', 1], ['hand', 1], ['lampman', 1]]); }
       yield* scene(function* () {
         P.place(10, null, 41.5, 0); [den, jago, tam].forEach(function (m, i) { m.script = null; m.pos.set(8.4 + i * 1.6, W.ground(8.4 + i * 1.6, 38.4, 5, 0).y, 38.4 + (i & 1) * .8); m.stop(); m.go(8.2 + i * 1.8, 54.6 + (i & 1), 2.4, .3); }); P.auto = { x: 0, y: 0, to: vec(10, 0, 55.6) }; drift(vec(4.5, 1.0, 45.5), vec(4.0, 1.4, 48.5), vec(10, 4.5, 60), vec(10, 13, 63), 4.8, 60); yield 3.6; shot(vec(12.6, 1.55, 55.2), X.head(mor, -.05), 34); yield 1.0; P.auto = null; P.place(10, null, 55.8, 0); yield say('c2_20'); shot(vec(10.9, 1.5, 58.2), function () { return P0.copy(P.cpos).setY(P.pos.y + 1.72); }, 36); yield say('c2_21'); drift(vec(5.2, 1.7, 57.4), vec(5.8, 1.9, 58.0), vec(10, 1.5, 60), vec(10.4, 1.4, 62), 4, 50); board(den, 9.4, 62.9); board(jago, 10.7, 62.8); board(tam, 9.4, 64.3); yield say('c2_22'); shot(vec(9.3, 1.7, 57.6), X.head(mor, -.04), 32); yield say('c2_23'); shot(vec(10.9, 1.5, 58.2), function () { return P0.copy(P.cpos).setY(P.pos.y + 1.72); }, 34); yield say('c2_24'); board(mor, 10.6, 64.2);
+        P.place(10, null, 55.4, Math.PI); w = first(); drift(vec(7.8, 1.15, 55.4), vec(7.2, .85, 54.6), vec(.4, 13, 48.4), vec(.4, 3.0, 48.8), 2.6, 58); yield 2.6;
       }); P.auto = null; [[den, 9.4, 62.9], [jago, 10.7, 62.8], [tam, 9.4, 64.3], [mor, 10.6, 64.2]].forEach(function (q) { board(q[0], q[1], q[2]); }); P.place(10, null, 55.4, Math.PI); Cam.snap(Math.PI, -.05); if (SR.Audio) SR.Audio.heat(1);
-      goal('Hold the lift', vec(10, 3.4, 63.5)); at('liftClank', vec(10, 2, 63.5)); var w = wave([['hand', 0], ['hand', 0], ['lampman', 0], ['hand', 1], ['hand', 1], ['lampman', 1]]); yield 1.5; if (P.steam < .5) P.steam = .5; yield w.to(1);
-      SR.Hud.goal('Hold the lift', { n: 1, of: 3 }); w = wave([['stoker', 2], ['hand', 2], ['hand', 2], ['lampman', 3], ['hand', 3], ['lampman', 3]]); yield 5; cage.v = .55; at('liftGo', vec(10, 2, 63.5)); if (SR.Audio) cage.loop = SR.Audio.loopAt('liftLoop', cage.p = vec(10, 2, 63.5), .8); riders.forEach(function (m) { m.watch = P.pos; }); yield w.to(1);
-      SR.Hud.goal('Hold the lift', { n: 2, of: 3 }); w = wave([['stoker', 4], ['stoker', 1], ['hand', 4], ['hand', 5], ['hand', 5], ['lampman', 0], ['foreman', 5]]); cage.v = .9; yield w.to(0); SR.Hud.unmark('goal'); SR.Hud.goal(null); men.forEach(function (m) { if (m.alive) m.hurt(999, { kind: 'slam', dir: vec(0, 1, 0), from: m.pos, at: m.c }); }); SR.Menu.checkpoint(5); yield 1.2;
+      goal('Hold the lift', vec(10, 3.4, 63.5)); at('liftClank', vec(10, 2, 63.5)); w = w || first(); yield 1.5; if (P.steam < .5) P.steam = .5; yield w.to(1);
+      SR.Hud.goal('Hold the lift', { n: 1, of: 3 }); w = wave([['stoker', 2], ['hand', 2], ['lampman', 3], ['hand', 3], ['hand', 2], ['lampman', 3], ['hand', 0], ['hand', 3]]); yield 5; cage.v = .55; at('liftGo', vec(10, 2, 63.5)); if (SR.Audio) cage.loop = SR.Audio.loopAt('liftLoop', cage.p = vec(10, 2, 63.5), .8); riders.forEach(function (m) { m.watch = P.pos; }); yield w.to(1);
+      SR.Hud.goal('Hold the lift', { n: 2, of: 3 }); w = wave([['stoker', 4], ['hand', 5], ['lampman', 0], ['hand', 4], ['stoker', 1], ['foreman', 5], ['hand', 5], ['lampman', 2], ['hand', 0], ['hand', 1]]); cage.v = .9; yield w.to(0); SR.Hud.unmark('goal'); SR.Hud.goal(null); men.forEach(function (m) { if (m.alive) m.hurt(999, { kind: 'slam', dir: vec(0, 1, 0), from: m.pos, at: m.c }); }); SR.Menu.checkpoint(5); yield 1.2;
     }
 
     // ---- the Hermit
@@ -123,7 +147,7 @@
       yield* scene(function* () {
         f = SR.Foes.friend('foreman', 4.6, null, 72.2, { yaw: 2.6, say: 'fore' }); f.watch = P.pos; P.place(9.0, null, 52.0, .1); shot(vec(6.0, 1.5, 70.0), X.head(f, -.05), 34); yield say('c2_30'); f.watch = null; f.go(-6, 67, 4.4, .5); shot(vec(10.6, .75, 65.4), vec(16.2, 2.7, 68.6), 50); yield .45; h.eye = 1.6; snd('hermitDoor'); yield .5; h.hush = false; h.go('rise'); h.struck = true; at('hermitRoar', h.c); yield 1.1; drift(vec(6.6, 2.0, 49.6), vec(6.2, 2.4, 49.2), vec(14, 3, 66), vec(14, 3.2, 64), 3, 52); say('c2_31'); yield 1.9; h.hush = false; h.go('sleep'); h.go('stalk');
       }); away(f); h.hush = false; h.go('stalk'); h.cool = 1.4; h.stepTo(); P.place(9.0, null, 52.0, .3); Cam.snap(.3, .02); P.hp = P.hpMax; P.steam = Math.max(.6, P.steam); SR.Hud.boss(h, 'The Hermit'); if (SR.Audio) SR.Audio.heat(1); say('c2_33'); goal('Break its legs'); legs(true);
-      var told = 0, rocks = 0; L.on('hermitDown', function () { legs(false); SR.Hud.goal('Hit the fire behind it'); SR.Hud.mark('goal', h.aim, { kind: 'foe' }); if (!told++) say('c2_34'); }); L.on('hermitUp', function () { if (!h.alive) return; SR.Hud.unmark('goal'); SR.Hud.goal(h.live.length ? 'Break its legs' : 'Wait for the doors'); legs(true); }); L.on('hermitRock', function () { if (rocks++ < 2) SR.Hud.tip('Ram it back: {fire}', 3); }); L.on('hermitLeg', function (q, n) { if (n === 1) SR.Hud.toast('One down. One more and it falls'); });
+      var told = 0, rocks = 0; L.on('hermitDown', function () { legs(false); SR.Hud.goal('Hit the fire behind it'); SR.Hud.mark('goal', h.aim, { kind: 'foe' }); if (!told++) say('c2_34'); }); L.on('hermitUp', function () { if (!h.alive) return; SR.Hud.unmark('goal'); SR.Hud.goal(h.live.length ? 'Break its legs' : 'Wait for the doors'); legs(true); }); L.on('hermitRock', function () { if (rocks++ < 2) SR.Hud.tip('Ram it back: {fire}', 3); }); L.on('hermitLeg', function (q, n) { if (n === 1) SR.Hud.toast('One down. One more and it falls'); if (!h.live.length) SR.Hud.goal('Wait for the doors'); });
       var ph = 0; L.on('hermitPhase', function (q, n) { ph = n; if (n === 1) wave([['hand', 0], ['hand', 1], ['lampman', 1]]); if (n === 2) wave([['hand', 2], ['hand', 0], ['stoker', 1], ['lampman', 0]]); }); yield function () { return L.dead; }; SR.Hud.boss(null); SR.Hud.unmark('goal'); SR.Hud.goal(null); legs(false); men.forEach(function (m) { if (m.alive) { m.o.hush = true; m.stop(); m.go(P.pos.x > 10 ? -7 : 27, 50, 4.6, 1); } });
       yield 1.1; var c = h.c, wall = vec(28.6, 4.2, 57.0); yield* scene(function* () {
         P.god = true; var dx = P.pos.x - c.x, dz = P.pos.z - c.z, d = Math.hypot(dx, dz) || 1; if (d < 8) P.place(M.clamp(c.x + dx / d * 9, -4, 24), null, M.clamp(c.z + dz / d * 9, 46, 70), Math.atan2(-dx, -dz)); shot(function () { return P0.copy(P.pos).add(P1.set(dx / d * 3.4 + dz / d * 1.6, 1.0, dz / d * 3.4 - dx / d * 1.6)); }, function () { return P2.copy(h.c).setY(h.c.y + .6); }, 50); for (var i = 0; i < 4; i++) { P1.set(M.rnd(-2, 2), M.rnd(0, 2.4), M.rnd(-2, 2)).add(c); F.boom(P1, 2, { noMark: true }); at('boomS', P1); Cam.shake(.25); yield .38; } h.burst(); if (SR.Audio) { SR.Audio.heat(0); } yield 1.5;

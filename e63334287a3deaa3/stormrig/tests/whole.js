@@ -3,6 +3,8 @@
 //   node whole.js <first chapter> <last> <low|medium|high> [skip scenes 0|1] [folder for the pictures]
 //   PHONE=1 plays on a phone's screen held sideways (PHONE=390x844: upright), with the touch buttons up
 //   KILL=1 knocks the player out three seconds after every new goal: does every one of them bring the player back?
+//   HOOK=file.js loads a script of your own into the page first (to count or to log something)
+//   DIFF=easy|hard, FLASH=0 (no flashes) and, with 'patrol' for the chapters, NIGHT=3 (every third night the Breakwater is out again)
 // 1 to 5 takes two or three minutes for about half an hour of play. It prints a line whenever the goal or the save point changes, STUCK
 // (and stops) when nothing has changed for a few minutes of play, and at each end card its text and what is held in memory: the texture
 // count should not climb from chapter to chapter.
@@ -50,7 +52,8 @@ const state = () => {
 (async () => {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--mute-audio', '--enable-precise-memory-info', '--js-flags=--expose-gc'] });
   const save = { v: 1, ch: +A || 5, done: {}, best: { open: 1 }, livery: 0, cpc: 0, cp: 0 }; for (let i = 1; i < (+A || 6); i++) save.done[i] = { t: 600 };   // best.open: without the opening
-  const ctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: !!PHONE, isMobile: !!PHONE, storageState: { cookies: [], origins: [{ origin: ORIGIN, localStorage: [{ name: 'stormrig:save', value: JSON.stringify(save) }] }] } }), page = await ctx.newPage(); let said = 0;
+  if (process.env.NIGHT) save.best.patrol = { nights: process.env.NIGHT - 1, lamps: 0, most: 0, runs: {} }; const set = { difficulty: process.env.DIFF || 'normal', flashes: process.env.FLASH !== '0' };
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: !!PHONE, isMobile: !!PHONE, storageState: { cookies: [], origins: [{ origin: ORIGIN, localStorage: [{ name: 'stormrig:save', value: JSON.stringify(save) }, { name: 'stormrig:settings', value: JSON.stringify(set) }] }] } }), page = await ctx.newPage(); let said = 0;
   page.on('console', m => { if (m.type() !== 'log' && !/GL Driver Message|experimental SIMD|Failed to load resource/.test(m.text()) && said++ < 60) say('  ', m.text().slice(0, 500)); });
   page.on('pageerror', e => { if (said++ < 60) say('ERROR', (e.stack || e.message).slice(0, 900)); });
   page.on('response', r => { if (r.status() >= 400) say('MISSING', r.status(), r.url().slice(-90)); });
@@ -60,7 +63,7 @@ const state = () => {
   await page.evaluate(clock); if (process.env.KILL) await page.evaluate(killer);
   for (const f of ['bot.js', 'war.js']) await page.evaluate(src(f)); await page.evaluate('Bot.skip = ' + SKIP + '; window.__p = {}; window.__b = { foot: window.__bot }; 1'); await page.evaluate(src('pilots/ace.js'));
   for (const k of ['ch3', 'ch4', 'ch5', 'patrol']) { await page.evaluate(src('pilots/' + k + '.js')); await page.evaluate(`Pil.skip = ${SKIP}; __p.${k} = window.Pil; __b.${k} = window.__bot; 1`); }
-  await page.evaluate(player); say('running');
+  await page.evaluate(player); if (process.env.HOOK) await page.evaluate(fs.readFileSync(process.env.HOOK, 'utf8')); say('running');
   const shot = async n => { await page.waitForTimeout(500); await page.screenshot({ path: path.join(OUT, 'stormrig-' + Q + '-' + n + '.png') }); };
   let last = '', same = 0;
   for (; ;) {

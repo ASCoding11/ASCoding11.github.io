@@ -68,6 +68,7 @@
   SR.on('ko', function (f) { if (f.D && !f.friend) N.kos = (N.kos || 0) + 1; });   // everyone laid out since the chapter began, falls included
   // nobody picks the player up (a chapter that did not think of it): back to the last save point after nine seconds. By the game's own clock: by the wall's, a
   // slow computer got here before the story did
+  SR.on('playerDown', SR.again); SR.on('caught', SR.again);
   var fell = 0; SR.on('playerDown', function () { var L = G.level, iv = setInterval(function () { if (G.level !== L || !G.player || !G.player.dead || N.failing || busy) return clearInterval(iv); if (G.time - fell > 9) { clearInterval(iv); console.warn('stormrig: nobody came for the player'); N.fail('The rig is down'); } }, 400); fell = G.time; });
   N.retry = function () { N.play(N.id, N.cp || 0); };
   function oops(e) { console.error(e && e.stack || e); busy = false; SR.In.unlock(); if (SR.Wait.up()) return SR.Wait.fail('That did not load. Check the connection and try again.'); curtain(0); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('That did not load'))); b.appendChild(h('p', '', txt('Check the connection and try again.'))); b.appendChild(btn('Try again', function () { location.reload(); }, 'go')); show('oops', b); }

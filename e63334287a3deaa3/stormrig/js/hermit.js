@@ -2,7 +2,8 @@
  * The Hermit (SR.Hermit): a crane that moved into a shipping container. Six legs, two claws, a furnace behind the doors on its back.
  *
  *   Its plate is too thick to hurt. The legs are not: every second leg that goes, it falls, and its doors burst open on the fire. Hit
- *   the fire. It gets up angrier. It can also be made to run into a wall, and what it throws can be rammed straight back.
+ *   the fire. It gets up angrier. It can also be made to run into a wall, and what it throws can be rammed straight back. With no legs
+ *   left it drags itself about by the claws, and the furnace boils over: every few seconds the doors rattle and then burst open by themselves.
  *
  *   var h = SR.Hermit(x, z, { yaw, hush }) · h.wake() · h.mode · h.hp h.hpMax · h.onDie(h) · events: hermitDown hermitUp hermitLeg
  */
@@ -33,7 +34,7 @@
     dead: function () { this.fwd = 0; this.rate = 0; },
     // walk up to them, keep them in front, pick something to do
     stalk: function (P, dt) {
-      this.liftTo = 0; this.tuck = 0; rest(this); if (!P || P.dead || G.cine) { this.fwd = 0; this.rate = 0; return; } var b = this.b, d = this.d, crawl = this.live.length < 3; this.rate = M.clamp(b * 2.2, -1, 1) * (crawl ? .55 : .95 + .25 * this.phase); this.fwd = Math.abs(b) < 1.1 && d > 5.6 ? (crawl ? 1.6 : 2.7 + .8 * this.phase) * M.sat((d - 5) / 3) : d < 4 ? -1.2 : 0;
+      this.liftTo = 0; this.tuck = 0; rest(this); if (!P || P.dead || G.cine) { this.fwd = 0; this.rate = 0; return; } if (!this.live.length && this.boils(dt)) return; var b = this.b, d = this.d, crawl = this.live.length < 3; this.rate = M.clamp(b * 2.2, -1, 1) * (crawl ? .55 : .95 + .25 * this.phase); this.fwd = Math.abs(b) < 1.1 && d > 5.6 ? (crawl ? 1.6 : 2.7 + .8 * this.phase) * M.sat((d - 5) / 3) : d < 4 ? -1.2 : 0;
       this.behind = Math.abs(b) > 1.5 && d < 7.5 ? this.behind + dt : Math.max(0, this.behind - dt); this.front = Math.abs(b) < .9 && d < 5.2 ? this.front + dt : Math.max(0, this.front - dt * .5); this.cool -= dt * (1 + .35 * this.phase); if (this.behind > 1.5 && this.cool < .8) { this.behind = 0; this.go('sweep'); return; } if (this.cool > 0) return;
       var r = Math.random(); if (d < 7.6 && Math.abs(b) < .85) { if (this.front > 3) { this.front = 0; this.go('vent'); } else this.go(r < .62 ? 'claw' : 'slam'); } else if (d > 9.5 && Math.abs(b) < .5) { if (crawl) this.go('toss'); else this.go(r < (this.lastFar === 'roll' ? .3 : .62) ? 'roll' : 'toss'); this.lastFar = this.mode; } else this.cool = .15;
     },
@@ -78,6 +79,11 @@
     rise: function (P, dt) {
       var t = this.mt; this.fwd = 0; this.rate = 0; this.jit = .03; rest(this, 7); this.liftTo = t < .5 ? -.74 : .1; this.pit = M.damp(this.pit, t < .5 ? .1 : -.12, 6, dt); this.rol = M.damp(this.rol, 0, 5, dt); if (t > .5 && !this.struck) { this.struck = true; this.stepTo(); this.gust(P); } if (t > 1.5) { this.jit = 0; this.end(.7); }
     }
+  };
+  // nothing left to stand on. The pressure builds (a rattle, steam from the seams), and the doors go: true when they do
+  HP.boils = function (dt) {
+    this.heat = (this.heat || 0) + dt; var k = M.sat((this.heat - 1.5) / 3); this.openTo = k * (.09 + .07 * Math.sin(this.t * 33)); this.jit = .012 * k; if (Math.random() < dt * 30 * k) this.steam(M.rnd(-1, 1), M.rnd(1.2, 2.8), -3.3, M.rnd(-2, 2), 2, -4, 1);
+    if (this.heat < 4.8) return false; this.heat = 0; this.leans = 0; this.fall(7); return true;
   };
   HP.quick = function () { return (1 + .16 * this.phase) * (SR.settings.difficulty === 'easy' ? .82 : SR.settings.difficulty === 'hard' ? 1.15 : 1); };
   HP.end = function (c) { this.go('stalk'); this.cool = M.rnd(.7, 1.3) * c / SR.diff().acc; this.slide = false; this.free = false; this.jit = 0; };
@@ -160,7 +166,7 @@
   RP.hurt = function (dmg, h) { if (this.back) return; if (h.kind === 'rivet' || h.kind === 'hook') { this.hp -= dmg; if (this.hp <= 0) this.smash(); return; } this.back = true; this.v.subVectors(this.h.c, this.pos).normalize().multiplyScalar(30); this.ghost = true; SR.slow(.25, .4); SR.hitstop(.12); Cam.shake(.6); Cam.punch(-5); snd('ramHit', this.pos, { rate: .7, vol: 1 }); SR.emit('rockBack', this); };
   RP.smash = function () { if (this.gone) return; var p = this.pos; this.alive = false; this.gone = true; F.chips(p.x, p.y, p.z, 0, 1, 0, 34, [.22, .2, .18], { speed: 10, size: 2.2 }); F.puff(p.x, p.y, p.z, 12, { s0: .6, s1: 3.2, speed: 5 }); Cam.quake(p, 5); snd('crate', p, { rate: .6 }); this.dispose(); };
   RP.dispose = function () { this.gone = true; this.alive = false; if (this.m.parent) this.m.parent.remove(this.m); };
-  HP.struckBack = function (p) { if (!this.alive) return; F.boom(p, 3, { noMark: true }); this.flash = 1; if (this.live.length && this.mode !== 'down') { var b = null, bd = 1e9; this.live.forEach(function (L) { var d = L.lo.c.distanceTo(p); if (d < bd) { bd = d; b = L; } }); this.leg1(b, 150 * SR.diff().hp, { dir: a3.copy(this.c).sub(p).normalize().clone(), kind: 'debris' }); if (this.mode !== 'down') { this.leans = 0; this.fall(4.2); } } };
+  HP.struckBack = function (p) { if (!this.alive) return; F.boom(p, 3, { noMark: true }); this.flash = 1; if (this.live.length && this.mode !== 'down') { var b = null, bd = 1e9; this.live.forEach(function (L) { var d = L.lo.c.distanceTo(p); if (d < bd) { bd = d; b = L; } }); this.leg1(b, 150 * SR.diff().hp, { dir: a3.copy(this.c).sub(p).normalize().clone(), kind: 'debris' }); if (this.mode !== 'down') { this.leans = 0; this.fall(4.2); } } else if (this.mode !== 'down') { this.heat = 0; this.leans = 0; this.fall(6); } };
 
   // ------------------------------------------------------------------ drawn
   HP.draw = function (al, dt) { if (!this.gone) this.render(al, dt); };

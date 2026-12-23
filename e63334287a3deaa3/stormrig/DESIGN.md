@@ -91,10 +91,25 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Going down is never the end.** On foot you are marched back to the bench. The Kettle goes cold and the chapter carries on from its last
   save point. In the bird the picture goes black for a second and you are back near the fight (`K.downs` in levels/coast.js). If nothing
   has brought the player back after nine seconds (of the game's own clock: it must not overtake the story on a slow computer), menu.js does.
+* **Each time you go down, it gets a little easier there.** Between the same two save points every knock-out (or being caught) takes 12% off what
+  hits you, up to four times (8% on Hard), and guards notice you that much later: `SR.ease()` in core.js. It is never mentioned. The Kettle cannot
+  step aside, so its plates take most of a flame, a bullet or a wrench (`PLATE` in kettle.js), and Hard raises what hits it by 25%, not 50%.
+  Measured with a test player that never dodges, on its first try: at the lift it holds every time on Normal and on Hard (lowest hull on Hard 33 to
+  165 of 300); the Hermit knocks it out 2 times in 8 on Normal and every time on Hard. Those are a machine's numbers: nobody has played it with these yet.
+* **Nobody has to search for the last man.** When a fight in the mine stands still for six seconds with one or two left, they get a red mark
+  (`to` in boil.js; in the air `K.marks` does it).
+* **Nobody turns up out of thin air.** Whoever is in a room or a street is there before the player can see it: squads are made asleep (`squad(l, true)`
+  in boil.js, `hush` anywhere) and woken when it is their turn, when one is hurt, or when somebody comes within 12 m. Extra men come in some way you can
+  see: down ropes at the lift (`man.rope`), running round a corner, out of the cloud, over the side of a boat. A sleeper out of view costs nothing to draw.
+* **Down the ropes.** `land(n)` in boil.js picks the spot: open floor, nothing in the rope's way, a path to the lift, clear of the player and of the
+  other ropes. A man can be shot off his rope, and the fall counts. `tests/ropes.js` tries a thousand landings; run it after touching the cavern.
+* **The Hermit can always be finished.** Every second leg brings it down with its doors open, and so does a rock sent back or a wall. With no legs left
+  the furnace boils over by itself: the doors rattle for three seconds and burst open for seven, over and over (`boils` in hermit.js).
 * **The Breakwater has a blind side.** It turns nearly as fast as anybody can fly round it, so whoever gets past its shoulder it loses for about
   five seconds (its masts are on its back); then it groans and swings round hard (`aimYaw`, `lost` and `swing` in breakwater.js).
 * **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it
-  (`rag.js`, `splat` in foes.js). Men out cold are cleared away once nobody is looking.
+  (`rag.js`, `splat` in foes.js). Men out cold are cleared away once nobody is looking. They change to simpler or finer bodies with distance like
+  everybody else.
 * **Paint** (`S.LIVERY` in suit.js, the Paint page in menu.js): Lifeboat for finishing chapter 4, Deep Water for chapter 5, Night Boat for 6
   patrol lamps, Salvage for 15.
 * **Light is what gives you away** on foot (`P.lit`, 0 to 1). In the darkest corners a faint cold light shows Kit to the player only.

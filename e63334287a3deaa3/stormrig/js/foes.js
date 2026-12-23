@@ -5,6 +5,7 @@
  *
  *   SR.Foes.man('lampman', x, y, z, { yaw, weapon, brain, hp }) -> the man, already in the level
  *   man.go(x, z, speed) · man.stop() · man.face(yaw) · man.hurt(dmg, hit) · man.throwBy(v)
+ *   man.rope(top, wait): he comes in down a rope that hangs from `top`, out of the dark under a high roof
  */
 (function () {
   'use strict';
@@ -58,7 +59,7 @@
 
   // ------------------------------------------------------------------ every step
   MP.step = function (dt) {
-    this.t += dt; this.pp.copy(this.pos); this.wait -= dt; this.stag -= dt; this.fireT -= dt;
+    this.t += dt; this.pp.copy(this.pos); this.wait -= dt; this.stag -= dt; this.fireT -= dt; if (this.line) { this.stepRope(dt); return; }
     if (this.rag) { this.stepRag(dt); return; } if (!this.alive) return;
     if (this.upT > 0) { this.upT -= dt; this.vel.set(0, 0, 0); this.speed = 0; v0.copy(this.pos); W.move(v0, 0, 0, .32, 1.7); v0.y = this.pos.y; this.pos.lerp(v0, 1 - Math.exp(-6 * dt)); } else { this.brain(this, dt); if (this.rag || !this.alive) return; this.steer(dt); }
     this.c.set(this.pos.x, this.pos.y + .95 - .28 * this.crouch, this.pos.z); this.aim.set(this.pos.x, this.pos.y + 1.28 - .42 * this.crouch, this.pos.z);
@@ -68,7 +69,7 @@
     var r = this.a.rag; if (!r) { this.rag = false; return; } this.c.copy(r.p.pelvis); this.aim.copy(r.p.chest); this.pos.copy(r.p.pelvis); this.down += dt;
     var wet = SR.Water && SR.Water.on && r.p.pelvis.y < SR.Water.height(r.p.pelvis.x, r.p.pelvis.z) + .2; if (wet && !this.wet) { this.wet = true; F.splash(r.p.pelvis.x, r.p.pelvis.y, r.p.pelvis.z, 1.5); snd('splashM', r.p.pelvis); if (this.alive) this.out({ kind: 'sea' }, true); }
     if (r.wall > 6 && !this.hitW) { this.hitW = true; splat(this, r); } r.wall = 0;
-    if (!this.hitG && this.down > .12 && r.p.pelvis.y - W.ground(r.p.pelvis.x, r.p.pelvis.z, r.p.pelvis.y + .3, .5).y < .32) { this.hitG = true; F.puff(r.p.pelvis.x, r.p.pelvis.y, r.p.pelvis.z, 3, { s0: .3, s1: 1.3, speed: 1.4, a: .4 }); snd('bodyfall', r.p.pelvis); }
+    if (!this.hitG && this.down > .12 && r.p.pelvis.y - W.ground(r.p.pelvis.x, r.p.pelvis.z, r.p.pelvis.y + .3, .5).y < .32) { this.hitG = true; F.puff(r.p.pelvis.x, r.p.pelvis.y, r.p.pelvis.z, 3, { s0: .3, s1: 1.3, speed: 1.4, a: .4 }); snd('bodyfall', r.p.pelvis); if (this.fell > 2) landed(this, r.p.pelvis); }
     if (this.alive && SR.Rag.settled(this.a) && this.down > (this.D.stout ? 1.2 : 1.7)) { var u = SR.Rag.release(this.a); this.pos.set(u.x, W.ground(u.x, u.z, r.p.pelvis.y + .5, .5).y, u.z); this.pp.copy(this.pos); this.yaw = this.want = u.yaw; this.rag = false; var m = this.a.move('getUp'); this.upT = m ? m.dur * .95 : 1; this.stop(); this.fall = 0; if (this.gun && !this.gun.parent) this.a.hold(this.gun); }
   };
   // thrown against something solid: it shows, it is heard, and it counts
@@ -76,16 +77,47 @@
     var k = M.sat((r.wall - 6) / 10), p = r.p.chest, x = p.x - r.wx * .15, z = p.z - r.wz * .15; F.puff(x, p.y, z, 4 + k * 6, { s0: .3, s1: 1.3 + k, speed: 1.5 + k * 2, a: .5 }); F.chips(x, p.y, z, r.wx, .25, r.wz, 3 + k * 8, [.40, .33, .26]); snd('thud', p, { vol: .8 + k * .5, rate: .9 - k * .15 }); snd('bodyfall', p, { vol: .5 + k * .5 }); if (k > .2) SR.Cam.quake(p, 1.6 + k * 1.8);
     if (!m.alive) return; m.hp -= 10 + 26 * k; if (m.hp <= 0) m.out({ kind: 'wall', dir: v1.set(r.wx, .3, r.wz).clone(), at: p.clone() });
   }
+  // a long way down
+  function landed(m, p) { var k = M.sat(m.fell / 9), h = m.fell; m.fell = 0; F.puff(p.x, p.y - .2, p.z, 6 + k * 8, { s0: .4, s1: 1.5 + k, speed: 2 + k * 2, a: .5 }); snd('thud', p, { vol: .9 + k * .5, rate: .85 }); SR.Cam.quake(p, 2 + k * 2); if (!m.alive) return; m.hp -= h * 9; if (m.hp <= 0) m.out({ kind: 'wall', dir: v1.set(0, .4, 0).clone(), at: p.clone() }); }
+
+  // ------------------------------------------------------------------ in by rope
+  // The rope drops, then he does, braking over the last couple of metres. Anything that would stagger a man on the ground
+  // takes him off it, and he falls the rest of the way (stepRag, landed). Until he shows he is nobody's target (ghost).
+  var ropes = [], RL = 14, RV = new Float32Array(RL * 3), RC = [0, 0, 0], GRIP = .27;
+  function RA() { var c = SR.R.hemi.color, g = SR.R.hemi.groundColor, i = SR.R.hemi.intensity; return Math.max(.02, (c.g * .5 + g.g * .12) * i + .01); }   // (ribbons are lit by the sky alone, and there is none down here)
+  MP.rope = function (top, wait) {
+    var a = this.a, g = this.gun; this.line = { t: -(wait || 0), v: 1, y0: this.pos.y, top: top, r: null }; this.pos.y = this.pp.y = top; this.ghost = true; a.root.visible = false; a.airborne = true; if (this.cone) this.cone.k = this.halo.k = 0;
+    // whatever he carries is slung on his back
+    if (g) { a.hold(null); a.root.add(g); g.position.set(-.05, 1.36, -.19); g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(v0.set(-.78, .62, 0), v1.set(0, 0, -1), v2.set(-.62, -.78, 0))); }
+    a.fists = { l: 1, r: 1 }; a.handAt = { l: { p: new V3(), w: 1, q: null, pole: new V3(.75, -.1, .25) }, r: { p: new V3(), w: 1, q: null, pole: new V3(-.8, -.7, 0) } }; var l = a.layer('rope'); l.pose = SR.Poses.P.rope; l.w = l.to = 1; l.rate = 7; return this;
+  };
+  MP.stepRope = function (dt) {
+    var l = this.line, a = this.a, fx = Math.sin(this.yaw), fz = Math.cos(this.yaw); l.t += dt; if (l.t < 0) return;
+    if (!l.r) { l.r = { x: this.pos.x + fx * GRIP, z: this.pos.z + fz * GRIP, top: l.top, y0: l.y0, tip: l.top, v: 3, t: 0, m: this, k: .1, ph: Math.random() * 6, up: 0, li: .24 + 1.1 * SR.R.lightAt(this.pos.x, l.y0 + 3, this.pos.z) }; ropes.push(l.r); F.puff(l.r.x, l.top - .3, l.r.z, 3, { s0: .2, s1: 1.2, speed: .8, a: .35 }); snd('whooshS', v0.set(l.r.x, l.top - 4, l.r.z), { rate: .7 }); }
+    if (l.t < .5) return; if (this.ghost) { this.ghost = false; a.root.visible = true; if (this.cone) { this.cone.k = .5; this.halo.k = 1; } snd('scrape', this.pos, { vol: .5, rate: 1.5 }); }
+    var h = this.pos.y - l.y0; l.v = Math.min(l.v + 13 * dt, 7.6, 1.6 + Math.sqrt(2 * 11 * Math.max(0, h))); this.pos.y -= l.v * dt; this.vel.set(0, -l.v, 0); this.c.set(this.pos.x, this.pos.y + .95, this.pos.z); this.aim.set(this.pos.x, this.pos.y + 1.28, this.pos.z); this.speed = 0;
+    if (this.pos.y <= l.y0) { this.pos.y = l.y0; this.offRope(); this.vel.set(0, 0, 0); a.move('land'); this.upT = .4; F.puff(this.pos.x, this.pos.y + .05, this.pos.z, 5, { s0: .2, s1: 1.1, speed: 1.6, a: .45 }); snd('landS', this.pos); if (this.gun) a.move('drawBack', { stack: true }); }
+  };
+  // his hands are off it, by choice or not
+  MP.offRope = function () { var l = this.line, a = this.a; if (!l) return; this.line = null; this.ghost = false; a.root.visible = true; a.airborne = false; a.layer('rope', { to: 0 }); a.fists = null; this.letGo = .22; if (this.cone) { this.cone.k = .5; this.halo.k = 1; } if (this.gun) a.hold(this.gun); if (l.r) { l.r.m = null; l.r.k = .34; l.r.t = 0; } };
+  // the ropes themselves: straight where they carry somebody, swinging where they do not, hauled up again afterwards
+  SR.on('ribbons', function (dt) {
+    for (var i = ropes.length - 1; i >= 0; i--) {
+      var r = ropes[i], L, hy = r.m ? r.m.a.root.position.y + 1.5 : null; r.t += dt; if (r.m || r.t < 2.6) { if (r.tip > r.y0 + .04) { r.v += 16 * dt; r.tip = Math.max(r.y0 + .04, r.tip - r.v * dt); } } else { r.up = Math.min(12, r.up + 14 * dt); r.tip += r.up * dt; if (r.tip > r.top) { ropes.splice(i, 1); continue; } } if (!r.m) r.k *= Math.exp(-.7 * dt); L = r.top - r.tip; if (L < .2) continue;
+      for (var j = 0; j < RL; j++) { var u = j / (RL - 1), y = r.top - L * u, f = hy == null ? Math.min(1, u * 1.4) : y < hy ? Math.min(1, (hy - y) / 2) : 0, w = r.k * f; RV[j * 3] = r.x + Math.sin(G.time * 4.1 + r.ph - y * .9) * w; RV[j * 3 + 1] = y; RV[j * 3 + 2] = r.z + Math.cos(G.time * 3.3 + r.ph * 2 - y * .7) * w; }
+      var q = r.li / RA(); RC[0] = .30 * q; RC[1] = .22 * q; RC[2] = .13 * q; F.strip(RV, RL, .028, RC, 1, 2);
+    }
+  });
   // thrown: v (m/s) added to how it was moving
   MP.throwBy = function (v, at) {
-    this.hitW = false; this.a._vel = this.vel.clone(); if (this.a.rag) { SR.Rag.push(this.a, v, at); return; } this.a.root.position.copy(this.pos); this.a.root.rotation.y = this.yaw; this.a.weaponPitch = null; this.a.lhWant = null; SR.Rag.start(this.a, v, at, { dead: !this.alive }); this.rag = true; this.down = 0; this.hitG = false; this.aimT = 0; this.burst = 0; drop(tokens, this); if (this.a.rag) this.a.rag.alive = this.alive;
+    if (this.line) { this.fell = this.pos.y - this.line.y0; this.offRope(); this.letGo = 0; this.a.handAt = null; } this.hitW = false; this.a._vel = this.vel.clone(); if (this.a.rag) { SR.Rag.push(this.a, v, at); return; } this.a.root.position.copy(this.pos); this.a.root.rotation.y = this.yaw; this.a.weaponPitch = null; this.a.lhWant = null; SR.Rag.start(this.a, v, at, { dead: !this.alive }); this.rag = true; this.down = 0; this.hitG = false; this.aimT = 0; this.burst = 0; drop(tokens, this); if (this.a.rag) this.a.rag.alive = this.alive;
   };
   function drop(l, x) { var i = l.indexOf(x); if (i >= 0) l.splice(i, 1); }
   // how hard each kind of blow throws people (m/s), and how much of it goes up
   var THROW = { punch: [17, .30], ram: [19, .28], slam: [11, .55], dive: [15, .7], sprat: [11, .55], blast: [11, .55], heavy: [11, .35], beam: [13, .2], boil: [12, .4], arc: [8, .4], charge: [15, .4], hook: [0, 0], bolt: [5, .22], rivet: [3.4, .1], rocket: [10, .5], debris: [9, .4] };
   MP.hurt = function (dmg, h) {
     var th = THROW[h.kind] || [5, .2], d = h.dir, k = th[0] / this.D.mass; if (!this.alive) { if (this.a.rag && !h.tick) SR.Rag.push(this.a, v1.copy(d).multiplyScalar(k * .7).setY(k * th[1] * .8), h.at); else if (h.tick && Math.random() < .2 && this.a.rag) SR.Rag.push(this.a, v1.copy(d).multiplyScalar(3), h.at); return; }
-    this.hp -= dmg; this.alarm = 1; if (this.onHurt) this.onHurt(dmg, h); if (h.tick && this.hp > 0) { this.stag = .2; return; }
+    this.hp -= dmg; this.alarm = 1; if (this.onHurt) this.onHurt(dmg, h); if (this.line && this.hp > 0 && dmg > 4) { v1.copy(d).multiplyScalar(k * .7).setY(1); this.throwBy(v1, h.at); return; } if (h.tick && this.hp > 0) { this.stag = .2; return; }
     if (this.hp <= 0) { this.out(h); v1.copy(d).multiplyScalar(k).setY(Math.max(d.y * k, 0) + k * th[1]); this.throwBy(v1, h.at); return; }
     if (k * (h.blast ? h.force / 9 : 1) > 7) { v1.copy(d).multiplyScalar(k * .8).setY(k * th[1]); this.throwBy(v1, h.at); return; }
     this.a.flinch(d.x, d.z, Math.min(1, .35 + dmg / 30)); if (dmg > 9 || Math.random() < .4) { this.stag = .3; this.aimT = 0; this.a.playFull('hit', { fade: .05, speed: 1.4 }); }
@@ -96,13 +128,20 @@
   // ------------------------------------------------------------------ drawn
   MP.draw = function (al, dt) {
     var a = this.a, P = G.player; if (this.goneT != null) { this.goneT -= dt; if (this.goneT < -5 || this.goneT < 0 && (!inView(this.c) || this.c.distanceTo(SR.R.camera.position) > 90)) { this.dispose(); return; } }
+    if (this.line && !a.root.visible) return; if (this.line || this.letGo > 0) this.holdOn(al, dt);
+    if (this.o.hush && this.alive && !this.rag && !this.path && !this.friend && (this.seenN = (this.seenN || 0) + 1) > 4 && !inView(this.c)) return;   // standing about where nobody is looking: no need to work out how
     if (!this.rag && this.alive) {
       a.root.position.lerpVectors(this.pp, this.pos, al); a.root.rotation.y = M.dampAngle(a.root.rotation.y, this.yaw, 24, dt); if (this.upT > 0) a.root.rotation.y = this.yaw; var mv = this.speed > .25 ? Math.atan2(this.vel.x, this.vel.z) : this.yaw; this.crouch = M.damp(this.crouch, this.low ? 1 : 0, 7, dt);
       a.drive({ speed: this.speed || 0, dir: M.wrap(mv - this.yaw), strafe: this.strafe ? 1 : 0, ready: this.armed > .3 ? 1 : 0, stealth: this.crouch, sprint: this.speed > 4 ? 1 : 0, turnRate: 0, accel: 0 });
       if (this.ranged) { a.setUpper(this.aimT > 0 || this.burst > 0 || this.level ? 'aimRifle' : this.speed > 3.4 ? 'sprintRifle' : this.armed > .3 || this.wn === 'lance' ? 'holdRifle' : 'holdRifle', .22); } a.setAim(M.clamp(this.aimP, -.95, 1.0), M.clamp(this.aimYaw, -1.1, 1.1));
     } else if (this.a.rag && !this.a.rag.frozen) { /* the ragdoll poses it */ }
-    a.update(dt); if (this.gone) return; if (!this.a.rag || !this.a.rag.frozen) F.blob(a.root.position.x, a.root.position.y, a.root.position.z, 1); else F.blob(this.c.x, a.root.position.y, this.c.z, 1.4);
+    a.update(dt); if (this.gone) return; if (this.line) F.blob(a.root.position.x, this.line.y0, a.root.position.z, 1); else if (!this.a.rag || !this.a.rag.frozen) F.blob(a.root.position.x, a.root.position.y, a.root.position.z, 1); else F.blob(this.c.x, a.root.position.y, this.c.z, 1.4);
     if (this.cone) { var h = a.bones.Head; h.getWorldPosition(this.cone.pos); h.getWorldQuaternion(q0); this.cone.dir.copy(a._headFwd).applyQuaternion(q0).normalize(); this.cone.pos.addScaledVector(this.cone.dir, .135); v2.set(0, 1, 0); this.cone.pos.addScaledVector(v2, .175); this.cone.dir.y -= .12; this.cone.dir.normalize(); }
+  };
+  // the hands stay on the rope: one over the other, slipping a little
+  MP.holdOn = function (al, dt) {
+    var h = this.a.handAt; if (!h) return; if (!this.line) { this.letGo -= dt; h.l.w = h.r.w = Math.max(0, this.letGo / .22); if (this.letGo <= 0) this.a.handAt = null; return; }
+    var y = M.lerp(this.pp.y, this.pos.y, al), fx = Math.sin(this.yaw) * GRIP, fz = Math.cos(this.yaw) * GRIP, b = Math.sin(this.t * 9) * .015; h.l.p.set(this.pos.x + fx, y + 1.80 + b, this.pos.z + fz); h.r.p.set(this.pos.x + fx, y + 1.44 - b, this.pos.z + fz);
   };
   var fr = new T.Frustum(), pm = new T.Matrix4(), sph = new T.Sphere(), frT = -1; function inView(p) { var c = SR.R.camera; if (frT !== G.time) { frT = G.time; fr.setFromProjectionMatrix(pm.multiplyMatrices(c.projectionMatrix, pm.copy(c.matrixWorld).invert())); } sph.center.copy(p); sph.radius = 1.4; return fr.intersectsSphere(sph); } E.inView = inView;
   MP.dispose = function () { this.gone = true; drop(tokens, this); drop(bodies, this); if (this.cone) { F.drop(this.cone); F.drop(this.halo); this.cone = null; } if (this.a.rag) { SR.Rag.list = SR.Rag.list.filter(function (r) { return r !== this.a.rag; }, this); this.a.rag = null; } if (this.gun && this.gun.parent) this.gun.parent.remove(this.gun); this.a.dispose(); };
@@ -116,10 +155,10 @@
   };
   // off the tunnel's wall
   function rock(d, p) { var R = d.r + .04, c = W.caveD(p.x, p.z); if (c >= R || c < -2) return; var gx = W.caveD(p.x + .2, p.z) - W.caveD(p.x - .2, p.z), gz = W.caveD(p.x, p.z + .2) - W.caveD(p.x, p.z - .2), l = Math.hypot(gx, gz) || 1e-6; gx /= l; gz /= l; p.x += gx * (R - c); p.z += gz * (R - c); var vn = d.v.x * gx + d.v.z * gz; if (vn < 0) { d.v.x -= gx * vn * 1.35; d.v.z -= gz * vn * 1.35; if (vn < -3) snd('clank', p, { vol: Math.min(.6, -vn * .05) }); } }
-  E.clearLoose = function () { E.cast = {}; loose.forEach(kill); loose.length = 0; bodies.length = 0; tokens.length = 0; };
+  E.clearLoose = function () { E.cast = {}; loose.forEach(kill); loose.length = 0; bodies.length = 0; tokens.length = 0; ropes.length = 0; };
 
   // ================================================================== the head: a fight
-  var _cv = [], MAXSHOOT = { easy: 2, normal: 3, hard: 5 };
+  var _cv = [], MAXSHOOT = { easy: 2, normal: 3, hard: 4 };
   function sees(m, P) { return W.los(m.pos.x, m.pos.y + 1.45 - .5 * m.crouch, m.pos.z, P.cpos.x, P.cpos.y + .3, P.cpos.z); } E.sees = sees;
   function spot(m, P) { // somewhere to shoot from: in range, in sight, near, behind something, not on top of a friend
     var best = null, bs = -1e9, R = m.D.range, cov = W.coverPts && W.coverPts.length ? W.coverNear(m.pos.x, m.pos.z, 16, _cv) : [], a0 = Math.atan2(m.pos.x - P.pos.x, m.pos.z - P.pos.z);

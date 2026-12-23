@@ -114,7 +114,7 @@
       return [['foreman', 421.2, 709.9, PI, 'wrench'], ['lampman', 416.4, 705.4, 2.9], ['lampman', 424.6, 705.2, -2.9], ['hand', 427.6, 709.0, -2.2], ['lampman', 412.8, 708.6, 2.4], ['hand', 417.6, 711.6, 2.8]].map(function (g) { var m = man(g[0], [g[1], 3.2, g[2], g[3]], { hush: true, weapon: g[4], lampLen: 9, hp: 18 }); m.ghost = true; m.lockMax = 1; m.watch = P.pos; return m; });
     }
     function* quay() {
-      var six = strung(), c = sheers, cage = function () { return P4.copy(c.p).setY(c.p.y + 1.2); };
+      town(); var six = strung(), c = sheers, cage = function () { return P4.copy(c.p).setY(c.p.y + 1.2); };
       yield* scene(function* () {
         P.god = true; P.frozen = true; SR.fade(0, .5); drift(vec(441, 2.6, 668), vec(436, 8, 672), vec(420, 13, 694), vec(420, 19.5, 691), 6.5, 44); SR.Hud.card('Chapter 4', 'False Light', 5); yield 1.2; yield say('c4_01'); yield .2; shot(vec(424.6, 20.6, 684.6), function () { return c.at(0, 1.35, 0, P1).clone(); }, 34); yield say('c4_02'); yield .2;
         P.frozen = false; P.place(150, 78, 20, .335); Cam.snap(.335, -.08); P.auto = { x: 0, y: 1, sprint: 1 }; P.S.liftT = 0; shot(function () { return P0.set(P.cpos.x + 3.4, P.cpos.y - .5, P.cpos.z + 5.2); }, function () { return P1.set(P.cpos.x, P.cpos.y + .1, P.cpos.z); }, 46); yield 1.4;
@@ -174,15 +174,20 @@
     }
 
     // ================================================================ 1  the square
+    // the ten in the square and on its roofs. They are there before the player has got to the quay: you can see them from the air
+    var ten = null; function town() {
+      var a = { x0: 412, x1: 460, z0: 716, z1: 752 }; ten = [['lampman', 'sq0'], ['hand', 'sq1'], ['stoker', 'sq2'], ['lampman', 'sq3'], ['hand', 'sq4'], ['lampman', 'sq5'], ['hand', 'sq6'], ['foreman', 'sq7'], ['lampman', 'roof1'], ['lampman', 'roof2']].map(function (q) { var s = S(q[1]), roof = /roof/.test(q[1]); return man(q[0], s, { hush: true, area: roof ? { x0: s[0] - 1, x1: s[0] + 1, z0: s[2] - 1, z1: s[2] + 1 } : a }); });
+    }
     function* square() {
-      var a = { x0: 412, x1: 460, z0: 716, z1: 752 }, first = [['lampman', 'sq0'], ['hand', 'sq1'], ['stoker', 'sq2'], ['lampman', 'sq3'], ['hand', 'sq4'], ['lampman', 'sq5'], ['hand', 'sq6'], ['foreman', 'sq7'], ['lampman', 'roof1'], ['lampman', 'roof2']].map(function (q) { var s = S(q[1]), roof = /roof/.test(q[1]); return man(q[0], s, { hush: true, area: roof ? { x0: s[0] - 1, x1: s[0] + 1, z0: s[2] - 1, z1: s[2] + 1 } : a }); });
+      if (!ten) town(); var first = ten;
       var c = sp('square', 1.5), wake = function () { first.forEach(function (m) { m.o.hush = false; }); }; goal('Clear the square', c, { n: { n: 0, of: 10 } }); music('fight'); heat(.6); SR.Hud.tip('Everything you have got: {fire}, {aim}, {sprat}, {melee}', 9); var hurt = false; first.forEach(function (m) { m.onHurt = function () { hurt = true; }; });
       yield function () { return hurt || near(c, 34); }; wake(); SR.Hud.unmark('goal'); if (first[7].alive) SR.emit('bark', first[7], 'fight'); yield until(function () { return first; }, 3, 'Clear the square', 10);
       // and the rest of them, up from the quay and down off the hill, with lanterns over their heads
       var more = [['lampman', [358, null, 712, HPI]], ['hand', [362, null, 709, HPI]], ['stoker', [366, null, 713, HPI]], ['lampman', [506, null, 713, -HPI]], ['hand', [503, null, 709, -HPI]], ['hand', [508, null, 706, -HPI]], ['lampman', S('roof3')], ['lampman', S('roof0')]].map(function (q) { var s = q[1], roof = s[1] > 6; return man(q[0], s, { area: roof ? { x0: s[0] - 1, x1: s[0] + 1, z0: s[2] - 1, z1: s[2] + 1 } : null }); }); swarm(3, 50); say('x_multi1', { soft: 1 }); heat(1);
       var every = first.concat(more), w = wisps.slice(); yield until(function () { return every.concat(w); }, 0, 'Clear the square', every.length + w.length); K.unmark(); SR.slow(.25, .7); goal(null); heat(0); yield 1.6; SR.Menu.checkpoint(2);
     }
-    function swarm(n, r) { var a = Math.random() * 6; for (var i = 0; i < n; i++) { a += 6.28 / n; wisps.push(SR.Foes.wisp(P.pos.x + Math.sin(a) * r, Math.max(24, P.pos.y + M.rnd(10, 26)), P.pos.z + Math.cos(a) * r, {})); } }
+    // wisps, down out of the cloud
+    function swarm(n, r) { var a = Math.random() * 6; for (var i = 0; i < n; i++) { a += 6.28 / n; wisps.push(SR.Foes.wisp(P.pos.x + Math.sin(a) * r * 1.6, Math.max(24, P.pos.y) + M.rnd(75, 100), P.pos.z + Math.cos(a) * r * 1.6, {})); } }
 
     // ================================================================ 2  gunboats
     var RING = [[352, 520], [418, 470], [498, 508], [470, 566], [418, 548], [366, 566]];

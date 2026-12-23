@@ -191,7 +191,7 @@
 
     // ---------------------------------------------------------------- being hit
     P.hurt = function (dmg, h) {
-      if (P.dead || P.safe > 0 || P.god) return; dmg *= SR.diff().hurt * (S.beam > 0 ? .5 : 1); P.hp -= dmg; P.hurtT = 0; SR.R.hurt = Math.min(1, SR.R.hurt + dmg / 45); Cam.shake(Math.min(.5, dmg / 40)); if (h && h.dir) { Cam.kick(-.01, 0, (h.dir.x * Cam.right.x + h.dir.z * Cam.right.z) * -.03); if (h.force && dmg > 12) P.vel.addScaledVector(h.dir, h.force * .8); if (h.at) F.sparks(P.cpos.x - h.dir.x * .4, P.cpos.y + M.rnd(-.3, .5), P.cpos.z - h.dir.z * .4, -h.dir.x, .3, -h.dir.z, 5); } A().play('hurt', { vol: Math.min(1, .3 + dmg / 30) }); SR.haptic('hurt', dmg / 20); SR.emit('hurt', dmg, h); suit.shake = 1;
+      if (P.dead || P.safe > 0 || P.god) return; dmg *= SR.diff().hurt * SR.ease() * (S.beam > 0 ? .5 : 1); P.hp -= dmg; P.hurtT = 0; SR.R.hurt = Math.min(1, SR.R.hurt + dmg / 45); Cam.shake(Math.min(.5, dmg / 40)); if (h && h.dir) { Cam.kick(-.01, 0, (h.dir.x * Cam.right.x + h.dir.z * Cam.right.z) * -.03); if (h.force && dmg > 12) P.vel.addScaledVector(h.dir, h.force * .8); if (h.at) F.sparks(P.cpos.x - h.dir.x * .4, P.cpos.y + M.rnd(-.3, .5), P.cpos.z - h.dir.z * .4, -h.dir.x, .3, -h.dir.z, 5); } A().play('hurt', { vol: Math.min(1, .3 + dmg / 30) }); SR.haptic('hurt', dmg / 20); SR.emit('hurt', dmg, h); suit.shake = 1;
       if (P.hp <= 0) { P.hp = 0; P.dead = true; S.fell = false; S.beam = S.storm = 0; S.lunge = null; setMode('air'); P.vel.y = Math.max(P.vel.y, 3); F.boom(P.cpos, 3, { noMark: true }); A().play('down'); SR.emit('playerDown'); }
     };
     // thrown: a fist the size of a van has things to say about where you were going

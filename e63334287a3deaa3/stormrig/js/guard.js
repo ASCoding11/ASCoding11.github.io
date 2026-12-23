@@ -13,7 +13,7 @@
   Gd.sight = function (m, P) {
     if (P.dead || P.unseen || Gd.calm) return 0; var dx = P.pos.x - m.pos.x, dz = P.pos.z - m.pos.z, d = Math.hypot(dx, dz), dy = P.pos.y - m.pos.y; if (d > 24 || Math.abs(dy) > 5) return 0;
     var lk = m.yaw + (m.lookA || 0), a = Math.abs(M.wrap(Math.atan2(dx, dz) - lk)), half = d < 2.2 ? 1.9 : 1.02; if (a > half) return 0; var lit = P.lit, R = (2.6 + 15 * lit) * (P.crouch ? .72 : 1) * (P.spd > 3 ? 1.25 : P.spd < .2 ? .85 : 1) * (m.o.sight || 1) * (m.gm === 'look' ? 1.25 : m.gm === 'chase' ? 1.8 : 1); if (d > R) return 0;
-    var hy = P.crouch ? .75 : 1.45; if (!W.los(m.pos.x, m.pos.y + 1.62, m.pos.z, P.pos.x, P.pos.y + hy, P.pos.z)) return 0; var near = 1 - d / R; return (.24 + 2.7 * near * near) * (a > .7 ? .5 : 1) * SR.diff().acc / SR.diff().react * (d < 1.6 ? 3 : 1);
+    var hy = P.crouch ? .75 : 1.45; if (!W.los(m.pos.x, m.pos.y + 1.62, m.pos.z, P.pos.x, P.pos.y + hy, P.pos.z)) return 0; var near = 1 - d / R; return (.24 + 2.7 * near * near) * (a > .7 ? .5 : 1) * SR.diff().acc / SR.diff().react * SR.ease() * (d < 1.6 ? 3 : 1);
   };
   function goto(m, x, z, sp, near) { return m.go(x, z, sp, near); }
   function set(m, g) { if (m.gm === g) return; m.gm = g; m.gt = 0; }

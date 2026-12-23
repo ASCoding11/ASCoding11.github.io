@@ -619,17 +619,19 @@
 
   // ------------------------------------------------------------------ per frame
   AP.update = function (dt) {
-    if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
-    // ---- LOD by camera distance
-    var cam = SR.R && SR.R.camera;
+    // ---- LOD by camera distance (somebody thrown or lying there: where the body is, and a little sooner)
+    var cam = SR.R && SR.R.camera, rg = this.rag;
     if (cam) {
-      var d = cam.position.distanceTo(this.root.position), L = SR.R.q ? SR.R.q.lod : C.lod;
+      var d = cam.position.distanceTo(rg ? rg.p.pelvis : this.root.position) * (rg ? 1.5 : 1), L = SR.R.q ? SR.R.q.lod : C.lod;
       var lvl = d < L[0] || this.isPlayer ? 0 : d < L[1] ? 1 : 2;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
         this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
         if (this.onLod) this.onLod(lvl);
       }
+    }
+    if (rg) { if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
+    if (cam) {
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
       // far actors update every other frame

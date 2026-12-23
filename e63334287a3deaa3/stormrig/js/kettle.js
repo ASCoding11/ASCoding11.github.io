@@ -9,7 +9,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, M = SR.M, G = SR.G, W = SR.W, F = SR.FX, Cam = SR.Cam, C = SR.Combat, V3 = T.Vector3, Q4 = T.Quaternion, TK = SR.TUNING.kettle;
+  var T = THREE, M = SR.M, G = SR.G, W = SR.W, F = SR.FX, Cam = SR.Cam, C = SR.Combat, V3 = T.Vector3, Q4 = T.Quaternion, TK = SR.TUNING.kettle, PLATE = { bullet: .55, flame: .6, blow: .8 };   // boiler plate: it is slow and cannot step aside, so it has to stand a lot
   var v0 = new V3(), v1 = new V3(), v2 = new V3(), v3 = new V3(), d1 = new V3(), q0 = new Q4(), q1 = new Q4(), q2 = new Q4(), UP = new V3(0, 1, 0);
   var NOA = { play: function () {}, at: function () {}, loop: function () { return { set: function () {}, stop: function () {} }; } }, A = function () { return SR.Audio || NOA; };
 
@@ -112,7 +112,7 @@
     // a lever they had not found yet: from here on it works
     P.give = function (n) { P.can[n] = true; };
     P.hurt = function (dmg, h) {
-      if (P.dead || P.safe > 0 || P.god) return; dmg *= SR.diff().hurt * .8 * (S.chg > 0 ? .5 : 1) * (h && h.kind === 'bullet' ? .55 : 1); if (h && h.kind === 'blow') P.safe = .8; P.hp -= dmg; P.hurtT = 0; gain(.012); SR.R.hurt = Math.min(1, SR.R.hurt + dmg / 60); Cam.shake(Math.min(.4, dmg / 60)); if (h && h.dir) { Cam.kick(-.006, 0, (h.dir.x * Cam.right.x + h.dir.z * Cam.right.z) * -.02); F.sparks(P.cpos.x - h.dir.x * .5, P.cpos.y + M.rnd(-.4, .5), P.cpos.z - h.dir.z * .5, -h.dir.x, .3, -h.dir.z, 6); if (dmg > 30) { S.stun = .35; P.vel.addScaledVector(h.dir, 6); } } A().play(dmg > 14 ? 'hurt' : 'clank', { vol: Math.min(1, .3 + dmg / 40) }); SR.haptic('hurt', dmg / 30); SR.emit('hurt', dmg, h);
+      if (P.dead || P.safe > 0 || P.god) return; dmg *= Math.min(1.25, SR.diff().hurt) * SR.ease() * .8 * (S.chg > 0 ? .5 : 1) * (h && PLATE[h.kind] || 1); if (h && h.kind === 'blow') P.safe = .8; P.hp -= dmg; P.hurtT = 0; gain(.012); SR.R.hurt = Math.min(1, SR.R.hurt + dmg / 60); Cam.shake(Math.min(.4, dmg / 60)); if (h && h.dir) { Cam.kick(-.006, 0, (h.dir.x * Cam.right.x + h.dir.z * Cam.right.z) * -.02); F.sparks(P.cpos.x - h.dir.x * .5, P.cpos.y + M.rnd(-.4, .5), P.cpos.z - h.dir.z * .5, -h.dir.x, .3, -h.dir.z, 6); if (dmg > 30) { S.stun = .35; P.vel.addScaledVector(h.dir, 6); } } A().play(dmg > 14 ? 'hurt' : 'clank', { vol: Math.min(1, .3 + dmg / 40) }); SR.haptic('hurt', dmg / 30); SR.emit('hurt', dmg, h);
       if (P.hp <= 0) { P.hp = 0; P.dead = true; S.chg = 0; drop(); steamOut(P.cpos.x, P.cpos.y + .4, P.cpos.z, 0, 4, 0, 24, 1.8); A().play('down'); SR.emit('playerDown'); }
     };
     P.revive = function () { P.dead = false; P.hp = P.hpMax; P.steam = 1; P.safe = 2; S.down = false; };
