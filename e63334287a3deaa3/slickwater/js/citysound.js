@@ -38,7 +38,7 @@
     F.water = Math.max(w > 4 ? 0.35 : 0, near_);
     // the highway along the river
     F.drive = 0; if (R && R.near && (F.water > 0.1 || x > 1500 || x < -900)) { L = R.near(x, z, 110); for (i = 0; i < L.length; i++) if (ROAD.test(L[i].e.name || '')) F.drive = Math.max(F.drive, 1 - sm(12, 110, Math.sqrt(L[i].d2))); F.drive *= 0.35 + 0.65 * Math.min(1, day(h, 2)); }
-    F.high = sm(18, 90, y); F.under = A.under(x, y, z) ? 1 : 0; if (F.cables) P = 0; F.kind = A.indoor || y < -4 ? S.known(x, y, z) : null; F.room = F.kind === 'station' ? 'tunnel' : A.indoor ? (F.kind || A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(75, 150, Math.hypot(x - 458, z - 5628));          // (the memorial at the World Trade Center: the city steps back there)
+    F.high = sm(18, 90, y); sign(F); if (F.sign && F.inPark < 0.5) { P *= F.sign.k[0]; T *= F.sign.k[1]; } F.under = A.under(x, y, z) ? 1 : 0; if (F.cables) P = 0; F.kind = A.indoor || y < -4 ? S.known(x, y, z) : null; F.room = F.kind === 'station' ? 'tunnel' : A.indoor ? (F.kind || A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(75, 150, Math.hypot(x - 458, z - 5628));          // (the memorial at the World Trade Center: the city steps back there)
     F.people = Math.max(P * day(h, 1), late * 0.62) * (1 - F.rain * 0.65) * (1 - F.inPark * 0.75) * (1 - fear); F.cars = T * day(h, 2) * (1 - F.inPark * 0.8); S.last = F; return F;
   };
   function hump(h, at, wide) { var d = Math.abs(h - at); return d >= wide ? 0 : 0.5 + 0.5 * Math.cos(Math.PI * d / wide); }
@@ -46,6 +46,34 @@
   // district -> [whose it is (also which passers-by: js/passers.js), how much of a market]
   var AIR = S.AIR = { 'Chinatown': ['china', 1], 'Little Italy': ['china', 0.35], 'Financial District': ['bankers'], 'Seaport': ['bankers'], 'The Battery': ['bankers'], 'Battery Park City': ['bankers'], 'Civic Center': ['bankers'], 'Midtown': ['office'], 'Midtown East': ['office'], 'Midtown South': ['office'], 'Garment District': ['office'], 'Murray Hill': ['office'], 'Flatiron District': ['office'], 'Hudson Yards': ['office'], 'Theater District': ['times'], "Hell's Kitchen": ['times'],
     'West Village': ['village'], 'Greenwich Village': ['village'], 'SoHo': ['village'], 'Nolita': ['village'], 'Union Square': ['village'], 'Meatpacking District': ['village'], 'Chelsea': ['village'], 'Hudson Square': ['village'], 'Tribeca': ['village'], 'Lower East Side': ['les'], 'East Village': ['les'], 'Alphabet City': ['les'], 'Two Bridges': ['les'], 'Central Park': ['park'], 'Upper East Side': ['uptown'], 'Upper West Side': ['uptown'], 'East Harlem': ['uptown'], 'Gramercy': ['uptown'], 'Kips Bay': ['uptown'] };
+  // What tells one neighborhood from the next (tests/soundmap.js: without this twenty of thirty-one were the same street). [people, cars]: more or fewer than its corner of the map has;
+  // beds: [background, from hour, to hour, how loud]; now: [sound, times an hour, from, to, how near, how far, loudness].
+  var SIGN = S.SIGN = {
+    "Hell's Kitchen": { k: [1.2, 1.1], beds: [['bar', 18, 1, 0.34]], now: [['siren.near', 16, 0, 24, 80, 170, 0.5], ['airbrake', 150, 6, 22, 15, 50, 0.4], ['glasses', 160, 17.5, 1, 6, 15, 0.3]] },                                       // (Ninth Avenue's tables, the bus ramps, the firehouse)
+    'Hudson Yards': { k: [0.7, 0.8], beds: [['wind', 0, 24, 0.42]], now: [['hammer', 90, 7, 17, 60, 130, 0.6], ['clang.big', 34, 17, 7, 70, 160, 0.35]] },                                                                                        // (towers going up, wind between them, the train yard at night)
+    Chelsea: { k: [0.9, 0.7], beds: [['bar', 20, 2, 0.24]], now: [['dog', 90, 7, 20, 12, 40, 0.35], ['bikebell', 60, 9, 21, 8, 25, 0.3], ['step.heel', 130, 20, 4, 5, 15, 0.15], ['glasses', 60, 20, 2, 8, 18, 0.25]] },
+    'West Village': { k: [0.8, 0.45], beds: [['birds', 5, 19, 0.4]], now: [['bikebell', 70, 8, 22, 8, 25, 0.3], ['glasses', 100, 11, 1, 7, 16, 0.26], ['bell.small', 8, 9, 19, 90, 180, 0.3]] },
+    'Meatpacking District': { k: [1, 0.6], beds: [['shoes', 11, 20, 0.2], ['bar', 21, 4, 0.28]], now: [['rolldown', 40, 5, 12, 25, 60, 0.35], ['step.heel', 260, 19, 4, 4, 14, 0.16]] },
+    'Hudson Square': { k: [0.6, 1.3], beds: [], now: [['horn', 170, 7, 21, 25, 80, 0.4], ['truck', 80, 6, 24, 30, 80, 0.4], ['truck', 34, 0, 6, 30, 80, 0.4]] },                                                                                  // (everybody waits for the Holland Tunnel)
+    Tribeca: { k: [0.6, 0.4], beds: [['birds', 6, 19, 0.2]], now: [['rolldown', 46, 7, 18, 25, 60, 0.35], ['kids', 40, 12, 17, 30, 60, 0.4], ['drip', 160, 19, 6, 4, 12, 0.22], ['pipe', 14, 19, 6, 20, 45, 0.18]] },
+    Midtown: { k: [1.1, 1.15], beds: [], now: [['horn', 90, 7, 21, 20, 70, 0.4], ['siren.near', 10, 0, 24, 90, 180, 0.5], ['truck', 60, 21, 6, 30, 80, 0.35]] }, 'Theater District': { k: [1.2, 0.9], beds: [['bar', 17, 1, 0.2]], now: [['hoof', 40, 10, 24, 14, 30, 0.35]] },
+    'Garment District': { k: [0.9, 0.7], beds: [], now: [['rack', 190, 7, 18.5, 6, 24, 0.4], ['rolldown', 50, 7, 20, 20, 55, 0.35], ['truck', 60, 20, 6, 25, 70, 0.4]] },
+    'Greenwich Village': { k: [1, 0.6], beds: [['bar', 20, 3, 0.2]], now: [['skate', 40, 11, 23, 10, 30, 0.35], ['chess', 260, 10, 21, 4, 10, 0.3]] }, SoHo: { k: [1.15, 0.5], beds: [['shoes', 10.5, 20, 0.42]], now: [['step.heel', 240, 10, 23, 4, 14, 0.16], ['rolldown', 40, 19, 23.5, 20, 50, 0.4], ['glasses', 70, 19, 1, 8, 18, 0.25]] },
+    'Midtown South': { k: [1, 1.1], beds: [], now: [['airbrake', 170, 6, 23, 14, 45, 0.4], ['rack', 70, 8, 18, 8, 28, 0.35], ['backing', 40, 22, 6, 30, 70, 0.35]] }, 'Flatiron District': { k: [1.1, 0.8], beds: [['shoes', 8, 19, 0.28], ['bar', 18, 1, 0.3]], now: [['bikebell', 110, 8, 20, 8, 25, 0.3]] },
+    'Union Square': { k: [1.2, 0.8], beds: [['market', 8, 18, 0.5, 'market']], now: [['skate', 170, 10, 24, 6, 26, 0.4], ['chess', 160, 10, 20, 5, 12, 0.3]] },                                                                                  // (the farmers come on Monday, Wednesday, Friday and Saturday)
+    'Financial District': { k: [1, 1], beds: [['shoes', 11.5, 14, 0.4]], now: [['hammer', 50, 8, 16, 60, 130, 0.5]] }, 'The Battery': { k: [0.8, 0.6], beds: [['birds', 6, 19, 0.25]], now: [['gull', 200, 5, 21, 15, 60, 0.4], ['halyard', 60, 19, 6, 20, 50, 0.3]] },
+    'Battery Park City': { k: [0.8, 0.5], beds: [], now: [['bikebell', 50, 8, 21, 8, 25, 0.28], ['halyard', 80, 0, 24, 15, 45, 0.3]] }, 'Civic Center': { k: [0.9, 1], beds: [], now: [['siren.near', 24, 0, 24, 60, 150, 0.5], ['peal', 5, 12, 15, 60, 90, 0.35], ['flap', 120, 8, 18, 6, 18, 0.18]] },
+    'Murray Hill': { k: [0.9, 0.8], beds: [['bar', 19, 3, 0.36]], now: [['dog', 70, 7, 11, 12, 40, 0.35], ['dog', 40, 11, 24, 12, 40, 0.35], ['horn', 80, 11, 20, 30, 90, 0.35]] },                                                                // (the bars of Third Avenue, the queue for the Midtown Tunnel)
+    Gramercy: { k: [0.45, 0.35], beds: [['birds', 5, 20, 0.6]], now: [['bell.small', 14, 8, 20, 60, 140, 0.35], ['dog', 34, 18, 24, 20, 55, 0.3]] }, 'Midtown East': { k: [0.8, 1], beds: [], now: [['flag', 160, 0, 24, 10, 30, 0.35], ['hammer', 60, 8, 17, 60, 130, 0.55]] },        // (a hundred and ninety-three flags, and something always being built)
+    'East Village': { k: [1.1, 0.7], beds: [['bar', 18, 4, 0.44]], now: [['motorbike', 60, 10, 3, 25, 80, 0.4], ['skate', 60, 11, 24, 8, 28, 0.35], ['glasses', 120, 18, 3, 6, 15, 0.28]] }, Nolita: { k: [1, 0.35], beds: [['bar', 10, 16, 0.14]], now: [['glasses', 210, 8, 22, 5, 14, 0.3], ['bikebell', 60, 8, 22, 8, 22, 0.28], ['rolldown', 60, 21, 24, 15, 45, 0.35], ['peal', 5, 11, 14, 60, 90, 0.3]] },
+    'Little Italy': { k: [1, 0.4], beds: [['bar', 11, 24, 0.42]], now: [['glasses', 170, 11, 24, 5, 14, 0.3], ['chair', 60, 11, 24, 6, 16, 0.3]] }, 'Kips Bay': { k: [0.7, 0.8], beds: [], now: [['siren.near', 40, 0, 24, 60, 150, 0.5]] },                    // (Bellevue Hospital)
+    Seaport: { k: [0.9, 0.4], beds: [['bar', 17, 23.5, 0.2]], now: [['gull', 150, 5, 21, 15, 60, 0.4], ['creak', 60, 0, 24, 20, 50, 0.35], ['halyard', 120, 0, 24, 15, 45, 0.32]] }, Chinatown: { k: [1.1, 0.6], beds: [], now: [['rolldown', 60, 18, 24, 15, 45, 0.4], ['can', 60, 20, 3, 15, 40, 0.3], ['bikebell', 60, 9, 23, 7, 22, 0.3]] },
+    'Lower East Side': { k: [1.1, 0.8], beds: [['bar', 21, 4, 0.26]], now: [['rolldown', 70, 8, 12, 20, 50, 0.4], ['rolldown', 34, 12, 23, 20, 50, 0.4], ['bikebell', 90, 9, 24, 8, 25, 0.3], ['can', 40, 22, 5, 15, 40, 0.3]] }, 'Two Bridges': { k: [0.8, 0.6], beds: [], now: [['ball', 110, 9, 24, 20, 45, 0.4], ['dog', 24, 19, 2, 15, 45, 0.35], ['gull', 40, 6, 19, 30, 80, 0.3]] },
+    'Alphabet City': { k: [0.8, 0.5], beds: [['birds', 5, 20, 0.55]], now: [['ball', 60, 10, 21, 25, 50, 0.35], ['motorbike', 50, 19, 3, 25, 80, 0.4], ['dog', 60, 17, 2, 15, 45, 0.35], ['skate', 40, 10, 24, 10, 30, 0.3]] }
+  }, PLACE = { rolldown: 1, kids: 1, hoof: 1, chess: 1, 'bell.small': 1, peal: 1, gull: 1, creak: 1, halyard: 1 }, sg = { bar: 0 };      // (PLACE: js/placesound.js looks after their files)
+  function within(h, a, b) { return a <= b ? h >= a && h < b : h >= a || h < b; }
+  // how loud each of its backgrounds is just now, coming up and going down over half an hour
+  function sign(f) { var q = SIGN[f.zone], i, b, h = f.h; for (i in sg) sg[i] = 0; f.sign = q || null; if (!q) return; for (i = 0; i < q.beds.length; i++) { b = q.beds[i]; if (b[4] === 'market' && !(RP.Clock && { 1: 1, 3: 1, 5: 1, 6: 1 }[RP.Clock.day % 7])) continue; if (b[1] === 0 && b[2] === 24) sg[b[0]] = b[3]; else if (within(h, b[1], b[2])) sg[b[0]] = b[3] * Math.min(1, 0.15 + Math.min((h - b[1] + 24) % 24, (b[2] - h + 24) % 24) * 2); } }
   // rooms people know, by what they are called (RP.Rooms' id, or the name of an indoor zone in RP.W): which echo (RP.Audio SPACE), which background, and what is heard now and then:
   // [clip, how many an hour, how near, how far, loudness]
   var KNOWN = S.KNOWN = [
@@ -84,9 +112,9 @@
   }
   function mix(x, y, z) {
     var f = S.scene(x, y, z), i, k, v, r = S.room, out = f.room === 'tunnel' ? 0 : f.room ? 0.2 : f.car ? 0.32 : 1; muffle = f.room ? 0.25 : f.car ? 0.45 : 1; out *= 1 - f.solemn * 0.7;
-    for (i = 0; i < OUT.length; i++) { k = OUT[i]; v = S.on ? BEDS[k](f) * out : 0; if (k === 'rain' && f.car) v *= 1.3; S.now[k] = v; set(k, v); }
+    for (i = 0; i < OUT.length; i++) { k = OUT[i]; v = S.on ? BEDS[k](f) : 0; if (S.on && sg[k]) v = Math.max(v, sg[k] * (1 - f.rain * 0.6) * (k === 'wind' ? 1 : 1 - f.high)); v *= out; if (k === 'rain' && f.car) v *= 1.3; S.now[k] = v; set(k, v); }
     for (i = 0; i < IN.length; i++) { k = IN[i]; v = S.on && !(r && r[k] != null) ? INSIDE[k](f) : 0; if (r && r[k] != null) v = r[k]; S.now[k] = v; set(k, v); }
-    for (i = OUT.length + IN.length; i < ALL.length; i++) { k = ALL[i]; v = S.on && f.room && (r ? r[k] : room && room.bed[k]) || 0; S.now[k] = v; set(k, v); }
+    for (i = OUT.length + IN.length; i < ALL.length; i++) { k = ALL[i]; v = S.on && (f.room ? r ? r[k] : room && room.bed[k] : k === 'bar' ? sg.bar * (1 - f.rain * 0.8) * (1 - f.high) * out : 0) || 0; S.now[k] = v; set(k, v); }
   }
 
   // ------------------------------------------------------------------ events: name, how many an hour of play (at most), when, [nearest, farthest], loudness, options
@@ -104,6 +132,11 @@
     if (!(S.hush > 0)) for (i = 0; i < EVENTS.length; i++) {
       e = EVENTS[i]; if (e === last && e[1] < 60 || Math.random() > e[1] / 3600 * e[2](f) * (STREET[e[0]] ? f.cables ? 0 : 1 - f.high : 1 - f.high * 0.4) * dt) continue; last = e; a = Math.random() * 6.283; d = e[3] + Math.random() * (e[4] - e[3]); _p.x = x + Math.cos(a) * d; _p.z = z + Math.sin(a) * d; _p.y = e[0] === 'plane' || e[0] === 'heli' ? Math.max(y, 0) + 180 : f.high > 0.2 ? 2 : y + (e[0] === 'flap' || e[0] === 'bird' ? 6 : 2);
       if (A.play(e[0], { pos: _p, gain: e[5] * (f.room ? 0.35 : f.car ? 0.6 : 1), bus: 'amb', ref: Math.max(8, e[3] * 0.7), roll: 0.8, far: 1000, rev: 0.6, prio: 0, wall: false, lp: f.room ? 900 : 0, vary: e[0] === 'horn' ? 0.12 : 0.05 })) { S.events++; S.hush = 1.2; } break;
+    }
+    if (f.sign && !(S.hush > 0) && !f.room && f.high < 0.3) for (i = 0, a = Math.floor(Math.random() * 9); i < f.sign.now.length; i++) {
+      e = f.sign.now[(i + a) % f.sign.now.length]; if (!within(f.h, e[2], e[3]) && !(e[2] === 0 && e[3] === 24) || Math.random() > e[1] / 3600 * dt * (f.rain > 0.4 && !/siren|horn|truck|airbrake|drip/.test(e[0]) ? 0.3 : 1)) continue; if (PLACE[e[0]] && RP.PlaceSound && !RP.PlaceSound.ready(e[0])) continue;
+      a = Math.random() * 6.283; d = e[4] + Math.random() * (e[5] - e[4]); _p.x = x + Math.cos(a) * d; _p.z = z + Math.sin(a) * d; _p.y = e[0] === 'flag' || e[0] === 'peal' || e[0] === 'bell.small' ? 14 : e[0] === 'step.heel' ? 0.1 : 1.4;
+      if (A.play(e[0], { pos: _p, gain: e[6] * (f.car ? 0.6 : 1), bus: 'amb', ref: Math.max(3, e[4] * 0.7), roll: 0.9, far: 400, rev: 0.6, prio: 0, wall: false, vary: 0.06 })) { S.events++; S.hush = e[0] === 'step.heel' || e[0] === 'chess' ? 0.5 : 1.2; } break;
     }
     trains(f, x, y, z, dt);
   }
