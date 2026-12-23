@@ -135,6 +135,7 @@
   }
 
   // ================================================================== 5  THE EYE
+  K.tower = Tower;   // patrol has one of them running again
   Lv[5] = function () {
     var P, wall = null, road = null, junk = null, posts = null, cloud = null, strikes = K.strikes(), towers = [], guards = [], b = null, fleet = [], glow = null, vane = null, crew = [], boat = null, where = 'sea', next = 0, bolt = 0, tubeT = 0, tube = false, stat = { ko: 0, down: 0, junk: 0, t0: 0 }, said = {}, shell = [], call = 0, last5 = 0;
     var L = Lv._coast({ begin: begin, step: step, draw: draw, end: end, nav: false, level: { atmos: 'storm', storm: true, people: ['kit', 'morwenna', 'vane', 'tamsin', 'denzil', 'jago', 'hand', 'lampman'], rigs: ['kittiwake', 'kettle', 'wisp', 'gunboat', 'props', 'breakwater'] } });

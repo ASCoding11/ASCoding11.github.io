@@ -126,7 +126,7 @@
   F.trail = function (o) {
     var n = o.n || 26, t = { P: new Float32Array(n * 3), B: new Float32Array(n), K: new Float32Array(n), c: 0, n: n, o: o, live: true, gap: o.gap || 0.02, last: -9, x: 0, y: 0, z: 0 };
     t.add = function (x, y, z, k) { // the newest point always sits on the thing itself; a new one is kept when the last is old enough
-      var keep = time - t.last > t.gap || !t.c; if (keep) { if (t.c >= n) { t.P.copyWithin(0, 3); t.B.copyWithin(0, 1); t.K.copyWithin(0, 1); t.c--; } t.c++; t.last = time; } var i = t.c - 1; t.P[i * 3] = x; t.P[i * 3 + 1] = y; t.P[i * 3 + 2] = z; t.B[i] = time; t.K[i] = k == null ? 1 : k; };
+      if (t.c && Math.abs(t.P[t.c * 3 - 3] - x) + Math.abs(t.P[t.c * 3 - 2] - y) + Math.abs(t.P[t.c * 3 - 1] - z) > 22) t.c = 0; var keep = time - t.last > t.gap || !t.c; if (keep) { if (t.c >= n) { t.P.copyWithin(0, 3); t.B.copyWithin(0, 1); t.K.copyWithin(0, 1); t.c--; } t.c++; t.last = time; } var i = t.c - 1; t.P[i * 3] = x; t.P[i * 3 + 1] = y; t.P[i * 3 + 2] = z; t.B[i] = time; t.K[i] = k == null ? 1 : k; };
     t.end = function () { t.live = false; }; t.cut = function () { t.c = 0; }; trails.push(t); return t;
   };
   function drawTrails() {

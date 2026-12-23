@@ -5,6 +5,10 @@
  *   st = SR.Build.statue('kittiwake', x, y, z, yaw, { body: true })     somebody standing in the frame
  *   su = SR.SuitUp(st) · yield su.play('feet' | 'legs' | 'hips' | 'waist' | 'chest' | 'pods' | 'arms' | 'helm', rate) · su.apart(rate): off again
  *   su.whole() everything on, now · su.end() · su.wide 0..1: how far the arms keep out of the way
+ *
+ * And the quick way (SR.SuitUp.trap): an iron frame with the plates already hung on it. The back half stands still and Kit steps
+ * back into it; the front half is on two doors that slam shut; the helmet comes over on a hood. About two seconds.
+ *   tr = SR.SuitUp.trap(st) · tr.shut(sec) (yield it) · tr.away(sec): the doors swing open and leave the suit on · tr.end()
  */
 (function () {
   'use strict';
@@ -87,5 +91,47 @@
     var keepD = st.draw; st.draw = function (al, dt) { keepD.call(st, al, dt); drawArms(Math.min(dt, 1 / 25)); };
     U.end = function () { if (U.over) return; U.over = 1; grp.removeFromParent(); junk.forEach(function (g) { g.dispose(); }); mat.dispose(); suit.build = keep; st.draw = keepD; };
     U.arms = arms; U.grp = grp; return U;
+  };
+
+  // ================================================================== the quick way
+  // which part of the frame a plate hangs on: 'b' the back rest, 'h' the hood, else a door: 1 on the body's left, -1 on its right
+  var BACK = /^(small\d|seat|back|spine|pod|vane|sprat|calf|flapin|flapout|boot)/, HOOD = /^(helm|brow|cheek|chin|collar)/, HX = .62, HZ = -.34, HY = 1.60, HB = -.26;
+  SR.SuitUp.trap = function (st, o) {
+    o = o || {}; var suit = st.suit, by = st.by, root = st.actor.root, K = SR.Levels.coast, bar = SR.Rig.bar, box = K.box, vec = function (x, y, z) { return new V3(x, y, z); }, AY = vec(0, 1, 0), AX = vec(1, 0, 0), tr = { open: 1, hood: 1, back: 1, on: {}, t: 0 }, grp = new T.Group(), side = {}, qj = new Q4(), qi = new Q4(), qw = new Q4(), p0 = vec(0, 0, 0), p1 = vec(0, 0, 0), sc = vec(1, 1, 1), hinge = { '1': vec(HX, 0, HZ), '-1': vec(-HX, 0, HZ) }, hoodP = vec(0, HY, HB), OPEN = 1.92, HOPEN = -2.05, w = { on: true };
+    suit.rig.plates.forEach(function (p, i) { var n = p.def.name, m = Array.isArray(p.def.mid) ? p.def.mid[0] : p.def.mid.x; side[n] = BACK.test(n) ? 'b' : HOOD.test(n) ? 'h' : m > .012 ? 1 : m < -.012 ? -1 : /core|belt|belly/.test(n) ? 1 : -1; });
+    // the frame: two posts bolted to the deck, a back rest between them, a ribbed door on each, and the hood
+    var fix = [], T1 = T.TorusGeometry; [1, -1].forEach(function (s) { fix.push(bar(vec(HX * s, 0, HZ), vec(HX * s, 2.12, HZ), .045, .045, 3, 10), box(.24, .05, .24, 9, HX * s, .03, HZ), box(.12, .10, .12, 2, HX * s, .42, HZ), box(.12, .10, .12, 2, HX * s, 1.12, HZ), box(.12, .10, .12, 2, HX * s, 1.78, HZ), bar(vec(HX * s, .10, HZ), vec(HX * s, 1.0, HZ - .62), .026, .026, 9, 7), box(.16, .04, .16, 9, HX * s, .03, HZ - .02)); });
+    fix.push(bar(vec(-HX, 2.08, HZ), vec(HX, 2.08, HZ), .045, .045, 3, 10), bar(vec(-HX, .30, HZ), vec(HX, .30, HZ), .035, .035, 9, 8), box(.30, 1.5, .05, 9, 0, 1.05, HZ - .10), box(.34, .10, .07, 2, 0, 1.62, HZ - .10), box(.34, .10, .07, 2, 0, .52, HZ - .10), bar(vec(0, 1.62, HZ - .10), vec(0, 2.08, HZ), .03, .03, 3, 8), [new T.CylinderGeometry(.07, .07, .34, 12), 12, 0, 2.08, HZ, 0, 0, Math.PI / 2, .3]);
+    grp.add(K.made(fix)); var doors = {}; [1, -1].forEach(function (s) {
+      var d = new T.Group(), l = [], R = .56; [[.34, .50], [.72, .56], [1.14, .60], [1.50, .56]].forEach(function (r, i) { var g = new T1(r[1], .021, 7, 18, 1.62); g.rotateX(Math.PI / 2); g.rotateY(s > 0 ? .12 : Math.PI - .12 + 1.62); l.push([g, i % 2 ? 3 : 2, -HX * s, r[0], -HZ, 0, 0, 0, .35]); });
+      // the ribs run round the body from the post to the breast bone; a rail ties their ends together
+      l.push(bar(vec(-HX * s + .06 * s, .30, -HZ + .53), vec(-HX * s + .06 * s, 1.54, -HZ + .57), .024, .024, 3, 8), bar(vec(0, .36, 0), vec(0, 1.52, 0), .062, .062, 9, 10)); [.34, .72, 1.14, 1.50].forEach(function (y, i) { l.push(bar(vec(0, y, 0), vec((-HX + [.50, .56, .60, .56][i] * .985) * s, y, -HZ - .06), .024, .024, 3, 7), box(.05, .07, .09, 10, (-HX + .10) * s, y, -HZ + .55)); });
+      d.add(K.made(l)); d.position.set(HX * s, 0, HZ); grp.add(d); doors[s] = d; });
+    var hd = new T.Group(); hd.add(K.made([bar(vec(-.20, 0, 0), vec(.20, 0, 0), .03, .03, 9, 8), bar(vec(-.17, 0, 0), vec(-.17, .34, .18), .018, .018, 3, 7), bar(vec(.17, 0, 0), vec(.17, .34, .18), .018, .018, 3, 7), bar(vec(-.17, .34, .18), vec(.17, .34, .18), .018, .018, 2, 7), box(.06, .05, .16, 2, 0, .34, .24)])); hd.position.copy(hoodP); grp.add(hd);
+    grp.position.set(st.pos.x, st.pos.y, st.pos.z); grp.rotation.y = root.rotation.y; SR.G.level.root.add(grp); tr.grp = grp;
+    // every plate at its own place on the frame: the frame's movement, seen from the joint that will carry it
+    function hang(p) {
+      var s = side[p.def.name], k = tr.on[s]; if (k) { return; } p.on = w.on; p.scale = 1; suit.jointM(p.joint).decompose(p1, qj, sc); qi.copy(qj).invert(); p0.copy(p.def.pivot).applyMatrix4(suit.jointM(p.joint));
+      if (s === 'b') { p0.z -= tr.step; qw.identity(); } else if (s === 'h') { p0.z -= tr.step; qw.setFromAxisAngle(AX, HOPEN * tr.hood); p0.sub(hoodP).applyQuaternion(qw).add(hoodP); } else { p0.z -= tr.step; qw.setFromAxisAngle(AY, OPEN * tr.open * s); p0.sub(hinge[s]).applyQuaternion(qw).add(hinge[s]); }
+      p.rot.copy(qi).multiply(qw).multiply(qj); p.pos.copy(p0).sub(p1).applyQuaternion(qi).sub(p.def.pivot);
+    }
+    tr.step = o.step == null ? .55 : o.step; var fwd = vec(Math.sin(root.rotation.y), 0, Math.cos(root.rotation.y));
+    var keep = suit.build; suit.build = function (su, dt) { if (keep) keep(su, dt); tr.t += dt; root.position.copy(st.pos).addScaledVector(fwd, tr.step); suit.rig.plates.forEach(hang); };
+    function place() { [1, -1].forEach(function (s) { doors[s].rotation.y = OPEN * tr.open * s; }); hd.rotation.x = HOPEN * tr.hood; }
+    var keepD = st.draw; st.draw = function (al, dt) { keepD.call(st, al, dt); place(); };
+    function lock(s) { tr.on[s] = 1; suit.rig.plates.forEach(function (p) { if (side[p.def.name] == s) { p.pos.set(0, 0, 0); p.rot.identity(); p.on = true; } }); }
+    function bang(list, k) { list.forEach(function (n) { var p = by[n]; if (!p) return; var m = p.def.midV || (p.def.midV = Array.isArray(p.def.mid) ? vec(0, 0, 0).fromArray(p.def.mid) : p.def.mid.clone()); suit.at(n, m, p0); suit.dirAt(n, p.def.out, p1); F.sparks(p0.x, p0.y, p0.z, p1.x, p1.y + .3, p1.z, Math.round(5 * k), { speed: 3.4 }); }); }
+    tr.shut = function (sec) {
+      var h = { done: false }; sec = sec || 1; SR.run(function* () {
+        var t = 0, s0 = tr.step, D = .42 * sec, snd = function (n, v, r) { if (SR.Audio) SR.Audio.at(n, st.pos, { vol: v, rate: r || 1 }); }; snd('suitSlide', .6, .8);
+        yield function (dt) { t += dt; tr.step = s0 * (1 - M.smooth(M.sat(t / D))); return t >= D; }; tr.step = 0; lock('b'); snd('suitClamp', .9, .9); snd('landS', .6, .8); st.actor.flinch(0, -1, .5); bang(['back_l', 'back_r', 'calf_l', 'calf_r'], 1); yield .14 * sec;
+        t = 0; D = .40 * sec; snd('gateRun', .5, 1.6); yield function (dt) { t += dt; tr.open = 1 - M.inCubic(M.sat(t / D)); return t >= D; }; tr.open = 0; lock(1); lock(-1); snd('gateShut', .9, 1.35); snd('suitClamp', 1, .75); st.actor.flinch(0, 1, .8); SR.Cam.shake(.30); SR.haptic('land'); bang(['chest_l', 'chest_r', 'thigh_l', 'thigh_r', 'fore_l', 'fore_r', 'shin_l', 'shin_r', 'belt', 'core'], 1.6); F.ring(p0.x, st.pos.y + .1, p0.z, .4, 2.6, .4, [.6, .57, .52], { look: 1, a: .4 }); for (var i = 0; i < 6; i++) F.steam(st.pos.x + M.rnd(-.4, .4), st.pos.y + M.rnd(.3, 1.4), st.pos.z + M.rnd(-.4, .4), p1.set(M.rnd(-2, 2), .6, M.rnd(-2, 2)), .3, .5); h.body = true; yield .22 * sec;
+        t = 0; D = .34 * sec; snd('suitSlide', .6, 1.2); yield function (dt) { t += dt; tr.hood = 1 - M.inCubic(M.sat(t / D)); return t >= D; }; tr.hood = 0; lock('h'); snd('helmDown', .9); snd('suitLock', .7, 1.1); st.actor.flinch(0, 1, .35); bang(['cheek_l', 'cheek_r', 'collar'], 1); h.done = true;
+      }, 'suitup'); return h;
+    };
+    tr.away = function (sec) { var h = { done: false }; SR.run(function* () { var t = 0, D = sec || .7; if (SR.Audio) SR.Audio.at('gateRun', st.pos, { vol: .5, rate: 1.3 }); yield function (dt) { t += dt; tr.open = M.smooth(M.sat(t / D)); tr.hood = tr.open; return t >= D; }; h.done = true; }, 'suitup'); return h; };
+    tr.whole = function () { SR.stopScripts('suitup'); tr.step = 0; ['b', 'h', 1, -1].forEach(lock); tr.open = tr.hood = 1; place(); };
+    // the frame stays where it is when Kit has gone (draw it by hand from then on: tr.draw())
+    tr.draw = place; tr.end = function () { grp.removeFromParent(); grp.traverse(function (m) { if (m.isMesh) m.geometry.dispose(); }); suit.build = keep; st.draw = keepD; }; place(); return tr;
   };
 })();

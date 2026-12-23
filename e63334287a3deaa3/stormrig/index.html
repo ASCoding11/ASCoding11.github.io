@@ -42,7 +42,7 @@ if (window.SR_LOCKED) { document.getElementById('app').remove(); document.getEle
 else {
   /* Load order matters: three.js, the shared slow-computer helper, then one file per system (see DESIGN.md), the levels, and boot.js. */
   ['/lib/three/r187/three.min.js', '/lib/three/r187/three-addons.min.js', '../autores.js'].concat(
-    ['core', 'render', 'world', 'mat', 'input', 'anim', 'rag', 'poses', 'chars', 'rig', 'suit', 'fx', 'water', 'cam', 'combat', 'props', 'foes', 'machine', 'use', 'foot', 'kettle', 'guard', 'bird', 'audio', 'hud', 'lines', 'story', 'main', 'menu', 'touch', 'build', 'suitup', 'hermit', 'breakwater', 'levels/mine', 'levels/boil', 'levels/coast', 'levels/harbour', 'levels/eye', 'levels/crown', 'boot'].map(function (s) { return 'js/' + s + '.js'; })
+    ['core', 'render', 'world', 'mat', 'input', 'anim', 'rag', 'poses', 'chars', 'rig', 'suit', 'fx', 'water', 'cam', 'combat', 'props', 'foes', 'machine', 'use', 'foot', 'kettle', 'guard', 'bird', 'audio', 'hud', 'lines', 'story', 'main', 'menu', 'touch', 'build', 'suitup', 'hermit', 'breakwater', 'levels/mine', 'levels/boil', 'levels/coast', 'levels/harbour', 'levels/eye', 'levels/crown', 'levels/patrol', 'boot'].map(function (s) { return 'js/' + s + '.js'; })
   ).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
 }
 </script>
