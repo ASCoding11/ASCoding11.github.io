@@ -12,7 +12,7 @@ global.Worker = function (u) { const w = this, c = vm.createContext({ fetch: glo
 (0, eval)(fs.readFileSync(path.join(S, 'lib/three/r187/three.min.js'), 'utf8')); if (!global.THREE) global.THREE = module.exports;
 const load = f => (0, eval)(fs.readFileSync(path.join(R, 'js', f + '.js'), 'utf8') + '\n//# sourceURL=' + f + '.js');
 ['core', 'sys', 'places'].forEach(load); const T = THREE, mesh = () => new T.Mesh(new T.BufferGeometry()); RP.R = { scene: new T.Scene(), qname: 'medium', camera: new T.PerspectiveCamera() }; RP.Scans = RP.Scans || { L: [], id: {} };
-load('city/facade'); RP.Facade.mesh = mesh; RP.Ground = { roofs: mesh, ground: mesh, marks: mesh }; RP.CityLight = { update() {} }; ['world', 'city/city', 'city/roads', 'city/collide'].forEach(load);
+RP.Shopfront = RP.Shopfront || { U: {} }; load('city/facade'); RP.Facade.mesh = mesh; RP.Ground = { roofs: mesh, ground: mesh, marks: mesh }; RP.CityLight = { update() {} }; ['world', 'city/city', 'city/roads', 'city/collide'].forEach(load);
 const W = RP.W, C = RP.City, K = RP.Collide, M = RP.M; let bad = 0; const say = (ok, t) => { if (!ok) bad++; console.log((ok ? 'ok    ' : 'FAIL  ') + t); }, near = (a, b, e) => Math.abs(a - b) <= e, wait = ms => new Promise(r => setTimeout(r, ms));
 async function go(x, z, y) { const f = RP.G.focus = { x, y: y || 0, z, vx: 0, vz: 0 }; for (let i = 0; i < 900; i++) { C.focus(f, null); K.frame(200); if (K.ready(x, z)) return i; await wait(100); } throw new Error('never ready'); }
 (async () => {

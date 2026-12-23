@@ -128,6 +128,8 @@ The rivers and the harbour, with a low swell and the skyline in them. `RP.Sea.he
 - **Weather** (`js/weather.js`): `RP.Weather.set(name, seconds)` (`clear`, `cloudy`, `fog`, `rain`, `storm`) holds one, for a mission; **call `RP.Weather.free()` when the mission ends**, or it stays for good. Left alone it changes every four game hours by a plan that is the same in every game. Read `RP.Weather.rain` (how hard it falls, 0 to 1), `.wet` (`RP.wetU` in shaders), `.wind` (m/s, x and z). Event `lightning` gives `{ d, delay }`: metres away and seconds until the thunder is heard. Rain is not drawn below a roof or in a room of `RP.map.rooms`.
 - Shadows close to the player come from a 34 m map (`castShadow`, or a light stand-in on layer 2); everything further away is lit by the city's own shadow picture (`js/city/light.js`, on every quality), which only knows buildings. The sun moves, in steps of a tenth of a degree, and both follow it: never bake a shadow or a time of day into anything. `RP.R.sunDir` is the sun, or the moon at night.
 - The sky is computed, clouds included (`js/sky.js`); there is no reflection map. `skyAt(dir, lod)` and `skyLight(normal)` give what it mirrors and how it lights, and every standard material already uses both. Brightness follows an eye that gets used to the dark (`RP.Sky.X`), so judge your colours at several hours, not one.
+- **How the light part works, for whoever changes it.** Lawns: `grass.js` draws blades round the camera (none on Low) where `RP.City.kind` is 4; bare spots come from `worn()` in `ground.js`, which both read. Paving: `assets/tex/paving.png` (`tools/tex/paving.py`) says what every street and sidewalk is made of. Gutters: `RP.Ground.gutters` keeps a picture of the distance to the nearest kerb. Depth first: nearby landmarks are drawn twice, like the walls (`RP.CityLight.first`), a third off the frame at Times Square. Screens in the wet: `RP.CityLight.shine` picks the sixteen pieces of screen that matter most, the ground's mirrored ray meets them (`SCREENS`). Rivers at night: every lamp within 100 m throws a streak (`night.js`, `seaInit`).
+- **Bridges and tops at night.** `night.js` lists the bridges' lamps itself (`bridges()`, at the places `bridges.js` builds them: change both together) and finds every roof above 120 m and every spire at dusk for its red light (`redFind`, 1 ms a frame). The loading picture `load.webp` is the game itself; how it was taken stands in `index.html`.
 
 **What each part may cost** on Medium in a busy street (draw calls / thousand triangles / MB to download). Low is a third of it, High up to double.
 
@@ -164,7 +166,7 @@ W=1120 H=630 node e63334287a3deaa3/slickwater/tests/shot.js "q=medium&reach=300"
 
 ## 7. The files
 
-`index.html` is the page and its markup, `game.css` its styles. **`js/list.js` is the list of scripts, one line for each part, in the order they load:** add your files to your own line. A part owns the files on its line, `assets/<part>/`, `tools/<part>/`, `tests/<part>…`, `js/es/<part>.js` (Spanish) and `credits/<part>.md`. Section 8 has the few files that stand on somebody else's line.
+`index.html` is the page and its markup, `game.css` its styles. **`js/list.js` is the list of scripts, a list for each part, one file a line, in the order they load:** add your files to your own list. Git joins it (and `tests/tour.json`) by itself when two chats have added lines; `node tests/list-check.js` after a merge says whether all is well. A part owns the files on its list, `assets/<part>/`, `tools/<part>/`, `tests/<part>…`, `js/es/<part>.js` (Spanish) and `credits/<part>.md`. Section 8 has the few files that stand on somebody else's list.
 
 **When things load.** The player should be in the street after about **12 MB**; it is far more today, so everything new comes after the title unless the first picture can't do without it.
 
@@ -186,7 +188,7 @@ W=1120 H=630 node e63334287a3deaa3/slickwater/tests/shot.js "q=medium&reach=300"
 
 Each part is one session with a branch `claude/gb-<part>`. What to do next comes in messages from the lead; after that, keep making your part better: play the game, find what looks or feels worst in it, fix that.
 
-| Part (branch) | Makes | Owns besides its line |
+| Part (branch) | Makes | Owns besides its list |
 |---|---|---|
 | Lead | city data, streaming, collisions, roads, the main loop, the mission runner, saves, places; merges, plays, measures; keeps this file true | `js/city/{facade,walls,far}.js`, `js/city/landmarks.js` together with Landmarks, `tools/{city,looks}/`, `assets/city/` |
 | Streets (`streets`) | everything at eye level that isn't a wall, a car, a shop or a person: trees, lamps, signals, signs, subway entrances, stands, paint on the road; what breaks | `js/city/{pool,shapes,trees,furniture,subway,paint,props,fronts,streets}.js` |

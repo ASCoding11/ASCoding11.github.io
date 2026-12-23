@@ -76,7 +76,7 @@
     }); k.at();
   }
   S('lfGate', { kind: 2, bay: 0, fh: 0.12, h: 0.03, mw: 0, wall: '#6d706e', sp: '#4b4e4d', tex: 'stucco', grit: 0.8, e: 0 });
-  V.LOFTS.forEach(function (G, gi) {
+  V.CHLOFTS.forEach(function (G, gi) {
     var c = G[0]; L.add('lofts' + gi, { local: true, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });
   });
 })();

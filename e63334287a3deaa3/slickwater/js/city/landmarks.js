@@ -35,7 +35,7 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, L = RP.Landmarks = { list: [], by: {}, S: {}, tris: 0 };
-  var MAXN = 2048;         // how many with a detail can be here at once: a bit each for the vertex shader (128 in a uvec4)
+  var MAXN = 2048;         // how many with parts for the distance can be here at once: a bit each for the vertex shader (128 in a uvec4)
 
   // ------------------------------------------------------------------ styles
   // bay fh: metres from bay to bay and floor to floor (walls are stretched a little so whole ones fit) · w h sill: the opening, and how
@@ -75,7 +75,7 @@
   }
   var K = Kit.prototype;
   K.at = function (x, z, yaw, y) { this.m = x == null ? null : [x, z, Math.cos(yaw || 0), Math.sin(yaw || 0), y || 0]; return this; };
-  K.far = function (b) { this.isFar = b ? 2 : 0; return this; };
+  K.far = function (b) { if (b && this.take) this.take(); this.isFar = b ? 2 : 0; return this; };
   // one corner; nx..: which way it faces
   K.v = function (x, y, z, nx, ny, nz, u, v, s, flag) {
     var m = this.m; if (m) { var a = x * m[2] + z * m[3], b = -x * m[3] + z * m[2]; x = m[0] + a; z = m[1] + b; y += m[4]; a = nx * m[2] + nz * m[3]; nz = -nx * m[3] + nz * m[2]; nx = a; }
@@ -367,12 +367,12 @@
   L.add = function (id, o) { if (L.by[id]) console.warn('landmark ' + id + ' twice'); o.id = id; o.file = here(); o.near = o.near || 260; L.list.push(o); L.by[id] = o; return o; };
   function mesh(k, cast) { var m = new T.Mesh(k.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
   L.uFar = uFar;
-  // a number for the shader's list of who is seen from near; only those with a detail need one, and local ones give it back
+  // a number for the shader's list of who is seen from near; only those with parts for the distance (k.far) need one, taken when the first is drawn; local ones give it back
   var free = []; for (var fi = 0; fi < MAXN - 1; fi++) free.push(MAXN - 2 - fi);
-  function number(o) { o.i = o.detail && free.length ? free.pop() : MAXN - 1; }
+  function number(o, k) { if (o.detail && o.i === MAXN - 1) { if (free.length) o.i = k.i = free.pop(); else if (!L.full) { L.full = true; console.error('landmarks: no numbers left, ' + o.id); } } }
   function shell(k, o, j) {
-    var n = k.X.length; number(o); k.lm = o; k.own = scope(o.file); k.i = o.i; k.solids = o.boxes = []; k.flood = null; k.at(); k.far(false); k.seed = 7 + j * 13; k.ones = []; k.inOne = 0;
-    try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } order(k, o, n); k.ones = null; o.tris = (k.X.length - n) / 3; o.on = true;
+    var n = k.X.length; o.i = k.i = MAXN - 1; k.take = function () { number(o, k); }; k.lm = o; k.own = scope(o.file); k.solids = o.boxes = []; k.flood = null; k.at(); k.far(false); k.seed = 7 + j * 13; k.ones = []; k.inOne = 0;
+    try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } order(k, o, n); k.ones = k.take = null; o.tris = (k.X.length - n) / 3; o.on = true;
   }
   // what is solid, by squares of 128 m
   function cells(list) {
@@ -396,14 +396,16 @@
     for (key in C.tiles) if (L.squares[key]) L.squares[key].state = 1;
   };
   // the local ones of a square: state 0 not here, 1 wanted, 2 there
-  var job = null, at = { x: 1e9, z: 1e9 };
+  var job = null, now = 0, at = { x: 1e9, z: 1e9 };
   function leave(q) {
     if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) job = null;
     q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = null; });
     if (q.mesh) { drop(q.mesh); q.mesh = null; } q.cells.forEach(function (c) { if (c.in) RP.W.drop(c.in); L.cells.splice(L.cells.indexOf(c), 1); }); q.cells = []; q.state = 0;
   }
-  // true while a landmark near here is still to come
-  L.busy = function (x, z, d) { for (var k in L.squares) { var q = L.squares[k]; if (q.state === 1 && Math.hypot(q.x - x, q.z - z) < (d || 300)) return true; } return false; };
+  // true while a landmark near here is still to come; all: or the close pieces of one that is near enough for them
+  L.busy = function (x, z, d, all) {
+    if (all && (job || L.list.some(function (o) { return o.on && o.detail && !o.mesh && Math.hypot(o.x - x, o.z - z, Math.max(0, (RP.G.focus && RP.G.focus.y || 0) - (o.high || 60))) < Math.min(o.near, all); }))) return true;
+    for (var k in L.squares) { var q = L.squares[k]; if (q.state === 1 && Math.hypot(q.x - x, q.z - z) < (d || 300)) return true; } return false; };
   function work() {   // one step of the job in hand
     var o = job.o, k = job.k, q = job.q;
     if (q) {
@@ -427,9 +429,9 @@
       if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
     }
     for (i = 0, e = far || L.now ? 99 : 2; i < thins.length && e; i++) if (thins[i].dirty) { compose(thins[i]); e--; }
-    if (!job && sq) job = { q: sq, k: new Kit(null, 0), n: 0 };
+    if (!job && sq && (!best || sd < 400)) job = { q: sq, k: new Kit(null, 0), n: 0 };   // (what you stand before comes before whole squares far away)
     if (!job && best) { job = { o: best, k: new Kit(best, best.i), n: 0, F: [].concat(best.detail) }; job.k.seed = 7 + best.j * 13; }
-    if (job) { var t0 = performance.now(); do work(); while (job && (L.now || performance.now() - t0 < 1.5)); }
+    if (job) { var t0 = performance.now(); do work(); while (job && (L.now || performance.now() - t0 < 1.5)); if (!job && L.now && ++now < 40) L.frame(); else now = 0; } else now = 0;   // (L.now: all of them at once, for pictures and behind the dark picture)
   };
   // builds one by itself and throws it away: { shell, detail: triangles, ms: the slowest piece, error }; tests/landmarks-each.js asks it of all
   L.weigh = function (o) {

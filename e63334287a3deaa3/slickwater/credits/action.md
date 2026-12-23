@@ -41,6 +41,17 @@ from the city itself (`W.coverNear`), one goes round while another keeps you bus
 give up (`g.out = 'yield'`) or run (`'run'`). Checked by `tests/fights-check.js` (`PART=front,back,nerve,quiet,fists,bot,look`).
 What a plain bot with a rifle did there (three goes each): two guards 3/3, two guards and a Response 3/3, two Response and a Heavy 3/3, five at once 1/3 (one of the other two ran out of the minute, one was lost).
 
+### Every mission's fights, played (`tests/mission-fights.js`, December 2026)
+The test starts at each checkpoint where Bastion men stand, wakes all of them at once and plays with a Corsa 9, no vest, no partner and nothing to heal with: the worst
+way it can go. `HAND=clumsy` turns half as fast and wobbles, `HOW=still` just stands there, `HOW=list` only looks whether anybody stands in a wall.
+What it found, and what changed in `js/ai.js`:
+- **Men inside houses.** Nine guards in three fights (Safe Deposit "fight" and "throw", Evidence "inside") stood in solid walls or in a parked car, and never came out: missions
+  spread them along a straight line on the map. `seat` now puts them on the nearest open ground the street can be reached from, for every mission.
+- **A fight over in four seconds.** One man down brought the hands of the other three up. While others stand beside him nobody gives up in the first ten seconds, or within
+  five seconds of somebody else.
+- **Squads that never fired.** All four in an alley hid where they couldn't shoot. At most half of a squad may do that now.
+- The damage, the aim and the number who fire at once are as they were. Softer numbers were tried and taken out again: the fights were lost by a test that stopped firing, not by the guards.
+
 ## Without shooting (js/player.js, `tests/hands-check.js`)
 Own code; the bag and the coin are made in js/gunmodels.js. On the Use button: tie somebody who gave up, take a gun from somebody within arm's reach (a Heavy
 won't let go), throw down somebody off balance or after a dodge. A gun held on somebody for half a second from behind, or when they are hurt or unarmed, and

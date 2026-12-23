@@ -17,6 +17,9 @@ if (want.includes('square')) {
 }
 for (const n of want) for (const h of [14, 22]) {
   const [x, z, yaw] = SPOTS[n];
+  // (count only once the city has stopped arriving: tiles come a few at a time, and a half-built view passes too easily)
+  await ev(async ([x, z, yaw]) => { await __RP__.go(x, z, yaw * Math.PI / 180); }, [x, z, yaw]);
+  let miss = 1; for (let k = 0; k < 90 && miss; k++) { miss = await ev(() => { __RP__.sim(10); return RP.City.missing; }); if (miss) await p.waitForTimeout(400); } ok(n + ' ' + h + ': the city has arrived', !miss);
   const r = await ev(async ([x, z, yaw, h]) => { const R = __RP__; RP.Clock.set(h); RP.Weather.set('clear', 0); await R.go(x, z, yaw * Math.PI / 180); R.sim(30); const S = RP.Screens, p = RP.G.player, x0 = p.pos.x, z0 = p.pos.z; R.move(0, 1); R.sim(60); R.move(0, 0); R.step(2);
     const st = R.state(); return { walked: +Math.hypot(p.pos.x - x0, p.pos.z - z0).toFixed(2), calls: st.calls, tris: st.tris, pos: st.pos }; }, [x, z, yaw, h]);
   log(n, h, JSON.stringify(r)); ok(n + ' ' + h + ': draw calls and triangles', r.calls < 300 && r.tris < (Q === 'high' ? 2e6 : 9e5)); ok(n + ' ' + h + ': you can walk', r.walked > 0.5); await shot('ts_' + Q + (process.env.LANG === 'es' ? '_es' : '') + (process.env.TOUCH ? '_t' : '') + '_' + n + '_' + h);

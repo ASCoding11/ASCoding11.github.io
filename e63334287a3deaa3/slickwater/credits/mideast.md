@@ -19,3 +19,17 @@ Fronts checked against the designation reports of the New York City Landmarks Pr
 - Town houses: address, outline, height and, in the historic districts, date and material are the City's. Which have a stoop, their door, trim and often their colour are chance.
 
 The other towers (`js/city/landmarks/mideast-towers.js`): outlines from the City's 3D Building Model, dates and floors from PLUTO; the hotels on Lexington, the club on Vanderbilt Avenue, 125 Park, 400 Madison, 500 Park, 465 Park and 18 East 41st also from their designation reports.
+
+The small landmarks (`js/city/landmarks/mideast-small.js`): drawn after the designation reports for 233 Madison, 23 and 57 Park, 18 East 50th, 11 East 51st, 19 East 54th, 344 East 54th, 116 East 55th, Amster Yard (211-215 East 49th: the report does not say where in the front the arch stands, how the court is planted or what its windows measure; those are ours), 149 East 38th, 148 East 40th, 243 East 34th, 211 East 48th, 242 East 52nd, 246 East 58th and 333 East 47th.
+
+The Armenian cathedral on Second Avenue (`mideast-small.js`): outline and heights from the City's model; its slots, door, gables and golden cone from general knowledge, not from a photograph or drawing.
+
+## Still generic
+
+From a walk up and down the seven avenues, 34th to 59th, one picture every two blocks each way (Low), asking whether you would know the place without the street sign:
+
+- **You would know it**: Fifth almost everywhere; Park; 42nd Street; Madison at 42nd to 51st; Lexington from the station to the synagogue; First from 40th to 48th and at the bridge; Second at 34th and by the tram.
+- **Often not**: Third Avenue from 39th to 52nd and at 56th to 58th (one office block of glass or stone bands after another; only the red oval tower at 53rd and the slant-roofed one behind it say where you are); Second from 38th to 57th; First from 50th to 57th; Madison and Lexington below 40th.
+- Many of the ground floors under the office towers are the same tall panes in bronze frames.
+- Some tall flats show a whole blank side where another house does not stand against it (Second at 53rd, First at 53rd).
+- Ordinary houses have the right outline, height, age and use; their colour, windows and shops are chance.
