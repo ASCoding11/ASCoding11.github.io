@@ -159,10 +159,10 @@
     for (var j = 0; j < n; j++) if (j !== di) { var c = e + (j + 0.5) * bw, w = bw * 0.475, y0 = 1.1 / 3.5 * g, y1 = 2.7 / 3.5 * g; V.slab(k, c - w / 2 - 0.08, c + w / 2 + 0.08, y0 - 0.12, y0, 0.1, o.tr); for (var b = 0; b < 5; b++) V.stroke(k, c - w / 2 + (b + 0.5) * w / 5, y0, c - w / 2 + (b + 0.5) * w / 5, y1, 0.022, 0.05, 'vIron'); }
   }
   function detail(k, r, o, f) {
-    var l = V.front(k, f.a, f.b), i, j, g = o.g, m = f.main, fine = m || f.n * o.fl < 40, s = o.tr;
+    var low = !!RP.R && RP.R.qname === 'low', l = V.front(k, f.a, f.b), i, j, g = o.g, m = f.main, fine = m || !low && f.n * o.fl < 40, s = o.tr;   // (on Low: fewer bars on the fire stairs, no trims high up on a side wall)
     if (f.shop) V.run(k, 0, l, g - 0.04, [[0, 0], [0.18, 0.06], [0.18, 0.2], [0, 0.24]], o.t === 'pre' || o.t === 'town' ? o.tin : s); else ground(k, r, o, f, true);
     for (i = 0; i < o.fl; i++) {
-      var y = g + i * o.f, Y0 = 0, Y1 = 0; if (fine || i < 3) holes(o, f, i, function (x, w, y0, y1, j, arch) { Y0 = y0; Y1 = y1; head(k, o, x, w, y0, y1, arch && m, i, m); if ((j * 37 + i * 53 + o.h) % 9 === 0 && o.t !== 'loft') { k.box(x, 0.17, w * 0.72, 0.44, y0 + 0.01, y0 + 0.4, 'leAC', P0); } });
+      var y = g + i * o.f, Y0 = 0, Y1 = 0; if (fine || i < (low ? 1 : 3)) holes(o, f, i, function (x, w, y0, y1, j, arch) { Y0 = y0; Y1 = y1; head(k, o, x, w, y0, y1, arch && m, i, m); if ((j * 37 + i * 53 + o.h) % 9 === 0 && o.t !== 'loft') { k.box(x, 0.17, w * 0.72, 0.44, y0 + 0.01, y0 + 0.4, 'leAC', P0); } });
       if (o.hd === 'band' && Y1) { V.slab(k, 0, l, Y0 - 0.16, Y0, 0.08, s, { noEnds: true }); if (kindOf(o, i) !== 'A') V.slab(k, 0, l, Y1, Y1 + 0.24, 0.07, s, { noEnds: true, under: true }); } else if (o.has('b') && (i === 0 || i === o.fl - 1 || o.h % 2)) V.slab(k, 0, l, y - 0.06, y + 0.2, 0.08, s, { noEnds: true, under: true });
       if (!m) continue;
       if (o.has('r') && i < 2) for (j = 0; j < 7; j++) { var yy = y + (j + 0.2) * o.f / 7; if (yy + 0.14 > Y0 - 0.2 && yy < Y1 + 0.4) { for (var a = 0; a <= f.n; a++) { var c0 = a ? f.e + (a - 0.5) * f.bw + f.bw * 0.3 : 0, c1 = a < f.n ? f.e + (a + 0.5) * f.bw - f.bw * 0.3 : l; if (c1 - c0 > 0.1) k.quad([c0, yy, 0.035], [c1, yy, 0.035], [c1, yy + 0.26, 0.035], [c0, yy + 0.26, 0.035], o.P, P0); } } else V.slab(k, 0, l, yy, yy + 0.26, 0.035, o.P, { noEnds: true }); }
@@ -174,13 +174,16 @@
     if (o.has('c')) chinese(k, o, f, true);
     if (o.esc) {
       var ys = []; for (i = 0; i < o.fl; i++) ys.push(g + i * o.f + 0.45);
-      o.esc.at.forEach(function (x, n) { thin(k, function () { V.escape(k, x, o.esc.w, ys, { s: o.es, bars: o.has('w') ? 0.3 : 0.42, cor: o.top }); }); if (o.has('w')) ys.forEach(function (y) { for (var b = 0; b < 4; b++) { var c = x - o.esc.w / 2 + (b + 0.5) * o.esc.w / 4; V.stroke(k, c - 0.3, y + 0.1, c, y + 0.4, 0.03, 1.07 * o.esc.w / 3.9 + 0.02, o.es); V.stroke(k, c + 0.3, y + 0.1, c, y + 0.4, 0.03, 1.07 * o.esc.w / 3.9 + 0.02, o.es); } }); });
-      if (o.has('f')) ys.forEach(function (y) { [[0.15, o.esc.at[0] - o.esc.w / 2], [o.esc.at[0] + o.esc.w / 2, l - 0.15]].forEach(function (q) { if (q[1] - q[0] < 0.4) return; V.slab(k, q[0], q[1], y - 0.06, y, 1.0, 'vGrate', { under: true }); V.fence(k, q[0], 0.98, q[1], 0.98, y, 0.9, { s: o.es, gap: 0.42 }); }); });
+      o.esc.at.forEach(function (x, n) { thin(k, function () { V.escape(k, x, o.esc.w, ys, { s: o.es, bars: o.has('w') ? 0.3 : 0.42, cor: o.top }); }, low); if (o.has('w') && !low) ys.forEach(function (y) { for (var b = 0; b < 4; b++) { var c = x - o.esc.w / 2 + (b + 0.5) * o.esc.w / 4; V.stroke(k, c - 0.3, y + 0.1, c, y + 0.4, 0.03, 1.07 * o.esc.w / 3.9 + 0.02, o.es); V.stroke(k, c + 0.3, y + 0.1, c, y + 0.4, 0.03, 1.07 * o.esc.w / 3.9 + 0.02, o.es); } }); });
+      if (o.has('f')) ys.forEach(function (y) { [[0.15, o.esc.at[0] - o.esc.w / 2], [o.esc.at[0] + o.esc.w / 2, l - 0.15]].forEach(function (q) { if (q[1] - q[0] < 0.4) return; V.slab(k, q[0], q[1], y - 0.06, y, 1.0, 'vGrate', { under: true }); V.fence(k, q[0], 0.98, q[1], 0.98, y, 0.9, { s: o.es, gap: low ? 0.85 : 0.42 }); }); });
     }
   }
   // the bars of railings and rungs as flat strips instead of three-sided rods: a third of the triangles of a fire escape, and there is one on every house
-  function thin(k, fn) {
-    var t = k.tube; k.tube = function (p, r, n, s) { if (p.length !== 2 || r > 0.015) return t.apply(this, arguments); var a = p[0], b = p[1], q = r * 1.25; if (Math.abs(a[0] - b[0]) < 1e-4) return this.quad([a[0] - q, a[1], a[2]], [a[0] + q, a[1], a[2]], [b[0] + q, b[1], b[2]], [b[0] - q, b[1], b[2]], s, P0); return this.quad([a[0], a[1] - q, a[2]], [b[0], b[1] - q, b[2]], [b[0], b[1] + q, b[2]], [a[0], a[1] + q, a[2]], s, { plain: true, n: [0, 0, 1] }); };
+  function thin(k, fn, half) {   // half: every second rod only, the rails flat, no struts (Low)
+    var t = k.tube, c = 0; k.tube = function (p, r, n, s) {
+      if (half && p.length > 2 && r === 0.02) { for (var i = 0; i + 1 < p.length; i++) { var A = p[i], B = p[i + 1]; this.quad([A[0], A[1] - 0.025, A[2]], [B[0], B[1] - 0.025, B[2]], [B[0], B[1] + 0.025, B[2]], [A[0], A[1] + 0.025, A[2]], s, P0); } return this; }
+      if (half && r === 0.022) return this;
+      if (p.length !== 2 || r > 0.015 && !(half && r === 0.016)) return t.apply(this, arguments); if (half && c++ % 2) return this; var a = p[0], b = p[1], q = r * 1.25; if (Math.abs(a[0] - b[0]) < 1e-4) return this.quad([a[0] - q, a[1], a[2]], [a[0] + q, a[1], a[2]], [b[0] + q, b[1], b[2]], [b[0] - q, b[1], b[2]], s, P0); return this.quad([a[0], a[1] - q, a[2]], [b[0], b[1] - q, b[2]], [b[0], b[1] + q, b[2]], [a[0], a[1] + q, a[2]], s, { plain: true, n: [0, 0, 1] }); };
     try { fn(); } finally { delete k.tube; if (k.tube !== t) k.tube = t; }
   }
   function wings(k, o) {   // the lower parts at the back and what stands on the roof, as the laser scan measured them: [from, to, outline, sides one can see]
