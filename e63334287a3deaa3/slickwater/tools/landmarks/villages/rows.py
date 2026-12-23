@@ -8,6 +8,15 @@ OUT = os.path.join(H, '..', '..', '..', 'js', 'city', 'landmarks', 'villagerows.
 KIND = re.compile(r'Row House|Tenement|Town House|Dwelling|Residential Struct|Apartments and Comm|Apartment House|House|Multiple'); SHOP = re.compile(r'Commerc|Store')
 D = [x for f in sorted(glob.glob(sys.argv[1] + '/lpc*.json')) for x in json.load(open(f)) if KIND.search(x['build_type']) and x['hist_dist'] and not re.search('Tribeca|Ladies|Gramercy|SoHo|African', x['hist_dist'])]
 R = json.load(open(os.path.join(H, '..', '..', '..', 'assets', 'city', 'roads.json'))); N = np.array(R['N']).reshape(-1, 4) / 10
+def weight(o):  # windows of all its fronts, about: what its detail costs
+    r = o['r']; return (r[7] + sum(r[12][2::2])) * r[8] + (12 if r[11] & 4 else 0) + 10
+def parts(g):  # at most six houses in one piece, fewer when they are big
+    Q = [[]]; w = 0
+    for o in g:
+        q = weight(o)
+        if Q[-1] and (len(Q[-1]) == 6 or w + q > 170): Q.append([]); w = 0
+        Q[-1].append(o); w += q
+    return Q
 def key(s): m = re.search(r'(\d+)(?:st|nd|rd|th)?\b(?! ?-)', s) if re.search(r'^(?:[EW]|East|West)\b\.? \d', s) else None; return m.group(1) if m else re.sub(r'^(West|East|W|E) ', '', s + ' ?').split()[0].lower()
 L = []; LK = []
 for q in R['E']:
@@ -61,6 +70,6 @@ G = collections.defaultdict(list)
 for o in out: a = o['c']; G[(o['k'], o['s'], o['blk'], int(a[0] // 64), int(a[1] // 64))].append(o)
 Q = []
 for g in G.values():
-    v = np.array([o['c'] for o in g]); d = np.ptp(v, axis=0); g = sorted(g, key=lambda o: o['c'][0 if d[0] > d[1] else 1]); Q += [g[i:i + 6] for i in range(0, len(g), 6)]
+    v = np.array([o['c'] for o in g]); d = np.ptp(v, axis=0); g = sorted(g, key=lambda o: o['c'][0 if d[0] > d[1] else 1]); Q += parts(g)
 f = open(OUT, 'w'); f.write("/* Made by tools/landmarks/villages/rows.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, wall, kind, windows, storeys, stoop, door, flags (1 shop, 2 dormers, 4 fire stairs, 8 ivy, 16 shutters, 32 mansard), [front side, another side, its windows ..]]\n  RP.Villages.ROWS = [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ];\n})();\n'); f.close()
 print(len(D), 'in the data,', len(out), 'houses in', len(Q), 'groups;', os.path.getsize(OUT), 'bytes; left out:', dict(why)); print(collections.Counter(o['r'][6] for o in out), collections.Counter(o['r'][5] for o in out), sum(o['r'][11] & 1 for o in out), 'shops')
