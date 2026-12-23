@@ -29,12 +29,21 @@
       var dx = x - c.x, dz = z - c.z, f = dx * c.fx + dz * c.fz - 3.6, side = dz * c.fx - dx * c.fz, off = side - c.hw - room;   // (its front door comes to the shelter's near end)
       if (f < need || f > 65 || off < 0 || off > 4.5 || c.s + f + c.hl > c.p.stop - 1 || best && f > best.f || taken(x, z)) return; best = { f: f, x: x, z: z };
     });
-    if (!best) return; var o = { c: c, v: c.v, x: best.x, z: best.z, t: -1, open: 0, on: 0, out: 0, who: [], lat: Math.max(0, room - 0.35), task: null, m: null, let: 0 };
+    if (!best) return; var o = { c: c, v: c.v, x: best.x, z: best.z, t: -1, open: 0, on: 0, out: 0, who: [], held: 0, room: room, lat: Math.max(0, room - 0.5), task: null, m: null, let: 0 };
     o.task = c.task = { p: c.p, s: c.s + best.f, lat: 0, t: STAY + Math.random() * 4, then: function () { o.t = 0; X.served++; } }; X.at.push(o); o.props = c.v.props; c.v.props = true;
   }
 
   function door(v, k, out, d) { var c = Math.cos(v.yaw), s = Math.sin(v.yaw), x = SIDE - d, z = DOORS[k][0]; out.x = v.pos.x + x * c + z * s; out.z = v.pos.z - x * s + z * c; out.y = v.pos.y; return out; }
   var _a = {}, _b = {};
+  // whoever stands at the very edge takes a step back when the bus comes in (traffic stops for people nearer than half a metre to its flank)
+  function clear(o) {
+    var P = RP.Peds, c = o.c; if (!P || !P.near || o.task.s - c.s > 22) return;
+    P.near(o.x, o.z, 14, function (m) { if (m.keep || m.lead || m.mate || m.call || m.state !== 'act') return; var dx = m.pos.x - c.x, dz = m.pos.z - c.z, side = dz * c.fx - dx * c.fz + c.lat - o.lat - c.hw, f = dx * c.fx + dz * c.fz; if (f < 0 || side < 0.1 || side > 1.1) return; var b = 1.4 - side; P.go(m, m.pos.x - c.fz * b, m.pos.z + c.fx * b, 0.9, function () { P.act(m, 'idle', 6, c.v.pos); }); });
+  }
+  // how close to the kerb it can come: traffic keeps up to 2.2 m between the middle of a car and a person (a square round each, whichever way they face)
+  function fit(o) {
+    var c = o.c, E = RP.G.ents, end = o.task.s - c.s, i; for (i = 0; i < E.length; i++) { var e = E[i]; if (!e.pos || e.vehicle || e.inCar || e.alive === false || e.speed > 0.4) continue; var dx = e.pos.x - c.x, dz = e.pos.z - c.z, f = dx * c.fx + dz * c.fz; if (f < 0 || f > end + 8 || f > 34) continue; var side = dz * c.fx - dx * c.fz + c.lat; if (side < o.room + c.hw || side > o.room + c.hw + 1.8) continue; o.lat = Math.max(0, Math.min(o.lat, side - 2.27)); }
+  }
   function people(o, dt) {
     var P = RP.Peds, v = o.v; if (!P || !P.add || o.open < 0.9) return; o.let -= dt; if (o.let > 0) return; o.let = 0.9 + Math.random() * 0.7;
     if (o.out > 0 && P.n() < P.want() + 8) { o.out--; door(v, 1, _a, -0.1); door(v, 1, _b, 1.7 + Math.random()); var g = RP.W.ground(_b.x, _b.z, _a.y + 1.2).y, m = P.add({ x: _a.x, y: g, z: _a.z, yaw: Math.atan2(_b.x - _a.x, _b.z - _a.z) }, { mood: 'stand' }); if (m) { m.keep = false; P.go(m, _b.x, _b.z, 1.2, function () { P.join(m); }); } }
@@ -49,7 +58,7 @@
     if (++tick % 12 === 0) for (i = 0; i < L.length; i++) if (L[i].kind === 'bus') { keep(L[i]); look(L[i]); }
     for (i = X.at.length - 1; i >= 0; i--) {
       var o = X.at[i], c = o.c, t = o.task, here = c.task === t && c.v === o.v && RP.Vehicles.list.indexOf(o.v) >= 0;
-      if (here && o.t < 0) { if (t.s - c.s < 9 + 2.4 * o.lat) t.lat = o.lat; continue; }   // (it comes over late, past the last parked car; from a lane further out it needs a longer run)
+      if (here && o.t < 0) { if (t.s - c.s < 9 + 2.4 * o.lat) t.lat = o.lat; if (c.sp < 0.4 && c.why === 'block') { if ((o.held += dt) > 7) { c.task = null; c.lt = 0; } } else o.held = 0; if (tick % 20 === 0) clear(o); if (tick % 6 === 0) fit(o); continue; }   // (it comes over late, past the last parked car; from a lane further out it needs a longer run)
       if (here) { o.t += dt; var want = o.t > 0.9 && t.t > SHUT ? 1 : 0; if (want && !o.said) { o.said = 1; o.out = 1 + Math.random() * 3 | 0; o.on = 1 + Math.random() * 3 | 0; RP.emit('bus', { do: 'doors', v: o.v, pos: o.v.pos }); } if (!want && o.said === 1 && t.t <= SHUT) { o.said = 2; RP.emit('bus', { do: 'shut', v: o.v, pos: o.v.pos }); } o.open = M.clamp(o.open + (want ? dt : -dt) / 1.1, 0, 1); people(o, dt); continue; }
       if (o.open > 0) { o.open = Math.max(0, o.open - dt * 2); if (o.open > 0 && c.v === o.v) continue; }
       if (o.t >= 0) RP.emit('bus', { do: 'off', v: o.v, pos: o.v.pos }); c.stopped = RP.G.time + 14; if (o.props) o.v.props = o.props; else delete o.v.props; o.who.forEach(function (m) { if (!m.gone) { m.keep = false; RP.Peds.join(m); } }); X.at.splice(i, 1);   // (who didn't make it walks on)

@@ -28,6 +28,8 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 - `js/stops.js` (buses at their stops): about two shelters in three can be served (45 of 68 measured in four places); the others stand on one-lane streets, right
   behind a corner or right before one. A bus goes back to the lane by the kerb only if `js/traffic.js` lends its `shift` (`X.shift = shift`); without it, many drive past
   their stop in the wrong lane. Every bus reads "23 CROSSTOWN", whatever street it is on.
+- A bus stops 0.5 to 1 m from the kerb, as near as the people at its edge allow: traffic stops for anybody within 2.2 m of a car's middle line. Held up for 7 s
+  on its way in, it gives the stop up and drives on. Test it on Medium too: Low has too few people to show this.
 - A test's own camera must be set at order 3 as well as after the cars: set at 28 or later only, the shelters, trees and lamps are missing from the picture.
 - `js/transit.js`: the subway hangs under the road on both bridges. In life it runs beside the Manhattan Bridge's middle lanes and between the
   Williamsburg Bridge's roads, but all lanes are on one level here and fill the deck. From the deck itself you hear a train and don't see it.
