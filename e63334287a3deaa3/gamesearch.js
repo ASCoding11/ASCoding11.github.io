@@ -68,7 +68,8 @@
     'warzone': ['WWII: Frontline Versus', 'Warzone']        // WWII Frontline: Warzone
   };
   // Words players search for that a game's card doesn't say, by folder like OLD_NAMES. Plain words in lower case, no other
-  // games' names, and what the game is first: the first words count a little more. When you add a game, add a line here.
+  // games' names (those go in LIKE), and what the game is first: the first words count a little more. When you add a game,
+  // add a line here.
   var KEYWORDS = {
     'slipstream': 'racing formula open wheel grand prix track circuit f1 driving sports',
     'boostball': 'rocket soccer football sports ball driving jump flying',
@@ -94,7 +95,7 @@
     'showdown': 'poker cards card game holdem casino chips betting',
     'puffer-party': 'words category party pufferfish',
     'putterby': 'mini golf minigolf putt putting sports',
-    'sketchy': 'draw drawing guess pictures art pictionary',
+    'sketchy': 'draw drawing guess pictures art',
     'stackfall': 'falling blocks tetromino lines sand',
     'melon-merge': 'fruit merge watermelon drop physics',
     '2048': 'numbers tiles slide merge math',
@@ -161,6 +162,64 @@
     'starhop': 'space planets one button',
     'tidewick': 'platformer jumping levels'
   };
+  // Other companies' games that players type here, by the folder of ours that's closest: the search then shows ours, under
+  // a line saying we don't have the other one (gamefind.js: like). Only when nothing of ours matches. Lower case, the
+  // closest first; leave a game out when we have nothing like it. Kept apart from KEYWORDS so the public Games page,
+  // whose words come from there, never carries these names.
+  var LIKE = {
+    'drop-zone': ['fortnite', 'pubg', 'apex legends', 'free fire'],
+    'backrooms-1v1': ['1v1 lol', 'just build', 'fortnite'],
+    'shell-crackers': ['shell shockers', 'krunker', 'counter strike', 'csgo'],
+    'blockstorm': ['call of duty', 'cod', 'valorant', 'overwatch', 'krunker', 'counter strike', 'csgo', 'pixel gun'],
+    'sky-duel': ['ace combat', 'war thunder'],
+    'longhunt': ['thehunter', 'deer hunter', 'big buck hunter'],
+    'slipstream': ['forza', 'gran turismo', 'need for speed'],
+    'rumble-karts': ['mario kart', 'smash karts'],
+    'kartwheel': ['mario kart'],
+    'boostball': ['rocket league'],
+    'rampline': ['trackmania', 'hot wheels'],
+    'flipline': ['moto x3m', 'bike race'],
+    'quizstream': ['kahoot', 'blooket', 'gimkit', 'quizizz'],
+    'updraft': ['only up', 'getting over it', 'roblox'],
+    'spire': ['roblox', 'tower of hell'],
+    'turbo-trail': ['roblox'],
+    'tumble-trials': ['fall guys', 'stumble guys'],
+    'asteroid-run': ['run 3', 'subway surfers', 'temple run'],
+    'rollaway': ['slope game', 'going balls'],
+    'showdown': ['world series of poker', 'zynga poker'],
+    'puffer-party': ['bomb party', 'jklm', 'jackbox', 'scattergories'],
+    'sketchy': ['skribbl', 'skribbl io', 'pictionary', 'gartic phone', 'jackbox'],
+    'stackfall': ['tetris', 'sandtris'],
+    'melon-merge': ['suika', 'suika game', 'watermelon game'],
+    'gridpop': ['block blast', 'woodoku'],
+    'hunch': ['wordle'],
+    'poopdle': ['weaver'],
+    'nearword': ['contexto', 'semantle'],
+    'trivium': ['trivia crack', 'jeopardy', 'sporcle'],
+    'mainstream': ['family feud'],
+    'hotspot': ['geoguessr', 'globle', 'worldle'],
+    'outline': ['worldle'],
+    'overland': ['travle'],
+    'quartets': ['connections'],
+    'fastbreak': ['nba 2k', 'nba jam', 'basketball stars'],
+    'rimshot': ['basketball stars', 'dunkers', 'nba 2k'],
+    'blitzline': ['madden', 'retro bowl', 'nfl'],
+    'pitchside': ['fifa', 'ea fc', 'eafc'],
+    'fairwild': ['pga tour', 'wii golf'],
+    'lunge-line': ['nidhogg'],
+    'kerfuffle': ['smash bros', 'super smash bros', 'brawlhalla', 'street fighter', 'mortal kombat'],
+    'bunkfall': ['minecraft', 'hypixel'],
+    'quarry': ['minecraft', 'terraria'],
+    'tread-duel': ['tank trouble', 'wii tanks'],
+    'coil': ['slither io', 'agar io'],
+    'turf': ['paper io', 'splix io'],
+    'beatvault': ['geometry dash', 'beat saber'],
+    'lanternhold': ['bloons', 'btd6', 'plants vs zombies', 'kingdom rush', 'clash royale'],
+    'windrow': ['powerwash simulator'],
+    'hush-pools': ['phasmophobia'],
+    'stringwatch': ['fnaf', 'five nights at freddys'],
+    'backrooms-escape': ['granny', 'poppy playtime', 'slenderman']
+  };
   // How each game is played, by folder: o online with other people, s made for one player (or fine alone), 2 two players on
   // one computer, c co-op, d a daily puzzle. For the All tab's buttons and for searches like "2 player" or "co-op".
   // A game with no line here goes by its card's chips.
@@ -196,7 +255,7 @@
       'Search games': 'Buscar juegos', 'Clear search': 'Borrar búsqueda', '1 game matches.': 'Coincide 1 juego.',
       '{n} games match.': 'Coinciden {n} juegos.', 'No games match “{q}”.': 'Ningún juego coincide con “{q}”.', 'Clear the search': 'Borrar la búsqueda',
       'Showing results for “{q}”.': 'Mostrando resultados de “{q}”.', 'No game has all of those words. The closest:': 'Ningún juego tiene todas esas palabras. Los más parecidos:',
-      'Games found': 'Juegos encontrados', 'was {old}': 'antes {old}', 'See all {n} games': 'Ver los {n} juegos', 'Enter': 'Intro', 'Archived': 'Archivado',
+      'We don’t have “{q}”. Our closest:': 'No tenemos “{q}”. Lo más parecido:', 'Games found': 'Juegos encontrados', 'was {old}': 'antes {old}', 'See all {n} games': 'Ver los {n} juegos', 'Enter': 'Intro', 'Archived': 'Archivado',
       'Look through a type instead:': 'Mira un tipo de juego:',
       'All': 'Todos', 'All games': 'Todos los juegos', 'Every ASCoding game, A to Z. Pick how you want to play.': 'Todos los juegos de ASCoding, de la A a la Z. Elige cómo quieres jugar.',
       'How do you want to play?': '¿Cómo quieres jugar?', 'Every game': 'Todos', 'Online with friends': 'En línea con amigos', 'Solo': 'Solo',
@@ -397,7 +456,7 @@
       list = games();
       index = GameFind.index(list.map(function (g) {
         var how = howOf(g).split('').map(function (c) { return HOW_WORDS[c] || ''; }).join(' ');
-        return { game: g, name: g.name, id: g.id, old: OLD_NAMES[g.id], words: KEYWORDS[g.id], kind: [T(TYPES[g.type] || ''), TYPES[g.type] || '', g.type, g.kind, how].join(' '), line: g.line, text: g.text, down: g.archived ? 0.8 : 1 };
+        return { game: g, name: g.name, id: g.id, old: OLD_NAMES[g.id], words: KEYWORDS[g.id], like: LIKE[g.id], kind: [T(TYPES[g.type] || ''), TYPES[g.type] || '', g.type, g.kind, how].join(' '), line: g.line, text: g.text, down: g.archived ? 0.8 : 1 };
       }));
     }
     return GameFind.search(index, text);
@@ -443,7 +502,7 @@
     var text = q.value.trim(), n = r.hits.length, words = GameFind.norm(r.fixed || text).split(' ');
     ul.textContent = ''; types.textContent = ''; at = -1;
     shown = r.hits.slice(0, phone ? 5 : 6);
-    var note = r.fixed ? T('Showing results for “{q}”.', { q: r.fixed }) : r.loose ? T('No game has all of those words. The closest:') : n ? '' : T('No games match “{q}”.', { q: text }) + ' ' + T('Look through a type instead:');
+    var note = r.fixed ? T('Showing results for “{q}”.', { q: r.fixed }) : r.like ? T('We don’t have “{q}”. Our closest:', { q: text }) : r.loose ? T('No game has all of those words. The closest:') : n ? '' : T('No games match “{q}”.', { q: text }) + ' ' + T('Look through a type instead:');
     said.hidden = !note; said.textContent = note;
     shown.forEach(function (h, i) {
       var g = h.item.game, li = el('li', 'gs-op'), im = document.createElement('img'), t = el('span'), k = el('kbd', '', T('Enter'));
@@ -463,7 +522,7 @@
       b.addEventListener('click', function () { var nav = navEl(); clear(true); close(); if (nav && nav.brTabs) nav.brTabs.pick(t); });
       types.appendChild(b);
     });
-    if (shown.length && !touch && !r.loose) pick(0);
+    if (shown.length && !touch && !r.loose && !r.like) pick(0);
     // what a screen reader hears, and the line under the box once the suggestions are closed
     msg.textContent = '';
     if (n) msg.textContent = (note ? note + ' ' : '') + (n === 1 ? T('1 game matches.') : T('{n} games match.', { n: n }));
@@ -578,6 +637,6 @@
   function ready() { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start(); }
   if (window.GameFind) ready();
   else {   // the home page's copy doesn't load it: fetch it, then start
-    var gf = document.createElement('script'); gf.src = '/gamefind.js?v=20261223a'; gf.onload = ready; document.head.appendChild(gf);
+    var gf = document.createElement('script'); gf.src = '/gamefind.js?v=20261223b'; gf.onload = ready; document.head.appendChild(gf);
   }
 })();
