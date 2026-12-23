@@ -312,15 +312,32 @@
     r.fronts.forEach(function (h) { if (r.walls.some(function (w) { return w.h === h; })) return; var w = findWall(r, h); if (w) { r.walls.push(w); r.found++; } else if (++r.lost === 80) console.warn('room ' + r.id + ': no wall at ' + h.x + ', ' + h.z); });
     if (r.walls.length > n) { r.walls = r.walls.filter(function (w) { return !w.inner || w.cut; }); inner(r).forEach(function (w) { r.walls.push(w); }); r.hole = true; tiles(r).forEach(cutTile); cutBox(r); if (RP.W.nav) RP.W.navStale = true; }
   }
+  // the hand-made houses (js/city/landmarks) stand in for the city's own and bring walls of their own, at any time: those get the same hole. A solid block starts over the room instead
+  var _hn = [];
+  function houses(r) {
+    if (r.noWall || r.def.landmark) return; var W = RP.W, L = r.house = r.house || [], gone = function (o) { return W.boxes[o.b.id] !== o.b; };
+    if (L.some(gone)) { L = r.house = L.filter(function (o) { if (gone(o)) { W.drop(o.n); return false; } return true; }); W.navStale = true; }
+    r.fronts.forEach(function (h) {
+      var c = r.at(h.x, 0, h.z), n, i; W.near(c.x, c.z, 0.5, _hn); n = W.nearN;
+      for (i = 0; i < n; i++) {
+        var b = _hn[i]; if (b.kind !== 'building' || b.live || b.room || b.y0 > r.fl + 1 || b.y1 < r.fl + 1) continue;
+        var dx = c.x - b.x, dz = c.z - b.z, u = dx * b.c - dz * b.s, v = dx * b.s + dz * b.c, w = h.w / 2, thick = b.hx > 1 && b.hz > 1, t = Math.abs(Math.sin(r.yaw + h.yaw - b.yaw)), N = []; if (Math.abs(u) > b.hx - 0.02 || Math.abs(v) > b.hz + 0.4 || !thick && t > 0.1) continue;
+        var add = function (a, e, y0) { if (e - a > 0.05 && b.y1 - y0 > 0.1) N.push(W.addBox({ x: b.x + b.c * (a + e) / 2, z: b.z - b.s * (a + e) / 2, hx: (e - a) / 2, hz: b.hz, y0: y0, y1: b.y1, yaw: b.yaw, mat: b.mat, kind: 'building', face: b.face, room: r.id })); };
+        if (thick) add(-b.hx, b.hx, h.h + FLOOR); else { add(-b.hx, u - w, b.y0); add(u - w, u + w, h.h + FLOOR); add(u + w, b.hx, b.y0); }
+        b.off = true; L.push({ b: b, n: N }); W.navStale = true; if (r.nav) RP.Inside.stale(r);
+      }
+    });
+  }
+  function shutHouses(r) { (r.house || []).forEach(function (o) { RP.W.drop(o.n); if (RP.W.boxes[o.b.id] === o.b) o.b.off = false; }); r.house = null; }
   function stand(r) {   // the wall opens, and there it is
     r.lost = r.found = 0; r.boxes = []; openWall(r);
     // (their numbers are rounded: a hair wider, or one falls through between the last step and the landing)
     r.root.visible = true; r.head.solids.forEach(function (q) {
       var a = r.at(q.x, 0, q.z), b = { x: a.x, z: a.z, y0: q.y0 + r.fl, y1: q.y1 + r.fl, hx: q.hx + 0.004, hz: q.hz + 0.004, yaw: q.yaw + r.yaw, mat: q.mat, cover: !!q.cover, see: !!q.see, kind: q.kind || 'room', room: r.id }; if (b.y0 < 0.3) b.y0 = -0.5; else if (b.y1 - b.y0 < 0.62) b.deck = true; r.boxes.push(RP.W.addBox(b)); if (q.part) r.partL[q.part - 1].boxes.push([b, q]); });
-    r.partL.forEach(function (p) { p.ready(); }); r.st = 'in'; if (RP.W.nav) RP.W.navStale = true; if (r.def.use) r.def.use(r); RP.emit('roomin', r.id);
+    r.partL.forEach(function (p) { p.ready(); }); r.st = 'in'; houses(r); if (RP.W.nav) RP.W.navStale = true; if (r.def.use) r.def.use(r); RP.emit('roomin', r.id);
   }
   function go(r) {
-    r.token = null; if (r.st === 'in') { r.lost = 0; r.partL.forEach(function (p) { p.gone(); }); if (r.def.leave) r.def.leave(r); if (r.def.landmark) fold(r, false); RP.W.drop(r.boxes); r.hole = false; mendBox(r); tiles(r).forEach(cutTile); RP.emit('roomout', r.id); }
+    r.token = null; if (r.st === 'in') { r.lost = 0; r.partL.forEach(function (p) { p.gone(); }); if (r.def.leave) r.def.leave(r); if (r.def.landmark) fold(r, false); RP.W.drop(r.boxes); shutHouses(r); r.hole = false; mendBox(r); tiles(r).forEach(cutTile); RP.emit('roomout', r.id); }
     if (r.root) { R.scene.remove(r.root); r.root = null; } (r.geos || []).forEach(function (g) { g.dispose(); }); (r.mats || []).forEach(function (m) { m.dispose(); }); (r.tex || []).forEach(function (t) { t.dispose(); });
     if (r.took) { r.head.surf.forEach(function (s) { pools.s.give(s[0]); }); r.head.sheets.forEach(function (s) { pools.p.give(s); }); r.took = false; }
     var c = cache[r.pack]; if (c && --c.n <= 0) delete cache[r.pack]; r.geos = r.mats = r.tex = r.meshes = null; r.vol = r.env = null; r.partL = []; r.parts = {}; r.walls = []; r.st = 'far'; if (volOf === r) volOf = null;
@@ -430,11 +447,11 @@
   var OUT = /^(city|landmarks|beyond|screens|transit|crowd|cars|cars glass|cars shade|under shade|shop signs|iron glass|grass|yard-.*|river|streets-.*)$/, away = null;
   // from a flat with a view the backs of the city's walls aren't drawn, or its own house front would stand before the windows (only what the card leaves out changes: nothing is compiled again)
   // (view: 'city': behind a landmark's own face; the landmarks are put away, the streets stay)
-  var open_ = false, OWN = /^landmarks/;
+  var open_ = false, OWN = /^landmarks/, SMALL = /^(crowd|cars glass|cars shade|under shade|shop signs|iron glass|grass|yard-.*|streets-.*)$/;   // (SMALL: what nobody makes out from nine floors up)
   function outlook(on) { if (on === open_) return; open_ = on; [RP.Facade.mat, RP.Facade.first].forEach(function (m) { if (m) m.side = on ? T.FrontSide : T.DoubleSide; }); }
   function under() {
-    var c = RP.R.camera.position, r = null, i; outlook(X.list.some(function (q) { return q.def.view && q.st === 'in' && q.has(c.x, c.z, c.y); })); for (i = 0; i < X.list.length; i++) if (X.list[i].noWall && !X.list[i].def.view && X.list[i].st === 'in' && X.list[i].has(c.x, c.z, c.y)) r = X.list[i];
-    var own = !r && X.list.some(function (q) { return q.def.view === 'city' && q.st === 'in' && q.has(c.x, c.z, c.y); }), W = own ? OWN : OUT; if (own) r = true;
+    var c = RP.R.camera.position, r = null, i; for (i = 0; i < X.list.length; i++) if (X.list[i].noWall && !X.list[i].def.view && X.list[i].st === 'in' && X.list[i].has(c.x, c.z, c.y)) r = X.list[i];
+    var up = !r && X.list.find(function (q) { return q.def.view && q.st === 'in' && q.has(c.x, c.z, c.y); }), W = !up ? OUT : up.def.view === 'city' ? OWN : SMALL; if (up) r = up; outlook(!!up);
     if (!r) { if (away) { away.forEach(function (o) { o.visible = true; }); away = null; } return; }
     away = away || []; RP.R.scene.children.forEach(function (o) { if (o.visible && W.test(o.name || o.material && o.material.name || '')) { o.visible = false; if (away.indexOf(o) < 0) away.push(o); } });
   }
@@ -454,7 +471,7 @@
     frame: function (dt, sdt, on) {
       var f = RP.G.focus, i, r, best = null, bd = 60; if (!f) return;
       if (--tick < 0) {
-        tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (r.st === 'far' && r.d < NEAR && t && t.walls && (!r.def.lazy || r.asked2 || r.def.lazy())) come(r); else if (r.st === 'in' && r.d < FAR) openWall(r); else if ((r.st === 'in' || r.st === 'coming' || r.st === 'broken') && r.d > FAR) { r.asked2 = false; go(r); } }
+        tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (r.st === 'in') houses(r); if (r.st === 'far' && r.d < NEAR && t && t.walls && (!r.def.lazy || r.asked2 || r.def.lazy())) come(r); else if (r.st === 'in' && r.d < FAR) openWall(r); else if ((r.st === 'in' || r.st === 'coming' || r.st === 'broken') && r.d > FAR) { r.asked2 = false; go(r); } }
       }
       if (jobs.length) work(RP.G.loading || X.now ? 400 : hurry(f)); daylight(E.uRmD.value);
       for (i = 0; i < X.list.length; i++) {

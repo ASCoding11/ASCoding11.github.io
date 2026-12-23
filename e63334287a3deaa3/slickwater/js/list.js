@@ -266,6 +266,7 @@
       rooms/quiet
       rooms/home
       rooms/high
+      rooms/nine
       rooms/stacks
       es/rooms`,
 
