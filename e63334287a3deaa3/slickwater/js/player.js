@@ -205,7 +205,7 @@
     if (I.pressed('drop') && p.state === 'move' && !p.swap && !p.reload) RP.Items.playerDrop(p);
   };
 
-  function setState(p, s) { p.state = s; p.st = 0; }
+  function setState(p, s) { p.state = s; p.st = 0; p.leap = false; }
   // what the street hears of it (traffic, people, patrol): at most twice a second for each kind
   var crimeT = {};
   function crime(p, kind, victim, loud) {
@@ -312,6 +312,7 @@
   // ---- jump / vault / climb decision
   function traverseOrJump(p, dir) {
     if (RP.Escape && RP.Escape.grab(p, In().move.x || In().move.y ? dir : null)) return;   // a ladder in reach
+    if (leap(p, dir)) return;
     // reach further the faster you're going (running at a wall and pressing jump a stride away still vaults it)
     if (tryTraverse(p, dir, 0.95 + M.clamp(p.speed, 0, 6) * 0.22, p.state === 'swim' ? OUT : heavy(p) > 6 ? 0.95 : TU.climbMax)) return;
     // a plain jump, keeping momentum
@@ -321,6 +322,18 @@
     if (p.speed < 0.5) p.vel.set(0, TU.jumpV, 0);
     p.actor.move(p.speed < 1.2 ? 'jumpUp' : 'jump');
     RP.Audio.step(p.gmat, p.pos, 1.5);
+  }
+  // Running at the edge of a roof: over the parapet and across to the next one, if it is in reach. The jump is as strong as the gap needs
+  // (up to 8.3 m/s, a sprint and a push), and lands past the parapet over there. False: too far, too high, or no edge
+  var LG = 15;
+  function leap(p, dir) {
+    if (p.speed < 3.8 || p.pos.y < 4 || heavy(p) > 8) return false;
+    var y = p.pos.y, edge = 0, wall = 0, near = 0, land = 0, far = -1e9, s, h, at = function (d) { return W.ground(p.pos.x + dir.x * d, p.pos.z + dir.z * d, y + 1.4, 0).y - y; };
+    for (s = 0.2; s < 2.8; s += 0.1) { h = at(s); if (h < -2.2) { edge = s; break; } if (h > 0.4 && !near) near = s; wall = Math.max(wall, h); } if (!edge || wall > 1.3) return false;
+    for (s = edge + 0.1; s < edge + 7; s += 0.1) { h = at(s); if (h > -7) { land = s; break; } } if (!land) return false;
+    for (s = land; s < land + 0.8; s += 0.1) far = Math.max(far, at(s)); if (far > 1.3 || W.blocked(p.pos.x + dir.x * (land + 0.6), y + far + 0.05, p.pos.z + dir.z * (land + 0.6), 0.28, 1.5)) return false;
+    var up = Math.max(wall, far, 0.2) + 0.3, v, vy, D = land + 0.5; for (; up < 2.1; up += 0.1) { vy = Math.sqrt(2 * LG * up); v = D / (vy / LG + Math.sqrt(2 * (up - far) / LG)); if (v > 8.3) continue; var t = Math.max(0, near - 0.3) / v; if (!near || vy * t - LG * t * t / 2 > wall - 0.55) break; } if (up >= 2.1) return false;
+    v = Math.max(v, 3.5); setState(p, 'air'); p.fallStart = y - 0.6; p.leap = true; p.vel.set(dir.x * v, vy, dir.z * v); p.yaw = Math.atan2(dir.x, dir.z); p.actor.move('jump'); RP.Audio.step(p.gmat, p.pos, 1.8); return true;
   }
   // vault over or climb onto what is in front, if it is in reach and there's room: true if it started
   function tryTraverse(p, dir, reach, maxTop) {
@@ -335,7 +348,9 @@
       var over = p.pos.clone().addScaledVector(n, ob.dist + dep);
       var gOver = W.ground(over.x, over.z, topY + 0.1, 0.1);
       var onTop = p.pos.clone().addScaledVector(n, ob.dist + 0.45);
-      if (ob.top <= TU.vaultMax && gOver.y < topY - 0.3 && !W.blocked(over.x, gOver.y, over.z, 0.3, 1.6)) {
+      // nothing below on the far side (the edge of a roof): onto it, not over it
+      if (gOver.y < topY - 4.5 && p.pos.y > 4 && !p.esc) { onTop.addScaledVector(n, -0.33); if (W.ground(onTop.x, onTop.z, topY + 0.1, 0).y < topY - 0.2) return false; }
+      else if (ob.top <= TU.vaultMax && gOver.y < topY - 0.3 && !W.blocked(over.x, gOver.y, over.z, 0.3, 1.6)) {
         startTraverse(p, 'vault', n, over, gOver.y, 1 + Math.max(0, dep - 1.4) * 0.2, topY, ob.dist); return true;
       }
       if (!W.blocked(onTop.x, topY, onTop.z, 0.28, 1.6)) { startTraverse(p, ob.top <= TU.vaultMax ? 'climbLow' : 'climb', n, onTop, topY, ob.top <= TU.vaultMax ? 0.6 : 0.95, null, ob.dist); return true; }
@@ -437,18 +452,19 @@
 
   // ---- in the air: gravity, keep momentum, land by height
   function stepAir(p, dt) {
-    p.vel.y -= TU.gravity * dt;
+    p.vel.y -= (p.leap ? LG : TU.gravity) * dt;
     var I = In(), wish = wishDir(_v);
     // a little air control
     p.vel.x += wish.x * 2.5 * dt; p.vel.z += wish.z * 2.5 * dt;
     var ox = p.pos.x, oz = p.pos.z;
-    W.move(p.pos, p.vel.x * dt, p.vel.z * dt, p.radius, 1.7, 0.1);
+    W.move(p.pos, p.vel.x * dt, p.vel.z * dt, p.radius, 1.7, p.leap ? 0.6 : 0.1);
     if (Math.abs(p.pos.x - ox - p.vel.x * dt) > 0.001) p.vel.x *= 0.3;
     if (Math.abs(p.pos.z - oz - p.vel.z * dt) > 0.001) p.vel.z *= 0.3;
     p.pos.y += p.vel.y * dt;
+    if (p.vel.y < -4 && RP.Escape) RP.Escape.cloth(p, p.pos.y - p.vel.y * dt);   // an awning takes the fall
     p.fallStart = Math.max(p.fallStart, p.pos.y);
     // jumped into a low wall while pushing toward it: go over it (a mantle), as on the ground
-    if (p.st > 0.06 && wish.lengthSq() > 0.09 && p.pos.y - p.fallStart > -0.6 && tryTraverse(p, fwdOf(p.yaw), 0.9, TU.vaultMax + 0.25)) { p.actor.endMove(/^jump/); return; }
+    if (p.st > 0.06 && !(p.leap && p.vel.y > 0) && wish.lengthSq() > 0.09 && p.pos.y - p.fallStart > -0.6 && tryTraverse(p, fwdOf(p.yaw), 0.9, TU.vaultMax + 0.25)) { p.actor.endMove(/^jump/); return; }
     // grab a ledge in front while falling or near the top of a jump
     if (I.down('jump') && p.vel.y < 2 && p.st > 0.12) {
       var ob = probeAhead(p, fwdOf(p.yaw), 0.6);
