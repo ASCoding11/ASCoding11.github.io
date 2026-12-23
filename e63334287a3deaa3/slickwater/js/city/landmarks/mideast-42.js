@@ -62,7 +62,7 @@
     shell: function (k) {
       var T = D.chanin, i; E.stack(k, T, function (a, b) { return a < 1 ? ['brB', { b: 18.4 }] : a > 175 ? null : a > 90 ? ['brBT', { t: 3 }] : 'brB'; }, { par: 'brBP' }); var P = L.wound(T[0][2]); k.prism(L.grow(P, 0.05), 0, 5.4, 'shop', { fl: 1 }); k.prism(L.grow(P, 0.12), 5.4, 7.4, 'chB'); k.prism(L.grow(P, 0.06), 7.4, 12.6, 'baseL', { fl: 1 }); k.prism(L.grow(P, 0.2), 12.6, 17.4, 'chF'); k.cornice(P, 17.2, [[0, 0], [0.4, 0.2], [0.4, 0.8], [0, 1]], 'brLP');
       // the crown: buttresses standing out from a set-back core, lit from behind them
-      k.flood = ['#ffdf9c', 1.7, 0.7, 170, 200]; var c = E.R(1014.6, 267.6, 1025.2, 297.6); k.prism(E.R(1012.7, 264.6, 1027, 300.6), 176, 178.6, 'brBP'); k.cap(E.R(1012.7, 264.6, 1027, 300.6), 178.6, 'gravel'); k.prism(c, 176, 196, 'brBT', { t: 3 }); k.cap(c, 196, 'gravel');
+      k.flood = ['#ffdf9c', 1.7, 0.7, 170, 200]; var c = E.R(1014.6, 267.6, 1025.2, 297.6); k.prism(E.R(1012.7, 264.6, 1027, 300.6), 174.5, 178.6, 'brBP'); k.cap(E.R(1012.7, 264.6, 1027, 300.6), 178.6, 'gravel'); k.prism(c, 176, 196, 'brBT', { t: 3 }); k.cap(c, 196, 'gravel');
       for (i = 0; i < 12; i++) { var z = 264.9 + i * 3.22; [[1012.7, -1], [1027.2, 1]].forEach(function (s) { k.box(s[0] + s[1] * 0.2, z, 2.6, 1, 174, 187, 'brLP', { plain: true }); k.box(s[0] - s[1] * 1.4, z, 2.4, 1, 187, 193, 'brLP', { plain: true }); }); } for (i = 0; i < 5; i++) [[264.4, -1], [300.8, 1]].forEach(function (s) { var x = 1014 + i * 2.95; k.box(x, s[0] + s[1] * 0.2, 1, 2.6, 174, 187, 'brLP', { plain: true }); k.box(x, s[0] - s[1] * 1.6, 1, 2.6, 187, 193, 'brLP', { plain: true }); }); k.flood = null; E.solid(k, T, 90);
     },
     detail: [function (k) {
