@@ -31,7 +31,7 @@
 
   // ------------------------------------------------------------------ the goal
   function goal() {
-    var o = K.route && K.all[K.route], a = o && K.where(o); if (a) return { x: a.x, y: a.y || 0, z: a.z, r: o.r || a.r, mark: o };
+    var o = K.route && K.all[K.route], a = o && K.where(o); if (a) return { x: a.x, y: a.y || 0, z: a.z, r: o.r || a.r, mark: o, st: o.in ? 0 : a.y || 0 };   // (st: how high the street to it is; upstairs in a house is still the street below)
     a = G.objPos; return a ? { x: a.x, y: a.y, z: a.z, mark: null } : null;
   }
 
@@ -83,7 +83,7 @@
     if (far < (car ? 24 : 34) || car && (p.vehicle.ty.water || p.vehicle.ty.air)) { drop(); S.left = far; return; }
     var off = w ? follow(w, at.x, at.z) : 0; offT = w && off > (car ? 26 : 45) ? offT + dt : 0;
     var moved = w && Math.hypot(w.to.x - g.x, w.to.z - g.z) > 14;
-    if (askT <= 0 && (!w || moved || offT > 0.5 || (car !== wasCar && w.foot === car))) { askT = moved ? 1.6 : 2.2; offT = 0; idx = 0; drawn = -1; S.way = w = S.find(at.x, at.z, g.x, g.z, !car, at.y, g.y); if (w) follow(w, at.x, at.z); }
+    if (askT <= 0 && (!w || moved || offT > 0.5 || (car !== wasCar && w.foot === car))) { askT = moved ? 1.6 : 2.2; offT = 0; idx = 0; drawn = -1; S.way = w = S.find(at.x, at.z, g.x, g.z, !car, at.y, g.st == null ? g.y : g.st); if (w) follow(w, at.x, at.z); }
     // on a lot or a yard with the goal in sight: the road is the long way round, and "turn back" would be wrong; the mark itself shows the way
     if (w && car && far < 110 && follow(w, at.x, at.z) > 14) { drop(); w = null; }
     wasCar = car; if (!w) { S.left = far; S.next = null; return; }

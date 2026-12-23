@@ -88,22 +88,13 @@
   // the benches and chairs of the parks near you: some sit there, the more the finer the hour
   var seats = { id: 'seats', m: [], x: 0, z: 0, many: true, n: function (h) { var k = RP.Parks && RP.Parks.seats ? RP.Parks.seats.length : 0; if (!k || wet()) return 0; return Math.min(26, Math.round(k * 0.3)) * (mid(h, 11.5, 19.5) ? 1 : mid(h, 8, 11.5) || mid(h, 19.5, 22.5) ? 0.6 : mid(h, 6, 8) || h >= 22.5 ? 0.2 : 0.06); } };
   X.LIST.push(seats);
+  function idler(x, z) { var I = RP.Idlers && RP.Idlers.list, i; if (I) for (i = 0; i < I.length; i++) if (Math.hypot(I[i].x - x, I[i].z - z) < 0.6) return true; return false; }   // (somebody plays chess there)
   function seat() {   // a free one, the same ones first
-    var L = RP.Parks.seats, F = G.focus, i, j, b = null, bs = 9; for (i = 0; i < 24; i++) { var q = L[Math.floor(Math.random() * L.length)]; if (!q) continue; var d = Math.hypot(q[0] - F.x, q[2] - F.z); if (d < 4) continue; for (j = 0; j < seats.m.length; j++) { var o = seats.m[j].spot; if (o && (Math.abs(o.sx - q[0]) + Math.abs(o.sz - q[2]) < 0.8 || Math.hypot(o.p.x - q[0] - Math.sin(q[3]) * 0.42, o.p.z - q[2] - Math.cos(q[3]) * 0.42) < 0.7)) break; } if (j < seats.m.length) continue; var k = h01(q[0], q[2]) + d / 160; if (k < bs) { bs = k; b = q; } }
+    var L = RP.Parks.seats, F = G.focus, i, j, b = null, bs = 9; for (i = 0; i < 24; i++) { var q = L[Math.floor(Math.random() * L.length)]; if (!q) continue; var d = Math.hypot(q[0] - F.x, q[2] - F.z); if (d < 4 || idler(q[0], q[2])) continue; for (j = 0; j < seats.m.length; j++) { var o = seats.m[j].spot; if (o && (Math.abs(o.sx - q[0]) + Math.abs(o.sz - q[2]) < 0.8 || Math.hypot(o.p.x - q[0] - Math.sin(q[3]) * 0.42, o.p.z - q[2] - Math.cos(q[3]) * 0.42) < 0.7)) break; } if (j < seats.m.length) continue; var k = h01(q[0], q[2]) + d / 160; if (k < bs) { bs = k; b = q; } }
     if (!b) return null; var s = Math.sin(b[3]), c = Math.cos(b[3]); return { x: b[0] + s * 0.42, y: b[1], z: b[2] + c * 0.42, sx: b[0], sz: b[2], yaw: b[3], pose: 'seat' };
   }
 
-  // the bus stops near you: one to four people each, most of them looking where the bus stays
-  var stops = { id: 'stops', m: [], x: 0, z: 0, many: true, n: function (h, r) { return RP.City && RP.City.at ? Math.round((mid(h, 7, 10) || mid(h, 16, 19.5) ? 10 : mid(h, 6, 23) ? 6 : 1) * (r ? 0.6 : 1)) : 0; } }; X.LIST.push(stops);
-  function stop() {
-    var F = G.focus, t = RP.City.at(F.x + (Math.random() - 0.5) * 150, F.z + (Math.random() - 0.5) * 150), A = t && t.props && t.props[6]; if (!A || !A.length) return null;
-    var i = Math.floor(Math.random() * A.length / 6) * 6, q = Math.floor(Math.random() * 4), w = A[i + 3], s = Math.sin(w), c = Math.cos(w), a = -1.5 + q * 1, f = q % 2 ? 0.25 : 1.15, x = A[i] + c * a + s * f, z = A[i + 2] - s * a + c * f; if (Math.hypot(x - F.x, z - F.z) > 90 || road(x, z) || h01(A[i], q) < 0.35) return null;
-    for (var j = 0; j < stops.m.length; j++) if (stops.m[j].spot && Math.hypot(stops.m[j].spot.p.x - x, stops.m[j].spot.p.z - z) < 0.6) return null; if (W.blocked(x, W.ground(x, z, 3).y + 0.35, z, 0.22, 1.1)) return null;
-    return { x: x, z: z, yaw: w + (q === 1 ? 0 : 0.9) + (Math.random() - 0.5) * 0.4, pose: q === 0 ? 'text' : q === 3 ? 'phone' : 'idle' };
-  }
-
-  // a bus stands at the stop (js/stops.js): the next of those who wait here, free to get in
-  X.rider = function (x, z, r) { for (var i = 0; i < stops.m.length; i++) { var m = stops.m[i]; if (m.state !== 'act' || Math.hypot(m.pos.x - x, m.pos.z - z) > r) continue; forget(m); m.pose = 'idle'; return m; } return null; };
+  // Who waits at a bus stop is js/idlers.js's; who gets in and out of the bus, js/stops.js's.
 
   // ------------------------------------------------------------------ filling them
   function settle(m, p) { if (p.at) { m.yaw = p.yaw; m.state = 'act'; m.until = 1e9; stroll(m); return; } m.state = 'act'; m.until = 1e9; m.t = 0; m.speed = 0; m.face = null; m.yaw = Math.atan2(Math.sin(p.yaw), Math.cos(p.yaw)); m.pose = p.pose; if (p.y != null) { m.fy = m.y = m.pos.y = p.y; m.pos.x = p.x; m.pos.z = p.z; } }
@@ -123,18 +114,18 @@
   function loose(o) { return o.many || o.walk || o.low; }
   function room(o) { var w = RP.Peds.want(), all = Math.round(w * 0.66) - men.length; return loose(o) ? Math.min(all, Math.round(w * 0.36) - lows) : Math.min(all, Math.round(w * 0.55) - men.length + lows); }   // (lines and steps, and plazas and benches, each have a share; a third at least walk down the street)
   function fill(o, n) {
-    var i, j, p = null, m; if (o.m.length >= n || room(o) <= 0) return false; if (o.many || o.walk) { i = 0; p = o.walk ? from(o) : o === stops ? stop() : seat(); } else for (i = 0; i < n + 6; i++) { for (j = 0; j < o.m.length; j++) if (o.m[j].spot.i === i) break; if (j === o.m.length && (p = o.at(i))) break; }
+    var i, j, p = null, m; if (o.m.length >= n || room(o) <= 0) return false; if (o.many || o.walk) { i = 0; p = o.walk ? from(o) : seat(); } else for (i = 0; i < n + 6; i++) { for (j = 0; j < o.m.length; j++) if (o.m[j].spot.i === i) break; if (j === o.m.length && (p = o.at(i))) break; }
     if (!p) return false; var d = Math.hypot(p.x - G.focus.x, p.z - G.focus.z); if (d > IN + 20 || !RP.Collide.ready(p.x, p.z)) return false;
     if (fresh > 4.2 || d > 75 || !sees(p.x, 1.3, p.z) && d > 14) { if (!swap()) return false; m = RP.Peds.add({ x: p.x, z: p.z, y: p.y, yaw: p.yaw }, { keep: true, mood: 'stand', pose: p.pose, body: p.body }); if (!m) return false; take(o, i, p, m); settle(m, p); return true; }
     if (Math.random() < 0.25 && (m = passer(p))) { take(o, i, p, m); walkTo(m, p); return true; } return false;
   }
   // one more here is one less elsewhere: somebody out of your sight, or anybody when you have only just come
-  function swap() { var L = RP.Peds.list, i, m; if (L.length < RP.Peds.want()) return true; for (i = 0; i < 30; i++) { m = L[Math.floor(Math.random() * L.length)]; if (!m.keep && !m.call && !m.scene && m.state !== 'down' && (fresh > 4.2 || !m.seen)) { RP.Peds.remove(m); return true; } } return false; }
+  X.swap = swap; function swap() { var L = RP.Peds.list, i, m; if (L.length < RP.Peds.want()) return true; for (i = 0; i < 30; i++) { m = L[Math.floor(Math.random() * L.length)]; if (!m.keep && !m.call && !m.scene && m.state !== 'down' && (fresh > 4.2 || !m.seen)) { RP.Peds.remove(m); return true; } } return false; }
   // the first in line has their tickets: everybody moves up
   function up(o) { var a = null, i; for (i = 0; i < o.m.length; i++) if (o.m[i].spot.i === 0) a = o.m[i]; if (a) leave(a); for (i = 0; i < o.m.length; i++) { var m = o.m[i], p = o.at(m.spot.i - 1); if (!p || m.state !== 'act') continue; m.spot.i--; m.spot.p = p; walkTo(m, p); } }
 
   // on Low and on a phone there are fewer people altogether, so fewer here too
-  X.want = function (o, h, r) { return Math.round(o.n(h == null ? hour() : h, r == null ? rest() : r) * (RP.touch ? 0.22 : RP.R && RP.R.qname === 'low' ? 0.45 : 1)); };
+  X.want = function (o, h, r) { if (o.one) return o.n(h == null ? hour() : h, r == null ? rest() : r); return Math.round(o.n(h == null ? hour() : h, r == null ? rest() : r) * (RP.touch ? 0.22 : RP.R && RP.R.qname === 'low' ? 0.45 : 1)); };
 
   function here(o) { return o.many || Math.hypot(o.x - G.focus.x, o.z - G.focus.z) <= IN; }
   RP.sys.add('spots', { order: 43,
@@ -151,7 +142,7 @@
       while (tries-- > 0 && performance.now() - t0 < 2.5) {
         for (i = 0; i < X.LIST.length; i++) if (here(o = X.LIST[turn = (turn + 1) % X.LIST.length])) break; if (i === X.LIST.length) break; if (o.walk && o.tried < o.max) { net(o); if (fresh > 0) net(o); } var n = X.want(o, h, r); fill(o, n);
         if (o.m.length > n + 1) { m = o.m[o.m.length - 1]; if (!m.seen && m.near > 30) { forget(m); P.remove(m); } else if (m.state === 'act') leave(m); }
-        if (o.line && fresh <= 0 && o.m.length && G.time > (o.next || 0)) { o.next = G.time + 9 + Math.random() * 12; up(o); }
+        if (o.line && fresh <= 0 && o.m.length && G.time > (o.next || 0)) { o.next = G.time + (o.slow ? 16 : 9) + Math.random() * 12; up(o); }
       }
     } });
 })();

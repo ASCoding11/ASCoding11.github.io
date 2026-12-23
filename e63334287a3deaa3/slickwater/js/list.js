@@ -70,6 +70,7 @@
       city/parks/railyard
       city/parks/central
       city/parks/zoo
+      city/parks/reservoir
       city/parks/memorial
       city/parks/through
       city/parks/piers
@@ -121,13 +122,14 @@
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
-      city/landmarks/chelsealeft
+      city/landmarks/chelsearest
       city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2
       city/landmarks/chelsea-left
+      city/landmarks/chelsea-fifth
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
@@ -217,6 +219,7 @@
       traffic
       peds
       spots
+      outings
       police
       events
       es/life`,
@@ -239,6 +242,7 @@
       rooms/bodyshop
       rooms/hardware
       rooms/station
+      rooms/tower
       es/rooms`,
 
     yards: `
@@ -259,10 +263,12 @@
       sets/landings
       sets/westpads
       sets/sights
+      sets/terminal
       sets/under
       sets/wedding
       city/yards
       city/rooftops
+      city/boards
       city/riverside
       city/edges
       city/play
