@@ -1,4 +1,4 @@
-"""Makes Stormrig's people from Microsoft Rocketbox avatars (MIT License, Copyright (c) 2020 Microsoft). A copy of Agent 00X's
+"""Makes Threeline's people from Microsoft Rocketbox avatars (MIT License, Copyright (c) 2020 Microsoft). A copy of Agent 00X's
 tools/chars/people.py that also takes spectacles (a second see-through texture) and masks; the notes below are its own.
 
 Each person is one skinned mesh with one texture atlas, bound to the game's own 67-joint skeleton (skeleton.json) so

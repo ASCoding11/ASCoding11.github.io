@@ -1,6 +1,6 @@
 """Makes every sound effect in Threeline out of numbers: python sfx.py <cache folder> [names...]     (needs numpy, scipy, ffmpeg)
    With names, only those are worked out, into <cache folder>/sfx.npy to be looked at, and nothing is packed; with none, all of them go
-   into assets/audio/sfx.bin. The kit and the general sounds began in Stormrig; the lines, the city and the heroes are ours.
+   into assets/audio/sfx.bin. The kit and the general sounds began in this site's other action games; the lines, the city and the heroes are ours.
 
    How a hit is built: a low thump whose pitch falls (bent, so small speakers still show it), a body of filtered noise, a crack a few
    thousandths long, whatever rings (banks of damped tones that are not in tune with each other, which is what metal is), then what falls

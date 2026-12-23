@@ -87,3 +87,12 @@ Keys: WASD, Shift line/run, Space jump/kick off, C dive, Q zip, left mouse strik
 Plain scripts, one name (`TL`). `core` settings, words, events · `render` picture · `world` solid boxes · `input` · `anim chars poses rag` people · `fx` · `cam` · `geo city` buildings · `body` movement · `lines` · `hero` · `foes fight mates` fighting and friends · `street` traffic and passers-by · `kit` what chapters are written with · `story` lines said · `hud menu touch` · `levels/*` · `main` loop · `boot`.
 Tests: `tests/sim.js` (movement without a picture), `tests/play.js` (the real page, a step at a time), `tests/bot.js` (somebody to play it).
 Budget at Medium: about 200 draws, under 400,000 triangles, a city block at a time.
+
+See `tests/README.md` for how to run them.
+
+## Weak spots, said plainly
+- Nobody has heard it: sound levels were set by number. The voices are computer-made.
+- Difficulty is a guess; only bots have fought.
+- People from the library have stiff faces: no lip movement to speak of.
+- Buildings are boxes with good walls. From close up, on a roof, vents and stair heads look plain.
+- Rounding a corner tight against a wall the camera can still lose the hero for a moment.
