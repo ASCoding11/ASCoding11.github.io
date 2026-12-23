@@ -97,7 +97,8 @@
     offer(); listJobs();
     $('btnGoOn').onclick = function () { Game().play('load'); };
     $('btnPlay').onclick = function () { if (Game().saved() && !sure) { sure = true; $('btnPlay').textContent = RP.t('Start over? Press again'); $('goOnWhere').textContent = RP.t('Jobs and money go back to zero.'); $('btnPlay').after($('goOnWhere')); $('btnPlay').classList.add('sure'); return; } Game().play('new'); };
-    $('btnMissions').onclick = function () { picked = null; listJobs(); showScreen('missions'); }; $('jobPlay').onclick = playJob;
+    // (Jobs opens with the one that comes next in view, a few before it)
+    $('btnMissions').onclick = function () { picked = null; listJobs(); showScreen('missions'); var L = $('missionList'), c = L.querySelector('[aria-current=true]'); if (c) { var q = c.getBoundingClientRect(), z = L.getBoundingClientRect(); L.scrollTop += q.top - z.top - (z.height - q.height) * 0.4; } }; $('jobPlay').onclick = playJob;
     $('title').addEventListener('focusin', function (e) { dial(e.target); }); $('title').addEventListener('mouseover', function (e) { var b = e.target.closest('.menu .btn'); if (b) dial(b); }); $('title').querySelector('.menu').addEventListener('mouseleave', function () { dial(document.activeElement); }); $('missionsBack').onclick = function () { showScreen('title'); };
     $('btnSettings').onclick = function () { RP.Audio.init(); openSettings('title'); }; $('btnControls').onclick = function () { openControls('title'); };
     $('pResume').onclick = function () { Game().pause(false); }; $('pRestart').onclick = function () { showScreen(null); G.paused = false; Game().lock(); RP.Run.retry(); }; $('pLeave').onclick = function () { Game().leave(); };
@@ -126,7 +127,7 @@
 
   Mn.open = curScreen; Mn.back = goBack; Mn.pad = menuPad; Mn.map = openMap; Mn.pauseText = pauseText; Mn.offer = offer; Mn.build = buildMenus;
   // a list that goes on below its edge says so (the class fades it out there)
-  function goesOn(el) { el.classList.toggle('more', el.scrollHeight - el.clientHeight - el.scrollTop > 6); }
+  function goesOn(el) { el.classList.toggle('more', el.scrollHeight - el.clientHeight - el.scrollTop > 14); }
   function edges() { document.querySelectorAll('.sheet.tall>.body, .wrows').forEach(function (el) { var f = function () { goesOn(el); }; el.addEventListener('scroll', f, { passive: true }); new ResizeObserver(f).observe(el); new MutationObserver(f).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }); }
   // a finished job's medals, for the card in the street: what each is called, and whether you have it
   Mn.medals = function (id) { return ((RP.missions.list[id] || {}).medals || []).map(function (m) { return '<span' + (wonOf(id, m) ? ' class="on"' : '') + '>' + medal(wonOf(id, m)) + esc(RP.t(m.text).split(': ')[0]) + '</span>'; }).join(''); };

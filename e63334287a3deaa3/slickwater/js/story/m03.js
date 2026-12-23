@@ -28,6 +28,7 @@
 
   K.mission({
     id: 'wedding-cake', num: 3, title: 'Wedding Cake', kind: 'story', who: 'jonah', giver: 'nell', at: 'diner', needs: ['lunch-rush'], pay: 900,
+    people: ['nell', 'nyf07', 'nym14'],
     blurb: "Hale's lawyer marries under the Washington Square Arch today, with forty stolen buildings in a case under the table. The cake is ours.",
     setup: function (mm) { mm.cake = 1; mm.g = 0; mm.smooth = 0; K.be('jonah'); },
     steps: [

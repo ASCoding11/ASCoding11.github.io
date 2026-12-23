@@ -131,7 +131,7 @@
     'Fountains': 'Fuentes',
     'New York, recorded in the street': 'Nueva York, grabada en la calle',
     'Guns': 'Armas',
-    'Film sound libraries': 'Archivos de sonido de cine',
+    'Film sound libraries': 'Archivos de sonido de cine', 'Instruments': 'Instrumentos', 'Public Domain': 'Dominio público', 'Drums': 'Batería', 'Voices: made by a computer, not meant to sound like any real person': 'Voces: hechas por computadora, sin imitar a ninguna persona real',
     'People': 'Personas',
     'Nobody in the game is meant to look like a real person.': 'Nadie en el juego pretende parecerse a una persona real.',
     'Faces': 'Caras',

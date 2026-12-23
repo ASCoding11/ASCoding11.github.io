@@ -53,7 +53,8 @@
   function go() { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
   function hush() { if (el) el.pause(); if (talk) { try { talk.stop(); } catch (e) {} talk = null; } cur = null; }
   function sound(s) {                                    // puts on what the station is at just now
-    var i = s.item, at = Math.max(0, T - s.t); if (cur === i) { if (i.song && !el.seeking && el.readyState > 2 && Math.abs(el.currentTime - at) > 1.5) s.t = T - el.currentTime; return; }      // (a slow line, or a server that can't jump into a file: the station waits for its song)
+    var i = s.item, at = Math.max(0, T - s.t); if (i.song && i.d - at < 25 && level > 0) fetchTalk(S[R.station].ads);      // (the adverts are only fetched when one is near)
+    if (cur === i) { if (i.song && !el.seeking && el.readyState > 2 && Math.abs(el.currentTime - at) > 1.5) s.t = T - el.currentTime; return; }      // (a slow line, or a server that can't jump into a file: the station waits for its song)
     hush(); cur = i; if (i.song) { var v = A.index().songs[i.song]; el.src = A.base + i.song + '.mp3?v=' + (v ? v[1] : 0); el.onloadedmetadata = function () { if (cur === i) { var a = T - s.t; if (a > 0.4) el.currentTime = Math.min(a, i.d - 0.5); } }; go(); }
     else if (i.say) { var c = A.clips[i.say]; if (!c) { fetchTalk(i.say.split('.')[1]); cur = null; return; } c = c[0]; if (at > c.d) return; talk = A.ctx.createBufferSource(); talk.buffer = c.b; talk.connect(speech); talk.start(0, c.t + at, c.d - at); }
     if (level > 0.5) { label(); if (at < 2 && i.song && shown < T) show(3.2); }
@@ -61,7 +62,7 @@
   function fetchTalk(k) { if (loading[k] || A.has(lines(k)[0])) return; loading[k] = 1; A.load(['talk.' + k]).then(function () { loading[k] = 0; }); }
   R.tune = function (id, quietly) {
     if (id !== 'off' && !S[id]) return; R.station = id; if (!keep || RP.save.radio !== keep) keep = RP.part ? RP.part('radio', { station: 'night' }) : {}; keep.station = id; hush(); if (A.ok && !quietly) { A.ui && A.play('mech.dry', { bus: 'ui', gain: 0.25 }); }
-    if (id !== 'off') { if (A.ok) { fetchTalk(id); fetchTalk(S[id].ads); } } if (!quietly) { label(); show(4); }
+    if (id !== 'off') { if (A.ok) fetchTalk(id); } if (!quietly) { label(); show(4); }
   };
   R.next = function (d) { var L = IDS.concat('off'), i = L.indexOf(R.station); R.tune(L[(i + (d || 1) + L.length) % L.length]); };
 
@@ -81,7 +82,7 @@
   // ------------------------------------------------------------------ every frame
   R.step = function (dt, car, pos) {                     // car: the one you sit in, or null; pos: where you are
     T += dt; if (box && shown && T > shown) { shown = 0; box.classList.remove('on'); } if (!A.ok || !A.ready) return;
-    if (car) { if (mineCar !== car) { mineCar = car; if (!keep) { keep = RP.part ? RP.part('radio', { station: 'night' }) : { station: 'night' }; R.station = S[keep.station] ? keep.station : keep.station === 'off' ? 'off' : 'night'; } if (R.station !== 'off' && !(car.ty && (car.ty.water || car.ty.two))) { fetchTalk(R.station); fetchTalk(S[R.station].ads); label(); show(4); } } }
+    if (car) { if (mineCar !== car) { mineCar = car; if (!keep) { keep = RP.part ? RP.part('radio', { station: 'night' }) : { station: 'night' }; R.station = S[keep.station] ? keep.station : keep.station === 'off' ? 'off' : 'night'; } if (R.station !== 'off' && !(car.ty && (car.ty.water || car.ty.two))) { fetchTalk(R.station); label(); show(4); } } }
     var water = car && car.ty && (car.ty.water || car.ty.two || car.ty.engine === 'bike');      // (a boat or a bike has no radio)
     if (R.btn) R.btn.classList.toggle('on', !!car && !water); var near = 0, d; if (!car && mineCar && pos && !mineCar.dead) { d = Math.hypot(mineCar.pos.x - pos.x, mineCar.pos.z - pos.z); near = d < 16 ? Math.pow(1 - d / 16, 1.6) * 0.5 : 0; if (d > 60) mineCar = null; }
     var  want = R.station === 'off' || !A.index() || (car && car.dead) || water ? 0 : car ? 1 : near; level = want; RP.Music.radio = car && want ? 1 : 0;
