@@ -25,7 +25,7 @@
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
   var BODIES = {
-    marlow: {}, dez: {}, pip: {}, ada: {}, nell: {}, clipper: {}, clipper2: {}, brute: {}, crake: {}, glow: {}, glow2: {}, hem: {}, hembig: {}, benny: {}, jo: {}, win: {}, mags: {}, mum: {}, teo: {}, pa: {}, pb: {}, pc: {}, pd: {}, pe: {}, pf: {}
+    marlow: {}, dez: {}, pip: {}, ada: {}, nell: {}, clipper: {}, clipper2: {}, brute: {}, crake: {}, glow: {}, glow2: {}, halogen: {}, hem: {}, hembig: {}, benny: {}, jo: {}, win: {}, mags: {}, mum: {}, teo: {}, pa: {}, pb: {}, pc: {}, pd: {}, pe: {}, pf: {}
   };
   var KINDS = {}; Object.keys(BODIES).forEach(function (k) { KINDS[k] = [k]; });
 

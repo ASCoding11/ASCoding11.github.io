@@ -167,4 +167,6 @@ def glow(g):
     for s in 'lr': cuff(g, s, .06, .12, 'char', .002); cuff(g, s, .11, .014, 'sky', .007)
 def crake(g):
     brute(g); c = g.j('spine_03'); [g.ball(g.j('upperarm_' + s) + np.array([(.03 if s == 'l' else -.03), .03, 0]), (.105, .085, .115), 'steel', 'upperarm_' + s, None, None, 16, 8, .8, 0, .62) for s in 'lr']
-WEAR = {k: v for k, v in globals().items() if k in ('marlow', 'dez', 'pip', 'ada', 'clipper', 'brute', 'glow', 'crake')}
+def halogen(g):
+    goggles(g, .150, .10, 'white', 'lens', 'yellow', up=.0); [cuff(g, s, .05, .05, 'yellow', .008) for s in 'lr']; [g.ball(g.j('upperarm_' + s) + np.array([(.02 if s == 'l' else -.02), .045, 0]), (.075, .035, .085), 'white', 'upperarm_' + s, None, None, 14, 6, .8, 0, .62) for s in 'lr']
+WEAR = {k: v for k, v in globals().items() if k in ('marlow', 'dez', 'pip', 'ada', 'clipper', 'brute', 'glow', 'crake', 'halogen')}

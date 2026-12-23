@@ -103,6 +103,7 @@ CAST = {
     'crake':  {'src': 'Adults/Male_Adult_14', 'gear': 'crake', 'scale': 1.24, 'puff': {'spine': .058, 'upperarm': .042, 'lowerarm': .028, 'clavicle': .040, 'pelvis': .036, 'thigh': .026, 'calf': .014}, 'ops': {'body': [mul((.62, .48, .42), notskin2), grime(.5, 12, where=notskin2)]}},
     'glow':   {'src': 'Professions/Police_Male_02', 'skip': ['pistol', 'equipment', 'opacity'], 'gear': 'glow', 'puff': {'thigh': -.004}, 'ops': {'body': [heal(.43, .245, .57, .32), heal(.39, .42, .49, .475), mul((1.5, 1.35, 1.95)), tint((28, 196, 214), 1.2, either(box(.28, .39, .72, .404, 1), box(0, .40, .33, .412, 1), box(.67, .40, 1, .412, 1), box(.05, .93, .3, .94)), .3)], 'helmet': [mul((1.5, 1.35, 1.95))]}},
     'glow2':  {'src': 'Adults/Male_Adult_18', 'gear': 'glow', 'ops': {'body': [tint((52, 48, 70), 1, both(notskin, notbox(*HANDS_M)), .8)]}},
+    'halogen': {'src': 'Professions/Business_Male_05', 'gear': 'halogen', 'scale': 1.04, 'ops': {'body': [mul((3.1, 2.95, 2.55), notskin2), tint((236, 224, 190), 1, notskin2, .55)]}},
     'hem':    {'src': 'Professions/Sports_Male_01', 'patch': hem, 'skip': ['opacity'], 'size': {'body': 768, 'head': 384}},
     'hembig': {'src': 'Professions/Sports_Male_01', 'patch': hem, 'skip': ['opacity'], 'scale': 1.22, 'size': {'body': 768, 'head': 384}, 'puff': {'spine': .05, 'upperarm': .05, 'lowerarm': .046, 'clavicle': .04, 'pelvis': .03, 'thigh': .034, 'calf': .03, 'neck': .03, 'hand': .012}},
     # families and friends
