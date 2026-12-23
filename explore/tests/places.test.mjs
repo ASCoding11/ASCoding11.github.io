@@ -16,6 +16,7 @@ const indoors = (P, x, y) => P.buildings.find(b => inside(x, y, b.p[0]) && !b.p.
 const places = fs.readdirSync(dir).filter(d => fs.existsSync(path.join(dir, d, 'place.js')));
 assert.ok(places.length, 'there is at least one place');
 const hub = read('explore/index.html'), sitemap = read('sitemap.xml'), typed = read('404.html').match(/var PLACES = \[([^\]]*)\]/)[1];
+const VER = read('explore/js/world.js').match(/VER = '(\d+)'/)[1];
 globalThis.self = globalThis.window = globalThis;
 
 for (const id of places) {
@@ -40,5 +41,6 @@ for (const id of places) {
   assert.match(page, /openstreetmap\.org\/copyright/, `${id}: the map's credit`);
   assert.ok(hub.includes(`href="${id}/"`) && hub.includes(`/explore/${id}/"`), `${id}: not on explore/index.html`);
   assert.ok(sitemap.includes(`/explore/${id}/</loc>`), `${id}: not in sitemap.xml`); assert.ok(typed.includes(`'${id}'`), `${id}: not in PLACES in 404.html`);
+  const vers = new Set([...page.matchAll(/(?:\.\.\/js\/[a-z]+\.js|place\.js(?:on)?|explore\.css)\?v=(\d+)/g)].map(m => m[1])); assert.deepEqual([...vers], [VER], `${id}: its ?v= numbers and VER in js/world.js differ`);
   console.log(`${id}: ${P.buildings.length} buildings, ${P.trees.length / 4} trees, ${place.sights.length} sights. Fine.`);
 }

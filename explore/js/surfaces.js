@@ -561,10 +561,9 @@
     '  gCol *= mix(1.0, mix(0.80, 1.14, mac) * mix(0.92, 1.07, mac2) * (1.0 - smoothstep(0.52, 0.85, str) * 0.24) * (1.0 - low * 0.30 * (0.5 + mac)), k); gCol = mix(gCol, gCol * vec3(0.72, 0.86, 0.62), low * mac2 * 0.5 * k); }'
   ].join('\n');
   const F_FACADE = () => {
-    const n = FNAMES.length;
     return [
-      `const int NS = ${n};`,
-      'uniform vec4 uFA[NS]; uniform vec4 uFB[NS]; uniform vec3 uFT[NS]; uniform vec3 uFW[NS]; uniform vec4 uW0[NS * 3]; uniform vec4 uW1[NS * 3]; uniform mediump sampler2DArray uWCol; uniform mediump sampler2DArray uWNrm; uniform float uSize[NL]; uniform float uTrimL;',
+      // the styles come as a small picture, one row each: as plain uniforms they are more than many phones allow (224 in all)
+      'uniform highp sampler2D uTab; uniform mediump sampler2DArray uWCol; uniform mediump sampler2DArray uWNrm; uniform float uSize[NL]; uniform float uTrimL;',
       'varying vec4 vF; varying vec2 vS;',
       // how far inside (negative) an opening a point is; p from the middle of its sill
       'float sdOpen(vec2 p, vec2 wh, float sh){ float hw = wh.x * 0.5; vec2 q = abs(p - vec2(0.0, wh.y * 0.5)) - vec2(hw, wh.y * 0.5); float b = max(q.x, q.y); if (sh < 0.5) return b;',
@@ -572,11 +571,11 @@
       '  if (sh < 2.5) { r = wh.x; cx = r - hw; sp = wh.y - wh.x * 0.866; } else { r = hw; cx = 0.0; sp = wh.y - hw; }',
       '  return p.y > sp ? length(vec2(ax + cx, p.y - sp)) - r : max(b, ax - hw); }',
       'void facade(){',
-      '  int st = int(vS.x + 0.5); vec4 A = uFA[st], Bq = uFB[st]; float s = vF.x, v = vF.y, L = vF.z, H = abs(vF.w), gb = step(vF.w, 0.0);',
+      '  int st = int(vS.x + 0.5); vec4 A = texelFetch(uTab, ivec2(0, st), 0), Bq = texelFetch(uTab, ivec2(1, st), 0); float s = vF.x, v = vF.y, L = vF.z, H = abs(vF.w), gb = step(vF.w, 0.0);',
       '  vec2 wdx = dFdx(vec2(s, v)), wdy = dFdy(vec2(s, v)); float px = max(length(wdx), length(wdy));',
       '  float wl = Bq.x, sz = uSize[int(wl + 0.5)]; float ho = floor(vS.y * 7.0) * 0.37; vec2 wuv = vec2(s + ho * 3.1, vWPos.y) / sz;',
-      '  gEmis = 0.0; gSun = 1.0; lay(wl, wuv, wdx / sz, wdy / sz, 1.0); gCol *= vColor.rgb * 1.275 * uFT[st]; weather(1.0);',
-      '  vec3 trim = uFW[st]; float ts = uSize[int(uTrimL + 0.5)]; vec2 tuv = vec2(s, vWPos.y) / ts;',
+      '  gEmis = 0.0; gSun = 1.0; lay(wl, wuv, wdx / sz, wdy / sz, 1.0); gCol *= vColor.rgb * 1.275 * texelFetch(uTab, ivec2(2, st), 0).rgb; weather(1.0);',
+      '  vec3 trim = texelFetch(uTab, ivec2(3, st), 0).rgb; float ts = uSize[int(uTrimL + 0.5)]; vec2 tuv = vec2(s, vWPos.y) / ts;',
       // the plinth and the bands between floors
       '  float fl = v < A.y ? 0.0 : 1.0 + floor((v - A.y) / A.z), fy = fl < 0.5 ? 0.0 : A.y + (fl - 1.0) * A.z;',
       '  float bandK = 0.0;',
@@ -585,7 +584,7 @@
       '    float under = fl > 0.5 ? 0.0 : 0.0; float uy = fy + A.z - v; if (fl < 0.5) uy = A.y - v; if (uy > 0.0 && uy < 0.12 && v < H - 0.4) { float sl = max(0.0, uSunDir.y) / max(0.15, dot(uSunDir, gWN)); gSun *= 1.0 - (1.0 - smoothstep(0.05 * sl, 0.05 * sl + 0.03, uy)) * 0.8 * step(0.0, dot(uSunDir, gWN)); gCol *= mix(0.7, 1.0, smoothstep(0.0, 0.12, uy)); } }',
       '  float bays = floor((L - 0.5) / A.x + 0.25); if (bays < 0.5) { if (L > A.x * 0.62) bays = 1.0; else return; }',
       '  float bw = L / bays, k = clamp(floor(s / bw), 0.0, bays - 1.0), x = s - (k + 0.5) * bw;',
-      '  float nf = 1.0 + floor((H - A.y - 0.25) / A.z + 0.12); if (fl > nf - 0.5) return; float tier = fl < 0.5 ? 0.0 : (fl > nf - 1.5 && nf > 2.5 ? 2.0 : 1.0); int wi = st * 3 + int(tier); vec4 W0 = uW0[wi], W1 = uW1[wi];',
+      '  float nf = 1.0 + floor((H - A.y - 0.25) / A.z + 0.12); if (fl > nf - 0.5) return; float tier = fl < 0.5 ? 0.0 : (fl > nf - 1.5 && nf > 2.5 ? 2.0 : 1.0); int wi = int(tier + 0.5); vec4 W0 = texelFetch(uTab, ivec2(5 + wi, st), 0), W1 = texelFetch(uTab, ivec2(8 + wi, st), 0);',
       '  if (fy + W0.z + W0.y > H - 0.28) W0.y = H - 0.4 - fy - W0.z; if (W0.y < 0.7 || W0.x > bw - 0.02) return;',
       '  vec2 p = vec2(x, v - fy - W0.z), wh = W0.xy; float id = h21v(vec2(k * 7.0 + fl * 131.0 + vS.y * 977.0, fl + vS.y * 311.0));',
       '  if (abs(p.x) > wh.x * 0.5 + 0.6 || p.y < -0.4 || p.y > wh.y + 0.5) return;',
@@ -599,7 +598,7 @@
       '  float ln = max(dot(uSunDir, gWN), 0.02); vec2 lt = vec2(dot(uSunDir, gT), dot(uSunDir, gB)) / ln;',
       '  vec3 c0 = gCol; vec2 n0 = gN; float r0 = gRough, m0 = gMetal, a0 = gAO; float sun, em = 0.0;',
       '  if (dq < 0.0) { vec2 wuv2 = vec2(q.x / wh.x + 0.5, q.y / wh.y), sc = 1.0 / wh; vec4 a = textureGrad(uWCol, vec3(wuv2, W1.x), wdx * sc, wdy * sc), b = textureGrad(uWNrm, vec3(wuv2, W1.x), wdx * sc, wdy * sc); float gl = b.w; vec3 gc = a.rgb * a.rgb;',
-      '    float fr = W1.w; if (fr > 0.0) { float fk = 1.0 - smoothstep(fr - aa, fr + aa, -dq); gc = mix(gc, uFrame(st), fk); gl *= 1.0 - fk; }',
+      '    float fr = W1.w; if (fr > 0.0) { float fk = 1.0 - smoothstep(fr - aa, fr + aa, -dq); gc = mix(gc, texelFetch(uTab, ivec2(4, st), 0).rgb, fk); gl *= 1.0 - fk; }',
       // the room behind: a blind part way down in some, a pale wall far back in others
       '    float blind = step(0.62, id) * step(1.0 - fract(id * 37.0) * 0.75, wuv2.y); vec3 room = vec3(0.012, 0.012, 0.011) + vec3(0.05, 0.045, 0.038) * fract(id * 13.0) * smoothstep(0.1, 1.0, wuv2.y); room = mix(room, vec3(0.34, 0.32, 0.28) * (0.6 + 0.4 * fract(id * 91.0)), blind); gc = mix(gc, gc * 0.35 + room * 0.6, gl);',
       '    gCol = gc; gN = b.xy * 2.0 - 1.0; gRough = b.z; gMetal = gl * 0.62; gAO = a.a * mix(0.45, 1.0, smoothstep(0.0, D * 1.1 + 0.05, -dq)); sun = smoothstep(-0.012, 0.022, -sdOpen(q + lt * D, wh, W0.w));',
@@ -608,7 +607,7 @@
       '    vec2 ju = abs(gd.x) > 0.7 ? vec2(D * t, vWPos.y) : vec2(j.x, D * t); vec4 a = textureGrad(uCol, vec3(ju / ts, uTrimL), wdx / ts, wdy / ts); gCol = a.rgb * a.rgb * trim * (sw > 0.0 ? 1.0 : 0.62); gN = vec2(0.0); gRough = 0.9; gMetal = 0.0; gAO = mix(1.0, 0.5, t); vec3 jn3 = -(gT * gd.x + gB * gd.y); gWN = normalize(mix(gWN, jn3, 0.97)); vec3 kt = gT; sun = step(0.0, dot(uSunDir, jn3)) * smoothstep(-0.01, 0.02, -sdOpen(j + lt * D * t + (-gd) * 0.012, wh, W0.w)); }',
       '  gCol = mix(c0, gCol, open); gN = mix(n0, gN, open); gRough = mix(r0, gRough, open); gMetal = mix(m0, gMetal, open); gAO = mix(a0, gAO, open); gSun = mix(gSun, sun, open); gEmis = em * open;',
       '}'
-    ].join('\n').replace('uFrame(st)', 'uFR[st]').replace('uniform vec3 uFW[NS];', 'uniform vec3 uFW[NS]; uniform vec3 uFR[NS];');
+    ].join('\n');
   };
   // the ground: grass, with walks, roads and beds laid over it from the pictures of the map (uMapA, uMapB)
   const F_GROUND = [
@@ -729,9 +728,15 @@
     const wn = Object.keys(WIN), w = bakeStack(wn, WIN, wpx, WHEAD, true), V3 = THREE.Vector3, V4 = THREE.Vector4;
     const has = n => S.layer[n] === undefined ? S.layer.lime !== undefined ? S.layer.lime : 0 : S.layer[n], fr = { sash66: [0.72, 0.7, 0.63], sash11: [0.74, 0.73, 0.68], fan: [0.72, 0.7, 0.63], sash22: [0.034, 0.021, 0.013], case: [0.05, 0.03, 0.017] };
     const L = FNAMES.map(n => FA[n]);
+    // each style's row: spacing and floors, wall, tint, stone, frame, then the three windows twice (size and place, look and depth)
+    const tab = new Float32Array(FNAMES.length * 11 * 4), row = (i, k, v) => tab.set(v, (i * 11 + k) * 4);
+    L.forEach((f, i) => {
+      row(i, 0, [f.bay, f.gf, f.fh, 0.9]); row(i, 1, [has(f.wall), f.band || 0, 0.55, 0]); row(i, 2, f.tint || [1, 1, 1]); row(i, 3, f.trim); row(i, 4, fr[f.win[1][0]] || [0.5, 0.5, 0.5]);
+      f.win.forEach((q, n) => { row(i, 5 + n, [q[1], q[2], q[3], q[4]]); row(i, 8 + n, [wn.indexOf(q[0]), q[5], q[6], q[7]]); });
+    });
+    const tt = new THREE.DataTexture(tab, 11, FNAMES.length, THREE.RGBAFormat, THREE.FloatType); tt.needsUpdate = true;
     S.fu = {
-      uFA: { value: L.map(f => new V4(f.bay, f.gf, f.fh, 0.9)) }, uFB: { value: L.map(f => new V4(has(f.wall), f.band || 0, 0.55, 0)) }, uFT: { value: L.map(f => new V3(...(f.tint || [1, 1, 1]))) }, uFW: { value: L.map(f => new V3(...f.trim)) }, uFR: { value: L.map(f => new V3(...(fr[f.win[1][0]] || [0.5, 0.5, 0.5]))) },
-      uW0: { value: [].concat(...L.map(f => f.win.map(q => new V4(q[1], q[2], q[3], q[4])))) }, uW1: { value: [].concat(...L.map(f => f.win.map(q => new V4(wn.indexOf(q[0]), q[5], q[6], q[7])))) },
+      uTab: { value: tt },
       uWCol: { value: w[0].texture }, uWNrm: { value: w[1].texture }, uTrimL: { value: S.layer.trim }
     };
     S.gu = { uMapA: { value: null }, uMapB: { value: null }, uMapL: { value: null }, uGL: { value: ['lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'gravel'].map(n => S.layer[n] || 0) }, uGrassT: { value: new V3(1, 1, 1) }, uLeafy: { value: 1 }, uLeafL: { value: S.layer.leaves || 0 } };
