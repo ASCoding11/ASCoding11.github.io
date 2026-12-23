@@ -5,7 +5,7 @@
  *   W.path, W.navOk, W.coverNear go on as they are, and now know the rooms: a path leads in and out through the doors, and cover comes
  *   from the furniture (0.8 m high or more) and from both sides of each doorway ({ door } on the point, and its place to look out from)
  *   A door that is not locked is a way through: whoever walks there opens it (guards, the partner, people in a mission)
- *   A room with stairs (def.stairs in js/rooms.js) has a grid for the floor above too, and a path goes up or down them. W.path(ax, az, bx, bz, max, ay, by):
+ *   A room with stairs (def.stairs or def.flights in js/rooms.js) has a grid for every floor, and a path goes up or down them. W.path(ax, az, bx, bz, max, ay, by):
  *   by is how high the end is; left out, it is the height of whoever stands there, or stood there last (the player), or else the floor one is on
  *   RP.Inside.grid(room)   the grid, made when first asked for · RP.Inside.stale(room)  after moving furniture or a lock
  */
@@ -22,20 +22,32 @@
   function more(r, rows) {
     var g = r.navG || start(r), i, j, p, e = Math.min(g.nz, g.row + rows);
     // free floor: the room's own, the step in front of it, or street under the open sky. 2: with room to spare, 1: a tight fit
-    for (j = g.row; j < e; j++) for (i = 0; i < g.nx; i++) { p = r.at(g.x0 + (i + 0.5) * S, 0, g.z0 + (j + 0.5) * S); g.ok[j * g.nx + i] = r.has(p.x, p.z, 0.65) || Math.abs(g.z0 + (j + 0.5) * S - r.vlo[2] + 0.45) < 0.5 || !r.noWall && !(W.roofAt && W.roofAt(p.x, p.z) > 0.5) ? 2 : 0; if (r.def.nav && !r.def.nav(g.x0 + (i + 0.5) * S, g.z0 + (j + 0.5) * S)) g.ok[j * g.nx + i] = 0; }
-    g.row = e; if (e < g.nz) return false; if (!r.def.stairs) return true;
-    // the floor above: wherever there is one at the height of the top of the stairs
-    var u = g.up || (g.up = upper(r, g)); if (!u) return true;
-    for (e = Math.min(u.nz, u.row + Math.ceil(rows / 2)), j = u.row; j < e; j++) for (i = 0; i < u.nx; i++) { p = r.at(u.x0 + (i + 0.5) * S, 0, u.z0 + (j + 0.5) * S); u.ok[j * u.nx + i] = r.has(p.x, p.z, u.y + 0.5) && Math.abs(W.ground(p.x, p.z, u.y + 0.2, 0.05, _f).y - u.y) < 0.15 ? 2 : 0; }
-    u.row = e; return e === u.nz;
+    for (j = g.row; j < e; j++) for (i = 0; i < g.nx; i++) { p = r.at(g.x0 + (i + 0.5) * S, 0, g.z0 + (j + 0.5) * S); g.ok[j * g.nx + i] = r.has(p.x, p.z, r.fl + 0.5) || Math.abs(g.z0 + (j + 0.5) * S - r.vlo[2] + 0.45) < 0.5 || !r.noWall && !(W.roofAt && W.roofAt(p.x, p.z) > 0.5) ? 2 : 0; if (r.def.nav && !r.def.nav(g.x0 + (i + 0.5) * S, g.z0 + (j + 0.5) * S)) g.ok[j * g.nx + i] = 0; }
+    g.row = e; if (e < g.nz) return false; if (!g.levels) floors(r, g);
+    // the floors above: wherever there is something to stand on at that height
+    for (var l = 1; l < g.levels.length; l++) {
+      var u = g.levels[l]; if (u.row === u.nz) continue;
+      for (e = Math.min(u.nz, u.row + Math.ceil(rows / 2)), j = u.row; j < e; j++) for (i = 0; i < u.nx; i++) { p = r.at(u.x0 + (i + 0.5) * S, 0, u.z0 + (j + 0.5) * S); u.ok[j * u.nx + i] = r.has(p.x, p.z, u.y + 0.5) && Math.abs(W.ground(p.x, p.z, u.y + 0.2, 0.05, _f).y - u.y) < 0.15 ? 2 : 0; }
+      u.row = e; if (e < u.nz) return false;
+    }
+    return true;
   }
   var _f = {};
-  function upper(r, g) {
-    var L = r.stairs(), t = L[L.length - 1], n = g.nx * g.nz; t.y = W.ground(t.x, t.z, r.fl + r.vhi[1] - 1.9, 0.05, _f).y; if (t.y < r.fl + 1.8) { r.def.stairs = null; return null; } L.forEach(function (q, i) { q.y = i ? W.ground(q.x, q.z, t.y + 0.2, 0.05, _f).y : r.fl; }); g.steps = L;
-    return { row: 0, x0: g.x0, z0: g.z0, nx: g.nx, nz: g.nz, y: t.y, ok: new Uint8Array(n), G: new Float32Array(n), from: new Int32Array(n), st: new Uint32Array(n), shut: new Uint32Array(n), n: 0 };
+  // g.levels: the grids, the ground first; g.ways: the flights between them { L: the line, a, b: which floors }
+  function floors(r, g) {
+    g.y = r.fl; g.levels = [g]; g.ways = []; var F = (r.def.flights || []).map(function (f) { return { L: f.line.map(function (q) { return r.at(q[0], 0, q[1]); }), y: [f.y[0] + r.fl, f.y[1] + r.fl] }; });
+    if (r.def.stairs) { var L = r.stairs(), t = L[L.length - 1], y = W.ground(t.x, t.z, r.fl + r.vhi[1] - 1.9, 0.05, _f).y; if (y > r.fl + 1.8) F.push({ L: L, y: [r.fl, y] }); }
+    function floor(y) {
+      for (var i = 0; i < g.levels.length; i++) if (Math.abs(g.levels[i].y - y) < 0.2) return i; var n = g.nx * g.nz;
+      return g.levels.push({ row: 0, x0: g.x0, z0: g.z0, nx: g.nx, nz: g.nz, y: y, ok: new Uint8Array(n), G: new Float32Array(n), from: new Int32Array(n), st: new Uint32Array(n), shut: new Uint32Array(n), n: 0 }) - 1;
+    }
+    F.forEach(function (f) { var n = f.L.length - 1; f.L.forEach(function (q, i) { q.y = i === 0 ? f.y[0] : i === n ? f.y[1] : W.ground(q.x, q.z, f.y[1] + 0.2, 0.05, _f).y; }); g.ways.push({ L: f.L, a: floor(f.y[0]), b: floor(f.y[1]) }); });
   }
   function make(r) {
-    more(r, 1e9); var g = r.nav = r.navG; r.navG = null; g.y = r.fl; fill(r, g); if (g.up) fill(r, g.up); return g;
+    more(r, 1e9); var g = r.nav = r.navG; r.navG = null; g.levels.forEach(function (l) { fill(r, l); });
+    // a door that stands across a flight (at the head of a stoop): locked, there is no way there
+    g.ways.forEach(function (w) { w.doors = []; g.levels.forEach(function (l) { l.doors.forEach(function (d) { for (var i = 1; i < w.L.length; i++) { var a = w.L[i - 1], b = w.L[i], u = (a.x - d.x) * d.nx + (a.z - d.z) * d.nz, v = (b.x - d.x) * d.nx + (b.z - d.z) * d.nz, t = u / (u - v); if (u * v < 0 && Math.hypot(a.x + (b.x - a.x) * t - d.x, a.z + (b.z - a.z) * t - d.z) < d.w / 2 + 0.2 && Math.abs(l.y - Math.max(a.y, b.y)) < 1.2) w.doors.push(d.p); } }); }); });
+    return g;
   }
   function fill(r, g) {   // what stands on a floor, its doors, its cover
     var ok = g.ok, i, j, k;
@@ -91,27 +103,43 @@
     var p = RP.G.player, E = RP.G.ents, i, t; if (p && Math.abs(p.pos.x - x) < 0.6 && Math.abs(p.pos.z - z) < 0.6) return p.pos.y; for (i = 0; i < E.length; i++) if (Math.abs(E[i].pos.x - x) < 0.05 && Math.abs(E[i].pos.z - z) < 0.05) return E[i].pos.y;
     for (i = trail.length - 1; i >= 0; i--) { t = trail[i]; if (Math.abs(t.x - x) < 0.8 && Math.abs(t.z - z) < 0.8) return t.y; } return null;
   }
-  // which place on the stairs, from 0 at the foot to the last at the top: a floor is one of its ends
-  function level(r, g, x, z, y) {
-    var c = cell(r, g, x, z), n = g.steps.length - 1; if (y < g.y + 0.06 || y < g.y + 0.5 && g.ok[c]) return 0; if (y > g.up.y - 0.06 || y > g.up.y - 0.5 && g.up.ok[c]) return n; return along(g, x, y, z).at;   // (the lowest steps count as stairs already)
+  // on which floor somebody is { lv }, or on which flight and how far along it { w, at } (0 at its foot)
+  function place(r, g, x, y, z) {
+    var c = cell(r, g, x, z), i, l, d, best = null, bd = 1e9; for (i = 0; i < g.levels.length; i++) { l = g.levels[i]; d = Math.abs(y - l.y); if (d < 0.06 || d < 0.5 && l.ok[c]) return { lv: i }; }   // (the lowest steps count as stairs already)
+    g.ways.forEach(function (w) { d = along(w, x, y, z); if (d.d < bd) { bd = d.d; best = { w: w, at: d.at }; } }); if (bd < 1.2) return best;
+    bd = 1e9; for (i = 0; i < g.levels.length; i++) { d = Math.abs(y - g.levels[i].y); if (d < bd) { bd = d; best = { lv: i }; } } return best;
   }
-  function along(g, x, y, z) {   // the nearest place of the stairs' line, and how far off
-    var L = g.steps, i, o = { at: 0, d: 1e9 }; for (i = 0; i < L.length - 1; i++) { var a = L[i], b = L[i + 1], dx = b.x - a.x, dz = b.z - a.z, t = M.clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0.01, 0.99), d = Math.hypot(a.x + dx * t - x, a.z + dz * t - z, a.y + (b.y - a.y) * t - y); if (d < o.d) { o.d = d; o.at = i + t; } } return o;
+  function along(w, x, y, z) {   // the nearest place of a flight's line, and how far off
+    var L = w.L, i, o = { at: 0, d: 1e9 }; for (i = 0; i < L.length - 1; i++) { var a = L[i], b = L[i + 1], dx = b.x - a.x, dz = b.z - a.z, t = M.clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0.01, 0.99), d = Math.hypot(a.x + dx * t - x, a.z + dz * t - z, a.y + (b.y - a.y) * t - y); if (d < o.d) { o.d = d; o.at = i + t; } } return o;
   }
+  // which flights lead from one floor to another, fewest first: [[flight, up], ...]
+  function chain(g, a, b) {
+    var from = {}, Q = [a], i, out = []; from[a] = 0; while (Q.length && !(b in from)) { var l = Q.shift(); for (i = 0; i < g.ways.length; i++) { var w = g.ways[i], o = w.a === l ? w.b : w.b === l ? w.a : -1; if (o < 0 || o in from || w.doors.some(function (p) { return p.locked; })) continue; from[o] = [w, w.a === l, l]; Q.push(o); } }
+    if (!(b in from)) return null; for (; from[b]; b = from[b][2]) out.unshift(from[b]); return out;
+  }
+  function line(P, w, a, b) { var i; if (b > a) for (i = Math.floor(a) + 1; i <= b; i++) P.push(w.L[i]); else for (i = Math.ceil(a) - 1; i >= b; i--) P.push(w.L[i]); }   // the corners after a, as far as b
   function inRoom(r, ax, ay, az, bx, by, bz) {
-    var g = X.grid(r); if (!g.up) return walk(r, g, ax, az, bx, bz); var L = g.steps, n = L.length - 1, a = ay == null ? 0 : level(r, g, ax, az, ay), b, P, Q, i;
-    if (by != null) b = level(r, g, bx, bz, by); else { i = a > n / 2 ? n : 0; b = snap(r, i ? g.up : g, bx, bz, 0.8) >= 0 ? i : n - i; }
-    if (a === b && (a === 0 || a === n)) return walk(r, a ? g.up : g, ax, az, bx, bz);
-    if ((a === 0 || a === n) && ay != null && (i = along(g, ax, ay, az)).d < 0.6) a = i.at;   // (on their line already: not back to its end first)
-    if (a === 0 || a === n) { i = a ? n : 0; P = walk(r, a ? g.up : g, ax, az, L[i].x, L[i].z); if (!P) return null; } else P = [{ x: ax, y: ay, z: az }];
-    if (b > a) for (i = Math.ceil(a); i <= b; i++) P.push(L[i]); else for (i = Math.floor(a); i >= b; i--) P.push(L[i]);
-    if (b === 0 || b === n) { Q = walk(r, b ? g.up : g, L[b].x, L[b].z, bx, bz); if (!Q) return null; P = P.concat(Q.slice(1)); } else P.push({ x: bx, y: by, z: bz });
-    return P;
+    var g = X.grid(r); if (!g.ways.length) return walk(r, g, ax, az, bx, bz); if (ay == null) ay = g.y;
+    var A = place(r, g, ax, ay, az), B = by != null ? place(r, g, bx, by, bz) : null, P = [], best = null, at = { x: ax, z: az }, q; if (!B) { B = { lv: 0 }; [A.lv].concat(g.levels.map(function (l, i) { return i; })).some(function (i) { if (i != null && snap(r, g.levels[i], bx, bz, 0.8) >= 0) { B.lv = i; return true; } }); }
+    if (A.w && A.w === B.w) { P.push({ x: ax, y: ay, z: az }); line(P, A.w, A.at, B.at); P.push({ x: bx, y: by, z: bz }); return P; }
+    function ends(o) { return o.w ? [[o.w.a, 0], [o.w.b, o.w.L.length - 1]] : [[o.lv]]; }
+    ends(A).forEach(function (a) { ends(B).forEach(function (b) { var c = chain(g, a[0], b[0]); if (c && (!best || c.length < best.c.length)) best = { c: c, a: a, b: b }; }); }); if (!best) return null;
+    function go(l, to) { var Q = walk(r, g.levels[l], at.x, at.z, to.x, to.z); if (!Q) return false; P = P.concat(P.length ? Q.slice(1) : Q); at = to; return true; }
+    if (A.w) { P.push({ x: ax, y: ay, z: az }); line(P, A.w, A.at, best.a[1]); at = A.w.L[best.a[1]]; }
+    for (var i = 0; i < best.c.length; i++) {
+      var c = best.c[i], n = c[0].L.length - 1, u = c[1] ? 0 : n, v = n - u;
+      if (!i && !A.w && (q = along(c[0], ax, ay, az)).d < 0.6) { P.push({ x: ax, y: ay, z: az }); u = q.at; } else if (!go(c[2], c[0].L[u])) return null;   // (on its line already: not back to its end first)
+      line(P, c[0], u, v); at = c[0].L[v];
+    }
+    if (B.w) { if (!go(best.b[0], B.w.L[best.b[1]])) return null; line(P, B.w, best.b[1], B.at); P.push({ x: bx, y: by, z: bz }); return P; }
+    return go(B.lv, { x: bx, z: bz }) ? P : null;
   }
   function room(x, z, y) { return RP.Rooms ? RP.Rooms.of(x, z, y) : null; }
   // out through the door that makes the shortest way (or in, from the street): [the way in the room, the spot before that door]
   function through(r, x, y, z, tx, tz) {
-    var L = X.grid(r).doors.filter(function (d) { return d.out && !d.p.locked; }).map(function (d) { var ox = d.x + d.nx * d.out * 1.1, oz = d.z + d.nz * d.out * 1.1; return { x: ox, z: oz, k: Math.hypot(ox - x, oz - z) + Math.hypot(ox - tx, oz - tz) }; }).sort(function (a, b) { return a.k - b.k; });
+    var L = X.grid(r).doors.filter(function (d) { return d.out && !d.p.locked; }).map(function (d) { var ox = d.x + d.nx * d.out * 1.1, oz = d.z + d.nz * d.out * 1.1; return { x: ox, z: oz, k: Math.hypot(ox - x, oz - z) + Math.hypot(ox - tx, oz - tz) }; });
+    X.grid(r).ways.forEach(function (w) { var f = w.L[0]; if (w.a === 0 && !r.has(f.x, f.z, 0.65)) L.push({ x: f.x, z: f.z, k: Math.hypot(f.x - x, f.z - z) + Math.hypot(f.x - tx, f.z - tz) }); });   // (a stoop is a way out as well)
+    L.sort(function (a, b) { return a.k - b.k; });
     for (var i = 0; i < L.length; i++) { var p = inRoom(r, x, y, z, L[i].x, r.fl, L[i].z); if (p) return [p, L[i]]; } return null;
   }
   W.path = function (ax, az, bx, bz, max, ay, by) {
@@ -146,7 +174,7 @@
   W.coverNear = function (x, z, R, out) {
     // what stands in the street and is big enough to crouch behind is cover too (stoops, planters, stands, baskets); looked at once each
     var l = W.near(x, z, R + 1, _n), m = W.nearN, q, b; for (q = 0; q < m; q++) { b = l[q]; if (b._cm) continue; b._cm = 1; if (!b.cover && !b.nocol && !b.live && !b.see && !b.thru && !b.deck && b.kind !== 'building' && Math.max(b.hx, b.hz) >= 0.28 && Math.max(b.hx, b.hz) < 4 && b.y1 - b.y0 >= 0.8 && b.y1 - b.y0 < 3.5) b.cover = true; }
-    out = near0(x, z, R, out); var L = RP.Rooms ? RP.Rooms.list : []; for (var i = 0; i < L.length; i++) { var r = L[i]; if (r.st !== 'in' || W.nav && W.nav.y > 2.5) continue; var q = r.loc(x, z); if (q.x < r.vlo[0] - R || q.x > r.vhi[0] + R || q.z < -R || q.z > r.vhi[2] + R) continue; var P = X.grid(r); if (P.up) { var hy = high(x, z); if (hy != null && hy > (P.y + P.up.y) / 2) P = P.up; } P = P.pts; for (var k = 0; k < P.length; k++) { var p = P[k], dx = p.x - x, dz = p.z - z; if (dx * dx + dz * dz < R * R) out.push(p); } }
+    out = near0(x, z, R, out); var L = RP.Rooms ? RP.Rooms.list : []; for (var i = 0; i < L.length; i++) { var r = L[i]; if (r.st !== 'in' || W.nav && W.nav.y > 2.5) continue; var q = r.loc(x, z); if (q.x < r.vlo[0] - R || q.x > r.vhi[0] + R || q.z < -R || q.z > r.vhi[2] + R) continue; var P = X.grid(r); if (P.levels.length > 1) { var hy = high(x, z); if (hy != null) P = P.levels.slice().sort(function (a, b) { return Math.abs(a.y - hy) - Math.abs(b.y - hy); })[0]; } P = P.pts; for (var k = 0; k < P.length; k++) { var p = P[k], dx = p.x - x, dz = p.z - z; if (dx * dx + dz * dz < R * R) out.push(p); } }
     return out;
   };
 
@@ -163,7 +191,7 @@
   var tick = 0;
   if (RP.on) RP.on('roomin', function (id) { var r = RP.Rooms.all[id]; if (r) { r.nav = r.navG = null; r.lk = null; } });
   RP.sys.add('inside', { order: 71, step: function () {
-    if (++tick % 6 || !RP.Rooms) return; var p = RP.G.player, t = trail[trail.length - 1]; if (p && RP.Rooms.here && RP.Rooms.here.def.stairs && (!t || Math.hypot(t.x - p.pos.x, t.z - p.pos.z) > 0.7)) { trail.push({ x: p.pos.x, y: p.pos.y, z: p.pos.z }); if (trail.length > 90) trail.shift(); }
-    RP.Rooms.list.forEach(function (r) { if (r.st !== 'in') return; var k = '', i; for (i = 0; i < r.partL.length; i++) if (r.partL[i].kind === 'door') k += r.partL[i].locked ? 1 : 0; if (k !== r.lk) { r.lk = k; r.nav = r.navG = null; } if (r.nav) { doors(r, r.nav); if (r.nav.up) doors(r, r.nav.up); } else if (more(r, 6)) make(r); });   // (a lock turned: another way in)
+    if (++tick % 6 || !RP.Rooms) return; var p = RP.G.player, t = trail[trail.length - 1]; if (p && RP.Rooms.here && (RP.Rooms.here.def.stairs || RP.Rooms.here.def.flights) && (!t || Math.hypot(t.x - p.pos.x, t.z - p.pos.z) > 0.7)) { trail.push({ x: p.pos.x, y: p.pos.y, z: p.pos.z }); if (trail.length > 90) trail.shift(); }
+    RP.Rooms.list.forEach(function (r) { if (r.st !== 'in') return; var k = '', i; for (i = 0; i < r.partL.length; i++) if (r.partL[i].kind === 'door') k += r.partL[i].locked ? 1 : 0; if (k !== r.lk) { r.lk = k; r.nav = r.navG = null; } if (r.nav) r.nav.levels.forEach(function (l) { doors(r, l); }); else if (more(r, 6)) make(r); });   // (a lock turned: another way in)
   } });
 })();

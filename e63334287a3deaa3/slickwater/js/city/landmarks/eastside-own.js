@@ -50,7 +50,7 @@
 
   // ------------------------------------------------------------------ The Future, 32nd at Third: balconies like the teeth of a saw, in perforated metal
   M.es32e200 = { shell: function (k, d, q) {
-    [[1225.35, 1088.7, -PI / 2, [-8.4, 0, 8.4]]].forEach(function (f) { k.at(f[0], f[1], f[2]); f[3].forEach(function (x) { for (var y = q.gh + q.f; y < 109; y += q.f) { var a = [x - 3.4, y, 0], b = [x + 1.2, y, 2.9], c = [x + 3.4, y, 0], up = function (p, h) { return [p[0], p[1] + h, p[2]]; }; k.poly([a, c, b].map(function (p) { return up(p, 0.1); }).reverse(), 'esSlab', { n: [0, 1, 0] }); k.poly([a, c, b].map(function (p) { return up(p, -0.12); }), 'esSlab', { n: [0, -1, 0] }); k.quad(up(a, -0.12), up(b, -0.12), up(b, 1.15), up(a, 1.15), 'esRail', P0); k.quad(up(b, -0.12), up(c, -0.12), up(c, 1.15), up(b, 1.15), 'esRail', P0); } }); });
+    [[1225.35, 1088.7, -PI / 2, [-6.9, 4.4, 8.6]]].forEach(function (f) { k.at(f[0], f[1], f[2]); f[3].forEach(function (x) { for (var y = q.gh + q.f; y < 109; y += q.f) { var a = [x - 2.1, y, 0], b = [x + 0.8, y, 2], c = [x + 2.1, y, 0], up = function (p, h) { return [p[0], p[1] + h, p[2]]; }; k.poly([a, c, b].map(function (p) { return up(p, 0.1); }).reverse(), 'esSlab', { n: [0, 1, 0] }); k.poly([a, c, b].map(function (p) { return up(p, -0.12); }), 'esSlab', { n: [0, -1, 0] }); k.quad(up(a, -0.12), up(b, -0.12), up(b, 1.15), up(a, 1.15), 'esRail', P0); k.quad(up(b, -0.12), up(c, -0.12), up(c, 1.15), up(b, 1.15), 'esRail', P0); } }); });
   } };
 
   // ------------------------------------------------------------------ small churches: a gable on the street, an arched door, a big window with lancets beside it

@@ -18,7 +18,7 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=9').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=11').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
 
@@ -203,7 +203,7 @@
   function cars(t, S) {
     var B = t.props && t.props[3], out = []; if (!B || !S.length) return;
     for (var i = 0; i < B.length; i += 6) {
-      var x = B[i], z = B[i + 2], e = null, o; for (var j = 0; j < S.length && !e; j++) if (inside(S[j], x, z, 4)) e = S[j]; if (!e && S.some(function (h) { return inBikes(h, x, z); })) continue; if (!e) { for (j = 0; j < 6; j++) out.push(B[i + j]); continue; }
+      var x = B[i], z = B[i + 2], e = null, o; for (var j = 0; j < S.length && !e; j++) if (inside(S[j], x, z, 4)) e = S[j]; if (!e && S.some(function (h) { return inBikes(h, x, z); })) continue; if (!e) { var g = RP.City.kind(x, z); if (g === 1 || g === 3 || g === 4 || g === 6) continue; for (j = 0; j < 6; j++) out.push(B[i + j]); continue; }
       o = sec[e.i]; var p = _p.o < 0 ? o.pl : o.pr, s = _p.s; if (!p) continue;
       if (float(o, p)) { var way = e.f.length ? 1 : -1, d = way > 0 ? e.L - e.sb - s : s - e.sa; if (d < (turns(e, way).l ? 24 : 12)) continue; }   // (the last metres are for those who turn, or kept clear to see)
       var q = RP.Roads.at(e, s, p, _a); if (q.x >= t.x0 && q.z >= t.z0 && q.x < t.x0 + TILE && q.z < t.z0 + TILE && (RP.City.kind(q.x, q.z) !== 0 || RP.City.kind(q.x + Math.cos(B[i + 3]) * 0.6, q.z - Math.sin(B[i + 3]) * 0.6) !== 0 || RP.City.kind(q.x - Math.cos(B[i + 3]) * 0.6, q.z + Math.sin(B[i + 3]) * 0.6) !== 0)) continue; out.push(q.x, B[i + 1], q.z, B[i + 3], B[i + 4], B[i + 5]);

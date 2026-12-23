@@ -21,7 +21,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, M = RP.M, C = RP.Crowd = { list: [], MAX: 224, near: 0, drawn: 0 }, W = 256, NB = 67;
+  var T = THREE, M = RP.M, C = RP.Crowd = { list: [], MAX: 300, near: 0, drawn: 0 }, W = 256, NB = 67;
   // (js/peds.js has actors of its own for those on their way: these are for the others, js/idlers.js)
   //        full actors at most, within so many metres; how far the finer of the two far shapes goes; how far anybody is drawn
   var Q = { low: [2, 11, 13, 90, 24, 48], medium: [6, 17, 12, 150, 33, 65], high: [10, 28, 42, 200, 75, 130] };   // (near ones, how near; the finer far shape up to; seen up to; the simple shape from; the simplest, some 25 pixels tall, from)

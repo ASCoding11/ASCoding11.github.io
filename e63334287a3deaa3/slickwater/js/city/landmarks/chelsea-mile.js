@@ -126,7 +126,7 @@
   });
 
   // ------------------------------------------------------------------ the 69th Regiment Armory (1906): brick, gun bays, a huge curved roof
-  S('ar', { kind: 1, bay: 5.6, fh: 6.4, w: 2.6, h: 3.0, sill: 1.6, n: 3, mw: 0.35, dep: 0.45, px: 1, py: 2, tex: 'brickold', wall: '#5d4c42', mu: '#a89f8d', bl: 0.05, e: 2.2, grit: 0.95 }); S('arS', { w: 1.1, n: 1, h: 3.4 }, 'ar'); S('arP', { kind: 0, tex: 'stucco', wall: '#a89f8d' }, 'ar'); S('arQ', { kind: 0 }, 'ar'); S('arR', { kind: 2, bay: 0, fh: 0.45, h: 0.05, w: 1, mw: 0, tex: 'tar', wall: '#4b4f51', sp: '#33373a', rough: 0.75, e: 0 }); S('arG', { kind: 0, tex: 'stucco', wall: '#5e7a6c', rough: 0.65 });
+  S('ar', { kind: 1, bay: 5.6, fh: 6.4, w: 2.6, h: 3.0, sill: 1.6, n: 3, mw: 0.35, dep: 0.45, px: 1, py: 2, tex: 'brickold', wall: '#87705e', mu: '#b3aa97', bl: 0.05, e: 2.2, grit: 0.95 }); S('arS', { w: 1.1, n: 1, h: 3.4 }, 'ar'); S('arP', { kind: 0, tex: 'stucco', wall: '#a89f8d' }, 'ar'); S('arQ', { kind: 0 }, 'ar'); S('arR', { kind: 2, bay: 0, fh: 0.45, h: 0.05, w: 1, mw: 0, tex: 'tar', wall: '#4b4f51', sp: '#33373a', rough: 0.75, e: 0 }); S('arG', { kind: 0, tex: 'stucco', wall: '#5e7a6c', rough: 0.65 });
   L.add('armory', {
     x: 990, z: 1551, near: 240, local: true, cut: [[993, 1551.2, 3]],
     shell: function (k) {

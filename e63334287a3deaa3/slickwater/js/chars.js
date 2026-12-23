@@ -654,7 +654,7 @@
   // into other clothes: another body, in the same pose, place and moment
   Actor.prototype.dress = function (name) {
     if (!TEMPLATES[name] || name === this.body) return; if (this.model.parent) this.root.remove(this.model); this.phone = null; this._face = null;
-    var rq = this.root.quaternion.clone(), rp = this.root.position.clone(), lod = this.lodLevel; this.root.position.set(0, 0, 0); this.root.quaternion.identity(); this._body(name); this._faceway(); this.root.position.copy(rp); this.root.quaternion.copy(rq);
+    var rq = this.root.rotation.clone(), rp = this.root.position.clone(), lod = this.lodLevel; this.root.position.set(0, 0, 0); this.root.quaternion.identity(); this._body(name); this._faceway(); this.root.position.copy(rp); this.root.rotation.copy(rq);     // (the angles, not the quaternion: from that, anybody turned by more than 90 degrees came back with x and z at 180, and faced the other way once `rotation.y` was set)
     this.lodLevel = lod; this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lod]; }); this._seatH = 0.63 * this.hs * 1.04 / this.sc; this._lk = null; this._fp = null; this._fd = null; this._fresh = 3; this.update(0);
   };
   var AP = Actor.prototype;

@@ -52,8 +52,8 @@
       }
       if (!own) W(0, len, 0, q.g, q.base, { n: Math.max(1, Math.round(len / 3.2)), e: 0.5, fl: 1 }); R = rhythm(q, len, i); W(0, R[0][0], q.g, top, w + 'P'); R.forEach(function (b) { W(b[0], b[1], q.g, top, w + b[2], { n: b[3], fl: q.st - 1 }); }); W(R[R.length - 1][1], len, q.g, top, w + 'P'); W(0, len, top, q.H, w + 'P');
       if (q.shops && !own) bays(q, len, i, !j).forEach(function (b) { if (b[2] === 'shop') k.wall(b[1], 0.05, b[0], 0.05, 0.1, q.g - 0.35, 's' + pick(PAINT, q.h + Math.round(b[0])) + 'G', { n: Math.max(2, Math.round((b[1] - b[0]) / 1.75)), fl: 1 }); });
-      if (q.t === 'flat') { V.run(k, 0, len, top, V.crown(q.hc, 0.75), pick(['abBaseP', w + 'P', 'vIron', 'vGreen', 'vCream'], q.h >>> 3)); V.run(k, 0, len, q.g - 0.3, V.belt(0.35, 0.2), 'abBaseP'); }
-      else if (q.t === 'pre') { V.run(k, 0, len, q.g - 0.35, V.belt(0.4, 0.22), 'abBaseP'); if (q.st > 5) V.run(k, 0, len, q.g + q.f - 0.2, V.belt(0.3, 0.16), 'abBaseP'); if (q.st > 7) V.run(k, 0, len, top - q.f - 0.15, V.belt(0.35, 0.25), 'abBaseP'); V.run(k, 0, len, q.H - 0.3, V.belt(0.3, 0.14), 'abBaseP'); }
+      if (q.t === 'flat') { V.run(k, 0, len, top, V.crown(q.hc, 0.75), pick(['abBaseP', w + 'P', 'vIron', 'vGreen', 'vCream'], q.h >>> 3)); V.run(k, 0, len, q.g - (own ? 0 : 0.3), V.belt(0.35, 0.2), 'abBaseP'); }
+      else if (q.t === 'pre') { V.run(k, 0, len, q.g - (own ? 0 : 0.35), V.belt(0.4, 0.22), 'abBaseP'); if (q.st > 5) V.run(k, 0, len, q.g + q.f - 0.2, V.belt(0.3, 0.16), 'abBaseP'); if (q.st > 7) V.run(k, 0, len, top - q.f - 0.15, V.belt(0.35, 0.25), 'abBaseP'); V.run(k, 0, len, q.H - 0.3, V.belt(0.3, 0.14), 'abBaseP'); }
       else { V.run(k, 0, len, q.H - 0.25, V.belt(0.25, 0.08), q.t === 'new' ? 'abRail' : 'abPostP'); if (q.t === 'new') for (y = 1; y < q.st; y++) V.slab(k, 0, len, q.g + (y - 1) * q.f - 0.12, q.g + (y - 1) * q.f + 0.1, 0.06, 'abRail', { noEnds: true }); }
       if (q.t === 'post') balconies(k, q, R, false);
     });

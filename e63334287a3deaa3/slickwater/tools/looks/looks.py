@@ -166,6 +166,7 @@ def usual(o,h):
     c=(o['cls'] or '')+'  '; k=c[0]; y=o['yr'] or 0; hm=o['hm']; H=o['h']; f=o['nf'] or hm/3.4; a=o['a']; w=o['front']; own=(o['own'] or '').upper(); q=inspected(o); r=h(41); r2=h(42); x,z=o['cx'],o['cz']; res=float(o.get('units') or 0)>0
     glassy=max(q.get('CURTAIN WALL',0),q.get('METAL & GLASS',0),q.get('GLASS',0)); brick=max(q.get('BRICK MASONRY',0),q.get('MASONRY CAVITY WALL',0)); conc=max(q.get('CONCRETE',0),q.get('CONCRETE FRAME',0)); lime=q.get('STONE LIMESTONE',0); stone=max(q.get('NATURAL STONE',0),lime,q.get('STONE MARBLE',0)); terra=q.get('TERRA COTTA',0); panel=max(q.get('METAL SIDING',0),q.get('PANELS',0))
     if 'HOUSING AUTH' in own and y>1933: return 'project',dict(red=30,darkred=12,orangered=12,brownred=10,lightbrown=8,brown=6,tan=4)
+    if k=='M' and a<420 and y<1946 and f>=(2.5 if c[1] in '349' else 4.5): k='C'      # (a parsonage, a convent, a house with a chapel in it: built as a house)
     if k in 'DRHSC' and y==0: y=1900 if f<7 else 1925
     if k in 'AB':
         if y>1990: return ('newloft',APT7)
