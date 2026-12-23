@@ -320,7 +320,7 @@ mara: Four thousand dollars faster than you.
 
 == officer story
 [do officer]
-[wait 1.6]
+[wait 2.8]
 officer: Sir. I know you. You leaned on my car.
   > Señor. Yo lo conozco. Usted se recargó en mi patrulla.
 jonah: It's a very good car.
