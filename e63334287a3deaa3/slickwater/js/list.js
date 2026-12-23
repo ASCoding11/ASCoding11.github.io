@@ -118,6 +118,8 @@
       city/landmarks/chelsealofts
       city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
+      city/landmarks/sohofronts
+      city/landmarks/chelsea-soho
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
