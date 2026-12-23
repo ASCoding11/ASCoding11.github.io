@@ -48,17 +48,26 @@
   L.add('stockExchange', { local: true,
     x: 846, z: 6003, near: 200, cut: [[838.1, 6001.7, 3]],
     shell: function (k) {
-      k.flood = ['#fff0d6', 0.7, 0.45, 4, 40]; k.prism([823.4, 5984.3, 867.3, 5983.1, 869.3, 6024.5, 848.1, 6024, 847.9, 6019.2, 824.8, 6020.8], 0, 43, 'exch', { t: 3, b: 7, e: 2.4, each: function (i, x0, z0, x1) { return x0 > 866 && x1 > 866 ? { s: 'marbleP', plain: true } : null; } }); k.cap([823.4, 5984.3, 867.3, 5983.1, 869.3, 6024.5, 848.1, 6024, 847.9, 6019.2, 824.8, 6020.8], 43, 'gravel');
+      k.flood = ['#fff0d6', 0.7, 0.45, 4, 40]; var P = [823.4, 5984.3, 867.3, 5983.1, 869.3, 6024.5, 848.1, 6024, 847.9, 6019.2, 824.8, 6020.8], N = [823.4, 5984.3, 867.3, 5983.1, 867.64, 5987.02, 864.45, 5987.17, 865.86, 6016.54, 869.06, 6016.38, 869.3, 6024.5, 848.1, 6024, 847.9, 6019.2, 824.8, 6020.8], o = { t: 3, b: 7, e: 2.4, each: function (i, x0, z0, x1) { return x0 > 862 && x1 > 862 ? { s: 'marbleP', plain: true } : null; } };   // (between the columns and the glass there are three metres of air)
+      k.prism(P, 0, 9.4, 'exch', o); k.cap(P, 9.4, 'marbleP'); k.prism(N, 9.4, 27, 'exch', o); k.prism(P, 27, 43, 'exch', o); k.cap(P, 27, 'marbleP', { down: true }); k.cap([823.4, 5984.3, 867.3, 5983.1, 869.3, 6024.5, 848.1, 6024, 847.9, 6019.2, 824.8, 6020.8], 43, 'gravel');
       k.prism([833, 5992, 852, 5990, 853, 6010, 835, 6010.4], 43, 50.9, 'exch', { top: 'gravel', e: 1, b: 1, t: 1 }); k.at(868.7, 6001.7, 1.619);
-      k.box(0, 0.6, 33.5, 2.6, 0, 9.4, 'marble', { plain: true }); k.quad([-14.6, 10.5, 0.14], [14.6, 10.5, 0.14], [14.6, 26.6, 0.14], [-14.6, 26.6, 0.14], 'winBig');
-      k.far(true); for (var i = -3; i < 3; i++) k.box((i + 0.5) * 5.1, 1.3, 1.5, 1.4, 9.4, 27, 'marbleP', { plain: true }); k.far(false); [-15.7, 15.7].forEach(function (x) { k.box(x, 0.6, 2.4, 2.4, 9.4, 27, 'marble', { plain: true }); });
-      k.beam(-16.9, 16.9, 2.1, 2.2, 27, 3.2, 'marbleP'); k.pediment(0, 30.2, 1.5, 34, 6.2, 0.9, 'marbleP'); k.box(0, -2, 34, 5, 30, 36.5, 'marble', { plain: true }); k.balustrade(-16.8, 16.8, 1.4, 9.4, 1.1, 'marbleP'); k.flood = null; k.at(); k.solid(846.6, 6002.7, 22.2, 19.5, 0, 43, 0.045);
+      k.box(0, 0.6, 33.5, 2.6, 0, 9.4, 'marble', { plain: true }); k.quad([-14.6, 10.2, -3.4], [14.6, 10.2, -3.4], [14.6, 26.6, -3.4], [-14.6, 26.6, -3.4], 'exchG');
+      k.far(true); for (var i = -3; i < 3; i++) k.box((i + 0.5) * 5.1, 0.9, 1.5, 1.4, 9.4, 27, 'marbleP', { plain: true }); k.far(false); [-15.7, 15.7].forEach(function (x) { k.box(x, 0.6, 2.4, 2.4, 9.4, 27, 'marble', { plain: true }); });
+      k.beam(-16.9, 16.9, 2.1, 2.2, 27, 3.2, 'marbleP'); k.pediment(0, 30.2, 1.5, 34, 6.2, 0.9, 'marbleP', 'exchT'); k.box(0, -2, 34, 5, 30, 36.5, 'marble', { plain: true }); k.balustrade(-16.8, 16.8, 1.4, 9.4, 1.1, 'marbleP'); k.flood = null; k.at(); k.solid(846.6, 6002.7, 22.2, 19.5, 0, 43, 0.045);
     },
     detail: function (k) {
-      k.at(868.7, 6001.7, 1.619); k.flood = ['#fff0d6', 0.7, 0.45, 4, 40]; for (var i = -3; i < 3; i++) k.column((i + 0.5) * 5.1, 1.3, 0.78, 9.4, 27, 'marbleP', { order: 1, fluted: 'marbleF', n: 16 }); var f = [[0, 3.6, 1.2], [-3, 2.8, 0.6], [3, 2.8, 0.6], [-5.8, 2.1, 0.4], [5.8, 2.1, 0.4], [-8.4, 1.5, 0.2], [8.4, 1.5, 0.2]]; f.forEach(function (p) { k.figure(p[0], 30.7, 2.0, p[1], 'marbleP', { arm: [p[2], p[2]], w: 1.4 }); });
-      k.flood = null; for (i = -3; i < 4; i++) { k.quad([i * 4.6 - 1.2, 0.1, 1.94], [i * 4.6 + 1.2, 0.1, 1.94], [i * 4.6 + 1.2, 5.4, 1.94], [i * 4.6 - 1.2, 5.4, 1.94], i % 2 ? 'door' : 'winBig'); k.box(i * 4.6, 2.2, 3.2, 0.7, 5.6, 6, 'marbleP', { under: true }); }
+      k.at(868.7, 6001.7, 1.619); k.flood = ['#fff0d6', 0.7, 0.45, 4, 40]; for (var i = -3; i < 3; i++) k.column((i + 0.5) * 5.1, 0.9, 0.82, 9.4, 27, 'marbleP', { order: 1, fluted: 'marbleF', n: 16 }); var f = [[0, 3.6, 1.2], [-3, 2.8, 0.6], [3, 2.8, 0.6], [-5.8, 2.1, 0.4], [5.8, 2.1, 0.4], [-8.4, 1.5, 0.2], [8.4, 1.5, 0.2], [-1.5, 2.4, 1], [1.5, 2.4, 1], [-4.4, 2.2, 1.1], [4.4, 2.2, 1.1], [-10.8, 1, 0.8], [10.8, 1, 0.8]]; f.forEach(function (p) { k.figure(p[0], 30.7, 2.0, p[1], 'marbleP', { arm: [p[2], p[2]], w: 1.4 }); });
+      k.flood = null; flagWall(k, 0, 18.6, 2.35, 10.6);
+      for (i = -3; i < 4; i++) { k.quad([i * 4.6 - 1.2, 0.1, 1.94], [i * 4.6 + 1.2, 0.1, 1.94], [i * 4.6 + 1.2, 5.4, 1.94], [i * 4.6 - 1.2, 5.4, 1.94], i % 2 ? 'door' : 'winBig'); k.box(i * 4.6, 2.2, 3.2, 0.7, 5.6, 6, 'marbleP', { under: true }); }
     }
   });
+  // the country's flag, hung flat between the columns: w wide, its lower left corner's height y
+  function flagWall(k, x, y, z, w) {
+    var h = w / 1.9 / 13, i, j, c = w * 0.4, X = x - w / 2; for (i = 0; i < 13; i++) k.quad([X, y + i * h, z], [X + w, y + i * h, z], [X + w, y + i * h + h, z], [X, y + i * h + h, z], i % 2 ? 'exchW' : 'exchR');
+    k.quad([X, y + 6 * h, z + 0.03], [X + c, y + 6 * h, z + 0.03], [X + c, y + 13 * h, z + 0.03], [X, y + 13 * h, z + 0.03], 'exchB'); for (i = 0; i < 9; i++) for (j = 0; j < (i % 2 ? 5 : 6); j++) { var u = X + c * (j + (i % 2 ? 1 : 0.5)) / 6, v = y + h * (6 + 7 * (i + 1) / 10), r = h * 0.3; k.poly([[u, v - r, z + 0.06], [u + r, v, z + 0.06], [u, v + r, z + 0.06], [u - r, v, z + 0.06]], 'exchW', { n: [0, 0, 1] }); }
+  }
+  S('exchR', { kind: 0, tex: 'stucco', wall: '#8f2330', rough: 0.9, grit: 0.2 }); S('exchW', { kind: 0, tex: 'stucco', wall: '#d5d2c8', rough: 0.9, grit: 0.2 }); S('exchB', { kind: 0, tex: 'stucco', wall: '#22315c', rough: 0.9, grit: 0.2 }); S('exchT', { kind: 0, tex: 'stucco', wall: '#77736b', rough: 0.9 });
+  S('exchG', { kind: 1, bay: 2.45, fh: 4.1, w: 2.3, h: 3.95, sill: 0.08, n: 1, dep: 0.1, px: 2, py: 2, fr: 0.07, tex: 'stucco', wall: '#4a4338', mu: '#4a4338', metal: 0.4, bl: 0, lit: 1.2, e: 0 });
   S('exch', { kind: 1, bay: 4.4, fh: 5, w: 2.0, h: 3.2, sill: 0.9, n: 1, dep: 0.4, px: 2, py: 3, tex: 'stucco', wall: '#c2bdb0', mu: '#3a3a36', jw: 1.8, jh: 0.75, rough: 0.6 });
 
   // ------------------------------------------------------------------ Federal Hall (1842): a Greek temple on Wall Street, and the figure on its steps

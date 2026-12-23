@@ -6,7 +6,7 @@
  *   RP.Stops.at          the buses standing at a stop: [{ c: record, v, x, z: the shelter, t: seconds since it stood still, open: 0 to 1, on, out }]
  *   RP.Stops.served      how many stops have been made
  *   event 'bus' { do: 'doors' | 'shut' | 'off', v, pos }    the doors open, close; it pulls away (for the sounds)
- * Those who wait are RP.Idlers' (kind 'bus', js/idlers.js): they get up and get in. Nobody else is taken off the street.
+ * Those who wait are RP.Idlers' (kind 'bus', js/idlers.js, on the bench) and RP.Spots' (js/spots.js, on their feet): they get in. Nobody else is taken off the street.
  * A bus at its stop has v.props = true: coming in so close it would knock the shelter's panes out (js/city/props.js).
  */
 (function () {
@@ -49,7 +49,7 @@
     if (o.out > 0 && P.n() < P.want() + 8) { o.out--; door(v, 1, _a, -0.1); door(v, 1, _b, 1.7 + Math.random()); var g = RP.W.ground(_b.x, _b.z, _a.y + 1.2).y, m = P.add({ x: _a.x, y: g, z: _a.z, yaw: Math.atan2(_b.x - _a.x, _b.z - _a.z) }, { mood: 'stand' }); if (m) { m.keep = false; P.go(m, _b.x, _b.z, 1.2, function () { P.join(m); }); } }
     if (o.on > 0 && o.task.t > SHUT + 3) {
       var I = RP.Idlers, b = -1, bd = 7; if (I) for (var i = 0; i < I.list.length; i++) { var q = I.list[i], d = Math.hypot(q.x - o.x, q.z - o.z); if (q.kind === 'bus' && d < bd) { bd = d; b = i; } }
-      var w = b < 0 ? null : I.rouse(I.list[b], null, 0); if (!w) { o.on = 0; return; } o.on--; X.boarded++; door(v, 0, _b, 0.55); w.keep = true; P.go(w, _b.x, _b.z, 1.5, function () { door(v, 0, _a, -0.3); P.go(w, _a.x, _a.z, 1.0, function () { P.remove(w); }); }); o.who.push(w);
+      var w = b < 0 ? null : I.rouse(I.list[b], null, 0); if (!w && RP.Spots && RP.Spots.rider) w = RP.Spots.rider(o.x, o.z, 5); if (!w) { o.on = 0; return; } o.on--; X.boarded++; door(v, 0, _b, 0.55); w.keep = true; P.go(w, _b.x, _b.z, 1.5, function () { door(v, 0, _a, -0.3); P.go(w, _a.x, _a.z, 1.0, function () { P.remove(w); }); }); o.who.push(w);
     }
   }
 
