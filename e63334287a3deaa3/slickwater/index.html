@@ -119,9 +119,14 @@ window.SW_PREVIEW = true;
   <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div>
   <div class="menu">
     <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button><button class="btn" id="pLeave">Leave the job</button>
-    <button class="btn" id="pMap">Map</button>
+    <button class="btn" id="pMap">Map</button><button class="btn" id="pClothes" hidden>Clothes</button>
     <button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
   </div>
+</div></div>
+
+<div class="screen" id="wardrobe" hidden><div class="sheet">
+  <p id="wearWho" data-noi18n></p><h2>Clothes</h2><div id="wearRows" data-noi18n></div>
+  <div class="row"><button class="btn primary" id="wearDone">Done</button></div>
 </div></div>
 
 <div class="screen" id="results" hidden><div class="sheet">
