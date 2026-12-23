@@ -167,3 +167,9 @@ Corners where nothing gives cover within four steps on three sides or more (`tes
 - The event is `broke` with kind `pane`, not `glass`: js/rooms/auction.js takes any `glass` for the gull's case.
 - In the diner only 3 of 11 windows let a round through since the hand-made houses of the Lower East Side came in: `le13` has a solid wall right behind them (js/city/landmarks/lowereast.js; the same with `le208` at the loan office and `le140` at the garage). Nothing to mend here: when that wall opens for the room, the check passes again.
 - `tests/thumb-check.js` still fails now and then (2 of 8 runs): one aimed fight in eight can take 17 to 20 seconds, when the second sentry stays behind something.
+
+## Somebody follows you up (js/escape.js `E.follow`, js/ai.js; `tests/follow-check.js`)
+- A guard with a gun who knows where you went climbs after you: ladder, stairs, roof ladder, over the roofs and the walls between houses (up to 2.2 m). Two at most on one fire escape. Slower than you everywhere: 1.15 m/s on a ladder (you 1.55), 3.7 on a roof. He lets go when you are over two houses and 18 m ahead, out of sight for 8 seconds, or down again, and climbs back. Killed on the ladder, he falls.
+- Not yet: City Patrol (js/police.js is not this part's file), guards with a bat, heavies. A guard doesn't jump the gap between two houses. He slides along his way at even speed: on the stairs his feet are not on the steps, and stepping over the rail and the roof's edge uses the player's `climb` and `mantle` clips. No new clips made. For the new skills: walking up stairs, getting on and off a ladder.
+- Space at the edge of a roof could drop you into a narrow shaft with another wall behind it: player.js looks at the ground under both feet now (`deep`).
+- `tests/roof-check.js` has new places (the old ones are hand-made houses now, unknown to `RP.City.height`), no longer counts runs that something on the roof stopped, nor falls onto a ledge instead of an awning.
