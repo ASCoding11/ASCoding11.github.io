@@ -28,10 +28,11 @@
   // Motion Lab, the owners' animation playground, has no card for the home page to open, so it goes straight there, settings and all.
   if (w === 'motion-lab') { document.documentElement.style.visibility = 'hidden'; location.replace('/e63334287a3deaa3/motion-lab/' + location.search + location.hash); return; }
   // The places to walk around in 3D (explore/) answer to their own names too.
-  var PLACES = ['princeton', 'chicago', 'national-mall', 'statue-of-liberty'];
+  var PLACES = ['princeton', 'chicago', 'national-mall', 'statue-of-liberty', 'eiffel-tower'];
   if (w === 'uchicago') w = 'chicago';
   if (w === 'mall' || w === 'washington') w = 'national-mall';
   if (w === 'liberty' || w === 'liberty-island') w = 'statue-of-liberty';
+  if (w === 'eiffel' || w === 'paris') w = 'eiffel-tower';
   if (w && PLACES.indexOf(w) >= 0) { document.documentElement.style.visibility = 'hidden'; location.replace('/explore/' + w + '/' + location.search); return; }
   if (w && GO.indexOf(w) >= 0) {
     document.documentElement.style.visibility = 'hidden';
