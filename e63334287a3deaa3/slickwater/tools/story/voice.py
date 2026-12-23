@@ -56,7 +56,7 @@ for m in dict.fromkeys(l['of'] for l in lines):
     for l in (x for x in lines if x['of'] == m and x['en'] not in QUIET):
         a = speak(l); at[l['id']] = [round(t, 3), round(len(a) / 24000, 3)]; parts += [a, np.zeros(2400)]; t += (len(a) + 2400) / 24000
     w = os.path.join(work, m + '.wav'); sf.write(w, np.concatenate(parts), 24000); name = f'{m}-{lang}.mp3'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-b:a', '32k', '-ar', '24000', '-ac', '1', '-reservoir', '0', '-write_xing', '0', '-id3v2_version', '0', '-map_metadata', '-1',   # frames all alike and nothing else: js/talk.js cuts lines out of it
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-b:a', '24k', '-ar', '24000', '-ac', '1', '-reservoir', '0', '-write_xing', '0', '-id3v2_version', '0', '-map_metadata', '-1',   # frames all alike and nothing else: js/talk.js cuts lines out of it
         os.path.join(OUT, name)], check=True)
     V[m] = {'file': name, 'at': at}; print(m, len(at), 'lines', round(t), 's', os.path.getsize(os.path.join(OUT, name)) // 1024, 'KB', flush=True)
     json.dump(V, open(idx, 'w'), separators=(',', ':'))

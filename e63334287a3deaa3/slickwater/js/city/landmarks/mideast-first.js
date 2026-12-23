@@ -145,7 +145,7 @@
       shell: function (k) {
         var L0 = TO - FROM, s, i;
         [1, -1].forEach(function (m) {
-          var u = side(k, m), O = [0, 0, L0, 0], H = [k.arch(u((AV[0] + AV[1]) / 2), 0, AV[1] - AV[0], 0.9, 16, 3.2)];
+          var u = side(k, m), O = [0, 0, L0, 0], H = [k.arch(u((AV[0] + AV[1]) / 2), 0, AV[1] - AV[0], 1.2, 16, 5.8)];
           for (i = 8; i >= 0; i--) { var x = L0 * i / 8; O.push(x, Y(m > 0 ? FROM + x : TO - x) + TOPH); }
           for (i = 0; i < NB; i++) H.push(k.arch(u(H0 + (i + 0.5) * BAY), 0, AW, SPR, 10, RISE)); if (m < 0) H = [H[0]].concat(H.slice(1).reverse()); k.face(0, 0, L0, 0, 0, O, H, 'qmStone', { deep: 0.8, noFoot: true });
           for (i = 0; i < NB; i++) { var X = u(H0 + (i + 0.5) * BAY); k.quad([X - AW / 2, 0, -0.75], [X + AW / 2, 0, -0.75], [X + AW / 2, SPR + RISE, -0.75], [X - AW / 2, SPR + RISE, -0.75], 'winBig'); }
@@ -165,7 +165,7 @@
         [1, -1].forEach(function (m) {
           var u = side(k, m), i, x, j;
           // the great arch: long rough voussoirs, a pierced panel over each haunch
-          var ax = u((AV[0] + AV[1]) / 2), w = AV[1] - AV[0]; lintel(k, ax, 0.9, w, 3.2, 1.0, 0.22, 24); [-1, 1].forEach(function (d) { var xs = ax + d * 15.9, top = Y(m > 0 ? FROM + xs : TO - xs) - 0.55, P = [[xs + d * 0.6, 3.3, 0.06], [xs + d * 0.6, top, 0.06], [xs - d * 9, top + 0.02, 0.06], [xs - d * 9, 5.05, 0.06], [xs - d * 5, 4.75, 0.06], [xs - d * 2, 4.05, 0.06]]; if (top > 4.6) k.poly(d > 0 ? P : P.reverse(), 'qmTile', { n: [0, 0, 1], win: true }); });
+          var ax = u((AV[0] + AV[1]) / 2), w = AV[1] - AV[0]; lintel(k, ax, 1.2, w, 5.8, 1.0, 0.22, 24); [-1, 1].forEach(function (d) { var xs = ax + d * 15.9, top = Y(m > 0 ? FROM + xs : TO - xs) - 0.55, P = [[xs + d * 0.6, 4.2, 0.06], [xs + d * 0.6, top, 0.06], [xs - d * 9, top + 0.02, 0.06], [xs - d * 9, 7.75, 0.06], [xs - d * 5, 7.05, 0.06], [xs - d * 2, 5.85, 0.06]]; if (top > 8.3) k.poly(d > 0 ? P : P.reverse(), 'qmTile', { n: [0, 0, 1], win: true }); });
           // the great piers beside it: a sunk panel with a shield, a strip of pierced tile below it
           [[160.4, 170.4], [113.6, 124.2]].forEach(function (p) { var a = Math.min(u(p[0]), u(p[1])), b = Math.max(u(p[0]), u(p[1])), c = (a + b) / 2, y = Y((p[0] + p[1]) / 2); V.slab(k, a, a + 2.6, 0, y, 0.3, 'qmStone'); V.slab(k, b - 2.6, b, 0, y, 0.3, 'qmStone'); V.slab(k, a, b, 0, 0.8, 0.45, 'qmCut'); if (y < 6.4) return; k.quad([c - 1.5, 1.4, 0.05], [c + 1.5, 1.4, 0.05], [c + 1.5, 4.4, 0.05], [c - 1.5, 4.4, 0.05], 'qmTile'); V.slab(k, c - 1.5, c + 1.5, 4.7, y - 0.4, 0.08, 'qmCut'); var sy = (4.7 + y - 0.4) / 2; k.poly([[c - 0.62, sy + 0.7, 0.16], [c - 0.62, sy - 0.1, 0.16], [c, sy - 0.85, 0.16], [c + 0.62, sy - 0.1, 0.16], [c + 0.62, sy + 0.7, 0.16]], 'qmRing', { n: [0, 0, 1] }); [-0.95, 0.95].forEach(function (d) { V.disc(k, c + d, sy, 0.24, 0.14, 'qmRing', 7); }); });
           // the hall: flat piers, rings, tile over the arches, green steel windows

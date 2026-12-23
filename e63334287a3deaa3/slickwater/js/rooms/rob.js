@@ -3,6 +3,8 @@
  *
  *   rob: { clerk: { kind: 'guest', at: 'clerk' }, till: { at: 'till', cash: [120, 260] }, safe: { at: 'safe', cash: [900, 1500] },
  *          cases: { a: [500, 2], ... } (dollars, seconds; parts 'case.a' and 'case.a.loot', point 'case.a'), not: ['mission'] (which brings its own),
+ *          things: { silver: { at: 'silver', part: 'loot.silver', cash: [180, 260], sec: 1.6, label: 'Take the silver' } } (lying about: into your pocket with them),
+ *          sees: function () { true while somebody of the room's own, who isn't the clerk, sees you },
  *          fuse: 'fuse', staff: function (q) { q: {x, z} in the room; true where customers may not be }, bell: 6 (seconds until somebody rings) }
  *
  * and names in the room's own data: points 'clerk', 'till', 'safe', 'fuse'; parts of kind 'camera' (they turn, see and can be shot out), 'break'
@@ -33,19 +35,26 @@
       if (q.kind === 'camera') { var at = r.at(q.q.at[0], 0, q.q.at[2]), c = { p: q, x: at.x + Math.sin(q.q.yaw + r.yaw) * 0.2, z: at.z + Math.cos(q.q.yaw + r.yaw) * 0.2, y: q.q.at[1] + 0.1, k: o.cams.length * 1.7, a: 0, dead: false }; c.box = RP.W.addBox({ x: c.x, z: c.z, y0: c.y - 0.13, y1: c.y + 0.13, hx: 0.13, hz: 0.2, yaw: q.q.yaw + r.yaw, mat: 'metal', kind: 'camera', see: true, room: r.id }); c.box.onHit = function () { blind(o, c); }; o.boxes.push(c.box); o.cams.push(c); }
       if (q.kind === 'break') q.boxes.forEach(function (b) { b[0].onHit = function (h) { smash(o, q, h); }; });
     });
-    var not = o.c.not; function use(id, at, u) { if (!at) return; var w = u.when; if (not) u.when = function (a) { return !(RP.G.mission && not.indexOf(RP.G.mission.id) >= 0) && (!w || w(a)); };   // (a mission that uses this room has its own prompts and people)
+    var k, not = o.c.not; function use(id, at, u) { if (!at) return; var w = u.when; if (not) u.when = function (a) { return !(RP.G.mission && not.indexOf(RP.G.mission.id) >= 0) && (!w || w(a)); };   // (a mission that uses this room has its own prompts and people)
        id = 'rob.' + r.id + '.' + id; o.ids.push(id); u.id = id; u.at = { x: at.x, y: at.y, z: at.z }; RP.Use.add(u); }
     if (o.c.till) use('till', p[o.c.till.at || 'till'], { r: 1.0, hold: 2, rank: 1, get label() { return RP.t('Empty the till'); }, when: function () { return full(r, 'till'); }, fn: function () { till(o, false); } });
     if (o.c.till && p.counter) use('give', p.counter, { r: 1.5, rank: 2, get label() { return RP.t('Take the money'); }, when: function () { return o.offer && full(r, 'till'); }, fn: function () { till(o, true); } });
-    if (o.c.snack && p.counter) use('snack', p.counter, { r: 1.5, get label() { return RP.t('Buy a sandwich') + ' · $' + o.c.snack; }, when: function (w) { return o.clerk && !o.fear && !o.alarm && w.hp < (w.maxHp || 100); }, fn: function (w) { if (RP.Cash.pay(o.c.snack, 'sandwich')) { w.hp = Math.min(w.maxHp || 100, w.hp + 35); say(o, 'Enjoy it. The pickle is on the house.'); } } });
+    if (o.c.snack && p.counter) use('snack', p.counter, { r: 1.5, get label() { return RP.t(o.c.meal || 'Buy a sandwich') + ' · $' + o.c.snack; }, when: function (w) { return o.clerk && !o.fear && !o.alarm && w.hp < (w.maxHp || 100); }, fn: function (w) { if (RP.Cash.pay(o.c.snack, 'sandwich')) { w.hp = Math.min(w.maxHp || 100, w.hp + 35); say(o, o.c.enjoy || 'Enjoy it. The pickle is on the house.'); } } });
     if (o.c.safe) {
       use('safe', p[o.c.safe.at || 'safe'], { r: 1.1, get label() { return RP.t('Try the safe'); }, when: function () { return !X.on && !o.wait && r.parts.safe && !r.parts.safe.want && full(r, 'safe'); }, fn: function () { dial(o); } });
       use('loot', p[o.c.safe.loot || o.c.safe.at || 'safe'], { r: 1.1, hold: 0.8, rank: 0, get label() { return RP.t('Take what is inside'); }, when: function () { return r.parts.safe && r.parts.safe.t > 0.6 && full(r, 'safe'); }, fn: function () { loot(o); } });
       if (r.parts.cash && !full(r, 'safe')) { r.parts.cash.show(false); r.parts.safe.want = r.parts.safe.t = 1; r.parts.safe.dir = 1; r.parts.safe.turn(r.parts.safe.q.swing); if (r.parts.dial) r.parts.dial.show(false); }
     }
     if (o.c.fuse) use('fuse', p[o.c.fuse], { r: 1.3, hold: 1, get label() { return o.power ? RP.t('Cut the power') : RP.t('Power on'); }, fn: function () { power(o, !o.power); } });
+    // things that lie about
+    for (k in o.c.things || {}) (function (k) {
+      var c = o.c.things[k], q = r.parts[c.part || 'loot.' + k]; if (q && !full(r, k)) q.show(false);
+      use('thing.' + k, p[c.at || k], { r: 1.2, hold: c.sec || 1.2, get label() { return RP.t(c.label); }, when: function () { return full(r, k) && (!q || q.g.visible); }, fn: function () {
+        var n = Math.round((c.cash[0] + Math.random() * (c.cash[1] - c.cash[0])) / 5) * 5, seen = eye(o); took(r, k); if (q) q.show(false); RP.Audio.play && RP.Audio.play(c.snd || 'keys.jingle', { gain: 0.5 }); RP.Cash.add(n, o.c.goods || 'goods'); mark(o); crime(seen ? 'robbery' : 'burglary', o, seen ? 15 : 0); RP.emit('robbed', { room: r.id, what: k, n: n, quiet: !seen && !o.alarm });
+      } });
+    })(k);
     // glass cases with something in them: break it, then clear it out
-    for (var k in o.c.cases || {}) (function (k) {
+    for (k in o.c.cases || {}) (function (k) {
       var q = r.parts['case.' + k], g = r.parts['case.' + k + '.loot'], c = o.c.cases[k]; if (!q || !g) return; if (!full(r, k)) { g.show(false); q.show(false); q.broken = true; }
       use('case.' + k, p['case.' + k], { r: 1.3, get hold() { return c[1]; }, get label() { return RP.t('Clear out the case'); }, when: function () { return q.broken && full(r, k); }, fn: function () { stones(o, k, c[0]); } });
     })(k);
@@ -56,7 +65,7 @@
   }
   // ------------------------------------------------------------------ the clerk
   function hire(o) {
-    var at = o.r.points[o.c.clerk.at || 'clerk']; if (!at || !RP.AI || !RP.Chars.ready && RP.Chars.ready !== undefined) return; var c = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw }, { kind: o.c.clerk.kind || 'guest', wander: 0 }); c.keep = true; c.room = o.r.id; o.clerk = c; o.home = at;
+    var at = o.r.points[o.c.clerk.at || 'clerk']; if (!at || !RP.AI || !RP.Chars.ready && RP.Chars.ready !== undefined) return; var c = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw }, { kind: o.c.clerk.kind || 'guest', body: o.c.clerk.body, wander: 0 }); c.keep = true; c.room = o.r.id; o.clerk = c; o.home = at;
     c.scare = function () { threat(o); }; c.takeDamage = function () { threat(o); if (!o.hit) { o.hit = true; crime('assault', o, 15); } };
   }
   function bye(o) { var c = o.clerk; o.clerk = null; c.alive = false; ['ents', 'civilians'].forEach(function (k) { var L = RP.G[k], i = L ? L.indexOf(c) : -1; if (i >= 0) L.splice(i, 1); }); if (c.actor.dispose) c.actor.dispose(); }
@@ -75,6 +84,7 @@
     var c = o.c.safe.cash, n = Math.round((c[0] + Math.random() * (c[1] - c[0])) / 10) * 10; took(o.r, 'safe'); if (o.r.parts.cash) o.r.parts.cash.show(false); RP.Cash.add(n, 'safe'); caught(o, 'The safe! They are in the safe!'); crime('burglary', o, 0); RP.emit('robbed', { room: o.r.id, what: 'safe', n: n, quiet: !o.seen && !o.alarm });
   }
   function stones(o, k, n) { took(o.r, k); o.r.parts['case.' + k + '.loot'].show(false); RP.Audio.play && RP.Audio.play('keys.jingle', { gain: 0.6 }); RP.Cash.add(n, o.c.goods || 'jewels'); caught(o, o.c.plea || 'Not the sapphires!'); crime('robbery', o, 0); RP.emit('robbed', { room: o.r.id, what: 'case', n: n, quiet: !o.seen && !o.alarm }); }
+  X.stop = function (id) { var r = RP.Rooms.all[id], o = r && r.rob; if (!o || !o.clerk || o.fear) return false; o.quietT = 0; say(o, o.c.hey || 'Hey! Staff only back there!'); return true; };   // whoever stands behind the counter won't have it
   X.smash = function (id, name) { var r = RP.Rooms.all[id], q = r && r.rob && r.parts[name]; if (q) smash(r.rob, q, { x: 0, y: 0, z: 0, nx: 0, nz: 1 }); };
   function smash(o, q, h) {
     if (q.broken) return; q.broken = true; q.show(false); RP.W.navStale = true; var b = q.boxes[0] && q.boxes[0][0], p = b ? { x: b.x, y: (b.y0 + b.y1) / 2, z: b.z } : h; for (var i = 0; i < 3; i++) RP.FX.glassBurst(p.x + (i - 1) * 0.5 * Math.cos(b ? b.yaw : 0), p.y, p.z - (i - 1) * 0.5 * Math.sin(b ? b.yaw : 0), h.nx || 0, h.nz || 0);
@@ -89,7 +99,7 @@
     var p = RP.G.player, y = p.pos.y + (p.stealth ? 0.9 : 1.5), c = o.clerk; o.cam = null;
     if (o.power) o.cams.forEach(function (k) { if (k.dead) return; var dx = p.pos.x - k.x, dz = p.pos.z - k.z, d = Math.hypot(dx, dz), a = k.p.q.yaw + o.r.yaw + k.a; if (d < 9.5 && (dx * Math.sin(a) + dz * Math.cos(a)) > d * 0.8 && clear(k.x, k.y - 0.15, k.z, p.pos.x, y, p.pos.z)) o.cam = k; });
     if (c && c.alive && c.state !== 'cower') { var ex = p.pos.x - c.pos.x, ez = p.pos.z - c.pos.z, e = Math.hypot(ex, ez), dark = o.power || RP.night < 0.4 ? 12 : 3.5; if (e < dark && (e < 1.6 || ex * Math.sin(c.yaw) + ez * Math.cos(c.yaw) > e * (p.stealth ? 0.35 : -0.1)) && clear(c.pos.x, c.pos.y + 1.55, c.pos.z, p.pos.x, y, p.pos.z)) return 'clerk'; }
-    return o.cam ? 'camera' : null;
+    if (o.c.sees && o.c.sees()) return 'owner'; return o.cam ? 'camera' : null;
   }
   function ring(o) {
     o.bell = null; if (!o.power) { say(o, 'The bell is dead! Help!'); crime('robbery', o, 25); return; } o.alarm = 45; RP.Audio.alarm(true); crime('robbery', o, 90); if (RP.Police && RP.Police.report) { var p = RP.G.player; RP.Police.report({ level: 2, x: p.pos.x, z: p.pos.z, clothes: o.face && !p.mask }); }
@@ -105,7 +115,7 @@
         if (armed(p) && p.aiming) { var a = RP.Cam.aimRay(); _o.set(c.pos.x, c.pos.y + 1.2, c.pos.z).sub(a.o).normalize(); if (_o.dot(a.dir) > 0.95 && c.pos.distanceTo(p.pos) < 12) threat(o); }
         if (c.state !== 'cower') { var to = Math.atan2(p.pos.x - c.pos.x, p.pos.z - c.pos.z), near = c.pos.distanceTo(p.pos) < 6 && e === 'clerk'; o.look = near ? to : o.home.yaw; }
         // somewhere customers don't go
-        if (o.c.staff && e === 'clerk' && !o.fear && o.c.staff(r.loc(p.pos.x, p.pos.z))) { o.warn += 0.15; if (o.warn > 0.3 && !o.told) { o.told = true; say(o, 'Hey! Staff only back there!'); } if (o.warn > 5 && o.bell == null && !o.alarm) { crime('trespass', o, 0); o.bell = 1; } } else if (o.warn > 0) { o.warn = Math.max(0, o.warn - 0.05); if (!o.warn) o.told = false; }
+        if (o.c.staff && e === 'clerk' && !o.fear && o.c.staff(r.loc(p.pos.x, p.pos.z))) { o.warn += 0.15; if (o.warn > 0.3 && !o.told) { o.told = true; say(o, o.c.hey || 'Hey! Staff only back there!'); } if (o.warn > 5 && o.bell == null && !o.alarm) { crime('trespass', o, 0); o.bell = 1; } } else if (o.warn > 0) { o.warn = Math.max(0, o.warn - 0.05); if (!o.warn) o.told = false; }
       }
       if (o.crimeT > 0 && o.cam) o.face = true;
     }
@@ -153,6 +163,6 @@
     init: function () { RP.on('roomin', function (id) { var r = RP.Rooms.all[id]; if (r && r.def.rob && !r.rob) open(r); }); RP.on('roomout', function (id) { var r = RP.Rooms.all[id]; if (r && r.rob) shut(r.rob); }); },
     clear: function () { if (X.on) { X.on = null; if (el) el.style.display = 'none'; } save = null; list.slice().forEach(function (o) { if (o.clerk) o.clerk = null; if (o.alarm) RP.Audio.alarm(false); var r = o.r; o.ids.forEach(RP.Use.del); RP.W.drop(o.boxes); list.splice(list.indexOf(o), 1); r.rob = null; }); },
     start: function () { RP.Rooms.list.forEach(function (r) { if (r.st === 'in' && r.def.rob && !r.rob) open(r); }); },
-    step: function (dt) { for (var i = list.length - 1; i >= 0; i--) step(list[i], dt); if (X.on) turn(dt); }
+    step: function (dt) { for (var i = list.length - 1; i >= 0; i--) step(list[i], dt); if (X.on && RP.Rooms.here !== X.on.o.r) close(false); if (X.on) turn(dt); }
   });
 })();

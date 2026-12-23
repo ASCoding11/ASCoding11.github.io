@@ -19,11 +19,18 @@
       [-512.6, 1717.8, 60.8, [-532, 1721, -520, 1722.5, -520, 1734.5, -506, 1734.5, -505.5, 1725.5, -492, 1724.5, -492, 1713, -506, 1712, -506, 1699.5, -520, 1699.5, -520, 1709, -532, 1710], [-514.1, 1716.8, 5.4, 10.8, 3.14, 65.3]]]
   };
 
-  // ------------------------------------------------------------------ Penn South (1962): ten brown brick towers in the park between Eighth and Ninth, a pale line at every floor
-  S('pn', { kind: 1, bay: 3.4, fh: 2.74, w: 1.9, h: 1.4, sill: 0.85, n: 2, dep: 0.18, px: 1, py: 1, tex: 'brickold', wall: '#664837', mu: '#5b5a55', bl: 0.45, e: 0.9, bn: 1, bh: 0.2, sp: '#a1968a' }); S('pnQ', { kind: 0 }, 'pn'); S('pnB', { kind: 0, tex: 'concrete', wall: '#968c80' });
+  // ------------------------------------------------------------------ Penn South (1962): ten towers in the park between Eighth and Ninth: pale bands of windows striped with brick all along, plain red-brown brick at the two tips (as the aerial photos of 2015 to 2024 show)
+  S('pn', { kind: 1, bay: 3.4, fh: 2.74, w: 1.9, h: 1.4, sill: 0.85, n: 2, dep: 0.18, px: 1, py: 1, tex: 'brickold', wall: '#835f4b', mu: '#8b867d', bl: 0.45, e: 0.9 }); S('pnS', { tex: 'stucco', wall: '#b7aa9c', bn: 1, bh: 0.95, sp: '#835f4b', sill: 1.05, w: 2.2, h: 1.45, e: 0.3 }, 'pn'); S('pnQ', { kind: 0 }, 'pn'); S('pnB', { kind: 0, tex: 'concrete', wall: '#968c80' });
+  // which walls of a tower are its tips: across its long way, and at the end of it
+  function tips(P) {
+    var n = P.length, i, j, best = 0, c = 0, s = 0, lo = 1e9, hi = -1e9; for (i = 0; i < n; i += 2) for (j = 0; j < i; j += 2) { var x = P[i] - P[j], z = P[i + 1] - P[j + 1], l = Math.hypot(x, z); if (l > best) { best = l; c = x / l; s = z / l; } }
+    if (Math.abs(c) > Math.abs(s)) { c = 1; s = 0; } else { c = 0; s = 1; }
+    for (i = 0; i < n; i += 2) { var u = P[i] * c + P[i + 1] * s; lo = Math.min(lo, u); hi = Math.max(hi, u); }
+    return function (i, x0, z0, x1, z1) { var a = x0 * c + z0 * s, b = x1 * c + z1 * s, l = Math.hypot(x1 - x0, z1 - z0); return l > 6 && Math.abs(a - b) < l * 0.35 && (Math.min(a, b) < lo + 4.5 || Math.max(a, b) > hi - 4.5) ? { s: 'pn' } : null; };
+  }
   Object.keys(PENN).forEach(function (q, i) {
     var list = PENN[q], g = q.split('_'); L.add('pennSouth' + (i || ''), {
-      x: +g[0] * 256 + 128, z: +g[1] * 256 + 128, local: true, near: 200, high: 60, cut: list.map(function (b) { return [b[0], b[1], 2]; }), shell: function (k) { D.crosses(k, list, 'pn', 'pnQ', 'pnB', 2.74); },
+      x: +g[0] * 256 + 128, z: +g[1] * 256 + 128, local: true, near: 200, high: 60, cut: list.map(function (b) { return [b[0], b[1], 2]; }), shell: function (k) { list.forEach(function (b) { D.crosses(k, [b], 'pnS', 'pnQ', 'pnB', 2.74, tips(b[3])); }); },
       // balconies at the ends of the arms
       detail: list.map(function (b) { return function (k) { D.along(k, b[3], 40, function (u, n, e, len) { if (len < 11.5 || len > 16) return; for (var f = 1; f < 21; f++) { var y = f * b[2] / Math.round(b[2] / 2.74); var o = { plain: true }, z = 1.3, h = y + 1; k.quad([-2.2, y, 0], [2.2, y, 0], [2.2, y, z], [-2.2, y, z], 'pnB', { n: [0, -1, 0] }); k.quad([-2.2, y, z], [2.2, y, z], [2.2, h, z], [-2.2, h, z], 'pnB', o); k.quad([2.2, y, z], [2.2, y, 0], [2.2, h, 0], [2.2, h, z], 'pnB', o); k.quad([-2.2, y, 0], [-2.2, y, z], [-2.2, h, z], [-2.2, h, 0], 'pnB', o); } }, { e: 0, min: 10 }); }; })
     });
@@ -157,7 +164,7 @@
 
   // ------------------------------------------------------------------ the Fashion Institute on 27th Street: a front of folded gold metal on stilts (1959), concrete honeycombs beside it, and the hall that bridges the street
   S('fi', { kind: 1, bay: 3.08, fh: 3.48, w: 1.62, h: 1.9, sill: 0.8, n: 2, dep: 0.1, px: 1, py: 2, tex: 'stucco', wall: '#80694c', mu: '#ab9155', metal: 0.35, rough: 0.5, bl: 0.5, e: 0.2, grit: 0.6 }); S('fiL', { kind: 0, tex: 'stucco', wall: '#9c855f', metal: 0.35, rough: 0.45, grit: 0.5 }); S('fiD', { kind: 0, tex: 'stucco', wall: '#6f5140', metal: 0.35, rough: 0.5, grit: 0.5 });
-  S('fiC', { kind: 1, bay: 3.3, fh: 3.6, w: 2.3, h: 2.7, sill: 0.5, n: 1, dep: 0.55, px: 2, py: 2, tex: 'concrete', wall: '#a39a8b', mu: '#33383a', bl: 0.35, e: 0.8, jw: 6, jh: 6 }); S('fiQ', { kind: 0 }, 'fiC'); S('fiG', { kind: 1, bay: 3.3, fh: 7, w: 3.1, h: 6.4, sill: 0.2, n: 2, dep: 0.1, lit: 4, bl: 0, wall: '#4d4a45', mu: '#7b6a3f' }, 'fiC'); S('fiH', { bay: 4.4, fh: 5.3, w: 3.4, h: 1.4, sill: 2, dep: 0.4 }, 'fiC');
+  S('fiC', { kind: 1, bay: 3.3, fh: 3.6, w: 2.3, h: 2.7, sill: 0.5, n: 1, dep: 0.55, px: 2, py: 2, tex: 'concrete', wall: '#a39a8b', mu: '#33383a', bl: 0.35, e: 0.8, jw: 6, jh: 6 }); S('fiQ', { kind: 0 }, 'fiC'); S('fiLamp', { kind: 4, tex: 'stucco', sp: '#e8e2d0', wall: '#e8e2d0', glow: 1.2 }); S('fiG', { kind: 1, bay: 3.3, fh: 7, w: 3.1, h: 6.4, sill: 0.2, n: 2, dep: 0.1, lit: 4, bl: 0, wall: '#4d4a45', mu: '#7b6a3f' }, 'fiC'); S('fiH', { bay: 4.4, fh: 5.3, w: 3.4, h: 1.4, sill: 2, dep: 0.4 }, 'fiC');
   L.add('fashionInstitute', {
     x: -150, z: 1400, local: true, near: 230, high: 30, cut: [[-202.2, 1391.1, 3], [-112.7, 1402.5, 3], [-51.2, 1390.5, 3], [-40.9, 1466.8, 3]],
     shell: function (k) {
@@ -175,7 +182,10 @@
       k.solid(-30.6, 1473, 14, 29.4, 0, 23.8); k.solid(-50.7, 1475, 6.2, 27.4, 0, 23.8); k.solid(-30.4, 1438.4, 13.8, 5, 7.5, 23.8);
       [[-239.5, 1393.5, 15.5, 21, 0, 32], [-239.5, 1395, 17.7, 24.5, 7, 32], [-173.5, 1399.5, 21.5, 15.5, 0, 32], [-174.5, 1401, 22.7, 18.5, 7, 40], [-209.5, 1401, 12.3, 6.6, 0, 24.8], [-118.8, 1400, 31.2, 16, 0, 31], [-118.9, 1401.2, 32.7, 19.2, 7, 31], [-65, 1410.6, 20.7, 13.2, 0, 17], [-65, 1384.4, 20.7, 13, 0, 7.5], [-30.4, 1394, 13.8, 30, 0, 23.6], [-30.4, 1428.7, 13.8, 4.7, 7.5, 23.6]].forEach(function (s) { k.solid.apply(k, s); });
     },
-    detail: [function (k) {   // the folds: between the windows of each floor a pyramid of metal, two sides of it bright and two dark
+    detail: [function (k) {   // the underside of the bridge: a grid of concrete beams, a lit panel in every second field
+      var i, j, X0 = -44.2, Z0 = 1424, w = 27.7 / 7, d = 19.4 / 5; for (i = 0; i <= 7; i++) k.box(X0 + i * w, Z0 + 9.7, 0.45, 19.4, 6.95, 7.5, 'fiQ', { plain: true, under: true, top: null }); for (j = 0; j <= 5; j++) k.box(X0 + 13.85, Z0 + j * d, 27.7, 0.45, 7.05, 7.5, 'fiQ', { plain: true, under: true, top: null });
+      for (i = 0; i < 7; i++) for (j = 0; j < 5; j++) if ((i + j) % 2) k.box(X0 + (i + 0.5) * w, Z0 + (j + 0.5) * d, 1.5, 0.5, 7.36, 7.49, 'fiLamp', { plain: true, under: true, top: null });
+    }, function (k) {   // the folds: between the windows of each floor a pyramid of metal, two sides of it bright and two dark
       k.at(-118.9, 1420.4, 0); var n = 21, w = 65.4 / n, h = 24.4 / 7, i, f; for (f = 0; f < 7; f++) for (i = 0; i <= n; i++) { var x = -32.7 + i * w, a = Math.max(-32.7, x - 0.7), b = Math.min(32.7, x + 0.7), y = 7 + f * h, c = [(a + b) / 2, y + h * 0.5, 0.34]; k.poly([[a, y, 0.03], [b, y, 0.03], c], 'fiD'); k.poly([[b, y, 0.03], [b, y + h, 0.03], c], 'fiL'); k.poly([[b, y + h, 0.03], [a, y + h, 0.03], c], 'fiD'); k.poly([[a, y + h, 0.03], [a, y, 0.03], c], 'fiL'); }
       D.text(k, 'FASHION INSTITUTE OF TECHNOLOGY', 0, 6, 0.05, 0.6, 'white', { t: 1 });
     }, function (k) { k.at(-16.5, 1428, PI / 2); D.text(k, 'F I T', 0, 19.6, 0.1, 2.4, 'sash', { t: 1.3 }); k.at(-16.5, 1470, PI / 2); D.text(k, 'MUSEUM OF FASHION', 0, 6.2, 0.1, 0.8, 'white', { t: 1.1 }); k.at(-44.2, 1428.6, -PI / 2); D.text(k, 'F I T', 0, 19.6, 0.1, 2.4, 'sash', { t: 1.3 }); }]

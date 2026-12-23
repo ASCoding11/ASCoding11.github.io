@@ -62,6 +62,7 @@
     '    vec3 s = p + d * t; float h = textureLod(tCityH, s.xz * uCity.z, max(0.0, log2(t * 0.09 * (1.0 + lod * MIRROR_E)) + l)).r, k = smoothstep(-0.5, 0.5 + lod * 4.0 * MIRROR_E, (h - s.y) / (1.0 + t * 0.045)) * smoothstep(0.6, 2.4, h);',
     '    if (k > hit) { q = mix(s, q, hit); near = 1.0 - t / 700.0; hit = k; } t *= MIRROR_K;',
     '  }',
+    '  if (hit < 0.002 && r.y >= 0.0) return sky;',   // (nothing but sky: most panes, and on Low all of them)
     '  if (hit > 0.5) mirrorFar = length(q - p);',
     // what stands there: masonry with rows of dark windows, in the sun or not
     '  float lit = citySun(q - vec3(r.x, 0.0, r.z) * 6.0, vec3(0.0)) * max(0.0, -dot(normalize(r.xz + 1e-4), uSunDir.xz));',

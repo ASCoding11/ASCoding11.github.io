@@ -379,7 +379,8 @@
               if (inn) { P.stats.things++; for (j = 0; j < nl; j++) { var lo = j ? ln[j - 1] * S : 0, hi = ln[j] * S; if (hi <= lo || d < lo * 0.92) continue; if (d > hi * 1.08) continue; var parts = m.lv[j]; for (var b = 0; b < parts.length; b++) emit(parts[b].p.main, parts[b], a, w, lo, hi); } }
             }
           }
-          if (cast && m.cast >= 0 && Math.abs(px * _ax.x + pz * _ax.z - oa) < half + rad && Math.abs(px * _ay.x + py * _ay.y + pz * _ay.z - ob) < half + rad) { parts = m.lv[m.cast]; for (b = 0; b < parts.length; b++) if (parts[b].p.sh) emit(parts[b].p.sh, parts[b], a, w, 0, 1e6); }
+          // (balconies and the like high up on a tower: its own shadow covers theirs; one block of Tenth Avenue has 2,276 of them)
+          if (cast && m.cast >= 0 && (rad > 3 || py - y < 22) && Math.abs(px * _ax.x + pz * _ax.z - oa) < half + rad && Math.abs(px * _ay.x + py * _ay.y + pz * _ay.z - ob) < half + rad) { parts = m.lv[m.cast]; for (b = 0; b < parts.length; b++) if (parts[b].p.sh) emit(parts[b].p.sh, parts[b], a, w, 0, 1e6); }
         }
       }
     }

@@ -295,7 +295,7 @@
     var fl = Math.max(0, Math.floor((f.H - f.gh - 0.6) / fh)), list = f.ups.map(function (k) { return S.head().kinds[k]; }), m; if (kt) for (i = list.length; i < Math.min(fl, 4); i++) if (r(40 + i) < 0.85) list.push(['korean', 'hair', 'karaoke', 'spa', 'korean', 'clinic'][Math.floor(r(50 + i) * 6)]);
     for (i = 0; i < list.length && i < fl; i++) {
       var s2 = upstairs(list[i], area, r(60 + i)); if (!s2) continue; var w2 = S.head().signs[s2.s][3] / 512, mw = Math.min(f.L * (esc ? 0.34 : 0.62), 7), h2 = Math.min(kt ? 0.72 : 0.56, mw / (8 * w2 + 0.6)), ww = h2 * 8 * w2 + 0.4; if (h2 < 0.2) continue;
-      sign(esc ? (r(70 + i) < 0.5 ? ww / 2 + 0.3 : f.L - ww / 2 - 0.3) : f.L / 2, 0.02, f.gh + i * fh + 0.02, ww, h2 * 1.12, 0.1, 0, line(s2, h2), [s2.ground, s2.ink, s2.second], s2.hours);
+      sign(esc ? (r(70 + i) < 0.5 ? ww / 2 + 0.3 : f.L - ww / 2 - 0.3) : f.L / 2, 0.02, f.gh + i * fh + 0.02, ww, h2 * 1.12, 0.34, 0, line(s2, h2), [s2.ground, s2.ink, s2.second], s2.hours);
     }
     var word = !china && WORDS[area];   // elsewhere in the loud streets one word, a trade that is really there: BAR, PIZZA, DIAMONDS
     if ((china || kt || area === 'can' || area === 'bow' || word) && f.L > 4 && fl > 1) {

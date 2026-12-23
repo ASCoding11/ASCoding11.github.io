@@ -5,7 +5,6 @@
 (function () {
   'use strict';
   var L = RP.Landmarks, S = L.style, PI = Math.PI, D = L.D, E = L.E, R = E.R;
-  function shops(k, x0, x1, w, h, aw, s) { var n = Math.max(1, Math.round((x1 - x0) / w)), d = (x1 - x0) / n; for (var i = 0; i < n; i++) { var x = x0 + (i + 0.5) * d; E.pane(k, x - d / 2 + 0.4, x + d / 2 - 0.4, 0.5, h, 0.07, s || 'shop'); if (aw) E.awning(k, x, d - 1, h - 1.1, 1.2, aw); } }
   function oval(cx, cz, rx, rz, n) { var P = []; for (var i = 0; i < n; i++) { var a = 2 * PI * i / n; P.push(cx + Math.cos(a) * rx, cz + Math.sin(a) * rz); } return P; }
 
   // ------------------------------------------------------------------ 570 Lexington (1931): orange brick, a crown of stone lightning

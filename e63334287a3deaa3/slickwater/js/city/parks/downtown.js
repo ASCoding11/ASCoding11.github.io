@@ -55,6 +55,33 @@
   }
   // ---- the Battery
   var CX = 826.8, CZ = 6619.6, SX = 680.4, SZ = 6621.6;
+  // ---- Wagner Park as it was rebuilt: the ground rises to a pavilion of red concrete, vaults one walks through to the lawn and the harbour, a terrace
+  // on its roof. (a along the pavilion toward the southeast, b toward the water; the City's plain old pavilion goes)
+  RP.City.cuts['pk-wagner'] = { k: '1_25', b: 0 };
+  var WU = 0.7297, WV = 0.6838, WYAW = -0.753, UP = 1.8, WQ = function (a, b) { return [430 + a * WU - b * WV, 6452 + a * WV + b * WU]; }, sm = function (t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  K.add('wagner', { near: 260, follow: true, bench: 'bench', h: function (x, z) { x -= 430; z -= 6452; var a = x * WU + z * WV, b = z * WU - x * WV; return UP * sm((b + 21) / 10) * sm((52 - b) / 24) * sm((a + 58) / 16) * sm((52 - a) / 14); },
+    noTree: function (x, z) { x -= 430; z -= 6452; var a = x * WU + z * WV, b = z * WU - x * WV; return a > -56 && a < 46 && b > -9 && b < 53; },
+    things: function (S, p) { [[-18, 9.6], [-12, 10.4], [12.5, 9.8], [18.5, 9.2]].forEach(function (q, i) { q = WQ(q[0], q[1]); S.add('pkumb', q[0], p.y(q[0], q[1]), q[1], i * 1.3); }); },
+    build: [function (k) {
+      var y = Y + UP, s = 'pkRedC', X = 22, D = 6, H = 5.5, st = 2 * X / 7, i, q; k.at(430, 6452, WYAW, y);
+      K.arches(k, -1.5 * st, 1.5 * st, 0, 2 * D, 0, 1.95, H, 3, 1.1, s);   // (the way through: three vaults as deep as the house)
+      [-1, 1].forEach(function (e) {
+        var a0 = e < 0 ? -X : 1.5 * st, a1 = e < 0 ? -1.5 * st : X; [-1, 1].forEach(function (f) { K.arches(k, a0, a1, f * (D - 0.45), 0.9, 0, 1.95, H, 2, 1.1, s); k.box((a0 + a1) / 2, f * (D - 1.1), a1 - a0, 0.08, 0, H - 0.4, 'pkPane', { plain: true }); for (i = 0; i < 7; i++) k.box(a0 + (i + 0.5) * (a1 - a0) / 7, f * (D - 1.02), 0.07, 0.14, 0, H - 0.4, 'pkIron', { plain: true }); k.box((a0 + a1) / 2, f * (D - 1.02), a1 - a0, 0.14, 2.6, 2.72, 'pkIron', { plain: true }); });
+        k.box(e * (X + 0.3), 0, 0.7, 2 * D, -0.4, H, s, { plain: true }); q = WQ((a0 + a1) / 2, 0); k.solid(q[0], q[1], (a1 - a0) / 2 + 0.3, D - 0.4, 0, y + H, WYAW);
+      });
+      for (i = 0; i < 4; i++) { q = WQ((i - 1.5) * st, 0); k.solid(q[0], q[1], 0.55, D, 0, y + 3, WYAW); }
+      // the roof: a slab that juts out a little, a terrace of planks, a railing, planters
+      k.box(0, 0, 2 * X + 1.9, 2 * D + 0.9, H, H + 0.4, s, { plain: true, under: true, top: 'pkConc' }); k.box(0, 0, 2 * X - 1, 2 * D - 1.4, H + 0.4, H + 0.44, 'pkTeak', { plain: true }); q = WQ(0, 0); k.solid(q[0], q[1], X + 0.9, D + 0.4, y + H - 0.1, y + H + 0.43, WYAW);
+      var T = H + 0.43; function rail(a0, b0, a1, b1) { var n = Math.max(1, Math.round(Math.hypot(a1 - a0, b1 - b0) / 1.7)); [0.35, 0.7].forEach(function (u) { k.tube([[a0, T + u, b0], [a1, T + u, b1]], 0.012, 3, 'pkSteel'); }); k.tube([[a0, T + 1.08, b0], [a1, T + 1.08, b1]], 0.04, 5, 'pkTeak'); for (var j = 0; j <= n; j++) k.box(a0 + (a1 - a0) * j / n, b0 + (b1 - b0) * j / n, 0.06, 0.06, T, T + 1.06, 'pkIron', { plain: true }); var m = WQ((a0 + a1) / 2, (b0 + b1) / 2); k.solid(m[0], m[1], Math.abs(a1 - a0) / 2 + 0.05, Math.abs(b1 - b0) / 2 + 0.05, y + H, y + T + 1.1, WYAW); }
+      rail(-X - 0.8, -D - 0.3, X + 0.8, -D - 0.3); rail(-X - 0.8, D + 0.3, X + 0.8, D + 0.3); rail(-X - 0.8, -D - 0.3, -X - 0.8, D + 0.3); rail(X + 0.8, -D - 0.3, X + 0.8, -1.4); rail(X + 0.8, 1.4, X + 0.8, D + 0.3);
+      for (i = 0; i < 4; i++) k.box(-15 + i * 10, -3.9, 5, 1.3, T, T + 0.5, 'pkRust', { plain: true, top: 'pkLawn' }); k.at();
+    }, function (k, pk) {   // stairs up to the terrace from the southeast; long benches before the vaults
+      var y = Y + UP, a0 = 22.8, n = 34, r = 0.31, T = 5.93, g = T / n, i, q; k.at(430, 6452, WYAW, y); for (i = 0; i < n; i++) { var a = a0 + (n - i) * r, h = g * i; K.face(k, [[a, h - 0.02, -1.3], [a, h - 0.02, 1.3], [a, h + g, 1.3], [a, h + g, -1.3]], 'pkRedC', [1, 0, 0]); K.face(k, [[a, h + g, -1.3], [a, h + g, 1.3], [a - r, h + g, 1.3], [a - r, h + g, -1.3]], 'pkConc', [0, 1, 0]); }
+      var e = a0 + n * r; [-1.45, 1.45].forEach(function (b) { [-0.15, 0.15].forEach(function (o) { K.face(k, [[a0, -0.6, b + o], [e + 0.3, -0.6, b + o], [e + 0.3, 1.0, b + o], [a0, T + 1.05, b + o]], 'pkRedC', [0, 0, o]); }); K.face(k, [[a0, T + 1.05, b - 0.15], [e + 0.3, 1.0, b - 0.15], [e + 0.3, 1.0, b + 0.15], [a0, T + 1.05, b + 0.15]], 'pkRedC', [0, 1, 0]); K.face(k, [[e + 0.3, -0.6, b - 0.15], [e + 0.3, 1, b - 0.15], [e + 0.3, 1, b + 0.15], [e + 0.3, -0.6, b + 0.15]], 'pkRedC', [1, 0, 0]);
+        q = WQ((a0 + e) / 2, b); k.solids.push({ x: q[0], z: q[1], hx: 0.15, hz: (e - a0) / 2, y0: 0, y1: y + T + 1, ramp: [y + T + 1, y + 1], yaw: WYAW + Math.PI / 2, mat: 'stone' }); });
+      q = WQ((a0 + e) / 2, 0); k.solids.push({ x: q[0], z: q[1], hx: 1.35, hz: (e - a0) / 2, y0: 0, y1: y + T, ramp: [y + T, y + 0.05], yaw: WYAW + Math.PI / 2, mat: 'stone' });
+      k.at();
+    }] });
   K.add('battery', { near: 260, cut: [[826.5, 6619.5, 4], [727, 6630, 3], [811.5, 6679, 3]], ground: [['dark', 0.014, K.disc(SX, SZ, 10.5, 44), true], ['pale', 0.016, K.disc(CX, CZ, 12, 48), true]],
     things: function (S, p, L) { K.sets(p, S, 700, 6640, 745, 6668, 2.6, 0.4); K.umb(p, S, [[722, 6622], [728, 6638], [735, 6628], [818, 6672], [806, 6670]]); },
     build: [shell, function (k) {

@@ -67,7 +67,8 @@
     f.blinkT -= dt; if (f.blinkT <= 0 && f.blink <= 0) { f.blink = 0.24; f.blinkT = Math.random() < 0.12 ? 0.32 : rnd(1.8, 6); }
     var b = 0; if (f.blink > 0) { var t = 0.24 - f.blink; b = t < 0.07 ? t / 0.07 : t < 0.11 ? 1 : Math.max(0, 1 - (t - 0.11) / 0.13); f.blink -= dt; }
     if (dead) { b = 0.7; w = { blink: 0, jaw: 0.25 }; } else if (a.asleep) b = 1;
-    var lids = (f.mood.lids || 0) * f.k; w.blink = Math.max(b, Math.min(1, (w.blink || 0) + lids)); if (w.wide) w.wide *= 1 - b;
+    var lids = f.mood.lids ? f.mood.lids * f.k : f.mood.wide || f.mood.browUp > 0.5 ? 0 : 0.11;     // (at rest a lid lies over the top of the iris: a whole iris stares)
+    w.blink = Math.max(b, Math.min(1, (w.blink || 0) + lids)); if (w.wide) w.wide *= 1 - b;
     for (k in v) { var x = w[k] || 0, r = k === 'blink' || k === 'eyeX' || k === 'eyeY' ? 1 : 1 - Math.exp(-dt * (f.talk > 0 && MOUTH[k] ? 26 : 7)); v[k] += (x - v[k]) * r; }
     if (F.pose) for (k in F.pose) v[k] = F.pose[k];
     for (k in v) inf[f.ix[k]] = v[k];
