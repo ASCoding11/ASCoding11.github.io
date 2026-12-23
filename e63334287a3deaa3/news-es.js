@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sandspike: play doubles with a partner": "Sandspike: juega dobles con un compañero",
+    "2v2 doubles added!": "¡Dobles 2 contra 2!",
+    "Sandspike": "Sandspike",
+    "Doubles: you and a computer partner against two bots. They set for you, call the ball and cover the job you leave.": "Dobles: tú y un compañero de la computadora contra dos bots. Arma para ti, pide la pelota y cubre lo que tú dejas.",
+    "Two people on one computer can team up or play each other, each with a partner.": "Dos personas en una computadora pueden jugar juntas o una contra la otra, cada una con un compañero.",
+    "Jump at the net to block, and pick your spike: hard across, down the line, a short cut shot, a pokey or a roll shot.": "Salta en la red para bloquear y elige tu remate: fuerte cruzado, por la paralela, corto cruzado, un toque o un globo con efecto.",
+    "Full matches: best of three sets to 21, 21 and 15.": "Partidos completos: al mejor de tres sets a 21, 21 y 15.",
+    "A coach names the key for the moment in your first match, and a ring shows where to stand and when to hit.": "Un entrenador te dice la tecla del momento en tu primer partido, y un aro muestra dónde pararte y cuándo golpear.",
     "Golf Tour: tournaments, match play and a caddie": "Golf Tour: torneos, match play y un caddie",
     "Tournaments and match play": "Torneos y match play",
     "Golf Tour": "Golf Tour",

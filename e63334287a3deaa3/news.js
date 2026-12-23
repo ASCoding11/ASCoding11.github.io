@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.160', title: 'Sandspike: play doubles with a partner', kind: 'feature',
+     cover: '2v2 doubles added!', tags: ['Sandspike'], items: [
+      'Doubles: you and a computer partner against two bots. They set for you, call the ball and cover the job you leave.',
+      'Two people on one computer can team up or play each other, each with a partner.',
+      'Jump at the net to block, and pick your spike: hard across, down the line, a short cut shot, a pokey or a roll shot.',
+      'Full matches: best of three sets to 21, 21 and 15.',
+      'A coach names the key for the moment in your first match, and a ring shows where to stand and when to hit.']},
     {date: '2026-12-22', version: '2.159', title: 'Golf Tour: tournaments, match play and a caddie', kind: 'feature',
      cover: 'Tournaments and match play', tags: ['Golf Tour'], items: [
       'Enter a tournament against 39 computer golfers: one, two or four rounds, a live leaderboard, a cut and a sudden-death play-off.',
