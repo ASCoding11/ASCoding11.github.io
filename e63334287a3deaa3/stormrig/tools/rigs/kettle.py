@@ -1,5 +1,5 @@
 """The Kettle, the scrap rig. Boiler plate, a brass diving helmet, a winch for the left arm, a steam ram for the right, a
-boiler and two chimneys on the back, a stove door in the belly, a diver's lead boots and lifeboat-orange straps. Hand cut,
+boiler and two chimneys on the back, a stove door in the belly, a diver's lead boots and leather straps. Hand cut,
 hand riveted, nothing quite lines up.   PEOPLE_RAW=<raw> python kettle.py <out dir>"""
 import sys
 import hs

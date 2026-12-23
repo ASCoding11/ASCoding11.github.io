@@ -53,8 +53,8 @@
           'rgW = texture2D( tWear, vRu * 2.1 + rgH( vRp ) ); vec4 wB = texture2D( tWear, vRu * .55 + rgH( vRp + 7. ) );',
           'float ao = vRg.y, ed = vRg.x;',
           'vec3 col = rgA.rgb * ( 1. + ( rgH( vRp + 3. ) - .5 ) * .07 ) * ( .93 + .14 * wB.g ); rgRough = rgA.a; rgMetal = rgC.x; rgCoat = rgC.y;',
-          // pattern 1: riveted, rusted plate. 2: woven webbing. 3: ribbed hose
-          'if ( rgC.z == 1. ) { float rn = wB.g * .62 + wB.a * .42 + ( rgW.g - .5 ) * .22; float ru = smoothstep( .54, .70, rn + ( .72 - ao ) * .22 ) * .9; vec3 rc = mix( vec3( .085, .032, .016 ), vec3( .235, .085, .030 ), smoothstep( .25, .8, rgW.g * .7 + rgW.b * .3 ) ); col = mix( col, rc, ru ); rgRough = mix( rgRough, .9, ru ); rgMetal *= 1. - ru * .92; }',
+          // pattern 1: riveted, rusted plate. 2: woven webbing. 3: ribbed hose. 4: riveted plate somebody looks after
+          'if ( rgC.z == 1. || rgC.z == 4. ) { float rn = wB.g * .62 + wB.a * .42 + ( rgW.g - .5 ) * .22; float ru = smoothstep( .54, .70, rn + ( .72 - ao ) * .22 - ( rgC.z == 4. ? .13 : 0. ) ) * .9; vec3 rc = mix( vec3( .085, .032, .016 ), vec3( .235, .085, .030 ), smoothstep( .25, .8, rgW.g * .7 + rgW.b * .3 ) ); col = mix( col, rc, ru ); rgRough = mix( rgRough, .9, ru ); rgMetal *= 1. - ru * .92; }',
           'else if ( rgC.z == 2. ) { vec2 w = vRu * 420.; float th = sin( w.x ) * sin( w.y + floor( w.x / 3.1416 ) * 3.1416 ); col *= .82 + .18 * th; }',
           // paint worn off the edges, deepest where the blotches are; scratches through the coat
           'float wn = smoothstep( .35, .8, ed * ( .35 + 1.15 * rgW.g ) + rgW.r * .15 ) * rgB.a; float sc = rgW.r * rgB.a * ( .25 + .5 * wB.g ); float un = clamp( wn + sc * .6, 0., 1. );',
@@ -67,7 +67,7 @@
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( rgRough, .05, 1. );').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = rgMetal;')
         .replace('#include <normal_fragment_maps>', [
           '#include <normal_fragment_maps>', '{ vec3 dpx = dFdx( vViewPosition ), dpy = dFdy( vViewPosition ); float hh = rgW.b * .00003 * step( .5, rgA.a ) - rgW.r * .00005; float fd = smoothstep( 9., 2.5, length( vViewPosition ) );',
-          ' if ( rgC.z == 1. ) hh += wB.g * .0011 + rgW.g * .0008 + rgW.b * .00012;',
+          ' if ( rgC.z == 1. || rgC.z == 4. ) hh += wB.g * .0011 + rgW.g * .0008 + rgW.b * .00012;',
           ' if ( fd > 0. ) { vec3 r1 = cross( dpy, normal ), r2 = cross( normal, dpx ); float dt = dot( dpx, r1 ); vec3 gr = sign( dt ) * ( dFdx( hh ) * r1 + dFdy( hh ) * r2 ); normal = normalize( mix( normal, normalize( abs( dt ) * normal + gr ), fd ) ); } }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\n material.clearcoat = rgCoat;\n#endif')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += rgGlow + vec3( .6, .8, 1. ) * uFlash;')

@@ -24,7 +24,7 @@ rocks. The Storm Board charges every town a levy for protection from the weather
 A suit is a **rig**. They are named, never numbered.
 
 * **The Kettle** (scrap, chapters 1-2). Boiler plate, a brass diving helmet with a barred porthole, a winch for one arm,
-  a steam ram for the other, a boiler and two chimneys on the back, lifeboat-orange straps. It hisses, whistles and
+  a steam ram for the other, a boiler and two chimneys on the back, leather straps. It hisses, whistles and
   shakes the floor. Slow, heavy, nearly unstoppable. Power is **steam** (a round gauge): it builds by itself and with hits.
 * **Kittiwake** (the flying rig, chapter 3 on). Named for the small white gull. Warm ivory shell, ink-navy under-plates,
   signal-orange edges. A swept beak brow over one wide wrap-round visor; a tall ribbed lighthouse lens behind shutters in
