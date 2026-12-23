@@ -135,6 +135,7 @@
     'boostball-marker', 'boostball-shake', 'boostball-size', 'boostball-teams', 'boostball-vol',
     // Slither Snake
     'coil:name', 'coil:best', 'coil:diff', 'coil:muted', 'coil:skin',
+    'powderflip:v1',
     // Patch Attack
     'turf:name', 'turf:look', 'turf:stats', 'turf:mode', 'turf:shape', 'turf:level', 'turf:muted', 'turf:shake', 'turf:tips',
     // Showdown
