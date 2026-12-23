@@ -14,7 +14,7 @@
     kettle: { side: .85, up: .55, back: 4.3, fov: 62, h: 1.62 }, rivet: { side: .95, up: .42, back: 2.9, fov: 52, h: 1.66 }, charge: { side: .25, up: .8, back: 5.2, fov: 76, h: 1.4 },
     ground: { side: .72, up: .42, back: 4.0, fov: 62, h: 1.5 }, hover: { side: .80, up: .55, back: 4.9, fov: 64, h: 1.35 }, aim: { side: .92, up: .38, back: 3.0, fov: 47, h: 1.42 },
     fly:    { side: 0, up: 1.05, back: 4.5, fov: 70, h: .95 }, boost: { side: 0, up: 1.12, back: 4.7, fov: 86, h: .95 },
-    beam:   { side: .5, up: 1.0, back: 6.2, fov: 70, h: 1.35 }, storm: { side: -.3, up: -.55, back: 6.4, fov: 72, h: 1.7 }, slam: { side: .2, up: 1.2, back: 6.4, fov: 78, h: .9 }
+    beam:   { side: 1.5, up: 1.35, back: 5.6, fov: 70, h: 1.35 }, storm: { side: -.3, up: -.55, back: 6.4, fov: 72, h: 1.7 }, slam: { side: .2, up: 1.2, back: 6.4, fov: 78, h: .9 }
   };
   C.mode = 'foot'; var cur = Object.assign({}, MODE.foot), lag = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, z: { x: 0, v: 0 } }, kp = { x: 0, v: 0 }, ky = { x: 0, v: 0 }, kf = { x: 0, v: 0 }, kz = { x: 0, v: 0 }, roll = 0, noiseT = 0, dNow = 4, eul = new T.Euler(0, 0, 0, 'YXZ'), hold = 0;
   C.kick = function (p, y, z) { var k = SR.settings.shake ? 1 : .35; kp.v += p * k * 14; ky.v += (y || 0) * k * 14; kz.v += (z || 0) * k * 10; };
@@ -33,7 +33,8 @@
     tmp.copy(P.v); if (hold) velS.copy(tmp); pv.subVectors(tmp, velS); velS.lerp(tmp, 1 - Math.exp(-dt * 3.2)); var L = P.lagK == null ? .022 : P.lagK;
     if (dt > 0) { M.spring(lag.x, -pv.x * L * 2.2, 9, .9, dt); M.spring(lag.y, -pv.y * L * 1.7, 9, .9, dt); M.spring(lag.z, -pv.z * L * 2.2, 9, .9, dt); M.spring(kp, 0, 15, .55, dt); M.spring(ky, 0, 15, .55, dt); M.spring(kf, 0, 8, .8, dt); M.spring(kz, 0, 11, .5, dt); }
     if (hold) pivS.copy(P.cpos); var fy = P.floorY; pivS.x = P.cpos.x; pivS.z = P.cpos.z; pivS.y = hold ? P.cpos.y : M.damp(pivS.y, P.cpos.y, fy ? 14 : 40, dt); if (Math.abs(pivS.y - P.cpos.y) > .5) pivS.y = P.cpos.y - Math.sign(P.cpos.y - pivS.y) * .5;
-    C.piv.copy(pivS); C.piv.y += cur.h; tmp.set(M.clamp(lag.x.x, -2.4, 2.4), M.clamp(lag.y.x, -1.8, 1.8), M.clamp(lag.z.x, -2.4, 2.4)); at.copy(C.piv).add(tmp);
+    C.piv.copy(pivS); C.piv.y += cur.h - (P.mid || .95);   // cpos is the body's middle, h is measured from the feet
+    tmp.set(M.clamp(lag.x.x, -2.4, 2.4), M.clamp(lag.y.x, -1.8, 1.8), M.clamp(lag.z.x, -2.4, 2.4)); at.copy(C.piv).add(tmp);
     // out to the shoulder first, then back: neither goes through a wall
     var side = cur.side * (C.sideK == null ? 1 : C.sideK); want.copy(at).addScaledVector(C.right, side).addScaledVector(UP, cur.up); tmp.subVectors(want, at); var sl = tmp.length(); if (sl > .01) { tmp.divideScalar(sl); var h0 = SR.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, sl + .25); if (h0) want.copy(at).addScaledVector(tmp, Math.max(0, h0.t - .25)); }
     var back = cur.back * (C.distK || 1), d = back; tmp.copy(C.fwd).negate(); var h1 = SR.W.ray(want.x, want.y, want.z, tmp.x, tmp.y, tmp.z, back + .3); if (h1) d = Math.max(.35, h1.t - .28);

@@ -51,6 +51,7 @@
       else { var f = rayFoes(s.p, s.d, t, s.r); if (f) { t = f.t; foe = f.foe; s.part = f.part; } }
       s.p.addScaledVector(s.d, t);
       if (foe) { land(s, foe, null, null, wet); dead = true; } else if (h && !wet || wet) { land(s, null, n, h, wet); dead = true; }
+      else if (dead && s.fuse) land(s, null, null, null, false);   // a fused shell bursts where it was timed to
       if (dead) C.shots.splice(i, 1);
     }
   }
@@ -59,6 +60,7 @@
     if (foe) { var hit = { kind: s.kind, from: s.o, dir: s.d.clone(), at: at.clone(), force: s.force || 3, part: s.part, mine: mine }; if (mine) C.hit(foe, s.dmg, hit); else foe.hurt(s.dmg, hit); }
     if (h && h.box && h.box.hit) h.box.hit(s.dmg, s.kind, at, s.d);
     if (s.blast) C.blast(at, s.blast, s.dmg, { kind: s.kind, mine: mine, skip: foe, spark: true });
+    if (s.kind === 'flare' || s.kind === 'shell') { F.boom(at, (s.blast || 1.5) * .8, { noMark: !n || wet }); return; }
     if (wet) { F.splash(at.x, at.y, at.z, s.heavy ? 1.3 : .5); if (SR.Audio) SR.Audio.at('splashS', at, { vol: .5 }); return; }
     if (s.kind === 'bolt' || s.kind === 'heavy') { var k = s.heavy ? 1.9 : 1; F.arcs(at.x + nn.x * .1, at.y + nn.y * .1, at.z + nn.z * .1, k, s.heavy ? 5 : 2); F.sparks(at.x, at.y, at.z, nn.x, nn.y, nn.z, s.heavy ? 22 : 7, { col: [2.4, 4.6, 9], speed: 8 * k }); F.light(at, 14 * k * k, .16, [.5, .75, 1], 9 * k); if (!foe && n) F.mark(at.x, at.y, at.z, n.x, n.y, n.z, .55 * k, .4, 9); if (SR.Audio) SR.Audio.at(s.heavy ? 'heavyHit' : foe ? 'zapFoe' : 'zapWall', at); if (!foe && n && s.heavy) F.chips(at.x, at.y, at.z, n.x, n.y, n.z, 9, [.2, .18, .16]); }
     else { F.sparks(at.x, at.y, at.z, nn.x, nn.y, nn.z, 5, { speed: 6 }); if (!foe && n) { F.puff(at.x, at.y, at.z, 1, { s0: .08, s1: .6, a: .4, life: .6 }); } if (SR.Audio && Math.random() < .6) SR.Audio.at(foe ? 'clank' : 'ricochet', at, { vol: .5 }); }
@@ -68,7 +70,7 @@
   C.blast = function (p, r, dmg, o) {
     o = o || {}; var n = 0, i;
     if (o.mine !== false) for (i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.alive || f === o.skip || f.ghost) continue; var d = f.near ? f.near(p) : Math.max(0, _v.subVectors(f.c, p).length() - f.r); if (d > r) continue; if (o.los && !W.los(p.x, p.y + .5, p.z, f.c.x, f.c.y, f.c.z)) continue; _v.subVectors(f.c, p); _v.y += r * .25; _v.normalize(); C.hit(f, dmg * (1 - .6 * d / r), { kind: o.kind || 'blast', from: p.clone(), dir: _v.clone(), at: f.c.clone(), force: (o.force || 9) * (1 - .5 * d / r), blast: true }); n++; }
-    if (o.mine === false && G.player && !G.player.dead) { var P = G.player, pd = Math.max(0, _v.subVectors(P.cpos, p).length() - P.hitR); if (pd < r && W.los(p.x, p.y + .4, p.z, P.cpos.x, P.cpos.y, P.cpos.z)) { _v.normalize(); P.hurt(dmg * (1 - .7 * pd / r), { kind: 'blast', from: p.clone(), dir: _v.clone(), at: P.cpos.clone(), force: 10 }); } }
+    if (o.mine === false && G.player && G.player !== o.skip && !G.player.dead) { var P = G.player, pd = Math.max(0, _v.subVectors(P.cpos, p).length() - P.hitR); if (pd < r && W.los(p.x, p.y + .4, p.z, P.cpos.x, P.cpos.y, P.cpos.z)) { _v.normalize(); P.hurt(dmg * (1 - .7 * pd / r), { kind: 'blast', from: p.clone(), dir: _v.clone(), at: P.cpos.clone(), force: 10 }); } }
     SR.emit('blast', p, r, dmg, o); return n;
   };
 
@@ -96,7 +98,7 @@
 
   C.step = function (dt) { stepShots(dt); stepMissiles(dt); };
   // drawn every frame: a bolt is a hot dart with a glow riding it
-  var tail = new V3(), DARTS = { bolt: { w: .16, len: 5, col: [1.5, 3.1, 8] }, heavy: { w: .42, len: 8, col: [1.8, 3.6, 9] }, rivet: { w: .035, len: 2.4, col: [8, 3.4, .9] }, bullet: { w: .03, len: 4.5, col: [7, 4.2, 1.5] }, shell: { w: .10, len: 7, col: [9, 3.6, 1] } };
+  var tail = new V3(), DARTS = { bolt: { w: .16, len: 5, col: [1.5, 3.1, 8] }, heavy: { w: .42, len: 8, col: [1.8, 3.6, 9] }, rivet: { w: .035, len: 2.4, col: [8, 3.4, .9] }, bullet: { w: .03, len: 4.5, col: [7, 4.2, 1.5] }, shell: { w: .10, len: 7, col: [9, 3.6, 1] }, flare: { w: .17, len: 2.4, col: [9, 2.4, .7] }, spit: { w: .15, len: 2.6, col: [8, 3.4, .7] } };
   SR.on('ribbons', function () { for (var i = 0; i < C.shots.length; i++) { var s = C.shots[i], k = DARTS[s.kind] || DARTS.bullet, L = Math.min(k.len, s.o.distanceTo(s.p)); if (L < .2) continue; tail.copy(s.p).addScaledVector(s.d, -L); F.line(tail, s.p, k.w, k.col, 1, s.kind === 'bolt' || s.kind === 'heavy' ? 3 : 0); } });
   C.clear = function () { C.shots.length = 0; C.missiles.forEach(function (m) { m.trail.end(); F.drop(m.glow); }); C.missiles.length = 0; C.aim.foe = C.aim.lock = null; };
 })();

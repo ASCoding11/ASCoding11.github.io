@@ -100,6 +100,9 @@
   var _two = new Float32Array(6);
   F.line = function (a, b, w, col, al, look) { _two[0] = a.x; _two[1] = a.y; _two[2] = a.z; _two[3] = b.x; _two[4] = b.y; _two[5] = b.z; strip(_two, 2, w, col, al, look || 0); };
 
+  // a flame or jet: wide at a, gone at b
+  var _fl = new Float32Array(18); F.flame = function (a, b, w, col, al, look) { for (var i = 0; i < 6; i++) { var u = i / 5; _fl[i * 3] = a.x + (b.x - a.x) * u; _fl[i * 3 + 1] = a.y + (b.y - a.y) * u; _fl[i * 3 + 2] = a.z + (b.z - a.z) * u; } strip(_fl, 6, function (i) { var u = i / 5; return w * (0.55 + 0.6 * Math.min(1, u * 5)) * (1 - 0.72 * u); }, col, function (i) { var u = i / 5; return al * (i ? 1 : 0.4) * (1 - u) * (1 - u * 0.3); }, look || 0); };
+
   // ---- trails: a line left behind something. t = F.trail({ col, w, life, n, look, a }); t.add(x, y, z, k); t.end() lets it fade away
   var trails = [];
   F.trail = function (o) {
@@ -146,9 +149,10 @@
     CMX = new T.Mesh(g, m); CMX.frustumCulled = false; CMX.renderOrder = 19; R.scene.add(CMX);
   }
   // c = F.cone({ pos, dir (Vector3s, kept by reference), len, spread (radius per metre), col [r,g,b], k }); c.k = 0 hides it; F.drop(c)
+  F.coneK = 1; SR.on('atmos', function (a) { F.coneK = a.beams == null ? 1 : a.beams; });   // how much a beam shows in this air
   F.cone = function (o) { o.k = o.k == null ? 1 : o.k; cones.push(o); return o; };
   F.drop = function (c) { var i = cones.indexOf(c); if (i >= 0) cones.splice(i, 1); i = halos.indexOf(c); if (i >= 0) halos.splice(i, 1); i = holds.indexOf(c); if (i >= 0) holds.splice(i, 1); };
-  function drawCones() { var n = 0; for (var i = 0; i < cones.length && n < CN; i++) { var c = cones[i]; if (c.k < 0.004) continue; var o = n * 12; CP[o] = c.pos.x; CP[o + 1] = c.pos.y; CP[o + 2] = c.pos.z; CP[o + 3] = c.len; CP[o + 4] = c.dir.x; CP[o + 5] = c.dir.y; CP[o + 6] = c.dir.z; CP[o + 7] = c.spread; CP[o + 8] = c.col[0] * c.k; CP[o + 9] = c.col[1] * c.k; CP[o + 10] = c.col[2] * c.k; n++; } CG.instanceCount = n; CMX.visible = n > 0; CG.buf.needsUpdate = true; }
+  function drawCones() { var n = 0; for (var i = 0; i < cones.length && n < CN; i++) { var c = cones[i]; if (c.k < 0.004) continue; var o = n * 12; CP[o] = c.pos.x; CP[o + 1] = c.pos.y; CP[o + 2] = c.pos.z; CP[o + 3] = c.len; CP[o + 4] = c.dir.x; CP[o + 5] = c.dir.y; CP[o + 6] = c.dir.z; CP[o + 7] = c.spread; var ck = c.k * F.coneK; CP[o + 8] = c.col[0] * ck; CP[o + 9] = c.col[1] * ck; CP[o + 10] = c.col[2] * ck; n++; } CG.instanceCount = n; CMX.visible = n > 0; CG.buf.needsUpdate = true; }
 
   var HN = 220, HG, HP, HM, halos = [];
   function buildHalos() {
@@ -244,7 +248,7 @@
     F.sparks(x, y, z, 0, 0.5, 0, 26 * Math.min(1.6, k), { speed: 21 * Math.sqrt(k), spread: 1, life: 1.5, size: 1.3 });
     F.ring(x, y, z, r * 0.25, r * 1.9, 0.26, [2.6, 1.9, 1.2], { face: true, a: 0.55 });
     if (low) { if (g.water) { F.splash(x, g.y, z, 1.8 * k); } else { F.ring(x, g.y + 0.12, z, r * 0.3, r * 2.1, 0.55, [0.42, 0.38, 0.33], { look: 1, a: 0.5 }); F.chips(x, g.y + 0.2, z, 0, 1, 0, 12 * Math.min(1.6, k), [0.16, 0.14, 0.12], { speed: 10 * Math.sqrt(k), size: 1.3 }); if (!o.noMark) F.mark(x, g.y, z, 0, 1, 0, r * 1.7, 1); } }
-    F.light(pos, 60 * k, 0.5, [1, 0.6, 0.27], 16 + r * 6); var dc = R.camera.position.distanceTo(pos); if (SR.settings.flashes) R.flash.add(_bp.set(0.7, 0.4, 0.16).multiplyScalar(Math.max(0, 1 - dc / (r * 7)))); if (SR.Cam) SR.Cam.quake(pos, r); if (SR.Audio) SR.Audio.at('boom', pos, { k: k });
+    F.light(pos, 60 * k, 0.5, [1, 0.6, 0.27], 16 + r * 6); var dc = R.camera.position.distanceTo(pos); if (SR.settings.flashes && R.flash.x < 0.3) R.flash.add(_bp.set(0.34, 0.2, 0.09).multiplyScalar(Math.max(0, 1 - dc / (r * 5)))); if (SR.Cam) SR.Cam.quake(pos, r); if (SR.Audio) SR.Audio.at('boom', pos, { k: k });
   };
 
   // ================================================================== the frame

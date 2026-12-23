@@ -306,9 +306,9 @@
 
   // ------------------------------------------------------------------ navigation grid (1 m cells) + A*
   var NAV_RISE = 0.72;   // m between neighbouring cells that can still be walked: stepped lanes and stairs climb about 0.6 per metre
-  W.buildNav = function (cell) {
+  W.buildNav = function (cell, area) {   // area: only this part of a big map
     cell = cell || 1;
-    var B = W.bounds, nx = Math.ceil((B.x1 - B.x0) / cell), nz = Math.ceil((B.z1 - B.z0) / cell);
+    var B = area || W.bounds, nx = Math.ceil((B.x1 - B.x0) / cell), nz = Math.ceil((B.z1 - B.z0) / cell);
     var h = new Float32Array(nx * nz), ok = new Uint8Array(nx * nz), boxy = new Uint8Array(nx * nz), ramp = new Int32Array(nx * nz);
     for (var j = 0; j < nz; j++) for (var i = 0; i < nx; i++) {
       var x = B.x0 + (i + 0.5) * cell, z = B.z0 + (j + 0.5) * cell;
