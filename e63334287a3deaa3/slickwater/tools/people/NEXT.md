@@ -16,7 +16,7 @@ Weakest first:
 5. `phone`, `cower`: one take for everybody. `chat`: one each for men and women in the crowd.
 6. Seated clips change by a slow fade, and nobody's feet find a step: the seat has to be 0.46 m up.
 
-Missing: diving out of the way, getting in and out of a car (`js/vehicles.js` puts the driver straight in), putting a mask on, handing
+Missing: diving out of the way, putting a mask on, handing
 something over, climbing stairs with a hand on the rail. `hail`, `knock`, `tryDoor`, `laugh`, `stretch`, `yawn`, `face`, `around` and `shrug`
 passed the jump check but have not all been looked at.
 
@@ -57,5 +57,17 @@ takes pictures. Not good yet:
 - `tests/crowd-check.js`, everybody and their dogs. Times Square in the rush: 30k triangles for about 68 people on Low, 228k to 246k
   for about 157 on Medium. Since the third far shape (`simple()` in js/crowd.js, from 38 m) four runs with about 210 people: 214k to 222k (limit 250k); one Low run 49k of 60k. The chess tables of Washington Square: 34k and 190k. At most two
   passers-by at once have their finest shape on Medium (`FINE` in `js/chars.js`). A lighter near shape would help, and so would the player's, 48k.
+  With the fourth shape, simple shapes in shadows (`onBeforeShadow`) and two far hair layers: 195k to 197k on Medium (212 people), 28k on Low (95).
 - Taking up a new body costs up to 14 ms, about 25 times on Medium, mostly near the start: spread it, or do it while loading. (measured before js/idlers.js)
 - Never measured on a real graphics card or a phone.
+
+## Between the clips
+
+- Weight: four springs in `js/chars.js` (`_mass`) lean, bank and dip the body from how it really moved, for everybody. `tests/moves.js` films it as the player's
+  own numbers drive it. Turning round at once from standing still has no foot that pushes off: the legs are the walk's from the first step.
+- Cars: `js/board.js`, from the `enter` and `leave` events. Only the player. The doors of our cars do not open, so the body goes through a shut one;
+  `RP.Board.door(v)` says how far one should stand open. Motorbikes, boats and helicopters are still a jump. People thrown out of or getting into other cars: not yet.
+- A planted foot in a sprint is let go at 99% of the leg's length. When changing that, measure feet that are NOT held as well: letting go early makes
+  `people-check` pass and the feet slide.
+- Stairs: `_slope` in `js/chars.js` is how steep the body really moves. Down them the steps get shorter and quicker and the hips sink evenly (`_hy`). The first step
+  down still dips a little, as the slope is only known once they are on it. Film: `tests/moves.js`, a sixth value in a row, 1 up or -1 down.

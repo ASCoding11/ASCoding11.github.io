@@ -61,15 +61,20 @@
       };
       // for tests/moves.js: everybody lives through the same few seconds as the player's own code would have it (js/player.js: speeds, weight, turning) and stops at a moment of their own,
       // from t0 on the left to t1 on the right. steps: [[from second, speed wanted, way wanted in degrees, 1: sprinting], ...]
-      window.__live = function (steps, t0, t1) {
+      // stairs: 1 up, -1 down: a flight of steps (17 by 29 cm) begins 1.2 m ahead
+      var FL = null; window.__live = function (steps, t0, t1, stairs) {
+        if (FL) { FL.boxes.forEach(function (b) { RP.W.removeBox ? RP.W.removeBox(b) : (b.off = true); }); FL.seen.forEach(function (g) { S.remove(g); }); } FL = null;
+        var flight = function (g, at) { for (var n = 0; n < 12; n++) { var h = stairs > 0 ? 0.17 * (n + 1) : 0.17 * (12 - n), z = 1.2 + 0.29 * (n + 0.5); if (g) { if (Math.abs(z - at) > 0.75) continue; var m = new T.Mesh(new T.BoxGeometry(0.72, h, 0.29), new T.MeshStandardMaterial({ color: RP.col(n % 2 ? '#a39c92' : '#8b857c'), roughness: 0.9 })); m.position.set(0, h / 2, z); m.receiveShadow = true; g.add(m); } else FL.boxes.push(RP.W.addBox({ x: 0, z: z, y0: 0, y1: h, hx: 2, hz: 0.145 })); }
+          if (stairs < 0) { if (g) { if (at > 1.8) return; var t = new T.Mesh(new T.BoxGeometry(0.72, 2.04, 0.8), new T.MeshStandardMaterial({ color: RP.col('#8b857c') })); t.position.set(0, 1.02, 0.8); g.add(t); } else FL.boxes.push(RP.W.addBox({ x: 0, z: -0.8, y0: 0, y1: 2.04, hx: 2, hz: 2 })); } };
+        if (stairs) { if (!RP.W.boxes) RP.W.reset({ x0: -60, z0: -60, x1: 60, z1: 60 }); FL = { boxes: [], seen: [] }; flight(null); }
         var U = RP.TUNING, M = RP.M, out = []; ppl.forEach(function (a, i) {
-          var T1 = t0 + (t1 - t0) * i / Math.max(1, ppl.length - 1), t = 0, v = 0, y = 0, dt = 1 / 60, s, pos = a.root.position, home = pos.clone(); a.frozen = false; a.isPlayer = true; a.fulls = []; a.moves = []; a._fresh = 3; a._mW = 0; a.phase = 0; a.drive({ speed: 0, sprint: 0, turnRate: 0, accel: 0 }); pos.set(0, 0, 0); a.root.rotation.y = 0; for (var k = 0; k < 40; k++) a.update(dt);
+          var T1 = t0 + (t1 - t0) * i / Math.max(1, ppl.length - 1), t = 0, v = 0, y = 0, dt = 1 / 60, s, pos = a.root.position, home = pos.clone(); a.frozen = false; a.isPlayer = true; a.fulls = []; a.moves = []; a._fresh = 3; a._mW = 0; a.phase = 0; a.drive({ speed: 0, sprint: 0, turnRate: 0, accel: 0 }); pos.set(0, stairs < 0 ? 2.04 : 0, 0); a.root.rotation.y = 0; for (var k = 0; k < 40; k++) a.update(dt);
           for (; t < T1 - 1e-6; t += dt) {
             s = steps[0]; steps.forEach(function (q) { if (t >= q[0] - 1e-6) s = q; }); var face = s[1] > 0 ? s[2] * Math.PI / 180 : y, y0 = y, v0 = v, sp = !!s[3];
             y = M.approachAngle(y, face, s[1] > 0 && v < 0.6 ? 7 : sp ? U.sprintTurnRate : U.turnRate, dt); v = M.approach(v, s[1], s[1] > v ? (sp ? U.sprintAccel : U.accel) : v > U.jog + 0.5 ? U.sprintDecel : U.decel, dt);
-            pos.x += Math.sin(y) * v * dt; pos.z += Math.cos(y) * v * dt; a.root.rotation.y = y; a.drive({ speed: v, sprint: sp ? 1 : 0, turnRate: M.wrap(y - y0) / dt, accel: (v - v0) / dt, wish: s[1] > 0 ? M.wrap(face - y) : 0 }); a.update(dt);
+            pos.x += Math.sin(y) * v * dt; pos.z += Math.cos(y) * v * dt; if (stairs) { var gy = RP.W.ground(pos.x, pos.z, pos.y + 0.05, U.stepUp + 0.05, {}).y; pos.y = gy > pos.y ? M.approach(pos.y, gy, Math.max(4.5, v * 1.7), dt) : M.damp(pos.y, gy, 30, dt); } a.root.rotation.y = y; a.drive({ speed: v, sprint: sp ? 1 : 0, turnRate: M.wrap(y - y0) / dt, accel: (v - v0) / dt, wish: s[1] > 0 ? M.wrap(face - y) : 0 }); a.update(dt);
           }
-          out.push([T1.toFixed(2), v.toFixed(1)]); a.frozen = true; pos.copy(home); a.root.rotation.y = y + cam.yaw * Math.PI / 180; a.root.updateMatrixWorld(true);
+          out.push([T1.toFixed(2), v.toFixed(1)]); a.frozen = true; if (stairs) { var g = new T.Group(); flight(g, pos.z); var ya = at.yaw + cam.yaw * Math.PI / 180; g.rotation.y = ya; g.position.set(home.x - Math.sin(ya) * pos.z, -pos.y, home.z - Math.cos(ya) * pos.z); S.add(g); FL.seen.push(g); } pos.copy(home); a.root.rotation.y = y + cam.yaw * Math.PI / 180; a.root.updateMatrixWorld(true);
         }); still = 0; window.__ready = false; return out.map(function (q) { return q[0] + 's ' + q[1]; }).join(' | ');
       };
       // act=lean,sit;carry=coffee,umbrella;gait=cool,slow: one for each of `who` (js/motion.js)

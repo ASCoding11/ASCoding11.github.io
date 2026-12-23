@@ -1049,6 +1049,10 @@
     var fl = this._fast ? 80 : 60;
     warpT = sw.F * M.clamp(pd, -fl, fl) + sw.B * M.clamp(wrapDeg(pd - 180), -60, 60) + sw.L * M.clamp(pd - 90, -45, 45) + sw.R * M.clamp(pd + 90, -45, 45);
     var mW = M.smooth(s / (0.45 * sc));
+    // how steep the way is (stairs are about 0.6): from how far the body really rose or fell on the ground it covered
+    var ry0 = this.root.position.y, dy0 = this._ry == null || snap || this.airborne ? 0 : ry0 - this._ry; this._ry = ry0; if (Math.abs(dy0) > 0.3) dy0 = 0;
+    this._slope = snap || s < 0.3 || this.airborne ? M.damp(this._slope || 0, 0, 8, dt) : M.damp(this._slope || 0, M.clamp(dy0 / Math.max(0.004, s * dt), -1.2, 1.2), 5, dt);
+    var stairs = M.smooth((Math.abs(this._slope) - 0.2) / 0.3) * (this._slope < 0 ? 0.65 : 0.22);
     // the clips, speeds and cycle length of this frame's gait
     var gl = this._gl; gl.length = 0;
     var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
@@ -1066,8 +1070,8 @@
     if (Ws > 0) {
       // slower than the clips: shorter steps as well as slower ones (a person strolling does not take marching strides in
       // slow motion), the two in equal parts; faster: quicker steps up to the limit, then longer ones
-      var Tb = Ts / Ws, vb = Vs / Ws, r = s / Math.max(0.05, vb), rt = (r < 1 ? Math.max(0.45, Math.sqrt(r)) : Math.min(r, Rm / Ws)) * (this.quick || 1);
-      var kk = M.clamp(r / rt, 0.6, 1.6);
+      var Tb = Ts / Ws, vb = Vs / Ws, r = s / Math.max(0.05, vb), rt = (r < 1 ? Math.max(0.45, Math.sqrt(r)) : Math.min(r, Rm / Ws)) * (this.quick || 1) * (1 + stairs);   // (on stairs shorter and quicker steps, most of all down them)
+      var kk = M.clamp(r / rt, 0.6 - 0.2 * M.smooth(stairs * 2), 1.6);
       if (this._mW < 0.02 && mW >= 0.02 && !snap) this.phase = 0.55;   // set off on the right foot
       if (s > 0.01) this.phase = (this.phase + dt * rt / Tb) % 1;
       this._k = snap ? kk : M.damp(this._k, kk, 8, dt); this._rate = rt;
@@ -1362,7 +1366,11 @@
       fd[s] += (dd - fd[s]) * kg;
     }
     var po = Math.max(-0.26, Math.min(fd.l, fd.r, 0));
-    if (Math.abs(fd.l) > 0.004 || Math.abs(fd.r) > 0.004) { _ft.l.y += fd.l; _ft.r.y += fd.r; drop += po; changed = true; }
+    // down stairs the hips sink evenly, as down a ramp, over a leg that gives, instead of dropping after each foot
+    var dn = snap ? 0 : M.smooth((-(this._slope || 0) - 0.15) / 0.3) * mW * free, hy = ry + M.lerp(po, M.clamp((fd.l + fd.r) * 0.5, -0.17, 0), dn);
+    if (this._hy == null || snap || Math.abs(this._hy - hy) > 0.5) this._hy = hy;
+    this._hy = M.damp(this._hy + (this._slope || 0) * sp * dt * dn, hy, M.lerp(60, 5, dn), dt); if (dn > 0.01) { po = M.lerp(po, M.clamp(this._hy - ry, -0.24, 0.12), dn); if (Math.abs(po) > 0.004) changed = true; }
+    if (Math.abs(fd.l) > 0.004 || Math.abs(fd.r) > 0.004 || dn > 0.01) { _ft.l.y += fd.l; _ft.r.y += fd.r; drop += po; changed = true; }
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
     var ms = this._mass; if (ms) { drop -= ms.dip; var fw = this._pitchLean * 0.3 * free * this.hs, si = -this._lean * 0.24 * free * this.hs; hx += AXF.x * fw + AXL.x * si; hz += AXF.z * fw + AXL.z * si; }   // (the weight goes ahead of the feet, or stays behind them)
