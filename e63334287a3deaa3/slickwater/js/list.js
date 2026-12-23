@@ -264,6 +264,7 @@
       sets/sights
       sets/terminal
       sets/slips
+      sets/eastwalls
       sets/under
       sets/wedding
       city/yards
