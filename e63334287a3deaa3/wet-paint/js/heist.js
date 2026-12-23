@@ -46,11 +46,11 @@
   var WP = window.WP, T = THREE, MAP = WP.MAP, ART = WP.ART, Fake = WP.Fake, L = window.BackRoomLang, PI = Math.PI;
   var SKETCH = 1.6, SWAP = 2.5, RUNS = 45, SIGHT = 8.5, WONDER = 0.4, CHASE = 2.8, OI = 0.8, MELT = 3, HURRY = 2.1, HEAT = 11, LOCK = 4, GRAB = 0.55, ARRESTS = 3, SLIP = 25;
   // the four levels of each side; winning one opens the next. short: guards off duty; far: pictures a long way apart; shuts: seconds until
-  // the museum closes; sight: how far guards see; tip: least seconds between radio calls; quick: how long the thieves take over things
+  // the museum closes; sight: how far guards see; tip: least seconds between radio calls; quick: how long the thieves take over things; slips: how often one of their copies has a colour wrong
   var LEVELS = {
     thief: [{ name: 'Quiet morning', what: 'One guard is off sick.', short: 1 }, { name: 'Busy afternoon', what: 'Every guard is on duty.' },
       { name: 'Early closing', what: 'The paintings are far apart, and the museum shuts after 7 minutes.', far: true, shuts: 420 }, { name: 'Sharp eyes', what: 'Guards see further, and the museum shuts after 6 minutes.', far: true, shuts: 360, sight: 10 }],
-    guard: [{ name: 'Quiet morning', what: 'The radio tells you where to look.', tip: 35 }, { name: 'Busy afternoon', what: 'Fewer radio calls, and quicker thieves.', tip: 75, quick: 0.8 },
+    guard: [{ name: 'Quiet morning', what: 'The radio tells you where to look.', tip: 35, slips: 0.35 }, { name: 'Busy afternoon', what: 'Fewer radio calls, and quicker thieves.', tip: 75, quick: 0.8 },
       { name: 'Radio silence', what: 'No radio, and visitors forget sooner.', tip: 1e9, quick: 0.7, recall: 35 }, { name: 'Old hands', what: 'No radio, the quickest thieves, and visitors who soon forget.', tip: 1e9, quick: 0.5, recall: 20 }]
   };
   var $ = function (id) { return document.getElementById(id); };
@@ -71,7 +71,7 @@
 
   L.add({
     'With friends': 'Con amigos', 'Thieves caught': 'Ladrones atrapados', 'Find the thief': 'Encuentra al ladrón', 'Find the thieves': 'Encuentra a los ladrones', 'A painting is gone!': '¡Falta un cuadro!', 'Stop whoever is carrying it out.': 'Detén a quien lo esté sacando.',
-    'Nothing left to steal': 'No queda nada por robar', 'Your friends are carrying the rest out.': 'Tus amigos están sacando el resto.', 'A guard can see you': 'Un guardia te ve', 'Stop, and act like a visitor': 'Para y actúa como un visitante', 'Leave the room': 'Salir de la sala',
+    'It is a fake!': '\u00a1Es una copia!', 'Nothing left to steal': 'No queda nada por robar', 'Your friends are carrying the rest out.': 'Tus amigos están sacando el resto.', 'A guard can see you': 'Un guardia te ve', 'Stop, and act like a visitor': 'Para y actúa como un visitante', 'Leave the room': 'Salir de la sala',
     'Thief': 'Ladrón', 'Guard': 'Guardia', 'Which side are you on?': '¿De qué lado estás?',
     'Steal these 3 paintings': 'Roba estos 3 cuadros', 'Swap each one for a fake you paint yourself. Act like a visitor.': 'Cambia cada uno por una copia que pintas tú. Actúa como un visitante.',
     'Protect these 3 paintings': 'Protege estos 3 cuadros', 'Two of the visitors are thieves. Catch them both.': 'Dos de los visitantes son ladrones. Atrápalos a los dos.',
@@ -298,12 +298,21 @@
     function drying(dt) {
       job.fakes.forEach(function (f) {
         if (!f.done) return; f.group.visible = world.seen(f.p); if (net) f.age = net.age(f); else f.age += dt; var k = (f.age - f.holds) / RUNS, was = f.k; f.wet(k); if (was === 0 && f.k > 0 && side === 'thief') { toast('The paint is running', true); hud(); }
-        if (f.noticed || f.k < 0.1 || (net && side === 'thief')) return; var x = f.p.x + f.p.nx * 0.2, z = f.p.z + f.p.nz * 0.2, on = (net && sees({ x: pos.x, z: pos.z, yaw: o.facing() }, x, z, 6.5, 1.0) > 0) || guards.some(function (g) { return !g.p.gone && sees(g.p, x, z, 6.5, 1.0) > 0; }) || crowd.people.some(function (p) { return !p.guard && !p.walk && !p.ctl && p.leg.place.work === f.p.id && Math.abs(p.x - p.leg.place.x) + Math.abs(p.z - p.leg.place.z) < 0.8; });
+        colours(f, dt); if (f.noticed || f.k < 0.1 || (net && side === 'thief')) return; var x = f.p.x + f.p.nx * 0.2, z = f.p.z + f.p.nz * 0.2, on = (net && sees({ x: pos.x, z: pos.z, yaw: o.facing() }, x, z, 6.5, 1.0) > 0) || guards.some(function (g) { return !g.p.gone && sees(g.p, x, z, 6.5, 1.0) > 0; }) || crowd.people.some(function (p) { return !p.guard && !p.walk && !p.ctl && p.leg.place.work === f.p.id && Math.abs(p.x - p.leg.place.x) + Math.abs(p.z - p.leg.place.z) < 0.8; });
         f.seen = on ? f.seen + dt : Math.max(0, f.seen - dt); if (f.seen > 1.6) alarm(f);
       });
     }
+    // a copy with something clearly the wrong colour (f.flaw): a guard who has it in front of them for a while, close by, sees that, long before it runs.
+    // Visitors don't: they have never seen the original. A guard who plays walks up to it and looks
+    var CLOSE = 5.5, LONG = 1.8, GLANCE = 1.1;
+    function colours(f, dt) {
+      if (!f.flaw || f.noticed || (net && side === 'thief')) return; var x = f.p.x + f.p.nx * 0.2, z = f.p.z + f.p.nz * 0.2, on = side === 'guard' ? sees({ x: pos.x, z: pos.z, yaw: o.facing() }, x, z, CLOSE, 0.6) > 0.3 : guards.some(function (g) { return !g.p.gone && g.mode !== 'chase' && sees(g.p, x, z, CLOSE, 0.75) > 0; });
+      f.eyed = on ? f.eyed + dt : Math.max(0, f.eyed - dt * 0.5); if (f.eyed > (side === 'guard' ? GLANCE : LONG)) alarm(f);
+    }
+    // tell the player, and what gave it away if it wasn't the running paint
+    function noted(f) { toast('A fake has been noticed!', true); if (f && f.flaw && f.k < 0.1) { toastEl.__said = ''; toastEl.textContent = WP.easel.flaw(f.flaw) + ' ' + L.t('It is a fake!'); toastFor = 5; } }
     function send(x, z, n) { guards.filter(function (g) { return !g.p.gone && (g.mode === 'round' || g.mode === 'look'); }).sort(function (a, b) { return Math.abs(a.p.x - x) + Math.abs(a.p.z - z) - Math.abs(b.p.x - x) - Math.abs(b.p.z - z); }).slice(0, n).forEach(function (g) { set(g, 'search'); g.stops = [{ x: x, z: z, t: 4, fake: true }]; }); }
-    function alarm(f) { if (net) { f.noticed = true; net.did('nt', job.wanted.filter(function (w) { return w.fake === f; })[0]); return; } f.noticed = true; wary = true; toast('A fake has been noticed!', true); WP.sound.play('found'); send(f.p.x + f.p.nx * 1.3, f.p.z + f.p.nz * 1.3, 2); hud(); }
+    function alarm(f) { if (net) { f.noticed = true; net.did('nt', job.wanted.filter(function (w) { return w.fake === f; })[0]); return; } f.noticed = true; wary = true; noted(f); WP.sound.play('found'); send(f.p.x + f.p.nx * 1.3, f.p.z + f.p.nz * 1.3, 2); hud(); }
     function hang(w) { w.fake = new Fake(o.scene, w.p, net ? net.seed(w) : 7 + Math.floor(Math.random() * 1e6), copyOf(w), side === 'thief' && WP.locker ? WP.locker.paint : null); job.fakes.push(w.fake); return w.fake; }
 
     // ------------------------------------------------------------------ the thief's hands
@@ -570,7 +579,7 @@
       if (net) net.marks(g, X, Z, r);
       if (got() || side === 'guard') OUT.forEach(function (q) { var x = X(q.x), y = Z(q.z), s = r * 1.5, d = q.room === 'yard' ? -1 : 1; g.fillStyle = P.brass; g.strokeStyle = P.ink; g.lineWidth = r * 0.4; g.beginPath(); g.moveTo(x - s, y - d * s * 0.6); g.lineTo(x + s, y - d * s * 0.6); g.lineTo(x, y + d * s); g.closePath(); g.fill(); g.stroke(); });
     };
-    job.start = start; job.list = list; job.wander = wander; job.guards = guards; job.OUT = OUT; job.LOOKS = LOOKS; job.fit = fit; job.hud = hud; job.alarm = alarm; job.toast = toast; job.barsUp = barsUp;
+    job.start = start; job.list = list; job.wander = wander; job.guards = guards; job.OUT = OUT; job.LOOKS = LOOKS; job.fit = fit; job.hud = hud; job.alarm = alarm; job.toast = toast; job.noted = noted; job.barsUp = barsUp;
     job.side = function (s) { if (s) { side = s; if (job.state === 'list') words(); } return side; }; job.rogues = function () { return rogues; }; job.nab = nab; job.caught = caught; job.hang = hang;
     job.join = join; job.part = part; job.grabbed = grabbed; job.putBack = putBack; job.open = open; job.shut = shut; job.thumb = thumb; job.pick = pick; job.witness = witness; job.forget = function () { job.known = []; job.clues = []; job.heard = null; }; job.tell = tip; job.line = line; job.go = o.go; job.put = o.put; job.become = o.become; job.fade = fade;
     job.near = function () { var w = side === 'thief' && !job.card && !job.pen && target(); return w ? w.p : null; };       // the work the button is about, for the label

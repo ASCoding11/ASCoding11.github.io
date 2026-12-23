@@ -67,6 +67,11 @@
     }
     function roll(w, to) { w.prog = to; if (w.fake) { w.fake.show(to); w.fake.group.visible = to > 0 && k.world.seen(w.p); } }
 
+    // a colour got wrong, for a guard to see: one of the bigger shapes in the pot that is furthest off, if the copy still passes
+    function slip(c) {
+      var big = c.shapes.filter(function (s) { return s.n > c.paint.length * 0.03 && s.n < c.paint.length * 0.2; }), s = big[Math.floor(Math.random() * big.length)], i, k; if (!s) return; k = c.fits.map(function (f, n) { return [f[s.k], n]; }).sort(function (a, b) { return a[0] - b[0]; })[0]; if (k[0] > 0) return;
+      i = c.shape.indexOf(c.shapes.indexOf(s)); WP.easel.fill(c, i % c.sw * 3 + 1, Math.floor(i / c.sw) * 3 + 1, k[1]); WP.easel.rate(c); if (c.like < WP.easel.ENOUGH) { WP.easel.fill(c, i % c.sw * 3 + 1, Math.floor(i / c.sw) * 3 + 1); WP.easel.rate(c); }
+    }
     function act(t, dt) {
       var p = t.p, w = t.w, q = t.to, d, seen, ok; t.breath = Math.min(WIND, t.breath + dt * 0.6); t.hot -= dt;
       if (t.plan === 'flee') {
@@ -86,7 +91,7 @@
       if (t.plan === 'paint') {
         if (!p.easel) { if (t.wait > 0.8) { if (eyed(t, EYES)) { t.roams = 1; plan(t); return; } p.easel = true; } return; }
         p.ctl.anim = 'kneel'; if (eyed(t, 8)) { t.seen += dt; if (t.seen > 0.5) { t.seen = 0; if (away(p) < 5) flee(t); else { t.roams = 1; plan(t); } return; } } else t.seen = 0;
-        t.paint += dt; if (t.paint > 5) { tip(t, 'paint'); clue(t, 'paint'); } if (t.paint > PAINT * quick) { WP.easel.auto(w.copy, rnd(0.84, 0.99), rnd(0.02, 0.12)); w.step = 2; t.roams = Math.random() < 0.5 ? 1 : 0; t.dare = 0; plan(t); } return;
+        t.paint += dt; if (t.paint > 5) { tip(t, 'paint'); clue(t, 'paint'); } if (t.paint > PAINT * quick) { WP.easel.auto(w.copy, rnd(0.84, 0.99), rnd(0.02, 0.12)); if (Math.random() < (k.level.slips || 0)) slip(w.copy); w.step = 2; t.roams = Math.random() < 0.5 ? 1 : 0; t.dare = 0; plan(t); } return;
       }
       if (t.plan === 'swap') {
         if (!(w.prog > 0)) {
