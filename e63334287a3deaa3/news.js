@@ -117,23 +117,19 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.157', title: 'Glidepuck: a bot ladder, longer matches and practice', kind: 'feature',
+     cover: 'Climb the bot ladder', tags: ['Glidepuck'], items: [
+      'Eight new rivals to beat in order: blockers, bank-shot players, hard hitters and one who does it all.',
+      'Play one game or a best of three, five or seven, against a bot, on one screen or online.',
+      'Practice your shooting and saving, with three stars to earn in each.',
+      'Fight for the puck at the opening face-off, then send it back over the line within seven seconds.',
+      'The results show shots on goal, saves, goals off a rail and your fastest shot, after another look at the winning goal.']},
+    {date: '2026-12-22', version: '2.156.2', title: 'Search: type a game we don\'t have and it shows our closest one', kind: 'fix',
+     items: [
+      'Looking for a game from somewhere else? Search its name to see the ASCoding game most like it.']},
     {date: '2026-12-22', version: '2.156.1', title: 'Marketplace: nothing explicit', kind: 'fix',
      items: [
       'Explicit listings and offer notes are now refused on the Marketplace, and any that were already up are taken down.']},
-    {date: '2026-12-22', version: '2.156', title: 'Curb Club: skate for two minutes, link everything', kind: 'game',
-     games: ['Curb Club:skate'], img: 'm/thumbs/skate.jpg', tags: ['Curb Club'], items: [
-      'Skateboarding with flips, grabs, grinds and lip tricks, linked into one long combo.',
-      'Four spots with ten goals each, named gaps and a hidden golden wheel.',
-      'Score battles and trick duels for up to 8 online, or against bots.',
-      'Ten skaters, ten boards and eight outfits, all earned by playing.']},
-    {date: '2026-12-22', version: '2.155', title: 'Patch Attack', kind: 'game',
-     games: ['Patch Attack:turf'], img: 'm/thumbs/turf.jpg', tags: ['Patch Attack', 'Arena', 'Multiplayer', 'Bots'], items: [
-      'Pull a ribbon out of your patch, loop it home, and everything inside is yours.',
-      'Cross a rival\'s ribbon while they\'re out and they\'re snipped. Watch your own.',
-      'Play Endless, a 3-minute match or 4 against 4 teams, in three arenas.',
-      'Online with up to 8 people, or against bots that play harder as you grow.',
-      'Earn 12 creatures and 6 ribbons by playing.',
-      'Open it by typing ascoding11.com/patch-attack.']},
     {date: '2026-12-22', version: '2.154', title: 'Find any game faster: new tabs and a smarter search', kind: 'feature',
      items: [
       'Three new tabs: All, Sports and Fighting.',
