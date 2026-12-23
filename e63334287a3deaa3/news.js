@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.168', title: 'New page: ASCoding Outreach', kind: 'feature',
+     tags: ['Site'], link: {text: 'Open the Outreach page', href: '/outreach/'}, items: [
+      'We will donate 10% of our profits to causes like climate change and cancer research, and to infrastructure projects in Indian villages.',
+      'Read what the promise means on the new Outreach page, linked from the home page.']},
     {date: '2026-12-22', version: '2.167.4', title: 'Slipstream: a tidier screen on sideways phones', kind: 'fix',
      tags: ['Slipstream'], items: [
       'The big qualifying and jump start messages no longer sit behind the panels, and the dash no longer covers the timing tower on smaller phones.']},

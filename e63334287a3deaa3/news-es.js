@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New page: ASCoding Outreach": "Página nueva: ASCoding Outreach",
+    "Site": "Sitio",
+    "We will donate 10% of our profits to causes like climate change and cancer research, and to infrastructure projects in Indian villages.": "Donaremos el 10 % de nuestras ganancias a causas como el cambio climático y la investigación del cáncer, y a proyectos de infraestructura en pueblos de la India.",
+    "Read what the promise means on the new Outreach page, linked from the home page.": "Lee qué significa la promesa en la nueva página Outreach, enlazada desde la página de inicio.",
+    "Open the Outreach page": "Abrir la página Outreach",
     "Slipstream: a tidier screen on sideways phones": "Slipstream: una pantalla más ordenada con el móvil de lado",
     "Slipstream": "Slipstream",
     "The big qualifying and jump start messages no longer sit behind the panels, and the dash no longer covers the timing tower on smaller phones.": "Los mensajes grandes de clasificación y salida adelantada ya no quedan detrás de los paneles, y el tablero ya no tapa la torre de tiempos en los móviles más pequeños.",
