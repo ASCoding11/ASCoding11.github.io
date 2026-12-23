@@ -220,6 +220,9 @@ CG.board = function (deck, wheels) {
 };
 const RIDE = 0.09;
 
+// Everyone is a plain white figure for now (an owner's call, December 2026): no clothes, hair, hats or outfits, only builds.
+// Turn PLAIN off to get the old clothes back; what people have earned and chosen is still saved.
+CG.PLAIN = true;
 // ---------- the crew: eight skaters of our own, plus two you find ----------
 // stats: speed, pop, spin, bal (1 = average). sig: which set of signature tricks. goofy: right foot forward (only drawn)
 CG.CREW = [
@@ -264,8 +267,8 @@ class Rider {
   }
   setLook(l) {
     const c = CG.CREW[l.crew] || CG.CREW[0], f = CG.FITS[l.fit] || CG.FITS[0], key = [c.id, f.id, l.deck].join(); if (key === this.key) return; this.key = key; this.goofy = !!c.goofy; if (this.rig) { this.bodyG.remove(this.rig.g); this.rig.dispose(); this.boardG.clear(); }
-    const o = Object.assign({ detail: this.detail, mat: skaterMat() }, c); if (f.c) { o.top = Object.assign({}, c.top, { c: f.c[0], sleeve: c.top.sleeve ? f.c[1] : undefined }); o.bottom = Object.assign({}, c.bottom, { c: f.c[1] }); o.shoes = { c: f.c[2], sole: '#fff6e0' }; }
-    o.build = Object.assign({}, c.build, { foot: ((c.build || {}).foot || 1) * 1.16, hand: 1.1, head: ((c.build || {}).head || 1) * 1.08 }); if (c.hat) o.extra = (add, J) => hatParts(Object.assign({}, c, { h: o.h }), add, J); this.rig = MK.human(o); this.rig.mesh.castShadow = true; this.rig.mesh.receiveShadow = false; this.bodyG.add(this.rig.g);
+    const o = CG.PLAIN ? { h: c.h, detail: 0, mat: skaterMat() } : Object.assign({ detail: this.detail, mat: skaterMat() }, c); if (f.c && !CG.PLAIN) { o.top = Object.assign({}, c.top, { c: f.c[0], sleeve: c.top.sleeve ? f.c[1] : undefined }); o.bottom = Object.assign({}, c.bottom, { c: f.c[1] }); o.shoes = { c: f.c[2], sole: '#fff6e0' }; }
+    o.build = Object.assign({}, c.build, { foot: ((c.build || {}).foot || 1) * 1.16, hand: 1.1, head: ((c.build || {}).head || 1) * 1.08 }); if (CG.PLAIN) { const B0 = o.build; o.build = {}; for (const n in c.build || {}) o.build[n] = 1 + (B0[n] / (n === 'foot' ? 1.16 : n === 'head' ? 1.08 : 1) - 1) * 0.6; Object.assign(o.build, { hand: 1.02, foot: 1.08, head: 1.08 }); } else if (c.hat) o.extra = (add, J) => hatParts(Object.assign({}, c, { h: o.h }), add, J); this.rig = MK.human(o); if (CG.PLAIN) CC_BODY.dress(this.rig, o.build, this.S.low ? 0 : Math.min(2, this.detail)); this.rig.mesh.castShadow = true; this.rig.mesh.receiveShadow = false; this.bodyG.add(this.rig.g);
     if (!this.S.low) { const h = new T.SkinnedMesh(this.rig.mesh.geometry, outline()); h.bind(this.rig.mesh.skeleton, this.rig.mesh.bindMatrix); h.boundingSphere = this.rig.mesh.boundingSphere; this.rig.g.add(h); this.hull = h; }
     this.board = CG.board(DECKS[l.deck] || DECKS[0]); this.boardG.add(this.board);
   }
