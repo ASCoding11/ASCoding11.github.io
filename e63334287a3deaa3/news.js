@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.183', title: 'Explore: step inside the Taj Mahal', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to the Taj Mahal', href: '/explore/taj-mahal/'}, items: [
+      'See the Taj Mahal the way it was meant to be seen: framed in the dark doorway of the Great Gate.',
+      'Climb to the marble platform and go inside, past the screen of carved marble to the two stone chests in the middle.',
+      'Find the 569 prayer mats set into the floor of the mosque, and its twin on the other side.',
+      'Cross the river to the Moonlight Garden and watch the tomb change color from dawn to dusk.',
+      '20 sights, each with its story, and a tour that flies you to all of them.']},
     {date: '2026-12-23', version: '2.182.1', title: 'Home page: the trailer waits for you', kind: 'fix',
      tags: ['Home page'], items: [
       'The trailer no longer plays by itself when you open the home page.',

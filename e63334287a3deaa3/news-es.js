@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Explore: step inside the Taj Mahal": "Explore: entra en el Taj Mahal",
+    "Explore": "Explore",
+    "Go to the Taj Mahal": "Ir al Taj Mahal",
+    "See the Taj Mahal the way it was meant to be seen: framed in the dark doorway of the Great Gate.": "Mira el Taj Mahal como se pensó: enmarcado en la puerta oscura de la Gran Puerta.",
+    "Climb to the marble platform and go inside, past the screen of carved marble to the two stone chests in the middle.": "Sube a la plataforma de mármol y entra, más allá de la celosía tallada, hasta los dos sarcófagos del centro.",
+    "Find the 569 prayer mats set into the floor of the mosque, and its twin on the other side.": "Encuentra las 569 alfombras de oración grabadas en el suelo de la mezquita, y su edificio gemelo al otro lado.",
+    "Cross the river to the Moonlight Garden and watch the tomb change color from dawn to dusk.": "Cruza el río hasta el Jardín de la Luna y mira cómo la tumba cambia de color del amanecer al anochecer.",
+    "20 sights, each with its story, and a tour that flies you to all of them.": "20 lugares, cada uno con su historia, y un recorrido que te lleva volando a todos.",
     "Home page: the trailer waits for you": "Página de inicio: el tráiler te espera",
     "The trailer no longer plays by itself when you open the home page.": "El tráiler ya no se reproduce solo al abrir la página de inicio.",
     "Find it near the bottom, under Games, and press it to watch with sound.": "Está casi al final, debajo de Games; púlsalo para verlo con sonido.",
