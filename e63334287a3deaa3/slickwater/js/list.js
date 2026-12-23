@@ -158,6 +158,7 @@
       tops
       garage
       cans
+      transit
       es/cars`,
 
     action: `
@@ -207,6 +208,7 @@
       sets/tunnels
       sets/ships
       sets/marina
+      sets/landings
       sets/under
       sets/wedding
       city/yards

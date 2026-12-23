@@ -1,6 +1,6 @@
 /*
  * Corners of Chelsea and Gramercy that the City's survey (about 2014) knows wrongly or not at all, made by hand after photographs: three new apartment houses at 14th Street and Sixth
- * Avenue (stacked white cubes, round-cornered red brick, a stepped grey grid), and the church of the Epiphany (1967) with its finned tower; and the plants of two church gardens.
+ * Avenue (stacked white cubes, round-cornered red brick, a stepped grey grid), the church of the Epiphany (1967) with its finned tower, the college's old building on 23rd Street; and the plants of two church gardens.
  */
 (function () {
   'use strict';
@@ -64,6 +64,19 @@ face(x0 + 2 * w, z1 - d, 0, 4, w, ['', '', '', '', '12.1']); face(x1 - w, z0 + 2
     }
   });
   S('earth', { kind: 0, tex: 'stucco', wall: '#4a4030', rough: 1, grit: 1 }); S('turf', { kind: 0, tex: 'stucco', wall: '#46582f', rough: 1, grit: 1 });
+
+  // ------------------------------------------------------------------ the college's old building, 23rd Street and Lexington (1929): grey-buff brick, an arched stone base, two wings with a court between, arcades at the top
+  S('cb', { kind: 1, bay: 3.4, fh: 3.8, w: 2.3, h: 2.25, sill: 0.85, n: 2, dep: 0.3, px: 1, py: 2, tex: 'brickbuff', wall: '#a3937e', mu: '#2f3232', bl: 0.4, lit: 1.2, e: 0.9, sp: '#8f7f6b' }); S('cbP', { kind: 0, tex: 'stone', wall: '#b3a58f' }); S('cbQ', { kind: 0 }, 'cb');
+  S('cbB', { kind: 5, bay: 5.4, fh: 8.6, w: 2.9, h: 6.4, sill: 1.1, n: 1, px: 3, py: 4, dep: 0.5, tex: 'stone', wall: '#b3a58f', mu: '#2f3232', bl: 0, lit: 2 }, 'cb'); S('cbS', { bay: 5.4, fh: 4.4, w: 1.5, h: 1.7, sill: 1.4, tex: 'stone', wall: '#b3a58f' }, 'cb'); S('cbA', { kind: 5, bay: 3.1, fh: 6.6, w: 1.9, h: 4.6, sill: 1, n: 1, px: 2, py: 4, dep: 0.45, bl: 0.2 }, 'cb');
+  L.add('college23', {
+    local: true, x: 1086.3, z: 1784, near: 180, high: 69, cut: [[1086.3, 1784, 3]],
+    shell: function (k) {
+      var A = [1061.8, 1767.2, 1116.6, 1767.2, 1116.6, 1797.4, 1079.8, 1797.8, 1079.8, 1803.2, 1061.8, 1803.2], W = [1061.8, 1767.4, 1079.6, 1767.4, 1079.6, 1775.4, 1098.9, 1775.4, 1098.9, 1767.4, 1116.6, 1767.4, 1116.6, 1797.4, 1099, 1797.4, 1099, 1795, 1079.8, 1795, 1079.8, 1803.2, 1061.8, 1803.2];
+      k.prism(A, 0, 4.4, 'cbS', { fl: 1 }); k.prism(A, 4.4, 13.5, 'cbB', { fl: 1 }); k.cap(A, 13.5, 'gravel'); D.band(k, A, 4.3, 'cbP', 0.25); D.band(k, A, 13, 'cbP', 0.45); k.prism(W, 13.5, 47.8, 'cb', { fl: 9, top: 'gravel' }); D.band(k, W, 17.2, 'cbP', 0.2); D.crown(k, W, 47, 'cbP', 0.6);
+      [k.rect(1063.8, 1770.3, 1077.1, 1800.9), k.rect(1101, 1770.3, 1114, 1797.4), k.rect(1077.1, 1775.4, 1101, 1795)].forEach(function (P) { k.prism(P, 47.8, 55.6, 'cb', { fl: 2, top: 'gravel' }); D.band(k, P, 55, 'cbP', 0.35); });
+      var T = k.rect(1067, 1775.4, 1111, 1795.2); k.prism(T, 55.6, 61.4, 'cb', { fl: 1 }); k.prism(T, 61.4, 68, 'cbA', { fl: 1 }); D.crown(k, T, 67.6, 'cbP', 0.7); k.cap(T, 69.3, 'gravel'); k.prism(T, 68, 69.3, 'cbQ', { top: null }); [[1067, 1775.4], [1111, 1775.4], [1067, 1795.2], [1111, 1795.2]].forEach(function (c) { k.box(c[0], c[1], 1.6, 1.6, 55.6, 70.6, 'cbQ', P0); k.lathe(c[0], c[1], [[1.1, 70.6], [0, 72.6]], 4, 'cbP', { flat: true, turn: PI / 4 }); }); k.prism(k.rect(1082.1, 1780.5, 1096.5, 1789.2), 69.3, 79, 'cbQ', { top: 'gravel' }); k.prism(k.rect(1071.8, 1779.5, 1082.1, 1791.2), 69.3, 75, 'cbQ', { top: 'gravel' });
+    }
+  });
 
   // ------------------------------------------------------------------ the gardens: the Little Church's on 29th Street and the Epiphany's corner. [tile x, tile z, [plant, x, z, size] ...]
   L.add('littleGarden', { local: true, x: 651, z: 1258, near: 90, high: 3, shell: function (k) { [[629.8, 1251, 645.6, 1263.3], [648.5, 1251.6, 659.9, 1263.3], [667.6, 1256, 673.8, 1263.3], [659.9, 1260, 667.6, 1263.3]].forEach(function (r) { k.quad([r[0], 0.17, r[3]], [r[2], 0.17, r[3]], [r[2], 0.17, r[1]], [r[0], 0.17, r[1]], 'turf', P0); }); } });

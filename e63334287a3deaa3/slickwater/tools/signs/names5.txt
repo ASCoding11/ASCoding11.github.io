@@ -15,7 +15,7 @@ toys|*|Hidden Harbor Toys & Games|PUZZLES|r|c|teal/white/yellow
 toys|*|Batteries Not Included|TOYS|r|c|red/yellow/white
 toys|*|Tilt & Bounce|TOYS|r|c|blue/white/yellow
 games|*|Pawn To King Four|CHESS CLUB & SHOP|y|p|black/cream/cream
-games|vil|Check & Mate Chess Parlor|PLAY 25¢ AN HOUR (IN 1972)|s|p|cream/black/red
+indian|curry eastv|Raita Way Home|FREE POPPADOMS|Y|b|teal/yellow/white
 souvenir|*|N.Y. GIFTS & LUGGAGE|T-SHIRTS 5 FOR $25|a|b|yellow/red/blue
 souvenir|*|GIFTS|MAGNETS · SNOW GLOBES · HATS|a|n|white/red/blue
 souvenir|tsq mid|Big Apple Core Gifts|SOUVENIRS|l|b|red/white/green
@@ -48,7 +48,7 @@ restaurantsupply|bow|Bowery Kitchen Kings|RESTAURANT EQUIPMENT|a|p|yellow/red/re
 restaurantsupply|bow|Everything But The Sink|SINKS ACROSS THE STREET|c|p|red/white/yellow
 restaurantsupply|bow|Balter & Batter Bakers Supply|MIXERS · OVENS · SCALES|b|p|blue/white/white
 restaurantsupply|bow|Chair Up!|TABLES · STOOLS · BOOTHS|o|p|darkgreen/yellow/yellow
-paint|*|Watching Paint Dry|PAINT · WALLPAPER|c|b|white/blue/orange
+indian|curry eastv|The Ninth Tandoor|NORTH INDIAN · CLAY OVEN|Y|b|maroon/gold/white
 art|*|Starving Artist Supply|PAINT · CANVAS|c|p|orange/black/white
 art|*|Pearl Diver Paints|5 FLOORS OF ART SUPPLIES|a|p|red/white/white
 frames|*|You've Been Framed|FRAMING|o|p|black/white/white
@@ -69,7 +69,7 @@ bikes|*|Spokes & Mirrors|BICYCLES|o|p|red/white/white
 bikes|*|BIKE RENTALS|CENTRAL PARK TOURS|a|b|blue/yellow/white
 skate|*|Labour Of Love Skates|BOARDS|k|p|white/black/red
 party|*|Party On Down|BALLOONS · FAVORS|l|b|magenta/yellow/white
-thrift|*|Good Willow|THRIFT|m|c|blue/white/white
+indian|curry eastv|Korma Police Station|LUNCH BUFFET|Y|n|purple/yellow/white
 travel|*|Anywhere But Here Travel|TICKETS · VISA|m|b|yellow/blue/red
 realestate|*|Closet With Window Realty|APARTMENTS|y|c|navy/white/white
 realestate|*|Cozy Means Small|REAL ESTATE|m|c|white/black/black
@@ -120,8 +120,8 @@ photo|*|One Hour (Or Two) Photo|FILM · DEVELOPING|r|b|yellow/red/red
 photo|*|Flatiron Camera Obscura|FILM · LENSES|b|c|black/white/white
 funeral|*|Late & Sons|FUNERAL HOME|y|g|black/gold/gold
 flagship|mid tsq fifth soho 34|Hudson Dry Goods Co.|FLAGSHIP|z|h|white/red/red
-flagship|mid tsq fifth 34|Mega-Mart Manhattan|FOUR FLOORS|c|c|red/white/white
-flagship|soho fifth|Pomme Frite Computer|COMPUTERS|j|h|white/grey/grey
+indian|curry eastv|Naan Of Your Business|INDIAN CUISINE|Y|n|navy/yellow/white
+indian|curry eastv|Saffron Situation|TANDOORI · CURRY · BIRYANI|Y|b|orange/maroon/white
 autobody|*|Meter Running Garage|TAXI REPAIRS · LEASES|b|p|yellow/black/black
 autobody|*|Hudson Bubbles Car Wash|HAND WASH · WAX|r|b|blue/white/yellow
 indian|curryhill|Gulab Jamun Junction|MITHAI · SWEETS · CHAI|Y|b|orange/white/yellow

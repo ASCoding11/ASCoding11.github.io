@@ -237,6 +237,8 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   // ------------------------------------------------------------------ talk, prompts, marks
   K.say = function (mm, scene, o) { o = o || {}; var then = o.then; o.then = function (y) { mm.said[scene] = true; if (then) then(y); }; if (!T.S[mm.id + '/' + scene]) { console.error('[story] no scene ' + scene); o.then(false); return null; } return T.play(mm.id + '/' + scene, o); };
   K.once = function (mm, scene, o) { mm.begun = mm.begun || {}; if (mm.begun[scene]) return false; mm.begun[scene] = true; K.say(mm, scene, o); return true; };
+  // how much a passenger minded the last quarter of a second: 0, a little for braking hard, a lot for a knock
+  K.jolt = function (mm, dt) { mm.jt = (mm.jt || 0) + dt; if (mm.jt < 0.25) return 0; var sp = K.speed(), l = ((mm.jv == null ? sp : mm.jv) - sp) / mm.jt; mm.jt = 0; mm.jv = sp; return l > 25 ? 0.15 : l > 9 ? 0.035 : 0; };
   K.fill = function (mm, dt, wait, scene) { mm.still = T.busy() ? 0 : (mm.still || 0) + dt; if (mm.still > wait && K.once(mm, scene)) mm.still = 0; };          // after so many quiet seconds, somebody says something
   K.bark = function (n) { return T.bark(n); };
   K.use = function (mm, id, at, label, hold, fn, when) { id = mm.id + '.' + id; if (mm.uses.indexOf(id) < 0) mm.uses.push(id); RP.Use.add({ id: id, at: typeof at === 'function' ? at : K.at(at), r: 2.2, label: label, hold: hold || 0, fn: function (p) { K.unuse(mm, id); fn(p); }, when: when, rank: 2 }); };
@@ -276,14 +278,15 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   K.wantedOff = function () { if (RP.Police) { if (RP.Police.clear) RP.Police.clear(); } else W.on = false; };
   // ------------------------------------------------------------------ the two of them
   K.who = function () { return G.player && G.player.who || 'jonah'; };
-  K.be = function (who, at) { if (at) at = K.at(at); if (K.who() === who && !at) return; if (RP.Switch) RP.Switch.to(who, at); else { var p = G.player; if (at) trip(at); p.who = who; wear(who); RP.emit('switched', who); } delete T.as[who]; };
+  K.be = function (who, at) { if (at) at = K.at(at); if (K.who() === who && !at) return; if (RP.Switch) { bare = K.now; RP.Switch.to(who, at); } else { var p = G.player; if (at) trip(at); p.who = who; wear(who); RP.emit('switched', who); } delete T.as[who]; };
   // until RP.Switch is there: the player's body is the one of whoever you are
   function wear(who) {
     var p = G.player, a, old = p && p.actor; if (RP.Switch || !old || !old.root || !RP.Chars || !RP.Chars.spawn || (p.worn || 'mara') === who) return; a = RP.Chars.spawn(who); if (!a) return;
     a.isPlayer = true; RP.R.scene.add(a.root); a.root.position.copy(old.root.position); a.root.rotation.copy(old.root.rotation); p.actor = a; p.worn = who; old.dispose(); if (RP.Player.refit) RP.Player.refit(p);
   }
   K.both = function (mm, on) { K.may = !!on; if (RP.Switch && RP.Switch.allow) RP.Switch.allow(!!on); };
-  RP.on('switched', function (w) { delete T.as[w]; });
+  // whoever the mission turns you into starts with empty hands, unless there's trouble already: nobody talks to somebody with a pistol out
+  var bare = null; RP.on('switched', function (w) { delete T.as[w]; if (bare && bare === K.now && !(RP.Alert && RP.Alert.level > 0) && G.player && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); bare = null; });
 
   RP.sys.add('story', { order: 81, start: function () { if (G.player) wear(G.player.who || 'jonah'); }, step: function (dt) {
     var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (!mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);

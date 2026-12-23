@@ -269,5 +269,7 @@
 {"area": "midtown east", "name": "Amster Yard", "at": [1277, 1.7, -321, 0, 14]},
 {"area": "midtown east", "name": "Amster Yard, the court", "at": [1274, 1.7, -360, 165, 14]},
 {"area": "midtown east", "name": "The Shelton, 49th and Lexington", "at": [1048, 1.7, -330, 140, 14]},
+{"area": "midtown east", "name": "The Armenian cathedral, Second Avenue at 34th", "at": [1412, 1.7, 863, 30, 14]},
+{"area": "chelsea", "name": "The college's old building, 23rd and Lexington", "at": [1036, 1.7, 1741, 135, 24]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
