@@ -258,6 +258,7 @@
     // something that stands there and isn't waiting for anything: round it
     if (ho && hv < 0.6 && hg < 22 && (!ho.car || ho.car.task || ho.car.st || ho.car.why === 'block') && !(why === 'light')) {
       c.block += dt; if (c.block > A.honk && v < 1.5 && (c.honkT -= dt) <= 0 && ho.car !== c) { honk(c, ho.man ? 0.2 : 0.45); c.honkT = rnd(2.5, 7); }
+      if (c.task && !c.task.on && c.block > 4) { c.task = null; c.lt = 0; }   // (its place is taken: never mind)
       if (!c.task && (!ho.man || c.block > A.dodge * 1.6) && !(c.p.kind === 1)) if (!shift(c, -1, true) && !shift(c, 1, true) && c.block > (ho.car && !ho.car.task ? 5 : 0.8)) around(c, ho);
     } else if (!ho || hv > 1) { c.block = Math.max(0, c.block - dt * 2); }
     if (c.lt && !c.task && c.give <= 0) { scan(c, 0, 9 + c.hl, null); if (!hit.o && c.p.kind !== 1) c.lt = 0; }
@@ -308,9 +309,17 @@
   // ------------------------------------------------------------------ cabs that pull over, vans that stop to unload
   function chore(c, dt) {
     var t = c.task, g = t.s - c.s; if (c.p !== t.p) { c.task = null; c.lt = 0; return A.acc; } if (g < 26) c.lt = t.lat; if (g > 0.4 && !t.on) return barrier(c, g);
-    if (c.sp < 0.3) { t.on = true; t.t -= dt; if (t.then) { t.then(c); t.then = null; } if (t.t <= 0) { c.task = null; c.lt = 0; c.swapT = 1; } } return -3;
+    if (c.sp < 0.3) { t.on = true; t.t -= dt; if (t.then) { t.then(c); t.then = null; } if (t.t <= 0 && !(t.bus > 0 && c.v.atStop && c.v.atStop.on > 0 && (t.bus -= dt))) { if (t.bus != null) c.v.atStop = null; c.task = null; c.lt = 0; c.swapT = 1; } } return -3;
   }
   function pullover(c, s, secs, then, warn) { var r = edge(c, 1); c.task = { p: c.p, s: s, lat: Math.min(1.7, r), t: secs, then: then, warn: warn }; }
+  // a bus stops at every shelter on its side that it comes to (t.props[6], js/city/props.js): the front door beside it. Those who wait get in (js/spots.js)
+  var shelters = new Map(); function shelter(k, x, z) { var o = shelters.get(k); if (o === undefined) { o = R().near(x, z, 18).filter(function (h) { return h.e.kind === 'street'; }).sort(function (a, b) { return a.d - b.d; })[0] || null; if (o) o = { e: o.e, side: o.side > 0 ? 1 : -1 }; shelters.set(k, o); } return o; }
+  function busstop(c) {
+    if (c.task || c.st || c.p.kind === 1 || c.fear > 0 || c.p.e.kind !== 'street' || !RP.City || !RP.City.at) return; var f = 24, t, A, i, seen = null; for (; f < 80; f += 28) {
+      t = RP.City.at(c.x + c.fx * f, c.z + c.fz * f); if (!t || t === seen) continue; seen = t; A = t.props && t.props[6]; if (!A) continue;
+      for (i = 0; i < A.length; i += 6) { var dx = A[i] - c.x, dz = A[i + 2] - c.z, a = dx * c.fx + dz * c.fz, k = A[i] + ',' + A[i + 2]; if (a < 12 || a > 75 || c.lastStop === k) continue; var h = shelter(k, A[i], A[i + 2]); if (!h || h.e !== c.p.e || h.side * c.p.dir < 0) continue;
+        if (c.p.rank !== c.p.of - 1) { shift(c, 1); return; } var s = Math.min(c.s + a - c.hl + 1.6, c.p.stop - c.hl - 1.2); if (s < c.s + 3 + c.sp * c.sp / 5 || s < c.s + a - c.hl - 7) continue; c.lastStop = k; var at0 = [A[i], A[i + 2]]; pullover(c, s, rnd(11, 16), function (b) { b.v.atStop = { x: at0[0], z: at0[1], on: 0 }; if (RP.Spots && RP.Spots.bus) RP.Spots.bus(b.v); }, false); c.task.bus = 9; return; } }
+  }
   function idle(c) {   // now and then a driver has something to do here
     if (c.task || c.p.kind === 1 || c.p.rank !== c.p.of - 1 || c.p.e.kind !== 'street' || c.fear > 0 || c.holds.length || c.give > 0) return; var s = c.s + 25 + c.sp * 3; if (s > c.p.stop - 16) return; var wide = c.p.of > 1 || edge(c, 1) + edge(c, -1) > 2.2; if (!wide) return;
     for (var i = 0; i < cars.length; i++) if (cars[i].task && Math.hypot(cars[i].x - c.x, cars[i].z - c.z) < 60) return;
@@ -478,6 +487,7 @@
     }
     if (quiet) return;
     if (tick % 6 === 0) look(); if (cars.length) { goI = (goI + 1) % cars.length; c = cars[goI]; going(c, dt * cars.length); }
+    if (tick % 20 === 7) for (i = 0; i < cars.length; i++) if (cars[i].kind === 'bus') busstop(cars[i]);
     if (tick % 40 === 0 && cars.length) { c = cars[Math.floor(Math.random() * cars.length)]; if (!c.st) idle(c); }
     var f = G.focus, fx = f.x + (f.vx || 0) * 3, fz = f.z + (f.vz || 0) * 3; if ((ringT -= dt) < 0 && (Math.hypot(fx - ringX, fz - ringZ) > 18 || ringT < -4)) { ringT = 0.8; lanes(fx, fz); } if (todo) ringUp(3);
     if ((comeT -= dt) < 0) { comeT = 0.1; var w = X.want(); X.over = Math.max(0, cars.length - w - 3); if (cars.length < w) for (i = 0; i < 4; i++) if (come(false)) break; }

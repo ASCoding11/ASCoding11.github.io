@@ -45,6 +45,7 @@
   // cameras out
   group({ id: 'flatiron', x: 606, z: 1732, r: 9, to: [601, 1800], film: 0.6, n: function (h) { return wet() ? 2 : mid(h, 9, 21) ? 9 : 0; } });
   group({ id: 'exchange', x: 886, z: 6000, r: 9, to: [849, 6008], film: 0.6, n: function (h, r) { return mid(h, 9, 19) ? (r ? 5 : 8) : 0; } });
+  group({ id: 'bull', x: 757, z: 6215, r: 9, to: [758.6, 6224.9], film: 0.65, n: function (h, r) { return wet() ? 2 : mid(h, 9, 19) ? (r ? 14 : 10) : mid(h, 19, 23) ? 4 : 0; } });
   group({ id: 'duffy', x: -8, z: -118, r: 11, to: [-5, 40], film: 0.65, n: function (h) { return mid(h, 3, 8) ? 0 : wet() ? 6 : 14; } });
   group({ id: 'arch', x: 582, z: 3078, r: 9, to: [584, 3062], film: 0.5, n: function (h) { return wet() ? 1 : mid(h, 9, 23) ? 8 : 0; } });
   // waiting for a train to be called, or for somebody who is late
@@ -100,6 +101,16 @@
     for (var j = 0; j < stops.m.length; j++) if (stops.m[j].spot && Math.hypot(stops.m[j].spot.p.x - x, stops.m[j].spot.p.z - z) < 0.6) return null; if (W.blocked(x, W.ground(x, z, 3).y + 0.35, z, 0.22, 1.1)) return null;
     return { x: x, z: z, yaw: w + (q === 1 ? 0 : 0.9) + (Math.random() - 0.5) * 0.4, pose: q === 0 ? 'text' : q === 3 ? 'phone' : 'idle' };
   }
+
+  // a bus stands at the stop (js/traffic.js): one to three get out in the middle, those who wait get in at the front, one after the other
+  function door(v, f) { var s = Math.sin(v.yaw), c = Math.cos(v.yaw), o = v.ty.wid / 2 + 0.45; return { x: v.pos.x + s * f - c * o, z: v.pos.z + c * f + s * o }; }
+  X.on = X.offs = 0;
+  X.bus = function (v) {
+    var a = v.atStop, n = 0, h = hour(), out = X.off || RP.touch ? 0 : 1 + Math.floor(Math.random() * (mid(h, 7, 10) || mid(h, 16, 19.5) ? 3 : 2)); if (!a || Math.hypot(v.pos.x - G.focus.x, v.pos.z - G.focus.z) > 100) return;
+    stops.m.slice().forEach(function (m) { if (m.state !== 'act' || Math.hypot(m.pos.x - a.x, m.pos.z - a.z) > 4.5) return; a.on++; RP.after(1.2 + n++ * 1.1, function () {
+      if (m.gone || !m.spot || m.state !== 'act' || v.atStop !== a) { a.on--; return; } var d = door(v, v.ty.len / 2 - 1.5); m.pose = 'idle'; RP.Peds.go(m, d.x, d.z, 1.3, function (k, there) { a.on--; if (there && v.atStop === a) { X.on++; forget(k); RP.Peds.remove(k); } else if (k.spot) { k.state = 'act'; k.until = 1e9; leave(k); } }); }); });
+    for (var i = 0; i < out; i++) RP.after(1 + i * 1.3, function () { if (v.atStop !== a || !RP.Peds.list) return; var d = door(v, -0.6), m = RP.Peds.list.length < 222 && RP.Peds.add({ x: d.x, z: d.z, yaw: v.yaw - PI / 2 }, { mood: 'walk' }); if (m) X.offs++; });
+  };
 
   // ------------------------------------------------------------------ filling them
   function settle(m, p) { if (p.at) { m.yaw = p.yaw; m.state = 'act'; m.until = 1e9; stroll(m); return; } m.state = 'act'; m.until = 1e9; m.t = 0; m.speed = 0; m.face = null; m.yaw = Math.atan2(Math.sin(p.yaw), Math.cos(p.yaw)); m.pose = p.pose; if (p.y != null) { m.fy = m.y = m.pos.y = p.y; m.pos.x = p.x; m.pos.z = p.z; } }
