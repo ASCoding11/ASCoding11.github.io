@@ -13,3 +13,6 @@ Climbable rocks are the rows `r` of a park's file. The memorial and the High Lin
 
 `node tests/play.js tests/parks-check.js` walks over the stairs, bridges and rocks (`ONLY=bow,rock` for some) and pushes a body along the whole High Line
 (`ONLY=line`, `PART=0/3` for a third of it): run it after anything changes near the deck.
+
+An estate (Stuyvesant Town, Penn South) takes its blocks and towers from the City: `node tools/parks/kinds.js x0 z0 x1 z1 out.bin`, then `python3 -I tools/parks/blocks.py name x0 z0 x1 z1 out.bin`
+writes them into `blocks.json`, and `blocks='name'` in `parks.py` keeps lawns and trees off the towers.

@@ -14,7 +14,8 @@
  *
  *   P.at(x, z)       the park there (its data are in), or null · p.y(x, z) how high the ground is there, in metres above the road
  *   P.solid(p, box)  something to bump into, like RP.W.addBox; comes and goes with the park (k.solid in build does the same)
- *   P.seats          [x, y, z, yaw] of every bench near you, for people who want to sit
+ *   P.seats          [x, y, z, yaw] of every bench and chair near you (60 m), yaw where one looks, for people who want to sit. Things add theirs
+ *                    to p.seats, what is built with the kit to p.kitSeats
  *
  * How it hangs together: the index of all boxes is there before the first tile, so that park.js plants nothing in them. A park's file
  * is fetched when you are within REACH; then its classes are written into the tiles (t.kinds: what you hear and where grass grows), its
@@ -23,7 +24,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 4, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
+  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 5, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
   K.add = function (id, o) { K.own[id] = Object.assign(K.own[id] || {}, o); };
 
   // ------------------------------------------------------------------ what lies there
@@ -192,6 +193,13 @@
     o = o || {}; for (var x = x0; x < x1; x += step) for (var z = z0; z < z1; z += step) { var u = x + (h(x, z, 11) - 0.5) * step * 0.7, v = z + (h(x, z, 12) - 0.5) * step * 0.7, q = h(x, z, 13), r = o.r || 0.6; if (q > share) continue; if (mats && [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].some(function (e) { return mats.indexOf(p.mat(u + e[0], v + e[1])) < 0; })) continue; if (keep && keep.some(function (c) { return c.length === 4 ? u > c[0] && v > c[1] && u < c[2] && v < c[3] : Math.hypot(c[0] - u, c[1] - v) < c[2]; })) continue;
       var m = models[Math.floor(q / share * 0.999 * models.length)], y = p.y(u, v), w = o.yaw != null ? o.yaw + (h(x, z, 14) - 0.5) * (o.turn == null ? 0.6 : o.turn) : h(x, z, 14) * TAU; S.add(m, u, y, v, w); if (/set|chess|stall/.test(m)) K.solid(p, { x: u, z: v, hx: 0.3, hz: 0.3, y0: y, y1: y + 0.72, yaw: w, mat: 'metal' }); }
   };
+  // Every chair is a place to sit: the sets of tables and chairs say where theirs are (K.CHAIRS, things.js: [x, z, yaw] each)
+  function sitting(p) {
+    var S = p.set, add = S.add; S.add = function (m, x, y, z, yaw) {
+      var l = K.CHAIRS && K.CHAIRS[m], w = yaw || 0, c, s; if (m === 'bench' && p.own.bench !== 'bench') p.seats.push([x, y, z, w]);
+      if (l) { c = Math.cos(w); s = Math.sin(w); l.forEach(function (q) { p.seats.push([x + q[0] * c + q[1] * s, y, z + q[1] * c - q[0] * s, w + q[2]]); }); } return add.apply(S, arguments);
+    };
+  }
   // the lamps join the tile's own in what the night lights (night.js: x, z, dx, dz, reach, height, radius, foot, colour, seed)
   function light(p, t) {
     var q = [], i, L = p.lamps, o = t.night.lamps; for (i = 0; i < L.length; i += 4) if (L[i] >= t.x0 && L[i] < t.x0 + 256 && L[i + 2] >= t.z0 && L[i + 2] < t.z0 + 256) { var s = h(L[i], L[i + 2], 9); q.push(L[i], L[i + 2], 0, 1, 0, 3.2, 13, L[i + 1] - 3.1, 0.62, 0.45, 0.27, s * 0.98); }
@@ -269,12 +277,12 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   function cells(p, l, kit) { var Q = {}; l.forEach(function (b) { var a = Math.floor(b.x / 64), c = Math.floor(b.z / 64), q = Q[a + '_' + c] || (Q[a + '_' + c] = { x: a * 64 + 32, z: c * 64 + 32, b: [], on: null, kit: kit }); q.b.push(b); }); for (var k in Q) p.cells.push(Q[k]); }
   function work(p, ms) {   // one step of the way there; true when there is more
     var L = RP.Landmarks; if (p.state === 1) { p.prep.shift()(); if (!p.prep.length) { p.prep = null; p.state = 2; } return true; }
-    if (p.state === 2) { p.set = P.set(); p.boxes = []; p.seats = []; p.cells = []; p.walls = []; p.job = 0; p.gen = null; things(p, p.set); p.state = 3; return true; }
+    if (p.state === 2) { p.set = P.set(); p.boxes = []; p.seats = []; sitting(p); p.cells = []; p.walls = []; p.job = 0; p.gen = null; things(p, p.set); p.state = 3; return true; }
     if (p.state === 3) { if (plant(p, p.set, ms)) p.state = 4; return true; }
     if (p.state === 4) { p.gen = p.gen || ground(p); if (p.gen.next().done) { p.gen = null; p.state = 5; } return true; }
     if (p.state === 5) { P.put('pk ' + p.id, p.set); P.farPut('pk ' + p.id, p.set); cells(p, p.boxes, false); p.set = null; p.boxes = []; p.state = 6; return true; }
     if (p.state === 6 && p.want && L && L.root) {
-      if (!p.kit) { p.kit = new L.Kit(null, 511); p.kit.i = L.uFar ? 511 : 255;   /* (nobody's number: never hidden) */ p.kit.lm = { i: 0 }; p.kit.solids = []; p.steps = (p.rk || []).map(function (g) { return function (k) { K.rockDraw(k, g); }; }).concat([walls, houses, function (k, p) { if (K.waters) K.waters(k, p); }], p.own.build || []); p.step = 0; }
+      if (!p.kit) { p.kitSeats = []; p.kit = new L.Kit(null, L.NOBODY); p.kit.i = L.NOBODY;   /* (nobody's number: never hidden) */ p.kit.lm = { i: 0 }; p.kit.solids = []; p.steps = (p.rk || []).map(function (g) { return function (k) { K.rockDraw(k, g); }; }).concat([walls, houses, function (k, p) { if (K.waters) K.waters(k, p); }], p.own.build || []); p.step = 0; }
       if (p.step < p.steps.length) { try { p.kit.at(); p.kit.flood = null; p.kit.far(false); p.steps[p.step](p.kit, p); } catch (e) { console.error('park ' + p.id, e); } p.step++; return true; }
       if (!p.live) { if (p.kit.n) { var m = p.mesh = new T.Mesh(p.kit.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = true; m.name = 'park ' + p.id; L.root.add(m); } p.ktris = p.kit.X.length / 3; cells(p, p.kit.solids, true); p.kit = { done: 1, n: 0 }; p.live = true; if (p.own.here) p.own.here(p); return true; }
     }
@@ -289,7 +297,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
       last = now; K.seats = [];
       for (i = 0; i < list.length; i++) {
         p = list[i]; d = p.d = dist(p, f); if (d < R + 60 && !p.state) fetchIt(p); if (p.state > 2 && d > R + 160) away(p); if (p.live && d > p.near + 70) undo(p); p.want = d < p.near + (p.live ? 70 : 0); if (p.state > 5) for (k in C.tiles) { var t = C.tiles[k]; if (t.night && t.night.lamps && !(t.gbLit && t.gbLit[p.id]) && t.x0 < p.b[2] && t.x0 + 256 > p.b[0] && t.z0 < p.b[3] && t.z0 + 256 > p.b[1]) { (t.gbLit = t.gbLit || {})[p.id] = 1; light(p, t); } }
-        if (d < 60 && p.seats) K.seats = K.seats.concat(p.seats);
+        if (d < 60 && p.seats) K.seats = K.seats.concat(p.seats, p.kitSeats || []);
         if (RP.W && RP.W.boxes && p.cells) p.cells.forEach(function (c) { var e = Math.hypot(Math.max(0, Math.abs(c.x - f.x) - 32), Math.max(0, Math.abs(c.z - f.z) - 32)); if (e < 90 && !c.on) c.on = c.b.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); else if (e > 150 && c.on) { RP.W.drop(c.on); c.on = null; } });
       }
     }

@@ -1,7 +1,9 @@
 # Cars: what to do next
 
 Everything on the first list is in: the fleet, handling, damage, parked cars, `v.ctl`, drivers, headlights and sirens, the story's cars,
-boats (`js/boats.js`) and a helicopter (`js/helis.js`). `assets/cars` is 8.8 MB of the 10 it may have, so new kinds should share parts.
+boats (`js/boats.js`), a helicopter (`js/helis.js`), the edge of the water and the sky, roofs you can land on (`js/tops.js`), the player's own cars
+(`js/garage.js`) and the street vehicles in `kinds/street.mjs`. `assets/cars` is **9.98 MB of the 10 it may have**: there is no room for another kind
+until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big plain truck and hardly shows; cars with curves lose their lettering).
 
 ## 1. Traffic that says New York at a glance
 
@@ -9,9 +11,9 @@ boats (`js/boats.js`) and a helicopter (`js/helis.js`). `assets/cars` is 8.8 MB 
 |---|---|
 | Yellow cabs, white sanitation trucks, city buses | there; check that the bus reads as blue and white, with a line name of our own and a lit number |
 | Apple-green cabs | not there. Only a colour: `cab` painted about `#7fb83a`, in upper Manhattan and Brooklyn. The colours and mixes are in `js/traffic.js` (Street life's file) |
-| Box trucks covered in paint tags | not there. Our own tags, a different set for each truck, not one picture repeated |
-| Yellow school bus | not there. New body in `kinds/heavy.mjs`; the bus's chassis and wheels can be used again |
+| Box truck covered in paint tags (`tagtruck`), school bus (`schoolbus`), ice-cream truck (`icecream`), open-top sightseeing bus (`topdeck`), scooter (`scooter`) | there. Only the scooter is parked at the kerb; the others need lines in `js/traffic.js` (Street life's file). One set of tags for every tagged truck |
 | Articulated bus on the avenues | not there. The hardest: two bodies and a joint; handling, collisions and traffic all think a vehicle is one box |
+| Food cart on a hitch | left out: a trailer needs a joint, like the articulated bus. The carts on the sidewalk are the city's (`js/city/furniture.js`) |
 | Horse carriages on Central Park South, pedicabs near Times Square | not there. The carriage needs a horse that moves, so ask the People chat first; standing ones come first |
 
 ## 2. Not tested yet
@@ -24,9 +26,9 @@ boats (`js/boats.js`) and a helicopter (`js/helis.js`). `assets/cars` is 8.8 MB 
 ## 3. Known faults
 
 - The helicopter's rotor goes through trees, lamp posts and people.
-- The wedding car's cans are fixed to it: they neither swing nor drop as mission 3 counts them down.
 - The flanks of the plainer cars are flat, and drivers' faces are weak close up.
-- Right after getting into a boat the camera can look at the quay instead of the boat.
+- The school bus is the short kind on a van's nose, not the long one. The sightseeing bus has nobody on its top deck.
+- Lettering near a door's edge is cut on the fire engine ("ENGINE 54", "CITY FIRE").
 
 ## 4. Wanted from other parts
 
@@ -38,4 +40,5 @@ boats (`js/boats.js`) and a helicopter (`js/helis.js`). `assets/cars` is 8.8 MB 
 ## Checks
 
 `node tests/cars-check.js <kind>` (handling), and with `node tests/play.js`: `tests/smoke.js`, `tests/cars-take.js`, `tests/boats.js`,
-`tests/helis.js` (5 minutes), `tests/helis-phone.js` (needs `TOUCH=1`). New materials go at the end of the table in `materials.mjs` only.
+`tests/helis.js` (5 minutes), `tests/helis-phone.js` (needs `TOUCH=1`), `tests/edge.js`, `tests/roofs.js` (10 minutes), `tests/garage.js`,
+`tests/cans.js`, `tests/stand.js` (every kind stands on the road in a real street: run it whenever `RP.W.ground` changes). New materials go at the end of the table in `materials.mjs` only.

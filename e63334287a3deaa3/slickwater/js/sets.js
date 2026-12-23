@@ -33,11 +33,11 @@
       for (var j = z0; j < z1; j++) for (var i = x0; i < x1; i++) { var k = t.kinds[j * 512 + i]; if (k > 17 || o.kerb && k === 0) continue; var p = local(o, t.x0 + (i + 0.5) / 2, t.z0 + (j + 0.5) / 2), inn = false; for (var q = 0, w = n - 1; q < n; w = q++) if ((a[q][1] > p[1]) !== (a[w][1] > p[1]) && p[0] < (a[w][0] - a[q][0]) * (p[1] - a[q][1]) / (a[w][1] - a[q][1]) + a[q][0]) inn = !inn; if (inn) t.kinds[j * 512 + i] = 3; }
     });
   });
-  // o.clear: [[x, z] ...]: no trees, posts, lamps or parked cars of the city's own in there (before anybody else sees the tile)
+  // o.clear: [[x, z] ...]: no trees, posts, lamps or parked cars of the city's own in there (before anybody else sees the tile); o.roof: the same for tanks, chimneys and dishes on the roofs
   RP.City.on('tile', function (t) {
     S.list.forEach(function (o) {
-      if (!o.clear || Math.abs(t.x0 + 128 - o.x) > 128 + o.r * 1.5 || Math.abs(t.z0 + 128 - o.z) > 128 + o.r * 1.5 || !t.props) return; var a = o.clear, n = a.length;
-      for (var k in t.props) { var B = t.props[k], m = [], i, j; if (+k > 16) continue; for (i = 0; i < B.length; i += 6) { var p = local(o, B[i], B[i + 2]), inn = false; for (var q = 0, w = n - 1; q < n; w = q++) if ((a[q][1] > p[1]) !== (a[w][1] > p[1]) && p[0] < (a[w][0] - a[q][0]) * (p[1] - a[q][1]) / (a[w][1] - a[q][1]) + a[q][0]) inn = !inn; if (!inn) for (j = 0; j < 6; j++) m.push(B[i + j]); } if (m.length < B.length) t.props[k] = new Float32Array(m); }
+      if (!(o.clear || o.roof) || Math.abs(t.x0 + 128 - o.x) > 128 + o.r * 1.5 || Math.abs(t.z0 + 128 - o.z) > 128 + o.r * 1.5 || !t.props) return;
+      for (var k in t.props) { var B = t.props[k], m = [], i, j, a = +k > 16 ? o.roof : o.clear, n = a && a.length; if (!a) continue; for (i = 0; i < B.length; i += 6) { var p = local(o, B[i], B[i + 2]), inn = false; for (var q = 0, w = n - 1; q < n; w = q++) if ((a[q][1] > p[1]) !== (a[w][1] > p[1]) && p[0] < (a[w][0] - a[q][0]) * (p[1] - a[q][1]) / (a[w][1] - a[q][1]) + a[q][0]) inn = !inn; if (!inn) for (j = 0; j < 6; j++) m.push(B[i + j]); } if (m.length < B.length) t.props[k] = new Float32Array(m); }
     });
   });
   var at = 0;
