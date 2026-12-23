@@ -35,3 +35,5 @@ Society), 1937 (Bennett), 1753 (Broadway-Chambers), 2191 (Morse), 2031 (Times, 4
 Drawn from the database alone, without a report: Mariners' Temple, the First Precinct, the Dickey house and 94 Greenwich Street.
 
 120 Broadway (Equitable Building): base, entrance arches, bays and bands after the designation report LP-1935 (1996), text and photographs read, nothing copied.
+
+100 Broadway (LP-1934), 65 Broadway (LP-1932), 71 Broadway (LP-1933) and 25 Broad Street (LP-2074): bays, storeys, bases and tops after the designation reports.
