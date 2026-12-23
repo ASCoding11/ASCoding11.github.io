@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Explore: walk around Princeton in 3D": "Explore: recorre Princeton en 3D",
+    "Explore": "Explore",
+    "3D": "3D",
+    "Walk, run or fly around the real campus, with every building where it truly stands.": "Camina, corre o vuela por el campus real, con cada edificio en su sitio verdadero.",
+    "Find 18 sights, from the bronze tigers to Blair Arch, or let the tour fly you to them all.": "Encuentra 18 lugares, de los tigres de bronce al arco de Blair, o deja que la visita guiada te lleve volando a todos.",
+    "Pick any hour and the season, then take a photo.": "Elige la hora y la estación, y haz una foto.",
+    "Walk around Princeton": "Recorrer Princeton",
     "Intro film: a tiger, a phoenix and a narrator": "Película de introducción: un tigre, un fénix y un narrador",
     "Home page": "Página de inicio",
     "Watch the intro": "Ver la introducción",
