@@ -2,68 +2,104 @@
  * Idle Woodshop Tycoon's treehouse: something to build with your own hands, a piece at a time, in the old maple in the south-west
  * of the Autumn Hills (numbers, places and the list of pieces: data.js D.HOUSE; how it looks: treehouse.js).
  *
- * A PIECE. Carry logs to the spot by the tree yourself, any wood you like: the piece is made of the wood you brought most of,
- * so the house looks the way its owner wants it. Then nails show up round the tree, one after another: walk to each and the
- * hammer does the rest. Every piece is +D.HOUSE.per on every sale for good, and the house stays when a new camp starts.
- * With the zip line up, the foot of the ladder takes you up to the lookout and down the wire to the sawmill.
+ * A PIECE is one short job, and no two in a row are alike (the third thing in each line of D.HOUSE.parts):
+ *   log    logs of any wood, brought to the circle by the tree      nail   no carrying: walk to each hammer round the tree
+ *   wood   logs of one wood, picked from those you can cut now      paint  stop at the paint you like, then brush each spot
+ *   plank  planks from the sawmill       furn   a few chairs from the workshop
+ * A piece you carried for is made of the wood you brought most of, one you nailed matches the piece before it, and one you
+ * painted has the color you chose: so the house looks the way its owner wants it. Every piece is +D.HOUSE.per on every sale
+ * for good, and the house stays when a new camp starts. With the zip line up, the foot of the ladder takes you up to the
+ * lookout and down the wire to the sawmill.
  *
  * WHEN. Three new pieces a day at first, then two, then one (D.HOUSE.day), so the last ones are something to look forward
  * to. They wait: three days away are up to nine pieces to come back to, so nothing is ever lost, and there is no streak and no
  * countdown. A clock turned back gives nothing twice.
- * HOW MUCH. A piece asks for about D.HOUSE.sec seconds of work at the player's own axe, stack and boots, fixed when the piece
- * is begun. A new camp starts with a small axe again, so there a piece already begun can only get smaller.
+ * HOW MUCH. Logs: about D.HOUSE.sec seconds of work at the player's own axe, stack and boots. Planks: an armful and a half.
+ * Chairs: a few. Nails and paint: always the same. It is fixed when the piece is begun. A new camp starts with a small axe
+ * again, so there a piece already begun can only get smaller, and a wood that does not grow yet is swapped for one that does.
  * Helpers never touch it, and nothing here runs while the player is away.
+ * Until December 2026 every piece was about 200 logs and five nails. One begun that way finishes in logs, as many as such a
+ * piece takes now: whoever had brought that many already finds it done.
  *
  * Saved in the camp's save as one optional field, th: { d: the last day seen, o: pieces the player may have built by now,
- * n: built, w: the wood of each, g: logs brought for the next one, of: how many it takes (0 = not begun), m: how many of each
- * wood, h: nails in, r: which camp it was measured in }.
+ * n: built, w: the wood of each (or the wood whose color it was painted), g: brought for the next one, of: how many it takes
+ * (0 = not begun), m: how many of each wood, h: nails in or spots painted, r: which camp it was measured in, and since the
+ * jobs differ j: the job it was begun as, sp: the one wood it asks for, c: the paint chosen }.
  */
 (function (root) {
   'use strict';
   var D = root.HW && root.HW.DATA || (typeof require === 'function' ? require('./data.js') : null);
   var H = D.HOUSE, ALL = H.parts.length, HARD = 6, BLOW = 0.32, UP = 0.7, FALL = 0.35, SPEED = 14;
+  var KIND = { log: 'log', wood: 'log', plank: 'plank', furn: 'furn' };   // what each job wants carried (nail and paint: nothing)
 
   function whole(v, max) { return typeof v === 'number' && isFinite(v) && v > 0 ? Math.min(max, Math.floor(v)) : 0; }
 
   function House(core, Daily) {
-    var api = { all: ALL }, look = 0, ham = 0, wait = 0;
+    var api = { all: ALL }, look = 0, ham = 0, wait = 0, dip = 0, no = false;
     var L = Math.hypot(H.land[0] - H.top[0], H.land[2] - H.top[2]), SLIDE = L / SPEED;
     function st() { return core.S.th; }
     function dist(P, q) { return Math.hypot(P.x - q[0], P.z - q[1]); }
-    // the best pace, in logs a second, any wood in reach of the axe can be felled at and brought to the tree
-    function size() {
+    function round5(v, lo, hi) { return Math.max(lo, Math.min(hi, Math.round(v / 5) * 5)); }
+    function cut(sp) { return Math.ceil(D.SPECIES[sp].hp / core.dmg()) * core.swingTime(); }   // seconds to fell one
+    function inReach() { var l = core.woodsOn().filter(function (sp) { return cut(sp) <= HARD; }); return l.length ? l : [D.WOODS[0]]; }
+    // the best pace, in logs a second, any of these woods can be felled at and brought to the tree
+    function pace(woods) {
       var best = 0, v = core.moveSpeed(), cap = core.stackCap();
-      core.woodsOn().forEach(function (sp) {
-        var w = D.SPECIES[sp], c = Math.ceil(w.hp / core.dmg()) * core.swingTime(), far = 0, n = 0;
+      woods.forEach(function (sp) {
+        var w = D.SPECIES[sp], far = 0, n = 0;
         D.TREES.forEach(function (t, i) { if (t.sp === sp && core.treeOn(i)) { n++; far += Math.hypot(t.x - H.drop[0], t.z - H.drop[1]); } });
-        if (c > HARD || !n) return;
-        best = Math.max(best, w.logs / (c + 1.2 + w.logs / cap * (2 * far / n / v + 2)));
+        if (n) best = Math.max(best, w.logs / (cut(sp) + 1.2 + w.logs / cap * (2 * far / n / v + 2)));
       });
-      return Math.max(H.min, Math.min(H.max, Math.round(H.sec * best / 5) * 5));
+      return best;
     }
+    function job(s) { return s.j || H.parts[s.n][2]; }
+    // how many a piece takes: things to carry, nails or spots to paint
+    function size(s) {
+      var j = job(s), cap = core.stackCap();
+      return j === 'nail' ? H.nails : j === 'paint' ? H.dabs : j === 'furn' ? Math.max(H.chairs[0], Math.min(H.chairs[1], Math.round(cap / 4))) :
+        j === 'plank' ? round5(cap * 1.5, H.min, H.planks) : round5(H.sec * pace(j === 'wood' ? [s.sp || pickWood(s)] : inReach()), H.min, H.max);
+    }
+    // the one wood a 'wood' piece asks for: one you can cut, and not what the piece before it is made of
+    function pickWood(s) { var all = inReach(), l = all.filter(function (sp) { return sp !== s.w[s.n - 1]; }); if (!l.length) l = all; return l[(s.n * 7) % l.length]; }
     api.open = function () { return core.areaOpen('hills'); };
     api.built = function () { var s = st(); return s ? s.n : 0; };
     api.mult = function () { return 1 + H.per * api.built(); };
     api.has = function (id) { for (var i = 0; i < api.built(); i++) if (H.parts[i][0] === id) return true; return false; };
-    // the piece being built now: { id, name, n (which one), got, of, nail (how many are in, or -1 while it needs logs) }
+    // the piece being built now: { id, name, n (which one), job, k (the kind of thing to carry, '' if none), sp (the one wood it
+    // asks for, or the paint chosen), got, of, nail (how many nails or dabs so far; -1 while there is something to carry) }
     api.now = function () {
       var s = st(); if (!s || !api.open() || s.n >= Math.min(s.o, ALL)) return null;
-      var p = H.parts[s.n]; return { id: p[0], name: p[1], n: s.n, got: s.g, of: s.of || size(), nail: s.of && s.g >= s.of ? s.h : -1 };
+      var p = H.parts[s.n], j = job(s), k = KIND[j] || '';
+      return { id: p[0], name: p[1], n: s.n, job: j, k: k, sp: j === 'wood' ? s.sp || pickWood(s) : j === 'paint' ? s.c || '' : '', got: k ? s.g : s.h, of: s.of || size(s), nail: k ? -1 : s.h };
+    };
+    // the four paints to choose from: a different four for each painted piece; [] once one is chosen (or nothing to paint)
+    api.pots = function () {
+      var p = api.now(); if (!p || p.job !== 'paint' || p.sp) return [];
+      return H.pots.map(function (q, i) { return { x: q[0], z: q[1], sp: H.paints[(p.n + i) % H.paints.length][0], name: H.paints[(p.n + i) % H.paints.length][1] }; });
     };
     api.zip = function () { return api.open() && api.has('zip'); };
     api.left = function () { var s = st(); return s ? Math.min(s.o, ALL) - s.n : 0; };
     api.wants = function () { var p = api.now(); return !!p && p.nail < 0; };
-    api.spot = function () { var p = api.now(); return p && p.nail >= 0 ? H.spots[(p.n * 2 + p.nail) % H.spots.length] : null; };
-    // a log out of the player's arms
+    api.spot = function () { var p = api.now(); return p && p.nail >= 0 && (p.job !== 'paint' || p.sp) ? H.spots[(p.n * 2 + p.nail) % H.spots.length] : null; };
+    function begin(s, p) { if (s.of) return; s.j = p.job; if (p.job === 'wood') s.sp = p.sp; s.of = size(s); s.r = core.S.prestiges; }
+    // the last thing in the player's arms this piece can use (-1: none); said once a visit when what they brought is no use here
+    api.pick = function (stack) {
+      var p = api.now(), i; if (!p || !p.k) return -1;
+      for (i = stack.length - 1; i >= 0; i--) if (stack[i][0] === p.k && (p.job !== 'wood' || core.spOf(stack[i][1]) === p.sp)) return i;
+      if (stack.length && !no) core.ev.push({ e: 'houseNo', job: p.job, sp: p.sp, name: p.name, left: p.of - p.got });
+      no = true; return -1;
+    };
+    // one of them, out of the player's arms
     api.take = function (it) {
-      var s = st(), sp = core.spOf(it[1]); if (!s.of) { s.of = size(); s.r = core.S.prestiges; }
+      var s = st(), sp = core.spOf(it[1]); begin(s, api.now()); no = true;
       s.g++; s.m[sp] = (s.m[sp] || 0) + 1;
-      core.ev.push({ e: 'plank', sp: sp, n: s.g, of: s.of });
-      if (s.g >= s.of) { s.h = 0; ham = 0; core.ev.push({ e: 'nails' }); }
+      core.ev.push({ e: 'plank', k: it[0], sp: sp, n: s.g, of: s.of });
+      if (s.g >= s.of) done(s);
     };
     function done(s) {
-      var best = 'pine', n = 0; D.WOODS.forEach(function (w) { if ((s.m[w] || 0) >= Math.max(1, n)) { n = s.m[w]; best = w; } });
-      s.w.push(best); s.n++; s.g = s.of = s.h = 0; s.m = {};
+      var best = '', n = 0; D.WOODS.forEach(function (w) { if ((s.m[w] || 0) >= Math.max(1, n)) { n = s.m[w]; best = w; } });
+      if (!best) best = job(s) === 'paint' && s.c || s.w[s.n - 1] || D.WOODS[0];
+      s.w.push(best); s.n++; s.g = s.of = s.h = 0; s.m = {}; s.j = s.sp = s.c = ''; ham = 0;
       core.ev.push({ e: 'house', part: H.parts[s.n - 1][0], name: H.parts[s.n - 1][1], n: s.n, sp: best, left: api.left(), all: s.n >= ALL });
     }
     // how many new pieces `days` days bring to a player who has had `o`
@@ -71,9 +107,16 @@
     function today() {
       if (!api.open()) return;
       var s = st(), day = Daily.day(core.jobs.now()), more;
-      if (!s) { core.S.th = { d: day, o: core.S.prestiges > 0 ? H.day[0][1] : H.first, n: 0, w: [], g: 0, of: 0, m: {}, h: 0, r: core.S.prestiges }; core.ev.push({ e: 'houseNew' }); return; }
+      if (!s) { core.S.th = { d: day, o: core.S.prestiges > 0 ? H.day[0][1] : H.first, n: 0, w: [], g: 0, of: 0, m: {}, h: 0, r: core.S.prestiges, j: '', sp: '', c: '' }; core.ev.push({ e: 'houseNew' }); return; }
       if (day > s.d) { more = fresh(s.o, day - s.d); s.d = day; if (more > 0) { s.o += more; core.ev.push({ e: 'houseDay', n: api.left() }); } }
-      if (s.of && s.r !== core.S.prestiges) { s.r = core.S.prestiges; if (s.g < s.of) { s.of = Math.max(s.g, Math.min(s.of, size())); if (!s.g) s.of = 0; } }
+      // begun as two hundred logs and five nails, before the jobs were different: it stays logs, but no more than a piece takes now
+      if (s.of && !s.j) { s.j = 'log'; s.h = 0; s.of = Math.min(s.of, size(s)); if (s.g >= s.of) { done(s); return; } }
+      if (s.of && KIND[s.j] && s.r !== core.S.prestiges) {
+        s.r = core.S.prestiges; if (s.j === 'wood' && inReach().indexOf(s.sp) < 0) s.sp = pickWood(s);
+        s.of = Math.max(s.g + 1, Math.min(s.of, size(s))); if (!s.g) { s.of = 0; s.j = s.sp = ''; }
+      }
+      // (the wood it asks for is settled as soon as it can be read, so it never changes while you are out cutting it)
+      if (s.n < Math.min(s.o, ALL) && job(s) === 'wood' && !s.of && (!s.sp || inReach().indexOf(s.sp) < 0)) s.sp = pickWood(s);
     }
     // one step of the player's; true while the zip line carries them
     api.step = function (dt) {
@@ -87,12 +130,16 @@
         else { k = Math.min(1, (t - UP - SLIDE) / FALL); P.x = b[0]; P.z = b[2]; P.y = (b[1] - 1.9) * (1 - k * k); if (k >= 1) { P.y = P.ride = P.zip = 0; core.ev.push({ e: 'zipEnd' }); } }
         return P.ride > 0;
       }
+      // paint: stop at one of the pots and that is the color
+      var pots = api.pots(), at = null; for (var pi = 0; pi < pots.length; pi++) if (Math.hypot(P.x - pots[pi].x, P.z - pots[pi].z) < 0.85) at = pots[pi];
+      if (at && Math.hypot(P.vx, P.vz) < 1) { dip += dt; if (dip >= H.dip) { dip = 0; begin(st(), api.now()); st().c = at.sp; core.ev.push({ e: 'dip', sp: at.sp, name: at.name, x: at.x, z: at.z }); } } else dip = 0;
+      if (no && dist(P, H.drop) > D.ZONE + 0.6) no = false;
       q = api.spot(); P.ham = -1;
       if (q && dist(P, q) < 1.1) {
         P.ham = (ham % BLOW) / BLOW; k = Math.floor(ham / BLOW); ham += dt;
         if (Math.floor(ham / BLOW) > k) {
-          core.ev.push({ e: 'tap', x: q[0], z: q[1] });
-          if (k + 1 >= H.blows) { ham = 0; var s = st(); s.h++; core.ev.push({ e: 'nail', n: s.h, x: q[0], z: q[1] }); if (s.h >= H.nails) done(s); }
+          var s = st(); begin(s, api.now()); core.ev.push({ e: 'tap', x: q[0], z: q[1], c: s.c });
+          if (k + 1 >= H.blows) { ham = 0; s.h++; core.ev.push({ e: 'nail', n: s.h, of: s.of, x: q[0], z: q[1], c: s.c }); if (s.h >= s.of) done(s); }
         }
       } else ham = 0;
       if (P.ham < 0 && api.zip() && dist(P, H.ride) < 0.9 && Math.hypot(P.vx, P.vz) < 1) { wait += dt; if (wait > 0.6) { wait = 0; P.ride = 0.001; core.ev.push({ e: 'climb' }); return true; } } else wait = 0;
@@ -103,11 +150,14 @@
   // a saved treehouse, every field checked; anything that makes no sense reads as not begun
   House.clean = function (o) {
     if (!o || typeof o !== 'object' || !whole(o.d, 1e7)) return null;
-    var s = { d: whole(o.d, 1e7), o: Math.max(1, whole(o.o, ALL)), n: 0, w: [], g: 0, of: whole(o.of, H.max), m: {}, h: whole(o.h, H.nails - 1), r: whole(o.r, 1e9) };
+    var s = { d: whole(o.d, 1e7), o: Math.max(1, whole(o.o, ALL)), n: 0, w: [], g: 0, of: whole(o.of, H.max), m: {}, h: whole(o.h, H.nails), r: whole(o.r, 1e9), j: '', sp: D.SPECIES[o.sp] ? o.sp : '', c: '' };
     if (Array.isArray(o.w)) s.w = o.w.slice(0, whole(o.n, ALL)).map(function (w) { return D.SPECIES[w] ? w : 'pine'; });
     s.n = s.w.length; s.o = Math.max(s.o, s.n);
     if (s.of && o.m && typeof o.m === 'object') D.WOODS.forEach(function (w) { var n = whole(o.m[w], s.of - s.g); if (n) { s.m[w] = n; s.g += n; } });
-    if (s.g < s.of) s.h = 0;
+    // (a job it was begun as, and the paint, only with the count that goes with them)
+    if (s.of && (KIND[o.j] || o.j === 'nail' || o.j === 'paint')) s.j = o.j;
+    if (s.j === 'paint') { if (H.paints.some(function (p) { return p[0] === o.c; })) s.c = o.c; else s.j = '', s.of = 0; }
+    if (s.j === 'nail' || s.j === 'paint') { s.g = 0; s.m = {}; s.of = s.j === 'nail' ? H.nails : H.dabs; s.h = Math.min(s.h, s.of - 1); } else s.h = 0;
     return s;
   };
 

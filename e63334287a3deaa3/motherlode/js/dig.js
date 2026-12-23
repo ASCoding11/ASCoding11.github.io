@@ -8,8 +8,9 @@
  *   clean  the bone sits in a block of sand and mud (block). A brush follows the finger, never faster than D.DIG.clean.speed,
  *          and wears down what it passes over; hard lumps want taps (hit), and a glowing one blows everything round it clean.
  *          The block has seven bands; a band nearly clean falls clean, so nobody hunts for the last crumb.
- *   fit    the bone lies in seven pieces, some of them turned (turns): turn them, drag them home (turn, put). Which piece is
- *          which part of the drawing is up to digjobs.js.
+ *   fit    the bone lies in seven pieces, some of them turned (turns): turn them, drag them home (turn, put). Where it broke
+ *          is cuts and pieceAt, from the bone's drawing and its number in D.DIG.cuts. No two pieces of a bone look alike, and no
+ *          piece looks right in two ways round, so a piece only ever has one place: test.js compares all of them, shape by shape.
  * All three fill the same seven bits of the save. A save with tunnels in it is a bone being dug, whatever the letter says: that is
  * how a bone begun before the other two jobs existed ends the way it began.
  *
@@ -76,6 +77,26 @@
     for (i = G.bits - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); x = t[i]; t[i] = t[j]; t[j] = x; }
     return t;
   }
+  // Where bone n broke, on its picture of D.DIG.sheet (w x h; solid(i): is there bone at pixel i): six cuts, one after another. Each is
+  // a zigzag, a little askew, across the way piece k runs; what lies beyond it is piece 1, 2, ... 6. How far askew, how wide the
+  // zigzag and how much it cuts off comes from the bone's number in D.DIG.cuts. Measured from the middle of the picture.
+  function cuts(n, solid) {
+    var w = G.sheet.w, h = G.sheet.h, r = rnd(n * 1000 + G.cuts[n]), own = [[]], units = [G.bits], out = [], i, k;
+    for (i = 0; i < w * h; i++) if (solid(i)) own[0].push([i % w + 0.5 - w / 2, Math.floor(i / w) + 0.5 - h / 2]);
+    while (own.length < G.bits) {
+      for (k = 0, i = 1; i < units.length; i++) if (units[i] > units[k]) k = i;
+      var P = own[k], len = P.length, a = units[k] >> 1, mx = 0, my = 0, xx = 0, xy = 0, yy = 0;
+      P.forEach(function (p) { mx += p[0] / len; my += p[1] / len; }); P.forEach(function (p) { var x = p[0] - mx, y = p[1] - my; xx += x * x; xy += x * y; yy += y * y; });
+      var t = Math.atan2(2 * xy, xx - yy) / 2 + (r() - 0.5) * 0.9, c = { k: k, x: mx, y: my, u: Math.cos(t), v: Math.sin(t), tooth: 4 + r() * 5, phase: r() * 4, at: 0 };
+      c.at = P.map(function (p) { return side(c, p[0], p[1]); }).sort(function (u, v) { return u - v; })[Math.floor(len * (a / units[k] + (r() - 0.5) * 0.3))];
+      out.push(c); own.push(P.filter(function (p) { return side(c, p[0], p[1]) > 0; })); own[k] = P.filter(function (p) { return side(c, p[0], p[1]) <= 0; });
+      units.push(units[k] - a); units[k] = a;
+    }
+    return out;
+  }
+  function side(c, x, y) { var a = (x - c.x) * c.u + (y - c.y) * c.v, b = (y - c.y) * c.u - (x - c.x) * c.v; return a + Math.abs(((b / c.tooth + c.phase) % 4 + 4) % 4 - 2) * c.tooth * 0.6 - c.at; }
+  // which piece the point (x, y) of that picture belongs to
+  function pieceAt(list, x, y) { for (var i = 0, k = 0; i < list.length; i++) if (list[i].k === k && side(list[i], x, y) > 0) k = i + 1; return k; }
   function reach(t) {
     var seen = [], q = [G.start]; seen[G.start] = true;
     while (q.length) near(q.pop(), function (j) { if (!seen[j] && t[j] !== BOULDER) { seen[j] = true; q.push(j); } });
@@ -249,7 +270,7 @@
     if (s.b === (1 << G.bits) - 1) s.b = 0;
     return s;
   };
-  Dig.site = site; Dig.job = job; Dig.block = block; Dig.turns = turns; Dig.SAND = SAND; Dig.MUD = MUD; Dig.LUMP = LUMP; Dig.BLAST = BLAST; Dig.creature = creature; Dig.OPEN = OPEN; Dig.EARTH = EARTH; Dig.STONE = STONE; Dig.BOULDER = BOULDER; Dig.BANG = BANG;
+  Dig.site = site; Dig.job = job; Dig.block = block; Dig.turns = turns; Dig.cuts = cuts; Dig.pieceAt = pieceAt; Dig.SAND = SAND; Dig.MUD = MUD; Dig.LUMP = LUMP; Dig.BLAST = BLAST; Dig.creature = creature; Dig.OPEN = OPEN; Dig.EARTH = EARTH; Dig.STONE = STONE; Dig.BOULDER = BOULDER; Dig.BANG = BANG;
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Dig;
   else root.MLDig = Dig;
