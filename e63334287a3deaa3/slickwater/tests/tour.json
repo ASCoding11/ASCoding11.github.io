@@ -249,5 +249,10 @@
 {"area": "midtown east", "name": "The mansion on Madison at 37th", "at": [745, 1.7, 652, 38, 22]},
 {"area": "midtown east", "name": "The public baths on 54th", "at": [1590, 1.7, -728, 200, 14]},
 {"area": "midtown east", "name": "The Dutch-gabled stable on 38th", "at": [1143, 1.7, 562, 355, 10]},
+{"area": "chelsea", "name": "The skate bowls and the carousel, Pier 62", "at": [-1262, 10, 1905, 0, -15]},
+{"area": "chelsea", "name": "The old ships at Pier 66", "at": [-1460, 16, 1570, -10, -20]},
+{"area": "downtown", "name": "Pier 25: sand courts and mini golf", "at": [-140, 26, 4885, -5, -30]},
+{"area": "downtown", "name": "Pier 26, the tide deck", "at": [-300, 9, 4818, 45, -20]},
+{"area": "downtown", "name": "The Elevated Acre", "at": [1262, 12.2, 6276, 10, -4]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

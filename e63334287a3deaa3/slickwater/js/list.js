@@ -65,7 +65,8 @@
       city/parks/highline
       city/parks/central
       city/parks/memorial
-      city/parks/through`,
+      city/parks/through
+      city/parks/piers`,
 
     landmarks: `
       city/landmarks
