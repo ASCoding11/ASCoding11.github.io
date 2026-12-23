@@ -20,9 +20,9 @@
   var L = RP.Landmarks, S = L.style, PI = Math.PI, V = RP.Villages = {};
 
   // ------------------------------------------------------------------ materials they share
-  S('vBrick', { kind: 0, tex: 'brick', wall: '#8a4a38', rough: 0.9 }); S('vBrickD', { wall: '#6c3a2e' }, 'vBrick'); S('vBrickT', { tex: 'brickbuff', wall: '#a98f6c' }, 'vBrick'); S('vParty', { tex: 'brickold', wall: '#7d5a48' }, 'vBrick');
+  S('vBrick', { kind: 0, tex: 'brick', wall: '#7d584d', rough: 0.9 }); S('vBrickD', { wall: '#634842' }, 'vBrick'); S('vBrickT', { tex: 'brickbuff', wall: '#a98f6c' }, 'vBrick'); S('vParty', { tex: 'brickold', wall: '#7d5a48' }, 'vBrick');
   S('vRear', { kind: 1, bay: 3, fh: 3.8, w: 1.2, h: 2.1, sill: 0.8, py: 2, dep: 0.15, tex: 'brickold', wall: '#7d5a48', mu: '#5b5a55', bl: 0.5 });
-  S('vBrown', { kind: 0, tex: 'stone', wall: '#75503f', rough: 0.85 }); S('vLime', { kind: 0, tex: 'stone', wall: '#c4b9a3', rough: 0.8 }); S('vWhite', { kind: 0, tex: 'stucco', wall: '#d9d6cd', rough: 0.6, grit: 0.4 }); S('vCream', { wall: '#d3c8b0' }, 'vWhite');
+  S('vBrown', { kind: 0, tex: 'stone', wall: '#6d564c', rough: 0.85 }); S('vLime', { kind: 0, tex: 'stone', wall: '#c4b9a3', rough: 0.8 }); S('vWhite', { kind: 0, tex: 'stucco', wall: '#d9d6cd', rough: 0.6, grit: 0.4 }); S('vCream', { wall: '#d3c8b0' }, 'vWhite');
   S('vBlack', { kind: 0, tex: 'stucco', wall: '#1d1f20', rough: 0.45, grit: 0.3, metal: 0.1 }); S('vIron', { wall: '#2a2c2c' }, 'vBlack'); S('vGreen', { wall: '#22402f' }, 'vBlack'); S('vRed', { wall: '#8f2018', rough: 0.7 }, 'vBlack'); S('vSteel', { wall: '#9aa0a2', metal: 0.7, rough: 0.35 }, 'vBlack');
   S('vGold', { kind: 0, tex: 'stucco', wall: '#c8962f', metal: 0.75, rough: 0.32, grit: 0.2 }); S('vCopper', { kind: 0, tex: 'stucco', wall: '#6d9482', rough: 0.7, grit: 0.7 }); S('vSlate', { kind: 0, tex: 'tar', wall: '#4d5257', rough: 0.75, jw: 0.5, jh: 0.28 }); S('vTar', { kind: 0, tex: 'tar', wall: '#4a4845', rough: 0.95 }); S('vWood', { kind: 0, tex: 'planks', wall: '#6b4a30', rough: 0.7 });
   S('vDoor', { kind: 1, bay: 1.1, fh: 2.5, w: 0.98, h: 2.4, sill: 0.02, px: 1, py: 1, fr: 0.13, dep: 0.06, wall: '#2b2320', mu: '#33261d', tex: 'stucco', grit: 0.3, bl: 0, lit: 2.2, e: 0 }); S('vPane', { kind: 1, bay: 2, fh: 3, w: 1.96, h: 2.96, sill: 0.02, px: 1, py: 1, fr: 0.05, dep: 0.05, wall: '#26282a', mu: '#2c2e30', tex: 'stucco', grit: 0.2, bl: 0, lit: 3, e: 0 });
@@ -178,4 +178,20 @@
     var N = Math.max(2, Math.round((len - 0.4) / Math.max(0.9, bw / 2))); for (i = 0; i <= N; i++) { x = 0.2 + (len - 0.4) * i / N; m = i === 0 || i === N ? 0.2 : 0.1; V.slab(k, x - m, x + m, o.H - hc * (m > 0.15 ? 0.95 : 0.6), o.H - hc * 0.34, m > 0.15 ? 0.82 : 0.7, P, { under: true, top: false }); }
     return len;
   };
+})();
+(function () {
+  'use strict';
+  var V = RP.Villages, PI = Math.PI;
+  // a pointed arch for face(): middle, foot, width, height to the springing, how steep (1: as high as it is wide)
+  V.pointed = function (u, v, w, h, n, q) { q = q || 1; n = n || 5; var P = [u - w / 2, v, u + w / 2, v], i, a; for (i = 0; i <= n; i++) { a = i / n * PI / 3; P.push(u - w / 2 + Math.cos(a) * w, v + h + Math.sin(a) * w * q); } for (i = n - 1; i >= 0; i--) { a = i / n * PI / 3; P.push(u + w / 2 - Math.cos(a) * w, v + h + Math.sin(a) * w * q); } return P; };
+  // a window (or a door) of any outline laid on the wall at z
+  V.pane = function (k, P, z, s) { var r = [], u = 1e9, v = 1e9, i; for (i = 0; i < P.length; i += 2) { r.push([P[i], P[i + 1], z]); u = Math.min(u, P[i]); v = Math.min(v, P[i + 1]); } k.poly(r, s, { win: true, u: u, v: v, n: [0, 0, 1] }); return k; };
+  // its moulding, d out from the wall, t wide
+  V.hood = function (k, u, y, w, t, d, s, n, q) { var A = V.pointed(u, y, w, 0, n, q).slice(4), B = V.pointed(u, y, w + 2 * t, 0, n, q).slice(4), i; for (i = 0; i + 3 < A.length; i += 2) { k.quad([B[i], B[i + 1], d], [B[i + 2], B[i + 3], d], [A[i + 2], A[i + 3], d], [A[i], A[i + 1], d], s, { n: [0, 0, 1], plain: true }); var dx = B[i + 2] - B[i], dy = B[i + 3] - B[i + 1], l = Math.hypot(dx, dy) || 1; k.quad([B[i], B[i + 1], 0], [B[i + 2], B[i + 3], 0], [B[i + 2], B[i + 3], d], [B[i], B[i + 1], d], s, { n: [dy / l, -dx / l, 0], plain: true }); } return k; };
+  // stone bars in it: n lights with their own small arches, a ring or two in the head
+  V.tracery = function (k, u, y, w, h, n, d, s, t) { t = t || 0.12; var i, b = w / n, q; for (i = 1; i < n; i++) V.slab(k, u - w / 2 + i * b - t / 2, u - w / 2 + i * b + t / 2, y, y + h, d, s, { top: false }); for (i = 0; i < n; i++) V.hood(k, u - w / 2 + (i + 0.5) * b, y + h - b * 0.2, b - t, t * 0.7, d, s, 3, 1); if (n > 1) V.loop(k, u, y + h + w * 0.36, w * 0.17, t * 0.8, d, s, 10); return k; };
+  V.loop = function (k, x, y, r, t, d, s, n) { n = n || 12; for (var i = 0; i < n; i++) { var a = i * 2 * PI / n, b = (i + 1) * 2 * PI / n, c = function (a, r) { return [x + Math.cos(a) * r, y + Math.sin(a) * r, d]; }; k.quad(c(a, r), c(a, r + t), c(b, r + t), c(b, r), s, { n: [0, 0, 1], plain: true }); } return k; };
+  // a pinnacle · a cross
+  V.pinnacle = function (k, x, z, w, y0, y1, y2, s) { k.box(x, z, w, w, y0, y1, s, { plain: true }); k.lathe(x, z, [[w * 0.85, y1], [w * 0.85, y1 + w * 0.2], [w * 0.55, y1 + w * 0.5], [0, y2]], 4, s, { flat: true, a0: PI / 4 }); return k; };
+  V.cross = function (k, x, y, z, h, s, t) { t = t || h * 0.1; k.box(x, z, t, t, y, y + h, s, { plain: true }); k.box(x, z, h * 0.55, t, y + h * 0.6, y + h * 0.6 + t, s, { plain: true, under: true }); return k; };
 })();

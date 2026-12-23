@@ -1,3 +1,4 @@
+import subprocess
 """iron.json (iron.py) + our tiles -> js/city/landmarks/villagedata.js: the outline, height, storeys, bays and paint of every cast-iron front in SoHo,
 and for every V.cut(x, z, ...) in the villages' files the middle of the building that stands there (what RP.City.cut asks for).
 RUN IT AGAIN WHENEVER THE TILES CHANGE: a building's middle moves with its walls.   python3 -B build.py <iron.json>"""
@@ -21,10 +22,9 @@ def street(m, n):   # the street this side looks onto
 COL = {'488': 'cream'}
 def main():
     D = [o for o in json.load(open(sys.argv[1])) if o['tile'] and (o['mat'][:1] in (['Cast Iron'], ['Iron']))]; seen = {}; own = set()
-    src = '\n'.join(open(f).read() for f in glob.glob(J + 'village*.js') if 'data' not in f); MID = {}
-    for m in re.finditer(r'V\.cut\(([-\d., ]+)\)', src):
-        v = [float(x) for x in m.group(1).split(',')]
-        for x, z in zip(v[::2], v[1::2]):
+    MID = {}; v = json.loads(subprocess.check_output(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cuts.js')]))
+    if 1:
+        for x, z in v:
             q = [q for q in bld(x, z, 90) if any(len(p) > 2 and sg.Polygon(p).buffer(.05).contains(sg.Point(x, z)) for y, p in q[4])]
             if not q: print('NOTHING STANDS AT', x, z); continue
             q = q[0]; own.add(tuple(map(int, q[7]))); MID['%g,%g' % (x, z)] = [round(float(q[1][0]), 1), round(float(q[1][1]), 1)]
