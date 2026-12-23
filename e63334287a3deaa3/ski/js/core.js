@@ -37,7 +37,7 @@
   // ---------- the places, in the order you ski them ----------
   // grade: how steep; w: half the width; bk: how the sides rise; rd: 1 where they fall away instead; rough: bumps in the snow
   const PLACES = PF.PLACES = [
-    { id: 'ridge', n: 'Sunrise Ridge', len: 470, grade: 0.32, w: 25, bk: 0.34, rd: 1, rough: 0.6, ice: 0 },
+    { id: 'ridge', n: 'Sunrise Ridge', len: 470, grade: 0.34, w: 22, bk: 0.5, rd: 0.7, rough: 0.6, ice: 0 },
     { id: 'bowl', n: 'Powder Bowls', len: 640, grade: 0.36, w: 34, bk: 0.72, rd: 0, rough: 1.0, ice: 0 },
     { id: 'pines', n: 'Whisper Pines', len: 640, grade: 0.34, w: 27, bk: 0.42, rd: 0, rough: 0.8, ice: 0 },
     { id: 'lake', n: 'Glass Lake', len: 380, grade: 0.17, w: 34, bk: 0.4, rd: 0, rough: 0.05, ice: 1 },
@@ -59,11 +59,13 @@
     s: { L: 7, H: 1.75, w: 6.5, land: 74 }, m: { L: 10, H: 3.3, w: 7.5, land: 116 }, l: { L: 14, H: 5.0, w: 9, land: 160 }
   };
 
+  const FREE = PF.FREE = 160;
+
   class Mountain {
     constructor(seed, o) {
       this.seed = seed >>> 0; this.o = o || {}; this.r = rng(this.seed); this.n0 = (this.seed * 7919) & 0xffff;
-      this.Y = [0]; this.gr = [0.2]; this.C = [0]; this.W = [26]; this.L = [0];       // per metre: height, grade, centre, half width, the safe line
-      this.bk = [0.34]; this.rd = [1]; this.ro = [0]; this.ice = [0]; this.cv = [0];  // sides, ridge, bumps, ice, cave
+      this.Y = [0]; this.gr = [0.34]; this.C = [0]; this.W = [14]; this.L = [0];       // per metre: height, grade, centre, half width, the safe line
+      this.bk = [1.35]; this.rd = [0]; this.ro = [0]; this.ice = [0]; this.cv = [0];  // sides, ridge, bumps, ice, cave
       this.mods = []; this.places = []; this.feats = []; this.bf = []; this.solids = []; this.bs = []; this.zones = []; this.bells = [];
       this.end = 0; this.safe = 0; this.pi = -1; this.pEnd = 0; this.off = 0; this.offT = 0; this.kn = 0;
       const r = this.r; this.ph = [r() * TAU, r() * TAU, r() * TAU]; this.amp = [15 + r() * 9, 5 + r() * 4];
@@ -140,7 +142,8 @@
     }
     size(D, up) { const q = this.r() + (up || 0); return q < lerp(0.42, 0.12, D) ? 's' : q < lerp(0.93, 0.62, D) ? 'm' : 'l'; }
 
-    m_start(m, d0, D, pl) { this.lay(74, -0.06, 0, pl); this.lay(26, 0, 0, pl); m.free = 1; }
+    // the start: a steep chute between high sides, opening onto the ridge. Nothing to hit for the first FREE metres, however you steer
+    m_start(m, d0, D, pl) { this.lay(112, 0, 0, Object.assign({}, pl, { w: 14, bk: 1.35, rd: 0, rough: 0.6, grade: 0.52 })); this.lay(38, -0.02, 0, pl); m.free = 1; }
     m_kick(m, d0, D, pl) {
       const r = this.r, first = this.o.first && d0 < 700, sz = first ? 's' : this.size(D, pl.id === 'cave' ? -0.3 : 0), q = KICK[sz], off = first ? 0 : (r() - 0.5) * 22;
       this.lay(34 + q.L, -0.04, off, pl); const d = this.end; this.lay(12, -0.02, null, pl); this.lay(q.land - 34, sz === 's' ? 0.07 : 0.12, null, pl); this.lay(26, 0, null, pl);
@@ -223,8 +226,8 @@
     tryObj(x, d, pl, gap, bank) {
       const i = Math.round(d); if (i < 1 || i > this.end) return null; const D = this.diff(d), u = x - this.C[i], keep = lerp(5.4, 3.9, D);
       if (Math.abs(x - this.L[i]) < keep || this.blocked(x, d, 1.2) || this.near(x, d, gap * gap)) return null;
-      const r = this.r, id = pl.id, out = Math.abs(u) > this.W[i] + 1; let k = 't', s = lerp(0.72, 1.35, r()), R = 0.42, h = 7;
-      if (id === 'bowl' || id === 'ridge') { if (r() < (out ? 0.75 : 0.8)) k = 'k'; }
+      const r = this.r, id = pl.id, out = Math.abs(u) > this.W[i] + 1; if (d < FREE && Math.abs(u) < this.W[i] + 10.4) return null; let k = 't', s = lerp(0.72, 1.35, r()) * (d < FREE ? 1.4 : 1), R = 0.42, h = 7;
+      if (id === 'bowl' || id === 'ridge') { if (r() < (d < FREE ? 0.3 : out ? (id === 'ridge' ? 0.4 : 0.75) : 0.8)) k = 'k'; }
       else if (id === 'night') { if (r() < 0.18) k = 'k'; }
       else if (id === 'pines') { if (r() < 0.08) k = 'k'; }
       else if (id === 'lake') { k = out ? 't' : 'i'; }
@@ -240,8 +243,8 @@
         for (let i = Math.round(len * dens * 2.2); i > 0; i--) { const d = m.d0 + r() * len, j = Math.round(d); this.tryObj(this.C[j] + (r() * 2 - 1) * this.W[j], d, pl, id === 'pines' ? 5.5 : 8); }
       }
       // the sides: what makes each place look like itself
-      const side = { ridge: 0.05, bowl: 0.09, pines: 0.95, lake: 0.5, cave: 0.22, village: 0.38, night: 0.62 }[id];
-      for (let i = Math.round(len * side); i > 0; i--) { const d = m.d0 + r() * len, j = Math.round(d), sg = r() < 0.5 ? -1 : 1; this.tryObj(this.C[j] + sg * (this.W[j] + 1.5 + Math.pow(r(), 1.4) * (id === 'ridge' ? 9 : id === 'cave' ? 5 : 48)), d, pl, id === 'bowl' ? 7 : 3.4); }
+      const side = { ridge: 0.42, bowl: 0.09, pines: 0.95, lake: 0.5, cave: 0.22, village: 0.38, night: 0.62 }[id];
+      for (let i = Math.round(len * (m.free ? 1.7 : side)); i > 0; i--) { const d = m.d0 + r() * len, j = Math.round(d), sg = r() < 0.5 ? -1 : 1; this.tryObj(this.C[j] + sg * (this.W[j] + 1.5 + Math.pow(r(), 1.4) * (m.free ? 40 : id === 'ridge' ? 20 : id === 'cave' ? 5 : 48)), d, pl, id === 'bowl' ? 7 : 3.4); }
       if (id === 'village') for (let d = m.d0 + 9; d < m.d1 - 9; d += 19 + r() * 6) for (const sg of [-1, 1]) { // houses along the street
         const j = Math.round(d), x = this.C[j] + sg * (this.W[j] + 8 + r() * 5); if (r() < 0.8 && !this.blocked(x, d, 7)) { let ok = true; for (const o of this.near2(x, d, 8)) o.gone = 1; if (ok) this.solid({ k: 'c', x, d, s: lerp(0.9, 1.25, r()), R: 4.6, h: 9, y: this.height(x, d), a: sg * -0.12 + (r() - 0.5) * 0.3, v: r(), out: true, sg }); } }
       for (const b of this.bells) if (b.y == null) { const k = b.k, t0 = this.height(k.x, k.d) + k.H, sl = 1.8 * k.H / k.L - this.gr[Math.round(k.d)], v = Math.sqrt(1 / (1 + sl * sl)) * (pl.id === 'lake' ? 17 : 22), t = b.l / v; b.y = t0 + sl * b.l - G / 2 * t * t + 2.6 + 3.2 * t; }
@@ -340,7 +343,7 @@
   function land(S, gy, kind, f) {
     const M = S.M, fe = Math.abs(near(S.flip, TAU)), se = Math.abs(near(S.spin, PI)), big = S.air > 0.42 || Math.abs(S.flip) > 0.9 || Math.abs(S.spin) > 0.9;
     grad(M, S.x, S.d, gk); const vh = Math.hypot(S.vx, S.vd) || 1, dx = S.vx / vh, dd = S.vd / vh, m = gk.x * dx + gk.d * dd, q = Math.sqrt(1 + m * m), into = Math.max(0, vh * m - S.vy) / q;
-    if (big && (fe > P.CRASH_F || se > P.CRASH_S)) {
+    if (big && (fe > P.CRASH_F || (se > P.CRASH_S && S.d >= FREE))) { // sideways at the very start is only a wobble
       const left = near(S.flip, TAU), full = Math.abs(S.flip); S.y = gy; S.into = into;
       return fall(S, fe > P.CRASH_F ? (full > PI * 0.35 && Math.sign(left) === -Math.sign(S.flip) ? 'under' : 'over') : 'side');
     }
@@ -409,7 +412,7 @@
       if (!brake && S.v < 13) acc += (13 - S.v) * 0.6; // pushing off with the poles, so a slow patch never drags
       S.v = Math.max(4.5, S.v + acc * dt); S.v *= 1 - P.SKID * Math.abs(Math.sin(a)) * dt;
       S.va -= clamp(G * sd / Math.max(6, S.v), -1.6, 1.6) * 0.3 * dt;                                     // a side slope pulls you down it
-      const u = S.x - M.at(M.C, S.d), w = M.at(M.W, S.d), o = Math.abs(u) - w - 11; if (o > 0) { S.va -= Math.sign(u) * o * 0.3 * dt; S.h -= Math.sign(u) * o * 0.3 * dt; if (o > 9) S.x -= Math.sign(u) * (o - 9); }
+      const u = S.x - M.at(M.C, S.d), w = M.at(M.W, S.d), o = Math.abs(u) - w - (S.d < FREE ? 2 : 11); if (o > 0) { S.va -= Math.sign(u) * o * 0.3 * dt; S.h -= Math.sign(u) * o * 0.3 * dt; if (o > (S.d < FREE ? 5 : 9)) S.x -= Math.sign(u) * (o - (S.d < FREE ? 5 : 9)); }
       S.vh = S.v / q; S.vx = Math.sin(S.va) * S.vh; S.vd = Math.cos(S.va) * S.vh; const vy0 = S.v * m / q; S.vy = vy0;
       const wasK = M.surface(S.x, S.d) && M.sfK === 1 ? M.sfF : null;
       S.x += S.vx * dt; S.d += S.vd * dt;
@@ -430,7 +433,7 @@
     } else {
       // ---- in the air ----
       S.air += dt; const dr = 1 - 0.018 * dt; S.vx *= dr; S.vd *= dr; S.vy -= P.GA * dt; S.x += S.vx * dt; S.d += S.vd * dt; S.y += S.vy * dt; S.vh = Math.hypot(S.vx, S.vd); S.v = Math.hypot(S.vh, S.vy);
-      { const u = S.x - M.at(M.C, S.d), w = M.at(M.W, S.d), o = Math.abs(u) - w - 11; if (o > 0) { if (S.vx * u > 0) S.vx *= 1 - 2.5 * dt; S.vx -= Math.sign(u) * o * 0.9 * dt; if (o > 9) S.x -= Math.sign(u) * (o - 9); } }
+      { const u = S.x - M.at(M.C, S.d), w = M.at(M.W, S.d), o = Math.abs(u) - w - (S.d < FREE ? 2 : 11); if (o > 0) { if (S.vx * u > 0) S.vx *= 1 - 2.5 * dt; S.vx -= Math.sign(u) * o * 0.9 * dt; if (o > (S.d < FREE ? 5 : 9)) S.x -= Math.sign(u) * (o - (S.d < FREE ? 5 : 9)); } }
       if (up && S.lc >= 0 && S.air < 0.13 && S.popT > 0.3) { S.vy += P.POP + P.POP_LOAD * S.lc; S.popT = 0; S.ev.push({ t: 'lip' }); } // let go just after the lip: still counts
       if (S.n % 6 === 0 || S.landIn > 8) predict(S); S.landIn = S.ld.t; S.ld.t = Math.max(0, S.ld.t - dt);
       const tl = S.ld.t, grabbing = j && S.air > 0.2; if (S.kx && (ix * S.kx < 0.12 || tl + S.air > 1.05)) S.kx = 0; if (S.ky && iy * S.ky < 0.3) S.ky = 0; const jx = S.kx ? 0 : ix, jy = S.ky || (tl + S.air < 0.8 && Math.abs(S.flip) < 0.4) ? 0 : iy; // (no flip fits in a hop that short)

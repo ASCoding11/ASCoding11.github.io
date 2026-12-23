@@ -212,8 +212,8 @@
   PF.sky = function (q) {
     const u = std(); u.uNoise = U.uNoise; u.uCloud = U.uCloud; u.uStar = U.uStar; u.uAur = U.uAur; u.uDrift = f1(0); PF.skyU = u;
     const m = new T.Mesh(new T.SphereGeometry(4000, 40, 24), new T.ShaderMaterial({
-      uniforms: u, side: T.BackSide, depthWrite: false, depthTest: false, defines: { MED: q > 0 ? 1 : 0 },
-      vertexShader: 'varying vec3 vD; void main() { vD = position; gl_Position = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0); }',
+      uniforms: u, side: T.BackSide, depthWrite: false, defines: { MED: q > 0 ? 1 : 0 },
+      vertexShader: 'varying vec3 vD; void main() { vD = position; gl_Position = (projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0)).xyww; }',
       fragmentShader: COMMON + `
         uniform sampler2D uNoise; uniform float uCloud, uStar, uDrift; varying vec3 vD;
         float cl(vec2 p) { return texture2D(uNoise, p).r * 0.62 + texture2D(uNoise, p * 2.7 + 0.31).g * 0.38; }
@@ -245,7 +245,7 @@
           c += uSunC * (smoothstep(0.99925, 0.99965, s) * 2.6 * mix(1.0, 0.55, uStar)) * step(-0.02, d.y);
           gl_FragColor = vec4(finish(c), 1.0);
         }` }));
-    m.renderOrder = -10; m.frustumCulled = false; return m;
+    m.renderOrder = 20; /* last of the solid things, at the far end of the depth range: only the sky you can see is drawn */ m.frustumCulled = false; return m;
   };
 
   // ---------- far peaks: three rings of mountains standing in the cloud ----------
@@ -266,7 +266,7 @@
           void main() { vec3 N = normalize(vN); if (N.y < 0.0) N = -N; vec4 n = texture2D(uNoise, vP.xz * 0.0021 + vP.y * 0.0013), m = texture2D(uNoise, vec2(vP.x + vP.z, vP.y * 1.6) * 0.006); N = normalize(N + vec3(n.r - 0.5, 0.0, m.g - 0.5) * 0.7);
             float d = max(dot(N, uSun), 0.0), rk = smoothstep(0.70, 0.52, N.y + (m.r - 0.5) * 0.42 + (n.b - 0.5) * 0.16); vec3 alb = mix(vec3(0.88, 0.91, 0.96), vec3(0.16, 0.17, 0.22), rk * 0.9);
             vec3 c = alb * (uShade * 0.85 + uSunC * smoothstep(0.0, 0.75, d) * 0.62); vec3 dir = normalize(vP); float f = uHaze + (1.0 - uHaze) * smoothstep(70.0, -95.0, vP.y); f = mix(f, 1.0, smoothstep(-0.02, -0.085, dir.y));
-            gl_FragColor = vec4(finish(mix(c, skyCol(dir) , clamp(f, 0.0, 1.0))), 1.0); }` })); m.frustumCulled = false; m.renderOrder = -9 + li; g.add(m); mats.push(u);
+            gl_FragColor = vec4(finish(mix(c, skyCol(dir) , clamp(f, 0.0, 1.0))), 1.0); }` })); m.frustumCulled = false; m.renderOrder = 12 - li; g.add(m); mats.push(u);
     });
     g.userData.u = mats; return g;
   };
