@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.153.3', title: 'Spire, Turbo Trail and Escapade: blocky again', kind: 'fix',
+     tags: ['Spire', 'Turbo Trail', 'Escapade'], items: [
+      'The box people are back in all three games, with square heads, arms and legs.',
+      'Blocks, towers, desks and scenery are plain and chunky again too.',
+      'Your levels, times, hats and stars are just as you left them.']},
     {date: '2026-12-22', version: '2.153.2', title: 'Backrooms 1v1–4v4: blocky again', kind: 'fix',
      tags: ['Backrooms 1v1–4v4'], items: [
       'The box people are back: square hazmat suits, chunky guns and a square-headed Entity.',
