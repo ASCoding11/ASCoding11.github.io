@@ -72,4 +72,28 @@
       k.at(323, -315.45, PI); k.wall(35, 0, -35, 0, 0, 12.6, 'roLobby', { n: 30, fl: 3, e: 0 }); k.box(0, 0.1, 70, 0.4, 12.6, 13.8, 'roP', { plain: true }); k.at();
     }
   });
+
+  // ------------------------------------------------------------------ Fifth Avenue's west side, 46th to 47th: the whole front was taken down for a new tower. It is going up: core, slabs, nets, a crane
+  S('siConc', { kind: 0, tex: 'stucco', wall: '#a19d94', rough: 0.95 }); S('siPly', { kind: 0, tex: 'stucco', wall: '#24503d', rough: 0.85, grit: 0.6 }); S('siNet', { kind: 0, tex: 'stucco', wall: '#b8562a', rough: 0.95, grit: 0.3 }); S('siCrane', { kind: 0, tex: 'stucco', wall: '#c9a23a', rough: 0.6, grit: 0.4 });
+  S('siGlass', { kind: 1, bay: 1.6, fh: 4.4, w: 1.5, h: 4.1, sill: 0.15, n: 1, dep: 0.06, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: '#5b6266', mu: '#5b6266', metal: 0.5, bl: 0, e: 0 });
+  L.add('fifth46site', { x: 530, z: -127, near: 260, local: true, high: 105,
+    shell: function (k) {
+      var i, j, f, y; k.at(530, -127, 0); [[0, 29.4, 76, 0.2], [0, -29.4, 76, 0.2], [37.8, 0, 0.2, 58.6], [-37.8, 0, 0.2, 58.6]].forEach(function (b) { k.box(b[0], b[1], b[2], b[3], 0, 2.6, 'siPly'); });
+      for (f = 1; f < 13; f++) { y = f * 4.4; var w = f < 6 ? 64 : 44, x = f < 6 ? 0 : 10; k.box(x, 0, w, 46, y - 0.35, y, 'siConc', { under: true }); }
+      for (i = 0; i < 6; i++) for (j = 0; j < 4; j++) { var cx = -30 + i * 12, cz = -21 + j * 14; if (i < 5) k.box(cx, cz, 0.9, 0.9, 0, i < 2 ? 22 : 57, 'siConc'); else k.box(30.5, cz, 0.9, 0.9, 0, 57, 'siConc'); }
+      k.box(8, 0, 15, 12, 0, 65, 'siConc'); k.box(10, 0, 44.4, 46.4, 4.4, 17.6, 'siGlass');
+      for (f = 9; f < 13; f++) { y = f * 4.4; k.box(10, 23.05, 44, 0.06, y, y + 1.3, 'siNet'); k.box(10, -23.05, 44, 0.06, y, y + 1.3, 'siNet'); k.box(32.05, 0, 0.06, 46, y, y + 1.3, 'siNet'); k.box(-12.05, 0, 0.06, 46, y, y + 1.3, 'siNet'); }
+      // the crane: a mast beside the frame, a boom that leans
+      k.box(-18, -10, 1.9, 1.9, 0, 78, 'siCrane'); k.box(-18, -10, 3.4, 5, 78, 80.6, 'siCrane'); k.box(-18, -15.5, 2.8, 7, 78.4, 81, 'siConc'); k.tube([[-18, 80, -8.5], [-13.5, 104, 20]], 0.55, 4, 'siCrane'); k.tube([[-18, 80, -13], [-18, 89, -11]], 0.25, 4, 'siCrane'); k.tube([[-18, 89, -11], [-13.5, 104, 20]], 0.06, 3, 'siCrane'); k.tube([[-13.5, 104, 20], [-13.5, 62, 20]], 0.05, 3, 'siCrane'); k.box(-13.5, 20, 0.7, 0.7, 60.6, 62, 'siNet');
+      k.at(); k.solid(530, -127, 38, 29.6, 0, 3); k.solid(540, -127, 22, 23, 3, 53);
+    },
+    detail: function (k) {
+      var i, f, y; k.at(530, -127, 0);
+      for (i = 0; i <= 31; i++) [29.55, -29.55].forEach(function (z) { k.box(-37.9 + i * 2.445, z, 0.1, 0.1, 0, 2.75, 'siConc'); }); for (i = 0; i <= 24; i++) k.box(37.95, -29.3 + i * 2.44, 0.1, 0.1, 0, 2.75, 'siConc');
+      for (f = 5; f < 9; f++) { y = f * 4.4; [23, -23].forEach(function (z) { [0.55, 1.1].forEach(function (h) { k.box(10, z, 44, 0.05, y + h, y + h + 0.05, 'siCrane'); }); }); [0.55, 1.1].forEach(function (h) { k.box(32, 0, 0.05, 46, y + h, y + h + 0.05, 'siCrane'); }); }
+      // the hoist on the avenue's side, its cage; the shed over the sidewalk's gate; heaps of steel on the deck
+      for (y = 0; y < 56; y += 2.2) { k.box(33.4, 13, 0.1, 1.8, y, y + 0.1, 'siCrane'); } [12.1, 13.9].forEach(function (z) { k.box(33.4, z, 0.14, 0.14, 0, 57, 'siCrane'); }); k.box(34.4, 13, 1.7, 3, 26, 28.8, 'siNet'); k.box(37.95, -14, 0.14, 7, 0, 3.4, 'siConc'); k.box(38.05, -14, 0.1, 6.4, 0.2, 3.2, 'siCrane');
+      for (i = 0; i < 9; i++) { k.box(-22 + (i % 3) * 0.5, 8 + (i % 2) * 0.3, 0.3, 9, 22 + Math.floor(i / 3) * 0.32, 22.28 + Math.floor(i / 3) * 0.32, 'siNet'); } k.box(-25, -14, 6, 2.5, 22, 24.6, 'siPly'); k.box(20, -16, 2.4, 2.4, 52.8, 55, 'siConc');
+      for (i = 0; i < 36; i++) { var a = i % 12, m = Math.floor(i / 12); k.box(a < 6 ? 1 + a * 2.8 : 1 + (a - 6) * 2.8, a < 6 ? 5.6 : -5.6, 0.06, 0.06, 65, 66.6, 'siNet'); if (m) break; }
+    } });
 })();

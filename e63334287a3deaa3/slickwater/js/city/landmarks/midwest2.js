@@ -113,20 +113,26 @@
   });
 
   // ------------------------------------------------------------------ Carnegie Hall, Seventh and 57th (1891): narrow brown brick and terracotta, five arches
+  S('carnG', { kind: 5, bay: 5.2, fh: 8.4, w: 3.2, h: 6.2, sill: 0.7, n: 1, mw: 0.3, dep: 0.5, px: 2, py: 3, tex: 'brickbuff', wall: '#86695a', mu: '#3a2c22', bl: 0, e: 1.6, grit: 0.8 });   // (LP-0278: reddish brown Roman brick, band courses, arches, pilasters, terracotta)
   S('carn', { kind: 5, bay: 5.2, fh: 6.4, w: 2.6, h: 4.6, sill: 0.8, n: 2, mw: 0.5, dep: 0.45, px: 2, py: 3, tex: 'brickbuff', wall: '#86695a', mu: '#4b3a2d', bl: 0.2, e: 1.6, grit: 0.8 }); S('carnS', { kind: 1, bay: 3.4, fh: 4, w: 1.4, h: 2.3, n: 1 }, 'carn'); S('carnP', { kind: 0 }, 'carn'); S('carnT', { kind: 0, tex: 'stucco', wall: '#8f6d5a', rough: 0.8, grit: 0.7 });
   var CP = [[0, 0], [0.3, 0.2], [0.5, 0.8], [1.1, 1.1], [1.1, 1.6], [0, 1.9]];
   L.add('carnegie', {
     x: 33, z: -922, near: 190, local: true, cut: [[33.8, -906.6, 3]],
     shell: function (k) {
-      var A = rect(11.8, -951.3, 57.7, -905.5), B = rect(11.8, -905.5, 50.8, -889.8); k.flood = ['#ffd9a0', 0.9, 0.3, 0, 36]; k.prism(A, 0, 8.4, 'carnP', { plain: true }); k.prism(A, 8.4, 21.6, 'carn', { fl: 2 }); k.prism(A, 21.6, 30, 'carnS', { t: 0.4 }); [8.2, 21.4].forEach(function (y) { k.cornice(A, y, [[0, 0], [0.3, 0.2], [0.5, 0.6], [0, 0.9]], 'carnT'); }); k.cornice(A, 29.4, CP, 'carnT'); k.flood = null;
+      var A = rect(11.8, -951.3, 57.7, -905.5), B = rect(11.8, -905.5, 50.8, -889.8); k.flood = ['#ffd9a0', 0.9, 0.3, 0, 36]; k.prism(A, 0, 8.4, 'carnG', { fl: 1 }); k.prism(A, 8.4, 21.6, 'carn', { fl: 2 }); k.prism(A, 21.6, 30, 'carnS', { t: 0.4 }); [8.2, 21.4].forEach(function (y) { k.cornice(A, y, [[0, 0], [0.3, 0.2], [0.5, 0.6], [0, 0.9]], 'carnT'); }); k.cornice(A, 29.4, CP, 'carnT'); k.flood = null;
       // the roof storey, sloping, with its dormers; the studios behind are taller
-      k.cornice(A, 31.2, [[0, 0], [-1.6, 5.2], [-3, 5.4]], 'slate'); k.cap(L.grow(A, -2.9), 36.5, 'gravel'); for (var i = 0; i < 7; i++) k.box(17 + i * 6, -950.4, 2, 2.4, 31.2, 35, 'carnS', { plain: true }); k.prism(rect(17, -939, 45, -907), 36.5, 41, 'carnP', { top: 'gravel' }); k.prism(B, 0, 56, 'carnS', { t: 1.4, b: 1, top: 'gravel' }); k.cornice(B, 54.6, CP, 'carnT'); k.prism(rect(45.4, -951.2, 57.7, -905.5), 36.4, 52, 'carnS', { t: 1, top: 'gravel' });
+      k.cornice(A, 31.2, [[0, 0], [-1.6, 5.2], [-3, 5.4]], 'slate'); k.cap(L.grow(A, -2.9), 36.5, 'gravel'); for (var i = 0; i < 7; i++) k.box(17 + i * 6, -950.4, 2, 2.4, 31.2, 35, 'carnS', { plain: true }); k.prism(rect(17, -939, 45, -907), 36.5, 41, 'carnP', { top: 'gravel' }); k.prism(B, 0, 8.4, 'carnG', { fl: 1 }); k.cornice(B, 8.2, [[0, 0], [0.3, 0.2], [0.5, 0.6], [0, 0.9]], 'carnT'); k.prism(B, 8.4, 56, 'carnS', { t: 1.4, b: 1, top: 'gravel' }); k.cornice(B, 54.6, CP, 'carnT'); k.prism(rect(45.4, -951.2, 57.7, -905.5), 36.4, 52, 'carnS', { t: 1, top: 'gravel' });
       ground(k, [11.8, -951.3, 57.7, -889.8], 36);
     },
     detail: function (k) {
-      k.at(34.7, -951.3, PI); k.flood = ['#ffd9a0', 0.9, 0.3, 0, 36]; var H = [], i; for (i = -2; i < 3; i++) H.push(k.arch(22.9 + i * 5.6, 0, 3.7, 3.8, 10)); k.face(-22.9, 0, 22.9, 0, 0, [0, 0, 45.8, 0, 45.8, 8, 0, 8], H, 'carnP', { off: 0.7, deep: -0.15, fill: 'winBig' }); H = []; for (i = -2; i < 3; i++) H.push(k.arch(22.9 + i * 5.6, 1.5, 3.4, 7.8, 10)); k.face(-22.9, 0, 22.9, 0, 9, [0, 0, 45.8, 0, 45.8, 12.2, 0, 12.2], H, 'carnP', { off: 0.45, deep: -0.12, fill: 'winBig' });
+      k.at(34.7, -951.3, PI); k.flood = ['#ffd9a0', 0.9, 0.3, 0, 36]; var H = [], i; for (i = -2; i < 3; i++) H.push(k.arch(22.9 + i * 5.6, 0, 3.7, 3.8, 10)); [4.4, 41.4].forEach(function (x) { H.push(k.arch(x, 0.8, 3.2, 3.6, 10)); }); k.face(-22.9, 0, 22.9, 0, 0, [0, 0, 45.8, 0, 45.8, 8, 0, 8], H, 'carnP', { off: 0.7, deep: -0.15, fill: 'winBig' }); H = []; for (i = -2; i < 3; i++) H.push(k.arch(22.9 + i * 5.6, 1.5, 3.4, 7.8, 10)); [3.2, 5.6, 40.2, 42.6].forEach(function (x) { H.push(k.arch(x, 1.2, 1.25, 2.9, 8)); H.push(k.arch(x, 7, 1.25, 2.9, 8)); }); k.face(-22.9, 0, 22.9, 0, 9, [0, 0, 45.8, 0, 45.8, 12.2, 0, 12.2], H, 'carnP', { off: 0.45, deep: -0.12, fill: 'winBig' });
       for (i = -2; i < 4; i++) { k.box(i * 5.6 - 2.8, 0.85, 0.9, 0.5, 9, 20.4, 'carnT', { plain: true }); k.box(i * 5.6 - 2.8, 0.9, 1.3, 0.8, 19.4, 20.4, 'carnT', { plain: true }); } for (i = -2; i < 3; i++) k.quad([i * 5.6 - 1.4, 0.05, 0.2], [i * 5.6 + 1.4, 0.05, 0.2], [i * 5.6 + 1.4, 2.8, 0.2], [i * 5.6 - 1.4, 2.8, 0.2], 'door');
       k.flood = null; k.box(0, 2.6, 17, 3.8, 4.5, 5.1, 'bronze', { under: true }); for (i = -5; i < 6; i++) k.box(i * 1.5, 2.6, 0.5, 2.8, 4.44, 4.5, 'glow', { under: true }); [-15, -7, 7, 15].forEach(function (x) { k.flagpole(x, 21, 0.6, 5, 0.9); });
+      // the long side on Seventh and the corner: band courses below, terracotta pilasters between the pairs of windows, a rail over the ground floor
+      [[34.7, -951.3, PI, 22.9, 0.8, [-22.2, -15, 15, 22.2]], [11.8, -928.4, -PI / 2, 22.9, 0.1, [-22.3, -15.97, -10.65, -5.32, 0, 5.32, 10.65, 15.97, 22.3]], [57.7, -928.4, PI / 2, 22.9, 0.1, [-22.4]]].forEach(function (f) {
+        k.at(f[0], f[1], f[2]); f[5].forEach(function (x) { k.box(x, f[4], 0.95, 0.44, 9.3, 20.2, 'carnT', { plain: true }); k.box(x, f[4] + 0.05, 1.35, 0.66, 20.2, 21.2, 'carnT', { plain: true }); k.box(x, f[4] + 0.05, 1.3, 0.6, 9.2, 10, 'carnT', { plain: true }); });
+        if (f[2] === PI) return; [0.35, 7.3].forEach(function (y) { k.box(0, 0.06, 2 * f[3], 0.24, y, y + 0.3, 'carnT', { plain: true }); }); k.box(0, 0.08, 2 * f[3], 0.3, 14.7, 15.1, 'carnT', { plain: true });
+      });
     }
   });
   // its tower (1990): one slim slab of ochre brick beside another, banded, a dark comb of a cornice right at the top

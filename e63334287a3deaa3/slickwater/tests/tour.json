@@ -369,5 +369,9 @@
 {"area": "chelsea", "name": "The professors' houses on 20th Street", "at": [-668, 1.7, 1995, 40, 12]},
 {"area": "chelsea", "name": "The brick block on Sixth at 22nd", "at": [268, 1.7, 1775, 125, 14]},
 {"area": "chelsea", "name": "443 Broadway, balustrade and urns", "at": [882, 1.7, 4288, 275, 18]},
+{"area": "midtown west", "name": "Carnegie Hall from across Seventh", "at": [-14, 1.7, -975, 140, 12]},
+{"area": "midtown west", "name": "Fifth and 47th, the tower going up", "at": [592, 1.7, -172, 245, 14]},
+{"area": "midtown west", "name": "Eighth and 42nd, the northwest corner", "at": [-262, 1.7, 250, 300, 14]},
+{"area": "midtown west", "name": "Seventh and 50th, the northwest corner", "at": [8, 1.7, -385, 310, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
