@@ -249,6 +249,12 @@
       scan(M.chars); scan(M.animals);
       if (best) { const ty = best.isAnimal ? best.J.sh.y : best.J.chest.y; inp.yaw = Math.atan2(best.pos.x - me.pos.x, best.pos.z - me.pos.z); inp.pitch = clamp(Math.atan2(ty - (me.pos.y + 1.3), Math.max(0.6, bd)), -1, 1); }
     }
+    // a boar or a wolf right in front stands lower than a level swing: the blow goes down to it, whoever aims it
+    if (me.item !== 'bow' && !me.climb && (inp.pitch > -1.1) && (mouseL || tc.atk || edge.attack || edge.heavy || me.act.type === 'attack')) for (const o of M.animals) {
+      if (!o.alive || o.hidden || o.kind === 'deer') continue;
+      const dx = o.pos.x - me.pos.x, dz = o.pos.z - me.pos.z, d = Math.hypot(dx, dz);
+      if (d < 2.3 && Math.abs(HK.angDiff(Math.atan2(dx, dz), inp.yaw)) < 0.9) inp.pitch = Math.min(inp.pitch, clamp(-1.1 + (d - 0.9) * 0.45, -1.1, -0.45) + clamp(o.pos.y - me.pos.y, -0.4, 0.8) * 0.6);
+    }
     inp.sprint = (wRun && !!keys.KeyW) || (tc.run && tc.mz > 0.6);
     inp.crouch = !!(keys.KeyC || keys.ControlLeft) || tc.crouch;
     // the guard (a bow: aim) on Shift as well as the right button, so it can be held on a laptop's trackpad
