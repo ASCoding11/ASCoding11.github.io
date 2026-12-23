@@ -251,5 +251,8 @@
 {"area": "midtown east", "name": "The Dutch-gabled stable on 38th", "at": [1143, 1.7, 562, 355, 10]},
 {"area": "midtown east", "name": "Grand Central from 42nd and Park", "at": [866, 1.7, 250, 28, 22]},
 {"area": "midtown east", "name": "Grand Central and the Chrysler, from Vanderbilt", "at": [832, 1.7, 240, 60, 18]},
+{"area": "midtown east", "name": "Amster Yard", "at": [1277, 1.7, -321, 0, 14]},
+{"area": "midtown east", "name": "Amster Yard, the court", "at": [1274, 1.7, -360, 165, 14]},
+{"area": "midtown east", "name": "The Shelton, 49th and Lexington", "at": [1048, 1.7, -330, 140, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
