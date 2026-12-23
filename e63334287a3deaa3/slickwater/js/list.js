@@ -27,7 +27,7 @@
 
     action: 'gunmodels weapons items fx scars combat player camera ai switch es/action',
 
-    life: 'traffic',
+    life: 'traffic peds police events es/life',
 
     rooms: 'rooms rooms/rob rooms/garage rooms/diner rooms/deli rooms/jewel es/rooms',
 
