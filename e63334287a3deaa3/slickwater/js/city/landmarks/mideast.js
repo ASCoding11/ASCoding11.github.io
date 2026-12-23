@@ -22,7 +22,7 @@
       var a = t[0], b = t[1], q, s, w; if (o.to && b > o.to + 0.1 || o.from && b <= o.from) return; if (o.from) a = Math.max(a, o.from);
       q = typeof style === 'function' ? style(a, b, i, t) : style; if (!q) return; s = q instanceof Array ? q[0] : q; w = q instanceof Array ? q[1] : null; w = Object.assign({ t: Math.min(1.2, (b - a) * 0.15) }, w || {});
       k.prism(t[2], a, b, s, w); (t[3] || []).forEach(function (h) { var H = L.wound(h), n = H.length / 2, j; for (j = 0; j < n; j++) { var m = (j + 1) % n; k.wall(H[m * 2], H[m * 2 + 1], H[j * 2], H[j * 2 + 1], a, b, s, w); } });
-      k.cap(L.wound(t[2]), b, o.roof || 'gravel', { holes: t[3] }); if (o.par) k.parapet(L.wound(t[2]), b, o.ph || 1, o.par);
+      k.cap(L.wound(t[2]), b, o.roof || 'gravel', { holes: t[3] }); if (o.par) { if (o.thin && t[2].length > 12) k.cornice(L.wound(t[2]), b, [[0.02, 0], [0.02, o.ph || 1], [-0.4, o.ph || 1]], o.par); else k.parapet(L.wound(t[2]), b, o.ph || 1, o.par); }   // thin: without its inner side, for heads with many corners
     });
   };
   // an outline cut into boxes: strips along x, each as wide as the outline stays the same
@@ -149,7 +149,7 @@
   L.add('waldorf', {
     x: 976, z: -364, near: 220, high: 70, cut: [[978.4, -365.1, 3]],
     shell: function (k) {
-      E.stack(k, D.waldorf, function (a, b) { return a < 1 ? ['walB', { b: 6.4, t: 2 }] : a > 154 ? null : a > 72 ? 'walT' : 'wal'; }, { par: 'walP', ph: 1.2 }); var P = D.waldorf[0][2];
+      E.stack(k, D.waldorf, function (a, b) { return a < 1 ? ['walB', { b: 6.4, t: 2 }] : a > 154 ? null : a > 72 ? 'walT' : 'wal'; }, { par: 'walP', ph: 1.2, thin: 1 }); var P = D.waldorf[0][2];
       k.cornice(P, 28.4, [[0, 0], [0.35, 0.3], [0.35, 1.2], [0, 1.5]], 'walP'); k.cornice(P, 6, [[0, 0], [0.3, 0.15], [0.3, 0.7], [0, 0.9]], 'walP');
       // the ridge between the towers, then the towers' heads
       k.prism(E.R(957.2, -387.6, 995.9, -368.8), 155.7, 162, 'walT'); k.cap(E.R(957.2, -387.6, 995.9, -368.8), 162, 'gravel');
@@ -298,16 +298,14 @@
   // (each: where the grass begins and ends, its west and east edge; from the City's own outlines)
   var BEDS = [[-160.9, -91.8, 891, 896.8], [-240.1, -171.4, 890.9, 896.7], [-320.3, -250.8, 890.9, 896.4], [-399, -330.6, 891.1, 896.2], [-478.7, -410.2, 891, 896.8], [-558.4, -489.5, 890.8, 896.5], [-637.9, -569.5, 890.8, 896.6], [-717.5, -648.8, 890.7, 896.7], [-797.1, -728.6, 890.8, 896.6], [-876.7, -807.6, 890.7, 896.7], [-957.9, -887.5, 890.8, 896.4], [-1047.3, -976.9, 890.2, 896.8], [-1126.8, -1059.2, 890.2, 896.9]], TULIP = ['blooms', 'bloomsY', 'bloomsP'];
   S('bloomsP', { wall: '#a8527f' }, 'blooms');
-  [[0, 4], [4, 7], [7, 10], [10, 13]].forEach(function (g, j) {
-    var B = BEDS.slice(g[0], g[1]); L.add('parkFlowers' + j, {
-      x: 894, z: (B[0][1] + B[B.length - 1][0]) / 2, near: 300, local: true, detail: B.map(function (b, n) {
-        return function (k) {
-          var M = RP.M.rng(700 + j * 10 + n), xm = (b[2] + b[3]) / 2, s0 = TULIP[(j + n) % 3], s1 = TULIP[(j + n + 1) % 3]; [[b[2] + 0.95, s0], [b[3] - 0.95, s0]].forEach(function (c) {
-            var a = b[0] + 11, e = b[1] - 11; k.box(c[0], (a + e) / 2, 1.2, e - a, 0.1, 0.24, 'soil', { plain: true });
-            for (var z = a + 0.6; z < e; z += 1.15) { var h = 0.48 + M() * 0.2, x = c[0] + (M() - 0.5) * 0.2; k.lathe(x, z, [[0.6, 0.2], [0.58, h * 0.6]], 6, 'hedge'); k.lathe(x, z, [[0.58, h * 0.6], [0.5, h * 0.85], [0, h]], 6, c[1]); } });
-          // both ends: a hedge round a mound of flowers, where you see it from the crossing
-          [[b[0] + 1.5, 1], [b[1] - 1.5, -1]].forEach(function (c) { var z = c[0] + c[1] * 4; k.lathe(xm, z, [[2.45, 0.1], [2.45, 0.62], [2.05, 0.7], [2.0, 0.3]], 18, 'hedge'); k.lathe(xm, z, [[2, 0.3], [1.7, 0.75], [0.9, 1.05], [0.85, 0.95]], 14, s1); k.lathe(xm, z, [[0.95, 0.9], [0.8, 1.35], [0, 1.6]], 10, s0); });
-        };
-      }) });
+  BEDS.forEach(function (b, n) {
+    L.add('parkFlowers' + n, { x: 894, z: (b[0] + b[1]) / 2, near: 260, local: true, shell: function () {}, detail: function (k) {
+      var M = RP.M.rng(700 + n), xm = (b[2] + b[3]) / 2, s0 = TULIP[n % 3], s1 = TULIP[(n + 1) % 3], a = b[0] + 11, e = b[1] - 11;
+      [b[2] + 0.95, b[3] - 0.95].forEach(function (c) {
+        k.box(c, (a + e) / 2, 1.2, e - a, 0.1, 0.24, 'soil', { plain: true });
+        for (var z = a + 0.6; z < e; z += 1.15) { var h = 0.48 + M() * 0.2, x = c + (M() - 0.5) * 0.2; k.lathe(x, z, [[0.6, 0.2], [0.58, h * 0.6]], 6, 'hedge'); k.lathe(x, z, [[0.58, h * 0.6], [0.5, h * 0.85], [0, h]], 6, s0); } });
+      // both ends: a hedge round a mound of flowers, where you see it from the crossing
+      [[b[0] + 1.5, 1], [b[1] - 1.5, -1]].forEach(function (c) { var z = c[0] + c[1] * 4; k.lathe(xm, z, [[2.45, 0.1], [2.45, 0.62], [2.05, 0.7], [2.0, 0.3]], 18, 'hedge'); k.lathe(xm, z, [[2, 0.3], [1.7, 0.75], [0.9, 1.05], [0.85, 0.95]], 14, s1); k.lathe(xm, z, [[0.95, 0.9], [0.8, 1.35], [0, 1.6]], 10, s0); });
+    } });
   });
 })();

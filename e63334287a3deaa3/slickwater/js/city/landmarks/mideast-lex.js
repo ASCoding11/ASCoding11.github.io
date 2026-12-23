@@ -11,17 +11,18 @@
   // ------------------------------------------------------------------ 570 Lexington (1931): orange brick, a crown of stone lightning
   S('ge', { kind: 1, bay: 2.35, fh: 3.65, w: 1.1, h: 2.2, sill: 0.8, n: 1, span: 1, dep: 0.35, px: 1, py: 2, tex: 'brick', wall: '#9d6f55', sp: '#6d5247', mu: '#4a423b', bl: 0.4, e: 0.3 }); S('geP', { kind: 0 }, 'ge'); S('geS', { kind: 0, tex: 'stone', wall: '#a88f7b', rough: 0.7 }); S('geG', { kind: 0, tex: 'stucco', wall: '#a8874e', metal: 0.6, rough: 0.35 });
   L.add('lex570', {
-    x: 1012, z: -458, near: 200, high: 60, cut: [[1020.3, -460.8, 4]],
+    x: 1012, z: -458, near: 400, high: 60, cut: [[1020.3, -460.8, 4]],
     shell: function (k) {
-      var T = D.lex570, n = T.length, i, j; E.stack(k, T, function (a) { return a < 1 ? ['ge', { b: 5 }] : 'ge'; }, { par: 'geS', ph: 1.5 }); k.prism(L.grow(L.wound(T[0][2]), 0.06), 0, 5, 'greenMarble');
+      var T = D.lex570, n = T.length, i, j; E.stack(k, T, function (a) { return a < 1 ? ['ge', { b: 5 }] : 'ge'; }, { par: 'geS', ph: 1.5, thin: 1 }); k.prism(L.grow(L.wound(T[0][2]), 0.06), 0, 5, 'greenMarble');
       // spikes on every setback corner
       for (i = 1; i < n - 1; i++) { var P = L.wound(T[i][2]); for (j = 0; j < P.length; j += 4) k.lathe(P[j], P[j + 1], [[0.55, T[i][1] - 1], [0.55, T[i][1] + 2], [0, T[i][1] + 3.6]], 4, 'geS', { flat: true, turn: PI / 4 }); }
       // the crown: an open lace of stone round the head, forked rays and points
       var A = T[n - 1][2], y = 176, m = A.length / 2; k.flood = ['#ffc987', 1.3, 1.4, 166, 200]; for (i = 0; i < m; i++) { var a = [A[i * 2], A[i * 2 + 1]], b = [A[(i + 1) % m * 2], A[(i + 1) % m * 2 + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), q = Math.max(1, Math.round(l / 3.9)); k.tube([[a[0], 160, a[1]], [a[0], 192, a[1]]], 0.5, 5, 'geS'); k.lathe(a[0], a[1], [[0.7, 192], [0.6, 195], [0, 200]], 5, 'geS');
-        for (j = 0; j < q; j++) { var at = function (f, h, o) { var u = (j + f) / q, nx = (b[1] - a[1]) / l * (o || 0), nz = -(b[0] - a[0]) / l * (o || 0); return [a[0] + (b[0] - a[0]) * u + nx, h, a[1] + (b[1] - a[1]) * u + nz]; }; if (j) { k.tube([at(0, 164), at(0, 188)], 0.3, 4, 'geS'); } k.tube([at(0, 182), at(0.25, 187), at(0.5, 189.4), at(0.75, 187), at(1, 182)], 0.24, 4, 'geS'); k.tube([at(0.5, 189.4), at(0.5, 197)], [0.3, 0.05], 4, 'geG'); k.tube([at(0.5, 178), at(0.2, 183.4), at(0.34, 184), at(0, 189)], 0.14, 4, 'geG'); k.tube([at(0.5, 178), at(0.8, 183.4), at(0.66, 184), at(1, 189)], 0.14, 4, 'geG'); } }
+        for (j = 0; j < q; j++) { var at = function (f, h, o) { var u = (j + f) / q, nx = (b[1] - a[1]) / l * (o || 0), nz = -(b[0] - a[0]) / l * (o || 0); return [a[0] + (b[0] - a[0]) * u + nx, h, a[1] + (b[1] - a[1]) * u + nz]; }; if (j) { k.tube([at(0, 164), at(0, 188)], 0.3, 4, 'geS'); } k.tube([at(0, 182), at(0.25, 187), at(0.5, 189.4), at(0.75, 187), at(1, 182)], 0.24, 4, 'geS'); k.tube([at(0.5, 189.4), at(0.5, 197)], [0.3, 0.05], 4, 'geG'); } }
       k.flood = null; k.prism(L.grow(L.wound(A), -2.2), 182, 189, 'geP'); k.cap(L.grow(L.wound(A), -2.2), 189, 'gravel'); E.solid(k, T, 160);
     },
     detail: function (k) {
+      var T = D.lex570, A = T[T.length - 1][2], m = A.length / 2, i, j; k.flood = ['#ffc987', 1.3, 1.4, 166, 200]; for (i = 0; i < m; i++) { var a = [A[i * 2], A[i * 2 + 1]], b = [A[(i + 1) % m * 2], A[(i + 1) % m * 2 + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), q = Math.max(1, Math.round(l / 3.9)), at = function (f, h) { var u = (j + f) / q; return [a[0] + (b[0] - a[0]) * u, h, a[1] + (b[1] - a[1]) * u]; }; for (j = 0; j < q; j++) { k.tube([at(0.5, 178), at(0.2, 183.4), at(0.34, 184), at(0, 189)], 0.14, 4, 'geG'); k.tube([at(0.5, 178), at(0.8, 183.4), at(0.66, 184), at(1, 189)], 0.14, 4, 'geG'); } } k.flood = null;
       E.front(k, 'e', 1038.4, -456); shops(k, -15, -4, 5, 4.6); shops(k, 4, 14, 5, 4.6); E.pane(k, -2.4, 2.4, 0.1, 6.4, 0.1, 'walGr'); E.doors(k, 0, 4.4, 3.2, 'door', 0.12);
       // the clock on the corner: a round face in a sunburst, two arms holding lightning over it
       k.at(1038, -474, 3 * PI / 4); E.disc(k, 0, 13, 0.6, 1.5, 'geG'); E.disc(k, 0, 13, 0.7, 1.15, 'clockface'); E.hands(k, 0, 13, 0.74, 1.1); for (var i = 0; i < 12; i++) { var a = i * PI / 6; k.tube([[Math.cos(a) * 1.5, 13 + Math.sin(a) * 1.5, 0.55], [Math.cos(a) * 2.2, 13 + Math.sin(a) * 2.2, 0.5]], [0.13, 0.02], 4, 'geG'); } [-1, 1].forEach(function (s) { k.tube([[s * 2.2, 11, 0.2], [s * 2.4, 14.6, 0.5], [s * 0.9, 16.4, 0.7]], [0.2, 0.17, 0.12], 6, 'geS'); k.tube([[s * 0.9, 16.4, 0.7], [s * 0.4, 17, 0.8], [s * 0.7, 17.3, 0.8], [s * 0.1, 18.2, 0.8]], 0.07, 4, 'geG'); });
@@ -55,7 +56,7 @@
   S('syn', { kind: 0, tex: 'stone', wall: '#7d6452', rough: 0.8 }); S('synL', { wall: '#b9a88d' }, 'syn'); S('synW', { kind: 5, bay: 4.4, fh: 11, w: 1.8, h: 7.4, sill: 1.8, n: 1, dep: 0.4, px: 1, py: 4, tex: 'stone', wall: '#87705c', mu: '#c6a55c', jw: 0, jh: 1.1, bl: 0, e: 1.4, lit: 2, gl: '#b8a27c' }); S('synD', { kind: 0, tex: 'stucco', wall: '#5f8f80', rough: 0.5 }); S('synT', { kind: 0, tex: 'stucco', wall: '#8d4a35', rough: 0.4 }); S('synB', { wall: '#34507f' }, 'synT');
   function horseshoe(w, h, n) { var P = [[-w * 0.42, 0]], i; for (i = 0; i <= n; i++) { var a = -0.55 + (PI + 1.1) * (1 - i / n); P.push([Math.cos(a) * w / 2, h + Math.sin(a) * w / 2]); } P.push([w * 0.42, 0]); return P; }
   L.add('synagogue', {
-    x: 1016, z: -777.5, near: 190, local: true, cut: [[1024.3, -776.8, 4]],
+    x: 1025, z: -777.5, near: 190, local: true, cut: [[1024.3, -776.8, 4]],
     shell: function (k) {
       var x0 = 996, x1 = 1034, z0 = -792.2, z1 = -763, zm = -777.6, i, s; k.prism(R(x0, z0, x1, z1), 0, 13, 'synW', { fl: 1, sides: [0, 2, 3] }); k.poly([[x0, 13, z0], [x1, 13, z0], [x1, 16, z0 + 5.4], [x0, 16, z0 + 5.4]].reverse(), 'slate'); k.poly([[x0, 13, z1], [x1, 13, z1], [x1, 16, z1 - 5.4], [x0, 16, z1 - 5.4]], 'slate'); k.wall(x0, z0 + 5.4, x1, z0 + 5.4, 16, 20, 'synL'); k.wall(x1, z1 - 5.4, x0, z1 - 5.4, 16, 20, 'synL'); k.at(0, zm, 0); k.gable(x0, x1, -9.2, 9.2, 20, 26.4, 'slate', 'syn', 0.3); k.at();
       // the front on Lexington: stripe on stripe
