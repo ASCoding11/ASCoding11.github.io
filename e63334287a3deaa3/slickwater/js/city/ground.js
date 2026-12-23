@@ -68,19 +68,20 @@
   };
 
   // How far the road at a point is from the nearest kerb, for the gutters: a picture of the 128 m round the camera, half a metre a dot, 60 a metre, made
-  // from the map of what the ground is (RP.City.kind) in a dozen frames, a few rows in each. uCurb: its corner x, z, 1 / its size, there or not
+  // from the map of what the ground is (RP.City.kind) in a dozen frames, a few rows in each. uCurb: its corner x, z, 1 / its size, there or not.
+  // Its green says where the ground is paved and a kerb's height up: there night.js draws what the wet sidewalk mirrors of the lamps
   var CN = 256, CS = 128, cb = null, cd = null, cz = -1, cx0 = 0, cz0 = 0, cgo = [1e9, 1e9, 0];
   G.curb = { value: null }; G.curbAt = { value: new Float32Array(4) };
   G.gutters = function (now) {
     var c = R.camera.position, C = RP.City, i, j, k, d; if (!C || !C.count || C.nearMissing) return;
-    if (!cd) { cd = new Float32Array(CN * CN); cb = new T.DataTexture(new Uint8Array(CN * CN), CN, CN, T.RedFormat, T.UnsignedByteType); cb.minFilter = cb.magFilter = T.LinearFilter; cb.generateMipmaps = false; cb.unpackAlignment = 1; }
+    if (!cd) { cd = new Float32Array(CN * CN); cb = new T.DataTexture(new Uint8Array(CN * CN * 2), CN, CN, T.RGFormat, T.UnsignedByteType); cb.minFilter = cb.magFilter = T.LinearFilter; cb.generateMipmaps = false; cb.unpackAlignment = 1; }
     if (cz < 0) { if (Math.abs(c.x - cgo[0]) < 16 && Math.abs(c.z - cgo[1]) < 16 && cgo[2] === C.count) return; cgo = [c.x, c.z, C.count]; cx0 = Math.round(c.x - CS / 2); cz0 = Math.round(c.z - CS / 2); cz = 0; }
     do {
       if (cz < CN) for (j = cz; j < cz + 32; j++) for (i = 0; i < CN; i++) {   // down: what is there, and the way from above and the left
         k = C.kind(cx0 + (i + 0.5) / 2, cz0 + (j + 0.5) / 2); var o = j * CN + i; d = k === 1 || k === 2 || k === 6 || k === 8 || k === 4 ? 0 : k === 0 ? 4 : 9;
-        if (k === 0) { if (i) d = Math.min(d, cd[o - 1] + 0.5); if (j) { d = Math.min(d, cd[o - CN] + 0.5); if (i) d = Math.min(d, cd[o - CN - 1] + 0.7071); if (i < CN - 1) d = Math.min(d, cd[o - CN + 1] + 0.7071); } } cd[o] = d;
+        if (k === 0) { if (i) d = Math.min(d, cd[o - 1] + 0.5); if (j) { d = Math.min(d, cd[o - CN] + 0.5); if (i) d = Math.min(d, cd[o - CN - 1] + 0.7071); if (i < CN - 1) d = Math.min(d, cd[o - CN + 1] + 0.7071); } } cd[o] = d; cb.image.data[o * 2 + 1] = k > 0 && k < 14 && k !== 4 && k !== 7 && k !== 12 && k !== 11 ? 255 : 0;
       } else for (j = CN * 2 - 1 - cz; j > CN * 2 - 33 - cz; j--) for (i = CN - 1; i >= 0; i--) {   // and back up from below and the right
-        o = j * CN + i; d = cd[o]; if (d > 0 && d < 9) { if (i < CN - 1) d = Math.min(d, cd[o + 1] + 0.5); if (j < CN - 1) { d = Math.min(d, cd[o + CN] + 0.5); if (i) d = Math.min(d, cd[o + CN - 1] + 0.7071); if (i < CN - 1) d = Math.min(d, cd[o + CN + 1] + 0.7071); } cd[o] = d; } cb.image.data[o] = Math.min(255, d * 60);
+        o = j * CN + i; d = cd[o]; if (d > 0 && d < 9) { if (i < CN - 1) d = Math.min(d, cd[o + 1] + 0.5); if (j < CN - 1) { d = Math.min(d, cd[o + CN] + 0.5); if (i) d = Math.min(d, cd[o + CN - 1] + 0.7071); if (i < CN - 1) d = Math.min(d, cd[o + CN + 1] + 0.7071); } cd[o] = d; } cb.image.data[o * 2] = Math.min(255, d * 60);
       }
       cz += 32;
     } while (now && cz < CN * 2);
