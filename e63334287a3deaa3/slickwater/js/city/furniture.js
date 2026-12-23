@@ -316,6 +316,14 @@
     });
   };
 
+  // where a shed ends: its boards turn the corner, and (0) the first two posts, which the piece above leaves to its neighbour
+  J.shedend = function (bare) {
+    return lv(3, function (g, l) {
+      var K = [0.02, 0.085, 0.05], d = 2.5, H = 3.0; if (!bare) [0.25, d].forEach(function (z) { box(g, 0, 0, z, 0.1, H, 0.1, K, 'paint', { skip: 'tb' }); if (l < 2) box(g, 0, 0, z, 0.26, 0.03, 0.26, [0.2, 0.14, 0.08], 'dull', { skip: 'b' }); });
+      box(g, 0, H + 0.09, d / 2 + 0.11, 0.03, 0.95, d + 0.22, K, 'dull', {}, L.boards, 0.8); if (l > 1) return; box(g, 0, H - 0.22, d / 2 + 0.12, 0.1, 0.22, d + 0.2, K, 'paint'); if (!bare) { S.tube(g, [[0, 0.5, 0.25], [0, 2.6, d]], 0.02, l ? 3 : 5, K, 'paint'); }
+    });
+  };
+
   // ------------------------------------------------------------------ roofs
   // the water tank: cedar staves held by hoops, a cone of a roof, on steel legs
   J.tank = function () {
