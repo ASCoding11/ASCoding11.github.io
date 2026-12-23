@@ -1,0 +1,358 @@
+/*
+ * Rooms you can walk into from the street (RP.Rooms). A room is made and lit beforehand by tools/rooms (its README tells how) and packed as
+ * assets/rooms/<id>.bin. Here it comes in when you are near its door and goes when you have left, its walls and furniture stop you
+ * through RP.W, and a hole is cut in the building's wall for it: that front is then the room's own, and you can see in from across the street.
+ *
+ *   RP.Rooms.add({ id: 'diner', pack: 'diner', at: { x, z, yaw }, use: function (r) {}, leave: function (r) {}, step: function (r, dt) {}, frame: function (r, dt) {} })
+ *        pack: which .bin (several rooms may share one) · at: its street door, yaw the way you face as you walk in (the pack's own place, if left out)
+ *        use(r): it is standing and somebody is near: add your prompts and people here. leave(r): take them away again
+ *   RP.Rooms.all[id]     the room: r.st 'far', 'coming', 'in' · r.points.till → { x, y, z, yaw } in the world · r.parts.safe (below) · r.head
+ *        r.at(x, y, z)   a place of the room's own (x to the left as you walk in, z inward) in the world, r.loc(x, z) the other way round
+ *        r.light(a, b, seconds)   how bright: a the lamps of an open, waking room (1), b what burns when it is shut (0)
+ *   RP.Rooms.here        the room the player is in, or null · RP.Rooms.of(x, z, y)  the room that covers a place · RP.Rooms.ready(id)
+ *   parts                things that move by themselves: p.turn(angle) about its upright, p.tilt(angle), p.move(x, y, z), p.show(bool). Doors work by themselves:
+ *        p.open(0..1), p.lock(true or a line to show, like 'Locked') · the event 'door' (room id, part name, open)
+ *   events  RP.emit('room', id, true) when the player walks in, (id, false) out again
+ *
+ * How it is drawn: S surfaces (light map), V scanned things (light at each corner), K pictures, D dirt that only darkens, O the front in the street's own
+ * light, glass; see tools/rooms/bake.py for the format. Each has one material for all rooms. People, cars and loose things in a room get their light
+ * from a grid of it (tRmVol), through the same shader chunk as the city's haze, so nobody has to do anything for that.
+ */
+(function () {
+  'use strict';
+  var T = THREE, R = RP.R, M = RP.M, X = RP.Rooms = { all: {}, here: null, list: [] }, DIR = 'assets/rooms/', VERSION = 1, FLOOR = 0.15;
+  var NEAR = 100, FAR = 150;          // m from its door: where a room comes in and where it goes
+  var VX = 72, VY = 24, VZ = 72;      // the light grid's texture: three of these on top of each other
+  X.K = { lamp: 0.85, day: 8 };     // how bright the lamps and the daylight are against the city's sun (at the usual exposure)
+
+  // ------------------------------------------------------------------ the light people and cars get in a room (before sky.js patches the shader chunks)
+  // uRm: [0] x, z, cos, sin of the room · [1] its lowest corner, 1 when there is one · [2] its highest corner · [3] the part of the texture it fills, one layer's share
+  var U = X.U = { uRm: { value: new Float32Array(20) }, tRmVol: { value: null } }, S = RP.Sky;
+  S.ROOM_GLSL = S.ROOM_GLSL.replace('float roomLight(vec3 p)', 'float roomLight0(vec3 p)').replace('vec3 roomLamps(vec3 p, vec3 n)', 'vec3 roomLamps0(vec3 p, vec3 n)') + '\n' + [
+    'uniform vec4 uRm[5]; uniform highp sampler3D tRmVol;',
+    'vec3 rmIn(vec3 p){ vec2 d = p.xz - uRm[0].xy; return vec3(d.x * uRm[0].z - d.y * uRm[0].w, p.y - 0.15, d.x * uRm[0].w + d.y * uRm[0].z); }',
+    'bool rmHas(vec3 q){ return uRm[1].w > 0.5 && all(greaterThan(q, uRm[1].xyz - vec3(0.3, 0.6, 0.2))) && all(lessThan(q, uRm[2].xyz + 0.3)); }',
+    'vec3 rmVol(vec3 q, vec3 n){',
+    '  vec3 u = clamp((q - uRm[1].xyz) / (uRm[2].xyz - uRm[1].xyz), 0.0, 1.0) * (uRm[3].xyz - uRm[4].xyz) + 0.5 * uRm[4].xyz, m = vec3(n.x * uRm[0].z - n.z * uRm[0].w, n.y, n.x * uRm[0].w + n.z * uRm[0].z) * 2.0;',
+    '  vec4 a = textureLod(tRmVol, u, 0.0), b = textureLod(tRmVol, u + vec3(0.0, 0.0, 1.0 / 3.0), 0.0), c = textureLod(tRmVol, u + vec3(0.0, 0.0, 2.0 / 3.0), 0.0);',
+    '  return max(vec3(a.x + dot(a.yzw, m), b.x + dot(b.yzw, m), c.x + dot(c.yzw, m)), vec3(a.x, b.x, c.x) * 0.12); }',
+    'float roomLight(vec3 p){ return rmHas(rmIn(p)) ? 0.0 : roomLight0(p); }',
+    'vec3 roomLamps(vec3 p, vec3 n){ vec3 q = rmIn(p); return rmHas(q) ? rmVol(q, n) * 3.14159 : roomLamps0(p, n); }',
+    'vec3 roomMirror(vec3 p, vec3 r){ vec3 q = rmIn(p); return rmHas(q) ? rmVol(q, r) : vec3(0.0); }'
+  ].join('\n');
+  var patch0 = S.patchFog;
+  S.patchFog = function () {
+    patch0(); var C = T.ShaderChunk, k; C.lights_fragment_maps = C.lights_fragment_maps.replace(/\bradiance \*= roomK;/, 'radiance = radiance * roomK + roomMirror( cameraPosition + vFogDir, inverseTransformDirection( reflect( - geometryViewDir, geometryNormal ), viewMatrix ) );');
+    for (k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) Object.assign(T.ShaderLib[k].uniforms, U); Object.assign(T.UniformsLib.fog, U);
+  };
+  var rooms0 = S.rooms, inK = 0;
+  S.rooms = function (cam, dt) { rooms0(cam, dt); var to = X.of(cam.x, cam.z, cam.y) ? 1 : 0; inK += (to - inK) * (dt > 0.2 ? 1 : 1 - Math.exp(-dt * 2.2)); if (inK > S.inside) S.inside = inK; };
+
+  // ------------------------------------------------------------------ pictures kept on the graphics card, shared by all rooms: surfaces and the sheets of scanned things
+  // (each is a texture array with room for `n`; a room asks for the names it needs, the ones no room uses any more are written over)
+  function Pool(kind, n, size, nsize) {
+    var P = { n: n, size: size, nsize: nsize, slot: {}, uA: { value: null }, uB: { value: null }, q: [] }, free = [], i, stamp = 0; for (i = n - 1; i >= 0; i--) free.push(i);
+    function make(N, srgb) { var t = new T.DataArrayTexture(null, N, N, n); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = R.aniso || 4; if (srgb) t.encoding = T.sRGBEncoding; t.source.dataReady = false; t.needsUpdate = true; R.renderer.initTexture(t); t.isTexture = false; return t; }
+    P.init = function () { if (P.uA.value) return; P.uA.value = make(size, true); if (nsize) P.uB.value = make(nsize, false); };
+    P.take = function (name) {   // → { i: its layer, ok: a promise }
+      var s = P.slot[name]; if (!s) {
+        if (!free.length) { var old = null; for (var k in P.slot) if (!P.slot[k].use && (!old || P.slot[k].at < P.slot[old].at)) old = k; if (!old) throw new Error('rooms: no room for picture ' + name); free.push(P.slot[old].i); delete P.slot[old]; }
+        s = P.slot[name] = { i: free.pop(), use: 0 }; var u = DIR + 'tex/' + kind + name + '.';
+        s.ok = Promise.all([bmp(u + size + '.webp?v=' + VERSION).then(function (b) { return job(function () { put(P.uA.value, s.i, size, b); }); }), nsize ? bmp(u + nsize + '.nr.webp?v=' + VERSION).then(function (b) { return job(function () { put(P.uB.value, s.i, nsize, b); }); }) : 0]);
+      }
+      s.use++; s.at = ++stamp; return s;
+    };
+    P.give = function (name) { var s = P.slot[name]; if (s) s.use--; };
+    P.mips = function () { [P.uA.value, P.uB.value].forEach(function (t) { if (t) withTex(t, function (gl, k) { gl.generateMipmap(k); }); }); };
+    return P;
+  }
+  function bmp(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); }); }
+  function withTex(t, fn, kind) { var r = R.renderer, gl = r.getContext(), k = kind || gl.TEXTURE_2D_ARRAY; r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(k, r.properties.get(t).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); fn(gl, k); r.state.unbindTexture(); }
+  function put(t, layer, N, px) { withTex(t, function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, N, N, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }); if (px.close) px.close(); }
+  // work that has to be done on the main thread, a little in each picture
+  var jobs = []; function job(fn) { return new Promise(function (ok, no) { jobs.push([fn, ok, no]); }); }
+  function work(ms) { var end = performance.now() + ms; while (jobs.length) { var j = jobs.shift(); try { j[1](j[0]()); } catch (e) { j[2](e); } if (performance.now() > end) return; } }
+
+  // ------------------------------------------------------------------ materials
+  // uRmL: how bright lamps A, lamps B, daylight (rgb in uRmD) are now · uRmO: the plane of the street front, for the sun that falls in · uSurf: a surface's mean colour and its layer
+  var pools = null, mats = {}, E = { uRmL: { value: new T.Vector3(1, 0, 1) }, uRmD: { value: new T.Vector3(1, 1, 1) } }, HEAD = [
+    'uniform vec4 uSurf[40]; uniform vec3 uRmL; uniform vec3 uRmD; uniform vec4 uRmO; uniform sampler2D tLm; uniform sampler2D tEnvR; uniform vec4 uBox[3]; flat varying float vLay; varying vec2 vUvR; varying vec3 vTint; varying vec3 vNW;',
+    '#ifdef RM_V', 'varying vec3 vLit;', '#else', 'varying vec2 vLm; varying float vGlow; flat varying float vGrp;', '#endif',
+    'uniform highp sampler2DArray uRA;', '#ifdef RM_NR', 'uniform highp sampler2DArray uRB;', '#endif', '#ifdef RM_K', 'uniform sampler2D tPrint;', '#endif',
+    // the way a picture's two axes run on the surface
+    'mat2x3 rmAxes(vec3 P, vec2 uv, vec3 N){ vec3 a = dFdx(P), b = dFdy(P); vec2 s = dFdx(uv), t = dFdy(uv); vec3 u = cross(b, N), v = cross(N, a); vec3 X = u * s.x + v * t.x, Y = u * s.y + v * t.y; float k = inversesqrt(max(max(dot(X, X), dot(Y, Y)), 1e-20)); return mat2x3(X * k, Y * k); }',
+    // the room in a mirror: the ray goes on to the room's own walls first, so that lamps stay where they are as you walk
+    'vec3 rmEnv(vec3 q, vec3 r, float rough){ vec3 inv = 1.0 / (r + vec3(equal(r, vec3(0.0))) * 1e-5), a = (uBox[0].xyz - q) * inv, b = (uBox[1].xyz - q) * inv, m = max(a, b); float t = max(0.0, min(min(m.x, m.y), m.z)); vec3 d = normalize(q + r * t - uBox[2].xyz);',
+    '  return textureLod(tEnvR, vec2(atan(d.z, d.x) * 0.1591549 + 0.5, acos(clamp(d.y, -1.0, 1.0)) * 0.3183099), rough * 5.0).rgb; }'
+  ].join('\n');
+  function std(name, def, front) {   // the one material of a kind (S, V, K); each room draws with a copy that has its own pictures
+    var m = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }); m.defines = Object.assign({ STANDARD: '' }, def); if (pools.s.uB.value) m.defines.RM_NR = 1; if (!R.q.shadow) m.defines.SUN_PART = front ? '1.0' : '0.0'; if (R.qname === 'low') m.defines.RM_LOW = 1;
+    m.customProgramCacheKey = function () { return 'gb-room-' + name; }; m.u = {};
+    m.onBeforeCompile = function (s) {
+      Object.assign(s.uniforms, m.u, E); var V = !!def.RM_V, K = !!def.RM_K;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aP; attribute vec4 aN; attribute vec2 aUV; attribute vec4 aT; ' + (V ? 'attribute vec4 aA; attribute vec4 aB; uniform vec3 uRmL; uniform vec3 uRmD; varying vec3 vLit;' : 'attribute vec2 aLm; varying vec2 vLm; varying float vGlow; flat varying float vGrp;') + ' flat varying float vLay; varying vec2 vUvR; varying vec3 vTint; varying vec3 vNW;')
+        .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = normalize(aN.xyz);')
+        .replace('#include <begin_vertex>', 'vec3 transformed = aP.xyz; float lg = aP.w < 0.0 ? aP.w + 65536.0 : aP.w; vLay = mod(lg, 256.0); vNW = normalize(mat3(modelMatrix) * objectNormal);' +
+          (V ? 'vUvR = aUV; vTint = aT.rgb * 2.008; vLit = aA.rgb * exp2(aA.a * 255.0 - 128.0) * uRmL.x + aB.rgb * exp2(aB.a * 255.0 - 128.0) * uRmL.y + aN.w * aN.w * uRmD * uRmL.z;' : 'vUvR = aUV / ' + (K ? '16384.0' : '1024.0') + '; vTint = aT.rgb * aT.rgb; vLm = aLm; float g = floor(lg / 256.0) / 40.0; vGlow = g * g; vGrp = aT.a;'));
+      var L = front ? '' : [
+        '#if defined( RE_IndirectDiffuse )',
+        V ? 'vec3 rL = vLit * (1.0 + 0.55 * (rmN.y - vNW.y) + 0.0);' : [
+          'vec2 lu = vec2(vLm.x, vLm.y * 0.25); vec3 lA = texture2D(tLm, lu).rgb, lB = texture2D(tLm, lu + vec2(0.0, 0.25)).rgb; float lD = texture2D(tLm, lu + vec2(0.0, 0.5)).g;',
+          'vec3 rL = lA * lA * (8.0 * uRmL.x) + lB * lB * (8.0 * uRmL.y) + lD * lD * uRmL.z * uRmD;',
+          '#ifdef RM_NR', '{ vec2 dd = texture2D(tLm, lu + vec2(0.0, 0.75)).rg * 2.0 - 1.0; float dz = sqrt(max(0.05, 1.0 - dot(dd, dd))); vec3 D = rmLA[0] * dd.x + rmLA[1] * dd.y + vNW * dz; rL *= mix(1.0, clamp(dot(rmN, D) / max(dot(vNW, D), 0.25), 0.3, 2.0), 0.75); }', '#endif'].join('\n'),
+        'irradiance = rL * 3.14159; iblIrradiance = vec3(0.0);', '#endif', '#if defined( RE_IndirectSpecular )',
+        '{ vec3 rr = reflect(vFogDir / max(length(vFogDir), 1e-4), rmN); vec3 ql = rmIn(cameraPosition + vFogDir), rl = vec3(rr.x * uRm[0].z - rr.z * uRm[0].w, rr.y, rr.x * uRm[0].w + rr.z * uRm[0].z); radiance = rmEnv(ql, rl, material.roughness) * clamp(dot(rL, vec3(0.33)) / max(uBox[2].w, 0.02), 0.12, 1.6); }', '#endif'].join('\n');
+      s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + HEAD)
+        .replace('#include <map_fragment>', [
+          'vec3 rmN = normalize(vNW); float rmR = 0.6, rmM = 0.0; vec3 rmP = cameraPosition + vFogDir;', V || K ? '' : 'mat2x3 rmLA = mat2x3(0.0);',
+          K ? 'diffuseColor.rgb = texture2D(tPrint, vUvR).rgb * vTint; rmR = 0.55;' : [
+            'vec4 sf = uSurf[int(vLay + 0.5)]; vec3 tuv = vec3(vUvR, sf.w); vec3 tx = texture(uRA, tuv).rgb; diffuseColor.rgb = ' + (V ? 'tx * vTint;' : 'min(tx / sf.rgb, 2.6) * vTint;'),
+            '#ifdef RM_NR', 'vec4 nr = texture(uRB, tuv); rmR = nr.b; rmM = clamp((nr.a * 255.0 - 64.0) / 189.0, 0.0, 1.0); { vec2 n2 = nr.rg * 2.0 - 1.0; mat2x3 ax = rmAxes(vFogDir, vUvR, rmN); rmN = normalize(rmN * sqrt(max(0.02, 1.0 - dot(n2, n2))) + ax[0] * n2.x - ax[1] * n2.y); }',
+            '#else', 'rmR = 0.6;', '#endif'].join('\n'),
+          V || K || front ? '' : 'rmLA = rmAxes(vFogDir, vLm * 100.0, normalize(vNW));'].join('\n'))
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(rmR, 0.08, 1.0);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = rmM;')
+        .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize((viewMatrix * vec4(rmN, 0.0)).xyz); vec3 nonPerturbedNormal = normal;').replace('#include <normal_fragment_maps>', '');
+      s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'if (!(dot(outgoingLight, vec3(1.0)) < 1e4)) outgoingLight = vec3(0.0); outgoingLight = min(outgoingLight, vec3(' + (V ? '4.0' : '12.0') + '));\n#include <opaque_fragment>');
+      if (V) return; s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * vGlow * (vGrp < 0.2 ? 1.0 : vGrp < 0.7 ? uRmL.x : uRmL.y)' + (front ? ' * mix(0.3, 1.0, uSgN)' : '') + ';');
+      if (front) { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_maps>', T.ShaderChunk.lights_fragment_maps.replace('roomLight(', 'roomLight0(').replace('roomLamps(', 'roomLamps0(').replace(/ \+ roomMirror\([^;]*;/, ';') + SIGN).replace('#include <common>', '#include <common>\nuniform vec4 uSg[8]; uniform vec3 uSgC; uniform float uSgN;'); return; } fin(s, L);
+    };
+    if (def.RM_V) { var c0 = m.onBeforeCompile; m.onBeforeCompile = function (s) { c0(s); fin(s, ['#if defined( RE_IndirectDiffuse )', 'vec3 rL = vLit * (1.0 + 0.55 * (rmN.y - normalize(vNW).y));', 'irradiance = rL * 3.14159; iblIrradiance = vec3(0.0);', '#endif', '#if defined( RE_IndirectSpecular )', MIR, '#endif'].join('\n')); }; }
+    return m;
+  }
+  // the lamps over a front (head.signs): they come on as it gets dark and light the front only
+  var SIGN = ['', '#if defined( RE_IndirectDiffuse )', 'if (uSgN > 0.01) for (int i = 0; i < 8; i++) { if (uSg[i].w <= 0.0) break; vec3 e = uSg[i].xyz - rmP; float q = dot(e, e); e *= inversesqrt(q); irradiance += uSgC * (uSg[i].w * uSgN * 3.14159 * max(0.0, dot(rmN, e)) * smoothstep(0.05, 0.6, e.y) / (q + 0.05)); }', '#endif', ''].join('\n');
+  var MIR = '{ vec3 rr = reflect(vFogDir / max(length(vFogDir), 1e-4), rmN); vec3 ql = rmIn(cameraPosition + vFogDir), rl = vec3(rr.x * uRm[0].z - rr.z * uRm[0].w, rr.y, rr.x * uRm[0].w + rr.z * uRm[0].z); radiance = rmEnv(ql, rl, material.roughness) * clamp(dot(rL, vec3(0.33)) / max(uBox[2].w, 0.02), 0.12, 1.6); }';
+  function fin(s, L) {
+    // the sun: whether it reaches the street before the window decides (over the room itself the city's own shadow picture only knows the roof)
+    var B = T.ShaderChunk.lights_fragment_begin, a = B.indexOf('#ifdef CITY_N'), b = B.indexOf('#endif', a) + 6;
+    B = B.slice(0, a) + '{ float so = dot(uSunDir.xz, uRmO.xy); vec3 sp = cameraPosition + vFogDir; float st = (1.2 - (dot(sp.xz, uRmO.xy) - uRmO.z)) / max(so, 0.02); directLight.color *= so > 0.02 ? citySun(sp + uSunDir * st, vec3(0.0)) : 0.0; }' + B.slice(b);
+    s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_begin>', B).replace('#include <lights_fragment_maps>', L);
+  }
+  // window glass: from the street it mirrors the sky and the houses opposite, from inside the room
+  function glassMat() {
+    return new T.ShaderMaterial({
+      uniforms: Object.assign({ uIn: { value: null } }, RP.CityLight.U, S.U, { uRooms: S.roomU }, U, E, { uRmO: { value: new T.Vector4() }, tEnvR: { value: null }, uBox: { value: null } }), transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendEquation: T.AddEquation, defines: { MIRROR_N: 0, MIRROR_K: '2.1' },
+      vertexShader: 'attribute vec4 aG; varying vec4 vG; varying vec3 vP; varying vec3 vN; varying vec2 vQ; attribute vec2 aQ; void main(){ vG = aG; vQ = aQ; vec4 w = modelMatrix * vec4(position, 1.0); vP = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
+      fragmentShader: [S.GLSL, S.HAZE_GLSL, S.ROOM_GLSL, RP.CityLight.GLSL, 'uniform sampler2D tEnvR; uniform vec4 uBox[3]; uniform vec3 uRmL; uniform vec4 uRmO; varying vec4 vG; varying vec3 vP; varying vec3 vN; varying vec2 vQ;',
+        'vec3 rmEnv(vec3 q, vec3 r, float rough){ vec3 inv = 1.0 / (r + vec3(equal(r, vec3(0.0))) * 1e-5), a = (uBox[0].xyz - q) * inv, b = (uBox[1].xyz - q) * inv, m = max(a, b); float t = max(0.0, min(min(m.x, m.y), m.z)); vec3 d = normalize(q + r * t - uBox[2].xyz); return textureLod(tEnvR, vec2(atan(d.z, d.x) * 0.1591549 + 0.5, acos(clamp(d.y, -1.0, 1.0)) * 0.3183099), rough * 5.0).rgb; }',
+        'float hh(vec2 p){ return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.5); } float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hh(i), hh(i + vec2(1.0, 0.0)), f.x), mix(hh(i + vec2(0.0, 1.0)), hh(i + 1.0), f.x), f.y); }',
+        'void main(){ vec3 v = normalize(vP - cameraPosition), n = normalize(vN); if (dot(n, v) > 0.0) n = -n; float c = abs(dot(n, v)), F = 0.045 + 0.9 * pow(1.0 - c, 5.0); vec3 r = reflect(v, n); vec2 w = (vP + v * 0.01).xz; bool street = dot(cameraPosition.xz, uRmO.xy) - uRmO.z > 0.0 && abs(dot(n.xz, uRmO.xy)) > 0.7 && dot(vP.xz, uRmO.xy) - uRmO.z > -0.6;',
+        '  vec3 q = rmIn(vP), rl = vec3(r.x * uRm[0].z - r.z * uRm[0].w, r.y, r.x * uRm[0].w + r.z * uRm[0].z), m; ',
+        '  if (street) { vec3 h = vP + r * 20.0; float o = smoothstep(-1.0, 3.0, textureLod(tCityH, (vP + r * 26.0).xz * uCity.z, 1.0).r * uCity.w - vP.y - r.y * 26.0); m = mix(skyAt(vec3(r.x, max(r.y, 0.02), r.z), 2.0), vec3(0.30, 0.26, 0.22) * uSkyC * 0.35, max(o, step(r.y, 0.0))); F *= 1.5; } else m = rmEnv(q, rl, 0.05);',
+        '  float a = vG.w * F, k = vG.w; vec3 col = m * F; if (vG.x > 1.5) { col = m * 0.86; a = 1.0; }',            // 2: a mirror
+        '  else if (vG.x > 0.5) { float d = 0.10 + 0.24 * ns(vQ * 1.3) * ns(vQ * 5.0 + 3.0) + 0.25 * smoothstep(0.5, 0.0, min(min(vG.y, vG.z), 1.0) * 2.0) * ns(vQ * 9.0); vec3 l = street ? uSkyC * citySky(vP, n) * 0.55 : rmVol(q, -n) * 0.9 + uSkyC * 0.25; col += vec3(0.62, 0.58, 0.50) * l * d; a += d; }',   // 1: a dirty workshop pane
+        '  gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'].join('\n')
+    });
+  }
+  function mk() {
+    var q = R.qname, hi = q === 'high', lo = q === 'low';
+    pools = X.pools = { s: Pool('s_', hi ? 40 : 44, hi ? 1024 : lo ? 256 : 512, lo ? 0 : hi ? 512 : 256), p: Pool('p_', 8, hi ? 2048 : lo ? 512 : 1024, lo ? 0 : 1024) }; pools.s.init(); pools.p.init();
+    mats.D = new T.MeshBasicMaterial({ transparent: true, depthWrite: false, fog: false, toneMapped: false, blending: T.CustomBlending, blendSrc: T.DstColorFactor, blendDst: T.ZeroFactor, blendEquation: T.AddEquation, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  }
+
+  // ------------------------------------------------------------------ the hole in the building's wall (its walls: js/city/facade.js; 32 bytes each, js/city/worker.js)
+  function findWall(r) {
+    var C = RP.City, t = C.at(r.x - Math.sin(r.yaw) * 0.5, r.z - Math.cos(r.yaw) * 0.5), best = null, k, bd = 0.5; if (!t) return null; var ox, oz, fx = Math.sin(r.yaw), fz = Math.cos(r.yaw), try_ = [t];
+    [[-20, 0], [20, 0], [0, -20], [0, 20]].forEach(function (d) { var u = C.at(r.x + d[0], r.z + d[1]); if (u && try_.indexOf(u) < 0) try_.push(u); });
+    try_.forEach(function (t) {
+      if (!t.wallBuf) return; var I = new Int16Array(t.wallBuf), Y = new Uint16Array(t.wallBuf), n = I.length / 16; ox = t.x0 + 128; oz = t.z0 + 128;
+      for (k = 0; k < n; k++) { var o = k * 16; if (Y[o + 4] > 40) continue; var x0 = ox + I[o] / 64, z0 = oz + I[o + 1] / 64, dx = I[o + 2] / 64 - I[o] / 64, dz = I[o + 3] / 64 - I[o + 1] / 64, L = Math.hypot(dx, dz); if (L < r.head.hole.w - 0.1) continue; dx /= L; dz /= L; var s = (r.x - x0) * dx + (r.z - z0) * dz, e = Math.abs((r.x - x0) * dz - (r.z - z0) * dx); if (s < 0 || s > L || Math.abs(dx * fx + dz * fz) > 0.02 || e > bd) continue; bd = e; best = { t: t, k: k, s: s, L: L, x0: x0, z0: z0, dx: dx, dz: dz }; }
+    });
+    return best;
+  }
+  // every tile's walls, with a hole for each room of `X.list` that stands in it
+  function cutTile(t) {
+    if (!t || !t.wallBuf || !t.walls) return; var L = X.list.filter(function (r) { return r.wall && r.wall.t === t && r.hole; }), buf = t.wallBuf;
+    if (L.length) {
+      var src = new Uint8Array(t.wallBuf), extra = [], out = new Uint8Array(src.length + L.length * 64), at = src.length; out.set(src);
+      L.forEach(function (r) {
+        var w = r.wall, h = r.head.hole, a = Math.max(0, w.s - h.w / 2), b = Math.min(w.L, w.s + h.w / 2), top = Math.round((h.h + FLOOR) * 64), k = w.k * 32, base = src.slice(k, k + 32), g = function (from, to, fn) { var c = base.slice(), I = new Int16Array(c.buffer), Y = new Uint16Array(c.buffer), q = function (s, i) { return Math.round((i ? w.z0 + w.dz * s - t.z0 - 128 : w.x0 + w.dx * s - t.x0 - 128) * 64); }; if (from > 0) { I[0] = q(from, 0); I[1] = q(from, 1); } if (to < w.L) { I[2] = q(to, 0); I[3] = q(to, 1); } var run = Math.max(Y[7], Math.round(w.L * 64)); Y[7] = run; Y[6] = Y[6] + Math.round(from * 64); if (fn) fn(c, Y); return c; };
+        var P = []; if (a > 0.05) P.push(g(0, a)); if (w.L - b > 0.05) P.push(g(b, w.L)); P.push(g(a, b, function (c, Y) { Y[4] = top; })); out.set(P[0], k); for (var i = 1; i < P.length; i++) { out.set(P[i], at); at += 32; }
+      });
+      buf = out.buffer.slice(0, at);
+    }
+    var old = t.walls, m = RP.Facade.mesh(buf, old.geometry.boundingBox), i = t.meshes.indexOf(old); t.group.remove(old); t.group.add(m); t.group.updateMatrixWorld(true); t.meshes[i] = m; t.walls = m; m.visible = old.visible; var g0 = old.geometry; g0.deleteAttribute('position'); g0.index = null; g0.dispose();
+  }
+  // the same in what you bump into: the wall's box becomes the pieces beside and above the hole
+  function cutBox(r) {
+    var w = r.wall, t = w && w.t; if (!t || !t.near || !t.boxes || r.cutB) return; var cx = w.x0 + w.dx * w.L / 2, cz = w.z0 + w.dz * w.L / 2, h = r.head.hole, i, b;
+    for (i = 0; i < t.boxes.length; i++) { b = t.boxes[i]; if (Math.abs(b.hx - w.L / 2) < 0.05 && Math.hypot(b.x - cx, b.z - cz) < 0.3 && b.y0 < 0.5) break; } if (i === t.boxes.length) return;
+    var ox = b.x - cx, oz = b.z - cz, a = w.s - h.w / 2, e = w.s + h.w / 2, mk_ = function (s0, s1, y0, y1) { return RP.W.addBox({ x: w.x0 + w.dx * (s0 + s1) / 2 + ox, z: w.z0 + w.dz * (s0 + s1) / 2 + oz, hx: (s1 - s0) / 2, hz: b.hz, y0: y0, y1: y1, yaw: b.yaw, mat: b.mat, kind: 'building', face: true }); };
+    var N = []; if (a > 0.05) N.push(mk_(0, a, b.y0, b.y1)); if (w.L - e > 0.05) N.push(mk_(e, w.L, b.y0, b.y1)); N.push(mk_(a, e, h.h + FLOOR, b.y1)); RP.W.drop(b); t.boxes[i] = N[0]; for (var j = 1; j < N.length; j++) t.boxes.push(N[j]); r.cutB = { t: t, b: b, n: N };
+  }
+  function mendBox(r) { var c = r.cutB; r.cutB = null; if (!c || !c.t.boxes) return; var i = c.t.boxes.indexOf(c.n[0]); RP.W.drop(c.n); c.t.boxes = c.t.boxes.filter(function (b) { return c.n.indexOf(b) < 0; }); if (i >= 0) c.t.boxes.push(RP.W.addBox(c.b)); }
+
+  // ------------------------------------------------------------------ a room comes in
+  function half(v) { return T.DataUtils.toHalfFloat(v); }
+  var cache = {};   // packs that are unpacked: pack → { n: rooms using it, p: promise of { head, buf } }
+  function pack(name) {
+    var c = cache[name]; if (!c) c = cache[name] = { n: 0, p: fetch(DIR + name + '.bin?v=' + VERSION).then(function (r) { if (!r.ok) throw new Error('room ' + name + ': ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) {
+      var n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, A = {}; h.a.forEach(function (a) { A[a[0]] = [o + a[1], a[2]]; }); return { head: h, buf: b, A: A };
+    }) }; c.n++; return c.p;
+  }
+  function unpack(p, k, stride, names) {   // corners laid side by side → one array for each attribute (a word each, position two)
+    var a = p.A[k], n = a[1] / (stride * 4), src = new Uint32Array(p.buf, a[0], a[1] / 4), out = {}, i, j;
+    names.forEach(function (nm, q) { var d = out[nm] = new Uint32Array(q ? n : n * 2); if (!q) for (i = 0, j = 0; i < n; i++, j += stride) { d[i * 2] = src[j]; d[i * 2 + 1] = src[j + 1]; } else for (i = 0, j = q + 1; i < n; i++, j += stride) d[i] = src[j]; }); return out;
+  }
+  function geo(p, k, names, fmt) {
+    if (!p.A[k][1]) return null; var u = unpack(p, k, names.length + 1, names), g = { attr: {}, idx: null }, idx = new Uint32Array(p.buf, p.A[k + 'i'][0], p.A[k + 'i'][1] / 4), n = u.aP.length / 2;
+    names.forEach(function (nm) { var f = fmt[nm]; g.attr[nm] = new T.BufferAttribute(new f[0](u[nm].buffer), f[1], f[2]); }); g.idx = new T.BufferAttribute(n < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 1); return g;
+  }
+  var FS = { aP: [Int16Array, 4, false], aN: [Int8Array, 4, true], aUV: [Int16Array, 2, false], aLm: [Uint16Array, 2, true], aT: [Uint8Array, 4, true] }, FV = { aP: FS.aP, aN: FS.aN, aUV: FS.aLm, aT: FS.aT, aA: FS.aT, aB: FS.aT };
+  function mesh(r, g, range, mat, name) {
+    var b = new T.BufferGeometry(); for (var k in g.attr) b.setAttribute(k, g.attr[k]); b.setAttribute('position', g.attr.aP); b.setIndex(g.idx); b.setDrawRange(range[0], range[1]); b.boundingSphere = r.sphere; b.boundingBox = r.bbox; r.geos.push(b);
+    var m = new T.Mesh(b, mat); m.name = 'room ' + r.id + ' ' + name; m.frustumCulled = false; m.matrixAutoUpdate = false; return m;
+  }
+  function come(r) {
+    r.st = 'coming'; var token = r.token = {}, on = function () { if (r.token !== token) throw 'gone'; }, tP, p, H; if (!pools) mk();
+    r.ok = pack(r.pack).then(function (q) {
+      on(); p = q; H = r.head = p.head; if (!r.set) { r.x = H.at[0]; r.z = H.at[1]; r.yaw = H.at[2]; r.set = true; } r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.geos = []; r.mats = []; r.tex = [];
+      var su = H.surf.map(function (s) { return pools.s.take(s[0]); }), sh = H.sheets.map(function (s) { return pools.p.take(s); }); r.took = true;
+      var lm = new Blob([new Uint8Array(p.buf, p.A.lmw[0], p.A.lmw[1])], { type: 'image/webp' }), pr = new Blob([new Uint8Array(p.buf, p.A.shw[0], p.A.shw[1])], { type: 'image/webp' }), o = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
+      return Promise.all([createImageBitmap(lm, o), createImageBitmap(pr, o)].concat(su.map(function (s) { return s.ok; }), sh.map(function (s) { return s.ok; }))).then(function (v) { r.su = su; r.sh = sh; return v; });
+    }).then(function (v) {
+      on(); return job(function () { on(); pools.s.mips(); }).then(function () { return job(function () { on(); pools.p.mips(); }); }).then(function () { return job(function () {
+        on(); var t = function (im, srgb, mip) { var x = new T.Texture(im); x.flipY = false; x.generateMipmaps = !!mip; x.minFilter = mip ? T.LinearMipmapLinearFilter : T.LinearFilter; x.magFilter = T.LinearFilter; if (srgb) x.encoding = T.sRGBEncoding; x.anisotropy = mip ? (R.aniso || 4) : 1; x.needsUpdate = true; R.renderer.initTexture(x); r.tex.push(x); return x; }; r.lm = t(v[0], false, false); r.print = t(v[1], true, true); }); });
+    }).then(function () {
+      var kinds = [['S', FS, ['aP', 'aN', 'aUV', 'aLm', 'aT']], ['K', FS], ['O', FS], ['P', FS], ['D', FS], ['V', FV, ['aP', 'aN', 'aUV', 'aT', 'aA', 'aB']]]; r.g = {}; var c = Promise.resolve();
+      kinds.forEach(function (k) { c = c.then(function () { return job(function () { on(); r.g[k[0]] = geo(p, k[0], k[2] || kinds[0][2], k[1]); }); }); }); return c;
+    }).then(function () { return job(function () { on(); build(r, p); }); }).then(function () { return job(function () { on(); stand(r); }); }).catch(function (e) { if (e === 'gone') return; r.st = 'broken'; r.why = String(e && e.stack || e); if (RP.sys.errors.length < 60) RP.sys.errors.push('room ' + r.id + ': ' + r.why); console.error('[room ' + r.id + ']', e); });
+  }
+  function build(r, p) {
+    var H = r.head, G = r.root = new T.Group(), i, k; G.name = 'room ' + r.id; G.matrixAutoUpdate = false; G.matrix.makeRotationY(r.yaw); G.matrix.setPosition(r.x, FLOOR + 0.01, r.z);
+    var lo = H.box[0], hi = H.box[1]; r.bbox = new T.Box3(new T.Vector3().fromArray(lo), new T.Vector3().fromArray(hi)); r.sphere = r.bbox.getBoundingSphere(new T.Sphere());
+    r.vlo = H.vol.lo; r.vhi = H.vol.hi; var n = H.vol.n, src = new Int8Array(p.buf, p.A.vol[0], p.A.vol[1]), N = n[0] * n[1] * n[2]; r.vol = src; r.volN = N; r.env = new Uint8Array(p.buf, p.A.env[0], p.A.env[1]);
+    var et = r.envT = new T.DataTexture(new Uint16Array(128 * 64 * 4), 128, 64, T.RGBAFormat, T.HalfFloatType); et.wrapS = T.RepeatWrapping; et.magFilter = T.LinearFilter; et.minFilter = T.LinearMipmapLinearFilter; et.generateMipmaps = true; r.tex.push(et);
+    var bx = new Float32Array(12); bx.set([r.vlo[0] - 0.1, r.vlo[1], r.vlo[2] - 0.1, 0, r.vhi[0] + 0.1, r.vhi[1] + 0.05, r.vhi[2] + 0.1, 0, H.env[0], H.env[1], H.env[2], 1]); r.boxU = { value: bx };
+    var su = new Float32Array(160), pu = new Float32Array(160); H.surf.forEach(function (s, i) { su.set([s[2], s[3], s[4], r.su[i].i], i * 4); }); H.sheets.forEach(function (s, i) { pu.set([1, 1, 1, r.sh[i].i], i * 4); });
+    var sg = new Float32Array(32), sgc = new T.Vector3(1, 0.8, 0.55); (H.signs || []).slice(0, 8).forEach(function (q, i) { var a = r.at(q[0], q[1], q[2]); sg.set([a.x, a.y, a.z, q[3]], i * 4); sgc.set(q[4], q[5], q[6]); });
+    var ox = -Math.sin(r.yaw), oz = -Math.cos(r.yaw), pl = r.plane = { value: new T.Vector4(ox, oz, r.x * ox + r.z * oz, 0) }, uni = { tLm: { value: r.lm }, tPrint: { value: r.print }, tEnvR: { value: et }, uBox: r.boxU, uRmO: pl, uSg: { value: sg }, uSgC: { value: sgc }, uSgN: RP.nightU };
+    var make = function (nm, def, u, front) { var m = std(nm, def, front); m.u = Object.assign({}, uni, u); r.mats.push(m); return m; }, S_ = { uSurf: { value: su }, uRA: pools.s.uA, uRB: pools.s.uB }, V_ = { uSurf: { value: pu }, uRA: pools.p.uA, uRB: pools.p.uB };
+    var MM = { S: make('S', { RM_S: 1 }, S_), V: make('V', { RM_V: 1 }, V_), K: make('K', { RM_K: 1 }, S_), O: make('O', { RM_O: 1 }, S_, true) }; MM.P = make('P', { RM_K: 1, RM_O: 1 }, S_, true); [MM.K, MM.P].forEach(function (m) { m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = -1; delete m.defines.RM_NR; });
+    MM.D = mats.D.clone(); MM.D.onBeforeCompile = function (s) { s.uniforms.tPrint = uni.tPrint; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aUV; varying vec2 vUvR;').replace('#include <begin_vertex>', 'vec3 transformed = position; vUvR = aUV / 16384.0;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tPrint; varying vec2 vUvR;').replace('#include <map_fragment>', 'diffuseColor.rgb = texture2D(tPrint, vUvR).rgb;'); }; MM.D.customProgramCacheKey = function () { return 'gb-room-D'; }; r.mats.push(MM.D);
+    r.parts = {}; r.partL = []; r.meshes = [];
+    H.parts.forEach(function (q, i) {
+      var P = null, base; if (i) { P = r.parts[q.name] = new Part(r, q, i); r.partL.push(P); base = P.g; G.add(base); } else base = G;
+      for (k in MM) if (q[k]) { var m = mesh(r, r.g[k], q[k], MM[k], k + i); m.matrix.makeScale(1 / 512, 1 / 512, 1 / 512); m.castShadow = k === 'S' || k === 'V'; m.receiveShadow = k !== 'D'; if (k === 'O') m.receiveShadow = true; m.renderOrder = k === 'D' ? 2 : 0; m.kind = k; base.add(m); r.meshes.push(m); if (P) P.m.push(m); }
+    });
+    // glass
+    var by = {}; H.glass.forEach(function (g) { (by[g.part] = by[g.part] || []).push(g); }); r.gm = glassMat(); Object.assign(r.gm.uniforms, { tEnvR: uni.tEnvR, uBox: r.boxU, uRmO: pl }); r.mats.push(r.gm);
+    for (k in by) {
+      var P = [], NN = [], A = [], Q = [], I = []; by[k].forEach(function (g) {
+        var v = g.p, o = P.length / 3, e1 = new T.Vector3(v[3] - v[0], v[4] - v[1], v[5] - v[2]), e2 = new T.Vector3(v[9] - v[0], v[10] - v[1], v[11] - v[2]), w = e1.length(), h = e2.length(), n = e1.clone().cross(e2).normalize(), kd = g.k === 'mirror' ? 2 : g.k === 'dirty' || g.k === 'wired' ? 1 : 0;
+        for (var c = 0; c < 4; c++) { P.push(v[c * 3], v[c * 3 + 1], v[c * 3 + 2]); NN.push(n.x, n.y, n.z); var s = c === 1 || c === 2 ? 1 : 0, t = c > 1 ? 1 : 0; A.push(kd, 1, 1, 1); Q.push(s * w + o, t * h); } I.push(o, o + 1, o + 2, o, o + 2, o + 3); });
+      var b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(P, 3)); b.setAttribute('normal', new T.Float32BufferAttribute(NN, 3)); b.setAttribute('aG', new T.Float32BufferAttribute(A, 4)); b.setAttribute('aQ', new T.Float32BufferAttribute(Q, 2)); b.setIndex(I); r.geos.push(b);
+      var gm = new T.Mesh(b, r.gm); gm.renderOrder = 5; gm.kind = 'G'; gm.frustumCulled = false; gm.matrixAutoUpdate = false; if (+k) { r.partL[k - 1].g.add(gm); r.partL[k - 1].m.push(gm); } else G.add(gm); r.meshes.push(gm);
+    }
+    r.points = {}; H.points.forEach(function (q) { var a = r.at(q.x, q.y, q.z); r.points[q.name] = Object.assign({}, q, { x: a.x, y: a.y, z: a.z, yaw: M.angNorm ? M.angNorm(q.yaw + r.yaw) : q.yaw + r.yaw }); });
+    G.visible = false; r.g = null; R.scene.add(G); G.updateMatrixWorld(true); r.mix = null; mixLight(r);
+  }
+  function stand(r) {   // the wall opens, and there it is
+    r.wall = findWall(r); if (!r.wall && !r.noWall) console.warn('room ' + r.id + ': no wall at its door'); r.hole = !!r.wall; if (r.wall) { cutTile(r.wall.t); cutBox(r); }
+    r.root.visible = true; r.boxes = []; r.head.solids.forEach(function (q) {
+      var a = r.at(q.x, 0, q.z), b = { x: a.x, z: a.z, y0: q.y0 + FLOOR, y1: q.y1 + FLOOR, hx: q.hx, hz: q.hz, yaw: q.yaw + r.yaw, mat: q.mat, cover: !!q.cover, see: !!q.see, kind: q.kind || 'room', room: r.id }; if (b.y0 < 0.3) b.y0 = -0.5; r.boxes.push(RP.W.addBox(b)); if (q.part) r.partL[q.part - 1].boxes.push([b, q]); });
+    r.partL.forEach(function (p) { p.ready(); }); r.st = 'in'; if (RP.W.nav) RP.W.navStale = true; if (r.def.use) r.def.use(r); RP.emit('roomin', r.id);
+  }
+  function go(r) {
+    r.token = null; if (r.st === 'in') { r.partL.forEach(function (p) { p.gone(); }); if (r.def.leave) r.def.leave(r); RP.W.drop(r.boxes); r.hole = false; mendBox(r); if (r.wall) cutTile(r.wall.t); RP.emit('roomout', r.id); }
+    if (r.root) { R.scene.remove(r.root); r.root = null; } (r.geos || []).forEach(function (g) { g.dispose(); }); (r.mats || []).forEach(function (m) { m.dispose(); }); (r.tex || []).forEach(function (t) { t.dispose(); });
+    if (r.took) { r.head.surf.forEach(function (s) { pools.s.give(s[0]); }); r.head.sheets.forEach(function (s) { pools.p.give(s); }); r.took = false; }
+    var c = cache[r.pack]; if (c && --c.n <= 0) delete cache[r.pack]; r.geos = r.mats = r.tex = r.meshes = null; r.vol = r.env = null; r.partL = []; r.parts = {}; r.wall = null; r.st = 'far'; if (volOf === r) volOf = null;
+  }
+
+  // ------------------------------------------------------------------ how bright it is
+  var volOf = null, volB = null;
+  function daylight(o) { var c = RP.CityLight.U.uSkyC.value; o.set(c[0], c[1], c[2]).multiplyScalar(X.K.day); return o; }
+  // the mirror picture and the light grid, mixed from the lamps that are on and the daylight there is
+  function mixLight(r) {
+    var a = r.la * X.K.lamp, b = r.lb * X.K.lamp, d = E.uRmD.value, key = [a, b, d.x, d.y, d.z].map(function (v) { return v.toFixed(2); }).join(), i, k; if (r.mix === key) return; r.mix = key;
+    var e = r.env, out = r.envT.image.data, n = 128 * 64, sum = 0, w = 0, D = [d.x, d.y, d.z]; if (!EX) { EX = new Float32Array(256); for (i = 0; i < 256; i++) EX[i] = Math.pow(2, i - 128) / 255; }
+    for (i = 0; i < n; i++) { var ea = EX[e[i * 4 + 3]] * a, eb = EX[e[(n + i) * 4 + 3]] * b, ed = EX[e[(2 * n + i) * 4 + 3]]; for (k = 0; k < 3; k++) { var v = e[i * 4 + k] * ea + e[(n + i) * 4 + k] * eb + e[(2 * n + i) * 4 + k] * ed * D[k]; out[i * 4 + k] = half(Math.min(v, 60)); if (v < 2) { sum += v; w++; } } out[i * 4 + 3] = 15360; }
+    r.envT.needsUpdate = true; r.boxU.value[11] = sum / Math.max(1, w) * 1.9;   // (about the light on a middling wall, for how much a spot in shade mirrors)
+    if (volOf === r) volOf = null;
+  }
+  var EX = null;
+  function useVol(r) {   // the grid of the room that is nearest goes on the graphics card
+    if (volOf === r) return; volOf = r; var u = U.uRm.value; if (!r) { u[7] = 0; return; } var n = r.head.vol.n, N = r.volN, s = r.vol, m = r.head.vol.m / 16129, a = r.la * X.K.lamp * m, b = r.lb * X.K.lamp * m, d = E.uRmD.value, D = [d.x * m, d.y * m, d.z * m]; if (!volB || volB.length < N * 4) volB = new Uint16Array(N * 4);
+    var sq = function (v) { return v < 0 ? -v * v : v * v; };
+    for (var ch = 0; ch < 3; ch++) {
+      for (var q = 0; q < 4; q++) { var oa = (ch * 4 + q) * N, ob = ((ch + 3) * 4 + q) * N, od = (24 + q) * N, dc = D[ch]; for (var i = 0; i < N; i++) volB[i * 4 + q] = half(sq(s[oa + i]) * a + sq(s[ob + i]) * b + sq(s[od + i]) * dc); }
+      withTex(U.tRmVol.value, function (gl, k) { gl.pixelStorei(gl.UNPACK_ALIGNMENT, 2); gl.texSubImage3D(k, 0, 0, 0, ch * VZ, n[0], n[1], n[2], gl.RGBA, gl.HALF_FLOAT, volB.subarray(0, N * 4)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); }, R.renderer.getContext().TEXTURE_3D);
+    }
+    u.set([r.x, r.z, r.c, r.s, r.vlo[0], r.vlo[1], r.vlo[2], 1, r.vhi[0], r.vhi[1], r.vhi[2], 0, n[0] / VX, n[1] / VY, n[2] / (VZ * 3), 0, 1 / VX, 1 / VY, 1 / (VZ * 3), 0]);
+  }
+  function lightInit() {
+    var t = new T.Data3DTexture(null, VX, VY, VZ * 3); t.format = T.RGBAFormat; t.type = T.HalfFloatType; t.minFilter = t.magFilter = T.LinearFilter; t.wrapS = t.wrapT = t.wrapR = T.ClampToEdgeWrapping; t.generateMipmaps = false; t.source.dataReady = false; t.needsUpdate = true; R.renderer.initTexture(t); t.isTexture = false; U.tRmVol.value = t;
+  }
+
+  // ------------------------------------------------------------------ parts
+  function Part(r, q, i) { this.r = r; this.q = q; this.name = q.name; this.kind = q.kind; this.g = new T.Group(); this.g.matrixAutoUpdate = false; this.m = []; this.boxes = []; this.a = 0; this.t = 0; this.o = [0, 0, 0]; this.tl = 0; this.locked = q.lock || false; this.lay(); }
+  var _m1 = new T.Matrix4(), _m2 = new T.Matrix4();
+  Part.prototype = {
+    lay: function () {
+      var q = this.q, g = this.g, a = this.a, r = this.r, self = this; g.matrix.makeRotationY(q.yaw + a); if (this.tl) g.matrix.multiply(_m1.makeRotationX(this.tl)); g.matrix.setPosition(q.at[0] + this.o[0], q.at[1] + this.o[1], q.at[2] + this.o[2]); g.updateMatrixWorld(true); g.children.forEach(function (c) { c.matrixWorldNeedsUpdate = true; });
+      this.boxes.forEach(function (b) { var s = b[1], dx = s.x - q.at[0], dz = s.z - q.at[2], c = Math.cos(a), n = Math.sin(a), w = r.at(q.at[0] + dx * c + dz * n + self.o[0], 0, q.at[2] - dx * n + dz * c + self.o[2]); RP.W.shift(b[0], w.x, w.z, s.yaw + a + r.yaw, Math.max(b[0].y0, -0.5), b[0].y1); });
+    },
+    turn: function (a) { this.a = a; this.lay(); }, tilt: function (a) { this.tl = a; this.lay(); }, move: function (x, y, z) { this.o = [x, y, z]; this.lay(); }, show: function (v) { this.g.visible = v; this.boxes.forEach(function (b) { b[0].off = !v; }); },
+    lock: function (v) { this.locked = v; },
+    open: function (to, by) {
+      if (this.kind === 'roll') { this.r.partL.forEach(function (p) { if (p.kind === 'roll' && p.q.link === this.q.link) p.want = to; }, this); } else {
+        if (to && by && this.kind === 'door') { var w = this.r.loc(by.x, by.z), dx = w.x - this.q.at[0], dz = w.z - this.q.at[2], nz = dx * Math.sin(this.q.yaw) + dz * Math.cos(this.q.yaw); this.dir = this.q.both === false ? 1 : nz > 0 ? 1 : -1; } this.want = to; }
+      RP.emit('door', this.r.id, this.name, to);
+    },
+    ready: function () {
+      var p = this, r = this.r, q = this.q; if (p.kind === 'door') {
+        var w = q.w, c = Math.cos(q.yaw), s = Math.sin(q.yaw), mid = { x: q.at[0] - q.side * w / 2 * c, z: q.at[2] + q.side * w / 2 * s }, a = r.at(mid.x, 0, mid.z), b = RP.W.addBox({ x: a.x, z: a.z, y0: FLOOR, y1: FLOOR + q.h, hx: w / 2, hz: 0.03, yaw: q.yaw + r.yaw, mat: q.mat || 'wood', kind: 'door', room: r.id }); r.boxes.push(b); p.boxes.push([b, { x: mid.x, z: mid.z, yaw: q.yaw }]);
+        p.id = 'room.' + r.id + '.' + p.name; if (q.auto === false) return; RP.Use.add({ id: p.id, at: { x: a.x, y: FLOOR + 1, z: a.z }, r: 1.6, rank: -1, get label() { return p.want ? RP.t('Close the door') : typeof p.locked === 'string' ? RP.t(p.locked) : RP.t('Open the door'); }, when: function () { return p.locked !== true; }, fn: function (who) { if (p.locked) { RP.emit('locked', r.id, p.name); return; } p.open(p.want ? 0 : 1, who.pos); } });
+      } else if (p.kind === 'roll' && q.i === 0) { a = r.at(q.at[0], 0, q.at[2]); b = RP.W.addBox({ x: a.x, z: a.z, y0: FLOOR, y1: FLOOR + q.h, hx: q.w ? q.w / 2 : 2.1, hz: 0.05, yaw: q.yaw + r.yaw, mat: 'metal', kind: 'door', room: r.id }); r.boxes.push(b); p.gate = b; }
+    },
+    gone: function () { if (this.id) RP.Use.del(this.id); },
+    step: function (dt) {
+      var p = this, w = p.want || 0; if (p.t === w) return; var was = p.t, v = p.kind === 'roll' ? 0.42 : 2.1; p.t = w > p.t ? Math.min(w, p.t + dt * v) : Math.max(w, p.t - dt * v); var e = p.t * p.t * (3 - 2 * p.t);
+      if (p.kind === 'door') p.turn((p.q.swing || 1.55) * (p.dir || 1) * e);
+      else if (p.kind === 'roll') {   // up the track and along under the ceiling
+        var ph = p.q.h / p.q.n, s = p.q.at[1] + p.t * p.q.h, top = p.q.h - 0.16, R0 = 0.42, L = R0 * Math.PI / 2, y, z, a; if (s < top) { y = s; z = 0; a = 0; } else if (s < top + L) { a = (s - top) / R0; y = top + Math.sin(a) * R0; z = (1 - Math.cos(a)) * R0; } else { a = Math.PI / 2; y = top + R0; z = R0 + s - top - L; }
+        p.o = [0, y - p.q.at[1], z]; p.tl = a; p.lay(); if (p.gate) { p.gate.y0 = FLOOR + p.t * p.q.h; p.gate.off = p.t > 0.94; if ((p.t > 0.94) !== (was > 0.94)) RP.W.navStale = true; }
+      }
+    }
+  };
+
+  // ------------------------------------------------------------------ the list
+  function Room(o) { this.def = o; this.id = o.id; this.pack = o.pack || o.id; this.st = 'far'; this.la = o.a == null ? 1 : o.a; this.lb = o.b == null ? 0 : o.b; this.ta = this.la; this.tb = this.lb; this.partL = []; this.parts = {}; this.points = {}; this.noWall = o.noWall; if (o.at) { this.x = o.at.x; this.z = o.at.z; this.yaw = o.at.yaw; this.set = true; this.c = Math.cos(this.yaw); this.s = Math.sin(this.yaw); } }
+  Room.prototype = {
+    at: function (x, y, z) { return { x: this.x + x * this.c + z * this.s, y: y + FLOOR, z: this.z - x * this.s + z * this.c }; },
+    loc: function (x, z) { var dx = x - this.x, dz = z - this.z; return { x: dx * this.c - dz * this.s, z: dx * this.s + dz * this.c }; },
+    light: function (a, b, sec) { this.ta = a; this.tb = b; this.lv = sec ? 1 / sec : 1e9; },
+    has: function (x, z, y) { if (this.st !== 'in') return false; var q = this.loc(x, z); return q.x > this.vlo[0] - 0.1 && q.x < this.vhi[0] + 0.1 && q.z > this.vlo[2] - 0.25 && q.z < this.vhi[2] + 0.1 && (y == null || y < this.vhi[1] + 0.4); }
+  };
+  X.add = function (o) { var r = X.all[o.id] = new Room(o); X.list.push(r); return r; };
+  X.of = function (x, z, y) { for (var i = 0; i < X.list.length; i++) if (X.list[i].st === 'in' && X.list[i].has(x, z, y)) return X.list[i]; return null; };
+  // 'garage.plan' -> the point's { x, y, z, yaw, kind } in the world, or null while nobody has been near enough for the room to be known
+  X.spot = function (name) { var i = String(name).indexOf('.'), r = i > 0 && X.all[name.slice(0, i)]; return r && r.points[name.slice(i + 1)] || null; };
+  X.ready = function (id) { return !!X.all[id] && X.all[id].st === 'in'; };
+  X.busy = function () { return X.list.some(function (r) { return r.st === 'coming'; }) || jobs.length > 0; };
+
+  var tick = 0;
+  RP.sys.add('rooms', {
+    order: 70,
+    init: function () { lightInit(); RP.City.on('drop', function (t) { X.list.forEach(function (r) { if (r.wall && r.wall.t === t) { r.cutB = null; r.wall = null; go(r); } }); }); RP.City.on('far', function (t) { X.list.forEach(function (r) { if (r.cutB && r.cutB.t === t) r.cutB = null; }); }); RP.City.on('near', function (t) { X.list.forEach(function (r) { if (r.st === 'in' && r.wall && r.wall.t === t) cutBox(r); }); }); },
+    clear: function () { X.here = null; },
+    step: function (dt) {
+      for (var i = 0; i < X.list.length; i++) { var r = X.list[i]; if (r.st !== 'in') continue; for (var j = 0; j < r.partL.length; j++) r.partL[j].step(dt); if (r.def.step) r.def.step(r, dt); }
+      var p = RP.G.player; if (p) { var h = X.of(p.pos.x, p.pos.z, p.pos.y); if (h !== X.here) { if (X.here) RP.emit('room', X.here.id, false); X.here = h; if (h) RP.emit('room', h.id, true); } }
+    },
+    frame: function (dt, sdt, on) {
+      var f = RP.G.focus, i, r, best = null, bd = 60; if (!f) return;
+      if (--tick < 0) {
+        tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (r.st === 'far' && r.d < NEAR && t && t.walls) come(r); else if ((r.st === 'in' || r.st === 'coming' || r.st === 'broken') && r.d > FAR) go(r); }
+      }
+      if (jobs.length) work(RP.G.loading || X.now ? 400 : 3); daylight(E.uRmD.value);
+      for (i = 0; i < X.list.length; i++) {
+        r = X.list[i]; if (r.st !== 'in') continue; r.d = Math.hypot(f.x - r.x, f.z - r.z); if (r.d < bd) { bd = r.d; best = r; }
+        if (r.la !== r.ta || r.lb !== r.tb) { var k = (r.lv || 1e9) * dt; r.la = M.clamp(r.ta, r.la - k, r.la + k); r.lb = M.clamp(r.tb, r.lb - k, r.lb + k); }
+        mixLight(r); var sh = r.d < 32; if (r.sh !== sh) { r.sh = sh; r.meshes.forEach(function (m) { m.castShadow = sh && (m.kind === 'S' || m.kind === 'V'); }); } if (r.def.frame) r.def.frame(r, dt);
+      }
+      if (best) { E.uRmL.value.set(best.la * X.K.lamp, best.lb * X.K.lamp, 1); } useVol(best);
+    }
+  });
+})();
