@@ -13,6 +13,7 @@ from fit import F, G, V0
 sm = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 STYLES = {
+    'buzz':   dict(comb='crown', top=.004, sides=.003, nape=.003, lift=.5, n=300, w=.008, strip='short', layers=1),      # (only painted)
     'crop':   dict(comb='crown', top=.020, sides=.006, nape=.005, lift=.7, n=1100, w=.008, strip='short', layers=2),
     'short':  dict(comb='forward', top=.036, sides=.012, nape=.009, lift=.6, n=1150, w=.009, strip='short', layers=3),
     'messy':  dict(comb='forward', top=.060, sides=.026, nape=.024, lift=.85, n=900, w=.012, strip='mid', layers=3, wave=.006),
@@ -60,6 +61,8 @@ class Head:
 
 def grow(h, style, put, a, body=None):
     st = dict(STYLES[style] if isinstance(style, str) else {**STYLES[style['like']], **style}); g = np.random.default_rng(st.get('seed', 11)); V, L = h['V'], h['L']; hd = Head(V); hd.add(body) if body is not None else None; eyey = (L[33, 1] + L[263, 1]) / 2; brow = L[[105, 334], 1].mean(); ear = (L[234] + L[454]) / 2; top = V[:13380, 1].max(); mid = np.array([0, brow + .01, ear[2] - .035]); half = abs(L[234][0] - L[454][0]) / 2
+    if max(st['top'], st['sides']) < .0105 and st['comb'] != 'out': return None
+    if st.get('lite'): st['n'] = int(st['n'] * .62); st['w'] *= 1.25
     # roots: even over the scalp, a few more along the front edge
     q = F[G == 'body']; T = mh.tri(q[(V[q][:, :, 1].min(1) > eyey - .10)]); ar = np.linalg.norm(np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]), axis=1); N = mh.normals(V, mh.tri(q)); m = st['n'] * 14; t = T[g.choice(len(T), m, p=ar / ar.sum())]; u = g.random((m, 2)); u = np.where(u.sum(1, keepdims=True) > 1, 1 - u, u); w = np.c_[1 - u.sum(1), u][..., None]; P = (V[t] * w).sum(1); Np = unit((N[t] * w).sum(1)); on = S.scalp(P[None], V, a)[0]; earw = (S.EAR[t] * w[..., 0]).sum(1); rec = st.get('recede', 0)
     if rec: on = on * sm(-(P[:, 2] - (L[10][2] - .02 - rec * (1 + 1.2 * np.minimum(1, np.abs(P[:, 0]) / .05) - 1.0))), -.004, .004) if 0 else on * (1 - sm(P[:, 2], L[10][2] - .045 - rec, L[10][2] - .040 - rec) * sm(P[:, 1], brow + .045, brow + .05))
@@ -108,6 +111,7 @@ def grow(h, style, put, a, body=None):
         pts[:, k] = x; nr[:, k] = n2
     # cut closer than this it is painted on the skin (skin.py), not grown
     if comb != 'out': ok = fine | (ln > st.get('least', .0105)); pts, nr, lay, hgt, fine = pts[ok], nr[ok], lay[ok], hgt[ok], fine[ok]; n = len(pts)
+    if not n: return None
     cards = [(pts, nr, np.full(n, st['w']) * g.uniform(.8, 1.2, n) * (1 if comb == 'out' else (.75 + .35 * hgt)) * np.where(fine, .62, 1), STRIPS[st['strip']], lay, 1.0)]
     if st.get('tail'): cards.append(tail(knot, kn[0], st['tail'], g, hd, st))
     if st.get('bun'): cards.append(bun(knot, kn[0], st['bun'], g))

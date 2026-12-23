@@ -9,30 +9,32 @@
  *   RP.In.take(a) true once per press, for things handled once a frame rather than in a step (pause, camera)
  *
  * Actions: up down left right sprint walk aim fire jump stealth cover reload melee throw wheel interact enter drop
- *          prev camera pause map
+ *          prev camera pause map phone horn
+ *   RP.In.tap(a)  as if it had been pressed · RP.In.screen = true while the phone is up: then firing, aiming and the pad's d-pad, A and B
+ *                 are not the game's; those presses come as RP.In.nav = ['u','d','l','r','a','b'] · RP.In.lookK slows the view (zoomed in)
  *
  * Keyboard and mouse (December 2026 layout):
  *   W A S D move · double-tap W to sprint (it lasts while W is held) · Alt walk
  *   Shift or the right mouse button aim (the right button also latches on a quick tap, so a trackpad can aim and click)
- *   Left mouse fire · Space jump/vault/roll · Ctrl or C stealth · Q cover · R reload · T melee · G throw · Tab wheel
- *   E use/swap · F vehicle · B drop · X previous weapon · V camera · M map · Esc or P pause
+ *   Left mouse fire · Space jump/vault/roll · Ctrl or C stealth · Q cover · R reload · Z melee · G throw · Tab wheel
+ *   E use/swap · F vehicle · B drop · X previous weapon · V camera · M map · T phone · H horn · Esc or P pause
  * Gamepad (standard layout): left stick move, click it to sprint; right stick look, click it for stealth; LT aim,
- *   RT fire, A jump, B melee, X reload, Y use, LB wheel, RB cover, d-pad up previous / down throw / left drop /
+ *   RT fire, A jump, B melee, X reload, Y use, LB wheel (a quick tap: the weapon before), RB cover, d-pad up phone / down throw / left drop /
  *   right camera, Start pause.
  * Touch: a move stick on the left (push past its ring to sprint), drag on the right to look, and buttons; in a car the
  *   stick steers and Go and Brake are buttons (actions go and stop).
  */
 (function () {
   'use strict';
-  var I = RP.In = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, wheel: 0, mouseDX: 0, mouseDY: 0, locked: false, pad: false, lastDevice: 'kbm' };
+  var I = RP.In = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, wheel: 0, mouseDX: 0, mouseDY: 0, locked: false, pad: false, lastDevice: 'kbm', screen: false, nav: [], lookK: 1 };
 
   var KEYS = {
     KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
     ShiftLeft: 'aim', ShiftRight: 'aim', Space: 'jump', ControlLeft: 'stealth', ControlRight: 'stealth', KeyC: 'stealth',
     KeyQ: 'cover', KeyR: 'reload', Tab: 'wheel', KeyV: 'camera', KeyG: 'throw', KeyE: 'interact', KeyX: 'prev',
-    Escape: 'pause', KeyP: 'pause', KeyM: 'map', KeyF: 'enter', KeyB: 'drop', KeyT: 'melee', AltLeft: 'walk', AltRight: 'walk'
+    Escape: 'pause', KeyP: 'pause', KeyM: 'map', KeyF: 'enter', KeyB: 'drop', KeyT: 'phone', KeyZ: 'melee', KeyH: 'horn', AltLeft: 'walk', AltRight: 'walk'
   };
-  var PAD = { 0: 'jump', 1: 'melee', 2: 'reload', 3: 'interact', 4: 'wheel', 5: 'cover', 6: 'aim', 7: 'fire', 9: 'pause', 11: 'stealth', 12: 'prev', 13: 'throw', 14: 'drop', 15: 'camera' };
+  var PAD = { 0: 'jump', 1: 'melee', 2: 'reload', 3: 'interact', 4: 'wheel', 5: 'cover', 6: 'aim', 7: 'fire', 9: 'pause', 11: 'stealth', 12: 'phone', 13: 'throw', 14: 'drop', 15: 'camera' };
   var TAP = 0.3;             // s: double-tap W = a press of W shorter than this, then another press within this of letting go
 
   var keys = {};             // actions held on the keyboard and mouse
@@ -57,11 +59,14 @@
   I.down = function (a) { return !!now[a]; };
   I.pressed = function (a) { return !!edgeP[a]; };
   I.released = function (a) { return !!edgeR[a]; };
-  I.take = function (a) { if (edgeP[a]) { edgeP[a] = false; return true; } return false; };
+  // read once a picture, not in a step: they wait for that, whatever the simulation has done with the rest
+  var ONCE = { phone: false, horn: false };
+  I.take = function (a) { if (ONCE[a]) { ONCE[a] = edgeP[a] = false; return true; } if (a in ONCE) return false; if (edgeP[a]) { edgeP[a] = false; return true; } return false; };
   // edges wait until a simulation step has read them, so a quick tap on a frame that runs no step isn't lost
   I.clearEdges = function () { edgeP = {}; edgeR = {}; };
+  I.tap = function (a) { edgeP[a] = true; };
   I.edges = function () {
-    for (var k in now) if (now[k] && !prev[k]) edgeP[k] = true;
+    for (var k in now) if (now[k] && !prev[k]) { edgeP[k] = true; if (k in ONCE) ONCE[k] = true; }
     for (k in prev) if (prev[k] && !now[k]) edgeR[k] = true;
   };
   I.assist = function () { return I.lastDevice !== 'kbm' || RP.settings.targeting !== 'free'; };
@@ -164,7 +169,15 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) dropTouches(); });
   }
   // a mission starts: nothing is still held from the last one
-  I.reset = function () { keys = {}; kbSprint = padSprint = false; letGoOfAim(); dropTouches(); I.clearEdges(); };
+  I.reset = function () { keys = {}; kbSprint = padSprint = false; letGoOfAim(); dropTouches(); I.clearEdges(); ONCE.phone = ONCE.horn = false; };
+
+  // the pad as a menu sees it, while a screen of the game's own (the phone) is up: held directions repeat
+  var pn = { d: '', t: 0, a: true, b: true };
+  function padNav(gp, dt) {
+    var B = function (n) { return !!(gp.buttons[n] && gp.buttons[n].pressed); }, d = B(12) ? 'u' : B(13) ? 'd' : B(14) ? 'l' : B(15) ? 'r' : '';
+    if (d !== pn.d) { pn.d = d; pn.t = 0.38; if (d) I.nav.push(d); } else if (d && (pn.t -= dt) <= 0) { pn.t = 0.13; I.nav.push(d); }
+    if (B(0) && !pn.a) I.nav.push('a'); if (B(1) && !pn.b) I.nav.push('b'); pn.a = B(0); pn.b = B(1);
+  }
 
   // ------------------------------------------------------------------ once a frame
   var _sx = 0, _sy = 0;
@@ -205,10 +218,12 @@
       if (padSprint && gm) now.sprint = true;
       var rm = deadZone(gp.axes[2] || 0, gp.axes[3] || 0);
       if (rm) { lx += _sx * rm * 3.2 * dt * RP.settings.sens; ly += _sy * rm * 2.4 * dt * RP.settings.sens * inv; I.lastDevice = 'pad'; }
-      for (var b in PAD) { var btn = gp.buttons[b]; if (btn && (btn.pressed || btn.value > 0.4)) { now[PAD[b]] = true; I.lastDevice = 'pad'; } }
+      var answers = RP.Talk && RP.Talk.choice;   // the d-pad picks an answer then (js/talk.js)
+      if (I.screen && !answers) padNav(gp, dt); else { pn.d = 'x'; pn.a = pn.b = true; }
+      for (var b in PAD) { var btn = gp.buttons[b]; if (b > 11 && (answers || I.screen) || b < 2 && I.screen) { if (btn && btn.pressed) I.lastDevice = 'pad'; continue; } if (btn && (btn.pressed || btn.value > 0.4)) { now[PAD[b]] = true; I.lastDevice = 'pad'; } }
     }
-    I.pad = !!gp;
-    I.move.x = mx; I.move.y = my; I.look.x = lx; I.look.y = ly;
+    I.pad = !!gp; if (I.screen) now.fire = now.aim = false;
+    I.move.x = mx; I.move.y = my; I.look.x = lx * I.lookK; I.look.y = ly * I.lookK;
     I.wheel = wheelAcc; wheelAcc = 0;
   };
 })();
