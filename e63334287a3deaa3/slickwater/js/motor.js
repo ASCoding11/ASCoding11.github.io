@@ -94,7 +94,7 @@
     for (i = sirens.length - 1; i >= 0; i--) { o = sirens[i]; if ((o.v !== best[0] && o.v !== best[1]) || o.mode !== (o.v.siren === 'yelp' ? 'yelp' : 'wail')) { o.l.stop(0.15); sirens.splice(i, 1); } }
     for (i = 0; i < 2; i++) {
       v = best[i]; if (!v) continue; o = null; for (j = 0; j < sirens.length; j++) if (sirens[j].v === v) o = sirens[j]; if (!o) { var md = v.siren === 'yelp' ? 'yelp' : 'wail', l = A.loop('siren.' + md, { pos: v.pos, gain: 0, bus: 'cars', ref: 11, roll: 0.95, lp: 6000, rev: 0.45, rate: i ? 1.035 : 1 }); if (!l) return; sirens.push(o = { v: v, mode: md, l: l, r: i ? 1.035 : 1 }); }
-      dx = v.pos.x - ear.x; dz = v.pos.z - ear.z; d = Math.hypot(dx, dz) || 1; away = ((Math.sin(v.yaw || 0) * (v.v || 0) - evx) * dx + (Math.cos(v.yaw || 0) * (v.v || 0) - evz) * dz) / d; o.l.at(v.pos.x, v.pos.y + 1.4, v.pos.z); o.l.rate(o.r * 343 / Math.max(250, 343 + away), 0.1); o.l.gain(me && !me.v.ty.open ? 0.12 : 0.19, 0.15); o.l.lp(Math.max(900, 6500 - d * 14), 0.2);
+      dx = v.pos.x - ear.x; dz = v.pos.z - ear.z; d = Math.hypot(dx, dz) || 1; away = ((Math.sin(v.yaw || 0) * (v.v || 0) - evx) * dx + (Math.cos(v.yaw || 0) * (v.v || 0) - evz) * dz) / d; o.l.at(v.pos.x, v.pos.y + 1.4, v.pos.z); o.l.rate(o.r * 343 / Math.max(250, 343 + away), 0.1); o.l.gain(me && !me.v.ty.open ? 0.16 : 0.25, 0.15); o.l.lp(Math.max(900, 6500 - d * 14), 0.2);
     }
   }
   var _s = [null, null], ex = 0, ez = 0, has = false;

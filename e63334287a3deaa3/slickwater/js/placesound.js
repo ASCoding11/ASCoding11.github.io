@@ -42,7 +42,7 @@
     // steam: from the city's own stacks
     var C = RP.City, T = C && C.at && C.at(x, z), q = T && T.stSteam, b = 26, bi = -1; if (q) for (i = 0; i < q.length; i += 3) { d = dist(x, z, q[i], q[i + 2]); if (d < b) { b = d; bi = i; } } if (bi >= 0 && ready('steam')) n = put(n, 'steam' + bi, 'steam', q[bi], q[bi + 1], q[bi + 2], STEAM, 0.35 * Math.min(1, (26 - b) / 10), b);
     // the car wash while it runs (js/sets/carwash.js)
-    var w = RP.Sets && RP.Sets.get && RP.Sets.get('carwash'); if (w && dist(x, z, 1748.7, 4110) < 45 && ready('wash') && w.run > 0) n = put(n, 'wash', 'wash', 1748.7, 1.6, 4110, WASH, 1.1, 0);
+    var w = RP.Sets && RP.Sets.get && RP.Sets.get('carwash'); if (w && dist(x, z, 1748.7, 4110) < 45 && ready('wash') && w.run > 0) n = put(n, 'wash', 'wash', 1748.7, 1.6, 4110, WASH, 0.8, 0);
     // the two that would be loudest here play; one that is playing already stays unless another is clearly louder
     best[0] = best[1] = null; for (i = 0; i < n; i++) { c = cand[i]; c.s = c.v * Math.min(1, c.G[3] / Math.max(c.d, 0.1)) * (slots[0] && slots[0].id === c.id || slots[1] && slots[1].id === c.id ? 1.5 : 1); if (!best[0] || c.s > best[0].s) { best[1] = best[0]; best[0] = c; } else if (!best[1] || c.s > best[1].s) best[1] = c; }
     for (j = 0; j < 2; j++) if (slots[j] && !(best[0] && best[0].id === slots[j].id) && !(best[1] && best[1].id === slots[j].id)) { slots[j].l.stop(0.5); slots[j] = null; }
@@ -73,7 +73,7 @@
       var R = RP.Roads, b = null, m = 16; if (!R || !R.near) return 0; var L = R.near(x, z, 16); for (var i = 0; i < L.length; i++) for (var k = 0; k < 2; k++) { var n = R.N[k ? L[i].e.b : L[i].e.a]; if (!n || !n.sig || n.i * 7 % 5) continue; var d = dist(x, z, n.x, n.z); if (d < m) { m = d; b = n; } }
       if (!b || S.post && S.post.n === b.i) return 0; if (!ready('walk.tick')) return 0; if (S.post) S.post.l.stop(0.2); _p.x = b.x + 7; _p.y = y - 0.4; _p.z = b.z + 7; S.post = { n: b.i, x: b.x, z: b.z, l: A.loop('walk.tick', { pos: _p, gain: 0.36 * inside, bus: 'amb', ref: 3, roll: 1.5, fade: 0.2 }) }; return 0;
     }],
-    [36, function (x, y, z, f) { var d = dist(x, z, P.ferry[0], P.ferry[1]); return d < 1500 && once('ferry', P.ferry[0] + rnd(-250, 150), 12, P.ferry[1] + rnd(150, 500), { gain: 1.5 * (1 - d / 2200), ref: 240, roll: 0.9, far: 2200, rev: 0.7, prio: 1, vary: 0.02 }); }]
+    [36, function (x, y, z, f) { var d = dist(x, z, P.ferry[0], P.ferry[1]); return d < 1500 && once('ferry', P.ferry[0] + rnd(-250, 150), 12, P.ferry[1] + rnd(150, 500), { gain: 1 * (1 - d / 2200), ref: 240, roll: 0.9, far: 2200, rev: 0.7, prio: 1, vary: 0.02 }); }]
   ];
 
   // ------------------------------------------------------------------ the hour: only the nearest tower strikes, on the hour between eight in the morning and ten at night

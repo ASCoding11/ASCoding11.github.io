@@ -21,7 +21,7 @@
   'use strict';
   var A = RP.Audio = { ok: false, indoor: 0, place: 'street', missing: {}, dropped: 0 };
   var ctx, master, world, music, under, under2, talking = false, buses = {}, noiseBuf, L = { x: 0, y: 0, z: 0 }, live = [], packs = {}, index = null, clips = {}, last = {}, spaces = {}, space = null, roomKind = null, small = false;
-  var MIX = { guns: 1.9, fx: 0.9, steps: 1, cars: 0.8, amb: 0.7, voice: 1, ui: 0.7 };
+  var MIX = { guns: 1.9, fx: 0.9, steps: 1, cars: 0.8, amb: 1.1, voice: 1.25, ui: 0.7 };
   var MAX = 44;                                          // sounds at once; the least important, quietest one gives way
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function dist(p) { var x = p.x - L.x, y = p.y - L.y, z = p.z - L.z; return Math.sqrt(x * x + y * y + z * z); }
@@ -118,11 +118,12 @@
     if (!A.ok || !clips[name] || A.not[name]) return null; o = o || {}; var c = choose(name), s = ctx.createBufferSource(), g = ctx.createGain(), f = null, p = null, end = g, t = ctx.currentTime, dead = false;
     s.buffer = c.b; s.loop = true; s.loopStart = c.t + 0.12; s.loopEnd = c.t + 0.12 + (c.loop || c.d - 0.24); s.playbackRate.value = o.rate || 1; g.gain.value = 0; g.gain.setTargetAtTime((o.gain == null ? 1 : o.gain) * c.v, t, o.fade || 0.15);
     s.connect(g); if (o.lp) { f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; f.Q.value = 0.4; g.connect(f); end = f; }
-    if (o.rev && space) { var sd = ctx.createGain(); sd.gain.value = o.rev; end.connect(sd); sd.connect(space.inp); }
+    var sd = null, rf = o.ref || 4, back = function (d) { return o.rev * rf / Math.max(rf, d * 0.8); };                  // (the echo of something far off is far off too)
+    if (o.rev && space) { sd = ctx.createGain(); sd.gain.value = o.pos ? back(dist(o.pos)) : o.rev; end.connect(sd); sd.connect(space.inp); }
     if (o.pos) { p = panner(o.pos, o.ref, o.roll, o.hrtf); end.connect(p); end = p; } end.connect(o.out || buses[o.bus || 'fx']); s.start(t, o.start != null ? s.loopStart + o.start : s.loopStart + Math.random() * (s.loopEnd - s.loopStart));
     return {
       name: name, gain: function (v, k) { if (!dead) g.gain.setTargetAtTime(v * c.v, ctx.currentTime, k || 0.1); }, rate: function (v, k) { if (!dead) s.playbackRate.setTargetAtTime(v, ctx.currentTime, k || 0.06); },
-      at: function (x, y, z) { if (p) { if (p.positionX) { var n = ctx.currentTime; p.positionX.setTargetAtTime(x, n, 0.03); p.positionY.setTargetAtTime(y, n, 0.03); p.positionZ.setTargetAtTime(z, n, 0.03); } else p.setPosition(x, y, z); } },
+      at: function (x, y, z) { if (p) { if (sd) sd.gain.setTargetAtTime(back(Math.sqrt((x - L.x) * (x - L.x) + (y - L.y) * (y - L.y) + (z - L.z) * (z - L.z))), ctx.currentTime, 0.1); if (p.positionX) { var n = ctx.currentTime; p.positionX.setTargetAtTime(x, n, 0.03); p.positionY.setTargetAtTime(y, n, 0.03); p.positionZ.setTargetAtTime(z, n, 0.03); } else p.setPosition(x, y, z); } },
       lp: function (hz, k) { if (f) f.frequency.setTargetAtTime(hz, ctx.currentTime, k || 0.15); }, stop: function (k) { if (dead) return; dead = true; k = k || 0.15; g.gain.setTargetAtTime(0, ctx.currentTime, k); s.stop(ctx.currentTime + k * 6); }
     };
   };

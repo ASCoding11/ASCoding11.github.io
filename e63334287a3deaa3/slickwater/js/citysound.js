@@ -65,7 +65,7 @@
     if (!l) l = loops[name] = A.loop(name, { gain: 0.0001, bus: 'amb', lp: 18000, fade: 1 }); l.gain(v, 0.7); l.lp(muffle > 0.9 ? 18000 : 500 + 5000 * muffle * muffle, 0.3);
   }
   function mix(x, y, z) {
-    var f = S.scene(x, y, z), i, k, v, r = S.room, out = f.room === 'tunnel' ? 0 : f.room ? 0.28 : f.car ? 0.5 : 1; muffle = f.room ? 0.25 : f.car ? 0.45 : 1; out *= 1 - f.solemn * 0.7;
+    var f = S.scene(x, y, z), i, k, v, r = S.room, out = f.room === 'tunnel' ? 0 : f.room ? 0.2 : f.car ? 0.32 : 1; muffle = f.room ? 0.25 : f.car ? 0.45 : 1; out *= 1 - f.solemn * 0.7;
     for (i = 0; i < OUT.length; i++) { k = OUT[i]; v = S.on ? BEDS[k](f) * out : 0; if (k === 'rain' && f.car) v *= 1.3; S.now[k] = v; set(k, v); }
     for (i = 0; i < IN.length; i++) { k = IN[i]; v = S.on && !(r && r[k] != null) ? INSIDE[k](f) : 0; if (r && r[k] != null) v = r[k]; S.now[k] = v; set(k, v); }
     for (i = OUT.length + IN.length; i < ALL.length; i++) { k = ALL[i]; v = S.on && f.room && (r ? r[k] : room && room.bed[k]) || 0; S.now[k] = v; set(k, v); }
@@ -73,11 +73,11 @@
 
   // ------------------------------------------------------------------ events: name, how many an hour of play (at most), when, [nearest, farthest], loudness, options
   var EVENTS = S.EVENTS = [
-    ['horn.far', 130, function (f) { return f.cars * (1 - f.inPark * 0.7); }, 60, 160, 0.55], ['horn', 45, function (f) { return f.cars * f.road; }, 35, 120, 0.4], ['siren.far', 14, function (f) { return 0.4 + f.cars * 0.6; }, 260, 800, 0.9], ['siren.near', 4, function (f) { return f.road * 0.8; }, 90, 200, 0.55],
+    ['horn.far', 130, function (f) { return f.cars * (1 - f.inPark * 0.7); }, 60, 160, 0.55], ['horn', 45, function (f) { return f.cars * f.road; }, 35, 120, 0.4], ['siren.far', 14, function (f) { return 0.4 + f.cars * 0.6; }, 260, 800, 0.62], ['siren.near', 4, function (f) { return f.road * 0.8; }, 90, 200, 0.55],
     ['airbrake', 40, function (f) { return f.cars * f.road; }, 25, 80, 0.28], ['truck', 14, function (f) { return (f.h > 23 || f.h < 7 ? 1 : 0.15) * (1 - f.inPark); }, 40, 120, 0.4], ['motorbike', 10, function (f) { return f.road * 0.8; }, 40, 130, 0.45], ['caralarm', 3, function (f) { return f.dark * 0.8 + 0.2; }, 100, 260, 0.4],
     ['plane', 7, function (f) { return 0.5 + f.inPark * 0.5; }, 400, 700, 0.8], ['heli', 5, function (f) { return 0.4 + f.water * 0.6; }, 250, 500, 0.8], ['dog', 14, function (f) { return f.inPark * 0.9 + (1 - f.cars) * 0.3; }, 30, 90, 0.4], ['bird', 90, function (f) { return f.h > 4.6 && f.h < 19 ? f.green * (1 - f.rain) * (1 + f.dawn * 2) : 0; }, 10, 35, 0.2],
     ['pigeon', 26, function (f) { return f.h > 6 && f.h < 19.5 ? (1 - f.inPark * 0.4) * (1 - f.rain) * (1 - f.high) : 0; }, 6, 22, 0.16], ['flap', 18, function (f) { return f.h > 6 && f.h < 19.5 ? 0.6 * (1 - f.rain) : 0; }, 5, 18, 0.15],
-    ['thunder', 60, function (f) { return f.rain > 0.75 ? 1 : 0; }, 300, 900, 1]
+    ['thunder', 60, function (f) { return f.rain > 0.75 ? 1 : 0; }, 300, 900, 0.7]
   ], _p = { x: 0, y: 0, z: 0 }, last = null;
   var under = 60;                                        // seconds to the next train under the street
   function events(x, y, z, dt) {
@@ -93,7 +93,7 @@
   S.grating = grating;
   function trains(f, x, y, z, dt) {
     under -= dt; if (under > 0) return; under = 50 + Math.random() * 110; var s = f.room === 'tunnel' ? { x: x + 6, y: y - 1, z: z + 18 } : grating(x, z, 45) || near(x, z, 7, 70); if (!s) { under = 12; return; }
-    if (A.play('subway', { pos: s, gain: f.room === 'tunnel' ? 0.6 : f.car ? 0.3 : 0.65, bus: 'amb', ref: 14, roll: 0.9, far: 300, rev: f.room === 'tunnel' ? 0.45 : 0.1, lp: f.room === 'tunnel' ? 0 : 340 + 900 * Math.max(0, 1 - s.d / 14), prio: 1, wall: false })) S.events++;
+    if (A.play('subway', { pos: s, gain: f.room === 'tunnel' ? 0.36 : f.car ? 0.3 : 0.65, bus: 'amb', ref: 14, roll: 0.9, far: 300, rev: f.room === 'tunnel' ? 0.45 : 0.1, lp: f.room === 'tunnel' ? 0 : 340 + 900 * Math.max(0, 1 - s.d / 14), prio: 1, wall: false })) S.events++;
   }
   // the nearest thing of a kind (js/city: props are x, y, z, yaw, v1, v2), looked for in the tile you stand on and the ones beside it
   function near(x, z, kind, reach) {
