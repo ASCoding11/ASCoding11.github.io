@@ -126,6 +126,7 @@
       city/landmarks/chelsearest
       city/landmarks/villageblocksdata
       city/landmarks/midwest-blocks
+      city/landmarks/midwest7
       city/landmarks/chelsea-lofts
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
