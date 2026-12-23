@@ -47,15 +47,15 @@
   mix({ prio: 2, jit: 0.02, ref: 4.5, lpd: 45, max: 70, rev: 0.35 }, { hurt: 0.6, down: 0.7, shout: 0.85 });
   mix({ prio: 1, jit: 0.05, ref: 7, lpd: 50, max: 90, rev: 0.35 }, { 'scream.w': 0.36, 'scream.m': 0.42 });
   mix({ prio: 0, jit: 0.05, ref: 2.4, lpd: 26, max: 34, rev: 0.22 }, { 'step.stone': 0.4, 'step.boot': 0.5, 'step.wood': 0.45, 'step.earth': 0.42, 'step.grass': 0.36, 'step.gravel': 0.4, 'step.metal': 0.42, 'step.water': 0.45, 'step.cloth': 0.24 });
-  mix({ prio: 3, ref: 11, lpd: 70, max: 420, rev: 0.3, sos: true }, { boom: 1.5 });
-  mix({ prio: 2, ref: 50, lpd: 200, max: 700, sos: true }, { 'boom.far': 1.2 });
+  mix({ prio: 3, ref: 11, lpd: 70, max: 420, rev: 0.3, sos: true }, { boom: 3.6 });
+  mix({ prio: 2, ref: 50, lpd: 200, max: 700, sos: true }, { 'boom.far': 2 });
   mix({ prio: 2, ref: 4, lpd: 40, max: 60, rev: 0.2 }, { puff: 0.6 });
   mix({ prio: 2, ref: 4, lpd: 60, max: 160 }, { motor: 0.5 });
   mix({ prio: 3, jit: 0, bus: 'ui' }, { ring: 0.2, 'ui.tick': 0.16, 'ui.ok': 0.24, 'ui.hit': 0.32, 'ui.head': 0.38, 'ui.kill': 0.42, 'ui.alert': 0.42, 'ui.objective': 0.3, 'radio.on': 0.2, 'radio.off': 0.2 });
   mix({ prio: 3, jit: 0, ref: 70, roll: 0.5, lpd: 400, max: 400 }, { 'ui.glint': 0.26 });
   mix({ prio: 2, jit: 0, ref: 5, roll: 1.1, lpd: 45, max: 90, rev: 0.1 }, { 'eng.city': 0.5, 'eng.spider': 0.5, 'eng.berlina': 0.5, 'eng.boat': 0.5, squeal: 0.42, scrub: 0.5, wash: 0.4 });
   mix({ prio: 2, jit: 0 }, { road: 0.34, rush: 0.32 });
-  mix({ prio: 2, jit: 0, ref: 16, lpd: 120, max: 420, rev: 0.1 }, { rotor: 0.85 });
+  mix({ prio: 3, jit: 0, ref: 26, lpd: 120, max: 500, rev: 0.1 }, { rotor: 1.6 });
   mix({ prio: 2, jit: 0, ref: 14, lpd: 140, max: 260, rev: 0.2 }, { alarm: 0.4 });
   mix({ prio: 1, jit: 0.01, ref: 7, lpd: 90, max: 130, rev: 0.4 }, { 'horn.city': 0.5, 'horn.spider': 0.5, 'horn.berlina': 0.5 });
   mix({ prio: 2, ref: 6, lpd: 50, max: 110, rev: 0.25 }, { crash: 0.95, bump: 0.6, 'door.open': 0.4, 'door.shut': 0.55, starter: 0.45, splash: 0.75, stroke: 0.34 });
@@ -199,7 +199,7 @@
 
   // everything else gives way for a moment
   function duck(g, k, hold, back) { var t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(k, t, 0.012); g.gain.setTargetAtTime(1, t + hold, back); }
-  var ears = 0, earsT = 1, hush = 0, tail = null;                               // ears: how deafened you are (1 to 0), hush: how lately it was loud (the insects stop)
+  var ears = 0, earsT = 1, earsAt = 0, hush = 0, tail = null;                   // ears: how deafened you are (1 to 0, from earsAt on), hush: how lately it was loud (the insects stop)
 
   // ------------------------------------------------------------------ guns
   var FAR = { pistol: 'light', revolver: 'light', smg: 'light', rifle: 'rifle', rifle2: 'rifle', mg: 'rifle', shotgun: 'heavy', shotgun2: 'heavy', sniper: 'heavy', gl: 'heavy', rl: 'heavy' };
@@ -249,7 +249,7 @@
     if (!A.ok) return; k = k || 1; var d = L.distanceTo(pos), f = M.clamp((d - 60) / 140, 0, 1) * Math.PI / 2, near = M.clamp(1 - d / (9 + 7 * k), 0, 1);
     if (f < 1.55) start('boom', pos, { vol: Math.min(1.25, 0.7 + 0.3 * k) * Math.cos(f), rate: k > 1.5 ? 0.88 : 1 }); if (f > 0.05) start('boom.far', pos, { vol: Math.sin(f) });
     if (d < 120) { hush = 1; duck(bus.amb, 0.15, 0.5, 1.2); duck(bus.music, 0.35, 0.5, 1); }
-    if (near > 0.05) { ears = Math.max(ears, 0.35 + 0.65 * near); earsT = 1.6 + 2.4 * near; bus.ears.frequency.setTargetAtTime(700, ctx.currentTime + 0.05, 0.02); start('ring', null, { vol: near, at: 0.08 }); }
+    if (near > 0.05) { ears = Math.max(ears, 0.35 + 0.65 * near); earsT = 1.6 + 2.4 * near; earsAt = ctx.currentTime + d / 343 + 0.3; start('ring', null, { vol: near, at: d / 343 + 0.25 }); }       // (the blast itself is heard in full: then the ears close)
   };
 
   // ------------------------------------------------------------------ people
@@ -307,7 +307,7 @@
     _p.set(v.pos.x, v.pos.y + 0.6, v.pos.z);
     if (!own) { _q.copy(_p).sub(L); d = Math.max(1, _q.length()); var pv = p.vehicle ? p.vehicle : null, away = ((Math.sin(v.yaw) * v.v - (pv ? Math.sin(pv.yaw) * pv.v : 0)) * _q.x + (Math.cos(v.yaw) * v.v - (pv ? Math.cos(pv.yaw) * pv.v : 0)) * _q.z) / d; dop = 343 / (343 + M.clamp(away, -80, 80)); }
     for (i = 0; i < 2 && e.hz > n[i + 1]; i++);
-    w = M.clamp(Math.log(e.hz / n[i]) / Math.log(n[i + 1] / n[i]), 0, 1) * Math.PI / 2; u = (0.5 + 0.5 * e.load) * (0.75 + 0.25 * M.clamp(u, 0, 1)) * (own ? 1 : 1.15);
+    w = M.clamp(Math.log(e.hz / n[i]) / Math.log(n[i + 1] / n[i]), 0, 1) * Math.PI / 2; u = (0.5 + 0.5 * e.load) * (0.75 + 0.25 * M.clamp(u, 0, 1)) * (own ? 1.9 : 1.15);
     loop('e' + e.id + '.' + (i & 1), 'eng.' + v.type, _p, { v: i, vol: u * Math.cos(w), rate: e.hz * dop / n[i], pull: own ? 9 : 2.6, dull: 0.45 * (1 - e.load) });
     loop('e' + e.id + '.' + (i + 1 & 1), 'eng.' + v.type, _p, { v: i + 1, vol: u * Math.sin(w), rate: e.hz * dop / n[i + 1], pull: own ? 9 : 2.6, dull: 0.45 * (1 - e.load) });
     if (v.screech) loop('q' + e.id, 'squeal', _p, { vol: M.clamp(Math.abs(v.slip) * 2.2, 0.3, 1), rate: 0.88 + 0.3 * sp / top, pull: 2.6 });
@@ -368,8 +368,8 @@
     if ((scan -= dt) < 0) { scan = 0.4; feel(p); look(p); }
     people(dt, p); traffic(dt, p); around(dt, p);
     // deafened by a blast it comes back slowly; badly hurt, the world goes dull
-    ears = Math.max(0, ears - dt / earsT); hurt = p.alive ? M.clamp((28 - p.hp) / 28, 0, 1) : 0.8;
-    f = Math.min(20000 * Math.pow(0.035, Math.pow(ears, 0.7)), 20000 * Math.pow(0.16, hurt)); if (Math.abs(f - A.earsF) > 40 || A.earsF == null) { A.earsF = f; bus.ears.frequency.setTargetAtTime(f, t, 0.08); }
+    k = t < earsAt ? 0 : ears; if (k) ears = Math.max(0, ears - dt / earsT); hurt = p.alive ? M.clamp((28 - p.hp) / 28, 0, 1) : 0.8;
+    f = Math.min(20000 * Math.pow(0.035, Math.pow(k, 0.7)), 20000 * Math.pow(0.16, hurt)); if (Math.abs(f - A.earsF) > 40 || A.earsF == null) { A.earsF = f; bus.ears.frequency.setTargetAtTime(f, t, 0.08); }
     for (k in loops) if (loops[k].seen !== frameNo) { stop(loops[k], 0.12); delete loops[k]; }
   };
   A._ = { voices: voices, bus: bus, tab: TAB, start: start, loops: function () { return loops; }, at: L };

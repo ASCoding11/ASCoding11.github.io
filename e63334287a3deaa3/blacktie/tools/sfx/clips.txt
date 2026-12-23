@@ -1,6 +1,6 @@
 # What is cut from which recording: name, FSD50K clip id, from, to (seconds), options.
 # hp=, lp= filters in Hz; fi=, fo= fades in ms (3 and 25% of the length, at most 150, if not given); pk= peak (0.9); ch=L or R takes one channel; loop = a bed that must run round: no fades, evened out in loudness.
-# --- shots: the first moments of each (the crack and the sub-bass are added by js/sfx.js)
+# --- shots: the first moments of each (the crack and the sub-bass are added in recipes.js)
 gun.pistol.1     138679   0.000   0.340  hp=50
 gun.pistol.2     427592   0.120   0.330  hp=50
 gun.pistol.3     151065   0.188   0.560  hp=50
