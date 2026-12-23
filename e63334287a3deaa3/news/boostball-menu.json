@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Boostball's menu is ready to click sooner",
+  "tags": ["Boostball"],
+  "items": ["The menu no longer freezes for up to a second while the arena gets ready behind it."],
+  "es": {
+    "Boostball's menu is ready to click sooner": "El menú de Boostball responde antes",
+    "Boostball": "Boostball",
+    "The menu no longer freezes for up to a second while the arena gets ready behind it.": "El menú ya no se congela hasta un segundo mientras el estadio se prepara detrás."
+  }
+}
