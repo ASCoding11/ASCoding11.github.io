@@ -175,10 +175,13 @@
   // alike, from one creature to the next either. For c, the block is clean.w x clean.h cells, two rows to each of `bits` bands; hp:
   // what a cell takes, in cells of brushing (sand, mud) or taps (lump, glowing lump); speed: cells a second the brush can do; reach:
   // how far round the brush it cleans; last: a band falls clean with this many cells left; mud, lump, blast: how many there are.
-  // For f, turned: how many of the seven pieces lie the wrong way round.
+  // For f, turned: how many of the seven pieces lie the wrong way round; cuts: where each bone broke, a number dig.js makes the cuts of
+  // the sheet-sized picture from. Those numbers were looked for: with them no two pieces of a bone look alike. A new bone to fit, or
+  // one drawn differently, needs a number of its own; test.js says so, and which pieces look alike.
   D.DIG = {
     w: 13, h: 19, start: 6, bits: 7, apart: 4, lamp: [1, 3, 5, 8], earth: 0.7, stone: 1.4, drive: 0.12, every: 6, first: 2, parts: 7, per: 0.01,
     clean: { w: 10, h: 14, speed: 14, reach: 1.2, hp: [0, 5, 11, 3, 1], last: 3 },
+    sheet: { w: 320, h: 150 }, cuts: { 2: 967, 5: 26, 7: 983, 10: 576, 13: 381, 16: 45, 18: 557, 22: 181, 26: 72, 29: 497, 33: 66, 35: 570, 38: 403, 41: 78 },
     list: [
       { id: 'tri', name: 'Triceratops', mine: 0, stone: 3, boulder: 5, cave: 3, bang: 0, jobs: 'dcfdcfd', mud: 5, lump: 4, blast: 0, turned: 2, bones: ['Tail', 'Back legs', 'Ribs', 'Backbone', 'Front legs', 'Frill', 'Skull'] },
       { id: 'steg', name: 'Stegosaurus', mine: 1, stone: 5, boulder: 7, cave: 3, bang: 2, jobs: 'fcdfdcf', mud: 7, lump: 6, blast: 1, turned: 3, bones: ['Tail', 'Back legs', 'Ribs', 'Front legs', 'Back plates', 'Backbone', 'Skull'] },
