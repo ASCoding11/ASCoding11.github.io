@@ -598,16 +598,42 @@
   // ------------------------------------------------------------------ The New York Minute: a cross of glass behind screens of pale ceramic rods that rise past its roof
   S('nyGl', { kind: 1, bay: 3.05, fh: 4.19, w: 2.9, h: 3.3, sill: 0.5, n: 1, dep: 0.08, px: 1, py: 1, fr: 0.04, tex: 'stucco', wall: '#adb2b4', mu: '#d5d8d8', gl: '#f2f4f4', f0: 0.3, bl: 0.45, e: 0, lit: 1.3, metal: 0.4, rough: 0.35, grit: 0.2 });
   S('nyRod', { kind: 1, bay: 1.525, fh: 4.19, w: 1.45, h: 1.15, sill: 1.35, n: 1, dep: 0.32, px: 1, py: 1, fr: 0.02, tex: 'stucco', wall: '#c3c6c6', mu: '#d5d8d8', gl: '#c4ccd0', f0: 0.08, bl: 0.2, e: 0, lit: 1.3, bn: 1, bh: 0.12, jh: 0.2, rough: 0.6, grit: 0.15 }); S('nySteel', { kind: 0, tex: 'stucco', wall: '#b9bcbd', metal: 0.3, rough: 0.5, grit: 0.2 });
+  S('nyFr', { kind: 0, tex: 'stucco', wall: '#7d848a', metal: 0.45, rough: 0.5, grit: 0.3 }); S('nyOr', { kind: 0, tex: 'stucco', wall: '#b0683c', glow: 0.18, jw: 1.5, jh: 3.5, grit: 0.3 }); S('nyGr', { kind: 0, tex: 'stucco', wall: '#5d6b3c', rough: 1, grit: 0.6 }); S('nyCl', { kind: 0, tex: 'stucco', wall: '#d9d2c6', glow: 0.3, jw: 3, jh: 3, grit: 0 }); S('nyFl', { kind: 0, tex: 'stucco', wall: '#8b7a64', rough: 0.35, jw: 1.2, jh: 1.2 }); S('nyWd', { kind: 0, tex: 'stucco', wall: '#a5713c', glow: 0.2, rough: 0.6 }); S('nyBi', { kind: 0, tex: 'stucco', wall: '#dcd8cc', rough: 0.8 });
+  // a column put together from four angles with steel laced across: a: along x (true) or along z
+  function laced(k, x, z, h, a) {
+    [-0.26, 0.26].forEach(function (e) { k.box(x + (a ? e : 0), z + (a ? 0 : e), a ? 0.1 : 0.42, a ? 0.42 : 0.1, 0.1, h, 'nyFr', { plain: true }); }); k.box(x, z, a ? 0.8 : 0.55, a ? 0.55 : 0.8, 0.1, 0.5, 'nyFr', { plain: true });
+    for (var y = 0.6, i = 0; y < h - 0.6; y += 0.62, i++) strut(k, [x + (a ? -0.24 : 0.16), y, z + (a ? 0.16 : -0.24)], [x + (a ? 0.24 : 0.16), y + 0.58, z + (a ? 0.16 : 0.24)], 0.035, 'nyFr'), strut(k, [x + (a ? 0.24 : -0.16), y, z + (a ? -0.16 : 0.24)], [x + (a ? -0.24 : -0.16), y + 0.58, z + (a ? -0.16 : -0.24)], 0.035, 'nyFr');
+  }
+  // a stout steel bollard, its top cut at a slant
+  function slant(k, x, z) { var n = 8, R = 0.2, T = [], i, a, b; for (i = 0; i <= n; i++) { a = i / n * Math.PI * 2; T.push([x + Math.cos(a) * R, 0.98 + Math.sin(a) * 0.09, z + Math.sin(a) * R]); } for (i = 0; i < n; i++) { a = T[i]; b = T[i + 1]; k.quad([b[0], 0.1, b[2]], [a[0], 0.1, a[2]], a, b, 'tsSteel', { plain: true }); } k.poly(T.slice(0, n).reverse(), 'tsSteel'); k.solid(x, z, R, R, 0, 1.1); }
   L.add('timesTower', { x: -230, z: 362, near: 380, high: 250, cut: [[-193.8, 364.2, 5]],
     shell: function (k) {
       var P = [-260.4, 337.9, -260.3, 383.4, -245.8, 383.3, -245.7, 391.1, -227.4, 391, -227.3, 382.2, -212.7, 382.1, -212.8, 338.2, -228.2, 338.2, -228.3, 332.5, -246.5, 332.5, -246.6, 337.9], Q = [-212.8, 334, -212.8, 390.4, -139, 390.2, -139.2, 334]; solid(k, [-260, 338, -212.8, 383], 240); solid(k, [-246, 332.5, -227.4, 391], 240); solid(k, Q, 22);
-      shops(k, Q, 6, ['news', 'lobby', 'coffee', 'kerb', 'lobby', 'slurp', 'stiff', 'bank'], { b: 10 }); k.prism(Q, 6, 22, 'nyGl', { top: 'tsRoof' }); shops(k, P, 7.4, ['lobby'], { b: 9 }); k.flood = ['#e8eef4', 0.35, 0.12, 8, 240, 1]; k.prism(P, 7.4, 227.6, 'nyGl', { top: 'tsRoof' });
+      shops(k, Q, 6, ['news', 'lobby', 'coffee', 'kerb', 'lobby', 'slurp', 'stiff', 'bank'], { b: 10 }); k.prism(Q, 6, 22, 'nyGl', { top: 'tsRoof' }); 
+      // the hall: open from street to street behind the glass, walls the colour of marigolds round the lifts, steel columns, a garden of birches at its back
+      [[-236.55, 360.7, 47.4, 45.2, 0], [-236.95, 361.75, 18.8, 58.4, 0.02]].forEach(function (b) { k.box(b[0], b[1], b[2], b[3], 7.18 - b[4], 7.42, 'nyCl', { under: true }); k.box(b[0], b[1], b[2], b[3], 0, 0.17 + b[4] * 0.5, 'nyFl', { top: 'nyFl' }); });
+      k.box(-237, 356, 13, 9, 0.1, 7.2, 'nyOr', { plain: true }); k.box(-237, 369, 13, 7, 0.1, 7.2, 'nyOr', { plain: true }); [-232, -242].forEach(function (x) { k.box(x, 362.9, 0.8, 4.2, 0.1, 7.2, 'nyWd', { plain: true }); }); [345.5, 379].forEach(function (z) { k.box(-237, z, 26, 0.3, 7.02, 7.12, 'tsWarm', { under: true, plain: true }); }); [-252, -221].forEach(function (x) { k.box(x, 361, 0.3, 34, 7.02, 7.12, 'tsWarm', { under: true, plain: true }); }); k.flood = ['#e8eef4', 0.35, 0.12, 8, 240, 1]; k.prism(P, 7.4, 227.6, 'nyGl', { top: 'tsRoof' });
       // the screens of rods stand off the four fronts, stop short of the corners, and go on above the roof with sky behind them
       [[-261.2, 340.6, -261.2, 380.7], [-211.9, 380, -211.9, 340.4], [-230.2, 331.6, -244.7, 331.6], [-243.8, 392, -229.3, 392]].forEach(function (f, i) { var dx = f[2] - f[0], dz = f[3] - f[1], nx = i === 0 ? 0.3 : i === 1 ? -0.3 : 0, nz = i === 2 ? 0.3 : i === 3 ? -0.3 : 0, y0 = i === 1 ? 27 : 11; k.prism([f[0], f[1], f[2], f[3], f[2] + nx, f[3] + nz, f[0] + nx, f[1] + nz], y0, 227.6, 'nyRod'); k.prism([f[0], f[1], f[2], f[3], f[2] + nx, f[3] + nz, f[0] + nx, f[1] + nz], 227.6, 249, 'tsLouvre', { top: 'nySteel' }); });
       // steel left bare in the notches of the cross: rods in Xs two floors high
       [[-253.6, 332.9, 1], [-220.4, 332.9, 1], [-253, 389.6, -1], [-220.2, 389.6, -1]].forEach(function (c) { for (var i = 0; i < 9; i++) { var y = 10 + i * 24, w = 6.4; strut(k, [c[0] - w, y, c[1] + 4.6 * c[2]], [c[0] + w, y + 24, c[1] + 4.6 * c[2]], 0.14, 'nySteel'); strut(k, [c[0] + w, y, c[1] + 4.6 * c[2]], [c[0] - w, y + 24, c[1] + 4.6 * c[2]], 0.14, 'nySteel'); } });
       k.prism([-241.3, 353.8, -241.2, 370.1, -232.4, 370, -232.4, 353.8], 227.6, 238, 'tsLouvre', { top: 'tsRoof' }); k.flood = ['#ffffff', 0.7, 0.7, 238, 319, 1]; k.lathe(-236.8, 362, [[1.1, 238], [0.9, 262], [0.6, 285], [0.32, 305], [0.1, 319], [0, 319.2]], 8, 'nySteel'); k.flood = null;
       scr([-261.6, 341, -261.6, 380.4], 13, 18, { kind: 'sign', s: 'THE NEW YORK MINUTE', cut: true, k: 1.3, off: 0.4, rim: 0 }); k.box(-263.4, 360.6, 4, 26, 6.6, 7.1, 'nySteel', { under: true });
+      [[-259.6, 332.9], [-247.6, 332.9], [-226.6, 332.9], [-259.6, 389.8], [-226.2, 389.8], [-214, 389.8]].forEach(function (c) { k.box(c[0], c[1], 0.62, 0.42, 9.8, 227, 'nySteel', { plain: true }); });
+      // the low wing's steel: one beam over all its shops instead of painted names
+      [[-175.9, 333.7, 73.8, 0.5], [-175.9, 390.6, 73.8, 0.5]].forEach(function (b) { k.box(b[0], b[1], b[2], b[3], 4.7, 6.3, 'nyFr', { plain: true, under: true }); });
+    },
+    detail: function (k) {
+      // the panes' frames all round the hall, one bar at the height of the doors
+      var P = [-260.4, 337.9, -260.3, 383.4, -245.8, 383.3, -245.7, 391.1, -227.4, 391, -227.3, 382.2, -212.7, 382.1, -212.8, 338.2, -228.2, 338.2, -228.3, 332.5, -246.5, 332.5, -246.6, 337.9], i, j;
+      for (i = 0; i < P.length; i += 2) { var x0 = P[i], z0 = P[i + 1], x1 = P[(i + 2) % P.length], z1 = P[(i + 3) % P.length], l = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(l / 2.9)), h = Math.abs(x1 - x0) > Math.abs(z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; [[0.1, 0.32], [2.95, 3.1], [6.95, 7.4]].forEach(function (y) { k.box(mx, mz, h ? l : 0.14, h ? 0.14 : l, y[0], y[1], 'nyFr', { plain: true, under: true }); });
+        for (j = 0; j < n; j++) { k.box(x0 + (x1 - x0) * j / n, z0 + (z1 - z0) * j / n, 0.12, 0.12, 0.1, 7.2, 'nyFr', { plain: true }); } }
+      // doors on Eighth Avenue, the desk, the birches
+      for (i = 0; i < 6; i++) { k.box(-260.5, 353.4 + i * 2.4, 0.1, 0.09, 0.2, 2.95, 'nyFr', { plain: true }); k.box(-260.72, 354.2 + i * 2.4, 0.05, 0.05, 0.8, 1.9, 'tsSteel', { plain: true }); } k.box(-249, 361, 1.1, 6.5, 0.15, 1.2, 'nyWd');
+      [[-219, 345], [-217.5, 351], [-220.4, 356.5], [-217.2, 362], [-219.6, 368], [-217.8, 374.5]].forEach(function (b, n) { k.lathe(b[0], b[1], [[0.11, 0.15], [0.08, 3.4], [0.04, 6.9]], 6, 'nyBi'); }); k.box(-218.6, 360, 5.6, 34, 0.16, 0.42, 'nyGr', { plain: true });
+      // the laced columns before the wing on both streets and in the notches of the tower; the bollards
+      for (i = 0; i < 9; i++) { laced(k, -211 + i * 9, 333.3, 6, true); laced(k, -211 + i * 9, 391, 6, true); } [[-259.6, 332.9], [-247.6, 332.9], [-226.6, 332.9], [-259.6, 389.8], [-226.2, 389.8], [-214, 389.8]].forEach(function (c) { laced(k, c[0], c[1], 9.8, true); });
+      [-257, -254.8, -252.6, -250.4, -224.6, -222.4, -220.2, -218, -215.8].forEach(function (x) { slant(k, x, 387.4); });
     }
   });
 
