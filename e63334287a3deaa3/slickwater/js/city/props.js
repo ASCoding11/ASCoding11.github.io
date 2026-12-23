@@ -31,6 +31,7 @@
       ['link', 'link', 0, [14, 45, 220], 1.7, 1.45, 1], ['signpole0', 'signpole', 0, [20, 110], 1.6, 1.5, 1], ['signpole1', 'signpole', 1, [20, 110], 1.6, 1.5, 1], ['signpole2', 'signpole', 2, [20, 110], 1.6, 1.5, 1], ['stop', 'stop', 0, [25, 130], 1.7, 1.6, 1],
       ['shelter', 'shelter', 0, [16, 50, 230], 2.8, 1.3, 1], ['shelterBare', 'shelter', 1, [16, 50, 230], 2.8, 1.3, 1], ['newsstand', 'newsstand', 0, [16, 50, 230], 2.9, 1.3, 1], ['subway', 'subway', 0, [16, 48, 170], 3, 1.2, 1],
       ['sigpost0', 'sigpost', 0, [22, 70, 300], 6.5, 3.5, 1], ['sigpost1', 'sigpost', 1, [22, 70, 300], 5.4, 3.5, 1], ['shortpost', 'shortpost', 0, [18, 110], 1.8, 1.6, 1], ['sighead', 'sighead', 0, [18, 60, 330], 0.8, 0, 1], ['pedhead', 'pedhead', 0, [16, 110], 0.4, 0.2, -1], ['blade', 'blade', 0, [30, 130], 1.1, 0.1, -1], ['oneway0', 'oneway', 0, [30, 110], 0.6, 0.2, -1], ['oneway1', 'oneway', 1, [30, 110], 0.6, 0.2, -1],
+      ['bistro0', 'bistro', 0, [9, 26, 90], 1, 0.4, 1], ['bistro1', 'bistro', 1, [9, 26, 90], 1, 0.4, 1], ['bistro2', 'bistro', 2, [11, 34, 140], 1.5, 1.2, 1], ['bistro3', 'bistro', 3, [11, 34, 140], 1.5, 1.2, 1], ['granite', 'granite', 0, [14, 110], 0.7, 0.25, 1], ['dock', 'dock', 0, [12, 80], 0.6, 0.4, 1], ['dockpost', 'dockpost', 0, [16, 130], 1.2, 1, 1],
       ['cart0', 'cart', 0, [14, 45, 170], 1.8, 1.2, 1], ['cart1', 'cart', 1, [14, 45, 200], 2.2, 1.3, 1], ['steamstack', 'steamstack', 0, [14, 45, 260], 1.7, 1.4, 1], ['cone', 'cone', 0, [12, 70], 0.4, 0.35, 1], ['shed', 'shed', 0, [22, 70, 280], 2.9, 2, 1],
       ['tank', 'tank', 0, [45, 120, 700], 4.2, 3.7, 1], ['cool', 'cool', 0, [30, 90, 420], 0.95, 0.5, 1], ['vent', 'vent', 0, [35, 200], 0.6, 0.5, -1], ['pipe', 'pipe', 0, [35, 160], 0.7, 0.6, -1], ['stack', 'stack', 0, [45, 320], 1.3, 1.1, 1], ['dish', 'dish', 0, [30, 170], 0.8, 0.8, -1], ['hvac', 'hvac', 0, [35, 320], 1.4, 0.7, 1]];
     return [F.prints].concat(L.map(function (d) { return function () { P.model(d[0], { levels: J[d[1]](d[2]), lines: d[3].map(function (v) { return v * k; }), rad: d[4], cy: d[5], cast: q === 'low' ? -1 : d[6] }); }; }), function () { fxMake(); });
@@ -63,7 +64,7 @@
 
   // ------------------------------------------------------------------ a tile's things
   var TX = [''], txId = {}; function word(s) { if (txId[s] == null) { txId[s] = TX.length; TX.push(s); } return txId[s]; }
-  var SOLID = { hydrant: [0.17, 0.17, 0.9, 'metal'], lamp: [0.13, 0.13, 8.5, 'metal'], crook: [0.18, 0.18, 6, 'metal'], basket: [0.3, 0.3, 0.86, 'metal'], mailbox: [0.31, 0.31, 1.27, 'metal'], meter: [0.15, 0.12, 1.55, 'metal'], news0: [0.45, 0.2, 1.14, 'metal'], news1: [0.7, 0.2, 1.14, 'metal'], news2: [0.93, 0.2, 1.14, 'metal'],
+  var SOLID = { bistro0: [0.33, 0.33, 0.74, 'metal'], bistro1: [0.33, 0.33, 0.74, 'metal'], bistro2: [0.33, 0.33, 0.74, 'metal'], bistro3: [0.33, 0.33, 0.74, 'metal'], granite: [0.6, 0.3, 0.5, 'stone'], dock: [0.4, 0.2, 0.75, 'metal'], dockpost: [0.4, 0.22, 2.1, 'metal'], hydrant: [0.17, 0.17, 0.9, 'metal'], lamp: [0.13, 0.13, 8.5, 'metal'], crook: [0.18, 0.18, 6, 'metal'], basket: [0.3, 0.3, 0.86, 'metal'], mailbox: [0.31, 0.31, 1.27, 'metal'], meter: [0.15, 0.12, 1.55, 'metal'], news0: [0.45, 0.2, 1.14, 'metal'], news1: [0.7, 0.2, 1.14, 'metal'], news2: [0.93, 0.2, 1.14, 'metal'],
     bench: [1.05, 0.26, 0.46, 'metal'], parkbench: [1.15, 0.28, 0.46, 'wood'], planter0: [0.45, 0.45, 0.6, 'stone'], planter1: [0.55, 0.25, 0.63, 'metal'], planter2: [0.45, 0.45, 0.6, 'stone'], link: [0.14, 0.43, 2.9, 'metal'], newsstand: [1.85, 0.9, 2.7, 'metal'], sigpost0: [0.17, 0.17, 5.8, 'metal'], sigpost1: [0.17, 0.17, 5.8, 'metal'], shortpost: [0.1, 0.1, 3.2, 'metal'], cart0: [0.95, 0.43, 1, 'metal'], cart1: [1.5, 0.8, 2.6, 'metal'], steamstack: [0.35, 0.35, 2.9, 'metal'], tank: [1.75, 1.75, 6, 'wood'], hvac: [1.05, 0.65, 1.3, 'metal'], stack: [0.48, 0.3, 1.8, 'stone'], cool: [0.5, 0.5, 0.9, 'metal'] };
   function tile(t) {
     var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; t.stLamps = []; var lamps = [], busy = [];
@@ -76,7 +77,7 @@
       for (var i = 0; i < posts.length; i++) { var p = posts[i], d = Math.hypot(p.x - x, p.z - z); if (d < 7) { if (p.big && !p.lamp) { p.lamp = true; add('lampTop', p.x, 0.15, p.z, yaw); t.stLamps.push(p.x + Math.sin(yaw) * 2.28, 9.2, p.z + Math.cos(yaw) * 2.28, v > 0.5 ? 3 : 0); } if (d < 4.5 || p.big) return; } }
       var old = !v && B.old(x, z); add(old ? 'crook' : 'lamp', x, y, z, yaw); t.stLamps.push(x + Math.sin(yaw) * (old ? 1.05 : 2.28), old ? 6.55 : 9.2, z + Math.cos(yaw) * (old ? 1.05 : 2.28), old ? 1 : v > 0.5 ? 3 : 0); busy.push([x, z]);
     });
-    each(1, function (x, y, z, yaw) { add('hydrant', x, y, z, yaw); if (hh(x, z, 3) < 0.45) { var s = Math.sin(yaw), c = Math.cos(yaw); [-0.75, 0.75].forEach(function (o) { add('guardpipe', x + c * o + s * 0.1, y, z - s * o + c * 0.1, 0); }); } });
+    each(1, function (x, y, z, yaw) { for (var A = T[1], n = 0; n < A.length && (A[n] !== x || A[n + 2] !== z); n += 6) if (Math.hypot(A[n] - x, A[n + 2] - z) < 6) return; add('hydrant', x, y, z, yaw); if (hh(x, z, 3) < 0.45) { var s = Math.sin(yaw), c = Math.cos(yaw); [-0.75, 0.75].forEach(function (o) { add('guardpipe', x + c * o + s * 0.1, y, z - s * o + c * 0.1, 0); }); } });
     each(4, function (x, y, z, yaw) { add('basket', x, y, z, yaw + hh(x, z, 1) * 6, 1, 1, P.tint.apply(null, hh(x, z, 2) < 0.7 ? [1, 1, 1] : [0.8, 0.85, 0.9])); });
     each(5, function (x, y, z, yaw) { add('newsstand', x, y, z, yaw, 1, 1, null, Math.floor(hh(x, z, 1) * 8)); });
     each(6, function (x, y, z, yaw) { add('shelter', x, y, z, yaw, 1, 1, null, Math.floor(hh(x, z, 1) * 8)); });
@@ -95,7 +96,7 @@
     each(19, function (x, y, z, yaw) { add(hh(x, z, 1) < 0.5 ? 'vent' : 'pipe', x, y, z, yaw, 0.8 + hh(x, z, 2) * 0.6); });
     each(21, function (x, y, z, yaw) { add('stack', x, y, z, yaw, 0.85 + hh(x, z, 2) * 0.3); });
     each(22, function (x, y, z, yaw) { add('dish', x, y, z, yaw); });
-    extras(t, near, add, R);
+    extras(t, near, add, R); t.gr = []; plazas(t, add); near.forEach(function (n) { docks(n, t, S, add); });
     P.put('prop ' + t.k, S); if (t.near) solids(t, S, P.sets['tree ' + t.k]); t.stLamps = new Float32Array(t.stLamps); nameAt = 0;
   }
   function bike(S, x, y, z, yaw, c, lean) { return S.add('bike', x, y, z, yaw, 1, 1, P.tint(c[0], c[1], c[2]), 2000 + lean, yaw); }
@@ -142,6 +143,25 @@
       if (manh && big.length && J.z < 2600 + 3600 * (q < 0.5 ? 1 : 0) && q < 0.34) { var c = K[Math.floor(q * 97) % K.length], a = c.i.e.w > c.j.e.w ? c.i : c.j, sgn = a === c.i ? 1 : -1, w = 5.5 + 5 * hh(J.x, J.z, 12), x = c.x + a.ux * w, z = c.z + a.uz * w, cb = RP.Flora.curb(x, z); if (cb && cb.d < 3.5 && free(t, x, z, 2.6)) { var o = 1.25 - cb.d; x -= Math.sin(cb.yaw) * o; z -= Math.cos(cb.yaw) * o; add(q < 0.17 ? 'cart1' : 'cart0', x, 0.15, z, cb.yaw); } }
       if (manh && big.length && hh(J.x, J.z, 13) < 0.09) { a = big[0]; var s = a.s + 14, off = (a.r - a.l) / 2 + (hh(J.x, J.z, 14) - 0.5) * 2; if (a.e.L < s + 20) return; x = J.x + a.ux * s - a.uz * off; z = J.z + a.uz * s + a.ux * off; if (RP.City.kind(x, z) !== 0) return; add('steamstack', x, 0, z, 0); [[1.1, 0.4], [-1.1, 0.3], [0.2, 1.3], [-0.1, -1.4]].forEach(function (e, i) { add('cone', x + e[0], 0, z + e[1], i); }); (t.stSteam = t.stSteam || []).push(x, 2.9, z); }
     });
+  }
+  // Broadway's plazas (Times Square to Union Square): tables and chairs in groups, some under parasols, and granite blocks where they meet the road
+  var BWAY = [[-40, -420], [0, 0], [240, 850], [600, 1800], [765, 2330]];
+  function broadway(x, z) { for (var i = 1; i < BWAY.length; i++) { var a = BWAY[i - 1], b = BWAY[i]; if (z >= a[1] && z < b[1]) return Math.abs(x - a[0] - (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1])) < 48; } return false; }
+  function plazas(t, add) {
+    if (t.x0 > 800 || t.x0 < -400 || t.z0 > 2330 || t.z0 < -700) return; var K = t.kinds, i, j, tb = []; function kd(x, z) { return K[clamp(Math.floor((z - t.z0) * 2), 0, 511) * 512 + clamp(Math.floor((x - t.x0) * 2), 0, 511)]; }
+    function all(x, z, r) { for (var a = 0; a < 8; a++) if (kd(x + Math.sin(a * 0.785) * r, z + Math.cos(a * 0.785) * r) !== 6) return false; return kd(x, z) === 6; }
+    for (j = 0; j < 80; j++) for (i = 0; i < 80; i++) {
+      var X = t.x0 + i * 3.2, Z = t.z0 + j * 3.2, x = X + 0.5 + hh(X, Z, 91) * 2.2, z = Z + 0.5 + hh(X, Z, 92) * 2.2; if (kd(X, Z) !== 6 && kd(x, z) !== 6 || !broadway(x, z)) continue; var g = hh(Math.floor(X / 13), Math.floor(Z / 13), 93), q = hh(X, Z, 94), c = hh(Math.floor(X / 40), Math.floor(Z / 40), 95) < 0.6 ? 0 : 1;
+      if (g < 0.62 && q < 0.75 && all(x, z, 1.9) && free(t, x, z, 1.6) && !tb.some(function (o) { return Math.hypot(o[0] - x, o[1] - z) < 2.3; }) && tb.push([x, z])) add('bistro' + (c + (q < 0.2 ? 2 : 0)), x, 0.15, z, hh(X, Z, 96) * TAU, 1);
+    }
+    // along the road: a block every 2.4 m
+    for (j = 0; j < 512; j += 5) for (i = 0; i < 512; i += 5) { if (K[j * 512 + i] !== 6) continue; x = t.x0 + i / 2; z = t.z0 + j / 2; if (!broadway(x, z)) continue; var cb = RP.Flora.curb(x, z); if (!cb || cb.d > 2.4 || cb.d < 0.2) continue; x += Math.sin(cb.yaw) * (cb.d - 0.75); z += Math.cos(cb.yaw) * (cb.d - 0.75); if (kd(x, z) !== 6 || t.gr.some(function (o) { return Math.hypot(o[0] - x, o[1] - z) < 2.35; }) || !free(t, x, z, 1)) continue; t.gr.push([x, z]); add('granite', x, 0.15, z, cb.yaw, 1); }
+  }
+  // the bicycle share: a row of docks along the curb of a wide sidewalk, near a big junction
+  function docks(n, t, S, add) {
+    var J = RP.Roads.N[n], q = hh(J.x, J.z, 21), K = B.corners(n); if (q > 0.42 || !K.length || !J.arms || J.x > 2600 || J.z < -3900) return; var c = K[Math.floor(q * 53) % K.length], a = c.i.e.w > c.j.e.w ? c.i : c.j, w = 13 + 6 * hh(J.x, J.z, 22), m = 8 + Math.floor(q * 28), i, l = [];
+    if (a.e.L < w + m * 0.8 + 18) return; for (i = 0; i <= m; i++) { var x = c.x + a.ux * (w + i * 0.8), z = c.z + a.uz * (w + i * 0.8), cb = RP.Flora.curb(x, z); if (!cb || cb.d > 3 || !free(t, x, z, 0.9)) continue; x += Math.sin(cb.yaw) * (cb.d - 0.55); z += Math.cos(cb.yaw) * (cb.d - 0.55); var bx = x - Math.sin(cb.yaw) * 3.6, bz = z - Math.cos(cb.yaw) * 3.6, k = RP.City.kind(bx, bz); if (k !== 1 && k !== 6 || RP.City.kind(x, z) !== 1 || x < t.x0 || z < t.z0 || x > t.x0 + 256 || z > t.z0 + 256) continue; l.push([x, z, cb.yaw]); }
+    if (l.length < 6) return; l.forEach(function (d, i) { if (!i) { add('dockpost', d[0], 0.15, d[1], d[2]); return; } add('dock', d[0], 0.15, d[1], d[2]); if (hh(d[0], d[1], 23) < 0.66) bike(S, d[0] - Math.sin(d[2]) * 0.72, 0.15, d[1] - Math.cos(d[2]) * 0.72, d[2], [0.0, 0.16, 0.30], 0); });
   }
   // roof all round, r metres out (nothing big hangs over an edge)
   function roofed(x, y, z, r) { for (var a = 0; a < 8; a++) if (Math.abs(RP.City.height(x + Math.sin(a * 0.785) * r, z + Math.cos(a * 0.785) * r) - y) > 1.2) return false; return true; }
@@ -193,7 +213,7 @@
 
   // ------------------------------------------------------------------ things that give way
   // how: 'fly' tumbles off, 'fall' goes over where it stands, 'burst' (hydrant), 'glass' loses its panes; from what speed (m/s), what it takes off it
-  var BREAK = { basket: ['fly', 2.5, 0.03, 'metal', 14], bags0: ['bags', 1.5, 0.04, 'cloth'], bags1: ['bags', 1.5, 0.07, 'cloth'], bags2: ['bags', 1.5, 0.05, 'cloth'], cone: ['fly', 1, 0.005, 'plastic', 4], news0: ['fly', 5, 0.08, 'metal', 60], news1: ['fly', 6, 0.12, 'metal', 90], news2: ['fly', 7, 0.16, 'metal', 120], mailbox: ['fly', 8, 0.18, 'metal', 110], hydrant: ['burst', 6, 0.16, 'metal'], guardpipe: ['fall', 5, 0.05, 'metal'], meter: ['fly', 5, 0.08, 'metal', 60], rack: ['fall', 5, 0.04, 'metal'], bike: ['fly', 2, 0.02, 'metal', 14], bench: ['fly', 7, 0.12, 'metal', 80], parkbench: ['fly', 7, 0.14, 'wood', 90],
+  var BREAK = { bistro0: ['fly', 1.5, 0.03, 'metal', 16], bistro1: ['fly', 1.5, 0.03, 'metal', 16], bistro2: ['fly', 2, 0.05, 'metal', 30], bistro3: ['fly', 2, 0.05, 'metal', 30], dock: ['fly', 7, 0.1, 'metal', 80], dockpost: ['fall', 8, 0.14, 'metal'], basket: ['fly', 2.5, 0.03, 'metal', 14], bags0: ['bags', 1.5, 0.04, 'cloth'], bags1: ['bags', 1.5, 0.07, 'cloth'], bags2: ['bags', 1.5, 0.05, 'cloth'], cone: ['fly', 1, 0.005, 'plastic', 4], news0: ['fly', 5, 0.08, 'metal', 60], news1: ['fly', 6, 0.12, 'metal', 90], news2: ['fly', 7, 0.16, 'metal', 120], mailbox: ['fly', 8, 0.18, 'metal', 110], hydrant: ['burst', 6, 0.16, 'metal'], guardpipe: ['fall', 5, 0.05, 'metal'], meter: ['fly', 5, 0.08, 'metal', 60], rack: ['fall', 5, 0.04, 'metal'], bike: ['fly', 2, 0.02, 'metal', 14], bench: ['fly', 7, 0.12, 'metal', 80], parkbench: ['fly', 7, 0.14, 'wood', 90],
     planter0: ['fly', 9, 0.25, 'stone', 200], planter1: ['fly', 7, 0.16, 'metal', 110], planter2: ['fly', 9, 0.25, 'stone', 200], signpole0: ['fall', 4, 0.04, 'metal'], signpole1: ['fall', 4, 0.04, 'metal'], signpole2: ['fall', 4, 0.04, 'metal'], stop: ['fall', 4, 0.04, 'metal'], shortpost: ['fall', 6, 0.08, 'metal'], lamp: ['fall', 11, 0.3, 'metal'], crook: ['fall', 13, 0.38, 'metal'], sigpost0: ['fall', 12, 0.34, 'metal'], sigpost1: ['fall', 12, 0.34, 'metal'], link: ['fall', 9, 0.28, 'glass'], cart0: ['fly', 5, 0.16, 'metal', 120], cart1: ['fly', 11, 0.4, 'metal', 420], steamstack: ['fall', 5, 0.08, 'plastic'], shelter: ['glass', 3, 0.1, 'glass'], guard: ['gone', 3, 0.03, 'metal'], guardHoop: ['gone', 3, 0.03, 'metal'] };
   var loose = [], LS = null, LN = 48, water = [];
   function looseSet() { if (LS && P.sets.loose === LS) return; var s = P.set(), i; for (i = 0; i < LN; i++) s.add('cone', 0, -50, 0, 0, 0.0001); P.put('loose', s); LS = s; for (i = 0; i < LN; i++) LS.a[i * N + 4] = 0; LS.free = 0; }

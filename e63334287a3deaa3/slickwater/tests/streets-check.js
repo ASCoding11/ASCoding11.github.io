@@ -1,18 +1,23 @@
 /*
  * Checks the Streets part: models, what stands where, solids, names, and what happens when things are hit. About 40 s.
- * Needs a web server on the repo's root:  python3 -m http.server 8971     then:  node tests/streets-check.js [low|medium|high] [park]
+ * Needs a web server on the repo's root:  python3 -m http.server 8971     then:  node tests/streets-check.js [low|medium|high] [park|plaza]
  */
 const { chromium } = require('playwright'), q = process.argv[2] || 'low';
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 320, height: 180 } }), errs = [];
   p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 600)); }); p.on('pageerror', e => errs.push('PAGE ' + String(e.stack || e).slice(0, 600)));
-  await p.goto('http://127.0.0.1:' + (process.env.PORT || 8971) + '/e63334287a3deaa3/slickwater/tests/fly.html?q=' + q + '&reach=200&pitch=0&y=1.7' + (process.argv[3] === 'park' ? '&x=128&z=-2570&yaw=20' : '&x=1400&z=3314&yaw=90')); await p.waitForFunction(() => window.__ready, null, { timeout: 80000, polling: 200 });
+  await p.goto('http://127.0.0.1:' + (process.env.PORT || 8971) + '/e63334287a3deaa3/slickwater/tests/fly.html?q=' + q + '&reach=200&pitch=0&y=1.7' + (process.argv[3] === 'park' ? '&x=128&z=-2570&yaw=20' : process.argv[3] === 'plaza' ? '&x=240&z=850&yaw=0' : '&x=1400&z=3314&yaw=90')); await p.waitForFunction(() => window.__ready, null, { timeout: 80000, polling: 200 });
   const L = await p.evaluate(async () => {
     const P = RP.Pool, B = RP.Props, W = RP.W, C = RP.City, N = P.N, out = [], ok = (n, v, d) => out.push([!!v, n, d === undefined ? '' : String(d)]), wait = ms => new Promise(r => setTimeout(r, ms));
     const all = () => { const l = []; for (const k in P.sets) { const s = P.sets[k]; for (let i = 0; i < s.n; i++) l.push([P.models[s.a[i * N + 7]].name, s, i]); } return l; }, near = n => { const e = P.eyeU.value; return all().filter(t => t[0] === n && t[1].a[t[2] * N + 4] > 0).sort((a, b) => { const d = t => Math.hypot(t[1].a[t[2] * N] - e.x, t[1].a[t[2] * N + 2] - e.z); return d(a) - d(b); })[0]; };
     ok('every model has something in every level', P.models.every(m => m.lv.every((l, i) => l.length && (l.reduce((a, e) => a + e.tris, 0) > 0 || i === 3 || i === 0))), P.models.length + ' models');
     const A = all(); let bad = 0; A.forEach(t => { for (let k = 0; k < N; k++) if (!isFinite(t[1].a[t[2] * N + k])) bad++; }); ok('no broken numbers in what stands around', !bad && A.length > 200, A.length + ' things');
     const inRoad = A.filter(t => /^(hydrant|lamp|crook|sigpost|basket|mailbox|cart|stop)/.test(t[0]) && C.kind(t[1].a[t[2] * N], t[1].a[t[2] * N + 2]) === 0); ok('posts and boxes stand on the sidewalk, not in the road', inRoad.length <= A.length * 0.004, inRoad.length + ' in the road: ' + inRoad.slice(0, 4).map(t => t[0]).join(' '));
+    if (/z=850/.test(location.search)) {
+      const T = all().filter(t => /^bistro/.test(t[0])).map(t => [t[1].a[t[2] * N], t[1].a[t[2] * N + 2]]), G = all().filter(t => t[0] === 'granite'), D = all().filter(t => t[0] === 'dock'); ok('tables on the plaza, blocks at its edge', T.length > 40 && G.length > 40, T.length + ' tables, ' + G.length + ' blocks, ' + D.length + ' docks');
+      ok('every table on the paving, none in another', T.every((a, i) => C.kind(a[0], a[1]) === 6 && T.every((b, j) => j >= i || Math.hypot(a[0] - b[0], a[1] - b[1]) > 1.9))); ok('no block or dock in the road', G.concat(D).every(t => { const k = C.kind(t[1].a[t[2] * N], t[1].a[t[2] * N + 2]); return k === 1 || k === 6 || k === 2; }));
+      const t = near('bistro0') || near('bistro1'), o = t[2] * N, r = B.hit(t[1].a[o] - 0.6, t[1].a[o + 2], 0.9, 10, 1, 0); ok('a table flies off at 10 m/s', r && t[1].a[o + 4] === 0); for (let i = 0; i < 700; i++) B.step(1 / 60); ok('and comes to rest', B.moving() === 0); return out;
+    }
     if (/z=-2570/.test(location.search)) {
       const K = RP.Park, G = {}, bad = [], fp = []; let nP = 0; for (let i = 0; i < 600 && K.busy(); i++) K.work(50); ok('the parks of every tile are done', !K.busy());
       for (const k in P.sets) { if (!/^(park|tree) /.test(k)) continue; const s = P.sets[k]; for (let i = 0; i < s.n; i++) { const o = i * N, m = P.models[s.a[o + 7]].name; if (k[0] === 't' && !/w$/.test(m)) continue; nP++; G[m] = (G[m] || 0) + 1; const v = C.kind(s.a[o], s.a[o + 2]); if (v !== 4) bad.push(m + ' on ' + v); } }
