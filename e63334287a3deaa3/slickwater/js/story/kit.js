@@ -34,7 +34,8 @@
   // Mercy. Whoever is caught or wrecks the car comes back to a chase that gives them a bit more room every time: City Patrol starts looking later,
   // from the third go with one unit fewer, and the car shrugs off more. K.tries(): how many times this step has been lost in a row.
   var lost = { id: '', step: -1, n: 0 };
-  function count(mm, i) { if (mm.on) { lost.n = 0; return; } if (mm.retry && lost.id === mm.id && lost.step === i) lost.n = Math.min(4, lost.n + 1); else lost = { id: mm.id, step: i, n: mm.retry ? 1 : 0 }; }
+  function count(mm, i) { if (lost.n && lost.id === mm.id && i <= lost.step && (mm.on || mm.retry)) return; if (lost.n) lost = { id: '', step: -1, n: 0 }; }   // (until the step you lost is behind you)
+  RP.on('mission', function (id, what) { var mm = K.now; if (what !== 'fail' || !mm || mm.id !== id) return; lost = { id: id, step: mm.step, n: lost.id === id && lost.step === mm.step ? Math.min(4, lost.n + 1) : 1 }; });
   K.tries = function () { return lost.n; };
   K.mission = function (o) {
     var set = o.setup, clr = o.clear;
@@ -53,7 +54,7 @@
   K.clear = function (mm) { K.wrong = false;
     if (!mm) return; var dw = mm.doors, d, dr; for (d in dw) { dr = RP.Rooms.all[d.split('.')[0]].parts[d.slice(d.indexOf('.') + 1)]; if (dr && dw[d]) { dr.want = 0; dr.lock(dw[d]); } } mm.doors = null; T.hush(); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); K.patrol(true); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
     var me = car(), k; for (k in mm.cars) { var v = mm.cars[k]; if (v === me) v.keep = false; else if (RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); } mm.cars = {};
-    (mm.lots || []).forEach(function (l) { l.drop(); }); mm.lots = [];
+    (mm.lots || []).forEach(function (l) { l.drop(); }); mm.lots = []; for (k in mm.heals) { var h = mm.heals[k]; if (h && !h.gone) { h.gone = true; if (h.g && h.g.parent) h.g.parent.remove(h.g); if (h.hl && h.hl.parent) h.hl.parent.remove(h.hl); } } mm.heals = null;
     for (k in mm.men) K.gone(mm, k); T.as = {}; drivers.length = 0; if (K.now === mm) K.now = null;
   };
   // ------------------------------------------------------------------ where
@@ -222,8 +223,10 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     e = mm.men[id] = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (!e) return null; if (o.calm !== false && e.scare) e.scare = function () {}; if (at.room) e.inAt = at; if (T.NAMES[id]) T.as[id] = e; return e;
   };
   K.guard = function (mm, id, at, o) {
-    var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z }; if (at.room) e.inAt = at; } return e;
+    var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z, yaw: at.yaw || 0 }; if (at.room) e.inAt = at; } return e;
   };
+  // a box with a red cross on it, for a step that can turn into a fight. One per name, gone with the mission
+  K.heal = function (mm, id, at) { if (!RP.Items || !RP.Items.pickup) return; mm.heals = mm.heals || {}; var it = mm.heals[id]; if (it && !it.gone) return; at = K.at(at); mm.heals[id] = RP.Items.pickup('health', at.x, at.z, at.y); };
   K.rouse = function (g) { if (g && g.pos && RP.AI.alertGuard && G.player.pos.clone) RP.AI.alertGuard(g, G.player.pos, false); return g; };      // he knows you're here, and comes
   K.floor = function (g) { if (!g || !g.alive || g.ko) return; if (RP.AI.takenDown && g.actor && g.actor.playFull) RP.AI.takenDown(g, { yaw: g.yaw }); if (g.alive) { g.ko = true; g.alive = false; } };   // down, without the player
   function strayed(m) { var q = m.post, h = here(); return !!q && Math.hypot(m.pos.x - q.x, m.pos.z - q.z) > 40 && Math.hypot(m.pos.x - h.x, m.pos.z - h.z) > 35; }   // (run off after somebody: nobody has to go and look for them)

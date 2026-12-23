@@ -10,10 +10,11 @@
  *
  * The last layer, marks, is no surface: graffiti, posters and wall fittings (tools/tex/marks.html), colour times alpha, and alpha. facade.js reads it.
  *
- * High 1024 px a tile, Medium 512, Low 512 with the colour alone. A layer goes to the graphics card as soon as its file
- * arrives, so only one layer at a time is held in memory. RP.Scans.L lists the layers: name, metres a tile covers,
- * mean colour (linear), mean roughness (tools/tex/pack.py prints this table). Shaders divide a layer by its mean, so a
- * surface's average colour is whatever the material asks for and the photograph only brings the variation.
+ * High 1024 px a tile, Medium 512, Low 512 with the colour alone. Everybody starts with Low's pictures (0.8 MB in all, instead of
+ * 3.3 on Medium and 9 on High); the sharp ones take their places once the title is up (S.full, js/scanwork.js), what is seen most first.
+ * A layer goes to the graphics card as soon as its file arrives, so only one layer at a time is held in memory. RP.Scans.L lists the
+ * layers: name, metres a tile covers, mean colour (linear), mean roughness (tools/tex/pack.py prints this table). Shaders divide a layer
+ * by its mean, so a surface's average colour is whatever the material asks for and the photograph only brings the variation.
  */
 (function () {
   'use strict';
@@ -108,9 +109,9 @@
 
   // onProgress(done 0..1). Resolves when every layer is on the card.
   S.load = function (onProgress) {
-    var q = RP.R.qname, low = q === 'low', N = q === 'high' ? 1024 : 512, done = 0;
+    var q = RP.R.qname, low = q === 'low', N = q === 'high' ? 1024 : 512, small = low || !RP.test, done = 0;   // (tests get the sharp ones at once)
     var A = S.uSA.value = make(N, true), B = low ? null : (S.uSB.value = make(N, false));
-    var c = document.createElement('canvas'); c.width = N; c.height = low ? N : N * 3;
+    var c = document.createElement('canvas'); c.width = N; c.height = small ? N : N * 3; if (small && !low) RP.sys.later('surfaces', S.full, 0.95);
     var x = c.getContext('2d', { willReadFrequently: true });
     x.setTransform(1, 0, 0, -1, 0, c.height);   // upside down, so a texture's v runs up the picture; the squares come out in reverse order
     var bytes = new Uint8Array(N * N * 4), words = new Uint32Array(bytes.buffer), n2 = N * N;
@@ -120,13 +121,12 @@
         for (k = 0; k < px.length; k += 4) if (px[k + 3] < 255) { a = Math.pow(px[k + 3] / 255, 1 / 2.2); px[k] *= a; px[k + 1] *= a; px[k + 2] *= a; }
         put(A, i, N, new Uint8Array(px.buffer)); done++; if (onProgress) onProgress(done / S.L.length);
       });
-      return picture(DIR + l[0] + (low ? '.low' : '.' + N) + '.webp?v=' + VERSION).then(function (im) {
-        x.drawImage(im, 0, 0);
-        var k, o;
-        if (low) {   // no height: how light a texel is stands in for how proud it is
+      return picture(DIR + l[0] + (small ? '.low' : '.' + N) + '.webp?v=' + VERSION).then(function (im) {
+        var k, o; if (small) x.drawImage(im, 0, 0, N, N); else x.drawImage(im, 0, 0);
+        if (small) {   // no height: how light a texel is stands in for how proud it is
           bytes.set(x.getImageData(0, 0, N, N).data);
           for (k = 0, o = 0; k < n2; k++, o += 4) bytes[o + 3] = bytes[o + 1];
-          put(A, i, N, bytes);
+          put(A, i, N, bytes); if (B) { words.fill((255 << 24 | Math.round(l[5] * 255) << 16 | 128 << 8 | 128) >>> 0); put(B, i, N, bytes); }   // (flat, and as rough as it is on average)
         } else {
           var h = x.getImageData(0, 0, N, N).data, nr = x.getImageData(0, N, N, N).data, col = new Uint32Array(x.getImageData(0, N * 2, N, N).data.buffer);
           for (k = 0, o = 0; k < n2; k++, o += 4) words[k] = (col[k] & 0xffffff) | (h[o] << 24);
@@ -138,6 +138,23 @@
     })).then(function () {
       [A, B].forEach(function (t) { if (t) withTex(t, function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); });
       c.width = c.height = 1;
+    });
+  };
+  // the sharp pictures, after the title. Without a helper, or without one of the files, the small one stays
+  S.ORDER = ['asphalt', 'walk', 'brick', 'brickold', 'stone', 'ashlar', 'brickmix', 'concrete', 'brickbuff', 'patchy', 'stucco', 'tar', 'setts', 'pavers', 'hex', 'lawn', 'herring', 'dirt', 'meadow', 'rock', 'planks'];
+  S.full = function () {
+    var A = S.uSA.value, B = S.uSB.value, N = A.image.width, l = S.ORDER.slice(), n = 0, w = null;
+    function mips() { [A, B].forEach(function (t) { withTex(t, function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); }); }
+    return new Promise(function (ok) {
+      function end(e) { if (w) w.terminate(); w = null; if (e) console.warn('surfaces stay small: ' + (e.message || e)); if (n) mips(); ok(); }
+      function ask() { if (!l.length) { S.sharp = true; return end(); } var k = l.shift(); w.postMessage({ i: S.id[k], N: N, url: new URL(DIR + k + '.' + N + '.webp?v=' + VERSION, document.baseURI).href }); }
+      try { w = new Worker('js/scanwork.js?v=' + VERSION); } catch (e) { return end(e); }
+      w.onerror = function (e) { if (w) end(e); };
+      w.onmessage = function (e) {   // (one upload a turn; what is far away reads the smaller sizes, made anew every seventh layer)
+        var d = e.data; if (d.bad) { console.warn('surfaces: ' + d.bad); return ask(); }
+        put(A, d.i, N, d.a); setTimeout(function () { put(B, d.i, N, d.b); if (++n % 7 === 0) mips(); setTimeout(ask, 20); }, 20);
+      };
+      ask();
     });
   };
 })();
