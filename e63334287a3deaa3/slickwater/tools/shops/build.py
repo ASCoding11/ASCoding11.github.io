@@ -34,8 +34,10 @@ FR = []
 for r in D['F']:
     f = Front(); (f.tx, f.tz, f.b, f.x0, f.z0, f.x1, f.z1, f.L, f.wf, f.form, f.bf, f.gh, f.H, f.st, f.sd, f.seed, f.nf, f.tint) = r; f.gh /= 10; f.x, f.z = (f.x0 + f.x1) / 2, (f.z0 + f.z1) / 2; f.name = NAMES[f.st] if f.st >= 0 else ''; f.raw = RAW[f.st] if f.st >= 0 else ''
     f.flag = bool(f.bf & 1 and f.wf & 16); f.stoop = bool(f.bf & 128); l = math.hypot(f.x1 - f.x0, f.z1 - f.z0) or 1; f.dx, f.dz = (f.x1 - f.x0) / l, (f.z1 - f.z0) / l; f.nx, f.nz = f.dz, -f.dx; f.cand = []; f.reg = []; FR.append(f)
+HID = {id(FR[i]) for i in D.get('hidden', [])}   # (behind another building: no shops, and no known place goes there)
 GR = collections.defaultdict(list)
 for f in FR:
+    if id(f) in HID: continue
     for k in {(int((f.x0 + (f.x1 - f.x0) * q) // 30), int((f.z0 + (f.z1 - f.z0) * q) // 30)) for q in np.linspace(0, 1, 2 + int(f.L // 15))}: GR[k].append(f)
 def nearest(x, z, st, R1=34, R2=13):
     best, bd = None, 1e9; seen = set(); N = 1 if R1 < 40 else 2
@@ -167,7 +169,7 @@ def street(f): n = re.sub(r'^[we](?=\d)', '', f.name); return n if n in STREET a
 def typical(f): return (STREET.get(street(f)) or next((TYPICAL[a] for a in f.ar if a in TYPICAL), TYPICAL['*'])).split()
 def lay(f, i):
     ar = area(f, LAT[i], LON[i]); sd = h(round(f.x * 4), round(f.z * 4), 7); seed = int(sd * 1e9); f.ar = ar; typ = typical(f)
-    if f.stoop or f.L < 2.6 or f.gh < 2.5: return None
+    if f.stoop or f.L < 2.6 or f.gh < 2.5 or id(f) in HID: return None
     yr = max([r[0] for r in f.reg] or [0]); rows = [r for r in f.reg if r[0] == yr]; nr = len(rows); vac = sum(r[1] for r in rows); foc = next((FOCUS[a] for a in ar if a in FOCUS), set()); dear = {'soho', 'nolita', 'fifth', 'mad'} & set(ar); row = 'curry' in ar and f.nz < -0.5; c = sorted([tuple(q[:1]) + ('boutique',) + tuple(q[2:]) if dear and q[1] in ('dollar', 'wholesale') or 'mad' in ar and q[1] == 'clothes' else tuple(q[:1]) + ('indian',) + tuple(q[2:]) if row and K[q[1]][0] in ('rest', 'chinese', 'fast', 'sushi') and h(round(q[2]), sd, 41) < 0.75 else q for q in f.cand], key=lambda q: -q[0] - (0.6 if q[1] in foc else 0)); got = []; up = []
     cloth = 'garment' in ar and f.name in CLOTH   # the blocks of fabric, buttons and showrooms
     if cloth: typ = 'fabric trims wholesale fabric trims tailor deli fabric'.split(); c = [q[:1] + (['fabric', 'trims', 'wholesale', 'fabric'][int(h(seed, j, 31) * 4)],) + q[2:] if q[1] in ('clothes', 'boutique', 'gallery', 'souvenir', 'bookshop', 'books', 'furniture', 'shoes', 'sneakers') and h(seed, j, 30) < 0.75 else q for j, q in enumerate(c)]

@@ -3,7 +3,7 @@ import os, sys; WORK = os.environ.get('WORK', '/tmp/scan') + '/'; CITY = os.envi
 import pickle,numpy as np,shapely,sys
 from scipy.ndimage import uniform_filter
 D=WORK+'lidar/'; R=.5; X0,Z0=-1500,-1300
-so=np.load(D+'soft.npy',mmap_mode='r'); top=np.load(D+'top.npy',mmap_mode='r'); low=np.load(D+'low.npy',mmap_mode='r'); A=pickle.load(open(CITY+'all.pkl','rb')); out=[]
+so=np.load(D+'soft.npy',mmap_mode='r'); top=np.load(D+'top.npy',mmap_mode='r'); low=np.load(D+'low.npy',mmap_mode='r'); from foot import table; A=table(CITY+'all.pkl'); out=[]
 for o in A:
     P=o['poly']; b=P.bounds
     if not(-1140<o['cz']<7180 and -1490<o['cx']<2890): continue

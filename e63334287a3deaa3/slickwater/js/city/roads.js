@@ -172,11 +172,12 @@
   // A round of 90 s: the main street has 45 s green, 3 amber, 2 all red; the cross street 35, 3, 2. Along a one-way avenue each
   // corner turns green as somebody at 25 miles an hour gets there. ca, cb: 1 on the main street, 2 on the cross street, 3 a stop sign.
   var ROUND = 90;
-  // no traffic there, from corner to corner: a slanting bit of the ramps at 96th Street that cuts across the lanes next to it
-  var SHUT = [[1735.2, -4128.7, 1741.6, -4134]];
-  // corners a car's length apart that are one junction keep one time: [seconds, [x, z, seconds later] ...]. E 96th Street at the FDR Drive: four
-  // sides of a square, one way round; the drive from both sides while 96th Street waits, and the other way about
-  var ONE = [[0, [1722.5, -4141.3, 43], [1723.3, -4128.6, 0], [1735.2, -4128.7, 43], [1734.1, -4141.4, 0]]];
+  // no traffic there, from corner to corner: two bits of the ramps at 96th Street, one that cuts slanting across the lanes next to it, and one
+  // that only leads round in a ring (the way on to the drive uptown is closed), so that nobody had room to turn
+  var SHUT = [[1735.2, -4128.7, 1741.6, -4134], [1723.3, -4128.6, 1735.2, -4128.7]];
+  // corners a car's length apart that are one junction keep one time: [seconds, [x, z, seconds later] ...]. E 96th Street at the FDR Drive: who
+  // comes down the drive, and then who comes up it together with 96th Street, whose ways don't cross
+  var ONE = [[0, [1722.5, -4141.3, 43], [1723.3, -4128.6, 0], [1735.2, -4128.7, 0], [1734.1, -4141.4, 0], [1741.6, -4134, 0]]];
   function tau(n, t) { t = (t - n.off) % ROUND; return t < 0 ? t + ROUND : t; }
   function ctl(n, e) { return e.b === n.i ? e.cb : e.ca; }
   R.ends = function (e, dir) { var c = dir > 0 ? e.cb : e.ca; return c === 1 || c === 2 ? 'lights' : c === 3 ? 'stop' : ''; };

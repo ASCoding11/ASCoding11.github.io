@@ -78,6 +78,7 @@
       city/parks/through
       city/parks/piers
       city/parks/eastriver
+      city/parks/eastwalk
       city/parks/hills
       city/parks/upper`,
 
@@ -212,6 +213,7 @@
 
     people: `
       anim
+      through
       chars
       faces
       ragdoll
