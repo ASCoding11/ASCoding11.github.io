@@ -94,7 +94,7 @@
         box(X, 0.615, 0.23, 0.028, [0.036, 0.046, 0.007], C.white); box(X, 0.627, 0.21, 0.035, [0.013, 0.016, 0.004], C.slate, 2.4); box(X, 0.59, 0.24, 0.035, [0.024, 0.005, 0.003], C.ox);
         // the eyeshade: a band and a wide green peak
         var h = X.m.head, yy = h.cy + 0.098, rr = X.headRx(yy);
-        hat(X, 0.098, [[1.04, -0.016], [1.1, -0.01], [1.1, 0.016], [1.03, 0.022]], C.bottle, { r: [-0.1, 0, 0] });
+        hat(X, 0.098, [[1.1, -0.016], [1.17, -0.01], [1.17, 0.016], [1.09, 0.022]], C.bottle, { r: [-0.1, 0, 0] });
         X.add(X.xf(X.ball({ rx: rr * 1.02, ry: 0.009, rz: 0.13, rings: 6, segs: 18 }), { p: [0, yy + 0.004, h.cz + rr * 0.9], r: [0.26, 0, 0] }), mix(C.bottle, '#7fe0a0', 0.4), 'head');
       }
     });
@@ -123,7 +123,7 @@
         box(X, 0.79, -0.5, 0.05, [0.022, 0.036, 0.016], C.rubber); X.add(X.cling(X.tube([X.on(0.82, -0.52, 0.05), X.on(0.9, -0.62, 0.055)], 0.006, { rs: 5 })), C.rubber, null, 0.5);
         // the helmet: a shell with the face left open, a rim, and goggles pushed up
         var h = X.m.head, g = h.cy + 0.13, n = 24, pts = [], j;
-        bob(X, { front: 0.082, down: -0.045, pad: 0.046, part: 0.44, steep: 3 }, C.night);
+        bob(X, { front: 0.082, down: -0.045, pad: 0.054, part: 0.44, steep: 3 }, C.night);
         for (j = 0; j < n; j++) { var a = j / n * TAU - PI; pts.push(X.on(g - 0.02 * (1 - Math.cos(a)) / 2, a, 0.05)); }
         X.add(X.tube(pts, 0.015, { rs: 6, closed: true }), C.rubber, 'head', 0.4);
         [1, -1].forEach(function (k) { var q = X.on(g + 0.006, k * 0.36, 0.055); X.add(X.xf(X.ball({ rx: 0.062, ry: 0.043, rz: 0.026, sq: 2.8, rings: 7, segs: 14 }), { p: q, r: [-0.5, k * 0.36, 0] }), C.rubber, 'head', 0.7); q = X.on(g + 0.008, k * 0.36, 0.07); X.add(X.xf(X.ball({ rx: 0.047, ry: 0.029, rz: 0.018, sq: 2.6, rings: 7, segs: 12 }), { p: q, r: [-0.5, k * 0.36, 0] }), C.turquoise, 'head', 0.3); });
@@ -184,31 +184,40 @@
       }
     });
 
+  var GREEN = '#1f8a6a', DEEP = '#14604a', GOLD = '#f2b632', GILT = '#c98f1f';       // Captain Frame's own colours
   outfit('hero', true,
-    ['Captain Frame', 'Blue suit, red cape, a gold badge on the chest. Cannot fly. Has asked for a skylight anyway.'],
-    ['Capitán Marco', 'Traje azul, capa roja y una insignia dorada en el pecho. No sabe volar. Aun así, ha pedido una claraboya.'], {
+    ['Captain Frame', 'Green suit, gold mask, a picture frame on the chest. Cannot fly. Has asked for a skylight anyway.'],
+    ['Capitán Marco', 'Traje verde, antifaz dorado y un marco en el pecho. No sabe volar. Aun así, ha pedido una claraboya.'], {
       badge: false,
-      colors: { top: C.royal, sleeve: C.royal, bottom: C.royal, leg: C.royal },
-      build: { waist: 0.2, trouser: 0.62, trouserR: 0.002, arm: { sleeve: 0.98, cuff: 0.004 }, shoe: { kind: 'boot', color: C.cape, sole: C.capeDark, w: 0.172, gloss: 0.5 } },
+      colors: { top: GREEN, sleeve: GREEN, bottom: GREEN, leg: GREEN },
+      build: { waist: 0.2, trouser: 0.62, trouserR: 0.002, arm: { sleeve: 0.98, cuff: 0.004 }, shoe: { kind: 'boot', color: GOLD, sole: GILT, w: 0.16, gloss: 0.5 } },
       paint: {
-        torso: function (P) { P.band(0, P.y(0.885), C.royal); [1, -1].forEach(function (k) { P.poly([P.at(k * 0.13, 0.84), P.at(k * 0.4, 0.84), P.at(k * 0.4, 0.24), P.at(k * 0.19, 0.24)], C.royalDark); }); },       // darker panels down the sides
-        arm: function (P) { P.band(P.s(1), P.s(0.86), C.sun); }, leg: function (P) { P.band(0, P.s(0.62), C.cape); }
+        torso: function (P) { P.band(0, P.y(0.885), GREEN); [1, -1].forEach(function (k) { P.poly([P.at(k * 0.15, 0.84), P.at(k * 0.4, 0.84), P.at(k * 0.4, 0.24), P.at(k * 0.21, 0.24)], DEEP); }); },       // darker panels down the sides
+        arm: function (P) { P.band(P.s(1), P.s(0.8), GOLD); P.band(P.s(0.815), P.s(0.79), GILT); }, leg: function (P) { P.band(0, P.s(0.62), GOLD); P.band(P.s(0.635), P.s(0.6), GILT); },
+        // the mask, painted on round the eyes
+        head: function (P, f) {
+          var up = [], low = [], i, a, q, eye = Math.abs(P.at(f.eyeX, f.eyeY)[0] - 0.5) * TAU;       // eye: how far round the head each eye sits
+          for (i = -30; i <= 30; i++) { a = i / 30 * 1.9; q = Math.abs(a); up.push([0.5 + a / TAU, P.y(f.eyeY + (q < 1 ? 0.043 - 0.016 * Math.exp(-q * q * 60) - 0.024 * q * q : 0.019))]); low.unshift([0.5 + a / TAU, P.y(f.eyeY - Math.max(0.004, 0.044 * (1 - Math.pow((q - eye) / 0.5, 2))))]); }
+          P.poly(up.concat(low), GOLD);
+        }
       },
       wear: function (X) {
-        belt(X, 0.47, 0.024, C.sun, C.cape, 0.01);
-        // the emblem: a gold disc with an F standing up on it
-        var q = X.on(0.705, 0, 0.004), i, g = [-0.2, 0, 0];
+        belt(X, 0.47, 0.024, DEEP, GREEN, 0.01);
+        // the emblem: a small landscape in a gold frame, standing out from the chest
+        var q = X.on(0.7, 0, 0.008), g = [-0.2, 0, 0], w = 0.078, h = 0.066;
         function on(part, x, y, z) { return X.cling(X.xf(X.xf(part, { p: [x, y, z] }), { p: q, r: g })); }
-        X.add(on(X.ball({ rx: 0.083, ry: 0.083, rz: 0.012, sq: 2, rings: 12, segs: 32 }), 0, 0, 0), C.sun).gloss = 0.7;
-        X.add(on(X.tube((function () { var p = []; for (i = 0; i < 32; i++) p.push([Math.cos(i / 32 * TAU) * 0.076, Math.sin(i / 32 * TAU) * 0.076, 0.006]); return p; })(), 0.0075, { rs: 8, closed: true }), 0, 0, 0), C.cape).gloss = 0.4;
-        X.add(on(X.tube([[-0.02, -0.044, 0], [-0.02, 0, 0], [-0.02, 0.042, 0]], 0.0098, { rs: 8 }), 0, 0, 0.013), C.cape).lit = true;
-        [[0.042, 0.028], [0.003, 0.017]].forEach(function (o) { X.add(on(X.tube([[-0.02, o[0], 0], [0, o[0], 0], [o[1], o[0], 0]], 0.0094, { rs: 8 }), 0, 0, 0.013), C.cape).lit = true; });
-        // the cape: from the shoulders, clear of the arms, spreading in soft folds to the hem
-        var c = X.region(260, 130, C.cape); c.P.clip(function (x) { var y0 = c.P.Y(1), y1 = c.P.Y(0), gr = x.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, C.cape); gr.addColorStop(1, C.capeDark); x.fillStyle = gr; x.fillRect(c.P.X(0) - 9, y0 - 9, c.P.r.w + 18, y1 - y0 + 18); });
-        X.add(X.layer({ y0: function (a) { return 0.17 + 0.012 * Math.cos(a * 7); }, y1: 0.882, a0: function (k) { return 2.0 - 1.05 * Math.pow(k, 5); }, a1: function (k) { return TAU - 2.0 + 1.05 * Math.pow(k, 5); }, hang: 1, rings: 18, segs: 54,
+        function slab(rx, ry, rz, x, y, z, col) { return X.add(on(X.ball({ rx: rx, ry: ry, rz: rz, sq: 7, rings: 8, segs: 20 }), x, y, z), col); }
+        slab(w, h, 0.007, 0, 0, 0, '#8ec9dd');                                                                      // the sky
+        slab(w * 0.96, h * 0.36, 0.006, 0, -h * 0.6, 0.004, '#2f6b4f');                                             // a hill
+        X.add(on(X.ball({ rx: 0.02, ry: 0.02, rz: 0.007, rings: 8, segs: 16 }), w * 0.34, h * 0.3, 0.008), '#e8743a');  // and an evening sun
+        [[0, h, w + 0.013, 0.0135], [0, -h, w + 0.013, 0.0135], [w, 0, 0.0135, h + 0.013], [-w, 0, 0.0135, h + 0.013]].forEach(function (o) { slab(o[2], o[3], 0.015, o[0], o[1], 0.004, GOLD).gloss = 0.75; });
+        [[0, h, w - 0.012, 0.003], [0, -h, w - 0.012, 0.003], [w, 0, 0.003, h - 0.012], [-w, 0, 0.003, h - 0.012]].forEach(function (o) { slab(o[2], o[3], 0.004, o[0], o[1], 0.017, GILT); });
+        // the cape: from the shoulders, clear of the arms, spreading in soft folds to a gold hem
+        var c = X.region(260, 130, DEEP); c.P.band(0, 0.05, GOLD);
+        X.add(X.layer({ y0: function (a) { return 0.17 + 0.003 * Math.cos(a * 7); }, y1: 0.882, a0: function (k) { return 2.0 - 1.05 * Math.pow(k, 5); }, a1: function (k) { return TAU - 2.0 + 1.05 * Math.pow(k, 5); }, hang: 1, rings: 18, segs: 54,
           pad: function (k, a) { return 0.022 + (1 - k) * (0.085 + 0.02 * Math.cos(a * 7)) * (0.35 + 0.65 * (1 - k)); } }), c.r).gloss = 0.22;
-        ring(X, -0.022, 0.018, C.cape, { rs: 10, n: 36, a0: 0.5, a1: TAU - 0.5, dip: 0.02, pad: 0.004 });
-        [1, -1].forEach(function (k) { X.add(X.cling(X.xf(X.ball({ rx: 0.021, ry: 0.021, rz: 0.011, rings: 8, segs: 14 }), { p: X.on(0.868, k * 0.56, 0.018), r: [-0.3, k * 0.56, 0] })), C.sun).gloss = 0.8; });       // the clasps
+        ring(X, -0.022, 0.018, DEEP, { rs: 10, n: 36, a0: 0.5, a1: TAU - 0.5, dip: 0.02, pad: 0.004 });
+        [1, -1].forEach(function (k) { X.add(X.cling(X.xf(X.ball({ rx: 0.021, ry: 0.021, rz: 0.011, rings: 8, segs: 14 }), { p: X.on(0.868, k * 0.56, 0.018), r: [-0.3, k * 0.56, 0] })), GOLD).gloss = 0.8; });       // the clasps
       }
     });
 

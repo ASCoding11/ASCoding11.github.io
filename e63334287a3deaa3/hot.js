@@ -17,7 +17,7 @@
   // social.js's game keys → folder and name (only games that live in the Back Room folder).
   var GAMES = {
     sc: ['shell-crackers', 'Shell Crackers'], rk: ['rumble-karts', 'Rumble Karts'], ss: ['slipstream', 'Slipstream'],
-    bb: ['boostball', 'Boostball'], cl: ['coil', 'Slither Snake'], pa: ['turf', 'Patch Attack'], sd: ['showdown', 'Showdown'], br: ['backrooms-1v1', 'Backrooms 1v1–4v4'],
+    bb: ['boostball', 'Boostball'], cl: ['coil', 'Slither Snake'], sd: ['showdown', 'Showdown'], br: ['backrooms-1v1', 'Backrooms 1v1–4v4'],
     cf: ['chromaflage', 'Chromaflage'], tw: ['spire', 'Spire'], sr: ['turbo-trail', 'Turbo Trail'], er: ['escapade', 'Escapade'],
     up: ['updraft', 'Updraft'], ph: ['odd-one-out', 'Props vs Hunters'], ko: ['tumble-trials', 'Tumble Trials'], dw: ['deepword', 'Deepword'],
     pf: ['puffer-party', 'Puffer Party'], bs: ['blockstorm', 'Blockstorm'], lh: ['lanternhold', 'Tower Defense'], bf: ['bunkfall', 'Bed Battles'],

@@ -8,7 +8,7 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // ---------------- title, loading, first note ----------------
-    'Loading': 'Cargando', 'Loading people and animation': 'Llamando a los actores', 'Building the coast': 'Construyendo la costa',
+    'Loading': 'Cargando', 'Loading people and places': 'Cargando personajes y lugares', 'Building the coast': 'Construyendo la costa',
     'This device could not start 3D graphics (WebGL).': 'Este dispositivo no pudo iniciar los gráficos 3D (WebGL).',
     'Something failed to load: {e}. Try reloading the page.': 'Algo no se pudo cargar: {e}. Prueba a recargar la página.',
     'Not available yet.': 'Todavía no está disponible.', 'Back to the site': 'Volver al sitio',
@@ -22,6 +22,14 @@
       'Amalfi, fin del verano. Un hombre de confianza de Halcyon Group lava dinero en una villa frente al mar. Entra, toma el libro de cuentas y sal.',
     'Story missions': 'Misiones', 'Free roam': 'Modo libre', 'Settings': 'Ajustes', 'Controls': 'Controles', 'Back Room': 'Back Room', 'Back': 'Volver', 'Done': 'Listo',
     'Continue: {title}': 'Continuar: {title}',
+
+    // ---------------- extra goals (goals.js) ----------------
+    'Extra goals': 'Metas extra', 'Extra goal': 'Meta extra', 'New': 'Nueva', 'Achieved': 'Cumplida', 'Possible': 'Posible', 'Lost': 'Perdida', 'Goal earned: {g}': 'Meta cumplida: {g}', 'Goal lost: {g}': 'Meta perdida: {g}',
+    'Stand among the party guests unseen.': 'Mézclate con los invitados sin que te vean.', 'Stand among the party guests unseen, before you take the ledger.': 'Mézclate con los invitados sin que te vean, antes de tomar el libro de cuentas.', 'Leave with the ledger without taking down a guard.': 'Sal con el libro de cuentas sin derribar a ningún guardia.', 'Raise the alarm, then lose them before you leave.': 'Haz saltar la alarma y piérdelos antes de salir.',
+    'Fire no gun but a pistol.': 'No dispares más que pistolas.', 'Knock down two guards with one grenade.': 'Tumba a dos guardias con una sola granada.', 'Take down three guards by hand, up close.': 'Derriba a tres guardias cuerpo a cuerpo.',
+    'Reach the sea without firing a shot.': 'Llega al mar sin disparar ni un tiro.', 'Shoot down the helicopter.': 'Derriba el helicóptero.', 'Drive into the next town in a Halcyon saloon.': 'Llega al pueblo vecino en un sedán de Halcyon.',
+    'Take down guards with six kinds of weapon.': 'Derriba guardias con seis tipos de arma.', 'Clear the villa of guards without an alarm.': 'Deja la villa sin guardias y sin alarma.',
+    'Finish without a dent in the car.': 'Termina sin una sola abolladura.', 'Hold three waves without first aid or armour.': 'Resiste tres oleadas sin botiquines ni blindaje.', 'Get all three cases without an alarm.': 'Consigue los tres maletines sin alarma.',
 
     // ---------------- missions and jobs: the list ----------------
     'Missions': 'Misiones', 'Mission {n}': 'Misión {n}', 'Open world': 'Mundo abierto', 'Jobs': 'Trabajos', 'Job': 'Trabajo', 'Play them again for a better medal': 'Repítelos para conseguir una medalla mejor',
@@ -62,6 +70,7 @@
     'Through the second tunnel and down into the town': 'Pasa el segundo túnel y baja al pueblo', 'Follow the street down to the piazzetta': 'Sigue la calle hasta la plazoleta',
     'Get down to the pier': 'Baja hasta el muelle', 'The stair lane by the piazzetta leads to the church and the beach. The launch is at the gangway.': 'La callejuela con escalones junto a la plazoleta lleva a la iglesia y a la playa. La lancha está en la pasarela.',
     'Head out to sea': 'Sal a mar abierto', 'South, away from the coast': 'Al sur, lejos de la costa',
+    'That car is finished. Get out and take another.': 'Ese auto ya no anda. Baja y toma otro.',
     'We have left you another car on the road. The marker shows where.': 'Te dejamos otro auto en la ruta. El marcador indica dónde.',
     'He is on the coast road, heading east!': '¡Va por la ruta de la costa, hacia el este!', 'Second car, close up on him!': '¡Segundo auto, acérquense!', 'Run him off the road!': '¡Sáquenlo del camino!',
     // free roam
@@ -94,16 +103,22 @@
     'Find the three cases': 'Busca los tres maletines', 'In any order. The marker leads to the nearest.': 'En cualquier orden. El marcador te lleva al más cercano.', '{n} of 3': '{n} de 3', 'Leave on the launch': 'Vete en la lancha', 'It is at the pier': 'Está en el muelle',
 
     // ---------------- results and pause ----------------
-    'Mission complete': 'Misión completada', 'Mission failed': 'Misión fallida', 'Job done': 'Trabajo hecho', 'Job failed': 'Trabajo fallido', 'Yes': 'Sí', 'No': 'No',
+    'Mission complete': 'Misión completada', 'Mission failed': 'Misión fallida', 'Job done': 'Trabajo hecho', 'Job failed': 'Trabajo fallido', 'Car wrecked': 'Auto destrozado', 'Launch wrecked': 'Lancha destrozada',
+    'Hard knocks finish a car. Brake before the bends and leave room to pass.': 'Los golpes fuertes acaban con el auto. Frena antes de las curvas y deja espacio al adelantar.',
+    'The launch is your way out. Keep the shooting away from it.': 'La lancha es tu salida. Mantén los disparos lejos de ella.',
+    'Ease off near the rocks, the piers and the other boats.': 'Afloja cerca de las rocas, los muelles y los otros barcos.',
+    'Yes': 'Sí', 'No': 'No',
     'Play again': 'Jugar otra vez', 'Retry': 'Reintentar', 'Retry from checkpoint': 'Reintentar desde el punto de control', 'Next mission': 'Siguiente misión', 'Title': 'Inicio',
     'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart from checkpoint': 'Volver al punto de control', 'Quit to title': 'Salir al inicio', 'Checkpoint': 'Punto de control',
 
     // ---------------- settings ----------------
     'Language': 'Idioma', 'Graphics': 'Gráficos', 'Low (Chromebooks, phones)': 'Bajos (Chromebook, móvil)', 'Medium': 'Medios', 'High': 'Altos', 'The new graphics setting is applied when you press Done: the page reloads.': 'Los gráficos nuevos se aplican al pulsar Listo: la página se recarga.',
     'Difficulty': 'Dificultad', 'Easy': 'Fácil', 'Normal': 'Normal', 'Hard': 'Difícil',
-    'Aim assist': 'Ayuda al apuntar', 'Full: locks on and follows': 'Completa: fija y sigue', 'Partial: snaps on, then lets go': 'Parcial: fija y suelta', 'Light: slows over a target': 'Ligera: frena sobre el blanco', 'Off': 'Apagada',
-    'All but Off also help when you fire without aiming: shots near a guard go to them and the view drifts onto them. Flick the view while locked on to switch target.':
-      'Todas menos Apagada ayudan también al disparar sin apuntar: los tiros cerca de un guardia van hacia él y la vista se le acerca sola. Con el blanco fijado, mueve rápido la vista para cambiar a otro.',
+    'Aim assist': 'Ayuda al apuntar', 'Full': 'Completa', 'Partial': 'Parcial', 'Light': 'Ligera', 'Off': 'Apagada',
+    'Aiming at a guard locks on and follows them. Look away to let go; flick to switch to the next one.': 'Al apuntar a un guardia, la mira se fija en él y lo sigue. Mira a otro lado para soltarlo; un giro rápido cambia al siguiente.',
+    'Aiming at a guard brings the crosshair onto them, then the view is all yours.': 'Al apuntar a un guardia, la mira va hacia él; después la vista es toda tuya.',
+    'Never moves your view to a guard when you aim. It only steadies the last bit of the way onto them.': 'Al apuntar nunca te mueve la vista hacia un guardia. Solo estabiliza el último tramo hasta él.',
+    'No help at all: every shot goes exactly where you point.': 'Sin ninguna ayuda: cada tiro va exactamente a donde apuntas.',
     'Look speed': 'Velocidad de la vista', 'Look speed while aiming': 'Velocidad al apuntar', 'Invert look up and down': 'Invertir la vista vertical', 'Field of view': 'Campo de visión', 'Volume': 'Volumen', 'Music': 'Música', 'Subtitles': 'Subtítulos', 'Camera shake': 'Sacudida de cámara', 'Vibration': 'Vibración', 'Blood effects': 'Efectos de sangre',
 
     // ---------------- controls ----------------

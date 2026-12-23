@@ -24,6 +24,7 @@ window.HL_PREVIEW = true;
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
 <script src="js/es.js"></script> <!-- the game's Spanish words -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while its shop is shut (locker.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="hemlock" data-name="Hunger Trials" data-after="#btnSite" data-at="before"></script> <!-- the shop in this game (gameshop.js) -->
 <!-- The game's display name, in one place: everything else on the page and in the scripts (HK.GAME_NAME) reads it from here -->
 <title>Hunger Trials</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -35,6 +36,18 @@ window.HL_PREVIEW = true;
 </head>
 <body>
 <!--PAGE-->
+<script src="../loadscreen.js"></script> <!-- the loading screen (see README) -->
+<script>
+if (!window.HL_LOCKED) LoadScreen.open({
+  game: 'hemlock', name: document.title, line: 'Find a weapon. Find cover. Be the last one standing.',
+  art: 'load.webp', spot: '50% 50%', spotUp: '57% 50%',
+  tiny: 'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoYAA8APxFwsFAsJiSisAgBgCIJQBWAAl1d8pv3rvTIAMsnTYKWR2pvM6FdU6RmvSO406IfoFhasGY05Y37dlu9mo9IQhX3liylH/irJWYoMWgA', kb: 770, say: 'Fetching the forest', steps: 3,
+  keys: [['W A S D', 'Walk'], ['W W', 'Sprint: tap twice, hold the second'], ['Click', 'Swing'], ['Shift', 'Block (hold). Bow: aim'], ['E', 'Pick up, climb a tree'], ['R', 'Eat']],
+  touch: [['Left stick', 'Walk'], ['Hit', 'Swing'], ['Block', 'Block (hold). Bow: aim'], ['Use', 'Pick up, climb a tree'], ['Eat', 'Eat'], ['Log', 'Logbook: what is safe to eat']],
+  tips: ['Raise your guard just as a swing comes in and you parry it.', 'Some food in the forest is poisonous, and it changes every match. The logbook knows which.', 'Hounds can\'t climb. A tree is a good place to wait.', 'Crouched steps are only heard close behind someone.'],
+  css: '#ls{--ls-bg:#11160f;--ls-ink:#f1ecdd;--ls-dim:rgba(241,236,221,.8);--ls-hot:#e0863a;--ls-big:Cinzel,"Trajan Pro",Georgia,serif;--ls-text:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--ls-size:clamp(46px,7.4vw,104px);--ls-key:rgba(10,14,9,.6);--ls-shade:linear-gradient(0deg,rgba(9,13,8,.93) 0,rgba(9,13,8,.62) 34%,rgba(9,13,8,0) 68%)}#ls .ls-name{letter-spacing:.05em}#ls .ls-in{font-size:19px}'
+});
+</script>
 <style>
 /* Layout: full-bleed WebGL forest. Top centre: compass, clock, fog-wall line. Top right: contenders left, kills, feed.
    Bottom left: health, stamina, hunger, rest. Bottom centre: the four belt slots, prompt and messages above them.
@@ -242,6 +255,13 @@ body.touch .look .sw{width:32px;height:32px}
 }
 .set input[type=range]{width:150px}
 .set.diff{margin:-4px 0 14px}
+#rec{margin:0 0 12px;font-size:15px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+#endSum .rec{margin:0 0 12px;text-align:center;font-size:15px;color:var(--ink-dim)} #endSum .rec b{color:var(--st)}
+#goals{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}
+#goals li{display:grid;grid-template-columns:1fr auto;gap:1px 10px;align-items:center;background:rgba(10,14,9,.72);border-left:3px solid var(--line);border-radius:4px;padding:6px 10px;font-size:16px;line-height:1.25}
+#goals li.done{border-left-color:var(--st)} #goals em{font-style:normal;color:var(--ink-dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+#goals small{font-size:14px;color:var(--ink-dim)} #goals .btn{min-height:32px;padding:2px 10px;font-size:14px} body.touch #goals .btn{min-height:40px} #goals .btn[aria-pressed=true]{border-color:var(--st);color:var(--st)}
+#logbook .new{margin:2px 0 6px;font-weight:700}
 .set.diff label{font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-dim)}
 .set select{font:600 16px var(--f-hud);background:#1a2016;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
 #plist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px;max-height:38vh;overflow:auto}
@@ -249,8 +269,23 @@ body.touch .look .sw{width:32px;height:32px}
 #plist i{width:12px;height:12px;border-radius:50%;flex:none}
 #plist em{margin-left:auto;font-style:normal;font-size:13px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em}
 #code{font:800 26px var(--f-big);letter-spacing:.16em}
-#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);font:800 22px var(--f-big);letter-spacing:.2em;text-align:center}
-#loading small{display:block;font:600 14px var(--f-hud);letter-spacing:.16em;color:var(--ink-dim);margin-top:10px;text-transform:uppercase}
+/* the controls, before every match (js/howto.js) */
+#howto{z-index:12;cursor:default}
+body.howto :is(#hud,#touch,#pause,#lobby){visibility:hidden}
+#howto.solo,#howto.count{background:linear-gradient(0deg,rgba(8,11,7,.86),rgba(8,11,7,.68))}
+#howto .card{width:min(980px,100%)}
+#howto h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+#howGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}
+#howGrid section{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;align-content:start;font-size:18px;line-height:1.2}
+#howGrid h3{grid-column:1/-1;margin:0 0 2px;padding-bottom:6px;border-bottom:1px solid var(--line);font:700 22px/1.1 var(--f-hud);color:var(--st)}
+#howGrid p{margin:0;display:flex;gap:3px;justify-content:flex-start}
+#howGrid kbd{font:700 16px/1 var(--f-hud);min-width:30px;padding:7px 8px;text-align:center;white-space:nowrap;background:rgba(0,0,0,.45);border:1px solid rgba(241,236,221,.38);border-radius:5px;color:var(--ink)}
+#howto .foot{display:flex;align-items:center;gap:18px;margin-top:22px}
+#howto .foot .btn{min-width:200px;min-height:48px;font-size:18px}
+#howNote{margin:0;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:900px) and (orientation:portrait){#howGrid{grid-template-columns:minmax(0,1fr);gap:11px}#howGrid section{gap:4px 12px;font-size:16px}#howGrid h3{font-size:18px;padding-bottom:3px}#howGrid kbd{font-size:14px;padding:5px 8px}#howto{padding-top:12px;padding-bottom:12px}#howto h2{font-size:26px;margin-bottom:6px}#howNote{font-size:16px}
+  #howGrid section{grid-template-columns:132px minmax(0,1fr)}#howto .foot{flex-direction:column-reverse;align-items:stretch;gap:8px;margin-top:10px}}
+@media (max-height:500px){#howto{padding-top:10px;padding-bottom:10px}#howto h2{font-size:22px;margin-bottom:6px}#howGrid{gap:0 20px}#howGrid section{font-size:15px;gap:4px 8px}#howGrid h3{font-size:16px;padding-bottom:3px}#howGrid kbd{font-size:14px;padding:5px 7px;min-width:26px}#howto .foot{margin-top:10px}#howto .foot .btn{min-height:42px;min-width:160px}#howNote{font-size:15px}}
 
 /* ---------- touch ---------- */
 /* watching, once you are out: who is still standing (built by ui.js); your own bars, belt and controls step aside */
@@ -353,9 +388,9 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
 #endSum{text-align:left;margin:-8px 0 16px}
 #endSum:empty{display:none}
 #endSum .me{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:4px;margin:0 0 12px}
-#endSum .me div{background:rgba(0,0,0,.35);border-radius:4px;padding:6px 3px 5px;text-align:center}
+#endSum .me div{background:rgba(0,0,0,.35);border-radius:4px;padding:6px 1px 5px;text-align:center}
 #endSum .me b{display:block;font-size:19px;font-weight:700;line-height:1.1;white-space:nowrap}
-#endSum .me span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin-top:2px}
+#endSum .me span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:0;color:var(--ink-dim);margin-top:2px}
 #endSum .h{display:flex;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-dim);margin:0 7px 4px}
 #endSum ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:min(34vh,290px);overflow:auto;overscroll-behavior:contain}
 #endSum li{display:grid;grid-template-columns:22px 10px 1fr auto 18px;align-items:center;gap:7px;padding:4px 7px;border-radius:4px;font-size:15px;background:rgba(0,0,0,.22)}
@@ -364,6 +399,7 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
 #endSum li span{line-height:1.25}
 #endSum li time{font-size:13px;color:var(--ink-dim)}
 #endSum li small{font-size:14px;font-weight:700;text-align:right}
+#plist .ttl,#endSum li .ttl{font-size:13px;font-weight:600;color:var(--st);white-space:nowrap}
 #endSum li.win em{color:var(--st)}
 #endSum li.you{background:rgba(143,174,90,.26);box-shadow:inset 0 0 0 1px rgba(143,174,90,.65)}
 @media (max-width:480px){ #endSum .me{grid-template-columns:repeat(4,1fr)} #endSum .me div:first-child{grid-column:span 2} }      /* 2+1+1 over 1+1+1+1 */
@@ -441,6 +477,8 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
     <div class="field" id="onlineBox"><label for="room">Play online: room code</label>
       <div class="rowb" style="margin:0"><input type="text" id="room" maxlength="12" autocomplete="off" spellcheck="false" style="flex:1 1 130px;text-transform:uppercase"><button class="btn" id="btnJoin">Join or create</button></div></div>
     <p class="err" id="menuErr"></p>
+    <p id="rec" data-noi18n hidden></p>
+    <details id="goalBox"><summary data-noi18n id="goalSum">Goals</summary><ul id="goals" data-noi18n></ul><p class="note">Each goal gives a title to wear beside your name. Matches need six or more contenders.</p></details>
     <details id="lookBox"><summary>Your look</summary>
       <button class="btn go" id="btnLookDone">Done</button>
       <div class="look" id="lookRows"></div>
@@ -457,6 +495,7 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
       <div class="set">
         <label for="sSens">Look speed</label><input type="range" id="sSens" min="0.3" max="2.5" step="0.05">
         <label for="sVol">Sound</label><input type="range" id="sVol" min="0" max="1" step="0.05">
+        <label for="sMus">Music</label><input type="range" id="sMus" min="0" max="1" step="0.05">
         <label for="sShake">Screen shake</label><input type="range" id="sShake" min="0" max="1" step="0.05">
         <label for="sFlash">Flash when hit</label><input type="checkbox" id="sFlash">
         <label for="sAssist">Turn to face the nearest foe when you swing</label><input type="checkbox" id="sAssist">
@@ -478,7 +517,7 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
     <ul id="plist" data-noi18n></ul>
     <div class="set"><label for="sBots">Fill empty places with bots</label><input type="checkbox" id="sBots" checked>
       <label for="sDiff2">Bots</label><select id="sDiff2"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></div>
-    <div class="rowb"><button class="btn go" id="btnStart">Start the match</button><button class="btn" id="btnLeave">Leave</button></div>
+    <div class="rowb"><button class="btn go" id="btnStart">Start the match</button><button class="btn" id="btnHowLobby">Controls</button><button class="btn" id="btnLeave">Leave</button></div>
     <p class="err" id="lobbyErr"></p>
   </div>
 </div>
@@ -496,13 +535,20 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
   <div class="card" style="text-align:center">
     <h2>Paused</h2>
     <p class="note" id="pauseNote">The forest does not wait online: only solo matches pause.</p>
-    <div class="rowb" style="justify-content:center"><button class="btn go" id="btnResume">Back to the forest</button><button class="btn" id="btnQuit">Leave the match</button></div>
+    <div class="rowb" style="justify-content:center"><button class="btn go" id="btnResume">Back to the forest</button><button class="btn" id="btnHowPause">Controls</button><button class="btn" id="btnQuit">Leave the match</button></div>
     <div id="setPause" style="text-align:left"></div>
     <div class="rowb lang" style="justify-content:center"><div data-lang-toggle></div></div>
   </div>
 </div>
 
-<div id="loading"><div><span data-game data-noi18n></span><small id="loadT">Growing the forest…</small></div></div>
+<div id="howto" class="screen dim" hidden>
+  <div class="card">
+    <h2>Controls</h2>
+    <div id="howGrid" data-noi18n></div>
+    <div class="foot"><button class="btn go" id="howGo" data-noi18n></button><p id="howNote" data-noi18n></p></div>
+  </div>
+</div>
+
 <script>document.querySelectorAll('[data-game]').forEach(function (e) { e.textContent = document.title; });</script>
 
 <script src="/lib/three/r187/three.min.js"></script>
@@ -525,12 +571,14 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
 <script src="js/combat.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/match.js"></script>
+<script src="js/goals.js"></script>
 <script src="js/arena.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/sfx.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/net.js"></script>
 <script src="js/main.js"></script>
+<script src="js/howto.js"></script>
 <script src="/e63334287a3deaa3/shop/catalog/hemlock.js"></script>
 <script src="/e63334287a3deaa3/lockerkit.js"></script>
 <script src="locker.js"></script>

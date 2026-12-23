@@ -405,7 +405,7 @@
   }
   function pave(p, ch) { layer(FLAT); if (p.key === 'road') col(K.road, 1.1); else mix(K[p.key] || K.walk, K.walk, 0.35); top(p.x0 - ch.x, p.z0 - ch.z, p.x1 - ch.x, p.z1 - ch.z, WY + 0.05); layer(SOLID); }
   const PSTEP = 6;                        // props drawn in one step of a job
-  function props(ch, from) { for (let k = from; k < Math.min(from + PSTEP, ch.props.length); k++) { const p = ch.props[k]; if (p.type === 'lamp') lamp(p, ch); else if (p.type === 'tree') tree(p, ch); else if (p.type === 'bench') bench(p, ch); else if (p.type === 'signal') signal(p, ch); else if (p.type === 'sign') sign(p, ch); else if (p.type === 'pave') pave(p, ch); } }
+  function props(ch, from) { for (let k = from; k < Math.min(from + PSTEP, ch.props.length); k++) { const p = ch.props[k]; if (p.type === 'lamp') lamp(p, ch); else if (p.type === 'tree') tree(p, ch); else if (p.type === 'bench') bench(p, ch); else if (p.type === 'signal') signal(p, ch); else if (p.type === 'sign') sign(p, ch); else if (p.type === 'pave') pave(p, ch); else if (p.type === 'stamp') { xf(p.x - ch.x, 0, p.z - ch.z, p.yaw, 1); put(p.stamp); xf0(); } } }      // stamp: a ready shape somebody else made (finds.js: the ramps)
 
   // ---- buildings (chunk coordinates)
   const ACC = ['awning', 'accent', 'carE', 'patrolBand'];

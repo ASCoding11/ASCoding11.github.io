@@ -196,7 +196,7 @@ function Effect(o){
         const g=x.geometry;if(!g.boundingSphere)g.computeBoundingSphere();
         _s.copy(g.boundingSphere).applyMatrix4(x.matrixWorld);
         if(solid){
-          const s=new THREE.Mesh(g,_s.radius<8?ghostMat:voidMat);s.matrixAutoUpdate=false;s.matrix.copy(x.matrixWorld);s.frustumCulled=x.frustumCulled;
+          const s=new THREE.Mesh(g,_s.radius<8||x.userData.small?ghostMat:voidMat);s.matrixAutoUpdate=false;s.matrix.copy(x.matrixWorld);s.frustumCulled=x.frustumCulled;
           if(_s.radius>FAR)s.renderOrder=1;s.userData.far=_s.radius>FAR;   // the sky and the far ground last, so nearer things hide them for free
           group.add(s);occ.push(s);
         }else thin.push({x,c:_s.center.clone(),r:_s.radius});

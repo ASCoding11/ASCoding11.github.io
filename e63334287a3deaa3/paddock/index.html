@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While PADDOCK_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'paddock:preview' = '1', set by the "Full Paddock (preview)" button on the
+   admin page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
+   Set it to false to open the game to everyone, then add its card and the rest (../new-games-launch.md has the steps).
+   Page-only gating like Slide Squad's: it is not security. */
+window.PADDOCK_PREVIEW = true;
+(function () {
+  if (!window.PADDOCK_PREVIEW) return;
+  var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  try { ok = ok || sessionStorage.getItem('paddock:preview') === '1' || localStorage.getItem('paddock:preview') === '1'; } catch (e) {}
+  if (ok) { try { sessionStorage.setItem('paddock:preview', '1'); } catch (e) {} return; }
+  location.replace('/e63334287a3deaa3/');
+  document.write('<style>body>*{display:none!important}</style>');
+})();
+</script>
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="paddock" data-name="Full Paddock" data-after="#menu .foot a" data-at="before" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="es.js"></script>
+<script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Full Paddock</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Full Paddock: a circuit racing game with every kind of car, from a town hatchback to a stock car and a Grand Prix car. Learn each one, race them on eight circuits. Free to play in your browser.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<!--
+  FULL PADDOCK: style brief
+  1. Mood: a bright motoring magazine. Real daylight, glossy cars, quiet surroundings.
+  2. Palette: paper #d8d3c8 and ink #15171a for the menus, one signal colour #e8431f for the thing to press, timing-screen
+     black with paper-coloured figures while driving. Green #1f9d57 means quicker, signal red means slower or brake.
+  3. Type: Archivo only. Wide and heavy for names and figures, normal width for sentences.
+  4. Shapes: straight edges and thin rules, like a printed race programme. No rounded cards, no glow.
+  Files: js/cars.js and js/tracks.js the data; js/core.js physics and rivals (no drawing); js/body.js and js/shapes.js the
+  cars; js/world.js the circuits; js/view.js cars on screen, racing line, cameras, studio; js/fx.js smoke and marks;
+  js/audio.js sound; js/career.js rivals' names and fields, events and licences; js/game.js driving and the HUD;
+  js/menus.js and js/career-ui.js every screen; js/net.js rooms and js/online.js racing other people. tests/ runs the core in node.
+-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="inmenu">
+<div id="app">
+  <canvas id="cv" tabindex="-1" aria-label="Full Paddock: a car on a race circuit"></canvas>
+
+  <div id="hud" data-noi18n>
+    <div id="posBox"><b id="hPos">1</b><span id="hOf">/8</span><span id="hLap"></span></div>
+    <ol id="board"></ol>
+    <div id="times"><div class="now" id="hNow">0:00.000</div><div id="hDelta"></div><dl><dt id="tLast"></dt><dd id="hLast">–</dd><dt id="tBest"></dt><dd id="hBest">–</dd></dl></div>
+    <button id="pauseBtn" type="button" aria-label="Pause" data-no-ad-refresh><i></i><i></i></button>
+    <canvas id="map" width="300" height="300"></canvas>
+    <div id="dash"><div id="revs"><i id="rev"></i><s id="red"></s></div><div id="gear">N</div><div id="spd"><b id="hSpd">0</b><span id="hUnit">km/h</span></div><div id="ped"><i id="pB"></i><i id="pG"></i></div></div>
+    <div id="lamps"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="msg"></div>
+    <div id="coach" hidden><span id="coN"></span><p id="coT"></p><div class="bar"><i id="coB"></i></div></div>
+    <div id="warn"></div>
+  </div>
+  <div id="touch" aria-hidden="true">
+    <div id="tSteer"><i id="tKnob"></i></div>
+    <div id="tBrk" class="ped">Brake</div><div id="tGas" class="ped">Gas</div>
+    <div id="tDn" class="tb">−</div><div id="tUp" class="tb">+</div>
+    <div id="tRes" class="tb" role="button" aria-label="Back on the road"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.4-5.3M5 4v4.5h4.5"/></svg></div>
+    <div id="tCam" class="tb" role="button" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M3 8h12v9H3zM15 11l6-3v9l-6-3z"/></svg></div>
+  </div>
+
+  <main id="menu"></main>
+  <div id="netRank" hidden></div>
+  <div id="load"><div class="ldIn"><div class="ldName">Full Paddock</div><div class="ldBar"><i></i></div><p id="loadT">Opening the garage</p></div></div>
+</div>
+<script src="/e63334287a3deaa3/stats.js" data-game="paddock" data-board-in="#netRank" defer></script>
+<script src="/lib/three/r187/three.min.js"></script>
+<script src="../autores.js"></script>
+<script src="../modelkit.js"></script>
+<script src="../carkit.js"></script>
+<script src="../scenery.js"></script>
+<script src="../keybinds.js"></script>
+<script src="js/cars.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/core.js"></script>
+<script src="js/career.js"></script>
+<script src="js/body.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/world.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/view.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/menus.js"></script>
+<script src="js/career-ui.js"></script>
+<script src="js/net.js"></script>
+<script src="js/online.js"></script>
+<script src="/e63334287a3deaa3/gamechat.js" defer></script>
+<script src="/analytics/tracker.js" data-site="paddock" defer></script>
+</body>
+</html>

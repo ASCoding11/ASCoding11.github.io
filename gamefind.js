@@ -9,10 +9,12 @@
  *   // r.hits   [{ item, score, old }] best first; old is the old name it was found by, if it was
  *   // r.fixed  what it searched for instead, when it corrected a typo ('smash dudes'), else ''
  *   // r.loose  true when no game has every word typed, so these are the ones with some of them
+ *   // r.like   true when what was typed is another company's game (an item's like), so these are our closest to it
  *
  * An item's fields, strongest first: name; old (names it had before) and id (its folder); words (KEYWORDS: the first
  * words count a little more than the last, so put what the game is first); kind (its type, badge and how it's played);
- * line (the line on its card); text (everything else). down (0 to 1) lowers a game's rank, for archived ones. Games
+ * line (the line on its card); text (everything else). like is a list of other companies' games it's the closest thing
+ * to: only looked at when nothing here matches what was typed properly, and only against all of it. down (0 to 1) lowers a game's rank, for archived ones. Games
  * that score the same keep the order they were given in.
  *
  * How a typed word can match, strongest first: the whole word, the start of a word ("sli" for Slipstream), a word that
@@ -141,7 +143,7 @@
       var old = (it.old || []).map(function (o) { return { name: o, t: tokens(split(o)) }; });
       if (it.id) old.push({ name: '', t: tokens(split(String(it.id).replace(/-/g, ' '))) });
       return {
-        item: it, n: n, down: it.down || 1, label: norm(it.name),
+        item: it, n: n, down: it.down || 1, label: norm(it.name), like: (it.like || []).map(function (l) { return split(l).join(''); }),
         name: tokens(split(it.name)), old: old, words: tokens(split(it.words)),
         kind: uniq(split(it.kind)), line: uniq(split(it.line)), text: uniq(split(it.text))
       };
@@ -196,8 +198,37 @@
     return out.slice(0, 3);
   }
 
+  // Other companies' games: the ones here that are closest to what was typed, when all of it is such a name (a typo or
+  // two, spaces or not, or the first part of a long one).
+  function likes(idx, words) {
+    var w = words.join(''), l = liked(idx, w), y = w.replace(/\d+$/, '');
+    return l.length || y === w ? l : liked(idx, y);   // "fifa 25": the name with a year on the end
+  }
+  function liked(idx, w) {
+    var best = 9, out = [];
+    if (w.length < 3) return out;
+    idx.forEach(function (g) {
+      var d = 9, at = 0;
+      g.like.forEach(function (k, i) {
+        var x = k === w ? 0 : w.length < 4 || k.length < 4 ? 9 : k.length > w.length + 1 ? (w.length >= 5 && k.lastIndexOf(w, 0) === 0 ? 0.5 : 9) : near(w, k);
+        if (x > (w.length >= 8 ? 2 : 1.25)) x = 9;
+        if (x < d) { d = x; at = i; }
+      });
+      if (d < 9) out.push({ g: g, d: d, at: at });
+      if (d < best) best = d;
+    });
+    return out.filter(function (r) { return r.d === best; }).sort(function (a, b) { return b.g.down - a.g.down || a.at - b.at || a.g.n - b.g.n; });
+  }
+
   // ---- The search ----
   function search(idx, query) {
+    var r = find(idx, query), l = likes(idx, split(query)), top = r.hits.length && !r.fixed && !r.loose ? r.hits[0].score / (r.hits[0].item.down || 1) : 0;
+    // something of ours that really matches comes first (just the start of some word of ours, "cod" in "code", doesn't
+    // beat the other game's whole name), and a typo in one of our names beats a typo in someone else's
+    if (!l.length || top >= (l[0].d ? GOOD : 72) || (r.near && l[0].d > 0)) return r;
+    return { hits: l.map(function (x) { return { item: x.g.item, score: 60 - 10 * x.d, old: '' }; }), fixed: '', loose: false, like: true };
+  }
+  function find(idx, query) {
     var words = split(query), big = words.filter(function (w) { return !STOP[w]; });
     var none = { hits: [], fixed: '', loose: false };
     if (!words.length) return none;
@@ -222,15 +253,16 @@
     function rate(g, fuzzy, loose) {
       var best = null;
       ways.forEach(function (ws) {
-        var sum = 0, low = 200, top = 0, old = '', said = [], all = true;
+        var sum = 0, low = 200, top = 0, sure = false, old = '', said = [], all = true;
         ws.forEach(function (w) {
           var b = score(w, g, fuzzy);
           if (!b.s) all = false;
           sum += b.s; if (b.s < low) low = b.s; if (b.s > top) top = b.s;
           if (b.old) old = b.old;
+          if (b.s >= GOOD && (!b.word || w.length > 5)) sure = true;   // matched as typed, or a long enough word to be sure of the typo
           said.push(b.word || w);
         });
-        if (!all && !(loose && top >= GOOD)) return;
+        if (!all && !(loose && sure)) return;
         var s = sum / ws.length + (ws.phrase && all && top >= GOOD ? 10 : 0);   // two words that go together ("escape room")
         if (all && low < GOOD && ws.length > 1) s = Math.min(s, 56);   // one of the words is only in the description
         if (!best || s > best.s) best = { s: s, old: old, said: said, typed: ws };
@@ -256,7 +288,9 @@
     list = list.filter(function (r) { return r.s / r.g.down >= cut; });
     var fixed = '';
     if (!loose) top.said.forEach(function (w, n) { if (w !== top.typed[n]) fixed = uniq(top.said.join(' ').split(' ')).join(' '); });
-    return { hits: list.map(function (r) { return { item: r.g.item, score: r.s, old: r.old }; }), fixed: fixed, loose: loose };
+    // (near: what was fixed is a game's own name, or an old one)
+    var full = fixed.replace(/ /g, ''), own = !!full && list.some(function (r) { return r.g.label.replace(/ /g, '') === full || r.g.old.some(function (o) { return o.name && norm(o.name).replace(/ /g, '') === full; }); });
+    return { hits: list.map(function (r) { return { item: r.g.item, score: r.s, old: r.old }; }), fixed: fixed, loose: loose, near: own };
   }
 
   root.GameFind = { index: index, search: search, norm: norm, STOP: STOP };

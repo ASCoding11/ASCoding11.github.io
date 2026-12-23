@@ -521,7 +521,7 @@ function trackside(K,o,e){
   {// pits: a garage a team, glass above, a roof that hangs over, a control tower with the circuit's name
     const pb=posAt(-60,inSide*(wAt(-60,inSide)+9)),mid=posAt(-60,inSide*(wAt(-60,inSide)+16));
     if(rectOff(mid.x,mid.z,150,13,-pb.h,3)&&K.wet(mid.x,mid.z)<-12){
-      row(mid.x,mid.z,152,16,-pb.h,take);K.shadeRect(mid.x,mid.z,150,14,-pb.h,11);
+      row(mid.x,mid.z,152,16,-pb.h,take);K.shadeRect(mid.x,mid.z,150,14,-pb.h,11);trk.garages=true;   // weekend.js runs its pit lane past them
       X.x=pb.x;X.z=pb.z;X.c=Math.cos(-pb.h);X.s=Math.sin(-pb.h);const sd=inSide;
       S.box(0,0,sd*7,150,4.6,14,C('#d5dae0'));F.glass.box(0,4.6,sd*7.6,150,4.4,12.6,C('#dfe9f2'),{top:C('#aab3bc'),ao:1});S.box(0,9,sd*6,152,.55,18,white,{ao:1});S.box(0,9.55,sd*7,146,.8,.5,C('#ff3b30'),{ao:1,gl:lit});
       S.box(0,4.5,-sd*.9,150,.3,2.2,steel,{ao:1});

@@ -108,7 +108,7 @@
     const L = SW.vehicles && SW.vehicles.list; if (!L) return;
     const r = TP.radius;
     for (let i = 0; i < L.length; i++) {
-      const v = L[i]; if (!v || !v.pos || v === P.vehicle) continue;
+      const v = L[i]; if (!v || !v.pos || v === P.vehicle || v.up > 1.8) continue;      // up: a car jumping over them (finds.js)
       const hl = (v.length || (v.radius || 2) * 2) / 2, hw = (v.width || (v.radius || 1) * 2) / 2;
       const dx = P.pos.x - v.pos.x, dz = P.pos.z - v.pos.z, reach = hl + hw + r;
       if (dx * dx + dz * dz > reach * reach) continue;
@@ -153,7 +153,7 @@
     SW.on('respawn', (why) => {
       P.health = TP.health; P.alive = true; clearTumble(); lastHurt = -99;
       if (why === 'down') {
-        if (P.mode === 'car' && SW.vehicles && SW.vehicles.exit) { try { SW.vehicles.exit(); } catch (e) {} }
+        const v = P.mode === 'car' && P.vehicle; if (v) { v.vel.set(0, 0, 0); try { SW.vehicles.exit(); } catch (e) {} if (v.driver === 'player') v.driver = null; }      // stopped first: nobody gets out of a moving car
         P.mode = 'foot'; P.vehicle = null; lastMode = 'foot';
         const s = SW.city.start; placeAt(s.x, s.z, s.yaw);
         if (SW.stream && SW.stream.prime) SW.stream.prime(s.x, s.z);

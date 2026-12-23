@@ -92,7 +92,7 @@
   };
   AI.spawnCiv = function (spot, opts) {
     opts = opts || {};
-    var a = opts.actor || RP.Chars.spawn('guest', opts);   // (a traffic driver getting out keeps their own actor)
+    var a = opts.actor || RP.Chars.spawn(opts.kind || 'guest', opts);   // (a traffic driver getting out keeps their own actor)
     if (!a.root.parent) RP.R.scene.add(a.root);
     spot = { x: spot.x, z: spot.z, y: spot.y, yaw: spot.yaw };
     var y = spot.y != null ? spot.y : W.ground(spot.x, spot.z, W.terrainH(spot.x, spot.z) + 1.4).y   /* street level, not a roof above it */;
@@ -126,7 +126,7 @@
     if (info && (info.explosion || (info.melee && info.force > 2) || info.car)) {
       g.actor._vel = new T.Vector3();
       RP.Rag.start(g.actor, info.dir.clone().multiplyScalar(info.force || 3).setY(info.explosion ? 3.5 : 1.2), info.point);
-      g.down = true; g.downT = 2.2 + Math.random(); g.cover = null; g.path = null;
+      g.down = true; g.downT = 2.2 + Math.random(); g.cover = null; g.path = null; RP.emit('guardFloored', g, info);
     } else if (amt > 28 || (info && info.melee && info.force > 1) || (info && info.region === 'leg' && amt > 18)) {
       g.stagger = info && info.melee ? 0.7 : 0.55; g.actor.playFull(info && info.melee ? 'stagger' : 'hit', { fade: 0.05, speed: info && info.melee ? 1.5 : 1 });
       g.burst = 0;
@@ -560,8 +560,8 @@
       a.root.position.copy(g.rpos || g.pos); a.root.rotation.y = g.ryaw != null ? g.ryaw : g.yaw;
       if (!g.alive || g.down) { if (a.rag || a.dead || g.ko) a.update(dt); return; }
       var rel = M.wrap(g.moveYaw - g.yaw);
-      // a pistol stays down at the side until there is trouble (on post or on patrol the arms hang and swing)
-      var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : g.state === 'idle' || g.state === 'patrol' ? null : 'holdPistol';
+      // a pistol is carried ready in one hand until there is trouble
+      var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : g.state === 'idle' || g.state === 'patrol' ? 'readyPistol' : 'holdPistol';
       a.setUpper(up, 0.25);
       var up2 = g.state === 'combat' && !g.running, low = g.crouch && g.speed < 0.3;
       a.setIdle(low ? 'hide' : null);

@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@600;700;800;900&display=swap">
 <script src="/namefilter.js"></script>
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the hidden garage while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="rampline" data-name="Rampline" data-items="rl-car rl-paint rl-wheels rl-smoke rl-horn" data-locker="#gxOpen" data-gate="garage"></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Layout: a full-bleed WebGL scene. Menus are cards over a still view of a track; while racing the HUD hugs
    the top edge and the touch buttons the bottom corners; the editor has a bar on top and the piece palette at the bottom. */
@@ -1537,7 +1538,18 @@ addEventListener('resize',resize);
 }
 // the ground is one mesh made in buildScenery: a patchwork of flat triangles round the track, and four plain sheets out to the horizon
 let hills=null,clouds=null,patch=null;
-const patchMat=new THREE.MeshLambertMaterial({vertexColors:true});
+// Fine detail laid over the world from above by the shader, from one small tiling noise picture (red: soft blotches, green:
+// fine grain): lighter and darker patches of grass on the ground, grit on the tarmac. Looks only; the meshes, their colours
+// and the physics know nothing about it, and mipmaps fade it out into the distance.
+const detailTex=(()=>{const N=256,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),d=x.createImageData(N,N),R=new Float32Array(N*N);let s=90210;const r=()=>(s=Math.imul(s,1103515245)+12345&0x7fffffff)/0x7fffffff,sm=t=>t*t*(3-2*t);
+  for(const [L,k] of [[4,.42],[8,.28],[16,.18],[32,.12]]){const g=Float32Array.from({length:L*L},r),st=N/L;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=i/st,v=j/st,a=u|0,b=v|0,fu=sm(u-a),fv=sm(v-b),a1=(a+1)%L,b1=(b+1)%L;
+    R[j*N+i]+=k*((g[b*L+a]*(1-fu)+g[b*L+a1]*fu)*(1-fv)+(g[b1*L+a]*(1-fu)+g[b1*L+a1]*fu)*fv)}}
+  for(let i=0;i<N*N;i++){d.data[i*4]=clamp((R[i]-.5)*1.9+.5,0,1)*255;d.data[i*4+1]=r()*255;d.data[i*4+3]=255}
+  x.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t})();
+function detail(mat,key,frag){mat.customProgramCacheKey=()=>'rl-'+key;mat.onBeforeCompile=sh=>{sh.uniforms.dT={value:detailTex};
+  sh.vertexShader='varying vec3 vWP;varying float vUp;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;vUp=max(0.,normalize(mat3(modelMatrix)*objectNormal).y);');
+  sh.fragmentShader='uniform sampler2D dT;varying vec3 vWP;varying float vUp;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+frag)};return mat}
+const patchMat=detail(new THREE.MeshLambertMaterial({vertexColors:true}),'ground','float a=texture2D(dT,vWP.xz*.0053).r-.5,b=texture2D(dT,vWP.xz*.037).r-.5,f=texture2D(dT,vWP.zx*.021+.3).g-.5,h=texture2D(dT,vWP.xz*.0137).g-.5;diffuseColor.rgb*=.95+a*.26+b*.22+(f+h)*.1;diffuseColor.rgb*=mix(vec3(1.),vec3(1.05,1.,.84),clamp(a*1.6+b,0.,1.));');
 function triMesh(pos,colInts,opts){ // positions (flat array) and one colour per triangle
   const g=new THREE.BufferGeometry(),n=pos.length/3,col=new Float32Array(n*3),c=new THREE.Color();
   for(let t=0;t<colInts.length;t++){c.setHex(colInts[t]);for(let k=0;k<3;k++){const o=(t*3+k)*3;col[o]=c.r;col[o+1]=c.g;col[o+2]=c.b}}
@@ -1643,7 +1655,7 @@ function makeDeco(pieces,th){
 
 // the track: one merged, flat-shaded mesh built from the same triangles the physics uses
 let trackMesh=null,gateObjs=[];
-const trackMat=new THREE.MeshLambertMaterial({vertexColors:true});
+const trackMat=detail(new THREE.MeshLambertMaterial({vertexColors:true}),'track','diffuseColor.rgb*=1.+vUp*((texture2D(dT,vWP.xz*.047).r-.5)*.16+(texture2D(dT,vWP.zx*.083).g-.5)*.12);');
 function makeTrackMesh(B,th,pieces){
   const n=B.rp.length/3,N=B.rc.length,pos=new Float32Array(B.rp.length),col=new Float32Array(n*3),c=new THREE.Color(),map=(THEME[th|0]||THEME[0]).map,rpc=new Array(N);
   const deco=t=>{const d=pieces&&pieces[B.rpc[t]]&&RL.PIECES[pieces[B.rpc[t]].t];return !!d&&(d.deco==='tree'||d.deco==='rock')};
@@ -1682,12 +1694,12 @@ const bannerGeo=new THREE.BoxGeometry(1,1.3,.5);
 function makeGates(B){
   for(const o of gateObjs){scene.remove(o);o.material.dispose()}gateObjs=[];
   for(const g of B.gates){
-    const m=new THREE.Mesh(bannerGeo,new THREE.MeshLambertMaterial({map:bannerTex(g.k),color:0xffffff,emissive:0x111111}));
+    const m=new THREE.Mesh(bannerGeo,new THREE.MeshLambertMaterial({map:bannerTex(g.k),color:0xffffff,emissive:0x8a8a8a,emissiveMap:bannerTex(g.k)}));
     m.scale.x=g.hw*2+.8;m.position.set(g.o[0],g.o[1]+g.top-0.3,g.o[2]);m.rotation.y=Math.atan2(g.s[0],g.s[2])-Math.PI/2;m.castShadow=true;
     m.userData.g=g;scene.add(m);gateObjs.push(m);
   }
 }
-function paintGates(car){gateObjs.forEach(o=>{const g=o.userData.g;if(g.k!=='cp')return;const i=G.B.cps.indexOf(g),done=car&&car.cpt[i]>=0;o.material.color.setHex(done?0x77f0a8:0xffffff);o.material.emissive.setHex(done?0x0a5a2a:0x111111)})}
+function paintGates(car){gateObjs.forEach(o=>{const g=o.userData.g;if(g.k!=='cp')return;const i=G.B.cps.indexOf(g),done=car&&car.cpt[i]>=0;o.material.color.setHex(done?0x77f0a8:0xffffff);o.material.emissive.setHex(done?0x3a9a5c:0x8a8a8a)})}
 
 // ---------- cars ----------
 const CARS=[{id:'pebble',name:'Pebble'},{id:'dart',name:'Dart'},{id:'hopper',name:'Hopper'}];
@@ -3028,7 +3040,7 @@ function gxRedraw(){
   if(GX)GX.access();
 }
 // a captain's answer arrives a moment after the page loads, and goes away again on sign-out
-function gxSync(){if(garageOn())gxLoad();else if(GX)gxRedraw()}
+function gxSync(){if(GX)gxRedraw();else if(garageOn())gxLoad()}
 if(CAPTAINS)CAPTAINS.onChange(gxSync);
 setTouchUI(touchUI);renderSegs();renderCars();rebuildCars();applyVol();syncVol();applyQuality();
 gxSync();

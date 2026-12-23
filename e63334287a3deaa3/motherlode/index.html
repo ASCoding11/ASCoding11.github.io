@@ -10,6 +10,7 @@
 <meta name="description" content="A bright idle mining tycoon: tap your miners, run the lift and the minecart, hire managers, wake up the slackers and dig ever deeper.">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- captains may try the tycoon shop while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="motherlode" data-name="Idle Mine Tycoon"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#3fb6ff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,7 +79,14 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
 #menuBtn.alert{animation:wob 1s ease-in-out infinite}
 
 #sub{position:absolute;left:calc(8px + var(--sl));right:calc(8px + var(--sr));top:calc(70px + var(--st));display:flex;gap:8px;align-items:flex-start;z-index:4;pointer-events:none}
-#goal{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:16px;background:#fff;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);max-width:min(380px,calc(100vw - 24px));text-align:left;font-size:14px}
+/* one box: the goal, and under it one line about whichever matters now, today's job or the dig (secondLine in game.js) */
+#goal{pointer-events:auto;border-radius:16px;background:#fff;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);min-width:0;max-width:min(380px,calc(100vw - 24px));font-size:14px;overflow:hidden}
+#goalB{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px 6px 6px;text-align:left}
+#gTwo,#jobLn{width:100%;min-height:30px;border-top:2px dashed #d9cdea;border-radius:0;background:none;padding:3px 10px 4px}
+#gTwo{display:flex;align-items:center;gap:8px;text-align:left;font-size:13px;line-height:1.15}
+#gTwo span{flex:1;min-width:0}
+#gTwo b{flex:none;color:#16a34a;font-weight:900}
+#goal button:focus-visible{outline:3px solid #2f9bff;outline-offset:-3px}
 #goal .gi{flex:none;width:32px;height:32px;border-radius:10px;background:linear-gradient(180deg,#ffe766,#ffb21f);border:2px solid var(--ink);display:grid;place-items:center;font-size:17px}
 #goal .gt{display:flex;flex-direction:column;gap:3px;min-width:0}
 #goal .gt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -86,6 +94,8 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
 #goal .gb i{display:block;height:100%;background:linear-gradient(90deg,#6be04a,#22c55e);border-radius:4px;transition:width .25s}
 #goal .gr{flex:none;font-family:var(--f-d);font-size:14px;color:#16a34a;white-space:nowrap}
 #goal.done{animation:gdone .6s}
+/* today's jobs (../tycoon-jobs.js): the line in the box, and the card */
+#app{--tj-ink:var(--ink);--tj-hi:#16a34a;--tj-dim:var(--dim);--tj-line:#d9cdea;--tj-row:#f6f1fc}
 @keyframes gdone{30%{transform:scale(1.08);background:#fff6b0}}
 #boosts{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .chip{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:linear-gradient(180deg,#ff8fd0,#b04dff);color:#fff;border:2px solid var(--ink);font-size:13px;white-space:nowrap;box-shadow:0 2px 0 var(--ink)}
@@ -232,19 +242,19 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 .lng button{min-width:52px;min-height:40px;border-radius:12px;border:3px solid var(--ink);background:#fff;font-family:var(--f-d);font-weight:700;box-shadow:0 3px 0 var(--ink)}
 .lng button[aria-checked=true]{background:linear-gradient(180deg,#8fe0ff,#2f9bff);color:#fff}
 
-/* toasts: one at a time, in the HUD band (the top bar on a wide screen, over the goal pill otherwise), never over the mine */
-#toasts{position:absolute;left:50%;transform:translateX(-50%);top:calc(8px + var(--st));display:flex;flex-direction:column;align-items:center;z-index:8;pointer-events:none;width:min(400px,calc(100vw - 20px))}
+/* toasts: one at a time. game.js placeToasts puts them in the top bar on a wide screen and under the goal box otherwise, and to the
+   left of a job's crystal when there is one at that height */
+#toasts{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;z-index:8;pointer-events:none;width:min(400px,calc(100vw - 20px))}
 .toast{padding:5px 16px;border-radius:20px;background:#fff;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-size:13px;text-align:center;animation:tin .34s cubic-bezier(.2,1.5,.4,1);max-width:100%;min-height:48px;display:flex;flex-direction:column;justify-content:center}
 .toast.out{animation:tout .22s ease-in forwards}
 .toast b{display:block;font-family:var(--f-d);font-size:17px;line-height:1.15;color:#ff8a1f}
-.toast span{display:block;line-height:1.2}
+.toast span{display:block;line-height:1.2;text-wrap:balance}
 .toast.gold{background:linear-gradient(180deg,#fff7b0,#ffd21f)}
 .toast.gold b{color:var(--ink)}
 .toast.pink{background:linear-gradient(180deg,#ffd6ef,#ff8fd0)}
 .toast.pink b{color:var(--ink)}
 @keyframes tin{from{transform:translateY(-18px) scale(.8);opacity:0}}
 @keyframes tout{to{transform:translateY(-12px) scale(.94);opacity:0}}
-@media (max-width:1040px){#toasts{top:calc(66px + var(--st))}}
 
 /* the banner for the big moments: a flash, then a title that pops in, holds and lifts away */
 #cine{position:absolute;inset:0;z-index:9;pointer-events:none;display:grid;place-items:center;overflow:hidden}
@@ -301,6 +311,21 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 .card .rule{color:#6b3fd6;font-weight:700;font-size:13px}
 .mine.tow{background:#fff6d6}
 .card .step{color:#b45309;font-family:var(--f-d);font-size:15px}
+.card .step.got{color:#15803d}
+/* ---- the dig (js/digview.js): its own screen over the mine. The picture is one canvas; these are the words and buttons on it ---- */
+#dig{position:absolute;inset:0;z-index:8;background:#1d1230;padding-bottom:var(--sb)}
+#digC{touch-action:none}
+#digTop{position:absolute;top:calc(6px + var(--st));left:6px;display:flex;align-items:center;gap:8px;padding:4px 5px 4px 12px;border-radius:18px;background:linear-gradient(180deg,#ffe766,#ffb21f);border:3px solid var(--ink)}
+#digTop h2{font-size:21px;line-height:1.1;white-space:nowrap}
+#digPay{margin-left:auto;font-size:14px;line-height:1.15;color:#7a4a00;text-align:right}
+#digTop .x{flex:none}
+.digA{position:absolute;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);color:#fff;font:700 26px/1 var(--f-d)}
+.digA:active{background:rgba(255,255,255,.3)}
+#digHint{text-wrap:balance;position:absolute;padding:7px 12px;border-radius:14px;background:#fff;border:3px solid var(--ink);font-size:14px;line-height:1.25;text-align:center;pointer-events:none}
+#digCard{position:absolute;transform:translate(-50%,-50%);width:max-content;padding:14px 18px 18px;border-radius:22px;background:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);text-align:center;font-size:15px;line-height:1.35;color:var(--dim)}
+#digCard h3{font-size:22px;line-height:1.15;color:var(--ink);margin-bottom:4px}
+#digCard .cb{margin-top:12px;width:100%}
+@media (max-height:500px){#digTop h2{font-size:18px}#digPay{font-size:12.5px;white-space:nowrap}#digTop .x{width:38px;height:36px}#digHint{font-size:12.5px;padding:5px 10px}#digCard{padding:9px 14px 12px;font-size:13px}#digCard h3{font-size:18px}#digCard .cb{margin-top:8px}}
 #dev{position:absolute;left:calc(6px + var(--sl));top:calc(50% - 12px);z-index:6;font-size:11px;opacity:.6}
 #dev:hover,#dev.open{opacity:1}
 #devB{display:flex;flex-wrap:wrap;gap:4px;max-width:340px;padding:6px;margin-top:4px;border-radius:12px;background:rgba(255,255,255,.92);border:2px solid var(--ink)}
@@ -324,7 +349,6 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #dock{gap:6px}
   #dock .cb{min-width:58px;min-height:52px;font-size:12px;padding:3px 6px}
   #dock #shopBtn{min-width:72px;min-height:60px}
-  #toasts{top:calc(116px + var(--st))}                       /* under the goal card, not over it */
   #starBtn{min-height:44px;padding:3px 9px;font-size:15px;gap:4px}
   #starBtn .sl{font-size:12px}
   .sflow b{font-size:22px}
@@ -353,10 +377,16 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #money{padding:2px 6px}
   #inc{font-size:12px}
   #menuBtn{min-height:38px}
-  #sub{top:calc(6px + var(--st));left:calc(200px + var(--sl));right:auto;flex-direction:row;max-width:calc(100vw - 420px)}
+  #sub{top:calc(6px + var(--st));left:calc(200px + var(--sl));right:auto;flex-direction:row;max-width:calc(100vw - 390px)}
   #boosts{margin-left:0;justify-content:flex-start}
-  #goal{font-size:12px;padding:4px 8px 4px 4px}
+  #goal{font-size:12px}
+  #goalB{padding:4px 8px 4px 4px}
   #goal .gi{width:26px;height:26px;font-size:14px}
+  #gTwo,#jobLn{font-size:12px;min-height:26px;padding:2px 8px}
+  /* the two lines side by side, clear of the lift's button, while there is room and no panel is open; the shadow is the line between them */
+  body:not(.panel) #goal{display:flex;flex-wrap:wrap;max-width:min(480px,calc(100vw - 390px))}
+  body:not(.panel) #goalB{flex:1 1 auto;width:auto;max-width:100%}
+  body:not(.panel) #goal :is(#gTwo,#jobLn){flex:1 1 auto;width:auto;max-width:100%;border-top:0;box-shadow:-2px 0 #d9cdea,0 -2px #d9cdea}
   #dock{left:auto;right:calc(8px + var(--sr));transform:none;flex-direction:column;bottom:calc(6px + var(--sb));top:calc(56px + var(--st));justify-content:flex-end;gap:5px}
   #dock .cb{min-width:56px;min-height:40px;font-size:11px;padding:2px 6px;flex-direction:row;gap:4px}
   #dock .cb i{font-size:17px}
@@ -364,6 +394,10 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #dock #shopBtn i{font-size:20px}
   #panel{left:auto;right:calc(8px + var(--sr));top:calc(6px + var(--st));bottom:calc(6px + var(--sb));width:min(340px,46vw);max-height:none}
   body.panel #dock{display:none}
+  /* beside an open panel only the goal, on two lines if it must: the box stays above a crystal in the top shaft */
+  body.panel #goal{max-width:calc(100vw - min(340px,46vw) - 216px - var(--sl) - var(--sr))}
+  body.panel #goal :is(#gTwo,#jobLn){display:none}
+  body.panel #goal .gt span{white-space:normal;line-height:1.05}
   /* the panel sideways: compact, with the buy button always on screen while the rest scrolls under it */
   #panel .hd{padding:4px 10px}
   #panel .hd .ic{width:36px;height:36px}
@@ -381,8 +415,6 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   .mg canvas{width:44px;height:44px}
   .mg.hands .hi{width:44px;height:44px;font-size:22px}
   #buy{min-height:50px;font-size:19px;position:sticky;bottom:0;z-index:2}
-  #toasts{top:calc(50px + var(--st));left:calc(290px + var(--sl));transform:none;width:min(340px,calc(100vw - 480px))}   /* under the goal card, clear of the lift's buttons */
-  body.panel #toasts{left:calc(8px + var(--sl));width:calc(100vw - min(340px,46vw) - 34px)}
   .toast{min-height:42px;padding:2px 12px}
   .toast b{font-size:15px}
   .toast span{font-size:12px}
@@ -442,10 +474,13 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   </header>
 
   <div id="sub">
-    <button id="goal" data-noi18n hidden><span class="gi">🎯</span><span class="gt"><span id="gtx"></span><span class="gb"><i id="gbar"></i></span></span><span class="gr" id="grw"></span></button>
+    <div id="goal" data-noi18n hidden>
+      <button id="goalB" type="button"><span class="gi">🎯</span><span class="gt"><span id="gtx"></span><span class="gb"><i id="gbar"></i></span></span><span class="gr" id="grw"></span></button>
+      <button id="gTwo" type="button" hidden></button>
+      <button id="jobLn" class="tj-line" type="button" hidden></button>
+    </div>
     <div id="boosts" data-noi18n></div>
   </div>
-  <div id="toasts" data-noi18n></div>
   <div id="ads">
     <button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x income for 3 minutes" aria-label="Watch an ad: 2x income for 3 minutes" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>2x for 3 min</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
     <button class="adb" data-tycoon-ad="cash" hidden type="button" title="Watch an ad for free cash" aria-label="Watch an ad for free cash" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>Free cash</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
@@ -457,6 +492,15 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
     <button class="cb p shine" id="shopBtn" data-tycoon-shop hidden><i><span class="gem"></span></i>Shop</button>
     <button class="cb p" id="boostBtn" data-tycoon-shop="boost" hidden><i>⚡</i><span id="boostTx">2x</span></button>
   </nav>
+
+  <section id="dig" hidden role="dialog" aria-label="The dig" data-noi18n data-no-ad-refresh>
+    <canvas id="digC"></canvas>
+    <div id="digTop"><h2 id="digT"></h2><span id="digPay" class="num"></span><button class="cb x" id="digX" type="button" aria-label="Close">✕</button></div>
+    <button class="digA" id="digL" type="button" aria-label="Back">‹</button><button class="digA" id="digR" type="button" aria-label="Next">›</button>
+    <div id="digHint" hidden></div>
+    <div id="digCard" hidden><h3 id="digCardT"></h3><span id="digCardS"></span><button class="cb y" id="digBack" type="button"></button></div>
+  </section>
+  <div id="toasts" data-noi18n></div>
 
   <aside id="panel" hidden data-noi18n>
     <div class="hd"><div class="ic" id="pic"></div><div class="t"><h2 id="ptitle"></h2><small id="psub"></small></div><button class="cb x" id="pclose" aria-label="Close">✕</button></div>
@@ -481,9 +525,14 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 <script src="../tycoon-shop.js"></script>
 <script src="../tycoon-ads.js"></script>
 <script src="js/data.js"></script>
+<script src="js/dig.js"></script>
+<script src="../tycoon-jobs.js"></script>
+<script src="js/jobs.js"></script>
 <script src="js/core.js"></script>
 <script src="js/art.js"></script>
+<script src="js/bones.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/digview.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

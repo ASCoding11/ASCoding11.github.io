@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>MotionKit starter: one character in a game</title>
+<style>html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe3e9; font: 15px/1.4 system-ui, sans-serif; color: #1b2230; } canvas { display: block; } p { position: fixed; left: 16px; bottom: 12px; margin: 0; } b { font-weight: 600; }</style>
+</head>
+<body>
+<p id="say">Loading</p>
+<!-- three.js first, then the engine in this order. The last two of three-addons.min.js and meshopt_decoder.js are only for the realistic people -->
+<script src="/lib/three/r187/three.min.js"></script><script src="/lib/three/r187/three-addons.min.js"></script>
+<script src="meshopt_decoder.js"></script><script src="motionkit.js"></script><script src="moves.js"></script><script src="presets.js"></script><script src="actor.js"></script><script src="figure.js"></script>
+<script>
+(async function () {
+  // ---- the character: paste here what the playground's Share button copies
+  var HERO = [
+    'character: Starter',
+    'body: hero shirt=#d8432f',
+    'all moves: windup=30 snap=60 hold=16 overlap=14 loose=8',
+    'jump: jumpHigh legPush=70 gravity=62 armSwing=60',
+    'punches: jab | cross | hook',
+    'kick: roundhouse'
+  ].join('\n');
+
+  // ---- an ordinary three.js scene
+  var T = THREE, R = new T.WebGLRenderer({ antialias: true }), S = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, 0.1, 100); R.outputEncoding = T.sRGBEncoding; R.shadowMap.enabled = true; document.body.appendChild(R.domElement);
+  S.background = new T.Color(0xdfe3e9); S.add(new T.HemisphereLight(0xffffff, 0xb8bcc6, 0.55)); var sun = new T.DirectionalLight(0xffffff, 0.85); sun.position.set(3, 7, 4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); S.add(sun, sun.target);
+  var floor = new T.Mesh(new T.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: 0xcfd4dc, roughness: 1 })); floor.receiveShadow = true; S.add(floor, new T.GridHelper(60, 60, 0xa9b2c0, 0xbcc4cf));
+  function size() { R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); } addEventListener('resize', size); size();
+
+  // ---- the character comes in with one call, and tells the game when things happen
+  var me = window.me = await MotionFigure.character(HERO), a = me.actor, log = window.log = []; S.add(me.group);
+  a.on = function (e) { log.push(e.type); };          // step, takeoff, land, whoosh, hit (do the damage here), release (throw the ball here), end
+  document.getElementById('say').innerHTML = '<b>WASD</b> run, <b>Shift</b> sprint, <b>Space</b> jump, <b>J</b> punch, <b>K</b> kick, <b>Q</b> dodge';
+
+  var key = {}; addEventListener('keydown', function (e) { if (!e.repeat) { if (e.code === 'Space') { a.jump(); e.preventDefault(); } if (e.code === 'KeyJ') a.act('light'); if (e.code === 'KeyK') a.act('kick'); if (e.code === 'KeyQ') a.act('roll'); } key[e.code] = 1; }); addEventListener('keyup', function (e) { key[e.code] = 0; }); addEventListener('blur', function () { key = {}; });
+
+  // ---- every frame: say where to go, move the time on, draw
+  var last = performance.now(); (function frame(now) {
+    requestAnimationFrame(frame); var dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    var x = (key.KeyA || 0) - (key.KeyD || 0), z = (key.KeyW || 0) - (key.KeyS || 0), l = Math.hypot(x, z) || 1, v = key.ShiftLeft ? a.speeds.sprint : a.speeds.run;
+    a.go(x / l * v, z / l * v); me.update(dt);
+    cam.position.set(a.pos[0], a.pos[1] + 2.1, a.pos[2] - 5); cam.lookAt(a.pos[0], a.pos[1] + 0.95, a.pos[2]); sun.position.set(a.pos[0] + 3, 7, a.pos[2] - 4); sun.target.position.fromArray(a.pos); R.render(S, cam);
+  })(last);
+})();
+</script>
+</body>
+</html>

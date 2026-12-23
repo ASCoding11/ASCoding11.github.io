@@ -201,7 +201,7 @@
     for (hx = -95; hx <= 95; hx += 22) { if (Math.abs(hx) < 12) continue; house(hx, -110, 0, hi2++); }
     for (var hz = -70; hz <= 30; hz += 20) { if (hz === -10) hi2++; else house(-135, hz, Math.PI / 2, hi2++); house(135 - 0, hz - 6, -Math.PI / 2, hi2++); }
     // trees (instanced: two meshes for hundreds of trees)
-    var spots = [];
+    var spots = [], BN = D.BARN.at;
     var RESERVE = [[-170, -30, -120, 10], [-30, -84, -4, -58], [128, -80, 280, 80], [-20, -152, 20, -124], [-196, 54, -160, 92]];
     function freeSpot(x, z) {
       if (isRoad(x, z) || onLot(x, z)) return false;
@@ -213,6 +213,7 @@
     var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     var nTrees = lo ? 160 : hi ? 420 : 280, tries = 0;
     while (spots.length < nTrees && tries++ < 6000) { var x = -270 + rnd() * 560, z = -300 + rnd() * 450; if (x > 140 && z > 60) continue; if (freeSpot(x, z)) spots.push([x, z, 0.8 + rnd() * 0.7, rnd() < 0.35 ? 1 : 0]); }
+    spots = spots.filter(function (s) { return Math.abs(s[0] - BN[0]) > 14 || Math.abs(s[1] - BN[1]) > 12; });   // the old barn's place (taken out here, so no other tree moves)
     (function () {
       var trunkG = new THREE.CylinderGeometry(0.2, 0.3, 2.4, 6); trunkG.translate(0, 1.2, 0);
       var crownG = new THREE.IcosahedronGeometry(1.7, 0); crownG.translate(0, 3.4, 0);
@@ -682,7 +683,7 @@
         [-2.6, 2.6].forEach(function (sx) { var po = mesh(box(0.14, 0.8, 0.14), std(0x7a5a3a, 0.9), cx + sx, h + 0.6, z1 + 0.22, false); g.add(po); W.garageTop.parts.push(po); });
       }
       if (theme) dressGarage(g, x0, x1, z1, h, slots);
-      W.garageTop.parts.forEach(function (o) { o.userData.keep = true; }); M.bake(g);
+      W.garageTop.parts.forEach(function (o) { o.userData.keep = true; }); M.bake(g); M.solid(g);
       return true;
     }
 
@@ -696,7 +697,7 @@
       g.add(mesh(box(0.8, 0.5, 0.6), std(0xffd21f, 0.4), 0, 1.35, 0));
       g.add(mesh(cyl(0.06, 0.06, 2.4, 6), steel, 1.2, 1.2, 0));
       var s = sign('$', '#ffc21f', '#fff', 0.9, 0.9, '900'); s.position.set(1.2, 2.6, 0.02); g.add(s); var s2 = s.clone(); s2.rotation.y = Math.PI; s2.position.z = -0.02; g.add(s2);
-      var pad = mesh(cyl(1.4, 1.4, 0.08, 28), new THREE.MeshStandardMaterial({ color: 0xffc21f, emissive: 0xff9a00, emissiveIntensity: 0.4, roughness: 0.4, metalness: 0.3 }), 0, 0.05, L.REGPAD.z - L.REG.z, false);
+      var pad = mesh(cyl(1.4, 1.5, 0.2, 28), new THREE.MeshStandardMaterial({ color: 0xffc21f, emissive: 0xff9a00, emissiveIntensity: 0.4, roughness: 0.4, metalness: 0.3 }), 0, 0.1, L.REGPAD.z - L.REG.z, false);   // (as thick as the pads: a thin one sank into the paint on the lot, which is drawn a little nearer than it is)
       pad.userData.keep = true; g.add(pad); W.regPad = pad; M.bake(g);
     }
     // the Kettle's spot, a dealer's desk is in the showroom, the start arches
@@ -785,7 +786,7 @@
       // (clone() copies userData through JSON, and a sign's holds its canvas: put it aside, nothing needs it here)
       var ud = []; g.traverse(function (o) { ud.push([o, o.userData]); o.userData = {}; });
       var c = g.clone(true); ud.forEach(function (x) { x[0].userData = x[1]; });
-      c.traverse(function (o) { if (o.isMesh || o.isSprite) { o.material = gm; o.castShadow = false; o.receiveShadow = false; } });
+      c.traverse(function (o) { if (o.isMesh || o.isSprite) { o.material = gm; o.renderOrder = 0; o.castShadow = false; o.receiveShadow = false; } });
       return c;
     }
     function buildStruct(id) {
@@ -795,7 +796,7 @@
       g.traverse(function (o) { if (o.isMesh && !o.material.transparent) { o.castShadow = true; } });
       // fold the building into a few shapes; roofs that lift off and parts that move stay on their own
       var own = [W.turntable, W.jet, W.truck, W.washCar, W.fan, W.yacht].concat(W.brushes || [], W.flags || [], W.roofs, W.cupG || []).filter(function (o) { return o && o.parent === g; });
-      own.forEach(function (o) { g.remove(o); }); M.bake(g); own.forEach(function (o) { g.add(o); if (o === W.fan || o === W.yacht) M.bake(o); });
+      own.forEach(function (o) { g.remove(o); }); M.bake(g); own.forEach(function (o) { g.add(o); if (o === W.fan || o === W.yacht) M.bake(o); }); M.solid(g);
       W.structs[id] = { g: g, cl: cl };
       return W.structs[id];
     }
@@ -822,7 +823,9 @@
           pad.base.material.color.setHex(col); pad.glow.material.color.setHex(col); pad.arrow.material.color.setHex(col);
           pad.fill.geometry = st === 'locked' ? padRing : ringPart(aff);
           pad.beam.material.color.setHex(st === 'locked' ? 0x8a6aff : aff >= 1 ? 0x6fffb0 : 0xffc870);
-          pad.beam.visible = st === 'open'; pad.arrow.visible = st === 'open' && aff >= 1;
+          // the very first job comes first: until it is paid, the tool rack's board and beam stay down, or they stand in front of the car
+          var hush = !core.S.stats.serve; pad.label.visible = !hush;
+          pad.beam.visible = st === 'open' && !hush; pad.arrow.visible = st === 'open' && aff >= 1;
         } else if (pad) { pad.g.visible = false; }
       });
       if (core.has('arena')) W.setCups(core.S.cups);
@@ -1075,6 +1078,34 @@
     };
     var tmpV = new THREE.Vector3();
     W.STRUCT = STRUCT;
+    /* The old barn (js/barn.js) by the west road, its doors to the lot. It is there from the start with the doors nailed shut; W.setBarn(open, crates)
+       takes the boards off and stacks the crates that wait beside them. W.barnDoor is where you stand to go in. */
+    (function () {
+      var g = new THREE.Group(), bx = BN[0], bz = BN[1], redB = std(0xc8402f, 0.9), darkB = std(0x9c2f24, 0.9), roofB = std(0x6b7686, 0.8), trimB = std(0xfff4e0, 0.7), wood = std(0xb97a3e, 0.9), i, s, put = function (o) { g.add(o); return o; };
+      g.position.set(bx, 0, bz); scen.add(g);
+      put(mesh(box(11, 4.2, 12), redB, 0, 2.1, 0)); for (i = -5; i <= 5; i++) { put(mesh(box(0.1, 4.2, 0.12), darkB, 5.52, 2.1, i * 1.1, false)); if (i % 2) [-1, 1].forEach(function (q) { put(mesh(box(0.12, 4.2, 0.1), darkB, i, 2.1, q * 6.02, false)); }); }
+      // a roof in two slopes on each side, and the gable ends under it
+      var prof = [[-6.5, 4.0], [-4.6, 6.6], [0, 8.3], [4.6, 6.6], [6.5, 4.0]], sh = new THREE.Shape(); prof.forEach(function (p, k) { sh[k ? 'lineTo' : 'moveTo'](p[0] * 0.95, p[1] - 0.1); });
+      var gable = new THREE.ExtrudeGeometry(sh, { depth: 11, bevelEnabled: false }); gable.rotateY(Math.PI / 2); gable.translate(-5.5, 0, 0); put(new THREE.Mesh(gable, redB)).castShadow = true;
+      for (i = 0; i < 4; i++) { var a = prof[i], b = prof[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]), o = put(mesh(box(12.4, 0.24, len + 0.14), roofB, 0, (a[1] + b[1]) / 2, -(a[0] + b[0]) / 2)); o.rotation.x = Math.atan2(b[1] - a[1], b[0] - a[0]); }
+      // the doors: a white frame, two white crosses, a loft window
+      put(mesh(box(0.14, 4.0, 5.6), darkB, 5.58, 2.0, 0, false)); [[4.0, 0.3, 0, 5.9, 0], [0.15, 0.3, 0, 5.9, 0]].forEach(function (r) { put(mesh(box(0.2, r[1], r[3]), trimB, 5.66, r[0], 0, false)); });
+      [-2.85, 0, 2.85].forEach(function (z) { put(mesh(box(0.2, 4.0, 0.28), trimB, 5.66, 2.0, z, false)); });
+      [-1.42, 1.42].forEach(function (z) { [-1, 1].forEach(function (q) { var c = put(mesh(box(0.16, 4.35, 0.22), trimB, 5.66, 2.05, z, false)); c.rotation.x = q * 0.62; }); });
+      put(mesh(box(0.16, 1.5, 1.5), std(0x3a2418, 0.9), 5.56, 5.9, 0, false)); [[5.1, 0], [6.7, 0]].forEach(function (r) { put(mesh(box(0.2, 0.18, 1.8), trimB, 5.6, r[0], 0, false)); }); [-0.85, 0.85].forEach(function (z) { put(mesh(box(0.2, 1.75, 0.18), trimB, 5.6, 5.9, z, false)); });
+      // odds and ends in the grass: hay, an old tyre pile
+      [[4.2, -7.4], [2.6, -7.2]].forEach(function (p) { put(mesh(box(1.4, 0.9, 1.0), std(0xe8bf4f, 0.95), p[0], 0.45, p[1])); }); put(mesh(box(1.4, 0.9, 1.0), std(0xd8a636, 0.95), 3.4, 1.35, -7.3));
+      var pile = M.tires(); pile.position.set(4.6, 0, 7.6); put(pile);
+      boxes.push({ x0: bx - 5.7, z0: bz - 6.2, x1: bx + 5.7, z1: bz + 6.2 }, { x0: bx + 1.8, z0: bz - 8, x1: bx + 5, z1: bz - 6.6 });
+      W.barnDoor = { x: bx + 8.4, z: bz }; root.add(M.blob(17, 17)); root.children[root.children.length - 1].position.set(bx, 0.03, bz);
+      var shut = new THREE.Group(), boards = [[1.3, 0.22], [2.4, -0.16], [3.1, 0.1]]; boards.forEach(function (q) { var o = mesh(box(0.12, 0.36, 6.6), wood, 5.84, q[0], 0); o.rotation.x = q[1]; shut.add(o); }); shut.position.set(bx, 0, bz); M.bake(shut); root.add(shut);
+      var cr = []; for (i = 0; i < 6; i++) { var c = M.crate(); s = i < 3 ? i : i < 5 ? i - 3 + 0.5 : 1; c.position.set(bx + 7.0, i < 3 ? 0 : i < 5 ? 1 : 2, bz + 4.4 + s * 1.15); c.rotation.y = (i * 0.7) % 0.4 - 0.2; c.visible = false; root.add(c); cr.push(c); }
+      dynBoxes.barn = [];
+      W.setBarn = function (open, n) {
+        shut.visible = !open; cr.forEach(function (c, i) { var on = i < n; if (on && !c.visible && W.barnN != null) W.sparkle(c.position.x, c.position.y + 0.8, c.position.z, 12); c.visible = on; });
+        if (!!n !== !!W.barnN) { dynBoxes.barn = n ? [{ x0: bx + 6.4, z0: bz + 3.8, x1: bx + 7.6, z1: bz + 7.3 }] : []; rebuildColliders(); } W.barnN = n;
+      };
+    })();
     M.bake(scen);
     rebuildColliders();
     return W;

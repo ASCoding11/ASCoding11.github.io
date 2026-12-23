@@ -58,7 +58,10 @@
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
 
-  G.init = function () {
+  // (in steps, each one said on the loading screen: ../loadscreen.js)
+  G.init = async function () {
+    const LS = window.LoadScreen, step = t => { LS.step(t); return LS.painted(); };
+    await step('Growing the forest');
     canvas = document.getElementById('gl');
     const q = quality();
     renderer = G.renderer = new THREE.WebGLRenderer({ canvas, antialias: q.aa, powerPreference: 'high-performance' });
@@ -69,7 +72,9 @@
     camera = G.camera = new THREE.PerspectiveCamera(62, 1, 0.12, 900);
     HK.Sky.init(scene);
     W.init(); W.build(scene);
+    await step('Hiding weapons and supplies');
     HK.Items.build(scene); HK.Rig.build(scene); HK.FX.build(scene); HK.FX.buildExtras(scene); HK.Arena.build(scene);
+    await step('Waiting for daylight');
     G.applyQuality();
     resize();
     window.addEventListener('resize', resize);
@@ -127,6 +132,12 @@
     endTimer = 0; G.endInfo = null; heroK = 0; heroT = 0;
     G.relock();
     // the first couple of matches: the essentials, while you wait on your stone
+    const show = !HK.params.has('test') || HK.params.has('card');
+    // the controls first (howto.js), and the tips once they are out of the way
+    if (show && M.phase === 'count') { G.howto(M.mode === 'online' ? 'count' : 'solo', firstTips); return; }
+    firstTips();
+  }
+  function firstTips() {
     const st = HK.settings;
     if ((st.tips || 0) < 2 && !HK.params.has('test')) {
       st.tips = (st.tips || 0) + 1; HK.saveSettings();
@@ -140,6 +151,7 @@
   G.again = function () { if (M.mode === 'online' && HK.Net.room) HK.Net.backToLobby(); else G.startSolo(G.lastName); };
   G.toMenu = function () {
     if (HK.Net.room) HK.Net.leave();
+    G.howtoOff();
     M.phase = 'menu'; M.chars.length = 0; M.animals.length = 0; M.me = null; M.net = null; M.mode = 'solo'; G.paused = false; G.hush();
     HK.Body.clear(scene);
     HK.Fauna.clear(scene);
@@ -249,6 +261,12 @@
       scan(M.chars); scan(M.animals);
       if (best) { const ty = best.isAnimal ? best.J.sh.y : best.J.chest.y; inp.yaw = Math.atan2(best.pos.x - me.pos.x, best.pos.z - me.pos.z); inp.pitch = clamp(Math.atan2(ty - (me.pos.y + 1.3), Math.max(0.6, bd)), -1, 1); }
     }
+    // a boar or a wolf right in front stands lower than a level swing: the blow goes down to it, whoever aims it
+    if (me.item !== 'bow' && !me.climb && (inp.pitch > -1.1) && (mouseL || tc.atk || edge.attack || edge.heavy || me.act.type === 'attack')) for (const o of M.animals) {
+      if (!o.alive || o.hidden || o.kind === 'deer') continue;
+      const dx = o.pos.x - me.pos.x, dz = o.pos.z - me.pos.z, d = Math.hypot(dx, dz);
+      if (d < 2.3 && Math.abs(HK.angDiff(Math.atan2(dx, dz), inp.yaw)) < 0.9) inp.pitch = Math.min(inp.pitch, clamp(-1.1 + (d - 0.9) * 0.45, -1.1, -0.45) + clamp(o.pos.y - me.pos.y, -0.4, 0.8) * 0.6);
+    }
     inp.sprint = (wRun && !!keys.KeyW) || (tc.run && tc.mz > 0.6);
     inp.crouch = !!(keys.KeyC || keys.ControlLeft) || tc.crouch;
     // the guard (a bow: aim) on Shift as well as the right button, so it can be held on a laptop's trackpad
@@ -317,7 +335,7 @@
     requestAnimationFrame(frame);
     const ms = now - last, dt = clamp(ms / 1000 || 0, 0, 0.1);
     last = now; frames++;
-    if (frames === 2) document.getElementById('loading').hidden = true;
+    if (frames === 2) window.LoadScreen.done();
     if (!G.manual && !HK.params.has('test')) G.watchFrames(ms);
     tick(dt);
   }
@@ -512,6 +530,7 @@
     if (G.freeCam) { const f = G.freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); camera.fov = f[6] || 40; camera.updateProjectionMatrix(); if (M.me) M.me.hidden = false; }
     const menu = M.phase === 'menu';
     HK.Sky.update(menu ? 45 : Math.max(0, M.time()), camera.position);
+    if (!menu && heroK > 0.01) { const w = M.byId(M.winner); if (w) HK.Sky.winner(heroK * heroK * (3 - 2 * heroK), w.pos, camera.position.x - w.pos.x, camera.position.z - w.pos.z); }
     HK.Arena.draw(camera.position, dt);
     HK.FX.fogView(menu ? null : M.zone, camera.position);
     const now = performance.now() / 1000;
@@ -535,6 +554,8 @@
     }
     HK.Sfx.listener(camera.position.x, camera.position.y, camera.position.z, viewYaw);
     HK.Sfx.tick(dt, HK.Sky.night, !menu);
+    // the music: none on the menu; it tightens over the last half minute before the fog moves and while it does (its own tune for a win)
+    const zn = M.zone; HK.Sfx.score(M.phase === 'play' && zn ? (zn.shrinking ? 1 : zn.nextIn > 0 ? clamp(1 - zn.nextIn / 30, 0, 1) : 0) : M.phase === 'count' ? 0 : -1);
   }
 
   // ------------------------------------------------------------------ test hooks (?test)
@@ -565,6 +586,6 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     // let the "Growing the forest" line paint before the land is built
-    setTimeout(() => { try { G.init(); } catch (e) { console.error(e); document.getElementById('loadT').textContent = /WebGL/i.test(e.message) ? HK.t('This browser has 3D graphics switched off, so the game can\'t draw. Try another browser or device.') : HK.t('Something went wrong starting the game: {e}', { e: e.message }); } }, 30);
+    setTimeout(async () => { try { await G.init(); } catch (e) { console.error(e); window.LoadScreen.fail(/WebGL/i.test(e.message) ? HK.t('This browser has 3D graphics switched off, so the game can\'t draw. Try another browser or device.') : HK.t('Something went wrong starting the game: {e}', { e: e.message })); } }, 30);
   });
 })();

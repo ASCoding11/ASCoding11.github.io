@@ -24,6 +24,7 @@
       'Land back on the runway at any time to refuel, rearm and patch up.'
     ],
     loadout: { bombs: 0, rockets: 4 },
+    par: 540,
     medals: [
       { text: 'Keep the base above 75%', ok: () => integrity() > 0.75 },
       { text: 'Shoot down 10 aircraft yourself', ok: s => s.kills >= 10 },
@@ -60,7 +61,7 @@
         const bearing = Math.round(((-groups[0].from / IW.deg) % 360 + 360) % 360);   // a compass bearing: +X is west, so the angle runs the other way
         M.say('Radar', 'Raid ' + (wave + 1) + ' inbound, bearing ' + String(bearing).padStart(3, '0') + ', ten kilometres, ' + (groups[0].role === 'dive' ? 'high' : 'angels two') + '.');
         const left = () => U.byTag(tag).filter(b => b.alive && b.role !== 'fighter' && b.st !== 'egress').length;
-        M.obj('wave' + wave, 'Stop raid ' + (wave + 1) + ' of 3', { count: () => left() + ' bombers', marker: () => U.byTag(tag).filter(e => e.alive && e.role !== 'fighter' && e.st !== 'egress') });
+        M.obj('wave' + wave, 'Stop raid ' + (wave + 1) + ' of 3', { count: () => left() + (left() === 1 ? ' bomber' : ' bombers'), marker: () => U.byTag(tag).filter(e => e.alive && e.role !== 'fighter' && e.st !== 'egress') });
         M.when(() => left() === 0, () => {
           // nothing left to guard: the escorts turn for home, so there is time to land before the next raid
           for (const e of U.byTag(tag)) if (e.alive && e.role === 'fighter') e.quit = e.pos.clone().setY(0).normalize();

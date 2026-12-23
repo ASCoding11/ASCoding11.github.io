@@ -33,7 +33,7 @@ const stored = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('slickwat
     await o.ctx.close();
   }
   { // ---- the garage, by walking and clicking
-    const o = await open({ browser: b, w: 1000, h: 620, save: { v: 1, settings: {}, missions: { 'borrowed-time': { done: true, best: 90 } }, cash: 700 } }), p = o.p;
+    const o = await open({ browser: b, w: 1000, h: 620, save: { v: 1, settings: {}, missions: { 'borrowed-time': { done: true, best: 90 } }, gold: { 'borrowed-time': 1 }, cash: 700 } }), p = o.p;
     const open1 = await p.evaluate(() => { __sw.start(); B.draw(false); B.step(10); const g = SW.sites.garage.bay; SW.garage.home('garage'); SW.player.place(g.x - 7, g.z - 6, 0); B.step(10); B.walkTo(g.x, g.z, 0.6, 12); B.step(60); return { st: SW.state, scr: SW.hud.screen && SW.hud.screen() }; });
     ok(open1.st === 'pause' && open1.scr === 'garage', 'standing in the teal bay opens the garage: ' + JSON.stringify(open1));
     const press = async (t) => { await p.click('.scr-garage :text("' + t + '")'); await p.waitForTimeout(60); };

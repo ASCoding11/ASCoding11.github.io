@@ -69,7 +69,7 @@
   let built = false, hudRoot, scrRoot, tRoot, clock = 0, pendingPrompt = null;
   const D = {};                                   // HUD nodes
   const S = {};                                   // screens
-  const timers = { banner: 0, dist: 0, subs: 0, result: 0, health: 0, cashPop: 0 };
+  const timers = { banner: 0, dist: 0, subs: 0, result: 0, gold: 0, health: 0, cashPop: 0 };
   const toasts = [];                              // { node, t, out }
   const subsQ = [];                               // [who, line]
   let lastDistrict = null, lastHealth = null, cashShown = 0, cashTarget = 0, lastFlash = -9, lastSpotToast = -9;
@@ -190,7 +190,7 @@
       (window.SW_PREVIEW ? '<span class="tag">' + T('Preview build') + '</span>' : '') +
       '<h1 class="wordmark"><span class="wm-a">' + T('Grand') + ' </span><span class="wm-b">' + T('Burglary') + '</span></h1>' +
       '<div class="wake" aria-hidden="true"><i></i><i></i><i></i></div>' +
-      '<p class="pitch">' + T('A sunlit harbor town, a ring of borrowed keys, and a Harbor Patrol that never takes the afternoon off.') + '</p>' +
+      '<p class="pitch">' + T('A sunlit harbor town, a ring of borrowed keys, and a Harbor Patrol that never takes the afternoon off.') + '</p><p class="left-note" hidden></p>' +
       '<div class="menu">' + btn('play', 'Play', true) + btn('jobs', 'Jobs') + btn('howto', 'How to play') + btn('settings', 'Settings') + home + '</div>' +
       '</div></div>');
 
@@ -241,15 +241,15 @@
     mk('jobs', '<div class="panel wide"><h2>' + T('Jobs') + '</h2><div class="jobs-list"></div><div class="menu row">' + btn('back', 'Back', true) + '</div></div>', 'sub');
     mk('garage', '<div class="panel wide"><div class="gar-head"><h2>' + T("Odell's Garage") + '</h2><span class="gar-cash num"></span></div><div class="seg gar-tabs" role="tablist"></div><div class="gar-list"></div><p class="gar-note"></p><div class="menu row">' + btn('back', 'Drive off', true) + '</div></div>', 'sub');
     mk('caught', '<div class="panel alert"><span class="kicker">' + T('Run to ground') + '</span><h2>' + T('Caught by the Harbor Patrol') + '</h2>' +
-      '<p>' + T('They write you a fine, take it out of your cash and let you go from the Patrol Depot with a warning.') + '</p>' +
-      '<div class="menu row">' + btn('respawn', 'Continue', true) + '</div></div>');
+      '<p>' + T('They write you a fine, take it out of your cash and let you go from the Patrol Depot with a warning.') + '</p><p class="lost-note"></p>' +
+      '<div class="menu row">' + btn('again', 'Try again', true) + btn('respawn', 'Continue', true) + '</div></div>');
     mk('down', '<div class="panel alert"><span class="kicker">' + T('Out cold') + '</span><h2>' + T('Knocked out') + '</h2>' +
-      '<p>' + T('You come round on a bench by the pier with a sore head and a fuzzy memory of the last few minutes.') + '</p>' +
-      '<div class="menu row">' + btn('respawn', 'Continue', true) + '</div></div>');
+      '<p>' + T('You come round on a bench by the pier with a sore head and a fuzzy memory of the last few minutes.') + '</p><p class="lost-note"></p>' +
+      '<div class="menu row">' + btn('again', 'Try again', true) + btn('respawn', 'Continue', true) + '</div></div>');
 
     // mission result card: not a game state; shows over play, closes itself
     S.result = el('section', 'scr-result', scrRoot); S.result.hidden = true; S.result.setAttribute('data-box', 'result');
-    S.result.innerHTML = '<div class="panel card" data-act="closeresult"><span class="kicker"></span><h2></h2><p class="res-d"></p><p class="res-t"></p></div>';      // a tap or any key closes it
+    S.result.innerHTML = '<div class="panel card" data-act="closeresult"><span class="kicker"></span><h2></h2><p class="res-d"></p><p class="res-t"></p><p class="res-m"></p></div>';      // a tap or any key closes it
 
     // the big map
     S.map = el('section', 'sw-bigmap', scrRoot); S.map.hidden = true;
@@ -281,6 +281,8 @@
     else if (a === 'resume') { G.resume(); }
     else if (a === 'quit') { G.quit(); }
     else if (a === 'respawn') { G.respawn(); }
+    else if (a === 'again') { const o = SW.mission.lost; G.respawn(); SW.mission.retry(o); }                 // the fine is still paid
+    else if (a === 'left') { const o = SW.save.left; G.start(); SW.mission.retry(o); }
     else if (a === 'closeresult') { closeResult(); }
     else if (b.classList.contains('seg-b')) { setSetting(b.parentNode.getAttribute('data-set'), b.getAttribute('data-v')); }
     else if (b.classList.contains('tog')) { const k = b.getAttribute('data-set'); setSetting(k, !SW.settings[k]); }
@@ -301,18 +303,27 @@
     s.querySelector('.set-note').hidden = st.quality === loadedQuality; const ln = s.querySelector('.lang-note'); if (ln) ln.hidden = BackRoomLang.get() === loadedLang;
   }
   // ---- the Jobs list: what there is, what is open, best times, and any finished job again
+  /* A medal: a word and a number (1 gold, 2 silver, 3 bronze) in its own shape, so the colour is never the only sign. */
+  const MEDAL = ['', 'Bronze', 'Silver', 'Gold'];
+  function medal(box, n) { const b = el('span', 'medal m' + n, box); el('i', '', b, String(4 - n)); el('span', '', b, T(MEDAL[n])); }
+  function nextMedal(box, d) {
+    const x = SW.mission && SW.mission.next ? SW.mission.next(d) : null; if (!x) return;
+    el('span', 'med-n', box, x.prize ? T('{m} at {t}: +{c}', { m: T(MEDAL[x.medal]), t: fmtTime(x.time), c: fmtCash(x.prize) }) : T('{m} at {t}', { m: T(MEDAL[x.medal]), t: fmtTime(x.time) }));
+  }
   function drawJobs() {
     const box = S.jobs.querySelector('.jobs-list'), ms = SW.mission, L = ms ? ms.list : []; box.textContent = '';
     for (let i = 0; i < L.length; i++) {
       const d = L[i], st = ms.status(d), hot = !ms.canHot(d) ? 0 : ms.best(d, true) || -1, row = el('div', 'job ' + st + (ms.active === d ? ' now' : ''), box), tx = el('div', 'job-t', row);
       el('b', '', tx, st === 'locked' ? '???' : T(d.title)); el('span', '', tx, st === 'locked' ? T('Do {t} first.', { t: ms.missing(d).map((n) => T(n)).join(', ') })
         : d.repeat ? (SW.save.orders.n ? T('For {g}. Delivered {n}, best pay {c}.', { g: T(d.giver), n: SW.save.orders.n, c: fmtCash(SW.save.orders.best) }) : T('For {g}. As many as you like, and the pay goes up.', { g: T(d.giver) }))
-        : ms.active === d ? T('For {g}. You are on it.', { g: T(d.giver) }) : st === 'done' ? T('For {g}. Best time {t}.', { g: T(d.giver), t: fmtTime(ms.best(d)) }) + (hot > 0 ? ' ' + T('Hot: {t}.', { t: fmtTime(hot) }) : '') : T('For {g}. Its ring is on the map.', { g: T(d.giver) }));
+        : ms.active === d ? T('For {g}. You are on it.', { g: T(d.giver) }) : st === 'done' ? T('For {g}. Best time {t}.', { g: T(d.giver), t: fmtTime(ms.best(d)) }) + (hot > 0 ? ' ' + T('Hot: {t}.', { t: fmtTime(hot) }) : '') + (d.again != null ? ' ' + T('Again: {a}, or {b} unseen.', { a: fmtCash(d.again), b: fmtCash(d.again + d.unseen) }) : '') : T('For {g}. Its ring is on the map.', { g: T(d.giver) }));
+      if (st === 'done' && (d.medals || d.noMedal)) { const m = el('div', 'job-m', tx), h = ms.held(d); if (h) medal(m, h); if (d.noMedal) el('span', 'med-n', m, T(d.noMedal)); else nextMedal(m, d); }
       const now = ms.active === d, go = (label, h) => { const b = el('button', 'btn small' + (h ? ' hot' : ''), box2); b.type = 'button'; b.setAttribute('data-job', d.id); if (h) b.setAttribute('data-hot', '1'); el('span', 'face', b, label); }, box2 = ms.canReplay(d) ? el('div', 'job-go', row) : null;
       if (box2) { go(now && !ms.hot ? T('Start over') : st === 'done' ? T('Play again') : T('Try again')); if (hot) go(now && ms.hot ? T('Start over') : T('Play hot'), 1); }
     }
-    el('p', 'job-note', box, T('Playing a finished job again pays half, plus any bonus.'));
-    if (L.some(ms.canHot)) box.insertBefore(el('p', 'job-note hot', null, T('Play hot: the Patrol is after you from the start. Full pay, and its own best time.')), box.firstChild);
+    el('p', 'job-note', box, T('Playing a finished job again pays half, plus any bonus. A burglary pays less: its line says how much.'));
+    if (L.some((d) => d.medals && ms.status(d) === 'done')) el('p', 'job-note', box, T('Medals are for time alone, on ordinary runs. The first gold on a job pays a prize once; bonuses for care are paid as always.'));
+    if (L.some(ms.canHot)) box.insertBefore(el('p', 'job-note hot', null, T('Play hot: the Patrol is looking for you from the start. Full pay, and its own best time.')), box.firstChild);
   }
   function playJob(id, hot) {
     const G = SW.game; subResume = false;
@@ -349,12 +360,26 @@
     ['title', 'pause', 'caught', 'down', 'howto', 'settings', 'jobs', 'garage'].forEach((n) => { S[n].hidden = !(sub ? n === sub : n === base); });
     cls(scrRoot, 'dim', !!(sub || (base && base !== 'title')));
     cls(scrRoot, 'under-title', base === 'title');
+    if (base === 'title') drawLeft(); else if (base === 'caught' || base === 'down') drawLost(S[base]);
     const cur = sub || base;
     if (cur) { const p = S[cur].querySelector('.btn.primary'); if (p) p.focus({ preventScroll: true }); }
   }
+  /* Caught or knocked out in the middle of a job: "Try again" comes first and starts it over at once. With no job going, only Continue. */
+  function drawLost(s) {
+    const ms = SW.mission, o = ms && ms.lost, d = o && ms.known(o), a = s.querySelector('[data-act=again]'), p = s.querySelector('.lost-note');
+    a.hidden = p.hidden = !d; s.querySelector('[data-act=respawn]').classList.toggle('primary', !d); a.classList.toggle('primary', !!d);
+    if (d) p.textContent = T(o.hot ? 'Your hot run of {t} is over. You can start it over right away.' : 'That is the end of {t}. You can start it over right away.', { t: T(d.title) });
+  }
+  /* The page was closed, or the game left, in the middle of a job: the title says so and offers it again. */
+  function drawLeft() {
+    const s = S.title, o = SW.save.left, d = SW.mission && o ? SW.mission.known(o) : null, p = s.querySelector('.left-note'), b = s.querySelector('[data-act=left]');
+    if (d && !b) s.querySelector('[data-act=play]').insertAdjacentHTML('afterend', btn('left', 'Try again')); else if (!d && b) b.remove();
+    p.hidden = !d; s.querySelector('.pitch').hidden = !!d; cls(s, 'has-left', !!d);
+    if (d) p.textContent = T(o.hot ? 'You left your hot run of {t} unfinished. You can start it over.' : 'You left {t} unfinished. You can start it over.', { t: T(d.title) });
+  }
   function openResult(m, ok, detail) {
     const card = S.result, title = (m && (m.title || m.id)) || T('Job');
-    card.querySelector('.kicker').textContent = ok ? (detail && detail.hot ? T('Done hot, full pay') : detail && detail.replay ? T('Done again, half pay') : T('Job done')) : T('Job failed');
+    card.querySelector('.kicker').textContent = ok ? (detail && detail.hot ? T('Done hot, full pay') : detail && detail.replay ? T(m && m.again != null ? 'Done again, less pay' : 'Done again, half pay') : T('Job done')) : T('Job failed');
     card.querySelector('h2').textContent = T(String(title));
     let d = '';
     let t = '';
@@ -366,7 +391,9 @@
     }
     else d = typeof detail === 'string' && detail ? T(detail) : T('Try it again from its marker on the map.');
     card.querySelector('.res-d').textContent = d; card.querySelector('.res-t').textContent = t; card.querySelector('.res-t').hidden = !t;
-    cls(card, 'fail', !ok); card.hidden = false; resultOn = true; resultAt = clock; show(D.banner, false); cls(hudRoot, 'result-on', true); timers.result = ok ? 4.5 : 4; restartAnim(card.firstChild);
+    const rm = card.querySelector('.res-m'), prize = ok ? num(detail && detail.prize, 0) : 0; rm.textContent = ''; rm.hidden = !(ok && m && m.medals && detail && !detail.hot);
+    if (!rm.hidden) { if (detail.medal) medal(rm, detail.medal); if (prize) { el('span', 'med-n', rm, T('First gold here: +{c}', { c: fmtCash(prize) })); timers.gold = 0.9; } else nextMedal(rm, m); }
+    cls(card, 'fail', !ok); card.hidden = false; resultOn = true; resultAt = clock; show(D.banner, false); cls(hudRoot, 'result-on', true); timers.result = prize ? 6 : ok ? 4.5 : 4; restartAnim(card.firstChild);
     if (ok && SW.Locker) SW.Locker.won(card.querySelector('.res-d'));                      // now and then one small note: a look earned
   }
   function closeResult() { resultOn = false; cls(hudRoot, 'result-on', false); if (S.result) S.result.hidden = true; timers.result = 0; const v = document.getElementById('view'); if (v && SW.state === 'play') v.focus({ preventScroll: true }); }
@@ -559,6 +586,7 @@
     }
     const pl = SW.city.places; for (const n in pl) square(g, sx(pl[n].x, pl[n].z), sy(pl[n].x, pl[n].z), 3.5 * dp, MC.paper, MC.ink, 1.5 * dp);
     const by = SW.garage && SW.garage.bay(); if (by) square(g, sx(by.x, by.z), sy(by.x, by.z), 5 * dp, MC.teal, MC.paper, 2 * dp);
+    if (SW.finds) SW.finds.marks(g, sx, sy, dp);
     const mm = missionMarks(); for (let i = 0; i < mm.length; i++) diamond(g, sx(mm[i].x, mm[i].z), sy(mm[i].x, mm[i].z), 7 * dp, mm[i].done ? null : MC.accent, mm[i].done ? MC.accent : MC.ink, 2 * dp);
     if (lvl > 0 && Hh.units && Hh.units.length) {
       const all = Hh.state === 'pursuit';
@@ -621,16 +649,23 @@
       const tx = left ? x - 9 * dp : x + 9 * dp; label(s, tx, y, left ? 'right' : 'left', pFont, 3.5 * dp);
       placed.push({ x0: left ? tx - w : x - 6 * dp, x1: left ? x + 6 * dp : tx + w, y0: y - fp * 0.7, y1: y + fp * 0.7 });
     }
-    // district names: nudged up or down until they clear every label already drawn
+    // district names: nudged up or down until they clear every label already drawn, or split over two lines
     const dFont = fs + "px 'Archivo Black','Arial Black',Impact,sans-serif";
     g.font = dFont;
     city.labels.forEach((l) => {
-      const s = l.name.toUpperCase(), w = g.measureText(s).width, x = SW.clamp(sx(l.x), w / 2 + 6 * dp, Sz - w / 2 - 6 * dp), y0 = sy(l.z);
-      let y = y0, r;
-      for (let k = 0; k < 9; k++) { y = y0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * fs * 1.05; r = { x0: x - w / 2, x1: x + w / 2, y0: y - fs * 0.6, y1: y + fs * 0.6 }; if (!hits(r)) break; }
-      placed.push(r); label(s, x, y, 'center', dFont, 4 * dp);
+      const s = l.name.toUpperCase(), cut = s.lastIndexOf(' '), ways = cut > 0 ? [[s], [s.slice(0, cut), s.slice(cut + 1)]] : [[s]]; let r = null, best = null, use = ways[0], x = 0, y = 0;
+      for (let q = 0; q < ways.length && !best; q++) {             // on one line; if there is no room anywhere near, on two
+        const w = Math.max.apply(null, ways[q].map((t) => g.measureText(t).width)), h = fs * (ways[q].length > 1 ? 1.15 : 0.6), cx = SW.clamp(sx(l.x), w / 2 + 6 * dp, Sz - w / 2 - 6 * dp);
+        for (let k = 0; k < 9; k++) {
+          const cy = SW.clamp(sy(l.z) + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * fs * 1.05, h, Sz - h), o = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h, y1: cy + h };
+          if (!r) { r = o; x = cx; y = cy; }
+          if (!hits(o)) { best = r = o; use = ways[q]; x = cx; y = cy; break; }
+        }
+      }
+      placed.push(r); use.forEach((t, i) => label(t, x, y + (i - (use.length - 1) / 2) * fs * 1.1, 'center', dFont, 4 * dp));
     });
     const by = SW.garage && SW.garage.bay(); if (by) square(g, sx(by.x), sy(by.z), 5.5 * dp, MC.teal, MC.paper, 2 * dp);
+    if (SW.finds) SW.finds.marks(g, sx, (x, z) => sy(z), dp, true);
     missionMarks().forEach((m) => diamond(g, sx(m.x), sy(m.z), 8 * dp, m.done ? null : MC.accent, m.done ? MC.accent : MC.ink, 2 * dp));
     const ob = SW.mission && SW.mission.objective;
     if (hasXZ(ob)) diamond(g, sx(ob.x), sy(ob.z), 10 * dp, MC.accent, MC.ink, 2.5 * dp);
@@ -670,10 +705,12 @@
     const ty = SW.vehicles && SW.vehicles.TYPES && SW.vehicles.TYPES[veh.type]; if (ty && ty.name) return ty.name;
     const t = String(veh.type || T('Car')); return t.charAt(0).toUpperCase() + t.slice(1);
   }
+  let wreckCar = null;          // the last car the player was told is wrecked
   function updateStatus(v, dt) {
     const P = SW.player, veh = P && P.mode === 'car' && P.vehicle;
     show(D.speed, !!veh);
-    if (veh) { txt(D.speedN, Math.round(Math.abs(num(veh.speed, 0)) * 3.6)); txt(D.speedType, T(vehName(veh)));
+    if (veh) { txt(D.speedN, Math.round(Math.abs(num(veh.speed, 0)) * 3.6)); const bad = num(veh.health, 100) < 1; txt(D.speedType, bad ? T('Wrecked') : T(vehName(veh))); cls(D.speed, 'wreck', bad);
+      if (bad && wreckCar !== veh) { wreckCar = veh; H.toast(T('This car is wrecked and barely pulls. Take another one.'), 5); }
       const h = SW.sat(num(veh.health, 100) / 100); sty(D.speedCondI, 'transform', 'scaleX(' + h.toFixed(2) + ')'); cls(D.speedCond, 'low', h < 0.3); }
     // health: only while below full or for a moment after it changes
     const max = SW.TUNING.player.health || 100, hp = P ? num(P.health, max) : max;
@@ -707,6 +744,7 @@
     if (timers.banner > 0 && (timers.banner -= dt) <= 0) show(D.banner, false);
     if (timers.dist > 0 && (timers.dist -= dt) <= 0) show(D.dist, false);
     if (timers.subs > 0 && (timers.subs -= dt) <= 0) nextSub();
+    if (timers.gold > 0 && (timers.gold -= dt) <= 0 && SW.audio && SW.audio.play) SW.audio.play('objective');       // a second small chime for a first gold
     if (timers.result > 0 && (timers.result -= dt) <= 0) closeResult();
     for (let i = toasts.length - 1; i >= 0; i--) {
       const t = toasts[i]; t.t -= dt;

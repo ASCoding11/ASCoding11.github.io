@@ -27,7 +27,9 @@
  * nothing chosen yet. `school:row` = {id, n: name, c: city, k: country code} of a chosen university, so the folded
  * line can show it without fetching the list (if it's missing, e.g. a new device, the list is fetched once the page
  * has loaded, only for that player). account-nudge.js keeps both in a signed-in Google account's save (its KEYS
- * whitelist), so they follow the player to their other devices on the next load there. Nothing else is stored online.
+ * whitelist), so they follow the player to their other devices on the next load there. A school picked since the School
+ * board began also goes online, in the player's own node; one picked before that stays here until the player presses
+ * "Show my school" on the board (see "The School board" below).
  *
  * For other scripts: window.BackRoomSchool = { list (the hand-added rows), get() (the chosen school's row
  * {id, name, place}, the Not listed row, or null), set(id), find(q) (a Promise of up to 8 rows) }, and a
@@ -45,7 +47,6 @@
       'Your school': 'Tu escuela', 'Pick where you go. More schools are coming soon.': 'Elige a cuál vas. Pronto habrá más escuelas.',
       'Not listed': 'No está', 'My school isn’t here yet': 'Mi escuela todavía no está',
       'Not listed yet. More schools are coming soon.': 'Todavía no está en la lista. Pronto habrá más escuelas.',
-      'You go to {s}. More schools are coming soon.': 'Vas a {s}. Pronto habrá más escuelas.',
       'Search for your school': 'Busca tu escuela', 'Pick your school, or search for it.': 'Elige tu escuela o búscala.', 'Search schools': 'Buscar escuelas',
       'Add my school': 'Agregar mi escuela', 'Ask us to add it': 'Pídenos que la agreguemos',
       'No school matches “{q}”.': 'Ninguna escuela coincide con “{q}”.',
@@ -67,6 +68,18 @@
       'Search for your school or university': 'Busca tu escuela o universidad', 'Search schools and universities': 'Buscar escuelas y universidades',
       'Loading every university…': 'Cargando todas las universidades…',
       'Couldn’t load the list of universities. Check your connection, or add your school.': 'No se pudo cargar la lista de universidades. Revisa tu conexión o agrega tu escuela.',
+      'Pick your school, or search for it. Your miles count for it on the School board, and other players can see your pick.': 'Elige tu escuela o búscala. Tus millas suman para ella en la tabla de escuelas, y los demás jugadores pueden ver tu elección.',
+      'You go to {s}. Other players can see the school you pick.': 'Vas a {s}. Los demás jugadores pueden ver la escuela que eliges.',
+      'You go to {s}. Only you can see that, until you pick another school or press Show my school on the School board.': 'Vas a {s}. Solo tú lo ves, hasta que elijas otra escuela o pulses Mostrar mi escuela en la tabla de escuelas.',
+      'You picked {s} before this board began, so only you can see it. Show it here and your miles count for it, and other players can see that you go there.': 'Elegiste {s} antes de que existiera esta tabla, así que solo tú lo ves. Si la muestras aquí, tus millas suman para ella y los demás jugadores pueden ver que vas allí.',
+      'Show my school': 'Mostrar mi escuela', 'Couldn’t show your school. Check your connection and try again.': 'No se pudo mostrar tu escuela. Revisa tu conexión e inténtalo de nuevo.',
+      'School Miles': 'Millas de escuelas', 'Sort: Total': 'Orden: Total', 'Sort: Average': 'Orden: Promedio', 'Yours': 'La tuya',
+      'School Miles this week: the miles every player at a school has flown from play time since Monday, added up.': 'Millas de escuelas esta semana: las millas que voló cada jugador de una escuela por tiempo de juego desde el lunes, sumadas.',
+      'School Miles all time: every player’s all-time miles (the number behind their tier badge), added up by school.': 'Millas de escuelas histórico: las millas históricas de cada jugador (el número detrás de su nivel), sumadas por escuela.',
+      'Average = Total ÷ players.': 'Promedio = Total ÷ jugadores.',
+      'Pick your school in Your school at the top of the page to count for it. Other players can see which school you picked.': 'Elige tu escuela en Tu escuela, arriba de la página, para sumar para ella. Los demás jugadores pueden ver qué escuela elegiste.',
+      'Loading the schools…': 'Cargando las escuelas…', 'No school has flown any miles this week yet.': 'Ninguna escuela voló millas esta semana todavía.', 'No school has any miles yet.': 'Ninguna escuela tiene millas todavía.',
+      'Couldn’t load the schools. Check your connection and press Refresh.': 'No se pudieron cargar las escuelas. Revisa tu conexión y pulsa Actualizar.',
       'Did you mean {s}?': '¿Quisiste decir {s}?', 'also {s}': 'también {s}', 'Your university': 'Tu universidad'
     });
     drawAll();
@@ -293,7 +306,7 @@
   var css = document.createElement('style');
   css.textContent =
     '.sch{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:16px 0 0;padding:14px 16px;' +
-      'background:var(--panel);border:1px solid var(--line);border-radius:14px;box-sizing:border-box}' +
+      'background:var(--panel);border:1px solid var(--line);border-radius:14px;box-sizing:border-box;min-width:0;max-width:100%}' +   // (never wider than the smallest phone's screen)
     // Choosing: on a wide screen the title, the search and the choices share one row across the whole column.
     '@media (min-width:860px){.sch:not(.picked){display:grid;grid-template-columns:minmax(200px,auto) minmax(220px,1fr) auto;align-items:center}' +
       '.sch:not(.picked) .sch-find{grid-column:2}.sch:not(.picked) .sch-none,.sch:not(.picked) .sch-form{grid-column:1/-1}}' +
@@ -323,7 +336,7 @@
     '.sch-opt[aria-checked="true"]::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--panel-2)}' +
     '.sch-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}' +
     '.sch [hidden]{display:none!important}' +   // the styles below set display, which would otherwise beat [hidden]
-    '.sch-find{flex:1 1 100%;display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:42px}' +
+    '.sch-find{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:42px}' +
     '.sch-find:focus-within{border-color:var(--accent)}' +
     '.sch-find svg{flex:none;color:var(--ink-2)}' +
     '.sch-find input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:9px 0;outline:none}' +
@@ -463,7 +476,7 @@
       go.disabled = true; go.textContent = T('Sending…'); msg.className = 'sch-msg'; msg.textContent = '';
       BackRoomFeedback.send('School request: ' + name + ' (' + place + '). Sent from Your school.').then(function () {
         req({ n: name, p: place, t: Date.now() });
-        store('other'); tell('other');
+        store('other'); ls0(SHOW, ''); tell('other'); publish();
         msg.className = 'sch-msg'; msg.textContent = T('Thanks! We’ll add {s} soon.', { s: name });
         q.value = ''; filter(); drawAll();
         setTimeout(function () { form.hidden = true; el._editing = false; draw(el); }, 2500);
@@ -506,11 +519,11 @@
       var lab = T(fold ? 'Change school' : 'Done'); ed.title = lab; ed.setAttribute('aria-label', fold ? T('Change your school') : lab);
       ed.lastChild.textContent = lab; ed.lastChild.style.cssText = fold ? '' : 'position:static;width:auto;height:auto;clip:auto';
     }
-    if (!c) sub.textContent = 'Pick your school, or search for it.';
+    if (!c) sub.textContent = 'Pick your school, or search for it. Your miles count for it on the School board, and other players can see your pick.';
     else if (fold && c !== OTHER) sub.textContent = c.place ? c.name + ' \u00b7 ' + c.place : c.name;
     else if (c === OTHER && r) sub.textContent = T('You asked us to add {s} ({p}). We’ll add it soon.', { s: r.n, p: r.p });
     else if (c === OTHER) sub.textContent = 'Not listed yet. More schools are coming soon.';
-    else sub.innerHTML = T('You go to {s}. More schools are coming soon.', { s: '<b>' + esc(c.name) + '</b>' });
+    else sub.innerHTML = T(onBoard(c.id) ? 'You go to {s}. Other players can see the school you pick.' : 'You go to {s}. Only you can see that, until you pick another school or press Show my school on the School board.', { s: '<b>' + esc(c.name) + '</b>' });
   }
   document.addEventListener('backroom:lang', function () { drawAll(); });
   function drawAll() { [].forEach.call(document.querySelectorAll('.sch[role="group"]'), draw); }
@@ -526,13 +539,191 @@
     var r = row(id);
     if (!r || store() === id) return;
     if (id.indexOf('ror-') === 0) { if (r.city == null) return; rowCache({ id: id, n: r.name, c: r.city, k: r.cc }); } else rowCache(null);
-    store(id); drawAll(); tell(id);
+    store(id); ls0(SHOW, id); drawAll(); tell(id); publish();
   }
 
-  window.BackRoomSchool = { list: SCHOOLS.slice(), get: current, set: set, find: find, _build: build };
+
+  // ---------------- The School board (Leaderboards, Schools tab) ----------------
+  // Picking a school puts it online so the Leaderboards can add up miles by school: the player's own node at
+  // rooms/yb-all/players/<uid> (Realtime Database, same project and rules as the games, prefix yb; the rules only let a
+  // browser write its own node and need n, c, x, z, h, ts). It holds s, the school's id (a hand school's id or 'ror-'
+  // plus a ROR id), and for a university sn and sp, its name and place, so the board can name it without fetching the
+  // whole list. Not listed, or no school, removes the node. localStorage `school:pub` = '<uid> <id>' once written, so
+  // the node is only written again when the choice or the account changes.
+  // Before the board, a pick was private, so an old one is never sent by itself (Arjun's decision, December 2026):
+  // `school:show` = the id of the school this player agreed to show, set by picking a school (the box says others can
+  // see it) or by "Show my school" on the board. Only that id is ever sent. The board itself is drawn by leaderboard.js's
+  // section (BackRoomSchool.board, like the Aisle boards) from leaderboard.js's own checked and merged rows
+  // (BackRoomBoards.data()), never from raw numbers: a school's miles are its players' miles added up, each person once
+  // (an account merged into another counts through the row it was folded into). Everything here is self-reported,
+  // like every Back Room stat, and checked when read.
+  // A hand-added school by its id, or by the ROR id of a university it stands for (never fetches the university list).
+  function handRow(id) { for (var i = 0; i < SCHOOLS.length; i++) if (SCHOOLS[i].id === id || (SCHOOLS[i].ror && 'ror-' + SCHOOLS[i].ror === id)) return SCHOOLS[i]; return null; }
+  var YB = 'rooms/yb-all/players', PUB = 'school:pub', SHOW = 'school:show', ID_RE = /^(?:[a-z0-9]{2,20}|ror-0[a-z0-9]{8})$/;
+  var ybNodes = null, ybRead = 0, ybBusy = null, sbSpan = ls0('sb:span') === 'all' ? 'all' : 'week', sbSort = ls0('sb:sort') === 'avg' ? 'avg' : 'total';
+  function ls0(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  function strip(x, max) { return String(x == null ? '' : x).replace(/[<>\u0000-\u001f\u007f​-‏‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim().slice(0, max); }
+  function filt(x) { return window.NameFilter && NameFilter.clean ? NameFilter.clean(x) : x; }
+  function party() {
+    return new Promise(function (res) {
+      var k = 0;
+      (function t() { if (window.Party && window.Party.boot) return res(window.Party); if (++k > 150) return res(null); setTimeout(t, 100); })();
+    });
+  }
+  // Is this school (our own choice) one the player agreed to show?
+  function onBoard(id) { return ls0(SHOW) === id; }
+  // Write (or remove) our node when the choice differs from what this browser last wrote for this account.
+  var pubBusy = Promise.resolve();
+  function publish() {
+    pubBusy = pubBusy.then(async function () {
+      var c0 = current(); if (c0 && c0 !== OTHER && !onBoard(c0.id)) return;   // picked while it was private: stays here
+      var P = await party(); if (!P) return;
+      var b = await P.boot(), c = current(), id = c && c !== OTHER ? c.id : '';
+      if (id && !onBoard(id)) return;
+      if (ls0(PUB) === b.uid + ' ' + id) return;
+      var ref = b.db.ref(YB + '/' + b.uid);
+      if (!id) await ref.remove();
+      else {
+        var nm = strip(ls0('ol:name') || ls0('party:name') || '', 14) || 'Player';
+        var out = { n: filt(nm) || 'Player', c: '#1D6A4B', x: 0, z: 0, h: 0, ts: Math.round(P.now ? P.now() : Date.now()), v: 1, s: id };
+        if (id.indexOf('ror-') === 0) { out.sn = strip(c.name, 120); out.sp = strip(c.place, 80); }
+        await ref.set(out);
+      }
+      ls0(PUB, b.uid + ' ' + id);
+      if (ybNodes) { if (id) ybNodes[b.uid] = { s: id, sn: c.name, sp: c.place }; else delete ybNodes[b.uid]; boardTell(); }
+    }).catch(function () {});
+    return pubBusy;
+  }
+  // Every school node, checked: { <uid>: {s, sn, sp, ts} }. Read once, then again with each Refresh of the boards.
+  function readAll(force) {
+    if (ybBusy) return ybBusy;
+    if (ybNodes && !force) return Promise.resolve(ybNodes);
+    ybBusy = party().then(function (P) {
+      if (!P) throw new Error('party');
+      return P.boot().then(function (b) { return b.db.ref(YB).once('value'); });
+    }).then(function (snap) {
+      var v = snap.val() || {}, out = {}, k = Object.keys(v), n = 0;
+      for (var i = 0; i < k.length && n < 5000; i++) {
+        var x = v[k[i]];
+        if (!x || typeof x !== 'object' || typeof x.s !== 'string' || !ID_RE.test(x.s) || !/^[A-Za-z0-9_-]{6,128}$/.test(k[i])) continue;
+        var hand = handRow(x.s), uni = !hand && x.s.indexOf('ror-') === 0;
+        if (!uni && !hand) continue;                               // only schools that exist: hand-added ones and universities
+        if (hand && x.s !== hand.id) x = { s: hand.id, ts: x.ts };  // a university that is also a hand-added row
+        out[k[i]] = { s: x.s, sn: uni ? filt(strip(x.sn, 120)) : '', sp: uni ? strip(x.sp, 80) : '', ts: +x.ts || 0 };
+        n++;
+      }
+      ybNodes = out; ybRead = Date.now();
+      return out;
+    }).finally(function () { ybBusy = null; });
+    return ybBusy;
+  }
+  function boardTell() { try { document.dispatchEvent(new CustomEvent('backroom:schools')); } catch (e) {} }
+  // leaderboard.js read the boards again (its Refresh, or the first read): read the schools again too, at most every 8 s.
+  document.addEventListener('backroom:boards', function () { if (!ybNodes || Date.now() - ybRead > 8000) readAll(true).then(boardTell, boardTell); });
+
+  function fmtN(v) { try { return Math.round(v).toLocaleString('en-US'); } catch (e) { return String(Math.round(v)); } }
+  function milesAll(p) {
+    var M = window.BackRoomMiles;
+    if (M) { try { var r = M.of(p); if (r && r.ok) return r.miles; } catch (e) {} }
+    return Math.floor((p.total || 0) / 3600 * ((M && M.HOUR) || 100));
+  }
+  function milesWeek(p) { return Math.floor((p.week || 0) / 3600 * ((window.BackRoomMiles && BackRoomMiles.HOUR) || 100)); }
+  // The schools with their players, from the boards' merged rows: each person once, at the school of their most
+  // recently updated account (their own, or one merged into it).
+  function schoolStats(d, nodes) {
+    var folds = {};
+    (d.all || []).forEach(function (p) { if (p && p.into && !p.hidden) (folds[p.into] = folds[p.into] || []).push(p.uid); });
+    var by = {};
+    d.people.forEach(function (p) {
+      if (!p || p.hidden || p.into) return;
+      var best = null;
+      [p.uid].concat(folds[p.uid] || []).forEach(function (u) { var x = nodes[u]; if (x && (!best || x.ts > best.ts)) best = x; });
+      if (!best) return;
+      var S = by[best.s] || (by[best.s] = { id: best.s, names: {}, places: {}, n: 0, all: 0, week: 0, uids: {} });
+      S.n++; S.all += milesAll(p); S.week += milesWeek(p); S.uids[p.uid] = 1;
+      if (best.sn) { S.names[best.sn] = (S.names[best.sn] || 0) + 1; S.places[best.sp] = (S.places[best.sp] || 0) + 1; }
+    });
+    return Object.keys(by).map(function (k) {
+      var S = by[k], h = handRow(k);
+      if (h) { S.name = h.name; S.place = h.place; }
+      else {   // a university: its name from the list if it has loaded, else the name most of its players' nodes give
+        var x = U && U.byId[k];
+        var top = function (o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a] || (a < b ? -1 : 1); })[0] || ''; };
+        if (x != null) { var r = uniRow(k, U.name[x], U.city[x], U.cc[x]); S.name = r.name; S.place = r.place; }
+        else { S.name = top(S.names) || T('Your university'); S.place = top(S.places); }
+      }
+      S.avgAll = S.n ? S.all / S.n : 0; S.avgWeek = S.n ? S.week / S.n : 0;
+      return S;
+    });
+  }
+  // c: { g: 'school-miles', list, h, chips, note, say } (leaderboard.js's section)
+  function board(c) {
+    c.h.textContent = 'School Miles';
+    c.chips.textContent = ''; c.list.textContent = '';
+    [[['week', 'This week'], ['all', 'All time']], [['total', 'Total'], ['avg', 'Average']]].forEach(function (set, gi) {
+      set.forEach(function (x) {
+        var on = gi ? sbSort === x[0] : sbSpan === x[0];
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = gi ? 'Sort: ' + x[1] : x[1]; b.setAttribute('aria-pressed', String(on));
+        b.addEventListener('click', function () { if (gi) { sbSort = x[0]; ls0('sb:sort', sbSort); } else { sbSpan = x[0]; ls0('sb:span', sbSpan); } board(c); });
+        c.chips.append(b);
+      });
+    });
+    var wk = sbSpan === 'week';
+    var pick = current(), hidden = pick && pick !== OTHER && !onBoard(pick.id);   // a pick from before the board: the offer below explains it instead
+    c.note.hidden = false;
+    c.note.textContent = '';   // one text node a sentence, so lang.js can translate each
+    [wk ? 'School Miles this week: the miles every player at a school has flown from play time since Monday, added up.'
+      : 'School Miles all time: every player’s all-time miles (the number behind their tier badge), added up by school.',
+     'Average = Total ÷ players.', hidden ? '' : 'Pick your school in Your school at the top of the page to count for it. Other players can see which school you picked.'
+    ].filter(Boolean).forEach(function (t, i) { c.note.append(document.createTextNode((i ? ' ' : '') + T(t))); });
+    var B = window.BackRoomBoards, d = B && B.data ? B.data() : null;
+    if (!d || !d.people) { c.say('Loading the leaderboards…'); return; }
+    if (!ybNodes) {
+      c.say('Loading the schools…');
+      readAll().then(boardTell, function () { c.say('Couldn’t load the schools. Check your connection and press Refresh.', true); });
+      return;
+    }
+    var key = wk ? (sbSort === 'avg' ? 'avgWeek' : 'week') : (sbSort === 'avg' ? 'avgAll' : 'all');
+    var list = schoolStats(d, ybNodes).filter(function (S) { return S[key] > 0; });
+    list.sort(function (a, b) { return (b[key] - a[key]) || (b.n - a.n) || (a.name < b.name ? -1 : 1); });
+    for (var i = 0; i < list.length; i++) list[i].rank = i && Math.round(list[i][key]) === Math.round(list[i - 1][key]) ? list[i - 1].rank : i + 1;
+    var mineC = current(), myId = mineC && mineC !== OTHER ? mineC.id : '';
+    list.forEach(function (S) {
+      var me = S.id === myId, li = document.createElement('li'); li.className = 'lbd-r' + (me ? ' me' : '');
+      var who = document.createElement('span'); who.className = 'lbd-who';
+      var nm = document.createElement('span'); nm.className = 'lbd-nm'; nm.append(S.name + ' ');
+      var sm = document.createElement('small'); sm.textContent = '· ' + S.n + (S.n === 1 ? ' player' : ' players'); nm.append(sm);
+      if (me) { var y = document.createElement('b'); y.className = 'lbd-you'; y.textContent = 'Yours'; nm.append(y); }
+      var ex = document.createElement('span'); ex.className = 'lbd-ex';
+      ex.textContent = (S.place ? S.place + ' · ' : '') + (sbSort === 'avg' ? 'Total ' + fmtN(wk ? S.week : S.all) + ' mi' : 'Average ' + fmtN(wk ? S.avgWeek : S.avgAll) + ' mi a player');
+      who.append(nm, ex);
+      var rk = document.createElement('span'); rk.className = 'lbd-rk'; rk.textContent = String(S.rank);
+      var v = document.createElement('span'); v.className = 'lbd-v'; v.textContent = fmtN(S[key]) + ' mi';
+      li.append(rk, who, v);
+      c.list.append(li);
+    });
+    var mine = list.filter(function (S) { return S.id === myId; })[0], myNode = ybNodes[d.me];
+    // a school picked before the board began: offer to show it (never done by itself)
+    if (myId && !onBoard(myId) && !(myNode && myNode.s === myId)) {
+      var go = document.createElement('button'), p = document.createElement('span'); go.type = 'button'; go.className = 'lbd-b'; go.textContent = 'Show my school';
+      p.textContent = T('You picked {s} before this board began, so only you can see it. Show it here and your miles count for it, and other players can see that you go there.', { s: mineC.name });
+      p.style.cssText = go.style.cssText = 'display:block;margin-top:10px';
+      go.addEventListener('click', function () {
+        go.disabled = true; ls0(SHOW, myId); drawAll();
+        publish().then(function () { if ((ls0(PUB) || '').split(' ')[1] !== myId) { go.disabled = false; c.say('Couldn’t show your school. Check your connection and try again.', true); } });
+      });
+      c.note.append(p, go);
+    }
+    c.say(!list.length ? (wk ? 'No school has flown any miles this week yet.' : 'No school has any miles yet.')
+      : list.length + (list.length === 1 ? ' school' : ' schools') + (myId ? (mine ? '. Yours is #' + mine.rank + '.' : '. Yours isn’t on this board yet.') : '. Pick your school at the top of the page to count for it.'));
+  }
+
+  window.BackRoomSchool = { list: SCHOOLS.slice(), get: current, set: set, find: find, board: board, _build: build };
 
   // Another tab (or account-nudge.js restoring the account's save on load) changed it: show the new choice.
   addEventListener('storage', function (e) { if (e.key === KEY || e.key === ROWKEY || e.key === null) { drawAll(); if (e.key !== ROWKEY) tell(store()); } });
+  // On a page that has the Party sign-in (not the admin page): put the choice online if this browser hasn't for this account.
+  if (window.Party || document.querySelector('[data-school]')) setTimeout(function () { if (ls0(SHOW) || ls0(PUB)) publish(); }, 4000);
   document.addEventListener('backroom:avatar', function (e) { if (e.detail && e.detail.mine) drawAll(); });
 
   fill();

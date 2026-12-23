@@ -17,6 +17,7 @@
      SW.heat.add(n, x, z)   raise heat by n levels as if the player had been seen at x, z (default: where they are)
      SW.heat.add(n, x, z, true)   the same, phoned in: units comb x, z, nobody tells them where the player went,
                                   and they only half know the car, so one must be within half of seeR to be sure of it
+                                  (a number instead of true: the caller goes on seeing them for that many seconds)
      SW.heat.clear()        drop to 0; units switch their sirens off and drive away
 
    HOW A CRIME BECOMES HEAT. A 'crime' counts only when somebody saw it:
@@ -198,7 +199,7 @@
       if (force || !pl.ok) { H.zone.x = x; H.zone.z = z; } else { H.zone.x = pl.x; H.zone.z = pl.z; }
       outT = 0;
       if (old === 0) {
-        avx = avz = 0; atX = pl.x; atZ = pl.z; H.state = 'reported'; H.seen = false; everSeen = false; phoned = !!quiet; knownVeh = quiet ? null : pl.car; repT = quiet ? -1e9 : SW.time; kx = H.zone.x; kz = H.zone.z; lastDx = pl.dx; lastDz = pl.dz; bustT = 0; H.bust = 0; spawnT = TP.respond; roleT = 0; ahead1 = ahead2 = behind = -1;
+        avx = avz = 0; atX = pl.x; atZ = pl.z; H.state = 'reported'; H.seen = false; everSeen = false; phoned = !!quiet; knownVeh = quiet ? null : pl.car; repT = quiet ? (quiet === true ? -1e9 : SW.time - TP.tipT + quiet) : SW.time; kx = H.zone.x; kz = H.zone.z; lastDx = pl.dx; lastDz = pl.dz; bustT = 0; H.bust = 0; spawnT = TP.respond; roleT = 0; ahead1 = ahead2 = behind = -1;
         for (let i = 0; i < MAXU; i++) { const u = U[i]; if (u.veh) { u.leave = false; u.phase = 0; u.pathT = 0; u.goalNode = -1; } }      // cars still driving away turn back
       }
     }

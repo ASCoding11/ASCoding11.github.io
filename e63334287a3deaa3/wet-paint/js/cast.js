@@ -37,7 +37,7 @@
     check: '#d8453b', welly: '#3f8a52', orange: '#f0822e', violet: '#6a4bb0', teal: '#1f8f8a', tealDark: '#17716d', mint: '#bfe3d3',
     yellow: '#f6c52e', yellowDark: '#d9a51c', navy: '#2d3f6b', pink: '#f3a6b4', pinkPale: '#fbdfe0', flour: '#fffdf6', grey: '#8b8d97', greyDark: '#6d6f7a',
     tartan: '#b5303c', lilac: '#b7a0dc', lilacDark: '#967cc2', rose: '#e86a86', silver: '#d3d6dd', rubber: '#26282e', brown: '#4d3222', shirt: '#c6dae8', night: '#333947', nightDark: '#22262f', moss: '#6d7a45', mossDark: '#4b5631', earth: '#7d6547', sand: '#bfae80', jade: '#1e8a6e', jadeDark: '#14604c', chestnut: '#8a4a28', ginger: '#c96a2c', raven: '#231f29', copper: '#a8432a',
-    royal: '#2f6bd3', royalDark: '#2558b3', cape: '#d8342f', capeDark: '#a82427', sun: '#f4bf32',
+    sun: '#f4bf32',
     sky: '#58a9e8', jeans: '#3f5f94', jeansDark: '#324d7a', tomato: '#dc4f4a', tomatoDark: '#b93d3c', charcoal: '#474b57', chalk: '#f5f5f2', marl: '#c9ced6', harbour: '#34466f', trainer: '#fbfaf6', sole: '#e3e1da', hazel: '#8a5a35', soot: '#2a2528'
   };
   WP.CASTPAL = C;
@@ -45,7 +45,7 @@
   // ------------------------------------------------------------------ shared pieces
   // The clothes, hair and faces below are measured on a body 0.75 m wide with a head 0.44 m wide (the base body's first
   // size). DRAWN holds those halves: onHead() and castMember() bring everything down or up to the body in use.
-  var DRAWN = { belly: 0.274, head: 0.2 };
+  var DRAWN = { belly: 0.274, head: 0.2 };       // = BASE.CUT
   // a part placed on the head: p is metres from the middle of the head on the body it was drawn for
   function onHead(X, part, p, r, s) { var h = X.m.head, k = h.ry / 0.2215, w = h.rx / 0.2215; s = s === undefined ? [1, 1, 1] : typeof s === 'number' ? [s, s, s] : s; return X.xf(part, { p: [p[0] * w, h.cy + p[1] * k, h.cz + p[2] * w], r: r, s: [s[0] * w, s[1] * k, s[2] * w] }); }
   // hat: a turned shape sat on the head at height h (metres above the middle of the head). prof is [radius / head radius there, y]
@@ -171,7 +171,7 @@
           tee(X, { color: C.sky }); collar(X, 0.0095, mix(C.sky, '#1d4f86', 0.22));
           crop(X, { front: 0.1, part: 0.03, side: 0.0, back: -0.085, pad: 0.021, swell: [[-0.35, 0.13, 0.75, 0.06, 0.03], [0.6, 0.17, 0.9, 0.06, 0.012]], lock: 0.0035, locks: 8 }, C.hazel);
         },
-        gait: { cadence: 1.7, stride: 0.52, sway: 0.022, admire: 'tilt', smile: 0.6, toe: 0.16 }
+        gait: { admire: 'tilt', smile: 0.6 }
       };
     });
 
@@ -192,7 +192,7 @@
           [1, -1].forEach(function (k) { X.add(X.cling(X.tube([X.on(0.856, k * 0.2, 0.024), X.on(0.81, k * 0.21, 0.024), X.on(0.755 + (k > 0 ? 0 : 0.012), k * 0.2, 0.022)], 0.0052, { rs: 7 })), C.chalk, null, 0.3); });
           curls(X, { front: 0.105, side: 0.03, back: -0.07, pad: 0.014, lump: 0.03 }, C.soot);
         },
-        gait: { cadence: 1.55, stride: 0.52, sway: 0.03, twist: 0.16, armSwing: 0.55, admire: 'heels', smile: 0.5, toe: 0.2 }
+        gait: { step: 1.07, sway: 0.032, twist: 0.17, armSwing: 0.62, elbow: 0.14, lean: -0.01, admire: 'heels', smile: 0.5, toe: 0.2 }
       };
     });
 
@@ -202,14 +202,14 @@
     function () {
       return {
         shape: { height: -0.03 }, skin: '#eab98d', hair: C.raven, colors: { top: C.chalk, bottom: C.harbour, sleeve: C.chalk, leg: '#eab98d', sock: C.chalk, sockTop: 0.8 },
-        build: { trouser: 0.5, trouserR: 0.014, hem: 0.006, legR: [0.12, 0.094, 0.084], cloth: 0.012, arm: { sleeve: 0.5, cuff: 0.013, flare: 0.006 }, shoe: { color: C.harbour, sole: C.trainer } },
+        build: { trouser: 0.5, trouserR: 0.014, hem: 0.006, legR: [0.1, 0.079, 0.069], cloth: 0.012, arm: { sleeve: 0.5, cuff: 0.013, flare: 0.006 }, shoe: { color: C.harbour, sole: C.trainer } },
         face: { eyeR: 1.95, eyeX: 0.072, brow: [0.045, 0.0085, -0.008], arch: 0.008, grin: 0.021, browY: 0.069, nose: { kind: 'ball', r: 0.0195 }, noseY: -0.042, mouthY: -0.08, mouthW: 0.082, blush: '#eba07c', ear: 1 },
         paint: { torso: wearTrousers(C.harbour) },
         extras: function (X) {
           tee(X, { color: C.chalk }); collar(X, 0.0095, C.marl);
           crop(X, { front: 0.082, wide: 0.95, side: -0.012, back: -0.095, pad: 0.03, wave: 0.004, waves: 11, swell: [[0, 0.1, 1.1, 0.07, 0.006]], lock: 0.003, locks: 10 }, C.raven);
         },
-        gait: { cadence: 1.9, stride: 0.54, bounce: 0.02, sway: 0.02, admire: 'hips', smile: 0.7, toe: 0.2 }
+        gait: { step: 0.93, bounce: 0.014, sway: 0.016, armSwing: 0.45, elbow: 0.42, admire: 'hips', smile: 0.7, toe: 0.1 }
       };
     });
 
@@ -224,7 +224,7 @@
         face: { eyeR: 1.75, eyeX: 0.069, brow: [0.062, 0.0125, -0.006], browY: 0.056, nose: { kind: 'ball', r: 0.027, h: 0.95 }, noseY: -0.04, mouthY: -0.1, mouthW: 0.05, blush: '#dc8468', ear: 1.05 },
         hair: function (X) { crop(X, { front: 0.12, side: 0.0, back: -0.08, pad: 0.014 }, C.greyDark); },
         trim: function (X) { tache(X, { w: 0.066, y: 0.028, r0: 0.0185, r1: 0.008, droop: 0.022, color: C.greyDark }); },
-        gait: { cadence: 1.25, stride: 0.52, sway: 0.045, drop: 0.05, lean: -0.02, armOut: 0.12, armSwing: 0.3, admire: 'belt', smile: -0.2, toe: 0.28 }
+        gait: { step: 1.1, sway: 0.045, drop: 0.075, twist: 0.1, lean: -0.05, armOut: 0.1, armSwing: 0.34, elbow: 0.3, admire: 'belt', smile: -0.2, toe: 0.28 }
       });
     });
 
@@ -236,7 +236,7 @@
         shape: { height: 0.02, belly: -0.012 }, skin: '#c98f66', hairCol: C.soot, belt: 1.15, cap: { y: 0.1, r: [-0.1, 0, 0.05] },
         face: { eyeR: 1.95, eyeX: 0.07, brow: [0.054, 0.0098, -0.004], browY: 0.064, nose: { kind: 'ball', r: 0.0215 }, noseY: -0.042, mouthY: -0.082, mouthW: 0.07, blush: '#c96a4c', ear: 1 },
         hair: function (X, under) { crop(X, under ? { front: 0.12, side: 0.01, back: -0.07, pad: 0.012 } : { front: 0.115, part: 0.015, side: 0.01, back: -0.075, pad: 0.016, swell: [[-0.1, 0.16, 0.8, 0.05, 0.03]], lock: 0.003 }, C.soot); },
-        gait: { cadence: 2.0, stride: 0.56, bounce: 0.022, sway: 0.02, armSwing: 0.65, elbow: 0.45, lean: 0.05, admire: 'tiptoe', smile: 0.35 }
+        gait: { step: 1, bounce: 0.012, sway: 0.016, armSwing: 0.62, elbow: 0.5, lean: 0.05, admire: 'tiptoe', smile: 0.35, toe: 0.06 }
       });
     });
 
@@ -261,7 +261,7 @@
     var key = wear ? id + '-' + wear : id; if (made[key]) return made[key];
     var e = CAST.filter(function (c) { return c.id === id; })[0]; if (!e) return null;
     var o = e.make(wear), shape = WP.castShape(), k; for (k in o.shape || {}) shape[k] += o.shape[k];
-    var d = BASE.base(shape, 'cast-' + key), b = o.build || {};
+    var d = BASE.base(shape, 'cast-' + key, o.shape), b = o.build || {};
     d.name = e.name; d.role = e.role; d.who = id; d.wear = wear; d.skin = o.skin; d.hair = o.hair; d.ink = undefined;
     d.colors = Object.assign({}, o.colors); d.colors.hand = d.colors.hand || o.skin;
     Object.keys(b).forEach(function (n) { d.build[n] = b[n] && typeof b[n] === 'object' && !Array.isArray(b[n]) && d.build[n] ? Object.assign({}, d.build[n], b[n]) : b[n]; });

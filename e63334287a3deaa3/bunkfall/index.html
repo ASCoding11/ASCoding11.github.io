@@ -115,6 +115,7 @@ button:disabled{cursor:default;opacity:.5}
 /* ---------- touch ---------- */
 #touch{position:fixed;inset:0;pointer-events:none}
 body:not(.touch) #touch{display:none}
+#hud[hidden]~#touch{display:none}
 #stick{position:absolute;left:calc(20px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,246,234,.16);border:2px solid rgba(255,246,234,.4);pointer-events:auto}
 #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,246,234,.75);box-shadow:0 3px 10px rgba(0,0,0,.25)}
 #tbtns{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:190px;height:170px;pointer-events:none}
@@ -224,6 +225,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 @media (max-width:560px){.how{grid-template-columns:1fr}.card{padding:16px}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="bunkfall" data-board-in="#sMenu .card" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="bunkfall" data-name="Bed Battles" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body>
@@ -2012,7 +2014,7 @@ const Net = {
     }
     if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     try { await withTimeout((a => new Promise(r => { const s = a.onAuthStateChanged(() => { s(); r(); }); }).then(() => a.currentUser || a.signInAnonymously()))(firebase.auth()), 25000, 'Signing in timed out. Check your connection, or play vs bots.'); }
-    catch (err) { if (/timed out/.test(err && err.message || '')) throw err; throw new Error('Sign-in failed: ' + (err.message || err.code)); }
+    catch (err) { if (/timed out/.test(err && err.message || '')) throw err; throw new Error(/network-request-failed/.test(err.code || '') ? NET_BLOCKED : 'Sign-in failed: ' + (err.message || err.code)); }
     this.uid = firebase.auth().currentUser.uid;
     this.db = window.NetRelay ? NetRelay.database(firebase.database(), window.RELAY_ROOMS) : firebase.database();
     await new Promise(res => { setTimeout(res, 3000); this.db.ref('.info/serverTimeOffset').once('value', s => { this.offset = s.val() || 0; res(); }); });

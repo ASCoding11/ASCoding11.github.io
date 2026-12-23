@@ -12,7 +12,7 @@
   const HOME = new V3(0, 900, -4000), ALT = 950, NAMES = ['Heron One', 'Heron Two', 'Heron Three', 'Heron Four', 'Heron Five', 'Heron Six'], SECOND = ['Heron Seven', 'Heron Eight', 'Heron Nine', 'Heron Ten'];
   let G = null, had = null;
   IW.missions.register({
-    id: 'lastlight', num: 9, strike: true, title: 'Last Light', kind: 'Fleet strike', mood: 'dusk', aircraft: 'jet',
+    id: 'lastlight', num: 9, strike: true, regular: { aiAim: 0.62, aiTurn: 0.6, seek: 0.8 }, veteran: { aiAim: 0.63, aiTurn: 0.61, aaAim: 0.61, dmgTaken: 0.66, hitYou: 2, hitWing: 0.9 }, title: 'Last Light', kind: 'Fleet strike', mood: 'dusk', aircraft: 'jet',
     line: 'The Hadrun is in the open and the sun is going down. Sink her.',
     briefing: [
       'Skarn is dark and the Hadrun has run for open water. She is thirteen kilometres north of us, steaming west into the sunset with a cruiser and three destroyers. Tonight she is in reach. Tomorrow she will not be.',
@@ -21,6 +21,7 @@
       'When she is gone, come home. The deck lights will be on for you.'
     ],
     loadout: { bombs: 2, rockets: 8 },
+    par: 540,
     medals: [
       { text: 'Four Herons of the first wave come home', ok: () => IW.units.byTag('heron').filter(h => h.alive).length >= 4 },
       { text: 'Sink the cruiser too', ok: (s, M) => M.isDone('ca') },

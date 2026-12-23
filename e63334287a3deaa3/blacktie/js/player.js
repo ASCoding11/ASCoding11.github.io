@@ -126,6 +126,11 @@
     p.fireCd = Math.max(-0.5, p.fireCd - dt); p.dodgeCd = Math.max(0, p.dodgeCd - dt); p.rollCd = Math.max(0, p.rollCd - dt);
     p.counterT = Math.max(0, p.counterT - dt); p.comboT = Math.max(0, p.comboT - dt); p.guardT = Math.max(0, p.guardT - dt);
     p.suppressT = Math.max(0, (p.suppressT || 0) - dt * 0.8);
+    // sprinting and reloading use the same hands, so whichever was asked for last goes first (startReload, stepMove).
+    // sprintNew: a sprint asked for since the last reload began; holding on to an older one is not asking again. (A
+    // thumb trembling on the edge of the touch stick's ring is not either.)
+    if (I.down('sprint')) { if (I.pressed('sprint') && (I.lastDevice !== 'touch' || p.sprintOff > 0.25)) p.sprintNew = true; p.sprintOff = 0; }
+    else { p.sprintNew = false; p.sprintOff = Math.min(9, (p.sprintOff == null ? 9 : p.sprintOff) + dt); }
     var d = def(p), busy = p.state !== 'move' && p.state !== 'cover' && p.state !== 'air';
     // ---- toggles
     if (I.pressed('stealth') && (p.state === 'move' || p.state === 'cover')) { p.stealth = !p.stealth; RP.emit('stealth', p.stealth); }
@@ -212,8 +217,8 @@
     var strafe = p.aiming || p.hipT > 0 || (d.melee && p.guardT > 0 && p.lockT);
     // sprint: stamina, not while aiming or reloading heavy, not in stealth (stealth + sprint = stealth jog)
     var wantSprint = I.down('sprint') && mag > 0.3 && !p.aiming && p.stamina > 0.02 && !p.melee;
-    if (wantSprint && p.reload) p.reload = null;   // sprinting cancels a reload (start it again after)
-    p.sprinting = wantSprint && !p.stealth;
+    if (wantSprint && !p.stealth && p.reload && p.sprintNew) stopReload(p);   // starting to sprint stops a reload; one begun during a sprint slows it to a jog until it is done
+    p.sprinting = wantSprint && !p.stealth && !p.reload;
     if (p.sprinting) p.stamina = Math.max(0, p.stamina - dt / TU.stamina);
     else p.stamina = Math.min(1, p.stamina + dt / TU.stamina * TU.staminaRegen);
     var target;
@@ -369,7 +374,7 @@
     var dir = fwdOf(p.yaw, _v2), ox = p.pos.x, oz = p.pos.z;
     W.move(p.pos, dir.x * p.speed * dt, dir.z * p.speed * dt, p.radius, 1.2, 0.1);
     p.vel.set((p.pos.x - ox) / dt, 0, (p.pos.z - oz) / dt);
-    p.pos.y = M.damp(p.pos.y, W.water - SWIM_Y + M.clamp(p.speed / 1.7, 0, 1) * 0.3 + Math.sin(RP.G.time * 2.2) * 0.04, 6, dt);   // a swimmer moving forward rides higher
+    p.pos.y = M.damp(p.pos.y, W.water + RP.Sea.height(p.pos.x, p.pos.z, RP.Sea.t) - SWIM_Y + M.clamp(p.speed / 1.7, 0, 1) * 0.3 + Math.sin(RP.G.time * 2.2) * 0.04, 6, dt);   // a swimmer moving forward rides higher
     p.noise = p.speed > 2 ? 8 : 3; p.vis = 0.75;
     // splashes now and then while swimming
     p._swT = (p._swT || 0) - dt; if (p.speed > 0.6 && p._swT <= 0) { p._swT = 0.55; RP.FX.splash(p.pos.x + dir.x * 0.6, W.water, p.pos.z + dir.z * 0.6, 0.4); }
@@ -621,11 +626,13 @@
     // R with a full magazine (or nothing to load): melee with the gun
     if (I.pressed('melee') || (I.pressed('reload') && (inv.mag >= d.mag || inv.reserve <= 0))) { if (p.state === 'move') startMelee(p, true); return; }
     if (I.pressed('reload') && inv.mag < d.mag && inv.reserve > 0) startReload(p);
+    // an empty gun that a sprint kept from reloading does it as soon as the sprint is over
+    if (p.reloadDue && !p.sprinting) { if (p.reloadDue === p.cur && inv.mag === 0) startReload(p); p.reloadDue = null; }
     // reloading
     if (p.reload) {
       stepReload(p, dt);
       // shell-by-shell and single loads can be interrupted by firing
-      if (p.reload && I.pressed('fire') && (p.reload.type === 'shell') && inv.mag > 0) { p.reload = null; p.actor.endMove('shellLoad'); }
+      if (p.reload && I.pressed('fire') && (p.reload.type === 'shell') && inv.mag > 0) stopReload(p);
       else if (p.reload) return;
     }
     if (p.sprinting && I.down('fire')) { p.sprinting = false; }
@@ -709,8 +716,7 @@
     p.actor.playUpper(p.aiming && /pistol/.test(d.cat) ? 'firePistol' : d.oneHand ? 'firePistol' : (p.stealth ? 'fireCrouch' : 'fire'), { fade: 0.03, speed: 1.4 });
     if (d.pump) { RP.after(0.25, function () { RP.Audio.mech('pump', p.pos); }); p.fireCd = Math.max(p.fireCd, d.pump); }
     if (d.bolt) { RP.after(0.3, function () { RP.Audio.mech('bolt', p.pos); }); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
-    if (inv.mag === 0 && inv.reserve > 0 && !d.proj) RP.after(0.2, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
-    if (d.proj && inv.reserve > 0) RP.after(0.3, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
+    if (inv.reserve > 0 && (d.proj || inv.mag === 0)) RP.after(d.proj ? 0.3 : 0.2, function () { if (p.cur !== d.id || p.swap || p.reload || !p.alive) return; if (p.sprinting) p.reloadDue = p.cur; else startReload(p); });
     RP.emit('shot', p);
   }
   // reload: per type. Events are fractions of the reload time.
@@ -719,7 +725,13 @@
     var r = p.reload = { type: d.rtype, t: 0, dur: d.reload, ev: 0, heavy: d.rtype === 'belt' };
     if (r.type === 'shell') { r.per = d.reload; p.actor.move('shellLoad', { speed: 0.48 / r.per }); }
     else if (r.type === 'revolver') r.dur = d.reload;   // the hands are driven by the actor's reload path (chars.js)
+    p.sprintNew = false; p.reloadDue = null;
     RP.emit('reload', p);
+  }
+  // give up a reload half way: rounds already in stay in (shell by shell), the rest wait in the pocket
+  function stopReload(p) {
+    p.reload = null; p.actor.endMove('shellLoad');
+    if (p.inv[p.cur].mag === 0) p.reloadDue = p.cur;
   }
   function stepReload(p, dt) {
     var r = p.reload, d = def(p), inv = p.inv[p.cur];
@@ -908,7 +920,7 @@
       var sw = M.clamp(p.speed / 1.7, 0, 1);
       a.setUpper(null, 0.2); a.weaponAim = 0; a.reloadU = -1; a.airborne = true;
       if (!a.moveOf('swim')) a.move('swim', { stack: true });
-      var mv = a.moveOf('swim'); mv.w = 1; mv.speed = 0.8 + sw * 0.6; mv.pitch = M.smooth(sw); a.waterY = W.water;
+      var mv = a.moveOf('swim'); mv.w = 1; mv.speed = 0.8 + sw * 0.6; mv.pitch = M.smooth(sw); a.waterY = W.water + RP.Sea.height(p.pos.x, p.pos.z, RP.Sea.t);
       a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
       a.setAim(0, 0); a.update(dt);
       return;
@@ -931,9 +943,9 @@
     if (d.melee) up = null;
     else if (aimingPose) up = long ? (p.stealth || (cv && p.cover.low && p.cover.peek < 0.5) ? 'crouchAim' : 'aimIdle') : 'aimPistol';
     else if (p.sprinting) up = long ? 'sprintRifle' : null;
-    // a pistol is carried down at the side in one hand, the arms swinging as they would with nothing in them; it comes
-    // up into both hands only when it matters: sneaking, and in cover
-    else up = long ? 'holdRifle' : pistol && (p.stealth || cv) ? 'holdPistol' : null;
+    // a pistol is carried ready in the right hand, the elbow bent, the left arm free; it comes into both hands when it
+    // matters: sneaking, and in cover
+    else up = long ? 'holdRifle' : pistol ? (p.stealth || cv ? 'holdPistol' : 'readyPistol') : null;
     if (p.swap && !p.swap.drawn) up = null;
     a.setUpper(up, 0.18);
     // fist fight guard stance

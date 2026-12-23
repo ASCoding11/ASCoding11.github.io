@@ -13,8 +13,10 @@ Patch Attack (Back Room), a land-grabbing arena sewn out of felt: pull a ribbon 
 
 - Folder: `e63334287a3deaa3/turf/`: `es.js`, `index.html`, `preview.jpg` and its WebP copies
 - Docs: the bullet for `e63334287a3deaa3/turf/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
-- Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/turf/"` with `data-invite="pa"`).
-- Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/turf.jpg`.
+- Creatures: `CRS` + `creature()` (from above) and `portrait()` (front view for still pictures); the arena uses `critter()`, which keeps a picture of each pose. Only add creatures at the end of `CRS`: saved looks use the place in the list.
+- Pace: `PACES`; a room plays at the newest pace every page in it knows. Run `node e63334287a3deaa3/turf/rules.test.js` after changing the rules.
+- Online: the relay drops the connection on any message over 4,096 bytes; `send` splits long ones, so keep new fields small.
+- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, typed address, Games page, What's new entry or leaderboard. Keep it that way until an owner opens it; `e63334287a3deaa3/new-games-launch.md` has the steps.
 
 ## What it uses (detected from the code)
 
@@ -34,7 +36,6 @@ Patch Attack (Back Room), a land-grabbing arena sewn out of felt: pull a ribbon 
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
 - Other players must be stamped with `ts` and drawn from a short history of updates (`../netsmooth.js` or the game's own equivalent), not snapped to the newest one.
-- The page is indexed (owner decision, December 2026): keep `index,follow`, the canonical link and its `sitemap.xml` entry.
 - Change the rules in `PACore` only with a test in node first (`require` the first script), and keep the order inside a step that the README describes. Nothing in the game is sold for real money.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
 

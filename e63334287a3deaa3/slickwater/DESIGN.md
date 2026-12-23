@@ -156,10 +156,12 @@ New optional fields, each checked on load in core.js, so an older save simply la
 
 | Field | Shape | Owner |
 |---|---|---|
-| `hints` | `{ id: 1 }` | hints.js |
+| `hints` | `{ id: 1 }`, and `finds` (finds.js) | hints.js |
 | `orders` | `{ n, best }`: orders delivered, most earned by one | orders.js |
 | `garage` | `{ owned: { slot: [n] }, worn: { slot: n } }` | garage.js |
 | `settings.farCam` | boolean | player.js |
+| `gold` | `{ id: 1 }`: jobs whose prize for a first gold time has been paid | mission.js |
+| `left` | `{ id, hot }`: the job going on now; gone once it ends, however it ends | mission.js |
 
 ### Filled lots (the end of city.js)
 The generator makes a plot a little square (a tree and two benches) two times in five, so some lots came out nearly bare. `FILL` lists six
@@ -231,8 +233,15 @@ Guards never touch or chase the player: being noticed is the failure, and the Ha
   it, get no later tips, and know the player only from half their usual distance until one of them has seen them.
 - `SW.mission.replay(id)`: a job again from the Jobs list (title and pause menus): a finished one, one that went wrong,
   or the one going on. Ends whatever is active, clears the heat, puts the player at the start (`SW.player.place`) with
-  their own car beside them and starts it. A finished job pays half (plus any bonus), so replays are for the time and
-  orders are for the money.
+  their own car beside them and starts it. A finished job pays half (plus any bonus), or `again: n` dollars where its def
+  says so (`SW.mission.againPay`): *The Golden Gull* 200 and *Evidence* 175, plus the whole "unseen" bonus, so a clean one
+  again is $400 or $425 and being seen costs half of it or more. At half pay they earned $8,000 to $9,000 an hour, far above
+  everything else; now it is about $6,000, still the best there is. hud.js reads the same numbers for the Jobs list and
+  the result card.
+- **A job cut short.** Caught or knocked out in the middle of one, the card offers "Try again" (`SW.mission.lost`,
+  `SW.mission.retry({ id, hot })`): the same job from its start at once, hot if it was hot, car orders and first tries too;
+  the fine is paid as before. A page closed in the middle leaves `save.left`; the title says which job and offers it
+  again, once: pressing Play, or starting any job, replaces it. There are no checkpoints.
 - `no`: a job's place in the list. `SW.missions.list` is sorted by it, whatever file it is in.
 - `SW.traffic.scripted(type, colour, nodes, opts)` is an ordinary traffic car with a list of crossroads to drive through
   (Fenn); `unscript(rec)` lets it go. `SW.hud.openSub(name)` pauses on one screen that closes back into the game.
@@ -265,7 +274,10 @@ called (heat 1) and the "unseen" bonus is gone, but the job goes on.
 
 **Hot runs.** A finished job marked `hot: true` can be played again *hot* from the Jobs list (`SW.mission.replay(id, true)`,
 `SW.mission.hot`, `canHot(def)`, `best(def, hot)`): heat 2 (`TUNING.mission.hotLevel`) from the first second, without the
-first-chase rules, for the full pay and bonus. Shaking the Patrol off early is fair play and the run stays hot; being caught
+first-chase rules, for the full pay and bonus. It starts as a call, not a sighting: the Patrol is told where the player stands, the
+caller watches them for `hotTip` seconds more, and then the units comb the streets round there. The scripted driver finished 7
+Shopping Lists and 7 Keep It Runnings in 40 when it was a sighting (10 s of tips, and the car known); with no watching at all it
+finished 24 and 18, as many Shopping Lists as an ordinary run. As it is: 15 and 15 in 40. Shaking the Patrol off early is fair play and the run stays hot; being caught
 fails it. Its best time is `SW.save.missions[id].hot` (seconds, there only once a hot run is finished; anything but a number
 above 0 is read as none); `best` stays the ordinary one. Hot: 1, 6 and 7. Not hot, tried with `hot: true` and a scripted
 driver: *Lunch Rush* (its clocks run on through the chase, unlike Shopping List's, and it is done in the slow free Pip: 1 go in 40, two
@@ -273,8 +285,32 @@ of its three lunches cold), *Wedding Cake* (heat 2 rams, and the cake is ruined 
 Fenn and run from the Patrol at once), *The Golden Gull* and *Evidence* (hiding from a guard means standing still on foot,
 which is how the Patrol catches people). A new job says which it is in this list.
 
+**Medals.** `medals: [gold, silver, bronze]` in a job's def, seconds from start to done on an ordinary run, first or replayed. Hot runs
+keep their own best time and earn none; car orders have none. The medal is read from the best time (`SW.mission.medal`, `held`, `next`), so
+old saves have theirs at once and only `save.gold[id]` is new.
+
+| Job | Gold | Silver | Bronze | Prize |
+|---|---|---|---|---|
+| Borrowed Time | 1:55 | 2:20 | 4:20 | 100 |
+| Lunch Rush | 3:25 | 4:15 | 7:00 | 65 |
+| Wedding Cake | 2:25 | 3:00 | 4:30 | 115 |
+| The Golden Gull | 3:35 | 3:55 | 4:30 | 175 |
+| Shopping List | 4:05 | 4:40 | 5:35 | 150 |
+| Keep It Running | 2:20 | 2:50 | 4:00 | 165 |
+| Evidence | 3:25 | 3:45 | 4:35 | 250 |
+
+They come from 40 scripted goes a job: gold is about the best 1 in 5 of the finishes, silver about half, bronze about 9 in 10. The driver that
+managed *Wedding Cake* saw every car at once, so its times (gold would be 1:54) have about a quarter added. *Slow Tail* has none (`noMedal`):
+Fenn's car and the traffic set its time, and hurrying loses the job.
+The first gold on a job pays a quarter of its first pay (`TUNING.mission.goldPay`, to the nearest $5), $1,020 for all seven, about a tenth of
+the garage. The flag, the best time and the cash are saved in one write, so a reload or a second tab cannot pay twice; golds from before medals
+are paid together at the first quiet moment, and with a damaged `gold` field they count as paid.
+A medal asks for time alone, and care is paid separately and every time: a clean Lunch Rush adds $150, a neat cake up to $200, an unseen burglary
+$200 or $250, more than most of the prizes, which come once. Every gold burglary in the goes was also unseen, because being seen means
+shaking off the Patrol. In *Lunch Rush* and *Wedding Cake* the two do pull apart: a gold run and a clean one are two goals, for two goes.
+
 **Car orders** (`car-order`, repeatable, needs 1): Odell names a type; any car of that type will do, taken any way.
-Pay is `min(600, 150 + 40 x orders done)` times the car's condition (half at worst), plus a quarter if it is quick.
+Pay is `min(600, 300 + 40 x orders done)` times the car's condition (half at worst), plus a quarter if it is quick.
 The marked car stays marked until it is out of reach; parked ones are preferred.
 
 ### The garage (garage.js)
@@ -379,7 +415,8 @@ These came out of building the systems and are part of the contract now.
   argument for a timer the player should not see.
 - **First-run tips** (`js/hints.js`): one plate, one tip at a time, each remembered in `SW.save.hints[id]`.
 - **Two camera distances**: C or the setting, `SW.settings.farCam`, times `TUNING.cam.far`.
-- **Damage.** `veh.health` under 50 smokes; under 30 the player's car loses power (`TUNING.vehicle.limp*`). The
+- **Damage.** `veh.health` under 50 smokes (soft puffs that face the camera, two triangles each, one draw call); at 0 the
+  speed plate says Wrecked and a line says so once a car; under 30 the player's car loses power (`TUNING.vehicle.limp*`). The
   Patrol's cars never slow down, so chases are as before.
 - **Light knocks.** The player's car closing at 2 to 5 m/s emits `veh:tap` (a warning); from 5 m/s it is a crime.
 - **Street furniture is solid** (lamp posts, traffic lights, benches are circles in `chunk.circles`), and the traffic
@@ -449,10 +486,37 @@ their shadows. The close shapes are made one a frame after the game starts, abou
 To add a look: add it to `LOOKS`, paint the parts that differ from person to person in the `TAG` colours, and give it the
 `BIT`s the plain figure needs. `tests/peds-check.js` then stands it up, walks it, puts a phone in its hand and lays it down.
 
+## Things to find (finds.js)
+
+One landmark, four hidden suitcases and a jump or two for each district, as one row each of `DISTRICTS` in `js/finds.js`. Only the
+Old Quarter is built (a trial, December 2026). Another district is a row and a landmark shape; the save, the maps, the drawing,
+the pay and `tests/finds-check.js` go through the rows.
+
+- **The landmark.** The Bent Light, a lighthouse in the middle of town, 54 m, three blocks that lean three ways, on the empty corner of
+  lot (0, 6): so near the crossroads that it shows down two streets the length of the city. All landmarks are one mesh (one draw call,
+  at most 320 triangles each on Low) in the city's material with thinner haze (`TUNING.finds.haze`). The top of it can be seen from 98%
+  of the road within 100 m, 63% at 100 to 250 m and 37% at 250 to 400 m (worked out from the buildings, trees left out). It is solid
+  (`kind: 'find'` in the chunk's boxes, not in `buildings`), so walls, sight and people know of it and the far backdrop does not draw it.
+- **The suitcases.** Barnaby Quill's lost luggage: picked up on foot, each says what was in it. The first one marks the blocks the others
+  are in on the big map. The fourth pays the district's prize, once (`paid`). `finds:done` and `SW.finds.total()` are there for
+  whatever finding all twenty will do. Never renumber one.
+- **The jump.** The rest of the game is flat; a car also has `veh.up` (m), `veh.vy`, `veh.tilt` and `veh.air`, which only `SW.jumps`
+  changes. On a ramp its height is the ramp's. Past the lip it is a thrown thing: no engine, grip or steering, `TUNING.finds.g` down.
+  The distance is from the lip to where the middle of the car comes down. A ramp is a solid box (`ramp.box`) to everybody but a car on it or
+  driving on to it from its foot: `SW.jumps.open(veh)` sets `box.open` for the length of one collision, and `resolveCircle` and
+  `raycast` skip an open box. A car as high as another is tall passes over it. Jumps pay nothing. A new ramp needs 55 m clear before
+  it and 80 m after (the fastest car goes 68 m), and must stand along x or z. Its `sign`, an arrow board on a post, stands side on to
+  the street the run-up starts from. A player caught or knocked out on a ramp or in the air leaves the car where it is: it comes down by itself.
+- **The save** is `SW.save.hints.finds` (its shape is at the top of the file): inside `hints` because a copy of the game from before it
+  keeps all of that and would drop a new field at the top, and with it the note that a prize is paid.
+- `{ type: 'stamp', x, z, yaw, stamp }` is a prop: any ready shape, drawn into its chunk's mesh by stream.js.
+- It was paid for by the sky dome, now 224 triangles instead of 960 on both looks: its shader works from each pixel's direction, so the
+  picture is the same.
+
 ## Checks
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
 e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
-`mission`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+`mission`, `finds`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). `medals` holds the medal times and that a prize is paid once; `again` holds what replays pay, "Try again" and jobs left unfinished. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
 drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
 after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.

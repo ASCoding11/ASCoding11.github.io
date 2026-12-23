@@ -25,7 +25,7 @@
   // panels in the corners (the card and its pictures, the room's name, the map, the clock): below the panel, or beside it if that
   // is nearer and `slide` is on. Marks at the edge of the screen stay at the edge. js/heist.js uses it for its marks over heads, too.
   // `also` is one more box to miss: they keep off the yellow marker (WP.keep.pin), which is placed first.
-  var PANELS = ['.goal', '.chips3', '#plate', '#mini', '#shutsIn'], boxes = [], read = -1e9, AIR = 6;
+  var PANELS = ['.goal', '.chips3', '#plate', '#mini', '#mini span', '#shutsIn'], boxes = [], read = -1e9, AIR = 6;
   WP.keep = function (q, l, t, r, b, slide, also) {
     var all, now = performance.now(), i, n, p, dx, dy; if (now - read > 250 || now < read) { read = now; boxes = PANELS.concat(innerHeight > 520 ? '#toast.on' : []).map(function (s) { var e = document.querySelector(s); return e && e.getBoundingClientRect(); }).filter(function (k) { return k && k.width; }); }
     all = also ? boxes.concat(also) : boxes;

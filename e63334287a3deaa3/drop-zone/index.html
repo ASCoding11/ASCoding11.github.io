@@ -6,6 +6,7 @@
 <script src="es.js"></script> <!-- Battle Royale's own Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="drop-zone" data-name="Battle Royale" data-items="dz-outfit dz-pack dz-glider dz-trail dz-wrap dz-build dz-emote dz-victory dz-pick" data-locker="#lockerBtn" data-gate="locker"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Battle Royale</title>
 <meta name="robots" content="index,follow">
@@ -794,7 +795,10 @@ const lockerOn=()=>LOCKER_PUBLIC||!!(CAPTAINS&&CAPTAINS.may(false,'locker','drif
 let LX=null,lxAsked=false,myLx='';
 const LX_SLOTS='gtwbpevo';
 function lxOf(v){if(typeof v!=='string'||!v||v.length>24||!/^([a-z][1-9][0-9]?)+$/.test(v))return '';const seen=new Set();for(const m of v.matchAll(/([a-z])([0-9]+)/g)){if(!LX_SLOTS.includes(m[1])||seen.has(m[1]))return '';seen.add(m[1])}return v}
-const savedLx=()=>lockerOn()?lxOf(store.get('lx','')):'';   // read only while the Locker is on, like the outfit
+const LX_ITEM={g:'glider',t:'trail',w:'wrap',b:'build',p:'pack',e:'emote',v:'victory',o:'pick'};   // the slots' names in ../cosmetics.js
+const ownsLx=(k,n)=>!window.GameShop||GameShop.has(LX_ITEM[k],n);   // while the shop is open, only what this player has won (../gameshop.js)
+const lxMine=v=>v.replace(/([a-z])([0-9]+)/g,(m,k,n)=>ownsLx(k,+n)?m:'');
+const savedLx=()=>lockerOn()?lxMine(lxOf(store.get('lx',''))):'';   // read only while the Locker is on, like the outfit
 function lxLoad(){if(lxAsked)return;lxAsked=true;loadScript('locker-extra.js').then(()=>{LX=window.DriftfallExtra(LXAPI);lxSync()}).catch(e=>{lxAsked=false;console.error(e)})}
 let myName=store.get('name','')||('Glider'+Math.floor(100+Math.random()*900));
 
@@ -1580,7 +1584,7 @@ function fence(x0,z0,x1,z1){
     else{sbox(x0-.05,.75,Math.min(az0,az1),x0+.05,.9,Math.max(az0,az1),0xf2ede2,3,true);sbox(x0-.05,.35,Math.min(az0,az1),x0+.05,.5,Math.max(az0,az1),0xf2ede2,3,true);solid(x0-.08,0,Math.min(az0,az1),x0+.08,1.1,Math.max(az0,az1),3)}
   }))}});
 }
-const CYL=new THREE.CylinderGeometry(1,1,1,9,1).toNonIndexed(),CONE=new THREE.ConeGeometry(1,1,7,1).toNonIndexed(),ICO=new THREE.IcosahedronGeometry(1,0).toNonIndexed(),DODE=new THREE.DodecahedronGeometry(1,0).toNonIndexed();
+const CYL=new THREE.CylinderGeometry(1,1,1,9,1).toNonIndexed(),CONE=new THREE.ConeGeometry(1,1,7,1).toNonIndexed(),ICO=new THREE.IcosahedronGeometry(1,0),DODE=new THREE.DodecahedronGeometry(1,0);
 const CYLR=PLAIN?CYL:new THREE.CylinderGeometry(1,1,1,18,1).toNonIndexed();   // (rounder, for what is only drawn)
 function shape(geo,x,y,z,sx,sy,sz,hex,ry,shade,B){_e.set(0,ry||0,0);_q.setFromEuler(_e);_m4.compose(_p.set(x,y,z),_q,_s.set(sx,sy,sz));bagAdd(B||chunkOf(x,z),geo,_m4,hex,shade||1)}
 const _rkM=new THREE.Matrix4(),_rkQ=new THREE.Quaternion(),_rkE=new THREE.Euler(),_rkP=new THREE.Vector3(),_rkS=new THREE.Vector3(),_rkV=new THREE.Vector3();
@@ -4643,7 +4647,9 @@ const hexNum=s=>{const n=parseInt(String(s||'').replace('#',''),16);return isFin
 // Your outfit: its place in OUTFITS. Everyone is the Noob (NOOB) unless the Locker is on for this player and they picked
 // something else there: `driftfall:skin` is read only while the Locker is on; whenever it isn't, a saved outfit is left
 // alone and the Noob is worn (see lockerSync).
-const savedSkin=()=>{if(!lockerOn())return NOOB;const i=OUTFITS.findIndex(o=>o.id===store.get('skin',''));return i<0?NOOB:i};
+// While the shop is open, a player wears and is offered only what they have won (../gameshop.js); a captain everything.
+const ownsFit=i=>i===NOOB||!window.GameShop||GameShop.has('outfit',i);
+const savedSkin=()=>{if(!lockerOn())return NOOB;const i=OUTFITS.findIndex(o=>o.id===store.get('skin',''));return i<0||!ownsFit(i)?NOOB:i};
 let mySkin=savedSkin();
 // Your drawn face (`driftfall:face`, see "drawn faces"): '' for the outfit's own. showFaces is this viewer's own switch
 // (`driftfall:faces`, '0' when off): off, every other player is drawn with their outfit's own face on this screen.
@@ -6853,7 +6859,7 @@ const Net={
     }
     if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
     try{await (a=>new Promise(r=>{const s=a.onAuthStateChanged(()=>{s();r()})}).then(()=>a.currentUser||a.signInAnonymously()))(firebase.auth())}
-    catch(err){const c=err&&err.code||'';throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':'Sign-in failed: '+(err.message||c))}
+    catch(err){const c=err&&err.code||'';throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':/network-request-failed/.test(c)?"Couldn't reach the game server. A school or work network may be blocking it; try another network, or play Practice.":'Sign-in failed: '+(err.message||c))}
     this.uid=firebase.auth().currentUser.uid;this.db=(window.NetRelay?NetRelay.database(firebase.database(),window.RELAY_ROOMS):firebase.database());
     await new Promise(res=>this.db.ref('.info/serverTimeOffset').once('value',s=>{this.offset=s.val()||0;res()}));
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});
@@ -7992,8 +7998,8 @@ function buildLocker(){
     b.innerHTML='<img alt="" hidden><span>'+esc(o.name)+'</span>';b.addEventListener('click',()=>pick(i));grid.appendChild(b);return b});
   const tone6=()=>player.model.userData.skinIx;
   let model=null,yaw=.5,hold=0,rect=null,drawn=false,vo='';
-  function mark(){cards.forEach((b,i)=>b.setAttribute('aria-pressed',i===mySkin?'true':'false'));$('lkName').textContent=OUTFITS[mySkin].name;$('lockerBtn').title=T('Wearing: {n}',{n:T(OUTFITS[mySkin].name)})}
-  function pick(i){if(!lockerOn())return;mySkin=fitOf(i);store.set('skin',OUTFITS[mySkin].id);setModelColor(player.model,player.hex,tone6(),mySkin,myFace);if(model)setModelColor(model,player.hex,tone6(),mySkin,myFace);mark()}
+  function mark(){cards.forEach((b,i)=>{b.hidden=!ownsFit(i);b.setAttribute('aria-pressed',i===mySkin?'true':'false')});$('lkName').textContent=OUTFITS[mySkin].name;$('lockerBtn').title=T('Wearing: {n}',{n:T(OUTFITS[mySkin].name)})}
+  function pick(i){if(!lockerOn()||!ownsFit(fitOf(i)))return;mySkin=fitOf(i);store.set('skin',OUTFITS[mySkin].id);setModelColor(player.model,player.hex,tone6(),mySkin,myFace);if(model)setModelColor(model,player.hex,tone6(),mySkin,myFace);mark()}
   // a picture of every outfit in your colour, for the cards: 13 small renders the first time the Locker is opened
   // pictures of outfits in your colour, drawn from their own geometry (front, or from behind): data URLs, in the order asked for
   function pics(list,W,HH,back,faces,pk){   // faces (tests only): a drawn face for each picture; the cards show each outfit's own
@@ -8083,7 +8089,7 @@ const LXAPI={THREE,shEd,scene,camera,renderer,MAT,Bag,bagGeo,store,player,gunIM,
   get ents(){return ents},get state(){return state},get touchUI(){return touchUI},get low(){return touchUI||gfxPref==='fast'},get lookOn(){return lookOn},
   get myLx(){return myLx},setLx(v){myLx=lockerOn()?lxOf(v):'';store.set('lx',myLx);player.lx=myLx;if(LX)LX.dress(player);if(online)Net.publishSoon()},
   setLxNet(v){myLx=lockerOn()?lxOf(v):'';player.lx=myLx;if(LX)LX.dress(player);if(online)Net.publishSoon()},   // the same, not saved (an emote while it plays)
-  get MS(){return MS},canLook:()=>canLook(),kbUsed:c=>KB.actions().some(a=>a.keys.includes(c)),
+  get MS(){return MS},canLook:()=>canLook(),ownsLx,kbUsed:c=>KB.actions().some(a=>a.keys.includes(c)),
   // the emote's key: the Controls panel's Emote when it has one, else J while nothing else is on J (T is party chat's in a party frame, gamechat.js)
   isEmoteKey:c=>KB.actions().some(a=>a.id==='emote')?KB.is('emote',c):c===EMOTE_KEY0&&!KB.actionsFor(c).length,
   emoteKeyName:()=>KB.actions().some(a=>a.id==='emote')?(KB.keys('emote').length?KB.short('emote'):''):'J',get SPEED(){return SPEED}};

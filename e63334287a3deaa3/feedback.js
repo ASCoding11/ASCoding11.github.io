@@ -48,7 +48,7 @@
   var GAMES = [
     ['site', 'The website, not a game'],
     ['rumble-karts', 'Rumble Karts'], ['shell-crackers', 'Shell Crackers'], ['backrooms-1v1', 'Backrooms 1v1–4v4'],
-    ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Slither Snake'], ['turf', 'Patch Attack'], ['trivium', 'Trivium'],
+    ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Slither Snake'], ['trivium', 'Trivium'],
     ['showdown', 'Showdown'], ['chromaflage', 'Chromaflage'], ['spire', 'Spire'], ['turbo-trail', 'Turbo Trail'],
     ['escapade', 'Escapade'], ['updraft', 'Updraft'], ['odd-one-out', 'Props vs Hunters'], ['tumble-trials', 'Tumble Trials'],
     ['puffer-party', 'Puffer Party'], ['blockstorm', 'Blockstorm'], ['lanternhold', 'Tower Defense'], ['bunkfall', 'Bed Battles'], ['hush-pools', 'Dark Splash'], ['sky-duel', 'Sky Duel'], ['putterby', 'Putt Putt'], ['kerfuffle', 'Smash Dudes'], ['fairwild', 'Golf Tour'], ['blitzline', 'Blitzline'], ['fastbreak', 'Fastbreak'], ['pitchside', 'Pitchside'], ['daily', 'Daily Puzzles (any daily puzzle)'], ['other', 'Something else (the site, parties…)']

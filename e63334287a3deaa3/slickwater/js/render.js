@@ -255,7 +255,7 @@
     sun.castShadow = !SW.low; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05;
     const c = sun.shadow.camera; c.left = c.bottom = -60; c.right = c.top = 60; c.near = 1; c.far = 260; c.updateProjectionMatrix();
     sc.add(sun); sc.add(sun.target);
-    R.sky = new THREE.Mesh(new THREE.SphereGeometry(TR.skyR, 32, 16), skyMaterial(!SW.low));
+    R.sky = new THREE.Mesh(new THREE.SphereGeometry(TR.skyR, 16, 8), skyMaterial(!SW.low));      // coarse on purpose: its shader works from the direction of each pixel, so it looks the same however few triangles it has
     R.sky.frustumCulled = false; R.sky.renderOrder = -10; R.sky.name = 'sw-sky'; sc.add(R.sky);
     /* merged, vertex-coloured static geometry (a chunk of city) draws with this one material: colours are written
        into the 'color' attribute as linear values (SW.lin), the surface kind into 'surf' (R.SURF) */

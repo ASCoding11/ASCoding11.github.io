@@ -12,9 +12,10 @@
   var V = function (x, z, y) { return { x: x, z: z, y: y }; };
   function near(p, s, r) { return Math.hypot(p.pos.x - s.x, p.pos.z - s.z) < r && (s.y == null || Math.abs(p.pos.y - s.y) < 4); }
   // the ledger on the study's desk: its own little mesh, so it can be gone once you have it
+  var BOOK = null;
   function ledger(m) {
     if (m.book) return; var s = RP.map.spots.ledger;
-    m.book = new T.Mesh(new T.BoxGeometry(0.5, 0.06, 0.36), new T.MeshStandardMaterial({ color: RP.col('#6e1f24'), roughness: 0.6 })); m.book.position.set(-177.6, s.y - 0.02, 20.2); m.book.rotation.y = 0.2; RP.R.scene.add(m.book);
+    m.book = new T.Mesh(BOOK || (BOOK = new T.BoxGeometry(0.5, 0.06, 0.36)), new T.MeshStandardMaterial({ color: RP.col('#6e1f24'), roughness: 0.6 })); m.book.position.set(-177.6, s.y - 0.02, 20.2); m.book.rotation.y = 0.2; RP.R.scene.add(m.book);
   }
   function guard(type, x, z, yaw, opts) { return RP.AI.spawnGuard(type, { x: x, z: z, y: opts && opts.y, yaw: yaw || 0 }, opts); }   // (opts.y: a roof or tower top rather than the street)
   function pickup(kind, x, z, y) { RP.Run.pickup(kind, x, z, y); }
@@ -45,8 +46,9 @@
       guard('marksman', -160, 22, 2.4, { y: 24 + 7.5 });   // on the roof terrace's tiles
       // guests on the terrace, in little groups
       var groups = [[-178, 48], [-170, 54], [-160, 50], [-182, 58], [-166, 60]];
-      groups.forEach(function (g, i) { for (var k = 0; k < 3; k++) { var a = k / 3 * 6.28 + i; RP.AI.spawnCiv({ x: g[0] + Math.cos(a) * 0.9, z: g[1] + Math.sin(a) * 0.9, yaw: a + Math.PI }, { talk: k !== 1, wander: 0 }); } });
-      for (var i = 0; i < 4; i++) RP.AI.spawnCiv({ x: -186 + i * 7, z: 42 }, { wander: 5 });
+      var DRESS = ['partym1', 'partyf1', 'partym2', 'partyf2', 'partym1', 'partyf1', 'partyf2', 'partym2'];
+      groups.forEach(function (g, i) { for (var k = 0; k < 3; k++) { var a = k / 3 * 6.28 + i; RP.AI.spawnCiv({ x: g[0] + Math.cos(a) * 0.9, z: g[1] + Math.sin(a) * 0.9, yaw: a + Math.PI }, { kind: 'party', body: DRESS[(i * 3 + k) % 8], talk: k !== 1, wander: 0 }); } });
+      for (var i = 0; i < 4; i++) RP.AI.spawnCiv({ x: -186 + i * 7, z: 42 }, { kind: i % 2 ? 'party' : 'waiter', wander: 5 });
       pickup('armour', -150, -6, 16.5); pickup('health', -179, 4.6, 20); pickup('mod:suppressor', -144.5, -11.5, 16.5);
       m.unseen = true;
     },
@@ -127,10 +129,11 @@
   function chasers() { return RP.Vehicles.list.filter(function (v) { return v.ai && !v.dead && !v.ai.out; }).length; }
   RP.missions.stranded = stranded;   // (jobs.js too)
   function stranded(m, dt) {
-    // on foot with nothing to drive: after 8 s a car stands on the road, near enough to run to, out of sight if it can be
-    var P = RP.G.player; m.foot = P.vehicle || !P.alive ? 0 : (m.foot || 0) + dt;
+    // on foot, or sitting in a wreck, with nothing to drive: after 8 s a car stands on the road, near enough to run to, out of sight if it can be
+    var P = RP.G.player; m.foot = P.vehicle && !P.vehicle.dead || !P.alive ? 0 : (m.foot || 0) + dt;
+    if (P.vehicle && P.vehicle.dead && !P.vehicle.told && m.foot > 1.5) { P.vehicle.told = true; RP.emit('sub', 'Radio: That car is finished. Get out and take another.', 4); }
     if (m.foot > 8) { m.foot = 5; if (!RP.Vehicles.list.some(function (v) { return !v.ty.water && !v.dead && !v.driver && !v.ai && Math.abs(v.pos.y - P.pos.y) < 9 && v.pos.distanceTo(P.pos) < 40; }) && spareCar(P)) RP.emit('sub', 'Radio: We have left you another car on the road. The marker shows where.', 4.5); }
-    if (m.spare && (P.vehicle || m.spare.dead)) { m.spare = null; var st = m.def.steps[m.step]; RP.G.objPos = st.at ? new T.Vector3(st.at.x, st.at.y || 0, st.at.z) : null; }
+    if (m.spare && (P.vehicle && !P.vehicle.dead || m.spare.dead)) { m.spare = null; var st = m.def.steps[m.step]; RP.G.objPos = st.at ? new T.Vector3(st.at.x, st.at.y || 0, st.at.z) : null; }
   }
   function pursuit(m, dt, want, level) {
     stranded(m, dt);
@@ -172,7 +175,7 @@
       { text: 'Through the second tunnel and down into the town', sub: 'Follow the street down to the piazzetta', at: V(1458, -56, 20), checkpoint: true,
         enter: function (m) { ensureCar(); m.chT = 3; },
         check: function (m, dt) { pursuit(m, dt, 2, 4); return near(RP.G.player, { x: 1458, z: -56 }, 16); } },
-      { text: 'Get down to the pier', sub: 'The stair lane by the piazzetta leads to the church and the beach. The launch is at the gangway.', at: V(1361.9, 40, 1), checkpoint: true,
+      { text: 'Get down to the pier', sub: 'The stair lane by the piazzetta leads to the church and the beach. The launch is at the gangway.', at: V(1361.9, 40, 1), checkpoint: true, boat: true,
         enter: function (m) { RP.Alert.floor = 0; RP.Alert.set(Math.max(RP.Alert.level, 3)); },
         check: function (m) { var p = RP.G.player; return !!(p.vehicle && p.vehicle.ty.water); } },
       { text: 'Head out to sea', sub: 'South, away from the coast', at: V(1360, 210, 0),

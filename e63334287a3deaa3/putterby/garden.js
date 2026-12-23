@@ -3,7 +3,7 @@
  *
  *   const GARDEN = window.PutterGarden(THREE, S, E)     S: the shape tools, ../chromaflage/shapes.js
  *     E: { R, CUP_R, RAIL_H, GROUND_Y, pieceTop, surfAt, low, renderer, scene }   the sizes and heights the physics uses
- *   GARDEN.build(H, number) -> { group, movers, bumps }    H: a hole from prepHole; number: 1 to 9, or 0 for the daily hole
+ *   GARDEN.build(H, number) -> { group, movers, bumps }    H: a hole from prepHole; number: 1 to 18, or 0 for the daily hole
  *   GARDEN.ball(colour), GARDEN.paint(mesh, colour), GARDEN.roll(mesh, dx, dz)      a golf ball, its colour, and turning as it moves
  *   GARDEN.tick(dt, ball, playing)   the flag, the ducks, the windmill, wheels and the wooden people
  *   GARDEN.cheer(x, y, z) and GARDEN.splash(x, y, z)   confetti (and the people hop), and drops of water
@@ -47,6 +47,16 @@ window.PutterGarden = function (THREE, S, E) {
     'Island Hop': { a: C.sky, b: C.red, set: [['lighthouse', 3.9, 7.9, -PI / 2, 1], ['boat', 2.5, 4.6, .7, 1], ['boat', -4.6, 9.9, 2.2, .85], ['cottage', -5.4, 5.6, PI / 2, .9, [C.white, C.sky]]] },
     'Spin Cycle': { a: C.pink, b: C.teal, set: [['windmill', 4.9, 8.2, -PI / 2 - .3, 1.1], ['pinwheel', 1.9, 1.6, PI, 1], ['pinwheel', 1.9, 3.2, PI, 1.2], ['pinwheel', -3.3, 4.4, PI, 1.1], ['fence', 2.0, 11, 2.0, 13.6]] },
     'Grand Tour': { a: C.red, b: C.gold, set: [['castle', 7.3, 6.6, -2.3, 1.15], ['bunting', 2.9, 14.6, 8.6, 14.6], ['cottage', -5, 6.6, PI / 2 + .2, .95, [C.cream, C.purple]], ['windmill', -5.6, 13.6, PI / 2, .85]] },
+    // the back nine
+    'Corner Pocket': { a: C.teal, b: C.yellow, set: [['blocks', 3.5, 3.3], ['crayons', -2.9, 5.4], ['cottage', -4.8, 2.4, PI / 2 + .2, .95, [C.white, C.teal]], ['pinwheel', 6.8, 5.6, PI, 1.1]] },
+    'Camel Humps': { a: C.orange, b: C.blue, set: [['beach', 4.1, 6.2], ['palm', 2.3, 3.4, .4, 1], ['palm', 5.6, 8.8, 2.4, 1.1], ['palm', -3.1, 9.6, 1.2, 1], ['tent', -4.7, 5.2, PI / 2, .85], ['shade', 3.6, 6.9]] },
+    'Three Pipes': { a: C.green, b: C.pink, set: [['toadhouse', 4.4, 5.6, -PI / 2 - .2, 1], ['toadhouse', -4.7, 10.6, PI / 2 + .3, .8], ['ring', 4.6, 11.4]] },
+    'Windmill Lane': { a: C.sky, b: C.red, set: [['cottage', 4.6, 8.8, -PI / 2 - .2, 1, [C.cream, C.blue]], ['pinwheel', 1.9, 1.2, PI, 1], ['pinwheel', 1.9, 2.8, PI, 1.2], ['fence', -3.1, 7.4, -3.1, 11.2], ['toadhouse', -5.3, 4.2, PI / 2 + .2, .8]] },
+    'Toll Bridge': { a: C.purple, b: C.gold, set: [['castle', 6.6, 9.4, -PI / 2 - .3, 1.05], ['boat', -3, 4.6, .5, 1], ['boat', -3.7, 7.1, 2.4, .85], ['bunting', -1.6, 14.2, 3.2, 14.2]] },
+    Molehill: { a: C.pink, b: C.green, set: [['ring', 5, 4.4], ['toadhouse', -5.4, 9.2, PI / 2 + .3, 1], ['cottage', 5.6, 9.8, -PI / 2 - .3, .95, ['#ffe9c9', C.green]]] },
+    'Double Bank': { a: C.yellow, b: C.blue, set: [['station', -4, 5.4, PI / 2 + .1, .95], ['train', 4.1, 2, .1, 1], ['signal', 1.7, 7, PI, 1], ['cottage', 1, 10.6, 2.6, .85, [C.cream, C.red]]] },
+    Cascade: { a: C.blue, b: C.orange, set: [['lighthouse', 4.4, 8.4, -PI / 2, 1], ['boat', -3.4, 9.6, 1.8, 1], ['hut', 4.6, 4.4, -PI / 2, 1, [C.sky, C.white]], ['hut', 4.5, 2.7, -PI / 2, 1, [C.pink, C.white]]] },
+    'Homeward Bound': { a: C.red, b: C.gold, set: [['castle', 4.1, 2.9, -2.5, 1], ['cottage', -4.6, 5.8, PI / 2 + .2, .95, [C.cream, C.purple]], ['windmill', -4.9, 10.8, PI / 2, .8], ['bunting', -1.2, 14.2, 4.8, 14.2]] },
     daily: { a: C.yellow, b: C.purple, set: [] }
   };
 
@@ -160,7 +170,7 @@ window.PutterGarden = function (THREE, S, E) {
   };
 
   // ---------- the course ----------
-  const near = (a, b) => abs(a - b) < 1e-3;
+  const near = (a, b) => abs(a - b) < 1e-3, surfIn = (H, x, z) => H.P.some((p) => x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1);
   const wallDist = (H, x, z) => { let d = 9; for (const w of H.W) { const ex = w.bx - w.ax, ez = w.bz - w.az, u = clamp(((x - w.ax) * ex + (z - w.az) * ez) / (ex * ex + ez * ez || 1), 0, 1), q = hypot(x - w.ax - ex * u, z - w.az - ez * u) - .05; if (q < d) d = q; } for (const b of H.B) { const q = hypot(x - b.x, z - b.z) - b.r * .8; if (q < d) d = q; } return d; };
   // a flat patch over a grid of lines, colours from shade(x, z), leaving out the squares skip(x, z) says are not felt. s: metres to one picture
   function sheet(xs, zs, y, col, shade, skip, mat, s) {
@@ -179,7 +189,7 @@ window.PutterGarden = function (THREE, S, E) {
   function course(H, th, G) {
     const felt = [], sand = [], pond = [], water = [], paint = [], wallQ = [], ovs = H.P.filter((p) => p.ov), step = low ? .22 : .12, CX = H.cup[0], CZ = H.cup[1], CS = .23;
     const green = (x, z, h) => { const stripe = (floor((z + 40) / .5) & 1) ? 1.045 : .955, d = wallDist(H, x, z); return stripe * lerp(.52, 1, smooth(-.02, .17, d)) * (1 + .05 * h); };
-    const chevron = (x, y, z, dx, dz, w, col) => { const l = lin(col), q = { P: [], N: [], K: [], U: [], I: [] }, t = .075, sx = -dz, sz = dx; for (const s of [-1, 1]) { const v = q.P.length / 3; for (const [a, b] of [[0, 0], [s * w, -w * .62], [s * w, -w * .62 - t * 1.25], [0, -t * 1.25]]) { const X = x + sx * a + dx * b, Z = z + sz * a + dz * b; q.P.push(X, y(X, Z) + .0025, Z); q.N.push(0, 1, 0); q.K.push(...l); q.U.push(0, 0); } if (s * 1 > 0) q.I.push(v, v + 1, v + 2, v, v + 2, v + 3); else q.I.push(v, v + 2, v + 1, v, v + 3, v + 2); } paint.push(q); };
+    const chevron = (x, y, z, dx, dz, w, col) => { const l = lin(col), q = { P: [], N: [], K: [], U: [], I: [] }, t = .075, sx = -dz, sz = dx; for (const s of [-1, 1]) { const v = q.P.length / 3; for (const [a, b] of [[0, 0], [s * w, -w * .62], [s * w, -w * .62 - t * 1.25], [0, -t * 1.25]]) { const X = x + sx * a + dx * b, Z = z + sz * a + dz * b; q.P.push(X, y(X, Z) + .0025, Z); q.N.push(0, 1, 0); q.K.push(...l); q.U.push(0, 0); } if (s < 0) q.I.push(v, v + 1, v + 2, v, v + 2, v + 3); else q.I.push(v, v + 2, v + 1, v, v + 3, v + 2); } paint.push(q); };
     const quad = (list, p, k, n, uv) => { const q = { P: [], N: [], K: [], U: [], I: [0, 1, 2, 0, 2, 3] }; p.forEach((a, i) => { q.P.push(...a); q.N.push(...n); q.K.push(k[i], k[i], k[i]); q.U.push(...uv[i]); }); list.push(q); };
     for (const p of H.P) {
       if (p.ov) continue; const y = (x, z) => pieceTop(p, x, z);
@@ -231,7 +241,7 @@ window.PutterGarden = function (THREE, S, E) {
     const cap = (() => { const w = .05, h = .034, r = .024, n = low ? 1 : 3, o = []; for (const [sx, sy, a] of [[1, -1, -PI / 2], [1, 1, 0], [-1, 1, PI / 2], [-1, -1, PI]]) for (let i = 0; i <= n; i++) { const t = a + i / n * PI / 2; o.push([sx * (w - r) + cos(t) * r, sy * (h - r) + sin(t) * r, cos(t), sin(t)]); } return o; })();
     const board = S.barSec(.078, .2, .008), posts = new Map();
     for (const w of H.W) {
-      const L = hypot(w.bx - w.ax, w.bz - w.az); if (L < .01) continue; const n = max(1, Math.round(L / .6)), sd = [-(w.bz - w.az) / L, 0, (w.bx - w.ax) / L], at = (t, d) => [lerp(w.ax, w.bx, t), lerp(w.ya, w.yb, t) + d, lerp(w.az, w.bz, t)], fy = min(w.ya, w.yb) - RAIL_H;
+      const L = hypot(w.bx - w.ax, w.bz - w.az); if (L < .01 || w.hid) continue; const n = max(1, Math.round(L / .6)), sd = [-(w.bz - w.az) / L, 0, (w.bx - w.ax) / L], at = (t, d) => [lerp(w.ax, w.bx, t), lerp(w.ya, w.yb, t) + d, lerp(w.az, w.bz, t)], fy = min(w.ya, w.yb) - RAIL_H;
       for (let i = 0; i < n; i++) { const g0 = .003 / L; add(mix(th.a, i % 2 ? '#ffffff' : '#000000', i % 2 ? .1 : .03), (g) => S.sweep(g, [at(i / n + g0, -.155), at((i + 1) / n - g0, -.155)], board, { side: sd }), { y0: fy - .07, k: .3 }); }
       add(mix(th.a, '#2a2030', .45), (g) => S.sweep(g, [at(0, -.155), at(1, -.155)], S.barSec(.066, .19, .004), { side: sd }), { y0: fy - .07, k: .3 });   // behind the gaps between the boards
       add(C.cream, (g) => S.sweep(g, [at(0, -.034), at(1, -.034)], cap, { side: sd }), { k: 0, r: .36 });
@@ -240,8 +250,18 @@ window.PutterGarden = function (THREE, S, E) {
     for (const [x, z, y] of posts.values()) { lathe(C.cream, [[.056, GY - .02 - y], [.058, -.23], [.052, -.2], [.052, -.02], [.06, 0], [.056, .016], [.024, .024]], 14, x, y, z, { r: .36 }); ball(th.b, .05, x, y + .058, z, 14, { k: 0, r: .3 }); }
     // ---- loops
     for (const L of H.L) { loop(L); for (let i = 0; i < 3; i++) chevron(L.x - L.dx * (.42 + i * .42), (x, z) => surfAt(H, x, z), L.z - L.dz * (.42 + i * .42), L.dx, L.dz, .17, '#ffe08a'); }
+    // ---- a slanted rail cuts off a corner: a flower bed in the part no ball can reach
+    for (const w of H.W) if (!near(w.ax, w.bx) && !near(w.az, w.bz)) {
+      const q = [[w.ax, w.bz], [w.bx, w.az]].find(([x, z]) => H.P.some((p) => (near(x, p.x0) || near(x, p.x1)) && (near(z, p.z0) || near(z, p.z1))) && !surfIn(H, x + (x - (w.ax + w.bx) / 2) * .2, z + (z - (w.az + w.bz) / 2) * .2)); if (!q) continue;
+      const h = w.ya - RAIL_H, at = (a, b) => [q[0] + (w.ax - q[0]) * a + (w.bx - q[0]) * b, q[1] + (w.az - q[1]) * a + (w.bz - q[1]) * b], out = [q, [w.ax, w.az], [w.bx, w.bz]], turnW = (out[1][0] - out[0][0]) * (out[2][1] - out[0][1]) - (out[1][1] - out[0][1]) * (out[2][0] - out[0][0]) > 0;
+      add(C.soil, (g) => { const v = (turnW ? [out[0], out[2], out[1]] : out).map((p) => g.v(p[0], h + .03, p[1], 0, 1, 0)); g.t(v[0], v[1], v[2]); }, { k: 0, r: 1 }); const r = seeded(9);
+      [[.28, .28, 1.3, C.red], [.14, .52, .95, C.orange], [.55, .13, 1.05, C.pink]].forEach(([a, b, s, c]) => { const [x, z] = at(a, b); stand(x, h + .02, z, r() * 6, s, () => mushroom(c)); });
+      for (const [a, b] of [[.12, .2], [.3, .1], [.12, .36], [.42, .26], [.24, .46], [.1, .1]]) { const [x, z] = at(a, b); puff([C.leaf, C.leaf3][floor(r() * 2)], .075 + r() * .03, x, h + .07, z, r); }
+    }
+    // ---- pipes: a bright tube from a dark mouth, over the rail, to the far end
+    H.T.forEach((t, i) => pipeRun(t, [C.green, C.orange, C.blue][(i + (H.T.length === 1 ? 1 : 0)) % 3]));
     // ---- the tracks the gates run on
-    for (const m of H.M) if (m.k === 'slide') { const half = m.amp + (m.ax ? m.w : m.l) / 2, wd = (m.ax ? m.l : m.w) / 2 - .06; for (const s of [-1, 1]) { const a = m.ax ? [m.x - half, m.z + s * wd] : [m.x + s * wd, m.z - half], b = m.ax ? [m.x + half, m.z + s * wd] : [m.x + s * wd, m.z + half]; box(C.iron, min(a[0], b[0]) - (m.ax ? 0 : .009), m.y0 - .01, min(a[1], b[1]) - (m.ax ? .009 : 0), max(a[0], b[0]) + (m.ax ? 0 : .009), m.y0 + .004, max(a[1], b[1]) + (m.ax ? .009 : 0), .002, { k: 0, r: .35 }); }
+    for (const m of H.M) if (m.k === 'mill') continue; else if (m.k === 'slide') { const half = m.amp + (m.ax ? m.w : m.l) / 2, wd = (m.ax ? m.l : m.w) / 2 - .06; for (const s of [-1, 1]) { const a = m.ax ? [m.x - half, m.z + s * wd] : [m.x + s * wd, m.z - half], b = m.ax ? [m.x + half, m.z + s * wd] : [m.x + s * wd, m.z + half]; box(C.iron, min(a[0], b[0]) - (m.ax ? 0 : .009), m.y0 - .01, min(a[1], b[1]) - (m.ax ? .009 : 0), max(a[0], b[0]) + (m.ax ? 0 : .009), m.y0 + .004, max(a[1], b[1]) + (m.ax ? .009 : 0), .002, { k: 0, r: .35 }); }
         for (let t = -half + .05; t < half; t += .13) { const X = m.x + (m.ax ? t : 0), Z = m.z + (m.ax ? 0 : t), hw = .022, hl = wd + .045; box(C.bark, X - (m.ax ? hw : hl), m.y0 - .01, Z - (m.ax ? hl : hw), X + (m.ax ? hw : hl), m.y0 + .002, Z + (m.ax ? hl : hw), .001, { k: 0, r: .9 }); } }
       else lathe(C.cream, [[.21, -.004, 1], [.21, .003, 1], [.2, .006], [.1, .008]], 28, m.x, m.y0, m.z, { k: 0 });
     // ---- tee: a rubber mat with a cream line round it and two spots
@@ -254,6 +274,31 @@ window.PutterGarden = function (THREE, S, E) {
     G.add(flat(felt, MAT.felt)); if (sand.length) G.add(flat(sand, MAT.sand)); if (paint.length) G.add(flat(paint, MAT.paint)); if (wallQ.length) { const m = flat(wallQ, MAT.wall); m.castShadow = true; G.add(m); }
     if (pond.length) { G.add(flat(pond.map((p) => p.s), MAT.paint)); const m = flat(water, MAT.water); m.geometry.deleteAttribute('color'); G.add(m); }
   }
+
+  // a pipe: PR is its inside, so the ball fits. The mouth and the far end stand on the felt with their backs to a rail
+  const PR = .17;
+  function pipeRun(t, col) {
+    const o = { k: 0, r: .28 }, yM = t.y + PR, yE = t.oy + PR, end = (x, y, z, dx, dz) => stand(x + dx * .09, y, z + dz * .09, Math.atan2(-dx, -dz), 1, () => {
+      add(col, (g) => { const p = [[-PR - .02, 0, 0]], n = low ? 8 : 16; for (let i = 0; i <= n; i++) { const a = PI - i / n * PI; p.push([cos(a) * (PR + .02), PR + sin(a) * (PR + .02), 0]); } p.push([PR + .02, 0, 0]); tube(g, p, .036, low ? 6 : 10); }, o);
+      plate('#1b1826', arch(PR * 2 + .02, PR * 2 + .02), .02, 0, 0, -.03, .002, { k: 0, r: 1 }); for (const s of [-1, 1]) ball(C.gold, .03, s * (PR + .02), .012, .03, 10, { k: 0, r: .3 }); });
+    end(t.x, t.y, t.z, t.dx, t.dz); end(t.ox, t.oy, t.oz, -t.odx, -t.odz);
+    const A = [t.x + t.dx * .42, yM + .1, t.z + t.dz * .42], B = [t.ox - t.odx * .42, yE + .12, t.oz - t.odz * .42], far = hypot(A[0] - B[0], A[2] - B[2]) > 1;
+    const run = far ? [[t.x + t.dx * .12, yM, t.z + t.dz * .12], A, [lerp(A[0], B[0], .5), (A[1] + B[1]) / 2, lerp(A[2], B[2], .5)], B, [t.ox - t.odx * .12, yE, t.oz - t.odz * .12]] : [[t.x + t.dx * .12, yM, t.z + t.dz * .12], [t.x + t.dx * .28, yM + .1, t.z + t.dz * .28], [lerp(t.x, t.ox, .9) + t.dx * .04, yM - .16, lerp(t.z, t.oz, .9) + t.dz * .04], [t.ox - t.odx * .12, yE, t.oz - t.odz * .12]];
+    add(col, (g) => tube(g, curve(run, low ? 4 : 8), PR + .02, low ? 8 : 16), o);
+    if (far) for (const k of [.12, .5, .88]) { const x = lerp(A[0], B[0], k), z = lerp(A[2], B[2], k), y = lerp(A[1], B[1], k); rod(C.white, [x, GY, z], [x, y - PR, z], .035, 8, { r: .4 }); add(C.gold, (g) => { const a = Math.atan2(B[0] - A[0], B[2] - A[2]), p = []; for (let i = 0; i < 16; i++) { const q = i / 16 * TAU, r = PR + .03; p.push([x + cos(a) * cos(q) * r, y + sin(q) * r, z - sin(a) * cos(q) * r]); } tube(g, p, .022, 6, { closed: true }); }, o); }
+  }
+  // the windmill across the lane: a house with a doorway (its walls are millWalls in index.html) and a tower. DOOR half is .31, the sails turn at z = 0
+  function millHouse(th) {
+    const w = .31, W = .87, z0 = .12, z1 = .86, h = .92, o = { r: .6 }; for (const s of [-1, 1]) { box(C.cream, min(s * w, s * W), -.02, z0, max(s * w, s * W), h, z1, .02, o); box(C.stone, min(s * (w + .02), s * (W + .02)), -.02, z0 - .02, max(s * (w + .02), s * (W + .02)), .1, z1 + .02, .02, DULL); }
+    box(C.cream, -w - .01, .5, z0, w + .01, h, z1, .01, o); box('#4a3b3a', -w, .46, z0 + .02, w, .5, z1 - .02, .004, DULL);
+    for (const z of [z0 - .02, z1 - .01]) { for (const s of [-1, 1]) box(th.b, min(s * w, s * (w + .07)), 0, z, max(s * w, s * (w + .07)), .54, z + .03, .008, { r: .4 }); box(th.b, -w - .1, .5, z, w + .1, .58, z + .035, .01, { r: .4 }); }
+    box(mix(th.a, '#203040', .1), -W - .06, h - .01, z0 - .06, W + .06, h + .07, z1 + .06, .03, { r: .5 });
+    lathe(C.white, [[.42, h + .05], [.38, 1.15], [.3, 1.72], [.32, 1.76], [.2, 1.78]], low ? 12 : 20, 0, 0, .56, o); lathe(th.b, [[.36, 1.72], [.38, 1.78], [.34, 1.92], [.22, 2.06], [.07, 2.14], [0, 2.15]], low ? 12 : 20, 0, 0, .56, { r: .4 }); ball(C.gold, .04, 0, 2.18, .56, 10, SHINY);
+    for (const s of [-1, 1]) stand(s * .6, .7, z0 - .002, PI, 1, () => { plate(C.white, disc(.1, 18), .02, 0, 0, 0, .004, o); plate(C.glass, disc(.074, 18), .024, 0, 0, 0, .003, { r: .1 }); });
+    rod(C.wood, [0, 1.15, .3], [0, 1.15, -.03], .04, 10); ball(C.gold, .07, 0, 1.15, -.03, 14, SHINY, .9);
+  }
+  // its four sails, hanging down and across; the bottom one is as wide as the piece that blocks the door (.11 each side)
+  function millSails(th) { for (let i = 0; i < 4; i++) stand(0, 0, 0, 0, 1, () => { const st = parts.length; box(C.wood, -.02, -1.09, -.012, .02, -.03, .016, .004); for (let j = 0; j < 5; j++) box(C.white, -.11, -.46 - j * .15, -.008, .11, -.34 - j * .15, .004, .003, { k: 0 }); box(th.b, -.11, -1.1, -.012, .11, -1.04, .012, .004, { k: 0, r: .4 }); for (const s of [-1, 1]) box(th.b, s * .11 - .008, -1.08, -.01, s * .11 + .008, -.32, .006, .003, { k: 0, r: .4 }); for (const p of parts.slice(st)) p.g.move(0, { rz: i * PI / 2 }); }); }
 
   // the loop: a channel with a red lip each side, held up by a painted frame that stands on the grass
   function loop(L) {
@@ -496,6 +541,8 @@ window.PutterGarden = function (THREE, S, E) {
       let mv = null; stand(x, GY, z, ry || 0, s || 1, () => { mv = TOWN[k](ex); }); busy.push([x, z, (SIZE[k] || 1) * (s || 1)]);
       if (mv && mv.sails) { const m = alone(mv.make), q = mv.sails, c = cos(ry || 0), n = sin(ry || 0); const g = new THREE.Group(); g.position.set(x + (q[0] * c + q[2] * n) * s, GY + q[1] * s, z + (q[2] * c - q[0] * n) * s); g.rotation.y = ry; g.scale.setScalar(s); g.add(m); G.add(g); spin.push([m, k === 'pinwheel' ? 2.2 : .55]); }
     }
+    for (const m of H.M) if (m.k === 'mill') stand(m.x, m.y0, m.z, 0, 1, () => millHouse(th));
+    for (const t of H.T) for (let k = 0; k <= 1; k += .125) busy.push([lerp(t.x + t.dx * .4, t.ox - t.odx * .4, k), lerp(t.z + t.dz * .4, t.oz - t.odz * .4, k), .3]);
     // the board by the tee, and the stepping stones from behind it, up the left side, to past the flag
     const bz = H.tee[1] - .55; let west = 9; for (const p of H.P) if (bz >= p.z0 - .5 && bz <= p.z1 + .5) west = min(west, p.x0); const sx = west - .6; G.add(board(H, number, th, sx, bz + .1)); busy.push([sx, bz + .1, .45]);
     const edge = (z) => { let e = 9; for (const p of H.P) if (z > p.z0 - .9 && z < p.z1 + .9) e = min(e, p.x0); return e; }, pathX = (z) => { let s = 0, n = 0; for (let q = -1.6; q <= 1.6; q += .4) { const e = edge(clamp(z + q, H.bz0, H.bz1)); if (e < 9) { s += e; n++; } } return (n ? s / n : 0) - 1.45; };
@@ -521,6 +568,7 @@ window.PutterGarden = function (THREE, S, E) {
     for (const q of H.B) { const g = new THREE.Group(); g.position.set(q.x, q.y, q.z); const post = new THREE.Mesh(toadstool(q.r), bumpMat()); post.castShadow = post.receiveShadow = true; g.add(post); G.add(g); bumps.push({ q, g, post }); tidy.push(post.material); }
     for (const m of H.M) {
       const g = new THREE.Group(); if (m.k === 'slide') { const len = m.ax ? m.w : m.l, wd = m.ax ? m.l : m.w, e = alone(() => engine(len, wd, th.b === C.gold ? C.blue : th.b, C.red), 0), t = new THREE.Group(); t.rotation.y = m.ax ? 0 : -PI / 2; t.add(e); const wg = alone(() => wheels(wd, C.red)).geometry; for (const x of [-len * .27, len * .27]) { const w = new THREE.Mesh(wg, MAT.solid); w.position.set(x, .07, 0); w.castShadow = true; t.add(w); wheelsets.push({ w, g, ax: m.ax }); } g.add(t); g.position.y = m.y0; }
+      else if (m.k === 'mill') { g.add(alone(() => millSails(th), -9, MAT.town)); g.position.set(m.x, m.y0 + 1.15, m.z); }
       else { const s = alone(() => spinner(m, th)); g.add(s); g.position.set(m.x, m.y0, m.z); } G.add(g); movers.push({ m, mesh: g });
     }
     G.traverse((o) => { if (o.userData.tex) tidy.push(o.userData.tex, o.material); });

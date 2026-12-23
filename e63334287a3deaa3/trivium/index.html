@@ -192,7 +192,7 @@ footer a{color:var(--ink-2)}
 .answers.done .ans{opacity:.32}
 .answers.done .ans.right{opacity:1;box-shadow:0 0 0 3px var(--ok),inset 0 -4px 0 rgba(0,0,0,.22)}
 .answers.done .ans.picked{opacity:.85}
-.answers.done .ans.picked.wrong{box-shadow:0 0 0 3px #fff,inset 0 -4px 0 rgba(0,0,0,.22)}
+.answers.done .ans.picked.wrong{opacity:1;background:var(--no-bg);box-shadow:0 0 0 3px var(--no),inset 0 -4px 0 rgba(0,0,0,.22)}
 .ans .mark{flex:none;font-size:20px}
 .answers.locked .ans:not(.picked){opacity:.4}
 .answers.locked .ans.picked{box-shadow:0 0 0 3px #fff,inset 0 -4px 0 rgba(0,0,0,.22)}
@@ -307,6 +307,7 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="trivium" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="trivium" data-name="Trivium" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/adrefresh.js" defer></script>
 </head>
 <body>

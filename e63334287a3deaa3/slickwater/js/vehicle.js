@@ -177,10 +177,19 @@
   // =====================================================================================================
   // set-up
   // =====================================================================================================
-  /* Smoke from a damaged car: one InstancedMesh of little grey lumps, reused in turn. */
+  /* Smoke from a damaged car: one InstancedMesh of soft round puffs that face the camera (two triangles each), reused in turn;
+     the instance colour's red channel carries how solid a puff still is. */
   const PUFFS = 36, puff = { mesh: null, next: 0, live: 0, x: new Float32Array(PUFFS), y: new Float32Array(PUFFS), z: new Float32Array(PUFFS), age: new Float32Array(PUFFS).fill(9), s: new Float32Array(PUFFS) };
   function smokeInit() {
-    const m = puff.mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), SW.R.mat('steel', { transparent: true, opacity: 0.42, depthWrite: false }), PUFFS);
+    const N = 32, px = new Uint8Array(N * N * 4);                       // white, solid in the middle and gone at the rim, a little ragged so it does not read as a disc
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const u = (i + 0.5) / N * 2 - 1, v = (j + 0.5) / N * 2 - 1, a = Math.atan2(v, u), d = Math.sqrt(u * u + v * v) * (1.08 + 0.09 * Math.sin(a * 3 + 1) + 0.07 * Math.sin(a * 5)), e = SW.sat(1 - d), o = (j * N + i) * 4;
+      px[o] = px[o + 1] = px[o + 2] = 255; px[o + 3] = Math.round(255 * e * e * (3 - 2 * e));
+    }
+    const tex = new THREE.DataTexture(px, N, N, THREE.RGBAFormat); tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, color: SW.lin(SW.PAL.steel, 0.55), transparent: true, opacity: 0.85, depthWrite: false });
+    mat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.a *= vColor.r;'); };
+    const m = puff.mesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), mat, PUFFS); m.setColorAt(0, WHITE);
     m.frustumCulled = false; m.castShadow = false; m.receiveShadow = false; m.renderOrder = 3; m.visible = false;
     for (let i = 0; i < PUFFS; i++) m.setMatrixAt(i, ZERO);
     SW.R.scene.add(m);
@@ -191,17 +200,17 @@
       const v = list[i]; if (v.health >= TV.smokeAt || !v.mesh) continue;
       v.smokeT = (v.smokeT || 0) + dt * TV.smokeRate * (0.35 + 0.65 * (1 - v.health / TV.smokeAt)); if (v.smokeT < 1) continue; v.smokeT = 0;
       const k = p.next; p.next = (k + 1) % PUFFS; const f = v.length * 0.36, w = (k % 5 - 2) * 0.12;
-      p.x[k] = v.ix + Math.sin(v.iyaw) * f + Math.cos(v.iyaw) * w; p.z[k] = v.iz + Math.cos(v.iyaw) * f - Math.sin(v.iyaw) * w; p.y[k] = 1.05; p.age[k] = 0; p.s[k] = 0.22 + (k % 3) * 0.06;
+      p.x[k] = v.ix + Math.sin(v.iyaw) * f + Math.cos(v.iyaw) * w; p.z[k] = v.iz + Math.cos(v.iyaw) * f - Math.sin(v.iyaw) * w; p.y[k] = 1.05 + v.iup; p.age[k] = 0; p.s[k] = 0.22 + (k % 3) * 0.06;
     }
-    q1.identity();
+    q1.copy(SW.R.camera.quaternion); const c = p.mesh.instanceColor;
     for (let k = 0; k < PUFFS; k++) {
       if (p.age[k] >= TV.smokeLife) continue;
       p.age[k] += dt; const t = p.age[k] / TV.smokeLife; live++;
       if (t >= 1) { p.age[k] = 9; p.mesh.setMatrixAt(k, ZERO); continue; }
-      p.y[k] += dt * 1.5; const s = p.s[k] * (0.5 + 2.4 * t) * (t > 0.7 ? (1 - t) / 0.3 : 1);
+      p.y[k] += dt * 1.5; const s = p.s[k] * (1 + 3.2 * t); c.array[k * 3] = Math.min(1, t * 8) * (1 - t);
       v3a.set(p.x[k], p.y[k], p.z[k]); v3b.set(s, s, s); m4.compose(v3a, q1, v3b); p.mesh.setMatrixAt(k, m4);
     }
-    if (live || p.live) p.mesh.instanceMatrix.needsUpdate = true;
+    if (live || p.live) p.mesh.instanceMatrix.needsUpdate = c.needsUpdate = true;
     p.live = live; p.mesh.visible = live > 0;
   }
 
@@ -284,6 +293,7 @@
       driver: driver, sim: sim, mesh: takeMesh(spec.id), radius: spec.radius, length: spec.length, width: spec.width, height: spec.height, mass: spec.mass,
       health: 100, siren: false, near: null, rim: WHITE, parked: sim === 'parked', owner: opts.owner || null, colour: colour, removed: false, bumped: 0, bumpedAt: -99,
       // private
+      up: 0, vy: 0, tilt: 0, air: null, on: null, off: null, pup: 0, cup: 0, iup: 0,      // height: only finds.js changes it (SW.jumps)
       yawRate: 0, steerSm: 0, steerAng: 0, braking: false, slip: 0, crashT: -99, pedT: -99, ped: null,
       slot: freeSlots.length ? freeSlots.pop() : -1, spin: 0, roll: 0, pitch: 0, ax: 0, ay: 0, lampState: -1,
       px: num(x), pz: num(z), pyaw: yaw, cx: num(x), cz: num(z), cyaw: yaw, lastSpeed: 0, lastYaw: yaw
@@ -454,7 +464,7 @@
 
   /* Push the car's three circles out of the city, then take the bounce along the deepest contact. */
   function walls(v, dt) {
-    const s = v.spec, C = SW.city; let deep = 0, nx = 0, nz = 0, off = 0, dyaw = 0;
+    const s = v.spec, C = SW.city, J = SW.jumps; if (J) J.open(v); let deep = 0, nx = 0, nz = 0, off = 0, dyaw = 0;
     for (let pass = 0; pass < 4; pass++) {
       const fx = Math.sin(v.yaw), fz = Math.cos(v.yaw); let any = false;
       for (let k = 0; k < 3; k++) {
@@ -468,6 +478,7 @@
       if (!any) break;
       if (pass === 0) v.yaw += SW.clamp(dyaw * TV.wallTurn, -0.05, 0.05);     // a hit at one end turns the car along the wall
     }
+    if (J) J.open(null);
     if (deep <= 0) return;
     const vn = v.vel.x * nx + v.vel.z * nz;
     if (vn < 0) {
@@ -487,6 +498,7 @@
 
   /* a is 'full'. b is anything. */
   function collide(a, b) {
+    if (a.up - b.up > b.height || b.up - a.up > a.height) return;             // one is over the other's roof
     const sa = a.spec, sb = b.spec, afx = Math.sin(a.yaw), afz = Math.cos(a.yaw), bfx = Math.sin(b.yaw), bfz = Math.cos(b.yaw), rr = sa.rad + sb.rad;
     let best = 0, nx = 0, nz = 0, oa = 0, ob = 0;
     for (let i = 0; i < 3; i++) {
@@ -529,7 +541,7 @@
   }
 
   function people(v) {
-    const sp = Math.sqrt(v.vel.x * v.vel.x + v.vel.z * v.vel.z); if (sp < TV.pedMin) return;
+    const sp = Math.sqrt(v.vel.x * v.vel.x + v.vel.z * v.vel.z); if (sp < TV.pedMin || v.up > 1.8) return;
     pedBuf.length = 0;
     const got = SW.peds.nearby(v.pos.x, v.pos.z, v.radius + TV.pedR, pedBuf);
     const arr = got && typeof got === 'object' && got.length !== undefined ? got : pedBuf, n = typeof got === 'number' ? got : arr.length;
@@ -562,7 +574,7 @@
       if (v.sim === 'full') {
         if (v !== pv) { if (full >= cap) { if (v.driver === null) park(v); else { v.sim = 'rail'; v.lastSpeed = v.speed; v.lastYaw = v.yaw; SW.emit('veh:sim', v, 'rail'); } continue; } full++; }   // over budget: back on its rail
         const x0 = v.pos.x, z0 = v.pos.z, y0 = v.yaw;
-        drive(v, dt);
+        if (!(v.air && SW.jumps.fly(v, dt))) drive(v, dt);
         if (!(v.pos.x === v.pos.x && v.pos.z === v.pos.z && v.yaw === v.yaw && v.vel.x === v.vel.x && v.vel.z === v.vel.z)) { v.pos.x = x0; v.pos.z = z0; v.yaw = y0 === y0 ? y0 : 0; v.vel.set(0, 0, 0); v.yawRate = 0; v.steerSm = 0; v.speed = 0; }
       } else if (v.sim === 'rail') {
         const sp = num(v.speed); v.vel.x = Math.sin(v.yaw) * sp; v.vel.z = Math.cos(v.yaw) * sp;
@@ -586,7 +598,7 @@
     }
     for (let i = 0; i < list.length; i++) {
       const v = list[i]; if (v.sim !== 'full') continue;
-      walls(v, dt);
+      walls(v, dt); if (SW.jumps) SW.jumps.ground(v, dt);
       if (v.driver === null && v.vel.x * v.vel.x + v.vel.z * v.vel.z < TV.stop * TV.stop) park(v);
       v.parked = false;
     }
@@ -595,7 +607,7 @@
     if (SW.peds && SW.peds.nearby) for (let i = 0; i < list.length; i++) { const v = list[i]; if (v.driver === 'player' || v.driver === 'patrol') people(v); }
 
     // ---- what the drawing interpolates between
-    for (let i = 0; i < list.length; i++) { const v = list[i]; v.px = v.cx; v.pz = v.cz; v.pyaw = v.cyaw; v.cx = v.pos.x; v.cz = v.pos.z; v.cyaw = v.yaw; }
+    for (let i = 0; i < list.length; i++) { const v = list[i]; v.px = v.cx; v.pz = v.cz; v.pyaw = v.cyaw; v.cx = v.pos.x; v.cz = v.pos.z; v.cyaw = v.yaw; v.pup = v.cup; v.cup = v.up; }
     if (P && P.mode === 'car' && P.vehicle && !P.vehicle.removed) { const v = P.vehicle; P.pos.x = v.pos.x; P.pos.z = v.pos.z; P.pos.y = 0; P.yaw = v.yaw; if (P.vel) { P.vel.x = v.vel.x; P.vel.y = 0; P.vel.z = v.vel.z; } }
     stepNo++;
   }
@@ -607,8 +619,8 @@
   function place(v, alpha) {
     const g = v.mesh; if (!g) return;
     const ix = v.px + (v.cx - v.px) * alpha, iz = v.pz + (v.cz - v.pz) * alpha, iy = v.pyaw + SW.angDiff(v.pyaw, v.cyaw) * alpha;
-    v.ix = ix; v.iz = iz; v.iyaw = iy;
-    g.position.set(ix, 0, iz); g.rotation.set(v.pitch, iy, v.roll); g.updateMatrix();
+    v.ix = ix; v.iz = iz; v.iyaw = iy; v.iup = v.pup + (v.cup - v.pup) * alpha;
+    g.position.set(ix, v.iup, iz); g.rotation.set(v.pitch - v.tilt, iy, v.roll); g.updateMatrix();
     if (v.slot < 0) return;
     const m = v.spec.model, base = v.slot * 4;
     for (let k = 0; k < m.lampM.length; k++) { m4.multiplyMatrices(g.matrix, m.lampM[k]); lampMesh.setMatrixAt(base + k, m4); }
@@ -656,7 +668,7 @@
     for (let k = 0; k < 4; k++) {
       const w = m.wheels[k], back = half && w.x < 0, i = M.count++;
       e1.set(back ? -v.spin : v.spin, v.iyaw - (w.front ? v.steerAng : 0) + (back ? Math.PI : 0), 0); q1.setFromEuler(e1);
-      v3a.set(v.ix + c * w.x + s * w.z, m.rw, v.iz - s * w.x + c * w.z); v3b.set(m.ww, m.rw, m.rw);
+      v3a.set(v.ix + c * w.x + s * w.z, m.rw + v.iup + (v.tilt ? w.z * Math.sin(v.tilt) : 0), v.iz - s * w.x + c * w.z); v3b.set(m.ww, m.rw, m.rw);
       m4.compose(v3a, q1, v3b); M.setMatrixAt(i, m4);
       if (T4[i] !== v.rim) { T4[i] = v.rim; M.setColorAt(i, v.rim); M.instanceColor.needsUpdate = true; }
     }
@@ -707,12 +719,13 @@
     const el = SW.clamp(el0 + cam.orbP, TV.camPitchMin, TV.camPitchMax), full = Math.sqrt(cd * cd + (chh - TV.camPivotY) * (chh - TV.camPivotY)) + cam.extra;
     const fx = Math.sin(yaw), fz = Math.cos(yaw), ce = Math.cos(el);
     // never inside a building: cast from the car to where the camera wants to be and stop short
-    let dist = full;
+    let dist = full; if (SW.jumps) SW.jumps.open(v, true);
     { const hd = full * ce, t = C.raycast(x, z, x - fx * hd, z - fz * hd); if (t < 1) dist = Math.max(0.4, t * hd - TV.camWallGap) / Math.max(ce, 0.2); }
     cam.dist = dist < cam.dist ? dist : SW.damp(cam.dist, dist, TV.camOutK, dt);
     const hd = cam.dist * ce;
     let cx = x - fx * hd, cz = z - fz * hd, cy = TV.camPivotY + cam.dist * Math.sin(el);
     tp.x = cx; tp.z = cz; if (C.resolveCircle(tp, 0.3)) { cx = tp.x; cz = tp.z; }
+    if (SW.jumps) SW.jumps.open(null); cy += v.iup;
     cy += SW.sat(1 - cam.dist / (full * 0.6)) * 1.6;                        // pulled in close: rise and look over the roof
     // look a little ahead, along the direction of travel
     cam.ahead = SW.damp(cam.ahead, frac * TV.camAhead, TV.camAheadK, dt);
@@ -721,7 +734,7 @@
     // ease in from the on-foot view
     if (cam.blend > 0.002) { cam.blend = SW.damp(cam.blend, 0, TV.camEnterK, dt); cx += (cam.fromX - cx) * cam.blend; cy += (cam.fromY - cy) * cam.blend; cz += (cam.fromZ - cz) * cam.blend; } else cam.blend = 0;
     c.position.set(cx, cy, cz);
-    v3a.set(x + cam.lx, TV.camPivotY + 0.25 + Math.max(0, s.height - 1.5) * 0.4, z + cam.lz); c.lookAt(v3a);
+    v3a.set(x + cam.lx, TV.camPivotY + 0.25 + Math.max(0, s.height - 1.5) * 0.4 + v.iup, z + cam.lz); c.lookAt(v3a);
     const fov = TC.fov + TC.fovSpeed * frac * frac; cam.fov = SW.damp(cam.fov, fov, TV.camFovK, dt);
     if (Math.abs(c.fov - cam.fov) > 0.02) { c.fov = cam.fov; c.updateProjectionMatrix(); }
     // hand-over values for the on-foot camera

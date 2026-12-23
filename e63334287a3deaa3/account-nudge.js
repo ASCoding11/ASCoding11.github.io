@@ -120,6 +120,7 @@
     'school:v1',   // Your school (school.js): the school the player picked
     'school:req',  // ...and the school they asked us to add, if theirs wasn't listed
     'school:row',  // ...and the chosen university's name and place, so it shows without loading the list
+    'school:show', // ...and the school they agreed to show on the School board, so every device says the same about it
     'lang:v1',     // English / Español (lang.js)
     'wallet:v1', 'cosmetics:v1',   // coins and the locker (wallet.js, cosmetics.js), switched off for now
     // Rumble Karts
@@ -135,6 +136,7 @@
     'boostball-marker', 'boostball-shake', 'boostball-size', 'boostball-teams', 'boostball-vol',
     // Slither Snake
     'coil:name', 'coil:best', 'coil:diff', 'coil:muted', 'coil:skin',
+    'powderflip:v1',
     // Patch Attack
     'turf:name', 'turf:look', 'turf:stats', 'turf:mode', 'turf:shape', 'turf:level', 'turf:muted', 'turf:shake', 'turf:tips',
     // Showdown
@@ -164,6 +166,8 @@
     'melon-merge:best', 'melon-merge:mute', 'melon-merge:faces',
     // Long Hunt's stars, money, rifle parts, bests and settings
     'longhunt:v1',
+    // Curb Club's goals and bests, skater and board, settings and name
+    'skate:prog', 'skate:look', 'skate:set', 'skate:name', 'drift:save', 'drift:name', 'paddock:save',
     // Rampline's garage (car, paint, pattern, rims, trail, name)
     'rampline:garage'
   ];

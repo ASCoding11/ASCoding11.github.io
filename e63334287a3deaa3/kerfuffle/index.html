@@ -185,6 +185,7 @@ body.touch .nokeys{display:none}
 }
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="kerfuffle" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="kerfuffle" data-name="Smash Dudes" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <script src="/adrefresh.js" defer></script>
 </head>
@@ -2652,7 +2653,7 @@ const Net={
     if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
     const slow=setTimeout(()=>{if(!$('netMsg').classList.contains('err'))setMsg('Still signing in…')},8000);
     try{await withTimeout((a=>new Promise(r=>{const s=a.onAuthStateChanged(()=>{s();r()})}).then(()=>a.currentUser||a.signInAnonymously()))(firebase.auth()),25000,'Signing in to the game server timed out. Check your connection, or play against the computer.')}
-    catch(err){const c=err&&err.code||'';if(/timed out/.test(err&&err.message||''))throw err;throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':'Sign-in failed: '+(err.message||c))}
+    catch(err){const c=err&&err.code||'';if(/timed out/.test(err&&err.message||''))throw err;throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':/network-request-failed/.test(c)?NET_BLOCKED:'Sign-in failed: '+(err.message||c))}
     finally{clearTimeout(slow)}
     this.uid=firebase.auth().currentUser.uid;
     // Rooms would go through the game relay if netrelay-config.js listed kf; until then they stay on Firebase.

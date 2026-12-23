@@ -18,6 +18,7 @@ window.BT_PREVIEW = true;
 })();
 </script>
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while its shop is shut (see locker.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="blacktie" data-name="Agent 00X" data-after="#btnSettings" data-at="before"></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="js/es.js"></script> <!-- the game's Spanish -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -49,13 +50,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visibl
 /* moving through a menu with a gamepad: the focused control always shows its ring */
 .padnav button:focus,.padnav select:focus,.padnav input:focus,.padnav a.btn:focus{outline:2px solid var(--gold);outline-offset:3px}
 .mcard:focus-visible,.padnav .mcard:focus{border-color:var(--gold)}
-/* ---------- loading */
-#loading{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#2a3a5a,#0d1220 70%)}
-#loading .in{width:min(420px,86vw);text-align:center}
-#loading h1{font:700 44px/1 var(--f-title);letter-spacing:.02em;margin:0 0 6px}
-#loading p{margin:0 0 18px;color:var(--ink-dim);font-size:14px}
-.lbar{height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
-#loadBar{height:100%;width:0;background:var(--gold);transition:width .3s}
 /* ---------- screens */
 .screen{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
   padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
@@ -90,6 +84,13 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 .mcard .mgoal{margin-top:auto;padding-top:8px;font:600 13px var(--f-cond);letter-spacing:.04em;color:var(--ink-dim)}
 #clock{margin:8px 0 0 24px;font:600 26px/1 var(--f-cond);font-variant-numeric:tabular-nums lining-nums} #clock small{display:block;margin-top:5px;font-size:13px;letter-spacing:.04em;color:rgba(246,241,231,.86)} body.touch #clock{font-size:21px;margin-top:6px} body.touch #clock small{font-size:12px;margin-top:3px} #clock[hidden]{display:none}
 .mcard .mdone{margin-top:6px;font:600 12px var(--f-cond);letter-spacing:.1em;color:var(--hp);text-transform:uppercase}
+/* extra goals (js/goals.js): on a mission's card and on the results; a gold tick once earned, a ring until then */
+.goals{display:block;margin:10px 0 0} .ghead{display:block;margin:0 0 5px;font:600 12px/1 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.goal{display:flex;align-items:flex-start;gap:8px;padding:2px 0;font-size:13.5px;line-height:1.35;text-align:left;color:rgba(246,241,231,.84)} .goal>span{flex:1;min-width:0}
+.goal i{flex:none;width:15px;height:15px;margin-top:2px;border:1.5px solid rgba(246,241,231,.45);border-radius:50%;font:700 10px/12px var(--f-ui);text-align:center} .goal.on i{background:var(--gold);border-color:var(--gold);color:#1d1a10}
+.mcard .goal b,.goal b{font:600 12px/1.5 var(--f-cond);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)} .mcard .goals+.mdone{margin-top:10px}
+.goal.off i{border-color:rgba(246,241,231,.7);line-height:11px} .goal.off{color:rgba(246,241,231,.72)} .goal.off b{color:rgba(246,241,231,.78)} .gbox .goal:not(.on):not(.off) b{color:var(--ink)}
+.gbox{border-top:1px solid var(--line);padding-top:12px;margin:0 0 18px}
 .set{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;align-items:center;font-size:14px}
 .set label{color:rgba(246,241,231,.82)} .set select,.set input[type=range]{width:100%;min-height:36px;background:#1b2438;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit}
 .set input[type=range]{border:0;background:transparent;padding:0;accent-color:var(--gold)} .set input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);justify-self:start}
@@ -113,6 +114,11 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 @media (max-width:1080px){ #missionList{grid-template-columns:1fr 1fr} #missions .wrap{width:min(820px,100%)} }
 @media (max-width:640px){ #missionList{grid-template-columns:1fr} #title{background:linear-gradient(0deg,rgba(10,15,28,.9),rgba(10,15,28,.72) 52%,rgba(10,15,28,0) 92%)} .card{padding:18px} .set{grid-template-columns:1fr} .set input[type=checkbox]{margin-bottom:4px} .title h1 b{font-size:92px} }
 /* phones held sideways: two columns instead of one tall one */
+@media (max-height:480px) and (orientation:landscape){   /* a phone on its side: the goals go beside the text, not under it */
+  .mcard:not(.job){grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;column-gap:26px;align-content:start} .mcard:not(.job)>*{grid-column:1} .mcard:not(.job)>.goals{grid-column:2;grid-row:1/9;margin:2px 0 0}
+  #pause .card:has(#pGoals:not([hidden])){max-width:760px!important;display:grid;grid-template-columns:1fr 1.1fr;column-gap:24px;align-items:start} #pause .card>:not(.menu,#pGoals){grid-column:1/-1} #pause .card .menu{grid-column:1;grid-row:4} #pause .card:has(#pGoals:not([hidden])) .menu .btn{padding:7px 8px} #pGoals{grid-column:2;grid-row:4;margin:0}
+  #results .card:has(#resGoals:not([hidden])){max-width:620px!important;display:grid;grid-template-columns:1fr 1.15fr;column-gap:26px} #results .card>:not(#resRows,#resGoals){grid-column:1/-1}
+}
 @media (max-height:480px){
   .screen{padding-top:12px;padding-bottom:12px} .card{padding:16px 22px} h2{font-size:26px;margin-bottom:8px} .shead{margin-bottom:10px}
   .title{inset:0;max-width:none;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;padding:0 max(32px,env(safe-area-inset-right)) 0 max(32px,env(safe-area-inset-left));left:0}
@@ -180,10 +186,10 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #nades b{position:absolute;left:-7px;top:-124px;border:7px solid transparent;border-top:0;border-bottom:9px solid #ec5544}
 /* objective: a gold diamond and the line; its hint fades, and a tick takes the diamond's place when it is done */
 #tl{position:absolute;left:var(--l);top:var(--t);width:min(400px,42vw)}
-#objective{position:relative;padding:0 0 0 24px;opacity:0;transform:translateX(-12px);transition:opacity .35s,transform .35s,padding .3s} #objective.new{padding-top:17px}
+#objective{position:relative;padding:0 0 0 24px;opacity:0;transform:translateX(-12px);transition:opacity .35s,transform .35s,padding .25s .16s} #objective.new{padding-top:17px;transition:opacity .35s,transform .35s,padding .2s}
 #objective.on{opacity:1;transform:none}
-#objective small{position:absolute;left:24px;top:0;font:600 12px/1 var(--f-cond);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .3s}
-#objective b{display:block;font:600 19px/1.25 var(--f-ui);transition:opacity .5s,color .2s} #objective.new small{opacity:1}
+#objective small{position:absolute;left:24px;top:0;font:600 12px/1 var(--f-cond);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .14s}
+#objective b{display:block;font:600 19px/1.25 var(--f-ui);transition:opacity .5s,color .2s} #objective.new small{opacity:1;transition:opacity .25s .15s}
 #objective b::before{content:'';float:left;margin:8px 0 0 -21px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 1px rgba(8,12,22,.7)}
 #objective span{display:block;margin-top:4px;font-size:14.5px;line-height:1.4;color:rgba(246,241,231,.92);transition:opacity .6s}
 #objective.calm span{opacity:0} #objective.calm b{opacity:.86}
@@ -306,6 +312,24 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 </style>
 </head>
 <body>
+<script src="../loadscreen.js"></script> <!-- the loading screen (how to use it: at the top of that file) -->
+<script>
+if (!window.BT_LOCKED) LoadScreen.open({
+  game: 'blacktie', name: 'Agent 00X', line: 'The Amalfi coast is lovely this time of year.', look: 'card',
+  art: 'load.webp', spot: '72% 60%', spotUp: '68% 80%',
+  tiny: 'data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoYAA8APxFysFAsJqSisAgBgCIJQBdmUGZjAtxesioFqdwAAP4ldtq07yhFWm3Uiezmw9F4x3FbjSA7Jt+MHnBrVt4q21pJE+SpLIm4L7Acn/MjER1IWFJeRT//yDZj1ncOICqnRymJOfTjb9lOfoAA',
+  kb: 9700, say: 'Loading people and places', steps: 2,
+  keys: [['W A S D', 'Move. Tap W twice to sprint'], ['Right_click', 'Aim'], ['Left_click', 'Fire, or strike'], ['Space', 'Jump, vault, climb'], ['Ctrl', 'Sneak'], ['Q', 'Take cover'], ['E', 'Use, pick up']],
+  touch: [['Left thumb', 'Move'], ['Right thumb', 'Drag to look'], ['Small map', 'Tap for the whole one'], ['The gun', 'Tap to see all you carry']],
+  tips: ['Come up behind a guard who has not seen you and you can take them down quietly.', 'In cover, you can lean out to aim, or fire without looking.', 'A quick tap of the aim button keeps you aiming until the next one.', 'A silenced shot puts down a guard who has not noticed you.'],
+  css: '#ls{--ls-bg:#14213a;--ls-card:#f4efe4;--ls-card-ink:#1d2230;--ls-dim:rgba(29,34,48,.76);--ls-hot:#b8902f;--ls-track:rgba(29,34,48,.16);--ls-big:"Cormorant Garamond",Georgia,serif;--ls-text:Barlow,system-ui,sans-serif;--ls-size:clamp(52px,6.2vw,92px);--ls-key:#fffdf7;--ls-key-ink:#1d2230;--ls-key-line:rgba(29,34,48,.28);--ls-r:7px;--ls-bar-r:3px}#ls .ls-name{font-variant-numeric:lining-nums;letter-spacing:-.01em}',
+  es: { 'The Amalfi coast is lovely this time of year.': 'La costa de Amalfi está preciosa en esta época.', 'Move. Tap W twice to sprint': 'Moverte. W dos veces: correr', 'Aim': 'Apuntar', 'Fire, or strike': 'Disparar o golpear', 'Jump, vault, climb': 'Saltar, trepar',
+    'Sneak': 'Ir con sigilo', 'Take cover': 'Cubrirte', 'Use, pick up': 'Usar, recoger', 'Left thumb': 'Pulgar izquierdo', 'Right thumb': 'Pulgar derecho', 'Move': 'Moverte', 'Drag to look': 'Arrastra para mirar',
+    'Small map': 'Mapa pequeño', 'Tap for the whole one': 'Tócalo para verlo entero', 'The gun': 'El arma', 'Tap to see all you carry': 'Tócala para ver todo lo que llevas', 'Setting the scene': 'Preparando la escena',
+    'Come up behind a guard who has not seen you and you can take them down quietly.': 'Acércate por detrás a un guardia que no te haya visto y podrás derribarlo en silencio.', 'In cover, you can lean out to aim, or fire without looking.': 'A cubierto puedes asomarte para apuntar o disparar sin mirar.',
+    'A quick tap of the aim button keeps you aiming until the next one.': 'Un toque rápido al botón de apuntar te deja apuntando hasta el siguiente.', 'A silenced shot puts down a guard who has not noticed you.': 'Un tiro con silenciador derriba a un guardia que no te ha notado.' }
+});
+</script>
 <canvas id="view"></canvas>
 <div id="hud" data-noi18n hidden>
   <div id="hurt"></div>
@@ -347,7 +371,6 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 <div id="fps" hidden></div>
 
 <div id="btLocked" style="display:none;position:fixed;inset:0;z-index:99;place-items:center;background:#0d1220;color:#f6f1e7;font:600 18px system-ui,sans-serif;text-align:center;padding:24px"><div>Not available yet.<br><a href="/" style="color:#e8c46a;font-weight:500;font-size:15px">Back to the site</a></div></div>
-<div id="loading"><div class="in"><h1>Agent 00X</h1><p id="loadText">Loading</p><div class="lbar"><div id="loadBar"></div></div></div></div>
 
 <div class="screen" id="note" hidden><div class="card">
   <h2>Before you play</h2>
@@ -378,7 +401,7 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 </div>
 
 <div class="screen" id="pause" hidden><div class="card">
-  <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div>
+  <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div><div id="pGoals" class="gbox" hidden></div>
   <div class="menu">
     <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button>
     <button class="btn" id="pMap">Map</button>
@@ -387,7 +410,7 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 </div></div>
 
 <div class="screen" id="results" hidden><div class="card" style="max-width:420px">
-  <div id="resTitle"></div><div id="resName"></div><div id="resRows"></div>
+  <div id="resTitle"></div><div id="resName"></div><div id="resRows"></div><div id="resGoals" class="gbox" hidden></div>
   <div class="row"><button class="btn primary" id="resNext">Next mission</button><button class="btn" id="resRetry">Retry</button><button class="btn" id="resMenu">Title</button></div>
 </div></div>
 
@@ -398,8 +421,8 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
     <label for="sQ">Graphics</label><select id="sQ" name="quality"><option value="low">Low (Chromebooks, phones)</option><option value="medium">Medium</option><option value="high">High</option></select>
     <div class="note" id="qNote" hidden>The new graphics setting is applied when you press Done: the page reloads.</div>
     <label for="sD">Difficulty</label><select id="sD" name="difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
-    <label for="sT">Aim assist</label><select id="sT" name="targeting"><option value="assistFull">Full: locks on and follows</option><option value="assistPartial">Partial: snaps on, then lets go</option><option value="freeAssist">Light: slows over a target</option><option value="free">Off</option></select>
-    <div class="note">All but Off also help when you fire without aiming: shots near a guard go to them and the view drifts onto them. Flick the view while locked on to switch target.</div>
+    <label for="sT">Aim assist</label><select id="sT" name="targeting"><option value="assistFull">Full</option><option value="assistPartial">Partial</option><option value="freeAssist">Light</option><option value="free">Off</option></select>
+    <div class="note" id="aaNote"></div>
     <label for="sS">Look speed</label><input id="sS" type="range" name="sens" min="0.3" max="2.5" step="0.05">
     <label for="sA">Look speed while aiming</label><input id="sA" type="range" name="aimSens" min="0.3" max="2" step="0.05">
     <label for="sI">Invert look up and down</label><input id="sI" type="checkbox" name="invertY">
@@ -474,10 +497,10 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 <script>
 /* the game's scripts, in order (dynamic scripts with async=false run in insertion order) */
 (function () {
-  if (window.BT_LOCKED) { document.getElementById('btLocked').style.display = 'grid'; document.getElementById('loading').hidden = true; return; }
+  if (window.BT_LOCKED) { document.getElementById('btLocked').style.display = 'grid'; return; }
   if (window.matchMedia && matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
-  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/render.js', 'js/tex.js', 'js/world.js', 'js/build.js', 'js/maptex.js', 'js/mapkit.js', 'js/sea.js',
-    'js/maps/amalfi.js', 'js/anim.js', 'js/chars.js', 'js/ragdoll.js', 'js/gunmodels.js', 'js/weapons.js', 'js/items.js', 'js/vehicles.js', 'js/traffic.js', 'js/heli.js', 'js/fx.js', 'js/combat.js', 'js/player.js', 'js/camera.js', 'js/ai.js', 'js/hud.js', 'js/map.js', 'js/missions.js', 'js/jobs.js', 'js/main.js',
+  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/render.js', 'js/sky.js', 'js/tex.js', 'js/world.js', 'js/build.js', 'js/scans.js', 'js/maptex.js', 'js/landmat.js', 'js/openings.js', 'js/flora.js', 'js/rocks.js', 'js/cars.js', 'js/craft.js', 'js/mapkit.js', 'js/houses.js', 'js/landmarks.js', 'js/rooms.js', 'js/roads.js', 'js/sea.js',
+    'js/far.js', 'js/maps/amalfi.js', 'js/anim.js', 'js/chars.js', 'js/ragdoll.js', 'js/gunmodels.js', 'js/weapons.js', 'js/items.js', 'js/vehicles.js', 'js/traffic.js', 'js/heli.js', 'js/fx.js', 'js/combat.js', 'js/player.js', 'js/camera.js', 'js/ai.js', 'js/hud.js', 'js/map.js', 'js/missions.js', 'js/jobs.js', 'js/goals.js', 'js/main.js',
     '../shop/catalog/blacktie.js', '../lockerkit.js', 'locker.js'];   // the looks (README, Agent 00X's Locker)
   if (!/[?&]test\b/.test(location.search)) L.unshift('/e63334287a3deaa3/stats.js');
   L.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; if (/stats\.js$/.test(src)) { s.setAttribute('data-game', 'blacktie'); s.setAttribute('data-board', 'off'); }   // (play time only: no boards here, so no Ranked switch)

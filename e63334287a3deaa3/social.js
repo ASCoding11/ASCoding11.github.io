@@ -229,7 +229,6 @@
     { k: 'ss', n: 'Slipstream', d: 'slipstream', room: ROOM },
     { k: 'bb', n: 'Boostball', d: 'boostball', room: ROOM },
     { k: 'cl', n: 'Slither Snake', d: 'coil', room: ROOM },
-    { k: 'pa', n: 'Patch Attack', d: 'turf', room: ROOM },
     { k: 'sd', n: 'Showdown', d: 'showdown', room: ROOM },
     { k: 'br', n: 'Backrooms 1v1–4v4', d: 'backrooms-1v1', room: ROOM },
     { k: 'cf', n: 'Chromaflage', d: 'chromaflage', room: ROOM },

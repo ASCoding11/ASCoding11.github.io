@@ -3,7 +3,7 @@
  * tiptoe tune: small sounds for small sins, a low brass stab when somebody sees you.
  *
  *   WP.sound.play('swap')      brush (one stroke), pencil, pick (at a lock), swap, got (a thief by the collar), oops (the wrong person, and everybody runs),
- *                              look (a guard wonders), seen, found (a fake is noticed), lost, caught, away, tap
+ *                              look (a guard wonders), seen, found (a fake is noticed), lost, caught, away, bark (the dog of js/twists.js), tap
  *   WP.sound.chase(true)       the running tune, until chase(false)
  *   WP.sound.music(true)       the quiet tune under everything else, until music(false). It makes way for the chase
  *   WP.sound.step(floor, vol, pan)   one footfall on a floor of js/map.js ('marble', 'carpet'...): how loud (0 to 1), and from the left (-1) or right (1)
@@ -61,6 +61,7 @@
     look: function () { pluck(330, 0, 0.24); pluck(440, 0.11, 0.24); },
     seen: function () { brass(147, 0, 0.42, 0.2); brass(156, 0, 0.42, 0.16); note(988, 0, 0.16, 0.1, 'square', 1175); },
     found: function () { for (var i = 0; i < 6; i++) { note(i % 2 ? 988 : 1319, i * 0.13, 0.16, 0.13, 'triangle'); } },
+    bark: function () { [0, 0.24, 0.62, 0.86].forEach(function (t) { brass(330, t, 0.07, 0.2, 190); hush(t, 0.09, 0.22, 900, 420); note(420, t, 0.08, 0.14, 'square', 210); }); },
     lost: function () { [440, 392, 330].forEach(function (f, i) { pluck(f, i * 0.12, 0.2); }); },
     caught: function () { [[233, 0], [220, 0.26], [208, 0.52]].forEach(function (n) { brass(n[0], n[1], 0.24, 0.18); }); brass(196, 0.78, 0.9, 0.2, 165); },
     away: function () { [392, 494, 587, 784, 988].forEach(function (f, i) { pluck(f, i * 0.09, 0.26); }); [392, 494, 587, 784].forEach(function (f) { note(f, 0.5, 0.9, 0.09, 'triangle'); }); }

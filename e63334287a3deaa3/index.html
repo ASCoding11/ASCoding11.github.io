@@ -33,9 +33,9 @@
 <script src="/e63334287a3deaa3/tabs.js?v=20261217c" defer></script> <!-- the bar of tabs (layout.js opens the game types with it) -->
 <script src="/e63334287a3deaa3/favorites.js" defer></script> <!-- the stars on the games and the Favorites tab (before layout.js, which runs the tabs) -->
 <script src="/e63334287a3deaa3/newest.js" defer></script> <!-- the New tab: the ten newest games, from What's new (newest.js) -->
-<script src="/e63334287a3deaa3/layout.js?v=20261223a" defer></script>
-<script src="/gamefind.js?v=20261223a" defer></script> <!-- finds games from what's typed: typos, joined words, words that mean the same (for gamesearch.js) -->
-<script src="/e63334287a3deaa3/gamesearch.js?v=20261223a" defer></script> <!-- the game search and the All tab -->
+<script src="/e63334287a3deaa3/layout.js?v=20261223b" defer></script>
+<script src="/gamefind.js?v=20261223b" defer></script> <!-- finds games from what's typed: typos, joined words, words that mean the same (for gamesearch.js) -->
+<script src="/e63334287a3deaa3/gamesearch.js?v=20261223b" defer></script> <!-- the game search and the All tab -->
 <script src="/e63334287a3deaa3/school.js" defer></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
   <header>
     <p class="kicker"><span data-door style="position:relative;z-index:1;padding:18px 16px;margin:-18px -16px">Y</span>ou found it</p>
     <h1>The Back Room</h1>
-    <p class="intro">Forty-nine games and eleven daily puzzles that aren't on the main site.</p>
+    <p class="intro">Every ASCoding game in one place, plus daily puzzles that change at midnight.</p>
     <p class="intro"><a href="/e63334287a3deaa3/m/" data-direct>On a phone? Open the phone version →</a> Every game, made for touch, and you can add it to your home screen.</p>
     <!-- My replays (replays/, kept on this device by replay.js). In the header so the home page's reveal() gets it too; it opens there in the game layer. -->
     <p class="intro"><a href="/e63334287a3deaa3/replays/">🎬 My replays →</a> Your latest clips from Slipstream, Boostball and Battle Royale, kept on this device.</p>
@@ -140,7 +140,10 @@
                 <li>Slipstream, an ERS boost that recharges under braking, a live timing tower with gaps, fastest laps and four cameras</li>
                 <li>DRS like F1: from lap 2, get within a second of the car ahead at the detection line and open the rear wing in the zone</li>
                 <li>Keyboard, gamepad (analog stick and triggers) or an analog touch steering pad</li>
-                <li>F1-style track limits: going off deletes your lap, three strikes brings the black-and-white flag, then 5-second penalties; cutting a corner to gain time is a penalty straight away</li>
+                <li>Cutting a corner to gain time adds 2.5 seconds to your race; just going wide costs nothing but time</li>
+                <li>Grand Prix weekend: two qualifying laps set the grid, then the race, with soft, medium and hard tyres and a pit stop from 10 laps up</li>
+                <li>Championship: 5, 10 or all 26 circuits, points for the top ten, driver and team tables, saved after every race</li>
+                <li>Driving help you can switch on: a racing line that turns yellow and red where to brake, brake help and steering help</li>
                 <li>Practice against 21 bots on Easy, Normal or Hard</li>
               </ul>
               <p class="note">Plays with a keyboard, a gamepad, or touch controls on a phone. Press Quick race, play in a room with friends, or practice against bots.</p>
@@ -164,7 +167,7 @@
           <details class="gc-more">
             <summary aria-label="More about Boostball"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">Rocket-powered car soccer. Drive up the walls, jump, flip into the ball and boost into the air to knock it past the other team's keeper. Five-minute matches, and overtime if it's tied.</p>
+              <p class="gc-long">Rocket-powered car soccer. Drive up the walls, jump, flip into the ball and boost into the air to knock it past the other team's keeper. Four-minute matches online, up to five against bots, and overtime if it's tied.</p>
               <ul class="feats">
                 <li>Online 1v1, 2v2 or 3v3: Quick match drops you into a public 3v3 lobby, or pick a room code and send friends the invite link</li>
                 <li>Bots fill any empty spots, run by whoever has been in the room longest</li>
@@ -174,6 +177,9 @@
                 <li>34 boost pads, ball cam, goal explosions, kickoffs and a scoreboard with goals, assists, saves and shots</li>
                 <li>Three car bodies and ten accent colours</li>
                 <li>Practice against Rookie, Pro or All-Star bots, or warm up alone in free play</li>
+                <li>Training: striker, goalkeeper, aerial and wall drills on three levels, with your best score kept</li>
+                <li>A season against bots: a six-club league, then semi-finals and a final</li>
+                <li>A short tutorial that teaches driving, flips and your first aerial with your own controls</li>
               </ul>
               <p class="note">Plays with a keyboard, a gamepad or a touch screen. Press Quick match, play in a room with friends, or practice against bots.</p>
             </div>
@@ -875,7 +881,7 @@
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h3V8a2 2 0 1 1 4 0v3h3v3a2 2 0 1 0 0 4v2H6v-3a2 2 0 1 0 0-4z"/></svg></span>
         <div class="gs-tt"><h2 id="gs-puzzles">Puzzles</h2><p>Every puzzle one tap away, then block and number games.</p></div>
-        <span class="gs-n">9 puzzles + 4 games</span>
+        <span class="gs-n">11 puzzles + 4 games</span>
       </div>
       <div class="gc-grid">
       <!-- Today's puzzles as covers, most played first: the puzzle's picture with its name across it, and what it is in
@@ -1046,12 +1052,14 @@
           <details class="gc-more">
             <summary aria-label="More about Rimshot"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">One hoop, two players, a minute or two on the clock. Pick a baller, then take on a bot, a friend on the same keyboard, or a friend online. Drive past them and dunk, pull up for a jump shot and let go at the top of your jump, jump to block their shot on the way up, and reach in for a steal when they bring the ball low. Halfway through comes a gold ball worth double, and a tie goes to sudden death.</p>
+              <p class="gc-long">One hoop, two players: a minute or two on the clock, or first to 11, 15 or 21. Pick a baller, then take on a bot, a friend on the same keyboard, or a friend online. Drive past them and dunk, step back for a jump shot and let go at the top of your jump, jump to block their shot on the way up, and reach in for a steal when they bring the ball low. Swipe at a player who has gone up to shoot, though, and he gets a free throw. Halfway through comes a gold ball worth double, and a tie on the clock goes to sudden death.</p>
               <ul class="feats">
                 <li>Nine ballers and six superheroes, each with exactly 20 skill points, and one you build yourself in Create player; each hero has a power of their own, from a freeze ray to a force field</li>
                 <li>A shot meter with a thin green band at the top of the jump: let go inside it and the shot nearly always drops, miss it and it usually doesn't</li>
                 <li>Online one on one: make a room and send a friend the link</li>
-                <li>Dunks, layups, blocks, steals, pump fakes, a dash, and a Heat move once your meter is full</li>
+                <li>Dunks, layups, blocks, steals, pump fakes, step-backs, hesitations, a dash, and a Heat move once your meter is full</li>
+                <li>Street Tour: twelve stops through the six courts, a tougher baller at every one, and a bonus star to earn at each</li>
+                <li>House rules you can switch: 1s and 2s, make it take it, take it back, fouls and the gold ball</li>
                 <li>A bot with four levels from Easy to Expert, and your record against each one</li>
                 <li>Six courts (a rooftop, a park, a gym, a blacktop, a skyline rooftop and Hero HQ), a box score after every game, and a practice mode with no clock</li>
                 <li>Your wins and dunks against the bot, and your best practice streak, on the Leaderboards</li>
@@ -1077,10 +1085,12 @@
           <details class="gc-more">
             <summary aria-label="More about Glidepuck"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">A puck, two mallets and a slot at each end. Take on a bot or a friend: online from another device, on one keyboard, with two controllers, or with a phone or tablet laid flat between you. Move into the puck to hit it hard, bank it off the rails, and guard your own slot. Leave the puck sitting on your side too long and it goes across.</p>
+              <p class="gc-long">A puck, two mallets and a slot at each end. Take on a bot or a friend: online from another device, on one keyboard, with two controllers, or with a phone or tablet laid flat between you. Move into the puck to hit it hard, bank it off the rails, and guard your own slot. A face-off opens the match, you have seven seconds to send the puck back over the line, and you can play one game or a best of three, five or seven.</p>
               <ul class="feats">
                 <li>Puck physics you can feel: a hit on the move shoots hard, and every rail bounces</li>
                 <li>A bot with four levels from Easy to Expert that reads bounces, and your record against each one</li>
+                <li>A ladder of eight rivals with styles of their own: blockers, bank-shot players and hard hitters</li>
+                <li>Shooting and saving practice, with three stars to earn in each</li>
                 <li>Online 1v1 with a friend on another device: pick a room code and send the invite link</li>
                 <li>Two players on one keyboard, two controllers, or one touch screen laid flat between you</li>
                 <li>Three tables: a classic wooden one, an ice rink and a sunset arcade</li>
@@ -1096,28 +1106,29 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/sandspike/" aria-label="Open Sandspike" tabindex="-1">
-          <img src="/e63334287a3deaa3/sandspike/preview.jpg" srcset="/e63334287a3deaa3/sandspike/preview-640.webp 640w, /e63334287a3deaa3/sandspike/preview-1280.webp 1280w, /e63334287a3deaa3/sandspike/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Sandspike in play on the beach at sunset, seen from the side: the player in purple leaps at the net with one arm raised to spike the ball, while the player in green waits on the far side of the net, ready to dig it. Umbrellas and a crowd line the sand behind the court, palm trees frame the scene, and the sun sets over the sea." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/sandspike/preview.jpg" srcset="/e63334287a3deaa3/sandspike/preview-640.webp 640w, /e63334287a3deaa3/sandspike/preview-1280.webp 1280w, /e63334287a3deaa3/sandspike/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Sandspike in play on the beach at sunset, seen from the side: two a side, a player in orange leaps to spike the ball while a player in blue jumps with both arms up to block it, their partners covering the sand behind them. Umbrellas and a crowd line the beach, and the sun sets over the sea." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Volleyball</span>
           <span class="gc-cover" aria-hidden="true">Sandspike</span>
         </a>
         <div class="body">
           <h3>Sandspike</h3>
-          <p class="gc-blurb">One-on-one beach volleyball: bump, set, spike.</p>
+          <p class="gc-blurb">Two-a-side beach volleyball: bump, set, spike, block.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 1v1</li><li>Bots</li><li style="color:color-mix(in srgb,#c4561c 70%,var(--ink));background:color-mix(in srgb,#c4561c 13%,var(--panel));border-color:color-mix(in srgb,#c4561c 42%,transparent)">New · Volleyball</li></ul>
           <details class="gc-more">
             <summary aria-label="More about Sandspike"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">One net, one player a side, and the sand. Bump the ball up, set it for yourself, then jump at the net and spike it past a bot or a friend on the same keyboard. Hold to power your serve, dive for the low ones, and make every rally count: whoever wins it serves next.</p>
+              <p class="gc-long">You, a partner and the sand. Pass the ball up, let your partner set it, then jump at the net and spike it past the block. Or play one-on-one, where every touch is yours. Hold to power your serve, dive for the low ones, and make every rally count: whoever wins it serves next.</p>
               <ul class="feats">
                 <li>Five players, each with their own speed, jump, power and control</li>
-                <li>One Hit button that bumps, sets, spikes, tips or dives depending on where you are and what you hold</li>
-                <li>Charged serves and jump serves, up to three touches a side, and a shadow that shows where the ball will land</li>
+                <li>Doubles with a computer partner who sets for you, calls the ball and takes the job you leave; or two people as partners or rivals</li>
+                <li>One Hit button that bumps, sets, spikes or dives, with cut shots, line shots, pokeys and roll shots, and blocks at the net</li>
+                <li>A coach that names the key for the moment in your first match, and a ring that shows where to stand and when to hit</li>
                 <li>A bot with four levels from Easy to Expert, and your record against each one</li>
-                <li>Quick matches to 7 or Standard to 15 (win by 2), on three beaches: noon, sunset and night under the lights</li>
+                <li>Quick matches to 7, Standard to 15 or a full best of three to 21, 21 and 15 (win by 2), on three beaches: noon, sunset and night</li>
                 <li>Online 1v1: make a room and send a friend the link or the code</li>
                 <li>Your wins, win streak and spike winners against the bot on the Leaderboards</li>
               </ul>
-              <p class="note">Two players share one keyboard (WASD against the arrows) or use two controllers, or play online from two devices. On a phone you play the bot or online with left and right, Jump and Hit buttons, best held sideways. Your record and settings save in this browser.</p>
+              <p class="note">Two players share one keyboard (WASD against the arrows) or use two controllers, or play one-on-one online from two devices. On a phone you play the bot or online with left and right, Jump and Hit buttons, best held sideways. Your record and settings save in this browser.</p>
             </div>
           </details>
           <div class="actions">
@@ -1127,27 +1138,27 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/blitzline/" aria-label="Open Blitzline" tabindex="-1">
-          <img src="/e63334287a3deaa3/blitzline/preview.jpg" srcset="/e63334287a3deaa3/blitzline/preview-640.webp 640w, /e63334287a3deaa3/blitzline/preview-1280.webp 1280w, /e63334287a3deaa3/blitzline/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Blitzline in play under stadium lights, seen from the field near the 50-yard line: a receiver in teal and white, number 11, reaches up for a pass as a defender in charcoal and orange closes in, with more players, the goal posts, lit boards and packed stands behind. The scoreboard at the top reads GUL 14, FRG 10, drive 1 of 4, 1st and 10." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/blitzline/preview.jpg" srcset="/e63334287a3deaa3/blitzline/preview-640.webp 640w, /e63334287a3deaa3/blitzline/preview-1280.webp 1280w, /e63334287a3deaa3/blitzline/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Blitzline in play under stadium lights, seen from behind the quarterback: number 7 in teal and white holds the ball in the pocket while the line in front blocks defenders in charcoal and orange, with receivers marked 1, 2, 4 and 5 running routes and packed stands behind. The scoreboard at the top reads GUL 14, FRG 10, third quarter, 2:39 left, 2nd and 7." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#1f5fbf;color:#fff;font-weight:700">New</b>Football</span>
           <span class="gc-cover" aria-hidden="true">Blitzline</span>
         </a>
         <div class="body">
           <h3>Blitzline</h3>
-          <p class="gc-blurb">Call the play, snap it and throw it deep. Eight on eight.</p>
+          <p class="gc-blurb">Real eleven-a-side football: call the play, beat the clock.</p>
           <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>Vs computer</li><li style="color:color-mix(in srgb,#1f5fbf 70%,var(--ink));background:color-mix(in srgb,#1f5fbf 13%,var(--panel));border-color:color-mix(in srgb,#1f5fbf 42%,transparent)">New · Football</li></ul>
           <details class="gc-more">
             <summary aria-label="More about Blitzline"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">Original eight-on-eight American football against the computer, in 3D under the lights. Pick one of six made-up teams, call a play, snap it, and throw to the receiver who breaks open, or hand it off and find a hole. On defense you pick Man, Zone or Blitz and take control of a defender to make the tackle or jump a route.</p>
+              <p class="gc-long">Original eleven-on-eleven American football against the computer, in 3D under the lights. Win the toss, kick off and play four quarters on a real clock, with timeouts, halftime and overtime. Pick one of six made-up teams, call a play from five formations, and throw to the receiver who breaks open, or hand it off and find a hole. New to football? Take the coach's pick every time.</p>
               <ul class="feats">
-                <li>Five offensive plays with drawn routes: Quick Slants, Curl Post, Four Verts, Inside Run and Outside Run</li>
-                <li>Throw to any of four receivers, each marked with its own number and shape; pressure and throwing on the run make passes less accurate</li>
-                <li>Juke tacklers and sprint for the end zone; dive for tackles and interceptions on defense</li>
-                <li>Four downs to gain ten yards, field goals with a kicking meter, punts and turnovers on downs</li>
-                <li>Six teams, Rookie, Pro and All-Star, and 3, 4 or 6 drives a side</li>
+                <li>21 plays with drawn routes, from Quick Slants to a Hail Mary, and eight defenses, from Man to an all-out blitz</li>
+                <li>Tap for a lob or hold for a bullet to any of five receivers, each marked with its own number and shape, or throw it away under pressure</li>
+                <li>Juke, spin, stiff-arm or truck a tackler, dive for the line, and scramble for loose balls; on defense, switch, dive and pick passes off</li>
+                <li>Kickoffs and punts to run back, extra points or two-point tries, field goals, safeties, onside kicks and penalties you can switch off</li>
+                <li>Six teams, Rookie, Pro and All-Star, and three lengths, from a quick game to six-minute quarters</li>
                 <li>Wins and touchdowns on the Leaderboards</li>
               </ul>
-              <p class="note">Keyboard: WASD to move, Space to snap, juke or dive, 1 to 4 to throw, Shift to sprint, Q to switch defenders. On a phone: a stick and buttons that change with the moment.</p>
+              <p class="note">Keyboard: WASD to move, Space to snap, juke or dive, 1 to 5 to throw, Shift to sprint, E, R and F for more moves, Q to switch defenders. A gamepad works too. On a phone: a stick and buttons that change with the moment.</p>
             </div>
           </details>
           <div class="actions">
@@ -1168,16 +1179,18 @@
           <details class="gc-more">
             <summary aria-label="More about Pitchside"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">Original eleven-a-side soccer against the computer, in 3D from a high sideline camera like a TV broadcast. You control one player at a time and switch as the ball moves: pass it around, play a through ball, whip in a cross and power up a shot. Keepers dive, the ball rattles off the posts, and the rest of both teams keep their shape on their own.</p>
+              <p class="gc-long">Original eleven-a-side soccer against the computer, in 3D from a high sideline camera like a TV broadcast. You control one player at a time and switch as the ball moves: pass it around, play a through ball, whip in a cross and power up a shot. A referee calls offside, fouls and advantage and shows yellow and red cards, with free kicks over a wall and penalties to take or save. Pick a formation, make your changes, and take a cup tie to extra time and a shoot-out.</p>
               <ul class="feats">
-                <li>Short passes, through balls, lobs and crosses, aimed with the keys</li>
-                <li>Hold to power up a shot and pick a corner as you let go</li>
-                <li>Standing and slide tackles, and switch to the player nearest the ball</li>
-                <li>Kick-offs, throw-ins, corners and goal kicks, and keepers that catch, parry and dive</li>
-                <li>Six clubs, Amateur, Pro and World Class, and 2, 4 or 6 minute halves</li>
+                <li>Short and driven passes, one-twos, through balls, lobs and crosses, aimed with the keys, a controller or a touch stick</li>
+                <li>Power up a shot and pick a corner, curl it round the keeper, chip him, or hit it first time</li>
+                <li>Aim and bend free kicks, take penalties, and dive to save them</li>
+                <li>Offside, fouls, advantage, cards and stoppage time, with switches for a more casual match</li>
+                <li>Five formations, three approaches, squads of 18 with ratings, tired legs and five changes</li>
+                <li>Goal replays, and match statistics at half time and full time</li>
+                <li>Six clubs, league or cup matches, Amateur, Pro and World Class, and 2, 4 or 6 minute halves</li>
                 <li>Wins and goals on the Leaderboards</li>
               </ul>
-              <p class="note">Keyboard: WASD to move, Shift to sprint, J pass, L through ball, I lob, hold K or Space to shoot, Q to switch. On a phone: a stick plus Pass, Thru, Lob, Shoot, Sprint, Tackle, Slide and Switch buttons.</p>
+              <p class="note">Keyboard: WASD to move, Shift to sprint, J pass, L through ball, I lob, hold K or Space to shoot, F for a skill move, E to curl, Q to chip or switch, T for your team. Controllers work too. On a phone: a stick plus six buttons that change with the moment.</p>
             </div>
           </details>
           <div class="actions">
@@ -1187,27 +1200,27 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/fastbreak/" aria-label="Open Fastbreak" tabindex="-1">
-          <img src="/e63334287a3deaa3/fastbreak/preview.jpg" srcset="/e63334287a3deaa3/fastbreak/preview-640.webp 640w, /e63334287a3deaa3/fastbreak/preview-1280.webp 1280w, /e63334287a3deaa3/fastbreak/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Fastbreak in play in an indoor arena, seen from the floor beside the key: a player in orange, number 34, is up at the rim with the ball in one hand for a dunk, with defenders in black and a teammate below. Behind the hoop are glowing boards that read Fastbreak and Hold the court, and packed stands. The scoreboard at the top reads RIV 42, ORC 39 in the first quarter." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/fastbreak/preview.jpg" srcset="/e63334287a3deaa3/fastbreak/preview-640.webp 640w, /e63334287a3deaa3/fastbreak/preview-1280.webp 1280w, /e63334287a3deaa3/fastbreak/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Fastbreak in play in an indoor arena, seen from the floor beside the key: a player in orange, number 12, is up at the rim with the ball for a dunk while a defender in black reaches up under him, with three more defenders and a teammate around the lane. Behind the hoop are packed stands with their arms up and glowing boards that read Fastbreak. The scoreboard at the top reads RIV 42, ORC 39 in the third quarter, with each team’s fouls and timeouts." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#1f5fbf;color:#fff;font-weight:700">New</b>Basketball</span>
           <span class="gc-cover" aria-hidden="true">Fastbreak</span>
         </a>
         <div class="body">
           <h3>Fastbreak</h3>
-          <p class="gc-blurb">Three on three, full court. Let it go at the top.</p>
+          <p class="gc-blurb">Five on five, full court. Let it go in the green.</p>
           <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>Vs computer</li><li style="color:color-mix(in srgb,#1f5fbf 70%,var(--ink));background:color-mix(in srgb,#1f5fbf 13%,var(--panel));border-color:color-mix(in srgb,#1f5fbf 42%,transparent)">New · Basketball</li></ul>
           <details class="gc-more">
             <summary aria-label="More about Fastbreak"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">Original three-on-three, full-court basketball against the computer, in 3D from the sideline. You play the ball handler: bring it up, drive, pass and shoot, with a jump shot you release at the top of your jump. Every shot flies for real, so misses rattle off the rim and the backboard and everyone fights for the rebound.</p>
+              <p class="gc-long">Original full-court basketball against the computer, in 3D from the sideline: five on five with positions, plays and a bench, or a looser three on three. You play whoever has the ball: bring it up, call a screen, beat your man off the dribble, pass and shoot. Every shot flies for real, so misses rattle off the rim and the backboard and everyone fights for the rebound.</p>
               <ul class="feats">
-                <li>Hold to rise and let go in the sweet spot: open, well-timed shots go in far more often</li>
-                <li>Drive at the rim on turbo to dunk, or lay it in</li>
-                <li>Steal, block, rebound and switch players on defense</li>
-                <li>A 24-second shot clock, threes, four quarters and overtime</li>
-                <li>Six teams, Rookie, Pro and All-Star, and 1, 2 or 3 minute quarters</li>
+                <li>Hold to rise and let go in the green: the window is wide when you’re open and shrinks when you’re guarded, far out or tired</li>
+                <li>Crossovers, spins, step-backs, euro steps, floaters, post-ups, dunks and alley-oops</li>
+                <li>Guard close, contest, steal, block and box out, in man to man, a zone or a full-court press</li>
+                <li>Real rules: tip-off, fouls, free throws and the bonus, a 24-second shot clock and timeouts (fouls can be turned off)</li>
+                <li>Six teams of eight players with their own strengths, Rookie, Pro and All-Star, 1 to 12 minute quarters and a full box score</li>
                 <li>Wins, threes and dunks on the Leaderboards</li>
               </ul>
-              <p class="note">Keyboard: WASD to move, hold Space to shoot, K to pass or steal, Shift for turbo, Q to switch. On a phone: a stick plus Shoot, Pass, Turbo, Steal, Jump and Switch buttons.</p>
+              <p class="note">Keyboard: WASD to move, hold Space to shoot, K to pass or steal, F for a dribble move or to guard close, Shift for turbo, Q to call a screen or switch, E to lob. Controllers work too. On a phone: a stick and buttons, and you can tap a teammate to pass to him.</p>
             </div>
           </details>
           <div class="actions">
@@ -1223,19 +1236,21 @@
         </a>
         <div class="body">
           <h3>Putt Putt</h3>
-          <p class="gc-blurb">Nine holes of loops, ramps, gates and ponds. Lowest card wins.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 8</li><li>Daily hole</li></ul>
+          <p class="gc-blurb">Eighteen holes of loops, pipes, ramps and ponds. Lowest card wins.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 8</li><li>Pass and play</li><li>Daily hole</li></ul>
           <details class="gc-more">
             <summary aria-label="More about Putt Putt"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">A toy-town mini golf course in 3D. Drag back from your ball and let go to putt: the ball rolls, banks off rails, climbs ramps, flies off ledges, goes round loops and drops into the cup only if it's slow enough. Water and going out of bounds cost a stroke.</p>
               <ul class="feats">
-                <li>Nine holes, par 27: ramps, a shelf drop, an island jump, two loops, sliding gates, a spinner, bumpers, sand and ponds</li>
-                <li>Online rooms for up to 8: everyone plays the same hole at the same time and sees the others' balls; Quick match, or a room code and an invite link</li>
-                <li>A scorecard with par for every hole, birdies in green and bogeys in red</li>
+                <li>Eighteen holes: play the front nine (par 27), the back nine (par 26) or the lot. Loops, pipes, a windmill, sliding gates, spinners, slanted rails, bridges, sand and ponds</li>
+                <li>An aim line that shows your putt as far as its first bounce, and the pace that reaches the cup. Turn it off when you’ve got the feel</li>
+                <li>Pass and play for 2 to 4 people on one device, with one shared card</li>
+                <li>Online rooms for up to 8 on the front nine: everyone plays the same hole at the same time and sees the others' balls; Quick match, or a room code and an invite link</li>
+                <li>A scorecard with par and your best for every hole, birdies in green and bogeys in red</li>
                 <li>A daily hole, the same for everyone that day: your first finish counts, and playing on days in a row builds a streak</li>
               </ul>
-              <p class="note">Plays with a mouse or by touch on a phone.</p>
+              <p class="note">Plays with a mouse, by touch on a phone, or with a controller.</p>
             </div>
           </details>
           <div class="actions">
@@ -1256,16 +1271,20 @@
           <details class="gc-more">
             <summary aria-label="More about Golf Tour"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">Full-distance golf, not mini golf. Pick a course and play a quick 3, a front or back 9, or all 18 holes. You hit drives, irons, wedges and putts with a three-press swing meter, and a mistimed press hooks or slices the ball. Wind, the lie, spin and sloping greens all change where it ends up. Every hole earns XP for upgrades (power, accuracy, spin, recovery and better clubs), and online matches let friends play the same holes with their own stats or on an even field.</p>
+              <p class="gc-long">Full-distance golf, not mini golf. Pick a course and play a quick 3, a front or back 9, or all 18 holes. You hit drives, irons, wedges and putts with a three-press swing meter, and a mistimed press hooks or slices the ball. Wind, the lie, spin and sloping greens all change where it ends up. Play for your score, for Stableford points or hole by hole in a match, or enter a tournament against 39 computer golfers with a live leaderboard. Every hole earns XP for upgrades (power, accuracy, spin, recovery and better clubs), and online matches let friends play the same holes with their own stats or on an even field.</p>
               <ul class="feats">
                 <li>Five 18-hole courses: Saltmere Links by the sea, Pinecrown in the mountains, Redrock Canyon in the desert, Gullcrest Bluffs on the sea cliffs and Peachwood Glen among tall pines and azaleas</li>
+                <li>Tournaments of one, two or four rounds against club, regional or tour golfers, with a cut and a sudden-death play-off</li>
+                <li>Stroke play, Stableford and match play, against a computer golfer or up to 8 players on one device (match play is for two)</li>
+                <li>A caddie who suggests the club, the distance it plays and the aim, and reads your putts</li>
                 <li>A full bag of 14 clubs with real carry distances, and a flyover of every hole before you tee off</li>
-                <li>Fairway, rough, deep rough, bunkers, water and out of bounds, each with its own penalty or lie</li>
+                <li>Fairway, rough, deep rough, bunkers, water and out of bounds, each with its own penalty or lie, and a choice of where to drop</li>
                 <li>Backspin and topspin, a ball that bites or runs out, and greens you have to read</li>
+                <li>A practice ground for the range, approaches, chips, bunkers and putts, with every shot measured</li>
                 <li>Amateur, Pro and Tour swing timing, a scorecard, and your best round on each course</li>
                 <li>Birdies and finished rounds on the Leaderboards</li>
               </ul>
-              <p class="note">Leave any time and your round is saved in this browser, so you can pick it up later. On a phone, use the Swing button and the arrows along the bottom.</p>
+              <p class="note">Leave any time and your round is saved in this browser, so you can pick it up later. On a phone, use the Swing button and the arrows along the bottom. Controllers work too.</p>
             </div>
           </details>
           <div class="actions">
@@ -1413,14 +1432,16 @@
         </a>
         <div class="body">
           <h3>Sumo Duel</h3>
-          <p class="gc-blurb">Shove, brace and sidestep: push them out of the ring.</p>
+          <p class="gc-blurb">Shove, grip and throw: out of the ring or onto the floor.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 1v1</li><li>Bots</li><li style="color:color-mix(in srgb,#c4561c 70%,var(--ink));background:color-mix(in srgb,#c4561c 13%,var(--panel));border-color:color-mix(in srgb,#c4561c 42%,transparent)">New · Wrestling</li></ul>
           <details class="gc-more">
             <summary aria-label="More about Sumo Duel"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">Two heavyweights, one round ring, seen from above. Pick a wrestler, then take on a bot, a friend on the same keyboard, or a friend online. Wind up a shove to send them flying, brace your feet so their shove bounces off, or hop aside and let them rush past you toward the edge. Near the edge you teeter: push back fast to stay in. Win three bouts, or two in a quick match.</p>
+              <p class="gc-long">Two heavyweights, one round ring, seen from above. Push the other wrestler out, or put them on the floor. Time your charge at the start, wind up a shove, brace so theirs bounces off, or hop aside and let them fall past you. Get a grip and you can drive them out, throw them, or dig in and tip them with their own throw. Take on a bot, a friend on the same keyboard or a friend online, or work your way up the ranks in 15-bout tournaments.</p>
               <ul class="feats">
-                <li>Shove, Brace and Sidestep, each one the answer to another, with a wind-up you can see coming</li>
+                <li>Shove, Brace and Sidestep, each one the answer to another, and a grip that turns them into Throw, Dig in and Break free</li>
+                <li>A tournament of 15 bouts: win 8 and you move up one of eight ranks</li>
+                <li>15 winning techniques named after each bout, and a list of the ones you've won by</li>
                 <li>A teeter at the edge where a bout can still be saved, and a ring that closes in if a bout drags on</li>
                 <li>Six animal wrestlers with their own weight, power, speed, agility and stamina</li>
                 <li>Three rings: a clay courtyard, a slippery ice floe and a rooftop at night</li>
@@ -1441,8 +1462,8 @@
     <section class="gs gs-arcade is-off" id="gs-arcade-sec" role="tabpanel" aria-labelledby="gs-arcade">
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/></svg></span>
-        <div class="gs-tt"><h2 id="gs-arcade">Arcade</h2><p>Quick games with a joystick feel: a snake arena, a land grab, two one-button runners, tower defense, a garden to sweep and a flood to clear.</p></div>
-        <span class="gs-n">7 games</span>
+        <div class="gs-tt"><h2 id="gs-arcade">Arcade</h2><p>Quick games with a joystick feel: a snake arena, two one-button runners, tower defense, a garden to sweep and a flood to clear.</p></div>
+        <span class="gs-n">6 games</span>
       </div>
       <div class="gc-grid">
       <article class="project gc wide pw">
@@ -1472,36 +1493,6 @@
           </details>
           <div class="actions">
             <a class="btn primary" href="/e63334287a3deaa3/coil/" data-invite="cl">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/turf/" aria-label="Open Patch Attack" tabindex="-1">
-          <img src="/e63334287a3deaa3/turf/preview.jpg" srcset="/e63334287a3deaa3/turf/preview-640.webp 640w, /e63334287a3deaa3/turf/preview-1280.webp 1280w, /e63334287a3deaa3/turf/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Patch Attack in play: a wooden embroidery hoop of cream cloth covered in stitched felt patches, red with dots, blue with waves, green with crosses and yellow checks. A grey felt cat pulls a red ribbon out of its patch, a frog trails a striped blue one, and the message You snipped Needles! sits over them, with a live ranking and a round mini-map at the side." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Arena</span>
-          <span class="gc-cover" aria-hidden="true">Patch Attack</span>
-        </a>
-        <div class="body">
-          <h3>Patch Attack</h3>
-          <p class="gc-blurb">Loop a ribbon around land to claim it. Don't let anyone snip it.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 8</li><li>Bots</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Patch Attack"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">A land-grabbing arena sewn out of felt. Steer out of your patch and a ribbon follows you; bring it home and everything inside the loop is yours, rivals' land too. While you're out, anyone who crosses your ribbon snips you.</p>
-              <ul class="feats">
-                <li>Three ways to play: Endless until you're snipped, a 3-minute match for the most land, and 4 against 4 teams</li>
-                <li>Three arenas: the round Hoop, the square Quilt and the Button, with a hole in the middle</li>
-                <li>Cut a rival's patch in two and the smaller piece is yours</li>
-                <li>Online rooms for up to 8 with friends or a quick match, with bots filling the empty places</li>
-                <li>Bots of four kinds, from greedy to hunter, on Easy, Normal or Hard; they play harder as you grow</li>
-                <li>16 creatures and 8 ribbons, all but a few earned by playing, and a chart of your land after every round</li>
-              </ul>
-              <p class="note">Steer with the mouse, WASD or the arrow keys, a gamepad, or a finger dragged anywhere.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/turf/" data-invite="pa">▶ Play</a>
           </div>
         </div>
       </article>

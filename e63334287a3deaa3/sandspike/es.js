@@ -5,13 +5,10 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // page and top bar
-    'Sandspike: a one-on-one beach volleyball court': 'Sandspike: una cancha de vóley de playa uno contra uno',
     'Back to the Back Room': 'Volver al Back Room', 'Back': 'Volver', 'Pause': 'Pausa', 'Pause (Esc)': 'Pausa (Esc)', 'Sound (M)': 'Sonido (M)', 'Sound on or off': 'Sonido sí o no',
     // menu
-    'One-on-one beach volleyball. Bump, set, jump and spike it past a bot or a friend on the same keyboard.': 'Vóley de playa uno contra uno. Recibe, arma, salta y remata para superar a un bot o a un amigo en el mismo teclado.',
-    'One-on-one beach volleyball. Bump, set, jump and spike it past a bot or a friend, on one keyboard or online.': 'Vóley de playa uno contra uno. Recibe, arma, salta y remata para superar a un bot o a un amigo, en un teclado o en línea.',
     // online 1v1
-    'Online 1v1': 'En línea 1 contra 1', 'Play a friend on another computer or phone.': 'Juega contra un amigo en otra computadora o teléfono.',
+    'Online 1v1': 'En línea 1 contra 1',
     'Your name': 'Tu nombre', 'Room code': 'Código de sala', 'code': 'código', 'Join': 'Unirse', 'New room': 'Sala nueva',
     'Room': 'Sala', 'Copy invite link': 'Copiar enlace de invitación', 'Copy code': 'Copiar código', 'Your player': 'Tu jugador',
     'Start': 'Empezar', 'Leave room': 'Salir de la sala', 'you': 'tú', 'Waiting for a player…': 'Esperando a un jugador…',
@@ -29,9 +26,8 @@
     '{n} wants a rematch.': '{n} quiere la revancha.', 'Asked {n} for a rematch.': 'Le pediste la revancha a {n}.', '{n} left the room.': '{n} salió de la sala.',
     'Ask for a rematch': 'Pedir la revancha', 'Back to the room': 'Volver a la sala', 'Back to the match': 'Volver al partido',
     'The match carries on while this is open.': 'El partido sigue mientras esto está abierto.',
-    'Vs Bot': 'Contra un bot', 'Four levels, from a lazy lob to a wall at the net.': 'Cuatro niveles, desde un globito perezoso hasta una pared en la red.',
     'Bot level': 'Nivel del bot', 'Easy': 'Fácil', 'Normal': 'Normal', 'Hard': 'Difícil', 'Expert': 'Experto', 'Play': 'Jugar',
-    '2 Players': '2 jugadores', 'Same keyboard (WASD against the arrows), or two controllers.': 'El mismo teclado (WASD contra las flechas) o dos mandos.',
+    '2 Players': '2 jugadores',
     'Needs a keyboard or two controllers.': 'Hace falta un teclado o dos mandos.',
     'Match': 'Partido', 'Match length': 'Duración del partido', 'Quick · to 7': 'Rápido · a 7', 'Standard · to 15': 'Normal · a 15',
     'Beach': 'Playa', 'Noon': 'Mediodía', 'Sunset': 'Atardecer', 'Night': 'Noche',
@@ -54,7 +50,6 @@
     'your touch sends it out': 'tu toque la manda afuera',
     ', they score. Whoever wins the rally serves next.': ', el otro suma el punto. Quien gana el punto saca a continuación.',
     'Serve:': 'Saque:',
-    'hold Hit to power up, let go to serve. Too little and it hits the net, too much and it flies long. Jump before you let go for a fast': 'mantén Golpe para cargar y suelta para sacar. Con poca fuerza pega en la red, con demasiada se va larga. Salta antes de soltar para un rápido',
     'jump serve': 'saque en salto',
     'Hit on the sand': 'Golpe en la arena',
     'is a bump: high and soft, to the front of your court. Hold toward the net to': 'es una recepción: alta y suave, hacia el frente de tu cancha. Mantén hacia la red para',
@@ -85,9 +80,56 @@
     'Points': 'Puntos', 'Spike winners': 'Remates ganadores', 'Aces': 'Aces', 'Digs': 'Defensas', 'Spikes': 'Remates', 'Errors': 'Errores',
     'Longest rally': 'Punto más largo', '{n} touches': '{n} toques',
     // in play
-    'VS': 'VS', 'First to {n} · Bot: {l}': 'A {n} puntos · Bot: {l}', 'First to {n}, win by 2': 'A {n} puntos, ganando por 2',
+    'VS': 'VS', 'First to {n}, win by 2': 'A {n} puntos, ganando por 2',
     'TO {n}': 'A {n}', 'MATCH POINT': 'PUNTO DE PARTIDO', 'WIN BY 2': 'GANAR POR 2', 'GAME!': '¡PARTIDO!',
     'Hold {k} to serve': 'Mantén {k} para sacar',
-    'DIG!': '¡DEFENSA!', '4 TOUCHES': '4 TOQUES', 'OUT!': '¡AFUERA!', 'ACE!': '¡ACE!', 'KILL!': '¡PUNTO!', 'NICE TIP!': '¡QUÉ TOQUE!', 'NET!': '¡RED!'
+    'DIG!': '¡DEFENSA!', '4 TOUCHES': '4 TOQUES', 'OUT!': '¡AFUERA!', 'ACE!': '¡ACE!', 'KILL!': '¡PUNTO!', 'NICE TIP!': '¡QUÉ TOQUE!', 'NET!': '¡RED!',
+    // doubles, full matches and the coach: page and menu
+    'Sandspike: a beach volleyball court': 'Sandspike: una cancha de vóley de playa',
+    'Beach volleyball, two a side or one-on-one. Bump, set, jump at the net and spike it past them.': 'Vóley de playa, dos por lado o uno contra uno. Recibe, arma, salta en la red y remata para superarlos.',
+    'Vs Bots': 'Contra bots', 'Match type': 'Tipo de partido', 'Doubles 2v2': 'Dobles 2 a 2', 'One-on-one': 'Uno a uno',
+    'You and a partner against two bots.': 'Tú y un compañero contra dos bots.', 'One bot, one net, no help.': 'Un bot, una red y nadie que te ayude.',
+    '1v1': '1 a 1', 'Partners': 'Juntos', 'Rivals': 'Rivales', 'Together against two {l} bots.': 'Juntos contra dos bots. Nivel: {l}.',
+    'Against each other, each with a bot partner.': 'Uno contra el otro, cada uno con un compañero bot.',
+    'One-on-one on the same keyboard, or two controllers.': 'Uno a uno en el mismo teclado o con dos mandos.',
+    'Play a friend on another computer or phone. Doubles isn\'t online.': 'Juega contra un amigo en otra computadora o teléfono. Los dobles no están en línea.',
+    'Full match · best of 3': 'Completo · al mejor de 3', 'Two sets to 21, and a third to 15 if it\'s one set all': 'Dos sets a 21 y un tercero a 15 si van iguales',
+    'No doubles against {l} yet': 'Todavía no jugaste dobles contra {l}', 'Doubles vs {l}: {w}–{o}': 'Dobles contra {l}: {w}–{o}',
+    'Coach': 'Entrenador', 'Names the key for the moment. It switches itself off after your first full match.': 'Te dice la tecla del momento. Se apaga solo después de tu primer partido completo.',
+    'Landing marks': 'Marcas de caída', 'A ring where the ball will land, closing as the moment to hit it comes': 'Un aro donde va a caer la pelota, que se cierra cuando llega el momento de golpear',
+    'Auto-run': 'Correr solo', 'Doubles: your player runs to the ball while you hold no direction': 'Dobles: tu jugador corre hacia la pelota mientras no mantengas una dirección',
+    'Switch ends': 'Cambiar de lado', 'Doubles: change ends every 7 points, or every 5 in a set to 15': 'Dobles: se cambia de lado cada 7 puntos, o cada 5 en un set a 15',
+    'Line (2v2)': 'Paralela (2 a 2)', 'Down the line (doubles)': 'Por la paralela (dobles)',
+    // picking players
+    'YOU': 'TÚ', 'PARTNER': 'COMPAÑERO', 'Click any place to choose who fills it.': 'Haz clic en cualquier lugar para elegir quién lo ocupa.',
+    // how to play
+    'Doubles': 'Dobles', 'Bump, set, spike.': 'Recibe, arma, remata.', 'Your side gets up to three touches, and': 'Tu lado tiene hasta tres toques y',
+    'nobody touches it twice in a row': 'nadie la toca dos veces seguidas',
+    '. When the ball comes to you, stand in the ring and press Hit: first it\'s a bump to your partner, then a set, then over the net.': '. Cuando la pelota venga hacia ti, párate en el aro y pulsa Golpe: primero es una recepción para tu compañero, después un armado y después la pasas por la red.',
+    'Spike:': 'Remate:', 'when your partner sets the ball, run in, jump and Hit at the top. Your player steps across the court to the ball by themselves; you run along it.': 'cuando tu compañero arme la pelota, corre, salta y pulsa Golpe en lo más alto. Tu jugador se acomoda solo a lo ancho de la cancha; tú corres a lo largo.',
+    'Pick the shot:': 'Elige el tiro:', 'nothing held is hard across the court,': 'sin dirección sale fuerte y cruzado,', 'is a short cut shot,': 'es un tiro corto y cruzado,',
+    'away': 'alejándote de la red', 'is a pokey just over the block. Hold': 'es un toque con los nudillos por encima del bloqueo. Mantén', 'Down': 'Abajo',
+    ', or press Jump again in the air, to go': ', o vuelve a pulsar Saltar en el aire, para tirar', 'down the line': 'por la paralela',
+    '(away and down the line is a high roll shot into the corner).': '(alejándote y por la paralela sale un globo con efecto a la esquina).',
+    'Block:': 'Bloqueo:', 'jump at the net as they swing. It counts as your side\'s first touch, and you may play the next one too. Hold toward the net to push it down, away to pop it up softly.': 'salta en la red cuando vayan a rematar. Cuenta como el primer toque de tu lado, y también puedes jugar el siguiente. Mantén hacia la red para empujarla hacia abajo, o hacia atrás para levantarla suave.',
+    'Dig and dive:': 'Defiende y lánzate:', 'press Hit when a ball is dropping just out of reach.': 'pulsa Golpe cuando una pelota caiga apenas fuera de tu alcance.',
+    'Your partner': 'Tu compañero', 'takes the job you leave: come up to the net and they drop back, stay back and they go up to block.': 'hace lo que tú dejas: si subes a la red, se va al fondo; si te quedas atrás, sube a bloquear.',
+    'Serve': 'Saca', 'without jumping for a float that drifts, or jump first for a fast one. Partners take turns to serve, and you change ends every 7 points (every 5 in a set to 15).': 'sin saltar para un saque flotante que se mueve en el aire, o salta antes para uno rápido. Los compañeros se turnan para sacar, y se cambia de lado cada 7 puntos (cada 5 en un set a 15).',
+    'hold Hit to power up, let go in the green to serve. Too little and it hits the net, too much and it flies long. Jump before you let go for a fast': 'mantén Golpe para cargar y suelta en la zona verde para sacar. Con poca fuerza pega en la red, con demasiada se va larga. Salta antes de soltar para un rápido',
+    'In doubles,': 'En dobles,', 'turns into': 'se convierte en', 'LINE': 'LÍNEA', 'while you\'re in the air: tap it to hit down the line.': 'mientras estás en el aire: tócalo para tirar por la paralela.',
+    // in play
+    'Best of 3 sets': 'Al mejor de 3 sets', 'Bots: {l}': 'Bots: {l}', 'Bots': 'Bots', 'SET {n}': 'SET {n}', 'SET POINT': 'PUNTO DE SET', 'Sets {a}–{b}': 'Sets {a}–{b}',
+    'Set {n}: first to {p}, win by 2': 'Set {n}: a {p} puntos, ganando por 2', 'SWITCH ENDS': 'CAMBIO DE LADO',
+    'TOUCHED': 'TOCADA', 'BLOCK!': '¡BLOQUEO!', 'CUT SHOT!': '¡CORTA CRUZADA!', 'POKEY!': '¡TOQUECITO!', 'ROLL SHOT!': '¡GLOBO CON EFECTO!', 'WIDE OF THE NET!': '¡POR FUERA DE LA RED!',
+    'Mine!': '¡Mía!', 'Yours!': '¡Tuya!',
+    // the coach
+    'Hold to power your serve': 'Mantén para cargar tu saque', 'Let go in the green': 'Suelta en la zona verde', 'They serve. Get ready to bump it': 'Sacan ellos. Prepárate para recibir',
+    '{n} serves. Stay by the net to block': 'Saca {n}. Quédate en la red para bloquear', 'Run into the ring': 'Corre al aro', 'Bump it up to {n}': 'Recíbela hacia {n}', 'Set it for {n}': 'Ármala para {n}',
+    'Hit it over the net': 'Pásala por la red', 'Your spike is coming: wait, then run in': 'Viene tu remate: espera y luego corre', 'Run in for the spike': 'Corre a rematar', 'Jump!': '¡Salta!', 'Spike it!': '¡Remata!',
+    '{n} has it. Get by the net to set': 'La tiene {n}. Acércate a la red para armar', '{n} sets. Step back, ready to spike': 'Arma {n}. Da un paso atrás y prepárate para rematar',
+    'Up to the net to block': 'Sube a la red a bloquear', 'Jump as they swing to block': 'Salta cuando rematen para bloquear', 'You block. {n} has the back': 'Tú bloqueas. {n} cuida el fondo', 'You have the back. {n} blocks': 'Tú cuidas el fondo. {n} bloquea',
+    'Wait in the ring for it': 'Espérala en el aro', 'Bump it up': 'Recíbela hacia arriba', 'Set it up for yourself': 'Ármala para ti', 'Bump it over': 'Pásala al otro lado',
+    // results
+    'The bots win': 'Ganan los bots', 'Kills': 'Remates ganadores', 'Attacks': 'Ataques', 'Blocks': 'Bloqueos', 'Side-outs': 'Puntos al recibir'
   });
 })();

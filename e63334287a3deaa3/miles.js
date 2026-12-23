@@ -149,7 +149,6 @@
     'backrooms-1v1': { wins: [40, 4000], kills: [2, 2000] },
     'boostball': { wins: [40, 4000], goals: [10, 2000] },
     'coil': { kills: [5, 2000], best: { div: 10, cap: 1500 } },
-    'turf': { kos: [5, 2000], wins: [30, 2000], best: { div: 0.1, cap: 1000 } },   // best is a percent of the arena: 10 miles a point
     'trivium': { daily: { div: 10, cap: 1500 }, streak: [30, 1500] },
     'showdown': { hands: [2, 1000], pot: { div: 200, cap: 500 } },
     'chromaflage': { found: [10, 2000], hidden: [20, 2000] },
@@ -264,7 +263,6 @@
     'drop-zone': { c: '#3354A0', e: '<path d="M3.5 7.4a4.5 4 0 0 1 9 0z" fill="#fff"/><path d="M3.9 7.4L8 10.8l4.1-3.4" fill="none" stroke="#fff" stroke-width=".8"/><circle cx="8" cy="11.3" r="1.1" fill="#FFC24B"/>' },
     'lunge-line': { c: '#64285A', e: '<path d="M4.4 11.6l7.4-7.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M4.2 8.8l3 3" stroke="#F7B6E3" stroke-width="1.9" stroke-linecap="round"/>' },
     'boostball': { c: '#2F68D6', e: '<circle cx="8" cy="7.9" r="3.7" fill="#fff"/><path d="M8 6.3l1.5 1.1-.6 1.8H7.1l-.6-1.8z" fill="#0E1B3A"/>' },
-    'turf': { c: '#C8462F', e: '<rect x="3" y="6.6" width="6.6" height="6.6" rx="1.7" fill="#FFD9A8"/><rect x="4.3" y="7.9" width="4" height="4" rx=".8" fill="none" stroke="#C8462F" stroke-width=".8" stroke-dasharray="1.2 .9"/><path d="M6.3 6.6V5.4a2 2 0 0 1 2-2h2.4a2 2 0 0 1 2 2v3.1" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="12.7" cy="9.2" r="1.3" fill="#fff"/>' },
     'coil': { c: '#24804C', e: '<path d="M10.9 4.6C9 3.5 5.9 4 5.9 5.9s5.2 1.6 5.2 3.7-3.3 2.7-5.4 1.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.9" cy="4.6" r="1.2" fill="#C9F7A8"/>' },
     'trivium': { c: '#6A3AB0', e: '<path d="M5.9 5.9a2.1 2.1 0 1 1 3.1 1.8c-.7.4-1 .9-1 1.5v.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.4" r=".95" fill="#fff"/>' },
     'showdown': { c: '#1C6440', e: '<path d="M8 3.4c1.7 1.8 3.8 3 3.8 4.9 0 1.5-1.7 2.1-2.9 1.2l.6 2.2h-3l.6-2.2c-1.2.9-2.9.3-2.9-1.2 0-1.9 2.1-3.1 3.8-4.9z" fill="#fff"/>' },

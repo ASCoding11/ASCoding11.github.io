@@ -29,12 +29,12 @@
   var PAL = {
     paper: '#f3ece0', ink: '#231d24', inkSoft: '#4a4048', brass: '#b8892f', brassLight: '#d9b566',
     // walls
-    plaster: '#e9dfcc', stone: '#ddd5c4', teal: '#4f7f78', rose: '#c79a93', sky: '#a9bfcc', ochre: '#d7b46a', white: '#f2efe8',
+    plaster: '#efcdaa', stone: '#cbc3d6', teal: '#4f7f78', rose: '#c79a93', sky: '#a9bfcc', ochre: '#d7b46a', white: '#e4e0d9',
     night: '#465171', sage: '#b7c3a3', butter: '#ecd9a0', forest: '#5f7a62', grey: '#cfcabd', outside: '#c9bda6',
     // floors
-    woodA: '#c59a66', woodB: '#b3854f', woodC: '#d2ab7a', marbleA: '#efe9dc', marbleB: '#c6cdcc', slabA: '#e1d9c8', slabB: '#d3cab6',
-    concrete: '#cfccc4', tileA: '#f0ead9', tileB: '#9bb5a6', carpetA: '#3f4b6b', carpetB: '#4a5879', carpetC: '#6e5a7a',
-    lino: '#c9c5b4', walnutA: '#8a5c40', walnutB: '#754a33', walnutC: '#9a6b4b', mossA: '#7d9463', mossB: '#8ba271', slateA: '#8f9ba3', slateB: '#7f8c95', terrazzo: '#efe6d6',
+    woodA: '#c59a66', woodB: '#b3854f', woodC: '#d2ab7a', marbleA: '#e6dfd0', marbleB: '#b9c6c9', slabA: '#e1d9c8', slabB: '#d3cab6',
+    concrete: '#b3b0b2', tileA: '#ebe4d2', tileB: '#9bb5a6', carpetA: '#3f4b6b', carpetB: '#4a5879', carpetC: '#6e5a7a',
+    lino: '#c9c5b4', walnutA: '#8a5c40', walnutB: '#754a33', walnutC: '#9a6b4b', mossA: '#7d9463', mossB: '#8ba271', slateA: '#8f9ba3', slateB: '#7f8c95', terrazzo: '#e8dcc6',
     tarmac: '#8d8a86', paving: '#d8cfbd', grass: '#a9bb8a'
   };
 
@@ -162,11 +162,20 @@
       if (px * px + pz * pz <= r * r && i >= 0 && j >= 0 && i < W && j < D) prop[j * W + i] = 1;
     }
   }
+  // open(): is the straight way from one point to another free of walls and furniture, its end included?
+  function open(ax, az, bx, bz) { for (var n = Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(bz - az)) / (CELL * 0.2)) || 1, k = 1; k <= n; k++) if (blocked(ax + (bx - ax) * k / n, az + (bz - az) * k / n)) return false; return true; }
+  // tight(): how deep the circle is in the nearest wall or furniture (0: it has room)
+  function tight(x, z, r) {
+    var d2 = r * r, i, j, i1 = ci(x + r), j1 = cj(z + r), ax, az, ex, ez;
+    for (j = cj(z - r); j <= j1; j++) for (i = ci(x - r); i <= i1; i++) if (blockedCell(i, j)) { ax = x0 + i * CELL; az = z0 + j * CELL; ex = x - Math.max(ax, Math.min(x, ax + CELL)); ez = z - Math.max(az, Math.min(z, az + CELL)); d2 = Math.min(d2, ex * ex + ez * ez); }
+    return r - Math.sqrt(d2);
+  }
   // move(): step, then push the circle out of every blocked cell it overlaps (twice, so corners settle)
   function move(p, dx, dz, r) {
-    var steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dz)) / (CELL * 0.8))), s, n, i;
+    var steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dz)) / (CELL * 0.8))), s, n, i, wx, wz, was;
+    function fits(x, z) { return tight(x, z, r) <= Math.max(0.03, was + 1e-6) && open(wx, wz, x, z); }
     for (s = 0; s < steps; s++) {
-      p.x += dx / steps; p.z += dz / steps; if (p.x < x0 + r) p.x = x0 + r; if (p.x > x1 - r) p.x = x1 - r; if (p.z < z0 + r) p.z = z0 + r; if (p.z > z1 - r) p.z = z1 - r;
+      wx = p.x; wz = p.z; p.x += dx / steps; p.z += dz / steps; if (p.x < x0 + r) p.x = x0 + r; if (p.x > x1 - r) p.x = x1 - r; if (p.z < z0 + r) p.z = z0 + r; if (p.z > z1 - r) p.z = z1 - r;
       // (the cells to test are fixed before any push: a loop that followed the body could be led away without end)
       for (n = 0; n < 2; n++) for (var i0 = ci(p.x - r), i1 = ci(p.x + r), j1 = cj(p.z + r), j0 = cj(p.z - r), j = j0; j <= j1; j++) for (i = i0; i <= i1; i++) {
         if (!blockedCell(i, j)) continue;
@@ -179,6 +188,13 @@
           if (m === l) p.x = ax - r; else if (m === rr) p.x = ax + CELL + r; else if (m === u) p.z = az - r; else p.z = az + CELL + r;
         }
       }
+      // Squeezed into a corner or a slot, the pushes can lead through a wall, or hold the body where it can never leave. So a step counts only if the way is
+      // clear and it ends with room for the body; if not, slide along one wall, or stay.
+      if (blocked(wx, wz)) continue;
+      was = tight(wx, wz, r); if (was > 0.05 ? open(wx, wz, p.x, p.z) : fits(p.x, p.z)) continue;      // (put down somewhere too tight: pushed out, as long as it isn't through a wall)
+      p.x = wx + dx / steps; p.z = wz; if (Math.abs(dx) > 1e-6 && fits(p.x, p.z)) continue;
+      p.x = wx; p.z = wz + dz / steps; if (Math.abs(dz) > 1e-6 && fits(p.x, p.z)) continue;
+      p.x = wx; p.z = wz;
     }
     return p;
   }

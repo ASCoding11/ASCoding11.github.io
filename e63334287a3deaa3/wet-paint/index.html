@@ -39,7 +39,7 @@ window.WP_PREVIEW = true;
      (--ox) is the danger colour, kept for the guards. Each gallery has one wall colour of its own, so a room is known at a
      glance (WP.MAP.PAL in js/map.js names every building colour; the furniture's are in js/props.js).
   3. Shape language: round and chunky, like a vinyl toy. One soft, slightly squared body, widest at the hips, with the head
-     rising out of it; thick smooth arms with mitten hands; short legs, small shoes. Visitors wear plain clothes. Panels
+     rising out of it; thick smooth arms with mitten hands; legs about two fifths of the height, with knees that bend; small shoes. Visitors wear plain clothes. Panels
      and buttons have the same soft corners.
   4. Lighting: smooth and soft, from one warm key light, with a little shine and no lines drawn round anything. Walls and
      floors are flat colour with painted-in shade where they meet, and painted pools of lamplight and window light.
@@ -51,6 +51,7 @@ window.WP_PREVIEW = true;
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the locker while it is not public (js/looks.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="wet-paint" data-name="Wet Paint" data-after="#browse"></script> <!-- the shop in this game (gameshop.js) -->
 <title>Wet Paint</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -61,6 +62,25 @@ window.WP_PREVIEW = true;
 <link rel="stylesheet" href="wp.css">
 </head>
 <body class="museum">
+<script src="../loadscreen.js"></script> <!-- the loading screen (how to use it: at the top of that file) -->
+<script>
+if (!window.WP_LOCKED) LoadScreen.open({
+  game: 'wet-paint', name: 'Wet Paint', line: 'Sketch it, fake it, swap it, walk out.', look: 'card',
+  art: 'load.webp', spot: '78% 60%', spotUp: '74% 60%',
+  tiny: 'data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBACdASoYAA8APxFysFAsJqSisAgBgCIJZACdDBZAMYi64I136+oEwQNf6AD+kbcS47Lhq23moALvZyVM8trCNKHn/umT9mEuVlcUjJjDix5hCHU35UwU0zbduBCyla22+B3G0g5LazqHib+L1KYeZqyx3S3vfMreP3EfPqfyJuMkqd/cKz/+HhK5+0oynsPSO1HDvQogAA==',
+  kb: 480, say: 'Unlocking the front doors', steps: 1,
+  keys: [['W A S D', 'Walk'], ['Shift', 'Run'], ['Mouse', 'Look around'], ['F', 'Hold at a painting to sketch it'], ['M', 'Map and pause']],
+  touch: [['Left thumb', 'Walk. Push further to run'], ['Right thumb', 'Look around'], ['Round button', 'Hold at a painting to sketch it'], ['Small map', 'Tap to open it']],
+  tips: ['Real visitors stroll. Running gets you looked at.', 'Hang your fake when nobody is looking your way.', 'As the guard, listen: people with a speech bubble have seen something.', 'The guard only gets three arrests. Be sure first.'],
+  css: '#ls{--ls-bg:#ece3d2;--ls-card:#faf6ed;--ls-card-ink:#231b24;--ls-dim:rgba(35,27,36,.74);--ls-hot:#ffc62e;--ls-track:rgba(35,27,36,.14);--ls-big:"Baloo 2","Trebuchet MS",sans-serif;--ls-text:Nunito,system-ui,sans-serif;--ls-size:clamp(50px,6vw,86px);--ls-r:12px;--ls-bar-r:6px;--ls-key:#fff;--ls-key-ink:#231b24;--ls-key-line:rgba(35,27,36,.2);--ls-btn-ink:#231b24}#ls .ls-bar{height:12px}#ls .ls-in{font-weight:700}' +
+    '@media (orientation:landscape){#ls.ls-card .ls-in{inset:clamp(10px,3.4vh,28px) auto clamp(10px,3.4vh,28px) max(clamp(10px,3.4vh,28px),env(safe-area-inset-left));border-radius:26px;box-shadow:0 10px 34px rgba(35,27,36,.28);padding:clamp(14px,3.4vh,34px) 34px}}',
+  es: { 'Sketch it, fake it, swap it, walk out.': 'Bocétalo, falsifícalo, cámbialo y sal.', 'Unlocking the front doors': 'Abriendo las puertas', 'Hanging the pictures': 'Colgando los cuadros', 'Walk': 'Caminar', 'Run': 'Correr', 'Mouse': 'Ratón', 'Look around': 'Mirar alrededor',
+    'Hold at a painting to sketch it': 'Mantén ante un cuadro para bocetarlo', 'Map and pause': 'Mapa y pausa', 'Left thumb': 'Pulgar izquierdo', 'Right thumb': 'Pulgar derecho', 'Walk. Push further to run': 'Caminar. Empuja más para correr', 'Round button': 'Botón redondo', 'Small map': 'Mapa pequeño', 'Tap to open it': 'Tócalo para abrirlo',
+    'Real visitors stroll. Running gets you looked at.': 'Los visitantes pasean. Si corres, te miran.', 'Hang your fake when nobody is looking your way.': 'Cuelga tu copia cuando nadie mire hacia ti.', 'As the guard, listen: people with a speech bubble have seen something.': 'De guardia, escucha: quien tiene un globo de diálogo ha visto algo.', 'The guard only gets three arrests. Be sure first.': 'El guardia solo tiene tres arrestos. Asegúrate antes.' }
+});
+// the letters on the signs: asked for now, so that they are here before the signs are painted (js/museum.js paints them again if they were not)
+var lettersIn = document.fonts && document.fonts.load ? Promise.all(['700 20px "Baloo 2"', '600 20px Nunito', '800 20px Nunito'].map(function (f) { return document.fonts.load(f); })).then(function () { window.WP_LETTERS = true; }, function () {}) : Promise.resolve();
+</script>
 <canvas id="gl" aria-label="The museum"></canvas>
 <header id="hud">
   <div id="plate" data-noi18n><span id="plateNo"></span><b id="roomName"></b></div>
@@ -78,6 +98,7 @@ window.WP_PREVIEW = true;
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16.4 3.2l4.4 4.4-2.1 2.1-4.4-4.4z"/><path d="M13.1 6.5l4.4 4.4L8 20.4 3 21.5l1-5.2z"/></symbol>
   <symbol id="i-brush" viewBox="0 0 24 24"><path d="M20.5 3.5c-4 1.4-8.6 5.3-11 9l2.6 2.6c3.7-2.4 7.5-7 9-11.1z"/><path d="M8.2 13.8c-2 .2-3 1.5-3.2 3.3-.1 1.2-.7 2-1.8 2.4 1 .9 2.5 1.3 4 1.1 2.3-.3 3.8-2 3.5-4.3z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 3.500v4h5a6.500 6.500 0 0 1 0 13H6.500v-3H14a3.500 3.500 0 0 0 0-7H9v4L2.500 9z"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M15.5 3.2l5 4.3-5 4.3V9H4V6h11.5z"/><path d="M8.5 12.2l-5 4.3 5 4.3V18H20v-3H8.5z"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M4 3h9v5h-2V5H6v14h5v-3h2v5H4z"/><path d="M16 7l5 5-5 5v-3.7H9v-2.6h7z"/></symbol>
   <symbol id="i-tick" viewBox="0 0 24 24"><path d="M9.6 19.2L3 12.6l2.4-2.4 4.2 4.2 9-9L21 7.800z"/></symbol>
@@ -125,6 +146,7 @@ window.WP_PREVIEW = true;
     <header><div class="mark"><b data-noi18n>Wet Paint</b></div><div id="sides" role="group" aria-label="Which side are you on?"><button type="button" id="sideThief">Thief</button><button type="button" id="sideGuard">Guard</button></div><button type="button" data-mute>Sound on</button><div data-lang-toggle></div></header>
     <h1 id="cardT"></h1><p id="cardS"></p>
     <div class="lvl"><span id="lvlH">Level</span><div id="levels" role="group" aria-labelledby="lvlH"></div><p id="lvlT"></p></div>
+    <p id="twist" hidden data-noi18n></p>
     <div id="cardPics"></div>
     <dl class="sum"><div><dt>Time</dt><dd id="sTime" data-noi18n></dd></div><div><dt id="sWhat">Fakes noticed</dt><dd id="sSeen" data-noi18n></dd></div><div><dt id="sBestT">Best for all three</dt><dd><span id="sBest" data-noi18n></span> <em id="sNew">New best</em></dd></div></dl>
     <ol class="how thief">
@@ -134,10 +156,10 @@ window.WP_PREVIEW = true;
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg><div><b>Escape</b><span>Follow the arrows out of the museum</span></div></li>
     </ol>
     <ol class="how guard">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><div><b>Watch</b><span>Look for sketching, painting or hands on a painting</span></div></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-say"/></svg><div><b>Listen</b><span>Walk up to visitors with a speech bubble</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><div><b>Watch</b><span>Who draws, paints or runs?</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-say"/></svg><div><b>Listen</b><span>Go to people with a speech bubble</span></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg><div><b>Arrest</b><span class="k"><span>Get close and hold</span> <kbd data-noi18n>F</kbd></span><span class="t">Get close and hold the button</span></div></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cuffs"/></svg><div><b>Careful</b><span>You only have 3 arrests</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cuffs"/></svg><div><b>Careful</b><span>Only 3 arrests: see them do it first</span></div></li>
     </ol>
     <p class="keys k"><span><kbd data-noi18n>W</kbd><kbd data-noi18n>A</kbd><kbd data-noi18n>S</kbd><kbd data-noi18n>D</kbd> <i>walk</i></span><span><kbd data-noi18n>Shift</kbd> <i>run</i></span><span><kbd>mouse</kbd> <i>look</i></span><span><kbd data-noi18n>M</kbd> <i>map and pause</i></span></p>
     <footer><div class="two"><button type="button" id="go"></button><button type="button" id="friends">With friends</button></div><button type="button" id="other"></button><button type="button" id="browse">Just explore</button><a id="looks" href="cast.html">Change character</a></footer>
@@ -184,15 +206,22 @@ window.WP_PREVIEW = true;
 <script src="js/crowd.js"></script>
 <script src="js/gear.js"></script>
 <script src="js/sound.js"></script>
+<script src="js/parts.js"></script>
 <script src="js/paint.js"></script>
 <script src="js/fake.js"></script>
+<script src="js/twists.js"></script>
 <script src="js/rogues.js"></script>
 <script src="js/guide.js"></script>
 <script src="js/heist.js"></script>
-<script src="js/museum.js"></script>
-<script src="js/net.js"></script>
-<script src="js/online.js"></script>
-<script src="../shop/catalog/wet-paint.js"></script>
-<script src="js/looks.js"></script>
+<script>
+/* the last five in the same order, once the loading screen shows what is happening: js/museum.js builds the whole
+   museum in one go and holds the page meanwhile. The signs' letters get up to 0.6 s to arrive: painting every sign twice takes longer */
+(function () {
+  Promise.race([lettersIn, new Promise(function (r) { setTimeout(r, 600); })]).then(function () { LoadScreen.step('Hanging the pictures'); return LoadScreen.painted(); }).then(function () {
+    var L = ['js/museum.js', 'js/net.js', 'js/online.js', '../shop/catalog/wet-paint.js', 'js/looks.js'];
+    L.forEach(function (src, i) { var s = document.createElement('script'); s.src = src; s.async = false; if (i === L.length - 1) s.onload = LoadScreen.done; document.body.appendChild(s); });
+  });
+})();
+</script>
 </body>
 </html>

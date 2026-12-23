@@ -72,7 +72,7 @@ HEAD = '''<!doctype html>
   </div>
 '''
 
-FOOT = '''  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
+FOOT = '''  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/outreach/">Outreach</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
 </div>
 <script src="/analytics/tracker.js" data-site="play" defer></script>
 <script src="/account/account.js" defer></script>
@@ -118,8 +118,8 @@ def search_words():
     now = dict((f, n.replace("\\'", "'")) for f, n in re.findall(r"^\s*\['([a-z0-9-]+)','((?:[^'\\]|\\.)*)'", phone, re.M))
     keys, plays = pairs('KEYWORDS'), pairs('HOW')
     return {f: {'also': [n for n in [now.get(f)] + old.get(f, []) if n],
-                # (this page is public and indexed: no other company's game name on it)
-                'words': ' '.join([keys.get(f, '').replace(' pictionary', '')] + [how.get(c, '') for c in plays.get(f, '')]).strip()}
+                # (this page is public and indexed: no other company's game name on it, so gamesearch.js's LIKE isn't read)
+                'words': ' '.join([keys.get(f, '')] + [how.get(c, '') for c in plays.get(f, '')]).strip()}
             for f in set(keys) | set(old) | set(now)}
 
 
@@ -168,7 +168,7 @@ def main():
             continue
         out += f'  <h2 class="pg-cat" id="{c.lower()}">{e(c)} games</h2>\n  <div class="pg-grid">\n'
         out += ''.join(hub_card(g, find) for g in gs) + '  </div>\n'
-    out += FOOT.replace('<script src="/analytics/', '<script src="/gamefind.js?v=20261223a" defer></script>\n<script src="/play/find.js?v=20261223a" defer></script>\n<script src="/analytics/', 1)
+    out += FOOT.replace('<script src="/analytics/', '<script src="/gamefind.js?v=20261223b" defer></script>\n<script src="/play/find.js?v=20261223a" defer></script>\n<script src="/analytics/', 1)
     open(os.path.join(PLAY, 'index.html'), 'w').write(out)
 
     # One page per game

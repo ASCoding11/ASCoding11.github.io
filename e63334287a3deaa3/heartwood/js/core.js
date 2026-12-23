@@ -57,6 +57,8 @@
   'use strict';
   var T = root.Tycoon || (typeof require === 'function' ? require('../../tycoon.js') : null);
   var D = (root.HW && root.HW.DATA) || (typeof require === 'function' ? require('./data.js') : null);
+  var Daily = root.TycoonJobs || (typeof require === 'function' ? require('../../tycoon-jobs.js') : null), Jobs = root.HWJobs || (typeof require === 'function' ? require('./jobs.js') : null);
+  var House = root.HWHouse || (typeof require === 'function' ? require('./house.js') : null);
   var DT = 0.1, KIND_ORDER = ['log', 'plank', 'furn'];
   var EXTRA_KIND = { jack: 1, carry: 1, fork: 1, boss: 1 };   // hires an Extra Hands pass adds one more of
 
@@ -72,6 +74,8 @@
     var S, H = [], ev = [], perks = { x2: false, auto: false, speed: false, storage: false, offline: false, tool: false, mega: false, crew1: false, crew2: false, crew3: false };
     var offlineMode = false, offTally = 0, offBase = 0, revBuckets = [], revAcc = 0, revT = 0, autoT = 0, woodRev = {};
     core.ev = ev;
+    // the jobs of the day hear every event the moment it happens (js/jobs.js)
+    Object.defineProperty(ev, 'push', { value: function (e) { if (core.jobs) core.jobs.hear(e); return Array.prototype.push.call(ev, e); } });
     core.spOf = spOf;
     core.H = H;
 
@@ -88,6 +92,8 @@
         mk: { stock: [], n: 0, line: D.SHOP.start, t: 0, sv: 0 },
         ord: null,   // the big order (D.ORDER): { w: whose, n: pieces, got, t: seconds of play it has taken, pay }
         bal: D.BAL, lg0: 0, inc: 0, incT: 0,   // which price list this save was made with (see oldPrices), Legacy already earned under the old one, average income and the seconds behind it
+        jobs: null,   // today's three jobs (../tycoon-jobs.js); null = new today
+        th: null,     // the treehouse (house.js); null = not begun
         set: { q: '', sfx: 0.8, mus: 0.45, mute: false, sci: false }
       };
       for (var k in D.STATIONS) s.sts[k] = { inq: [], out: [], t: 0 };
@@ -96,7 +102,7 @@
     core.reset = function (keepLegacy) {
       var old = S;
       S = fresh();
-      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'lastT', 'set', 'redeemed', 'boosts', 'playTime', 'tut', 'tips'].forEach(function (k) { S[k] = old[k]; });
+      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'lastT', 'set', 'redeemed', 'boosts', 'playTime', 'tut', 'tips', 'jobs', 'th'].forEach(function (k) { S[k] = old[k]; });
       if (keepLegacy && old && old.pads.lodge) S.pads.lodge = { lv: old.pads.lodge.lv, paid: 0 };   // the Great Lodge stands for good
       core.S = S; woodRev = {};
       H.length = 0; syncHelpers(true); lineUp();
@@ -125,6 +131,7 @@
       if (o.set && typeof o.set === 'object') { f.set.q = /^(low|medium|high)$/.test(o.set.q) ? o.set.q : ''; f.set.sfx = Math.min(1, num(o.set.sfx, 0.8)); f.set.mus = Math.min(1, num(o.set.mus, 0.45)); f.set.mute = o.set.mute === true; f.set.sci = !!o.set.sci; }
       if (o.boosts && typeof o.boosts === 'object') for (var b in o.boosts) { var x = o.boosts[b]; if (x && num(x.t, 0) > 0 && num(x.mult, 0) > 0) f.boosts[b] = { mult: x.mult, t: x.t }; }
       if (o.ord && typeof o.ord === 'object' && num(o.ord.n, 0) >= 1) f.ord = { w: Math.floor(num(o.ord.w, 0)) % D.ORDER.who.length, n: Math.min(D.ORDER.max, Math.floor(o.ord.n)), got: Math.floor(num(o.ord.got, 0)), t: num(o.ord.t, 0), pay: num(o.ord.pay, 0) };
+      f.jobs = Daily.clean(o.jobs); f.th = House.clean(o.th);
       if (Array.isArray(o.redeemed)) f.redeemed = o.redeemed.filter(function (s) { return typeof s === 'string'; }).slice(-200);
       if (o.pads && typeof o.pads === 'object') D.PADS.forEach(function (p) {
         var v = o.pads[p.id]; if (!Array.isArray(v)) return;
@@ -181,7 +188,7 @@
     }
     core.save = function () {
       var o = {};
-      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'runT', 'lastT', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed', 'bal', 'lg0', 'inc', 'incT', 'ord'].forEach(function (k) { o[k] = S[k]; });
+      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'runT', 'lastT', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed', 'bal', 'lg0', 'inc', 'incT', 'ord', 'jobs', 'th'].forEach(function (k) { o[k] = S[k]; });
       o.p = { x: +S.p.x.toFixed(2), z: +S.p.z.toFixed(2), stack: S.p.stack.map(function (it) { return [it[0], it[1]]; }) };
       o.trees = S.trees.map(function (t) { var a = [t.st, +t.hp.toFixed(2), t.left, +t.t.toFixed(1)]; if (t.g) a.push(1); return a; });
       o.pads = {}; D.PADS.forEach(function (p) { var v = S.pads[p.id]; if (v) o.pads[p.id] = [v.lv, v.paid]; });
@@ -247,7 +254,7 @@
     core.opWorking = opWorking; core.slacking = slacking;
     function legacyMult() { return 1 + D.LEGACY.per * S.legacy; }
     function paidMult() { var m = 1; for (var k in S.boosts) m *= S.boosts[k].mult; return m; }
-    function priceMult() { return (1 + D.UPG.price * padLv('price')) * (1 + D.UPG.kiln * padLv('kiln')) * legacyMult() * lupMult('fortune') * lodgeMult() * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * (perks.auto ? D.PERK.tip : 1) * (perks.storage ? D.PERK.yards : 1) * Math.pow(D.PERK.hands, crewExtra()); }
+    function priceMult() { return (1 + D.UPG.price * padLv('price')) * (1 + D.UPG.kiln * padLv('kiln')) * legacyMult() * lupMult('fortune') * lodgeMult() * core.house.mult() * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * (perks.auto ? D.PERK.tip : 1) * (perks.storage ? D.PERK.yards : 1) * Math.pow(D.PERK.hands, crewExtra()); }
     // THE GREAT LODGE: the building that is never finished. A floor at a time, each one +D.LODGE.per on every sale, and it
     // stays up when a new camp starts.
     function lodgeMult() { return 1 + D.LODGE.per * padLv('lodge'); }
@@ -289,6 +296,7 @@
       for (var k in D.STATIONS) if (stOpen(k)) out.push(D.STATIONS[k].body);
       out.push(D.MARKET.body);
       for (k in D.SHEDS) if (padLv(k) > 0) out.push(D.SHEDS[k]);
+      if (areaOpen('hills')) out.push(D.HOUSE.body);
       return out;
     }
     core.solids = solids;
@@ -352,15 +360,12 @@
       return moveToward(h, x, z, sp, dt);
     }
     // where helpers stand to hand things over, so they line up next to a spot instead of piling onto it:
-    // an arc round a machine's drop or pick-up spot (side: the angle of its middle), and a row beside the market shelf
+    // an arc round a machine's drop or pick-up spot (side: the angle of its middle), and a place of their own behind the truck
     function arcSpot(pt, k, n, side, fork) {
       var a = fork ? side - (0.75 + 0.75 * k) : side + ((k % n) - (n - 1) / 2) * (2.4 / n), r = fork ? 2.3 : 1.3 + 0.55 * (Math.floor(k / n) % 3);   // (three rows: a full valley has 18 lumberjacks)
       return [pt[0] + Math.cos(a) * r, pt[1] + Math.sin(a) * r];
     }
-    function shelfSpot(h) {
-      if (h.role === 'fork') return [5.3 - 1.5 * Math.floor(h.n / 2), 5.9 + 1.7 * (h.n % 2)];
-      return [7.3 - 0.62 * (h.n % 5), 4.75 + 0.6 * (Math.floor(h.n / 5) % 2)];
-    }
+    function shelfSpot(h) { var a = h.role === 'fork' ? D.SPOTS.dock : D.SPOTS.shelf; return a[h.n % a.length]; }
     core.shelfSpot = shelfSpot; core.arcSpot = arcSpot;
 
     // ------------------------------------------------------------------ helpers (hired on pads)
@@ -523,8 +528,8 @@
     function customer(id, slot) {
       var furn = stOpen('shop') && crand(id, 'k') < D.SHOP.furnShare, r = furn ? D.SHOP.furn : D.SHOP.plank;
       var q = Math.max(1, Math.round((r[0] + (r[1] - r[0]) * crand(id, 'q')) * orderMult()));
-      var at = slot == null ? D.SHOP.spawn : D.SHOP.slots[slot];
-      return { id: id, k: furn ? 'furn' : 'plank', sp: pickWood(id), any: false, q: q, x: at[0] + (slot == null ? (crand(id, 'x') - 0.5) * 1.2 : 0), z: at[1], ok: slot != null, wait: 0, look: Math.floor(crand(id, 'l') * 1e6) };
+      var at = slot == null ? [D.SHOP.spawn[0] + D.SHOP.lanes[0], D.SHOP.spawn[1]] : D.SHOP.slots[slot];
+      return { id: id, k: furn ? 'furn' : 'plank', sp: pickWood(id), any: false, q: q, x: at[0] + (slot == null ? (crand(id, 'x') - 0.5) * 0.4 : 0), z: at[1], ok: slot != null, wait: 0, look: Math.floor(crand(id, 'l') * 1e6) };
     }
     // (re)build the line from the save: the last S.mk.line customers, standing in their places
     function lineUp() {
@@ -551,7 +556,7 @@
       return -2;
     }
     function stepShop(dt) {
-      var mk = S.mk, sp = D.SHOP.walk;
+      var mk = S.mk, sp = D.SHOP.walk, road = [D.SHOP.road[0] + D.SHOP.lanes[0], D.SHOP.road[1]];
       // arrivals
       if (C.length < lineMax()) {
         mk.t += dt;
@@ -560,9 +565,9 @@
       // everyone walks up to their place in line
       for (var i = 0; i < C.length; i++) {
         var c = C[i], to = D.SHOP.slots[i];
-        if (c.z > D.SHOP.road[1] + 0.05) to = D.SHOP.road;   // still on the road up from the bridge
+        if (c.z > road[1] + 0.05) to = road;   // still on the road up from the bridge
         var dx = to[0] - c.x, dz = to[1] - c.z, d = Math.sqrt(dx * dx + dz * dz);
-        if (d <= sp * dt) { c.x = to[0]; c.z = to[1]; c.ok = to !== D.SHOP.road; } else { c.x += dx / d * sp * dt; c.z += dz / d * sp * dt; if (i === 0) c.ok = false; }
+        if (d <= sp * dt) { c.x = to[0]; c.z = to[1]; c.ok = to !== road; } else { c.x += dx / d * sp * dt; c.z += dz / d * sp * dt; if (i === 0) c.ok = false; }
       }
       var f = C[0], who = server();
       if (!f || !f.ok || who === -2) return;
@@ -615,6 +620,7 @@
       }
       if (inZone(P, D.MARKET.sell)) return { kind: 'sell' };
       if (inZone(P, D.MARKET.cash)) return { kind: 'cash' };
+      if (core.house.wants() && inZone(P, D.HOUSE.drop)) return { kind: 'house' };
       return null;
     }
     core.zoneAt = function () { return zoneAt(S.p); };
@@ -634,6 +640,7 @@
     }
     function stepPlayer(dt, inp) {
       var P = S.p, cap = stackCap();
+      if (core.house.step(dt)) return;   // on the zip line
       // move: ease towards the wanted velocity, then slide along walls
       var mx = (inp && inp.mx) || 0, mz = (inp && inp.mz) || 0, m = Math.sqrt(mx * mx + mz * mz);
       if (m > 1) { mx /= m; mz /= m; m = 1; }
@@ -694,6 +701,10 @@
         } else if (z.kind === 'cash' && S.counter > 0) {
           busy = true; bank('you');
           if (S.tut === 4) S.tut = 5;
+        } else if (z.kind === 'house') {
+          var li = topIndex(P.stack, ['log']);
+          if (li >= 0) busy = true;
+          while (P.xt >= xfer && li >= 0 && core.house.wants()) { P.xt -= xfer; core.house.take(P.stack.splice(li, 1)[0]); li = topIndex(P.stack, ['log']); }
         }
       }
       // Auto-Collect: output piles fly to you from further away
@@ -843,7 +854,7 @@
         else {
           var j = carrierJob();
           if (j) { h.job = j; h.st = 'go'; }
-          else { var idle = fork ? D.SPOTS.forkIdle : D.SPOTS.carrierIdle; walkTo(h, idle[0] + (h.n % 4) * (fork ? 1.3 : 0.9), idle[1] - Math.floor(h.n / 4) * 1.0, sp, dt); h.st = 'wait'; return; }
+          else { var idle = shelfSpot(h); walkTo(h, idle[0], idle[1], sp, dt); h.st = 'wait'; return; }
         }
       }
       if (h.st === 'go') {
@@ -992,7 +1003,7 @@
     }
     core.step = function (dt, inp) {
       dt = dt || DT;
-      if (!offlineMode) { stepPlayer(dt, inp); S.playTime += dt; stepOrder(dt); }
+      if (!offlineMode) { stepPlayer(dt, inp); S.playTime += dt; stepOrder(dt); core.jobs.tick(dt); }
       stepHelpers(dt);
       stepTrees(dt);
       stepStations(dt);
@@ -1190,6 +1201,10 @@
     // 10 points at $1M, then growing slower than the camp does (D.LEGACY.pow), so a new camp is a help, not a skip
     core.legacyGain = function () { return S.run >= D.LEGACY.unit ? Math.max(Math.floor(10 * Math.pow(S.run / D.LEGACY.unit, D.LEGACY.pow) + 1e-9), S.lg0) : 0; };
     // how much bigger sales get with a new camp now: 1 = twice what they are (0 if there is nothing to gain yet)
+    // time for a new camp: it would at least double your sales, and the next big thing is minutes away. tellCamp says it
+    // once, in the very first camp (S.tips bit 2), for the banner
+    core.campTime = function () { if (core.legacyBoost() < 1) return false; var b = core.nextPad(false); return !b || core.farOff(core.padLeft(b.id)); };
+    core.tellCamp = function () { if (S.prestiges > 0 || S.tips & 2 || !core.campTime()) return false; S.tips |= 2; return true; };
     core.legacyBoost = function () { var g = core.legacyGain(); return g < 1 ? 0 : D.LEGACY.per * g / legacyMult(); };
     core.doLegacy = function () {
       var g = core.legacyGain(); if (g < 1) return false;
@@ -1286,7 +1301,9 @@
       return true;
     };
     core.dev = function (cash) { S.cash += T.safe(cash); };
+    core.house = House(core, Daily);   // the treehouse (js/house.js)
     core.reset(false);
+    core.jobs = Jobs(core, Daily);   // the three jobs a day (js/jobs.js)
     return core;
   }
 

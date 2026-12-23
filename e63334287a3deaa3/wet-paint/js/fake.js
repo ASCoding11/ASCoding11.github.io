@@ -1,11 +1,13 @@
 /*
  * Wet Paint: a fake on the wall (WP.Fake): the copy somebody painted at the easel (js/paint.js), still wet.
  *
- *   var f = new WP.Fake(scene, p, seed, copy, dye)    p: the picture it covers (world.pictures), copy: from WP.easel.copy(),
+ *   var f = new WP.Fake(scene, p, seed, copy, dye, lit)    p: the picture it covers (world.pictures), copy: from WP.easel.copy(),
  *                                                     dye(runs), if given, recolours the runs (js/locker.js), never their shape or timing
+ *                                                     lit: what the light there leaves of the colours (js/world.js: lit), or null
  *   f.show(k)      unrolled over the original this far, 0 to 1
  *   f.wet(k)       0 fresh, 1 ruined: it sags, runs down the wall and makes a pool on the floor
  *   f.age, f.holds seconds since it was hung, and how many it lasts before it runs (js/heist.js counts)
+ *   f.flaw         the part of it that is clearly the wrong colour (js/paint.js), or ''; a guard who looks closely can tell
  *   f.free()       take it away again
  */
 (function () {
@@ -16,10 +18,10 @@
   function lin(hex) { return new T.Color(hex).convertSRGBToLinear(); }
 
   // Three layers: the copy over the picture (unrolled from left to right by show(p)), the drips down the wall, the pool on the floor
-  function Fake(scene, p, seed, copy, dye) {
+  function Fake(scene, p, seed, copy, dye, lit) {
     var d = ART.WORKS[p.id], r = ART.rng(seed), w = 288, h = Math.round(w * d.h / d.w), i;
     if (h > 420) { w = Math.round(w * 420 / h); h = 420; }
-    this.p = p; this.d = d; this.w = w; this.h = h; this.age = 0; this.holds = copy.holds; this.k = 0; this.drawn = -1; this.noticed = false; this.seen = 0; this.done = false; this.group = new T.Group(); this.scene = scene;
+    this.p = p; this.d = d; this.w = w; this.h = h; this.age = 0; this.holds = copy.holds; this.flaw = copy.flaw || ''; this.eyed = 0; this.k = 0; this.drawn = -1; this.noticed = false; this.seen = 0; this.done = false; this.group = new T.Group(); this.scene = scene;
     var a = Math.atan2(p.nx, p.nz); this.group.position.set(p.x, p.y, p.z); this.group.rotation.y = a; scene.add(this.group);
     function canvas(cw, ch) { var c = document.createElement('canvas'); c.width = cw; c.height = ch; return c; }
     function tex(c) { var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; }
@@ -37,6 +39,7 @@
     this.wallC = canvas(w, 160); this.wallT = tex(this.wallC); this.wall = new T.Mesh(new T.PlaneGeometry(d.w, d.w * 160 / w), new T.MeshBasicMaterial({ map: this.wallT, transparent: true, depthWrite: false })); this.wall.position.set(0, -d.h / 2 - d.w * 80 / w + 0.01, p.dep + 0.012); this.wall.visible = false; this.wall.renderOrder = 1; this.group.add(this.wall);
     this.pool = new T.Group(); this.pool.rotation.x = -PI / 2; this.pool.position.set(0, -p.y + 0.037, 0.3); this.pool.visible = false; this.group.add(this.pool);
     for (i = 0; i < 5; i++) { var q = this.runs[i * 3]; var b = new T.Mesh(new T.CircleGeometry(0.1 + r() * 0.16, 18), new T.MeshBasicMaterial({ color: lin(q.col), polygonOffset: true, polygonOffsetFactor: -1 - i })); b.position.set((q.x - 0.5) * d.w, (r() - 0.5) * 0.2, i * 0.001); b.scale.y = 0.6; this.pool.add(b); }
+    if (lit) this.group.traverse(function (m) { if (m.material && m.material.color) m.material.color.multiply(lit); });
     this.show(0);
   }
   Fake.prototype.show = function (k) {                  // unrolled this far

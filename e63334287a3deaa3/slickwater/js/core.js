@@ -85,7 +85,9 @@
 
   /* ---- settings and save. localStorage 'slickwater:save' =
        { v: 1, settings: {quality, sens, vol, invertY, reduceMotion, farCam, music, radio}, missions: {id: {done, best}}, cash,
-         hints: {id: 1},                       the first-run tips already shown
+         hints: {id: 1},                       the first-run tips already shown; hints.finds is finds.js's (see there why)
+         left: {id, hot},                      only while a job is going on: the one to offer again if the page is closed in the middle (mission.js)
+         gold: {id: 1},                        jobs whose prize for a first gold time has been paid (mission.js)
          orders: {n, best},                    car orders delivered, the most one has paid (orders.js)
          garage: {owned: {slot: [n]}, worn: {slot: n}} }       (garage.js)
      Older v: 1 saves have fewer fields; every field is checked here, so a missing or damaged one gets its default. */
@@ -100,6 +102,8 @@
       if (isObj(j.missions)) S.missions = j.missions;
       if (typeof j.cash === 'number' && isFinite(j.cash)) S.cash = Math.round(SW.clamp(j.cash, 0, 1e9));
       if (isObj(j.hints)) S.hints = j.hints;
+      if (isObj(j.gold)) S.gold = j.gold; else if ('gold' in j) S.gold = { '?': 1 };      // damaged: mission.js counts the golds already there as paid
+      if (isObj(j.left) && typeof j.left.id === 'string') S.left = { id: j.left.id, hot: j.left.hot === true };
       const whole = (n) => (typeof n === 'number' && isFinite(n) && n > 0 ? Math.floor(Math.min(n, 1e9)) : 0);
       if (isObj(j.orders)) { S.orders.n = whole(j.orders.n); S.orders.best = whole(j.orders.best); }
       if (isObj(j.garage)) {

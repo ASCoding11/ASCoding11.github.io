@@ -30,7 +30,7 @@
         $('x-line').textContent = MO.T(!MO.mp && M.hasCp && M.hasCp() ? 'Your device took back the graphics memory the game was using. Reload the page to carry on; your last checkpoint is kept.' : 'Your device took back the graphics memory the game was using. Reload the page to carry on.'); $('glost').classList.add('on'); $('b-reload').focus(); });
       $('b-reload').addEventListener('click', () => location.reload());
       const def = MO.missions.pick(); if (!MO.mp) { MO.save.last = def.id; MO.store(); } titleText(def);
-      await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, 'Raising the storm'); });
+      await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, !def.mood || /^(night|snow)/.test(def.mood) ? 'Raising the storm' : 'Building the map'); });
       await later(() => { MO.level.build(def); bootStep(0.7, 'Building the map'); });
       await later(() => { MO.fx.init(); MO.fx.setDry(MO.props.dry); MO.weapon.init(); MO.actions.init(); MO.hud.init(); MO.input.init(canvas); bootStep(0.95, 'Checking the weapon'); });
       await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); ui();
@@ -72,7 +72,13 @@
     if (deployT) { clearTimeout(deployT); deployT = 0; $('fade').classList.remove('on'); }      // (Retry, then Quit before the fade is over: quitting wins)
     if (MO.cine && MO.cine.on) { M.state = 'title'; MO.cine.stop(true); }
     M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.squad.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
-  MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; MO.input.unlock(); show(s); });
+  MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; const end = s === 'done' && !MO.mp && !MO.params.has('nocine') && MO.missions.current.num === MO.missions.list.length;
+    if (end && ending(() => { MO.input.unlock(); show('done'); })) return;      // (the last mission: the film that closes the campaign, then the grade)
+    MO.input.unlock(); show(s); });
+  /* the closing film (story.js 'end'), over the last mission's own world; false if there is none. M.state stays 'cine' while it runs */
+  function ending(then) { const f = MO.cine && MO.cine.films.end; if (!f || MO.cine.on) return false; const back = M.state;
+    MO.hud.clock(''); MO.enemies.clear(); MO.squad.clear(); MO.audio.setIntensity(0); M.state = 'cine'; show('');
+    MO.cine.play(f, () => { if (M.state !== 'cine') return; M.state = back; then(); last = performance.now(); }); return true; }
 
   function titleText(def) {
     $('t-num').textContent = 'M' + def.num; $('t-title').textContent = MO.T(def.title); $('t-place').textContent = MO.T(def.place); $('t-line').textContent = MO.T(def.line);
@@ -86,6 +92,7 @@
     for (const d of C.list) { const r = C.rec(d.id), open = C.unlocked(d), cur = d === C.current;
       row(d.num, d.title, d.line, r.done ? MO.T('Done') + ' · ' + MO.T(['Ragged', 'Loud', 'Steady', 'Clean', 'Sharp', 'Textbook'][r.best || 0]) : open ? (cur ? MO.T('Ready') : MO.T('Play')) : MO.T('Locked'), open, cur,
         () => { MO.audio.ready && MO.audio.play('ui_click'); if (cur) { show('title'); return; } go(d.id); }); }
+    if (MO.service) MO.service.draw($('rc-camp')); $('rc-camp').hidden = !MO.service;
     for (const c of C.COMING) row(c.num, c.title, c.line, MO.T('Coming soon'), false, false, null);
     show('missions');
   }
@@ -97,7 +104,7 @@
     for (const d of C.list) { const open = C.unlocked(d), ch = ST.chapters[d.id]; if (!ch) continue;
       const e = add(open ? (d === C.current ? 'cur' : '') : 'lock', 'M' + d.num, open ? MO.T(d.title) + '  ·  ' + MO.T(d.place) : MO.T('Locked'), open ? MO.T(ch.before) + (C.rec(d.id).done ? ' ' + MO.T(ch.after) : '') : MO.T('Finish the mission before it to read on.'));
       if (d === C.current) setTimeout(() => { try { e.scrollIntoView({ block: 'nearest' }); } catch (x) {} }, 80); }
-    $('b-ywatch').hidden = !(MO.cine && MO.cine.films[C.current.id]);
+    $('b-ywatch').hidden = !(MO.cine && MO.cine.films[C.current.id]); $('b-yend').hidden = !(MO.cine && MO.cine.films.end && C.current.num === C.list.length && C.rec(C.current.id).done);
     resetArm(false);
     show('story');
   }
@@ -142,10 +149,11 @@
     const fullText = () => { $('b-full').textContent = MO.T(isFull() ? 'Exit full screen' : 'Full screen'); };
     on('b-full', () => { try { if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const p = (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } } catch (e) {} setTimeout(() => { fullText(); if (!isFull()) $('p-tip').hidden = false; }, 500); });
     document.addEventListener('fullscreenchange', fullText); document.addEventListener('webkitfullscreenchange', fullText); fullText();
-    on('b-missions', missionList); on('b-story', storyCard); on('b-yclose', () => show('title')); on('b-yreset', resetStory); on('b-ywatch', () => deploy(false, false, true)); on('b-mclose', () => show('title')); on('b-next', () => { const n = MO.missions.list.find((d) => d.num === MO.missions.current.num + 1); if (n) go(n.id); });
+    on('b-missions', missionList); on('b-story', storyCard); on('b-yclose', () => show('title')); on('b-yreset', resetStory); on('b-ywatch', () => deploy(false, false, true)); on('b-yend', () => { MO.audio.init(); MO.audio.setVolume(MO.settings.vol); ending(storyCard); }); on('b-mclose', () => show('title')); on('b-next', () => { const n = MO.missions.list.find((d) => d.num === MO.missions.current.num + 1); if (n) go(n.id); });
     on('b-resume', () => pause(false)); on('b-dquit', toTitle); on('b-gquit', toTitle);
     const open = (which) => () => { back = MO.screen; show(which); };
     on('b-settings', open('settings')); on('b-psettings', open('settings')); on('b-controls', open('controls')); on('b-pcontrols', open('controls'));
+    addEventListener('keydown', (e) => { const b = e.key === 'Escape' && (MO.screen === 'settings' ? 'b-sclose' : MO.screen === 'controls' ? 'b-cclose' : ''); if (b) { e.preventDefault(); e.stopPropagation(); $(b).click(); } }, true);      // (Escape is Done here; it goes no further, or it would also close the pause menu behind)
     on('b-sclose', () => { MO.store(); show(back); }); on('b-cclose', () => show(back));
     $('s-q').value = S.quality; $('s-sens').value = S.sens; $('s-fov').value = S.fov; $('s-vol').value = S.vol; $('s-inv').checked = S.invertY; $('s-blood').checked = $('n-blood').checked = S.blood; if (MO.mp) { $('s-diff').closest('.row').hidden = true; $('pause').querySelector('h2').textContent = 'Menu'; }
     $('s-q').addEventListener('change', (e) => { S.quality = e.target.value; MO.store(); });
@@ -184,7 +192,9 @@
       P.update(dt); MO.weapon.update(dt); MO.actions.update(dt);
       /* Warzone below 20 frames a second: the match doesn't wait for a slow computer, so you catch up in further steps of 0.05 s at
          most (you, your gun and your grenades). Before, everyone else kept full speed while you walked and fired in slow motion. */
+      const mapP = I.mapP;      // (the catching up below clears the presses, and this one is read after it, by hud.js: without this the map key did nothing on a slow computer)
       if (MO.mp && st === 'play') while (late > 0.001 && P.alive) { const h = Math.min(0.05, late); late -= h; MO.time += h; I.endFrame(); I.poll(h); if (MO.mp.menu) { I.mx = I.my = I.lx = I.ly = 0; I.sprint = I.use = false; } P.update(h); MO.weapon.update(h); MO.actions.update(h); }
+      I.mapP = mapP;
       MO.enemies.update(dt); if (MO.mp) MO.mp.update(dt); else { MO.squad.update(dt); M.update(dt); } if (st === 'play' || st === 'intro') MO.hud.update(dt);
       I.endFrame();
     } else if (st === 'cine') {      // the film before a mission: the world runs (nobody sees you), the film moves the camera

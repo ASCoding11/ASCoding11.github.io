@@ -675,7 +675,7 @@
       t = h ? h.textContent : 'Daily Puzzles'; s = 'Today’s puzzles and your streak'; cls = 'gs-puzzles';
       ic.innerHTML = svg(ICONS.daily, 21);
     } else {
-      var sec = b[id][0], h2 = sec.querySelector('.gs-head h2'), n = sec.querySelector('.gs-n'), p = sec.querySelector('.gs-tt p'), gi = sec.querySelector('.gs-ic svg');
+      var sec = b[id][0], h2 = sec.querySelector('.gs-head h2'), n = sec.querySelector('.gs-n'), p = sec.querySelector('.gs-tt p'), gi = sec.querySelector('.gs-ic svg') || doc.querySelector('.gs-nav [data-go="gs-' + id + '"] svg');
       t = h2 ? h2.textContent : id; s = (n ? (id === 'puzzles' && puzNText ? puzNText : n.textContent) : '') + (p ? (n ? ' · ' : '') + p.textContent : '');
       if (id === 'puzzles' && work.indexOf('daily') >= 0 && work[work.indexOf('puzzles') - 1] !== 'daily') s = s.replace(/\s*\+\s*daily/i, '');
       cls = 'gs-' + id;

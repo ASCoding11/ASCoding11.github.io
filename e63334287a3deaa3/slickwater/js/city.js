@@ -155,7 +155,7 @@
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const ch = C.chunk(i, j); if (!ch) continue;
       for (let k = 0; k < ch.boxes.length; k++) {
-        const b = ch.boxes[k];
+        const b = ch.boxes[k]; if (b.open) continue;                // a ramp somebody is driving up (finds.js)
         if (p.x + r <= b.x0 || p.x - r >= b.x1 || p.z + r <= b.z0 || p.z - r >= b.z1) continue;
         const cx = SW.clamp(p.x, b.x0, b.x1), cz = SW.clamp(p.z, b.z0, b.z1);
         let dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, nx, nz, dep;
@@ -187,7 +187,7 @@
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const ch = C.chunk(i, j); if (!ch) continue;
       for (let k = 0; k < ch.boxes.length; k++) {
-        const b = ch.boxes[k]; let t0 = 0, t1 = best;
+        const b = ch.boxes[k]; if (b.open) continue; let t0 = 0, t1 = best;
         if (Math.abs(dx) < 1e-9) { if (x0 < b.x0 || x0 > b.x1) continue; }
         else { let a = (b.x0 - x0) / dx, c = (b.x1 - x0) / dx; if (a > c) { const s = a; a = c; c = s; } if (a > t0) t0 = a; if (c < t1) t1 = c; if (t0 > t1) continue; }
         if (Math.abs(dz) < 1e-9) { if (z0 < b.z0 || z0 > b.z1) continue; }

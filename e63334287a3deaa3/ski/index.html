@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While SKI_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'ski:preview' = '1', set by the "Powder Flip (preview)" button on the admin
+   page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
+   Set it to false to open the game to everyone, then put its card and the rest in (../ski-launch.patch has the steps).
+   Page-only gating like Hunger Trials': it is not security. */
+window.SKI_PREVIEW = true;
+(function () {
+  if (!window.SKI_PREVIEW) return;
+  var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  try { ok = ok || sessionStorage.getItem('ski:preview') === '1' || localStorage.getItem('ski:preview') === '1'; } catch (e) {}
+  if (ok) { try { sessionStorage.setItem('ski:preview', '1'); } catch (e) {} return; }
+  location.replace('/e63334287a3deaa3/');
+  document.write('<style>body>*{display:none!important}</style>');
+})();
+</script>
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="ski" data-name="Powder Flip" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="es.js"></script> <!-- Powder Flip's Spanish words -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Powder Flip</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Powder Flip: a 3D ski game. Ride down one endless mountain, throw spins and flips off the jumps, and land every one: a single fall ends the run. Free to play in your browser.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1b2747">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Figtree:wght@500;600;700&display=swap">
+<script src="/namefilter.js"></script>
+<script src="/e63334287a3deaa3/stats.js" data-game="ski" data-board-in="#board" defer></script>
+<!--
+  POWDER FLIP: style brief (everything is held to this)
+  1. Mood: vast, golden, hushed.
+  2. Palette: background a night-to-morning navy (--ink), dominant warm snow (--snow), accent sunrise orange (--sun: the one thing to
+     press, the skier, the flags on every jump), danger berry red (--no), and a cold teal (--ok) for "you're lined up".
+     Snow is never white and never grey: warm where the sun is, blue where it isn't. The light of each place is LIGHT in js/look.js.
+  3. Shape language: tapering points, like peaks, firs and pennants. Panels have one cut corner; nothing is a pill or a bubble.
+  4. Lighting: one low sun nearly ahead of you, so snow glows, shadows come toward you, and powder lights up behind the skis.
+  5. Realism: polished-stylized. True proportions, light and physics; simple clean surfaces.
+  6. Type: Josefin Sans, the lettering of old ski posters, for names and numbers; Figtree for everything else.
+  Everything is our own and made in code: mountain (js/core.js), light, snow and sky (js/look.js), scenery (js/world.js),
+  skier (js/skier.js, on ../modelkit.js), sound and music (js/audio.js).
+-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Powder Flip game view"></canvas>
+<div id="fade"></div>
+
+<div id="hud" hidden data-noi18n>
+  <div id="sc"><b id="score">0</b><span id="mult" hidden><i id="mx"></i><s><u id="mt"></u></s></span></div>
+  <div id="ds"><b id="dist">0 m</b><span id="bst"></span></div>
+  <div id="trick" aria-live="polite"></div>
+  <div id="live"></div>
+  <div id="place"></div>
+  <div id="toast"></div>
+  <div id="hint"></div>
+</div>
+<button id="pauseb" class="ib" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg></button>
+
+<div id="touch" hidden>
+  <div id="stick" aria-hidden="true"><i></i><svg viewBox="0 0 120 120"><path d="M60 8l9 13H51zM60 112l9-13H51zM8 60l13-9v18zM112 60l-13-9v18z" fill="currentColor"/></svg></div>
+  <button id="t-jump" aria-label="Tuck, jump and grab"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38c12 0 22-4 33-18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M30 12l12-2-1 13z" fill="currentColor"/></svg><span id="t-lab">Tuck</span></button>
+</div>
+
+<main id="ui"></main>
+<div id="load"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M4 74L42 14l16 24 12-16 46 52z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M31 32l11 8 9-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><p>Waxing the skis</p></div>
+<div id="nogl" hidden><h1>Powder Flip</h1><p>This browser can't draw 3D. Try another browser, or turn on hardware acceleration in its settings.</p><p><a href="/e63334287a3deaa3/">Back to the Back Room</a></p></div>
+
+<script src="/lib/three/r187/three.min.js"></script>
+<script src="../autores.js"></script>
+<script src="../modelkit.js"></script>
+<script src="../scenery.js"></script>
+<script src="../keybinds.js"></script>
+<script src="js/core.js"></script>
+<script src="js/goals.js"></script>
+<script src="js/look.js"></script>
+<script src="js/world.js"></script>
+<script src="js/skier.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/board.js"></script>
+<script src="js/game.js"></script>
+<script src="/analytics/tracker.js" data-site="ski" defer></script>
+</body>
+</html>

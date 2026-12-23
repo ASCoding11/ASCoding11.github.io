@@ -7,7 +7,7 @@
   let G = null;
   IW.on('torpedoHit', s => { const M = IW.mission; if (G && s === G.carrier && M.def && M.def.id === 'fleetshield') { M.flags.torpHit = 1; M.say('Resolute', 'Torpedo hit! We\'re still making way.'); } });
   IW.missions.register({
-    id: 'fleetshield', num: 4, title: 'Fleet Shield', kind: 'Fleet defence', mood: 'overcast',
+    id: 'fleetshield', num: 4, veteran: { aiAim: 0.75, aiTurn: 0.67, dmgTaken: 0.66, hitYou: 2, hitWing: 1 }, title: 'Fleet Shield', kind: 'Fleet defence', mood: 'overcast',
     line: 'Torpedo and dive bombers are coming for the Resolute. Stop them.',
     briefing: [
       'The enemy has found the task force. Their carriers are out of reach, but their aircraft are not, and every one of them wants the Resolute.',
@@ -16,6 +16,7 @@
       'Our escorts\' guns will help. The carrier can take a few hits, but not many. You can land on her to rearm between waves.'
     ],
     loadout: { bombs: 0, rockets: 4 },
+    par: 720,
     medals: [
       { text: 'Keep the Resolute above 60%', ok: () => G && G.carrier.alive && G.carrier.hp / G.carrier.maxHp > 0.6 },
       { text: 'Shoot down 12 aircraft yourself', ok: s => s.kills >= 12 },
@@ -41,7 +42,7 @@
         groups.forEach((g, gi) => { const p = at(g.a, 12500, g.alt); U.raid({ pos: p, dir: cv.pos.clone().sub(p).setY(0).normalize(), count: g.n, kind: g.kind, role: g.role, alt: g.alt, target: cv, tag, escort: gi === 0 ? esc : 1, escortTag: tag, wave }); });
         M.say('Resolute', call);
         const left = () => U.byTag(tag).filter(b => b.alive && b.role !== 'fighter' && b.st !== 'egress').length;
-        M.obj('wave' + wave, 'Stop attack ' + (wave + 1) + ' of 3', { count: () => left() + ' bombers', marker: () => U.byTag(tag).filter(e => e.alive && e.role !== 'fighter' && e.st !== 'egress') });
+        M.obj('wave' + wave, 'Stop attack ' + (wave + 1) + ' of 3', { count: () => !left() && IW.combat.torps.length ? 'torpedoes running' : left() + (left() === 1 ? ' bomber' : ' bombers'), marker: () => U.byTag(tag).filter(e => e.alive && e.role !== 'fighter' && e.st !== 'egress') });
         M.when(() => left() === 0 && IW.combat.torps.length === 0, () => {
           M.done('wave' + wave); wave++;
           if (wave >= 3) { M.say('Resolute', 'That\'s the last of them. All aircraft, come aboard.'); M.obj('land', 'Land on the Resolute', { marker: () => cv.toWorld(0, cv.deckY + 20, -60) }); M.when(() => P.state === 'rearm', () => { M.done('land'); M.after(2, () => M.complete()); }); return; }

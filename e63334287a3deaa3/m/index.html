@@ -34,9 +34,9 @@
 <script src="/e63334287a3deaa3/cosmetics.js" data-hub defer></script>
 <script src="/e63334287a3deaa3/wallet.js" defer></script>
 <script src="/e63334287a3deaa3/miles.js" defer></script>
-<script src="/e63334287a3deaa3/layout.js?v=20261223a" defer></script>
-<script src="/gamefind.js?v=20261223a" defer></script> <!-- finds games from what's typed (for gamesearch.js) -->
-<script src="/e63334287a3deaa3/gamesearch.js?v=20261223a" defer></script>
+<script src="/e63334287a3deaa3/layout.js?v=20261223b" defer></script>
+<script src="/gamefind.js?v=20261223b" defer></script> <!-- finds games from what's typed (for gamesearch.js) -->
+<script src="/e63334287a3deaa3/gamesearch.js?v=20261223b" defer></script>
 <script src="/e63334287a3deaa3/newest.js" defer></script> <!-- which games go in the New tab, from What's new (newest.js) -->
 <script src="/e63334287a3deaa3/door.js" defer></script> <!-- the secret door to the admin page (see door.js) -->
 <style>
@@ -123,7 +123,7 @@ h2{font:700 26px/1.05 var(--head);letter-spacing:-.03em;margin:22px 0 10px}
 .tile .fv:active{transform:scale(.88)}
 .tile:has(.fv) .hot-badge{right:42px}
 @media (min-width:561px){.gnav:has(.gs-favs){grid-template-columns:repeat(var(--gs-n,9),auto);justify-content:space-between}.gnav:has(.gs-favs) .gs-nb small{display:none}.gnav:has(.gs-favs) .gs-nb{padding:0 8px;gap:6px;font-size:15px}}   /* every tab (--gs-n, set by the script): each as wide as its name; the bar scrolls sideways when they don't fit */
-@media (min-width:561px) and (max-width:960px){.gnav:has(.gs-favs) .gs-nb{padding:0 4px;gap:6px}}   /* a phone turned sideways: a little less room around each name, so more of them fit */
+@media (min-width:561px) and (max-width:960px){.gnav:has(.gs-favs) .gs-nb{padding:0 5px;font-size:14px}.gnav:has(.gs-favs) .gs-nb svg{display:none}}   /* a phone turned sideways: the names without their icons, so more of them fit */
 .fav-empty{margin:14px 0 0;padding:20px 16px;border:1px dashed var(--ink-3);border-radius:16px;color:var(--ink-2);font-size:14.5px;line-height:1.45;text-align:center}
 .fav-empty[hidden],.grid[hidden]{display:none!important}
 .wrap:has(.gsearch input:not(:placeholder-shown)) :is([data-mode="favs"],[data-mode="new"]){display:none!important}   /* the search looks through the game types, not these copies */
@@ -265,23 +265,22 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     ['On the court, the field and the green',[
       ['rimshot','Rimshot','One-on-one streetball against a bot or a friend online: dunks, blocks and ankle-breakers.',1],
       ['glidepuck','Glidepuck','Air hockey against a bot, a friend online, or two on one screen laid flat.',0],
-      ['sandspike','Sandspike','One-on-one beach volleyball against a bot or a friend online: bump, set, spike and dive.',1],
-      ['blitzline','Blitzline','Eight-on-eight football under the lights: call the play, snap it and throw it deep.',1],
+      ['sandspike','Sandspike','Beach volleyball, two a side or one-on-one: bump, set, spike, block and dive.',1],
+      ['blitzline','Blitzline','Eleven-on-eleven football under the lights: four quarters, 21 plays, kickoffs and penalties.',1],
       ['pitchside','Pitchside','Eleven-a-side soccer from the TV camera: pass, cross, power up a shot and beat the keeper.',1],
-      ['fastbreak','Fastbreak','Three-on-three, full-court basketball: drive, dish, and let it go at the top.',1],
-      ['putterby','Putt Putt','Mini golf for up to 8: loops, ramps, gates and ponds, plus a new hole every day.',0],
-      ['fairwild','Golf Tour','Full-length golf on five wild courses: drives, irons, wedges and greens you have to read.',0]
+      ['fastbreak','Fastbreak','Five-on-five, full-court basketball: drive, dish, and let it go in the green.',1],
+      ['putterby','Putt Putt','Mini golf for up to 8: 18 holes of loops, pipes, ramps and ponds, plus a new hole every day.',0],
+      ['fairwild','Golf Tour','Full-length golf on five wild courses: tournaments, match play and greens you have to read.',0]
     ],'sports'],
     ['Duels, brawls and battles',[
       ['kerfuffle','Smash Dudes','A platform fighter for up to 4 with powers and Supers: knock everyone off the stage.',1],
       ['lunge-line','Lokop','Pixel sword duels. Win, run, and drop into the pit.',1],
       ['bunkfall','Bed Battles','Team bed defence on sky islands: bridge across, break their beds, don\'t fall.',1],
       ['tread-duel','Tank Duel','A top-down tank duel against a bot or a friend online: bank shots, crates and mines.',1],
-      ['ringout','Sumo Duel','Push the other wrestler out of the ring: shove, brace and sidestep.',0]
+      ['ringout','Sumo Duel','Sumo wrestling: shove, grip and throw, and a 15-bout tournament.',0]
     ],'fighting'],
     ['Snakes, runners and more',[
       ['coil','Slither Snake','Grow your snake and cut off the bigger ones.',0],
-      ['turf','Patch Attack','Loop a ribbon around land to claim it. Don\'t let anyone snip it.',0],
       ['beatvault','Geometry Run','One button, every jump on the beat. Six songs and a level editor.',1],
       ['halfsky','Halfsky','Two runners, two thumbs: the sun below, the moon upside down above.',1],
       ['lanternhold','Tower Defense','Co-op tower defense for up to 4: build towers and keep the lantern lit.',1],
@@ -545,7 +544,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   $('myReplays').onclick=function(){openGame({id:'replays',name:'My replays',url:B+'replays/',noLast:1})};
 
   // An invite link (#<room>) opens its game straight away. Room codes start with the game's prefix; any other code is a Rumble Karts room.
-  var PREFIX={tv:'trivium',sk:'sketchy',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',bf:'bunkfall',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle',gk:'glidepuck',td:'tread-duel',rg:'ringout',vb:'sandspike',rs:'rimshot',pa:'turf'};
+  var PREFIX={tv:'trivium',sk:'sketchy',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',bf:'bunkfall',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle',gk:'glidepuck',td:'tread-duel',rg:'ringout',vb:'sandspike',rs:'rimshot',gr:'skate',df:'drift',pa:'turf'};
   // Party invites (#pt-<code>) don't open a game: they join the party in the Party panel below. Aisle invites (#xj-) open the Aisle window (aisles.js).
   // A typed game address (ascoding11.com/slipstream) opened on a phone arrives here from the home page as #play=<folder>.
   var typedGame=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);
