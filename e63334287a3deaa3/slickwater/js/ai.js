@@ -581,7 +581,7 @@
     if (pk < 0.05) pk = 0.05; if (g.rounds <= (d.auto ? 3 : d.bolt || d.pellets ? 1 : 2) || now < hitNext) pk = 0;
     var tgt = p.actor.chest(_m), hit = Math.random() < pk; _d.subVectors(tgt, mz).normalize();
     if (hit) hitNext = now + 0.5 * (dP < 5 ? 0.5 : 1) * (hid ? 2 : 1) * (p.speed > 4 && _d.x * p.vel.x + _d.z * p.vel.z < -2 ? 0.5 : 1) / Math.max(0.5, df.acc);
-    else { var a = Math.random() * 6.283, r = 0.6 + Math.random() * 0.8 + (d.pellets ? 0.6 : 0), rx = _d.z, rz = -_d.x; tgt.x += rx * Math.cos(a) * r; tgt.z += rz * Math.cos(a) * r; tgt.y += Math.sin(a) * r * (Math.sin(a) < 0 ? 1.3 : 0.9); _d.subVectors(tgt, mz).normalize(); }   // past you, near enough to hear
+    else { var a = (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 0.75 + (d.pellets ? 0.7 : 0)), rx = _d.z, rz = -_d.x, rl = Math.hypot(rx, rz) || 1; tgt.x += rx / rl * a; tgt.z += rz / rl * a; tgt.y += Math.random() * 1.1 - 0.55; _d.subVectors(tgt, mz).normalize(); }   // always to one side (straight down from the chest are the legs), past you, near enough to hear
     GF.spread = d.pellets ? 1.4 : 0.2; RP.Combat.fire(g, mz.clone(), _d.clone(), d, GF);
     RP.GunModels.shot(g.model); RP.FX.muzzle(mz, _d, d.dmg > 50 || d.pellets ? 'big' : d.shell === 1 ? 'long' : 'small'); RP.Audio.shot(d.snd, mz.clone(), { gain: 0.9 });
     g.actor.playUpper(d.oneHand ? 'firePistol' : 'fire', { fade: 0.03, speed: 1.3 });

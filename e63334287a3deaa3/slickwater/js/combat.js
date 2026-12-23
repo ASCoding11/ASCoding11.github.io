@@ -55,6 +55,7 @@
   // ------------------------------------------------------------------ bullets
   // C.fire(shooter, origin, dir (unit), def, { spread, suppressed, dmgMul }) -> { point, ent, region } of the round, or of the pellet that mattered most
   var UPY = new T.Vector3(0, 1, 0), UPX = new T.Vector3(1, 0, 0), _u = new T.Vector3(), _v = new T.Vector3(), _bd = new T.Vector3(), _hp = new T.Vector3(), _np = new T.Vector3(), _end = new T.Vector3();
+  var _wh = {};     // (W.ray gives back the same object every time, and the dust asks it whether the sun gets there: keep our own copy)
   C.fire = function (shooter, origin, dir, def, opts) {
     opts = opts || {};
     var pellets = def.pellets || 1, last = null, tan = Math.tan((opts.spread || 0) * D2R), maxT = def.reach || (def.range ? def.range[1] * 2.2 : 300), fall = 0, ents = RP.G.ents;
@@ -69,7 +70,7 @@
         RP.FX.impact({ x: _end.x, y: _end.y, z: _end.z, nx: -d.x, ny: -d.y, nz: -d.z, mat: eh.ent.hitMat || 'flesh' }, d.x, d.y, d.z);
         if (!last || !last.ent || !eh.ent.alive || eh.region === 'head') last = { point: eh.point, ent: eh.ent, region: eh.region };
       } else {
-        if (wh) { _end.set(wh.x, wh.y, wh.z); if (!def.taser) RP.FX.impact(wh, _bd.x, _bd.y, _bd.z, { heavy: def.dmg > 50, quiet: p > 2 }); if (wh.box && wh.box.onHit) wh.box.onHit(wh, _bd, def); }
+        if (wh) { wh = Object.assign(_wh, wh); _end.set(wh.x, wh.y, wh.z); if (RP.Scars) RP.Scars.by = shooter; if (!def.taser) RP.FX.impact(wh, _bd.x, _bd.y, _bd.z, { heavy: def.dmg > 50, quiet: p > 2 }); if (wh.box && wh.box.onHit) wh.box.onHit(wh, _bd, def); }
         else _end.copy(origin).addScaledVector(_bd, Math.min(maxT, 220));
         if (!last) last = { point: _end.clone() };
       }
@@ -170,6 +171,7 @@
             if (p.kind === 'sticky') { p.stuck = true; p.stuckEnt = eh.ent; p.off = eh.point.clone().sub(eh.ent.pos); }
             else { if (p.kind === 'coin') { if (!p.rang) { p.rang = true; RP.Player.lure(p.owner, p.p, 14); } } else if (hard > 5 && !p.struck) { p.struck = true; var br = p.kind === 'brick'; eh.ent.takeDamage((br ? p.def.dmg : 4) * (eh.region === 'head' ? 1.8 : 1) * Math.min(1, hard / 14), { from: p.owner, dir: d.clone(), point: eh.point, region: eh.region, weapon: p.def, melee: br, thrown: true, force: br ? 2.2 : 0.6 }); RP.Audio.punch(p.p, 0.8); if (p.owner === RP.G.player) RP.emit('hitmark', eh.ent.alive ? 'hit' : 'kill'); } p.v.multiplyScalar(-0.12); }
           } else if (h) {
+            h = Object.assign(_wh, h);
             p.p.set(h.x + h.nx * 0.04, h.y + h.ny * 0.04, h.z + h.nz * 0.04);
             if (h.box && h.box.onHit && hard > 6 && !p.broke) { p.broke = true; h.box.onHit(h, d, p.def); }
             if (p.kind === 'sticky') { p.stuck = true; p.p.x -= h.nx * 0.02; p.p.y -= h.ny * 0.02; p.p.z -= h.nz * 0.02; p.m.rotation.set(0, 0, 0); if (h.ny < 0.7) p.m.rotation.set(Math.PI / 2, Math.atan2(h.nx, h.nz), 0, 'YXZ'); }

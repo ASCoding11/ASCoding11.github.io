@@ -1002,7 +1002,8 @@
     if (p.stepAcc >= 1) {
       p.stepAcc -= 1;
       RP.Audio.step(p.gmat, p.pos, p.stealth ? 0.35 : p.speed > 5 ? 1.3 : 1);
-      if (p.noise > 0) RP.Combat.noise(p.pos, p.noise, 'step', p);
+      var crunch = RP.Scars && RP.Scars.glassAt(p.pos.x, p.pos.z, p.pos.y); if (crunch) RP.Audio.impact('glass', p.pos, p.stealth ? 0.12 : 0.3);     // broken glass underfoot: they hear you coming
+      if (p.noise > 0) RP.Combat.noise(p.pos, crunch ? Math.max(9, p.noise * 1.5) : p.noise, 'step', p);
     }
   }
 

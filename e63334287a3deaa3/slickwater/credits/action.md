@@ -27,3 +27,7 @@ nearest one. `player.load` from 4 kg shows a bag on the back.
 ## Two people (js/switch.js, `tests/switch-check.js`)
 Own code; the bodies are the People part's. Until now you always had Mara's body, whoever the save said you were. Saved in `two` (the one you are not) beside
 `you`. Free to change outside missions (N, or the action `switch` once input.js has one); inside them only while the story allows it.
+
+## What stays behind (js/scars.js, `tests/scars-check.js`)
+Own code; the sixteen pictures of holes, cracks and scorch marks are worked out when the game loads, nothing is downloaded. Which pane a round hit is found with
+the same sums the city's wall shader uses (js/city/facade.js, shopfront.js): if the windows change there, `RP.Scars.pane` must change with them.
