@@ -162,7 +162,7 @@
     '  float fits = (H - gh) / max(1.0, floor((H - gh) / fh + 0.5)); if (fits > fh * 0.85 && fits < fh * 1.18) fh = fits;   float fl = floor((y - gh) / fh), fy = y - gh - fl * fh, room4 = H - corH * 0.7 - (gh + fl * fh);',
     '  float ww = min(P0.y * min(bw / P0.x, 1.25), bw - (P1.y == 5.0 || P1.y == 4.0 ? 0.0 : 0.34)), wh = min(P0.z, fh - P0.w - 0.25), ws = P0.w;',
     '  bool open = P1.y > 0.5 && L > 2.3 && !inner; float wid = h21(vec2(bi, fl) + vD.y * 1.7), blank = 0.0;',
-    '  if (face == 0) { float r = h11(vD.y + seed); if (si != 9 && si != 11 && si != 23 && si != 26 && si != 19) { if (r < 0.5) open = false; else if (r < 0.8 && wid < 0.55) blank = 1.0; } }',   // walls that face a neighbour or a yard
+    '  if (face == 0) { float r = h11(vD.y + seed); if (si != 9 && si != 11 && si != 23 && si != 26 && si != 19) { if (r < 0.5) open = false; else if (r < 0.85 && h21(vec2(bi * 1.7 + 3.0, seed)) < 0.55) blank = 1.0; } }',   // walls that face a neighbour or a yard
     '  if (P1.y == 7.0) { fl = 0.0; fy = y; wh = min(P0.z, H - ws - 1.6); if (H < 7.0) open = false; room4 = 99.0; ground = false; }',
     '  if (P1.y != 7.0 && room4 < ws + wh + 0.1) { wh = room4 - ws - 0.1; if (wh < 0.85) open = false; }',
     '  if (ground) open = false;',
@@ -199,16 +199,16 @@
     '      if (w.x < 0.14 && P1.y != 7.0) { float rw = P1.y >= 4.0 && P1.y < 6.0 ? bw * 3.0 : bw, ox = P1.y >= 4.0 && P1.y < 6.0 ? (mod(bi, 3.0) + 0.5) * bw + q.x : q.x + bw * 0.5; float rid = P1.y >= 4.0 && P1.y < 6.0 ? floor(bi / 3.0) : bi; vec2 en = vec2(clamp(ox, 0.01, rw - 0.01), clamp(q.y, 0.01, fh - 0.01));',
     '        if (home) { float more = max(0.0, 3.4 - rw); ins = photo(vec2(en.x + more * 0.5, en.y), vec3(-v.x, -v.y, v.z), vec3(rw + more, fh, 4.5), 20.0 + floor(h11(rid * 3.1 + fl * 17.0 + seed) * 11.99), h2 < 0.5 ? 1.0 : -1.0, lc * lamp * 1.45); } else ins = room(en, vec3(-v.x, -v.y, v.z), vec3(rw, fh, 6.0), rid * 3.1 + fl * 17.0 + seed, lamp); } else',
     '#endif',
-    '      ins += lc * lamp * mix(0.34, 0.75, far);',
+    '      ins += lc * lamp * mix(0.34, 1.05, far);',
     // blinds, shades and curtains
-    '      float drop = pk < P4.y ? (0.15 + 0.85 * ph * ph) : 0.0, bl = P1.y == 7.0 ? 0.0 : mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far); vec3 cB = mix(vec3(0.62, 0.59, 0.52), vec3(0.50, 0.47, 0.42), h21(id + 2.0)) * (0.9 + 0.1 * cos(g.y * 95.0) * smoothstep(0.03, 0.01, w.y));',
+    '      float wee = smoothstep(0.30, 0.90, max(w.x / bw, w.y / fh)), drop = mix(pk < P4.y ? (0.15 + 0.85 * ph * ph) : 0.0, P4.y * 0.43, wee), bl = P1.y == 7.0 ? 0.0 : mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far); vec3 cB = mix(vec3(0.62, 0.59, 0.52), vec3(0.50, 0.47, 0.42), h21(id + 2.0)) * (0.9 + 0.1 * cos(g.y * 95.0) * smoothstep(0.03, 0.01, w.y));',
     '      if (h21(id + 11.0) < 0.35 && P1.y < 3.0) { float cu = cov(abs(q.x), ww * (0.22 + 0.2 * ph), ww, w.x); bl = max(bl, cu * (1.0 - far)); cB = mix(cB, mix(vec3(0.55, 0.50, 0.44), vec3(0.30, 0.20, 0.17), ph), cu) * (0.88 + 0.12 * sin(q.x * 60.0) * smoothstep(0.03, 0.01, w.x)); }',
     '      ins = mix(ins, cB * (uSkyC * 0.30 + lc * lamp * 0.62), bl);',
     '      if (P1.y == 7.0) { vec2 cg = floor(g / 0.16); ins = mix(vec3(0.05, 0.07, 0.16), mix(vec3(0.20, 0.03, 0.03), vec3(0.16, 0.12, 0.03), h21(cg + 3.0)), h21(cg)) * (0.35 * uSkyC + uHr.y * uHr.z * 1.3); }',
     '      gTint = mix(vec3(1.0), cT / max(max(cT.r, cT.g), cT.b), P1.y == 5.0 ? 0.9 : 0.15);',
     '      if (P2.w == 2.0) ins = mix(ins, cD * 0.35 * uSkyC, 0.35);',
     // every pane leans its own way a little, which breaks the mirrored street up as it does in life
-    '      vec2 pane = floor(g / (P1.y >= 4.0 ? vec2(ww, wh) : cell)) + id * 5.0; vec2 tip = (vec2(h21(pane + seed), h21(pane.yx + seed + 9.0)) - 0.5) * (P1.y == 5.0 ? 0.030 : 0.055);',
+    '      vec2 pane = floor(g / (P1.y >= 4.0 ? vec2(ww, wh) : cell)) + id * 5.0; vec2 tip = (1.0 - wee) * (vec2(h21(pane + seed), h21(pane.yx + seed + 9.0)) - 0.5) * (P1.y == 5.0 ? 0.030 : 0.055);',
     '      nG = normalize(N + Tn * (tip.x + 0.010 * sin(g.x * 2.4 + ph * 6.0)) + vec3(0.0, tip.y + 0.010 * sin(g.y * 1.9 + pk * 6.0), 0.0));',
     '      float acu = P4.z > 0.0 && ph < P4.z && P1.y != 5.0 ? 1.0 : 0.0; vec3 cA = vec3(0.55, 0.54, 0.50);',
     '      if (acu > 0.5 && far < 0.5) { bool sleeve = si == 7 || si == 21; if (!sleeve) { float a = cov(q.x, -0.31, 0.31, w.x) * cov(g.y, 0.0, 0.42, w.y); cF = mix(cF, cA * (0.75 + 0.25 * step(0.5, fract(g.y * 26.0))) , a); f = max(f, a); } }',
