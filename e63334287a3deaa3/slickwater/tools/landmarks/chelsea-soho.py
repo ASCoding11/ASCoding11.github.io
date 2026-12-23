@@ -122,7 +122,7 @@ for o in OUT:
     else:
         kd = 'm'; c = 'marble' if 'Marble' in mat else 'lime' if re.search('Limestone|Granite|Stone', mat) and 'Brown' not in mat else 'brown' if 'Brown' in mat else 'white' if 'Stucco' in mat else ['red', 'deep', 'paint', 'orange', 'white', 'red', 'deep', 'paint', 'red'][q % 9]
         tt = 'a' if re.search(r'round-arch|arched window|semi-circular', t) else 's' if 'segmental' in t or not t and 1852 < y < 1880 and q % 3 else 'f'; x['p'] = col
-    if 'pediment' in t and y > 1865 and kd != 'l' and ns > 3: x['ped'] = 1; x['y'] = y
+    if 'pediment' in t and y > 1855 and kd != 'l' and ns > 3: x['ped'] = 1; x['y'] = y
     if 'corinthian' in t: x['cor'] = 1
     if re.search('quoin|rusticat', t): x['q'] = 1
     if kd != 'l' and ns > 2 and (('fire escape' in t) or q % 100 < 42): x['esc'] = 1

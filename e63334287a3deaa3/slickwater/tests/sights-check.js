@@ -1,0 +1,11 @@
+// Pier 83, the sightseeing boats (js/sets/sights.js): node tests/play.js tests/sights-check.js. The boats lie in water beside the pier and in nothing else, the
+// signs are on the sheet, one can walk up to a ticket window and round the queue, every model is drawn without a bad number, there is light at night
+await ev(async () => { await __RP__.start('new'); if (RP.Run && RP.Run.cur) RP.Run.quit(); });
+const r = await ev(async () => {
+  const o = RP.Sets.get('sights'), at = q => RP.Sets.place(o, q), a = at([4, 0]); await RP.Game.go({ x: a.x, y: 0.2, z: a.z, yaw: 0 }); for (let k = 0; k < 160; k++) { __RP__.sim(0.1); await new Promise(r => setTimeout(r, 12)); }
+  const boats = [[-46, -46.2], [-62, -83.6]].map(b => { let wet = 0, all = 0; for (let u = -21; u <= 21; u += 3) for (let v = -4.5; v <= 4.5; v += 1.5) { const p = at([b[0] + u, b[1] + v]); all++; if (RP.City.kind(p.x, p.z) === 255) wet++; } return [wet, all]; });
+  const walk = way => { const hit = []; for (let i = 1; i < way.length; i++) for (let s = 0; s <= 1; s += 0.04) { const p = at([way[i - 1][0] + (way[i][0] - way[i - 1][0]) * s, way[i - 1][1] + (way[i][1] - way[i - 1][1]) * s]); for (const b of RP.W.boxes) { if (!b || b.y1 < 0.5 || b.y0 > 1.8) continue; const u = p.x - b.x, v = p.z - b.z, c = Math.cos(b.yaw || 0), n = Math.sin(b.yaw || 0); if (Math.abs(u * c - v * n) < b.hx + 0.35 && Math.abs(u * n + v * c) < b.hz + 0.35) hit.push([i, +s.toFixed(2), b.kind, b.mat].join()); } } return hit; };
+  let lit = 0; for (const k in RP.City.tiles) { const l = RP.City.tiles[k].stLamps || []; for (let i = 0; i < l.length; i += 4) if (Math.hypot(l[i] - o.x + 5, l[i + 2] - o.z) < 25) lit++; }
+  return { boats, front: walk([[1, -20], [-4.6, -18], [-4.6, -8], [-4.6, 3.5], [-2.6, 5]]), lit, pics: ['sightname', 'sightfare', 'sightmap', 'westpads'].map(n => RP.Yard.picId[n] != null), used: RP.Yard.sheetUsed };
+});
+log(JSON.stringify(r)); ok('the boats lie in the water', r.boats.every(b => b[0] === b[1])); ok('a free way to the ticket windows ' + r.front.slice(0, 3).join(' | '), !r.front.length); ok('lit', r.lit > 3); ok('its signs', r.pics.every(v => v)); ok('room left on the sheet: ' + r.used.toFixed(2), r.used < 1);
