@@ -41,7 +41,7 @@
     if (n < 32768) return { t: t, k: t.k, b: n - 1, style: t.bI[(n - 1) * 8], top: t.bH[(n - 1) * 2 + 1] / 64 };
     var f = (n - 32768) * 3, k = (t.tx + t.from[f]) + '_' + (t.tz + t.from[f + 1]), u = C.tiles[k] || null, b = t.from[f + 2]; return { t: u, k: k, b: b, style: u ? u.bI[b * 8] : 0, top: u ? u.bH[b * 2 + 1] / 64 : C.height(x, z) };
   };
-  var cuts = {};
+  var cuts = C.cuts = {};
   C.cut = function (id, x, z, r) { cuts[id] = { x: x, z: z, r: r }; again(cuts[id]); };
   C.cutAt = function (id, x, z) { var o = C.building(x, z); if (!o) return false; cuts[id] = { k: o.k, b: o.b }; again(cuts[id]); return true; };
   C.uncut = function (id) { var c = cuts[id]; if (!c) return; delete cuts[id]; again(c); };
@@ -74,8 +74,10 @@
     var t = list[k], id = ++ids; asked[k] = id; wait[id] = k; nAsk++;
     W[id & 1].postMessage({ id: id, tx: t[0], tz: t[1], url: new URL(DIR + 't/' + k + '.bin?v=' + VERSION, document.baseURI).href, par: RP.Facade.PAR, cut: cutsOf(t), over: OVER[k] });
   }
+  // another job for the second worker (the skyline, far.js): f gets every answer
+  C.work = function (msg, f) { msg.id = ++ids; msg.par = RP.Facade.PAR; wait[ids] = f; W[1].postMessage(msg); };
   function done(ev) {
-    var m = ev.data, k = wait[m.id]; delete wait[m.id]; if (!m.id) { k(m.buf); return; } nAsk--;
+    var m = ev.data, k = wait[m.id]; if (m.id && typeof k === 'function') { if (m.end || m.error) delete wait[m.id]; k(m); return; } delete wait[m.id]; if (!m.id) { k(m.buf); return; } nAsk--;
     if (asked[k] !== m.id) return; delete asked[k];
     if (m.error) { C.failed = (C.failed || 0) + 1; list[k].wait = performance.now() + 4000; console.warn('tile', k, m.error); return; }
     if (C.tiles[k]) drop(C.tiles[k]);   // (fetched again, for a cut)

@@ -57,7 +57,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var ASSETS = '../blacktie/assets/', VERSION = '2', ANIM_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '2', ANIM_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -65,14 +65,18 @@
   // two far versions that share the full one's vertices. A kind of person is one or more bodies, so two sentries side
   // by side are often two different men; the guests' clothes also take one of a few tints (`tints`: a body's own).
   var BODIES = {
-    agent: {}, sentry: {}, sentry2: {}, enforcer: {}, marksman: {}, elite: { shades: 1 },
+    // Grand Burglary's own people (tools/people): a body, a head made from an invented face, and the shapes that move it
+    mara: { own: 1, fem: true }, jonah: { own: 1 },
+    odell: { own: 1, late: true }, nell: { own: 1, fem: true, late: true }, dov: { own: 1, late: true }, fenn: { own: 1, fem: true, late: true }, hale: { own: 1, late: true }, marlow: { own: 1, fem: true, late: true },
+    sentry: {}, sentry2: {}, enforcer: {}, marksman: {}, elite: { shades: 1 },
     civm1: { civ: true }, civm2: { civ: true }, civm3: { civ: true }, civf1: { civ: true, fem: true }, civf2: { civ: true, fem: true }, civf3: { civ: true, fem: true },
     // the villa's party (late: fetched once the menu is up, C.loadLate)
     partym1: { civ: true, late: true, tints: [null] }, partym2: { civ: true, late: true, tints: [null] }, waiter: { civ: true, late: true, tints: [null] },
     partyf1: { civ: true, fem: true, late: true, tints: ['#8a1424', '#0f5c49', '#23356e', '#d8b27a', '#2a2a30', '#b8a9c4'] }, partyf2: { civ: true, fem: true, late: true, tints: [null, '#b9c4d2', '#d08a7c', '#5f6468'] }
   };
   var KINDS = {
-    agent: ['agent'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'],
+    mara: ['mara'], jonah: ['jonah'], odell: ['odell'], nell: ['nell'], dov: ['dov'], fenn: ['fenn'], hale: ['hale'], marlow: ['marlow'],
+    agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'],
     guest: ['civm1', 'civf1', 'civm2', 'civf2', 'civm3', 'civf3'],
     party: ['partym1', 'partyf1', 'partym2', 'partyf1', 'partyf2'], waiter: ['waiter']
   };
@@ -85,7 +89,7 @@
   function loadGLB(name, prog) {
     return new Promise(function (res, rej) {
       var l = new T.GLTFLoader(); if (window.MeshoptDecoder) l.setMeshoptDecoder(window.MeshoptDecoder);
-      l.load(ASSETS + name + '.glb?v=' + VERSION, res, function (e) { prog(name, e.loaded, e.total); }, rej);
+      l.load((BODIES[name].own ? OWN : ASSETS) + name + '.glb?v=' + VERSION, res, function (e) { prog(name, e.loaded, e.total); }, rej);
     });
   }
   // phones take the pictures at half size: a quarter of the memory, and nobody can tell on a screen that small
@@ -113,7 +117,9 @@
   // the bodies only one mission needs; until they are here (or if they never come) their kinds are played by the guests
   C.loadLate = function () {
     return C._late || (C._late = C.load().then(function () {
-      return Object.keys(BODIES).filter(function (n) { return BODIES[n].late; }).reduce(function (p, n) { return p.then(function () { return loadGLB(n, function () {}).then(function (g) { return template(n, g); }); }); }, Promise.resolve());
+      // four at a time; one that does not come is left out, and the rest go on
+      var q = Object.keys(BODIES).filter(function (n) { return BODIES[n].late; }), next = function () { var n = q.shift(); return n ? loadGLB(n, function () {}).then(function (g) { return template(n, g); }).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }).then(next) : null; };
+      return Promise.all([next(), next(), next(), next()]);
     }).catch(function () {}));
   };
 
@@ -125,16 +131,17 @@
       if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; }
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
-      var hair = o.name === 'Hair', L = /^LOD(\d)/.exec(o.name);
+      var hair = /^Hair/.test(o.name), L = /^LOD(\d)/.exec(o.name);
       o.castShadow = !hair; o.receiveShadow = true;
-      o.userData.lods = hair ? [1, 1, 0] : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];
+      o.userData.lods = o.name === 'Hair1' ? [0, 1, 1] : hair ? (BODIES[name].own ? [1, 0, 0] : [1, 1, 0]) : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];
       // three.js culls a skinned mesh by a sphere of its own, measured once from the first pose it is drawn in: a roll
       // then showed a bald head. One sphere that holds any pose does for every mesh.
       o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.5); o.boundingSphere = o.geometry.boundingSphere.clone();
+      if (o.name === 'Face') o.material = o.material.clone(); if (hair && BODIES[name].own) { o.material = strandsOf(o.userData.hair || rootHair(root)); return; }
       var m = o.material; if (done.indexOf(m) >= 0) return; done.push(m);
       if (low) { m.normalMap = null; if (jobs.indexOf(m.map) < 0) jobs.push(m.map); }
       m.map.anisotropy = low ? 2 : 6; if (m.normalMap) m.normalScale.set(1, 1);
-      if (hair) shadeHair(m); else shade(m);
+      if (BODIES[name].own) shadeOwn(m, hair, u); else if (hair) shadeHair(m); else shade(m);
     });
     TEMPLATES[name] = root;
     return Promise.all(jobs.map(halve));
@@ -164,6 +171,68 @@
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
     };
     m.customProgramCacheKey = function () { return 'rp-person'; };
+  }
+  // Our own people. `_mat` is skin, gloss, wet (an eyeball), and the last number means `thin` on skin (ears, nostrils) and
+  // `takes a tint` on cloth. Skin: light goes in and comes out a little further on, the red furthest, so the edge between
+  // light and shade is soft and warm rather than a hard grey line, and an ear with the sun behind it glows.
+  var OWNLIT = T.ShaderChunk.lights_physical_pars_fragment.replace('directSpecular += irradiance * specularBRDF', 'directSpecular += dotNL * directLight.color * min(specularBRDF, vec3(2.5))').replace(/vec3 irradiance = dotNL \* directLight\.color;/, [
+    'vec3 irradiance = dotNL * directLight.color;',
+    '#ifdef OWN_SKIN',
+    ' if (vMat.x > 0.01) { float nl = dot(geometryNormal, directLight.direction); vec3 sw = vec3(0.38, 0.17, 0.10) * vMat.x * smoothstep(-0.05, 0.22, nl), k = clamp((nl + sw) / (1.0 + sw), 0.0, 1.0); irradiance = k * k * (1.0 + sw * 0.4) / max(k, 0.0001) * directLight.color;',
+    '  float back = 0.5 * pow(clamp(dot(geometryViewDir, -directLight.direction), 0.0, 1.0), 3.0) * vMat.w * vMat.x; irradiance += back * vec3(0.9, 0.22, 0.10) * directLight.color; }',
+    '#endif',
+    '#ifdef OWN_HAIR',
+    ' { float nl = dot(geometryNormal, directLight.direction); irradiance = clamp((nl + 0.35) / 1.35, 0.0, 1.0) * directLight.color; vec3 hv = normalize(directLight.direction + geometryViewDir);',
+    '  vec3 t1 = normalize(hairT + geometryNormal * 0.10), t2 = normalize(hairT - geometryNormal * 0.16); float a = dot(t1, hv), b = dot(t2, hv), s1 = pow(sqrt(max(0.0, 1.0 - a * a)), 130.0), s2 = pow(sqrt(max(0.0, 1.0 - b * b)), 26.0);',
+    '  float lit = smoothstep(-0.05, 0.5, nl) * vMat.x * vMat.x; reflectedLight.directSpecular += directLight.color * lit * (s1 * 0.030 * vec3(1.0) + s2 * 0.34 * (hairC + 0.010)); }',
+    '#endif'].join('\n'));
+  var PORE = null;
+  function pores() {                                                     // a small tile of skin close up: pores and fine creases, as a normal map
+    if (PORE) return PORE; var N = 128, h = new Float32Array(N * N), d = new Uint8Array(N * N * 4), i, x, y, r = M.rng ? M.rng(7) : Math.random;
+    for (i = 0; i < 420; i++) { var cx = r() * N, cy = r() * N, s = 1.1 + r() * 1.5, a = 0.5 + r() * 0.7; for (y = -5; y <= 5; y++) for (x = -5; x <= 5; x++) h[((Math.floor(cy) + y + N) % N) * N + (Math.floor(cx) + x + N) % N] -= a * Math.exp(-(x * x + y * y) / (s * s)); }
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) { i = y * N + x; var gx = h[y * N + (x + 1) % N] - h[y * N + (x + N - 1) % N], gy = h[((y + 1) % N) * N + x] - h[((y + N - 1) % N) * N + x]; d[i * 4] = 128 - gx * 70; d[i * 4 + 1] = 128 - gy * 70; d[i * 4 + 2] = 128 + h[i] * 60; d[i * 4 + 3] = 255; }
+    PORE = new T.DataTexture(d, N, N, T.RGBAFormat); PORE.wrapS = PORE.wrapT = T.RepeatWrapping; PORE.generateMipmaps = true; PORE.minFilter = T.LinearMipmapLinearFilter; PORE.magFilter = T.LinearFilter; PORE.anisotropy = 4; PORE.needsUpdate = true; return PORE;
+  }
+  function shadeOwn(m, hair, u) {
+    m.metalness = 0; m.roughness = 1; m.defines = Object.assign(m.defines || {}, { OWN_SKIN: 1 }); if (!m.userData.tint || !m.userData.tint.value.isColor) m.userData.tint = { value: new T.Color(1, 1, 1) };
+    m.onBeforeCompile = function (sh) {
+      sh.uniforms.uRim = RP.R.rimU; sh.uniforms.uTint = m.userData.tint; sh.uniforms.uPore = { value: pores() };
+      sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
+      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform sampler2D uPore; varying vec4 vMat;\n' + sh.fragmentShader
+        .replace('#include <lights_physical_pars_fragment>', OWNLIT)
+        .replace('#include <map_fragment>', '#include <map_fragment>\n float skinK = smoothstep(0.35, 0.65, vMat.x), eyeK = vMat.z, clothK = (1.0 - skinK) * (1.0 - eyeK); vec3 pore = texture2D(uPore, vMapUv * 34.0).xyz; float poreK = skinK * (1.0 - eyeK) * clamp(1.6 - length(vViewPosition) * 0.75, 0.0, 1.0);\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w * clothK) * (1.0 + (pore.z - 0.45) * 0.10 * poreK); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15))), 0.24 * skinK);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y), mix(0.62, 0.36, vMat.y), skinK); float hairK = skinK * step(vMat.y, 0.02) * (1.0 - eyeK); roughnessFactor = mix(roughnessFactor, 0.9, hairK); roughnessFactor = mix(roughnessFactor, 0.07, eyeK);')
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n#ifdef USE_NORMALMAP_TANGENTSPACE\n if (poreK > 0.0) normal = normalize(normal + tbn * vec3((pore.xy - 0.5) * 0.55 * poreK, 0.0));\n#endif')
+        .replace('#include <lights_fragment_end>', [
+          '#include <lights_fragment_end>',
+          '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);',
+          '  float skyK = 0.45 + 0.55 * clamp(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);',
+          '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * clothK * 0.5; }'].join('\n'))
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= mix(1.0, 0.72, skinK); material.specularF90 = mix(0.35, 1.0, max(eyeK, vMat.y));');
+    };
+    m.customProgramCacheKey = function () { return 'gb-person'; };
+  }
+  // Hair: cards cut from one grey picture of strands (assets/people/strands.webp), in the person's own colour. `_mat` is how deep in
+  // the hair (0 dark to 1 on top), a number of the card's own, and how far along it. The light on hair is a band across the strands,
+  // not a spot: one band the light's colour, one deeper in the hair's own.
+  var STRANDS = null, STRANDM = {};
+  function rootHair(root) { var c = null; root.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') c = o.userData.hair; }); return c || '#241a14'; }
+  function strandsOf(hex) {
+    if (STRANDM[hex]) return STRANDM[hex];
+    if (!STRANDS) { STRANDS = new T.TextureLoader().load(OWN + 'strands.webp?v=' + VERSION); STRANDS.flipY = false; STRANDS.anisotropy = 4; STRANDS.wrapS = STRANDS.wrapT = T.ClampToEdgeWrapping; }
+    var m = new T.MeshStandardMaterial({ map: STRANDS, color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.42, roughness: 0.62, metalness: 0 }); m.alphaToCoverage = !!(RP.R.q && RP.R.q.msaa); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1;
+    m.onBeforeCompile = function (sh) {
+      sh.uniforms.uRim = RP.R.rimU;
+      sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
+      sh.fragmentShader = 'varying vec4 vMat; vec3 hairT; vec3 hairC;\n' + sh.fragmentShader
+        .replace('#include <lights_physical_pars_fragment>', OWNLIT)
+        // (small copies of the picture lose the thin strands: they are given back some of their width with distance)
+        .replace('#include <map_fragment>', 'vec4 hs = texture2D(map, vMapUv); vec2 hd = fwidth(vMapUv) * vec2(1024.0, 512.0); float hl = clamp(0.5 * log2(max(dot(hd, hd) * 0.5, 1.0)), 0.0, 5.0); hs.a *= 1.0 + hl * 0.32; float hk = hs.r * 1.25 + 0.25; diffuseColor.rgb *= hk * (0.42 + 0.68 * vMat.x) * (0.94 + 0.12 * vMat.y) * (0.9 + 0.35 * vMat.z); diffuseColor.a = hs.a; hairC = diffuseColor.rgb;')
+        .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = dFdx(vViewPosition), py = dFdy(vViewPosition); vec3 t = px * dFdy(vMapUv.x) - py * dFdx(vMapUv.x); hairT = normalize(t + vec3(1e-7)); hairT = normalize(hairT + normal * ((vMat.y - 0.5) * 0.12 + (hs.r - 0.5) * 0.35)); }')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
+    };
+    m.customProgramCacheKey = function () { return 'gb-strands'; };
+    return (STRANDM[hex] = m);
   }
   // Hair is a few layers of cut-out cards. They are lit as one round head of hair: the mesh carries normals pointing out
   // of the skull, which must not flip on a card seen from behind. And they cast no shadow, because at a shadow map's
@@ -423,6 +492,7 @@
   var FULL_META = { sitIdle: { upper: true, keep: true, seat: true }, hit: { keep: true, wMax: 0.8 } };
 
   // ------------------------------------------------------------------ the actor
+  C.Actor = Actor;
   function Actor(kind, opts) {
     opts = opts || {};
     var list = KINDS[kind] || [kind]; if (!TEMPLATES[list[0]]) list = KINDS.guest;
@@ -740,6 +810,7 @@
     if (this._blendFrom) this._ragBlend(dt);
     this.root.updateMatrixWorld(true);
     this._post(dt);
+    if (this.lodLevel === 0 && RP.Faces) RP.Faces.update(this, dt);
     if (this.dead) this._deadFit(dt);
     if (this._back && this.lodLevel < 2) this._placeBack();
     if (fresh) this._snap = false;
@@ -1050,6 +1121,13 @@
       if (lod === 0 && we.shoulder > 0.01) { _wv.y = 0; rotWorld(b.Head, _q.setFromAxisAngle(_wv.normalize(), 0.17 * we.shoulder)); }
     }
     // every shot rocks the shoulders back
+    // the head's share of looking at someone, and the nods of talk (js/faces.js)
+    var fc = lod === 0 && RP.Faces ? RP.Faces.head(this, dt) : null;
+    if (fc && (Math.abs(fc.hx) > 1e-3 || Math.abs(fc.hy) > 1e-3)) {
+      var fw = 1 - aimNow; _wv.copy(AXL).applyAxisAngle(UP, fc.hx * 0.6);
+      rotWorld(b.spine_03, _q.setFromAxisAngle(UP, fc.hx * 0.15 * fw)); rotWorld(b.neck_01, _q.setFromAxisAngle(UP, fc.hx * 0.35 * fw)); rotWorld(b.Head, _q.setFromAxisAngle(UP, fc.hx * 0.5 * fw));
+      rotWorld(b.neck_01, _q.setFromAxisAngle(_wv, -fc.hy * 0.4 * fw)); rotWorld(b.Head, _q.setFromAxisAngle(_wv, -fc.hy * 0.6 * fw));
+    }
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }

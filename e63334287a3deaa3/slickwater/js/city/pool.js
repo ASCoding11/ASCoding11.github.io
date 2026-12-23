@@ -143,7 +143,7 @@
       '}'].join('\n');
   }
   var HEAD = [
-    'varying vec3 vC; varying vec4 vU; varying vec3 vK; uniform highp sampler2DArray uPA; uniform highp sampler2DArray uPB; uniform vec4 uMat[' + Object.keys(P.MAT).length + ']; uniform vec4 uFoc; uniform float uPN; uniform float uNightK; uniform float uSig; uniform sampler2D uNT;',
+    'varying vec3 vC; varying vec4 vU; varying vec3 vK; uniform highp sampler2DArray uPA; uniform highp sampler2DArray uPB; uniform vec4 uMat[' + Object.keys(P.MAT).length + ']; uniform vec4 uFoc; uniform float uPN; uniform float uNightK; uniform float uSig; uniform sampler2D uSignT;',
     'float ign(){ return fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); }',
     'void dissolve(){ float h = ign(); if (h >= vK.x || h < vK.y) discard; }',
     'vec3 pBump(vec3 N, vec2 t, vec2 uv, vec3 P) {',
@@ -174,7 +174,7 @@
     slot--; withTex2(function (gl) { gl.texSubImage2D(gl.TEXTURE_2D, 0, slot % 4 * 256, (15 - Math.floor(slot / 4)) * 64, 256, 64, gl.RGBA, gl.UNSIGNED_BYTE, o); });
   };   // (P.word() without a function: done, make the smaller pictures)
   function withTex2(fn) { var r = RP.R.renderer, gl = r.getContext(); r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D, r.properties.get(P.uN.value).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); fn(gl); r.state.unbindTexture(); }
-  function uniforms(sh, pool) { sh.uniforms.uVT = pool.tex; sh.uniforms.uWind = RP.windU; sh.uniforms.uEye = P.eyeU; sh.uniforms.uPA = P.uA; sh.uniforms.uPB = P.uB; sh.uniforms.uMat = P.matU; sh.uniforms.uFoc = P.focU; sh.uniforms.uPN = { value: P.size }; sh.uniforms.uNightK = RP.nightU; sh.uniforms.uSig = P.sigU; sh.uniforms.uNT = P.uN; }
+  function uniforms(sh, pool) { sh.uniforms.uVT = pool.tex; sh.uniforms.uWind = RP.windU; sh.uniforms.uEye = P.eyeU; sh.uniforms.uPA = P.uA; sh.uniforms.uPB = P.uB; sh.uniforms.uMat = P.matU; sh.uniforms.uFoc = P.focU; sh.uniforms.uPN = { value: P.size }; sh.uniforms.uNightK = RP.nightU; sh.uniforms.uSig = P.sigU; sh.uniforms.uSignT = P.uN; }
   function vert(src, pool) { return VERT(pool.nq) + '\n' + src.replace('#include <beginnormal_vertex>', 'getPart(); vec3 objectNormal = gNw;').replace('#include <begin_vertex>', 'vec3 transformed = gP;'); }
   // a leaf's picture: sharp, and filled in as it shrinks, so crowns do not go bare in the distance
   var LEAF = [
@@ -218,7 +218,7 @@
       sh.fragmentShader = (low ? '' : '#define RELIEF\n') + HEAD + '\nuniform highp sampler2DArray uSA; vec4 gM; vec2 gT; vec3 gE;\n' + means + '\n' + SIG + '\n' + sh.fragmentShader
         .replace('#include <map_fragment>', ['dissolve(); { float ly = floor(vU.z + 0.5); vec2 uv = vU.xy; gM = uMat[int(vU.w + 0.5)]; gT = vec2(0.0); gE = vec3(0.0); vec4 s;',
           'if (ly > 38.5) { s = texture(uSA, vec3(uv, ly - 40.0)); s.rgb /= sMean(int(ly - 39.5)); s.a = 1.0; }',
-          'else if (ly > 29.5) { float w = floor(vK.z + 0.5) - 1.0; vec2 nu = (uv + vec2(mod(w, 4.0), 15.0 - floor(w / 4.0))) * vec2(0.25, 0.0625); s = texture(uNT, nu); if (w < -0.5 || w > 63.5) s = vec4(0.012, 0.11, 0.06, 1.0); }',
+          'else if (ly > 29.5) { float w = floor(vK.z + 0.5) - 1.0; vec2 nu = (uv + vec2(mod(w, 4.0), 15.0 - floor(w / 4.0))) * vec2(0.25, 0.0625); s = texture(uSignT, nu); if (w < -0.5 || w > 63.5) s = vec4(0.012, 0.11, 0.06, 1.0); }',
           'else { if (ly > 23.5 && ly < 27.5 && vK.z < 8.5) { float w = floor(vK.z + 0.5); uv.x += 0.5 * mod(w, 2.0); ly += floor(w * 0.5); } s = texture(uPA, vec3(uv, ly)); s.rgb /= pMean(ly); float wear = ly == 20.0 ? (gM.y > 0.5 ? 0.12 : 0.4) : 1.0; if (ly == 20.0) s.rgb = mix(vec3(1.0), s.rgb, wear);', '#ifdef RELIEF', 'gT = (texture(uPB, vec3(uv, ly)).xy * 2.0 - 1.0) * gM.z * (ly == 20.0 ? wear * 0.6 : 1.0);', '#endif', '}',
           glass ? '' : 'if (ly > 22.5 && ly < 38.5) s.rgb = mix(vec3(1.0), s.rgb, s.a);',   // (prints: where nothing is drawn, the thing's own colour)
           'diffuseColor.rgb *= vC * s.rgb; gE = diffuseColor.rgb * (gM.w > 0.0 ? gM.w * uNightK : -gM.w); int mi = int(vU.w + 0.5); if (mi >= ' + M0 + ' && mi < ' + MS + ') { float on = sigOn(mi, vK.z); gE = diffuseColor.rgb * on * 2.2; diffuseColor.rgb *= 0.10; } else if (mi == ' + MS + ') diffuseColor.rgb = stairs(vU.xy, -vViewPosition, normalize(vNormal), gE);' + (glass ? ' float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.0); diffuseColor.a = clamp(0.16 + 0.6 * fr, 0.0, 1.0);' : ''), '}'].join('\n'))
