@@ -184,7 +184,7 @@
   /* ---------- the computer drivers ----------
    * They hold the same wheel and pedals as the player, in the same cars. `skill` 0..1 is how close to the limit they
    * drive; nothing is ever changed because of where the player is. */
-  const LEVELS = [{ n: 'Relaxed', lo: 0.05, hi: 0.30 }, { n: 'Club', lo: 0.30, hi: 0.55 }, { n: 'Fast', lo: 0.55, hi: 0.80 }, { n: 'Expert', lo: 0.82, hi: 1.0 }];
+  const LEVELS = [{ n: 'Relaxed', lo: -0.55, hi: -0.08 }, { n: 'Club', lo: -0.10, hi: 0.30 }, { n: 'Fast', lo: 0.35, hi: 0.70 }, { n: 'Expert', lo: 0.78, hi: 1.0 }];
   class Driver {
     constructor(car, t, skill, seed, grip) { this.car = car; this.t = t; this.skill = skill; this.rnd = rand(seed); this.prof = profile(car.s, t, grip || 1); this.pace = lerp(0.80, 0.985, skill); this.bias = (this.rnd() - 0.5) * 0.7; this.off = 0; this.want = 0; this.slip = 0; this.err = 0; this.errT = 4 + this.rnd() * 20; this.brave = 0.4 + this.rnd() * 0.6; this.react = 0.12 + this.rnd() * 0.25; this.wait = 0; this.think = this.rnd() * 0.2; this.back = 0; this.passT = 0; car.help = { steer: 1, abs: 1, tc: 1, esc: 1, auto: 1 }; }
     drive(others, go) {
@@ -192,7 +192,7 @@
       if (!go) { ctl.steer = 0; ctl.gas = 0; ctl.brake = 0.5; ctl.brake = 0; return; } if (this.react > 0) { this.react -= DT; return; }
       const near = (i, k) => (((i + k) % n) + n) % n, look = clamp(5 + v * 0.36, 8, 42), li = near(c.idx, Math.round(look / t.ds));
       // now and then a small mistake: braking a touch late or running a little wide, more often from the weaker ones
-      this.errT -= DT; if (this.errT < 0) { this.errT = lerp(9, 34, this.skill) * (0.6 + this.rnd()); this.err = 1.6 + this.rnd(); this.errK = lerp(0.075, 0.03, this.skill) * (0.5 + this.rnd()); } if (this.err > 0) this.err -= DT;
+      this.errT -= DT; if (this.errT < 0) { this.errT = lerp(9, 34, clamp(this.skill, 0, 1)) * (0.6 + this.rnd()); this.err = 1.6 + this.rnd(); this.errK = lerp(0.075, 0.03, clamp(this.skill, 0, 1)) * (0.5 + this.rnd()); } if (this.err > 0) this.err -= DT;
       // ---- who is around ----
       this.think -= DT; if (this.think < 0) { this.think = 0.12; let ahead = null, ad = 1e9, room = 0; this.cap = 1e9; const w = t.hw[li] - 1.0;
         for (const o of others) { if (o === c || o.gone) continue; let d = o.dist - c.dist; d = ((d % t.L) + t.L) % t.L; if (d > t.L / 2) d -= t.L; const cl = c.u - o.u, gap = Math.abs(d) - 4.6; if (d > 0 && d < 60 && d < ad) { ad = d; ahead = o; } if (Math.abs(d) < 6.4) { const dl = o.lat - c.lat, need = 2.15; if (Math.abs(dl) < need + 0.7) room += (dl > 0 ? -1 : 1) * (need + 0.7 - Math.abs(dl)); } }
@@ -233,6 +233,7 @@
     }
     pos(c) { return this.order.indexOf(c) + 1; }
   }
-  Object.assign(FP, { DT, G, clamp, lerp, smooth, wrap, rand, hash, TUNE, cleanTune, spec, torque, push, profile, rating, Car, bump, Driver, Race, LEVELS });
+  const tuned = (t) => { const q = cleanTune(t); return Object.keys(q).some((k) => q[k]); };
+  Object.assign(FP, { tuned, DT, G, clamp, lerp, smooth, wrap, rand, hash, TUNE, cleanTune, spec, torque, push, profile, rating, Car, bump, Driver, Race, LEVELS });
   if (typeof module !== 'undefined') module.exports = FP;
 })(typeof window !== 'undefined' ? window : globalThis);
