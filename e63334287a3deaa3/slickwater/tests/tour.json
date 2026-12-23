@@ -1,4 +1,8 @@
 [
+{"area": "midtown west", "name": "Carnegie Hall from across Seventh", "at": [-14, 1.7, -975, 140, 12]},
+{"area": "midtown west", "name": "Fifth and 47th, the tower going up", "at": [592, 1.7, -172, 245, 14]},
+{"area": "midtown west", "name": "Eighth and 42nd, the northwest corner", "at": [-262, 1.7, 250, 300, 14]},
+{"area": "midtown west", "name": "Seventh and 50th, the northwest corner", "at": [8, 1.7, -385, 310, 14]},
 {"area": "midtown west", "name": "Times Square, uptown", "at": [0, 1.7, 60, 0, 8]},
 {"area": "midtown west", "name": "Shubert Alley and 44th", "at": [-150, 1.7, -10, 90, 8]},
 {"area": "midtown west", "name": "Port Authority and the Times tower", "at": [-263.6, 1.7, 161.5, 190, 24]},
