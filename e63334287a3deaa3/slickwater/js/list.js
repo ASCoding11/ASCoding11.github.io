@@ -19,7 +19,7 @@
 
     landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown city/bridges city/landmarks/midwest city/landmarks/midwest2 city/landmarks/midwest3 city/screens-map city/landmarks/timessquare city/screens city/landmarks/mideast-data es/timessquare city/landmarks/mideast city/landmarks/mideast-42 city/landmarks/mideast-5th city/landmarks/mideast-lex city/landmarks/chelsea city/landmarks/chelsea-union city/landmarks/chelsea-herald city/landmarks/chelsea-mile city/landmarks/chelsea-west city/landmarks/chelsea-east city/landmarks/chelsea-more city/landmarks/villagekit city/landmarks/villagehouse city/landmarks/villageparts city/landmarks/villagedata city/landmarks/villagerows city/landmarks/villages city/landmarks/villageswest city/landmarks/villageseast city/landmarks/fidi city/landmarks/civic city/beyond es/landmarks',
 
-    sound: 'audio citysound motor music radio es/sound',
+    sound: 'audio citysound placesound motor music radio es/sound',
 
     people: 'anim chars faces ragdoll wear motion crowd',
 
