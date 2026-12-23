@@ -26,3 +26,5 @@ Brown street signs: `python3 -I districts.py <geojson>` writes `assets/streets/o
 What is painted on the road: `node kinds.js <folder>` (reads the ground out of the tiles, 288 MB, not kept in the repo), then `python3 paint.py <folder>` (numpy, shapely, pyproj)
 writes `assets/streets/paint.json`; `python3 paintsym.py` (pillow) draws `paint.png`. **Run both again whenever `assets/city/roads.json` or the tiles are made anew**: the records name pieces
 of street by number. `js/city/paint.js` drops a record that no longer fits and `tests/streets-check.js` says how many. Raise `?v=` in `paint.js` when a file changes.
+
+Granite block: `python3 setts.py permits.json` writes `tools/tex/setts.json` (which piece of street the City calls cobblestone or asphalt); then `python3 ../tex/paving.py` without a file draws only that part of `assets/tex/paving.png` again. Raise its `?v=` in `js/city/ground.js`.
