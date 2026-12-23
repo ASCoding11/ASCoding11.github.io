@@ -176,7 +176,7 @@
   var SPN = 16, panels = null, slot = [], spT = 0;
   L.spots = { uSp: { value: new Float32Array(SPN * 16) }, uSpN: { value: 0 }, tSp: { value: null } };
   L.SCREENS = ['uniform vec4 uSp[' + SPN * 4 + ']; uniform int uSpN; uniform highp sampler2DArray tSp;',
-    'vec4 screensIn(vec3 p, vec3 r, float rough, float far){ vec4 o = vec4(0.0); for (int i = 0; i < ' + SPN + '; i++) { if (i >= uSpN) break; vec4 a = uSp[i * 4], b = uSp[i * 4 + 1]; float dn = dot(r.xz, b.xy); if (dn > -0.02 || a.w <= 0.0) continue; float t = dot(a.xz - p.xz, b.xy) / dn; if (t <= 0.0) continue;',
+    'vec4 screensIn(vec3 p, vec3 r, float rough, float far){ vec4 o = vec4(0.0); int n = uWet > 0.02 ? uSpN : 0; for (int i = 0; i < n; i++) { vec4 a = uSp[i * 4], b = uSp[i * 4 + 1]; float dn = dot(r.xz, b.xy); if (dn > -0.02 || a.w <= 0.0) continue; float t = dot(a.xz - p.xz, b.xy) / dn; if (t <= 0.0) continue;',
     '  vec2 h = vec2(dot(p.xz + r.xz * t - a.xz, vec2(b.y, -b.x)), p.y + r.y * t - a.y), s = vec2(0.15, 0.2) + t * vec2(0.012 + 0.13 * rough, 0.03 + 0.95 * rough), e = smoothstep(-s, s, b.zw - abs(h)); float k = e.x * e.y * smoothstep(far * 1.2 + 16.0, far * 1.1 + 4.0, t); if (k < 0.003) continue;',
     '  vec4 c = uSp[i * 4 + 2], d = uSp[i * 4 + 3]; if (c.w > 0.0) { vec2 g = s / b.zw, m = clamp(g * 0.5, 0.03, 0.45), q = clamp(h / b.zw * 0.5 + 0.5, m, 1.0 - m); c.rgb = mix(c.rgb, textureLod(tSp, vec3((d.yz + vec2(q.x, 1.0 - q.y) * 512.0) / 2048.0, d.x), clamp(log2(max(g.x, g.y) * 200.0), 1.0, 6.0)).rgb, c.w); }',
     '  o += vec4(c.rgb * a.w, 1.0) * k * (1.0 - o.a); } return o; }'].join('\n');
