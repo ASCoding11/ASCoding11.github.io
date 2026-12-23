@@ -1,9 +1,9 @@
-// The radio, changing over and boats: their keys, the touch button, the words, the map.   OUT=/tmp/w_ W=1366 H=768 node tests/play.js tests/screens/swap.js   (TOUCH=1, LANG=es; PART=1 changing over, PART=2 the rest)
+// The radio, changing over and boats: their keys, the touch button, the words, the map.   OUT=/tmp/w_ W=1366 H=768 node tests/play.js tests/screens/swap.js   (TOUCH=1, LANG=es; PART=1 changing over, PART=2 the rest, PART=3 a made-up pad and the hints)
 const PART = +new URLSearchParams(new URL(p.url()).search).get('part') || 0;
 const wait = ms => p.waitForTimeout(ms), is = (n, ok, x) => log((ok ? 'ok   ' : 'BAD  ') + n + (x == null ? '' : '  ' + JSON.stringify(x))), T = await ev(() => RP.touch), has = await ev(() => [!!RP.Switch, !!RP.Boats, !!RP.Radio]); log('switch, boats, radio: ' + has);
 const hit = async (a, n) => { await ev(([a, n]) => { __RP__.press(a, true); __RP__.step(2); __RP__.press(a, false); __RP__.step(n || 2); }, [a, n]); };
 await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); await __RP__.go(1010, 1700, 0); __RP__.sim(20); });
-if (has[0] && PART !== 2) {
+if (has[0] && PART < 2) {
   await ev(() => { RP.Switch.join(); __RP__.sim(20); });
   is('changing over is offered', await ev(() => RP.HUD.maySwap())); const a = await ev(() => RP.G.player.who);
   if (T) { const r = await ev(() => { __RP__.step(2); const e = document.getElementById('tSwitch'), r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.left + 22, r.top + 22); return { shown: r.width > 30, own: !!(hit && e.contains(hit)), clash: [...document.querySelectorAll('#touch .tb,#touch button')].filter(o => o !== e && o.offsetParent && getComputedStyle(o).visibility !== 'hidden').filter(o => { const q = o.getBoundingClientRect(); return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }).map(o => o.id) }; }); is('its button is there and clear of the others', r.shown && r.own && !r.clash.length, r); await shot('foot'); }
@@ -12,7 +12,7 @@ if (has[0] && PART !== 2) {
   for (let i = 0; i < 40 && await ev(() => RP.G.loading || RP.Switch.busy); i++) { await ev(() => { __RP__.sim(6); }); await wait(30); }
   is('one press and you are the other', await ev(a => RP.G.player.who !== a, a), await ev(() => RP.G.player.who)); await shot('other');
 }
-if (PART !== 1) {
+if (PART === 0 || PART === 2) {
 await ev(async () => { await __RP__.go(1010, 1669, 0); __RP__.sim(10); const P = RP.G.player, v = RP.Vehicles.spawn('saloon', P.pos.x, P.pos.z, 1.57); window.mine = v; window.said = []; RP.on('enter', () => said.push('in')); RP.on('leave', () => said.push('out')); RP.Vehicles.enter(P, v); __RP__.sim(20); });
 const s0 = await ev(() => RP.Radio.station); if (!T) { await p.keyboard.down('KeyN'); await ev(() => __RP__.step(3)); await p.keyboard.up('KeyN'); await ev(() => __RP__.step(3)); } else await hit('radio'); const s1 = await ev(() => RP.Radio.station); is('N: the next station', s0 !== s1, [s0, s1]);
 if (!T) { await p.keyboard.down('ShiftLeft'); await p.keyboard.down('KeyN'); await ev(() => __RP__.step(3)); await p.keyboard.up('KeyN'); await p.keyboard.up('ShiftLeft'); await ev(() => __RP__.step(3)); is('Shift and N: back again', await ev(() => RP.Radio.station) === s0); }
@@ -26,4 +26,11 @@ if (has[1]) {
 }
 await ev(() => { RP.Game.pause(true); document.getElementById('pControls').click(); }); await wait(200); await shot('controls');
 if (!T) for (const k of ['keys', 'pad']) is('Controls names them: ' + k, await ev(k => { const e = document.querySelector('.ctl[data-c=' + k + ']'); return /radio/i.test(e.textContent) && /Mara/.test(e.textContent); }, k));
+}
+if (PART === 3) {
+  await ev(() => { window.PAD = null; navigator.getGamepads = () => PAD ? [PAD] : []; window.pad = n => { PAD = { connected: true, id: 'Xbox', axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === n, value: i === n ? 1 : 0 })) }; __RP__.step(2); PAD.buttons.forEach(b => { b.pressed = false; b.value = 0; }); __RP__.step(2); }; });
+  await ev(() => { RP.settings.hints = true; RP.save.hints = null; RP.Hints.rate = 30; window.seen = {}; window.watch = (n, id) => { for (let i = 0; i < n && RP.Hints.cur !== id; i++) { if (RP.Hints.cur) RP.part('hints', { n: {}, done: {} }).done[RP.Hints.cur] = 1; __RP__.sim(16); } return RP.Hints.cur === id && document.getElementById('hint').innerText.replace(/\n/g, ' '); }; });
+  if (has[0]) { let h = await ev(() => watch(60, 'switch')); is('hint: change over', !!h, h); await wait(350); await shot('hint'); await ev(() => { RP.Switch.join(); __RP__.sim(10); }); const a = await ev(() => RP.G.player.who); await ev(() => pad(14)); for (let i = 0; i < 40 && await ev(() => RP.G.loading || RP.Switch.busy); i++) { await ev(() => __RP__.sim(6)); await wait(30); } is('d-pad left changes over', await ev(() => RP.G.player.who) !== a); is('and its hint is done', await ev(() => { __RP__.sim(20); return !!RP.part('hints', {}).done.switch; }));
+    h = await ev(() => { const P = RP.G.player; P.stealth = true; const g = { alive: true, ty: {}, state: 'patrol', pos: P.pos.clone(), yaw: 0 }; g.pos.x += 9; const on = RP.G.ents; RP.G.ents = on.concat([g]); let r = ''; try { for (let i = 0; i < 60 && RP.Hints.cur !== 'whistle'; i++) { P.stealth = true; if (RP.Hints.cur) RP.part('hints', {}).done[RP.Hints.cur] = 1; RP.sys.get('hints').frame(0.3, 0.3, true); } r = RP.Hints.cur === 'whistle' && document.getElementById('hint').innerText.replace(/\n/g, ' '); RP.emit('whistle', P); RP.sys.get('hints').frame(0.3, 0.3, true); } finally { RP.G.ents = on; } P.stealth = false; return [r, RP.Hints.cur !== 'whistle']; }); is('hint: whistle, gone once you have', !!h[0] && h[1], h); }
+  await ev(async () => { const P = RP.G.player, v = RP.Vehicles.spawn('saloon', P.pos.x, P.pos.z, 1.57); RP.Vehicles.enter(P, v); __RP__.sim(20); }); const s0 = await ev(() => RP.Radio.station); await ev(() => pad(13)); is('d-pad down in a car: the next station', s0 !== await ev(() => RP.Radio.station), [s0, await ev(() => RP.Radio.station)]);
 }
