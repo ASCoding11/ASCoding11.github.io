@@ -1,7 +1,7 @@
 /*
  * Hunger Trials' touch buttons and pause screen, checked in a real browser:
  * `node e63334287a3deaa3/hemlock/tests/phone-check.js` from the repo root (it serves the folder itself; needs
- * Playwright). Three parts; name one to run it alone:
+ * Playwright). Its parts; name one to run it alone:
  *   labels  in English and Spanish, on a phone upright, sideways and a small one sideways: every word is inside its round
  *           button (its corners too), no two buttons touch, and the buttons are the size they always were. The page's
  *           fonts are blocked, so the words are as wide as they get.
@@ -22,6 +22,8 @@
  *   music   it plays in a match and not on the menu, tightens as the fog comes, stays well under the sounds, can be turned off, and a
  *           win has its own tune (what comes out is measured, not heard)
  *   night   the winner at night is lit: their picture is brighter than without it, and by day nothing changes
+ *   food    the Eat key takes what is always safe first, and wild food only on a second press
+ *   boar    sword, axe, spear and knife all hit a boar at your feet while you look about where a player looks
  *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  */
@@ -44,6 +46,21 @@ const buttons = p => p.evaluate(() => [...document.querySelectorAll('#touch .tb'
 }));
 const wait = (p, ms) => p.waitForTimeout(ms), playing = async p => { await p.evaluate(() => { HK.Match.t0 = HK.now() - 1; }); await p.waitForFunction('HK.Match.phase === "play"', null, { timeout: 60000 }); await p.evaluate(() => { for (const c of HK.Match.chars) if (!c.isLocal) c.step = () => {}; HK.Match.me.hurt = () => {}; }); };
 const PARTS = {
+  async food(b) {      // the Eat key: safe food first, and wild food only on a second press
+    const p = await page(b, 960, 540, false); await playing(p);
+    const r = await p.evaluate(async () => { const K = __HK__, me = HK.Match.me, out = {}, n = t => [...me.belt, ...(me.pack || [])].filter(s => s && s.type === t).reduce((a, s) => a + s.n, 0), go = k => { for (let i = 0; i < k; i++) { me.hp = 100; K.step(1); } }, clear = () => { me.belt.forEach((s, i) => { me.belt[i] = null; }); me.poison = null; };
+      K.manual(true); HK.Match.chars.slice(1).forEach(q => q.pos.set(200, q.pos.y, 200)); clear(); HK.Match.toxic.redcap = 2; me.hunger = 20; me.give('redcap', 3); me.give('ration', 2); K.press('eat'); go(110); out.safe = [n('redcap'), n('ration'), !!me.poison];
+      clear(); me.give('redcap', 3); K.press('eat'); go(110); out.asked = [n('redcap'), !!me.poison, document.getElementById('msgs').textContent]; K.press('eat'); go(110); out.again = [n('redcap'), !!me.poison]; return out; });
+    ok(r.safe[0] === 3 && r.safe[1] === 1 && !r.safe[2], 'Eat takes the ration, not the deadly mushroom before it', r); ok(r.asked[0] === 3 && !r.asked[1] && /logbook/.test(r.asked[2]), 'with wild food alone it asks first', r); ok(r.again[0] === 2 && r.again[1], 'and a second press eats it', r); await p.context().close();
+  },
+  async boar(b) {      // swinging at a boar at your feet, looking about where a player looks: every weapon has to be able to hit it
+    const p = await page(b, 320, 200, false); await playing(p);
+    for (const [w, pit] of [['sword', -0.12], ['sword', -0.4], ['axe', -0.12], ['axe', -0.4], ['spear', -0.12], ['knife', -0.12]]) { const r = await p.evaluate(([w, pit]) => { const M = HK.Match, K = __HK__, me = M.me; K.manual(true); K.nodraw(true); let sw = 0, hit = 0, won = 0;
+        for (let f = 0; f < 2; f++) { M.chars.slice(1).forEach((q, i) => { q.pos.set(200 + i * 5, q.pos.y, 200); }); M.animals.forEach(a => { a.pos.x = -220; }); me.belt.forEach((s, i) => { me.belt[i] = null; }); me.sel = 0; me.give(w, 1); me.hp = 100; me.stamina = 100; me.pos.set(20, HK.World.h(20, 0), 0); const a = HK.AI.makeAnimal('t' + w + f + pit, 'boar', 26, 0, true); M.animals.push(a); const h0 = M.mine.hits;
+          for (let i = 0; i < 1500 && a.alive && me.hp > 0; i++) { me.hp = Math.max(me.hp, 40); K.look(Math.atan2(a.pos.x - me.pos.x, a.pos.z - me.pos.z), pit); if (i % 8 === 0) K.draw(); if (Math.hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z) < 2.3 && me.act.type === 'idle' && me.stamina > 15) { K.press('attack'); sw++; } K.step(1); } hit += M.mine.hits - h0; if (!a.alive) won++; a.alive = false; a.pos.x = -230; } return { sw, hit, won }; }, [w, pit]);
+      console.log('  boar, ' + w + ', looking ' + Math.round(-pit * 57) + ' degrees down: ' + r.hit + ' of ' + r.sw + ' swings hit, ' + r.won + ' of 2 killed'); ok(r.won === 2 && r.hit >= r.sw * 0.45, w + ' can hit a boar', r); }
+    await p.context().close();
+  },
   async belt(b) {
     for (const [w, h] of [[390, 844], [844, 390], [667, 320]]) {
       const p = await page(b, w, h, true), say = w + 'x' + h; await playing(p);
