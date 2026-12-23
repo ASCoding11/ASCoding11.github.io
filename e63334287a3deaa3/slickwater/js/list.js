@@ -65,7 +65,8 @@
       city/parks/highline
       city/parks/central
       city/parks/memorial
-      city/parks/through`,
+      city/parks/through
+      city/parks/piers`,
 
     landmarks: `
       city/landmarks
@@ -230,6 +231,7 @@
       story/lines/orders
       story/lines/races
       story/lines/sights
+      story/lines/bounties
       story/kit
       story/tower
       story/m01
@@ -254,6 +256,7 @@
       story/orders
       story/races
       story/sights
+      story/bounties
       es/story`,
 
     screens: `
@@ -267,6 +270,8 @@
       phone
       menu
       locker
+      mycars
+      credits
       here
       hints
       es/screens`,

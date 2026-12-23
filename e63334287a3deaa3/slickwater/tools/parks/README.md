@@ -16,3 +16,7 @@ Climbable rocks are the rows `r` of a park's file. The memorial and the High Lin
 
 An estate (Stuyvesant Town, Penn South) takes its blocks and towers from the City: `node tools/parks/kinds.js x0 z0 x1 z1 out.bin`, then `python3 -I tools/parks/blocks.py name x0 z0 x1 z1 out.bin`
 writes them into `blocks.json`, and `blocks='name'` in `parks.py` keeps lawns and trees off the towers.
+
+`python3 tools/parks/lots.py` lists the Yards' open lots that lie in a park (`assets/parks/lots.json`). The Yards leave those alone, or every pier would get a second railing. Run it after a park is added
+or `assets/yards/lots.json` changes. `nobench` and `norail` in `parks.py` keep benches and the railing at the water out of a box; `lift` in `js/city/parks/*.js` puts a whole park on a roof (the Elevated
+Acre); `forms` are shapes of our own one can walk on (skate bowls, boulders).
