@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  Cars on a turntable and on a skid pad, without the city: cars.html?q=high&show=cab,saloon:%23223344&x=5&y=1.6&z=5&yaw=-45
+    q low|medium|high · fov · h, night, wet: as in fly.html · lod: 0 to 3 holds one level of detail · lamps=1: lights on · brake=1
+    show: which cars stand there, in a row along x, 3.4 m apart, noses to +z (kind or kind:colour). Without it: the skid pad
+    drive=saloon: you drive it on the pad (WASD, Space the handbrake); a camera follows
+  window.__go({ x, y, z, yaw, pitch }) moves the camera as in fly.html; or, round a point, window.__go({ at: [x, y, z], turn, up, dist })
+  in degrees and metres: turn 0 looks at the nose, 90 at the driver's (left) side, 180 at the tail. window.__ready: drawn.
+  tests/cars-shot.js takes the pictures, tests/cars-check.js drives the cars and prints the numbers.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><title>Cars</title><base href="../">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#111}canvas{width:100%;height:100%;display:block}#i{position:fixed;left:8px;top:6px;font:12px monospace;color:#fff;text-shadow:0 1px 2px #000;white-space:pre}</style></head>
+<body><canvas id="view"></canvas><div id="i"></div>
+<script src="/lib/three/r187/three.min.js"></script><script src="/lib/three/r187/three-addons.min.js"></script>
+<script>
+(function () {
+  var P = new URLSearchParams(location.search), n = function (k, d) { return P.get(k) == null ? d : +P.get(k); }, s = document.createElement('script'), D2R = Math.PI / 180, still = 0, keys = {};
+  var cam = window.__cam = { x: n('x', 4), y: n('y', 1.6), z: n('z', 5), yaw: n('yaw', -40) * D2R, pitch: n('pitch', -8) * D2R, vx: 0, vz: 0 };
+  window.__ready = false;
+  window.__go = function (o) {
+    if (o.at) { var a = o.turn * D2R, u = (o.up || 0) * D2R, d = o.dist; cam.x = o.at[0] + Math.sin(a) * Math.cos(u) * d; cam.z = o.at[2] + Math.cos(a) * Math.cos(u) * d; cam.y = Math.max(0.12, o.at[1] + Math.sin(u) * d); cam.look = o.at; if (o.fov) { RP.R.camera.fov = o.fov; RP.R.camera.updateProjectionMatrix(); } }
+    else { cam.look = null; for (var k in o) cam[k] = k === 'yaw' || k === 'pitch' ? o[k] * D2R : o[k]; }
+    still = 0; window.__ready = false;
+  };
+  s.src = 'js/list.js'; s.setAttribute('data-with', 'base light city cars'); s.onload = function () { SCRIPTS.then(go).catch(function (e) { console.error(e && e.stack || e); }); }; document.head.appendChild(s);
+
+  function pad(R) {   // tarmac with a grid of joints and lines, so that speed and slides can be seen; walls and curbs to hit
+    var c = document.createElement('canvas'); c.width = c.height = 512; var g = c.getContext('2d'), rng = RP.M.rng(5), i;
+    g.fillStyle = '#4b4b4a'; g.fillRect(0, 0, 512, 512); for (i = 0; i < 26000; i++) { var v = 45 + rng() * 60 | 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + (v - 2) + ',.45)'; g.fillRect(rng() * 512, rng() * 512, 1 + rng() * 1.6, 1 + rng() * 1.6); }
+    if (!P.get('show')) { g.fillStyle = 'rgba(225,222,210,.75)'; g.fillRect(0, 0, 512, 6); g.fillRect(0, 0, 6, 512); }
+    var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(80, 80); t.anisotropy = 8;
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ map: t, roughness: 0.88 })); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; R.scene.add(m);
+    var box = function (x, z, hx, hz, h, yaw, col, mat) { RP.W.addBox({ x: x, z: z, y0: 0, y1: h, hx: hx, hz: hz, yaw: yaw || 0, mat: mat || 'stone' }); var b = new THREE.Mesh(new THREE.BoxGeometry(hx * 2, h, hz * 2), new THREE.MeshStandardMaterial({ color: RP.col(col || '#9a958a'), roughness: 0.9 })); b.position.set(x, h / 2, z); b.rotation.y = yaw || 0; b.castShadow = b.receiveShadow = true; R.scene.add(b); };
+    window.__box = box; if (P.get('show')) return;
+    box(0, 180, 30, 0.5, 4); box(60, 60, 0.5, 60, 4); box(-60, 60, 8, 40, 0.15, 0, '#a9a69c'); box(-120, 0, 0.4, 0.4, 4, 0.4); box(30, -90, 12, 0.4, 3, 0.6); for (i = 0; i < 9; i++) { var k = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.7, 12), new THREE.MeshStandardMaterial({ color: RP.col('#e2591b'), roughness: 0.6 })); k.position.set(8, 0.35, 20 + i * 18); k.castShadow = true; R.scene.add(k); }
+  }
+  function go() {
+    var R = RP.R; R.init(document.getElementById('view')); R.renderer.debug.checkShaderErrors = true; RP.G.focus = cam;
+    return Promise.all([RP.sys.get('light').load(), Promise.all(RP.sys.list.filter(function (o) { return o.name !== 'light' && o.name !== 'city' && o.load; }).map(function (o) { return o.load(); }))]).then(function () {
+      RP.sys.get('light').init(); RP.W.reset({ x0: -400, z0: -400, x1: 400, z1: 400 }); RP.W.surfaceMat = function () { return 'stone'; }; pad(R);
+      ['cars', 'vehicles', 'parked'].forEach(function (k) { var o = RP.sys.get(k); if (o && o.init) o.init(); });
+      if (P.get('h')) RP.Clock.set(+P.get('h')); if (P.get('wet')) RP.Weather.wet = +P.get('wet'); if (P.get('night')) RP.night = +P.get('night');
+      R.camera.far = 2000; R.camera.near = 0.1; R.camera.fov = n('fov', 40); R.camera.updateProjectionMatrix(); RP.CityLight.now = true;
+      var cars = window.__cars = [];
+      (P.get('show') || '').split(',').filter(Boolean).forEach(function (c, i, all) { var q = c.split(':'), h = RP.Cars.add(q[0], q[1] || RP.Cars.kinds[q[0]] && RP.Cars.kinds[q[0]].color || '#8d1f24'); if (!h) return console.error('no such car: ' + q[0]); cars.push(h); h.at = (i - (all.length - 1) / 2) * n('gap', 3.4); RP.Cars.wheels(h, n('steer', 0), n('turn', 0.3)); RP.Cars.put(h, h.at, 0, 0, 0); if (P.get('dirt')) RP.Cars.dirt(h, +P.get('dirt')); if (P.get('lamps')) RP.Cars.lamps(h, { head: 1, tail: 1, brake: n('brake', 0), sign: 1, left: n('ind', 0), inside: 1, red: n('siren', 0), blue: n('siren', 0) }); });
+      if (P.get('drive')) { var me = window.__me = RP.Vehicles.spawn(P.get('drive'), 0, 0, 0); me.ctl = { throttle: 0, steer: 0, brake: 0, hand: 0 }; }
+      var last = performance.now(), info = document.getElementById('i'), acc = 0;
+      (function frame() {
+        requestAnimationFrame(frame); var now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
+        if (window.__pause) return;
+        var V = RP.Vehicles; acc += dt;
+        if (window.__me) { var c = window.__me.ctl; if (!window.__script) { var f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0); c.throttle = f; c.steer = (keys.KeyA ? 1 : 0) - (keys.KeyD ? 1 : 0); c.hand = keys.Space ? 1 : 0; } }
+        while (acc >= 1 / 60) { acc -= 1 / 60; V.step(1 / 60); } RP.G.alpha = acc * 60;
+        if (window.__me) { var m = window.__me, y = m.yaw, b = 6.5 + Math.abs(m.v) * 0.05; cam.x += (m.pos.x - Math.sin(y) * b - cam.x) * Math.min(1, dt * 6); cam.z += (m.pos.z - Math.cos(y) * b - cam.z) * Math.min(1, dt * 6); cam.y = m.pos.y + 2.2; cam.look = [m.pos.x, m.pos.y + 0.9, m.pos.z]; }
+        cars.forEach(function (h) { RP.Cars.lod(h, P.get('lod') ? +P.get('lod') : RP.Cars.lodAt(Math.hypot(cam.x - h.at, cam.y, cam.z), h.lvl)); });
+        R.camera.position.set(cam.x, cam.y, cam.z); if (cam.look) R.camera.lookAt(cam.look[0], cam.look[1], cam.look[2]); else R.camera.rotation.set(cam.pitch, -cam.yaw, 0, 'YXZ'); R.camera.updateMatrixWorld();
+        V.frame(dt, dt); RP.windU.value += dt; RP.wetU.value = RP.Weather.wet; RP.CityLight.update(cam, function () { return null; });
+        RP.Sky.dome.position.copy(R.camera.position); RP.Sky.dome.scale.setScalar(1500); R.followSun(cam.look ? new THREE.Vector3(cam.look[0], 0, cam.look[2]) : R.camera.position); R.draw(dt);
+        info.textContent = (P.get('test') ? '' : 'calls ' + R.stats.calls + ' tris ' + (R.stats.tris / 1000).toFixed(1) + 'k') + (window.__me ? '\n' + (window.__me.v * 3.6).toFixed(0) + ' km/h' : ''); window.__stats = R.stats;
+        if (++still > 3) window.__ready = true;
+      })();
+    });
+  }
+  addEventListener('keydown', function (e) { keys[e.code] = 1; }); addEventListener('keyup', function (e) { keys[e.code] = 0; });
+})();
+</script></body></html>
