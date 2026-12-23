@@ -4,6 +4,8 @@
  *   RP.Sets.define('pound', { x, z, yaw, y, r, build(L, S), start(S, how), step(S, dt), on: { event: function (S, a, b) {} }, spots: { van: [x, z, yaw] }, area: [[x, z] ...] })
  *        L: the lot (kit.js), in the set's own frame · S: the set itself, for whatever it wants to remember
  *        flat: [[x, z] ...]: ground made level at 0.15 (give it a surface with L.slab)
+ *        kerb: true: what is road in it stays road, so that the ground ends at a kerb you can drive up
+ *        clear: [[x, z] ...]: the city's own trees, posts and parked cars stay out of there
  *   RP.Sets.get('pound')            { name, x, z, L, near, spot(name), ... } or null
  *   RP.Sets.spot('pound', 'van')    { x, z, yaw } in the world, for a car or a person
  *   RP.Sets.has(x, z, margin)       the name of the set that stands there: yards.js, traffic and parked cars keep out
@@ -28,7 +30,14 @@
   RP.City.on('tile', function (t) {
     S.list.forEach(function (o) {
       if (!o.flat || Math.abs(t.x0 + 128 - o.x) > 128 + o.r * 1.5 || Math.abs(t.z0 + 128 - o.z) > 128 + o.r * 1.5) return; var a = o.flat, n = a.length, x0 = Math.max(0, Math.floor((o.x - o.r * 1.5 - t.x0) * 2)), x1 = Math.min(512, Math.ceil((o.x + o.r * 1.5 - t.x0) * 2)), z0 = Math.max(0, Math.floor((o.z - o.r * 1.5 - t.z0) * 2)), z1 = Math.min(512, Math.ceil((o.z + o.r * 1.5 - t.z0) * 2));
-      for (var j = z0; j < z1; j++) for (var i = x0; i < x1; i++) { var k = t.kinds[j * 512 + i]; if (k > 17) continue; var p = local(o, t.x0 + (i + 0.5) / 2, t.z0 + (j + 0.5) / 2), inn = false; for (var q = 0, w = n - 1; q < n; w = q++) if ((a[q][1] > p[1]) !== (a[w][1] > p[1]) && p[0] < (a[w][0] - a[q][0]) * (p[1] - a[q][1]) / (a[w][1] - a[q][1]) + a[q][0]) inn = !inn; if (inn) t.kinds[j * 512 + i] = 3; }
+      for (var j = z0; j < z1; j++) for (var i = x0; i < x1; i++) { var k = t.kinds[j * 512 + i]; if (k > 17 || o.kerb && k === 0) continue; var p = local(o, t.x0 + (i + 0.5) / 2, t.z0 + (j + 0.5) / 2), inn = false; for (var q = 0, w = n - 1; q < n; w = q++) if ((a[q][1] > p[1]) !== (a[w][1] > p[1]) && p[0] < (a[w][0] - a[q][0]) * (p[1] - a[q][1]) / (a[w][1] - a[q][1]) + a[q][0]) inn = !inn; if (inn) t.kinds[j * 512 + i] = 3; }
+    });
+  });
+  // o.clear: [[x, z] ...]: no trees, posts, lamps or parked cars of the city's own in there (before anybody else sees the tile)
+  RP.City.on('tile', function (t) {
+    S.list.forEach(function (o) {
+      if (!o.clear || Math.abs(t.x0 + 128 - o.x) > 128 + o.r * 1.5 || Math.abs(t.z0 + 128 - o.z) > 128 + o.r * 1.5 || !t.props) return; var a = o.clear, n = a.length;
+      for (var k in t.props) { var B = t.props[k], m = [], i, j; if (+k > 16) continue; for (i = 0; i < B.length; i += 6) { var p = local(o, B[i], B[i + 2]), inn = false; for (var q = 0, w = n - 1; q < n; w = q++) if ((a[q][1] > p[1]) !== (a[w][1] > p[1]) && p[0] < (a[w][0] - a[q][0]) * (p[1] - a[q][1]) / (a[w][1] - a[q][1]) + a[q][0]) inn = !inn; if (!inn) for (j = 0; j < 6; j++) m.push(B[i + j]); } if (m.length < B.length) t.props[k] = new Float32Array(m); }
     });
   });
   var at = 0;
