@@ -137,8 +137,8 @@
   // for good assets/city/seen.bin, which tools/city/seenbin.py writes): colour and cover, or null
   var BIG = null;
   function topAt(o, x, z, y) {
-    var T = o.local ? o.tops : BIG, best = null, cost = 14, c = RP.City, i, j, k, d;
-    if (!T && o.local) { T = []; for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) if ((k = c.tiles[c.key(o.x + i * c.TILE, o.z + j * c.TILE)]) && k.tops) for (d = 0; d < k.tops.length; d += 8) if ((o.cut || []).some(function (q) { return Math.hypot(q[0] - k.tops[d], q[1] - k.tops[d + 1]) < 70; })) for (var n = 0; n < 8; n++) T.push(k.tops[d + n]); o.tops = T; }
+    var T = o.local ? o.cityRoofs : BIG, best = null, cost = 14, c = RP.City, i, j, k, d;
+    if (!T && o.local) { T = []; for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) if ((k = c.tiles[c.key(o.x + i * c.TILE, o.z + j * c.TILE)]) && k.tops) for (d = 0; d < k.tops.length; d += 8) if ((o.cut || []).some(function (q) { return Math.hypot(q[0] - k.tops[d], q[1] - k.tops[d + 1]) < 70; })) for (var n = 0; n < 8; n++) T.push(k.tops[d + n]); o.cityRoofs = T; }
     if (!T) { var b = c.seen && c.seen['127_127'] || new Uint8Array(0), V = new DataView(b.buffer, b.byteOffset, b.byteLength); T = BIG = []; for (i = 0; i + 11 < b.length; i += 12) T.push(V.getInt16(i, true) / 4, V.getInt16(i + 2, true) / 4, V.getUint16(i + 4, true) / 16, V.getUint16(i + 6, true), b[i + 8], b[i + 9], b[i + 10], b[i + 11]); }
     for (i = 0; i < T.length; i += 8) { d = Math.max(0, Math.hypot(T[i] - x, T[i + 1] - z) - 0.6 * Math.sqrt(T[i + 3])) + 0.4 * Math.abs(T[i + 2] - y); if (d < cost) { cost = d; best = i; } }
     return best == null ? null : [T[best + 5], T[best + 6], T[best + 7], T[best + 4]];
@@ -479,7 +479,7 @@
   var job = null, now = 0, at = { x: 1e9, z: 1e9 };
   function leave(q) {
     if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) job = null;
-    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = o.tops = null; });
+    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = o.cityRoofs = null; });
     if (q.mesh) { drop(q.mesh); q.mesh = null; } q.cells.forEach(function (c) { if (c.in) RP.W.drop(c.in); L.cells.splice(L.cells.indexOf(c), 1); }); q.cells = []; q.state = 0;
   }
   // true while a landmark near here is still to come; all: or the close pieces of one that is near enough for them
