@@ -238,7 +238,7 @@
   function scene() {
     var k = district(), h = hour(), r = rest(), am = h > 6.5 && h < 9.8, pm = h > 16.3 && h < 19, rush = !r && (am || pm), late = h > 21 || h < 5, dawn = h >= 4.5 && h < 7.5;
     S.suit = r ? 0.3 : late || dawn ? 0.5 : 1; S.work = dawn ? 3 : r ? 0.5 : h > 16 ? 0.7 : 1.2; S.med = 1; S.sport = dawn ? 4 : h < 10 ? 1.8 : late ? 0.3 : 0.9; S.pair = 0.2; S.stand = 0.12; S.film = 0; S.pace = 1; S.flow = 0;
-    if (k === 'finance') { S.suit *= r ? 1 : 4.5; S.pair = r ? 0.3 : 0.14; S.film = r ? 0.4 : 0.12; if (rush) S.flow = am ? 0.45 : -0.45; }
+    if (k === 'finance') { S.suit *= r ? 1 : 7.5; S.pair = r ? 0.3 : 0.14; S.film = r ? 0.4 : 0.12; if (rush) S.flow = am ? 0.45 : -0.45; }
     else if (k === 'midtown') { S.suit *= rush ? 2.4 : 1.1; S.pair = 0.24; S.stand = late ? 0.14 : 0.17; S.film = late && h < 5 ? 0 : 0.35; if (rush) S.flow = am ? 0.2 : -0.2; }
     else if (k === 'uptown') { S.suit *= 1.3; S.med = 3; S.sport *= 1.8; S.pair = 0.24; S.stand = 0.08; }
     else if (k === 'china') { S.suit *= 0.4; S.work *= 1.6; S.pair = 0.26; S.stand = 0.2; S.film = 0.12; }

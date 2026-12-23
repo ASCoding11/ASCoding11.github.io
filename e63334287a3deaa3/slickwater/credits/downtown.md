@@ -33,3 +33,7 @@ Society), 1937 (Bennett), 1753 (Broadway-Chambers), 2191 (Morse), 2031 (Times, 4
 (Rogers, Peet), 0962 (Excelsior), 1950 (Down Town Association), 1224 (Cary), 0076 (Lawyers' Association), 0087 (Engine 31), 1719 (Engine 7), 0829 (Battery Park Control House),
 0078 (St Peter's), 0092 (St James), 0055 (John Street Methodist) and 2167 (St George's Syrian). Only the facts were used; exact measures, window counts and shades are estimates.
 Drawn from the database alone, without a report: Mariners' Temple, the First Precinct, the Dickey house and 94 Greenwich Street.
+
+120 Broadway (Equitable Building): base, entrance arches, bays and bands after the designation report LP-1935 (1996), text and photographs read, nothing copied.
+
+100 Broadway (LP-1934), 65 Broadway (LP-1932), 71 Broadway (LP-1933) and 25 Broad Street (LP-2074): bays, storeys, bases and tops after the designation reports.

@@ -48,12 +48,19 @@
   // the road itself: surface, edges, fascia and underside (always there); paint and lamps when you are near
   // is this point of a deck's edge inside another deck at the same height? (the ramps round Grand Central part and meet)
   function joined(W, q, off) { var p = W.p(q, off); return q.y > 1 && B.list.some(function (V) { if (V === W || V.d.style !== W.d.style) return false; var S = V.each || (V.each = V.points()); for (var a = 0; a < S.length; a++) { var b = S[a]; if (Math.abs(b.y - q.y) < 0.8 && Math.abs((p[0] - b.x) * b.tz - (p[2] - b.z) * b.tx) < V.hw - 0.2 && Math.abs((p[0] - b.x) * b.tx + (p[2] - b.z) * b.tz) < 1.6) return true; } return false; }); }
+  // the same stations without those that change nothing: a straight stretch needs only its two ends (4 cm to the side, 1 cm up: the paint lies 3.5 cm over the road)
+  function lean(A) {
+    var o = [A[0]], a = 0, i, j; for (i = 2; i < A.length; i++) {
+      var p = A[a], q = A[i], l = q.s - p.s, ok = l < 90; for (j = a + 1; ok && j < i; j++) { var t = (A[j].s - p.s) / l; ok = Math.abs(p.x + (q.x - p.x) * t - A[j].x) < 0.04 && Math.abs(p.z + (q.z - p.z) * t - A[j].z) < 0.04 && Math.abs(p.y + (q.y - p.y) * t - A[j].y) < 0.01; }
+      if (!ok) { a = i - 1; o.push(A[a]); }
+    } o.push(A[A.length - 1]); return o;
+  }
   function road(k, W, o) {
-    var h = W.hw, A = W.run(0, W.len, 9), w = o.wall || 0.85; k.sweep(A, [[-h, 0], [h, 0]], 'road'); k.sweep(A, [[h, 0], [h, -o.deep], [-h, -o.deep], [-h, 0]], o.edge); if (o.under) k.sweep(A, [[h - 1.2, -o.deep - 0.02], [-h + 1.2, -o.deep - 0.02]], o.under);
+    var h = W.hw, A = lean(W.run(0, W.len, 9)), w = o.wall || 0.85; k.sweep(A, [[-h, 0], [h, 0]], 'road'); k.sweep(A, [[h, 0], [h, -o.deep], [-h, -o.deep], [-h, 0]], o.edge); if (o.under) k.sweep(A, [[h - 1.2, -o.deep - 0.02], [-h + 1.2, -o.deep - 0.02]], o.under);
     // the parapets, left open where another deck joins
     [1, -1].forEach(function (m) {
       var R = [], s0 = 0, open = false, s, ends = W.len < 500 && W.d.style === 'park'; if (!ends) R.push([0, W.len]); else { for (s = 0; s <= W.len; s += 0.5) { var g = joined(W, W.at(s), m * (h - 0.15)); if (g && !open) { if (s - s0 > 0.6) R.push([s0, s]); open = true; } if (!g && open) { s0 = s; open = false; } } if (!open) R.push([s0, W.len]); }
-      R.forEach(function (r) { var P = [[m * h, 0], [m * h, w], [m * (h - 0.3), w], [m * (h - 0.32), 0]]; k.sweep(r[1] - r[0] > W.len - 0.1 ? A : W.run(r[0], r[1], 9), m > 0 ? P.reverse() : P, o.edge);
+      R.forEach(function (r) { var P = [[m * h, 0], [m * h, w], [m * (h - 0.3), w], [m * (h - 0.32), 0]]; k.sweep(r[1] - r[0] > W.len - 0.1 ? A : lean(W.run(r[0], r[1], 9)), m > 0 ? P.reverse() : P, o.edge);
         if (ends) for (var n = Math.max(1, Math.round((r[1] - r[0]) / 7)), i = 0; i < n; i++) { var a = W.at(r[0] + (r[1] - r[0]) * i / n), b = W.at(r[0] + (r[1] - r[0]) * (i + 1) / n), u = W.p(a, m * (h - 0.15)), v = W.p(b, m * (h - 0.15)); k.solids.push({ x: (u[0] + v[0]) / 2, z: (u[2] + v[2]) / 2, hx: 0.15, hz: Math.hypot(u[0] - v[0], u[2] - v[2]) / 2 + 0.05, y0: Math.min(a.y, b.y) - 0.4, y1: Math.max(a.y, b.y) + w, ramp: [a.y + w, b.y + w], yaw: Math.atan2(v[0] - u[0], v[2] - u[2]), mat: 'stone', kind: 'rail' }); } });
     });
   }
