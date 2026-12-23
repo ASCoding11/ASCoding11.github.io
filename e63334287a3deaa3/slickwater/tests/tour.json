@@ -713,5 +713,137 @@
 180,
 14
 ]
+},
+{
+"area": "midtown west",
+"name": "St Thomas and Fifth Avenue",
+"at": [
+590,
+1.7,
+-625,
+300,
+20
+]
+},
+{
+"area": "midtown west",
+"name": "Fifth and 57th, the gilded one",
+"at": [
+585,
+1.7,
+-985,
+215,
+26
+]
+},
+{
+"area": "midtown west",
+"name": "The store on Fifth at 58th",
+"at": [
+592,
+1.7,
+-980,
+300,
+14
+]
+},
+{
+"area": "midtown west",
+"name": "The museum on 53rd",
+"at": [
+425,
+1.7,
+-638,
+285,
+16
+]
+},
+{
+"area": "midtown west",
+"name": "Javits Center",
+"at": [
+-1090,
+1.7,
+700,
+235,
+10
+]
+},
+{
+"area": "midtown west",
+"name": "The pyramid from the river",
+"at": [
+-1470,
+60,
+-930,
+60,
+4
+]
+},
+{
+"area": "midtown west",
+"name": "The power house, 59th",
+"at": [
+-1090,
+1.7,
+-1040,
+300,
+8
+]
+},
+{
+"area": "midtown west",
+"name": "Yacht club and hotel row, 44th",
+"at": [
+430,
+1.7,
+73,
+310,
+12
+]
+},
+{
+"area": "midtown west",
+"name": "City Center",
+"at": [
+152,
+1.7,
+-806,
+318,
+18
+]
+},
+{
+"area": "midtown west",
+"name": "Alwyn Court",
+"at": [
+-4,
+1.7,
+-1060,
+130,
+16
+]
+},
+{
+"area": "midtown west",
+"name": "University Club",
+"at": [
+590,
+1.7,
+-712,
+300,
+14
+]
+},
+{
+"area": "midtown west",
+"name": "The small white one on Columbus Circle",
+"at": [
+-262,
+1.7,
+-1125,
+165,
+14
+]
 }
 ]

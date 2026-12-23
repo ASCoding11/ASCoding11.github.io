@@ -199,6 +199,7 @@
   // Pale terracotta piers and bronze on its long sides, glass to the north and south; from half way up it steps back from 57th Street until nothing is left. The old piano hall at its foot is limestone
   S('hale', { kind: 1, bay: 1.9, fh: 4.6, w: 1.15, h: 4.0, sill: 0.3, n: 1, mw: 0.06, dep: 0.4, px: 1, py: 2, fr: 0.06, span: 1, tex: 'stucco', wall: '#d9ccb2', sp: '#7c6a4c', mu: '#7a6440', gl: '#dfe8e6', f0: 0.22, bl: 0.2, e: 0.4, metal: 0.1, rough: 0.42, grit: 0.35, lit: 0.6 }); S('haleP', { kind: 0, wall: '#a58c62', metal: 0.5, rough: 0.36 }, 'hale');
   S('haleG', { bay: 3.2, w: 2.9, h: 4.2, sill: 0.2, dep: 0.12, px: 1, wall: '#a58c62', sp: '#8d959a', f0: 0.32, metal: 0.5, e: 0.3 }, 'hale'); S('haleHall', { kind: 1, bay: 3.8, fh: 4.1, w: 1.9, h: 2.4, sill: 0.8, n: 1, dep: 0.35, px: 2, py: 2, tex: 'stone', wall: '#d2c8b4', mu: '#4b4a46', jw: 1.3, jh: 0.62, e: 1.2, grit: 0.6 }); S('haleHallP', { kind: 0 }, 'haleHall');
+  // made: west57_111
   L.add('haleMeridian', {
     x: 210.6, z: -1013, near: 200, high: 60, cut: [[210.6, -1013.2, 2]],
     shell: function (k) {

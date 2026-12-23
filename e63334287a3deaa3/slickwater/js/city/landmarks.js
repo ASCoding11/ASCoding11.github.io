@@ -30,7 +30,7 @@
  *   k.poly(points, style, o)          a flat piece in space (o.n: the way it faces) · k.quad(a, b, c, d, style, o)
  *   k.at(x, z, yaw, y)                from here on x and z are measured from there (+z is its front); k.at() ends it
  *   k.flood = [colour, at the foot, at the top, y0, y1]     the floodlights at night on what follows (null: none)
- *   k.solid(x, z, hx, hz, y0, y1, yaw) something to bump into
+ *   k.solid(x, z, hx, hz, y0, y1, yaw) something to bump into (in the world's x and z, whatever k.at says; in a shell or a detail)
  */
 (function () {
   'use strict';
@@ -308,6 +308,7 @@
     var Q = {}, l = []; list.forEach(function (o) { (o.boxes || []).forEach(function (b) { var x = Math.floor(b.x / 128), z = Math.floor(b.z / 128), q = x + '_' + z; if (!Q[q]) l.push(Q[q] = { x: x * 128 + 64, z: z * 128 + 64, b: [], in: null }); Q[q].b.push(b); }); }); return l;
   }
   function drop(m) { L.root.remove(m); m.geometry.dispose(); }
+  function away(o) { if (o.mesh) drop(o.mesh); o.mesh = null; if (o.near_in) RP.W.drop(o.near_in); o.near_in = null; }   // a detail, and what was solid in it
   L.init = function () {
     table(); material(); L.root = new T.Group(); L.root.name = 'landmarks'; L.root.matrixAutoUpdate = false; R.scene.add(L.root);
     var only = /[?&]lm=([^&]+)/.exec(location.search); only = only && only[1].split(','); (L.before || []).forEach(function (f) { try { f(); } catch (e) { console.error('landmarks', e); } });
@@ -327,7 +328,7 @@
   var job = null;
   function leave(q) {
     if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) job = null;
-    q.list.forEach(function (o) { if (o.mesh) { drop(o.mesh); o.mesh = null; } if (o.i != null && o.i < MAXN - 1) { uNear.value[o.i] = 0; free.push(o.i); } o.i = null; o.on = false; o.boxes = null; });
+    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { uNear.value[o.i] = 0; free.push(o.i); } o.i = null; o.on = false; o.boxes = null; });
     if (q.mesh) { drop(q.mesh); q.mesh = null; } q.cells.forEach(function (c) { if (c.in) RP.W.drop(c.in); L.cells.splice(L.cells.indexOf(c), 1); }); q.cells = []; q.state = 0;
   }
   // true while a landmark near here is still to come
@@ -339,7 +340,7 @@
       if (k.n) { q.mesh = mesh(k); q.mesh.name = 'landmarks at ' + q.k; } q.cells = cells(q.list); L.cells = L.cells.concat(q.cells); q.state = 2; job = null; return;
     }
     if (job.n < job.F.length) { try { k.at(); k.flood = null; job.F[job.n](k); } catch (e) { console.error('landmark ' + o.id, e); } job.n++; return; }
-    if (k.n) o.mesh = mesh(k, true); else o.detail = null; if (o.i < MAXN - 1) uNear.value[o.i] = 1; o.dtris = k.X.length / 3; job = null;
+    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true); else o.detail = null; if (o.i < MAXN - 1) uNear.value[o.i] = 1; o.dtris = k.X.length / 3; job = null;
   }
   L.frame = function () {
     var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null, sq = null, sd = 1e9;
@@ -349,7 +350,7 @@
     for (i in L.squares) { o = L.squares[i]; if (o.state === 1) { d = Math.hypot(o.x - f.x, o.z - f.z); if (d < sd) { sd = d; sq = o; } } }
     for (i = 0; i < L.list.length; i++) {
       o = L.list[i]; if (!o.on) continue; d = Math.hypot(o.x - f.x, o.z - f.z, Math.max(0, (f.y || 0) - (o.high || 60))); o.d = d;
-      if (d > o.near + 70 && o.mesh) { drop(o.mesh); o.mesh = null; if (o.i < MAXN - 1) uNear.value[o.i] = 0; }
+      if (d > o.near + 70 && o.mesh) { away(o); if (o.i < MAXN - 1) uNear.value[o.i] = 0; }
       if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
     }
     if (!job && sq) job = { q: sq, k: new Kit(null, 0), n: 0 };
@@ -359,7 +360,7 @@
   // builds one by itself and throws it away: { shell, detail: triangles, ms: the slowest piece, error }; tests/landmarks-each.js asks it of all
   L.weigh = function (o) {
     var r = { id: o.id, local: !!o.local, shell: 0, detail: 0, ms: 0, error: null }, k; [[o.shell], [].concat(o.detail || [])].forEach(function (F, n) {
-      k = new Kit(o, 0); F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn(k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3;
+      k = new Kit(o, 0); F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn(k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3; if (n) r.solids = k.solids;
       for (var i = 0; i < k.P.length; i++) if (!isFinite(k.P[i])) { r.error = r.error || 'a corner that is not a number'; break; }
     }); return r;
   };
