@@ -514,7 +514,7 @@
       post('lawn', 'r', -44.5, -48.5, { path: [[-44.5, -48.5], [-25.5, -48.5]], lag: 2 }); post('lawn', 'r', 14.5, -35.5, { path: [[14.5, -35.5], [-4.5, -35.5]], lag: 5 });
       post('lawn', 'r', -17.5, -32.5, { face: PI / 2 }); post('lawn', 'r', -27.5, -38.5, { face: -PI / 2 });      // (each looks along the house and away from the way in, so his back can be reached)
       post('lawn', 'r', 14.5, -42.5, { face: 0.3 });
-      post('house', 'r', -17.5, -21.5, { face: -PI / 2 }); post('house', 's', -14.5, -25.5, { face: PI / 2 });
+      post('house', 'r', -17.5, -21.5, { face: 0 }); post('house', 's', -14.5, -25.5, { face: PI / 2 });
       post('house', 'r', -10.5, -27.5, { path: [[-10.5, -27.5], [17.5, -27.5]], lag: 3 });
       post('house', 's', -10.5, -23.5, { face: PI / 2 }); post('house', 'r', -7.5, -18.5, { face: -PI / 2 });
       post('house', 'r', 2.5, -17.5, { face: 0 }); post('house', 'r', 3.5, -24.5, { face: PI }); post('house', 's', -1.5, -27.5, { face: PI / 2 });
