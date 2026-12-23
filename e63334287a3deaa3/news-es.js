@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles: knockouts, arrows and footsteps feel finished": "Bed Battles: noqueos, flechas y pasos bien acabados",
+    "Bed Battles": "Bed Battles",
+    "Knocked-out players now fall over and go up in a puff instead of vanishing.": "Los jugadores noqueados ahora caen y desaparecen en una nube en vez de esfumarse.",
+    "Arrows stick in the blocks they hit, and you can see other players draw their bows.": "Las flechas se clavan en los bloques y puedes ver a los demás tensar el arco.",
+    "Footsteps you can hear: sneak to stay silent and hide your name behind walls.": "Se oyen los pasos: agáchate para ir en silencio y ocultar tu nombre tras las paredes.",
+    "Press V twice to see yourself from the front.": "Pulsa V dos veces para verte de frente.",
+    "Fixed: the win sound plays, and the camera no longer ends up inside your head.": "Arreglado: suena la melodía de victoria y la cámara ya no acaba dentro de tu cabeza.",
     "Quarry worlds always open": "Los mundos de Quarry siempre se abren",
     "Quarry": "Quarry",
     "Archive": "Archivo",
