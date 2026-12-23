@@ -72,7 +72,12 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * Simulation runs at a fixed 60 Hz (`SR.STEP`); drawing interpolates. Nothing in the simulation reads a drawn mesh.
 * `SR.TUNING` (core.js) holds every feel number. `SR.on / SR.emit` is the event bus.
 * The world is `SR.W` (world.js): boxes with yaw, cylinders, height grids; `ground`, `ray`, `push`, `los`.
-* People are `SR.Chars` on the shared 67-joint skeleton, moved by `SR.Anim` (the motion library).
+* People are `SR.Chars` on the shared 67-joint skeleton, moved by `SR.Anim` (the motion library), with 14 joints more in the face.
+* **Faces speak, look and feel** (`SR.Face`, face.js). Every body with a face has `a.face`. Whoever says a line moves their mouth to it by themselves (the `'line'`
+  event): `js/mouths.js` holds, for every recorded line, which shape the mouth has for how long, and `SR.lineTime()` tells how far the recording has got by the
+  sound's own clock. **After any change to a line and its recording run `tools/audio/mouths.py`.** Between lines they blink, and their eyes jump, hold and
+  glance away. A scene says what is felt and who is looked at: `a.face.mood` (worry, anger, smile, sad, pain, effort, awe, asleep; `a.face.k` how much),
+  `a.face.look` (a point, a function or `null`: whom `m.watch` names), `a.face.jolt(k)` for a wince. Only within twelve metres of the camera.
 * A rig is one skinned mesh whose "bones" are its **plates** (`SR.Rig`): every plate follows a body joint, and can be moved by
   itself (suit-up, shutters, vanes, forks, pods, damage) without another draw call.
 * Quality: `low`, `medium`, `high` (`SR.QUALITY`); `../autores.js` handles slow frames on top.

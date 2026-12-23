@@ -9,7 +9,7 @@ companies and machines are invented.
 
 All the people are avatars from the **Microsoft Rocketbox Avatar Library** (https://github.com/microsoft/microsoft-rocketbox),
 MIT License, Copyright (c) 2020 Microsoft (the full notice is at the end of this file). They were changed for this game by
-`tools/people/`: bound to one skeleton, given lower-detail copies, their textures packed into one picture each and resized,
+`tools/people/`: bound to one skeleton with a simpler set of joints in the face, given lower-detail copies, their textures packed into one picture each and resized,
 clothes recoloured and dirtied, lettering and badges painted out. The library's people are made-up characters, not real ones.
 
 | File | Rocketbox avatar | In the game |

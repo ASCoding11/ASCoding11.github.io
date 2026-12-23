@@ -66,7 +66,7 @@
   function template(name, g) {
     var root = g.scene, u = root.userData, low = SR.R.q && SR.R.q.small, jobs = [], done = [];
     root.traverse(function (o) {
-      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; }
+      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; u.blink = o.userData.blink; }
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
       var hair = o.name === 'Hair', L = /^LOD(\d)/.exec(o.name);
@@ -413,6 +413,7 @@
       var hq0 = this.bones.Head.getWorldQuaternion(new T.Quaternion()), rq0 = this.root.getWorldQuaternion(new T.Quaternion());
       this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize();
     }
+    this.face = SR.Face && SR.Face.has(bones) ? new SR.Face(this) : null;   // (js/face.js)
     this._snap = true; this.update(0); this._snap = false;
     this._lk = null;                    // (made at the origin: the feet take their ground where the actor is put)
     this._fresh = 3;
@@ -642,7 +643,7 @@
         if (this.onLod) this.onLod(lvl);
       }
     }
-    if (rg) { if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
+    if (rg) { if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; if (this.face) this.face.step(dt, this.lodLevel); } return; }
     if (cam) {
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
@@ -994,6 +995,7 @@
     if (lod === 0) this._fingers(dt);
     this._fit();
     if (this.after) this.after(dt);
+    if (this.face) this.face.step(dt, lod);
   };
 
   // ---- 4: feet. The stride stretched or shortened to the speed (stride warping), the feet held still on the ground

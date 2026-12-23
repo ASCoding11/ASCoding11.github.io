@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var SR = window.SR = window.SR || {};
-  SR.GAME_NAME = 'Stormrig'; SR.SLUG = 'stormrig'; SR.ASSET_V = '2';
+  SR.GAME_NAME = 'Stormrig'; SR.SLUG = 'stormrig'; SR.ASSET_V = '3';
   SR.STEP = 1 / 60;
 
   // ------------------------------------------------------------------ tuning: every number that decides how it feels
