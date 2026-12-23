@@ -151,6 +151,7 @@
       city/landmarks/downtowntowers
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
+      city/landmarks/downtownbway
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks

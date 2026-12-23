@@ -51,9 +51,10 @@
   var BP = L.D.bogardus.l[0][2], BF = sides(BP, function (x, z) { return x * 0.888 + z * 0.46 > 0.7 || z * 0.888 - x * 0.46 > 0.7; }).map(function (s) { return { a: s.a, b: s.b, H: 15.5, st: 4, g: 4.8, n: s.n, t: 's', c: 'grey', d: 1, e: 0.42 }; });
   var MF = sides(MP, function () { return true; }); V.GRAND = (V.GRAND || []).concat(BF, MF.map(function (s) { return { a: s.a, b: s.b, H: 21.5, g: 5.2, n: s.n, c: 'dark', e: 0.4, d: 0 }; }));
   L.town('bogardus', { near: 80, shell: function (k) { V.body(k, BP, 15.5, { fronts: BF.length ? sides(BP, function (x, z) { return x * 0.888 + z * 0.46 > 0.7 || z * 0.888 - x * 0.46 > 0.7; }).map(function (s) { return s.i; }) : [], par: 0.45, s: 'vRear' }); BF.forEach(function (f) { V.iron(k, f, false); }); k.at(); }, detail: [function (k) { BF.forEach(function (f) { V.iron(k, f, true); }); k.at(); }] });
+  L.style('fmBr', { wall: '#76493d' }, 'dRed');
   L.town('fultonMarket', {   // 1983, a brick market in the manner of the older ones here, a tin canopy all round
     near: 110, shell: function (k) {
-      var by = {}; MF.forEach(function (s) { by[s.i] = s; }); k.mass('fultonMarket', { s: 'dRed', base: [5.2, 'idarkG', { each: function (i) { return by[i] ? { n: by[i].n, e: 0.4, fl: 1, t: 0.6 } : { n: 1, e: 0.4, fl: 1, t: 0.6 }; } }, false], lip: 'dBrownA' }); k.cornice(MP, 4.6, [[0, 0], [3.4, 0.0], [3.4, 0.3], [0, 1.1]], 'slate');
+      var by = {}; MF.forEach(function (s) { by[s.i] = s; }); k.mass('fultonMarket', { s: 'fmBr', base: [5.2, 'idarkG', { each: function (i) { return by[i] ? { n: by[i].n, e: 0.4, fl: 1, t: 0.6 } : { n: 1, e: 0.4, fl: 1, t: 0.6 }; } }, false], lip: 'dBrownA' }); k.cornice(MP, 4.6, [[0, 0], [3.4, 0.0], [3.4, 0.3], [0, 1.1]], 'slate');
       MF.forEach(function (s) { V.front(k, s.a, s.b); var m = Math.round(s.l / 6), i; for (i = 0; i <= m; i++) { k.lathe(i * s.l / m, 3.1, [[0.12, 0.15], [0.09, 4.6]], 6, 'dRail'); k.solid2(i * s.l / m, 3.1, 0.12, 0.12, 0, 4.4); } if (s.i === MF[0].i || s.l > 50) k.letters('FULTON MARKET', s.l / 2, 4.95, 3.3, 1.1, 'dCream', { r: 0.5 }); }); k.at();
     },
     detail: MF.map(function (s) { return function (k) { V.front(k, s.a, s.b); for (var i = 0; i <= s.n; i++) V.half(k, 0.4 + i * (s.l - 0.8) / s.n, 0.16, 0.12, 4.5, 'idarkP', { cor: true, cap: 0.4, foot: 0.4 }); V.slab(k, 0, s.l, 4.5, 5.2, 0.18, 'idarkP', { under: true }); k.at(); }; })

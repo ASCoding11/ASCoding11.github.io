@@ -52,3 +52,5 @@ Barclay-Vesey Building and 60 Hudson Street (downtowntowers.js): Landmarks Prese
 
 Open street photos, looked at only (no textures, signs or artworks taken over), from Panoramax (panoramax.xyz): City Hall Park's fountain, Trinity Church, the Custom House, the paving at Wall and Broad Street, the Trade Center's painted sheds (jg13, October 2025, Licence Ouverte 2.0), the school square and the ball court at Chambers and West Street (motocultrice, May 2024, CC BY-SA 4.0). The basin's outline: OpenStreetMap contributors (ODbL).
 Custom House, Bowling Green (fidi.js): designation report LP-0020 (1965), text used as reference only.
+
+Aerial photos of the National Agriculture Imagery Program (USDA, public domain; flights of 2019, 2022 and 2023), looked at with tools/photos/air.py for wall colours, window rhythm, setbacks and roofs, no picture used in the game: 29, 39, 45, 50, 52, 55, 290 and 401 Broadway (downtownbway.js).
