@@ -31,7 +31,7 @@
   R.forEach(function (G, gi) {
     var c = G[0], all = null, list = function () { return all || (all = G.map(function (r) { var F = fronts(r); F[0].addr = r[0]; return F; })); };
     L.add('oldRows' + gi, {
-      local: true, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
+      local: true, rows: G, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
       shell: function (k) {
         G.forEach(function (r, i) {
           k.at(); var F = list()[i], f = F[0], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, r[3], f.H, { fronts: sides, par: f.dorm || f.mans ? 0 : 0.35, s: f.c === 'brown' || i % 3 ? 'vParty' : 'h' + f.c + 'P' });

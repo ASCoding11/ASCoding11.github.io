@@ -32,7 +32,7 @@
       { id: 'scout', text: 'Look around the bank with Dov', sub: 'Three things: the guard, the vault, the wall.', at: function () { return sp('door', 0, 5); },
         enter: function (mm) {
           K.person(mm, 'dov', sp('outside', 3, 6)); mm.saw = 0; K.say(mm, 'open');
-          [['guard', 'Watch the guard', 6, 7], ['vault', 'Look down the vault stairs', 15, 6], ['wall', 'Look in the basement next door', -12, 7]].forEach(function (q) { K.use(mm, q[0], sp('see' + q[0], q[2], q[3]), q[1], 0.5, function () { mm.saw++; K.say(mm, 'see' + q[0], { then: function () { if (mm.saw >= 3) K.once(mm, 'seeall'); } }); }, function () { return !!mm.said.open; }); });
+          [['guard', 'Watch the guard', 6, 7], ['vault', 'Look down the vault stairs', 15, 6], ['wall', 'Look in the basement next door', -12, 5.4]].forEach(function (q) { K.use(mm, q[0], sp('see' + q[0], q[2], q[3]), q[1], 0.5, function () { mm.saw++; K.say(mm, 'see' + q[0], { then: function () { if (mm.saw >= 3) K.once(mm, 'seeall'); } }); }, function () { return !!mm.said.open; }); });
         },
         check: function (mm, dt) { K.along(mm, 'dov', dt, 2); return !!mm.said.seeall; } },
 

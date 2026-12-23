@@ -13,7 +13,7 @@
   function S() { var s = RP.part('story', { flags: {} }); s.told = s.told || {}; s.how = s.how || {}; s.papers = s.papers || []; s.bill = +s.bill || 0; return s; }
   // [headline, story] or by the way it was done { loud, clever, quiet }; then the bill: what for, and how much
   var A = {
-    'borrowed-time': [['Hearse leaves tow pound without paying', 'Bastion says the car was “released”. The gate says otherwise.'], 'Tea, three. Sandwich, one. Petrol, some. That’s ${n} so far.', 31],
+    'borrowed-time': [['Hearse leaves tow pound without paying', 'Bastion says the car was “released”. The gate says otherwise.'], 'Tea, three. Sandwich, one. Gas, some. That’s ${n} so far.', 31],
     'lunch-rush': [['Lawyer praises soup', 'Prentiss Cole’s office reports a missing invitation and an excellent lunch.'], 'Soup, three. Jacket, one. Bicycle, bent. That’s ${n} so far.', 74],
     'wedding-cake': [['Wedding ends at the cake', 'Guests at Washington Square stayed for two more hours. The groom did not.'], 'Cake, one, four tiers. Van, one. That’s ${n} so far.', 410],
     'slow-tail': [['Traffic jam blamed on one polite van', 'A gray van crossed Chinatown at nine miles an hour. Drivers behind it have started a club.'], 'Noodles for Fenn, two. Noodles for Pete, one. That’s ${n} so far.', 38],
@@ -24,15 +24,15 @@
     'keep-it-running': [['Accountant resigns, loudly', 'Hale’s bank has confirmed that a man left at noon. It will not discuss the chair.'], 'Dov, bed and board. Fish, one, not eaten. That’s ${n} so far.', 120],
     'evidence': [['Officer Ed “sure it was here a minute ago”', 'City Patrol has lost a notebook, a uniform and a sandwich. Only the sandwich is urgent.'], 'Soup, sent to the cells. Spoon, not returned. That’s ${n} so far.', 27],
     'forty-seven': [{
-      loud: ['Truck collects from jeweller', 'It was not collection day. Lustre House would like its front window back.'], clever: ['Inspector inspects jeweller to the bone', 'The man had a clipboard. Nobody asked him for anything else.'], quiet: ['Bakery blames mice for hole in ceiling', 'The mice also opened a vault next door. City Patrol is looking for tall mice.']
+      loud: ['Truck collects from jeweler', 'It was not collection day. Lustre House would like its front window back.'], clever: ['Inspector inspects jeweler to the bone', 'The man had a clipboard. Nobody asked him for anything else.'], quiet: ['Bakery blames mice for hole in ceiling', 'The mice also opened a vault next door. City Patrol is looking for tall mice.']
     }, 'Coffee for Dov, nineteen. That’s ${n} so far.', 57],
     'dust-to-dust': [['Coffee tin rescued from recycling', 'Witnesses saw two people hug it. The tin had a seat belt on.'], 'Nothing. That one’s on me. That’s ${n} so far.', 0],
     'last-stop': [['Ghost train light seen under City Hall', 'The station closed in 1945. Somebody has been paying its electricity bill.'], 'Dry socks, four pairs. Fenn, soup, seven. That’s ${n} so far.', 88],
     'safe-deposit': [{
-      loud: ['Two ducks and an open gate at bank', 'The ducks are helping with enquiries. The bank says one box is empty and will not say whose.'], clever: ['Bank customer rents box, takes the one beside it', 'Staff called the pair “very ordinary”, which is now the official description.'], quiet: ['Bank wall leaks bricks', 'Six of them, all since Monday. The bank blames the subway. The subway blames the bank.']
-    }, 'Plasters. Tea, a lot. No charge for the sitting up. That’s ${n} so far.', 45],
+      loud: ['Two ducks and an open gate at bank', 'The ducks are helping with inquiries. The bank says one box is empty and will not say whose.'], clever: ['Bank customer rents box, takes the one beside it', 'Staff called the pair “very ordinary”, which is now the official description.'], quiet: ['Bank wall leaks bricks', 'Six of them, all since Monday. The bank blames the subway. The subway blames the bank.']
+    }, 'Bandages. Tea, a lot. No charge for the sitting up. That’s ${n} so far.', 45],
     'three-stories': [['Bastion raids an empty address', 'Forty guards surrounded nobody for an hour. Nobody has not been arrested.'], 'Coffee, Odell, one. That’s ${n} so far.', 2],
-    'closing-time': [['Garage under the bridge closed for “improvements”', 'Neighbours say a man read aloud to it for some time first.'], 'Camp beds, five. Soup, thrown. Pot, dented. That’s ${n} so far.', 140],
+    'closing-time': [['Garage under the bridge closed for “improvements”', 'Neighbors say a man read aloud to it for some time first.'], 'Cots, five. Soup, thrown. Pot, dented. That’s ${n} so far.', 140],
     'the-viewing': [['Zurich heiress charms Hale Meridian', 'Zurich has been asked and does not know her.'], 'Coat, two days. “Zurich.” That’s ${n} so far.', 89],
     'the-quiet-room': [['Forty buildings wake up belonging to themselves', 'The papers came by hand, before breakfast. Corwin Hale has no comment. He asked for a chair.'], null, 0],
     'bridges': [['Bridges were fine all along', 'Hale Meridian signed the order that shut them. Gus, 71, has his old job back and will open them when he has looked at every rivet.'], null, 0]

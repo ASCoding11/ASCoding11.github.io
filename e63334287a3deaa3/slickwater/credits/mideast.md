@@ -4,7 +4,7 @@ Fifth Avenue's east side to the river, 34th to 60th Street: `js/city/landmarks/m
 
 - **Shapes and heights** come from the City's own 3D building model and footprints (NYC Open Data, see `city.md`), cleaned by `tools/landmarks/tiers.py`. Where that model is older than the building (270 Park, 425 Park, 432 Park, One Vanderbilt), it is built from published heights and by eye, so its proportions are close, not measured.
 - **Colours, fronts, crowns and doors** are drawn from general knowledge of these buildings. No photograph, map picture or model of anyone else is used or was traced, and nothing from Google.
-- **Names on signs are ours**: Ansel & Vane, Halloway, Holliday's, O'Dowd's, Dunn & Kessler. The saw-toothed tower carries no name. The sign in the glass cube is our own pear.
+- **Names on signs are ours**: Ansel & Vane, Halloway, Holliday's, O'Dowd's, Dunn & Kessler. The saw-toothed tower carries no name. The sign in the glass cube is our own sun.
 - **Art**: the clock-bearer (1853), the French Building's tiles (1927) and the Daily News front (1930) are old enough to show in our own simple version. Newer sculptures on the plazas are left out.
 
 Town houses (`js/city/landmarks/mideast-rows.js`, `mideast-quiet.js`): addresses, dates, styles, materials and floors from NYC Open Data: the Landmarks Preservation Commission's building records (gpmc-yuvp) and the tax lots of the Department of City Planning (PLUTO, 64uk-42ks). Free to use.
