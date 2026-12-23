@@ -268,6 +268,8 @@
       phone
       menu
       locker
+      mycars
+      credits
       here
       hints
       es/screens`,
