@@ -1,0 +1,44 @@
+// Checks every place in explore/ without opening a browser: node explore/tests/places.test.mjs
+// Its files are there and agree with each other, the spots the map takes you to are out of doors and near their sight,
+// and the page is on the list, in the sitemap and in 404.html's typed addresses.
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, '../..'), dir = path.join(root, 'explore'), require = createRequire(import.meta.url);
+const read = p => fs.readFileSync(path.join(root, p), 'utf8');
+const inside = (x, y, ring) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+const indoors = (P, x, y) => P.buildings.find(b => inside(x, y, b.p[0]) && !b.p.slice(1).some(h => inside(x, y, h)));
+
+const places = fs.readdirSync(dir).filter(d => fs.existsSync(path.join(dir, d, 'place.js')));
+assert.ok(places.length, 'there is at least one place');
+const hub = read('explore/index.html'), sitemap = read('sitemap.xml'), typed = read('404.html').match(/var PLACES = \[([^\]]*)\]/)[1];
+globalThis.self = globalThis.window = globalThis;
+
+for (const id of places) {
+  globalThis.EX = {}; require(path.join(dir, id, 'place.js')); const place = globalThis.EX.place, P = JSON.parse(read(`explore/${id}/place.json`)), page = read(`explore/${id}/index.html`);
+  assert.equal(place.id, id);
+  for (const f of ['ground.bin', 'sky.bin', 'preview.jpg', 'preview-640.webp', 'preview-1280.webp', ...(place.sets || [])]) assert.ok(fs.existsSync(path.join(dir, id, f)), `${id}/${f} is missing`);
+  const [nx, ny, step] = P.grid, [x0, x1, y0, y1] = P.world, ground = zlib.gunzipSync(fs.readFileSync(path.join(dir, id, 'ground.bin')));
+  assert.ok(ground.length >= nx * ny * 2, `${id}: ground.bin is shorter than its grid`); assert.ok(Math.abs((nx - 1) * step - (x1 - x0)) <= step && Math.abs((ny - 1) * step - (y1 - y0)) <= step, `${id}: the ground's grid doesn't cover the map`);
+  assert.equal(P.trees.length % 4, 0); assert.ok(P.trees.every(Number.isFinite));
+
+  const seen = new Set(), within = (p, m) => p[0] > x0 - m && p[0] < x1 + m && p[1] > y0 - m && p[1] < y1 + m;
+  for (const s of place.sights) {
+    assert.ok(!seen.has(s.id), `${id}: two sights are called ${s.id}`); seen.add(s.id);
+    assert.ok(s.name && s.by && s.text.length > 40, `${id}/${s.id}: needs a name, a line under it and its story`);
+    assert.ok(within(s.go, 0), `${id}/${s.id}: you arrive off the map`); const b = indoors(P, s.go[0], s.go[1]); assert.ok(!b, `${id}/${s.id}: you arrive inside ${b && (b.n || 'a building')}`);
+    assert.ok(Math.hypot(s.x - s.go[0], s.y - s.go[1]) < 90, `${id}/${s.id}: you arrive too far from it`);
+    if (s.fly) for (const p of s.fly.from) assert.ok(within(p, 60) && p[2] > 1, `${id}/${s.id}: its flight leaves the map or the air`);
+  }
+  assert.ok(!indoors(P, place.start[0], place.start[1]), `${id}: the walk starts inside a building`);
+
+  assert.ok(page.includes(`<link rel="canonical" href="https://ascoding11.github.io/explore/${id}/">`) && page.includes('name="robots" content="index,follow'), `${id}: canonical link or robots tag`);
+  assert.match(page, /openstreetmap\.org\/copyright/, `${id}: the map's credit`);
+  assert.ok(hub.includes(`href="${id}/"`) && hub.includes(`/explore/${id}/"`), `${id}: not on explore/index.html`);
+  assert.ok(sitemap.includes(`/explore/${id}/</loc>`), `${id}: not in sitemap.xml`); assert.ok(typed.includes(`'${id}'`), `${id}: not in PLACES in 404.html`);
+  console.log(`${id}: ${P.buildings.length} buildings, ${P.trees.length / 4} trees, ${place.sights.length} sights. Fine.`);
+}

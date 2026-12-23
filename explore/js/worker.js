@@ -1,0 +1,18 @@
+/*
+ * Explore: does the slow building of shapes off the page's own thread (see explore/ in README.md), so the loading screen
+ * keeps moving. world.js starts one of these for the buildings and one for the trees.
+ */
+self.window = self;   // three.min.js sets window.THREE
+const need = list => list.filter(s => !need.had[s]).forEach(s => { importScripts(s); need.had[s] = 1; });
+need.had = {};
+self.onmessage = e => {
+  const d = e.data;
+  try {
+    need([d.three, d.base + 'kit.js']); self.EX = self.EX || {}; self.EX.kit = self.ASKit;
+    if (d.job === 'trees') { need([d.base + 'flora.js']); const r = self.EX.flora.grow(self.ASKit, d.detail); self.postMessage({ trees: r.trees }, r.transfer); return; }
+    need([d.base + 'surfaces.js']); d.names.forEach((n, i) => { self.EX.surf.layer[n] = i; });
+    need([d.base + 'build.js', d.base + 'parts.js', ...d.sets]);
+    const r = self.EX.buildPlace(d.place, d.ground, d.detail, f => self.postMessage({ step: f })), t = r.transfer; delete r.transfer;
+    self.postMessage({ built: r }, t);
+  } catch (err) { self.postMessage({ error: String((err && err.stack) || err) }); }
+};
