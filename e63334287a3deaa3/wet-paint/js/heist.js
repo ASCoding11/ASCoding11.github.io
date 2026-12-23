@@ -90,7 +90,7 @@
     'Paint your copy': 'Pinta tu copia', 'Paint your copies': 'Pinta tus copias', 'Hold to sketch': 'Mantén para dibujar', 'Hold to swap in your fake': 'Mantén para poner tu copia', 'Somebody is looking at it': 'Alguien lo está mirando', 'Hold to leave with {n} of 3': 'Mantén para irte con {n} de 3', 'Hold to pick the lock': 'Mantén para forzar la cerradura', 'Hold to arrest': 'Mantén para arrestar',
     'A guard is watching you': 'Un guardia te está mirando', 'Run!': '¡Corre!', 'They are looking for you': 'Te están buscando', 'Hidden in the crowd': 'Escondido entre la gente',
     'No running in here': 'Aquí no se corre', 'Staff only': 'Solo personal', 'Hands off the pictures': 'No toques los cuadros', 'No painting in here': 'Aquí no se pinta', 'What are you drawing?': '¿Qué dibujas?', 'Step away from that door': 'Aléjate de esa puerta', 'They know your face': 'Conocen tu cara', 'Get out of sight': 'Que no te vean', 'Stay close to the visitors': 'Quédate cerca de los visitantes',
-    'Sketched. Now paint it in a quiet corner.': 'Listo el dibujo. Ahora píntalo en un rincón tranquilo.', 'That will do. Now swap it.': 'Con eso basta. Ahora cámbialo.', 'Got it. The fake is wet: don’t hang about.': 'Listo. La copia está fresca: no te demores.', 'That’s all three. Get out!': 'Ya están las tres. ¡Sal de ahí!', 'One picture is out of the building.': 'Ya hay un cuadro afuera.', 'Two pictures are out of the building.': 'Ya hay dos cuadros afuera.', 'The paint is running': 'La pintura está chorreando', 'A fake has been noticed!': '¡Descubrieron una copia!',
+    'Sketched. Now paint it in a quiet corner.': 'Listo el dibujo. Ahora píntalo en un rincón tranquilo.', 'Sketched. On to the next one, or paint this one now.': 'Listo el dibujo. Ve por el siguiente o pinta este ahora.', 'That will do. Now swap it.': 'Con eso basta. Ahora cámbialo.', 'That will do. Now the next one.': 'Con eso basta. Ahora el siguiente.', 'Got it. The fake is wet: don’t hang about.': 'Listo. La copia está fresca: no te demores.', 'That’s all three. Get out!': 'Ya están las tres. ¡Sal de ahí!', 'One picture is out of the building.': 'Ya hay un cuadro afuera.', 'Two pictures are out of the building.': 'Ya hay dos cuadros afuera.', 'The paint is running': 'La pintura está chorreando', 'A fake has been noticed!': '¡Descubrieron una copia!',
     'Give up this round?': '¿Dejar esta ronda?',
     'You lost them': 'Los perdiste', 'They arrested the wrong person!': '¡Arrestaron a la persona equivocada!', 'Locked in. Pick the lock.': 'Te encerraron. Fuerza la cerradura.', 'You are out. Walk, don’t run.': 'Estás libre. Camina, no corras.',
     'Got one. The other is still in here.': 'Uno menos. El otro sigue aquí.', 'That was a visitor!': '¡Era un visitante!', 'A picture has left the building.': 'Un cuadro salió del edificio.', 'Radio: hands on a picture!': 'Radio: ¡alguien toca un cuadro!',
@@ -386,7 +386,7 @@
       }
       if (w && w.step === 0) {
         task = { icon: 'pencil', label: 'Hold to sketch', k: w.drawn }; if (down) { act = 'sketch'; w.drawn += dt / SKETCH; job.gear.pad = true; job.pose = { anim: 'sketch', yaw: facing(w.p) }; scratch(dt, 'pencil', 0.24); }
-        if (w.drawn >= 1 && ART.loaded(w.id)) { if (net) net.did('sk', w); w.step = 1; copyOf(w); o.keys.act = false; job.pose = task = null; act = ''; toast('Sketched. Now paint it in a quiet corner.'); WP.sound.play('tap'); hud(); }
+        if (w.drawn >= 1 && ART.loaded(w.id)) { if (net) net.did('sk', w); w.step = 1; copyOf(w); o.keys.act = false; job.pose = task = null; act = ''; toast(stage() ? 'Sketched. Now paint it in a quiet corner.' : 'Sketched. On to the next one, or paint this one now.'); WP.sound.play('tap'); hud(); }
       } else if (w && w.step === 2) {
         if (!net) move(w, dt); task = { icon: 'swap', label: 'Hold to swap in your fake', k: w.prog }; if (!net && !w.prog && watched(w)) { task.label = 'Somebody is looking at it'; task.no = true; }
         else if (down) { if (!w.fake) hang(w); act = 'swap'; w.prog += dt / SWAP / (twist ? twist.hang : 1); scratch(dt, 'brush', 0.42); job.pose = { anim: 'reach', yaw: facing(w.p) }; }
@@ -404,7 +404,7 @@
     function settle(w, dt) { job.wanted.forEach(function (v) { if (v.step !== 2 || !v.fake) return; if (!(act === 'swap' && v === w)) v.prog = net ? net.prog(v, dt) : Math.max(0, v.prog - dt / SWAP * 1.6); v.fake.show(v.prog); v.fake.group.visible = world.seen(v.p); }); }
     function easel(todo) {
       painting = true; toastFor = 0; toastEl.classList.remove('on'); o.stop(); o.aside(true); hud();
-      WP.easel.open(todo.map(copyOf), { done: function (c) { job.wanted.forEach(function (w) { if (w.copy === c && w.step === 1) { if (net) net.painted(w); w.step = 2; } }); toast('That will do. Now swap it.'); WP.sound.play('swap'); hud(); }, close: function () { painting = false; o.aside(false); hud(); if (!job.card && job.state === 'on') o.go(); } });
+      WP.easel.open(todo.map(copyOf), { done: function (c) { job.wanted.forEach(function (w) { if (w.copy === c && w.step === 1) { if (net) net.painted(w); w.step = 2; } }); toast(stage() === 1 ? 'That will do. Now the next one.' : 'That will do. Now swap it.'); WP.sound.play('swap'); hud(); }, close: function () { painting = false; o.aside(false); hud(); if (!job.card && job.state === 'on') o.go(); } });
     }
     // the original, rolled up, flies into your tube
     var flying = null;
@@ -493,6 +493,9 @@
     function pips(a, name, n, of, cls) { var b = el('span', 'pips'), i; a.appendChild(el('span', '', name)); b.setAttribute('role', 'img'); b.setAttribute('aria-label', n + ' / ' + of); if (of > 4) b.appendChild(el('b', '', n + ' / ' + of)); else for (i = 0; i < of; i++) b.appendChild(el('i', i < n ? cls : '')); a.appendChild(b); }
     // where to stand for a picture, and which of the wanted ones to send the player to: all the sketches first, then the painting, then the swaps
     function stand(w) { if (!w.spot) w.spot = floor.places.filter(function (q) { return q.work === w.id && !q.shut; }).sort(function (a, b) { return within(w.p, a) - within(w.p, b); })[0]; return w.spot; }
+    // which step the card and the arrows send you to: all three pictures together (sketch, sketch, sketch, paint ...), until you start
+    // doing them one by one; then it is what your furthest one needs, so nobody with a fresh fake in hand is told to go and sketch
+    function stage() { var lo = 9, hi = -1; if (net) return net.next(); job.wanted.forEach(function (w) { if (w.step < 4) { lo = Math.min(lo, w.step); hi = Math.max(hi, w.step); } }); return hi < 0 ? 3 : hi - lo > 1 ? hi : lo; }
     function nearest(step) { var c = floor.on('visitor', pos.x, pos.z), best = null, bd = 1e9; job.wanted.forEach(function (w) { if (w.step !== step) return; var d = floor.field('visitor', stand(w))[c]; if (!best || d < bd) { bd = d; best = w; } }); return best; }
     function middle(q) { return floor.places.filter(function (p) { return p.room === q.room && !p.shut; }).sort(function (a, b) { return Math.hypot(a.x - q.x, a.z - q.z) - Math.hypot(b.x - q.x, b.z - q.z); })[0]; }      // somewhere to stand near the middle of a room
     function wearing() { return job.known.map(function (id) { return L.t(LOOKS[id]); }).join(' + '); }
@@ -503,7 +506,7 @@
         if (net && !call && !job.heard) { t = net.lost() ? 'A painting is gone!' : net.thieves > 1 ? 'Find the thieves' : 'Find the thief'; if (net.lost()) { sub = 'Stop whoever is carrying it out.'; pic = 'out'; } } }
       else if (net && net.next() > 3) { s = 4; t = 'Nothing left to steal'; sub = 'Your friends are carrying the rest out.'; pic = 'out'; }
       else {
-        if (net) s = net.next(); else job.wanted.forEach(function (q) { s = Math.min(s, q.step); }); if (s > 3) s = 3; k = target(); w = s === 1 || s === 3 ? null : k && k.step === s ? k : aimW && aimW.step === s && job.wanted.indexOf(aimW) >= 0 ? aimW : nearest(s);
+        s = Math.min(3, stage()); k = target(); w = s === 1 || s === 3 ? null : k && k.step === s ? k : aimW && aimW.step === s && job.wanted.indexOf(aimW) >= 0 ? aimW : nearest(s);
         t = ['Go and sketch this', 'Paint your copies', 'Hang your fake here', 'Get out!'][s]; sub = s === 1 ? (touch ? 'Tap the brush when no guard is near.' : 'Press F when no guard is near.') : s === 3 ? 'Follow the arrows to the front steps.' : ''; pic = STEPS[s === 3 ? 3 : s][0];
       }
       aimW = w; key = s + t + (!thief && job.heard ? sub + wearing() : '') + (w ? w.id : call ? call.room : '') + L.get();

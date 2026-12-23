@@ -178,7 +178,9 @@
   function mine() { return R ? R.st.w.filter(function (w) { return w.step === 3 && w.by === N.uid; }).length : 0; }
   function busy(w) { var i = job.wanted.indexOf(w), k; for (k in R.bodies) if (!R.bodies[k].guard && R.bodies[k].at === i && ANIMS[R.bodies[k].anim] === 'kneel') return true; return false; }
   // the next step for this thief: the earliest that is still to do and that nobody is at; 3 with something to carry out; 4 when it is up to the others
-  function next() { var s = 9; job.wanted.forEach(function (w) { if (w.step < 3 && !(w.step === 1 && busy(w))) s = Math.min(s, w.step); }); if (s < 3) return s; return mine() ? 3 : job.wanted.some(function (w) { return w.step < 3; }) ? 1 : 4; }
+  function next() { var s = 9; job.wanted.forEach(function (w) { if (w.step < 3 && !(w.step === 1 && busy(w))) s = Math.min(s, w.step); });
+    if (s < 2 && mine()) return 3; if (!s && job.wanted.some(function (w, i) { return w.step === 2 && R.st.w[i].painter === N.uid; })) return 2;       // what is in your own hands first (like stage() in js/heist.js)
+    if (s < 3) return s; return mine() ? 3 : job.wanted.some(function (w) { return w.step < 3; }) ? 1 : 4; }
   function lost() { return R.st.w.some(function (w) { return w.step === 3 && w.seen; }); }
   function prog(w, dt) { var i = job.wanted.indexOf(w), k, b, far = 0; for (k in R.bodies) { b = R.bodies[k]; if (!b.guard && b.at === i && ANIMS[b.anim] === 'reach') far = Math.max(far, b.prog); } return far > 0 ? w.prog + (far - w.prog) * (1 - Math.exp(-dt * 9)) : Math.max(0, w.prog - dt * 0.64); }
 

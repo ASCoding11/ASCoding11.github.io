@@ -49,6 +49,11 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     return out;
   });
   ok(c.looks.length === 3 && c.looks.every(l => l[2] && l[3]), 'three sorts of visitor, and witnesses know what each wears (LOOKS in js/heist.js against js/cast.js)', c.looks); ok(c.seen.length >= 6 && !c.bad.length, c.seen.length + ' clues, each about a thief who was there', c); ok(c.told === c.seen.length, 'and told when you walk up', c);
+  // the card, the marker and the messages: all three together, or whatever your furthest picture needs once you do them one by one
+  const goal = await p.evaluate(() => {
+    const M = WP.museum, J = M.job, out = []; J.list(); document.getElementById('sideThief').click(); J.start(); M.put(22.5, 33, Math.PI);
+    [[0, 0, 0], [1, 0, 0], [1, 1, 1], [2, 0, 0], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 0, 0], [3, 2, 2], [3, 1, 1], [4, 0, 0], [4, 1, 0], [4, 2, 0], [3, 3, 3], [4, 4, 3]].forEach(s => { J.wanted.forEach((w, i) => { w.step = s[i]; }); J.hud(); M.frame(0.001); out.push(s.join('') + (document.querySelector('.goal').textContent.match(/Step (\d) of 4/) || [])[1]); }); J.list(); return out; });
+  ok(goal.join(' ') === '0001 1001 1112 2003 2112 2212 2223 3004 3223 3114 4001 4101 4203 3334 4434', 'the card says what to do next, also for somebody who does them one by one', goal);
   const cam = await p.evaluate(() => {                                // facing every painting you can be sent to, from every spot in front of it
     const M = WP.museum, near = [], full = () => { let n = 0; WP.MAP.SCREENS.forEach(s => M.world.rooms[s.room].group.traverse(m => { if (m.isMesh) n += m.geometry.index.count; })); return n; }; M.world.lift(-1); const all = full(); let least = all;
     M.job.fit.forEach(q => M.crowd.floor.places.forEach(s => { if (s.work !== q.id || s.shut || s.kind === 'sit') return; M.put(s.x, s.z, Math.atan2(q.x - s.x, q.z - s.z)); const c = M.camera.position, d = Math.hypot(c.x - s.x, c.z - s.z); if (d < 1.2) near.push(q.id + ' ' + d.toFixed(2)); least = Math.min(least, full()); }));
