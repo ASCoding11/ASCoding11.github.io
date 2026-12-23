@@ -147,7 +147,7 @@ odell: Knees.
 odell: ... Coffee's cold. There you are.
   > ... El café está frío. Ahí tienes.
 == odellnight
-odell: Goodnight, love.
+odell: Goodnight, kid.
   > Buenas noches, hija.
 
 # --- the cameras. Bastion park properly; nobody else in New York does
@@ -168,7 +168,7 @@ fenn radio: The Seaport.
 fenn radio: Little Italy.
   > Little Italy.
 == cam1 story
-fenn radio: Grey van. White stripe. Two men in it. He's stopped on a fire hydrant.
+fenn radio: Gray van. White stripe. Two men in it. He's stopped on a fire hydrant.
   > Camioneta gris. Raya blanca. Dos hombres. Se paró frente a un hidrante.
 ? 9
 - That's them -> wrong1
@@ -183,7 +183,7 @@ fenn radio: They're delivering a sofa. Badly.
 fenn radio: Agreed. Bastion wouldn't dream of it.
   > De acuerdo. Bastion ni en sueños.
 == cam2 story
-fenn radio: Grey van. Four men, all in black. They've got... a cello.
+fenn radio: Gray van. Four men, all in black. They've got... a cello.
   > Camioneta gris. Cuatro hombres, todos de negro. Traen... un violonchelo.
 ? 9
 - That's them -> wrong2
@@ -198,7 +198,7 @@ fenn radio: They've started playing. It's quite good.
 fenn radio: It could be a big gun in a cello case. No. It's a cello.
   > Podría ser un arma en un estuche. No. Es un violonchelo.
 == cam3 story
-fenn radio: Grey van, white stripe. He's parked across two spaces and he's gone for a coffee.
+fenn radio: Gray van, white stripe. He's parked across two spaces and he's gone for a coffee.
   > Camioneta gris, raya blanca. Se estacionó en dos lugares y se fue por un café.
 ? 9
 - That's them -> wrong3
@@ -213,7 +213,7 @@ fenn radio: He's a plumber. He's crying. I'm going to look away.
 fenn radio: No. He's a plumber. You can tell by the sadness.
   > No. Es plomero. Se nota por la tristeza.
 == cam4 story
-fenn radio: Grey van. He's parking. He's got out to look. He's got back in. He's straightened it.
+fenn radio: Gray van. He's parking. He's got out to look. He's got back in. He's straightened it.
   > Camioneta gris. Se está estacionando. Se bajó a ver. Se volvió a subir. La enderezó.
 ? 9
 - That's them -> right4
@@ -262,6 +262,14 @@ mara: Then I'd know anyway. And he'd know I knew.
 == drive4 chat
 fenn radio: They're still there. They've put out cones.
   > Siguen ahí. Pusieron conos.
+== drive5 chat
+fenn radio: You didn't give me an address.
+  > A mí no me diste ninguna dirección.
+mara: You don't talk to people, Fenn.
+  > Tú no hablas con la gente, Fenn.
+[wait 1]
+fenn radio: I was still a little hurt.
+  > Igual me dolió un poquito.
 
 # --- the captain, waiting for a meeting that was never going to happen
 == waiting chat
@@ -271,8 +279,25 @@ guard: Maybe they're late.
   > A lo mejor vienen tarde.
 captain: Then I'll have to redo the form.
   > Entonces tendré que rehacer el formato.
+== wait2 chat
+captain: Has the office called?
+  > ¿Llamaron de la oficina?
+guard: You've got the phone, sir.
+  > El teléfono lo tiene usted, señor.
+captain: I know I've got the phone. It's in my back pocket. I can't feel it there.
+  > Ya sé que lo tengo yo. Está en mi bolsillo de atrás. Ahí no lo siento.
+== wait3 chat
+guard: What do burglars look like, sir?
+  > ¿Cómo son los ladrones, señor?
+captain: You can't see any, can you?
+  > No ve ninguno, ¿verdad?
+guard: No, sir.
+  > No, señor.
+captain: Like that.
+  > Pues así.
+
 == talk1 story
-captain: This street's closed, madam.
+captain: This street's closed, ma'am.
   > Esta calle está cerrada, señora.
 ? 9
 - I'm your relief -> relief
