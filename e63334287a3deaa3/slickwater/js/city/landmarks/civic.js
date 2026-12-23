@@ -53,10 +53,10 @@
     local: false, near: 260, high: 100,
     shell: function (k) {
       var P = D.municipal.l[0][2], f = L.wallOf(P, -1, -0.1), W = L.wound(P), n = W.length / 2, i, back = null, pass = { x: f.x, z: f.z, yaw: f.yaw, hw: 5.4, h: 17 }; f.i %= n;
-      for (i = 0; i < n; i++) { var j = (i + 1) % n, dx = W[j * 2] - W[i * 2], dz = W[j * 2 + 1] - W[i * 2 + 1], l = Math.hypot(dx, dz); if (dz / l > 0.9 && l > 35) back = i; }
+      for (i = 0; i < n; i++) { var j = (i + 1) % n, dx = W[j * 2] - W[i * 2], dz = W[j * 2 + 1] - W[i * 2 + 1], l = Math.hypot(dx, dz); var ex = f.x - Math.sin(f.yaw) * 37, ez = f.z - Math.cos(f.yaw) * 37, uu = ((ex - W[i * 2]) * dx + (ez - W[i * 2 + 1]) * dz) / l; if (dz / l > 0.9 && uu > 6 && uu < l - 6 && Math.abs((ex - W[i * 2]) * dz - (ez - W[i * 2 + 1]) * dx) / l < 5) back = i; }   // (the wall the passage comes out of)
       k.flood = ['#fff0d2', 0.55, 0.3, 0, 60]; k.prism(W, 0, 24, 'dMuniP', { sides: seq(n, [f.i, back]) }); k.prism(W, 24, 104, 'dMuni', { t: 1.4 }); k.cap(W, 104, 'gravel'); k.hull(W, 0, 104, pass); k.prism(L.grow(W, 0.05), 3, 21, 'dMuniG', { sides: seq(n, [f.i, back]), fl: 3 });
       // the wall with the great arch, right through to Park Row's side
-      var a = f.i * 2, b = (a + 2) % W.length, w = f.len, O = [0, 0, w, 0, w, 24, 0, 24]; k.face(W[b], W[b + 1], W[a], W[a + 1], 0, O, [k.arch(w / 2, 0, 10.8, 12, 16), k.arch(w / 2 - 11.4, 0, 5, 8, 10), k.arch(w / 2 + 11.4, 0, 5, 8, 10)], 'dMuniP', { deep: 37, rim: false });
+      var a = f.i * 2, b = (a + 2) % W.length, w = f.len, O = [0, 0, w, 0, w, 24, 0, 24]; k.face(W[b], W[b + 1], W[a], W[a + 1], 0, O, [k.arch(w / 2, 0, 10.8, 12, 16), k.arch(w / 2 - 11.4, 0, 5, 8, 10), k.arch(w / 2 + 11.4, 0, 5, 8, 10)], 'dMuniP', { deep: 37.9, rim: false });
       a = back * 2; b = (a + 2) % W.length; w = Math.hypot(W[b] - W[a], W[b + 1] - W[a + 1]); var ux = (W[a] - W[b]) / w, uz = (W[a + 1] - W[b + 1]) / w, u = (f.x + Math.sin(f.yaw) * -37 - W[b]) * ux + (f.z + Math.cos(f.yaw) * -37 - W[b + 1]) * uz; k.face(W[b], W[b + 1], W[a], W[a + 1], 0, [0, 0, w, 0, w, 24, 0, 24], [k.arch(u, 0, 10.8, 12, 16)], 'dMuniP', { rim: false });
       k.at(f.x, f.z, f.yaw); k.cap([-7, -38, 7, -38, 7, 2, -7, 2], 0.14, 'granite'); k.at();
       k.cornice(W, 22.4, [[0, 0], [0.4, 0.2], [0.5, 0.8], [1.2, 1.1], [1.2, 1.7], [0, 1.9]], 'dMuniP'); k.cornice(W, 78, [[0, 0], [0.5, 0.2], [0.5, 0.7], [0, 0.9]], 'dMuniP'); k.cornice(W, 96, [[0, 0], [0.4, 0.3], [0.6, 1], [1.8, 1.5], [1.9, 2.4], [0, 2.7]], 'dMuniP');
