@@ -11,7 +11,7 @@
   var LIST = {
     base: 'core sys places',
 
-    light: 'render city/light sky scans weather clock city/facade city/ground',
+    light: 'render city/light sky scans weather clock city/facade city/ground night',
 
     city: 'world city/city city/roads city/collide city/water city/far',
 

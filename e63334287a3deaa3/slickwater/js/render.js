@@ -320,18 +320,21 @@
       // swamp its neighbours: canvas antialiasing never reaches a render target, and multisampling misses cut-out leaves
       'vec3 aaT(vec3 c){ return c / (1.0 + max(c.r, max(c.g, c.b))); }',
       'vec3 aaI(vec3 c){ return c / max(1.0 - max(c.r, max(c.g, c.b)), 1e-4); }',
+      // it walks along an edge to where it ends and shifts the sample by how far along this pixel is; (a fixed blur along
+      // the edge is longer than a far-off window is wide, and turned every lit one into an X)
+      'float lumAt(vec2 uv){ return luma(aaT(texture2D(tA, uv).rgb)); }',
       'vec3 scene(vec2 uv){',
       '  vec3 raw = texture2D(tA, uv).rgb; if (uAA < 0.5) return raw;',
-      '  vec3 nw = aaT(texture2D(tA, uv + vec2(-1.0, -1.0) * uPx).rgb), ne = aaT(texture2D(tA, uv + vec2(1.0, -1.0) * uPx).rgb);',
-      '  vec3 sw = aaT(texture2D(tA, uv + vec2(-1.0, 1.0) * uPx).rgb), se = aaT(texture2D(tA, uv + vec2(1.0, 1.0) * uPx).rgb);',
-      '  float lM = luma(aaT(raw)), lNW = luma(nw), lNE = luma(ne), lSW = luma(sw), lSE = luma(se);',
-      '  float lMin = min(lM, min(min(lNW, lNE), min(lSW, lSE))), lMax = max(lM, max(max(lNW, lNE), max(lSW, lSE)));',
-      '  if (lMax - lMin < max(0.02, lMax * 0.11)) return raw;',
-      '  vec2 dir = vec2(-((lNW + lNE) - (lSW + lSE)), (lNW + lSW) - (lNE + lSE));',
-      '  dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + max((lNW + lNE + lSW + lSE) * 0.03125, 0.0078)), -8.0, 8.0) * uPx;',
-      '  vec3 a = 0.5 * (aaT(texture2D(tA, uv - dir / 6.0).rgb) + aaT(texture2D(tA, uv + dir / 6.0).rgb));',
-      '  vec3 b = a * 0.5 + 0.25 * (aaT(texture2D(tA, uv - dir * 0.5).rgb) + aaT(texture2D(tA, uv + dir * 0.5).rgb));',
-      '  float lB = luma(b); return aaI((lB < lMin || lB > lMax) ? a : b);',
+      '  float m = luma(aaT(raw)), n = lumAt(uv + vec2(0.0, uPx.y)), s = lumAt(uv - vec2(0.0, uPx.y)), e = lumAt(uv + vec2(uPx.x, 0.0)), w = lumAt(uv - vec2(uPx.x, 0.0));',
+      '  float lo = min(m, min(min(n, s), min(e, w))), hi = max(m, max(max(n, s), max(e, w))), ct = hi - lo; if (ct < max(0.012, hi * 0.10)) return raw;',
+      '  float ne = lumAt(uv + uPx), sw = lumAt(uv - uPx), nw = lumAt(uv + vec2(-uPx.x, uPx.y)), se = lumAt(uv + vec2(uPx.x, -uPx.y));',
+      '  float eh = abs(nw + sw - 2.0 * w) + 2.0 * abs(n + s - 2.0 * m) + abs(ne + se - 2.0 * e), ev = abs(nw + ne - 2.0 * n) + 2.0 * abs(w + e - 2.0 * m) + abs(sw + se - 2.0 * s); bool hz = eh >= ev;',
+      '  float l1 = hz ? s : w, l2 = hz ? n : e, g1 = abs(l1 - m), g2 = abs(l2 - m), st = hz ? uPx.y : uPx.x, av; if (g1 >= g2) { st = -st; av = 0.5 * (l1 + m); } else av = 0.5 * (l2 + m);',
+      '  vec2 c = uv + (hz ? vec2(0.0, st) : vec2(st, 0.0)) * 0.5, o = hz ? vec2(uPx.x, 0.0) : vec2(0.0, uPx.y), p1 = c, p2 = c; float g = max(g1, g2) * 0.25, e1 = 0.0, e2 = 0.0; bool d1 = false, d2 = false;',
+      '  for (int i = 0; i < 7; i++) { float k = i < 2 ? 1.0 : i < 5 ? 2.0 : 4.0; if (!d1) { p1 -= o * k; e1 = lumAt(p1) - av; d1 = abs(e1) >= g; } if (!d2) { p2 += o * k; e2 = lumAt(p2) - av; d2 = abs(e2) >= g; } if (d1 && d2) break; }',
+      '  float a1 = hz ? uv.x - p1.x : uv.y - p1.y, a2 = hz ? p2.x - uv.x : p2.y - uv.y; bool near1 = a1 < a2; bool good = ((near1 ? e1 : e2) < 0.0) != (m < av);',
+      '  float off = good ? 0.5 - min(a1, a2) / (a1 + a2) : 0.0, sub = clamp(abs((2.0 * (n + s + e + w) + ne + nw + se + sw) / 12.0 - m) / ct, 0.0, 1.0); sub = smoothstep(0.0, 1.0, sub); off = max(off, sub * sub * 0.5);',
+      '  return aaI(aaT(texture2D(tA, uv + (hz ? vec2(0.0, st) : vec2(st, 0.0)) * off).rgb));',
       '}',
       'void main(){',
       '  vec2 d = vUv - 0.5; float r2 = dot(d, d);',
@@ -352,7 +355,7 @@
       '  t = pow(max(t, 0.0), vec3(1.0 / 2.2));',
       '  t = clamp((t - 0.5) * uCon + 0.5, 0.0, 1.0); t = mix(t, t * t * (3.0 - 2.0 * t), 0.15);',
       '  t *= mix(1.0 - uVig, 1.0, smoothstep(0.95, 0.25, sqrt(r2) * 1.2));',
-      '  float g = hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 91.7) - 0.5; t += g * (0.03 * (1.0 - luma(t)) + 0.008);',   // grain, mostly in the darks; also dithers
+      '  float g = hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 91.7) - 0.5; t += g * (0.016 * (1.0 - luma(t)) + 0.008);',   // grain, mostly in the darks; also dithers
       '  gl_FragColor = vec4(t, 1.0);',
       '}'
     ].join('\n'), {
