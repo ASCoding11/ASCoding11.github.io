@@ -140,7 +140,7 @@
     H.obj = { text: '', sub: '', hintT: 0, swapT: 0, next: null };
     ['on', 'new', 'done', 'calm'].forEach(function (c) { cls(e.objective, c, false); });
     cls(e.card, 'on', false); cls(e.callout, 'on', false); cls(e.alert, 'on', false);
-    H.cardT = H.callT = H.lostT = 0; H.calls = []; H._al = 0; H.interact = null; H.hurtK = 0; H._wKey = null; H.lastAction = 0; H.hpLag = null; H.span = null;
+    H.cardT = H.callT = H.lostT = 0; H.calls = []; H._al = 0; H.interact = null; H.hurtK = 0; H._wKey = null; H.lastAction = 0; H.hpLag = null; H.span = null; H.awT = -9;
     H.wheelPick = {}; if (H.wheelOn) H.closeWheel(false);
   };
 
@@ -433,10 +433,13 @@
   }
   // those nearest to noticing you, three at most: an eye on a ring round the middle, on the side each is on, filling as he grows
   // sure. (Somebody already out looking for you starts from sure enough: his eye fills from there.)
-  var _aw = [];
+  // On a phone they stand in a row above the crosshair, make way for a line shown there, and a small screen puts the goal's
+  // small print away meanwhile (class noticed): the two would lie on top of each other.
+  var _aw = [], _at = [];
+  function apart(v, gap) { for (var k = 0; k < 2; k++) for (var i = 0; i < _at.length; i++) if (Math.abs(v - _at[i]) < gap) v = _at[i] + (v < _at[i] ? -gap : gap); _at.push(v); return v; }   // (two eyes never on top of each other)
   function awareness(p) {
-    var box = H.el.aware, n = 0; _aw.length = 0;
-    if (p.alive && !RP.G.over) RP.G.guards.forEach(function (g) { if (!g.alive || g.down || g.ghost || g.state === 'combat') return; g._k = g.state === 'search' ? (g.aware - 0.3) / 0.7 : g.aware; if (g._k > 0.05) _aw.push(g); });
+    var box = H.el.aware, n = 0; _aw.length = _at.length = 0;
+    if (p.alive && !RP.G.over && !(RP.touch && H.callT > 0)) RP.G.guards.forEach(function (g) { if (!g.alive || g.down || g.ghost || g.state === 'combat') return; g._k = g.state === 'search' ? (g.aware - 0.3) / 0.7 : g.aware; if (g._k > 0.05) _aw.push(g); });
     if (_aw.length > 1) _aw.sort(function (a, b) { return b._k - a._k; });
     for (; n < 3 && n < _aw.length; n++) {
       var g = _aw[n], d = box.children[n], k = Math.min(1, g._k).toFixed(2);
@@ -445,10 +448,13 @@
         d.innerHTML = '<b></b><svg viewBox="0 0 44 28" width="44" height="28"><defs><linearGradient id="awG' + n + '" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8c547"/><stop offset="0" stop-color="rgba(16,22,36,.6)"/></linearGradient></defs><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z" fill="url(#awG' + n + ')" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="14" r="4.4" fill="#fff"/></svg>';
         d._s = d.getElementsByTagName('stop');
       }
-      css(d, 'opacity', (Math.min(1, 0.35 + g._k * 1.2) * (n ? 0.8 : 1)).toFixed(2)); css(d, '--a', (-(Math.atan2(g.pos.x - p.pos.x, g.pos.z - p.pos.z) - RP.Cam.yaw) * DEG).toFixed(1) + 'deg');
+      css(d, 'opacity', (Math.min(1, 0.35 + g._k * 1.2) * (n ? 0.8 : 1)).toFixed(2)); 
+      var a = -M.wrap(Math.atan2(g.pos.x - p.pos.x, g.pos.z - p.pos.z) - RP.Cam.yaw);
+      if (RP.touch) { css(d, '--x', apart(Math.sin(a) * 84, 44).toFixed(0) + 'px'); css(d, '--p', (a * DEG).toFixed(1) + 'deg'); } else css(d, '--a', apart(a * DEG, 22).toFixed(1) + 'deg');
       if (d._k !== k) { d._k = k; d._s[0].setAttribute('offset', k); d._s[1].setAttribute('offset', k); }
       cls(d, 'hot', g._k > 0.75);
     }
+    if (n) H.awT = RP.G.time; cls(H.el.hud, 'noticed', H.awT >= 0 && Math.abs(RP.G.time - H.awT) < 0.8);
     for (; n < box.children.length; n++) css(box.children[n], 'opacity', '0');
   }
   // over the head of a guard in view: what he is about to do that you can still do something about

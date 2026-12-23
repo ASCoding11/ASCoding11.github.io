@@ -78,7 +78,7 @@
   // every other man in body armour leaves a plate of it beside him (a quarter of a full set): a reason to go forward
   var plates = 0;
   RP.on('guardDown', function (g) {
-    if (!(g.ty.armour > 0) || plates++ % 2) return;
+    if (!g.ty || !(g.ty.armour > 0) || plates++ % 2) return;
     var L = IT.list.filter(function (it) { return it.amount && !it.gone; }), x = g.pos.x, z = g.pos.z, y = g.pos.y; if (L.length > 5) remove(L[0]);
     for (var k = 0; k < 8; k++) { var a = g.yaw + 1.57 + k * 0.785, st = W.navOk(g.pos.x + Math.sin(a) * 0.9, g.pos.z + Math.cos(a) * 0.9) && W.ground(g.pos.x + Math.sin(a) * 0.9, g.pos.z + Math.cos(a) * 0.9, g.pos.y + 0.6); if (st && Math.abs(st.y - g.pos.y) < 0.5) { x = g.pos.x + Math.sin(a) * 0.9; z = g.pos.z + Math.cos(a) * 0.9; y = st.y; break; } }
     var it = IT.pickup('armour', x, z, y); it.amount = 25; it.g.scale.setScalar(0.72);

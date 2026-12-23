@@ -78,7 +78,7 @@
     R.warm();
     RP.Music.start(); G.paused = false; G.running = true; sound(); keep();
     showScreen(null);
-    if (!RP.test) lockPointer();
+    lockPointer();
   };
   function gone(g) { g.hp = 0; g.alive = false; g.actor.root.visible = false; g.ghost = true; }
   // who is down at a checkpoint: of the posted men (by number), and how many of the mission's named groups are used up
@@ -255,7 +255,10 @@
   function uiScale() { RP.uiScale = RP.touch ? 1 : M.clamp(window.innerHeight / 900, 1, 1.6); document.documentElement.style.setProperty('--ui', RP.uiScale.toFixed(3)); }
   uiScale(); window.addEventListener('resize', uiScale);
   RP.showScreen = showScreen;
-  function lockPointer() { if (!RP.touch && $('view').requestPointerLock) try { $('view').requestPointerLock(); } catch (e) {} }
+  // (never in ?test: a browser without a window sends itself mouse moves without end while the mouse is held, and fills its memory with them.
+  // And the browser may say no, when the click was too long ago: newer ones answer with a promise, and a refusal nobody listens to is an error)
+  function lockPointer() { if (RP.touch || RP.test || !$('view').requestPointerLock) return; try { var ask = $('view').requestPointerLock(); if (ask && ask.catch) ask.catch(function () {}); } catch (e) {} }
+  RP.lockPointer = lockPointer;
   function unlockPointer() { if (document.pointerLockElement) document.exitPointerLock(); }
   function pause(on) {
     if (!G.running || G.over) return;

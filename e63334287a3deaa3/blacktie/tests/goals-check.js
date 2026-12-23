@@ -94,8 +94,8 @@ run({
       // a real grenade between two men, then one at a man on his own, then two men with one each
       const pair = (d, n) => { fresh(); const L = V.guards.filter(g => g.alive); L.forEach((g, i) => { g.pos.set(i < 2 ? -1 + i * d : 40, i < 2 ? 5 : 60, -24); g.hp = 100; g.armour = 0; }); for (let i = 0; i < n; i++) RP.Combat.throwProj('frag', V.player, new THREE.Vector3(i ? -1 + d : n > 1 ? -1 : -1 + d / 2, 5.6, -24), new THREE.Vector3(0, 0, 0), Object.assign({}, W.frag, { fuse: 0.5 + i * 0.5 })); t.step(80); return S('nade'); };
       o.two = pair(4, 1); o.one = pair(16, 1); o.each = pair(16, 2);
-      // by hand: the game's own punches at tired men; bullets don't count, and what is done by the checkpoint is remembered
-      const punch = () => { const P = V.player, g = V.guards.filter(g => g.alive)[0]; g.hp = 5; g.armour = 0; RP.Player.equip(P, 'fists', true); t.step(30); for (let i = 0; i < 40 && g.alive; i++) { P.pos.set(g.pos.x, g.pos.y, g.pos.z + 1); P.yaw = RP.Cam.yaw = Math.PI; t.press('fire', i % 2 === 0); t.step(6); } t.press('fire', false); return !g.alive; };
+      // by hand: the game's own punches at tired men, out in the open (some of them come in by an alley, with a wall beside them); bullets don't count, and what is done by the checkpoint is remembered
+      const punch = () => { const P = V.player, g = V.guards.filter(g => g.alive)[0]; g.hp = 5; g.armour = 0; g.pos.set(-1, 5, -24); RP.Player.equip(P, 'fists', true); t.step(30); for (let i = 0; i < 40 && g.alive; i++) { P.pos.set(g.pos.x, g.pos.y, g.pos.z + 1); P.yaw = RP.Cam.yaw = Math.PI; t.press('fire', i % 2 === 0); t.step(6); } t.press('fire', false); return !g.alive; };
       fresh(); V.guards.slice(0, 4).forEach(g => Q.down(g, { bullet: true, weapon: W.corsa })); o.shot = S('close');
       fresh(); o.fists = [punch(), punch()]; o.notTwo = S('close'); wave(); t.start('piazza', RP.Run.cp); V.player.godT = 1e9; men(); calm(); o.fists.push(punch()); o.close = S('close'); return o;
     });

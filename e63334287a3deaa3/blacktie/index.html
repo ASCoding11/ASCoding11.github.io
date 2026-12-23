@@ -298,17 +298,21 @@ body.touch #alert{position:static;justify-content:start;margin:8px 0 0 24px} bod
 body.touch #card{bottom:auto;top:calc(var(--t) + 112px);max-width:46vw} body.touch #card b{font-size:36px;margin:5px 0 4px} body.touch #card small{font-size:12px} body.touch #card span{font-size:14px}
 body.touch #subs{width:100%;min-height:0;font-size:14px} body.touch #subs div{padding:2px 8px}
 body.touch #callout{position:static;font-size:15.5px}
+/* no room for the ring between two thumbs: the eyes stand in a row above the crosshair instead, left to right as the guards are,
+   each with a pointer going round it (straight up: ahead of you, down: behind) */
+body.touch #aware div{transform:translate(var(--x,0),-63px)} body.touch #aware svg{transform:scale(.9)} body.touch #aware b{top:-5px;transform:rotate(var(--p)) translateY(-26px)}
+@media (orientation:landscape),(max-height:660px){ body.touch #hud.noticed #objective span{display:none} }
 body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(--t) + 108px);text-align:left;font-size:14px} body.touch #speed b{font-size:34px} body.touch #speed i{width:86px;margin:4px 0 0}
 @media (orientation:landscape){ body.driving #tUse{right:calc(12px + env(safe-area-inset-right));bottom:auto;top:calc(22px + 44px*var(--k) + env(safe-area-inset-top))} }
-/* upright: the top is a small grid (map, objective, pause; then subtitles, speed and the mission's name across), the weapon
-   and the contextual button sit above the thumb's buttons, and messages show above the crosshair */
+/* upright: the top is a small grid (map, objective, pause; then subtitles, speed, messages and the mission's name across), the
+   weapon and the contextual button sit above the thumb's buttons */
 @media (orientation:portrait){
   body.touch #hud{display:grid;grid-template-columns:98px minmax(0,1fr) 44px;grid-auto-rows:max-content;align-content:start;gap:8px 10px;padding:var(--t) var(--r) 0 var(--l)}
   body.touch.use:not(.driving) #hud{padding-bottom:0}
   body.touch :is(#bl,#tl,#speed,#card){position:relative;left:auto;top:auto;width:auto;max-width:none}
   body.touch #bl{grid-area:1/1;align-self:start} body.touch #tl{grid-area:1/2} body.touch #tl::before{width:100vw;height:210px}
-  body.touch #subs{grid-area:2/1/auto/-1} body.touch #speed{grid-area:3/1/auto/-1;display:none} body.driving #speed{display:block} body.touch #card{grid-area:4/1/auto/-1}
-  body.touch #callout{position:absolute;top:auto;bottom:max(calc(372px*var(--k) + env(safe-area-inset-bottom)),calc(50% + 40px))}
+  body.touch #aware div{transform:translate(var(--x,0),-88px)}
+  body.touch #subs{grid-area:2/1/auto/-1} body.touch #speed{grid-area:3/1/auto/-1;display:none} body.driving #speed{display:block} body.touch #callout{grid-area:4/1/auto/-1} body.touch #callout:not(.on){display:none} body.touch #card{grid-area:5/1/auto/-1}
   #tWheel{right:calc(14px + env(safe-area-inset-right));top:auto;bottom:calc(250px*var(--k) + env(safe-area-inset-bottom))} #tUse{right:14px;bottom:calc(250px*var(--k) + 54px + env(safe-area-inset-bottom));max-width:calc(50vw - 34px);padding:8px 14px}
   body.driving #tWheel{bottom:calc(196px*var(--k) + env(safe-area-inset-bottom))} body.driving #tUse{bottom:calc(196px*var(--k) + 54px + env(safe-area-inset-bottom))}
 }
