@@ -5,6 +5,7 @@
 | Outlines of lawns, beds, paths, steps, walls, fences, pools, rocks; where trees, benches and lamps stand (`assets/parks/`) | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | ODbL 1.0; those files are a derived database under the same licence |
 | The shore (`tools/parks/land.json`) | NYC Open Data, by way of the city's own tiles | free to use |
 | The High Line's course | NYC Open Data: Parks Properties (see `landmarks.md`) | free to use |
+| The High Line's Spur, the passage to it, the bridge of trees and the bridge of timber: course, railings, beds, trees, seats | OpenStreetMap (© OpenStreetMap contributors) | ODbL |
 | The High Line west of 30th Street to 34th, and where its lawn, flyover, steps, seats and sundeck are | OpenStreetMap (© OpenStreetMap contributors) | ODbL |
 | How high the lawns of Central Park south of 72nd Street rise (`assets/parks/hills.json`) | U.S. Geological Survey, 3D Elevation Program | public domain |
 | Aerial photographs, only looked at to check the layouts, none of them in the game | New York State orthoimagery | public |
@@ -25,7 +26,7 @@ The zoo's pool and colonnade stand on their true outlines; posts, trellis, rocks
 
 Belvedere Castle stands on its true outline, but its walls, tower and roofs are our own simple drawing of it. The signs on the obelisk are marks of ours, not its writing.
 
-The trains in the rail yards are a plain silver car of ours, without a name or a railway's marks. The flyover, the seats over Tenth Avenue and the steps on the High Line are our own simple drawing of them.
+The work of art on the Spur's plinth, a red boat folded from paper, is ours; none of the works that stood there is copied. The stairs at the uptown end of the timber bridge are ours too: the real one leads into a square one floor up. The trains in the rail yards are a plain silver car of ours, without a name or a railway's marks. The flyover, the seats over Tenth Avenue and the steps on the High Line are our own simple drawing of them.
 
 The ferry terminal on Pier 11 is our own steel and glass shed on the place of the real one.
 

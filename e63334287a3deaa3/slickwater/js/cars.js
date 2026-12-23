@@ -7,6 +7,7 @@
  *   h = RP.Cars.add(kind, '#223344', num)  a car to show; num (0 to 65535) makes its number plate. It is drawn once it has a place; null when the pool is full
  *   RP.Cars.put(h, x, y, z, yaw, pitch, roll)          (radians)
  *   RP.Cars.wheels(h, steer, turn, lift)  how far the front wheels steer, how far all have turned, and lift[i] of each (metres)
+ *   RP.Cars.riders(h, n)       the people in a bus: which of its busloads (0 .. RP.Cars.loads(kind) - 1), or nobody (-1)
  *   RP.Cars.person(h, n)       somebody at the wheel (one of six, 0 to 5), or nobody (-1)
  *   RP.Cars.lod(h, level)    0 all there (within 4 m, 8 on High), 1, 2, 3 far away, 3.25 its bare shell, 3.5 a plainer one, 4 not drawn. RP.Cars.lodAt(distance, h.lvl) says which
  *   RP.Cars.lamps(h, { head, tail, brake, reverse, left, right, inside, sign, red, blue })     each 0 to 1; only what changes
@@ -29,7 +30,7 @@
   // how far each level of detail is used, in metres (0, 1, 2, 3)
   var REACH = C.REACH = { low: [3.2, 11, 30, 180], medium: [4.2, 17, 36, 300], high: [8, 36, 120, 420] };
   var FAR = C.FAR = { low: 48, medium: 65, high: 210 }, DOT = 130;   // from here to the end of level 3 a car is its shell: about a hundred triangles; from DOT on (twice as far on High) half of that
-  var N, O, G, S, car, tCar, tMat, GEO = {}, free = [], used = [];
+  var N, O, G, S, car, tCar, tMat, GEO = {}, free = [], used = [], togo = 0;
 
   // ------------------------------------------------------------------ files
   // Before the title only what fills the first street; the rest one after the other (RP.sys.later 'car:<kind>'), what is seen most first,
@@ -89,9 +90,10 @@
   // The people who drive the others' cars: a seated figure of about five hundred triangles behind the glass, in the cars' own draw call.
   // Origin: the middle of the hips. On two wheels: hands and feet where vehicles.js puts yours
   var SKIN = ['#c99d82', '#99705a', '#5a4035', '#b98a6f', '#745343', '#d0ab95'], HAIR = ['#1d1613', '#15100e', '#0f0c0b', '#5b3d26', '#120e0c', '#8a8580'], SHIRT = ['#39465a', '#7a2f2c', '#c9c4b8', '#2b2d30', '#4f6350', '#8c98a5'], SIX = 6;
-  function addSkins() { C.skin0 = C.mats.length; for (var i = 0; i < SIX; i++) { C.mats.push(['skin' + i, SKIN[i], 0.55, 0, 0, 0], ['hair' + i, HAIR[i], 0.6, 0, 0, 0], ['shirt' + i, SHIRT[i], 0.9, 0, 0, 0]); } C.mats.push(['jeans', '#232a35', 0.9, 0, 0, 0], ['shoe', '#15130f', 0.7, 0, 0, 0]); }
-  function figure(n, ride) {
-    var P = [], Q = [], A = [], X = [], KS = 32767 / SC, m0 = C.skin0 + n * 3, skin = m0, hair = m0 + 1, shirt = m0 + 2, jean = C.skin0 + SIX * 3, shoe = jean + 1, big = 0.96 + (n % 3) * 0.04;
+  var COATS = ['#1b1c1f', '#2a3350', '#8b8f94', '#5c2630', '#b59a6e', '#3d4f45', '#d8d4ca', '#6a4a35', '#a2443a', '#4c6d86'], MANE = ['#6d4a2c', '#17110e', '#a98a5c', '#3a2718', '#9c9893'];   // (what the riders of the buses wear besides)
+  function addSkins() { C.skin0 = C.mats.length; for (var i = 0; i < SIX; i++) { C.mats.push(['skin' + i, SKIN[i], 0.55, 0, 0, 0], ['hair' + i, HAIR[i], 0.6, 0, 0, 0], ['shirt' + i, SHIRT[i], 0.9, 0, 0, 0]); } COATS.forEach(function (c, i) { C.mats.push(['wear' + i, c, 0.9, 0, 0, 0]); }); MANE.forEach(function (c, i) { C.mats.push(['mane' + i, c, 0.6, 0, 0, 0]); }); C.mats.push(['jeans', '#232a35', 0.9, 0, 0, 0], ['shoe', '#15130f', 0.7, 0, 0, 0]); }
+  function figure(n, ride, sit) {   // (sit: a passenger: { hands: [right, left] or none, legs: 0 none 1 sitting 2 standing, lean })
+    var P = [], Q = [], A = [], X = [], KS = 32767 / SC, m0 = C.skin0 + n * 3, skin = m0, hair = m0 + 1, shirt = m0 + 2, jean = C.skin0 + SIX * 3 + COATS.length + MANE.length, shoe = jean + 1, big = 0.96 + (n % 3) * 0.04;
     // a limb: rings round a line of points [x, y, z, half width, half depth]
     function limb(L, m, seg) {
       var b = P.length / 3, i, j, k = seg || 8; for (i = 0; i < L.length; i++) {
@@ -101,7 +103,7 @@
       }
       for (i = 0; i < L.length - 1; i++) for (j = 0; j < k; j++) { var o = b + i * (k + 1) + j; X.push(o, o + 1, o + k + 1, o + 1, o + k + 2, o + k + 1); }
     }
-    var f = ride ? ride.lean : -0.10, at = function (y, z) { return [y, z + f * y]; }, body = [[-0.10, 0, 0.13, 0.10], [0, 0, 0.165, 0.125], [0.16, 0, 0.150, 0.105], [0.32, 0.01, 0.182, 0.120], [0.44, 0, 0.205, 0.105], [0.505, -0.01, 0.15, 0.080], [0.545, -0.01, 0.05, 0.05]].map(function (b) { var q = at(b[0], b[1]); return [0, q[0], q[1], b[2], b[3]]; });
+    var f = ride ? ride.lean : sit ? sit.lean : -0.10, at = function (y, z) { return [y, z + f * y]; }, body = [[-0.10, 0, 0.13, 0.10], [0, 0, 0.165, 0.125], [0.16, 0, 0.150, 0.105], [0.32, 0.01, 0.182, 0.120], [0.44, 0, 0.205, 0.105], [0.505, -0.01, 0.15, 0.080], [0.545, -0.01, 0.05, 0.05]].map(function (b) { var q = at(b[0], b[1]); return [0, q[0], q[1], b[2], b[3]]; });
     var hy = 0.695, hz = f * 0.6 + (ride ? 0.05 : 0.035), i; limb(body, shirt, 12); limb([[0, 0.52, f * 0.52, 0.052], [0, 0.62, hz - 0.012, 0.05]], skin, 8);
     limb([[0, hy - 0.115, hz + 0.022, 0.030, 0.035], [0, hy - 0.085, hz + 0.014, 0.055, 0.068], [0, hy - 0.02, hz + 0.004, 0.071, 0.092], [0, hy + 0.05, hz, 0.072, 0.096], [0, hy + 0.10, hz - 0.004, 0.050, 0.070], [0, hy + 0.118, hz - 0.005, 0.012, 0.016]], skin, 12);
     limb([[0, hy - 0.045, hz + 0.092, 0.010, 0.010], [0, hy - 0.02, hz + 0.108, 0.013, 0.014], [0, hy + 0.015, hz + 0.092, 0.008, 0.008]], skin, 5);
@@ -113,11 +115,42 @@
     else if (ride) limb([[0, hy + 0.012, hz - 0.012, 0.098, 0.122], [0, hy + 0.07, hz - 0.012, 0.095, 0.120], [0, hy + 0.12, hz - 0.014, 0.066, 0.086], [0, hy + 0.142, hz - 0.015, 0.02, 0.03]], shoe, 12);
     else limb([[0, hy - 0.06, hz - 0.050, 0.060, 0.050], [0, hy + 0.0, hz - 0.030, 0.079, 0.072], [0, hy + 0.055, hz - 0.016, 0.080, 0.092], [0, hy + 0.105, hz - 0.010, 0.060, 0.082], [0, hy + 0.128, hz - 0.010, 0.015, 0.02]], hair, 12);
     for (i = 1; i > -2; i -= 2) {
-      var sh = [i * 0.19, 0.46, f * 0.46], hd = ride ? [i * ride.hand[0], ride.hand[1], ride.hand[2]] : [i * 0.155, 0.325, 0.385], el = [(sh[0] + hd[0]) / 2 + i * 0.07, (sh[1] + hd[1]) / 2 - 0.10, (sh[2] + hd[2]) / 2 - 0.03], wr = [hd[0] + (el[0] - hd[0]) * 0.28, hd[1] + (el[1] - hd[1]) * 0.28, hd[2] + (el[2] - hd[2]) * 0.28];
+      var sh = [i * 0.19, 0.46, f * 0.46], hd = ride ? [i * ride.hand[0], ride.hand[1], ride.hand[2]] : sit ? sit.hands[i > 0 ? 0 : 1] : [i * 0.155, 0.325, 0.385], el = [(sh[0] + hd[0]) / 2 + i * 0.07, (sh[1] + hd[1]) / 2 - 0.10, (sh[2] + hd[2]) / 2 - 0.03], wr = [hd[0] + (el[0] - hd[0]) * 0.28, hd[1] + (el[1] - hd[1]) * 0.28, hd[2] + (el[2] - hd[2]) * 0.28];
       limb([[sh[0] * 0.70, sh[1] + 0.01, sh[2], 0.055], [sh[0], sh[1] - 0.005, sh[2] + 0.01, 0.060], [el[0], el[1], el[2], 0.043], [wr[0], wr[1], wr[2], 0.034]], shirt, 7); limb([[wr[0], wr[1], wr[2], 0.026], [hd[0], hd[1], hd[2], 0.036, 0.028], [hd[0] - i * 0.01, hd[1] + 0.03, hd[2] + 0.045, 0.022]], skin, 6);
-      var ft = ride ? [i * ride.foot[0], ride.foot[1], ride.foot[2]] : [i * 0.12, -0.24, 0.80], kn = ride ? [i * 0.17, (ft[1]) * 0.42 + 0.05, 0.34] : [i * 0.14, 0.13, 0.42]; limb([[i * 0.085, -0.01, 0.02, 0.085], [kn[0], kn[1], kn[2], 0.06], [ft[0], ft[1], ft[2], 0.042]], jean, 7); limb([[ft[0], ft[1] - 0.05, ft[2] - 0.05, 0.035], [ft[0], ft[1] - 0.05, ft[2] + 0.06, 0.045, 0.035], [ft[0], ft[1] - 0.06, ft[2] + 0.18, 0.030, 0.022]], shoe, 6);
+      if (sit && !sit.legs) continue; var up = sit && sit.legs > 1; var ft = up ? [i * 0.10, -0.85, 0] : ride ? [i * ride.foot[0], ride.foot[1], ride.foot[2]] : sit ? [i * 0.10, -0.40, 0.42] : [i * 0.12, -0.24, 0.80], kn = up ? [i * 0.10, -0.42, 0.03] : ride ? [i * 0.17, (ft[1]) * 0.42 + 0.05, 0.34] : [i * 0.14, 0.13, 0.42]; limb([[i * 0.085, -0.01, 0.02, 0.085], [kn[0], kn[1], kn[2], 0.06], [ft[0], ft[1], ft[2], 0.042]], jean, 7); limb([[ft[0], ft[1] - 0.05, ft[2] - 0.05, 0.035], [ft[0], ft[1] - 0.05, ft[2] + 0.06, 0.045, 0.035], [ft[0], ft[1] - 0.06, ft[2] + 0.18, 0.030, 0.022]], shoe, 6);
     }
     var G2 = new T.BufferGeometry(); G2.setAttribute('position', new T.BufferAttribute(new Int16Array(P), 3, true)); G2.setAttribute('normal', new T.BufferAttribute(new Int16Array(Q), 3, true)); G2.setAttribute('aux', new T.BufferAttribute(new Uint8Array(A), 4, false)); G2.setIndex(new T.BufferAttribute(new Uint16Array(X), 1)); G2.computeBoundingBox(); G2.computeBoundingSphere(); return G2;
+  }
+  // Who rides in the buses: a whole busload is one shape in the bus's own space, so it takes one place in the pool and no draw call of its own. Near
+  // (levels 0 and 1) they are the figures above, further off a body, a face and hair of forty triangles. Seats: tools/cars/kinds/heavy.mjs, street.mjs
+  var LOADS = { bus: [3, 6, 10, 15, 21], topdeck: [9, 16, 24] }, RIDE = [62000, 260000], CROWD = {}, _tpl = {};   // (RIDE: room for them all, places and corners)
+  var LAP = [[0.13, 0.13, 0.24], [-0.13, 0.13, 0.24]], PHONE = [[0.07, 0.29, 0.26], [-0.12, 0.13, 0.24]], HOLD = [[0.20, 0.86, 0.10], [-0.20, -0.06, 0.03]], WINDOW = [[0.13, 0.13, 0.24], [-0.05, 0.14, 0.25]];
+  function template(n, pose, legs) { var k = n + '/' + pose + '/' + legs; return _tpl[k] || (_tpl[k] = figure(n, null, { hands: [LAP, PHONE, HOLD, WINDOW][pose], legs: legs, lean: pose === 2 ? 0.02 : pose === 1 ? 0.06 : -0.10 })); }
+  function plain(n, legs) {   // seen from across the street
+    var k = 'p' + n + legs; if (_tpl[k]) return _tpl[k]; var P = [], Q = [], A = [], X = [], KS = 32767 / SC, m0 = C.skin0 + n * 3;
+    function drum(L, m, s) { var b = P.length / 3, i, j; L.forEach(function (c, i) { for (j = 0; j < s; j++) { var g = (j + 0.5) / s * 6.2832, x = Math.cos(g), z = Math.sin(g), top = i === L.length - 1 ? 1 : 0, l = Math.hypot(1, top); P.push(x * c[2] * KS, c[0] * KS, (c[1] + z * c[3]) * KS); Q.push(x / l * 32767, top / l * 32767, z / l * 32767); A.push(m, 255, 255, 0); } }); for (i = 0; i < L.length - 1; i++) for (j = 0; j < s; j++) { var o = b + i * s + j, p = b + i * s + (j + 1) % s; X.push(o, o + s, p, p, o + s, p + s); } for (j = 1; j < s - 1; j++) X.push(b + (L.length - 1) * s, b + (L.length - 1) * s + j + 1, b + (L.length - 1) * s + j); }
+    drum([[-0.05, 0, 0.17, 0.12], [0.42, -0.02, 0.23, 0.12], [0.54, -0.03, 0.07, 0.06]], m0 + 2, 6); drum([[0.55, -0.03, 0.05, 0.06], [0.63, 0, 0.07, 0.09], [0.76, 0, 0.065, 0.085]], m0, 5); drum([[0.66, -0.045, 0.082, 0.07], [0.77, -0.02, 0.080, 0.092], [0.83, -0.02, 0.045, 0.06]], m0 + 1, 5); if (legs > 1) drum([[-0.88, 0, 0.13, 0.08], [0, 0, 0.16, 0.11]], C.skin0 + SIX * 3 + COATS.length + MANE.length, 5);
+    return (_tpl[k] = { attributes: { position: { array: new Float32Array(P), count: P.length / 3 }, normal: { array: Q }, aux: { array: A } }, index: { array: X, count: X.length }, plain: true });
+  }
+  // where one can be: [x, height of the hips, z, 0 sits · 1 stands]
+  function places(kind) {
+    var L = [], i, s, z; for (i = 0; i < 12; i++) { z = 3.2 - i * 0.74; if (z < 0 && z > -1.6) continue; for (s = -1; s < 2; s += 2) [0.52, 0.93].forEach(function (x) { L.push([s * x, 1.06 + (z < -2.2 ? 0.30 : 0), z - 0.06, 0, x > 0.7 ? 1 : 0.6]); }); }
+    if (kind === 'bus') { [[0.30, 3.55], [-0.12, 1.9], [0.12, 0.6], [-0.5, -0.35], [0.45, -0.8], [-0.2, -1.2], [0.05, -2.0]].forEach(function (q) { L.push([q[0], 1.34, q[1], 1, 0.45]); }); return L; }
+    var T = []; for (i = 0; i < 10; i++) for (s = -1; s < 2; s += 2) [0.50, 0.92].forEach(function (x) { T.push([s * x, 3.64, 4.02 - i * 9.4 / 11, 0, 1]); }); return T.concat(L.slice(0, 10).map(function (q) { return [q[0], q[1], q[2], 0, 0.5]; }));   // (on the open deck first: that is what they paid for)
+  }
+  function busload(kind, count, seed, near) {
+    var R = M.rng(seed), S = places(kind).map(function (q) { return [q, R() / q[4]]; }).sort(function (a, b) { return a[1] - b[1]; }).slice(0, count), G2 = [], nv = 0, ni = 0;
+    S.forEach(function (e) { var q = e[0], n = R() * SIX | 0, r = R(), pose = q[3] ? 2 : r < 0.4 ? 1 : r < 0.7 ? 0 : 3, g = near ? template(n, pose, q[3] ? 2 : 1) : plain(n, q[3] ? 2 : 0); G2.push([g, q, q[3] ? (q[0] < 0 ? 1.57 : -1.57) + (R() - 0.5) * 1.2 : (Math.abs(q[0]) > 0.7 ? -Math.sign(q[0]) * R() * 0.3 : (R() - 0.5) * 0.4), 0.95 + R() * 0.09, C.skin0 + n * 3, C.skin0 + SIX * 3 + COATS.length + (n === 2 || n === 4 ? 1 : R() * MANE.length | 0), C.skin0 + SIX * 3 + (R() * COATS.length | 0)]); nv += g.attributes.position.count; ni += g.index.count; });
+    var P = new Int16Array(nv * 3), Q = new Int16Array(nv * 3), A = new Uint8Array(nv * 4), X = new Uint16Array(ni), v = 0, x = 0, KS = 32767 / SC, i;
+    G2.forEach(function (o) { var g = o[0], a = g.attributes.position.array, b = g.attributes.normal.array, q = o[1], c = Math.cos(o[2]), s = Math.sin(o[2]), k = o[3], n = g.attributes.position.count, I = g.index.array; for (i = 0; i < n; i++) { var j = i * 3, w = (v + i) * 3; P[w] = (a[j] * c + a[j + 2] * s) * k + q[0] * KS; P[w + 1] = a[j + 1] * k + q[1] * KS; P[w + 2] = (a[j + 2] * c - a[j] * s) * k + q[2] * KS; Q[w] = b[j] * c + b[j + 2] * s; Q[w + 1] = b[j + 1]; Q[w + 2] = b[j + 2] * c - b[j] * s; } A.set(g.attributes.aux.array, v * 4); for (i = 0; i < n; i++) { var m = A[(v + i) * 4]; if (m === o[4] + 1) A[(v + i) * 4] = o[5]; else if (m === o[4] + 2) A[(v + i) * 4] = o[6]; } for (i = 0; i < I.length; i++) X[x + i] = I[i] + v; v += n; x += I.length; });
+    var G3 = new T.BufferGeometry(); G3.setAttribute('position', new T.BufferAttribute(P, 3, true)); G3.setAttribute('normal', new T.BufferAttribute(Q, 3, true)); G3.setAttribute('aux', new T.BufferAttribute(A, 4, false)); G3.setIndex(new T.BufferAttribute(X, 1)); G3.computeBoundingBox(); G3.computeBoundingSphere(); C.rideRoom = [(C.rideRoom || [0])[0] + nv, (C.rideRoom || [0, 0])[1] + ni]; return G3;
+  }
+  // the people in h: which of its busloads (0 the emptiest), or nobody (-1). C.loads(kind): how many there are
+  C.loads = function (kind) { return LOADS[kind] ? LOADS[kind].length : 0; };
+  C.riders = function (h, n) { if (h.ride === n) return; h.ride = n; crowdOf(h, h.lvl); };
+  function crowdOf(h, l) {
+    var W = CROWD[h.kind], on = W && h.ride >= 0 && l < 3; if (!on) { if (h.r >= 0) { O.setVisibleAt(h.r, false); free.push(h.r); h.r = -1; } return; }
+    if (!(h.r >= 0)) { if (free.length < 6) return; h.r = free.pop(); for (var k = 0; k < ROW; k++) row(h.r, k, 0, 0, 0, 0); row(h.r, 2, 0, 0, h.l[6], 0); O.setVisibleAt(h.r, true); } O.setGeometryIdAt(h.r, W[Math.min(h.ride, W.length - 1)][l < 2 ? 0 : 1]); place(h);
   }
   // (from the hips: hands, ankles, how far the back leans)
   var RIDERS = { motorbike: { full: true, hip: 0.93, lean: 0.34, hand: [0.32, 0.135, 0.56], foot: [0.175, -0.50, 0.08] }, ebike: { hip: 1.01, lean: 0.20, hand: [0.275, 0.11, 0.38], foot: [0.13, -0.62, 0.10] }, scooter: { full: true, hip: 0.87, lean: 0.10, hand: [0.29, 0.185, 0.435], foot: [0.12, -0.50, 0.44] } }, WHO = {};
@@ -168,7 +201,7 @@
         '  int part = int(aux.w + 0.5); bool gone = part > 0 && ((int(c3.z + 0.5) >> part) & 1) == 1;',
         '  vCol = vec4(mi == 0 ? c0.rgb : m0.rgb, mi == 0 ? m1.z - 1.0 : m1.z); vON = normal; vSurf = vec4(m0.a, m1.x, m1.y, aux.y / 255.0); vPos = vec4(lp, aux.z / 255.0); vDent = vec2(dam, fract(c0.a)); vNum = floor(c0.a); vHit = ivec2(row, nd);',
         '  bool burnt = c3.z > 511.5; if (burnt) { vDent.y = -1.0; vSurf.yz = vec2(0.0); if (vCol.a > 12.5 && vCol.a < 15.5) { vCol.a = 0.0; vSurf.w = 1.0; } }',
-        clear ? '  vGlow = vec3(0.0); if (gone) transformed = vec3(0.0);' : '  vGlow = gone ? vec3(0.0) : glowOf(int(m1.z + 0.5), row, m0.rgb); if (carAt(row, 2).z > 1.5 && !gone) { if (mi == FARG) { if (lp.y > 0.5) vGlow += vec3(1.0, 0.93, 0.80) * (abs(lp.x) > 1.0 ? 0.30 : 0.10); } else if (abs(lp.x) < 1.2 && lp.y > 0.42 && lp.y < 3.0 && lp.z > -5.7 && lp.z < 5.0 && !(lp.y > 2.5 && normal.y > 0.05)) vGlow += (m0.rgb + 0.07) * vec3(1.0, 0.95, 0.86) * mix(1.0, 2.2, smoothstep(0.6, 2.6, lp.y)); }   /* a bus with its lights on inside */ if (gone) { vCol.rgb *= 0.25; vSurf.x = 0.7; vSurf.z = 0.0; }'].join('\n'));
+        clear ? '  vGlow = vec3(0.0); if (gone) transformed = vec3(0.0);' : '  vGlow = gone ? vec3(0.0) : glowOf(int(m1.z + 0.5), row, m0.rgb); if (carAt(row, 2).z > 1.5 && !gone) { if (mi == FARG) { if (lp.y > 0.5 && lp.y < 3.1) vGlow += vec3(1.0, 0.93, 0.80) * (abs(lp.x) > 1.0 ? 0.30 : 0.10); } else if (abs(lp.x) < 1.2 && lp.y > 0.42 && lp.y < 3.0 && lp.z > -5.7 && lp.z < 5.0 && !(lp.y > 2.5 && normal.y > 0.05)) vGlow += (m0.rgb + 0.07) * vec3(1.0, 0.95, 0.86) * mix(1.0, 2.2, smoothstep(0.6, 2.6, lp.y)); }   /* a bus with its lights on inside */ if (gone) { vCol.rgb *= 0.25; vSurf.x = 0.7; vSurf.z = 0.0; }'].join('\n'));
   }
   var FHEAD = [
     'varying vec4 vCol; varying vec4 vSurf; varying vec4 vPos; varying vec3 vGlow; varying vec2 vDent; float cGap, cDirt; flat varying float vNum; flat varying ivec2 vHit; uniform sampler2D tGlyph; uniform highp sampler2D tCar;',
@@ -209,7 +242,7 @@
     sh.fragmentShader = FHEAD + '\n' + (clear ? '' : WEAR0 + '\n') + HOLLOW + '\n' + BUMP + '\n' + sh.fragmentShader
       .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + (mirror ? RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR : ''))
       .replace('#include <color_fragment>', clear ? '#include <color_fragment>\n diffuseColor.rgb = vCol.rgb;' : ['#include <color_fragment>',
-        '  { float w = max(fwidth(vSurf.w), 1e-4), g = vSurf.w * 0.012; cGap = clamp((0.17 - vSurf.w) / w + 0.5, 0.0, 1.0) * min(1.0, 0.34 / w); float soft = 1.0 - smoothstep(0.1, 0.9, vSurf.w);',
+        '  { float w = max(fwidth(vSurf.w), 1e-4), g = vSurf.w * 0.012; cGap = clamp((0.17 - vSurf.w) / w + 0.5, 0.0, 1.0) * min(1.0, 0.7 / w); float soft = 1.0 - smoothstep(0.1, 0.9, vSurf.w);',
         '    vec3 lp = vPos.xyz; bool burnt = vDent.y < 0.0; float low = smoothstep(0.62, 0.12, lp.y), spat = cn(lp * vec3(9.0, 14.0, 9.0)) * 0.6 + cn(lp * 37.0) * 0.4; cDirt = vDent.y * clamp(low * 1.3 * (0.35 + spat) + 0.10 * spat * (1.0 - low) + (1.0 - vPos.w) * 0.35, 0.0, 1.0);',
         '    diffuseColor.rgb = vCol.rgb; if (vCol.a > 12.5 && vCol.a < 15.5) { cGap = 0.0; soft = 0.0; cDirt = vDent.y * 0.3 * spat; diffuseColor.rgb = mix(plateAt(vec2(vSurf.w, vPos.w), vCol.a, vCol.rgb), vec3(0.125, 0.112, 0.094), cDirt); } else if (vCol.a < 0.5 || vCol.a > 20.0) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.125, 0.112, 0.094), cDirt * 0.72); diffuseColor.rgb *= mix(1.0, 0.80, soft) * (1.0 - 0.94 * cGap);',
         // burnt out: bare metal, rusting in patches, soot above the windows and the wheels
@@ -250,12 +283,12 @@
   C.init = function () {
     addSkins(); var men = {}; ['car', 'motorbike', 'ebike', 'scooter'].forEach(function (k) { men[k] = []; for (var i = 0; i < SIX; i++) men[k].push(figure(i, RIDERS[k])); });
     var q = RP.R.qname, no = 0, io = 0, nc = 0, ic = 0, ns = 0, is = 0, k, i; N = MAX[q]; REACH = C.REACH[q] || REACH.medium;
-    for (k in C.kinds) C.kinds[k].geo.forEach(function (g, i) { if (i < 8 && i % 2) { nc += g[0]; ic += g[1]; } else { no += g[0]; io += g[1]; } if (i === 4 || i === 6) { ns += g[0]; is += g[1]; } }); no += Object.keys(C.kinds).length * 520; io += Object.keys(C.kinds).length * 780; for (k in men) men[k].forEach(function (g) { no += g.attributes.position.count; io += g.index.count; });
+    for (k in C.kinds) C.kinds[k].geo.forEach(function (g, i) { if (i < 8 && i % 2) { nc += g[0]; ic += g[1]; } else { no += g[0]; io += g[1]; } if (i === 4 || i === 6) { ns += g[0]; is += g[1]; } }); no += Object.keys(C.kinds).length * 520; io += Object.keys(C.kinds).length * 780; for (k in men) men[k].forEach(function (g) { no += g.attributes.position.count; io += g.index.count; }); no += RIDE[0]; io += RIDE[1];
     car = new Float32Array(N * ROW * 4); tCar = new T.DataTexture(car, ROW, N, T.RGBAFormat, T.FloatType); tCar.needsUpdate = true;
     var mt = new Float32Array(C.mats.length * 8); C.mats.forEach(function (m, j) { var c = RP.col(m[1]); mt.set([c.r, c.g, c.b, m[2], m[3] ? 1 : 0, m[4], m[5], 0], j * 8); if (m[5] >= 20) mt[j * 8 + 4] = m[4]; }); tMat = new T.DataTexture(mt, 2, C.mats.length, T.RGBAFormat, T.FloatType); tMat.needsUpdate = true;
     O = new T.BatchedMesh(N, no, io, material(false)); G = new T.BatchedMesh(N, nc, ic, material(true)); [O, G].forEach(function (b) { b.sortObjects = false; b.frustumCulled = false; b.receiveShadow = true; }); O.name = 'cars'; G.name = 'cars glass'; G.renderOrder = 2; G.receiveShadow = true;
     if (RP.R.q.shadow) { S = new T.BatchedMesh(160, ns, is, new T.MeshBasicMaterial()); S.sortObjects = false; S.frustumCulled = false; S.castShadow = true; S.layers.set(2); S.name = 'cars shade'; }
-    for (k in C.kinds) if (C.kinds[k].raw) build(k);
+    togo = Object.keys(C.kinds).length; for (k in C.kinds) if (C.kinds[k].raw) build(k);
     for (k in men) WHO[k] = men[k].map(function (g) { return O.addGeometry(g); });
     RP.R.scene.add(O); RP.R.scene.add(G); if (S) RP.R.scene.add(S); C.ready = true; C.O = O; C.G = G;
     // opaque and clear instances are taken in step, so one row of tCar serves both
@@ -264,12 +297,24 @@
   };
   function build(k) {   // (s: what throws its shadow: level 2, and from 4 m away level 3)
     var L = shapes(k), D = { o: [], c: [], w: [], s: null }, i; for (i = 0; i < 4; i++) { D.o.push(O.addGeometry(L[i * 2])); D.c.push(G.addGeometry(L[i * 2 + 1])); } for (i = 8; i < 10; i++) D.w.push(O.addGeometry(L[i]));
-    D.far = C.kinds[k].wheelAt.length < 4 ? D.o[3] : O.addGeometry(shell(C.kinds[k], L[4], L[5], 11)); D.dot = D.far === D.o[3] ? D.far : O.addGeometry(shell(C.kinds[k], L[4], L[5], 5)); if (S) D.s = [4, 6].map(function (i) { L[i].deleteAttribute('aux'); return S.addGeometry(L[i]); }); L.forEach(function (g) { g.dispose(); }); GEO[k] = D;
+    D.far = C.kinds[k].wheelAt.length < 4 ? D.o[3] : O.addGeometry(shell(C.kinds[k], L[4], L[5], 11)); D.dot = D.far === D.o[3] ? D.far : O.addGeometry(shell(C.kinds[k], L[4], L[5], 5)); if (S) D.s = [4, 6].map(function (i) { L[i].deleteAttribute('aux'); return S.addGeometry(L[i]); }); 
+    if (LOADS[k]) CROWD[k] = LOADS[k].map(function (n, i) { return [1, 0].map(function (near) { var g = busload(k, n, 77 + i * 13, near), id = O.addGeometry(g); g.dispose(); return id; }); });
+    // (what js/scars.js looks for a bullet's place in: levels 1 and 2 as they came, 4 MB for all of them)
+    D.skin = [2, 4].map(function (i) { return { P: L[i].attributes.position.array, X: L[i].index.array }; });
+    L.forEach(function (g) { g.dispose(); }); GEO[k] = D; if (--togo === 0) slim();
   }
+  // Every kind is in: the graphics card has the numbers, so the page's own copy of them (some 50 MB) can go. Not before: a kind that comes in is
+  // written into it. An empty list stays instead of null: three asks it how wide an index is
+  function slim() {
+    function gone() { this.array = new this.array.constructor(0); this.onUploadCallback = function () {}; }
+    [O, G, S].forEach(function (b) { if (!b) return; var g = b.geometry, k; for (k in g.attributes) { g.attributes[k].onUpload(gone); g.attributes[k].needsUpdate = true; } g.index.onUpload(gone); g.index.needsUpdate = true; }); C.slim = true;
+  }
+  // the bodywork of h as numbers (1 / 4096 m): { P: places, X: triangles }; the level shown or the one next to it. null for a shell
+  C.skin = function (h) { var D = GEO[h.kind]; return D && h.lvl < 3 ? D.skin[h.lvl < 2 ? 0 : 1] : null; };
   var freeS = [];
   function row(i, k, a, b, c, d) { var o = (i * ROW + k) * 4; car[o] = a; car[o + 1] = b; car[o + 2] = c; car[o + 3] = d; tCar.needsUpdate = true; }
   C.add = function (kind, hex, num) {
-    var want = null; if (!GEO[kind]) { if (!C.kinds[kind]) return null; RP.sys.need('car:' + kind); want = kind; kind = C.stand(kind); } if (!kind || free.length < 6) return null; var h = { want: want, kind: kind, K: C.kinds[kind], hex: hex, num: num == null ? Math.random() * 65535 | 0 : num, i: free.pop(), w: null, s: -1, lvl: 4, who: -1, p: -1, m: new T.Matrix4(), dents: 0, bits: 0, dirty: 0.25, steer: 0, turn: 0, lift: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], l: new Float32Array(10) };
+    var want = null; if (!GEO[kind]) { if (!C.kinds[kind]) return null; RP.sys.need('car:' + kind); want = kind; kind = C.stand(kind); } if (!kind || free.length < 6) return null; var h = { want: want, kind: kind, K: C.kinds[kind], hex: hex, num: num == null ? Math.random() * 65535 | 0 : num, i: free.pop(), w: null, s: -1, lvl: 4, who: -1, p: -1, ride: -1, r: -1, m: new T.Matrix4(), dents: 0, bits: 0, dirty: 0.25, steer: 0, turn: 0, lift: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], l: new Float32Array(10) };
     C.count++; for (var k = 0; k < ROW; k++) row(h.i, k, 0, 0, 0, 0); paint(h); return h;
   };
   function paint(h) { var c = RP.col(h.hex || '#888888'), a = h.num + M.clamp(h.dirty, 0, 0.98); c.r *= 0.72; c.g *= 0.72; c.b *= 0.72; /* half of what lacquered paint gives back is the sky's */ row(h.i, 0, c.r, c.g, c.b, a); if (h.w) h.w.forEach(function (i) { row(i, 0, c.r, c.g, c.b, a); }); }
@@ -289,12 +334,12 @@
       if (h.w) h.w.forEach(function (i) { O.setGeometryIdAt(i, D.w[l]); });
     } else if (h.w) { h.w.forEach(function (i) { O.setVisibleAt(i, false); free.push(i); }); h.w = null; }
     if (S) { if (l < 2) { if (h.s < 0 && freeS.length) { h.s = freeS.pop(); S.setVisibleAt(h.s, true); } if (h.s >= 0) S.setGeometryIdAt(h.s, D.s[l]); } else if (l >= 2 && h.s >= 0) { S.setVisibleAt(h.s, false); freeS.push(h.s); h.s = -1; } }
-    if (h.who >= 0) seatOf(h, l); if (on) place(h);
+    if (h.who >= 0) seatOf(h, l); if (h.ride >= 0) crowdOf(h, l); if (on) place(h);
   };
   var _m = new T.Matrix4(), _m2 = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3(SC, SC, SC), ONE = new T.Vector3(1, 1, 1), _r3 = new T.Vector3();
   function place(h) {   // (h.m: without the scale of the stored numbers)
     _m.copy(h.m).scale(_s); O.setMatrixAt(h.i, _m); G.setMatrixAt(h.i, _m); if (h.s >= 0) { S.setMatrixAt(h.s, _m); S._matricesTexture.needsUpdate = true; }
-    O._matricesTexture.needsUpdate = G._matricesTexture.needsUpdate = true; if (h.w) rims(h);
+    O._matricesTexture.needsUpdate = G._matricesTexture.needsUpdate = true; if (h.r >= 0) O.setMatrixAt(h.r, _m); if (h.w) rims(h);
     if (h.p >= 0) { var se = h.K.seat, R2 = RIDERS[h.kind]; _m2.makeTranslation(R2 ? 0 : se[0], R2 ? R2.hip : se[1] - (SUNK[h.kind] || 0), se[2]); _m.multiplyMatrices(h.m, _m2).scale(_s); O.setMatrixAt(h.p, _m); }
   }
   // a helicopter's two rotors are one shape that turns round x: lying flat on the mast, and small and faster on the tail
@@ -305,7 +350,7 @@
   C.put = function (h, x, y, z, yaw, pitch, roll) { h.m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(pitch || 0, yaw, roll || 0, 'YXZ')), ONE); if (h.lvl < 4) place(h); };
   C.wheels = function (h, steer, turn, lift) { h.steer = steer; h.turn = turn; if (lift) for (var i = 0; i < lift.length; i++) h.lift[i] = lift[i]; };   // (before put)
   var LN = { head: 0, tail: 1, brake: 2, reverse: 3, left: 4, right: 5, inside: 6 /* 2: a bus lit inside at night */, sign: 7, red: 8, blue: 9 };
-  C.lamps = function (h, o) { var ch = false; for (var k in o) { var i = LN[k]; if (i != null && h.l[i] !== o[k]) { h.l[i] = o[k]; ch = true; } } if (!ch) return; var l = h.l; row(h.i, 1, l[0], l[1], l[2], l[3]); row(h.i, 2, l[4], l[5], l[6], l[7]); row(h.i, 3, l[8], l[9], h.bits, h.dents); };
+  C.lamps = function (h, o) { var ch = false; for (var k in o) { var i = LN[k]; if (i != null && h.l[i] !== o[k]) { h.l[i] = o[k]; ch = true; } } if (!ch) return; var l = h.l; row(h.i, 1, l[0], l[1], l[2], l[3]); row(h.i, 2, l[4], l[5], l[6], l[7]); if (h.r >= 0) row(h.r, 2, 0, 0, l[6], 0); row(h.i, 3, l[8], l[9], h.bits, h.dents); };
   C.broken = function (h, bits) { h.bits = bits; row(h.i, 3, h.l[8], h.l[9], bits, h.dents); };
   C.dent = function (h, x, y, z, depth, dir) {
     var D = h.dent = h.dent || [], i, best = -1, bd = 0.35; for (i = 0; i < D.length; i++) { var d = Math.hypot(D[i][0] - x, D[i][1] - y, D[i][2] - z); if (d < bd && D[i][4] === dir) { bd = d; best = i; } }

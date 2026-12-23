@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, C = RP.City = { tiles: {}, count: 0, root: null };
-  var DIR = 'assets/city/', TILE = 256, VERSION = 2, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {};
+  var DIR = 'assets/city/', TILE = 256, VERSION = 2, WORK = 3, LOOKS = 1, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {}, SEEN = C.seen = {};   // (SEEN: materials put right after the tiles were made, tools/city/seenbin.py)
   // how far whole tiles reach, and how far road paint is drawn (m), by quality
   var REACH = { low: [420, 90], medium: [900, 200], high: [1400, 320] };
   C.TILE = TILE;
@@ -64,15 +64,16 @@
 
   C.init = function () {
     C.root = new T.Group(); C.root.name = 'city'; C.root.matrixAutoUpdate = false; R.scene.add(C.root); C.reach = REACH[R.qname] || REACH.medium;
-    W = [0, 1].map(function () { var w = new Worker('js/city/worker.js?v=' + VERSION); w.onmessage = done; return w; });
-    return Promise.all([fetch(DIR + 'tiles.json?v=' + VERSION).then(function (r) { return r.json(); }), new Promise(function (ok) { wait[0] = ok; W[0].postMessage({ id: 0, file: new URL(DIR + 'over.bin?v=' + VERSION, document.baseURI).href }); })]).then(function (q) {
-      q[0].forEach(function (t) { list[t[0] + '_' + t[1]] = t; }); if (!q[1]) return;
-      for (var V = new DataView(q[1]), o = 0; o < q[1].byteLength;) { var n = V.getUint32(o + 2, true); OVER[V.getInt8(o) + '_' + V.getInt8(o + 1)] = new Uint8Array(q[1], o + 6, n).slice(); o += 6 + n; }
+    W = [0, 1].map(function () { var w = new Worker('js/city/worker.js?v=' + WORK); w.onmessage = done; return w; });
+    return Promise.all([fetch(DIR + 'tiles.json?v=' + VERSION).then(function (r) { return r.json(); }), new Promise(function (ok) { wait[0] = ok; W[0].postMessage({ id: 0, file: new URL(DIR + 'over.bin?v=' + VERSION, document.baseURI).href }); }),
+      new Promise(function (ok) { wait[++ids] = function (m) { delete wait[m.id]; ok(m.buf); }; W[1].postMessage({ id: ids, file: new URL(DIR + 'seen.bin?v=' + LOOKS, document.baseURI).href }); })]).then(function (q) {
+      q[0].forEach(function (t) { list[t[0] + '_' + t[1]] = t; }); parts(q[1], OVER); parts(q[2], SEEN);
     });
   };
+  function parts(b, to) { if (!b) return; for (var V = new DataView(b), o = 0; o < b.byteLength;) { var n = V.getUint32(o + 2, true); to[V.getInt8(o) + '_' + V.getInt8(o + 1)] = new Uint8Array(b, o + 6, n).slice(); o += 6 + n; } }
   function ask(k) {
     var t = list[k], id = ++ids; asked[k] = id; wait[id] = k; nAsk++;
-    W[id & 1].postMessage({ id: id, tx: t[0], tz: t[1], url: new URL(DIR + 't/' + k + '.bin?v=' + VERSION, document.baseURI).href, par: RP.Facade.PAR, cut: cutsOf(t), over: OVER[k] });
+    W[id & 1].postMessage({ id: id, tx: t[0], tz: t[1], url: new URL(DIR + 't/' + k + '.bin?v=' + VERSION, document.baseURI).href, par: RP.Facade.PAR, cut: cutsOf(t), over: OVER[k], seen: SEEN[k] });
   }
   // another job for the second worker (the skyline, far.js): f gets every answer
   C.work = function (msg, f) { msg.id = ++ids; msg.par = RP.Facade.PAR; wait[ids] = f; W[1].postMessage(msg); };
@@ -81,7 +82,7 @@
     if (asked[k] !== m.id) return; delete asked[k];
     if (m.error) { C.failed = (C.failed || 0) + 1; list[k].wait = performance.now() + 4000; console.warn('tile', k, m.error); return; }
     if (C.tiles[k]) drop(C.tiles[k]);   // (fetched again, for a cut)
-    var q = list[k], t = { k: k, tx: q[0], tz: q[1], x0: q[0] * TILE, z0: q[1] * TILE, h: m.h, hf: m.hf, own: m.own, from: m.from, kinds: m.kinds, props: m.props, txt: m.txt, nb: m.nb, bI: m.bI, bC: m.bC, bH: m.bH, wallBuf: m.walls, meshes: [] };
+    var q = list[k], t = { k: k, tx: q[0], tz: q[1], x0: q[0] * TILE, z0: q[1] * TILE, h: m.h, hf: m.hf, own: m.own, from: m.from, kinds: m.kinds, props: m.props, txt: m.txt, nb: m.nb, bI: m.bI, bC: m.bC, bH: m.bH, tops: m.tops, wallBuf: m.walls, meshes: [] };
     var cx = t.x0 + TILE / 2, cz = t.z0 + TILE / 2, top = 4, i; for (i = 0; i < m.bH.length; i++) if (m.bH[i] / 64 > top) top = m.bH[i] / 64;
     t.top = top; var tall = new T.Box3(new T.Vector3(-170, -3, -170), new T.Vector3(170, top + 3, 170)), flat = new T.Box3(new T.Vector3(-170, -3, -170), new T.Vector3(170, 1, 170));
     var g = t.group = new T.Group(); g.position.set(cx, 0, cz); g.updateMatrix(); g.matrixAutoUpdate = false; g.name = 'tile ' + k;

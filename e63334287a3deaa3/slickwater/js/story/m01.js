@@ -54,10 +54,10 @@
         }, fail: wreck },
 
       leg({ id: 'hall', sights: false, text: 'Drive the way Walter wrote down', sub: { keys: 'First down Broadway, past City Hall. It says to honk: H.', pad: 'First down Broadway, past City Hall. It says to honk.', touch: 'First down Broadway, past City Hall. It says to honk.' }, at: HALL, from: WASH,
-        talk: function (mm, dt) { K.once(mm, 'plan'); K.fill(mm, dt, 9, mm.said.clock ? 'hands' : mm.said.streets ? 'clock' : 'streets'); },
+        talk: function (mm, dt) { K.once(mm, 'plan'); K.fill(mm, dt, 9, mm.said.ticket ? 'hands' : mm.said.clock ? 'ticket' : mm.said.taxi ? 'clock' : mm.said.napkins ? 'taxi' : mm.said.streets ? 'napkins' : 'streets'); },
         done: function (mm, dt) {
           var d = mm.cars.duchess; if (!K.in(d)) return false; if (K.near(HALL, 130) && hoots) mm.hooted = true; if (!K.near(HALL, 26) && !(mm.by && !K.near(HALL, 60))) return false; mm.by = true;
-          if (!mm.hooted && K.near(HALL, 60)) { mm.byT = (mm.byT || 0) + dt; if (mm.byT < 2.5) return false; }                    // (a moment to do it yourself; a phone has no horn, so then Jonah does it)
+          if (!mm.hooted && K.near(HALL, 60)) { if (!mm.byT) K.tip('Honk. It is on his list'); mm.byT = (mm.byT || 0) + dt; if (mm.byT < 15) return false; }     // (yours to do, on a phone and a pad as well. Jonah does it only for those who wait, or drive on)
           T.set('hooted', !!mm.hooted); if (!mm.hooted && RP.Audio) RP.Audio.horn(d.pos, 0.5, true); T.hush(); K.say(mm, 'hoot'); return true;
         } }),
 
