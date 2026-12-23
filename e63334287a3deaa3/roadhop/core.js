@@ -28,7 +28,7 @@
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function mod(a, n) { return a - Math.floor(a / n) * n; }
   // How hard row r is, 0 to never quite 1. Under the first rules it is a half at row 120. The second rules are the same
-  // up to row 10, then climb faster for the next 50 or so (a half at row 53) and level off sooner. Anything that doesn't ask for RULES gets the first ones: they
+  // up to row 10, then climb faster for the next 50 or so (a half at row 63) and level off sooner. Anything that doesn't ask for RULES gets the first ones: they
   // are kept so that an online room with an older copy of the page in it, and a daily run made before, still agree.
   var RULES = 2, LIFT = 90, TIGHT = 1.2;       // TIGHT: tiles off the spare room between vehicles, all of it by row 30
   function diff(r, rules) { if (rules > 1 && r > 10) r += LIFT * (r - 10) / (r + 20); return r <= 0 ? 0 : r / (r + 120); }
