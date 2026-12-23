@@ -115,6 +115,7 @@
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
+      city/landmarks/villagesown
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
