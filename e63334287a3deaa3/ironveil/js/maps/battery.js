@@ -351,7 +351,7 @@
   MO.missions.register({
     id: 'battery', num: 5, seed: 9634, title: 'The Battery', place: 'Normandy, 9 June 1944', stamp: 'Normandy, France. 9 June 1944, 03:10',
     line: 'Four big guns in the dunes are still shelling the beach. A charge on each breech, then the flare from the post on the point so the ships know.',
-    mood: 'clear', edge: 92, guns: [0, 1],      // (a dry night since December 2026: it was the storm's 'night', rain and all)
+    mood: 'sea', edge: 92, guns: [0, 1],      // (a dry night since December 2026: it was the storm's 'night', rain and all)
     views: [[-30, 1.7, -2, 20, 3, 18], [40, 1.6, 18.5, -20, 1.6, 18.5], [80, 6, 14, 40, 2, 40]],
     paint: paint, flow: [0.05, -0.12], sea: SEA + 2, backdropSkip: (x, z) => z > 40, exitLabel: 'Boat', exitTitle: 'Get down to the boat on the beach', exitHold: true, par: [600, 900],
     via: [[SAP.x, -12], [SAP.x, 1.5], [-66.5, 5.5], [-66, 15], [0, 18.5], [62, 19], [66, 12]],
