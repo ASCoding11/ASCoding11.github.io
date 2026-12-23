@@ -53,14 +53,14 @@
 
   // ------------------------------------------------------------------ the run (main.js): start, checkpoint, every step, the end
   G.start = function (m, was) {
-    var k = was && obj(was.goals) ? was.goals : null, L = LIST[m.id] || [], from = m.from > 0, n = function (v) { return typeof v === 'number' && v > 0 && isFinite(v) ? v : 0; };
+    var k = was && obj(was.goals) ? was.goals : null, L = LIST[m.id] || [], from = !!was || m.from > 0, n = function (v) { return typeof v === 'number' && v > 0 && isFinite(v) ? v : 0; };
     st = { m: m, lost: [], alarm: false, close: 0, kinds: [], among: 0, blast: null };
     if (!from) { fresh = []; return; }
     if (!k || !Array.isArray(k.lost)) st.lost = L.filter(function (g) { return g.end; }).map(function (g) { return g.id; });
-    else { st.lost = k.lost.filter(function (id) { return L.some(function (g) { return g.id === id; }); }); st.alarm = k.alarm === true; st.close = n(k.close); }
+    else { st.lost = k.lost.filter(function (id) { return L.some(function (g) { return g.id === id; }); }); st.alarm = k.alarm === true; st.close = n(k.close); if (Array.isArray(k.kinds)) st.kinds = k.kinds.filter(function (s) { return typeof s === 'string'; }); }
   };
   // (an alarm still going at a checkpoint is not remembered: the retry starts in the quiet, and that would be losing them for nothing)
-  G.keep = function () { return st ? { lost: st.lost.slice(), alarm: st.alarm && RP.Alert.level === 0, close: st.close } : null; };
+  G.keep = function () { return st ? { lost: st.lost.slice(), alarm: st.alarm && RP.Alert.level === 0, close: st.close, kinds: st.kinds.slice() } : null; };
   G.step = function (dt) {
     var m = RP.G.mission, p = RP.G.player; if (!st || st.m !== m || RP.G.over || !p.alive) return;
     var x = p.pos.x, z = p.pos.z;
