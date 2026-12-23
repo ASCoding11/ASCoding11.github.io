@@ -92,7 +92,13 @@ table{border-collapse:collapse;width:100%;font-size:19px}td,th{text-align:left;p
 #levels .go-row{display:flex;gap:12px;justify-content:flex-end;margin:12px 0 0}
 body:not(.play) #hud{display:none}body.touch #keys{display:none}
 @media(max-width:760px),(max-height:480px){#levels .go-row{position:sticky;bottom:calc(-18px - var(--sb));background:var(--paper);padding:8px 0 10px;margin:0;z-index:1}}
-@media(max-height:480px){#levels .go-row{bottom:calc(-8px - var(--sb))}#title .side{margin:auto 0}#logo{font-size:44px}.lv small{display:none}#crew .card{width:min(58vw,560px)}#levels .cols{gap:8px}#sp{width:120px}#tip{max-width:44vw}}
+@media(max-height:480px){#levels .go-row{bottom:calc(-8px - var(--sb))}#title .side{margin:auto 0}#logo{font-size:44px}.lv small{display:none}.lv button{min-height:0}.lv canvas{height:44px}.lv b{font-size:15px;padding:5px 8px 6px;white-space:nowrap}.lv .lk{top:9px;font-size:14px}.lv{gap:9px}.card h2{font-size:21px}#levels .goals{font-size:15px;line-height:1.2}#lvOpt .fld{margin:0 0 5px;min-height:0}#lvOpt .seg button{min-height:28px;padding-top:2px;padding-bottom:2px;font-size:16px}#levels .goals li{margin:0;padding-top:1px;padding-bottom:1px}#levels .cols{margin-top:9px}#levels .go-row{padding:5px 0 8px}#crew .card{width:min(58vw,560px)}#levels .cols{gap:8px}#sp{width:120px}#tip{max-width:44vw}}
+/* the shared language, Ranked and Leaderboard controls, printed like the rest of the title */
+#title .lng svg{color:var(--paper)}#title .lng-opts,#title #brlb-ranked{background:var(--paper)!important;border:3px solid var(--ink)!important;border-radius:0!important;box-shadow:3px 3px 0 var(--ink)!important;padding:0!important;gap:0!important;min-height:0!important;overflow:hidden}
+#title .lng-opts button,#title #brlb-ranked button{border:0!important;border-radius:0!important;background:none!important;color:var(--ink)!important;font:800 16px/1 var(--b)!important;padding:7px 11px!important;min-height:32px!important;min-width:0!important}#title .lng-opts button[aria-checked=true],#title #brlb-ranked button[aria-checked=true]{background:var(--ink)!important;color:var(--paper)!important}
+#title #brlb-open{background:var(--paper)!important;border:3px solid var(--ink)!important;border-radius:0!important;box-shadow:3px 3px 0 var(--ink)!important;color:var(--ink)!important;font:800 16px/1 var(--b)!important;padding:7px 12px!important;min-height:38px!important}
+#title .side>div:has(>#brlb-open){justify-content:flex-start!important;margin:0!important;gap:12px!important}#title #tUnlock{color:var(--ink);background:var(--paper);border:3px solid var(--ink);padding:5px 11px;text-decoration:none}
+html.preview #title .side>div:has(>#brlb-open),html.preview div:has(>#brlb-pin){display:none!important}/* no board to open while it is a preview */
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -110,7 +116,7 @@ body:not(.play) #hud{display:none}body.touch #keys{display:none}
 
 <section class="scr" id="title" hidden><div class="side"><h1 id="logo" data-noi18n><span>Curb</span><span>Club</span></h1><p class="tag">Two minutes, one board, and a combo you really don't want to drop.</p>
   <div class="btns"><button class="btn go wide" id="gPlay">Play</button><button class="btn" id="gBattle">Battle bots</button><button class="btn" id="gOnline">Play online</button><button class="btn" id="gLesson">Learn to skate</button><button class="btn" id="gCrew">Skater &amp; board</button></div>
-  <div class="row"><b id="tGoals"></b><button class="l" id="gSet">Settings &amp; controls</button><a href="/e63334287a3deaa3/" id="home">Back Room</a><span data-lang-toggle></span></div></div></section>
+  <div class="row"><b id="tGoals"></b><button class="l" id="gSet">Settings &amp; controls</button><a href="/e63334287a3deaa3/" id="home">Back Room</a><span data-lang-toggle></span><button class="btn sm" id="tUnlock" hidden></button></div></div></section>
 
 <section class="scr" id="levels" hidden><div class="card"><div class="top"><h2 id="lvT">Pick a spot</h2><button class="btn sm" data-back>Back</button></div><div class="lv" id="lvList"></div>
   <div class="cols"><div><b id="lvName"></b><ul class="goals" id="lvGoals"></ul></div><div><div id="lvBest" style="font-size:20px"></div><div id="lvOpt"></div></div></div><p class="go-row"><button class="btn go" id="lvGo">Start run</button><button class="btn" id="lvFree">Free skate</button></p></div></section>

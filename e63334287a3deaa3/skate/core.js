@@ -260,7 +260,8 @@ class Skater {
   // an upside-down pendulum: it always wants to fall the way it leans, faster the longer you hold it
   balance(I, inp, ease) {
     this.balT += DT; if (this.perfect) { this.bal *= 0.97; return false; }
-    const k = this.balK * (1 + this.balT * 0.085) / this.stats.bal * ease; this.wob += DT * 2.3;
+    const k = this.balK * (1 + this.balT * 0.085) / this.stats.bal * ease * Math.min(1, 0.3 + this.balT * 1.0); // the first 0.7 s is gentle, so catching a rail isn't an instant fall
+    this.wob += DT * 2.3;
     this.bv += (this.bal * 5.2 * k + Math.sin(this.wob) * 0.7 * k + inp * 6.4) * DT; this.bv *= 1 - 1.5 * DT; this.bal += this.bv * DT;
     return Math.abs(this.bal) >= 1;
   }
@@ -405,6 +406,7 @@ class Skater {
       if (r.id === this.lastRail && this.lastRailT < 0.4) continue;
       const q = w.near(r, p[0], p[1], p[2], true), dy = p[1] - q.y, h = Math.sqrt(q.d2); if (h > R || q.over && h > 0.7) continue;
       if (dy < -0.55 || dy > 0.95 || (v[1] > 2.5 && dy < 0.05) || (v[1] > 4)) continue; if (this.vert >= 0 && r.id === this.vert && v[1] > 0) continue;
+      if (!r.closed) { const t = w.at(r, q.s), al = v[0] * t.tx + v[2] * t.tz; if (Math.abs(al) > 0.8 && (al > 0 ? r.len - q.s : q.s) < 0.5) continue; } // about to run out: nothing to grind (two ramps meeting end to end would trade you back and forth)
       const s = h + Math.abs(dy) * 0.6; if (s < bs) { bs = s; best = [r, q]; }
     }
     if (!best) return false; const [r, q] = best;

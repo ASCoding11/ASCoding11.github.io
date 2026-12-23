@@ -5,6 +5,7 @@
   BackRoomLang.add({
     // menus
     "Two minutes, one board, and a combo you really don't want to drop.": 'Dos minutos, una tabla y un combo que de verdad no quieres perder.',
+    'Testing: unlock everything': 'Prueba: desbloquear todo', 'Testing: everything unlocked': 'Prueba: todo desbloqueado',
     'Play': 'Jugar', 'Battle bots': 'Contra bots', 'Play online': 'Jugar en línea', 'Learn to skate': 'Aprende a patinar', 'Skater & board': 'Patinador y tabla', 'Settings & controls': 'Ajustes y controles', 'Back Room': 'Back Room',
     '{n} of {m} goals done': '{n} de {m} objetivos cumplidos', '{n} of {m} goals': '{n} de {m} objetivos', '{n} goals to open': '{n} objetivos para abrir', '{n} goals': '{n} obj.',
     'Pick a spot': 'Elige un lugar', 'Battle the bots': 'Contra los bots', 'Back': 'Volver', 'Start run': 'Empezar', 'Free skate': 'Patinar libre', 'Start battle': 'Empezar batalla', 'Best score': 'Mejor puntaje', 'Best combo': 'Mejor combo', 'Bots': 'Bots', 'Level': 'Nivel', 'Skaters': 'Patinadores',
