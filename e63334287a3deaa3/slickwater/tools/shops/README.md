@@ -42,3 +42,10 @@ which are empty; the kind comes from the restaurant list and Overture. Where not
     python -I tools/shops/windows.py <work>/win pack assets/tex    # windows.webp, windows.low.webp
 
 A picture is 3 m by 1.5; its number is the `display` of KINDS in `js/city/shopfront.js`, whose `S.WINDOW` puts it behind the glass. Check the lot with `node tests/shops-check.js`.
+
+## How many are right, and what is not drawn
+
+- `drawn.js` writes down every shop as the game draws it below 60th Street; `match.py` compares that with the places known by address, street by street (and with chance). Run both after any change to `build.py`.
+- `undrawn.py` and `undrawn.js` find the shops that nobody sees, because a hand-made building stands there without a street floor of its own, and measure how its wall stands. `floors.py` picks the ones that can have one (`floors.json`, put into `shops.bin` by `build.py`, into the city by `houses()` in `shopfront.js`). To keep a building as it is, take its name out of `ONE` there.
+- The City's storefront register gives numbers of shops and of vacant ones. Its trades are mixed up and are not used.
+- Everything here is measured from `x0, z0`, which is a front's **right** end as you stand before it; the game lays shops out from the left. `build.py` turns the order round once, when it writes.
