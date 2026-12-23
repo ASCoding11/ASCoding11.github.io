@@ -36,7 +36,7 @@
     let W = null, A = null, snd = new EX.Sound(), started = false, scale = 1, raf = 0, last = 0, near = null, went = null, shut = null, toastT = 0, tour = null, map = null, dirty = false;
 
     /* ---------- loading ---------- */
-    const sun = h => h - P.noon;   // from the clock on the wall to the sun's own time
+    const sun = h => h - ((P.seasons.find(x => x.id === ui.season) || season).noon || P.noon);   // from the clock on the wall to the sun's own time
     const url = s => P.dir + s;
     (async () => {
       W = new EX.World({ canvas: view, quality: Q, dir: P.dir, three: EX.three, sets: (P.sets || []).map(url), lat: P.lat, hours: sun(ui.hours), decl: season.decl, season: season.id, paint: P.paint, prepare: P.prepare, place: P });
