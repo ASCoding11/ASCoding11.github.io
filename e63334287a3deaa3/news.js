@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.163', title: 'Blitzline: eleven a side, four quarters and a full playbook', kind: 'feature',
+     cover: 'Full football rules!', tags: ['Blitzline'], items: [
+      'Eleven players a side and four quarters on a real clock, with timeouts, a two-minute warning, halftime and overtime.',
+      'Win the coin toss, then run back kickoffs and punts, or wave for a fair catch.',
+      '21 plays from five formations and eight defenses. Not sure? One key takes the coach\'s pick.',
+      'Tap for a lob, hold for a bullet, or throw it away. Then spin, stiff-arm, truck or dive for the line.',
+      'Kick the extra point or go for two, chase down fumbles, and watch for flags (you can turn penalties off).',
+      'Plays with a gamepad too.']},
     {date: '2026-12-22', version: '2.162', title: 'Pitchside: offside, cards, set pieces and squads', kind: 'feature',
      cover: 'Offside, cards, penalties', tags: ['Pitchside'], items: [
       'Offside with a flag and a line on the grass, fouls, advantage, yellow and red cards, and stoppage time.',

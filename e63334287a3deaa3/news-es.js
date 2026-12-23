@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blitzline: eleven a side, four quarters and a full playbook": "Blitzline: once por equipo, cuatro cuartos y un libro de jugadas completo",
+    "Full football rules!": "¡Reglas completas!",
+    "Blitzline": "Blitzline",
+    "Eleven players a side and four quarters on a real clock, with timeouts, a two-minute warning, halftime and overtime.": "Once jugadores por equipo y cuatro cuartos con reloj de verdad, con tiempos muertos, aviso de dos minutos, descanso y prórroga.",
+    "Win the coin toss, then run back kickoffs and punts, or wave for a fair catch.": "Gana el sorteo y luego devuelve patadas y despejes, o pide una recepción libre.",
+    "21 plays from five formations and eight defenses. Not sure? One key takes the coach's pick.": "21 jugadas desde cinco formaciones y ocho defensas. ¿Dudas? Una tecla usa la elección del entrenador.",
+    "Tap for a lob, hold for a bullet, or throw it away. Then spin, stiff-arm, truck or dive for the line.": "Toca para un pase bombeado, mantén para uno tenso o tira el balón fuera. Después gira, aparta, embiste o lánzate a por la línea.",
+    "Kick the extra point or go for two, chase down fumbles, and watch for flags (you can turn penalties off).": "Patea el punto extra o ve a por dos, persigue los balones sueltos y cuidado con las faltas (puedes desactivarlas).",
+    "Plays with a gamepad too.": "También se juega con mando.",
     "Pitchside: offside, cards, set pieces and squads": "Pitchside: fuera de juego, tarjetas, balón parado y plantillas",
     "Offside, cards, penalties": "Fuera de juego y tarjetas",
     "Pitchside": "Pitchside",
