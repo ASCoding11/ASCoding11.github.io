@@ -49,7 +49,7 @@ New York today, summer. **Mara Quill** and **Jonah Vale** are half-siblings who 
 
 ### The city (`RP.City`, lead)
 
-1,100 tiles of 256 m stream in round the player: 58,872 real buildings (position, height, shape and roof from the City's 3D model; form, material and colour from its records: `tools/looks/`), real sidewalks, curbs, crossings and lane paint, and 387,000 street things from the City's own lists. About 2,500 buildings south of 59th Street are made by hand instead (`js/city/landmarks.js`; MANHATTAN.md says who makes which). **The tiles are not made again** for small changes: one export adds 40 MB to the repo for ever.
+1,100 tiles of 256 m stream in round the player: 58,872 real buildings (position, height, shape and roof from the City's 3D model; form, material and colour from its records: `tools/looks/`), real sidewalks, curbs, crossings and lane paint, and 387,000 street things from the City's own lists. About 7,200 buildings south of 59th Street are made one by one instead: some 1,200 landmarks by hand, 5,900 old houses, shops and lofts as rows in a list (`js/city/landmarks.js`; MANHATTAN.md says who makes which). **The tiles are not made again** for small changes: one export adds 40 MB to the repo for ever.
 
 | Call | What it gives |
 |---|---|
@@ -133,7 +133,7 @@ The rivers and the harbour, with a low swell and the skyline in them. `RP.Sea.he
 - **Shade**: `bounceK` (sky.js) is the light that houses and the sunlit street send on; with the film's `lift` and `con` (`R.LOOK` in render.js, and Low's own in `lowToneMapping`: change both) leaf shade on a road lies about two to two and a half stops under the sun on screen. A corner made with `g.v` needs its u and v: without them the color is not a number, and the glow makes a white blot of it.
 - **Bridges and tops at night.** `night.js` lists the bridges' lamps itself (`bridges()`, at the places `bridges.js` builds them: change both together) and finds every roof above 120 m and every spire at dusk for its red light (`redFind`, 1 ms a frame). The loading picture `load.webp` is the game itself; how it was taken stands in `index.html`.
 
-**What each part may cost** on Medium in a busy street (draw calls / thousand triangles / MB to download). Low is a third of it, High up to double.
+**What each part may cost** on Medium in a busy street (draw calls / thousand triangles / MB to download). Low is a third of it, High up to double. The whole picture: at most 300 calls and 1.0 million triangles on Medium, 170 and 450 k on Low; 44th Street's theatres may have 1.1 million. `AT="x,z,yaw" node tests/play.js tests/weigh.js` lists what a view is made of.
 
 | Part | Calls | Triangles | Download |
 |---|---|---|---|
@@ -170,16 +170,19 @@ W=1120 H=630 node e63334287a3deaa3/slickwater/tests/shot.js "q=medium&reach=300"
 
 `index.html` is the page and its markup, `game.css` its styles. **`js/list.js` is the list of scripts, a list for each part, one file a line, in the order they load:** add your files to your own list. Git joins it (and `tests/tour.json`) by itself when two chats have added lines; `node tests/list-check.js` after a merge says whether all is well. A part owns the files on its list, `assets/<part>/`, `tools/<part>/`, `tests/<part>…`, `js/es/<part>.js` (Spanish) and `credits/<part>.md`. Section 8 has the few files that stand on somebody else's list.
 
-**When things load.** The player should be in the street after about **12 MB**; it is far more today, so everything new comes after the title unless the first picture can't do without it.
+**When things load.** The player is in the street after about **11 MB** on every quality (measured with `tools/screens/load.js`; the loading bar's `kb` in `index.html` is that number). Keep it there: everything new comes after the title unless the first picture can't do without it.
 
 - `load()` of a system is waited for before the title. Keep it for what the first street needs, and small.
 - `RP.sys.later(name, fn, rank)`: fetched once the title is up, one after the other, lowest rank first (50 if you don't say). `RP.sys.need(name)` moves one to the front, `RP.sys.rest()` resolves when all are in. Until it is there your part draws something plain, never nothing, and swaps without a jump.
 - People: `RP.Chars.need('nell', 'patrol')` fetches these at once and gives a Promise; anyone spawned earlier is an ordinary New Yorker until their own body arrives.
-- City files carry `?v=` (`VERSION` in `js/city/city.js`): raise it when a file changes that players may have kept.
+- The pictures of walls and ground start small (`.low.webp`, 0.7 MB for all 21) and the sharp ones are put in after the title (`js/scans.js`, unpacked in `js/scanwork.js`). Ranks after the title: first cars 0.5 to 0.9, sharp surfaces 0.95, signs 1, rooms 2, everything else later.
+- City files carry `?v=` (`VERSION` in `js/city/city.js`, `js/city/roads.js` and the one in `js/city/paint.js`): raise it when a file changes that players may have kept.
 
 **What is easy to get wrong**
 
 - **The tiles** (`assets/city/t/`) are never exported again as a whole (40 MB in the repo for ever). To put right what the City's tables have wrong about single buildings (material, colour, floors, windows, a tower that is missing), write a line into `tools/city/fixes/<part>.json` and run `tools/city/fixes.py` to look at it; don't commit `assets/city`: the lead runs it when your branch comes in.
+- **Lanes and paint** are two files that belong together: after every new `paint.json` from `tools/streets/paint.py` the lead runs `tools/city/lanes.py`, which moves the driving lanes back onto the roadway.
+- **One building in two lists**: the list that comes first in `js/list.js` wins, `RP.Landmarks.spared` says what was left out. The same for shop fronts between columns (`RP.Villages.IRON` and `GRAND`: `a, b` the ends, `n` bays, `d` which have doors, `c` the paint, `gap: [[from, to], …]` where the building's own entrance is, so that no pane, sign, awning or table comes there).
 - **Walls** (`js/city/facade.js`, `walls.js`) use 15 of the 16 textures a laptop is sure to have. The last one belongs to Shops: ask there and the lead before you add any.
 - **A landmark's number** (`js/city/landmarks.js`) is one bit in `uNear`, not a float: read it with `L.HIDE` in a vertex shader (`L.NEARS` declares it) or `L.near`. `L.NOBODY` is the number of nobody. Ids are unique over all files.
 - **Far landmarks are drawn lighter by themselves**: every piece of a shell (what one call of the kit adds) is left out once it is thinner than about a pixel and a half. A thin thing that must be seen from afar has to be one long piece, not a hundred short ones. `RP.Landmarks.whole = true` shows everything, to compare.
