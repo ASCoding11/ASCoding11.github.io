@@ -149,10 +149,12 @@
       if (t.c && Math.abs(t.P[t.c * 3 - 3] - x) + Math.abs(t.P[t.c * 3 - 2] - y) + Math.abs(t.P[t.c * 3 - 1] - z) > 22) t.c = 0; var keep = time - t.last > t.gap || !t.c; if (keep) { if (t.c >= n) { t.P.copyWithin(0, 3); t.B.copyWithin(0, 1); t.K.copyWithin(0, 1); t.c--; } t.c++; t.last = time; } var i = t.c - 1; t.P[i * 3] = x; t.P[i * 3 + 1] = y; t.P[i * 3 + 2] = z; t.B[i] = time; t.K[i] = k == null ? 1 : k; };
     t.end = function () { t.live = false; }; t.cut = function () { t.c = 0; }; trails.push(t); return t;
   };
+  // (o.near: metres from the eye within which it thins out: what runs past the camera is not to stand before the one who makes it)
+  function away(t, j, n) { var c = R.camera.position, x = t.P[j * 3] - c.x, y = t.P[j * 3 + 1] - c.y, z = t.P[j * 3 + 2] - c.z; return M.smooth((Math.sqrt(x * x + y * y + z * z) - .5) / n); }
   function drawTrails() {
     for (var i = trails.length - 1; i >= 0; i--) {
       var t = trails[i], o = t.o, L = o.life; while (t.c && time - t.B[0] > L) { t.P.copyWithin(0, 3); t.B.copyWithin(0, 1); t.K.copyWithin(0, 1); t.c--; } if (!t.c && !t.live) { trails.splice(i, 1); continue; } if (t.c < 2) continue;
-      strip(t.P, t.c, function (j) { var u = (time - t.B[j]) / L; return o.look === 2 ? o.w * (0.35 + 1.9 * u) : o.w * (1 - u * 0.75) * (0.3 + 0.7 * t.K[j]); }, o.col, function (j) { var u = (time - t.B[j]) / L; return (o.a == null ? 1 : o.a) * t.K[j] * (1 - u) * (o.look === 2 ? Math.min(1, u * 14) : 1); }, o.look || 0);
+      strip(t.P, t.c, function (j) { var u = (time - t.B[j]) / L; return o.look === 2 ? o.w * (0.35 + 1.9 * u) : o.w * (1 - u * 0.75) * (0.3 + 0.7 * t.K[j]); }, o.col, function (j) { var u = (time - t.B[j]) / L; return (o.a == null ? 1 : o.a) * t.K[j] * (1 - u) * (o.look === 2 ? Math.min(1, u * 14) : 1) * (o.near ? away(t, j, o.near) : 1); }, o.look || 0);
     }
   }
 
@@ -162,11 +164,16 @@
     var n = (1 << lev) + 1, P = new Float32Array(n * 3), i, st; P[0] = a.x; P[1] = a.y; P[2] = a.z; P[(n - 1) * 3] = b.x; P[(n - 1) * 3 + 1] = b.y; P[(n - 1) * 3 + 2] = b.z; var L = a.distanceTo(b) * jag;
     for (st = n - 1; st > 1; st >>= 1, L *= 0.52) for (i = 0; i + st < n; i += st) { var m = i + (st >> 1), p0 = i * 3, p1 = (i + st) * 3; P[m * 3] = (P[p0] + P[p1]) / 2 + rnd(-L, L); P[m * 3 + 1] = (P[p0 + 1] + P[p1 + 1]) / 2 + rnd(-L, L); P[m * 3 + 2] = (P[p0 + 2] + P[p1 + 2]) / 2 + rnd(-L, L); } return P;
   }
-  F.bolt = function (a, b, o) { o = o || {}; if (bolts.length > 40) bolts.shift(); var B = { a: a.clone(), b: b.clone(), w: o.w || 0.16, life: o.life || 0.16, col: o.col || [1.1, 2.0, 4.2], jag: o.jag || 0.16, fork: o.fork || 0, flick: o.flick || 0.045, lev: o.lev || (a.distanceTo(b) > 60 ? 6 : 4), t: 0, nt: 0, S: [], k: o.k || 1, thin: o.thin }; bolts.push(B); return B; };   // thin: how fine it is at the b end (a bolt held in a fist next to the eye)
+  F.bolt = function (a, b, o) { o = o || {}; if (bolts.length > 40) bolts.shift(); var B = { a: a.clone(), b: b.clone(), w: o.w || 0.16, life: o.life || 0.16, col: o.col || [1.1, 2.0, 4.2], jag: o.jag || 0.16, fork: o.fork || 0, flick: o.flick || 0.045, lev: o.lev || (a.distanceTo(b) > 60 ? 6 : 4), t: 0, nt: 0, S: [], k: o.k || 1, thin: o.thin, near: o.near == null ? a.distanceTo(b) > 110 ? 30 : 0 : o.near }; bolts.push(B); return B; };   // thin: how fine it is at the b end (a bolt held in a fist next to the eye)
+  // near: metres before its end from which the joints are small: out of the clouds in great strides, into a fist in short ones
+  function fine(B) {
+    var L = B.a.distanceTo(B.b), k = B.near / L; if (k > .45) return jagged(B.a, B.b, B.jag, B.lev); _bp.lerpVectors(B.b, B.a, k); k = B.near * .22; _bp.x += rnd(-k, k); _bp.z += rnd(-k, k);
+    var p = jagged(B.a, _bp, B.jag, B.lev), q = jagged(_bp, B.b, B.jag * 1.05, 5), P = new Float32Array(p.length + q.length - 3); P.set(p); P.set(q.subarray(3), p.length); return P;
+  }
   function drawBolts(dt) {
     for (var i = bolts.length - 1; i >= 0; i--) {
       var B = bolts[i]; B.t += dt; if (B.t > B.life) { bolts.splice(i, 1); continue; }
-      if (B.t >= B.nt) { B.nt = B.t + B.flick; B.S = [{ P: jagged(B.a, B.b, B.jag, B.lev), w: 1 }]; var P = B.S[0].P, n = P.length / 3; for (var f = 0; f < B.fork; f++) { var j = 1 + Math.floor(Math.random() * (n - 2)); _bp.set(P[j * 3], P[j * 3 + 1], P[j * 3 + 2]); _bq.subVectors(B.b, B.a); var L = _bq.length(); _bq.normalize().add(_br.set(rnd(-1, 1), rnd(-0.7, 0.5), rnd(-1, 1))).normalize().multiplyScalar(L * rnd(0.12, 0.34)).add(_bp); B.S.push({ P: jagged(_bp, _bq, B.jag * 1.2, Math.max(2, B.lev - 2)), w: 0.45 }); } }
+      if (B.t >= B.nt) { B.nt = B.t + B.flick; B.S = [{ P: B.near ? fine(B) : jagged(B.a, B.b, B.jag, B.lev), w: 1 }]; var P = B.S[0].P, n = P.length / 3; for (var f = 0; f < B.fork; f++) { var j = 1 + Math.floor(Math.random() * (n - 2)); _bp.set(P[j * 3], P[j * 3 + 1], P[j * 3 + 2]); _bq.subVectors(B.b, B.a); var L = _bq.length(), left = _br.subVectors(B.b, _bp).length(); _bq.normalize().add(_br.set(rnd(-1, 1), rnd(-0.7, 0.5), rnd(-1, 1))).normalize().multiplyScalar(Math.min(L * rnd(0.12, 0.34), left * rnd(0.45, 0.8))).add(_bp); B.S.push({ P: jagged(_bp, _bq, B.jag * 1.2, Math.max(2, B.lev - 2)), w: 0.45 }); } }
       var al = B.k * (1 - B.t / B.life) * rnd(0.75, 1.1); for (var s = 0; s < B.S.length; s++) { var q = B.S[s], m = q.P.length / 3, fk = s > 0; strip(q.P, m, fk ? function (j) { return B.w * 0.5 * (1 - j / m * 0.8); } : B.thin ? function (j) { var u = 1 - j / (m - 1); return B.w * (B.thin + (1 - B.thin) * Math.min(1, u * u * 5)); } : B.w, B.col, fk ? function (j) { return al * 0.7 * (1 - j / m); } : B.thin ? function (j) { return al * (.4 + .6 * Math.min(1, (1 - j / (m - 1)) * 4)); } : al, 3); }
     }
   }

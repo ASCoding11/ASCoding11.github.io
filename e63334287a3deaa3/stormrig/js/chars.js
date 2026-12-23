@@ -962,6 +962,7 @@
       rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -fv.z * kf)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, fv.x * kf));
       if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXL, -fv.z * kf * 0.8));
     }
+    if (this.flex) this.flex(dt);   // (whoever owns this body turns some bones further: how the flyer's limbs swing on, bird.js)
     // aim offset over the spine, neck and head
     var aw = this.aimW * (1 - F * 0.85) * (1 - MF * 0.85);
     if (aw > 0.01 && (Math.abs(this.aimP) > 1e-3 || Math.abs(this.aimY) > 1e-3)) {

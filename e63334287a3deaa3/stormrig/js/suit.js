@@ -82,7 +82,8 @@
   // where light, sparks and jets come out, in the world, from the drawn pose
   var LENS = new T.Vector3(0, 1.335, .185), JET = new T.Vector3(.085, .015, -.03), POD = new T.Vector3(.118, 1.13, -.265), DN = new T.Vector3(0, -1, 0), FW = new T.Vector3(0, 0, 1), _h = new T.Vector3();
   SP.points = function () {
-    var b = this.a.bones, bird = this.name === 'kittiwake'; this.at(bird ? 'core' : 'chest', LENS, this.lens); this.dirAt(bird ? 'core' : 'chest', FW, this.chestF);
+    var b = this.a.bones, bird = this.name === 'kittiwake'; if (bird && !this.rig.by.core.on) { var co = this.rig.by.core; co.m.copy(this.joints(co.joint, co.def)); }   // (another glass is in its place: the spot stays where it is)
+    this.at(bird ? 'core' : 'chest', LENS, this.lens); this.dirAt(bird ? 'core' : 'chest', FW, this.chestF);
     for (var i = 0; i < 2; i++) {
       var s = i ? 'r' : 'l', sx = i ? -1 : 1; b['hand_' + s].getWorldPosition(_h); b['lowerarm_' + s].getWorldPosition(_a); this.fist[s].copy(_h).add(_a.subVectors(_h, _a).normalize().multiplyScalar(bird ? .24 : .30));
       if (bird) { _a.set(JET.x * sx * 1.35, JET.y, JET.z); this.at('boot_' + s, _a, this.jet[s]); this.dirAt('boot_' + s, DN, this.jetD[s]); _a.set(POD.x * sx, POD.y, POD.z); this.at('pod_' + s, _a, this.jet['b' + s]); _a.set(0, -.86, -.5).normalize(); this.dirAt('pod_' + s, _a, this.jetD['b' + s]); }

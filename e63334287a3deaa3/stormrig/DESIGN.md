@@ -100,7 +100,17 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   out. **A thing the player must read is drawn by `F.sign`** (where a blow will land, how far a wave has come): crisp, at its true size and speed, on every quality.
 * **A hit lights the place it struck**, not the whole machine (`uHit` in rig.js), and leaves it sootier (`MP.bruise` in machine.js).
 * **Ribbons** (`F.line`, `F.strip`, `F.tracer`) may be laid down from anywhere in a frame, by a level or a hero while they are being drawn; they are handed to the card
-  once, in `F.update`, and forgotten.
+  once, in `F.update`, and forgotten. One that runs away from the eye or past it takes `near` (metres): there it thins out, so a trail or a bolt never lies
+  across the hero as a white bar.
+* **The flying hero is a body, not a statue** (bird.js). The big poses are layers as everywhere; on top of them `actor.flex` bends legs, arms and back by springs
+  (`LIMB`: how far, how stiff) that are pushed by turning, speeding up, braking, a shot's kick and a blow. So the legs trail in a turn and swing on past the
+  middle, the back gives when a shoulder fires, and somebody who only hovers still moves a little. It costs .04 ms a frame. Anything that should
+  move the body pushes those springs (`FX`); it does not get another animation.
+* **A blow comes from somewhere** (`react` in bird.js): eight points of damage and more bend the body away from it, by one of four poses, for about .4 s.
+  Thrown at more than 15 m/s it goes head over heels once (twice above 38 m/s) until the jets catch it. In the claw it struggles (`P.grip`), and a dead suit drags its feet.
+* **Weapons are made to be seen from behind.** The arm that fires is out to the side, clear of the helmet, and the flash at the hand is a small star with
+  needles, not a ball of light. The Big Light's camera stands well to the side (`beam` in cam.js); the beam widens on its way, lights the sea it
+  runs over (`along`) and boils it where it goes in. The last blow against the Breakwater is seen from beside the hero (`BW.fromSide`): the beam is locked on the lamp by then.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands.
 * **Lamps in the mine throw shadows** on Medium and High (`R.lampShadow`), one lamp at a time, because each means drawing the rock in its beam once more. In
   chapter 2 it is the Kettle's own. In chapter 1 it is the lamp of whichever guard is nearest (`SR.Guard.lamp`), so when he looks at Kit, Kit is lit and
@@ -186,6 +196,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it
   (`rag.js`, `splat` in foes.js). Men out cold are cleared away once nobody is looking. They change to simpler or finer bodies with distance like
   everybody else.
+* **A tip never lies over the goal** (`clear` in hud.js): it moves down as far as a goal of three lines needs.
 * **The flight that opens a new game** can be flown again: Chapters, "Before the storm" (`SR.Menu.fresh`); "Start again" begins with it.
 * **Paint** (`S.LIVERY` in suit.js, the Paint page in menu.js): Lifeboat for finishing chapter 4, Deep Water for chapter 5, Night Boat for 6
   patrol lamps, Salvage for 15.

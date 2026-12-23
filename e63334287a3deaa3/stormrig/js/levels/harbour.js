@@ -287,7 +287,7 @@
         if (call <= 0 && B.run) { call = M.rnd(2.6, 4.2) / SR.diff().acc; snd('stormCall', { vol: .4, rate: 1.5 }); var t = 1.25; strikes.call(P.cpos.x + P.v.x * t, P.cpos.z + P.v.z * t, { t: t }); strikes.call(P.cpos.x + P.v.x * (t + .5) + M.rnd(-22, 22), P.cpos.z + P.v.z * (t + .5) + M.rnd(-22, 22), { t: t, after: .3 }); B.at(0, 9.6, 3.7, P0); F.bolt(P0, P1.set(P0.x + M.rnd(-20, 20), 240, P0.z + M.rnd(-20, 20)), { w: .5, life: .26, fork: 3, k: 1.3 }); }
         if (fi < fall.length && B.d > fall[fi][0]) { rockfall(fall[fi][1], fall[fi][2]); fi++; } K.marks(wisps, 130);
         // more than 400 m ahead, and she is gone
-        var gap = P.cpos.distanceTo(B.p), g = SR.Hud.marks.goal; if (g) { g.label = gap > 230 ? 'Getting away' : 'The false light'; g.col = gap > 230 ? '#ff5a3c' : null; } away = gap > 400 && B.run && !P.dead ? away + dt : 0; if (away > 1.2) { gone(); return false; } return B.stopped || B.broke;
+        var gap = P.cpos.distanceTo(B.p), g = SR.Hud.marks.goal; if (g) { g.label = gap > 230 ? 'Getting away' : null; g.col = gap > 230 ? '#ff5a3c' : null; } away = gap > 400 && B.run && !P.dead ? away + dt : 0; if (away > 1.2) { gone(); return false; } return B.stopped || B.broke;
       };
       more = null; SR.Hud.boss(null); K.unmark(); heat(0);
       if (boat.broke) {
