@@ -14,6 +14,8 @@ Needs Python with numpy, scipy, Pillow, OpenCV and MediaPipe, plus the MakeHuman
 
 Looked at side by side: Rocketbox as it comes has good bodies and cloth but faceted, waxy heads with strips for hair; ready MakeHuman hair looks like a wig. Rocketbox bodies with fitted photographic heads came out clearly ahead at 1.5 m, for about 0.8 MB a person. Whole MakeHuman bodies were not tried on the turntable.
 
+What to do next is in `NEXT.md`.
+
 ## The crowd
 
 `who.py` has three lists: the cast, `NY` (44 New Yorkers) and `FORCE` (City Patrol, the Bastion's guards, robbers). The last two are
