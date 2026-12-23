@@ -186,7 +186,7 @@
     clothes: [0.12, 0.2, [['srack0', 0.25, 1.7, 0.8]]], shoes: [0.12, 0.3, []], jewelry: [0.12, 0.3, []], optician: [0.2, 0.55, []], books: [0.35, 0.35, [['sbooks', 0.75, 1.6, 0.65, 1]]], toys: [0.3, 0.3, []], souvenir: [0.4, 0.25, [['srack2', 0.85, 1.7, 0.8], ['scards', 0.8, 0.8, 0.8], ['scases', 0.35, 1.8, 0.6]]], electronics: [0.1, 0.2, []], furniture: [0.1, 0.15, []], fabric: [0.15, 0.3, [['sbolts', 0.75, 1.6, 0.7, 1]]], wholesale: [0.25, 0.15, [['sboxes0', 0.45, 1.5, 0.6], ['srack0', 0.25, 1.7, 0.8]]],
     supply: [0.15, 0.2, [['sboxes1', 0.4, 1.5, 0.6]]], tattoo: [0.1, 0.6, [['seasel1', 0.15, 0.8, 0.5]]], smoke: [0.3, 0.3, []], pets: [0.3, 0.35, []], leather: [0.4, 0.3, [['srack1', 0.85, 1.7, 0.8, 1], ['scases', 0.3, 1.8, 0.6]]], music: [0.1, 0.4, []], antiques: [0.25, 0.3, []], dollar: [0.35, 0.1, [['sboxes1', 0.5, 1.5, 0.6], ['sbrooms', 0.4, 1.4, 0.7], ['scases', 0.4, 1.8, 0.6]]], herbs: [0.25, 0.2, [['sboxes0', 0.7, 1.5, 0.6]]], vintage: [0.2, 0.35, [['srack0', 0.7, 1.7, 0.8]]], theatre: [0, 0.2, [['sropes', 0.8, 2.2, 3.1]]], hotel: [0, 0.3, [['shedge', 0.6, 1.3, 0.5]]], cosmetics: [0, 0.2, []], lighting: [0.1, 0.3, []], garage: [0, 0.75, []], sports: [0.1, 0.3, []], gym: [0, 0.3, []], clinic: [0.1, 0.2, []], school: [0.1, 0, []]
   };
-  var CANVAS = [[20, 60, 38], [110, 22, 26], [24, 34, 70], [28, 28, 30], [96, 74, 44], [70, 20, 34], [44, 66, 62], [150, 140, 120]], CHINA = { ct: 1 }, CHEAP = { can: 1, ct: 1, les: 1, har: 1, bow: 1, garment: 1, '34': 1 };
+  var CANVAS = [[20, 60, 38], [110, 22, 26], [24, 34, 70], [28, 28, 30], [96, 74, 44], [70, 20, 34], [44, 66, 62], [150, 140, 120]], CHINA = { ct: 1 }, CHEAP = { can: 1, ct: 1, les: 1, har: 1, bow: 1, garment: 1, '34': 1, whole: 1 };
   // what Canal Street sells on the sidewalk, in front of nearly anything
   var CANAL = [['sstall0', 0.5, 1.3, 0.95], ['sstall2', 0.5, 1.3, 0.95], ['sstall1', 0.6, 1.3, 0.95], ['scases', 0.3, 1.8, 0.6], ['srack2', 0.3, 1.7, 0.8]], STALLS = { souvenir: 1, electronics: 1, phone: 1, jewelry: 1, leather: 1, clothes: 1, shoes: 1, wholesale: 1, dollar: 1, cosmetics: 1, supply: 1, smoke: 1, sweets: 1, books: 1, toys: 1, optician: 1, hardware: 1, lighting: 1, furniture: 1 }, NIGHT = { tsq: 1, hk: 1 }, LIT = { bar: 1, diner: 1, pizza: 1, rest: 1, smoke: 1, theatre: 1, hotel: 1, deli: 1, fast: 1, garage: 1 };
   var hand = null;   // signs by kind, taken from the shops that have them: hand[kind][area] = [[sign, colours ...]]
@@ -198,7 +198,7 @@
     var h = S.head(), l = h.ups[kind]; if (!l) { l = hand[kind] && (hand[kind][area] || hand[kind]['*']); return l ? l[Math.floor(d * l.length)] : null; }
     var id = l[Math.floor(d * l.length)], g = h.signs[id], c = g[2].map(S.hex); return { s: id, style: S.STYLE[g[1]], small: g[4], ground: c[0], ink: c[1], second: c[2] || c[1], hours: kind === 'karaoke' ? [14, 28] : [9, 20] };
   }
-  var WORDS = { tsq: 0.5, hk: 0.3, j47: 0.55, '34': 0.35, garment: 0.15, stm: 0 };
+  var WORDS = { tsq: 0.5, hk: 0.3, j47: 0.55, '34': 0.35, garment: 0.15, whole: 0.3, stm: 0 };
   var TALL = null, ALIAS = { cafe: 'coffee', deli: 'bodega', shoes: 'shoes', super: 'supermarket', roast: 'roastmeat', rest: 'italian', gourmet: 'steak' };
   function pk(c) { return c[0] + c[1] * 256 + c[2] * 65536; }
 
