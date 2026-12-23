@@ -225,6 +225,7 @@
   function hillside(at, x0, z0, y0, yRef) {
     var mx = at.x - x0, mz = at.z - z0, run = Math.hypot(mx, mz); if (run < 1e-4) return 0;
     if ((W.ground(at.x, at.z, yRef, 0.5).y - y0) / run <= 0.7) return 0;
+    if (W.ground(at.x + mx / run * 0.6, at.z + mz / run * 0.6, yRef, 0.5).y - y0 < 0.25) return 0;   // a kerb: it has levelled off 0.6 m further on
     var e = 0.7, gx = W.terrainH(at.x + e, at.z) - W.terrainH(at.x - e, at.z), gz = W.terrainH(at.x, at.z + e) - W.terrainH(at.x, at.z - e), gl = Math.hypot(gx, gz);
     if (gl < 0.1) { at.x = x0; at.z = z0; return 1; }
     gx /= gl; gz /= gl; _w.x = -gx; _w.z = -gz; var into = mx * gx + mz * gz; if (into <= 0) return 0;
