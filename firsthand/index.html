@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-look="project">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While FH_PREVIEW is true this page is private: it opens only in a browser that holds the preview flag
+   (sessionStorage or localStorage 'firsthand:preview' = '1', set by the Firsthand card and the College tab on the admin
+   page), or on localhost. Anyone else is sent to Productivity. To open it to everyone, follow "Before it goes live" on
+   the College tab (also in README, `firsthand/`). Page-only gating: it is not security, so nothing private goes in
+   content.js until then. */
+window.FH_PREVIEW = true;
+(function () {
+  if (!window.FH_PREVIEW) return;
+  var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  try { ok = ok || sessionStorage.getItem('firsthand:preview') === '1' || localStorage.getItem('firsthand:preview') === '1'; } catch (e) {}
+  if (ok) return;
+  location.replace('/productivity/');
+  document.write('<style>body>*{display:none!important}</style>');
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Firsthand: two college applications, explained by the people who wrote them</title>
+<meta name="description" content="Two college applications, to UChicago and Princeton, with every essay marked up by the person who wrote it: what worked, what they'd change, and a place to ask about yours.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css"> <!-- the home page's look, on charcoal grey (see README) -->
+<style>
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Each application in its school's colour: maroon for UChicago, orange for Princeton. --tint for text and lines on the
+   page, --fill (with --on) for solid chips, --hi for the highlighter on the essay's paper. */
+.nico{--tint:#EE8A8A;--fill:#8E1B1B;--on:#fff;--hi:rgba(160,20,20,.17);--hi2:rgba(160,20,20,.36)}
+.arjun{--tint:#F58025;--fill:#E77500;--on:#160B00;--hi:rgba(231,117,0,.27);--hi2:rgba(231,117,0,.52)}
+:root[data-theme="light"] .nico{--tint:#8B1010}
+:root[data-theme="light"] .arjun{--tint:#A84C00}
+:root{--paper:#E9EAE6;--paper-ink:#17191C;--paper-2:#4A4E54;--serif:Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif}
+:root[data-theme="light"]{--paper:#FFFFFF}
+main{display:block}
+section{padding-top:64px;scroll-margin-top:8px}
+section>h2{margin-bottom:10px}
+.lede{max-width:62ch;margin:0 0 26px;color:var(--ink-2)}
+
+/* preview bar: never shown to visitors */
+.pvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0 0;padding:12px 16px;border:1px dashed var(--ink-3);border-radius:14px;font-size:14px;color:var(--ink-2)}
+.pvbar b{color:var(--ink);font-weight:600}
+.pvbar span{flex:1 1 320px}
+.pvbar label{display:inline-flex;align-items:center;gap:8px;min-height:32px;color:var(--ink);cursor:pointer}
+.pvbar input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.tag{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;border:1px dashed var(--ink-3);color:var(--ink-2);vertical-align:middle;white-space:nowrap}
+
+/* the two applications */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 8px}
+.pick button{font:inherit;text-align:left;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;cursor:pointer;display:grid;gap:6px;min-width:0;transition:border-color .16s,background-color .16s}
+.pick button:hover{border-color:var(--ink-3)}
+.pick button[aria-selected="true"]{border-color:var(--tint);background:linear-gradient(180deg,color-mix(in srgb,var(--fill) 20%,var(--panel)),var(--panel));color:var(--ink)}
+.pick b{font:600 clamp(19px,2.3vw,27px)/1.12 var(--head);letter-spacing:-.025em;color:var(--ink);overflow-wrap:anywhere}
+.pick .w{font:600 13.5px/1.3 var(--body);color:var(--tint)}
+.pick small{font-size:14px;line-height:1.4}
+
+.jump{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:10px 16px;background:color-mix(in srgb,var(--ground) 92%,transparent);backdrop-filter:blur(8px)}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;font-size:14px;font-weight:500;text-decoration:none;color:var(--ink-2);padding:8px 12px;border-radius:9px}
+.jump a:hover{color:var(--ink);background:var(--panel-2)}
+.jump a[aria-current]{color:var(--ink);background:var(--panel-2)}
+
+.block{padding-top:44px;scroll-margin-top:44px}
+.block>h3,.essay>header h3{font:600 clamp(21px,2.2vw,27px)/1.15 var(--head);letter-spacing:-.025em;margin:0}
+.block>h3{margin-bottom:14px}
+.block>h3 .tag,.essay>header h3 .tag{margin-left:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 28px;margin:0}
+.facts div{border-top:1px solid var(--line);padding:12px 0 14px;min-width:0}
+.facts dt{font-size:13px;color:var(--ink-2)}
+.facts dd{margin:3px 0 0;font-weight:600;overflow-wrap:anywhere}
+.facts dd.todo{font-weight:400;color:var(--ink-3)}
+.line{margin:26px 0 0;max-width:24ch;font:600 clamp(26px,3.6vw,44px)/1.1 var(--head);letter-spacing:-.03em;text-wrap:balance}
+.line-n{margin:0;font-size:14px;color:var(--ink-2)}
+
+.acts-l{list-style:none;margin:0;padding:0}
+.acts-l li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4px 36px;padding:18px 0;border-top:1px solid var(--line)}
+.acts-l b{font-weight:600}
+.acts-l .o{color:var(--ink-2)}
+.acts-l p{margin:4px 0 0;max-width:62ch}
+.acts-l .t{font:500 12.5px/1.4 var(--mono);color:var(--ink-3);margin-top:6px}
+.acts-l .y{margin:0;padding-left:14px;border-left:2px solid var(--tint);color:var(--ink-2);font-size:15px;align-self:start}
+.hon{margin:0;padding-left:20px}
+.hon li{margin:0 0 6px}
+.hon li::marker{color:var(--tint)}
+
+/* an essay: the student's words on paper, the notes beside it (wide) or after the paragraph they're about (narrow) */
+.essay{padding-top:52px;scroll-margin-top:36px}
+.essay>header{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px}
+.essay>header div{flex:1 1 380px;min-width:0}
+.essay>header p{margin:6px 0 0;color:var(--ink-2);max-width:62ch}
+.essay .len{font:500 13px/1.4 var(--mono);color:var(--ink-2);white-space:nowrap}
+.tog{font:500 13.5px/1.2 var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-height:36px;cursor:pointer}
+.tog:hover{border-color:var(--ink-3)}
+.sheet{position:relative}
+.paper{background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:clamp(22px,4vw,46px) clamp(18px,4vw,52px);font:18px/1.72 var(--serif);box-shadow:0 18px 40px -28px rgba(0,0,0,.8)}
+:root[data-theme="light"] .paper{box-shadow:0 0 0 1px var(--line),0 18px 40px -30px rgba(16,18,20,.4)}
+.paper p{margin:0 auto 1em;max-width:62ch;overflow-wrap:break-word}
+.paper p:last-of-type{margin-bottom:0}
+.paper mark{color:inherit;background:var(--hi);border-radius:3px;padding:.1em .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .15s}
+.paper mark.on{background:var(--hi2)}
+.paper .m1{padding-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.paper .m1+.nw mark{padding-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.mk{font:600 11px/1 var(--mono);color:var(--on);background:var(--fill);border:0;border-radius:999px;min-width:19px;height:19px;padding:0 5px;margin:0 2px 0 4px;vertical-align:.22em;cursor:pointer;position:relative}
+.nw{white-space:nowrap}
+.mk::after{content:"";position:absolute;inset:-9px}
+.nt{font:15px/1.5 var(--body)}
+.nt b{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px}
+.nt i{flex:none;font:600 11px/19px var(--mono);min-width:19px;height:19px;padding:0 5px;text-align:center;border-radius:999px;background:var(--fill);color:var(--on)}
+.nt span{display:block;margin-top:3px}
+.nt q{display:block;font:italic 15px/1.45 var(--serif);margin:4px 0 2px}
+.off .nt,.off .mk{display:none}
+.off .paper mark{background:none}
+.off.sheet{padding-right:0!important;min-height:0!important}
+@media (min-width:1000px){
+  .sheet{padding-right:392px}
+  .nt{position:absolute;right:0;width:360px;padding:0 0 0 14px;border-left:2px solid var(--line);color:var(--ink-2);transition:border-color .15s}
+  .nt b{color:var(--ink)}
+  .nt.on{border-color:var(--tint)}
+  .nt.fix{border-left-style:dashed}
+}
+@media (max-width:999.98px){
+  .nt{margin:-.35em 0 1.1em;padding:10px 14px;border-left:3px solid var(--fill);background:rgba(23,25,28,.065);border-radius:0 8px 8px 0;color:var(--paper-ink)}
+  .nt.fix{border-left-style:dashed}
+  .paper .nt:last-child{margin-bottom:0}
+}
+.after{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 32px;margin:22px 0 0}
+.after div{min-width:0}
+.after h4{font:600 15px/1.3 var(--body);margin:0 0 4px}
+.after p{margin:0;color:var(--ink-2);max-width:58ch;white-space:pre-line}
+.slot{border:1px dashed var(--ink-3);border-radius:14px;padding:16px 20px;color:var(--ink-2)}
+
+.good{list-style:none;margin:0;padding:0;counter-reset:g}
+.good li{counter-increment:g;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr);gap:8px 40px;padding:24px 0;border-top:1px solid var(--line)}
+.good h4{font:600 clamp(19px,2vw,24px)/1.18 var(--head);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.good p{margin:0;max-width:62ch;white-space:pre-line}
+.good .ev{margin-top:10px;font-size:14.5px}
+.good .ev a{color:var(--tint);text-underline-offset:3px}
+.try{margin-top:12px!important;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.try b{display:block;font-size:13.5px;color:var(--tint);font-weight:600;margin-bottom:2px}
+
+/* side by side */
+.cmp{width:100%;border-collapse:collapse;font-size:16px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:14px 22px 14px 0;border-top:1px solid var(--line)}
+.cmp thead th{font:600 20px/1.2 var(--head);letter-spacing:-.02em;border:0;color:var(--tint)}
+.cmp tbody th{width:22%;font-weight:600;font-size:15px}
+.cmp td{width:39%}
+.src{margin:16px 0 0;font-size:14px;color:var(--ink-2)}
+.src a{text-underline-offset:3px}
+@media (max-width:700px){
+  .pick{gap:10px}.pick button{padding:14px;border-radius:14px}.pick small{font-size:13px}
+  .cmp thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto!important}
+  .cmp tr{border-top:1px solid var(--line);padding:14px 0}
+  .cmp th,.cmp td{border:0;padding:0 0 6px}
+  .cmp td::before{content:attr(data-s);display:block;font-weight:600;font-size:13.5px;color:var(--tint)}
+  .acts-l li,.good li{grid-template-columns:minmax(0,1fr)}
+  .acts-l .y{margin-top:8px}
+}
+
+/* questions */
+.qg{margin:0 0 26px}
+.qg h3{font:600 15px/1.3 var(--body);color:var(--ink-2);margin:0 0 6px}
+.q{border-top:1px solid var(--line)}
+.qg .q:last-child{border-bottom:1px solid var(--line)}
+.q summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:16px;padding:16px 0;font:600 clamp(17px,1.7vw,20px)/1.3 var(--head);letter-spacing:-.015em}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:"+";margin-left:auto;font:400 24px/1 var(--body);color:var(--ink-3);transition:transform .18s}
+.q[open] summary::after{transform:rotate(45deg)}
+.q .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 36px;padding:2px 0 24px}
+.q h4{font-weight:600;font-size:14px;margin:0 0 4px;color:var(--tint,var(--ink-2))}
+.q p{margin:0;max-width:60ch;white-space:pre-line}
+.q .none{color:var(--ink-3)}
+.q .lk{margin-top:8px;font-size:14px}
+
+/* the form (the Contact page's, with two kinds of message) */
+.ask{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px 56px;align-items:start}
+@media (max-width:900px){.ask{grid-template-columns:minmax(0,1fr)}}
+.cf{display:grid;gap:18px;min-width:0}
+.cf fieldset{border:0;margin:0;padding:0;min-width:0}
+.cf legend,.cf label.f{font-weight:600;font-size:15px}
+.cf legend{padding:0;margin:0 0 8px}
+.cf label.f{display:grid;gap:6px;min-width:0;align-content:start}
+.cf small{font-weight:400;color:var(--ink-2);font-size:14px}
+.cf input:not([type=radio]):not([type=checkbox]),.cf select,.cf textarea{font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0;min-height:48px}
+.cf textarea{min-height:96px;resize:vertical;line-height:1.55}
+.cf #ak-text{min-height:240px;font-family:var(--serif)}
+.cf :is(input,select,textarea):focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.cf .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:560px){.cf .row{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;display:flex;align-items:center;min-height:46px;padding:9px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;font-weight:500}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.seg label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.seg.big label{flex:1 1 200px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.cf .cnt{font-weight:400;font-size:13px;color:var(--ink-2);justify-self:end;font-variant-numeric:tabular-nums}
+.cf .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.cf .btn{font:inherit;font-weight:600;cursor:pointer}
+.cf .btn[disabled]{opacity:.6;cursor:default}
+.cf-msg{margin:0;flex:1 1 260px;font-size:14px;color:var(--ink-2)}
+.cf-msg.err{color:var(--down)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.know{font-size:15px;color:var(--ink-2)}
+.know h3{font:600 17px/1.3 var(--head);color:var(--ink);margin:0 0 8px}
+.know ul{margin:0 0 20px;padding-left:18px}
+.know li{margin:0 0 8px}
+.done{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:22px 24px}
+.done h3{font:600 22px/1.2 var(--head);margin:0 0 6px}
+.done p{margin:0 0 16px;color:var(--ink-2)}
+.done .btn{font:inherit;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.pick button,.nt,.paper mark,.q summary::after{transition:none}}
+@media print{.topbar,.jump,.pvbar,#ask,footer,.tog{display:none!important}}
+</style>
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="wordmark" href="../">ASCoding</a>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../projects/">Web Development Projects</a><a href="../productivity/">Productivity</a><a href="../engineering/">Engineering Projects</a><a href="../marketplace/">Marketplace</a></nav>
+  </div>
+  <div class="pvbar" id="pvbar" hidden>
+    <span id="pvmsg"></span>
+    <label><input type="checkbox" id="pvs"> Fill the gaps with sample text</label>
+  </div>
+  <header>
+    <p class="crumbs"><a href="../productivity/">Productivity</a> / Firsthand</p>
+    <h1>Firsthand</h1>
+    <p class="intro">Two college applications, to UChicago and Princeton, with every essay marked up by the person who wrote it. See what worked, what they’d change, and ask about yours.</p>
+  </header>
+  <main>
+    <section id="applications" aria-labelledby="h-app">
+      <h2 id="h-app">The applications</h2>
+      <p class="lede">Hide the notes and read an essay once on its own, then bring them back. Don’t copy these. Look at the choices, then make your own.</p>
+      <div class="pick" id="pick" role="tablist" aria-label="Applications"></div>
+      <div id="panels"></div>
+    </section>
+
+    <section id="compare" aria-labelledby="h-cmp">
+      <h2 id="h-cmp">Two schools, two different jobs</h2>
+      <p class="lede">The same person would have to write differently for each. This is what they ask for on top of the Common App.</p>
+      <table class="cmp">
+        <thead><tr><th><span class="sr">What</span></th><th class="nico" scope="col">UChicago</th><th class="arjun" scope="col">Princeton</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Essays</th><td class="nico" data-s="UChicago">Two: why UChicago, and one extended essay on a playful question</td><td class="arjun" data-s="Princeton">Three longer ones and three short answers</td></tr>
+          <tr><th scope="row">Length</th><td class="nico" data-s="UChicago">No word limit given</td><td class="arjun" data-s="Princeton">250, 400 to 500, and 250 words, then 50 words each</td></tr>
+          <tr><th scope="row">So the hard part is</th><td class="nico" data-s="UChicago">Holding someone’s attention for a page or two with nothing telling you to stop</td><td class="arjun" data-s="Princeton">Making six small pieces add up to one person without repeating yourself</td></tr>
+          <tr><th scope="row">Also asks for</th><td class="nico" data-s="UChicago">Two teacher evaluations. A short video profile is recommended, not required</td><td class="arjun" data-s="Princeton">A graded paper, best from English, history or social studies in your last three years</td></tr>
+          <tr><th scope="row">Early options</th><td class="nico" data-s="UChicago">Early action, or early decision in two rounds (binding)</td><td class="arjun" data-s="Princeton">Single-choice early action (not binding)</td></tr>
+          <tr><th scope="row">Test scores</th><td class="nico" data-s="UChicago">Its No Harm policy only uses a score if it helps you</td><td class="arjun" data-s="Princeton">Optional for fall 2027 entry, required from the cycle after</td></tr>
+        </tbody>
+      </table>
+      <p class="src">Checked on both schools’ sites in December 2026, for students starting in fall 2027. Rules change, so check again before you apply: <a href="https://collegeadmissions.uchicago.edu/apply" rel="noopener">UChicago</a>, <a href="https://admission.princeton.edu/apply" rel="noopener">Princeton</a>.</p>
+    </section>
+
+    <section id="questions" aria-labelledby="h-qa">
+      <h2 id="h-qa">Common questions</h2>
+      <p class="lede">The basics are facts you can check. Beside them is what each of us would tell a friend.</p>
+      <div id="qa"></div>
+    </section>
+
+    <section id="ask" aria-labelledby="h-ask">
+      <h2 id="h-ask">Ask us about yours</h2>
+      <p class="lede">Paste something you’re working on, or ask a question. One of us reads it and writes back.</p>
+      <div class="ask">
+        <form class="cf" id="ak" novalidate>
+          <fieldset><legend>What do you need?</legend>
+            <div class="seg big">
+              <label><input type="radio" name="type" value="help" checked>Help with my application</label>
+              <label><input type="radio" name="type" value="question">An answer to a question</label>
+            </div>
+          </fieldset>
+          <fieldset><legend>Who should read it?</legend>
+            <div class="seg" id="ak-who"></div>
+          </fieldset>
+          <div class="row" data-for="help">
+            <label class="f">What is it?
+              <select name="part">
+                <option value="personal">Personal statement</option>
+                <option value="supplement">School essay</option>
+                <option value="short">Short answers</option>
+                <option value="activities">Activities list</option>
+                <option value="list">School list or plan</option>
+                <option value="other">Something else</option>
+              </select>
+            </label>
+            <label class="f"><span>When is it due? <small>(optional)</small></span><input type="date" name="due"></label>
+          </div>
+          <label class="f" data-for="help"><span>Which school, and what does it ask? <small>(optional)</small></span><input name="school" maxlength="160" placeholder="Rice, a community you belong to, 500 words"></label>
+          <label class="f" data-for="help" for="ak-text">Paste it here
+            <textarea id="ak-text" name="text" maxlength="6000"></textarea>
+            <span class="cnt" id="ak-cnt" aria-hidden="true"></span>
+          </label>
+          <label class="f" for="ak-q"><span id="ak-ql">What would you like to know about it?</span>
+            <textarea id="ak-q" name="q" maxlength="600"></textarea>
+          </label>
+          <div class="row">
+            <label class="f"><span>First name <small>(optional)</small></span><input name="name" maxlength="40" autocomplete="given-name"></label>
+            <label class="f"><span>Email <small id="ak-eo">(so we can write back)</small></span><input name="contact" type="email" maxlength="80" autocomplete="email" inputmode="email"></label>
+          </div>
+          <label class="ck" data-for="question"><input type="checkbox" name="ok">You can put my question on this page, without my name.</label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="go">
+            <button type="submit" class="btn primary" id="ak-send">Send it</button>
+            <p class="cf-msg" id="ak-msg" role="status" aria-live="polite">It’s encrypted, so only the site’s admins can open it.</p>
+          </div>
+        </form>
+        <div class="done" id="ak-done" tabindex="-1" hidden>
+          <h3>Got it</h3><p id="ak-dmsg"></p>
+          <button type="button" class="btn" id="ak-again">Send another</button>
+        </div>
+        <div class="know">
+          <h3>What you’ll get back</h3>
+          <ul>
+            <li>What’s working, what isn’t, and one or two things to try. We’ll be straight with you, because polite feedback doesn’t help.</li>
+            <li>Not a rewrite. The essay has to stay yours.</li>
+            <li>It can take a few days: we have school too. If yours is due tomorrow, ask a teacher or counselor first.</li>
+          </ul>
+          <h3>Before you send</h3>
+          <ul>
+            <li>Take out your last name, address, ID numbers and anything private about someone else.</li>
+            <li>We’re two students, not admissions officers. One application each can’t tell you what a school wants.</li>
+            <li>It’s encrypted in your browser before it’s sent. We don’t share it, and a question only goes on this page if you tick the box. See the <a href="../privacy.html">privacy policy</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
+</div>
+<script src="kit.js"></script>
+<script src="content.js"></script>
+<script src="page.js"></script>
+<script src="/analytics/tracker.js" data-site="firsthand" defer></script>
+<script src="/account/account.js" defer></script>
+</body>
+</html>
