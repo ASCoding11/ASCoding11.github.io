@@ -13,6 +13,20 @@
   function milk(mm) { if (mm.milk) return; K.use(mm, 'milk', K.spot('deli.counter', SHOP, 2, 5.5), 'Buy milk', 0, function () { mm.milk = true; T.set('milk'); RP.Cash.add(-2, 'milk'); K.bark('milk'); }); }
   function hurt(mm, v) { if (v) mm.worst = Math.min(mm.worst, v.hp == null ? 100 : v.hp / (v.maxHp || 100) * 100); }
   function hide(mm, id) { var v = mm.cars[id]; if (v) { K.halt(v); hurt(mm, v); if (K.in(v)) RP.Vehicles.exit(RP.G.player); RP.Vehicles.remove(v); delete mm.cars[id]; } }
+  // An armored van is the only thing on wheels that people run after to give it money: a bank on the way takes it for its own. Stop and sign, or don't
+  function bank(mm, dt) {
+    var v = mm.cars.armour, c = mm.men.clerk, d; if (!K.in(v) || mm.bankOver && !mm.banked) return;
+    if (mm.banked) { if (!mm.counted && K.heat() === 0 && (mm.bankT += dt) > 22 && !T.busy()) { mm.counted = true; K.say(mm, 'bankafter', { do: { counted: function () { K.wanted({ level: 1, car: { kind: 'van', color: GREY } }); } } }); } return; }
+    if (!c) {
+      mm.bankT = (mm.bankT || 0) + (K.heat() === 0 && K.speed() > 3 && mm.said.got ? dt : 0); if (mm.bankT < 50 || T.busy()) return; mm.bankT = 40; var p = K.ahead(K.curb('garage'), 330); if (!p) return;
+      mm.bank = p; mm.bankT = 0; var s = Math.sin(p.yaw), k = Math.cos(p.yaw); c = K.person(mm, 'clerk', { x: p.x - k * 4.2, y: p.y, z: p.z + s * 4.2, yaw: p.yaw + Math.PI / 2 }); K.mark(mm, 'bank', p, 'A man with four bags'); K.say(mm, 'bank1'); return;
+    }
+    d = K.to(mm.bank); if (d < (mm.bankD || 1e9)) mm.bankD = d;
+    if (!mm.bankAsk && d < 13 && K.speed() < 1.5 && !T.busy()) {
+      mm.bankAsk = true; K.unmark(mm, 'bank'); K.lock(true); K.halt(v); K.face(c);
+      K.say(mm, 'bank2', { do: { signed: function () { mm.banked = true; mm.bankT = 0; } }, then: function () { K.lock(false); v.ctl = null; mm.bankOver = true; } });
+    } else if (!mm.bankAsk && d > mm.bankD + 70) { mm.bankOver = true; K.unmark(mm, 'bank'); K.say(mm, 'bankpast'); }
+  }
   function stash(id, text, o) {
     return { id: 'hide-' + id, text: text, sub: o.sub, checkpoint: true, at: function () { var c = o.to(); return { x: c.x, z: c.z, r: 8 }; }, enter: o.enter,
       check: function (mm, dt) { var v = mm.cars[id]; if (o.on) o.on(mm, dt); if (!(K.in(v) && K.near(o.to(), 9) && K.speed() < 3 && K.heat() === 0)) return false; if (o.done && !o.done(mm)) return false; K.fade(function () { hide(mm, id); }); return true; },
@@ -20,7 +34,7 @@
   }
 
   K.mission({
-    id: 'shopping-list', num: 6, title: 'Shopping List', kind: 'story', who: 'jonah', giver: 'nell', at: 'diner', needs: ['golden-gull'], pay: 1500,
+    id: 'shopping-list', num: 6, title: 'Shopping List', kind: 'story', who: 'jonah', giver: 'nell', at: 'diner', needs: ['golden-gull'], pay: 1500, reward: function (mm) { return 1500 + (mm.banked ? 1800 : 0); },
     blurb: 'Walter left a list. A taxi, something armored, a garbage truck, and milk. It is either a robbery or a very odd Tuesday.',
     setup: function (mm) { K.be('jonah'); mm.worst = 100; mm.force = false; },
     steps: [
@@ -64,7 +78,7 @@
         fail: function (mm) { return mm.cars.armour && mm.cars.armour.dead ? 'Armored, but not enough' : null; } },
       stash('armour', "Take it to Odell's garage", { to: function () { return K.curb('garage'); }, lost: 'Armored, but not enough',
         enter: function (mm) { var v = K.car(mm, 'armour', 'armouredVan', yard('van'), GREY); if (mm.retry) { K.be('mara'); K.sit(v); } K.halt(v); T.hush(); K.say(mm, 'got'); if (!mm.ordered && !mm.retry) K.wanted({ level: 1, car: { kind: 'van', color: GREY } }); },
-        on: function (mm, dt) { if (K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 16, mm.said.home3 ? 'home4' : mm.said.home2 ? 'home3' : mm.said.home1 ? 'home2' : 'home1'); } }),
+        on: function (mm, dt) { bank(mm, dt); if (K.heat() === 0 && K.speed() > 3 && !(mm.bank && !mm.bankOver)) K.fill(mm, dt, mm.said.home1 ? 32 : 16, mm.said.home3 ? 'home4' : mm.said.home2 ? 'home3' : mm.said.home1 ? 'home2' : 'home1'); } }),
 
       { id: 'end', text: '',
         enter: function (mm) { K.fade(function () { K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; } }); },

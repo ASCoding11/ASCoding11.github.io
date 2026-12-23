@@ -17,6 +17,7 @@ await ev(async () => {
     const c = RP.R.camera, v = g ? g.actor.chest(new THREE.Vector3()).project(c) : null; const off = g ? RP.M.wrap(Math.atan2(g.pos.x - c.position.x, g.pos.z - c.position.z) - RP.Cam.yaw) : 0; hist.push(!v ? [0, 0] : Math.abs(off) > 0.7 ? [off > 0 ? -400 : 400, 0] : [v.x * innerWidth / 2, -v.y * innerHeight / 2]); const o = hist.length > 18 ? hist.shift() : [0, 0], cap = 7; sx = sx * 0.9 + (rnd() - 0.5) * 1.1; sy = sy * 0.9 + (rnd() - 0.5) * 0.9;
     const t = on[1]; if (!t) return; const k = 0.18 * Math.atan(Math.tan(c.fov * Math.PI / 360) / (innerHeight / 2)) * 57.3, dx = Math.max(-cap, Math.min(cap, o[0] * k)), dy = Math.max(-cap, Math.min(cap, o[1] * k)); Z.to(1, t.x + dx + sx, t.y + dy + sy); }; };
 });
+if (!await ev(() => RP.touch)) { ok('start this one with TOUCH=1: without it there are no buttons to press', false); return; }
 const f1 = x => Math.round(x * 100) / 100;
 if (has('look')) {
   const r = await ev(() => { Z.clear(); RP.Player.equip(RP.G.player, 'corsa', true); Z.run(30); const out = { size: [innerWidth, innerHeight], act: {} }, ids = ['tFire', 'tAim', 'tCover', 'tJump', 'tReload', 'tMelee', 'tThrow', 'tStealth'], R = ids.map(i => [i, document.getElementById(i).getBoundingClientRect()]).filter(a => a[1].width); out.min = Math.round(Math.min(...R.map(a => a[1].width))); let over = [];

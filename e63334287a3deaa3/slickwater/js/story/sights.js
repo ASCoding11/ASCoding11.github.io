@@ -1,0 +1,25 @@
+/*
+ * Opinions about New York: whoever you're playing says something about a famous place when you go past it, in a mission or out of one, if it has been
+ * quiet for a while and nobody is after you. Once a place for each of the two, kept in the save ('story'.sights); when all are said they begin again.
+ * The lines, and how to write them: js/story/lines/sights.js.
+ */
+(function () {
+  'use strict';
+  var T = RP.Talk, G = RP.G, QUIET = 13, NEAR = 125, ON_FOOT = 55, all = null, quiet = 0, tick = 0;
+  function said() { var s = RP.part('story', { flags: {} }); return s.sights || (s.sights = {}); }
+  function list() { if (!all) { all = []; for (var k in T.S) { var m = /^sights\/(\w+)-m$/.exec(k); if (m && RP.PLACES[m[1]] && T.S['sights/' + m[1] + '-j']) all.push(m[1]); } } return all; }
+  // a mission's step with sights: false (or the whole mission) wants its silence
+  function hush() { var r = RP.Run && RP.Run.cur || G.mission, st = r && r.def && r.def.steps[r.step]; return !!r && (r.def.sights === false || !!st && st.sights === false); }
+  RP.Story.sights = { list: list, next: function (p) {
+    var w = p.who === 'mara' ? '-m' : '-j', far = p.vehicle ? NEAR : ON_FOOT, S = said(), best = null, bd = far, left = 0; list().forEach(function (n) { if (S[n + w]) return; left++; var o = RP.PLACES[n], d = Math.hypot(o.x - p.pos.x, o.z - p.pos.z); if (d < bd) { bd = d; best = n; } });
+    if (!left) list().forEach(function (n) { delete S[n + w]; }); return best && best + w;
+  } };
+  RP.sys.add('sights', { order: 86,
+    clear: function () { quiet = 0; tick = 0; },
+    step: function (dt) {
+      var p = G.player; if (!p || !p.alive || G.over || G.loading || hush() || T.busy() || T.choice || RP.Story.locked || RP.Alert && RP.Alert.level > 0) { quiet = 0; return; }
+      quiet += dt; if (quiet < QUIET || (tick -= dt) > 0) return; tick = 0.5; if (p.vehicle && Math.abs(p.vehicle.v || 0) < 3) return;
+      if (Math.abs(p.pos.y || 0) > 12) return;                                    // (up a tower they've other things to think about)
+      var k = RP.Story.sights.next(p); if (!k || !T.S['sights/' + k]) return; said()[k] = 1; quiet = 0; T.play('sights/' + k, { prio: 0 });
+    } });
+})();

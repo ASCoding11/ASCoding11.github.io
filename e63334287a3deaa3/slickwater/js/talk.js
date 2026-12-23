@@ -37,7 +37,7 @@
 (function () {
   'use strict';
   var T = RP.Talk = { S: {}, as: {}, run: null, wait: [], heard: {}, last: {}, flags: {}, now: null, hold: 0, t: 0, errors: [], choice: null, voices: {}, bufs: {} };
-  T.NAMES = { buyer: 'Customer', mara: 'Mara', jonah: 'Jonah', odell: 'Odell', nell: 'Nell', dov: 'Dov', fenn: 'Fenn', hale: 'Hale', marlow: 'Marlow', stroud: 'Stroud', walter: 'Walter', pete: 'Pete', cole: 'Cole', philippa: 'Philippa', bestman: 'Best man', guard: 'Guard', clerk: 'Clerk', desk: 'Receptionist', guest: 'Guest', scanner: 'Patrol radio', bastion: 'Bastion radio', officer: 'Officer', gus: 'Gus', boyle: 'Boyle', pike: 'Pike', crew: 'Crew', news: 'News', host: 'Host', fare: 'Passenger', auctioneer: 'Auctioneer', seller: 'Seller', captain: 'Captain', someone: 'Someone' };
+  T.NAMES = { buyer: 'Customer', mara: 'Mara', jonah: 'Jonah', odell: 'Odell', nell: 'Nell', dov: 'Dov', fenn: 'Fenn', hale: 'Hale', marlow: 'Marlow', stroud: 'Stroud', walter: 'Walter', pete: 'Pete', cole: 'Cole', philippa: 'Philippa', bestman: 'Best man', guard: 'Guard', clerk: 'Clerk', desk: 'Receptionist', guest: 'Guest', scanner: 'Patrol radio', bastion: 'Bastion radio', officer: 'Officer', gus: 'Gus', boyle: 'Boyle', pike: 'Pike', crew: 'Crew', news: 'News', host: 'Host', fare: 'Passenger', auctioneer: 'Auctioneer', seller: 'Seller', captain: 'Captain', someone: 'Someone', leonard: 'Leonard', skip: 'Skip', ray: 'Ray', enzo: 'Enzo' };
   var PRIO = { bark: 0, chat: 1, story: 2 }, VIA = { phone: 1, radio: 1, loud: 1, tape: 1 };
   var FAR = 20;                       // m: further than this a person can't be heard; the scene waits for you
   var READ = 15.5, LEAST = 1.15;      // letters a second to read by, and the shortest line, s
@@ -113,7 +113,10 @@
     if (!T.run) T.run = r; else if (r.prio > T.run.prio) { cut(); if (T.run.prio) T.wait.unshift(T.run); else close(T.run); T.run = r; } else { T.wait.push(r); T.wait.sort(function (a, b) { return b.prio - a.prio; }); }
     return r;
   };
-  T.bark = function (name) { var m = RP.G.mission && RP.G.mission.id, k = m && T.S[m + '/' + name] ? m + '/' + name : 'any/' + name; if (!T.S[k]) return null; return T.play(k, { prio: 0 }); };
+  // (the mission's own before anybody's; <name>m is Mara's, when you are her)
+  T.bark = function (name) {
+    var m = RP.G.mission && RP.G.mission.id, her = RP.G.player && RP.G.player.who === 'mara', k = [m && her && m + '/' + name + 'm', m && m + '/' + name, her && 'any/' + name + 'm', 'any/' + name].filter(function (q) { return q && T.S[q]; })[0]; return k ? T.play(k, { prio: 0 }) : null;
+  };
   T.busy = function (min) { return !!(T.run && T.run.prio >= (min || 0)); };
   // the old HUD keeps up to two subtitles: take ours down when the next line comes, or when the talk stops
   function unsub() { var L = RP.HUD && !RP.HUD.line && RP.HUD.subs; if (L && T.shown) L.forEach(function (s) { if (s.text === T.shown) s.t = 0; }); T.shown = ''; }

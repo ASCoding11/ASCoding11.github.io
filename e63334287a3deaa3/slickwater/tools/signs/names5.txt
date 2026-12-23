@@ -1,9 +1,9 @@
 # ---- things
-books|*|Strand Hogg Books|18 MILES-ISH OF BOOKS|b|p|red/white/white
+books|*|Dog-Eared Books|FOUR FLOORS, NO MAP|b|p|red/white/white
 books|*|Overdue Books|NEW & USED|y|p|darkgreen/gold/gold
 books|vil|Three Dead Poets|BOOKS|y|p|black/cream/red
 books|*|Spine & Dandy|BOOKSHOP|j|p|navy/white/white
-books|*|Barnes & Bowery|BOOKSELLERS|y|c|darkgreen/white/white
+books|*|Margin Notes|BOOKSELLERS|y|c|darkgreen/white/white
 books|stm eastv vil|Forbidden Asteroid Comics|COMICS · TOYS · GAMES|u|p|yellow/red/blue
 records|*|Vinyl Countdown|RECORDS|k|n|black/orange/white
 records|vil eastv les stm|Needle & Groove|LPS · 45S|l|p|orange/black/black

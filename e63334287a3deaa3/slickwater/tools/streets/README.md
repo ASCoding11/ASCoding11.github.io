@@ -17,6 +17,8 @@ The cells of the leaf sheet, in order: plane, locust, pear, oak, ginkgo, cherry,
 
 Where the woods of Central Park are, and how thick, is `RP.Park.wood(x, z)` in `js/city/park.js` (`LAWN` and `THICK` list the open lawns and the thickets).
 
+`python3 farlow.py` (numpy, pillow) makes `far.low.webp` out of `far.webp`: run it whenever that one is made anew. The game shows the small pictures (`*.low.webp`) first and fetches the full ones after the title (`P.rest` in `pool.js`).
+
 `python3 subway.py <folder>` (needs numpy, shapely and pyproj) downloads the State's and the City's records and writes `assets/streets/subway.json`; what the numbers mean stands at its top. Raise `?v=` in `js/city/subway.js` when it changes.
 
 What is painted on the road: `node kinds.js <folder>` (reads the ground out of the tiles, 288 MB, not kept in the repo), then `python3 paint.py <folder>` (numpy, shapely, pyproj)
