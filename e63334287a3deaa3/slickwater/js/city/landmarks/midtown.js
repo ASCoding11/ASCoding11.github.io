@@ -55,7 +55,7 @@
     x: 894, z: 66, near: 170, cut: [[894.4, 73.7, 3]],
     shell: function (k) {
       var O = [848.8, 87.1, 875, 93.8, 912.9, 93.8, 939.5, 86.7, 939.5, 57.9, 912.9, 51.2, 875.3, 51.2, 848.8, 57.4], B = [848.8, 5.2, 939.2, 5.2, 939.5, 101.8, 933.5, 101.8, 933.5, 118.3, 854.6, 118.3, 854.6, 101.8, 848.8, 101.8];
-      k.prism(B, 0, 9, 'esbShop', { e: 1 }); k.prism(B, 9, 36.4, 'slab', { t: 1 }); k.cap(B, 36.4, 'gravel'); k.parapet(B, 36.4, 1, 'slabP');
+      k.prism(B, 0, 9, 'esbShop', { e: 1 }); k.prism(B, 9, 36.4, 'slab', { t: 1 }); k.cap(B, 36.4, 'gravel'); k.parapet(B, 36.4, 1, 'slabP'); k.box(892, 34, 76, 32, 36.4, 47.5, 'slabP', { plain: true, top: 'gravel' }); k.box(894, 98, 74, 8, 36.4, 45, 'slabP', { plain: true, top: 'gravel' });
       [[36.4, 96, 'slab'], [96, 103, 'slabGap'], [103, 178, 'slab'], [178, 185, 'slabGap'], [185, 229, 'slab'], [229, 241.7, 'slabGap']].forEach(function (s) { k.prism(O, s[0], s[1], s[2]); }); k.cap(O, 241.7, 'tar'); k.cornice(O, 239, [[0, 0], [0.4, 0.1], [0.4, 2.7], [-0.5, 2.7]], 'slabP');
       k.solid(894, 53, 45, 48, 0, 36.4);
     }
@@ -142,14 +142,14 @@
     x: 662, z: -444.7, near: 230, cut: [[687.6, -445, 3]],
     shell: function (k) {
       k.at(605.4, -444.7, -PI / 2); k.flood = ['#ffeccb', 0.65, 0.3, 0, 100]; var q, i;   // x: along the avenue, z: toward it (so the nave runs back to -115)
-      k.prism([-8.6, -94, 8.6, -94, 8.6, 0, -8.6, 0], 18, 25, 'gothic', { sides: [1, 3], fl: 1 }); k.at(605.4, -444.7, 0); k.gable(0, 101.6, -8.8, 8.8, 25, 34, 'slate', 'gothicP', 0.3);
-      k.prism([0.5, -18.6, 95, -18.6, 95, 18.6, 0.5, 18.6], 0, 14.5, 'gothic', { sides: [0, 2], fl: 1 }); k.quad([10, 14.5, 18.6], [95, 14.5, 18.6], [95, 18.6, 8.6], [10, 18.6, 8.6], 'slate', { plain: true }); k.quad([95, 14.5, -18.6], [10, 14.5, -18.6], [10, 18.6, -8.6], [95, 18.6, -8.6], 'slate', { plain: true });
+      k.prism([-8.6, -94, 8.6, -94, 8.6, 0, -8.6, 0], 21, 34.5, 'gothic', { sides: [1, 3], fl: 1 }); k.at(605.4, -444.7, 0); k.gable(0, 101.6, -8.8, 8.8, 34.5, 44.2, 'slate', 'gothicP', 0.3);
+      k.prism([0.5, -18.6, 95, -18.6, 95, 18.6, 0.5, 18.6], 0, 18.2, 'gothic', { sides: [0, 2], fl: 1 }); k.quad([10, 18.2, 18.6], [95, 18.2, 18.6], [95, 21.2, 8.6], [10, 21.2, 8.6], 'slate', { plain: true }); k.quad([95, 18.2, -18.6], [10, 18.2, -18.6], [10, 21.2, -8.6], [95, 21.2, -8.6], 'slate', { plain: true });
       // the transept, the apse, the Lady chapel
-      k.prism([43, -23.2, 74, -23.2, 74, 22.6, 43, 22.6], 0, 14.5, 'gothicP'); k.prism([49.8, -23.2, 67.2, -23.2, 67.2, 22.6, 49.8, 22.6], 0, 25, 'gothicT', { fl: 1, b: 7 }); k.at(605.4 + 58.5, -445, PI / 2); k.gable(-23, 23.2, -8.7, 8.7, 25, 34, 'slate', 'gothicP'); k.at(605.4, -444.7, 0); k.cap([43, -23.2, 74, -23.2, 74, 22.6, 43, 22.6], 14.5, 'slate');
-      k.prism([95, -18.6, 101.6, -10, 101.6, 10, 95, 18.6], 0, 14.5, 'gothicT', { fl: 1 }); k.cap([95, -18.6, 101.6, -10, 101.6, 10, 95, 18.6], 14.5, 'slate'); k.lathe(101.6, 0, [[8.6, 14.5], [8.6, 25], [0, 34]], 8, 'gothicP', { flat: true }); k.prism([101.6, -5, 114, -5, 117, -2, 117, 2, 114, 5, 101.6, 5], 0, 11, 'gothicT', { fl: 1 }); k.gable(101.6, 115, -5, 5, 11, 17.5, 'slate', 'gothicP');
-      for (i = 0; i < 12; i++) { var x = 14 + i * 7.4; if (x > 40 && x < 76) continue; for (q = -1; q < 2; q += 2) { k.box(x, q * 19.2, 1.1, 1.6, 0, 15.5, 'gothicP'); pinnacle(k, x, q * 19, 17, 0.5, 4.6); } }
+      k.prism([43, -23.2, 74, -23.2, 74, 22.6, 43, 22.6], 0, 18.8, 'gothicP'); k.prism([49.8, -23.2, 67.2, -23.2, 67.2, 22.6, 49.8, 22.6], 0, 34.5, 'gothicT', { fl: 1, b: 7 }); k.at(605.4 + 58.5, -445, PI / 2); k.gable(-23, 23.2, -8.7, 8.7, 34.5, 44, 'slate', 'gothicP'); k.at(605.4, -444.7, 0); k.cap([43, -23.2, 74, -23.2, 74, 22.6, 43, 22.6], 18.8, 'slate');
+      k.prism([95, -18.6, 101.6, -10, 101.6, 10, 95, 18.6], 0, 18.2, 'gothicT', { fl: 1 }); k.cap([95, -18.6, 101.6, -10, 101.6, 10, 95, 18.6], 18.2, 'slate'); k.lathe(101.6, 0, [[8.6, 18.2], [8.6, 34.5]], 8, 'gothicT', { flat: true, win: 4.6 * 8 }); k.lathe(101.6, 0, [[8.9, 34.4], [0, 44.2]], 8, 'slate', { flat: true }); k.prism([101.6, -5, 114, -5, 117, -2, 117, 2, 114, 5, 101.6, 5], 0, 20.5, 'gothicT', { fl: 1 }); k.gable(101.6, 115, -5, 5, 20.5, 28.5, 'slate', 'gothicP');
+      for (i = 0; i < 12; i++) { var x = 14 + i * 7.4; if (x > 40 && x < 76) continue; for (q = -1; q < 2; q += 2) { k.box(x, q * 19.2, 1.1, 1.6, 0, 19, 'gothicP'); pinnacle(k, x, q * 19, 20.5, 0.5, 4.6); } }
       // the west front: gable, rose, and the twin towers with their open spires
-      k.at(605.4, -444.7, -PI / 2); k.face(-7.6, 0.3, 7.6, 0.3, 0, [0, 0, 15.2, 0, 15.2, 25, 7.6, 36, 0, 25], [round(7.6, 20, 4.3, 20), k.arch(7.6, 0.6, 5.2, 6, 10, 4)], 'gothicP', { deep: 1.3, fill: 'stained', noFoot: true });
+      k.at(605.4, -444.7, -PI / 2); k.face(-7.6, 0.3, 7.6, 0.3, 0, [0, 0, 15.2, 0, 15.2, 34.5, 7.6, 45.7, 0, 34.5], [round(7.6, 26.5, 4.3, 20), k.arch(7.6, 0.6, 5.2, 6, 10, 4)], 'gothicP', { deep: 1.3, fill: 'stained', noFoot: true });
       for (q = -1; q < 2; q += 2) {
         var cx = q * 12.9, cz = -5.2; k.prism([cx - 5.2, cz - 5.2, cx + 5.2, cz - 5.2, cx + 5.2, cz + 5.2, cx - 5.2, cz + 5.2], 0, 14.5, 'gothicP'); k.prism([cx - 5.0, cz - 5, cx + 5, cz - 5, cx + 5, cz + 5, cx - 5, cz + 5], 14.5, 32, 'gothicT', { fl: 1, e: 1.6 }); k.prism([cx - 4.8, cz - 4.8, cx + 4.8, cz - 4.8, cx + 4.8, cz + 4.8, cx - 4.8, cz + 4.8], 32, 47, 'gothicT', { fl: 1, e: 2 });
         k.cap([cx - 5, cz - 5, cx + 5, cz - 5, cx + 5, cz + 5, cx - 5, cz + 5], 47, 'gothicS'); [14.5, 32, 46.4].forEach(function (y) { k.cornice([cx - 5, cz - 5, cx + 5, cz - 5, cx + 5, cz + 5, cx - 5, cz + 5], y - 0.5, [[0, 0], [0.4, 0.3], [0.4, 0.8], [0, 1]], 'gothicS'); });
@@ -160,7 +160,7 @@
       // buttresses in steps with pinnacles, at the towers' corners and beside the middle door, and the steep gable over it
       [-7.5, 7.5, -18.1, 18.1].forEach(function (u) { k.box(u, 1.1, 1.7, 2.2, 0, 12.6, 'gothicP'); k.box(u, 0.8, 1.45, 1.6, 12.6, 23.4, 'gothicP'); k.box(u, 0.5, 1.2, 1, 23.4, 32, 'gothicP'); pinnacle(k, u, 1.5, 14.2, 0.5, 4.6); pinnacle(k, u, 1.0, 25, 0.45, 5); });
       [-18.6, 18.6].forEach(function (u) { [-1.2, -9.4].forEach(function (z) { k.box(u, z, 2, 1.6, 0, 14, 'gothicP'); k.box(u - Math.sign(u) * 0.3, z, 1.4, 1.4, 14, 26, 'gothicP'); pinnacle(k, u, z, 15.6, 0.5, 5); }); });
-      k.at(); k.flood = null; k.solid(653, -444.7, 48, 18.8, 0, 25); k.solid(664, -445, 15.5, 23, 0, 25); k.solid(712, -445, 11, 5.5, 0, 17);
+      k.at(); k.flood = null; k.solid(653, -444.7, 48, 18.8, 0, 18.6); k.solid(655, -444.7, 50, 8.8, 18.6, 40); k.solid(664, -445, 15.5, 23, 0, 18.8); k.solid(664, -445, 8.8, 23, 18.8, 40); [-457.6, -431.8].forEach(function (z) { k.solid(610.6, z, 5, 5, 0, 60); }); k.solid(712, -445, 11, 5.5, 0, 25);
     },
     detail: [function (k) {   // the portals: a steep gable on each with leaves up its edges, moulding within moulding, bronze doors with saints
       k.at(605.4, -444.7, -PI / 2); k.climb(0, 2.2, 38, 1.2, 7, 'granite', 0.36); k.box(0, 1.1, 38, 2.2, 0, 1.2, 'granite', { plain: true }); k.hard(0, 1.1, 38, 2.2, 0, 1.2); var q, i, j;
@@ -174,13 +174,13 @@
         for (i = 0; i < (q ? 2 : 4); i++) for (j = 0; j < (q ? 2 : 3); j++) { var dx = x + (i - (q ? 0.5 : 1.5)) * w / (q ? 2 : 4), y = 1.5 + j * (q ? 1.85 : 1.5); k.box(dx, 0.14, w / (q ? 2 : 4) - 0.3, 0.08, y - 0.1, y, 'gothBronze', { plain: true }); if (!q) k.lathe(dx, 0.16, [[0.17, y], [0.11, y + 0.62], [0.18, y + 0.92], [0.05, y + 1.0], [0.1, y + 1.1], [0, y + 1.22]], 6, 'gothBronze', { sq: 0.6 }); }
       }
       // the gallery: a saint in each niche, between the doors and the rose
-      [-6.2, -4.9, -3.6, 3.6, 4.9, 6.2].forEach(function (u) { lancet(k, u, 13.1, 1.05, 2.5, 0.42, 0.09, 'gothicD'); k.lathe(u, 0.62, [[0.26, 13.2], [0.2, 14.2], [0.26, 14.6], [0.1, 14.8], [0.14, 14.98], [0, 15.12]], 6, 'gothicS'); }); k.box(0, 0.5, 14, 0.5, 12.7, 13, 'gothicS', { plain: true, under: true });
+      [-6.2, -4.9, -3.6, 3.6, 4.9, 6.2].forEach(function (u) { lancet(k, u, 17.9, 1.05, 2.5, 0.42, 0.09, 'gothicD'); k.lathe(u, 0.62, [[0.26, 18], [0.2, 19], [0.26, 19.4], [0.1, 19.6], [0.14, 19.78], [0, 19.92]], 6, 'gothicS'); }); k.box(0, 0.5, 14, 0.5, 17.5, 17.8, 'gothicS', { plain: true, under: true });
     }, function (k) {   // the rose, the great gable, the towers' windows and the leaves up the spires
       k.at(605.4, -444.7, -PI / 2); var i, j, q, a, P = [], Q = [], z = -0.25;
-      for (i = 0; i <= 24; i++) { a = i / 24 * PI * 2; P.push([Math.cos(a) * 4.15, 20 + Math.sin(a) * 4.15, z + 0.3]); } k.tube(P, 0.24, 5, 'gothicS'); for (i = 0; i <= 10; i++) { a = i / 10 * PI * 2; Q.push([Math.cos(a) * 0.85, 20 + Math.sin(a) * 0.85, z]); } k.tube(Q, 0.13, 4, 'gothicS');
-      for (i = 0; i < 12; i++) { a = i / 12 * PI * 2; k.tube([[Math.cos(a) * 0.85, 20 + Math.sin(a) * 0.85, z], [Math.cos(a) * 2.75, 20 + Math.sin(a) * 2.75, z]], 0.09, 4, 'gothicS'); a += PI / 12; ring(k, Math.cos(a) * 3.2, 20 + Math.sin(a) * 3.2, z, 0.74, 8, 0.09); }
-      var F = pointed(10.6, 20, 6.8, 7), M = []; for (i = 0; i < F.length; i += 2) if (F[i + 1] > 13) M.push([F[i], F[i + 1], 0.5]); k.tube(M, 0.26, 5, 'gothicS');
-      [-1, 1].forEach(function (s) { k.tube([[s * 7.4, 25.4, 0.5], [0, 36.2, 0.5]], 0.24, 4, 'gothicS'); crockets(k, [s * 7.4, 25.4, 0.5], [0, 36.2, 0.5], 12, 0.3); }); cross(k, 0, 36.2, 0.4, 2.4); [-2.2, -1.1, 0, 1.1, 2.2].forEach(function (u) { lancet(k, u, 27.8, 0.85, 4.6 - Math.abs(u) * 1.1, 0.34, 0.08, 'gothicD'); });
+      for (i = 0; i <= 24; i++) { a = i / 24 * PI * 2; P.push([Math.cos(a) * 4.15, 26.5 + Math.sin(a) * 4.15, z + 0.3]); } k.tube(P, 0.24, 5, 'gothicS'); for (i = 0; i <= 10; i++) { a = i / 10 * PI * 2; Q.push([Math.cos(a) * 0.85, 26.5 + Math.sin(a) * 0.85, z]); } k.tube(Q, 0.13, 4, 'gothicS');
+      for (i = 0; i < 12; i++) { a = i / 12 * PI * 2; k.tube([[Math.cos(a) * 0.85, 26.5 + Math.sin(a) * 0.85, z], [Math.cos(a) * 2.75, 26.5 + Math.sin(a) * 2.75, z]], 0.09, 4, 'gothicS'); a += PI / 12; ring(k, Math.cos(a) * 3.2, 26.5 + Math.sin(a) * 3.2, z, 0.74, 8, 0.09); }
+      var F = pointed(10.6, 26.5, 6.8, 7), M = []; for (i = 0; i < F.length; i += 2) if (F[i + 1] > 18) M.push([F[i], F[i + 1], 0.5]); k.tube(M, 0.26, 5, 'gothicS');
+      [-1, 1].forEach(function (s) { k.tube([[s * 7.4, 34.9, 0.5], [0, 45.9, 0.5]], 0.24, 4, 'gothicS'); crockets(k, [s * 7.4, 34.9, 0.5], [0, 45.9, 0.5], 12, 0.3); }); cross(k, 0, 45.9, 0.4, 2.4); [-2.2, -1.1, 0, 1.1, 2.2].forEach(function (u) { lancet(k, u, 36.2, 0.85, 4.6 - Math.abs(u) * 1.1, 0.34, 0.08, 'gothicD'); });
       for (q = -1; q < 2; q += 2) {
         var cx = q * 12.9;
         [[0, 0.04, 16.2, 13], [0, -0.35, 33.6, 12]].forEach(function (b) {   // in each window two lights under a ring; louvres in the belfry
