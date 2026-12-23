@@ -90,6 +90,8 @@
   // ------------------------------------------------------------------ the Public Library on Fifth Avenue (1911)
   S('lib', { kind: 5, bay: 5.6, fh: 11.5, w: 2.9, h: 7.4, sill: 2.4, n: 1, dep: 0.7, px: 2, py: 4, tex: 'stucco', wall: '#bdb7a9', mu: '#3b3a34', jw: 1.8, jh: 0.72, rough: 0.6, grit: 0.75, bl: 0.2, e: 1.8 }); S('libW', { kind: 1, bay: 5.6, fh: 4.6, w: 1.6, h: 2.3, sill: 1.1, py: 2 }, 'lib');
   S('libStack', { kind: 1, bay: 3.2, fh: 22, w: 1.3, h: 19.5, sill: 1.2, n: 1, dep: 0.4, px: 1, py: 9 }, 'lib');
+  // (its steps and lions stay in view: the terrace's locusts stand in two rows on either side, not where the park's trees would)
+  if (RP.Park) { RP.Park.OFF.push([457, 256, 574, 386]); [-1, 1].forEach(function (s) { [25, 33.6, 42.2, 50.8].forEach(function (d, i) { RP.Park.PLANT.push(['locust', 552.5, 320.9 + s * d, 9.6 + (i * 7 + s) % 3 * 0.9], ['locust', 562, 320.9 + s * (d + 1.5), 10.4 + (i * 5 + s) % 3 * 0.8]); }); }); }
   L.add('library', {
     x: 501, z: 321, near: 240, cut: [[504, 322.1, 3], [448.1, 301, 2]],
     shell: function (k) {
@@ -192,6 +194,16 @@
       k.prism([1783.7, 23.5, 1840, 23.5, 1834, 165.5, 1783.7, 164], 0, 14, 'unGlass', { top: 'gravel' }); k.solid(1773, 156, 10.6, 43.3, 0, 155); k.solid(1737, 8, 43, 70, 0, 14); k.solid(1810, 94, 26, 71, 0, 14);
     },
     detail: function (k) { k.at(1690, 128, -PI / 2); for (var i = -26; i < 27; i++) { k.flagpole(i * 5.4, 0.15, 4, 12); flag(k, i * 5.4, 10.4, 4, i * 5 + 3); } }
+  });
+  // its library at the corner of 42nd Street (1961): white marble ends, glass along both sides, and on top a reading room under a roof that sags like a sail
+  L.add('unLibrary', {
+    x: 1796, z: 206, near: 150, local: true, cut: [[1780, 205.1, 3], [1756.5, 221.5, 2]],
+    shell: function (k) {
+      var B = [1741, 191.2, 1830, 191.2, 1830, 221.4, 1741, 221.4], C = [1762, 199, 1810, 199, 1810, 213.6, 1762, 213.6], i, n = 10, y = function (t) { return 17.4 + 1.9 * Math.pow(Math.abs(t - 0.5) * 2, 1.6); };
+      k.prism(B, 1.2, 13.4, 'unGlass', { fl: 3, each: function (i, x0, z0, x1, z1) { return Math.abs(x1 - x0) < 1 ? { s: 'marble', plain: true } : null; } }); k.prism(L.grow(B, 0.25), 0, 1.2, 'granite', { plain: true }); k.prism(L.grow(B, 0.3), 13.4, 14.3, 'marbleP', { plain: true, top: 'gravel' });
+      k.prism(C, 14.3, 17.4, 'unGlass', { fl: 1 }); for (i = 0; i < n; i++) { var a = i / n, b = (i + 1) / n, X = function (t) { return 1759.5 + 53 * t; }; k.poly([[X(a), y(a), 196.4], [X(b), y(b), 196.4], [X(b), y(b), 216.2], [X(a), y(a), 216.2]], 'marbleP', { n: [0, 1, 0] }); k.poly([[X(a), y(a) - 0.35, 216.2], [X(b), y(b) - 0.35, 216.2], [X(b), y(b) - 0.35, 196.4], [X(a), y(a) - 0.35, 196.4]], 'marbleP', { n: [0, -1, 0] }); [196.4, 216.2].forEach(function (z, s) { k.quad(s ? [X(a), y(a) - 0.35, z] : [X(b), y(b) - 0.35, z], s ? [X(b), y(b) - 0.35, z] : [X(a), y(a) - 0.35, z], s ? [X(b), y(b), z] : [X(a), y(a), z], s ? [X(a), y(a), z] : [X(b), y(b), z], 'marbleP'); }); }
+      k.solid(1785.5, 206.3, 44.5, 15.1, 0, 14.3);
+    }
   });
   S('unGrand', { kind: 1, bay: 3.2, fh: 20, w: 2.6, h: 18, sill: 0.6, n: 1, dep: 0.5, px: 1, py: 8, fr: 0.08, span: 0, tex: 'stucco', wall: '#dcd7cb', mu: '#8d9690', bl: 0, lit: 2, e: 0.8, gl: '#cfe6dd' });
 

@@ -315,7 +315,7 @@
   // (each: where the grass begins and ends, its west and east edge; from the City's own outlines)
   var BEDS = [[-160.9, -91.8, 891, 896.8], [-240.1, -171.4, 890.9, 896.7], [-320.3, -250.8, 890.9, 896.4], [-399, -330.6, 891.1, 896.2], [-478.7, -410.2, 891, 896.8], [-558.4, -489.5, 890.8, 896.5], [-637.9, -569.5, 890.8, 896.6], [-717.5, -648.8, 890.7, 896.7], [-797.1, -728.6, 890.8, 896.6], [-876.7, -807.6, 890.7, 896.7], [-957.9, -887.5, 890.8, 896.4], [-1047.3, -976.9, 890.2, 896.8], [-1126.8, -1059.2, 890.2, 896.9]], TULIP = ['blooms', 'bloomsY', 'bloomsP'];
   S('bloomsP', { wall: '#a8527f' }, 'blooms');
-  BEDS.forEach(function (b, n) {
+  if (!RP.Medians) BEDS.forEach(function (b, n) {   // (medians.js plants them now)
     L.add('parkFlowers' + n, { x: 894, z: (b[0] + b[1]) / 2, near: 260, local: true, shell: function () {}, detail: function (k) {
       var M = RP.M.rng(700 + n), xm = (b[2] + b[3]) / 2, s0 = TULIP[n % 3], s1 = TULIP[(n + 1) % 3], a = b[0] + 11, e = b[1] - 11;
       [b[2] + 0.95, b[3] - 0.95].forEach(function (c) {
