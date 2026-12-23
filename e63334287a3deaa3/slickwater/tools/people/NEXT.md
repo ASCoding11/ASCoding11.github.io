@@ -26,7 +26,7 @@ passed the jump check but have not all been looked at.
   in a street of 100.
 - Close up: hats are smooth shapes, the ski mask looks like thin stretch cloth, some short hair is flaky, a wide open mouth is black
   inside. The enforcer and the marksman wear the same uniform. Odell's beard is thin; Fenn wears shorts; Mara's hair is pale on the crown.
-- Far away: nobody under an umbrella raises an arm, coffees and bags are not drawn, big hair is a smooth shape.
+- Far away: nobody under an umbrella raises an arm, a coffee is a plain box, big hair is a smooth shape.
 
 ## People who are not on their way (`js/idlers.js`) and dogs (`js/dogs.js`)
 
@@ -38,11 +38,14 @@ takes pictures. Not good yet:
 - One dog shape in eight sizes and coats, all with hanging ears. They never sniff, sit or bark, and they follow their person through whatever the
   person walks through (fenced tree beds: that is the path in `js/peds.js`).
 - Somebody frightened further than 40 m away may get up in other clothes.
-- Still missing: strollers, more shopping, ball players, the drummer. All bodies here are adults, so there are no children.
+- Strollers (`motion.js`: `stroller`) go straight through bags of rubbish and tree beds like whoever pushes them, their wheels don't turn, and from
+  far away the arms of whoever pushes still swing. In the rain nobody covers up.
+- Still missing: ball players, the drummer. All bodies here are adults, so there are no children.
 
 ## Speed
 
-- `tests/crowd-check.js`, everybody and their dogs. Times Square in the rush: 33k triangles for 68 people on Low, 233k for 157 on Medium
-  (it varies: 215k to 248k, and the limit is 250k). The chess tables of Washington Square: 34k and 191k. A lighter near shape would help Medium.
+- `tests/crowd-check.js`, everybody and their dogs. Times Square in the rush: 30k triangles for about 68 people on Low, 228k to 246k
+  for about 157 on Medium (four runs; the limit is 250k, so there is no room left). The chess tables of Washington Square: 34k and 192k. At most two
+  passers-by at once have their finest shape on Medium (`FINE` in `js/chars.js`). A lighter near shape would help, and so would the player's, 48k.
 - Taking up a new body costs up to 14 ms, about 25 times on Medium, mostly near the start: spread it, or do it while loading. (measured before js/idlers.js)
 - Never measured on a real graphics card or a phone.

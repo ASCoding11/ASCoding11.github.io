@@ -1,4 +1,4 @@
-"""Odell's garage in Dumbo: the crew's home. The street front, the workshop with its four bays, the planning office behind glass, the bunk room."""
+"""Odell's garage under the Manhattan Bridge: the crew's home. The street front, the workshop with its four bays, the planning office behind glass, the bunk room."""
 from kit import *; from stuff import *
 H = 4.05; W = 9.0; ZP = 11.5; ZB = 16.2; XM = 1.0      # height, half the width, the partition, the back wall, the wall between office and bunks
 CREAM, GREEN, OLD, STEEL = '#d5ccb4', '#4b6555', '#a07a66', '#39443f'
@@ -38,7 +38,7 @@ def poster(t1, t2, bg, fg, kind):
         d.polygon([(60, 330), (110, 250), (180, 240), (230, 185), (320, 185), (360, 250), (375, 330)], fill=fg); d.polygon([(195, 240), (238, 200), (312, 200), (338, 245)], fill=bg); [d.ellipse([x, 295, x + 72, 367], fill=fg, outline=bg, width=8) for x in (95, 280)]
     text(d, (210, 450), t1, fit(d, t1, 'AlfaSlabOne', 350, 70), fg); text(d, (210, 525), t2, fit(d, t2, 'Oswald', 340, 38), fg); return worn(im, len(t1), .3)
 def make():
-    R = Room('garage', at=(2728.41, 5348.40, -2.679), props=['garage', 'home'], h=H, name="Odell's garage"); r = R.rng
+    R = Room('garage', at=(1886.31, 4762.645, .61413), props=['garage', 'home'], h=H, name="Odell's garage"); r = R.rng
     R.hole = dict(w=11.9, h=H); R.inside = (np.array([-W + .1, .05, .35]), np.array([W - .1, H - .05, ZB - .1])); R.probe = (0, 1.9, 6)
     X = lambda x: W - x     # along the front wall, u from x
     dado = (1.45, 'paintbrick', GREEN, '#2f4238')
@@ -62,7 +62,9 @@ def make():
     sg = sign(1500, 130, '#22332d', [('PRICE & QUILL AUTO', 'AlfaSlabOne', '#e9c877', .52, .78)], seed=5); f = R.decal(sg, (3.4, 3.46, -.102), (-3.4, 3.46, -.102), (-3.4, 3.98, -.102), (3.4, 3.98, -.102), key='sign'); f.out = True
     for s, t in ((4.65, 'REPAIRS'), (-4.65, 'TYRES · BRAKES')): f = R.decal(sign(420, 100, '#22332d', [(t, 'Oswald', '#e8e0cc', .5, .6)], seed=6), (s + .95, 3.47, -.102), (s - .95, 3.47, -.102), (s - .95, 3.97, -.102), (s + .95, 3.97, -.102)); f.out = True
     R.box((win[0] + win[1]) / 2, 1.06, -.03, win[1] - win[0] + .16, .09, .16, 'out:concrete', '#9b958a', bevel=.01)
-    for x in (4.6, 2.6, .9, -.9, -2.6, -4.6): signlamp(R, x, 4.12, .6, -.1)
+    # a board over the old shop windows above the opening
+    R.box(0, 4.05, -.045, 12.1, .72, .09, 'out:paint', '#22332d', bevel=.008); R.box(0, 4.77, -.08, 12.2, .05, .16, 'out:paint', '#1b2824', bevel=.006); f = R.decal(sign(1500, 110, '#22332d', [('UNDER THE BRIDGE SINCE 1974  ·  WE HAVE HEARD ALL THE TRAIN JOKES', 'Oswald', '#cfc6ae', .5, .5)], seed=7), (4.4, 4.2, -.092), (-4.4, 4.2, -.092), (-4.4, 4.66, -.092), (4.4, 4.66, -.092)); f.out = True
+    for x in (4.6, 2.6, .9, -.9, -2.6, -4.6): signlamp(R, x, 4.9, .6, -.1)
     # the steel window: five panes by three
     a, b, y0, y1 = win; n, m = 5, 3
     for i in range(n + 1): x = a + (b - a) * i / n; R.box(x, y0, .15, .05 if i in (0, n) else .03, y1 - y0, .05, 'paint', '#2a332f', bevel=.003); R.box(x, y0, .122, .05 if i in (0, n) else .03, y1 - y0, .006, 'out:paint', '#2a332f', bevel=0)

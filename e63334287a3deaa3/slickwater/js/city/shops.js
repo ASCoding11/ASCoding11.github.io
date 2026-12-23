@@ -212,7 +212,7 @@
     if (iron) glass(f, X0, Z0, yaw, out, held);
     function at(u, o) { return [X0 + f.dx * u + f.nx * o, Z0 + f.dz * u + f.nz * o]; }
     function sign(u, o, y, w, h, d, ty, cell, cols, hrs, turn, dice) { var p = at(u, o); out.s.push(p[0], y, p[1], yaw + (turn || 0), w, h, d, ty, cell[0], cell[1], cell[2], cell[3], cell[4], cell[5], hrs[0], hrs[1], pk(cols[0]), pk(cols[1]), pk(cols[2]), dice || 0); }
-    function clear(u, d, w) { for (var a = -1; a <= 1; a++) for (var k = 0.7; k <= d + 0.01; k += 0.6) { var p = at(u + a * w, k), v = C.kind(p[0], p[1]); if (v !== 1 && v !== 6 && v !== 3 && !(v === 255 && k < 1) || k > 1.1 && C.height(p[0], p[1]) > 1) return false; } return true; }
+    function clear(u, d, w) { for (var a = -1; a <= 1; a++) for (var k = 0.7; k <= d + 0.01; k += 0.6) { var p = at(u + a * w, k), v = C.kind(p[0], p[1]); if (k < 1 && RP.Rooms && RP.Rooms.front(p[0], p[1]) || v !== 1 && v !== 6 && v !== 3 && !(v === 255 && k < 1) || k > 1.1 && C.height(p[0], p[1]) > 1) return false; } return true; }
     function line(s, h) { return [(s.s % 4) * 0.25, (Math.floor(s.s / 4) % 32) / 32, Math.floor(s.s / 128), s.style + (s.small ? 32 : 0), h * 8, h]; }   // a shop's own name, h metres to a line
     function upright(id, sty, h, sheet, small) { return [(id % 4) * 0.25, (Math.floor(id / 4) % 32) / 32, sheet, sty + 8, h * 8, h]; }
     f.shops.forEach(function (s, k) {
@@ -223,6 +223,11 @@
       }
       if (!w) return; var pa = w[0], awn = false; if (sg && sg[1] === 'a') pa = 0.95; if (area === 'fifth' || area === 'mad') pa = Math.max(pa, 0.3); if (K === 'deli' && (area === 'les' || area === 'eastv' || area === 'har')) pa = 0.85; if (china) pa *= 0.5;
       if (iron) { pa *= 0.3; if (sg && s.k > 2) { var ih = Math.min(0.36, (sw - 0.7) / (8 * wide + 0.4)); if (ih > 0.12) sign(mid, 0.03, f.gh - 0.70, ih * 8 * wide + 0.4, 0.38, 0.05, 0, line(s, ih), ironCols(iron.c), s.hours); } }   // its name on the iron beam over the columns
+      // SoHo's banners: cloth between two poles, over the sidewalk, the name running down it
+      if (iron && sg && wide < 0.9 && f.H > 12 && /clothes|boutique|shoes|gallery|furniture|cosmetics|leather|optician/.test(K) && q(14) < 0.5) {
+        var fu = u0 + (q(15) < 0.5 ? 0.35 : sw - 0.35), fh2 = Math.min(0.5, 3.2 / (8 * wide + 0.5)), fl = fh2 * (8 * wide + 0.5), fy = f.gh + 0.45, pole = [[46, 47, 47], [46, 47, 47], [46, 47, 47]], bare = [0, 0, -1, 0, 1, 1];
+        if (fh2 > 0.2 && Math.abs(fu - f.L / 2) > 2.3 && used.every(function (e) { return Math.abs(e - fu) > 3; }) && clear(fu, 1.3, 0.2)) { used.push(fu); sign(fu, 0.62, fy, 0.72, fl, 0.03, 1, upright(s.s, s.style === 7 ? 0 : s.style & 7, fh2, Math.floor(s.s / 128)), cols, s.hours, PI / 2); [fy - 0.03, fy + fl].forEach(function (y) { sign(fu, 0.52, y, 1.04, 0.035, 0.035, 1, bare, pole, s.hours, PI / 2); }); }
+      }
       // ---- an awning. With its name on the slope it hangs where the board was; a dear shop has plain canvas over the glass and keeps its letters
       if (q(2) < pa && sw > 2 && f.gh > 3 && clear(mid, 1.3, sw * 0.4)) {
         var plain = s.posh || s.mode === 2 && q(3) < 0.6 || !sg, top = plain ? sy0 + 0.04 : sy1 + 0.04, drop = plain ? 0.85 : Math.max(sH + 0.28, 1.0), v = 0.22, dep = plain ? 0.95 : 1.05 + q(4) * 0.35; if (top - drop < 2.25) drop = top - 2.25;
@@ -318,8 +323,8 @@
       '  vec3 lc = mix(vec3(1.0, 0.82, 0.58), vec3(0.96, 0.97, 1.0), step(0.45, gE.z)), lit = lc * (0.20 * open + uHr.y * mix(0.08, 1.25, open)), sz = vec3(gD.w, 4.9, 8.0);',
       '  vec3 c = photo(vec2(clamp(q.x + hw + gD.z, 0.02, sz.x - 0.02), clamp(q.y + 0.5, 0.02, 4.8)), vec3(-v.x, -v.y, v.z), sz, gE.x, gE.z < 0.5 ? 1.0 : -1.0, lit);',
       '  if (gE.w > 0.5) c = mix(vec3(0.40, 0.27, 0.15), vec3(0.62, 0.62, 0.58), step(0.5, gE.z)) * (uSkyC * 0.30 + 0.02);',
-      '  else if (gE.y > 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; float s = (g2.x + hw + gD.z) / 3.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
-      '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(gE.y == 26.0 && open < 0.5)) { vec4 t = textureGrad(tWin, vec3(clamp(fract(s), 0.002, 0.998), 1.0 - y, gE.y - 1.0), dx, dy); c = mix(c, t.rgb * l2, t.a); } }',
+      '  else if (gE.y > 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; float s = (g2.x + hw + gD.z) / 3.0 + floor(gC.w * 7.0) * 0.37, fl = gC.w < 0.5 ? 1.0 : -1.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
+      '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(gE.y == 26.0 && open < 0.5)) { vec4 t = textureGrad(tWin, vec3(clamp(fract(s * fl), 0.002, 0.998), 1.0 - y, gE.y - 1.0), dx * vec2(fl, 1.0), dy * vec2(fl, 1.0)); c = mix(c, t.rgb * l2, t.a); } }',
       '  float Fr = 0.05 + 0.95 * pow(1.0 - clamp(v.z, 0.0, 1.0), 5.0); vec3 m = cityMirror(P, reflect(-V, N), 0.0); gEm = pane * gl * mix(c, m, Fr); diffuseColor.rgb = mix(ci * 0.5, vec3(0.035), pane) * (1.0 - pane * gl); }'].join('\n')];
 
   // ------------------------------------------------------------------ tile by tile, and by the hour

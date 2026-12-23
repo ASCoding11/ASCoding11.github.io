@@ -176,7 +176,16 @@
     }
   }
 
-  B.shed = function (t, b, sd) { return RP.Flora.hash(t.tx * 311 + b, t.tz * 97 + sd, 7) < 0.055; };   // is this building one with scaffolding over the sidewalk (shops.js asks as well)
+  // is this building one with scaffolding over the sidewalk (shops.js asks as well): those with a permit for it, assets/streets/sheds.json (tools/streets/sheds.py)
+  var permits = {};
+  B.load = function () { return fetch('assets/streets/sheds.json?v=1').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { for (var i = 0; i < d.P.length; i += 2) { var x = d.P[i] / 10, z = d.P[i + 1] / 10, k = Math.floor(x / 256) + '_' + Math.floor(z / 256); (permits[k] = permits[k] || []).push(x, z); } }).catch(function (e) { console.warn('Fronts: no scaffolding (' + e.message + ')'); }); };
+  function sheds(t) {   // each permit goes to the building whose street front is nearest to its point
+    var o = {}, A = permits[t.x0 / 256 + '_' + t.z0 / 256], i, j; if (!A || !t.wallBuf || !t.wallBuf.byteLength) return o; var I = new Int16Array(t.wallBuf), U = new Uint16Array(t.wallBuf), b = new Uint8Array(t.wallBuf), n = b.length / 32, L = [];
+    for (i = 0; i < n; i++) if (b[i * 32 + 23] & 128 && U[i * 16 + 4] < 64) L.push(i);
+    for (j = 0; j < A.length; j += 2) { var x = (A[j] - t.x0 - 128) * 64, z = (A[j + 1] - t.z0 - 128) * 64, bd = 16 * 64, best = -1; for (var k = 0; k < L.length; k++) { i = L[k] * 16; var dx = I[i + 2] - I[i], dz = I[i + 3] - I[i + 1], s = Math.max(0, Math.min(1, ((x - I[i]) * dx + (z - I[i + 1]) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(I[i] + dx * s - x, I[i + 1] + dz * s - z); if (d < bd) { bd = d; best = L[k]; } } if (best >= 0) o[b[best * 32 + 30] * 256 + b[best * 32 + 18]] = 1; }
+    return o;
+  }
+  B.shed = function (t, b, sd) { return !!(t.frSheds || (t.frSheds = sheds(t)))[b * 256 + sd]; };
   function wall(t, j, i) {
     if (!lay(t, j, i)) return; var s = q.st, S = j.S, face = q.wf & 3, foot = !!(q.wf & 128), H = q.y1 - q.par, corH = s.cor > 0 && q.wf & 64 ? s.ch : 0, k, n, u, y, hh = RP.Flora.hash; if (q.bf & 4 && face) balconies(j, H, foot, face !== 3); if (face !== 1 && face !== 2) return;
     var o = RP.Facade.lay(q.si, q.L, H, q.fh, q.gh, true, foot, LY), C = look(q.si, q.tint, q.sd); q.fh = o.fh;
@@ -203,7 +212,7 @@
     if (RP.Shopfront.at(t, i)) return;   // shops (their awnings and signs: shops.js)
     // the front door
     var D = RP.Facade.street(q.si, q.bf, q.wf, q.L, o, q.seed, DR); if (D.dk < 0) return; var du = D.du, here = at(du), rise = D.rise;
-    if (here && s.base === 2 && (q.si === 4 || q.si === 5 || q.si === 40 || q.si === 41) && !shed && hh(q.sd, q.b, 9) < 0.5 && clear(3.9, 1.3)) { S.add('canopy', q.px, 0.15, q.pz, q.yaw, 1, 1, CLOTH[Math.floor(hh(q.sd, q.b, 10) * 4)]); S.add('poles', q.px, 0.15, q.pz, q.yaw); [-1.1, 1.1].forEach(function (o) { solid(j, q.px + q.nx * 3.48 + q.dx * o, q.pz + q.nz * 3.48 + q.dz * o, 0.05, 0.05, 0.15, 2.5, q.yaw, 'metal'); }); }
+    if (here && s.base === 2 && (q.si === 4 || q.si === 5 || q.si === 40 || q.si === 41) && !shed && hh(q.sd, q.b, 9) < 0.5 && !(RP.Rooms && RP.Rooms.front(q.px, q.pz)) && clear(3.9, 1.3)) { S.add('canopy', q.px, 0.15, q.pz, q.yaw, 1, 1, CLOTH[Math.floor(hh(q.sd, q.b, 10) * 4)]); S.add('poles', q.px, 0.15, q.pz, q.yaw); [-1.1, 1.1].forEach(function (o) { solid(j, q.px + q.nx * 3.48 + q.dx * o, q.pz + q.nz * 3.48 + q.dz * o, 0.05, 0.05, 0.15, 2.5, q.yaw, 'metal'); }); }
     // a house: the flight up to its door (its foot stands on the sidewalk), a railing round the area in front
     var id2 = rise > 1.2 ? 'stoop0' : rise > 0.8 ? 'stoop1' : rise ? 'steps' : null, st = B.STOOP[id2], out = 1.15;
     if (st) {
@@ -221,7 +230,7 @@
 
   // ------------------------------------------------------------------ tile by tile
   var jobs = [];
-  function tile(t) { if (!IRONS) colours(); if (!t.wallBuf || !t.wallBuf.byteLength) return; jobs.push({ t: t, i: 0, S: P.set(), L: [], I: new Int16Array(t.wallBuf), U: new Uint16Array(t.wallBuf), B: new Uint8Array(t.wallBuf) }); }
+  function tile(t) { if (!IRONS) colours(); t.frSheds = null; if (!t.wallBuf || !t.wallBuf.byteLength) return; jobs.push({ t: t, i: 0, S: P.set(), L: [], I: new Int16Array(t.wallBuf), U: new Uint16Array(t.wallBuf), B: new Uint8Array(t.wallBuf) }); }
   function near(t) { if (t.frBoxes || !t.frSolid) return; t.frBoxes = t.frSolid.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); }
   function far(t) { if (t.frBoxes) RP.W.drop(t.frBoxes); t.frBoxes = null; }
   function drop(t) { far(t); t.frSolid = null; jobs = jobs.filter(function (j) { return j.t !== t; }); P.drop('front ' + t.k); }

@@ -3,17 +3,21 @@
 The sessions that made this can measure loudness, peaks and pitch, and can ask a network what it thinks it hears. They cannot hear. Nobody has listened to any of it yet.
 Use headphones first, then a laptop's or a phone's own speaker. `tests/sound.html` has a button for almost every sound; the radio is only in the game (get in a car, N).
 
-In order of doubt:
+Ten things, the most doubtful first:
 
 1. **The Grate (92.7), the rock station.** The guitars are an acoustic guitar put through an amplifier made in code. A network that names music mostly calls it "video game music". If it sounds fake, this is the first thing to redo, with recordings of a real electric guitar.
-2. **Stoop (98.3), the hip-hop station.** Nobody raps; the same network calls it electronic music, not hip-hop.
-3. **Shouting: guards, police, people in the street.** The computer voice can't really shout. Does "City Patrol! Stop right there!" sound urgent, or read aloud?
-4. **The hosts.** Do Dez, Vera Lune, Auden Pike, Marisol Vega, Nix and Gus Rourke sound like people you'd leave on? Which jokes fall flat? Marisol needs a Spanish speaker's ear.
+2. **Shouting and passers-by.** A computer's voices. Does "City Patrol! Stop right there!" sound urgent, or read aloud? Do the people you overhear in the street (stand in Times Square, Chinatown or the Village for a few minutes) sound like people in passing, or like actors reading a line? The two or three street sellers are the likeliest to sound wrong.
+3. **Where are you?** Listen to `tests/blind/1.mp3` to `8.mp3` with your eyes shut, twelve seconds each, no music. They are, in some other order: Chinatown's market in the morning, midtown at lunch, Wall Street on a Sunday, the Village on a Friday night, the Lower East Side at one in the morning, the East River by the highway, a roof 200 m up, the middle of the Brooklyn Bridge. Six right is what we want. (Answers at the bottom.)
+4. **The radio's hosts, and Stoop (98.3), the hip-hop station.** Are Dez, Vera Lune, Auden Pike, Marisol Vega, Nix and Gus Rourke people you'd leave on? Which jokes fall flat? Nobody raps on Stoop: is it missed? Marisol, and the Spanish passers-by, need a Spanish speaker's ear.
 5. **The mix.** In a car, is the radio too loud against the engine? Can you follow a story line in a chase? Does the music fall back and return without pumping?
-6. **The score.** Do changes land on the beat, and is the fight music tiring after five minutes?
-7. **Guns**, your own pistol above all: enough weight? And bullets into stone, wood and earth, which are laid together from other recordings.
-8. **The city.** Walk Times Square at 6 pm and at 4 am, the Village, Central Park, the river. Does any background repeat noticeably?
-9. **Places** (`tests/sound.html`, "Places"). Do these sound like the place, and not like a tape of something else: Trinity's bell at noon, the train on the Williamsburg Bridge from the pavement below, the ferry's horn from the Battery (it is a fog horn from Los Angeles, slowed), gulls at the Seaport, the fountain in Washington Square (recorded at the Library), chess (made in code)? Is the drummer in Times Square fun or tiresome after a minute?
-10. **Rooms.** Do a big marble hall, a reading room, a station, a garage and a church sound different with your eyes shut?
-11. **Helicopter and boat.** Weight when climbing; the slap when it drops; does it drown the radio?
-12. **Cars.** Changing gear, and cars that pass you at speed.
+6. **The cables of the Brooklyn Bridge** (blind clip or the real thing) are made in code: wind in steel, or a horror film? The same for the flag rope on Wall Street.
+7. **Guns**, your own pistol above all: enough weight? And bullets into stone, wood and earth, which are laid together from other recordings. And the breath held behind a scope (Sprint): made in code, so is it a person or a draught?
+8. **Places** (`tests/sound.html`, "Places"): Trinity's bell at noon, the train on the Williamsburg Bridge from below, the ferry's horn (a fog horn from Los Angeles, slowed), chess (made in code). Is the drummer in Times Square fun or tiresome after a minute? Does any background repeat noticeably?
+9. **Helicopter, boat, cars.** Weight when climbing, the slap when it drops, changing gear, cars that pass you at speed.
+10. **The score and the rooms.** Do changes land on the beat, and is the fight music tiring after five minutes? Do a marble hall, a reading room, a station and a church sound different with your eyes shut?
+
+&nbsp;
+
+&nbsp;
+
+Answers to 3: 1 the Village · 2 the Brooklyn Bridge · 3 Chinatown · 4 the roof · 5 Wall Street · 6 the Lower East Side · 7 midtown · 8 the East River (made with `ONLY=… WAV=<folder> node tests/play.js tests/airs.js`)

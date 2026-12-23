@@ -46,6 +46,7 @@
       city/subway
       city/paint
       city/props
+      city/dining
       city/fronts
       city/park
       city/medians
@@ -68,7 +69,8 @@
       city/parks/central
       city/parks/memorial
       city/parks/through
-      city/parks/piers`,
+      city/parks/piers
+      city/parks/eastriver`,
 
     landmarks: `
       city/landmarks
@@ -83,6 +85,8 @@
       city/landmarks/midwest3
       city/landmarks/midwest4
       city/landmarks/midwest5
+      city/landmarks/plaza
+      city/landmarks/roofs
       city/screens-map
       city/landmarks/timessquare
       city/screens
@@ -111,9 +115,12 @@
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
+      city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
+      city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
+      city/landmarks/villagesown
       city/landmarks/chelsea-own
       city/landmarks/villagesmore
       city/landmarks/fidi
@@ -128,12 +135,15 @@
       city/landmarks/mideast-towersdata
       city/landmarks/mideast-towers
       city/landmarks/mideast-small
+      city/landmarks/mideast-reg
+      city/landmarks/mideast-tudor
       city/landmarks/walls`,
 
     sound: `
       audio
       citysound
       placesound
+      passers
       motor
       music
       radio
@@ -171,6 +181,7 @@
       combat
       shore
       inside
+      escape
       player
       camera
       ai
@@ -188,10 +199,18 @@
     rooms: `
       rooms
       rooms/rob
+      rooms/lift
       rooms/garage
       rooms/diner
       rooms/deli
       rooms/jewel
+      rooms/bank
+      rooms/auction
+      rooms/precinct
+      rooms/loan
+      rooms/records
+      rooms/law
+      rooms/tailor
       es/rooms`,
 
     yards: `
@@ -245,6 +264,7 @@
       story/lines/bounties
       story/lines/favours
       story/kit
+      story/points
       story/tower
       story/m01
       story/m02
@@ -270,6 +290,8 @@
       story/sights
       story/bounties
       story/favours
+      story/street
+      story/recap
       es/story`,
 
     screens: `
