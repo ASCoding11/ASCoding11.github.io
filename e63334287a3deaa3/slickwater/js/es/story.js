@@ -562,7 +562,7 @@
     'Next postcard: the arch in Washington Square.': 'Siguiente postal: el arco de Washington Square.',
     'Next postcard: the angel in Central Park. The one on the fountain.': 'Siguiente postal: el ángel de Central Park. El de la fuente.',
     'Next postcard: Bow Bridge, across the water.': 'Siguiente postal: Bow Bridge, desde el otro lado del agua.',
-    'Next postcard: Dumbo, in Brooklyn. The bridge between the brick walls. He called it a trip abroad.': 'Siguiente postal: Dumbo, en Brooklyn. El puente entre las paredes de ladrillo. Para él era un viaje al extranjero.',
+    'Next postcard: the Brooklyn Bridge, from below, on our side. He never saw the point of the other side.': 'Siguiente postal: el puente de Brooklyn, desde abajo, de nuestro lado. Nunca le vio el chiste al otro lado.',
     'Next postcard: Grand Central, from the street.': 'Siguiente postal: Grand Central, desde la calle.',
     'Next postcard: the library with the lions.': 'Siguiente postal: la biblioteca de los leones.',
     'Next postcard: Times Square. He hated it there.': 'Siguiente postal: Times Square. Lo odiaba.',

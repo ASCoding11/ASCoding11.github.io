@@ -189,6 +189,13 @@
     return m;
   };
 
+  // the graphics card keeps its own copy of a mesh: numbers nobody here reads again go as soon as they are there (keep: a list of the attributes
+  // that stay, 'index' too), or everything would lie in memory twice. The bounding sphere has to be known before
+  RP.upOnly = function (g, keep) { function gone() { this.array = null; } var k, a; for (k in g.attributes) { a = g.attributes[k]; a = a.data || a; if (!keep || keep.indexOf(k) < 0) a.onUpload(gone); } if (g.index && (!keep || keep.indexOf('index') < 0)) g.index.onUpload(gone); return g; };
+
+  // the same for a picture: a bitmap is closed and a canvas shrinks to a dot once it is on the card (not for one that is drawn on again)
+  RP.picOnce = function (t) { t.onUpdate = function () { var m = this.image; this.onUpdate = null; if (m && m.close) m.close(); else if (m && m.getContext) m.width = m.height = 1; }; return t; };
+
   // several plain geometries (position, normal, uv, index) as one
   RP.B = { mergeGeos: function (list) {
     var T = THREE, pos = [], nrm = [], uv = [], idx = [], base = 0, i;

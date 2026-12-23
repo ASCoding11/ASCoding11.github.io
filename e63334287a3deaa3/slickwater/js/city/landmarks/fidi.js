@@ -338,35 +338,13 @@
   L.walkSteps = function (k, x, z, hw, y, run) { var n = Math.ceil(y / 0.36), i; for (i = 0; i < n; i++) k.solid2(x, z + run * (i + 0.5) / n, hw, run / n / 2, 0, y * (n - i) / n); };
   L.town('goldman', { local: false, near: 0, shell: function (k) { k.mass('goldman', { s: 'dGlass', base: [11, 'dLobby', { fl: 2 }, false], lip: 'dSilver' }); } });
 
-  // ------------------------------------------------------------------ the Barclay-Vesey Building (1926): the first deco skyscraper, a brown brick mountain; you walk under its arches on Vesey Street
+  // ------------------------------------------------------------------ the Barclay-Vesey Building (1926): the first deco skyscraper, a brown brick mountain; the building itself: downtowntowers.js
   S('dBrown', { tex: 'brickbuff', wall: '#a08061', sp: '#6e5a48', mu: '#3c3732', bay: 2.7, w: 1.5, fh: 3.95 }, 'dLimV'); S('dBrownP', { kind: 0 }, 'dBrown');
-  L.town('barclayVesey', {
-    local: false, near: 200, high: 90,
-    shell: function (k) {
-      var P = L.wound(D.barclayVesey.l[0][2]), f = L.wallOf(P, 0.02, 1), n = 4, i, inn; f.i %= n; k.mass('barclayVesey', { s: 'dBrown', lip: 'dLim' + 'P2', solid: false, from: 52.2 }); k.prism(P, 13, 52.1, 'dBrown', { t: 1.2 }); k.cap(P, 52.1, 'gravel'); k.parapet(P, 52.1, 1.6, 'limeP', 0.5); k.cornice(P, 12.6, [[0, 0], [0.4, 0.2], [0.4, 0.9], [0, 1]], 'limeP');
-      k.prism(P, 0, 13, 'dArch', { fl: 1, each: function (q) { return q === f.i ? false : null; } }); k.at(f.x, f.z, f.yaw); var w = f.len, H = [], m = 12; for (i = 0; i < m; i++) H.push(k.arch(1.5 + (i + 0.5) * (w - 3) / m, 0, 4.6, 5.2, 10)); k.face(-w / 2, 0, w / 2, 0, 0, [0, 0, w, 0, w, 13, 0, 13], H, 'lime', { deep: 1.1, rim: false });
-      k.quad([-w / 2, 0, -5.4], [w / 2, 0, -5.4], [w / 2, 9, -5.4], [-w / 2, 9, -5.4], 'dStore'); k.flood = ['#ffd9a0', 0.9, 0.9, 0, 9]; k.cap([-w / 2, -5.4, w / 2, -5.4, w / 2, -0.9, -w / 2, -0.9], 8.4, 'dBuffP', { down: true }); k.flood = null; k.cap([-w / 2, -5.4, w / 2, -5.4, w / 2, 0, -w / 2, 0], 0.15, 'granite');
-      for (i = 0; i <= m; i++) k.solid2(-w / 2 + 1.5 + i * (w - 3) / m, -0.55, (w - 3) / m / 2 - 2.3, 0.55, 0, 13); k.solid2(0, -2.6, w / 2, 2.6, 8.6, 52); k.at(); inn = P.slice(); var a = f.i * 2, b = (a + 2) % 8, s = [Math.sin(f.yaw) * 5.4, Math.cos(f.yaw) * 5.4]; inn[a] -= s[0]; inn[a + 1] -= s[1]; inn[b] -= s[0]; inn[b + 1] -= s[1]; k.hull(inn, 0, 52);
-      var T = D.barclayVesey.l.filter(function (l) { return l[0] > 139; })[0][2], o = k.on(T, 0, 1); k.flood = ['#ffe6bd', 0.6, 0.9, 120, 152]; k.box(0, 0, o.w - 3, o.d - 3, 148.6, 152, 'dBrownP'); L.four(1, [0], function () {}); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { k.box(c[0] * o.w / 2, c[1] * o.d / 2, 3, 3, 138, 151, 'limeP'); }); k.flood = null;
-    }
-  });
   S('dLimP2', { kind: 0, tex: 'stone', wall: '#c8bda8', jh: 0.9 }, 'dLim');
 
   // ------------------------------------------------------------------ 90 West Street (1907): cream terracotta, thin gothic shafts, and a green mansard with a crowd of dormers
   S('dTerra', { kind: 1, bay: 3.0, fh: 3.8, w: 1.75, h: 2.4, sill: 0.6, n: 2, mw: 0.18, dep: 0.32, px: 1, py: 2, span: 1, tex: 'stucco', wall: '#cfc6b3', sp: '#b2a993', mu: '#8d8674', bl: 0.35, e: 0.8, rough: 0.55 }); S('dTerraP', { kind: 0 }, 'dTerra');
-  L.town('west90', {
-    local: false, near: 190,
-    shell: function (k) {
-      var P = L.wound(D.west90.l[0][2]), T = L.grow(P, -3.4), i, n = P.length / 2; k.hull(P, 0, 78); k.prism(P, 0, 11, 'dArch', { fl: 1 }); k.prism(P, 11, 74, 'dTerra', { t: 1 }); k.flood = ['#fff0cc', 0.8, 0.9, 60, 100]; k.cornice(P, 58, [[0, 0], [0.5, 0.4], [0.6, 1.1], [0, 1.3]], 'dTerraP'); k.cornice(P, 73, [[0, 0], [0.5, 0.6], [1.5, 1.4], [1.6, 2.6], [0.9, 2.8], [0.9, 3.8], [0.2, 3.8]], 'dTerraP');
-      for (i = 0; i < n; i++) {   // the mansard, its dormers in two rows, a thin turret at each corner
-        var j = (i + 1) % n, a = [P[i * 2], P[i * 2 + 1]], b = [P[j * 2], P[j * 2 + 1]], c = [T[j * 2], T[j * 2 + 1]], d = [T[i * 2], T[i * 2 + 1]], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), y = Math.atan2(-dz, dx) + PI, m, q; k.quad([b[0], 76, b[1]], [a[0], 76, a[1]], [d[0], 90, d[1]], [c[0], 90, c[1]], 'verdi', { plain: true }); if (l < 6) continue;
-        m = Math.max(1, Math.round((l - 3) / 5.2)); for (q = 0; q < m; q++) { var t = (1.5 + (q + 0.5) * (l - 3) / m) / l, nx = dz / l, nz = -dx / l; k.box(a[0] + dx * t - nx * 1.0, a[1] + dz * t - nz * 1.0, 2.3, 2.6, 76, 81, 'dTerraP', { yaw: y }); k.pyr(a[0] + dx * t - nx * 0.8, a[1] + dz * t - nz * 0.8, [[1.35, 81], [0.05, 85]], 'verdi', { turn: PI / 4 + y }); if (q) { t -= (l - 3) / m / l / 2; k.box(a[0] + dx * t - nx * 2.6, a[1] + dz * t - nz * 2.6, 1.6, 2.2, 82, 86, 'verdi', { yaw: y }); } }
-        k.lathe(a[0], a[1], [[1.0, 58], [1.0, 79], [1.25, 79.3], [0.05, 87]], 6, 'dTerraP', { flat: true });
-      }
-      k.cap(T, 90, 'gravel'); k.parapet(T, 90, 0.8, 'verdi'); var o = k.on(D.west90.l[2][2], -1, 0.4); k.box(0, 0, o.w * 0.7, o.d * 0.7, 90, 95, 'dTerraP'); k.hip([[o.w * 0.37, o.d * 0.37, 95], [o.w * 0.2, o.d * 0.1, 101]], 'verdi'); k.flood = null;
-    },
-    detail: function (k) { var w = k.side(D.west90.l[0][2], -1, 0.45), i, n = 6; k.flood = ['#fff0cc', 0.5, 0.2, 0, 14]; for (i = 0; i <= n; i++) { var x = -w / 2 + 0.6 + i * (w - 1.2) / n; k.tube([[x, 0.2, 0.3], [x, 12, 0.3]], 0.42, 6, 'dTerraP'); k.lathe(x, 0.35, [[0.6, 12], [0.7, 13.4], [0.05, 16.5]], 6, 'dTerraP'); } }
-  });
+  // downtowntowers.js
 
   // ------------------------------------------------------------------ the Standard Oil Building, 26 Broadway (1928): its front bends with Broadway, its tower doesn't; an oil lamp on the pyramid
   L.town('broadway26', {
@@ -783,7 +761,7 @@
   L.town('church90', { local: false, near: 0, shell: function (k) { var P = D.church90.l[0][2]; k.mass('church90', { s: 'dLimV', base: [12.5, 'dStore', { fl: 2 }], lip: 'limeP', lipH: 1.5 }); k.cornice(P, 41, [[0, 0], [0.5, 0.3], [0.6, 1.2], [0, 1.5]], 'limeP'); [[0.03, -1], [-0.03, 1]].forEach(function (d) { var w = k.side(P, d[0], d[1]), i; for (i = -4; i <= 4; i++) k.box(i * w / 9.4, 0.3, 1.8, 0.8, 0, 13, 'limeF', { plain: true }); }); [[618, 5414], [551, 5406]].forEach(function (c, i) { k.at(c[0], c[1], 0.03); k.box(0, 0, i ? 14 : 16, i ? 16 : 24, 82, 88, 'limeP'); k.hip([[i ? 6 : 7, i ? 7 : 11, 88], [2, 5, 91]], 'verdi'); }); } });   // 1935: the post office, two towers on a block
   L.town('park30', { local: false, near: 0, high: 120, shell: function (k) { k.mass('park30', { s: 'dLimV', base: [12, 'dStore', { fl: 2 }], lip: 'limeP', lipH: 1.8 }); var T = D.park30.l[2][2], b = k.on(T, 1, 0), w = b.w / 2, d = b.d / 2; k.flood = ['#fff0d2', 0.8, 1, 262, 290]; k.box(0, 0, b.w - 4, b.d - 4, 280, 286, 'limeP'); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { k.pyr(c[0] * (w - 1.6), c[1] * (d - 1.6), [[1.3, 270], [1.3, 285], [0.9, 285.3], [0.9, 287], [0.1, 290]], 'limeP'); }); k.flood = null; } });   // 2016, limestone in the manner of the 1920s
   S('dWest', { wall: '#967159', sp: '#6b5143', tex: 'brickbuff', bay: 2.5, w: 1.35 }, 'dBrown');
-  L.town('west20', { local: false, near: 0, high: 80, shell: function (k) { k.mass('west20', { s: 'dWest', base: [15.4, 'dArch', { fl: 1 }], lip: 'dLimP2', lipH: 1.6 }); var T = D.west20.l[D.west20.l.length - 1][2]; k.on(T, 1, 0); k.flood = ['#ffdca8', 0.8, 1, 140, 170]; k.box(0, 0, 7.6, 7.6, 162, 166, 'dWest', { plain: true }); L.four(3.4, [-3.4], function (x, z) { k.box(x, z, 1.4, 1.4, 155, 168, 'dLimP2', { plain: true }); }); k.flood = null; } });   // the Downtown Athletic Club (1930): orange brick, corners cut and cut again
+// the Downtown Athletic Club, 20 West Street: downtowntowers.js
   L.town('jewishMuseum', {   // a museum beside the water: three hexagons of pale granite stacked to a stepped roof
     near: 0, local: false, shell: function (k) { var A = D.museum.l, W = A[3][2], c = [343.1 - 16.3, 6388.2 - 11], i, n; k.mass('museum', { s: 'dPale', lip: 'dPale', to: 22.8, skip: function (l) { return l[0] < 14 && l[0] > 13 && l[2][0] < 330 || l[0] > 22; } }); void W; k.at(c[0], c[1], 0); k.flood = ['#fff0d2', 0.6, 0.7, 0, 27]; n = PI / 6; k.lathe(0, 0, [[19.6, 0], [19.6, 13.4], [20, 13.6], [20, 14.2], [17, 14.2]], 6, 'granite', { flat: true, turn: n * 0 }); for (i = 0; i < 6; i++) k.lathe(0, 0, [[17.4 - i * 2.7, 14 + i * 2.1], [17.4 - i * 2.7, 16.1 + i * 2.1], [14.6 - i * 2.7, 16.1 + i * 2.1]], 6, i % 2 ? 'granite' : 'marbleP', { flat: true }); k.cap([-3, -3, 3, -3, 3, 3, -3, 3], 26.7, 'marbleP'); k.flood = null; }
   });
