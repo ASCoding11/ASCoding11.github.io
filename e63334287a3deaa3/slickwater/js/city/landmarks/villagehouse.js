@@ -180,13 +180,13 @@
   var PC = ['black', 'green', 'red', 'navy', 'white', 'wood', 'cream', 'teal', 'blue', 'green', 'black', 'grey', 'wood'], AW = ['Red', 'Green', 'Black', 'Stripe', 'Navy', 'White', 'Wine', 'Yellow', 'Teal'], TR = { fed: ['white', 'cream', 'green'], greek: ['white', 'cream', 'brown', 'white'], ital: ['brown', 'black', 'green', 'cream', 'rust', 'brown'], neo: ['black', 'brown', 'red', 'green', 'rust'], queen: ['red'], ren: ['cream', 'green', 'grey', 'brown'], ten: ['green', 'brown', 'black', 'red', 'cream', 'grey'] };
   // Which houses of the list have shops in assets/city/shops.bin: r.real = { side of the outline: that front of the list }, once, when the first of them is asked for. Such
   // a front (o.real) has no street floor here: shopfront.js, hand(), puts one of the city's own shopfronts there, V.G metres high. A house up a high stoop stays
-  // a home, and the corners people know (V.CORNERS, V.NAMED) keep the shops drawn for them. Gives [{ r: the house, a, b: the front's ends, f: its line in the list, t: its tile }].
+  // a home, and the corners people know (V.CORNERS, V.NAMED) keep the shops drawn for them. Gives [{ r: the house, a, b: the ends, f: its line in the list, t: its tile, front: not a side }].
   V.G = 3.7; var real = null;
   V.realShops = function () {
     if (real || !RP.Shopfront || !RP.Shopfront.near) return real || []; real = [];
     V.ROWS.forEach(function (G) { G.forEach(function (r) {
       if (V.NAMED[r[0]] || Object.keys(V.CORNERS).some(function (k) { return k.split('|')[0] === r[0]; }) || r[9] > 0.95 && !(r[11] & 1)) return;
-      r[12].forEach(function (v, i) { if (i && !(i % 2)) return; var e = V.side(r[3], v), q = RP.Shopfront.near(e[0], e[1]); if (!q) return; (r.real = r.real || {})[v] = q.f; real.push({ r: r, a: e[0], b: e[1], f: q.f, t: q.t }); });
+      r[12].forEach(function (v, i) { if (i && !(i % 2)) return; var e = V.side(r[3], v), q = RP.Shopfront.near(e[0], e[1]); if (!q) return; (r.real = r.real || {})[v] = q.f; real.push({ r: r, a: e[0], b: e[1], f: q.f, t: q.t, front: !i }); });
     }); }); return real;
   };
   V.rowFront = function (r) {   // one line of the list as fronts for V.house
