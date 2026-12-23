@@ -9,7 +9,7 @@
   S.LIVERY = [ // earned by finishing chapters: shell, trim, under-plates
     { name: 'Gannet Ivory' }, { name: 'Lifeboat', shell: 0xe0561c, trim: 0xf1ead9, under: 0x141c2c }, { name: 'Deep Water', shell: 0x23474f, trim: 0xe9a93a, under: 0x0d1417 }, { name: 'Night Boat', shell: 0x22252b, trim: 0x7fd4e0, under: 0x0c0d10 }, { name: 'Salvage', shell: 0x9a6b3c, trim: 0xd9d2c0, under: 0x2b2019 }
   ];
-  var KET = { 0: { c: 0x3f6f68, r: .55, k: .15, u: 0x4a4744, w: 1, p: 1 }, 15: { c: 0xc9bfa4, r: .7, k: 0, w: 1 }, 6: { c: 0x0a0806, r: .08, m: .1 }, 7: { c: 0x3a1a08 } };
+  var KET = { 11: { c: 0x9a5426, u: 0x55301a }, 0: { c: 0x3f6f68, r: .55, k: .15, u: 0x4a4744, w: 1, p: 1 }, 15: { c: 0xc9bfa4, r: .7, k: 0, w: 1 }, 6: { c: 0x0a0806, r: .08, m: .1 }, 7: { c: 0x3a1a08 } };
   S.material = function (name, opts) {
     opts = opts || {}; var z = name === 'kettle' ? KET : {}, lv = name === 'kittiwake' && S.LIVERY[opts.livery || 0]; if (lv && lv.shell != null) z = { 0: { c: lv.shell }, 2: { c: lv.trim }, 1: { c: lv.under } };
     var m = Rig.material({ coat: R.q.coat && name !== 'kettle', zones: z, dirt: name === 'kettle' ? .6 : .3, patch: R.light, key: 'v' }); m.userData.u.uWet = R.wet; return m;
