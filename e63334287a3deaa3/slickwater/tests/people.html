@@ -35,7 +35,7 @@
     if (!STREET) ['city', 'roads', 'collide'].forEach(function (k) { var o = RP.sys.get(k); if (o) o.off = true, o.load = null; });
     if (!P.get('crowd')) RP.Chars.only = (P.get('who') || '').split(',');
     return Promise.all([RP.sys.load(), RP.Chars.load()]).then(function () {
-      if (RP.Chars.loadLate) return RP.Chars.loadLate();
+      RP.sys.rest(); return RP.Chars.loadLate();
     }).then(function () { if (P.get('lib')) return RP.Anim.more(P.get('lib'), Date.now()); }).then(function () {
       RP.sys.run('init'); RP.CityLight.now = true; if (P.get('sky')) RP.Weather.set(P.get('sky'), 0); if (P.get('reach')) RP.City.reach = [+P.get('reach'), 320];
       var S = R.scene, light = P.get('light') || 'day', c = Math.cos(at.yaw), sn = Math.sin(at.yaw), row = new T.Group(); row.position.set(at.x, 0, at.z); row.rotation.y = at.yaw; S.add(row);

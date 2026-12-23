@@ -113,7 +113,10 @@
     if (!T.run) T.run = r; else if (r.prio > T.run.prio) { cut(); if (T.run.prio) T.wait.unshift(T.run); else close(T.run); T.run = r; } else { T.wait.push(r); T.wait.sort(function (a, b) { return b.prio - a.prio; }); }
     return r;
   };
-  T.bark = function (name) { var m = RP.G.mission && RP.G.mission.id, k = m && T.S[m + '/' + name] ? m + '/' + name : 'any/' + name; if (!T.S[k]) return null; return T.play(k, { prio: 0 }); };
+  // (the mission's own before anybody's; <name>m is Mara's, when you are her)
+  T.bark = function (name) {
+    var m = RP.G.mission && RP.G.mission.id, her = RP.G.player && RP.G.player.who === 'mara', k = [m && her && m + '/' + name + 'm', m && m + '/' + name, her && 'any/' + name + 'm', 'any/' + name].filter(function (q) { return q && T.S[q]; })[0]; return k ? T.play(k, { prio: 0 }) : null;
+  };
   T.busy = function (min) { return !!(T.run && T.run.prio >= (min || 0)); };
   // the old HUD keeps up to two subtitles: take ours down when the next line comes, or when the talk stops
   function unsub() { var L = RP.HUD && !RP.HUD.line && RP.HUD.subs; if (L && T.shown) L.forEach(function (s) { if (s.text === T.shown) s.t = 0; }); T.shown = ''; }
