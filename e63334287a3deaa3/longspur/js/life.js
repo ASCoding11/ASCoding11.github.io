@@ -71,7 +71,7 @@ function gangStep(a, dt) {
   if (!inReach) { b.aimT = Math.max(b.aimT, 0.35); if (b.tok) { b.tok = false; firing--; } return; }
   if (!b.tok) { if (firing >= life.TOKENS + (b.boss ? 1 : 0)) return; b.tok = true; firing++; b.aimT = Math.max(b.aimT, 0.3 + rnd() * 0.4); }
   b.aimT -= dt; if (b.aimT > 0) return;
-  const pv = p.mount ? p.mount.v : p.sp, miss = (0.48 + d * 0.031 + pv * 0.12 + (p.crouch > 0.5 ? 0.35 : 0) + (m ? 0.7 : 0)) * (b.boss ? 0.7 : 1) * (LS.player.steadyOn ? 1.6 : 1) * (LS.time.t - b.first < 1.2 ? 1.8 : 1);
+  const pv = p.mount ? p.mount.v : p.sp, miss = (0.52 + d * 0.032 + pv * 0.12 + (p.crouch > 0.5 ? 0.35 : 0) + (m ? 0.7 : 0)) / (b.skill || 1) * (b.boss ? 0.7 : 1) * (LS.player.steadyOn ? 1.6 : 1) * (LS.time.t - b.first < 1.2 ? 1.8 : 1);
   if (!b.first) b.first = LS.time.t; LS.guns.npcFire(a, p, miss); b.shots = (b.shots || 0) + 1; const P = PACE[a.gun] || PACE.revolver; b.aimT = lerp(P[0], P[1], rnd()) * (b.boss ? 0.8 : 1);
   if (b.shots >= LS.guns.G[a.gun || 'revolver'].mag) { b.shots = 0; b.load = 2.4 + rnd(); } if (rnd() < 0.45) { b.tok = false; firing--; }
 }
@@ -79,7 +79,7 @@ function gangStep(a, dt) {
 life.gang = function (posts, o) {
   o = o || {}; const out = []; posts.forEach((q, i) => {
     const boss = o.boss && i === 0, a = new folk.Actor({ seed: 300 + Math.floor(rnd() * 900), team: 'gang', mask: boss ? 0 : pick(MASK), hat: boss ? '#1f1b18' : pick(['#1f1b18', '#3a2c20', '#4a4038']), vest: boss ? '#5b2f28' : null, hp: boss ? o.boss.hp : 55 + Math.floor(rnd() * 30), name: boss ? o.boss.name : '', holster: 1, beard: boss ? 1 : null, stout: boss }, q.x, q.z, q.a || rnd() * 6);
-    a.setGun(boss ? o.boss.gun || 'rifle' : o.guns ? o.guns[i % o.guns.length] : pick(['revolver', 'revolver', 'revolver', 'rifle', 'shot'])); a.data = { state: 'idle', post: { x: q.x, z: q.z, a: q.a || 0 }, k: rnd(), los: rnd() * 0.4, side: rnd() < 0.5 ? 1 : -1, boss, load: 0, aimT: 0.6, think: 0, asleep: o.asleep }; a.brain = gangStep; a.puff = [0.5, 0.45, 0.4];
+    a.setGun(boss ? o.boss.gun || 'rifle' : o.guns ? o.guns[i % o.guns.length] : pick(['revolver', 'revolver', 'revolver', 'rifle', 'shot'])); a.data = { state: 'idle', post: { x: q.x, z: q.z, a: q.a || 0 }, k: rnd(), los: rnd() * 0.4, side: rnd() < 0.5 ? 1 : -1, boss, load: 0, aimT: 0.6, think: 0, asleep: o.asleep, skill: o.skill || 1 }; a.brain = gangStep; a.puff = [0.5, 0.45, 0.4];
     if (i >= posts.length - (o.riders || 0)) { const h = new folk.Mount(pick(['bay', 'black', 'chestnut', 'grey']), q.x, q.z, q.a || 0, true); h.owner = 'gang'; a.ride(h); a.data.horse = h; }
     out.push(a); }); life.gangs.push(out); if (o.alert) { const p = pla(); for (const a of out) rouse(a, p); } return out;
 };
