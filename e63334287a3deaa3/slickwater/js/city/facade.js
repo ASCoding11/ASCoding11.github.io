@@ -56,7 +56,7 @@
   F.load = function () {   // the shop signs: colour, and in alpha how much of it lights up at night
     return new Promise(function (res) { new T.TextureLoader().load('assets/tex/signs.webp?v=1', function (t) { t.anisotropy = R.aniso || 4; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.premultiplyAlpha = false; F.U.tSigns.value = t; res(); }, undefined, function () { res(); }); });
   };
-  F.U = { tSt: { value: null }, tSigns: { value: null }, uWet: RP.wetU };
+  F.U = { tSt: { value: null }, tSigns: { value: null }, uWet: RP.wetU, uSR: RP.Scans.uSR, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
   F.HASH = 'float h11(float n){ return fract(sin(n * 127.1) * 43758.5453); }';
   // which room (tools/tex/rooms.py) goes with which sign (tools/signs), four a row from the top: a letter for each, a = 0
   F.TRADE = 'kacm tmkf jbtp cjcr lfma jakt kbcp aekj dkfk cmnj hpam kdkc ttpf mcaj skde nijf mnaj tlcf krld sqmf rhnt lfnl gjka njkd mcsn tjmc akgq aiko ckji kpte hsjm nkaj';
@@ -89,7 +89,7 @@
     'vU = vec2(run - aU.x / 64.0 - position.x * wl, transformed.y);'].join('\n');
 
   var FHEAD = [
-    'uniform highp sampler2D tSt; uniform highp sampler2DArray uSR; uniform float uWet;',
+    'uniform highp sampler2D tSt; uniform float uWet;',
     '#ifdef SIGNS', 'uniform sampler2D tSigns;', '#endif',
     'flat varying vec4 vA; flat varying vec4 vB; flat varying vec4 vC; flat varying vec4 vD; varying vec2 vU;',
     'vec3 fCol, fN, fEmi; float fRough, fMetal, fSun, fOcc;',
@@ -105,7 +105,8 @@
 
   // the room behind a pane. o: where the ray enters (x from the left wall, y from the floor), d: its direction (z into the room), s: the room's width, height, depth
   // lit: how bright its lamps are; the pictures are photographs, taken from the middle of the room, laid on the walls of a box
-  var ROOM = [
+  var ROOM = [   // (landmarks.js uses this as well)
+    'uniform highp sampler2DArray uSR;',
     'vec3 boxHit(vec2 o, vec3 d, vec3 s, out float t){ vec3 q = vec3((d.x > 0.0 ? s.x - o.x : o.x) / max(abs(d.x), 1e-4), (d.y > 0.0 ? s.y - o.y : o.y) / max(abs(d.y), 1e-4), s.z / max(d.z, 1e-3)); t = min(q.x, min(q.y, q.z)); return q; }',
     'vec3 photo(vec2 o, vec3 d, vec3 s, float layer, float flip, vec3 lit){',
     '  float t; boxHit(o, d, s, t); vec3 p = vec3(o, 0.0) + d * t, e = p - vec3(s.x * 0.5, min(1.55, s.y * 0.5), s.z * 0.42); e.x *= flip; e.y *= e.y > 0.0 ? 3.0 / s.y : 1.0;',
@@ -275,7 +276,7 @@
     m.customProgramCacheKey = function () { return 'gb-facade'; }; m.shadowSide = T.BackSide;   // (only the walls turned from the sun are drawn in the shadow map: the same shadow, and the lit ones can't speckle)
     var main = FMAIN.join('\n').replace('GROUNDFLOOR', FGROUND.join('\n'));
     m.onBeforeCompile = function (s) {
-      Object.assign(s.uniforms, F.U, RP.Sky.U, { uSA: RP.Scans.uSA, uSB: RP.Scans.uSB, uSR: RP.Scans.uSR });
+      Object.assign(s.uniforms, F.U, RP.Sky.U, { uSA: RP.Scans.uSA, uSB: RP.Scans.uSB });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VHEAD).replace('#include <beginnormal_vertex>', VBASE).replace('#include <begin_vertex>', VPOS);
       s.fragmentShader = s.fragmentShader
         .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + RP.Scans.glsl() + RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR + '\n' + FHEAD + '\n' + RP.Night.HOURS + '\n' + ROOM)

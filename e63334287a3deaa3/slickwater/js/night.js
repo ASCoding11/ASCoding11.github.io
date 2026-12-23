@@ -136,7 +136,7 @@
 
   N.frame = function () {
     var S = RP.Sky, t = (RP.Clock.h + 12) % 24, H = U.uHr.value, c = R.camera, p = RP.G.focus || c.position, i, a = 0, b = 0; if (!RP.City) return;
-    H[0] = t; H[1] = S.lampK; for (i = 0; i < rnd.length; i += 3) { a += home(t, rnd[i], rnd[i + 1], rnd[i + 2]); b += work(t, rnd[i], rnd[i + 1]); } H[2] = a * 3 / rnd.length; H[3] = b * 3 / rnd.length;
+    H[0] = t; H[1] = S.lampK; for (i = 0; i < rnd.length; i += 3) { a += home(t, rnd[i], rnd[i + 1], rnd[i + 2]); b += work(t, rnd[i], rnd[i + 1]); } H[2] = a * 3 / rnd.length; H[3] = b * 3 / rnd.length; RP.Facade.U.uNight.value = S.lampK; RP.Facade.U.uLitWin.value = (0.3 * H[2] + 0.7 * H[3]) * Math.min(1, S.lampK * 3);
     // lamps come on one by one while the sun goes down
     N.on = RP.M.clamp((1.2 - S.elev + (RP.Weather.dark || 0) * 12) / 3.2, 0, 1); N.k = S.lampK * N.on; U.uNK.value[0] = N.k * 3.1416; U.uNK.value[1] = S.lampK * 3.1416;
     if (N.on > 0 && RP.City.count && ready()) {
