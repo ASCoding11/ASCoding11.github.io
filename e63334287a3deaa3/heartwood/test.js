@@ -91,26 +91,35 @@ function doJob(c, j, secs) { let t = 0; while (t < secs && !j.d) { c.step(0.1, h
 // the test player's hands for the treehouse: one step (where to walk) towards the piece being built, whatever its job is
 // (logs of any wood come from the woods in `only`)
 function houseHands(c, only) {
-  const P = c.S.p, h = c._b = c._b || {}, now = c.house.now(), n = k => P.stack.filter(x => x[0] === k).length, D2 = D.HOUSE, cap = c.stackCap(), saw = D.STATIONS.saw, shop = D.STATIONS.shop;
-  const go = (x, z, stop) => { const w = steer(c, P.x, P.z, x, z), far = w[0] !== x || w[1] !== z, dx = w[0] - P.x, dz = w[1] - P.z, m = Math.hypot(dx, dz); if (!far && m <= stop) return { mx: 0, mz: 0 }; const k = !far && m < 1 ? 1 : 1 / (m || 1); return { mx: dx * k, mz: dz * k }; }, at = p => go(p[0], p[1], 0.5);
-  if (!now) return null; if (h.n !== now.n) { h.n = now.n; h.to = h.w = 0; }
-  const q = c.house.spot(); if (q) return at(q);
-  const pots = c.house.pots(); if (pots.length) { const p = pots[now.n % pots.length]; return at([p.x, p.z]); }
+  const now = c.house.now(), h = c._b = c._b || {}; if (!now) return null; if (h.n !== now.n) { h.n = now.n; h.to = h.w = 0; }
+  const q = c.house.spot(), pots = c.house.pots(), p = pots[now.n % pots.length]; return q ? walkTo(c, q, 0.5) : p ? walkTo(c, [p.x, p.z], 0.5) : fetchHands(c, h, now, D.HOUSE.drop, only);
+}
+// and for the river boat: over to it while it has a present on board, else what it asks for, one kind after the other
+function boatHands(c) {
+  if (c.boat.gift()) return walkTo(c, D.BOAT.drop, 0.5);
+  const h = c._r = c._r || {}, i = c.boat.wish().findIndex(p => p.got < p.of), p = c.boat.wish()[i]; if (!p) return null; const id = c.boat.got() + '/' + i; if (h.n !== id) { h.n = id; h.to = h.w = 0; }
+  return fetchHands(c, h, { k: p.k, job: p.sp ? 'wood' : p.k, sp: p.sp, got: p.got, of: p.of }, D.BOAT.drop);
+}
+function walkTo(c, p, stop) { const P = c.S.p, w = steer(c, P.x, P.z, p[0], p[1]), far = w[0] !== p[0] || w[1] !== p[1], dx = w[0] - P.x, dz = w[1] - P.z, m = Math.hypot(dx, dz); if (!far && m <= stop) return { mx: 0, mz: 0 }; const k = !far && m < 1 ? 1 : 1 / (m || 1); return { mx: dx * k, mz: dz * k }; }
+// fetch what `now` asks for and carry it to `drop`
+function fetchHands(c, h, now, drop, only) {
+  const P = c.S.p, n = k => P.stack.filter(x => x[0] === k).length, cap = c.stackCap(), saw = D.STATIONS.saw, shop = D.STATIONS.shop;
+  const go = (x, z, stop) => walkTo(c, [x, z], stop), at = p => go(p[0], p[1], 0.5);
   let raw = false;   // logs that are only on their way to the sawmill
   if (now.k !== 'log') {
     const st = now.k === 'furn' ? 'shop' : 'saw', out = c.S.sts[st].out.length, much = Math.min(cap, now.of - now.got);
     if (n('log')) { if (n('log') >= cap / 2) h.raw = 1; if (h.raw) return at(saw.in); } else h.raw = 0;
     if (now.k === 'furn' && n('plank')) return at(shop.in); if (now.k === 'plank' && n('furn')) return at(D.MARKET.sell);
     if (h.to && !n(now.k)) h.to = 0; if (n(now.k) >= much || (n(now.k) && P.stack.length >= cap)) h.to = 1; else if (n(now.k) && !out) { h.w = (h.w || 0) + 0.1; if (h.w > 6) { h.w = 0; h.to = 1; } }
-    if (h.to) return at(D2.drop); if (out || n(now.k) || c.S.sts[st].inq.length) return at(D.STATIONS[st].out);
+    if (h.to) return at(drop); if (out || n(now.k) || c.S.sts[st].inq.length) return at(D.STATIONS[st].out);
     if (now.k === 'furn' && c.S.sts.saw.out.length) return at(saw.out); raw = true;
   } else {
     if (n('plank')) return c.stOpen('shop') ? at(shop.in) : at(D.MARKET.sell); if (n('furn')) return at(D.MARKET.sell);
     const right = P.stack.filter(x => x[0] === 'log' && (now.job !== 'wood' || c.spOf(x[1]) === now.sp)).length;   // other wood goes to the sawmill
     if (h.to && !right) h.to = 0; if (n('log') - right > cap / 2) h.raw = 1; if (h.raw) { if (n('log')) return at(saw.in); h.raw = 0; }
-    if (right && P.stack.length >= cap || right >= now.of - now.got) h.to = 1; if (h.to) return at(D2.drop);
+    if (right && P.stack.length >= cap || right >= now.of - now.got) h.to = 1; if (h.to) return at(drop);
   }
-  const to = raw ? saw.in : D2.drop, want = raw ? null : now.job === 'wood' ? [now.sp] : only;
+  const to = raw ? saw.in : drop, want = raw ? null : now.job === 'wood' ? [now.sp] : only;
   let best = null, bd = 1e9; D.TREES.forEach((t, i) => { const tr = c.S.trees[i], hits = Math.ceil(D.SPECIES[t.sp].hp / c.dmg()) * c.swingTime(); if (!c.treeOn(i) || hits > 6 || (want && want.indexOf(t.sp) < 0)) return;
     const logs = tr.st === 1 && tr.left > 0 && tr.t <= 0; if (tr.st !== 0 && !logs) return; const m = Math.hypot(t.x - P.x, t.z - P.z) / c.moveSpeed() + (logs ? 0 : hits) + 0.5 * Math.hypot(t.x - to[0], t.z - to[1]) / c.moveSpeed(); if (m < bd) { bd = m; best = t; } });
   if (!best) return { mx: 0, mz: 0 };
@@ -963,7 +972,7 @@ test('the goal pill and the arrow say the same: following the arrow, money only 
     if (c.S.cash < cash - 1e-9 && !banked) { paid++; const at = c.padAt(); if (p && at && at.id !== p.id) other.push((i / 600).toFixed(1) + ' min: pill ' + p.id + ', paid ' + at.id); }
   }
   assert.ok(paid > 100, 'paid ' + paid); assert.ok(other.length < paid * 0.02, other.length + ' of ' + paid + ' payments went elsewhere: ' + other.slice(0, 4).join('; '));
-  assert.ok(/Start a new camp'\); sub = t\('Purple button under your cash/.test(pill), 'and a new camp says where to start it');
+  assert.ok(/t\('A new camp earns ×\{x\}'[^\n]*Stand on the star/.test(pill), 'and a new camp says where to start it');
   assert.ok(flips <= 12, 'the pill changed its mind ' + flips + ' times in 30 minutes with nothing bought');
 });
 
@@ -1225,6 +1234,64 @@ test('helpers find their way round the buildings and never stand inside one', ()
     ['plank', 'dip', 'tap', 'nail', 'house', 'zip', 'zipEnd', 'hall'].forEach(e => assert.ok(w.includes("case '" + e + "':"), 'world: ' + e)); ['houseNew', 'houseDay', 'nail', 'house', 'dip', 'houseNo', 'star', 'door', 'hall'].forEach(e => assert.ok(g.includes("case '" + e + "':"), 'game: ' + e));
   });
 
+  // ---- the river boat (js/boat.js, js/gifts.js)
+  const BO = D.BOAT, dock = (n, camp) => { const c = hills(null, camp); day(c, n || 1); run(c, 2); return c; };
+  // everything it asks for, straight onto the boat; then the trip
+  const fill = c => { c.boat.wish().forEach(w => { for (let i = w.got; i < w.of; i++) c.boat.take([w.k, w.sp ? D.SPECIES[w.sp].v : 1]); }); }, sail = c => { fill(c); c.boat.pass(BO.trip); run(c, 2); }, collect = c => { put(c, BO.drop[0], BO.drop[1]); run(c, 1); put(c, 0, 6); };
+  test('boat: it comes the day after the hills open, waits for as long as it takes, and is never there before the hills and the workshop', () => {
+    const a = fresh(); a.S.stats.sold = 1; day(a, 5); open(a, ['trees1', 'jack1', 'carry', 'forest', 'workshop']); day(a, 5); run(a, 3); assert.ok(!a.S.boat && !a.boat.here());
+    const c = hills(); assert.ok(c.S.boat && !c.boat.here(), 'not on the first day'); run(c, 60); assert.ok(!c.boat.here()); const evs = []; day(c, 1); for (let i = 0; i < 30; i++) { c.step(0.1, null); evs.push(...c.ev.map(e => e.e)); c.ev.length = 0; } assert.ok(c.boat.here() && evs.filter(e => e === 'boatNew').length === 1);
+    const w = JSON.stringify(c.boat.wish()); day(c, 60); run(c, 5); assert.strictEqual(JSON.stringify(c.boat.wish()), w, 'two months later it is the same wish'); assert.strictEqual(c.boat.got(), 0);
+    // somebody who already knows the hills has it at once; whoever has only the first piece of the treehouse waits a day
+    const o = JSON.parse(JSON.stringify(hills().save())); delete o.boat; o.th.o = 7; const k = fresh(); k.load(o); day(k, 0); run(k, 3); assert.ok(k.boat.here()); const s = fs.readFileSync(__dirname + '/js/boat.js', 'utf8'); assert.ok(!/streak:|expire/.test(s));
+  });
+  test('boat: it takes what it asks for from your arms and nothing else, says so once a visit, and goes when it is full; no helper and no time away loads it', () => {
+    const c = dock(); let w = c.boat.wish(); assert.deepStrictEqual(w.map(p => p.k), ['plank', 'furn']); put(c, BO.drop[0], BO.drop[1]); c.S.p.stack = [['log', 1], ['plank', 3], ['log', 1]]; let said = 0; for (let i = 0; i < 80; i++) { c.step(0.1, null); said += c.ev.filter(e => e.e === 'boatNo').length; c.ev.length = 0; }
+    assert.ok(c.S.p.stack.length === 2 && c.S.p.stack.every(x => x[0] === 'log') && c.boat.wish()[0].got === 1 && !said, 'it took the plank, and had no need to speak'); put(c, 0, 6); run(c, 1); put(c, BO.drop[0], BO.drop[1]); for (let i = 0; i < 80; i++) { c.step(0.1, null); said += c.ev.filter(e => e.e === 'boatNo').length; c.ev.length = 0; } assert.strictEqual(said, 1);
+    const b = JSON.stringify(c.S.boat.w); put(c, 0, 6); run(c, 300); c.skipTime(36000); assert.strictEqual(JSON.stringify(c.S.boat.w), b, 'nobody else loads it');
+    fill(c); assert.ok(!c.boat.here() && c.boat.away() > BO.trip - 5 && !c.boat.gift()); run(c, 60); assert.ok(c.boat.away() < BO.trip - 55 && !c.boat.here());
+    const o = JSON.parse(JSON.stringify(c.save())), d = fresh(); d.load(o); day(d, 1); d.S.lastSeen = 1e12; d.offline(1e12 + BO.trip * 1000); run(d, 2); assert.ok(d.boat.gift(), 'the trip goes on while the page is shut'); assert.strictEqual(d.boat.got(), 0, 'and the present waits for you'); const m = d.saleValue(['plank', 1]); collect(d); assert.strictEqual(d.boat.got(), 1); near(d.saleValue(['plank', 1]) / m, 1 + BO.per); assert.ok(d.boat.wish().length > 0, 'the next wish is there at once');
+  });
+  test('boat: twenty-four presents, one from each shop in turn, no two wishes in a row alike, and then it is done', () => {
+    const c = dock(1, 1); let was = ''; assert.strictEqual(BO.gifts.length % D.ORDER.who.length, 0); assert.strictEqual(BO.wish.length, D.ORDER.who.length);
+    for (let i = 0; i < BO.gifts.length; i++) { assert.strictEqual(c.boat.who(), D.ORDER.who[i % 8]); const w = c.boat.wish(), key = w.map(p => p.k + p.sp).join(); assert.notStrictEqual(key, was, 'number ' + i); was = key; w.forEach(p => { assert.ok(p.of >= 4 && p.of <= BO.max && p.got === 0); if (p.k === 'log') assert.ok(c.woodsOn().includes(p.sp), p.sp); }); if (w.length > 1 && w.every(p => p.k === 'log')) assert.notStrictEqual(w[0].sp, w[1].sp); sail(c); assert.strictEqual(c.boat.gift()[0], BO.gifts[i][0]); collect(c); }
+    assert.ok(c.boat.done() && !c.boat.here() && !c.boat.wish().length && c.boat.away() === 0); near(c.boat.mult(), 1 + 24 * BO.per); run(c, 60); assert.strictEqual(c.boat.got(), 24); const d = fresh(); d.load(JSON.parse(JSON.stringify(c.save()))); assert.strictEqual(d.boat.got(), 24);
+  });
+  test('boat: a new camp keeps the presents, a wish gets no bigger, and what is on board never fills it by itself', () => {
+    const c = hills(null, 0); D.PADS.forEach(p => { c.S.pads[p.id] = { lv: Math.min(p.max || 1, 12), paid: 0 }; }); c.load(c.save()); day(c, 1); run(c, 3); sail(c); collect(c); const w = c.boat.wish(); w.forEach(p => { for (let i = 0; i < p.of - 1; i++) c.boat.take(['log', D.SPECIES[p.sp].v]); }); assert.ok(c.boat.wish().every(p => p.got === p.of - 1));
+    c.S.run = 1e12; assert.ok(c.doLegacy()); assert.strictEqual(c.boat.got(), 1); near(c.boat.mult(), 1 + BO.per); assert.ok(!c.boat.here(), 'the hills are shut again'); day(c, 1); open(c, H4); day(c, 1); run(c, 2);
+    const n = c.boat.wish(); assert.ok(n.length === w.length && n.every((p, i) => p.of <= w[i].of && p.got < p.of && p.got > 0), JSON.stringify([w, n])); assert.ok(n.some((p, i) => p.of < w[i].of), 'a smaller axe, a smaller wish'); n.forEach(p => assert.ok(c.woodsOn().includes(p.sp)));
+  });
+  test('boat: an older save has none, a broken one reads as none or as something that works', () => {
+    const c = dock(1, 1), o = JSON.parse(JSON.stringify(c.save())), d = fresh(); d.load(o); assert.deepStrictEqual(d.S.boat, c.S.boat); delete o.boat; const e = fresh(); e.load(JSON.parse(JSON.stringify(o))); assert.strictEqual(e.S.boat, null);
+    [5, 'x', [], {}, { d: -1 }, { d: NaN }, { n: 5 }].forEach(b => { o.boat = b; const k = fresh(); k.load(JSON.parse(JSON.stringify(o))); assert.strictEqual(k.S.boat, null, JSON.stringify(b)); });
+    [{ d: 20000, n: 999 }, { d: 20000, n: 3, w: [['log', 'gold!', 1e9, 1e9], ['x', 1, 2, 3], 7], t: 1e9, g: 1 }, { d: 20000, n: -4, w: 'x', t: 'y', g: 'z', on: 1 }, { d: 20000, n: 2, w: [], t: 1e12, g: 1, r: 'q' }].forEach(b => { o.boat = b; const k = fresh(); k.load(JSON.parse(JSON.stringify(o))); day(k, 2); run(k, 5); const s = k.S.boat; assert.ok(s.n >= 0 && s.n <= 24 && s.t <= BO.trip, JSON.stringify(s)); if (!k.boat.done()) { for (let i = 0; i < 2; i++) { if (!k.boat.gift()) sail(k); collect(k); } assert.ok(k.boat.got() > s.n - 1, JSON.stringify(k.S.boat)); } });
+  });
+  test('boat: for the test player a load is one to four minutes of felling, sawing and carrying, never a day\'s work', () => {
+    const c = dock(1, 1), t = []; for (let i = 0; i < 8; i++) { let s = 0; const n = c.boat.got(); while (c.boat.wish().length && s < 900) { c.step(0.1, boatHands(c)); c.ev.length = 0; s += 0.1; } assert.ok(!c.boat.wish().length, 'stuck at ' + JSON.stringify(c.S.boat)); t.push(Math.round(s)); c.boat.pass(BO.trip); run(c, 2); while (c.boat.got() === n) { c.step(0.1, boatHands(c)); c.ev.length = 0; } }
+    console.log('     loading the boat, seconds: ' + t.join(' ')); t.forEach(x => assert.ok(x > 5 && x < 300, t.join())); assert.ok(t.reduce((a, b) => a + b) / 8 < 180);
+  });
+  test('boat: every present has a place of its own, off the pads, trees, walls and spots you stand on, a drawing and a name in Spanish; nothing at the landing is blocked', () => {
+    const c = hills(null, 1), y = read('js/gifts.js'), solid = c.solids(), land = BO.gifts.filter(g => g[2][1] < 12.5), spots = [D.MARKET.sell, D.MARKET.cash, D.LEGACY.zone, D.HOUSE.drop, BO.drop, D.HOUSE.ride, D.HALL.door].concat(D.HOUSE.spots, D.HOUSE.pots, D.SHOP.slots, D.SPOTS.shelf, D.SPOTS.dock, ...Object.values(D.STATIONS).map(s => [s.in, s.out]));
+    assert.strictEqual(new Set(BO.gifts.map(g => g[0])).size, BO.gifts.length); BO.gifts.forEach(g => { assert.ok(new RegExp('\\n    ' + g[0] + ': function \\(b').test(y), 'no drawing: ' + g[0]); assert.ok(ES[g[1]], 'no Spanish: ' + g[1]); });
+    land.forEach((g, i) => { const q = g[2]; solid.forEach(b => assert.ok(q[0] < b[0] - 0.7 || q[0] > b[1] + 0.7 || q[1] < b[2] - 0.7 || q[1] > b[3] + 0.7, g[0] + ' in a wall')); D.TREES.forEach(t => assert.ok(Math.hypot(t.x - q[0], t.z - q[1]) > 1.9, g[0] + ' in a tree')); D.PADS.forEach(p => assert.ok(Math.hypot(p.x - q[0], p.z - q[1]) > 2, g[0] + ' on ' + p.id)); spots.forEach(s => assert.ok(Math.hypot(s[0] - q[0], s[1] - q[1]) > 1.7, g[0] + ' at ' + s)); land.slice(0, i).forEach(o => assert.ok(Math.hypot(o[2][0] - q[0], o[2][1] - q[1]) > 2.4, g[0] + ' and ' + o[0]));
+      D.AREAS.forEach(a => [0, 1].forEach(e => { const r = a.rect; if (q[1] > r[2] && q[1] < r[3]) assert.ok(Math.abs(q[0] - r[e]) > 0.9, g[0] + ' in a fence'); })); });
+    BO.gifts.filter(g => g[2][1] >= 12.5).forEach(g => assert.ok(Math.abs(g[2][0] - D.SHOP.road[0]) > 3, g[0] + ' on the bridge')); put(c, 0, 11); for (let k = 0; k < 400 && Math.hypot(c.S.p.x - BO.drop[0], c.S.p.z - BO.drop[1]) > 0.5; k++) c.step(0.1, walkTo(c, BO.drop, 0.4)); assert.ok(Math.hypot(c.S.p.x - BO.drop[0], c.S.p.z - BO.drop[1]) < 0.6, 'the landing can be walked to');
+    const h = read('index.html'), g = read('js/game.js'), w = read('js/world.js'); assert.ok(h.indexOf('js/boat.js') > h.indexOf('js/house.js') && h.indexOf('js/boat.js') < h.indexOf('js/core.js') && h.indexOf('js/gifts.js') > h.indexOf('js/yard.js') && h.indexOf('js/gifts.js') < h.indexOf('js/world.js')); ['load', 'boatOff', 'gift'].forEach(e => assert.ok(w.includes("case '" + e + "':"), e)); ['boatNew', 'boatNo', 'boatOff', 'boatIn', 'gift'].forEach(e => assert.ok(g.includes("case '" + e + "':"), e)); assert.ok(/Your presents from the boat/.test(g.match(/function askCamp[\s\S]*?\n  \}\n/)[0]), 'the question before a new camp says you keep them');
+  });
+
+  test('a new camp as the goal: only when it doubles sales, the next big thing is over eight minutes off and nothing can be paid for; after "Not yet" once a visit, for a minute', () => {
+    const camp = () => { const c = fresh(); c.S.stats.sold = 1; open(c, H4); c.S.run = 1e9; return c; }, c = camp(), key = c.padLeft(c.nextPad(false).id); c.S.cash = 0; assert.ok(c.legacyBoost() >= 1); c.income = () => key / 400; assert.ok(c.farOff(key) && !c.campTime(), 'under seven minutes: not yet'); c.income = () => key / 500; assert.ok(c.campTime()); assert.ok(!c.affords() && c.tellCamp()); const d = camp(); d.income = () => 0; d.S.cash = d.padLeft(d.cheapPad().id); assert.ok(d.affords() && !d.tellCamp(), 'something can be paid for');
+    assert.ok(!c.stays()); c.stays(true); const e = fresh(); e.load(JSON.parse(JSON.stringify(c.save()))); assert.ok(e.stays(), 'the answer is saved'); assert.ok(e.doLegacy() && !e.stays(), 'and forgotten in the next camp');
+    const g = read('js/game.js'), src = g.match(/var campT = 0[\s\S]*?\n  function campLine\(\) \{[\s\S]*?\n  \}\n/)[0]; const st = { up: false, time: true, no: false }; let clock = 5000; const mk = () => new Function('core', 'performance', 'started', src + 'return function () { starred = false; var r = campLine(); return r === starred && r; };')({ affords: () => st.up, campTime: () => st.time, stays: () => st.no }, { now: () => clock }, true);
+    let f = mk(); assert.ok(f()); clock += 1e6; assert.ok(f(), 'nobody has answered yet: it stays'); st.up = true; assert.ok(!f()); st.up = false; st.no = true; f = mk(); assert.ok(f(), 'the next visit'); clock += 59000; assert.ok(f()); clock += 2000; assert.ok(!f()); clock += 1e6; assert.ok(!f(), 'once a visit'); st.time = false; assert.ok(!mk()());
+    assert.ok(/\$\('lgNo'\)\.addEventListener\('click', function \(\) \{[^\n]*core\.stays\(true\); campHush = true;/.test(g), '"Not yet" is the answer'); assert.ok(/if \(starred\) edge\(D\.LEGACY\.zone\[0\], D\.LEGACY\.zone\[1\], '⭐'\)/.test(g), 'an arrow to the star');
+  });
+  test('money out of the register: with the register off the screen the coins come in from its side, not out of you', () => {
+    const g = read('js/game.js'), src = g.match(/  function coinShower\(v, bank\) \{[\s\S]*?\n  \}\n/)[0], from = (px, pz, bank, see) => { const at = []; const el = () => ({ style: {}, className: '', classList: { remove() {}, add() {} } }); new Function('W', 'D', '$', 'S', 'innerWidth', 'innerHeight', 'setTimeout', 'document', 'requestAnimationFrame', 'A', 'Math', src + 'coinShower(1000, ' + !!bank + ');')({ toScreen: () => see || { x: 0, y: 0, on: false } }, D, () => ({ getBoundingClientRect: () => ({ left: 0, top: 0, height: 40 }), appendChild: c => at.push([parseFloat(c.style.left), parseFloat(c.style.top)]) }), () => ({ p: { x: px, z: pz } }), 1000, 600, (f, t) => { if (t < 500) f(); }, { createElement: el }, () => {}, {}, Object.assign(Object.create(Math), { random: () => 0.5, max: Math.max, min: Math.min, abs: Math.abs, floor: Math.floor, log10: Math.log10 })); return at[0]; };
+    const l = from(-30, 7, true); assert.ok(l[0] > 900 && Math.abs(l[1] - 300) < 60, 'the register is to the east: ' + l); const n = from(8.6, -30, true); assert.ok(n[1] > 540 && Math.abs(n[0] - 500) < 60, 'to the south: ' + n); assert.deepStrictEqual(from(8, 6, true, { x: 420, y: 200, on: true }), [420, 200]); assert.deepStrictEqual(from(-30, 7, false), [500, 300], 'a prize still starts in the middle'); assert.ok(/coinShower\(e\.v, true\);/.test(g));
+  });
+
   test('the stall late in the game: every helper has a place of their own, none of them in the line, on Serve, on Cash or on the road', () => {
     const line = [D.MARKET.sell, D.MARKET.cash].concat(D.SHOP.slots), S1 = D.SPOTS.shelf, S2 = D.SPOTS.dock, most = k => D.PADS.filter(p => p.kind === k).reduce((n, p) => n + p.max, 0) + D.EXTRA;
     assert.ok(S1.length >= most('carry') && S2.length >= most('fork'), S1.length + ' and ' + S2.length + ' places');
@@ -1248,11 +1315,11 @@ test('helpers find their way round the buildings and never stand inside one', ()
   test('one box on the screen: the goal and one more line, whichever matters now', () => {
     const h = read('index.html'), g = read('js/game.js'), box = h.match(/<div class="chunk" id="goal"[\s\S]*?<\/button><\/div>/)[0]; assert.deepStrictEqual(box.match(/id="\w+"/g).map(x => x.slice(4, -1)), ['goal', 'gTop', 'gIco', 'gTxt', 'gBar', 'gSub', 'gTwo', 'jobLn']);
     assert.ok(/TycoonJobs\.line\(jobLn, core\.jobs, what !== 'job'\)/.test(g) && /what === 'house'\) \{ l =/.test(g), 'a job and another line are never up together'); assert.ok(h.includes('#toasts{position:absolute;left:50%;top:calc(var(--boxb,'), 'toasts hang under it');
-    const src = g.match(/var second = '', gTwoK[\s\S]*?\n  function secondLine\(then, lead\) \{[\s\S]*?\n  \}\n/)[0]; let clock = 1e6; const st = { ord: { got: 5, n: 50 }, p: { x: 0, z: 6 } }, w = { h: { n: 0, got: 0, nail: -1 }, j: { i: 'wood', n: 0 } };
-    const f = new Function('core', 'S', 'D', 'performance', src + 'return secondLine;')({ house: { now: () => w.h }, jobs: { line: () => w.j ? 'x' : '', today: () => w.j ? [w.j] : [] } }, () => st, D, { now: () => clock });
-    assert.strictEqual(f('Then', false), 'job'); w.h.got = 3; assert.strictEqual(f('Then', false), 'house', 'a log for the treehouse'); clock += 30000; w.j.n = 4; assert.strictEqual(f('Then', false), 'job', 'the later of the two'); clock += 61000; assert.strictEqual(f('Then', false), 'job');
-    st.ord.got = 45; assert.strictEqual(f('Then', false), 'order', 'nearly filled'); st.ord.got = 5; assert.strictEqual(f('Then', true), 'then', 'a new camp'); w.j = null; assert.strictEqual(f('Then', false), 'house'); w.h = null; assert.strictEqual(f('Then', false), 'then'); assert.strictEqual(f('', false), 'order'); st.ord = null; assert.strictEqual(f('', false), '');
-    w.h = { n: 1, got: 0, nail: -1 }; w.j = { i: 'wood', n: 4 }; st.p = { x: HO.drop[0], z: HO.drop[1] }; assert.strictEqual(f('Then', false), 'house', 'standing by the tree');
+    const src = g.match(/var second = '', gTwoK[\s\S]*?\n  function secondLine\(then\) \{[\s\S]*?\n  \}\n/)[0]; let clock = 1e6; const st = { ord: { got: 5, n: 50 }, p: { x: 0, z: 6 } }, w = { h: { n: 0, got: 0, nail: -1 }, j: { i: 'wood', n: 0 } };
+    const f = new Function('core', 'S', 'D', 'performance', src + 'return secondLine;')({ house: { now: () => w.h }, jobs: { line: () => w.j ? 'x' : '', today: () => w.j ? [w.j] : [] }, boat: { here: () => !!w.b, got: () => 0, wish: () => w.b ? [w.b] : [] } }, () => st, D, { now: () => clock });
+    assert.strictEqual(f('Then'), 'job'); w.h.got = 3; assert.strictEqual(f('Then'), 'house', 'a log for the treehouse'); clock += 30000; w.j.n = 4; assert.strictEqual(f('Then'), 'job', 'the later of the two'); clock += 61000; assert.strictEqual(f('Then'), 'job');
+    st.ord.got = 45; assert.strictEqual(f('Then'), 'order', 'nearly filled'); st.ord.got = 5; w.b = { got: 0 }; assert.strictEqual(f('Then'), 'job', 'the boat waits its turn'); clock += 5000; w.b.got = 1; assert.strictEqual(f('Then'), 'boat', 'you are loading it'); clock += 61000; assert.strictEqual(f('Then'), 'job'); w.j = w.b = null; assert.strictEqual(f('Then'), 'house'); w.h = null; w.b = { got: 1 }; assert.strictEqual(f('Then'), 'boat', 'nothing else to do by hand'); w.b = null; assert.strictEqual(f('Then'), 'then'); assert.strictEqual(f(''), 'order'); st.ord = null; assert.strictEqual(f(''), '');
+    w.h = { n: 1, got: 0, nail: -1 }; w.j = { i: 'wood', n: 4 }; st.p = { x: HO.drop[0], z: HO.drop[1] }; assert.strictEqual(f('Then'), 'house', 'standing by the tree'); w.b = { got: 1 }; st.p = { x: D.BOAT.drop[0], z: D.BOAT.drop[1] }; assert.strictEqual(f('Then'), 'boat', 'standing at the landing');
   });
   test('the shop in Spanish says "tablones" like the game, and the heading over the helper passes does not call them free', () => {
     const s = fs.readFileSync(__dirname + '/../tycoon-shop.js', 'utf8'), en = s.match(/crewHead = \{ heartwood: '([^']+)'/)[1]; assert.ok(!/free/i.test(en), en); const es = s.match(new RegExp("'" + en + "': '([^']+)'")); assert.ok(es && !/gratis|regal/i.test(es[1]), 'Spanish: ' + (es && es[1])); assert.ok(!/\btablas\b/i.test(s) && /tablones/.test(s));
