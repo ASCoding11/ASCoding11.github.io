@@ -78,20 +78,24 @@
     ] });
   // ------------------------------------------------------------------ 3: a man of doors
   var D = 'lincolnCenter', E = 'bryantPark', FREE = 9;
-  function chase(mm) { K.drive(mm, K.car(mm, 'van', 'bastionTruck', at(D, -46), '#8d9094'), mm.go = { to: function () { return K.car0() || G.player; }, near: 16, speed: 11.5, wild: 0.3, trail: true }); }
+  function chase(mm) { K.drive(mm, K.car(mm, 'van', 'bastionTruck', at(D, -46), '#8d9094'), mm.go = { to: function () { return K.car0() || G.player; }, near: 16, speed: 14.5, wild: 0.4, trail: true }); }
   favour({ id: 'favour-door', title: 'A Man of Doors', at: D, needs: ['favour-tow'], pay: 800, blurb: 'Cyril opened the same door for forty-one years, and he remembers who came through it. Bastion would like him not to.',
     steps: [
       { id: 'word', text: 'Find Cyril', at: function () { return K.now.men.cyril ? K.now.men.cyril.pos : on(D, 6); },
         enter: function (mm) { start(mm); K.face(K.person(mm, 'cyril', on(D, 6))); wheels(mm, at(D, -8)); K.say(mm, 'open'); K.use(mm, 'word', function () { return mm.men.cyril && mm.men.cyril.pos; }, 'Hold the door for him', 0, function () { K.face(mm.men.cyril); K.say(mm, 'word', { then: function () { mm.met = true; } }); }, function () { return !!mm.said.open && !G.player.vehicle; }); },
         check: function (mm, dt) { if (!mm.met) return false; var v = K.car0(), m = mm.men.cyril; if (!mm.toldIn) { mm.toldIn = true; RP.HUD && RP.HUD.objective && RP.HUD.objective('Get in the car with him', ''); } if (!v) { if (m) K.along(mm, 'cyril', dt, 2); return false; } return K.speed() < 1.5; } },
       { id: 'ride', text: 'Lose the van, gently', sub: 'He must not notice. Turn often, and don’t brake hard.', checkpoint: true, at: function () { return K.now.free ? on(E, 2) : null; },
-        enter: function (mm) { K.unuse(mm, 'word'); if (!K.car0()) K.sit(mm.cars.ride || K.car(mm, 'ride', 'saloon', at(D, -8), '#5b6470')); mm.care = 1; mm.v0 = 0; mm.out = 0; mm.free = false; mm.n = 0; if (mm.cars.van) K.put(mm.cars.van, at(D, -46)); chase(mm); },
+        enter: function (mm) { K.unuse(mm, 'word'); if (!K.car0()) K.sit(mm.cars.ride || K.car(mm, 'ride', 'saloon', at(D, -8), '#5b6470')); mm.care = 1; mm.v0 = 0; mm.out = 0; mm.free = false; mm.back = 0; mm.said.shake = mm.said.shake2 = false; mm.n = 0; if (mm.cars.van) K.put(mm.cars.van, at(D, -46)); chase(mm); },
         check: function (mm, dt) {
           var v = K.car0(); if (!v) return false; if (T.as.cyril !== v) { K.gone(mm, 'cyril'); T.as.cyril = v; v.car = v; }
-          var sp = K.speed(), l = (mm.v0 - sp) / dt, d = mm.cars.van ? K.off(mm.cars.van) : 999; mm.v0 = sp; if (l > 9 && l < 60) { mm.care -= dt * 0.22; if (!T.busy()) K.bark('rough'); } K.meter('Cyril’s heart', Math.max(0, mm.care), mm.care < 0.5);
-          if (!mm.free) { mm.out = d > 130 ? mm.out + dt : 0; if (mm.out > FREE) { mm.free = true; K.halt(mm.cars.van); K.say(mm, 'shake'); if (RP.HUD && RP.HUD.objective) RP.HUD.objective('Bring him to Marlow', 'Gently.'); } }
+          var sp = K.speed(), l = K.jolt(mm, dt), d = mm.cars.van ? K.off(mm.cars.van) : 999; if (l) { mm.care -= l; if (!T.busy()) K.bark('rough'); } else mm.care = Math.min(1, mm.care + dt * 0.012); K.meter('Cyril’s heart', Math.max(0, mm.care), mm.care < 0.5);
+          if (!mm.free && mm.back > 0) {                                           // lost it once. It comes back
+            if (!T.busy()) mm.back -= dt; if (mm.back <= 0) { var b = K.curb({ x: v.pos.x - Math.sin(v.yaw) * 75, y: v.pos.y, z: v.pos.z - Math.cos(v.yaw) * 75 }, v.yaw); K.car(mm, 'van', 'bastionTruck', b, '#8d9094'); K.put(mm.cars.van, b); chase(mm); mm.out = 0; mm.still = 0; K.bark('again'); }
+          } else if (!mm.free) {
+            mm.out = d > 130 ? mm.out + dt : 0; if (mm.out > FREE) { mm.out = 0; K.halt(mm.cars.van); if (!mm.said.shake) { mm.back = 14; K.say(mm, 'shake'); } else { mm.free = true; K.say(mm, 'shake2'); if (RP.HUD && RP.HUD.objective) RP.HUD.objective('Bring him to Marlow', 'Gently.'); } }
+          }
           mm.still = T.busy() ? 0 : (mm.still || 0) + dt; if (mm.n < 3 && mm.still > [5, 14, 16][mm.n]) { mm.n++; mm.still = 0; K.say(mm, 'ride' + mm.n); }
-          return mm.free && !!mm.said.shake && K.near(on(E, 2), 18) && sp < 1.5 && !T.busy(1);
+          return mm.free && !!mm.said.shake2 && K.near(on(E, 2), 18) && sp < 1.5 && !T.busy(1);
         },
         fail: function (mm) { var v = K.car0(); return v && v.dead ? 'Cyril is taking the bus' : mm.care <= 0 ? 'Cyril would like to walk, please' : null; } },
       bench(E, function (mm) { delete T.as.cyril; K.person(mm, 'cyril', on(E, 4)); })

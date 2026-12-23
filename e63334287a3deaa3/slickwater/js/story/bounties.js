@@ -52,7 +52,7 @@
       check: function (mm, dt) {
         var v = K.car0(), sp = K.speed(), l; if (!v) return false; aboard(mm); { var n = mm.talks || 0; mm.still = T.busy() ? 0 : mm.still + dt; if (n < 3 && mm.still > 5 && 1 - K.to(home()) / mm.far > [0.04, 0.32, 0.6][n]) { mm.talks = n + 1; mm.still = 0; K.say(mm, 'ride' + (n + 1)); } }
         if (b.kind === 'care') {
-          l = (mm.v0 - sp) / dt; if (l > 8.5 && l < 60) { mm.care -= dt * 0.35; if (mm.care <= 0) K.once(mm, 'spent'); else if (!T.busy()) K.bark('rough'); } mm.v0 = sp; K.meter('Comfort', Math.max(0, mm.care), mm.care < 0.5);
+          l = K.jolt(mm, dt); if (l) { mm.care = Math.max(0, mm.care - l); if (mm.care <= 0) K.once(mm, 'spent'); else if (!T.busy()) K.bark('rough'); }  K.meter('Comfort', Math.max(0, mm.care), mm.care < 0.5);
           if (mm.said.ride3 && mm.care > 0.5 && K.to(home()) < mm.far * 0.3 && !T.busy() && K.once(mm, 'note')) T.set('note', true);
         }
         if (!(K.near(home(), 14) && sp < 1.5 && !T.busy(1))) return false; K.meter(null); return true;

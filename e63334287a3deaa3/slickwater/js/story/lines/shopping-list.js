@@ -29,7 +29,7 @@ gus: My flight's at four. My daughter's getting an award. For accounting. Don't 
   > Mi vuelo es a las cuatro. A mi hija le dan un premio. De contabilidad. No te rías.
 jonah: I'm not laughing.
   > No me río.
-gus: You can laugh a bit.
+gus: You can laugh a little.
   > Puedes reírte un poquito.
 
 == gus2 story
@@ -253,7 +253,7 @@ clerk: But it's MONEY!
 mara: Everybody says that.
   > Todos dicen eso.
 == bankpast chat
-fenn phone: He's running after you. With the bags. He's really quite fast.
+fenn phone: He's running after you. With the bags. He's actually really fast.
   > Va corriendo detrás de ti. Con las bolsas. Es bastante rápido.
 == bankafter chat
 fenn phone: Bastion's counting its vans. They've counted twice.
