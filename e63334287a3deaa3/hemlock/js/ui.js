@@ -150,7 +150,7 @@
     const M = HK.Match, p = UI.logPage;
     let h = '';
     if (p === 0) {
-      h = '<h3>' + L('What you can forage') + '</h3>';
+      h = '<h3>' + L('What you can forage') + '</h3><p class="new">' + L('Which ones are deadly changes every match. Look here each time.') + '</p>';
       for (const t of HK.FORAGE) {
         const tox = M.toxic[t] || 0;
         h += '<div class="row">' + UI.icon(t) + '<div><b>' + L(HK.ITEMS[t].name) + '</b><span class="v ' + (tox === 2 ? 'no">' + L('DEADLY. Do not eat.') : tox === 1 ? 'ill">' + L('Makes you sick.') : 'ok">' + L('Safe to eat.')) + '</span><br><span style="font-size:17px;opacity:.75">' + L(LOOK[t]) + '</span></div></div>';
@@ -270,7 +270,10 @@
   };
 
   // ------------------------------------------------------------------ screens
+  const recLine = () => { const o = HK.record(); return o.m ? L('Matches: {m} · Wins: {w} · Best place: {b}', { m: o.m, w: o.w, b: o.b }) : ''; };
+  function drawRec() { $('rec').textContent = recLine(); $('rec').hidden = !HK.record().m; }
   UI.show = function (name) {
+    if (name === 'menu') drawRec();
     UI.screen = name || '';
     for (const id of ['menu', 'lobby', 'end', 'pause']) $(id).hidden = id !== name;
     if (name !== 'menu' && UI.lookOpen) $('lookBox').open = false;
@@ -309,6 +312,7 @@
     const dist = s.dist < 1000 ? Math.round(s.dist) + ' m' : (s.dist / 1000).toFixed(1) + ' km';
     const cell = (v, k) => '<div><b>' + esc(v) + '</b><span>' + esc(L(k)) + '</span></div>';
     let h = '<div class="me">' + cell(mmss(t), 'Time') + cell(me.kills, 'Felled') + cell(s.hits, 'Hits') + cell(s.blocks, 'Blocks') + cell(s.parries, 'Parries') + cell(dist, 'Distance') + cell(s.ate, 'Meals') + '</div>';
+    if (recLine()) h += '<p class="rec">' + (M.placed && M.placed.best ? '<b>' + esc(L('Your best place yet!')) + '</b> ' : '') + esc(recLine()) + '</p>';
     const row = (place, c, text, when, cls) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><em>' + place + '</em><i style="background:#' + ('000000' + (c.color >>> 0).toString(16)).slice(-6) + '"></i><span>' + esc(text) + '</span><time>' + when + '</time><small>' + (c.kills || 0) + '</small></li>';
     const rows = [], w = over && M.winner ? M.byId(M.winner) : null;
     if (w) rows.push(row(1, w, L('{name} walked out', { name: w.name }), mmss(M.endAt), 'win' + (w === me ? ' you' : '')));
@@ -660,6 +664,7 @@
       if (UI.packOpen) renderPack();
       if (UI.mapOpen) drawMap();
       if (UI.lookOpen) renderLook();
+      drawRec();
       if (UI.screen === 'lobby' && UI.lobbyArgs) { UI.lobby.apply(UI, UI.lobbyArgs); UI.lobbyWarn(UI.lobbyMsg); }
       if (UI.screen === 'end' && HK.Game.endInfo) UI.end(HK.Game.endInfo[0](), HK.Game.endInfo[1](), !$('btnWatch').hidden);
     });
