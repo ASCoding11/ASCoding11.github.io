@@ -19,7 +19,7 @@
 
     landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown city/bridges city/landmarks/midwest city/landmarks/timessquare city/screens city/landmarks/mideast city/landmarks/chelsea city/landmarks/villages city/landmarks/fidi city/landmarks/civic',
 
-    sound: 'audio citysound motor music',
+    sound: 'audio citysound motor music radio es/sound',
 
     people: 'anim chars faces ragdoll crowd',
 
