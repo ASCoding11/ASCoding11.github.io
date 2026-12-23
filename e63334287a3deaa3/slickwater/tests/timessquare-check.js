@@ -4,7 +4,7 @@
 const Q = process.env.Q || 'medium', SPOTS = { square: [-20, -88, 0], south: [4, 75, 180], '44': [-140, 73, 90], '42': [-60, 236, 90], eighth: [-268, 236, 150] }, want = (process.env.SPOTS || 'square,south,44,42,eighth').split(',');
 await ev(() => __RP__.start('new')); await ev(() => { if (RP.Run.cur) RP.Run.quit(); });
 const a = await ev(() => { const S = RP.Screens, M = RP.ScreenMap, L = RP.Landmarks, bad = []; S.list.forEach(s => { if (s.kind === 2 && !s.at) bad.push(s.o.s); if ((s.kind === 0 || s.kind === 7) && !(s.ads && s.ads.length)) bad.push('no adverts'); if (!(s.w > 0 && s.h > 0)) bad.push('flat ' + s.kind); });
-  const ids = new Set(RP.missions.list.map(m => m.id)), unknown = ids.size ? S.NEWS.filter(n => n[0] && !ids.has(n[0])).map(n => n[0]) : ['no list of missions'], es = document.documentElement.lang === 'es' || localStorage.getItem('backroom:lang') === 'es' ? S.NEWS.filter(n => RP.t(n[1]) === n[1]).length : 0;
+  const ids = new Set(Object.keys(RP.missions.list).concat(Object.values(RP.missions.list).map(m => m && m.id))), unknown = ids.size ? S.NEWS.filter(n => n[0] && !ids.has(n[0])).map(n => n[0]) : ['no list of missions'], es = document.documentElement.lang === 'es' || localStorage.getItem('backroom:lang') === 'es' ? S.NEWS.filter(n => RP.t(n[1]) === n[1]).length : 0;
   return { n: S.list.length, tris: S.tris, ads: M.ads.length, bad, unknown, es, big: L.list.filter(o => o.tris > 4000).map(o => o.id + ' ' + o.tris), land: L.tris }; });
 log(JSON.stringify(a)); ok('every screen has something to show', !a.bad.length); ok('headlines belong to missions', !a.unknown.length); ok('headlines are translated', !a.es); ok('screens under 12k triangles', a.tris < 12000);
 for (const n of want) for (const h of [14, 22]) {
