@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var T3 = THREE, $ = function (id) { return document.getElementById(id); }, cv = $('view'), q = new URLSearchParams(location.search); window.__sr = { ready: false };
-  function fail(e) { console.error(e && e.stack || e); $('load').querySelector('b').textContent = SR.t('This game needs WebGL 2'); $('load').querySelector('small').textContent = SR.t('Try another browser, or turn on hardware acceleration.'); }
-  if (SR.test) SR.Main.go = function () {};
+  function fail(e) { console.error(e && e.stack || e); if (SR.Wait.up()) return SR.Wait.fail('This game needs WebGL 2, which is switched off here. Try another browser, or turn on hardware acceleration.'); $('load').querySelector('b').textContent = SR.t('This game needs WebGL 2'); $('load').querySelector('small').textContent = SR.t('Try another browser, or turn on hardware acceleration.'); }
+  if (SR.test) SR.Main.go = function () {}; else window.LoadScreen.step('Lighting the lamp');
   try { SR.R.init(cv); } catch (e) { fail(e); return; }
   document.body.classList.toggle('touch', SR.touch); SR.Touch.init($('touch')); SR.In.init(cv); SR.Hud.init($('hud')); SR.Menu.init($('screens'));
   function sound() { SR.Audio.init(); } ['pointerdown', 'keydown', 'touchend'].forEach(function (e) { window.addEventListener(e, sound, { passive: true }); });

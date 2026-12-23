@@ -26,6 +26,20 @@ window.SR_PREVIEW = true;
 <script>if (!window.SR_LOCKED) document.write('<script src="js/es.js"><\/script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap"><link rel="stylesheet" href="game.css">');</script>
 </head>
 <body class="home boot">
+<script src="../loadscreen.js"></script> <!-- the site's loading screen (how to use it: at the top of that file; before a chapter: js/wait.js) -->
+<script>
+if (!window.SR_LOCKED && !/[?&]test\b/.test(location.search)) LoadScreen.open({
+  game: 'stormrig', name: 'Stormrig', art: 'assets/ui/title.webp', spot: '79% 50%', tiny: 'data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQAwCdASoYAA4APxF0sVAsJySisAgBgCIJYgCsAAaYQWRbgr8gAP7LxcGx/sn0zIBDdRidYuZDBPoF9MMdwMA9rNOy4D96HPvNVI7Ds0YYfL88LHujaHQ551+1wPC5845s78cUtyMj4jFNCIAAAA==',
+  kb: 800, say: 'Fetching the storm', steps: 1,
+  keys: [['Shift', 'Fly: point where you look'], ['Space C', 'Up, down'], ['Left_click', 'Blast'], ['Right_click', 'Hold: heavy blast'], ['Q', 'Hold, let go: sprats'], ['F', 'The Big Light'], ['V', 'Punch, or dive strike'], ['R', 'Catch the lightning']],
+  touch: [['Left thumb', 'Move. Push right out to fly'], ['Right thumb', 'Look'], ['Blast', 'Hold to keep firing'], ['Sprats', 'Hold, look across them, let go'], ['Light', 'The Big Light']],
+  tips: ['Look where you want to go, and the suit follows.', 'The longer you fly without stopping, the faster you go.'],
+  css: '#ls{--ls-bg:#0a1013;--ls-ink:#f6eddc;--ls-dim:rgba(246,237,220,.84);--ls-hot:#ffc65c;--ls-track:rgba(246,237,220,.24);--ls-big:"Big Shoulders Display",Impact,sans-serif;--ls-text:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--ls-size:clamp(56px,8.4vw,128px);--ls-r:3px;--ls-bar-r:0;--ls-key:rgba(10,16,19,.66);--ls-key-line:rgba(246,237,220,.4)}#ls .ls-name{font-weight:900;line-height:.86;text-transform:uppercase}#ls .ls-line,#ls .ls-tip,#ls .ls-ctl div{font-size:clamp(17px,1.5vw,22px)}#ls .ls-line{color:#ffc65c}@media (max-height:480px){#ls .ls-line,#ls .ls-tip,#ls .ls-ctl div{font-size:15px}}',
+  es: { 'Fetching the storm': 'Trayendo la tormenta', 'Lighting the lamp': 'Encendiendo la lámpara', 'Fly: point where you look': 'Volar: hacia donde miras', 'Up, down': 'Subir, bajar', 'Blast': 'Disparo', 'Hold: heavy blast': 'Mantén: disparo fuerte', 'Hold, let go: sprats': 'Mantén y suelta: espadines', 'The Big Light': 'La Gran Luz',
+    'Punch, or dive strike': 'Golpe, o picada', 'Catch the lightning': 'Atrapa el rayo', 'Left thumb': 'Pulgar izquierdo', 'Right thumb': 'Pulgar derecho', 'Move. Push right out to fly': 'Moverte. Al tope, volar', 'Look': 'Mirar', 'Hold to keep firing': 'Mantén para seguir disparando', 'Sprats': 'Espadines', 'Hold, look across them, let go': 'Mantén, pásalos con la vista y suelta', 'Light': 'Luz',
+    'Look where you want to go, and the suit follows.': 'Mira hacia donde quieras ir y el traje te sigue.', 'The longer you fly without stopping, the faster you go.': 'Cuanto más vueles sin parar, más rápido irás.' }
+});
+</script>
 <div id="app" data-noi18n>
   <canvas id="view" tabindex="0" aria-label="Stormrig"></canvas>
   <div id="fade"></div>
@@ -43,7 +57,7 @@ if (window.SR_LOCKED) { document.getElementById('app').remove(); document.getEle
 else {
   /* Load order matters: three.js, the shared slow-computer helper, then one file per system (see DESIGN.md), the levels, and boot.js. */
   ['/lib/three/r187/three.min.js', '/lib/three/r187/three-addons.min.js', '../autores.js'].concat(
-    ['core', 'render', 'world', 'mat', 'input', 'anim', 'rag', 'poses', 'chars', 'rig', 'suit', 'fx', 'water', 'cam', 'combat', 'props', 'foes', 'machine', 'use', 'foot', 'kettle', 'guard', 'bird', 'audio', 'hud', 'lines', 'story', 'main', 'menu', 'touch', 'build', 'suitup', 'hermit', 'breakwater', 'levels/mine', 'levels/boil', 'levels/coast', 'levels/harbour', 'levels/eye', 'levels/crown', 'levels/patrol', 'levels/opening', 'boot'].map(function (s) { return 'js/' + s + '.js'; })
+    ['core', 'render', 'world', 'mat', 'input', 'anim', 'rag', 'poses', 'chars', 'rig', 'suit', 'fx', 'water', 'cam', 'combat', 'props', 'foes', 'machine', 'use', 'foot', 'kettle', 'guard', 'bird', 'audio', 'hud', 'lines', 'story', 'main', 'wait', 'menu', 'touch', 'build', 'suitup', 'hermit', 'breakwater', 'levels/mine', 'levels/boil', 'levels/coast', 'levels/harbour', 'levels/eye', 'levels/crown', 'levels/patrol', 'levels/opening', 'boot'].map(function (s) { return 'js/' + s + '.js'; })
   ).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
 }
 </script>

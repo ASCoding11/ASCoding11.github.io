@@ -4,7 +4,7 @@ compares them with es.js; spoken lines are compared by id. Prints nothing but a 
 import glob, os, re, sys
 JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'js')
 SKIP = {'es.js', 'lines.js', 'render.js', 'water.js', 'mat.js', 'audio.js', 'anim.js', 'chars.js', 'rig.js', 'fx.js', 'cam.js', 'poses.js', 'props.js', 'rag.js', 'world.js'}
-NOT_WORDS = {'scaleX(', '(prefers-reduced-motion: reduce)', '(prefers-reduced-motion:reduce)', 'Condensed', 'W A S D', 'LB', 'RB', 'LT', 'RT', 'L3', 'INPUT', 'SELECT', 'TEXTAREA', 'Stone', 'aQ', 'YXZ', '\n', ',0px) + ', 'calc(env(safe-area-inset-right,0px) + '}
+NOT_WORDS = {'scaleX(', '(prefers-reduced-motion: reduce)', '(prefers-reduced-motion:reduce)', 'Condensed', 'W A S D', 'LB', 'RB', 'LT', 'RT', 'L3', 'INPUT', 'SELECT', 'TEXTAREA', 'Stone', 'aQ', 'YXZ', 'Left_click', 'Right_click', 'Space C', '\n', ',0px) + ', 'calc(env(safe-area-inset-right,0px) + '}
 
 
 def strings(s):
@@ -34,7 +34,7 @@ es = open(os.path.join(JS, 'es.js'), encoding='utf8').read(); cut = es.index('wi
 for f in sorted(glob.glob(JS + '/*.js') + glob.glob(JS + '/levels/*.js')):
     if os.path.basename(f) in SKIP: continue
     for t, before in strings(open(f, encoding='utf8').read()):
-        if t in keys or t in NOT_WORDS or not re.search(r'[A-Za-z]{2}', t) or re.search(r'[<>;=]|gl_|vec[234]|^#|assets/|https?:|rgba|Condensed|Display', t) or re.match(r'^[a-z_][A-Za-z0-9_\-./:#%*]*$', t) or re.match(r'^(Key|Arrow|Digit|Numpad|Mouse|Shift|Enter|Escape|Space|Tab|Backspace|Mesh)[A-Za-z0-9]*$', t): continue
+        if t in keys or t in NOT_WORDS or len(t) > 60 and ' ' not in t or not re.search(r'[A-Za-z]{2}', t) or re.search(r'[<>;=]|gl_|vec[234]|^#|assets/|https?:|rgba|Condensed|Display', t) or re.match(r'^[a-z_][A-Za-z0-9_\-./:#%*]*$', t) or re.match(r'^(Key|Arrow|Digit|Numpad|Mouse|Shift|Enter|Escape|Space|Tab|Backspace|Mesh)[A-Za-z0-9]*$', t): continue
         if re.match(r'^[a-z0-9 _\-.#:,()\[\]%]*$', t) and not re.search(r'(SR\.T|SR\.t|txt|btn|tip|goal|toast)\($|label: $', before): continue
         miss.append(os.path.basename(f) + ': ' + t)
 lines = set(re.findall(r'\b((?:c\d|x)_\w+): \[', open(os.path.join(JS, 'lines.js'), encoding='utf8').read())); miss += ['line ' + i for i in sorted(lines - ids)] + ['no such line ' + i for i in sorted(ids - lines)]

@@ -80,6 +80,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   chapter and save point to carry on from), settings in `stormrig:settings`, the preview flag in `stormrig:preview`.
 * `?ch=1..5|patrol&cp=n` opens a chapter at a save point, `?q=low|medium|high` a quality, `?touch` the phone buttons. `?test` stops the
   game's own clock and exposes `window.__sr`, for the checks in `tests/`.
+* The waits use the site's `../loadscreen.js`: the first one is set up at the top of `<body>` in index.html, the ones before chapters in `wait.js` (picture,
+  keys, tips). A chapter that is in memory already starts from black, and that screen only comes if it takes long.
 * Low draws straight to the canvas: no bloom, no HDR chain. Every effect shader ends in a step that maps its colour by itself there
   (`OUT` in fx.js), so a new effect has to be looked at on Low too.
 * Everything a scene sets inside `scene(...)` must also hold when the player skips it: set the final state again after it.
@@ -89,6 +91,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Going down is never the end.** On foot you are marched back to the bench. The Kettle goes cold and the chapter carries on from its last
   save point. In the bird the picture goes black for a second and you are back near the fight (`K.downs` in levels/coast.js). If nothing
   has brought the player back after nine seconds, menu.js does.
+* **The Breakwater has a blind side.** It turns nearly as fast as anybody can fly round it, so whoever gets past its shoulder it loses for about
+  five seconds (its masts are on its back); then it groans and swings round hard (`aimYaw`, `lost` and `swing` in breakwater.js).
 * **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it
   (`rag.js`, `splat` in foes.js). Men out cold are cleared away once nobody is looking.
 * **Paint** (`S.LIVERY` in suit.js, the Paint page in menu.js): Lifeboat for finishing chapter 4, Deep Water for chapter 5, Night Boat for 6

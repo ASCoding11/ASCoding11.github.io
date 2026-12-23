@@ -46,23 +46,30 @@
   function time(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
 
   N.play = function (id, cp) {
-    if (busy) return; busy = true; var mk = SR.Levels[id]; if (!mk) { busy = false; return; } if (SR.Audio && SR.Audio.init) SR.Audio.init(); show(null); N.id = id; N.cp = cp || 0; SR.resetLines(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.lock(); var lv = mk(); home(false); curtain(1, typeof id === 'number' && !lv.quiet ? id : '', lv.quiet ? SR.GAME_NAME : id === 'patrol' ? 'Patrol' : N.CH[id][0]); bar(0);
+    if (busy) return; busy = true; var mk = SR.Levels[id]; if (!mk) { busy = false; return; } if (SR.Audio && SR.Audio.init) SR.Audio.init(); show(null); N.id = id; N.cp = cp || 0; SR.resetLines(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.lock(); var lv = mk(); home(false);
     if (typeof id === 'number') { SR.save.cpc = id; SR.save.cp = cp || 0; SR.writeSave(); } t0 = cp && N.time ? t0 : 0; N.time = cp ? N.time || 0 : 0; N.kos = cp ? N.kos || 0 : 0; G.cine = false; G.noPause = false;
-    return SR.Main.start(lv, { cp: cp || 0 }, bar).then(function () { busy = false; curtain(0); if (SR.Hud) SR.Hud.show(true); }).catch(oops);
+    return enter(id, lv, cp || 0);
   };
+  // the way into a chapter. The first time there is a lot to fetch: the loading screen (js/wait.js). After that most of it is in memory, so it stays black and
+  // that screen only comes if it takes long after all
+  var seen = {}; function enter(id, lv, cp) {
+    var first = !seen[id] && !SR.test, cover = function () { return SR.Wait.show(id, lv.quiet); }, late = first ? 0 : setTimeout(function () { if (busy) cover(); }, 1500);
+    bar(0); curtain(1, typeof id === 'number' && !lv.quiet && SR.test ? id : '', SR.test ? lv.quiet ? SR.GAME_NAME : id === 'patrol' ? 'Patrol' : N.CH[id][0] : '');
+    return (first ? cover() : Promise.resolve()).then(function () { return SR.Main.start(lv, { cp: cp }, bar); }).then(function () { clearTimeout(late); seen[id] = 1; busy = false; curtain(0); if (SR.Hud) SR.Hud.show(true); }).catch(function (e) { clearTimeout(late); oops(e); });
+  }
   N.checkpoint = function (i) { if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = i; SR.writeSave(); } N.cp = i; if (SR.Hud && i) SR.Hud.toast('Saved', 1); };
-  // somewhere else in the same chapter, behind a picture that is already black. The loading bar comes only if it takes long. fresh: the clock starts again
+  // somewhere else in the same chapter, behind a picture that is already black. fresh: the clock starts again
   N.swap = function (cp, fresh) {
-    if (busy) return; busy = true; N.time = fresh ? 0 : (N.time || 0) + G.time; N.cp = cp; if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = cp; SR.writeSave(); } SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } bar(0); var late = setTimeout(function () { if (busy) curtain(1, N.id, N.CH[N.id][0]); }, 2500);
-    setTimeout(function () { SR.Main.start(SR.Levels[N.id](), { cp: cp }, bar).then(function () { clearTimeout(late); busy = false; curtain(0); if (SR.Hud) SR.Hud.show(true); }).catch(oops); }, 0);   // not from inside a step: the world it is standing in goes away
+    if (busy) return; busy = true; N.time = fresh ? 0 : (N.time || 0) + G.time; N.cp = cp; if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = cp; SR.writeSave(); } SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); }
+    setTimeout(function () { enter(N.id, SR.Levels[N.id](), cp); }, 0);   // not from inside a step: the world it is standing in goes away
   };
   SR.on('ko', function (f) { if (f.D && !f.friend) N.kos = (N.kos || 0) + 1; });   // everyone laid out since the chapter began, falls included
   // nobody picks the player up (a chapter that did not think of it): back to the last save point after a while
   SR.on('playerDown', function () { var L = G.level; setTimeout(function () { if (G.level === L && G.player && G.player.dead && !N.failing && !busy) N.fail('The rig is down'); }, 9000); });
   N.retry = function () { N.play(N.id, N.cp || 0); };
-  function oops(e) { console.error(e && e.stack || e); busy = false; curtain(0); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('That did not load'))); b.appendChild(h('p', '', txt('Check the connection and try again.'))); b.appendChild(btn('Try again', function () { location.reload(); }, 'go')); show('oops', b); }
-  function curtain(on, n, name) { load.classList.toggle('on', !!on); if (on) { load.querySelector('small').textContent = n ? SR.T('Chapter {n}', { n: n }) : ''; load.querySelector('b').textContent = name ? SR.T(name) : ''; } }
-  function bar(k) { load.querySelector('i').style.transform = 'scaleX(' + Math.max(.02, Math.min(1, k)) + ')'; } N.bar = bar; N.curtain = curtain;
+  function oops(e) { console.error(e && e.stack || e); busy = false; if (SR.Wait.up()) return SR.Wait.fail('That did not load. Check the connection and try again.'); curtain(0); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('That did not load'))); b.appendChild(h('p', '', txt('Check the connection and try again.'))); b.appendChild(btn('Try again', function () { location.reload(); }, 'go')); show('oops', b); }
+  function curtain(on, n, name) { if (!on) SR.Wait.done(); load.classList.toggle('on', !!on); if (on) { load.querySelector('small').textContent = n ? SR.T('Chapter {n}', { n: n }) : ''; load.querySelector('b').textContent = name ? SR.T(name) : ''; } }
+  function bar(k) { SR.Wait.part(k); load.querySelector('i').style.transform = 'scaleX(' + Math.max(.02, Math.min(1, k)) + ')'; } N.bar = bar; N.curtain = curtain;
 
   N.pause = function () {
     if (busy) return; SR.Main.pause(true); SR.In.unlock(); if (SR.Audio) SR.Audio.hold && SR.Audio.hold(true); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('Paused'))); if (SR.Hud.goalText) b.appendChild(h('p', 'now', txt(SR.Hud.goalText))); b.appendChild(btn('Resume', N.resume, 'go')); b.appendChild(btn('Restart from the last save point', N.retry)); b.appendChild(btn('Settings', function () { N.settings(N.pause); })); b.appendChild(btn('Controls', function () { N.controls(N.pause); })); b.appendChild(btn('Quit to title', function () { SR.Main.pause(true); N.title(); })); N.back = null; show('pause', b);
