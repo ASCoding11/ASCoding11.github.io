@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Blitzline: quicker games with less waiting",
+  "tags": ["Blitzline"],
+  "items": [
+    "A Standard game takes about half as long: less waiting between plays, and quarters of 2:30.",
+    "Press Space (or A on a gamepad), or tap the field, to skip ahead after a play, on field goals and between quarters.",
+    "Want the full match? Long still has six-minute quarters."
+  ],
+  "es": {
+    "Blitzline: quicker games with less waiting": "Blitzline: partidos más rápidos y con menos esperas",
+    "Blitzline": "Blitzline",
+    "A Standard game takes about half as long: less waiting between plays, and quarters of 2:30.": "Un partido Estándar dura más o menos la mitad: menos espera entre jugadas y cuartos de 2:30.",
+    "Press Space (or A on a gamepad), or tap the field, to skip ahead after a play, on field goals and between quarters.": "Pulsa la barra espaciadora (o A en el mando), o toca el campo, para saltarte la espera tras una jugada, en los goles de campo y entre cuartos.",
+    "Want the full match? Long still has six-minute quarters.": "¿Quieres el partido completo? El modo Largo sigue teniendo cuartos de seis minutos."
+  }
+}
