@@ -23,7 +23,7 @@
           // pen strokes: slanting lines about 7 cm apart near by, wider far off so that they never turn to grey noise
           'float hd = length(vViewPosition), hs = ' + (o.stroke || 14).toFixed(1) + ' / exp2(floor(log2(max(hd, 3.0) / 3.0)));',
           'float hv = fract((vHp.x * 0.62 + vHp.y + vHp.z * 0.62) * hs), stroke = abs(hv - 0.5) * 2.0;',
-          'float lit = smoothstep(0.0, max(0.05, fwidth(gK) * 1.2), gK - 0.13 - stroke * 0.2);',
+          'float lit = smoothstep(0.0, max(0.05, fwidth(gK) * 1.2), gK - 0.13 - stroke * ' + (o.local ? '0.2' : '0.05') + ');',
           'vec3 wn = inverseTransformDirection(normalize(normal), viewMatrix);',
           'vec3 outgoingLight = diffuseColor.rgb * mix(uShade * (0.86 + 0.2 * wn.y), uLit, lit) + diffuseColor.rgb * uSkyF * max(wn.y, 0.0) + totalEmissiveRadiance + gGlow;'].join('\n'));
     };

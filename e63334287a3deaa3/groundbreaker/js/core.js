@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var GB = window.GB = window.GB || {};
-  GB.GAME_NAME = 'Groundbreaker'; GB.SLUG = 'groundbreaker'; GB.ASSET_V = '1';
+  GB.GAME_NAME = 'Groundbreaker'; GB.SLUG = 'groundbreaker'; GB.ASSET_V = '2';
   GB.STEP = 1 / 60;
 
   // ------------------------------------------------------------------ tuning: every number that decides how it feels

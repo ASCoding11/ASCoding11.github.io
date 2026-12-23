@@ -102,10 +102,10 @@ CAST = {
               region(IVORY, lambda p: p['on'](*HAND), .6), region((70, 56, 44), lambda p: p['on'](*FOOT))]}},
     # the second shift: a bus driver, a school cook, a piano tuner. They have work clothes and one armband each
     'olu':   {'src': 'Professions/Construction_Male_03', 'skip': ['tools', 'helmet'], 'paint': {'body': [region((38, 92, 150), lambda p: WIND(p) | p['on'](*LEG)), region((250, 196, 70), lambda p: p['on'](*ARM) & (reach(p) > .30) & (reach(p) < .37), .5), region((250, 196, 70), lambda p: torso(p) & (p['y'] > 1.18) & (p['y'] < 1.24), .5)]}},
-    'dot':   {'src': 'Adults/Female_Adult_14', 'paint': {'body': [region((196, 108, 58), lambda p: WIND(p) & (p['y'] > .9)), region((250, 196, 70), lambda p: p['on'](*ARM) & (reach(p) > .30) & (reach(p) < .37), .5)]}},
+    'dot':   {'src': 'Adults/Female_Adult_04', 'paint': {'body': [region((196, 108, 58), lambda p: WIND(p) & (p['y'] > .9)), region((250, 196, 70), lambda p: p['on'](*ARM) & (reach(p) > .30) & (reach(p) < .37), .5)]}},
     'hush':  {'src': 'Adults/Male_Adult_05', 'paint': {'body': [region((96, 82, 128), lambda p: p['on'](*ARM)), region((250, 196, 70), lambda p: p['on'](*ARM) & (reach(p) > .32) & (reach(p) < .39), .5)]}},
     # the fire captain, and the crew
-    'ruth':  {'src': 'Professions/Fire_Female_01', 'skip': ['mask'], 'ops': {'helmet': [heal(.3, .02, .7, .3)]}},
+    'ruth':  {'src': 'Professions/Fire_Female_01', 'skip': ['mask', 'opacity', 'flashlight'], 'ops': {'helmet': [heal(.3, .02, .7, .3)]}},
     'fire':  {'src': 'Professions/Fire_Male_02', 'skip': ['opacity'], 'ops': {'body': [heal(.435, .215, .555, .262), heal(.085, .565, .185, .66), heal(.81, .565, .915, .66)], 'helmet': [heal(.40, .86, .49, .985)]}},
     # the town
     'townA': {'src': 'Adults/Female_Adult_08', 'size': {'body': 512, 'head': 256}, 'paint': {'body': [region((88, 160, 168), lambda p: torso(p) & (p['y'] > .98))]}},

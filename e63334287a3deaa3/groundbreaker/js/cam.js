@@ -53,7 +53,7 @@
     }
     var asp = cam.aspect; if (asp < 1) fov = Math.min(100, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.45, 1.05 / asp)) * 180 / Math.PI);   // an upright phone sees taller, not narrower
     if (Math.abs(cam.fov - fov) > .01) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); hold = 0;
-    if (R.post) { var u3 = R.post.fin.uniforms.uSpeed.value; tmp.copy(P.v); if (tmp.lengthSq() > 100 && !C.cine) { tmp.normalize().multiplyScalar(100).add(cam.position).project(cam); if (tmp.z < 1) { u3.x = M.damp(u3.x, M.clamp(tmp.x * .5 + .5, .25, .75), 6, dt); u3.y = M.damp(u3.y, M.clamp(tmp.y * .5 + .5, .25, .75), 6, dt); } } }
+    if (R.post) { var u3 = R.post.fin.uniforms.uSpeed.value; tmp.copy(P.v); if (tmp.lengthSq() > 100 && !C.cine) { tmp.normalize().multiplyScalar(100).add(cam.position).project(cam); if (!(u3.x + u3.y > -9)) u3.x = u3.y = .5; if (tmp.z < 1 && isFinite(tmp.x + tmp.y)) { u3.x = M.damp(u3.x, M.clamp(tmp.x * .5 + .5, .25, .75), 6, dt); u3.y = M.damp(u3.y, M.clamp(tmp.y * .5 + .5, .25, .75), 6, dt); } } }
   };
   C.dirs();
 })();

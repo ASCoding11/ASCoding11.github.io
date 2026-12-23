@@ -215,7 +215,7 @@
 
   // ------------------------------------------------------------------ the sun's shadow: a square that follows, snapped to its own texels
   var _ax = new T.Vector3(), _ay = new T.Vector3(), span = 26;
-  R.shadowSpan = function (s) { if (!R.sun.castShadow || (R.sun.shadow.camera.right === s)) return; span = s; var c = R.sun.shadow.camera; c.left = c.bottom = -s; c.right = c.top = s; c.updateProjectionMatrix(); R.sun.shadow.normalBias = 0.02 + s * 0.0006; };
+  R.shadowSpan = function (s) { if (!R.sun.castShadow || (R.sun.shadow.camera.right === s)) return; span = s; var c = R.sun.shadow.camera; c.left = c.bottom = -s; c.right = c.top = s; c.updateProjectionMatrix(); R.sun.shadow.normalBias = 0.02 + s * 0.0016; };
   R.followSun = function (p) {
     var s = R.sun, D = R.sunDir;
     if (s.castShadow) { var size = span * 2 / R.q.shadow; _ax.set(-D.z, 0, D.x).normalize(); _ay.crossVectors(D, _ax).normalize(); var a = Math.round(p.dot(_ax) / size) * size, b = Math.round(p.dot(_ay) / size) * size, c = p.dot(D); s.target.position.copy(_ax).multiplyScalar(a).addScaledVector(_ay, b).addScaledVector(D, c); } else s.target.position.copy(p);

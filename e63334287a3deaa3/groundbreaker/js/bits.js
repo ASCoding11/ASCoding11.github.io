@@ -46,7 +46,7 @@
     if (k === 0) { l.push([bx(w, .62, d), at(0, y0 + .31, 0), P]); var c = bx(w * .86, .58, d * .5), p = c.attributes.position; for (var i = 0; i < p.count; i++) if (p.getY(i) > 0) { p.setX(i, p.getX(i) * .84); p.setZ(i, p.getZ(i) * .72); } c.computeVertexNormals(); l.push([c, at(0, y0 + .9, -.12), G]); l.push([bx(w * .74, .05, d * .36), at(0, y0 + 1.2, -.12), P]); }
     else if (k === 1) { l.push([bx(w, 1.5, d * .74), at(0, y0 + .85, -d * .13), P], [bx(w, .8, d * .26), at(0, y0 + .5, d * .37), P], [bx(w * .92, .62, .9), at(0, y0 + 1.2, d * .27), G]); }
     else if (k === 2) { l.push([bx(w, 2.4, d * .7), at(0, y0 + 1.55, -d * .15), C0], [bx(w * .96, 1.9, d * .24), at(0, y0 + 1.05, d * .37), P], [bx(w * .86, .7, .1), at(0, y0 + 1.5, d * .495), G], [bx(w * 1.01, .4, d * .7), at(0, y0 + 1.55, -d * .15), P]); }
-    else { l.push([bx(w, 2.5, d), at(0, y0 + 1.35, 0), P], [bx(w * 1.02, .85, d * .9), at(0, y0 + 1.75, 0), G], [bx(w * .9, 1.1, d * 1.01), at(0, y0 + 1.6, 0), G]); }
+    else { G = [.13, .55, 6.5]; D = [.10, .16, 2.6]; C0 = [1, 1, 1]; l.push([bx(w, 2.5, d), at(0, y0 + 1.35, 0), P], [bx(w * 1.02, .85, d * .9), at(0, y0 + 1.75, 0), G], [bx(w * .9, 1.1, d * 1.01), at(0, y0 + 1.6, 0), G]); }
     [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) { l.push([new T.CylinderGeometry(k > 1 ? .48 : .34, k > 1 ? .48 : .34, .24, 10), at(a * (w / 2 - .08), k > 1 ? .48 : .34, b * d * .31, 0, 0, Math.PI / 2), D]); }); l.push([bx(.36, .16, .06), at(a * w * .32, y0 + .42, d / 2 + .02), [1, .95, .75]], [bx(.3, .16, .06), at(a * w * .34, y0 + .42, -d / 2 - .02), [.75, .10, .08]]); });
     return geo(l);
   }

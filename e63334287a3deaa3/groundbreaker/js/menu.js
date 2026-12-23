@@ -40,7 +40,7 @@
   N.play = function (id, cp) {
     if (busy) return; busy = true; var mk = GB.Levels[id]; if (!mk) { busy = false; return; } if (GB.Audio && GB.Audio.init) GB.Audio.init(); show(null); N.id = id; N.cp = cp || 0; GB.resetLines(); if (GB.Hud) { (GB.Hud.on = false); GB.Hud.clear(); } GB.In.lock(); curtain(1, typeof id === 'number' ? id : '', N.CH[id] ? N.CH[id][0] : String(id)); bar(0);
     if (typeof id === 'number') { GB.save.cpc = id; GB.save.cp = cp || 0; GB.writeSave(); } t0 = cp && N.time ? t0 : 0; N.time = cp ? N.time || 0 : 0; G.cine = false; G.noPause = false;
-    return GB.Main.start(mk(), { cp: cp || 0 }, bar).then(function () { busy = false; curtain(0); if (GB.Hud) (GB.Hud.on = true); }).catch(oops);
+    return GB.Main.start(mk(), { cp: cp || 0 }, bar).then(function () { busy = false; curtain(0); GB.fade(0, .5); if (GB.Hud) (GB.Hud.on = true); }).catch(oops);
   };
   N.checkpoint = function (i) { if (typeof N.id === 'number') { GB.save.cpc = N.id; GB.save.cp = i; GB.writeSave(); } N.cp = i; if (GB.Hud && i) GB.Hud.toast('Saved', 1); };
   N.retry = function () { N.play(N.id, N.cp || 0); };

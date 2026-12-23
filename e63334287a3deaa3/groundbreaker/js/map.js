@@ -34,6 +34,7 @@
     // the sea front: a low wall and awnings
     for (var i = 0; i < 24; i++) { var x = -390 + i * 34; if (Math.abs(x + 88) < 20) continue; if (i % 3 === 0) { geos.push([bx(6, .2, 5), at(x, 3, -352, .08), CAR(i)], [bx(.12, 3, .12), at(x - 2.6, 1.5, -354.2), [.9, .88, .8]], [bx(.12, 3, .12), at(x + 2.6, 1.5, -354.2), [.9, .88, .8]], [bx(5, 1, 1.4), at(x, .5, -350.4), [.72, .42, .26]]); } }
     N.g = GB.Town.ground(root, lay); N.g.geometry.dispose(); var gp = new T.PlaneGeometry(3800, 2600); gp.rotateX(-Math.PI / 2); N.g.geometry = gp; N.g.position.set(0, 0, N.sea + 1300); var gg = GB.Bits.geo(geos), me = new T.Mesh(gg, GB.Ink.vcol()); me.castShadow = me.receiveShadow = true; me.name = 'town'; root.add(me); quay(root);
+    (o.clear || []).forEach(function (q) { GB.Bits.cars.forEach(function (c) { if (Math.hypot(c.p.x - q[0], c.p.z - q[1]) < q[2]) { c.gone = true; if (c.box) c.box.gone = 1; c.p.y = -20; } }); });
     (o.before || function () {})(l, solid); GB.City.build(root); GB.Bits.build(root); return N;
   };
   function CAR(i) { return GB.Town.CARS[i % 8]; }

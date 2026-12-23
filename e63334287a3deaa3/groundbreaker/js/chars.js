@@ -578,6 +578,9 @@
   AP.setVisible = function (v) { this.root.visible = v; this.visibleFlag = v; };
 
   // ------------------------------------------------------------------ per frame
+  // an authored pose set down on the ground, whichever part of the body is lowest: feet, a knee, both hands, all of it
+  var SET_PTS = [['ball_l', .025], ['ball_r', .025], ['foot_l', .085], ['foot_r', .085], ['calf_l', .055], ['calf_r', .055], ['hand_l', .035], ['hand_r', .035], ['pelvis', .12], ['spine_03', .13], ['Head', .06]], _sp = new T.Vector3();
+  AP.settle = function (on, dt) { if (!on) { if (this.shift.y) this.shift.y = Math.abs(this.shift.y) < .002 ? 0 : this.shift.y * Math.exp(-dt * 8); return; } var lo = 9; for (var i = 0; i < SET_PTS.length; i++) { var b = this.bones[SET_PTS[i][0]]; if (!b) continue; b.getWorldPosition(_sp); lo = Math.min(lo, _sp.y - this.root.position.y - SET_PTS[i][1]); } if (lo < 9) this.shift.y -= lo * (this._fresh ? 1 : 1 - Math.exp(-dt * 16)); };
   AP.update = function (dt) {
     if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
     // ---- LOD by camera distance

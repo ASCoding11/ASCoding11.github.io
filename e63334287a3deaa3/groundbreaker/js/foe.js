@@ -21,8 +21,8 @@
   }
   var pmat = null; function mat() { return pmat || (pmat = GB.Ink.wrap(new T.MeshLambertMaterial({ vertexColors: true }), { local: true, stroke: 20, key: 'plate' })); }
   // list: { b: bone, to: other end (bone) or null, s: [w, h, d], o: offset, r: euler, c: colour, tp: taper at the top, marks: n (tally marks on its front) }
-  GB.wear = function (actor, list) {
-    var R = rest(actor.body), geos = [], idx = [], names = [], bones = []; actor.model.traverse(function (o) { if (o.isMesh) o.visible = false; }); actor.meshes.forEach(function (m) { m.userData.lods = [0, 0, 0]; });
+  GB.wear = function (actor, list, keep) {
+    var R = rest(actor.body), geos = [], idx = [], names = [], bones = []; if (!keep) { actor.model.traverse(function (o) { if (o.isMesh) o.visible = false; }); actor.meshes.forEach(function (m) { m.userData.lods = [0, 0, 0]; }); }
     function put(g, m, c, bi) { geos.push([g, m, c]); idx.push(bi); }
     list.forEach(function (d) {
       var bi = names.indexOf(d.b); if (bi < 0) { bi = names.length; names.push(d.b); bones.push(actor.bones[d.b]); } var a = R.p[d.b], b = d.to ? R.p[d.to] : null, m = new T.Matrix4(), q = new Q4(), mid = a.clone(), len = d.s[1]; if (b) { var v = b.clone().sub(a); len = v.length() * (d.k || 1); mid.addScaledVector(v, .5); q.setFromUnitVectors(UP, v.normalize().negate()); } if (d.r) q.multiply(new Q4().setFromEuler(new T.Euler(d.r[0], d.r[1], d.r[2]))); if (d.o) mid.add(new V3(d.o[0], d.o[1], d.o[2])); m.compose(mid, q, new V3(1, 1, 1));
@@ -32,6 +32,14 @@
     var P = [], N = [], K = [], SI = [], SW = []; geos.forEach(function (e, i) { var g = GB.Bits.geo([e]), n = g.attributes.position.count; P.push.apply(P, g.attributes.position.array); N.push.apply(N, g.attributes.normal.array); K.push.apply(K, g.attributes.color.array); for (var j = 0; j < n; j++) { SI.push(idx[i], 0, 0, 0); SW.push(1, 0, 0, 0); } });
     var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); geo.setAttribute('color', new T.Float32BufferAttribute(K, 3)); geo.setAttribute('skinIndex', new T.Uint16BufferAttribute(SI, 4)); geo.setAttribute('skinWeight', new T.Float32BufferAttribute(SW, 4));
     var ms = new T.SkinnedMesh(geo, mat()); ms.bind(new T.Skeleton(bones, names.map(function (n) { return R.inv[n]; })), new T.Matrix4()); ms.castShadow = ms.receiveShadow = true; ms.frustumCulled = false; ms.name = 'plates'; actor.root.add(ms); actor.plates = ms; return ms;
+  };
+  // Marisol's hair: silver, combed back hard, one long plait down the middle of the coat
+  var SIL = [.62, .62, .68], SIL2 = [.44, .44, .52];
+  GB.plait = function (actor) {
+    function cap(s) { var g = new T.IcosahedronGeometry(1, 3), p = g.attributes.position; for (var i = 0; i < p.count; i++) { var x = p.getX(i), y = p.getY(i), z = p.getZ(i), f = z > 0 ? M.sat((.62 - y) * 2.2) : 0, r = 1 + .03 * Math.sin(Math.atan2(x, y + .3) * 22); z = z * (1 - f) - f * .05; if (y < -.35 && z > -.4) { y = -.35; } p.setXYZ(i, x * s[0] * r, y * s[1] * r, z * s[2]); } g.computeVertexNormals(); return g; }
+    function knot(s) { var g = new T.IcosahedronGeometry(1, 1), p = g.attributes.position; for (var i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) * s[0], p.getY(i) * s[1], p.getZ(i) * s[2]); g.computeVertexNormals(); return g; }
+    var l = [{ b: 'Head', s: [.094, .118, .112], o: [0, .098, .006], c: SIL, shape: cap }]; for (var i = 0; i < 9; i++) { var on = i < 2, w = .040 - i * .0022; l.push({ b: on ? 'Head' : 'spine_03', s: [w, .036, w * .8], o: on ? [0, .045 - i * .045, -.112 - i * .008] : [i % 2 ? .009 : -.009, .235 - (i - 2) * .052, -.128 - Math.min(3, i - 2) * .008], c: i % 2 ? SIL2 : SIL, shape: knot }); } l.push({ b: 'spine_03', s: [.028, .022, .024], o: [0, -.125, -.155], c: BRS, shape: knot });
+    return GB.wear(actor, l, true);
   };
   // a long slab for a head, shoulders like a coat hanger, a coat in four panels, hands with too much finger
   function slabs(k) {

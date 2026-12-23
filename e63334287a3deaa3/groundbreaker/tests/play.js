@@ -10,6 +10,7 @@ p.on('console',m=>{const t=m.text();if(/GL Driver Message|experimental SIMD|Fail
 await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
 await p.goto(`http://127.0.0.1:${process.env.PORT||8000}/e63334287a3deaa3/${process.env.GAME||'groundbreaker'}/?test&`+qs,{waitUntil:'load'});
 if(!/noch/.test(qs))await p.waitForFunction('window.GB&&GB.G&&GB.G.running||window.__gb&&__gb.err',null,{timeout:+(process.env.LOAD||40000)}).catch(e=>console.log('timeout waiting to run'));
+await p.evaluate(()=>{window.AutoRes&&AutoRes.off();});
 console.log('ready',((Date.now()-t0)/1000).toFixed(1)+'s');
 await p.evaluate(()=>{window.__T=function(t,every,until,draw){const M=GB.Main,R=GB.R,o=[];if(!window.__d)window.__d=R.draw;const d=window.__d;let n=Math.round(t*60),i,hit=false;const f=until?new Function('return ('+until+')'):null;for(i=0;i<n;i++){if(GB.Menu.at)break;R.draw=function(dt){GB.emit('drawn',dt);R.flash.multiplyScalar(Math.exp(-dt*9));};if(window.__bot)window.__bot(1/60);GB.In.update(1/60);M.tick(1/60);const P=GB.G.player;if(every&&i%every===0&&P)o.push([(GB.G.time).toFixed(1),P.mode||P.kind||'',...P.pos.toArray().map(v=>+v.toFixed(1)),+(P.v?P.v.length():0).toFixed(1),(P.hp|0)].join(' '));if(f&&f()){hit=true;break;}}R.draw=d;return {o,t:+(i/60).toFixed(1),hit};};
 window.__draw=function(){const M=GB.Main,R=GB.R;R.draw=window.__d||R.draw;GB.In.update(1/60);const s=GB.G.scale;M.tick(1/600);};});
