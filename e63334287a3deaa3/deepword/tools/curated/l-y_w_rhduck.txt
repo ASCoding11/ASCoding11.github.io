@@ -1,0 +1,47 @@
+list: y_w_rhduck
+# Name a word that rhymes with DUCK
+
+[said]
+Truck
+Luck
+Stuck
+--- 3
+Yuck
+Puck
+Muck
+Buck
+Cluck
+Suck
+Chuck
+--- 10
+Struck
+Tuck
+Pluck
+Good luck
+Bad luck
+Fire truck
+Dump truck
+Woodchuck
+Pickup truck
+Tow truck
+Hockey puck
+Starstruck
+Awestruck
+Rubber duck
+Donald Duck
+Daffy Duck
+Potluck
+Snuck
+Unstuck
+Nip and tuck
+--- 30
+
+[gem]
+Canuck
+Dumbstruck
+Horror-struck
+Garbage truck
+Lame duck
+Thunderstruck
+Roebuck
+Snow truck

@@ -1,0 +1,47 @@
+list: y_sc_forecast
+# Name a word or number you'd hear in a weather forecast
+
+[said]
+rain
+sunny
+cloudy
+--- 3
+snow
+temperature
+storm
+hot
+cold
+windy
+humidity
+--- 10
+thunder
+partly cloudy
+tornado
+degrees
+chance of rain
+lightning
+hurricane
+fog
+wind
+hail
+cold front
+high
+low
+thunderstorm
+warning
+humid
+wind chill
+radar
+drizzle
+tomorrow
+--- 30
+
+[gem]
+dew point
+Doppler
+barometric pressure
+UV index
+jet stream
+polar vortex
+lake effect snow
+isolated showers

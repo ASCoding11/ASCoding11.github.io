@@ -1,0 +1,45 @@
+list: y_sp_midfielder
+# Name a soccer player who is, or was, a midfielder
+
+[said]
+Kevin De Bruyne
+Luka Modrić
+Jude Bellingham
+--- 3
+Paul Pogba
+Andrés Iniesta
+Xavi
+David Beckham
+Toni Kroos
+Zinedine Zidane
+Pedri
+--- 10
+Gavi
+N'Golo Kanté
+Bruno Fernandes
+Casemiro
+Bernardo Silva
+Phil Foden
+Declan Rice
+Rodri
+Steven Gerrard
+Frank Lampard
+Martin Ødegaard
+Weston McKennie
+Tyler Adams
+Sergio Busquets
+Federico Valverde
+Jamal Musiala
+Florian Wirtz
+Cole Palmer
+Kaká
+Enzo Fernández
+--- 30
+
+[gem]
+Andrea Pirlo
+Michel Platini
+Patrick Vieira
+Clarence Seedorf
+Park Ji-sung
+Yaya Touré

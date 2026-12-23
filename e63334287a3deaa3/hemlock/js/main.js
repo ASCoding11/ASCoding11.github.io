@@ -130,11 +130,12 @@
     const me = M.me;
     if (me) { camYaw = me.yaw; camPitch = -0.2; }
     endTimer = 0; G.endInfo = null; heroK = 0; heroT = 0;
-    G.relock();
     // the first couple of matches: the essentials, while you wait on your stone
-    const show = !HK.params.has('test') || HK.params.has('card');
+    const show = !HK.params.has('test') || HK.params.has('card'), howto = show && M.phase === 'count';
+    // (alone, the controls page waits for a click on its button: the mouse stays free until that page is closed)
+    if (!howto || M.mode === 'online') G.relock();
     // the controls first (howto.js), and the tips once they are out of the way
-    if (show && M.phase === 'count') { G.howto(M.mode === 'online' ? 'count' : 'solo', firstTips); return; }
+    if (howto) { G.howto(M.mode === 'online' ? 'count' : 'solo', firstTips); return; }
     firstTips();
   }
   function firstTips() {
@@ -234,6 +235,8 @@
       e.preventDefault();
     }, { passive: false });
     document.addEventListener('pointerlockchange', () => {
+      // the browser hands the mouse over a moment after it is asked for: if a page with buttons has opened since, give it back
+      if (document.pointerLockElement && UI.screen) { document.exitPointerLock(); return; }
       if (!document.pointerLockElement && !HK.isTouch && !lookFree && !UI.screen && !UI.packOpen && M.phase !== 'menu' && M.me && !G.manual) G.pause(true);
     });
     document.addEventListener('pointerlockerror', () => { lookFree = true; });

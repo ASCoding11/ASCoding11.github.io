@@ -1,0 +1,47 @@
+list: y_cookiemade
+# Name a food or treat made with cookies, brownies or cookie dough
+
+[said]
+cookies and cream ice cream
+ice cream sandwich
+cookie dough ice cream
+--- 3
+cookie cake
+brownie sundae
+oreo milkshake
+mcflurry
+oreo cheesecake
+s'mores
+milk and cookies
+--- 10
+brookie
+oreo cake
+pizookie
+dirt cake
+blizzard
+fried oreos
+oreo balls
+cookie sandwich
+edible cookie dough
+cookie butter
+brownie ice cream
+oreo pie
+brownie batter
+cookie crisp
+banana pudding
+icebox cake
+cookies and cream bar
+ben & jerry's
+pie crust
+gingerbread house
+--- 30
+
+[gem]
+grasshopper pie
+tiramisu
+mississippi mud pie
+cookie salad
+chocolate salami
+buckeye brownies
+key lime pie
+icebox pie

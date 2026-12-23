@@ -1,0 +1,55 @@
+list: y_lifen_b_lux
+# Name a fancy designer or luxury fashion brand (like Gucci)
+
+[said]
+Gucci
+Louis Vuitton
+Chanel
+--- 3
+Prada
+Versace
+Dior
+Balenciaga
+Hermès
+Burberry
+Fendi
+--- 10
+Armani
+Coach
+Yves Saint Laurent
+Michael Kors
+Kate Spade
+Off-White
+Givenchy
+Dolce & Gabbana
+Ralph Lauren
+Tiffany & Co.
+Rolex
+Valentino
+Marc Jacobs
+Calvin Klein
+Moncler
+Supreme
+Tommy Hilfiger
+Jimmy Choo
+Cartier
+Christian Louboutin
+--- 30
+
+[lure]
+Canada Goose
+Vivienne Westwood
+Celine
+Guess
+Yeezy
+Swarovski
+
+[gem]
+Alexander McQueen
+Bottega Veneta
+Goyard
+Salvatore Ferragamo
+Oscar de la Renta
+Vera Wang
+Loewe
+Miu Miu

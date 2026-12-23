@@ -1,0 +1,43 @@
+list: y_slimy
+# Name a slimy animal
+
+[said]
+Slug
+Snail
+Frog
+--- 3
+Worm
+Eel
+Jellyfish
+Salamander
+Octopus
+Fish
+Squid
+--- 10
+Toad
+Hagfish
+Newt
+Tadpole
+Leech
+Clam
+Oyster
+Banana slug
+Axolotl
+Catfish
+Sea cucumber
+Sea slug
+Hellbender
+Blobfish
+Moray eel
+Electric eel
+Bullfrog
+
+[gem]
+Lamprey
+Caecilian
+Olm
+Nudibranch
+Mudpuppy
+Ribbon worm
+Violet snail
+Sea hare

@@ -1,0 +1,45 @@
+list: y_film_90s
+# Name a movie from the 1990s
+
+[said]
+Titanic
+Toy Story
+The Lion King
+--- 3
+Home Alone
+Jurassic Park
+Aladdin
+Space Jam
+Beauty and the Beast
+Forrest Gump
+Mulan
+--- 10
+Pocahontas
+The Nightmare Before Christmas
+Tarzan
+Star Wars: The Phantom Menace
+Hercules
+Men in Black
+A Bug's Life
+Mrs. Doubtfire
+Hocus Pocus
+The Sandlot
+Jumanji
+The Parent Trap
+Matilda
+Edward Scissorhands
+Toy Story 2
+Clueless
+Independence Day
+The Hunchback of Notre Dame
+Home Alone 2: Lost in New York
+Cool Runnings
+--- 30
+
+[gem]
+The Iron Giant
+Babe
+October Sky
+The Rocketeer
+FernGully: The Last Rainforest
+My Girl

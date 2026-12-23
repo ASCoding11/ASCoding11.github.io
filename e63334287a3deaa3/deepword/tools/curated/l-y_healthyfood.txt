@@ -1,0 +1,47 @@
+list: y_healthyfood
+# Name a food that is good for you
+
+[said]
+broccoli
+apples
+carrots
+--- 3
+salad
+spinach
+fruit
+vegetables
+bananas
+kale
+chicken
+--- 10
+water
+oranges
+strawberries
+blueberries
+lettuce
+yogurt
+avocado
+eggs
+fish
+oatmeal
+nuts
+celery
+cucumbers
+brown rice
+asparagus
+green beans
+tomatoes
+grapes
+beans
+brussels sprouts
+--- 30
+
+[gem]
+lentils
+chia seeds
+beets
+kefir
+swiss chard
+sardines
+edamame
+flaxseed

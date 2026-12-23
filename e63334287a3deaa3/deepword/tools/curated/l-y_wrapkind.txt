@@ -1,0 +1,46 @@
+list: y_wrapkind
+# Name a kind of wrap or sub
+
+[said]
+turkey
+chicken
+ham
+--- 3
+italian
+meatball
+tuna
+veggie
+philly cheesesteak
+caesar
+blt
+--- 10
+buffalo chicken
+cold cut combo
+roast beef
+steak
+club
+spicy italian
+bacon
+egg
+pepperoni
+salami
+chicken teriyaki
+snack wrap
+pizza sub
+crispy chicken
+bbq chicken
+gyro
+lettuce wrap
+chicken parm
+southwest chicken
+chicken bacon ranch
+--- 30
+
+[gem]
+po' boy
+muffuletta
+banh mi
+falafel
+eggplant parmesan
+jersey mike's
+hummus and veggie

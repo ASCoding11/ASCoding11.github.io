@@ -1,0 +1,38 @@
+list: y_ducks
+# Name a kind of duck, goose or swan
+
+[said]
+Mallard
+Canada goose
+Swan
+--- 3
+Wood duck
+Mute swan
+Black swan
+Snow goose
+Trumpeter swan
+Mandarin duck
+Pekin duck
+--- 10
+Muscovy duck
+Teal
+Goldeneye
+Whooper swan
+Pintail
+Greylag goose
+Ruddy duck
+Wigeon
+Canvasback
+Eider
+Rubber duck
+Runner duck
+Tundra swan
+Egyptian goose
+
+[gem]
+Hawaiian goose
+Bufflehead
+Smew
+Bar-headed goose
+Hooded merganser
+Torrent duck

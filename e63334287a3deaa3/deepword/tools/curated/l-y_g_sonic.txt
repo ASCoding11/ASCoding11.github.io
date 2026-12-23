@@ -1,0 +1,43 @@
+list: y_g_sonic
+# Name a character from the Sonic the Hedgehog games, shows or movies
+
+[said]
+Sonic
+Tails
+Knuckles
+--- 3
+Shadow
+Doctor Eggman
+Amy Rose
+Metal Sonic
+Silver
+Rouge
+Cream
+--- 10
+Chaos
+Big the Cat
+Blaze
+Super Sonic
+Charmy Bee
+Espio
+Vector
+Cheese
+Omega
+Tom Wachowski
+Sticks
+Maddie Wachowski
+Sage
+Maria Robotnik
+Super Shadow
+Gerald Robotnik
+Agent Stone
+Jet the Hawk
+Infinite
+
+[gem]
+Longclaw
+Mighty the Armadillo
+Tangle the Lemur
+Fang the Sniper
+Ray the Flying Squirrel
+Bean the Dynamite

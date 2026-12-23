@@ -16,14 +16,16 @@
 
   IT.clear = function () { IT.list.forEach(function (it) { if (it.g.parent) it.g.parent.remove(it.g); if (it.hl && it.hl.parent) it.hl.parent.remove(it.hl); }); IT.list = []; (IT.debrisList || []).forEach(function (d) { d.g.parent && d.g.parent.remove(d.g); }); IT.debrisList = []; };
 
+  var RING = null, SHAPE = {};   // (one ring and one shape a kind of pickup, shared: a new one each time would stay on the graphics card)
   function ring(col) {
-    var m = new T.Mesh(new T.RingGeometry(0.36, 0.42, 28), new T.MeshBasicMaterial({ color: RP.col(col).multiplyScalar(1.6), transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false, forceSinglePass: true }));   // (flat: one pass draws both sides)
+    var m = new T.Mesh(RING || (RING = new T.RingGeometry(0.385, 0.415, 40)), new T.MeshBasicMaterial({ color: RP.col(col).multiplyScalar(1.6), transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false, forceSinglePass: true }));   // (flat: one pass draws both sides)
     m.rotation.x = -Math.PI / 2; m.position.y = 0.015; m.renderOrder = 4; return m;
   }
   // a pickup's parts as one mesh, their colours in its vertices; one material a kind, as rough and as metal as the parts were
   var MATS = {}, FEEL = { health: [0.5, 0], armour: [0.84, 0], ammo: [0.54, 0.32], mod: [0.58, 0.14] };
-  function oneMesh(g, kind) {
+  function oneMesh(g, kind, shape) {
     var m = RP.farMesh(g), f = FEEL[kind]; m.name = ''; m.visible = true; m.castShadow = true; m.material = MATS[kind] || (MATS[kind] = new T.MeshStandardMaterial({ vertexColors: true, roughness: f[0], metalness: f[1] }));
+    shape = shape || kind; m.geometry = SHAPE[shape] || (SHAPE[shape] = m.geometry);
     while (g.children.length) g.remove(g.children[0]); g.add(m);
   }
   function add(it) { RP.R.scene.add(it.g); IT.list.push(it); return it; }
@@ -44,14 +46,14 @@
   // health, armour and ammo: a small model, taken on touch
   IT.pickup = function (kind, x, z, y) {
     y = y == null ? W.ground(x, z, 200).y : y;
-    var g = new T.Group(), mats = RP.GunModels && RP.GunModels.mats ? null : null;
+    var g = new T.Group();
     var std = function (hex, r, m) { return new T.MeshStandardMaterial({ color: RP.col(hex), roughness: r, metalness: m || 0 }); };
     if (/^mod:/.test(kind)) {
       // a weapon mod in a small hard case with a coloured band
       var mk = kind.slice(4), band = { suppressor: '#9aa0a6', extmag: '#c9a34a', scope: '#6aa7e8', grip: '#7fcf8a' }[mk] || '#ffffff';
       var cs = new T.Mesh(new T.BoxGeometry(0.3, 0.09, 0.2), std('#1b1c1e', 0.6, 0.2)); cs.position.y = 0.045; g.add(cs);
       var bd = new T.Mesh(new T.BoxGeometry(0.305, 0.03, 0.06), std(band, 0.5)); bd.position.y = 0.07; g.add(bd);
-      oneMesh(g, 'mod'); g.add(ring(band)); g.position.set(x, y, z); g.rotation.y = Math.random() * 6.28;
+      oneMesh(g, 'mod', kind); g.add(ring(band)); g.position.set(x, y, z); g.rotation.y = Math.random() * 6.28;
       return add({ kind: 'mod', mod: mk, g: g, rest: true, t: 0 });
     }
     if (kind === 'health') {
@@ -72,6 +74,15 @@
     g.position.set(x, y, z); g.rotation.y = Math.random() * 6.28;
     return add({ kind: kind, g: g, rest: true, t: 0 });
   };
+
+  // every other man in body armour leaves a plate of it beside him (a quarter of a full set): a reason to go forward
+  var plates = 0;
+  RP.on('guardDown', function (g) {
+    if (!g.ty || !(g.ty.armour > 0) || plates++ % 2) return;
+    var L = IT.list.filter(function (it) { return it.amount && !it.gone; }), x = g.pos.x, z = g.pos.z, y = g.pos.y; if (L.length > 5) remove(L[0]);
+    for (var k = 0; k < 8; k++) { var a = g.yaw + 1.57 + k * 0.785, st = W.navOk(g.pos.x + Math.sin(a) * 0.9, g.pos.z + Math.cos(a) * 0.9) && W.ground(g.pos.x + Math.sin(a) * 0.9, g.pos.z + Math.cos(a) * 0.9, g.pos.y + 0.6); if (st && Math.abs(st.y - g.pos.y) < 0.5) { x = g.pos.x + Math.sin(a) * 0.9; z = g.pos.z + Math.cos(a) * 0.9; y = st.y; break; } }
+    var it = IT.pickup('armour', x, z, y); it.amount = 25; it.g.scale.setScalar(0.72);
+  });
 
   // ---- inventory rules
   IT.slotOf = function (p, cat) {
@@ -101,9 +112,11 @@
     if (it.mods) e.mods = it.mods;
     RP.emit('toast', RP.t('Picked up {w}', { w: RP.t(d.name) })); RP.Audio.mech('holster', p.pos);
     remove(it);
-    // grab it from the ground
-    if (p.actor && p.state === 'move') { p.actor.move('pickup'); p.pickT = 0.55; }
-    if (p.cur === 'fists' && d.cat !== 'throw') RP.Player.equip(p, it.id);
+    // grab it from the ground; in the middle of a fist fight it only goes into the kit (a gun lying where a man fell used to
+    // jump into your hands and end the fight)
+    var fight = RP.AI.squad && RP.AI.squad.brawl;
+    if (p.actor && p.state === 'move' && !fight) { p.actor.move('pickup'); p.pickT = 0.55; }
+    if (p.cur === 'fists' && d.cat !== 'throw' && !fight) RP.Player.equip(p, it.id);
     if (d.cat === 'throw') p.throwId = it.id;
     RP.emit('inventory', p);
   }
@@ -124,23 +137,34 @@
   };
   function remove(it) { it.gone = true; if (it.g.parent) it.g.parent.remove(it.g); if (it.hl && it.hl.parent) it.hl.parent.remove(it.hl); }
 
-  // small things that fall and vanish (an empty magazine): a copy of the object, from a world position
+  // Small things that fall, come to rest on their flattest side and vanish later (an empty magazine): a copy of the object, from
+  // where it is, about its own middle, let go at a speed (world, m/s).
+  var _db = new T.Box3(), _dc = new T.Vector3(), _ds = new T.Vector3(), _dq = new T.Quaternion(), _dq2 = new T.Quaternion();
   IT.debrisList = [];
-  IT.debris = function (obj, worldPos) {
+  IT.debris = function (obj, vel) {
     if (IT.debrisList.length > 12) { var o = IT.debrisList.shift(); o.g.parent && o.g.parent.remove(o.g); }
-    var g = obj.clone(true); obj.getWorldQuaternion(g.quaternion); g.position.copy(worldPos); g.visible = true;
-    RP.R.scene.add(g);
-    IT.debrisList.push({ g: g, vy: -0.4, t: 0, sx: (Math.random() - 0.5) * 6 });
+    var c = obj.clone(true), g = new T.Group(); _db.makeEmpty(); c.position.set(0, 0, 0); c.quaternion.identity(); c.visible = true;
+    c.traverse(function (m) { if (m.isMesh) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); _db.union(m.geometry.boundingBox); } });
+    _db.getCenter(_dc).multiply(c.scale); _db.getSize(_ds).multiply(c.scale); c.position.copy(_dc).negate(); g.add(c);
+    obj.updateWorldMatrix(true, false); obj.getWorldQuaternion(g.quaternion); g.position.copy(_db.getCenter(_dc)).applyMatrix4(obj.matrixWorld); RP.R.scene.add(g);
+    var ax = _ds.x <= _ds.y && _ds.x <= _ds.z ? 'x' : _ds.y <= _ds.z ? 'y' : 'z', w = new T.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+    IT.debrisList.push({ g: g, v: vel.clone(), w: w, sp: 2 + Math.random() * 3, t: 0, ax: new T.Vector3(ax === 'x' ? 1 : 0, ax === 'y' ? 1 : 0, ax === 'z' ? 1 : 0), h: _ds[ax] / 2, hits: 0 });
   };
   function stepDebris(dt) {
     for (var i = 0; i < IT.debrisList.length; i++) {
-      var d = IT.debrisList[i]; d.t += dt;
+      var d = IT.debrisList[i], g = d.g, a; d.t += dt;
       if (!d.rest) {
-        d.vy -= GRAV * dt; d.g.position.y += d.vy * dt; d.g.rotation.x += d.sx * dt;
-        var gy = W.ground(d.g.position.x, d.g.position.z, d.g.position.y + 0.4).y + 0.02;
-        if (d.g.position.y <= gy) { d.g.position.y = gy; d.rest = true; d.g.rotation.set(Math.PI / 2, d.g.rotation.y, 0); RP.Audio.mech && RP.Audio.mech('shell', d.g.position); }
+        d.v.y -= GRAV * dt; g.position.addScaledVector(d.v, dt); g.quaternion.premultiply(_dq.setFromAxisAngle(d.w, d.sp * dt));
+        // the flat side turns to the ground over the first bounce
+        if (d.hits) { a = _dc.copy(d.ax).applyQuaternion(g.quaternion); _ds.set(0, a.y < 0 ? -1 : 1, 0); _dq.setFromUnitVectors(a, _ds); g.quaternion.premultiply(_dq2.identity().slerp(_dq, Math.min(1, dt * 14))); }
+        var gy = W.ground(g.position.x, g.position.z, g.position.y + 0.4).y + d.h;
+        if (g.position.y <= gy) {
+          g.position.y = gy; if (!d.hits++) RP.Audio.mech('clink', g.position);
+          if (d.v.y > -1 || d.hits > 2) { d.rest = true; a = _dc.copy(d.ax).applyQuaternion(g.quaternion); _ds.set(0, a.y < 0 ? -1 : 1, 0); g.quaternion.premultiply(_dq.setFromUnitVectors(a, _ds)); }
+          else { d.v.y *= -0.28; d.v.x *= 0.5; d.v.z *= 0.5; d.sp *= 0.4; }
+        }
       }
-      if (d.t > 20) { d.g.parent && d.g.parent.remove(d.g); d.gone = true; }
+      if (d.t > 20) { g.parent && g.parent.remove(g); d.gone = true; }
     }
     IT.debrisList = IT.debrisList.filter(function (d) { return !d.gone; });
   }
@@ -169,7 +193,7 @@
         continue;
       }
       var act = IT.action(p, it);
-      if (it.hl) it.hl.visible = dist < 8 && it.rest;
+      if (it.hl) { it.hl.visible = dist < 7 && it.rest; it.hl.material.opacity = 0.42 * M.clamp((7 - dist) / 3.5, 0, 1); }   // (the ring comes up as you come near: the gun is what should be seen)
       if (dist < TOUCH_R && act.what === 'ammo') { takeAmmo(p, it); continue; }
       if (dist < TOUCH_R && act.what === 'take' && it.rest && !it.noAuto) { takeWeapon(p, it); continue; }
       if ((act.what === 'swap' || act.what === 'take' && it.noAuto) && it.rest && dist < PROMPT_R && dist < bd) { best = it; bd = dist; }
@@ -206,7 +230,7 @@
       remove(it); return;
     }
     if (it.kind === 'health') { if (p.hp >= TU.maxHealth) return; p.hp = Math.min(TU.maxHealth, p.hp + 50); RP.emit('toast', '+ Health'); }
-    if (it.kind === 'armour') { if (p.armour >= TU.maxArmour) return; p.armour = TU.maxArmour; RP.emit('toast', '+ Armour'); }
+    if (it.kind === 'armour') { if (p.armour >= TU.maxArmour) return; p.armour = Math.min(TU.maxArmour, p.armour + (it.amount || TU.maxArmour)); RP.emit('toast', '+ Armour'); }
     if (it.kind === 'ammo') { Object.keys(p.inv).forEach(function (id) { var d = WP.DEFS[id]; if (d.reserve && d.cat !== 'throw') p.inv[id].reserve = Math.min(d.reserve * 2, p.inv[id].reserve + Math.ceil(d.mag * 2)); }); RP.emit('toast', '+ Ammo'); }
     RP.Audio.ui('ok'); remove(it);
   }
@@ -221,7 +245,7 @@
     var lie = gy + 0.03;
     if (g.position.y <= lie) {
       g.position.y = lie;
-      if (Math.abs(v.y) > 1.2) { v.y = -v.y * 0.25; v.x *= 0.5; v.z *= 0.5; it.spin.multiplyScalar(0.4); RP.Audio.step && RP.Audio.step('metal', g.position, 0.5); }
+      if (Math.abs(v.y) > 1.2) { v.y = -v.y * 0.25; v.x *= 0.5; v.z *= 0.5; it.spin.multiplyScalar(0.4); RP.Audio.mech('clink', g.position, 0.6); }
       else {
         v.set(0, 0, 0); it.spin.set(0, 0, 0);
         // lie on the side the gun is turned towards

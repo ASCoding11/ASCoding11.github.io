@@ -1,0 +1,46 @@
+list: y_sp_skiword
+# Name a skiing or snowboarding word
+
+[said]
+snow
+ski
+mountain
+--- 3
+slope
+poles
+lift
+chairlift
+goggles
+boots
+snowboard
+--- 10
+black diamond
+bunny hill
+helmet
+powder
+jump
+slalom
+downhill
+resort
+gloves
+ice
+half pipe
+moguls
+ski jacket
+trail
+fall
+lodge
+pizza
+french fries
+hot chocolate
+avalanche
+--- 30
+
+[gem]
+aprés-ski
+snowplow
+piste
+stem christie
+faceplant
+grooming
+magic carpet

@@ -1,0 +1,43 @@
+list: y_tv_90s
+# Name a TV show from the 1990s
+
+[said]
+Friends
+SpongeBob SquarePants
+Rugrats
+--- 3
+Seinfeld
+Pokémon
+Boy Meets World
+The Fresh Prince of Bel-Air
+Family Guy
+Buffy the Vampire Slayer
+Sabrina the Teenage Witch
+--- 10
+Hey Arnold!
+The X-Files
+ER
+Barney & Friends
+Teletubbies
+The Powerpuff Girls
+Home Improvement
+Blue's Clues
+Dexter's Laboratory
+Kenan & Kel
+The Magic School Bus
+Goosebumps
+Bill Nye the Science Guy
+Sister, Sister
+Arthur
+Dragon Ball Z
+Everybody Loves Raymond
+Batman: The Animated Series
+Doug
+
+[gem]
+Animaniacs
+Are You Afraid of the Dark?
+Gargoyles
+Dinosaurs
+Ghostwriter
+Xena: Warrior Princess

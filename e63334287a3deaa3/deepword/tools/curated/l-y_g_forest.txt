@@ -1,0 +1,38 @@
+list: y_g_forest
+# Name a forest, wood or jungle anywhere in the world
+
+[said]
+Amazon Rainforest
+Black Forest
+Redwood Forest
+--- 3
+Sherwood Forest
+Sequoia National Forest
+Congo Rainforest
+Daintree Rainforest
+Petrified Forest
+Tongass National Forest
+Muir Woods
+--- 10
+Hoh Rainforest
+Monteverde Cloud Forest
+New Forest
+Aokigahara
+El Yunque
+Bialowieza Forest
+Angeles National Forest
+White Mountain National Forest
+Epping Forest
+Ardennes
+Olympic National Forest
+Taiga
+Borneo Rainforest
+
+[gem]
+Sundarbans
+Pando
+Crooked Forest
+Otzarreta Forest
+Puzzlewood
+Wistman's Wood
+Arashiyama Bamboo Grove

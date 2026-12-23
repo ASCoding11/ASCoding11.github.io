@@ -1,0 +1,6 @@
+prompt: 1775 | Name a word that ends in -ly (like SLOWLY)
+
+[gem]
+bristly
+serendipitously
+homily

@@ -1,0 +1,47 @@
+list: y_sc_geologist
+# Name something a rock hound or geologist might use, carry or find
+
+[said]
+rock
+hammer
+shovel
+--- 3
+pickaxe
+diamond
+crystal
+fossil
+gold
+magnifying glass
+gloves
+--- 10
+brush
+backpack
+map
+microscope
+gems
+geode
+dirt
+granite
+quartz
+helmet
+chisel
+boots
+bucket
+goggles
+notebook
+compass
+flashlight
+water
+limestone
+ruby
+--- 30
+
+[gem]
+streak plate
+hand lens
+sample bags
+Mohs hardness scale
+vinegar
+petrified wood
+thunder egg
+drill core

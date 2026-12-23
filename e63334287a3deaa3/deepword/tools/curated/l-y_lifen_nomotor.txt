@@ -1,0 +1,55 @@
+list: y_lifen_nomotor
+# Name something you ride that has no motor (like a skateboard)
+
+[said]
+Bike
+Skateboard
+Scooter
+--- 3
+Horse
+Roller skates
+Sled
+Wagon
+Tricycle
+Unicycle
+Surfboard
+--- 10
+Canoe
+Snowboard
+Skis
+Rollerblades
+Kayak
+Longboard
+Swing
+Sailboat
+Hot air balloon
+Rowboat
+Ice skates
+Raft
+Zipline
+Slide
+Paddleboard
+Carriage
+Donkey
+Paddle boat
+Boogie board
+Stroller
+--- 30
+
+[lure]
+Elephant
+Shopping cart
+Rocking horse
+Ripstik
+Seesaw
+Magic carpet
+
+[gem]
+Penny-farthing
+Toboggan
+Rickshaw
+Hang glider
+Pogo stick
+Dogsled
+Glider
+Soapbox car

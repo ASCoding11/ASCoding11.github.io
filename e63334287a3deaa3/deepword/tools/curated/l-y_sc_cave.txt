@@ -1,0 +1,47 @@
+list: y_sc_cave
+# Name something you might find in a cave
+
+[said]
+bats
+bear
+stalactites
+--- 3
+rocks
+stalagmites
+water
+crystals
+spiders
+treasure
+darkness
+--- 10
+cave drawings
+caveman
+dirt
+bugs
+bones
+snake
+dripping water
+gold
+mud
+diamonds
+gems
+explorer
+echo
+fossils
+dragon
+pirate
+underground river
+torch
+Batman
+Minecraft creeper
+--- 30
+
+[gem]
+guano
+cave pearls
+blind fish
+Aladdin's lamp
+Gollum
+spelunker
+salamander
+Dead Sea Scrolls

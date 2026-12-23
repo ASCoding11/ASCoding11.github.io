@@ -39,6 +39,7 @@
   { "@type": "CollectionPage", "name": "Productivity", "url": "https://ascoding11.github.io/productivity/" },
   { "@type": "WebApplication", "name": "Docket", "url": "https://ascoding11.github.io/docket/" },
   { "@type": "WebApplication", "name": "Prompted", "url": "https://ascoding11.github.io/prompted/" },
+  { "@type": "CollectionPage", "name": "Explore real places in 3D", "url": "https://ascoding11.github.io/explore/" },
   { "@type": "CollectionPage", "name": "Engineering Projects", "url": "https://ascoding11.github.io/engineering/" },
   { "@type": "WebApplication", "name": "Joukowsky Dynamics", "url": "https://ascoding11.github.io/Joukowsky-Dynamics/" },
   { "@type": "WebApplication", "name": "Tideline", "url": "https://ascoding11.github.io/Joukowsky-Dynamics/satellite/" }
@@ -49,12 +50,48 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
-<script>/* The intro film (intro/, see README): plays over this page the first time a browser opens it, on a computer that
-   can draw it well, and never when the address carries a # (an invite code, a game, #new). The cover goes up here,
-   before the page is drawn (html.intro-on, styled below); intro/film.js does the rest, and `intro:end` on window says
-   the film is fading out, which is when the wind tunnel and the hero's entrance start. ?intro plays it again. */
+<script>/* The intro film (intro/, see README): a short video that plays over this page the first time a browser opens
+   it, and never when the address carries a # (an invite code, a game, #new). The cover goes up here, before the page
+   is drawn (html.intro-on, styled below); intro/player.js does the rest, and `intro:end` on window says the film is
+   fading out, which is when the wind tunnel and the hero's entrance start. ?intro plays it again, and so does
+   "Replay intro" in the hero (anything marked data-intro-replay). It starts silent when it plays by itself, because
+   a browser won't let a page make noise unasked; started by the Replay tap, it plays with its sound. */
 (function(){
-  var d=document,r=d.documentElement,w=window,n=navigator,V='1',forced=/[?&]intro\b/.test(location.search);
+  var d=document,r=d.documentElement,w=window,n=navigator,V='3',forced=/[?&]intro\b/.test(location.search);
+  // the player's own file, asked for once; no() if it never comes
+  var asking=null;
+  function film(ok,no){
+    if(w.ASIntro){ok();return}
+    if(asking){asking.push([ok,no]);return}
+    asking=[[ok,no]];
+    function tell(i){var q=asking;asking=null;q.forEach(function(f){f[i]()})}
+    var s=d.createElement('script'),dead=false,t=setTimeout(function(){dead=true;tell(1)},8000);
+    s.src='/intro/player.js?v='+V;s.async=true;
+    s.onload=function(){if(dead)return;clearTimeout(t);tell(w.ASIntro?0:1)};
+    s.onerror=function(){if(dead)return;clearTimeout(t);tell(1)};
+    d.head.appendChild(s);
+  }
+  // "Replay intro": the film again, in place, with its sound. The wind tunnel underneath rests while it plays
+  // (__introOn). With no scripts the link opens the film's own page.
+  var busy=false;
+  d.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('[data-intro-replay]'):null;
+    if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    if(busy||w.__introOn)return;
+    busy=true;
+    var note=d.getElementById('intro-note');if(note)note.textContent='';
+    function wind(){if(!w.__introOn)return;w.__introOn=false;try{w.dispatchEvent(new Event('intro:end'))}catch(x){}}
+    function done(why){
+      wind();busy=false;
+      if(note&&why==='fail')note.textContent="The intro can't play on this device.";
+      if(note&&why==='slow')note.textContent="The intro didn't load, so it stopped. Check the connection and try again.";
+    }
+    // The player is already here (fetched just after the page loaded, below), so the video starts inside this very
+    // tap: an iPhone only lets a video be heard if it is started that way.
+    film(function(){w.__introOn=true;w.ASIntro.play({sound:true,patience:30,onEnding:wind,onDone:done})},function(){done('fail')});
+  });
+  w.addEventListener('load',function(){setTimeout(function(){if(!w.ASIntro&&d.querySelector('[data-intro-replay]'))film(function(){},function(){})},1200)});
   function wanted(){
     try{
       if(forced)return true;
@@ -62,12 +99,8 @@
       if(n.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(n.userAgent))return false;
       if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(display-mode: standalone)').matches)return false;
       var c=n.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))return false;
-      if(/CrOS/.test(n.userAgent)||n.deviceMemory<=2||n.hardwareConcurrency<=2)return false;
-      // the graphics card: with none, or a small one, the page just opens (pickQuality in film.js asks the same question)
-      var gl=d.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});if(!gl)return false;
-      var x=gl.getExtension('WEBGL_debug_renderer_info'),g=x?String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)):'',l=gl.getExtension('WEBGL_lose_context');
-      if(l)l.loseContext();
-      return !/swiftshader|llvmpipe|software|basic render|Mali-[4T]|Adreno \(TM\) [1-5]\d\d|PowerVR|Intel.*(HD Graphics [2-5]\d\d\d?\b|HD Graphics\)|GMA)/i.test(g);
+      // it is a video now, so any computer or phone that plays video can show it (the film drawn live needed a good graphics card)
+      return !!d.createElement('video').canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"');
     }catch(e){return false}
   }
   if(!wanted())return;
@@ -77,10 +110,8 @@
   function start(){
     // marked as seen before anything loads, so a browser that can't cope with it is never asked twice
     try{localStorage.setItem('as:intro',V)}catch(e){if(!forced){end();return}}
-    var s=d.createElement('script');s.src='/intro/film.js?v=1';s.async=true;
-    s.onload=function(){if(w.ASIntro)w.ASIntro.play({patience:forced?90:12,force:forced,onEnding:end,onDone:end});else end()};
-    s.onerror=end;d.head.appendChild(s);
-    setTimeout(function(){if(!w.ASIntro)end()},8000);   // the film's own file never came: open the page
+    // (if the player's own file never comes, the page opens instead)
+    film(function(){if(over)return;w.ASIntro.play({patience:forced?30:10,onEnding:end,onDone:end})},end);
   }
   // opened in a background tab: the film waits under its cover until the tab is looked at
   if(d.hidden)d.addEventListener('visibilitychange',function f(){if(!d.hidden){d.removeEventListener('visibilitychange',f);start()}});else start();
@@ -179,6 +210,9 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 @media (display-mode:standalone){#getapp,.hero-app .in-browser{display:none}.hero-app .in-app{display:inline}}
 .hero-app.is-app #getapp,.hero-app.is-app .in-browser{display:none}.hero-app.is-app .in-app{display:inline}
 .hero-app.got #getapp{display:none}   /* installed from this page (install.js) */
+.hero-intro{display:flex;align-items:center;gap:14px;margin-top:14px;pointer-events:auto;width:fit-content;max-width:100%}
+.hero-intro span{font-size:13.5px;line-height:1.4;color:var(--ink-2);max-width:32ch}
+.hero-intro span:empty{display:none}
 /* how to install, for browsers that have no install prompt (install.js fills it in) */
 .app-tip{position:absolute;z-index:6;left:0;top:calc(100% + 12px);width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);box-shadow:0 18px 44px rgba(0,0,0,.45);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 .app-tip b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
@@ -231,7 +265,7 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 /* hero entrance: the copy settles in once, in reading order */
 @keyframes hm-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .hero-copy > *{animation:hm-in .7s var(--ease) both}
-.hero-copy > :nth-child(2){animation-delay:.07s}.hero-copy > :nth-child(3){animation-delay:.14s}
+.hero-copy > :nth-child(2){animation-delay:.07s}.hero-copy > :nth-child(3){animation-delay:.14s}.hero-copy > :nth-child(4){animation-delay:.21s}
 
 /* ---------- the three tabs: one long bar, a small | between the words, and a bubble that slides to the open one ---------- */
 section#work{padding-top:clamp(36px,6vh,72px)}
@@ -439,6 +473,12 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
         <button type="button" class="hm-btn go" id="getapp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.2l3.5-3.4M2.5 13.5h11"/></svg>Install app</button>
         <p><span class="in-browser"><b>For offline access, install the app.</b> Everything you've opened keeps working without internet.</span><span class="in-app"><b>You're in the app.</b> Everything you've opened keeps working without internet.</span></p>
       </div>
+      <!-- Plays the intro film again, right here (the script in the <head> listens for data-intro-replay). If the
+           film can't play, #intro-note says so; with no scripts the link opens the film's own page. -->
+      <div class="hero-intro">
+        <a class="hm-btn" href="intro/" data-intro-replay><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.9v10.2a.7.7 0 0 0 1.07.6l8.1-5.1a.7.7 0 0 0 0-1.2l-8.1-5.1a.7.7 0 0 0-1.07.6z"/></svg>Replay intro</a>
+        <span id="intro-note" role="status"></span>
+      </div>
     </div>
     <!-- The wind tunnel: real airflow worked out by the script at the bottom, shown as smoke lines on the canvas. The
          three shapes are buttons, so they can be dragged (or moved with the arrow keys): an F1 car for the games, the
@@ -506,6 +546,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
               <li><a href="boxed/" data-url="ascoding11.com/boxed"><span class="n">02</span><span class="t"><b>Boxed</b><span>AMC and AIME practice, alone or as a live round</span></span><span class="k">Math</span><span class="arr" aria-hidden="true">→</span></a></li>
               <li><a href="docket/" data-url="ascoding11.com/docket"><span class="n">03</span><span class="t"><b>Docket</b><span>Turns Canvas assignments into a study plan</span></span><span class="k">Planner</span><span class="arr" aria-hidden="true">→</span></a></li>
               <li><a href="prompted/" data-url="ascoding11.com/prompted"><span class="n">04</span><span class="t"><b>Prompted</b><span>Keeps track of college supplemental essays</span></span><span class="k">Essays</span><span class="arr" aria-hidden="true">→</span></a></li>
+              <li><a href="explore/" data-url="ascoding11.com/explore"><span class="n">05</span><span class="t"><b>Explore</b><span>Walk around campuses and monuments in 3D</span></span><span class="k">3D</span><span class="arr" aria-hidden="true">→</span></a></li>
             </ol>
             <p class="web-more"><a class="hm-link" href="projects/">All web projects <span aria-hidden="true">→</span></a><a class="hm-link" href="productivity/">Productivity tools <span aria-hidden="true">→</span></a></p>
           </div>
@@ -520,6 +561,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
                 <picture><source type="image/webp" data-srcset="boxed/preview-1280.webp 1280w, boxed/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="boxed/preview.jpg" alt=""></picture>
                 <picture><source type="image/webp" data-srcset="docket/preview-1280.webp 1280w, docket/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="docket/preview.jpg" alt="" style="object-position:center top"></picture>
                 <picture><source type="image/webp" data-srcset="prompted/preview-1280.webp 1280w, prompted/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="prompted/preview.jpg" alt=""></picture>
+                <picture><source type="image/webp" data-srcset="explore/princeton/preview-1280.webp 1280w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="explore/princeton/preview.jpg" alt=""></picture>
               </div>
             </div>
           </div>
@@ -1005,7 +1047,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
     advect(k);
   }
   function wanted(now){
-    if(!ready||gone||!vis||document.hidden)return false;
+    if(!ready||gone||!vis||document.hidden||window.__introOn)return false;   // (__introOn: the intro film is being replayed over the page)
     if(paused)return silent||burst>now;
     if(now-lastInput>IDLE)return burst>now;
     return true;
@@ -1150,6 +1192,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
     window.addEventListener('resize',resized);
     if('IntersectionObserver' in window){io=new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;play()});io.observe(root)}
     document.addEventListener('visibilitychange',play);
+    window.addEventListener('intro:end',play);   // the film has been replayed: carry on
     ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,wake,{passive:true})});
     window.addEventListener('site-theme',function(){setTimeout(function(){if(gone)return;colours();if(ready&&!running&&!silent)draw()},0)});
     window.addEventListener('home:gone',stop);

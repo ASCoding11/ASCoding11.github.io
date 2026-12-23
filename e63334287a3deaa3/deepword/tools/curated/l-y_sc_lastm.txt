@@ -1,0 +1,47 @@
+list: y_sc_lastm
+# Name a scientist or inventor whose last name starts with M
+
+[said]
+Samuel Morse
+Elon Musk
+Gregor Mendel
+--- 3
+Dmitri Mendeleev
+James Clerk Maxwell
+Guglielmo Marconi
+Garrett Morgan
+Elijah McCoy
+Maria Mitchell
+Maria Montessori
+--- 10
+John Muir
+Cyrus McCormick
+Lise Meitner
+Barbara McClintock
+Robert Moog
+Robert Millikan
+Albert Michelson
+Joseph-Michel Montgolfier
+Margaret Mead
+Gordon Moore
+Marvin Minsky
+Benoit Mandelbrot
+Ernst Mach
+Friedrich Mohs
+Marissa Mayer
+Gerardus Mercator
+Jan Matzeliger
+Lynn Margulis
+Shigeru Miyamoto
+Joseph Merlin
+--- 30
+
+[gem]
+Maryam Mirzakhani
+Akio Morita
+Stanley Milgram
+Abraham Maslow
+Brian May
+Hiram Maxim
+Maria Goeppert Mayer
+Barry Marshall

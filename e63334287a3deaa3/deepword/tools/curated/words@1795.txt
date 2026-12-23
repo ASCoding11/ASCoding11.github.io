@@ -1,0 +1,8 @@
+prompt: 1795 | Name a word spelled with only music notes (the letters A to G), like CABBAGE
+
+[gem]
+defaced
+effaced
+deeded
+deface
+gagged

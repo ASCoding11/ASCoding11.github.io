@@ -1,0 +1,47 @@
+list: y_sp_sponsor
+# Name a stadium, arena or racetrack that is named after a company or brand
+
+[said]
+SoFi Stadium
+MetLife Stadium
+AT&T Stadium
+--- 3
+Staples Center
+Crypto.com Arena
+Barclays Center
+Citi Field
+Mercedes-Benz Stadium
+Allegiant Stadium
+Chase Center
+--- 10
+Gillette Stadium
+Lumen Field
+Minute Maid Park
+Target Field
+Emirates Stadium
+Allianz Arena
+Etihad Stadium
+Petco Park
+American Airlines Center
+T-Mobile Park
+Hard Rock Stadium
+Levi's Stadium
+Toyota Center
+Oracle Park
+Capital One Arena
+TD Garden
+Ball Arena
+Little Caesars Arena
+The O2 Arena
+Rogers Centre
+--- 30
+
+[gem]
+Smoothie King Center
+KFC Yum! Center
+Dunkin' Donuts Park
+Heinz Field
+Great American Ball Park
+Climate Pledge Arena
+Spotify Camp Nou
+Red Bull Ring

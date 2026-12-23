@@ -1,0 +1,32 @@
+prompt: 1398 | Name an animal whose name ends in Y
+
+[said]
+Monkey
+Donkey
+Turkey
+--- 3
+Butterfly
+Fly
+Bunny
+Dragonfly
+Pony
+Blue jay
+Firefly
+--- 10
+Wallaby
+Ray
+Husky
+Canary
+Spider monkey
+Horsefly
+Osprey
+Howler monkey
+Fruit fly
+Housefly
+Guppy
+
+[gem]
+Goby
+Peccary
+Lamprey
+Booby

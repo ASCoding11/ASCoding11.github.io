@@ -1,0 +1,47 @@
+list: y_sc_injuries
+# Name a way to get hurt, or an injury
+
+[said]
+broken bone
+cut
+scrape
+--- 3
+bruise
+sprained ankle
+concussion
+burn
+fall
+black eye
+bloody nose
+--- 10
+paper cut
+torn ACL
+stubbed toe
+broken nose
+splinter
+bee sting
+car crash
+dog bite
+broken finger
+blister
+pulled muscle
+sprained wrist
+jammed finger
+scab
+broken toe
+headache
+sunburn
+trip
+dislocated shoulder
+rug burn
+--- 30
+
+[gem]
+whiplash
+stepping on a Lego
+funny bone hit
+frostbite
+shin splints
+road rash
+tennis elbow
+brain freeze

@@ -1,0 +1,54 @@
+list: y_lifen_s_es
+# Name a Spanish or Latin American last name (like Garcia)
+
+[said]
+Garcia
+Rodriguez
+Martinez
+--- 3
+Lopez
+Hernandez
+Gonzalez
+Perez
+Sanchez
+Ramirez
+Gomez
+--- 10
+Rivera
+Torres
+Diaz
+Cruz
+Flores
+Morales
+Reyes
+Ortiz
+Ramos
+Gutierrez
+Ruiz
+Alvarez
+Vasquez
+Fernandez
+Castillo
+Jimenez
+Moreno
+Mendoza
+Santiago
+Vargas
+--- 30
+
+[lure]
+Santos
+Messi
+Santana
+Picasso
+Delgado
+
+[gem]
+Zapata
+Ibarra
+Villanueva
+Escobedo
+Montoya
+Quiñones
+Saavedra
+Zamora

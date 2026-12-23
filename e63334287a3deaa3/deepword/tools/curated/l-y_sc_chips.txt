@@ -1,0 +1,44 @@
+list: y_sc_chips
+# Name something that has a computer chip in it
+
+[said]
+phone
+computer
+laptop
+--- 3
+TV
+car
+iPad
+Xbox
+watch
+microwave
+calculator
+--- 10
+credit card
+robot
+refrigerator
+washing machine
+Nintendo Switch
+remote
+camera
+airplane
+printer
+keyboard
+dog
+toy
+Alexa
+headphones
+drone
+game controller
+traffic light
+satellite
+
+[gem]
+passport
+hotel key card
+marathon race bib
+pacemaker
+greeting card that sings
+coffee maker
+hearing aid
+Tamagotchi

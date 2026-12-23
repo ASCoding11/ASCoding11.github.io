@@ -1,0 +1,36 @@
+list: y_s_bandword
+# Name a band or singer with a color, an animal or a number in the name
+
+[said]
+Maroon 5
+Green Day
+Blackpink
+--- 3
+Red Hot Chili Peppers
+Imagine Dragons
+Pink Floyd
+5 Seconds of Summer
+Snoop Dogg
+U2
+Arctic Monkeys
+--- 10
+The Eagles
+The Black Eyed Peas
+Twenty One Pilots
+Blink-182
+50 Cent
+Doja Cat
+The Jackson 5
+Pitbull
+Black Sabbath
+The Byrds
+2Pac
+One Direction
+The White Stripes
+
+[gem]
+The Turtles
+Three Dog Night
+White Snake
+Buffalo Springfield
+Blue Öyster Cult

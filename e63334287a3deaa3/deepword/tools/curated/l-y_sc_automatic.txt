@@ -1,0 +1,45 @@
+list: y_sc_automatic
+# Name something you do without thinking about it
+
+[said]
+breathe
+blink
+heartbeat
+--- 3
+sleep
+walk
+eat
+sneeze
+swallow
+yawn
+hiccup
+--- 10
+cough
+talk
+digest food
+sweat
+dream
+scratch
+laugh
+burp
+shiver
+drool
+brush your teeth
+cry
+smile
+chew
+hear
+snore
+bite your nails
+blush
+flinch
+
+[gem]
+goosebumps
+knee jerk
+pupils shrinking
+fidget
+hum
+twirl your hair
+hold your breath underwater
+balance

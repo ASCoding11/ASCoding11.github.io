@@ -4,6 +4,7 @@
      Ridge Circuit: an oval north of town (opened by the grandstand pad). Harbor Row: east past the gate at x = 128.
    world.sync(core) shows what's built (with a pop-up build animation), ghost previews of what's next, and the pads.
    world.collide(x, z, r) pushes a circle out of walls; world.isRoad(x, z) is the driving surface (grass is slower).
+     Every solid box has its height h (for the camera, W.camPlace; none = an edge of the map you can't see); low: a jump clears it.
    THE LOOK: a bright toy town (candy houses, vivid grass, warm asphalt, bunting and balloons round the lot), neon
    pads with a beam and a bouncing price tag, and the effects the page fires: sparkle(), confetti-like puffs, gift
    boxes (L.GIFTS spots), a glowing trail to the next goal (trail()), coins piling up on the register. */
@@ -14,6 +15,7 @@
 
   // ---------- the layout (shared with game.js and cars.js)
   var L = {
+    BODY: 0.45,   // how far round you your body reaches (walls stop you there; js/way.js and test.js use it too)
     SPAWN: { x: -29, z: -17.5 },   // a few steps from the first bay, the first pads either side
     BAYS: [0, 1, 2, 3, 4, 5].map(function (i) { return { x: -27 + i * 6.4, z: -31 }; }),
     REG: { x: 14, z: -24 }, REGPAD: { x: 14, z: -21 },   // the pad sits just off the cars' lane (z -18)
@@ -37,12 +39,14 @@
     show: [30, -9], custom: [50, -22], lot: [31, 16], bay6: [6, -21], lounge: [-40, 12],
     glass: [28, 2], gallery: [-38, 28], fountain: [8, 18], coast: [118, 34],
     track: [8, -112], parts: [-104, -8], hq: [-10, -54],
-    hypershow: [168, 18], tower: [212, -2], estate: [236, -36], marina: [196, 62],
+    hypershow: [168, 18], tower: [212, -2], estate: [229, -34], marina: [196, 62],
     valley: [-168, 60], studio: [-198, 104], plant: [-164, 104], tunnel: [-198, 126], museum: [-164, 126], arena: [-198, 146], cup: [-201, 146], giga: [-167, 146],
     // helper pads (hiring a cashier, valet, detailer or foreman, and the break room)
     cashier: [9.5, -24.5], mech2: [-20, -14.5], valet: [0, -14], breakroom: [-46, -19], detailer: [38, -24], foreman: [-54, -14]
   };
   L.PADPOS = PADPOS;
+  L.CLIFF = { x: 262, z: -52, r: 28, h: 10 };   // the rock the estate stands on, at the end of Harbor Row's road
+  L.BACKGATE = [-26, -13];   // the way out through the fence behind the garage (x from, to): the headquarters and the track are that way
   L.BREAK = { x: -47.6, z: -24.3 };   // the break-room bench (slacking helpers sit here once it is built)
   // where gift boxes drop (core.gift.spot indexes this): open ground on the lot, clear of buildings and car lanes
   L.GIFTS = [[-12, -13.5], [6, -13.5], [-34, 1], [-10, 28], [-22, 24], [52, 30], [-60, -12], [64, -20]].map(function (p) { return { x: p[0], z: p[1] }; });
@@ -57,7 +61,7 @@
   L.RIDGE = { rx: RX, rz: RZ, cz: RCZ };
 
   // roads: rectangles plus the Ridge oval (driving on them is full speed; grass is slower for road cars)
-  var ROADS = [[-270, 42, 300, 54], [104, -96, 116, 54], [-116, -96, 116, -84], [-116, -96, -104, 54], [-6, -132, 6, -84], [20, 30, 32, 42], [150, -40, 162, 42], [150, -40, 240, -28], [-187, 54, -175, 156]];
+  var ROADS = [[-270, 42, 300, 54], [104, -96, 116, 54], [-116, -96, 116, -84], [-116, -96, -104, 54], [-6, -132, 6, -84], [20, 30, 32, 42], [150, -40, 162, 42], [150, -40, 237, -28], [-187, 54, -175, 156]];
   var LOTS = [[-72, -48, 72, 38], [160, -30, 245, 40], [-246, 90, -116, 156]];   // the garage lot, Harbor Row, Motor Valley
 
   GH.World = function (scene, quality) {
@@ -65,7 +69,7 @@
     var root = new THREE.Group(); scene.add(root);
     var scen = new THREE.Group(); root.add(scen);   // scenery that never changes: folded into a few meshes at the end (M.bake)
     var hi = quality === 'high', lo = quality === 'low';
-    var boxes = [], circles = [], dynBoxes = {};
+    var boxes = [], circles = [], dynBoxes = {}, crowns = [];   // crowns: the round tops of the trees (x, y, z, radius), which only the camera minds
 
     // ---------- canvas textures
     function canvasTex(w, h, draw, rep) {
@@ -167,15 +171,19 @@
     // edges of the world
     boxes.push({ x0: -700, z0: -700, x1: -280, z1: 700 }, { x0: 310, z0: -700, x1: 700, z1: 700 }, { x0: -700, z0: -700, x1: 700, z1: -310 }, { x0: -700, z0: 160, x1: 700, z1: 700 });
 
-    // hills: big soft mounds round the edge of the map (scenery only; the two in the south stay clear of Motor Valley, z 90 to 156)
+    // hills: big soft mounds round the edge of the map. Scenery only, so every one starts past the edge you can reach: they used to
+    // lie over the far side of the Ridge Circuit, and you drove through the inside of one (test.js checks it)
     var hillM = std(0x5fd45a, 0.95), hill2 = std(0x3fbf6a, 0.95);
-    [[-330, -200, 120, 40], [-200, -360, 140, 55], [60, -380, 170, 70], [300, -300, 150, 60], [-360, 60, 110, 35], [-250, 300, 140, 30], [20, 290, 180, 26], [-300, -40, 90, 28]].forEach(function (h, i) {
+    (W.hills = [[-412, -200, 120, 40], [-200, -434, 140, 55], [60, -458, 170, 70], [420, -410, 150, 60], [-402, 60, 110, 35], [-250, 300, 140, 30], [20, 316, 180, 26], [-382, -40, 90, 28]]).forEach(function (h, i) {
       var m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), i % 2 ? hillM : hill2);
       m.scale.set(h[2], h[3], h[2] * 0.8); m.position.set(h[0], -2, h[1]); m.receiveShadow = true; root.add(m);
     });
-    // the cliff under the estate
-    var cliff = mesh(new THREE.CylinderGeometry(26, 34, 10, 9), std(0xf0a86a, 0.95), 252, 5, -52); cliff.receiveShadow = true; root.add(cliff);
-    boxes.push({ x0: 230, z0: -76, x1: 276, z1: -30, cliff: true });
+    // the cliff under the estate, where Harbor Row's road ends. What stops you is as round and as wide as the rock you see (a square
+    // box did that, with the rock's foot sticking out past it, and the estate's pad was inside both)
+    var CLIFF = L.CLIFF, cliff = mesh(new THREE.CylinderGeometry(24, CLIFF.r, CLIFF.h, 11), std(0xf0a86a, 0.95), CLIFF.x, CLIFF.h / 2, CLIFF.z); cliff.receiveShadow = true; root.add(cliff);
+    root.add(mesh(new THREE.CylinderGeometry(24.1, 24.1, 0.5, 11), std(0x4fc94a, 0.95), CLIFF.x, CLIFF.h, CLIFF.z, false));   // grass on top
+    [[-22, 22, 2.4], [-26, 14.5, 1.5], [9, 27.5, 2], [27, 10, 2.6]].forEach(function (q, i) { var o = mesh(new THREE.DodecahedronGeometry(q[2], 0), std(i % 2 ? 0xe39a5c : 0xf7bb80, 0.95), CLIFF.x + q[0], q[2] * 0.45, CLIFF.z + q[1]); o.rotation.set(i, i * 2, 0); scen.add(o); circles.push({ x: CLIFF.x + q[0], z: CLIFF.z + q[1], r: q[2] * 0.9 }); });
+    circles.push({ x: CLIFF.x, z: CLIFF.z, r: CLIFF.r, h: CLIFF.h });
 
     // ---------- town: houses, trees, lamps, fences
     var HOUSE_COLS = [0xff8fb0, 0x7fd8ff, 0xffd86b, 0x8fe87a, 0xc8a2ff, 0xffb070, 0x6fe8d0, 0xfff1d6], ROOF_COLS = [0xff3d5e, 0x3d6bff, 0xff8a1f, 0x9a4dff, 0x1fb88a];
@@ -194,14 +202,14 @@
       g.add(mesh(box(1.2, 2.1, 0.1), std(ROOF_COLS[(i + 2) % ROOF_COLS.length], 0.7), 0, 1.05, d / 2 + 0.03, false));
       g.position.set(x, 0, z); g.rotation.y = rot; scen.add(g);
       var hw = (Math.abs(Math.sin(rot)) > 0.5 ? d : w) / 2 + 0.3, hd = (Math.abs(Math.sin(rot)) > 0.5 ? w : d) / 2 + 0.3;
-      boxes.push({ x0: x - hw, z0: z - hd, x1: x + hw, z1: z + hd });
+      boxes.push({ x0: x - hw, z0: z - hd, x1: x + hw, z1: z + hd, h: h + rh });
     }
     var hi2 = 0;
     for (var hx = -250; hx <= 120; hx += 19) { if (hx > -40 && hx < 60) continue; if (Math.abs(hx + 181) < 14) { hi2++; continue; } house(hx, 72 + (hi2 % 2) * 4, Math.PI, hi2++); }
     for (hx = -95; hx <= 95; hx += 22) { if (Math.abs(hx) < 12) continue; house(hx, -110, 0, hi2++); }
     for (var hz = -70; hz <= 30; hz += 20) { if (hz === -10) hi2++; else house(-135, hz, Math.PI / 2, hi2++); house(135 - 0, hz - 6, -Math.PI / 2, hi2++); }
     // trees (instanced: two meshes for hundreds of trees)
-    var spots = [];
+    var spots = [], BN = D.BARN.at;
     var RESERVE = [[-170, -30, -120, 10], [-30, -84, -4, -58], [128, -80, 280, 80], [-20, -152, 20, -124], [-196, 54, -160, 92]];
     function freeSpot(x, z) {
       if (isRoad(x, z) || onLot(x, z)) return false;
@@ -213,6 +221,7 @@
     var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     var nTrees = lo ? 160 : hi ? 420 : 280, tries = 0;
     while (spots.length < nTrees && tries++ < 6000) { var x = -270 + rnd() * 560, z = -300 + rnd() * 450; if (x > 140 && z > 60) continue; if (freeSpot(x, z)) spots.push([x, z, 0.8 + rnd() * 0.7, rnd() < 0.35 ? 1 : 0]); }
+    spots = spots.filter(function (s) { return (Math.abs(s[0] - BN[0]) > 14 || Math.abs(s[1] - BN[1]) > 12) && !(s[0] > -31 && s[0] < -4 && s[1] > -62 && s[1] < -46); });   // the old barn's place and the way out behind the garage (taken out here, so no other tree moves)
     (function () {
       var trunkG = new THREE.CylinderGeometry(0.2, 0.3, 2.4, 6); trunkG.translate(0, 1.2, 0);
       var crownG = new THREE.IcosahedronGeometry(1.7, 0); crownG.translate(0, 3.4, 0);
@@ -227,7 +236,7 @@
       spots.forEach(function (s, i) {
         q.setFromAxisAngle(up, s[0] * 13.1); sc.set(s[2], s[2], s[2]); ps.set(s[0], 0, s[1]); m4.compose(ps, q, sc);
         tm.setMatrixAt(i, m4); if (s[3]) pm.setMatrixAt(ip++, m4); else if (pink.indexOf(s) >= 0) km.setMatrixAt(ik++, m4); else cm.setMatrixAt(ir++, m4);
-        circles.push({ x: s[0], z: s[1], r: 0.5 * s[2] });
+        circles.push({ x: s[0], z: s[1], r: 0.5 * s[2] }); crowns.push([s[0], 3.6 * s[2], s[1], 1.9 * s[2] + 0.4]);
       });
       [tm, cm, pm, km].forEach(function (m) { m.castShadow = true; m.receiveShadow = false; root.add(m); });
       // blob shadows under the trees
@@ -243,11 +252,14 @@
       for (var z = -80; z <= 30; z += 26) { pts.push([102, z, -Math.PI / 2]); pts.push([-102, z, Math.PI / 2]); }
       pts.forEach(function (p) { var l = M.lamp(); l.position.set(p[0], 0, p[1]); l.rotation.y = p[2] + Math.PI / 2; scen.add(l); circles.push({ x: p[0], z: p[1], r: 0.25 }); });
     })();
-    // a low fence round the back of the lot, and hedges at the front with gaps for the driveway
+    // a low fence round the back of the lot with a way through to the headquarters and the track (L.BACKGATE), and hedges at the
+    // front with gaps for the driveway. Knee-high, so a jump takes you over (low)
     (function () {
-      var fm = std(0xffffff, 0.7), hm = std(0x2fc25a, 0.9);
-      [[-72, -48, 72, -47.4]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 1.2, 0.3), fm, (f[0] + f[2]) / 2, 0.6, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1], x1: f[2], z1: f[3] }); });
-      [[-72, 38, 18, 39], [34, 38, 72, 39]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.9, 1.0), hm, (f[0] + f[2]) / 2, 0.45, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1] - 0.2, x1: f[2], z1: f[3] + 0.2 }); });
+      var fm = std(0xffffff, 0.7), hm = std(0x2fc25a, 0.9), G = L.BACKGATE;
+      [[-72, -48, G[0], -47.4], [G[1], -48, 72, -47.4]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.85, 0.3), fm, (f[0] + f[2]) / 2, 0.425, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1], x1: f[2], z1: f[3], h: 0.85, low: true }); });
+      G.forEach(function (x) { scen.add(mesh(box(0.7, 1.5, 0.7), std(0xff3d5e, 0.6), x, 0.75, -47.7)); scen.add(mesh(new THREE.SphereGeometry(0.42, 10, 8), std(0xffd21f, 0.6), x, 1.75, -47.7)); boxes.push({ x0: x - 0.35, z0: -48.05, x1: x + 0.35, z1: -47.35, h: 2 }); });
+      var path = mesh(box(G[1] - G[0] - 0.8, 0.1, 8), std(0xffc99a, 0.9), (G[0] + G[1]) / 2, 0.03, -52, false); path.receiveShadow = true; scen.add(path);
+      [[-72, 38, 18, 39], [34, 38, 72, 39]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.75, 1.0), hm, (f[0] + f[2]) / 2, 0.375, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1] - 0.2, x1: f[2], z1: f[3] + 0.2, h: 0.75, low: true }); });
     })();
 
     // the lot: a pale walkway round the edge, painted lanes, planters with trees and lamps
@@ -260,7 +272,7 @@
         var g = new THREE.Group(); g.position.set(p[0], 0, p[1]); scen.add(g);
         g.add(mesh(box(4, 0.6, 4), plant, 0, 0.3, 0)); g.add(mesh(box(3.6, 0.1, 3.6), soil, 0, 0.62, 0, false));
         var tr = M.tree(0.8, i % 2); tr.position.y = 0.6; g.add(tr);
-        boxes.push({ x0: p[0] - 2, z0: p[1] - 2, x1: p[0] + 2, z1: p[1] + 2 });
+        boxes.push({ x0: p[0] - 2, z0: p[1] - 2, x1: p[0] + 2, z1: p[1] + 2, h: 0.7 });
       });
       [[-50, 34.5], [-10, 34.5], [46, 34.5], [-69, 0], [69, -20]].forEach(function (p) { var l = M.lamp(); l.position.set(p[0], 0, p[1]); l.rotation.y = -Math.PI / 2; scen.add(l); circles.push({ x: p[0], z: p[1], r: 0.25 }); });
     })();
@@ -275,18 +287,18 @@
       var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tx }));
       return m;
     }
-    // walls round a rectangle, with one side open (or a gap): returns the colliders
-    function walls(g, cx, cz, w, d, h, m, open, gap, thick) {
-      var t = thick || 0.3, out = [], hw = w / 2, hd = d / 2;
+    // walls round a rectangle, with one side open (or a gap): returns the colliders. glass: the side you see through
+    function walls(g, cx, cz, w, d, h, m, open, gap, glass) {
+      var t = 0.3, out = [], hw = w / 2, hd = d / 2, side;
       function wall(x0, z0, x1, z1) {
-        var ww = Math.max(t, x1 - x0), dd = Math.max(t, z1 - z0);
-        var o = mesh(box(ww, h, dd), m, (x0 + x1) / 2 - cx, h / 2, (z0 + z1) / 2 - cz); o.receiveShadow = true; g.add(o);
-        out.push({ x0: x0, z0: z0, x1: x1, z1: z1 });
+        var ww = Math.max(t, x1 - x0), dd = Math.max(t, z1 - z0), gls = glass === side || m === glassW;
+        var o = mesh(box(ww, h, dd), gls ? glassW : m, (x0 + x1) / 2 - cx, h / 2, (z0 + z1) / 2 - cz); o.receiveShadow = true; g.add(o);
+        out.push({ x0: x0, z0: z0, x1: x1, z1: z1, h: h, glass: gls });
       }
       var sides = { n: [cx - hw, cz - hd, cx + hw, cz - hd + t], s: [cx - hw, cz + hd - t, cx + hw, cz + hd], w: [cx - hw, cz - hd, cx - hw + t, cz + hd], e: [cx + hw - t, cz - hd, cx + hw, cz + hd] };
       for (var k in sides) {
         if (k === open) continue;
-        var s = sides[k];
+        var s = sides[k]; side = k;
         if (gap && gap.side === k) {   // a doorway in the middle
           if (k === 'n' || k === 's') { wall(s[0], s[1], cx + (gap.at || 0) - gap.w / 2, s[3]); wall(cx + (gap.at || 0) + gap.w / 2, s[1], s[2], s[3]); }
           else { wall(s[0], s[1], s[2], cz + (gap.at || 0) - gap.w / 2); wall(s[0], cz + (gap.at || 0) + gap.w / 2, s[2], s[3]); }
@@ -313,7 +325,7 @@
     var A = {
       tools: [-27, -36], lift: [-27, -31], wait: [-46, -6], parking: [0, 0], staff: [-46, -34], wash: [38, -35], resto: [-60, -32],
       show: [44, -6], custom: [58, -32], lot: [47, 19], lounge: [-52, 12], glass: [48, -3], gallery: [-54, 29], fountain: [4, 24],
-      coast: [128, 48], track: [0, -124], parts: [-150, -10], hq: [-18, -72], hypershow: [195, 4], tower: [225, -15], estate: [252, -52], marina: [205, 92],
+      coast: [128, 48], track: [0, -124], parts: [-150, -10], hq: [-18, -72], hypershow: [195, 4], tower: [225, -15], estate: [262, -52], marina: [205, 92],
       valley: [-181, 64], studio: [-218, 104], plant: [-144, 104], tunnel: [-218, 126], museum: [-144, 126], arena: [-218, 146], giga: [-143, 146],
       breakroom: [-47, -25]
     };
@@ -325,7 +337,7 @@
         [-3.2, 3.2].forEach(function (x) { g.add(mesh(cyl(0.08, 0.08, 3, 6), steel, x, 1.5, -0.8)); g.add(mesh(cyl(0.08, 0.08, 3, 6), steel, x, 1.5, 1.8)); });
         var aw = mesh(box(7, 0.12, 3.2), std(0x1fc8ff, 0.6), 0, 3.05, 0.5); aw.rotation.x = 0.08; g.add(aw);
         var vm = mesh(box(1, 2, 0.8), std(0xe8455b, 0.4), 4.2, 1, -0.5); g.add(vm); g.add(mesh(box(0.7, 1.2, 0.05), std(0xbfe4f2, 0.1), 4.2, 1.2, -0.08, false));
-        return [{ x0: -50.5, z0: -6.8, x1: -45.8, z1: -5.2 }];
+        return [{ x0: -50.5, z0: -6.8, x1: -45.8, z1: -5.2, h: 1.1 }];
       },
       parking: function (g) {
         var lm = std(0xffffff, 0.6);
@@ -344,7 +356,7 @@
         var cm = mesh(box(0.9, 1.7, 0.7), std(0x2a2060, 0.4), -2.8, 0.85, -1.3); g.add(cm); g.add(mesh(box(0.5, 0.3, 0.05), new THREE.MeshBasicMaterial({ color: 0xffd21f }), -2.8, 1.3, -0.93, false));
         var fr = mesh(box(1, 1.9, 0.8), std(0x1fc8ff, 0.4), 2.9, 0.95, -1.3); g.add(fr); g.add(mesh(box(0.7, 1.2, 0.05), std(0xbfe4f2, 0.1), 2.9, 1.1, -0.88, false));
         var s = sign('BREAK ROOM', '#ff5a1f', '#fff', 3.2, 0.6); s.position.set(0, 2.4, -1.75); g.add(s);
-        return [{ x0: -50.3, z0: -26.7, x1: -49.3, z1: -25.9 }, { x0: -44.6, z0: -26.7, x1: -43.6, z1: -25.9 }];
+        return [{ x0: -50.3, z0: -26.7, x1: -49.3, z1: -25.9, h: 1.7 }, { x0: -44.6, z0: -26.7, x1: -43.6, z1: -25.9, h: 1.9 }];
       },
       wash: function (g) {
         var cl = walls(g, A.wash[0], A.wash[1], 20, 8, 4.4, std(0x7fd8ff, 0.6), null, null);
@@ -365,9 +377,7 @@
         return cl;
       },
       show: function (g) {
-        var cl = walls(g, A.show[0], A.show[1], 20, 12, 4.6, white, null, { side: 's', w: 5 });
-        // the front wall is glass
-        g.children.forEach(function (o) { if (Math.abs(o.position.z - 5.85) < 0.2) o.material = glassW; });
+        var cl = walls(g, A.show[0], A.show[1], 20, 12, 4.6, white, null, { side: 's', w: 5 }, 's');   // the front wall is glass
         slab(g, 19.6, 11.6, 0.12, std(0xf6f4ee, 0.25, 0.1)); roofPlane(g, 21, 13, 4.75, white);
         var s = sign('TYCOON MOTORS', '#ffffff', '#2f5bff', 9, 1.1); s.position.set(0, 5.6, 6.1); g.add(s);
         var desk = mesh(box(3, 1.1, 1), red, 0, 0.55, -3.5); g.add(desk);
@@ -386,8 +396,7 @@
         [-13.5, -6.5, 0.5, 7.5, 14.5].forEach(function (x, i) { var f = M.flag([0xff3d5e, 0xffd21f, 0x1fc8ff, 0x2fd17a, 0x9a4dff][i]); f.position.set(x, 0, -3); g.add(f); W.flags = (W.flags || []).concat([f]); });
       },
       lounge: function (g) {
-        var cl = walls(g, A.lounge[0], A.lounge[1], 12, 10, 3.8, std(0xffe08a, 0.7), null, { side: 'e', w: 2.4 });
-        g.children.forEach(function (o) { if (Math.abs(o.position.x - 5.85) < 0.2) o.material = glassW; });
+        var cl = walls(g, A.lounge[0], A.lounge[1], 12, 10, 3.8, std(0xffe08a, 0.7), null, { side: 'e', w: 2.4 }, 'e');
         roofPlane(g, 12.8, 10.8, 3.9, std(0x2f6bff, 0.6)); slab(g, 11.6, 9.6, 0.12, std(0xd08a4a, 0.6));
         [[-3, -2], [-3, 2], [1, -3]].forEach(function (p) { var s = mesh(box(2.6, 0.7, 1), std(0xff5ad1, 0.9), p[0], 0.45, p[1]); g.add(s); });
         g.add(mesh(box(1.2, 1.1, 3), std(0x2f6bff, 0.5), 4.2, 0.55, -2));
@@ -405,8 +414,7 @@
         return cl;
       },
       gallery: function (g) {
-        var cl = walls(g, A.gallery[0], A.gallery[1], 24, 14, 6, std(0x3a3fb8, 0.4), null, { side: 'e', w: 4 });
-        g.children.forEach(function (o) { if (Math.abs(o.position.z - 6.85) < 0.2) o.material = glassW; });
+        var cl = walls(g, A.gallery[0], A.gallery[1], 24, 14, 6, std(0x3a3fb8, 0.4), null, { side: 'e', w: 4 }, 's');
         slab(g, 23.6, 13.6, 0.12, std(0x1f2460, 0.15)); roofPlane(g, 24.6, 14.6, 6.1, std(0x2a2f8a, 0.5));
         L.GAL.slice(0, 6).forEach(function (p) { var d = mesh(cyl(2.4, 2.6, 0.3, 24), std(0xf6f4ee, 0.3, 0.2), p.x - A.gallery[0], 0.15, p.z - A.gallery[1]); g.add(d); });
         var s = sign('COLLECTOR GALLERY', '#3a3fb8', '#ffd21f', 9, 1.1); s.position.set(0, 5.0, 7.1); g.add(s);
@@ -418,7 +426,7 @@
         g.add(mesh(cyl(0.8, 1.2, 2.6, 12), std(0xe8e2d4, 0.6), 0, 1.6, 0));
         var jet = mesh(cyl(0.2, 0.6, 3, 10), new THREE.MeshStandardMaterial({ color: 0xbfefff, transparent: true, opacity: 0.6 }), 0, 4.2, 0, false); g.add(jet); W.jet = jet;
         for (var i = 0; i < 8; i++) { var a = i / 8 * Math.PI * 2, p = mesh(box(1.4, 0.5, 1.4), std(0xe0b8d8, 0.8), Math.cos(a) * 9.5, 0.25, Math.sin(a) * 9.5); g.add(p); }
-        return [{ x0: A.fountain[0] - 6.5, z0: A.fountain[1] - 6.5, x1: A.fountain[0] + 6.5, z1: A.fountain[1] + 6.5 }];
+        return [{ x0: A.fountain[0] - 6.5, z0: A.fountain[1] - 6.5, x1: A.fountain[0] + 6.5, z1: A.fountain[1] + 6.5, h: 0.9 }];
       },
       coast: function (g) {
         var s = sign('HARBOR ROW', '#1fa8ff', '#fff', 10, 1.6); s.position.set(0, 7.2, -6.5); g.add(s);
@@ -432,7 +440,7 @@
         for (var i = 0; i < 6; i++) stand.add(mesh(box(36, 0.8, 1.6), std(i % 2 ? 0xff3d4e : 0xffffff, 0.7), 0, 0.4 + i * 0.8, -16 - i * 1.6));
         stand.add(mesh(box(38, 0.4, 11), std(0x2f5bff, 0.6), 0, 7, -20.5));
         var s = sign('RIDGE CIRCUIT', '#2f5bff', '#ffd21f', 14, 1.8); s.position.set(0, 8.4, -15); g.add(s);
-        return [{ x0: -18, z0: -150, x1: 18, z1: -139 }];
+        return [{ x0: -18, z0: -150, x1: 18, z1: -139, h: 7.2 }];
       },
       parts: function (g) {
         var cl = walls(g, A.parts[0], A.parts[1], 34, 22, 9, std(0xffd86b, 0.6), null, null);
@@ -466,7 +474,7 @@
         var hs = sign('TYCOON HQ', '#2f5bff', '#ffffff', 7.6, 1.3, '900'); hs.position.set(0, 5.25, 13); g.add(hs); g.add(mesh(box(7.8, 1.5, 0.2), goldM, 0, 5.25, 12.88));
         g.add(mesh(box(8, 0.12, 4.4), concrete, 0, 0.06, 11.7, false)); g.add(mesh(box(2.6, 0.06, 7), red, 0, 0.13, 13, false));
         [-6.6, 6.6].forEach(function (x) { g.add(mesh(box(2, 0.8, 2), navy, x, 0.4, 11.4)); var tr = M.tree(0.55, 0); tr.position.set(x, 0.75, 11.4); g.add(tr); });
-        return [{ x0: A.hq[0] - 9.7, z0: A.hq[1] - 9.7, x1: A.hq[0] + 9.7, z1: A.hq[1] + 9.7 }];
+        return [{ x0: A.hq[0] - 9.7, z0: A.hq[1] - 9.7, x1: A.hq[0] + 9.7, z1: A.hq[1] + 9.7, h: 46 }];
       },
       hypershow: function (g) {
         // a white shell that rises from the back and curves over the cars; the side facing the plaza is open
@@ -478,7 +486,7 @@
         g.add(mesh(box(38, 3.4, 0.2), std(0x3a3fb8, 0.5), 0, 2.4, -7.3)); g.add(mesh(box(38, 0.14, 0.14), M.lightMat, 0, 4.25, -7.2, false)); g.add(mesh(box(38, 0.12, 0.5), M.lightMat, 0, 9.6, 2.2, false));
         L.DISP.slice(10).forEach(function (p) { var x = p.x - A.hypershow[0]; g.add(mesh(cyl(3, 3.15, 0.14, 32), goldM, x, 0.17, 0, false)); g.add(mesh(cyl(2.85, 2.85, 0.16, 32), white, x, 0.18, 0, false)); });
         var s = sign('HYPERCAR PAVILION', '#1f2460', '#ffd21f', 17, 1.9, '900'); s.position.set(0, 8.3, 6.6); g.add(s);
-        return [{ x0: 174, z0: -4.6, x1: 216, z1: -3 }, { x0: 173.9, z0: 10, x1: 174.5, z1: 10.6 }, { x0: 215.5, z0: 10, x1: 216.1, z1: 10.6 }];
+        return [{ x0: 174, z0: -4.6, x1: 216, z1: -3, h: 8 }, { x0: 173.9, z0: 10, x1: 174.5, z1: 10.6, h: 7.1 }, { x0: 215.5, z0: 10, x1: 216.1, z1: 10.6, h: 7.1 }];
       },
       tower: function (g) {
         var m = new THREE.MeshStandardMaterial({ color: 0xbfe4f2, roughness: 0.05, metalness: 0.5, transparent: true, opacity: 0.4, depthWrite: false });
@@ -486,13 +494,20 @@
         for (var i = 0; i < 7; i++) g.add(mesh(cyl(7.2, 7.2, 0.4, 32), white, 0, i * 5.5 + 2.6, 0));
         g.add(mesh(box(2.2, 40, 2.2), std(0x3a3fb8, 0.4), 0, 20, 0));
         g.add(mesh(cyl(7.6, 7.6, 1.2, 32), goldM, 0, 38.6, 0));
-        return [{ x0: A.tower[0] - 6.5, z0: A.tower[1] - 6.5, x1: A.tower[0] + 6.5, z1: A.tower[1] + 6.5 }];
+        return [{ x0: A.tower[0] - 6.5, z0: A.tower[1] - 6.5, x1: A.tower[0] + 6.5, z1: A.tower[1] + 6.5, h: 39 }];
       },
       estate: function (g) {
         g.position.y = 10;
         g.add(mesh(box(20, 4, 12), white, 0, 2, 0)); g.add(mesh(box(14, 3.6, 10), std(0x2f6bff, 0.5), 3, 5.8, -1));
         g.add(mesh(box(20.4, 3.2, 0.1), glassW, 0, 2, 6.05, false)); g.add(mesh(box(12, 0.3, 6), std(0x5fc3e8, 0.1, 0.2), -4, 0.2, 10));
         var p = M.tree(1.1, 2); p.position.set(8, 0, 9); g.add(p);
+        // the way up: a glass lift against the rock where the road ends (its pad is in front of the doors), and a bridge to the garden
+        var lx = L.CLIFF.x - L.CLIFF.r + 3.4 - A.estate[0], lz = 18, lm = M.pbr(0x9fe0ff, 0.12, 0.5, { emissive: 0x2a78a8 });
+        g.add(mesh(box(5.4, 14, 5.4), white, lx + 0.4, -3, lz)); g.add(mesh(box(5, 9.2, 4.2), lm, lx - 0.05, -0.8, lz, false)); g.add(mesh(box(6, 0.5, 6), goldM, lx + 0.4, 4.1, lz));
+        g.add(mesh(box(0.3, 3.6, 3.6), goldM, lx - 2.35, -8.2, lz)); [-0.8, 0.8].forEach(function (z) { g.add(mesh(box(0.3, 3.2, 1.45), lm, lx - 2.45, -8.3, lz + z, false)); });
+        g.add(mesh(box(10, 0.4, 3.4), white, lx + 7, 0.1, lz)); [-1.6, 1.6].forEach(function (z) { g.add(mesh(box(10, 0.9, 0.12), glassW, lx + 7, 0.75, lz + z, false)); });
+        var s = sign('CLIFFSIDE ESTATE', '#2f6bff', '#fff', 5.2, 0.9, '900'); s.position.set(lx - 2.36, -5.6, lz); s.rotation.y = -Math.PI / 2; g.add(s);
+        return [{ x0: A.estate[0] + lx - 2.4, z0: A.estate[1] + lz - 2.7, x1: A.estate[0] + lx + 3.1, z1: A.estate[1] + lz + 2.7, h: 14.3 }];
       },
       marina: function (g) {
         g.add(mesh(box(6, 0.5, 40), std(0xb07a45, 0.8), 0, 0.6, 0)); g.add(mesh(box(24, 0.5, 5), std(0xb07a45, 0.8), 0, 0.6, 14));
@@ -501,23 +516,23 @@
         yacht.add(mesh(box(4, 1.7, 10), white, 0, 3.15, -1.5)); yacht.add(mesh(box(4.1, 0.8, 9), M.pbr(0x2a5f9a, 0.1, 0.5, { emissive: 0x0c2240 }), 0, 3.3, -1.2, false));
         yacht.add(mesh(box(3.4, 1.3, 5), white, 0, 4.65, -2)); yacht.add(mesh(box(3.5, 0.6, 4.4), M.pbr(0x2a5f9a, 0.1, 0.5, { emissive: 0x0c2240 }), 0, 4.75, -1.8, false));
         yacht.add(mesh(box(3.8, 0.2, 6), goldM, 0, 5.4, -2.2)); yacht.add(mesh(cyl(0.07, 0.09, 2.2, 6), steel, 0, 6.5, -2.6, false)); yacht.add(mesh(box(1.5, 0.16, 0.3), white, 0, 7.1, -2.6, false));
-        return [{ x0: 202, z0: 72, x1: 208, z1: 112 }];
+        return [{ x0: 202, z0: 72, x1: 208, z1: 112, h: 0.9 }];
       }
     };
     W.A = A;
 
     /* Motor Valley (stage 7): six big works either side of an avenue, south of the main road. Each is a few large
        shapes (they are seen from far off), solid all the way through, with its name on the side facing the avenue.
-       VOLH is how tall each solid building is, for the camera (W.camClear). */
-    var VOLH = { hq: 46, studio: 9, plant: 12, tunnel: 9, museum: 13, arena: 13, giga: 14 };
-    function solid(id, w, d) { return [{ x0: A[id][0] - w / 2, z0: A[id][1] - d / 2, x1: A[id][0] + w / 2, z1: A[id][1] + d / 2 }]; }
+       VOLH is how tall each one is, for the camera (W.camPlace). */
+    var VOLH = { studio: 9, plant: 12, tunnel: 9, museum: 13, arena: 13, giga: 14 };
+    function solid(id, w, d) { return [{ x0: A[id][0] - w / 2, z0: A[id][1] - d / 2, x1: A[id][0] + w / 2, z1: A[id][1] + d / 2, h: VOLH[id] }]; }
     function sideSign(g, text, bg, fg, w, h, east, hw, y) { var sg = sign(text, bg, fg, w, h, '900'); sg.position.set(east ? hw + 0.12 : -hw - 0.12, y, 0); sg.rotation.y = east ? Math.PI / 2 : -Math.PI / 2; g.add(sg); return sg; }
     STRUCT.valley = function (g) {   // an arch over the avenue where it leaves the main road
       [-8, 8].forEach(function (x) { g.add(mesh(box(1, 9, 1), white, x, 4.5, 0)); g.add(mesh(box(1.6, 0.6, 1.6), goldM, x, 9.2, 0, false)); });
       g.add(mesh(box(17.6, 1.6, 0.9), navy, 0, 8.6, 0));
       var sg = sign('MOTOR VALLEY', '#2f5bff', '#ffd21f', 13, 1.4, '900'); sg.position.set(0, 8.6, -0.5); sg.rotation.y = Math.PI; g.add(sg);
       var s2 = sign('MOTOR VALLEY', '#2f5bff', '#ffd21f', 13, 1.4, '900'); s2.position.set(0, 8.6, 0.5); g.add(s2);
-      return [{ x0: A.valley[0] - 8.6, z0: A.valley[1] - 0.6, x1: A.valley[0] - 7.4, z1: A.valley[1] + 0.6 }, { x0: A.valley[0] + 7.4, z0: A.valley[1] - 0.6, x1: A.valley[0] + 8.6, z1: A.valley[1] + 0.6 }];
+      return [{ x0: A.valley[0] - 8.6, z0: A.valley[1] - 0.6, x1: A.valley[0] - 7.4, z1: A.valley[1] + 0.6, h: 9 }, { x0: A.valley[0] + 7.4, z0: A.valley[1] - 0.6, x1: A.valley[0] + 8.6, z1: A.valley[1] + 0.6, h: 9 }];
     };
     STRUCT.studio = function (g) {   // a white studio with a glass band and an orange fin
       g.add(mesh(box(22, 8, 14), white, 0, 4, 0)); g.add(mesh(box(22.2, 2.4, 14.2), glassW, 0, 4.4, 0, false));
@@ -540,7 +555,7 @@
       [-12, -4, 4].forEach(function (x) { g.add(mesh(box(1.2, 1.2, 9), concrete, x, 0.6, 0)); });
       g.add(mesh(box(8, 7, 9), white, 10, 3.5, 0)); g.add(mesh(box(8.2, 1.6, 9.2), glassW, 10, 4.6, 0, false));
       sideSign(g, 'WIND TUNNEL', '#1fa8ff', '#fff', 8.4, 1.1, true, 14, 6.2);
-      return [{ x0: A.tunnel[0] - 19, z0: A.tunnel[1] - 4.6, x1: A.tunnel[0] + 14, z1: A.tunnel[1] + 4.6 }];
+      return [{ x0: A.tunnel[0] - 19, z0: A.tunnel[1] - 4.6, x1: A.tunnel[0] + 14, z1: A.tunnel[1] + 4.6, h: VOLH.tunnel }];
     };
     STRUCT.museum = function (g) {   // a drum with a gold dome and a ring of columns
       g.add(mesh(cyl(9, 9, 7, 28), cream, 0, 3.5, 0)); g.add(mesh(cyl(9.8, 9.8, 0.6, 28), white, 0, 7.2, 0));
@@ -661,10 +676,10 @@
       var slots = big ? (annex ? 6 : 4) : 2, x0 = L.BAYS[0].x - 3.4, x1 = L.BAYS[slots - 1].x + 3.4, z0 = -39, z1 = -24.5, h = big ? 6.2 : 4.4;
       var cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
       var wl = [[x0, z0, x1, z0 + 0.35], [x0, z0, x0 + 0.35, z1], [x1 - 0.35, z0, x1, z1]];
-      wl.forEach(function (w) { var o = mesh(box(w[2] - w[0], h, w[3] - w[1]), wallM, (w[0] + w[2]) / 2, h / 2, (w[1] + w[3]) / 2); o.receiveShadow = true; g.add(o); dynBoxes.garage.push({ x0: w[0], z0: w[1], x1: w[2], z1: w[3] }); });
+      wl.forEach(function (w) { var o = mesh(box(w[2] - w[0], h, w[3] - w[1]), wallM, (w[0] + w[2]) / 2, h / 2, (w[1] + w[3]) / 2); o.receiveShadow = true; g.add(o); dynBoxes.garage.push({ x0: w[0], z0: w[1], x1: w[2], z1: w[3], h: h }); });
       // a front wall above the doors, posts between bays
       var fw = mesh(box(x1 - x0, h - 3.9, 0.35), wallM, cx, 3.9 + (h - 3.9) / 2, z1); g.add(fw);
-      for (var i = 0; i <= slots; i++) { var px = L.BAYS[0].x - 3.2 + i * 6.4; g.add(mesh(box(0.5, 3.9, 0.5), trim, px, 1.95, z1)); dynBoxes.garage.push({ x0: px - 0.3, z0: z1 - 0.3, x1: px + 0.3, z1: z1 + 0.3 }); }
+      for (var i = 0; i <= slots; i++) { var px = L.BAYS[0].x - 3.2 + i * 6.4; g.add(mesh(box(0.5, 3.9, 0.5), trim, px, 1.95, z1)); dynBoxes.garage.push({ x0: px - 0.3, z0: z1 - 0.3, x1: px + 0.3, z1: z1 + 0.3, h: 3.9 }); }
       var rf = mesh(box(x1 - x0 + 1, 0.4, z1 - z0 + 1.2), roofM, cx, h + 0.2, cz); g.add(rf);
       W.garageTop = { x0: x0, z0: z0, x1: x1, z1: z1, h: h + 0.4, parts: [rf, fw] };
       if (!big && !painted) { rf.rotation.z = 0.02; for (var j = 0; j < 6; j++) g.add(mesh(box(0.9, 0.6, 0.05), std(j % 2 ? 0x1fb8a0 : 0xffd21f, 0.95), x0 + 1 + j * 2.1, 1 + (j % 3) * 0.9, z0 + 0.4, false)); }
@@ -672,7 +687,7 @@
       var fl = mesh(box(x1 - x0, 0.1, z1 - z0), concrete, cx, 0.05, cz, false); fl.receiveShadow = true; g.add(fl);
       for (i = 0; i < slots; i++) {
         var bx = L.BAYS[i].x;
-        if (i >= n) { var sh = mesh(box(5.8, 3.8, 0.2), shutterM, bx, 1.95, z1 - 0.1); g.add(sh); dynBoxes.garage.push({ x0: bx - 3, z0: z1 - 0.3, x1: bx + 3, z1: z1 + 0.1 }); }
+        if (i >= n) { var sh = mesh(box(5.8, 3.8, 0.2), shutterM, bx, 1.95, z1 - 0.1); g.add(sh); dynBoxes.garage.push({ x0: bx - 3, z0: z1 - 0.3, x1: bx + 3, z1: z1 + 0.1, h: 3.9 }); }
         else { g.add(mesh(box(5.6, 0.02, 0.25), std(0xffd21f, 0.6), bx, 0.11, z1 - 0.6, false)); var lamp = mesh(box(3, 0.1, 0.4), M.lightMat, bx, h - 0.3, cz, false); g.add(lamp); }
       }
       // the sign
@@ -687,7 +702,7 @@
     }
 
     // ---------- the cash register kiosk (always there)
-    boxes.push({ x0: L.REG.x - 1.6, z0: L.REG.z - 0.7, x1: L.REG.x + 1.6, z1: L.REG.z + 0.7 });
+    boxes.push({ x0: L.REG.x - 1.6, z0: L.REG.z - 0.7, x1: L.REG.x + 1.6, z1: L.REG.z + 0.7, h: 1.2 });
     var kiosk = null; buildKiosk();
     function buildKiosk() {
       if (kiosk) root.remove(kiosk);
@@ -719,6 +734,14 @@
     }
     arch('sprint', L.RACES.sprint.start, 13, 0xff3d5e, 'TOWN SPRINT');
     arch('ridge', L.RACES.ridge.start, 15, 0x2f5bff, 'RIDGE CIRCUIT');
+    // the Town Sprint's first corner: the main road goes on to Harbor Row's gate, the race goes left. Up only while you race it (W.turn)
+    (function () {
+      var g = new THREE.Group(); g.position.set(118.5, 0, 48); g.rotation.y = -Math.PI / 2; root.add(g); g.visible = false; var m = std(0xff3d5e, 0.5);
+      [-7.4, 7.4].forEach(function (x) { g.add(mesh(box(0.5, 6.6, 0.5), m, x, 3.3, 0)); });
+      var tx = canvasTex(768, 128, function (x) { x.fillStyle = '#ff3d5e'; x.fillRect(0, 0, 768, 128); x.fillStyle = '#fff'; for (var i = 0; i < 6; i++) { var a = 30 + i * 122; x.beginPath(); x.moveTo(a, 64); x.lineTo(a + 52, 12); x.lineTo(a + 88, 12); x.lineTo(a + 36, 64); x.lineTo(a + 88, 116); x.lineTo(a + 52, 116); x.closePath(); x.fill(); } });
+      var s = new THREE.Mesh(new THREE.PlaneGeometry(15.3, 2.55), new THREE.MeshBasicMaterial({ map: tx })); s.position.set(0, 5.3, 0.3); g.add(s); g.add(mesh(box(15.3, 2.55, 0.4), m, 0, 5.3, 0));
+      W.turn = function (on) { g.visible = !!on; };
+    })();
     // the gate to Harbor Row: a barrier that lifts once the district is open
     (function () {
       var g = new THREE.Group(); g.position.set(L.GATE.x, 0, L.GATE.z); root.add(g);
@@ -728,11 +751,11 @@
       for (var i = 0; i < 5; i++) arm.add(mesh(box(0.27, 0.27, 1.2), std(0xffffff, 0.5), 0, 0, 1.5 + i * 3, false));
       W.gateArm = arm; M.bake(arm);
       var fence = std(0xf3efe6, 0.7);
-      [[-60, 40], [56, 158]].forEach(function (f) { scen.add(mesh(box(0.4, 1.6, f[1] - f[0]), fence, L.GATE.x, 0.8, (f[0] + f[1]) / 2)); boxes.push({ x0: L.GATE.x - 0.3, z0: f[0], x1: L.GATE.x + 0.3, z1: f[1] }); });
-      scen.add(mesh(box(0.4, 1.6, 84), fence, L.GATE.x, 0.8, -102)); boxes.push({ x0: L.GATE.x - 0.3, z0: -144, x1: L.GATE.x + 0.3, z1: -60 });
+      [[-60, 40], [56, 158]].forEach(function (f) { scen.add(mesh(box(0.4, 1.6, f[1] - f[0]), fence, L.GATE.x, 0.8, (f[0] + f[1]) / 2)); boxes.push({ x0: L.GATE.x - 0.3, z0: f[0], x1: L.GATE.x + 0.3, z1: f[1], h: 1.6 }); });
+      scen.add(mesh(box(0.4, 1.6, 84), fence, L.GATE.x, 0.8, -102)); boxes.push({ x0: L.GATE.x - 0.3, z0: -144, x1: L.GATE.x + 0.3, z1: -60, h: 1.6 });
       var s = sign('HARBOR ROW: OPENS WITH THE COAST PAD', '#2f5bff', '#ffd21f', 9, 0.8); s.position.set(-0.6, 2.4, -7.5); s.rotation.y = -Math.PI / 2; g.add(s); W.gateSign = s;
     })();
-    dynBoxes.gate = [{ x0: L.GATE.x - 0.4, z0: 40, x1: L.GATE.x + 0.4, z1: 56 }];
+    dynBoxes.gate = [{ x0: L.GATE.x - 0.4, z0: 40, x1: L.GATE.x + 0.4, z1: 56, h: 1.4 }];
 
     // ---------- pads: a neon disc, a ring that fills as you save up, a beam of light, a bouncing price tag and,
     // once you can afford it, a big arrow bobbing over it
@@ -836,9 +859,14 @@
     };
     var ringC = {};
     function ringPart(f) { var k = Math.round(f * 40); return ringC[k] || (ringC[k] = new THREE.RingGeometry(1.15, 1.45, 40, 1, Math.PI / 2, Math.max(0.001, k / 40 * Math.PI * 2))); }
-    var allBoxes = boxes.slice();
-    function rebuildColliders() { allBoxes = boxes.slice(); for (var k in dynBoxes) { if (k === 'gate' && W.gateOpen) continue; allBoxes = allBoxes.concat(dynBoxes[k]); } }
+    var allBoxes = boxes.slice(), camBoxes = [];
+    W.stamp = 0;   // goes up when what stands in the way changes (js/way.js draws its map again)
+    function rebuildColliders() {
+      allBoxes = boxes.slice(); for (var k in dynBoxes) { if (k === 'gate' && W.gateOpen) continue; allBoxes = allBoxes.concat(dynBoxes[k]); }
+      camBoxes = allBoxes.filter(function (b) { return b.h >= 1.4; }); W.stamp++;
+    }
     W.rebuildColliders = rebuildColliders;
+    W.solids = function () { return { boxes: allBoxes, circles: circles }; };
 
     // ---------- queries
     W.isRoad = isRoad;
@@ -856,12 +884,12 @@
       if (x > -72 && x < 72 && z > -48 && z < 38) return 'Maple Street garage';
       return 'Maple Street';
     };
-    // push a circle out of every wall; extra: other circles (cars) this frame
-    W.collide = function (x, z, r, extra) {
+    // push a circle out of every wall; extra: other circles (cars) this frame; over: you are up in a jump, clear of the low fences
+    W.collide = function (x, z, r, extra, over) {
       var hit = false, nx = 0, nz = 0, i, b;
       for (i = 0; i < allBoxes.length; i++) {
         b = allBoxes[i];
-        if (x < b.x0 - r || x > b.x1 + r || z < b.z0 - r || z > b.z1 + r) continue;
+        if (x < b.x0 - r || x > b.x1 + r || z < b.z0 - r || z > b.z1 + r || (over && b.low)) continue;
         var cx = Math.max(b.x0, Math.min(x, b.x1)), cz = Math.max(b.z0, Math.min(z, b.z1)), dx = x - cx, dz = z - cz, d2 = dx * dx + dz * dz;
         if (d2 > 1e-8) { if (d2 < r * r) { var d = Math.sqrt(d2), p = r - d; x += dx / d * p; z += dz / d * p; nx += dx / d; nz += dz / d; hit = true; } }
         else { // inside: out along the shortest way
@@ -921,28 +949,70 @@
     var spark = [], SPARK = lo ? 50 : 110;
     for (var si = 0; si < SPARK; si++) { var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sp.visible = false; root.add(sp); spark.push({ s: sp, t: 1, life: 1, vx: 0, vy: 0, vz: 0, g: 0, sz: 1 }); }
     var SPARK_COLS = [0xffd21f, 0xff5ad1, 0x5bff9a, 0x1fc8ff, 0xffffff, 0xff8a1f];
-    /* The camera's line of sight, from the player's head (tx, ty, tz) to where the camera wants to be: how far along
-       it (0..1) the camera can go before it would be inside or behind a building the player is standing outside
-       of. (A building the player is in has its roof lifted off instead, see W.update.) */
+    /* THE CAMERA. From the player's head (tx, ty, tz) it would like to stand at yaw, pitch and d metres off. W.camPlace says where it
+       can: { pitch, d }, never inside or behind anything solid. It comes closer if there is NEAR to spare that way; if not (you stand
+       with your back to a wall) it looks from higher up, over the top, as much as it takes and no more. A building you are outside of is solid all
+       through; one you are in has its roof lifted off (W.update) and only its walls count. Glass, posts and knee-high things don't. */
     function inScene(o) { while (o) { if (o === root) return true; o = o.parent; } return false; }
-    W.camClear = function (tx, ty, tz, px, py, pz) {
-      var best = 1, vols = [], gt = W.garageTop;
-      if (gt) vols.push([gt.x0, gt.z0, gt.x1, gt.z1, gt.h]);
-      for (var vid in VOLH) if (dynBoxes[vid]) dynBoxes[vid].forEach(function (b) { vols.push([b.x0, b.z0, b.x1, b.z1, VOLH[vid]]); });
-      W.roofs.forEach(function (o) { var bb = o.userData.bb; if (bb && inScene(o)) vols.push([bb.min.x, bb.min.z, bb.max.x, bb.max.z, bb.max.y]); });
-      var d = [px - tx, py - ty, pz - tz], o3 = [tx, ty, tz];
+    var NEAR = 4.2, PAD = 0.5;
+    function camVols(tx, tz, reach) {
+      var out = [], gt = W.garageTop, i, b;
+      function add(x0, z0, x1, z1, h, round) { if (x0 - PAD < tx + reach && x1 + PAD > tx - reach && z0 - PAD < tz + reach && z1 + PAD > tz - reach) out.push([x0, z0, x1, z1, h, round]); }
+      function block(x0, z0, x1, z1, h) { if (!(tx > x0 && tx < x1 && tz > z0 && tz < z1)) add(x0, z0, x1, z1, h); }
+      if (gt) block(gt.x0, gt.z0, gt.x1, gt.z1 + 0.6, gt.h);
+      W.roofs.forEach(function (o) { var bb = o.userData.bb; if (bb && inScene(o)) block(bb.min.x - 0.5, bb.min.z - 0.5, bb.max.x + 0.5, bb.max.z + 0.5, bb.max.y); });
+      for (i = 0; i < camBoxes.length; i++) { b = camBoxes[i]; if (!b.glass && Math.max(b.x1 - b.x0, b.z1 - b.z0) >= 2) add(b.x0, b.z0, b.x1, b.z1, b.h); }
+      for (i = 0; i < circles.length; i++) { b = circles[i]; if (b.h) add(b.x - b.r, b.z - b.r, b.x + b.r, b.z + b.r, b.h, b); }
+      return out;
+    }
+    // how far along the line from o to o + d (0..1) before it goes into one of them
+    function sight(vols, o, d) {
+      var best = 1;
       for (var i = 0; i < vols.length; i++) {
-        var v = vols[i], lo3 = [v[0] - 0.5, -1, v[1] - 0.5], hi3 = [v[2] + 0.5, v[4] + 0.4, v[3] + 0.5];
-        if (tx > lo3[0] && tx < hi3[0] && tz > lo3[2] && tz < hi3[2]) continue;   // the player is inside this one
-        var t0 = 0, t1 = 1, miss = false;
+        var v = vols[i], pad = PAD, t0, t1, miss, c = v[5];
+        if (c) {   // a round one: a flat top and a ring
+          var ox = o[0] - c.x, oz = o[2] - c.z, R = c.r + pad, qa = d[0] * d[0] + d[2] * d[2], qb = ox * d[0] + oz * d[2], qc = ox * ox + oz * oz - R * R, disc = qb * qb - qa * qc;
+          if (qa < 1e-9 || disc < 0) continue; t0 = (-qb - Math.sqrt(disc)) / qa; t1 = (-qb + Math.sqrt(disc)) / qa;
+          if (t1 < 0 || t0 > 1) continue; t0 = Math.max(0, t0); if (o[1] + d[1] * t0 > v[4] + pad) { if (d[1] >= 0 || o[1] + d[1] * Math.min(1, t1) > v[4] + pad) continue; t0 = (v[4] + pad - o[1]) / d[1]; }
+          if (t0 === 0 && qb > 0) continue;   // looking away from it
+          if (t0 < best) best = t0; continue;
+        }
+        pad = Math.max(0.02, Math.min(PAD, Math.hypot(Math.max(v[0] - o[0], 0, o[0] - v[2]), Math.max(v[1] - o[2], 0, o[2] - v[3])) - 0.4));   // your back is to it: little by little only the wall itself counts
+        t0 = 0; t1 = 1; miss = false;
         for (var a = 0; a < 3 && !miss; a++) {
-          if (Math.abs(d[a]) < 1e-6) { if (o3[a] < lo3[a] || o3[a] > hi3[a]) miss = true; continue; }
-          var u0 = (lo3[a] - o3[a]) / d[a], u1 = (hi3[a] - o3[a]) / d[a]; if (u0 > u1) { var sw = u0; u0 = u1; u1 = sw; }
+          var lo3 = a === 0 ? v[0] - pad : a === 1 ? -1 : v[1] - pad, hi3 = a === 0 ? v[2] + pad : a === 1 ? v[4] + PAD : v[3] + pad;
+          if (Math.abs(d[a]) < 1e-6) { if (o[a] < lo3 || o[a] > hi3) miss = true; continue; }
+          var u0 = (lo3 - o[a]) / d[a], u1 = (hi3 - o[a]) / d[a]; if (u0 > u1) { var sw = u0; u0 = u1; u1 = sw; }
           t0 = Math.max(t0, u0); t1 = Math.min(t1, u1); if (t0 > t1) miss = true;
         }
-        if (!miss && t0 < best) best = t0;
+        if (!miss) { if (pad < PAD) t0 = Math.max(0, t0 - 0.3 * (1 - pad / PAD) / Math.hypot(d[0], d[1], d[2])); if (t0 < best) best = t0; }
       }
       return best;
+    }
+    var camFree = null;
+    W.camFree = function (p) { return camFree(p); };   // how far off it could stand at another pitch, from the same place
+    W.camPlace = function (tx, ty, tz, yaw, pitch, d) {
+      var vols = camVols(tx, tz, d + 1), o = [tx, ty, tz], want = Math.min(d, NEAR), out = { pitch: pitch, d: d }, best = -1;
+      function free(p) { var c = Math.cos(p) * d; return vols.length ? sight(vols, o, [Math.sin(yaw) * c, Math.sin(p) * d, Math.cos(yaw) * c]) * d : d; }
+      camFree = free;
+      function take(p) { var f = free(p); if (f > best) { best = f; out.pitch = p; out.d = f; } return f >= want - 1e-6; }
+      if (!take(pitch)) for (var p = pitch, was = pitch; p < TOP;) {
+        was = p; p = Math.min(TOP, p + 0.09);
+        if (take(p)) { for (var k = 0; k < 4; k++) { var m = (was + p) / 2; if (free(m) >= want - 1e-6) p = m; else was = m; } out.pitch = p; out.d = free(p); break; }
+      }
+      // and not in the leaves of a tree: just in front of them (you show through a tree in outline)
+      for (var i = 0; i < crowns.length; i++) {
+        var q = crowns[i], cx = tx + Math.sin(yaw) * Math.cos(out.pitch) * out.d - q[0], cy = ty + Math.sin(out.pitch) * out.d - q[1], cz = tz + Math.cos(yaw) * Math.cos(out.pitch) * out.d - q[2];
+        if (cx * cx + cy * cy + cz * cz >= q[3] * q[3]) continue;
+        var ux = Math.sin(yaw) * Math.cos(out.pitch), uy = Math.sin(out.pitch), uz = Math.cos(yaw) * Math.cos(out.pitch), h = -(cx * ux + cy * uy + cz * uz), dd = cx * cx + cy * cy + cz * cz - h * h, back = Math.sqrt(q[3] * q[3] - dd) - h;
+        if (out.d - back > 2.2) out.d -= back;
+      }
+      return out;
+    };
+    var TOP = 1.5;   // almost straight down
+    // is this place inside something solid?
+    W.camIn = function (tx, tz, x, y, z) {
+      return camVols(tx, tz, 60).some(function (v) { var c = v[5]; return y < v[4] && (c ? Math.hypot(x - c.x, z - c.z) < c.r : x > v[0] && x < v[2] && z > v[1] && z < v[3]); });
     };
     W.sparkle = function (x, y, z, n, cols, power) {
       power = power || 1;
@@ -990,14 +1060,17 @@
     var chevG = (function () { var sh = new THREE.Shape(); sh.moveTo(-0.7, -0.35); sh.lineTo(0, 0.35); sh.lineTo(0.7, -0.35); sh.lineTo(0.7, 0.05); sh.lineTo(0, 0.75); sh.lineTo(-0.7, 0.05); sh.closePath(); var g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); g.rotateY(Math.PI); return g; })();
     var chevM = new THREE.MeshBasicMaterial({ color: 0xffe14d, transparent: true, opacity: 0.9, depthWrite: false });
     var chevs = []; for (var ci = 0; ci < 9; ci++) { var cm = new THREE.Mesh(chevG, chevM.clone()); cm.visible = false; cm.renderOrder = 2; root.add(cm); chevs.push(cm); }
-    W.trail = function (fx, fz, tx, tz, t) {
-      var dx = tx - fx, dz = tz - fz, d = Math.hypot(dx, dz);
-      if (!(d > 4)) { chevs.forEach(function (c) { c.visible = false; }); return; }
-      var ux = dx / d, uz = dz / d, yaw = Math.atan2(ux, uz), off = (t * 3) % 2.2;
-      chevs.forEach(function (c, i) {
-        var at = 1.6 + i * 2.2 + off; if (at > d - 1.5) { c.visible = false; return; }
-        c.visible = true; c.position.set(fx + ux * at, 0.09, fz + uz * at); c.rotation.y = yaw;
-        c.material.opacity = Math.min(1, (at - 1.4) / 1.2) * Math.min(1, (d - 1.5 - at) / 2) * 0.95;
+    // pts: where you are, then every corner of the way (js/way.js), the last one the place itself. wide: for a car, bigger and further apart
+    W.trail = function (pts, t, wide) {
+      var len = 0, i, k = wide ? 2.4 : 1, step = 2.2 * k;
+      for (i = 1; i < pts.length; i++) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].z - pts[i - 1].z);
+      if (!(len > 4)) { chevs.forEach(function (c) { c.visible = false; }); return; }
+      var off = (t * 3 * k) % step, leg = 1, past = 0;
+      chevs.forEach(function (c, n) {
+        var at = 1.6 * k * k + n * step + off; if (at > len - 1.5) { c.visible = false; return; }
+        var a, b, d; for (;;) { a = pts[leg - 1]; b = pts[leg]; d = Math.hypot(b.x - a.x, b.z - a.z); if (at <= past + d || leg >= pts.length - 1) break; past += d; leg++; }
+        var f = (at - past) / (d || 1); c.visible = true; c.position.set(a.x + (b.x - a.x) * f, 0.09, a.z + (b.z - a.z) * f); c.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); c.scale.setScalar(k);
+        c.material.opacity = Math.min(1, (at / k / k - 1.4) / 1.2 + (wide ? 0.4 : 0)) * Math.min(1, (len - 1.5 - at) / 2) * 0.95;
       });
     };
 
@@ -1077,6 +1150,34 @@
     };
     var tmpV = new THREE.Vector3();
     W.STRUCT = STRUCT;
+    /* The old barn (js/barn.js) by the west road, its doors to the lot. It is there from the start with the doors nailed shut; W.setBarn(open, crates)
+       takes the boards off and stacks the crates that wait beside them. W.barnDoor is where you stand to go in. */
+    (function () {
+      var g = new THREE.Group(), bx = BN[0], bz = BN[1], redB = std(0xc8402f, 0.9), darkB = std(0x9c2f24, 0.9), roofB = std(0x6b7686, 0.8), trimB = std(0xfff4e0, 0.7), wood = std(0xb97a3e, 0.9), i, s, put = function (o) { g.add(o); return o; };
+      g.position.set(bx, 0, bz); scen.add(g);
+      put(mesh(box(11, 4.2, 12), redB, 0, 2.1, 0)); for (i = -5; i <= 5; i++) { put(mesh(box(0.1, 4.2, 0.12), darkB, 5.52, 2.1, i * 1.1, false)); if (i % 2) [-1, 1].forEach(function (q) { put(mesh(box(0.12, 4.2, 0.1), darkB, i, 2.1, q * 6.02, false)); }); }
+      // a roof in two slopes on each side, and the gable ends under it
+      var prof = [[-6.5, 4.0], [-4.6, 6.6], [0, 8.3], [4.6, 6.6], [6.5, 4.0]], sh = new THREE.Shape(); prof.forEach(function (p, k) { sh[k ? 'lineTo' : 'moveTo'](p[0] * 0.95, p[1] - 0.1); });
+      var gable = new THREE.ExtrudeGeometry(sh, { depth: 11, bevelEnabled: false }); gable.rotateY(Math.PI / 2); gable.translate(-5.5, 0, 0); put(new THREE.Mesh(gable, redB)).castShadow = true;
+      for (i = 0; i < 4; i++) { var a = prof[i], b = prof[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]), o = put(mesh(box(12.4, 0.24, len + 0.14), roofB, 0, (a[1] + b[1]) / 2, -(a[0] + b[0]) / 2)); o.rotation.x = Math.atan2(b[1] - a[1], b[0] - a[0]); }
+      // the doors: a white frame, two white crosses, a loft window
+      put(mesh(box(0.14, 4.0, 5.6), darkB, 5.58, 2.0, 0, false)); [[4.0, 0.3, 0, 5.9, 0], [0.15, 0.3, 0, 5.9, 0]].forEach(function (r) { put(mesh(box(0.2, r[1], r[3]), trimB, 5.66, r[0], 0, false)); });
+      [-2.85, 0, 2.85].forEach(function (z) { put(mesh(box(0.2, 4.0, 0.28), trimB, 5.66, 2.0, z, false)); });
+      [-1.42, 1.42].forEach(function (z) { [-1, 1].forEach(function (q) { var c = put(mesh(box(0.16, 4.35, 0.22), trimB, 5.66, 2.05, z, false)); c.rotation.x = q * 0.62; }); });
+      put(mesh(box(0.16, 1.5, 1.5), std(0x3a2418, 0.9), 5.56, 5.9, 0, false)); [[5.1, 0], [6.7, 0]].forEach(function (r) { put(mesh(box(0.2, 0.18, 1.8), trimB, 5.6, r[0], 0, false)); }); [-0.85, 0.85].forEach(function (z) { put(mesh(box(0.2, 1.75, 0.18), trimB, 5.6, 5.9, z, false)); });
+      // odds and ends in the grass: hay, an old tyre pile
+      [[4.2, -7.4], [2.6, -7.2]].forEach(function (p) { put(mesh(box(1.4, 0.9, 1.0), std(0xe8bf4f, 0.95), p[0], 0.45, p[1])); }); put(mesh(box(1.4, 0.9, 1.0), std(0xd8a636, 0.95), 3.4, 1.35, -7.3));
+      var pile = M.tires(); pile.position.set(4.6, 0, 7.6); put(pile);
+      boxes.push({ x0: bx - 5.7, z0: bz - 6.2, x1: bx + 5.7, z1: bz + 6.2, h: 8.4 }, { x0: bx + 1.8, z0: bz - 8, x1: bx + 5, z1: bz - 6.6, h: 1.8 });
+      W.barnDoor = { x: bx + 8.4, z: bz }; root.add(M.blob(17, 17)); root.children[root.children.length - 1].position.set(bx, 0.03, bz);
+      var shut = new THREE.Group(), boards = [[1.3, 0.22], [2.4, -0.16], [3.1, 0.1]]; boards.forEach(function (q) { var o = mesh(box(0.12, 0.36, 6.6), wood, 5.84, q[0], 0); o.rotation.x = q[1]; shut.add(o); }); shut.position.set(bx, 0, bz); M.bake(shut); root.add(shut);
+      var cr = []; for (i = 0; i < 6; i++) { var c = M.crate(); s = i < 3 ? i : i < 5 ? i - 3 + 0.5 : 1; c.position.set(bx + 7.0, i < 3 ? 0 : i < 5 ? 1 : 2, bz + 4.4 + s * 1.15); c.rotation.y = (i * 0.7) % 0.4 - 0.2; c.visible = false; root.add(c); cr.push(c); }
+      dynBoxes.barn = [];
+      W.setBarn = function (open, n) {
+        shut.visible = !open; cr.forEach(function (c, i) { var on = i < n; if (on && !c.visible && W.barnN != null) W.sparkle(c.position.x, c.position.y + 0.8, c.position.z, 12); c.visible = on; });
+        if (!!n !== !!W.barnN) { dynBoxes.barn = n ? [{ x0: bx + 6.4, z0: bz + 3.8, x1: bx + 7.6, z1: bz + 7.3, h: 2 }] : []; rebuildColliders(); } W.barnN = n;
+      };
+    })();
     M.bake(scen);
     rebuildColliders();
     return W;

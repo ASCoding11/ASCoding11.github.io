@@ -1,0 +1,8 @@
+prompt: 1770 | Name a word with a girl's name hiding inside it (ANN, EVE, AMY, SUE, MIA, EMMA, ROSE, KATE, IVY or ADA), like nEVEr
+
+[gem]
+thievery
+panned
+leveraging
+simian
+fanned

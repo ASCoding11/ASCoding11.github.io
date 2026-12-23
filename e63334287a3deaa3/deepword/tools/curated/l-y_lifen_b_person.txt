@@ -1,0 +1,57 @@
+list: y_lifen_b_person
+# Name a company or brand named after a real person (like Ford)
+
+[said]
+Ford
+Disney
+Ferrari
+--- 3
+Adidas
+Chanel
+Gucci
+McDonald's
+Levi's
+Wendy's
+Mercedes-Benz
+--- 10
+Lamborghini
+Ralph Lauren
+Calvin Klein
+Louis Vuitton
+Prada
+Hershey's
+Reese's
+Tesla
+Kellogg's
+Porsche
+Chevrolet
+Honda
+Toyota
+Tommy Hilfiger
+Wells Fargo
+Macy's
+Versace
+Dell
+Colgate
+Harley-Davidson
+--- 30
+
+[lure]
+Walmart
+Michelin
+Baskin-Robbins
+Casio
+Hilton
+Lay's
+Nestlé
+Tiffany & Co.
+
+[gem]
+Tupperware
+Boeing
+Bose
+Gerber
+Hoover
+Mattel
+Birkenstock
+Sotheby's

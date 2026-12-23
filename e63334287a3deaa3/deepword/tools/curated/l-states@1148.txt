@@ -1,0 +1,27 @@
+prompt: 1148 | Name a US state that touches an ocean or the Gulf
+
+[said]
+California
+Florida
+New York
+--- 3
+Hawaii
+Texas
+Maine
+New Jersey
+Massachusetts
+Washington
+Oregon
+--- 10
+Alaska
+Georgia
+North Carolina
+South Carolina
+Virginia
+Louisiana
+Rhode Island
+Maryland
+
+[gem]
+New Hampshire
+Connecticut

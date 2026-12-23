@@ -1,0 +1,52 @@
+list: y_lf_uniform
+# Name a job where you wear a uniform
+
+[said]
+Police officer
+Firefighter
+Nurse
+--- 3
+Doctor
+Soldier
+Chef
+Pilot
+Mail carrier
+Security guard
+Waiter
+--- 10
+Flight attendant
+Fast food worker
+Janitor
+Surgeon
+Paramedic
+Sailor
+Cashier
+Construction worker
+Baseball player
+Football player
+Marine
+Delivery driver
+Bus driver
+Lifeguard
+Dentist
+Athlete
+Astronaut
+Basketball player
+Maid
+Lunch lady
+--- 30
+
+[lure]
+Judge
+Referee
+Butler
+Coast guard
+Prison guard
+
+[gem]
+Train conductor
+Beefeater
+Park ranger
+Bellhop
+Crossing guard
+Jockey

@@ -1,0 +1,44 @@
+list: y_sc_motors
+# Name something with a motor
+
+[said]
+car
+boat
+motorcycle
+--- 3
+airplane
+truck
+lawn mower
+fan
+blender
+golf cart
+scooter
+--- 10
+washing machine
+bus
+go-kart
+train
+vacuum
+jet ski
+helicopter
+drill
+remote control car
+dryer
+garbage disposal
+electric toothbrush
+refrigerator
+drone
+robot
+tractor
+treadmill
+electric bike
+
+[gem]
+phone
+aquarium pump
+ceiling fan
+garage door opener
+sewing machine
+game controller
+Roomba
+electric wheelchair

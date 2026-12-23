@@ -1,0 +1,45 @@
+list: y_sp_hockeygoalie
+# Name an ice hockey goalie
+
+[said]
+Martin Brodeur
+Henrik Lundqvist
+Carey Price
+--- 3
+Patrick Roy
+Marc-Andre Fleury
+Andrei Vasilevskiy
+Connor Hellebuyck
+Igor Shesterkin
+Dominik Hasek
+Sergei Bobrovsky
+--- 10
+Jonathan Quick
+Tuukka Rask
+Jordan Binnington
+Roberto Luongo
+Pekka Rinne
+Braden Holtby
+Tim Thomas
+Grant Fuhr
+Jeremy Swayman
+Ilya Sorokin
+Frederik Andersen
+Ken Dryden
+Terry Sawchuk
+Ed Belfour
+Jake Oettinger
+Juuse Saros
+Corey Crawford
+Curtis Joseph
+Mike Richter
+Linus Ullmark
+--- 30
+
+[gem]
+Jacques Plante
+Vladislav Tretiak
+Manon Rheaume
+Georges Vezina
+Gump Worsley
+Jim Craig

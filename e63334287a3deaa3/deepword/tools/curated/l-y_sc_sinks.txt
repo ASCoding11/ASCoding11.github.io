@@ -1,0 +1,44 @@
+list: y_sc_sinks
+# Name something that sinks in water
+
+[said]
+rock
+coin
+anchor
+--- 3
+Titanic
+brick
+car
+bowling ball
+key
+submarine
+ring
+--- 10
+spoon
+fork
+metal
+phone
+nail
+marble
+hammer
+paper clip
+sand
+golf ball
+dumbbell
+knife
+screw
+gold
+potato
+egg
+glass
+diving ring
+
+[gem]
+ironwood
+shipwreck
+carrot
+grape
+lead fishing weight
+Atlantis
+anvil
+hippo

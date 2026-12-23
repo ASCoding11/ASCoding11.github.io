@@ -1,0 +1,47 @@
+list: y_personanimal
+# Name an animal word that people use for a person (like chicken or night owl)
+
+[said]
+Chicken
+Pig
+Cow
+--- 3
+Dog
+Snake
+Rat
+Night owl
+Early bird
+Monkey
+Shark
+--- 10
+Bear
+Bookworm
+Sheep
+Donkey
+Fox
+Beast
+Goat
+Kitten
+Busy bee
+Whale
+Shrimp
+Turkey
+Mouse
+Wolf
+Tiger
+Lone wolf
+Pest
+Animal
+Slug
+Teacher's pet
+--- 30
+
+[gem]
+Eager beaver
+Black sheep
+Guinea pig
+Dark horse
+Copycat
+Party animal
+Snail
+Lame duck

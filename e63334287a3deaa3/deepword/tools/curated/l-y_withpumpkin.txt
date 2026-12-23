@@ -1,0 +1,38 @@
+list: y_withpumpkin
+# Name something made with pumpkin or squash
+
+[said]
+pumpkin pie
+pumpkin spice latte
+pumpkin bread
+--- 3
+pumpkin seeds
+pumpkin muffins
+pumpkin soup
+butternut squash soup
+pumpkin cookies
+pumpkin cheesecake
+pumpkin roll
+--- 10
+zucchini bread
+pumpkin pancakes
+spaghetti squash
+pumpkin cake
+pumpkin donuts
+pumpkin ice cream
+roasted squash
+pumpkin scone
+zucchini noodles
+pumpkin puree
+squash casserole
+pumpkin bars
+pumpkin cream cold brew
+pumpkin butter
+fried zucchini
+
+[gem]
+ratatouille
+pumpkin empanadas
+pumpkin whoopie pies
+pepitas
+stuffed squash blossoms

@@ -1,0 +1,52 @@
+list: y_lf_tie
+# Name something you tie
+
+[said]
+Shoes
+Knot
+Rope
+--- 3
+Bow
+Hair
+String
+Tie
+Ribbon
+Balloon
+Boat
+--- 10
+Bag
+Present
+Game
+Apron
+Scarf
+Bracelet
+Swimsuit
+Bandana
+Dog
+Sweatpants
+Robe
+Horse
+Belt
+Hands
+Yarn
+Boots
+Bow tie
+Hammock
+Dress
+Shirt
+--- 30
+
+[lure]
+Ponytail
+Tent
+Sneakers
+Thread
+Package
+
+[gem]
+Cherry stem
+Fishing line
+Karate belt
+Corset
+A tourniquet
+Quipu

@@ -1,0 +1,44 @@
+list: y_kidsmenu
+# Name something on a kids' menu
+
+[said]
+chicken nuggets
+mac and cheese
+pizza
+--- 3
+burger
+chicken tenders
+hot dog
+french fries
+grilled cheese
+spaghetti
+quesadilla
+--- 10
+corn dog
+milk
+apple slices
+juice
+pancakes
+tacos
+ice cream
+sliders
+fish sticks
+sandwich
+fruit
+pb&j
+chicken
+lemonade
+steak
+cookie
+macaroni
+popcorn shrimp
+soda
+broccoli
+--- 30
+
+[gem]
+dino nuggets
+shirley temple
+mickey mouse pancake
+crossword
+maze

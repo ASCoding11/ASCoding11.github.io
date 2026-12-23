@@ -2042,7 +2042,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   function signIn(){
     clearTimeout(again); if (uid) return;
     auth.signInAnonymously().catch(() => {
-      showNotice("Can't reach the game right now. Check your internet connection; this page keeps trying by itself.");
+      showNotice("Can't reach the game right now. Check your internet connection; if you're on a school or work network it may be blocking the game, so try another one. This page keeps trying by itself.");
       again = setTimeout(signIn, Math.min(60, 5 * 2 ** tries++) * 1000);
     });
   }

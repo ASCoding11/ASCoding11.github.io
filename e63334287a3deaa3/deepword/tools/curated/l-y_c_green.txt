@@ -1,0 +1,44 @@
+list: y_c_green
+# Name a character who is green, or who always wears green
+
+[said]
+Shrek
+Hulk
+Yoda
+--- 3
+Kermit the Frog
+Grinch
+Luigi
+Peter Pan
+Grogu
+Green Lantern
+Yoshi
+--- 10
+Mike Wazowski
+Oscar the Grouch
+Buzz Lightyear
+Gamora
+Elphaba
+Link
+Green Goblin
+Bulbasaur
+Rex
+Robin Hood
+Leprechaun
+Fiona
+Tinker Bell
+Green Arrow
+Drax
+Loki
+Jolly Green Giant
+Leonardo
+Piccolo
+Buttercup
+--- 30
+
+[gem]
+Slimer
+Plankton
+Pascal
+Cosmo
+Blanka

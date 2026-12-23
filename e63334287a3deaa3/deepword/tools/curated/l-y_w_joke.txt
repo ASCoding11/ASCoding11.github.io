@@ -1,0 +1,47 @@
+list: y_w_joke
+# Name a word for a JOKE or a TRICK (like PRANK)
+
+[said]
+Prank
+Gag
+Pun
+--- 3
+Hoax
+Riddle
+Magic
+Knock-knock joke
+Scam
+Punchline
+Funny
+--- 10
+Laugh
+Fool
+Illusion
+Pranked
+One-liner
+Tease
+Humor
+Gotcha
+Quip
+Stunt
+Jest
+Comedy
+Dad joke
+Scheme
+Sleight of hand
+Practical joke
+Trap
+Fake
+Deception
+Banter
+--- 30
+
+[gem]
+Shenanigans
+Ruse
+Tomfoolery
+Bamboozle
+Wisecrack
+Caper
+Flimflam
+Hoodwink

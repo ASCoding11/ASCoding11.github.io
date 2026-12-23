@@ -1,0 +1,44 @@
+list: y_sc_cameras
+# Name something with a camera
+
+[said]
+phone
+laptop
+iPad
+--- 3
+computer
+car
+drone
+GoPro
+doorbell
+TV
+bank
+--- 10
+school
+store
+traffic light
+Xbox Kinect
+Nintendo Switch
+police officer
+webcam
+satellite
+robot
+bus
+ATM
+Polaroid
+baby monitor
+photographer
+airport
+smart glasses
+helicopter
+TV studio
+
+[gem]
+Mars rover
+Hubble Space Telescope
+endoscope
+photo booth
+Google Street View car
+instant replay
+submarine
+Space Mountain

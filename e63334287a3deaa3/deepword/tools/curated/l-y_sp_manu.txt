@@ -1,0 +1,46 @@
+list: y_sp_manu
+# Name a player who has played for Manchester United
+
+[said]
+Cristiano Ronaldo
+Wayne Rooney
+David Beckham
+--- 3
+Marcus Rashford
+Paul Pogba
+Bruno Fernandes
+Ryan Giggs
+Harry Maguire
+David de Gea
+Zlatan Ibrahimović
+--- 10
+Casemiro
+Paul Scholes
+Jadon Sancho
+Alejandro Garnacho
+Rio Ferdinand
+Romelu Lukaku
+Luke Shaw
+Antony
+Kobbie Mainoo
+Edinson Cavani
+George Best
+Roy Keane
+Eric Cantona
+Robin van Persie
+André Onana
+Rasmus Højlund
+Scott McTominay
+Carlos Tevez
+Alexis Sánchez
+Gary Neville
+--- 30
+
+[gem]
+Bobby Charlton
+Duncan Edwards
+Denis Law
+Peter Schmeichel
+Dwight Yorke
+Park Ji-sung
+Bryan Robson

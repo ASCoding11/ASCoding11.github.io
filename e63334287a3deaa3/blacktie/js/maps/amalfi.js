@@ -327,11 +327,17 @@
     // a second café under the cathedral steps
     for (i = 0; i < 3; i++) { K.cafeTable(8.2, -4.5 - i * 2.4, y, { chairs: 2, cloth: '#e9dfc6', chair: '#5a4a3a' }); }
     [[-16, -6], [9, -36], [9, -6], [-16, -36], [4, -14]].forEach(function (p) {
-      B.box('stone', p[0], y, p[1], 1.4, 0.75, 1.4, 0, { col: C('#cfc5b4'), collide: 'stone', cover: true, kind: 'planter', cls: 'shell', uvs: 1.5 });
-      B.box('stone', p[0], y + 0.75, p[1], 1.5, 0.08, 1.5, 0, { col: C('#e4dccb'), cls: 'detail', ao: 0, uvs: 1.5 });
+      B.box('stone', p[0], y, p[1], 1.4, 0.93, 1.4, 0, { col: C('#cfc5b4'), collide: 'stone', cover: true, kind: 'planter', cls: 'shell', uvs: 1.5 });   // (tall enough to duck behind)
+      B.box('stone', p[0], y + 0.93, p[1], 1.5, 0.08, 1.5, 0, { col: C('#e4dccb'), cls: 'detail', ao: 0, uvs: 1.5 });
       K.tree('lemon', p[0], p[1], y + 0.4);
     });
     [[-17, -18], [10, -28], [10, -12], [-17, -30]].forEach(function (p) { K.lamp(p[0], p[1], y); });
+    // the first fight starts at the gate, so there is something to hide behind there: a stone trough of flowers to either
+    // side of the way in, and further on a delivery of crates and lemon boxes for the café
+    K.keepDraws(0, function () {
+      [[-5.7, -7.4, 0.04], [4.9, -7.2, -0.05]].forEach(function (p) { K.flowerBox(p[0], p[1], y, p[2], 2.5, ['gerRed', 'gerPink', 'potIvy', 'gerPink', 'gerRed']); });
+      K.crate(-7.4, -14.6, 0.12, 1.05, null, y); K.crate(-6.2, -14.9, -0.3, 0.95, '#8f7253', y); K.box(-7.35, -14.6, y + 1.05, 0.3, '#e9c93a', 1); K.box(-6.1, -13.7, y, 1.2, '#e9c93a', 2);
+    }, 0.17);
     K.car(6, -32, 0.2, '#e8e2cf', 'van', y);
     K.crate(-8, -36.5, 0.1, 1.05, null, y); K.crate(-6.8, -36.6, 0.5, 1.05, null, y); K.crate(-7.5, -35.4, 0.3, 0.9, '#8f7253', y);
     // the market stall (boxes of lemons and tomatoes under an awning) on the north side
@@ -397,11 +403,12 @@
       // vaults, stores in the others; south of it onto the lane of shops, then along the alley that climbs behind it
       var al = ROADS[16].pts, sy = function (x) { for (var q = 0; q < al.length - 2 && x > al[q + 1][0]; ) q++; return M.lerp(al[q][2], al[q + 1][2], M.clamp((x - al[q][0]) / (al[q + 1][0] - al[q][0]), 0, 1)); };
       var N = [26.3, -46.4], NE = [26.3, -29.8], g = 4.95, F, cr = C('#e6dfd1');
-      K.terraceFront([N, NE], yT, [{ g: g, n: 4, arch: ['gate', 'shop', 'shop', 'gate'], w: 2.4, h: 3.5, col: C('#4a5b48'), lamps: true }]);
-      K.terraceFront([[26.3, -10.2], [26.3, -5.9], [48.6, -5.9]], yT, [{ g: g, n: 1 }, { g: function (d) { return sy(26.3 + d); }, n: 5, arch: [null, 'blind', 'blind'], w: 2.4, h: 3.3, lamps: true }]);
+      // (its north end too, as far as the ground falls away beside it: without that wall one could walk off the edge and in under the paving)
+      K.terraceFront([[32.6, -46.4], N, NE], yT, [{ g: function (d) { return Math.min(W.terrainH(32.6 - d, -46.7), W.terrainH(32.6 - d, -46.2)) - 0.2; }, n: 2 }, { g: g, n: 4, arch: ['gate', 'shop', 'shop', 'gate'], w: 2.4, h: 3.5, col: C('#4a5b48'), lamps: true }]);
+      K.terraceFront([[26.3, -10.2], [26.3, -5.9], [52.6, -5.9]], yT, [{ g: g, n: 1 }, { g: function (d) { return Math.min(sy(26.3 + d), 12.2); }, n: 6, arch: [null, 'blind', 'blind'], w: 2.4, h: 3.3, lamps: true }]);
       K.retain([15, -46.3, g], [26.2, -46.3, g], 0, -1, 0, 3, true);
-      [[26.5, (N[1] + NE[1]) / 2, 0.56, 16.6], [26.5, -8.05, 0.56, 4.5], [37.4, -6.1, 22.4, 0.56]].forEach(function (q) { B.box('dressed', q[0], yT - 0.12, q[1], q[2], 0.15, q[3], 0, { col: cr, uvs: 2, ao: 0, cls: 'shell', bottom: true }); });
-      K.balustrade(26.52, -46.2, 26.52, -30.1, yT + 0.03, { noCover: true }); K.balustrade(26.52, -9.9, 26.52, -6.1, yT + 0.03, { noCover: true }); K.balustrade(26.9, -6.1, 47.9, -6.1, yT + 0.03, { noCover: true });
+      [[26.5, (N[1] + NE[1]) / 2, 0.56, 16.6], [26.5, -8.05, 0.56, 4.5], [39.4, -6.1, 26.4, 0.56], [29.75, -46.2, 6.5, 0.56]].forEach(function (q) { B.box('dressed', q[0], yT - 0.12, q[1], q[2], 0.15, q[3], 0, { col: cr, uvs: 2, ao: 0, cls: 'shell', bottom: true }); });
+      K.balustrade(26.52, -46.2, 26.52, -30.1, yT + 0.03, { noCover: true }); K.balustrade(26.52, -9.9, 26.52, -6.1, yT + 0.03, { noCover: true }); K.balustrade(26.9, -6.1, 51.2, -6.1, yT + 0.03, { noCover: true }); K.balustrade(26.9, -46.2, 31.9, -46.2, yT + 0.03, { noCover: true });
       // doors under the stair, a spout at the end of the lane
       F = K.faceFrame((sx0 + sx1) / 2, z1 + 0.8, 1, 0, 0, 0, 0, 1); F.fyaw = 0; K.stoneArch(F, 3.4, g, 2.0, 3.2, 'gate'); K.stoneArch(F, -0.7, g, 1.6, 2.4, 'gate'); K.wallLamp(F, 1.45, g + 1.9);
       F = K.faceFrame((sx0 + sx1) / 2, z0 - 0.8, 1, 0, 0, 0, 0, -1); F.fyaw = Math.PI; K.stoneArch(F, -3.4, g, 2.0, 3.2, 'gate', { col: C('#4a5b48') }); K.wallLamp(F, -1.4, g + 1.9);
@@ -412,7 +419,7 @@
       K.scooter(15.4, -9.3, 1.5, '#8fa9a0', g); K.bench(24.9, -4.0, g, -Math.PI / 2);
     });
     // terrace in front of the church
-    B.box('paving', (sx1 + 66) / 2, yT - 0.15, -26, 66 - sx1, 0.15, 40, 0, { col: C('#ddd6c9'), uvs: 3, collide: 'stone', kind: 'floor', cls: 'shell' });   // (from the top of the stair: it began half a metre over the ramp, a 0.47 m lip nobody could walk up)
+    B.box('paving', (sx1 + 66) / 2, yT - 0.15, -26, 66 - sx1, 0.15, 40, 0, { col: C('#ddd6c9'), uvs: 3, collide: 'stone', kind: 'floor', deck: true, cls: 'shell' });   // (from the top of the stair: it began half a metre over the ramp, a 0.47 m lip nobody could walk up)
     K.occMark(40, -26, 54, 44, 0, 0);
     W.addZone({ x0: 28.5, z0: -31, x1: 33.5, z1: -9, y0: yT - 1, y1: yT + 6, indoor: true, name: 'cathedral porch' });
     K.keepDraws(36, function () { K.cathedral(yT); });
@@ -427,8 +434,8 @@
     B.box('concrete', 26, 1.0, 28, 36, 0.6, 12, 0, { col: C('#d4cdbf'), ao: 0.2, uvs: 3, collide: 'stone', kind: 'floor', cls: 'shell', topMat: 'paving' });     // quay
     W.addBox({ x: 26, z: 34.2, y0: -3, y1: 1.6, hx: 18, hz: 0.3, mat: 'stone' });   // quay edge (nothing to stand on beyond)
     B.box('concrete', 26, -3, 34.3, 36.4, 4.5, 0.6, 0, { col: C('#bdb5a6'), uvs: 3, cls: 'shell', ao: 0.4 });
-    // a low sea wall with gaps (steps down to the sand) between the square and the beach
-    [[-30, -17], [-13, -4], [4, 8]].forEach(function (s) { B.box('rubble', (s[0] + s[1]) / 2, 2.0, 22.3, s[1] - s[0], 1.3, 0.5, 0, { col: C('#d3c9b7'), uvs: 2, cls: 'shell', collide: 'stone', cover: true, kind: 'wall', topMat: 'stone' }); });
+    // a low sea wall with gaps (steps down to the sand) between the square and the beach (.95 m: high enough to take cover behind)
+    [[-30, -17], [-13, -4], [4, 8]].forEach(function (s) { B.box('rubble', (s[0] + s[1]) / 2, 2.0, 22.3, s[1] - s[0], 1.55, 0.5, 0, { col: C('#d3c9b7'), uvs: 2, cls: 'shell', collide: 'stone', cover: true, kind: 'wall', topMat: 'stone' }); });
     [-15, -2].forEach(function (sx) { K.stair(sx, 22.2, 2.6, sx, 25.4, W.terrainH(sx, 26) + 0.05, 2.0, { base: 0.2 }); });
     // beach umbrellas and loungers in rows (Marina Grande), a lifeguard chair, boats pulled up on the sand
     for (var r = 0; r < 3; r++) for (i = 0; i < 9; i++) {
@@ -607,7 +614,7 @@
     W.addBox({ x: -162, z: 21, y0: y, y1: y + 1.1, hx: 0.8, hz: 0.4, yaw: 0, mat: 'wood', cover: true, kind: 'cabinet' });
     RP.map.spots.ledger = { x: -178, y: y + 0.85, z: 20.2 };
     // the terrace: paving, balustrade on the cliff edge, the bar, tables, string lights, pergola with vines
-    B.box('paving', -168, y - 0.15, 50, 40, 0.15, 28, 0, { col: C('#e4dccd'), uvs: 2.4, collide: 'stone', kind: 'floor', cls: 'shell' });
+    B.box('paving', -168, y - 0.15, 50, 40, 0.15, 28, 0, { col: C('#e4dccd'), uvs: 2.4, collide: 'stone', kind: 'floor', deck: true, cls: 'shell' });   // (deck: its seaward edge stands out over the slope, and people walk there to the cliff steps)
     // (the balustrade on the cliff edge opens at the head of the steps down to the landing: it used to run straight across them)
     K.balustrade(-188, 64, -179.4, 64, y); K.balustrade(-176.6, 64, -148, 64, y); K.balustrade(-188, 36, -188, 64, y); K.balustrade(-148, 44, -148, 64, y);
     W.addBox({ x: -152, z: 40, y0: y, y1: y + 1.15, hx: 0.5, hz: 3, yaw: 0, mat: 'wood', cover: true, kind: 'bar' }); K.keepDraws(0, function () { K.bar(-152, 40, y, 6); }, 0.3);
@@ -697,6 +704,19 @@
       K.hedge(hx2, hb, 12, 4.4, 1.25, 1.0, 0); K.skip(i ? 2 : 6);   // (6: the first of the old hedges also made its shape)
     }
     K.keepDraws(0, function () { K.villaGarden(y); }, 0.29);
+    // things to hide behind where the grounds are open. On the terrace: flowers in stone troughs between the doors and at
+    // the head of the cliff steps, a lemon tree in a stone bed where two of the inlaid bands cross. On the lawns: more of
+    // the clipped hedge. By the service gate, inside and out: the caterers' delivery, still in its crates
+    K.keepDraws(0, function () {
+      var F = ['gerRed', 'gerPink', 'potIvy', 'gerPink'];
+      [[-173, 40.2, 0, 2.6], [-167, 40.2, 0, 2.6], [-173.4, 60.4, 0, 2.6], [-183.4, 50, Math.PI / 2, 2.4]].forEach(function (t) { K.flowerBox(t[0], t[1], y, t[2], t[3], F); });
+      B.box('stone', -168.5, y, 50, 1.5, 0.93, 1.5, 0, { col: C('#cfc5b4'), collide: 'stone', cover: true, kind: 'planter', cls: 'shell', uvs: 1.5 }); B.box('stone', -168.5, y + 0.93, 50, 1.62, 0.08, 1.62, 0, { col: C('#e4dccb'), cls: 'detail', ao: 0, uvs: 1.5 });
+      K.tree('lemon', -168.5, 50, y + 0.4); K.occMark(-168.5, 50, 1.5, 1.5, 0, 0.35);
+      [[-186.4, 21.4, 3.2], [-187.2, 28.6, 3.2], [-144.7, 41.2, 3.4]].forEach(function (h) { K.hedge(h[0], Math.min(W.terrainH(h[0] - h[2] / 2, h[1]), W.terrainH(h[0] + h[2] / 2, h[1])) - 0.2, h[1], h[2], 1.25, 0.9, 0); });
+      var g = function (x, z) { return Math.min(W.terrainH(x - 0.5, z - 0.5), W.terrainH(x + 0.5, z + 0.5), W.terrainH(x - 0.5, z + 0.5), W.terrainH(x + 0.5, z - 0.5)); };
+      K.crate(-166.9, 2.5, 0.1, 1.1, null, g(-166.9, 2.5)); K.crate(-165.7, 2.2, -0.24, 1.0, '#8f7253', g(-165.7, 2.2)); K.box(-166.85, 2.45, g(-166.9, 2.5) + 1.1, 0.35, '#e9c93a', 1);
+      K.crate(-175.2, 8.4, -0.08, 1.05, '#8f7253', g(-175.2, 8.4)); K.crate(-176.4, 8.2, 0.2, 1.1, null, g(-176.4, 8.2)); K.box(-174.2, 8.5, g(-174.2, 8.5), 1.3, '#e9c93a', 2);
+    }, 0.47);
     [[-153.5, 37.6], [-146.5, 37.8], [-141, 37.6], [-141, 14.5]].forEach(function (t) { K.tree('lemon', t[0], t[1], y); });   // round the pool, not in it
     // lemon terraces below the villa (stealth route): dry-stone retaining walls and pergolas
     // the upper terrace (20 m): a grove of nine lemons under a pergola of chestnut poles, west of the stair path's last
@@ -924,7 +944,7 @@
     PADS.filter(function (p) { return p.n === 'church' || p.n === 'prom'; }).forEach(function (p) { K.occMark((p.x0 + p.x1) / 2, (p.z0 + p.z1) / 2, p.x1 - p.x0, p.z1 - p.z0, 0, 0); });
     K.occMark(1458, -56, 18, 18, 0, 0);
     // the church square and the promenade
-    B.box('paving', 1404, yS - 0.2, -30, 56, 0.2, 28, 0, { col: C('#e2dbcd'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor' });
+    B.box('paving', 1404, yS - 0.2, -30, 56, 0.2, 28, 0, { col: C('#e2dbcd'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor', deck: true });   // (deck: its edge hangs out over the lower ground by the steps, and nobody could be sent up them)
     B.box('tiles', 1388, yS - 0.195, -30, 8, 0.2, 8, Math.PI / 4, { col: C('#ffffff'), uvs: 2, cls: 'shell', noSides: true });
     B.box('paving', 1421, yB - 0.2, -3, 118, 0.2, 12, 0, { col: C('#d6cfc2'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor' });
     // retaining wall between the square and the promenade, the steps down, a balustrade on top
@@ -956,7 +976,7 @@
     for (i = 0; i < 6; i++) { K.cafeTable(1437 + i * 3.2, -7.4, yB, { chairs: 2 }); if (i % 2 === 0) K.umbrella(1438.5 + i * 3.2, -7.2, yB, 1, { r: 2.6 }); }
     K.scooter(1470.5, -8.4, 1.5, '#c7d9d2', yB); K.scooter(1472, -8.5, 1.6, '#e8d9a8', yB); K.car(1368.5, -3, 0.05, '#e8e2cf', 'van', yB);
     // low wall between promenade and sand, three gaps with steps
-    [[1364, 1388], [1392, 1418], [1422, 1448], [1452, 1478]].forEach(function (s) { B.box('rubble', (s[0] + s[1]) / 2, yB - 1.2, 3.3, s[1] - s[0], 1.9, 0.5, 0, { col: C('#d3c9b7'), uvs: 2, cls: 'shell', collide: 'stone', cover: true, kind: 'wall', topMat: 'stone' }); });
+    [[1364, 1388], [1392, 1418], [1422, 1448], [1452, 1478]].forEach(function (s) { B.box('rubble', (s[0] + s[1]) / 2, yB - 1.2, 3.3, s[1] - s[0], 2.15, 0.5, 0, { col: C('#d3c9b7'), uvs: 2, cls: 'shell', collide: 'stone', cover: true, kind: 'wall', topMat: 'stone' }); });
     [1390, 1420, 1450].forEach(function (sx) { K.stair(sx, 3.1, yB, sx, 6.2, W.terrainH(sx, 6.8) + 0.05, 3.6, { base: 0.3 }); });
     // the beach: rows of umbrellas in two colours (two lidos), loungers, boats hauled out in the middle, a rescue chair
     for (var r = 0; r < 4; r++) for (i = 0; i < 24; i++) {
@@ -1114,7 +1134,7 @@
     credit: 'Amalfi Coast map hand-built from public photos and general knowledge of the coast; no map data was downloaded.',
     build: function () {
       RP._random = RP._random || Math.random;
-      RP.map = { id: 'amalfi', spots: {} };
+      RP.map = { id: 'amalfi', spots: {}, coastZ: coastZ };
       var S = RP.map.spots;
       // named places (missions, spawns, free roam)
       S.marina = { x: 0, z: 16, y: 2.6, yaw: Math.PI };

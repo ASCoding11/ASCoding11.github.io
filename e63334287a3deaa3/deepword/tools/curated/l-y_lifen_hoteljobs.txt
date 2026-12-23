@@ -1,0 +1,53 @@
+list: y_lifen_hoteljobs
+# Name a job at a hotel or on a cruise ship
+
+[said]
+Receptionist
+Maid
+Manager
+--- 3
+Janitor
+Chef
+Bellhop
+Captain
+Waiter
+Lifeguard
+Concierge
+--- 10
+Valet
+Security guard
+Room service
+Doorman
+Entertainer
+Singer
+Dancer
+Cruise director
+Desk clerk
+Pool cleaner
+Bus boy
+Dishwasher
+Owner
+Sailor
+Musician
+Porter
+Host
+Tour guide
+Deckhand
+Baker
+--- 30
+
+[lure]
+Masseuse
+Magician
+Gift shop clerk
+First mate
+
+[gem]
+Night auditor
+Purser
+Elevator operator
+Lobby attendant
+Kids' club counselor
+Towel attendant
+Laundry attendant
+Stage manager

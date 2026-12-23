@@ -1,0 +1,56 @@
+list: y_lf_flat
+# Name something that is flat
+
+[said]
+Paper
+Table
+Floor
+--- 3
+Pancake
+TV
+Desk
+Phone
+Plate
+Pizza
+Tire
+--- 10
+Wall
+Computer
+Road
+Screen
+Tortilla
+IPad
+Whiteboard
+Card
+CD
+Book
+Ruler
+Picture
+Window
+Board
+Iron
+Mirror
+Rug
+Coin
+Kansas
+Dollar bill
+--- 30
+
+[lure]
+Frisbee
+Cookie
+Football field
+Ironing board
+Sticker
+Vinyl record
+Cardboard
+
+[gem]
+Roadkill
+Salt flats
+Soda
+Manta ray
+Flounder
+Flat Stanley
+Crepe
+Plateau

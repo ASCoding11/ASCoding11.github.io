@@ -1,0 +1,37 @@
+list: y_g_laketown
+# Name a town or city with "Lake" in its name
+
+[said]
+Salt Lake City
+Lake Charles
+Lake Placid
+--- 3
+Lakeland
+Lakewood
+Lake Forest
+Moses Lake
+Lake Havasu City
+Crystal Lake
+Lake Worth
+--- 10
+Lake City
+Lake Jackson
+Lakeville
+Clear Lake
+Lake Oswego
+Westlake
+Southlake
+Big Bear Lake
+Lake Elsinore
+Mammoth Lakes
+Lake Geneva
+Avon Lake
+Spring Lake
+Round Lake
+
+[gem]
+Devils Lake
+Timberlake
+Lake George
+Lake Wales
+Elliot Lake

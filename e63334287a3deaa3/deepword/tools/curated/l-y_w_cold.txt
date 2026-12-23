@@ -1,0 +1,47 @@
+list: y_w_cold
+# Name a word that means COLD
+
+[said]
+Freezing
+Chilly
+Frozen
+--- 3
+Icy
+Frosty
+Cool
+Snowy
+Chilled
+Frigid
+Winter
+--- 10
+Arctic
+Shivering
+Breezy
+Brisk
+Antarctica
+Below zero
+Nippy
+Numb
+Polar
+Ice-cold
+Bitter
+Refrigerated
+Snow
+Freezer
+Brr
+Alaska
+Refreshing
+Iced
+Unfriendly
+Blizzard
+--- 30
+
+[gem]
+Gelid
+Glacial
+Nipping
+Algid
+Hyperborean
+Parky
+Siberian
+Hibernal

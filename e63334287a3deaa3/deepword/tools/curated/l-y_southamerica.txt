@@ -1,0 +1,38 @@
+list: y_southamerica
+# Name a food from South America
+
+[said]
+empanadas
+rice and beans
+arepas
+--- 3
+steak
+ceviche
+plantains
+dulce de leche
+beans
+corn
+cheese bread
+--- 10
+acai
+potatoes
+quinoa
+chimichurri
+lomo saltado
+tamales
+brigadeiro
+churrasco
+coffee
+yuca
+pupusas
+avocado
+churros
+tres leches
+flan
+
+[gem]
+cuy
+salchipapas
+anticuchos
+hallaca
+milanesa

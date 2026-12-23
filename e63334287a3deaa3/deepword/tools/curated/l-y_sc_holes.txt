@@ -1,0 +1,44 @@
+list: y_sc_holes
+# Name something with a hole in it
+
+[said]
+donut
+bagel
+Swiss cheese
+--- 3
+sock
+button
+ring
+basketball hoop
+straw
+golf course
+Cheerio
+--- 10
+tire
+hula hoop
+ear
+nose
+colander
+jeans
+belt
+CD
+birdhouse
+guitar
+bucket
+bowling ball
+pants
+sponge
+keyhole
+tree
+flute
+net
+
+[gem]
+ozone layer
+lotus root
+salt shaker
+tea infuser
+Saturn's rings
+washer
+sieve
+cribbage board

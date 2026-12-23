@@ -234,6 +234,7 @@ kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 
 .chip.hung .dry{display:block}.chip.got .step{display:none}
 .chip.got canvas{opacity:.42}
 .chip.got .pic::after{content:'';position:absolute;left:50%;top:44%;width:12px;height:22px;border:solid #2f7a54;border-width:0 6px 6px 0;transform:translate(-50%,-50%) rotate(42deg)}
+.chip.lost canvas{opacity:.42}.chip.lost .pic{border-color:var(--ox)}.chip.lost .pic::before,.chip.lost .pic::after{content:'';position:absolute;z-index:1;left:50%;top:50%;width:6px;height:34px;border-radius:3px;background:var(--ox);transform:translate(-50%,-50%) rotate(45deg)}.chip.lost .pic::after{transform:translate(-50%,-50%) rotate(-45deg)}      /* the guard's: gone */
 .chip.runs .pic,.chip.bad .pic{border-color:var(--ox)}
 /* over the thing itself: what to do there and how far it is */
 #pin{position:fixed;z-index:1;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;will-change:transform}#pin.on{opacity:1}
@@ -253,7 +254,7 @@ body.carded #pin,body.easel #pin{visibility:hidden}
 @keyframes hot{50%{transform:translate(-50%,3px)}}
 #badges{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .badge{position:absolute;left:0;top:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:3px solid var(--ink);background:var(--brass);color:var(--paper);font:700 28px/1 var(--f-title);opacity:0;transition:opacity .12s;will-change:transform}
-.badge.on{opacity:1}.badge.hot{background:var(--ox)}.badge.off{border-radius:12px}.badge.ask{background:var(--paper);color:var(--ink);line-height:.5}.badge.ask.same{visibility:hidden}
+.badge.on{opacity:1}.badge.grab{background:var(--sun)}.badge.grab svg{width:26px;height:26px;fill:var(--ink)}.badge.hot{background:var(--ox)}.badge.off{border-radius:12px}.badge.ask{background:var(--paper);color:var(--ink);line-height:.5}.badge.ask.same{visibility:hidden}
 #toast{position:fixed;z-index:2;left:50%;top:calc(92px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);opacity:0;transition:opacity .2s,transform .2s ease-out;pointer-events:none;width:max-content;max-width:calc(100% - 32px);text-align:center;padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:18px;font-weight:700}
 @media (min-width:761px){#toast{max-width:calc(100% - 712px);border-radius:22px}}@media (min-width:761px) and (max-width:900px){#toast{max-width:calc(100% - 32px);top:calc(var(--hud,180px) + 16px)}}@media (min-width:901px) and (max-width:1100px){#toast{left:calc(50% + 84px);max-width:calc(100% - 540px)}}          /* clear of the card on the left and the map on the right */
 #toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{background:var(--ox)}
@@ -309,6 +310,8 @@ body.touch.doing #label{opacity:0}
 #jobCard.list .two #friends{display:inline-flex;justify-content:center;flex:0 1 210px;min-height:60px;border-radius:18px;background:var(--ink);color:var(--paper);font:700 22px/1.05 var(--f-title);box-shadow:0 5px 0 #0d080e;white-space:nowrap}#jobCard .two #friends:hover{background:#3b303d}#jobCard .two #friends:active{transform:translateY(4px);box-shadow:0 1px 0 #0d080e}
 body.carded #hint,body.carded #label,body.carded #touch,body.carded #hud{visibility:hidden}
 @media (min-width:761px) and (max-height:860px){#jobCard.thief.list #cardS{display:none}#jobCard.thief.list #cardT{margin-bottom:10px}.lvl{margin-bottom:10px}#jobCard .paper{padding-top:12px;padding-bottom:10px}#cardT{margin-top:2px;font-size:36px}#cardS{margin-bottom:10px}#cardPics canvas{aspect-ratio:1.62;object-fit:cover}.how{margin-top:10px;padding:11px 14px}#jobCard .keys{margin-top:9px}#jobCard footer{margin-top:10px}}
+@media (min-width:761px) and (min-height:521px) and (max-height:700px){#jobCard footer{position:sticky;bottom:-8px;z-index:1;background:var(--paper);padding-top:4px;padding-bottom:8px;margin-bottom:-8px;border-radius:0 0 24px 24px}}      /* Play stays in sight when the day has a twist to tell */
+@media (min-width:761px) and (min-height:521px) and (max-height:590px){#jobCard.list #twist:not([hidden]){margin-bottom:4px}#jobCard.list #cardPics canvas{aspect-ratio:3.6}#jobCard.list #twist:not([hidden])~#cardPics canvas{aspect-ratio:4.4}}
 @media (min-width:761px) and (min-height:521px) and (max-height:700px){       /* a small laptop, with the browser's own bars on it */
   #jobCard{padding:8px}#jobCard .paper{width:min(820px,100%);padding:8px 26px 8px}#cardT{font-size:31px}.lvl{margin-bottom:8px}#levels button{min-height:36px}#jobCard.list #cardS{display:none}#cardPics canvas{aspect-ratio:2.05}#cardPics .pic{border-width:5px}#cardPics figcaption{margin-top:3px}
   .how{margin-top:8px;padding:9px 12px;gap:8px;font-size:15px;line-height:1.2}.how svg{width:34px;height:34px;padding:7px}.how b{font-size:18px}#jobCard .keys{margin-top:7px}#jobCard footer{margin-top:7px}#jobCard #go{min-height:52px;font-size:25px;margin-bottom:3px}#jobCard footer button,#jobCard footer a{min-height:40px}

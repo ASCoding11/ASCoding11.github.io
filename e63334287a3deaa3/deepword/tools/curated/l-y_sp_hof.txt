@@ -1,0 +1,47 @@
+list: y_sp_hof
+# Name someone who is in a sports Hall of Fame (players, coaches and others all count)
+
+[said]
+Michael Jordan
+Babe Ruth
+Kobe Bryant
+--- 3
+Jackie Robinson
+Shaquille O'Neal
+Magic Johnson
+Larry Bird
+Derek Jeter
+Hank Aaron
+Willie Mays
+--- 10
+Bill Russell
+Kareem Abdul-Jabbar
+Wilt Chamberlain
+Allen Iverson
+Tim Duncan
+Dirk Nowitzki
+Mickey Mantle
+Ken Griffey Jr
+Lou Gehrig
+David Ortiz
+Scottie Pippen
+Dwyane Wade
+Joe DiMaggio
+Cal Ripken Jr
+Charles Barkley
+Sandy Koufax
+Yao Ming
+Vince Carter
+Ichiro Suzuki
+Lisa Leslie
+--- 30
+
+[gem]
+Satchel Paige
+Honus Wagner
+Josh Gibson
+Dikembe Mutombo
+Cheryl Miller
+Yogi Berra
+Rollie Fingers
+Effa Manley

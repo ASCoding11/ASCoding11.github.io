@@ -1,0 +1,55 @@
+list: y_lf_mailbox
+# Name something you'd find in a mailbox
+
+[said]
+Letter
+Mail
+Bills
+--- 3
+Package
+Magazine
+Newspaper
+Postcard
+Birthday card
+Junk mail
+Envelope
+--- 10
+Check
+Spider
+Coupons
+Stamps
+Money
+Catalog
+Flyers
+Bugs
+Christmas cards
+Bank statement
+Invitation
+Spider web
+Credit card
+Key
+Box
+Paper
+Bird
+Gift card
+Bees
+
+[lure]
+Tax forms
+Free samples
+Report card
+Thank-you note
+Phone bill
+Passport
+Pizza menu
+Ants
+
+[gem]
+A college acceptance letter
+Valentine
+Jury duty notice
+Snake
+Bird's nest
+Love letter
+Hogwarts letter
+Ballot

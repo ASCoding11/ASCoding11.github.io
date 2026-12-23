@@ -1,0 +1,45 @@
+list: y_b_mag
+# Name a magazine or newspaper
+
+[said]
+Time
+The New York Times
+People
+--- 3
+Sports Illustrated
+National Geographic
+Vogue
+The Washington Post
+USA Today
+Forbes
+The Wall Street Journal
+--- 10
+Highlights
+Rolling Stone
+National Geographic Kids
+Seventeen
+New York Post
+The New Yorker
+Sports Illustrated Kids
+Reader's Digest
+Los Angeles Times
+The Economist
+Life
+Good Housekeeping
+Entertainment Weekly
+Better Homes & Gardens
+GQ
+Newsweek
+Chicago Tribune
+Us Weekly
+Scholastic News
+The Guardian
+--- 30
+
+[gem]
+Popular Mechanics
+Boys' Life
+Ranger Rick
+Mad
+TV Guide
+Saturday Evening Post

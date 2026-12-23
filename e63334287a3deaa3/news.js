@@ -117,6 +117,123 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.181', title: 'Explore: climb the Eiffel Tower, girder by girder', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Climb the tower', href: '/explore/eiffel-tower/'}, items: [
+      'Take the stairs up the south leg on foot, or ride the lift to all three floors and look down through the glass one.',
+      'Find Gustave Eiffel’s own room at the very top, with him and Thomas Edison still sitting in it.',
+      'See the rooftops of Paris out to the horizon, and pick out Notre-Dame, the Arc de Triomphe and Sacré-Cœur.',
+      'Cross the Seine to the Trocadéro, where twenty water cannons fire at the tower. Then come back at sunset.']},
+    {date: '2026-12-23', version: '2.180', title: 'Explore: stand on the Statue of Liberty’s torch', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Climb the statue', href: '/explore/statue-of-liberty/'}, items: [
+      'Go up to the torch, closed to visitors since 1916, and look out over all of New York Harbor.',
+      'Stand inside the crown and look through its 25 windows.',
+      'Walk all of Liberty Island: the star fort, the museum with the first torch, and the grass on its roof.',
+      'Watch the ferries cross to Manhattan, or come back after dark when 11,000 buildings light up across the water.']},
+    {date: '2026-12-23', version: '2.179', title: 'Explore: walk the National Mall in 3D', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Walk the National Mall', href: '/explore/national-mall/'}, items: [
+      'Climb the steps of the Lincoln Memorial, go inside and stand in front of the statue.',
+      'Find 16 sights, from the Washington Monument to Einstein on his bench, or take the tour that flies you to all of them.',
+      'Visit in spring and 948 cherry trees are in blossom round the water.',
+      'Come back after dark, when the memorials are lit up and mirrored in the pool.',
+      'Sunsets at Princeton and UChicago look smoother too.']},
+    {date: '2026-12-23', version: '2.178', title: 'Intro film: a real tiger, a narrator you can hear, and music', kind: 'feature',
+     tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
+      'The tiger in the intro film is now a realistic one with fur, running past Nassau Hall, through the arch and into the logo.',
+      'The film has a soundtrack: a narrator, an orchestra, wings and paws.',
+      'It plays with sound on iPhone, even with the silent switch on. Press Replay intro on the home page, or Turn sound on in the film.',
+      'It is a video now, so it plays on Chromebooks and older phones that could not draw it before.',
+      'The new cut plays once for everyone.']},
+    {date: '2026-12-23', version: '2.177.3', title: 'Boostball\'s menu is ready to click sooner', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The menu no longer freezes for up to a second while the arena gets ready behind it.']},
+    {date: '2026-12-23', version: '2.177.2', title: 'Blitzline: more points, fewer interceptions', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'More drives end in points: short games now average about 13 points, up from 10, and fewer go to overtime.',
+      'The computer intercepts about half as many of your throws, and its runners gain real yards now, so watch the run.',
+      'Kickoff touchbacks come out to the 35, like in the pros, and both teams start hurrying earlier before halftime.']},
+    {date: '2026-12-23', version: '2.177.1', title: 'Phones: the Leaderboard strip stops covering menu buttons', kind: 'fix',
+     items: [
+      'In 37 games, the Leaderboard and Ranked strip sat on top of menu buttons on phones. It is now one small round button in the corner.',
+      'To switch between Ranked and Unranked on a phone, scroll to the end of the menu.']},
+    {date: '2026-12-23', version: '2.177', title: 'Explore: walk around the University of Chicago in 3D', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Walk around UChicago', href: '/explore/chicago/'}, items: [
+      'The second real place to explore: about 800 buildings and 4,700 trees, each where it really stands.',
+      '21 sights to find, from the gargoyles of Cobb Gate to Robie House and the spot of the first nuclear chain reaction.',
+      'Princeton looks better too: tree trunks and statues catch the light properly, and picking a sight on the map always shows its own story.']},
+    {date: '2026-12-23', version: '2.176', title: 'Deepword: a year of new questions', kind: 'feature',
+     cover: 'A year of questions', tags: ['Deepword'], items: [
+      '2,052 new questions, so no Daily Dive question comes back in all of 2027.',
+      'Most open questions take hundreds of right answers, and 746 of the new ones take 1,000 or more.',
+      'Special dates get up to three questions that fit the day. The rest are for everyone.']},
+    {date: '2026-12-23', version: '2.175.3', title: 'Intro film: a bigger, heavier tiger', kind: 'fix',
+     items: [
+      'The tiger in the intro film is rebuilt: a broad head, thick neck, deep chest and heavy paws.',
+      'It now runs larger than life and close to the camera at Nassau Hall, Blair Arch and the logo.',
+      'Press Replay intro on the home page to see it.']},
+    {date: '2026-12-23', version: '2.175.2', title: 'Intro film: the narrator now speaks on iPhone', kind: 'fix',
+     items: [
+      'Pressing Sound in the intro film now starts the narrator\'s voice on iPhone and iPad, where it used to stay silent.',
+      'If your phone is on silent, switch that off to hear it.']},
+    {date: '2026-12-23', version: '2.175.1', title: 'Explore: Princeton\'s buildings now show on more phones', kind: 'fix',
+     tags: ['Explore', '3D'], items: [
+      'Some Android phones could leave the buildings out. They now draw the whole campus.']},
+    {date: '2026-12-23', version: '2.175', title: 'Explore: walk around Princeton in 3D', kind: 'feature',
+     tags: ['Explore', '3D'], link: {text: 'Walk around Princeton', href: '/explore/princeton/'}, items: [
+      'Walk, run or fly around the real campus, with every building where it truly stands.',
+      'Find 18 sights, from the bronze tigers to Blair Arch, or let the tour fly you to them all.',
+      'Pick any hour and the season, then take a photo.']},
+    {date: '2026-12-23', version: '2.174', title: 'Intro film: a tiger, a phoenix and a narrator', kind: 'feature',
+     tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
+      'A phoenix now flies through the Chicago shots, and a tiger runs across Princeton and up through the arch.',
+      'At the end they both run into the ASCoding logo and it lights up, one half each.',
+      'The film is narrated: the lines show on screen, and the Sound button turns on a voice.',
+      'A new Replay intro button on the home page plays it again whenever you like.',
+      'The new cut plays once for everyone, even if you saw the first one.']},
+    {date: '2026-12-23', version: '2.173', title: 'Leaderboards: a new Schools board', kind: 'feature',
+     items: [
+      'A new Schools tab on the Leaderboards ranks every school by its players\' miles, this week or all time.',
+      'Sort by total miles or by the average per player, so small schools can compete too.',
+      'Pick your school to count for it. Other players can see your pick; one you made before this board opened stays private until you press Show my school.']},
+    {date: '2026-12-23', version: '2.172', title: 'Sumo Duel: all six wrestlers redrawn', kind: 'feature',
+     cover: 'Redrawn wrestlers', tags: ['Sumo Duel'], items: [
+      'Both feet on the floor, real arms, and belts that wrap all the way round.',
+      'Heads no longer flick behind the body when a wrestler makes a small turn.',
+      'Everyone fits in their card on the pick screen. Weights, power and speed are the same.']},
+    {date: '2026-12-23', version: '2.171.1', title: 'Better scenery in Rampline, Pitchside, Spire, Shell Crackers and Props vs Hunters', kind: 'fix',
+     tags: ['Rampline', 'Pitchside', 'Spire', 'Props vs Hunters'], items: [
+      'Rampline: patchy grass, gritty tarmac, and a START sign you can read.',
+      'Pitchside: a town and parkland outside the stadium instead of plain white.',
+      'Spire has deeper green grass, and Eggsburg\'s pavement and the mall floor are no longer blinding white.',
+      'Props vs Hunters and Pitchside: the hard line down the sky is gone.']},
+    {date: '2026-12-23', version: '2.171', title: 'Halfsky: a redrawn sky, hills and blocks', kind: 'feature',
+     cover: 'A brand new look', tags: ['Halfsky'], items: [
+      'The sun glows on the horizon and the moon is a real crescent.',
+      'Two rows of hills with mist between them in each half, so the world has depth.',
+      'Blocks and ground are shaded with a lit edge, and both runners cast light. Jumps, speed and levels are the same.']},
+    {date: '2026-12-23', version: '2.170.5', title: 'Online games: a clear message when your network blocks them', kind: 'fix',
+     tags: ['Online play'], items: [
+      'If a school or work network blocks online play, the games now say so and tell you what to try, instead of showing an error code.']},
+    {date: '2026-12-23', version: '2.170.4', title: 'Phones: menus and labels stop overlapping in Sky Duel, Showdown, Spire and more', kind: 'fix',
+     tags: ['Sky Duel', 'Spire', 'Showdown', 'Shell Crackers'], items: [
+      'Sky Duel, held upright: your hull, boost and speed sit at the top, so they no longer cover your own plane.',
+      'Every game\'s menu: the floating Leaderboard button is a small trophy on phones, and never shows twice.',
+      'Spire shows the whole tower name, Showdown keeps bets clear of the cards, and Melon Merge no longer overlaps Score and Best.',
+      'Easier to read: Shell Crackers and Props vs Hunters scores, Pitchside, Blitzline and Fastbreak titles, and a wrong answer in Trivium is now red.']},
+    {date: '2026-12-23', version: '2.170.3', title: 'Rimshot: fairer matches between all 15 ballers', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Voltrex and Pip lost far too often and Otis won too often. Now all fifteen ballers and heroes win between 42 and 59 of every 100 bot matches at every level, in one-minute games and in games to 11, 15 or 21.',
+      'Pip and Voltrex are sharper shooters, Otis and Bo are quicker, Nav moves faster, Cinder jumps higher and some heights changed. Everyone still has 20 skill points.',
+      'Bulwark\'s Force Field lasts 7 seconds, up from 5.']},
+    {date: '2026-12-23', version: '2.170.2', title: 'Boostball: bots go up for high balls', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Bots now read a high ball dropping into their goal: they get back, line up, and jump or double-jump to knock it clear. Before, lobs almost always went in.',
+      'How well depends on the level: Rookies still let most lobs in, All-Stars stop most of them.',
+      'Your bot teammates do it for you too, in practice, in the season and online.']},
+    {date: '2026-12-23', version: '2.170.1', title: 'Fastbreak: a fair fight on every level', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The computer\'s shots no longer get a hidden boost, and both teams now run, jump, shoot and steal by the same rules. Harder levels just play smarter: tighter defense, quicker help and better shots.',
+      'A hand in your face now really shrinks the green window on your shot meter, so work for the open look.',
+      'Grabbing a rebound in the air no longer carries you out of bounds, and the game is lighter to draw.']},
     {date: '2026-12-23', version: '2.170', title: 'New intro film on the home page', kind: 'feature',
      tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
       'The home page now opens with a half-minute film of two campuses, Chicago\'s Hyde Park and Princeton, drawn live in your browser.',

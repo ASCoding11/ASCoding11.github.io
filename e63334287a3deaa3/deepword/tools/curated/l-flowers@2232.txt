@@ -1,0 +1,51 @@
+prompt: 2232 | Name a flower that starts with S or C
+
+[said]
+sunflower
+carnation
+chrysanthemum
+--- 3
+cherry blossom
+crocus
+cosmos
+snapdragon
+clover
+camellia
+calla lily
+--- 10
+columbine
+cactus flower
+snowdrop
+sweet pea
+cornflower
+chamomile
+clematis
+coneflower
+canna
+crabapple blossom
+calendula
+catmint
+chives
+stargazer lily
+Shasta daisy
+sage
+succulent flower
+Christmas cactus
+cyclamen
+sweet william
+--- 30
+
+[gem]
+skunk cabbage
+Christmas rose
+sea holly
+shooting star
+Sturt's desert pea
+chocolate cosmos
+cardinal flower
+
+[add]
+crabapple blossom|crabapple
+chives|chive flower
+succulent flower
+skunk cabbage

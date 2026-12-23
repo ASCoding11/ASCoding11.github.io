@@ -1,0 +1,47 @@
+list: y_sp_wcup
+# Name a soccer player who has been to a men's World Cup since 2010
+
+[said]
+Lionel Messi
+Cristiano Ronaldo
+Kylian Mbappé
+--- 3
+Neymar
+Harry Kane
+Christian Pulisic
+Luka Modrić
+Antoine Griezmann
+Luis Suárez
+Olivier Giroud
+--- 10
+Emiliano Martínez
+Paul Pogba
+Son Heung-min
+Vinícius Júnior
+Kevin De Bruyne
+Manuel Neuer
+Robert Lewandowski
+Tim Howard
+James Rodríguez
+Julián Álvarez
+Jude Bellingham
+Thomas Müller
+Andrés Iniesta
+Clint Dempsey
+Mohamed Salah
+Guillermo Ochoa
+Richarlison
+Eden Hazard
+Bukayo Saka
+Ángel Di María
+--- 30
+
+[gem]
+Landon Donovan
+Siphiwe Tshabalala
+Asamoah Gyan
+Mario Götze
+Keisuke Honda
+Diego Forlán
+Keylor Navas
+Tim Cahill

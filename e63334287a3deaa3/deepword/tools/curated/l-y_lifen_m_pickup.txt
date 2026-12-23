@@ -1,0 +1,53 @@
+list: y_lifen_m_pickup
+# Name a model of pickup truck (like the Ford F-150)
+
+[said]
+Ford F-150
+Chevy Silverado
+Toyota Tacoma
+--- 3
+Ram 1500
+Tesla Cybertruck
+Toyota Tundra
+GMC Sierra
+Ford Ranger
+Ford F-250
+Jeep Gladiator
+--- 10
+Nissan Titan
+Honda Ridgeline
+Chevy Colorado
+Ford Maverick
+Nissan Frontier
+Ford F-350
+Ford Raptor
+Rivian R1T
+Dodge Dakota
+Ram 2500
+GMC Canyon
+Hyundai Santa Cruz
+Chevy El Camino
+Hummer EV
+Ram 3500
+Ford F-150 Lightning
+Chevy Avalanche
+Silverado 2500
+
+[lure]
+Ford F-450
+Chevy SSR
+Ford Super Duty
+Mazda B-Series
+Datsun Truck
+GMC Sonoma
+International CXT
+
+[gem]
+Ram TRX
+Ford Ranchero
+Subaru Baja
+Cadillac Escalade EXT
+Lincoln Mark LT
+Toyota Hilux
+Chevy S-10
+Subaru BRAT

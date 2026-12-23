@@ -1,0 +1,46 @@
+list: y_sp_refhas
+# Name something a referee or umpire wears, carries or uses
+
+[said]
+whistle
+striped shirt
+flag
+--- 3
+red card
+yellow card
+watch
+hat
+cards
+black pants
+shoes
+--- 10
+coin
+mask
+notebook
+shorts
+pencil
+ball
+clicker
+belt
+headset
+socks
+hand signals
+jersey
+uniform
+chest protector
+rule book
+shin guards
+replay
+hands
+bean bag
+chair
+--- 30
+
+[gem]
+indicator
+plate brush
+vanishing spray
+lanyard
+spare whistle
+linesman flag
+ball bag

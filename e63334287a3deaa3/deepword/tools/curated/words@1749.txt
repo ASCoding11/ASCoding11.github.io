@@ -1,0 +1,8 @@
+prompt: 1749 | Name a word with SUN hiding inside it (like SUNset)
+
+[gem]
+misunderstanding
+sundew
+disunion
+sunbeam
+sundial

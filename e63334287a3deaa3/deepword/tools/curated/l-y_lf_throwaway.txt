@@ -1,0 +1,54 @@
+list: y_lf_throwaway
+# Name something you throw away
+
+[said]
+Trash
+Paper
+Food
+--- 3
+Wrappers
+Plastic
+Napkins
+Tissues
+Banana peel
+Boxes
+Bottles
+--- 10
+Cans
+Diapers
+Gum
+Toys
+Old clothes
+Apple core
+Paper towels
+Receipts
+Paper plates
+Batteries
+Homework
+Band-Aids
+Eggshells
+Junk mail
+Cups
+Chip bag
+Broken things
+Plastic wrap
+Spoiled milk
+Toilet paper
+--- 30
+
+[lure]
+Tea bags
+Straws
+Q-tips
+Vegetable peels
+Packaging
+
+[gem]
+Coffee grounds
+Dryer lint
+Expired coupons
+Dead flowers
+Pencil shavings
+Toenail clippings
+Moldy bread
+A chance

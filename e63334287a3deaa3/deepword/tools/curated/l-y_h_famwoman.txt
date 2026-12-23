@@ -1,0 +1,43 @@
+list: y_h_famwoman
+# Name a famous woman, past or present
+
+[said]
+Rosa Parks
+Taylor Swift
+Amelia Earhart
+--- 3
+Harriet Tubman
+Marie Curie
+Michelle Obama
+Beyoncé
+Helen Keller
+Queen Elizabeth II
+Princess Diana
+--- 10
+Oprah Winfrey
+Serena Williams
+Cleopatra
+Malala Yousafzai
+Joan of Arc
+Mother Teresa
+Susan B. Anthony
+Simone Biles
+Zendaya
+Frida Kahlo
+Marilyn Monroe
+Caitlin Clark
+Eleanor Roosevelt
+Rihanna
+Kamala Harris
+Florence Nightingale
+Sally Ride
+Jane Goodall
+Ariana Grande
+
+[gem]
+Ada Lovelace
+Katherine Johnson
+Jane Austen
+Billie Jean King
+Queen Victoria
+Emmeline Pankhurst

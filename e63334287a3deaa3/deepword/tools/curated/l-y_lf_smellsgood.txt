@@ -1,0 +1,57 @@
+list: y_lf_smellsgood
+# Name something that smells good
+
+[said]
+Flower
+Perfume
+Candle
+--- 3
+Cookies
+Food
+Pizza
+Bread
+Roses
+Coffee
+Soap
+--- 10
+Lavender
+Cake
+Vanilla
+Bacon
+Shampoo
+Cinnamon
+Air freshener
+Chocolate
+Cologne
+Cinnamon rolls
+Laundry
+Strawberry
+Brownies
+Lotion
+Barbecue
+Popcorn
+Mint
+Pie
+Fruit
+Steak
+--- 30
+
+[lure]
+Popcorn at the movies
+Sunscreen
+Incense
+Essential oils
+Donuts
+Bubble bath
+Clean hair
+Orange
+
+[gem]
+Rain
+New car
+Freshly cut grass
+Old books
+Campfire
+Christmas tree
+Baby's head
+Gasoline

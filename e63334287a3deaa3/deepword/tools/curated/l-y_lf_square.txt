@@ -1,0 +1,57 @@
+list: y_lf_square
+# Name something shaped like a square or a rectangle
+
+[said]
+Box
+Window
+Table
+--- 3
+Book
+TV
+Phone
+Door
+Paper
+Picture frame
+Computer
+--- 10
+Dice
+Tile
+Desk
+Block
+IPad
+Card
+Pillow
+Brick
+Bed
+SpongeBob
+Cracker
+Bread
+Lego
+Napkin
+Notebook
+Rug
+Rubik's cube
+Fridge
+Dollar bill
+Building
+--- 30
+
+[lure]
+Ice cube
+Cheese slice
+Microwave
+Calculator
+Flag
+Waffle
+Brownie
+Credit card
+
+[gem]
+Chessboard
+Ravioli
+Football field
+Monopoly board
+Door mat
+Envelope
+Minecraft block
+Starburst

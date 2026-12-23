@@ -1,0 +1,44 @@
+list: y_schoollunch
+# Name something they serve for lunch at school
+
+[said]
+pizza
+chicken nuggets
+milk
+--- 3
+burger
+french fries
+hot dog
+mac and cheese
+tacos
+mashed potatoes
+chicken sandwich
+--- 10
+salad
+sandwich
+spaghetti
+corn
+apple
+corn dog
+tater tots
+nachos
+grilled cheese
+pb&j
+fruit
+pasta
+chicken
+green beans
+sloppy joes
+carrots
+quesadilla
+cookies
+orange chicken
+chicken tenders
+--- 30
+
+[gem]
+bosco sticks
+walking taco
+salisbury steak
+tetrazzini
+pears

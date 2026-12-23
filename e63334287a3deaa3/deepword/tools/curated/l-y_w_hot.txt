@@ -1,0 +1,47 @@
+list: y_w_hot
+# Name a word that means HOT
+
+[said]
+Warm
+Burning
+Boiling
+--- 3
+Scorching
+Spicy
+Blazing
+Fire
+Steaming
+Flaming
+Sizzling
+--- 10
+Toasty
+Sweaty
+Roasting
+Sunny
+Lava
+Heated
+Summer
+Humid
+Baking
+Melting
+Tropical
+Sweltering
+Desert
+Red-hot
+Smoking
+Lit
+Volcano
+Muggy
+Cooking
+Sauna
+--- 30
+
+[gem]
+Sultry
+Balmy
+Torrid
+Piping hot
+Searing
+Feverish
+Scalding
+Blistering

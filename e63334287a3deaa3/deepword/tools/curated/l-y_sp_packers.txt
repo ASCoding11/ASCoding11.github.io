@@ -1,0 +1,45 @@
+list: y_sp_packers
+# Name a player who has played for the Green Bay Packers
+
+[said]
+Aaron Rodgers
+Brett Favre
+Jordan Love
+--- 3
+Davante Adams
+Clay Matthews
+Josh Jacobs
+Micah Parsons
+Aaron Jones
+Jordy Nelson
+Bart Starr
+--- 10
+Christian Watson
+Charles Woodson
+Reggie White
+Romeo Doubs
+Jayden Reed
+Jaire Alexander
+Randall Cobb
+Donald Driver
+AJ Dillon
+Eddie Lacy
+Rashan Gary
+Greg Jennings
+Mason Crosby
+Tucker Kraft
+Allen Lazard
+Xavier McKinney
+AJ Hawk
+Jimmy Graham
+David Bakhtiari
+Za'Darius Smith
+--- 30
+
+[gem]
+Ray Nitschke
+Don Hutson
+Paul Hornung
+Curly Lambeau
+Desmond Howard
+Forrest Gregg

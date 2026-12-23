@@ -1,0 +1,45 @@
+list: y_climbers
+# Name an animal that's good at climbing
+
+[said]
+Monkey
+Squirrel
+Goat
+--- 3
+Bear
+Cat
+Lizard
+Koala
+Spider
+Snake
+Gecko
+--- 10
+Raccoon
+Leopard
+Gorilla
+Sloth
+Panda
+Orangutan
+Lemur
+Chimpanzee
+Human
+Ant
+Red panda
+Jaguar
+Frog
+Snow leopard
+Mouse
+Rat
+Opossum
+Iguana
+Mountain lion
+
+[gem]
+Ibex
+Tree kangaroo
+Kinkajou
+Fisher
+Coati
+Margay
+Binturong
+Pine marten

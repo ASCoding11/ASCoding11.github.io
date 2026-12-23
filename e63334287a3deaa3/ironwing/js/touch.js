@@ -56,5 +56,6 @@
   TC.card = function () { const up = IW.touch && innerHeight > innerWidth && !TC.upright && IW.playing(); $('portrait').hidden = !up; TC.blocked = up; };   // main.js holds the simulation while it is up
   IW.on('screen', TC.card);
   $('portraitGo').addEventListener('click', () => { TC.upright = true; $('portrait').hidden = true; });
-  TC.reset = function () { I.stick.x = I.stick.y = 0; I.stick.active = false; knob.style.transform = ''; if (IW.touch) { I.throttle = IW.player.throttle; fill.style.height = Math.max(8, IW.player.throttle * 100) + '%'; } };
+  // (a finger that was already down before play began steers and looks at nothing until it is put down again)
+  TC.reset = function () { sid = tid = null; pts.clear(); I.stick.x = I.stick.y = 0; I.stick.active = false; knob.style.transform = ''; if (IW.touch) { I.throttle = IW.player.throttle; fill.style.height = Math.max(8, IW.player.throttle * 100) + '%'; } };
 })();

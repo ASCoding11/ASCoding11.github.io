@@ -1,0 +1,47 @@
+list: y_w_plurals
+# Name a plural that does not end in S (like CHILDREN)
+
+[said]
+Mice
+Geese
+Feet
+--- 3
+Teeth
+Men
+Women
+Sheep
+Fish
+Deer
+People
+--- 10
+Moose
+Oxen
+Cacti
+Firemen
+Fungi
+Alumni
+Dice
+Policemen
+Data
+Bacteria
+Snowmen
+Shrimp
+Bison
+Swine
+Lice
+Salmon
+Octopi
+Hippopotami
+Squid
+Aircraft
+--- 30
+
+[gem]
+Brethren
+Criteria
+Phenomena
+Dormice
+Nuclei
+Larvae
+Stimuli
+Addenda

@@ -1,0 +1,8 @@
+prompt: 1780 | Name a word that ends in -ize or -ify (like MEMORIZE)
+
+[gem]
+galvanize
+personify
+oversize
+idealize
+demoralize

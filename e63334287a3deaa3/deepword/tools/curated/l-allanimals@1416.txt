@@ -1,0 +1,36 @@
+prompt: 1416 | Name an animal with a number in its name (like three-toed sloth)
+
+[said]
+Three-toed sloth
+Two-toed sloth
+Seven-spotted ladybug
+--- 3
+Three-banded armadillo
+Nine-banded armadillo
+Quarter horse
+Two-humped camel
+Thirteen-lined ground squirrel
+Three-spined stickleback
+Six-spotted tiger beetle
+--- 10
+Double-crested cormorant
+Double-wattled cassowary
+Three-toed box turtle
+Two-toed amphiuma
+Five-lined skink
+Four-toed hedgehog
+Two-spotted spider mite
+Six-lined racerunner
+Four-horned antelope
+Three-toed woodpecker
+One-humped camel
+
+[gem]
+Four-eyed fish
+Sixgill shark
+Four-toed salamander
+Eleven-spot ladybird
+Four-striped grass mouse
+Six-spot burnet
+Ten-lined June beetle
+Four-eyed opossum

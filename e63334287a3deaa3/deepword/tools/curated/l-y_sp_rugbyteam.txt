@@ -1,0 +1,47 @@
+list: y_sp_rugbyteam
+# Name a rugby or cricket team
+
+[said]
+All Blacks
+Springboks
+England
+--- 3
+Australia
+Ireland
+Mumbai Indians
+Wales
+India
+France
+Chennai Super Kings
+--- 10
+Royal Challengers Bengaluru
+Scotland
+Argentina
+Leicester Tigers
+Pakistan
+Fiji
+Leinster
+Harlequins
+Toulouse
+Munster
+Saracens
+Kolkata Knight Riders
+Brisbane Broncos
+Samoa
+Crusaders
+Blues
+British and Irish Lions
+Penrith Panthers
+Wigan Warriors
+Japan
+--- 30
+
+[gem]
+Sunrisers Hyderabad
+Sale Sharks
+Leeds Rhinos
+Toulon
+Bath
+Highlanders
+Hull Kingston Rovers
+Barbarians

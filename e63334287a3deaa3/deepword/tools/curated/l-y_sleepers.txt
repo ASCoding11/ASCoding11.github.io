@@ -1,0 +1,44 @@
+list: y_sleepers
+# Name an animal that sleeps a lot
+
+[said]
+Cat
+Sloth
+Koala
+--- 3
+Bear
+Dog
+Panda
+Human
+Lion
+Bat
+Owl
+--- 10
+Hamster
+Snake
+Mouse
+Tiger
+Opossum
+Squirrel
+Raccoon
+Kitten
+Groundhog
+Hedgehog
+Monkey
+Turtle
+Snail
+Ferret
+Puppy
+Lizard
+Wombat
+Lemur
+
+[gem]
+Little brown bat
+Giant armadillo
+Dormouse
+Owl monkey
+Python
+Echidna
+Night monkey
+Platypus

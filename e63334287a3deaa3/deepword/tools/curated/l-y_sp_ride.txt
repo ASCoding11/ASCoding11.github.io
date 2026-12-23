@@ -1,0 +1,47 @@
+list: y_sp_ride
+# Name something with wheels, blades or a board that people ride for sport or fun
+
+[said]
+skateboard
+bike
+scooter
+--- 3
+roller skates
+snowboard
+surfboard
+ice skates
+skis
+rollerblades
+motorcycle
+--- 10
+go-kart
+sled
+dirt bike
+longboard
+unicycle
+hoverboard
+tricycle
+bmx
+mountain bike
+atv
+boogie board
+penny board
+jet ski
+bobsled
+race car
+wakeboard
+paddleboard
+snowmobile
+electric scooter
+wheelchair
+--- 30
+
+[gem]
+penny-farthing
+heelys
+luge
+street luge
+mountainboard
+tandem bike
+kick sled
+sandboard

@@ -1,0 +1,47 @@
+list: y_sc_last100
+# Name something invented in the last 100 years
+
+[said]
+computer
+phone
+TV
+--- 3
+internet
+iPhone
+laptop
+microwave
+video games
+iPad
+Xbox
+--- 10
+robot
+Nintendo Switch
+PlayStation
+satellite
+space rocket
+GPS
+space shuttle
+YouTube
+ChatGPT
+Netflix
+jet
+helicopter
+drone
+Bluetooth
+camera phone
+smartwatch
+calculator
+Google
+Wi-Fi
+Hot Wheels
+--- 30
+
+[gem]
+Velcro
+Post-it Notes
+sliced bread
+duct tape
+penicillin
+nuclear power
+credit card
+Tupperware

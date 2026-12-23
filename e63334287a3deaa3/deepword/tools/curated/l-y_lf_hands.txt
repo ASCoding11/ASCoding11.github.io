@@ -1,0 +1,51 @@
+list: y_lf_hands
+# Name something you do with your hands
+
+[said]
+Write
+Clap
+Draw
+--- 3
+Eat
+Type
+Wave
+Throw
+Catch
+Play video games
+Paint
+--- 10
+Hold things
+High five
+Touch
+Cook
+Text
+Play piano
+Punch
+Pick things up
+Wash
+Hold hands
+Build
+Drive
+Snap
+Brush your teeth
+Play guitar
+Point
+Shake hands
+Sign language
+Play basketball
+Knit
+--- 30
+
+[lure]
+Tie your shoes
+Open doors
+Massage
+Cartwheel
+Origami
+
+[gem]
+Thumb wrestle
+Make shadow puppets
+Juggle
+Knead dough
+Play patty-cake

@@ -1,0 +1,8 @@
+prompt: 1782 | Name a word that ends in -est (like BIGGEST)
+
+[gem]
+palimpsest
+spookiest
+bravest
+faintest
+freshest

@@ -1,0 +1,40 @@
+list: y_withtropical
+# Name a food or drink with pineapple, mango or other tropical fruit
+
+[said]
+hawaiian pizza
+pina colada
+mango smoothie
+--- 3
+dole whip
+pineapple juice
+mango salsa
+pineapple upside down cake
+fruit salad
+mango sticky rice
+mango juice
+--- 10
+tropical smoothie
+mango lassi
+mango ice cream
+mango boba
+dried mango
+mango popsicle
+pineapple fried rice
+mango dragonfruit refresher
+passion fruit tea
+pineapple chicken
+mango chutney
+mangonada
+mango gummies
+acai bowl
+sweet and sour chicken
+tropical skittles
+tacos al pastor
+
+[gem]
+som tam
+mango float
+pasteles de guayaba
+pineapple tarts
+pavlova

@@ -7,7 +7,7 @@
 <script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Idle Garage Tycoon</title>
-<meta name="description" content="A 3D garage tycoon: fix cars, build your shop up pad by pad into a hypercar dealership, collect and drive 15 cars, and race the clock.">
+<meta name="description" content="A 3D garage tycoon: fix cars, build your shop up pad by pad into a hypercar dealership, collect and drive 21 cars, rebuild rusty ones by hand, and race the clock.">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- captains may try the tycoon shop while it is not public (see README) -->
 <script src="/e63334287a3deaa3/gameshop.js" data-game="gearhead" data-name="Idle Garage Tycoon"></script> <!-- the shop in this game (gameshop.js) -->
@@ -95,7 +95,7 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 #prompt kbd{font:900 13px var(--f-b);background:var(--ink);color:#fff;border-radius:7px;padding:2px 8px}
 #pBar{width:230px;height:9px}
 #pBar i{background:linear-gradient(90deg,var(--green-2),#9be07a)}
-#speedo{position:absolute;right:calc(16px + var(--sr));bottom:calc(18px + var(--sb));display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+#speedo{position:absolute;right:calc(16px + var(--sr));bottom:calc(18px + var(--sb));display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45);background:rgba(20,26,48,.66);border-radius:16px;padding:6px 14px 8px}
 #speedo b{font:900 44px/1 var(--f-d)}
 #speedo span{font-size:13px;letter-spacing:.06em}
 #raceHud{position:absolute;left:50%;top:calc(var(--boxb,90px) + 8px);transform:translateX(-50%);display:flex;gap:8px}
@@ -181,6 +181,7 @@ body.studio :is(#till,#found,#boosts,#hObj,#guide,#prompt,#mAd,#mBoost,#touch,#m
 #title .hero{background:linear-gradient(135deg,#1d2b44,#2d4a76 60%,#d8b04a);color:#fff;padding:22px 20px 18px}
 #title .hero h1{font-size:46px;line-height:1}
 #title .hero p{margin:6px 0 0;color:#dfe8f5}
+#tLang{margin-right:auto;align-self:center}
 #title .keys{font-size:13px;color:var(--ink-2);line-height:1.6}
 #title kbd,.help kbd{font:900 11.5px var(--f-b);background:var(--card-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
 .medal{font:900 15px var(--f-d);padding:4px 12px;border-radius:99px;color:#fff;display:inline-block}
@@ -392,7 +393,7 @@ b.red,.ds b.red{color:#e8455b}
 /* ---- the Founder chip, income shares, the Founder card and the founding ceremony */
 #found{pointer-events:auto;cursor:pointer;border:2px solid #fff;background:linear-gradient(180deg,#ffd84a,#ff9a1f);color:#5a2a00;font:900 13.5px var(--f-b);gap:6px;padding:5px 12px;animation:fpulse 1.6s ease-in-out infinite}
 #found i{font-style:normal;font-size:15px;color:#fff;text-shadow:0 1px 0 rgba(150,70,0,.6)}
-#found.hot{background:linear-gradient(180deg,#ff8ae0,#9a4dff);color:#fff}
+#found.hot{background:linear-gradient(180deg,#ffe86a,#ff8a14);box-shadow:0 0 0 4px rgba(255,190,40,.45),0 6px 18px rgba(255,140,20,.45)}   /* (still gold: the goal calls it the gold button) */
 @keyframes fpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 body.racing #hObj #obj{width:auto;min-width:0;padding:5px 8px}
 body.racing #toasts{top:calc(var(--boxb,90px) + 56px)}   /* under the race clock */
@@ -431,6 +432,62 @@ body.bn #toasts,body.bn.racing #toasts{top:58%}
 @media (max-width:700px){.inc .ir{grid-template-columns:1fr auto 40px}.inc .ir .bar{grid-column:1/-1;order:5;height:6px}}
 body.drive #found{display:none}   /* at the wheel the left column stays short, clear of the race clock */
 @media (prefers-reduced-motion:reduce){#found{animation:none}}
+/* inside the old barn (js/barnview.js): a card up top, the tray or the buttons below, the car in between */
+body.barn #hud,body.barn #touch{visibility:hidden}
+#barn{position:absolute;inset:0;z-index:3;overflow:hidden}
+#brPad{position:absolute;inset:0;touch-action:none;cursor:grab}
+#brTop{position:absolute;left:50%;transform:translateX(-50%);top:calc(10px + var(--st));width:min(430px,calc(100vw - 330px));background:rgba(255,250,240,.96);border:3px solid #fff;border-radius:18px;box-shadow:0 5px 0 rgba(60,30,10,.28);padding:7px 14px 9px;text-align:center;pointer-events:none}
+#brHd{display:flex;justify-content:center;align-items:baseline;gap:8px;font:900 13px var(--f-b);color:#8a5a2e}
+#brHd b{color:#c96a00}
+#brJob,#brMain{font:900 21px/1.12 var(--f-d);color:var(--ink)}
+#brMain{color:#17a84f}
+#brTip{font:800 13.5px/1.25 var(--f-b);color:var(--ink-2);margin-top:1px}
+#brDots{display:flex;justify-content:center;gap:5px;margin-top:6px}
+#brDots i{width:13px;height:13px;border-radius:50%;background:#e9ddc8;border:2px solid #fff;box-shadow:0 0 0 1px rgba(120,80,40,.25)}
+#brDots i.on{background:#2fd17a;animation:tick .4s cubic-bezier(.3,1.8,.5,1)}
+#brBarB{height:8px;margin-top:6px;background:#e9ddc8}
+#brBar{background:linear-gradient(90deg,#ffc928,#2fd17a)!important}
+#brOut{position:absolute;left:calc(10px + var(--sl));top:calc(10px + var(--st));height:40px;padding:0 14px 0 10px;border-radius:13px;border:2px solid #fff;background:rgba(255,250,240,.95);color:var(--ink);font:900 14.5px var(--f-b);box-shadow:0 4px 0 rgba(60,30,10,.28)}
+.brt{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:2px solid #fff;background:rgba(255,250,240,.9);color:var(--ink);font:900 23px/1 var(--f-d);box-shadow:0 4px 0 rgba(60,30,10,.28);touch-action:none;padding:0}
+#brL{left:calc(10px + var(--sl))}#brR{right:calc(10px + var(--sr))}
+#brLow{position:absolute;left:0;right:0;width:fit-content;margin:0 auto;bottom:calc(12px + var(--sb));max-width:calc(100vw - 24px - var(--sl) - var(--sr));background:rgba(255,250,240,.96);border:3px solid #fff;border-radius:20px;box-shadow:0 5px 0 rgba(60,30,10,.28);padding:9px 12px}
+.brsw{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.brsw .swatch{width:36px;height:36px}
+.brend{display:flex;flex-direction:column;gap:9px;align-items:center;text-align:center;width:min(440px,calc(100vw - 54px))}
+.brs{font:800 14px/1.3 var(--f-b);color:var(--ink-2)}
+.brend .acts{justify-content:center;align-items:center}
+.brend .btn{font-size:16px;padding:10px 18px;min-height:46px}
+.brwait{font:900 14px var(--f-b);color:#c96a00}
+.brls{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.brls span,.brls button{font:900 12.5px var(--f-b);background:#efe4d0;color:#9a8263;border:0;border-radius:99px;padding:3px 11px}
+.brls button{min-height:36px;padding:5px 13px}.brls button.on{outline:3px solid #ffc928}
+.brls .ok{background:#d9ffe2;color:#118a3e}.brls .on{background:#fff27a;color:#7a4a00}
+#brRing{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;pointer-events:none;--p:0%;background:conic-gradient(#ffd21f 0 var(--p),transparent 0),conic-gradient(rgba(29,43,68,.45) 0 66%,rgba(47,209,122,.95) 66% 100%);-webkit-mask:radial-gradient(closest-side,transparent 72%,#000 74%);mask:radial-gradient(closest-side,transparent 72%,#000 74%)}
+#brRing.in{background:conic-gradient(#2fff8a 0 var(--p),transparent 0),conic-gradient(rgba(29,43,68,.45) 0 66%,rgba(47,209,122,.6) 66% 100%)}
+.brw{position:absolute;transform:translate(-50%,-50%);font:900 24px var(--f-d);color:#fff;-webkit-text-stroke:5px #7a4a1c;paint-order:stroke fill;white-space:nowrap;pointer-events:none;animation:brw 1s ease-out forwards}
+.brw.gold{color:#fff27a;-webkit-text-stroke-color:#c96a00;font-size:29px}
+@keyframes brw{0%{scale:.3}18%{scale:1.15}30%{scale:1}75%{opacity:1}100%{opacity:0;translate:0 -36px}}
+@media (max-width:700px) and (orientation:portrait){#brTop{top:calc(58px + var(--st));width:min(430px,calc(100vw - 24px))}.brt{top:auto;bottom:max(170px + var(--sb),var(--low,0px) + 14px)}}
+@media (max-height:500px){#brTop{width:min(400px,calc(100vw - 300px));top:calc(6px + var(--st));padding:4px 12px 6px}#brJob,#brMain{font-size:17px}#brTip{font-size:12.5px}#brDots{margin-top:3px}#brDots i{width:10px;height:10px}#brBarB{height:6px;margin-top:4px}#brHd{font-size:12px}
+  #brLow{bottom:calc(6px + var(--sb));padding:6px 10px}.brend{gap:5px;width:min(560px,calc(100vw - 180px))}.brend .btn{min-height:40px;padding:7px 16px;font-size:15px}.brsw{gap:6px;flex-wrap:nowrap}.brsw .swatch{width:34px;height:34px}.brs{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){#brDots i.on{animation:none}}
+/* the next building, small, while the second line is about something else */
+#gNext{font-size:12px;line-height:1.25;font-weight:800;color:var(--ink-2);padding:0 2px}
+#objRow[hidden]~#gNext[hidden]~#jRow{border-top:0;padding-top:0}
+/* the button the goal is about (light() in game.js), and the row it wants in the panel */
+.here{animation:here 1s ease-in-out infinite!important;box-shadow:0 0 0 4px #2fd384!important}
+@keyframes here{50%{box-shadow:0 0 0 9px rgba(47,211,132,.45);transform:scale(1.05)}}
+.row.here{animation-name:hereR!important}
+@keyframes hereR{50%{box-shadow:0 0 0 7px rgba(47,211,132,.35)}}
+@media (prefers-reduced-motion:reduce){.here{animation:none!important}}
+/* two cars of the same kind: each with its own color */
+.dotc{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(29,43,68,.35)}
+/* the choice at the end of a restoration stays in sight on a short screen */
+.acts.stick{position:sticky;bottom:-18px;background:var(--card-2);padding:8px 0;z-index:1}
+/* the menu's tabs: all of them in sight on a phone too (two rows); where they stay on one row, a sign that there are more */
+@media (max-width:700px),(max-height:500px){#panel:not(.look) #tabs{flex-wrap:wrap;overflow:visible;padding:7px 7px 0;gap:2px 3px}#tabs button{padding:7px 8px;font-size:13px}}
+@media (max-width:700px) and (orientation:portrait){#panel.look #tabs{flex-wrap:wrap!important;overflow:visible}}
+#tabs.more #pClose::before{content:'›';position:absolute;right:100%;top:0;bottom:0;width:30px;display:flex;align-items:center;justify-content:center;font:900 26px/1 var(--f-d);color:var(--ink);background:linear-gradient(90deg,transparent,#fff 45%);pointer-events:none}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="gearhead" data-board-in="#title .mini" defer></script>
 </head>
@@ -455,6 +512,7 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
       <div class="chip" id="obj" data-noi18n>
         <div id="objRow"><div id="objList"></div><div id="guide" hidden><span id="gTxt"></span><svg viewBox="0 0 24 24" id="gArr"><path d="M12 2l7 18-7-4-7 4z" fill="#1d2b44"/></svg></div></div>
         <div id="goal" hidden><div id="gRow"><span id="goalX"></span><b id="goalP">0%</b></div><div class="bar"><i id="goalBar"></i></div></div>
+        <div id="gNext" hidden></div>
         <div id="jRow" hidden><button id="jobLn" class="tj-line" type="button" title="Today's jobs (J)" data-no-ad-refresh hidden></button></div>
       </div>
     </div>
@@ -489,6 +547,14 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
     <button class="tb" id="tReset" type="button">Reset</button>
   </div>
 
+  <div id="barn" hidden data-noi18n data-no-ad-refresh>
+    <div id="brPad"></div>
+    <div id="brTop"><div id="brHd"><b id="brName"></b><span id="brOf"></span></div><div id="brJob"></div><div id="brTip"></div><div id="brMain" hidden></div><div id="brBarB" class="bar" hidden><i id="brBar"></i></div><div id="brDots"></div></div>
+    <button id="brOut" type="button" data-no-ad-refresh></button>
+    <button id="brL" class="brt" type="button" data-no-ad-refresh>⟲</button><button id="brR" class="brt" type="button" data-no-ad-refresh>⟳</button>
+    <div id="brLow" hidden></div><div id="brRing" hidden></div><div id="brFx"></div>
+  </div>
+
   <div class="overlay" id="panel" hidden>
     <div class="card" role="dialog" aria-label="Menu">
       <div id="tabs">
@@ -518,7 +584,7 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
       <div class="mini">
         <div class="keys kbonly"><kbd>W A S D</kbd> walk or drive · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump / drift · <kbd>E</kbd> use, hold to work · <kbd>F</kbd> leave a car · <kbd>R</kbd> reset car · move the mouse to look · <kbd>Tab</kbd> hold for the cursor · <kbd>B</kbd> business · <kbd>C</kbd> cars</div>
         <p>Fix customers' cars, step on the glowing pads to build, hire staff so the shop runs without you, then collect, customize and race your cars.</p>
-        <div class="acts"><button class="btn gold" id="play" type="button" style="font-size:17px;padding:12px 26px">Play</button></div>
+        <div class="acts"><div id="tLang"><div data-lang-toggle></div></div><button class="btn gold" id="play" type="button" style="font-size:17px;padding:12px 26px">Play</button></div>
       </div>
     </div>
   </div>
@@ -533,14 +599,18 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
 <script src="../tycoon-shop.js"></script>
 <script src="../tycoon-ads.js"></script>
 <script src="js/data.js"></script>
+<script src="js/barn.js"></script>
 <script src="../tycoon-jobs.js"></script>
 <script src="js/jobs.js"></script>
 <script src="js/core.js"></script>
+<script src="js/wrecks.js"></script>
 <script src="js/models.js"></script>
 <script src="js/world.js"></script>
+<script src="js/way.js"></script>
 <script src="js/cars.js"></script>
 <script src="js/race.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/barnview.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

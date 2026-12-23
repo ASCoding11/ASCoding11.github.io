@@ -1,0 +1,43 @@
+list: y_p_director
+# Name a movie director
+
+[said]
+Steven Spielberg
+George Lucas
+Christopher Nolan
+--- 3
+James Cameron
+Tim Burton
+Quentin Tarantino
+Martin Scorsese
+Greta Gerwig
+Alfred Hitchcock
+Peter Jackson
+--- 10
+J.J. Abrams
+Jordan Peele
+Ron Howard
+Hayao Miyazaki
+Stanley Kubrick
+Wes Anderson
+Ryan Coogler
+Taika Waititi
+James Gunn
+Clint Eastwood
+Jon Favreau
+Tyler Perry
+Zack Snyder
+Ridley Scott
+Michael Bay
+Spike Lee
+Francis Ford Coppola
+Sofia Coppola
+Guillermo del Toro
+
+[gem]
+Orson Welles
+Penny Marshall
+Frank Capra
+Chris Columbus
+Ava DuVernay
+Akira Kurosawa

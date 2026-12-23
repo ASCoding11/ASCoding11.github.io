@@ -1,0 +1,33 @@
+list: y_g_turkey
+# Name a city or town in Turkey
+
+[said]
+Istanbul
+Ankara
+Antalya
+--- 3
+Izmir
+Bursa
+Bodrum
+Adana
+Gaziantep
+Konya
+Trabzon
+--- 10
+Kayseri
+Marmaris
+Fethiye
+Alanya
+Kusadasi
+Mersin
+Diyarbakir
+Samsun
+Goreme
+Batman
+
+[gem]
+Safranbolu
+Mardin
+Sanliurfa
+Pamukkale
+Kars

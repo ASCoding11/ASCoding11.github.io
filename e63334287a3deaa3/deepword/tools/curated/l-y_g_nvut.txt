@@ -1,0 +1,38 @@
+list: y_g_nvut
+# Name a city or town in Nevada or Utah
+
+[said]
+Las Vegas
+Salt Lake City
+Reno
+--- 3
+Provo
+Park City
+Carson City
+Moab
+Henderson
+Ogden
+St. George
+--- 10
+Orem
+Lehi
+Boulder City
+Logan
+North Las Vegas
+Sandy
+Elko
+West Valley City
+Sparks
+Layton
+Mesquite
+Cedar City
+Laughlin
+Draper
+Lake Tahoe
+
+[gem]
+Winnemucca
+Tonopah
+Rachel
+Panguitch
+Mexican Hat

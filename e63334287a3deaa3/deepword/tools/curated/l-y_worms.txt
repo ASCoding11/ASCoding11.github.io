@@ -1,0 +1,44 @@
+list: y_worms
+# Name a kind of worm (or something people call a worm)
+
+[said]
+Earthworm
+Tapeworm
+Silkworm
+--- 3
+Inchworm
+Ringworm
+Mealworm
+Glowworm
+Bookworm
+Flatworm
+Roundworm
+--- 10
+Heartworm
+Red worm
+Nightcrawler
+Leech
+Gummy worm
+Tomato hornworm
+Pinworm
+Hookworm
+Tube worm
+Mongolian death worm
+Earworm
+Computer worm
+Bloodworm
+Slow worm
+Bobbit worm
+Maggot
+Sandworm
+Waxworm
+
+[gem]
+Christmas tree worm
+Velvet worm
+Bootlace worm
+Lugworm
+Arrow worm
+Giant Gippsland earthworm
+Hammerhead worm
+Army worm

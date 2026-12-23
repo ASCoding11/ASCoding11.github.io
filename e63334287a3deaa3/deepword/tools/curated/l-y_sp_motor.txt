@@ -1,0 +1,45 @@
+list: y_sp_motor
+# Name a motorsport
+
+[said]
+NASCAR
+Formula 1
+motocross
+--- 3
+drag racing
+go-karting
+IndyCar
+monster trucks
+dirt biking
+rally
+drifting
+--- 10
+MotoGP
+demolition derby
+stock car racing
+supercross
+powerboat racing
+snowmobile racing
+Formula E
+street racing
+Le Mans
+jet ski racing
+dune buggy racing
+ATV racing
+superbike racing
+truck racing
+off-road racing
+sprint car racing
+touring car racing
+tractor pulling
+speedway
+rallycross
+--- 30
+
+[gem]
+autocross
+hillclimbing
+sidecar racing
+lawn mower racing
+ice speedway
+swamp buggy racing

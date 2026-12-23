@@ -1,0 +1,46 @@
+list: y_w_rhstore
+# Name a word that rhymes with STORE
+
+[said]
+More
+Door
+Four
+--- 3
+Floor
+Shore
+Score
+Snore
+Core
+Tore
+Pour
+--- 10
+Your
+War
+Roar
+Boar
+Sore
+Dinosaur
+Chore
+Before
+Explore
+Ignore
+Oar
+Gore
+Lore
+Adore
+Outdoor
+Seashore
+Galore
+Anymore
+Indoor
+Evermore
+--- 30
+
+[gem]
+Carnivore
+Troubadour
+Folklore
+Matador
+Sycamore
+Hellebore
+Albacore

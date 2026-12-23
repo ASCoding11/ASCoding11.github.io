@@ -1,0 +1,47 @@
+list: y_sc_inherit
+# Name something you can inherit from your parents or grandparents
+
+[said]
+eye color
+hair color
+height
+--- 3
+skin color
+nose
+freckles
+money
+curly hair
+dimples
+house
+--- 10
+baldness
+face
+car
+smile
+blood type
+feet
+ears
+allergies
+personality
+jewelry
+intelligence
+last name
+diseases
+genes
+land
+bad eyesight
+attached earlobes
+weight
+teeth
+hands
+--- 30
+
+[gem]
+tongue rolling
+widow's peak
+cleft chin
+hitchhiker's thumb
+left-handedness
+perfect pitch
+sickle cell anemia
+diabetes

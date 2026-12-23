@@ -1,0 +1,7 @@
+prompt: 1812 | Name a word that starts with NON (like NONSENSE)
+
+[gem]
+nonchalant
+nonagon
+nonplussed
+nonrefundable

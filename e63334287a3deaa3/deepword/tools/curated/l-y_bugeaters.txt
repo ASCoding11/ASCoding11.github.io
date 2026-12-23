@@ -1,0 +1,47 @@
+list: y_bugeaters
+# Name an animal that eats bugs
+
+[said]
+Frog
+Bird
+Lizard
+--- 3
+Spider
+Anteater
+Bat
+Toad
+Chicken
+Chameleon
+Gecko
+--- 10
+Bear
+Snake
+Praying mantis
+Monkey
+Hedgehog
+Mole
+Armadillo
+Aardvark
+Mouse
+Fish
+Skunk
+Shrew
+Dragonfly
+Duck
+Meerkat
+Robin
+Bearded dragon
+Woodpecker
+Raccoon
+Opossum
+--- 30
+
+[gem]
+Pangolin
+Numbat
+Aardwolf
+Bat-eared fox
+Bee-eater
+Echidna
+Aye-aye
+Tarsier

@@ -1,0 +1,47 @@
+list: y_cookiebrand
+# Name a brand of cookies or packaged sweets
+
+[said]
+oreo
+chips ahoy
+little debbie
+--- 3
+hostess
+nabisco
+keebler
+famous amos
+pepperidge farm
+nutter butter
+girl scout cookies
+--- 10
+milano
+toll house
+pillsbury
+twinkies
+crumbl
+mrs. fields
+tate's
+teddy grahams
+nilla
+fig newtons
+animal crackers
+entenmann's
+grandma's
+rice krispies treats
+lofthouse
+insomnia
+pop-tarts
+fudge stripes
+e.l. fudge
+great value
+--- 30
+
+[gem]
+voortman
+biscoff
+tastykake
+walkers
+loacker
+archway
+pirouline
+stella d'oro

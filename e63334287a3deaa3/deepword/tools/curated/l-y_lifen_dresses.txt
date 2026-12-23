@@ -1,0 +1,54 @@
+list: y_lifen_dresses
+# Name a kind of dress or skirt (like a sundress)
+
+[said]
+Sundress
+Mini skirt
+Prom dress
+--- 3
+Wedding dress
+Maxi dress
+Ball gown
+Pencil skirt
+Tutu
+Mini dress
+Cocktail dress
+--- 10
+Pleated skirt
+Long skirt
+Tennis skirt
+Short dress
+Long dress
+Maxi skirt
+Jean skirt
+Party dress
+Midi dress
+Bodycon
+Skort
+Evening gown
+Flowy skirt
+Midi skirt
+Fancy dress
+Kilt
+Ruffle skirt
+Poodle skirt
+Hoop skirt
+Homecoming dress
+--- 30
+
+[lure]
+Bridesmaid dress
+Princess dress
+Quinceañera dress
+A-line skirt
+Slip dress
+
+[gem]
+Sari
+Kimono
+Sarong
+Cheongsam
+Wrap dress
+Hanbok
+Pinafore
+Flapper dress

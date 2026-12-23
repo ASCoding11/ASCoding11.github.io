@@ -1,0 +1,47 @@
+list: y_g_hotel
+# Name a famous hotel or resort
+
+[said]
+Plaza Hotel
+Hilton
+Marriott
+--- 3
+Ritz
+Waldorf Astoria
+Burj Al Arab
+Bellagio
+Atlantis
+Four Seasons
+Caesars Palace
+--- 10
+Marina Bay Sands
+Chelsea Hotel
+Stanley Hotel
+Beverly Hills Hotel
+Great Wolf Lodge
+Grand Floridian
+Contemporary Resort
+Polynesian Resort
+Trump Tower
+Venetian
+MGM Grand
+Luxor
+The Savoy
+Taj Mahal Palace
+Fontainebleau
+Hotel California
+Chateau Marmont
+St. Regis
+Raffles
+Grand Hotel
+--- 30
+
+[gem]
+Icehotel
+Hotel del Coronado
+Chateau Frontenac
+Mount Washington Hotel
+Timberline Lodge
+The Greenbrier
+Giraffe Manor
+Pera Palace

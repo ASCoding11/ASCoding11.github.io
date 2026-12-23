@@ -1,0 +1,45 @@
+list: y_pk_elec
+# Name an Electric-type, Psychic-type or Ghost-type Pokémon
+
+[said]
+Pikachu
+Raichu
+Mewtwo
+--- 3
+Gengar
+Mew
+Jolteon
+Gastly
+Haunter
+Zapdos
+Mimikyu
+--- 10
+Pichu
+Alakazam
+Voltorb
+Electrode
+Magnemite
+Abra
+Lugia
+Drowzee
+Espeon
+Gardevoir
+Electabuzz
+Slowpoke
+Hypno
+Kadabra
+Ampharos
+Luxray
+Misdreavus
+Giratina
+Mareep
+Shinx
+--- 30
+
+[gem]
+Dedenne
+Drifloon
+Wobbuffet
+Yamper
+Sableye
+Pawmi

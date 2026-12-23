@@ -1,0 +1,44 @@
+list: y_sc_waterplants
+# Name a plant that lives in or beside water
+
+[said]
+lily pad
+seaweed
+algae
+--- 3
+kelp
+lotus
+cattail
+coral
+moss
+reeds
+seagrass
+--- 10
+mangrove
+duckweed
+rice
+willow
+water hyacinth
+bald cypress
+bamboo
+grass
+palm tree
+cranberry
+hydrilla
+iris
+fern
+marsh marigold
+sargassum
+papyrus
+sea kelp
+watercress
+
+[gem]
+eelgrass
+bladderwort
+giant Amazon water lily
+skunk cabbage
+pickerelweed
+horsetail
+bull kelp
+pitcher plant

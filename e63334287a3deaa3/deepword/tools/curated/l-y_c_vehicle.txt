@@ -1,0 +1,43 @@
+list: y_c_vehicle
+# Name a famous ship, spaceship, car or vehicle from a movie, book, show or game
+
+[said]
+Millennium Falcon
+Batmobile
+Lightning McQueen
+--- 3
+TARDIS
+The Mystery Machine
+The Black Pearl
+X-wing
+Optimus Prime
+DeLorean
+Starship Enterprise
+--- 10
+Death Star
+Bumblebee
+Mater
+Magic School Bus
+Herbie
+Hogwarts Express
+TIE Fighter
+Thomas the Tank Engine
+Polar Express
+Ecto-1
+Star Destroyer
+Pirate ship
+Chitty Chitty Bang Bang
+Flying Dutchman
+Knight Bus
+Nautilus
+Santa's sleigh
+Flintstones car
+Razor Crest
+
+[gem]
+The Yellow Submarine
+KITT
+Theodore Tugboat
+Argo
+Catbus
+Little Engine That Could

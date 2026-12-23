@@ -1,0 +1,39 @@
+prompt: 2679 | Name a sport with BALL in its name
+
+[said]
+basketball
+football
+baseball
+--- 3
+volleyball
+softball
+handball
+dodgeball
+netball
+kickball
+pickleball
+--- 10
+racquetball
+paintball
+tetherball
+spikeball
+tee ball
+wiffle ball
+beach volleyball
+flag football
+wheelchair basketball
+goalball
+stickball
+floorball
+korfball
+paddleball
+wallball
+gaga ball
+sitting volleyball
+table football
+
+[gem]
+teqball
+tchoukball
+fistball
+wallyball

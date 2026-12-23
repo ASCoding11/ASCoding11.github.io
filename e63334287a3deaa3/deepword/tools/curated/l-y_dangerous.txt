@@ -1,0 +1,47 @@
+list: y_dangerous
+# Name an animal that is dangerous to people
+
+[said]
+Lion
+Shark
+Bear
+--- 3
+Tiger
+Snake
+Crocodile
+Wolf
+Hippo
+Spider
+Mosquito
+--- 10
+Polar bear
+Scorpion
+Jellyfish
+Cobra
+Elephant
+Rattlesnake
+Rhino
+Dog
+Human
+Black mamba
+Gorilla
+Bull
+Leopard
+Jaguar
+Mountain lion
+Moose
+Komodo dragon
+Hornet
+Stingray
+Bee
+--- 30
+
+[gem]
+Cassowary
+Cape buffalo
+Cone snail
+Poison dart frog
+Tsetse fly
+Blue-ringed octopus
+Stonefish
+Saltwater crocodile

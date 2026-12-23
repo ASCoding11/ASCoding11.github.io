@@ -38,21 +38,22 @@
         () => go([{ role: 'torpedo', kind: 'torpedo', n: 3, a: -2.4, alt: 500 }, { role: 'dive', kind: 'dive', n: 3, a: 0.6, alt: 2500 }], 4, 'Two groups: torpedoes from the south-east, dive bombers from the north-west!')
       ];
       function go(groups, esc, call) {
-        const tag = 'w' + wave;
-        groups.forEach((g, gi) => { const p = at(g.a, 12500, g.alt); U.raid({ pos: p, dir: cv.pos.clone().sub(p).setY(0).normalize(), count: g.n, kind: g.kind, role: g.role, alt: g.alt, target: cv, tag, escort: gi === 0 ? esc : 1, escortTag: tag, wave }); });
+        const tag = 'w' + wave, R = U.newRaid();
+        groups.forEach((g, gi) => { const p = at(g.a, 12500, g.alt); U.raid({ pos: p, dir: cv.pos.clone().sub(p).setY(0).normalize(), count: g.n, kind: g.kind, role: g.role, alt: g.alt, target: cv, tag, escort: gi === 0 ? esc : 1, escortTag: tag, wave, raid: R }); });
         M.say('Resolute', call);
-        const left = () => U.byTag(tag).filter(b => b.alive && b.role !== 'fighter' && b.st !== 'egress').length;
-        M.obj('wave' + wave, 'Stop attack ' + (wave + 1) + ' of 3', { count: () => !left() && IW.combat.torps.length ? 'torpedoes running' : left() + (left() === 1 ? ' bomber' : ' bombers'), marker: () => U.byTag(tag).filter(e => e.alive && e.role !== 'fighter' && e.st !== 'egress') });
-        M.when(() => left() === 0 && IW.combat.torps.length === 0, () => {
-          M.done('wave' + wave); wave++;
+        const left = () => R.coming().length;
+        M.obj('wave' + wave, 'Stop attack ' + (wave + 1) + ' of 3', { count: () => !left() && R.falling() ? (IW.combat.torps.length ? 'torpedoes running' : 'bombs falling') : left() + (left() === 1 ? ' bomber' : ' bombers'), marker: R.coming });
+        M.when(() => !left() && !R.falling(), () => {
+          const held = R.stopped(); R.end();
+          if (held) M.done('wave' + wave); else { M.lose('wave' + wave); M.flags['through' + wave] = 1; } wave++;
           if (wave >= 3) { M.say('Resolute', 'That\'s the last of them. All aircraft, come aboard.'); M.obj('land', 'Land on the Resolute', { marker: () => cv.toWorld(0, cv.deckY + 20, -60) }); M.when(() => P.state === 'rearm', () => { M.done('land'); M.after(2, () => M.complete()); }); return; }
-          M.checkpoint(wave, { carrierHp: cv.hp });
-          M.say('Resolute', 'Attack beaten off. Radar shows more forming. Rearm if you need to.');
+          if (held || R.fought) M.checkpoint(wave, { carrierHp: cv.hp });      // (no place to begin again from: a ship bombed while you were elsewhere)
+          M.say('Resolute', held ? 'Attack beaten off. Radar shows more forming. Rearm if you need to.' : 'They got through and hit us, but we are still afloat. More are forming.');
           M.after(22, WAVES[wave]);
         });
       }
       if (cp === 0) { M.launch(G.deck); M.wingmen(2); M.obj('takeoff', 'Launch', {}); M.say('Resolute', 'Launch all fighters! Bogeys on radar to the east.'); M.when(() => !P.grounded && P.pos.y > 50, () => M.done('takeoff')); M.after(4, WAVES[0]); }
-      else { M.airStart(cv.toWorld(0, 800, 1500), cv.dir.clone(), 125); M.wingmen(2); for (let i = 0; i < cp; i++) { M.obj('wave' + i, 'Stop attack ' + (i + 1) + ' of 3', {}); M.done('wave' + i); } M.after(10, WAVES[cp]); }
+      else { M.airStart(cv.toWorld(0, 800, 1500), cv.dir.clone(), 125); M.wingmen(2); for (let i = 0; i < cp; i++) { M.obj('wave' + i, 'Stop attack ' + (i + 1) + ' of 3', {}); M[M.flags['through' + i] ? 'lose' : 'done']('wave' + i); } M.after(10, WAVES[cp]); }
       M.obj('cv', 'Keep the Resolute afloat', { count: () => Math.max(0, Math.round(cv.hp / cv.maxHp * 100)) + '%', marker: null });
       M.when(() => !cv.alive, () => M.fail('The Resolute was sunk.'));
     }

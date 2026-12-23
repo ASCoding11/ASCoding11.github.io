@@ -1,0 +1,45 @@
+list: y_sp_ath_latin
+# Name an athlete from Mexico, Brazil, Argentina or another Latin American country who is not a soccer player
+
+[said]
+Canelo Álvarez
+Manu Ginobili
+Ayrton Senna
+--- 3
+Checo Pérez
+Rebeca Andrade
+Franco Colapinto
+Juan Martín del Potro
+Ronald Acuña Jr
+Miguel Cabrera
+Jose Altuve
+--- 10
+Fernando Valenzuela
+Julio César Chávez
+Mariano Rivera
+Gustavo Kuerten
+Anderson Silva
+Rayssa Leal
+Gabriel Medina
+Felipe Massa
+Leandro Barbosa
+Nenê
+Juan Manuel Fangio
+Juan Pablo Montoya
+Luis Scola
+Lorena Ochoa
+Oscar Schmidt
+Egan Bernal
+Alex Pereira
+Charles Oliveira
+Gabriel Bortoleto
+
+[gem]
+Emerson Fittipaldi
+Nelson Piquet
+María Lorena Ramírez
+Guillermo Vilas
+Gabriela Sabatini
+Yulimar Rojas
+Hélio Castroneves
+Nairo Quintana

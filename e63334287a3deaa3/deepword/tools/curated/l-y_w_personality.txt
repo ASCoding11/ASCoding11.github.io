@@ -1,0 +1,47 @@
+list: y_w_personality
+# Name a word that describes a person's personality (like KIND)
+
+[said]
+Nice
+Funny
+Smart
+--- 3
+Mean
+Shy
+Friendly
+Outgoing
+Happy
+Caring
+Honest
+--- 10
+Brave
+Creative
+Loyal
+Generous
+Lazy
+Confident
+Loud
+Quiet
+Sweet
+Energetic
+Helpful
+Bossy
+Silly
+Respectful
+Introverted
+Polite
+Trustworthy
+Selfish
+Optimistic
+Grumpy
+--- 30
+
+[gem]
+Gregarious
+Magnanimous
+Meticulous
+Whimsical
+Empathetic
+Gullible
+Stoic
+Conscientious

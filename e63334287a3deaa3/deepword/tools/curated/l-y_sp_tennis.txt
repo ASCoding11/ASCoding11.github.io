@@ -1,0 +1,42 @@
+list: y_sp_tennis
+# Name a famous tennis player
+
+[said]
+Serena Williams
+Roger Federer
+Rafael Nadal
+--- 3
+Novak Djokovic
+Venus Williams
+Coco Gauff
+Naomi Osaka
+Carlos Alcaraz
+Maria Sharapova
+Andy Murray
+--- 10
+Jannik Sinner
+John McEnroe
+Billie Jean King
+Andre Agassi
+Pete Sampras
+Aryna Sabalenka
+Iga Swiatek
+Emma Raducanu
+Steffi Graf
+Martina Navratilova
+Bjorn Borg
+Arthur Ashe
+Taylor Fritz
+Frances Tiafoe
+Daniil Medvedev
+Ben Shelton
+Madison Keys
+Anna Kournikova
+
+[gem]
+Althea Gibson
+Evonne Goolagong
+Rod Laver
+Yannick Noah
+Gustavo Kuerten
+Kei Nishikori

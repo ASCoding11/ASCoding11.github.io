@@ -1,0 +1,40 @@
+list: y_g_rockplaces
+# Name a place with ROCK, STONE or SAND somewhere in its name (like Little Rock)
+
+[said]
+Little Rock
+Yellowstone
+Stonehenge
+--- 3
+Rocky Mountains
+Round Rock
+Castle Rock
+Rockville
+Rockford
+Boulder
+Sandusky
+--- 10
+Stone Mountain
+Plymouth Rock
+Rock Hill
+Rock Springs
+Rock Island
+Ayers Rock
+White Sands
+Sandy Springs
+Rockland
+Rockaway Beach
+Rock of Gibraltar
+Sandy Hook
+Sandy
+Rockport
+Maidstone
+Slippery Rock
+
+[gem]
+Sandringham
+Great Sand Dunes
+Gladstone
+Standing Rock
+Stony Brook
+Folkestone

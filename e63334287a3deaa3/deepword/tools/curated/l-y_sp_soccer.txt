@@ -1,0 +1,45 @@
+list: y_sp_soccer
+# Name a famous soccer player
+
+[said]
+Lionel Messi
+Cristiano Ronaldo
+Neymar
+--- 3
+Kylian Mbappé
+Pelé
+Erling Haaland
+David Beckham
+Diego Maradona
+Lamine Yamal
+Mohamed Salah
+--- 10
+Harry Kane
+Vinícius Júnior
+Christian Pulisic
+Jude Bellingham
+Ronaldinho
+Zlatan Ibrahimović
+Luka Modrić
+Kevin De Bruyne
+Alex Morgan
+Zinedine Zidane
+Luis Suárez
+Antoine Griezmann
+Son Heung-min
+Megan Rapinoe
+Wayne Rooney
+Paul Pogba
+Ousmane Dembélé
+Karim Benzema
+Robert Lewandowski
+Thierry Henry
+--- 30
+
+[gem]
+Eusébio
+Ferenc Puskás
+Jairzinho
+Garrincha
+Jay-Jay Okocha
+Lev Yashin

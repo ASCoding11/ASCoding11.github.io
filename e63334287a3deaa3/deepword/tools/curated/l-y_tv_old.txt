@@ -1,0 +1,43 @@
+list: y_tv_old
+# Name a TV show from before 1990
+
+[said]
+The Simpsons
+Full House
+I Love Lucy
+--- 3
+Star Trek
+The Brady Bunch
+Scooby-Doo, Where Are You!
+Sesame Street
+The Flintstones
+Batman
+Gilligan's Island
+--- 10
+Happy Days
+Saturday Night Live
+The Jetsons
+Cheers
+Bewitched
+Little House on the Prairie
+M*A*S*H
+The Golden Girls
+The Addams Family
+The A-Team
+Doctor Who
+Knight Rider
+The Smurfs
+Seinfeld
+Teenage Mutant Ninja Turtles
+The Andy Griffith Show
+The Muppet Show
+Looney Tunes
+Family Matters
+
+[gem]
+Mister Ed
+Lassie
+The Partridge Family
+ALF
+Punky Brewster
+The Twilight Zone
