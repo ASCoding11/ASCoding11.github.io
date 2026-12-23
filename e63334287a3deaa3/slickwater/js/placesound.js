@@ -22,7 +22,7 @@
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function dist(x, z, a, b) { return Math.sqrt((a - x) * (a - x) + (b - z) * (b - z)); }
   // is it there to be played? If not, ask for its pack: the first time something is near, it comes a few seconds later
-  function ready(name) { var k = PACK[name] || 'town'; want[k] = 90; if (A.has(name)) return true; if (!busy[k]) { busy[k] = 1; A.load([k]).then(function () { busy[k] = 0; }); } return false; }
+  S.ready = function (n) { return ready(n); }; function ready(name) { var k = PACK[name] || 'town'; want[k] = 90; if (A.has(name)) return true; if (!busy[k]) { busy[k] = 1; A.load([k]).then(function () { busy[k] = 0; }); } return false; }
   function once(name, x, y, z, o) {
     if (!ready(name)) return null; _p.x = x; _p.y = y; _p.z = z; o.pos = _p; o.bus = 'amb'; o.far = o.far || 900; if (o.wall == null) o.wall = false; if (o.prio == null) o.prio = 0; if (o.rev == null) o.rev = 0.4; o.gain = (o.gain || 1) * inside; var v = A.play(name, o); if (v) { S.played++; S.last = name; } return v;
   }

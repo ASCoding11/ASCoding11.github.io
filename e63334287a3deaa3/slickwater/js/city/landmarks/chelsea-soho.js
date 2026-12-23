@@ -60,10 +60,13 @@
     sides(r, function (s, n, l, i) {
       var o = front(r, s, n, l, i), c = 'i' + o.c + 'P', j, b, u, y, p; V.iron(k, r[5] === 'i' ? o : street(o), true);
       if (r[5] === 'm' && o.st > 1) {
-        var bw = (l - 0.84) / n, ww = bw * 0.5, tr = /marble|lime|white|paint/.test(o.wall) ? 'sh' + o.wall + 'P' : o.wall === 'brown' || hash(r[0]) % 3 === 0 ? 'shBrownT' : 'shStone', arch = o.head === 'a', many = all > 60, big = all > 95;
+        var bw = (l - 0.84) / n, ww = bw * 0.5, tr = /marble|lime|white|paint/.test(o.wall) ? 'sh' + o.wall + 'P' : o.wall === 'brown' || hash(r[0]) % 3 === 0 ? 'shBrownT' : 'shStone', arch = o.head === 'a', many = all > 60 && !(x.fine && !i), big = all > 95;
         for (j = 0; j < o.st - 1; j++) for (b = 0; b < n; b++) {
           u = 0.42 + (b + 0.5) * bw; y = o.g + j * o.f; if (big) { if (!arch) k.quad([u - ww / 2 - 0.14, y + o.f * 0.8, 0.09], [u + ww / 2 + 0.14, y + o.f * 0.8, 0.09], [u + ww / 2 + 0.14, y + o.f * 0.875, 0.09], [u - ww / 2 - 0.14, y + o.f * 0.875, 0.09], tr, P0); continue; } V.slab(k, u - ww / 2 - 0.13, u + ww / 2 + 0.13, y + o.f * 0.17, y + o.f * 0.2, 0.17, tr, { top: true });
-          if (arch) { if (!many) V.ring(k, u, y + o.f * 0.85 - ww / 2, ww, 0.17, 0.12, tr, { key: true, n: 6, inner: false }); }
+          if (arch) { if (!many) V.ring(k, u, y + o.f * 0.85 - ww / 2, ww, 0.17, 0.12, tr, { key: true, n: 6, inner: false });
+            if (x.fine && !i) { p = y + o.f * 0.91; V.run(k, u - ww / 2 - 0.42, u + ww / 2 + 0.42, p, [[0.2, 0], [0.42, 0.1], [0.42, 0.22], [0, 0.26]], tr); [-1, 1].forEach(function (q) { var a = u + q * (ww / 2 + 0.26); V.slab(k, a - 0.1, a + 0.1, p - 0.55, p, 0.3, tr, { under: true, top: false }); V.slab(k, a - 0.1, a + 0.1, p - 0.75, p - 0.55, 0.16, tr, { under: true, top: false }); }); }   // a slab on two brackets over each window
+            if (x.fine && !i && !j && b === n / 2) { p = o.g + 0.36; var a0 = u - bw * 1.45, a1 = u + bw * 0.45, q; V.slab(k, a0, a1, p, p + 0.14, 0.8, tr, { under: true }); V.slab(k, a0, a1, p + 0.72, p + 0.86, 0.8, tr, { under: true, z0: 0.55 }); for (q = 0; q < 15; q++) k.lathe(a0 + 0.35 + (a1 - a0 - 0.7) * q / 14, 0.67, [[0.05, p + 0.14], [0.09, p + 0.32], [0.04, p + 0.6], [0.06, p + 0.72]], 5, tr); [a0 + 0.14, a1 - 0.14].forEach(function (e) { V.slab(k, e - 0.15, e + 0.15, p + 0.14, p + 0.9, 0.84, tr, { z0: 0.5 }); k.lathe(e, 0.67, [[0.13, p + 0.9], [0.06, p + 1.02], [0.2, p + 1.3], [0.17, p + 1.44], [0.05, p + 1.54], [0, p + 1.66]], 7, tr); }); }   // the balustrade under the middle windows of the second floor, an urn at either end
+          }
           else { V.slab(k, u - ww / 2 - 0.14, u + ww / 2 + 0.14, y + o.f * 0.8, y + o.f * 0.875, o.head === 's' ? 0.13 : 0.09, tr, { under: true }); if (o.head === 's' && !many) k.poly([[u - ww / 2 - 0.2, y + o.f * 0.875, 0.2], [u + ww / 2 + 0.2, y + o.f * 0.875, 0.2], [u + ww * 0.3, y + o.f * 0.905, 0.2], [u, y + o.f * 0.92, 0.2], [u - ww * 0.3, y + o.f * 0.905, 0.2]], tr, { n: [0, 0, 1] }); }
         }
         if (x.q) for (y = o.g + 0.3; y < o.top - 0.6; y += 0.9) [0, l - 0.5].forEach(function (a) { V.slab(k, a, a + 0.5, y, y + 0.55, 0.08, tr); });
@@ -79,6 +82,8 @@
     }); k.at();
   }
   function loft(r) { return r.loft || (r.loft = [r[0], r[1], r[2], r[3], r[4], r[6], r[7], r[8], r[9].filter(function (v, i) { return i % 2 === 0; }), r[11]]); }
+  // what the report tells of one house and the list has no word for
+  var LOOK = { '443-445 Broadway': { p: 'cream', fine: 1, esc: 0 } }; V.SOHO.forEach(function (G) { G.forEach(function (r) { if (LOOK[r[0]]) Object.assign(r[10], LOOK[r[0]]); }); });
   V.SOHO.forEach(function (G, gi) {
     G.forEach(function (r) { if (r[5] === 'l') V.loft.fronts(loft(r)).forEach(function (o) { o.r = r; o.G = G; V.GRAND.push(o); }); else sides(r, function (s, n, l, i) { var o = front(r, s, n, l, i); if (l > 2.6) V.GRAND.push({ a: o.a, b: o.b, H: o.H, g: o.g, n: n, c: o.c, d: o.d, r: r, G: G }); }); });   // (the shops between the columns: shopfront.js)
     L.add('soho' + gi, { local: true, rows: G, x: G[0][1], z: G[0][2], near: 90, high: 18, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }), shell: function (k) { G.forEach(function (r) { shell(k, r); }); }, detail: G.map(function (r) { return function (k) { detail(k, r); }; }) });

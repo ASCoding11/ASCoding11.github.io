@@ -84,6 +84,8 @@
     var off = w ? follow(w, at.x, at.z) : 0; offT = w && off > (car ? 26 : 45) ? offT + dt : 0;
     var moved = w && Math.hypot(w.to.x - g.x, w.to.z - g.z) > 14;
     if (askT <= 0 && (!w || moved || offT > 0.5 || (car !== wasCar && w.foot === car))) { askT = moved ? 1.6 : 2.2; offT = 0; idx = 0; drawn = -1; S.way = w = S.find(at.x, at.z, g.x, g.z, !car, at.y, g.st == null ? g.y : g.st); if (w) follow(w, at.x, at.z); }
+    // on a lot or a yard with the goal in sight: the road is the long way round, and "turn back" would be wrong; the mark itself shows the way
+    if (w && car && far < 110 && follow(w, at.x, at.z) > 14) { drop(); w = null; }
     wasCar = car; if (!w) { S.left = far; S.next = null; return; }
     S.left = Math.max(far * 0.98, w.L - S.at + Math.hypot(w.P[w.P.length - 2] - g.x, w.P[w.P.length - 1] - g.z)); S.next = null;
     for (var i = 0; i < w.turns.length; i++) if (w.turns[i].s > S.at - 7) { S.next = w.turns[i]; S.next.d = Math.max(0, S.next.s - S.at); break; }

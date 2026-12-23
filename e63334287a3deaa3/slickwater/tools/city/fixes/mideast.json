@@ -6,5 +6,7 @@
  {"name":"800 2 Av (an office house of 1957, pale stone and bands of windows)","at":[1450.390625,191.578125],"form":"ribbon","mat":"limestone","trim":0},
  {"name":"The Presbyterian church at 5 Av and W 55 St (brownstone, not yellow)","at":[533.484375,-826.140625],"mat":"brownstone"},
  {"name":"243 Lexington Av (a house of brick and limestone, 17 floors, drawn as a church)","at":[1078.046875,852.84375],"form":"prewar","mat":"red","floors":17,"ground":5.5,"trim":1},
- {"name":"Church at 59 Park Av (limestone, 1950s Romanesque)","at":[936.71875,580.921875],"mat":"limestone"}
+ {"name":"Church at 59 Park Av (limestone, 1950s Romanesque)","at":[936.71875,580.921875],"mat":"limestone"},
+ {"name":"E 54 St, north side, behind the white corner house at 1 Av (dark red-brown brick, street photo 2015; it came out orange)","at":[1723.5,-898.96875],"mat":"brownred"},
+ {"name":"E 56 St side of the block north of E 55 St, behind the white tower at 1 Av (brown brick, street photo 2015; it came out orange)","at":[1728.875,-996.015625],"mat":"brown"}
 ]

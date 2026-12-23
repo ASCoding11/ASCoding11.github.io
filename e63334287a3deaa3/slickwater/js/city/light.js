@@ -57,9 +57,9 @@
     'vec3 cityMirror(vec3 p, vec3 r, float lod){ mirrorFar = 1e4;',
     '  vec3 sky = skyAt(vec3(r.x, max(r.y, 0.015), r.z), lod); sky = mix(sky, hazeAt(r), exp(-max(r.y, 0.0) * 14.0) * 0.85);',
     '  if (uCity.w < 0.5) return sky; if (cityOut(p.xz)) return r.y < 0.0 ? mix(sky, uSkyC * 0.055, 1.0 - exp(r.y * 60.0)) : sky;',
-    '  float hit = 0.0, t = 9.0, near = 1.0; vec3 q = p; float l = -log2(uCity2.x);',
+    '  float hit = 0.0, t = 9.0, near = 1.0; vec3 q = p, d = r / max(length(r.xz), 0.3); float l = -log2(uCity2.x);',   // (d: the steps go by the distance over the ground, the same for a ray that climbs, or towers hang down from the sky in the glass)
     '  for (int i = 0; i < MIRROR_N; i++) {',   // (a rough mirror, lod above 0, blurs what stands there: a hard edge would show the heights' contour lines)   // (where the picture says 0 there is open ground or a river, not a wall)
-    '    vec3 s = p + r * t; float h = textureLod(tCityH, s.xz * uCity.z, max(0.0, log2(t * 0.09 * (1.0 + lod * MIRROR_E)) + l)).r, k = smoothstep(-0.5, 0.5 + lod * 4.0 * MIRROR_E, (h - s.y) / (1.0 + t * 0.045)) * smoothstep(0.6, 2.4, h);',
+    '    vec3 s = p + d * t; float h = textureLod(tCityH, s.xz * uCity.z, max(0.0, log2(t * 0.09 * (1.0 + lod * MIRROR_E)) + l)).r, k = smoothstep(-0.5, 0.5 + lod * 4.0 * MIRROR_E, (h - s.y) / (1.0 + t * 0.045)) * smoothstep(0.6, 2.4, h);',
     '    if (k > hit) { q = mix(s, q, hit); near = 1.0 - t / 700.0; hit = k; } t *= MIRROR_K;',
     '  }',
     '  if (hit > 0.5) mirrorFar = length(q - p);',
