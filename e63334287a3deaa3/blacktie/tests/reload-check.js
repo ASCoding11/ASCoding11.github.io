@@ -28,12 +28,12 @@ run({
           const d = gun(id, d0(D, left)), full = d.mag, was = rounds(); if (was[0] >= full) continue; n++;
           t.move(0, 1); tap('reload'); if (!P.reload) { say(id, u, 'did not start'); continue; }
           const all = d.rtype === 'shell' ? d.reload * Math.min(3, full - was[0]) : d.reload; t.step(Math.round(all * u * 60)); const mid = rounds(), k = id + ' at ' + u + ', ' + left + ' in it: '; if (mid[0] > was[0]) shells++;
-          if (d.rtype !== 'shell' && mid.join() !== was.join()) say(k, 'rounds before the end', mid);
+          if (d.rtype !== 'shell') { const now = u < 0.62 ? was : [full, was[1] - full + was[0]]; if (mid.join() !== now.join()) say(k, u < 0.62 ? 'rounds before the magazine is in' : 'the magazine is in and the rounds are not', mid); }
           heard.length = 0; t.press('sprint', true); t.step(2);
           if (P.reload || !P.sprinting) say(k, 'still reloading'); if (rounds().join() !== mid.join()) say(k, 'rounds changed', mid, rounds());
           t.step(40); const a = P.actor, m = P.model.userData.mag;
-          if (a.reloadU !== -1 || a._we.reload > 0.02) say(k, 'hands still at it', a._we.reload); if (a.moveOf('shellLoad')) say(k, 'still pushing shells in');
-          if (m && (m.userData.out || !m.visible || m.position.length() > 1e-6)) say(k, 'magazine not in the gun'); const noise = heard.filter(s => s !== 'clink'); if (noise.length) say(k, 'sounds', noise); if (document.getElementById('wLoad').style.transform !== 'scaleX(0)') say(k, 'the HUD still counts', document.getElementById('wLoad').style.transform);   // (clink: the magazine already dropped, landing)
+          if (a.reloadU !== -1 || a._we.reload > 0.02) say(k, 'hands still at it', a._we.reload); const r = P.model.userData.rnd; if (r && r.visible) say(k, 'a round still in the hand');
+          if (m && (m.userData.out || m.visible !== (id !== 'hornet' || mid[0] > 0) || m.position.length() > 1e-6)) say(k, 'magazine not in the gun'); const noise = heard.filter(s => s !== 'clink' && s !== 'brass'); if (noise.length) say(k, 'sounds', noise); if (document.getElementById('wLoad').style.transform !== 'scaleX(0)') say(k, 'the HUD still counts', document.getElementById('wLoad').style.transform);   // (clink, brass: the magazine and the cases already dropped, landing. The launcher's rocket shows only while there is one)
           if (rounds().join() !== mid.join()) say(k, 'rounds changed later');
           // the sprint ends: an empty gun loads itself, one with rounds in it fires, and can be reloaded
           t.press('sprint', false); t.step(3);

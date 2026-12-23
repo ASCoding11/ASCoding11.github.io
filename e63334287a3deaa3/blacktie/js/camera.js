@@ -250,6 +250,17 @@
     if (sprint) { dist = M.lerp(dist, TU.sprintDist, 0.8); fov = M.lerp(fov, TU.sprintFov, 0.8); }
     if (cover && !p.aiming) { dist = TU.coverDist; if (p.cover.low) h -= 0.35; }
     if (p.stealth && !p.aiming) h -= 0.25;
+    // a fist fight is seen from further back and above, or your own back hides the man in front of you; with the look left
+    // alone the view swings round until he stands beside you in it rather than behind you
+    var br = C.brawl = M.damp(C.brawl || 0, RP.AI.squad.brawl && d.melee && !p.aiming && !p.vehicle && p.alive ? 1 : 0, 3.5, dt);
+    if (br > 0.01) {
+      dist = M.lerp(dist, TU.brawlDist, br); h = M.lerp(h, TU.brawlHeight, br); sh = M.lerp(sh, TU.brawlShoulder, br);
+      C._idleB = Math.abs(I.look.x) + Math.abs(I.look.y) > 1e-4 ? 0 : (C._idleB || 0) + dt;
+      if (p.foe && p.foe.alive && C._idleB > 0.7) {
+        var fo = M.wrap(C.yaw - Math.atan2(p.foe.pos.x - p.pos.x, p.foe.pos.z - p.pos.z)), fw = (fo < 0 ? -1 : 1) * M.clamp(Math.abs(fo), 0.38, 2);
+        C.yaw += M.clamp((fw - fo) * 1.6, -0.8, 0.8) * dt; C.pitch = M.damp(C.pitch, -0.14, 1.2, dt);
+      }
+    }
     if (p.state === 'ragdoll' || p.state === 'dead') { dist = 4; h = 0.8; }
     if (p.vehicle) {
       // chase view: further back and higher, wider with speed; swings in behind the car when the look is left alone
@@ -267,7 +278,8 @@
     C._gSh = sh * side; C._gD = dist;   // where the camera is heading (aimAt aims from there)
     C.dist = M.damp(C.dist, dist, 9, dt); C.fov = M.damp(C.fov, fov, 10, dt); C.shoulder = M.damp(C.shoulder, sh, 9, dt); C.h = M.damp(C.h, h, 8, dt);
     var cam = RP.R.camera;
-    var fwd = new T.Vector3(Math.sin(C.yaw) * Math.cos(C.pitch), Math.sin(C.pitch), Math.cos(C.yaw) * Math.cos(C.pitch));
+    var pit = C.pitch - 0.17 * br;   // (in a fist fight looking down on it a little more)
+    var fwd = new T.Vector3(Math.sin(C.yaw) * Math.cos(pit), Math.sin(pit), Math.cos(C.yaw) * Math.cos(pit));
     var right = new T.Vector3(-Math.cos(C.yaw), 0, Math.sin(C.yaw));
     var tgtPos = p.state === 'ragdoll' || p.state === 'dead' ? p.actor.pelvis(new T.Vector3()) : (p.rpos || p.pos);   // where the player is drawn this frame
     pivot.set(tgtPos.x, (p.state === 'ragdoll' || p.state === 'dead' ? tgtPos.y - 0.6 : tgtPos.y) + C.h, tgtPos.z);

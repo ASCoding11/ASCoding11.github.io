@@ -233,6 +233,7 @@
           var aim = RP.Cam.aimRay(), to = c.pos.clone().add(new T.Vector3(0, 1.2, 0)).sub(aim.o).normalize();
           if (to.dot(aim.dir) > 0.96) c.scare(p.pos, 3);
         }
+        if (AI.squad.brawl && p.alive && c.pos.distanceTo(p.pos) < 9) c.scare(p.pos, 2);   // (a fight: they get clear of it)
         RP.Combat.noises.forEach(function (n) { if ((n.kind === 'shot' || n.kind === 'explosion') && n.p.distanceTo(c.pos) < n.r * 0.7) c.scare(n.p, n.kind === 'explosion' ? 5 : 3); });
       }
       if (c.state === 'flee') {

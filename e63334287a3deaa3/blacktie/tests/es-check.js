@@ -10,7 +10,7 @@
 const { ok, page, run } = require('./lib'), fs = require('fs'), path = require('path'), JS = path.join(__dirname, '../js');
 // shown as they are in both languages: names, keys, units
 const SAME = ['Agent', 'Agent 00X', '00X', 'Back Room', 'EN', 'ES', 'Esc', 'Tab', 'Shift', 'Mouse', 'Start', 'W A S D', 'LT', 'RT', 'LB', 'RB', 'Normal', 'No', 'Radio', 'Rifles', 'km/h', 'Piazza Duomo, Amalfi', 'Spider', 'English', 'Español',
-  'Corsa 9', 'Bastion .44', 'Vespa SMG', 'Tern Carbine', 'Gale AR', 'Breaker Pump', 'Twinbore', 'Longreach', 'Mauler LMG', 'Thumper GL', 'Hornet RL', 'Lucciola', 'Brezza Spider', 'Porta della Marina', 'Villa Calcara', 'Language / Idioma'];
+  'Corsa 9', 'Bastion .44', 'Cicada SMG', 'Tern Carbine', 'Gale AR', 'Breaker Pump', 'Twinbore', 'Longreach', 'Mauler LMG', 'Thumper GL', 'Hornet RL', 'Lucciola', 'Brezza Spider', 'Porta della Marina', 'Villa Calcara', 'Language / Idioma'];
 const INIT = () => {
   // everything given to lang.js, and everything asked of it
   let L; window.__dict = {}; window.__asked = {};

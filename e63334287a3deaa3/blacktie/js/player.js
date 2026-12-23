@@ -31,6 +31,7 @@
     Object.keys(loadout || {}).forEach(function (id) { giveWeapon(p, id, loadout[id]); });
     giveWeapon(p, 'fists', 0);
     p.takeDamage = function (amt, info) { takeDamage(p, amt, info); };
+    p.ownGun = function (id) { return ownGun(p, id); };
     p.suppress = function (k) { p.suppressT = Math.max(p.suppressT || 0, k); };
     a.root.position.copy(p.pos); a.root.rotation.y = p.yaw;
     RP.G.player = p; RP.G.ents.push(p);
@@ -53,7 +54,7 @@
   // ------------------------------------------------------------------ equip / holster
   function equip(p, id, instant) {
     if (!p.inv[id] || WP.DEFS[id].cat === 'throw') return;
-    if (id === p.cur && !instant) return;
+    if (id === p.cur && !instant) { if (p.swap && !p.swap.drawn) { p.swap = null; p.actor.endMove(/^holster/); } return; }   // (changed your mind: it stays in the hand)
     if (p.reload) p.reload = null;
     if (!instant) { p.prevW = p.cur; p.swap = { to: id, t: 0, out: p.cur === 'fists' ? 0.05 : 0.24, inn: 0.32 * (WP.DEFS[id].aimTime ? 1 + WP.DEFS[id].aimTime : 1) }; if (p.cur !== 'fists') p.actor.move(stowMove(p.cur, false)); RP.Audio.mech('holster', p.pos); return; }
     setHeld(p, id);
@@ -65,10 +66,11 @@
     return (draw ? 'draw' : 'holster') + m;
   }
   P.stowMove = stowMove;
+  // a gun of the player's as it looks: its add-ons on, the Locker's finish on it
+  function ownGun(p, id) { var m = WP.dress(WP.model(id), p.inv[id] && p.inv[id].mods); if (RP.Locker) RP.Locker.gun(id, m); return m; }
   function setHeld(p, id) {
     p.cur = id;
-    var m = id === 'fists' ? null : WP.dress(WP.model(id), p.inv[id] && p.inv[id].mods);
-    if (RP.Locker) RP.Locker.gun(id, m);
+    var m = id === 'fists' ? null : ownGun(p, id);
     p.actor.hold(m); p.model = m;
     RP.emit('weapon', p);
   }
@@ -78,7 +80,7 @@
   // ------------------------------------------------------------------ helpers
   function camYaw() { return RP.Cam.yaw; }
   function fwdOf(y, out) { return (out || new T.Vector3()).set(Math.sin(y), 0, Math.cos(y)); }
-  var _v = new T.Vector3(), _v2 = new T.Vector3(), _g = {};
+  var _v = new T.Vector3(), _v2 = new T.Vector3(), _g = {}, _edge = {};
   function wishDir(out) {
     var I = RP.In, cy = camYaw(), fx = Math.sin(cy), fz = Math.cos(cy), rx = -Math.cos(cy), rz = Math.sin(cy);
     out.set(fx * I.move.y + rx * I.move.x, 0, fz * I.move.y + rz * I.move.x);
@@ -132,6 +134,7 @@
     if (I.down('sprint')) { if (I.pressed('sprint') && (I.lastDevice !== 'touch' || p.sprintOff > 0.25)) p.sprintNew = true; p.sprintOff = 0; }
     else { p.sprintNew = false; p.sprintOff = Math.min(9, (p.sprintOff == null ? 9 : p.sprintOff) + dt); }
     var d = def(p), busy = p.state !== 'move' && p.state !== 'cover' && p.state !== 'air';
+    if (d.melee && RP.AI.squad.brawl) p.guardT = Math.max(p.guardT, 0.4);   // somebody means to fight: he puts his hands up
     // ---- toggles
     if (I.pressed('stealth') && (p.state === 'move' || p.state === 'cover')) { p.stealth = !p.stealth; RP.emit('stealth', p.stealth); }
     if (I.pressed('prev') && !busy) equip(p, p.inv[p.prevW] ? p.prevW : 'fists');
@@ -161,7 +164,8 @@
     }
     // ---- weapons, melee, throwing (any state that allows the upper body)
     var upperFree = p.state === 'move' || p.state === 'cover' || (p.state === 'air' && !d.melee) || (p.state === 'drive' && !d.melee);
-    if (upperFree && !p.wheelOpen) { stepWeapon(p, dt); stepThrow(p, dt); }
+    if (upperFree && !p.wheelOpen) { if (!p.lob) stepWeapon(p, dt); else { p.fireHeld = false; p.tdTarget = null; } stepThrow(p, dt); }
+    else if (p.lob) dropThrow(p);
     if (p.melee) stepMelee(p, dt);
     // ---- health regen, stamina, noise, visibility
     var calm = !RP.AI.hunted(), upTo = TU.maxHealth * (calm ? 1 : TU.regenTo);
@@ -215,25 +219,31 @@
   function stepMove(p, dt) {
     var I = RP.In, d = def(p), wish = wishDir(_v), mag = Math.min(1, wish.length());
     if (mag > 0.01) wish.divideScalar(Math.max(mag, 1e-3));
-    var strafe = p.aiming || p.hipT > 0 || (d.melee && p.guardT > 0 && p.lockT);
+    // hand to hand: once blows have been struck he keeps his face to whoever is before him, and steps round him; running (sprint) or
+    // turning the view away from him ends it
+    var foe = p.foe = d.melee && p.guardT > 0 && !p.aiming && !p.stealth && !I.down('sprint') ? foeFor(p, 3.8, camYaw(), 1.1, p.foe) : null;
+    var strafe = p.aiming || p.hipT > 0 || !!p.lob || !!foe || !!p.melee;
     // sprint: stamina, not while aiming or reloading heavy, not in stealth (stealth + sprint = stealth jog)
-    var wantSprint = I.down('sprint') && mag > 0.3 && !p.aiming && p.stamina > 0.02 && !p.melee;
+    var wantSprint = I.down('sprint') && mag > 0.3 && !p.aiming && p.stamina > 0.02 && !p.melee && !p.lob;
     if (wantSprint && !p.stealth && p.reload && p.sprintNew) stopReload(p);   // starting to sprint stops a reload; one begun during a sprint slows it to a jog until it is done
     p.sprinting = wantSprint && !p.stealth && !p.reload;
     if (p.sprinting) p.stamina = Math.max(0, p.stamina - dt / TU.stamina);
     else p.stamina = Math.min(1, p.stamina + dt / TU.stamina * TU.staminaRegen);
     var target;
     if (p.stealth) target = (wantSprint ? TU.stealthJog : TU.stealthWalk) * (mag > 0.55 && !I.down('walk') ? 1 : 0.7);
-    else if (p.aiming) target = (I.down('walk') || mag < 0.55 ? TU.aimWalk : TU.aimJog);
+    else if (p.aiming || P.lobbing(p)) target = (I.down('walk') || mag < 0.55 ? TU.aimWalk : TU.aimJog);
     else if (p.sprinting) target = TU.sprint;
     else target = I.down('walk') || mag < 0.55 ? TU.walk : TU.jog;
     target *= (d.weight || 1) * mag;
     if (p.grade > 0.7) target *= M.clamp(1.35 - p.grade * 0.5, 0.55, 1);   // a steep climb (cliff steps, a scramble up a bank) is slower
+    if (foe) target = Math.min(target, 3);
     if (p.melee && p.melee.def && !p.melee.def.push) target *= 0.35;
     if (p.reload && p.reload.heavy) target = Math.min(target, TU.walk);
     // facing
     var face = p.yaw, turnR = TU.turnRate;
-    if (strafe) { face = camYaw(); turnR = 14; }
+    if (p.melee) { face = p.melee.face; turnR = p.melee.turn; }
+    else if (foe) { face = Math.atan2(foe.pos.x - p.pos.x, foe.pos.z - p.pos.z); turnR = 11; }
+    else if (strafe) { face = camYaw(); turnR = 14; }
     else if (mag > 0.05) {
       face = Math.atan2(wish.x, wish.z);
       if (p.sprinting) turnR = TU.sprintTurnRate;
@@ -256,6 +266,7 @@
     p.moveDir = Math.atan2(dir.x, dir.z) - p.yaw;
     var ox = p.pos.x, oz = p.pos.z;
     W.move(p.pos, dir.x * p.speed * dt, dir.z * p.speed * dt, p.radius, 1.7);
+    if (p.speed > 1 && W.edge(p.pos.x, p.pos.z, 2.5, _edge).k > 0.19 && dir.x * _edge.x + dir.z * _edge.z < -0.3) P.edge(p, 'Nothing for you out that way');
     bodyBlock(p);
     // walking into a wall: slow down (no running on the spot)
     var moved = Math.hypot(p.pos.x - ox, p.pos.z - oz) / dt;
@@ -264,10 +275,10 @@
     groundSnap(p, dt);
     // how steeply the ground rises just ahead (rise over run), smoothed so a kerb doesn't count
     p.grade = M.damp(p.grade || 0, mag > 0.05 ? (W.ground(p.pos.x + p.lastDir.x * 0.3, p.pos.z + p.lastDir.z * 0.3, p.pos.y + 0.05, TU.stepUp + 0.05).y - p.pos.y) / 0.3 : 0, 8, dt);
-    // Space: roll (aiming + direction), dodge (fist fight), vault / climb / jump
+    // Space: roll (aiming + direction), dodge (fist fight, not at a run), vault / climb / jump
     if (I.pressed('jump')) {
       if (p.aiming && mag > 0.3 && p.rollCd <= 0 && !d.melee) startRoll(p, wish);
-      else if ((d.melee) && (p.guardT > 0 || p.aiming) && p.dodgeCd <= 0) startDodge(p, mag > 0.3 ? wish : fwdOf(p.yaw + Math.PI));
+      else if (d.melee && !p.sprinting && (p.guardT > 0 || p.aiming || RP.AI.squad.brawl)) { if (p.dodgeCd <= 0) startDodge(p, mag > 0.3 ? wish : fwdOf(p.yaw + Math.PI)); }   // (at a run he is getting away: over the wall, not a step aside)
       else traverseOrJump(p, mag > 0.2 ? wish : fwdOf(p.yaw));
     }
     // Q: cover
@@ -366,14 +377,17 @@
     RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.2); RP.Audio.splash(p.pos, 0.7);
   }
   P.startSwim = startSwim;
+  // the end of the map, on land (an invisible line) or at sea (a current): said in a few words, not over and over
+  P.edge = function (p, text) { if (RP.G.time < (p.edgeT || 0)) return; p.edgeT = RP.G.time + 15; RP.emit('callout', text); };
   function stepSwim(p, dt) {
     var I = RP.In, wish = wishDir(_v), mag = Math.min(1, wish.length());
     if (mag > 0.01) wish.divideScalar(Math.max(mag, 1e-3));
     var target = (I.down('sprint') ? 2.7 : 1.7) * mag;
     p.speed = M.approach(p.speed, target, 2.2, dt);
     if (mag > 0.05) p.yaw = M.approachAngle(p.yaw, Math.atan2(wish.x, wish.z), 3.5, dt);
-    var dir = fwdOf(p.yaw, _v2), ox = p.pos.x, oz = p.pos.z;
-    W.move(p.pos, dir.x * p.speed * dt, dir.z * p.speed * dt, p.radius, 1.2, 0.1);
+    var dir = fwdOf(p.yaw, _v2), ox = p.pos.x, oz = p.pos.z, ed = W.edge(ox, oz, 26, _edge), ek = ed.k * 3;   // (far out a current carries a swimmer back)
+    W.move(p.pos, (dir.x * p.speed + ed.x * ek) * dt, (dir.z * p.speed + ed.z * ek) * dt, p.radius, 1.2, 0.1);
+    if (ek > 0.2 && mag > 0.2 && dir.x * ed.x + dir.z * ed.z < 0) P.edge(p, 'The current turns you back');
     p.vel.set((p.pos.x - ox) / dt, 0, (p.pos.z - oz) / dt);
     p.pos.y = M.damp(p.pos.y, W.water + RP.Sea.height(p.pos.x, p.pos.z, RP.Sea.t) - SWIM_Y + M.clamp(p.speed / 1.7, 0, 1) * 0.3 + Math.sin(RP.G.time * 2.2) * 0.04, 6, dt);   // a swimmer moving forward rides higher
     p.noise = p.speed > 2 ? 8 : 3; p.vis = 0.75;
@@ -438,8 +452,11 @@
   function startDodge(p, dir) {
     setState(p, 'dodge'); p.rollDir = dir.clone().normalize(); p.dodgeCd = TU.dodgeCooldown + TU.dodgeTime;
     p.counterT = TU.dodgeTime + 0.25;   // an attack that misses during the dodge opens a counter
+    p.melee = null; p.actor.strikeAt = null; p.guardT = Math.max(p.guardT, 2);   // (his own blow is broken off for it)
     p.actor.move('dodge', { speed: 0.42 / TU.dodgeTime });
   }
+  // a blow slipped (guards.js): the next one of his own goes to that man, from further off, and hits twice as hard
+  P.slipped = function (p, g) { p.countered = true; p.counterT = 0.95; p.slip = g; RP.emit('callout', 'Counter'); };
   function stepRoll(p, dt) {
     var dur = p.state === 'roll' ? TU.rollTime : TU.dodgeTime, sp = p.state === 'roll' ? TU.rollSpeed : TU.dodgeSpeed;
     var u = p.st / dur, k = u < 0.75 ? 1 : 1 - (u - 0.75) / 0.25 * 0.8;   // recovery: slow down at the end
@@ -528,7 +545,7 @@
     } else if (!wall) c.edge = c.side;
     p.speed = sp > 0 && wall ? sp : 0;
     // facing: back to the wall, turned toward the side we look; when aiming, toward the aim; blind fire faces over it
-    p.yaw = M.approachAngle(p.yaw, p.aiming || c.blind ? camYaw() : coverFace(c), 10, dt);
+    p.yaw = M.approachAngle(p.yaw, p.aiming || c.blind || p.lob ? camYaw() : coverFace(c), 10, dt);
     p.moveDir = M.wrap(Math.atan2(tan.x * c.side, tan.z * c.side) - p.yaw);   // the slide along the wall, seen from the body
     // pop out to aim: over low cover (stand), round the edge of high cover (lean out sideways)
     var peekT = aimingOut ? 1 : 0;
@@ -728,7 +745,10 @@
     // weight: the view is pushed back a touch, and the phone or pad kicks with it
     RP.Cam.punch(d.suppressed ? 0.3 : (big ? 2.2 : d.auto ? 0.55 : 1.1) * (p.aiming ? 0.7 : 1));
     RP.haptic(big ? 'fireBig' : 'fire', d.auto ? 0.8 : 1);
-    if (d.rtype !== 'shell' && d.rtype !== 'break' && d.rtype !== 'revolver' && !d.proj) RP.FX.shell(p.model ? p.model.userData.eject.getWorldPosition(new T.Vector3()) : mz, dir, new T.Vector3(-dir.z, 0, dir.x).negate());
+    // the case: at once, or when the bolt or the pump is drawn back (barrels that break open and a drum keep theirs until then: chars.js)
+    var out = d.pump ? 0.42 : d.bolt ? 0.32 : d.rtype === 'break' || d.rtype === 'revolver' || d.proj ? -1 : 0, od = dir.clone(), oo = d.pump ? { k: 2.3, c: 1 } : d.bolt ? { k: 1.7 } : null;
+    var eject = function () { if (p.cur === d.id && p.model) RP.FX.eject(p.model, od, oo, p.vel && p.vel.x, p.vel && p.vel.z); };
+    if (out > 0) RP.after(out, eject); else if (!out) eject();
     // recoil: the first rounds of a burst climb hard, then the muzzle settles into a smaller, weaving pattern
     // (a learnable spray, not noise); a pause of a quarter second starts a new burst with a new weave
     var nowT = RP.G.time || 0;
@@ -741,23 +761,23 @@
     RP.Cam.shake(d.auto ? 0.07 + d.recoil[0] * 0.03 : 0.16 + d.recoil[0] * 0.045);   // a jolt with every shot, bigger for the hard hitters
     p.bloom = Math.min(6, p.bloom + d.recoil[0] * 0.5);
     p.actor.playUpper(p.aiming && /pistol/.test(d.cat) ? 'firePistol' : d.oneHand ? 'firePistol' : (p.stealth ? 'fireCrouch' : 'fire'), { fade: 0.03, speed: 1.4 });
-    if (d.pump) { RP.after(0.25, function () { RP.Audio.mech('pump', p.pos); }); p.fireCd = Math.max(p.fireCd, d.pump); }
+    if (d.pump) { RP.after(0.25, function () { if (p.cur === d.id) pump(p); }); p.fireCd = Math.max(p.fireCd, d.pump); }
     if (d.bolt) { RP.after(0.3, function () { RP.Audio.mech('bolt', p.pos); }); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
-    if (inv.reserve > 0 && (d.proj || inv.mag === 0)) RP.after(d.proj ? 0.3 : 0.2, function () { if (p.cur !== d.id || p.swap || p.reload || !p.alive) return; if (p.sprinting) p.reloadDue = p.cur; else startReload(p); });
+    if (inv.reserve > 0 && (d.proj || inv.mag === 0)) RP.after(d.proj ? 0.3 : 0.2, function () { if (p.cur !== d.id || p.swap || p.reload || !p.alive) return; if (p.sprinting || p.lob) p.reloadDue = p.cur; else startReload(p); });
     RP.emit('shot', p);
   }
-  // reload: per type. Events are fractions of the reload time.
+  function pump(p) { RP.Audio.mech('pump', p.pos); p.actor.playUpper('pump'); }
+  // reload: per type. Events are fractions of the reload time (the hands go by the same ones: LOAD in chars.js)
   function startReload(p) {
     var d = def(p), inv = p.inv[p.cur]; if (!d.mag || inv.mag >= d.mag || inv.reserve <= 0 || p.reload) return;
     var r = p.reload = { type: d.rtype, t: 0, dur: d.reload, ev: 0, heavy: d.rtype === 'belt' };
-    if (r.type === 'shell') { r.per = d.reload; p.actor.move('shellLoad', { speed: 0.48 / r.per }); }
-    else if (r.type === 'revolver') r.dur = d.reload;   // the hands are driven by the actor's reload path (chars.js)
+    if (r.type === 'shell') r.per = d.reload;
     p.sprintNew = false; p.reloadDue = null;
     RP.emit('reload', p);
   }
-  // give up a reload half way: rounds already in stay in (shell by shell), the rest wait in the pocket
+  // give up a reload half way: rounds already in stay in (shell by shell, or once the magazine is), the rest wait in the pocket
   function stopReload(p) {
-    p.reload = null; p.actor.endMove('shellLoad');
+    p.reload = null;
     if (p.inv[p.cur].mag === 0) p.reloadDue = p.cur;
   }
   function stepReload(p, dt) {
@@ -766,18 +786,18 @@
     if (r.type === 'shell') {
       if (r.t >= r.per) {
         inv.mag++; inv.reserve--; RP.Audio.mech('shell', p.pos); r.t = 0;
-        if (inv.mag >= d.mag || inv.reserve <= 0) { p.reload = null; RP.Audio.mech('pump', p.pos); return; }
-        p.actor.move('shellLoad', { speed: 0.48 / r.per });
+        if (inv.mag >= d.mag || inv.reserve <= 0) { p.reload = null; pump(p); return; }
       }
       return;
     }
     var u = r.t / r.dur;
     var ev = [[0.2, r.type === 'revolver' ? 'open' : r.type === 'break' ? 'open' : 'magOut'], [0.62, r.type === 'revolver' ? 'shell' : r.type === 'break' ? 'shell' : 'magIn'], [0.85, r.type === 'mag' ? (d.cat === 'pistol' ? 'slide' : 'bolt') : 'close']];
-    while (r.ev < ev.length && u >= ev[r.ev][0]) { RP.Audio.mech(ev[r.ev][1], p.pos); r.ev++; }
-    if (u >= 1) {
-      var need = d.mag - inv.mag, take = Math.min(need, inv.reserve);
-      inv.mag += take; inv.reserve -= take; p.reload = null;
+    while (r.ev < ev.length && u >= ev[r.ev][0]) {
+      RP.Audio.mech(ev[r.ev][1], p.pos);
+      // the magazine is in: from here on the rounds count, whatever stops the rest (a sprint, another gun)
+      if (r.ev++ === 1) { var take = Math.min(d.mag - inv.mag, inv.reserve); inv.mag += take; inv.reserve -= take; }
     }
+    if (u >= 1) p.reload = null;
   }
 
   // ---- melee: combos with fists, swings with weapons, gun butt with firearms
@@ -803,25 +823,28 @@
     var md = RP.Chars.MOVES[move];
     // soft lock: turn to the nearest enemy in front, and step in so that the blow lands. He closes whatever is left beyond
     // arm's length (up to 2 m) while the arm comes round, and the blow waits for the step rather than hit the air
-    var tgt = move === 'stomp' ? down : nearestEnemy(p, 3.2, 120), stand = move === 'kick' ? 1.05 : d.unarmed || withGun ? 0.82 : Math.max(0.85, reach * 0.7), gap = tgt ? Math.hypot(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z) - stand : 9;
-    if (tgt) p.yaw = Math.atan2(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z);
-    if (gap > 2 || Math.abs(tgt.pos.y - p.pos.y) > 1) tgt = null;
+    // (towards whoever the stick is pushed at, or, standing, whoever you look at; with nobody there, straight ahead)
+    var pushed = Math.hypot(I.move.x, I.move.y) > 0.3 && !p.aiming, way = pushed ? (wishDir(_v), Math.atan2(_v.x, _v.z)) : camYaw(), stand = move === 'kick' ? 1.05 : d.unarmed || withGun ? 0.82 : Math.max(0.85, reach * 0.7);
+    var ctr = p.countered && p.counterT > 0 && p.slip && p.slip.alive && !p.slip.down ? p.slip : null;
+    var tgt = move === 'stomp' ? down : ctr && ctr.pos.distanceTo(p.pos) < stand + 3 ? ctr : foeFor(p, stand + 2, way, 1.9), gap = tgt ? Math.hypot(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z) - stand : 9;
     if (tgt && gap > 0 && md.hit) speed = Math.max(speed * 0.5, Math.min(speed, md.hit[0] / (gap / 8.5)));
-    p.melee = { move: move, def: md, t: 0, speed: speed, dmg: dmg, reach: reach, knock: knock, hit: false, blade: !!(d.id === 'knife' || d.id === 'machete'), weapon: d, withGun: !!withGun, tgt: tgt, stand: stand };
+    p.melee = { move: move, def: md, t: 0, face: way, turn: 14, speed: speed, dmg: dmg, reach: reach, knock: knock, hit: false, blade: !!(d.id === 'knife' || d.id === 'machete'), weapon: d, withGun: !!withGun, tgt: tgt, stand: stand };
     p.actor.move(move, { speed: speed, side: 1 });
     p.guardT = 3; p.comboT = md.dur / speed + 0.45;
     RP.Audio.mech('swing', p.pos);
   }
-  function nearestEnemy(p, r, cone) {
-    var best = null, bd = r, f = fwdOf(p.yaw);
+  // Who a blow is meant for: a man on his feet within r metres, the nearer and the closer to the direction `way` the better; no more than `wide`
+  // (radians) to either side of it, unless he is near enough to touch. `was`: who it was last, kept unless another is clearly better
+  function foeFor(p, r, way, wide, was) {
+    var best = null, bs = 1e9;
     RP.G.guards.forEach(function (g) {
-      if (!g.alive) return; var to = g.pos.clone().sub(p.pos); to.y = 0; var d = to.length(); if (d > bd) return;
-      if (Math.acos(M.clamp(to.normalize().dot(f), -1, 1)) > cone * D2R / 2) return;
-      bd = d; best = g;
+      if (!g.alive || g.down || g.actor.rag) return;
+      var dx = g.pos.x - p.pos.x, dz = g.pos.z - p.pos.z, d = Math.hypot(dx, dz); if (d > r || Math.abs(g.pos.y - p.pos.y) > 1) return;
+      var a = Math.abs(M.wrap(Math.atan2(dx, dz) - way)); if (a > wide && d > 1.7) return;
+      var s = d + a * 1.3 - (g === was ? 0.6 : 0); if (s < bs) { bs = s; best = g; }
     });
     return best;
   }
-  P.nearestEnemy = nearestEnemy;
   function stepMelee(p, dt) {
     var m = p.melee; m.t += dt * m.speed;
     var hw = m.def.hit;
@@ -831,9 +854,10 @@
     if (hw && m.t < hw[0] && p.state === 'move') {
       var g = m.tgt, left = (hw[0] - m.t) / m.speed;
       if (g && g.alive) {   // the step in, after him if he moves
-        var gx = g.pos.x - p.pos.x, gz = g.pos.z - p.pos.z, gd = Math.hypot(gx, gz) || 1, far = gd - m.stand; p.yaw = M.approachAngle(p.yaw, Math.atan2(gx, gz), 14, dt);
+        var gx = g.pos.x - p.pos.x, gz = g.pos.z - p.pos.z, gd = Math.hypot(gx, gz) || 1, far = gd - m.stand; m.face = Math.atan2(gx, gz);
         if (far > 0.01) { var v = Math.min(9, far / Math.max(left, dt)); W.move(p.pos, gx / gd * v * dt, gz / gd * v * dt, p.radius, 1.7); }
       } else if (m.move === 'runPunch') W.move(p.pos, Math.sin(p.yaw) * 5 * dt, Math.cos(p.yaw) * 5 * dt, p.radius, 1.7);
+      m.turn = Math.max(9, Math.abs(M.wrap(m.face - p.yaw)) / Math.max(dt, left * 0.6));   // round to him before it lands, however far round he is
     }
     if (hw && !m.hit && m.t >= hw[0] && m.t <= hw[1] + 0.02) {
       var bonus = p.counterT > 0 && p.countered ? 2 : 1;
@@ -849,34 +873,73 @@
     }
   }
 
-  // ---- throwing (G): the selected throwable; with a sticky charge out, G sets it off
+  // ---- throwing (G): the selected throwable, to where the crosshair points. A tap throws at once; while the key is held the
+  // arm stays back and the way it will go is drawn (fx.js, F.lob), and letting go, or the trigger, throws it. Reload or
+  // another weapon puts it away. With a sticky charge out, G sets it off.
+  // p.lob: { id, w (seconds into the throw's clip), m (that move), held, way (combat.js, C.throwTo), show }
+  var WIND = 0.35, LEAVE = 0.55, PACE = 1.9, _hand = new T.Vector3();   // the arm is right back; the hand opens; how fast the clip runs
   function stepThrow(p, dt) {
-    var I = RP.In;
-    if (!I.pressed('throw')) return;
-    var id = p.throwId, inv = p.inv[id];
-    if (id === 'sticky' && RP.Combat.detonateSticky(p)) { RP.Audio.ui('tick'); return; }
-    if (!inv || inv.reserve <= 0) { RP.emit('callout', RP.t('No ' + (WP.DEFS[id] ? WP.DEFS[id].name.toLowerCase() + 's' : 'throwables') + ' left')); return; }
-    inv.reserve--;
-    p.actor.playUpper('throw', { fade: 0.08, speed: 1.6 });
-    p.reload = null;
-    var d = WP.DEFS[id];
-    RP.after(0.38, function () {
-      if (!p.alive) return;
-      var aim = RP.Cam.aimRay(), hand = p.actor.bones.hand_l.getWorldPosition(new T.Vector3());
-      var dir = aim.dir.clone(); dir.y += 0.28; dir.normalize();
-      var v = dir.multiplyScalar(id === 'sticky' ? 13 : 15).add(p.vel.clone().multiplyScalar(0.5));
-      RP.Combat.throwProj(id, p, hand, v, d);
-      RP.Audio.mech('pin', p.pos);
-    });
+    var I = RP.In, L = p.lob, id = L ? L.id : p.throwId, inv = p.inv[id];
+    if (!L) {
+      p.lobT = Math.max(0, (p.lobT || 0) - dt);
+      if (!I.pressed('throw')) return;
+      if (id === 'sticky' && RP.Combat.detonateSticky(p)) { RP.Audio.ui('tick'); return; }
+      if (!inv || inv.reserve <= 0) { RP.emit('callout', RP.t('No ' + (WP.DEFS[id] ? WP.DEFS[id].name.toLowerCase() + 's' : 'throwables') + ' left')); return; }
+      if (p.lobT > 0 || p.swap || p.melee) return;
+      if (p.reload) stopReload(p);
+      L = p.lob = { id: id, w: 0, m: p.actor.move('_throw', { stack: true, speed: PACE }), held: true, way: P._way = P._way || RP.Combat.way(), show: false, n: 0 };
+      RP.Audio.mech('pin', p.pos); return;
+    }
+    if (L.held) {
+      if (p.swap || I.pressed('reload')) { dropThrow(p); return; }
+      if (!I.down('throw') || I.pressed('fire')) { L.held = false; RP.Combat.throwSpot(id, L.way.to); }   // (where it goes is settled now, and not by what the view does while the arm comes round)
+    }
+    L.w = L.held ? Math.min(WIND, L.w + dt * PACE) : L.w + dt * PACE;
+    if (L.m) L.m.speed = L.held && L.w >= WIND ? 0 : PACE;
+    if (L.held) {
+      // (a tap shows nothing: only a key held on)
+      if (L.w >= WIND - 0.04 && (L.n++ % (RP.touch || RP.R.qname === 'low' ? 3 : 2)) === 0) { RP.Combat.throwSpot(id, L.way.to); aimLob(p, L); L.show = true; }
+      return;
+    }
+    if (L.w < LEAVE) return;
+    aimLob(p, L); L.show = false;
+    if (L.way.near) { RP.emit('callout', 'No room to throw here'); dropThrow(p); return; }
+    p.lob = null; p.lobT = 0.2; inv.reserve--;
+    RP.Combat.throwProj(id, p, _hand, L.way.v, WP.DEFS[id]);
+    RP.Audio.mech('swing', p.pos, 0.5); RP.haptic('fire', 0.6);
+    if (p.inv[p.cur].mag === 0) p.reloadDue = p.cur;
   }
+  function aimLob(p, L) {
+    RP.Combat.throwTo(L.id, handOut(p, L.way.to, _hand, 1), L.way.to, L.way);
+    // beside a wall's end the view goes past it and the hand doesn't: then round the other side of him
+    if (L.way.near) RP.Combat.throwTo(L.id, handOut(p, L.way.to, _hand, -2.4), L.way.to, L.way);
+  }
+  // where the hand opens, for somebody facing `to`: over the left shoulder, an arm's length forward; over the top of low
+  // cover, or at the end of a raised arm where what is in front of him is taller than his shoulder but not than his reach
+  // (C.throwSpot looks past the same things); and never beyond a wall he stands against
+  function handOut(p, to, out, side) {
+    if (p.state === 'drive') { p.actor.bones.hand_l.getWorldPosition(out); out.y += 0.3; return out; }
+    var y = Math.atan2(to.x - p.pos.x, to.z - p.pos.z), c = p.cover, low = p.stealth || (c && !c.entering && c.low), up = low ? 1.48 : 1.67, s = low ? 0.15 : 0.22, f = low ? 0.35 : 0.41;
+    if (c && c.low) up = Math.max(1.25, c.top + 0.2);
+    s *= side; out.set(p.pos.x + Math.cos(y) * s + Math.sin(y) * f, p.pos.y + up, p.pos.z - Math.sin(y) * s + Math.cos(y) * f);
+    var dx = out.x - p.pos.x, dz = out.z - p.pos.z, l = Math.hypot(dx, dz), h = W.ray(p.pos.x, out.y, p.pos.z, dx / l, 0, dz / l, l + 0.3);
+    if (h && h.box && !low && h.box.y1 < p.pos.y + RP.Combat.OVER) { out.y = h.box.y1 + 0.14; h = W.ray(p.pos.x, out.y, p.pos.z, dx / l, 0, dz / l, l + 0.06); }
+    if (h && h.t < l + 0.06) { l = Math.max(0, h.t - 0.08) / l; out.x = p.pos.x + dx * l; out.z = p.pos.z + dz * l; }
+    return out;
+  }
+  function dropThrow(p) {
+    if (!p.lob) return; if (p.lob.m) p.lob.m.fadeOut = 0.2;
+    p.lob = null; if (p.inv[p.cur] && p.inv[p.cur].mag === 0) p.reloadDue = p.cur;
+  }
+  P.dropThrow = dropThrow;
+  P.lobbing = function (p) { return !!p.lob && p.lob.held && p.lob.w >= WIND; };   // the arm is back and stays there
 
   // ------------------------------------------------------------------ damage, ragdoll, death
   function takeDamage(p, amt, info) {
     if (!p.alive || p.godT > 0) return;
     if (p.state === 'roll' && info && info.bullet) amt *= 0.5;   // rolling is harder to hit cleanly
     if (info && info.from && info.from !== p && !info.fall) amt *= RP.diff().dmgTaken * RP.Run.mercy();
-    // a melee attack during a dodge misses and opens a counter
-    if (info && info.melee && p.state === 'dodge') { p.countered = true; p.counterT = 0.9; RP.emit('callout', 'Counter'); return; }
+    if (info && info.melee && p.state === 'dodge') return;
     if (p.armour > 0 && info && info.region === 'torso' && !info.fall) { var ab = Math.min(p.armour, amt * 0.66); p.armour -= ab; amt -= ab; }
     p.hp -= amt; p.lastHit = RP.G.time;
     RP.emit('hurt', p, info);
@@ -887,6 +950,7 @@
     // big hits knock you over (a blast only from near by: further out it rocks you, and you stay on your feet)
     if (info && ((info.explosion && !(info.force < 11)) || (info.melee && info.force > 2.4) || info.car) && p.state !== 'ragdoll') startRagdoll(p, info.dir ? info.dir.clone().multiplyScalar(info.force || 4).setY(info.explosion ? 4 : 1.5) : null);
     else if (info && info.melee && info.force > 1.2 && p.state === 'move') { p.actor.playFull('stagger', { fade: 0.08, speed: 1.4 }); p.speed = 0; }
+    else if (info && info.melee && p.state === 'move' && !p.melee) p.actor.playFull('hitHead', { fade: 0.05, speed: 1.3 });
   }
   P.tumble = function (p, imp) { startRagdoll(p, imp); };
   function startRagdoll(p, imp) {
@@ -909,7 +973,7 @@
     }
   }
   function die(p, info) {
-    p.alive = false; p.cover = null; p.melee = null;
+    p.alive = false; p.cover = null; p.melee = null; dropThrow(p);
     // falls by a death clip (chars.js AP.die); a body already knocked down by the ragdoll stays down where it lies
     if (p.actor.rag) p.actor.rag.alive = false;
     else p.actor.die({ dir: info && info.dir, speed: p.speed, cover: p.state === 'cover' || p.stealth, shove: info && (info.explosion || info.car) ? Math.min(2.2, (info.force || 3) * 0.35) : 0 });
@@ -939,12 +1003,12 @@
   }
   P.frame = function (p, dt) {
     var a = p.actor, d = def(p);
-    a.setBack(backGun(p));
+    a.setBack(backGun(p), p.ownGun); a.holdLeft(p.lob && p.lob.w > 0.06 ? p.lob.id : null);
     if (RP.Rag.atRest(a)) return;
     a.root.position.copy(p.rpos || p.pos); a.root.rotation.y = p.ryaw != null ? p.ryaw : p.yaw;   // drawn between simulation steps (main.js blend)
     // in cover the body is drawn a little nearer the wall than the collision circle allows, so the back rests on it,
     // but never so near that the slung gun or an arm goes into the wall (`coverClear` measures it after posing)
-    var cb = p.cover && p.state === 'cover' && !p.cover.entering && !p.aiming && !p.cover.blind ? (1 - p.cover.peek) : 0;
+    var cb = p.cover && p.state === 'cover' && !p.cover.entering && !p.aiming && !p.cover.blind && !p.lob ? (1 - p.cover.peek) : 0;
     var covT = Math.min(cb * (p.cover && p.cover.low ? 0.1 : 0.15), p._covMax == null ? 1 : p._covMax);
     p._covOff = M.damp(p._covOff || 0, covT, covT < (p._covOff || 0) ? 20 : 8, dt);
     if (p._covOff > 0.002 && p.cover) a.root.position.addScaledVector(p.cover.n, -p._covOff);
@@ -994,16 +1058,17 @@
     }
     if (!(cv && p.cover.blind) && a.moveOf('blindFire')) a.endMove('blindFire');
     a.weaponAim = aimingPose ? 1 : 0; a.weaponPitch = RP.Cam.pitch;
+    var iv = p.inv[p.cur]; a.empty = !!(iv && def(p).mag && iv.mag <= 0);
     a.reloadU = p.reload && !p.swap ? (p.reload.type === 'shell' ? p.reload.t / p.reload.per : p.reload.t / p.reload.dur) : -1;
     a.airborne = p.state === 'air' || p.state === 'vault' || p.state === 'climb' || p.state === 'roll';
     // braking: letting go of the stick at a run plants a foot and leans back
     var moving = p.speed > 3.2 && p.state === 'move';
     if (p._wasFast && p.state === 'move' && p.accel < -6 && p.speed < 3 && !a.moveOf('brake') && !p.melee) a.move('brake', { stack: true });
     p._wasFast = moving;
-    a.setIdle(cv && p.cover.low && !aimingPose ? 'hide' : null);
+    a.setIdle(cv && p.cover.low && !aimingPose && !p.lob ? 'hide' : null);
     a.duckTo = cv && p.cover.low && p.cover.peek < 0.3 ? p.cover.top : 0;
     if (p.state === 'air') a.airU = M.clamp((1 - p.vel.y / TU.jumpV) / 2, 0, 1);
-    a.drive({ speed: p.speed, dir: p.moveDir || 0, strafe: (p.aiming || p.hipT > 0 || cv || fighting) ? 1 : 0, ready: aimingPose || fighting ? 1 : 0, stealth: stealthW,
+    a.drive({ speed: p.speed, dir: p.moveDir || 0, strafe: (p.aiming || p.hipT > 0 || p.lob || cv || fighting || p.foe || p.melee) ? 1 : 0, ready: aimingPose || fighting ? 1 : 0, stealth: stealthW,
       sprint: p.sprinting ? 1 : 0, turnRate: p.turnRate || 0, accel: p.accel || 0 });
     // aim offsets: pitch from the camera, yaw from the gap between body and crosshair
     if (aimingPose || fighting) a.setAim(RP.Cam.pitch + (p.recoilP || 0) * 0.5, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -0.9, 0.9) * (aimingPose ? 1 : 0.3));
