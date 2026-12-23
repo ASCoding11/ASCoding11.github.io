@@ -151,6 +151,7 @@
       city/landmarks/downtownmarks
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
+      city/landmarks/timessquare-avenues
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
       city/landmarks/bridgefoot
