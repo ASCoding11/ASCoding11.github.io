@@ -713,9 +713,9 @@ const BOT_NAMES=[
 ];
 const QUICK_CHAT=['Nice shot!','What a save!','Great pass!','Thanks!'];
 const DIFF={
-  easy:{name:'Rookie',react:.42,boost:.38,speed:.8,flip:.38,aerial:0,noise:2.5,keeper:.62,aim:.25,steer:2.6,swing:.35,pads:.5,padsBelow:25},
-  normal:{name:'Pro',react:.15,boost:.78,speed:.95,flip:.78,aerial:.35,noise:1,keeper:.88,aim:.5,steer:3,swing:.35,pads:.8,padsBelow:35},
-  hard:{name:'All-Star',react:.1,boost:1,speed:1,flip:1,aerial:.5,noise:.4,keeper:1,aim:.8,steer:4,swing:.35,pads:1,padsBelow:45}
+  easy:{name:'Rookie',react:.42,boost:.38,speed:.8,flip:.38,aerial:0,noise:2.5,keeper:.62,aim:.25,steer:2.6,swing:.35,pads:.5,padsBelow:25,high:.5,late:.13},
+  normal:{name:'Pro',react:.15,boost:.78,speed:.95,flip:.78,aerial:.35,noise:1,keeper:.88,aim:.5,steer:3,swing:.35,pads:.8,padsBelow:35,high:.85,late:.06},
+  hard:{name:'All-Star',react:.1,boost:1,speed:1,flip:1,aerial:.5,noise:.4,keeper:1,aim:.8,steer:4,swing:.35,pads:1,padsBelow:45,high:1,late:.02}
 };
 
 // ---------- collision world ----------
@@ -2965,6 +2965,7 @@ const PATH=[];for(let i=0;i<=40;i++)PATH.push(new V3());
 function botView(react,now){
   let h=ballHist[ballHist.length-1];
   for(let i=ballHist.length-1;i>=0;i--){if(now-ballHist[i].t>=react*1000){h=ballHist[i];break}h=ballHist[i]}
+  _bv.at=h?h.t:now;   // when it was there
   if(!h){_bv.pos.copy(ball.pos);_bv.vel.copy(ball.vel)}else{_bv.pos.set(h.x,h.y,h.z);_bv.vel.set(h.vx,h.vy,h.vz)}
   return _bv;
 }
@@ -3020,6 +3021,60 @@ function padStop(c,target,now,D,dir,bz){
     const s=extra-(p.big?16:0);
     if(s<bs){bs=s;best=p}
   }
+  return best;
+}
+// ---- high balls coming down into our own goal ----
+// Everywhere else a bot only goes for the ball where it is below 4.2, which for a lob is in the net or past it. Here it
+// works out where the ball comes down, gets to the goal side of that spot, waits, and goes up in time to meet it: a jump,
+// or a double jump (enough to reach anything under the bar), with boost in the air only to put a miss right. It stands a
+// little toward the middle of the goal, so the ball goes out and to the side. With mates, the best placed goes, the next
+// covers a later point of the same path and a third plays on. DIFF: high is how often a bot reads such a ball at all,
+// late how far off (seconds, either way) its jump can be.
+const HIGH_TOP=6,HIGH_MAX=9.2;   // a ball that goes over HIGH_TOP on its way in; the highest a double jump gets a car's middle
+// RISE[0], RISE[1]: how high a car's middle is, every 1/60 s, in a held jump and in a double jump (taken from stepCar).
+const RISE=[[],[]];
+function riseTables(){
+  for(const k of [0,1]){
+    const c=makeCar({});c.inp=newInput();
+    for(let i=0;i<72;i++){c.inp.jump=i<12||k===1&&i>12&&i<15;stepCar(c,1/120,false);stepCar(c,1/120,false);RISE[k].push(c.pos.y)}
+  }
+}
+function riseTime(h,d){
+  const r=RISE[d];
+  for(let i=0;i<r.length;i++){if(r[i]>=h)return (i+1)/60;if(i>14&&r[i]<r[i-1])break}
+  return 9;
+}
+const jumpTime=h=>h<1.4?0:Math.min(riseTime(h,0),riseTime(h,1));
+// How soon the ball the bot sees (seen seconds ago) goes in from high up, or 0. on: it is already going for this one.
+function highBall(seen,dir,on){
+  if(!RISE[0].length)riseTables();
+  let top=0;
+  for(let i=Math.ceil(seen*10);i<=40;i++){const p=PATH[i];if(p.z*dir<-AL-1.2)return on||top>HIGH_TOP?i/10-seen:0;top=Math.max(top,p.y)}
+  return 0;
+}
+// Where a car's middle should be t seconds from now to stop the ball: on its path, just behind it and just under it.
+const _sa=new V3();
+function pathAt(t,out){const x=clamp(t*10,0,39.99),i=x|0;return out.lerpVectors(PATH[i],PATH[i+1],x-i)}
+function saveSpot(t,seen,dir,out){
+  pathAt(t+seen,out);pathAt(Math.max(0,t+seen-.1),_sa);
+  let vx=out.x-_sa.x,vz=out.z-_sa.z;const l=Math.hypot(vx,vz);
+  if(l>.2){vx/=l;vz/=l}else{vx=0;vz=-dir}
+  out.x=clamp(out.x+vx*1.2-Math.sign(out.x)*.6,-GW+1,GW-1);out.y-=.7;out.z=Math.max((out.z+vz*1.2)*dir,-AL-3)*dir;
+  return out;
+}
+// How good it is for car c to meet the ball in t seconds (lower is better): soon and low down, with time to get there,
+// stop and jump.
+function saveCost(c,t,seen,dir){
+  saveSpot(t,seen,dir,_t1);
+  if(_t1.y>HIGH_MAX)return 50+_t1.y;
+  const dx=_t1.x-c.pos.x,dz=_t1.z-c.pos.z,late=t-jumpTime(_t1.y);
+  const spare=Math.hypot(dx,dz)<2?9:t-reachTime(c,_t1)-(c.vel.x*dx+c.vel.z*dz>0?.5:0);
+  return t*.5+Math.max(0,_t1.y-1.4)*.08+(spare<.35?(.35-spare)*6:0)+(late<0?-late*8:0);
+}
+let _saveT=0;   // savePlan's answer: when to meet it, between from and tc (when it goes in)
+function savePlan(c,tc,seen,dir,from){
+  let best=1e9;
+  for(let t=Math.min(from,tc-.05);t<=tc-.05;t+=.1){const k=saveCost(c,t,seen,dir);if(k<best){best=k;_saveT=t}}
   return best;
 }
 function botThink(c,dt,now,ph){
@@ -3106,8 +3161,27 @@ function botThink(c,dt,now,ph){
     const loose=bv.vel.lengthSq()<25&&bv.pos.z*dir<-(AL-25)&&Math.abs(bv.pos.x)<GW+12;
     if(Math.hypot(bv.pos.x-c.pos.x,bv.pos.z-c.pos.z)<14*D.keeper&&(threat||loose)){target.copy(tgt);target.y=0;role='chase'}
   }
+  // a high ball coming down into our net (b.hs: which touch sent it, whether this bot reads it, how far off its jump
+  // is, when it means to meet it, how high that is, and how many mates are better placed)
+  const seen=(now-_bv.at)/1000,hs=b.hs,tc=ballHidden||kick?0:highBall(seen,dir,!!hs&&hs.key===lastTouchBt&&hs.at>now);
+  if(tc>.05){
+    const s=hs&&hs.key===lastTouchBt?hs:b.hs={key:lastTouchBt,ok:Math.random()<D.high,err:rand(-1,1)*D.late,at:0,next:0,y:0,n:0};
+    if(s.ok){
+      if(now>=s.next&&!(b.jp&&b.jp.save)){
+        s.next=now+200;
+        let k=savePlan(c,tc,seen,dir,.05),t=_saveT,n=0;
+        for(const o of mates)if(o!==c){const q=savePlan(o,tc,seen,dir,.05);if(q<k||q===k&&o.id<c.id)n++}
+        if(n){k=savePlan(c,tc,seen,dir,tc*.4*n);t=_saveT}
+        // keep to the plan unless another is clearly better
+        const t0=(s.at-now)/1000;
+        if(!(t0>.05&&t0<tc&&n===s.n&&saveCost(c,t0,seen,dir)<k+.5))s.at=now+t*1000;
+        s.n=n;
+      }
+      if(s.n<2){saveSpot(Math.max(.02,(s.at-now)/1000),seen,dir,target);s.y=target.y;target.y=0;role='save'}
+    }
+  }
   // short of boost on the way somewhere (not to the ball, not while our net is in danger): grab a pad
-  if(role!=='chase'&&!threat||kick&&rank>0){const p=padStop(c,target,now,D,dir,bv.pos.z);if(p){target.set(p.x,0,p.z);role='pad'}}
+  if(role!=='chase'&&role!=='save'&&!threat||kick&&rank>0){const p=padStop(c,target,now,D,dir,bv.pos.z);if(p){target.set(p.x,0,p.z);role='pad'}}
   target.x=clamp(target.x,-AW+1.5,AW-1.5);
   carAxes(c);
   if(Math.abs(target.x)>GW-.5)target.z=clamp(target.z,-AL+1.5,AL-1.5);else target.z=clamp(target.z,-AL-GD+2,AL+GD-2);
@@ -3131,6 +3205,22 @@ function botThink(c,dt,now,ph){
         else if(Math.abs(a2)<.35)inp.thr=0;
         else if(Math.abs(a2)>1.9){inp.thr=-.6;inp.steer=clamp(a2*2,-1,1)}
         else{inp.thr=.5;inp.steer=clamp(-a2*2,-1,1)}
+      }
+    }
+    if(role==='save'){
+      // get there early and stop, or if it's close, arrive just as the ball does; backing up if the spot is just behind
+      const vf=c.vel.dot(_f),T=Math.max((b.hs.at-now)/1000,.03),h=b.hs.y;
+      if(td>1.5){
+        const back=td<12&&Math.abs(ang)>1.7&&vf<8,a=back?Math.atan2(Math.sin(ang-Math.PI),Math.cos(ang-Math.PI)):ang;
+        const want=Math.min(MAXB,T<.8?td/T:Math.max(Math.sqrt(td*80),td/T)*(Math.abs(a)>1.2?.5:1));
+        inp.thr=clamp(((back?-want:want)-vf)*.35,-1,1);
+        if(back)inp.steer=clamp(a*3,-1,1);
+        else if(want>vf+3&&vf>MAXD*.7&&Math.abs(ang)<.3&&c.boost>0&&Math.random()<D.boost)inp.boost=true;
+      }else inp.thr=Math.abs(vf)>3?-Math.sign(vf):0;
+      // up in time to be at the ball's height when it gets here, if the car will be in its way
+      if(h>1.4&&h<HIGH_MAX+.3&&!b.jp){
+        const t1=riseTime(h,0),dbl=t1>5,miss=Math.hypot(target.x-c.pos.x-c.vel.x*T,target.z-c.pos.z-c.vel.z*T);
+        if(T<=(dbl?riseTime(h,1):t1)+.02+b.hs.err&&miss<(c.boost>15?3:2))b.jp={hold:.2,flip:dbl?.23:9,dx:0,dy:0,save:1,at:b.hs.at,t:0};
       }
     }
     if(Math.abs(ang)>1.7&&sp>11)inp.slide=true;
@@ -3165,7 +3255,7 @@ function botThink(c,dt,now,ph){
       else if(role==='chase'&&bh<3.6+BR&&by>2.6&&by<6.2&&Math.abs(toBall)<.7&&close<2&&Math.random()<D.flip*.9)b.jp={hold:.2,flip:by<4.6?.32:9,dx:clamp(-toBall,-.6,.6),dy:1,t:0};
       else if(role==='chase'&&bh<3+BR&&by<2.6&&Math.abs(toBall)<.28&&sp>9&&onLine&&Math.random()<D.flip*.06)b.jp={hold:.05,flip:.11,dx:clamp(-toBall*1.5,-.5,.5),dy:1,t:0};
       else if(D.aerial&&role==='chase'&&by>7&&by<AH-3&&bh<by*1.5+4&&Math.abs(toBall)<.25&&c.boost>35&&Math.random()<D.aerial*.05)b.jp={hold:.22,flip:9,aerial:1,t:0};
-      else if(td>32&&Math.abs(ang)<.08&&sp>14&&sp<30&&c.boost<25&&Math.random()<D.flip*.015)b.jp={hold:.05,flip:.12,dx:0,dy:1,t:0};
+      else if(td>(role==='save'?70:32)&&Math.abs(ang)<.08&&sp>14&&sp<30&&c.boost<25&&Math.random()<D.flip*.015)b.jp={hold:.05,flip:.12,dx:0,dy:1,t:0};
     }
   }
   // ---- jump plan / in the air ----
@@ -3182,9 +3272,20 @@ function botThink(c,dt,now,ph){
       else{inp.pitch=-1}
       if(j.t>2.2||ball.pos.y<3)j.aerial=0;
     }
+    if(j.save&&!c.onGround){
+      // going up for a high ball: nose at the ball, or where the car has to go if it's going to miss it, and boost there
+      const T=Math.max(.03,(j.at-now)/1000);
+      if(!inp.jump||j.t<j.hold){
+        saveSpot(T,seen,dir,_t1);_t1.sub(c.pos).addScaledVector(c.vel,-T);_t1.y+=CAR_GRAV*T*T/2;
+        const go=_t1.length()>1.2&&c.boost>0&&j.at>now;
+        if(!go)pathAt(seen,_t1).sub(c.pos);
+        _t1.normalize();airAim(c,_t1,Y_AXIS);inp.boost=go&&j.t>.1&&_f.dot(_t1)>.75;
+      }
+      if(now>j.at+400)j.save=0;
+    }
     if(j.t>Math.min(j.flip+.8,3)||c.onGround&&j.t>.3)b.jp=null;
   }else inp.jump=false;
-  const planActive=b.jp&&(b.jp.aerial||b.jp.t<Math.min(b.jp.flip+.4,1.1));
+  const planActive=b.jp&&(b.jp.aerial||b.jp.save||b.jp.t<Math.min(b.jp.flip+.4,1.1));
   if(!c.onGround&&!planActive&&!c.flipping){
     // recover: land on the wheels, nose along the direction of travel
     _t1.set(c.vel.x,0,c.vel.z);if(_t1.lengthSq()<4)_t1.set(_f.x,0,_f.z);_t1.normalize();
