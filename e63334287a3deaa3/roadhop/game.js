@@ -75,7 +75,7 @@
   }
   function markBest() { if (sv.best > 5) V.setMarkers([{ row: sv.best, label: T('Your best {n}', { n: sv.best }), color: '#0d6b52' }]); }
   function play() {
-    document.body.classList.remove('menu'); document.body.classList.add('playing'); S.boot(); S.music(G.Rn.C.lane(0).w); hud(true); G.misCur = {}; G.bumps = 0;
+    document.body.classList.remove('menu'); document.body.classList.add('playing'); S.boot(); S.music(G.Rn.C.lane(0).w); hud(true); G.misCur = {}; G.bumps = 0; G.bonus = 0;
     if (sv.runs < 3 && (G.mode === 'endless' || G.mode === 'daily')) hint(TOUCH ? T('Tap to hop. Swipe to go another way.') : T('Hop with the arrow keys or WASD'));
   }
   function startEndless() { if (G.mode === 'menu' && G.Rn && !G.over && G.me.hops === 0) { G.mode = 'endless'; G.me.dir = 0; } else { fresh({ seed: (Math.random() * 4294967296) >>> 0, world: home() }); G.mode = 'endless'; G.me = G.Rn.ps[0]; mine(G.me); markBest(); G.snap = 1; G.menu = 0; } play(); }
@@ -162,7 +162,7 @@
       case 'shoved': V.burst(x, 0.4, z, 8, { c: ['#fbf7ee', '#ffc93c'], up: 2 }); if (me) { S.shove(); V.shake = Math.max(V.shake, 0.25); if (p.by != null && G.Rn.ps[p.by] && G.Rn.ps[p.by].nm) toast(T('{n} shoved you!', { n: G.Rn.ps[p.by].nm }), 1100); } break;
       case 'shove': if (me) { S.shove(); live(); } break;
       case 'bump': if (me) { S.bump(); if (++G.bumps > 1 || sv.runs < 3) hint(TOUCH ? T('Something’s in the way. Swipe to go round it.') : T('Something’s in the way. Go round it.')); } break;
-      case 'row': if (me) { hud(); live(); if (G.mode === 'endless' && G.best0 > 5 && e.a === G.best0 + 1) { S.best(); toast(T('New best!'), 1300); } if (G.mode === 'daily' && sv.day && e.a === sv.day.s + 1 && sv.day.s > 4) { S.best(); toast(T('Best today!'), 1300); } } land(a, p, l, me); break;
+      case 'row': if (me) { if ((G.mode === 'endless' || G.mode === 'daily') && G.Rn.C.lane(e.a).gate) { G.bonus += 10; sv.coins += 10; } hud(); live(); if (G.mode === 'endless' && G.best0 > 5 && e.a === G.best0 + 1) { S.best(); toast(T('New best!'), 1300); } if (G.mode === 'daily' && sv.day && e.a === sv.day.s + 1 && sv.day.s > 4) { S.best(); toast(T('Best today!'), 1300); } } land(a, p, l, me); break;
       case 'log': if (me) S.land(l.w === 4 ? 'metal' : 'wood'); V.land(a); if (l.w !== 4) V.burst(x, -0.1, z, 4, { c: ['#ffffff', '#bdeaff'], up: 1.6, sp: 1.4, s: 0.08, life: 0.35 }); break;
       case 'touch': V.land(a, 1); if (me) S.land('soft'); V.burst(x, 0.05, z, 10, { c: ['#fbf7ee', '#c3bfe4'], up: 1.6, sp: 2.4 }); break;
       case 'fly': if (v > 0.1) S.fly(); V.burst(x, 0.1, z, 14, { c: ['#57e389', '#ffffff'], up: 3 }); if (me) live(); break;
@@ -222,12 +222,22 @@
   function bits(a) { $('resBits').innerHTML = a.join(''); }
   function nextLine() { var c = nextUp(); if (!c) return ''; return sv.coins >= c.cost ? '<div class="good">' + esc(T('You can unlock {n}!', { n: c.n })) + '</div>' : '<div>' + esc(T('{a} of {b} coins to unlock {n}', { a: num(sv.coins), b: num(c.cost), n: c.n })) + '<div class="bar"><i style="width:' + Math.round(100 * sv.coins / c.cost) + '%"></i></div></div>'; }
   function showRes(n, title, sub, list) { G.res = true; G.resAt = performance.now(); $('resN').textContent = n; $('resT').textContent = title; $('resS').textContent = sub; bits(list); $('rAgain').hidden = false; $('rAgain').textContent = 'Again'; show('res', true); hideHint(); hud(true); }
+  // What was nearly there: your best, or the next world.
+  function nearLine(n, was, isBest) {
+    var d = was - n, r; if (!isBest && d >= 0 && d < 9) return '<div class="good">' + esc(d ? T(d === 1 ? '1 row short of your best' : '{n} rows short of your best', { n: d }) : T('Level with your best')) + '</div>';
+    for (r = n + 1; r < n + 11; r++) if (G.Rn.C.lane(r).gate) return '<div class="good">' + esc(T(r - n === 1 ? '1 row short of {w}' : '{n} rows short of {w}', { n: r - n, w: T(M.WORLDS[G.Rn.C.lane(r).w].n) })) + '</div>'; return '';
+  }
+  // The mission closest to done, of those that add up from run to run.
+  function misLine() {
+    var b = null, f = 0; sv.mis.forEach(function (m) { if (m.ok || MIS[m.k][2] || !m.p) return; var q = m.p / misGoal(m); if (q > f) { f = q; b = m; } });
+    return b ? '<div>' + esc(T('Mission: {m}', { m: T(MIS[b.k][0], { n: num(misGoal(b)) }) }) + ' · ' + num(Math.floor(b.p)) + ' / ' + num(misGoal(b))) + '<div class="bar"><i style="width:' + Math.min(100, Math.round(100 * f)) + '%"></i></div></div>' : '';
+  }
   function gotLines() { return earn().map(function (c) { return '<div class="good">' + esc(T('New character: {n}', { n: c.n })) + '</div>'; }); }
   function endSolo() {
     var p = G.me, n = p.best, was = G.mode === 'daily' ? (sv.day ? sv.day.s : 0) : sv.best, isBest = n > was, a = []; bank();
     if (n > sv.best) sv.best = n; stat('max', 'best', n);
     if (G.mode === 'daily') { stat('max', 'daily', n); if (isBest || !sv.day) { sv.day = { d: G.day, s: n, rp: R.pack(G.Rn.log), sent: 0 }; postDay(); } }
-    a = gotLines(); if (p.coins) a.push('<div>' + esc(T(p.coins === 1 ? '+1 coin picked up' : '+{n} coins picked up', { n: p.coins })) + '</div>'); a.push(nextLine()); save();
+    a = gotLines(); a.push(nearLine(n, was, isBest)); if (G.bonus) a.push('<div>' + esc(T('+{n} coins for new worlds', { n: G.bonus })) + '</div>'); if (p.coins) a.push('<div>' + esc(T(p.coins === 1 ? '+1 coin picked up' : '+{n} coins picked up', { n: p.coins })) + '</div>'); a.push(nextLine()); a.push(misLine()); save();
     showRes(n, isBest && n > 5 ? T(G.mode === 'daily' ? 'Best today!' : 'New best!') : diedText(p), isBest && n > 5 ? diedText(p) : T(G.mode === 'daily' ? 'Your best today: {n}' : 'Your best: {n}', { n: Math.max(was, n) }), a); if (isBest && n > 5) S.best();
   }
   function placed(Rn) { var a = Rn.ps.slice(); return a.sort(Rn.mode === 'race' ? function (p, q) { return (p.fin || 1e9) - (q.fin || 1e9) || q.best - p.best; } : function (p, q) { return (q.alive ? 1e9 : q.dt) - (p.alive ? 1e9 : p.dt) || q.best - p.best; }); }
@@ -254,12 +264,21 @@
     if (G.mode === 'duo') n = Math.max(G.Rn.ps[0].best, G.Rn.ps[1].best); var k = n + '|' + c + '|' + s; if (k === hudKey && !force) return; hudKey = k; $('score').firstElementChild.textContent = n; $('score').lastElementChild.textContent = s; $('coinN').textContent = num(c);
   }
   var ordAt = 0; function order() {
-    var now = performance.now(); if (now - ordAt < 200) return; ordAt = now; hud(); var small = innerWidth < 760 || innerHeight < 520, l = G.Rn.mode === 'race' ? placed(G.Rn) : G.Rn.ps.slice().sort(function (a, b) { return b.alive - a.alive || (a.alive ? b.best - a.best : b.dt - a.dt); }), at = l.indexOf(G.me); if (small && l.length > 4) l = at < 3 || at < 0 ? l.slice(0, 4) : l.slice(0, 2).concat(l.slice(at - 1, at + 1));
+    var now = performance.now(); if (now - ordAt < 200) return; ordAt = now; hud(); var small = innerWidth < 1100 || innerHeight < 620, l = G.Rn.mode === 'race' ? placed(G.Rn) : G.Rn.ps.slice().sort(function (a, b) { return b.alive - a.alive || (a.alive ? b.best - a.best : b.dt - a.dt); }), at = l.indexOf(G.me); if (small && l.length > 4) l = at < 3 || at < 0 ? l.slice(0, 4) : l.slice(0, 2).concat(l.slice(at - 1, at + 1));
     $('order').hidden = G.res; $('order').innerHTML = l.map(function (p) { return '<div class="' + (p === G.me ? 'me ' : '') + (!p.alive && G.Rn.mode === 'stand' ? 'out' : '') + '"><span>' + esc(p.nm || '') + '</span><i>' + (p.fin ? secs(p.fin - (G.go || 0)) : p.best) + '</i></div>'; }).join('');
   }
+  // Names over heads. Yours goes first and stays put; one that would cover another moves up a line, and past two lines it is
+  // left out. The order list goes see-through while a racer is behind it.
   var tagEls = []; function tags() {
-    var n = 0, i, a, p, q; if (/race|stand|online|duo|daily/.test(G.mode) && !G.res) for (i = 0; i < G.acts.length; i++) { a = G.acts[i]; p = a.p; if ((p === G.me && G.mode === 'daily') || !p.alive || Math.abs(R.posZ(p) - G.fz) > 13) continue; var mine_ = p === G.me && G.mode !== 'duo', nm = mine_ ? T('You') : a.ghost ? (G.ghost && G.ghost.n) || T('Your best') : p.nm; if (!nm) continue; q = V.project(R.posX(p), 1.35, -R.posZ(p)); if (!q.on) continue; var e = tagEls[n] || (tagEls[n] = $('tags').appendChild(document.createElement('span'))); if (e.textContent !== nm) e.textContent = nm; if (e.className !== (mine_ ? 'me' : '')) e.className = mine_ ? 'me' : ''; e.style.transform = 'translate(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px) translate(-50%,-100%)'; e.hidden = false; n++; }
-    for (; n < tagEls.length; n++) tagEls[n].hidden = true;
+    var put = [], under = 0, ow = innerWidth - $('order').offsetWidth - 24, oh = $('order').offsetTop + $('order').offsetHeight + 26, L = [];
+    var n = 0, i, a, p, q; if (/race|stand|online|duo|daily/.test(G.mode) && !G.res) for (i = 0; i < G.acts.length; i++) { a = G.acts[i]; p = a.p; if ((p === G.me && G.mode === 'daily') || !p.alive || Math.abs(R.posZ(p) - G.fz) > 13) continue; var mine_ = p === G.me && G.mode !== 'duo', nm = mine_ ? T('You') : a.ghost ? (G.ghost && G.ghost.n) || T('Your best') : p.nm; if (!nm) continue; q = V.project(R.posX(p), 1.35, -R.posZ(p)); if (!q.on) continue; if (q.x > ow && q.y < oh) under = 1; L.push({ i: i, nm: nm, me: mine_, x: q.x, y: q.y, w: nm.length * 7.4 + 16, d: mine_ ? -1 : Math.abs(R.posZ(p) - G.fz) }); }
+    L.sort(function (a, b) { return a.d - b.d; }); for (i = 0; i < tagEls.length; i++) if (tagEls[i]) tagEls[i].on = 0;
+    L.forEach(function (t) {
+      var up = 0, y, hit = function (o) { return Math.abs(o.x - t.x) < (o.w + t.w) / 2 && Math.abs(o.y - y) < 21; }; for (; up < 3; up++) { y = t.y - up * 22; if (!put.some(hit)) break; } if (up === 3) return; put.push({ x: t.x, y: y, w: t.w });
+      var e = tagEls[t.i] || (tagEls[t.i] = $('tags').appendChild(document.createElement('span'))), c = t.me ? 'me' : ''; if (e.textContent !== t.nm) e.textContent = t.nm; if (e.className !== c) e.className = c;
+      e.up = e.hidden || e.up == null ? up * 22 : e.up + (up * 22 - e.up) * 0.3; e.style.transform = 'translate(' + t.x.toFixed(1) + 'px,' + (t.y - e.up).toFixed(1) + 'px) translate(-50%,-100%)'; e.hidden = false; e.on = 1;
+    });
+    for (i = 0; i < tagEls.length; i++) if (tagEls[i] && !tagEls[i].on) tagEls[i].hidden = true; $('order').classList.toggle('thin', !!under);
   }
   var tt = 0; function toast(s, ms) { var e = $('toast'); e.textContent = s; e.hidden = false; clearTimeout(tt); tt = setTimeout(function () { e.hidden = true; }, ms || 2600); }
   function hint(s) { $('hint').textContent = s; $('hint').hidden = false; $('hint').classList.remove('gone'); } function hideHint() { if (!$('hint').hidden) { $('hint').classList.add('gone'); setTimeout(function () { if ($('hint').classList.contains('gone')) $('hint').hidden = true; }, 420); } }
@@ -380,12 +399,12 @@
   }
   N.onTick = netTick;
   function hostEnd(h) {       // only the host: is the round over, and in what order did they come?
-    var Rn = G.Rn, t = Rn.t, st = [], up = 0, first = 0, open_ = 0; if (t < 3.5) return;
+    var Rn = G.Rn, t = Rn.t, st = [], up = 0, first = 0, open_ = 0, folk = 0, last = 0; if (t < 3.5) return;
     Rn.ps.forEach(function (p) {
       var o = N.others[p.nid], here = p === G.me || p.bot || (o && N.now() - o.ts < 8000), out = null, fin = p.fin || null; if (o && o.rd === h.id) { fin = o.f; out = o.o; } else if (!p.remote && Rn.mode === 'stand' && !p.alive) out = p.dt; else if (p.bot && p.remote && !p.alive) out = p.dt;
-      if (!here && out == null && !fin) out = p.gone || (p.gone = t); if (p.bot && p.remote && N.amHost) out = out == null ? (p.gone || (p.gone = t)) : out; if (out == null && !fin) { up++; if (here) open_++; } if (fin && (!first || fin < first)) first = fin; st.push({ p: p, out: out, fin: fin, b: Math.max(p.best, o && o.rd === h.id ? o.b : 0) });
+      if (!here && out == null && !fin) out = p.gone || (p.gone = t); if (p.bot && p.remote && N.amHost) out = out == null ? (p.gone || (p.gone = t)) : out; if (out == null && !fin) { up++; if (here) { open_++; if (!p.bot) folk++; } } if (fin && !p.bot) last = Math.max(last, fin); if (fin && (!first || fin < first)) first = fin; st.push({ p: p, out: out, fin: fin, b: Math.max(p.best, o && o.rd === h.id ? o.b : 0) });
     });
-    var race = Rn.mode === 'race', over = race ? open_ === 0 || (first && t > first + 18) || t > 150 : up <= (Rn.ps.length > 1 ? 1 : 0) || t > 170; if (!over) { h.wait = 0; return; } if (!h.wait) { h.wait = t; return; } if (t - h.wait < 0.7) return;
+    var race = Rn.mode === 'race', over = race ? open_ === 0 || (!folk && last && t > last + 2.5) || (first && t > first + 18) || t > 150 : up <= (Rn.ps.length > 1 ? 1 : 0) || t > 170; if (!over) { h.wait = 0; return; } if (!h.wait) { h.wait = t; return; } if (t - h.wait < 0.7) return;
     st.sort(race ? function (a, b) { return (a.fin || 1e9) - (b.fin || 1e9) || b.b - a.b; } : function (a, b) { return (b.out == null ? 1e9 : b.out) - (a.out == null ? 1e9 : a.out) || b.b - a.b; });
     N.hs = { ph: 'end', id: h.id, mode: h.mode, bots: h.bots, seed: h.seed, w: h.w, t0: h.t0, el: h.el, bl: h.bl, nx: N.now() + (isPub() ? 8000 : 0), rk: st.map(function (e) { return [e.p.nid, e.p.nm, e.p.ch, race && e.fin ? secs(e.fin - 3) + ' s' : String(e.b)]; }) }; N.send(true);
   }
@@ -395,9 +414,9 @@
       if (!TEST && window.BackRoomElo && real) try { BackRoomElo.report({ id: N.room + ':' + h.id, won: at === 0, opp: h.rk.map(function (e, i) { return { u: e[0], bot: /^b\d$/.test(e[0]) ? 1 : 0, s: i > at ? 1 : 0, i: i }; }).filter(function (e) { return e.i !== at; }) }); } catch (e) {}
       a[a.length - 1] = '<div>' + esc(T('+{n} coins', { n: pay + G.me.coins })) + '</div>'; }
     a.unshift(rankRows(h.rk.map(function (e) { return { me: e[0] === N.uid, ch: e[2], n: e[1], v: /s$/.test(e[3]) ? e[3] : T('row {n}', { n: e[3] }) }; })));
-    showRes(at >= 0 ? ord(at + 1) : '–', at === 0 ? T(race ? 'First over the line!' : 'Last one standing!') : T('{n} wins', { n: h.rk[0] ? h.rk[0][1] : '' }), isPub() ? '' : T('Back to the room when you’re ready.'), a); $('rAgain').hidden = isPub(); $('rAgain').textContent = 'Back to the room'; if (at === 0) { S.win(); party(); }
+    showRes(at >= 0 ? ord(at + 1) : '–', at === 0 ? T(race ? 'First over the line!' : 'Last one standing!') : T('{n} wins', { n: h.rk[0] ? h.rk[0][1] : '' }), isPub() ? '' : N.amHost ? T('Next round brings everyone along.') : T('The host starts the next round.'), a); $('rAgain').hidden = isPub(); $('rAgain').textContent = N.amHost ? 'Next round' : 'Back to the room'; if (at === 0) { S.win(); party(); }
   }
-  $('rAgain').addEventListener('click', function () { if (G.mode !== 'online' || !N.on) return; clearNet(); show('ovNet', true); lobby(); });
+  $('rAgain').addEventListener('click', function () { if (G.mode !== 'online' || !N.on) return; clearNet(); if (N.amHost) { hostStart(); return; } show('ovNet', true); lobby(); });
   function clearNet() { show('res', false); G.go = 0; G.t0 = 0; startMenu(); }
   addEventListener('pagehide', function () { bank2(); if (N.on) N.leave(); });
   function fromHash() { var m = /^#cr-([a-z0-9-]{1,12})$/.exec(location.hash); if (!m) return; $('room').value = m[1]; show('ovNet', true); lobby(); setTimeout(function () { $('joinRoom').focus(); }, 60); }
