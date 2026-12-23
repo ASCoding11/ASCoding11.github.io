@@ -41,7 +41,7 @@
     var mm = G.mission;
     for (var k in m) if (typeof m[k] !== 'function' && !(k in mm)) mm[k] = m[k];
     // a checkpoint belongs to one run of one mission: a fresh start forgets it, a retry takes back what was true there
-    if (!fromStep) { Run.cp = 0; Run.cpPos = null; Run.cpS = null; }
+    if (!fromStep) { Run.cp = 0; Run.cpPos = null; Run.cpS = null; Run.cpKit = null; }
     var was = fromStep ? Run.cpS : null;
     G.time = was ? was.time : 0; G.scale = 1; G.night = !!m.night; G.hitstop = 0; G.over = false;
     R.setAtmos(m.atmos);
@@ -50,6 +50,8 @@
     if (fromStep && m.steps[fromStep] && m.steps[fromStep].at && m.checkpointSpot) st = m.checkpointSpot;
     var p = RP.Player.create(st, m.loadout);
     if (m.armour) p.armour = m.armour;
+    if (was && Run.cpKit) { p.armour = Math.max(p.armour, Run.cpKit.armour); for (var w in Run.cpKit.mods) if (p.inv[w]) p.inv[w].mods = Object.assign({}, Run.cpKit.mods[w]); var cw = p.cur; if (p.inv[cw] && p.inv[cw].mods) { p.cur = 'fists'; RP.Player.equip(p, cw, true); } }   // the mods and armour you had there
+    p.graceT = fromStep ? G.time + 2.5 : 5;   // (nobody spots you from afar while the title is still up)
     RP.Cam.reset(p);
     RP.Alert.reset(m.alert);
     m.setup(mm);
@@ -78,7 +80,7 @@
     var s = mm.def.steps[mm.step]; if (!s) return;
     RP.HUD.objective(s.text, s.sub);
     G.objPos = s.at ? new T.Vector3(s.at.x, s.at.y || 0, s.at.z) : null;
-    if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, eased: RP.Locker ? RP.Locker.eased() : true }; if (mm.step > 0) RP.emit('toast', 'Checkpoint'); if (G.running) keep(); }
+    if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, eased: RP.Locker ? RP.Locker.eased() : true }; Run.cpKit = { armour: G.player.armour, mods: {} }; for (var w in G.player.inv) if (G.player.inv[w].mods) Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods); if (mm.step > 0) RP.emit('toast', 'Checkpoint'); if (G.running) keep(); }
     if (s.enter) s.enter(mm);
     if (mm.step > 0) RP.Audio.ui('objective');
   }
@@ -140,6 +142,7 @@
     $('resTitle').textContent = d.job ? (won ? 'Job done' : d.lost || 'Job failed') : won ? 'Mission complete' : 'Mission failed';
     $('resName').textContent = d.title;
     $('resRows').innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + (r[1] === true ? 'Yes' : r[1] === false ? 'No' : r[1]) + '</b></div>'; }).join('');
+    if (!won && !d.job && d.tips) { var tp = d.tips[Run.tip = ((Run.tip == null ? -1 : Run.tip) + 1) % d.tips.length]; $('resRows').innerHTML = '<p class="tip">' + RP.t(tp) + '</p>'; }
     if (RP.Locker) RP.Locker.finished(won, d, mm, !mm.from, $('resRows').parentNode);
     $('resRetry').textContent = won ? 'Play again' : (Run.cp ? 'Retry from checkpoint' : 'Retry');
     $('resRetry').onclick = function () { Run.start(mm.id, won ? 0 : (Run.cp || 0)); };
