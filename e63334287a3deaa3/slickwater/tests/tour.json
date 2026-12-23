@@ -417,5 +417,13 @@
 {"area": "chelsea", "name": "The dry goods house, Fifth to Broadway", "at": [584, 1.7, 1833, 130, 18]},
 {"area": "chelsea", "name": "The Masons' tower, 23rd and Sixth", "at": [270, 1.7, 1765, 45, 42]},
 {"area": "chelsea", "name": "The iron store on 23rd", "at": [352, 1.7, 1764, 0, 24]},
+{"area": "midtown east", "name": "711 Third, white brick with a dark tower", "at": [1192, 1.8, -20, 130, 20]},
+{"area": "midtown east", "name": "757 Third at 47th", "at": [1192, 1.8, -150, 60, 20]},
+{"area": "midtown east", "name": "641 Lexington at 54th", "at": [1050, 1.8, -715, 60, 24]},
+{"area": "midtown east", "name": "Beekman Regent, the school with a tower", "at": [1652, 1.8, -485, 320, 16]},
+{"area": "midtown east", "name": "Second and 49th, the wrapped balconies", "at": [1418, 1.8, -345, 320, 22]},
+{"area": "midtown east", "name": "Madison and 45th, the tower going up", "at": [738, 1.8, -15, 140, 22]},
+{"area": "midtown east", "name": "Second and 57th, the white brick giant", "at": [1412, 1.8, -975, 40, 22]},
+{"area": "midtown east", "name": "First Avenue and 55th", "at": [1650, 1.8, -800, 310, 18]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
