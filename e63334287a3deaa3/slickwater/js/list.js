@@ -138,6 +138,8 @@
       city/landmarks/midwest9
       city/landmarks/midwest-towers
       city/landmarks/midwest10
+      city/landmarks/midwest-public
+      city/landmarks/midwest11
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2
