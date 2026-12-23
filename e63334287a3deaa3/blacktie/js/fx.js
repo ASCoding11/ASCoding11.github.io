@@ -208,14 +208,16 @@
 
   // The way a grenade will go, while the arm is held back (player.js, p.lob): a thin line from the hand to where it lies still,
   // and round that spot, on the ground, how far it reaches (a sticky charge: a small ring on what it will stick to). Gold;
-  // broad and bright once a guard is within reach; pale and broken off where something close stops it. All one draw
+  // broad and bright once a guard is within reach; pale and broken off where something close stops it. Drawn twice: as it is
+  // seen, and faintly where a wall or a flight of steps hides it (from below, a ring on the steps can't be seen at all)
   var LOBN = 150;
   function makeLob() {
     var g = new T.InstancedBufferGeometry(), A = new Float32Array(LOBN * 4), B = new Float32Array(LOBN * 4);
     g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     g.setAttribute('iA', new T.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new T.InstancedBufferAttribute(B, 4)); g.instanceCount = 0;   // both ends: where, and how far along (metres; the ring: -1)
-    var m = new T.Mesh(g, new T.ShaderMaterial({
-      uniforms: { uPix: { value: 0.001 }, uCol: { value: new T.Vector3() }, uW: { value: 1 }, uAt: { value: 0 }, uA: { value: 0 } }, transparent: true, depthWrite: false, side: T.DoubleSide,
+    var U = { uPix: { value: 0.001 }, uCol: { value: new T.Vector3() }, uW: { value: 1 }, uAt: { value: 0 }, uA: { value: 0 } };
+    function mat(hid) { var o = {}; for (var k in U) o[k] = U[k]; o.uHid = { value: hid ? 1 : 0 }; return new T.ShaderMaterial({
+      uniforms: o, transparent: true, depthWrite: false, side: T.DoubleSide, depthFunc: hid ? T.GreaterDepth : T.LessEqualDepth,
       vertexShader: [
         'attribute vec4 iA; attribute vec4 iB; uniform float uPix, uW; varying vec2 vP; varying float vZ;',
         'void main(){ vec3 a = (viewMatrix * vec4(iA.xyz, 1.0)).xyz, b = (viewMatrix * vec4(iB.xyz, 1.0)).xyz; float n = -0.35; vP = vec2(position.x, mix(iA.w, iB.w, position.y));',
@@ -224,14 +226,17 @@
         '  vec3 p = mix(a, b, position.y); vec2 s = b.xy / -b.z - a.xy / -a.z; float l = length(s); s = l > 1e-6 ? s / l : vec2(0.0, 1.0);',
         '  p.xy += vec2(-s.y, s.x) * position.x * max(-p.z * uPix * uW, 0.004); p.z += 0.004 * -p.z; vZ = -p.z; gl_Position = projectionMatrix * vec4(p, 1.0); }'].join('\n'),
       fragmentShader: [
-        'uniform vec3 uCol; uniform float uAt, uA; varying vec2 vP; varying float vZ;',
-        'void main(){ float a = uA * smoothstep(1.0, 0.45, abs(vP.x)); if (vP.y >= 0.0) a *= smoothstep(0.25, 1.3, vP.y) * (0.5 + 0.5 * smoothstep(0.18, 0.34, abs(fract((vP.y - uAt) * 0.8) - 0.5) + 0.02)); if (a < 0.01) discard;',
-        '  gl_FragColor = vec4(uCol, a);', '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '}'].join('\n')
-    }));
-    m.frustumCulled = false; m.renderOrder = 7; m.visible = false; R.scene.add(m); F.lob = { g: g, A: A, B: B, mesh: m, k: 0 };
+        'uniform vec3 uCol; uniform float uAt, uA, uHid; varying vec2 vP; varying float vZ;',
+        'void main(){ float x = abs(vP.x), core = smoothstep(0.66, 0.46, x), a = uA * mix(0.42 * smoothstep(1.0, 0.7, x), 1.0, core);',
+        '  if (vP.y >= 0.0) a *= smoothstep(0.25, 1.3, vP.y) * (0.62 + 0.38 * smoothstep(0.18, 0.34, abs(fract((vP.y - uAt) * 0.8) - 0.5) + 0.02));',
+        '  a *= mix(1.0, vP.y >= 0.0 ? 0.3 * smoothstep(1.5, 4.0, vP.y) : 0.34, uHid); if (a < 0.01) discard;',
+        '  gl_FragColor = vec4(uCol * mix(0.05, 1.0, core), a);', '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '}'].join('\n')
+    }); }
+    var m = new T.Group(); [0, 1].forEach(function (hid) { var o = new T.Mesh(g, mat(hid)); o.frustumCulled = false; o.renderOrder = 8 - hid; m.add(o); });
+    m.visible = false; R.scene.add(m); F.lob = { g: g, A: A, B: B, mesh: m, u: U, k: 0 };
   }
   function stepLob(dt) {
-    var S = F.lob, p = RP.G.player, L = RP.G.running && p && p.alive && p.lob && p.lob.show ? p.lob : null, u = S.mesh.material.uniforms;
+    var S = F.lob, p = RP.G.player, L = RP.G.running && p && p.alive && p.lob && p.lob.show ? p.lob : null, u = S.u;
     S.k = L ? Math.min(1, S.k + dt * 7) : 0; S.mesh.visible = !!L; if (!L) return;
     var way = L.way, P = way.P, n = way.n / 3, k = 0, run = 0, i, j, d, e = way.end, f = way.first, sticky = L.id === 'sticky', hot = false, A = S.A, B = S.B;
     function seg(ax, ay, az, wa, bx, by, bz, wb) { if (k >= LOBN) return; var q = k++ * 4; A[q] = ax; A[q + 1] = ay; A[q + 2] = az; A[q + 3] = wa; B[q] = bx; B[q + 1] = by; B[q + 2] = bz; B[q + 3] = wb; }
@@ -250,8 +255,8 @@
         px = x; py = y; pz = z;
       }
     }
-    var c = way.near ? [0.75, 0.78, 0.82] : hot ? [1, 0.42, 0.16] : [0.91, 0.77, 0.42];
-    u.uCol.value.set(c[0], c[1], c[2]); u.uW.value = hot ? 2.3 : 1.5; u.uA.value = S.k * (way.near ? 0.55 : hot ? 0.95 : 0.8); u.uAt.value = (RP.G.time * 1.6) % 1000;
+    var c = way.near ? [0.75, 0.78, 0.82] : hot ? [2.4, 0.5, 0.1] : [2, 1.2, 0.26];
+    u.uCol.value.set(c[0], c[1], c[2]); u.uW.value = hot ? 4 : 3; u.uA.value = S.k * (way.near ? 0.65 : 1); u.uAt.value = (RP.G.time * 1.6) % 1000;
     u.uPix.value = 2 * Math.tan(R.camera.fov * Math.PI / 360) / M.clamp(R.renderer.domElement.height, 420, 1000);
     S.g.instanceCount = k; S.g.attributes.iA.needsUpdate = S.g.attributes.iB.needsUpdate = true;
   }

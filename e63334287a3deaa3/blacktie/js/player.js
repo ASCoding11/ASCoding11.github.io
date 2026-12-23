@@ -979,7 +979,7 @@
   }
   P.frame = function (p, dt) {
     var a = p.actor, d = def(p);
-    a.setBack(backGun(p));
+    a.setBack(backGun(p)); a.holdLeft(p.lob && p.lob.w > 0.06 ? p.lob.id : null);
     if (RP.Rag.atRest(a)) return;
     a.root.position.copy(p.rpos || p.pos); a.root.rotation.y = p.ryaw != null ? p.ryaw : p.yaw;   // drawn between simulation steps (main.js blend)
     // in cover the body is drawn a little nearer the wall than the collision circle allows, so the back rests on it,

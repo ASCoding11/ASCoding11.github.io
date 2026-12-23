@@ -688,8 +688,8 @@
       var g = men[i], d = flat(g.pos, SQ.pos); if (!(g.grenades > 0) || g.react > 0 || g.stagger > 0 || g.throwT > 0 || g.reloadT > 0 || g.blow || d < R[0] || d > R[1] || (g.act !== 'hide' && g.act !== 'open')) continue;
       var a = arc(g); if (!a) continue;
       g.grenades--; g.throwT = 0.85; SQ.nadeT = now + rng(TN.nade.wait) * TN.fire.pace[level()]; SQ.campT = now; say(g, 'nade'); dropToken(g);
-      g.actor.playUpper('throw', { speed: 1.2 }); RP.Audio.mech('pin', g.pos);
-      RP.after(0.47, function () { if (g.alive && !g.down && !(g.stagger > 0)) RP.Combat.throwProj('frag', g, a.from, a.v, WP.DEFS.frag); });
+      g.actor.playUpper('throw', { speed: 1.2 }); g.actor.holdLeft('frag'); RP.Audio.mech('pin', g.pos);
+      RP.after(0.47, function () { g.actor.holdLeft(null); if (g.alive && !g.down && !(g.stagger > 0)) RP.Combat.throwProj('frag', g, a.from, a.v, WP.DEFS.frag); });
       return;
     }
   }

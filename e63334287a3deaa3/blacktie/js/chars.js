@@ -1512,6 +1512,7 @@
   var GRIP_FIST = { index: [1.0, 1.2, 0.8], middle: [1.05, 1.2, 0.8], ring: [1.1, 1.2, 0.8], pinky: [1.15, 1.15, 0.8], thumb: [0.35, 0.55, 0.45] };
   var GRIP_PHONE = { index: [0.45, 0.4, 0.3], middle: [0.5, 0.45, 0.35], ring: [0.55, 0.5, 0.4], pinky: [0.6, 0.55, 0.4], thumb: [0.3, 0.35, 0.2] };
   var GRIP_FORE = { index: [0.75, 0.9, 0.6], middle: [0.9, 1.0, 0.7], ring: [0.95, 1.0, 0.7], pinky: [1.0, 1.0, 0.7], thumb: [0.3, 0.5, 0.35] };
+  var GRIP_BALL = { index: [0.55, 0.75, 0.45], middle: [0.6, 0.8, 0.5], ring: [0.7, 0.85, 0.5], pinky: [0.85, 0.85, 0.5], thumb: [0.35, 0.5, 0.35] };
   var HANDS = {}, _hq2 = new T.Quaternion(), _hv2 = new T.Vector3(), _hw2 = new T.Vector3();
   var GAX = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(function (a) { return new T.Vector3().fromArray(a); });
   function handRig(kind) {
@@ -1563,13 +1564,15 @@
     var wf = !held && !this.dead ? this._fist : 0;
     this._fistW = snap ? wf : M.approach(this._fistW || 0, wf, 10, dt);
     var ph = !!(this.phone && this.phone.visible);
-    if (this._gripR < 0.01 && this._gripL < 0.01 && this._fistW < 0.01 && !ph && !(melee && this._twoW > 0.01)) return;
+    var ball = this._left && !this.dead;
+    if (this._gripR < 0.01 && this._gripL < 0.01 && this._fistW < 0.01 && !ph && !ball && !(melee && this._twoW > 0.01)) return;
     var rig = handRig(this.body), b = this.bones;
     if (ph) curl(b, rig.r, GRIP_PHONE, 1);
     if (this._gripR > 0.01) curl(b, rig.r, melee ? GRIP_FIST : GRIP_GUN, this._gripR);
     if (this._gripL > 0.01) curl(b, rig.l, GRIP_FORE, this._gripL);
     if (this._fistW > 0.01) { curl(b, rig.r, GRIP_FIST, this._fistW); curl(b, rig.l, GRIP_FIST, this._fistW); }
     if (melee && this._twoW > 0.01) curl(b, rig.l, GRIP_FIST, this._twoW);
+    if (ball) curl(b, rig.l, GRIP_BALL, 1);
     // the hand bones are children of the arms already placed: refresh what hangs below them
     b.hand_r.updateMatrixWorld(true); b.hand_l.updateMatrixWorld(true);
   };
@@ -1604,6 +1607,17 @@
     var geo = RP.B.mergeGeos(list); geo.translate(0, e[1], e[2]);
     return (SHADES[name] = geo);
   }
+  // ------------------------------------------------------------------ something to throw, in the left hand
+  // in the fingers' curl, its long side along the knuckles; null: it has left the hand, or has been put away
+  var BALL_AT = [0.86, 0.04, 0.004];
+  AP.holdLeft = function (id) {
+    if ((this._leftId || null) === (id || null)) return; this._leftId = id || null;
+    if (this._left && this._left.parent) this._left.parent.remove(this._left); this._left = null;
+    var hand = this.bones.hand_l, m = id && hand && RP.Weapons.model(id); if (!m) return;
+    var g = palmOf(this.body, 'l'); hand.add(m); this._left = m;
+    m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3().crossVectors(g.fd, g.kn).normalize(), g.fd, g.kn));
+    m.position.copy(g.fd).multiplyScalar(g.len * BALL_AT[0]).addScaledVector(g.palm, BALL_AT[1]).addScaledVector(g.kn, BALL_AT[2]);
+  };
   // ------------------------------------------------------------------ a phone in the hand (calls and texting)
   // flat on the palm along the fingers, the screen away from it; there while the clip that wants it shows
   var PHONES = { phone: 'r', text: 'r', textF: 'r' }, phoneGeo = null, phoneMat = null;
