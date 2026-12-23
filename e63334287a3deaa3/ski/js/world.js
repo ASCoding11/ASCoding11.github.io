@@ -56,7 +56,7 @@
   // ---------- the world ----------
   class World {
     constructor(M, scene, q, G) {
-      this.M = M; this.scene = scene; this.q = q; this.G = G; this.g = new T.Group(); scene.add(this.g); this.ch = new Map(); this.jobs = []; this.start(); this.free = []; this.feats = new Map(); this.view = q > 1 ? 11 : q > 0 ? 10 : 8;
+      this.M = M; this.scene = scene; this.q = q; this.G = G; this.g = new T.Group(); scene.add(this.g); this.ch = new Map(); this.jobs = []; this.start(); this.free = []; this.feats = new Map(); this.view = q > 1 ? 11 : q > 0 ? 10 : 7;
       const c = [], step = q > 0 ? 1.7 : 2.6, edge = 40; for (let u = step / 2; u < edge; u += step) c.push(u); for (let u = edge + 2, s = 4; u < 112; u += s, s *= 1.3) c.push(u); c.push(118);
       this.u = c.slice().reverse().map((v) => -v).concat(c); this.nc = this.u.length; this.rs = q > 0 ? 1.5 : 2.4; this.nr = Math.round(CH / this.rs) + 1;
       const I = []; for (let j = 0; j < this.nr - 1; j++) for (let i = 0; i < this.nc - 1; i++) { const a = j * this.nc + i, b = a + 1, e = a + this.nc, f = e + 1; I.push(a, b, e, b, f, e); } this.index = new T.BufferAttribute(new Uint16Array(I), 1);
@@ -214,7 +214,7 @@
       if (a !== this.la) { this.la = a; for (const [f, g] of this.feats) if (f.d < d - 80) { this.drop(g); this.feats.delete(f); } }
       for (let k = a; k <= b; k++) if (!this.ch.has(k)) { const c = this.free.pop() || this.newChunk(); if (!c.in) { c.in = true; this.g.add(c.mesh); } c.ready = false; c.mesh.visible = false; c.near = k * CH - d < 150; c.I = null; this.ch.set(k, c); c.k = k; c.job = this.build(c, k); this.jobs.push([c, c.job]); }
       const t0 = performance.now(); while (this.jobs.length && performance.now() - t0 < ms) { const [c, j] = this.jobs[0]; if (c.job !== j || j.next().done) this.jobs.shift(); }
-      this.st.visible = d < 170; const nk = Math.floor(d / 12); if (nk !== this.nk) { this.nk = nk; for (const [k, c] of this.ch) { c.near = k * CH - d < (this.q > 1 ? 130 : 70); if (c.ready) this.lod(c); } }
+      this.st.visible = d < 170; const nk = Math.floor(d / 12); if (nk !== this.nk) { this.nk = nk; for (const [k, c] of this.ch) { c.near = k * CH - d < (this.q > 1 ? 130 : this.q > 0 ? 70 : 30); if (c.ready) this.lod(c); } }
     }
     hide(c) { c.job = null; c.ready = false; c.mesh.visible = false; for (const k in c.inst) c.inst[k].visible = false; if (c.pts) c.pts.visible = false; if (c.shell) c.shell.visible = false; if (c.shafts) c.shafts.forEach((s) => { s.visible = false; }); }
     drop(g) { this.g.remove(g); (g.userData.own || []).forEach((q) => q.dispose()); }
