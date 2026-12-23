@@ -36,13 +36,13 @@
     draw(acc / STEP, dt, real);
   }
   function step(dt) {
-    var L = G.level, i, l; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
+    var L = G.level, i, l; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { l.filter(gone).forEach(function (a) { if (a.dispose) a.dispose(); }); G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
     TW.Combat.step(dt); if (TW.Foes) { TW.Foes.stepLoose(dt); TW.Foes.stepSpikes(dt); } if (TW.Rag) { TW.Rag.keep(); TW.Rag.update(dt); } stepScripts(dt); if (TW.Kit.jobs) TW.Kit.jobs(dt); if (L.step) L.step(dt);
   }
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
   function draw(al, dt, real) {
     var L = G.level, P = G.player, l = G.actors, i; if (TW.Rag) TW.Rag.blend(al); if (P) P.draw(al, dt, real); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (L.draw) L.draw(dt, real);
-    if (P) { TW.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 60 ? 104 : P.height > 14 ? 52 : 26); } if (TW.Front) TW.Front.step(dt); if (TW.Water) TW.Water.update(dt); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); TW.FX.update(dt, real); if (TW.storyFrame) TW.storyFrame(G.paused ? 0 : real); if (TW.Audio) TW.Audio.frame(real); if (TW.Hud) TW.Hud.frame(real, dt); R.draw(real);
+    TW.Chars.rank(real); if (P) { TW.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 60 ? 104 : P.height > 14 ? 52 : 26); } if (TW.Front) TW.Front.step(dt); if (TW.Water) TW.Water.update(dt); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); TW.FX.update(dt, real); if (TW.storyFrame) TW.storyFrame(G.paused ? 0 : real); if (TW.Audio) TW.Audio.frame(real); if (TW.Hud) TW.Hud.frame(real, dt); R.draw(real);
   }
   H.step = step; H.tick = tick; H.advance = function (s) { for (var t = 0; t < s - 1e-6; t += 1 / 60) { TW.In.update(1 / 60); tick(1 / 60); } };
   H.go = function () { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }; H.halt = function () { cancelAnimationFrame(raf); raf = 0; };

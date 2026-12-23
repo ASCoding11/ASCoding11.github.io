@@ -29,14 +29,17 @@
       ['feet', "Goat's feet", 'Dodge again at once, and stay out of reach longer.', 110, 'M8 1L2 8L8 15'],
       ['belt', 'Tighter belt', 'The belt lasts half as long again.', 170, 'M1 4L9 12M9 4L1 12M5 1V15']]]
   ]; var BY = {}; N.LIST.forEach(function (g) { g[1].forEach(function (r) { BY[r[0]] = r; }); });
-  N.has = function (id) { return !!TW.save.runes[id]; };
+  N.lent = {};   // runes borrowed for one night (js/levels/hold.js)
+  N.has = function (id) { return !!(TW.save.runes[id] || N.lent[id]); }; N.owns = function (id) { return !!TW.save.runes[id]; }; N.by = function (id) { return BY[id]; };
+  N.lend = function (id) { N.lent[id] = 1; settle(); }; N.giveBack = function () { N.lent = {}; apply(); };
   function apply() {
-    var U = TW.TUNING, h = U.hammer, b = U.hero; if (!base) base = JSON.parse(JSON.stringify(U)); var B = base.hammer, C = base.hero, r = TW.save.runes;
+    var U = TW.TUNING, h = U.hammer, b = U.hero; if (!base) base = JSON.parse(JSON.stringify(U)); var B = base.hammer, C = base.hero, r = Object.assign({}, TW.save.runes, N.lent);
     h.backDmg = B.backDmg * (r.home ? 1.7 : 1); h.draw = B.draw * (r.quick ? .5 : 1); h.pin = B.pin * (r.quick ? 1.7 : 1); h.jumps = B.jumps + (r.long ? 3 : 0); h.jumpLen = B.jumpLen * (r.long ? 1.4 : 1); h.charges = B.charges + (r.spark ? 1 : 0); h.whirlT = B.whirlT * (r.pull ? 1.5 : 1);
     b.hp = C.hp * (1 + (r.back ? .25 : 0) + (r.back2 ? .25 : 0)); b.dodgeCool = r.feet ? .02 : C.dodgeCool; b.dodgeSafe = C.dodgeSafe * (r.feet ? 1.4 : 1); U.belt.t = base.belt.t * (r.belt ? 1.5 : 1);
   } N.apply = apply; apply();
-  N.cut = function (id) { var r = BY[id]; if (!r || N.has(id) || TW.save.silver < r[3] || r[5] && !N.has(r[5])) return false; TW.save.silver -= r[3]; TW.save.runes[id] = 1; apply(); TW.writeSave(); var P = G.player; if (P) { var k = P.hp / P.hpMax; if (P.hpMax < TW.TUNING.hero.hp && !P.hpOwn) { P.hpMax = TW.TUNING.hero.hp; P.hp = P.hpMax * k; } } A('charged'); A('hamStone', { vol: .7 }); return true; };
-  N.can = function () { return N.LIST.some(function (g) { return g[1].some(function (r) { return !N.has(r[0]) && TW.save.silver >= r[3] && (!r[5] || N.has(r[5])); }); }); };
+  function settle() { apply(); var P = G.player; if (P) { var k = P.hp / P.hpMax; if (P.hpMax < TW.TUNING.hero.hp && !P.hpOwn) { P.hpMax = TW.TUNING.hero.hp; P.hp = P.hpMax * k; } } }
+  N.cut = function (id) { var r = BY[id]; if (!r || N.owns(id) || TW.save.silver < r[3] || r[5] && !N.owns(r[5])) return false; TW.save.silver -= r[3]; TW.save.runes[id] = 1; settle(); TW.writeSave(); A('charged'); A('hamStone', { vol: .7 }); return true; };
+  N.can = function () { return N.LIST.some(function (g) { return g[1].some(function (r) { return !N.owns(r[0]) && TW.save.silver >= r[3] && (!r[5] || N.owns(r[5])); }); }); };
 
   // ------------------------------------------------------------------ silver: it scatters, and comes to him
   var WORTH = { draug: 4, draugb: 5, jotun: 13, jotunb: 11 };
@@ -59,7 +62,7 @@
   N.page = function (back) {
     var b = el('div', 'pane runes'), keep = null; function draw() {
       b.innerHTML = ''; b.appendChild(el('h2', '', tx('Runes'))); b.appendChild(el('p', 'purse', '<i></i><b>' + TW.save.silver + '</b> ' + tx('silver'))); var w = el('div', 'cols'); N.LIST.forEach(function (g) {
-        var c = el('section', '', '<h3>' + tx(g[0]) + '</h3>'); g[1].forEach(function (r) { var own = N.has(r[0]), shut = r[5] && !N.has(r[5]), poor = TW.save.silver < r[3], x = el('button', 'rune' + (own ? ' own' : poor || shut ? ' poor' : ''), N.sign(r[4]) + '<span><b>' + tx(r[1]) + '</b><em>' + tx(r[2]) + '</em></span><u>' + (own ? tx('Cut') : shut ? '&ndash;' : r[3]) + '</u>'); x.type = 'button'; x.setAttribute('aria-disabled', own || poor || shut ? 'true' : 'false'); x.addEventListener('click', function () { if (own) return; if (!N.cut(r[0])) { A('empty', { vol: .6 }); return; } keep = r[0]; draw(); }); x.dataset.id = r[0]; c.appendChild(x); }); w.appendChild(c);
+        var c = el('section', '', '<h3>' + tx(g[0]) + '</h3>'); g[1].forEach(function (r) { var own = N.owns(r[0]), shut = r[5] && !N.owns(r[5]), poor = TW.save.silver < r[3], x = el('button', 'rune' + (own ? ' own' : poor || shut ? ' poor' : ''), N.sign(r[4]) + '<span><b>' + tx(r[1]) + '</b><em>' + tx(r[2]) + '</em></span><u>' + (own ? tx('Cut') : shut ? '&ndash;' : r[3]) + '</u>'); x.type = 'button'; x.setAttribute('aria-disabled', own || poor || shut ? 'true' : 'false'); x.addEventListener('click', function () { if (own) return; if (!N.cut(r[0])) { A('empty', { vol: .6 }); return; } keep = r[0]; draw(); }); x.dataset.id = r[0]; c.appendChild(x); }); w.appendChild(c);
       }); b.appendChild(w); var x = el('button', 'back', '<span>' + tx('Back') + '</span>'); x.type = 'button'; x.addEventListener('click', back); b.appendChild(x); if (keep) { var q = b.querySelector('[data-id="' + keep + '"]'); if (q) q.focus({ preventScroll: true }); }
     } draw(); TW.Menu.put('runes', b, back);
   };

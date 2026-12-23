@@ -13,11 +13,11 @@
   'use strict';
   var T = THREE, M = TW.M;
   var Q = TW.QUALITY = {
-    // pr: pixel-ratio cap · shadow: map size · post: the HDR path · msaa · sea: wave detail · far: draw distance · lod: people's mid and far
+    // pr: pixel-ratio cap · shadow: map size · post: the HDR path · msaa · sea: wave detail · far: draw distance · lod: people's mid and far · half: shadows every other frame · faces: how many of them at full detail at once
     // distances · fx: how many particles · small: half-size textures · rain: drops · lights: moving point lights · coat: clear coat on the suits
-    low:    { pr: 0.85, shadow: 0,    post: false, msaa: 0, sea: 0, far: 2600, lod: [5.5, 14],  fx: 0.45, small: true,  rain: 700,  lights: 2, aniso: 2, coat: false, detail: 0 },
-    medium: { pr: 1.25, shadow: 1024, post: true,  msaa: 2, sea: 1, far: 3600, lod: [7.5, 17], fx: 0.75, small: false, rain: 1800, lights: 3, aniso: 6, coat: true,  detail: 1 },
-    high:   { pr: 1.5,  shadow: 2048, post: true,  msaa: 4, sea: 2, far: 4600, lod: [15, 42], fx: 1,    small: false, rain: 3200, lights: 4, aniso: 12, coat: true, detail: 2 }
+    low:    { pr: 0.85, shadow: 0,    post: false, msaa: 0, sea: 0, far: 2600, lod: [5.5, 14],  fx: 0.45, faces: 2, small: true,  rain: 700,  lights: 2, aniso: 2, coat: false, detail: 0 },
+    medium: { pr: 1.25, shadow: 1024, post: true,  msaa: 2, sea: 1, far: 3600, lod: [7.5, 17], fx: 0.75, half: true, faces: 3, small: false, rain: 1800, lights: 3, aniso: 6, coat: true,  detail: 1 },
+    high:   { pr: 1.5,  shadow: 2048, post: true,  msaa: 4, sea: 2, far: 4600, lod: [15, 42], fx: 1,    faces: 6, small: false, rain: 3200, lights: 4, aniso: 12, coat: true, detail: 2 }
   };
   var R = TW.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, time: 0, stats: { calls: 0, tris: 0 },
     flash: new T.Vector3(), hurt: 0, low: 0, speed: 0, charge: 0, wet: { value: 0 }, bolts: [], lodSwap: [] };
@@ -32,7 +32,7 @@
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping;
-    r.shadowMap.enabled = R.q.shadow > 0; r.shadowMap.type = T.PCFSoftShadowMap; r.info.autoReset = false; var smr = r.shadowMap.render; r.shadowMap.render = function (a, b, c) { if (TW.Chars) TW.Chars.shadowSwap(true); try { smr.call(r.shadowMap, a, b, c); } finally { if (TW.Chars) TW.Chars.shadowSwap(false); } };
+    r.shadowMap.enabled = R.q.shadow > 0; r.shadowMap.type = T.PCFSoftShadowMap; r.info.autoReset = false; var smr = r.shadowMap.render; r.shadowMap.render = function (a, b, c) { if (R.q.half && (R.frame & 1)) return; var n0 = r.info.render.triangles; /* Medium draws the shadows every other frame */ if (TW.Chars) TW.Chars.shadowSwap(true); try { smr.call(r.shadowMap, a, b, c); } finally { if (TW.Chars) TW.Chars.shadowSwap(false); } R.stats.shade = r.info.render.triangles - n0; };
     R.scene = new T.Scene(); R.camera = new T.PerspectiveCamera(TW.TUNING.camFov, 1, 0.12, R.q.far); R.scene.add(R.camera);
     var sun = R.sun = new T.DirectionalLight(0xffffff, 2.4); sun.castShadow = R.q.shadow > 0;
     if (sun.castShadow) { sun.shadow.mapSize.set(R.q.shadow, R.q.shadow); R.shadowSpan(26); sun.shadow.camera.near = 1; sun.shadow.camera.far = 420; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; }
