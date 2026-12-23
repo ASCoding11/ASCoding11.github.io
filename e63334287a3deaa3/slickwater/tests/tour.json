@@ -258,5 +258,10 @@
 {"area": "chelsea", "name": "14th and Sixth, the red corner", "at": [285, 1.7, 2445, 230, 16]},
 {"area": "chelsea", "name": "14th and Sixth, the grey steps", "at": [262, 1.7, 2466, 45, 16]},
 {"area": "chelsea", "name": "The church with the finned tower", "at": [1421, 1.7, 1833, 228, 14]},
+{"area": "downtown", "name": "The Whitehall Building over the Battery", "at": [668, 30, 6508, 331, 5]},
+{"area": "downtown", "name": "St Peter's on Barclay Street", "at": [673, 1.7, 5366, 162, 14]},
+{"area": "downtown", "name": "The firehouse on Lafayette Street", "at": [996, 1.7, 4596, 56, 14]},
+{"area": "downtown", "name": "Home Life and its neighbours, from City Hall Park", "at": [873, 60, 5175, 249, 2]},
+{"area": "downtown", "name": "The Cary Building, Reade Street", "at": [634, 1.7, 5019, 153, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

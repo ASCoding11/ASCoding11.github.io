@@ -117,6 +117,7 @@
       city/landmarks/civic
       city/landmarks/downtownrows
       city/landmarks/downtownlofts
+      city/landmarks/downtownmarks
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
