@@ -31,6 +31,7 @@
 
   // ------------------------------------------------------------------ the tower on four legs (1977) with its roof cut at 45 degrees, and the church under its corner
   S('citi', { kind: 1, bay: 1.5, fh: 3.95, w: 1.5, h: 1.95, sill: 1, n: 1, mw: 0.05, dep: 0.05, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#c3c7c8', mu: '#8d9395', gl: '#a9b9c2', f0: 0.2, bl: 0.2, e: 0, metal: 0.55, rough: 0.35, grit: 0.15 }); S('citiP', { kind: 0, jw: 1.5, jh: 1.97 }, 'citi'); S('citiR', { kind: 2, wall: '#b3b9bb', tex: 'stucco', metal: 0.4 }); S('peter', { kind: 0, tex: 'stone', wall: '#8f8782', jw: 1.6, jh: 0.8, rough: 0.6 });
+  E.shopRow('citigroup', [['e', 1189.2, -697.6, 30.9, 16, 4], ['e', 1189.2, -667.2, 29.9, 12, 4.5], ['s', 1145.1, -654.2, 31.3, 14.6, 4.5]], 'white');
   L.add('citigroup', {
     x: 1107, z: -678, near: 210, high: 90, cut: [[1109.5, -685.9, 4]],
     shell: function (k) {
@@ -48,7 +49,7 @@
     detail: function (k) {
       // the plaza at 53rd Street: steps, low walls, trees, tables; the way down to the trains
       var i; k.box(1086, -670, 41, 30, 0.1, 0.18, 'brickPlz', { plain: true }); for (i = 0; i < 4; i++) E.planter(k, 1069 + (i & 1) * 9, -684 + (i >> 1) * 20, 3.4, 3.4, 0.7, 'peter', 'hedge'); k.box(1073, -672, 0.4, 9, 0, 1.1, 'citiP', { plain: true }); k.box(1079, -672, 0.4, 9, 0, 1.1, 'citiP', { plain: true }); k.quad([1073.2, 0.2, -676.5], [1073.2, 0.2, -667.5], [1078.8, 0.2, -667.5], [1078.8, 0.2, -676.5], 'blackstone', { n: [0, 1, 0] });
-      for (i = 0; i < 8; i++) { var x = 1088 + (i % 4) * 4, z = -664 + (i >> 2) * 5; k.lathe(x, z, [[0.4, 0.86], [0.4, 0.9], [0, 0.91]], 8, 'chrome'); k.tube([[x, 0.18, z], [x, 0.88, z]], 0.03, 4, 'chrome'); } E.front(k, 's', 1155, -654.2); shops(k, -34, 32, 6, 5.4, 'clothR'); E.front(k, 'e', 1189.2, -682); shops(k, -26, 26, 6, 5.4); E.front(k, 'w', 1095.7, -677.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1); E.front(k, 's', 1106.7, -666.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1);
+      for (i = 0; i < 8; i++) { var x = 1088 + (i % 4) * 4, z = -664 + (i >> 2) * 5; k.lathe(x, z, [[0.4, 0.86], [0.4, 0.9], [0, 0.91]], 8, 'chrome'); k.tube([[x, 0.18, z], [x, 0.88, z]], 0.03, 4, 'chrome'); } E.front(k, 's', 1175, -654.2); shops(k, -13, 13, 6, 4.9, 'clothR'); E.shopDraw(k, 'citigroup', 'citiP', true); E.front(k, 'w', 1095.7, -677.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1); E.front(k, 's', 1106.7, -666.85); E.doors(k, 0, 8, 4, 'glassDoor', 0.1);
     }
   });
 

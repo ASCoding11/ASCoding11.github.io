@@ -83,20 +83,20 @@
   };
   // Real shops in a front of ours. E.shopRow(id, rows, colour) says where, as the file is read; E.shopDraw(k, id, pier style) builds what is round them, in the detail. A row:
   // [side 'n' 's' 'e' 'w', the wall's x, z of its middle (for n and s: x of its middle, the wall's z), length, the lobby's middle from the left end (-1: none), its width, [from, to] a gap
-  // for an entrance of one's own, metres from the middle, + to the right]. Place and length must be those of the front in shops.bin (within 3 m), which knows what shops it has.
+  // for an entrance of one's own, metres from the middle, + to the right]. w: { g: the height of it all (5), slim: thin metal between the panes, for lobbies }. Place and length must be those of the front in shops.bin (within 3 m), which knows what shops it has.
   var P0 = { plain: true }, PAINTS = { cream: 'c9bfa9', white: 'cbc9c1', grey: '9c9d9b', blue: 'a3a9ac', tan: 'a89a80', dark: '4a4d4e', black: '2c2d2e', olive: '63675a', red: '5f3329' }, OUT = 0.13, BYID = {}; E.ROWS = [];
   Object.keys(PAINTS).forEach(function (n) { S('tsF' + n, { kind: 0, px: 2, py: 1, tex: 'stucco', wall: '#' + PAINTS[n], metal: 0.3, rough: 0.45, grit: 0.35 }); });
   E.nearest = function (c) { var b = 'grey', m = 1e9, v = parseInt(c.slice(1), 16); Object.keys(PAINTS).forEach(function (n) { var u = parseInt(PAINTS[n], 16), d = Math.abs((u >> 16) - (v >> 16)) + Math.abs((u >> 8 & 255) - (v >> 8 & 255)) + Math.abs((u & 255) - (v & 255)); if (d < m) { m = d; b = n; } }); return b; };
-  E.shopRow = function (id, rows, c) {
-    BYID[id] = rows.map(function (q, i) { var f = q[0], ew = f === 'e' || f === 'w', h = q[3] / 2 * (f === 'w' || f === 's' ? 1 : -1), X = q[1] + (f === 'w' ? -OUT : f === 'e' ? OUT : 0), Z = q[2] + (f === 'n' ? -OUT : f === 's' ? OUT : 0), o = { a: ew ? [X, Z - h] : [X - h, Z], b: ew ? [X, Z + h] : [X + h, Z], H: 9, n: Math.max(2, Math.round(q[3] / 3.2)), d: i + id.length, c: c, g: 5, e: 0.4, q: q }; E.ROWS.push(o); return o; });
+  E.shopRow = function (id, rows, c, w) {
+    BYID[id] = rows.map(function (q, i) { var f = q[0], ew = f === 'e' || f === 'w', h = q[3] / 2 * (f === 'w' || f === 's' ? 1 : -1), X = q[1] + (f === 'w' ? -OUT : f === 'e' ? OUT : 0), Z = q[2] + (f === 'n' ? -OUT : f === 's' ? OUT : 0), o = { a: ew ? [X, Z - h] : [X - h, Z], b: ew ? [X, Z + h] : [X + h, Z], H: 9, n: Math.max(2, Math.round(q[3] / (ew ? 3.2 : 4.6))), d: i + id.length, c: c, g: w && w.g || 5, slim: w && w.slim, e: 0.4, q: q }; E.ROWS.push(o); return o; });
   };
   E.shopDraw = function (k, id, plain, glass) {
     BYID[id].forEach(function (o) {
-      var q = o.q, L = q[3], n = o.n, bw = (L - 0.8) / n, fr = 'tsF' + o.c, gap = q[6], j, inGap = function (x, m) { return gap && x > gap[0] - m && x < gap[1] + m; }; E.front(k, q[0], q[1], q[2]);
-      for (j = 0; j <= n; j++) { var x = -L / 2 + 0.4 + j * bw, wd = j === 0 || j === n ? 0.7 : Math.min(0.62, bw * 0.17); if (!inGap(x, 0)) k.box(x + (j === 0 ? -0.05 : j === n ? 0.05 : 0), 0.17, wd, 0.34, 0, 4.18, plain, P0); }
-      k.box(0, 0.07, L, 0.14, 4.18, 5, fr, { plain: true, under: true }); k.box(0, 0.24, L, 0.48, 5, 5.22, plain, { plain: true, under: true }); k.box(0, 0.09, L, 0.18, 0, 0.5, fr, P0);
-      for (j = 0; j < n; j++) if ((j + o.d) % 3 === 1 || n < 3 && j === n - 1) { var u = -L / 2 + 0.4 + (j + 0.5) * bw; if (inGap(u, 0.7) || q[4] >= 0 && Math.abs(u + L / 2 - q[4]) < q[5] / 2 + 0.6) continue; E.doors(k, u, 1.15, 2.75, 'glassDoor', 0.2); k.box(u, 0.12, 1.5, 0.24, 2.75, 2.9, fr, { plain: true, under: true }); }
-      if (q[4] >= 0) { var m = q[4] - L / 2, w = Math.min(3.6, q[5] - 0.6); E.pane(k, m - q[5] / 2 + 0.1, m + q[5] / 2 - 0.1, 0.05, 4.9, 0.22, plain, P0); E.doors(k, m, w, 3.1, glass ? 'glassDoor' : 'door', 0.25); E.canopy(k, m, w + 1, 2.2, 3.5, 'chrome', { t: 0.35 }); }
+      var q = o.q, L = q[3], n = o.n, bw = (L - 0.8) / n, fr = 'tsF' + o.c, gap = q[6], G = o.g, y1 = G * 0.836, j, inGap = function (x, m) { return gap && x > gap[0] - m && x < gap[1] + m; }; E.front(k, q[0], q[1], q[2]);
+      for (j = 0; j <= n; j++) { var x = -L / 2 + 0.4 + j * bw, wd = o.slim ? bw * 0.16 : j === 0 || j === n ? 0.7 : Math.min(0.62, bw * 0.17); if (!inGap(x, 0)) k.box(x + (j === 0 ? -0.05 : j === n ? 0.05 : 0), o.slim ? 0.09 : 0.17, wd, o.slim ? 0.18 : 0.34, 0, y1, o.slim ? fr : plain, P0); }
+      k.box(0, 0.07, L, 0.14, y1, G, fr, { plain: true, under: true }); k.box(0, 0.24, L, 0.48, G, G + 0.22, plain, { plain: true, under: true }); k.box(0, 0.09, L, 0.18, 0, G * 0.1, fr, P0);
+      for (j = 0; j < n; j++) if ((j + o.d) % 3 === 1 && (n < 14 || (j + o.d) % 2 || q[0] === 'e' || q[0] === 'w') || n < 3 && j === n - 1) { var u = -L / 2 + 0.4 + (j + 0.5) * bw; if (inGap(u, 0.7) || q[4] >= 0 && Math.abs(u + L / 2 - q[4]) < q[5] / 2 + 0.6) continue; E.doors(k, u, 1.15, 2.75, 'glassDoor', 0.2); k.box(u, 0.12, 1.5, 0.24, 2.75, 2.9, fr, { plain: true, under: true }); }
+      if (q[4] >= 0) { var m = q[4] - L / 2, w = Math.min(3.6, q[5] - 0.6); E.pane(k, m - q[5] / 2 + 0.1, m + q[5] / 2 - 0.1, 0.05, G - 0.1, 0.22, o.slim ? 'lobby' : plain, P0); E.doors(k, m, w, 3.1, glass ? 'glassDoor' : 'door', 0.25); E.canopy(k, m, w + (o.slim ? 2.4 : 1), o.slim ? 3.2 : 2.2, 3.5, 'chrome', { t: 0.35 }); }
     }); k.at();
   };
   // steps you can walk up (k.steps only draws them): the same numbers, from the face f of a wall at x, z; call it in a shell
