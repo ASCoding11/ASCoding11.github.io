@@ -231,7 +231,7 @@
   // where a patrol car may go: the streets, a shut bridge as far as the cut, and the ramps up to it that the traffic stays off
   var up = null; function may(e) { if (e.cut || e.far) return false; if (e.ok || e.shut) return true; if (!up) { up = {}; (R().cuts || []).forEach(function (c) { R().N[c.e.a].e.forEach(function (i) { if (R().E[i].kind === 'ramp') up[i] = 1; }); }); } return !!up[e.i]; }
   var _y = { x: 0, y: 0, z: 0, yaw: 0 };
-  function line(e, s0, s1, P) { var d = s1 > s0 ? 1 : -1, off = middle(e, d), lo = Math.min(e.da || 0, e.L * 0.4), hi = e.L - Math.min(e.db || 0, e.L * 0.4), n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / 16)), i, s; for (i = 0; i <= n; i++) { s = M.clamp(s0 + (s1 - s0) * i / n, lo, hi); R().at(e, s, off, _a); var k = P.length; if (Math.hypot(_a.x - P[k - 2], _a.z - P[k - 1]) > 2.5) P.push(_a.x, _a.z); } return P; }
+  function line(e, s0, s1, P) { var d = s1 > s0 ? 1 : -1; if (P.length === 2) s0 += d * Math.min(9, Math.abs(s1 - s0) * 0.5); var off = middle(e, d), lo = Math.min(e.da || 0, e.L * 0.4), hi = e.L - Math.min(e.db || 0, e.L * 0.4), n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / 16)), i, s; for (i = 0; i <= n; i++) { s = M.clamp(s0 + (s1 - s0) * i / n, lo, hi); R().at(e, s, off, _a); var k = P.length; if (Math.hypot(_a.x - P[k - 2], _a.z - P[k - 1]) > 2.5) P.push(_a.x, _a.z); } return P; }
   X.way = way;
   // along the streets to (tx, tz), or straight at it when they can see it
   function steer(u, tx, tz, want, direct, dt, sp) {
@@ -258,13 +258,18 @@
     if (direct && bend > 1.5 && sp > 5 && u.v.v > 0) { c.steer = Math.sign(w); c.hand = 1; c.throttle = 0.3; c.brake = 0; return; }   // (you went past: round on the handbrake)
     c.steer = M.clamp(w * 1.9 + dodge * 0.55, -1, 1); c.throttle = want > sp ? Math.min(1, (want - sp) * 0.5 + 0.12) : 0; c.brake = want < sp - 0.8 ? Math.min(1, (sp - want) * 0.25) : 0;
   }
+  // to another place altogether. Vehicles.place is for a car that goes a little further each step: it takes the turn since the last one for spin, and the wheels keep the ground they had
+  function setDown(v, x, y, z, yaw, sp) {
+    v.yaw = yaw; RP.Vehicles.place(v, x, y, z, yaw, sp); v.w = v.steer = v.vy = v.vp = v.vr = v.roll = 0; var s = Math.sin(yaw), c = Math.cos(yaw), tw = v.ty.two ? 0 : v.ty.track / 2, zb = v.ty.wb / 2;
+    for (var i = 0; i < 4; i++) { var a = i & 1 ? -tw : tw, b = i < 2 ? zb : -zb; v.gnd[i] = W.ground(x + a * c + b * s, z - a * s + b * c, y + 0.9).y; v.gv[i] = 0; } v.pitch = Math.atan2((v.gnd[2] + v.gnd[3] - v.gnd[0] - v.gnd[1]) / 2, v.ty.wb); v.pos.y = (v.gnd[0] + v.gnd[1] + v.gnd[2] + v.gnd[3]) / 4;
+  }
   // caught in a jam where nobody can see it: it goes on from a free place further along its own way. Never in view, never near you, never out of view into view
   function hop(u) {
     var v = u.v, Q = u.P, p = P().pos, i, k, L = RP.Vehicles.list; if (sees(v.pos) || dist(v.pos, p) < 55 || (u.hopT || 0) > G.time) return false; u.hopT = G.time + 0.5;
     for (i = u.i; i < Math.min(Q.length - 2, u.i + 14); i += 2) {
       _p.x = Q[i]; _p.z = Q[i + 1]; var far = Math.hypot(_p.x - v.pos.x, _p.z - v.pos.z); if (far < 9 || far < (u.late || 0) * 0.7) continue; if (far > 90 || dist(_p, p) < 55 || !RP.Collide.ready(_p.x, _p.z)) break; _p.y = W.ground(_p.x, _p.z, v.pos.y + 1.5).y; if (Math.abs(_p.y - v.pos.y) > 2.5 || sees(_p) || W.blocked(_p.x, _p.y + 0.4, _p.z, 1.4, 1)) continue;
       for (k = 0; k < L.length; k++) if (L[k] !== v && Math.hypot(L[k].pos.x - _p.x, L[k].pos.z - _p.z) < 7) break; if (k < L.length) continue;
-      var yaw = Math.atan2(Q[i + 2] - Q[i], Q[i + 3] - Q[i + 1]); RP.Vehicles.place(v, _p.x, _p.y, _p.z, yaw, 8); v.vx = Math.sin(yaw) * 8; v.vz = Math.cos(yaw) * 8; u.i = i + 2; u.stuck = u.back = u.sh = 0; u.tries = 0; u.ax = null; u.late = Math.max(0, (u.late || 0) - far); X.hops++; return true;
+      var yaw = Math.atan2(Q[i + 2] - Q[i], Q[i + 3] - Q[i + 1]); setDown(v, _p.x, _p.y, _p.z, yaw, 8); u.i = i + 2; u.stuck = u.back = u.sh = 0; u.tries = 0; u.ax = null; u.late = Math.max(0, (u.late || 0) - far); X.hops++; return true;
     } return false;
   }
   X.hops = 0; X.heli = null;
