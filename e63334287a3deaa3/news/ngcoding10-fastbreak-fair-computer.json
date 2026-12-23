@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Fastbreak: a fair fight on every level",
+  "tags": ["Fastbreak"],
+  "items": [
+    "The computer's shots no longer get a hidden boost, and both teams now run, jump, shoot and steal by the same rules. Harder levels just play smarter: tighter defense, quicker help and better shots.",
+    "A hand in your face now really shrinks the green window on your shot meter, so work for the open look.",
+    "Grabbing a rebound in the air no longer carries you out of bounds, and the game is lighter to draw."
+  ],
+  "es": {
+    "Fastbreak: a fair fight on every level": "Fastbreak: una pelea justa en todos los niveles",
+    "Fastbreak": "Fastbreak",
+    "The computer's shots no longer get a hidden boost, and both teams now run, jump, shoot and steal by the same rules. Harder levels just play smarter: tighter defense, quicker help and better shots.": "Los tiros del ordenador ya no tienen ninguna ventaja oculta, y los dos equipos corren, saltan, tiran y roban con las mismas reglas. Los niveles difíciles simplemente juegan mejor: defensa más pegada, ayudas más rápidas y mejores tiros.",
+    "A hand in your face now really shrinks the green window on your shot meter, so work for the open look.": "Una mano en la cara ahora sí reduce la zona verde de tu medidor de tiro, así que busca el tiro abierto.",
+    "Grabbing a rebound in the air no longer carries you out of bounds, and the game is lighter to draw.": "Atrapar un rebote en el aire ya no te saca de la pista, y el juego es más ligero de dibujar."
+  }
+}
