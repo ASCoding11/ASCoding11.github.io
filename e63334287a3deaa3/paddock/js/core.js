@@ -30,7 +30,7 @@
   // the numbers of one car with its parts on
   function spec(id, tune) {
     const c = FP.carOf(id), t = cleanTune(tune), race = !!c.race, P = (race ? [1, 1.03, 1.06, 1.09] : [1, 1.08, 1.17, 1.28])[t.power], tg = Math.min(5, c.tyre + t.tyre * (race ? 1 : 1)), ty = FP.TYRES[tg];
-    const s = { id: c.id, c, t, m: c.m * (race ? [1, 0.985, 0.97, 0.955] : [1, 0.95, 0.90, 0.85])[t.weight], f: c.f, wb: c.wb, tk: c.tk, cg: c.cg * [1, 0.95, 0.90][t.susp], r: c.r, tyre: tg, mu: ty.mu, C: ty.C, sa: Math.tan(ty.peak * PI / 180), sx: 0.075 + ty.peak * 0.006,
+    const s = { id: c.id, c, t, m: c.m * (race ? [1, 0.985, 0.97, 0.955] : [1, 0.95, 0.90, 0.85])[t.weight], f: c.f, wb: c.wb, tk: c.tk, cg: c.cg * [1, 0.95, 0.90][t.susp], r: c.r, tyre: tg, mu: ty.mu, C: ty.C, sa: Math.tan(ty.peak * PI / 180), sx: 0.075 + ty.peak * 0.006, pull: c.pull || 1,
       nm: c.nm * P, P: c.hp * 745.7 * P, rp: c.rp, rt: c.rt, red: c.red, ev: !!c.snd.ev, lag: c.lag || 0, bst: c.lag ? c.bst : 0, shift: c.shift, n: c.gears, lsd: c.lsd, lock: c.lock * PI / 180,
       cd: 0.5 * RHO * c.cd, br: c.br * [1, 1.08, 1.15][t.brake] * G, bias: clamp((c.f + 0.13) + t.bias * 0.06, 0.45, 0.82), rs: clamp(c.rs + t.bal * 0.08, 0.35, 0.8), ls: 0.10 };
     const add = race ? 0 : [0, 0.22, 0.45][t.aero], w = 1 + t.wing * 0.3 + (race ? t.aero * 0.08 : 0); s.dF = 0.5 * RHO * (c.dn[0] + add * 0.75) * w; s.dR = 0.5 * RHO * (c.dn[1] + add) * w; s.cd += 0.5 * RHO * (add * 0.10 + (c.dn[0] + c.dn[1] + add) * t.wing * 0.055 + (race ? t.aero * 0.02 : 0));
@@ -63,7 +63,7 @@
     const drv = s.aw === 0 ? 1 - s.f + 0.10 : s.aw === 1 ? s.f - 0.08 : 1;
     for (let p = 0; p < 2; p++) for (let i = n - 1; i >= 0; i--) { const j = (i + 1) % n, v = V[j], h = hold(v, j), lat = Math.min(1, v * v * Math.abs(K[j]) / Math.max(1, h + G * Math.abs(t.bk[j]))), a = Math.min(h * Math.sqrt(1 - lat * lat * 0.96) * 0.92, s.br * 1.02 * (1 + dn * v * v / (s.m * G) * 0.55)) + s.cd * v * v / s.m + G * t.g[i]; V[i] = Math.min(V[i], Math.sqrt(v * v + 2 * Math.max(1, a) * ds)); }
     const B = new Float32Array(n); for (let i = 0; i < n; i++) B[i] = V[i];
-    for (let p = 0; p < 2; p++) for (let i = 0; i < n; i++) { const j = (i + 1) % n, v = V[i], m2 = muAt(v), lat = Math.min(1, v * v * Math.abs(K[i]) / Math.max(1, hold(v, i) + G * Math.abs(t.bk[i]))), a = Math.min(push(s, v) / s.m, m2 * (G * drv + (s.aw === 1 ? s.dF : s.aw === 0 ? s.dR : dn) * v * v / s.m) * Math.sqrt(1 - lat * lat * 0.97)) - (s.cd * v * v / s.m + 0.013 * G) - G * t.g[i]; V[j] = Math.min(V[j], Math.sqrt(Math.max(9, v * v + 2 * a * ds))); }
+    for (let p = 0; p < 2; p++) for (let i = 0; i < n; i++) { const j = (i + 1) % n, v = V[i], m2 = muAt(v), lat = Math.min(1, v * v * Math.abs(K[i]) / Math.max(1, hold(v, i) + G * Math.abs(t.bk[i]))), a = Math.min(push(s, v) / s.m, (1 + (s.pull - 1) * Math.pow(1 - lat * lat, 2) * (1 - smooth(27, 42, v))) * m2 * (G * drv + (s.aw === 1 ? s.dF : s.aw === 0 ? s.dR : dn) * v * v / s.m) * Math.sqrt(1 - lat * lat * 0.97)) - (s.cd * v * v / s.m + 0.013 * G) - G * t.g[i]; V[j] = Math.min(V[j], Math.sqrt(Math.max(9, v * v + 2 * a * ds))); }
     let T = 0; for (let i = 0; i < n; i++) T += ds / V[i]; return { v: V, brake: B, time: T, top };
   }
   // one number for how quick a car is, from its time round an imaginary mix of roads: about 200 for the slowest, 1000 for the fastest
@@ -75,7 +75,7 @@
   class Car {
     constructor(id, tune) { this.s = spec(id, tune); this.id = this.s.id; this.w = new Float64Array(4); this.fz = new Float64Array(4); this.sl = new Float64Array(4); this.bk = new Float64Array(4).fill(1); this.sf = new Uint8Array(4); this.skid = new Float64Array(4); this.grip = 1; this.help = { steer: 1, abs: 1, tc: 1, esc: 1, auto: 1 }; this.ctl = { steer: 0, gas: 0, brake: 0, hb: 0, up: 0, down: 0 }; this.reset(0, 0, 0, 0); }
     reset(x, z, h, y) {
-      Object.assign(this, { x, z, h, y: y || 0, vx: 0, vz: 0, vy: 0, r: 0, u: 0, v: 0, st: 0, gear: 1, rpm: this.s.idle, thr: 0, brk: 0, tcf: 1, boost: 0, shiftT: 0, holdT: 0, ax: 0, ay: 0, pitch: 0, roll: 0, idx: -1, uu: 0, lat: 0, air: 0, hit: 0, hitV: 0, scr: 0, off: 0, dist: 0, tow: 0, lim: false, wrong: 0, stuck: 0 });
+      Object.assign(this, { x, z, h, y: y || 0, vx: 0, vz: 0, vy: 0, r: 0, u: 0, v: 0, st: 0, gear: 1, du: 0, rpm: this.s.idle, thr: 0, brk: 0, tcf: 1, boost: 0, shiftT: 0, holdT: 0, ax: 0, ay: 0, pitch: 0, roll: 0, idx: -1, uu: 0, lat: 0, air: 0, hit: 0, hitV: 0, scr: 0, off: 0, dist: 0, tow: 0, lim: false, wrong: 0, stuck: 0 });
       this.w.fill(0); this.bk.fill(1); this.skid.fill(0);
     }
     // place on a circuit: s metres past the line, lat metres to the left
@@ -143,17 +143,17 @@
         const dF = (this.w[0] - this.w[1]), dR = (this.w[2] - this.w[3]), lk = s.lsd * s.m * 0.9;
         for (let q = 0; q < 4; q++) {
           const fo = q < 2 ? s.a : -s.b, le = (q & 1 ? -0.5 : 0.5) * s.tk, wu0 = u - r * le, wv0 = v + r * fo, fr2 = q < 2, wu = fr2 ? wu0 * cs + wv0 * sn : wu0, wv = fr2 ? -wu0 * sn + wv0 * cs : wv0, au = Math.max(Math.abs(wu), 2.8), Fz = this.fz[q], k = this.sf[q], sg = k === 0 ? SURF.road : k === 1 ? SURF.kerb : k === 2 ? SURF.tar : k === 3 ? SURF.grass : SURF.gravel, F0 = s.m * G / 4;
-          const mu = s.mu * gr * (k > 2 ? sg * lerp(1, 1.0 / s.mu, 0.6) : sg) * (1 - s.ls * (Fz / F0 - 1) * (Fz > F0 ? 1 / (1 + 0.12 * (Fz / F0 - 1)) : 1)), sxp = s.sx * (k > 2 ? 1.8 : 1), sap = s.sa * (k > 2 ? 1.7 : 1), sx = (this.w[q] * s.r - wu) / au, ta = wv / au, a = sx / sxp, b = ta / sap, sig = Math.sqrt(a * a + b * b), B = Math.tan(PI / (2 * s.C)), D = Math.max(0, mu * Fz), Fm = D * Math.sin(s.C * Math.atan(B * sig)), k1 = sig > 1e-4 ? Fm / sig : D * s.C * B, fx = k1 * a, fy = -k1 * b;
+          const mu = s.mu * gr * (k > 2 ? sg * lerp(1, 1.0 / s.mu, 0.6) : sg) * (1 - s.ls * (Fz / F0 - 1) * (Fz > F0 ? 1 / (1 + 0.12 * (Fz / F0 - 1)) : 1)), sxp = s.sx * (k > 2 ? 1.8 : 1), sap = s.sa * (k > 2 ? 1.7 : 1), sx = (this.w[q] * s.r - wu) / au, ta = wv / au, a0 = sx / sxp, b = ta / sap, pl = dv[q] && sx > 0 && s.pull !== 1 ? 1 + (s.pull - 1) * Math.pow(a0 * a0 / (a0 * a0 + b * b + 1e-6), 2) * (1 - smooth(27, 42, u)) : 1, a = a0 / pl, sig = Math.sqrt(a * a + b * b), B = Math.tan(PI / (2 * s.C)), D = Math.max(0, mu * Fz), Fm = D * Math.sin(s.C * Math.atan(B * sig)), k1 = sig > 1e-4 ? Fm / sig : D * s.C * B, fx = k1 * a * pl, fy = -k1 * b; // pull: how much better (or worse) than the plain sums this car gets away in a straight line
           // drive: shared between the wheels, and a limited slip differential passes some from the faster wheel to the slower
           let T = Td * dv[q]; if (fr2) T += s.aw > 0 ? (q ? 1 : -1) * clamp(dF * lk * 0.25, -Math.abs(Td) * 0.3 * s.lsd - 40, Math.abs(Td) * 0.3 * s.lsd + 40) : 0; else T += s.aw < 1 ? (q === 3 ? 1 : -1) * clamp(dR * lk * 0.25, -Math.abs(Td) * 0.45 * s.lsd - 60, Math.abs(Td) * 0.45 * s.lsd + 60) : 0;
           let bt = Fb * (fr2 ? s.bias : 1 - s.bias) / 2 * s.r; if (H.abs) { if ((sx < -sxp * 1.05 || (H.hum && fr2 && sig > 1.02 && Math.abs(ta) > sap * 0.55)) && this.u > 3) this.bk[q] = Math.max(0.12, this.bk[q] - 26 * h2); else this.bk[q] = Math.min(1, this.bk[q] + 9 * h2); bt *= this.bk[q]; } if (c.hb && !fr2) bt += s.m * G * 0.55 * s.r;
-          const Id = s.Iw + (dv[q] && this.shiftT <= 0 ? s.Ie * ga * ga * dv[q] : 0), slope2 = D * s.C * B / (sxp * au) * s.r * s.r * (sig > 1 ? 0.35 : 1); let dw = (T - fx * s.r) * h2 / (Id + slope2 * h2); this.w[q] += dw; const bb = bt * h2 / (Id + slope2 * h2 * 0.0); if (this.w[q] > 0) this.w[q] = Math.max(wu > 0 ? 0 : Math.min(0, this.w[q]), this.w[q] - bb); else this.w[q] = Math.min(0, this.w[q] + bb);
+          const Id = s.Iw + (dv[q] && this.shiftT <= 0 ? s.Ie * ga * ga * dv[q] : 0), slope2 = D * s.C * B / (sxp * au) * s.r * s.r * (sig > 1 ? 0.35 : 1); let dw = ((T - fx * s.r) * h2 + slope2 * h2 * this.du / s.r) / (Id + slope2 * h2); /* du: the road is speeding up under the wheel too; without it every launch dragged */ this.w[q] += dw; const bb = bt * h2 / (Id + slope2 * h2 * 0.0); if (this.w[q] > 0) this.w[q] = Math.max(wu > 0 ? 0 : Math.min(0, this.w[q]), this.w[q] - bb); else this.w[q] = Math.min(0, this.w[q] + bb);
           const maxW = s.red * 1.03 / Math.abs(ga) * TAU / 60; if (dv[q] && this.gear > 0 && this.w[q] > maxW && this.shiftT <= 0) this.w[q] = Math.max(maxW, this.w[q] - 60 * h2 * 10);
           const fX = fr2 ? fx * cs - fy * sn : fx, fY = fr2 ? fx * sn + fy * cs : fy; X += fX; Y += fY; M += fY * fo - fX * le;
-          this.skid[q] = sig > 1.05 ? (sig - 1.05) * Math.max(Math.abs(wv), Math.abs(this.w[q] * s.r - wu)) : 0; this.sl[q] = sig; if (dv[q] && sx > sxp * 1.05) tcs = Math.max(tcs, sx / sxp - 1.05); if (H.hum && dv[q] && sx > sxp * 0.2 && sig > 1.0) tcs = Math.max(tcs, (sig - 1.0) * 0.7);
+          this.skid[q] = sig > 1.05 ? (sig - 1.05) * Math.max(Math.abs(wv), Math.abs(this.w[q] * s.r - wu)) : 0; this.sl[q] = sig; if (dv[q] && a > 1.05) tcs = Math.max(tcs, a - 1.05); if (H.hum && dv[q] && a > 0.2 && sig > 1.0) tcs = Math.max(tcs, (sig - 1.0) * 0.7);
         }
         const air = s.cd * tow * u * Math.abs(u), roll = (0.012 + drag) * N * clamp(u, -1, 1); X -= air + roll; Y -= drag * N * clamp(v, -1, 1);
-        const ax = X / s.m, ay = Y / s.m; sumX += ax; sumY += ay; this.r += (M + (z ? 0 : 0) + dMz) / s.I * h2; const s1 = Math.sin(this.h), c1 = Math.cos(this.h), an = N / s.m; // world acceleration: the tyres, and the road's own slope
+        const ax = X / s.m, ay = Y / s.m; this.du = clamp(ax, 0, 30) * h2 * (this.u > 0 ? 1 : 0); sumX += ax; sumY += ay; this.r += (M + (z ? 0 : 0) + dMz) / s.I * h2; const s1 = Math.sin(this.h), c1 = Math.cos(this.h), an = N / s.m; // world acceleration: the tyres, and the road's own slope
         const wx = s1 * ax + c1 * ay + nx * an, wz = c1 * ax - s1 * ay + nz * an; this.gx = wx; this.gz = wz; this.vx += wx * h2; this.vz += wz * h2; this.h += this.r * h2; const s3 = Math.sin(this.h), c3 = Math.cos(this.h); this.u = this.vx * s3 + this.vz * c3; this.v = this.vx * c3 - this.vz * s3;
       }
       this.x += this.vx * DT; this.z += this.vz * DT; const f = 1 - Math.exp(-DT / (s.c.race ? 0.05 : 0.085)); this.ax += (sumX / SUB - this.ax) * f; this.ay += (sumY / SUB - this.ay) * f;
@@ -215,6 +215,30 @@
     next(i) { const t = this.t; let k = 0; for (let j = 0; j < 90; j += 3) { const q = t.lk[(i + j) % t.n]; if (Math.abs(q) > Math.abs(k)) k = q; } return Math.abs(k) > 0.004 ? k : 0; }
   }
 
+  /* ---------- a person's keys ----------
+   * Shared by the game and tests/keys-check.js. want: 1 left, -1 right, 0 neither; kb: where the wheel is now (kept by the caller). */
+  function keyTurn(c, tk, kb, want, dt, help) {
+    const rate = want ? (want * kb < 0 ? 9 : lerp(5.0, 3.2, smooth(15, 60, c.u))) : 7; kb += clamp(want - kb, -rate * dt, rate * dt); let cap = 1;
+    const ix = Math.max(0, c.idx), lv = c.vx * tk.tz[ix] - c.vz * tk.tx[ix], pl = c.lat + lv * 0.85 + (c.ay - tk.k[ix] * c.u * c.u) * 0.36, wide = Math.max(0, Math.abs(pl) - (tk.hw[ix] - 1.0)) * Math.sign(pl); // where the car will be in most of a second, and how far past the edge
+    // a key is all or nothing, so with the steering help on it asks for as much turn as the road ahead needs and a bit over, never a full swerve on a straight
+    if (help && c.u > 14) { const m = Math.round(c.u * 1.1 / tk.ds); let q = 0; for (let j = 0; j < m; j += 4) q = Math.max(q, Math.abs(tk.lk[(ix + j) % tk.n])); cap = clamp(Math.max(0.42, q * c.u * c.u / (c.gmax || 10) * 1.3, Math.abs(c.v) / 6, c.off ? 0.8 : 0, kb * wide < 0 ? 0.5 + Math.abs(wide) * 0.35 : 0), 0, 1); }
+    return { kb, st: kb * cap, wide };
+  }
+  // the brake helper: slows the car in good time for what is coming, sooner when it is off the line, and guides the wheel back
+  // when the car is about to leave the road (inside the road it leaves the wheel alone,
+  // and it lets go of a player who isn't steering: it helps, it doesn't drive). lim: profile() of this car here
+  function helper(c, t, lim, st, wide, gas, brk) {
+    let on = 0; if (!(c.gear > 0) || c.u < 4) return { st, gas, brk, on }; const n = t.n, v = c.u, s = c.s, i0 = Math.max(0, c.idx), hw = t.hw[i0];
+    // where the car is heading: how near the edge it will be over the next second or so if it carries on turning as it is
+    let edge = -9; for (const T of [0.25, 0.5, 0.8, 1.1]) { const j = (i0 + Math.round(v * T / t.ds)) % n, h = c.h + c.r * T * 0.5, x = c.x + Math.sin(h) * v * T, z = c.z + Math.cos(h) * v * T, l = (x - t.px[j]) * t.tz[j] - (z - t.pz[j]) * t.tx[j]; edge = Math.max(edge, Math.abs(l) - t.hw[j] - (T - 0.25) * AID.far); }
+    c.hands = Math.abs(st) > 0.1 ? 0 : (c.hands || 0) + 1 / 60; const w = (1 - AID.lazy * smooth(0.7, 1.4, c.hands)) * Math.max(smooth(AID.e0, AID.e1, edge), smooth(hw - 1.6, hw - 0.4, Math.abs(c.lat))) * AID.w;
+    if (w > 0.01) { const li = (i0 + Math.round(clamp(6 + v * 0.40, 9, 42) / t.ds)) % n, W = t.hw[li] - 1.7, aim = clamp(t.ln[li], -W, W), ang = wrap(Math.atan2(t.px[li] + t.tz[li] * aim - c.x, t.pz[li] - t.tx[li] * aim - c.z) - c.h), kap = 2 * Math.sin(ang) / Math.hypot(t.px[li] + t.tz[li] * aim - c.x, t.pz[li] - t.tx[li] * aim - c.z), sm = clamp(kap * v * v / (c.gmax || 9), -1, 1); st = lerp(st, sm, w); }
+    const i = (i0 + Math.round(v * 0.10 / t.ds)) % n, away = clamp(Math.abs(c.lat - t.ln[i0]) - 1.2, 0, 5) * AID.away, over = v - Math.max(9, lim.brake[i] * AID.pace * (1 - away)) , ez = 0.5; if (over > ez) { const b = clamp((over - ez) * 0.30, 0, c.off >= 3 ? 0.4 : 1); if (b > brk) { brk = b; on = 1; } gas = Math.min(gas, 1 - b); }
+    if (w > 0.5 && v > 13 && Math.max(c.sl[0], c.sl[1]) > 0.9) gas = Math.min(gas, 0.3);
+    return { st, gas, brk, on };
+  }
+  const AID = { pace: 0.85, away: 0.02, lazy: 0.85, e0: -2.4, e1: 0.2, w: 0.9, far: 1.0 };
+
   /* ---------- a race ----------
    * opts: { track, laps, grid: [{ id, tune, name, me, skill, ghost }], grip, seed, roll: a rolling start }. The game (or a
    * test) calls step() 120 times a second; the player's car is steered through its ctl. */
@@ -227,13 +251,13 @@
     step() {
       const t = this.t, L = t.L; if (!this.go) { this.count -= DT; if (this.count <= 0) { this.go = true; this.events.push({ k: 'go' }); } } else this.time += DT;
       for (let i = 0; i < this.cars.length; i++) { const c = this.cars[i], a = this.ai[i]; if (c.remote) continue; if (a) a.drive(this.cars, this.go); if (!this.go) { const st = c.ctl; const y = t.y(c.idx, c.uu, c.lat); c.y = y + 0.03; if (c.me) { const r = lerp(c.s.idle, c.s.red * 0.92, st.gas); c.rpm += (r - c.rpm) * 0.03; c.thr = st.gas; } continue; } if (c.done && c.me && !a) { c.ctl.gas = 0; } c.step(t); }
-      if (this.go) for (let i = 0; i < this.cars.length; i++) for (let j = i + 1; j < this.cars.length; j++) { const a = this.cars[i], b = this.cars[j]; if (a.gone || b.gone || (a.ghost && b.ghost)) continue; let d = b.dist - a.dist; d = ((d % L) + L) % L; if (d > L / 2) d -= L; if (Math.abs(d) > 45) continue; if (Math.abs(d) < 8) { const v = bump(a, b); if (v > 1) { if (a.me) a.hits++; if (b.me) b.hits++; } } const lead = d > 0 ? b : a, tail = d > 0 ? a : b, g = Math.abs(d); if (g > 4 && Math.abs(a.lat - b.lat) < 1.9 && tail.u > 20) tail.tow = Math.max(tail.tow, smooth(42, 7, g) * smooth(1.9, 0.6, Math.abs(a.lat - b.lat))); }
+      if (this.go) for (let i = 0; i < this.cars.length; i++) for (let j = i + 1; j < this.cars.length; j++) { const a = this.cars[i], b = this.cars[j]; if (a.gone || b.gone || (a.ghost && b.ghost) || (a.remote && b.remote)) continue; let d = b.dist - a.dist; d = ((d % L) + L) % L; if (d > L / 2) d -= L; if (Math.abs(d) > 45) continue; if (Math.abs(d) < 8) { const v = bump(a, b); if (v > 1) { if (a.me) a.hits++; if (b.me) b.hits++; } } const lead = d > 0 ? b : a, tail = d > 0 ? a : b, g = Math.abs(d); if (g > 4 && Math.abs(a.lat - b.lat) < 1.9 && tail.u > 20) tail.tow = Math.max(tail.tow, smooth(42, 7, g) * smooth(1.9, 0.6, Math.abs(a.lat - b.lat))); }
       if (this.go) for (const c of this.cars) { if (c.remote) continue; if (c.off >= 4 && c.lap > 0) c.ok = false; c.top = Math.max(c.top, c.u); const lap = Math.floor(c.dist / L) + 1; if (lap > c.lap) { if (c.lap === 0) { c.lap = 1; c.lapT = this.time; c.ok = true; } else { const cross = this.time - (c.dist - (lap - 1) * L) / Math.max(5, c.u); c.last = cross - c.lapT; const good = c.ok; if (good && (!c.best || c.last < c.best)) c.best = c.last; c.lapT = cross; c.lap = lap; c.ok = true; if (!c.done) this.events.push({ k: 'lap', c, n: lap - 1, t: c.last, ok: good }); if (lap > this.laps && !c.done && !this.o.free) { c.done = cross; c.place = this.cars.filter((q) => q.done).length; this.events.push({ k: 'done', c }); } } } }
       if ((this.tick = (this.tick || 0) + 1) % 12 === 0) this.order.sort((a, b) => (a.done && b.done ? a.done - b.done : a.done ? -1 : b.done ? 1 : b.dist - a.dist));
     }
     pos(c) { return this.order.indexOf(c) + 1; }
   }
   const tuned = (t) => { const q = cleanTune(t); return Object.keys(q).some((k) => q[k]); };
-  Object.assign(FP, { tuned, DT, G, clamp, lerp, smooth, wrap, rand, hash, TUNE, cleanTune, spec, torque, push, profile, rating, Car, bump, Driver, Race, LEVELS });
+  Object.assign(FP, { tuned, DT, G, clamp, lerp, smooth, wrap, rand, hash, TUNE, cleanTune, spec, torque, push, profile, rating, Car, bump, Driver, Race, keyTurn, helper, AID, LEVELS });
   if (typeof module !== 'undefined') module.exports = FP;
 })(typeof window !== 'undefined' ? window : globalThis);

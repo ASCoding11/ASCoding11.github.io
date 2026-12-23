@@ -18,6 +18,7 @@ window.BT_PREVIEW = true;
 })();
 </script>
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while its shop is shut (see locker.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="blacktie" data-name="Agent 00X" data-after="#btnSettings" data-at="before"></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="js/es.js"></script> <!-- the game's Spanish -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -49,13 +50,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visibl
 /* moving through a menu with a gamepad: the focused control always shows its ring */
 .padnav button:focus,.padnav select:focus,.padnav input:focus,.padnav a.btn:focus{outline:2px solid var(--gold);outline-offset:3px}
 .mcard:focus-visible,.padnav .mcard:focus{border-color:var(--gold)}
-/* ---------- loading */
-#loading{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#2a3a5a,#0d1220 70%)}
-#loading .in{width:min(420px,86vw);text-align:center}
-#loading h1{font:700 44px/1 var(--f-title);letter-spacing:.02em;margin:0 0 6px}
-#loading p{margin:0 0 18px;color:var(--ink-dim);font-size:14px}
-.lbar{height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
-#loadBar{height:100%;width:0;background:var(--gold);transition:width .3s}
 /* ---------- screens */
 .screen{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
   padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
@@ -316,6 +310,24 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 </style>
 </head>
 <body>
+<script src="../loadscreen.js"></script> <!-- the loading screen (how to use it: at the top of that file) -->
+<script>
+if (!window.BT_LOCKED) LoadScreen.open({
+  game: 'blacktie', name: 'Agent 00X', line: 'The Amalfi coast is lovely this time of year.', look: 'card',
+  art: 'load.webp', spot: '72% 60%', spotUp: '68% 80%',
+  tiny: 'data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoYAA8APxFysFAsJqSisAgBgCIJQBdmUGZjAtxesioFqdwAAP4ldtq07yhFWm3Uiezmw9F4x3FbjSA7Jt+MHnBrVt4q21pJE+SpLIm4L7Acn/MjER1IWFJeRT//yDZj1ncOICqnRymJOfTjb9lOfoAA',
+  kb: 9700, say: 'Loading people and places', steps: 2,
+  keys: [['W A S D', 'Move. Tap W twice to sprint'], ['Right_click', 'Aim'], ['Left_click', 'Fire, or strike'], ['Space', 'Jump, vault, climb'], ['Ctrl', 'Sneak'], ['Q', 'Take cover'], ['E', 'Use, pick up']],
+  touch: [['Left thumb', 'Move'], ['Right thumb', 'Drag to look'], ['Small map', 'Tap for the whole one'], ['The gun', 'Tap to see all you carry']],
+  tips: ['Come up behind a guard who has not seen you and you can take them down quietly.', 'In cover, you can lean out to aim, or fire without looking.', 'A quick tap of the aim button keeps you aiming until the next one.', 'A silenced shot puts down a guard who has not noticed you.'],
+  css: '#ls{--ls-bg:#14213a;--ls-card:#f4efe4;--ls-card-ink:#1d2230;--ls-dim:rgba(29,34,48,.76);--ls-hot:#b8902f;--ls-track:rgba(29,34,48,.16);--ls-big:"Cormorant Garamond",Georgia,serif;--ls-text:Barlow,system-ui,sans-serif;--ls-size:clamp(52px,6.2vw,92px);--ls-key:#fffdf7;--ls-key-ink:#1d2230;--ls-key-line:rgba(29,34,48,.28);--ls-r:7px;--ls-bar-r:3px}#ls .ls-name{font-variant-numeric:lining-nums;letter-spacing:-.01em}',
+  es: { 'The Amalfi coast is lovely this time of year.': 'La costa de Amalfi está preciosa en esta época.', 'Move. Tap W twice to sprint': 'Moverte. W dos veces: correr', 'Aim': 'Apuntar', 'Fire, or strike': 'Disparar o golpear', 'Jump, vault, climb': 'Saltar, trepar',
+    'Sneak': 'Ir con sigilo', 'Take cover': 'Cubrirte', 'Use, pick up': 'Usar, recoger', 'Left thumb': 'Pulgar izquierdo', 'Right thumb': 'Pulgar derecho', 'Move': 'Moverte', 'Drag to look': 'Arrastra para mirar',
+    'Small map': 'Mapa pequeño', 'Tap for the whole one': 'Tócalo para verlo entero', 'The gun': 'El arma', 'Tap to see all you carry': 'Tócala para ver todo lo que llevas', 'Setting the scene': 'Preparando la escena',
+    'Come up behind a guard who has not seen you and you can take them down quietly.': 'Acércate por detrás a un guardia que no te haya visto y podrás derribarlo en silencio.', 'In cover, you can lean out to aim, or fire without looking.': 'A cubierto puedes asomarte para apuntar o disparar sin mirar.',
+    'A quick tap of the aim button keeps you aiming until the next one.': 'Un toque rápido al botón de apuntar te deja apuntando hasta el siguiente.', 'A silenced shot puts down a guard who has not noticed you.': 'Un tiro con silenciador derriba a un guardia que no te ha notado.' }
+});
+</script>
 <canvas id="view"></canvas>
 <div id="hud" data-noi18n hidden>
   <div id="hurt"></div>
@@ -357,7 +369,6 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 <div id="fps" hidden></div>
 
 <div id="btLocked" style="display:none;position:fixed;inset:0;z-index:99;place-items:center;background:#0d1220;color:#f6f1e7;font:600 18px system-ui,sans-serif;text-align:center;padding:24px"><div>Not available yet.<br><a href="/" style="color:#e8c46a;font-weight:500;font-size:15px">Back to the site</a></div></div>
-<div id="loading"><div class="in"><h1>Agent 00X</h1><p id="loadText">Loading</p><div class="lbar"><div id="loadBar"></div></div></div></div>
 
 <div class="screen" id="note" hidden><div class="card">
   <h2>Before you play</h2>
@@ -484,7 +495,7 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 <script>
 /* the game's scripts, in order (dynamic scripts with async=false run in insertion order) */
 (function () {
-  if (window.BT_LOCKED) { document.getElementById('btLocked').style.display = 'grid'; document.getElementById('loading').hidden = true; return; }
+  if (window.BT_LOCKED) { document.getElementById('btLocked').style.display = 'grid'; return; }
   if (window.matchMedia && matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
   var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/render.js', 'js/sky.js', 'js/tex.js', 'js/world.js', 'js/build.js', 'js/scans.js', 'js/maptex.js', 'js/landmat.js', 'js/openings.js', 'js/flora.js', 'js/rocks.js', 'js/cars.js', 'js/craft.js', 'js/mapkit.js', 'js/houses.js', 'js/landmarks.js', 'js/rooms.js', 'js/roads.js', 'js/sea.js',
     'js/far.js', 'js/maps/amalfi.js', 'js/anim.js', 'js/chars.js', 'js/ragdoll.js', 'js/gunmodels.js', 'js/weapons.js', 'js/items.js', 'js/vehicles.js', 'js/traffic.js', 'js/heli.js', 'js/fx.js', 'js/combat.js', 'js/player.js', 'js/camera.js', 'js/ai.js', 'js/hud.js', 'js/map.js', 'js/missions.js', 'js/jobs.js', 'js/goals.js', 'js/main.js',

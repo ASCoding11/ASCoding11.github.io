@@ -51,6 +51,7 @@ window.WP_PREVIEW = true;
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the locker while it is not public (js/looks.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="wet-paint" data-name="Wet Paint" data-after="#browse"></script> <!-- the shop in this game (gameshop.js) -->
 <title>Wet Paint</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -61,6 +62,25 @@ window.WP_PREVIEW = true;
 <link rel="stylesheet" href="wp.css">
 </head>
 <body class="museum">
+<script src="../loadscreen.js"></script> <!-- the loading screen (how to use it: at the top of that file) -->
+<script>
+if (!window.WP_LOCKED) LoadScreen.open({
+  game: 'wet-paint', name: 'Wet Paint', line: 'Sketch it, fake it, swap it, walk out.', look: 'card',
+  art: 'load.webp', spot: '78% 60%', spotUp: '74% 60%',
+  tiny: 'data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBACdASoYAA8APxFysFAsJqSisAgBgCIJZACdDBZAMYi64I136+oEwQNf6AD+kbcS47Lhq23moALvZyVM8trCNKHn/umT9mEuVlcUjJjDix5hCHU35UwU0zbduBCyla22+B3G0g5LazqHib+L1KYeZqyx3S3vfMreP3EfPqfyJuMkqd/cKz/+HhK5+0oynsPSO1HDvQogAA==',
+  kb: 480, say: 'Unlocking the front doors', steps: 1,
+  keys: [['W A S D', 'Walk'], ['Shift', 'Run'], ['Mouse', 'Look around'], ['F', 'Hold at a painting to sketch it'], ['M', 'Map and pause']],
+  touch: [['Left thumb', 'Walk. Push further to run'], ['Right thumb', 'Look around'], ['Round button', 'Hold at a painting to sketch it'], ['Small map', 'Tap to open it']],
+  tips: ['Real visitors stroll. Running gets you looked at.', 'Hang your fake when nobody is looking your way.', 'As the guard, listen: people with a speech bubble have seen something.', 'The guard only gets three arrests. Be sure first.'],
+  css: '#ls{--ls-bg:#ece3d2;--ls-card:#faf6ed;--ls-card-ink:#231b24;--ls-dim:rgba(35,27,36,.74);--ls-hot:#ffc62e;--ls-track:rgba(35,27,36,.14);--ls-big:"Baloo 2","Trebuchet MS",sans-serif;--ls-text:Nunito,system-ui,sans-serif;--ls-size:clamp(50px,6vw,86px);--ls-r:12px;--ls-bar-r:6px;--ls-key:#fff;--ls-key-ink:#231b24;--ls-key-line:rgba(35,27,36,.2);--ls-btn-ink:#231b24}#ls .ls-bar{height:12px}#ls .ls-in{font-weight:700}' +
+    '@media (orientation:landscape){#ls.ls-card .ls-in{inset:clamp(10px,3.4vh,28px) auto clamp(10px,3.4vh,28px) max(clamp(10px,3.4vh,28px),env(safe-area-inset-left));border-radius:26px;box-shadow:0 10px 34px rgba(35,27,36,.28);padding:clamp(14px,3.4vh,34px) 34px}}',
+  es: { 'Sketch it, fake it, swap it, walk out.': 'Bocétalo, falsifícalo, cámbialo y sal.', 'Unlocking the front doors': 'Abriendo las puertas', 'Hanging the pictures': 'Colgando los cuadros', 'Walk': 'Caminar', 'Run': 'Correr', 'Mouse': 'Ratón', 'Look around': 'Mirar alrededor',
+    'Hold at a painting to sketch it': 'Mantén ante un cuadro para bocetarlo', 'Map and pause': 'Mapa y pausa', 'Left thumb': 'Pulgar izquierdo', 'Right thumb': 'Pulgar derecho', 'Walk. Push further to run': 'Caminar. Empuja más para correr', 'Round button': 'Botón redondo', 'Small map': 'Mapa pequeño', 'Tap to open it': 'Tócalo para abrirlo',
+    'Real visitors stroll. Running gets you looked at.': 'Los visitantes pasean. Si corres, te miran.', 'Hang your fake when nobody is looking your way.': 'Cuelga tu copia cuando nadie mire hacia ti.', 'As the guard, listen: people with a speech bubble have seen something.': 'De guardia, escucha: quien tiene un globo de diálogo ha visto algo.', 'The guard only gets three arrests. Be sure first.': 'El guardia solo tiene tres arrestos. Asegúrate antes.' }
+});
+// the letters on the signs: asked for now, so that they are here before the signs are painted (js/museum.js paints them again if they were not)
+var lettersIn = document.fonts && document.fonts.load ? Promise.all(['700 20px "Baloo 2"', '600 20px Nunito', '800 20px Nunito'].map(function (f) { return document.fonts.load(f); })).then(function () { window.WP_LETTERS = true; }, function () {}) : Promise.resolve();
+</script>
 <canvas id="gl" aria-label="The museum"></canvas>
 <header id="hud">
   <div id="plate" data-noi18n><span id="plateNo"></span><b id="roomName"></b></div>
@@ -193,10 +213,15 @@ window.WP_PREVIEW = true;
 <script src="js/rogues.js"></script>
 <script src="js/guide.js"></script>
 <script src="js/heist.js"></script>
-<script src="js/museum.js"></script>
-<script src="js/net.js"></script>
-<script src="js/online.js"></script>
-<script src="../shop/catalog/wet-paint.js"></script>
-<script src="js/looks.js"></script>
+<script>
+/* the last five in the same order, once the loading screen shows what is happening: js/museum.js builds the whole
+   museum in one go and holds the page meanwhile. The signs' letters get up to 0.6 s to arrive: painting every sign twice takes longer */
+(function () {
+  Promise.race([lettersIn, new Promise(function (r) { setTimeout(r, 600); })]).then(function () { LoadScreen.step('Hanging the pictures'); return LoadScreen.painted(); }).then(function () {
+    var L = ['js/museum.js', 'js/net.js', 'js/online.js', '../shop/catalog/wet-paint.js', 'js/looks.js'];
+    L.forEach(function (src, i) { var s = document.createElement('script'); s.src = src; s.async = false; if (i === L.length - 1) s.onload = LoadScreen.done; document.body.appendChild(s); });
+  });
+})();
+</script>
 </body>
 </html>

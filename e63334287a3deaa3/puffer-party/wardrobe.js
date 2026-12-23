@@ -162,7 +162,8 @@ const LISTS=[HATS,TRAILS,POPS,WINS],SLOTS=['hat','trail','pop','win'];
 // =====================================================================
 const norm=k=>{k=Array.isArray(k)?k:[];return LISTS.map((L,i)=>{const n=k[i]|0;return n>0&&n<=L.length?n:0})};
 let kit=norm(A.store.get('wardrobe',[]));
-function mine(){return A.wardOn()?kit:null}
+const can=(i,n)=>!window.GameShop||GameShop.has(SLOTS[i],n),worn=()=>kit.map((n,i)=>can(i,n)?n:0);   // while the shop is open, only what this player has won (../gameshop.js)
+function mine(){return A.wardOn()?worn():null}
 function wire(){const k=mine();return k&&(k[0]||k[1]||k[2]||k[3])?k.join('.'):''}
 function parse(raw){
   if(typeof raw!=='string'||!/^\d{1,3}(\.\d{1,3}){3}$/.test(raw))return null;
@@ -259,7 +260,7 @@ function build(){
   if(built)return;built=true;
   const sec=document.createElement('section');sec.id='wd';sec.className='screen';sec.hidden=true;
   sec.innerHTML='<div class="card" role="dialog" aria-modal="true" aria-labelledby="wdTitle"><div class="wd-head"><h2 id="wdTitle">Wardrobe</h2><button class="ghost" id="wdDone" type="button">Done</button></div>'+
-    '<p class="wd-sub">Captains only for now. Everything is free to wear, and only changes how things look.</p>'+
+    '<p class="wd-sub gs-cap">Captains only for now. Everything is free to wear, and only changes how things look.</p>'+
     '<div class="wd-body"><div class="wd-prev"><canvas id="wdPrev" width="460" height="460" aria-hidden="true"></canvas><small>The puffer on your turn</small><button class="ghost" id="wdTry" type="button" hidden>Try it</button></div>'+
     '<div class="wd-pick"><div class="seg wd-tabs" id="wdTabs" role="group" aria-label="Wardrobe sections">'+TABS.map((t,i)=>'<button type="button" data-t="'+i+'">'+t[0]+'</button>').join('')+'</div>'+
     '<p class="wd-note" id="wdNote"></p><div class="wd-grid" id="wdGrid"></div></div></div></div>';
@@ -278,15 +279,15 @@ function fill(){
   for(const b of $('wdTabs').children)b.setAttribute('aria-pressed',String(+b.dataset.t===tab));
   $('wdNote').textContent=TABS[tab][1];
   const L=LISTS[tab],g=$('wdGrid');g.innerHTML='';
-  for(let n=0;n<=L.length;n++){const b=document.createElement('button');b.type='button';b.dataset.n=n;b.setAttribute('aria-pressed',String(kit[tab]===n));b.appendChild(tile(tab,n));
+  for(let n=0;n<=L.length;n++){if(!can(tab,n))continue;const b=document.createElement('button');b.type='button';b.dataset.n=n;b.setAttribute('aria-pressed',String(worn()[tab]===n));b.appendChild(tile(tab,n));
     const sp=document.createElement('span');sp.textContent=n?L[n-1][0]:NONE[tab];b.appendChild(sp);
     if(n){const em=document.createElement('em');em.className='r-'+L[n-1][1];em.textContent=L[n-1][1][0].toUpperCase()+L[n-1][1].slice(1);b.appendChild(em)}
     b.onclick=()=>choose(n);g.appendChild(b)}
-  $('wdTry').hidden=!(tab>0&&kit[tab]);
+  $('wdTry').hidden=!(tab>0&&worn()[tab]);
 }
 function choose(n){kit[tab]=n;A.store.set('wardrobe',kit.slice());fill();if(tab>0&&n)demo();A.changed()}
 function loop(t){if(!isOpen)return;raf=requestAnimationFrame(loop);const c=$('wdPrev'),g=c.getContext('2d'),s=t/1000;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,460,460);
-  const p=(Math.sin(s*.9)+1)/2*.9;hatAt(g,215,250,72*(1+.6*Math.pow(p,1.25)),p,kit[0],s)}
+  const p=(Math.sin(s*.9)+1)/2*.9;hatAt(g,215,250,72*(1+.6*Math.pow(p,1.25)),p,worn()[0],s)}
 function open(){if(!A.wardOn())return;build();isOpen=true;$('wd').hidden=false;fill();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
   setTimeout(()=>{const b=$('wdGrid').querySelector('[aria-pressed="true"]')||$('wdDone');try{b.focus({preventScroll:true})}catch(e){}},0)}
 function close(){if(!isOpen)return;isOpen=false;cancelAnimationFrame(raf);$('wd').hidden=true;const b=$('wdOpen');if(b)try{b.focus()}catch(e){}}

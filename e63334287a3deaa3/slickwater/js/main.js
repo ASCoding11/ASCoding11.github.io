@@ -40,6 +40,8 @@
     each('frame', dt, SW.state === 'play' ? acc / STEP : 0);
     SW.R.draw();
   }
+  // the loading screen (../loadscreen.js) says the town is going up, and is really showing that, before the page is held by it
+  function start() { const L = window.LoadScreen; L.step('Building the town'); L.painted().then(boot).then(L.done); }
   function boot() {
     const canvas = document.getElementById('view');
     document.title = SW.GAME_NAME;
@@ -57,5 +59,5 @@
     if (SW.params.has('autostart')) G.start();
     if (!SW.test || !SW.params.has('manual')) { last = performance.now(); requestAnimationFrame(frame); }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

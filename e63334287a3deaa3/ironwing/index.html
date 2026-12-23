@@ -24,7 +24,7 @@ window.IW_PREVIEW = true;
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script>if (!window.IW_LOCKED) document.write('<script src="js/es.js"><\/script>');   /* the game's Spanish */
 else if (window.BackRoomLang) BackRoomLang.add({ 'Not available yet': 'Todavía no está disponible', 'This game is still being made.': 'Este juego todavía se está haciendo.', 'Back to the Back Room': 'Volver al Back Room' });</script>
-<script>if (!window.IW_LOCKED) document.write('<script src="/e63334287a3deaa3/captains.js"><\/script>');   /* who may see the Locker while it is not public (js/core.js) */</script>
+<script>if (!window.IW_LOCKED) document.write('<script src="/e63334287a3deaa3/captains.js"><\/script><script src="/e63334287a3deaa3/gameshop.js" data-game="ironwing" data-name="WWII: Ironwing" data-after="#title [data-go=settings]" data-at="before"><\/script>');   /* who may see the Locker while it is not public (js/core.js), and the shop in this game */</script>
 <script>if (!window.IW_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@600;800&family=Special+Elite&family=Barlow+Condensed:wght@400;500;600;700&display=swap">');</script>
 <style>
 /* WWII: Ironwing (folder ironwing/; the display name lives in IW.GAME_NAME in js/core.js). The air entry in the WWII: Frontline
@@ -186,9 +186,6 @@ body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with
 .big-medal .m.gold{background:radial-gradient(circle at 35% 30%,#ffe9a0,#c89a2c 60%,#7b5a12);border-color:#e7c56a}
 .big-medal .m.silver{background:radial-gradient(circle at 35% 30%,#fff,#b8bec4 60%,#666c72);border-color:#d6dade}
 .big-medal .m.bronze{background:radial-gradient(circle at 35% 30%,#f2c39a,#a8642e 60%,#5e3414);border-color:#c98a56}
-#loading .bar{width:min(420px,80vw);height:4px;background:rgba(228,224,210,.18);margin:14px 0 8px}
-#loading .bar i{display:block;height:100%;width:0;background:var(--brass);transition:width .2s}
-#loading p{font-family:var(--f-type);color:var(--ink-dim);margin:0}
 #gate .panel{width:min(560px,100%)}
 
 /* ---------------- Films (js/cine.js): two black bars, the place and time, the narrator's line, Skip ---------------- */
@@ -298,6 +295,29 @@ body.touch #feed div:nth-child(n+3){display:none}
 </style>
 </head>
 <body>
+<script src="../loadscreen.js"></script> <!-- the loading screen (how to use it: at the top of that file) -->
+<script>
+if (!window.IW_LOCKED) {
+  LoadScreen.open({
+    game: 'ironwing', name: document.title, line: 'Carrier fighters, the open sea and the islands.',
+    art: 'load.webp', spot: '70% 60%', spotUp: '60% 50%',
+    tiny: 'data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoYAA8APxF8tFGsKCUisAgBgCIJQBOmUABflT+XSRX42RuQacAA3ZDVJ0+Lg0W158qv0T45e6o7FxmiBfqLVxqxOMe4ALZ9NVh6UWF0v/o3YTupSe19w2RvH1jDLMFmO1ey2QO7SgAAAA==',
+    kb: matchMedia('(pointer:coarse)').matches ? 5900 : 7500, say: 'Rolling the aircraft out…', steps: 2,      // (phones start on Low, which fetches two picture files fewer)
+    keys: [['Mouse', 'Aim: the plane follows'], ['Click', 'Guns'], ['Right_click', 'Drop a bomb'], ['R', 'Fire a rocket'], ['W S', 'Throttle up / down'], ['G', 'Landing gear and hook'], ['L', 'Hold: land by itself']],
+    touch: [['Stick', 'Fly: down climbs, up dives'], ['THR', 'Throttle'], ['Fire', 'Guns: keep it held'], ['Bomb', 'Drop a bomb'], ['Gear', 'Landing gear and hook'], ['Land', 'Hold: land by itself']],
+    tips: ['Full throttle and a gentle climb gets you off the deck.', 'The ring on the water shows where a bomb will land.', 'Aim ahead of a plane that is crossing you: the marker in front of it shows how far.', 'The aircraft can land by itself: hold Land (L) near a friendly deck.'],
+    css: '#ls{--ls-bg:#0b1117;--ls-ink:#e4e0d2;--ls-dim:rgba(228,224,210,.86);--ls-hot:#d8ac4e;--ls-track:rgba(228,224,210,.25);--ls-big:"Big Shoulders Stencil Display",Impact,sans-serif;--ls-text:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--ls-size:clamp(50px,8.6vw,132px);--ls-r:0px;--ls-bar-r:0px;--ls-key:rgba(9,14,19,.72);--ls-key-line:rgba(228,224,210,.3);' +
+      '--ls-shade:linear-gradient(0deg,rgba(9,14,19,.92),rgba(9,14,19,.35) 34%,rgba(9,14,19,0) 55%),linear-gradient(270deg,rgba(9,14,19,.78),rgba(9,14,19,0) 40%)}#ls .ls-name{font-weight:800;letter-spacing:.02em;text-transform:uppercase}#ls .ls-in{font-size:19px}#ls .ls-line,#ls .ls-tip{font-family:"Special Elite","Courier New",monospace}' +
+      '@media (orientation:landscape){#ls .ls-id{align-self:start;color:#0e151b}#ls .ls-line{color:#0e151b}}',
+    es: { 'Carrier fighters, the open sea and the islands.': 'Cazas de portaaviones, el mar abierto y las islas.', 'Aim: the plane follows': 'Apuntar: el avión te sigue', 'Guns': 'Ametralladoras', 'Throttle up / down': 'Más / menos motor', 'Landing gear and hook': 'Tren de aterrizaje y gancho',
+      'Hold: land by itself': 'Mantener: aterriza solo', 'Drop a bomb': 'Soltar una bomba', 'Stick': 'Palanca', 'Fly: down climbs, up dives': 'Volar: abajo sube, arriba baja', 'Throttle': 'Motor',
+      'Full throttle and a gentle climb gets you off the deck.': 'Motor a fondo y una subida suave bastan para despegar de la cubierta.', 'The ring on the water shows where a bomb will land.': 'El anillo sobre el agua muestra dónde caerá la bomba.',
+      'Aim ahead of a plane that is crossing you: the marker in front of it shows how far.': 'Apunta por delante de un avión que cruza: la marca que lleva delante te dice cuánto.', 'The aircraft can land by itself: hold Land (L) near a friendly deck.': 'El avión puede aterrizar solo: mantén Pista (L) cerca de una cubierta amiga.' }
+  });
+  // the two models the menu needs start coming at once, beside the scripts, instead of after them (js/art.js asks for them later)
+  ['aircraft', 'ships'].forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.fetchPriority = 'low'; l.href = 'assets/' + f + '.glb'; document.head.appendChild(l); });
+}
+</script>
 <div id="app">
   <canvas id="view"></canvas>
   <canvas id="hudc"></canvas>
@@ -341,9 +361,7 @@ body.touch #feed div:nth-child(n+3){display:none}
     </div>
   </div>
 
-  <div id="loading" class="screen" hidden>
-    <div><h1 class="logo" id="loadLogo" style="font-size:clamp(44px,8vw,86px)"></h1><div class="bar"><i id="loadBar"></i></div><p id="loadTx">Loading…</p></div>
-  </div>
+  <div id="loading" class="screen" hidden></div>   <!-- (nothing of its own: the loading screen lies over it) -->
 
   <div id="title" class="screen dim" hidden>
     <div class="col">
