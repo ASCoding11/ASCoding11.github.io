@@ -66,9 +66,13 @@
       var s = p.boxes[0][1], at = r.at(s.x, 0, s.z), y = s.yaw + r.yaw, d = { p: p, x: at.x, z: at.z, nx: Math.sin(y), nz: Math.cos(y), w: p.q.w }, A = r.has(d.x + d.nx, d.z + d.nz, g.y + 0.5), B = r.has(d.x - d.nx, d.z - d.nz, g.y + 0.5);
       d.out = A && !B ? -1 : B && !A ? 1 : 0; return d;
     });
+    // which floor hangs together: behind a counter without a way in is an area of its own
+    var R = g.reg = new Uint8Array(ok.length), Q = [], c1, n = 0; for (i = 0; i < ok.length; i++) if (ok[i] && !R[i]) { n = Math.min(n + 1, 255); R[i] = n; Q.push(i); while (Q.length) { c1 = Q.pop(); k = c1 % g.nx; if (k && ok[c1 - 1] && !R[c1 - 1]) { R[c1 - 1] = n; Q.push(c1 - 1); } if (k < g.nx - 1 && ok[c1 + 1] && !R[c1 + 1]) { R[c1 + 1] = n; Q.push(c1 + 1); } if (ok[c1 - g.nx] && !R[c1 - g.nx]) { R[c1 - g.nx] = n; Q.push(c1 - g.nx); } if (ok[c1 + g.nx] && !R[c1 + g.nx]) { R[c1 + g.nx] = n; Q.push(c1 + g.nx); } } }
     g.pts = cover(r, g);
   }
   X.grid = function (r) { return r.nav || make(r); };
+  // which area of the floor at height y somebody stands in (0: none of them); the cover points have theirs in .reg
+  X.area = function (r, x, z, y) { var L = X.grid(r).levels, i, b = L[0]; for (i = 1; i < L.length; i++) if (Math.abs(L[i].y - y) < Math.abs(b.y - y)) b = L[i]; if (Math.abs(b.y - y) > 0.5) return 0; i = snap(r, b, x, z, 0.8); return i < 0 ? 0 : b.reg[i]; };
   X.stale = function (r) { r.nav = r.navG = null; };
   function cell(r, g, x, z) { var q = r.loc(x, z), i = Math.floor((q.x - g.x0) / S), j = Math.floor((q.z - g.z0) / S); return i < 0 || j < 0 || i >= g.nx || j >= g.nz ? -1 : j * g.nx + i; }
   function snap(r, g, x, z, R) {
@@ -159,7 +163,7 @@
   // ------------------------------------------------------------------ cover
   function cover(r, g) {
     var out = [], F = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-    function add(x, z, dx, dz, low, edge, box, o) { var c = cell(r, g, x, z); if (c < 0 || !g.ok[c]) return null; var p = { x: x, z: z, y: g.y, dx: dx, dz: dz, low: low, edge: edge, box: box, room: r.has(x, z, g.y + 0.5) ? r.id : null, taken: null }; for (var k in o) p[k] = o[k]; out.push(p); return p; }
+    function add(x, z, dx, dz, low, edge, box, o) { var c = cell(r, g, x, z); if (c < 0 || !g.ok[c]) return null; var p = { x: x, z: z, y: g.y, dx: dx, dz: dz, low: low, edge: edge, box: box, room: r.has(x, z, g.y + 0.5) ? r.id : null, reg: g.reg[c], taken: null }; for (var k in o) p[k] = o[k]; out.push(p); return p; }
     r.boxes.forEach(function (b) {
       var h = b.y1 - g.y; if (b.kind === 'door' || b.see || b.off || b.y0 > g.y + 0.35 || h < 0.8 || Math.max(b.hx, b.hz) < 0.3 || !b.cover && Math.max(b.hx, b.hz) > 2.5) return; var c = Math.cos(b.yaw), s = Math.sin(b.yaw);
       F.forEach(function (f) { var half = f[0] ? b.hz : b.hx, off = (f[0] ? b.hx : b.hz) + 0.36, n = Math.max(1, Math.floor(half * 2 / 1)); if (half < 0.28) return; for (var i = 0; i <= n; i++) { var u = (half - 0.12) * (2 * i / n - 1), lx = f[0] ? f[0] * off : u, lz = f[1] ? f[1] * off : u; add(b.x + lx * c + lz * s, b.z - lx * s + lz * c, -f[0] * c - f[1] * s, f[0] * s - f[1] * c, h < 1.45, i === 0 || i === n, b); } });

@@ -346,12 +346,14 @@
     for (k = 1.05; k > 0.6 && !c.pk; k -= 0.35) { x = c.x + tx * s * k; z = c.z + tz * s * k; if (W.navOk(x, z) && !W.blocked(x, c.y + 0.1, z, TU.radius, 1.5)) c.pk = { x: x, z: z, y: c.y }; if (!c.room) break; }   // (in a room a shorter step will do)
     return c.pk;
   }
+  // somebody else has the spot right beside it (the wall next to a door and the shelf along that wall): two don't fit
+  function elbow(g, c) { var L = RP.G.guards, i, o; for (i = 0; i < L.length; i++) { o = L[i].cover; if (o && L[i] !== g && o !== c && L[i].alive && !L[i].ko && Math.abs(o.x - c.x) < 0.8 && Math.abs(o.z - c.z) < 0.8 && Math.abs(o.y - c.y) < 1.5) return true; } return false; }
   var TOP = 30;   // so many of the nearest are looked at closely
   function pickCover(g, kp) {
-    var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z), rm = RP.Rooms && RP.Rooms.of(g.pos.x, g.pos.z, g.pos.y + 0.5), rid = rm ? rm.id : null;
+    var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z), rm = RP.Rooms && RP.Rooms.of(g.pos.x, g.pos.z, g.pos.y + 0.5), rid = rm ? rm.id : null, area = rm ? RP.Inside.area(rm, g.pos.x, g.pos.z, g.pos.y) : 0;
     for (i = 0; i < pts.length; i++) {
       var c = pts[i], near = rid || c.room ? 2.4 : 3.5, nice = rid || c.room ? 4.5 : 7; if (rid && !g.retreat ? c.room !== rid : c.room && c.room !== rid) continue;     // (indoors: he doesn't leave the room to look for something to hide behind)
-      if (c.taken && c.taken !== g && c.taken.alive && !c.taken.ko || c === g.badCover || Math.abs(c.y - g.pos.y) > 4) continue;
+      if (c.taken && c.taken !== g && c.taken.alive && !c.taken.ko || c === g.badCover || area && c.reg && c.reg !== area && c.room === rid && Math.abs(c.y - g.pos.y) < 0.5 || Math.abs(c.y - g.pos.y) > 4) continue;
       var px = kp.x - c.x, pz = kp.z - c.z, dpc = Math.hypot(px, pz) || 1, protect = (px * c.dx + pz * c.dz) / dpc; if (protect < 0.4 || dpc < near || !peekAt(c)) continue;
       var dSelf = Math.hypot(c.x - g.pos.x, c.z - g.pos.z), s = protect * 3 - dSelf * 0.2;
       if (dpc > range) s -= (dpc - range) * 0.25; if (dpc < nice) s -= (nice - dpc) * 0.9;
@@ -366,7 +368,7 @@
     var sq = !g.mate && SQ[g.ty.side], idle = 0; if (sq) for (i = 0; i < sq.men.length; i++) if (sq.men[i] !== g && sq.men[i].cover && sq.men[i].noShot) idle++; var sit = g.mate || sq && idle < Math.floor(sq.men.length / 2);
     // of the best of them: hidden while he is down, and above all a clear shot when he looks out (else he stands there looking at the back of a van)
     var best = null, bs = -1e9, blind = false, no; for (i = 0; i < n; i++) {
-      no = false; c = _top[i].c; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) { sc -= g.retreat ? 3 : sit ? 5 : 9; no = true; }   // (somebody alone never does)
+      no = false; c = _top[i].c; if (elbow(g, c)) continue; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) { sc -= g.retreat ? 3 : sit ? 5 : 9; no = true; }   // (somebody alone never does)
       if (sc > bs) { bs = sc; best = c; blind = no; }
     }
     g.noShot = blind; return bs > -8 ? best : null;

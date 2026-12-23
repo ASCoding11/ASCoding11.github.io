@@ -173,3 +173,8 @@ Corners where nothing gives cover within four steps on three sides or more (`tes
 - Not yet: City Patrol (js/police.js is not this part's file), guards with a bat, heavies. A guard doesn't jump the gap between two houses. He slides along his way at even speed: on the stairs his feet are not on the steps, and stepping over the rail and the roof's edge uses the player's `climb` and `mantle` clips. No new clips made. For the new skills: walking up stairs, getting on and off a ladder.
 - Space at the edge of a roof could drop you into a narrow shaft with another wall behind it: player.js looks at the ground under both feet now (`deep`).
 - `tests/roof-check.js` has new places (the old ones are hand-made houses now, unknown to `RP.City.height`), no longer counts runs that something on the roof stopped, nor falls onto a ledge instead of an awning.
+
+## Guards in rooms: no cover they can't walk to (js/inside.js `X.area`, js/ai.js `pickCover`, `elbow`)
+- Each room's floor is split into areas that hang together (`reg`, made once with the grid). A guard only takes cover in the area he stands in: he used to pick the clerk's side of a counter that has no way in, lean on the customers' side of it and never fire.
+- Two don't take spots less than 0.8 m apart any more (both sides of one door frame); they pushed each other out of it.
+- `tests/inside-check.js`, jewel shop, 25 s against three: one of them fired 18-20 rounds before; now 6, 19 and 15.
