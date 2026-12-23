@@ -11,7 +11,7 @@ Ten things, the most doubtful first:
 4. **The radio's hosts, and Stoop (98.3), the hip-hop station.** Are Dez, Vera Lune, Auden Pike, Marisol Vega, Nix and Gus Rourke people you'd leave on? Which jokes fall flat? Nobody raps on Stoop: is it missed? Marisol, and the Spanish passers-by, need a Spanish speaker's ear.
 5. **The mix.** In a car, is the radio too loud against the engine? Can you follow a story line in a chase? Does the music fall back and return without pumping?
 6. **The cables of the Brooklyn Bridge** (blind clip or the real thing) are made in code: wind in steel, or a horror film? The same for the flag rope on Wall Street.
-7. **Guns**, your own pistol above all: enough weight? And bullets into stone, wood and earth, which are laid together from other recordings.
+7. **Guns**, your own pistol above all: enough weight? And bullets into stone, wood and earth, which are laid together from other recordings. And the breath held behind a scope (Sprint): made in code, so is it a person or a draught?
 8. **Places** (`tests/sound.html`, "Places"): Trinity's bell at noon, the train on the Williamsburg Bridge from below, the ferry's horn (a fog horn from Los Angeles, slowed), chess (made in code). Is the drummer in Times Square fun or tiresome after a minute? Does any background repeat noticeably?
 9. **Helicopter, boat, cars.** Weight when climbing, the slap when it drops, changing gear, cars that pass you at speed.
 10. **The score and the rooms.** Do changes land on the beat, and is the fight music tiring after five minutes? Do a marble hall, a reading room, a station and a church sound different with your eyes shut?
