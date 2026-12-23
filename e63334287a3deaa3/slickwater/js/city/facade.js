@@ -76,11 +76,11 @@
     'flat varying vec4 vA; flat varying vec4 vB; flat varying vec4 vC; flat varying vec4 vD; varying vec2 vU;'].join('\n');
   // position.x: 0 at the wall's start, 1 at its end; position.y: 0 foot, 1 top
   var VBASE = [
-    'vec2 wd = (aSeg.zw - aSeg.xy) / 64.0; float wl = max(length(wd), 0.001); vec2 wt = -wd / wl;',   // wt: to the right, seen from outside
+    'float seg = aE.y > 3.5 ? 32.0 : 64.0; vec2 wd = (aSeg.zw - aSeg.xy) / seg; float wl = max(length(wd), 0.001); vec2 wt = -wd / wl;',   // wt: to the right, seen from outside
     'vec3 objectNormal = vec3(-wt.y, 0.0, wt.x);'].join('\n');
   var VPOS = [
     'float par = aE.x * 0.1, y0 = aY.x / 64.0, y1 = aY.y / 64.0 + par, run = max(aU.y / 64.0, wl);',
-    'vec3 transformed = vec3(mix(aSeg.x, aSeg.z, position.x) / 64.0, mix(y0, y1, position.y), mix(aSeg.y, aSeg.w, position.x) / 64.0);',
+    'vec3 transformed = vec3(mix(aSeg.x, aSeg.z, position.x) / seg, mix(y0, y1, position.y), mix(aSeg.y, aSeg.w, position.x) / seg);',
     'vA = aS; vB = vec4(aF.x * 0.02 + 2.0, aF.y * 0.1, aF.z, aF.w); vC = vec4(y0, y1, aY.z / 64.0, par); vD = vec4(run, aE.w, wt);',
     'vU = vec2(run - aU.x / 64.0 - position.x * wl, transformed.y);'].join('\n');
 

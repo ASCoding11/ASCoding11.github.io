@@ -80,8 +80,8 @@ function walls(t, D) {
       for (k = 0; k < nr; k++) if (Math.abs(roofs[k] - y1) < 20) { par = 1; break; }
       B[e + 16] = style; B[e + 17] = t.bI[s + 1]; B[e + 18] = t.bI[s + 2]; B[e + 19] = t.bI[s + 3];
       B[e + 20] = t.bI[s + 4]; B[e + 21] = t.bI[s + 5]; B[e + 22] = t.bI[s + 6]; B[e + 23] = t.wF[w];
-      U[q + 12] = Math.min(65535, run[i]); U[q + 13] = Math.min(65535, len[i]);
-      B[e + 28] = par ? D.par[style] : 0; B[e + 29] = (run[i] < 1 ? 1 : 0) | (run[i] + Math.hypot(t.wX[w * 4 + 2] - t.wX[w * 4], t.wX[w * 4 + 3] - t.wX[w * 4 + 1]) > len[i] - 2 ? 2 : 0);
+      U[q + 12] = Math.min(65535, run[i] * (D.far ? 2 : 1)); U[q + 13] = Math.min(65535, len[i] * (D.far ? 2 : 1));
+      B[e + 28] = par ? D.par[style] : 0; B[e + 29] = (run[i] < 1 ? 1 : 0) | (run[i] + Math.hypot(t.wX[w * 4 + 2] - t.wX[w * 4], t.wX[w * 4 + 3] - t.wX[w * 4 + 1]) > len[i] - 2 ? 2 : 0) | (D.far ? 4 : 0);   // (4: a far square, whose places are in 1/32 m)
       B[e + 30] = b & 255; B[e + 31] = (w * 73 + 41) & 255;
     }
     if (D.skip && D.skip[b]) for (i = 0; i < nw; i++) B.fill(0, (at + i) * 32, (at + i) * 32 + 32);   // a wall of no size
@@ -102,7 +102,7 @@ function roofs(t, D) {
     if (D.skip && D.skip[b]) m = 0;   // (its corners stay, unused)
     for (j = 0; j < m; j += 3) { X[x++] = v + t.rI[ri + j]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 1 : 2)]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 2 : 1)]; }
     m = t.rC[r * 2 + 1];
-    for (j = 0; j < n; j++, v++) { I[v * 6] = t.rX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.rX[(rv + j) * 2 + 1]; B[v * 12 + 8] = t.bI[b * 8 + 7]; B[v * 12 + 9] = t.bI[b * 8 + 1]; B[v * 12 + 10] = t.bI[b * 8 + 2]; B[v * 12 + 11] = 1; }
+    for (j = 0; j < n; j++, v++) { I[v * 6] = t.rX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.rX[(rv + j) * 2 + 1]; B[v * 12 + 8] = t.bI[b * 8 + 7]; B[v * 12 + 9] = t.bI[b * 8 + 1]; B[v * 12 + 10] = t.bI[b * 8 + 2]; B[v * 12 + 11] = D.far ? 3 : 1; }
     rv += n; ri += m;
   }
   rv = ri = 0;
@@ -266,8 +266,24 @@ function props(t, ox, oz) {
   return out;
 }
 
+// the skyline (tools/city/far.py, far.js): every square of it, one after the other, so that tiles asked for meanwhile don't wait
+function far(m) {
+  fetch(m.far).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (all) {
+    var V = new DataView(all), o = 0;
+    function next() {
+      if (o >= all.byteLength) { self.postMessage({ id: m.id, end: 1 }); return; }
+      var x = V.getInt8(o), z = V.getInt8(o + 1), n = V.getUint32(o + 4, true), part = all.slice(o + 8, o + 8 + n); o += 8 + n;
+      return gunzip(new Response(part)).then(function (buf) {
+        var t = unpack(buf), W = walls(t, m), R = roofs(t, m), rn = new Uint32Array(t.n_bI), b, k, r = 0; for (b = 0; b < t.n_bI; b++) for (k = 0; k < t.bC[b * 2 + 1]; k++, r++) rn[b] += t.rC[r * 2 + 1];
+        self.postMessage({ id: m.id, x: x, z: z, walls: W, roofs: R, nb: t.n_bI, bC: t.bC, rn: rn, bH: t.bH, bK: t.bK, bX: t.bX }, [W, R.v, R.i.buffer, rn.buffer]);
+        return new Promise(function (ok) { setTimeout(ok, 15); });
+      }).then(next);
+    }
+    return next();
+  }).catch(function (e) { self.postMessage({ id: m.id, error: String(e && e.message || e) }); });
+}
 self.onmessage = function (ev) {
-  var m = ev.data;
+  var m = ev.data; if (m.far) { far(m); return; }
   if (m.file) { fetch(m.file).then(function (r) { if (!r.ok) throw 0; return gunzip(r); }).then(function (b) { self.postMessage({ id: m.id, buf: b }, [b]); }, function () { self.postMessage({ id: m.id, buf: null }); }); return; }
   fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + m.url); return gunzip(r); }).then(function (buf) {
     var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K;

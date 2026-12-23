@@ -24,9 +24,9 @@
     // pr: pixel-ratio cap · shadow: the size of the sun's shadow map close to the player · wide: the one for the whole
     // town (its size, how far it reaches each way in metres) · post: the HDR frame path · msaa: samples in its target · sea: sea detail · far: draw distance (m) ·
     // ao: samples of the contact shading (0: none) · lod: people's mid and far distances (m) · fol: foliage density · decals · particles · aniso: texture sharpness
-    low:    { pr: 0.85, shadow: 0,    wide: null, post: false, msaa: 0, ao: 0, sea: 0, far: 420, lod: [5, 13],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
-    medium: { pr: 1.25, shadow: 1024, wide: [2048, 190], post: true,  msaa: 2, ao: 9, sea: 1, far: 650, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
-    high:   { pr: 1.5,  shadow: 2048, wide: [3072, 220], post: true,  msaa: 4, ao: 15, sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
+    low:    { pr: 0.85, shadow: 0,    wide: null, post: false, msaa: 0, ao: 0, sea: 0, far: 12000, lod: [5, 13],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
+    medium: { pr: 1.25, shadow: 1024, wide: [2048, 190], post: true,  msaa: 2, ao: 9, sea: 1, far: 12000, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
+    high:   { pr: 1.5,  shadow: 2048, wide: [3072, 220], post: true,  msaa: 4, ao: 15, sea: 2, far: 12000, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
   };
 
   var R = RP.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), frame: 0, stats: { calls: 0, tris: 0 },
