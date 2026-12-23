@@ -13,7 +13,7 @@ NetRelay.config({ url: 'wss://us-ewr-5c9eb0da.colyseus.cloud' });
 (function () {
   // The real-time games, by room prefix.
   var RELAY_PREFIXES = {
-    cl: 'Slither Snake', ss: 'Slipstream', bb: 'Boostball', kw: 'Kartwheel', sc: 'Shell Crackers', br: 'Backrooms 1v1',
+    cl: 'Slither Snake', pa: 'Patch Attack', ss: 'Slipstream', bb: 'Boostball', kw: 'Kartwheel', sc: 'Shell Crackers', br: 'Backrooms 1v1',
     dz: 'Battle Royale', bs: 'Blockstorm', vq: 'Sky Duel', hm: 'Hail Mary', up: 'Updraft', tw: 'Spire',
     ko: 'Tumble Trials', sr: 'Turbo Trail', er: 'Escapade', cf: 'Chromaflage', hp: 'Hush Pools', qg: 'Putt Putt',
     gd: 'Lokop', lh: 'Tower Defense', bf: 'Bed Battles', mo: 'WWII: Frontline', rs: 'Rimshot', gr: 'Curb Club', wp: 'Wet Paint'

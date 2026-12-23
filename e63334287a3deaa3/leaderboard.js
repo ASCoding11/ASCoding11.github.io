@@ -247,6 +247,11 @@
       { k: 'goals', l: 'Goals (all time)', f: 'n', u: 'goal', rate: 0.2 },
       { k: 'wins', l: 'Match wins', f: 'n', u: 'win', rate: 1 / 30 }] },
     { d: 'coil', n: 'Slither Snake', st: [{ k: 'best', l: 'Longest snake', f: 'n', hi: 100000 }, { k: 'kills', l: 'Cut-offs (all time)', f: 'n', u: 'cut-off', rate: 0.5 }] },
+    // Patch Attack: best is the most of the arena held at once in Endless, in percent. A snip needs a rival out on a ribbon, and
+    // bot fields give about six a minute at most; a win is a full 3-minute match (or, rarely, a whole arena taken sooner).
+    { d: 'turf', n: 'Patch Attack', st: [{ k: 'best', l: 'Most land at once in Endless (%)', chip: 'Most land (%)', f: 'n', hi: 100 },
+      { k: 'kos', l: 'Rivals snipped (all time)', chip: 'Snips', f: 'n', u: 'snip', rate: 0.25 },
+      { k: 'wins', l: 'Rounds won (all time)', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 60 }] },
     { d: 'trivium', n: 'Trivium', st: [{ k: 'daily', l: 'Best Daily score', f: 'n', u: 'pt', hi: 20000 }, { k: 'streak', l: 'Best Daily streak', f: 'days', hi: 3650 }] },
     { d: 'showdown', n: 'Showdown', st: [{ k: 'pot', l: 'Biggest pot (practice)', f: 'chips', hi: 1e7 }, { k: 'hands', l: 'Hands played (practice)', f: 'n', u: 'hand', hi: 1e7, sum: 1 }] },
     { d: 'chromaflage', n: 'Chromaflage', st: [{ k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
@@ -1128,7 +1133,7 @@
   ['daily', 'hunch', 'fourcast', 'quartets', 'crosslet', 'sleight', 'nearword', 'warmer', 'hotspot', 'outline', 'unfurl', 'overland', 'ninefold', 'poopdle', 'forkful',
     'deadline-day', 'journeyman', 'scout-report', 'crossbar', 'teamsheet', 'back-four', 'top-bins'].forEach(function (d) { TOP_PICK[d] = 'streak'; });
   var ELO_START = 1000;
-  var TOP_MIN = { blockstorm: 5, coil: 300, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
+  var TOP_MIN = { blockstorm: 5, coil: 300, turf: 10, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
     rampline: 5, flipline: 200, tidewick: 1000, longhunt: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
     'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10, 'tread-duel': 3, ringout: 3, glidepuck: 3, sandspike: 3, skate: 10000 };
   // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putt Putt card at most 36 strokes,

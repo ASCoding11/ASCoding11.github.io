@@ -727,6 +727,27 @@
   ]
  },
  {
+  "slug": "patch-attack",
+  "folder": "turf",
+  "name": "Patch Attack",
+  "cat": "Arcade",
+  "players": "Up to 8 people plus bots, online, or alone against bots",
+  "tag": "Loop a ribbon around land to claim it, and snip rivals who stray.",
+  "about": "Patch Attack is a land-grabbing arena game sewn out of felt. You start on a small patch. Steer off it and a ribbon follows you; get back home and everything inside the loop becomes yours, even land that belonged to someone else. The catch is that while your ribbon is out, any rival who touches it snips you, and so do you if you cross it yourself.",
+  "how": [
+   "Steer out of your patch to start a ribbon, then head home to claim everything inside the loop.",
+   "Cross a rival's ribbon while they are out to snip them.",
+   "Cut someone's patch in two and you keep the smaller piece.",
+   "Play Endless until you are snipped, a 3-minute match for the most land, or 4 against 4 teams."
+  ],
+  "controls": "Mouse, WASD or the arrow keys to steer, or a gamepad. On a phone, drag a finger anywhere.",
+  "tips": [
+   "Small loops are safe loops: a long ribbon gives rivals more to cross.",
+   "Rivals look away sometimes. Wait on your own land until one wanders out, then go for the middle of the ribbon.",
+   "Claiming from the arena's edge means one side can't be attacked."
+  ]
+ },
+ {
   "slug": "asteroid-run",
   "folder": "asteroid-run",
   "name": "Asteroid Run",
