@@ -869,7 +869,7 @@
     if (this._blendFrom) this._ragBlend(dt);
     this.root.updateMatrixWorld(true);
     this._post(dt);
-    if (this._carry || this._act || this._film) RP.Motion.post(this, dt);
+    if (this._carry || this._act || this._film || this._to) RP.Motion.post(this, dt);
     if (this.lodLevel === 0 && RP.Faces) RP.Faces.update(this, dt);
     if (this.dead) this._deadFit(dt);
     if (this._back && this.lodLevel < 2) this._placeBack();

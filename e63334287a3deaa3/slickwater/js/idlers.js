@@ -1,10 +1,10 @@
 /*
  * People who are not on their way anywhere (RP.Idlers): on the benches of the streets, at café tables, on stoops, at a bus stop, over a game of chess, with their back against a
- * wall and a phone in the hand. Where a bench stands the streets and parks know (RP.Pool.near); who sits there and when is decided here.
+ * wall and a phone in the hand, before a shop window, having their picture taken. Friends talk by turns, chess players move their pieces. Where a bench stands the streets and parks know (RP.Pool.near); who sits there and when is decided here.
  * Each is somebody of the crowd (js/crowd.js), so they cost what a passer-by costs. When something happens near them they get up and are one
  * of the people on the sidewalk (js/peds.js), who know how to run, duck, fall and complain.
  *
- *   RP.Idlers.list                 { key, kind: 'bench' (in the street) | 'cafe' | 'stoop' | 'bus' | 'chess' | 'wall', h: who (RP.Crowd), x, y, z, yaw }
+ *   RP.Idlers.list                 { key, kind: 'bench' (in the street) | 'cafe' | 'stoop' | 'bus' | 'chess' | 'wall' | 'window' | 'photo', h: who (RP.Crowd), x, y, z, yaw }
  *   RP.Idlers.rouse(i, from, k)    this one gets up and is a passer-by from now on (gives it back: RP.Peds' m), frightened if k > 0
  *   RP.Idlers.near(x, z, r)        how many there are round a place · RP.Idlers.seen { chess, bus }: true while some are drawn (sound)
  *   RP.Idlers.off = true           nobody new sits down (a mission that wants the street to itself)
@@ -21,14 +21,14 @@
 
   // ------------------------------------------------------------------ where, and how likely by day, at night, in the rain
   //            by day, late (after 21), night (after 1), rain
-  var ODDS = { bench: [0.42, 0.2, 0.03, 0.03], stoop: [0.3, 0.26, 0.02, 0.02], bus: [0.8, 0.4, 0.08, 0.9], chess: [0.75, 0.08, 0, 0], wall: [0.7, 0.6, 0.08, 0.15], cafe: [0.55, 0.45, 0.02, 0] };
-  var SHARE = { bench: 0.45, stoop: 0.4, bus: 0.4, chess: 0.5, wall: 0.2, cafe: 0.4 };
+  var ODDS = { bench: [0.42, 0.2, 0.03, 0.03], stoop: [0.3, 0.26, 0.02, 0.02], bus: [0.8, 0.4, 0.08, 0.9], chess: [0.75, 0.08, 0, 0], wall: [0.7, 0.6, 0.08, 0.15], window: [0.6, 0.25, 0, 0.1], photo: [0.6, 0.15, 0, 0], cafe: [0.55, 0.45, 0.02, 0] };
+  var SHARE = { bench: 0.45, stoop: 0.4, bus: 0.4, chess: 0.5, wall: 0.2, window: 0.2, photo: 0.16, cafe: 0.4 };
   function odds(kind) { var h = hour(), o = ODDS[kind], a = h >= 1 && h < 6 ? o[2] : h >= 21 || h < 1 ? o[1] : h < 8 ? (o[0] + o[2]) / 2 : o[0]; return M.lerp(a, Math.min(a, o[3]) + (kind === 'bus' ? 0.1 : 0), Math.min(1, wet() * 4)); }
   var KIND = { bench: 'bench', ybench: 'bench', bistro0: 'cafe', bistro1: 'cafe', bistro2: 'cafe', bistro3: 'cafe', stoop0: 'stoop', stoop1: 'stoop', shelter: 'bus', pkchess: 'chess' }, IDS = null;
   // one place for one person, given in the thing's own frame: x to its side, z out of its front; turn: added to its yaw
   function put(S, a, j, kind, n, x, y, z, turn, act, p) {
     var s = a[j + 4], c = Math.cos(a[j + 3]), q = Math.sin(a[j + 3]), X0 = a[j], Z0 = a[j + 2]; x *= s; z *= s;
-    S.push({ key: kind + Math.round(X0 * 4) + '_' + Math.round(Z0 * 4) + '_' + n, kind: kind, x: X0 + c * x + q * z, y: a[j + 1] + y, z: Z0 - q * x + c * z, yaw: a[j + 3] + (turn || 0), act: act, p: p == null ? 1 : p, r: hash(X0, Z0, n), sit: act === 'sit' });
+    S.push({ key: kind + Math.round(X0 * 4) + '_' + Math.round(Z0 * 4) + '_' + n, kind: kind, x: X0 + c * x + q * z, y: a[j + 1] + y, z: Z0 - q * x + c * z, yaw: a[j + 3] + (turn || 0), act: act, p: p == null ? 1 : p, r: hash(X0, Z0, n), sit: act === 'sit', set: kind + Math.round(X0 * 4) + '_' + Math.round(Z0 * 4), n: n, tx: X0, ty: a[j + 1], tz: Z0, tyaw: a[j + 3] });
   }
   // (sitting, the root is at the feet: 0.45 m in front of the middle of the seat, and the seat 0.46 m above it)
   function things(x, z, r) {
@@ -37,7 +37,7 @@
       var a = s.a, j = i * N, n = IDS[a[j + 7]], kind = KIND[n], h, m; if (!kind) return; h = hash(a[j], a[j + 2], 0);
       if (kind === 'bench') { for (m = 0; m < 3; m++) put(S, a, j, kind, m, (m - 1) * 0.68, 0, 0.47, 0, 'sit', m === 1 ? h < 0.35 ? 1 : 0 : h < 0.35 ? 0 : 0.8); }
       else if (kind === 'stoop') {   // on the third step, a little to one side so that others get by; a friend on the other side
-        var o = RP.Fronts && RP.Fronts.STOOP[n] || { rise: n === 'stoop0' ? 1.55 : 0.95, n: n === 'stoop0' ? 8 : 5, tread: 0.28, land: 0.65 }, up = o.rise / o.n * a[j + 5], edge = o.land + (o.n - 3) * o.tread; put(S, a, j, kind, 0, h < 0.5 ? 0.42 : -0.42, up * 3 - 0.43, edge + 0.33, 0, 'sit'); put(S, a, j, kind, 1, h < 0.5 ? -0.4 : 0.4, up * 3 - 0.43, edge + 0.33, 0, 'sit', 0.35);
+        var o = RP.Fronts && RP.Fronts.STOOP[n] || { rise: n === 'stoop0' ? 1.55 : 0.95, n: n === 'stoop0' ? 8 : 5, tread: 0.28, land: 0.65 }, up = o.rise / o.n * a[j + 5], edge = o.land + (o.n - 3) * o.tread; put(S, a, j, kind, 0, h < 0.5 ? 0.42 : -0.42, up * 3 - 0.43, edge + 0.33, h < 0.5 ? -0.3 : 0.3, 'sit'); put(S, a, j, kind, 1, h < 0.5 ? -0.4 : 0.4, up * 3 - 0.43, edge + 0.33, h < 0.5 ? 0.3 : -0.3, 'sit', 0.55); put(S, a, j, kind, 2, h < 0.5 ? -0.25 : 0.25, 0, edge + 1.75, Math.PI, 'stand', 0.3); for (m = 1; m < 4; m++) S[S.length - m].r = h;
       } else if (kind === 'bus') {
         put(S, a, j, kind, 0, -1.05, 0, 0.09, 0, 'sit', 0.7); put(S, a, j, kind, 1, 0.2, 0, 0.09, 0, 'sit', 0.6); [[-1.7, 0.75, 1.2], [-0.5, 0.95, -0.4], [0.9, 0.8, 0.5], [-2.9, 0.3, 1.4], [-3.6, 0.7, 1.7]].forEach(function (q, i) { put(S, a, j, kind, 2 + i, q[0], 0, q[1], q[2] + (hash(a[j], a[j + 2], i) - 0.5), ['stand', 'text', 'stand', 'phone', 'text'][i], 0.75 - i * 0.12); });
       } else if (kind === 'cafe') {   // (the chairs as J.bistro in js/city/furniture.js puts them: two, and a third under a parasol)
@@ -54,11 +54,18 @@
     var R = RP.Roads, N = R && R.near ? R.near(x, z, Math.min(r, 70)) : []; if (!N.length) return; var e = N[Math.floor(Math.random() * N.length)].e; if (e.kind !== 'street' && e.kind !== 'park' || e.deck || e.far || e.L < 40) return; var n = Math.floor(Math.random() * (e.L - 24) / 12), sd = Math.random() < 0.5 ? 1 : -1, key = e.i + '_' + n * sd + (sd > 0 ? 'r' : 'l'); if (walls[key] !== undefined) return;
     R.at(e, 12 + n * 12 + hash(e.i, n, 3) * 6, sd * ((sd > 0 ? e.wr : e.wl) + 1.8), _a); if (Math.hypot(_a.x - G.focus.x, _a.z - G.focus.z) > 60 || !RP.City.at(_a.x, _a.z)) return; var K = RP.City.kind(_a.x, _a.z); walls[key] = null; if (++wallN > 900) { walls = {}; wallN = 0; } if (K !== 1 && K !== 6) return;
     var y = RP.W.ground(_a.x, _a.z, 1.5).y, t = _a.yaw + sd * Math.PI / 2, dx = Math.sin(t), dz = Math.cos(t), cx = Math.cos(t) * 0.45, cz = -Math.sin(t) * 0.45, d = null, i, h; if (hash(e.i, n, 5) > 0.5) { dx = -dx; dz = -dz; }
-    for (var turn = 0; turn < 2 && d == null; turn++) {      // (which side of the street's line the houses are on)
-      for (i = 0; i < 5; i++) { h = RP.W.ray(_a.x + (i === 1 ? cx : i === 2 ? -cx : 0), y + (i === 3 ? 0.45 : i === 4 ? 1.75 : 1.2), _a.z + (i === 1 ? cz : i === 2 ? -cz : 0), dx, 0, dz, 7); if (!h || h.terrain || Math.abs(h.ny) > 0.2 || /glass|metal|car/.test(h.mat || '') || h.box && (h.box.dyn || h.box.kind === 'car') || h.t < 0.9 || d != null && Math.abs(h.t - d) > 0.06) { d = null; break; } if (d == null) d = h.t; }
-      if (d == null) { dx = -dx; dz = -dz; }
+    for (var turn = 0, gl = 0; turn < 2 && d == null; turn++) { gl = 0;      // (which side of the street's line the houses are on)
+      for (i = 0; i < 5; i++) { h = RP.W.ray(_a.x + (i === 1 ? cx : i === 2 ? -cx : 0), y + (i === 3 ? 0.45 : i === 4 ? 1.75 : 1.2), _a.z + (i === 1 ? cz : i === 2 ? -cz : 0), dx, 0, dz, 7); if (!h || h.terrain || Math.abs(h.ny) > 0.2 || /metal|car/.test(h.mat || '') || h.box && (h.box.dyn || h.box.kind === 'car') || h.t < 0.9 || d != null && Math.abs(h.t - d) > 0.06) { d = null; break; } if (/glass/.test(h.mat || '')) gl++; if (d == null) d = h.t; }
+      if (d != null && gl && gl < 4) d = null; if (d == null) { dx = -dx; dz = -dz; }
     }
-    if (d == null) return; var px = _a.x + dx * (d - 0.34), pz = _a.z + dz * (d - 0.34), g = RP.W.ground(px, pz, y + 0.6).y; if (Math.abs(g - y) > 0.25 || RP.W.blocked(px - dx * 0.15, g + 0.1, pz - dz * 0.15, 0.2, 1.5)) return;
+    if (d == null) return; var shop = gl > 3, q = shop ? 0.75 : 0.34, px = _a.x + dx * (d - q), pz = _a.z + dz * (d - q), g = RP.W.ground(px, pz, y + 0.6).y; if (Math.abs(g - y) > 0.25 || RP.W.blocked(px - dx * 0.15, g + 0.1, pz - dz * 0.15, 0.2, 1.5)) return;
+    if (shop) { walls[key] = { key: 'window' + key, kind: 'window', x: px, y: g, z: pz, yaw: Math.atan2(dx, dz) + (hash(e.i, n, 8) - 0.5) * 0.5, act: 'stand', p: 1, r: hash(e.i, n, 9), sit: false, bag: hash(e.i, n, 4) < 0.6 }; return; }
+    // somebody has their picture taken in front of a handsome wall: one stands a step out from it, the other at the curb with a phone
+    if (d > 2.6 && hash(e.i, n, 6) < (px > -60 && px < 640 && pz > 3720 && pz < 4560 ? 0.55 : 0.1)) {
+      var out = Math.min(d - 0.9, 2.9), ax = _a.x + dx * (d - 0.8), az = _a.z + dz * (d - 0.8), bx = ax - dx * out, bz = az - dz * out, by = RP.W.ground(bx, bz, y + 0.6).y; if (Math.abs(by - y) < 0.2 && !RP.W.blocked(bx, by + 0.1, bz, 0.25, 1.5)) {
+        var set = 'photo' + key, o = { key: set + 'a', kind: 'photo', x: ax, y: g, z: az, yaw: Math.atan2(-dx, -dz), act: 'stand', p: 1, r: hash(e.i, n, 9), sit: false, set: set, n: 0 }; walls[key] = o; walls[key + 'b'] = { key: set + 'b', kind: 'photo', x: bx, y: by, z: bz, yaw: Math.atan2(dx, dz), act: 'film', p: 1, r: o.r, sit: false, set: set, n: 1 }; return;
+      }
+    }
     walls[key] = { key: 'wall' + key, kind: 'wall', x: px, y: g, z: pz, yaw: Math.atan2(-dx, -dz), act: hash(e.i, n, 7) < 0.65 ? 'leanText' : 'lean', p: 1, r: hash(e.i, n, 9), sit: false };
   }
 
@@ -66,12 +73,12 @@
   // The benches and chairs of the parks are js/spots.js's: whoever sits there walks up and leaves. Chess tables are in its list too: when one of its
   // people makes for a place of ours, ours gets up and goes
   function theirs(s) { var L = RP.Spots && RP.Parks && RP.Parks.seats, i; if (L && s.kind === 'bench') for (i = 0; i < L.length; i++) if (Math.abs(L[i][0] - s.x) + Math.abs(L[i][2] - s.z) < 1.8) return true; return false; }
-  function claimed(s) { var P = RP.Peds && RP.Peds.list, i, q; if (!P || !s.sit && s.kind !== 'chess') return false; for (i = 0; i < P.length; i++) if ((q = P[i].spot) && q.p && Math.hypot(q.p.x - s.x, q.p.z - s.z) < 0.55) return true; return false; }
+  function claimed(s) { var P = RP.Peds && RP.Peds.list, i, q; if (!P || !s.sit && s.kind !== 'chess') return false; for (i = 0; i < P.length; i++) if ((q = P[i].spot) && q.p && Math.hypot(q.p.x - s.x, q.p.z - s.z) < (s.kind === 'chess' ? 0.4 : 0.55)) return true; return false; }
   function far(s) { return Math.hypot(s.x - G.focus.x, s.z - G.focus.z); }
   function sees(s) { return RP.Traffic && RP.Traffic.sees ? RP.Traffic.sees(s.x, s.y + 1.2, s.z) : true; }
   function add(s) {
-    var C = RP.Crowd, h = C.add({ x: s.x, y: s.y, z: s.z, yaw: s.yaw, act: s.act, speed: 0, kind: 'guest', carry: s.act === 'text' || s.act === 'phone' || s.kind === 'chess' || s.kind === 'wall' ? null : s.kind === 'stoop' ? (s.r < 0.12 ? 'coffee' : null) : undefined }); if (!h) return false;
-    var i = { key: s.key, kind: s.kind, x: s.x, y: s.y, z: s.z, yaw: s.yaw, h: h, e: null, sit: s.sit }; taken[s.key] = i; L.push(i);
+    var C = RP.Crowd, h = C.add({ x: s.x, y: s.y, z: s.z, yaw: s.yaw, act: s.act, speed: 0, kind: 'guest', carry: s.act === 'text' || s.act === 'phone' || s.kind === 'chess' || s.kind === 'wall' || s.kind === 'photo' || s.kind === 'cafe' ? null : s.bag ? 'bag' : s.kind === 'stoop' ? (s.r < 0.12 ? 'coffee' : null) : undefined }); if (!h) return false;
+    var i = { key: s.key, kind: s.kind, x: s.x, y: s.y, z: s.z, yaw: s.yaw, h: h, e: null, sit: s.sit, s: s }; taken[s.key] = i; L.push(i);
     h.onNear = function (q, a) { ent(i, a); }; h.onFar = function () { unent(i); }; return true;
   }
   // near you they can be hit, pushed and shot at like anybody
@@ -105,11 +112,48 @@
       if (theirs(s) || claimed(s)) continue;
       if (!fill && s.d < q[1] * 0.75 && sees(s)) continue; if (s.d < 3) continue; if (!add(s)) break; has[s.kind] = (has[s.kind] || 0) + 1;
     }
-    X.seen.chess = L.some(function (i) { return i.kind === 'chess'; }); X.seen.bus = L.some(function (i) { return i.kind === 'bus'; }); if (RP.PlaceSound && RP.PlaceSound.seen) RP.PlaceSound.seen.chess = X.seen.chess;
+    X.seen.chess = L.some(function (i) { return i.kind === 'chess'; }) || !!(men && men.count); X.seen.bus = L.some(function (i) { return i.kind === 'bus'; }); if (RP.PlaceSound && RP.PlaceSound.seen) RP.PlaceSound.seen.chess = X.seen.chess;
+  }
+  // ------------------------------------------------------------------ those who are there together: talk, a game of chess, cups on the table
+  var T = THREE, sets = {}, cups = null, men = null, _m = new T.Matrix4(), _q = new T.Quaternion(), _p = new T.Vector3(), _s = new T.Vector3(), _c = new T.Color(), UP = new T.Vector3(0, 1, 0), PIECES = 96, CUPS = 24, TABLES = { low: 1, medium: 3, high: 3 };
+  function head(i) { var v = i.eye || (i.eye = new T.Vector3()), b = i.h.actor && i.h.actor.bones.Head; if (b) b.getWorldPosition(v); else v.set(i.x, i.y + (i.sit ? 1.2 : 1.6), i.z); return v; }
+  // one talks, the others look at them; then somebody else does
+  function chat(g, dt) {
+    var A = g.who.filter(function (i) { return i.h.actor; }), i, a; if (A.length < 2) return; if ((g.t -= dt) > 0) return; if (Math.random() < 0.25 && g.by) { g.by = null; g.t = 1 + Math.random() * 3; return; }
+    var by = A[Math.floor(Math.random() * A.length)]; if (by === g.by) by = A[(A.indexOf(by) + 1) % A.length]; g.by = by; g.t = 2.2 + Math.random() * 4.5; for (i = 0; i < A.length; i++) { a = A[i].h.actor; if (!a.speak) continue; a.speak(A[i] === by ? g.t - 0.4 : 0); if (a.lookAt) a.lookAt(head(A[i] === by ? A[(i + 1) % A.length] : by)); }
+  }
+  // a quiet opening, played by the book, and then they sit and think. from, to: file 0..7, rank 1..8
+  var GAME = 'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6 b1d2 a7a6 c4b3 c5a7 h2h3 h7h6 d2f1 c8e6 f1g3 d8d7 b3e6 d7e6 c1e3 a7e3 f2e3 e6d7 d1e2'.split(' '), TALL = { p: 1, r: 1.15, n: 1.3, b: 1.45, q: 1.75, k: 1.95 };
+  function sq(s) { return (s.charCodeAt(0) - 97) + (s.charCodeAt(1) - 49) * 8; }
+  function setUp(g) { g.board = {}; for (var f = 0; f < 8; f++) { var k = 'rnbqkbnr'[f]; g.board[f] = [k, 0]; g.board[8 + f] = ['p', 0]; g.board[48 + f] = ['p', 1]; g.board[56 + f] = [k, 1]; } g.turn = 0; }
+  function apply(g, m) { var a = sq(m), b = sq(m.slice(2)); g.board[b] = g.board[a]; delete g.board[a]; }
+  function place(g, q, out) { var x = (3.5 - q % 8) * -0.055, z = (3.5 - Math.floor(q / 8)) * 0.055, s = g.s, c = Math.cos(s.tyaw), n = Math.sin(s.tyaw); return out.set(s.tx + c * x + n * z, s.ty + 0.753, s.tz - n * x + c * z); }
+  function chess(g, dt) {
+    if (!g.board) { setUp(g); for (var i = Math.floor(hash(g.s.tx, g.s.tz, 21) * 20); i > 0; i--) apply(g, GAME[g.turn++]); g.t = 2 + Math.random() * 6; }
+    if (!g.mv) { if ((g.t -= dt) > 0 || g.who.filter(function (i) { return i.s.n < 2; }).length < 2) return; if (g.turn >= GAME.length) { if (!g.end) { g.end = true; g.t = 45; return; } g.end = false; setUp(g); g.t = 3; return; } g.mv = { m: GAME[g.turn], t: 0, at: new T.Vector3() }; }
+    var v = g.mv, w = g.who.filter(function (i) { return i.s.n === g.turn % 2; })[0], a = w && w.h.actor, u; v.t += dt; place(g, sq(v.m), _p); u = M.clamp((v.t - 0.9) / 0.8, 0, 1); if (u > 0) { _p.lerp(place(g, sq(v.m.slice(2)), _s), M.smooth(u)); _p.y += Math.sin(u * Math.PI) * 0.06; } v.at.copy(_p);
+    if (a && a.reach) { _s.copy(_p); _s.y += 0.045; a.reach(_s, v.t < 0.8 ? v.t / 0.8 : v.t < 1.8 ? 1 : 1 - (v.t - 1.8) / 0.8); if (a.lookAt) a.lookAt(v.at); }
+    if (v.t > 2.6) { if (a && a.reach) a.reach(null); apply(g, v.m); g.turn++; g.mv = null; g.t = 5 + Math.random() * 14; g.who.forEach(function (i) { if (i.h.actor && i.h.actor.lookAt) i.h.actor.lookAt(g.mid || (g.mid = new T.Vector3(g.s.tx, g.s.ty + 0.76, g.s.tz))); }); }
+  }
+  function build() {
+    var low = !RP.R.q.shadow, one = function (geo, mat, n, name) { var o = new T.InstancedMesh(geo, mat, n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; };
+    men = one(new T.LatheGeometry([[0.0165, 0], [0.0165, 0.006], [0.008, 0.013], [0.0062, 0.028], [0.0115, 0.031], [0.0098, 0.04], [0.0001, 0.046]].map(function (p) { return new T.Vector2(p[0], p[1]); }), 9), new T.MeshStandardMaterial({ roughness: 0.45 }), PIECES, 'chessmen');
+    cups = one(RP.Motion.geo('coffee', '#c9b79a'), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 }), CUPS, 'cups');
+  }
+  X.sets = function () { return sets; };
+  function together(dt) {
+    var k, g, i, F = G.focus; for (k in sets) sets[k].who.length = 0; for (i = 0; i < L.length; i++) { var s = L[i].s; if (!s.set) continue; g = sets[s.set] || (sets[s.set] = { kind: L[i].kind, s: s, who: [], t: Math.random() * 3 }); g.who.push(L[i]); g.d = Math.hypot(s.x - F.x, s.z - F.z); }
+    // (at a chess table Street life's people play too: js/spots.js seats them)
+    var P = RP.Peds && RP.Peds.list; if (P) spots.forEach(function (s) { if (s.kind !== 'chess' || s.n > 1 || far(s) > 16) return; var g = sets[s.set]; if (g && g.who.some(function (w) { return w.s === s; })) return; for (var i = 0, m; i < P.length; i++) { m = P[i]; if (!m.spot || m.state !== 'act' || m.pose !== 'seat' || Math.hypot(m.pos.x - s.x, m.pos.z - s.z) > 0.3) continue; if (!g) g = sets[s.set] = { kind: 'chess', s: s, who: [], t: 2 }; g.d = far(s); g.who.push({ h: m, s: s, kind: 'chess', x: s.x, y: s.y, z: s.z, sit: true }); break; } });
+    var tables = [], nc = 0, np = 0; for (k in sets) { g = sets[k]; if (!g.who.length) { delete sets[k]; continue; } if (g.kind === 'chess') { if (g.d < 16 && g.s.tx != null) tables.push(g); } else if (g.kind === 'stoop' || g.kind === 'cafe' || g.kind === 'bench') chat(g, dt); }
+    tables.sort(function (a, b) { return a.d - b.d; }); tables.length = Math.min(tables.length, TABLES[RP.R.qname] || 3);
+    tables.forEach(function (g) { chess(g, dt); _q.setFromAxisAngle(UP, g.s.tyaw); for (var q in g.board) { if (np >= PIECES) return; var e = g.board[q]; if (g.mv && sq(g.mv.m) === +q) _p.copy(g.mv.at); else place(g, +q, _p); men.setMatrixAt(np, _m.compose(_p, _q, _s.set(TALL[e[0]] > 1 ? 1.12 : 1, TALL[e[0]], TALL[e[0]] > 1 ? 1.12 : 1))); men.setColorAt(np++, e[1] ? _c.setRGB(0.035, 0.03, 0.028) : _c.setRGB(0.62, 0.53, 0.38)); } });
+    for (i = 0; i < L.length && nc < CUPS; i++) { s = L[i].s; if (L[i].kind !== 'cafe' || s.d > 45 && far(s) > 45 || hash(s.x, s.z, 31) > 0.75) continue; var dx = s.x - Math.sin(s.yaw) * 0.42 - s.tx, dz = s.z - Math.cos(s.yaw) * 0.42 - s.tz, l = Math.hypot(dx, dz) || 1; _p.set(s.tx + dx / l * 0.2 + dz / l * 0.09, s.ty + 0.782, s.tz + dz / l * 0.2 - dx / l * 0.09); cups.setMatrixAt(nc, _m.compose(_p, _q.setFromAxisAngle(UP, s.r * 6), _s.setScalar(1))); cups.setColorAt(nc++, _c.setRGB(1, 1, 1)); }
+    [[men, np], [cups, nc]].forEach(function (p) { p[0].count = p[1]; p[0].visible = p[1] > 0; if (p[1]) p[0].instanceMatrix.needsUpdate = p[0].instanceColor.needsUpdate = true; });
   }
   var wait = 0, begun = 0;
-  RP.sys.add('idlers', { order: 41.5,
-    start: function () { lx = 1e9; begun = 0; wait = 0; walls = {}; for (var i = 0; i < 160; i++) wall(G.focus.x, G.focus.z, 60); round(true); },
+  RP.sys.add('idlers', { order: 41.5, init: build, frame: function (dt, sdt) { if (men) together(sdt == null ? dt : sdt); },
+    start: function () { sets = {}; lx = 1e9; begun = 0; wait = 0; walls = {}; for (var i = 0; i < 160; i++) wall(G.focus.x, G.focus.z, 60); round(true); },
     clear: function () { while (L.length) drop(L[0]); taken = {}; spots = []; walls = {}; X.off = false; },
     step: function (dt) {
       begun += dt; if ((wait -= dt) < 0) { wait = 0.45; for (var j = 0; j < 4; j++) wall(G.focus.x, G.focus.z, 60); round(begun < 2.5); }
