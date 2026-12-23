@@ -10,7 +10,7 @@
     x: 1100, z: 2418, near: 260, high: 80, cut: [[1116.3, 2431.9, 4]],
     shell: function (k) {
       var W = [1061.4, 2376.2, 1159.7, 2376.2, 1159.7, 2441, 1092.6, 2441, 1092.6, 2410, 1061.4, 2410], T = [1066.4, 2411, 1092.6, 2411, 1092.6, 2441.2, 1066.4, 2441.2], cx = 1079.5, cz = 2426.1, i, G = [1061.4, 2410, 1066.4, 2410, 1066.4, 2441, 1061.4, 2441];
-      k.prism(W, 0, 8.4, 'cedShop', { fl: 1 }); k.prism(W, 8.4, 16.4, 'cedW', { fl: 2 }); k.prism(W, 16.4, 63, 'cedW', { fl: 11 }); k.prism(W, 63, 71.4, 'cedW', { fl: 2 }); [8, 16, 62.4].forEach(function (y) { D.band(k, W, y, 'cedP', 0.45); }); D.crown(k, W, 71, 'cedP', 1.9); k.cap(W, 73, 'gravel'); k.box(1130, 2404, 40, 26, 73, 77.2, 'cedQ', { top: 'gravel' }); void G;
+      k.prism(W, 0, 8.4, 'cedShop', { fl: 1 }); k.prism(W, 8.4, 16.4, 'cedW', { fl: 2 }); k.prism(W, 16.4, 63, 'cedW', { fl: 11 }); k.prism(W, 63, 71.4, 'cedW', { fl: 2 }); [8, 16, 62.4].forEach(function (y) { D.band(k, W, y, 'cedP', 0.45); }); D.crown(k, W, 71, 'cedP', 1.9); k.cap(W, 73, 'gravel'); k.box(1129, 2397, 48, 24, 73, 75.6, 'cedQ', { top: 'gravel' }); k.prism([1101, 2399.9, 1159, 2399.9, 1159, 2423, 1124.1, 2423, 1124.1, 2414.9, 1101, 2414.9], 73, 81.8, 'cedQ', { top: 'gravel' }); k.box(1134.2, 2407.2, 20.3, 9.6, 81.8, 89.9, 'cedQ', { top: 'gravel' }); k.box(1154, 2407.2, 10, 9.6, 81.8, 89.9, 'cedQ', { top: 'gravel' }); void G;
       k.prism(T, 0, 8.4, 'cedShop', { fl: 1 }); k.prism(T, 8.4, 92.8, 'ced', { fl: 21 }); D.band(k, T, 8, 'cedP', 0.4); D.band(k, T, 20, 'cedP', 0.3); D.crown(k, T, 85, 'cedP', 0.8); k.cap(T, 93.4, 'cedP'); k.parapet(T, 92.8, 1.1, 'cedP');
       // the clock storey, set in, urns at its corners
       k.flood = ['#fff0d2', 0.4, 1.4, 90, 130]; var C = L.grow(T, -2.2), C2 = L.grow(T, -3.8), hx = 10.9, hz = 12.9; k.prism(C, 92.8, 97, 'ced', { fl: 1, t: 0.4 }); k.prism(C, 97, 107, 'cedQ'); k.cap(C, 107, 'cedP'); D.band(k, C, 106, 'cedP', 0.4);
@@ -39,7 +39,7 @@
   L.add('zeckendorf', {
     x: 983, z: 2409, local: true, near: 220, high: 80, cut: [[992.1, 2408.3, 4]],
     shell: function (k) {
-      var B = [910.8, 2378.3, 1039.8, 2378.3, 1039.8, 2441.2, 948, 2441.2, 910.8, 2385.5]; k.prism(B, 0, 6.2, 'zkShop', { fl: 1 }); k.prism(B, 6.2, 16.6, 'zkB', { fl: 2 }); k.prism(B, 16.6, 23.4, 'zkArch', { fl: 1 }); D.band(k, B, 6, 'zkS', 0.3); D.band(k, B, 16.2, 'zkS', 0.3); k.cap(B, 23.4, 'gravel'); k.parapet(B, 23.4, 1.2, 'zkS');
+      var B = [910.8, 2378.3, 1039.8, 2378.3, 1039.8, 2441.2, 948, 2441.2, 910.8, 2385.5]; k.prism(B, 0, 6.2, 'zkShop', { fl: 1 }); k.prism(B, 6.2, 16.6, 'zkB', { fl: 2 }); k.prism(B, 16.6, 23.4, 'zkArch', { fl: 1 }); D.band(k, B, 6, 'zkS', 0.3); D.band(k, B, 16.2, 'zkS', 0.3); k.cap(B, 23.4, 'gravel'); k.parapet(B, 23.4, 1.2, 'zkS'); k.prism([913, 2380, 947.9, 2380, 947.9, 2438, 913, 2385.5], 23.4, 29.2, 'zk', { fl: 2, top: 'gravel' });
       [[947.9, 2378.3, 1], [1016.9, 2378.3, -1], [947.9, 2421.8, 1], [1016.9, 2421.8, -1]].forEach(function (t) {
         var x0 = t[0], x1 = x0 + 23, z0 = t[1], z1 = z0 + (z0 < 2400 ? 18.6 : 19.4), P = [x0 + 3.7, z0, x1 - 3.7, z0, x1 - 3.7, z0 + 3.8, x1, z0 + 3.8, x1, z1 - 3.8, x1 - 3.7, z1 - 3.8, x1 - 3.7, z1, x0 + 3.7, z1, x0 + 3.7, z1 - 3.8, x0, z1 - 3.8, x0, z0 + 3.8, x0 + 3.7, z0 + 3.8], wx = t[2] > 0 ? [x1 - 0.1, x1 + 14.4] : [x0 - 14.4, x0 + 0.1], w = [wx[0], z0 + 0.6, wx[1], z0 + 0.6, wx[1], z1 - 0.6, wx[0], z1 - 0.6];
         k.prism(w, 23.4, 61.9, 'zk', { fl: 13 }); k.cap(w, 61.9, 'gravel'); k.parapet(w, 61.9, 1.1, 'zkS'); k.prism(P, 23.4, 84.6, 'zk', { fl: 21, e: 0.5 }); k.cap(P, 84.6, 'gravel'); D.band(k, P, 84, 'zkS', 0.35); var Q = [x0 + 3.6, z0 + 2.2, x1 - 3.6, z0 + 2.2, x1 - 3.6, z1 - 2.2, x0 + 3.6, z1 - 2.2]; k.prism(Q, 84.6, 90, 'zk', { fl: 1, b: 1, t: 1.4 }); D.crown(k, Q, 89.4, 'zkS', 0.6);
@@ -66,7 +66,7 @@
       k.at(925.5, 2471.55, PI); k.box(0, 0, 26, 0.12, 16.7, 19.5, 'black', { under: true }); D.text(k, '184207051753', 0, 17.2, 0.12, 1.75, 'us1D', { t: 1.15, wide: 0.72, gap: 3 }); k.at();
       k.solid(910, 2484, 31, 12.4, 0, 26); k.solid(934, 2515, 33, 19, 0, 26);
     },
-    detail: function (k) { k.at(910, 2471.8, PI); [[-22, 'neonB'], [-6, 'neonR'], [10, 'neonW']].forEach(function (s, i) { k.box(s[0], 0.3, 12, 0.5, 4.8, 6.4, 'black', { under: true }); D.text(k, ['RACK & RUIN', 'DWAYNE READ', 'BEST BYE'][i], s[0], 5.15, 0.6, 0.9, s[1], { t: 1.1 }); }); }
+    detail: function (k) { k.at(910, 2471.8, PI); [[-22, 'neonB'], [-6, 'neonR'], [10, 'neonW']].forEach(function (s, i) { k.box(s[0], 0.3, 12, 0.5, 4.8, 6.4, 'black', { under: true }); D.text(k, ['RACK & RUIN', 'PILL & BEYOND', 'PLUG & PRAY'][i], s[0], 5.15, 0.6, 0.9, s[1], { t: 1.1 }); }); }
   });
 
   // ------------------------------------------------------------------ Tammany Hall (1929), its new glass dome like a turtle's shell (2020)

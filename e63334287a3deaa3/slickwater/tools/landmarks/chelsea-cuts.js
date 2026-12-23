@@ -1,7 +1,7 @@
-// runs the files js/city/landmarks/chelsea*.js without a browser and prints the x, z of every plain building they (and the big ones round them) leave out (chelsea-rows.py uses it): node chelsea-cuts.js
-const fs = require('fs'), path = require('path'), D = path.join(__dirname, '../../js/city/landmarks/'), C = [], any = new Proxy(function () {}, { get: () => any, apply: () => any });
-const L = new Proxy({ D: {}, style() {}, add(id, o) { (o.cut || []).forEach(c => C.push([c[0], c[1]])); } }, { get: (t, k) => k in t ? t[k] : any }); global.RP = { Landmarks: L };
-const all = fs.readdirSync(D).filter(f => /^chelsea.*\.js$/.test(f) && !/rows|houses|lofts/.test(f)); all.sort((a, b) => (b === 'chelsea.js') - (a === 'chelsea.js') || (a < b ? -1 : 1)).forEach(f => new Function(fs.readFileSync(D + f, 'utf8'))());
-// and the big ones of the other parts (the Flatiron once had a loft standing over it)
-['midtown', 'towers', 'midwest', 'midwest2', 'midwest3', 'midwest4', 'midwest5', 'mideast', 'mideast-42', 'mideast-small', 'timessquare'].forEach(f => { try { new Function(fs.readFileSync(D + f + '.js', 'utf8'))(); } catch (e) { console.error('left out: ' + f + ' ' + e.message); } });
+// runs the landmark files without a browser, in the order of js/list.js, and prints the x, z of every plain building they leave out, but for those made from our own lists (chelsea-rows.py and chelsea-lofts.py use it): node chelsea-cuts.js
+const fs = require('fs'), path = require('path'), J = path.join(__dirname, '../../js/'), C = [], any = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => 0 : k === Symbol.iterator ? function* () {} : k === 'length' ? 0 : any, apply: () => any });
+const soft = t => new Proxy(t, { get: (o, k) => k in o ? o[k] : any });
+const L = soft({ D: {}, style() {}, add(id, o) { (o.cut || []).forEach(c => C.push([c[0], c[1]])); } }); global.RP = { Landmarks: L, Villages: soft({}) }; global.THREE = any; global.document = {};
+const S = fs.readFileSync(J + 'list.js', 'utf8'), all = [...new Set(S.match(/city\/landmarks\/[\w-]+/g))].filter(f => /\/(chelsea|midtown|towers|midwest|mideast|timessquare|eastside)/.test(f) && !/(rows|houses|lofts|chelsearest|midwest-\w+)$/.test(f)); let n = 0;
+all.forEach(f => { const c = C.length; try { new Function(fs.readFileSync(J + f + '.js', 'utf8'))(); } catch (e) { console.error('stopped in ' + f + ' after ' + (C.length - c) + ' cuts: ' + e.message.slice(0, 120)); } });
 console.log(JSON.stringify(C));

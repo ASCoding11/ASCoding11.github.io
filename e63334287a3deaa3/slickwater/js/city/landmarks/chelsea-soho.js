@@ -36,7 +36,10 @@
   }
   function street(o) { return { a: o.a, b: o.b, g: o.g, n: o.n, c: o.c, t: 'c', d: o.d, st: 1, H: o.g + 0.35, h: 0.75 }; }
   // a platform along part of the front, steps at one end
-  function plat(o, l, r) { var w = Math.min(l - 0.6, 3 + l * 0.35), right = r[10].pl === 2, a = right ? l - 0.3 - w : 0.3; return [a, a + w, right]; }
+  function plat(o, l, r) {   // (never under the foot of the fire escape's ladder, or nobody could climb it)
+    var w = Math.min(l - 0.6, 3 + l * 0.35), right = r[10].pl === 2, a = right ? l - 0.3 - w : 0.3, n = o.n, bw = (l - 0.84) / n, q = Math.min(3.4, l * 0.55), u = 0.42 + bw * (n % 2 ? Math.floor(n / 2) + 0.5 : n / 2) - q / 2 + 0.42 * q / 3.9;
+    if (r[10].esc && u + 0.75 > a && u - 0.75 < a + w) { right = true; a = u + 0.75; w = l - 0.3 - a; } return [a, a + w, right];
+  }
   function body(k, r) {
     var F = r[9].filter(function (v, i) { return i % 2 === 0; }), P = r[3], n = P.length / 2, i, w = r[5] === 'i' ? null : 'sh' + r[6], H = r[4]; k.at(); V.body(k, P, H, { fronts: F, par: 0.35, s: w ? w + 'P' : undefined });
     for (i = 0; i < n; i++) if (F.indexOf(i) < 0) { var j = (i + 1) % n, a = P[i * 2], b = P[i * 2 + 1], c = P[j * 2], d = P[j * 2 + 1], q = Math.hypot(c - a, d - b), e = 0.03; if (q > 9) k.wall(a + (d - b) / q * e, b - (c - a) / q * e, c + (d - b) / q * e, d - (c - a) / q * e, 1, H - 0.5, (w || 'shdeep') + 'K', { fl: r[8] }); }
