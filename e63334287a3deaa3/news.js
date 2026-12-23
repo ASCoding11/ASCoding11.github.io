@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.175.2', title: 'Intro film: the narrator now speaks on iPhone', kind: 'fix',
+     items: [
+      'Pressing Sound in the intro film now starts the narrator\'s voice on iPhone and iPad, where it used to stay silent.',
+      'If your phone is on silent, switch that off to hear it.']},
     {date: '2026-12-23', version: '2.175.1', title: 'Explore: Princeton\'s buildings now show on more phones', kind: 'fix',
      tags: ['Explore', '3D'], items: [
       'Some Android phones could leave the buildings out. They now draw the whole campus.']},
