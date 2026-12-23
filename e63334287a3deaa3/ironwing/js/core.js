@@ -216,7 +216,7 @@
 
   IW.applyName = function () {
     document.title = IW.GAME_NAME;
-    ['logo', 'loadLogo'].forEach(id => { const e = IW.$(id); if (e) e.textContent = IW.GAME_NAME; });
+    ['logo'].forEach(id => { const e = IW.$(id); if (e) e.textContent = IW.GAME_NAME; });
     const g = IW.$('gateTx'); if (g) g.textContent = IW.t('{game} is a game about air and sea combat in an invented war. It has aircraft shot down, ships sunk, explosions and gunfire.', { game: IW.GAME_NAME });
     const p = IW.$('portraitTx'); if (p) p.textContent = IW.t('Turn your phone sideways to fly {game}.', { game: IW.GAME_NAME });
     const t = IW.$('previewTag'); if (t) t.textContent = window.IW_PREVIEW ? 'Preview build' : '';
