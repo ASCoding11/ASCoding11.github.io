@@ -27,6 +27,7 @@
       for (i = 0; i <= n; i++) if (!near && o.but !== false) { V.slab(k, Math.max(0, i * m - 0.35), Math.min(l, i * m + 0.35), y0, y0 + (y1 - y0) * 0.62, 0.7, o.s); V.slab(k, Math.max(0, i * m - 0.35), Math.min(l, i * m + 0.35), y0 + (y1 - y0) * 0.62, y0 + (y1 - y0) * 0.85, 0.35, o.s); }
       V.run(k, 0, l, y1 - 0.45, V.belt(0.45, 0.3), o.t);
     };
+    if (!near) { k.at(); V.hard(k, [].concat(F.p(0, 0), F.p(w, 0), F.p(w, -d), F.p(0, -d)), 0, A ? A.e : e); if (A) V.hard(k, [].concat(F.p(x0, 0), F.p(x1, 0), F.p(x1, -d), F.p(x0, -d)), 0, e); }
     wall(1, x1, 0, -d, A ? A.e + 1 : 0, e, A ? o.cw || [A.e + 1.4, W[1] * 0.8, W[2] * 0.45] : W); wall(0, x0, 0, -d, A ? A.e + 1 : 0, e, A ? o.cw || [A.e + 1.4, W[1] * 0.8, W[2] * 0.45] : W);
     if (A) { wall(1, w, 0, -(A.d || d), 0, A.e, W); wall(0, 0, 0, -(A.d || d), 0, A.e, W); }
     if (!near) {
