@@ -8,7 +8,7 @@
 (function (G) {
   'use strict';
   const EX = G.EX = G.EX || {}, D = G.document;
-  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '2';   // raise with the ?v= numbers on the places' pages
+  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '3';   // raise with the ?v= numbers on the places' pages
   const SURFACES = ['lime', 'trim', 'sand', 'schist', 'slate', 'tile', 'lead', 'wood', 'paint', 'iron', 'bronze', 'gold', 'brick', 'brown', 'concrete', 'marble', 'stucco', 'clap', 'shingle', 'gravel', 'granite', 'panel', 'glass', 'pane', 'bark', 'lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'leaves'];
 
   const ringArea = r => { let a = 0; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; a += r[i][0] * q[1] - q[0] * r[i][1]; } return a / 2; };
@@ -127,7 +127,7 @@
     function addWater() {
       const v = [], ix = []; place.areas.forEach(q => { if (q[0] !== 'water') return; const V2 = T.Vector2, r = q[1], tr = T.ShapeUtils.triangulateShape(r[0].map(p => new V2(p[0], p[1])), r.slice(1).map(h => h.map(p => new V2(p[0], p[1])))), all = [].concat(...r), o = v.length / 3; let y = 1e9; r[0].forEach(p => { y = Math.min(y, W.ground(p[0], p[1])); }); let a = 0; r[0].forEach((p, i) => { const c = r[0][(i + 1) % r[0].length]; a += p[0] * c[1] - c[0] * p[1]; }); y += Math.abs(a) < 1800 ? 0.32 : 0.12; all.forEach(p => v.push(p[0], y, -p[1])); tr.forEach(f => ix.push(o + f[0], o + f[1], o + f[2])); });
       if (!ix.length) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(v.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(ix);
-      const m = S.patch(new T.MeshStandardMaterial({ color: new T.Color(0.014, 0.022, 0.020), roughness: 0.06, metalness: 0.35, side: T.DoubleSide }), { key: 'water', normal: 'vec4 r1 = texture2D(uNoise, vWPos.xz * 0.21 + uTime * vec2(0.03, 0.02)), r2 = texture2D(uNoise, vWPos.xz * 0.57 - uTime * vec2(0.04, 0.05)); normal = normalize(normal + (viewMatrix * vec4(((r1.x + r2.y) - 1.0) * 0.09, 0.0, ((r1.y + r2.x) - 1.0) * 0.09, 0.0)).xyz);' }); W.scene.add(new T.Mesh(g, m));
+      const m = S.patch(new T.MeshStandardMaterial({ color: new T.Color(0.014, 0.022, 0.020), roughness: 0.06, metalness: 0.35, side: T.DoubleSide }), { key: 'water', wet: 1, normal: 'vec4 r1 = texture2D(uNoise, vWPos.xz * 0.21 + uTime * vec2(0.03, 0.02)), r2 = texture2D(uNoise, vWPos.xz * 0.57 - uTime * vec2(0.04, 0.05)); normal = normalize(normal + (viewMatrix * vec4(((r1.x + r2.y) - 1.0) * 0.09, 0.0, ((r1.y + r2.x) - 1.0) * 0.09, 0.0)).xyz);' }); W.scene.add(new T.Mesh(g, m));
     }
 
     /* ---------- trees ---------- */

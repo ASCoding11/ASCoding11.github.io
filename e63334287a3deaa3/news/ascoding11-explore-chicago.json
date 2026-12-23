@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Explore: walk around the University of Chicago in 3D",
+  "tags": ["Explore"],
+  "link": { "text": "Walk around UChicago", "href": "/explore/chicago/" },
+  "items": [
+    "The second real place to explore: about 800 buildings and 4,700 trees, each where it really stands.",
+    "21 sights to find, from the gargoyles of Cobb Gate to Robie House and the spot of the first nuclear chain reaction.",
+    "Princeton looks better too: tree trunks and statues catch the light properly, and picking a sight on the map always shows its own story."
+  ],
+  "es": {
+    "Explore: walk around the University of Chicago in 3D": "Explore: recorre la Universidad de Chicago en 3D",
+    "Explore": "Explore",
+    "Walk around UChicago": "Recorrer UChicago",
+    "The second real place to explore: about 800 buildings and 4,700 trees, each where it really stands.": "El segundo lugar real para explorar: unos 800 edificios y 4700 árboles, cada uno donde está de verdad.",
+    "21 sights to find, from the gargoyles of Cobb Gate to Robie House and the spot of the first nuclear chain reaction.": "21 lugares por descubrir, desde las gárgolas de Cobb Gate hasta la Robie House y el sitio de la primera reacción nuclear en cadena.",
+    "Princeton looks better too: tree trunks and statues catch the light properly, and picking a sight on the map always shows its own story.": "Princeton también se ve mejor: los troncos y las estatuas reciben bien la luz, y al elegir un lugar en el mapa siempre aparece su propia historia."
+  }
+}

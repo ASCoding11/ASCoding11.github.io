@@ -25,6 +25,8 @@ i,j,h,q=i[ok],j[ok],h[ok],q[ok]; rn=rn[m][ok]; nr=nr[m][ok]; I=I[m][ok]
 dsm=np.full((H,W),np.nan,np.float32); o=np.argsort(h); dsm[i[o],j[o]]=h[o]
 lo=np.full((H,W),np.nan,np.float32); lo[i[o[::-1]],j[o[::-1]]]=h[o[::-1]]
 mult=np.bincount(i*W+j,(nr>1).astype(float),W*H).reshape(H,W)/np.maximum(1,np.bincount(i*W+j,minlength=W*H).reshape(H,W))
+# some surveys sort the points into kinds (5 is tall plants) instead of keeping every return: then that says where the leaves are
+if (c==5).mean()>0.05: mult=np.bincount(i*W+j,(c[m][ok]==5).astype(float),W*H).reshape(H,W)/np.maximum(1,np.bincount(i*W+j,minlength=W*H).reshape(H,W))
 inten=np.bincount(i*W+j,I.astype(float),W*H).reshape(H,W)/np.maximum(1,np.bincount(i*W+j,minlength=W*H).reshape(H,W))
 np.savez(f'{name}_ras.npz',dem=dem.astype(np.float32),dsm=dsm,lo=lo,mult=mult.astype(np.float32),inten=inten.astype(np.float32),b=np.array([x0,x1,y0,y1,cs]))
 print(dem.min(),dem.max(),np.isnan(dsm).mean(),np.nanpercentile(dsm,[50,90,99,99.9]))

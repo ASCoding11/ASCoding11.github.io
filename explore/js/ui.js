@@ -33,7 +33,7 @@
     if (!gpu || typeof DecompressionStream === 'undefined' || !G.Worker) { fail('This browser can’t draw the 3D view. Try an up-to-date Chrome, Edge, Firefox or Safari.'); return; }
     const Q = q.has('q') ? +q.get('q') : set.q >= 0 ? set.q : pickQuality(gpu), still = q.has('still'), soft = /swiftshader|llvmpipe|software|basic render/i.test(gpu);
     const season = P.seasons[0], ui = { season: season.id, hours: P.hours, panel: null };
-    let W = null, A = null, snd = new EX.Sound(), started = false, scale = 1, raf = 0, last = 0, near = null, shut = null, toastT = 0, tour = null, map = null, dirty = false;
+    let W = null, A = null, snd = new EX.Sound(), started = false, scale = 1, raf = 0, last = 0, near = null, went = null, shut = null, toastT = 0, tour = null, map = null, dirty = false;
 
     /* ---------- loading ---------- */
     const sun = h => h - P.noon;   // from the clock on the wall to the sun's own time
@@ -88,7 +88,7 @@
     P.sights.forEach(s => { s.r = Math.max(s.r, Math.hypot(s.x - s.go[0], s.y - s.go[1]) + 3); });   // the spot the map takes you to always counts as being there
     function place() {
       const n = near || A.fly && A.z - W.ground(A.x, A.y) > 40 ? '' : W.nameAt(A.x, A.y) || ''; if (n !== at.dataset.n) { at.dataset.n = n; if (n) at.textContent = n; at.classList.toggle('on', !!n); }
-      if (tour) return; let b = null, bd = 1e9; P.sights.forEach(s => { const d = Math.hypot(s.x - A.x, s.y - A.y) / (s.r * (near === s ? 1.25 : 1)); if (d < 1 && d < bd) { bd = d; b = s; } }); if (b !== near) { if (near !== b) shut = shut === b ? shut : null; near = b; show(b); }
+      if (tour) return; if (went && Math.hypot(A.x - went.x, A.y - went.y) > 9) went = null; let b = went && went.s, bd = 1e9; if (!went) P.sights.forEach(s => { const d = Math.hypot(s.x - A.x, s.y - A.y) / (s.r * (near === s ? 1.25 : 1)); if (d < 1 && d < bd) { bd = d; b = s; } }); if (b !== near) { if (near !== b) shut = shut === b ? shut : null; near = b; show(b); }
     }
     function show(s, still) {
       if (!s || shut === s) { card.classList.remove('on'); return; } const fresh = !got.found.includes(s.id); if (fresh) { got.found.push(s.id); save(key, got); if (map) map.list(); }
@@ -98,8 +98,9 @@
     }
     function toast(t, b, f, ms) { const e = $('#toast'); e.innerHTML = `<span>${t}</span>`; if (b) { const x = D.createElement('button'); x.textContent = b; x.onclick = () => { e.classList.remove('on'); f(); }; e.append(x); } e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), ms || 3200); }
     function onFly(v) { const b = $('[data-a=fly]'); if (b) b.setAttribute('aria-pressed', v); body.classList.toggle('flying', v); if (v) toast(coarse ? 'Flying. Look where you want to go.' : 'Flying. Space goes up, C goes down, Shift is faster.', 0, 0, 3600); else if (A.z - W.ground(A.x, A.y) > 3) { const p = W.outside(A.x, A.y); A.x = p[0]; A.y = p[1]; } }
-    // go somewhere else on the map, through black
-    function jump(x, y, yaw, pitch) { if (tour) endTour(true); fade.classList.add('on'); setTimeout(() => { const p = W.outside(x, y); A.put(p[0], p[1], yaw === undefined ? A.yaw : yaw, pitch || 0); onFlyOff(); near = null; place(); setTimeout(() => fade.classList.remove('on'), 90); }, still ? 0 : 300); }
+    // go somewhere else on the map, through black; to a sight, its card stays up until you walk away, however near the next one is
+    const visit = s => jump(s.go[0], s.go[1], s.go[2] * RAD, (s.go[3] || 0) * RAD, s);
+    function jump(x, y, yaw, pitch, s) { if (tour) endTour(true); fade.classList.add('on'); setTimeout(() => { const p = W.outside(x, y); A.put(p[0], p[1], yaw === undefined ? A.yaw : yaw, pitch || 0); onFlyOff(); near = null; went = s ? { s, x: p[0], y: p[1] } : null; place(); setTimeout(() => fade.classList.remove('on'), 90); }, still ? 0 : 300); }
     const onFlyOff = () => { const b = $('[data-a=fly]'); b.setAttribute('aria-pressed', false); body.classList.remove('flying'); };
 
     /* ---------- the tour: from sight to sight by air ---------- */
@@ -107,10 +108,10 @@
       closePanel(); if (map) map.show(false); if (D.exitPointerLock) D.exitPointerLock(); const list = P.sights.filter(s => s.fly); let i = (from || 0) - 1; body.classList.add('touring'); A.on = false; onFlyOff();
       const next = d => { i += d; if (i >= list.length || i < 0) return endTour(); fade.classList.add('on'); setTimeout(() => { if (!tour) return; const s = list[i]; A.glide(s.fly.from, s.fly.at, s.fly.secs || 11, () => next(1)); show(s, true); fade.classList.remove('on'); }, still ? 0 : i === (from || 0) && d === 1 ? 60 : 300); };
       const b = $('#tourbar'); b.hidden = false; b.innerHTML = '<button data-t="back">Back</button><button data-t="walk">Walk here</button><button data-t="next">Next</button><button data-t="end">End tour</button>';
-      b.onclick = e => { const a = e.target.dataset.t; if (a === 'back') next(i ? -1 : 0); else if (a === 'next') next(1); else if (a === 'end') endTour(); else if (a === 'walk') { const s = list[i]; endTour(true); jump(s.go[0], s.go[1], s.go[2] * RAD, (s.go[3] || 0) * RAD); } };
+      b.onclick = e => { const a = e.target.dataset.t; if (a === 'back') next(i ? -1 : 0); else if (a === 'next') next(1); else if (a === 'end') endTour(); else if (a === 'walk') { const s = list[i]; endTour(true); visit(s); } };
       tour = { list, next, get i() { return i; } }; next(1);
     }
-    function endTour(quiet) { const t = tour; tour = null; body.classList.remove('touring'); $('#tourbar').hidden = true; card.classList.remove('on'); near = null; A.stopGlide(); A.on = true; if (!quiet) { const s = t.list[clamp(t.i, 0, t.list.length - 1)]; jump(s.go[0], s.go[1], s.go[2] * RAD, (s.go[3] || 0) * RAD); } }
+    function endTour(quiet) { const t = tour; tour = null; body.classList.remove('touring'); $('#tourbar').hidden = true; card.classList.remove('on'); near = null; A.stopGlide(); A.on = true; if (!quiet) { const s = t.list[clamp(t.i, 0, t.list.length - 1)]; visit(s); } }
 
     /* ---------- the controls ---------- */
     function build() {
@@ -167,19 +168,19 @@
       M.draw = () => {
         g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#15171A'; g.fillRect(0, 0, cw, ch); g.imageSmoothingQuality = 'high'; g.drawImage(base, sx(w[0]), sy(w[3]), (w[1] - w[0]) * k, (w[3] - w[2]) * k); g.textAlign = 'center'; g.textBaseline = 'middle'; const ac = getComputedStyle(D.documentElement).getPropertyValue('--ac').trim() || '#FF9A3C', boxes = [];
         P.sights.forEach((s, i) => { const x = sx(s.x), y = sy(s.y), f = got.found.includes(s.id); g.beginPath(); g.arc(x, y, 12, 0, 7); g.fillStyle = f ? ac : '#F4F2EC'; g.fill(); g.fillStyle = '#0B0C0E'; g.font = '600 12.5px "Inter Tight",sans-serif'; g.fillText(i + 1, x, y + 0.5); boxes.push([x - 12, y - 12, x + 12, y + 12]); });
-        g.textAlign = 'left'; g.font = '600 13.5px "Inter Tight",sans-serif'; P.sights.forEach((s, i) => { const x = sx(s.x) + 17, y = sy(s.y), tw = g.measureText(s.short || s.name).width, b = [x - 2, y - 9, x + tw + 2, y + 9]; if (boxes.some((q, j) => j !== i && q[0] < b[2] && q[2] > b[0] && q[1] < b[3] && q[3] > b[1])) return; boxes.push(b); g.lineWidth = 4; g.strokeStyle = 'rgba(15,17,19,.85)'; g.lineJoin = 'round'; g.strokeText(s.short || s.name, x, y); g.fillStyle = '#F4F2EC'; g.fillText(s.short || s.name, x, y); });
+        g.textAlign = 'left'; g.font = '600 13.5px "Inter Tight",sans-serif'; P.sights.forEach((s, i) => { const tw = g.measureText(s.short || s.name).width, y = sy(s.y); let x = sx(s.x) + 17; if (x < cw && x + tw > cw - 4) x -= 34 + tw; /* no room on the right: its name goes on the left */ const b = [x - 2, y - 9, x + tw + 2, y + 9]; if (boxes.some((q, j) => j !== i && q[0] < b[2] && q[2] > b[0] && q[1] < b[3] && q[3] > b[1])) return; boxes.push(b); g.lineWidth = 4; g.strokeStyle = 'rgba(15,17,19,.85)'; g.lineJoin = 'round'; g.strokeText(s.short || s.name, x, y); g.fillStyle = '#F4F2EC'; g.fillText(s.short || s.name, x, y); });
         const x = sx(A.x), y = sy(A.y); g.save(); g.translate(x, y); g.rotate(A.yaw); const cone = g.createLinearGradient(0, 0, 0, -58); cone.addColorStop(0, 'rgba(120,190,255,.6)'); cone.addColorStop(1, 'rgba(120,190,255,0)'); g.fillStyle = cone; g.beginPath(); g.moveTo(0, 0); g.lineTo(-30, -56); g.lineTo(30, -56); g.fill(); g.restore(); g.beginPath(); g.arc(x, y, 7.5, 0, 7); g.fillStyle = '#5AA9FF'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke();
         const m = [50, 100, 200, 500].find(v => v * k > 60) || 500; g.fillStyle = 'rgba(244,242,236,.85)'; g.fillRect(16, ch - 22, m * k, 2); g.font = '500 12.5px "IBM Plex Mono",monospace'; g.fillText(m + ' m', 16, ch - 34);
       };
       M.list = () => { ol.innerHTML = P.sights.map((s, i) => `<li><button data-i="${i}"><span class="no">${i + 1}</span><span>${s.name}</span><span class="ok">${got.found.includes(s.id) ? 'found' : ''}</span></button></li>`).join(''); }; M.list();
-      ol.onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = P.sights[b.dataset.i]; M.show(false); jump(s.go[0], s.go[1], s.go[2] * RAD, (s.go[3] || 0) * RAD); };
+      ol.onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = P.sights[b.dataset.i]; M.show(false); visit(s); };
       M.show = v => { M.on = v; el.hidden = !v; if (v) { M.list(); if (k < 0.01 || !M.seen) { M.seen = 1; M.fit(); k = Math.max(kMin, Math.min(cw, ch) / (P.map ? P.map[2] : 600)); } M.fit(); $('.close', el).focus({ preventScroll: true }); } last = performance.now(); };
       $('.close', el).onclick = () => M.show(false);
       const pts = new Map(); let moved = 0, sp = 0;
       sheet.addEventListener('pointerdown', e => { sheet.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) moved = 0; if (pts.size === 2) { const a = [...pts.values()]; sp = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); moved = 99; } });
       const zoom = (f, x, y) => { const r = sheet.getBoundingClientRect(), mx = x - r.left - cw / 2, my = y - r.top - ch / 2, k2 = clamp(k * f, kMin, 6); cx += mx / k - mx / k2; cy -= my / k - my / k2; k = k2; M.draw(); };
       sheet.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const a = [...pts.values()], d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (sp > 0) zoom(d / sp, (a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2); sp = d; return; } moved += Math.hypot(dx, dy); if (moved > 5) { cx = clamp(cx - dx / k, w[0], w[1]); cy = clamp(cy + dy / k, w[2], w[3]); M.draw(); } });
-      const end = e => { const had = pts.delete(e.pointerId); if (!had || e.type === 'pointercancel' || moved > 5 || pts.size) return; const r = sheet.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, s = P.sights.map(s => [Math.hypot(sx(s.x) - x, sy(s.y) - y), s]).sort((a, b) => a[0] - b[0])[0]; M.show(false); if (s[0] < 17) jump(s[1].go[0], s[1].go[1], s[1].go[2] * RAD, (s[1].go[3] || 0) * RAD); else jump(clamp((x - cw / 2) / k + cx, w[0] + 14, w[1] - 14), clamp((ch / 2 - y) / k + cy, w[2] + 14, w[3] - 14)); };
+      const end = e => { const had = pts.delete(e.pointerId); if (!had || e.type === 'pointercancel' || moved > 5 || pts.size) return; const r = sheet.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, s = P.sights.map(s => [Math.hypot(sx(s.x) - x, sy(s.y) - y), s]).sort((a, b) => a[0] - b[0])[0]; M.show(false); if (s[0] < 17) visit(s[1]); else jump(clamp((x - cw / 2) / k + cx, w[0] + 14, w[1] - 14), clamp((ch / 2 - y) / k + cy, w[2] + 14, w[3] - 14)); };
       sheet.addEventListener('pointerup', end); sheet.addEventListener('pointercancel', end); sheet.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.0016), e.clientX, e.clientY); }, { passive: false });
     }
   };

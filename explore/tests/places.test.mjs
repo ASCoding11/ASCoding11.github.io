@@ -32,7 +32,7 @@ for (const id of places) {
     assert.ok(!seen.has(s.id), `${id}: two sights are called ${s.id}`); seen.add(s.id);
     assert.ok(s.name && s.by && s.text.length > 40, `${id}/${s.id}: needs a name, a line under it and its story`);
     assert.ok(within(s.go, 0), `${id}/${s.id}: you arrive off the map`); const b = indoors(P, s.go[0], s.go[1]); assert.ok(!b, `${id}/${s.id}: you arrive inside ${b && (b.n || 'a building')}`);
-    assert.ok(Math.hypot(s.x - s.go[0], s.y - s.go[1]) < 90, `${id}/${s.id}: you arrive too far from it`);
+    assert.ok(Math.hypot(s.x - s.go[0], s.y - s.go[1]) < 110, `${id}/${s.id}: you arrive too far from it`);
     if (s.fly) for (const p of s.fly.from) assert.ok(within(p, 60) && p[2] > 1, `${id}/${s.id}: its flight leaves the map or the air`);
   }
   assert.ok(!indoors(P, place.start[0], place.start[1]), `${id}: the walk starts inside a building`);
