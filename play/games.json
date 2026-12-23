@@ -743,6 +743,27 @@
   ]
  },
  {
+  "slug": "road-rascals",
+  "folder": "roadhop",
+  "name": "Road Rascals",
+  "cat": "Arcade",
+  "players": "1 to 8 online, 2 on one keyboard, or solo",
+  "tag": "Hop across roads, canals and railways before the street sweeper catches up.",
+  "about": "Road Rascals is a quick arcade game about crossing one more row. You hop a step at a time over traffic, canals and railway lines through five worlds, each with its own trick, from ice that slides you along to pontoons that sink. Play for distance on your own, take on the daily course that everyone shares, race five bots, or meet up to seven other players online on the same course with the same traffic.",
+  "how": [
+   "Hop forward one row at a time and wait for a gap in the traffic.",
+   "Cross water by landing on boats, rafts and floating leaves, and step off before they carry you away.",
+   "Keep moving: a street sweeper follows you and speeds up the further you get.",
+   "Pick up coins and finish missions to unlock 32 characters."
+  ],
+  "controls": "Arrow keys or WASD to hop. On a phone, tap to hop forward and swipe to go another way. With two players on one keyboard, one uses WASD and the other the arrows. Keys can be changed.",
+  "tips": [
+   "Press the next hop while you are still in the air and it happens the moment you land.",
+   "The crossing lights flash before every train. If they start, wait a row back.",
+   "In Last one standing, hopping into a rival pushes them one step the way you were going."
+  ]
+ },
+ {
   "slug": "trivium",
   "folder": "trivium",
   "name": "Trivium",

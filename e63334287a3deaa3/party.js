@@ -172,6 +172,7 @@
     { k: 'gk', n: 'Glidepuck', d: 'glidepuck', max: 2, nk: 'glidepuck:name' },
     { k: 'td', n: 'Tank Duel', d: 'tread-duel', max: 2, nk: 'tread-duel:name' },
     { k: 'rg', n: 'Sumo Duel', d: 'ringout', max: 2, nk: 'ringout:name' },
+    { k: 'cr', n: 'Road Rascals', d: 'roadhop', max: 8, nk: 'roadhop:name' },
     { k: 'vb', n: 'Sandspike', d: 'sandspike', max: 2, nk: 'sandspike:name' },
     { k: 'rs', n: 'Rimshot', d: 'rimshot', max: 2, nk: 'rimshot:name' },
     { k: 'sk', n: 'Scribble Live', d: 'sketchy', max: 12, nk: 'sketchy:name' },

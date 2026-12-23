@@ -250,6 +250,7 @@
     { k: 'gk', n: 'Glidepuck', d: 'glidepuck', room: ROOM },
     { k: 'td', n: 'Tank Duel', d: 'tread-duel', room: ROOM },
     { k: 'rg', n: 'Sumo Duel', d: 'ringout', room: ROOM },
+    { k: 'cr', n: 'Road Rascals', d: 'roadhop', room: ROOM },
     { k: 'vb', n: 'Sandspike', d: 'sandspike', room: ROOM },
     { k: 'rs', n: 'Rimshot', d: 'rimshot', room: ROOM },
     { k: 'tv', n: 'Trivium', d: 'trivium', room: /^[a-z]{5}$/ },

@@ -720,7 +720,25 @@
     "to open the games like an app: open the browser menu, then": "para abrir los juegos como una app: abre el menú del navegador y después",
     "Add to Home screen": "Agregar a la pantalla de inicio",
     "Install app": "Instalar app",
-    "Main site": "Sitio principal"
+    "Main site": "Sitio principal",
+    // Road Rascals
+    "Open Road Rascals": "Abrir Road Rascals",
+    "More about Road Rascals": "Más sobre Road Rascals",
+    "Road hopper": "Cruzar calles",
+    "New · Daily course": "Nuevo · Recorrido del día",
+    "Fifty games and eleven daily puzzles that aren't on the main site.": "Cincuenta juegos y once puzles diarios que no están en el sitio principal.",
+    "Road Rascals in play on Maple Row, seen from behind and above: a capybara with an orange on its head hops onto the kerb in the middle of a race, with a cat and a ladybird just ahead, a camel behind and a dog and a gnome leading. Canal boats drift past on teal water, trucks and taxis fill the roads, and red and orange maples line the pavement. The race order is listed at the top right.": "Road Rascals en juego en Paseo del Arce, visto desde atrás y arriba: una capibara con una naranja en la cabeza salta a la acera en plena carrera, con un gato y una mariquita justo delante, un camello detrás y un perro y un gnomo en cabeza. Pasan barcos de canal por el agua verde azulada, camiones y taxis llenan las calles, y arces rojos y naranjas bordean la acera. El orden de la carrera está arriba a la derecha.",
+    "Hop across roads, canals and rails. Don’t dawdle.": "Cruza calles, canales y vías a saltos. Sin entretenerte.",
+    "Look both ways, then hop. Cross roads, canals and railways one row at a time while a street sweeper closes in behind you. Hop as far as you can on your own, race five bots, or meet up to seven other players on the same course with the same traffic.": "Mira a ambos lados y salta. Cruza calles, canales y vías de tren fila a fila mientras una barredora se te echa encima. Llega lo más lejos que puedas a solas, corre contra cinco bots o juega con hasta siete personas más en el mismo recorrido y con el mismo tráfico.",
+    "Five worlds, each with its own trick: Maple Row’s canal boats and traffic lights, Snowdrop’s sliding ice, the Dusty Mile’s quicksand, Lantern Quay’s sinking pontoons, and Orbit Nine’s walkways and launch pads": "Cinco mundos, cada uno con su truco: barcos y semáforos en Paseo del Arce, hielo que resbala en Copo Blanco, arenas movedizas en la Milla Polvorienta, pontones que se hunden en Muelle Farol, y cintas y plataformas de despegue en Órbita Nueve",
+    "32 characters to unlock with coins you pick up; some change the whole course, like the owl who turns out the lights or the panda who turns the traffic into lunch": "32 personajes que se desbloquean con las monedas que recoges; algunos cambian todo el recorrido, como el búho que apaga las luces o el panda que convierte el tráfico en almuerzo",
+    "Race to row 60, or play Last one standing, where you can shove each other": "Corre hasta la fila 60, o juega a El último en pie, donde pueden empujarse",
+    "Online for up to 8: Quick match, or a room for friends with an invite link; bots fill the gaps": "En línea para hasta 8: Partida rápida o una sala para amigos con enlace; los bots completan los huecos",
+    "A new daily course, the same for everyone, with one ranking and a ghost to chase": "Un recorrido nuevo cada día, igual para todos, con un solo ranking y un fantasma que perseguir",
+    "Missions, and a marker on the course where your best run ended": "Misiones, y una marca en el recorrido donde terminó tu mejor partida",
+    "2 players on one keyboard, first to 3": "2 jugadores en un teclado, a 3 rondas",
+    "Arrow keys or WASD on a computer. On a phone, tap to hop and swipe to go another way. Your coins, characters and bests save in this browser.": "Flechas o WASD en una computadora. En un teléfono, toca para saltar y desliza para ir a otro lado. Tus monedas, personajes y récords se guardan en este navegador.",
+    "Hop across roads, canals and rails, alone or online against up to seven others. Don’t dawdle.": "Cruza calles, canales y vías a saltos, a solas o en línea contra hasta siete rivales. Sin entretenerte."
   });
 
   // Puzzles and games whose content is English by design (words, trivia, answers people type): an "En inglés" tag on
