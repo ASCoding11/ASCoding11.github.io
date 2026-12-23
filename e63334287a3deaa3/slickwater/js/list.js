@@ -157,6 +157,7 @@
       city/landmarks/timessquare-avenues
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
+      city/landmarks/downtownbway
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks

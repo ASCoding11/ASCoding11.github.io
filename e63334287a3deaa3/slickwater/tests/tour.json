@@ -487,5 +487,7 @@
 {"area": "lower east side", "name": "the shops in the bridge's vaults", "at": [1735, 1.7, 4590, -150, 6]},
 {"area": "lower east side", "name": "Delancey and Essex, the new blocks", "at": [1915, 1.7, 3925, 140, 18]},
 {"area": "lower east side", "name": "Mott and Canal, the merchants' hall", "at": [1322, 1.7, 4480, -150, 20]},
+{"area": "downtown", "name": "Broadway above Bowling Green, looking uptown", "at": [755, 1.7, 6190, 5, 28]},
+{"area": "downtown", "name": "401 Broadway from the air", "at": [900, 90, 4560, 315, -10]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
