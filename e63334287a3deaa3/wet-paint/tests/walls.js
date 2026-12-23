@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8123', N = +process.argv[2] || 60000;
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 400, height: 240 } }); let bad = 0;
-  await p.addInitScript(() => { window.requestAnimationFrame = () => 0; }); await p.goto(BASE + '/e63334287a3deaa3/wet-paint/', { timeout: 120000 }); await p.waitForFunction(() => window.WP && WP.MAP, null, { timeout: 120000 });
+  await p.addInitScript(() => { window.requestAnimationFrame = () => 0; }); await p.goto(BASE + '/e63334287a3deaa3/wet-paint/', { timeout: 120000 }); await p.waitForFunction(() => window.WP && WP.museum, null, { polling: 100, timeout: 120000 });
   for (const [R, seed] of [[0.3, 7], [0.42, 99]]) {
     const o = await p.evaluate(([R, seed, N]) => {
       const A = WP.MAP, free = [], out = { R, walks: N, wall: 0, outside: 0, through: 0, stuck: 0, where: {} }; let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, id = (x, z) => { const q = A.at(x, z); return q ? q.id : ''; };

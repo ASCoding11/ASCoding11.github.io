@@ -6,7 +6,7 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 400, height: 240 } }), errors = []; let bad = 0;
   const ok = (v, name, x) => { console.log(v ? 'ok  ' : 'FAIL', name, v ? '' : JSON.stringify(x)); if (!v) bad++; };
   p.on('pageerror', e => errors.push(e.message)); await p.addInitScript(() => { delete Element.prototype.requestPointerLock; window.requestAnimationFrame = () => 0; });
-  await p.goto(BASE + '/e63334287a3deaa3/wet-paint/'); await p.waitForFunction(() => window.WP && WP.museum, null, { timeout: 45000 });
+  await p.goto(BASE + '/e63334287a3deaa3/wet-paint/'); await p.waitForFunction(() => window.WP && WP.museum, null, { polling: 100, timeout: 45000 });
   await p.evaluate(() => { WP.twist.only = 'none'; AutoRes.off(); return Promise.all(Object.keys(WP.PAINTINGS).map(k => new Promise(r => { if (WP.ART.loaded(k)) r(); else { WP.ART.when(k, r); setTimeout(r, 20000); } }))); });
   const r = await p.evaluate(() => {
     const M = WP.museum, J = M.job, K = M.keys, out = { cant: [], chase: {} }, stand = q => M.crowd.floor.places.filter(s => s.work === q.id && !s.shut).sort((a, b) => Math.hypot(a.x - q.x, a.z - q.z) - Math.hypot(b.x - q.x, b.z - q.z))[0], aside = () => J.guards.forEach(g => { M.crowd.take(g.p); g.p.x = 9; g.p.z = 3; });
