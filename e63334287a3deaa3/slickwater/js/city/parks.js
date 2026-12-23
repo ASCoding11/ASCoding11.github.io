@@ -24,7 +24,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 11, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
+  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 12, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
   K.add = function (id, o) { K.own[id] = Object.assign(K.own[id] || {}, o); };
 
   // ------------------------------------------------------------------ what lies there
@@ -155,10 +155,10 @@
     for (; p.job < J.g.length; p.job++) {
       if (performance.now() > end) return false; var g = J.g[p.job]; if (g[0] !== 'bed') continue; var q = g[2], x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, i, B = BEDS[one || some[Math.floor(h(q[0] + b[0], q[1] + b[1], 31) * 0.999 * some.length)]], st = B[0] * k * 100, y = 0.15 + g[1] / 100;
       for (i = 0; i < q.length; i += 2) { x0 = Math.min(x0, q[i]); x1 = Math.max(x1, q[i]); z0 = Math.min(z0, q[i + 1]); z1 = Math.max(z1, q[i + 1]); }
-      for (var z = z0 + st * 0.4; z < z1; z += st) for (var x = x0 + st * 0.4; x < x1; x += st) {
+      for (var z = p.bedZ || z0 + st * 0.4; z < z1; z += st) { if (performance.now() > end) { p.bedZ = z; return false; } for (var x = x0 + st * 0.4; x < x1; x += st) {   // (a big bed: row by row)
         var a = b[0] + (x + (h(x, z, 1) - 0.5) * st * 0.8) / 100, c = b[1] + (z + (h(z, x, 2) - 0.5) * st * 0.8) / 100, o = p.cell(a, c); if (o < 0 || p.I[o] !== p.job + 1 || p.I[p.cell(a + 0.35, c)] !== p.job + 1 || p.I[p.cell(a - 0.35, c)] !== p.job + 1 || p.I[p.cell(a, c + 0.35)] !== p.job + 1 || p.I[p.cell(a, c - 0.35)] !== p.job + 1) continue;
         var u = h(a, c, 3), n = 1; while (n < B.length - 1 && u > B[n][1]) { u -= B[n][1]; n++; } var e = B[n]; if (!e) continue; var s = e[2] * (1 - e[3] / 2 + e[3] * h(a, c, 4)), v = 0.85 + 0.3 * h(a, c, 5); S.add(e[0], a, p.own.h ? p.y(a, c) : y, c, h(a, c, 6) * TAU, s, s, P.tint(v * (0.94 + 0.12 * h(a, c, 7)), v, v * 0.95));
-      }
+      } } p.bedZ = 0;
     }
     return true;
   }
@@ -320,7 +320,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   }
   function work(p, ms) {   // one step of the way there; true when there is more
     var L = RP.Landmarks; if (p.state === 1) { p.prep.shift()(); if (!p.prep.length) { p.prep = null; p.state = 2; } return true; }
-    if (p.state === 2) { p.set = P.set(); p.boxes = []; p.seats = []; sitting(p); p.cells = []; p.walls = []; p.job = 0; p.gen = things(p, p.set); p.state = 2.5; return true; }
+    if (p.state === 2) { p.set = P.set(); p.boxes = []; p.seats = []; sitting(p); p.cells = []; p.walls = []; p.job = 0; p.bedZ = 0; p.gen = things(p, p.set); p.state = 2.5; return true; }
     if (p.state === 2.5) { if (p.gen.next().done) { p.gen = null; p.state = 3; } return true; }
     if (p.state === 3) { if (plant(p, p.set, ms)) p.state = 4; return true; }
     if (p.state === 4) { p.gen = p.gen || ground(p); if (p.gen.next().done) { p.gen = null; p.state = 5; } return true; }
@@ -357,11 +357,18 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   // ------------------------------------------------------------------ into the game
   // (the models go into the Streets' pools, which are filled once, so they are made with theirs)
   if (RP.Park && RP.Park.jobs) { var jobs0 = RP.Park.jobs; RP.Park.jobs = function () { return jobs0().concat(K.models ? K.models() : []); }; }
+  // K.water: rings of [x, z, ...] where the river shows although the City's map has land (between the fingers of a pier): once, before the first picture
+  function openWater() {
+    var m = RP.Sea && RP.Sea.mat, t = m && m.uniforms.tLand && m.uniforms.tLand.value; if (!t || !K.water) return; var W = K.water, D = t.image, st = 6656 / D.width; K.water = null; if (D.width < 832) return;
+    W.forEach(function (q) { var b = [1e9, 1e9, -1e9, -1e9], i; for (i = 0; i < q.length; i += 2) { b[0] = Math.min(b[0], q[i]); b[1] = Math.min(b[1], q[i + 1]); b[2] = Math.max(b[2], q[i]); b[3] = Math.max(b[3], q[i + 1]); }
+      for (var z = Math.floor((b[1] + 5376) / st); z * st - 5376 < b[3]; z++) for (var x = Math.floor((b[0] + 1792) / st); x * st - 1792 < b[2]; x++) { var X = (x + 0.5) * st - 1792, Z = (z + 0.5) * st - 5376, on = false; for (i = 0; i < q.length; i += 2) { var j = (i + 2) % q.length; if (q[i + 1] > Z !== q[j + 1] > Z && X < q[i] + (Z - q[i + 1]) / (q[j + 1] - q[i + 1]) * (q[j] - q[i])) on = !on; } if (on) D.data[(z * D.width + x) * 2] = 0; } });
+    t.needsUpdate = true;
+  }
   RP.sys.add('parks', {
     order: 13,
     load: function () {
       if (RP.Landmarks) K.styles(); claim(); var lots = fetch(DIR + 'lots.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (a) { for (var i = 0; i < a.length; i += 2) LOTS[a[i] + ',' + a[i + 1]] = 1; }, function () {});
       return lots.then(function () { return fetch(DIR + 'index.json?v=' + VERSION); }).then(function (r) { return r.json(); }).then(function (I) { if (K.quietDeck) K.quietDeck(); if (K.marks) K.marks(); for (var o in K.own) if (K.own[o].box) I[o] = K.own[o].box.concat([[], []]); for (var id in I) { var p = new Park(id, I[id]); p.cells = []; p.seats = []; list.push(p); K.by[id] = p; (p.own.cut || []).concat(p.cut).forEach(function (c, i) { C.cut('pk-' + id + i, c[0], c[1], c[2] || 3); }); if (RP.Park && RP.Park.OFF) p.off.forEach(function (o) { RP.Park.OFF.push(o); }); } }); },
-    frame: frame
+    frame: function (a, b, c) { if (K.water) openWater(); frame(a, b, c); }
   });
 })();
