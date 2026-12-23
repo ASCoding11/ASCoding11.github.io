@@ -238,7 +238,7 @@
   const goal = (n) => TV.limits[clamp(n, 1, TV.perTeam)] || TV.limit;      // by who is really there, not by the room's size: two friends in a room for eight could never reach 30
   const limit = () => (round && +round.lim) || TV.limits[size] || TV.limit;
   let clockT = 0;      // the real clock, seconds (the game's own runs slow under 20 frames a second; these waits must not)
-  let round = null, sc = [0, 0], feed = [], respawnT = 0, protectT = 0, lastBy = null, shotSeen = 0, corpses = [], endSent = false, deadBy = '', deadUid = '', sendT = 0, hudKey = '', boardKey = '', introT = 0;
+  let round = null, sc = [0, 0], feed = [], respawnT = 0, protectT = 0, lastBy = null, shotSeen = 0, corpses = [], endSent = false, deadBy = '', deadUid = '', deadHow = '', sendT = 0, hudKey = '', boardKey = '', introT = 0;
   /* LOOKS (the Locker: looks-mp.js, locker.js): what a player wears travels on his node as `ck`, only when he wears something. Whoever
      draws him needs the looks' own files: index.html fetches them (MO.needLooks) when the first such player arrives.
      A new outfit shows from his next life, his card and emblem at once. Only drawn: never read by hits, scores or movement. */
@@ -335,14 +335,21 @@
       if (v.b) { const q = bots.get(v.b); if (from === Net.judgeId() && q && q.tm !== me.tm && often(q, 'h', 6, 8)) botGotMe(v.b, clamp(+v.d || 0, 0, 65), v.gn, +v.x || 0, +v.z || 0); return; }      // (a computer soldier's round: only the page that runs them may say so)
       const d = allowed(o, v); if (!d) return;
       const how = howOf(v), s = o.snaps[o.snaps.length - 1];
-      lastBy = { uid: from, how: how, t: MO.time }; P.damage(d, s ? s.x : P.pos.x, s ? s.z : P.pos.z);
+      lastBy = { uid: from, how: how, t: MO.time, x: s ? s.x : undefined, z: s ? s.z : undefined }; P.damage(d, s ? s.x : P.pos.x, s ? s.z : P.pos.z);
     } else if (v.k === 'k' && v.v) { const q = bots.get(v.v); if (!q || from !== Net.judgeId() || v.l === q.lastFall) return; q.lastFall = v.l; killed(v.v, String(v.by || ''), String(v.how || ''), v);
     } else if (v.k === 'k') { if (v.l === o.lastFall || !often(o, 'k', 2, 1 / (TV.respawn - 1))) return; o.lastFall = v.l; killed(from, String(v.by || ''), String(v.how || ''), v); }      // he fell: only he can say so, once a life
     else if (v.k === 'g') { const s = o.snaps[o.snaps.length - 1], x = +v.x || 0, z = +v.z || 0; if (!s || Math.hypot(s.x - x, s.z - z) > 12 || !often(o, 'g', 3, 0.7)) return;
       const late = clamp((Net.now() - v.c) / 1000, 0, 1.5), n = MO.actions.launch(x, clamp(+v.y || 0, -5, 30), z, clamp(+v.vx || 0, -30, 30), clamp(+v.vy || 0, -30, 30), clamp(+v.vz || 0, -30, 30), Math.max(0.3, 3.2 - late), o.tm !== me.tm);
       if (n) n.by = from; }
   }
-  function botGotMe(uid, d, gun, x, z) { if (!MO.player.alive || protectT > 0) return; lastBy = { uid: uid, how: gun === 'rifle' ? 'rifle' : 'smg', t: MO.time }; MO.player.damage(d, x, z); }
+  function botGotMe(uid, d, gun, x, z) { if (!MO.player.alive || protectT > 0) return; lastBy = { uid: uid, how: gun === 'rifle' ? 'rifle' : 'smg', t: MO.time, x: x, z: z }; MO.player.damage(d, x, z); }
+  const HOW = { head: 'headshot', grenade: 'grenade', melee: 'rifle butt', smg: 'Thompson' };      // (anything else: the rifle)
+  /* what brought you down: with what, from how far and from which side, as you were facing (read as you fall, before the view tips over) */
+  function fromWhere(by) {
+    const P = MO.player, gun = T(HOW[by.how] || 'rifle'); if (by.how === 'grenade' || by.how === 'melee' || !isFinite(by.x) || !isFinite(by.z)) return gun;
+    const dx = by.x - P.pos.x, dz = by.z - P.pos.z, rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(dx, dz)), a = Math.abs(rel);
+    return T('{g}, {d} m, {w}', { g: gun, d: Math.max(1, Math.round(Math.hypot(dx, dz))), w: T(a < 0.6 ? 'in front of you' : a > 2.4 ? 'behind you' : rel > 0 ? 'on your left' : 'on your right') });
+  }
   /* what bots.js may use, and how it tells the room (its page is the judge's) */
   MP.forBots = { TV: TV, round: () => round, inMatch: inMatch, bots: bots, safe: () => protectT > 0, spawnAt: spawnAt, teamOf: teamOf, take: take,
     hit: (b, m, d) => { const gn = b.gun ? 'rifle' : 'smg'; if (m.bot) MP.bots.hurt(m.uid, d, b.uid, gn); else if (m.uid === Net.uid) botGotMe(b.uid, d, gn, b.x, b.z); else Net.ev({ k: 'h', r: round.id, to: m.uid, b: b.uid, d: d, hd: 0, gn: gn, kd: '', x: r2(b.x), z: r2(b.z) }); },
@@ -364,7 +371,7 @@
   }
   MO.on('dead', () => {
     if (MP.state !== 'match') return; const by = lastBy && MO.time - lastBy.t < 6 ? lastBy : null, P = MO.player;
-    if (!prac.on) falls.push(fellHow(by)); me.d++; if (!prac.on) MP.record.fell(); respawnT = TV.respawn; MO.R.hideWeapon = true; deadBy = by && by.uid !== Net.uid ? nameOf(by.uid) : ''; deadUid = deadBy ? by.uid : '';
+    if (!prac.on) falls.push(fellHow(by)); me.d++; if (!prac.on) MP.record.fell(); respawnT = TV.respawn; MO.R.hideWeapon = true; deadBy = by && by.uid !== Net.uid ? nameOf(by.uid) : ''; deadUid = deadBy ? by.uid : ''; deadHow = deadBy ? fromWhere(by) : '';
     if (prac.on) { me.d--; send(true); } else { const ev = { k: 'k', r: round.id, l: me.life, by: by ? by.uid : '', how: by ? by.how : '' }; Net.ev(ev); killed(Net.uid, ev.by, ev.how, ev); }
     MO.audio.play('mission_fail', { vol: 0.5 }); lastBy = null; void P;
   });
@@ -489,6 +496,7 @@
     const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }); board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
     lopsided(); const tp = mine < theirs ? tip() : ''; $('mp-tip').textContent = tp; $('mp-tip').hidden = !tp;
     MP.record.results($('mp-rc2'));
+    const again = Net.host() && !Net.pub; $('mp-again').hidden = !again; $('mp-back').classList.toggle('go', !again);
     if (MO.locker) MO.locker.line($('mp-over').querySelector('.card'), () => UI.toTitle());
     MO.audio.play(mine >= theirs ? 'mission_done' : 'mission_fail', { vol: 0.9 }); MO.audio.setIntensity(0); UI.show(''); show('mp-over');
   }
@@ -552,10 +560,10 @@
     if (key !== hudKey) { hudKey = key; const s = $('mp-score'); s.textContent = '';
       s.appendChild(el('b', 'f', T('You') + ' ' + sc[me.tm])); s.appendChild(el('i', '', String(limit()))); s.appendChild(el('b', 'e', sc[1 - me.tm] + ' ' + T('Them')));
       const fd = $('mp-feed'); fd.textContent = ''; for (const f of feed) { const r = el('div');
-        if (f.a) { r.appendChild(el('b', teamOf(f.a) === me.tm ? 'f' : 'e', nameOf(f.a))); r.appendChild(el('i', '', T(f.how === 'head' ? 'headshot' : f.how === 'grenade' ? 'grenade' : f.how === 'melee' ? 'rifle butt' : f.how === 'smg' ? 'Thompson' : 'rifle'))); }
+        if (f.a) { r.appendChild(el('b', teamOf(f.a) === me.tm ? 'f' : 'e', nameOf(f.a))); r.appendChild(el('i', '', T(HOW[f.how] || 'rifle'))); }
         r.appendChild(el('b', teamOf(f.b) === me.tm ? 'f' : 'e', nameOf(f.b))); if (!f.a) r.appendChild(el('i', '', T('down'))); fd.appendChild(r); } }
     const dead = !P.alive, dk = dead ? Math.max(1, Math.ceil(respawnT)) : 0; if (MP.dk !== dk) { MP.dk = dk; const d = $('mp-dead'); d.classList.toggle('on', dead);
-      if (dead) { $('mp-dk').textContent = deadBy ? T('Killed by {n}', { n: deadBy }) : T('You went down'); $('mp-dt').textContent = T('Back in {s}', { s: dk }); d.querySelectorAll('.lk-plate').forEach((e) => e.remove()); if (deadUid) plate(d, deadUid, $('mp-dt')); } }
+      if (dead) { $('mp-dk').textContent = deadBy ? T('Killed by {n}', { n: deadBy }) : T('You went down'); $('mp-dh').textContent = deadHow; $('mp-dt').textContent = T('Back in {s}', { s: dk }); d.querySelectorAll('.lk-plate').forEach((e) => e.remove()); if (deadUid) plate(d, deadUid, $('mp-dt')); } }
     const pk = protectT > 0; if (MP.pk !== pk) { MP.pk = pk; $('mp-safe').classList.toggle('on', pk); }
     const on = (!!MO.input.status || performance.now() < tapT) && !MP.menu; if (MP.bon !== on) { MP.bon = on; $('mp-board').classList.toggle('on', on); boardKey = ''; } if (on) board($('mp-bb'), false);
   }
@@ -635,6 +643,9 @@
   function build() {
     const css = document.createElement('style'); css.textContent = `
 #mp-lobby .card,#mp-over .card{width:min(640px,100%)}
+/* the first card stands to one side, so the place you will fight in can be seen */
+#mp-lobby:has(#mp-join:not([hidden])){background:rgba(5,7,9,.45)}
+@media (min-width:1000px){#mp-lobby:has(#mp-join:not([hidden])){justify-content:flex-start;padding-left:clamp(28px,6vw,110px);background:linear-gradient(90deg,rgba(5,7,9,.72),rgba(5,7,9,.3) 55%,rgba(5,7,9,.05))}#mp-lobby:has(#mp-join:not([hidden])) .card{width:560px}}
 .mp-in{font:inherit;font-family:var(--f-ui);font-size:16px;letter-spacing:.08em;color:var(--ink);background:rgba(232,227,214,.07);border:1px solid var(--line);padding:8px 10px;width:min(240px,52vw);text-transform:none}
 .mp-in::placeholder{color:rgba(232,227,214,.35)}
 #mp-err{min-height:1.4em;color:var(--brass-hot);margin:12px 0 0}
@@ -663,6 +674,8 @@ body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
 #mp-dead{position:absolute;left:50%;top:34%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .3s}#mp-dead.on{opacity:1}
 #mp-dead b{display:block;font-family:var(--f-stencil);font-weight:400;font-size:clamp(22px,3.2vw,34px);letter-spacing:.08em;text-transform:uppercase;color:var(--danger)}
 #mp-dead span{display:block;margin-top:6px;font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase}
+#mp-dead em{display:block;margin-top:6px;font-style:normal;font-family:var(--f-text);font-weight:600;font-size:16px;color:var(--ink)}#mp-dead em:empty{display:none}#hud:has(#h-map.on) #mp-dead{opacity:0}
+@media (orientation:portrait){body.mp.touch #intro{align-items:flex-start;padding:calc(var(--gt) + 160px) var(--gr) 0 var(--gl)}}
 #hud:has(#mp-dead.on) .h-dmg{display:none}body.mp-day #compass{background:linear-gradient(90deg,transparent,rgba(9,11,13,.5) 25%,rgba(9,11,13,.5) 75%,transparent) top/100% 28px no-repeat}body.mp-day #mp-score i{color:var(--ink);background:var(--plate);text-shadow:none}body.mp:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}
 #mp-safe{position:absolute;left:50%;top:calc(var(--gt) + 64px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#a9d6ff;opacity:0;transition:opacity .2s;white-space:nowrap}#mp-safe.on{opacity:1}
 #mp-board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86vw);background:var(--solid);border:1px solid var(--line);padding:14px 16px 16px;display:none;text-shadow:none}#mp-board.on{display:block}
@@ -703,8 +716,8 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
       </div></div></div>`), $('boot'));
     app.insertBefore(h(`<div class="screen card-wrap" id="mp-over"><div class="card">
       <h2 id="mp-oh" data-noi18n></h2><p id="mp-ol" data-noi18n></p><div class="mp-teams" id="mp-ob" data-noi18n></div><div id="mp-rc2" class="rc" data-noi18n hidden></div><p id="mp-tip" data-noi18n hidden></p>
-      <div class="t-btns"><button class="btn go" id="mp-back">Back to the room</button></div></div></div>`), $('boot'));
-    const hud = $('hud'); ['<div id="mp-score" data-no-ad-refresh></div>', '<div id="mp-prac"></div>', '<div id="mp-feed" aria-live="polite"></div>', '<div id="mp-dead"><b id="mp-dk"></b><span id="mp-dt"></span></div>', '<div id="mp-safe"></div>', '<div id="mp-board"><div class="mp-teams" id="mp-bb"></div></div>'].forEach((x) => { const e = h(x); e.setAttribute('data-noi18n', ''); hud.appendChild(e); });
+      <div class="t-btns"><button class="btn go" id="mp-again" hidden>Play again</button><button class="btn" id="mp-back">Back to the room</button></div></div></div>`), $('boot'));
+    const hud = $('hud'); ['<div id="mp-score" data-no-ad-refresh></div>', '<div id="mp-prac"></div>', '<div id="mp-feed" aria-live="polite"></div>', '<div id="mp-dead"><b id="mp-dk"></b><em id="mp-dh"></em><span id="mp-dt"></span></div>', '<div id="mp-safe"></div>', '<div id="mp-board"><div class="mp-teams" id="mp-bb"></div></div>'].forEach((x) => { const e = h(x); e.setAttribute('data-noi18n', ''); hud.appendChild(e); });
     const nt = el('div', '', T('Connection lost. Reconnecting...')); nt.id = 'mp-net'; nt.setAttribute('data-noi18n', ''); nt.setAttribute('role', 'status'); app.appendChild(nt); addEventListener('pointerdown', (e) => { if (!MO.touch || MP.state !== 'match' || MP.menu) return; const r = $('mp-score').getBoundingClientRect(), p = 10; if (e.clientX < r.left - p || e.clientX > r.right + p || e.clientY < r.top - p || e.clientY > r.bottom + p) return; e.stopPropagation(); tapT = performance.now() < tapT ? 0 : performance.now() + 4000; }, true);      // (the touch layer lies over the score, so the tap is caught before it; a second tap puts the table away)
     $('mp-safe').textContent = T('Protected'); $('mp-name').value = me.name;
     document.querySelector('.mp-quick').hidden = !QUICK_MATCH;
@@ -716,7 +729,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
     for (let i = 1; i <= TV.perTeam; i++) on('mp-sz' + i, () => { if (!Net.host() || size === i) return; click(); size = i; store('size', String(i)); MP.lk = ''; lobby(); });
     [['mp-r1', false], ['mp-r2', true]].forEach(([id, sc]) => on(id, () => { if (scoped === sc) return; click(); scoped = sc; store('rifle', sc ? 'scope' : 'm1'); drawRifle(); }));
     on('mp-swap', () => { click(); me.tm = 1 - me.tm; Net.upd({ tm: me.tm }); MP.lk = ''; lobby(); });
-    $('mp-map').textContent = T('Play {m}', { m: T(MAPS[other].name) }); on('mp-map', () => { click(); changeMap(); });
+    $('mp-map').textContent = T('Change to: {m}', { m: T(MAPS[other].name) }); on('mp-map', () => { click(); changeMap(); });
     on('mp-bt', () => { if (!Net.host() || going()) return; click(); botsOn = !botsOn; store('bots', botsOn ? '1' : '0'); MP.lk = ''; lobby(); });
     on('mp-even', () => { click(); evenOn = !evenOn; MP.lk = ''; lobby(); });
     on('mp-copy', () => { const b = $('mp-copy'), done = (ok) => { b.textContent = T(ok ? 'Copied' : 'Copy failed'); setTimeout(() => { b.textContent = T('Copy invite link'); }, 1600); };
@@ -724,11 +737,12 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
     on('mp-start', start);
     on('mp-fight', () => { if (round && round.st === 'play') enter(); });
     on('mp-back', () => { click(); UI.toTitle(); });
+    on('mp-again', () => { click(); UI.toTitle(); if (!$('mp-start').disabled) start(); });      // (the others are carried in from their score tables, as with the room's own Start)
     addEventListener('pagehide', () => { Net.gone = true; try { if (Net.refs) Net.refs.me.remove(); } catch (e) {} }); addEventListener('pageshow', () => { if (Net.gone) { Net.gone = false; Net.back(); } });
     if (window.BackRoomLang && BackRoomLang.apply) { BackRoomLang.apply($('mp-lobby')); BackRoomLang.apply($('mp-over')); }
   }
   /* the Locker's button, before Settings, on both faces of the lobby (locker.js calls this when it is allowed, and when it no longer is) */
   let lkB = null; MP.lockerBtn = (may, fn) => { if (!lkB && may) lkB = ['mp-set1', 'mp-set2'].map((id, i) => { const b = el('button', 'btn', T('Locker')); b.id = 'mp-lk' + (i + 1); b.setAttribute('data-noi18n', ''); b.addEventListener('click', fn); $(id).before(b); return b; }); if (lkB) lkB.forEach((b) => { b.hidden = !may; }); };
   // for the tests
-  MP._ = { map: MAP, others: others, bots: bots, sc: () => sc, round: () => round, corpses: corpses, SP: SP, NEAR: NEAR, at: spawnAt, endOf: endOf, newId: newId, enter: enter, TV: TV, GUN: GUN, mark: mark, markSize: markSize, tip: tip, setFalls: (f, t) => { falls = f; thrown = t; }, evenOut: evenOut, setLast: (l) => { last = l; }, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
+  MP._ = { botGotMe: botGotMe, protect: (v) => { protectT = v; }, map: MAP, others: others, bots: bots, sc: () => sc, round: () => round, corpses: corpses, SP: SP, NEAR: NEAR, at: spawnAt, endOf: endOf, newId: newId, enter: enter, TV: TV, GUN: GUN, mark: mark, markSize: markSize, tip: tip, setFalls: (f, t) => { falls = f; thrown = t; }, evenOut: evenOut, setLast: (l) => { last = l; }, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
 })();

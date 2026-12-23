@@ -290,6 +290,7 @@ body.touch .t-keys{display:none}
 .row input[type=range]{width:150px;accent-color:var(--brass)}.row select{background:var(--night);color:var(--ink);border:1px solid var(--line);font-family:var(--f-text);font-weight:500;font-size:15px;letter-spacing:.02em;text-transform:none;padding:4px 6px;max-width:64%;min-width:0;text-overflow:ellipsis}
 .row input[type=checkbox]{width:20px;height:20px;accent-color:var(--brass)}
 .ctl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-family:var(--f-text);font-weight:500;font-size:15px;color:var(--dim);margin:10px 0}
+@media (min-width:760px){body:not(.touch) #controls .card{width:min(820px,100%)}body:not(.touch) #controls .ctl{grid-template-columns:auto 1fr auto 1fr}}
 .ctl b{white-space:nowrap;color:var(--ink);font-weight:400}
 /* the opening card: since December 2026 no mission name over the play, only the stamp (place and time), typed out */
 #intro{align-items:flex-end;padding:0 var(--gr) 18vh calc(var(--gl) + clamp(8px,4vw,56px));pointer-events:none}
@@ -504,7 +505,7 @@ body.touch .t-keys{display:none}
     <div class="smoke"></div>
     <canvas class="poster" id="boot-art" aria-hidden="true"></canvas>
     <div class="b-col"><div class="boot-mark grit">WWII: Frontline</div><div class="b-tag" id="boot-tag" data-noi18n></div></div>
-    <div class="b-foot"><div class="boot-sub" id="boot-sub">Building the hamlet</div><div class="boot-bar"><i id="boot-bar"></i></div><p class="b-tip" id="boot-tip" data-noi18n></p></div>
+    <div class="b-foot"><div class="boot-sub" id="boot-sub">Building the map</div><div class="boot-bar"><i id="boot-bar"></i></div><p class="b-tip" id="boot-tip" data-noi18n></p></div>
   </div>
 </div>
 
