@@ -119,7 +119,7 @@
     for (var sk in D.STATIONS) { var sd = D.STATIONS[sk]; keep.push([sd.in[0], sd.in[1], 2], [sd.out[0], sd.out[1], 2]); var bb = sd.body; keep.push([(bb[0] + bb[1]) / 2, (bb[2] + bb[3]) / 2, 3.4]); }
     keep.push([D.MARKET.sell[0], D.MARKET.sell[1], 2], [D.MARKET.cash[0], D.MARKET.cash[1], 2], [10.6, 4.9, 3.8], [D.LEGACY.stone[0], D.LEGACY.stone[1], 2], [D.LEGACY.zone[0], D.LEGACY.zone[1], 2], [D.PLAYER.start[0], D.PLAYER.start[1], 2], [D.SPOTS.stand[0], D.SPOTS.stand[1], 2], [D.SHOP.counter[0], D.SHOP.counter[1], 2], [D.SHOP.stockAt[0], D.SHOP.stockAt[1], 1.4], [D.SPOTS.bench[0] + 0.9, D.SPOTS.bench[1] + 0.6, 2.4]);
     for (var shk in D.SHEDS) { var sb = D.SHEDS[shk]; keep.push([(sb[0] + sb[1]) / 2, (sb[2] + sb[3]) / 2, Math.max(sb[1] - sb[0], sb[3] - sb[2]) * 0.72]); }
-    keep.push([D.HOUSE.at[0], D.HOUSE.at[1], 4], [D.HOUSE.at[0] - 4, D.HOUSE.at[1] + 2.5, 2.2], [D.HOUSE.at[0] + 5, D.HOUSE.at[1] - 0.6, 1.5], [D.HOUSE.drop[0], D.HOUSE.drop[1], 2], [D.HOUSE.land[0], D.HOUSE.land[2], 1.6]);
+    keep.push([D.HOUSE.at[0], D.HOUSE.at[1], 4], [D.HOUSE.at[0] - 4, D.HOUSE.at[1] + 2.5, 2.2], [D.HOUSE.at[0] + 5, D.HOUSE.at[1] - 0.6, 1.5], [D.HOUSE.drop[0], D.HOUSE.drop[1], 2], [D.HOUSE.land[0], D.HOUSE.land[2], 1.6], [D.HALL.door[0], D.HALL.door[1], 2], [35.2, 3.3, 1.8]);
     D.SHOP.slots.concat(D.SPOTS.shelf, D.SPOTS.dock, D.HOUSE.spots).forEach(function (q) { keep.push([q[0], q[1], 0.9]); });
     for (var rz = 4; rz < 13; rz += 1.5) keep.push([D.SHOP.road[0], rz, 1.1]);
     for (var px = -27; px <= 27; px += 1.4) keep.push([px, -20, 1.25]);   // the road through the far lands
@@ -213,7 +213,7 @@
     // the later ladders' small buildings and the Great Lodge (data.js D.SHEDS), up once their pad is level 1
     var SHED = {}, lodgeN = 0;
     Object.keys(D.SHEDS).forEach(function (k) {
-      if (k === 'lodge') return;
+      if (k === 'lodge' || k === 'makers') return;
       var b = D.SHEDS[k], g = { nursery: M.greenhouse, kiln: M.kiln, carve: M.carving }[k](b[1] - b[0], b[3] - b[2]);
       g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); g.visible = false; scene.add(tall(g)); SHED[k] = { g: g, pop: 1, smoke: 0 };
     });
@@ -233,14 +233,39 @@
         if (n) { L = SHED.lodge = { g: tall(M.lodge(b[1] - b[0], b[3] - b[2], n)), pop: grew ? 0 : 1 }; L.g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); scene.add(L.g); if (grew) { confetti(L.g.position.x, L.g.position.z + 2, lowQ ? 30 : 80); ring(L.g.position.x, L.g.position.z, '#ffd23f', 6, 0.8, 0); } }
       }
       if (SHED.lodge) SHED.lodge.g.userData.flag.rotation.y = Math.sin(t * 2.2) * 0.35;
+      drawMakers(dt, t);
       started = true;
     }
     var started = false;
+    // the Makers' House: built again when it gets a floor or somebody moves in, with the ones who live there out in front of it
+    var makersKey = '', folk = [], TRADES = {
+      carver: { shirt: '#ff9f1c', stripe: '#b3660a', apron: '#8b5530', pants: '#2b2d42', hatKind: 'none', beard: '#8a8a8a', hair: '#8a8a8a', skin: '#efb88a', axe: false, noPack: true, style: 2 },
+      fiddler: { shirt: '#ff5d8f', plaid: false, pants: '#3c6fd8', hat: '#ffd23f', hatKind: 'ranger', beard: '', skin: '#c98d62', axe: false, noPack: true, style: 2 },
+      guard: { shirt: '#3c4b9b', plaid: false, pants: '#2b2d42', hat: '#2b2d42', hatKind: 'cap', beard: '#3b2a1a', skin: '#f2bb8c', axe: false, noPack: true, style: 2 },
+      garden: { shirt: '#7edb58', stripe: '#2f8f5b', apron: '#2f8f5b', pants: '#6a4a2c', hat: '#ffe28a', hatKind: 'ranger', beard: '', skin: '#8d5a3b', axe: false, noPack: true, style: 1 },
+      clerk: { shirt: '#9b7bff', plaid: false, pants: '#3c4b6b', hatKind: 'none', hairKind: 'short', beard: '', skin: '#f6c9a0', axe: false, noPack: true, clip: true, style: 2 } };
+    var zDoor = M.zone('?', '#9b7bff'); zDoor.position.set(D.HALL.door[0], 0, D.HALL.door[1]); zDoor.visible = false; scene.add(zDoor);
+    function drawMakers(dt, t) {
+      var n = core.padLv('makers'), who = S().hall, key = n + '|' + who.join(), H = SHED.makers, b = D.SHEDS.makers, cx = (b[0] + b[1]) / 2;
+      if (key !== makersKey) {
+        if (H) { scene.remove(H.g); M.drop(H.g); } delete SHED.makers;
+        folk.forEach(function (m) { if (m.userData.prop) M.drop(m.userData.prop); gone(m); }); folk = [];
+        if (n) {
+          var rooms = []; for (var i = 0; i < n; i++) rooms.push(who[i] || '');
+          SHED.makers = { g: tall(M.makers(b[1] - b[0], b[3] - b[2], rooms)), pop: makersKey && started ? 0 : 1 }; SHED.makers.g.position.set(cx, 0, (b[2] + b[3]) / 2); scene.add(SHED.makers.g);
+          who.forEach(function (id, j) { var m = M.person(TRADES[id]); m.position.set(cx - 1.75 + j * 1.05, 0, b[3] + 0.62 + (j % 2) * 0.2); m.rotation.y = 0.25 - j * 0.2; scene.add(m); folk.push(m);
+            if (id !== 'clerk') { var pr = m.userData.prop = M.trade(id); pr.position.set(0.1, -0.62, 0.06); pr.rotation.set(1.25, 0, 0); pr.scale.setScalar(id === 'fiddler' ? 1.15 : 0.95); m.userData.armL.add(pr); } });   // (the clerk has a clipboard)
+        }
+        makersKey = key;
+      }
+      zDoor.visible = core.hall.wants(); if (zDoor.visible) zDoor.userData.fill.material.opacity = 0.4 + 0.2 * Math.sin(t * 4);
+      if (nearP(cx, b[3]) < 26) folk.forEach(function (m, j) { M.animPerson(m, dt, 0, -1, false); if (m.userData.prop) m.userData.armL.rotation.x = -1.25; if (who[j] === 'fiddler') { m.userData.armR.rotation.set(-1.2, 0, -0.35 + Math.sin(t * 6) * 0.3); m.userData.head.rotation.z = 0.2; m.userData.body.rotation.z = Math.sin(t * 3) * 0.06; } });
+    }
     // THE TREEHOUSE (house.js the rules, treehouse.js the pieces): the old maple, the pieces so far in one shape and the newest
-    // on its own so it can drop in; the logs brought for the next one in a heap, and the nail to hammer in now
+    // on its own so it can drop in; what was brought for the next one in a heap, and what to do now: the hammer or the brush at the next spot, or the paints to choose from
     var HO = D.HOUSE, maple = tall(M.oldMaple()); maple.position.set(HO.at[0], 0, HO.at[1]); scene.add(maple);
-    var hs = { n: -1, key: '', old: null, top: null, pop: 1 }, zLogs = M.zone('down', '#ff9f1c'), zNail = M.padMesh(0.62, '🔨');
-    zLogs.position.set(HO.drop[0], 0, HO.drop[1]); scene.add(zLogs); scene.add(zNail);
+    var hs = { n: -1, key: '', old: null, top: null, pop: 1 }, zLogs = M.zone('down', '#ff9f1c'), zNail = M.padMesh(0.62, '🔨'), zBrush = M.padMesh(0.62, '🖌️'), pots = {}, potsKey = '';
+    zLogs.position.set(HO.drop[0], 0, HO.drop[1]); scene.add(zLogs); scene.add(zNail); scene.add(zBrush);
     function drawHouse(dt, t) {
       var th = S().th, n = core.house.built(), key = n ? th.w.join() : '', now = core.house.now(), i;
       if (n !== hs.n || key !== hs.key) {
@@ -251,13 +276,21 @@
       }
       if (hs.old) hs.old.move(t); if (hs.top) hs.top.move(t);
       if (hs.top && hs.pop <= 1) { hs.pop += dt * 1.6; var k = Math.min(1, hs.pop), b = back(k); hs.top.g.scale.set(0.6 + 0.4 * b, b, 0.6 + 0.4 * b); if (k >= 1) hs.top.g.scale.setScalar(1); }
-      zLogs.visible = !!now && now.nail < 0; zNail.visible = !!now && now.nail >= 0;
-      if (zLogs.visible) zLogs.userData.fill.material.opacity = 0.3 + (S().p.stack.some(function (x) { return x[0] === 'log'; }) ? 0.3 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
-      if (zNail.visible) { var q = core.house.spot(); zNail.position.set(q[0], 0, q[1]); zNail.scale.setScalar(1 + 0.12 * Math.sin(t * 6)); }
-      // the heap: a fifth of a log's height a layer, never more than eighteen, in the woods that were brought
-      if (now && now.got) {
+      var q = core.house.spot(), paint = !!now && now.job === 'paint'; zNail.visible = zBrush.visible = false;
+      zLogs.visible = !!now && !!now.k;
+      if (zLogs.visible) zLogs.userData.fill.material.opacity = 0.3 + (S().p.stack.some(function (x) { return x[0] === now.k && (now.job !== 'wood' || spOf(x[1]) === now.sp); }) ? 0.3 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
+      if (q) { var zn = paint ? zBrush : zNail; zn.visible = true; zn.position.set(q[0], 0, q[1]); zn.scale.setScalar(1 + 0.12 * Math.sin(t * 6)); }
+      // the pots of paint, while there is a color to choose
+      var ps = core.house.pots(), pk = ps.map(function (p) { return p.sp; }).join();
+      if (pk !== potsKey) { potsKey = pk; for (i in pots) { scene.remove(pots[i]); M.drop(pots[i]); } pots = {}; ps.forEach(function (p) { var g = pots[p.sp] = M.paintPot(D.SPECIES[p.sp].plank); g.position.set(p.x, 0, p.z); scene.add(g); }); }
+      // the heap: never more than eighteen things, in the woods that were brought. Chairs stand in rows, logs and planks lie in layers
+      if (now && now.k && now.got) {
         var list = []; D.WOODS.forEach(function (w) { for (var j = 0; j < Math.ceil(18 * (th.m[w] || 0) / Math.max(18, now.got)); j++) list.push(w); });
-        for (i = 0; i < Math.min(18, list.length); i++) { var it = take('log', list[i]), row = Math.floor(i / 6); it.position.set(HO.drop[0] + 1.9 + (row % 2 ? 0.12 : 0), 0.02 + row * 0.27, HO.drop[1] - 0.75 + (i % 6) * 0.3); it.rotation.set(0, 0, 0); }
+        for (i = 0; i < Math.min(18, list.length); i++) {
+          var it = take(now.k, list[i]), per = now.k === 'furn' ? 3 : now.k === 'plank' ? 4 : 6, row = Math.floor(i / per), at = i % per;
+          if (now.k === 'furn') it.position.set(HO.drop[0] + 1.7 + row * 0.55, 0, HO.drop[1] - 0.6 + at * 0.6); else it.position.set(HO.drop[0] + 1.9 + (row % 2 ? 0.12 : 0), 0.02 + row * (now.k === 'plank' ? 0.11 : 0.27), HO.drop[1] - 0.75 + at * (now.k === 'plank' ? 0.38 : 0.3));
+          it.rotation.set(0, 0, 0);
+        }
       }
     }
     function heap() { return new THREE.Vector3(HO.drop[0] + 1.9, 0.5, HO.drop[1]); }
@@ -267,8 +300,7 @@
     var stone = M.stone(); stone.position.set(D.LEGACY.stone[0], 0, D.LEGACY.stone[1]); stone.scale.setScalar(0.82); scene.add(stone);
     var zStone = M.zone('star', '#9b7bff'); zStone.position.set(D.LEGACY.zone[0], 0, D.LEGACY.zone[1]); zStone.visible = false; scene.add(zStone);
     var zStonePop = 1;
-    // its star spot on the ground shows once Legacy means something: a quarter of the way to the first one, or after one
-    function legacyOn() { var s = S(); return s.legacy > 0 || s.seeds > 0 || s.run >= D.LEGACY.unit * 0.25; }
+    // (its star spot on the ground shows once Legacy means something: core.legacyOn)
     // the coffee stand and its two benches (shown once the Coffee stand pad is built)
     var coffee = new THREE.Group(); coffee.visible = false; scene.add(coffee);
     var cStand = M.coffeeStand(); cStand.position.set(D.SPOTS.stand[0], 0, D.SPOTS.stand[1]); cStand.rotation.y = Math.PI / 2; coffee.add(cStand);
@@ -305,10 +337,9 @@
     }
     D.PADS.forEach(function (p) { if (!p.grp) return; var b = GRP[p.grp] || (GRP[p.grp] = { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9, pads: [] }); b.pads.push(p); b.x0 = Math.min(b.x0, p.x); b.x1 = Math.max(b.x1, p.x); b.z0 = Math.min(b.z0, p.z); b.z1 = Math.max(b.z1, p.z); });
     Object.keys(GRP).forEach(function (k) {
-      // the word sits where the pads' own price labels can't cover it: below the rows along the fence, and above the crew row
-      // (the gear row's labels would cover the gap between the two)
-      var up = k === 'crew', b = GRP[k], w = b.x1 - b.x0 + 2 * D.PADR + 0.9, cx = (b.x0 + b.x1) / 2;
-      var wz = up ? b.z0 - D.PADR - 1.95 : b.z1 + D.PADR + 0.42, top = Math.min(b.z0 - D.PADR - 0.45, wz - 0.45), bot = Math.max(b.z1 + D.PADR + 0.45, wz + 0.4);
+      // the word sits below the row, where the pads' own price labels can't cover it
+      var b = GRP[k], w = b.x1 - b.x0 + 2 * D.PADR + 0.9, cx = (b.x0 + b.x1) / 2;
+      var wz = b.z1 + D.PADR + 0.42, top = b.z0 - D.PADR - 0.45, bot = wz + 0.4;
       var d = bot - top, cz = (top + bot) / 2;
       var g = new THREE.Group();
       var plaza = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: plazaTex(w, d), transparent: true, depthWrite: false }));
@@ -321,7 +352,7 @@
     var PD = {};
     // the picture painted on each pad, so you can tell them apart from across the camp: 👷 is somebody to hire
     var PICT = { trees: '🌲', pack: '🎒', axe: '🪓', boots: '🥾', till: '🔔', sign: '👋', price: '💲', ads: '📣', crew: '💪', bags: '📦', coffee: '☕', jack: '👷', carry: '👷', cashier: '👷', op: '👷', boss: '👷', fork: '👷',
-      'spd saw': '🪚', 'spd shop': '🔨', build: '🔨', nursery: '🌱', kiln: '♨️', carve: '🪑', lodge: '🏠', forest: '🌳', hills: '🍁', redwoods: '🌲', frost: '❄️', ember: '🔥', cherry: '🌸', golden: '🌟', star: '⭐' };
+      'spd saw': '🪚', 'spd shop': '🔨', build: '🔨', nursery: '🌱', kiln: '♨️', carve: '🪑', lodge: '🏠', hall: '🏡', forest: '🌳', hills: '🍁', redwoods: '🌲', frost: '❄️', ember: '🔥', cherry: '🌸', golden: '🌟', star: '⭐' };
     D.PADS.forEach(function (p) {
       var g = M.padMesh(D.PADR, PICT[p.kind + ' ' + p.st] || PICT[p.kind] || PICT[p.area || p.id]); g.position.set(p.x, 0, p.z); g.visible = false; scene.add(g);
       PD[p.id] = { g: g, vis: false, pop: 0, fill: 0, punch: 0, out: 0 };
@@ -505,7 +536,7 @@
     W.headPos = function () { return backTop(-1).add(new THREE.Vector3(0, 0.5, 0)); };
     W.treeTop = function (i) { return 3.3 * TR[i].m.userData.size; };
     W.padPos = function (id) { var p = core.PAD[id]; return new THREE.Vector3(p.x, 0.2, p.z); };
-    W.legacyOn = legacyOn; W.celebrate = celebrate; W.scene = scene;   // (the scene is for dev tools and tests only)
+    W.legacyOn = core.legacyOn; W.celebrate = celebrate; W.scene = scene;   // (the scene is for dev tools and tests only)
 
     // ---------------------------------------------------------------- events
     function treePos(i, y) { var t = D.TREES[i]; return new THREE.Vector3(t.x, y || 0, t.z); }
@@ -616,15 +647,20 @@
         case 'grow':
           TR[e.tree].pop = 0;
           break;
-        case 'plank':   // a log for the treehouse, off your back onto the heap
-          fly('log', backTop(-1), heap, 0.3, null, { arc: 1.3, sp: e.sp }); if (A) A.drop();
+        case 'plank':   // something for the treehouse, off your back onto the heap
+          fly(e.k, backTop(-1), heap, 0.3, null, { arc: 1.3, sp: e.sp }); if (A) A.drop();
           break;
-        case 'nails':
-          ring(HO.at[0], HO.at[1] + 1.5, '#ffd23f', 4, 0.6); if (A) A.buy();
+        case 'dip':   // a paint chosen: it splashes out of its pot
+          burst(e.x, 0.9, e.z, lowQ ? 10 : 24, [D.SPECIES[e.sp].plank, D.SPECIES[e.sp].plank, '#ffffff'], { speed: 2.4, up: 4, life: 0.8, size: 0.14 }); ring(e.x, e.z, D.SPECIES[e.sp].plank, 2.4, 0.5); if (A) A.buy();
           break;
         case 'tap':
-          burst(e.x + (HO.at[0] - e.x) * 0.25, 1.1, e.z + (HO.at[1] - e.z) * 0.25, lowQ ? 3 : 7, ['#f5cf8e', '#fff1cc', '#ffd23f'], { speed: 2.2, up: 2.2, life: 0.4, size: 0.08 }); W.shake(0.03); if (A) A.knock();
+          burst(e.x + (HO.at[0] - e.x) * 0.25, 1.1, e.z + (HO.at[1] - e.z) * 0.25, lowQ ? 3 : 7, e.c ? [D.SPECIES[e.c].plank, '#ffffff'] : ['#f5cf8e', '#fff1cc', '#ffd23f'], { speed: 2.2, up: 2.2, life: 0.4, size: e.c ? 0.12 : 0.08 });
+          if (e.c) { if (A) A.drop(); } else { W.shake(0.03); if (A) A.knock(); }
           break;
+        case 'hall': {   // somebody moves in
+          var hb = D.SHEDS.makers, hcx = (hb[0] + hb[1]) / 2; celebrate(2, hcx, hb[3] + 1.2); if (A) A.tada();
+          break;
+        }
         case 'nail':
           ring(e.x, e.z, '#7dffa6', 1.8, 0.4); if (A) A.pop(e.n * 4);
           break;
@@ -877,7 +913,7 @@
       if (cOn && !coffee.visible) coffeePop = 0;
       coffee.visible = cOn;
       if (cOn) { if (coffeePop < 1) { coffeePop = Math.min(1, coffeePop + dt * 1.8); coffee.scale.set(1, back(coffeePop), 1); } cStand.userData.mug.rotation.y += dt * 1.5; }
-      var lgOn = legacyOn(), lgReady = core.legacyGain() >= 1;
+      var lgOn = core.legacyOn(), lgReady = core.legacyGain() >= 1;
       stone.userData.gem.rotation.y += dt * (lgReady ? 3.2 : 1.4); stone.userData.gem.position.y = 3.3 + Math.sin(t * 2) * 0.14;
       stone.userData.gem.scale.set(0.24, 0.36, 0.24).multiplyScalar(lgReady ? 1.15 + 0.12 * Math.sin(t * 5) : 1);
       stone.userData.sprout.rotation.z = Math.sin(t * 1.4) * 0.04;
