@@ -51,7 +51,7 @@
         },
         check: function (mm, dt) {
           for (var k in mm.men) { var g = mm.men[k]; if (/^stair/.test(k) && !g.alive && !g.said) { g.said = true; K.bark('hurt'); } if (g.blind > 0) g.blind -= dt; }
-          if (!mm.more && !mm.fenn && K.up(mm, 'stair') === 0) { mm.more = true; K.say(mm, 'more'); [2, 3].forEach(function (i) { var g = stair(mm, i); if (g && RP.AI.alertGuard) RP.AI.alertGuard(g, RP.G.player.pos, false); }); }   // (two at a time: the others were eating)
+          if (!mm.more && !mm.fenn && K.up(mm, 'stair') === 0) { mm.more = true; T.hush(); K.bark('more'); [2, 3].forEach(function (i) { var g = stair(mm, i); if (g && RP.AI.alertGuard) RP.AI.alertGuard(g, RP.G.player.pos, false); }); }   // (two at a time: the others were eating)
           return mm.fenn;
         } },
 
