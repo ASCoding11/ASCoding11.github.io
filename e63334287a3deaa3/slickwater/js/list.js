@@ -270,6 +270,7 @@
       story/bounties
       story/favours
       story/street
+      story/recap
       es/story
     `,
 
