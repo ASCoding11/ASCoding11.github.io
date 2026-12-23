@@ -3,13 +3,13 @@
  * get stuck on real corners, lines nobody hears. A web server on the repo's root first (tests/play.js).
  *   node tests/story-play.js borrowed-time            from the start     node tests/story-play.js borrowed-time 3   from step 3
  *   node tests/story-play.js borrowed-time all        each checkpoint, `MAX` s of the game each (default 60), four pages at once
- *   OUT=/tmp/shots/ (pictures, one a step), MAX=600 s of the game, V=1 prints what is said, PICK=1,0 the answers to give, TRACE=tail how that car is driving, every 5 s
+ *   OUT=/tmp/shots/ (pictures, one a step), MAX=600 s of the game, V=1 prints what is said, PICK=1,0 the answers to give, PLAN=quiet the way chosen before, TRACE=tail how that car is driving, every 5 s
  */
 const { chromium } = require('playwright'), path = require('path'), E = process.env, [id, from] = process.argv.slice(2), OUT = E.OUT || '/tmp/story_';
 async function run(b, at, max) {
   const out = [], errs = [], c = await b.newContext({ viewport: { width: 960, height: 540 } }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.stack.slice(0, 500))); p.on('console', m => { if (m.type() === 'error' && !/en\.json|404/.test(m.text())) errs.push(m.text().slice(0, 400)); });
   await p.goto(`http://localhost:${E.PORT || 8971}/e63334287a3deaa3/slickwater/?test&q=low`); await p.waitForFunction('window.__ready', null, { timeout: 150000 }); await p.addScriptTag({ path: path.join(__dirname, 'story-bot.js') });
-  await p.evaluate(async ([id, at, pick]) => {
+  await p.evaluate(async ([id, at, pick, plan]) => {
     const R = __RP__, G = RP.G, K = RP.Story, T = RP.Talk; document.getElementById('fade').style.transition = 'none'; await R.start('new'); if (RP.Run.cur) RP.Run.quit(); const L = window.LOG = []; window.SAID = []; RP.on('line', l => { if (l) SAID.push([Math.round(G.time - W.t0), l.name, l.text]); });
     RP.In.keys = {}; const key = (n, on) => { R.press(n, on); }, W = window.WATCH = { x: 0, z: 0, t: 0, t0: 0, jumps: 0 };
     const real = () => {
@@ -41,8 +41,8 @@ async function run(b, at, max) {
         if (RP.Run.cur && RP.Run.cur.step !== mm.shownStep) { mm.shownStep = RP.Run.cur.step; return 'step'; }
       } return true;
     };
-    const a = RP.PLACES[RP.missions.list[id].at] || RP.missions.list[id].at, s0 = RP.Roads.snap(a.x, a.z); await R.go(s0 ? s0.x : a.x, s0 ? s0.z : a.z, 0); R.sim(5); W.t0 = G.time; W.t = G.time; RP.Run.start(id, at);
-  }, [id, at, E.PICK || '']);
+    const a = RP.PLACES[RP.missions.list[id].at] || RP.missions.list[id].at, s0 = RP.Roads.snap(a.x, a.z); await R.go(s0 ? s0.x : a.x, s0 ? s0.z : a.z, 0); R.sim(5); const pl = plan || (RP.missions.list[id].steps[at] || {}).plan, mem = { 'golden-gull': 'gull', 'forty-seven': 'stones' }[id]; if (pl && mem) { const q = RP.part('story'); q[mem] = Object.assign({ pics: { lift: true, sky: true, list: true, gull: true } }, q[mem], { plan: pl }); } W.t0 = G.time; W.t = G.time; RP.Run.start(id, at);
+  }, [id, at, E.PICK || '', E.PLAN || '']);
   let step = '', t = 0, last = 0, said = 0, how = 'time up'; const t0 = Date.now();
   while (t < max) {
     const s = await p.evaluate(() => { const a = performance.now(); let r = true; while (r === true && performance.now() - a < 400) r = TICK(20); const mm = RP.Run.cur, G = RP.G; return { r, step: mm && mm.def.steps[mm.step] && mm.def.steps[mm.step].id, t: G.time - WATCH.t0, over: G.over, why: RP.Run.why, L: LOG.splice(0), S: SAID.splice(0), pos: G.player && [G.player.pos.x | 0, +G.player.pos.y.toFixed(1), G.player.pos.z | 0], car: G.player && G.player.vehicle && G.player.vehicle.type, e: RP.sys.errors.splice(0) }; });

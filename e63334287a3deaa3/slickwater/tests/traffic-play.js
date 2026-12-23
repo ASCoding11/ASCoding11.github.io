@@ -6,7 +6,7 @@ await ev(() => { for (let i = 0; i < 6; i++) __RP__.sim(300); }); a = await say(
 // stand in front of one
 let r = await ev(() => {
   const G = RP.G, p = G.player; let best = null; for (const c of RP.Traffic.cars) if (c.p.kind === 0 && c.sp > 5 && c.p.stop - c.s > 45 && !c.task && c.v.ty.len < 6) if (!best || c.near < best.near) best = c; if (!best) return 'none';
-  const v = best.v, x = v.pos.x + Math.sin(v.yaw) * 22, z = v.pos.z + Math.cos(v.yaw) * 22; p.pos.set(x, v.pos.y, z); const hp = p.hp; __RP__.sim(360); window.__c = best; return { hp: p.hp - hp, sp: best.sp, d: Math.hypot(v.pos.x - p.pos.x, v.pos.z - p.pos.z), why: best.why, block: best.block };
+  const v = best.v, x = v.pos.x + Math.sin(v.yaw) * 22, z = v.pos.z + Math.cos(v.yaw) * 22; p.pos.set(x, v.pos.y, z); const hp = p.hp; for (let i = 0; i < 36 && best.sp > 0.2; i++) __RP__.sim(10); window.__c = best; return { hp: p.hp - hp, sp: best.sp, d: Math.hypot(v.pos.x - p.pos.x, v.pos.z - p.pos.z), why: best.why, block: best.block };
 }); log(JSON.stringify(r)); ok('one stops for somebody on the road', r !== 'none' && r.hp === 0 && r.d > 2 && r.sp < 2); await shot('t3stop');
 // take it
 r = await ev(() => {
@@ -16,7 +16,7 @@ r = await ev(() => {
 // ram another
 r = await ev(() => {
   let best = null; for (const c of RP.Traffic.cars) if (c.p.kind === 0 && !c.st && c.v !== __v && c.v.ty.len < 6 && c.s > 26) if (!best || c.near < best.near) best = c; if (!best) return 'none'; const v = __v, t = best.v, s = Math.sin(t.yaw), k = Math.cos(t.yaw);
-  v.pos.set(t.pos.x - s * 14, t.pos.y, t.pos.z - k * 14); v.yaw = t.yaw; v.v = 19; __RP__.move(0, 1); const o = []; for (let i = 0; i < 20; i++) { __RP__.sim(6); o.push(best.st); } __RP__.move(0, 0); __RP__.sim(120); const st = best.st; __RP__.sim(900);
+  v.pos.set(t.pos.x - s * 14, t.pos.y, t.pos.z - k * 14); v.yaw = t.yaw; v.v = 19; v.vx = s * 19; v.vz = k * 19; __RP__.move(0, 1); const o = []; for (let i = 0; i < 20; i++) { __RP__.sim(6); o.push(best.st); } __RP__.move(0, 0); __RP__.sim(120); const st = best.st; __RP__.sim(900);
   return { st: o.join(''), then: st, now: best.st, gone: RP.Traffic.cars.indexOf(best) < 0, sp: best.sp, hp: t.hp };
 }); log(JSON.stringify(r)); ok('a rammed car is thrown and gets over it', r !== 'none' && /1/.test(r.st)); await shot('t5ram');
 // nothing left behind
