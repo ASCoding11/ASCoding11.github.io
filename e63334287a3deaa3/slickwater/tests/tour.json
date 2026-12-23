@@ -299,5 +299,11 @@
 {"area": "downtown", "name": "The Equitable's arch on Broadway", "at": [762, 1.7, 5838, 92, 20]},
 {"area": "downtown", "name": "100 Broadway, the porch of columns", "at": [773, 1.7, 5893, 85, 18]},
 {"area": "downtown", "name": "71 and 65 Broadway from the churchyard corner", "at": [778, 1.7, 5975, 240, 28]},
+{"area": "villages", "name": "The Brown Building, Washington Place", "at": [805, 1.7, 3134, -48, 22]},
+{"area": "villages", "name": "The Bowery Bank at Grand", "at": [1437, 1.7, 4212, -55, 14]},
+{"area": "villages", "name": "The old savings bank at Cooper Square", "at": [1204, 1.7, 3014, 55, 14]},
+{"area": "villages", "name": "St Nicholas, Avenue A", "at": [1868, 1.7, 2776, -125, 18]},
+{"area": "villages", "name": "First Houses, Avenue A", "at": [1868, 1.7, 3336, -120, 6]},
+{"area": "villages", "name": "St Mary's, Grand Street", "at": [2326, 1.7, 4110, -35, 16]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
