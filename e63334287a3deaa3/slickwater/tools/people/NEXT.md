@@ -34,8 +34,9 @@ Street benches, café tables, stoops, bus shelters, chess tables and walls have 
 the red steps and the famous places are `js/spots.js`'s (Street life); where both know a seat, ours gets up. `tests/idlers-check.js` goes to four districts and
 takes pictures. Not good yet:
 - They sit down out of sight and never come or go by themselves: nobody walks up to a bench, no bus picks anybody up.
-- Chess players sit like anybody else: no hand goes to the board, and there are no pieces on it.
-- Friends on one stoop don't talk to each other. From far away all who sit share one pose.
+- Chess: `RP.Idlers.sets()` holds who belongs together. Only the nearest table (Low) or three have pieces, and only with two opposite each other; one opening is
+  played by heart, then set up again. Pieces are one turned shape at six heights, so a knight looks like a tall pawn. Street life's people play too.
+- Friends on a stoop, a bench or at a café table talk by turns (`actor.speak`), without a sound. Nobody lifts a cup from a café table. From far away all who sit share one pose.
 - One dog shape in eight sizes and coats, all with hanging ears. They never sniff, sit or bark, and they follow their person through whatever the
   person walks through (fenced tree beds: that is the path in `js/peds.js`).
 - Somebody frightened further than 40 m away may get up in other clothes.
@@ -43,10 +44,18 @@ takes pictures. Not good yet:
   far away the arms of whoever pushes still swing. In the rain nobody covers up.
 - Still missing: ball players, the drummer. All bodies here are adults, so there are no children.
 
+## Faces, hair and kinds
+
+- Under a street lamp skin still goes orange, and grey hair from 1.5 m is a little leafy (Odell). Nell has a dark smudge before the ear, Marlow a notch in the
+  hairline. The neck is a little darker than the face. New faces: look at every side view first, a coloured light in one of them stays on the nose.
+- Kinds still missing: riders with a box on their back, somebody walking five dogs, street cleaners, cooks on a break, people dressed for the cold, students with
+  backpacks, Hasidic and Muslim New Yorkers in their own dress (with care, not as a costume), wheelchairs and canes. All are adults of one or two builds.
+- `people-check`: "a walker from the crowd handed to the AI" failed in 2 of about 17 runs, cause unknown; it now prints who was near.
+
 ## Speed
 
 - `tests/crowd-check.js`, everybody and their dogs. Times Square in the rush: 30k triangles for about 68 people on Low, 228k to 246k
-  for about 157 on Medium (four runs; the limit is 250k, so there is no room left). The chess tables of Washington Square: 34k and 192k. At most two
+  for about 157 on Medium. Since the third far shape (`simple()` in js/crowd.js, from 38 m) four runs with about 210 people: 214k to 222k (limit 250k); one Low run 49k of 60k. The chess tables of Washington Square: 34k and 190k. At most two
   passers-by at once have their finest shape on Medium (`FINE` in `js/chars.js`). A lighter near shape would help, and so would the player's, 48k.
 - Taking up a new body costs up to 14 ms, about 25 times on Medium, mostly near the start: spread it, or do it while loading. (measured before js/idlers.js)
 - Never measured on a real graphics card or a phone.

@@ -102,6 +102,22 @@ NY = [
 ]
 for k, src, face, hair, hairc, more in NY: CAST[k] = dict(src=src, face=face, hair=hair, hairc=hairc, hs=512, lite=1, **more)
 
+# ---- people at work, whom a street of New York always has: they are the game's `JOBS` (js/chars.js), so that a doorman stands at a door and does not stroll
+_medic = [recolour(.62, .09, (.075, .105, .2), .4), plate(.555, .488, .598, .548), plate(.832, .515, .876, .576)]
+_wings = [(.36, .925, .505, 1.0)]        # (a pilot's wings and name, which a doorman has no use for: loose pieces of their own)
+JOBS = [
+    ('door1', P_ + 'Pilot_Male_01', 'b_id0647', dict(like='coils', top=.02), GREY, dict(drop=_wings)),
+    ('door2', P_ + 'Pilot_Male_02', 'id0128', 'short', SILVER, dict(drop=_wings)),
+    ('scrubsm', P_ + 'Medical_Male_04', 'b_id0942', 'short', BROWN, dict(skip=['protection'], bare=1, ops={'body': [recolour(.44, .09, (.07, .15, .27), .4)]})),
+    ('scrubsf', P_ + 'Medical_Female_01', 'b_id0690', 'bun', DARK, dict(bare=1, ops={'body': [dye((.16, .42, .46))]})),
+    ('medicm', P_ + 'Medical_Male_02', 'b_id0711', 'coils', BLACK, dict(ops={'body': _medic})),
+    ('medicf', P_ + 'Medical_Female_03', 'b_id0847', 'tied', DARK, dict(ops={'body': _medic})),
+    ('build1', P_ + 'Construction_Male_01', 'id0895', 'buzz', BLACK, {}),
+    ('build2', P_ + 'Construction_Male_03', 'b_id1035', 'short', DARK, dict(ops={'body': [recolour(.59, .09, (.20, .22, .21), .45)]})),
+    ('parks1', P_ + 'Gardener_Male_01', 'id0448', 'short', BLACK, dict(ops={'body': [only_dark(recolour(.08, .06, (.13, .22, .12), .2), .42)]})),
+]
+for k, src, face, hair, hairc, more in JOBS: CAST[k] = dict(src=src, face=face, hair=hair, hairc=hairc, hs=512, lite=1, **more)
+
 # ---- City Patrol (invented), the Bastion's guards (invented), and robbers. Every real or generic lettering on the uniforms is painted out.
 CP, BA = 'CITY PATROL', 'BASTION'; M4 = lambda t: [plate(.12, .452, .172, .485), plate(.834, .447, .886, .48), plate(.380, .497, .462, .534), plate(.555, .556, .606, .612, t)]
 FORCE = [

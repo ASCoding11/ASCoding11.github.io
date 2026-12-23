@@ -7,7 +7,7 @@
  * of about a metre and a half it has. A front that isn't found gets a street floor without shops.
  *
  *   tShop, 1024 wide: first the cells, a texel each [shop low, shop high, cells back to the shop's first, its cells], then the shops, 8 texels each (PACK)
- *   tWin: 44 pictures of goods for the windows (tools/shops/windows.py), one for each `display`
+ *   tWin: 48 pictures of goods for the windows (tools/shops/windows.py), one for each `display`
  *   tSigns: six sheets of distances to the edge of a letter (tools/signs/pack.py), so the letters stay sharp and can be lit, raised or made of neon
  *
  *   S.of(t)            a tile's fronts as this file sees them, for whatever else hangs there (shops.js, fronts.js, night.js):
@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 12;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 15;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -35,7 +35,7 @@
     'pizza ad 10-26,11-24,11-23 axapf 2 0 4',
     'cafe af 7-19,7-20,6.5-21 pmaif 3 1 2',
     'diner bcd 0-24,6-25,7-23 aapx 3 28 1',
-    'bakery al 7-20,7-19,8-21 apax 4 25 4',
+    'bakery af 7-20,7-19,8-21 apax 4 25 4',
     'bar bd 12-28,16-28,15-26 ppfmrf 5 7 3',
     'rest cdab 11-24,12-23,17-24 rfpmiaf 5 8 2',
     'chinese cia 10-23,11-24,10-22 axxa 6 23 4',
@@ -46,10 +46,10 @@
     'produce m 7-20,7-21,0-24 oox 8 - 9',
     'fish m 8-19,8-18 oxo 9 12 9',
     'butcher mi 8-19,7-18 axo 10 - 7',
-    'sweets faj 11-23,12-24,11-22 aapm 11 11 3',
-    'juice fj 8-20,8-21 aamf 8 - 3',
+    'sweets fa 11-23,12-24,11-22 aapm 11 11 3',
+    'juice fa 8-20,8-21 aamf 8 - 3',
     'super m 7-24,0-24,7-23 aaxa 12 28 3',
-    'gourmet mlj 9-20,8-21 ppia 13 - 3',
+    'gourmet mi 9-20,8-21 ppia 13 - 3',
     'pharmacy kj 0-24,8-22,8-21 aaaa 14 21 2',
     'bank Gk 9-18,9-17 bbag 0 29 0',
     'nails nt 10-20,10-19.5 aaxa 15 - 5',
@@ -138,6 +138,7 @@
   function dress(f, s, j) {   // what a shop looks like: everything the shader and shops.js need, from its kind, its street and its dice
     var K = S.KINDS[s.k], sd = f.id * 31 + j * 7, r = function (i) { return rnd(sd, i); }, a = f.a.map(function (i) { return i ? head.areas[i - 1] : ''; }), posh = POSH.indexOf(a[0]) >= 0 || POSH.indexOf(a[1]) >= 0, q = posh && r(1) < 0.75 && FINE[K.name] || K.fronts, ch = q[Math.floor(r(2) * q.length)], F = S.FRONTS[ch], p = F.p, sg = s.s >= 0 ? head.signs[s.s] : null, pick = function (l, i) { return l[Math.floor(r(i) * l.length)]; };
     s.r = r(3); s.K = K; s.ch = ch; s.F = F; s.hours = pick(K.hours, 4); s.posh = posh; s.room = posh && SALON[K.name] ? pick([35, 31, 34, 35, 34], 5) : pick(K.rooms, 5); s.gate = r(6) < K.gate * (posh ? 0.35 : 1.15) ? (r(7) < 0.72 && !posh ? 1 : 2) : 0;
+    if (!posh && K.gate >= 0.3 && K.hours[0][1] - K.hours[0][0] < 24 && !(p[6] & 13) && s.c * f.L / f.nc < 9 && r(21) < (LOUD.test(a[0]) ? 0.075 : 0.04)) { s.gate = 1; s.hours = [0, 0]; }   // shut today: its painted gate stays down by day (and nothing stands outside)
     var own = pick(F.own, 8); s.front = own === '-' ? null : hex(own); var fr = pick(F.frame, 9); s.frame = hex(fr === 'own' ? (own === '-' ? 'dark' : own) : fr); s.style = 0; s.ground = s.front || [120, 116, 108]; s.ink = hex('black'); s.second = s.ink; s.small = 0; s.mode = p[5];
     if (sg) {
       var c = sg[2], cv = null; s.style = S.STYLE[sg[1]]; s.small = sg[4]; s.wide = sg[3];
@@ -168,7 +169,9 @@
   }
   // the sheets of letters: six layers, one byte a point
   function sheets() {
-    var low = RP.R.qname === 'low', N = low ? 1024 : 2048, t = new T.DataArrayTexture(null, N, N, 6); t.format = T.RedFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, RP.R.aniso || 1); t.unpackAlignment = 1; t.source.dataReady = false; t.needsUpdate = true;
+    var low = RP.R.qname === 'low', N = low ? 1024 : 2048, A = RP.Squeeze && RP.Squeeze.array(N, N, 6, 'r', { aniso: Math.min(4, RP.R.aniso || 1) });
+    if (A) return function (i) { return A.lay(i, { url: 'assets/tex/signs' + i + (low ? '.low' : '') + '.webp?v=' + VERSION }).then(function () { U.tSigns.value = A.tex; }); };   // (packed: half the room; squeeze.js)
+    var t = new T.DataArrayTexture(null, N, N, 6); t.format = T.RedFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, RP.R.aniso || 1); t.unpackAlignment = 1; t.source.dataReady = false; t.needsUpdate = true;
     var r = RP.R.renderer, gl = r.getContext(), c = null, x, h = N / 8, S8 = [0, 1, 2, 3, 4, 5, 6, 7];
     function up(i, k, o, h) { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, k * h, i, N, h, 1, gl.RED, gl.UNSIGNED_BYTE, o); r.state.unbindTexture(); }
     var t0 = 0; function rest() { if (performance.now() - t0 < 6) return null; return new Promise(function (ok) { setTimeout(function () { t0 = performance.now(); ok(); }, 0); }); }   // (a wait costs a frame: only after 6 ms of work)
@@ -192,6 +195,11 @@
   // same. Each becomes a front of its tile again, without walls (wall: -1) and with `iron`: { n bays, e: the width of the end piers, d: which bays have doors, c: its paint,
   // gap: [[from, to], …] in metres from a: a real entrance, where no pane, sign, awning or table comes }.
   var irons = null;
+  // one vacant shop is not to stand twice, once in its own house and once in the neighbour's that borrows its shops: a shop of the same tile and quarter moves in there
+  function let_(D, f, s) {
+    var L = []; D.f.forEach(function (q) { if (q.a[0] === f.a[0]) q.shops.forEach(function (e) { if (/^(boutique|clothes|shoes|furniture|gallery|cafe|cosmetics)$/.test(e.K.name)) L.push(e); }); }); if (!L.length) return s;
+    return Object.assign({}, L[Math.floor(rnd(f.id, s.at + 7) * L.length)], { c: s.c });
+  }
   function hand(t, D) {
     var V = RP.Villages; if (!V || !V.IRON) return;
     if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { if (o.G && o.G.indexOf(o.r) < 0) return; irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g || 5, e: o.e || 0.42, loft: o.loft, top: o.top, meat: o.meat, gap: o.gap }); });   // (o.G: the list its house is in, which landmarks.js takes it out of when another part has made it)
@@ -203,10 +211,10 @@
       D.f.forEach(function (q) { var d = Math.hypot(q.x - mx, q.z - mz) + Math.abs(q.L - L) * 0.5; if (d < best) { best = d; f = q; } });
       if (!f && Math.abs(mx) <= 128 && Math.abs(mz) <= 128 && !S.near([h.x, h.z], [h.x1, h.z1])) {   // the City's outline is cut up otherwise than the commission's: the shops of the nearest front on the same line, back to front, so two neighbours don't get the same one first
         best = 1e9; D.f.forEach(function (q) { var u = ((q.x - mx) * (h.x1 - h.x) + (q.z - mz) * (h.z1 - h.z)) / L, v = ((q.x - mx) * (h.z1 - h.z) - (q.z - mz) * (h.x1 - h.x)) / L; u = Math.abs(u); if (Math.abs(v) < 2.5 && u < (L + q.L) / 2 + 2 && u < best) { best = u; f = q; } });
-        if (f) f = Object.assign({}, f, { id: f.id + 7777, shops: f.shops.slice().reverse().map(function (s) { return Object.assign({}, s, { at: f.nc - s.at - s.c }); }) });
+        if (f) f = Object.assign({}, f, { id: f.id + 7777, shops: f.shops.slice().reverse().map(function (s) { var at = f.nc - s.at - s.c; if (s.K.name === 'empty') s = let_(D, f, s); return Object.assign({}, s, { at: at, c: s.c }); }) });
         else { D.f.some(function (q) { return q.shops.some(function (s) { return s.K.name === 'lobby' && (f = Object.assign({}, q, { id: Math.abs(Math.round(h.x * 7 + h.z * 13)) + 90000, nc: 1, ups: [], shops: [Object.assign({}, s, { at: 0, c: 1 })] })); }); }); }   // a back street, with no shops in the City's register: the lofts' own lobby and workroom behind the glass
       }
-      if (!f) return;
+      if (!f) return; if (f.shops.some(function (s) { return s.K.name === 'empty'; })) f = Object.assign({}, f, { shops: f.shops.map(function (s) { return s.K.name === 'empty' && rnd(f.id, s.at + 3) < 0.6 ? Object.assign({}, let_(D, f, s), { at: s.at }) : s; }) });   // (the register counts a shop as vacant for years: by now more than half are let)
       var dx = (h.x1 - h.x) / L, dz = (h.z1 - h.z) / L; t.fronts.push({ x: h.x - t.x0 - 128, z: h.z - t.z0 - 128, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: h.g, H: h.H, b: -1, si: 2, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: [], id: f.id, wall: -1, n: 0, iron: { n: h.n, e: h.e, d: h.d, c: h.c, loft: h.loft, top: h.top, meat: h.meat, gap: h.gap } });
     });
   }
@@ -259,28 +267,32 @@
   S.lay = function (o, s, out) { var p = s.F.p, q = out || {}, w = s.c * o.cw; q.u = s.at * o.cw; q.w = w; q.pier = Math.min(p[0], w * 0.16); q.sy1 = o.gh - 0.18; q.signH = Math.min(s.signH, o.gh * 0.27); q.sy0 = q.sy1 - q.signH; q.kick = p[2]; q.door = q.pier + 0.55 + s.door * Math.max(0, w - 2 * q.pier - 1.1); q.panes = Math.max(1, Math.floor((w - 2 * q.pier) / p[3] + 0.3)); return q; };
 
   S.HOURS = 'float shopHours(float t, float o, float c){ t += 12.0; return max(step(o, t) * step(t, c), step(o, t - 24.0) * step(t - 24.0, c)); }';   // t: hours since noon, o c: opens and closes
-  // the goods: 44 layers, cut out of one sheet (4 across) that is decoded in the background, a layer at a time
+  // the goods: 48 layers, cut out of one sheet (4 across) that is decoded in the background, a layer at a time
   function goods() {
-    var low = RP.R.qname === 'low', w = low ? 256 : 512, h = w / 2, t = new T.DataArrayTexture(null, w, h, 44); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, RP.R.aniso || 1); t.source.dataReady = false; t.needsUpdate = true;
-    var r = RP.R.renderer, gl = r.getContext(), O = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }; r.initTexture(t);
+    var low = RP.R.qname === 'low', w = low ? 256 : 512, h = w / 2, NG = 48, O = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }, A = RP.Squeeze && RP.Squeeze.array(w, h, NG, 'a', { aniso: Math.min(4, RP.R.aniso || 1) });
+    var sheet = function () { return fetch('assets/tex/windows' + (low ? '.low' : '') + '.webp?v=' + VERSION).then(function (q) { if (!q.ok) throw new Error('windows'); return q.blob(); }).then(function (B) { return createImageBitmap(B, O); }); }, each = function (all, one) { var p = Promise.resolve(), i; for (i = 0; i < NG; i += 4) p = p.then(function (i) { return Promise.all([0, 1, 2, 3].map(function (k) { return one(i + k); })); }.bind(null, i)); return p.then(function () { all.close(); }); };
+    if (A) return sheet().then(function (all) { return each(all, function (i) { return createImageBitmap(all, i % 4 * w, (i >> 2) * h, w, h, O).then(function (m) { return A.lay(i, { bmp: m }); }); }); }).then(function () { U.tWin.value = A.tex; });   // (packed: a quarter of the room)
+    var t = new T.DataArrayTexture(null, w, h, NG); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, RP.R.aniso || 1); t.source.dataReady = false; t.needsUpdate = true;
+    var r = RP.R.renderer, gl = r.getContext(); r.initTexture(t);
     function bind() { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); }
-    return fetch('assets/tex/windows' + (low ? '.low' : '') + '.webp?v=' + VERSION).then(function (q) { if (!q.ok) throw new Error('windows'); return q.blob(); }).then(function (B) { return createImageBitmap(B, O); }).then(function (all) {
-      var p = Promise.resolve(), one = function (i) { return createImageBitmap(all, i % 4 * w, (i >> 2) * h, w, h, O).then(function (m) { bind(); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, m); r.state.unbindTexture(); m.close(); }); };
-      for (var i = 0; i < 44; i += 4) p = p.then(function (i) { return Promise.all([0, 1, 2, 3].map(function (k) { return one(i + k); })); }.bind(null, i)); return p.then(function () { all.close(); bind(); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); U.tWin.value = t; });
+    return sheet().then(function (all) {
+      return each(all, function (i) { return createImageBitmap(all, i % 4 * w, (i >> 2) * h, w, h, O).then(function (m) { bind(); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, m); r.state.unbindTexture(); m.close(); }); }).then(function () { bind(); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); U.tWin.value = t; });
     });
   }
   // the same few figures in other clothes: c a point of window picture `disp`, p where in it (up), h the window's dice. 24: gown, coat and bag, each dyed by itself; 23: only what has a strong colour
   S.DYE = ['vec3 dyeOf(float h){ h = fract(h * 7.13); return h < 0.16 ? vec3(0.03) : h < 0.30 ? vec3(0.55, 0.50, 0.42) : h < 0.42 ? vec3(0.40, 0.03, 0.04) : h < 0.55 ? vec3(0.03, 0.06, 0.20) : h < 0.67 ? vec3(0.05, 0.16, 0.09) : h < 0.78 ? vec3(0.42, 0.20, 0.06) : h < 0.89 ? vec3(0.62, 0.30, 0.34) : vec3(0.28, 0.33, 0.38); }',
+    // which picture window n of a shop with dice h has: the two of clothes take turns with two more each, so no two side by side are the same
+    'float altOf(float disp, float h, float n){ if (disp != 23.0 && disp != 24.0) return disp; float m = mod(floor(fract(h * 3.7) * 3.0) + n, 3.0); return m < 0.5 ? disp : (disp > 23.5 ? 44.0 : 46.0) + floor(m + 0.5); }',
     'vec3 dye(vec3 c, vec2 p, float disp, float h){ float l = dot(c, vec3(0.3, 0.6, 0.1));',
     '  if (disp == 24.0) { if (p.x < 0.32) return mix(c, dyeOf(h) * clamp(l / 0.035, 0.35, 2.2), smoothstep(0.14, 0.07, l) * step(0.09, p.y) * step(p.y, 0.80)); if (p.x < 0.58) return mix(c, dyeOf(h + 0.37) * clamp(l / 0.62, 0.0, 1.3), smoothstep(0.92, 0.80, c.b / max(c.r, 0.01)) * smoothstep(0.12, 0.25, l) * step(0.33, p.y)); return mix(c, dyeOf(h + 0.71) * clamp(c.r / 0.32, 0.0, 1.8), smoothstep(2.0, 3.5, c.r / max(c.g, 0.005)) * step(0.05, c.r)); }',
-    '  if (disp == 23.0) { float a = max(c.r, max(c.g, c.b)), s = (a - min(c.r, min(c.g, c.b))) / max(a, 0.01), k = fract(h * 5.77); return k < 0.34 ? c : mix(c, k < 0.67 ? c.gbr : c.brg, smoothstep(0.55, 0.75, s)); } return c; }'].join('\n');
+    '  if (disp == 45.0 && p.x > 0.45 && p.x < 0.70 || disp == 47.0 && p.x < 0.57 && p.y < 0.28) return c; if (disp == 23.0 || disp > 44.5) { float a = max(c.r, max(c.g, c.b)), s = (a - min(c.r, min(c.g, c.b))) / max(a, 0.01), k = fract(h * 5.77); return k < 0.34 ? c : mix(c, k < 0.67 ? c.gbr : c.brg, smoothstep(0.55, 0.75, s)); } return c; }'].join('\n');
   // what stands in the windows: a picture (3 m by 1.5) for each `display` of KINDS, on a plane WIN metres behind the glass, so it slides behind the frames as you walk by.
   // A window narrower than the picture shows a part of it, a wide one shows it again and again; either side of the door is a window of its own.
   S.WINDOW = [
     '        if (sB.w > 0.5 && !lob && !papered && shut * step(gate, 1.5) < 0.5) { float wd = openF ? 0.10 : 0.42; vec2 g2 = q - v.xy / v.z * wd, seg = isDoor || openF ? vec2(pier, sw - pier) : g2.x < doorX ? vec2(pier, doorX - dw - 0.10) : vec2(doorX + dw + 0.10, sw - pier); float W = seg.y - seg.x, wn = max(1.0, floor(W / 3.0 + 0.4)), base = max(kick + 0.02, openF ? 0.12 : 0.34);',
     '          vec2 wp = vec2(W < 3.0 ? (g2.x - seg.x + (3.0 - W) * floor(r2 * 2.99) * 0.5) / 3.0 : fract((g2.x - seg.x) / W * wn), (g2.y - base) / 1.5); if (wn > 2.5 && h11(floor((g2.x - seg.x) / W * wn) * 3.7 + a1.w) < 0.38) wp.y = 2.0; vec2 wk = vec2(W < 3.0 ? 0.33333 : wn / W, 0.66667); float inW2 = cov(g2.x, seg.x, seg.y, w.x) * step(0.55, W) * (1.0 - isD * (openF ? 0.0 : 1.0));',
     '          vec3 day = uSkyC * 0.42 + 0.02, lit = day + lc * mix(0.05, mix(0.34, 1.05, uHr.y), open) * (0.75 + 0.35 * clamp(wp.y, 0.0, 1.0)); if (g2.y < base) cGlass = mix(cGlass, mix(vec3(0.62, 0.60, 0.55), mix(cS, vec3(0.30, 0.20, 0.12), 0.6), step(0.5, r1)) * lit * (0.55 + 0.45 * smoothstep(0.0, base, g2.y)), inW2);',
-    '          else if (wp.y < 1.0 && inW2 > 0.0 && !(sB.w == 26.0 && open < 0.5)) { vec3 wq = vec3(clamp(wp.x, 0.002, 0.998), 1.0 - wp.y, sB.w - 1.0); vec2 da = dX * wk * vec2(1.0, -1.0), db = dY * wk * vec2(1.0, -1.0); vec4 gd = textureGrad(tWin, wq, da, db); float sh = near > 0.0 ? textureGrad(tWin, wq + vec3(-0.012, -0.02, 0.0), da * 5.0, db * 5.0).a : gd.a; cGlass *= 1.0 - 0.45 * sh * inW2; cGlass = mix(cGlass, dye(gd.rgb, wp, sB.w, r2 + 0.31 * floor((g2.x - seg.x) / W * wn)) * lit, gd.a * inW2); } }'].join('\n');
+    '          else if (wp.y < 1.0 && inW2 > 0.0 && !(sB.w == 26.0 && open < 0.5)) { float wi = floor((g2.x - seg.x) / W * wn), wd = altOf(sB.w, r2, wi); vec3 wq = vec3(clamp(wp.x, 0.002, 0.998), 1.0 - wp.y, wd - 1.0); vec2 da = dX * wk * vec2(1.0, -1.0), db = dY * wk * vec2(1.0, -1.0); vec4 gd = textureGrad(tWin, wq, da, db); float sh = near > 0.0 ? textureGrad(tWin, wq + vec3(-0.012, -0.02, 0.0), da * 5.0, db * 5.0).a : gd.a; cGlass *= 1.0 - 0.45 * sh * inW2; cGlass = mix(cGlass, dye(gd.rgb, wp, wd, r2 + 0.31 * wi) * lit, gd.a * inW2); } }'].join('\n');
 
   S.HEAD = [
     'uniform highp sampler2D tShop; uniform mediump sampler2DArray tSigns, tWin; flat varying vec2 vE;',
@@ -339,7 +351,7 @@
     '        vec3 fra = mix(cF * (0.86 + 0.2 * big), low3, cov(y, -1.0, kick, w.y) * (1.0 - isD)); front = mix(front, fra, below * inS); front = mix(front, front * 0.45, jamb * below); metalF = mix(metalF, ownC && (fl0 & 2) != 0 ? 0.0 : 0.35, below * inS * (1.0 - cov(y, -1.0, kick, w.y)));',
     '        float hd = isD * line(abs(q.x - doorX), lob ? 0.12 : dw - 0.16, 0.035, w.x) * cov(q.y, 0.85, 1.4, w.y) * (lob ? 1.0 : step(0.0, (q.x - doorX) * (r3 < 0.5 ? 1.0 : -1.0))); front = mix(front, vec3(0.62, 0.61, 0.58), hd * near); glz *= 1.0 - hd * near;',
     // the gate that comes down at night: slats with paint on them, or a grille you see through
-    '        float shut = gate > 0.5 && open < 0.5 ? 1.0 : 0.0; if (openF && open < 0.5) shut = 1.0; if (shut > 0.5) { float s = inS * step(y, sy0); if (gate < 1.5) { float sl = sin(y * 78.0) * smoothstep(0.05, 0.015, w.y); front = mix(front, (r1 < 0.6 ? vec3(0.25, 0.26, 0.26) : cS * 0.6 + 0.05) * (0.72 + 0.28 * sl) * (0.5 + 0.3 * big + 0.25 * streak) * (0.65 + 0.35 * smoothstep(0.0, 0.7, y)), s); if (near > 0.0 && r2 < 0.55 * age + 0.2) front = over(front, paint(vec2(sx - sw * (0.38 + 0.24 * r3), y - 1.45), min(2.1, sw * 0.7), h11(a1.w + 14.0), dX, dY), s * 0.92 * near * (0.88 + 0.12 * sl)); glz = 0.0; roughF = mix(roughF, 0.5, s); nt.y += s * 0.4 * cos(y * 78.0) * smoothstep(0.05, 0.015, w.y); }',
+    '        float shut = gate > 0.5 && open < 0.5 ? 1.0 : 0.0; if (openF && open < 0.5) shut = 1.0; if (shut > 0.5) { float s = inS * step(y, sy0); if (gate < 1.5) { float sl = sin(y * 78.0) * smoothstep(0.05, 0.015, w.y); front = mix(front, (r1 < 0.6 ? vec3(0.25, 0.26, 0.26) : cS * 0.6 + 0.05) * (0.72 + 0.28 * sl) * (0.5 + 0.3 * big + 0.25 * streak) * (0.65 + 0.35 * smoothstep(0.0, 0.7, y)), s); if (near > 0.0 && r2 < 0.55 * age + 0.35) front = over(front, paint(vec2(sx - sw * (0.38 + 0.24 * r3), y - 1.45), min(2.1, sw * 0.7), h11(a1.w + 14.0), dX, dY), s * 0.92 * near * (0.88 + 0.12 * sl)); glz = 0.0; roughF = mix(roughF, 0.5, s); nt.y += s * 0.4 * cos(y * 78.0) * smoothstep(0.05, 0.015, w.y); }',
     '          else { float ba = max(grid(sx, 0.11, 0.012, w.x), grid(y + 0.05 * step(0.5, fract(sx / 0.22)), 0.16, 0.012, w.y)); front = mix(front, vec3(0.24), ba * s); glz *= 1.0 - ba; } }',
     '        wGlass = glz * inS; f0 = 0.05;',
     '        vec3 lc = mix(vec3(1.0, 0.80, 0.55), vec3(0.94, 0.97, 1.0), step(0.5, sB.w > 11.5 && sB.w < 32.0 ? 0.6 : r2)), s3 = vec3(inW, g, lob ? 11.0 : 6.5 + 2.0 * r3); cGlass = photo(vec2(clamp(q.x - pier, 0.02, s3.x - 0.02), clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), s3, sB.z, r3 < 0.5 ? 1.0 : -1.0, lc * uHr.y * mix(0.10, 1.45, open));',

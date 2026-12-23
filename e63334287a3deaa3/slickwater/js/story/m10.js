@@ -23,7 +23,7 @@
         enter: function (mm) { K.face(K.person(mm, 'nell', K.spot('street', 'diner', 2, 4.5))); K.face(K.person(mm, 'mara', K.spot('street2', 'diner', 3.4, 5))); duchess(mm); truck(mm); K.say(mm, 'open', { do: { go: function () { mm.go = true; roll(mm, mm.cars.truck); } } }); },
         check: function (mm, dt) {
           if (!mm.go) return false; var v = K.car0(), t = mm.cars.truck; if (v && !mm.off) { mm.off = true; K.gone(mm, 'mara'); T.as.mara = v; v.car = v; K.say(mm, 'drive'); }
-          if (mm.said.drive) K.fill(mm, dt, 20, mm.said.way1 ? 'way2' : 'way1'); return !!v && K.off(t) < 16;
+          if (mm.said.drive) K.fill(mm, dt, mm.said.way2 ? 38 : 20, ['way1', 'way2', 'way3', 'way4', 'way5'].filter(function (n) { return !mm.said[n]; })[0] || 'way6'); return !!v && K.off(t) < 16;
         },
         fail: function (mm) { return mm.cars.truck.dead ? 'You hit the truck. With him in it' : barge(mm); } },
 

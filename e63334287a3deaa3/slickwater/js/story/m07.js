@@ -34,8 +34,9 @@
           [0, 1].forEach(function (i) { var c = K.curb({ x: K.at(B).x - 90 - i * 40, z: K.at(B).z - 60 }); K.drive(mm, K.car(mm, 'bastion' + i, 'bastionTruck', c, '#8d9094'), { to: function () { return RP.G.player; }, near: 6, speed: 14 + i, wild: 0.5 }); });
         },
         check: function (mm, dt) {
-          if (mm.start > 0 && (mm.start -= dt) <= 0) { K.patrol(true); K.wanted({ level: K.tries() > 1 ? 1 : 2, car: { kind: 'hatch', color: BLUE }, clothes: 'suit' }, true); } var v = mm.cars.first, u = K.car0(); mm.hp = Math.min(mm.hp, v.hp == null ? 100 : v.hp / (v.maxHp || 100) * 100); if (!u) return false;
+          if (mm.start > 0 && (mm.start -= dt) <= 0) { K.patrol(true); K.wanted({ level: K.tries() ? 1 : 2, easy: true, car: { kind: 'hatch', color: BLUE }, clothes: 'suit' }, true); } var v = mm.cars.first, u = K.car0(); mm.hp = Math.min(mm.hp, v.hp == null ? 100 : v.hp / (v.maxHp || 100) * 100); if (!u) return false;
           if (!mm.said.intheback) { dov(mm, u); K.once(mm, 'intheback'); } else { T.as.dov = u; K.once(mm, 'crimes'); if (mm.said.crimes && K.speed() > 3) K.fill(mm, dt, 10, mm.said.crimes2 ? 'crimes3' : 'crimes2'); }
+          if (K.heat() > 0 && K.seen() && K.to(K.curb(UNDER, DOWN)) < 130 && !mm.said.notyet) { T.hush(); K.say(mm, 'notyet', { prio: 2 }); K.tip('They can still see you. Lose them first'); }   // (whoever stops with them behind him is arrested: said before he brakes)
           if (K.to(K.curb(UNDER, DOWN)) > 14) return false; var far = 999; ['bastion0', 'bastion1'].forEach(function (k) { var b = mm.cars[k]; if (b && !b.dead) far = Math.min(far, K.off(b)); });
           if (K.speed() > 3) { mm.hid = 0; return false; } if (!K.seen() && far > LEAD) return true;
           mm.hid = K.seen() ? 0 : (mm.hid || 0) + dt; if (mm.hid > 8) return true; if (!mm.told) { mm.told = true; K.tip('They can still see you. Lose them first'); } return false;

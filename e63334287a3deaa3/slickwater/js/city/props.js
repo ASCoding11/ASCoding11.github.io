@@ -26,13 +26,13 @@
     var q = RP.R.qname, k = q === 'high' ? 1.5 : q === 'low' ? 0.55 : 1, J = F.make, L = (RP.Dining ? RP.Dining.models : []).concat([
       ['hydrant', 'hydrant', 0, [8, 24, 85], 0.6, 0.45, 1], ['guardpipe', 'guardpipe', 0, [14, 70], 0.5, 0.45, 1], ['lamp', 'lamp', 0, [22, 75, 330], 5.2, 4.6, 1], ['lampTop', 'lampTop', 0, [22, 75, 330], 5.2, 5, 1], ['crook', 'crook', 0, [20, 65, 300], 4.4, 4, 1],
       ['basket', 'basket', 0, [9, 28, 95], 0.6, 0.45, 1], ['mailbox', 'mailbox', 0, [12, 36, 130], 0.8, 0.65, 1], ['bag1', 'bag1', 0, [9, 32, 110], 0.5, 0.3, 1], ['bags0', 'bags', 0, [9, 32, 110], 1.1, 0.4, 1], ['bags1', 'bags', 1, [9, 32, 110], 1.4, 0.5, 1], ['bags2', 'bags', 2, [9, 32, 110], 1.4, 0.4, 1],
-      ['news0', 'news', 0, [10, 34, 120], 0.8, 0.6, 1], ['news1', 'news', 1, [10, 34, 120], 1, 0.6, 1], ['news2', 'news', 2, [10, 34, 120], 1.3, 0.6, 1], ['meter', 'meter', 0, [16, 90], 1, 0.8, 1], ['rack', 'rack', 0, [12, 70], 0.7, 0.5, 1], ['bike', 'bike', 0, [8, 22, 75], 1, 0.5, 1],
+      ['news0', 'news', 0, [10, 34, 120], 0.8, 0.6, 1], ['news1', 'news', 1, [10, 34, 120], 1, 0.6, 1], ['news2', 'news', 2, [10, 34, 120], 1.3, 0.6, 1], ['cabinet', 'cabinet', 0, [12, 40, 150], 0.9, 0.75, 1], ['meter', 'meter', 0, [16, 90], 1, 0.8, 1], ['rack', 'rack', 0, [12, 70], 0.7, 0.5, 1], ['bike', 'bike', 0, [8, 22, 75], 1, 0.5, 1],
       ['bench', 'bench', 0, [12, 90], 1.2, 0.5, 1], ['parkbench', 'parkbench', 0, [12, 100], 1.3, 0.5, 1], ['planter0', 'planter', 0, [15, 90], 0.8, 0.3, 1], ['planter1', 'planter', 1, [15, 90], 0.8, 0.3, 1], ['planter2', 'planter', 2, [15, 90], 0.8, 0.3, 1],
       ['link', 'link', 0, [14, 45, 220], 1.7, 1.45, 1], ['signpole0', 'signpole', 0, [20, 110], 1.6, 1.5, 1], ['signpole1', 'signpole', 1, [20, 110], 1.6, 1.5, 1], ['signpole2', 'signpole', 2, [20, 110], 1.6, 1.5, 1], ['stop', 'stop', 0, [25, 130], 1.7, 1.6, 1],
       ['shelter', 'shelter', 0, [16, 50, 230], 2.8, 1.3, 1], ['shelterBare', 'shelter', 1, [16, 50, 230], 2.8, 1.3, 1], ['newsstand', 'newsstand', 0, [16, 50, 230], 2.9, 1.3, 1], ].concat([0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return ['subway' + i, 'subway', i, [16, 48, 190], 3.4, 1.2, 1]; }), [['lift', 'lift', 0, [16, 50, 220], 2.2, 1.6, 1], ['subdoor', 'subdoor', 0, [16, 60, 220], 2.2, 1.6, -1], ['kiosk', 'kiosk', 0, [22, 70, 320], 5.2, 2, 1], ['vault', 'vault', 0, [20, 60, 260], 4.8, 1.6, 1], ['grate1', 'grate', 1, [55], 1, 0, -1], ['grate4', 'grate', 4, [55], 3.1, 0, -1], ['hatch', 'hatch', 0, [60], 1.4, 0, -1],
-      ['sigpost0', 'sigpost', 0, [22, 70, 300], 6.5, 3.5, 1], ['sigpost1', 'sigpost', 1, [22, 70, 300], 5.4, 3.5, 1], ['shortpost', 'shortpost', 0, [18, 110], 1.8, 1.6, 1], ['sighead', 'sighead', 0, [18, 60, 330], 0.8, 0, 1], ['pedhead', 'pedhead', 0, [16, 110], 0.4, 0.2, -1], ['blade', 'blade', 0, [30, 130], 1.1, 0.1, -1], ['oneway0', 'oneway', 0, [30, 110], 0.6, 0.2, -1], ['oneway1', 'oneway', 1, [30, 110], 0.6, 0.2, -1],
+      ['sigpost0', 'sigpost', 0, [22, 70, 300], 6.5, 3.5, 1], ['sigpost1', 'sigpost', 1, [22, 70, 300], 5.4, 3.5, 1], ['flex', 'flex', 0, [14, 90], 0.55, 0.5, -1], ['shortpost', 'shortpost', 0, [18, 110], 1.8, 1.6, 1], ['sighead', 'sighead', 0, [18, 60, 330], 0.8, 0, 1], ['pedhead', 'pedhead', 0, [16, 110], 0.4, 0.2, -1], ['blade', 'blade', 0, [30, 130], 1.1, 0.1, -1], ['oneway0', 'oneway', 0, [30, 110], 0.6, 0.2, -1], ['oneway1', 'oneway', 1, [30, 110], 0.6, 0.2, -1],
       ['bistro0', 'bistro', 0, [9, 26, 90], 1, 0.4, 1], ['bistro1', 'bistro', 1, [9, 26, 90], 1, 0.4, 1], ['bistro2', 'bistro', 2, [11, 34, 140], 1.5, 1.2, 1], ['bistro3', 'bistro', 3, [11, 34, 140], 1.5, 1.2, 1], ['granite', 'granite', 0, [14, 110], 0.7, 0.25, 1], ['dock', 'dock', 0, [12, 80], 0.6, 0.4, 1], ['dockpost', 'dockpost', 0, [16, 130], 1.2, 1, 1],
-      ['cart0', 'cart', 0, [14, 45, 170], 1.8, 1.2, 1], ['cart1', 'cart', 1, [14, 45, 200], 2.2, 1.3, 1], ['steamstack', 'steamstack', 0, [14, 45, 260], 1.7, 1.4, 1], ['cone', 'cone', 0, [12, 70], 0.4, 0.35, 1], ['shed', 'shed', 0, [22, 70, 280], 2.9, 2, 1],
+      ['cart0', 'cart', 0, [14, 45, 170], 1.8, 1.2, 1], ['cart1', 'cart', 1, [14, 45, 200], 2.2, 1.3, 1], ['steamstack', 'steamstack', 0, [14, 45, 260], 1.7, 1.4, 1], ['cone', 'cone', 0, [12, 70], 0.4, 0.35, 1], ['shed', 'shed', 0, [22, 70, 280], 2.9, 2, 1], ['shedend0', 'shedend', 0, [22, 70, 280], 2.4, 2, 1], ['shedend1', 'shedend', 1, [22, 70, 280], 2.4, 2, 1],
       ['tank', 'tank', 0, [45, 120, 700], 4.2, 3.7, 1], ['cool', 'cool', 0, [30, 90, 420], 0.95, 0.5, 1], ['vent', 'vent', 0, [35, 200], 0.6, 0.5, -1], ['pipe', 'pipe', 0, [35, 160], 0.7, 0.6, -1], ['stack', 'stack', 0, [45, 320], 1.3, 1.1, 1], ['dish', 'dish', 0, [30, 170], 0.8, 0.8, -1], ['hvac', 'hvac', 0, [35, 320], 1.4, 0.7, 1]]));
     return [F.prints].concat(L.map(function (d) { return function () { P.model(d[0], { levels: J[d[1]](d[2]), lines: d[3].map(function (v) { return v * k; }), rad: d[4], cy: d[5], cast: q === 'low' ? -1 : d[6] }); }; }), function () { fxMake(); });
   };
@@ -69,7 +69,7 @@
 
   // ------------------------------------------------------------------ a tile's things
   var TX = [''], txId = {}; function word(s) { if (txId[s] == null) { txId[s] = TX.length; TX.push(s); } return txId[s]; }
-  var SOLID = { deckrail: [1.5, 0.16, 0.95, 'wood'], deckend: [0.16, 1.27, 0.95, 'wood'], bistro0: [0.33, 0.33, 0.74, 'metal'], bistro1: [0.33, 0.33, 0.74, 'metal'], bistro2: [0.33, 0.33, 0.74, 'metal'], bistro3: [0.33, 0.33, 0.74, 'metal'], granite: [0.6, 0.3, 0.5, 'stone'], dock: [0.4, 0.2, 0.75, 'metal'], dockpost: [0.4, 0.22, 2.1, 'metal'], hydrant: [0.17, 0.17, 0.9, 'metal'], lamp: [0.13, 0.13, 8.5, 'metal'], crook: [0.18, 0.18, 6, 'metal'], basket: [0.3, 0.3, 0.86, 'metal'], mailbox: [0.31, 0.31, 1.27, 'metal'], meter: [0.15, 0.12, 1.55, 'metal'], news0: [0.45, 0.2, 1.14, 'metal'], news1: [0.7, 0.2, 1.14, 'metal'], news2: [0.93, 0.2, 1.14, 'metal'],
+  var SOLID = { deckrail: [1.5, 0.16, 0.95, 'wood'], deckend: [0.16, 1.27, 0.95, 'wood'], bistro0: [0.33, 0.33, 0.74, 'metal'], bistro1: [0.33, 0.33, 0.74, 'metal'], bistro2: [0.33, 0.33, 0.74, 'metal'], bistro3: [0.33, 0.33, 0.74, 'metal'], granite: [0.6, 0.3, 0.5, 'stone'], dock: [0.4, 0.2, 0.75, 'metal'], dockpost: [0.4, 0.22, 2.1, 'metal'], hydrant: [0.17, 0.17, 0.9, 'metal'], lamp: [0.13, 0.13, 8.5, 'metal'], crook: [0.18, 0.18, 6, 'metal'], basket: [0.3, 0.3, 0.86, 'metal'], mailbox: [0.31, 0.31, 1.27, 'metal'], cabinet: [0.42, 0.26, 1.48, 'metal'], meter: [0.15, 0.12, 1.55, 'metal'], news0: [0.45, 0.2, 1.14, 'metal'], news1: [0.7, 0.2, 1.14, 'metal'], news2: [0.93, 0.2, 1.14, 'metal'],
     bench: [1.05, 0.26, 0.46, 'metal'], parkbench: [1.15, 0.28, 0.46, 'wood'], planter0: [0.45, 0.45, 0.6, 'stone'], planter1: [0.55, 0.25, 0.63, 'metal'], planter2: [0.45, 0.45, 0.6, 'stone'], link: [0.14, 0.43, 2.9, 'metal'], newsstand: [1.85, 0.9, 2.7, 'metal'], sigpost0: [0.17, 0.17, 5.8, 'metal'], sigpost1: [0.17, 0.17, 5.8, 'metal'], shortpost: [0.1, 0.1, 3.2, 'metal'], cart0: [0.95, 0.43, 1, 'metal'], cart1: [1.5, 0.8, 2.6, 'metal'], steamstack: [0.35, 0.35, 2.9, 'metal'], tank: [1.75, 1.75, 6, 'wood'], hvac: [1.05, 0.65, 1.3, 'metal'], stack: [0.48, 0.3, 1.8, 'stone'], cool: [0.5, 0.5, 0.9, 'metal'] };
   function tile(t) {
     var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; RP.Subway.tile(t); t.stLamps = []; var lamps = [], busy = [];
@@ -101,7 +101,7 @@
     each(19, function (x, y, z, yaw) { add(hh(x, z, 1) < 0.5 ? 'vent' : 'pipe', x, y, z, yaw, 0.8 + hh(x, z, 2) * 0.6); });
     each(21, function (x, y, z, yaw) { add('stack', x, y, z, yaw, 0.85 + hh(x, z, 2) * 0.3); });
     each(22, function (x, y, z, yaw) { add('dish', x, y, z, yaw); });
-    extras(t, near, add, R); t.gr = []; plazas(t, add); if (RP.Dining) RP.Dining.put(t, add); near.forEach(function (n) { docks(n, t, S, add); });
+    extras(t, near, add, R); t.gr = []; plazas(t, add); if (RP.Dining) RP.Dining.put(t, add); near.forEach(function (n) { docks(n, t, S, add); }); CANAL.forEach(function (q) { if (q[1] >= t.x0 && q[1] < t.x0 + 256 && q[2] >= t.z0 && q[2] < t.z0 + 256) add(q[0], q[1], q[4] ? 0.65 : 0.15, q[2], q[3], q[4]); }); if (RP.Paint && RP.Paint.posts) RP.Paint.posts(t, function (x, z) { add('flex', x, 0, z, 0); }); boxes(t, near, S, add);
     P.put('prop ' + t.k, S); if (t.near) solids(t, S, P.sets['tree ' + t.k]); t.stLamps = new Float32Array(t.stLamps); nameAt = 0;
   }
   function bike(S, x, y, z, yaw, c, lean) { return S.add('bike', x, y, z, yaw, 1, 1, P.tint(c[0], c[1], c[2]), 2000 + lean, yaw); }
@@ -126,7 +126,7 @@
         else left = left >= 0 ? left : right;
         if (left >= 0) (J.more = J.more || []).push([left, face, slot]);
       });
-      (J.more || []).forEach(function (q) { var c = K[q[0]]; if (!c.post) post(q[0], true, Math.atan2(-c.dx, -c.dz), true); if (c.post.big) add('sighead', c.x + Math.sin(q[1]) * 0.3, y + 3.5, c.z + Math.cos(q[1]) * 0.3, q[1], 0.92, 0.92, null, q[2]); }); J.more = null;
+      (J.more || []).forEach(function (q) { var c = K[q[0]]; if (!c.post) post(q[0], true, Math.atan2(-c.dx, -c.dz), true); if (c.post.big) c.post.head = true; if (c.post.big) add('sighead', c.x + Math.sin(q[1]) * 0.3, y + 3.5, c.z + Math.cos(q[1]) * 0.3, q[1], 0.92, 0.92, null, q[2]); }); J.more = null;
       // for people on foot: one faces each crossing from its far side
       K.forEach(function (c, i) { [[c.i, 1], [c.j, -1]].forEach(function (q, h) { var a = q[0], fx = a.uz * q[1], fz = -a.ux * q[1]; if (a.c !== 1 && a.c !== 2) return; post(i, false); add('pedhead', c.x + fx * 0.2, y + 2.35 + (h ? 0.02 : 0), c.z + fz * 0.2, Math.atan2(fx, fz), 1, 1, null, a.c * 100 + J.off % 90); }); });
     }
@@ -136,9 +136,11 @@
     var done = 0; K.forEach(function (c, i) {
       if (done > 1 || K.length > 2 && i % 2 !== (K[0].post && K[0].post.big ? 0 : K[1].post && K[1].post.big ? 1 : 0)) return; if (!named(c.i.e) && !named(c.j.e) || c.i.e.name === c.j.e.name) return; done++; var p = post(i, false), h = p.big ? 3.05 : 2.88;
       [c.i, c.j].forEach(function (a, k) { if (!named(a.e)) return; var old = B.old(c.x, c.z); add('blade', c.x, y + h + k * 0.26, c.z, Math.atan2(-a.uz, a.ux), 1, 1, null, 0, word((old ? '~' : '') + a.e.name)); });
-      // one way: along the front of a street that goes one way only
-      [c.i, c.j].forEach(function (a, k) { var e = a.e; if (e.f.length && e.r.length || !e.f.length && !e.r.length || e.kind === 'park') return; var d = a.from ? 1 : -1, ax = a.ux * d, az = a.uz * d, s = k ? 1 : -1, fx = -a.uz * -s, fz = a.ux * -s; if (fx * c.dx + fz * c.dz > 0) { fx = -fx; fz = -fz; } var rx = fz, rz = -fx; add(rx * ax + rz * az > 0 ? 'oneway0' : 'oneway1', c.x + fx * 0.12, y + 2.62 - 0.34 * k - (J.sig ? 0.75 : 0.15), c.z + fz * 0.12, Math.atan2(fx, fz)); });
+      if (!J.sig) oneway(c, 2.47, -0.34);
     });
+    // one way: along the front of a street that goes one way only; at a signal high on its posts, over the names (or over the light that hangs there)
+    function oneway(c, h, step) { [c.i, c.j].forEach(function (a, k) { var e = a.e; if (e.f.length && e.r.length || !e.f.length && !e.r.length || e.kind === 'park') return; var d = a.from ? 1 : -1, ax = a.ux * d, az = a.uz * d, s = k ? 1 : -1, fx = -a.uz * -s, fz = a.ux * -s; if (fx * c.dx + fz * c.dz > 0) { fx = -fx; fz = -fz; } var rx = fz, rz = -fx; add(rx * ax + rz * az > 0 ? 'oneway0' : 'oneway1', c.x + fx * 0.12, y + h + step * k, c.z + fz * 0.12, Math.atan2(fx, fz)); }); }
+    if (J.sig) { done = 0; K.forEach(function (c) { if (done < 2 && c.post && c.post.big) { done++; oneway(c, c.post.head ? 4.62 : 3.6, 0.37); } }); }
     return posts;
   }
   // food carts at busy corners, steam stacks over the avenues' steam pipes (below 96th Street in Manhattan)
@@ -164,6 +166,28 @@
     }
     // along the road: a block every 2.4 m
     for (j = 0; j < 512; j += 5) for (i = 0; i < 512; i += 5) { if (K[j * 512 + i] !== 6) continue; x = t.x0 + i / 2; z = t.z0 + j / 2; if (!broadway(x, z)) continue; var cb = RP.Flora.curb(x, z); if (!cb || cb.d > 2.4 || cb.d < 0.2) continue; x += Math.sin(cb.yaw) * (cb.d - 0.75); z += Math.cos(cb.yaw) * (cb.d - 0.75); if (kd(x, z) !== 6 || taken(x, z) || t.gr.some(function (o) { return Math.hypot(o[0] - x, o[1] - z) < 2.35; }) || !free(t, x, z, 1)) continue; t.gr.push([x, z]); add('granite', x, 0.15, z, cb.yaw, 1); }
+  }
+  // the triangle where Canal Street meets the Bowery: benches with their backs to the side street, planters towards Canal (our own arrangement)
+  var CANAL = []; [11, 15.5, 20, 26, 30.5].forEach(function (d) { CANAL.push(['bench', 1476 + 0.793 * d - 0.609 * 3.4, 4441 + 0.609 * d + 0.793 * 3.4, -0.655]); }); [[1484, 4467.6], [1489, 4467.9], [1494, 4468.3], [1499, 4469]].forEach(function (q, i) { CANAL.push(['planter' + i % 2 * 2, q[0], q[1], 0]); CANAL.push([i % 2 ? 'bush' : 'bedYellow', q[0], q[1], i, 0.55]); }); [[1499, 4463], [1502.6, 4464.6]].forEach(function (q, i) { CANAL.push(['bistro2', q[0], q[1], i]); });
+  // Something solid at every corner with signals, waist high or more, as on real ones: where the City's list and the rest leave a corner bare, a cabinet for
+  // the signals (one to a junction), a mailbox or a row of news boxes, at the curb just past the crossing. (Also what a player hides behind in a fight.)
+  var TALL = /^(mailbox|news\d|link|newsstand|shelter|shelterBare|cabinet|cart1)$/;
+  var WALKS = { 1: 1, 4: 1, 5: 1, 6: 1 }; function stands(t, x, z) { var y = false; P.near(x, z, 1.1, function (s) { if (s.key !== 'prop ' + t.k && s.key !== 'loose') y = true; }); return y; }   // (what others have put there; not our own from the last time this tile was made)
+  function boxes(t, near, S, add) {
+    var t0 = performance.now(), C = RP.City, i, w, n0 = 0, G = {}, k0; for (i = 0; i < S.n; i++) { w = i * N; if (S.l[w + 4] > 0) { k0 = Math.floor(S.l[w] / 13) * 4096 + Math.floor(S.l[w + 2] / 13); (G[k0] = G[k0] || []).push(w); } }
+    near.forEach(function (n) {
+      var J = RP.Roads.N[n], K = B.corners(n), cab = false; if (!J.sig || !J.arms || J.x < -1500 || J.x > 2600 || J.z > 6700 || J.z < -3900) return; if (J.x > 300 && J.x < 600 && J.z > 5480 && J.z < 5790) return;   // (the memorial stays as it is)
+      K.forEach(function (c, ci) {
+        var L = [], gx = Math.floor(c.x / 13), gz = Math.floor(c.z / 13), a, b; for (a = -1; a < 2; a++) for (b = -1; b < 2; b++) if (G[k0 = (gx + a) * 4096 + gz + b]) L = L.concat(G[k0]);
+        if (L.some(function (w) { return TALL.test(P.models[S.l[w + 7]].name) && Math.hypot(S.l[w] - c.x, S.l[w + 2] - c.z) < 8; })) return;
+        var q = hh(c.x, c.z, 71), arms = q < 0.5 ? [[c.i, 1], [c.j, -1]] : [[c.j, -1], [c.i, 1]];
+        for (var k = 0; k < 2; k++) for (var v = 4.8; v < 9.5; v += 0.6) {
+          var m = arms[k][0]; if (m.e.L < v + 5) break; var x = c.x + m.ux * v, z = c.z + m.uz * v, cb = RP.Flora.curb(x, z); if (!cb || cb.d > 3) continue; x += Math.sin(cb.yaw) * (cb.d - 0.62); z += Math.cos(cb.yaw) * (cb.d - 0.62);
+          if (C.kind(x, z) !== 1 || !WALKS[C.kind(x - Math.sin(cb.yaw) * 2.1, z - Math.cos(cb.yaw) * 2.1)] || x > -47 && x < -3 && z > -160 && z < -18 || stands(t, x, z) || !free(t, x, z, 1.5) || L.some(function (w) { return Math.hypot(S.l[w] - x, S.l[w + 2] - z) < (/^(deck|cart|shelter|newsstand|subway|lift|kiosk)/.test(P.models[S.l[w + 7]].name) ? 2.9 : 1.15); })) continue;
+          var u = hh(c.z, c.x, 72), what = !cab && u < 0.42 ? 'cabinet' : u > 0.42 && u < 0.62 ? 'mailbox' : u < 0.2 || u > 0.82 ? 'news1' : 'news2'; if (what === 'cabinet') cab = true; add(what, x, 0.15, z, cb.yaw + (what === 'cabinet' ? Math.PI : 0)); n0++; return;
+        }
+      });
+    }); t.stBoxMs = [n0, performance.now() - t0];
   }
   // the bicycle share: a row of docks along the curb of a wide sidewalk, near a big junction
   function docks(n, t, S, add) {
@@ -223,7 +247,7 @@
 
   // ------------------------------------------------------------------ things that give way
   // how: 'fly' tumbles off, 'fall' goes over where it stands, 'burst' (hydrant), 'glass' loses its panes; from what speed (m/s), what it takes off it
-  var BREAK = { bistro0: ['fly', 1.5, 0.03, 'metal', 16], bistro1: ['fly', 1.5, 0.03, 'metal', 16], bistro2: ['fly', 2, 0.05, 'metal', 30], bistro3: ['fly', 2, 0.05, 'metal', 30], dock: ['fly', 7, 0.1, 'metal', 80], dockpost: ['fall', 8, 0.14, 'metal'], basket: ['fly', 2.5, 0.03, 'metal', 14], bags0: ['bags', 1.5, 0.04, 'cloth'], bags1: ['bags', 1.5, 0.07, 'cloth'], bags2: ['bags', 1.5, 0.05, 'cloth'], cone: ['fly', 1, 0.005, 'plastic', 4], news0: ['fly', 5, 0.08, 'metal', 60], news1: ['fly', 6, 0.12, 'metal', 90], news2: ['fly', 7, 0.16, 'metal', 120], mailbox: ['fly', 8, 0.18, 'metal', 110], hydrant: ['burst', 6, 0.16, 'metal'], guardpipe: ['fall', 5, 0.05, 'metal'], meter: ['fly', 5, 0.08, 'metal', 60], rack: ['fall', 5, 0.04, 'metal'], bike: ['fly', 2, 0.02, 'metal', 14], bench: ['fly', 7, 0.12, 'metal', 80], parkbench: ['fly', 7, 0.14, 'wood', 90],
+  var BREAK = { flex: ['fly', 0.8, 0.005, 'plastic', 2], bistro0: ['fly', 1.5, 0.03, 'metal', 16], bistro1: ['fly', 1.5, 0.03, 'metal', 16], bistro2: ['fly', 2, 0.05, 'metal', 30], bistro3: ['fly', 2, 0.05, 'metal', 30], dock: ['fly', 7, 0.1, 'metal', 80], dockpost: ['fall', 8, 0.14, 'metal'], basket: ['fly', 2.5, 0.03, 'metal', 14], bags0: ['bags', 1.5, 0.04, 'cloth'], bags1: ['bags', 1.5, 0.07, 'cloth'], bags2: ['bags', 1.5, 0.05, 'cloth'], cone: ['fly', 1, 0.005, 'plastic', 4], news0: ['fly', 5, 0.08, 'metal', 60], news1: ['fly', 6, 0.12, 'metal', 90], news2: ['fly', 7, 0.16, 'metal', 120], mailbox: ['fly', 8, 0.18, 'metal', 110], cabinet: ['fly', 8, 0.18, 'metal', 110], hydrant: ['burst', 6, 0.16, 'metal'], guardpipe: ['fall', 5, 0.05, 'metal'], meter: ['fly', 5, 0.08, 'metal', 60], rack: ['fall', 5, 0.04, 'metal'], bike: ['fly', 2, 0.02, 'metal', 14], bench: ['fly', 7, 0.12, 'metal', 80], parkbench: ['fly', 7, 0.14, 'wood', 90],
     planter0: ['fly', 9, 0.25, 'stone', 200], planter1: ['fly', 7, 0.16, 'metal', 110], planter2: ['fly', 9, 0.25, 'stone', 200], signpole0: ['fall', 4, 0.04, 'metal'], signpole1: ['fall', 4, 0.04, 'metal'], signpole2: ['fall', 4, 0.04, 'metal'], stop: ['fall', 4, 0.04, 'metal'], shortpost: ['fall', 6, 0.08, 'metal'], lamp: ['fall', 11, 0.3, 'metal'], crook: ['fall', 13, 0.38, 'metal'], sigpost0: ['fall', 12, 0.34, 'metal'], sigpost1: ['fall', 12, 0.34, 'metal'], link: ['fall', 9, 0.28, 'glass'], cart0: ['fly', 5, 0.16, 'metal', 120], cart1: ['fly', 11, 0.4, 'metal', 420], steamstack: ['fall', 5, 0.08, 'plastic'], shelter: ['glass', 3, 0.1, 'glass'], guard: ['gone', 3, 0.03, 'metal'], guardHoop: ['gone', 3, 0.03, 'metal'] };
   var loose = [], LS = null, LN = 48, water = [];
   function looseSet() { if (LS && P.sets.loose === LS) return; var s = P.set(), i; for (i = 0; i < LN; i++) s.add('cone', 0, -50, 0, 0, 0.0001); P.put('loose', s); LS = s; for (i = 0; i < LN; i++) LS.a[i * N + 4] = 0; LS.free = 0; }

@@ -30,6 +30,9 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
   their stop in the wrong lane. Every bus reads "23 CROSSTOWN", whatever street it is on.
 - A bus stops 0.5 to 1 m from the kerb, as near as the people at its edge allow: traffic stops for anybody within 2.2 m of a car's middle line. Held up for 7 s
   on its way in, it gives the stop up and drives on. Test it on Medium too: Low has too few people to show this.
+- `js/couriers.js` (deliveries on electric bikes in the bike lanes): 2, 5 or 8 at once by quality, fewer outside mealtimes. They stop at every red light, which no
+  real one does, and nobody gets off at a door. A test that knocks a rider off must stand near: people far from the player are taken away at once.
+- Cars on Medium: level 1 has to last to 17 m (nearer than that the simpler lamps and grille show at 15 m); level 2 ends at 36 m, the shells begin at 65 and 130 m.
 - A test's own camera must be set at order 3 as well as after the cars: set at 28 or later only, the shelters, trees and lamps are missing from the picture.
 - `js/transit.js`: the subway hangs under the road on both bridges. In life it runs beside the Manhattan Bridge's middle lanes and between the
   Williamsburg Bridge's roads, but all lanes are on one level here and fill the deck. From the deck itself you hear a train and don't see it.
@@ -40,6 +43,10 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 - The ships' wakes are one flat sheet each: straight behind a ship that turns, and they don't bend with the swell.
 - The helicopter's rotor goes through trees, lamp posts and people.
 - The flanks of the plainer cars are flat, and drivers' faces are weak close up.
+- The buses carry nobody but the driver, which shows at night now that they are lit inside. People who board just go.
+- Bus lines (`js/lines.js`): about a tenth of the wide streets has no line (FDR, E End Av, Pearl St, Broome St) and says NOT IN SERVICE.
+- Traffic (`js/traffic.js`): E 96 St at the FDR (1800,-4000) still knots: a chain of pieces 1 to 2 m long. Columbus Circle, Canal St, Cooper Sq and
+  5 Av at 53 St queue for two or three rounds of the lights. A few joints still make a car cross at an angle where the data jumps over 6 m sideways.
 - The school bus is the short kind on a van's nose, not the long one. The sightseeing bus has nobody on its top deck.
 - Lettering near a door's edge is cut on the fire engine ("ENGINE 54", "CITY FIRE").
 
@@ -54,5 +61,6 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 
 `node tests/cars-check.js <kind>` (handling), and with `node tests/play.js`: `tests/smoke.js`, `tests/cars-take.js`, `tests/boats.js`,
 `tests/helis.js` (5 minutes), `tests/helis-phone.js` (needs `TOUCH=1`), `tests/edge.js`, `tests/roofs.js` (10 minutes), `tests/garage.js`,
-`tests/cans.js`, `tests/stops.js` (`PLACE=x,z`; `BARE=1` is the control in which buses break the shelters), `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
+`tests/cans.js`, `tests/couriers.js` (`ROUNDS=6`: short), `tests/stops.js` (`PLACE=x,z`; `BARE=1` is the control in which buses break the shelters), `tests/lines.js` (bus boards and the bus lane; `SHORT=1`, `HOUR=22`), `tests/joints.js` (cars don't swing round where lanes shift, 7 minutes),
+`tests/traffic-check.js x,z minutes seed` (plain node; `LOG=swing` says where cars swing), `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
 `tests/cars-cost.js` (triangles the cars cost, `Q=low`), `tests/stand.js` (every kind stands on the road in a real street: run it whenever `RP.W.ground` changes). New materials go at the end of the table in `materials.mjs` only.
