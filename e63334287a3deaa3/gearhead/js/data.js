@@ -239,12 +239,14 @@
     tires: { name: 'Tires', kind: 'perf', cost: 0.08, min: 200, max: 3, desc: '+8% grip and handling per level' }
   };
 
-  /* The old barn (js/barn.js): need: the pad that opens it, for good; first: crates of parts there on the day; every: until how many
-     have come, the hours to the next; per: income for good from every job done; seats: seat colors; at: where it stands (world.js).
+  /* The old barn (js/barn.js): need: the pad that opens it, for good (the first minutes of a second visit); first: crates of parts
+     there on the day; every: until how many have come, the hours to the next (four or five a day, so it lasts nearly two weeks and
+     leaves time for the town); per: income for good from every job done; prize: a finished car also pays this many seconds of what
+     the business earns, least at least; seats: seat colors; at: where it stands (world.js).
      WRECKS: the cars in the order they come, and their jobs: [kind, bits]. The bits of engine, bed and wheels are the parts
      wrecks.js draws for that car (and one more to start the engine), those of clear its junk and then the six sides to hose down, those of rust,
      paint (primer, then color) and shine the sides, those of dents the dents, and those of the seat its seams and then six buttons. */
-  D.BARN = { need: 'marina', first: 3, every: [[30, 3.5], [41, 10]], per: 0.01, seats: ['#8a3b22', '#f3e7cf', '#c22f3d', '#1f5f8f', '#2b2f3a', '#e8a63a'], at: [-87, -22] };
+  D.BARN = { need: 'resto', first: 3, every: [[30, 5], [41, 10]], per: 0.01, prize: 120, least: 5000, seats: ['#8a3b22', '#f3e7cf', '#c22f3d', '#1f5f8f', '#2b2f3a', '#e8a63a'], at: [-87, -22] };
   D.WRECKS = [
     { id: 'wren', jobs: [['clear', 15], ['rust', 6], ['engine', 8], ['paint', 12], ['wheels', 8]] },
     { id: 'magpie', jobs: [['clear', 16], ['dents', 8], ['rust', 6], ['engine', 9], ['paint', 12], ['bed', 7], ['wheels', 8]] },

@@ -870,7 +870,7 @@
       return left.filter(function (c) { return c.price >= CAR[s.car].price; })[0] || left[left.length - 1] || null;
     };
     function winCar(id) { S.cars.push({ uid: ++S.uidN, id: id, c: Object.assign({}, LOOKS, { paint: -1 }), gal: false, won: 1 }); S.seen[id] = 1; }
-    function winBarn(id, looks) { winCar(id); Object.assign(S.cars[S.cars.length - 1].c, looks); }
+    function winBarn(id, looks) { winCar(id); Object.assign(S.cars[S.cars.length - 1].c, looks); return earn(Math.round(Math.max(D.BARN.least, core.liveRate() * D.BARN.prize)), 'gift', 'hand'); }
     function stepCars() {
       var s = D.CAR_STEPS[S.steps]; if (!s || S.obj <= STEP[s.n] || !(S.gifts.aurora || core.distinctOwned() >= s.n)) return false;
       var c = core.stepCar(); S.steps++;
