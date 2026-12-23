@@ -80,6 +80,9 @@ if DINE:
         f, at = q; near = [j for j, c in enumerate(f.cand) if K[c[1]][0] in FOOD and c[4] != 'u' and abs(c[2] - at) < 7]
         if near: j = max(near, key=lambda j: f.cand[j][0] - abs(f.cand[j][2] - at) * 0.2); f.cand[j] = (4.0,) + tuple(f.cand[j][1:]); used['sidewalk cafes, the restaurant known'] += 1
         else: f.cand.append((3.5, 'american', at, '', 'r', None)); used['sidewalk cafes, a restaurant put behind'] += 1
+# what the lists have wrong or lack: byhand.json, [[x, z on the building line, kind, why], ...]. It goes before everything else there
+for x, z, k, why in json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/byhand.json')):
+    q = nearest(x, z, None); q[0].cand = [c for c in q[0].cand if not (abs(c[2] - q[1]) < 4 and c[4] != 'r')] + [(4.5, k, q[1], '', 'r', 1)]; used['put in by hand'] += 1
 BYNO = {(f.name, c[5]): (f, c[2]) for f in FR for c in f.cand if c[5]}
 for r in load('store.json'):
     if 'latitude' not in r: continue
