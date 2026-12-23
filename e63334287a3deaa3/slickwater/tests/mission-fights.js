@@ -1,4 +1,4 @@
-// Every mission's fights (node tests/play.js tests/mission-fights.js; M=slow-tail,law-library or M=slow-tail:3 for one step, HOW=careful,still,fight, GO=2 tries, GUN=corsa, HAND=clumsy turns half as fast, waits longer and wobbles):
+// Every mission's fights (node tests/play.js tests/mission-fights.js; M=slow-tail,law-library or M=slow-tail:3 for one step, HOW=careful,still,fight, GO=2 tries, GUN=corsa, DIFF=easy|hard, HAND=clumsy turns half as fast, waits longer and wobbles):
 // starts at each checkpoint where guards stand, wakes all of them (the worst way it can go) and plays it: 'careful' hides, looks out, fires, and hides when hurt; 'still' does nothing
 const M = (process.env.M || '').split(',').filter(Boolean), HOW = (process.env.HOW || 'still,careful').split(','), GO = +(process.env.GO || 2), GUN = process.env.GUN || 'corsa', WAIT = +(process.env.WAIT || 45);
 await ev(async ([GUN, SLOW]) => {
@@ -14,7 +14,7 @@ await ev(async ([GUN, SLOW]) => {
       return { far, n: foes().length, near: Math.round(Math.min(...foes().map(g => g.pos.distanceTo(p.pos)))), at: [p.pos.x, p.pos.y, p.pos.z].map(v => Math.round(v)), car: !!p.vehicle, stuck: W.blocked(p.pos.x, p.pos.y + 0.2, p.pos.z, 0.2, 1.4) ? 1 : 0, id: d.steps[step].id }; },
     play(how, most) {
       const p = G.player, men = foes(), o = { n: men.length, how }, t0 = G.time, c = new THREE.Vector3(); if (!men.length) return o; if (p.vehicle) RP.Vehicles.exit(p); p.hp = 100; p.armour = 0;
-      if (!p.inv[GUN]) RP.Player.give(p, GUN, 75); RP.Player.equip(p, GUN, true); p.inv[GUN].mag = RP.Player.def(p).mag; p.inv[GUN].reserve = 75; RP.settings.targeting = 'assistPartial'; RP.settings.difficulty = 'normal';
+      if (!p.inv[GUN]) RP.Player.give(p, GUN, 75); RP.Player.equip(p, GUN, true); p.inv[GUN].mag = RP.Player.def(p).mag; p.inv[GUN].reserve = 75; RP.settings.targeting = 'assistPartial'; 
       const near = () => men.filter(g => g.alive && !g.ko && !g.out).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos)); const g0 = near()[0]; o.from = Math.round(g0.pos.distanceTo(p.pos));
       men.forEach(g => { g.passive = g.calm = false; RP.AI.alertGuard(g, p.pos, false); }); let dead = null, hurt = 0, took = 0, first = null; const td = p.takeDamage; p.takeDamage = function (a, i) { if (dead != null) return; if (first == null) first = G.time - t0; took += a; if (a >= p.hp + (p.armour || 0)) { dead = G.time - t0; return; } td.call(p, a, i); };
       const eye = g => { g.actor.chest(c); return W.los(c.x, c.y + 0.2, c.z, p.pos.x, p.pos.y + 1.35, p.pos.z); }, sees = (x, y, z) => men.some(g => g.alive && !g.out && g.pos.distanceTo(p.pos) < 45 && W.los(g.pos.x, g.pos.y + 1.55, g.pos.z, x, y + 1.35, z));
@@ -34,12 +34,15 @@ await ev(async ([GUN, SLOW]) => {
         return true; });
       R.press('fire', false); R.press('aim', false); R.press('reload', false); R.move(0, 0); p.takeDamage = td; o.left = near().length; o.secs = Math.round(G.time - t0); o.dead = dead != null ? +dead.toFixed(1) : null; o.first = first != null ? +first.toFixed(1) : null; o.took = Math.round(took); o.gaveUp = men.filter(g => g.out).length; o.won = dead == null && !o.left; if (!o.won && dead == null && o.secs < most - 1) o.why = [RP.Run.why, G.over, G.paused, G.loading, !!RP.Run.cur, p === G.player, RP.sys.errors[0]].join(); return o; } };
 }, [GUN, process.env.HAND === 'clumsy']);
+await ev(d => { RP.settings.difficulty = d; }, process.env.DIFF || 'normal');
+const sum = { n: 0, dead: 0, won: 0, took: 0 };
 const all = await ev(() => { const o = []; for (const id in RP.missions.list) { const d = RP.missions.list[id]; (d.steps || []).forEach((s, i) => { if (i === 0 || s.checkpoint) o.push([id, i, s.id]); }); } return o; });
 const todo = all.filter(a => !M.length || M.includes(a[0]) || M.includes(a[0] + ':' + a[1]) || M.includes(a[0] + ':' + a[2])), bad = [];
 for (const [id, step, name] of todo) {
   const h = await ev(async ([id, step]) => { try { return await F.at(id, step); } catch (e) { return { err: String(e.stack).slice(0, 200) }; } }, [id, step]); if (h.err || !h.n) { if (process.env.V || h.err) log(`${id}:${name} ${h.err || 'nobody'}`); continue; }
   if (HOW.includes('list')) { h.moved = await ev(() => { const n = RP.AI.seated || 0; RP.AI.seated = 0; return n; }); h.buried = await ev(() => F.foes().filter(g => { const N = RP.W.nav; return g.pos.x > N.x0 + 6 && g.pos.z > N.z0 + 6 && g.pos.x < N.x0 + N.nx - 6 && g.pos.z < N.z0 + N.nz - 6; }).filter(g => RP.W.blocked(g.pos.x, g.pos.y + 0.1, g.pos.z, 0.2, 1.5)).length); if (h.buried) bad.push(id + ':' + name); log(`${id}:${name} ${JSON.stringify(h)}`); continue; }
-  for (const how of HOW) { const R = []; for (let k = 0; k < (how === 'still' ? 1 : GO); k++) { R.push(await ev(async ([id, step, how, w]) => { await F.at(id, step); return F.play(how, w); }, [id, step, how, how === 'still' ? 40 : WAIT * 2])); }
+  for (const how of HOW) { const R = []; for (let k = 0; k < (how === 'still' ? 1 : GO); k++) { R.push(await ev(async ([id, step, how, w]) => { await F.at(id, step); return F.play(how, w); }, [id, step, how, how === 'still' ? 40 : WAIT * 2])); const l = R[R.length - 1]; if (how === 'careful') { sum.n++; if (l.dead != null) sum.dead++; if (l.won) { sum.won++; sum.took += l.took; } } }
     log(`${id}:${name}`.padEnd(26), how.padEnd(8), R.map(r => how === 'still' ? `${r.n} men from ${r.from} m: first hurt ${r.first} s, down ${r.dead} s` : `${r.won ? 'WON' : r.dead != null ? 'lost' : 'time'} ${r.dead != null ? r.dead : r.secs} s, took ${r.took}, ${r.left} of ${r.n} left${r.gaveUp ? ', ' + r.gaveUp + ' gave up' : ''}${r.why ? ' [' + r.why + ']' : ''}`).join(' | ')); if (how === 'careful' && !R.some(r => r.won)) bad.push(id + ':' + name); }
 }
 if (HOW.includes('list')) ok('nobody stands inside a wall' + (bad.length ? ' (not ' + bad.join(', ') + ')' : ''), !bad.length); else ok('a careful player wins each at the ' + (GO > 1 ? 'first or second' : 'first') + ' try' + (bad.length ? ' (not ' + bad.join(', ') + ')' : ''), !bad.length);
+if (sum.n) log(`${process.env.DIFF || 'normal'}: ${sum.n} fights, won ${sum.won}, down in ${sum.dead}, no end in ${sum.n - sum.won - sum.dead}; a fight won costs ${Math.round(sum.took / Math.max(1, sum.won))} health`);
