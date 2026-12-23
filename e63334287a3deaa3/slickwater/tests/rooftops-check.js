@@ -1,0 +1,9 @@
+// The roofs (node tests/play.js tests/rooftops-check.js; Q=low W=480 H=270): many are furnished, everything stands on its roof and inside its edge, no mission's roof is touched, it costs little
+await ev(async () => { await __RP__.start('new'); if (RP.Run && RP.Run.cur) RP.Run.quit(); });
+for (const p of [[100, 2100], [1900, 4100], [420, 60], [2500, 3300]]) {
+  const r = await ev(async p => { await RP.Game.go({ x: p[0], y: 0.2, z: p[1], yaw: 0 }); for (let k = 0; k < 900 && (k < 40 || RP.Rooftops.busy); k++) { __RP__.sim(1); await new Promise(r => setTimeout(r, 12)); }
+    const o = { roofs: 0, ms: 0, worst: 0, things: 0, off: [], nan: 0, deck: 0 }, F = RP.Pool.N; for (const k in RP.Rooftops.tiles) { const q = RP.Rooftops.tiles[k], t = q.t, s = q.L.set; o.roofs += q.n; o.ms += q.ms; o.worst = Math.max(o.worst, q.worst); if (!q.done || !q.n) continue; o.deck += q.list.filter(l => l[3] === 'deck').length;
+      for (let i = 0; i < s.n; i++) { const a = s.a, w = i * F, x = a[w], y = a[w + 1], z = a[w + 2], h = t.h[Math.floor(z - t.z0) * 256 + Math.floor(x - t.x0)] / 64; o.things++; if (!isFinite(x + y + z)) o.nan++; if (Math.abs(h - y) > 0.35) o.off.push([x | 0, z | 0, +y.toFixed(1), +h.toFixed(1)]); } }
+    const m = []; RP.Sets.list.filter(s => /roof|noodle|auction/.test(s.name)).forEach(s => { for (const k in RP.Rooftops.tiles) RP.Rooftops.tiles[k].list.forEach(l => { if (Math.hypot(l[0] - s.x, l[1] - s.z) < 40) m.push([s.name, l[3]]); }); }); o.m = m; o.per = +(o.ms / Object.keys(RP.Rooftops.tiles).length).toFixed(1); o.offn = o.off.length; o.off = o.off.slice(0, 6); return o; }, p);
+  log(p.join(), JSON.stringify(r)); ok(p.join() + ': furnished', r.roofs > 100 && r.things > 200 && r.nan === 0); ok(p.join() + ': on their roofs', r.offn < r.things * 0.005); ok(p.join() + ': missions left alone', r.m.length === 0); ok(p.join() + ': cheap', r.per < 12);
+}

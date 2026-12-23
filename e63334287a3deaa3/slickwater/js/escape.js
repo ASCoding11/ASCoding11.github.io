@@ -7,6 +7,9 @@
  *   RP.Escape.step(p, dt)  the state 'ladder', called by player.js; RP.Escape.pose(p, a) puts hands and feet on the rungs
  * Where they stand is read from what the city drew (RP.Pool.near), so a change of the fronts needs no change here unless the shape of
  * the model changes: width 3.9, depth 1.05, 3.2 from floor to floor, all stairs rising the same way (J.escape in fronts.js).
+ *   RP.Escape.put({ x, z, yaw, w, Y: [floors from the bottom up], v: 1 })   one that a house of your own draws (landmarks): x, z its middle on
+ *                          the wall, yaw the way out of the wall, w its width. It must have the shape of J.escape at the scale w / 3.9: flights that
+ *                          all rise toward its right end (+x), a hole above each, the drop ladder at the left, the roof ladder at the right
  * The boxes are marked live: guards don't plan ways or take cover on them.
  */
 (function () {
@@ -15,6 +18,8 @@
   var ids = null, wait = 0, seen = {}, _v = new T.Vector3(), _p = new T.Vector3();
 
   // ------------------------------------------------------------------ finding them
+  var own = {};
+  E.put = function (o) { var s = o.w / 3.9, v = o.v || 1, n = o.Y.length; own[o.x.toFixed(1) + ',' + o.z.toFixed(1)] = o.Y.map(function (y, i) { return { q: i === n - 1 ? 1 : i ? 0 : 2, x: o.x, y: y, z: o.z, yaw: o.yaw, s: s, v: v, c: o.c || 2105376 }; }); };
   function scan(x, z) {
     var P = RP.Pool, k; if (!P || !P.near || !P.id) return; if (!ids) { ids = [P.id.fe0, P.id.fe1, P.id.fe2, P.id.cor0, P.id.cor1]; if (ids[0] == null) { ids = null; return; } }
     var by = {}, cor = [];
@@ -22,6 +27,7 @@
       var n = s.a.length / s.n, w = i * n, a = s.a, q = ids.indexOf(a[w + 7]); if (q < 0) return; if (q > 2) { cor.push(a[w], a[w + 1], a[w + 2]); return; }
       k = a[w].toFixed(1) + ',' + a[w + 2].toFixed(1); (by[k] = by[k] || []).push({ q: q, x: a[w], y: a[w + 1], z: a[w + 2], yaw: a[w + 3], s: a[w + 4], v: a[w + 5], c: a[w + 6] });
     });
+    for (k in own) if (Math.hypot(own[k][0].x - x, own[k][0].z - z) < NEAR) by[k] = own[k].slice();
     for (k in by) if (!seen[k]) build(k, by[k].sort(function (a, b) { return a.y - b.y; }), cor);
     for (k in seen) { var e = seen[k]; if (Math.hypot(e.x - x, e.z - z) > FAR && !(RP.G.player && RP.G.player.lad && RP.G.player.lad.e === e)) drop(e); }
   }
@@ -127,6 +133,20 @@
       b[m[2]].getWorldPosition(_o); if (hand) { _o.x += -X.x * m[4] * 0.4 + N.x * 0.25; _o.z += -X.z * m[4] * 0.4 + N.z * 0.25; _o.y -= 0.5; } else { _o.x += -X.x * m[4] * 0.35 - N.x * 0.8; _o.z += -X.z * m[4] * 0.35 - N.z * 0.8; _o.y += 0.1; }
       RP.Chars.ikPole(b[m[2]], b[m[1]], b[m[0]], _t, _o, w);
     }
+  };
+
+  // ------------------------------------------------------------------ a shop's awning under a fall
+  // Called by player.js while falling fast: y0 the height a step ago. The cloth takes the fall and throws you off toward the street
+  E.cloth = function (p, y0) {
+    var S = RP.Shops && RP.Shops.sets, k, i; for (k in S) {
+      var t = S[k], a = t.signs; if (!a || Math.abs(t.x - p.pos.x) > 140 || Math.abs(t.z - p.pos.z) > 140) continue;
+      for (i = 0; i < a.length; i += 20) {
+        if (a[i + 7] < 1.5) continue; var dx = p.pos.x - a[i], dz = p.pos.z - a[i + 2]; if (Math.abs(dx) + Math.abs(dz) > 14) continue;
+        var s = Math.sin(a[i + 3]), c = Math.cos(a[i + 3]), o = dx * s + dz * c; if (o < -0.1 || o > a[i + 6] + 0.15 || Math.abs(dx * c - dz * s) > a[i + 4] / 2 + 0.1) continue;
+        var top = a[i + 1] + M.lerp(a[i + 5], 0.22, M.clamp(o / a[i + 6], 0, 1)); if (y0 < top - 0.05 || p.pos.y > top) continue;
+        p.pos.y = top; p.vel.set(s * 2.6, 1.5, c * 2.6); p.fallStart = top; RP.Audio.thud(p.pos, 0.8); RP.Audio.step('cloth', p.pos, 2); RP.Cam.shake(0.25); p.actor.move('jump', { w: 0.8 }); return true;
+      }
+    } return false;
   };
 
   // ------------------------------------------------------------------ the system
