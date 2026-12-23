@@ -1,6 +1,6 @@
 # Thunderwake: design
 
-A 3D story action game in five chapters, about 90 minutes. Two brothers inherit one hammer. The bigger one throws it too far.
+A 3D story action game in five chapters. (Meant to be about 90 minutes; as built it is nearer 40.) Two brothers inherit one hammer. The bigger one throws it too far.
 
 **Where it comes from.** The Norse poems and the Prose Edda, read in old public translations and told again in our own
 words. Nothing here is taken from the comics, the films or other games: not their armour, winged helmet, red cape, square

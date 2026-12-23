@@ -1,20 +1,19 @@
 # Playing Thunderwake by itself
 
 There is no graphics card, screen or loudspeaker in a cloud session, so the game is played by scripts and looked at in
-pictures. What these can tell: whether it runs, whether a chapter can be finished, how hard it is, draw calls and
-triangles, and what it looks like. What they cannot: frame rate on a real laptop, how it feels in the hands, how it sounds.
+pictures. What these can tell: whether it runs, whether a chapter can be finished, how hard it is for a simple player, draw calls and
+triangles, script time, and what it looks like. What they cannot: frame rate on a real laptop, how it feels in the hands, how it sounds.
+Serve the repo first: `python3 -m http.server 8000` from its root.
 
 * `play.js` opens the real page and steps the game by hand. Its header says how to use it.
-* `bot.js` a test player that walks: `Bot.go(x, z)`, `Bot.pilot = 1` uses whatever has to be used next, `Bot.skip = 1`
-  skips scenes, and it plays the building jobs. Load it first with `{do: <the file's text>}`.
-* `war.js` fists for it: `Bot.war = 1` fights whoever is near, `Bot.march = 1` walks to the goal marker. `Bot.ev` is a log.
-* `sheet.py <prefix> <columns> <width> <names…>` puts pictures side by side on one sheet (`<prefix>-sheet.png`).
-
-```js
-// steps.js: chapter 2 from the start, a line of numbers every 6 seconds
-const fs = require('fs'), src = f => fs.readFileSync(__dirname + '/' + f, 'utf8'), l = [{do: src('bot.js')}, {do: src('war.js')}, {do: 'Bot.skip=1;Bot.war=1;Bot.march=1;0'}];
-for (let i = 0; i < 20; i++) l.push({t: 6}, {get: '[TW.G.time, TW.G.player.hp, TW.Hud.goalText]'}); module.exports = l;
-```
+* `bot.js` a test player that walks, fights, rows, sneaks, drives, catches, and skips scenes (`Bot.skip = 0` watches them).
+* `through.js` plays a chapter with it: `MAX=600 node tests/play.js "q=low&ch=1" /tmp/a 640 360 tests/through.js`
+  (add `&cp=2` to begin at a save point; several at once is the quick way to play a whole chapter).
+* `spanish.js` the same in Spanish, and lists any words on the screen that have none.
+* `hammer.js` the hammer in numbers, in the practice yard. Every line should begin with `ok`.
+* `live.js` the page as a player gets it, with real keys, mouse and taps, saves, and the script time of a step.
+* `sheet.py <prefix> <columns> <width> <names...>` puts pictures side by side (`<prefix>-sheet.png`).
 
 A picture that is one flat colour, exactly the page's background, was taken before the canvas was shown: a fault of the
-test under load, not of the game. Take it again.
+test under load, not of the game. Take it again. A new part of a chapter that the bot cannot do needs a line in `bot.js`
+(`L.rally`, `L.maw`, `L.wants`, `L.still` are how a level tells it what is going on).

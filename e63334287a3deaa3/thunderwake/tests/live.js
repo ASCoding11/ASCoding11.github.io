@@ -16,6 +16,7 @@ const { chromium } = require('playwright'), out = process.argv[2], U = `http://1
   })(), (async () => { // saves
     const p = await open({ viewport: { width: 480, height: 270 } }); await wait(p, "document.querySelector('.ttl button')"); await st(p, "TW.save.ch=3;TW.save.cpc=3;TW.save.cp=2;TW.save.done[1]={t:100};TW.writeSave();0"); await p.reload(); await wait(p, "document.querySelector('.ttl button')"); await p.waitForTimeout(500); await p.click('button:has-text("Continue")'); say('Continue opens chapter 3 at its save point', await wait(p, "TW.G.running&&TW.G.level&&TW.G.level.id===3&&TW.Menu.cp===2"), await st(p, "TW.Hud.goalText")); say('no errors', !p.errs.length, p.errs.join(' | '));
   })()]);
+  for (const c of b.contexts()) await c.close();
   // script time of one step and of filling one frame's list of things to draw, without the drawing itself (that is the graphics card's)
   for (const [ch, cp] of [[1, 1], [1, 2], [2, 3], [3, 3], [4, 1], [5, 1]]) {
     const p = await open({ viewport: { width: 640, height: 360 } }, `?test&q=medium&ch=${ch}&cp=${cp}`); await wait(p, "TW.G.running", 90000); const r = await st(p, "(()=>{const d=TW.R.draw;TW.R.draw=function(){TW.emit('drawn',1/60)};for(let i=0;i<900;i++){TW.In.update(1/60);TW.Main.tick(1/60)}const l=[];for(let i=0;i<300;i++){const t=performance.now();TW.In.update(1/60);TW.Main.tick(1/60);l.push(performance.now()-t)}TW.R.draw=d;l.sort((a,b)=>a-b);return [l[150].toFixed(2),l[285].toFixed(2),TW.G.actors.length]})()");
