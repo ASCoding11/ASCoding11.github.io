@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.167', title: 'Slipstream: Grand Prix weekends, a championship and pit stops', kind: 'feature',
+     cover: 'Championship mode added!', tags: ['Slipstream'], items: [
+      'Grand Prix weekend: two qualifying laps on an empty track set your place on the grid, then you race for the win.',
+      'Championship: 5, 10 or all 26 circuits, points for the top ten, driver and team tables, and a champion at the end. It saves after every race.',
+      'Races of 10 laps or more bring soft, medium and hard tyres that wear out, and one pit stop in a real pit lane. Bots have their own plans.',
+      'Move before the lights go out and it costs you 5 seconds. Blue and yellow flags warn you about faster and slower cars.',
+      'New driving help: a racing line that turns red where to brake, brake help and steering help. Find the switches in the menu and on the pause screen.']},
     {date: '2026-12-22', version: '2.166', title: 'Boostball: training, a season and a tutorial', kind: 'feature',
      cover: 'Training and seasons!', tags: ['Boostball'], items: [
       'Training: 60 shots across striker, goalkeeper, aerial and wall drills, on three levels. Every try is fired the same way, reset is instant and your best score is kept.',
