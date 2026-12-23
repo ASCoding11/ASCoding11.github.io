@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slipstream: a tidier screen on sideways phones": "Slipstream: una pantalla más ordenada con el móvil de lado",
+    "Slipstream": "Slipstream",
+    "The big qualifying and jump start messages no longer sit behind the panels, and the dash no longer covers the timing tower on smaller phones.": "Los mensajes grandes de clasificación y salida adelantada ya no quedan detrás de los paneles, y el tablero ya no tapa la torre de tiempos en los móviles más pequeños.",
     "Putt Putt: a clearer menu on sideways phones": "Putt Putt: un menú más claro con el móvil de lado",
     "Putt Putt": "Putt Putt",
     "Play, Daily hole, Pass and play and Quick match all fit on the first screen, and the Ranked switch no longer sits on top of Play.": "Jugar, Hoyo del día, Pasar y jugar y Partida rápida caben en la primera pantalla, y el selector de clasificatoria ya no tapa el botón de jugar.",
