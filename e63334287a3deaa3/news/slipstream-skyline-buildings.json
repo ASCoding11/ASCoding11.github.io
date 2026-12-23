@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Slipstream: buildings are back on the city circuits",
+  "tags": ["Slipstream"],
+  "items": [
+    "The skyline stands round the 12 city circuits again, Monaco, Singapore and Las Vegas among them: a bug had left the buildings out since November.",
+    "Looks only: the tracks, the driving and your lap times are the same."
+  ],
+  "es": {
+    "Slipstream: buildings are back on the city circuits": "Slipstream: vuelven los edificios a los circuitos de ciudad",
+    "Slipstream": "Slipstream",
+    "The skyline stands round the 12 city circuits again, Monaco, Singapore and Las Vegas among them: a bug had left the buildings out since November.": "Los edificios vuelven a rodear los 12 circuitos de ciudad, entre ellos Mónaco, Singapur y Las Vegas: un error los había dejado fuera desde noviembre.",
+    "Looks only: the tracks, the driving and your lap times are the same.": "Solo cambia el aspecto: los circuitos, la conducción y tus tiempos de vuelta siguen igual."
+  }
+}

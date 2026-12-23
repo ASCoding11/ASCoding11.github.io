@@ -1473,7 +1473,8 @@ function buildWorld(ti){
     let c=0;const waterZ=mxz+150;
     for(let t=0;t<n*5&&c<n;t++){const x=lerp(area[0],area[1],rng()),z=lerp(area[2],Math.min(area[3],waterZ-40),rng());if(!far(x,z,WALL+22)||nearStands(x,z))continue;
       const w=14+rng()*26,d=14+rng()*26,h=10+rng()*rng()*90;
-      if(!far(x,z,WALL+6+Math.hypot(w,d)/2))continue;   // the whole footprint, corners included, stays behind the barriermm.compose(ps.set(x,0,z),q.setFromAxisAngle(new THREE.Vector3(0,1,0),rng()*.3),sc.set(w,h,d));bld.setMatrixAt(c,mm);
+      if(!far(x,z,WALL+6+Math.hypot(w,d)/2))continue;   // the whole footprint, corners included, stays behind the barrier
+      mm.compose(ps.set(x,0,z),q.setFromAxisAngle(new THREE.Vector3(0,1,0),rng()*.3),sc.set(w,h,d));bld.setMatrixAt(c,mm);
       if(D.night)col.setHSL(.6+rng()*.1,.25,.12+rng()*.1);else col.setHSL(.55+rng()*.12,.14+rng()*.2,.4+rng()*.3).convertSRGBToLinear();bld.setColorAt(c,col);c++}
     bld.count=c;g.add(bld);
     const water=new THREE.Mesh(new THREE.PlaneGeometry(gw,2400),new THREE.MeshLambertMaterial({color:0x2c6f9a}));water.rotation.x=-Math.PI/2;water.position.set(cx,.03,waterZ+1200);g.add(water);
