@@ -155,6 +155,8 @@
     p.fireCd = Math.max(-0.5, p.fireCd - dt); p.dodgeCd = Math.max(0, p.dodgeCd - dt); p.rollCd = Math.max(0, p.rollCd - dt);
     p.counterT = Math.max(0, p.counterT - dt); p.comboT = Math.max(0, p.comboT - dt); p.guardT = Math.max(0, p.guardT - dt);
     p.suppressT = Math.max(0, (p.suppressT || 0) - dt * 0.8);
+    // sprintNew: a sprint asked for since the last reload began; holding on to an older one is not asking again (nor is a thumb trembling on the ring's edge)
+    if (I.down('sprint')) { if (I.pressed('sprint') && (I.lastDevice !== 'touch' || p.sprintOff > 0.25)) p.sprintNew = true; p.sprintOff = 0; } else { p.sprintNew = false; p.sprintOff = Math.min(9, (p.sprintOff == null ? 9 : p.sprintOff) + dt); }
     var d = def(p), busy = p.state !== 'move' && p.state !== 'cover' && p.state !== 'air';
     // ---- toggles
     if (I.pressed('stealth') && (p.state === 'move' || p.state === 'cover')) { p.stealth = !p.stealth; RP.emit('stealth', p.stealth); }
@@ -250,9 +252,10 @@
     if (p.dash) { if (dash(p, wish, mag, dt)) { if (p.state !== 'move') return; mag = 1; } }
     var strafe = p.aiming || p.hipT > 0 || (d.melee && p.guardT > 0 && p.lockT);
     // sprint: stamina, not while aiming or reloading heavy, not in stealth (stealth + sprint = stealth jog)
+    // (sprinting and reloading use the same hands: whichever was asked for last goes first. A reload begun during a sprint slows it to a jog)
     var wantSprint = (p.dash || I.down('sprint')) && mag > 0.3 && !p.aiming && p.stamina > 0.02 && !p.melee;
-    if (wantSprint && p.reload) p.reload = null;   // sprinting cancels a reload (start it again after)
-    p.sprinting = wantSprint && !p.stealth;
+    if (wantSprint && !p.stealth && p.reload && p.sprintNew) stopReload(p);
+    p.sprinting = wantSprint && !p.stealth && !p.reload;
     if (p.sprinting) p.stamina = Math.max(0, p.stamina - dt / TU.stamina * (1 + heavy(p) * 0.1));
     else p.stamina = Math.min(1, p.stamina + dt / TU.stamina * TU.staminaRegen);
     var target;
@@ -807,11 +810,12 @@
     // R with a full magazine (or nothing to load): melee with the gun
     if (I.pressed('melee') || (I.pressed('reload') && (inv.mag >= d.mag || inv.reserve <= 0))) { if (p.state === 'move') startMelee(p, true); return; }
     if (I.pressed('reload') && inv.mag < d.mag && inv.reserve > 0) startReload(p);
+    if (p.reloadDue && !p.sprinting) { if (p.reloadDue === p.cur && inv.mag === 0) startReload(p); p.reloadDue = null; }
     // reloading
     if (p.reload) {
       stepReload(p, dt);
       // shell-by-shell and single loads can be interrupted by firing
-      if (p.reload && I.pressed('fire') && (p.reload.type === 'shell') && inv.mag > 0) { p.reload = null; p.actor.endMove('shellLoad'); }
+      if (p.reload && I.pressed('fire') && (p.reload.type === 'shell') && inv.mag > 0) stopReload(p);
       else if (p.reload) return;
     }
     if (p.sprinting && I.down('fire')) { p.sprinting = false; }
@@ -893,15 +897,17 @@
     p.actor.playUpper(p.aiming && /pistol/.test(d.cat) ? 'firePistol' : d.oneHand ? 'firePistol' : (p.stealth ? 'fireCrouch' : 'fire'), { fade: 0.03, speed: 1.4 });
     if (d.pump) { RP.after(0.2, function () { RP.Audio.mech('pump', p.pos); if (p.cur === d.id) casing(p, d, p.pos); }); p.fireCd = Math.max(p.fireCd, d.pump); }
     if (d.bolt) { RP.after(0.3, function () { RP.Audio.mech('bolt', p.pos); }); RP.after(0.55, function () { if (p.cur === d.id) casing(p, d, p.pos); }); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
-    if (inv.mag === 0 && inv.reserve > 0) RP.after(d.pellets ? 0.45 : 0.25, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
+    if (inv.mag === 0 && inv.reserve > 0) RP.after(d.pellets ? 0.45 : 0.25, function () { if (p.cur !== d.id || p.reload || p.swap || !p.alive) return; if (p.sprinting) p.reloadDue = p.cur; else startReload(p); });
     RP.emit('shot', p); crime(p, d.taser || d.suppressed ? 'muffled' : 'shot', res && res.ent, d.taser ? 9 : d.suppressed ? 18 : 80);
   }
   // an empty case out of the port, to the right and up
   var _ej = new T.Vector3(), _er = new T.Vector3();
   function casing(p, d, at, drop) { var g = p.model, e = g && g.userData.eject; if (e) e.getWorldPosition(_ej); else _ej.copy(at); _er.set(-Math.cos(p.yaw), 0, Math.sin(p.yaw)); RP.FX.shell(_ej, _er, d.shell || 0, drop ? 0.12 : d.pump ? 0.8 : 1); }
   // reload: per type. Events are fractions of the reload time.
+  // give up a reload half way: what is in stays in; an empty gun goes on with it as soon as the sprint is over
+  function stopReload(p) { p.reload = null; p.actor.endMove('shellLoad'); if (p.inv[p.cur].mag === 0) p.reloadDue = p.cur; }
   function startReload(p) {
-    var d = def(p), inv = p.inv[p.cur]; if (!d.mag || inv.mag >= d.mag || inv.reserve <= 0 || p.reload) return;
+    var d = def(p), inv = p.inv[p.cur]; if (!d.mag || inv.mag >= d.mag || inv.reserve <= 0 || p.reload) return; p.sprintNew = false; p.reloadDue = null;
     var r = p.reload = { type: d.rtype, t: 0, dur: d.reload, ev: 0, in: false, empty: inv.mag === 0 };
     if (r.type === 'mag' && inv.mag > 0) r.dur *= 0.86;   // one still in the chamber: no need to work the slide
     if (r.type === 'shell') { r.per = d.reload; p.actor.move('shellLoad', { speed: 0.48 / r.per }); }

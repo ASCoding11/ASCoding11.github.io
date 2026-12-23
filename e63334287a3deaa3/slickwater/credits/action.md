@@ -29,7 +29,7 @@ Read from the code of all three; pictures only of our own hits (before and after
 | Sound | made in code; late by distance, one tail a burst | made in code from layers, late by distance, dulled by it | recordings, late by distance, tail by street, park or room | here |
 | Reload | by timer, one length | staged by hand, longer when empty | staged, shorter with a round in, counts once the magazine is in | Frontline for the hands, here for the rules |
 | Hit reaction | flinch, stagger, thrown | by the part struck, with its own fall | flinch by direction, stagger, limp, gun shot from the hand | Frontline for the fall |
-| Aim help | whole set | little | 00X's | 00X and here |
+| Aim help | never holds you: looking away from somebody is as free as with the help off | little | 00X's newer set, plus a thumb's snap on Fire and a flick on after somebody falls | 00X and here |
 
 **What Agent 00X should take:** (1) a bug: `js/fx.js`, `F.impact`, `ny = h.ny || 1` turns an upright wall's 0 into 1, so everything a wall throws off flies up it: `h.ny == null ? 1 : h.ny`; (2) recoil with a path (`WP.path`, `js/weapons.js`) in place of the sine; (3) `C.jolt` in place of `C.shake` at each shot, and `C.aimRay` from the look, not the drawn camera, so shake stops moving rounds; (4) the layered hits (`flash`, `jet`, `hang` in `js/fx.js`); (5) one tracer in three; (6) breath in the scope (`breathe`, `js/camera.js`); (7) marks by surface and panes that fall out (`js/scars.js`); (8) a shorter reload with a round still in.
 **What WWII: Frontline should take:** (1) a reload counts only at its very end (`js/weapon.js`, `t >= rDur`): count it when the magazine is in, so one broken off after that keeps it (ours: `r.in`); (2) the tail of a shot by where you stand (street, open, room), not only the outdoor one; (3) panes that crack and then fall out.
@@ -120,3 +120,21 @@ The fire escapes the city draws are now real: Space or E at the foot of the drop
 - A car's roof or a low wall between the camera and your chest lifts the view up to 0.85 m (not while aiming or in cover).
 - With your back to a wall the camera comes in over your shoulder and you leave the picture.
 - Test: `tests/tight-check.js` draws every view with you and without, and counts the pixels that are you.
+
+## Against Agent 00X once more (December 2026)
+
+Agent 00X had moved on since its aiming was taken over. Only two differences were left where its code is better. The third is animation and waits for the new skills; nothing was made up to fill the list.
+
+| | Before, here | Agent 00X | Now, here |
+|---|---|---|---|
+| Aim help | looking away from somebody 6 to 18 m off turned the view only 10 to 76% as far as your hand asked; with the hand still, the view crept 1.3 to 1.6 degrees a second toward them | any look of your own is left alone (`AA`, `toward`, `_aaLeft`, `aimAt` with a cap) | mouse and pad: 100% at every distance and speed; thumb: 91 to 95%, a very slow creep 40 to 53%; 0 degrees at rest |
+| Rounds that bend | to somebody 0.6 m from the crosshair at 12 m, with a mouse | in metres from the body's middle line: 0.32 mouse, 0.45 pad, 0.5 thumb | 0.32, 0.45, and 0.7 for a thumb (0.95 from the hip) |
+| Reload and sprint | holding Sprint threw every reload away; an empty gun stayed empty after a run | the last one asked for wins: a reload slows a run to a jog, a new press of Sprint breaks it off, an empty gun carries on after the run (`sprintNew`, `reloadDue`, `stopReload`) | the same |
+| Pistol carried ready | arm hangs | both hands at the chest (`readyPistol`) | not taken: it is motion, and belongs to People |
+
+**The other way:** Agent 00X still lacks two things of ours that sit on top of its aim help. By touch, pressing Fire close to somebody brings the sights onto them for 0.12 s (`C.snapT`); and for 0.75 s after somebody falls a quick look to one side goes on to the next (`C.flickT`).
+
+- Test: `tests/aim-check.js` (`V=1` prints every movement), after Agent 00X's own. The old `camera.js` fails four of its lines.
+- **Its touch help does not survive a real thumb, and Agent 00X should look at that.** Taken over as it was, a thumb that shakes and sees things 0.3 s late (`tests/thumb-check.js`) put about 16% of its aimed rounds on somebody, against 79% before, and won one fight of four in 20 s. Every tremble counted as "moving off", which shuts the help out for 0.6 s; Agent 00X's own check only moves cleanly. Here a thumb has moved off only when it has pulled 0.045 rad away within about a quarter of a second, counted from its last move toward the target (`leaving`, `_net` in `js/camera.js`). Eight fights each: aimed 60% on target and all won (the old, sticky help 71%, all won); from the hip 39% and six won (old 44%, six won).
+
+**A push through a wall** (`js/world.js`, `W.move`): when something solid loaded in on top of you, you were pushed out by its shortest side, even if that was the house wall behind it. Now by the nearest side with room to stand.
