@@ -150,8 +150,9 @@
   } catch (e) {}
   document.addEventListener('backroom:lang', words);
 
-  function part(k) { if (!up) return; k = Math.max(0, Math.min(1, k)); if (k <= frac) return; frac = k; moved(); draw(); }
-  function step(t) { if (!up) return; at++; frac = 0; if (t) C.now = t; broke = ''; moved(); draw(); }
+  function part(k) { if (!up || bad()) return; k = Math.max(0, Math.min(1, k)); if (k <= frac) return; frac = k; moved(); draw(); }
+  function bad() { return !!el && el.classList.contains('bad'); }      // (it has said the start failed: only done() takes that back)
+  function step(t) { if (!up || bad()) return; at++; frac = 0; if (t) C.now = t; broke = ''; moved(); draw(); }
   function lift() { if (!up) return; up = false; waiting = null; clearInterval(timer); var e = el; el = null; e.classList.add('off'); setTimeout(function () { e.remove(); }, 320); }
   // the game is drawing behind the screen: wait for three frames in a row that come quickly, or four tenths of a second
   function smooth(then) {
