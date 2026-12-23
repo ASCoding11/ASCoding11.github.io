@@ -454,8 +454,8 @@
     this.aimP = 0; this.aimY = 0; this.aimPT = 0; this.aimYT = 0; this.aimW = 1;
     this.fulls = []; this.moves = []; this.held = null; this.lhW = 0; this.lhWant = null;
     this._upperName = null; this._upFade = 0.2;
-    this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
-    this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
+    this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, pRdy: 0, reload: 0, blind: 0, hand: 1 };
+    this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, pRdy: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
     this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
     this.visibleFlag = true; this.rag = null;
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
@@ -805,12 +805,12 @@
     // ---- what the hands do with the weapon
     var held = this.held, gun = held && !held.userData.oneHandMelee, pistol = !!(gun && held.userData.oneHand), up = this._upperName || '', md = this._mode;
     this._pistol = pistol;
-    var want = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 0 };
+    var want = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, pRdy: 0, reload: 0, blind: 0, hand: 0 };
     var ru = this.reloadU == null ? -1 : this.reloadU;
     if (!gun || this.dead) want.hand = 1;
     else if (ru >= 0) want.reload = 1;
     else if (this.moveOf('blindFire')) want.blind = 1;
-    else if (pistol) { if (/aim|fire|Cover/i.test(up)) want.pAim = 1; else if (/^hold/.test(up)) want.pLow = 1; else want.hand = 1; }
+    else if (pistol) { if (/aim|fire|Cover/i.test(up)) want.pAim = 1; else if (up === 'readyPistol') want.pRdy = 1; else if (/^hold/.test(up)) want.pLow = 1; else want.hand = 1; }
     else { if (/aim|fire|Cover/i.test(up)) want.shoulder = 1; else if (up === 'holdRifle' || up === 'holdPistol') want.low = 1; else if (up === 'sprintRifle') want.port = 1; else want.hand = 1; }
     var rate = 1 / Math.max(0.06, this._upFade || 0.2);
     for (k in md) md[k] = snap ? want[k] : M.approach(md[k], want[k], k === 'reload' ? 6 : rate, dt);
@@ -897,7 +897,7 @@
     L.length = n;
     // (the free right hand of the player; a guard with his gun held low only looks about)
     var list = this.isPlayer ? (this.held ? HABITS.guard : HABITS.player) : this.def.civ ? null : HABITS.guard, at = this._upperName;
-    if (!list || s > 0.05 || this._cw > 0.05 || this._rw > 0.05 || this._sw > 0.05 || this._F > 0 || this.moves.length || this.dead || (at && at !== 'holdRifle')) {
+    if (!list || s > 0.05 || this._cw > 0.05 || this._rw > 0.05 || this._sw > 0.05 || this._F > 0 || this.moves.length || this.dead || (at && at !== 'holdRifle' && at !== 'readyPistol')) {
       this._still = 0; for (i = 0; i < L.length; i++) if (L[i].once) L[i].to = 0;
       return;
     }
@@ -1212,26 +1212,29 @@
   // The weapon in the right hand: its frame (X its left, Y up, Z the barrel, origin at the grip) in the hand bone's
   // own frame, from the shape of the hand: along it (the wrist to the middle knuckle), the knuckle line (pinky to
   // index) and the palm. A pistol grip lies along the knuckle line inside the curled fingers, the barrel along the
-  // hand tipped 18 degrees toward the thumb (a pistol's grip angle; 22 for a rifle's); a bat, bar or knife handle
+  // hand tipped 6 degrees toward the thumb for a pistol (22 for a rifle), and the pistol 3 cm further up the hand, its
+  // slide clear above the knuckles: with the wrist bent down 18 degrees and the gun low in the fist, the jacket cuff was
+  // taller than the slide and the gun couldn't be seen from behind at all. A bat, bar or knife handle
   // runs through the fist and out past the thumb, angled a little toward the fingers. Worked out once per body.
   var GRIPS = {};
   function grips(kind) {
     if (GRIPS[kind]) return GRIPS[kind];
     var g = palmOf(kind, 'r'), fd = g.fd, kn = g.kn, palm = g.palm, len = g.len;
     var centre = fd.clone().multiplyScalar(len * GRIP_AT[0]).addScaledVector(palm, GRIP_AT[1]).addScaledVector(kn, GRIP_AT[2]);
-    function frame(z, y) {
+    var high = centre.clone().addScaledVector(kn, PISTOL_UP);
+    function frame(z, y, p) {
       var x = new T.Vector3().crossVectors(y, z).normalize(), yy = new T.Vector3().crossVectors(z, x).normalize();
       var q = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, yy, z));
-      return { q: q, qi: q.clone().invert(), p: centre.clone() };
+      return { q: q, qi: q.clone().invert(), p: (p || centre).clone() };
     }
     function tilt(a, from, to) { return from.clone().multiplyScalar(Math.cos(a)).addScaledVector(to, Math.sin(a)); }
     return (GRIPS[kind] = {
-      pistol: frame(tilt(GRIP_RAKE[0] * D, fd, kn), tilt(GRIP_RAKE[0] * D, kn, fd.clone().negate())),
+      pistol: frame(tilt(GRIP_RAKE[0] * D, fd, kn), tilt(GRIP_RAKE[0] * D, kn, fd.clone().negate()), high),
       long: frame(tilt(GRIP_RAKE[1] * D, fd, kn), tilt(GRIP_RAKE[1] * D, kn, fd.clone().negate())),
       melee: frame(tilt(GRIP_RAKE[2] * D, kn, fd), tilt(GRIP_RAKE[2] * D, fd, kn.clone().negate()))
     });
   }
-  var GRIP_AT = [0.8, 0.03, -0.01], GRIP_RAKE = [18, 22, 30];
+  var GRIP_AT = [0.8, 0.03, -0.01], GRIP_RAKE = [6, 22, 30], PISTOL_UP = 0.032;
   C._grips = function () { GRIPS = {}; };   // (tuning: GRIP_AT / GRIP_RAKE edited from the console take effect after this)
   C.GRIP_AT = GRIP_AT; C.GRIP_RAKE = GRIP_RAKE;
   function gripOf(a) { var g = grips(a.body), h = a.held; return !h ? g.long : h.userData.oneHandMelee ? g.melee : h.userData.oneHand ? g.pistol : g.long; }
@@ -1251,10 +1254,10 @@
   AP._gunMode = function (k) {
     var hs = this.hs, rq = this.root.quaternion, S = _Sr, f = _af, wr = _ar, wu = _au, kk = this._kick, pistol = this._pistol;
     switch (k) {
-      case 'shoulder':   // the butt in the pocket of the shoulder, the elbow down and out
-        _mp.copy(S).addScaledVector(f, buttOf(this.held) + (0.05 - 0.035 * kk) * hs).addScaledVector(wu, (0.025 + 0.012 * kk) * hs).addScaledVector(wr, -0.05 * hs);
+      case 'shoulder':   // the butt in the pocket of the shoulder, the elbow down (out to the side it hid the gun from behind)
+        _mp.copy(S).addScaledVector(f, buttOf(this.held) + (0.05 - 0.035 * kk) * hs).addScaledVector(wu, (0.05 + 0.012 * kk) * hs).addScaledVector(wr, -0.02 * hs);
         gunQ(_mq, _v.copy(f).addScaledVector(wu, 0.1 * kk), wu);
-        _me.copy(S).addScaledVector(wr, 0.4).addScaledVector(UP, -0.6).addScaledVector(f, 0.05);
+        _me.copy(S).addScaledVector(wr, 0.12).addScaledVector(UP, -0.8).addScaledVector(f, 0.05);
         break;
       case 'low':        // low ready: the butt still near the shoulder, the muzzle down and to the left
         _mp.copy(S).add(rv(rq, 0.05 * hs, -0.28 * hs, 0.18 * hs, _v));
@@ -1267,15 +1270,22 @@
         gunQ(_mq, rv(rq, 0.55, 0.5, 0.45, _v), rv(rq, 0, 0, 1, _v2));
         _me.copy(S).add(rv(rq, -0.35, -0.8, -0.2, _v));
         break;
-      case 'pAim':       // both arms out, the sights just under the eyes, a hand's breadth right of the face
-        _mp.copy(S).addScaledVector(f, (0.43 - 0.05 * kk) * hs).addScaledVector(wu, (0.12 + 0.02 * kk) * hs).addScaledVector(wr, -0.09 * hs);
+      case 'pAim':       // both arms out at the target, elbows a little bent and down, the sights at eye height just right of the face
+        _mp.copy(S).addScaledVector(f, (0.58 - 0.06 * kk) * hs).addScaledVector(wu, (0.11 + 0.025 * kk) * hs).addScaledVector(wr, -0.11 * hs);
         gunQ(_mq, _v.copy(f).addScaledVector(wu, 0.16 * kk), wu);
-        _me.copy(S).addScaledVector(wr, 0.35).addScaledVector(UP, -0.7);
+        _me.copy(S).addScaledVector(wr, 0.3).addScaledVector(UP, -0.8);
         break;
-      case 'pLow':       // both hands in front of the belt, muzzle down
-        _mp.copy(S).add(rv(rq, 0.12 * hs, -0.27 * hs, 0.3 * hs, _v));
-        gunQ(_mq, rv(rq, 0.05, -0.65, 0.75, _v), rv(rq, 0, 1, 0, _v2));
-        _me.copy(S).add(rv(rq, -0.3, -0.9, -0.1, _v));
+      case 'pLow':       // both hands low in front of the right hip, muzzle down
+        _mp.copy(S).add(rv(rq, 0.07 * hs, -0.27 * hs, 0.36 * hs, _v));
+        gunQ(_mq, rv(rq, 0.02, -0.5, 0.86, _v), rv(rq, 0, 1, 0, _v2));
+        _me.copy(S).add(rv(rq, -0.4, -0.9, -0.2, _v));
+        break;
+      case 'pRdy':       // carried ready in one hand: the elbow bent, the pistol beside the right hip with its muzzle
+        // down and out, where it shows from behind (pointed ahead, the forearm covers it)
+        var rb = Math.sin(this.phase * Math.PI * 4) * 0.016 * this._mW;
+        _mp.copy(S).add(rv(rq, -0.13 * hs, (-0.36 + rb) * hs, 0.22 * hs, _v));
+        gunQ(_mq, rv(rq, -0.3, -0.8, 0.5, _v), rv(rq, 0, 1, 0, _v2));
+        _me.copy(S).add(rv(rq, -0.4, -0.8, -0.45, _v));
         break;
       case 'butt':
         var bm = this.moveOf('gunButt'), bk = buttAt(bm ? bm.t : 9);
@@ -1306,7 +1316,7 @@
         this.bones.lowerarm_r.getWorldPosition(_me);
     }
   };
-  var MODES = ['shoulder', 'low', 'port', 'pAim', 'pLow', 'reload', 'blind', 'butt', 'reach', 'hand'];
+  var MODES = ['shoulder', 'low', 'port', 'pAim', 'pLow', 'pRdy', 'reload', 'blind', 'butt', 'reach', 'hand'];
   AP._hands = function (dt) {
     var b = this.bones, held = this.held, we = this._we, rq = this.root.quaternion, hs = this.hs;
     var g = gripOf(this);
@@ -1362,7 +1372,7 @@
         var rch = 0.9 * this._armLen(), off2 = (home.x - _lp.x) * (home.x - _lp.x) + (home.y - _lp.y) * (home.y - _lp.y), zMax = _lp.z + Math.sqrt(Math.max(0, rch * rch - off2));
         home.z = Math.min(home.z, Math.max(zMax, Math.min(home.z, 0.16))); home.applyMatrix4(held.matrixWorld);
       }
-      else home.set(0.05, 0.02, -0.062).applyMatrix4(held.matrixWorld);
+      else home.set(0.04, -0.02, -0.01).applyMatrix4(held.matrixWorld);
       var tp = home;
       if (ru >= 0 && we.reload > 0.3) {
         // reloading: to the magazine well, down to the belt with the old one (it drops), back up with a fresh one, home

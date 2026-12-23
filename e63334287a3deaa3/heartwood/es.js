@@ -57,6 +57,12 @@
     'Your helpers kept the camp going at {p}%.': 'Tus ayudantes mantuvieron el campamento al {p}%.',
 
     // Legacy
+    'Time for a new camp!': '¡Hora de un campamento nuevo!', 'Purple button under your cash: start fresh, and everything sells for {x}x': 'Botón morado bajo tu dinero: empiezas de cero y todo se vende a x{x}',
+    'Treehouse: {p}': 'Casa del árbol: {p}', '{p}: {a}/{b} logs': '{p}: {a}/{b} troncos', 'Treehouse {a}/{b}: more pieces tomorrow': 'Casa del árbol {a}/{b}: mañana, más piezas', 'Treehouse: +{p}% on every sale': 'Casa del árbol: +{p}% en cada venta',
+    'Build a treehouse!': '¡Construye una casa del árbol!', 'Bring logs to the old maple in the Autumn Hills. Any wood: you pick the colors': 'Lleva troncos al arce viejo de las Colinas de Otoño. De la madera que quieras: tú eliges los colores',
+    'New treehouse pieces to build: {n}': 'Piezas nuevas para la casa del árbol: {n}', 'Now nail it on: walk to each hammer': 'Ahora clávala: ve a cada martillo', 'The treehouse is finished!': '¡La casa del árbol está terminada!', 'Stand at the foot of the ladder and hold on!': '¡Ponte al pie de la escalera y agárrate!',
+    'Floor': 'Suelo', 'Ladder': 'Escalera', 'Railing': 'Barandilla', 'Walls': 'Paredes', 'Front door': 'Puerta', 'Roof': 'Tejado', 'Swing': 'Columpio', 'Lanterns': 'Farolillos', 'Lookout': 'Mirador', 'Zip line': 'Tirolina', 'Slide': 'Tobogán',
+    'Flower boxes': 'Jardineras', 'Flag': 'Bandera', 'Rope bridge': 'Puente de cuerda', 'Little hut': 'Cabañita', 'Hammock': 'Hamaca', 'Bell': 'Campana', 'Telescope': 'Telescopio', 'Bird house': 'Casita de pájaros', 'Climbing net': 'Red para trepar', 'Weather vane': 'Veleta', 'Star on top': 'Estrella en lo alto',
     'Start a new camp': 'Empezar un campamento nuevo', 'Purple button under your cash: +{p}% sales': 'Botón morado bajo tu dinero: +{p}% en ventas',
     'New camp: +{p}%': 'Nuevo: +{p}%', 'Legacy {n}': 'Legado {n}', 'Legacy {p}%': 'Legado {p}%',
     'Start a fresh camp and keep what this one taught you: every sale pays more, for good.':

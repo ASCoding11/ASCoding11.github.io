@@ -119,7 +119,8 @@
     for (var sk in D.STATIONS) { var sd = D.STATIONS[sk]; keep.push([sd.in[0], sd.in[1], 2], [sd.out[0], sd.out[1], 2]); var bb = sd.body; keep.push([(bb[0] + bb[1]) / 2, (bb[2] + bb[3]) / 2, 3.4]); }
     keep.push([D.MARKET.sell[0], D.MARKET.sell[1], 2], [D.MARKET.cash[0], D.MARKET.cash[1], 2], [10.6, 4.9, 3.8], [D.LEGACY.stone[0], D.LEGACY.stone[1], 2], [D.LEGACY.zone[0], D.LEGACY.zone[1], 2], [D.PLAYER.start[0], D.PLAYER.start[1], 2], [D.SPOTS.stand[0], D.SPOTS.stand[1], 2], [D.SHOP.counter[0], D.SHOP.counter[1], 2], [D.SHOP.stockAt[0], D.SHOP.stockAt[1], 1.4], [D.SPOTS.bench[0] + 0.9, D.SPOTS.bench[1] + 0.6, 2.4]);
     for (var shk in D.SHEDS) { var sb = D.SHEDS[shk]; keep.push([(sb[0] + sb[1]) / 2, (sb[2] + sb[3]) / 2, Math.max(sb[1] - sb[0], sb[3] - sb[2]) * 0.72]); }
-    D.SHOP.slots.forEach(function (q) { keep.push([q[0], q[1], 0.9]); });
+    keep.push([D.HOUSE.at[0], D.HOUSE.at[1], 4], [D.HOUSE.at[0] - 4, D.HOUSE.at[1] + 2.5, 2.2], [D.HOUSE.at[0] + 5, D.HOUSE.at[1] - 0.6, 1.5], [D.HOUSE.drop[0], D.HOUSE.drop[1], 2], [D.HOUSE.land[0], D.HOUSE.land[2], 1.6]);
+    D.SHOP.slots.concat(D.SPOTS.shelf, D.SPOTS.dock, D.HOUSE.spots).forEach(function (q) { keep.push([q[0], q[1], 0.9]); });
     for (var rz = 4; rz < 13; rz += 1.5) keep.push([D.SHOP.road[0], rz, 1.1]);
     for (var px = -27; px <= 27; px += 1.4) keep.push([px, -20, 1.25]);   // the road through the far lands
     for (var pz = -19; pz <= -6; pz += 1.4) keep.push([-1.5, pz, 1.3]);
@@ -235,6 +236,31 @@
       started = true;
     }
     var started = false;
+    // THE TREEHOUSE (house.js the rules, treehouse.js the pieces): the old maple, the pieces so far in one shape and the newest
+    // on its own so it can drop in; the logs brought for the next one in a heap, and the nail to hammer in now
+    var HO = D.HOUSE, maple = tall(M.oldMaple()); maple.position.set(HO.at[0], 0, HO.at[1]); scene.add(maple);
+    var hs = { n: -1, key: '', old: null, top: null, pop: 1 }, zLogs = M.zone('down', '#ff9f1c'), zNail = M.padMesh(0.62, '🔨');
+    zLogs.position.set(HO.drop[0], 0, HO.drop[1]); scene.add(zLogs); scene.add(zNail);
+    function drawHouse(dt, t) {
+      var th = S().th, n = core.house.built(), key = n ? th.w.join() : '', now = core.house.now(), i;
+      if (n !== hs.n || key !== hs.key) {
+        ['old', 'top'].forEach(function (k) { if (hs[k]) { scene.remove(hs[k].g); M.drop(hs[k].g); hs[k] = null; } });
+        if (n > 1) hs.old = M.house(th.w, 0, n - 1); if (n) hs.top = M.house(th.w, n - 1, n);
+        ['old', 'top'].forEach(function (k) { if (hs[k]) { hs[k].g.position.set(HO.at[0], 0, HO.at[1]); scene.add(tall(hs[k].g)); } });
+        hs.pop = hs.n >= 0 && n === hs.n + 1 ? 0 : 1; hs.n = n; hs.key = key;
+      }
+      if (hs.old) hs.old.move(t); if (hs.top) hs.top.move(t);
+      if (hs.top && hs.pop <= 1) { hs.pop += dt * 1.6; var k = Math.min(1, hs.pop), b = back(k); hs.top.g.scale.set(0.6 + 0.4 * b, b, 0.6 + 0.4 * b); if (k >= 1) hs.top.g.scale.setScalar(1); }
+      zLogs.visible = !!now && now.nail < 0; zNail.visible = !!now && now.nail >= 0;
+      if (zLogs.visible) zLogs.userData.fill.material.opacity = 0.3 + (S().p.stack.some(function (x) { return x[0] === 'log'; }) ? 0.3 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
+      if (zNail.visible) { var q = core.house.spot(); zNail.position.set(q[0], 0, q[1]); zNail.scale.setScalar(1 + 0.12 * Math.sin(t * 6)); }
+      // the heap: a fifth of a log's height a layer, never more than eighteen, in the woods that were brought
+      if (now && now.got) {
+        var list = []; D.WOODS.forEach(function (w) { for (var j = 0; j < Math.ceil(18 * (th.m[w] || 0) / Math.max(18, now.got)); j++) list.push(w); });
+        for (i = 0; i < Math.min(18, list.length); i++) { var it = take('log', list[i]), row = Math.floor(i / 6); it.position.set(HO.drop[0] + 1.9 + (row % 2 ? 0.12 : 0), 0.02 + row * 0.27, HO.drop[1] - 0.75 + (i % 6) * 0.3); it.rotation.set(0, 0, 0); }
+      }
+    }
+    function heap() { return new THREE.Vector3(HO.drop[0] + 1.9, 0.5, HO.drop[1]); }
     var market = tall(M.market(D.MARKET)); scene.add(market);
     var zSell = M.zone('serve', '#ff9f1c'); zSell.position.set(D.MARKET.sell[0], 0, D.MARKET.sell[1]); scene.add(zSell);
     var zCash = M.zone('$', '#2ec46b'); zCash.position.set(D.MARKET.cash[0], 0, D.MARKET.cash[1]); scene.add(zCash);
@@ -537,7 +563,7 @@
           if (A && e.who === -1 && (e.n || 0) < 6) setTimeout(function () { A.drop(); }, (e.n || 0) * 70);
           break;
         case 'stock':
-          fly(e.k, backTop(e.who), function () { return stockTop(); }, 0.3, null, { arc: 1.2, sp: e.sp });
+          fly(e.k, backTop(e.who), function () { return stockTop(); }, 0.42, null, { arc: 2.6, sp: e.sp });   // over the truck
           break;
         case 'served':
           var sm = custMesh(e.c);
@@ -590,6 +616,27 @@
         case 'grow':
           TR[e.tree].pop = 0;
           break;
+        case 'plank':   // a log for the treehouse, off your back onto the heap
+          fly('log', backTop(-1), heap, 0.3, null, { arc: 1.3, sp: e.sp }); if (A) A.drop();
+          break;
+        case 'nails':
+          ring(HO.at[0], HO.at[1] + 1.5, '#ffd23f', 4, 0.6); if (A) A.buy();
+          break;
+        case 'tap':
+          burst(e.x + (HO.at[0] - e.x) * 0.25, 1.1, e.z + (HO.at[1] - e.z) * 0.25, lowQ ? 3 : 7, ['#f5cf8e', '#fff1cc', '#ffd23f'], { speed: 2.2, up: 2.2, life: 0.4, size: 0.08 }); W.shake(0.03); if (A) A.knock();
+          break;
+        case 'nail':
+          ring(e.x, e.z, '#7dffa6', 1.8, 0.4); if (A) A.pop(e.n * 4);
+          break;
+        case 'house':
+          celebrate(e.all ? 3 : 2, HO.at[0], HO.at[1] + 2); if (A) { if (e.all) A.fanfare(); else A.tada(); }
+          break;
+        case 'zip':
+          if (A) A.whoosh(); if (A) after(0.5, A.whoosh);
+          break;
+        case 'zipEnd':
+          burst(pv.x, 0.4, pv.z, lowQ ? 10 : 26, ['#ff7a45', '#ffb13b', '#ff5d8f', '#ffd23f'], { speed: 3, up: 3.4, life: 1.2, size: 0.17, g: 4, flat: true, drag: 1 }); W.shake(0.06); if (A) A.thud(3);
+          break;
         case 'legacy':
           people.forEach(function (pp) { if (pp) gone(pp.m, pp.driver); }); people.length = 0;
           celebrate(3, S().p.x, S().p.z);
@@ -628,8 +675,8 @@
         if (cm.leaving) {
           // walk back to the road with what they bought, then go
           // back to the road first, then down it to the bridge
-          cm.t += dt; if (cm.z < D.SHOP.road[1] - 0.2 && !cm.onRoad) { var rdx = D.SHOP.road[0] + 0.6 - cm.x, rdz = D.SHOP.road[1] - cm.z; if (Math.hypot(rdx, rdz) < 0.3) cm.onRoad = true; }
-          var to = cm.onRoad || cm.z >= D.SHOP.road[1] - 0.2 ? [D.SHOP.spawn[0] + 0.6, D.SHOP.spawn[1]] : [D.SHOP.road[0] + 0.6, D.SHOP.road[1]], dx = to[0] - cm.x, dz = to[1] - cm.z, d = Math.hypot(dx, dz);
+          cm.t += dt; if (cm.z < D.SHOP.road[1] - 0.2 && !cm.onRoad) { var out = D.SHOP.road[0] + D.SHOP.lanes[1], rdx = out - cm.x, rdz = D.SHOP.road[1] - cm.z; if (Math.hypot(rdx, rdz) < 0.3) cm.onRoad = true; }
+          var to = cm.onRoad || cm.z >= D.SHOP.road[1] - 0.2 ? [D.SHOP.spawn[0] + D.SHOP.lanes[1], D.SHOP.spawn[1]] : [D.SHOP.road[0] + D.SHOP.lanes[1], D.SHOP.road[1]], dx = to[0] - cm.x, dz = to[1] - cm.z, d = Math.hypot(dx, dz);
           if (cm.t > 0.35 && d > 0.2) { var sp = Math.min(d, 2.8 * dt); cm.x += dx / d * sp; cm.z += dz / d * sp; cm.walk = true; cm.wantYaw = Math.atan2(dx, dz); } else cm.walk = cm.t <= 0.35 ? false : cm.walk;
           if ((d < 0.3 && cm.z > 10) || cm.t > 14) { gone(cm.m); delete custs[id]; continue; }
         } else {
@@ -675,12 +722,13 @@
       pv.x += (P.x - pv.x) * k; pv.z += (P.z - pv.z) * k;
       var wantYaw = Math.atan2(P.fx, P.fz);
       if (P.chop >= 0) { var ct = D.TREES[P.chop]; wantYaw = Math.atan2(ct.x - P.x, ct.z - P.z); }
+      else if (P.ham >= 0) wantYaw = Math.atan2(HO.at[0] - P.x, HO.at[1] - P.z);
       var dy = ((wantYaw - pv.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; pv.yaw += dy * Math.min(1, dt * 14);
-      player.position.set(pv.x, 0, pv.z); player.rotation.y = pv.yaw;
+      player.position.set(pv.x, P.y || 0, pv.z); player.rotation.y = pv.yaw;
       // a little squash each time something lands on your back
       pv.squash = (pv.squash || 0) * Math.exp(-dt * 14); player.scale.set(1 + 0.05 * pv.squash, 1 - 0.07 * pv.squash, 1 + 0.05 * pv.squash);
       var spd = Math.hypot(P.vx, P.vz), mv = Math.min(1, spd / 6);
-      M.animPerson(player, dt, mv, P.chop >= 0 ? P.sw / core.swingTime() : -1, s.p.stack.length > 0);
+      M.animPerson(player, dt, mv, P.chop >= 0 ? P.sw / core.swingTime() : P.ham >= 0 ? P.ham : -1, s.p.stack.length > 0 || P.ride > 0);
       player.updateMatrixWorld(true);
       stackLayout(player, P.stack, inbound.p, mv * 6, pv.yaw, 2.5, 2);
       if (gold) { goldSpark -= dt; if (goldSpark <= 0) { goldSpark = 0.12; var bw = new THREE.Vector3(); player.userData.blade.getWorldPosition(bw); burst(bw.x, bw.y, bw.z, 1, ['#fff3a0', '#ffd23f'], { speed: 0.4, up: 0.6, life: 0.6, size: 0.06, g: -0.5 }); } }
@@ -809,7 +857,7 @@
       }
       zSell.userData.fill.material.opacity = 0.3 + (W.goal && W.goal.kind === 'sell' ? 0.35 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
       zCash.userData.fill.material.opacity = 0.3 + (s.counter > 0 ? 0.35 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
-      drawSheds(dt, t); stepPet(dt, t);
+      drawSheds(dt, t); drawHouse(dt, t); stepPet(dt, t);
       // the truck bounces when it takes something; money stacks on the register
       truckBounce = Math.max(0, truckBounce - dt * 4);
       market.userData.truck.position.y = Math.sin(truckBounce * Math.PI) * 0.12;

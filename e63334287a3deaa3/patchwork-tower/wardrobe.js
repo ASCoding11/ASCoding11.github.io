@@ -20,7 +20,7 @@ window.PatchworkWardrobe = function (X) {
 const { C, store, $ } = X;
 const GAME = 'patchwork-tower';
 const SLOTS = [['paint', 'p', 'Paint'], ['hat', 'h', 'Hats'], ['face', 'f', 'Face'], ['trail', 't', 'Trails']];
-const LIST = {}; for (const [s] of SLOTS) LIST[s] = C.gameItems(GAME, s);
+const LIST = {}; for (const [s] of SLOTS) LIST[s] = window.GameShop ? GameShop.mine(C.gameItems(GAME, s)) : C.gameItems(GAME, s);   // while the shop is open, only what this player has won (../gameshop.js)
 const MIN_CR = 3.5;   // every paint's body and head stand out from the bricks (#8a3f3a) at least this much (mean contrast; factory teal is 4.1)
 
 // a 3 x 5 pixel figure for shirt numbers
@@ -187,7 +187,7 @@ function buildUI() {
   $('bar').insertBefore(b, $('bHelp'));
   b.addEventListener('click', e => { e.stopPropagation(); open(); b.blur(); });
   const sec = document.createElement('div'); sec.id = 'ptWr'; sec.hidden = true; sec.setAttribute('role', 'dialog'); sec.setAttribute('aria-modal', 'true'); sec.setAttribute('aria-labelledby', 'ptWrH');
-  sec.innerHTML = '<div class="card"><div class="hd"><h2 id="ptWrH">WARDROBE<span class="cap">CAPTAINS</span></h2><button class="cta" id="ptWrDone" type="button">DONE</button></div>' +
+  sec.innerHTML = '<div class="card"><div class="hd"><h2 id="ptWrH">WARDROBE<span class="cap gs-cap">CAPTAINS</span></h2><button class="cta" id="ptWrDone" type="button">DONE</button></div>' +
     '<div class="body"><div class="pv"><canvas id="ptWrPv" width="34" height="34"></canvas><div><b id="ptWrName"></b><small id="ptWrDesc"></small></div></div>' +
     '<div><div class="tabs" id="ptWrTabs" role="group"></div><div class="grid" id="ptWrGrid"></div></div></div></div>';
   document.body.appendChild(sec);
@@ -241,6 +241,7 @@ function drawPreview() {
   bot(g, x, y, dir, false, sw);
 }
 function access() {
+  worn = readLook();
   const on = !!X.on;
   if (on) buildUI();
   const el = $('bWr'); if (el) el.hidden = !on;

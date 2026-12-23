@@ -72,7 +72,7 @@ HEAD = '''<!doctype html>
   </div>
 '''
 
-FOOT = '''  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
+FOOT = '''  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/outreach/">Outreach</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
 </div>
 <script src="/analytics/tracker.js" data-site="play" defer></script>
 <script src="/account/account.js" defer></script>

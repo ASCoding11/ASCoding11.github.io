@@ -200,6 +200,7 @@
     'Eat 3 kinds of safe wild food in one match': 'Come 3 tipos de comida silvestre segura en una partida', 'the Forager': 'olfato de bosque', 'Live from dusk to dawn in one match': 'Sobrevive del anochecer al amanecer en una partida', 'the Nightwatcher': 'guardia de la noche',
     'Finish in the top five without felling anyone': 'Queda entre los cinco primeros sin eliminar a nadie', 'the Unseen': 'sombra del bosque', 'Finish in the top five without stepping inside the starting ring': 'Queda entre los cinco primeros sin entrar en el anillo de salida', 'the Wayfarer': 'alma errante',
     'Win without ever holding a bow': 'Gana sin empuñar nunca un arco', 'the Close Hand': 'mano a mano', 'Win a solo match on Easy, on Normal and on Hard': 'Gana una partida en solitario en Fácil, en Normal y en Difícil', 'the Proven': 'temple probado',
+    'Safe wild food mends you a little. So does sleep, unless your stomach is empty.': 'La comida silvestre segura te cura un poco. Dormir también, salvo con el estómago vacío.',
     'You have nothing to eat.': 'No tienes nada para comer.', 'You have no bandages.': 'No tienes vendas.', 'You have no charcoal root.': 'No tienes raíz de carbón.',
     'You are not hurt.': 'No tienes heridas.',
     '{food} — that was poisonous. Find charcoal root, fast.': '{food}: era venenoso. Busca raíz de carbón, rápido.',

@@ -185,7 +185,9 @@
       P.update(dt); MO.weapon.update(dt); MO.actions.update(dt);
       /* Warzone below 20 frames a second: the match doesn't wait for a slow computer, so you catch up in further steps of 0.05 s at
          most (you, your gun and your grenades). Before, everyone else kept full speed while you walked and fired in slow motion. */
+      const mapP = I.mapP;      // (the catching up below clears the presses, and this one is read after it, by hud.js: without this the map key did nothing on a slow computer)
       if (MO.mp && st === 'play') while (late > 0.001 && P.alive) { const h = Math.min(0.05, late); late -= h; MO.time += h; I.endFrame(); I.poll(h); if (MO.mp.menu) { I.mx = I.my = I.lx = I.ly = 0; I.sprint = I.use = false; } P.update(h); MO.weapon.update(h); MO.actions.update(h); }
+      I.mapP = mapP;
       MO.enemies.update(dt); if (MO.mp) MO.mp.update(dt); else { MO.squad.update(dt); M.update(dt); } if (st === 'play' || st === 'intro') MO.hud.update(dt);
       I.endFrame();
     } else if (st === 'cine') {      // the film before a mission: the world runs (nobody sees you), the film moves the camera

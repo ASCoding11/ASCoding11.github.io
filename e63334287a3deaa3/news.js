@@ -117,6 +117,30 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.168.3', title: 'Tidier menus on phones, and a fixed Engineering page', kind: 'fix',
+     items: [
+      'The menu at the top takes two lines on a phone instead of three, so every page starts sooner.',
+      'Project Daedalus shows its own build steps instead of the flying car\'s.',
+      'Hype Cycle Exchange keeps trying to connect by itself when the school Wi-Fi drops.']},
+    {date: '2026-12-23', version: '2.168.2', title: 'Prompted: smarter prompt pasting and safer drafts', kind: 'fix',
+     tags: ['Prompted'], link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'Deadlines rechecked with the schools: UChicago is due January 4, not January 5. Northwestern, Georgia Tech and Boston University are corrected too.',
+      'Paste a messy supplement page and get clean prompts: headings are skipped and "answer each in 50 words" fills in every limit.',
+      'Your last words are saved even if you close the tab mid-sentence, and two open tabs no longer overwrite each other.',
+      'Fold away schools you\'re done with, clear the example in one tap, and see which early deadlines have passed.']},
+    {date: '2026-12-23', version: '2.168.1', title: 'Docket: a sharper study planner', kind: 'fix',
+     tags: ['Docket'], link: {text: 'Open Docket', href: '/docket/'}, items: [
+      'Your plan comes first, with a Now marker on the session you should be in and one-tap fixes for anything past due.',
+      'Better guesses: Final drafts and final projects no longer count as exams, and far-off work isn\'t called impossible.',
+      'Edit your activities, undo almost anything, and back up your plan to a file.',
+      'Typing a time, a second Canvas import and two open tabs now all work the way they should.']},
+    {date: '2026-12-23', version: '2.168', title: 'New page: ASCoding Outreach', kind: 'feature',
+     tags: ['Site'], link: {text: 'Open the Outreach page', href: '/outreach/'}, items: [
+      'We will donate 10% of our profits to causes like climate change and cancer research, and to infrastructure projects in Indian villages.',
+      'Read what the promise means on the new Outreach page, linked from the home page.']},
+    {date: '2026-12-22', version: '2.167.4', title: 'Slipstream: a tidier screen on sideways phones', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'The big qualifying and jump start messages no longer sit behind the panels, and the dash no longer covers the timing tower on smaller phones.']},
     {date: '2026-12-22', version: '2.167.3', title: 'Putt Putt: a clearer menu on sideways phones', kind: 'fix',
      tags: ['Putt Putt'], items: [
       'Play, Daily hole, Pass and play and Quick match all fit on the first screen, and the Ranked switch no longer sits on top of Play.']},

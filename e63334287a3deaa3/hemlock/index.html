@@ -24,6 +24,7 @@ window.HL_PREVIEW = true;
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
 <script src="js/es.js"></script> <!-- the game's Spanish words -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while its shop is shut (locker.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="hemlock" data-name="Hunger Trials" data-after="#btnSite" data-at="before"></script> <!-- the shop in this game (gameshop.js) -->
 <!-- The game's display name, in one place: everything else on the page and in the scripts (HK.GAME_NAME) reads it from here -->
 <title>Hunger Trials</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -371,6 +372,7 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
 #endSum li span{line-height:1.25}
 #endSum li time{font-size:13px;color:var(--ink-dim)}
 #endSum li small{font-size:14px;font-weight:700;text-align:right}
+#plist .ttl,#endSum li .ttl{font-size:13px;font-weight:600;color:var(--st);white-space:nowrap}
 #endSum li.win em{color:var(--st)}
 #endSum li.you{background:rgba(143,174,90,.26);box-shadow:inset 0 0 0 1px rgba(143,174,90,.65)}
 @media (max-width:480px){ #endSum .me{grid-template-columns:repeat(4,1fr)} #endSum .me div:first-child{grid-column:span 2} }      /* 2+1+1 over 1+1+1+1 */
