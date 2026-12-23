@@ -65,7 +65,7 @@ Mistakes already made:
 - **`k.box` with `plain: true`** unless you want windows in a pillar.
 - **Beauty in the wrong place.** The outline, the colour, the rhythm of the windows and the one odd thing decide whether a New Yorker knows it. The door handles don't.
 
-`chelsea-rows.py <folder>` writes `js/city/landmarks/chelsearows.js`, the old houses between 14th and 34th Streets, the way `villages/rows.py` does for the Villages (`chelsea-cuts.js` tells it which buildings the chelsea landmarks already take). Run it again whenever the tiles are made anew. `chelsea-lofts.py <big.json>` does the same for the lofts of Ladies' Mile, Madison Square North and West Chelsea (`chelsealofts.js`); run it after `chelsea-rows.py`.
+`chelsea-rows.py <folder>` writes `js/city/landmarks/chelsearows.js`, the old houses between 14th and 34th Streets, the way `villages/rows.py` does for the Villages (`chelsea-cuts.js` tells it which buildings the chelsea landmarks already take). Run it again whenever the tiles are made anew. `chelsea-lofts.py <big.json>` does the same for the lofts of Ladies' Mile, Madison Square North and West Chelsea (`chelsealofts.js`); run it after `chelsea-rows.py`. `chelsea-fronts.py` measures the fronts along a street, for the signs and stalls of `chelsea-street.js`.
 
 Midtown East's other towers (glass slabs, hotels, setback brick): `mideast-towers.json` says where they stand, `python3 -B tools/landmarks/tiers.py tools/landmarks/mideast-towers.json js/city/landmarks/mideast-towersdata.js` makes their outlines, and `js/city/landmarks/mideast-towers.js` has one line for each: its skin, colours, ground floor and top. To add one: a line in the json, one in `T` and its middle in `CUT`.
 

@@ -1982,6 +1982,72 @@
 ]
 },
 {
+"area": "chelsea",
+"name": "The flower district, 28th Street",
+"at": [
+195,
+1.7,
+1356,
+290,
+5
+]
+},
+{
+"area": "chelsea",
+"name": "Curry Hill, Lexington Avenue",
+"at": [
+1053,
+1.7,
+1390,
+30,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "Broadway's wholesalers",
+"at": [
+460,
+1.7,
+1400,
+330,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Taxi garage, West 27th Street",
+"at": [
+-990,
+1.7,
+1520,
+330,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "The hospital on First Avenue",
+"at": [
+1640,
+1.7,
+900,
+120,
+18
+]
+},
+{
+"area": "chelsea",
+"name": "The cinema on 23rd Street",
+"at": [
+-262,
+1.7,
+1747,
+150,
+12
+]
+},
+{
 "area": "villages",
 "name": "Washington Square North and the arch",
 "at": [
