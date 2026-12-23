@@ -473,7 +473,8 @@
   // ------------------------------------------------------------------ the material: one for every plant
   // Cheap diffuse shading (three's Lambert) with what leaves need on top: the pictures' own normals, a waxy glint, the sun
   // coming through from behind, coverage kept up as the pictures shrink, wind, and a dissolve for whatever hangs right in
-  // front of the camera or between it and the player (uFoc: where the player is, seen from the camera)
+  // front of the camera or between it and the player (uFoc: where the player is, seen from the camera); while you aim, also
+  // for what hangs near by round the middle of the view (uAim): from behind a lemon tree's planter its crown was all you saw
   var WIND = [
     'attribute vec4 aFx; attribute vec4 aCol; uniform float uWind;',
     'vec3 plantWind(vec3 p, mat4 im) {',
@@ -484,17 +485,17 @@
     '}'
   ].join('\n');
   var BODY = ['#include <begin_vertex>', '#ifdef USE_INSTANCING', ' transformed = plantWind(position, instanceMatrix);', '#endif', 'vPuv = uv; vFx = vec3(aFx.z * 255.0, aFx.w, aCol.a);'].join('\n');
-  F.focU = { value: new T.Vector4(0, 0, -3, 0) };
+  F.focU = { value: new T.Vector4(0, 0, -3, 0) }; F.aimU = { value: 0 };
   function material() {
     var low = RP.R.qname === 'low', S = RP.Scans, uA = { value: texA }, uN = { value: texN };
     var m = F.mat = new T.MeshLambertMaterial({ side: T.DoubleSide, alphaTest: 0.4 });
     if (RP.R.q.msaa) m.alphaToCoverage = true;
     var mb = S.L[S.id.bark], mp = S.L[S.id.palmbark], mn = S.L[S.id.pinebark], v3 = function (l) { return 'vec3(' + l.slice(2, 5).map(function (x) { return x.toFixed(4); }).join(', ') + ')'; };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA; sh.uniforms.tLeafN = uN; sh.uniforms.uSA = S.uSA; sh.uniforms.uSB = S.uSB; sh.uniforms.uFoc = F.focU;
+      sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA; sh.uniforms.tLeafN = uN; sh.uniforms.uSA = S.uSA; sh.uniforms.uSB = S.uSB; sh.uniforms.uFoc = F.focU; sh.uniforms.uAim = F.aimU;
       sh.vertexShader = WIND + '\nvarying vec3 vPcol; varying vec2 vPuv; varying vec3 vFx;\n' + sh.vertexShader.replace('#include <begin_vertex>', BODY + '\nvPcol = aCol.rgb * aCol.rgb * 2.0;');
       sh.fragmentShader = [
-        'varying vec3 vPcol; varying vec2 vPuv; varying vec3 vFx; uniform sampler2D tLeaf; uniform vec4 uFoc;', low ? '' : '#define PLANT_N\nuniform sampler2D tLeafN;', S.glsl(),
+        'varying vec3 vPcol; varying vec2 vPuv; varying vec3 vFx; uniform sampler2D tLeaf; uniform vec4 uFoc; uniform float uAim;', low ? '' : '#define PLANT_N\nuniform sampler2D tLeafN;', S.glsl(),
         'vec3 pBump(vec3 N, vec2 t, vec2 uv, vec3 P) {',
         '  vec3 q0 = dFdx(P), q1 = dFdy(P); vec2 s0 = dFdx(uv), s1 = dFdy(uv); vec3 q1p = cross(q1, N), q0p = cross(N, q0);',
         '  vec3 A = q1p * s0.x + q0p * s1.x, B = q1p * s0.y + q0p * s1.y; float d = max(dot(A, A), dot(B, B)); float k = d == 0.0 ? 0.0 : inversesqrt(d);',
@@ -521,6 +522,7 @@
           // the dissolve near the camera and across the line to the player
           'if (pK < 1.5 || vPuv.x < -0.5) { vec3 fp = -vViewPosition; float fd = length(fp), ft = dot(fp, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), fk = smoothstep(0.9, 2.4, fd);',
           '  if (ft < 0.9) fk = min(fk, mix(1.0, smoothstep(0.35, 0.95, length(fp - uFoc.xyz * clamp(ft, 0.0, 1.0))), uFoc.w));',
+          '  if (uAim > 0.0) fk = min(fk, mix(1.0, max(smoothstep(0.08, 0.27, length(fp.xy) / max(0.1, -fp.z)), smoothstep(6.0, 11.0, fd)), uAim));',
           '  if (fk < 1.0 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) > fk - 0.001) discard; }'
         ].join('\n'))
         .replace('#include <normal_fragment_maps>', [
@@ -538,7 +540,7 @@
           '#endif'
         ].join('\n'));
     };
-    m.customProgramCacheKey = function () { return 'plant4' + (low ? 'L' : ''); };
+    m.customProgramCacheKey = function () { return 'plant5' + (low ? 'L' : ''); };
     var d = F.depth = new T.MeshDepthMaterial({ side: T.DoubleSide });
     d.onBeforeCompile = function (sh) {
       sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA;
@@ -637,6 +639,7 @@
     if (!ready) return;
     var P = RP.G && RP.G.player, R = RP.R, f = F.focU.value;
     cam.updateMatrixWorld();
+    F.aimU.value = P && P.pos && RP.G.mission ? P.aimW || 0 : 0;
     if (P && P.pos && RP.G.mission) { _fo.set(P.pos.x, P.pos.y + 1.25, P.pos.z).applyMatrix4(cam.matrixWorldInverse); f.set(_fo.x, _fo.y, _fo.z, _fo.z < -0.6 && _fo.z > -9 ? 1 : 0); } else f.w = 0;
     cam.getWorldDirection(_fw);
     var cx = cam.position.x, cy = cam.position.y, cz = cam.position.z, dx = cx - S.x, dy = cy - S.y, dz = cz - S.z;

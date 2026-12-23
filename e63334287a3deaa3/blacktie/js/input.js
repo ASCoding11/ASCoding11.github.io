@@ -90,7 +90,7 @@
     window.addEventListener('blur', function () { keys = {}; ctrl = false; kbSprint = false; letGoOfAim(); });
     canvas.addEventListener('mousedown', function (e) {
       if (RP.touch && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
-      if (!I.locked && !RP.G.paused && !RP.test && canvas.requestPointerLock) canvas.requestPointerLock();
+      if (!I.locked && !RP.G.paused) RP.lockPointer();
       if (e.button === 0) keys.fire = true;
       else if (e.button === 2) rmbDown();
       else if (e.button === 1) keys.camera = true;

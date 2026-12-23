@@ -167,6 +167,45 @@
   }
   var PARKED = { city: 1, van: 1, coach: 1 };
 
+  // Rounds in flight: thin streaks turned to the camera, all in one draw. Their width is set on screen, not in metres (a
+  // hair at any distance: one that goes by your ear is no bar of light across the view), and one very near you is faint
+  var TRACERS = 24, TRV = 320, TRL = 7;   // how many at once; m/s, slow enough to see it leave; metres of streak
+  function makeTracers() {
+    var g = new T.InstancedBufferGeometry(), A = new Float32Array(TRACERS * 4), B = new Float32Array(TRACERS * 4);
+    g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+    g.setAttribute('iA', new T.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new T.InstancedBufferAttribute(B, 4)); g.instanceCount = 0;   // tail and how bright; head and whose (0 theirs, 1 yours)
+    var m = new T.Mesh(g, new T.ShaderMaterial({
+      uniforms: { uPix: { value: 0.001 } }, transparent: true, depthWrite: false, side: T.DoubleSide,
+      blending: R.q.post ? T.AdditiveBlending : T.CustomBlending, blendSrc: R.q.post ? T.SrcAlphaFactor : T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
+      vertexShader: [
+        'attribute vec4 iA; attribute vec4 iB; uniform float uPix; varying vec3 vP; varying vec3 vC;',
+        'void main(){ vec3 a = (viewMatrix * vec4(iA.xyz, 1.0)).xyz, b = (viewMatrix * vec4(iB.xyz, 1.0)).xyz; float n = -0.35; vP = vec3(position.xy, 0.0); vC = mix(vec3(3.4, 1.75, 0.62), vec3(3.4, 2.5, 1.3), iB.w);',
+        '  if (a.z > n && b.z > n) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }',
+        '  if (a.z > n) a = mix(b, a, (n - b.z) / (a.z - b.z)); else if (b.z > n) b = mix(a, b, (n - a.z) / (b.z - a.z));',
+        '  vec3 p = mix(a, b, position.y); vec2 s = b.xy / -b.z - a.xy / -a.z; float l = length(s); s = l > 1e-5 ? s / l : vec2(0.0, 1.0);',
+        '  float px = -p.z * uPix, w = clamp(0.011, 0.75 * px, 1.7 * px); p.xy += vec2(-s.y, s.x) * position.x * w;',
+        '  vP.z = iA.w * smoothstep(0.6, 7.0, -p.z); gl_Position = projectionMatrix * vec4(p, 1.0); }'].join('\n'),
+      fragmentShader: [
+        'varying vec3 vP; varying vec3 vC;',
+        'void main(){ float a = 1.0 - vP.x * vP.x; a *= vP.y * vP.y * smoothstep(1.0, 0.96, vP.y) * vP.z; if (a < 0.004) discard;',
+        '  gl_FragColor = ' + (R.q.post ? 'vec4(vC, a);' : 'vec4(vC * 0.55 * a, a * 0.85);'),
+        '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '}'].join('\n')
+    }));
+    m.frustumCulled = false; m.renderOrder = 6; R.scene.add(m); F.streaks = { g: g, A: A, B: B, mesh: m }; F.tracers = [];
+  }
+  function stepTracers(dt) {
+    var S = F.streaks, L = F.tracers, k = 0, i;
+    for (i = 0; i < L.length; i++) {
+      var t = L[i], u = t.at; t.at += dt * TRV; if (u >= t.L) continue;
+      var h = Math.min(t.L, u + TRL), a = k * 4; L[k++] = t;
+      S.A[a] = t.x + t.dx * u; S.A[a + 1] = t.y + t.dy * u; S.A[a + 2] = t.z + t.dz * u; S.A[a + 3] = t.k;
+      S.B[a] = t.x + t.dx * h; S.B[a + 1] = t.y + t.dy * h; S.B[a + 2] = t.z + t.dz * h; S.B[a + 3] = t.own;
+    }
+    L.length = k; S.g.instanceCount = k; S.mesh.visible = k > 0; if (!k) return;
+    S.mesh.material.uniforms.uPix.value = 2 * Math.tan(R.camera.fov * Math.PI / 360) / M.clamp(R.renderer.domElement.height, 420, 900);   // (a small picture needs a wider one: on a phone it was thinner than a dot)
+    S.g.attributes.iA.needsUpdate = S.g.attributes.iB.needsUpdate = true;
+  }
+
   F.init = function () {
     var q = R.q;
     F.add = makePool(Math.round(700 * q.particles), true);
@@ -177,10 +216,7 @@
     F.decalMat = new T.MeshStandardMaterial({ map: RP.tex.hole, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, roughness: 1 });
     F.decalGeo = dg;
     // tracers
-    F.tracers = [];
-    var tg = new T.BoxGeometry(0.016, 0.016, 1); tg.translate(0, 0, 0.5);
-    F.tracerMat = new T.MeshBasicMaterial({ color: new T.Color(5, 3.6, 1.6), transparent: true, opacity: 0.9, blending: T.AdditiveBlending, depthWrite: false });
-    for (var i = 0; i < 24; i++) { var m = new T.Mesh(tg, F.tracerMat); m.visible = false; m.frustumCulled = false; R.scene.add(m); F.tracers.push({ m: m, t: 1 }); }
+    makeTracers(); var i;
     // shells
     var sg = new T.CylinderGeometry(0.005, 0.005, 0.022, 6); sg.rotateZ(Math.PI / 2);
     F.shellMesh = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ color: RP.col('#c9a040'), metalness: 1, roughness: 0.3 }), 60);
@@ -269,13 +305,13 @@
     d.lookAt(x + nx, y + ny, z + nz); d.rotateZ(Math.random() * 6.28);
     d.scale.setScalar(size * rnd(0.8, 1.2));
   };
-  F.tracer = function (a, b, hot) {
-    var t = null;
-    for (var i = 0; i < F.tracers.length; i++) if (F.tracers[i].t >= 1) { t = F.tracers[i]; break; }
-    if (!t) t = F.tracers[0];
-    var L = a.distanceTo(b); if (L < 1) return;
-    t.a = a.clone(); t.b = b.clone(); t.L = L; t.t = 0; t.speed = 320 / L;   // m/s: slow enough to see the streak leave
-    t.m.visible = true; t.m.position.copy(a); t.m.lookAt(b);
+  // a round from a to b (own: one of yours). Not every one shows, as in a belt loaded with tracer: the first after a pause
+  // does, then one in two of theirs and one in three of yours
+  F.tracer = function (a, b, who) {
+    var now = RP.G.time, own = who === RP.G.player, L = a.distanceTo(b); if (L < 3) return;
+    if (who) { var n = who.trT == null || now - who.trT > 0.4 || now < who.trT ? 0 : (who.trN || 0) + 1; who.trT = now; who.trN = n; if (n % (own ? 3 : 2)) return; }
+    if (F.tracers.length >= TRACERS) F.tracers.shift();
+    F.tracers.push({ x: a.x, y: a.y, z: a.z, dx: (b.x - a.x) / L, dy: (b.y - a.y) / L, dz: (b.z - a.z) / L, L: L, at: 0, k: own ? 0.75 : 1, own: own ? 1 : 0 });
   };
   // a shot's flash at the muzzle: a ragged star that lasts two frames, a jet along the barrel, a few sparks thrown
   // forward, grey smoke that drifts off, and a 50 ms light on whatever is near
@@ -332,14 +368,8 @@
   var _ly = { head: new T.Vector3(), feet: new T.Vector3(), pelvis: new T.Vector3() };
   F.update = function (dt) {
     relight(); stepPool(F.add, dt); stepPool(F.alpha, dt);
-    for (var i = 0; i < F.tracers.length; i++) {
-      var t = F.tracers[i]; if (t.t >= 1) continue;
-      t.t += dt * t.speed;
-      if (t.t >= 1) { t.m.visible = false; continue; }
-      var head = Math.min(1, t.t + Math.min(0.9, 9 / t.L)), tail = t.t;   // a streak about 9 m long
-      t.m.position.copy(t.a).lerp(t.b, tail); t.m.scale.set(1, 1, t.L * (head - tail));
-    }
-    for (i = 0; i < F.flashLights.length; i++) { var f = F.flashLights[i]; if (f.t < f.max) { f.t += dt; f.l.intensity = f.i0 * Math.max(0, 1 - f.t / f.max); } else f.l.intensity = 0; }
+    stepTracers(dt);
+    for (var i = 0; i < F.flashLights.length; i++) { var f = F.flashLights[i]; if (f.t < f.max) { f.t += dt; f.l.intensity = f.i0 * Math.max(0, 1 - f.t / f.max); } else f.l.intensity = 0; }
     // shells
     var n = 0;
     for (i = 0; i < F.shells.length; i++) {

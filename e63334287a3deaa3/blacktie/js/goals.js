@@ -77,7 +77,7 @@
     if (id === 'guests') return !m.unseen || !!m.hasLedger || step > 1;
     if (id === 'saloon') return step > 3;
     if (id !== 'nade' && id !== 'close') return false;
-    var left = RP.G.guards.filter(function (g) { return g.alive; }).length; (m.waves || []).slice((m.waveGuards || []).length).forEach(function (w) { left += w.length; });
+    var left = RP.G.guards.filter(function (g) { return g.alive; }).length + (m.late ? m.late.men.length : 0); (m.waves || []).slice((m.waveGuards || []).length).forEach(function (w) { left += w.length; });
     return left < (id === 'nade' ? 2 : 3 - st.close);
   }
   function state(m, id) { return own(m, id) ? 'on' : st && st.m.id === m && (lost(id) || gone(id)) ? 'off' : ''; }

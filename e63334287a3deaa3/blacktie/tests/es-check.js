@@ -110,7 +110,7 @@ run({
     // ---- the code: what is given to RP.t, to the HUD and to the page, and every other string that reads like a sentence
     const found = new Map(), lit = "'(?:[^'\\\\\\n]|\\\\.)*'", say = s => (0, eval)(s);
     const NOT = /^(Escape|Space|Enter|Tab|Barlow|Arrow|Key[A-Z]|Digit|Shift(Left|Right)|Control|Alt|Bracket|Minus|Equal|Mouse\d|Spine|Head$|Hair$|Upper|Lower|Not|Bad|BUTTON|SELECT|A$|M\d|THREE|Chest$|(Door|Car) gun$)/;   // (keys, bones, and two guns nobody is told the name of)
-    ['main', 'hud', 'map', 'jobs', 'goals', 'missions', 'ai', 'items', 'vehicles', 'heli', 'player', 'combat', 'weapons'].forEach(f => {
+    ['main', 'hud', 'map', 'jobs', 'goals', 'missions', 'ai', 'guards', 'items', 'vehicles', 'heli', 'player', 'combat', 'weapons'].forEach(f => {
       const t = fs.readFileSync(path.join(JS, f + '.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/.*$/gm, '$1'); let m;
       const put = s => { s = s.replace(/^Radio:\s*/, '').trim(); if (/[A-Za-z]{2}/.test(s)) found.set(s, f); };
       for (const re of [new RegExp('\\b(?:RP\\.)?t\\((?:[\\w.!= ()|]+\\? )?(' + lit + ')(?: : (' + lit + '))?', 'g'), new RegExp("emit\\('(?:sub|toast|callout)', (" + lit + ')', 'g'), new RegExp('textContent = (' + lit + ')', 'g'), new RegExp('interactable\\((' + lit + ')', 'g')]) while ((m = re.exec(t))) [m[1], m[2]].forEach(s => { if (s) put(say(s)); });
