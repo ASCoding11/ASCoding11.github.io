@@ -65,7 +65,8 @@ run({
       // broken after the checkpoint, then tried again from it: whole again, because that part is played again
       fresh(); garden(); Q.down(V.guards[3], {}); t.start('villa', RP.Run.cp); off(); fin(); o.redo = Q.has('villa', 'hands');
       // the alarm for real: a loud shot, then out of sight until they give up
-      fresh(); V.graceT = 0; RP.G.player.graceT = 0; garden(); const a = V.guards[3]; RP.Combat.noise(a.pos, 80, 'shot', V.player); t.step(40); o.up = RP.Alert.level; V.mission.reinforce = false; Q.at(-60, RP.W.ground(-60, 26, 60).y, 26); for (let i = 0; i < 400 && RP.Alert.level; i++) t.step(30); o.quiet = [RP.Alert.level, Math.round(V.time)]; o.notYet = Q.has('villa', 'lose'); fin(); o.lose = Q.has('villa', 'lose');
+      fresh(); V.graceT = 0; RP.G.player.graceT = 0; garden(); const a = V.guards[3]; RP.Combat.noise(a.pos, 80, 'shot', V.player); Q.until(() => RP.Alert.level > 0, 240);   // (the first to hear it needs a second or two to call it in)
+      o.up = RP.Alert.level; V.mission.reinforce = false; Q.at(-60, RP.W.ground(-60, 26, 60).y, 26); for (let i = 0; i < 400 && RP.Alert.level; i++) t.step(30); o.quiet = [RP.Alert.level, Math.round(V.time)]; o.notYet = Q.has('villa', 'lose'); fin(); o.lose = Q.has('villa', 'lose');
       // still ringing at the end: no. Never rung: no.
       fresh(); garden(); off(); RP.Alert.set(1); fin(); o.ringing = Q.has('villa', 'lose'); fresh(); garden(); off(); fin(); o.never = Q.has('villa', 'lose');
       // the alarm up at the checkpoint, and a retry that starts in the quiet: that is not losing them
@@ -85,7 +86,7 @@ run({
   async piazza(b) {
     const p = await open(b), r = await p.evaluate(() => {
       const t = window.__RP__, o = {}, V = RP.G, S = id => Q.has('piazza', id), calm = () => V.guards.forEach(g => { g.stagger = 1e9; g.fireCd = 1e9; g.nadeT = 1e9; }), W = RP.Weapons.DEFS;
-      const fresh = () => { RP.save.goals = undefined; Q.lines = []; t.start('piazza'); V.player.godT = 1e9; Q.at(0.5, 5.2, -4); t.step(3); calm(); }, wave = () => { V.guards.forEach(g => { if (g.alive) g.takeDamage(9999, {}); }); t.step(3); calm(); }, done = () => { V.guards.forEach(g => { g.alive = false; }); Q.end(); Q.at(30, 13.1, -20); t.step(260); return V.over; };
+      const fresh = () => { RP.save.goals = undefined; Q.lines = []; t.start('piazza'); V.player.godT = 1e9; Q.at(0.5, 5.2, -4); t.step(3); calm(); }, men = () => { for (let i = 0; i < 200 && V.mission.next; i++) t.step(5); }, wave = () => { men(); const n = V.mission.step; for (let i = 0; i < 4 && V.mission.step === n; i++) { V.guards.forEach(g => { if (g.alive) g.takeDamage(9999, {}); }); t.step(3); } calm(); }, done = () => { V.guards.forEach(g => { g.alive = false; }); Q.end(); Q.at(30, 13.1, -20); t.step(260); return V.over; };
       const gun = id => { RP.Player.equip(V.player, id, true); t.step(40); Q.tap('fire', 3); t.step(10); };
       fresh(); gun('corsa'); o.shots = V.player.shots; wave(); wave(); wave(); o.over = done(); o.pistol = S('pistol');
       fresh(); gun('corsa'); gun('tern'); gun('tern'); o.lost = Q.said('Goal lost: Fire'); wave(); o.cp = RP.Run.cp; t.start('piazza', RP.Run.cp); done(); o.mended = S('pistol');
@@ -93,10 +94,10 @@ run({
       // a real grenade between two men, then one at a man on his own, then two men with one each
       const pair = (d, n) => { fresh(); const L = V.guards.filter(g => g.alive); L.forEach((g, i) => { g.pos.set(i < 2 ? -1 + i * d : 40, i < 2 ? 5 : 60, -24); g.hp = 100; g.armour = 0; }); for (let i = 0; i < n; i++) RP.Combat.throwProj('frag', V.player, new THREE.Vector3(i ? -1 + d : n > 1 ? -1 : -1 + d / 2, 5.6, -24), new THREE.Vector3(0, 0, 0), Object.assign({}, W.frag, { fuse: 0.5 + i * 0.5 })); t.step(80); return S('nade'); };
       o.two = pair(4, 1); o.one = pair(16, 1); o.each = pair(16, 2);
-      // by hand: the game's own punches at tired men; bullets don't count, and what is done by the checkpoint is remembered
-      const punch = () => { const P = V.player, g = V.guards.filter(g => g.alive)[0]; g.hp = 5; g.armour = 0; RP.Player.equip(P, 'fists', true); t.step(30); for (let i = 0; i < 40 && g.alive; i++) { P.pos.set(g.pos.x, g.pos.y, g.pos.z + 1); P.yaw = RP.Cam.yaw = Math.PI; t.press('fire', i % 2 === 0); t.step(6); } t.press('fire', false); return !g.alive; };
+      // by hand: the game's own punches at tired men, out in the open (some of them come in by an alley, with a wall beside them); bullets don't count, and what is done by the checkpoint is remembered
+      const punch = () => { const P = V.player, g = V.guards.filter(g => g.alive)[0]; g.hp = 5; g.armour = 0; g.pos.set(-1, 5, -24); RP.Player.equip(P, 'fists', true); t.step(30); for (let i = 0; i < 40 && g.alive; i++) { P.pos.set(g.pos.x, g.pos.y, g.pos.z + 1); P.yaw = RP.Cam.yaw = Math.PI; t.press('fire', i % 2 === 0); t.step(6); } t.press('fire', false); return !g.alive; };
       fresh(); V.guards.slice(0, 4).forEach(g => Q.down(g, { bullet: true, weapon: W.corsa })); o.shot = S('close');
-      fresh(); o.fists = [punch(), punch()]; o.notTwo = S('close'); wave(); t.start('piazza', RP.Run.cp); V.player.godT = 1e9; calm(); o.fists.push(punch()); o.close = S('close'); return o;
+      fresh(); o.fists = [punch(), punch()]; o.notTwo = S('close'); wave(); t.start('piazza', RP.Run.cp); V.player.godT = 1e9; men(); calm(); o.fists.push(punch()); o.close = S('close'); return o;
     });
     console.log('piazza', JSON.stringify(r)); ok(r.shots > 0 && r.over && r.pistol, 'only a pistol fired', r); ok(r.lost === 1 && r.cp > 0 && !r.mended && r.redo, 'a rifle fired breaks it, said once, for good once past a checkpoint', r);
     ok(r.two && !r.one && !r.each, 'two men with one grenade: not one, and not one each', r); ok(!r.shot && r.fists.every(Boolean) && !r.notTwo && r.close, 'three men by hand, over a retry', r);
