@@ -8,6 +8,8 @@
  *
  *   uSR  the rooms behind the windows (tools/tex/rooms.py): 36 photographed rooms, 240 by 100 degrees each, read by facade.js
  *
+ * The last layer, marks, is no surface: graffiti, posters and wall fittings (tools/tex/marks.html), colour times alpha, and alpha. facade.js reads it.
+ *
  * High 1024 px a tile, Medium 512, Low 512 with the colour alone. A layer goes to the graphics card as soon as its file
  * arrives, so only one layer at a time is held in memory. RP.Scans.L lists the layers: name, metres a tile covers,
  * mean colour (linear), mean roughness (tools/tex/pack.py prints this table). Shaders divide a layer by its mean, so a
@@ -38,7 +40,8 @@
     ['dirt', 3, 0.1402, 0.1001, 0.0590, 0.90],
     ['planks', 2, 0.0767, 0.0544, 0.0413, 0.74],
     ['tar', 2.2, 0.0478, 0.0422, 0.0349, 0.86],
-    ['rock', 4, 0.3794, 0.3215, 0.2583, 0.63]
+    ['rock', 4, 0.3794, 0.3215, 0.2583, 0.63],
+    ['marks', 1, 1, 1, 1, 1]
   ];
   S.id = {}; S.L.forEach(function (l, i) { S.id[l[0]] = i; });
   S.size = function (name) { return S.L[S.id[name]][1]; };
@@ -108,6 +111,11 @@
     x.setTransform(1, 0, 0, -1, 0, c.height);   // upside down, so a texture's v runs up the picture; the squares come out in reverse order
     var bytes = new Uint8Array(N * N * 4), words = new Uint32Array(bytes.buffer), n2 = N * N;
     return Promise.all(S.L.map(function (l, i) {
+      if (l[0] === 'marks') return picture(DIR + 'marks.webp?v=1').then(function (im) {
+        var d = document.createElement('canvas'), y, px, k, a; d.width = d.height = N; y = d.getContext('2d', { willReadFrequently: true }); y.setTransform(1, 0, 0, -1, 0, N); y.imageSmoothingQuality = 'high'; y.drawImage(im, 0, 0, N, N); px = y.getImageData(0, 0, N, N).data;
+        for (k = 0; k < px.length; k += 4) if (px[k + 3] < 255) { a = Math.pow(px[k + 3] / 255, 1 / 2.2); px[k] *= a; px[k + 1] *= a; px[k + 2] *= a; }
+        put(A, i, N, new Uint8Array(px.buffer)); done++; if (onProgress) onProgress(done / S.L.length);
+      });
       return picture(DIR + l[0] + (low ? '.low' : '.' + N) + '.webp?v=' + VERSION).then(function (im) {
         x.drawImage(im, 0, 0);
         var k, o;

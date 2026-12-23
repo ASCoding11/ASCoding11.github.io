@@ -1,0 +1,105 @@
+"""words.py: everything said on the radio. All invented: the stations, the hosts, the companies, the jokes. A bar | is a breath.
+STATIONS: id -> (name on the screen, frequency, voice, speed, lines). Lines whose name begins with `hot` play when the police have
+been after you lately; `night` after dark; `rain` in the rain; `id` between pieces; the rest whenever."""
+STATIONS = {
+ 'stoop': ('Stoop', '98.3', 'am_fenrir', 1.04, {
+  'id1': "Stoop, ninety-eight three. | Sit down. Everybody else did.",
+  'id2': "You're on the Stoop with Dez. | No requests. I live here.",
+  'a1': "That one was made on a kitchen table in the Bronx, | next to a rice cooker. If you hear a click at the end, | dinner was ready.",
+  'a2': "Shout out to the man on my block who's been double parked since March. | At this point, sir, that's a building.",
+  'a3': "My landlord says the heat is fine. | My landlord is wearing a coat when he says it.",
+  'a4': "Somebody asked me what makes a good beat. | Simple. If your upstairs neighbour knocks back in time, it's a good beat.",
+  'night1': "It's late. The corner store cat is on patrol. | Be respectful. That cat is management.",
+  'rain1': "Raining out there. | Umbrella guy was charging five. Now it's twelve. | That's the only market I trust.",
+  'hot1': "Sirens all the way down my street tonight. | Whoever that is, I hope you know where you're going, | because they brought the good cars."}),
+ 'night': ('Night Line', '102.3', 'af_bella', 0.92, {
+  'id1': "Night Line, | one oh two point three. | Keep both hands on the wheel.",
+  'id2': "This is Vera Lune. | The bridges are lit. | You're nearly somewhere.",
+  'a1': "A driver called to say she's crossed the Manhattan Bridge four times this evening. | She isn't lost. | She just likes the song.",
+  'a2': "There are eight million windows in this city. | Somebody in one of them | just turned this up.",
+  'a3': "I got a letter from a lighthouse keeper. | An actual letter. | He says we come in clear on Tuesdays.",
+  'a4': "If the light is red, | let it be red. | It's one of the few pauses you get for free.",
+  'night1': "Two hours when the city belongs to bakers, | drivers, | and people who said they'd leave the party early. | Good evening to all three.",
+  'rain1': "Rain on the glass. | I won't talk over it.",
+  'hot1': "I can see blue lights from the studio. | They're moving fast. | So is somebody else."}),
+ 'blue': ('Blue Window', '88.6', 'bm_george', 0.94, {
+  'id1': "Blue Window, eighty-eight six. | Jazz, and occasionally silence, | which is also jazz.",
+  'id2': "Auden Pike here, on Blue Window. | Do take your hat off. It's a small room.",
+  'a1': "Our bass player tonight has asked me not to mention his solo. | He played one. | I've mentioned it.",
+  'a2': "That was recorded in a basement on Christopher Street, in one take, | because the second take was a fire drill.",
+  'a3': "A listener writes that all jazz sounds the same to him. | I've read his letter twice, | and it sounded different each time.",
+  'a4': "The piano is a Hartwell upright from nineteen thirty-one. | It has been dropped down two staircases. | We tune around it.",
+  'night1': "The last set of the evening. | The chairs are on the tables. | Nobody has told the drummer.",
+  'rain1': "It is raining on West Fourth Street, | in five four, I believe.",
+  'hot1': "I'm told there's some sort of pursuit going on outside. | We shall simply play over it."}),
+ 'fuego': ('Fuego', '94.3', 'ef_dora', 1.05, {
+  'id1': "¡Estás en Fuego, noventa y cuatro punto tres! | Sube el volumen, que el vecino ya está despierto.",
+  'id2': "Soy Marisol Vega, y esto es Fuego. | Si no estás bailando, revisa el pulso.",
+  'a1': "Mi abuela dice que esta canción necesita más conga. | Mi abuela dice eso de todo. | Hasta de las noticias.",
+  'a2': "Saludos a la gente de Washington Heights, | que tiene fiesta en la acera, en la escalera, | y en mi buzón de voz.",
+  'a3': "Me preguntan cómo encontrar estacionamiento en Manhattan. | Muy fácil: | llega en mil novecientos ochenta y siete.",
+  'a4': "Llamó un señor para dedicarle esta a su esposa, | que está en el asiento de al lado, | pidiéndole que use el GPS.",
+  'night1': "Son esas horas en que el pan todavía no sale | y la fiesta todavía no entra. | Aquí nadie se duerme.",
+  'rain1': "¿Lluvia? | Eso no es lluvia, mi amor. | Eso es percusión.",
+  'hot1': "Hay sirenas por todas partes esta noche. | Tranquilos, | que van a tiempo con la clave."}),
+ 'base': ('Basement', '105.5', 'af_nicole', 1.0, {
+  'id1': "You're in the Basement. | One oh five point five. | Mind the pipe.",
+  'id2': "Nix. | Basement. | No talking.",
+  'a1': "I'm supposed to say something here. | That was it.",
+  'a2': "The fog machine is broken. | That's just fog.",
+  'a3': "Lost property has one glove, | three left shoes, | and a man called Trevor. | Please collect Trevor.",
+  'a4': "The next one is eleven minutes long. | We've cut it to one. | You're welcome, and I'm sorry.",
+  'night1': "If you can see daylight, | you're in the wrong room.",
+  'rain1': "It's wet upstairs. | Stay down here.",
+  'hot1': "Someone's being chased up there. | A hundred and twenty-eight beats a minute, | by the sound of it."}),
+ 'grate': ('The Grate', '92.7', 'am_michael', 1.08, {
+  'id1': "The Grate, ninety-two seven! | Loud music from under the street!",
+  'id2': "Gus Rourke, on the Grate. | My doctor says turn it down. | I can't hear my doctor.",
+  'a1': "That band broke up during that song. | Listen again. | You can hear the exact moment.",
+  'a2': "Our studio is directly under the express track, | so every fourteen minutes | the whole station gets a free bass solo.",
+  'a3': "A guy wrote in to say we only play three chords. | Wrong. | It's two, and one of them is played with feeling.",
+  'a4': "I've had the same leather jacket since ninety-four. | It now has its own apartment.",
+  'night1': "It's after dark, my neighbours hate me, | and I've got forty more of these.",
+  'rain1': "It's pouring, the studio's leaking, | and I'm holding a live microphone. | Rock and roll!",
+  'hot1': "If you're the one with all those cops behind you, | this next one's for you. | Drive safe, you maniac."}),
+}
+# City Desk 1370: only talk. (voice, words) one after another; `Strand` reads, `Vance` argues, `Pell` watches the traffic from a very small helicopter
+CAST = {'S': ('af_sarah', 1.02), 'V': ('bm_fable', 1.0), 'P': ('am_puck', 1.12), 'C': ('af_kore', 1.0), 'D': ('af_aoede', 1.0)}
+DESK = {
+ 'id1': "S: City Desk, thirteen seventy. | All the news that would sit still. I'm Paula Strand.",
+ 'id2': "S: City Desk, thirteen seventy. | We've checked most of this.",
+ 'hale1': "S: Developer Corwin Hale says his new tower, Hale Meridian, will be, quote, a gift to the city. | The city has asked if there's a receipt. || S: At nine hundred and sixty apartments, it will cast a shadow four blocks long. | Mister Hale's office describes the shadow as complimentary.",
+ 'hale2': "S: Tenants on Water Street say Hale Properties has offered to buy their building again, | this time with a fruit basket. || C: The pears were wax. | I bit one. || S: Hale Properties says the pears were decorative, and so was the offer.",
+ 'marlow': "S: City Patrol's Detective Ines Marlow was asked today whether last month's gallery robbery was the work of professionals. || D: They locked up behind them. | Nobody in this city locks up behind them. || S: The investigation continues.",
+ 'ferry': "S: The East River ferry was delayed forty minutes this morning by a swan. | A spokesperson said the swan had, quote, the right of way and the attitude.",
+ 'pigeon': "S: A pigeon that rides the Q train every weekday has been given its own commuter card. | Officials say it is the only passenger who has never held the doors.",
+ 'traffic1': "S: Traffic now, with Buddy Pell. || P: Thanks Paula! It's bad! | The bridge is slow, the tunnel's slow, and Second Avenue is technically a car park! | If you're on the Drive, wave, I can see you! || S: Buddy, are you all right up there? || P: It's a very small helicopter, Paula!",
+ 'traffic2': "S: Buddy Pell has the roads. || P: Paula, there's a mattress on Canal Street! | People are going around it! One man is on it! | He looks great! || S: Alternate routes? || P: Honestly? Lie down!",
+ 'vance1': "V: Howard Vance, and this is Vance Versus. | Tonight: bicycle bells. Too friendly? | You're on the air. || C: Hi Howard. I just think a bell is polite. || V: Polite! | She says polite! | Madam, a bell is a doorbell with ambition. | Next caller!",
+ 'vance2': "V: Vance Versus, and I'm furious about bagels. | They put a hole in it, and they charge me for the hole. || C: Howard, the hole is free. || V: Then where is it on the receipt?",
+ 'vance3': "V: I've lived in this city for fifty years and I have never once been to the top of anything. || C: Why not? || V: Because then I'd be a tourist, | and I'd have to walk slowly.",
+ 'weather1': "S: Weather. | It will be warm, then warmer, then somebody will open a hydrant.",
+ 'weather2': "S: The weather. | Look up. | If your face gets wet, that's rain. We'll have more on this story as it falls.",
+ 'chess': "S: The Washington Square chess final ended after nine hours, | when both players realised they were waiting for the other one to move.",
+ 'hot1': "S: Breaking news. | City Patrol units are in pursuit of a vehicle in Manhattan. | Drivers are asked to keep right, | and to stop filming with both hands.",
+ 'hot2': "S: We're hearing about a police chase in progress. | Buddy? || P: I see them, Paula! | They're going the wrong way! | Now they're going the right way, but on the pavement!",
+ 'night1': "S: It's the overnight desk. | Nothing has happened for eleven minutes. | We're watching it closely."}
+# adverts, on every station but Fuego, which has its own
+ADS = {
+ 'mole': "D: Is your apartment too small? | Good news. It's not small. It's Compact Plus! | From Shoebox and Daughters, realtors. | Every listing has a door. | V: Some doors shared.",
+ 'gym': "P: Do you want it? | How badly do you want it? | Do you want it for sixty-nine dollars a month, | with a joining fee, a leaving fee, and a fee for looking at the pool? | Grindstone Gym! | You'll quit. We won't let you!",
+ 'soda': "C: Fizzle. | The drink that tastes like a colour. | S: Now in Loud Blue. | V: Fizzle is not a source of anything.",
+ 'bastion': "V: You have things. | Other people have seen them. | Bastion Security: large men, standing near your things. | S: Bastion is a subsidiary of Hale Properties. | V: Also standing near you.",
+ 'phone': "D: The new Slab Nine. | It's thinner. | C: How thin? | D: We've lost six. | S: Slab. Please don't put it down.",
+ 'lawyer': "P: Hurt? Confused? Hit by a hot dog cart? | Call Lenny Fusco! | He's a lawyer! | V: Lenny Fusco is a lawyer on most weekdays.",
+ 'nell': "S: Nell's Diner, on the Lower East Side. | Eggs. Coffee. | Pie if you're nice. | C: She'll know if you're not nice.",
+ 'mattress': "P: Everything must go! | Sleep Depot is closing down! | We've been closing down since nineteen ninety-one, | and we have never been more serious!",
+ 'bank': "V: At First Granite Bank, we believe your money should work hard, | in a room you're not allowed to see. | S: First Granite. | Fees may apply. Fees do apply.",
+ 'cat': "C: Does your cat ignore you? | Try Aloof, the only cat food endorsed by cats | who did not come when we called.",
+}
+ADS_ES = {
+ 'colchon': "ef_dora: Colchones Don Félix. | Tan cómodos, que Don Félix no ha llegado a trabajar. | Vamos por el tercer día.",
+ 'abogado': "em_alex: ¿Te atropelló un carrito de perros calientes? | Llama a Lenny Fusco. | Es abogado. | ef_dora: Casi todos los días.",
+ 'gimnasio': "em_alex: Gimnasio Piedra Dura. | Entras cuando quieres. | Salir es otro trámite.",
+ 'nell': "ef_dora: La cafetería de Nel, en el bajo Manhattan. | Huevos, café, y pastel si te portas bien. | Ella se entera.",
+}

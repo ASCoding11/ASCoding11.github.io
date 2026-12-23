@@ -1,9 +1,10 @@
 /*
  * Characters (RP.Chars): loads the rigged people and moves them with the motion library (RP.Anim, js/anim.js).
  *
- * Assets (assets/; licences in CREDITS.md): twelve people made from Microsoft Rocketbox avatars by tools/chars (the
- * agent, five guards, six guests), one GLB each, all on one 67-joint skeleton, and the motion library made by
- * tools/anims (anim.json + anim.bin). BODIES says who there is, KINDS which bodies a kind of person may have.
+ * Assets (assets/people; licences in credits/people.md): the cast, the Bastion's guards, City Patrol, robbers and 44 New
+ * Yorkers, one GLB each, made by tools/people, all on one 67-joint skeleton; and the motion library from Agent 00X
+ * (anim.json + anim.bin). BODIES says who there is, KINDS which bodies a kind of person may have. Only some are there at
+ * the start; the rest come while the game runs (C.loadLate), and a kind that is not there yet gives a New Yorker.
  *
  * Actor (1 unit = 1 m, feet at the origin, facing +Z, +X is the character's left):
  *   a.root                           Group to place in the world (position = feet, rotation.y = yaw)
@@ -28,6 +29,7 @@
  *   a.flinch(dirX, dirZ, k)          a quick hit reaction (world direction the hit came FROM)
  *   a.die({...})                     falls: the clip that suits the way he was hit and moving, bent to the room there is
  *   a.update(dt)                     advance (once per rendered frame, after drive)
+ *   a.say(seconds|text, mood), a.setMood(name, k) or a.mood(...), a.lookAt(point|null) or a.look(...)   the face (js/faces.js)
  *   a.bone(name), a.head(), a.chest(), a.pelvis(): world positions for aiming, hit boxes and sight lines
  *
  * How a pose is made each frame (layered the way shipped third-person games do it):
@@ -57,7 +59,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '2', ANIM_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '3', ANIM_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -68,18 +70,20 @@
     // Grand Burglary's own people (tools/people): a body, a head made from an invented face, and the shapes that move it
     mara: { own: 1, fem: true }, jonah: { own: 1 },
     odell: { own: 1, late: true }, nell: { own: 1, fem: true, late: true }, dov: { own: 1, late: true }, fenn: { own: 1, fem: true, late: true }, hale: { own: 1, late: true }, marlow: { own: 1, fem: true, late: true },
-    sentry: {}, sentry2: {}, enforcer: {}, marksman: {}, elite: { shades: 1 },
-    civm1: { civ: true }, civm2: { civ: true }, civm3: { civ: true }, civf1: { civ: true, fem: true }, civf2: { civ: true, fem: true }, civf3: { civ: true, fem: true },
-    // the villa's party (late: fetched once the menu is up, C.loadLate)
-    partym1: { civ: true, late: true, tints: [null] }, partym2: { civ: true, late: true, tints: [null] }, waiter: { civ: true, late: true, tints: [null] },
-    partyf1: { civ: true, fem: true, late: true, tints: ['#8a1424', '#0f5c49', '#23356e', '#d8b27a', '#2a2a30', '#b8a9c4'] }, partyf2: { civ: true, fem: true, late: true, tints: [null, '#b9c4d2', '#d08a7c', '#5f6468'] }
+    // the Bastion's guards; City Patrol; robbers
+    sentry: { own: 1 }, sentry2: { own: 1, fem: true }, enforcer: { own: 1 }, marksman: { own: 1 }, elite: { own: 1, shades: 1 },
+    patrol1: { own: 1, late: true }, patrol2: { own: 1, late: true }, patrolf: { own: 1, fem: true, late: true }, rob1: { own: 1, late: true }, rob2: { own: 1, fem: true, late: true }
   };
   var KINDS = {
     mara: ['mara'], jonah: ['jonah'], odell: ['odell'], nell: ['nell'], dov: ['dov'], fenn: ['fenn'], hale: ['hale'], marlow: ['marlow'],
-    agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'],
-    guest: ['civm1', 'civf1', 'civm2', 'civf2', 'civm3', 'civf3'],
-    party: ['partym1', 'partyf1', 'partym2', 'partyf1', 'partyf2'], waiter: ['waiter']
+    agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'], patrol: ['patrol1', 'patrol2', 'patrolf'], robber: ['rob1', 'rob2'],
+    guest: [], party: [], waiter: []                                         // New Yorkers: filled below, and as they arrive
   };
+  // New Yorkers (tools/people/who.py, NY): 25 men and 19 women. Six come with the game; the rest arrive while it runs, a different
+  // handful each time, as many as the machine has room for (each is some 12 MB of pictures on the graphics card).
+  var FIRST = ['nym06', 'nyf01', 'nym02', 'nyf09', 'nym11', 'nyf13'], ROOM = { low: 6, medium: 22, high: 44 };
+  (function () { for (var i = 1; i <= 44; i++) { var f = i > 25, n = (f ? 'nyf' : 'nym') + ('0' + (f ? i - 25 : i)).slice(-2); BODIES[n] = { own: 1, civ: true, fem: f, ny: 1, late: FIRST.indexOf(n) < 0, tints: [null] }; } })();
+  KINDS.guest = KINDS.party = KINDS.waiter = FIRST.slice();
   var TINTS = [null, '#c9d6e8', '#ead9c4', '#b9b4ae', '#d8c0bd'];
 
   // ------------------------------------------------------------------ loading
@@ -118,7 +122,10 @@
   C.loadLate = function () {
     return C._late || (C._late = C.load().then(function () {
       // four at a time; one that does not come is left out, and the rest go on
-      var q = Object.keys(BODIES).filter(function (n) { return BODIES[n].late; }), next = function () { var n = q.shift(); return n ? loadGLB(n, function () {}).then(function (g) { return template(n, g); }).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }).then(next) : null; };
+      var all = Object.keys(BODIES).filter(function (n) { return BODIES[n].late; }), ny = all.filter(function (n) { return BODIES[n].ny; }), i, j, x;
+      for (i = ny.length - 1; i > 0; i--) { j = Math.random() * (i + 1) | 0; x = ny[i]; ny[i] = ny[j]; ny[j] = x; }
+      ny.length = Math.min(ny.length, Math.max(0, (ROOM[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
+      var q = all.filter(function (n) { return !BODIES[n].ny; }).concat(ny), next = function () { var n = q.shift(); return n ? loadGLB(n, function () {}).then(function (g) { return template(n, g); }).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }).then(next) : null; };
       return Promise.all([next(), next(), next(), next()]);
     }).catch(function () {}));
   };
@@ -143,7 +150,7 @@
       m.map.anisotropy = low ? 2 : 6; if (m.normalMap) m.normalScale.set(1, 1);
       if (BODIES[name].own) shadeOwn(m, hair, u); else if (hair) shadeHair(m); else shade(m);
     });
-    TEMPLATES[name] = root;
+    TEMPLATES[name] = root; if (BODIES[name].ny && KINDS.guest.indexOf(name) < 0) KINDS.guest.push(name);
     return Promise.all(jobs.map(halve));
   }
 
@@ -249,7 +256,7 @@
   var TINTED = {};
   function tinted(name, m, hex) {
     var k = name + hex; if (TINTED[k]) return TINTED[k];
-    var c = m.clone(); c.userData = { tint: { value: RP.col(hex) } }; shade(c); return (TINTED[k] = c);
+    var c = m.clone(); c.userData = { tint: { value: RP.col(hex) } }; if (BODIES[name].own) shadeOwn(c, false, TEMPLATES[name].userData); else shade(c); return (TINTED[k] = c);
   }
 
   // ------------------------------------------------------------------ bone helpers
@@ -417,7 +424,7 @@
   }
   // how people stand about: the agent and the guards square and still, guests one of these each; and what each may do
   // now and then while standing with nothing else to do (one-shots that start and end in the plain idle)
-  var IDLES = { m: ['idle', 'wait', 'scuff'], f: ['idleF', 'waitF', 'idleF'] };
+  var IDLES = { m: ['idle', 'wait', 'idle'], f: ['idleF', 'waitF', 'idleF'] };
   var HABITS = { player: ['brush1', 'neck', 'brush2', 'look'], guard: ['look'] };
   // what someone talking, listening or on the phone does (setIdle('chat'))
   var CHAT = { m: ['talk', 'talk2', 'listen', 'phone', 'text'], f: ['talkF', 'talkF2', 'textF'] };
@@ -505,7 +512,7 @@
     model.traverse(function (o) {
       if (o.isBone) bones[o.name] = o;
       if (!o.isMesh) return;
-      if (tint && o.name !== 'Hair') o.material = tinted(name, o.material, tint);
+      if (tint && tint !== 'none' && !/^Hair|^Face/.test(o.name)) o.material = tinted(name, o.material, tint);
       meshes.push(o); o.visible = !!o.userData.lods[0];
     });
     this.lodLevel = 0;
@@ -1676,8 +1683,9 @@
   C.spawn = function (kind, opts) {
     opts = opts || {}; if (!KINDS[kind]) kind = 'sentry';
     var a = new Actor(kind, opts);
-    if (Math.random() < (a.def.shades || (a.def.civ ? 0.3 : 0))) addShades(a);
+    if (!opts.plain && Math.random() < (a.def.shades || (a.def.civ ? 0.08 : 0))) addShades(a);
     return a;
   };
-  C.KINDS = KINDS; C.BODIES = BODIES;
+  C.KINDS = KINDS; C.BODIES = BODIES; C.template = function (n) { return TEMPLATES[n] || null; };
+  C.CLOTH = ['#c4d2e6', '#e8d3b8', '#a9a6a2', '#9db0a4', '#c9a9a4', '#8f98ad', '#b09a82'];       // washes for the clothes, for people of whom there are two (js/crowd.js)
 })();
