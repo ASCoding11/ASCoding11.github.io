@@ -18,6 +18,7 @@
   function bodyKit(L, id) {
     return (put, B) => {
       const { zF, zR, hw, over, topC, TR, PM, dark, secn } = B, box = (w, h, d, r) => MK.box(w, h, d, r || 0.01), k = L.kit;
+      details(put, B, L, DR.carOf(id));
       if (k > 0) {
         const f = secn(zF - 0.12), r = secn(zR + 0.12), zz = [zF - 0.10, zF + 0.05];
         put(MK.at(MK.slab([[-hw * 0.93, -0.28], [hw * 0.93, -0.28], [hw * 0.86, 0.02], [hw * 0.4, 0.13], [-hw * 0.4, 0.13], [-hw * 0.86, 0.02]], 0.03, 0.006), 0, f.b - 0.01, zz[0] + 0.02, PI / 2), '#121418', TR);
@@ -39,8 +40,39 @@
       }
     };
   }
+  // the small things that make a car look made: panel gaps, vents, a dark tail panel, marker lamps, a sun strip and a number
+  const NUM = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+  function details(put, B, L, c) {
+    const { zF, zR, hw, over, side, topC, secn, beltAt, TR, PM } = B, S = MK.CARS[c.kind], z = S.cab.z, GAP = '#17181c', low = !S.bed && c.kind !== 'van', no = 11 + DR.CARS.indexOf(c) * 9;
+    const up = (g, s) => { // turn a sheet to face up (or, given a side, outwards)
+      const N = g.attributes.normal.array; let m = 0; for (let i = 0; i < N.length; i += 3) m += s ? N[i] * s : N[i + 1] + N[i + 2] * 0.2; if (m < 0) { const ix = g.index.array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; } for (let i = 0; i < N.length; i++) N[i] = -N[i]; } return g;
+    }, flat = (A, C, col, m) => put(up(MK.sheet([A, C], () => 'l', true).l), col, m || { r: 0.8 });
+    const gap = (P, dx, dz) => flat(P.map(([a, b]) => over(a - dz, b - dx, 0.005)), P.map(([a, b]) => over(a + dz, b + dx, 0.005)), GAP);
+    const run = (z0, z1, x0, x1, n) => { const P = []; for (let i = 0; i <= n; i++) P.push([DR.lerp(z0, z1, i / n), DR.lerp(x0, x1, i / n)]); return P; };
+    const nose = zF - 0.24, foot = z[0] + 0.10, bon = nose - foot > 0.4;
+    if (bon) { // bonnet: a gap down each side and across the front, and a pair of vents
+      for (const s of [1, -1]) { const A = [], C = []; for (const [a, b] of run(foot, nose, s * hw * 0.74, s * hw * 0.62, 12)) { A.push(over(a, b - 0.008, 0.005)); C.push(over(a, b + 0.008, 0.005)); } flat(A, C, GAP); }
+      gap(run(nose, nose, -hw * 0.62, hw * 0.62, 10), 0, 0.008);
+      if (c.kind !== 'muscle' && c.kind !== 'classic') for (const s of [1, -1]) for (let i = 0; i < 3; i++) { const q = DR.lerp(foot, nose, 0.36 + i * 0.10), A = [], C = []; for (let j = 0; j <= 4; j++) { const x = s * hw * DR.lerp(0.20, 0.46, j / 4); A.push(over(q, x, 0.006)); C.push(over(q + 0.034, x, 0.006)); } flat(A, C, GAP); }
+    }
+    if (low && z[3] - zR > 0.3) for (const s of [1, -1]) { const A = [], C = []; for (const [a, b] of run(z[3] - 0.08, zR + 0.10, s * hw * 0.70, s * hw * 0.72, 8)) { A.push(over(a, b - 0.008, 0.005)); C.push(over(a, b + 0.008, 0.005)); } flat(A, C, GAP); }
+    const r = secn(zR), rh = r.ed - r.b, f = secn(zF), fh = f.ed - f.b, at = (g, x, y, q) => MK.at(g, x, y, q);
+    if (S.rear === 'wide') put(at(MK.box(r.w * 1.80, rh * 0.25, 0.04, 0.012), 0, r.b + rh * 0.71, zR + 0.012), '#15171c', TR);
+    for (const s of [1, -1]) { // indicators at the corners, reflectors low on the tail
+      const a = side(zF - 0.20, 0.58, s, 0.004), b = side(zR + 0.20, 0.52, s, 0.004); put(at(MK.box(0.022, 0.045, 0.13, 0.008), ...a), '#ff9d2e', { r: 0.3, e: 0.25 }); put(at(MK.box(0.022, 0.045, 0.13, 0.008), ...b), '#d8222a', { r: 0.3, e: 0.2 });
+      if (low) put(at(MK.box(0.13, 0.055, 0.05, 0.012), s * f.w * 0.72, f.b + fh * 0.22, zF - 0.03), '#fff3d2', { r: 0.2, e: 0.35 });
+    }
+    if (low && c.kind !== 'convertible') { // a sun strip across the top of the windscreen
+      const y1 = S.H - 0.045, y0 = beltAt(z[0]), wx = hw * S.cab.w[1], bx = hw * S.cab.w[0], pt = (u, x) => { const w = DR.lerp(wx, bx, u) * 0.90; return [x * w, DR.lerp(y1, y0, u) + 0.020, DR.lerp(z[1], z[0], u) + 0.030 - 0.05 * x * x]; }, A = [], C = []; for (let i = 0; i <= 8; i++) { const x = i / 4 - 1; A.push(pt(0.03, x)); C.push(pt(0.20, x)); } flat(A, C, L.two, PM); }
+    if (L.style !== 2 && L.style !== 4) for (const s of [1, -1]) { // the number on a round patch on each door
+      const zc = (S.doors[0] + S.doors[1]) / 2 + 0.02, h = r.ed - r.b, sec = secn(zc), H = sec.ed - sec.b, q0 = 0.56, R = 0.185, P = (dz, dy, off) => side(zc + dz, q0 + dy / H, s, off), rows = [];
+      for (let j = 0; j <= 8; j++) { const row = []; for (let i = 0; i <= 16; i++) { const a = i / 16 * PI; row.push(P(Math.cos(a) * R, Math.sin(a) * R * (j / 4 - 1), 0.006)); } rows.push(row); } put(up(MK.sheet(rows, () => 'l', true).l, s), '#f4f1ea', { r: 0.6 });
+      String(no).split('').forEach((d, i) => { const o = (i - 0.5) * 0.145, w = 0.045, u = 0.085, t = 0.013, seg = { a: [-w, u, w, u], b: [w, u, w, 0], c: [w, 0, w, -u], d: [-w, -u, w, -u], e: [-w, 0, -w, -u], f: [-w, u, -w, 0], g: [-w, 0, w, 0] };
+        for (const k of NUM[d]) { const [x0, y0, x1, y1] = seg[k], hz = y0 === y1, m = -s, a = (x, y) => P(m * (o + x + y * 0.22), y, 0.012); put(up(MK.sheet(hz ? [[a(x0 - t, y0 - t), a(x1 + t, y0 - t)], [a(x0 - t, y0 + t), a(x1 + t, y0 + t)]] : [[a(x0 - t, y1 - t), a(x0 + t, y1 - t)], [a(x0 - t, y0 + t), a(x0 + t, y0 + t)]], () => 'l', false).l, s), '#17181c', { r: 0.7 }); } });
+    }
+  }
   const wheelCache = new Map();
-  function wheelGeo(L, r, w, d) { const k = [L.rim, L.rimc, r.toFixed(2), w.toFixed(2), d].join(); let g = wheelCache.get(k); if (!g) { g = MK.wheel({ r, w, rim: RIMS[L.rim][0], c: L.rimc, size: RIMS[L.rim][0] === 'steel' ? 0.66 : 0.74, detail: d }); wheelCache.set(k, g); } return g; }
+  function wheelGeo(L, r, w, d) { const k = [L.rim, L.rimc, r.toFixed(2), w.toFixed(2), d].join(); let g = wheelCache.get(k); if (!g) { g = MK.wheel({ r, w, rim: RIMS[L.rim][0], c: L.rimc, size: RIMS[L.rim][0] === 'steel' ? 0.66 : 0.74, detail: d }); const q = g.attributes.surf; if (q) for (let i = 0; i < q.count; i++) if (q.getY(i) > 0.4) { q.setY(i, 0.30); q.setZ(i, Math.max(q.getZ(i), 0.10)); } /* less mirror, more colour: bare metal went black under a dark sky */ wheelCache.set(k, g); } return g; }
 
   const mats = {};
   const mat = (env) => mats.car || (mats.car = MK.mat({ env: 1 }));

@@ -28,7 +28,7 @@
     { id: 'bramble', n: 'Bramble', kind: 'classic', price: 34000, m: 1010, L: 2.56, f: 0.51, cg: 0.47, kz: 0.48, muF: 1.18, muR: 1.05, kw: 190, red: 7800, lock: 48, lag: 0, boost: 0, paint: '#7d2434', cyl: 6, about: 'Old, light and on skinny tyres. Slides early and tells you everything.' },
     { id: 'anvil', n: 'Anvil', kind: 'muscle', price: 48000, m: 1690, L: 2.96, f: 0.55, cg: 0.52, kz: 0.51, muF: 1.24, muR: 1.13, kw: 360, red: 6600, lock: 46, lag: 0, boost: 0, paint: '#1f2a44', cyl: 8, about: 'Heavy, with more shove than sense. Steer it with your right foot.' },
     { id: 'nightjar', n: 'Nightjar', kind: 'gt', price: 68000, m: 1390, L: 2.88, f: 0.51, cg: 0.44, kz: 0.50, muF: 1.32, muR: 1.22, kw: 372, red: 8200, lock: 49, lag: 0.5, boost: 0.28, paint: '#5a3fb0', cyl: 6, about: 'A long-nosed grand tourer. Fast, planted, made for big sweepers.' },
-    { id: 'quillon', n: 'Quillon', kind: 'super', price: 95000, m: 1280, L: 2.76, f: 0.43, cg: 0.38, kz: 0.44, muF: 1.36, muR: 1.27, kw: 430, red: 9200, lock: 44, lag: 0.25, boost: 0.15, paint: '#12b5a6', cyl: 10, about: 'Engine behind you, less steering lock. Rewards good hands, punishes the rest.' }
+    { id: 'quillon', n: 'Quillon', kind: 'super', price: 95000, m: 1280, L: 2.76, f: 0.46, cg: 0.38, kz: 0.50, muF: 1.40, muR: 1.30, kw: 350, red: 9200, lock: 50, lag: 0.25, boost: 0.15, paint: '#12b5a6', cyl: 10, about: 'Engine behind you and very quick to turn. Rewards good hands, punishes the rest.' }
   ];
   const carOf = (id) => CARS.find((c) => c.id === id) || CARS[0];
 
@@ -287,22 +287,29 @@
     return inp;
   }
 
-  /* ---------- bots ---------- 
+  /* ---------- bots ----------
    * A bot's whole three minutes is worked out before the start from the battle's number, so every player's computer has the
    * same bots without sending anything. It runs round the loop at the speed the corners allow, tail out as far as the bend
-   * and its nerve say, and its points come from the same scoring as yours; now and then it loses it. */
+   * and its nerve say, and its points come from the same scoring as yours; now and then it loses it. Make them in order with makeBots: each one
+   * hangs back from the ones before it, or goes round, so two never sit in the same spot. */
   const BOTN = ['Mags', 'Otto', 'Pim', 'Reza', 'Tully', 'Jonah', 'Wren', 'Suki', 'Dov', 'Ines', 'Kofi', 'Lark', 'Benno', 'Yara', 'Huck', 'Mika'];
-  function makeBot(env, seed, k, secs) {
+  function makeBot(env, seed, k, secs, prev) { // prev: the bots made before this one, which it keeps clear of
     const r = rand(hash(seed + ':' + k)), skill = 0.35 + 0.65 * r(), N = env.n, ds = env.ds, V = new Float64Array(N), aL = lerp(6.2, 9.0, skill) * Math.pow(env.mu, 0.8), vmax = lerp(20, 27, skill) * Math.pow(env.mu, 0.3);
     for (let i = 0; i < N; i++) V[i] = Math.min(vmax, Math.sqrt(aL / Math.max(0.004, Math.abs(env.K[i]))));
     for (let p = 0; p < 2; p++) { for (let i = N * 2 - 1; i >= 0; i--) { const a = i % N, b = (i + 1) % N; V[a] = Math.min(V[a], Math.sqrt(V[b] * V[b] + 2 * 5.5 * env.mu * ds)); } for (let i = 0; i < N * 2; i++) { const a = i % N, b = (i + 1) % N; V[b] = Math.min(V[b], Math.sqrt(V[a] * V[a] + 2 * 4.2 * env.mu * ds)); } }
     const F = 10, M = Math.ceil(secs * F) + 1, D = { s: new Float32Array(M), l: new Float32Array(M), a: new Float32Array(M), v: new Float32Array(M), p: new Uint32Array(M), c: new Float32Array(M), m: new Float32Array(M) };
     const S = newScore(), car = newCar(spec('sprig')), O = {}; let s = env.start(k + 1).i * ds, v = 0, ang = 0, va = 0, wob = r() * 9, slipT = 14 + r() * 40, lat = (k % 2 ? -1 : 1) * 2.2, fail = 0, cash = 5; const lane = (r() - 0.5) * 2.4, quiet = { hit: () => false, clips: env.clips, mu: env.mu, pts: env.pts };
     for (let j = 0; j < M; j++) {
-      const t = j / F; for (let q = 0; q < 10; q++) {
-        const dt = 0.01, i = Math.floor(s / ds) % N, vt = V[i] * (fail > 0 ? 0.25 : 1); v += clamp(vt - v, -7 * dt, 5.5 * env.mu * dt * lerp(0.8, 1.15, skill)); s = (s + v * dt) % env.len;
+      const t = j / F; let cap = 99, away = null, best = 99;
+      for (const b of prev || []) { // gap: how far in front of us it is
+        const P = b.D, pl = P.l[j]; let gap = (P.s[j] - s) % env.len; if (gap > env.len / 2) gap -= env.len; if (gap < -env.len / 2) gap += env.len;
+        if (gap > 6.5 && gap < 34 && P.v[j] > 6) cap = Math.min(cap, Math.max(3, P.v[j] + (gap - 19) * 0.45)); else if (gap > -6.5 && gap <= 6.5 && t > 1) cap = Math.min(cap, Math.max(2.5, P.v[j] - 3.5));
+        const lim = P.v[j] > 6 ? 9 : 24; if (gap > -9 && gap < lim && Math.abs(gap) < best) { best = Math.abs(gap); const w = env.W[Math.floor(s / ds) % N] - 1.6, side = lat >= pl ? 1 : -1; away = pl + side * 3.4; if (Math.abs(away) > w) away = pl - side * 3.4; }
+      }
+      for (let q = 0; q < 10; q++) {
+        const dt = 0.01, i = Math.floor(s / ds) % N, vt = Math.min(cap, V[i] * (fail > 0 ? 0.25 : 1)); v += clamp(vt - v, -7 * dt, 5.5 * env.mu * dt * lerp(0.8, 1.15, skill)); s = (s + v * dt) % env.len;
         const kk = env.K[(i + Math.round(v * 0.45 / ds)) % N], need = clamp(kk * v * v / (aL + 0.01), -1, 1), tgt = fail > 0 ? 2.3 * Math.sign(ang || 1) * (fail > 0.9 ? 1 : 0.1) : Math.abs(need) < 0.13 ? ang * 0.35 : Math.sign(need) * lerp(0.32, 0.86, skill) * Math.pow(Math.abs(need), 0.45) * (1 + 0.10 * Math.sin(t * 1.7 + wob));
-        va += ((tgt - ang) * 26 - va * 8.4) * dt; ang += va * dt; const wantL = clamp(-Math.sign(kk) * Math.min(1, Math.abs(kk) * 45) * (env.W[i] - 3) * -0.55 + lane, -env.W[i] + 2.2, env.W[i] - 2.2); lat += clamp(wantL - lat, -2.2 * dt, 2.2 * dt);
+        va += ((tgt - ang) * 26 - va * 8.4) * dt; ang += va * dt; const wantL = clamp(-Math.sign(kk) * Math.min(1, Math.abs(kk) * 45) * (env.W[i] - 3) * -0.55 + lane, -env.W[i] + 2.2, env.W[i] - 2.2); lat += away == null ? clamp(wantL - lat, -2.2 * dt, 2.2 * dt) : clamp(clamp(away, -env.W[i] + 1.5, env.W[i] - 1.5) - lat, -4.5 * dt, 4.5 * dt);
         if (fail > 0) fail -= dt; slipT -= dt; if (slipT <= 0 && Math.abs(ang) > 0.4) { slipT = lerp(18, 60, skill) * (0.6 + r()); fail = 1.5; }
         if (q === 9) { env.at(s, lat, O); car.x = O.x; car.z = O.z; car.h = O.h + ang; car.v = v; car.slip = ang; car.off = false; car.hitV = 0; for (let z = 0; z < 5; z++) score(S, car, 0.02, { env: quiet, near: null }); S.ev.length = 0; if (S.len > cash && S.chain > 0) { bank(S); cash = lerp(2.5, 7.5, skill) * (0.6 + 0.8 * r()); S.len = 0; } }
       }
@@ -314,7 +321,8 @@
     bot.at = (t, o) => { const f = clamp(t * F, 0, M - 1.001), i = Math.floor(f), u = f - i; let sa = D.s[i], sb = D.s[i + 1]; if (sb < sa - env.len / 2) sb += env.len; env.at(lerp(sa, sb, u), lerp(D.l[i], D.l[i + 1], u), o); o.slip = lerp(D.a[i], D.a[i + 1], u); o.course = o.h; o.h = wrap(o.h + o.slip); o.v = lerp(D.v[i], D.v[i + 1], u); o.pts = D.p[i]; o.chain = D.c[i]; o.mult = D.m[i]; return o; };
     return bot;
   }
+  function makeBots(env, seed, n, secs) { const L = []; for (let k = 0; k < n; k++) L.push(makeBot(env, seed, k, secs, L.slice())); return L; }
 
-  root.DR = { DT, G, RAD, clamp, lerp, smooth, wrap, rand, hash, CARS, carOf, PARTS, partPrice, TUNE0, spec, newCar, place, step, collide, SC, newScore, score, bank, lose, buildEnv, autopilot, makeBot, PLACES: [] };
+  root.DR = { DT, G, RAD, clamp, lerp, smooth, wrap, rand, hash, CARS, carOf, PARTS, partPrice, TUNE0, spec, newCar, place, step, collide, SC, newScore, score, bank, lose, buildEnv, autopilot, makeBot, makeBots, PLACES: [] };
   if (typeof module !== 'undefined') module.exports = root.DR;
 })(typeof window !== 'undefined' ? window : globalThis);

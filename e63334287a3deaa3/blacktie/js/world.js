@@ -484,7 +484,7 @@
           var x = b.x + w.x, z = b.z + w.z;
           if (!W.navOk(x, z)) continue;
           var gy = W.nav.h[W.navCell(x, z)];
-          var hgt = b.y1 - gy;
+          var hgt = (b.ramp ? W.topAt(b, M.clamp(lz, -b.hz, b.hz)) : b.y1) - gy;
           if (hgt < 0.85) continue;
           if (W.blocked(x, gy + 0.1, z, TUN.radius, 1.5)) continue;   // a bollard, post or crate stands on the spot
           var p = { x: x, z: z, y: gy, dx: nd.x, dz: nd.z, low: hgt < 1.5, edge: i === 0 || i === n, box: b, taken: null };

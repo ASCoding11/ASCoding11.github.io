@@ -113,11 +113,11 @@ function drivers() {
       tries++;
       g = await p.evaluate((a) => { const M = SW.mission, id = a.id; if (SW.state !== 'play') SW.game.respawn(); B.step(30 + a.k * 47); let done = null, why = ''; if (!window.__h) { window.__h = 1; SW.on('mission:done', (m, d) => { window.__done = d; }); SW.on('mission:fail', (m, w) => { window.__why = w; }); } window.__done = null; window.__why = '';
         const can = id === 'car-order' ? (SW.player.place(SW.sites.garage.stand.x, SW.sites.garage.stand.z, 0), SW.garage.home('garage'), SW.heat.clear(), M.start(id)) : M.replay(id); const c0 = SW.save.cash; const note = can ? D[id].good(id) : 'would not start'; done = window.__done; why = window.__why;
-        return { done, why, note, paid: SW.save.cash - c0, saved: JSON.parse(localStorage.getItem('slickwater:save')).missions[id], open: M.available().map((d) => d.id), hp: Math.round(SW.player.health), errors: SW.errors.slice(), snap: B.snap(), active: M.active && M.active.id, wallet: SW.player.cash === SW.save.cash }; }, { id, k: tries });
+        return { done, why, note, paid: SW.save.cash - c0, saved: JSON.parse(localStorage.getItem('slickwater:save')).missions[id], open: M.available().map((d) => d.id), hp: Math.round(SW.player.health), errors: SW.errors.slice(), snap: B.snap(), active: M.active && M.active.id, wallet: SW.player.cash === SW.save.cash, quarter: Math.round(M.list.find((d) => d.id === id).reward / 20) * 5 }; }, { id, k: tries });
       if (!g.done) console.log('     go ' + tries + ' not finished: ' + (g.why || 'gave up') + ' | ' + g.note + ' | ' + JSON.stringify(g.snap));
     }
     if (ok(!!g.done, id + ': tried again from the Jobs list and finished, on go ' + tries)) {
-      ok(g.paid === g.done.reward && (id === 'car-order' ? g.paid >= 75 : g.paid >= J.pay) && g.wallet, id + ': pays $' + g.paid + (g.done.bonus ? ', $' + g.done.bonus + ' of it bonus' : ', no bonus'));
+      ok(g.paid === g.done.reward + g.done.prize && g.done.prize === (g.done.medal === 3 ? g.quarter : 0) && (id === 'car-order' ? g.paid >= 75 : g.paid >= J.pay) && g.wallet, id + ': pays $' + g.paid + (g.done.bonus ? ', $' + g.done.bonus + ' of it bonus' : ', no bonus') + (g.done.prize ? ', $' + g.done.prize + ' for a first gold' : ''));
       ok(!!g.saved && g.saved.done && g.saved.best > 0, id + ': time saved'); if (J.opens) ok(g.open.some((q) => q === J.opens), id + ': opens ' + J.opens); if (id === 'car-order') ok(g.open.includes(id), id + ': there is always another');
       const tt = Math.round(g.done.time); times.push(id + ' ' + Math.floor(tt / 60) + ':' + ('0' + tt % 60).slice(-2) + '  (' + g.note + ')');
     }

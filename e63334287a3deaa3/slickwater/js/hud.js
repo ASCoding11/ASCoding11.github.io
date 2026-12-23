@@ -69,7 +69,7 @@
   let built = false, hudRoot, scrRoot, tRoot, clock = 0, pendingPrompt = null;
   const D = {};                                   // HUD nodes
   const S = {};                                   // screens
-  const timers = { banner: 0, dist: 0, subs: 0, result: 0, health: 0, cashPop: 0 };
+  const timers = { banner: 0, dist: 0, subs: 0, result: 0, gold: 0, health: 0, cashPop: 0 };
   const toasts = [];                              // { node, t, out }
   const subsQ = [];                               // [who, line]
   let lastDistrict = null, lastHealth = null, cashShown = 0, cashTarget = 0, lastFlash = -9, lastSpotToast = -9;
@@ -249,7 +249,7 @@
 
     // mission result card: not a game state; shows over play, closes itself
     S.result = el('section', 'scr-result', scrRoot); S.result.hidden = true; S.result.setAttribute('data-box', 'result');
-    S.result.innerHTML = '<div class="panel card" data-act="closeresult"><span class="kicker"></span><h2></h2><p class="res-d"></p><p class="res-t"></p></div>';      // a tap or any key closes it
+    S.result.innerHTML = '<div class="panel card" data-act="closeresult"><span class="kicker"></span><h2></h2><p class="res-d"></p><p class="res-t"></p><p class="res-m"></p></div>';      // a tap or any key closes it
 
     // the big map
     S.map = el('section', 'sw-bigmap', scrRoot); S.map.hidden = true;
@@ -303,6 +303,13 @@
     s.querySelector('.set-note').hidden = st.quality === loadedQuality; const ln = s.querySelector('.lang-note'); if (ln) ln.hidden = BackRoomLang.get() === loadedLang;
   }
   // ---- the Jobs list: what there is, what is open, best times, and any finished job again
+  /* A medal: a word and a number (1 gold, 2 silver, 3 bronze) in its own shape, so the colour is never the only sign. */
+  const MEDAL = ['', 'Bronze', 'Silver', 'Gold'];
+  function medal(box, n) { const b = el('span', 'medal m' + n, box); el('i', '', b, String(4 - n)); el('span', '', b, T(MEDAL[n])); }
+  function nextMedal(box, d) {
+    const x = SW.mission && SW.mission.next ? SW.mission.next(d) : null; if (!x) return;
+    el('span', 'med-n', box, x.prize ? T('{m} at {t}: +{c}', { m: T(MEDAL[x.medal]), t: fmtTime(x.time), c: fmtCash(x.prize) }) : T('{m} at {t}', { m: T(MEDAL[x.medal]), t: fmtTime(x.time) }));
+  }
   function drawJobs() {
     const box = S.jobs.querySelector('.jobs-list'), ms = SW.mission, L = ms ? ms.list : []; box.textContent = '';
     for (let i = 0; i < L.length; i++) {
@@ -310,10 +317,12 @@
       el('b', '', tx, st === 'locked' ? '???' : T(d.title)); el('span', '', tx, st === 'locked' ? T('Do {t} first.', { t: ms.missing(d).map((n) => T(n)).join(', ') })
         : d.repeat ? (SW.save.orders.n ? T('For {g}. Delivered {n}, best pay {c}.', { g: T(d.giver), n: SW.save.orders.n, c: fmtCash(SW.save.orders.best) }) : T('For {g}. As many as you like, and the pay goes up.', { g: T(d.giver) }))
         : ms.active === d ? T('For {g}. You are on it.', { g: T(d.giver) }) : st === 'done' ? T('For {g}. Best time {t}.', { g: T(d.giver), t: fmtTime(ms.best(d)) }) + (hot > 0 ? ' ' + T('Hot: {t}.', { t: fmtTime(hot) }) : '') + (d.again != null ? ' ' + T('Again: {a}, or {b} unseen.', { a: fmtCash(d.again), b: fmtCash(d.again + d.unseen) }) : '') : T('For {g}. Its ring is on the map.', { g: T(d.giver) }));
+      if (st === 'done' && (d.medals || d.noMedal)) { const m = el('div', 'job-m', tx), h = ms.held(d); if (h) medal(m, h); if (d.noMedal) el('span', 'med-n', m, T(d.noMedal)); else nextMedal(m, d); }
       const now = ms.active === d, go = (label, h) => { const b = el('button', 'btn small' + (h ? ' hot' : ''), box2); b.type = 'button'; b.setAttribute('data-job', d.id); if (h) b.setAttribute('data-hot', '1'); el('span', 'face', b, label); }, box2 = ms.canReplay(d) ? el('div', 'job-go', row) : null;
       if (box2) { go(now && !ms.hot ? T('Start over') : st === 'done' ? T('Play again') : T('Try again')); if (hot) go(now && ms.hot ? T('Start over') : T('Play hot'), 1); }
     }
     el('p', 'job-note', box, T('Playing a finished job again pays half, plus any bonus. A burglary pays less: its line says how much.'));
+    if (L.some((d) => d.medals && ms.status(d) === 'done')) el('p', 'job-note', box, T('Medals are for time alone, on ordinary runs. The first gold on a job pays a prize once; bonuses for care are paid as always.'));
     if (L.some(ms.canHot)) box.insertBefore(el('p', 'job-note hot', null, T('Play hot: the Patrol is looking for you from the start. Full pay, and its own best time.')), box.firstChild);
   }
   function playJob(id, hot) {
@@ -382,7 +391,9 @@
     }
     else d = typeof detail === 'string' && detail ? T(detail) : T('Try it again from its marker on the map.');
     card.querySelector('.res-d').textContent = d; card.querySelector('.res-t').textContent = t; card.querySelector('.res-t').hidden = !t;
-    cls(card, 'fail', !ok); card.hidden = false; resultOn = true; resultAt = clock; show(D.banner, false); cls(hudRoot, 'result-on', true); timers.result = ok ? 4.5 : 4; restartAnim(card.firstChild);
+    const rm = card.querySelector('.res-m'), prize = ok ? num(detail && detail.prize, 0) : 0; rm.textContent = ''; rm.hidden = !(ok && m && m.medals && detail && !detail.hot);
+    if (!rm.hidden) { if (detail.medal) medal(rm, detail.medal); if (prize) { el('span', 'med-n', rm, T('First gold here: +{c}', { c: fmtCash(prize) })); timers.gold = 0.9; } else nextMedal(rm, m); }
+    cls(card, 'fail', !ok); card.hidden = false; resultOn = true; resultAt = clock; show(D.banner, false); cls(hudRoot, 'result-on', true); timers.result = prize ? 6 : ok ? 4.5 : 4; restartAnim(card.firstChild);
     if (ok && SW.Locker) SW.Locker.won(card.querySelector('.res-d'));                      // now and then one small note: a look earned
   }
   function closeResult() { resultOn = false; cls(hudRoot, 'result-on', false); if (S.result) S.result.hidden = true; timers.result = 0; const v = document.getElementById('view'); if (v && SW.state === 'play') v.focus({ preventScroll: true }); }
@@ -575,6 +586,7 @@
     }
     const pl = SW.city.places; for (const n in pl) square(g, sx(pl[n].x, pl[n].z), sy(pl[n].x, pl[n].z), 3.5 * dp, MC.paper, MC.ink, 1.5 * dp);
     const by = SW.garage && SW.garage.bay(); if (by) square(g, sx(by.x, by.z), sy(by.x, by.z), 5 * dp, MC.teal, MC.paper, 2 * dp);
+    if (SW.finds) SW.finds.marks(g, sx, sy, dp);
     const mm = missionMarks(); for (let i = 0; i < mm.length; i++) diamond(g, sx(mm[i].x, mm[i].z), sy(mm[i].x, mm[i].z), 7 * dp, mm[i].done ? null : MC.accent, mm[i].done ? MC.accent : MC.ink, 2 * dp);
     if (lvl > 0 && Hh.units && Hh.units.length) {
       const all = Hh.state === 'pursuit';
@@ -653,6 +665,7 @@
       placed.push(r); use.forEach((t, i) => label(t, x, y + (i - (use.length - 1) / 2) * fs * 1.1, 'center', dFont, 4 * dp));
     });
     const by = SW.garage && SW.garage.bay(); if (by) square(g, sx(by.x), sy(by.z), 5.5 * dp, MC.teal, MC.paper, 2 * dp);
+    if (SW.finds) SW.finds.marks(g, sx, (x, z) => sy(z), dp, true);
     missionMarks().forEach((m) => diamond(g, sx(m.x), sy(m.z), 8 * dp, m.done ? null : MC.accent, m.done ? MC.accent : MC.ink, 2 * dp));
     const ob = SW.mission && SW.mission.objective;
     if (hasXZ(ob)) diamond(g, sx(ob.x), sy(ob.z), 10 * dp, MC.accent, MC.ink, 2.5 * dp);
@@ -731,6 +744,7 @@
     if (timers.banner > 0 && (timers.banner -= dt) <= 0) show(D.banner, false);
     if (timers.dist > 0 && (timers.dist -= dt) <= 0) show(D.dist, false);
     if (timers.subs > 0 && (timers.subs -= dt) <= 0) nextSub();
+    if (timers.gold > 0 && (timers.gold -= dt) <= 0 && SW.audio && SW.audio.play) SW.audio.play('objective');       // a second small chime for a first gold
     if (timers.result > 0 && (timers.result -= dt) <= 0) closeResult();
     for (let i = toasts.length - 1; i >= 0; i--) {
       const t = toasts[i]; t.t -= dt;

@@ -481,19 +481,22 @@
  {
   "slug": "ringout",
   "folder": "ringout",
-  "name": "Ringout",
+  "name": "Sumo Duel",
   "cat": "Fighting",
   "players": "1 or 2, local or online",
-  "tag": "A push-out wrestling duel: shove the other wrestler out of the ring.",
-  "about": "Ringout is a push-out wrestling duel in a round ring. Pick one of six animal wrestlers and a ring in a courtyard, on an ice floe or on a rooftop. Shove, brace and sidestep to push your opponent over the edge. A match is first to 3 bouts, or first to 2 in Quick mode.",
+  "tag": "A sumo wrestling duel: push them out of the ring or put them on the floor.",
+  "about": "Sumo Duel is a sumo wrestling duel in a round ring. Pick one of six animal wrestlers and a ring in a courtyard, on an ice floe or on a rooftop. You lose a bout by leaving the ring or by touching the floor with anything but your feet. A match is first to 3 bouts, or first to 2 in Quick mode, and a tournament is 15 bouts: win 8 and you move up a rank.",
   "how": [
+   "Wait on your line for the ring to close, then press Shove to charge.",
    "Shove to push your opponent toward the edge.",
    "Brace when they shove, so you don't slide.",
-   "Sidestep at the right moment and let them charge out of the ring."
+   "Sidestep at the right moment and let them fall past you.",
+   "Walk into them to take a grip, then drive them out, throw them, dig in or break free."
   ],
-  "controls": "Player 1: WASD to move, Space to shove, Q to brace, E to sidestep. Player 2: arrows, / or U to shove, . or O to brace. Keys can be changed; controllers work.",
+  "controls": "Player 1: WASD to move, Space to shove, Q to brace, E to sidestep. Player 2: arrows, / or U to shove, . or O to brace, , or ; to sidestep. In a grip the same three keys throw, dig in and break free. Keys can be changed; controllers work.",
   "tips": [
-   "A sidestep near the edge beats a shove every time.",
+   "A brace stops a shove, but not a grip.",
+   "A throw works best on someone who is pushing hard.",
    "Keep yourself near the middle; the edge is where bouts are lost."
   ]
  },

@@ -6,6 +6,7 @@
  *   f.show(k)      unrolled over the original this far, 0 to 1
  *   f.wet(k)       0 fresh, 1 ruined: it sags, runs down the wall and makes a pool on the floor
  *   f.age, f.holds seconds since it was hung, and how many it lasts before it runs (js/heist.js counts)
+ *   f.flaw         the part of it that is clearly the wrong colour (js/paint.js), or ''; a guard who looks closely can tell
  *   f.free()       take it away again
  */
 (function () {
@@ -19,7 +20,7 @@
   function Fake(scene, p, seed, copy, dye) {
     var d = ART.WORKS[p.id], r = ART.rng(seed), w = 288, h = Math.round(w * d.h / d.w), i;
     if (h > 420) { w = Math.round(w * 420 / h); h = 420; }
-    this.p = p; this.d = d; this.w = w; this.h = h; this.age = 0; this.holds = copy.holds; this.k = 0; this.drawn = -1; this.noticed = false; this.seen = 0; this.done = false; this.group = new T.Group(); this.scene = scene;
+    this.p = p; this.d = d; this.w = w; this.h = h; this.age = 0; this.holds = copy.holds; this.flaw = copy.flaw || ''; this.eyed = 0; this.k = 0; this.drawn = -1; this.noticed = false; this.seen = 0; this.done = false; this.group = new T.Group(); this.scene = scene;
     var a = Math.atan2(p.nx, p.nz); this.group.position.set(p.x, p.y, p.z); this.group.rotation.y = a; scene.add(this.group);
     function canvas(cw, ch) { var c = document.createElement('canvas'); c.width = cw; c.height = ch; return c; }
     function tex(c) { var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; }

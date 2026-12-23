@@ -21,22 +21,22 @@
   class Smoke {
     constructor(scene, cap) {
       this.cap = cap; this.i = 0; this.live = 0;
-      const n = cap, g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+      const n = cap, g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([0, 1, 2, 3, 4, 5, 6, 7].flatMap((i) => { const a = (i + 0.5) * Math.PI / 4, r = 0.80 / Math.cos(Math.PI / 8); return [Math.cos(a) * r, Math.sin(a) * r, 0]; })), 3)); g.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5, 0, 5, 6, 0, 6, 7]); // eight sides, just round the puff: the empty corners of a square cost as much to draw as smoke does
       this.P = new Float32Array(n * 4); this.C = new Float32Array(n * 4); this.R = new Float32Array(n * 3);     // place + size, colour + alpha, turn + kind (0-3 puff, 4 spark) + height of the ground
       this.aP = new T.InstancedBufferAttribute(this.P, 4); this.aC = new T.InstancedBufferAttribute(this.C, 4); this.aR = new T.InstancedBufferAttribute(this.R, 3);
       for (const a of [this.aP, this.aC, this.aR]) a.setUsage(T.DynamicDrawUsage); g.setAttribute('ip', this.aP); g.setAttribute('ic', this.aC); g.setAttribute('ir', this.aR); g.instanceCount = 0;
       this.s = []; for (let k = 0; k < n; k++) this.s.push({ t: 9, life: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, a: 0, s0: 0, s1: 0, rot: 0, vr: 0, r: 1, g: 1, b: 1, k: 0 });
-      this.U = { map: { value: puffs() }, light: { value: new T.Color(1, 1, 1) }, shade: { value: new T.Color(0.6, 0.65, 0.75) }, fogC: { value: new T.Color(1, 1, 1) }, fogD: { value: new T.Vector2(100, 400) } };
+      this.U = { map: { value: puffs() }, light: { value: new T.Color(1, 1, 1) }, shade: { value: new T.Color(0.6, 0.65, 0.75) }, fogC: { value: new T.Color(1, 1, 1) }, fogD: { value: new T.Vector2(100, 400) }, expo: { value: 1 } };
       const m = new T.ShaderMaterial({ uniforms: this.U, transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
-        vertexShader: `attribute vec4 ip; attribute vec4 ic; attribute vec3 ir; varying float vG; varying vec2 vU; varying vec4 vC; varying float vK; varying float vY; varying float vF;
-          void main(){ vec4 mv = viewMatrix * vec4(ip.xyz, 1.0); float c = cos(ir.x), s = sin(ir.x); vec2 p = position.xy; vec2 q = vec2(p.x*c - p.y*s, p.x*s + p.y*c) * ip.w; vF = -mv.z; vG = (ip.y + viewMatrix[1][0] * q.x + viewMatrix[1][1] * q.y - ir.z) / max(0.25, ip.w * 0.55); mv.xy += q; vU = p * 0.5 + 0.5; vC = ic; vC.a *= smoothstep(1.2, 5.0, -mv.z); vK = ir.y; vY = q.y / max(ip.w, 0.01); gl_Position = projectionMatrix * mv; }`,
-        fragmentShader: `uniform sampler2D map; uniform vec3 light; uniform vec3 shade; uniform vec3 fogC; uniform vec2 fogD; varying vec2 vU; varying vec4 vC; varying float vK; varying float vY; varying float vF; varying float vG;
+        // colours are lit, fogged and tone-mapped (the same ACES curve as the scene) per corner, not per pixel: smoke covers a lot of pixels
+        vertexShader: `uniform vec3 light; uniform vec3 shade; uniform vec3 fogC; uniform vec2 fogD; uniform float expo; varying vec3 vL; varying vec3 vS;
+          vec3 aces(vec3 c){ c *= expo / 0.6; c = mat3(0.59719,0.07600,0.02840,0.35458,0.90834,0.13383,0.04823,0.01566,0.83777) * c; c = (c * (c + 0.0245786) - 0.000090537) / (c * (0.983729 * c + 0.4329510) + 0.238081); c = clamp(mat3(1.60475,-0.10208,-0.00327,-0.53108,1.10813,-0.07276,-0.07367,-0.00605,1.07602) * c, 0.0, 1.0); return mix(c * 12.92, 1.055 * pow(c, vec3(0.41666)) - 0.055, step(0.0031308, c)); }
+          attribute vec4 ip; attribute vec4 ic; attribute vec3 ir; varying float vG; varying vec2 vU; varying vec4 vC; varying float vK; varying float vY; varying float vF;
+          void main(){ vec4 mv = viewMatrix * vec4(ip.xyz, 1.0); float c = cos(ir.x), s = sin(ir.x); vec2 p = position.xy; vec2 q = vec2(p.x*c - p.y*s, p.x*s + p.y*c) * ip.w; vF = -mv.z; vG = (ip.y + viewMatrix[1][0] * q.x + viewMatrix[1][1] * q.y - ir.z) / max(0.25, ip.w * 0.55); mv.xy += q; vU = p * 0.5 + 0.5; vC = ic; vC.a *= smoothstep(1.0, 4.8, -mv.z); float fg = smoothstep(fogD.x, fogD.y, vF); vL = aces(mix(ic.rgb * light, fogC, fg)); vS = aces(mix(ic.rgb * shade, fogC, fg)); vK = ir.y; vY = q.y / max(ip.w, 0.01); gl_Position = projectionMatrix * mv; }`,
+        fragmentShader: `uniform sampler2D map; varying vec3 vL; varying vec3 vS; varying vec2 vU; varying vec4 vC; varying float vK; varying float vY; varying float vF; varying float vG;
           void main(){ if (vK > 3.5) { float d = length(vU - 0.5) * 2.0; float a = pow(max(0.0, 1.0 - d), 2.0) * vC.a; gl_FragColor = vec4(vC.rgb * a, 0.0); return; }
             vec2 o = vec2(mod(vK, 2.0), floor(vK * 0.5)) * 0.5; vec4 t = texture2D(map, vU * 0.5 + o); float a = t.a * vC.a * smoothstep(-0.05, 1.0, vG); if (a < 0.004) discard;
-            vec3 c = vC.rgb * mix(shade, light, clamp(0.46 + 0.42 * vY + (t.r - 0.80) * 2.6, 0.0, 1.0)); c = mix(c, fogC, smoothstep(fogD.x, fogD.y, vF)); gl_FragColor = vec4(c, 1.0);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-            gl_FragColor = vec4(gl_FragColor.rgb * a, a);
+            gl_FragColor = vec4(mix(vS, vL, clamp(0.46 + 0.42 * vY + (t.r - 0.80) * 2.6, 0.0, 1.0)) * a, a);
           }` });
       this.mesh = new T.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 10; scene.add(this.mesh);
     }

@@ -129,7 +129,7 @@
     var rnd = opts.random || Math.random;
     var srcSum = {}, srcRate = {}, srcW = 0;   // income by source: this second's sum, a slow average a second, and how much of that average is filled in (0 to 1), so the Business panel is right soon after a load
     var flow0 = 0, flow1 = 0;                // this second's lumpy income without its multipliers (core.steadyRate)
-    var win = [], winT = 0, winSum = 0, svcSum = 0, svc = 0;    // income per second over the last 20 s of business time
+    var win = [], winT = 0, winSum = 0, svcSum = 0, svc = 0;    // income per second over the last minute of business time
     var offAcc = null;                       // while running offline time: where its money went
     function emit(e) { core.ev.push(e); if (core.ev.length > 200) core.ev.shift(); }
 
@@ -172,6 +172,7 @@
     // ---------- helpers: training, and slacking (runtime only: a reload wakes everyone)
     core.trainLevel = function (role) { return S.lv[role] || 0; };
     core.trainMult = function (role) { var L = S.lv[role] || 0; return (1 + D.TRAIN.per * L) * Math.pow(2, T.passed(L, D.TRAIN.milestones)); };
+    core.trainAdds = function (role) { var L = S.lv[role] || 0, at = function (l) { return (1 + D.TRAIN.per * l) * Math.pow(2, T.passed(l, D.TRAIN.milestones)); }; return Math.round((at(L + 1) / at(L) - 1) * 100); };   // what the next level adds, in percent
     core.trainCost = function (role) { return Math.round(STAFF[role].train * Math.pow(D.TRAIN.g, S.lv[role] || 0)); };
     core.train = function (role) {
       if (!STAFF[role] || !(cnt(role) > 0)) return { ok: false, why: 'Hire one first' };
@@ -213,6 +214,7 @@
     function stepSlack(dt) {
       if (offAcc) return;
       var live = {}, room = has('breakroom');
+      if (goalIs('wake') && !core.slackers().length) { var hk = core.helpers().filter(function (h) { return SLACKY[h.role]; })[0]; if (hk) slackNext[hk.key] = Math.min(slackNext[hk.key] == null ? 1e9 : slackNext[hk.key], D.GIFT.goal); }
       core.helpers().forEach(function (h) {
         var k = h.key; live[k] = 1;
         if (burst[k] > 0) burst[k] -= dt;
@@ -411,15 +413,19 @@
     // ---------- lucky customers and gift boxes (only while someone is playing)
     var luckyT = D.LUCKY.min * 0.6, giftT = 20;
     core.gift = null;   // { spot, amt, t } while a box is on the lot
+    // a goal about something that turns up by chance (a gift box, a lucky customer, a slacking helper) brings one within
+    // a few seconds: the list never sends anybody to look for a thing that is not there
+    function goalIs(id) { var o = core.objective(); return !!o && o.id === id; }
     function stepRush(dt) {
       if (offAcc) return;
+      if (goalIs('lucky') && !luckyDue && !S.cust.some(function (c) { return c.lucky; })) luckyT = Math.min(luckyT, D.GIFT.goal);
       luckyT -= dt; if (luckyT <= 0) { luckyDue = true; luckyT = D.LUCKY.min + rnd() * (D.LUCKY.max - D.LUCKY.min); }
       if (core.gift) { core.gift.t += dt; if (core.gift.t > D.GIFT.life) { core.gift = null; emit({ t: 'giftgone' }); } }
       else if (S.stats.serve >= 3) {
-        giftT -= dt;
+        giftT -= dt; if (goalIs('gift')) giftT = Math.min(giftT, D.GIFT.goal);
         if (giftT <= 0) {
           giftT = D.GIFT.min + rnd() * (D.GIFT.max - D.GIFT.min);
-          core.gift = { spot: Math.floor(rnd() * D.GIFT.spots), amt: Math.round(Math.max(D.GIFT.least, core.liveRate() * D.GIFT.secs)), t: 0 };
+          core.gift = { spot: Math.floor(rnd() * (goalIs('gift') ? D.GIFT.near : D.GIFT.spots)), amt: Math.round(Math.max(D.GIFT.least, core.liveRate() * D.GIFT.secs)), t: 0 };
           emit({ t: 'gift', spot: core.gift.spot });
         }
       }
@@ -758,6 +764,15 @@
     };
     // what a company that has earned this much makes, at the least: a pack bought in a quiet minute is still worth having
     core.expectRate = function () { return Math.max(core.steadyRate(), 0.5 + S.cycle / 3000); };
+    function winAvg(n) { var l = Math.min(n, win.length), s = 0; for (var i = win.length - l; i < win.length; i++) s += win[i]; return l ? s / l : 0; }
+    /* The income the cash box and the Business panel show: the last minute's takings, a second (core.rate, the last
+       half minute, jumps by half with every big job). Seconds this page has not seen yet count as the saved average, so
+       a garage that was earning does not come back from a reload at $0/s, or at ten times its income after one sale. */
+    core.income = function () {
+      var n = win.length, r = winAvg(60);
+      if (n < 60) r = S.flow[2] > 0.02 ? (r * n + core.steadyRate() * core.boostMult(tnow()) * (60 - n)) / 60 : r * n / Math.max(n, 10);
+      return Math.max(r, core.divisionIncome());
+    };
     // what the business makes a second right now (gift boxes and lucky tips are sized by this, so they stay a treat
     // and never out-earn the business itself)
     core.liveRate = function () { return Math.max(core.rate, core.divisionIncome(), 0.5); };
@@ -812,6 +827,29 @@
       prestige: function () { return S.stats.prestige >= 1; }, aurora: function () { return !!S.gifts.aurora; }
     };
     core.objective = function () { var o = D.OBJECTIVES[S.obj]; return o || null; };
+    /* THE PAD THE NEXT STEP LEADS TO, one answer for the words under the goal and for the arrow (game.js), so they never
+       name two different things: { pad, why } or null.
+       'goal'   the goal's own pad is open
+       'first'  something else has to stand first: the cheapest open pad on the way to it (a new company starts from the
+                tool rack while its goal is a showroom twenty pads on)
+       'rep'    the way there waits for a reputation level (lvl); pad is the next open one meanwhile, or null
+       'next'   the goal is not about a pad: the next one you can already pay for, meanwhile */
+    var GOALPAD = { restore1: 'resto', sell1: 'show', custom: 'custom', ridge: 'track', staff: 'staff' };   // (goals you do in a building: it has to stand first)
+    core.aim = function () {
+      var o = core.objective(), id = o && (GOALPAD[o.id] || (PAD[o.id] ? o.id : null));
+      var open = D.PADS.filter(function (p) { return core.padState(p.id) === 'open'; }), price = function (a, b) { return core.padCost(a.id) - core.padCost(b.id); };
+      if (id && !S.built[id]) {
+        var way = {}, shut = 0;
+        (function back(x) { if (way[x] || S.built[x]) return; way[x] = 1; needs(PAD[x]).forEach(back); })(id);
+        var can = open.filter(function (p) { return way[p.id]; }).sort(price)[0];
+        if (can) return { pad: can.id, why: can.id === o.id && !GOALPAD[o.id] ? 'goal' : 'first' };
+        for (var k in way) if (core.padState(k) === 'locked') shut = Math.max(shut, lvlOf(PAD[k]));
+        return { pad: open.length ? open[0].id : null, why: 'rep', lvl: shut };
+      }
+      // from the last goal on, the bar under it names the next building: that one or none
+      var g = S.obj >= D.OBJECTIVES.length - 1 ? core.nextGoal() : null, aff = g ? (g.open ? g : null) : open[0] && open.filter(function (p) { return S.cash >= core.padCost(p.id); })[0];
+      return aff && S.cash >= core.padCost(aff.id) ? { pad: aff.id, why: 'next' } : null;
+    };
     var ACH = {
       first: function () { return S.life > 0; }, hire: function () { return core.crewCount() > 0; },
       crew: function () { return S.staff.cashier > 0 && S.staff.valet > 0 && S.staff.detailer > 0 && S.staff.foreman > 0; }, wake10: function () { return (S.stats.woke || 0) >= 10; },
@@ -847,7 +885,7 @@
       stepSlack(dt); stepService(dt); stepCrew(dt); stepMachines(dt); stepResto(dt); stepSales(dt); stepRush(dt);
       goalT += dt; if (goalT >= 0.5) { goalT = 0; stepContracts(); stepGoals(); }
       winT += dt;
-      if (winT >= 1) { var fk = Math.min(0.5, winT / D.FLOW); S.flow[0] += (flow0 / winT - S.flow[0]) * fk; S.flow[1] += (flow1 / winT - S.flow[1]) * fk; S.flow[2] += (1 - S.flow[2]) * fk; flow0 = flow1 = 0; win.push(winSum / winT); winSum = 0; winT = 0; if (win.length > 30) win.shift(); var s = 0; win.forEach(function (x) { s += x; }); core.rate = s / win.length; svc = svc * 0.97 + svcSum * 0.03; svcSum = 0; srcW = srcW * 0.965 + 0.035; for (var sk in srcRate) if (!(sk in srcSum)) srcSum[sk] = 0; for (sk in srcSum) { srcRate[sk] = srcRate[sk] == null ? srcSum[sk] * (srcW < 0.2 ? 0.035 : 0.2) : srcRate[sk] * 0.965 + srcSum[sk] * 0.035; } srcSum = {}; }
+      if (winT >= 1) { var fk = Math.min(0.5, winT / D.FLOW); S.flow[0] += (flow0 / winT - S.flow[0]) * fk; S.flow[1] += (flow1 / winT - S.flow[1]) * fk; S.flow[2] += (1 - S.flow[2]) * fk; flow0 = flow1 = 0; win.push(winSum / winT); winSum = 0; winT = 0; if (win.length > 60) win.shift(); core.rate = winAvg(30); svc = svc * 0.97 + svcSum * 0.03; svcSum = 0; srcW = srcW * 0.965 + 0.035; for (var sk in srcRate) if (!(sk in srcSum)) srcSum[sk] = 0; for (sk in srcSum) { srcRate[sk] = srcRate[sk] == null ? srcSum[sk] * (srcW < 0.2 ? 0.035 : 0.2) : srcRate[sk] * 0.965 + srcSum[sk] * 0.035; } srcSum = {}; }
       for (var k in S.boosts) if (S.boosts[k].until <= tnow()) { delete S.boosts[k]; if (!offAcc) emit({ t: 'boostEnd', id: k }); }
     };
 
@@ -900,7 +938,7 @@
       S.cash = 500 * fpl('capital'); S.flow = [0, 0, 0]; S.oldRun = 0;
       if (fpl('garage')) { S.built.tools = 1; S.built.bay2 = 1; }
       if (fpl('crew')) startCrew();
-      S.stats.prestige++; srcRate = {}; srcSum = {}; srcW = 0; win = []; core.rate = 0; svc = 0; svcSum = 0;
+      S.stats.prestige++; srcRate = {}; srcSum = {}; srcW = 0; win = []; winSum = 0; winT = 0; flow0 = flow1 = 0; core.rate = 0; svc = 0; svcSum = 0;   // (the old company's last second counted as the new one's income)
       core.gift = null; giftT = D.GIFT.min; luckyDue = false; core.combo.n = 0; slack = {}; burst = {}; slackNext = {}; run = null;   // nothing of the old company's lot carries over
       S.lastSeen = now();
       spawnCustomer('bay').bay = 0;

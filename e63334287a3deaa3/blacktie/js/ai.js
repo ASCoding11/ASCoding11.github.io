@@ -92,7 +92,7 @@
   };
   AI.spawnCiv = function (spot, opts) {
     opts = opts || {};
-    var a = opts.actor || RP.Chars.spawn('guest', opts);   // (a traffic driver getting out keeps their own actor)
+    var a = opts.actor || RP.Chars.spawn(opts.kind || 'guest', opts);   // (a traffic driver getting out keeps their own actor)
     if (!a.root.parent) RP.R.scene.add(a.root);
     spot = { x: spot.x, z: spot.z, y: spot.y, yaw: spot.yaw };
     var y = spot.y != null ? spot.y : W.ground(spot.x, spot.z, W.terrainH(spot.x, spot.z) + 1.4).y   /* street level, not a roof above it */;
