@@ -1,0 +1,16 @@
+{
+  "kind": "fix",
+  "title": "Rimshot: fairer matches between all 15 ballers",
+  "tags": ["Rimshot"],
+  "items": [
+    "Voltrex and Pip lost far too often and Otis won too often. Now all fifteen ballers and heroes win between 42 and 59 of every 100 bot matches at every level, in one-minute games and in games to 11, 15 or 21.",
+    "Pip and Voltrex are sharper shooters, Otis and Bo are quicker, Nav moves faster, Cinder jumps higher and some heights changed. Everyone still has 20 skill points.",
+    "Bulwark's Force Field lasts 7 seconds, up from 5."
+  ],
+  "es": {
+    "Rimshot: fairer matches between all 15 ballers": "Rimshot: partidos más justos entre los 15 jugadores",
+    "Voltrex and Pip lost far too often and Otis won too often. Now all fifteen ballers and heroes win between 42 and 59 of every 100 bot matches at every level, in one-minute games and in games to 11, 15 or 21.": "Voltrex y Pip perdían demasiado y Otis ganaba demasiado. Ahora los quince jugadores y héroes ganan entre 42 y 59 de cada 100 partidos entre bots en todos los niveles, en partidos de un minuto y a 11, 15 o 21.",
+    "Pip and Voltrex are sharper shooters, Otis and Bo are quicker, Nav moves faster, Cinder jumps higher and some heights changed. Everyone still has 20 skill points.": "Pip y Voltrex tiran mejor, Otis y Bo son más rápidos, Nav se mueve más deprisa, Cinder salta más y algunas estaturas cambiaron. Todos siguen teniendo 20 puntos de habilidad.",
+    "Bulwark's Force Field lasts 7 seconds, up from 5.": "El campo de fuerza de Bulwark dura 7 segundos, antes 5."
+  }
+}
