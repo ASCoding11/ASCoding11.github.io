@@ -61,7 +61,7 @@
   B.land = function (v, out) {
     var t = v.ty, c = Math.cos(v.yaw), s = Math.sin(v.yaw), best = 1e9; v.box.off = true;
     for (var o = 0.45; o < 2.4 && best > 1e8; o += 0.45) for (var i = 0; i < 12; i++) {
-      var sd = i & 1 ? -1 : 1, lz = i > 9 ? (sd > 0 ? t.len / 2 + o : -t.len / 2 - o) : t.seat[2] + [0, 1.4, -1.4, 2.6, -2.6][i >> 1], lx = i > 9 ? 0 : sd * (t.wid / 2 + o), x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c, g = W.ground(x, z, W.water + 2.9, 0.2, _g).y; if (g < W.water - 0.3 || W.blocked && W.blocked(x, z, 0.33, g)) continue;
+      var sd = i & 1 ? -1 : 1, lz = i > 9 ? (sd > 0 ? t.len / 2 + o : -t.len / 2 - o) : t.seat[2] + [0, 1.4, -1.4, 2.6, -2.6][i >> 1], lx = i > 9 ? 0 : sd * (t.wid / 2 + o), x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c, g = W.ground(x, z, W.water + 2.9, 0.2, _g).y; if (g < W.water - 0.3 || W.blocked(x, g + 0.05, z, 0.33, 1.7)) continue;
       var d = Math.hypot(lx, lz - t.seat[2]); if (d < best) { best = d; out.set(x, g, z); }
     }
     v.box.off = false; return best < 1e8;
