@@ -20,7 +20,7 @@
 
   // ------------------------------------------------------------------ the models. +z is the traffic, z 0 the curb, y 0 the road
   var WOOD = [0.30, 0.19, 0.11], COL = [[0.03, 0.10, 0.07], [0.34, 0.21, 0.12], [0.035, 0.04, 0.045]], SHADE = [[0.72, 0.68, 0.58], [0.45, 0.05, 0.03], [0.05, 0.13, 0.25]];
-  D.models = [0, 1, 2].map(function (k) { return ['deck' + k, 'deck', k, [11, 34, 150], 2.2, 1.2, 1]; }).concat([['deckrail', 'deckrail', 0, [12, 40, 170], 1.6, 0.5, 1], ['deckend', 'deckend', 0, [12, 40, 170], 1.3, 0.5, 1]]);
+  D.models = [0, 1, 2].map(function (k) { return ['deck' + k, 'deck', k, [11, 34, 150], 2.2, 1.2, 1]; }).concat([['deckrail', 'deckrail', 0, [30, 60, 170], 1.6, 0.5, 1], ['deckend', 'deckend', 0, [30, 60, 170], 1.3, 0.5, 1]]);
   function shade(g, x, z, l, c) {
     var n = 8, i, r = 1.12; S.tube(g, [[x, 0.15, z], [x, 2.62, z]], 0.022, l ? 3 : 6, WOOD, 'wood');
     for (i = 0; i < n; i++) { var a = i / n * 6.2832, b = (i + 1) / n * 6.2832, m = (a + b) / 2, q = [[x, 2.62, z], [x + Math.sin(a) * r, 2.24, z + Math.cos(a) * r], [x + Math.sin(b) * r, 2.24, z + Math.cos(b) * r]], v = function (p, s, u) { return g.v(p[0], p[1], p[2], Math.sin(m) * 0.32 * s, 0.94 * s, Math.cos(m) * 0.32 * s, u, 1, 0, 0, P.LAYER.film, 'dull'); }, d = [c[0] * 0.5, c[1] * 0.5, c[2] * 0.5]; g.t(v(q[0], 1, c), v(q[1], 1, c), v(q[2], 1, c)); g.t(v(q[0], -1, d), v(q[2], -1, d), v(q[1], -1, d)); }
