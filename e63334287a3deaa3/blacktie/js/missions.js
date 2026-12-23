@@ -1,7 +1,7 @@
 /*
  * Missions (RP.missions): each is data plus a few functions, registered with RP.missions.register({...}):
  *   id, title, blurb, atmos, start (spot), out (the way out, for the full map), loadout {weaponId: reserve rounds}, armour, alert (true: alert level runs,
- *   false: locked), reinforce, spawns, setup(m) (place guards, guests, pickups), steps: [{ text, sub, at (objective
+ *   false: locked), reinforce (false: nobody else comes; a list of groups: those and no more), spawns, setup(m) (place guards, guests, pickups), steps: [{ text, sub, at (objective
  *   position), check(m, dt) -> true when done, enter(m) }], checkpoints (step indexes to restart from), rate(m).
  * The mission runner (RP.Run) handles objectives, checkpoints, failure and the results screen.
  * Free roam is registered here too (free: true): its one step counts the guards placed at the start.
@@ -26,7 +26,8 @@
     id: 'villa', num: 1, title: 'Lemon Light', where: 'Villa Calcara, Amalfi · dusk',
     blurb: 'Halcyon Group\'s fixer is hosting a party on the terrace of Villa Calcara. His ledger of payments sits in the study. Slip in from the lemon terraces, take it, and leave by the cliff steps. Going unseen earns the Ghost rating.',
     tips: ['Tip: guards are much slower to notice you when you sneak, and quicker when you aim a gun.', 'Tip: the first guard to see you needs a moment to call it in. Stop him in time and nobody else will know.', 'Tip: guards can\'t see through leaves or smoke. Neither can you, so check the small map.'],
-    atmos: 'dusk', night: true, start: { x: -146, z: -14, y: 16.5, yaw: -0.65 }, out: { x: -178, z: 84 }, alert: true,
+    atmos: 'dusk', night: true, start: { x: -146, z: -14, y: 16.5, yaw: -0.65 }, out: { x: -178, z: 84 }, alert: true, armour: 50,
+    reinforce: [['sentry', 'sentry'], ['sentry', 'enforcer']],
     loadout: { knife: 0, corsa: 45, vespa: 96, smoke: 2, frag: 1, _start: 'corsa' },
     spawns: [{ x: -128, z: 31 }, { x: -150, z: -10 }, { x: -92, z: 35 }, { x: -176, z: 2 }],
     setup: function (m) {
@@ -37,9 +38,9 @@
       guard('sentry', -192, 30, 0, { patrol: [V(-189, 30), V(-188.5, 20), V(-178, 15.5)] });   // the garden's north-west corner is steep hillside (33 m at x -192, z 12), so this walk stays on the lawn
       // service gate on the north wall
       guard('sentry', -165, 3.5, Math.PI);
-      // terrace: enforcers among the guests, one walking the balustrade
-      guard('enforcer', -152, 46, -Math.PI / 2);
-      guard('enforcer', -184, 58, 0, { patrol: [V(-184, 58), V(-154, 60), V(-150, 48), V(-184, 46)] });
+      // terrace: enforcers among the guests, one walking the balustrade. They stay with the party when there is trouble elsewhere
+      guard('enforcer', -152, 46, -Math.PI / 2, { holds: true });
+      guard('enforcer', -184, 58, 0, { holds: true, patrol: [V(-184, 58), V(-154, 60), V(-150, 48), V(-184, 46)] });
       // inside: an elite by the study door, a marksman on the roof terrace
       guard(RP.settings.difficulty === 'hard' ? 'elite' : 'sentry', -173, 29, Math.PI);
       guard('marksman', -160, 22, 2.4, { y: 24 + 7.5 });   // on the roof terrace's tiles

@@ -90,7 +90,7 @@
       hp: ty.hp * df.hp, maxHp: ty.hp * df.hp, armour: ty.armour, weapon: opts.weapon || ty.weapon, mag: 0, grenades: ty.grenades || 0,
       // where he is and what he is about: guards.js looks after all of this
       state: opts.patrol ? 'patrol' : 'idle', post: { x: spot.x, z: spot.z, yaw: spot.yaw || 0 }, patrol: opts.patrol || null, pi: 0, wait: Math.random() * 3,
-      path: null, pathI: 0, pathT: 0, repath: 0, speed: 0, moveYaw: 0, stuckT: 0, gaze: 0, aware: 0, sees: false, think: Math.random() * 0.3, lastSeen: null, lastSeenT: -99, wary: 0,
+      path: null, pathI: 0, pathT: 0, repath: 0, speed: 0, moveYaw: 0, stuckT: 0, gaze: 0, aware: 0, sees: false, holds: !!opts.holds, think: Math.random() * 0.3, lastSeen: null, lastSeenT: -99, wary: 0,
       act: null, actT: 0, role: 'hold', spot: null, coverT: 0, react: 0, crouch: 0, running: false, settle: 0, supp: 0, token: false, burst: 0, bursts: 0, fireCd: 0, reloadT: 0, strafeT: 0,
       meleeCd: 0, stagger: 0, dodgeT: 0, blockT: 0, openT: 0, limpT: 0, down: false, ko: false, found: false, barkT: -9
     };
@@ -291,7 +291,7 @@
   // ==================================================================================== alert level
   var AL = RP.Alert = { level: 0, prog: 0, seenT: -99, searchCentre: null, searchR: 0, coolT: 0, reinf: [], spawned: 0, enabled: true };
   AL.reset = function (enabled) { AL.level = AL.floor = 0;   // (floor: a chase keeps the alert up, and nobody on the radio says it is over)
-    AL.prog = 0; AL.seenT = -99; AL.searchCentre = null; AL.searchR = 0; AL.spawned = 0; AL.enabled = enabled !== false; AL.reinfT = 0; RP.Audio.alarm(false); RP.emit('alert', 0); };
+    AL.prog = 0; AL.seenT = -99; AL.searchCentre = null; AL.searchR = 0; AL.spawned = AL.groups = 0; AL.enabled = enabled !== false; AL.reinfT = 0; RP.Audio.alarm(false); RP.emit('alert', 0); };
   AL.spotted = function (g) { if (!AL.enabled) return; if (AL.level === 0) set(1, g); AL.seen(RP.G.player.pos); };
   AL.seen = function (pos) { AL.seenT = RP.G.time; AL.searchCentre = pos.clone(); };
   AL.event = function (kind) { if (!AL.enabled || AL.level === 0) return;   // (nobody knows yet: a kill nobody noticed raises nothing)
@@ -303,7 +303,7 @@
       RP.Audio.radio(); RP.emit('sub', 'Radio: ' + RP.t(RADIO[Math.min(RADIO.length - 1, l - 1)], { p: RP.t(placeName(RP.G.player.pos)) }), 3);
       RP.Audio.ui('alert');
       if (l >= 3) RP.Audio.alarm(true);
-      AL.reinfT = 3 + Math.random() * 3;
+      if (!groups()) AL.reinfT = 3 + Math.random() * 3; else if (l === 1 || !AL.groups && AL.reinfT <= 0) AL.reinfT = 20 + Math.random() * 8;   // (named groups are on the road for a while)
     } else {
       RP.Audio.radio(); RP.emit('sub', 'Radio: ' + RADIO_DOWN[Math.min(RADIO_DOWN.length - 1, Math.max(0, 2 - l))], 3);
       if (l < 3) RP.Audio.alarm(false);
@@ -311,6 +311,9 @@
     RP.emit('alert', l);
   }
   AL.set = set;
+  // a mission can name the groups that may come (reinforce: [['sentry', 'sentry'], …]), and those are all there are
+  function groups() { var r = RP.G.mission && RP.G.mission.reinforce; return Array.isArray(r) ? r : null; }
+  function most() { var r = groups(); return r ? r.length : RP.G.mission.reinforce === false ? 0 : 99; }
   var NEED = [0, 2, 5, 9, 14];   // progress (kills, plus a little per few seconds of fighting) to reach tiers 2..5
   function check() { for (var l = 4; l >= 1; l--) if (AL.prog >= NEED[l] && AL.level < l + 1) { set(l + 1); break; } }
   AL.step = function (dt) {
@@ -327,8 +330,8 @@
     if (AL.coolT > TU.alertCool[AL.level] && AL.level > AL.floor) { AL.coolT = 0; AL.prog = Math.min(AL.prog, NEED[Math.max(0, AL.level - 2)] || 0); set(AL.level - 1); }
     // reinforcements by tier
     AL.reinfT -= dt;
-    if (AL.reinfT <= 0 && RP.G.mission && RP.G.mission.reinforce !== false) {
-      AL.reinfT = 14 - AL.level;
+    if (AL.reinfT <= 0 && RP.G.mission && AL.groups < most()) {
+      AL.reinfT = groups() ? 32 : 14 - AL.level;
       var alive = RP.G.guards.filter(function (g) { return g.alive; }).length;
       var cap = [0, 6, 8, 11, 13, 15][AL.level];
       if (alive < cap) reinforce(AL.level);
@@ -340,13 +343,13 @@
     var cands = spots.filter(function (s) { var d = Math.hypot(s.x - p.pos.x, s.z - p.pos.z); return d > 30 && d < 90 && !W.los(p.pos.x, p.pos.y + 1.6, p.pos.z, s.x, (s.y || W.terrainH(s.x, s.z)) + 1.6, s.z); });
     if (!cands.length) return;
     var s = cands[Math.floor(Math.random() * cands.length)];
-    var team = level <= 1 ? ['sentry', 'sentry'] : level === 2 ? ['sentry', 'enforcer'] : level === 3 ? ['enforcer', 'shotgunner', 'enforcer'] : level === 4 ? ['elite', 'enforcer', 'elite'] : ['elite', 'gunner', 'elite', 'elite'];
+    var team = groups() ? groups()[AL.groups] : level <= 1 ? ['sentry', 'sentry'] : level === 2 ? ['sentry', 'enforcer'] : level === 3 ? ['enforcer', 'shotgunner', 'enforcer'] : level === 4 ? ['elite', 'enforcer', 'elite'] : ['elite', 'gunner', 'elite', 'elite'];
     team.forEach(function (t, i) {
       var g = AI.spawnGuard(t, { x: s.x + (i % 2) * 1.5, z: s.z + Math.floor(i / 2) * 1.5, y: s.y, yaw: Math.atan2(p.pos.x - s.x, p.pos.z - s.z) });
       AI.alertGuard(g, AL.searchCentre || p.pos, false); g.react = 0.5;
       if (RP.Warm) RP.Warm(g);
     });
-    AL.spawned += team.length;
+    AL.spawned += team.length; AL.groups++;
     RP.emit('sub', 'Radio: ' + ['Team in position.', 'Response team arriving.', 'Second squad on site.', 'Elite squad deployed.'][Math.min(3, level - 1)], 2.5);
   }
 })();

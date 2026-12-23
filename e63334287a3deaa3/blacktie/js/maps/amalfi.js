@@ -613,7 +613,7 @@
     W.addBox({ x: -162, z: 21, y0: y, y1: y + 1.1, hx: 0.8, hz: 0.4, yaw: 0, mat: 'wood', cover: true, kind: 'cabinet' });
     RP.map.spots.ledger = { x: -178, y: y + 0.85, z: 20.2 };
     // the terrace: paving, balustrade on the cliff edge, the bar, tables, string lights, pergola with vines
-    B.box('paving', -168, y - 0.15, 50, 40, 0.15, 28, 0, { col: C('#e4dccd'), uvs: 2.4, collide: 'stone', kind: 'floor', cls: 'shell' });
+    B.box('paving', -168, y - 0.15, 50, 40, 0.15, 28, 0, { col: C('#e4dccd'), uvs: 2.4, collide: 'stone', kind: 'floor', deck: true, cls: 'shell' });   // (deck: its seaward edge stands out over the slope, and people walk there to the cliff steps)
     // (the balustrade on the cliff edge opens at the head of the steps down to the landing: it used to run straight across them)
     K.balustrade(-188, 64, -179.4, 64, y); K.balustrade(-176.6, 64, -148, 64, y); K.balustrade(-188, 36, -188, 64, y); K.balustrade(-148, 44, -148, 64, y);
     W.addBox({ x: -152, z: 40, y0: y, y1: y + 1.15, hx: 0.5, hz: 3, yaw: 0, mat: 'wood', cover: true, kind: 'bar' }); K.keepDraws(0, function () { K.bar(-152, 40, y, 6); }, 0.3);

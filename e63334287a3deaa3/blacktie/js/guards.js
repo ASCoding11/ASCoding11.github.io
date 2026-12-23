@@ -30,7 +30,7 @@
   var TN = AI.TUNE = {
     think: 0.15, thinkFar: 0.5,          // s between looks; and for calm men a long way off
     see: { gain: 2.4, pow: 1.8, edge: 0.5, part: 0.6, night: 0.8, hotRange: 1.4, hotFov: 1.5, feel: 2.2, feelSneak: 1, gun: 1.4, wary: 1.5, fade: 0.14, wonder: 0.35, check: 0.7 },
-    hear: { wall: 0.55, floor: 0.6, step: 0.3, near: 8, err: 4 },
+    hear: { join: 27, wall: 0.55, floor: 0.6, step: 0.3, near: 8, err: 4 },
     body: { range: 18, kneel: 1.9 },
     hunt: { easy: 7, normal: 5, hard: 3.2 },   // how long you can stay out of sight before one comes to look
     call: 1.7, shout: 30, shoutIn: [0.35, 0.8], lose: 8, wary: 60,
@@ -143,10 +143,25 @@
       // a fight: everyone in earshot joins it. They know roughly where the shot came from; a blast is only somewhere to look
       if (no.kind === 'explosion' && mine) { alarm(g, rnd(1, 2)); return searchFrom(g, no.p, 14); }
       if (mine) guess(no.p, H.err); else if (RP.G.time - SQ.t > 4) know(no.p, H.err);   // (one of ours is shooting: go to him)
+      if (d > H.join && !g.ty.stay && !g.sees) return g.holds ? watch(g, no.p) : hurry(g, no.p);
       rouse(g, rnd(0.6, 1.2)); alarm(g, rnd(1.2, 2.2)); if (Math.random() < 0.5) say(g, 'shots');
     } else if (no.kind === 'shot') { g.aware = Math.max(g.aware, d < H.near ? 0.75 : 0.45); notice(g, no.p, g.aware); }
     else if (no.kind === 'step') { if (mine) { g.aware = Math.min(0.95, g.aware + k * H.step * (g.wary > RP.G.time ? 1.4 : 1)); notice(g, no.p, g.aware); } }
     else if (mine) { g.aware = Math.max(g.aware, 0.72); notice(g, no.p, g.aware); }   // a scuffle, a canister hissing: he goes to see
+  }
+  // a fight some way off: he looks up, runs to it, and is in it once he is near or sees you. (So the men of a place come as they can get
+  // there, not all in one moment.)
+  function hurry(g, at) {
+    if (g.sus && g.sus.mode === 'run') { g.sus.x = at.x; g.sus.y = at.y; g.sus.z = at.z; return; }
+    alarm(g, rnd(1.2, 2.2)); release(g); g.state = 'suspicious'; g.path = null; g.gaze = 0; g.stuckT = 0; g.aware = Math.max(g.aware, 0.5);
+    g.sus = { mode: 'run', x: at.x, y: at.y, z: at.z, t: rnd(0.6, 1.5) }; RP.emit('suspicious', g); if (Math.random() < 0.5) say(g, 'shots');
+  }
+  // one who may not leave his charges (the party on the villa's terrace): gun up, he watches that way from where he is until the fight
+  // comes near him
+  function watch(g, at) {
+    if (g.sus && g.sus.mode === 'watch') { g.sus.t = Math.max(g.sus.t, 9); return; }
+    alarm(g, rnd(1.2, 2.2)); release(g); g.state = 'suspicious'; g.path = null; g.gaze = 0; g.stuckT = 0; g.wary = RP.G.time + 90;
+    g.sus = { mode: 'watch', x: at.x, y: at.y, z: at.z, t: 14 }; RP.emit('suspicious', g); say(g, 'shots');
   }
   // the player's rounds going past, or landing by him (combat.js calls this for each): L, how far the round went
   AI.nearMiss = function (o, d, L) {
@@ -167,7 +182,7 @@
       g.state = 'suspicious'; g.path = null; g.gaze = 0; g.sus = { mode: go ? 'go' : 'wonder', x: at.x, y: at.y, z: at.z, t: go ? 0.45 : rnd(1.6, 2.6) };
       say(g, go ? 'check' : saw ? 'see' : 'hear'); RP.emit('suspicious', g); return;
     }
-    if (g.state !== 'suspicious' || !s || s.mode === 'body') return;
+    if (g.state !== 'suspicious' || !s || s.mode === 'body' || s.mode === 'run' || s.mode === 'watch') return;
     s.x = at.x; s.y = at.y; s.z = at.z;
     if (go && s.mode !== 'go') { s.mode = 'go'; s.t = 0.4; g.path = null; say(g, 'check'); } else if (s.mode === 'wonder') s.t = Math.max(s.t, 1.1);
   }
@@ -187,6 +202,7 @@
   function shout(g) {
     RP.G.guards.forEach(function (o) {
       if (o === g || !o.alive || o.down || o.state === 'combat' || Math.abs(o.pos.y - g.pos.y) > 9 || o.pos.distanceTo(g.pos) > TN.shout) return;
+      if (o.holds && !o.sees && o.pos.distanceTo(SQ.pos) > TN.hear.join) return watch(o, SQ.pos);
       rouse(o, o.ty.react * RP.diff().react * 0.5 + rnd(0.3, 0.8)); alarm(o, TN.call + rnd(0.5, 1.2));
     });
   }
@@ -212,7 +228,7 @@
     if (d > 0.04) moveBody(g, dx / d, dz / d, Math.min(speed, d / dt * 0.5, Math.max(0.7, d * 7)), dt, false); else g.speed = M.approach(g.speed, 0, 14, dt);
     if (eyes) faceTo(g, eyes, dt, 8); return d;
   }
-  function settle(g) { g.state = g.patrol ? 'patrol' : 'idle'; g.sus = null; g.path = null; g.stuckT = 0; g.crouch = 0; g.aware = Math.min(g.aware, 0.2); }
+  function settle(g) { g.running = false; g.state = g.patrol ? 'patrol' : 'idle'; g.sus = null; g.path = null; g.stuckT = 0; g.crouch = 0; g.aware = Math.min(g.aware, 0.2); }
   function calm(g, dt) {
     g.actor._up = 'holdRifle'; g.crouch = 0;
     // a look to one side or the other now and then, on the walk too
@@ -249,6 +265,13 @@
       if (body) g.actor._up = 'holdRifle';
       var d = walk(g, s.x, s.z, body ? 3.2 : 1.45, dt), nearTo = body ? 1.35 : 1.6;
       if (d < nearTo || g.stuckT > 2 || (!body && d < 4.5 && W.los(g.pos.x, g.pos.y + 1.6, g.pos.z, s.x, s.y + 0.9, s.z) && s.t < -2.5)) { s.mode = body ? 'kneel' : 'look'; s.t = body ? TN.body.kneel : rnd(3.2, 4.8); g.path = null; g.stuckT = 0; }
+    } else if (s.mode === 'watch') {
+      halt(g, dt); faceTo(g, s, dt, 3); if (s.t <= 0) settle(g);
+    } else if (s.mode === 'run') {
+      if (s.t > 0) { halt(g, dt); faceTo(g, s, dt, 4); return; }
+      if (SQ.on && RP.G.time - SQ.t < 4) { s.x = SQ.pos.x; s.y = SQ.pos.y; s.z = SQ.pos.z; }     // (he hears from the others where you are by now)
+      g.running = true; g.actor._up = 'sprintRifle'; walk(g, s.x, s.z, TN.run, dt);
+      if (flat(g.pos, s) < TN.hear.join * 0.75 || g.stuckT > 2) { g.running = false; if (SQ.on) rouse(g, rnd(0.1, 0.4)); else searchFrom(g, s, 18); }
     } else if (s.mode === 'kneel') {
       // beside a man on the ground: a moment to see he is out, then he calls it in and the search starts from here
       halt(g, dt); faceTo(g, s, dt, 4); g.crouch = 1; g.actor._up = 'holdRifle';
@@ -276,7 +299,7 @@
   // out looking: from the place they last had you, then behind whatever there is to hide behind round it
   function searchFrom(g, at, r) {
     release(g); if (!SQ.search || RP.G.time - SQ.search.t > 20 || flat(SQ.search, at) > 12) SQ.search = { x: at.x, y: at.y, z: at.z, r: r || 18, t: RP.G.time, first: null, sayT: RP.G.time + rnd(4, 7) };
-    g.state = 'search'; g.act = null; g.sus = null; g.path = null; g.crouch = 0; g.gaze = 0; g.goalPt = null; g.stuckT = 0; g.aware = Math.min(0.6, Math.max(0.3, g.aware)); g.lookS = null;
+    g.state = 'search'; g.running = false; g.act = null; g.sus = null; g.path = null; g.crouch = 0; g.gaze = 0; g.goalPt = null; g.stuckT = 0; g.aware = Math.min(0.6, Math.max(0.3, g.aware)); g.lookS = null;
   }
   var _pl = [];
   function searchPoint(g) {
