@@ -941,6 +941,7 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
 
   // the electricity yard between Tenth and Eleventh: a row of transformers along 41st Street, each in its own stall of concrete, under a steel frame with the wires
   S('tsStoneP', { kind: 0, tex: 'stucco', wall: '#6d4a3c', rough: 0.3 }); S('elGrn', { kind: 0, tex: 'stucco', wall: '#7f8c8e', metal: 0.4, rough: 0.5 }); S('elFin', { kind: 2, bay: 1.6, fh: 0.36, h: 0.2, w: 1.5, mw: 0.1, tex: 'stucco', wall: '#8b9799', sp: '#4c5658', metal: 0.4, rough: 0.5 }); S('elCon', { kind: 0, tex: 'concrete', wall: '#a19d93', jw: 3, jh: 2.4 });
+  S('subBr', { kind: 0, tex: 'brickbuff', wall: '#8c7f72', grit: 0.6 });
   L.add('substation42', { x: -968, z: 292, near: 220, high: 17, cut: [[-1031.2, 298.8, 3], [-984, 306.1, 3], [-954.2, 300.6, 3], [-911.4, 282.3, 3]],
     shell: function (k) {
       var x0 = -1052, x1 = -900.5, n = 11, b = (x1 - x0) / n, i, j; k.box((x0 + x1) / 2, 313, x1 - x0, 0.7, 0, 5.2, 'elCon', { plain: true }); k.solid((x0 + x1) / 2, 301, (x1 - x0) / 2, 12.6, 0, 9);
@@ -949,6 +950,21 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
       k.box((x0 + x1) / 2, 289.4, x1 - x0, 0.35, 14.6, 15.2, 'tsSteel', { plain: true, under: true }); k.box((x0 + x1) / 2, 289.4, x1 - x0, 0.3, 11.4, 11.8, 'tsSteel', { plain: true, under: true });
       // the control house on 42nd and a wall before the yard
       k.prism([-924.9, 253.7, -924.9, 283.7, -884.6, 283.7, -884.6, 253.7], 0, 9.6, 'elCon', { top: 'tsRoof' }); solid(k, [-924.9, 253.7, -884.6, 283.7], 9.6); k.wall(-901, 253.6, -897, 253.6, 0.1, 3.6, 'paDoor', { plain: true }); k.box(-1002, 254, 58, 0.4, 0, 3.4, 'elCon', { plain: true }); k.solid(-1002, 254, 29, 0.25, 0, 3.4);
+      // both walls: piers and a cap, sliding steel gates with a lamp over them, brick panels, bills pasted in rows
+      [[313.35, 1, x0, x1, 5.2, [-1031, -977, -922]], [253.8, -1, -1031, -973, 3.4, [-1002]]].forEach(function (w) {
+        var z = w[0], f = w[1], h = w[4], m = Math.round((w[3] - w[2]) / 6.9), st = (w[3] - w[2]) / m, i, q; k.box((w[2] + w[3]) / 2, z + f * 0.05, w[3] - w[2] + 0.4, 0.7, h, h + 0.22, 'elCon', { plain: true, under: true });
+        for (i = 0; i <= m; i++) k.box(w[2] + st * i, z + f * 0.14, 0.7, 0.3, 0, h + 0.45, 'elCon', { plain: true });
+        for (i = 0; i < m; i++) { var c = w[2] + st * (i + 0.5); if (w[5].some(function (g) { return Math.abs(g - c) < 5.6; })) continue; k.box(c, z + f * 0.03, st - 1.5, 0.08, 0.5, h - 0.5, 'subBr', { plain: true, under: true });
+          if (i % 3 === 1) for (q = -1; q < 2; q++) scr(f > 0 ? [c + q * 1.45 - 0.68, z + 0.08, c + q * 1.45 + 0.68, z + 0.08] : [c + q * 1.45 + 0.68, z - 0.08, c + q * 1.45 - 0.68, z - 0.08], 0.75, 2.85, { kind: 'poster', ads: [['duchess', 'baritone', 'automat'][(i + (f < 0 ? 1 : 0)) % 3]], off: 0.02, rim: 0 }); }
+        w[5].forEach(function (g) { k.box(g, z + f * 0.32, 8.4, 0.12, 0.12, h - 0.25, 'paDoor', { plain: true, under: true }); for (q = 0; q < 9; q++) k.box(g - 4 + q, z + f * 0.4, 0.09, 0.08, 0.12, h - 0.25, 'tsSteel', { plain: true }); k.box(g, z + f * 0.42, 9.4, 0.14, h - 0.35, h - 0.12, 'tsSteel', { plain: true, under: true }); k.box(g, z + f * 0.55, 1.1, 0.5, h + 0.25, h + 0.42, 'tsWarm', { under: true }); });
+      });
+    },
+    detail: function (k) {
+      // three strands of wire on slanting irons along both walls; a buzzer and a camera at each gate
+      [[313.35, 1, -1052, -900.5, 5.42, [-1031, -977, -922]], [253.8, -1, -1031, -973, 3.62, [-1002]]].forEach(function (w) {
+        var i, j; for (i = w[2] + 1; i < w[3]; i += 3.45) strut(k, [i, w[4], w[0]], [i, w[4] + 0.6, w[0] - w[1] * 0.4], 0.03, 'tsSteel'); for (j = 1; j < 4; j++) k.box((w[2] + w[3]) / 2, w[0] - w[1] * j * 0.133, w[3] - w[2], 0.025, w[4] + j * 0.2 - 0.012, w[4] + j * 0.2 + 0.012, 'tsSteel', { plain: true, under: true });
+        w[5].forEach(function (g) { k.box(g + 5, w[0] + w[1] * 0.35, 0.22, 0.12, 1.2, 1.55, 'tsSteel'); k.box(g - 5, w[0] + w[1] * 0.6, 0.16, 0.5, w[4] - 0.7, w[4] - 0.52, 'tsDark', { under: true }); });
+      });
     }
   });
 
