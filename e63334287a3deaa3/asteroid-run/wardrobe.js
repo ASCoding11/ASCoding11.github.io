@@ -24,7 +24,7 @@ const TX = window.BackRoomLang ? BackRoomLang.t : s => s;
 window.AsteroidWardrobe = function (X) {
 const { THREE, C, G, T, ENDZ, TCOL, canvasTex, OUT, store, sfx, $ } = X;
 const GAME = 'asteroid-run';
-const items = slot => C.gameItems(GAME, slot);
+const items = slot => window.GameShop ? GameShop.mine(C.gameItems(GAME, slot)) : C.gameItems(GAME, slot);   // while the shop is open, only what this player has won (../gameshop.js)
 const ALIENS = items('alien'), TRAILS = items('trail'), TUNNELS = items('tunnel');
 const byNo = (list, n) => list.find(i => i.no === n) || null;
 
@@ -794,7 +794,7 @@ function build() {
   if (built) return; built = true; style();
   const sec = document.createElement('section'); sec.id = 'wardrobe'; sec.className = 'overlay'; sec.hidden = true;
   sec.innerHTML = '<div class="card"><div class="pick-head"><h2>Wardrobe</h2><button class="btn sm alt" id="wrBack" type="button">Back</button></div>' +
-    '<p class="sub">Captains only for now. Looks only: every alien is the same size and runs and jumps exactly like the runner you picked.</p>' +
+    '<p class="sub gs-cap">Captains only for now. Looks only: every alien is the same size and runs and jumps exactly like the runner you picked.</p>' +
     '<div class="wr-body"><div><div class="seg wr-tabs" id="wrTabs" role="group" aria-label="What to change"></div>' +
     '<div class="wr-prev"><canvas id="wrPv" width="368" height="232" aria-hidden="true"></canvas><div class="wr-info" aria-live="polite"><b id="wrName"></b><i id="wrRar"></i><p id="wrDesc"></p></div></div></div>' +
     '<div class="wr-grid" id="wrGrid" role="group"></div></div></div>';
@@ -812,7 +812,7 @@ function menuButton() {
   style();
   const det = document.querySelector('#menu .col2 > details'); if (!det) return;
   const row = document.createElement('div'); row.id = 'wrRow';
-  row.innerHTML = '<div class="label">Wardrobe <span class="wr-cap">Captains</span></div><button class="btn alt wr-open" id="wrOpen" type="button"><span class="wr-ic" id="wrIc"></span><span class="wr-t"><b>Aliens, trails, tunnels</b><small id="wrWorn"></small></span></button>';
+  row.innerHTML = '<div class="label">Wardrobe <span class="wr-cap gs-cap">Captains</span></div><button class="btn alt wr-open" id="wrOpen" type="button"><span class="wr-ic" id="wrIc"></span><span class="wr-t"><b>Aliens, trails, tunnels</b><small id="wrWorn"></small></span></button>';
   det.before(row);
   $('wrOpen').addEventListener('click', () => { sfx.click(); open(); });
   menuWorn();
@@ -898,14 +898,14 @@ function drawPreview(t) {
 // ================================================================ ACCESS, AND WHAT THE GAME ASKS
 let had = false;
 function access() {
-  const ok = on();
+  const ok = on(), was = look; look = readLook();
   if (ok) { menuButton(); }
   else {
     const r = $('wrRow'); if (r) r.remove();
     if (X.G.overlay === 'wardrobe') { stopPreview(); X.showOverlay('menu'); X.renderMenu(); }
     clearTrail();
   }
-  if (ok !== had) { had = ok; X.apply(); }
+  if (ok !== had || was.a !== look.a || was.t !== look.t || was.u !== look.u) { had = ok; X.apply(); }
 }
 return {
   // the game's picture for this runner, or null for the runner's own

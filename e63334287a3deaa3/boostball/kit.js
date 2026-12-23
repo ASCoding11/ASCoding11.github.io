@@ -2222,7 +2222,7 @@ const LISTS=[DECALS,TRAILS,GOALS,TOPPERS,HATS,WHEELS,ENGINES],TABS=['Decal','Boo
 // Sandworm, GOALS[48] Doomfire) is listed only for a player
 // who has it (G.giftOk: its owner, a captain, or the test switch), labelled with whom it was made for (G.giftFor)
 const giftOf=(slot,no)=>{const d=LISTS[slot]&&LISTS[slot][no];return d&&d.gift||''};
-const shown=(slot,no)=>{const g=giftOf(slot,no);return !g||!!(G.giftOk&&G.giftOk(g))};
+const shown=(slot,no)=>{const g=giftOf(slot,no);return g?!!(G.giftOk&&G.giftOk(g)):G.cosOn()||!window.GameShop||GameShop.has(SLOTS[slot],no)};   // while the shop is open, only what this player has won (../gameshop.js)
 function items(slot){
   const C=CAT(),L=C?C.gameItems('boostball',SLOTS[slot]).filter(it=>has(slot,it.no)&&shown(slot,it.no)):[];
   if(L.length||!LISTS[slot])return L;
@@ -2261,7 +2261,7 @@ function menu(){
     '@media (max-width:420px){#kit .kit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}';
   document.head.appendChild(st);
   const box=document.createElement('div');box.id='kit';
-  box.innerHTML='<div class="label">Kit <span style="text-transform:none;letter-spacing:0">· not public yet</span></div><div class="kit-tabs" role="tablist" aria-label="Kit">'+TABS.map((t,i)=>'<button type="button" role="tab" data-tab="'+i+'">'+t+'</button>').join('')+
+  box.innerHTML='<div class="label">Kit <span class="gs-cap" style="text-transform:none;letter-spacing:0">· not public yet</span></div><div class="kit-tabs" role="tablist" aria-label="Kit">'+TABS.map((t,i)=>'<button type="button" role="tab" data-tab="'+i+'">'+t+'</button>').join('')+
     '</div><div class="kit-grid" id="kitGrid" role="group"></div><div class="kit-foot"><p class="note" id="kitNote"></p><button type="button" id="kitPreview" hidden>Preview</button></div>';
   sw.after(box);
   box.addEventListener('click',e=>{

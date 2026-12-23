@@ -13,11 +13,14 @@
  *                 is used. data-at="before" or "append" puts it before that element, or in it
  *   data-class    the button's class instead of the neighbour's;  data-label  its words instead of "Shop"
  *   data-icon     only the gem, no words, for a row of round icon buttons
+ *   data-inner    a class for a span around the gem and the word, for a game whose buttons are drawn by one
  *   data-style    extra CSS for the button, for a menu whose layout needs it
  *   data-locker   the game's own button that opens its locker: "Wear it" in the shop closes the shop and presses it. (First
  *                 comes a 'gameshop:wear' event with { id } on document: a game that puts the look on itself calls
  *                 preventDefault() on it, and its locker stays shut.)
  *   data-items    what this game's item ids start with (cosmetics.js '<prefix>-<slot>'), for any() below: "bb-decal bb-trail"
+ *   data-gate     the name the game's locker asks captains.js about, may(open, '<name>'): while the shop is open that is also
+ *                 true for a player who has won something of this game, and captains.js's onChange tells the game to look again
  *
  * Load it plainly (not deferred) after captains.js in a game whose locker asks GameShop about what is owned; anywhere else
  * `defer` is fine. It fetches captains.js itself where the game hasn't.
@@ -27,13 +30,16 @@
  * fails while the two disagree. LIVE lists the games whose catalogue file is on sale (`live: true`), for the shop page.
  *
  * WHAT IS OWNED, for a game's locker (looks a game draws may only be worn by a player who won them):
- *   GameShop.any()        shop open, and this account has something of this game: the locker opens for them
+ *   GameShop.any()        shop open, and this account has something of this game: the locker opens for them (data-gate)
+ *   GameShop.has(slot, no) may this player wear number `no` of this catalogue slot (cosmetics.js)? Before the shop opens
+ *                         (a captain's preview, a test switch) and for captains: anything; number 0 (nothing on): always
  *   GameShop.mine(list)   the items ({ id }) of a list this player may wear, as an array that is refilled in place when
- *                         that changes. Before the shop opens (a captain's preview, a test switch) and for captains: all
+ *                         that changes
  *   GameShop.can(id)      the same for one item id
  *   GameShop.onChange(fn) fn() when any of these answers changes (signed in or out, a drop opened, a reroll)
  * The list comes from the public /api/owned (functions/api/owned.js), is asked for only while OPEN and only for a signed-in
- * Google account, and is remembered in this browser (localStorage gameshop:v1) so looks don't flicker at the start.
+ * Google account, and is remembered in this browser (localStorage gameshop:v1) so looks don't flicker at the start. The
+ * catalogue (cosmetics.js), which knows an item's number, is fetched only for a player who has something of this game.
  * What a player wears is still only looks; owners.js is what keeps others from being shown looks nobody owns.
  *
  * GameShop.open(tab), .close(), .isOpen() open it from anywhere else in a game (tab: 'game', 'packs', 'emeralds' or
@@ -55,7 +61,7 @@
   function on() { return OPEN || captain(); }
 
   // ---------------- What this account owns ----------------
-  var who = '', owned = {}, lists = [], fns = [], last = '';
+  var who = '', owned = {}, won = {}, lists = [], fns = [], last = '';   // won: { 'slot:number': 1 } of this game
   function read() { try { var o = JSON.parse(localStorage.getItem(CACHE) || 'null'); return o && typeof o === 'object' && Array.isArray(o.o) ? o : null; } catch (e) { return null; } }
   function set(uid, ids, keep) {
     who = uid; owned = {};
@@ -66,16 +72,27 @@
   function can(id) { return !OPEN || captain() || owned[id] === 1; }
   function fill(l) { l.live.length = 0; l.all.forEach(function (it) { if (can(it.id)) l.live.push(it); }); }
   function mine(list) { var l = { all: list, live: [] }; lists.push(l); fill(l); return l.live; }
-  // A game's items are '<prefix>-<slot>-<name>' (cosmetics.js); two games can share a prefix, so the caller's own list says
-  // which are its: any() is true when one of the lists given to mine() has something, or, before the game has asked, when
-  // the account has anything with this game's prefix and slots (data-items="bb-decal bb-trail …", written on the tag).
-  var PRE = (D.items || '').split(' ').filter(Boolean);
-  function any() { return OPEN && !captain() && Object.keys(owned).some(function (id) { return PRE.some(function (p) { return id.indexOf(p + '-') === 0; }); }); }
+  // A game's items are '<prefix>-<slot>-<name>' (cosmetics.js): owning one (data-items, written on the tag) is reason enough
+  // to fetch the catalogue, which says which numbers of which slots they are.
+  var PRE = (D.items || '').split(' ').filter(Boolean), asking = 0;
+  function some() { return OPEN && !captain() && Object.keys(owned).some(function (id) { return PRE.some(function (p) { return id.indexOf(p + '-') === 0; }); }); }
+  function count() {
+    won = {};
+    if (!some()) return;
+    var C = window.BackRoomCosmetics;
+    if (C && C.gameItems) { C.gameItems(GAME).forEach(function (it) { if (owned[it.id] || it.give === 'free') won[it.slot + ':' + it.no] = 1; }); return; }
+    if (asking) return; asking = 1;
+    var s = document.createElement('script'); s.src = BASE + 'cosmetics.js'; s.onload = tell; s.onerror = function () { asking = 0; s.remove(); }; document.head.appendChild(s);
+  }
+  function any() { return Object.keys(won).length > 0; }
+  function has(slot, no) { return !(no > 0) || !OPEN || captain() || won[slot + ':' + no] === 1; }
   function tell() {
-    var now = [OPEN, captain(), Object.keys(owned).sort().join()].join('|');
+    count();
+    var now = [OPEN, captain(), Object.keys(owned).sort().join(), any()].join('|');
     if (now === last) return; last = now;
     lists.forEach(fill);
     document.documentElement.classList.toggle('gs-player', OPEN && !captain());
+    if (D.gate && K() && K().changed) K().changed();   // the game's own captains.js listeners: its locker opens, shuts or is dressed again
     fns.forEach(function (f) { try { f(); } catch (e) { try { console.error(e); } catch (_) {} } });
   }
   var asked = 0;
@@ -122,6 +139,7 @@
       }
       else btn.className = D.class !== undefined ? D.class : at === 'append' ? '' : a.className.replace(/\b(on|active|sel|selected|primary|hidden)\b/g, '').trim();
       if (D.icon !== undefined) { btn.lastChild.remove(); btn.firstChild.style.margin = '0'; btn.setAttribute('aria-label', 'Shop'); btn.title = 'Shop'; }
+      if (D.inner) { var w = document.createElement('span'); w.className = D.inner; while (btn.firstChild) w.appendChild(btn.firstChild); btn.appendChild(w); }
       if (D.style) btn.style.cssText += ';' + D.style;
     }
     if (at === 'append' ? btn.parentNode !== a : at === 'before' ? btn.nextElementSibling !== a : btn.previousElementSibling !== a) {
@@ -181,7 +199,7 @@
   ['keydown', 'keyup', 'keypress'].forEach(function (t) { window.addEventListener(t, function (e) { if (!box) return; e.stopImmediatePropagation(); if (t === 'keydown' && e.key === 'Escape') { e.preventDefault(); close(); } }, true); });
 
   window.GameShop = { OPEN: OPEN, LIVE: LIVE, game: GAME, on: on, open: open, close: close, isOpen: function () { return !!box; },
-    any: any, mine: mine, can: can, onChange: function (f) { if (typeof f === 'function') fns.push(f); }, refresh: function () { refresh(true); } };
+    any: any, has: has, mine: mine, can: can, unlocks: function (name) { return !!D.gate && name === D.gate && any(); }, onChange: function (f) { if (typeof f === 'function') fns.push(f); }, refresh: function () { refresh(true); } };
 
   if (!GAME) return;                                    // the shop page itself: only OPEN and LIVE are wanted there
   var css = document.createElement('style'); css.textContent = 'html.gs-player .gs-cap{display:none!important}#gameShopBtn{cursor:pointer}'; document.head.appendChild(css);

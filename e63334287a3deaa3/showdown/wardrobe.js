@@ -186,7 +186,8 @@ const SLOTS=['seat','back','felt','win'];
 // =====================================================================
 const norm=k=>{k=Array.isArray(k)?k:[];return LISTS.map((L,i)=>{const n=k[i]|0;return n>0&&n<=L.length?n:0})};
 let kit=norm(A.store.get('wardrobe',[]));
-function mine(){return A.wardOn()?kit:null}
+const can=(i,n)=>!window.GameShop||GameShop.has(SLOTS[i],n),worn=()=>kit.map((n,i)=>can(i,n)?n:0);   // while the shop is open, only what this player has won (../gameshop.js)
+function mine(){return A.wardOn()?worn():null}
 // the network form: 'seat.back.win', only while something others can see is worn
 function wire(){const k=mine();if(!k||!(k[0]||k[1]||k[3]))return '';return k[0]+'.'+k[1]+'.'+k[3]}
 // another player's cz: [seat, back, 0, win] (numbers this file doesn't know become 0), or null
@@ -297,7 +298,7 @@ function build(){
   if(built)return;built=true;
   const sec=document.createElement('section');sec.id='wd';sec.className='overlay center';sec.hidden=true;
   sec.innerHTML='<div class="wd-card" role="dialog" aria-modal="true" aria-labelledby="wdTitle"><div class="wd-head"><h2 id="wdTitle">Wardrobe</h2><button class="ghost" id="wdDone" type="button">Done</button></div>'+
-    '<p class="wd-sub">Captains only for now. Everything is free to wear, and only changes how your seat looks.</p>'+
+    '<p class="wd-sub gs-cap">Captains only for now. Everything is free to wear, and only changes how your seat looks.</p>'+
     '<div class="wd-body"><div class="wd-prev"><div class="wd-felt" id="wdFelt"></div><small>Your seat, as the table sees it</small><button class="ghost" id="wdPlay" type="button" hidden>Play flourish</button></div>'+
     '<div class="wd-pick"><div class="wd-tabs" id="wdTabs" role="group" aria-label="Wardrobe sections">'+TABS.map((t,i)=>'<button type="button" data-t="'+i+'">'+t[1]+'</button>').join('')+'</div>'+
     '<p class="wd-note" id="wdNote"></p><div class="wd-grid" id="wdGrid"></div></div></div></div>';
@@ -317,7 +318,7 @@ function fill(){
   for(const b of $('wdTabs').children)b.setAttribute('aria-pressed',String(+b.dataset.t===tab));
   $('wdNote').textContent=TABS[tab][2];
   const L=LISTS[tab],g=$('wdGrid');let h='';
-  for(let n=0;n<=L.length;n++)h+='<button type="button" data-n="'+n+'" aria-pressed="'+(kit[tab]===n)+'"><span class="wd-pic">'+pic(tab,n)+'</span><span>'+A.esc(n?L[n-1][0]:NONE[tab])+'</span>'+(n?'<em class="r-'+L[n-1][1]+'">'+A.esc(L[n-1][1][0].toUpperCase()+L[n-1][1].slice(1))+'</em>':'')+'</button>';
+  for(let n=0;n<=L.length;n++)if(can(tab,n))h+='<button type="button" data-n="'+n+'" aria-pressed="'+(kit[tab]===n)+'"><span class="wd-pic">'+pic(tab,n)+'</span><span>'+A.esc(n?L[n-1][0]:NONE[tab])+'</span>'+(n?'<em class="r-'+L[n-1][1]+'">'+A.esc(L[n-1][1][0].toUpperCase()+L[n-1][1].slice(1))+'</em>':'')+'</button>';
   g.innerHTML=h;
   for(const b of g.children)b.onclick=()=>choose(+b.dataset.n);
 }

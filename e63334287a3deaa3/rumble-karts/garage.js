@@ -1207,11 +1207,12 @@
 
     // ---------------- what this player wears ----------------
     // Saved in this browser as rk_cos (the same five numbers as sent to the room), only while the Garage is open to them.
-    function mine() { return G.on ? G.cosOf(G.store.get('cos', '')) : null; }
+    const SHOP = ['driver', 'kart', 'wheels', 'wreck', 'horn'], can = (i, n) => !window.GameShop || GameShop.has(SHOP[i], n);   // while the shop is open, only what this player has won (../gameshop.js)
+    function mine() { const c = G.on ? G.cosOf(G.store.get('cos', '')) : null; return c && G.cosOf(c.map((n, i) => can(i, n) ? n : 0).join('.')); }
     function setMine(c) { G.store.set('cos', G.cosStr(c)); const me = G.S.me; if (me && me.isMe) G.setCos(me, c); }
     function botCos() { const r = n => Math.floor(Math.random() * (n + 1)); return [1 + r(DRIVERS.length - 2), r(KARTS.length - 1), r(WHEELS.length - 1), r(WRECKS.length - 1), 1 + r(HORNS.length - 2)]; }
 
-    const API = { DRIVERS, KARTS, WHEELS, HORNS, WRECKS, MOVES, dress, taunt, tauntStep, endTaunt, wreck, onKill, honk, heard, playHorn, mine, setMine, botCos, bodyGeo, wheelGeo, driverGeo, kartGeo, seatOf, TAUNT_S };
+    const API = { DRIVERS, KARTS, WHEELS, HORNS, WRECKS, MOVES, dress, taunt, tauntStep, endTaunt, wreck, onKill, honk, heard, playHorn, mine, setMine, botCos, can, bodyGeo, wheelGeo, driverGeo, kartGeo, seatOf, TAUNT_S };
     Object.assign(API, window.RumbleGarageUI(G, API));
     return API;
   };
@@ -1370,7 +1371,7 @@
       if (wrap) return;
       wrap = document.createElement('div'); wrap.id = 'garageWrap';
       wrap.innerHTML = `<div id="garage" class="sticker" role="dialog" aria-modal="true" aria-labelledby="gTitle">
-        <div class="g-head"><h2 id="gTitle">Garage</h2><span class="g-cap">Free to wear</span><button class="chip" id="gDone" type="button">Done</button></div>
+        <div class="g-head"><h2 id="gTitle">Garage</h2><span class="g-cap gs-cap">Free to wear</span><button class="chip" id="gDone" type="button">Done</button></div>
         <div class="g-left"><canvas id="gPrev" width="310" height="230" aria-label="Your kart"></canvas><div><div class="g-sum" id="gSum"></div><div class="g-btns" style="margin-top:8px"><button class="chip" id="gTaunt" type="button">Try taunt</button><button class="chip" id="gHorn" type="button">Honk</button></div></div></div>
         <div class="g-right"><div class="g-tabs" role="tablist">${SLOTS.map((s, i) => `<button type="button" role="tab" data-i="${i}">${s.tab}</button>`).join('')}</div><div class="g-grid" id="gGrid" role="tabpanel"></div></div></div>`;
       document.body.appendChild(wrap);
@@ -1394,15 +1395,16 @@
       wrap.querySelectorAll('.g-tabs button').forEach((b, i) => b.setAttribute('aria-selected', String(i === tab)));
       grid.innerHTML = '';
       S.list.forEach((it, n) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'g-tile'; b.setAttribute('aria-pressed', String(c[S.key] === n));
-        const cv = document.createElement('canvas'); cv.width = 224; cv.height = 168; b.appendChild(cv);
+        if (!A.can(S.key, n)) return;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'g-tile'; b.dataset.n = n; b.setAttribute('aria-pressed', String(c[S.key] === n));
+        const cv = document.createElement('canvas'); cv.dataset.n = n; cv.width = 224; cv.height = 168; b.appendChild(cv);
         const lab = document.createElement('span'); lab.textContent = n ? it.name : S.none; b.appendChild(lab);
         b.addEventListener('click', () => pick(S, n));
         grid.appendChild(b);
       });
       // draw the pictures a few at a time so the screen opens at once
       const tiles = [...grid.querySelectorAll('canvas')]; let i = 0;
-      const step = () => { if (!wrap || grid !== $('#gGrid') || SLOTS[tab] !== S) return; const t0 = performance.now(); while (i < tiles.length && performance.now() - t0 < 24) { try { thumb(S.key, i, tiles[i]); } catch (err) { console.error(err); } i++; } if (i < tiles.length) requestAnimationFrame(step); };
+      const step = () => { if (!wrap || grid !== $('#gGrid') || SLOTS[tab] !== S) return; const t0 = performance.now(); while (i < tiles.length && performance.now() - t0 < 24) { try { thumb(S.key, +tiles[i].dataset.n, tiles[i]); } catch (err) { console.error(err); } i++; } if (i < tiles.length) requestAnimationFrame(step); };
       step();
     }
     function pick(S, n) {
@@ -1410,7 +1412,7 @@
       A.setMine(c.some(v => v) ? c : null);
       if (S.key === 4) A.playHorn(n, 0, 0, true);
       if (S.key === 0 && n) tauntT = 0;
-      wrap.querySelectorAll('.g-tile').forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+      wrap.querySelectorAll('.g-tile').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === n)));
       paintSum(); refreshChip(); refreshHonk();
       if (S.key === 3) wreckFlash = performance.now();
     }
@@ -1442,7 +1444,8 @@
     function refreshHonk() { if (honkBtn) honkBtn.hidden = !(G.on && G.isTouch && cur()[4]); }
     // show or hide everything the Garage adds, as garageOn() says now
     function access() {
-      const on = G.on;
+      const on = G.on, me = G.S.me, c = on ? A.mine() : null;
+      if (me && me.isMe && G.cosStr(me.cos) !== G.cosStr(c)) G.setCos(me, c);
       if (on && !chip) {
         style(); chip = document.createElement('button'); chip.type = 'button'; chip.id = 'bGarage'; chip.className = 'chip';
         chip.addEventListener('click', open); $('#swatches').after(chip); refreshChip();

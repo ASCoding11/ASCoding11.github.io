@@ -21,7 +21,7 @@ window.MelonStyles = function (X) {
 const { C, store, $ } = X;
 const GAME = 'melon-merge', TAU = Math.PI * 2;
 const SLOTS = [['fruit', 'f', 'Fruit'], ['wall', 'w', 'Walls'], ['pop', 'p', 'Merge pops']];
-const LIST = {}; for (const [s] of SLOTS) LIST[s] = C.gameItems(GAME, s);
+const LIST = {}; for (const [s] of SLOTS) LIST[s] = window.GameShop ? GameShop.mine(C.gameItems(GAME, s)) : C.gameItems(GAME, s);   // while the shop is open, only what this player has won (../gameshop.js)
 const MAX_WALL_L = 0.03;   // every wall is at most this bright (relative luminance; the game's own plum wall is 0.006 to 0.022)
 const WH = a => 'rgba(255,255,255,' + a + ')', BK = a => 'rgba(0,0,0,' + a + ')';
 
@@ -154,7 +154,7 @@ function buildUI() {
     $(after).insertAdjacentElement('afterend', b); b.addEventListener('click', open);
   }
   const sec = document.createElement('section'); sec.id = 'mmSt'; sec.className = 'overlay'; sec.hidden = true; sec.setAttribute('aria-label', 'Styles');
-  sec.innerHTML = '<div class="inner"><div class="hd"><h2>Styles<span class="cap">Captains</span></h2><button class="cta" id="mmStDone" type="button">Done</button></div>' +
+  sec.innerHTML = '<div class="inner"><div class="hd"><h2>Styles<span class="cap gs-cap">Captains</span></h2><button class="cta" id="mmStDone" type="button">Done</button></div>' +
     '<div class="tabs" id="mmStTabs" role="group"></div><div class="grid" id="mmStGrid"></div><p class="desc" id="mmStDesc"></p></div>';
   $('ovStart').parentNode.appendChild(sec);
   for (const [s, , label] of SLOTS) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ghost'; bt.dataset.s = s; bt.textContent = label; bt.addEventListener('click', () => { tab = s; render(); }); $('mmStTabs').appendChild(bt); }
@@ -197,6 +197,7 @@ function render() {
 }
 function animate() { pvT++; for (const bt of $('mmStGrid').children) { const no = +bt.dataset.no; picture(bt.firstChild, Object.assign({}, worn, { p: no }), no); } }
 function access() {
+  worn = readLook();
   const show = on();
   if (show) buildUI();
   for (const id of ['stylesStart', 'stylesP']) { const el = $(id); if (el) el.hidden = !show; }

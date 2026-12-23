@@ -23,7 +23,7 @@ window.StackfallStyles = function (X) {
 const { C, store, $ } = X;
 const GAME = 'stackfall';
 const SLOTS = [['blocks', 'b', 'Blocks'], ['board', 'w', 'Boards'], ['clear', 'c', 'Clear effects']];
-const LIST = {}; for (const [s] of SLOTS) LIST[s] = C.gameItems(GAME, s);
+const LIST = {}; for (const [s] of SLOTS) LIST[s] = window.GameShop ? GameShop.mine(C.gameItems(GAME, s)) : C.gameItems(GAME, s);   // while the shop is open, only what this player has won (../gameshop.js)
 const MAX_INNER_L = 0.012;   // the inside of every board's well is at most this bright (relative luminance; the game's own goes from 0.004 at the top to 0.008 at the bottom, the boards' from 0.002 to 0.0094)
 
 const WH = a => 'rgba(255,255,255,' + a + ')', BK = a => 'rgba(0,0,0,' + a + ')';
@@ -188,7 +188,7 @@ function buildUI() {
     $(where).parentNode.insertBefore(b, $(where)); b.addEventListener('click', open);
   }
   const sec = document.createElement('section'); sec.id = 'sfSt'; sec.className = 'overlay center'; sec.hidden = true; sec.setAttribute('aria-label', 'Styles');
-  sec.innerHTML = '<div class="card"><div class="hd"><h2 class="h2">Styles<span class="cap">Captains</span></h2><button class="cta" id="sfStDone" type="button">Done</button></div>' +
+  sec.innerHTML = '<div class="card"><div class="hd"><h2 class="h2">Styles<span class="cap gs-cap">Captains</span></h2><button class="cta" id="sfStDone" type="button">Done</button></div>' +
     '<div class="tabs" id="sfStTabs" role="group"></div><div class="grid" id="sfStGrid"></div><p class="desc" id="sfStDesc"></p></div>';
   $('app').appendChild(sec);
   for (const [s, , label] of SLOTS) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ghost'; bt.dataset.s = s; bt.textContent = label; bt.addEventListener('click', () => { tab = s; render(); }); $('sfStTabs').appendChild(bt); }
@@ -241,6 +241,7 @@ function animate() {
   }
 }
 function access() {
+  worn = readLook();
   const show = on();
   if (show) buildUI();
   for (const id of ['stylesMenu', 'stylesPause']) { const el = $(id); if (el) el.hidden = !show; }
