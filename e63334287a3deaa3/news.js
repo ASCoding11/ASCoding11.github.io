@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.174', title: 'Intro film: a tiger, a phoenix and a narrator', kind: 'feature',
+     tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
+      'A phoenix now flies through the Chicago shots, and a tiger runs across Princeton and up through the arch.',
+      'At the end they both run into the ASCoding logo and it lights up, one half each.',
+      'The film is narrated: the lines show on screen, and the Sound button turns on a voice.',
+      'A new Replay intro button on the home page plays it again whenever you like.',
+      'The new cut plays once for everyone, even if you saw the first one.']},
     {date: '2026-12-23', version: '2.173', title: 'Leaderboards: a new Schools board', kind: 'feature',
      items: [
       'A new Schools tab on the Leaderboards ranks every school by its players\' miles, this week or all time.',

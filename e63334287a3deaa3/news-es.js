@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Intro film: a tiger, a phoenix and a narrator": "Película de introducción: un tigre, un fénix y un narrador",
+    "Home page": "Página de inicio",
+    "Watch the intro": "Ver la introducción",
+    "A phoenix now flies through the Chicago shots, and a tiger runs across Princeton and up through the arch.": "Ahora un fénix vuela por las escenas de Chicago, y un tigre corre por Princeton y sube atravesando el arco.",
+    "At the end they both run into the ASCoding logo and it lights up, one half each.": "Al final los dos entran corriendo en el logo de ASCoding y se enciende, una mitad cada uno.",
+    "The film is narrated: the lines show on screen, and the Sound button turns on a voice.": "La película está narrada: las frases salen en pantalla, y el botón Sound activa una voz.",
+    "A new Replay intro button on the home page plays it again whenever you like.": "Un nuevo botón Replay intro en la página de inicio la vuelve a poner cuando quieras.",
+    "The new cut plays once for everyone, even if you saw the first one.": "La nueva versión se reproduce una vez para todos, aunque ya hayas visto la primera.",
     "Leaderboards: a new Schools board": "Tablas: una nueva tabla de escuelas",
     "A new Schools tab on the Leaderboards ranks every school by its players' miles, this week or all time.": "Una nueva pestaña Escuelas en las tablas ordena cada escuela por las millas de sus jugadores, esta semana o histórico.",
     "Sort by total miles or by the average per player, so small schools can compete too.": "Ordena por millas totales o por el promedio por jugador, así las escuelas chicas también pueden competir.",
