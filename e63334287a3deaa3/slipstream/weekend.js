@@ -382,7 +382,7 @@ body.touch #wkF{top:23%}
 @media (max-width:560px){body.touch #wkP{left:10px;transform:none;top:150px;width:150px}body.touch #wkF{top:242px;left:10px;transform:none;font-size:12px;padding:5px 10px 5px 7px}
   body.touch #hud.gp #hint{bottom:404px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;border-radius:14px}body.touch #hud.gp #toasts{width:max-content;max-width:calc(100vw - 24px)}body.touch #tower .wt{margin-left:3px}}
 @media (max-width:560px) and (max-height:760px){body.touch #hud.gp #hint{bottom:352px}}
-@media (max-height:500px){body.touch #wkP{top:104px}body.touch #wkF{top:auto;bottom:14px}body.touch #hud.gp #hint{bottom:152px;white-space:normal;text-align:center;width:max-content;max-width:400px;border-radius:14px}}
+@media (max-height:500px){body.touch #wkP{top:104px}body.touch #wkP:has(.b){width:300px;display:flex;align-items:center;gap:9px}body.touch #wkP:has(.b) .wi{flex:1;min-width:0}body.touch #wkP:has(.b) .b{flex:none;width:166px;margin:0}body.touch #hud.gp #banner{top:36%;line-height:1.1}body.touch #hud.gp #toasts{bottom:116px}body.touch #wkF{top:auto;bottom:14px}body.touch #hud.gp #hint{bottom:152px;white-space:normal;text-align:center;width:max-content;max-width:400px;border-radius:14px}}
 @media (max-width:760px){body:not(.touch) #wkP{top:92px}}
 #wk .card{padding-bottom:20px}
 #wk h2{margin:0;font-size:28px;font-weight:900;line-height:1.1}#wk h3{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
@@ -444,7 +444,8 @@ api.hud=(dt,t)=>{
   // the flag
   let f='';if(G.state==='race'&&me&&!me.fin&&!me.pit){if(g.yel)f='<i style="background:var(--yellow)"></i>'+esc(T('YELLOW FLAG · slow car in {d} m',{d:Math.max(10,Math.round(g.yel.d/10)*10)}));else if(g.blu)f='<i style="background:#3d8bff"></i>'+esc(T('BLUE FLAG · let the leader through'))}
   if(f!==g.msg){g.msg=f;flagEl.innerHTML=f;flagEl.hidden=!f}
-  if(!me||t<0&&G.touch){panel.hidden=true;return}   // on a phone the lights need the room
+  // on a phone the lights need the room, and held sideways so does a big message (qualifying, a jump start)
+  if(!me||G.touch&&(t<0||innerHeight<=500&&$('banner').classList.contains('show'))){panel.hidden=true;return}
   if(g.q){
     const l=rank(boardAt(g,t)),top=l[0].t<Infinity?l[0]:null,h='<div class="q"><span>'+T('TO BEAT')+'</span><b>'+(top?fmtTime(top.t):'–')+'</b></div>'+(top?'<div class="s">'+esc(DRIVERS[top.s].n)+'</div>':'');
     if(h!==sig){sig=h;panel.innerHTML=h}panel.hidden=false;return;

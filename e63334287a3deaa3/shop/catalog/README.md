@@ -39,8 +39,8 @@ like, in which currency), then is one call:
   keeps that one.
 - `prices`: a row for each slot that has none in `PRICEBOOK` yet: five amounts, for common, uncommon, rare, epic and
   legendary, in that currency, set to what the real game charges for that kind of thing. They become dollars at the
-  currency's smallest regular pack price, snap to the nearest `LADDER` price ($0.49 to $49.99), and then become mangos
-  the way every price does (`usdToMangos`).
+  currency's smallest regular pack price, times `PRICE_SCALE` (0.6: 40% off), snap to the nearest `LADDER` price ($0.29
+  to $49.99), and then become mangos the way every price does (`usdToMangos`).
 - `slots`: `[slot, label, list, from]`.
   - `slot`: lower-case letters and digits, starting with a letter, up to 12.
   - `list`: the items in rarity runs, `c:` common, `u:` uncommon, `r:` rare, `e:` epic, `l:` legendary, separated by `|`,

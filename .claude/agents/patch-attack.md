@@ -13,6 +13,9 @@ Patch Attack (Back Room), a land-grabbing arena sewn out of felt: pull a ribbon 
 
 - Folder: `e63334287a3deaa3/turf/`: `es.js`, `index.html`, `preview.jpg` and its WebP copies
 - Docs: the bullet for `e63334287a3deaa3/turf/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Creatures: `CRS` + `creature()` (from above) and `portrait()` (front view for still pictures); the arena uses `critter()`, which keeps a picture of each pose. Only add creatures at the end of `CRS`: saved looks use the place in the list.
+- Pace: `PACES`; a room plays at the newest pace every page in it knows. Run `node e63334287a3deaa3/turf/rules.test.js` after changing the rules.
+- Online: the relay drops the connection on any message over 4,096 bytes; `send` splits long ones, so keep new fields small.
 - **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, typed address, Games page, What's new entry or leaderboard. Keep it that way until an owner opens it; `e63334287a3deaa3/new-games-launch.md` has the steps.
 
 ## What it uses (detected from the code)

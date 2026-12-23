@@ -141,7 +141,7 @@ html.preview #title .side>div:has(>#brlb-open),html.preview div:has(>#brlb-pin){
 <section class="scr" id="levels" hidden><div class="card"><div class="top"><h2 id="lvT">Pick a spot</h2><button class="btn sm" data-back>Back</button></div><div class="lv" id="lvList"></div>
   <div class="cols"><div><b id="lvName"></b><ul class="goals" id="lvGoals"></ul></div><div><div id="lvBest" style="font-size:20px"></div><div id="lvOpt"></div></div></div><p class="go-row"><button class="btn go" id="lvGo">Start run</button><button class="btn" id="lvFree">Free skate</button></p></div></section>
 
-<section class="scr" id="crew" hidden><div class="card"><div class="top"><h2>The crew</h2><button class="btn sm" data-back>Done</button></div><p id="crLine"></p><div class="bars" id="crBars"></div><div class="pick" id="crList"></div><b>Board</b><div class="pick" id="dkList"></div><b>Outfit</b><div class="pick" id="ftList"></div></div></section>
+<section class="scr" id="crew" hidden><div class="card"><div class="top"><h2>The crew</h2><button class="btn sm" data-back>Done</button></div><p id="crLine"></p><div class="bars" id="crBars"></div><div class="pick" id="crList"></div><b>Board</b><div class="pick" id="dkList"></div><div id="ftBox"><b>Outfit</b><div class="pick" id="ftList"></div></div></div></section>
 
 <section class="scr" id="online" hidden><div class="card" style="width:min(760px,100%)"><div class="top"><h2 id="onT">Play online</h2><button class="btn sm" id="onBack">Back</button></div>
   <div id="onJoin"><div class="fld"><span>Your name</span><input type="text" id="name" maxlength="14" autocomplete="off" spellcheck="false"></div><div class="fld"><button class="btn go" id="onQuick">Quick match</button><span style="min-width:0;font-weight:600">Skate with whoever is on. Bots fill the gaps.</span></div><div class="fld"><span>Room code</span><input type="text" id="room" maxlength="17" autocomplete="off" spellcheck="false" placeholder="leave empty for a new one"><button class="btn" id="onGo">Join or make a room</button></div></div>
@@ -167,6 +167,7 @@ html.preview #title .side>div:has(>#brlb-open),html.preview div:has(>#brlb-pin){
 <script src="levels.js"></script>
 <script src="bots.js"></script>
 <script src="audio.js"></script>
+<script src="body.js"></script>
 <script src="gfx.js"></script>
 <script src="art.js"></script>
 <script src="main.js"></script>
