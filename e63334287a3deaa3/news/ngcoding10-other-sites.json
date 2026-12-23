@@ -1,0 +1,17 @@
+{
+  "kind": "feature",
+  "title": "Home page: five more sites to open",
+  "tags": [
+    "Home page"
+  ],
+  "items": [
+    "The Experiments tab now opens Movi, GeoHistory, Where Have You Been?, The Pantry and Avenue & Me.",
+    "Avenue & Me is for students who were emailed a code."
+  ],
+  "es": {
+    "Home page: five more sites to open": "Página de inicio: cinco sitios más para abrir",
+    "Home page": "Página de inicio",
+    "The Experiments tab now opens Movi, GeoHistory, Where Have You Been?, The Pantry and Avenue & Me.": "La pestaña Experiments ahora abre Movi, GeoHistory, Where Have You Been?, The Pantry y Avenue & Me.",
+    "Avenue & Me is for students who were emailed a code.": "Avenue & Me es para estudiantes que recibieron un código por correo."
+  }
+}
