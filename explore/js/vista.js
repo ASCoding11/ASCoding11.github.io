@@ -14,6 +14,7 @@
     /* ---------- the land beyond the edge ---------- */
     // far.json (made by far.py): the ground every 50 m, buildings, trees and open water; far.webp: streets and paving from above
     V.load = async (dir, v) => {
+      if (P.art && P.art.ready) await P.art.ready;      // pictures that come from a file
       if (!P.far) return null; const img = fetch(dir + 'far.webp' + v).then(r => r.blob()).then(b => createImageBitmap(b, { colorSpaceConversion: 'none' })); F = V.far = await (await fetch(dir + 'far.json' + v)).json();
       const [nx, ny] = F.grid; H = new Float32Array(nx * ny); for (let j = 0, k = 0; j < ny; j++) { let h = 0; for (let i = 0; i < nx; i++, k++) { h += F.ground[k]; H[k] = h / 10; } }
       const t = new T.Texture(await img); t.flipY = false; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); t.needsUpdate = true;

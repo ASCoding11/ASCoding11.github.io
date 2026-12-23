@@ -1,0 +1,14 @@
+(function (G) {
+  'use strict';
+  const EX = G.EX;
+  EX.place = {
+    id: 'taj-mahal', name: 'Taj Mahal', short: 'Taj Mahal', lat: 27.175, up: 359.72, noon: 0, hours: 9, dir: '/explore/taj-mahal/', sets: ['marble.js', 'tomb.js'], art: G.TAJART,
+    haze: [0.35, 0.2], far: 14000, start: [0, -330, 0, 4], map: [0, -200, 760], level: true, mirror: true, kinds: ['neem', 'cypress', 'palm', 'elm'], woods: true, ceiling: 300,
+    flags: 'flagred', walk: 'walkpave', bed: 'redfield', lamplit: true, grass: { autumn: [0.86, 0.92, 0.78], spring: [0.80, 1.0, 0.72], summer: [1.0, 0.94, 0.74] },
+    surfaces: ['makrana', 'minar', 'agra', 'starpave', 'walkpave', 'flagred', 'plinthpave', 'hallfloor', 'chevron', 'jali', 'vault', 'redfield', 'stucco2'].filter(n => n !== 'stucco2'),
+    without: ['lime', 'sand', 'schist', 'slate', 'tile', 'clap', 'shingle', 'brown', 'pathB', 'mulch', 'pave', 'turf'],
+    kind: (x, y, h, r) => r < 1 ? 1 : 0,
+    seasons: [{ id: 'autumn', name: 'Winter', decl: -20 }, { id: 'summer', name: 'Summer', decl: 22 }, { id: 'spring', name: 'Monsoon', decl: 17 }],
+    opening: [], sights: []
+  };
+})(window);
