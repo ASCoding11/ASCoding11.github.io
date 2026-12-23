@@ -17,7 +17,7 @@ from shapely import STRtree; RT = STRtree(L)
 def ring(r): return np.array(sg.polygon.orient(sg.Polygon(r), 1).exterior.coords)[:-1]
 out = []
 for w, a, cl, y, h, c in sorted(J('left.json'), key=lambda t: t[1]):
-    if y >= 1946 or h < 60 or a in SKIP: continue
+    if y >= 1946 or h < 60 and a not in ('171 West 57', '200 West 58', '636 11 Av') or a in SKIP: continue
     q = plans.near(c[0], c[1], 40)[0][2]; lv = [(y0, y1, ring(r)) for y0, y1, P in plans.plan(q, 1.3, 4.5, 26) for r in P]
     if np.hypot(*(q['c'] - c)) > .6 or not lv: print('not found', a); continue
     B = lv[0][2]; base = [l for l in lv if l[0] == 0]

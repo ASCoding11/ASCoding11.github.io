@@ -308,11 +308,11 @@
     shell: function (k) {
       var A = D.park345[1][2]; k.prism(A, 9, 183.5, 'p345', { t: 7 }); k.cap(L.wound(A), 183.5, 'gravel'); k.cap(L.wound(A), 9, 'p345P', { down: true }); k.parapet(L.wound(A), 183.5, 8, 'p345P'); k.prism(L.grow(A, -5), 0, 9, 'lobbyBz', { fl: 1 }); k.box(1010, -527, 38, 40, 0, 9, 'p345P', { plain: true });
       for (var x = 943.6; x < 1028; x += 12.1) k.box(x, -540.4, 1.6, 1.6, 0, 9, 'p345P', { plain: true }); [-540.4, -531].forEach(function (z) { k.box(943.6, z, 1.6, 1.6, 0, 9, 'p345P', { plain: true }); }); for (x = 957; x < 1006; x += 12.1) k.box(x, -510.6, 1.6, 1.6, 0, 9, 'p345P', { plain: true });
-      k.box(1020, -500.6, 29, 13, 0, 21, 'p345', { b: 5 }); k.solid(1020, -500.6, 14.5, 6.5, 0, 21); k.solid(987, -525.5, 38, 11, 0, 9); k.solid(1010, -527, 19, 20, 0, 9); k.solid(985.9, -525.5, 43.2, 16, 9, 183.5);
+      var low = [924.8, -554.3, 1034.2, -554.3, 1034.2, -494.4, 1003.6, -494.4, 1003.6, -506.8, 1030, -506.8, 1030, -541.8, 942.5, -541.8, 942.5, -531.2, 924.8, -531.2]; k.prism(low, 0, 24, 'p345', { b: 5 }); k.cap(L.wound(low), 24, 'gravel'); k.parapet(L.wound(low), 24, 1, 'p345P'); E.solid(k, [[0, 24, low]]);   // the low part behind and beside it, round to 51st Street k.solid(987, -525.5, 38, 11, 0, 9); k.solid(1010, -527, 19, 20, 0, 9); k.solid(985.9, -525.5, 43.2, 16, 9, 183.5);
       for (x = 943.6; x < 1028; x += 12.1) k.solid(x, -540.4, 0.8, 0.8, 0, 9); for (x = 957; x < 1006; x += 12.1) k.solid(x, -510.6, 0.8, 0.8, 0, 9); k.solid(943.6, -531, 0.8, 0.8, 0, 9);
-      k.box(933, -523, 19, 56, 0, 0.4, 'brickPlz', { plain: true }); k.solid(933, -523, 9.5, 28, 0, 0.4);
+      k.box(933, -513, 19, 36, 0, 0.4, 'brickPlz', { plain: true }); k.solid(933, -513, 9.5, 18, 0, 0.4);
     },
-    detail: function (k) { E.front(k, 'w', 924, -523); [-20, -8, 8, 20].forEach(function (x) { E.planter(k, x, -5, 6, 3, 1, 'brickPlz', x > 0 ? 'blooms' : 'hedge'); }); k.box(0, -9, 3.2, 1, 0.45, 5.4, 'blackstone', { plain: true }); k.lathe(0, -9, [[0.5, 5.4], [1.5, 6.6], [0.4, 8], [0, 8.1]], 7, 'blackstone', { flat: true }); }
+    detail: function (k) { E.front(k, 'w', 924, -513); [-14, -5, 5, 14].forEach(function (x) { E.planter(k, x, -5, 6, 3, 1, 'brickPlz', x > 0 ? 'blooms' : 'hedge'); }); k.box(0, -9, 3.2, 1, 0.45, 5.4, 'blackstone', { plain: true }); k.lathe(0, -9, [[0.5, 5.4], [1.5, 6.6], [0.4, 8], [0, 8.1]], 7, 'blackstone', { flat: true }); }
   });
 
   // ------------------------------------------------------------------ 425 Park (2022), 262 m: three steps on crossed struts, three steel blades on top
@@ -348,15 +348,14 @@
   });
 
   // ------------------------------------------------------------------ 432 Park Avenue (2015): a square of white concrete, six windows a side, ninety high, with pairs of open floors
-  // (the City's model caught it half built and gave its low shops its full height, so all three are cut)
+  // (the City's model caught it half built and gave its low shops its full height, so both are cut; the stepped tower beside it on Madison Avenue is madison575 in mideast-towers.js)
   S('p432', { kind: 1, bay: 4.75, fh: 4.733, w: 3.06, h: 3.06, sill: 0.84, n: 1, dep: 0.6, px: 1, py: 1, fr: 0.05, tex: 'concrete', wall: '#dcdad3', mu: '#4c5052', bl: 0.18, e: 0, rough: 0.7, grit: 0.35, f0: 0.12 }); S('p432O', { lit: 0, f0: 0.005, bl: 0, fr: 0.01, dep: 1.4, mu: '#17181a' }, 'p432'); S('p432P', { kind: 0 }, 'p432');
   L.add('park432', {
-    x: 812, z: -921, near: 190, high: 60, famous: true, cut: [[821.2, -918.9, 3], [770.5, -923.8, 3], [792.5, -935.6, 2]],
+    x: 812, z: -921, near: 190, high: 60, famous: true, cut: [[821.2, -918.9, 3], [792.5, -935.6, 2]],
     shell: function (k) {
       var A = E.R(797.75, -935.65, 826.25, -907.15), M = 426 / 90, y = 0, n; for (n = 0; n < 7; n++) { var a = n * 14 * M, b = n < 6 ? a + 12 * M : 426; k.prism(A, a, b, 'p432', { t: 0 }); if (n < 6) { k.flood = ['#fff2dc', 1, 0.9, b - 2, b + 2 * M + 2]; k.prism(A, b, b + 2 * M, 'p432O', { t: 0 }); k.flood = null; } } k.cap(A, 426, 'gravel'); k.solid(812, -921.4, 14.25, 14.25, 0, 426);
-      // the shops along Madison Avenue and 57th Street, and the little cube on Park Avenue: the same grid, low
-      var W = [750.1, -952.5, 750.9, -891.1, 788.6, -891.3, 788.3, -921.4, 770.3, -921.3, 770.3, -930.1, 772.7, -930.2, 772.5, -952.5]; k.prism(W, 0, 18.93, 'p432', { t: 0 }); k.cap(L.wound(W), 18.93, 'gravel'); E.solid(k, [[0, 18.9, W]]);
-      k.prism(E.R(788.7, -952.5, 795.6, -936.5), 0, 18.93, 'p432', { t: 0 }); k.cap(E.R(788.7, -952.5, 795.6, -936.5), 18.93, 'gravel'); k.solid(792.1, -944.5, 3.4, 8, 0, 18.9);
+      // the shops on 57th Street (28.9 m by the scan), and the little cube on Park Avenue: the same grid, low
+      var W = [788.8, -952.4, 788.8, -916, 797.75, -916, 797.75, -935.65, 826.2, -935.65, 826.2, -952.4]; k.prism(W, 0, 28.9, 'p432', { t: 0 }); k.cap(L.wound(W), 28.9, 'gravel'); E.solid(k, [[0, 28.9, W]]);
       var C = E.R(854.6, -911.2, 872.4, -891); k.prism(C, 0, 18.93, 'p432', { t: 0 }); k.cap(C, 18.93, 'gravel'); k.solid(863.5, -901.1, 8.9, 10.1, 0, 18.9);
     },
     detail: function (k) {
