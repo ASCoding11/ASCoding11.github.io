@@ -51,7 +51,9 @@
   // a world point in the arm's own space, no further than it can reach
   BW.grasp = function (a, w, out, far) { a3.copy(w); a3.y -= this.lift; this.toLocal(a3, out); a3.subVectors(out, a.sh); var L = a3.length(), m = far || REACH; if (L > m) out.copy(a.sh).addScaledVector(a3, m / L); return out; };
   function polar(ang, r, h, out) { return out.set(Math.sin(ang) * r, h, Math.cos(ang) * r); }
-  function aimYaw(b, P, dt, k) { b.rate = P ? M.clamp(b.b * 1.8, -1, 1) * (.30 + .05 * b.rage) * (k == null ? 1 : k) : 0; }
+  // turning to face them. Whoever gets past its shoulder it loses for a while (that is the time to hit the masts); left behind it
+  // for long enough it groans and swings round hard (b.swing, set in step)
+  function aimYaw(b, P, dt, k) { var q = b.swing > 0 ? 2.3 : M.lerp(1, .5, M.smooth(M.sat((Math.abs(b.b) - .9) / .6))); if (b.swing > 0) { b.swing -= dt; if (Math.abs(b.b) < .5) b.swing = 0; } b.rate = P ? M.clamp(b.b * 1.8, -1, 1) * (.30 + .03 * b.rage) * q * (k == null ? 1 : k) : 0; }
 
   // hit the player with something this size. A dash through it is a dodge, and pays
   BW.whack = function (P, dmg, from, push, up) {
@@ -203,6 +205,7 @@
   BW.step = function (dt) {
     if (this.gone) return; this.base(dt); var P = G.player, p = this.pos, me = this, S = this.sp, i, k, a; this.mt += dt; if (P) { this.d = Math.hypot(P.cpos.x - p.x, P.cpos.z - p.z); this.b = M.wrap(Math.atan2(P.cpos.x - p.x, P.cpos.z - p.z) - this.yaw); this.alt = P.cpos.y - sea(P.cpos.x, P.cpos.z); } if (this.mode !== 'stagger' && this.mode !== 'rise' && this.mode !== 'dead') this.L.on = this.unlit ? 0 : 1;
     MODE[this.mode].call(this, P, dt);
+    if (this.awake && this.alive && !(this.swing > 0)) { if (Math.abs(this.b) > 1.3) { this.lost = (this.lost || 0) + dt; if (this.lost > 4.6 / this.quick() && (this.mode === 'stalk' || this.mode === 'flak')) { this.lost = 0; this.swing = 5; snd('bwGroan', this.c, { rate: 1.12 }); snd('bwChain', this.c, { rate: .8 }); } } else this.lost = Math.max(0, (this.lost || 0) - 2 * dt); }
     // it turns and walks as fast as its feet can follow
     this.turn = M.damp(this.turn, this.rate, 2.2, dt); this.yaw = M.wrap(this.yaw + this.turn * dt); this.spd = M.damp(this.spd, this.fwd, this.fast ? 7 : 1.6, dt); p.x += Math.sin(this.yaw) * this.spd * dt; p.z += Math.cos(this.yaw) * this.spd * dt; this.vel.set((p.x - this.pp.x) / dt, 0, (p.z - this.pp.z) / dt); if (this.mode !== 'rise') this.lift = M.damp(this.lift, this.liftTo, this.mode === 'slam' && this.mt > 1 ? 14 : 4, dt); if (this.alive || this.mode !== 'dead') this.tread(dt);
     // the weight of it: hips over the standing foot, the ship swinging after

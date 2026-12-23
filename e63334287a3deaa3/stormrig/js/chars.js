@@ -777,7 +777,9 @@
       var Tb = Ts / Ws, vb = Vs / Ws, r = s / Math.max(0.05, vb), rt = (r < 1 ? Math.max(0.45, Math.sqrt(r)) : Math.min(r, Rm / Ws)) * (this.quick || 1);
       var kk = M.clamp(r / rt, 0.6, 1.6);
       if (this._mW < 0.02 && mW >= 0.02 && !snap) this.phase = 0.55;   // set off on the right foot
-      if (s > 0.01) this.phase = (this.phase + dt * rt / Tb) % 1;
+      var lp = this.limp || 0, lc = lp ? Math.cos((this.phase - 0.19) * 6.2832) : 0;   // a bad left leg (0..1): quick and low over that one, slow over the other
+      this._limp = lp * mW; this._limpC = lc;
+      if (s > 0.01) this.phase = (this.phase + dt * rt * (1 + 0.26 * lp * lc) / Tb) % 1;
       this._k = snap ? kk : M.damp(this._k, kk, 8, dt); this._rate = rt;
       this._vb = vb;
     }
@@ -934,6 +936,7 @@
     // lean into turns and with the pace; breathing when still
     if (lod < 2) {
       if (Math.abs(this._lean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, this._lean * 0.6 * free));
+      if (this._limp > 0.01) { var lm = this._limp * free, lq = this._limpC; rotWorld(b.pelvis, _q.setFromAxisAngle(AXF, (-0.07 * lq + 0.01) * lm)); rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, (-0.15 * lq - 0.05) * lm)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, (0.06 + 0.08 * lq) * lm)); if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXF, 0.13 * lq * lm)); }
       if (Math.abs(this._pitchLean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, this._pitchLean * free));
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
@@ -998,6 +1001,7 @@
       if (sk > 0) drop -= sk * 0.07;
       changed = true;
     }
+    if (this._limp > 0.01) { drop -= 0.075 * this._limp * free * Math.max(0, this._limpC); var ah = 0.10 * this.hs; if (_ft.l.y - ry > ah) _ft.l.y = ry + ah + (_ft.l.y - ry - ah) * (1 - 0.6 * this._limp * free); changed = true; }
     // on the move: a foot that is down stays exactly where it came down until it lifts, whatever the blend of clips, the
     // speed or a turn would do to it (told by the ball of the foot: it is down while it is low and nearly still)
     var FP = this._fp || (this._fp = { l: { a: new T.Vector3(), p: new T.Vector3(), o: new T.Vector3(), on: false }, r: { a: new T.Vector3(), p: new T.Vector3(), o: new T.Vector3(), on: false } });

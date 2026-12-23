@@ -8,6 +8,11 @@ triangles, and what it looks like. What they cannot: frame rate on a real laptop
 * `bot.js` a test player that walks: `Bot.go(x, z)`, `Bot.pilot = 1` uses whatever has to be used next, `Bot.skip = 1`
   skips scenes, and it plays the building jobs. Load it first with `{do: <the file's text>}`.
 * `war.js` fists for it: `Bot.war = 1` fights whoever is near, `Bot.march = 1` walks to the goal marker. `Bot.ev` is a log.
+* `whole.js` plays whole chapters one after another, from the title to the end cards, and says where it got stuck:
+  `PORT=8080 node tests/whole.js 1 5 low` (first chapter, last chapter, quality; then `1` to skip scenes, and a folder for
+  pictures). `KILL=1` knocks the player out at every goal, `PHONE=1` plays on a phone held sideways, `PHONE=390x844` upright.
+  Run it before every change that touches the game itself.
+* `pilots/` the test players `whole.js` uses for the flying chapters. `ace.js` fights in the air; the others follow a chapter.
 * `sheet.py <prefix> <columns> <width> <names…>` puts pictures side by side on one sheet (`<prefix>-sheet.png`).
 
 ```js

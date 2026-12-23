@@ -51,7 +51,11 @@ targets), the **Big Light** (the chest lens at full power: a huge beam), a punch
    ferry *Marigold* off the rocks, chase the false light home. It answers in a voice Kit knows.
 5. **The Eye.** Through the storm wall to the Storm Engine. Break its three masts, then Vane stands up inside the
    **Breakwater**: a harbour crane, a dredger and half a ship on two legs. Three phases, finished with the lightning she made.
-* **Patrol** (after chapter 3): fly the coast freely; light gates against the clock; Storm Watch waves.
+* **Patrol** (after chapter 3): a night of five calls, each with a lamp that burns down while you answer it: a light course against
+  the clock, gunboats, storm lanterns, mines in front of the *Marigold*, a storm mast, Wreckers on the quay, and every third
+  night after chapter 5 a second Breakwater. Lamps kept over all nights earn paint.
+* **The opening** (once, before chapter 1): a minute from the end of the story in the finished rig, a stroke of lightning, then
+  "Eleven days earlier" and the mine. So the first thing anybody does here is fly.
 
 ## Look
 
@@ -72,8 +76,26 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * A rig is one skinned mesh whose "bones" are its **plates** (`SR.Rig`): every plate follows a body joint, and can be moved by
   itself (suit-up, shutters, vanes, forks, pods, damage) without another draw call.
 * Quality: `low`, `medium`, `high` (`SR.QUALITY`); `../autores.js` handles slow frames on top.
-* Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{}, best:{}, livery }`, settings in `stormrig:settings`.
-* `?test` exposes `window.__sr` for the checks in `tests/`.
+* Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{ chapter: { t } }, best:{ open, paint, patrol }, livery, cpc, cp }` (`cpc`/`cp`: the
+  chapter and save point to carry on from), settings in `stormrig:settings`, the preview flag in `stormrig:preview`.
+* `?ch=1..5|patrol&cp=n` opens a chapter at a save point, `?q=low|medium|high` a quality, `?touch` the phone buttons. `?test` stops the
+  game's own clock and exposes `window.__sr`, for the checks in `tests/`.
+* Low draws straight to the canvas: no bloom, no HDR chain. Every effect shader ends in a step that maps its colour by itself there
+  (`OUT` in fx.js), so a new effect has to be looked at on Low too.
+* Everything a scene sets inside `scene(...)` must also hold when the player skips it: set the final state again after it.
+
+## Rules the game plays by
+
+* **Going down is never the end.** On foot you are marched back to the bench. The Kettle goes cold and the chapter carries on from its last
+  save point. In the bird the picture goes black for a second and you are back near the fight (`K.downs` in levels/coast.js). If nothing
+  has brought the player back after nine seconds, menu.js does.
+* **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it
+  (`rag.js`, `splat` in foes.js). Men out cold are cleared away once nobody is looking.
+* **Paint** (`S.LIVERY` in suit.js, the Paint page in menu.js): Lifeboat for finishing chapter 4, Deep Water for chapter 5, Night Boat for 6
+  patrol lamps, Salvage for 15.
+* **Light is what gives you away** on foot (`P.lit`, 0 to 1). In the darkest corners a faint cold light shows Kit to the player only.
+* **Spanish** is in `js/es.js`: every word on the screen and every subtitle; the voices stay English. `tools/es-check.py` fails on a
+  string without Spanish.
 
 ## Chapters 2 to 5, beat by beat
 
@@ -81,11 +103,13 @@ The lines are in `js/lines.js` (ids in brackets) and already recorded.
 
 * **2 Boiling Point** (mine). Dark; "There's something here." The Kettle lights itself. Workshop fight (ram, slam), the gate comes off
   its runners, the haulage way (rivets, hook), the cells, the iron door (charge it twice), the great stope: hold the lift (Boil Over),
-  the Hermit (legs first, then the fire behind its doors), the sea comes in, one shot of steam up the shaft. Cut to the coast: the storm,
-  lightning fills the rig, the fall, the lifeboat's searchlight.
+  the Hermit (legs first, then the fire behind its doors), the sea comes in, one shot of steam up the shaft. Then the coast by
+  night (levels/crown.js): out of the shaft like a cork, too high, into the storm. Lightning fills the rig and it has to go somewhere:
+  one lance of it, swept across the gunboats that are hunting the lifeboat. Then the boiler goes cold, it is a long way down, and the
+  lifeboat's crew get a line on Kit.
 * **3 The Penny Light** (coast, evening). Boathouse: Tern's forecast to nobody; Vane visits, kind, and says "forty" (nobody underlines it).
   Three building jobs: press the shell, wind the coil, seat the lens. The long suit-up, feet to helmet, Tern calling the parts. The doors
-  open. Rise and hover; eight channel lights, each flown through; boost; sparkcasters on old buoys; sprats; the Big Light on the wreck on
+  open. Rise and hover; a flowing course of thirteen channel lights round the Sisters; boost; sparkcasters on old buoys; sprats; the Big Light on the wreck on
   Gannet Rock; the storm comes; catch a bolt on purpose. A light at Porthveor where there is none.
 * **4 False Light** (coast, storm). Porthveor: the Wreckers have the harbour crew up on the sheerlegs in a fish cage. The brake is cut, so
   get under it and set it down. Six rifles on the quay: mark all six and let go once. The square; three gunboats; push the *Marigold* off
