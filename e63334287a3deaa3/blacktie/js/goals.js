@@ -27,6 +27,10 @@
       { id: 'hush', text: 'Reach the sea without firing a shot.', end: true },
       { id: 'heli', text: 'Shoot down the helicopter.' },
       { id: 'saloon', text: 'Drive into the next town in a Halcyon saloon.' }],
+    tail: [
+      { id: 'eye', text: 'Pick out the courier at the first try.' },
+      { id: 'stroll', text: 'Follow him to the meeting without breaking into a run.', end: true },
+      { id: 'sweep', text: 'Take down three lookouts before the meeting, with nobody the wiser.', say: 'Take down three lookouts, with nobody the wiser.' }],
     free: [
       { id: 'kinds', text: 'Take down guards with six kinds of weapon.' },
       { id: 'villa', text: 'Clear the villa of guards without an alarm.' }],
@@ -68,14 +72,18 @@
     if (m.id === 'villa' && m.step === 1 && !m.hasLedger) { st.among = m.unseen && x < -146 && z > 42 && z < 64 && p.pos.y > 23 && RP.G.civilians.some(function (c) { return c.state === 'idle' && c.pos.distanceTo(p.pos) < 2.5; }) ? st.among + dt : 0; if (st.among >= 2) earn('guests'); }
     if (m.id === 'chase' && p.vehicle && p.vehicle.type === 'berlina' && Math.hypot(x - 1458, z + 56) < 16) earn('saloon');
     var car = p.vehicle || m.ride; if (m.id === 'job-high' && car && car.hp < 100) lose('dent');   // (m.ride: the car the run is driven in, jobs.js; a wreck counts, from inside or out)
+    if (m.id === 'tail' && m.step > 0 && m.step < 4 && (p.speed > 2.7 || p.vehicle)) lose('stroll');   // (tail.js earns the other two)
     if (m.id === 'job-hold' && m.held >= 3) earn('bare');
     if (m.id === 'job-cases' && m.got === 3) earn('quiet');
   };
+  G.earn = earn;
   // out of reach for the rest of this run without having been broken: seen before the party, past the town, too few men left
   function gone(id) {
     var m = st.m, step = m.step;
     if (id === 'guests') return !m.unseen || !!m.hasLedger || step > 1;
     if (id === 'saloon') return step > 3;
+    if (id === 'eye') return step > 0 || !!m.tl && m.tl.wrong > 0;
+    if (id === 'sweep') return !m.unseen || step > 4;
     if (id !== 'nade' && id !== 'close') return false;
     var left = RP.G.guards.filter(function (g) { return g.alive; }).length + (m.late ? m.late.men.length : 0); (m.waves || []).slice((m.waveGuards || []).length).forEach(function (w) { left += w.length; });
     return left < (id === 'nade' ? 2 : 3 - st.close);

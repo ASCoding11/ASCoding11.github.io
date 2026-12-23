@@ -1,0 +1,131 @@
+/*
+ * Agent 00X, mission 4, Forty Paces (js/tail.js): `node e63334287a3deaa3/blacktie/tests/tail-check.js [part]`.
+ *   case, door   somebody at the controls (tail-bot.js) plays it from the start to each of its two endings. TRIES=10 for more, FPS=30 for a slower machine
+ *   careless     one who runs at him, one who stands still, one who walks away, and one who loses him and picks up the trail: each ends, with a reason
+ *   rate         the meter, the time out of sight and the listening come to the same numbers at 60, 30 and 15 frames a second
+ *   who          the courier is told from the others by shape alone; a wrong pick says why and costs only the goal
+ *   keep         what a checkpoint, a retry and a reload remember; a damaged or older one still loads
+ *   end          noticed, shot at, taken down: what each does; nothing of the mission is left behind in the next
+ *   lines        every line has Spanish; every hint names the right button
+ *   fit          the meter, the hint and the radio on four screens in both languages; four missions in the list
+ * SHOTS=<folder> keeps pictures.
+ */
+const { ok, page, run } = require('./lib'), fs = require('fs'), path = require('path');
+const BOT = fs.readFileSync(path.join(__dirname, 'tail-bot.js'), 'utf8'), SRC = fs.readFileSync(path.join(__dirname, '../js/tail.js'), 'utf8');
+const TRIES = +process.env.TRIES || 1, FPS = +process.env.FPS || 60, SHOTS = process.env.SHOTS;
+const open = async (b, o) => { const p = await page(b, o); await p.evaluate(BOT); await p.evaluate(() => { RP._noDraw = true; const t = __RP__; t.start('tail'); t.step(2); const a = RP.Cam.yaw; t.look(50, 0); t.step(1); BOT.k = (a - RP.Cam.yaw) / 50; }); return p; };
+const play = (p, o) => p.evaluate(o => BOT.run(o), o), short = r => JSON.stringify({ won: r.won, end: r.end, time: r.time, noticed: r.n, lost: r.lost, steps: r.step.map(s => s[0] + '@' + s[1]).join(' '), notes: r.notes, result: r.result.slice(0, 160) });
+// (a try can go wrong, as a person's can: the mission forgives, so it is won from its last checkpoint)
+const ending = end => async b => {
+  const p = await open(b); let won = 0, first = 0;
+  for (let n = 0; n < TRIES; n++) {
+    let r = await play(p, { end, fps: FPS }), more = 0; console.log(end, n + 1, short(r)); if (r.won) first++;
+    while (!r.won && more < 3) { more++; await p.evaluate(() => document.getElementById('resRetry').click()); r = await play(p, { end, fps: FPS, cont: true }); console.log('  again', short(r)); }
+    if (r.won && r.end === end) won++; ok(r.over, end + ': it ends', r);
+  }
+  console.log(end + ': ' + first + ' of ' + TRIES + ' at the first go, ' + won + ' with a retry from a checkpoint'); ok(won === TRIES, end + ': won every time, with a checkpoint or two', won);
+};
+run({
+  case: ending('case'), door: ending('door'),
+  async careless(b) {
+    const p = await open(b), o = {};
+    for (const mode of ['rush', 'still', 'away']) { const r = o[mode] = await play(p, { mode, fps: 30, max: 600 }); console.log(mode, short(r)); ok(r.over && !r.won, mode + ': over, and lost', r.result); }
+    ok(/Cover blown/i.test(o.rush.result) && o.rush.n === 3, 'running at him: noticed twice, blown the third time', o.rush.result); ok(/You lost him/i.test(o.still.result) && /marker/.test(o.still.result), 'standing still: told what to do about it', o.still.result);
+    const r = await play(p, { mode: 'loses', fps: 30 }); console.log('loses', short(r)); ok(r.lost >= 1 && r.back && r.back < 120, 'lost him, asked, and had him again in about a minute', r.back); ok(r.over && r.at > 1, 'and went on with the mission', r.at);
+  },
+  async rate(b) {
+    const p = await open(b), r = await p.evaluate(() => {
+      const t = __RP__, G = RP.G, out = {}, M = RP.M;
+      // everybody stands where they are put; `sec` seconds at so many frames a second
+      const hold = (fps, step, him, yaw, me, sec, f, o) => {
+        RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; Math.random = M.rng(5); t.press('sprint', false); t.move(0, 0); t.start('tail', step); const m = G.mission, tl = m.tl, P = G.player, put = (e, a, y) => { e.pos.set(a[0], RP.W.ground(a[0], a[1], a[2]).y, a[1]); if (y != null) e.yaw = y; };
+        G.civilians.slice().forEach(c => { if (c !== tl.him && c !== tl.aud) { c.pos.y = -50; c.brain = () => {}; } }); m.looks.forEach(g => { g.brain = () => { g.spy = 0; }; g.spy = 0; });
+        tl.him.brain = () => { put(tl.him, him, yaw); }; put(tl.him, him, yaw); put(P, me); P.yaw = 0; RP.Cam.yaw = Math.atan2(him[0] - me[0], him[1] - me[1]) + (o && o.away || 0); tl.safe = 0; P.graceT = 0; if (step === 4) tl.him.mode = tl.aud.mode = 'wait'; t.step(1); tl.meter = o && o.meter || 0; tl.out = 0; tl.said = 0; tl.talk = false;
+        if (o && o.go) { t.press('sprint', !!o.run); t.move(0, 1); } t.step(Math.round(sec * fps), 1 / fps); t.move(0, 0); t.press('sprint', false); return +(f(tl, P, m) || 0).toFixed(4);
+      };
+      const meter = tl => tl.meter; for (const fps of [60, 30, 15]) out[fps] = {
+        stared: hold(fps, 1, [0, -20, 6], Math.PI, [0, -34, 6], 3, meter), seen: hold(fps, 1, [0, -20, 6], Math.PI, [0, -34, 6], 3, meter, { away: 1.5 }), near: hold(fps, 1, [0, -20, 6], Math.PI, [0, -28, 6], 1, meter),
+        fades: hold(fps, 1, [0, -20, 6], 0, [0, -34, 6], 4, meter, { meter: 0.9 }), behind: hold(fps, 1, [0, -16, 6], 0, [0, -24, 6], 1.6, meter, { go: true }), run: hold(fps, 1, [0, -12, 6], 0, [0, -30, 6], 2, meter, { go: true, run: true }),
+        out: hold(fps, 1, [-9, -85, 11], 0, [0, -20, 6], 15, tl => tl.out), walked: hold(fps, 1, [0, 14, 3], 0, [0, -34, 6], 6, (tl, P) => P.pos.z + 34, { go: true }),
+        heard: hold(fps, 4, [64.4, -21.5, 14], 0, [61.4, -32.2, 14], 20, tl => { return tl.said; }), waited: hold(fps, 4, [64.4, -21.5, 14], 0, [40, -43, 14], 20, tl => tl.wait) };
+      return out;
+    });
+    for (const f of [60, 30, 15]) console.log(f + ' frames a second', JSON.stringify(r[f]));
+    for (const k of Object.keys(r[60])) for (const f of [30, 15]) ok(Math.abs(r[f][k] - r[60][k]) <= Math.max(0.012, Math.abs(r[60][k]) * 0.03), k + ' at ' + f + ' as at 60', [r[60][k], r[f][k]]);
+    const q = r[60]; ok(q.stared > q.seen * 1.4 && q.seen > 0.02 && q.near > q.stared / 3 && q.fades < 0.75 && q.run > 0.1, 'staring is worse than being seen, nearer worse than further, and it fades', q); ok(q.heard >= 3 && q.waited > 18 && q.out > 13, 'they talk while you listen, and the clock runs while you do not', q);
+  },
+  async who(b) {
+    const p = await open(b), r = await p.evaluate(() => {
+      const t = __RP__, G = RP.G, m = G.mission, tl = m.tl, P = G.player, o = { looks: [], said: [] }; RP.on('sub', s => o.said.push(s));
+      const shape = c => { let hat = false, bag = false; c.actor.root.traverse(x => { if (x.isMesh && x.userData.is === 'hat') hat = true; if (x.isMesh && x.userData.is === 'case') bag = true; }); return { hat, bag, long: c.body !== 'civm3' && !/^civf/.test(c.body) }; };
+      G.civilians.forEach(c => { if (c !== tl.aud) { const s = shape(c); o.looks.push([c === tl.him ? 'him' : c.no ? 'like' : 'crowd', s.hat && s.bag && s.long, s.hat + s.bag + s.long]); } });
+      const stand = (c, tl) => { const P = G.player; for (let k = 0; k < 12; k++) { P.pos.set(c.pos.x + Math.cos(k * 0.52) * 4, c.pos.y, c.pos.z + Math.sin(k * 0.52) * 4); P.pos.y = RP.W.ground(P.pos.x, P.pos.z, 3).y; tl.safe = 0; for (let i = 0; i < 4; i++) { RP.Cam.yaw = Math.atan2(c.pos.x - P.pos.x, c.pos.z - P.pos.z); t.step(4); } if (tl.eyed === c) return; } };   // (from a side with nobody and nothing between)
+      const at = c => { stand(c, tl); const mine = tl.eyed === c, pr = RP.HUD.interact; t.press('interact', true); t.step(1); t.press('interact', false); t.step(3); return [mine, pr, m.step, tl.found]; };
+      G.civilians.filter(c => !c.brain).forEach(c => { c.brain = () => {}; }); o.wrong = G.civilians.filter(c => c.no).map(c => at(c).concat(o.said[o.said.length - 1] === c.no)); o.goal = RP.Goals.has('tail', 'eye'); o.right = at(tl.him); o.step = m.step; o.after = RP.Goals.has('tail', 'eye');
+      RP.save.goals = undefined; t.start('tail'); const m2 = G.mission; m2.tl.aud.pos.y = 13; const him = m2.tl.him; P2(); function P2() { stand(him, m2.tl); t.press('interact', true); t.step(1); t.press('interact', false); t.step(3); } o.first = [G.mission.step, RP.Goals.has('tail', 'eye')];
+      t.start('tail'); G.player.godT = 1e9; t.step(60 * 145, 1 / 60); o.waits = [G.mission.step, !!G.over]; return o;
+    });
+    console.log('who', JSON.stringify(r)); ok(r.looks.filter(l => l[1]).length === 1 && r.looks.find(l => l[1])[0] === 'him', 'hat, long trousers and case together: only he has all three', r.looks.filter(l => l[1])); ok(r.looks.filter(l => l[0] === 'like').every(l => l[2] === 2), 'the ones like him lack just one', r.looks.filter(l => l[0] === 'like'));
+    ok(r.wrong.length === 4 && r.wrong.every(w => w[0] && w[1] && w[2] === 0 && !w[3] && w[4]), 'a wrong pick says what is wrong, and you may look again', r.wrong); ok(!r.goal && r.step === 1 && !r.after, 'then the right one: on, without the goal', r.right); ok(r.first[0] === 1 && r.first[1], 'right at the first try: the goal', r.first); ok(r.waits[0] === 1 && !r.waits[1], 'nobody picked: he sets off and is pointed out', r.waits);
+  },
+  async keep(b) {
+    const p = await open(b), r = await p.evaluate(() => {
+      const t = __RP__, G = RP.G, o = {}, down = g => g.takeDamage(9999, { from: G.player, takedown: true, melee: true, dir: new THREE.Vector3(0, 0, 1), point: g.pos.clone() }), at = (x, z, y) => { G.player.pos.set(x, RP.W.ground(x, z, y).y, z); };
+      t.start('tail'); let m = G.mission; m.tl.found = true; t.step(3); o.one = m.step; m.looks.forEach(g => { g.brain = () => { g.spy = 0; }; }); at(-3, -30, 6); const H = m.tl.him; H.pos.set(-4.8, RP.W.ground(-4.8, -43, 7).y, -43); H.i = RP.Tail.AT.street - 1; H.mode = 'walk'; H.path = null; m.tl.n = 1; m.tl.lost = 1; m.unseen = false; down(m.looks[0]);
+      for (let i = 0; i < 400 && m.step < 2; i++) t.step(3); o.two = [m.step, m.tl.n, RP.Run.cp, RP.Run.cpS.own, RP.Run.cpS.down]; const was = { x: H.pos.x, z: H.pos.z, i: H.i }; t.step(200);
+      t.start('tail', RP.Run.cp); m = G.mission; o.again = { step: m.step, far: Math.hypot(m.tl.him.pos.x - RP.Run.cpS.own.x, m.tl.him.pos.z - RP.Run.cpS.own.z), i: m.tl.him.i, was, n: m.tl.n, down: m.looks.map(g => g.alive), unseen: m.unseen }; t.step(5);
+      const keep = RP.Run.cpS, bad = [null, 7, {}, { i: 'x' }, { i: 99, x: 0, y: 0, z: 0, n: 0, wrong: 0, lost: 0 }, { i: 12, x: NaN, y: 0, z: 0, n: 0, wrong: 0, lost: 0 }]; o.bad = bad.map(k => { RP.Run.cpS = Object.assign({}, keep, { own: k }); t.start('tail', 2); t.step(20); const h = G.mission.tl.him; return G.mission.step === 2 && isFinite(h.pos.x) && h.i >= RP.Tail.AT.street - 1; }); RP.Run.cpS = keep; t.start('tail', 2); t.step(3); o.stored = JSON.parse(sessionStorage.getItem('blacktie:run')); return o;
+    });
+    console.log('keep', JSON.stringify(r)); ok(r.one === 1 && r.two[0] === 2 && r.two[2] === 2, 'checkpoints on the way', r.two); ok(r.again.step === 2 && r.again.far < 1 && Math.abs(r.again.i - r.again.was.i) < 2, 'a retry finds him where he was', r.again); ok(r.again.n === 1 && !r.again.unseen && r.again.down.join() === 'false,true,true,true', 'and remembers who is down and that you were noticed', r.again); ok(r.bad.every(Boolean), 'a damaged or older one starts him at the step', r.bad);
+    await p.reload({ timeout: 120000 }); await p.waitForFunction('window.__ready', null, { timeout: 120000 }); const q = await p.evaluate(() => { document.getElementById('btnGoOn').click(); __RP__.step(3); const m = RP.G.mission; return [m.id, m.step, m.tl.him.i, m.looks.filter(g => !g.alive).length, m.tl.n]; }); ok(q[0] === 'tail' && q[1] === 2 && q[3] === 1 && q[4] === 1, 'and so does a reload', q);
+  },
+  async end(b) {
+    const p = await open(b), r = await p.evaluate(() => {
+      const t = __RP__, G = RP.G, o = {}, tune = JSON.stringify(RP.TUNING), meshes = () => { let n = 0; RP.R.scene.traverse(x => { if (x.userData && x.userData.is) n++; }); return n; }, go = n => { RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; t.start('tail', n); G.player.graceT = 0; G.mission.tl.safe = 0; return G.mission; };
+      t.start('villa'); const plain = JSON.stringify(RP.TUNING); o.tuned = plain !== tune; let m = go(1); t.step(5); o.now = meshes(); t.start('villa'); t.step(3); o.left = [meshes(), JSON.stringify(RP.TUNING) === plain, RP.W.boxes.filter(b => b.kind === 'market' && !b.off).length, !document.getElementById('tail').classList.contains('on')];
+      // a shot: he knows at once, and it counts double; a second is the end
+      m = go(1); t.step(20); RP.emit('shot', G.player, 'corsa'); o.shot = [m.tl.n, m.tl.him.mode, m.unseen]; m.tl.safe = 0; RP.emit('shot', G.player, 'corsa'); t.step(200); o.blown = [G.over, document.getElementById('resTitle').textContent, /shot/.test(document.getElementById('resRows').textContent)];
+      // the people of the town, and he, can't be hurt
+      m = go(1); t.step(5); G.civilians.forEach(c => c.takeDamage(999, { from: G.player, point: c.pos.clone(), dir: new THREE.Vector3(1, 0, 0) })); t.step(30); o.fine = G.civilians.every(c => c.alive); o.hit = m.tl.n;
+      // a lookout taken down: with nobody looking, and in front of him
+      const fell = seen => { m = go(1); t.step(5); const g = m.looks[1], h = m.tl.him; h.brain = () => {}; h.pos.set(g.pos.x + 6, g.pos.y, g.pos.z + 5); h.yaw = Math.atan2(g.pos.x - h.pos.x, g.pos.z - h.pos.z) + (seen ? 0 : Math.PI); g.alive = true; RP.AI.kill(g, { from: G.player, takedown: true }); t.step(2); return [m.tl.n, m.downs || 0]; }; o.quiet = fell(false); o.watched = fell(true);
+      RP.save.goals = undefined; m = go(1); t.step(3); m.tl.him.brain = () => {}; m.tl.him.pos.y = 60; m.looks.slice(0, 3).forEach(g => { m.looks.forEach(x => { x.yaw = Math.PI; }); RP.AI.kill(g, { from: G.player, takedown: true }); }); t.step(2); o.sweep = [RP.Goals.has('tail', 'sweep'), m.tl.n]; return o;
+    });
+    console.log('end', JSON.stringify(r)); ok(r.now > 5 && r.left[0] === 0 && r.left[1] && r.left[2] === 0 && r.left[3], 'nothing of it is left in the next mission', [r.now, r.left]); ok(r.shot[0] === 2 && !r.shot[2] && r.blown[0] && /Cover blown/i.test(r.blown[1]) && r.blown[2], 'shots blow your cover', [r.shot, r.blown]); ok(r.fine && r.hit >= 1, 'nobody is hurt, but it is noticed', r); ok(r.quiet.join() === '0,1' && r.watched[0] === 1, 'a lookout taken down unseen, and in front of him', [r.quiet, r.watched]); ok(r.sweep[0] && r.sweep[1] === 0, 'three of them: the goal', r.sweep);
+  },
+  async quiet(b) {
+    // subtitles off: the radio goes, but the talk behind the cathedral and the way somebody points are still written
+    const p = await page(b), r = await p.evaluate(() => {
+      const t = __RP__, q = { heard: [], radio: 0 }; RP._noDraw = true; RP.settings.subtitles = false; t.start('tail', 4); const P = RP.G.player; P.pos.set(61.4, 13, -32.2); P.fallStart = 13;
+      for (let i = 0; i < 60 && RP.G.mission.step === 4; i++) { t.step(60); RP.G.mission.tl.meter = 0; RP.HUD.subs.forEach(s => { if (/^Radio/.test(s.text)) q.radio++; else if (!q.heard.includes(s.text)) q.heard.push(s.text); }); }
+      RP.settings.subtitles = true; return q; });
+    ok(r.heard.length === 7 && !r.radio, 'the talk is written with subtitles off', r);
+  },
+  async lines(b) {
+    const p = await page(b, { init: `localStorage.setItem('lang:v1','es')` }), said = [...SRC.matchAll(/'((?:[^'\\\n]|\\.)*)'/g)].map(m => m[1].replace(/\\'/g, "'")).filter(s => /^[A-Z][^;{}=]* [^;=]*$/.test(s) && !/^M\d/.test(s)).map(s => s.replace(/^(Radio|Courier|Auditor|Townsperson): /, ''));
+    const r = await p.evaluate(l => ({ none: l.filter(s => RP.t(s) === s), subs: RP.missions.list.tail.steps.map(s => s.sub).filter(s => typeof s === 'object') }), said); console.log('lines', said.length); ok(said.length > 90 && !r.none.length, 'every line has Spanish', r.none);
+    ok(r.subs.length >= 4 && r.subs.every(s => s.keys && s.pad && s.touch && !/\btap\b/.test(s.keys) && !/\((C|c)\)|press E|Tap W/.test(s.pad + s.touch)), 'each hint has the keys, the pad and the touch of it', r.subs.length);
+  },
+  async fit(b) {
+    for (const lang of ['en', 'es']) for (const [w, h, touch] of [[1366, 768, 0], [844, 390, 1], [667, 375, 1], [390, 844, 1]]) {
+      const p = await page(b, { w, h, touch, init: `localStorage.setItem('lang:v1','${lang}')` }), at = `${w}x${h} ${lang}: `, shot = async n => { if (!SHOTS) return; await p.evaluate(() => { RP._noDraw = false; if (RP.G.running && !RP.G.paused) __RP__.step(1); RP._noDraw = true; }); await p.screenshot({ path: `${SHOTS}/tail-${n}-${w}-${lang}.png`, timeout: 120000 }); };
+      await p.addStyleTag({ content: '*{transition:none!important}' }); await p.waitForTimeout(1500);   // (the loading screen has gone)
+      let r = await p.evaluate(() => { RP._noDraw = true; document.getElementById('btnPlay').click(); const L = document.getElementById('missionList'), c = [...L.querySelectorAll('.mcard')], k = c.map(e => e.dataset.m), out = []; c.forEach(e => { e.scrollIntoView({ block: 'nearest' }); const q = e.getBoundingClientRect(); if (q.left < -1 || q.right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 1) out.push(e.dataset.m); }); L.scrollTop = 0; return { k, out }; });
+      ok(!r.out.length && r.k.slice(0, 5).join() === 'villa,piazza,chase,tail,free', at + 'four missions in the list', r); await shot('list');
+      for (const [n, step] of [['who', 0], ['follow', 1], ['cold', 2], ['meet', 4], ['choice', 5]]) {
+        r = await p.evaluate(([n, step]) => {
+          const t = __RP__; RP.Run.cp = 0; RP.Run.cpPos = null; RP.Run.cpS = null; t.start('tail', step); t.step(step ? 60 : 420); const m = RP.G.mission, tl = m.tl, bad = []; if (n === 'cold') { RP.Tail.chill(m); t.step(70); }
+          const rows = n === 'who' ? [''] : ['All calm · noticed {n} of 3 times', 'The trail is cold: ask the person at the marker', 'Too close behind him', 'Go to the marker: she is near it'];
+          for (const l of rows) { const f = RP.t(l, { n: 2 }); if (l) { tl.line = f; tl.meter = 0.8; tl.rise = true; RP.G.paused = false; const s = RP.HUD.update; s(0.001, RP.G.player); }
+            const seen = e => { for (let x = e; x && x.nodeType === 1; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05) return false; } return true; }, ink = e => { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return q.width ? q : e.getBoundingClientRect(); };
+            const L = ['objective', 'tail', 'minimap', 'subs', 'prompt', 'callout', 'card', 'wName', 'tWheel', 'tUse', 'tPause', 'tFire', 'tAim', 'tJump', 'tStealth', 'tMelee'].map(i => document.getElementById(i)).filter(e => e && seen(e)).map(e => [e.id, /^(objective|subs|card|callout|wName|prompt)$/.test(e.id) ? ink(e) : e.getBoundingClientRect()]).filter(q => q[1].width > 2 && q[1].height > 2);
+            L.forEach((a, i) => { if (a[1].left < -1 || a[1].right > innerWidth + 1 || a[1].top < -1 || a[1].bottom > innerHeight + 1) bad.push(a[0] + ' off the screen'); L.slice(i + 1).forEach(b => { if (/^t[A-Z]/.test(a[0]) && /^t[A-Z]/.test(b[0])) return; const x = Math.min(a[1].right, b[1].right) - Math.max(a[1].left, b[1].left), y = Math.min(a[1].bottom, b[1].bottom) - Math.max(a[1].top, b[1].top); if (x > 1 && y > 1) bad.push(a[0] + ' on ' + b[0] + ' (' + f.slice(0, 20) + ')'); }); });
+            if (l && !seen(document.getElementById('tail'))) bad.push('no meter'); }
+          return [...new Set(bad)];
+        }, [n, step]); ok(!r.length, at + n, r); await shot(n);
+      }
+      await p.evaluate(() => { const m = RP.G.mission; m.end = 'case'; m.step = 5; m.tl.bye = 0; __RP__.step(90); }); r = await p.evaluate(() => { const c = document.querySelector('#results .card').getBoundingClientRect(); return [RP.G.over, c.left >= 0, c.right <= innerWidth + 1, document.querySelectorAll('#resGoals .goal').length]; }); ok(r[0] && r[1] && r[2] && r[3] === 3, at + 'the results', r); await shot('won');
+      await p.context().close();
+    }
+  }
+});
