@@ -12,7 +12,7 @@
   const G = HK.Game = { paused: false, manual: false };
   const STEP = 1 / 60;
   let renderer, scene, camera, canvas, acc = 0, last = 0, simMs = 0, frames = 0, lastSim = 0;
-  let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0, heroK = 0, heroT = 0, viewYaw = 0;
+  let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0, heroK = 0, heroT = 0, viewYaw = 0, seeC = null, seeK = 0;
   const keys = {}, edge = {};
   let mouseL = false, mouseR = false;
   // sprinting: W tapped twice (the second press within WW_GAP ms of the first) and kept held; letting go of W stops it
@@ -421,7 +421,11 @@
       const ts = W.ray(pivot.x, pivot.y, pivot.z, right.x, 0, right.z, side + 0.3, 0.12, 0.1, true);
       pivot.addScaledVector(right, Math.max(0, Math.min(side, ts - 0.3)));
     }
-    let d = W.ray(pivot.x, pivot.y, pivot.z, -dir.x, -dir.y, -dir.z, wantDist, 0.24, 0.1, true);
+    let d = W.ray(pivot.x, pivot.y, pivot.z, -dir.x, -dir.y, -dir.z, wantDist, 0.24, 0.1, 2);
+    // a tall stone at your back would press the lens against your head: the boom goes through it, and it fades from view
+    const see = W.raySee; if (see && (see === seeC || seeK < 0.05)) seeC = see;
+    seeK = damp(seeK, see && see === seeC ? 1 : 0, 12, dt); if (seeK < 0.01) { seeK = 0; seeC = null; }
+    W.seeThrough(seeC, seeK);
     d = Math.max(0.3, d - 0.1);
     camDist = d < camDist ? d : damp(camDist, d, 5, dt);
     camera.position.copy(pivot).addScaledVector(dir, -camDist);
