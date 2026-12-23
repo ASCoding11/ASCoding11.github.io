@@ -275,6 +275,11 @@
     // a narrow screen (a phone held upright) brings the shoulder in, so the player isn't at the edge of the view; less
     // when aiming, so the body stays clear of the crosshair
     var na = RP.R.camera.aspect / 1.3; if (na < 1) sh *= M.clamp(na, M.lerp(0.35, 0.6, aim), 1);
+    // a mission about watching somebody ahead (def.clearView, mission 4) asks for more room beside the player on an upright
+    // screen, where his own back would hide a man in line with the view: further over the shoulder and a little up, eased
+    var gm = RP.G.mission, cv = gm && gm.def && gm.def.clearView;
+    C.clearW = cv ? M.damp(C.clearW || 0, RP.R.camera.aspect < 0.8 && !cover && !p.vehicle && p.alive && cv(gm) ? 1 : 0, 3, dt) : 0;
+    if (C.clearW > 0.001) { var cw = C.clearW * (1 - aim) * (1 - br); sh = M.lerp(sh, 0.6, cw); h += 0.16 * cw; }
     C._gSh = sh * side; C._gD = dist;   // where the camera is heading (aimAt aims from there)
     C.dist = M.damp(C.dist, dist, 9, dt); C.fov = M.damp(C.fov, fov, 10, dt); C.shoulder = M.damp(C.shoulder, sh, 9, dt); C.h = M.damp(C.h, h, 8, dt);
     var cam = RP.R.camera;

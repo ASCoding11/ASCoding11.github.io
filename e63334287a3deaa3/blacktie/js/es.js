@@ -98,7 +98,7 @@
     'Follow him without being noticed': 'Síguelo sin que te note',
     'Keep about twenty metres back, and walk. When he turns round, stand with people. Tap W twice only if you must run.': 'Quédate a unos veinte metros y camina. Cuando se dé la vuelta, ponte junto a la gente. Toca W dos veces solo si tienes que correr.',
     'Keep about twenty metres back, and walk. When he turns round, stand with people. Click the left stick only if you must run.': 'Quédate a unos veinte metros y camina. Cuando se dé la vuelta, ponte junto a la gente. Pulsa la palanca izquierda solo si tienes que correr.',
-    'Keep about twenty metres back, and walk. When he turns round, stand with people. Push past the ring only if you must run.': 'Quédate a unos veinte metros y camina. Cuando se dé la vuelta, ponte junto a la gente. Empuja más allá del aro solo si tienes que correr.',
+    'Keep about twenty metres back, and walk. When he turns round, stand with people. Push past the ring only if you must run.': 'Camina a 20 metros. Si se vuelve, ponte junto a la gente. Para correr, pasa del aro.',
     'Follow him up the main street': 'Síguelo por la calle principal',
     'Lookouts here. Go round behind them, or sneak up (C) and take one down where he can\'t see it.': 'Hay vigías. Pásales por detrás, o acércate con sigilo (C) y noquea a uno donde él no lo vea.',
     'Lookouts here. Go round behind them, or sneak up (click the right stick) and take one down where he can\'t see it.': 'Hay vigías. Pásales por detrás, o acércate con sigilo (pulsa la palanca derecha) y noquea a uno donde él no lo vea.',
