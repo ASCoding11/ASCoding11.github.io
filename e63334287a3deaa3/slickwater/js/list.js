@@ -261,6 +261,7 @@
       story/lines/bounties
       story/lines/favours
       story/kit
+      story/points
       story/tower
       story/m01
       story/m02

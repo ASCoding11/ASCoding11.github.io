@@ -37,15 +37,16 @@
     o.clear = function (mm) { if (clr) clr(mm || K.now); K.clear(mm || K.now); };
     // mm.retry: this step is the first of its run and not the mission's first, so the player comes from a checkpoint
     o.steps.forEach(function (s, i) {
-      var f = s.enter, c = s.check, at = s.at, bad = s.fail, on = function (mm) { return !s.plan || mm && mm.plan === s.plan; };
+      var f = s.enter, c0 = s.check, c, at = s.at, bad = s.fail, on = function (mm) { return !s.plan || mm && mm.plan === s.plan; };
       s.enter = function (mm) { if (!on(mm)) return; mm.retry = i > 0 && !mm.on; mm.on = true; mm.stepT = mm.t; if (f) f(mm); };
+      s.check = function (mm, dt) { return into && into.mm === mm ? false : c0(mm, dt); }; c = s.check;   // (not while the room they start in is still coming)
       if (!s.plan) return;                                                     // plan: 'loud' = a step of that way of doing it only; the others walk straight through it
       s.check = function (mm, dt) { return !on(mm) || c(mm, dt); }; if (at) s.at = function () { return on(K.now) ? typeof at === 'function' ? at() : at : null; }; if (bad) s.fail = function (mm) { return on(mm) ? bad(mm) : null; };
     });
     K.list.push(o.id); RP.missions.register(o); return o;
   };
   K.clear = function (mm) { K.wrong = false;
-    if (!mm) return; T.hush(); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
+    if (!mm) return; var dw = mm.doors, d, dr; for (d in dw) { dr = RP.Rooms.all[d.split('.')[0]].parts[d.slice(d.indexOf('.') + 1)]; if (dr && dw[d]) { dr.want = 0; dr.lock(dw[d]); } } mm.doors = null; T.hush(); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); K.patrol(true); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
     var me = car(), k; for (k in mm.cars) { var v = mm.cars[k]; if (v === me) v.keep = false; else if (RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); } mm.cars = {};
     (mm.lots || []).forEach(function (l) { l.drop(); }); mm.lots = [];
     for (k in mm.men) K.gone(mm, k); T.as = {}; drivers.length = 0; if (K.now === mm) K.now = null;
@@ -53,12 +54,17 @@
   // ------------------------------------------------------------------ where
   function car() { var p = G.player; return p ? p.car || p.vehicle || null : null; }
   function here() { var v = car(); return v ? v.pos : G.player.pos; }
-  K.at = function (p) { if (typeof p === 'function') p = p(); if (typeof p !== 'string') return p; var o = RP.Rooms && RP.Rooms.spot && RP.Rooms.spot(p) || RP.PLACES[p]; if (!o) throw new Error('no place ' + p); return o; };
+  K.at = function (p) { if (typeof p === 'function') p = p(); if (typeof p !== 'string') return p; var o = inRoom(p) || RP.PLACES[p]; if (!o) throw new Error('no place ' + p); return o; };
   K.to = function (p) { p = K.at(p); var h = here(); return Math.hypot(h.x - p.x, h.z - p.z); };
   // what my scenes call a place, and what the room calls it
   var SAME = { 'diner.nell': 'diner.counter', 'diner.jonah': 'diner.booth2', 'diner.odell': 'diner.till', 'diner.dov': 'diner.booth2', 'diner.door': 'diner.in', 'garage.jonah': 'garage.crew1', 'garage.dov': 'garage.crew0', 'garage.car': 'garage.mara', 'garage.seat': 'garage.odell', 'garage.door': 'garage.in', 'garage.duchess': 'garage.bay1' };
   // a spot inside a room (RP.Rooms), or, while there is no such room, f metres along and r metres right of the street in front of `base`
-  K.spot = function (name, base, f, r) { var o = RP.Rooms && RP.Rooms.spot && (RP.Rooms.spot(name) || SAME[name] && RP.Rooms.spot(SAME[name])), q; if (!o && RP.Sets && RP.Sets.spot) { q = String(name).split('.'); o = RP.Sets.spot(q[0], q[1]); } if (o) return o; var c = K.curb(base), s = Math.sin(c.yaw), k = Math.cos(c.yaw); f = f || 0; r = r == null ? 4.5 : r; return { x: c.x + s * f - k * r, y: c.y, z: c.z + k * f + s * r, yaw: c.yaw + Math.PI / 2 }; };
+  // K.more: places my scenes add to a room, in its own metres [x (to the left as you walk in), y, z, yaw]. K.POINTS (points.js): the room's own, known before it has come in.
+  K.more = {}; function inRoom(name) {
+    var R = RP.Rooms, i = name.indexOf('.'), id = name.slice(0, i), n = name.slice(i + 1), r = i > 0 && R && R.all && R.all[id], q, a; if (!r || !r.at) return null; if (!K.POINTS || !K.POINTS[id]) return R.spot(name);
+    q = r.points && r.points[n]; if (!q) { q = K.more[id] && K.more[id][n] || K.POINTS[id][n]; if (!q) return null; a = r.at(q[0], q[1], q[2]); q = { x: a.x, y: a.y, z: a.z, yaw: q[3] + r.yaw }; } return { x: q.x, y: q.y, z: q.z, yaw: q.yaw, room: q.kind === 'street' || /^(out|outside)$/.test(n) ? null : id };
+  }
+  K.spot = function (name, base, f, r) { var o = inRoom(name) || SAME[name] && inRoom(SAME[name]), q; if (!o && RP.Sets && RP.Sets.spot) { q = String(name).split('.'); o = RP.Sets.spot(q[0], q[1]); } if (o) return o; var c = K.curb(base), s = Math.sin(c.yaw), k = Math.cos(c.yaw); f = f || 0; r = r == null ? 4.5 : r; return { x: c.x + s * f - k * r, y: c.y, z: c.z + k * f + s * r, yaw: c.yaw + Math.PI / 2 }; };
   K.near = function (p, r) { return K.to(p) < r; };
   K.off = function (v) { return Math.hypot(here().x - v.pos.x, here().z - v.pos.z); };
   K.by = function (p, dx, dz) { p = K.at(p); return { x: p.x + dx, z: p.z + dz, yaw: p.yaw || 0 }; };
@@ -203,10 +209,10 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   // ------------------------------------------------------------------ people
   K.person = function (mm, id, at, look, o) {
     var e = mm.men[id]; if (e && e.alive !== false) return e; at = K.at(at); o = Object.assign({ kind: look || id, wander: 0 }, o || {});
-    e = mm.men[id] = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (!e) return null; if (o.calm !== false && e.scare) e.scare = function () {}; if (T.NAMES[id]) T.as[id] = e; return e;
+    e = mm.men[id] = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (!e) return null; if (o.calm !== false && e.scare) e.scare = function () {}; if (at.room) e.inAt = at; if (T.NAMES[id]) T.as[id] = e; return e;
   };
   K.guard = function (mm, id, at, o) {
-    var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z }; } return e;
+    var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z }; if (at.room) e.inAt = at; } return e;
   };
   K.rouse = function (g) { if (g && g.pos && RP.AI.alertGuard && G.player.pos.clone) RP.AI.alertGuard(g, G.player.pos, false); return g; };      // he knows you're here, and comes
   K.floor = function (g) { if (!g || !g.alive || g.ko) return; if (RP.AI.takenDown && g.actor && g.actor.playFull) RP.AI.takenDown(g, { yaw: g.yaw }); if (g.alive) { g.ko = true; g.alive = false; } };   // down, without the player
@@ -261,7 +267,16 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   K.room = function (id, fn) {
     var mm = K.now; K.fade(function () { if (K.now !== mm) return; var R = RP.Rooms; cover(true); trip(K.curb(id), function () { if (!R || !R.all || !R.all[id] || R.ready(id)) { cover(false); return fn(); } K.going = { room: id, t: 0, fn: fn, mm: mm }; }); });
   };
+  // put into a room that is still coming (a checkpoint, a cut): dark, and held there until its floor is
+  var into = null; function await_(at) { into = at.room && RP.Rooms && RP.Rooms.all[at.room] && !RP.Rooms.ready(at.room) ? { at: at, mm: K.now, t: 0 } : null; if (into) cover(true); }
+  function hold(dt) {
+    var w = into, p = G.player, k, m; if (!w) return false; if (w.mm !== K.now || !p) { into = null; cover(false); return false; } if (K.going || RP.Switch && RP.Switch.busy) return true; w.t += dt; var ok = RP.Rooms.ready(w.at.room);
+    if (!car() && p.pos.set) { p.pos.set(w.at.x, w.at.y, w.at.z); if (p.vel && p.vel.set) p.vel.set(0, 0, 0); if (w.at.yaw != null) p.yaw = w.at.yaw; } for (k in w.mm.men) { m = w.mm.men[k]; if (m.inAt && m.pos && m.pos.set) m.pos.set(m.inAt.x, m.inAt.y, m.inAt.z); }
+    if (!ok && w.t < 15) return true; into = null; cover(false); return false;
+  }
   function roomStep(dt) { var g = K.going; g.t += dt; if (K.now !== g.mm) { K.going = null; cover(false); return; } if (!RP.Rooms.ready(g.room) && g.t < 15) return; K.going = null; cover(false); g.fn(); }
+  // the doors of a room as a scene wants them: K.doors('bank', { gate: true (locked) or 'a line why', safe: false (open) }). Again and again, since a room comes and goes
+  K.doors = function (id, o) { var r = RP.Rooms && RP.Rooms.all && RP.Rooms.all[id], k, p, w; if (!r || r.st !== 'in') return; for (k in o) { p = r.parts[k]; if (!p) continue; if (K.now) { w = K.now.doors || (K.now.doors = {}); if (!((id + '.' + k) in w)) w[id + '.' + k] = p.locked || false; } if (o[k]) { if (p.want) p.want = 0; p.lock(o[k]); } else if (p.locked) p.unlock(); } };
   K.load = function (kg) { if (G.player) G.player.load = kg || 0; };                                    // what they carry: the action part makes them slower for it
   K.lock = function (on) { K.locked = !!on; if (G.player) G.player.locked = !!on; };
   var el = null; function bar(name, v, warn) {
@@ -275,10 +290,11 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   K.seen = function () { return RP.Police ? !!RP.Police.seen : false; };
   K.wanted = function (o) { var h = here(); o.x = o.x == null ? h.x : o.x; o.z = o.z == null ? h.z : o.z; if (RP.Police) return RP.Police.report(o); W.on = true; W.x = o.x; W.z = o.z; W.t = 0; W.r = o.easy ? 220 : 320; W.car = !!o.car; };
   K.forget = function (what) { if (RP.Police) return RP.Police.forget(what); if (what === 'car' && W.car || what === 'all') W.on = false; };
+  K.patrol = function (on) { if (RP.Police) RP.Police.off = !on; };                                    // a scene that a dented fender shouldn't end (K.clear brings them back)
   K.wantedOff = function () { if (RP.Police) { if (RP.Police.clear) RP.Police.clear(); } else W.on = false; };
   // ------------------------------------------------------------------ the two of them
   K.who = function () { return G.player && G.player.who || 'jonah'; };
-  K.be = function (who, at) { if (at) at = K.at(at); if (K.who() === who && !at) return; if (RP.Switch) { bare = K.now; RP.Switch.to(who, at); } else { var p = G.player; if (at) trip(at); p.who = who; wear(who); RP.emit('switched', who); } delete T.as[who]; };
+  K.be = function (who, at) { if (at) at = K.at(at); if (at) await_(at); if (K.who() === who && !at) return; if (RP.Switch) { bare = K.now; RP.Switch.to(who, at); } else { var p = G.player; if (at) trip(at); p.who = who; wear(who); RP.emit('switched', who); } delete T.as[who]; };
   // until RP.Switch is there: the player's body is the one of whoever you are
   function wear(who) {
     var p = G.player, a, old = p && p.actor; if (RP.Switch || !old || !old.root || !RP.Chars || !RP.Chars.spawn || (p.worn || 'mara') === who) return; a = RP.Chars.spawn(who); if (!a) return;
@@ -289,7 +305,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   var bare = null; RP.on('switched', function (w) { delete T.as[w]; if (bare && bare === K.now && !(RP.Alert && RP.Alert.level > 0) && G.player && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); bare = null; });
 
   RP.sys.add('story', { order: 81, start: function () { if (G.player) wear(G.player.who || 'jonah'); }, step: function (dt) {
-    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (!mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
+    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
     if (W.on) { W.t = K.near(W, W.r) ? 0 : W.t + dt; if (W.t > 3) W.on = false; }
   } });
 })();
