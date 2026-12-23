@@ -8,9 +8,9 @@
   var T = THREE, R = RP.R, G = RP.Ground = {};
   // class: scan · colour (its average, sRGB) · roughness · pattern: 0 none, 1 sidewalk flags, 2 road, 3 grass, 4 water, 5 stone slabs · relief
   G.KINDS = [
-    ['asphalt', '#565655', 0.88, 2, 1], ['walk', '#a5a19a', 0.9, 1, 0.8], ['walk', '#98958f', 0.8, 0, 0.8], ['walk', '#8a867e', 0.95, 0, 1], ['lawn', '#5c7034', 0.95, 3, 1.4],
-    ['hex', '#7d7a74', 0.92, 0, 1], ['pavers', '#a8a39a', 0.75, 0, 1], ['asphalt', '#605f5d', 0.92, 2, 1], ['walk', '#9a968f', 0.9, 0, 1], ['planks', '#7f6f5e', 0.85, 0, 1],
-    ['asphalt', '#4d6a55', 0.85, 0, 0.6], ['dirt', '#8a7455', 0.98, 0, 1.2], ['lawn', '#4f7a38', 0.9, 3, 0.8], ['asphalt', '#54606b', 0.92, 0, 0.6], ['stucco', '#3f8fa8', 0.08, 4, 0],
+    ['asphalt', '#565655', 0.88, 2, 1], ['walk', '#938f88', 0.9, 1, 0.8], ['walk', '#8c8983', 0.8, 0, 0.8], ['walk', '#8a867e', 0.95, 0, 1], ['lawn', '#5b6637', 0.95, 3, 1.4],
+    ['hex', '#7d7a74', 0.92, 0, 1], ['pavers', '#a8a39a', 0.75, 0, 1], ['asphalt', '#605f5d', 0.92, 2, 1], ['walk', '#8d8982', 0.9, 0, 1], ['planks', '#7f6f5e', 0.85, 0, 1],
+    ['asphalt', '#53655a', 0.85, 0, 0.6], ['dirt', '#8a7455', 0.98, 0, 1.2], ['lawn', '#566a38', 0.9, 3, 0.8], ['asphalt', '#54606b', 0.92, 0, 0.6], ['stucco', '#3f8fa8', 0.08, 4, 0],
     ['stucco', '#2c3a2e', 0.05, 4, 0], ['asphalt', '#9a5240', 0.92, 0, 0.6], ['planks', '#8a7864', 0.85, 0, 1], ['ashlar', '#7d776c', 0.9, 0, 1]
   ];
   function table() {
@@ -58,7 +58,10 @@
     // ---- the ground
     G.mat = build('ground', 'attribute vec4 aP; attribute vec3 aN; flat varying vec4 vG; varying vec3 vGN;',
       'vec3 transformed = aP.xyz / 64.0; if (abs(aN.y) < 0.5) transformed.y += transformed.y > 0.1 ? 0.006 : -0.03; { float k = aP.w < 0.0 ? aP.w + 65536.0 : aP.w; float a = mod(k, 256.0) / 2.8 * 0.0174533; vG = vec4(floor(k / 256.0), cos(a), sin(a), 0.0); }', 'vec3 objectNormal = normalize(aN + vec3(0.0, 1e-4, 0.0)); vGN = objectNormal;',
-      'flat varying vec4 vG; varying vec3 vGN;',
+      ['flat varying vec4 vG; varying vec3 vGN;',
+        // how far p is from the nearest edge between two plates of broken asphalt
+        'float plates(vec2 p){ vec2 n = floor(p), f = p - n, mg = vec2(0.0), mr = vec2(0.0); float md = 8.0; for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = vec2(float(i), float(j)), r = g + vec2(h21(n + g), h21(n + g + 37.0)) - f; float d = dot(r, r); if (d < md) { md = d; mr = r; mg = g; } }',
+        '  md = 8.0; for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = mg + vec2(float(i), float(j)), r = g + vec2(h21(n + g), h21(n + g + 37.0)) - f, e = r - mr; if (dot(e, e) > 1e-4) md = min(md, dot(0.5 * (mr + r), normalize(e))); } return md; }'].join('\n'),
       [
         'int cl = int(vG.x + 0.5); vec4 A = texelFetch(tGK, ivec2(0, cl), 0), B = texelFetch(tGK, ivec2(1, cl), 0), C = texelFetch(tGK, ivec2(2, cl), 0); gN = normalize(vGN); bool up = gN.y > 0.5;',
         'vec2 q = up ? vec2(P.x * vG.y + P.z * vG.z, P.z * vG.y - P.x * vG.z) : vec2(dot(P.xz, vec2(-gN.z, gN.x)), P.y); vec2 uv = q * A.y; vec2 w2 = vec2(length(vec2(dFdx(q.x), dFdy(q.x))), length(vec2(dFdx(q.y), dFdy(q.y)))) + 1e-4; float w = max(w2.x, w2.y);',
@@ -69,12 +72,19 @@
         'c = mix(C.rgb, c, A.w == 2.0 ? 0.55 : 0.9);',
         'if (A.w == 2.0) {',                                          // asphalt: worn and patched differently from one stretch to the next
         '  vec4 t2 = texture(uSA, vec3(q / 6.0 + 0.37, SCAN_patchy)); float k = smoothstep(0.42, 0.8, n1 + (t2.a - 0.5) * 0.3); c = mix(c, mix(C.rgb, t2.rgb * C.rgb / vec3(0.0441, 0.0432, 0.0396), 0.6), k * 0.55); hgt = mix(hgt, t2.a, k);',
-        '  c *= 0.82 + 0.30 * n1 * n2 + 0.10 * n2; c = mix(c, c * vec3(1.05, 1.0, 0.93), n2 * 0.5); }',
+        '  c *= 0.82 + 0.30 * n1 * n2 + 0.10 * n2; c = mix(c, c * vec3(1.05, 1.0, 0.93), n2 * 0.5);',
+        '  if (up && w < 0.12) { float nr = smoothstep(0.12, 0.04, w), old = smoothstep(0.30, 0.52, vn(P.xz * 0.028 + 40.0));',   // cracks somebody has run a tar wand along, and a finer net where the road is oldest
+        '    if (old > 0.0) { vec2 cp = P.xz * 0.23 + 0.35 * vec2(vn(P.xz * 1.1), vn(P.xz * 1.1 + 17.0)); float e = 0.02, m = vn(cp), g = length(vec2(vn(cp + vec2(e, 0.0)) - m, vn(cp + vec2(0.0, e)) - m)) / e * 0.23, d = abs(m - 0.5) / max(g, 0.02), th = 0.016 + 0.016 * n2; float k = (1.0 - smoothstep(th, th + 0.012 + w, d)) * old * nr * smoothstep(0.05, 0.11, g); c = mix(c, vec3(0.013, 0.013, 0.014), k * 0.85); gRough = mix(gRough, 0.38, k * 0.8); nn *= 1.0 - k;',
+        '#ifdef RELIEF', '      float pl = smoothstep(0.035, 0.012, w) * smoothstep(0.42, 0.62, old * (0.35 * n2 + 0.65 * vn(P.xz * 0.13 + 60.0)) + 0.10); if (pl > 0.01) { float e2 = plates(P.xz * 2.6 + 0.5 * vec2(vn(P.xz * 3.0), vn(P.xz * 3.0 + 5.0))) / 2.6; c *= 1.0 - 0.62 * pl * (1.0 - smoothstep(0.001, 0.004 + w * 0.8, e2)); }', '#endif', '    }',
+        '    vec2 og = floor(P.xz / 3.1), oo = P.xz / 3.1 - og - 0.5; float r = h21(og + 2.0); if (r > 0.62) { vec2 d = (oo - (vec2(h21(og + 5.0), h21(og + 8.0)) - 0.5) * 0.6) * 3.1; float l = length(d) + (vn(P.xz * 5.0) - 0.5) * 0.22, k = smoothstep(0.42 * r, 0.05, l) * nr; c *= 1.0 - 0.55 * k; gRough = mix(gRough, 0.5, k * 0.6); } }',   // oil
+        '}',
         'else if (A.w == 1.0 && up) {',                                // sidewalk: five-foot flags, a dark joint, every flag its own age
         '  vec2 f = floor(q / 1.524); float j = max(grid(q.x, 1.524, 0.014, w2.x), grid(q.y, 1.524, 0.014, w2.y)); float a = h21(f); c *= (0.84 + 0.22 * a * smoothstep(1.2, 0.3, w)) * (0.86 + 0.24 * n2) * (0.90 + 0.18 * n1); c *= 1.0 - 0.55 * j; gN = gN;',
         '  c = mix(c, c * vec3(0.92, 0.95, 1.02), step(0.8, a) * 0.7); if (a > 0.93) c *= 1.12;',
-        '  if (w < 0.03) { vec2 g = floor(q / 0.31), o = fract(q / 0.31) - 0.5; float s = h21(g + 3.0); if (s > 0.80) { vec2 d = o - (vec2(h21(g + 5.0), h21(g + 8.0)) - 0.5) * 0.7; c *= 1.0 - 0.42 * smoothstep(0.10, 0.06, length(d) * (1.0 + s)); } } }',   // old chewing gum
-        'else if (A.w == 3.0) { vec4 t2 = texture(uSA, vec3(P.xz / 2.0, SCAN_meadow)); c = mix(c, t2.rgb * C.rgb / vec3(0.2710, 0.1998, 0.0899), 0.25 + 0.45 * smoothstep(0.45, 0.8, n1)); c *= 0.72 + 0.5 * vn(P.xz * 0.11 + 3.0); }',
+        '  if (w < 0.03) { vec2 g = floor(q / 0.31), o = fract(q / 0.31) - 0.5; float s = h21(g + 3.0); if (s > 0.80) { vec2 d = o - (vec2(h21(g + 5.0), h21(g + 8.0)) - 0.5) * 0.7; c *= 1.0 - 0.42 * smoothstep(0.10, 0.06, length(d) * (1.0 + s)); } }',
+        '  if (w < 0.10) { vec2 g = floor(q / 2.3), o = (fract(q / 2.3) - 0.5) * 2.3; float s = h21(g + 13.0); if (s > 0.55) { vec2 d = o - (vec2(h21(g + 15.0), h21(g + 18.0)) - 0.5) * 1.4; float l = length(d * vec2(1.0, 0.7)) + (vn(q * 4.0) - 0.5) * 0.35, k = smoothstep(0.55 * s, 0.10, l) * smoothstep(0.10, 0.05, w); vec3 st = s > 0.93 ? vec3(0.80, 0.62, 0.45) : vec3(0.66, 0.65, 0.64); c *= mix(vec3(1.0), st, k * 0.75); } } }',   // spills, and rust from something that stood here   // old chewing gum
+        'else if (A.w == 3.0) { vec4 t2 = texture(uSA, vec3(P.xz / 2.0, SCAN_meadow)); c = mix(c, t2.rgb * C.rgb / vec3(0.2710, 0.1998, 0.0899), 0.25 + 0.45 * smoothstep(0.45, 0.8, n1)); float a = vn(P.xz * 0.11 + 3.0), b = vn(P.xz * 0.43 + 9.0), d = vn(P.xz * 1.9); c *= 0.60 + 0.42 * a + 0.24 * b + 0.16 * d;',
+        '  c = mix(c, vec3(dot(c, vec3(0.4, 0.5, 0.1))) * vec3(1.22, 1.02, 0.52), 0.65 * smoothstep(0.50, 0.85, b * 0.6 + a * 0.3 + d * 0.2)); c = mix(c, c * vec3(0.72, 0.94, 0.70), smoothstep(0.55, 0.75, vn(P.xz * 0.7 + 31.0)) * 0.55); }',   // dry patches and clover
         'else if (A.w == 0.0 && up) c *= (0.82 + 0.24 * n2) * (0.88 + 0.22 * n1);',
         'if (cl == 2) { c *= up ? 0.96 + 0.08 * n2 : 0.80; c *= 1.0 - 0.4 * grid(q.x, 1.524, 0.012, w2.x); }',
         'if (cl == 18) { c *= 0.75; c = mix(c, vec3(0.045, 0.055, 0.035), smoothstep(-1.2, -2.0, P.y + n2 * 0.5)); }',

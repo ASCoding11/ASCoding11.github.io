@@ -5,7 +5,7 @@ import fs from 'fs'; import path from 'path'; import { createRequire } from 'mod
 const req = createRequire(process.env.MESHOPT_DIR ? path.join(process.env.MESHOPT_DIR, 'x.js') : import.meta.url);
 const { MeshoptEncoder: E, MeshoptSimplifier: S } = req('meshoptimizer'); await E.ready; await S.ready;
 const dir = process.argv[2], out = process.argv[3], man = JSON.parse(fs.readFileSync(dir + '/raw.json')), raw = fs.readFileSync(dir + '/raw.bin');
-const LODS = [[0.26, 0.012], [0.07, 0.06]];
+const LODS = man.lite ? [[0.17, 0.02], [0.055, 0.08]] : [[0.26, 0.012], [0.07, 0.06]];
 const at = (o, n, T) => new T(raw.buffer.slice(raw.byteOffset + o, raw.byteOffset + o + n * 4));
 const chunks = []; let len = 0; const views = [], acc = [];
 function push(b) { const p = (4 - len % 4) % 4; if (p) { chunks.push(Buffer.alloc(p)); len += p; } const o = len; chunks.push(Buffer.from(b.buffer, b.byteOffset, b.byteLength)); len += b.byteLength; return o; }
@@ -26,6 +26,11 @@ for (const m of man.meshes) {
     for (const [t, e] of LODS) { const [r] = S.simplifyWithAttributes(idx, pos, 3, attr, 6, [0.35, 0.35, 0.35, 1.2, 1.2, 0.2], null, Math.floor(idx.length * t / 3) * 3, e, ['Prune']); lists.push(new Uint32Array(r)); }
   }
   if (m.name === 'Far') lists.shift();
+  if (man.lite && m.name === 'Face') {
+    // people in the crowd: a lighter head, with the detail kept where the face moves
+    const attr = new Float32Array(n * 6); for (let i = 0; i < n; i++) { attr.set(nrm.subarray(i * 3, i * 3 + 3), i * 6); attr[i * 6 + 3] = uv[i * 2]; attr[i * 6 + 4] = uv[i * 2 + 1]; attr[i * 6 + 5] = mat[i * 4 + 2]; }
+    const [r] = S.simplifyWithAttributes(idx, pos, 3, attr, 6, [1, 1, 1, 1, 1, 0.4], null, Math.floor(idx.length * 0.4 / 3) * 3, 0.02, []); lists[0] = new Uint32Array(r);
+  }
   const [remap, uniq] = E.reorderMesh(lists[0], true, true); let next = uniq;
   for (let k = 1; k < lists.length; k++) { const l = lists[k]; for (let i = 0; i < l.length; i++) { if (remap[l[i]] === 0xffffffff) remap[l[i]] = next++; l[i] = remap[l[i]]; } }
   const N = next, P = new Float32Array(N * 3), Q = new Float32Array(N * 4), U = new Uint16Array(N * 2), M = new Uint8Array(N * 4), J = new Uint8Array(N * 4), W = new Uint8Array(N * 4); let lo = [9, 9, 9], hi = [-9, -9, -9];
