@@ -1,14 +1,14 @@
 """The everyday shops with an inside: one shell for them all (a front with four names to choose from, a room, a back room with a door), and what stands in them. Where they are: sites.js."""
 from kit import *; from stuff import *; from front import front, namesign; from art import ovoid
 H, C, TOP = 3.9, 3.15, 2.95
-def shell(id, W, ZP, ZE, floor, wall, band, col, names, props, dside=1, at=(0, 0, 0), metal='#33373a', stone=('out:paint', '#cfc9bb'), base='#5a5650', dado=None, font='ArchivoBlack', ceil='#e9e6dd', back=('paint', '#cfc8b6'), bd=0, trim='#7d7f80', title=''):
-    """W: the front's width; ZP: the partition; ZE: the end; dside: the end the street door is at (1: left as you walk in); bd: where along the partition its door is"""
+def shell(id, W, ZP, ZE, floor, wall, band, col, names, props, dside=1, at=(0, 0, 0), metal='#33373a', stone=('out:paint', '#cfc9bb'), base='#5a5650', dado=None, font='ArchivoBlack', ceil='#e9e6dd', back=('paint', '#cfc8b6'), bd=0, trim='#7d7f80', title='', dress=()):
+    """W: the front's width; ZP: the partition; ZE: the end; dress: (ground, letters) for each name, over the band and under the window; dside: the end the street door is at (1: left as you walk in); bd: where along the partition its door is"""
     a, b = -W / 2 + .2, W / 2 - .2; R = Room(id, at=at, props=props, h=C, name=title or names[0]); R.hole = dict(w=W, h=H); R.inside = (np.array([a + .05, .05, .35]), np.array([b - .05, C - .05, ZE - .05])); R.probe = (0, 1.6, ZP * .5); R.a, R.b = a, b
     dr = (b - 1.32, b - .22) if dside > 0 else (a + .22, a + 1.32); win = (a + .1, b - 1.52) if dside > 0 else (a + 1.52, b - .1)
     front(R, a, b, H, C, [win], dr, wall=wall, stone=stone, base=base, wy=(.55, TOP), band=band, metal=metal, msurf='paint', trim=trim, n=2, dh=2.15, dado=dado, edge=(-W / 2, W / 2)); R.dx = sum(dr) / 2
     for i, s in enumerate(names):
-        im = namesign(s, w=1400, h=250, bg=band, col=col, name=font, k=.72)
-        with R.part(f'sign{i}', (0, TOP, 0), kind='sign'): w = min(W - .3, .68 * 5.6); h = w / 5.6; y = TOP + .06 + (.7 - h) / 2; f = R.decal(im, (w / 2, y, -.106 - i * .0004), (-w / 2, y, -.106 - i * .0004), (-w / 2, y + h, -.106 - i * .0004), (w / 2, y + h, -.106 - i * .0004), size=(int(w * 110), int(h * 110)), glow=.45); f.out = True
+        g, c = dress[i] if dress else (band, col); im = namesign(s, w=1400, h=250, bg=g, col=c, name=font, k=.72)
+        with R.part(f'sign{i}', (0, TOP, 0), kind='sign'): R.box(0, TOP + .035, -.103, W - .05, .77, .006, 'out:paint', g, bevel=0); R.box(sum(win) / 2, .04, -.063, win[1] - win[0] - .06, .46, .01, 'out:paint', g, bevel=0); w = min(W - .3, .68 * 5.6); h = w / 5.6; y = TOP + .06 + (.7 - h) / 2; f = R.decal(im, (w / 2, y, -.108), (-w / 2, y, -.108), (-w / 2, y + h, -.108), (w / 2, y + h, -.108), size=(int(w * 110), int(h * 110)), glow=.45); f.out = True
     kw = dict(h=C, dado=dado); R.wall((a, .3), (a, ZP), *wall, **kw); R.wall((b, ZP), (b, .3), *wall, **kw); R.wall((a, ZP), (b, ZP), *wall, th=.12, back=back, holes=[(bd - .46 - a, bd + .46 - a, 0, 2.1)], **kw); R.wall((a, ZP + .12), (a, ZE), *back, h=C); R.wall((a, ZE), (b, ZE), *back, h=C); R.wall((b, ZE), (b, ZP + .12), *back, h=C)
     R.poly([(a, .25), (b, .25), (b, ZP + .06), (a, ZP + .06)], 0, *floor); R.poly([(a, ZP + .06), (b, ZP + .06), (b, ZE), (a, ZE)], 0, 'concrete', '#a5a29a'); R.poly([(a, .3), (b, .3), (b, ZE), (a, ZE)], C, 'ceiling' if ceil is None else 'paint', ceil or '#e9e6dd', up=False)
     door(R, 'back', bd, ZP + .06, 0, .88, 2.06, 'flush', '#8b8474', side=1, swing=1.4); frame(R, bd, ZP + .06, 0, .92, 2.1, .14, '#b9b2a2')

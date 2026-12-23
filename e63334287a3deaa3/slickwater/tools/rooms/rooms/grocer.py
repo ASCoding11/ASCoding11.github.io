@@ -1,7 +1,7 @@
 """The corner grocery: everything from milk to batteries in thirty square metres, fruit by the door, a counter behind a wall of mints, and a cat who runs it."""
 from kit import *; from stuff import *; from corner import *; from goods import gondola, cooler, fruitbox, row, one, FOOD, SNACK, HOUSE
 def make():
-    ZP, ZE = 8.0, 10.7; R = shell('grocer', 5.6, ZP, ZE, ('lino', '#c9c2b0'), ('paint', '#e6dfc9'), '#1f6b3a', '#ffe36b', ['DELI GROCERY', 'CORNER MARKET', 'OPEN LATE DELI', 'GOOD NEIGHBOR GROCERY'], ['food', 'garage'], dside=1, stone=('out:paint', '#d8d0b8'), base='#2f4a36', bd=-1.9, font='Anton', title='Corner grocery')
+    ZP, ZE = 8.0, 10.7; R = shell('grocer', 5.6, ZP, ZE, ('lino', '#c9c2b0'), ('paint', '#e6dfc9'), '#1f6b3a', '#ffe36b', ['DELI GROCERY', 'CORNER MARKET', 'OPEN LATE DELI', 'GOOD NEIGHBOR GROCERY'], ['food', 'garage'], dside=1, stone=('out:paint', '#d8d0b8'), base='#2f4a36', bd=-1.9, font='Anton', title='Corner grocery', dress=[('#1f6b3a', '#ffe36b'), ('#c8281f', '#ffe36b'), ('#f0b81f', '#1c1c1c'), ('#1f4f8f', '#ffffff')])
     a, b = R.a, R.b; cx = a + 1.35; counter(R, cx, 1.0, 3.5, face=('laminate', '#c9a878'), top=('laminate', '#6b4a33')); till(R, cx - .05, .95, 2.9, -PI / 2); tips(R, cx + .16, .95, 3.25)
     r = np.random.default_rng(8)
     with R.frame(cx + .32, 0, 1.95, PI / 2):   # sweets under the counter's edge

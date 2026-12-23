@@ -1,4 +1,4 @@
-// Where the everyday shops with an inside stand (js/rooms/corner.js): node tools/rooms/sites.js cuts.json → js/rooms/corners.js. Each takes the place of a shop of its kind that the city has
+// Where the everyday shops with an inside stand (js/rooms/corner.js): node tools/rooms/sites.js cuts.json [new] → js/rooms/corners.js. Each takes the place of a shop of its kind that the city has
 // there anyway (assets/city/shops.bin), of its width, in a building deep enough for it, and none so near another room that both would have to be in at once.
 const fs = require('fs'), zlib = require('zlib'), path = require('path'), D = path.join(__dirname, '../../');
 global.self = {}; global.importScripts = () => {};
@@ -33,6 +33,9 @@ for (const s of L) if (fits(s)) good.push(s); console.log(good.length, 'fit', JS
 // from the middle of things outward: the story's streets first, then wherever there's a gap, each kind in turn
 const r = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
 const n0 = {}, names = Object.keys(PACKS); let turn = 0, idle = 0;
+// the ones that stood there last time and still fit stay (they have been walked through one by one: tests/rooms-corner.js); `new` after cuts.json: start afresh
+if (process.argv[3] !== 'new' && fs.existsSync(D + 'js/rooms/corners.js')) { const W = {}; new Function('RP', fs.readFileSync(D + 'js/rooms/corners.js', 'utf8'))(W); for (const p in W.CORNERS) if (PACKS[p]) for (const q of W.CORNERS[p]) {
+  const s = good.find(s => s.p === p && Math.hypot(s.X - q[0], s.Z - q[1]) < .02); if (!s || taken.some(t => Math.hypot(t.X - s.X, t.Z - s.Z) < APART)) { console.log('gone', p, W.CORNERS[p].indexOf(q), q.join(' '), s ? 'too near a room' : ''); continue; } taken.push(s); n0[p] = (n0[p] || 0) + 1; (OUT[p] = OUT[p] || []).push(q); } }
 while (idle < names.length) {
   const p = names[turn++ % names.length]; if ((n0[p] || 0) >= PACKS[p][4]) { idle++; continue; } let best = null, bd = 0;
   for (const s of good) { if (s.p !== p) continue; let d = 1e9, same = 1e9; for (const t of taken) { const e = Math.hypot(t.X - s.X, t.Z - s.Z); d = Math.min(d, e); if (t.p === p) same = Math.min(same, e); } if (d < APART || same < 700) continue; const v = (1 + r(s.X + ',' + s.Z) * .15) / (d + 150); if (v > bd) { bd = v; best = s; } }
