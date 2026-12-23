@@ -6,10 +6,10 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, G = RP.Ground = {};
-  // class: scan · colour (its average, sRGB) · roughness · pattern: 0 none, 1 sidewalk flags, 2 road, 3 grass, 4 water, 5 stone slabs · relief
+  // class: scan · colour (its average, sRGB) · roughness · pattern: 0 none, 1 sidewalk flags, 2 road, 3 grass, 4 water, 5 plaza slabs, laid differently from plaza to plaza · relief
   G.KINDS = [
     ['asphalt', '#565655', 0.88, 2, 1], ['walk', '#938f88', 0.9, 1, 0.8], ['walk', '#8c8983', 0.8, 0, 0.8], ['walk', '#8a867e', 0.95, 0, 1], ['lawn', '#5b6637', 0.95, 3, 1.4],
-    ['hex', '#7d7a74', 0.92, 0, 1], ['pavers', '#a8a39a', 0.75, 0, 1], ['asphalt', '#605f5d', 0.92, 2, 1], ['walk', '#8d8982', 0.9, 0, 1], ['planks', '#7f6f5e', 0.85, 0, 1],
+    ['hex', '#7d7a74', 0.92, 0, 1], ['stone', '#8f8a82', 0.68, 5, 0.5], ['asphalt', '#605f5d', 0.92, 2, 1], ['walk', '#8d8982', 0.9, 0, 1], ['planks', '#7f6f5e', 0.85, 0, 1],
     ['asphalt', '#53655a', 0.85, 0, 0.6], ['dirt', '#8a7455', 0.98, 0, 1.2], ['lawn', '#566a38', 0.9, 3, 0.8], ['asphalt', '#54606b', 0.92, 0, 0.6], ['stucco', '#3f8fa8', 0.08, 4, 0],
     ['stucco', '#2c3a2e', 0.05, 4, 0], ['asphalt', '#9a5240', 0.92, 0, 0.6], ['planks', '#8a7864', 0.85, 0, 1], ['ashlar', '#7d776c', 0.9, 0, 1]
   ];
@@ -85,6 +85,10 @@
         '  if (w < 0.10) { vec2 g = floor(q / 2.3), o = (fract(q / 2.3) - 0.5) * 2.3; float s = h21(g + 13.0); if (s > 0.55) { vec2 d = o - (vec2(h21(g + 15.0), h21(g + 18.0)) - 0.5) * 1.4; float l = length(d * vec2(1.0, 0.7)) + (vn(q * 4.0) - 0.5) * 0.35, k = smoothstep(0.55 * s, 0.10, l) * smoothstep(0.10, 0.05, w); vec3 st = s > 0.93 ? vec3(0.80, 0.62, 0.45) : vec3(0.66, 0.65, 0.64); c *= mix(vec3(1.0), st, k * 0.75); } } }',   // spills, and rust from something that stood here   // old chewing gum
         'else if (A.w == 3.0) { vec4 t2 = texture(uSA, vec3(P.xz / 2.0, SCAN_meadow)); c = mix(c, t2.rgb * C.rgb / vec3(0.2710, 0.1998, 0.0899), 0.25 + 0.45 * smoothstep(0.45, 0.8, n1)); float a = vn(P.xz * 0.11 + 3.0), b = vn(P.xz * 0.43 + 9.0), d = vn(P.xz * 1.9); c *= 0.60 + 0.42 * a + 0.24 * b + 0.16 * d;',
         '  c = mix(c, vec3(dot(c, vec3(0.4, 0.5, 0.1))) * vec3(1.22, 1.02, 0.52), 0.65 * smoothstep(0.50, 0.85, b * 0.6 + a * 0.3 + d * 0.2)); c = mix(c, c * vec3(0.72, 0.94, 0.70), smoothstep(0.55, 0.75, vn(P.xz * 0.7 + 31.0)) * 0.55); }',   // dry patches and clover
+        'else if (A.w == 5.0 && up) {',
+        '  float s = h21(floor(P.xz / 130.0) + 4.0); vec2 z = s < 0.25 ? vec2(0.9, 0.9) : s < 0.5 ? vec2(1.5, 0.75) : s < 0.75 ? vec2(0.6, 0.6) : vec2(1.2, 0.4); float row = floor(q.y / z.y), qx = q.x + (s < 0.25 || (s >= 0.5 && s < 0.75) ? 0.0 : fract(row * 0.5) * z.x); vec2 f = vec2(floor(qx / z.x), row); float a = h21(f + 7.0), far = smoothstep(z.y * 0.4, z.y * 1.2, w);',
+        '  float j = max(grid(qx, z.x, 0.010, w2.x), grid(q.y, z.y, 0.010, w2.y)); vec2 bn = abs(fract(q / 7.2) - 0.5) * 7.2; float band = mix(step(min(bn.x, bn.y), z.y * 0.5), 0.2, smoothstep(0.8, 2.5, w)) * step(0.35, h21(vec2(s, 3.0)));',
+        '  c *= mix(0.84 + 0.30 * a, 1.0, far); if (s >= 0.5 && s < 0.75) c *= mix(mix(0.72, 1.10, mod(f.x + f.y, 2.0)), 0.91, far); c = mix(c, c * vec3(0.55, 0.54, 0.55), band); c *= (1.0 - 0.5 * j) * (0.84 + 0.22 * n2) * (0.90 + 0.18 * n1); gRough = mix(gRough, 0.5, 0.4 * a); }',
         'else if (A.w == 0.0 && up) c *= (0.82 + 0.24 * n2) * (0.88 + 0.22 * n1);',
         'if (cl == 2) { c *= up ? 0.96 + 0.08 * n2 : 0.80; c *= 1.0 - 0.4 * grid(q.x, 1.524, 0.012, w2.x); }',
         'if (cl == 18) { c *= 0.75; c = mix(c, vec3(0.045, 0.055, 0.035), smoothstep(-1.2, -2.0, P.y + n2 * 0.5)); }',

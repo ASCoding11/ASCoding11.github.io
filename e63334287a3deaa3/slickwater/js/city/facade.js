@@ -38,7 +38,7 @@
     /* 8 project    */ st({ bay: 3.0, w: 1.5, h: 1.3, sill: 0.95, dep: 0.1, type: 6, px: 2, py: 2, lint: 0, sills: 1, tex: 'brick', cor: 3, ch: 0.3, edge: 0.8, ac: 0.3, base: 0, bl: 0.55 }, '#8b5544 #945d49 #7f4c3d #9a6751 #875240 #905b49 #a06c54 #7c4c40', '#a99c88 #9c8f7d #b5a996 #8f8474 #a4977f #b0a48f #988b78 #ada08b', '#c4c2b8 #8f908c #55584f #b0aca0 #6f726c #d0cec4 #7a7a74 #a09c90'),
     /* 9 intl       */ st({ bay: 1.45, w: 1.33, h: 2.55, sill: 0.55, dep: 0.13, type: 5, px: 1, py: 1, lint: 0, sills: 0, span: 1, tex: 'stucco', edge: 0.1, rough: 0.42, metal: 0.6, cor: 0, f0: 0.14, bl: 0.35, base: 3, par: 0.4 }, '#202327 #2b2824 #3a3b3b #4a4945 #24292d #584f46 #303538 #74746f', '#2a2e32 #35312c #454646 #565550 #2f353a #655b50 #3b4145 #83837d', '#14181b #1f1c18 #22272a #2a2a28 #161c20 #2e2822 #1d2225 #2d3032'),
     /* 10 punched   */ st({ bay: 1.85, w: 1.22, h: 1.75, sill: 0.8, dep: 0.2, type: 6, px: 1, py: 1, lint: 0, sills: 0, tex: 'stone', jw: 1.85, jh: 1.2, edge: 0.6, rough: 0.45, cor: 0, f0: 0.13, bl: 0.35, base: 2, par: 0.6 }, '#9b8a7e #8b8c8b #b0a69a #7e7370 #a2998f #bfb7a9 #706b67 #937f78', '#a7968a #979897 #bbb1a5 #8a7f7b #ada49a #cac2b4 #7c7672 #9f8b84', '#22262a #2b2c2e #1c2226 #30302e #262b30 #1f2224 #34302c #20262b'),
-    /* 11 glass     */ st({ bay: 1.55, w: 1.5, h: 2.75, sill: 0.35, dep: 0.03, type: 5, px: 1, py: 1, lint: 0, sills: 0, span: 2, tex: 'stucco', edge: 0.02, rough: 0.35, metal: 0.7, cor: 0, f0: 0.24, bl: 0.22, base: 3, par: 0.3 }, '#a3adb2 #8a969d #b9c1c5 #67747c #c6cbce #929da3 #566067 #adb5b9', '#8fb0bb #9dbbb4 #a4b2bb #7fa3b4 #b9c4c8 #8aa9ae #93a6b5 #a9b9ba', '#3a474e #37484a #434c52 #2d3f4a #4c5558 #34454b #3b4650 #454f52'),
+    /* 11 glass     */ st({ bay: 1.55, w: 1.5, h: 2.75, sill: 0.35, dep: 0.03, type: 5, px: 1, py: 1, lint: 0, sills: 0, span: 2, tex: 'stucco', edge: 0.02, rough: 0.35, metal: 0.7, cor: 0, f0: 0.24, bl: 0.22, base: 3, par: 0.3 }, '#a3adb2 #8a969d #b9c1c5 #67747c #c6cbce #929da3 #566067 #adb5b9', '#8fb0bb #9cb8a6 #b2b4b6 #6c96b2 #c6c8c6 #ab9b84 #7b91aa #8aa298', '#3a474e #37484a #434c52 #2d3f4a #4c5558 #34454b #3b4650 #454f52'),
     /* 12 condo     */ st({ bay: 3.2, w: 2.35, h: 2.2, sill: 0.5, dep: 0.2, type: 6, px: 2, py: 1, lint: 0, sills: 0, tex: 'brickbuff', cor: 3, ch: 0.3, edge: 0.5, f0: 0.11, bl: 0.4, base: 3 }, '#6c6b69 #8b6b59 #b3aca0 #4c4c4e #9b8c7b #c6c2ba #7b5749 #a5a098', '#7a7977 #9a7a67 #c0b9ad #5a5a5c #a99a89 #d2cec6 #8a6556 #b2ada5', '#1e2022 #2a2c2e #34363a #17191b #403c38 #25282b #1b1e20 #2e3032'),
     /* 13 civic     */ st({ bay: 3.4, w: 1.45, h: 2.75, sill: 0.9, dep: 0.48, type: 2, px: 2, py: 4, lint: 2, lh: 0.45, tex: 'stone', jw: 1.8, jh: 0.75, cor: 2, ch: 1.6, belt: 2, bh: 0.5, edge: 1.2, rough: 0.8, bl: 0.25, base: 2 }, '#ccc2ae #d6cdba #c0b6a1 #b7ad99 #d9d2c2 #c7bca6 #aea48f #d1c8b5', '#d4cbb8 #ded6c4 #c9c0ac #c0b6a3 #e0d9ca #cfc5b0 #b8ae9a #d8d0be', '#2c302e #3a3630 #26282a #444037 #1f2424 #35302a #4a4c46 #222526'),
     /* 14 church    */ st({ bay: 4.6, w: 1.5, h: 5.2, sill: 2.4, dep: 0.5, type: 7, px: 2, py: 5, lint: 3, lh: 0.4, tex: 'ashlar', cor: 2, ch: 0.7, edge: 1.2, bl: 0, base: 0, par: 0.6 }, '#8b8072 #7c6d5f #9b9184 #6e5648 #aea391 #857a6c #625a50 #a1978a', '#a3988a #94867a #b0a698 #84695a #c0b5a3 #9c9184 #797066 #b4aa9d', '#2a1f1a #35261d #1f1c1a #3a2f26 #2c2420 #241f1c #40322a #1c1a19'),
@@ -157,13 +157,15 @@
     '  float H = top - vC.w, corH = P6.x > 0.5 && (wf & 64) != 0 ? P6.y : 0.0, corTop = top;',
     '  bool shop = (bf & 1) != 0 && (wf & 16) != 0 && foot, ground = foot && y < gh; float base = P5.z;',
     '  float wGlass = 0.0; vec3 cGlass = vec3(0.0), nG = N; float f0 = P4.x; vec3 gTint = vec3(1.0); float wTrim = 0.0;',
+    // glass towers: each its own rhythm. 0 as the table says, 1 wide panes, 2 bands of solid wall, 3 fins
+    '  float kind = 0.0; if (si == 11 || si == 9 || si == 19) { float r = h11(seed + 91.0); kind = floor(r * 3.999); P4.x *= 0.7 + 0.7 * h11(seed + 92.0); if (kind == 1.0) { P0.x *= 1.9; P0.y *= 1.9; } else if (kind == 2.0) { P0.z = min(P0.z, 1.75); P0.w = 0.95; P2.w = 0.0; f0 = P4.x; } f0 = P4.x; }',
     // ---- the windows' grid: which bay, which floor
     '  float edge = min(P4.w, L * 0.12), nb = max(1.0, floor((L - 2.0 * edge) / P0.x + 0.5)), bw = (L - 2.0 * edge) / nb, bx = (u - edge) / bw, bi = clamp(floor(bx), 0.0, nb - 1.0), x = (bx - bi - 0.5) * bw;',
     '  float fits = (H - gh) / max(1.0, floor((H - gh) / fh + 0.5)); if (fits > fh * 0.85 && fits < fh * 1.18) fh = fits;   float fl = floor((y - gh) / fh), fy = y - gh - fl * fh, room4 = H - corH * 0.7 - (gh + fl * fh);',
     '  float ww = min(P0.y * min(bw / P0.x, 1.25), bw - (P1.y == 5.0 || P1.y == 4.0 ? 0.0 : 0.34)), wh = min(P0.z, fh - P0.w - 0.25), ws = P0.w;',
-    '  bool open = P1.y > 0.5 && L > 2.3 && !inner; float wid = h21(vec2(bi, fl) + vD.y * 1.7), blank = 0.0;',
+    '  bool open = P1.y > 0.5 && L > 2.3 && !inner; float blank = 0.0;',
     '  if (face == 0) { float r = h11(vD.y + seed); if (si != 9 && si != 11 && si != 23 && si != 26 && si != 19) { if (r < 0.5) open = false; else if (r < 0.85 && h21(vec2(bi * 1.7 + 3.0, seed)) < 0.55) blank = 1.0; } }',   // walls that face a neighbour or a yard
-    '  if (P1.y == 7.0) { fl = 0.0; fy = y; wh = min(P0.z, H - ws - 1.6); if (H < 7.0) open = false; room4 = 99.0; ground = false; }',
+    '  if (P1.y == 7.0) { fl = 0.0; fy = y; wh = clamp(H * 0.52, 2.0, 11.0); wh = min(wh, H - ws - 1.6); ww = min(ww * max(1.0, wh / 6.5), bw * 0.62); if (H < 7.0) open = false; room4 = 99.0; ground = false; }',
     '  if (P1.y != 7.0 && room4 < ws + wh + 0.1) { wh = room4 - ws - 0.1; if (wh < 0.85) open = false; }',
     '  if (ground) open = false;',
     // ---- band courses, piers and panels between the windows
@@ -220,6 +222,8 @@
     '    } else fN = N;',
     '    if (si == 7 || si == 21) { float a = step(ph, P4.z) * cov(x, -0.33, 0.33, w.x) * cov(fy, y0 - 0.62, y0 - 0.22, w.y) * (1.0 - far); wall = mix(wall, vec3(0.34, 0.33, 0.31) * (0.7 + 0.3 * step(0.5, fract(fy * 22.0))), a); }',
     '  } else fN = N;',
+    '  if (kind == 3.0 && !ground && !inner && y > gh) { float every = h11(seed + 93.0) < 0.5 ? 1.0 : 2.0, d = (abs(fract((u - edge) / (bw * every) + 0.5) - 0.5)) * bw * every, dp = 0.32, side = v.x / v.z * dp, fx = (fract((u - edge) / (bw * every) + 0.5) - 0.5) * bw * every;',   // blades that stand out from the glass: their edge, and the side you see of them
+    '    float ed2 = mix(cov(d, -1.0, 0.05, w.x), 0.1 / (bw * every), smoothstep(0.4, 1.4, w.x)), sd2 = mix(cov(fx, min(0.0, -side), max(0.0, -side), w.x), min(1.0, abs(side) / (bw * every)), smoothstep(0.4, 1.4, w.x)); vec3 cf = h11(seed + 94.0) < 0.5 ? vec3(0.50, 0.51, 0.52) : cD * 0.8 + 0.03; float a = max(ed2, sd2); wall = mix(wall, cf * (0.7 + 0.3 * step(sd2, ed2)), a); wGlass *= 1.0 - a; fRough = mix(fRough, 0.4, a); }',
     // ---- the street floor
     '  if (ground && !inner && face > 0) {',
     'GROUNDFLOOR',
