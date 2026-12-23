@@ -15,6 +15,13 @@
  * Transitions, College Essay Guy, the schools' own admissions pages and news releases (UNC, Georgia
  * Tech), and KD College Prep's 2026–27 deadline list.
  *
+ * Deadlines were checked again on 2026-12-23 against each school's own admissions site. These sites couldn't be read
+ * that day, so their dates still come from the lists above: MIT, Caltech, Columbia, Dartmouth, Carnegie Mellon, NYU,
+ * Michigan, UVA, Florida, Wisconsin, Northeastern and Villanova.
+ *
+ * When a date here turns out to be wrong, correct it AND add the old one to `fixes`, so copies already saved in
+ * students' browsers are corrected too.
+ *
  * Format
  *   plans:    [plan, 'YYYY-MM-DD'] in the order a student would see them
  *   colleges: undergraduate schools/colleges or programs with their own prompts. f = intended-major
@@ -45,6 +52,12 @@ window.PR_LIB = {
     ['arch', 'Architecture'],
     ['und', 'Undecided']
   ],
+  // Dates this file once had wrong: { school id: { wrong date: right date } }. Prompted corrects saved schools with these.
+  fixes: {
+    uchicago: { '2026-11-03': '2026-11-02', '2027-01-05': '2027-01-04' },
+    northwestern: { '2027-01-02': '2027-01-04' },
+    gatech: { '2027-01-01': '2027-01-06' }
+  },
   schools: [
     { id: 'mit', rank: 1, name: 'MIT', full: 'Massachusetts Institute of Technology', app: 'MIT application', url: 'https://mitadmissions.org/apply/',
       plans: [['EA', '2026-11-01'], ['RD', '2027-01-04']],
@@ -165,7 +178,7 @@ window.PR_LIB = {
       ] },
 
     { id: 'northwestern', rank: 9, name: 'Northwestern', full: 'Northwestern University', app: 'Common App', url: 'https://admissions.northwestern.edu/apply/',
-      plans: [['ED', '2026-11-01'], ['RD', '2027-01-02']],
+      plans: [['ED', '2026-11-01'], ['RD', '2027-01-04']],
       groups: { o1: [2, 'Optional: pick 1–2'] },
       prompts: [
         ['How your background shapes the way you would engage with Northwestern’s community', 300, 'w', 'community'],
@@ -177,8 +190,8 @@ window.PR_LIB = {
       ] },
 
     { id: 'uchicago', rank: 9, name: 'UChicago', full: 'University of Chicago', app: 'Common App', url: 'https://collegeadmissions.uchicago.edu/apply',
-      plans: [['EA', '2026-11-03'], ['ED', '2026-11-03'], ['ED II', '2027-01-05'], ['RD', '2027-01-05']],
-      groups: { g1: [1, 'Choose 1 of 5'] },
+      plans: [['EA', '2026-11-02'], ['ED', '2026-11-02'], ['ED II', '2027-01-04'], ['RD', '2027-01-04']],
+      groups: { g1: [1, 'Choose 1 of 6'] },
       note: 'No word limits. Aim for about one to two pages each.',
       prompts: [
         ['How UChicago’s learning, community and future opportunities fit your goals (about 1–2 pages)', 0, 'w', 'why'],
@@ -186,6 +199,7 @@ window.PR_LIB = {
         ['Use the principles of an art form to solve a real problem', 0, 'w', 'curiosity', { g: 'g1' }],
         ['Invent a mixed metaphor, explain it, and put it to use', 0, 'w', 'curiosity', { g: 'g1' }],
         ['Turn an everyday activity into an Olympic event, with scoring and a case for it', 0, 'w', 'curiosity', { g: 'g1' }],
+        ['An acronym that could be mistaken for a different one, and the story behind the mix-up', 0, 'w', 'curiosity', { g: 'g1' }],
         ['Answer a past UChicago prompt or write your own question', 0, 'w', 'curiosity', { g: 'g1' }]
       ] },
 
@@ -397,7 +411,7 @@ window.PR_LIB = {
       ] },
 
     { id: 'gatech', rank: 29, name: 'Georgia Tech', full: 'Georgia Institute of Technology', app: 'Common App', url: 'https://admission.gatech.edu/apply/',
-      plans: [['EA', '2026-10-15'], ['EA II', '2026-11-02'], ['RD', '2027-01-01']],
+      plans: [['EA', '2026-10-15'], ['EA II', '2026-11-02'], ['RD', '2027-01-06']],
       note: 'Georgia Tech dropped its supplemental essay for 2026–27. EA I (Oct 15) is for Georgia residents; EA II (Nov 2) for everyone else.',
       prompts: [] },
 
@@ -441,7 +455,7 @@ window.PR_LIB = {
       ] },
 
     { id: 'bu', rank: 34, name: 'Boston University', full: 'Boston University', app: 'Common App', url: 'https://www.bu.edu/admissions/apply/',
-      plans: [['EA', '2026-11-01'], ['RD', '2027-01-05']],
+      plans: [['ED', '2026-11-02'], ['ED II', '2027-01-05'], ['RD', '2027-01-05']],
       prompts: [
         ['What excites you about BU and what you would contribute to campus', 300, 'w', 'why']
       ] },
