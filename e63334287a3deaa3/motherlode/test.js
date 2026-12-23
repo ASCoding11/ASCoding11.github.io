@@ -706,5 +706,61 @@ function longGame(perks, seed, days) {
   const c = fresh(), h = () => c.offlineCap() / 3600, was = h(); c.setPerks({ offline: true }); ok(near(h() - was, 3), 'Idle Pro adds the 3 hours its text says (' + (h() - was) + ')');
 }
 
+// ---- the "Too slow!" sign points at the part that is really too slow
+{
+  // a mine that runs by itself for ten minutes; which part it says is the jam, second by second, once it has settled
+  const run = (lift, yard, drv) => {
+    const c = fresh(), M = c.S.mines[0]; M.shafts[0].L = 40; M.shafts[0].mgr = true; M.lift.L = lift; M.yard.L = yard; M.lift.boss = true; M.yard.boss = drv !== false;
+    const seen = {}; let full = 0;
+    for (let i = 0; i < 6000; i++) { c.tick(0.1); if (i > 3000 && i % 10 === 0) { const j = c.jam(0); seen[j] = (seen[j] || 0) + 1; if (M.shafts[0].bin >= c.crateCap(0, 0) * 0.98) full++; } }
+    return { seen, full, neck: c.flow(0, true).neck };
+  };
+  const a = run(40, 1); ok(a.neck === 'yard' && a.full > 0 && a.seen.yard > 200 && !a.seen.lift, 'a slow minecart fills the pile and then the crates, and the minecart gets the blame, never the lift: ' + JSON.stringify(a.seen));
+  const b = run(1, 40); ok(b.neck === 'lift' && b.seen.lift > 200 && !b.seen.yard, 'a slow lift gets it when it is the lift: ' + JSON.stringify(b.seen));
+  const w = run(40, 1, false); ok(!w.seen.lift && !w.seen.yard, 'and nobody does while the minecart only waits for a tap: ' + JSON.stringify(w.seen));
+  const g = require('fs').readFileSync(require('path').join(__dirname, 'js/game.js'), 'utf8'); ok((g.match(/core\.jam\(m\)/g) || []).length === 2, 'the map and the Crew list both go by it');
+}
+
+// ---- the first "Time to cash in!" waits until it is worth doing the first mine again; the player may still do it sooner
+{
+  const c = fresh(); c.S.starEarn = MLCore.earnFor(6) * 1.001; const g6 = c.starGainMult();
+  ok(near(g6, 1.6) && c.canPrestige() && !c.starReady(), 'x1.6 on a first run: cashing in is allowed, but the game does not point at it yet');
+  c.S.starEarn = MLCore.earnFor(10) * 1.001; ok(near(c.starGainMult(), 2) && c.starReady(), 'at x' + D.STAR_FIRST + ' it does');
+  const o = MLCore.create({ v: 2, stars: 5, starEarn: 0 }, { slack: false }); let n = 1; while (o.starGainMult() < D.STAR_READY && n < 99) o.S.starEarn = MLCore.earnFor(5 + n++) * 1.001;
+  ok(o.starReady() && o.starGainMult() < D.STAR_FIRST, 'with Stars in hand x' + D.STAR_READY + ' is enough, as before (x' + o.starGainMult().toFixed(2) + ')');
+}
+
+// ---- the FULL tags can be read
+{
+  const read = f => require('fs').readFileSync(require('path').join(__dirname, f), 'utf8'), art = {}, said = [];
+  // art.js with a pretend canvas that only notes what is written where
+  const pen = new Proxy({}, { get: (o, k) => k === 'fillText' ? (t, x, y) => said.push([t, x, y]) : k === 'measureText' ? t => ({ width: t.length * 6.6 }) : k in o ? o[k] : () => { if (k === 'fill') said.push('fill'); return pen; }, set: (o, k, v) => { o[k] = v; return true; } });
+  new Function('window', 'document', 'Image', read('js/art.js'))(art, { createElement: () => ({ getContext: () => pen }) }, function () {});
+  art.MLArt.L = s => s; art.MLArt.crate(pen, 100, 116, 56, 34, 1, { col: '#888888', hi: '#cccccc' }, true);
+  const t = said.filter(s => s[0] === 'FULL')[0]; ok(t && t[2] > 116 + 8 && t[2] < 150 - 8, "a full crate says so on its own front, not behind the manager's picture above it" + (t ? ' (y ' + t[2] + ')' : ''));
+  // the same for "HIRE" on an empty manager's slot: a word wider than the circle needs a label behind it (dark letters on a dark tunnel)
+  const lab = w => { said.length = 0; if (art.MLArt.hireWord) art.MLArt.hireWord(pen, w, 40, 40); return said.filter(s => s === 'fill').length; }; ok(lab('HIRE') === 0 && lab('CONTRATAR') === 1 && said.some(s => s[0] === 'CONTRATAR') && /A\.hireWord\(g, L\('HIRE'\)/.test(read('js/game.js')), 'the Spanish word for "hire" can be read past the edge of its circle');
+  const g = read('js/game.js'), rail = +g.match(/RAILY = (-?\d+)/)[1], tag = +(g.match(/if \(pfull\) \{ A\.button\(g, PILE\.x \+ 18, (-?\d+)/) || [])[1], tap = g.match(/pfull \? (\d+) : 0\)[^\n]*\n\s*A\.button\(g, tx \+ ti\.len \/ 2 - 37, RAILY - (\d+) - bb0, 74, (\d+)/);
+  ok(tap && rail - tap[2] - tap[1] + +tap[3] <= tag, 'the "TAP!" hint sits above the pile’s FULL tag');
+}
+
+// ---- what the words promise is true, and both languages have them
+{
+  const read = f => require('fs').readFileSync(require('path').join(__dirname, f), 'utf8'), g = read('js/game.js');
+  // the Spanish map, as the page loads it; es(s) is '' for a line without Spanish
+  const ES = {}; new Function('window', 'BackRoomLang', read('es.js'))({ BackRoomLang: 1 }, { add: o => Object.assign(ES, o) }); const es = s => ES[s] || '', uses = s => g.includes("L('" + s + "'");
+  const c = fresh(), M = c.S.mines[0]; c.S.cash = 1e9; M.shafts[0].L = 40; c.build(0); const at1 = c.rate(0, 1), top = c.rate(0, 0); M.shafts[0].L = 1; const top1 = c.rate(0, 0);
+  const lv = '{o}: each level digs {x} times as much as in the shaft above';
+  ok(near(at1 / top1, D.SHAFT.PG) && at1 < top && uses(lv) && es(lv), 'a new shaft digs ' + D.SHAFT.PG + ' times as much level for level, not at once, and its banner says so');
+  ok(!uses('Ore worth {x} times more') && (g.match(/L\('Ore here is worth \{x\} times more than in \{n\}'/g) || []).length === 2 && es('Ore here is worth {x} times more than in {n}'), 'a closed mine\'s card says which mine its ore is compared with, like the banner');
+  const one = 'Buys an upgrade for the slowest part every {s} s.'; ok(D.HELP.fore.buys[0] === 1 && uses(one) && es(one) && /H\.buys\[Lv - 1\] === 1\) return L\('Buys an upgrade for the slowest part every \{s\} s\.'/.test(g), 'a Foreman who buys one level at a time isn\'t said to buy "up to 1 levels"');
+  ok(uses('Not built') && es('Not built') && /type === 'brk' \? L\('Not built'\) : L\('Not hired'\)/.test(g), 'a break room is built, not hired, and the Power Planner says when it isn\'t hired');
+  // Spanish: one word for one thing. "mejoras" are upgrades, which cashing in takes away, so they can't be the word for boosts
+  const keep = Object.keys(ES).filter(k => /^Cashing in starts/.test(k)); ok(keep.length && keep.every(k => /potenciadores/.test(ES[k]) && !/mejoras/.test(ES[k])), 'the Spanish cash-in card says you keep your boosts, not your upgrades');
+  const hand = Object.keys(ES).filter(k => /hired hand/i.test(k)); ok(hand.length >= 4 && hand.every(k => /pe[oó]n/i.test(ES[k]) && !/ayudante/i.test(ES[k])) && es('Helpers') === 'Ayudantes', 'and hired hands are not called the same as the helpers');
+  const shop = read('../tycoon-shop.js'), named = p => (shop.match(new RegExp("'" + p + "': '([^']+)'")) || [])[1] || '?';
+  ok([['Auto-Run', 'Auto-Run is on: every part runs by itself and nobody slacks.'], ['Idle Pro', 'Idle Pro: away earnings at 100%, up to {h} hours.']].every(([p, k]) => es(k).includes(named(p))), 'and passes have the name the shop sells them under');
+}
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

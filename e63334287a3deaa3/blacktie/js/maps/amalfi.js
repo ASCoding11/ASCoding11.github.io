@@ -466,7 +466,7 @@
       // concrete blocks against the waves, bollards and nets along the inner edge
       for (k = 0; k < L / 3; k++) {
         var t = k / (L / 3);
-        B.box('concrete', a[0] + (b[0] - a[0]) * t + sx * 5.3, -1.5, a[1] + (b[1] - a[1]) * t + sz * 5.3, 2.2, 3.2, 2.2, yaw + k, { col: Cv('#cbc5b9', 0.9 + M.hash2(k, i) * 0.2), ao: 0.3, cls: 'shell', uvs: 2 });
+        B.box('concrete', a[0] + (b[0] - a[0]) * t + sx * 5.3, -1.5, a[1] + (b[1] - a[1]) * t + sz * 5.3, 2.2, 3.2, 2.2, yaw + k, { col: Cv('#cbc5b9', 0.9 + M.hash2(k, i) * 0.2), ao: 0.3, cls: 'shell', uvs: 2, collide: 'stone', kind: 'blocks' });
       }
       for (k = 1; k < L / 9; k++) { t = k / (L / 9); K.bollard(a[0] + (b[0] - a[0]) * t - sx * 2.9, a[1] + (b[1] - a[1]) * t - sz * 2.9, 2.2, 'iron'); }
       K.nets(a[0] + (b[0] - a[0]) * 0.4 - sx * 1.4, a[1] + (b[1] - a[1]) * 0.4 - sz * 1.4, 2.2, i % 2 ? '#4f7d6a' : '#a8683a');
@@ -519,7 +519,7 @@
       var L = Math.hypot(x1 - x0, z1 - z0), yaw = Math.atan2(x1 - x0, z1 - z0) + Math.PI / 2;
       B.box('aged', (x0 + x1) / 2, y - 0.6, (z0 + z1) / 2, L, fh + 0.6, t, yaw, { col: wc, collide: 'plaster', kind: 'wall', uvs: 3, cover: true, cls: 'shell' });
     }
-    B.box('stone', (hx0 + hx1) / 2, y - 1, (hz0 + hz1) / 2, hx1 - hx0, 1.05, hz1 - hz0, 0, { col: C('#cfc3ae'), collide: 'stone', uvs: 1.5, cls: 'shell', topMat: 'tiles', topUvs: 2.4 });   // floor
+    B.box('stone', (hx0 + hx1) / 2, y - 6, (hz0 + hz1) / 2, hx1 - hx0, 6.05, hz1 - hz0, 0, { col: C('#cfc3ae'), collide: 'stone', uvs: 1.5, cls: 'shell', topMat: 'tiles', topUvs: 2.4 });   // floor
     // south front (toward the terrace): three tall French doors open onto the party
     var doors = [-176, -170, -164];
     var xs = [hx0].concat([].concat.apply([], doors.map(function (d) { return [d - 1, d + 1]; }))).concat([hx1]);
@@ -683,7 +683,6 @@
     B.box('wood', -162, y + 1.06, 21, 1.64, 0.04, 0.82, 0, { col: C('#4a3324'), ao: 0, cls: 'detail', bottom: true, uvs: 0.8 });
     [[-0.7, -0.32], [0.7, -0.32], [-0.7, 0.32], [0.7, 0.32]].forEach(function (l) { B.box('wood', -162 + l[0], y, 21 + l[1], 0.06, 0.1, 0.06, 0, { col: dk2, ao: 0, cls: 'detail', noTop: true }); });
     [-0.39, 0.39].forEach(function (o) { B.box('wood', -162 + o, y + 0.16, 21.385, 0.72, 0.84, 0.012, 0, { col: C('#3d2a1f'), ao: 0, cls: 'detail', uvs: 0.8 }); B.box('metal', -162 + o * 0.12, y + 0.56, 21.4, 0.02, 0.08, 0.02, 0, { col: brass, ao: 0, cls: 'detail' }); });
-    B.box('paint', -177.6, y + 0.8, 20.2, 0.5, 0.06, 0.36, 0.2, { col: C('#6e1f24'), cls: 'detail', ao: 0 });   // the ledger
     RP.map.spots.ledger = { x: -178, y: y + 0.85, z: 20.2 };
     // the terrace: paving, balustrade on the cliff edge, the bar, tables, string lights, pergola with vines
     B.box('paving', -168, y - 0.15, 50, 40, 0.15, 28, 0, { col: C('#e4dccd'), uvs: 2.4, collide: 'stone', kind: 'floor', cls: 'shell' });
@@ -861,6 +860,23 @@
   // ---- the coast road east of Amalfi: tunnels, retaining walls, the belvedere, the bus lay-by, the fjord bridge
   function buildCoastRoad() {
     var P = COAST.pts, i, k;
+    // a lay-by's half-round wall joined to the road's own at both ends (the road's stops short of it: cars went off through the gap)
+    function joinWall(cx, cz, r, a0, y, x0, x1) {
+      var i0 = -1, i1 = -1, po = COAST.w / 2 + 0.35;
+      for (var q = 0; q < P.length - 1; q++) if (P[q][0] > x0 && P[q + 1][0] < x1) { if (i0 < 0) i0 = q; i1 = q + 1; }
+      [[i0, i0 + 1, 1 - a0, i0], [i1 - 1, i1, a0, i1]].forEach(function (e) {
+        var s = P[e[0]], t = P[e[1]], dx = t[0] - s[0], dz = t[1] - s[1], n = Math.hypot(dx, dz), at = P[e[3]];
+        // along the road's edge to where it meets the lay-by, then round to the end of the half-round wall
+        var ex = at[0] - dz / n * po, ez = at[1] + dx / n * po, ey = at[2], back = e[3] === i0 ? 1 : -1, j = e[3], qx = ex, qz = ez, qy = ey;
+        for (var st = 0; st < 40 && Math.hypot(qx - cx, qz - cz) > r; st++) {
+          var A = P[j], Z = P[j + back], w = Math.hypot(Z[0] - A[0], Z[1] - A[1]), f = Math.min(1, (st % 8 + 1) / 8), nx = -(Z[1] - A[1]) / w * back, nz = (Z[0] - A[0]) / w * back;
+          qx = A[0] + (Z[0] - A[0]) * f + nx * po; qz = A[1] + (Z[1] - A[1]) * f + nz * po; qy = A[2] + (Z[2] - A[2]) * f;
+          if (st % 8 === 7 || Math.hypot(qx - cx, qz - cz) <= r) { K.parapet(ex, ez, ey, qx, qz, qy, { deep: 3 }); ex = qx; ez = qz; ey = qy; if (st % 8 === 7) j += back; }
+        }
+        var aa = Math.atan2(ez - cz, ex - cx), ab = Math.PI * e[2]; if (aa < -Math.PI / 2) aa += Math.PI * 2;
+        for (var u = 0; u < 3; u++) { var t0 = aa + (ab - aa) * u / 3, t1 = aa + (ab - aa) * (u + 1) / 3; K.parapet(cx + Math.cos(t0) * r, cz + Math.sin(t0) * r, M.lerp(ey, y, u / 3), cx + Math.cos(t1) * r, cz + Math.sin(t1) * r, M.lerp(ey, y, (u + 1) / 3), { deep: 3 }); }
+      });
+    }
     COAST.tunnels.forEach(function (t) { K.tunnel(LAND, COAST, t); });
     K.bridge(LAND, COAST);
     for (k = 6; k < P.length - 1; k++) {
@@ -875,6 +891,8 @@
         var hgt = Math.min(up + 0.3, 4.2), yaw = Math.atan2(dx, dz) + Math.PI / 2, lo = Math.min(a[2], b[2]) - 0.6;
         B.box('rubble', mx + ux * off, lo, mz + uz * off, L + 0.3, (a[2] + b[2]) / 2 + hgt - lo, 0.7, yaw, { col: C('#c9bfad'), uvs: 2.4, cls: 'shell', collide: 'stone', kind: 'wall', topMat: 'stone', ao: 0.3 });
       }
+      // where the road crosses a spur the land drops on this side too: the same parapet as toward the sea
+      if (!opens && !(a[0] >= 1252 && a[0] < 1630) && a[0] > 190 && W.terrainH(mx + ux * (off + 3.4), mz + uz * (off + 3.4)) < (a[2] + b[2]) / 2 - 2.2) { var po = COAST.w / 2 + 0.35; K.parapet(a[0] + ux * po, a[1] + uz * po, a[2], b[0] + ux * po, b[1] + uz * po, b[2]); }
       // now and then: a cypress or a pine above the road, an agave on the verge
       if (k % 3 === 0) { var tx = mx + ux * (off + 3.5), tz = mz + uz * (off + 3.5); if (!K.occAt(tx, tz) && W.terrainN(tx, tz).y > 0.5) K.tree(k % 2 ? 'cypress' : 'pine', tx, tz); }
     }
@@ -891,6 +909,7 @@
       var a0 = Math.PI * (0.06 + 0.88 * i / 9), a1 = Math.PI * (0.06 + 0.88 * (i + 1) / 9);
       if (i < 9 - 0) K.parapet(bx + Math.cos(a0) * 12.6, bz + Math.sin(a0) * 12.6, by, bx + Math.cos(a1) * 12.6, bz + Math.sin(a1) * 12.6, by, { deep: 3 });
     }
+    joinWall(bx, bz, 12.6, 0.06, by, 455, 484);
     K.bench(bx - 5, bz + 9, by, Math.PI); K.bench(bx + 5, bz + 9, by, Math.PI); K.bench(bx, bz + 10.6, by, Math.PI); K.bin(bx + 8.5, bz + 6, by);
     // the kiosk: granita and lemons (invented name on the sign layer)
     B.box('aged', bx - 8.5, by, bz + 1.5, 3.2, 2.5, 2.6, 0.5, { col: C('#f1e4b8'), cls: 'shell', uvs: 3, collide: 'plaster', cover: true, kind: 'kiosk' });
@@ -909,6 +928,7 @@
     var lx = 1012, lz = 62, ly = 38;
     B.geo('asphalt', new T.CylinderGeometry(11.2, 11.2, 0.3, 18), lx, ly - 0.14, lz, 0, 1, 1, 1, C('#b9b6b2'), { cls: 'shell', uvs: 4 });
     for (i = 0; i < 9; i++) { var c0 = Math.PI * (0.05 + 0.9 * i / 9), c1 = Math.PI * (0.05 + 0.9 * (i + 1) / 9); K.parapet(lx + Math.cos(c0) * 10.8, lz + Math.sin(c0) * 10.8, ly, lx + Math.cos(c1) * 10.8, lz + Math.sin(c1) * 10.8, ly, { deep: 3 }); }
+    joinWall(lx, lz, 10.8, 0.05, ly, 985, 1036);
     // the coach: long box body, band of glass, wheels
     var cy = ly + 0.02, cyaw = Math.PI / 2 + 0.06, cc = Math.cos(cyaw), cs = Math.sin(cyaw);
     B.box('paint', lx, cy + 0.45, lz + 4.5, 2.5, 2.75, 10.5, cyaw, { col: C('#2f5f8f'), cls: 'shell', ao: 0.15 });
@@ -1111,6 +1131,15 @@
     // houses: tight rows along the three legs of the street, then the whole bowl filled, stacked up the slope
     var D = ROADS[8].pts;
     K.frontage(D, ROADS[8].w, rnd, { palette: K.PASTEL, minF: 2, varF: 2, shops: 0.45, minW: 5.5, varW: 3.5, minD: 6 });
+    // where nothing stands beside the street and the land drops, a parapet (cars went over from one leg to the next)
+    for (var dk = 0; dk < D.length - 1; dk++) [-1, 1].forEach(function (sd) {
+      var A = D[dk], Z = D[dk + 1], dl = Math.hypot(Z[0] - A[0], Z[1] - A[1]), nx = -(Z[1] - A[1]) / dl * sd, nz = (Z[0] - A[0]) / dl * sd, po = ROADS[8].w / 2 + 1.95, n = Math.max(1, Math.round(dl / 3));
+      for (var q = 0; q < n; q++) {
+        var P0 = [0, 0.5, 1].map(function (e) { var t = (q + e) / n; return [A[0] + (Z[0] - A[0]) * t, A[1] + (Z[1] - A[1]) * t, A[2] + (Z[2] - A[2]) * t]; });
+        if (P0.some(function (o) { var x = o[0] + nx * po, z = o[1] + nz * po, r = LAND.onRoad(x, z, 1.2); return r || W.near(x, z, 0.9, []).some(function (b) { return b.y1 > o[2] + 0.4 && b.y0 < o[2] + 1; }) || W.terrainH(x + nx * 3, z + nz * 3) > o[2] - 0.9; })) continue;
+        K.parapet(P0[0][0] + nx * po, P0[0][1] + nz * po, P0[0][2], P0[2][0] + nx * po, P0[2][1] + nz * po, P0[2][2]);
+      }
+    });
     K.frontage(COAST.pts.slice(ptIndex(1340), ptIndex(1570) + 1), COAST.w, rnd, { palette: K.PASTEL, minF: 2, varF: 2, shops: 0.2, minW: 6, varW: 4, minD: 6 });
     var laneRoofs = function (r) { var q = r(); return q < 0.4 ? 'flat' : q < 0.7 ? 'vault' : q < 0.9 ? 'dome' : 'tile'; };
     
@@ -1195,8 +1224,8 @@
         { x: 1060, z: coast0(1060) - OFF }, { x: 1206, z: coast0(1206) - OFF }, { x: 880, z: -56 }, { x: 1300, z: -40 }, { x: 1420, z: -152 }, { x: 1540, z: -96 }, { x: 1458, z: -56 }, { x: 1400, z: -104 }, { x: 1390, z: -28 }, { x: 1470, z: -2 }];
       S.ledger = RP.map.spots.ledger || S.ledger;
       // cars and launches to take (RP.Vehicles, main.js): [type, x, z, yaw]
-      RP.map.vehicles = [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, Math.PI / 2], ['boat', 30, 52, Math.PI / 2], ['boat', -178, 91, Math.PI / 2],
-        ['city', 470, 33.6, Math.PI / 2 + 0.1], ['boat', 880, -2, 0], ['city', 1019, 58.6, Math.PI / 2], ['spider', 1393, -149.6, 1.72], ['city', 1457, -61.6, 1.4], ['boat', 1361.9, 40, 0]];   // (the chase's launch lies alongside the pier, at the gangway)
+      RP.map.vehicles = [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, Math.PI / 2, '#8f1d22'], ['boat', 30.6, 52, 0], ['boat', -178, 91, Math.PI / 2],
+        ['city', 470, 33.6, Math.PI / 2 + 0.1], ['boat', 880, -2, 0], ['city', 1019, 58.6, Math.PI / 2], ['spider', 1393, -149.6, 1.72, '#8f1d22'], ['city', 1457, -61.6, 1.4], ['boat', 1361.9, 40, 0]];   // (the chase's launch lies alongside the pier, at the gangway)
       RP.map.minimap = K.minimap(LAND, { squares: [[-19, -38, 12, -2], [1376, -44, 1432, -16]] });
       RP.map.onRoad = LAND.onRoad;
       // the driving line east from Amalfi's waterfront: the coast road, then the bowl town's street down to its piazzetta

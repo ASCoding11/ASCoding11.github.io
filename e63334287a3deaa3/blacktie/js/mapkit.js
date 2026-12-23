@@ -1318,6 +1318,8 @@
       [-1, 1].forEach(function (sd) {
         B.box('concrete', cx + sd * (hw + 0.5) * c, yl - 1, cz - sd * (hw + 0.5) * s, 1.0, clear - 1.4 + 1 + (ym - yl), Ln + 0.4, dir, { col: C('#b9b2a4'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'tunnel', ao: 0.3 });
       });
+      // the floor: near a mouth the land falls away inside the lining (a car's wheel went down through the lane there)
+      W.addBox({ x: cx, z: cz, y0: yl - 1.5, y1: Math.max(a[2], b[2]), hx: hw + 0.2, hz: Ln / 2, yaw: dir, mat: 'stone', kind: 'tunnel', ramp: [a[2], b[2]] });
       B.geo('concrete', B.geos.vault, cx, ym + clear - 1.45, cz, dir, hw * 2 + 0.05, 2.9, Ln + 0.4, Cv('#b0a999', 0.85), { uvs: 3, cls: 'shell', inside: true });
       // a raised kerb along each wall
       [-1, 1].forEach(function (sd) { B.box('concrete', cx + sd * (hw - 0.32) * c, yl - 0.5, cz - sd * (hw - 0.32) * s, 0.66, (ym - yl) + 0.5 + 0.2, Ln + 0.4, dir, { col: C('#a9a294'), uvs: 3, cls: 'shell', ao: 0 }); });

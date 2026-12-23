@@ -197,6 +197,8 @@
     function hold(p, place, by) { var t = taken[p.kind]; t[place.n] = (t[place.n] || 0) + by; place.clash.forEach(function (n) { t[n] = (t[n] || 0) + by; }); }
     function die(p) { return p.guard ? guardRoll() : roll(); }       // the guards have dice of their own: whatever they get up to, the visitors' timetable stays as it is
     function stay(p, place) { return p.guard ? 5 + guardRoll() * 9 : place.kind === 'sit' ? 16 + roll() * 26 : place.kind === 'wait' ? 6 + roll() * 12 : 8 + roll() * 20; }
+    // how much more a room draws people than its few places would by themselves: without this the cafe and the halls stand empty
+    var DRAW = { cafe: 2.6, reading: 4, hall: 1.9, cloak: 3, shop: 1.7, jewel: 1.5, antiq: 1.15, portrait: 1.15, grand: 0.8, court: 0.85 };
     function choose(p) {
       var list = p.guard ? floor.posts : floor.places, t = taken[p.kind], w = [], sum = 0, i, q, d, k, dx, dz, r;
       for (i = 0; i < list.length; i++) {
@@ -204,7 +206,7 @@
         dx = q.x - p.place.x; dz = q.z - p.place.z; d = dx * dx + dz * dz;
         // mostly somewhere near, now and then right across the museum. (Only + - * /: exp and the like differ between browsers.)
         k = p.guard ? 1 / (1 + (d - 80) * (d - 80) / 9000) : 1 / (1 + d / 60) + 0.05;
-        if (!p.guard) { k *= q.kind === 'sit' ? 0.9 : q.kind === 'wait' ? 0.7 : 1; if (q.room === 'steps') k *= 0.35; }
+        if (!p.guard) { k *= q.kind === 'sit' ? 0.9 : q.kind === 'wait' ? 0.7 : 1; if (q.room === 'steps') k *= 0.35; k *= DRAW[q.room] || 1; }
         w[i] = k; sum += k;
       }
       if (!sum) return p.place;

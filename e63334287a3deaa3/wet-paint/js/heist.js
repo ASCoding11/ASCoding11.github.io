@@ -100,7 +100,7 @@
     'The radio tells you where to look.': 'La radio te dice dónde buscar.', 'Fewer radio calls, and quicker thieves.': 'Menos avisos de radio y ladrones más rápidos.', 'Radio silence': 'Radio en silencio', 'No radio, and visitors forget sooner.': 'Sin radio, y los visitantes olvidan antes.', 'Old hands': 'Manos expertas', 'No radio, the quickest thieves, and visitors who soon forget.': 'Sin radio, con los ladrones más rápidos y visitantes que olvidan pronto.',
     'Closing time': 'Hora de cerrar', 'The museum shut with you still inside. You had {n} of the three.': 'El museo cerró contigo adentro. Tenías {n} de las tres.', 'The museum shuts in one minute.': 'El museo cierra en un minuto.',
     'A guard saw your hands on a picture.': 'Un guardia te vio tocando un cuadro.', 'A guard saw you painting.': 'Un guardia te vio pintando.', 'A guard saw you in the staff rooms.': 'Un guardia te vio en las salas del personal.', 'A guard saw you running.': 'Un guardia te vio corriendo.', 'A guard saw you drawing.': 'Un guardia te vio dibujando.', 'Somebody noticed a fake, and then a guard knew your face.': 'Alguien descubrió una copia y después un guardia reconoció tu cara.', 'A guard knew your face from before.': 'Un guardia ya conocía tu cara.',
-    'Somebody saw something. Walk up to them.': 'Alguien vio algo. Acércate.', 'Look for': 'Busca', 'Blue tee': 'Camiseta azul', 'Red hoodie': 'Sudadera roja', 'Green jumper': 'Jersey verde', 'White tee': 'Camiseta blanca',
+    'Somebody saw something. Walk up to them.': 'Alguien vio algo. Acércate.', 'Look for': 'Busca', 'Blue tee': 'Camiseta azul', 'Red hoodie': 'Sudadera roja', 'White tee': 'Camiseta blanca',
     '\u201c{look}, drawing in {room}.\u201d': '\u201c{look}, dibujaba en {room}.\u201d', '\u201c{look}, hands on a painting in {room}.\u201d': '\u201c{look}, con las manos en un cuadro en {room}.\u201d', '\u201c{look}, painting in {room}.\u201d': '\u201c{look}, pintaba en {room}.\u201d', '\u201c{look}, back at the same painting in {room}.\u201d': '\u201c{look}, otra vez ante el mismo cuadro en {room}.\u201d',
     'Arrests left': 'Arrestos',
     'Away clean': 'Golpe perfecto', 'You got away': 'Te escapaste', 'Caught!': '¡Te atraparon!', 'All three, and nobody noticed a thing.': 'Las tres, y nadie notó nada.', 'All three. They know by now, but you are gone.': 'Las tres. Ya lo saben, pero tú ya no estás.',
@@ -297,7 +297,7 @@
     // ------------------------------------------------------------------ the fakes: wet, wetter, noticed
     function drying(dt) {
       job.fakes.forEach(function (f) {
-        if (!f.done) return; f.group.visible = !!world.shown[f.p.room]; if (net) f.age = net.age(f); else f.age += dt; var k = (f.age - f.holds) / RUNS, was = f.k; f.wet(k); if (was === 0 && f.k > 0 && side === 'thief') { toast('The paint is running', true); hud(); }
+        if (!f.done) return; f.group.visible = world.seen(f.p); if (net) f.age = net.age(f); else f.age += dt; var k = (f.age - f.holds) / RUNS, was = f.k; f.wet(k); if (was === 0 && f.k > 0 && side === 'thief') { toast('The paint is running', true); hud(); }
         if (f.noticed || f.k < 0.1 || (net && side === 'thief')) return; var x = f.p.x + f.p.nx * 0.2, z = f.p.z + f.p.nz * 0.2, on = (net && sees({ x: pos.x, z: pos.z, yaw: o.facing() }, x, z, 6.5, 1.0) > 0) || guards.some(function (g) { return !g.p.gone && sees(g.p, x, z, 6.5, 1.0) > 0; }) || crowd.people.some(function (p) { return !p.guard && !p.walk && !p.ctl && p.leg.place.work === f.p.id && Math.abs(p.x - p.leg.place.x) + Math.abs(p.z - p.leg.place.z) < 0.8; });
         f.seen = on ? f.seen + dt : Math.max(0, f.seen - dt); if (f.seen > 1.6) alarm(f);
       });
@@ -352,7 +352,7 @@
       }
     }
     // let go, and the fake rolls back up
-    function settle(w, dt) { job.wanted.forEach(function (v) { if (v.step !== 2 || !v.fake) return; if (!(act === 'swap' && v === w)) v.prog = net ? net.prog(v, dt) : Math.max(0, v.prog - dt / SWAP * 1.6); v.fake.show(v.prog); v.fake.group.visible = !!world.shown[v.p.room]; }); }
+    function settle(w, dt) { job.wanted.forEach(function (v) { if (v.step !== 2 || !v.fake) return; if (!(act === 'swap' && v === w)) v.prog = net ? net.prog(v, dt) : Math.max(0, v.prog - dt / SWAP * 1.6); v.fake.show(v.prog); v.fake.group.visible = world.seen(v.p); }); }
     function easel(todo) {
       painting = true; toastFor = 0; toastEl.classList.remove('on'); o.stop(); o.aside(true); hud();
       WP.easel.open(todo.map(copyOf), { done: function (c) { job.wanted.forEach(function (w) { if (w.copy === c && w.step === 1) { if (net) net.painted(w); w.step = 2; } }); toast('That will do. Now swap it.'); WP.sound.play('swap'); hud(); }, close: function () { painting = false; o.aside(false); hud(); if (!job.card && job.state === 'on') o.go(); } });
@@ -383,8 +383,8 @@
     // somebody has seen something: which room, on the radio and on the map for a while
     function tip(R, what) { job.tip = { room: R.id, x: R.cx, z: R.cz, till: job.time + 20 }; toast(what === 'paint' ? 'Radio, {room}: someone is painting.' : 'Radio, {room}: someone is drawing.', false, R.name); WP.sound.play('look'); }
     // ---- witnesses. A visitor who saw something waits for you to come by, for as long as they remember it: walk up and they tell you what
-    // the person was wearing (four sorts of visitor, a dozen or so of each, so it is never one name). What you know stays on the card, top left
-    var LOOKS = { milo: 'Blue tee', dev: 'Red hoodie', theo: 'Green jumper', sam: 'White tee' }, REMEMBER = 70, EARSHOT = 2.8;
+    // the person was wearing (three sorts of visitor, nineteen or so of each, so it is never one name). What you know stays on the card, top left
+    var LOOKS = { milo: 'Blue tee', dev: 'Red hoodie', sam: 'White tee' }, REMEMBER = 70, EARSHOT = 2.8;
     var SAYS = { swap: '\u201c{look}, hands on a painting in {room}.\u201d', sketch: '\u201c{look}, drawing in {room}.\u201d', paint: '\u201c{look}, painting in {room}.\u201d', back: '\u201c{look}, back at the same painting in {room}.\u201d' };
     function told(t, c) { return L.t(t).replace('{look}', L.t(LOOKS[c.id])).replace('{room}', L.t(c.room)); }
     function witness(p, id, what, R) {
@@ -409,12 +409,12 @@
     job.step = function (dt) {
       if (dt <= 0) return; flight(dt); if (WP.locker) WP.locker.step(dt); if (net) { job.time = net.time(); net.step(dt); if (!net) return; } drying(job.state === 'on' ? dt : 0);
       if (net && job.state === 'on') {
-        if (side === 'guard') { collar(dt); listen(); settle(null, dt); } else { hands(dt); halos.forEach(function (m, i) { m.material.opacity = 0.62 + 0.3 * Math.sin(job.time * 3); m.visible = job.wanted[i].step < 3 && !!world.shown[job.wanted[i].p.room]; }); }
+        if (side === 'guard') { collar(dt); listen(); settle(null, dt); } else { hands(dt); halos.forEach(function (m, i) { m.material.opacity = 0.62 + 0.3 * Math.sin(job.time * 3); m.visible = job.wanted[i].step < 3 && world.seen(job.wanted[i].p); }); }
       } else if (job.state === 'on' && side === 'guard') { job.time += dt; collar(dt); listen(); if (job.state === 'on') { rogues.step(dt); guards.forEach(function (g) { if (g.mode === 'search') search(g, dt); }); } crowd.gawp(null); }
       else if (job.state === 'on') {
         job.time += dt; blend = inCrowd(); if (rules.shuts && job.time >= rules.shuts) { WP.sound.play('lost'); end('shut', 1.4); } else hands(dt); if (slip > 0) { slip -= dt; if (heat > 0 || !(o.room() && o.room().staff)) slip = 0; }
         if (job.state === 'on') { guards.forEach(function (g) { if (job.state === 'on') mind(g, dt); }); if (heat > 0 && !guards.some(function (g) { return g.mode === 'chase'; })) { heat -= dt; if (heat <= 0) { guards.forEach(function (g) { if (g.mode === 'search') set(g, 'round'); }); job.shook++; toast('You lost them'); } } }
-        var on = guards.some(function (g) { return g.mode === 'chase'; }); crowd.gawp(on || o.speed() > 2.6 ? pos : null); WP.sound.chase(on && job.state === 'on'); halos.forEach(function (m, i) { m.material.opacity = 0.62 + 0.3 * Math.sin(job.time * 3); m.visible = job.wanted[i].step < 3 && !!world.shown[job.wanted[i].p.room]; });
+        var on = guards.some(function (g) { return g.mode === 'chase'; }); crowd.gawp(on || o.speed() > 2.6 ? pos : null); WP.sound.chase(on && job.state === 'on'); halos.forEach(function (m, i) { m.material.opacity = 0.62 + 0.3 * Math.sin(job.time * 3); m.visible = job.wanted[i].step < 3 && world.seen(job.wanted[i].p); });
       } else if (over > 0) {
         guards.forEach(function (g) { if (g.p.ctl && !g.p.gone) walk(g, 0, 0, dt); }); if (job.by) face(job.by, Math.atan2(pos.x - job.by.p.x, pos.z - job.by.p.z), dt);
         over -= dt; if (over <= 0) { var f = next; next = null; f(); }
@@ -573,6 +573,7 @@
     job.start = start; job.list = list; job.wander = wander; job.guards = guards; job.OUT = OUT; job.LOOKS = LOOKS; job.fit = fit; job.hud = hud; job.alarm = alarm; job.toast = toast; job.barsUp = barsUp;
     job.side = function (s) { if (s) { side = s; if (job.state === 'list') words(); } return side; }; job.rogues = function () { return rogues; }; job.nab = nab; job.caught = caught; job.hang = hang;
     job.join = join; job.part = part; job.grabbed = grabbed; job.putBack = putBack; job.open = open; job.shut = shut; job.thumb = thumb; job.pick = pick; job.witness = witness; job.forget = function () { job.known = []; job.clues = []; job.heard = null; }; job.tell = tip; job.line = line; job.go = o.go; job.put = o.put; job.become = o.become; job.fade = fade;
+    job.near = function () { var w = side === 'thief' && !job.card && !job.pen && target(); return w ? w.p : null; };       // the work the button is about, for the label
     job.act = function () { return act; }; job.at = function () { return act === 'swap' || act === 'sketch' ? job.wanted.indexOf(target()) : act === 'paint' ? job.wanted.filter(function (w) { return w.copy && w.copy === WP.easel.now(); }).map(function (w) { return job.wanted.indexOf(w); })[0] : -1; };
     job.finish = function () { o.closeMap(); end('done', 0, null); next = null; hud(); };
     Object.defineProperty(job, 'net', { get: function () { return net; } });

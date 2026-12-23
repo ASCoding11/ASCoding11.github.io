@@ -208,7 +208,7 @@
         if (e.m === m) {
           kick(0.65); party(60);
           burst(320, e.i * ROW + 90, 30, ['#c98a4b', '#ffd21f', '#fff'], 320);
-          cine(L('New shaft'), L('Shaft {n}', { n: e.i + 1 }), L('{o}: digs {x} times what the shaft above does', { o: L(oreOf(m, e.i).name), x: D.SHAFT.PG }), { sm: true, sec: 1.9 });
+          cine(L('New shaft'), L('Shaft {n}', { n: e.i + 1 }), L('{o}: each level digs {x} times as much as in the shaft above', { o: L(oreOf(m, e.i).name), x: D.SHAFT.PG }), { sm: true, sec: 1.9 });
           scrollTo(e.i * ROW + ROW / 2);
         }
         dirty = true; refreshPanel(); break;
@@ -297,6 +297,7 @@
   function helperName(t) { return t === 'fore' ? L('The Foreman') : t === 'sup' ? L('The Supervisor') : t === 'plan' ? L('The Power Planner') : L('Break room'); }
   function helperLine(t, m) {
     var H = D.HELP[t], Lv = core.helpLevel(t, m) || 1;
+    if (t === 'fore' && H.buys[Lv - 1] === 1) return L('Buys an upgrade for the slowest part every {s} s.', { s: H.every[Lv - 1] });
     if (t === 'fore') return L('Buys an upgrade for the slowest part every {s} s (up to {n} levels at a time).', { s: H.every[Lv - 1], n: H.buys[Lv - 1] });
     if (t === 'sup') return L('Wakes anyone slacking after {s} s.', { s: H.delay[Lv - 1] });
     if (t === 'plan') return L('Managers use their powers by themselves when they’re ready.');
@@ -545,7 +546,7 @@
       A.circ(g, x, y, r * pul); g.fillStyle = can ? '#ffd21f' : 'rgba(255,255,255,.7)'; g.fill();
       g.setLineDash([6, 5]); g.lineWidth = 3; g.strokeStyle = A.INK; g.stroke(); g.setLineDash([]);
       A.text(g, '+', x, y - 4, 30, can ? '#fff' : '#c9bedb');
-      A.plainText(g, L('HIRE'), x, y + 15, 11, A.INK);
+      A.hireWord(g, L('HIRE'), x, y + 15);
     }
     addHit(x - r - 8, y - r - 8, 2 * r + 16, 2 * r + 16, function () { openPanel(m, kind, i, true); }, 3);
   }
@@ -601,7 +602,8 @@
     A.headframe(g, LX, LW, -250, vl.ang, pal.accent, gold);
     // pile
     A.pile(g, PILE.x, -10, PILE.w, y.pile / Math.max(1e-9, core.pileCap(m)), ore);
-    if (y.pile >= core.pileCap(m) * 0.98) { A.button(g, PILE.x + 18, -86, 70, 26, 'red'); A.text(g, L('FULL'), PILE.x + 53, -73, 15, '#fff'); }
+    var pfull = y.pile >= core.pileCap(m) * 0.98;
+    if (pfull) { A.button(g, PILE.x + 18, -86, 70, 26, 'red'); A.text(g, L('FULL'), PILE.x + 53, -73, 15, '#fff'); }
     // warehouse (the depot), with the break room sign once one is built
     A.tower(g, 200, -10, S().tower, tNow);
     A.warehouse(g, 280, -10, 120, pal);
@@ -626,7 +628,7 @@
     wakeGlow('yard', 0, tx - 6, RAILY - 60, ti.len + 12, 66, dt);
     // tap hint: an unmanaged minecart waits for a tap while there is ore on the pile
     if (!core.yardAuto(m) && y.ph === 'idle' && y.q === 0 && y.pile > 0 && !(y.slk > 0)) {
-      var bb0 = Math.abs(Math.sin(tNow * 5)) * 6;
+      var bb0 = Math.abs(Math.sin(tNow * 5)) * 6 + (pfull ? 22 : 0);      // above the pile's FULL tag, not over it
       A.button(g, tx + ti.len / 2 - 37, RAILY - 96 - bb0, 74, 30, 'gold');
       A.text(g, L('TAP!'), tx + ti.len / 2, RAILY - 81 - bb0, 17, '#fff');
     }
@@ -638,10 +640,10 @@
     deptButton(m, 'yard', YARDB, dt);
     drawMgrSlot(m, 'yard', 0, YARDM.x, YARDM.y);
     // "Too slow!" under the lift or the minecart, only once ore has really been backing up behind it for a few
-    // seconds (a full crate, a full pile) while it runs by itself: never on a mine that is just waiting for taps
-    var show = null;
+    // seconds (core.jam) while it runs by itself: never on a mine that is just waiting for taps
+    var show = null, jam = core.jam(m);
     ['yard', 'lift'].forEach(function (kd) {
-      var v = V('neck' + kd), bk = kd === 'lift' ? core.liftAuto(m) && M.shafts.some(function (sx, ix) { return sx.bin >= core.crateCap(m, ix) * 0.98; }) : core.yardAuto(m) && y.pile >= core.pileCap(m) * 0.98;
+      var v = V('neck' + kd), bk = jam === kd;
       v.n = Math.max(0, Math.min(4, (v.n || 0) + (bk ? dt : -dt)));
       v.on = v.on ? v.n > 0.5 : v.n > 2.5;
       v.a = Math.max(0, Math.min(1, (v.a || 0) + (v.on && !show ? dt * 5 : -dt * 5)));
@@ -1110,7 +1112,9 @@
     var auto = kind === 'shaft' ? core.isAuto(m, i) : kind === 'lift' ? core.liftAuto(m) : core.yardAuto(m);
     if (!auto) return ['tap', '👆 ' + L('Waits for your taps')];
     if (d.ab > 0) return ['pow', '⚡ ' + L('Power on')];
-    if (kind === 'shaft' && d.bin >= core.crateCap(m, i) * 0.98) return ['full', L('Crate full: the lift can’t keep up')];
+    var jam = core.jam(m);
+    if (jam === kind) return ['full', L('Too slow: ore is piling up. Upgrade it!')];
+    if (kind === 'shaft' && d.bin >= core.crateCap(m, i) * 0.98) return ['full', jam === 'yard' ? L('Crate full: the minecart can’t keep up') : L('Crate full: the lift can’t keep up')];
     if (kind === 'lift' && M.yard.pile >= core.pileCap(m) * 0.98) return ['full', L('Pile full: the minecart can’t keep up')];
     return ['ok', '✅ ' + L('Working')];
   }
@@ -1130,7 +1134,7 @@
     var what = type === 'fore' ? L('Buys upgrades for you, starting with the slowest part.') : type === 'sup' ? L('Wakes up slackers for you.') : type === 'plan' ? L('Managers use their powers by themselves.') : L('A place to rest: workers in this mine slack far less.');
     var btn = !c ? '<button class="cb off" disabled>' + esc(L('Top level')) + '</button>'
       : '<div class="bc"><button class="cb ' + (can ? 'y shine' : 'off') + '" data-act="help" data-t="' + type + '">' + esc(Lv ? L('Level up') : type === 'brk' ? L('Build') : L('Hire')) + ' <small>' + esc(money(c)) + '</small></button>' + quickBtn(c, 'data-act="qhelp" data-t="' + type + '"') + '</div>';
-    var lvTx = H.max > 1 ? ' <em>' + esc(Lv ? L('Level {n} of {m}', { n: Lv, m: H.max }) : L('Not hired')) + '</em>' : Lv ? ' <em>✓</em>' : '';
+    var lvTx = ' <em>' + esc(!Lv ? (type === 'brk' ? L('Not built') : L('Not hired')) : H.max > 1 ? L('Level {n} of {m}', { n: Lv, m: H.max }) : '✓') + '</em>';
     var extra = '';
     if (type === 'fore' && Lv) extra = '<div class="seg sm" data-fset><button data-on="1" class="' + (S().fore.on ? 'on' : '') + '">' + esc(L('On')) + '</button><button data-on="0" class="' + (!S().fore.on ? 'on' : '') + '">' + esc(L('Off')) + '</button></div>' +
       '<div class="seg sm" data-fmode>' + [['half', L('Spend half')], ['all', L('Spend all')], ['save', L('Save for next shaft')]].map(function (o) { return '<button data-mode="' + o[0] + '" class="' + (S().fore.mode === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
@@ -1208,7 +1212,7 @@
       var info;
       if (M.open) info = '<span>' + esc(L('{n} of {t} shafts · {r}', { n: M.shafts.length, t: MD.shafts, r: money(rates[m] * sm) + '/s' })) + '</span>' +
         (nOpen > 1 ? '<div class="shr"><i style="width:' + Math.max(2, tot ? rates[m] / tot * 100 : 0).toFixed(1) + '%"></i></div><span class="shl">' + esc(L('{p} of your income', { p: pctTx(tot ? rates[m] / tot : 0) })) + '</span>' : '');
-      else info = '<span class="step">' + esc(L('Ore worth {x} times more', { x: T.fmt(MD.mult / D.MINES[m - 1].mult) })) + '</span>' +
+      else info = '<span class="step">' + esc(L('Ore here is worth {x} times more than in {n}', { x: T.fmt(MD.mult / D.MINES[m - 1].mult), n: L(D.MINES[m - 1].name) })) + '</span>' +
         (prevOpen && short > 0 ? '<div class="shr"><i style="width:' + Math.max(2, Math.min(100, S().cash / cost * 100)).toFixed(1) + '%"></i></div><span class="shl">' + esc(L('{c} more', { c: money(short) })) + '</span>' : '');
       return '<div class="card mine' + (M.open ? '' : ' lock') + '"><div class="art"><canvas data-art="' + m + '" width="400" height="168"></canvas></div><b>' + esc(L(MD.name)) + '</b>' + (MD.ruleTx ? '<span class="rule">✨ ' + esc(L(MD.ruleTx)) + '</span>' : '') + info + btn + '</div>';
     }).join('') + towerCard() + '</div><p class="note">' + esc(L('Every open mine keeps digging while you look at another one. Cash is shared. A new mine soon earns far more than the ones before it.')) + '</p>';

@@ -31,7 +31,7 @@
   'use strict';
   if (window.WP_LOCKED || !window.WP || !window.WP.museum) return;
   var WP = window.WP, N = WP.net, M = WP.museum, MAP = WP.MAP, L = window.BackRoomLang, job = M.job, crowd = M.crowd, pos = M.pos, PI = Math.PI;
-  var WRONG = 3, LOCK = 8, RUN = 3.7, SHUTS = [0, 480, 420, 360, 360, 330, 300, 300], SOON = 9000, VISITORS = 34, START = 30, QUIET = 45, ANIMS = [null, 'sketch', 'kneel', 'reach', 'caught', 'cheer'];
+  var WRONG = 3, LOCK = 8, RUN = 3.7, SHUTS = [0, 480, 420, 360, 360, 330, 300, 300], SOON = 9000, VISITORS = 40, START = 30, QUIET = 45, ANIMS = [null, 'sketch', 'kneel', 'reach', 'caught', 'cheer'];
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -86,7 +86,7 @@
   function good(r) { return !!r && typeof r.id === 'string' && +r.t0 > 0 && +r.close > 0 && !!r.sides && Array.isArray(r.ids) && r.ids.length === 3 && r.ids.every(function (id) { return M.world.pictures.some(function (p) { return p.id === id; }); }); }
   function going(r) { return good(r) && !r.over && N.now() < r.t0 + r.close * 1000 + 5000 && (N.now() < r.t0 + 15000 || (R && R.id === r.id && !R.done) || N.here().some(function (p) { return p.rid === r.id && !p.me; })); }
   function uids(r, side) { return Object.keys(r.sides).filter(function (id) { return r.sides[id] === side; }).sort(); }
-  function firstLook(r, id) { return TYPES[(hash(r.id) + uids(r, 't').indexOf(id)) % TYPES.length]; }       // up to four thieves, no two alike at the start
+  function firstLook(r, id) { return TYPES[(hash(r.id) + uids(r, 't').indexOf(id)) % TYPES.length]; }       // the first three thieves start in different clothes, a fourth like one of them
   function lookOf(id) { return R.st.look[id] && TYPES.indexOf(R.st.look[id]) >= 0 ? R.st.look[id] : firstLook(R.r, id); }
   function nameOf(id) { var p = N.who(id); return (p && p.n) || R.names[id] || 'Player'; }
   function secs(t) { return START + (t - R.r.t0) / 1000; }
