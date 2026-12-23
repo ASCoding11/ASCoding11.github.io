@@ -156,6 +156,8 @@ A joke may return at most once a mission, and never in the same words.
 4. **Drop three: the lawyer.** The delivery goes to the 6th floor. Prentiss Cole is Hale's lawyer, and carries the originals in a case chained to his wrist. He takes the soup, looks straight through Mara and says "Leave it with the girl." She's now seen the case, the lock on it, and an invitation on his desk: he's getting married on Saturday. *Mara may take the invitation or read it; either works.*
 5. **Out.** A receptionist has rung downstairs: "Did you order soup?" The lift stops. Bastion guards in the lobby. *New: leave without a fuss (change your jacket, walk) or with one (run, over the roofs, down to the bike).*
 
+6. **The elbow of Doyers Street.** A Bastion truck follows the bike to Chinatown and can't get round the bend ("The street bends! The truck doesn't!"). Behind it is **Winnie**, who cut Walter's hair for twenty-six years, with a chair on the sidewalk and a hot towel: you hear the two men come, you can't see them. Then one favor, paid ahead by Walter. *The choice: the best man late (Jonah has his speech cards in 3: two strong answers more, a minute more) · the Patrol after her nephew's bakery van (nobody chases the cake in 3) · or how Walter was (nothing to win; Mara says it to Odell in the garage, 13).* Saves `bestcards`, `decoyvan`, `samecut`.
+
 Last line, to Nell, on the phone: "What does a wedding cake cost?"
 
 **Goes wrong:** Jonah turns up at the third drop, to help, as "Doctor Hydrant". Mara tells him to go away. He is why the receptionist rang. They've now spoken.
@@ -191,7 +193,7 @@ In the case: the loan book, forty buildings, Hale's name, and an auction catalog
 1. **Notice.** Jonah gets in, the van behind starts. It indicates when you do. Odell: "Don't lose him. I know a kid who'd like to meet his radio."
 2. **Take him for a drive.** Fenn needs 60 seconds in all with the van within 30 m of a certain rooftop, a certain phone box and a certain noodle shop (you see the three marks; any order). Don't lose Pete. Pete is *terrible*. He stalls. He gets caught at lights. He stops to let a duck cross. You may have to go back for him. This is a comedy of patience for the player who has spent four games following people.
 3. **Fenn has their channel.** Now we hear Bastion's radio, for the rest of the game. First thing it says: "All units, he's in Chinatown with the kid. Bring him in." *Checkpoint.*
-4. **Fenn's roof.** Four guards on the stairs. Odell left something in the glovebox. *New: a gun, cover, and the other way (the fuse box, the fire escape, your fists).* Shot people sit down and complain.
+4. **Fenn's roof.** Fenn is inside the dry water tank. Pete has followed you up, and is proud of it. *The choice: noodles for Pete (saves `petefriend`: he opens the pier's gate in 5, and in 14 sends a man home), the inside of a tank, or a duck on the stairs.* Four guards on the stairs. Odell left something in the glovebox. *New: a gun, cover, and the other way (the fuse box, the fire escape, your fists).* Shot people sit down and complain.
 5. **Get their van.** It has the big radio. Fenn wants it. Take it off Pier 36 with the player's choice of nerve: ram the gate, climb and drive out, or just radio in as Pete and have them open it.
 
 End: Fenn in the diner with headphones on, eating three breakfasts. "Your sister's nice." "She said nice?" "She said 'accurate'."
@@ -232,7 +234,7 @@ Odell unscrews the base. A small flat key. Number 219. No name on it. Everyone l
 
 #### 6. Shopping List · either · about 10 minutes
 
-*Walter kept a list for the job he never did. It's in his handwriting. "Taxi. Something armoured. Rubbish truck. Milk."*
+*Walter kept a list for the job he never did. It's in his handwriting. "Taxi. Something armoured. Rubbish truck. Milk."* (At the end, in Ida's clock tower: what the time on the list is for. The scenes in `js/story/lines/shopping-list.js` are what counts.)
 
 **Places:** in this order, the last with a cut to it, or it's twelve kilometres of driving. The taxi: outside Nell's. The armored van: a Bastion yard on East 14th Street, by the power station (`bastionYard`). The rubbish truck: working its round a few streets from Nell's (which is why the tin ends up in it in mission 10). **People:** Gus, a fare who won't get out.
 
@@ -324,6 +326,7 @@ No clock. The taxi and the truck go to Odell's lock-up under the viaduct, the va
 3. **In the back of a moving rubbish truck**, with the press coming down every fifteen seconds. Forty tins. *Only one has a belt mark on it.*
 4. **Bastion turn up**, because they heard "Walter Quill" and "the tin" on the radio and think there's something in it. There wasn't, as far as anybody knew.
 5. **Off the truck** before the barge at the Chelsea pier.
+6. **The whispering arch** under Grand Central, after the tape: two corners, forty feet, and every word carries. It is the only way they can say it: with their backs to each other. Marlow is in the third corner, on her lunch. She heard all of it. *Two choices: how you say sorry; and who was driving that night (say it, and she's one car short on Wall Street in 12: saves `drove`) and the loan of the tape (`tapelent`: she brings it back in 16).*
 
 The tin has a dent now, and rattles. A false bottom. A cassette. The Duchess has a cassette player. Drive wherever you like; the marker says only *Listen*.
 
