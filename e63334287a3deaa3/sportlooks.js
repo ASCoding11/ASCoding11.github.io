@@ -199,6 +199,15 @@ window.SportLooks = function (opt) {
   const RAIN = (h) => X.hsl(h, 0.95, 0.62), GOLD = [1, 0.78, 0.30], PALE = [1, 0.96, 0.80];
 
   // fireworks: boom(points, where, size, two colours)
+  // Any key, tap or click goes straight on from a short show: ready() says whether there is one to skip, go() skips it. The rest
+  // of that tap is swallowed, so it can't press a button that comes up under the finger. The way out and Pause still work.
+  function skipOn(ready, go) {
+    const eat = () => { const end = () => { removeEventListener('click', no, true); removeEventListener('pointerdown', end, true); removeEventListener('pointerup', up, true); }, no = (e) => { e.stopImmediatePropagation(); e.preventDefault(); end(); }, up = () => setTimeout(end, 350); addEventListener('click', no, true); addEventListener('pointerdown', end, true); addEventListener('pointerup', up, true); };
+    for (const n of ['pointerdown', 'keydown']) addEventListener(n, (e) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(F\d+|Tab|Shift|Control|Alt|Meta)$/.test(e.key || '') || e.target && e.target.closest && e.target.closest('.lk,#back,#pauseB') || !ready()) return;
+      e.stopImmediatePropagation(); e.preventDefault(); if (n === 'pointerdown') eat(); go();
+    }, true);
+  }
   const PARTY = [[1, 0.30, 0.42], [1, 0.78, 0.24], [0.24, 0.90, 0.92], [0.46, 0.92, 0.38], [0.76, 0.46, 1], [1, 1, 1]];
   function boom(A, x, y, z, k, c, c2) { A.add({ x, y, z, life: 0.26, c: [1, 0.95, 0.85], kind: K.puff, glow: 0.8, s0: 0.6 * k, s1: 2.3 * k, a: 0.75, quick: 1 }); const n = HIGH ? 64 : 34; for (let i = 0; i < n; i++) { const e = Math.acos(1 - 2 * (i + 0.5) / n), a = i * 2.39996, s = sp(4.4, 5.4) * k; A.add({ x, y, z, vx: sin(e) * cos(a) * s, vy: cos(e) * s, vz: sin(e) * sin(a) * s * 0.5, drag: 1.5, g: 1.7 * k, life: sp(1.0, 1.7), c: i % 3 ? c : c2, kind: i % 4 ? K.dot : K.star, glow: 0.42, s0: 0.40 * k, s1: 0.07 * k }); } }
 
@@ -222,5 +231,5 @@ window.SportLooks = function (opt) {
   function stand(Q, w) { Q.ll = Q.rl = 0.10; Q.lk = Q.rk = 0.20; Q.lf = Q.rf = 0.10; Q.lz = Q.rz = w || 0.12; }
 
   return { K, PI, TAU, sin, cos, abs, sqrt, rnd, hex: X.hex, clamp, mix, step, sp, any: (a) => a[Math.floor(rnd() * a.length)], V, time, rows, sp2, light, lamp, line, poly, star5, waves, rope, pines, tubes, city, weave, heavens, gilt, damask, ombre, laurel, CLOTH, cloth, seen, apart,
-    UP, SOLE, CUFF, QTR, shoe, shoes, tri, glowS, shine, rainbow, badge, wing, SKY, DIP, NOISE, LOOKUP, skyMaker, heavensOf, DOTS, MARK, marks, beams, effects, RAIN, GOLD, PALE, studs, PARTY, boom, domeOf, sticksOf, lin, pulse, ease, hop, stand };
+    UP, SOLE, CUFF, QTR, shoe, shoes, tri, glowS, shine, rainbow, badge, wing, SKY, DIP, NOISE, LOOKUP, skyMaker, heavensOf, DOTS, MARK, marks, beams, effects, RAIN, GOLD, PALE, studs, PARTY, boom, domeOf, sticksOf, lin, skipOn, pulse, ease, hop, stand };
 };

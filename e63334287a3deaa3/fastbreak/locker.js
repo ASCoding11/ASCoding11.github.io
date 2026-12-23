@@ -10,7 +10,7 @@
   'use strict';
   const F = window.FastLooks, X = window.LookFx; if (!F || !X || !window.BackRoomLockerKit || !window.SportLooks || !window.MK) return;
   const T = THREE;
-  const { K, PI, TAU, sin, cos, abs, sqrt, rnd, hex, clamp, mix, step, sp, any, V, time, rows, sp2, light, lamp, line, poly, star5, waves, rope, pines, tubes, city, weave, heavens, gilt, damask, ombre, laurel, cloth, seen, apart, UP, SOLE, CUFF, QTR, shoe, shoes, tri, glowS, shine, rainbow, badge, wing, SKY, LOOKUP, skyMaker, heavensOf, DOTS, DIP, MARK, effects, RAIN, GOLD, PALE, pulse, ease, hop, stand } = window.SportLooks({ high: HIGH });
+  const { K, PI, TAU, sin, cos, abs, sqrt, rnd, hex, skipOn, clamp, mix, step, sp, any, V, time, rows, sp2, light, lamp, line, poly, star5, waves, rope, pines, tubes, city, weave, heavens, gilt, damask, ombre, laurel, cloth, seen, apart, UP, SOLE, CUFF, QTR, shoe, shoes, tri, glowS, shine, rainbow, badge, wing, SKY, LOOKUP, skyMaker, heavensOf, DOTS, DIP, MARK, effects, RAIN, GOLD, PALE, pulse, ease, hop, stand } = window.SportLooks({ high: HIGH });
   let W = { shoes: 0, jersey: 0, ball: 0, court: 0, celebrate: 0 };
 
   // ---------- jerseys ----------
@@ -364,7 +364,7 @@
   }
   F.win = (show) => { if (!W.celebrate) return show(); const mine = G.pl.filter((p) => p.team === 0); let star = mine[0]; for (const p of mine) if (p.mem.st.pts > star.mem.st.pts) star = p; WIN = { no: W.celebrate, t: 0, last: 0, star: star.i, order: [star.i].concat(mine.filter((p) => p !== star).map((p) => p.i)), show, a: 0 }; CEL = null; fx.clear(); stS = {}; stB = {}; };
   function endShow() { if (WIN && WIN.show) { const f = WIN.show; WIN.show = null; f(); } }
-  for (const n of ['pointerdown', 'keydown']) addEventListener(n, (e) => { if (WIN && WIN.show && WIN.t > 0.5 && !(e.target && e.target.closest && e.target.closest('.lk'))) endShow(); });
+  skipOn(() => WIN && WIN.show && WIN.t > 0.5, endShow);
   function dimTo(k) { // the light show turns the arena down a little, then back to just what it was
     if (k > 0.001) { if (!lampBase) lampBase = [hemi.intensity, key.intensity]; hemi.intensity = lampBase[0] * (1 - k); key.intensity = lampBase[1] * (1 - k); } else if (lampBase) { hemi.intensity = lampBase[0]; key.intensity = lampBase[1]; lampBase = null; }
   }

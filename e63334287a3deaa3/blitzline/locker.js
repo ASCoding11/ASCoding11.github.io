@@ -357,7 +357,7 @@
   F.win = (show) => { if (!W.celebrate) return show(); const mine = G.pl.filter((p) => p.team === 0), star = mine.find((p) => p.i === G.user) || mine[0]; if (!star) return show(); $('hud').hidden = true; $('kick').hidden = true; hideAsk(); hideCaller(); if (G.res && G.res.kind === 'td') G.res = Object.assign({}, G.res); WIN = { no: W.celebrate, t: 0, last: 0, order: [star.i].concat(mine.filter((p) => p !== star).map((p) => p.i)), away: G.pl.filter((p) => p.team === 1).map((p) => p.i), show, col: mineCols() }; CEL = null; fx.clear(); stS = {}; roar(0.6, 3); SFX.good(); flashRate = 160; };
   function endShow() { if (WIN && WIN.show) { const f = WIN.show; WIN.show = null; f(); } }
   function endWin() { WIN = null; fx.clear(); dimTo(0); for (const p of G.pl) { p.m.root.rotation.set(0, 0, 0); p.m.root.position.set(0, 0, 0); } }
-  for (const n of ['pointerdown', 'keydown']) addEventListener(n, (e) => { if (WIN && WIN.show && WIN.t > 0.5 && !(e.target && e.target.closest && e.target.closest('.lk'))) endShow(); });
+  S.skipOn(() => WIN && WIN.show && WIN.t > 0.5, endShow);
   function dimTo(k) { // the stadium's lights go down a little, then back to just what they were
     if (k > 0.001) { if (!lampBase) lampBase = [hemi.intensity, key.intensity]; hemi.intensity = lampBase[0] * (1 - k); key.intensity = lampBase[1] * (1 - k); } else if (lampBase) { hemi.intensity = lampBase[0]; key.intensity = lampBase[1]; lampBase = null; }
   }
