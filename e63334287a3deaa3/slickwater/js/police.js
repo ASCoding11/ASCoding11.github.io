@@ -64,7 +64,13 @@
     l = M.clamp(l, 0, 5); var was = X.level; if (l <= was) return; X.level = l; X.need = A.need[l] * (easy ? 0.7 : 1); X.hid = 0; if (!was) { sendT = rnd(A.first[0], A.first[1]); blockT = 18; shutT = 8; plan = null; } else sendT = Math.min(sendT, 2.5); RP.emit('heat', l, was); if (RP.Audio.ui) RP.Audio.ui('alert');
     var c = K.car, pl = place(X.where), t = l > 2 ? 'All cars to {p}. They’re dangerous.' : c ? 'Looking for a {c} near {p}.' : 'Disturbance at {p}. Sending a car.'; say(t, { p: pl, c: c ? RP.t((RP.Vehicles.type(c.kind) || { name: 'car' }).name) : '' }); list();
   }
-  function place(o) { return R().corner ? R().corner(o.x, o.z) : ''; }
+  // the corner; in a park or by the water, where there is none, the place on the map that everybody knows, or else the neighborhood
+  function place(o) {
+    var c = R().corner ? R().corner(o.x, o.z) : '', L = RP.Atlas && RP.Atlas.places || [], b = null, bd = 170, i, d; if (c) return c;
+    for (i = 0; i < L.length; i++) { if (L[i].sort === 'z' || L[i].sort === 'v' || L[i].tier > 1) continue; d = Math.hypot(L[i].x - o.x, L[i].z - o.z) + L[i].tier * 40; if (d < bd) { bd = d; b = L[i]; } }
+    return b ? RP.Atlas.words(b)[0] : RP.t(RP.Gps && RP.Gps.zone(o.x, o.z) || 'Manhattan');
+  }
+  X.place = place;
   // it's over: they lost you
   function over(quiet) { var was = X.level; X.level = 0; pts = 0; easy = false; X.seen = false; X.where = null; X.hid = 0; K.who = null; K.face = 0; K.clothes = null; K.car = null; K.weapon = 0; blind = 0; calls.slice().forEach(function (c) { stopCall(c); }); if (was) { RP.emit('heat', 0, was); if (!quiet) say('No sign of them. Back to your beats.'); } X.units.forEach(function (u) { u.role = 'leave'; if (u.v) u.v.siren = 0; }); if (heli) heli.out = true; list(); }
   X.clear = function () { over(true); };
