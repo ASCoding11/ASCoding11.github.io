@@ -54,7 +54,7 @@
   }
   function down(h) {
     h.ent.alive = false; h.state = 'down'; h.t = 0; h.spin = (Math.random() < 0.5 ? 1 : -1) * 3.5;
-    RP.emit('sub', 'Radio: We have lost the air unit!', 3); RP.emit('hitmark', 'kill');
+    RP.emit('sub', 'Radio: We have lost the air unit!', 3); RP.emit('hitmark', 'kill'); RP.emit('heliDown');
     if (RP.G.player) RP.G.player.kills++;
   }
 
