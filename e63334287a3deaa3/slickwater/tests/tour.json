@@ -425,5 +425,15 @@
 {"area": "midtown east", "name": "Madison and 45th, the tower going up", "at": [738, 1.8, -15, 140, 22]},
 {"area": "midtown east", "name": "Second and 57th, the white brick giant", "at": [1412, 1.8, -975, 40, 22]},
 {"area": "midtown east", "name": "First Avenue and 55th", "at": [1650, 1.8, -800, 310, 18]},
+{"area": "midtown east", "name": "Second and 54th, red bands on the tower", "at": [1420, 1.8, -740, 240, 20]},
+{"area": "midtown east", "name": "Second and 51st, glass and bronze", "at": [1405, 1.8, -480, 60, 22]},
+{"area": "midtown east", "name": "Second and 53rd, orange brick over pale stone", "at": [1425, 1.8, -590, 310, 24]},
+{"area": "midtown east", "name": "First and 51st, terracotta", "at": [1652, 1.8, -480, 50, 22]},
+{"area": "midtown east", "name": "Third and 58th, dark base and pale tower", "at": [1190, 1.8, -1000, 60, 20]},
+{"area": "midtown east", "name": "The gold vaults on Second at 43rd", "at": [1420, 1.8, 123, 270, 6]},
+{"area": "midtown east", "name": "Second and 50th, limestone", "at": [1412, 1.8, -400, 60, 20]},
+{"area": "midtown east", "name": "Third at 53rd, new metal front", "at": [1208, 1.8, -640, 235, 18]},
+{"area": "midtown east", "name": "First and 54th, brown brick", "at": [1655, 1.8, -735, 130, 20]},
+{"area": "midtown east", "name": "Lexington and 57th, the red brick club", "at": [1060, 1.8, -960, 215, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
