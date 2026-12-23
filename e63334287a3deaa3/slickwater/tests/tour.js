@@ -1,7 +1,7 @@
 /*
  * A walk past the places everybody knows, as one picture: does it look like New York?
  *   node tests/tour.js <out.jpg> [part of a name or area ...]     W= H= size of each (480 x 270) · COLS=4 · H24=<hour> · Q=high|medium|low · N=3 browsers at once
- * Views are in tests/tour.json: { area, name, at: [x, y, z, yaw, pitch, fov] } (yaw and pitch as in fly.html: degrees, 0 looks uptown, 90 east).
+ * Views are in tests/tour.json: { area, name, at: [x, y, z, yaw, pitch, fov] } (yaw and pitch as in fly.html: degrees, 0 looks uptown, 90 east; node tests/spot.js turns a street corner into them).
  * Needs a server on the repo's root: PORT=8971 (python3 -m http.server 8971). Also saves each view beside <out.jpg> as <out>_<n>.jpg.
  */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), E = process.env;
@@ -19,6 +19,7 @@ const all = JSON.parse(fs.readFileSync(path.join(__dirname, 'tour.json'), 'utf8'
       first = false; await p.evaluate(f => { const c = window.RP && RP.R && RP.R.camera; if (c) { c.fov = f; c.updateProjectionMatrix(); } }, a[5] || 62);
       await p.waitForFunction('window.__ready', null, { timeout: 90000 }).catch(() => { bad++; console.log('never ready: ' + v.name); });
       await p.evaluate(f => { const c = RP.R.camera; if (c.fov !== f) { c.fov = f; c.updateProjectionMatrix(); } }, a[5] || 62); await p.waitForTimeout(250);
+      if (a[1] < 4 && await p.evaluate(q => RP.City.kind(q[0], q[2]) === 254, a)) { bad++; console.log('stands inside a building: ' + v.name + '   (node tests/spot.js finds a good place)'); }
       files[i] = `${base}_${i}.jpg`; await p.screenshot({ path: files[i], quality: 88, type: 'jpeg' }); console.log(i, v.name, ((Date.now() - t) / 1000).toFixed(1) + ' s');
     }
   }));

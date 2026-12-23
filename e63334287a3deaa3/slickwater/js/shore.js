@@ -1,6 +1,7 @@
 /*
  * The way back from the river (RP.Shore). Only the island is played, so nobody swims off it: from 60 m out the current draws you back,
- * and past 220 m a harbor launch picks you up and sets you down on the nearest pier.
+ * and a harbor launch picks you up and sets you down on the nearest pier: in the East River at the line where the game ends (RP.Roads.over),
+ * in the Hudson and the harbor, where there is no line, past 220 m.
  *
  *   RP.Shore.near(x, z, out)   the nearest bit of Manhattan's edge: { x, z, d }
  *   RP.Shore.swim(p, dt)       called by player.js for every step of swimming; true when the launch has you
@@ -17,14 +18,15 @@
     L = L || S.P; out = out || {}; var b = 1e18, k = 0; for (var i = 0; i < L.length; i += 2) { var dx = L[i] - x, dz = L[i + 1] - z, d = dx * dx + dz * dz; if (d < b) { b = d; k = i; } }
     out.x = L[k]; out.z = L[k + 1]; out.d = Math.sqrt(b); return out;
   };
+  S.past = function (x, z, d) { return RP.Roads.over(x, z) > 0 || d > LIMIT && !(x > 1450 && z < 5700); };
   S.swim = function (p, dt) {
     if (busy) return true;
     if (p.st < dt * 2) { wait = 0; told = false; }
     if ((wait -= dt) <= 0) { wait = 0.5; S.near(p.pos.x, p.pos.z, at); }
     var dx = at.x - p.pos.x, dz = at.z - p.pos.z, d = Math.sqrt(dx * dx + dz * dz); if (d < PULL) { if (d < PULL - 15) told = false; return false; }
-    if (d > LIMIT) { launch(p); return true; }
+    if (S.past(p.pos.x, p.pos.z, d)) { launch(p); return true; }
     if (!told) { told = true; RP.emit('callout', RP.t('The current is pulling you back')); }
-    var v = M.lerp(0.35, 1.5, (d - PULL) / (LIMIT - PULL)) * dt / d; RP.W.move(p.pos, dx * v, dz * v, p.radius, 1.2, 0.1); return false;
+    var v = M.lerp(0.35, 1.5, Math.min(1, (d - PULL) / (LIMIT - PULL))) * dt / d; RP.W.move(p.pos, dx * v, dz * v, p.radius, 1.2, 0.1); return false;
   };
   function launch(p) {
     busy = true; var l = S.near(p.pos.x, p.pos.z, {}, S.L), a = S.near(l.x, l.z);

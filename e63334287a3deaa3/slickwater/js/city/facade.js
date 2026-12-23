@@ -394,7 +394,8 @@
     var low = R.qname === 'low', high = R.qname === 'high';
     var g = F.quad = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0], 3)); g.setIndex([0, 2, 1, 0, 3, 2]);
     var m = F.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0, side: T.DoubleSide });
-    m.defines = { STANDARD: '' }; if (!low) { m.defines.RELIEF = 1; } m.defines.ROOMS = 1; m.defines.MIRROR_N = high ? 7 : low ? 0 : 5; m.defines.MIRROR_K = high ? '1.75' : '2.1'; if (F.U.tSigns.value) m.defines.SIGNS = 1;
+    m.defines = { STANDARD: '' }; if (!low) { m.defines.RELIEF = 1; } m.defines.ROOMS = 1; m.defines.MIRROR_N = high ? 7 : low ? 0 : 5; m.defines.MIRROR_K = high ? '1.75' : '2.1'; m.defines.SIGNS = 1; if (!F.U.tSigns.value) { var no = F.U.tSigns.value = new T.DataTexture(new Uint8Array([38, 42, 46, 0]), 1, 1); no.needsUpdate = true; }   // (plain boards until the signs are here)
+   
     m.customProgramCacheKey = function () { return 'gb-facade'; }; m.shadowSide = T.BackSide;   // (only the walls turned from the sun are drawn in the shadow map: the same shadow, and the lit ones can't speckle)
     var sl = RP.Scans.L[RP.Scans.id.stone], fx = function (v) { return v.toFixed(4); };
     var main = FMAIN.join('\n').replace('GROUNDFLOOR', RP.Shopfront.GLSL).replace('STONE_S', fx(1 / sl[1])).replace('STONE_C', 'vec3(' + [2, 3, 4].map(function (i) { return fx(1 / sl[i]); }) + ')').replace('STONE_R', fx(1 / sl[5])).replace('REAR', 'vec4(' + REAR.map(fx) + ')').replace(/\bCOMP\b/g, String(COMP)).replace(/\bMATS\b/g, String(MATS)).replace(/\bTRADES\b/g, String(TRADES));

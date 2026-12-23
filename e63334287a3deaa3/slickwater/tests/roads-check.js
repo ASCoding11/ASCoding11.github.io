@@ -7,14 +7,15 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
 (async () => {
   const R = RP.Roads, P = RP.PLACES; let t = performance.now(); await R.load(); console.log('read in', (performance.now() - t).toFixed(0), 'ms;', R.E.length, 'pieces,', R.N.length, 'junctions,', R.N.filter(n => n.sig).length, 'with lights');
   ok(R.name(0, 20) === 'Broadway' || R.name(0, 20) === '7 Av', 'Times Square is on ' + R.name(0, 20)); ok(R.corner(300, -723) === 'W 54 St & 6 Av', 'corner: ' + R.corner(300, -723)); console.log('     ', R.corner(58, 4088), '|', R.corner(500, 5908), '|', R.corner(2531, 5451), '|', R.corner(-900, -2997));
-  // every way there: between forty pairs of places
-  const K = Object.keys(P).filter(k => !['liberty', 'intrepid', 'reservoir', 'greatLawn', 'belvedere', 'bowBridge', 'sheepMeadow', 'bethesda'].includes(k)); let n = 0, none = 0, wrong = 0, worst = 0, sum = 0, detour = 0, jump = 0;
+  // every way there, between places on our side of the river (the bridges are shut)
+  const K = Object.keys(P).filter(k => R.over(P[k].x, P[k].z) < 0 && !['liberty', 'intrepid', 'reservoir', 'greatLawn', 'belvedere', 'bowBridge', 'sheepMeadow', 'bethesda'].includes(k)); let n = 0, none = 0, wrong = 0, worst = 0, sum = 0, detour = 0, jump = 0;
   for (let i = 0; i < 160; i++) {
     const a = P[K[(i * 7) % K.length]], b = P[K[(i * 13 + 5) % K.length]]; if (a === b) continue; t = performance.now(); const r = R.route(a.x, a.z, b.x, b.z); t = performance.now() - t; worst = Math.max(worst, t); sum += t; n++;
     if (!r) { none++; console.log('      no way from', a.name, 'to', b.name); continue; } r.E.forEach(([e, d]) => { if (!(d > 0 ? e.f : e.r).length) wrong++; }); detour = Math.max(detour, r.L / Math.max(300, Math.hypot(a.x - b.x, a.z - b.z)));
     for (let j = 2; j < r.P.length; j += 2) jump = Math.max(jump, 0); for (let j = 1; j < r.E.length; j++) { const [e, d] = r.E[j - 1], [f, g] = r.E[j]; if ((d > 0 ? e.b : e.a) !== (g > 0 ? f.a : f.b)) jump++; }
   }
   ok(!none, n + ' ways found, ' + none + ' missing'); ok(wrong < n * 0.2, 'pieces driven the wrong way up a one-way street: ' + wrong); ok(!jump, 'every way is joined up'); ok(sum / n < 6, 'a way takes ' + (sum / n).toFixed(1) + ' ms, at worst ' + worst.toFixed(1)); console.log('      longest detour', detour.toFixed(1) + ' times the straight line');
+  ok(!R.route(P.timesSquare ? P.timesSquare.x : 0, P.timesSquare ? P.timesSquare.z : 0, 2531, 5451), 'no way over a shut bridge'); ok(R.cuts.length === 4 && R.cuts.every(c => Math.abs(R.over(c.x, c.z)) < 60), 'four bridges shut in the middle of the river');
   // traffic can go on for ever
   let stuck = 0; const T = R.E.filter(e => e.ok); for (const e of T) for (const d of [1, -1]) { if (!(d > 0 ? e.f : e.r).length) continue; if (!R.next(e, d).some(q => q.e.ok)) stuck++; } ok(!stuck, T.length + ' pieces open to traffic, dead ends: ' + stuck);
   // lights: never two green at once; everything gets its turn

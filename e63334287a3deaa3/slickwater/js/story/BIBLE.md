@@ -43,6 +43,8 @@ A line that could be said by any of them is a bad line. Read it aloud; cover the
 
 **The rule for swearing and violence:** a 13-year-old may play. "Hell" is as far as it goes. People fall down and groan and complain; nobody dies on screen or off it, except Walter, before the start, of being 79.
 
+**Everybody speaks New York, and it's written the American way.** Garbage, elevator, flashlight, cookie, "I don't have", gray, honk, "she called". No rubbish, lift, torch, biscuit, "I haven't got", grey, hoot, "she rang". (The first fifteen hundred lines were written the British way by mistake, and one joke only worked there: *Madame Lift*. She's Madame Ottoline Elevata now.) Measures are feet and yards when somebody says them. This document isn't spoken by anybody, so it may say what it likes. Spanish: metres, "tú", words a player from any Latin American country knows.
+
 ## 3. How a mission is built
 
 These come from the research (`research/README.md`, `craft.md` part E) and from what players complain about.
@@ -436,7 +438,7 @@ At the diner, two in the morning, nine people and one working light. Hale teleph
 
 #### 15. The Viewing · Mara · about 11 minutes
 
-*Mara Quill has nine dollars. Madame Ottoline Lift, of Zurich, has rather more.*
+*Mara Quill has nine dollars. Madame Ottoline Elevata, of Zurich, has rather more.*
 
 **Places:** `columbusCircle`, `haleMeridian`: lobby, 40th-floor office, the 94th, the crown. **People:** Hale, showing his tower; Dov as her banker; Jonah as her driver, "Mr. Parking"; Marlow, in the lobby, on her own time.
 

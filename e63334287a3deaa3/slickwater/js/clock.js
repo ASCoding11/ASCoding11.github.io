@@ -11,7 +11,8 @@
   K.set = function (h) { K.h = ((h % 24) + 24) % 24; RP.Sky.jump(); };
   RP.sys.add('light', {
     order: 5,
-    load: function () { return Promise.all([RP.Scans.load(), RP.Scans.loadRooms(), RP.Facade.load(), RP.Sky.load(), RP.Ground.load()]); },
+    // (the rooms behind the windows and the shop signs, a quarter of it all, come after the rest: nobody waits for them. Tests do)
+    load: function () { var first = Promise.all([RP.Scans.load(), RP.Sky.load(), RP.Ground.load()]), rest = first.then(function () { return Promise.all([RP.Facade.load(), RP.Scans.loadRooms()]); }); if (RP.test) return rest; rest.catch(function (e) { console.warn(e); }); return first; },
     init: function () { RP.Facade.init(); RP.Ground.init(); RP.Night.init(); RP.Sky.update(0); },
     step: function (dt) { var was = Math.floor(K.h); K.h += dt * K.rate; if (K.h >= 24) { K.h -= 24; K.day++; } if (Math.floor(K.h) !== was) RP.emit('hour', Math.floor(K.h)); },
     frame: function (dt) { RP.windU.value += dt; RP.wetU.value = RP.Weather.wet; RP.Ground.time.value = RP.windU.value; RP.Ground.gutters(RP.CityLight.now); RP.Sky.update(dt); }
