@@ -38,7 +38,7 @@
       { id: 'watch', text: 'Watch the cameras with Fenn', sub: 'Which van is Bastion? They do everything properly.', at: null, checkpoint: true,
         enter: function (mm) {
           K.lock(false); if (mm.retry) { K.be('mara', sp('booth', 0, 5)); mm.told = { odell: mem().odell }; } K.person(mm, 'jonah', sp('booth', 0, 5)); K.gone(mm, 'odell'); var o = mem().odell, others = ['A', 'B', 'C'].filter(function (k) { return k !== o; }), seq = [others[0], others[1], others[0], o];
-          K.lock(true); K.say(mm, 'watch', { then: function next() { var i = mm.cam = (mm.cam || 0) + 1; if (K.now !== mm) return; if (i > 4) { K.say(mm, 'known', { then: function () { mm.known = true; } }); return; } RP.emit('camera', WHERE[seq[i - 1]]); K.say(mm, 'place' + seq[i - 1], { prio: 2, then: function () { if (K.now === mm) K.say(mm, 'cam' + i, { do: DO, then: next }); } }); } });
+          K.lock(true); K.say(mm, 'watch', { then: function next() { var i = mm.cam = (mm.cam || 0) + 1; if (K.now !== mm) return; if (i > 4) { K.say(mm, 'known', { then: function () { mm.known = true; } }); return; } RP.emit('camera', { place: seq[i - 1], cam: i }); K.say(mm, 'place' + seq[i - 1], { prio: 2, then: function () { if (K.now === mm) K.say(mm, 'cam' + i, { do: DO, then: next }); } }); } });
         },
         check: function (mm) { if (!mm.known) return false; K.lock(false); RP.emit('camera', null); return true; } },
 
@@ -50,6 +50,7 @@
         enter: function (mm) {
           mm.blown = false; mm.phone = null; if (mm.retry) { K.be('mara', post(-34, 5)); } var c = K.guard(mm, 'captain', post(4, 5), { type: 'enforcer', stay: true, passive: true }); T.as.captain = c;   // (they're waiting for somebody, not for you: until there's a weapon out, or a hand in a pocket and somebody looking)
           K.face(K.guard(mm, 'man0', post(10, 7), { stay: true, passive: true }), post(22, 7)); K.face(K.guard(mm, 'man1', post(-2, 8), { stay: true, passive: true }), post(-14, 8)); K.guard(mm, 'man2', post(9, 5), { passive: true, patrol: [post(8, 5), post(26, 5)] }); var v = K.car(mm, 'van', 'bastionVan', post(6, 1.2), '#8d9094'); K.put(v, Object.assign(post(6, 1.2), { yaw: trap().yaw }));
+          [-6, -13].forEach(function (f, i) { var u = K.car(mm, 'cover' + i, i ? 'hatch' : 'suv', post(f, 1.2), i ? '#6d2f2f' : '#2f3b4a'); K.put(u, Object.assign(post(f, 1.2), { yaw: trap().yaw })); K.halt(u); }); K.heal(mm, 'box', post(-15, 5.5));   // (somewhere to be if it goes wrong)
           function up() { return c.alive && !c.ko; }
           K.use(mm, 'steal', function () { return c.pos; }, 'Take the phone from his pocket', 1.6, function () { if (watched(mm)) return blow(mm); mm.phone = 'stolen'; K.unuse(mm, 'ask'); K.unuse(mm, 'pick'); }, function () { return up() && c.state !== 'combat' && behind(c); });
           K.use(mm, 'ask', function () { return c.pos; }, 'Talk to the captain', 0, function () { K.unuse(mm, 'steal'); K.lock(true); K.face(c); T.hush(); K.say(mm, 'talk1', { do: DO, then: function () { K.lock(false); } }); }, function () { return up() && c.state !== 'combat' && !behind(c); });

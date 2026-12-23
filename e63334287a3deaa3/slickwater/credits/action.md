@@ -106,3 +106,10 @@ The fire escapes the city draws are now real: Space or E at the foot of the drop
 - Space at a parapet with a deep drop behind it: onto it. It used to vault off the house.
 - A shop's awning takes a fall and throws you off toward the street (`RP.Escape.cloth`). It doesn't sag yet.
 - Test: `tests/roof-check.js` (`N` places, `V=1`).
+
+## Cover in the street
+
+- Q with nothing in arm's reach runs you to the nearest spot, up to 15 m away (`runToCover` in `js/player.js`). Pushing the stick another way, aiming, or Q again lets go. With somebody after you it only takes spots that shield you from them.
+- With somebody after you, a wall between you and them beats the nearest wall.
+- Anything solid in the street that is big enough to crouch behind counts as cover for guards too (`js/inside.js`, `W.coverNear`).
+- Test: `tests/cover-check.js` (`SEED`, `IN`, `V=1`). At 20 random corners the nearest real cover is still further than four steps from about half the sides. That needs things at the corners (a mailbox, news boxes, a signal cabinet), which the streets place.
