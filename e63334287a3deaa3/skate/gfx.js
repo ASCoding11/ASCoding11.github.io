@@ -224,12 +224,12 @@ const RIDE = 0.09;
 // stats: speed, pop, spin, bal (1 = average). sig: which set of signature tricks. goofy: right foot forward (only drawn)
 CG.CREW = [
   { id: 'nia', n: 'Nia', need: 0, line: 'Learned on her cousin\'s driveway. Never goes home before the street lights.', good: 'Jumps higher, spins faster', stats: { speed: 0.97, pop: 1.1, spin: 1.14, bal: 0.98 }, sig: 0, h: 1.68, skin: '#8d5a3c', hair: { style: 'afro', color: '#33204a' }, top: { kind: 'tee', c: '#ffc531', sleeve: '#e84a5f' }, bottom: { kind: 'pants', c: '#3b3a93' }, shoes: { c: '#fff6e0', sole: '#e84a5f' }, build: { shoulder: 0.9, chest: 0.9, hip: 1.02, waist: 0.92 } },
-  { id: 'dex', n: 'Dex', need: 0, line: 'Goes fast first and works out the rest later.', good: 'Rolls faster, steadier on rails', stats: { speed: 1.08, pop: 0.98, spin: 0.92, bal: 1.22 }, sig: 1, goofy: 1, h: 1.8, skin: '#e8b48c', hair: { style: 'long', color: '#d9572f' }, top: { kind: 'long', c: '#35a89a' }, bottom: { kind: 'shorts', c: '#2f2a45', len: 0.2 }, socks: { c: '#fff6e0', h: 0.6 }, shoes: { c: '#e84a5f', sole: '#fff6e0' }, build: { leg: 0.92, arm: 0.92 }, hat: 'beanie', hatC: '#ffc531' },
+  { id: 'dex', n: 'Dex', need: 0, line: 'Goes fast first and works out the rest later.', good: 'Rolls faster, steadier on rails', stats: { speed: 1.08, pop: 0.98, spin: 0.92, bal: 1.22 }, sig: 1, goofy: 1, h: 1.8, skin: '#e8b48c', hair: { style: 'long', color: '#d9572f' }, top: { kind: 'long', c: '#35a89a', tuck: false }, bottom: { kind: 'shorts', c: '#2f2a45', len: 0.2 }, socks: { c: '#fff6e0', h: 0.6 }, shoes: { c: '#e84a5f', sole: '#fff6e0' }, build: { leg: 0.92, arm: 0.92 }, hat: 'beanie', hatC: '#ffc531' },
   { id: 'mori', n: 'Mori', need: 3, line: 'Plans every line on graph paper, then lands it.', stats: { speed: 0.97, pop: 0.97, spin: 1, bal: 1.14 }, sig: 2, h: 1.72, skin: '#f0c49c', hair: { style: 'short', color: '#23223a' }, top: { kind: 'long', c: '#fff6e0', sleeve: '#3b3a93' }, bottom: { kind: 'pants', c: '#2f7f78' }, shoes: { c: '#23223a', sole: '#fff6e0' }, hat: 'glasses' },
-  { id: 'tula', n: 'Tula', need: 6, line: 'If there is a taller ramp, that is where she is.', stats: { speed: 1, pop: 1.08, spin: 1.03, bal: 0.92 }, sig: 0, h: 1.76, skin: '#c98d62', hair: { style: 'pony', color: '#5a2a5c' }, top: { kind: 'tank', c: '#e0479c' }, bottom: { kind: 'pants', c: '#4f8a5c' }, shoes: { c: '#ffc531', sole: '#23223a' }, build: { shoulder: 0.92, chest: 0.9, waist: 0.9, hip: 1.03 }, hat: 'helmet', hatC: '#35c7b8' },
-  { id: 'bo', n: 'Bo', need: 10, line: 'Built like a wardrobe, balances like a cat.', stats: { speed: 0.95, pop: 0.98, spin: 0.92, bal: 1.24 }, sig: 3, h: 1.88, skin: '#6f4530', hair: { style: 'buzz', color: '#23223a' }, face: { beard: 0.9 }, top: { kind: 'tee', c: '#e8653a' }, bottom: { kind: 'shorts', c: '#3f6fb8', len: 0.21 }, socks: { c: '#ffc531', h: 0.5 }, shoes: { c: '#fff6e0', sole: '#3f6fb8' }, build: { shoulder: 1.16, chest: 1.2, waist: 1.26, hip: 1.12, arm: 1.16, leg: 1.12 } },
+  { id: 'tula', n: 'Tula', need: 6, line: 'If there is a taller ramp, that is where she is.', stats: { speed: 1, pop: 1.08, spin: 1.03, bal: 0.92 }, sig: 0, h: 1.76, skin: '#c98d62', hair: { style: 'pony', color: '#5a2a5c' }, top: { kind: 'tank', c: '#e0479c', tuck: false }, bottom: { kind: 'pants', c: '#4f8a5c' }, shoes: { c: '#ffc531', sole: '#23223a' }, build: { shoulder: 0.92, chest: 0.9, waist: 0.9, hip: 1.03 }, hat: 'helmet', hatC: '#35c7b8' },
+  { id: 'bo', n: 'Bo', need: 10, line: 'Built like a wardrobe, balances like a cat.', stats: { speed: 0.95, pop: 0.98, spin: 0.92, bal: 1.24 }, sig: 3, h: 1.88, skin: '#6f4530', hair: { style: 'buzz', color: '#23223a' }, face: { beard: 0.9 }, top: { kind: 'tee', c: '#e8653a', tuck: false }, bottom: { kind: 'shorts', c: '#3f6fb8', len: 0.21 }, socks: { c: '#ffc531', h: 0.5 }, shoes: { c: '#fff6e0', sole: '#3f6fb8' }, build: { shoulder: 1.16, chest: 1.2, waist: 1.26, hip: 1.12, arm: 1.16, leg: 1.12 } },
   { id: 'pip', n: 'Pip', need: 14, line: 'Smallest in the club. Spins until the rest of us feel sick.', stats: { speed: 0.98, pop: 1.02, spin: 1.2, bal: 0.96 }, sig: 1, h: 1.5, skin: '#f2cfae', hair: { style: 'bun', color: '#e8a33a' }, top: { kind: 'long', c: '#7a6fd0' }, bottom: { kind: 'pants', c: '#23223a' }, shoes: { c: '#35c7b8', sole: '#fff6e0' }, build: { head: 1.14, shoulder: 0.9, foot: 1.08 }, hat: 'cap', hatC: '#e84a5f' },
-  { id: 'sol', n: 'Sol', need: 18, line: 'Has skated every ditch between here and the coast.', stats: { speed: 1.05, pop: 1.05, spin: 1.02, bal: 1 }, sig: 2, h: 1.82, skin: '#a86c46', hair: { style: 'locs', color: '#3a2430' }, top: { kind: 'tank', c: '#fff6e0' }, bottom: { kind: 'pants', c: '#d9572f' }, shoes: { c: '#23223a', sole: '#ffc531' }, hat: 'band', hatC: '#35c7b8' },
+  { id: 'sol', n: 'Sol', need: 18, line: 'Has skated every ditch between here and the coast.', stats: { speed: 1.05, pop: 1.05, spin: 1.02, bal: 1 }, sig: 2, h: 1.82, skin: '#a86c46', hair: { style: 'locs', color: '#3a2430' }, top: { kind: 'tank', c: '#fff6e0', tuck: false }, bottom: { kind: 'pants', c: '#d9572f' }, shoes: { c: '#23223a', sole: '#ffc531' }, hat: 'band', hatC: '#35c7b8' },
   { id: 'fern', n: 'Fern', need: 23, line: 'Fixes the ramps by day. Breaks them in at night.', stats: { speed: 1.02, pop: 1.03, spin: 1.05, bal: 1.08 }, sig: 3, h: 1.74, skin: '#e2a67e', hair: { style: 'side', color: '#4fb58a' }, top: { kind: 'tee', c: '#23223a', sleeve: '#23223a' }, bottom: { kind: 'pants', c: '#e0a04a' }, shoes: { c: '#e84a5f', sole: '#fff6e0' }, build: { shoulder: 0.95 } },
   { id: 'rivet', n: 'Rivet', need: 30, line: 'A vending machine with a dream and four wheels.', stats: { speed: 1.08, pop: 1.04, spin: 1, bal: 1.1 }, sig: 3, h: 1.8, skin: '#9fb4d0', hair: { style: 'bald' }, top: { kind: 'long', c: '#7f96b8', sleeve: '#9fb4d0' }, bottom: { kind: 'tights', c: '#5f7596' }, shoes: { c: '#e84a5f', sole: '#23223a' }, gloves: '#e84a5f', build: { shoulder: 1.1, waist: 0.8, foot: 1.15 }, hat: 'robot' },
   { id: 'gourd', n: 'Gourdon', need: 38, line: 'Turned up one October and nobody has asked.', stats: { speed: 1.06, pop: 1.1, spin: 1.1, bal: 1.06 }, sig: 1, h: 1.78, skin: '#6f9a4a', hair: { style: 'bald' }, top: { kind: 'long', c: '#5d3a6e' }, bottom: { kind: 'pants', c: '#23223a' }, shoes: { c: '#ffb02e', sole: '#23223a' }, gloves: '#6f9a4a', hat: 'pumpkin' }
@@ -260,7 +260,7 @@ function outline() { if (hullMat) return hullMat; const m = new T.MeshBasicMater
 const TWEAK = { Indy: [0.15, -0.75, -0.3], Melon: [0.1, 0.75, 0.35], Nosegrab: [-0.75, 0.35, 0.1], Tailgrab: [0.8, -0.3, -0.1], Mute: [-0.2, 1.15, 0.55], Stalefish: [0.1, -1.15, -0.6], Method: [0.35, 0.95, 0.95], Roastbeef: [0.35, -0.95, -0.95] };
 class Rider {
   constructor(S, look, detail) {
-    this.S = S; this.g = new T.Group(); this.tilt = new T.Group(); this.bodyG = new T.Group(); this.boardG = new T.Group(); this.g.add(this.tilt); this.tilt.add(this.bodyG, this.boardG); this.q = new T.Quaternion(); this.has = false; this.P = {}; this.k = {}; this.flail = 0; this.t = 0; this.lift = 0; this.crouch = 0.3; this.detail = detail == null ? 1 : detail; this.setLook(look); S.scene.add(this.g);
+    this.S = S; this.g = new T.Group(); this.tilt = new T.Group(); this.bodyG = new T.Group(); this.boardG = new T.Group(); this.g.add(this.tilt); this.tilt.add(this.bodyG, this.boardG); this.q = new T.Quaternion(); this.has = false; this.P = {}; this.k = {}; this.flail = 0; this.bq = new T.Quaternion(); this.t = 0; this.lift = 0; this.crouch = 0.3; this.detail = detail == null ? 1 : detail; this.setLook(look); S.scene.add(this.g);
   }
   setLook(l) {
     const c = CG.CREW[l.crew] || CG.CREW[0], f = CG.FITS[l.fit] || CG.FITS[0], key = [c.id, f.id, l.deck].join(); if (key === this.key) return; this.key = key; this.goofy = !!c.goofy; if (this.rig) { this.bodyG.remove(this.rig.g); this.rig.dispose(); this.boardG.clear(); }
@@ -288,6 +288,8 @@ class Rider {
     // the body: sideways on the board, front foot leading
     let th = 0.95 * c, kn = 1.75 * c, ln = 0.12 + 0.55 * c; P.ll = th + 0.1; P.rl = th + 0.1; P.lk = kn + 0.06; P.rk = kn + 0.06; P.lz = P.rz = 0.2 + 0.1 * c; P.ly = 0.25; P.ry = 0.1; P.sx = ln * 0.55; P.cx = ln * 0.45; P.hx = ln * 0.25; P.lf = P.rf = -0.02; const fw = this.sw ? -1 : 1; P.cy = 0.35 * fw; P.ny = 0.75 * fw; P.nx = -ln * 0.7; // chest and eyes to the front, whichever foot leads
     const wob = Math.sin(this.t * 2.2) * 0.06; P.lo = 0.55 + 0.35 * c + wob; P.ro = 0.6 + 0.35 * c - wob; P.la = 0.15; P.ra = 0.1; P.le = 0.5; P.re = 0.55; const steer = clamp((s.I && s.I.x) || 0, -1, 1); if (s.st === 'ground') { roll = -steer * 0.16 * Math.min(1, sp / 8) * -1; P.cy += steer * -0.2; }
+    // the feet are held to the deck except while a flip has the board, a handplant or a fall; `up` drops the hips to match
+    { const on = !bail && !s.flip && !(lip && (by || s.lip.d.n === 'Handplant')); k.st = on ? lerp(k.st == null ? 1 : k.st, 1, 1 - Math.exp(-dt * 22)) : bail ? 0 : (k.st || 0) * Math.exp(-dt * 30); P.up = -(0.015 + 0.08 * c) * k.st; }
     const pw = this.pushPose(s, P, dt, k);
     if (s.chgOn) { P.la = -0.9; P.ra = -1.0; P.lo = 0.95; P.ro = 0.95; P.le = P.re = 0.25; P.sx += 0.22; }
     if (air) { const snap = s.popped && s.air < 0.16; P.lo = snap ? 2.3 : 1.65; P.ro = snap ? 2.2 : 1.7; P.la = 0.2; P.le = 0.25; P.re = 0.25; P.sx *= 0.8; if (s.om) P.cy = 0.35 * fw + clamp(s.om * 0.07, -0.6, 0.6); if (s.flip) { P.ll += 0.55; P.rl += 0.55; P.lk += 0.45; P.rk += 0.45; P.lz += 0.18; P.rz += 0.18; } if (s.vertOn) { P.sx += 0.2; } }
@@ -307,8 +309,13 @@ class Rider {
     } else if (bd.parent !== this.tilt) this.tilt.add(bd);
     if (pw > 0.001 && !bail) { const m = this.sw ? 1 : -1, o = k.po * pw; this.bodyG.rotation.y = m * lerp(PI / 2, 0.16, o); this.bodyG.position.x = m * 0.06 * o; this.bodyG.position.z = 0.06 * o; }
     MK.pose(r, P, 1 - Math.exp(-dt * 20));
-    if (pw > 0.001 && !bail) this.pushLegs(s, pw);
+    if (k.st > 0.01 && !bail) this.stand(k.st, gr); if (pw > 0.001 && !bail) this.pushLegs(s, pw);
     if (hand && !bail) { this.g.updateMatrixWorld(true); const d = s.grab.d.n; _v.set(d === 'Nosegrab' ? 0 : d === 'Tailgrab' ? 0 : hand === 1 ? -BW : BW, 0.01, /Nose|Mute|Star/.test(d) ? BL * 0.8 : /Tail|Stale|Deck/.test(d) ? -BL * 0.8 : 0); if (this.sw) _v.multiplyScalar(-1); this.board.localToWorld(_v); MK.reach(r, hand === 1, _v, clamp(s.grab.t * 9, 0, 1), 0.6); }
+  }
+  // Both feet flat on the deck, over the bolts, however the board is tipped.
+  stand(w, turned) {
+    const m = this.sw ? 1 : -1, b = this.boardG, A = this.rig.J.ankle * this.rig.H; this.g.updateMatrixWorld(true); _e.set(b.rotation.x, turned ? b.rotation.y : 0, b.rotation.z, 'YXZ'); this.bq.setFromEuler(_e);
+    for (const e of [1, -1]) { _v.set(m * -0.05, 0.012 + A, e * 0.19).applyQuaternion(this.bq).add(b.position); this.leg(e > 0 ? !this.sw : !!this.sw, _v.x, _v.y, _v.z, m * 1.32, 0, w, this.bq); }
   }
   // The push (CC.pushing's 0 to 4). The front foot stays over the front bolts and turns to point the way you roll, hips and
   // shoulders open up, the front knee bends, and the back foot reaches forward, stands on the ground beside the board and is
@@ -332,21 +339,21 @@ class Rider {
   }
   pushLegs(s, w) {
     const F = this.feet, m = this.sw ? 1 : -1, r = this.rig; this.g.updateMatrixWorld(true);
-    this.leg(!this.sw, m * -0.005, RIDE + 0.012 + r.J.ankle * r.H, F.fz - 0.04, m * F.fy, 0, w); this.leg(!!this.sw, m * F.x, F.y, F.z, m * F.yaw, F.pit, w);
+    this.leg(!this.sw, m * lerp(-0.05, -0.005, this.k.po), RIDE + 0.012 + r.J.ankle * r.H, F.fz - 0.04, m * F.fy, 0, w); this.leg(!!this.sw, m * F.x, F.y, F.z, m * F.yaw, F.pit, w);
   }
   // Bend one leg so its ankle is at x y z in the board's own space, the foot turned by yaw with its heel up by pit.
-  leg(left, x, y, z, yaw, pit, w) {
+  leg(left, x, y, z, yaw, pit, w, bq) {
     const r = this.rig, B = r.B, th = left ? B.thL : B.thR, kn = left ? B.knL : B.knR, ft = left ? B.ftL : B.ftR, l1 = r.thigh, l2 = r.shin;
     _m.copy(B.hips.matrixWorld).invert().multiply(this.tilt.matrixWorld); _q.setFromRotationMatrix(_m); // board space to hip space
     const t = _t1.set(x, y, z).applyMatrix4(_m).sub(th.position), d = clamp(t.length(), 0.2, l1 + l2 - 0.002), e = PI - Math.acos(clamp((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2), -1, 1));
     const pole = _t2.set(Math.sin(yaw * 0.6), 0.25, Math.cos(yaw * 0.6)).applyQuaternion(_q); span(_m1, _x.set(0, -l1 - l2 * Math.cos(e), -l2 * Math.sin(e)), _y.set(0, 0, 1)); span(_m2, _x.copy(t), pole); _q1.setFromRotationMatrix(_m2.multiply(_m1.transpose()));
     th.quaternion.slerp(_q1, w); kn.rotation.x = lerp(kn.rotation.x, e, w); // and the foot, flat to the board or the ground whatever the shin does
-    _q2.setFromAxisAngle(_x.set(0, 1, 0), yaw); _q3.setFromAxisAngle(_x.set(1, 0, 0), pit); _q2.premultiply(_q).multiply(_q3); _q3.setFromAxisAngle(_x.set(1, 0, 0), kn.rotation.x); _q1.copy(th.quaternion).multiply(_q3).invert().multiply(_q2); ft.quaternion.slerp(_q1, w);
+    _q2.setFromAxisAngle(_x.set(0, 1, 0), yaw); _q3.setFromAxisAngle(_x.set(1, 0, 0), pit); if (bq) _q2.premultiply(bq); _q2.premultiply(_q).multiply(_q3); _q3.setFromAxisAngle(_x.set(1, 0, 0), kn.rotation.x); _q1.copy(th.quaternion).multiply(_q3).invert().multiply(_q2); ft.quaternion.slerp(_q1, w);
   }
 }
 CG.Rider = Rider;
 const _x = new T.Vector3(), _y = new T.Vector3(), _z = new T.Vector3(), _v = new T.Vector3(), _m = new T.Matrix4(), _q = new T.Quaternion();
-const _t1 = new T.Vector3(), _t2 = new T.Vector3(), _t3 = new T.Vector3(), _m1 = new T.Matrix4(), _m2 = new T.Matrix4(), _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _q3 = new T.Quaternion();
+const _e = new T.Euler(), _t1 = new T.Vector3(), _t2 = new T.Vector3(), _t3 = new T.Vector3(), _m1 = new T.Matrix4(), _m2 = new T.Matrix4(), _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _q3 = new T.Quaternion();
 const span = (m, a, b) => { a.normalize(); b.addScaledVector(a, -a.dot(b)).normalize(); return m.makeBasis(a, b, _t3.crossVectors(a, b)); };
 const lerpA = (a, b, k) => { a = a || 0; let d = (b - a) % TAU; if (d > PI) d -= TAU; if (d < -PI) d += TAU; return k >= 1 ? b : a + d * k; };
 
