@@ -231,7 +231,7 @@
     'Every key, and how to play on a phone or tablet.': 'Todas las teclas, y cómo jugar en un teléfono o una tableta.',
     'Leave for the Back Room.': 'Volver a The Back Room.',
     'Every wound heals a little less than the one before. Coming back in at a checkpoint puts you right.': 'Cada herida se cura un poco menos que la anterior. Volver desde un punto de control te deja como nuevo.',
-    'A red dot on the radar is a man who has just fired, or one your squad can see.': 'Un punto rojo en el radar es un hombre que acaba de disparar, o uno que tu escuadra ve.',
+    'Pale blue bands on both arms: one of yours. No bands: one of theirs.': 'Bandas celestes en los dos brazos: es de los tuyos. Sin bandas: es de los suyos.', 'A red dot on the radar is a man who has just fired, or one your squad can see.': 'Un punto rojo en el radar es un hombre que acaba de disparar, o uno que tu escuadra ve.',
     'A grenade gets men out from behind cover.': 'Una granada saca a los hombres de detrás de su cobertura.',
     'A charge needs a clear line: no wall between you and the target.': 'Una carga necesita la línea libre: ningún muro entre tú y el objetivo.',
     'Out of fire for a few seconds, your health starts to come back.': 'Unos segundos lejos del fuego y tu salud empieza a volver.',
