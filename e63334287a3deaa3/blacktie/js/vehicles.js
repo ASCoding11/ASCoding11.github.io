@@ -11,6 +11,12 @@
  * The body follows the ground under its four wheels (pitch and roll), falls when the ground drops away, and is moved
  * as two circles (front and rear axle) through RP.W so walls and kerbs turn it realistically. A parked or driven car
  * is also a box in RP.W (cover, bullets, people), moved through the broad-phase grid as it goes.
+ * Two cars that touch push each other: along the heading that is speed, across it a knock (v.kx, v.kz: metres a second
+ * that the tyres take off again) and a bit of a spin (v.kw). See knock().
+ * Damage: V.harm(v, amount, by, how). Under 45 % a car smokes, under 20 % it burns and pulls less; at nothing the engine
+ * is dead, and a few seconds later the tank goes up (V.blow; at once when it was a blast that finished it). Never while
+ * the player sits in it. V.roll throws a car over; V.fling sends it over the parapet and down the cliff.
+ * Halcyon's saloons, who sits in them and how those drive: pursuit.js.
  */
 (function () {
   'use strict';
@@ -19,10 +25,10 @@
   var CELL = 8;   // RP.W's broad-phase cell (world.js)
 
   V.TYPES = {
-    city:   { name: 'Lucciola', len: 3.45, wid: 1.56, h: 1.42, wheelR: 0.28, wb: 2.25, track: 1.32, top: 27, accel: 6.2, brake: 15, grip: 0.95, seat: [0.36, 0.56, -0.25], doorZ: -0.1, cols: ['#c8402f', '#e9e2cf', '#7fb2c4', '#e2b23a', '#3d6b4f'] },
-    spider: { name: 'Brezza Spider', len: 4.15, wid: 1.74, h: 1.16, wheelR: 0.32, wb: 2.45, track: 1.46, top: 46, accel: 10.5, brake: 19, grip: 1.2, open: true, seat: [0.38, 0.4, -0.62], doorZ: -0.4, cols: ['#8f1d22', '#1c2a3f', '#d9d4c6', '#1d1d1f'] },
-    berlina: { name: 'Halcyon saloon', len: 4.4, wid: 1.76, h: 1.44, wheelR: 0.31, wb: 2.7, track: 1.5, top: 40, accel: 8, brake: 17, grip: 1.05, seat: [0.38, 0.54, -0.2], doorZ: -0.1, cols: ['#15171a', '#1d2026'] },
-    boat:   { name: 'Marea launch', len: 6.4, wid: 2.1, h: 1.1, top: 19, accel: 5.5, brake: 5, grip: 0.6, water: true, seat: [0.4, 0.66, -0.62], doorZ: -0.6, cols: ['#6b4026'] }
+    city:   { name: 'Lucciola', len: 3.45, wid: 1.56, h: 1.42, wheelR: 0.28, wb: 2.25, track: 1.32, top: 27, accel: 6.2, brake: 15, grip: 0.95, mass: 0.75, seat: [0.36, 0.56, -0.25], doorZ: -0.1, cols: ['#c8402f', '#e9e2cf', '#7fb2c4', '#e2b23a', '#3d6b4f'] },
+    spider: { name: 'Brezza Spider', len: 4.15, wid: 1.74, h: 1.16, wheelR: 0.32, wb: 2.45, track: 1.46, top: 46, accel: 10.5, brake: 19, grip: 1.2, mass: 1, open: true, seat: [0.38, 0.4, -0.62], doorZ: -0.4, cols: ['#8f1d22', '#1c2a3f', '#d9d4c6', '#1d1d1f'] },
+    berlina: { name: 'Halcyon saloon', len: 4.4, wid: 1.76, h: 1.44, wheelR: 0.31, wb: 2.7, track: 1.5, top: 40, accel: 8, brake: 17, grip: 1.05, mass: 1.25, seat: [0.38, 0.54, -0.2], doorZ: -0.1, cols: ['#15171a', '#1d2026'] },
+    boat:   { name: 'Marea launch', len: 6.4, wid: 2.1, h: 1.1, top: 19, accel: 5.5, brake: 5, grip: 0.6, mass: 1.6, water: true, seat: [0.4, 0.66, -0.62], doorZ: -0.6, cols: ['#6b4026'] }
   };
 
   // ------------------------------------------------------------------ models (their shapes: cars.js, craft.js)
@@ -60,14 +66,14 @@
     hex = hex || ty.cols[Math.floor(Math.random() * ty.cols.length)];
     var g = modelCopy(type, hex);
     var y = ty.water ? W.water : W.ground(x, z, (yNear == null ? (W.terrainH ? W.terrainH(x, z) : 0) : yNear) + 1.2).y;   // on the street, not on a roof above it
-    var v = { type: type, ty: ty, g: g, pos: new T.Vector3(x, y, z), yaw: yaw || 0, v: 0, slip: 0, steer: 0, vy: 0, pitch: 0, roll: 0, air: false, driver: null, hp: 100, spinA: 0, bobT: Math.random() * 6 };
+    var v = { type: type, ty: ty, g: g, pos: new T.Vector3(x, y, z), yaw: yaw || 0, v: 0, slip: 0, steer: 0, vy: 0, pitch: 0, roll: 0, air: false, driver: null, hp: 100, spinA: 0, bobT: Math.random() * 6, kx: 0, kz: 0, kw: 0 };
     g.position.copy(v.pos); g.rotation.set(0, v.yaw, 0, 'YXZ');
     RP.R.scene.add(g);
     v.box = W.addBox({ x: x, z: z, y0: y - (ty.water ? 0.5 : 0), y1: y + ty.h, hx: ty.wid / 2, hz: ty.len / 2, yaw: v.yaw, mat: 'car', cover: !ty.water, kind: 'car', dyn: true });
     v.box._cells = cellsOf(v.box); v.box.veh = v;
     // bullets on the bodywork: sparks, damage; a finished car smokes and its engine dies
     v.box.onHit = function (hit, dir, def) {
-      if (v.dead) return; v.hp -= (def && def.dmg || 10) * (v.ai ? 0.55 : 0.22); if (v.hp <= 0) kill(v);
+      if (v.dead) return; harm(v, (def && def.dmg || 10) * (v.ai && !v.driver ? 0.55 : 0.22), v.driver ? null : RP.G.player);
       if (v.traffic && RP.Traffic) RP.Traffic.hit(v, v.pos.clone().addScaledVector(dir || _a.set(0, 0, 1), -10));
       // through the glass (or over the side of an open car or the launch): the driver is hit too
       var belt = v.ty.water ? 0.5 : v.ty.open ? 0.72 : 0.88;
@@ -75,73 +81,114 @@
         v.driver.takeDamage((def && def.dmg || 10) * 0.6, { dir: dir, bullet: true, weapon: def, point: new T.Vector3(hit.x, hit.y, hit.z) });
       }
     };
-    V.list.push(v); return v;
+    v.full = v.hp; V.list.push(v); return v;
   };
-  function kill(v) {
-    v.dead = true; v.hp = 0;
+  // ------------------------------------------------------------------ damage, and how a car ends
+  // by: whose doing it was (the player, or null); how: 'blast' for an explosion
+  function harm(v, amt, by, how) {
+    if (v.dead || !(amt > 0)) return; v.hp -= amt; if (by) v.by = by;
+    if (v.hp <= 0) kill(v, how);
+  }
+  function kill(v, how) {
+    if (v.dead) return; v.dead = true; v.hp = 0;
     if (v.driver) RP.emit('callout', RP.t('The {v} is finished', { v: RP.t(v.ty.name) }));
-    if (v.ai && !v.ai.out) bailOut(v);
+    if (!v.ty.water) v.fuse = how === 'blast' ? 0.12 : v.crew ? 1.3 + Math.random() * 1.3 : 5 + Math.random() * 3;
+    if (v.crew) RP.Pursuit.lost(v, how);
   }
-  // the crew of a wrecked or cornered Halcyon car get out and fight on foot
-  function bailOut(v) {
-    v.ai.out = true;
-    var c = Math.cos(v.yaw), s = Math.sin(v.yaw);
-    [1, -1].forEach(function (sd, i) {
-      var x = v.pos.x + sd * (v.ty.wid / 2 + 0.7) * c, z = v.pos.z - sd * (v.ty.wid / 2 + 0.7) * s;
-      var g = RP.AI.spawnGuard(i ? 'sentry' : 'enforcer', { x: x, z: z, y: v.pos.y, yaw: v.yaw });
-      if (g && RP.AI.alertGuard) RP.AI.alertGuard(g, RP.G.player.pos, false);
-    });
-  }
-  // ---- pursuit: Halcyon cars follow the driving line after the player, close in, and a passenger fires bursts
-  V.chaser = function (behind) {
-    var line = RP.map && RP.map.driveLine, p = RP.G.player; if (!line || !p) return null;
-    var pi = nearestIdx(line, p.pos.x, p.pos.z, 0, line.length - 1), i = pi, d = 0;
-    while (i > 0 && d < behind) { d += Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]); i--; }
-    var a = line[i], b = line[Math.min(line.length - 1, i + 1)];
-    var v = V.spawn('berlina', a[0], a[1], Math.atan2(b[0] - a[0], b[1] - a[1]), null, a[2]);
-    v.ai = { team: 'guard', alive: true, pos: v.pos, idx: i, gunT: 2 + Math.random() * 2, burst: 0, stuck: 0 }; v.hp = 160; v.v = 14;
-    return v;
+  V.harm = harm; V.kill = kill;
+  // the tank goes up. A burnt-out shell is left, still good for cover
+  V.blow = function (v) {
+    if (v.burnt || v.ty.water) return; v.dead = v.burnt = true; v.hp = 0; v.fuse = null;
+    var p = v.driver, at = new T.Vector3(v.pos.x, v.pos.y + 0.7, v.pos.z), s = Math.random() < 0.5 ? 1 : -1, c = Math.cos(v.yaw) * s, d = -Math.sin(v.yaw) * s;
+    if (p) { V.exit(p, false); if (p.vehicle) { p.vehicle = null; v.driver = null; } if (p.alive) RP.Player.tumble(p, new T.Vector3(c * 4, 4, d * 4)); }
+    if (v.crew) RP.Pursuit.burnt(v);
+    v.box.off = true; RP.Combat.explode(at, 5.5, 105, v.by || null, v); v.box.off = !!v.fly;
+    char(v); if (!v.fly) { v.vy = 4.4; v.air = true; v.pos.y += 0.27; v.kx += (Math.random() - 0.5) * 2.4; v.kz += (Math.random() - 0.5) * 2.4; v.kw += s * 0.9; }
+    v.ash = 26;
   };
-  function nearestIdx(line, x, z, i0, i1) { var best = i0, bd = 1e9; for (var i = i0; i <= i1; i++) { var d = (line[i][0] - x) * (line[i][0] - x) + (line[i][1] - z) * (line[i][1] - z); if (d < bd) { bd = d; best = i; } } return best; }
-  var CGUN = { name: 'Car gun', dmg: 8, range: [40, 110], minFrac: 0.5, snd: 'smg', cat: 'smg' };
-  function stepAI(v, dt) {
-    var a = v.ai, p = RP.G.player, line = RP.map.driveLine;
-    if (v.dead || a.out || !p || !p.alive) { drive(v, dt, 0, 0, true); return; }
-    a.idx = nearestIdx(line, v.pos.x, v.pos.z, Math.max(0, a.idx - 2), Math.min(line.length - 1, a.idx + 4));
-    var pIdx = nearestIdx(line, p.pos.x, p.pos.z, 0, line.length - 1), dP = Math.hypot(p.pos.x - v.pos.x, p.pos.z - v.pos.z);
-    var onFoot = !p.vehicle, tx, tz, want;
-    if (dP < 16 && Math.abs(p.pos.y - v.pos.y) < 4) { tx = p.pos.x; tz = p.pos.z; want = onFoot ? 0 : Math.abs(p.vehicle.v) + 3; }      // close: go for the player
-    else {
-      // steer for a point about 16 m further along the line (by distance: the line's points are 10-26 m apart, and
-      // two points ahead cut every bend onto the hillside)
-      var ahead = pIdx >= a.idx, st2 = ahead ? 1 : -1, ti = a.idx, acc = 0;
-      while (ti + st2 >= 0 && ti + st2 < line.length && acc < 16) { acc += Math.hypot(line[ti + st2][0] - line[ti][0], line[ti + st2][1] - line[ti][1]); ti += st2; }
-      tx = line[ti][0]; tz = line[ti][1];
-      want = M.clamp((p.vehicle ? Math.abs(p.vehicle.v) : 4) + (dP - 14) * 0.3, 7, v.ty.top * 0.92);
-      if (!ahead) { want = 9; }
-    }
-    // the player on foot nearby: pull up and get out
-    if (onFoot && dP < 26) { drive(v, dt, 0, 0, true); if (Math.abs(v.v) < 1.5) bailOut(v); return; }
-    var err = M.wrap(Math.atan2(tx - v.pos.x, tz - v.pos.z) - v.yaw);
-    if (Math.abs(err) > 2.2) { drive(v, dt, -0.7, -Math.sign(err), false); }     // facing the wrong way: back round
-    else { want *= M.clamp(1.25 - Math.abs(err) * 0.9, 0.35, 1); drive(v, dt, v.v < want ? 1 : (v.v > want + 3 ? -0.6 : 0), M.clamp(err * 2.2, -1, 1), false); }
-    hitPeople(v);
-    // stuck against something: reverse out
-    a.stuck = Math.abs(v.v) < 0.6 ? a.stuck + dt : 0; if (a.stuck > 2.5) { v.v = -5; a.stuck = 0; }
-    // the passenger's gun
-    a.gunT -= dt;
-    if (a.burst > 0) {
-      a.shotT -= dt;
-      if (a.shotT <= 0) {
-        a.shotT = 0.09; a.burst--;
-        _a.set(v.pos.x, v.pos.y + 1.15, v.pos.z); _b.set(p.pos.x, p.pos.y + 1.0, p.pos.z).sub(_a).normalize();
-        v.box.off = true; RP.Combat.fire(a, _a.clone().addScaledVector(_b, 1.2), _b.clone(), CGUN, { spread: 3.2 + Math.abs(v.v) * 0.12 + (p.vehicle ? Math.abs(p.vehicle.v) * 0.1 : 0), dmgMul: 0.6 }); v.box.off = false;
-        RP.FX.muzzle(_a.clone().addScaledVector(_b, 1.2), _b, false); RP.Audio.shot('smg', _a.clone(), { by: v });
-        if (a.burst === 0) a.gunT = 1.7 + Math.random() * 1.7;
-      }
-    } else if (a.gunT <= 0 && dP < 75 && W.los(v.pos.x, v.pos.y + 1.2, v.pos.z, p.pos.x, p.pos.y + 1.1, p.pos.z)) { a.burst = 4 + Math.floor(Math.random() * 4); a.shotT = 0; }
-    if (v.hit > 3) RP.Audio.crash(v.pos, v.hit * 0.11); if (v.hit > 8) { v.hp -= v.hit * 2; if (v.hp <= 0) kill(v); } v.hit = 0;
+  // no paint left and no glass: everything the same burnt black (one material, shared by every wreck)
+  var _burnt = null;
+  function char(v) {
+    if (!_burnt) { _burnt = new T.MeshStandardMaterial({ color: RP.col('#1b1613'), roughness: 0.95, metalness: 0.1, side: T.DoubleSide }); _burnt.name = 'burnt'; }
+    var u = v.g.userData; if (u.glass) v.g.remove(u.glass);
+    v.g.traverse(function (o) { if (o.isMesh && o !== u.shade) o.material = _burnt; });
+    u.tail = null;   // (no lamps to switch any more)
   }
+  // thrown over: the body goes round its long axis (dir 1: to its left) n half turns, sliding on as it goes, and stays as it lands
+  V.roll = function (v, dir, n) { if (v.flip || v.fly || v.ty.water) return; v.flip = { dir: dir, n: n, t: 0, T: 0.4 + n * 0.34, a: 0, up: 0 }; v.slip = 0; };
+  function stepFlip(v, dt) {
+    var f = v.flip; if (f.t >= f.T) return; f.t = Math.min(f.T, f.t + dt); var u = f.t / f.T, was = Math.floor(f.a / Math.PI + 0.5);
+    f.a = Math.PI * f.n * (1 - (1 - u) * (1 - u)); f.up = Math.abs(Math.sin(Math.PI * f.n * u)) * 0.35 * (1 - u);
+    if (Math.floor(f.a / Math.PI + 0.5) !== was) bang(v, 1.1);
+  }
+  function bang(v, k) {
+    var x = v.pos.x, y = v.pos.y, z = v.pos.z; RP.Audio.crash(v.pos, k); RP.FX.sparks(x, y + 0.25, z, 0, 0.8, 0, 16);
+    if (!v.burnt) RP.FX.glassBurst(x, y + 0.8, z, 0, 0); RP.FX.dust(x, y + 0.3, z, 0, 1, 0, '#a89e8d', 7, 0.9, 3);
+  }
+  // a car lying over is drawn turned about the middle of its body, not about the road under it (after its place and turn are set)
+  V.lay = function (v) {
+    var f = v.flip; if (!f) return; var a = f.a * f.dir, g = v.g, h = v.ty.h * 0.5, y = Math.abs(Math.cos(a)) * h + Math.abs(Math.sin(a)) * v.ty.wid * 0.5 + f.up, c = Math.cos(g.rotation.y), s = Math.sin(g.rotation.y), q = Math.sin(a) * h;
+    g.position.x += q * c; g.position.z -= q * s; g.position.y += y - Math.cos(a) * h; g.rotation.z += a;
+  };
+  // over the parapet and down the cliff, turning over as it falls: it goes up in flames on the rocks, or into the sea
+  V.fling = function (v, x, y, z) {
+    if (v.fly || v.ty.water) return; v.dead = true; v.hp = 0; v.fuse = null; v.box.off = true; v.kx = v.kz = v.kw = 0; if (v.crew) RP.Pursuit.lost(v, 'edge');
+    var side = x * Math.cos(v.yaw) - z * Math.sin(v.yaw), on = x * Math.sin(v.yaw) + z * Math.cos(v.yaw);   // (it trips over the wall: it turns the way it is going)
+    v.fly = { x: x, y: y, z: z, wx: M.clamp(on * 0.16, -2.2, 2.2), wz: M.clamp(-side * 0.5, -3.6, 3.6), n: 0, wet: 0 }; bang(v, 1.3); RP.FX.chunks(v.pos.x, v.pos.y + 0.7, v.pos.z, 0, 1, 0, '#b8ab94', 16);
+  };
+  function stepFly(v, dt) {
+    var f = v.fly, P = v.pos, g;
+    if (f.wet) { f.wet += dt; f.x *= 0.97; f.z *= 0.97; P.x += f.x * dt; P.z += f.z * dt; P.y -= Math.min(1.1, 0.25 + f.wet * 0.3) * dt; v.pitch = M.damp(v.pitch, 0.7, 0.8, dt); if (f.wet > 7) { v.gone = true; v.g.visible = false; } return; }   // it floats a moment, then sinks by the nose
+    f.y -= 12 * dt; P.x += f.x * dt; P.y += f.y * dt; P.z += f.z * dt; v.pitch += f.wx * dt; v.roll += f.wz * dt; v.yaw += (f.wy || 0) * dt;
+    g = W.ground(P.x, P.z, P.y + 2, 0.5, _g).y;
+    if (g < W.water - 0.6 && P.y < W.water + 0.1) { RP.FX.splash(P.x, W.water, P.z, 4.5); RP.Audio.splash(P, 1.6); f.x *= 0.3; f.z *= 0.3; f.wet = 0.01; P.y = W.water; return; }
+    if (g >= W.water - 0.6 && P.y < g + 0.5) {
+      P.y = g + 0.5; f.n++; bang(v, 1.4); if (!v.burnt) V.blow(v);
+      var n = W.terrainN(P.x, P.z, _a), vn = f.x * n.x + f.y * n.y + f.z * n.z; if (vn < 0) { f.x -= 1.35 * vn * n.x; f.y -= 1.35 * vn * n.y; f.z -= 1.35 * vn * n.z; } f.x *= 0.72; f.y *= 0.72; f.z *= 0.72;
+      if (f.n > 7 || (f.n > 2 && f.x * f.x + f.y * f.y + f.z * f.z < 6)) { v.fly = null; v.gone = true; v.pos.y -= 0.2; }
+    }
+  }
+  // an explosion: hurt by how near it was (from the bodywork, not the middle), pushed away from it, lifted when it was close
+  V.blast = function (pos, radius, dmg, owner, but) {
+    V.list.slice().forEach(function (v) {
+      if (v === but || v.gone || v.fly) return;
+      var dx = v.pos.x - pos.x, dz = v.pos.z - pos.z, c = Math.cos(v.yaw), s = Math.sin(v.yaw), ax = Math.max(0, Math.abs(dx * c - dz * s) - v.ty.wid / 2), az = Math.max(0, Math.abs(dx * s + dz * c) - v.ty.len / 2), ay = Math.max(0, pos.y - v.pos.y - v.ty.h, v.pos.y - pos.y);
+      var d = Math.sqrt(ax * ax + ay * ay + az * az); if (d >= radius) return;
+      var off = v.box.off; v.box.off = true; var clear = W.los(pos.x, pos.y + 0.4, pos.z, v.pos.x, v.pos.y + 0.9, v.pos.z); v.box.off = off; if (!clear) return;
+      var l = Math.hypot(dx, dz) || 1, k = Math.min(1, 1.5 * (1 - d / radius)) * (v.ty.water ? 0.5 : 1), his = owner && owner.team === 'player';
+      shove(v, dx / l * k * 5, dz / l * k * 5, 0); v.kw += (Math.random() - 0.5) * 2 * k;
+      if (k > 0.55 && !v.ty.water && !v.driver) { v.vy = 3.6 * k; v.air = true; v.pos.y += 0.27; }
+      harm(v, dmg * k * (v.driver ? v.driver === owner ? 0.3 : 0.42 : 1.35), his ? owner : null, 'blast');
+      if (v.traffic && RP.Traffic) RP.Traffic.hit(v, pos);
+    });
+  };
+  // a push in metres a second: along the car it changes its speed, across it sends it sideways. at: 1 at the front axle, -1 at the rear one
+  function shove(v, x, z, at) {
+    var h = v.yaw - v.slip, s = Math.sin(h), c = Math.cos(h), f = x * s + z * c, lx = x - f * s, lz = z - f * c;
+    v.v += f; v.kx += lx; v.kz += lz; v.kw = M.clamp(v.kw + (lx * Math.cos(v.yaw) - lz * Math.sin(v.yaw)) * at * 0.15, -2.6, 2.6);
+  }
+  V.shove = shove;
+  // Two cars touching: n points from the other one (o) to this one (v), at: the axle of v that met it. They part, each with its
+  // share of the push; the player's car counts for more than it weighs against Halcyon's. Returns how fast they met (m/s)
+  function weight(v, o) { return (v.ty.mass || 1) * (o.ai && v.driver && v.driver === RP.G.player ? 1.7 : 1) * (v.dead ? 0.8 : 1); }
+  function knock(v, o, nx, nz, at) {
+    var hv = v.yaw - v.slip, ho = o.yaw - o.slip, rx = Math.sin(hv) * v.v + v.kx - Math.sin(ho) * o.v - o.kx, rz = Math.cos(hv) * v.v + v.kz - Math.cos(ho) * o.v - o.kz, rel = -(rx * nx + rz * nz);
+    var pl = RP.G.player, mine = v.driver && v.driver === pl ? v : o.driver && o.driver === pl ? o : null, foe = mine === v ? o : v, x = (v.pos.x + o.pos.x) / 2, y = (v.pos.y + o.pos.y) / 2 + 0.5, z = (v.pos.z + o.pos.z) / 2;
+    // side against side: metal on metal for as long as they rub
+    var slide = Math.abs(rx * nz - rz * nx); if (slide > 3 || rel > 2) { v.rub = 0.14; if (Math.random() < 0.3) RP.FX.sparks(x, y, z, nx * 0.3, 0.3, nz * 0.3, 3); }
+    if (!(rel > 0.05)) return 0;
+    var ma = weight(v, o), mb = weight(o, v), j = 1.3 * rel / (1 / ma + 1 / mb), f = (x - o.pos.x) * Math.sin(o.yaw) + (z - o.pos.z) * Math.cos(o.yaw);
+    shove(v, nx * j / ma, nz * j / ma, at); shove(o, -nx * j / mb, -nz * j / mb, M.clamp(f / (o.ty.wb || 2.5) * 2, -1, 1));
+    if (rel < 1.5) return rel;
+    if (mine) mine.hit = Math.max(mine.hit || 0, rel); else if (rel > 3) RP.Audio.crash(v.pos, rel * 0.11);
+    if (rel > 3) RP.FX.sparks(x, y, z, 0, 0.6, 0, Math.min(18, 4 + rel));
+    [v, o].forEach(function (q) { harm(q, Math.max(0, rel - 3) * (q === mine ? 0.4 : q.ai && mine ? 2.2 : 0.7), mine && q !== mine ? pl : null); });
+    if (mine && foe.crew) RP.Pursuit.rammed(foe, mine, rel, nx, nz);
+    if (o.traffic && RP.Traffic) RP.Traffic.hit(o, v.pos.clone(), true); if (v.traffic && RP.Traffic && rel > 6) RP.Traffic.hit(v, o.pos.clone(), true);
+    return rel;
+  }
+  // a Halcyon saloon with its crew, that many metres behind the player on the road
+  V.chaser = function (behind) { return RP.Pursuit.send(behind); };
   // take one vehicle out of the world (traffic leaving)
   V.remove = function (v) {
     if (v.g.parent) v.g.parent.remove(v.g); v.box.off = true;
@@ -150,7 +197,7 @@
   };
   V.clear = function () {
     V.list.forEach(function (v) { if (v.g.parent) v.g.parent.remove(v.g); v.box.off = true; });
-    V.list = []; _one = null; RP.Sea.calm();
+    V.list = []; _one = null; RP.Sea.calm(); RP.Pursuit.clear();
   };
   function cellsOf(b) {
     var out = [], gx0 = Math.floor((b.x - b.r) / CELL), gx1 = Math.floor((b.x + b.r) / CELL), gz0 = Math.floor((b.z - b.r) / CELL), gz1 = Math.floor((b.z + b.r) / CELL);
@@ -174,7 +221,7 @@
   V.near = function (p) {
     var best = null, bd = 2.3;
     V.list.forEach(function (v) {
-      if (v.driver || v.dead || (v.ai && !v.ai.out) || (v.traffic && Math.abs(v.v) > 3)) return;
+      if (v.driver || v.dead || v.crew || (v.traffic && Math.abs(v.v) > 3)) return;
       var d = Math.min(doorPoint(v, _dp).distanceTo(p.pos), Math.hypot(v.pos.x - p.pos.x, v.pos.z - p.pos.z) - v.ty.wid / 2);
       if (Math.abs(v.pos.y - p.pos.y) < (v.ty.water ? 2.6 : 1.8) && d < bd) { bd = d; best = v; }   // (a launch rides 1.7 m under a quay and bobs)
     });
@@ -186,7 +233,7 @@
     if (p.state !== 'move' || v.driver || p.st < 0.3) return false;   // (not on the frame you got out)
     var cold = !v.traffic && !v.ai;
     if (v.traffic && RP.Traffic) RP.Traffic.eject(v, p.pos);           // the driver is pulled out and runs
-    v.driver = p; p.vehicle = v; RP.Player.setState(p, 'drive');
+    v.driver = p; v.had = true; p.vehicle = v; RP.Player.setState(p, 'drive');
     v.box.see = true;   // sight passes through the glass to the driver (bullets still hit the bodywork; see onHit)
     p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = false; p.sprinting = false; RP.Player.dropThrow(p);
     if (!V.fits(p.cur) || p.cur === 'fists') {
@@ -233,27 +280,29 @@
     if ((W.ground(at.x, at.z, yRef, 0.5).y - y0) / run > 0.9) { at.x -= gx * 0.12; at.z -= gz * 0.12; if ((W.ground(at.x, at.z, yRef, 0.5).y - y0) / run > 0.9) { at.x = x0 - gx * 0.02; at.z = z0 - gz * 0.02; } }
     return into / run;
   }
-  function drive(v, dt, thr, st, hb) {
-    var ty = v.ty, top = ty.top;
-    if (v.dead) { thr = 0; hb = true; }
+  // help: what a pursuer gets on top of its own { accel, grip, brake } (times; see pursuit.js)
+  function drive(v, dt, thr, st, hb, help) {
+    var ty = v.ty, top = ty.top * (help && help.top || 1), acc = ty.accel * (help && help.accel || 1), brk = ty.brake * (help && help.brake || 1);
+    if (v.dead) { thr = 0; hb = true; } else if (v.hp < v.full * 0.2) acc *= 0.72;   // (burning, it pulls less)
+    var over_ = v.flip ? 0.25 : 1;   // (on its side or roof no tyre bites)
     // throttle, brake, reverse
-    if (thr > 0.05) { if (v.v < -0.5) v.v += ty.brake * dt; else v.v += ty.accel * thr * (1 - M.clamp(v.v / top, 0, 1) * 0.92) * dt; }
-    else if (thr < -0.05) { if (v.v > 0.6) v.v -= ty.brake * -thr * dt; else v.v = Math.max(-top * 0.28, v.v + ty.accel * 0.7 * thr * dt); }
-    var drag = (ty.water ? 0.9 : 0.35) + 0.0022 * v.v * v.v + (hb ? 7 : 0);
+    if (thr > 0.05) { if (v.v < -0.5) v.v += brk * dt; else v.v += acc * thr * (1 - M.clamp(v.v / top, 0, 1) * 0.92) * dt; }
+    else if (thr < -0.05) { if (v.v > 0.6) v.v -= brk * -thr * dt; else v.v = Math.max(-top * 0.28, v.v + acc * 0.7 * thr * dt); }
+    var drag = v.air && !ty.water ? 0.2 : (ty.water ? 0.9 : 0.35) + 0.0022 * v.v * v.v + (hb ? v.flip ? 5 : 7 : 0);
     v.v -= Math.sign(v.v) * Math.min(Math.abs(v.v), drag * dt);
     if (v.air) thr = 0;
     // steering: less lock at speed; slip opens past the grip limit or on the handbrake
     var sp = Math.abs(v.v), lock = M.lerp(0.62, 0.11, M.clamp(sp / top, 0, 1));
     v.steer = M.damp(v.steer, st * lock, ty.water ? 3 : 9, dt);
-    var wb = ty.wb || ty.len * 0.5, yawRate = v.air ? 0 : v.v / wb * Math.tan(v.steer) * (ty.water ? M.clamp(sp / 4, 0, 1) : 1);
-    var latA = Math.abs(v.v * yawRate), limit = 9.5 * ty.grip * (hb ? 0.45 : 1);
+    var wb = ty.wb || ty.len * 0.5, yawRate = v.air ? 0 : v.v / wb * Math.tan(v.steer) * (ty.water ? M.clamp(sp / 4, 0, 1) : 1) * over_;
+    var latA = Math.abs(v.v * yawRate), limit = 9.5 * ty.grip * (help && help.grip || 1) * (hb ? 0.45 : 1);
     var over = Math.max(0, latA - limit) / limit;
     var slipT = (over > 0 || hb && sp > 4 ? Math.sign(yawRate) * Math.min(0.6, 0.18 + over * 0.6) : 0) * (ty.water ? 1.6 : 1);
     v.slip = M.damp(v.slip, slipT, slipT ? 3.5 : 5, dt);
     if (hb && sp > 4) yawRate *= 1.35;
     if (Math.abs(v.slip) > 0.05) v.v -= Math.sign(v.v) * Math.abs(v.slip) * 9 * dt;
-    v.yaw += yawRate * dt;
-    v.screech = Math.abs(v.slip) > 0.14 && sp > 6 && !ty.water;
+    v.yaw += (yawRate + v.kw) * dt;
+    v.screech = (Math.abs(v.slip) > 0.14 || v.kx * v.kx + v.kz * v.kz > 6) && sp > 6 && !ty.water && !v.flip;
     // the sea has no wall round it: out at the map's edge a current turns the bow for home and carries the boat back
     var ed = ty.water ? W.edge(v.pos.x, v.pos.z, 30, _edge) : null, ek = ed ? ed.k : 0;
     if (ek > 0) {
@@ -263,10 +312,15 @@
       if (v.driver && v.driver === RP.G.player && outw > 0) RP.Player.edge(v.driver, 'The current turns you back');
     }
     // move as two circles (front and rear axle) so walls and kerbs turn the body
-    var head = v.yaw - v.slip, dx = (Math.sin(head) * v.v + (ek ? ed.x * ek * 6 : 0)) * dt, dz = (Math.cos(head) * v.v + (ek ? ed.z * ek * 6 : 0)) * dt, half = (ty.wb || ty.len * 0.6) / 2, rad = ty.wid / 2 + 0.05;
+    var head = v.yaw - v.slip, dx = (Math.sin(head) * v.v + v.kx + (ek ? ed.x * ek * 6 : 0)) * dt, dz = (Math.cos(head) * v.v + v.kz + (ek ? ed.z * ek * 6 : 0)) * dt, half = (ty.wb || ty.len * 0.6) / 2, rad = ty.wid / 2 + 0.05;
     _f.set(v.pos.x + Math.sin(v.yaw) * half, v.pos.y, v.pos.z + Math.cos(v.yaw) * half); _r.set(v.pos.x - Math.sin(v.yaw) * half, v.pos.y, v.pos.z - Math.cos(v.yaw) * half);
     var fx = _f.x + dx, fz = _f.z + dz, rx = _r.x + dx, rz = _r.z + dz;
-    v.box.off = true; _w.x = _w.z = 0;
+    // what a knock left it with: the tyres take the sideways part off in about a third of a second (not in the air)
+    if (v.kx || v.kz || v.kw) {
+      if (!v.air) { var kd = Math.exp(-(ty.water ? 1.2 : v.flip ? 0.9 : 3.2) * dt); v.kx *= kd; v.kz *= kd; } v.kw *= Math.exp(-(v.air ? 0.5 : 2.6) * dt);
+      if (v.kx * v.kx + v.kz * v.kz < 0.01) v.kx = v.kz = 0; if (Math.abs(v.kw) < 0.02) v.kw = 0;
+    }
+    v.box.off = true; _w.x = _w.z = 0; v.wall = null;
     if (ty.water) {
       // open water only: piers, breakwaters, rocks and other boats turn the hull along themselves; the shore and shallows stop it
       _f.y = _r.y = W.water - 0.5; var bump = null;
@@ -281,30 +335,27 @@
       var fy0 = W.ground(_f.x, _f.z, v.pos.y + 0.7, 0.5).y, ry0 = W.ground(_r.x, _r.z, v.pos.y + 0.7, 0.5).y;
       var ox0 = _f.x, oz0 = _f.z, ox1 = _r.x, oz1 = _r.z;
       _f.y = fy0; _r.y = ry0;   // each axle from its own ground: on a steep road the middle's height put the front one inside the hill
-      if (W.move(_f, dx, dz, rad, 1.2, 0.32)) { _w.x = W.lastHit.nx; _w.z = W.lastHit.nz; } var hitBox = W.lastHit.box; W.move(_r, dx, dz, rad, 1.2, 0.32); hitBox = hitBox || W.lastHit.box;
+      var car = null, ca = 0, cx = 0, cz = 0, LH = W.lastHit;
+      if (W.move(_f, dx, dz, rad, 1.2, 0.32)) { _w.x = LH.nx; _w.z = LH.nz; } if (LH.box) { if (LH.box.veh) { car = LH.box.veh; ca = 1; cx = LH.nx; cz = LH.nz; } else v.wall = LH.box; }
+      W.move(_r, dx, dz, rad, 1.2, 0.32); if (LH.box) { if (LH.box.veh) { ca = car === LH.box.veh ? 0 : -1; car = LH.box.veh; cx = LH.nx; cz = LH.nz; } else v.wall = v.wall || LH.box; }
       // no driving up hillsides and cliffs (see hillside above)
       // (stairs and kerbs are boxes and are handled by the step height above; this is the terrain itself)
       if (!v.air) {
         var sq = Math.max(hillside(_f, ox0, oz0, fy0, v.pos.y + 0.7), hillside(_r, ox1, oz1, ry0, v.pos.y + 0.7));
-        if (sq > 0) { if (sq > 0.5 && sp > 3) v.hit = sp * sq * 0.6; v.v *= 1 - 0.6 * sq * sq; }
+        if (sq > 0) { if (sq > 0.5 && sp > 3) v.hit = sp * sq * 0.6; v.v *= 1 - 0.6 * sq * sq; v.kx *= 0.6; v.kz *= 0.6; }
       }
-      var lost = Math.hypot(_f.x - fx, _f.z - fz) + Math.hypot(_r.x - rx, _r.z - rz);
-      if (lost > 0.02 * Math.max(1, sp * dt * 20)) {
-        var hitK = M.clamp(lost / Math.max(1e-3, sp * dt), 0, 1); if (sp > 2) v.rub = 0.14;   // (rub: bodywork along a wall, for as long as it's heard)
+      var mv = Math.max(sp, Math.hypot(dx, dz) / dt), lost = Math.hypot(_f.x - fx, _f.z - fz) + Math.hypot(_r.x - rx, _r.z - rz);
+      // into another car: they push each other
+      if (car && car !== v && !car.ty.water) { knock(v, car, cx, cz, ca); lost = 0; }
+      if (lost > 0.02 * Math.max(1, mv * dt * 20)) {
+        var hitK = M.clamp(lost / Math.max(1e-3, mv * dt), 0, 1); if (sp > 2) v.rub = 0.14;   // (rub: bodywork along a wall, for as long as it's heard)
         // an impact is speed lost at once: only a real hit (more than 3 m/s gone) shakes and damages the car;
         // leaning on a wall or scraping a parapet just slows it
-        if (hitK > 0.35 && sp * hitK > 3) {
-          // the player's car is tougher than the rest (it has to last a chase); a car you hit takes the knock too
-          v.hit = sp * hitK; v.hp -= (sp * hitK - 3) * (v.driver === RP.G.player ? 0.4 : 0.8); if (v.hp <= 0 && !v.dead) kill(v);
-          var ov = hitBox && hitBox.veh;
-          if (ov && ov !== v && !ov.ty.water) {
-            ov.hit = Math.max(ov.hit || 0, sp * hitK); ov.hp -= (sp * hitK - 3) * 0.6; if (ov.hp <= 0 && !ov.dead) kill(ov);
-            ov.v = M.clamp(ov.v + Math.cos(ov.yaw - v.yaw) * sp * hitK * 0.35, -6, Math.max(ov.v, 14));   // shunted along its own heading (not flung backwards down the road)
-            if (Math.abs(ov.v) < 7) { ov.box.off = true; W.move(ov.pos, dx * 0.5, dz * 0.5, ov.ty.wid / 2, 1.2, 0.32); ov.box.off = false; }   // and out of the way a little
-            if (ov.traffic && RP.Traffic) RP.Traffic.hit(ov, v.pos.clone(), true);
-          }
+        if (hitK > 0.35 && mv * hitK > 3) {
+          // the player's car is tougher than the rest (it has to last a chase)
+          v.hit = Math.max(v.hit || 0, mv * hitK); harm(v, (mv * hitK - 3) * (v.driver === RP.G.player ? 0.4 : 0.8), v.by);
         }
-        v.v *= 1 - (hitBox && hitBox.veh ? 0.5 : 0.7) * hitK * hitK;   // (squarely: stopped in a few frames; at a slant: a scrape, and the wall turns you along it)
+        v.v *= 1 - 0.7 * hitK * hitK; if (v.wall || _w.x || _w.z) { var kn = v.kx * _w.x + v.kz * _w.z; if (kn < 0) { v.kx -= 1.2 * kn * _w.x; v.kz -= 1.2 * kn * _w.z; } }   // (squarely: stopped in a few frames; at a slant: a scrape, and the wall turns you along it)
       }
     }
     v.pos.x = (_f.x + _r.x) / 2; v.pos.z = (_f.z + _r.z) / 2;   // (its own box stays out of the ground queries below: a low car would climb onto itself)
@@ -325,13 +376,13 @@
       // a wheel hangs only so far: past that the car rests on the others (one over an edge or up a bank had laid it on its side, sunk in the road)
       if (Math.abs(hf - hr) > ty.wb * 0.9) { gy = Math.max(hf, hr) - ty.wb * 0.45; if (hf > hr) hr = hf - ty.wb * 0.9; else hf = hr - ty.wb * 0.9; }
       hl = M.clamp(hl, gy - 0.22, gy + 0.22); hrr = M.clamp(hrr, gy - 0.22, gy + 0.22);
-      if (v.pos.y > gy + 0.25) { v.air = true; v.vy -= 9.8 * 1.6 * dt; v.pos.y += v.vy * dt; if (v.pos.y <= gy) { v.pos.y = gy; if (v.vy < -6) { v.hit = -v.vy; v.hp -= -v.vy * 2; } v.vy = 0; v.air = false; } }
+      if (v.pos.y > gy + 0.25) { v.air = true; v.vy -= 9.8 * 1.6 * dt; v.pos.y += v.vy * dt; if (v.pos.y <= gy) { v.pos.y = gy; if (v.dead && v.vy < -2.5) RP.Audio.crash(v.pos, 0.7); if (v.vy < -6) { v.hit = -v.vy; harm(v, -v.vy * 2, v.by); } v.vy = 0; v.air = false; } }
       else { v.air = false; v.vy = 0; v.pos.y = M.damp(v.pos.y, gy, 22, dt); }
       var pt = Math.atan2(hr - hf, ty.wb), rl = Math.atan2(hl - hrr, ty.track);
       v.lie = v.lie || [0, 0]; v.lie[0] = pt; v.lie[1] = rl;   // how the road lies under it (fx.js: the dark beneath the car)
       v.pitch = M.damp(v.pitch, v.air ? v.pitch : pt - M.clamp((v.v - (v._lv || 0)) / Math.max(dt, 1e-3), -20, 20) * 0.004, 10, dt);
       v.roll = M.damp(v.roll, v.air ? v.roll : rl - M.clamp(v.v * yawRate * 0.012, -0.12, 0.12), 10, dt);
-      if (hf < W.water - 0.35 && hr < W.water - 0.35) { v.dead = true; v.v = 0; if (v.driver) { RP.emit('callout', 'Flooded'); V.exit(v.driver); } }
+      if (hf < W.water - 0.35 && hr < W.water - 0.35) { v.dead = true; v.v = 0; v.fuse = null; if (v.driver) { RP.emit('callout', 'Flooded'); V.exit(v.driver); } }
     }
     v._lv = v.v;
     v.box.off = false;
@@ -350,7 +401,7 @@
     var c = Math.cos(v.yaw), s = Math.sin(v.yaw), hx = v.ty.wid / 2 + 0.3, hz = v.ty.len / 2 + 0.3, dir = Math.sign(v.v);
     function local(e) { var dx = e.pos.x - v.pos.x, dz = e.pos.z - v.pos.z; _a.set(dx * c - dz * s, 0, dx * s + dz * c); return Math.abs(_a.x) < hx && Math.abs(_a.z) < hz && Math.abs(e.pos.y - v.pos.y) < 1.6; }
     RP.G.guards.forEach(function (g) {
-      if (!g.alive || !local(g)) return;
+      if (!g.alive || g.seat || !local(g)) return;
       var imp = new T.Vector3(Math.sin(v.yaw) * dir, 0.45, Math.cos(v.yaw) * dir).multiplyScalar(Math.min(9, sp * 0.7));
       if (sp > 4 && !v.traffic) { g.takeDamage(sp * 7, { dir: imp.clone().normalize(), force: Math.min(6, sp * 0.4), from: v.driver, vehicle: true }); v.v *= 0.9; RP.Cam.shake(0.25); RP.Audio.crash(g.pos, 0.6); }
       else { g.pos.x += Math.sign(_a.x || 1) * c * 0.06; g.pos.z -= Math.sign(_a.x || 1) * s * 0.06; }
@@ -396,21 +447,26 @@
     var low = qn === 'low', od = 1e9; if (low) { if (_one && (_one.driver === p || V.list.indexOf(_one) < 0)) _one = null; if (_one) od = cam.position.distanceTo(_one.pos) - 2; V.list.forEach(function (v) { var d = v === _one || v.driver === p ? 1e9 : cam.position.distanceTo(v.pos); if (d < od) { od = d; _one = v; } }); }
     var hideD = Math.max(160, ((RP.B && RP.B.range && RP.B.range.civ) || 240) * 1.5);
     for (var i = 0; i < V.list.length; i++) {
-      var v = V.list[i];
+      var v = V.list[i]; if (v.gone && !v.g.visible) continue;
       var cd = cam.position.distanceTo(v.pos);
       setLod(v, v.driver === p || (cd < farD && (!low || cd < 9 || v === _one)) ? 0 : cd < hideD ? 1 : 2);
-      if (v.traffic && RP.Traffic) RP.Traffic.step(v, dt);
-      else if (v.ai && !v.driver) stepAI(v, dt);   // (a saloon the player has taken is theirs to drive)
-      else if (!v.driver && (Math.abs(v.v) > 0.05 || v.air)) { drive(v, dt, 0, 0, true); hitPeople(v); v.hit = 0; }   // rolls to a stop
+      if (v.gone) { /* lies where it fell */ }
+      else if (v.fly) stepFly(v, dt);
+      else if (v.traffic && RP.Traffic) RP.Traffic.step(v, dt);
+      else if (v.crew) RP.Pursuit.step(v, dt);
+      else if (!v.driver && (Math.abs(v.v) > 0.05 || v.air || v.kx || v.kz || v.kw)) { drive(v, dt, 0, 0, true); hitPeople(v); v.hit = 0; }   // rolls to a stop
       else if (!v.driver && v.ty.water && cd < 200) float(v, dt, 0, 0);   // lies at its berth
-      if (v.dead && !v.ty.water) { v.smokeT = (v.smokeT || 0) - dt; if (v.smokeT <= 0) { v.smokeT = 0.14; RP.FX.dust(v.pos.x + Math.sin(v.yaw) * 1.3, v.pos.y + 0.9, v.pos.z + Math.cos(v.yaw) * 1.3, 0, 1, 0, '#2b2b2b', 1, 1.1, 0.8); } }
-      var g = v.g; g.position.copy(v.pos); g.rotation.set(v.pitch, v.yaw, v.roll, 'YXZ');
+      if (v.flip) stepFlip(v, dt);
+      // the fire reaches the tank (the one you have just climbed out of gives you time to get clear)
+      if (v.fuse != null) { if (v.driver) v.fuse = Math.max(v.fuse, 2.4); else if (!(v.had && p && p.alive && p.pos.distanceTo(v.pos) < 7)) v.fuse -= dt; if (v.fuse <= 0) V.blow(v); }
+      if (v.hp < v.full * 0.45 && cd < 220) RP.FX.burn(v, dt);
+      var g = v.g; g.position.copy(v.pos); g.rotation.set(v.pitch, v.yaw, v.roll, 'YXZ'); V.lay(v);
       v.spinA += v.v * dt / (v.ty.wheelR || 1);
       for (var k = 0; k < g.userData.wheels.length; k++) { var w = g.userData.wheels[k]; w.spin.rotation.x = v.spinA; if (w.front) w.piv.rotation.y = v.steer; }
       if (g.userData.wheel) g.userData.wheel.rotation.z = -v.steer * 2.2;
       // lamps on while somebody drives it; the brake lamps when it slows (held a moment, so they don't flicker)
-      if (v.lod === 0 && dt > 0) { var sp1 = Math.abs(v.v); if (sp1 < (v.sp0 || 0) - 1.6 * dt - 1e-4) v.brT = 0.22; else v.brT = Math.max(0, (v.brT || 0) - dt); v.sp0 = sp1; RP.Cars.lamps(g, !v.dead && (v.driver || v.traffic || v.ai), !v.dead && v.brT > 0); }
-      syncBox(v);
+      if (v.lod === 0 && dt > 0) { var sp1 = Math.abs(v.v); if (sp1 < (v.sp0 || 0) - 1.6 * dt - 1e-4) v.brT = 0.22; else v.brT = Math.max(0, (v.brT || 0) - dt); v.sp0 = sp1; RP.Cars.lamps(g, !v.dead && (v.driver || v.traffic || v.crew), !v.dead && v.brT > 0); }
+      if (!v.fly && !v.gone) syncBox(v);
     }
     // prompt
     if (p && p.alive && p.state === 'move' && !RP.HUD.interact) { var nv = V.near(p); V._near = nv; if (nv) RP.HUD.interact = RP.t(nv.ty.water || nv.traffic ? 'Take the {v}' : 'Drive the {v}', { v: RP.t(nv.ty.name) }); } else V._near = null;
