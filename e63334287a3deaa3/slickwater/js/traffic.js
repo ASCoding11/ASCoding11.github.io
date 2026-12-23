@@ -492,9 +492,9 @@
     return 1;
   }
   X.want = function () { var f = G.focus, h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), n = A.many[RP.R && RP.R.qname || 'medium'] || 36; if (RP.touch) n = Math.min(n, 18); var a = X.district(f.x, f.z), r = X.rest(); if (r) d *= h > 5 && h < 10 ? 0.6 : r === 2 ? 0.85 : 0.95; if (r && a === 'finance') d *= 0.55; return Math.round(n * d * AREA[a] * X.density / 1.1); };
-  function choose(p) {
+  function choose(p, cab) {
     var a = X.district(p.X[0], p.Z[0]), m = X.MIX[p.e.kind === 'highway' || p.e.kind === 'deck' ? 'fast' : a], t = 0, k, h = hour(), r = X.rest(); var w = {};
-    for (k in m) if (kind(k) && !(RP.Cars && RP.Cars.has && !RP.Cars.has(kind(k)))) { w[k] = m[k]; if ((k === 'bus' || k === 'tour') && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; if (k === 'bus') w[k] *= p.rank === p.of - 1 ? p.of : 0; w[k] *= moment(k, a, h, r); if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
+    for (k in m) if (kind(k) && !(RP.Cars && RP.Cars.has && !RP.Cars.has(kind(k)))) { w[k] = m[k]; if ((k === 'bus' || k === 'tour') && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; if (k === 'bus') w[k] *= p.rank === p.of - 1 ? p.of : 0; w[k] *= moment(k, a, h, r); if (k === 'cab' || k === 'cabSuv') w[k] *= p.of < 2 ? 0.6 : cab || (p.e.kind === 'street' && a === 'midtown' ? 0.8 : 1); t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
   }
   // is the spot on the screen? 0 not, 1 it is. Buildings hide what is behind them
   var cam = { x: 0, y: 1.7, z: 0, fx: 0, fz: -1, tan: 1.2, flat: false };
@@ -511,17 +511,26 @@
   function ringUp(n) {
     while (todo && n-- > 0) {
       var h = todo.pop(); if (!h) { ring = next; sum = nsum; todo = null; return; } var e = h.e; if (!e.ok || e.kind === 'park') continue;
-      for (var dir = 1; dir > -2; dir -= 2) { var l = dir > 0 ? e.f : e.r; for (var q = 0; q < l.length; q++) { var p = lane(e, dir, q); if (p.tight || p.L < 16 || clash(p)) continue; var i = p.m >> 1, w = p.L * (h.d < 30 ? 4 : h.d < 90 ? 2 : 1) * (e.kind === 'street' ? 1 : 1.2) * (open(p.X[i], 1.2, p.Z[i]) ? 2.5 : 1) * (l.length > 1 ? 1.3 : 0.8); nsum += w; next.push({ p: p, w: w }); } }
+      for (var dir = 1; dir > -2; dir -= 2) { var l = dir > 0 ? e.f : e.r; for (var q = 0; q < l.length; q++) { var p = lane(e, dir, q); if (p.tight || p.L < 16 || clash(p)) continue; var i = p.m >> 1, w = p.L * (h.d < 30 ? 4 : h.d < 90 ? 2 : 1) * (e.kind === 'street' ? 1 : 1.2) * (open(p.X[i], 1.2, p.Z[i]) ? 2.5 : 1) * (l.length > 2 ? 2.2 : l.length > 1 ? 1.4 : 0.7); nsum += w; next.push({ p: p, w: w }); } }
     }
   }
+  // Cabs come in packs down Seventh, Eighth and Broadway in Midtown: the first brings two to four more, close behind, before it or in the next lane, at
+  // its own pace. A pack is only as big as there is room for, and nothing in it comes where another car might not
+  var CABS = /^(7|8|Seventh|Eighth) Av|^Broadway/, pack = null;
+  function cabs(p) { return p.e.kind === 'street' && p.of > 1 && CABS.test(p.e.name || '') && X.district(p.X[0], p.Z[0]) === 'midtown'; }
+  // how many cabs are on this avenue already, round here
+  function crew(p, x, z) { var n = 0; for (var i = 0; i < cars.length; i++) { var c = cars[i]; if (c.cab && Math.abs(c.x - x) < 260 && Math.abs(c.z - z) < 260 && (c.p.e || c.p.from.e).name === p.e.name) n++; } return n; }
   function come(fill) {
-    if (!ring.length) return false; var t = Math.random() * sum, i = 0; while (i < ring.length - 1 && (t -= ring[i].w) > 0) i++; var p = ring[i].p; if (calmed(p)) return false; var s = rnd(4, Math.max(5, p.stop - 5)); at(p, s, _q); var f = G.focus, d = Math.hypot(_q.x - f.x, _q.z - f.z); if (d > A.far - 6) return false;
+    if (!ring.length) return false; var t = Math.random() * sum, i = 0, s = 0, p = null, k = pack;
+    if (k) { if (--k.tries < 0 || k.n < 1) pack = k = null; else { t = k.c.p.kind === 0 && k.c.p.e === k.e ? k.c.s : k.s; s = t - rnd(-24, 24); var q = k.dir > 0 ? k.e.f : k.e.r; p = lane(k.e, k.dir, Math.floor(Math.random() * q.length)); if (p.tight || s < 4 || s > p.stop - 5 || clash(p)) return false; } }
+    if (!p) { while (i < ring.length - 1 && (t -= ring[i].w) > 0) i++; p = ring[i].p; s = rnd(4, Math.max(5, p.stop - 5)); } if (calmed(p)) return false; at(p, s, _q); var f = G.focus, d = Math.hypot(_q.x - f.x, _q.z - f.z); if (d > A.far - 6) return false;
     if (d < 14) return false; if (!fill) { if (d < A.hidden) return false; var vis = X.sees(_q.x, _q.y + 1, _q.z); if (d < A.seen ? vis : !vis && d > A.unseen - 15) return false; } if (!RP.test0 && RP.City && RP.City.at && !RP.City.at(_q.x, _q.z)) return false;
     for (i = 0; i < obN; i++) { var o = OB[i]; if (!o.man && Math.abs(o.x - _q.x) < 16 && Math.abs(o.z - _q.z) < 16 && Math.hypot(o.x - _q.x, o.z - _q.z) < 11 + o.hl) return false; }
     for (i = 0; i < p.cars.length; i++) if (Math.abs(p.cars[i].s - s) < 13) return false;
-    var k = choose(p), ty = kind(k); if (!ty) return false; var T = RP.Vehicles.TYPES[ty]; if (T.len > 7 && (s < T.len || p.stop - s < T.len)) return false; var P = PAINT[k] || PAINT.any, v = RP.Vehicles.spawn(ty, _q.x, _q.z, _q.yaw, NEW() ? null : P[Math.floor(Math.random() * P.length)], _q.y); if (!v) return false;
+    var av = !k && cabs(p), many = av ? crew(p, _q.x, _q.z) : 0; k = k ? 'cab' : choose(p, av ? many > 5 ? 0.12 : 2.2 : 0); var ty = kind(k); if (!ty) return false; var T = RP.Vehicles.TYPES[ty]; if (T.len > 7 && (s < T.len || p.stop - s < T.len)) return false; var P = PAINT[k] || PAINT.any, v = RP.Vehicles.spawn(ty, _q.x, _q.z, _q.yaw, NEW() ? null : P[Math.floor(Math.random() * P.length)], _q.y); if (!v) return false;
     var c = record(v); v.traffic = c; c.p = p; c.s = s; c.q = [p]; c.kind = k; c.cab = k === 'cab' || k === 'cabSuv'; c.van = k === 'van' || k === 'truck' || k === 'tagged'; if (c.cab && _q.z < N96 && RP.Vehicles.paint && Math.random() < 0.6) RP.Vehicles.paint(v, '#6a9f3a');   // the green cabs, which may only be hailed up there
-    c.line = k === 'bus' || k === 'tour' || Math.random() < 0.25; if (k === 'bus' || k === 'tour' || k === 'school' || k === 'tagged' || k === 'ice' || k === 'truck' || k === 'trash') c.pace = rnd(0.7, 0.85); if (c.cab) c.pace = rnd(1, 1.2); p.cars.push(c); cars.push(c); plan(c);
+    c.line = k === 'bus' || k === 'tour' || Math.random() < 0.25; if (k === 'bus' || k === 'tour' || k === 'school' || k === 'tagged' || k === 'ice' || k === 'truck' || k === 'trash') c.pace = rnd(0.7, 0.85); if (c.cab) c.pace = rnd(1, 1.2);
+    if (pack) { pack.n--; c.pace = pack.c.pace * rnd(0.98, 1.02); } else if (c.cab && av && many < 5) pack = { c: c, e: p.e, dir: p.dir, s: s, n: 2 + Math.floor(Math.random() * 3), tries: 40 }; p.cars.push(c); cars.push(c); plan(c);
     c.sp = Math.min(p.C[(s / p.h) | 0] * 0.85, p.ctl === 'lights' && R().signal(p.node, p.e, G.time) !== 'go' ? Math.sqrt(2 * 1.6 * Math.max(0, p.stop - s - c.hl)) : 99); for (i = 0; i < p.cars.length; i++) { o = p.cars[i]; if (o !== c && o.s > s) c.sp = Math.min(c.sp, Math.sqrt(o.sp * o.sp + 3 * Math.max(0, o.s - s - 9))); }
     place(c, 1 / 60, 0.01, 0); v.yaw = _q.yaw; if (v.g) { v.g.position.set(v.pos.x, v.pos.y, v.pos.z); v.g.rotation.y = v.yaw; } X.spawned++; if (X.onSpawn) X.onSpawn(c, d); obN = Math.min(obN, 250); return true;
   }
@@ -566,7 +575,7 @@
     if (X.divided == null && RP.Roads.E.length) divide();
     look(); gather(); lanes(G.focus.x, G.focus.z); ringUp(1e9); var n = X.want(), i; for (i = 0; i < 600 && cars.length < n; i++) come(true); for (i = 0; i < 260; i++) X.run(1 / 30, true);
   };
-  X.clear = function () { while (cars.length) { var c = cars[0]; drop(c); c.v.traffic = null; c.v.owner = null; } inside.clear(); calms = {}; pieces.forEach(function (p) { p.cars.length = 0; }); links.forEach(function (p) { p.cars.length = 0; }); X.density = 1; ring = []; todo = null; ringX = 1e9; };
+  X.clear = function () { while (cars.length) { var c = cars[0]; drop(c); c.v.traffic = null; c.v.owner = null; } inside.clear(); calms = {}; pieces.forEach(function (p) { p.cars.length = 0; }); links.forEach(function (p) { p.cars.length = 0; }); X.density = 1; pack = null; ring = []; todo = null; ringX = 1e9; };
   X.run = function (dt, quiet) {
     tick++; if (tick % 5 === 0 || quiet) gather(); var i, c;
     for (i = cars.length - 1; i >= 0; i--) {
@@ -582,7 +591,7 @@
     if (tick % 6 === 0) look(); if (cars.length) { goI = (goI + 1) % cars.length; c = cars[goI]; going(c, dt * cars.length); }
     if (tick % 40 === 0 && cars.length) { c = cars[Math.floor(Math.random() * cars.length)]; if (!c.st) idle(c); }
     var f = G.focus, fx = f.x + (f.vx || 0) * 3, fz = f.z + (f.vz || 0) * 3; if ((ringT -= dt) < 0 && (Math.hypot(fx - ringX, fz - ringZ) > 18 || ringT < -4)) { ringT = 0.8; lanes(fx, fz); } if (todo) ringUp(3);
-    if ((comeT -= dt) < 0) { comeT = 0.1; var w = X.want(); X.over = Math.max(0, cars.length - w - 3); if (cars.length < w) for (i = 0; i < 4; i++) if (come(false)) break; }
+    if ((comeT -= dt) < 0) { comeT = 0.1; var w = X.want(); X.over = Math.max(0, cars.length - w - 3); if (cars.length < w + (pack ? Math.min(3, pack.n) : 0)) for (i = 0; i < (pack ? 8 : 4); i++) if (come(false)) break; }
     if (tick % 60 === 0) litter();
   };
   // the driver who got out has said what there was to say and gets back in

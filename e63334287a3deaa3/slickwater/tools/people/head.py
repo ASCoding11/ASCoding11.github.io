@@ -53,7 +53,7 @@ def eye_picture(col, S_, seed=1):
     ang = ndimage.gaussian_filter1d(g.normal(0, 1, 720), 1.2, mode='wrap'); ang /= ang.std(); ang2 = ndimage.gaussian_filter1d(g.normal(0, 1, 720), 5, mode='wrap'); ang2 /= ang2.std(); k = ((f + np.pi) / (2 * np.pi) * 720).astype(int) % 720
     fib = np.exp(.22 * ang[k] + .16 * ang2[(k + (q * 12).astype(int)) % 720]); col = np.array(col); inner = col * [1.1, .9, .62]; iris = (col * .95 * sm(q, .4, .75)[..., None] + inner * (1 - sm(q, .4, .75))[..., None]) * fib[..., None]
     iris *= (1 - .82 * sm(q, .80, 1.0))[..., None]; iris *= sm(q, .38, .46)[..., None] * .99 + .01
-    n = ndimage.gaussian_filter(g.normal(0, 1, (S_, S_)), S_ / 40); n /= n.std(); w = np.array([.47, .43, .41]) * (1 + .03 * n[..., None]); red = sm(r, .45, .95); w = w * (1 - red[..., None] * np.array([.12, .38, .40]))
+    n = ndimage.gaussian_filter(g.normal(0, 1, (S_, S_)), S_ / 40); n /= n.std(); w = np.array([.30, .275, .26]) * (1 + .03 * n[..., None]); red = sm(r, .45, .95); w = w * (1 - red[..., None] * np.array([.12, .38, .40]))
     for _ in range(26):                                                 # fine veins, coming in from the corners
         a = g.uniform(-.9, .9) + (np.pi if g.random() < .5 else 0); rr = np.linspace(.95, g.uniform(.45, .7), 60); aa = a + np.cumsum(g.normal(0, .02, 60)); px = ((.5 + .49 * rr * np.cos(aa)) * S_).astype(int); py = ((.5 - .49 * rr * np.sin(aa)) * S_).astype(int); w[np.clip(py, 0, S_ - 1), np.clip(px, 0, S_ - 1)] *= [.93, .72, .70]
     e = sm(q, .95, 1.06)[..., None]; lid = (1 - .55 * sm(-y / .49, .02, .42) - .18 * sm(y / .49, .22, .5)) * (1 - .3 * sm(np.abs(x) / .49, .3, .7)); return np.clip((iris * (1 - e) + w * e) * lid[..., None], .002, 1)

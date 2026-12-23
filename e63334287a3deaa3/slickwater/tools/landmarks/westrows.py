@@ -7,7 +7,7 @@ Two sources in a folder outside the repo, joined to our own outlines and heights
 Kind, year and floors are the City's (its 1900, 1901, 1910 and 1920 are guesses for old houses: there the style is chance too); colour is our tile's (tools/city); trim, fire stairs and shops are chance from the address, inside what is usual for that kind and year.
 RUN IT AGAIN WHENEVER THE TILES CHANGE.   python3 -B westrows.py <folder> [avenues]     avenues: only what has a front on an avenue or a wide street"""
 import json, re, sys, os, collections, hashlib, numpy as np, shapely, shapely.geometry as sg
-H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..', 'city')]; from tile import bld, load; from common import wll
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..', 'city')]; from tile import bld; from common import wll
 G0 = os.path.join(H, '..', '..'); OUT = os.path.join(G0, 'js', 'city', 'landmarks'); J = lambda n: json.load(open(os.path.join(sys.argv[1], n))); ONLY = 'avenues' in sys.argv[2:]
 R = json.load(open(os.path.join(G0, 'assets', 'city', 'roads.json'))); N = np.array(R['N']).reshape(-1, 4) / 10
 hsh = lambda s: int.from_bytes(hashlib.md5(s.encode()).digest()[:4], 'big'); X0, X1, Z0, Z1 = -1330, -5, -1115, 875; WIDE = re.compile(r'\bAv|Broadway|W (?:34|42|57) St')
@@ -100,38 +100,8 @@ def group(S, n):   # houses side by side in one landmark: at most n, from one st
             P[-1].append(r)
         out += P
     return out
-# the roofs: kind and colour of each building's largest one, as our tiles have them (tools/city; against the 2023 flight of tools/photos the lightness agrees at 0.77, 1 being perfect)
-def tops(want):
-    got = {}
-    for tx in range(int(X0 // 256), int(X1 // 256) + 1):
-        for tz in range(int(Z0 // 256), int(Z1 // 256) + 1):
-            t = load(tx, tz); ry = rv = 0
-            for b in range(len(t['bI'])):
-                best = (0,); c = (round(float(t['bX'][b][0] / 64 + tx * 256 + 128), 1), round(float(t['bX'][b][1] / 64 + tz * 256 + 128), 1))
-                for k in range(t['bC'][b][1]):
-                    n = t['rC'][ry + k][0]; p = t['rX'][rv:rv + n] / 64.; rv += n
-                    if n > 2: best = max(best, (sg.Polygon(p).buffer(0).area, *(int(v) for v in t['rK'][ry + k])))
-                ry += t['bC'][b][1]
-                if c in want and best[0]: got[c] = best[1:]
-    K = sorted(got); V = np.array([[v / 255 for v in got[c][1:]] for c in K]); q = np.argsort(V.mean(1)); M = np.array([V[g].mean(0) for g in np.array_split(q, 9)])   # nine colours are enough
-    for _ in range(20): w = np.argmin(((V[:, None] - M[None]) ** 2).sum(-1), 1); M = np.array([V[w == i].mean(0) if (w == i).any() else M[i] for i in range(9)])
-    lin = .5 * M ** 2; rgb = np.where(lin < .0031308, lin * 12.92, 1.055 * lin ** (1 / 2.4) - .055); return ['#' + ''.join('%02x' % round(255 * v) for v in c) for c in rgb], [[*c, int(i)] for c, i in zip(K, w)]
-COL, TOP = tops({tuple(c) for S in (rows, blocks, lofts) for _, c, r in S})
-TOPS = """  // their roofs in the City's colours, felt to silver paint: a cap of the row builders' tar over one of these houses takes the house's own
-  var L = RP.Landmarks, C = %s, T = {}, F = [%s], i;
-  C.forEach(function (c, i) { L.style('wrTop' + i, { kind: 0, tex: 'tar', wall: c, rough: 0.9 }); }); for (i = 0; i < F.length; i += 3) T[F[i] + ',' + F[i + 1]] = 'wrTop' + F[i + 2];
-  (L.before = L.before || []).push(function () {
-    L.list.forEach(function (o) {
-      var G = o.rows; if (!G || !G.length || !G[0][3] || !T[G[0][1] + ',' + G[0][2]]) return; var f = o.shell;
-      o.shell = function (k) {
-        var cap = k.cap; k.cap = function (P, y, s, q) { if (s === 'vTar') { var x = 0, z = 0, n = P.length / 2, i, r; for (i = 0; i < n; i++) { x += P[i * 2] / n; z += P[i * 2 + 1] / n; } r = G.filter(function (r) { return V.inside(r[3], x, z); })[0] || G.filter(function (r) { return V.inside(r[3], P[0] * 0.9 + x * 0.1, P[1] * 0.9 + z * 0.1); })[0]; s = r && T[r[1] + ',' + r[2]] || s; } return cap.call(this, P, y, s, q); };
-        try { return f(k); } finally { k.cap = cap; }
-      };
-    });
-  });
-"""
 js = lambda Q: ',\n'.join('    [' + ',\n    '.join(json.dumps(o, separators=(',', ':')) for o in g) + ']' for g in Q)
 top = "/* Made by tools/landmarks/westrows.py from the City's tax lots and its 3D model. Don't edit. */\n(function () {\n  'use strict';\n"; A, C, D = group(rows, 5), group(blocks, 3), group(lofts, 4)
 open(os.path.join(OUT, 'midwest-rows.js'), 'w').write(top + '  // the lines are as in villagerows.js\n  RP.Villages.ROWS.push(\n' + js(A) + '\n  );\n})();\n')
-open(os.path.join(OUT, 'midwest-blocks.js'), 'w').write(top + '  // the lines are as in villageblocksdata.js: V.BLOCKS, V.CHLOFTS\n  var V = RP.Villages;\n  V.BLOCKS.push(\n' + js(C) + '\n  );\n  V.CHLOFTS.push(\n' + js(D) + '\n  );\n' + TOPS % (json.dumps(COL), ', '.join('%g,%g,%d' % tuple(t) for t in TOP)) + '})();\n')
-print(len(TOP), 'roofs', COL); print(len(rows), 'houses,', len(blocks), 'blocks,', len(lofts), 'lofts;', dict(kinds)); print(dict(why)); json.dump(sorted(left, reverse=True), open(os.path.join(sys.argv[1], 'left.json'), 'w'))
+open(os.path.join(OUT, 'midwest-blocks.js'), 'w').write(top + '  // the lines are as in villageblocksdata.js: V.BLOCKS, V.CHLOFTS\n  var V = RP.Villages;\n  V.BLOCKS.push(\n' + js(C) + '\n  );\n  V.CHLOFTS.push(\n' + js(D) + '\n  );\n})();\n')
+print(len(rows), 'houses,', len(blocks), 'blocks,', len(lofts), 'lofts;', dict(kinds)); print(dict(why)); json.dump(sorted(left, reverse=True), open(os.path.join(sys.argv[1], 'left.json'), 'w'))

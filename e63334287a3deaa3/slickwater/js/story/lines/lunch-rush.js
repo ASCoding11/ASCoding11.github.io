@@ -131,8 +131,8 @@ nell phone: That was after the wine.
 nell phone: He kept your chair, you know. At the counter. Six years I've been telling people it's broken.
   > Te guardó la silla, ¿sabes? En la barra. Seis años llevo diciéndole a la gente que está rota.
 [wait 1.6]
-mara: I'm at City Hall.
-  > Ya llegué a City Hall.
+mara: I'm on my way to City Hall.
+  > Voy camino al Ayuntamiento.
 
 # --- two: the records office
 == records story

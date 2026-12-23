@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 18;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 21;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -210,7 +210,7 @@
   }
   function hand(t, D) {
     var V = RP.Villages; if (!V || !V.IRON) return;
-    if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { if (o.G && o.G.indexOf(o.r) < 0) return; irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g || 5, e: o.e || 0.42, loft: o.loft, top: o.top, meat: o.meat, gap: o.gap }); });   // (o.G: the list its house is in, which landmarks.js takes it out of when another part has made it)
+    if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: q.g || 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { if (o.G && o.G.indexOf(o.r) < 0) return; irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g || 5, e: o.e || 0.42, loft: o.loft, top: o.top, meat: o.meat, gap: o.gap }); });   // (o.G: the list its house is in, which landmarks.js takes it out of when another part has made it)
       // two lists may have the same house (landmarks.js keeps the first of them): the same front counts once
       var seen = {}; irons = irons.filter(function (h) { var x = (h.x + h.x1) / 2, z = (h.z + h.z1) / 2, i, j, q; for (i = -1; i < 2; i++) for (j = -1; j < 2; j++) if ((q = seen[(Math.round(x) + i) + ',' + (Math.round(z) + j)]) && Math.hypot(q[0] - x, q[1] - z) < 1) return false; seen[Math.round(x) + ',' + Math.round(z)] = [x, z]; return true; });
     }
@@ -239,7 +239,12 @@
   // wall, just before the building's own.
   var floor = null;
   function floors() {
-    if (floor || !head) return floor || []; floor = []; (head.floors || []).forEach(function (o) { var a = [o[0], o[1]], b = [o[2], o[3]], q = S.near(a, b); if (q) floor.push({ r: ['', 0, 0, 0, o[5], 'grey'], a: a, b: b, f: q.f, t: q.t, g: o[4], front: false }); }); return floor;
+    if (floor || !head) return floor || []; floor = []; (head.floors || []).forEach(function (o) { var a = [o[0], o[1]], b = [o[2], o[3]], q = S.near(a, b); if (!q) return; var one = function (a, b, f) { floor.push({ r: ['', 0, 0, 0, o[5], 'grey'], a: a, b: b, f: f, t: q.t, g: o[4], front: false }); };
+      if (!o[6]) return one(a, b, q.f);
+      // o[6]: [[from, to], …] in metres from a, where the building keeps its own doors: the shops that would stand there are left out, the others stand in rows to either side
+      var f = q.f, L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = L / f.nc, run = [], k = 0, at = function (c) { return [a[0] + (b[0] - a[0]) * c / f.nc, a[1] + (b[1] - a[1]) * c / f.nc]; };
+      var end = function () { var c = run[0] && run[0].at, n = 0; run.forEach(function (s) { n += s.c; if (/^(none|door|lobby|garage)$/.test(s.K.name) === false) k |= 1; }); if (n * w > 3.4 && k & 1) one(at(c), at(c + n), Object.assign({}, f, { id: f.id + 100000 * ((k >> 1) + 1), base: f.base + c, nc: n, ups: [], shops: run.map(function (s) { return Object.assign({}, s, { at: s.at - c }); }) })); k = (k >> 1) + 1 << 1; run = []; };
+      f.shops.forEach(function (s) { if (o[6].some(function (g) { return s.at * w < g[1] && (s.at + s.c) * w > g[0]; })) end(); else run.push(s); }); end(); }); return floor;
   }
   var BRICK = { red: 0, orange: 1, deep: 2, pink: 3, buff: 4, tan: 4, brown: 6, lime: 7, white: 7, cream: 7, grey: 5, dark: 2 };
   function houses(t, D, A, W, I, U, B) {
