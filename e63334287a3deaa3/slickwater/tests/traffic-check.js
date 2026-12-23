@@ -12,14 +12,15 @@ if (!PLACES[who]) {
 }
 global.window = global; global.document = { addEventListener() {} }; global.location = { search: '' }; global.localStorage = { getItem() { return null; }, setItem() {} }; global.THREE = {}; global.performance = require('perf_hooks').performance;
 global.fetch = f => Promise.resolve({ json: () => JSON.parse(fs.readFileSync(path.join(dir, f.split('?')[0]))) });
-const load = f => (0, eval)(fs.readFileSync(path.join(dir, 'js', f + '.js'), 'utf8')); ['core', 'sys', 'places', 'city/roads'].forEach(load);
+const load = f => (0, eval)(fs.readFileSync(path.join(dir, 'js', f + '.js'), 'utf8')); ['core', 'sys', 'places', 'city/roads', 'city/paint'].forEach(load);
 let sd = +(process.argv[4] || 1) * 7919; Math.random = RP.M.rng(sd);
 const ty = (len, wid, n) => ({ len, wid, h: 1.5, wb: len * 0.6, cols: ['#fff'], name: n, doorZ: 0 });
 const V = RP.Vehicles = { list: [], TYPES: { cab: ty(4.9, 1.85, 'cab'), sedan: ty(4.8, 1.85), hatch: ty(4, 1.75), suv: ty(4.8, 1.95), black: ty(5.1, 1.9), van: ty(5.9, 2.05), truck: ty(7.6, 2.3), bus: ty(12.2, 2.55) }, spawn(t, x, z, yaw, h, y) { const v = { type: t, ty: V.TYPES[t], pos: { x, y: y || 0, z }, yaw, v: 0 }; V.list.push(v); return v; }, remove(v) { V.list.splice(V.list.indexOf(v), 1); } };
 load('traffic'); RP.R = { qname: 'medium' }; RP.G.time = 0;
 const T = RP.Traffic, f = PLACES[who]; T.sees = (x, y, z) => Math.hypot(x - f[0], z - f[1]) < 90 || (Math.floor(x / 90) + Math.floor(z / 90)) % 2 === 0;   // (half the blocks count as seen, so both rules are tried)
 (async () => {
-  await RP.Roads.load(); const R = RP.Roads; RP.G.focus = { x: f[0], y: 0, z: f[1], vx: 0, vz: 0 }; let t0 = performance.now(); T.start(); const boot = performance.now() - t0;
+  await RP.Roads.load(); const R = RP.Roads; if (!process.env.PLAIN) { RP.Paint.data = JSON.parse(fs.readFileSync(path.join(dir, 'assets/streets/paint.json'))); RP.Paint.init(); }   // (the lanes as they are painted, which is where the game's cars drive; PLAIN=1: as roads.json has them)
+  RP.G.focus = { x: f[0], y: 0, z: f[1], vx: 0, vz: 0 }; let t0 = performance.now(); T.start(); const boot = performance.now() - t0;
   let red = 0, over = new Set(), off = 0, n = 0, sp = 0, worst = 0, cost = 0, top = 0, why = {}, near = 0, hard = 0, sum = 0, eg = []; const cs = new Map(), DT = 1 / 60, N = MIN * 3600;
   T.onSpawn = (c, d) => { near = near || d < 38; if (d < 95 && T.sees(c.x, 1, c.z)) bad.push('appeared at ' + d.toFixed(0)); }; const bad = [], log = process.env.LOG; let slow = 0;
   const box = c => { const s = c.fx, k = c.fz; return [[c.hl, c.hw], [c.hl, -c.hw], [-c.hl, -c.hw], [-c.hl, c.hw]].map(([l, w]) => [c.x + s * l + k * w, c.z + k * l - s * w]); };
