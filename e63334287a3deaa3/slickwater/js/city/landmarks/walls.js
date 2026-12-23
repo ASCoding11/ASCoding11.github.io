@@ -8,7 +8,8 @@
  */
 (function () {
   'use strict';
-  var L = RP.Landmarks, DEEP = [0.25, 0.7, 1.2];
+  // (how far behind it counts: at chest height a hand, or you stand with one shoulder in a shop window; over a basement 1.2 m)
+  var L = RP.Landmarks, DEEP = [0.25, 0.7, 1.2], NEAR = [0.1, 0.22];
   // the solid boxes that cross the height Y, by squares of 6 m (a point only asks its own square: Stuyvesant Town took 67 ms without, 1.3 with)
   function grid(B, Y) {
     var G = new Map(); B.forEach(function (b) {
@@ -33,14 +34,14 @@
     }
     return l;
   };
-  function mend(k, t, Y) {
+  function mend(k, t, Y, deep) {
     var G = grid(k.solids, Y);
     L.lines(k, t, Y).forEach(function (w) {
       var S = w.s.sort(function (a, b) { return a[0] - b[0]; }), R = [], i, j; for (i = 0; i < S.length; i++) { var r = R[R.length - 1]; if (r && S[i][0] < r[1] + 0.05 && Math.abs(S[i][2] - r[2]) < 0.3) { r[1] = Math.max(r[1], S[i][1]); r[3] = Math.max(r[3], S[i][3]); } else R.push(S[i].slice()); }
       R.forEach(function (r) {
         var l = r[1] - r[0], n = Math.ceil(l), at = -1; if (l < 0.6) return;
         for (j = 0; j <= n; j++) {
-          var open = false; if (j < n) { var s = r[0] + (j + 0.5) * l / n, x = w.nx * w.d + w.nz * s, z = w.nz * w.d - w.nx * s; open = !DEEP.some(function (h) { return behind(G, x - w.nx * h, z - w.nz * h); }); }
+          var open = false; if (j < n) { var s = r[0] + (j + 0.5) * l / n, x = w.nx * w.d + w.nz * s, z = w.nz * w.d - w.nx * s; open = !deep.some(function (h) { return behind(G, x - w.nx * h, z - w.nz * h); }); }
           if (open && at < 0) at = j; if (open || at < 0) continue;
           var a = r[0] + at * l / n, b = r[0] + j * l / n, m = (a + b) / 2, D = w.d - 0.12; at = -1; T.push([w.nx * D + w.nz * m, w.nz * D - w.nx * m, (b - a) / 2, r[2] < 2.1 ? -1 : r[2], r[3], Math.atan2(-w.nx, -w.nz)]);
         }
@@ -53,7 +54,7 @@
   (L.before = L.before || []).push(function () {
     L.list.forEach(function (o) {
       if (!o.cut || !o.cut.length || o.walls === false || /Bridge|^viaduct|^highLine/.test(o.id)) return;
-      var f = o.shell; o.shell = function (k) { var t = k.X.length; f.call(o, k); try { mend(k, t, 3); mend(k, t, 1.2); } catch (e) { console.error('walls of ' + o.id, e); } };
+      var f = o.shell; o.shell = function (k) { var t = k.X.length; f.call(o, k); try { mend(k, t, 3, DEEP); mend(k, t, 1.2, NEAR); } catch (e) { console.error('walls of ' + o.id, e); } };
     });
   });
 })();

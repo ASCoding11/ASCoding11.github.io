@@ -204,7 +204,8 @@
     p.vis = (p.stealth ? 0.55 : 1) * (RP.G.night ? 0.7 : 1) * (p.state === 'cover' && !p.aiming ? 0.6 : 1);
     // interact (objectives, weapon swaps), drop the weapon in hand
     if (I.pressed('interact')) RP.emit('interact', p);
-    if (I.pressed('enter') && p.state === 'move' && !p.swap) RP.Vehicles.interact(p);
+    // (a pad and a phone have one button for both: a thing on the ground or something to use there comes first, as the prompt does)
+    if ((I.pressed('enter') || I.pressed('interact') && I.lastDevice !== 'kbm' && !RP.Items.near && !(RP.Use && RP.Use.best)) && p.state === 'move' && !p.swap) RP.Vehicles.interact(p);
     if (I.pressed('drop') && p.state === 'move' && !p.swap && !p.reload) RP.Items.playerDrop(p);
   };
 

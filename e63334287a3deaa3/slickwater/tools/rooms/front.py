@@ -16,7 +16,7 @@ def front(R, xa, xb, H, C0, wins, dr, wall=('paint', '#d8d2c2'), stone=('out:mar
         m_ = (a + b) / 2
         for i in range(n + 1): x = a + (b - a) * i / n; R.box(x, wy[0], .15, .045, top - wy[0], .07, msurf, metal, bevel=.004); R.box(x, wy[0], .1, .045, top - wy[0], .012, 'out:' + msurf, metal, bevel=0)
         for i in range(rows + 1): y = wy[0] + (top - wy[0] - .05) * i / rows; R.box(m_, y, .15, b - a, .05, .07, msurf, metal, bevel=.004); R.box(m_, y, .1, b - a, .05, .012, 'out:' + msurf, metal, bevel=0)
-        R.glass((b, wy[0], .15), (a, wy[0], .15), (a, top, .15), (b, top, .15)); R.window((a, wy[0], .02), (b, wy[0], .02), (b, top, .02), (a, top, .02), bars=(n, rows))
+        R.glass((b, wy[0], .15), (a, wy[0], .15), (a, top, .15), (b, top, .15)); nr = rows if top - wy[0] > 4.5 else 1; hr = (top - wy[0]) / nr; [R.window((a, wy[0] + q * hr, .02), (b, wy[0] + q * hr, .02), (b, wy[0] + (q + 1) * hr, .02), (a, wy[0] + (q + 1) * hr, .02), bars=(n, rows if nr == 1 else 1)) for q in range(nr)]
     if not dr: return
     a, b = dr; m = (a + b) / 2; two = b - a > 1.6; leafs = [(names[0], m - (b - a) / 4 + .01, -1), (names[1], m + (b - a) / 4 - .01, 1)] if two else [(names[0], m, 1)]
     n0 = len(R.F)
