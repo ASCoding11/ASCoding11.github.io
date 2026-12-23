@@ -1,6 +1,6 @@
 // Does any hand-made building stand inside another? Compares the roofs (2 m squares, 5 m up or more), and finds pieces flung far from their building (node tests/play.js tests/landmarks-twice.js)
 const r = await ev(async () => {
-  await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); const L = RP.Landmarks, all = {}, two = {}, size = {}, stray = [], skip = /bridge|viaduct|highline|^rails-|^tram$/i, meant = ['stNicholas libertyPark'];   // (the church stands on the park's deck)
+  await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); const L = RP.Landmarks, all = {}, two = {}, size = {}, stray = [], skip = /bridge|viaduct|highline|^rails|^tram$/i, meant = ['stNicholas libertyPark'];   // (the church stands on the park's deck)
   L.list.forEach(o => {
     if (skip.test(o.id)) return; const k = new L.Kit(o, 0); try { k.at(); o.shell(k); } catch (e) { return; } const P = k.P, X = k.X, set = new Set(), far = new Set();
     for (let i = 0; i < X.length; i += 3) {

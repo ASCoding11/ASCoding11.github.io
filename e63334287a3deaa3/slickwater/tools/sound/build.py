@@ -55,6 +55,12 @@ def guns():
     for k, q, ts, lp in (('small', 'X_31P*', (1.08, 5.24), 1900), ('auto', 'G_20P*', (.34, 2.25), 1700), ('rifle', 'C_31P*', None, 1500), ('big', 'K_17P*', (.9, 7.05), 1100)):
         x = load(src(FF + q))
         for t in (ts or hits(x, 2, .6)): y = conv(take(x, t - .004, .5), room('street')).mean(1, keepdims=True)[:int(1.5 * SR)]; y = filt(filt(y, 'lowpass', lp), 'highpass', 60); p.add('far.' + k, level(take(y, 0, 1.4, .004, 1.0), -14, -2, .1))
+    # a breath held behind the scope: in through the nose, out again through the lips, and the big one when there was no air left. Air through a throat: noise with a throat's resonances
+    def breath(dur, peak, f, seed, soft=1.0):
+        n = int(dur * SR); k = np.arange(n) / n; w = np.random.default_rng(seed).standard_normal((n, 1)); y = sum(g * filt(w, 'bandpass', (h * .8, h * 1.25)) for h, g in f); e = np.where(k < peak, np.sin(np.pi / 2 * np.minimum(1, k / peak)) ** 1.6, np.cos(np.pi / 2 * np.maximum(0, k - peak) / (1 - peak)) ** (1.5 * soft)); return y * e[:, None]
+    for j in range(2):
+        p.add('breath.in', level(breath(.62 + .06 * j, .72, ((900, .5), (1900, .8), (3400, .6), (5600, .25)), 40 + j), -30, -6, .2)); p.add('breath.out', level(breath(1.05 + .1 * j, .16, ((520, 1), (1350, .7), (2500, .35)), 50 + j, 1.3), -31, -6, .2))
+        a = breath(.8, .1, ((600, 1), (1450, .9), (2700, .5)), 60 + j, 1.2); b = breath(.55, .6, ((800, .7), (1750, 1), (3100, .6)), 70 + j); p.add('breath.gasp', level(lay2(1.6, (a, 0, 1), (b, .92, .75)), -26, -4, .2))
     return p
 def tails():
     p = Pack('tails', 2, '128k')
@@ -127,9 +133,9 @@ def foley():
     one(p, 'car.shut', 'bsb/1494.flac', .44, .9, -15); one(p, 'car.shut', 'dc/VEHICLES_DOOR*Car_Door_Close*', .01, .38, -15); one(p, 'car.open', 'bsb/1511.flac', .06, .7, -18); one(p, 'car.open', 'dc/VEHICLES_DOOR*Car_Door_Open*', .02, .28, -18)
     one(p, 'lift', 'dc/MACHINES_ELEVATOR*', 0, 15, -20, .02, .4)
     return p
-def bed(name, q, ts, dur=26, lufs=-26, ch=2, rate='88k', **o):
+def bed(name, q, ts, dur=26, lufs=-26, ch=2, rate='64k', **o):
     """a background that goes round for ever, in a file of its own. Several stretches of the same recording laid over each other: a crowd twice as thick, and nobody's words can be made out"""
-    p = Pack(name, ch, rate); x = load(src(q), ch); y = sum(take(x, t - 1.6, dur + 1.6, .0001, .0001) for t in ts); y = ops(y, dict(dict(hp=60), **o))
+    p = Pack(name, ch, rate, hz=32000); x = load(src(q), ch); y = sum(take(x, t - 1.6, dur + 1.6, .0001, .0001) for t in ts); y = ops(y, dict(dict(hp=60), **o))
     # evened out: a bang that would be heard every time round is held down
     e = S.sosfiltfilt(S.butter(2, 1.2 / (SR / 2), output='sos'), np.abs(y).mean(1)); m = np.median(e); y *= np.minimum(1, (m * 1.9 / np.maximum(e, 1e-6)) ** .8)[:, None]
     z, n = loop(y, 1.6, dur - .1); p.add(name, level(z, lufs, -3, 3), n); return p
@@ -140,12 +146,37 @@ BEDS = {
     'river': lambda: bed('river', NY + '66548*/*', (84, 58)), 'rain': lambda: bed('rain', NY + '63719_73411/*', (42, 206)), 'downpour': lambda: bed('downpour', 'dc/RAIN*Heavy*', (8, 40)), 'platform': lambda: bed('platform', NY + '48073*/*', (6, 40)),
     'hall': lambda: bed('hall', NY + '21692*/*', (180, 60, 214)), 'hvac': lambda: bed('hvac', NY + '63727*/*', (18,), dur=15, ch=1, rate='64k'), 'bar': lambda: bed('bar', 'usc_amb/RESTAURANT*Busy_rest*', (3, 14), hp=90), 'wind': lambda: bed('wind', NY + '15590*/*', (122,), lp=2600),
     'play': lambda: bed('play', NY + '59760*/*', (118, 218, 300, 340)),
+    # what one district has and the others haven't (js/citysound.js AIR)
+    'market': lambda: bed('market', NY + '53316*/*', (194, 216, 236, 60)), 'kitchen': lambda: bed('kitchen', NY + '45099*/*', (106, 180, 262), hp=110), 'lunch': lambda: bed('lunch', NY + '57942*/*', (2, 30, 82, 180), hp=80), 'drive': lambda: bed('drive', NY + '56095*/*', (92, 196), hp=40),
+    'shoes': lambda: shoes(), 'jazzdoor': lambda: door('jazzdoor', 'blue2', 96, 8, 1300), 'beatdoor': lambda: door('beatdoor', 'base1', 122, 4, 260), 'cables': lambda: cables(),
 }
+def shoes(dur=22):
+    """hundreds of people in good shoes on stone, all going to work: nine walkers at a time, each with a step and a way of their own"""
+    p = Pack('shoes', 2, '64k', hz=32000); r = np.random.default_rng(8); n = int(dur * SR); y = np.zeros((n, 2)); K = []
+    for q, m, d in (('usc_steps/R11-35*', 10, .22), ('usc_steps/R27-45*', 8, .28), ('usc_steps/R11-07*', 6, .26)): x = load(src(q)); K.append([(lambda c: c / np.abs(c).max())(take(x, t, d, .001, d * .6)) for t in hits(x, m, d)])
+    for w in range(int(dur * 1.5)):
+        k = K[(0, 1, 1, 2)[w % 4]]; t0 = r.random() * dur; beat = .47 + r.random() * .1; go = 5 + r.random() * 4; a = r.random() * 2 - 1; near = .25 + r.random() ** 2 * .75; rate = .92 + r.random() * .16
+        for j in range(int(go / beat)):
+            u = j * beat / go; c = pitch(k[int(r.integers(len(k)))], rate) * near * np.sin(np.pi * u) ** .8 * (.7 + .3 * r.random()); i = int((t0 + j * beat + r.normal(0, .012)) * SR) % n; pan = np.clip(a + (u - .5) * 1.6 * (1 if w % 2 else -1), -1, 1); q = np.arange(i, i + len(c)) % n; y[q] += c * np.sqrt([(1 - pan) / 2, (1 + pan) / 2])
+    y = filt(np.concatenate([y, y, y]), 'highpass', 90); pad = int(.12 * SR); p.add('shoes', level(y[n - pad:2 * n + pad], -25, -3, 3), n / SR); return p
+def door(name, song, bpm, bar, lp):
+    """one of our own pieces (songs.py) as the street gets it: through a shut door, eight bars that go round"""
+    p = Pack(name, 1, '48k', hz=32000); b = 240 / bpm; import cut; x = cut.load(OUT + '/%s.mp3' % song); y, n = loop(x, bar * b, 8 * b, .05); z = filt(filt(y, 'lowpass', lp, 2), 'highpass', 38); z += filt(filt(y, 'bandpass', (lp, 3200)), 'lowpass', 2200) * .1; p.add(name, level(z, -22, -2, 3), n); return p
+def cables(dur=20):
+    """high over a river between stone towers: the wind makes the suspender ropes sing, each at a note of its own, and the note rises with every gust"""
+    p = Pack('cables', 2, '64k', hz=32000); r = np.random.default_rng(31); n = int(dur * SR); k = np.arange(n) / SR; y = np.zeros((n, 2)); f = np.fft.rfftfreq(n, 1 / SR)
+    slow = lambda hz: (lambda a: a / np.abs(a).max())(np.fft.irfft((f < hz) * (f > 0) * np.exp(2j * np.pi * r.random(len(f))), n)); gust = .55 + .45 * slow(.22)
+    for i, h in enumerate((172, 231, 287, 344, 459, 611, 918)):
+        c = np.cos(2 * np.pi * np.arange(3) / 3); band = np.fft.irfft(np.exp(-((f - h) / (h * .06)) ** 2) * np.exp(2j * np.pi * r.random(len(f))), n); band /= np.abs(band).max(); pan = r.random() * 1.6 - .8; y += (band * np.clip(gust + .35 * slow(.4), 0, 2) ** 2 / (1 + i * .35))[:, None] * np.sqrt([(1 - pan) / 2, (1 + pan) / 2])
+    for c in range(2): w = np.fft.irfft((np.maximum(f, 40) / 200) ** -.8 * (f > 60) / (1 + (f / 1500) ** 4) * np.exp(2j * np.pi * r.random(len(f))), n); y[:, c] += w / np.abs(w).max() * gust * 1.5
+    pad = int(.12 * SR); p.add('cables', level(np.concatenate([y[-pad:], y, y[:pad]]), -27, -3, 3), n / SR); return p
 def loudest(q, a, b, dur, at=.4):
     x = load(src(q)); e = env(x, 50); k = int(a / .05) + int(np.argmax(e[int(a / .05):int(b / .05)])); return max(a, min(b - dur, k * .05 - dur * at))
-def city():
-    p = Pack('city', 1, '96k'); f = dict(fi=.6)
-    def ev(name, q, a, b, dur, lufs=-18, at=.4, fi=.5, fo=1.0, **o): p.add(name, level(ops(take(load(src(q)), loudest(q, a, b, dur, at), dur, fi, fo), dict(dict(hp=60), **o)), lufs, -1.5, .4))
+def city(which='city'):
+    """what a street needs from its first minute (city), and what comes later or seldom (far: sirens, trucks, aircraft, dogs, thunder)"""
+    q_ = Pack(which, 1, '80k' if which == 'city' else '64k', hz=32000); FIRST = {'horn.far', 'horn', 'airbrake', 'pigeon', 'flap', 'subway', 'flag'}
+    class p: ch = 1; add = staticmethod(lambda name, y, n=0: (name in FIRST) == (which == 'city') and q_.add(name, y, n))
+    def ev(name, q, a, b, dur, lufs=-18, at=.4, fi=.5, fo=1.0, **o): (name in FIRST) == (which == 'city') and p.add(name, level(ops(take(load(src(q)), loudest(q, a, b, dur, at), dur, fi, fo), dict(dict(hp=60), **o)), lufs, -1.5, .4))
     N = NY + '63719_73383/*'; ev('siren.near', N, 12, 62, 15, fi=2, fo=4, at=.5, hp=250); N = NY + '63719_73409/*'; ev('siren.far', N, 0, 40, 16, fi=3, fo=5, at=.5, hp=250); ev('siren.far', NY + '56398*/*', 146, 184, 15, fi=3, fo=5, at=.5, hp=300)
     ev('horn.far', N, 80, 92, 3); ev('horn.far', N, 118, 134, 3.2); ev('horn.far', NY + '19153*/*', 758, 772, 2.6)
     for i in ('3593', '3594', '2721'): one(p, 'horn', 'bsb/%s.flac' % i, .0, 1.5, -14, hp=150)
@@ -159,7 +190,10 @@ def city():
     for a in (62, 88): ev('ball', NY + '62776*/*', a, a + 14, 5, fi=.1, hp=90)
     ev('subway', NY + '48073*/*', 74, 100, 15, -16, fi=4, fo=5, at=.5); ev('subway', NY + '46717*/*', 156, 176, 13, -16, fi=3, fo=4, at=.5)
     many(p, 'thunder', 'usc_thunder/*Rolling*', 1, 9, -13, fo=5, gap=1); many(p, 'thunder', 'usc_thunder/*strong_distant*', 1, 5, -13, fo=3, gap=1)
-    return p
+    # a truck backs up to a cellar door on Stanton Street at five in the morning; a flag rope against its pole in an empty street
+    ev('backing', NY + '31474*/*', 318, 334, 11, -20, fi=1.5, fo=3); ev('backing', NY + '31474*/*', 200, 216, 10, -20, fi=1.5, fo=3)
+    r = np.random.default_rng(12); [p.add('flag', level(lay2(2.8, *[(ring([(740 * (1 + .03 * j), 1), (1890, .5), (3270, .25)], .22, seed=i), .1 + i * .52 + r.random() * .3, .35 + r.random() * .65) for i in range(4 + j)]), -22, -2, .2)) for j in range(2)]
+    return q_
 def cars():
     """engines (tools/sound/engine.py for the revs, real cars for ticking over), tyres, road, air, starts and the electronic siren"""
     import engine as En
@@ -276,13 +310,13 @@ def rotor():
     r = np.random.default_rng(5)
     for j in range(4): n = int(.7 * SR); k = np.arange(n) / SR; th = np.sin(2 * np.pi * np.cumsum(62 + 60 * np.exp(-k / .05)) / SR) * np.exp(-k / .11); sp = filt(r.standard_normal((n, 1)), 'bandpass', (500, 5500))[:, 0] * np.minimum(1, k / .03) * np.exp(-k / .16); p.add('hull', level((th * (.8 + .1 * j) + sp * .5)[:, None], -16, -1.5, .1))
     return p
-PACKS = dict(**{k: functools.partial(places, k) for k in ('bridge', 'bells', 'water', 'town')}, rotor=rotor, things=things, cars=cars, guns=guns, tails=tails, hits=hits_, foley=foley, city=city, **BEDS)
+PACKS = dict(**{k: functools.partial(places, k) for k in ('bridge', 'bells', 'water', 'town')}, rotor=rotor, things=things, cars=cars, guns=guns, tails=tails, hits=hits_, foley=foley, city=city, far=functools.partial(city, 'far'), **BEDS)
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); ix = os.path.join(OUT, 'index.json'); X = json.load(open(ix)) if os.path.exists(ix) else {}
     for k in sys.argv[2:] or PACKS:
         PACK = k; p = PACKS[k](); X[k] = p.write(OUT)
         print('%-7s %5.1f s  %3d clips  %5.0f KB   %s' % (k, X[k]['len'], sum(map(len, X[k]['clips'].values())), os.path.getsize('%s/%s.mp3' % (OUT, k)) / 1000, ' '.join('%s:%d' % (n, len(c)) for n, c in X[k]['clips'].items())))
-        X[k]['from'] = sorted(USED[k]); X[k]['v'] = zlib.crc32(open('%s/%s.mp3' % (OUT, k), 'rb').read()) % 100000   # (a changed pack gets a new address, so no browser keeps the old one)
+        X[k]['from'] = sorted(USED.get(k, [])); X[k]['v'] = zlib.crc32(open('%s/%s.mp3' % (OUT, k), 'rb').read()) % 100000   # (a changed pack gets a new address, so no browser keeps the old one)
     import fcntl
     with open('/tmp/sound-index.lock', 'w') as l:      # several builds may run side by side
-        fcntl.flock(l, fcntl.LOCK_EX); Y = json.load(open(ix)) if os.path.exists(ix) else {}; Y.update({k: X[k] for k in sys.argv[2:] or PACKS}); json.dump(Y, open(ix, 'w'), separators=(',', ':'))
+        fcntl.flock(l, fcntl.LOCK_EX); Y = json.load(open(ix)) if os.path.exists(ix) else {}; Y.update({k: X[k] for k in sys.argv[2:] or PACKS}); open(ix + '.new', 'w').write(json.dumps(Y, separators=(',', ':'))); os.replace(ix + '.new', ix)      # (whole or not at all: another build may be reading it)

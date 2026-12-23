@@ -18,7 +18,7 @@
 
   // ------------------------------------------------------------------ districts: [name, x0, x1, z0, z1], the first that fits
   var Z = [
-    ['Central Park', -262, 583, -5290, -1150], ['Roosevelt Island', 1850, 2320, -3400, -150], ['Upper West Side', -1800, -262, -5400, -1150], ['East Harlem', 583, 2500, -5400, -4080], ['Upper East Side', 583, 2300, -4080, -1150],
+    ['Central Park', -262, 583, -5290, -1150], ['Roosevelt Island', 2215, 2640, -3560, -150], ['Upper West Side', -1800, -262, -5400, -1150], ['East Harlem', 583, 2500, -5400, -4080], ['Upper East Side', 583, 2300, -4080, -1150],
     ['Hudson Yards', -1500, -690, 880, 1330], ["Hell's Kitchen", -1800, -250, -1150, 880], ['Theater District', -250, 310, -760, 350], ['Midtown East', 960, 2000, -1150, 350], ['Midtown', -250, 960, -1150, 350],
     ['Garment District', -250, 310, 350, 1120], ['Murray Hill', 860, 2100, 350, 1080], ['Midtown South', 310, 860, 350, 1400], ['Meatpacking District', -900, -400, 2330, 2780], ['Chelsea', -1500, 310, 880, 2480], ['Kips Bay', 1080, 2300, 1080, 1800], ['Flatiron District', 310, 850, 1400, 2200], ['Gramercy', 850, 2300, 1080, 2480], ['Union Square', 310, 850, 2200, 2480],
     ['West Village', -1300, 130, 2480, 3560], ['Greenwich Village', 130, 1010, 2480, 3560], ['Alphabet City', 1900, 2950, 2480, 3600], ['East Village', 1010, 1900, 2480, 3560],
@@ -129,7 +129,7 @@
   // ------------------------------------------------------------------ where you are
   var hereT = 0;
   function where(dt) {
-    if ((hereT -= dt) > 0) return; hereT = 0.4; var p = G.player.pos, a = S.nice(clean(RP.Roads.name(p.x, p.z))), b = S.zone(p.x, p.z), wet = RP.City.kind(p.x, p.z) === 255; if (wet && !RP.Roads.deck(p.x, p.z, p.y + 1)) a = '';
+    if ((hereT -= dt) > 0) return; hereT = 0.4; var p = G.player.pos, a = S.nice(clean(RP.Roads.name(p.x, p.z, p.y) || RP.Roads.name(p.x, p.z))), b = S.zone(p.x, p.z), wet = RP.City.kind(p.x, p.z) === 255; if (wet && !RP.Roads.deck(p.x, p.z, p.y + 1)) a = '';
     if (a !== S.street) { S.street = a; RP.emit('street', a); } if (b !== S.district) { S.district = b; RP.emit('district', b); }
   }
   RP.sys.add('gps', { order: 89, init: build, start: function () { drop(); forId = null; hereT = askT = 0; }, clear: function () { drop(); S.goal = null; S.street = S.district = ''; if (chev) chev.visible = spot.visible = false; },

@@ -43,15 +43,17 @@
   // What nobody misses in the first minute comes after the title: S.later('buses', fn, rank) in your load(). fn() gives a Promise; they run one after the
   // other, lowest rank first (50), so they never take the line away from the streets. Until yours is through, do with what you have. It gives a Promise that
   // is through when yours is; S.need('buses') moves it to the front (a mission that cannot begin without). Tests and test pages get everything before they start.
-  var Q = [], busy = false, open = false, idle = [];
+  var Q = [], busy = 0, since = 0, again = 0, open = false, idle = [];
   S.later = function (name, fn, rank) { var j = { name: name, fn: fn, rank: rank == null ? 50 : rank }; j.p = new Promise(function (ok) { j.ok = ok; }); Q.push(j); S.late[name] = j; if (open) next(); return j.p; };
   S.late = {};
-  S.need = function (name) { var j = S.late[name]; if (!j) return Promise.resolve(); j.rank = -1; return j.p; };
+  S.need = function (name) { var j = S.late[name]; if (!j) return Promise.resolve(); if (!j.done && j.rank !== -1) { j.rank = -1; if (open) next(); } return j.p; };
   S.rest = function () { open = true; return new Promise(function (ok) { idle.push(ok); next(); }); };
+  // (one after the other, so nothing stutters; a second one runs beside a job that takes more than a second, and at once whatever somebody needs now)
   function next() {
-    if (busy) return; if (!Q.length) { idle.splice(0).forEach(function (f) { f(); }); return; }
-    Q.sort(function (a, b) { return a.rank - b.rank; }); var j = Q.shift(), t = performance.now(); busy = true;
-    Promise.resolve().then(j.fn).catch(function (e) { console.error('[later: ' + j.name + ']', e); }).then(function () { j.ms = performance.now() - t; j.done = true; busy = false; j.ok(); next(); });
+    if (!Q.length) { if (!busy) idle.splice(0).forEach(function (f) { f(); }); return; } Q.sort(function (a, b) { return a.rank - b.rank; });
+    if (busy > 1) return; if (busy && Q[0].rank >= 0 && performance.now() - since < 1000) { if (!again) again = setTimeout(function () { again = 0; next(); }, 1050); return; }
+    var j = Q.shift(), t = since = performance.now(); busy++;
+    Promise.resolve().then(j.fn).catch(function (e) { console.error('[later: ' + j.name + ']', e); }).then(function () { j.ms = performance.now() - t; j.done = true; busy--; j.ok(); next(); });
   }
 
   // ------------------------------------------------------------------ saves

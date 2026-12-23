@@ -17,6 +17,7 @@
 
   K.mission({
     id: 'lunch-rush', num: 2, title: 'Lunch Rush', kind: 'story', who: 'mara', giver: 'nell', at: 'diner', needs: ['borrowed-time'], pay: 600,
+    people: ['nell', 'nyf14', 'nym14', 'sentry'],
     blurb: "Who bought Walter's loan? Nell knows how to ask: with lunch. Nobody has ever looked twice at a person holding soup.",
     setup: function (mm) { K.be('mara'); },
     steps: [
