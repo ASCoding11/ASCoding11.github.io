@@ -128,7 +128,7 @@
     // ---- the Locker (locker.js; captains only for now): its screen, and every item's name and line of text ----
     'Locker': 'Casillero', 'LOCKER': 'CASILLERO', 'Locker section': 'Sección del casillero', 'Items': 'Objetos', 'Outfits': 'Trajes', 'Hats': 'Sombreros', 'Gun skins': 'Diseños de armas',
     'Done': 'Listo', 'Plain': 'Básico', 'Your own look.': 'Tu aspecto de siempre.', 'Your own headgear.': 'Tu gorro de siempre.', 'The gun as it comes.': 'El arma tal cual.',
-    'Outfits, hats and gun skins. Captains only for now.': 'Trajes, sombreros y diseños de armas. Por ahora solo para capitanes.',
+    'Outfits, hats and gun skins.': 'Trajes, sombreros y diseños de armas.',
     'Everything is free to wear while the Locker is captains only. Looks only: every fighter has the same hit box, and gun skins keep the rarity colour.': 'Todo se puede usar gratis mientras el casillero sea solo para capitanes. Es solo apariencia: todos los luchadores tienen la misma zona de impacto y los diseños de armas mantienen el color de rareza.',
     'common': 'común', 'uncommon': 'poco común', 'rare': 'raro', 'epic': 'épico', 'legendary': 'legendario',
     'Soccer Kit': 'Uniforme de fútbol', 'A red jersey with a white 10 on the back, white shorts and red boots.': 'Una camiseta roja con un 10 blanco en la espalda, short blanco y botines rojos.',

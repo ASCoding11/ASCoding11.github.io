@@ -7,6 +7,8 @@
  *   Store.has(sku)     → Promise of true / false
  *   Store.buy(sku)     → asks the player to sign in with Google if they haven't, then sends them to Stripe's payment page;
  *                        afterwards Stripe brings them back to this page with ?purchase=success (or cancel) &sku=…
+ *                        Store.buy(sku, { tab, back }): the payment page opens in tab (a window the click opened) and
+ *                        comes back there to the page back, so this page stays open (the shop inside a game)
  *   Store.returned()   → { status: 'success' | 'cancel', sku } when the page was just opened that way (and tidies the
  *                        address), else null. On success the item can take a few seconds to show up in owned():
  *                        Store.waitFor(sku) polls for it.
@@ -75,12 +77,14 @@
     owned: function () { return user().then(function (u) { return u ? call('owned', u).then(function (d) { return d.items || {}; }) : {}; }); },
     has: function (sku) { return Store.owned().then(function (o) { return !!o[sku]; }); },
     // Call straight from a click, so the sign-in window isn't blocked.
-    buy: function (sku) {
+    buy: function (sku, opts) {
+      var tab = opts && opts.tab, back = (opts && opts.back) || location.href;
       var s = site(), u0 = s ? google(s.user()) : null;
       return (u0 ? Promise.resolve(u0) : user().then(function (u) { return u || signIn(); })).then(function (u) {
         if (!u) throw new Error('Sign in with Google to buy items.');
-        return call('checkout', u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sku: sku, back: location.href }) });
+        return call('checkout', u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sku: sku, back: back }) });
       }).then(function (d) {
+        if (tab) { tab.location.href = d.url; return d; }
         // A game open inside the Back Room page goes to Stripe in the whole tab, and comes back to the game's own page.
         try { (window.top || window).location.href = d.url; } catch (e) { location.href = d.url; }
         return d;

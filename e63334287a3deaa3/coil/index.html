@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open the Wardrobe while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="coil" data-name="Slither Snake" data-items="cl-color cl-animal cl-design cl-object cl-head cl-trail cl-burst" data-locker="#wardrobeBtn" data-gate="wardrobe"></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Slither Snake's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1518,9 +1519,12 @@ function wrLoad(){
     wrSync();
   }).catch(e=>{wrAsked=false;console.error(e)});
 }
+// my own look, without what I haven't won while the shop is open (../gameshop.js); other players' looks come as they are
+const WR_SLOT={c:'color',a:'animal',d:'design',o:'object',h:'head',t:'trail',b:'burst'};
+function wrOwn(v){return typeof v==='string'&&window.GameShop?v.split('.').filter(t=>GameShop.has(WR_SLOT[t[0]],+t.slice(1))).join('.'):v}
 function wrSync(){
   const on=wardrobeOn();
-  myLook=on?lookOf(store.get('look','')):null;
+  myLook=on?lookOf(wrOwn(store.get('look',''))):null;
   if(on&&!WR)wrLoad();
   if(player&&player.local)player.look=myLook;
   if(WR)WR.access(on);

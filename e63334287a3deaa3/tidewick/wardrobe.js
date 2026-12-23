@@ -23,7 +23,7 @@ window.TidewickWardrobe = function (X) {
 const { C, GRIDS, look, game, store, $ } = X;
 const GAME = 'tidewick';
 const SLOTS = [['outfit', 'o', 'Outfits'], ['hat', 'h', 'Hats'], ['face', 'f', 'Face'], ['trail', 't', 'Trails']];
-const LIST = {}; for (const [s] of SLOTS) LIST[s] = C.gameItems(GAME, s);
+const LIST = {}; for (const [s] of SLOTS) LIST[s] = window.GameShop ? GameShop.mine(C.gameItems(GAME, s)) : C.gameItems(GAME, s);   // while the shop is open, only what this player has won (../gameshop.js)
 const PAD = 8;                         // rows added above every sprite, for hats
 const LINE = '#2a1d3a', SKIN = '#f8d8a8';
 const MIN_CR = 4.5;   // every outfit's coat stands out from the dusk sky (#2a2a66) at least this much (mean contrast; the raincoat is 8.2)
@@ -364,7 +364,7 @@ function buildUI() {
   $('tTop').insertBefore(t, $('tTop').firstChild);
   for (const el of [b, t]) el.addEventListener('click', e => { e.stopPropagation(); open(); el.blur(); });
   const sec = document.createElement('div'); sec.id = 'twWr'; sec.hidden = true; sec.setAttribute('role', 'dialog'); sec.setAttribute('aria-modal', 'true'); sec.setAttribute('aria-labelledby', 'twWrH');
-  sec.innerHTML = '<div class="card"><div class="hd"><h2 id="twWrH">Wardrobe<span class="cap">Captains</span></h2><button class="tbtn primary" id="twWrDone" type="button">Done</button></div>' +
+  sec.innerHTML = '<div class="card"><div class="hd"><h2 id="twWrH">Wardrobe<span class="cap gs-cap">Captains</span></h2><button class="tbtn primary" id="twWrDone" type="button">Done</button></div>' +
     '<div class="body"><div class="pv"><canvas id="twWrPv" width="46" height="50"></canvas><div><b id="twWrName"></b><br><small id="twWrDesc"></small></div></div>' +
     '<div><div class="tabs" id="twWrTabs" role="group"></div><div class="grid" id="twWrGrid"></div></div></div></div>';
   document.body.appendChild(sec);
@@ -425,6 +425,7 @@ function drawPreview() {
   if (T) for (let i = 0; i < 5; i++) { const a = (pvT + i * 9) % 40; drawPart(g, { age: a % T.life, c: i }, T, 4 - Math.floor(a / 10), cv.height - 10 - Math.floor(a * -T.rise)); }
 }
 function access() {
+  worn = readLook();
   const on = !!X.on;
   if (on) buildUI();
   for (const id of ['twWrBtn', 'twWrBtnT']) { const el = $(id); if (el) el.hidden = !on; }

@@ -15,6 +15,8 @@
  *
  *   may(open, name, remember)   "may this player see it?": true when the feature's own switch `open` is on, OR the
  *                               account signed in on this site is a captain, OR the test switch ?<name>=1 is used
+ *                               OR this game's shop is open and the player has won something for it (gameshop.js,
+ *                               data-gate): its locker opens for them, with only what they have in it
  *   open(open, name, remember)  the same without the captains' pass, for the parts that stay shut for captains too
  *                               (the shop, the wallet, earning and buying: cosmetics.js's on())
  *   test(name, remember)        the test switch alone: ?<name>=1 in the page address (or in the address of the page
@@ -27,6 +29,7 @@
  *                               show for anyone else while the page is still finding out.
  *   known(), ready              whether the first check has finished; a promise for it (resolves with captain())
  *   onChange(fn)                fn(captain) whenever the answer changes: the account became known, or signed out
+ *   changed()                   tell those listeners to look again (gameshop.js: what the player owns changed)
  *
  * WHO IS A CAPTAIN: every account in miles.js's OWNERS (shown as Captain) and, while VICE_CAPTAINS_TOO below is true,
  * VICE_CAPTAINS (shown as Vice Captain). The lists stay in miles.js, the one place they are kept: this file asks
@@ -169,6 +172,7 @@
 
   // ---------------- The answer ----------------
   var cap = false, known = false, uid = '', seq = 0, listeners = [], accountListeners = [], readyDone, ready = new Promise(function (r) { readyDone = r; });
+  function tellAll() { listeners.forEach(function (f) { try { f(cap); } catch (e) { try { console.error(e); } catch (_) {} } }); }
   function settle(n, c, u) {
     if (n !== seq) return;                 // a newer check is running: its answer is the one that counts
     var changed = c !== cap, moved = u !== uid;
@@ -176,7 +180,7 @@
     if (!known) { known = true; readyDone(cap); }
     if (moved) accountListeners.forEach(function (f) { try { f(uid); } catch (e) { try { console.error(e); } catch (_) {} } });
     if (!changed) return;
-    listeners.forEach(function (f) { try { f(cap); } catch (e) { try { console.error(e); } catch (_) {} } });
+    tellAll();
     try { document.dispatchEvent(new CustomEvent('backroom:captain', { detail: { captain: cap } })); } catch (e) {}
   }
   function isCaptain(M, id) { return !!M && !!id && (M.isOwner(id) || (VICE_CAPTAINS_TOO && M.isVice(id))); }
@@ -236,13 +240,14 @@
   window.addEventListener('storage', function (e) { if (e.key && e.key.indexOf('br-perks:') === 0) tellPerks(e.key.slice(9), e.newValue !== 'off'); });
 
   window.BackRoomCaptains = {
-    may: function (open, name, remember) { return !!open || cap || test(name, remember); },
+    may: function (open, name, remember) { return !!open || cap || test(name, remember) || !!(window.GameShop && window.GameShop.unlocks && window.GameShop.unlocks(name)); },
     open: function (open, name, remember) { return !!open || test(name, remember); },
     test: test,
     captain: function () { return cap; },
     known: function () { return known; },
     ready: ready,
     onChange: function (f) { if (typeof f === 'function') listeners.push(f); },
+    changed: tellAll,
     check: check,
     gift: gift,
     giftsReady: function () { return lists().then(function () {}, function () {}); },

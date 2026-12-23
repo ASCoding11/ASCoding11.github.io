@@ -73,8 +73,9 @@ else {
   var sys = ['stream', 'player', 'vehicle', 'traffic', 'peds', 'actors', 'heat', 'mission', 'missions/first', 'missions/road', 'missions/burglary', 'orders', 'garage', 'finds', 'audio', 'music', 'hints', 'hud'];
   var only = new URLSearchParams(location.search).get('only');
   if (only !== null) { only = only.split(','); sys = sys.filter(function (s) { return only.indexOf(s) >= 0 || only.indexOf(s.split('/')[0]) >= 0; }); }
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../carkit.js', '../scenery.js', 'js/core.js', 'js/city.js', 'js/sites.js', 'js/render.js', 'js/people.js', 'js/shapes.js', 'js/crowd.js', 'js/input.js'].concat(sys.map(function (s) { return 'js/' + s + '.js'; }), ['../captains.js', '../shop/catalog/slickwater.js', '../lockerkit.js', 'locker.js', 'js/main.js']);
-  for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../carkit.js', '../scenery.js', 'js/core.js', 'js/city.js', 'js/sites.js', 'js/render.js', 'js/people.js', 'js/shapes.js', 'js/crowd.js', 'js/input.js'].concat(sys.map(function (s) { return 'js/' + s + '.js'; }), ['../captains.js', '../gameshop.js', '../shop/catalog/slickwater.js', '../lockerkit.js', 'locker.js', 'js/main.js']);
+  var shop = ' data-game="slickwater" data-name="Grand Burglary" data-after=".scr-title [data-act=settings]|[data-act=settings]" data-at="before" data-inner="face"';      // the shop in this game (gameshop.js)
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"' + (/gameshop/.test(files[i]) ? shop : '') + '><\/script>');
 }
 </script>
 </body>
