@@ -31,9 +31,13 @@ for (const id of places) {
   for (const s of place.sights) {
     assert.ok(!seen.has(s.id), `${id}: two sights are called ${s.id}`); seen.add(s.id);
     assert.ok(s.name && s.by && s.text.length > 40, `${id}/${s.id}: needs a name, a line under it and its story`);
-    assert.ok(within(s.go, 0), `${id}/${s.id}: you arrive off the map`); const b = indoors(P, s.go[0], s.go[1]); assert.ok(!b, `${id}/${s.id}: you arrive inside ${b && (b.n || 'a building')}`);
-    assert.ok(Math.hypot(s.x - s.go[0], s.y - s.go[1]) < 110, `${id}/${s.id}: you arrive too far from it`);
+    assert.ok(within(s.go, 0), `${id}/${s.id}: you arrive off the map`); const b = s.go[4] === undefined && indoors(P, s.go[0], s.go[1]); assert.ok(!b, `${id}/${s.id}: you arrive inside ${b && (b.n || 'a building')}`);
+    assert.ok(Math.hypot(s.x - s.go[0], s.y - s.go[1]) < Math.max(110, (s.tall || 0) * 0.7), `${id}/${s.id}: you arrive too far from it`);   // tall: how high it is in metres, for something you can only see whole from further back
     if (s.fly) for (const p of s.fly.from) assert.ok(within(p, 60) && p[2] > 1, `${id}/${s.id}: its flight leaves the map or the air`);
+  }
+  for (const l of place.lifts || []) {   // doors that lead up or down inside something tall
+    assert.ok(l.at.length === 4 && l.at.every(Number.isFinite) && within(l.at, 0), `${id}: a lift stands off the map`);
+    for (const t of l.to) assert.ok(typeof t[0] === 'string' && t.length === 6 && t.slice(1).every(Number.isFinite) && within(t.slice(1), 0) && place.lifts.some(m => Math.hypot(m.at[0] - t[1], m.at[1] - t[2]) < 25 && Math.abs(m.at[3] - t[5]) < 2), `${id}: the lift to ${t[0]} leaves you where there is no way back`);
   }
   assert.ok(!indoors(P, place.start[0], place.start[1]), `${id}: the walk starts inside a building`);
 

@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Explore: climb the Eiffel Tower, girder by girder": "Explore: sube a la Torre Eiffel, viga a viga",
+    "Explore": "Explore",
+    "Climb the tower": "Subir a la torre",
+    "Take the stairs up the south leg on foot, or ride the lift to all three floors and look down through the glass one.": "Sube a pie por las escaleras de la pata sur, o toma el ascensor a las tres plantas y mira hacia abajo por el suelo de cristal.",
+    "Find Gustave Eiffel’s own room at the very top, with him and Thomas Edison still sitting in it.": "Encuentra la habitación de Gustave Eiffel en lo más alto, con él y Thomas Edison todavía sentados dentro.",
+    "See the rooftops of Paris out to the horizon, and pick out Notre-Dame, the Arc de Triomphe and Sacré-Cœur.": "Mira los tejados de París hasta el horizonte y busca Notre-Dame, el Arco de Triunfo y el Sacré-Cœur.",
+    "Cross the Seine to the Trocadéro, where twenty water cannons fire at the tower. Then come back at sunset.": "Cruza el Sena hasta el Trocadéro, donde veinte cañones de agua disparan hacia la torre. Y vuelve al atardecer.",
+    "Explore: stand on the Statue of Liberty’s torch": "Explore: sube a la antorcha de la Estatua de la Libertad",
+    "Explore": "Explore",
+    "Climb the statue": "Subir a la estatua",
+    "Go up to the torch, closed to visitors since 1916, and look out over all of New York Harbor.": "Sube a la antorcha, cerrada al público desde 1916, y contempla todo el puerto de Nueva York.",
+    "Stand inside the crown and look through its 25 windows.": "Entra en la corona y mira por sus 25 ventanas.",
+    "Walk all of Liberty Island: the star fort, the museum with the first torch, and the grass on its roof.": "Recorre toda la isla de la Libertad: el fuerte en forma de estrella, el museo con la primera antorcha y la hierba de su tejado.",
+    "Watch the ferries cross to Manhattan, or come back after dark when 11,000 buildings light up across the water.": "Mira cómo los transbordadores cruzan a Manhattan, o vuelve de noche, cuando se encienden 11.000 edificios al otro lado del agua.",
     "Explore: walk the National Mall in 3D": "Explore: recorre el National Mall en 3D",
     "Explore": "Explore",
     "Walk the National Mall": "Recorrer el National Mall",

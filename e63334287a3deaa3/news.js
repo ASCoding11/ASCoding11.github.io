@@ -117,6 +117,18 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.181', title: 'Explore: climb the Eiffel Tower, girder by girder', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Climb the tower', href: '/explore/eiffel-tower/'}, items: [
+      'Take the stairs up the south leg on foot, or ride the lift to all three floors and look down through the glass one.',
+      'Find Gustave Eiffel’s own room at the very top, with him and Thomas Edison still sitting in it.',
+      'See the rooftops of Paris out to the horizon, and pick out Notre-Dame, the Arc de Triomphe and Sacré-Cœur.',
+      'Cross the Seine to the Trocadéro, where twenty water cannons fire at the tower. Then come back at sunset.']},
+    {date: '2026-12-23', version: '2.180', title: 'Explore: stand on the Statue of Liberty’s torch', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Climb the statue', href: '/explore/statue-of-liberty/'}, items: [
+      'Go up to the torch, closed to visitors since 1916, and look out over all of New York Harbor.',
+      'Stand inside the crown and look through its 25 windows.',
+      'Walk all of Liberty Island: the star fort, the museum with the first torch, and the grass on its roof.',
+      'Watch the ferries cross to Manhattan, or come back after dark when 11,000 buildings light up across the water.']},
     {date: '2026-12-23', version: '2.179', title: 'Explore: walk the National Mall in 3D', kind: 'feature',
      tags: ['Explore'], link: {text: 'Walk the National Mall', href: '/explore/national-mall/'}, items: [
       'Climb the steps of the Lincoln Memorial, go inside and stand in front of the statue.',

@@ -203,7 +203,7 @@
   var FIN = {
     1: { metal: ['#c3c8cd', 0.34, 0.95], brush: 1 },
     2: { metal: ['#24457f', 0.4, 0.55], wood: ['#132340', 0.6, 0.1] },
-    3: { metal: ['#24272b', 0.5, 0.85], wood: ['#8a5228', 0.38, 0], grain: '#3a1c0b' },
+    3: { metal: ['#24272b', 0.5, 0.85], wood: ['#5f3b22', 0.38, 0], grain: '#24110a' },
     4: { metal: ['#c9cdd2', 0.3, 0.95], cut: '#25282c', wood: ['#1a1b1e', 0.5, 0.1] },
     5: { metal: ['#30343a', 0.22, 0.95], wood: ['#efe7dc', 0.16, 0.1], pearl: 1 },
     6: { metal: ['#24366e', 0.1, 1], wood: ['#0b0f1e', 0.22, 0.5], flip: '#a8d4ff' },
@@ -216,22 +216,22 @@
   function finishMat(no, part) {
     var k = no + part; if (finMat[k]) return finMat[k];
     var d = FIN[no], c = d[part]; if (!c) return (finMat[k] = null);
-    var m = new T.MeshStandardMaterial({ color: col(c[0]), roughness: c[1], metalness: c[2] }), metal = part === 'metal';
+    var m = new T.MeshStandardMaterial({ color: col(c[0]), roughness: c[1], metalness: c[2], vertexColors: true }), metal = part === 'metal';
     var K = new T.Vector4(metal && d.cut ? 1 : 0, metal ? d.brush || 0 : 0, !metal && d.grain ? 1 : 0, !metal ? d.pearl || 0 : 0), A = col(metal ? d.cut || '#000000' : d.grain || '#000000'), F = metal && d.flip ? col(d.flip) : new T.Color(0, 0, 0);
     m.onBeforeCompile = function (sh) {
       sh.uniforms.ljK = { value: K }; sh.uniforms.ljA = { value: A }; sh.uniforms.ljF = { value: F }; sh.uniforms.ljTex = { value: scrollTex() };
-      sh.vertexShader = 'varying vec3 ljO, ljN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n ljO = position; ljN = normal;');
+      sh.vertexShader = 'varying vec3 ljO, ljN;\n' + sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = min(vColor.rgb, vec3(1.3));').replace('#include <begin_vertex>', '#include <begin_vertex>\n ljO = position; ljN = normal;');   // (vents and bores stay dark, edges a little paler)
       sh.fragmentShader = 'uniform vec4 ljK; uniform vec3 ljA, ljF; uniform sampler2D ljTex; varying vec3 ljO, ljN; float ljCut = 0.0;\n' + sh.fragmentShader
         .replace('#include <color_fragment>', [
           '{ vec2 q = abs(ljN.x) > 0.5 ? ljO.zy : ljO.zx;',
           '  if (ljK.x > 0.0) { ljCut = texture2D(ljTex, q * 17.0).r; diffuseColor.rgb = mix(diffuseColor.rgb, ljA, ljCut * 0.92); }',
           '  if (ljK.y > 0.0) diffuseColor.rgb *= 1.0 - ljK.y * 0.22 * fract(sin(floor(q.y * 2600.0) * 78.233) * 43758.5453) * (1.0 - smoothstep(0.0002, 0.0008, fwidth(q.y)));',
-          '  if (ljK.z > 0.0) { float w = q.y * 330.0 + 2.6 * sin(q.x * 38.0) + 1.4 * sin(q.x * 91.0 + q.y * 120.0); diffuseColor.rgb = mix(diffuseColor.rgb, ljA, (0.5 + 0.5 * sin(w)) * 0.6 + 0.15 * sin(w * 3.7)); }',
+          '  if (ljK.z > 0.0) { float w = q.y * 620.0 + 2.2 * sin(q.x * 13.0) + 1.1 * sin(q.x * 31.0 + q.y * 90.0), f = sin(q.y * 170.0 + 1.7 * sin(q.x * 9.0)); diffuseColor.rgb = mix(diffuseColor.rgb, ljA, clamp((0.5 + 0.5 * sin(w)) * 0.34 + 0.08 * sin(w * 2.7) + 0.16 * f, 0.0, 1.0)); }',
           '  if (ljK.w > 0.0) { float w = sin(q.x * 160.0 + 3.0 * sin(q.y * 110.0)) + sin(q.y * 190.0 + 2.0 * sin(q.x * 70.0)); vec3 e = 0.5 + 0.5 * cos(6.283 * (w * 0.22 + dot(normalize(vViewPosition), normalize(vNormal)) * 0.9 + vec3(0.0, 0.33, 0.67))); diffuseColor.rgb *= mix(vec3(1.0), 0.72 + 0.42 * e, ljK.w); } }',
           '#include <color_fragment>'].join('\n'))
         .replace('#include <lights_physical_fragment>', 'roughnessFactor = mix(roughnessFactor, 0.6, ljCut); metalnessFactor *= 1.0 - 0.6 * ljCut; diffuseColor.rgb = mix(diffuseColor.rgb, ljF, step(0.0001, ljF.r) * (1.0 - ljCut) * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 1.6));\n#include <lights_physical_fragment>');
     };
-    m.customProgramCacheKey = function () { return 'rp-finish'; }; m.name = 'finish'; return (finMat[k] = m);
+    m.customProgramCacheKey = function () { return 'rp-finish3'; }; m.name = 'finish'; return (finMat[k] = m);
   }
   function dressGun(id, g, no) {
     var D = RP.Weapons.DEFS[id]; if (!g || !D || D.melee || D.cat === 'throw' || !FIN[no]) return g;

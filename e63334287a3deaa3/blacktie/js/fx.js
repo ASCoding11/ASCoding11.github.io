@@ -206,6 +206,62 @@
     S.g.attributes.iA.needsUpdate = S.g.attributes.iB.needsUpdate = true;
   }
 
+  // The way a grenade will go, while the arm is held back (player.js, p.lob): a thin line from the hand to where it lies still,
+  // and round that spot, on the ground, how far it reaches (a sticky charge: a small ring on what it will stick to). Gold;
+  // broad and bright once a guard is within reach; pale and broken off where something close stops it. Drawn twice: as it is
+  // seen, and faintly where a wall or a flight of steps hides it (from below, a ring on the steps can't be seen at all)
+  var LOBN = 150;
+  function makeLob() {
+    var g = new T.InstancedBufferGeometry(), A = new Float32Array(LOBN * 4), B = new Float32Array(LOBN * 4);
+    g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+    g.setAttribute('iA', new T.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new T.InstancedBufferAttribute(B, 4)); g.instanceCount = 0;   // both ends: where, and how far along (metres; the ring: -1)
+    var U = { uPix: { value: 0.001 }, uCol: { value: new T.Vector3() }, uW: { value: 1 }, uAt: { value: 0 }, uA: { value: 0 } };
+    function mat(hid) { var o = {}; for (var k in U) o[k] = U[k]; o.uHid = { value: hid ? 1 : 0 }; return new T.ShaderMaterial({
+      uniforms: o, transparent: true, depthWrite: false, side: T.DoubleSide, depthFunc: hid ? T.GreaterDepth : T.LessEqualDepth,
+      vertexShader: [
+        'attribute vec4 iA; attribute vec4 iB; uniform float uPix, uW; varying vec2 vP; varying float vZ;',
+        'void main(){ vec3 a = (viewMatrix * vec4(iA.xyz, 1.0)).xyz, b = (viewMatrix * vec4(iB.xyz, 1.0)).xyz; float n = -0.35; vP = vec2(position.x, mix(iA.w, iB.w, position.y));',
+        '  if (a.z > n && b.z > n) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }',
+        '  if (a.z > n) a = mix(b, a, (n - b.z) / (a.z - b.z)); else if (b.z > n) b = mix(a, b, (n - a.z) / (b.z - a.z));',
+        '  vec3 p = mix(a, b, position.y); vec2 s = b.xy / -b.z - a.xy / -a.z; float l = length(s); s = l > 1e-6 ? s / l : vec2(0.0, 1.0);',
+        '  p.xy += vec2(-s.y, s.x) * position.x * max(-p.z * uPix * uW, 0.004); p.z += 0.004 * -p.z; vZ = -p.z; gl_Position = projectionMatrix * vec4(p, 1.0); }'].join('\n'),
+      fragmentShader: [
+        'uniform vec3 uCol; uniform float uAt, uA, uHid; varying vec2 vP; varying float vZ;',
+        'void main(){ float x = abs(vP.x), core = smoothstep(0.66, 0.46, x), a = uA * mix(0.42 * smoothstep(1.0, 0.7, x), 1.0, core);',
+        '  if (vP.y >= 0.0) a *= smoothstep(0.25, 1.3, vP.y) * (0.62 + 0.38 * smoothstep(0.18, 0.34, abs(fract((vP.y - uAt) * 0.8) - 0.5) + 0.02));',
+        '  a *= mix(1.0, vP.y >= 0.0 ? 0.3 * smoothstep(1.5, 4.0, vP.y) : 0.34, uHid); if (a < 0.01) discard;',
+        '  gl_FragColor = vec4(uCol * mix(0.05, 1.0, core), a);', '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '}'].join('\n')
+    }); }
+    var m = new T.Group(); [0, 1].forEach(function (hid) { var o = new T.Mesh(g, mat(hid)); o.frustumCulled = false; o.renderOrder = 8 - hid; m.add(o); });
+    m.visible = false; R.scene.add(m); F.lob = { g: g, A: A, B: B, mesh: m, u: U, k: 0 };
+  }
+  function stepLob(dt) {
+    var S = F.lob, p = RP.G.player, L = RP.G.running && p && p.alive && p.lob && p.lob.show ? p.lob : null, u = S.u;
+    S.k = L ? Math.min(1, S.k + dt * 7) : 0; S.mesh.visible = !!L; if (!L) return;
+    var way = L.way, P = way.P, n = way.n / 3, k = 0, run = 0, i, j, d, e = way.end, f = way.first, sticky = L.id === 'sticky', hot = false, me = L.id !== 'smoke' && P[1] - e.y < 4 && e.distanceTo(p.pos) < 4.2, A = S.A, B = S.B;
+    function seg(ax, ay, az, wa, bx, by, bz, wb) { if (k >= LOBN) return; var q = k++ * 4; A[q] = ax; A[q + 1] = ay; A[q + 2] = az; A[q + 3] = wa; B[q] = bx; B[q + 1] = by; B[q + 2] = bz; B[q + 3] = wb; }
+    for (i = 1; i < n; i++) { j = i * 3; d = Math.hypot(P[j] - P[j - 3], P[j + 1] - P[j - 2], P[j + 2] - P[j - 1]); if (d < 1e-4) continue; seg(P[j - 3], P[j - 2], P[j - 1], way.near ? -1 : run, P[j], P[j + 1], P[j + 2], way.near ? -1 : run + d); run += d; if (way.near && f && run > f.run) break; }
+    if (way.near && f) {   // (a cross where it is stopped)
+      var cx = Math.cos(RP.Cam.yaw) * 0.09, cz = -Math.sin(RP.Cam.yaw) * 0.09;
+      seg(f.x - cx, f.y - 0.09, f.z - cz, -1, f.x + cx, f.y + 0.09, f.z + cz, -1); seg(f.x - cx, f.y + 0.09, f.z - cz, -1, f.x + cx, f.y - 0.09, f.z + cz, -1);
+    } else {
+      var r = sticky ? 0.22 : L.id === 'smoke' ? 4 : 3.5, N = sticky ? 20 : 40, px, py, pz, x, y, z;
+      if (L.id !== 'smoke') RP.G.guards.forEach(function (o) { if (o.alive && Math.abs(o.pos.y - e.y) < 2 && Math.hypot(o.pos.x - e.x, o.pos.z - e.z) < 3.5) hot = true; });
+      for (i = 0; i <= N; i++) {
+        d = i / N * Math.PI * 2; x = e.x + Math.sin(d) * r; z = e.z + Math.cos(d) * r;
+        if (sticky && f && f.up < 0.7) { y = e.y + Math.cos(d) * r; var hx = Math.cos(RP.Cam.yaw), hz = -Math.sin(RP.Cam.yaw); x = e.x + hx * Math.sin(d) * r - Math.sin(RP.Cam.yaw) * 0.04; z = e.z + hz * Math.sin(d) * r - Math.cos(RP.Cam.yaw) * 0.04; }
+        else { y = RP.W.ground(x, z, e.y + 0.7, 0.3).y + 0.05; if (Math.abs(y - e.y) > 1.2) y = 1e9; }
+        if (i && y < 1e8 && py < 1e8 && Math.abs(y - py) < 0.7) seg(px, py, pz, -1, x, y, z, -1);
+        px = x; py = y; pz = z;
+      }
+    }
+    // (it pulses when it would reach you too)
+    var c = way.near ? [0.75, 0.78, 0.82] : hot || me ? [2.4, 0.5, 0.1] : [2, 1.2, 0.26];
+    u.uCol.value.set(c[0], c[1], c[2]); u.uW.value = hot ? 4 : 3; u.uA.value = S.k * (way.near ? 0.65 : me ? 0.65 + 0.35 * Math.sin(RP.G.time * 14) : 1); L.me = me && !way.near; u.uAt.value = (RP.G.time * 1.6) % 1000;
+    u.uPix.value = 2 * Math.tan(R.camera.fov * Math.PI / 360) / M.clamp(R.renderer.domElement.height, 420, 1000);
+    S.g.instanceCount = k; S.g.attributes.iA.needsUpdate = S.g.attributes.iB.needsUpdate = true;
+  }
+
   F.init = function () {
     var q = R.q;
     F.add = makePool(Math.round(700 * q.particles), true);
@@ -216,11 +272,11 @@
     F.decalMat = new T.MeshStandardMaterial({ map: RP.tex.hole, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, roughness: 1 });
     F.decalGeo = dg;
     // tracers
-    makeTracers(); var i;
+    makeTracers(); makeLob(); var i;
     // shells
     var sg = new T.CylinderGeometry(0.005, 0.005, 0.022, 6); sg.rotateZ(Math.PI / 2);
-    F.shellMesh = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ color: RP.col('#c9a040'), metalness: 1, roughness: 0.3 }), 60);
-    F.shellMesh.count = 0; F.shellMesh.frustumCulled = false; R.scene.add(F.shellMesh); F.shells = [];
+    F.shellMesh = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ metalness: 0.75, roughness: 0.32 }), 60);
+    F.shellMesh.count = 0; F.shellMesh.frustumCulled = false; F.shellMesh.setColorAt(0, CASE[0]); R.scene.add(F.shellMesh); F.shells = [];
     // point lights: muzzle flashes and explosions; lamps at dusk (fixed counts per quality)
     F.flashLights = [];
     var nf = R.qname === 'low' ? 1 : 2;
@@ -331,9 +387,16 @@
     best.l.position.copy(pos); best.t = 0; best.max = dur; best.i0 = intensity; best.l.intensity = intensity;
     best.l.color.copy(colHex ? RP.col(colHex) : RP.col('#ffc27a'));
   };
-  F.shell = function (pos, dir, side) {
+  // a spent case. o: k (times a rifle's), c (0 brass, 1 a shotgun's red, 2 grey)
+  var CASE = ['#c9a040', '#a2392c', '#8f9499'].map(function (h) { return RP.col(h).clone(); }), _ej = new T.Vector3();
+  F.shell = function (pos, v, o) {
     if (F.shells.length >= 60) F.shells.shift();
-    F.shells.push({ p: pos.clone(), v: new T.Vector3(side.x * 2.2 + dir.x * 0.3, 2.2 + Math.random(), side.z * 2.2 + dir.z * 0.3), r: new T.Euler(Math.random() * 3, Math.random() * 3, 0), w: rnd(10, 25), t: 0, floor: RP.W.ground(pos.x, pos.z, pos.y).y, bounced: 0 });
+    F.shells.push({ p: pos.clone(), v: v.clone(), r: new T.Euler(Math.random() * 3, Math.random() * 3, 0), w: rnd(10, 25), t: 0, floor: RP.W.ground(pos.x, pos.z, pos.y).y, bounced: 0, k: o && o.k || 1, c: o && o.c || 0 });
+  };
+  // out of a gun's port (model), to its right, while it fires along dir and moves at vx, vz
+  F.eject = function (model, dir, o, vx, vz) {
+    var e = model && model.userData.eject; if (!e) return; var l = Math.hypot(dir.x, dir.z) || 1, s = rnd(1.7, 2.6);
+    F.shell(e.getWorldPosition(_ej), new T.Vector3(-dir.z / l * s + dir.x * 0.3 + (vx || 0), rnd(1.6, 2.6), dir.x / l * s + dir.z * 0.3 + (vz || 0)), o);
   };
   F.explosion = function (pos, radius) {
     var k = radius / 6;
@@ -368,7 +431,7 @@
   var _ly = { head: new T.Vector3(), feet: new T.Vector3(), pelvis: new T.Vector3() };
   F.update = function (dt) {
     relight(); stepPool(F.add, dt); stepPool(F.alpha, dt);
-    stepTracers(dt);
+    stepTracers(dt); stepLob(dt);
     for (var i = 0; i < F.flashLights.length; i++) { var f = F.flashLights[i]; if (f.t < f.max) { f.t += dt; f.l.intensity = f.i0 * Math.max(0, 1 - f.t / f.max); } else f.l.intensity = 0; }
     // shells
     var n = 0;
@@ -376,11 +439,11 @@
       var s = F.shells[i]; s.t += dt; if (s.t > 4) continue;
       if (s.bounced < 3) {
         s.v.y -= 9.8 * dt; s.p.addScaledVector(s.v, dt); s.r.x += s.w * dt; s.r.y += s.w * 0.6 * dt;
-        if (s.p.y < s.floor + 0.004) { s.p.y = s.floor + 0.004; s.v.y *= -0.35; s.v.x *= 0.5; s.v.z *= 0.5; s.w *= 0.5; s.bounced++; if (s.bounced === 1 && Math.random() < 0.5) RP.Audio.mech('brass', s.p); }
+        if (s.p.y < s.floor + 0.004 * s.k) { s.p.y = s.floor + 0.004 * s.k; s.v.y *= -0.35; s.v.x *= 0.5; s.v.z *= 0.5; s.w *= 0.5; s.bounced++; if (s.bounced === 1 && Math.random() < 0.5) RP.Audio.mech('brass', s.p); }
       }
-      _q.setFromEuler(s.r); _e.compose(s.p, _q, new T.Vector3(1, 1, 1)); F.shellMesh.setMatrixAt(n++, _e);
+      _q.setFromEuler(s.r); _e.compose(s.p, _q, _bsv.setScalar(s.k)); F.shellMesh.setColorAt(n, CASE[s.c]); F.shellMesh.setMatrixAt(n++, _e);
     }
-    F.shellMesh.count = n; F.shellMesh.instanceMatrix.needsUpdate = true;
+    F.shellMesh.count = n; F.shellMesh.instanceMatrix.needsUpdate = true; if (n) F.shellMesh.instanceColor.needsUpdate = true;
     // smoke clouds: keep emitting big slow puffs
     for (i = F.smokes.length - 1; i >= 0; i--) {
       var c = F.smokes[i]; c.t += dt; if (c.t > c.dur) { F.smokes.splice(i, 1); continue; }

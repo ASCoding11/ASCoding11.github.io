@@ -36,7 +36,7 @@ def main_angle(g):
         L=math.hypot(*(q-p)); u=math.degrees(math.atan2(q[1]-p[1],q[0]-p[0]))%90; d=(u-t*2+45)%90-45
         if abs(d)<4: s+=d*L; w+=L
     return math.radians(t*2+(s/w if w else 0))
-out=[]; roofin=[]; geoms=[]
+out=[]; roofin=[]; geoms=[]; MANS={}
 def quad(ox,oy,deg,u,v):   # a rectangle in a frame turned to a compass heading: u runs along it, v to its left
     s_,c_=math.sin(math.radians(deg)),math.cos(math.radians(deg)); return [(ox+a*s_-b_*c_,oy+a*c_+b_*s_) for a,b_ in((u[0],v[0]),(u[1],v[0]),(u[1],v[1]),(u[0],v[1]))]
 B2=[]
@@ -87,7 +87,9 @@ for bi,b in enumerate(B):
     if pitched: e['t']=R2(tan); roofin.append(dict(id=str(len(out)),rings=[[*map(list,g.exterior.coords)]]+[[*map(list,h.coords)] for h in g.interiors if Polygon(h).area>6],gmin=3.5,gmax=ov.get('gmax',17),gable=ov.get('gable',True)));
     if cap and pitched: e['c']=R1(cap)
     if ov.get('hand'): e['hand']=ov['hand']
+    if ov.get('mans') and not ov.get('hand'): MANS[len(out)]=ov['mans']
     if ov.get('nobed'): e['nobed']=1      # no shrubs round it
+    if ov.get('open'): e['open']=1        # you can walk about inside: its walls are only where landmarks.js puts them
     e['fl']=fl
     # towers and raised blocks: what stands well above the roof the outline alone would give
     if not b['new'] and not ov.get('notower') and not ov.get('hand') and 'tw' not in ov:
@@ -133,6 +135,28 @@ for k,e in enumerate(out):
                     if o!=k and geoms[o].contains(pt) and out[o]['h']+out[o]['g']>e['h']+e['g']-2.5: hit+=1;break
             if hit>=2: bl.append([ri,i])
     if bl: e['bl']=bl
+# mansard roofs (`mans` in the place's table: how far in and how far up the steep part goes): the outline drawn in along the street
+# and the courtyards, but not where a building stands against its neighbour, and a low roof (roofs.mjs) on top of that
+def drawn_in(rg,d,hole):
+    n=len(rg); a=sum(rg[i][0]*rg[(i+1)%n][1]-rg[(i+1)%n][0]*rg[i][1] for i in range(n)); sg=(1 if a>0 else -1)*(-1 if hole else 1); o=[]
+    for i in range(n):
+        p0,p,p1=rg[i-1],rg[i],rg[(i+1)%n]; l0=math.dist(p0,p) or 1; l1=math.dist(p,p1) or 1; n0=(-(p[1]-p0[1])/l0*sg,(p[0]-p0[0])/l0*sg); n1=(-(p1[1]-p[1])/l1*sg,(p1[0]-p[0])/l1*sg); d0,d1=d[i-1],d[i]; D=n0[0]*n1[1]-n0[1]*n1[0]
+        if abs(D)<0.26: m=(d0+d1)/2; o.append((p[0]+(n0[0]+n1[0])/2*m,p[1]+(n0[1]+n1[1])/2*m)); continue
+        o.append((p[0]+(d0*n1[1]-d1*n0[1])/D,p[1]+(n0[0]*d1-n1[0]*d0)/D))
+    return o
+mans=[]; flatb=0
+for k,e in enumerate(out):
+    if k not in MANS: continue
+    d0,rise=MANS[k]; bl={(r_,i) for r_,i in e.get('bl',[])}; g=geoms[k].buffer(0.02); ok=None
+    for f in (1,0.7,0.45):
+        rr=[drawn_in(rg,[0 if (ri,i) in bl else d0*f for i in range(len(rg))],ri>0) for ri,rg in enumerate(e['p'])]; q=Polygon(rr[0],rr[1:])
+        if q.is_valid and g.contains(q) and q.area>0.3*g.area and all(math.dist(u,v)<4*d0 for ra,rb in zip(rr,e['p']) for u,v in zip(ra,rb)): ok=rr; break
+    if not ok: e['h']=R1(e['h']+rise*0.72); flatb+=1; continue
+    e['mz']=[R1(rise),[ring(c) for c in ok]]; mans.append(dict(id=str(k),rings=[[[R2(x),R2(y)] for x,y in c+[c[0]]] for c in ok],gable=False,stand=[[ok[r_][i],ok[r_][(i+1)%len(ok[r_])]] for r_,i in bl]))
+if mans:
+    json.dump(mans,open('roofs_in.json','w')); subprocess.run(['node',os.path.join(os.path.dirname(os.path.abspath(__file__)),'roofs.mjs'),'roofs_in.json','roofs_out.json'],check=True)
+    for k,f in json.load(open('roofs_out.json')).items(): out[int(k)]['mr']=[[[*v] for v in q['v']] for q in f if not q['g']]
+    print('mansards',len(mans),'too narrow for one',flatb)
 # ways
 WID=dict(motorway=12,trunk=12,primary=12.5,secondary=11,tertiary=9.5,residential=8.5,unclassified=7,living_street=6,service=4.6,track=3,footway=2.6,path=1.7,cycleway=3,steps=2.8,pedestrian=5,unknown=3)
 ways=[]; steps=[]; passes=[]
@@ -155,7 +179,7 @@ for s in load(pl,'segment'):
     mat=2 if kind=='r' else 0      # 0 bluestone, 1 concrete, 2 asphalt, 3 gravel, 4 brick
     if kind=='f':
         mat=T.walk(s,g)
-        if 'gravel' in surf or 'unpaved' in surf: mat=3
+        if 'gravel' in surf or 'unpaved' in surf: mat=getattr(T,'GRAVEL',3)
     gg=g.intersection(Wb)
     for q in getattr(gg,'geoms',[gg]):
         if q.geom_type!='LineString' or q.length<0.6: continue
@@ -178,7 +202,7 @@ for o,a,b in passes:
 for w in getattr(T,'WAYS',[]): ways.append(w)
 # areas; open water that a place's table gives a level to lies flat there, and the ground is shaped to meet it (below)
 areas=[]; big=[]
-AR=dict(pitch='turf',grass='grass',park='grass',parking='asphalt',plaza='paved',pedestrian='paved',garden='bed',track='track',playground='bark',swimming_pool='water',pond='water',water='water',river='water',reflecting_pool='water',fountain='water',shrubbery='bed',bunker='sand',sand='sand',wood='wood',scrub='wood',construction='dirt',basin='water',reservoir='water',bridge=None)
+AR=dict(pitch='turf',grass='grass',park='grass',parking='asphalt',plaza='paved',pedestrian='paved',garden='bed',track='track',playground='bark',swimming_pool='water',pond='water',water='water',river='water',reflecting_pool='water',fountain='water',shrubbery='bed',bunker='sand',sand='sand',wood='wood',scrub='wood',construction='dirt',basin='water',reservoir='water',bridge=None); AR.update(getattr(T,'AR',{}))
 for typ in('land_use','infrastructure','land','water'):
     for s in load(pl,typ):
         k=AR.get(s['class']); g=s['g']
@@ -190,6 +214,7 @@ for typ in('land_use','infrastructure','land','water'):
             q=q.simplify(0.25); areas.append(['grass' if k=='bed' and q.area>260 else k,[ [[R1(x),R1(y)] for x,y in rr.coords[:-1]] for rr in [q.exterior,*q.interiors]]])
             if k=='water' and hasattr(T,'LEVEL'): z=T.LEVEL(q,ground,Z0); up=isinstance(z,tuple); z=z[0] if up else z; areas[-1]+=[R2(z)] if z is not None else []; big.append((q,z)) if z is not None and not up else None   # (level,) stands for a raised basin: the ground stays as it is
 areas=[a for i,a in enumerate(areas) if a not in areas[:i]]+T.AREAS   # some ponds are listed twice
+if hasattr(T,'areas'): areas=T.areas(areas)
 for x,y,r,w in getattr(T,'JOIN',[]):   # sheets of water the map keeps a few metres apart, under a bridge: the smaller one runs on to the other
     c=Point(x,y).buffer(r); L_=sorted([(i,Polygon(a[1][0],a[1][1:])) for i,a in enumerate(areas) if a[0]=='water' and len(a)>2 and Polygon(a[1][0]).intersects(c)],key=lambda e:e[1].area); U_=unary_union([g for _,g in L_]); fill=U_.buffer(w,join_style=2).buffer(-w-0.2,join_style=2).buffer(0.2).difference(U_.buffer(-0.05)).intersection(c)
     i,g=L_[0]; g=unary_union([g,fill.buffer(0.15)]).difference(unary_union([o for _,o in L_[1:]])); g=max(getattr(g,'geoms',[g]),key=lambda e:e.area).simplify(0.2); areas[i][1]=[[[R1(u),R1(v)] for u,v in rr.coords[:-1]] for rr in [g.exterior,*g.interiors]]; big.append((g,areas[i][2]))
@@ -197,7 +222,7 @@ pts=[]
 for s in load(pl,'infrastructure'):
     if s['g'].geom_type=='Point' and Wb.contains(s['g']) and s['class'] in('artwork','bench','fountain','bicycle_parking','fire_hydrant','post_box','bus_stop','flagpole','traffic_signals'): pts.append([s['class'],R1(s['g'].x),R1(s['g'].y)]+([nm(s)] if nm(s) else []))
 # trees: not on roads or inside new buildings
-allg=unary_union([g.buffer(1.0) for g in geoms]); roads=unary_union([LineString(w[4]).buffer(w[2]/2+0.75) for w in ways if len(w[4])>1]); wat=[Polygon(a[1][0]).buffer(0) for a in areas if a[0] in('turf','water','asphalt','track')]
+allg=unary_union([g.buffer(1.0) for g in geoms]); roads=unary_union([LineString(w[4]).buffer(w[2]/2+0.75) for w in ways if len(w[4])>1]); wat=[Polygon(a[1][0],a[1][1:]).buffer(0) for a in areas if a[0] in('turf','water','asphalt','track')]
 from shapely import prepared
 pg,prd=prepared.prep(allg),prepared.prep(roads); pw=prepared.prep(unary_union(wat)) if wat else None
 tr=[]; shr=[]
@@ -216,6 +241,7 @@ for x,y,h,rad in json.load(open(f'{pl}_trees.json')):
         if not ok: continue
     (tr if h>4.2 else shr).append([x,y,h,rad])
 tr=T.trees(tr)
+if hasattr(T,'shrubs'): shr=T.shrubs(shr,load)
 print('trees',len(tr),'shrubs',len(shr),'areas',len(areas),'buildings',len(out),'towers',sum(len(e.get('tw',[])) for e in out))
 print([ (e.get('n'),[(t['h'],t['k']) for t in e['tw']]) for e in out if 'tw' in e and e.get('n')])
 # ground: 2 m grid, centimetres, row by row from the north, each number the change from the one before

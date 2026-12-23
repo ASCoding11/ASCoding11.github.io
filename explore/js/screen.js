@@ -130,14 +130,14 @@
     L.sun = new T.DirectionalLight(0xffffff, 1); W.scene.add(L.sun, L.sun.target, L.sky);
     const pm = new T.PMREMGenerator(W.renderer), sc = new T.Scene(); L.env = null; L.dir = new T.Vector3();
     // where the sun stands: hours of the day by the sun (12 = highest), and how far it has swung north or south
-    L.place = (hours, decl) => { const la = W.lat * Math.PI / 180, d = decl * Math.PI / 180, h = (hours - 12) * Math.PI / 12, se = Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(h), e = -Math.cos(d) * Math.sin(h), n = Math.cos(la) * Math.sin(d) - Math.sin(la) * Math.cos(d) * Math.cos(h); return { el: Math.asin(se) * 180 / Math.PI, e, n, u: se }; };
+    L.place = (hours, decl) => { const la = W.lat * Math.PI / 180, d = decl * Math.PI / 180, h = (hours - 12) * Math.PI / 12, se = Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(h), e = -Math.cos(d) * Math.sin(h), n = Math.cos(la) * Math.sin(d) - Math.sin(la) * Math.cos(d) * Math.cos(h); const up = ((W.opts.place && W.opts.place.up) || 0) * Math.PI / 180; return { el: Math.asin(se) * 180 / Math.PI, e: e * Math.cos(up) - n * Math.sin(up), n: e * Math.sin(up) + n * Math.cos(up), u: se }; };   // up: which way the top of a turned map looks
     L.set = (hours, decl) => {
       const p = L.place(hours, decl), k = lookAt(p.el), q = L.uni; L.look = k; L.el = p.el; L.hours = hours;
       L.dir.set(p.e, p.u, -p.n).normalize(); q.uSunDir.value.copy(L.dir);
       q.uSunCol.value.fromArray(k.sun).multiplyScalar(k.k * 0.5); q.uZen.value.fromArray(k.zen); q.uHor.value.fromArray(k.hor); q.uWarm.value.fromArray(k.warm); q.uGroundCol.value.fromArray(k.ground); q.uGlow.value = k.glow; q.uCloud.value = k.cloud; q.uStars.value = k.stars * 0.5; q.uDisc.value = p.el > -1.2 ? 1 : 0;
       // after sunset what light is left comes from high in the west
       const s = U.uSunDir.value.copy(L.dir); if (p.el < 3) { const y = Math.max(s.y, lerp(0.75, 0.05, sstep(-3.4, 0.8, p.el))); s.y = y; s.normalize(); }
-      U.uSunCol.value.setRGB(k.sun[0] * k.k, k.sun[1] * k.k, k.sun[2] * k.k); U.uFog.value.set(k.fog[0] * ((W.opts.place && W.opts.place.haze) || 1), k.fog[1], W.fogBase || 0, k.reach); U.uFogCol.value.setRGB(...k.fc); U.uFogSun.value.setRGB(...k.fs); U.uLit.value.set(...k.lit);
+      U.uSunCol.value.setRGB(k.sun[0] * k.k, k.sun[1] * k.k, k.sun[2] * k.k); const hz = [].concat((W.opts.place && W.opts.place.haze) || 1); U.uFog.value.set(k.fog[0] * hz[0], k.fog[1] * (hz[1] || 1), W.fogBase || 0, k.reach); U.uFogCol.value.setRGB(...k.fc); U.uFogSun.value.setRGB(...k.fs); U.uLit.value.set(...k.lit);
       L.sun.color.setRGB(...k.sun); L.sun.intensity = k.k; L.sun.position.copy(s).multiplyScalar(500); L.sun.updateMatrixWorld(); L.dirty = true;
     };
     // the sky, blurred, is what lights everything the sun doesn't reach

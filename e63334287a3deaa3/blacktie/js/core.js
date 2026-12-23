@@ -51,6 +51,7 @@
     aimDist: 1.55, aimShoulder: 0.58, aimFov: 46, aimHeight: 1.7,   // (high enough to look over the arms at the gun)
     sprintDist: 3.5, sprintFov: 68,
     coverDist: 2.7,
+    brawlDist: 3.5, brawlHeight: 1.85, brawlShoulder: 0.95,
     sens: 0.0023,              // rad per mouse pixel
     // stealth
     noiseWalk: 6, noiseJog: 14, noiseSprint: 22, noiseStealth: 1.2,   // m, hearing radius of footsteps

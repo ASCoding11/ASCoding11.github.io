@@ -532,7 +532,7 @@
       for (const n of L.mg) if (n.s && n.s.alive && n.s.mg) n.g.rotation.y = n.s.h;      // each gun follows its gunner
       const gm = L.mg[2].s; if (gm && gm.alive && gm.state === 'combat' && !st.mgSaid && inside(p.x, p.z)) { st.mgSaid = true; M.say(WHO, 'Machine gun at the east end of the gallery! Keep to the trolleys and the doorways.', 4.5); }
       // --- through the wire, along the trench line, through the command post into the gallery
-      if (ph === 0 && p.z > -9) { st.phase = 'trench'; spawnPart(st, 'gal'); M.checkpoint({ x: SAP.x, z: -2.5, yaw: PI }); M.objective(); M.say(WHO, 'In. The command post is at the west end of the trench line. Quietly, if we can.', 4.5); }
+      if (ph === 0 && p.z > -9) { st.phase = 'trench'; spawnPart(st, 'gal'); M.checkpoint({ x: SAP.x, z: -2.5, yaw: PI }); M.objective(); M.say(WHO, st.alarm ? 'In. The command post is at the west end of the trench line. They know we are here, so keep moving.' : 'In. The command post is at the west end of the trench line. Quietly, if we can.', 4.5); }
       if (ph <= 1 && p.x > GX0 + 1 && p.x < GX1 && p.z > G0 && p.z < G1) { st.phase = 'gal'; standDown(['out'], 25, true); spawnPart(st, 'cas'); const w = p.x < 0; M.checkpoint({ x: w ? GX0 + 2 : GX1 - 4, z: 18.5, yaw: w ? -PI / 2 : PI / 2 }); M.objective();
         M.say(WHO, 'The gallery runs under the whole battery, with a branch to the back of each gun. One charge on every breech.', 5.5); }
       // --- seen before the guns go: the alarm, and everyone near comes

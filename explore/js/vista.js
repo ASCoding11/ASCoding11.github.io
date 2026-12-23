@@ -17,12 +17,12 @@
       if (!P.far) return null; const img = fetch(dir + 'far.webp' + v).then(r => r.blob()).then(b => createImageBitmap(b, { colorSpaceConversion: 'none' })); F = V.far = await (await fetch(dir + 'far.json' + v)).json();
       const [nx, ny] = F.grid; H = new Float32Array(nx * ny); for (let j = 0, k = 0; j < ny; j++) { let h = 0; for (let i = 0; i < nx; i++, k++) { h += F.ground[k]; H[k] = h / 10; } }
       const t = new T.Texture(await img); t.flipY = false; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); t.needsUpdate = true;
-      const [x0, x1, y0, y1] = F.box; S.farland = { uFarMap: { value: t }, uFarBox: { value: new T.Vector4(x0, -y1, 1 / (x1 - x0), 1 / (y1 - y0)) } }; return F;
+      const [x0, x1, y0, y1] = F.box; S.farwood = !!P.woods; S.farland = { uFarMap: { value: t }, uFarBox: { value: new T.Vector4(x0, -y1, 1 / (x1 - x0), 1 / (y1 - y0)) } }; return F;
     };
     V.height = (x, y) => { const [nx, ny, s] = F.grid; let i = (x - F.box[0]) / s, j = (F.box[3] - y) / s; i = Math.max(0, Math.min(nx - 1.001, i)); j = Math.max(0, Math.min(ny - 1.001, j)); const a = i | 0, b = j | 0, u = i - a, v = j - b, o = b * nx + a; return (H[o] * (1 - u) + H[o + 1] * u) * (1 - v) + (H[o + nx] * (1 - u) + H[o + nx + 1] * u) * v; };
     // rings round the survey, each further out than the last
     V.land = (mat, box) => {
-      const [X0, X1, Y0, Y1] = box, n = Q > 0 ? 90 : 60, per = [], pos = [], nr = [], ix = [], ring = [0, 10, 24, 42, 66, 96, 132, 176, 228, 290, 362, 446, 544, 658, 790, 942, 1116, 1316, 1544, 1804, 2100, 2440, 3100], cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2;
+      const [X0, X1, Y0, Y1] = box, n = Q > 0 ? 90 : 60, per = [], pos = [], nr = [], ix = [], ring = [0, 10, 24, 42, 66, 96, 132, 176, 228, 290, 362, 446, 544, 658, 790, 942, 1116, 1316, 1544, 1804, 2100, 2440, 3100], cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2, end = Math.max(X0 - F.box[0], F.box[1] - X1, Y0 - F.box[2], F.box[3] - Y1); while (ring[ring.length - 1] < end * 0.9) ring.push(ring[ring.length - 1] * 1.17);
       for (let i = 0; i < n; i++) per.push([X0 + (X1 - X0) * i / n, Y1]); for (let i = 0; i < n; i++) per.push([X1, Y1 - (Y1 - Y0) * i / n]); for (let i = 0; i < n; i++) per.push([X1 - (X1 - X0) * i / n, Y0]); for (let i = 0; i < n; i++) per.push([X0, Y0 + (Y1 - Y0) * i / n]);
       ring.forEach((d, r) => per.forEach(p => { const dx = p[0] - cx, dy = p[1] - cy, f = 1 + d / Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx * f, y = cy + dy * f, t = Math.min(1, d / 42); pos.push(x, W.ground(p[0], p[1]) * (1 - t) + V.height(x, y) * t - (r ? 0 : 0.02), -y); nr.push(0, 1, 0); }));
       const m = per.length; for (let r = 0; r < ring.length - 1; r++) for (let i = 0; i < m; i++) { const a = r * m + i, b = r * m + (i + 1) % m, c = a + m, d = b + m; ix.push(a, b, c, b, d, c); }
@@ -35,10 +35,10 @@
     const pools = V.pools = []; let rt = null, on = false;
     V.mirror = { uMir: { value: null }, uMirM: { value: new T.Matrix4() }, uMirOn: { value: 0 }, uMirP: { value: new T.Vector4() } };
     V.pool = (ring, y) => { if (!P.mirror || Q < 1) return; let a = 1e9, b = -1e9, c = 1e9, d = -1e9; ring.forEach(p => { a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); }); pools.push({ y, a, b, c, d, box: new T.Box3(new T.Vector3(a, y - 0.1, -d), new T.Vector3(b, y + 0.1, -c)) }); };
-    V.size = (w, h) => { if (!pools.length) return; if (rt) { rt.dispose(); } const k = Q > 1 ? 0.6 : 0.4; rt = new T.WebGLRenderTarget(Math.max(8, Math.round(w * k)), Math.max(8, Math.round(h * k)), { type: T.HalfFloatType, samples: Q > 1 ? 4 : 0, depthBuffer: true, minFilter: T.LinearFilter, magFilter: T.LinearFilter }); };
+    V.size = (w, h) => { V.h = h; if (!pools.length) return; if (rt) { rt.dispose(); } const k = Q > 1 ? 0.6 : 0.4; rt = new T.WebGLRenderTarget(Math.max(8, Math.round(w * k)), Math.max(8, Math.round(h * k)), { type: T.HalfFloatType, samples: Q > 1 ? 4 : 0, depthBuffer: true, minFilter: T.LinearFilter, magFilter: T.LinearFilter }); };
     const mc = new T.PerspectiveCamera(), fr = new T.Frustum(), pm = new T.Matrix4(), pl = new T.Plane(), cp = new T.Vector4(), q = new T.Vector4(), v = new T.Vector3(), look = new T.Vector3(), N = new T.Vector3(0, 1, 0);
     V.reflect = (cam, hide) => {
-      on = false; V.mirror.uMirOn.value = 0; if (!rt) return; pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(pm);
+      on = false; V.mirror.uMirOn.value = 0; V.mirror.uMirP.value.z = 2 * Math.tan(cam.fov * Math.PI / 360) / (V.h || 720); if (!rt) return; pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(pm);
       let best = null, bd = 1e9; const e = cam.position; pools.forEach(p => { if (e.y < p.y + 0.05 || !fr.intersectsBox(p.box)) return; const d = Math.hypot(Math.max(p.a - e.x, 0, e.x - p.b), Math.max(p.c + e.z, 0, -e.z - p.d)); if (d < bd) { bd = d; best = p; } }); if (!best || bd > 1500) return;
       const y = best.y; v.set(0, 0, -1).transformDirection(cam.matrixWorld); look.copy(e).add(v); mc.position.set(e.x, 2 * y - e.y, e.z); mc.up.set(0, 1, 0).transformDirection(cam.matrixWorld); mc.up.y *= -1; mc.up.negate(); mc.lookAt(look.x, 2 * y - look.y, look.z);
       mc.near = cam.near; mc.far = cam.far; mc.updateMatrixWorld(); mc.projectionMatrix.copy(cam.projectionMatrix); mc.matrixWorldInverse.copy(mc.matrixWorld).invert();
@@ -46,7 +46,7 @@
       // cut off everything under the water: the near side of the view is tilted until it lies along the surface
       pl.setFromNormalAndCoplanarPoint(N, v.set(0, y - 0.03, 0)).applyMatrix4(mc.matrixWorldInverse); cp.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const m = mc.projectionMatrix.elements; q.set((Math.sign(cp.x) + m[8]) / m[0], (Math.sign(cp.y) + m[9]) / m[5], -1, (1 + m[10]) / m[14]); cp.multiplyScalar(2 / cp.dot(q)); m[2] = cp.x; m[6] = cp.y; m[10] = cp.z + 1; m[14] = cp.w; mc.projectionMatrixInverse.copy(mc.projectionMatrix).invert();
       const was = hide.map(o => o.visible); hide.forEach(o => { o.visible = false; }); V.mirror.uMir.value = null; R.setRenderTarget(rt); R.clear(); R.render(W.scene, mc); R.setRenderTarget(null); hide.forEach((o, i) => { o.visible = was[i]; });
-      on = true; V.mirror.uMir.value = rt.texture; V.mirror.uMirOn.value = 1; V.mirror.uMirP.value.set(1 / (2 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect), 1 / (2 * Math.tan(cam.fov * Math.PI / 360)), 0, 0);
+      on = true; V.mirror.uMir.value = rt.texture; V.mirror.uMirOn.value = 1; V.mirror.uMirP.value.set(1 / (2 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect), 1 / (2 * Math.tan(cam.fov * Math.PI / 360)), V.mirror.uMirP.value.z, 0);
     };
 
     /* ---------- lettering ---------- */

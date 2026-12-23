@@ -8,7 +8,7 @@
 (function (G) {
   'use strict';
   const EX = G.EX = G.EX || {}, D = G.document;
-  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '4';   // raise with the ?v= numbers on the places' pages
+  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '6';   // raise with the ?v= numbers on the places' pages
   const ALL = ['lime', 'trim', 'sand', 'schist', 'slate', 'tile', 'lead', 'wood', 'paint', 'iron', 'bronze', 'gold', 'brick', 'brown', 'concrete', 'marble', 'stucco', 'clap', 'shingle', 'gravel', 'granite', 'panel', 'glass', 'pane', 'bark', 'lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'leaves'];
 
   const ringArea = r => { let a = 0; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; a += r[i][0] * q[1] - q[0] * r[i][1]; } return a / 2; };
@@ -20,7 +20,7 @@
     const PL = opts.place || {}, SURFACES = ALL.filter(n => !(PL.without || []).includes(n)).concat(PL.surfaces || []), V = W.vista = EX.Vista ? new EX.Vista(W, PL) : null;   // place.js, and the long views it may ask for (vista.js)
     R.outputColorSpace = T.LinearSRGBColorSpace; R.toneMapping = T.NoToneMapping; R.shadowMap.enabled = false; R.info.autoReset = false; R.setPixelRatio(1);
     W.scene = new T.Scene(); W.scene.matrixAutoUpdate = false;
-    const cam = W.camera = new T.PerspectiveCamera(62, 1, PL.far ? 0.2 : 0.12, PL.far || 2600), shScene = new T.Scene(); cam.rotation.order = 'YXZ';
+    const NEAR = PL.far > 8000 ? 0.32 : PL.far ? 0.2 : 0.12, cam = W.camera = new T.PerspectiveCamera(62, 1, NEAR, PL.far || 2600), shScene = new T.Scene(); cam.rotation.order = 'YXZ';
     const drop = function () { this.array = null; };
     let place = null, ground = null, X0, X1, Y0, Y1, gx, gy, gs;
 
@@ -30,11 +30,12 @@
       return (ground[o] * (1 - u) + ground[o + 1] * u) * (1 - v) + (ground[o + gx] * (1 - u) + ground[o + gx + 1] * u) * v;
     };
 
-    // what you stand on: the ground, or steps and porches built above it
-    W.floor = (x, y) => { let g = W.ground(x, y); for (const d of (W.built && W.built.decks) || []) { const dx = x - d[0], dy = y - d[1]; if (d.length === 4) { if (dx * dx + dy * dy < d[2] * d[2]) g = Math.max(g, d[3]); continue; } const far = d[10] || 40; if (Math.abs(dx) > far || Math.abs(dy) > far) continue; const u = d[2] * dy - d[3] * dx, v = d[2] * dx + d[3] * dy; if (u >= d[4] && u <= d[5] && v >= d[6] && v <= d[7]) g = Math.max(g, d[8] + (d[9] - d[8]) * (v - d[6]) / (d[7] - d[6])); } return g; };
+    // what you stand on: the ground, or steps and porches built above it. With z, how high your feet are now, a floor more than a
+    // big step above them doesn't count, so that you can walk under one
+    W.floor = (x, y, z) => { let g = W.ground(x, y); const up = (z === undefined ? 1e5 : z) + 1.1; for (const d of (W.built && W.built.decks) || []) { if (d.p) { if (d.h > g && d.h < up && within(d.p, x, y)) g = d.h; continue; } const dx = x - d[0], dy = y - d[1]; if (d.length === 4) { if (dx * dx + dy * dy < d[2] * d[2] && d[3] < up) g = Math.max(g, d[3]); continue; } const far = d[10] || 40; if (Math.abs(dx) > far || Math.abs(dy) > far) continue; const u = d[2] * dy - d[3] * dx, v = d[2] * dx + d[3] * dy; if (u >= d[4] && u <= d[5] && v >= d[6] && v <= d[7]) { const h = d[8] + (d[9] - d[8]) * (v - d[6]) / (d[7] - d[6]); if (h < up) g = Math.max(g, h); } } return g; };
     // the sheet of water a point is too deep in to wade, if any: those the map gives a level to, away from their bridges
     const within = (rings, x, y) => { let c = false; rings.forEach(r => { for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; }); return c; };
-    let deeps = null; W.deep = (x, y) => { if (!deeps) deeps = place.areas.filter(a => a[0] === 'water' && a[2] !== undefined && Math.abs(ringArea(a[1][0])) > 5000).map(a => { const r = a[1][0], xs = r.map(p => p[0]), ys = r.map(p => p[1]); return { r: a[1], z: a[2], b: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] }; }); for (const q of deeps) if (x > q.b[0] && x < q.b[1] && y > q.b[2] && y < q.b[3] && within(q.r, x, y) && W.floor(x, y) < q.z - 0.3) return q; return null; };
+    let deeps = null; W.deep = (x, y, z) => { if (!deeps) deeps = place.areas.filter(a => a[0] === 'water' && a[2] !== undefined && Math.abs(ringArea(a[1][0])) > 5000).map(a => { const r = a[1][0], xs = r.map(p => p[0]), ys = r.map(p => p[1]); return { r: a[1], z: a[2], b: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] }; }); for (const q of deeps) if (x > q.b[0] && x < q.b[1] && y > q.b[2] && y < q.b[3] && within(q.r, x, y) && W.floor(x, y, z) < q.z - 0.3) return q; return null; };
 
     /* ---------- loading ---------- */
     const unzip = async url => { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
@@ -51,7 +52,7 @@
       const three = new URL(opts.three, location.href).href, sets = (opts.sets || []).map(s => new URL(s, location.href).href + '?v=' + VER);
       let fa = 0, fb = 0; const both = () => step(0.1 + 0.55 * (fa * 0.75 + fb * 0.25));
       const jobs = Promise.all([work({ job: 'place', three, base: BASE, v: '?v=' + VER, names: SURFACES, sets, place: pj, ground, detail: Q, far: far && { b: far.b, br: far.br }, statues: stat }, f => { fa = f * 0.9; both(); }).then(r => { fa = 1; both(); return r; }), work({ job: 'trees', three, base: BASE, v: '?v=' + VER, detail: Q }).then(r => { fb = 1; both(); return r; })]);
-      S.rooms(T, PL.rooms); S.init(T, R, Q, SURFACES); mark('surfaces');
+      S.rooms(T, PL.rooms); S.walk = PL.walk || 'pave'; S.flags = PL.flags; S.init(T, R, Q, SURFACES); if (PL.paving) S.gu.uPaveT.value.set(...PL.paving); mark('surfaces');
       U.uWorld.value = new T.Vector4(X0, -Y1, 1 / (X1 - X0), 1 / (Y1 - Y0));
       const sky = new T.DataTexture(new Uint8Array(sb), pj.sky[0], pj.sky[1], T.RedFormat, T.UnsignedByteType); sky.minFilter = sky.magFilter = T.LinearFilter; sky.unpackAlignment = 1; sky.needsUpdate = true; const sk = new Uint8Array(sb), smx = pj.sky[0], smy = pj.sky[1]; W.open = (x, y) => { const i = Math.round((x - X0) / 4), j = Math.round((Y1 - y) / 4); return i < 0 || j < 0 || i >= smx || j >= smy ? 1 : sk[j * smx + i] / 255; }; U.uSkyMap.value = sky;
       const hf = new Uint16Array(gx * gy); for (let i = 0; i < hf.length; i++) hf[i] = T.DataUtils.toHalfFloat(ground[i]); const ht = new T.DataTexture(hf, gx, gy, T.RedFormat, T.HalfFloatType); ht.minFilter = ht.magFilter = T.LinearFilter; ht.unpackAlignment = 2; ht.needsUpdate = true; U.uHgt.value = ht;
@@ -60,20 +61,21 @@
       const [b, t] = await jobs; mark('built'); step(0.68);
       W.built = b.built; addBuildings(b.built); addNotes(); addTerrain(); mark('uploaded'); step(0.74);
       W.trees = new Forest(t.trees); if (Q > 0) W.grass = new Grass(); addWater(); if (V) { V.labels(b.built.labels); V.flags(b.built.flags); V.jets(b.built.jets); } mark('forest'); step(0.8);
-      W.setTime(opts.hours || 15.6, opts.decl === undefined ? -10 : opts.decl);
+      W.setTime(opts.hours || 15.6, opts.decl === undefined ? -10 : opts.decl); if (PL.live) W.live = PL.live(W, T);
       return W;
     };
 
     /* ---------- buildings ---------- */
     const shMat = new T.MeshBasicMaterial({ side: T.DoubleSide, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1.6, polygonOffsetUnits: 3 });
+    let shLace = null;
     function addBuildings(built) {
-      W.tris = 0;
+      W.tris = 0; W.movers = {};   // what T.mover() made: drawn where place.js's live() puts it
       built.cells.forEach(c => {
         [['walls', 'facade'], ['solid', 'solid']].forEach(q => {
           const o = c[q[0]]; if (!o) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(o.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(o.nrm, q[0] === 'walls' ? 4 : 4, true)); g.setAttribute('color', new T.BufferAttribute(o.col, 4, true));
           if (q[0] === 'walls') { g.setAttribute('aF', new T.BufferAttribute(o.f, 4)); g.setAttribute('aS', new T.BufferAttribute(o.s, 2)); } else { g.setAttribute('uv', new T.BufferAttribute(o.uv, 2)); g.setAttribute('aL', new T.BufferAttribute(o.layer, 1)); }
           g.setIndex(new T.BufferAttribute(o.idx, 1)); g.computeBoundingSphere(); W.tris += o.idx.length / 3; for (const k in g.attributes) g.attributes[k].onUpload(drop); g.index.onUpload(drop);
-          const m = new T.Mesh(g, S.material(q[1])); m.matrixAutoUpdate = false; m.name = c.id + q[1]; W.scene.add(m); if (c.far) return; const s = new T.Mesh(g, shMat); s.matrixAutoUpdate = false; shScene.add(s);
+          const lace = c.id.startsWith('lace:'), m = new T.Mesh(g, S.material(c.id === 'clear' ? 'clear' : lace ? 'lace' : q[0] === 'solid' && c.id.startsWith('front:') ? 'front' : q[1])); m.matrixAutoUpdate = false; if (c.id === 'clear') m.renderOrder = 6; m.name = c.id + q[1]; W.scene.add(m); if (c.id.startsWith('move:')) { (W.movers[c.id.slice(5)] = W.movers[c.id.slice(5)] || []).push(m); return; } if (c.far) return; const s = new T.Mesh(g, lace ? shLace || (shLace = S.laceShade(T)) : shMat); s.matrixAutoUpdate = false; shScene.add(s);
         });
       });
     }
@@ -84,10 +86,10 @@
       const off = (x, y, p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], t = Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy || 1))); return [Math.hypot(p[0] + dx * t - x, p[1] + dy * t - y), p[0] + dx * t, p[1] + dy * t]; };
       place.ways.forEach(w => { if (w[3]) return; for (let n = 1; n < w[4].length; n++) { const p = w[4][n - 1], q = w[4][n], r = w[2] / 2, i1 = Math.floor((Math.max(p[0], q[0]) + r) / H), j1 = Math.floor((Math.max(p[1], q[1]) + r) / H); for (let i = Math.floor((Math.min(p[0], q[0]) - r) / H); i <= i1; i++) for (let j = Math.floor((Math.min(p[1], q[1]) - r) / H); j <= j1; j++) { const k = key(i, j), a = segs.get(k); a ? a.push([p, q, r, w[1]]) : segs.set(k, [[p, q, r, w[1]]]); } } });
       const arch = (x, y) => W.built.passages.some(p => off(x, y, [p[0], p[1]], [p[2], p[3]])[0] < 3);
-      const inside = (x, y) => { for (let n = 0; n < box.length; n++) { const b = box[n]; if (x > b[0] && x < b[1] && y > b[2] && y < b[3] && within(place.buildings[n].p, x, y)) return arch(x, y) ? null : place.buildings[n]; } return null; };
+      const inside = (x, y) => { for (let n = 0; n < box.length; n++) { const b = box[n]; if (place.buildings[n].open) continue; if (x > b[0] && x < b[1] && y > b[2] && y < b[3] && within(place.buildings[n].p, x, y)) return arch(x, y) ? null : place.buildings[n]; } return null; };
       W.surface = (x, y) => { const a = segs.get(key(Math.floor(x / H), Math.floor(y / H))) || []; for (const s of a) if (off(x, y, s[0], s[1])[0] < s[2]) return s[3] === 3 ? 'leaves' : 'stone'; return W.season === 'autumn' && W.open(x, y) < 0.55 ? 'leaves' : 'grass'; };
       W.free = (x, y) => x > X0 + 12 && x < X1 - 12 && y > Y0 + 12 && y < Y1 - 12 && !inside(x, y) && !W.deep(x, y);
-      W.outside = (x, y) => { for (let k = 0; k < 4; k++) { const B = inside(x, y); if (!B) break; let b = [1e9, x, y]; B.p.forEach(r => r.forEach((p, i) => { const o = off(x, y, p, r[(i + 1) % r.length]); if (o[0] < b[0]) b = o; })); const l = b[0] || 1; x = b[1] + (b[1] - x) / l * 1.6; y = b[2] + (b[2] - y) / l * 1.6; } const w = W.deep(x, y); if (w) { let b = [1e9, x, y]; w.r.forEach(r => r.forEach((p, i) => { const o = off(x, y, p, r[(i + 1) % r.length]); if (o[0] < b[0]) b = o; })); const l = b[0] || 1; x = b[1] + (b[1] - x) / l * 1.4; y = b[2] + (b[2] - y) / l * 1.4; } return [x, y]; };
+      W.outside = (x, y) => { if (PL.outside) { const p = PL.outside(x, y); if (p) return p; } for (let k = 0; k < 4; k++) { const B = inside(x, y); if (!B) break; let b = [1e9, x, y]; B.p.forEach(r => r.forEach((p, i) => { const o = off(x, y, p, r[(i + 1) % r.length]); if (o[0] < b[0]) b = o; })); const l = b[0] || 1; x = b[1] + (b[1] - x) / l * 1.6; y = b[2] + (b[2] - y) / l * 1.6; } const w = W.deep(x, y); if (w) { let b = [1e9, x, y]; w.r.forEach(r => r.forEach((p, i) => { const o = off(x, y, p, r[(i + 1) % r.length]); if (o[0] < b[0]) b = o; })); const l = b[0] || 1; x = b[1] + (b[1] - x) / l * 1.4; y = b[2] + (b[2] - y) / l * 1.4; } return [x, y]; };
       W.nameAt = (x, y) => { let best = null, bd = 26; box.forEach((b, n) => { const B = place.buildings[n]; if (!B.n || x < b[0] - bd || x > b[1] + bd || y < b[2] - bd || y > b[3] + bd) return; if (within(B.p, x, y)) { best = B; bd = 0; return; } B.p[0].forEach((p, i) => { const d = off(x, y, p, B.p[0][(i + 1) % B.p[0].length])[0]; if (d < bd) { bd = d; best = B; } }); }); return best && best.n; };
     }
 
@@ -119,7 +121,7 @@
       const px = Q > 1 ? 4096 : Q > 0 ? 3072 : 2048, w = X1 - X0, h = Y1 - Y0, cv = (n, m) => { const c = D.createElement('canvas'); c.width = n; c.height = m; const g = c.getContext('2d', { alpha: false }); g.fillStyle = '#000'; g.fillRect(0, 0, n, m); g.globalCompositeOperation = 'lighter'; g.setTransform(n / w, 0, 0, -m / h, -X0 * n / w, Y1 * m / h); g.lineJoin = 'round'; g.lineCap = 'round'; return [c, g]; };
       const [ca, a] = cv(px, px), [cb, b] = cv(px, px), [cl, l] = cv(1024, 1024), COL = ['#f00', '#0f0', '#00f', '#0f0', '#00f'];
       const poly = (g, rings, c) => { g.fillStyle = c; g.beginPath(); rings.forEach(r => { r.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); }); g.fill('evenodd'); }, line = (g, p, wd, c) => { g.strokeStyle = c; g.lineWidth = wd; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); };
-      place.areas.forEach(q => { const k = q[0]; if (k === 'turf') poly(b, q[1], '#f00'); else if (k === 'asphalt') poly(a, q[1], '#00f'); else if (k === 'paved') poly(a, q[1], '#f00'); else if (k === 'bed' || k === 'bark' || k === 'dirt') poly(b, q[1], '#0f0'); else if (k === 'track') poly(b, q[1], '#00f'); else if (k === 'wood') poly(l, q[1], '#700'); });
+      place.areas.forEach(q => { const k = q[0]; if (k === 'turf') poly(b, q[1], '#f00'); else if (k === 'asphalt') poly(a, q[1], '#00f'); else if (k === 'paved') poly(a, q[1], '#f00'); else if (k === 'bed' || k === 'bark' || k === 'dirt') poly(b, q[1], '#0f0'); else if (k === 'track' || k === 'brick') poly(b, q[1], '#00f'); else if (k === 'wood') poly(l, q[1], '#700'); });
       // a planted bed along the foot of the older buildings
       place.buildings.forEach(B => { if (B.s === 'shop' || B.s === 'garage' || B.nobed) return; const old = EX.surf.FA[B.s].wall !== 'panel' && B.s !== 'concrete'; if (old) B.p.forEach(r => line(b, r.concat([r[0]]), B.s === 'house' ? 2.2 : 2.8, '#0f0')); });
       place.ways.forEach(q => { if (q[3]) return; const m = q[1], onB = m === 4; line(onB ? b : a, q[4], q[2] * (q[0] === 'f' ? 1.05 : 1), COL[m]); });
@@ -136,7 +138,7 @@
       place.areas.forEach(q => { if (q[0] !== 'water') return; const r = q[1]; if (q[2] !== undefined) { const a = Math.abs(ringArea(r[0])); sheet(r, q[2], a < 60000 ? 1 : 0.45); return; } let y = 1e9; r[0].forEach(p => { y = Math.min(y, W.ground(p[0], p[1])); }); sheet(r, y + (Math.abs(ringArea(r[0])) < 900 ? 0.32 : 0.12), 0); });
       if (V && V.far) V.far.water.forEach(r => sheet(r, V.far.level, 0.4));
       if (!ix.length) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(v.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setAttribute('aCalm', new T.Float32BufferAttribute(cm, 1)); g.setIndex(ix); const mir = V && V.pools.length ? V.mirror : null;
-      const m = S.patch(new T.MeshStandardMaterial({ color: new T.Color(0.014, 0.022, 0.020), roughness: 0.06, metalness: 0.35, side: T.DoubleSide }), { key: 'water', wet: 1, mirror: mir, normal: 'vec4 r1 = texture2D(uNoise, vWPos.xz * 0.21 + uTime * vec2(0.03, 0.02)), r2 = texture2D(uNoise, vWPos.xz * 0.57 - uTime * vec2(0.04, 0.05)); normal = normalize(normal + (viewMatrix * vec4(((r1.x + r2.y) - 1.0) * 0.09, 0.0, ((r1.y + r2.x) - 1.0) * 0.09, 0.0)).xyz);' }); W.water = new T.Mesh(g, m); W.scene.add(W.water);
+      const m = PL.sea ? S.patch(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.12, metalness: 1, side: T.DoubleSide }), { key: 'sea', sea: 1, mirror: V.mirror }) : S.patch(new T.MeshStandardMaterial({ color: new T.Color(0.014, 0.022, 0.020), roughness: 0.06, metalness: 0.35, side: T.DoubleSide }), { key: 'water', wet: 1, mirror: mir, normal: 'vec4 r1 = texture2D(uNoise, vWPos.xz * 0.21 + uTime * vec2(0.03, 0.02)), r2 = texture2D(uNoise, vWPos.xz * 0.57 - uTime * vec2(0.04, 0.05)); normal = normalize(normal + (viewMatrix * vec4(((r1.x + r2.y) - 1.0) * 0.09, 0.0, ((r1.y + r2.x) - 1.0) * 0.09, 0.0)).xyz);' }); W.water = new T.Mesh(g, m); W.scene.add(W.water);
     }
 
     /* ---------- trees ---------- */
@@ -249,7 +251,8 @@
     W.draw = dt => {
       R.info.reset(); U.uTime.value += dt || 0; W.light.uni.uTime.value = U.uTime.value; const p = cam.position; cam.updateMatrixWorld();
       W.trees.update(p.x, p.z); W.tiles.forEach(m => { const u = m.userData, d = Math.max(0, Math.hypot(u.c.x - p.x, u.c.z - p.z) - u.r * 1.2) + Math.max(0, p.y - u.c.y - 10), l = d < 60 ? 0 : d < 190 ? 1 : d < 480 ? 2 : 3; if (l !== u.lod) { u.lod = l; m.geometry.setIndex(u.lods[l]); } });
-      W.light.follow(cam);
+      if (PL.close) { const n = PL.close.some(c => Math.hypot(p.x - c[0], -p.z - c[1]) < c[2] && p.y > c[3] && p.y < c[4]) ? 0.08 : NEAR; if (n !== cam.near) { cam.near = n; cam.updateProjectionMatrix(); } }   // tight places: the view may start closer to the eye
+      W.light.follow(cam); if (W.live) W.live(U.uTime.value);
       { const o = Math.min(S.indoors(p.x, p.y, p.z), Math.max(W.open(p.x, -p.z), Math.min(1, (p.y - W.ground(p.x, -p.z)) / 16))), e = 1 + 0.75 * Math.pow(1 - Math.min(1, o / 0.85), 1.3); W.expo = W.expo === undefined || !dt || dt < 0 ? e : W.expo + (e - W.expo) * Math.min(1, dt * 1.6); }   // the eye opens up under trees and archways
       shadows(p); if (V) V.reflect(cam, [W.water, W.grass && W.grass.mesh, V.spray].filter(Boolean)); W.screen.draw(cam);
     };
