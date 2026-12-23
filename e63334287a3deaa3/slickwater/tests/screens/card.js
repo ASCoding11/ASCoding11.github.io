@@ -9,7 +9,7 @@ is('the card doesn’t hide the place', await ev(() => { const o = RP.Map.picked
 let q = await inside(); is('the card lies on the screen and clear of the rest', q[0] && q[1] && q[2], q); await see('place');
 is('no turns before you go there', await ev(() => document.getElementById('mpTurns').hidden));
 await ev(() => { document.getElementById('mapWay').click(); for (let i = 0; i < 3; i++) RP.Gps.find(0, 0, 1, 1, true); }); await see('way');
-is('the turns stand under it', await ev(() => { const L = document.getElementById('mpTurns'); return innerHeight < 520 ? L.hidden : !L.hidden && L.children.length > 1; }), await ev(() => document.getElementById('mpTurns').innerText.replace(/\s+/g, ' ')));
+is('the turns stand under it', await ev(() => { const L = document.getElementById('mpTurns'); return innerHeight < 540 ? L.hidden : !L.hidden && L.children.length > 1; }), await ev(() => document.getElementById('mpTurns').innerText.replace(/\s+/g, ' ')));
 q = await inside(); is('and it still fits', q[0] && q[1] && q[2], q);
 await ev(() => pick('domino')); is('across the river: said so, and no way', await ev(() => document.getElementById('mapWay').hidden && /shut|cerrados/.test(document.getElementById('mpLine').textContent)), await ev(() => document.getElementById('mpLine').textContent)); await see('across');
 await ev(() => pick('webster')); is('no picture where there is none', await ev(() => document.getElementById('mpPic').hidden && !document.getElementById('mpPic').getAttribute('src')));
