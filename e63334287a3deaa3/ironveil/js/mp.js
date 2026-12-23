@@ -181,8 +181,10 @@
     loose() { return performance.now() < this.looseT; },      // just in, or just back: events were missed, so take the room's word for the score
     async count(code) { let n = 0; (await timeout(this.db.ref('rooms/' + PREFIX + '-' + code + '/players').once('value'), 10000, BLOCKED)).forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) n++; }); return n; },
     /* your whole entry, and its removal if you drop: at the start, and again whenever the room has lost it (a line down for longer than the relay waits) */
-    full() { const o = { n: me.name, j: this.j, tm: me.tm, sz: size, bt: botsOn ? 1 : 0, mp: tag(MAP), hv: 1, ts: Math.round(this.now()) }; if (myLook()) o.ck = this.ck = myLook(); o.rk = myRank(); if (MP.state === 'match' && round) { o.rid = round.id; o.k = me.k; o.d = me.d; if (document.hidden) o.aw = 1; } return o; },
-    put() { if (!this.refs || this.gone) return Promise.resolve(); this.sentAt = this.fullAt = performance.now(); const p = this.refs.me.set(this.full()); this.refs.me.onDisconnect().remove(); return p; },
+    full() { const o = { n: me.name, j: this.j, tm: me.tm, sz: size, bt: botsOn ? 1 : 0, mp: tag(MAP), hv: 1, ts: Math.round(this.now()) }; if (myLook()) o.ck = this.ck = myLook(); if (!this.noRk) o.rk = myRank(); if (MP.state === 'match' && round) { o.rid = round.id; o.k = me.k; o.d = me.d; if (document.hidden) o.aw = 1; } return o; },
+    put() { if (!this.refs || this.gone) return Promise.resolve(); this.sentAt = this.fullAt = performance.now(); const me_ = this.refs.me, o = this.full(); let p = me_.set(o);
+      if (o.rk !== undefined) p = p.catch((e) => { this.noRk = true; if (!this.refs || this.refs.me !== me_ || this.gone) throw e; return me_.set(this.full()); });      // (refused? once more without the rank, so that a badge can never keep anybody out of a room)
+      me_.onDisconnect().remove(); return p; },
     back() { if (!this.refs) return; this.looseT = performance.now() + 10000; this.evs = this.evs.filter((e) => e.k === 'k'); this.put().catch(() => {}); if (MP.state === 'match') send(true); },
     /* the clock again, once the page has stopped loading (the first reading is taken while it is busiest, and was up to 0.4 s out): the server's own time written and read back, the quickest of four */
     async clock() { let best = null; for (let i = 0; i < 4 && this.refs; i++) { const r = this.refs.me.child('t'), t0 = Date.now(); try { await r.set({ '.sv': 'timestamp' }); const t1 = Date.now(), v = (await r.once('value')).val(); if (typeof v === 'number' && (!best || t1 - t0 < best[0])) best = [t1 - t0, v - (t0 + t1) / 2]; } catch (e) { return; } }
@@ -519,7 +521,7 @@
     const tk = round && round.md && !lone && MP.hold ? MP.hold.took : 0, took = tk ? '. ' + (tk > 1 ? T('You took {n} places.', { n: tk }) : T('You took one place.')) : '';      // (each is worth points in the service record, as a man down is)
     const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }) + took; board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
     lopsided(); const tp = mine < theirs ? tip() : ''; $('mp-tip').textContent = tp; $('mp-tip').hidden = !tp;
-    { mineRk = -1; if (Net.refs) Net.upd({ rk: myRank() }); }      // (he may have gone up)
+    { mineRk = -1; if (Net.refs && !Net.noRk) Net.upd({ rk: myRank() }); }      // (he may have gone up)
     MP.record.results($('mp-rc2'));
     const again = Net.host() && !Net.pub; $('mp-again').hidden = !again; $('mp-back').classList.toggle('go', !again);
     if (MO.locker) MO.locker.line($('mp-over').querySelector('.card'), () => UI.toTitle());
