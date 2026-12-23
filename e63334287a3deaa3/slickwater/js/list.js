@@ -111,7 +111,9 @@
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
+      city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
+      city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
       city/landmarks/villagesmore
