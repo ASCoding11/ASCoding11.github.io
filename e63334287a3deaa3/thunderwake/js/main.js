@@ -37,7 +37,7 @@
   }
   function step(dt) {
     var L = G.level, i, l; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
-    TW.Combat.step(dt); if (TW.Foes) TW.Foes.stepLoose(dt); if (TW.Rag) { TW.Rag.keep(); TW.Rag.update(dt); } stepScripts(dt); if (TW.Kit.jobs) TW.Kit.jobs(dt); if (L.step) L.step(dt);
+    TW.Combat.step(dt); if (TW.Foes) { TW.Foes.stepLoose(dt); TW.Foes.stepSpikes(dt); } if (TW.Rag) { TW.Rag.keep(); TW.Rag.update(dt); } stepScripts(dt); if (TW.Kit.jobs) TW.Kit.jobs(dt); if (L.step) L.step(dt);
   }
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
   function draw(al, dt, real) {
@@ -51,7 +51,7 @@
   H.clear = function () {
     var L = G.level; G.running = false; TW.stopScripts(); scripts = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); L.root.traverse(function (o) { if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }); }
     TW.noFade();   // (a fall, or leaving in the middle of a scene, must never leave the next start in the dark)
-    G.level = null; TW.Combat.clear(); if (TW.Storm) TW.Storm.clear(); if (TW.Kit) TW.Kit.reset(); if (TW.Foes) TW.Foes.clearLoose(); TW.FX.clear(); if (TW.Water) TW.Water.clear(); R.setVolume(null); TW.Cam.cine = null; TW.Cam.camMode = null; TW.Cam.trauma = 0; TW.Cam.sideK = null; TW.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (TW.Audio) TW.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0; if (TW.Use) TW.Use.clear();
+    G.level = null; TW.Combat.clear(); if (TW.Storm) TW.Storm.clear(); if (TW.Kit) TW.Kit.reset(); if (TW.Foes) TW.Foes.clearLoose(); TW.FX.clear(); if (TW.Water) TW.Water.clear(); R.setVolume(null); TW.Cam.cine = null; TW.Cam.camMode = null; TW.Cam.trauma = 0; TW.Cam.sideK = null; TW.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (TW.Audio) TW.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0; if (TW.Use) TW.Use.clear(); if (TW.Finds) TW.Finds.clear();
   };
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins
   H.start = function (L, opts, prog) {

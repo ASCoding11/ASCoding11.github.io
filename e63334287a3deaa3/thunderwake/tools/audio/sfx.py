@@ -376,6 +376,8 @@ def stepA(k): d = [.46, .42, .5, .44][k]; t = T(d); return drive(mix((thump(.2, 
 def hurt(k): v = [1, .92, 1.06][k]; d = .5; return drive(mix((thump(d, 150 * v, 50, .022, .075, 3), 1.1), (body(d, 110, 800, .045), 1), (leather(.12, .8 * v), .8), (crack(d, .003, 500, 5000, -4), .7), (wool(.35, .1, .05), .3), (tones(.3, np.array([233, 247]) * v, 1, .05, .004), .18, .02)), 2)
 @sound(-13, 1, 24, over=2, bal=(28, 48, 19, 5))
 def down_(k): d = 1.7; return drive(mix((thump(.6, 125, 42, .03, .12, 3), 1), (body(.5, 90, 700, .06), .9), (leather(.12, .7), .5), (wool(.5, .15, .09), .5, .1), (thump(.6, 104, 38, .035, .13, 2.8), .95, .42), (body(.5, 80, 600, .07), .8, .42), (chips(.8, 24, .02, .1, 900, 5000), .2, .42), (thump(.3, 100, 50, .02, .05, 2.2), .4, .62), (lp(saw(segx(1.2, (0, 98), (1.2, 55)), n=20, tilt=1.1), 600) * seg(1.2, (0, 0), (.2, 1), (1.2, 0)), .35, .4), d=d), 1.6)
+@sound(-18, 3, 40, bal=(3, 34, 45, 18), fin=.0001)
+def silver(k): d = .55; return mix(*[(tones(.4, np.array([2350, 3720, 5410, 7200]) * r.uniform(.9, 1.14), [1, .7, .45, .2], np.array([.07, .05, .035, .02]) * r.uniform(.8, 1.3), .0003), r.uniform(.5, 1), .01 + i * r.uniform(.035, .06)) for i in range([3, 4, 2][k])], (chips(.2, 5, .0, .08, 2200, 8000), .15), d=d)     # cut silver, dropped in a purse
 @sound(-19.5, 2, 40, bal=(8, 32, 37, 23))
 def sip(k): d = .75; e = seg(d, (0, .3), (.45, 1), (d, 0)); return mix((sizzle(d, 46, .3, 2000, 10000) * e, .8), (tear_(d, .2) * e, .35), (ironring(d, [820, 960][k], .8) * seg(d, (0, .3), (.4, 1), (d, .6)), .4), (hiss(d, lambda t, f: bpg(lambda t: 420 * 4 ** (t / d), 1.4)(t, f)) * e, .5), (one(sky(350, d, seed=80 + k)), .35))
 @sound(-16.5, 3, 32, over=1, bal=(6, 44, 38, 12))

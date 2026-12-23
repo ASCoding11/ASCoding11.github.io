@@ -22,7 +22,7 @@
     h.own = function (P) { h.P = P; h.st = 'hand'; P.actor.hold(mesh); };
     function loosen() { var a = h.P && h.P.actor; mesh.getWorldPosition(v0); mesh.getWorldQuaternion(q0); if (a && a.held === mesh) a.hold(null); if (mesh.parent) mesh.parent.remove(mesh); TW.R.scene.add(mesh); mesh.position.copy(v0); mesh.quaternion.copy(q0); mesh.scale.setScalar(1); h.q.copy(q0); h.p.copy(v0).addScaledVector(v1.set(0, 0, BAL).applyQuaternion(q0), 1); h.pp.copy(h.p); }
     function streak(on) { if (trail) trail.end(); if (trail2) trail2.end(); trail = trail2 = null; if (!on) return; trail = F.trail({ col: [.62, .72, .86], w: .15, life: .22, n: 30, look: 0, a: .5, gap: .008 }); if (h.n >= 1 && o.keep) trail2 = F.trail({ col: [1.1, 2.0, 4.6], w: .34, life: .34, n: 34, look: 3, a: .9, gap: .01 }); }
-    h.toss = function (from, dir, x) {
+    h.toss = function (from, dir, x) { h.sk = 0; h.next = null;
       x = x || {}; loosen(); h.p.copy(from); h.pp.copy(from); h.d.copy(dir).normalize(); h.st = 'out'; h.t = 0; h.L = 0; h.full = !!x.full; h.k = x.k || 1; h.foe = null; h.box = null; hit.length = 0; h.a = 0; sp = o.speed * (x.full ? 1.12 : 1); h.vy = 0; free = 0; h.straight = !!x.straight; streak(true); aimWas.copy(C.aim.p);
       if (TW.Audio && o.keep) { h.hum = TW.Audio.loop('hum'); h.hum.set(.8, 1); } A('throw'); F.ring(from.x, from.y, from.z, .15, 1.5, .18, [.9, 1, 1.15], { n: h.d.clone(), a: .5 }); return h;
     };
@@ -36,8 +36,10 @@
     }
     function strike(e) {
       var heavy = h.full && h.st === 'out', dm = e.dmg * h.k * (heavy ? 1.35 : 1), solid = e.foe.solid; C.hit(e.foe, dm, { kind: e.kind, from: h.p.clone(), dir: e.dir, at: e.at, force: heavy ? 16 : 11, part: e.part, full: heavy }); if (e.foe.blocked) { e.foe.blocked = false; solid = true; } var k = heavy ? 1.4 : 1;
-      F.sparks(e.at.x, e.at.y, e.at.z, -e.dir.x, .5, -e.dir.z, 12 * k, { col: [3, 5, 9], speed: 9 }); F.ring(e.at.x, e.at.y, e.at.z, .15, 1.9 * k, .18, [1.5, 2.1, 3], { n: e.dir, a: .8 }); F.puff(e.at.x, e.at.y, e.at.z, 3, { s0: .2, s1: 1.2, speed: 2.4, a: .35, col: [.75, .8, .85] }); F.light(e.at, 14, .12, [.6, .8, 1], 8); A('hamHit', e.at, { rate: M.rnd(.93, 1.07) }); Cam.shake(.14 * k); TW.hitstop(.045); TW.haptic('hammer'); if (h.P && h.P.earn) h.P.earn(dm * .0005, dm); return solid;
+      F.sparks(e.at.x, e.at.y, e.at.z, -e.dir.x, .5, -e.dir.z, 12 * k, { col: [3, 5, 9], speed: 9 }); F.ring(e.at.x, e.at.y, e.at.z, .15, 1.9 * k, .18, [1.5, 2.1, 3], { n: e.dir, a: .8 }); F.puff(e.at.x, e.at.y, e.at.z, 3, { s0: .2, s1: 1.2, speed: 2.4, a: .35, col: [.75, .8, .85] }); F.light(e.at, 14, .12, [.6, .8, 1], 8); A('hamHit', e.at, { rate: M.rnd(.93, 1.07) }); Cam.shake(.14 * k); TW.hitstop(.045); TW.haptic('hammer'); if (h.P && h.P.earn) h.P.earn(dm * .0005, dm); if (!solid && h.st === 'out' && o.keep && h.P && h.P.isHero && TW.Runes && TW.Runes.has('skip') && h.sk < 2) onward(e.foe, e.at); return solid;
     }
+    // on to the next one (a rune): the nearest it can see from there
+    function onward(f0, at) { var best = null, bs = 15; TW.G.foes.forEach(function (f) { if (!f.alive || f.ghost || f.untouch || f === f0 || f.near || hit.indexOf(f) >= 0) return; var d = f.c.distanceTo(at); if (d < bs && W.los(at.x, at.y, at.z, f.c.x, f.c.y, f.c.z)) { bs = d; best = f; } }); if (!best) return; h.sk++; h.next = best; h.d.subVectors(best.aim || best.c, at).normalize(); h.L = Math.min(h.L, Math.max(0, o.range - bs - 8)); free = 0; F.arcs(at.x, at.y, at.z, .9, 3); }
     function smashBox(b, at, d, kind) { if (b.smash) { b.smash(h.P, kind, at.clone(), d); return b.off || b.frail; } if (b.hit) b.hit(TH.dmg * h.k, kind, at.clone(), d); return false; }
     function stick(at, n, box) {
       h.st = 'stuck'; h.t = 0; h.box = box || null; nrm.copy(n); v1.copy(n).negate(); if (Math.abs(n.y) < .7) v1.addScaledVector(UP, -.35); else v1.addScaledVector(h.d, .55); look(v1.normalize(), Math.abs(n.y) > .7 ? h.d : UP, h.q); h.p.copy(at).addScaledVector(n, .05); h.pp.copy(h.p); streak(false); quiet();
@@ -64,7 +66,7 @@
       if (h.st === 'hand' || h.st === 'whirl' || h.st === 'away') return;
       if (h.st === 'out') {
         // it goes where you look, as far as something that heavy can turn
-        var A_ = C.aim, tg = null; if (!h.straight && h.P && h.P.isHero) { tg = A_.foe ? A_.p : A_.lock ? (A_.lock.aim || A_.lock.c) : A_.p; if (A_.foe && hit.indexOf(A_.foe) >= 0 || A_.lock && hit.indexOf(A_.lock) >= 0) tg = null; } else if (h.home && h.home.alive !== false) tg = h.home.cpos || h.home.aim || h.home.c;
+        var A_ = C.aim, tg = null; if (!h.straight && h.P && h.P.isHero) { tg = A_.foe ? A_.p : A_.lock ? (A_.lock.aim || A_.lock.c) : A_.p; if (h.sk) tg = h.next && h.next.alive ? h.next.aim || h.next.c : null; else if (A_.foe && hit.indexOf(A_.foe) >= 0 || A_.lock && hit.indexOf(A_.lock) >= 0) tg = null; } else if (h.home && h.home.alive !== false) tg = h.home.cpos || h.home.aim || h.home.c;
         free -= dt; if (tg && free <= 0) { v0.subVectors(tg, h.p); l = v0.length(); if (l < 1.6) { free = .35; } else { v0.divideScalar(l); var dot = M.clamp(v0.dot(h.d), -1, 1), an = Math.acos(dot), mx = o.bend * (h.k > 1 ? 2 : 1) * (1 + h.t * 1.2) * dt; if (an > 1e-3) { if (an <= mx) h.d.copy(v0); else { v1.crossVectors(h.d, v0); if (v1.lengthSq() < 1e-8) v1.copy(UP); h.d.applyAxisAngle(v1.normalize(), mx); } } } }
         if (o.grav) { h.vy -= o.grav * dt; h.d.y += h.vy * dt / sp * 1.0; h.d.normalize(); }
         var len = sp * dt, r = W.ray(h.p.x, h.p.y, h.p.z, h.d.x, h.d.y, h.d.z, len + .12, NW), t = r ? Math.max(0, r.t - .02) : len, wet = false; if (r) r = { t: r.t, n: new V3(r.nx, r.ny, r.nz), box: r.box }; if (TW.Water && TW.Water.on && h.d.y < 0) { var tw = (h.p.y - TW.Water.height(h.p.x, h.p.z)) / -h.d.y; if (tw >= 0 && tw < t) { t = tw; wet = true; r = null; } }

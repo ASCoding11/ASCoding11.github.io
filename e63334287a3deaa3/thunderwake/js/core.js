@@ -30,9 +30,9 @@
   TW.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || /[?&]touch\b/.test(location.search);
   TW.test = /[?&]test\b/.test(location.search);
 
-  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, cpc + cp: the chapter in hand and its last save point }
+  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, cpc + cp: the chapter in hand and its last save point, silver, runes, finds: see runes.js }
   var GKEY = 'thunderwake:save';
-  TW.save = { v: 1, ch: 1, done: {}, best: {}, cpc: 0, cp: 0 };
+  TW.save = { v: 1, ch: 1, done: {}, best: {}, cpc: 0, cp: 0, silver: 0, runes: {}, finds: {} };
   try { var g = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (g && g.v === 1) { for (k in TW.save) if (g[k] != null && typeof g[k] === typeof TW.save[k]) TW.save[k] = g[k]; } } catch (e) {}
   TW.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(TW.save)); } catch (e) {} };
 

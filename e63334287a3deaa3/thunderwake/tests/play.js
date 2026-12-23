@@ -17,6 +17,6 @@ for(const s of steps.list||steps){
  if(s.do){const r=await p.evaluate(s.do);if(r!==undefined&&r!==null&&typeof r!=='function')console.log('=',JSON.stringify(r).slice(0,1500));}
  if(s.t){const r=await p.evaluate(([t,e,u])=>__T(t,e,u),[s.t,s.log||0,s.until||'']);if(r.o.length)console.log(r.o.join('\n'));if(s.until)console.log((r.hit?'reached ':'NOT reached ')+s.until+' after '+r.t+'s');}
  if(s.shot){await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>{__draw();TW.R.renderer.getContext().finish();r();})));await p.waitForTimeout(+(process.env.WAIT||90));await p.screenshot({path:out+'-'+s.shot+'.png'});}
- if(s.get)console.log(String(JSON.stringify(await p.evaluate(s.get))).slice(0,3000));
+ if(s.get)console.log(String(JSON.stringify(await p.evaluate(s.get))).slice(0,+(process.env.GET||3000)));
 }
 const e=await p.evaluate('window.__tw&&__tw.err');if(e)console.log('ERR',e);console.log('done',((Date.now()-t0)/1000).toFixed(1)+'s');await b.close();})();

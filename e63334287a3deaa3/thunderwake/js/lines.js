@@ -31,6 +31,9 @@
     c1_24: ['modi', 'Everybody saw it. It was very loud.'],
     c1_25: ['magni', 'Stay there, big man. Hold this for me.'],
     c1_26: ['magni', 'Everybody who wants to keep their feet, jump now.'],
+    c1_27: ['magni', 'This one has horns. At last, somebody dressed up.'],
+    c1_28: ['modi', "It only runs in a straight line. Wait until you can smell it, and then don't be there."],
+    c1_29: ['modi', 'The thin one at the back is doing something to the ground. I would start with him.'],
     c1_30: ['modi', "More in the water. They've roped themselves together with the harbour chain so the tide won't take them."],
     c1_31: ['magni', "Iron chain. In salt water. In front of MY hammer.", 'Iron chain. In salt water. In front of my hammer.'],
     c1_32: ['modi', 'Yes. I was enjoying the thought as well.'],
@@ -143,6 +146,7 @@
     c2_80: ['rider', 'He is lonely. He wants a bride. A goddess, he says, or near offer.'],
     c2_81: ['modi', "He has my brother's hammer, and we have no goddess. But we do have a tablecloth, and I have an idea."],
     c2_82: ['magni', "Why are you looking at me?"],
+    c2_83: ['bersi', "That's my lamp oil on that one's back! Don't let it near you!"],
 
     // ================================================================ 3 The wrong bride
     c3_01: ['modi', 'Whatever happens in there, you do not talk. You do not hit. You do not eat like yourself.'],
@@ -350,6 +354,16 @@
     x_d2: ['drown', 'Stay with us.'],
     x_m1: ['modi', 'Behind you!'],
     x_m2: ['modi', 'On your left!'],
-    x_m3: ['modi', 'Up there! Archer!']
+    x_m3: ['modi', 'Up there! Archer!'],
+    x_f1: ['magni', 'Stay down there. It suits you.'],
+    x_f2: ['magni', 'And that is that.'],
+    x_f3: ['magni', 'Sleep well, big one.'],
+    x_f4: ['magni', 'Mind your head.'],
+    x_s1: ['magni', 'Too slow!'],
+    x_s2: ['magni', 'Was that meant for me?'],
+    x_s3: ['magni', 'Nearly!'],
+    x_v1: ['magni', 'Somebody had a chisel and a lot to say.'],
+    x_v2: ['magni', 'Modi would like this one. I will tell him it was longer.'],
+    x_k1: ['modi', "He's on his knees, Magni. Finish it before he remembers how to stand."]
   };
 })();

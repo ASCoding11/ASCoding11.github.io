@@ -18,5 +18,8 @@
     cur = q.shift() || null; TW.talking = !!cur; if (!cur) { if (TW.Hud) TW.Hud.sub(null); TW.nowWho = null; TW.emit('line', null, null); return; } var l = TW.LINES[cur.id], w = WHO[l[0]] || ['', '#fff'], s = TW.T(l[1]); cur.t = 0; cur.dur = Math.max(1.3, .55 + s.length * .055); cur.clip = TW.Audio && TW.Audio.voice ? TW.Audio.voice(cur.id, l[0]) : null; if (cur.clip && cur.clip.dur) cur.dur = cur.clip.dur + .22; if (TW.Hud) TW.Hud.sub(TW.T(w[0]), s, w[1]); TW.nowWho = l[0]; TW.emit('line', cur.id, l[0]);
   }
   TW.storyFrame = function (real) { if (!cur || TW.G.paused) return; cur.t += real; if (cur.t >= cur.dur) { cur.done = true; next(); } };
+  // what he has to say about his own work, now and then
+  function mine() { var P = TW.G.player; return P && !P.dead && !TW.G.cine && TW.test !== 'mute'; } function any(p, n, o) { if (mine()) TW.say(p + (1 + Math.floor(Math.random() * n)), Object.assign({ soft: 1 }, o)); }
+  TW.on('kneel', function () { if (!TW.save.knelt && mine()) { TW.save.knelt = 1; TW.writeSave(); TW.slow(.35, .7); TW.say('x_k1', { soft: 1 }); } }); TW.on('finish', function () { if (Math.random() < .5) TW.after(1.1, function () { any('x_f', 4, { gap: 25 }); }); }); TW.on('slip', function () { if (Math.random() < .5) any('x_s', 3, { gap: 18 }); }); TW.on('found', function (f) { if (f.kind === 'stone' && Math.random() < .6) TW.after(4, function () { any('x_v', 2, { gap: 400 }); }); });
   TW.resetLines = function () { TW.hush(); times = {}; };
 })();
