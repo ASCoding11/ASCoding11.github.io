@@ -127,3 +127,15 @@ def cabinet(R, x, z, yaw, n=1, tint='#68736b', h=1.32):
         for i in range(n):
             u = (i - (n - 1) / 2) * .47; R.box(u, 0, .3, .455, h, .6, 'paint', tint, bevel=.005); [(R.box(u, .04 + k * h / 4, .606, .42, h / 4 - .03, .014, 'paint', tint, bevel=.004), R.box(u, .04 + k * h / 4 + .2, .62, .1, .02, .018, 'steel', bevel=0), R.box(u, .04 + k * h / 4 + .1, .614, .08, .04, .004, 'paper', '#efe9da', bevel=0)) for k in range(4)]
         R.solid(0, 0, .3, n * .47, h, .6, 0, 'metal', cover=True)
+def lift(R, xc, z, ups, w=2.0, d=1.8, dw=1.1, metal=BRONZE, sign=None, dead=()):   # a passenger lift on two floors: its front at z, facing -z; ups: the floors' heights. JS: RP.Lift
+    x0, x1 = xc - w / 2, xc + w / 2; z0, z1 = z + .12, z + .12 + d; W_ = ('walnut', '#6e4c30')
+    for n, y in enumerate(ups):
+        with R.frame(0, y, 0):
+            for a, b, s in (((x0, z0), (x0, z1), .06), ((x0, z1), (x1, z1), .06), ((x1, z1), (x1, z0), .06)): R.wall(a, b, *W_, h=2.45, th=s)
+            R.wall((x1, z0), (x0, z0), *W_, h=2.45, solid=None, th=.001, holes=[(w / 2 - dw / 2, w / 2 + dw / 2, 0, 2.2, 'nojamb')]); R.poly([(x0, z), (x1, z), (x1, z1), (x0, z1)], 0, 'marble', '#5a5246'); R.poly([(x0, z0), (x1, z0), (x1, z1), (x0, z1)], 2.45, 'paint', '#d8cfb8', up=False)
+            R.lamp((xc - .5, 2.44, z0 + .4), (xc + .5, 2.44, z0 + .4), (xc + .5, 2.44, z1 - .4), (xc - .5, 2.44, z1 - .4), 20, '#ffeccc'); [R.box(xc + a * (w - .3) / 3, 1.12, z1 - .014, (w - .3) / 3 - .06, 1.1, .02, 'walnut', '#8a6038', bevel=.006) for a in (-1, 0, 1)]; [R.tube([(a, .95, z0 + .1), (a, .95, z1 - .1)], .02, 'brass', metal, n=8) for a in (x0 + .06, x1 - .06)]; R.tube([(x0 + .1, .95, z1 - .06), (x1 - .1, .95, z1 - .06)], .02, 'brass', metal, n=8)
+            R.box(x1 - .012, 1.05, z0 + .28, .02, .5, .2, 'brass', metal, bevel=.004); [R.cyl(x1 - .035, 1.13 + i * .1, z0 + .28, .02, .012, 'paint', '#fff2c8', n=10, glow=.6 if i == 3 * n else .15) for i in range(4)]
+            for s in (-1, 1):
+                with R.part(f'lift{n}{"a" if s < 0 else "b"}', (xc + s * dw / 4, 0, z + .09), kind='slide', dx=s * (dw / 2 - .02)): R.box(xc + s * dw / 4, .01, z + .09, dw / 2 - .005, 2.18, .035, 'brass', metal, bevel=.004); R.box(xc + s * dw / 4, .3, z + .07, dw / 2 - .16, 1.6, .012, 'brass', '#c9a050', bevel=.004); R.solid(xc + s * dw / 4, 0, z + .09, dw / 2, 2.18, .05, 0, 'metal')
+            [R.box(xc + s * (dw / 2 + .07), 0, z - .02, .14, 2.3, .06, 'marble', '#3a3a34', bevel=.008) for s in (-1, 1)]; R.box(xc, 2.2, z - .02, dw + .28, .2, .07, 'marble', '#3a3a34', bevel=.008); R.cyl(xc + dw / 2 + .32, 1.1, z - .012, .03, .012, 'brass', metal, n=12)
+            for i in range(7): R.box(xc - .42 + i * .14, 2.26, z - .06, .1, .07, .01, 'paint', '#ffd890' if i == 6 * n else '#4a4438', glow=1.2 if i == 6 * n else 0, bevel=0)

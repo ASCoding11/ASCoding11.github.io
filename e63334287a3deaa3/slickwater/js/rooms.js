@@ -7,11 +7,12 @@
  *        pack: which .bin (several rooms may share one) · at: its street door, yaw the way you face as you walk in (the pack's own place, if left out)
  *        use(r): it is standing and somebody is near: add your prompts and people here. leave(r): take them away again
  *   RP.Rooms.all[id]     the room: r.st 'far', 'coming', 'in' · r.points.till → { x, y, z, yaw } in the world · r.parts.safe (below) · r.head
+ *        def.stairs: [[x, z], …] the way up, from the foot to the floor above: walk it backwards to come down. r.stairs(down) gives it in the world
  *        r.at(x, y, z)   a place of the room's own (x to the left as you walk in, z inward) in the world, r.loc(x, z) the other way round
  *        r.light(a, b, seconds)   how bright: a the lamps of an open, waking room (1), b what burns when it is shut (0)
  *   RP.Rooms.here        the room the player is in, or null · RP.Rooms.of(x, z, y)  the room that covers a place · RP.Rooms.ready(id)
  *   parts                things that move by themselves: p.turn(angle) about its upright, p.tilt(angle), p.move(x, y, z), p.show(bool). Doors work by themselves:
- *        p.open(0..1), p.lock(true or a line to show, like 'Locked') · the event 'door' (room id, part name, open)
+ *        p.open(0..1), p.lock(true or a line to show, like 'Locked'), p.unlock() and it swings open · the event 'door' (room id, part name, open)
  *   events  RP.emit('room', id, true) when the player walks in, (id, false) out again
  *
  * How it is drawn: S surfaces (light map), V scanned things (light at each corner), K pictures, D dirt that only darkens, O the front in the street's own
@@ -166,7 +167,7 @@
   X.inside = function (r, x, z, g) { return sides(r).every(function (q) { return x * q[0] + z * q[1] < q[2] - (g || 0); }); };
   // what else of the city's walls stands inside the room (an air shaft, the back of a neighbour): it starts over the ceiling instead. The same cut as a front's
   function inner(r) {
-    var C = RP.City, lo = r.bbox.min, hi = r.bbox.max, seen = [], out = [], G = 0.02, P = sides(r);
+    var C = RP.City, lo = r.bbox.min, hi = r.bbox.max, seen = [], out = [], G = -0.01, P = sides(r);
     [[lo.x, 1], [hi.x, 1], [lo.x, hi.z], [hi.x, hi.z]].forEach(function (q) { var a = r.at(q[0], 0, q[1]), t = C.at(a.x, a.z); if (t && t.wallBuf && seen.indexOf(t) < 0) seen.push(t); });
     seen.forEach(function (t) {
       var I = new Int16Array(t.wallBuf), Y = new Uint16Array(t.wallBuf), n = I.length / 16, k, ox = t.x0 + 128, oz = t.z0 + 128;
@@ -343,7 +344,8 @@
       this.boxes.forEach(function (b) { var s = b[1], dx = s.x - q.at[0], dz = s.z - q.at[2], c = Math.cos(a), n = Math.sin(a), w = r.at(q.at[0] + dx * c + dz * n + self.o[0], 0, q.at[2] - dx * n + dz * c + self.o[2]); RP.W.shift(b[0], w.x, w.z, s.yaw + a + r.yaw, Math.max(b[0].y0, -0.5), b[0].y1); });
     },
     turn: function (a) { this.a = a; this.lay(); }, tilt: function (a) { this.tl = a; this.lay(); }, move: function (x, y, z) { this.o = [x, y, z]; this.lay(); }, show: function (v) { this.g.visible = v; this.boxes.forEach(function (b) { b[0].off = !v; }); },
-    lock: function (v) { this.locked = v; },
+    lock: function (v) { if (this.locked === v) return; this.locked = v; if (RP.Inside) RP.Inside.stale(this.r); },   // (people's way through the room changes with it)
+    unlock: function () { this.lock(false); this.dir = 1; this.want = 1; },
     open: function (to, by) {
       if (this.kind === 'roll') { this.r.partL.forEach(function (p) { if (p.kind === 'roll' && p.q.link === this.q.link) p.want = to; }, this); } else {
         if (to && by && this.kind === 'door') { var w = this.r.loc(by.x, by.z), dx = w.x - this.q.at[0], dz = w.z - this.q.at[2], nz = dx * Math.sin(this.q.yaw) + dz * Math.cos(this.q.yaw); this.dir = this.q.both === false ? 1 : (nz > 0 ? 1 : -1) * (this.q.side * (this.q.swing || 1.55) > 0 ? -1 : 1); }   // (away from whoever opens it, whichever side it hangs on)
@@ -372,6 +374,7 @@
   function Room(o) { this.def = o; this.id = o.id; this.pack = o.pack || o.id; this.st = 'far'; this.la = o.a == null ? 1 : o.a; this.lb = o.b == null ? 0 : o.b; this.ta = this.la; this.tb = this.lb; this.partL = []; this.parts = {}; this.points = {}; this.noWall = o.noWall; this.walls = []; this.side = [0, 0, 1]; if (o.at) { this.x = o.at.x; this.z = o.at.z; this.yaw = o.at.yaw; this.set = true; this.c = Math.cos(this.yaw); this.s = Math.sin(this.yaw); } }
   Room.prototype = {
     at: function (x, y, z) { return { x: this.x + x * this.c + z * this.s, y: y + FLOOR, z: this.z - x * this.s + z * this.c }; },
+    stairs: function (down) { var r = this, L = (this.def.stairs || []).map(function (q) { return r.at(q[0], 0, q[1]); }); return down ? L.reverse() : L; },
     loc: function (x, z) { var dx = x - this.x, dz = z - this.z; return { x: dx * this.c - dz * this.s, z: dx * this.s + dz * this.c }; },
     light: function (a, b, sec) { this.ta = a; this.tb = b; this.lv = sec ? 1 / sec : 1e9; },
     has: function (x, z, y) { if (this.st !== 'in') return false; var q = this.loc(x, z); return q.x > this.vlo[0] - 0.1 && q.x < this.vhi[0] + 0.1 && q.z > this.vlo[2] - 0.25 && q.z < this.vhi[2] + 0.1 && q.x * this.side[0] + q.z * this.side[1] < this.side[2] + 0.1 && (y == null || y < this.vhi[1] + 0.4); }

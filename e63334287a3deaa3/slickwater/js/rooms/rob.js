@@ -126,7 +126,7 @@
   }
   function close(won) {
     var q = X.on, p = RP.G.player; if (!q) return; X.on = null; if (p) p.locked = q.was || false; if (el) el.style.display = 'none'; q.o.wait = 0.6;
-    if (won) { var s = q.o.r.parts.safe; if (q.o.r.parts.dial) q.o.r.parts.dial.show(false); s.locked = false; s.dir = 1; s.want = 1; RP.Audio.play && RP.Audio.play('mech.open', { pos: at3(q.o.r.points.safe, 0.4), gain: 1, rate: 0.7 }); RP.emit('door', q.o.r.id, 'safe', 1); }
+    if (won) { var s = q.o.r.parts.safe; if (q.o.r.parts.dial) q.o.r.parts.dial.show(false); s.unlock(); RP.Audio.play && RP.Audio.play('mech.open', { pos: at3(q.o.r.points.safe, 0.4), gain: 1, rate: 0.7 }); RP.emit('door', q.o.r.id, 'safe', 1); }
   }
   X.near = function () { var q = X.on; if (!q || q.n > 2) return 0; var d = Math.abs(((q.v - q.T[q.n]) % 50 + 75) % 50 - 25); return M.clamp(1 - d / 4, 0, 1); };
   function turn(dt) {
