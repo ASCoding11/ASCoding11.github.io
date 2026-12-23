@@ -471,7 +471,7 @@
       comeIn(); M.state = 'play'; M.time = 0; MO.R.warm();
       MO.hud.show(true); MO.hud.setMarks(MP.hold ? MP.hold.marks() : []); MO.hud.objective('', T(round.md ? 'Strongpoints' : 'Team Deathmatch'), 0, 0, ''); MO.hud.escort(''); MO.input.active = true; MO.input.lock();
       A.pause(false); A.setRain(1); A.setMusic(true); A.setIntensity(0.45); A.play('mission_start', { vol: 0.8 });
-      $('i-a').textContent = T(round.md ? 'Strongpoints' : 'Team Deathmatch'); $('i-b').textContent = T(round.md ? 'Take and hold A, B and C. First to {n}.' : '{a} against {b}. First to {n}.', { a: T(TEAMS[me.tm]), b: T(TEAMS[1 - me.tm]), n: limit() }); const s = $('intro'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); introT = 3.6;
+      $('i-a').textContent = T(round.md ? 'Strongpoints' : 'Team Deathmatch'); $('i-b').textContent = T(round.md ? 'Stand in the rings to take A, B and C. First to {n}.' : '{a} against {b}. First to {n}.', { a: T(TEAMS[me.tm]), b: T(TEAMS[1 - me.tm]), n: limit() }); const s = $('intro'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); introT = 3.6;
       send(true); $('fade').classList.remove('on'); }, 650);
   }
   /* HOW YOU FELL, kept on this page for one match: the losing side's last screen gives one tip, and only for something that happened at least twice and in
@@ -510,7 +510,8 @@
   function over() {
     if (MP.state !== 'match') return; if (MP.bots) MP.bots.clear(); const lone = prac.on; stopPrac(); tally(); MP.record.finish({ k: me.k, d: me.d, won: sc[me.tm] > sc[1 - me.tm], map: MAP, took: round && round.md && !lone ? MP.hold.took : 0, real: !lone }); send(true); MP.state = 'over'; overAt = performance.now(); MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
     const mine = sc[me.tm], theirs = sc[1 - me.tm]; $('mp-oh').textContent = T(lone && !mine && !theirs ? 'Practice over' : mine > theirs ? 'Victory' : mine < theirs ? 'Defeat' : 'Draw');
-    const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }); board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
+    const tk = round && round.md && !lone && MP.hold ? MP.hold.took : 0, took = tk ? '. ' + (tk > 1 ? T('You took {n} places.', { n: tk }) : T('You took one place.')) : '';      // (each is worth points in the service record, as a man down is)
+    const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }) + took; board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
     lopsided(); const tp = mine < theirs ? tip() : ''; $('mp-tip').textContent = tp; $('mp-tip').hidden = !tp;
     MP.record.results($('mp-rc2'));
     const again = Net.host() && !Net.pub; $('mp-again').hidden = !again; $('mp-back').classList.toggle('go', !again);
@@ -623,6 +624,7 @@
     drawRifle();
     $('mp-start').hidden = on || !isHost || (Net.pub && list.length > 1); $('mp-fight').hidden = !on; $('mp-swap').disabled = n[1 - me.tm] >= size;
     $('mp-wait').textContent = on ? T('A match is going on in this room.') : Net.pub ? T(list.length < 2 ? 'Nobody else is here yet. The match starts by itself when someone comes in.' : 'The match starts by itself in a moment.') : isHost ? (list.length < 2 && fill ? T('Bots fill the empty places, so you can start now. Send the link to bring friends in.') : list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T(fill && list.every((r) => r.tm === me.tm) ? 'You are all on one side: you will fight the bots together.' : 'Everyone here goes in when you start.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
+    $('mp-rule').hidden = !mode || on; $('mp-rule').textContent = mode ? T('Stand in a ring to take it. One of theirs in it holds you up. Each place your side holds scores a point every {n} seconds.', { n: TH.every }) : '';
     const mv = isHost && !on && !Net.pub && !fill ? evenOut(present()) : [], eb = $('mp-even'); if (!mv.length) evenOn = false; eb.hidden = !mv.length; eb.classList.toggle('sel', evenOn); eb.setAttribute('aria-pressed', String(evenOn));
     if (mv.length) $('mp-wait').textContent = evenOn ? T('When you start, these change sides: {n}.', { n: mv.map(nameOf).join(', ') }) : T('The last match was one-sided. You can even the sides before the next one.');
     const od = MAP === 'hamlet' ? [] : list.filter((r) => !r.me && others.get(r.uid).old); if (od.length) $('mp-wait').textContent = T('{n} has an older copy of this page and can\'t come to this map. Ask them to reload it.', { n: od.map((r) => r.n).join(', ') });
@@ -713,6 +715,12 @@ body.touch:has(#mp-board.on) #touch{opacity:.15}
 body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;top:calc(var(--gt) + 28px);font-size:20px;text-align:left}
 #mp-score,body.touch #mp-score{font-size:20px;gap:7px}#mp-feed,body.touch #mp-feed{right:var(--gr);top:calc(var(--gt) + 134px)}#mp-feed div{font-size:13px}#mp-feed div:nth-last-child(n+3){display:none}
 #mp-prac{left:auto;right:var(--gr);transform:none;top:calc(var(--gt) + 112px);font-size:11px;letter-spacing:.08em}#mp-safe{top:calc(var(--gt) + 98px)}#mp-net{font-size:12px;top:calc(env(safe-area-inset-top) + 200px)}}
+#mp-lobby .card #mp-rule{display:block;margin:0 0 8px;font-size:14px;line-height:19px;color:var(--dim)}#mp-lobby .card #mp-rule[hidden]{display:none}
+/* a short window (a 1366 x 768 laptop leaves about 625 inside a browser): one row for the empty places, so Start stays on the screen */
+@media (min-height:461px) and (max-height:740px),(max-width:599px){#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}}
+@media (min-height:461px) and (max-height:740px) and (min-width:600px){#mp-lobby .card h2{font-size:26px;line-height:32px;margin-bottom:6px}#mp-lobby .card #mp-wait{margin-top:8px}#mp-lobby .t-btns{margin-top:10px}}
+@media (max-height:460px){#mp-lobby .card #mp-rule{display:none}}
+@media (max-width:599px){#mp-lobby .card h2{font-size:21px;line-height:26px;margin-bottom:6px}#mp-room .t-btns{position:sticky;bottom:-14px;margin:8px -4px -14px;padding:8px 4px 14px;background:#0b0d0f;z-index:1;gap:6px}#mp-room .t-btns .btn{font-size:12px;letter-spacing:.06em;padding:0 11px;min-height:40px}#mp-room .t-btns #mp-start{flex:1 1 auto}}
 @media (max-height:460px){#mp-room{position:relative}.mp-gun{position:absolute;right:0;top:-36px;margin:0}.mp-gun span{letter-spacing:.06em;margin-right:4px;white-space:nowrap}#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}#mp-lobby .card>p{display:none}#mp-lobby:has(#mp-room:not([hidden])) .mp-size{margin-bottom:3px}.mp-size .btn,.mp-code .btn{min-height:28px}#mp-lobby .card{padding-top:10px;padding-bottom:10px}#mp-lobby .t-btns .btn{min-height:36px}#mp-lobby .card h2{font-size:22px;line-height:28px;margin-bottom:6px}#mp-lobby:has(#mp-room:not([hidden])) .mp-code{margin:2px 0 4px}.mp-code b{font-size:26px}.mp-r{min-height:24px;font-size:14px}#mp-lobby .card #mp-wait{margin-top:6px;font-size:12px;line-height:16px}#mp-lobby .t-btns,#mp-over .t-btns{margin-top:8px}#mp-lobby .row{padding:6px 0}}
 @media (prefers-reduced-motion:reduce){#mp-feed div{animation:none}}`;
     document.head.appendChild(css); document.body.classList.add('mp'); document.body.classList.toggle('mp-day', MAPS[MAP].mood === 'day');
@@ -730,7 +738,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
       <div id="mp-room" hidden>
         <p id="mp-note" aria-live="polite" data-noi18n hidden></p>
         <div class="mp-code"><span id="mp-code-k" data-noi18n></span><b id="mp-code-l" data-noi18n></b><button class="btn" id="mp-copy">Copy invite link</button></div>
-        <div class="mp-size mp-moder"><span id="mp-mode-l" data-noi18n></span><button class="btn" id="mp-mode" data-noi18n></button></div>
+        <div class="mp-size mp-moder"><span id="mp-mode-l" data-noi18n></span><button class="btn" id="mp-mode" data-noi18n></button></div><p id="mp-rule" data-noi18n hidden></p>
         <div class="mp-size mp-mapr"><span id="mp-map-l" data-noi18n></span><button class="btn" id="mp-bt" data-noi18n></button><button class="btn" id="mp-map" data-noi18n></button></div>
         <div class="mp-size"><span id="mp-size-l" data-noi18n></span><button class="btn" id="mp-sz1" data-noi18n>1v1</button><button class="btn" id="mp-sz2" data-noi18n>2v2</button><button class="btn" id="mp-sz3" data-noi18n>3v3</button><button class="btn" id="mp-sz4" data-noi18n>4v4</button></div>
         <div class="mp-size mp-gun"><span>Your rifle</span><button class="btn" id="mp-r1">M1</button><button class="btn" id="mp-r2">Scoped</button></div>

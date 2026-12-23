@@ -22,6 +22,7 @@
   let roundId = '', tick = 0, sentAt = 0, seenC = 0, was = [], drawnKey = '', strip = null, rings = null, marks = [];
   const on = H.on = () => { const r = X.round(); return !!(r && r.md === 'hold'); };
   H.held = (t) => H.pts.filter((p) => p.o === t).length;
+  let heldAt = -1e9;
   H.reset = (id) => { roundId = id || ''; for (const p of H.pts) { p.o = -1; p.c = 0; p.n = [0, 0]; } was = H.pts.map(() => -1); tick = -1; seenC = 0; H.took = 0; drawnKey = ''; };
 
   /* the start places of the two ends, so that both walk about as far to the three places: the nearer end goes without its nearest ones. (By the
@@ -81,6 +82,7 @@
     if (live && Net.judge()) judge(Math.min(dt, 0.5)); else tick = -1;
     H.pts.forEach((p, i) => { if (p.o === was[i]) return; const o = p.o, b = was[i]; was[i] = o; if (o < 0) return; const us = o === MP.me.tm, P = MO.player, there = us && P.alive && Math.hypot(P.pos.x - p.x, P.pos.z - p.z) < TH.r;
       if (there) { H.took++; } MO.hud.msg(T(there ? 'You took {p}' : us ? 'Your side holds {p}' : 'They took {p}', { p: NAMES[i] })); if (MO.audio.ready) MO.audio.play(us ? 'objective' : 'ui_click', { vol: us ? 0.6 : 0.9 }); void b; });
+    { const P = MO.player, now = performance.now(); if (live && P.alive && now - heldAt > 7000 && H.pts.some((p) => p.o !== MP.me.tm && Math.hypot(P.pos.x - p.x, P.pos.z - p.z) < TH.r && MO.enemies.list.some((s) => s.alive && Math.hypot(s.x - p.x, s.z - p.z) < TH.r))) { heldAt = now; MO.hud.msg(T('One of theirs is in the ring')); } }
     draw();
   };
 })();
