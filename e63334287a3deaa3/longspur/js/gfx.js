@@ -203,5 +203,5 @@ function show(dt) {
   if (gfx.auto && dt > 0 && dt < 0.25 && LS.state === 'play' && !LS.TEST) { avg += (dt * 1000 - avg) * 0.03; if (avg > 30 && (!window.AutoRes || AutoRes.scale <= 0.61)) { slow += dt; if (slow > 5 && gfx.Q !== QS.low) { gfx.Q = gfx.Q === QS.high ? QS.med : QS.low; gfx.resize(); LS.emit('quality', gfx.Q); slow = 0; avg = 16; } } else slow = 0; }
 }
 LS.system({ name: 'render', order: 1, init });
-LS.system({ name: 'show', order: 99, frame: show });
+LS.system({ name: 'show', order: 99, frame(dt) { if (!LS.skipDraw) show(dt); } });   // LS.skipDraw: a test running the game fast draws only the frames it looks at
 })();

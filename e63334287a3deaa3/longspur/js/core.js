@@ -39,7 +39,7 @@ LS.TUNING = {
     stamina: 100, sprintCost: 10, staminaBack: 16, staminaWait: 1.1, hp: 100, hpBack: 3, hpWait: 7, slope: 0.95 /* tan of the steepest slope you can climb */ },
   horse: { gaits: [0, 1.75, 4.4, 8.0, 13.4], accel: 4.2, brake: 8.5, turn: [2.6, 2.3, 1.8, 1.25, 0.82] /* rad/s at each gait */, radius: 0.62,
     stamina: 100, gallopCost: 5.5, staminaBack: 8, slope: 0.84, call: 260 /* how far a whistle carries, m */, follow: 4 },
-  cam: { fov: 56, fovAim: 40, fovRide: 60, fovGallop: 68, dist: 3.1, distRide: 4.7, distAim: 1.55, up: 1.62, upRide: 2.35, side: 0.55, sideAim: 0.62, pitchMin: -1.15, pitchMax: 1.2, sens: 0.0023, lag: 14 },
+  cam: { fov: 56, fovAim: 40, fovRide: 60, fovGallop: 68, dist: 3.1, distRide: 4.7, distAim: 1.95, up: 1.62, upRide: 2.35, side: 0.55, sideAim: 0.74, pitchMin: -1.15, pitchMax: 1.2, sens: 0.0023, lag: 14 },
   steady: { max: 100, cost: 19, back: 3.2, scale: 0.3, head: 12 /* given back by a head shot */, in: 0.16, out: 0.3 },
   fight: { see: 62 /* m at which the gang notices you in daylight */, seeNight: 30, hear: 150, lose: 14 /* s out of sight before they give up */, cover: 22 },
   wild: { near: 220, far: 420, flee: 55, fleeGun: 190 }
@@ -71,7 +71,7 @@ LS.noise = function (seed) {
 
 // ---------- events and systems ----------
 LS.on = (n, f) => { (LS.ev[n] = LS.ev[n] || []).push(f); };
-LS.emit = (n, a, b, c) => { const l = LS.ev[n]; if (l) for (let i = 0; i < l.length; i++) l[i](a, b, c); };
+LS.emit = (n, a, b, c, d, e, f) => { const l = LS.ev[n]; if (l) for (let i = 0; i < l.length; i++) l[i](a, b, c, d, e, f); };
 LS.system = (s) => { LS.sys.push(s); LS.byName[s.name] = s; return s; };
 LS.t = (s, v) => (window.BackRoomLang ? BackRoomLang.t(s, v) : s.replace(/\{(\w+)\}/g, (m, k) => (v && k in v ? v[k] : m)));
 LS.money = (n) => '$' + (window.BackRoomLang ? BackRoomLang.num(Math.round(n)) : Math.round(n));
