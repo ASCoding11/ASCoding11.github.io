@@ -499,5 +499,8 @@
 {"area": "midtown east", "name": "45th Street from above Second", "at": [1420, 45, -10, 100, 5]},
 {"area": "midtown east", "name": "52nd Street, brown brick by the river", "at": [1700, 70, -560, 170, 5]},
 {"area": "midtown east", "name": "Turtle Bay towers from 46th", "at": [1330, 60, -100, 60, 10]},
+{"area": "chelsea", "name": "High Line: the Spur over Tenth Avenue", "at": [-834, 10.6, 1194, 110, 2]},
+{"area": "chelsea", "name": "High Line: the bridge of trees", "at": [-804, 10.6, 1188, 92, 1]},
+{"area": "chelsea", "name": "High Line: the bridge of timber", "at": [-697, 1.8, 1168, -60, 12]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
