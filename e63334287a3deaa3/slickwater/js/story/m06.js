@@ -5,9 +5,9 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk;
-  var LOCKUP = { x: 2190, z: 4860 }, CREW = { x: 1640, z: 4180 }, SHOP = { x: 2140, z: 4770 }, YARD = 'navyYard', YELLOW = '#e8b420', GREEN = '#4f7a4a', GREY = '#6f7680';
-  // Bastion's yard at the Navy Yard (js/sets/bastion.js); while it isn't built (tests/story-check.js): the street beside it
-  function yard(k) { var o = RP.Sets && RP.Sets.spot('bastion', k); if (o) return o; var c = K.curb(YARD), f = k === 'start' ? -34 : k === 'van' ? 0 : 6 + k.slice(4) * 3; return { x: c.x + Math.sin(c.yaw) * f, z: c.z + Math.cos(c.yaw) * f, yaw: c.yaw }; }
+  var LOCKUP = { x: 2190, z: 4860 }, CREW = { x: 1640, z: 4180 }, SHOP = { x: 2140, z: 4770 }, YARD = 'bastionYard', YELLOW = '#e8b420', GREEN = '#4f7a4a', GREY = '#6f7680';
+  // Bastion's yard by the power station (js/sets/bastion.js); while it isn't built there (tests/story-check.js): the street beside it
+  function yard(k) { var o = RP.Sets && RP.Sets.spot('bastion', k); if (o && Math.hypot(o.x - K.at(YARD).x, o.z - K.at(YARD).z) < 300) return o; var c = K.curb(YARD), f = k === 'start' ? -34 : k === 'van' ? 0 : 6 + k.slice(4) * 3; return { x: c.x + Math.sin(c.yaw) * f, z: c.z + Math.cos(c.yaw) * f, yaw: c.yaw }; }
   function lock() { return K.curb(LOCKUP); }
   function route(i) { var R = [{ x: 1640, z: 4180 }, { x: 1640, z: 4330 }, { x: 1520, z: 4230 }]; return R[i % 3]; }
   function milk(mm) { if (mm.milk) return; K.use(mm, 'milk', K.spot('deli.counter', SHOP, 2, 5.5), 'Buy milk', 0, function () { mm.milk = true; T.set('milk'); RP.Cash.add(-2, 'milk'); K.bark('milk'); }); }
@@ -52,7 +52,7 @@
         enter: function (mm) { var v = K.car(mm, 'truck', 'rubbishTruck', K.curb(CREW), GREEN); if (mm.retry) K.sit(v); ['crew', 'crew1', 'crew2'].forEach(function (n) { if (mm.force) return; K.gone(mm, n); }); milk(mm); },
         on: function (mm, dt) { if (K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 9, 'truckride'); } }),
 
-      { id: 'yard', text: "Get Bastion's armoured van", sub: 'Navy Yard. Fenn has an idea. So does Jonah.', at: function () { var v = K.now.cars.armour; return v ? { x: v.pos.x, z: v.pos.z, r: 4 } : YARD; }, checkpoint: true,
+      { id: 'yard', text: "Get Bastion's armoured van", sub: 'East 14th Street, by the power station. Fenn has an idea. So does Jonah.', at: function () { var v = K.now.cars.armour; return v ? { x: v.pos.x, z: v.pos.z, r: 4 } : YARD; }, checkpoint: true,
         enter: function (mm) {
           K.unuse(mm, 'milk'); T.hush(); ['crew', 'crew1', 'crew2', 'nell'].forEach(function (n) { K.gone(mm, n); });
           K.fade(function () {
@@ -67,7 +67,7 @@
         on: function (mm, dt) { if (K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 16, mm.said.home1 ? 'home2' : 'home1'); } }),
 
       { id: 'end', text: '',
-        enter: function (mm) { K.room('garage', function () { K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; } }); },
+        enter: function (mm) { K.fade(function () { K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; } }); },
         check: function (mm) { return mm.over; } }
     ],
     medals: [
