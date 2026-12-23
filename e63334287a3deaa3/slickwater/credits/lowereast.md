@@ -19,3 +19,9 @@ The colour of a brick comes from the nomination where it says one, then from the
 Roofs, wings, light courts and houses on the roof follow the tiles as corrected by NOAA's laser scan of 2017 (public domain): about 2 % of the houses' ground is more than 2 m off it, 20 % before. The same scan gave the steps of the hotels at 107 Rivington Street and 335 Bowery and 105 Norfolk Street, and the heights of Seward Park Library and the old Essex Street market.
 
 Tried and dropped: storeys counted by the laser scan of 2017. Where a nomination says how many, the City's lots are right for about 9 in 10, the scan for 4 to 7 in 10.
+
+## The Bowery's trades, temple houses, river estates
+
+- **Kitchen supply and lamp shops on the Bowery**: that the trades stood there, supply from Houston down and lamps from Delancey to Grand, is common knowledge; which house has which shop today isn't in the City's register, so the 18 houses and all names are ours.
+- **Temple houses**: which old houses belong to Buddhist or Taoist congregations is read from the owners' names in the City's tax lots (PLUTO, NYC Open Data, `ownername`). The names on the signs are ours, the fronts are our own design and not those of the real halls. The two characters say "Buddhist temple". Left as plain buildings: 245 Canal, 152 Henry and 22 Chatham Square, which the house builder can't draw well.
+- **River estates** (`tools/city/fixes/lowereast.json`): one brick for each estate, the one most like the walls in the government's aerial photographs (USDA NAIP, public domain, `tools/looks/seen.txt`); floors worked out from the scanned height at 2.67 m each. Riis (pale pinkish tan) is clear in all 19 buildings, Vladeck, Wald and LaGuardia in most; Baruch, Smith and Rutgers lean one way; Gompers rests on one reading. No balconies: from memory, not from a source.

@@ -558,5 +558,9 @@
 {"area": "midtown east", "name": "The bridge to the East River walk, 54th Street", "at": [1990, 22, -640, -55, -16]},
 {"area": "midtown west", "name": "The Hudson greenway, 47th Street", "at": [-1329, 1.7, -329, 180, -14]},
 {"area": "central park", "name": "Belvedere Castle from the transverse road", "at": [60, 1.8, -2728, 8, 8]},
+{"area": "lower east side", "name": "The Bowery, pots and sinks on the walk", "at": [1352, 1.7, 3850, -65, 8]},
+{"area": "lower east side", "name": "The Bowery, the last lamp shops", "at": [1440, 1.7, 4176, 62, 5]},
+{"area": "lower east side", "name": "Eldridge Street, a temple in an old house", "at": [1718.5, 1.7, 4497.9, 83, 8]},
+{"area": "lower east side", "name": "Riis Houses from the air", "at": [2540, 60, 2880, 80, -20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
