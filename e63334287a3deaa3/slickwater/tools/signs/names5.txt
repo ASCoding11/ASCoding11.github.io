@@ -57,12 +57,12 @@ gallery|chelsea|Untitled (Gallery)||i|v|white/black/black
 gallery|chelsea|Kessler Oduya||i|v|white/black/black
 gallery|chelsea|Odile Kranz||j|v|grey/black/black
 gallery|chelsea les soho|White Cubicle||j|v|white/black/black
-gallery|chelsea les soho|Hauser & Fifth||i|v|black/white/white
+gallery|chelsea les soho|Blank & Canvas||i|v|black/white/white
 gallery|*|Paint By Appointment|GALLERY|j|c|white/black/black
 gallery|*|Still Life With Rent|FINE ART|i|h|white/black/black
 gallery|les|Fuse Box Projects||b|v|white/red/red
 gallery|*|The Emperor's Canvas|CONTEMPORARY ART|i|v|white/black/black
-sports|*|Paragon-ish Sports|SINCE 1908|b|c|navy/white/red
+sports|*|Second Wind Sports|SINCE 1911|b|c|navy/white/red
 sports|*|Sweatpants & Ambition|ATHLETIC|c|c|black/white/white
 bikes|*|Avenue C-Sick Bikes|SALES · REPAIR|b|p|black/lime/lime
 bikes|*|Spokes & Mirrors|BICYCLES|o|p|red/white/white
@@ -82,7 +82,7 @@ garage|*|Tight Squeeze Parking|IN & OUT|c|b|yellow/red/black
 garage|*|PARKING|EARLY BIRD SPECIAL|a|b|red/white/white
 autobody|*|FLAT FIX|TIRES · BRAKES|a|p|yellow/red/black
 autobody|*|Tenth Avenue Auto Glass|INSPECTION|c|p|white/blue/red
-hotel|*|Hotel Pennsylvania 6|WE'VE MOVED|r|n|maroon/yellow/white
+hotel|*|Hotel Forty Winks|ROOMS|r|n|maroon/yellow/white
 hotel|*|The Knickerbocker Arms|HOTEL|z|h|black/gold/gold
 hotel|*|Hotel Halcyon|NEW YORK|i|h|black/white/white
 hotel|*|The Gansevoort Goose|HOTEL|q|h|navy/gold/gold
@@ -92,7 +92,7 @@ hotel|bow les|The Late Sunrise|HOTEL · TRANSIENTS|b|n|black/red/yellow
 hotel|*|Hotel Minimal|ROOMS|j|h|white/black/black
 theatre|*|The Off-Off-Off Theatre|TONIGHT 8 PM|b|n|black/yellow/red
 theatre|vil eastv|Cherry Pit Lane|THEATRE|y|n|maroon/white/yellow
-cinema|*|Regal-ish Cinema|13 SCREENS|b|n|red/yellow/white
+cinema|*|Sticky Floor Cinema|13 SCREENS|b|n|red/yellow/white
 comedy|vil tsq|The Comedy Basement|2 DRINK MINIMUM|b|n|black/red/yellow
 comedy|*|Laughing Stock Exchange|COMEDY|c|n|navy/yellow/white
 arcade|*|Quarter Life Arcade|GAMES|u|n|purple/blue/pink
