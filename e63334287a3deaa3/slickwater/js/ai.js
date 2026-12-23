@@ -722,12 +722,12 @@
     l = M.clamp(l, 0, 5); if (l === AL.level) return;
     var up = l > AL.level; AL.level = l;
     if (up) {
-      RP.Audio.radio(); RP.emit('sub', RP.t('Radio') + ': ' + RP.t(RADIO[Math.min(RADIO.length - 1, l - 1)], { p: placeName(RP.G.player.pos) }), 3);
+      RP.Audio.patrol(RADIO[Math.min(RADIO.length - 1, l - 1)], { p: placeName(RP.G.player.pos) }, { name: RP.t('Radio') + ': ' });
       RP.Audio.ui('alert');
       if (l >= 3) RP.Audio.alarm(true);
       AL.reinfT = 3 + Math.random() * 3;
     } else {
-      RP.Audio.radio(); RP.emit('sub', RP.t('Radio') + ': ' + RP.t(RADIO_DOWN[Math.min(RADIO_DOWN.length - 1, Math.max(0, 2 - l))]), 3);
+      RP.Audio.patrol(RADIO_DOWN[Math.min(RADIO_DOWN.length - 1, Math.max(0, 2 - l))], null, { name: RP.t('Radio') + ': ' });
       if (l < 3) RP.Audio.alarm(false);
     }
     RP.emit('alert', l);

@@ -28,7 +28,7 @@
   function qn() { return RP.R && RP.R.qname || 'medium'; }
   function R() { return RP.Roads; }
   function dist(a, b) { return Math.hypot(a.x - b.x, a.z - b.z); }
-  function say(s, o) { RP.Audio.radio(); RP.emit('sub', RP.t('Patrol radio: ') + RP.t(s, o), 3); }
+  function say(s, o) { RP.Audio.patrol(s, o); }      // (on the air when it is its turn, and the subtitle with it)
 
   // ------------------------------------------------------------------ what they know
   var K = X.know = { who: null, face: 0, clothes: null, car: null, weapon: 0 }, pts = 0, easy = false, last = {}, blind = 0;

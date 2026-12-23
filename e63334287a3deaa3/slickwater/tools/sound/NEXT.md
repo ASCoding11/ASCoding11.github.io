@@ -29,6 +29,10 @@ Room left: next to none, 34.95 MB of 35 is used. Something has to shrink before 
 - What is let go is only free once the browser cleans up: for a while the page can hold more than `CAP` (70 to 98 MB was seen just after a clean-up, 28 to 41 a second or two later).
 - `tests/sound-pieces.js`: the pieces against the recording. `tests/sound-memory.js`: megabytes, late sounds, gaps.
 
+## 1d. Trees
+
+- `js/citysound.js` counts the real trees round the listener (`t.props[0]`, `F.trees`, 1 is a street lined on both sides). Birds and leaves follow it, so new trees are heard by themselves. Leaves are noise made in code, moved by `RP.Weather.wind`; no recording. `tests/leaves.js`.
+
 ## 2. By name, for other parts
 
 - `RP.Audio.play`: `page drip chair turnstile swipe.bad chime lift.ding lift.doors pick pick.open case.break phone.buzz phone.msg shutter squelch crackle kneel rolldown manhole`, and from before `door.shop lock lift glass.big caralarm coins`. `RP.Audio.ui('message')`, `ui('buzz')`, `ui('cash')`.

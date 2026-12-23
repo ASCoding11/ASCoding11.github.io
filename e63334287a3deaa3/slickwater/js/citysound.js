@@ -22,6 +22,7 @@
   S.scene = function (x, y, z, o) {
     o = o || o; F = F || {}; var C = RP.City, h = RP.Clock ? RP.Clock.h : 14, W = RP.Weather || {}, i, k, g = 0, w = 0, r = 0, e, C_ = C && C.kind;
     if (C_) for (i = 0; i < 17; i++) { var a = i * 2.4, d = i * 5.2; k = C.kind(x + Math.cos(a) * d, z + Math.sin(a) * d); if (k === 0 || k === 8) r++; else if (k === 4 || k === 5 || k === 11 || k === 12) g++; else if (k === 15) w++; }
+    F.trees = Math.max(g / 17 * 0.8, trees(x, z));
     var P = OTHER[0], T = OTHER[1]; for (i = 0; i < NYC.length; i++) { var n = NYC[i], q = 1 - sm(0.45, 1, Math.hypot(x - n[0], z - n[1]) / n[2]); if (q > 0) { P = Math.max(P, OTHER[0] + (n[3] - OTHER[0]) * q); T = Math.max(T, OTHER[1] + (n[4] - OTHER[1]) * q); } }
     var R = RP.Roads, L = R && R.near ? R.near(x, z, 26) : null, wide = 0; if (L) for (i = 0; i < L.length; i++) if (L[i].e.w > wide) wide = L[i].e.w; F.ave = L ? sm(9, 17, wide) : 0.6;                // an avenue, or a side street between two of them
     // whose streets these are: AIR, by the names of js/gps.js; the day of the week; and what follows from both
@@ -41,6 +42,31 @@
     F.high = sm(18, 90, y); F.x = x; F.z = z; sign(F); if (F.sign && F.inPark < 0.5) { P *= F.sign.k[0]; T *= F.sign.k[1]; } F.under = A.under(x, y, z) ? 1 : 0; if (F.cables) P = 0; F.kind = A.indoor || y < -4 ? S.known(x, y, z) : null; F.room = F.kind === 'station' ? 'tunnel' : A.indoor ? (F.kind && F.kind !== 'room' || !F.kind && A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(75, 150, Math.hypot(x - 458, z - 5628));          // (the memorial at the World Trade Center: the city steps back there)
     F.show = show(x, z, h); F.people = Math.max(P * day(h, 1), late * 0.62, F.show * 1.2) * (1 - F.rain * 0.65) * (1 - F.inPark * 0.75) * (1 - fear); F.cars = T * day(h, 2) * (1 - F.inPark * 0.8); S.last = F; return F;
   };
+  // how many trees stand round a point, 0 to 1 (a street with one every eight metres on both sides): the real ones (t.props[0]: x, y, z ... six numbers a tree), counted once a tile in squares of 16 m
+  var grids = new WeakMap();
+  function grid(t) {
+    var A = t.props && t.props[0], q = grids.get(t); if (!A) return null; if (q && q.n === A.length) return q.g; q = { n: A.length, g: new Uint8Array(256) };
+    for (var i = 0; i < A.length; i += 6) { var a = Math.floor((A[i] - t.x0) / 16), b = Math.floor((A[i + 2] - t.z0) / 16); if (a >= 0 && b >= 0 && a < 16 && b < 16 && q.g[b * 16 + a] < 255) q.g[b * 16 + a]++; } grids.set(t, q); return q.g;
+  }
+  function trees(x, z) {
+    var C = RP.City && RP.City.tiles, k, n = 0; if (!C) return 0;
+    for (k in C) { var t = C[k]; if (!t || t.x0 > x + 48 || t.x0 + 256 < x - 48 || t.z0 > z + 48 || t.z0 + 256 < z - 48) continue; var g = grid(t); if (!g) continue;
+      var a0 = Math.max(0, Math.floor((x - 48 - t.x0) / 16)), a1 = Math.min(15, Math.floor((x + 48 - t.x0) / 16)), b0 = Math.max(0, Math.floor((z - 48 - t.z0) / 16)), b1 = Math.min(15, Math.floor((z + 48 - t.z0) / 16));
+      for (var b = b0; b <= b1; b++) for (var a = a0; a <= a1; a++) if (g[b * 16 + a]) n += g[b * 16 + a] * (1 - sm(12, 48, Math.hypot(t.x0 + a * 16 + 8 - x, t.z0 + b * 16 + 8 - z))); }
+    return Math.min(1, n / 9);
+  }
+  // leaves in the wind (js/weather.js): made here from noise, no recording; one gust after another, left and right not quite together
+  var leaf = null;
+  function leaves(f, out, dt) {
+    var W = RP.Weather, w = W && W.wind ? Math.hypot(W.wind[0], W.wind[1]) : 1.3, v = S.on && A.ok ? f.trees * Math.min(1, 0.22 + w * 0.15) * (1 - f.high) * out : 0; S.now.leaves = v; if (!leaf && v < 0.02) return; var c = A.ctx, t = c.currentTime, i;
+    if (!leaf) {
+      var g = c.createGain(), N = c.createBuffer(1, c.sampleRate * 3, c.sampleRate), d = N.getChannelData(0); for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; leaf = { g: g, s: [], next: 0, quiet: 0 }; g.gain.value = 0; g.connect(A.bus.amb);
+      [[0.83, -0.7], [1, 0.7], [1.19, -0.4], [0.71, 0.4]].forEach(function (q) { var s = c.createBufferSource(), h = c.createBiquadFilter(), l = c.createBiquadFilter(), m = c.createGain(), p = c.createStereoPanner ? c.createStereoPanner() : c.createGain(); s.buffer = N; s.loop = true; s.playbackRate.value = q[0]; h.type = 'highpass'; h.frequency.value = 1500; l.type = 'lowpass'; l.frequency.value = 5200; m.gain.value = 0.4; if (p.pan) p.pan.value = q[1]; s.connect(h); h.connect(l); l.connect(m); m.connect(p); p.connect(g); s.start(0, Math.random() * 2.5); leaf.s.push({ s: s, l: l, m: m }); });
+    }
+    leaf.g.gain.setTargetAtTime(v * 0.052, t, 0.8); leaf.quiet = v < 0.02 ? leaf.quiet + dt : 0; if (leaf.quiet > 20) { still(); return; }
+    if ((leaf.next -= dt) <= 0) { var up = Math.random(), T = 0.7 + Math.random() * 1.6; leaf.next = T * 1.5; leaf.s.forEach(function (q, i) { var u = Math.max(0.08, up * up * (0.75 + Math.random() * 0.5)); q.m.gain.setTargetAtTime(0.25 + u * 0.75, t + (i % 2) * 0.25, T * 0.5); q.l.frequency.setTargetAtTime((muffle > 0.9 ? 3600 + u * 3600 : 900), t + (i % 2) * 0.25, T * 0.5); }); }
+  }
+  function still() { if (leaf) { leaf.s.forEach(function (q) { try { q.s.stop(); } catch (e) {} }); leaf.g.disconnect(); leaf = null; } }
   // the theatres, West 44th to 48th between Seventh and Eighth: everybody arrives at once for the curtain at eight and is let out at half past ten; matinees on Wednesday and Saturday; dark on Monday
   function show(x, z, h) {
     if (x < -285 || x > 12 || z < -275 || z > 100) return 0; var d = RP.Clock ? RP.Clock.day % 7 : 3, m = 99, i; if (d === 1) return 0; for (i = 0; i < 5; i++) m = Math.min(m, Math.abs(z - 72 + i * 79.3));
@@ -57,7 +83,7 @@
     "Hell's Kitchen": { k: [1.2, 1.1], beds: [['bar', 18, 1, 0.34]], now: [['siren.near', 16, 0, 24, 80, 170, 0.5], ['airbrake', 150, 6, 22, 15, 50, 0.4], ['glasses', 160, 17.5, 1, 6, 15, 0.3]] },                                       // (Ninth Avenue's tables, the bus ramps, the firehouse)
     'Hudson Yards': { k: [0.7, 0.8], beds: [['wind', 0, 24, 0.42]], now: [['hammer', 90, 7, 17, 60, 130, 0.6], ['clang.big', 34, 17, 7, 70, 160, 0.35]] },                                                                                        // (towers going up, wind between them, the train yard at night)
     Chelsea: { k: [0.9, 0.7], beds: [['bar', 20, 2, 0.24]], now: [['dog', 90, 7, 20, 12, 40, 0.35], ['bikebell', 60, 9, 21, 8, 25, 0.3], ['step.heel', 130, 20, 4, 5, 15, 0.15], ['glasses', 60, 20, 2, 8, 18, 0.25]] },
-    'West Village': { k: [0.8, 0.45], beds: [['birds', 5, 19, 0.4]], now: [['bikebell', 70, 8, 22, 8, 25, 0.3], ['glasses', 100, 11, 1, 7, 16, 0.26], ['bell.small', 8, 9, 19, 90, 180, 0.3]] },
+    'West Village': { k: [0.8, 0.45], beds: [['birds', 5, 19, 0.4]], now: [['bikebell', 70, 8, 22, 8, 25, 0.3], ['glasses', 40, 11, 1, 7, 16, 0.26], ['bell.small', 8, 9, 19, 90, 180, 0.3]] },
     'Meatpacking District': { k: [1, 0.6], beds: [['shoes', 11, 20, 0.2], ['bar', 21, 4, 0.28]], now: [['rolldown', 40, 5, 12, 25, 60, 0.35], ['step.heel', 260, 19, 4, 4, 14, 0.16]] },
     'Hudson Square': { k: [0.6, 1.3], beds: [], now: [['horn', 170, 7, 21, 25, 80, 0.4], ['truck', 80, 6, 24, 30, 80, 0.4], ['truck', 34, 0, 6, 30, 80, 0.4]] },                                                                                  // (everybody waits for the Holland Tunnel)
     Tribeca: { k: [0.6, 0.4], beds: [['birds', 6, 19, 0.2]], now: [['rolldown', 46, 7, 18, 25, 60, 0.35], ['kids', 40, 12, 17, 30, 60, 0.4], ['drip', 160, 19, 6, 4, 12, 0.22], ['pipe', 14, 19, 6, 20, 45, 0.18]] },
@@ -70,7 +96,7 @@
     'Battery Park City': { k: [0.8, 0.5], beds: [], now: [['bikebell', 50, 8, 21, 8, 25, 0.28], ['halyard', 80, 0, 24, 15, 45, 0.3]] }, 'Civic Center': { k: [0.9, 1], beds: [], now: [['siren.near', 24, 0, 24, 60, 150, 0.5], ['peal', 5, 12, 15, 60, 90, 0.35], ['flap', 120, 8, 18, 6, 18, 0.18]] },
     'Murray Hill': { k: [0.9, 0.8], beds: [['bar', 19, 3, 0.36]], now: [['dog', 70, 7, 11, 12, 40, 0.35], ['dog', 40, 11, 24, 12, 40, 0.35], ['horn', 80, 11, 20, 30, 90, 0.35]] },                                                                // (the bars of Third Avenue, the queue for the Midtown Tunnel)
     Gramercy: { k: [0.45, 0.35], beds: [['birds', 5, 20, 0.6]], now: [['bell.small', 14, 8, 20, 60, 140, 0.35], ['dog', 34, 18, 24, 20, 55, 0.3]] }, 'Midtown East': { k: [0.8, 1], beds: [], now: [['flag', 160, 0, 24, 10, 30, 0.35], ['hammer', 60, 8, 17, 60, 130, 0.55]] },        // (a hundred and ninety-three flags, and something always being built)
-    'East Village': { k: [1.1, 0.7], beds: [['bar', 18, 4, 0.44]], now: [['motorbike', 60, 10, 3, 25, 80, 0.4], ['skate', 60, 11, 24, 8, 28, 0.35], ['glasses', 120, 18, 3, 6, 15, 0.28]] }, Nolita: { k: [1, 0.35], beds: [['bar', 10, 16, 0.14]], now: [['glasses', 210, 8, 22, 5, 14, 0.3], ['bikebell', 60, 8, 22, 8, 22, 0.28], ['rolldown', 60, 21, 24, 15, 45, 0.35], ['peal', 5, 11, 14, 60, 90, 0.3]] },
+    'East Village': { k: [1.1, 0.7], beds: [['bar', 18, 4, 0.44]], now: [['motorbike', 60, 10, 3, 25, 80, 0.4], ['skate', 60, 11, 24, 8, 28, 0.35], ['glasses', 120, 18, 3, 6, 15, 0.28]] }, Nolita: { k: [1, 0.35], beds: [['bar', 10, 16, 0.26]], now: [['glasses', 210, 8, 22, 5, 14, 0.3], ['bikebell', 60, 8, 22, 8, 22, 0.28], ['rolldown', 60, 21, 24, 15, 45, 0.35], ['peal', 5, 11, 14, 60, 90, 0.3]] },
     'Little Italy': { k: [1, 0.4], beds: [['bar', 11, 24, 0.42]], now: [['glasses', 170, 11, 24, 5, 14, 0.3], ['chair', 60, 11, 24, 6, 16, 0.3]] }, 'Kips Bay': { k: [0.7, 0.8], beds: [], now: [['siren.near', 40, 0, 24, 60, 150, 0.5]] },                    // (Bellevue Hospital)
     Seaport: { k: [0.9, 0.4], beds: [['bar', 17, 23.5, 0.2]], now: [['gull', 150, 5, 21, 15, 60, 0.4], ['creak', 60, 0, 24, 20, 50, 0.35], ['halyard', 120, 0, 24, 15, 45, 0.32]] }, Chinatown: { k: [1.1, 0.6], beds: [], now: [['rolldown', 60, 18, 24, 15, 45, 0.4], ['can', 60, 20, 3, 15, 40, 0.3], ['bikebell', 60, 9, 23, 7, 22, 0.3]] },
     'Lower East Side': { k: [1.1, 0.8], beds: [['bar', 21, 4, 0.26]], now: [['rolldown', 70, 8, 12, 20, 50, 0.4], ['rolldown', 34, 12, 23, 20, 50, 0.4], ['bikebell', 90, 9, 24, 8, 25, 0.3], ['can', 40, 22, 5, 15, 40, 0.3]] }, 'Two Bridges': { k: [0.8, 0.6], beds: [], now: [['ball', 110, 9, 24, 20, 45, 0.4], ['dog', 24, 19, 2, 15, 45, 0.35], ['gull', 40, 6, 19, 30, 80, 0.3]] },
@@ -103,7 +129,7 @@
   // how loud each bed is, 0 to 1, from the scene
   var BEDS = S.BEDS = {
     avenue: function (f) { return f.cables ? 0 : f.cars * f.road * (0.55 + f.ave * 0.75) * (1 - f.high * 0.85); }, street: function (f) { return (0.15 + f.cars * 0.75) * (1 - f.inPark * 0.6) * (1 - f.dark * 0.35) * (1 - f.high * 0.75) * (f.cables ? 0.15 : 1); }, crowd: function (f) { return Math.pow(f.people, 1.4) * 1.1 * (1 - f.high) * (1 - f.market * 0.75) * (1 - f.lunch * 0.4); },
-    calm: function (f) { return (0.3 + f.high * 0.35) * (1 - f.dark * 0.6); }, night: function (f) { return f.dark * 0.5 * (1 - f.cars * 0.4); }, park: function (f) { return f.inPark * (0.75 - f.dark * 0.4); }, birds: function (f) { return f.h > 4.6 && f.h < 19.5 ? (f.inPark * 0.7 + f.green * 0.25) * (0.75 + f.dawn * 0.9) * (1 - f.rain) : 0; },
+    calm: function (f) { return (0.3 + f.high * 0.35) * (1 - f.dark * 0.6); }, night: function (f) { return f.dark * 0.5 * (1 - f.cars * 0.4); }, park: function (f) { return f.inPark * (0.75 - f.dark * 0.4); }, birds: function (f) { return f.h > 4.6 && f.h < 19.5 ? Math.max(f.inPark * 0.7 + f.green * 0.25, f.trees * 0.18 * (1 - f.cars * 0.5)) * (0.75 + f.dawn * 0.9) * (1 - f.rain) : 0; },
     river: function (f) { return f.water * (f.cables ? 0.35 : 0.9); }, rain: function (f) { return f.rain > 0.02 ? Math.min(1, 0.35 + f.rain) * (1 - f.high * 0.2) : 0; }, downpour: function (f) { return f.rain > 0.6 ? (f.rain - 0.6) * 1.6 : 0; }, wind: function (f) { return f.high * 0.62 + f.water * 0.25; },
     market: function (f) { return f.market * (1 - f.high) * (1 - f.rain * 0.4); }, kitchen: function (f) { return f.kitchen * 0.32 * (1 - f.high); }, lunch: function (f) { return f.lunch * 0.8 * (1 - f.high) * (1 - f.rain * 0.6); }, shoes: function (f) { return f.shoes * 0.6 * (1 - f.high) * (1 - f.rain * 0.4); },
     drive: function (f) { return f.drive * 0.75 * (1 - f.high * 0.5); }, cables: function (f) { return f.cables * 0.9; }
@@ -115,8 +141,8 @@
     quiet[name] = 0; if (!A.has(name)) { if (!loading[name]) { loading[name] = 1; A.load([name], 1).then(function () { loading[name] = 0; }); } return; }
     if (!l) l = loops[name] = A.loop(name, { gain: 0.0001, bus: 'amb', lp: 18000, fade: 1 }); l.gain(v, 0.7); l.lp(muffle > 0.9 ? 18000 : 500 + 5000 * muffle * muffle, 0.3);
   }
-  function mix(x, y, z) {
-    var f = S.scene(x, y, z), i, k, v, r = S.room, out = f.room === 'tunnel' ? 0 : f.room ? 0.2 : f.car ? 0.32 : 1; muffle = f.room ? 0.25 : f.car ? 0.45 : 1; out *= 1 - f.solemn * 0.7;
+  function mix(x, y, z, dt) {
+    var f = S.scene(x, y, z), i, k, v, r = S.room, out = f.room === 'tunnel' ? 0 : f.room ? 0.2 : f.car ? 0.32 : 1; muffle = f.room ? 0.25 : f.car ? 0.45 : 1; out *= 1 - f.solemn * 0.7; leaves(f, out, dt || 0.33);
     for (i = 0; i < OUT.length; i++) { k = OUT[i]; v = S.on ? BEDS[k](f) : 0; if (S.on && sg[k]) v = Math.max(v, sg[k] * (1 - f.rain * 0.6) * (k === 'wind' ? 1 : 1 - f.high)); v *= out; if (k === 'rain' && f.car) v *= 1.3; S.now[k] = v; set(k, v); }
     for (i = 0; i < IN.length; i++) { k = IN[i]; v = S.on && !(r && r[k] != null) ? INSIDE[k](f) : 0; if (r && r[k] != null) v = r[k]; S.now[k] = v; set(k, v); }
     for (i = OUT.length + IN.length; i < ALL.length; i++) { k = ALL[i]; v = S.on && (f.room ? r ? r[k] : room && room.bed[k] : k === 'bar' ? sg.bar * (1 - f.rain * 0.8) * (1 - f.high) * out : 0) || 0; S.now[k] = v; set(k, v); }
@@ -126,7 +152,7 @@
   var EVENTS = S.EVENTS = [
     ['horn.far', 130, function (f) { return f.cars * (1 - f.inPark * 0.7); }, 60, 160, 0.55], ['horn', 45, function (f) { return f.cars * f.road; }, 35, 120, 0.4], ['siren.far', 14, function (f) { return 0.4 + f.cars * 0.6; }, 260, 800, 0.62], ['siren.near', 4, function (f) { return f.road * 0.8; }, 90, 200, 0.55],
     ['airbrake', 40, function (f) { return f.cars * f.road + f.under * 5; }, 25, 80, 0.28], ['truck', 14, function (f) { return (f.h > 23 || f.h < 7 ? 1 : 0.15) * (1 - f.inPark); }, 40, 120, 0.4], ['motorbike', 10, function (f) { return f.road * 0.8; }, 40, 130, 0.45], ['caralarm', 3, function (f) { return f.dark * 0.8 + 0.2; }, 100, 260, 0.4],
-    ['plane', 7, function (f) { return 0.5 + f.inPark * 0.5; }, 400, 700, 0.8], ['heli', 5, function (f) { return 0.4 + f.water * 0.6; }, 250, 500, 0.8], ['dog', 14, function (f) { return f.inPark * 0.9 + (1 - f.cars) * 0.3; }, 30, 90, 0.4], ['bird', 90, function (f) { return f.h > 4.6 && f.h < 19 ? f.green * (1 - f.rain) * (1 + f.dawn * 2) : 0; }, 10, 35, 0.2],
+    ['plane', 7, function (f) { return 0.5 + f.inPark * 0.5; }, 400, 700, 0.8], ['heli', 5, function (f) { return 0.4 + f.water * 0.6; }, 250, 500, 0.8], ['dog', 14, function (f) { return f.inPark * 0.9 + (1 - f.cars) * 0.3; }, 30, 90, 0.4], ['bird', 90, function (f) { return f.h > 4.6 && f.h < 19 ? Math.max(f.green, f.trees * 0.8) * (1 - f.rain) * (1 + f.dawn * 2) : 0; }, 10, 35, 0.2],
     ['pigeon', 26, function (f) { return f.h > 6 && f.h < 19.5 ? (1 - f.inPark * 0.4) * (1 - f.rain) * (1 - f.high) : 0; }, 6, 22, 0.16], ['flap', 18, function (f) { return f.h > 6 && f.h < 19.5 ? 0.6 * (1 - f.rain) : 0; }, 5, 18, 0.15],
     ['backing', 50, function (f) { return f.h > 4 && f.h < 7.5 && f.rest !== 2 ? (f.air === 'les' || f.air === 'china' ? 1 : 0.2) * (1 - f.inPark) : 0; }, 35, 80, 0.4], ['flag', 150, function (f) { return f.air === 'bankers' && f.people < 0.12 && !f.water ? 1 : 0; }, 14, 34, 0.3],
     ['thunder', 60, function (f) { return f.rain > 0.75 ? 1 : 0; }, 300, 900, 0.7]
@@ -169,9 +195,9 @@
     }
   }
 
-  S.stop = function () { if (tube) { tube.stop(0.2); tube = null; } for (var k in loops) loops[k].stop(0.2); loops = {}; things.forEach(function (l) { if (l) l.stop(0.2); }); things = []; };
+  S.stop = function () { still(); if (tube) { tube.stop(0.2); tube = null; } for (var k in loops) loops[k].stop(0.2); loops = {}; things.forEach(function (l) { if (l) l.stop(0.2); }); things = []; };
   S.under = function (s) { under = s; };                   // (tests: the next train in s seconds)
-  S.tick = function (x, y, z, dt) { fear = Math.max(0, fear - dt / 25); mix(x, y, z); events(x, y, z, dt); inside(x, y, z, dt); hums(x, y, z); };       // (three times a second)
+  S.tick = function (x, y, z, dt) { fear = Math.max(0, fear - dt / 25); mix(x, y, z, dt); events(x, y, z, dt); inside(x, y, z, dt); hums(x, y, z); };       // (three times a second)
   S.afraid = function () { return fear; }; S.fright = function (k) { fear = Math.min(1, Math.max(fear, k)); };
   RP.sys.add('citysound', {
     order: 91, init: function () { RP.on('heat', function (l) { if (l > 1) S.fright(0.35); }); RP.on('crime', function (c) { if (c && /shot|gun|fire|explo/.test(c.kind || c)) S.fright(0.8); }); },

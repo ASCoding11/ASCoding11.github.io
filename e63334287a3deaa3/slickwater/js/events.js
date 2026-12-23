@@ -133,7 +133,7 @@
     var r = e.r.v, q = e.q.v, P = RP.Police; if (!r || !q || r.driver || q.driver) { e.done(); return; } var c = me(), d = dist(r.pos, c); if (e.leg === 0 && (dist(r.pos, e.go) < 30 || e.t > 30)) { e.leg = 1; e.go = { x: r.pos.x + Math.sin(e.dir) * 320, z: r.pos.z + Math.cos(e.dir) * 320 }; }
     // the patrol car takes the way the other one took
     var t = e.trail, n = t.length; if (Math.hypot(t[n - 2] - r.pos.x, t[n - 1] - r.pos.z) > 4) t.push(r.pos.x, r.pos.z); e.q.P = t; e.q.gx = r.pos.x; e.q.gz = r.pos.z; e.q.far = false;
-    if (!P.steer(e.r, e.go.x, e.go.z, 19, false, dt) || !P.steer(e.q, r.pos.x, r.pos.z, Math.min(22, dist(r.pos, q.pos) * 0.8), false, dt)) { e.done(); return; } q.siren = dist(q.pos, c) < 60 ? 'yelp' : 'wail'; if (!e.told && d < 45) { e.told = true; RP.emit('sub', RP.t('Patrol radio: ') + RP.t('Still on them. Would somebody please get in front of this car?'), 3); }
+    if (!P.steer(e.r, e.go.x, e.go.z, 19, false, dt) || !P.steer(e.q, r.pos.x, r.pos.z, Math.min(22, dist(r.pos, q.pos) * 0.8), false, dt)) { e.done(); return; } q.siren = dist(q.pos, c) < 60 ? 'yelp' : 'wail'; if (!e.told && d < 45) { e.told = true; RP.Audio.patrol('Still on them. Would somebody please get in front of this car?'); }
     if (e.t > 14 && d > 150 && dist(q.pos, c) > 130 && !sees(r.pos.x, 1, r.pos.z) && !sees(q.pos.x, 1, q.pos.z) || e.t > 95) { e.wipe(); }
   } });
 
