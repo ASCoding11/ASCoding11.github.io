@@ -32,7 +32,7 @@
     return gx >= GX0 && gz >= GZ0 && gx < GX0 + GW && gz < GZ0 + GH ? (gz - GZ0) * GW + (gx - GX0) : -1;
   }
   W.reset = function (bounds) {
-    W.boxes = []; W.bounds = bounds;   // {x0, z0, x1, z1}
+    W.back = null; W.boxes = []; W.bounds = bounds;   // {x0, z0, x1, z1}
     GX0 = Math.floor(bounds.x0 / CELL) - 2; GZ0 = Math.floor(bounds.z0 / CELL) - 2;
     GW = Math.ceil(bounds.x1 / CELL) + 2 - GX0; GH = Math.ceil(bounds.z1 / CELL) + 2 - GZ0;
     GRID = new Array(GW * GH);
@@ -117,6 +117,7 @@
   var _gRing = [], _gI = 0;
   for (var _gk = 0; _gk < 64; _gk++) _gRing.push(new GroundHit());
   var _nb = [], _l = { x: 0, z: 0 }, _w = { x: 0, z: 0 }; _nb._raw = true;
+  var BACK = { mat: 'rock', kind: 'back' };
   W.ground = function (x, z, yRef, step, out) {
     if (!out) { out = _gRing[_gI]; _gI = (_gI + 1) & 63; }
     step = step == null ? TUN.stepUp : step;
@@ -128,6 +129,7 @@
       var top = topAt(b, _l.z);
       if (top <= yRef + step && top > best) { best = top; bb = b; }
     }
+    var bk = W.back && W.back(x, z); if (bk && bk.y > best && bk.y <= yRef + step) { best = bk.y; bb = BACK; }   // the back of something big enough to stand on
     out.y = best; out.box = bb; out.water = best < W.water;
     if (out instanceof GroundHit) { out._x = x; out._z = z; out._m = null; }
     else out.mat = bb ? bb.mat : (W.surfaceMat ? W.surfaceMat(x, z) : 'dirt');

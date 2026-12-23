@@ -100,6 +100,7 @@
   };
   S.dead = function () { this.go('dead'); this.alive = false; this.ghost = true; this.gusts.length = 0; this.tail = null; this.scene = false; snd('serpentLow', this.p, { rate: .7 }); return this; };
   S.coil = function (o) { var c = Object.assign({ x: 0, z: 0, yaw: 0, r: 13, h: 9, R: 3.2, speed: 2.4, up: 1, phase: Math.random() * 6 }, o); c.k = { x: o.from == null ? c.up : o.from, v: 0 }; c.s = 0; c.fx = 0; if (this.coils.length < NC - 1) this.coils.push(c); return c; };
+  S.loose = function (k) { var m = new T.Mesh(file.geo.scale, this.mat); m.scale.setScalar(k || 1); m.castShadow = true; return m; };   // one scale, to put where the story wants it
   S.uncoil = function (c) { var i = c ? this.coils.indexOf(c) : 0; if (!c) this.coils.length = 0; else if (i >= 0) this.coils.splice(i, 1); };
 
   // ------------------------------------------------------------------ the same curves here, for whoever walks or strikes
