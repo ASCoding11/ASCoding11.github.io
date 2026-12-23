@@ -6,7 +6,7 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 400, height: 240 } }); p.on('pageerror', e => console.log('ERR', e.message));
   await p.addInitScript(() => { delete Element.prototype.requestPointerLock; window.requestAnimationFrame = () => 0; localStorage.setItem('wetpaint:levels', JSON.stringify({ thief: [1, 1, 1, 1], guard: [1, 1, 1, 1] })); });
-  await p.goto(BASE + '/e63334287a3deaa3/wet-paint/'); await p.waitForFunction(() => window.WP && WP.museum, null, { timeout: 60000 }); await p.evaluate(() => { AutoRes.off(); return Promise.all(Object.keys(WP.PAINTINGS).map(k => new Promise(r => { if (WP.ART.loaded(k)) r(); else { WP.ART.when(k, r); setTimeout(r, 20000); } }))); });
+  await p.goto(BASE + '/e63334287a3deaa3/wet-paint/'); await p.waitForFunction(() => window.WP && WP.museum, null, { polling: 100, timeout: 60000 }); await p.evaluate(() => { AutoRes.off(); return Promise.all(Object.keys(WP.PAINTINGS).map(k => new Promise(r => { if (WP.ART.loaded(k)) r(); else { WP.ART.when(k, r); setTimeout(r, 20000); } }))); });
   const r = await p.evaluate(async ({ N, LV, SEED, TW, ASK }) => {
     let sd = SEED; const rnd = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; Math.random = rnd;
     const M = WP.museum, J = M.job, K = M.keys, F = M.crowd.floor, MAP = WP.MAP, dt = 1 / 20, R = { win: 0, n: 0, time: 0, wrong: 0, stolen: 0 }, wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
