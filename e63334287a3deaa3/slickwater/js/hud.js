@@ -151,10 +151,10 @@
   // A hint can be written once for everyone, or as { keys, pad, touch } when what you press is part of it
   H.say = function (s) { if (!s || typeof s === 'string') return s || ''; return (RP.In.lastDevice === 'touch' || RP.touch && RP.In.lastDevice !== 'pad' ? s.touch : RP.In.lastDevice === 'pad' ? s.pad : s.keys) || s.keys || ''; };
   function setObjective(text, sub, lead) {
-    var o = H.obj, e = H.el.objective, raw = sub; sub = H.say(raw); o.lead = !!lead; txt(e.children[0], t(lead ? 'Next job' : 'New objective'));
+    var o = H.obj, e = H.el.objective, raw = sub; sub = H.say(raw); o.lead = !!lead; if (text) txt(e.children[0], t(lead ? 'Next job' : 'New objective'));
     o.text = text; o.raw = raw; o.sub = sub; o.next = null; o.hintT = 9;
-    txt(e.children[1], again(text)); txt(e.children[2], again(sub));
-    cls(e, 'done', false); cls(e, 'calm', false); cls(e, 'on', !!text); cls(e, 'new', !!text); H._rects = null;
+    if (text) { txt(e.children[1], again(text)); txt(e.children[2], again(sub)); }   // (nothing next: the last words fade away as they stand)
+    cls(e, 'done', false); if (text) cls(e, 'calm', false); cls(e, 'on', !!text); cls(e, 'new', !!text); H._rects = null;
   }
   H.objective = function (text, sub) {
     var o = H.obj, e = H.el.objective, raw = sub; text = text || ''; sub = H.say(raw);
