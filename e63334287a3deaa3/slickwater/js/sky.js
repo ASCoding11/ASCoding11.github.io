@@ -229,7 +229,7 @@
   // thin high cloud, a city's glow. cloud: cover 0..1, dense, base (m), thick (m), dark (how heavy), high (thin high cloud)
   S.cloud = { cover: 0.42, dens: 1, base: 1300, thick: 1100, high: 0.35, haze: 1 };
   var CLOUD_FS = [
-    'uniform sampler2D tAir; uniform highp sampler3D tN; uniform vec3 uS; uniform vec3 uSunCl; uniform vec3 uUp; uniform vec3 uBelow; uniform vec4 uC; uniform vec4 uC2; uniform vec2 uWind; uniform vec3 uGlow; uniform vec3 uDark; uniform float uMoonK; varying vec2 vUv;',
+    'uniform sampler2D tAir; uniform highp sampler3D tN; uniform vec3 uS; uniform float uAz; uniform vec3 uSunCl; uniform vec3 uUp; uniform vec3 uBelow; uniform vec4 uC; uniform vec4 uC2; uniform vec2 uWind; uniform vec3 uGlow; uniform vec3 uDark; uniform float uMoonK; varying vec2 vUv;',
     'float n3(vec3 p){ return texture(tN, p).r; }',
     'float remap(float x, float a, float b){ return clamp((x - a) / (b - a), 0.0, 1.0); }',
     // how thick the cloud is at p (metres; y above the sea)
@@ -243,7 +243,7 @@
     'float hg(float c, float g){ return (1.0 - g * g) / (12.566 * pow(1.0 + g * g - 2.0 * g * c, 1.5)); }',
     'void main(){',
     '  float a = vUv.x * 6.2831853 - 3.1415927, e = ((vUv.y * 0.9 + 0.55) * (vUv.y * 0.9 + 0.55) - 0.3025) / 1.8 * 1.5707963; vec3 d = vec3(cos(a) * cos(e), sin(e), sin(a) * cos(e));',
-    '  float sa = atan(uS.z, uS.x), ra = abs(mod(a - sa + 3.1415927, 6.2831853) - 3.1415927) / 3.1415927; vec3 bg = texture(tAir, vec2((ra * float(AIR_A - 1) + 0.5) / float(AIR_A), (vUv.y * float(AIR_E - 1) + 0.5) / float(AIR_E))).rgb;',
+    '  float sa = uAz, ra = abs(mod(a - sa + 3.1415927, 6.2831853) - 3.1415927) / 3.1415927; vec3 bg = texture(tAir, vec2((ra * float(AIR_A - 1) + 0.5) / float(AIR_A), (vUv.y * float(AIR_E - 1) + 0.5) / float(AIR_E))).rgb;',
     '  bg += uDark + uGlow * (0.03 + 1.1 * exp(-max(d.y, 0.0) * 7.0));',      // the city's light in the haze over it
     '  vec3 col = vec3(0.0); float tr = 1.0, mu = dot(d, uS);',
     // thin high cloud
@@ -290,7 +290,7 @@
     var N = 64, nt = new T.WebGL3DRenderTarget(N, N, N, { format: T.RGFormat, type: T.UnsignedByteType, depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter });
     nt.texture.wrapS = nt.texture.wrapT = nt.texture.wrapR = T.RepeatWrapping; var nm = pass(NOISE_FS, { uZ: { value: 0 } }); quad.material = nm;
     for (var i = 0; i < N; i++) { nm.uniforms.uZ.value = (i + 0.5) / N; r.setRenderTarget(nt, i); r.render(scene, cam); } r.setRenderTarget(null); nm.dispose(); S.noise = nt.texture;
-    cloudM = pass(CLOUD_FS, { tAir: { value: airT }, tN: { value: nt.texture }, uS: { value: new T.Vector3(0, 1, 0) }, uSunCl: { value: new T.Vector3() }, uUp: { value: new T.Vector3() }, uBelow: { value: new T.Vector3() }, uC: { value: new T.Vector4() }, uC2: { value: new T.Vector4() }, uWind: { value: new T.Vector2() }, uGlow: { value: new T.Vector3() }, uDark: { value: new T.Vector3() }, uMoonK: { value: 0 } }, { AIR_A: NA, AIR_E: NE, STEPS: low ? 16 : high ? 40 : 28, LSTEPS: low ? 3 : 5 });
+    cloudM = pass(CLOUD_FS, { tAir: { value: airT }, tN: { value: nt.texture }, uS: { value: new T.Vector3(0, 1, 0) }, uAz: { value: 0 }, uSunCl: { value: new T.Vector3() }, uUp: { value: new T.Vector3() }, uBelow: { value: new T.Vector3() }, uC: { value: new T.Vector4() }, uC2: { value: new T.Vector4() }, uWind: { value: new T.Vector2() }, uGlow: { value: new T.Vector3() }, uDark: { value: new T.Vector3() }, uMoonK: { value: 0 } }, { AIR_A: NA, AIR_E: NE, STEPS: low ? 16 : high ? 40 : 28, LSTEPS: low ? 3 : 5 });
     mixM = pass('uniform sampler2D tA; uniform sampler2D tB; uniform float uK; varying vec2 vUv; void main(){ gl_FragColor = mix(texture2D(tA, vUv), texture2D(tB, vUv), uK); }', { tA: { value: null }, tB: { value: null }, uK: { value: 1 } });
 
     S.domeU = { uSunD: { value: new T.Vector3(0, 1, 0) }, uSunK: { value: new T.Vector3() }, uMoonD: { value: new T.Vector3(0, 1, 0) }, uMoonC: { value: new T.Vector3() }, uStar: { value: 0 }, uFl: { value: 0 }, tN: { value: nt.texture }, uSize: { value: new T.Vector2(W, H) } };
@@ -350,7 +350,7 @@
     S.sunAt(h, S.true); S.moonAt(h, S.moon); var el = S.elev = Math.asin(S.true.y) / RAD;
     if (first) { row = 0; airRows(NE); go = 1; } else { airRows(2); go = Math.min(1, go + 2 / NE); }
     for (c = 0; c < 3; c++) airUp[c] = rawP[c] + (raw[c] - rawP[c]) * go;
-    var X = Math.min(S.XMAX, curve(S.EYE, el) / Math.max(1e-7, lum(airUp))); S.X = X; S.lampK = Math.min(1, X / S.XMAX); S.lampK = Math.pow(S.lampK, 0.5);
+    var X = Math.min(S.XMAX, curve(S.EYE, el) / Math.max(1e-7, lum(airUp))); S.X = X; S.lampK = Math.min(1, X / S.XMAX); S.lampK = Math.pow(S.lampK, M.lerp(0.5, 0.30, ss(-el, -2, 2)));   // (just after sunset a lit window already outshines the sky)
     RP.night = ss(-el, -1, 5);
     look2(TL, NH, NU, 0.03, S.true.y, sunT); look2(TL, NH, NU, 2.2, S.true.y, clT);
     var disc = ss(el, -0.8, 0.9), cov = C.cover, thick = ss(cov, 0.55, 0.95), grey = C.gloom || 0;
@@ -383,7 +383,7 @@
     for (j = 0; j < 4; j++) { e2 = -(j + 0.5) / 4 * PI / 2; ce = Math.cos(e2); for (i = 0; i < 6; i++) { az = i / 6 * TAU; for (c = 0; c < 3; c++) add(sh, c, Math.cos(az) * ce, Math.sin(e2), Math.sin(az) * ce, gr[c] * 1.35 * ce * (PI / 8) * (TAU / 6)); } }
     for (i = 0; i < 27; i++) f[102 + i] = sh[i] * amb;
     // the haze: the sky near the horizon and higher up, less bright straight into the sun than the sky itself
-    var hz = W.haze || [0.00042, 220, 0.5];
+    var hz = W.haze;
     for (i = 0; i < 16; i++) for (j = 0; j < 2; j++) {
       clear(j ? 0.42 : 0.10, (i - 8) / 16 * TAU, _s); k = (j * 16 + i) * 3; hide = opaq * (j ? 0.8 : 0.72);
       var sq = 1 / (1 + lum(_s) * X * 0.24); for (c = 0; c < 3; c++) { v = _s[c] * X * WB[c] * sq; f[k + c] = (v * (1 - hide) + cl[c] * hide * 0.96) * (j ? 0.97 : 0.94) + dark[c] + S.glow[c] * (j ? 0.10 : 0.62); }
@@ -407,7 +407,7 @@
   }
   function start() {
     var X = S.X, d = airT.image.data, i, u = cloudM.uniforms, C = S.cloud, H = T.DataUtils.toHalfFloat; for (i = 0; i < NA * NE; i++) { d[i * 4] = H(Math.min(6000, (prev[i * 3] + (sky[i * 3] - prev[i * 3]) * go) * X * WB[0])); d[i * 4 + 1] = H(Math.min(6000, (prev[i * 3 + 1] + (sky[i * 3 + 1] - prev[i * 3 + 1]) * go) * X * WB[1])); d[i * 4 + 2] = H(Math.min(6000, (prev[i * 3 + 2] + (sky[i * 3 + 2] - prev[i * 3 + 2]) * go) * X * WB[2])); d[i * 4 + 3] = 15360; } airT.needsUpdate = true;
-    u.uS.value.copy(S.true); if (u.uS.value.y < 0.03) { u.uS.value.y = 0.03; u.uS.value.normalize(); }
+    u.uS.value.copy(S.true); u.uAz.value = Math.atan2(S.true.z, S.true.x); if (u.uS.value.y < 0.03) { u.uS.value.y = 0.03; u.uS.value.normalize(); }
     var k = S.sc * 1.15; u.uSunCl.value.set(S.clT[0] * k, S.clT[1] * k, S.clT[2] * k); u.uUp.value.set(airUp[0] * X * WB[0], airUp[1] * X * WB[1], airUp[2] * X * WB[2]); u.uBelow.value.fromArray(S.groundV); u.uGlow.value.fromArray(S.glow); u.uDark.value.fromArray(S.dark);
     if (S.wasMoon) { u.uS.value.copy(S.moon); if (u.uS.value.y < 0.1) { u.uS.value.y = 0.1; u.uS.value.normalize(); } u.uSunCl.value.addScalar(0.02 * S.lampK); }
     u.uC.value.set(C.cover, C.dens, C.base, C.thick); u.uC2.value.set(C.high, C.gloom || 0, C.haze, 0); u.uWind.value.set(wx, wz); strip = 0;

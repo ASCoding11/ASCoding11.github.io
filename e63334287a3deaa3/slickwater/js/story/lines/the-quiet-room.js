@@ -9,7 +9,7 @@ RP.Talk.write('the-quiet-room', `
 mara: Up, in, down. Up first.
   > Subir, entrar, bajar. Primero subir.
 ? 0
-{?f_lift} - The service lift. We're cleaners -> plift
+{?f_lift} - The service elevator. We're cleaners -> plift
   > El elevador de servicio. Somos de limpieza
 {?f_cradle} - Up the outside -> pout
   > Por afuera
@@ -65,7 +65,7 @@ mara: And down.
 ? 0
 {?f_cradle} - The window cleaners' cradle -> dcradle
   > La canastilla de los limpiavidrios
-{?f_lift} - The lift shaft, with Dov on the brake -> dshaft
+{?f_lift} - The elevator shaft, with Dov on the brake -> dshaft
   > El cubo del elevador, con Dov en el freno
 - The front door. With the lights on -> dfront
   > La puerta principal. Con las luces prendidas
@@ -121,24 +121,48 @@ fenn radio: He's got two cups out. That's either lovely or awful.
 == drive4 chat
 jonah: Do you think he knew? Dad. That it'd be us?
   > ¿Tú crees que papá sabía? ¿Que íbamos a ser nosotros?
-mara: You were nine. You were scared of lifts.
+mara: You were nine. You were scared of elevators.
   > Tenías nueve años. Te daban miedo los elevadores.
-jonah: I'm STILL scared of lifts.
+jonah: I'm STILL scared of elevators.
   > TODAVÍA me dan miedo los elevadores.
 [wait 1]
 mara: Then no. I think he hoped.
   > Entonces no. Creo que tenía la esperanza.
+== drive5 chat
+dov: May I ask something? What if I need the bathroom?
+  > ¿Puedo preguntar algo? ¿Y si tengo que ir al baño?
+mara: When?
+  > ¿Cuándo?
+dov: Generally. From now on.
+  > En general. De aquí en adelante.
+== drive6 chat
+mara: Say it back to me.
+  > Repítemelo.
+jonah: You turn yours. I turn mine. Nobody lets go.
+  > Tú giras la tuya. Yo giro la mía. Nadie suelta.
+mara: And if somebody comes in?
+  > ¿Y si entra alguien?
+jonah: Nobody lets go.
+  > Nadie suelta.
+mara: And if it's me they've got hold of?
+  > ¿Y si me agarran a mí?
+[wait 1.6]
+jonah: ... Nobody lets go.
+  > ... Nadie suelta.
+mara: Good.
+  > Bien.
+
 == kitup chat
 {?uplift} jonah: Overalls. Mine says "Brenda".
   > Overoles. El mío dice «Brenda».
-{?upout} jonah: Gloves. And I got us a flask. It's Nell's soup. Obviously.
+{?upout} jonah: Gloves. And I got us a thermos. It's Nell's soup. Obviously.
   > Guantes. Y traje un termo. Es la sopa de Nell. Obvio.
 {?upfront} jonah: Two dustbin lids. Don't laugh. They're good lids.
   > Dos tapas de basura. No te rías. Son buenas tapas.
 == kitdown chat
 {?dncradle} mara: One new rope. That's fifty per cent new ropes.
   > Una cuerda nueva. Es decir, cincuenta por ciento de cuerdas nuevas.
-{?dnshaft} mara: Brake pads. Dov, they're for the LIFT. No, not a car. The lift.
+{?dnshaft} mara: Brake pads. Dov, they're for the ELEVATOR. No, not a car. The elevator.
   > Balatas. Dov, son para el ELEVADOR. No, no para un carro. Para el elevador.
 {?dnfront} mara: Forty umbrellas. Trust me.
   > Cuarenta paraguas. Confía en mí.
@@ -159,7 +183,7 @@ nell: He got away with it. They were looking for a man in a hurry.
   > El cuarenta se incendia. No es cierto. Pero mandaron a once personas a ver.
 {?block} nell: And here's the block. Good evening, all! Bring your chairs!
   > Y ahí viene la cuadra. ¡Buenas noches a todos! ¡Traigan sus sillas!
-{?block} stroud loud: Madam, the viewing was Sunday. Madam. MADAM. Please put down the casserole.
+{?block} stroud loud: Ma'am, the viewing was Sunday. Ma'am. MA'AM. Please put down the casserole.
   > Señora, la visita fue el domingo. Señora. SEÑORA. Baje esa cacerola.
 {?form} stroud radio: Form nine. "Stand down." Signed. Stamped. ... It's perfect. Stand down. It's beautiful.
   > Formato nueve. «Retírense». Firmado. Sellado. ... Es perfecto. Retírense. Es hermoso.
@@ -207,7 +231,7 @@ guard: Nobody cleans ninety-four. He does it himself. With a little brush.
   > Nadie limpia el noventa y cuatro. Lo limpia él. Con una escobita.
 == liftbad2
 [do noise 1]
-guard: They're all up from here, love.
+guard: They're all up from here, hon.
   > De aquí todos son arriba, señora.
 == lift3 story
 mara: Don't look at the camera.
@@ -233,7 +257,7 @@ mara: It's only wind!
 jonah: I can see our DINER from here!
   > ¡Desde aquí se ve nuestra FONDA!
 == out2 chat
-mara: There's a man in there eating a yoghurt.
+mara: There's a man in there eating a yogurt.
   > Ahí adentro hay un señor comiéndose un yogur.
 jonah: Wave.
   > Salúdalo.
@@ -248,7 +272,7 @@ guard: We're closed!
 jonah: That's all right. We're not staying.
   > No hay problema. No nos vamos a quedar.
 == front2 story
-mara: Lift. Now. Top.
+mara: Elevator. Now. Top.
   > Elevador. Ya. Hasta arriba.
 jonah: It's playing music. Why is it playing music?
   > Tiene musiquita. ¿Por qué tiene musiquita?
@@ -281,7 +305,7 @@ hale: Please. I shan't call anyone. Not yet. I've waited eleven years to see it 
   > Por favor. No voy a llamar a nadie. Todavía no. Llevo once años esperando verla abierta.
 jonah: You're not going to stop us?
   > ¿No nos va a detener?
-hale: I won't need to. Two locks. Nine metres. Both turned, both held, for as long as it takes.
+hale: I won't need to. Two locks. Thirty feet. Both turned, both held, for as long as it takes.
   > No hará falta. Dos cerraduras. Nueve metros. Las dos giradas, las dos sostenidas, lo que tarde.
 hale: I had two of my best men try. Then two brothers. Then a husband and wife.
   > Lo intentaron dos de mis mejores hombres. Luego dos hermanos. Luego un matrimonio.
@@ -307,9 +331,9 @@ hale: So it is.
   > Es cierto.
 == four2 story
 [wait 0.8]
-jonah: Three minutes past. Have you got the key?
+jonah: Three minutes past. Do you have the key?
   > Cuatro y tres. ¿Tienes la llave?
-mara: I've got the key. Have you got the drawing?
+mara: I've got the key. You have the drawing?
   > Tengo la llave. ¿Tienes el dibujo?
 jonah: I've got the drawing.
   > Tengo el dibujo.
@@ -383,7 +407,7 @@ mara: Bedford Avenue. "Six flats. A piano nobody can get out."
 jonah: 116th Street. "Barber, ground floor. Has been told twice."
   > Calle 116. «Peluquero, planta baja. Ya se le avisó dos veces.»
 == box5 chat
-mara: Mott Street. "Eleven people. Lift broken since spring."
+mara: Mott Street. "Eleven people. Elevator broken since spring."
   > Mott Street. «Once personas. Elevador descompuesto desde la primavera.»
 == box6 chat
 jonah: Atlantic Avenue. "School. Very small."
@@ -438,7 +462,7 @@ jonah: Tilting! We're tilting!
 mara: Other rope! The OTHER other rope!
   > ¡La otra cuerda! ¡La OTRA otra cuerda!
 == yoghurt chat
-mara: It's yoghurt man. He's got a second one.
+mara: It's yogurt man. He's got a second one.
   > Es el del yogur. Ya va por el segundo.
 == shaft1 story
 dov radio: Ready when you are. Is it the red one?
@@ -492,7 +516,7 @@ jonah: It's going.
 jonah: Where to?
   > ¿A dónde?
 [wait 1.8]
-mara: ... Go round again.
+mara: ... Go around again.
   > ... Da otra vuelta.
 
 # --- the next day

@@ -36,22 +36,22 @@
 "area": "midtown west",
 "name": "Port Authority and the Times tower",
 "at": [
--262,
+-263.6,
 1.7,
-120,
-0,
-14
+161.5,
+190,
+24
 ]
 },
 {
 "area": "midtown west",
 "name": "Herald Square and the big store",
 "at": [
-240,
+285,
 1.7,
-950,
-300,
-10
+893,
+320,
+14
 ]
 },
 {
@@ -80,10 +80,10 @@
 "area": "chelsea",
 "name": "The biggest store, 34th Street",
 "at": [
-268,
+60,
 1.7,
-975,
-325,
+893,
+40,
 16
 ]
 },
@@ -322,22 +322,22 @@
 "area": "midtown west",
 "name": "The Garden and Penn Station",
 "at": [
--60,
+18,
 1.7,
-1010,
-250,
-10
+1041,
+274,
+12
 ]
 },
 {
 "area": "midtown west",
 "name": "Hudson Yards",
 "at": [
--930,
+-962,
 1.7,
-1076,
-270,
-16
+985,
+195,
+14
 ]
 },
 {
@@ -432,11 +432,11 @@
 "area": "midtown east",
 "name": "Empire State from 5th",
 "at": [
-560,
+593.7,
 1.7,
-1130,
+1098.5,
 350,
-22
+30
 ]
 },
 {
@@ -498,11 +498,11 @@
 "area": "midtown east",
 "name": "Sutton Place and the bridge",
 "at": [
-1560,
+1876,
 1.7,
--1000,
-30,
-8
+-985,
+352,
+14
 ]
 },
 {
@@ -753,22 +753,11 @@
 "area": "flatiron, gramercy, chelsea",
 "name": "Union Square",
 "at": [
-779,
+812,
 1.7,
-2500,
+2446,
 0,
 6
-]
-},
-{
-"area": "flatiron, gramercy, chelsea",
-"name": "Chelsea Hotel, 23rd",
-"at": [
--150,
-1.7,
-1800,
-265,
-8
 ]
 },
 {
@@ -780,17 +769,6 @@
 1893,
 180,
 0
-]
-},
-{
-"area": "flatiron, gramercy, chelsea",
-"name": "Chelsea Market, 9th Avenue",
-"at": [
--560,
-1.7,
-2420,
-290,
-8
 ]
 },
 {
@@ -830,11 +808,11 @@
 "area": "village, soho, east side",
 "name": "MacDougal Street",
 "at": [
-330,
+409,
 1.7,
-3250,
-160,
-5
+3275.6,
+174,
+6
 ]
 },
 {
@@ -885,11 +863,11 @@
 "area": "village, soho, east side",
 "name": "Greene Street, cast iron",
 "at": [
-760,
+747.9,
 1.7,
-3900,
-190,
-8
+3936,
+178,
+10
 ]
 },
 {
@@ -929,10 +907,10 @@
 "area": "village, soho, east side",
 "name": "Chinatown, Mott",
 "at": [
-1353,
+1316.7,
 1.7,
-4659,
-200,
+4647.9,
+185,
 6
 ]
 },
@@ -940,11 +918,11 @@
 "area": "village, soho, east side",
 "name": "Tribeca, the tower of boxes",
 "at": [
-600,
+682,
 1.7,
-4850,
-250,
-20
+4812,
+350,
+30
 ]
 },
 {
@@ -962,32 +940,32 @@
 "area": "downtown",
 "name": "Woolworth and Broadway",
 "at": [
-790,
+842,
 1.7,
-5190,
-200,
-18
+5232,
+205,
+24
 ]
 },
 {
 "area": "downtown",
 "name": "Brooklyn Bridge, the walk",
 "at": [
-1250,
-24,
-5330,
-120,
-4
+1635,
+31.6,
+5394,
+107,
+5
 ]
 },
 {
 "area": "downtown",
 "name": "World Trade Center",
 "at": [
-470,
+505,
 1.7,
-5760,
-0,
+5741,
+345,
 26
 ]
 },
@@ -995,32 +973,32 @@
 "area": "downtown",
 "name": "The Oculus",
 "at": [
-560,
+545,
 1.7,
-5640,
-40,
-10
+5650,
+55,
+12
 ]
 },
 {
 "area": "downtown",
 "name": "Wall Street to Trinity",
 "at": [
-1010,
+999.5,
 1.7,
-5960,
-275,
-10
+5982.3,
+281,
+8
 ]
 },
 {
 "area": "downtown",
 "name": "Stock Exchange and Federal Hall",
 "at": [
-905,
+894.9,
 1.7,
-5975,
-330,
+6051.7,
+348,
 14
 ]
 },
@@ -1028,10 +1006,10 @@
 "area": "downtown",
 "name": "Bowling Green",
 "at": [
-740,
+762,
 1.7,
-6330,
-180,
+6215,
+172,
 8
 ]
 },
@@ -1039,10 +1017,10 @@
 "area": "downtown",
 "name": "The Battery",
 "at": [
-617,
+690,
 1.7,
-6594,
-180,
+6480,
+212,
 2
 ]
 },
@@ -1050,11 +1028,11 @@
 "area": "downtown",
 "name": "Seaport",
 "at": [
-1452,
+1362,
 1.7,
-5751,
-120,
-8
+5664,
+118,
+6
 ]
 },
 {
@@ -1171,11 +1149,11 @@
 "area": "midtown west",
 "name": "The Shed",
 "at": [
--935,
-3,
-1118,
-245,
-10
+-905,
+10.6,
+1192,
+325,
+18
 ]
 },
 {
@@ -1281,11 +1259,11 @@
 "area": "midtown west",
 "name": "The newspaper tower",
 "at": [
--296,
-40,
-430,
-20,
-18
+-282.6,
+1.7,
+543.9,
+12,
+30
 ]
 },
 {
@@ -1809,11 +1787,11 @@
 "area": "chelsea",
 "name": "The Asser Levy baths",
 "at": [
-1858,
+1869,
 1.7,
-1707,
-90,
-10
+1715,
+95,
+8
 ]
 },
 {
@@ -1825,6 +1803,105 @@
 2284,
 225,
 28
+]
+},
+{
+"area": "chelsea",
+"name": "Cushman Row, West 20th Street",
+"at": [
+-590,
+1.7,
+1989,
+235,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "West 20th Street's old houses",
+"at": [
+-400,
+1.7,
+1996,
+315,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Gramercy Park West, the iron porches",
+"at": [
+978,
+1.7,
+1946,
+265,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "East 19th Street",
+"at": [
+1165,
+1.7,
+2066,
+300,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Rutherford Place",
+"at": [
+1350,
+1.7,
+2250,
+310,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "The Fashion Institute, 27th Street",
+"at": [
+-170,
+1.7,
+1440,
+70,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "The bridge over 27th Street",
+"at": [
+-70,
+1.7,
+1431,
+100,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Calvary Church, Park Avenue South",
+"at": [
+880,
+1.7,
+1915,
+60,
+12
+]
+},
+{
+"area": "chelsea",
+"name": "Union Square's south side",
+"at": [
+800,
+1.7,
+2446,
+165,
+14
 ]
 },
 {
@@ -1842,11 +1919,11 @@
 "area": "villages",
 "name": "Jefferson Market",
 "at": [
-330,
+285.8,
 1.7,
-2905,
--30,
-18
+2917.2,
+346,
+16
 ]
 },
 {
@@ -2034,6 +2111,171 @@
 4435,
 -125,
 34
+]
+},
+{
+"area": "central park",
+"name": "Bethesda Terrace and the angel",
+"at": [
+212,
+2.2,
+-2228,
+170,
+4
+]
+},
+{
+"area": "central park",
+"name": "Bow Bridge",
+"at": [
+20,
+2.2,
+-2270,
+45,
+0
+]
+},
+{
+"area": "central park",
+"name": "The Mall under its elms",
+"at": [
+304,
+1.9,
+-1745,
+-12,
+3
+]
+},
+{
+"area": "central park",
+"name": "The Pond's stone bridge",
+"at": [
+350,
+1.9,
+-1330,
+55,
+2
+]
+},
+{
+"area": "central park",
+"name": "Umpire Rock and the ball fields",
+"at": [
+-15,
+2.2,
+-1472,
+185,
+2
+]
+},
+{
+"area": "downtown",
+"name": "The memorial, south pool",
+"at": [
+470,
+2.4,
+5648,
+140,
+-14
+]
+},
+{
+"area": "downtown",
+"name": "Bowling Green, the bull",
+"at": [
+768,
+1.7,
+6236,
+300,
+2
+]
+},
+{
+"area": "flatiron, gramercy, chelsea",
+"name": "The High Line at 18th",
+"at": [
+-876,
+10.6,
+2050,
+180,
+2
+]
+},
+{
+"area": "flatiron, gramercy, chelsea",
+"name": "The hotel over the High Line",
+"at": [
+-690,
+1.8,
+2660,
+-40,
+16
+]
+},
+{
+"area": "village, soho, east side",
+"name": "Cooper Square",
+"at": [
+1157.2,
+1.7,
+3066.5,
+353,
+8
+]
+},
+{
+"area": "villages",
+"name": "Mulberry Street, the lights",
+"at": [
+1201,
+1.7,
+4185,
+-10,
+10
+]
+},
+{
+"area": "villages",
+"name": "Sixth Avenue, the cinema",
+"at": [
+285,
+1.7,
+3265,
+-65,
+12
+]
+},
+{
+"area": "villages",
+"name": "Washington Mews",
+"at": [
+738,
+1.7,
+2985,
+-90,
+5
+]
+},
+{
+"area": "villages",
+"name": "Sullivan Street, St Anthony's",
+"at": [
+466.3,
+1.7,
+3582.4,
+158,
+14
+]
+},
+{
+"area": "downtown",
+"name": "From the Brooklyn Bridge, back at downtown",
+"at": [
+1800,
+38,
+5445,
+283,
+4
 ]
 }
 ]
