@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 3, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
+  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 4, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
   K.add = function (id, o) { K.own[id] = Object.assign(K.own[id] || {}, o); };
 
   // ------------------------------------------------------------------ what lies there
@@ -34,7 +34,7 @@
   row('gravel', 5, ['dirt', '#a3967f', 0.97, 0, 0.7]);          // crushed stone, buff
   row('blue', 6, ['walk', '#777876', 0.72, 1, 0.6]);            // bluestone flags
   row('setts', 6, ['setts', '#77746e', 0.85, 0, 1.2]);
-  row('brick', 6, ['herring', '#8a5442', 0.88, 0, 1]);
+  row('brick', 6, ['herring', '#7c6256', 0.88, 0, 1]);
   row('sand', 11, ['dirt', '#c4b08a', 0.98, 0, 0.6]);
   row('pale', 6, ['pavers', '#b3ada1', 0.7, 0, 0.7]);           // granite, light
   row('line', 13, ['pavers', '#c9c8c0', 0.8, 0, 3]);            // paint on a court
@@ -52,6 +52,8 @@
       fill([[s[0], s[1], s[2], s[3], s[2] + nx * r, s[3] + nz * r, s[0] + nx * r, s[1] + nz * r]], w, h, function (i) { var x = (i % w + 0.5) * 50, z = (Math.floor(i / w) + 0.5) * 50, t = ((x - s[0]) * nx + (z - s[1]) * nz) / r; R[i] = 6; Y[i] = s[6] + (s[5] - s[6]) * Math.max(0, Math.min(1, t)); I[i] = 0; });
     });
     (p.own.ground || []).forEach(function (g) { if (g[3]) return; var c = MAT[g[0]][1]; fill([g[2].map(function (v, i) { return (v - b[i & 1]) * 100; })], w, h, function (i) { R[i] = c; Y[i] = g[1] * 100; if (g[1]) p.hilly = true; }); });
+    // (rocks: heights on a coarse grid, then for every cell)
+    p.rk = K.rock ? (J.r || []).map(function (r) { var g = K.rock(r.map(function (v, i) { return v / 100 + b[i & 1]; })); fill([r], w, h, function (i) { var y = K.rockY(g, b[0] + (i % w + 0.5) / 2, b[1] + (Math.floor(i / w) + 0.5) / 2); if (y > 0.02) { R[i] = 11; Y[i] = y * 100; p.hilly = true; } }); return g; }) : [];
     hills(p);
   }
   function hills(p) { var H = p.own.h, b = p.b, i; if (!H) return; p.hilly = true; for (i = 0; i < p.R.length; i++) if (p.R[i] !== 255) p.Y[i] += Math.round(H(b[0] + (i % p.w + 0.5) / 2, b[1] + (Math.floor(i / p.w) + 0.5) / 2) * 100); }
@@ -227,7 +229,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   }
   K.styles = function () {
     var S = RP.Landmarks.style, D = function (n, o) { S(n, Object.assign({ kind: 0 }, o)); };
-    D('pkGranite', { tex: 'stone', wall: '#9a948a', rough: 0.75, jw: 1.5, jh: 0 }); D('pkRust', { tex: 'stucco', wall: '#5b3d2c', rough: 0.8, metal: 0.4, grit: 0.8 }); D('pkSleeper', { tex: 'planks', wall: '#5e4f3e', rough: 0.95 }); D('pkIvy', { tex: 'stucco', wall: '#2c4422', rough: 0.95, grit: 1 }); D('pkRiser', { tex: 'stone', wall: '#5e5a54', rough: 0.9 }); D('pkKerb', { tex: 'stone', wall: '#8d8983', rough: 0.8, jw: 1.2 }); D('pkBrown', { tex: 'stone', wall: '#8f7355', rough: 0.85, jw: 1.2, jh: 0.45 }); D('pkPink', { tex: 'stone', wall: '#a88577', rough: 0.55, jw: 1.4 }); D('pkSchist', { tex: 'rock', wall: '#6f6a60', rough: 0.95, jw: 0.7, jh: 0.35 });
+    D('pkGranite', { tex: 'stone', wall: '#9a948a', rough: 0.75, jw: 1.5, jh: 0 }); D('pkSand', { tex: 'stone', wall: '#a8916b', rough: 0.85, jw: 1.4, jh: 0.5 }); D('pkBrickD', { tex: 'brick', wall: '#6a4e44', rough: 0.85 }); D('pkIvory', { tex: 'stucco', wall: '#cfc4a6', rough: 0.55, grit: 0.4 }); D('pkTile', { tex: 'brick', wall: '#a8814e', rough: 0.4 }); D('pkTile2', { tex: 'brick', wall: '#7e8f78', rough: 0.4 }); D('pkRust', { tex: 'stucco', wall: '#5b3d2c', rough: 0.8, metal: 0.4, grit: 0.8 }); D('pkSleeper', { tex: 'planks', wall: '#5e4f3e', rough: 0.95 }); D('pkIvy', { tex: 'stucco', wall: '#2c4422', rough: 0.95, grit: 1 }); D('pkRiser', { tex: 'stone', wall: '#5e5a54', rough: 0.9 }); D('pkKerb', { tex: 'stone', wall: '#8d8983', rough: 0.8, jw: 1.2 }); D('pkBrown', { tex: 'stone', wall: '#8f7355', rough: 0.85, jw: 1.2, jh: 0.45 }); D('pkPink', { tex: 'stone', wall: '#a88577', rough: 0.55, jw: 1.4 }); D('pkSchist', { tex: 'rock', wall: '#6f6a60', rough: 0.95, jw: 0.7, jh: 0.35 });
     D('pkGraniteP', { tex: 'stone', wall: '#9a948a', rough: 0.7 }); D('pkMarble', { tex: 'stucco', wall: '#d6d0c2', rough: 0.55, grit: 0.7 }); D('pkBronze', { tex: 'stucco', wall: '#3d4a40', rough: 0.45, metal: 0.55, grit: 0.7 }); D('pkBronzeD', { tex: 'stucco', wall: '#3a3128', rough: 0.38, metal: 0.7, grit: 0.5 }); D('pkGold', { tex: 'stucco', wall: '#e0b04c', rough: 0.32, metal: 1, grit: 0.25 });
     D('pkGreen', { tex: 'stucco', wall: '#22412f', rough: 0.45, grit: 0.4 }); D('pkIron', { tex: 'stucco', wall: '#1c1f1e', rough: 0.5, metal: 0.3, grit: 0.4 }); D('pkWhite', { tex: 'stucco', wall: '#e6e3da', rough: 0.6, grit: 0.5 }); D('pkWood', { tex: 'planks', wall: '#8a6b4a', rough: 0.85 }); D('pkTeak', { tex: 'planks', wall: '#a08a6c', rough: 0.85 }); D('pkSlate', { tex: 'tar', wall: '#4b5054', rough: 0.8 }); D('pkCopper', { tex: 'stucco', wall: '#6f9484', rough: 0.7, grit: 0.8 }); D('pkRed', { tex: 'stucco', wall: '#8c2f27', rough: 0.5, grit: 0.4 }); D('pkCream', { tex: 'stucco', wall: '#dccfae', rough: 0.55, grit: 0.4 }); D('pkBlue', { tex: 'stucco', wall: '#3f5f7a', rough: 0.5, grit: 0.4 }); D('pkSteel', { tex: 'stucco', wall: '#a9adae', rough: 0.35, metal: 0.9, grit: 0.35 }); D('pkConc', { tex: 'concrete', wall: '#a8a49a', rough: 0.85 }); D('pkBrick', { tex: 'brick', wall: '#8a4d3b', rough: 0.9 }); D('pkRock', { tex: 'rock', wall: '#75706a', rough: 0.95 });
     S('pkGlow', { kind: 4, sp: '#e9dcc0', tex: 'stucco', wall: '#ffe2b0', glow: 2.2, grit: 0 }); S('pkGlass', { kind: 1, bay: 1.4, fh: 3, w: 1.34, h: 2.9, sill: 0.05, n: 1, mw: 0.05, dep: 0.03, px: 1, py: 1, fr: 0.03, wall: '#2b2e2c', mu: '#2b2e2c', tex: 'stucco', e: 0, bl: 0, lit: 2.5, f0: 0.1, grit: 0.3 }); S('pkWin', { kind: 1, bay: 2.2, fh: 3.2, w: 1.2, h: 2.1, sill: 0.8, px: 2, py: 2, wall: '#cfc5b1', mu: '#26332b', tex: 'stone', jw: 1.2, jh: 0.45, e: 0.4, bl: 0.1 });
@@ -252,7 +254,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
     if (p.state === 4) { ground(p); p.state = 5; return true; }
     if (p.state === 5) { P.put('pk ' + p.id, p.set); P.farPut('pk ' + p.id, p.set); cells(p, p.boxes, false); p.set = null; p.boxes = []; p.state = 6; return true; }
     if (p.state === 6 && p.want && L && L.root) {
-      if (!p.kit) { p.kit = new L.Kit(null, 511); p.kit.i = L.uFar ? 511 : 255;   /* (nobody's number: never hidden) */ p.kit.lm = { i: 0 }; p.kit.solids = []; p.steps = [walls, houses, function (k, p) { if (K.waters) K.waters(k, p); }].concat(p.own.build || []); p.step = 0; }
+      if (!p.kit) { p.kit = new L.Kit(null, 511); p.kit.i = L.uFar ? 511 : 255;   /* (nobody's number: never hidden) */ p.kit.lm = { i: 0 }; p.kit.solids = []; p.steps = (p.rk || []).map(function (g) { return function (k) { K.rockDraw(k, g); }; }).concat([walls, houses, function (k, p) { if (K.waters) K.waters(k, p); }], p.own.build || []); p.step = 0; }
       if (p.step < p.steps.length) { try { p.kit.at(); p.kit.flood = null; p.kit.far(false); p.steps[p.step](p.kit, p); } catch (e) { console.error('park ' + p.id, e); } p.step++; return true; }
       if (!p.live) { if (p.kit.n) { var m = p.mesh = new T.Mesh(p.kit.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = true; m.name = 'park ' + p.id; L.root.add(m); } p.ktris = p.kit.X.length / 3; cells(p, p.kit.solids, true); p.kit = { done: 1, n: 0 }; p.live = true; if (p.own.here) p.own.here(p); return true; }
     }
