@@ -252,6 +252,7 @@
       sets/wedding
       city/yards
       city/rooftops
+      city/boards
       city/riverside
       city/edges
       city/play
