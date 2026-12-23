@@ -143,6 +143,15 @@ mara: You can't see their faces.
   > No se les ve la cara.
 hale: No.
   > No.
+[wait 1.2]
+mara: And the bridges?
+  > ¿Y los puentes?
+hale: Being inspected. A street beside a shut bridge costs half as much. Isn't that interesting?
+  > En inspección. Una calle junto a un puente cerrado cuesta la mitad. ¿No le parece interesante?
+mara: When do they open?
+  > ¿Cuándo los abren?
+hale: When I've finished shopping.
+  > Cuando termine de comprar.
 [wait 1.4]
 mara: I hear you have a door that can't be opened.
   > Dicen que tiene una puerta que no se puede abrir.

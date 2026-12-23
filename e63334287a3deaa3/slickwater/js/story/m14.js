@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  var K = RP.Story, T = RP.Talk, H = 'garage', PREP = 120, READ = 210, DARK = '#2f5a45', WATER = { x: 2640, z: 5250 };
+  var K = RP.Story, T = RP.Talk, H = 'garage', PREP = 120, READ = 210, DARK = '#2f5a45', AWAY = 150;
   var JOBS = [['doors', 'roller', 0, 5, 'Push the truck across the door', 3], ['oil', 'in', 2, 7, 'Pour the good oil on the ramp', 2], ['window', 'wardrobe', -6, 9, 'Block the window', 2.4], ['soup', 'nell', 6, 8, 'Ask Nell about the soup', 0], ['lights', 'light', -3, 6, 'Give Dov the lights', 0]];
   function sp(n, f, r) { return K.spot('garage.' + n, H, f, r); }
   function street(f, r) { var c = K.curb(H), s = Math.sin(c.yaw), k = Math.cos(c.yaw); return { x: c.x + s * f - k * r, y: c.y, z: c.z + k * f + s * r, yaw: c.yaw + Math.PI / 2 }; }
@@ -53,12 +53,12 @@
         },
         check: function (mm) { if (K.up(mm, 'x') && K.near(street(26, 4.5), 25) && !T.busy()) K.bark('holding'); return !!mm.said.fetch; } },
 
-      { id: 'out', text: 'Everybody to the water', at: function () { return K.curb(WATER); }, checkpoint: true,
+      { id: 'out', text: "Everybody to Nell's", sub: 'Get away from the garage. All of you.', at: function () { return K.curb('diner'); }, checkpoint: true,
         enter: function (mm) {
           K.lock(false); if (mm.retry) { K.be('jonah', street(24, 5)); K.person(mm, 'odell', street(25, 6)); } ['mara', 'nell', 'dov'].forEach(function (n, i) { K.gone(mm, n); K.person(mm, n, street(20 - i * 1.3, 5 + i % 2)); }); K.say(mm, 'out');
           for (var i = 0; i < 4; i++) K.rouse(K.guard(mm, 'y' + i, street(-14 - i * 2, 4 + i % 2)));
         },
-        check: function (mm, dt) { K.along(mm, 'odell', dt, 2); K.along(mm, 'mara', dt, 3); K.along(mm, 'nell', dt, 4); K.along(mm, 'dov', dt, 5); if (mm.said.out && !K.near(street(0, 0), 45)) K.once(mm, 'sign'); return K.near(K.curb(WATER), 12) && !!mm.said.sign; } },
+        check: function (mm, dt) { K.along(mm, 'odell', dt, 2); K.along(mm, 'mara', dt, 3); K.along(mm, 'nell', dt, 4); K.along(mm, 'dov', dt, 5); if (mm.said.out && !K.near(street(0, 0), 45)) K.once(mm, 'sign'); return (K.to(K.curb(H)) > AWAY || K.near('diner', 20)) && !!mm.said.sign; } },
 
       { id: 'diner', text: '', at: null, checkpoint: true,
         enter: function (mm) {

@@ -88,6 +88,8 @@ PARKS = {
   'teardrop2': dict(of=[400780940], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35),
   # ---- plazas and gardens between buildings
   'zuccotti': dict(of=[25026338], base='conc', pave='conc', trees=[['locust', 11]], edge=('kerb', 0.15), lamps=15, benches=0.3),
+  # the memorial (memorial.js builds its two pools; their walls and water are left out here)
+  'memorial': dict(of=[129835611], base='pale', pave='pale', trees=[['oak', 10.5]], fence=None, wall=None, edge=('kerb', 0.03), bed='ivy', houses=False, drop=[697619139, 697619140, 697722177, 697722180], **{'as': {697722178: 'none', 697722181: 'none'}}),
   'liberty': dict(of=[22926662], base='conc', pave='conc', trees=[['locust', 11]], edge=('kerb', 0.15), lamps=15, benches=0.3),
   'dag': dict(of=[6992452], base='dark', trees=[['locust', 12]], ring=7, ringIn=3, lamps=16, benches=0.3),
   'paley': dict(of=[264003876], base='conc', trees=[['locust', 11]], edge=('kerb', 0.15), noWater=True, pave='setts', benches=0, lamps=0),
@@ -152,4 +154,12 @@ PARKS = {
   'eastway2': dict(river=True, of=[16066428], clip=[1600, 5100, 2000, 5500], base='hexa', trees=[['locust', 9]], lamps=18, benches=0.35, bed='grasses', skirt=0),
   'eastway3': dict(river=True, of=[16066428], clip=[1800, 4740, 2500, 5100], base='hexa', trees=[['locust', 9]], lamps=18, benches=0.35, bed='grasses', skirt=0),
   'little': dict(noWater=True, of=[833335529], poly=[[-987, 2518, -914, 2493.5, -911.5, 2499, -960, 2516.5, -975, 2522.5, -987, 2524]], box=[[-945, 2583.5, -905, 2589.5]], base='pave', pave='hexa', grid=3, trees=[['locust', 7], ['cherry', 5], ['oak', 8], ['oak', 6]], lamps=0, benches=0, bed='grasses', skirt=0, houses=False),
+  'cp0': dict(over=True, of=[427818536], clip=[-430, -1466, 86, -1140], skirt=0, trees=[], houses=False, wall='wall', high={'wall': 1.1}),
+  'cp1': dict(over=True, of=[427818536], clip=[-430, -1768, 86, -1466], skirt=0, trees=[], houses=False, wall='wall', high={'wall': 1.1}),
+  'cp2': dict(over=True, of=[427818536], clip=[-430, -2126, 86, -1768], skirt=0, trees=[], houses=False, wall='wall', high={'wall': 1.1}),
+  'cp3': dict(over=True, of=[427818536], clip=[-430, -2560, 86, -2126], skirt=0, trees=[], houses=False, wall='wall', high={'wall': 1.1}),
+  'cp4': dict(over=True, of=[427818536], clip=[86, -1466, 570, -1140], skirt=0, trees=[], houses=False, wall='wall', high={'wall': 1.1}),
+  'cp5': dict(over=True, of=[427818536], clip=[86, -1768, 570, -1466], skirt=0, trees=[], houses=False, wall='wall', high={'wall': 1.1}),
+  'cp6': dict(over=True, of=[427818536], clip=[86, -2126, 570, -1768], skirt=0, trees=[], houses=False, wall='wall', high={'wall': 1.1}),
+  'cp7': dict(over=True, of=[427818536], clip=[86, -2560, 570, -2126], skirt=0, trees=[], houses=False, wall='wall', high={'wall': 1.1}),
 }

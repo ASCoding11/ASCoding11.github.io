@@ -2035,5 +2035,115 @@
 -125,
 34
 ]
+},
+{
+"area": "central park",
+"name": "Bethesda Terrace and the angel",
+"at": [
+212,
+2.2,
+-2228,
+170,
+4
+]
+},
+{
+"area": "central park",
+"name": "Bow Bridge",
+"at": [
+20,
+2.2,
+-2270,
+45,
+0
+]
+},
+{
+"area": "central park",
+"name": "The Mall under its elms",
+"at": [
+304,
+1.9,
+-1745,
+-12,
+3
+]
+},
+{
+"area": "central park",
+"name": "The Pond's stone bridge",
+"at": [
+350,
+1.9,
+-1330,
+55,
+2
+]
+},
+{
+"area": "central park",
+"name": "Umpire Rock and the ball fields",
+"at": [
+-15,
+2.2,
+-1472,
+185,
+2
+]
+},
+{
+"area": "downtown",
+"name": "The memorial, south pool",
+"at": [
+470,
+2.4,
+5648,
+140,
+-14
+]
+},
+{
+"area": "downtown",
+"name": "Bowling Green, the bull",
+"at": [
+768,
+1.7,
+6236,
+300,
+2
+]
+},
+{
+"area": "flatiron, gramercy, chelsea",
+"name": "The High Line at 18th",
+"at": [
+-876,
+10.6,
+2050,
+180,
+2
+]
+},
+{
+"area": "flatiron, gramercy, chelsea",
+"name": "The hotel over the High Line",
+"at": [
+-690,
+1.8,
+2660,
+-40,
+16
+]
+},
+{
+"area": "village, soho, east side",
+"name": "Cooper Square",
+"at": [
+1185,
+1.7,
+2960,
+20,
+6
+]
 }
 ]

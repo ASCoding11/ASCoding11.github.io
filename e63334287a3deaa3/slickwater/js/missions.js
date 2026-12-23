@@ -58,15 +58,15 @@
   }
   function kit(p) { var o = {}; for (var id in p.inv) o[id] = { mag: p.inv[id].mag, reserve: p.inv[id].reserve, mods: p.inv[id].mods ? Object.assign({}, p.inv[id].mods) : undefined }; return { inv: o, cur: p.cur }; }
   function unkit(p, k) { if (!k) return; for (var id in k.inv) { RP.Player.give(p, id, 0); var e = p.inv[id], o = k.inv[id]; if (!e) continue; e.mag = o.mag; e.reserve = o.reserve; if (o.mods) e.mods = Object.assign({}, o.mods); } RP.Player.equip(p, k.cur, true); }
-  // the step's place on the maps, with the way there
+  // the step's place on the maps, with the way there (no height given: whatever the ground is there, a porch or a raised lawn, once that street is in)
   function aim(mm, s) {
-    var o = s.at ? R.place(s.at) : null; G.objPos = o ? (mm.objV || (mm.objV = new THREE.Vector3())).set(o.x, o.y || 0, o.z) : null;
+    var o = s.at ? R.place(s.at) : null; G.objPos = o ? (mm.objV || (mm.objV = new THREE.Vector3())).set(o.x, o.y != null ? o.y : Math.max(0, RP.W.ground(o.x, o.z, 3).y), o.z) : null;
     if (!o) { RP.Marks.del('goal'); mm.goal = null; return; } if (mm.goal && RP.Marks.all.goal) { mm.goal.x = o.x; mm.goal.z = o.z; mm.goal.r = o.r; return; }
     mm.goal = RP.Marks.add({ id: 'goal', x: o.x, z: o.z, r: o.r, icon: 'goal', name: s.text, goal: true, edge: true });
   }
   function step(dt) {
     var mm = R.cur; if (!mm || G.over) { if ((offT -= dt) < 0) { offT = FRESH; if (!G.over) offer(); } return; }
-    var s = mm.def.steps[mm.step], why = s && s.fail && s.fail(mm); if (why) return R.fail(why); if (s && typeof s.at === 'function') aim(mm, s);
+    var s = mm.def.steps[mm.step], why = s && s.fail && s.fail(mm); if (why) return R.fail(why); if (s && s.at && (typeof s.at === 'function' || (mm.look = (mm.look || 0) + 1) % 60 === 0)) aim(mm, s);
     if (s && s.check(mm, dt)) { var L = mm.def.steps; do mm.step++; while (L[mm.step] && L[mm.step].plan && L[mm.step].plan !== mm.plan); if (mm.step >= L.length) return finish(mm); mm.goal = null; RP.Marks.del('goal'); enter(mm); }
   }
   function tidy(how) {
