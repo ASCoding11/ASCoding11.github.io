@@ -113,7 +113,7 @@
     var s = V.side(r[3], r[12][0]), l = V.front(k, s[0], s[1]), t = pick(OLD, num(r[0])), y1 = r[4] - 1.2, y0 = Math.max(r[12][1], y1 - 9.5), w = Math.min(l - 1, 12), x0 = l / 2 - w / 2, h = (y1 - y0) / t.length; k.quad([x0, y0, 0.03], [x0 + w, y0, 0.03], [x0 + w, y1, 0.03], [x0, y1, 0.03], 'vWash', P0);
     t.forEach(function (q, i) { V.text(k, q, l / 2, y1 - (i + 0.8) * h, Math.min(h * 0.6, 0.88 * w / V.width(q, 1)), 0.05, 'vWashInk', { w: 1.5 }); });
   }
-  V.GRAND = V.GRAND || []; V.LOFTS.forEach(function (G) { G.forEach(function (r) { if (r[5] === 'i') fronts(r).forEach(function (f) { V.GRAND.push(f); }); else if (r[9] & 16 && r[6] !== 'ware' && r[5] !== 'h') fronts(r).forEach(function (f) { var q = street(f); V.GRAND.push({ a: f.a, b: f.b, H: f.H, g: q.g, n: q.n, c: q.c, e: 0.4, d: 0 }); }); }); });   // (what is between their columns: shopfront.js)
+  V.GRAND = V.GRAND || []; V.LOFTS.forEach(function (G) { G.forEach(function (r) { if (r[5] === 'i') fronts(r).forEach(function (f) { f.r = r; f.G = G; V.GRAND.push(f); }); else if (r[9] & 16 && r[6] !== 'ware' && r[5] !== 'h') fronts(r).forEach(function (f) { var q = street(f); V.GRAND.push({ a: f.a, b: f.b, H: f.H, g: q.g, n: q.n, c: q.c, e: 0.4, d: 0, r: r, G: G }); }); }); });   // (what is between their columns: shopfront.js)
   V.LOFTS.forEach(function (G, gi) {
     var fs = function (r) { return r.F || (r.F = fronts(r)); };   // (by the house, not by its number: landmarks.js takes houses out of G that somebody has made by hand)
     L.add('dlofts' + gi, { local: true, rows: G, x: G[0][1], z: G[0][2], near: 78, high: 30, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),

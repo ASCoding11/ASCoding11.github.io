@@ -28,3 +28,5 @@ writes `assets/streets/paint.json`; `python3 paintsym.py` (pillow) draws `paint.
 of street by number. `js/city/paint.js` drops a record that no longer fits and `tests/streets-check.js` says how many. Raise `?v=` in `paint.js` when a file changes.
 
 Granite block: `python3 setts.py permits.json` writes `tools/tex/setts.json` (which piece of street the City calls cobblestone or asphalt); then `python3 ../tex/paving.py` without a file draws only that part of `assets/tex/paving.png` again. Raise its `?v=` in `js/city/ground.js`.
+
+After `paint.py` comes `python3 -B tools/city/lanes.py <ground cache> write` (needs scipy; `node -e "require('./tools/yards/ground.js')('<cache>')"` makes the cache). It moves lanes that lie off the roadway, in roads.json too. Do not run `paint.py` a second time on roads it has already moved: pieces lose their edge lines. When only signals or crossings changed, keep the old `R` and take the new `X`.

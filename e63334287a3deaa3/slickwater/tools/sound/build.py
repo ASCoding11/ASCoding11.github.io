@@ -120,6 +120,8 @@ def foley():
     many(p, 'step.stone', F + 'R27-45*', 8, .30, -20, hp=70); many(p, 'step.stone', F + 'R11-07*', 6, .28, -20, hp=70)
     many(p, 'step.wood', F + 'R30-17*', 6, .34, -20, gap=.4, hp=70); many(p, 'step.wood', F + 'R22-31*', 4, .34, -20, hp=70)
     many(p, 'step.metal', F + 'R11-41*', 8, .40, -20, gap=.3, hp=70)
+    x = load(src('usc2/Red_Library_Metal/R16-43*'))      # a fire escape: a slotted iron floor that is loose somewhere, under every step
+    for i, t in enumerate(hits(x, 5, .5)): p.add('iron', level(ops(take(x, t, .5, .002, .36), dict(pitch=.8 + .05 * i, hp=140, lp=3800)), -23))
     many(p, 'step.dirt', F + 'R19-19*', 8, .34, -21, hp=70); many(p, 'step.gravel', F + 'R11-03*', 8, .30, -20, hp=70)
     many(p, 'step.grass', DF + 'Leaves*', 8, .34, -23, fi=.01); many(p, 'step.water', DF + 'Puddle*', 8, .42, -19)
     many(p, 'step.heel', F + 'R11-35*', 8, .24, -21, hp=70); many(p, 'step.run', F + 'R11-13*', 6, .26, -19, hp=70)
@@ -211,6 +213,7 @@ def cars():
         n = int(3.2 * SR); f = np.fft.rfftfreq(n, 1 / SR); m = (np.maximum(f, 20) / 200) ** -tilt * (f > lo) * (1 / (1 + (f / hi) ** 4)); y = np.fft.irfft(m * np.exp(2j * np.pi * rng.random(len(f))), n)      # (noise made in the frequency domain is a loop already)
         a = np.fft.irfft((np.fft.rfftfreq(n, 1 / SR) < 9) * np.exp(2j * np.pi * rng.random(len(f))), n); y *= 1 + lump * a / a.std(); p.add(name, level(wrap((y / np.abs(y).max())[:, None]), lufs, -2, .4), n / SR)
     hiss('road', 45, 1100, .75, -20, .2); hiss('tyre', 180, 2300, .28, -20, .12); hiss('air', 160, 2400, .55, -20, .25); hiss('wet', 900, 7000, .1, -22, .2)
+    y, n = setts(); p.add('setts', level(wrap(y), -19, -2, .4), n)
     one(p, 'eng.start', 'bsb/1145.flac', .0, 1.7, -18, fo=.6, hp=60); one(p, 'eng.start', 'bsb/0967.flac', .0, 1.7, -18, fo=.6, hp=60)
     # the siren is an oscillator driving a horn loudspeaker, so an oscillator through that horn's narrow band is what it is
     def siren(name, dur, reps, lo, hi, up):
@@ -302,6 +305,51 @@ def things():
     for j in range(3): n = int(1.1 * SR); y = r.standard_normal(n) * (.12 + (np.convolve(r.random(n) > .9992, np.exp(-np.arange(500) / 90), 'same') > .2) * r.random(n)); put('crackle', filt(take(y[:, None], 0, 1.1, .02, .3), 'bandpass', (500, 3300)), -29)
     k = np.arange(int(3.12 * SR)) / SR; y = sum(g * np.sin(2 * np.pi * h * k) for h, g in ((120, 1), (240, .5), (360, .55), (600, .3), (1080, .2), (2040, .08))) * (1 + .05 * np.sin(2 * np.pi * 2 * k)); put('tube', y[:, None], -30, 1); p.i['tube'][0].append(2.5)      # a fluorescent tube that hums (goes round)
     return p
+def setts():
+    """tyres over Belgian block at 8 m/s: a stone every 28 cm under two axles, none as high as the next, and what is loose in the car. Faster is the same, quicker (js/motor.js)"""
+    r = np.random.default_rng(17); n = int(3.36 * SR); y = np.zeros((n, 1)); N = 96
+    for ax in (0, .34):
+        for i in range(N):
+            at = int(((i + r.normal(0, .13)) / N * 3.36 + ax * .035) * SR); g = (.35 + r.random() ** 2) * (1.6 if r.random() < .08 else 1); m = int(.09 * SR); k = np.arange(m) / SR
+            c = np.sin(2 * np.pi * (74 + 30 * r.random()) * k) * np.exp(-k / .022) + .55 * np.sin(2 * np.pi * (150 + 90 * r.random()) * k) * np.exp(-k / .012); w = r.standard_normal(m); w = filt(w[:, None], 'bandpass', (380, 2600))[:, 0]; c = c * .55 + w / np.abs(w).max() * np.exp(-k / .011) * 1.5
+            if r.random() < .22: c += .16 * np.sin(2 * np.pi * (2300 + 1500 * r.random()) * k) * np.exp(-k / .012)
+            q = np.arange(at, at + m) % n; y[q, 0] += c * g * np.minimum(1, k / .0015)
+    return y, n / SR
+def shops():
+    """what is heard in the shops one can go into, and in the tram's cabin: scissors, clippers, a spray gun, a till, a ratchet, a grinder, a compressor. None of it is on a recording free
+    enough to use, so all but the metal, the hiss and the coins is made here"""
+    p = Pack('shops', 1, '64k', hz=32000); r = np.random.default_rng(12); W = 'usc2/SSE_Library_'
+    def put(name, y, lufs, win=.2): p.add(name, level(y, lufs, -1.5, win))
+    # clippers: a coil pulls an arm 120 times a second; the pitch gives a little when they go into the hair
+    for dur, dip in ((3.4, .05), (2.6, .08)):
+        k = np.arange(int(dur * SR)) / SR; cut = np.clip(np.sin(2 * np.pi * .55 * k), 0, 1); f = 120 * (1 - dip * cut); ph = 2 * np.pi * np.cumsum(f) / SR; y = sum(g * np.sin(h * ph + h) for h, g in ((1, .5), (2, 1), (3, .5), (4, .6), (6, .4), (9, .3), (14, .22), (21, .12)))
+        y += filt(r.standard_normal((len(k), 1)), 'bandpass', (2500, 8000))[:, 0] * (.12 + .3 * cut) * (1 + np.sin(ph)); y *= np.minimum(1, np.minimum(k / .04, (dur - k) / .06)); put('clippers', filt(y[:, None], 'highpass', 110), -25, .4)
+    # scissors: two blades along each other, and the click where they meet
+    for j in range(3):
+        P_ = []; t = .02
+        for i in range(4 + j): n = int(.085 * SR); k = np.arange(n) / n; sl = filt(r.standard_normal((n, 1)), 'bandpass', (3800, 9500)) * (k ** 1.5 * (1 - k) ** .3)[:, None]; P_ += [(sl, t, .5), (ring([(4200 + 300 * j, 1), (6900, .7), (9100, .3)], .009, .07, i), t + .08, .6)]; t += .2 + .05 * r.random() + (.35 if i == 2 else 0)
+        put('scissors', lay2(t + .2, *P_), -28)
+    # a spray gun: the trigger, the air, and the hand going over the door and back
+    x = ops(load(src(W + 'WATER/STEAM*Steam_or_air*')), dict(hp=900)); z = take(x, 5, 3.0, .03, .12); k = np.arange(len(z)) / SR; z = z / np.abs(z).max() * (.55 + .45 * np.abs(np.sin(2 * np.pi * .42 * k + .4)))[:, None] * (1 - .92 * ((k > 1.28) & (k < 1.44)))[:, None]; tr = ring([(1500, 1), (3100, .6)], .008, .06); put('spray', lay2(3.1, (tr, 0, .5), (z, .03, 1), (tr, 3.0, .3)), -20, .4)
+    # a till: the key, the bell, the drawer against its stop and what is in it
+    x = load(src(W + 'BELLS/*Glass_bell*')); b = pitch(take(ops(x, dict(hp=400)), hits(x, 1, 1.6, a=8)[0], 1.5, .001, 1), 1.45); d = load(src('usc_foley/R16-38*')); d = take(d, hits(d, 1, .5)[0], .5); c = load(src('dc/OBJECTS_COIN*Spin_01*')); c = take(c, hits(c, 1, .5)[0], .5)
+    for j in range(2): put('till', lay2(1.6, (ring([(900, 1), (2100, .7)], .01, .08, j), 0, .5), (b, .09, .55), (pitch(d, 1.1 - .1 * j), .12, .9), (pitch(c, 1.2), .24 + .05 * j, .35)), -20)
+    # the garage: a ratchet, a grinder on a wing, the compressor that comes on by itself
+    x = load(src('usc2/Red_Library_Metal/R08-55*')); cl = take(x, hits(x, 1, .06)[0], .06, .0008, .05)
+    for j in range(2):
+        P_ = []; t = 0
+        for s in range(3 + j):
+            for i in range(9): P_.append((ops(pitch(cl, 2.1 + .1 * r.random()), dict(hp=1200)), t, .5 + .3 * r.random())); t += .026 + .004 * abs(i - 4)
+            t += .22 + .08 * r.random()
+        put('ratchet', lay2(t + .1, *P_), -23)
+    k = np.arange(int(3.2 * SR)) / SR; on = np.clip(np.minimum(k / .35, (3.2 - k) / .5), 0, 1); load_ = np.clip(np.sin(2 * np.pi * .5 * k - .6), 0, 1); ph = 2 * np.pi * np.cumsum(560 * on ** .6 * (1 - .16 * load_)) / SR; y = sum(g * np.sin(h * ph) for h, g in ((1, .7), (2, .6), (3, .3), (5, .16))) + filt(r.standard_normal((len(k), 1)), 'bandpass', (2200, 9000))[:, 0] * (.12 + 1.5 * load_); put('grinder', (y * on)[:, None], -22, .4)
+    k = np.arange(int(7 * SR)) / SR; on = np.clip(np.minimum(k / .4, (6.6 - k) / .2), 0, 1); ph = 2 * np.pi * np.cumsum(23.5 * on ** .5) / SR; y = np.maximum(0, np.sin(ph)) ** 5 * filt(r.standard_normal((len(k), 1)), 'bandpass', (90, 900))[:, 0] * 3 + .5 * np.sin(2 * ph) + .3 * np.sin(5 * ph) + .06 * np.sin(12 * ph); put('compressor', lay2(7.6, ((y * on)[:, None], 0, 1), (air(.7, 900, 7000, .01, .16, 4), 6.6, .7)), -23, .4)
+    # the tram's cabin: the haul rope through the hanger, eight wheels on a rope, a floor that ticks; and the rattle when the wheels go over a tower's saddle
+    n = int(8 * SR); f = np.fft.rfftfreq(n, 1 / SR); y = np.fft.irfft((np.maximum(f, 40) / 100) ** -1.1 * (f > 34) / (1 + (f / 900) ** 4) * np.exp(2j * np.pi * r.random(len(f))), n); y /= np.abs(y).max(); k = np.arange(n) / SR; y += .1 * np.sin(2 * np.pi * 97 * k + 1.5 * np.sin(2 * np.pi * .25 * k)) + .06 * np.sin(2 * np.pi * 194 * k) + .03 * np.sin(2 * np.pi * 611 * k + 2 * np.sin(2 * np.pi * .375 * k))
+    for i in range(7): c = ring([(1250 + 400 * r.random(), 1), (2900, .5)], .012, .09, i)[:, 0]; q = (int(r.random() * n) + np.arange(len(c))) % n; y[q] += c * .12
+    pad = int(.12 * SR); y = y[:, None]; p.add('tram', level(np.concatenate([y[-pad:], y, y[:pad]]), -22, -2, 3), n / SR); x = load(src('usc2/Red_Library_Metal/R16-43*')); h = [take(x, t, .35, .002, .25) for t in hits(x, 4, .35)]
+    put('tram.tower', lay2(3.4, *[(ops(pitch(h[i % 4], .7), dict(lp=2400)), .01 + i * .3 + .03 * r.random(), .5 + .5 * np.sin(np.pi * (i + .5) / 8)) for i in range(8)], *[(np.sin(2 * np.pi * 52 * np.arange(int(.2 * SR)) / SR)[:, None] * np.exp(-np.arange(int(.2 * SR)) / SR / .06)[:, None], .01 + i * .3, .6) for i in range(8)]), -18, .4)
+    return p
 def rotor():
     """a helicopter close by, the same from far off (only the blades' beat gets that far), and what you hear in the seat: the beat through the floor and the turbine's whine"""
     p = Pack('rotor', 1, '80k'); Q = 'usc2/SSE_Library_AIRCRAFT/*hover*'; x = load(src(Q)); f = lambda name, y, t, d, lufs: (lambda z, n: p.add(name, level(z, lufs, -2, 1), n))(*loop(y, t, d, 1))
@@ -310,7 +358,7 @@ def rotor():
     r = np.random.default_rng(5)
     for j in range(4): n = int(.7 * SR); k = np.arange(n) / SR; th = np.sin(2 * np.pi * np.cumsum(62 + 60 * np.exp(-k / .05)) / SR) * np.exp(-k / .11); sp = filt(r.standard_normal((n, 1)), 'bandpass', (500, 5500))[:, 0] * np.minimum(1, k / .03) * np.exp(-k / .16); p.add('hull', level((th * (.8 + .1 * j) + sp * .5)[:, None], -16, -1.5, .1))
     return p
-PACKS = dict(**{k: functools.partial(places, k) for k in ('bridge', 'bells', 'water', 'town')}, rotor=rotor, things=things, cars=cars, guns=guns, tails=tails, hits=hits_, foley=foley, city=city, far=functools.partial(city, 'far'), **BEDS)
+PACKS = dict(shops=shops, **{k: functools.partial(places, k) for k in ('bridge', 'bells', 'water', 'town')}, rotor=rotor, things=things, cars=cars, guns=guns, tails=tails, hits=hits_, foley=foley, city=city, far=functools.partial(city, 'far'), **BEDS)
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); ix = os.path.join(OUT, 'index.json'); X = json.load(open(ix)) if os.path.exists(ix) else {}
     for k in sys.argv[2:] or PACKS:

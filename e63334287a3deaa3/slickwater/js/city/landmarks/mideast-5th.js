@@ -203,16 +203,27 @@
   S('oly', { kind: 1, bay: 1.45, fh: 3.5, w: 1.41, h: 3.1, sill: 0.3, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#3d3029', mu: '#352a24', gl: '#b08e6c', f0: 0.24, bl: 0.08, e: 0, metal: 0.4, rough: 0.3, grit: 0.12, lit: 0.8 });
   L.add('olympic', { x: 630, z: -515, near: 170, high: 60, cut: [[628.3, -508.7, 3]], shell: function (k) { var T = D.olympic; E.stack(k, T, function (a, b) { return a < 1 ? ['oly', { b: 6 }] : a > 180 ? 'seaP' : 'oly'; }, { par: 'seaP', ph: 0.6 }); k.prism(L.grow(L.wound(T[0][2]), 0.05), 0, 6, 'storeW', { fl: 1 }); E.solid(k, T, 170); }, detail: function (k) { E.front(k, 's', 625, -493.2); E.canopy(k, 0, 6, 2.6, 4, 'brass', { t: 0.4 }); E.doors(k, 0, 4.4, 3.2, 'glassDoor', 0.12); E.front(k, 'w', 598.3, -510); [-10, 0, 10].forEach(function (x) { E.flag(k, x, 9, 0.3, 5, ['clothK', 'clothY', 'clothK']); }); } });
   S('man', { kind: 1, bay: 3.35, fh: 5, w: 1.45, h: 3.1, sill: 0.9, n: 1, dep: 0.4, px: 2, py: 3, tex: 'stone', wall: '#c8bea9', mu: '#4b463e', bl: 0.2, e: 1.2 }); S('manR', { jh: 0.55, jw: 0 }, 'limeP');
-  L.add('fifth651', {
+  L.add('fifth651', {   // (after its landmark report: three floors with framed windows, those of the second between columns on low balusters; toward 52nd four pilasters on a balcony with a low gable; the attic's windows in the frieze; a balustrade)
     x: 620, z: -545, near: 170, local: true, cut: [[624.8, -540.6, 3]],
     shell: function (k) {
-      var A = R(598.5, -554.2, 615.5, -538.6), B = R(615.5, -554.2, 638.5, -540.5); k.flood = ['#ffe7c4', 0.8, 0.5, 0, 24]; [A, B].forEach(function (P, i) { k.prism(P, 0, 5.4, 'manR'); k.prism(P, 5.4, 20.4, 'man', { fl: 3 }); k.prism(P, 20.4, 23, 'limeP'); k.cap(P, 23, 'gravel'); k.cornice(P, 5.2, [[0, 0], [0.3, 0.1], [0.3, 0.6], [0, 0.7]], 'limeP'); k.cornice(P, 19.4, [[0, 0], [0.3, 0.3], [0.9, 0.7], [1, 1.3], [0, 1.6]], 'limeP'); k.cornice(P, 22.6, [[0, 0], [0.2, 0.1], [0.2, 0.5], [-0.3, 0.5]], 'limeP'); });
-      k.prism(R(601, -552, 636, -542), 23, 26.4, 'copper'); k.cap(R(601, -552, 636, -542), 26.4, 'gravel'); E.front(k, 'n', 610, -554.2); for (var i = -2; i < 3; i++) k.box(i * 3.4, 0.25, 0.8, 0.5, 5.8, 19.4, 'limeF', { plain: true }); k.pediment(0, 20.9, 0.7, 14.4, 2.6, 0.2, 'limeP'); k.at(); k.flood = null; E.solid(k, D.fifth651);
+      var A = R(598.5, -554.2, 615.5, -538.6), B = R(615.5, -554.2, 638.5, -540.5), i; k.flood = ['#ffe7c4', 0.8, 0.5, 0, 24]; [A, B].forEach(function (P) { k.prism(P, 0, 5.4, 'manR'); k.prism(P, 5.4, 20.4, 'man', { fl: 3 }); k.prism(P, 20.4, 23.2, 'limeP'); k.cap(P, 23.2, 'gravel'); k.cornice(P, 5, [[0, 0], [0.25, 0.1], [0.25, 0.5], [0, 0.6]], 'limeP'); k.cornice(P, 19.7, [[0, 0], [0.22, 0.1], [0.22, 0.4], [0, 0.5]], 'limeP'); k.cornice(P, 22.3, [[0, 0], [0.3, 0.25], [0.9, 0.6], [1, 1.1], [-0.2, 1.3]], 'limeP'); });
+      k.prism(R(601, -552, 636, -542), 23.2, 26.4, 'copper'); k.cap(R(601, -552, 636, -542), 26.4, 'gravel'); E.front(k, 'n', 610, -554.2); for (i = -1.5; i < 2; i++) { k.box(1.17 + i * 3.65, 0.22, 0.86, 0.44, 11, 19.8, 'limeP', { plain: true }); k.box(1.17 + i * 3.65, 0.3, 1.12, 0.6, 19.8, 20.4, 'limeP', { plain: true, under: true }); } k.pediment(1.17, 23.5, 0.95, 13.2, 1.9, 0.2, 'limeP'); k.at(); k.flood = null; E.solid(k, D.fifth651);
     },
-    detail: function (k) {
-      [['n', 612, -554.2, [-21, -16.8, -12.6, -8.4, 0, 4.2, 8.4, 11.6]], ['w', 598.5, -546.4, [-5.2, 0, 5.2]]].forEach(function (f, q) { E.front(k, f[0], f[1], f[2]); f[3].forEach(function (x, i) { E.pane(k, x - 1.35, x + 1.35, 0.6, 4.3, 0.08, 'storeW'); E.awning(k, x, 2.9, 3.4, 1.1, 'clothR'); }); if (!q) { E.doors(k, -4.2, 2.6, 3.4, 'door', 0.1); E.canopy(k, -4.2, 3.4, 1.6, 4.2, 'brass', { t: 0.3 }); } else k.balustrade(-7, 7, 0.3, 5.9, 0.9, 'limeP'); [-6, 6].forEach(function (x) { E.flag(k, q ? x : x + 2, 13, 0.4, 4.6, ['clothR', 'clothY', 'clothR']); }); });
+    detail: [function (k) {
+      [['n', 612, -554.2, [-21, -16.8, -12.6, -8.4, 0, 4.2, 8.4, 11.6]], ['w', 598.5, -546.4, [-5.2, 0, 5.2]]].forEach(function (f, q) { E.front(k, f[0], f[1], f[2]); f[3].forEach(function (x, i) { E.pane(k, x - 1.35, x + 1.35, 0.6, 4.3, 0.08, 'storeW'); E.awning(k, x, 2.9, 3.4, 1.1, 'clothR'); }); if (!q) { E.doors(k, -4.2, 2.6, 3.4, 'door', 0.1); E.canopy(k, -4.2, 3.4, 1.6, 4.2, 'brass', { t: 0.3 }); } [-6, 6].forEach(function (x) { E.flag(k, q ? x : x + 2, 13, 0.4, 4.6, ['clothR', 'clothR', 'clothR']); }); });
       E.clockpost(k, 0, 0, 0, 'brass', 0.01);
-    }
+    }, function (k) {
+      // [side, x, z, from, to, how many windows across]
+      var V = RP.Villages; [['n', 610, -554.2, -4.3, 10.3, 4, 1], ['n', 610, -554.2, -27.3, -6.7, 6, 0], ['w', 598.5, -546.4, -6.6, 6.6, 4, 0]].forEach(function (f) {
+        E.front(k, f[0], f[1], f[2]); every(f[3], f[4], f[5], function (x, i) {
+          var mid = f[6] && i < 3, y = 6.3, w = 1.5; if (mid) x += 0; [-1, 1].forEach(function (s) { k.lathe(x + s * 1.02, 0.24, [[0.17, y - 0.1], [0.13, y + 0.1], [0.12, y + 2.9], [0.19, y + 3.1]], 7, 'limeP'); }); V.slab(k, x - 1.3, x + 1.3, y - 0.85, y - 0.72, 0.4, 'limeP', { under: true }); for (var b = -3; b < 4; b++) k.lathe(x + b * 0.33, 0.3, [[0.05, y - 0.72], [0.09, y - 0.5], [0.04, y - 0.2]], 5, 'limeP'); V.slab(k, x - 1.3, x + 1.3, y - 0.2, y - 0.08, 0.42, 'limeP', { under: true }); hood(k, x, y + 3.1, w + 0.5, 'limeP', 0.46);
+          [11.3, 16.3].forEach(function (y, j) { jambs(k, x, y, y + 3.1, w, 'limeP'); V.slab(k, x - 1.1, x + 1.1, y - 0.22, y, 0.28, 'limeP', { under: true }); if (!j) hood(k, x, y + 3.05, w, 'limeP', 0.36); else { V.slab(k, x - 1, x + 1, y + 3.1, y + 3.35, 0.16, 'limeP', { under: true }); k.box(x, 0.13, 0.34, 0.26, y + 2.9, y + 3.45, 'limeP', { plain: true }); } });
+          E.pane(k, x - 0.62, x + 0.62, 20.75, 21.9, 0.03, 'blackstone'); V.slab(k, x - 0.82, x + 0.82, 20.5, 20.75, 0.12, 'limeP'); jambs(k, x, 20.75, 21.95, 1.24, 'limeP'); V.slab(k, x - 0.03, x + 0.03, 20.75, 21.9, 0.06, 'limeP', { top: false }); [-1, 1].forEach(function (s) { V.disc(k, x + s * 1.38, 21.3, 0.3, 0.12, 'limeP', 8); });
+        }); farRail(k, f[3] - 1, f[4] + 1, 0.75, 23.6, 0.9, 'limeP');
+      });
+      // the carved balcony on its brackets
+      E.front(k, 'n', 610, -554.2); V.slab(k, -5.2, 7.55, 10.55, 10.85, 1.25, 'limeP', { under: true }); k.balustrade(-5.1, 7.45, 1.1, 10.85, 0.9, 'limeP'); for (var i = -1.5; i < 2; i++) [-0.28, 0.28].forEach(function (d) { k.box(1.17 + i * 3.65 + d, 0.5, 0.24, 1, 9.6, 10.55, 'limeP', { plain: true, under: true }); }); E.front(k, 'w', 598.5, -546.4); k.balustrade(-7, 7, 0.3, 5.6, 0.75, 'limeP');
+    }]
   });
 
   // ------------------------------------------------------------------ the Villard Houses (1884) round their court, and the hotel's dark tower (1980)

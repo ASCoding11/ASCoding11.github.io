@@ -88,20 +88,20 @@
   // ------------------------------------------------------------------ paint
   // iA: its middle (or, standing up, the middle of its foot), yaw · iB: width, length, type, colour · iC: wear 0 to 1, p (see below), standing up 1, seed
   Y.PAINT = { line: 0, dash: 1, ring: 2, hoops: 3, oil: 4, hatch: 5, pic: 6, tyres: 7, patch: 8, cracks: 9, tennis: 10, handball: 11, field: 12, under: 13, grime: 14, arc: 15, lanes: 16, dirt: 17, gravel: 18, slab: 19, bays: 20 };
-  var SHEET = { pics: [], rect: [], N: 2048 };
-  // Y.pic('bastion', w, h, fn(ctx, w, h)): a picture of w by h points on the sheet (2048 across; on Low half of that). Before init
+  var SHEET = { pics: [], rect: [], N: 2048, H: 2560 };
+  // Y.pic('bastion', w, h, fn(ctx, w, h)): a picture of w by h points on the sheet (2048 across, 2560 down; on Low half of that). Before init
   Y.pic = function (name, w, h, fn) { SHEET.pics.push({ name: name, w: w, h: h, fn: fn }); };
   Y.picId = {}; Y.picShape = {};
   function sheet() {
-    var N = SHEET.N, k = RP.R.qname === 'low' ? 0.5 : 1, cv = document.createElement('canvas'), c, sky = new Array(N / 8).fill(0), used = 0; cv.width = cv.height = N * k; c = cv.getContext('2d'); c.scale(k, k);
+    var N = SHEET.N, H = SHEET.H, k = RP.R.qname === 'low' ? 0.5 : 1, cv = document.createElement('canvas'), c, sky = new Array(N / 8).fill(0), used = 0; cv.width = N * k; cv.height = H * k; c = cv.getContext('2d'); c.scale(k, k);
     SHEET.pics.sort(function (a, b) { return b.h - a.h; }).forEach(function (p, i) {
       // (each goes to the lowest place wide enough for it; eight points of air between two)
       var w = Math.ceil((p.w + 8) / 8), x = 0, y = 1e9; for (var i0 = 0; i0 + w <= sky.length; i0++) { var top = 0; for (var j = 0; j < w; j++) top = Math.max(top, sky[i0 + j]); if (top < y) { y = top; x = i0; } }
-      if (y + p.h + 8 > N) { console.warn('yard sheet full at', p.name); return; } for (j = 0; j < w; j++) sky[x + j] = y + p.h + 8; used = Math.max(used, y + p.h + 8); x = x * 8 + 4; y += 4;
-      c.save(); c.translate(x, y); c.beginPath(); c.rect(0, 0, p.w, p.h); c.clip(); p.fn(c, p.w, p.h); c.restore(); Y.picId[p.name] = i; Y.picShape[p.name] = p.w / p.h; SHEET.rect[i] = new T.Vector4(x / N, 1 - (y + p.h) / N, p.w / N, p.h / N);
+      if (y + p.h + 8 > H) { console.warn('yard sheet full at', p.name); return; } for (j = 0; j < w; j++) sky[x + j] = y + p.h + 8; used = Math.max(used, y + p.h + 8); x = x * 8 + 4; y += 4;
+      c.save(); c.translate(x, y); c.beginPath(); c.rect(0, 0, p.w, p.h); c.clip(); p.fn(c, p.w, p.h); c.restore(); Y.picId[p.name] = i; Y.picShape[p.name] = p.w / p.h; SHEET.rect[i] = new T.Vector4(x / N, 1 - (y + p.h) / H, p.w / N, p.h / H);
     });
     while (SHEET.rect.length < 96) SHEET.rect.push(new T.Vector4()); for (var i = 0; i < 96; i++) if (!SHEET.rect[i]) SHEET.rect[i] = new T.Vector4();
-    var t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = Math.min(8, RP.R.aniso || 1); Y.sheetUsed = used / N; return t;
+    var t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = Math.min(8, RP.R.aniso || 1); Y.sheetUsed = used / H; return t;
   }
   function paintMat() {
     var SL = RP.Scans.L;
