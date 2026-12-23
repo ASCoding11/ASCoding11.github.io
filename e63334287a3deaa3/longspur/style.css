@@ -1,0 +1,19 @@
+/* Longspur. A full-bleed 3D view; hud.js builds the HUD and the menus inside #hud and #screens. The style brief is at
+   the top of js/core.js: letterpress plates on bone paper, brass for the one thing to press, Rye for poster heads. */
+:root{--paper:#efe6d2;--paper2:#d9ccb0;--ink:#1d1712;--ink2:#3a2e23;--brass:#e0a83a;--brass2:#f4cf7a;--red:#c2412d;--red2:#e4705a;--wood:#6b5240;--dust:#c9a878;--night:#101724;
+  --head:'Rye','Zilla Slab',Georgia,serif;--body:'Zilla Slab',Georgia,'Times New Roman',serif;
+  --sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--paper)}
+body{font-family:var(--body);font-size:16px;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;overflow:hidden}
+#view{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+#hud,#screens,#touch{position:absolute;inset:0;pointer-events:none}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);pointer-events:auto;transition:opacity .6s ease-out;z-index:50}
+#loading.out{opacity:0;pointer-events:none}
+.ld{text-align:center;width:min(78vw,420px)}
+.ld h1{font:400 clamp(40px,9vw,72px)/1 var(--head);margin:0 0 14px;letter-spacing:.02em;color:var(--paper)}
+.ld p{margin:0 0 18px;font-size:17px;color:var(--dust)}
+.ldbar{height:6px;border:1px solid var(--dust);padding:1px}
+.ldbar i{display:block;height:100%;width:0;background:var(--brass);transition:width .25s ease-out}

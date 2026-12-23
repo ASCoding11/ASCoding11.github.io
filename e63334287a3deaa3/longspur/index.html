@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While LS_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'longspur:preview' = '1', set by the "Longspur (preview)" button on the
+   admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it to
+   false to open the game to everyone (then also give it a card, a phone row and the rest: see CLAUDE.md). This is
+   page-only gating, like the site's other hidden features: anyone who reads the source can set the flag. */
+window.LS_PREVIEW = true;
+(function () {
+  if (!window.LS_PREVIEW) return;
+  var ok = false;
+  try { ok = sessionStorage.getItem('longspur:preview') === '1' || localStorage.getItem('longspur:preview') === '1'; } catch (e) {}
+  if (ok) { try { sessionStorage.setItem('longspur:preview', '1'); } catch (e) {} return; }
+  window.LS_LOCKED = true;
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
+<script src="es.js"></script> <!-- Longspur's Spanish words -->
+<title>Longspur</title>
+<meta name="description" content="An open-world Western: ride out from the town of Longspur across mesa, prairie and pine hills.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1d1712">
+<script>if (!window.LS_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Zilla+Slab:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css">');</script>
+</head>
+<body>
+<div id="app" data-noi18n>
+  <canvas id="view" tabindex="0"></canvas>
+  <div id="hud"></div>
+  <div id="touch"></div>
+  <div id="screens"></div>
+</div>
+<div id="locked" style="display:none;position:fixed;inset:0;z-index:99;background:#1d1712;color:#efe6d2;font:17px/1.5 Georgia,serif;align-items:center;justify-content:center;text-align:center;padding:24px">
+  <div><p style="font-size:26px;font-weight:700;margin:0 0 10px">Not available yet</p><p style="margin:0 0 18px;opacity:.75">This game is still being made.</p><a href="/e63334287a3deaa3/" style="color:#e0a83a">Back to the Back Room</a></div>
+</div>
+<script>
+if (window.LS_LOCKED) { document.getElementById('app').remove(); document.getElementById('locked').style.display = 'flex'; }
+else {
+  /* Load order matters: core and the land first, then the picture, then each system, then main.js, which boots.
+     ?only=terrain,flora keeps just those systems (land, render, sky, show and main always run), so one can be tested
+     alone: every system copes with the others missing. */
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', 'js/core.js', 'js/land.js', 'js/gfx.js', 'js/sky.js', 'js/terrain.js', 'js/flora.js', 'js/trees.js', 'js/main.js'];
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
+}
+</script>
+</body>
+</html>
