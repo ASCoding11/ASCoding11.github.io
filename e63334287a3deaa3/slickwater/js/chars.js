@@ -75,12 +75,16 @@
     // the Bastion's guards; City Patrol; robbers
     sentry: { own: 1, late: true }, sentry2: { own: 1, fem: true, late: true }, enforcer: { own: 1, late: true }, marksman: { own: 1, late: true }, elite: { own: 1, shades: 1, late: true },
     patrol1: { own: 1, late: true, wear: { hat: 'patrol' } }, patrol2: { own: 1, late: true }, patrolf: { own: 1, fem: true, late: true, wear: { hat: 'patrol' } }, rob1: { own: 1, late: true }, rob2: { own: 1, fem: true, late: true },
+    // people at work (tools/people/who.py, JOBS): doormen stand at their doors (js/idlers.js), the others are now and then among the passers-by
+    door1: { own: 1, late: true, job: 1, wear: { hat: 'door' } }, door2: { own: 1, late: true, job: 1, wear: { hat: 'door' } },
+    scrubsm: { own: 1, late: true, civ: true, ny: 1, job: 1, tints: [null] }, scrubsf: { own: 1, fem: true, late: true, civ: true, ny: 1, job: 1, tints: [null] }, medicm: { own: 1, late: true, civ: true, ny: 1, job: 1, tints: [null] }, medicf: { own: 1, fem: true, late: true, civ: true, ny: 1, job: 1, tints: [null] },
+    build1: { own: 1, late: true, civ: true, ny: 1, job: 1, tints: [null], wear: { hat: 'hard' } }, build2: { own: 1, late: true, civ: true, ny: 1, job: 1, tints: [null], wear: { hat: 'hard', color: '#e2b32c' } }, parks1: { own: 1, late: true, civ: true, ny: 1, job: 1, tints: [null], wear: { hat: 'cap', color: '#24402a' } },
     // other clothes for Mara and Jonah (js/wear.js): fetched when they are first put on
     mara_suit: { own: 1, fem: true, ask: 1 }, mara_guard: { own: 1, fem: true, ask: 1 }, mara_works: { own: 1, fem: true, ask: 1 }, jonah_suit: { own: 1, ask: 1 }, jonah_guard: { own: 1, ask: 1 }, jonah_works: { own: 1, ask: 1 }
   };
   var KINDS = {
     mara: ['mara'], jonah: ['jonah'], odell: ['odell'], nell: ['nell'], dov: ['dov'], fenn: ['fenn'], hale: ['hale'], marlow: ['marlow'],
-    agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'], patrol: ['patrol1', 'patrol2', 'patrolf'], robber: ['rob1', 'rob2'],
+    agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'], patrol: ['patrol1', 'patrol2', 'patrolf'], robber: ['rob1', 'rob2'], doorman: ['door1', 'door2'], nurse: ['scrubsm', 'scrubsf'], medic: ['medicm', 'medicf'], builder: ['build1', 'build2'], gardener: ['parks1'],
     guest: [], party: [], waiter: []                                         // New Yorkers: filled below, and as they arrive
   };
   // New Yorkers (tools/people/who.py, NY): 25 men and 19 women. Four small ones come with the game; the rest arrive while it runs, a different
@@ -143,7 +147,7 @@
     function put(n, rank) { P.push(RP.sys.later('people:' + n, function () { return C.fetch(n).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }); }, rank)); }
     P.push(RP.sys.later('moves', function () { return A.more(OWN + 'moves', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }); }, 4));
     ny.forEach(function (n, i) { put(n, i < 6 ? 5 : 20); });
-    all.forEach(function (n) { if (!BODIES[n].ny) put(n, n === 'mara' || n === 'jonah' ? 4 : /^patrol/.test(n) ? 40 : /^rob/.test(n) ? 45 : RP.Talk && RP.Talk.NAMES && RP.Talk.NAMES[n] || 'odell nell dov fenn hale marlow'.indexOf(n) >= 0 ? 30 : 60); });
+    all.forEach(function (n) { if (!BODIES[n].ny) put(n, n === 'mara' || n === 'jonah' ? 4 : /^patrol/.test(n) ? 40 : /^door/.test(n) ? 42 : /^rob/.test(n) ? 45 : RP.Talk && RP.Talk.NAMES && RP.Talk.NAMES[n] || 'odell nell dov fenn hale marlow'.indexOf(n) >= 0 ? 30 : 60); });
     C._late = Promise.all(P);
   }
   C.loadLate = function () { return C.load().then(function () { return C._late; }); };

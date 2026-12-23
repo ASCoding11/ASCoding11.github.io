@@ -75,7 +75,8 @@
       }
       out.i.push(y);
     }
-    if (hair) shell(out, hair, fix[R.names.indexOf('Head')], R.names.indexOf('Head'), lod);
+    var hat = RP.Chars.hatOf ? RP.Chars.hatOf(name) : null, hd = R.names.indexOf('Head'); if (hat) shell(out, hat, fix[hd].clone().multiply(new T.Matrix4().makeTranslation(hat.at.x, hat.at.y, hat.at.z)), hd, lod);
+    else if (hair) shell(out, hair, fix[R.names.indexOf('Head')], R.names.indexOf('Head'), lod);
     var o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(new Float32Array(out.p), 3)); o.setAttribute('normal', new T.BufferAttribute(new Float32Array(out.n), 3)); o.setAttribute('uv', new T.BufferAttribute(new Float32Array(out.u), 2));
     o.setAttribute('aB', new T.BufferAttribute(new Uint8Array(out.b), 4)); o.setIndex(new T.BufferAttribute(new Uint32Array(out.i), 1)); o.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.3); return o;
   }
@@ -123,7 +124,7 @@
     m.customProgramCacheKey = function () { return key; }; return m;
   }
   function build() {
-    var B = RP.Chars.BODIES, kinds = Object.keys(B).filter(function (n) { return B[n].ny || /^patrol/.test(n); }), low = !RP.R.q.shadow, nb = Math.min(kinds.length, 64), i;
+    var B = RP.Chars.BODIES, kinds = Object.keys(B).filter(function (n) { return B[n].ny || B[n].job || /^patrol/.test(n); }), low = !RP.R.q.shadow, nb = Math.min(kinds.length, 64), i;
     ['m', 'f'].forEach(function (s) { for (var a in ACTS) { ROW[s + a] = rows; rows += ACTS[a] + 1; } });
     bones = new T.DataTexture(new Float32Array(NB * 3 * rows * 4), NB * 3, rows, T.RGBAFormat, T.FloatType); bones.needsUpdate = true;
     info = new T.DataTexture(new Float32Array(C.MAX * 2 * 4), C.MAX, 2, T.RGBAFormat, T.FloatType); info.needsUpdate = true;
@@ -144,7 +145,7 @@
     var R = REF[sex], ac = null; R.todo.some(function (t) { return t === 'walk' || t === 'run' || t === 'stand' || RP.Motion.has(sex, t) ? (ac = t) : false; }); if (ac) { record(sex, R.body, ac, ROW[sex + ac]); R.todo.splice(R.todo.indexOf(ac), 1); R.done[ac] = true; bones.needsUpdate = true; return true; }
     var g1 = shape(name, 1, tpl, R), g2 = shape(name, 2, tpl, R), gs = [g1, g2, simple(g2)], id = gs.map(function (g) { return mesh.addGeometry(g); });
     tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map.image; }); cx.clearRect(0, 0, W, W); cx.drawImage(col, 0, 0, W, W);
-    var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); if (hx) { cx.fillStyle = hx; cx.fillRect(W - 4, W - 4, 4, 4); }
+    var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); var ht = RP.Chars.hatOf && RP.Chars.hatOf(name); if (ht) hx = ht.color; if (hx) { cx.fillStyle = hx; cx.fillRect(W - 4, W - 4, 4, 4); }
     atlas.image.data.set(cx.getImageData(0, 0, W, W).data, made * W * W * 4); if (atlas.addLayerUpdate) atlas.addLayerUpdate(made); atlas.needsUpdate = true;
     SHAPE[name] = { id: id, tris: gs.map(function (g) { return g.index.count / 3; }), layer: made++, sex: sex, h: tpl.userData.h / R.h }; return true;
   }
@@ -153,7 +154,8 @@
   function pick(kind, x, z) {
     var L = (RP.Chars.KINDS[kind || 'guest'] || []).filter(function (n) { return SHAPE[n]; }), best = null, b = 1e9; if (!L.length) return null;
     // the body used least, and least near here: nobody meets their own double
-    L.forEach(function (n) { var s = Math.random() * 0.5 + (count[n] || 0) * 2; C.list.forEach(function (h) { if (h.body === n) { var d = Math.hypot(h.pos.x - x, h.pos.z - z); if (d < 70) s += (70 - d) / 7; } }); if (s < b) { b = s; best = n; } }); return best;
+    L.forEach(function (n) { var s = Math.random() * 0.5 + (count[n] || 0) * (RP.Chars.BODIES[n].job ? 9 : 2) + (RP.Chars.BODIES[n].job && kind !== 'doorman' ? 1 : 0);      // (one at work for four others)
+      C.list.forEach(function (h) { if (h.body === n) { var d = Math.hypot(h.pos.x - x, h.pos.z - z); if (d < 70) s += (70 - d) / 7; } }); if (s < b) { b = s; best = n; } }); return best;
   }
   // who has what in their hands: a coffee, shopping, a case with a suit
   function shops(o) { return o.x > -60 && o.x < 640 && o.z > 3720 && o.z < 4560 || o.x > 380 && o.x < 640 && o.z > -900 && o.z < 200; }     // (SoHo and Fifth Avenue)
@@ -196,7 +198,7 @@
   C.update = function (dt) {
     if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0, nb = 0, nt = 0, np = 0;
     // one new body at a time: it takes a few milliseconds
-    if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
+    if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf', 'door1', 'door2']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
     for (i = 0; i < C.list.length; i++) { h = C.list[i]; h.d = Math.hypot(h.pos.x - cam.x, h.pos.y + 1 - cam.y, h.pos.z - cam.z); }
     C.list.sort(function (a, b) { return a.d - b.d; });
     for (i = 0; i < C.list.length; i++) {

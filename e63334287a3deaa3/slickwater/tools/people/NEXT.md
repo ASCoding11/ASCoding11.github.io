@@ -44,6 +44,14 @@ takes pictures. Not good yet:
   far away the arms of whoever pushes still swing. In the rain nobody covers up.
 - Still missing: ball players, the drummer. All bodies here are adults, so there are no children.
 
+## Faces, hair and kinds
+
+- Under a street lamp skin still goes orange, and grey hair from 1.5 m is a little leafy (Odell). Nell has a dark smudge before the ear, Marlow a notch in the
+  hairline. The neck is a little darker than the face. New faces: look at every side view first, a coloured light in one of them stays on the nose.
+- Kinds still missing: riders with a box on their back, somebody walking five dogs, street cleaners, cooks on a break, people dressed for the cold, students with
+  backpacks, Hasidic and Muslim New Yorkers in their own dress (with care, not as a costume), wheelchairs and canes. All are adults of one or two builds.
+- `people-check`: "a walker from the crowd handed to the AI" failed in 2 of about 17 runs, cause unknown; it now prints who was near.
+
 ## Speed
 
 - `tests/crowd-check.js`, everybody and their dogs. Times Square in the rush: 30k triangles for about 68 people on Low, 228k to 246k

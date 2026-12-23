@@ -4,7 +4,7 @@
  * Each is somebody of the crowd (js/crowd.js), so they cost what a passer-by costs. When something happens near them they get up and are one
  * of the people on the sidewalk (js/peds.js), who know how to run, duck, fall and complain.
  *
- *   RP.Idlers.list                 { key, kind: 'bench' (in the street) | 'cafe' | 'stoop' | 'bus' | 'chess' | 'wall' | 'window' | 'photo', h: who (RP.Crowd), x, y, z, yaw }
+ *   RP.Idlers.list                 { key, kind: 'bench' (in the street) | 'cafe' | 'stoop' | 'bus' | 'chess' | 'wall' | 'window' | 'photo' | 'door' (a doorman), h: who (RP.Crowd), x, y, z, yaw }
  *   RP.Idlers.rouse(i, from, k)    this one gets up and is a passer-by from now on (gives it back: RP.Peds' m), frightened if k > 0
  *   RP.Idlers.near(x, z, r)        how many there are round a place · RP.Idlers.seen { chess, bus }: true while some are drawn (sound)
  *   RP.Idlers.off = true           nobody new sits down (a mission that wants the street to itself)
@@ -21,10 +21,10 @@
 
   // ------------------------------------------------------------------ where, and how likely by day, at night, in the rain
   //            by day, late (after 21), night (after 1), rain
-  var ODDS = { bench: [0.42, 0.2, 0.03, 0.03], stoop: [0.3, 0.26, 0.02, 0.02], bus: [0.8, 0.4, 0.08, 0.9], chess: [0.75, 0.08, 0, 0], wall: [0.7, 0.6, 0.08, 0.15], window: [0.6, 0.25, 0, 0.1], photo: [0.6, 0.15, 0, 0], cafe: [0.55, 0.45, 0.02, 0] };
-  var SHARE = { bench: 0.45, stoop: 0.4, bus: 0.4, chess: 0.5, wall: 0.2, window: 0.2, photo: 0.16, cafe: 0.4 };
+  var ODDS = { bench: [0.42, 0.2, 0.03, 0.03], stoop: [0.3, 0.26, 0.02, 0.02], bus: [0.8, 0.4, 0.08, 0.9], chess: [0.75, 0.08, 0, 0], wall: [0.7, 0.6, 0.08, 0.15], window: [0.6, 0.25, 0, 0.1], photo: [0.6, 0.15, 0, 0], cafe: [0.55, 0.45, 0.02, 0], door: [0.95, 0.95, 0.35, 0.9] };
+  var SHARE = { bench: 0.45, stoop: 0.4, bus: 0.4, chess: 0.5, wall: 0.2, window: 0.2, photo: 0.16, cafe: 0.4, door: 0.2 };
   function odds(kind) { var h = hour(), o = ODDS[kind], a = h >= 1 && h < 6 ? o[2] : h >= 21 || h < 1 ? o[1] : h < 8 ? (o[0] + o[2]) / 2 : o[0]; return M.lerp(a, Math.min(a, o[3]) + (kind === 'bus' ? 0.1 : 0), Math.min(1, wet() * 4)); }
-  var KIND = { bench: 'bench', ybench: 'bench', bistro0: 'cafe', bistro1: 'cafe', bistro2: 'cafe', bistro3: 'cafe', stoop0: 'stoop', stoop1: 'stoop', shelter: 'bus', pkchess: 'chess' }, IDS = null;
+  var KIND = { bench: 'bench', ybench: 'bench', bistro0: 'cafe', bistro1: 'cafe', bistro2: 'cafe', bistro3: 'cafe', stoop0: 'stoop', stoop1: 'stoop', shelter: 'bus', pkchess: 'chess', canopy: 'door' }, IDS = null;
   // one place for one person, given in the thing's own frame: x to its side, z out of its front; turn: added to its yaw
   function put(S, a, j, kind, n, x, y, z, turn, act, p) {
     var s = a[j + 4], c = Math.cos(a[j + 3]), q = Math.sin(a[j + 3]), X0 = a[j], Z0 = a[j + 2]; x *= s; z *= s;
@@ -36,6 +36,7 @@
     P.near(x, z, r, function (s, i) {
       var a = s.a, j = i * N, n = IDS[a[j + 7]], kind = KIND[n], h, m; if (!kind) return; h = hash(a[j], a[j + 2], 0);
       if (kind === 'bench') { for (m = 0; m < 3; m++) put(S, a, j, kind, m, (m - 1) * 0.68, 0, 0.47, 0, 'sit', m === 1 ? h < 0.35 ? 1 : 0 : h < 0.35 ? 0 : 0.8); }
+      else if (kind === 'door') put(S, a, j, kind, 0, h < 0.5 ? -0.9 : 0.9, 0, 0.75, (h - 0.5) * 0.7, 'stand');
       else if (kind === 'stoop') {   // on the third step, a little to one side so that others get by; a friend on the other side
         var o = RP.Fronts && RP.Fronts.STOOP[n] || { rise: n === 'stoop0' ? 1.55 : 0.95, n: n === 'stoop0' ? 8 : 5, tread: 0.28, land: 0.65 }, up = o.rise / o.n * a[j + 5], edge = o.land + (o.n - 3) * o.tread; put(S, a, j, kind, 0, h < 0.5 ? 0.42 : -0.42, up * 3 - 0.43, edge + 0.33, h < 0.5 ? -0.3 : 0.3, 'sit'); put(S, a, j, kind, 1, h < 0.5 ? -0.4 : 0.4, up * 3 - 0.43, edge + 0.33, h < 0.5 ? 0.3 : -0.3, 'sit', 0.55); put(S, a, j, kind, 2, h < 0.5 ? -0.25 : 0.25, 0, edge + 1.75, Math.PI, 'stand', 0.3); for (m = 1; m < 4; m++) S[S.length - m].r = h;
       } else if (kind === 'bus') {
@@ -77,7 +78,7 @@
   function far(s) { return Math.hypot(s.x - G.focus.x, s.z - G.focus.z); }
   function sees(s) { return RP.Traffic && RP.Traffic.sees ? RP.Traffic.sees(s.x, s.y + 1.2, s.z) : true; }
   function add(s) {
-    var C = RP.Crowd, h = C.add({ x: s.x, y: s.y, z: s.z, yaw: s.yaw, act: s.act, speed: 0, kind: 'guest', carry: s.act === 'text' || s.act === 'phone' || s.kind === 'chess' || s.kind === 'wall' || s.kind === 'photo' || s.kind === 'cafe' ? null : s.bag ? 'bag' : s.kind === 'stoop' ? (s.r < 0.12 ? 'coffee' : null) : undefined }); if (!h) return false;
+    var C = RP.Crowd, h = C.add({ x: s.x, y: s.y, z: s.z, yaw: s.yaw, act: s.act, speed: 0, kind: s.kind === 'door' ? 'doorman' : 'guest', brolly: s.kind === 'door' ? true : undefined, carry: s.kind === 'door' ? null : s.act === 'text' || s.act === 'phone' || s.kind === 'chess' || s.kind === 'wall' || s.kind === 'photo' || s.kind === 'cafe' ? null : s.bag ? 'bag' : s.kind === 'stoop' ? (s.r < 0.12 ? 'coffee' : null) : undefined }); if (!h) return false;
     var i = { key: s.key, kind: s.kind, x: s.x, y: s.y, z: s.z, yaw: s.yaw, h: h, e: null, sit: s.sit, s: s }; taken[s.key] = i; L.push(i);
     h.onNear = function (q, a) { ent(i, a); }; h.onFar = function () { unent(i); }; return true;
   }
