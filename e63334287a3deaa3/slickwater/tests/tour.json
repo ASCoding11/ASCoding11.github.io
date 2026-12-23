@@ -549,5 +549,8 @@
 {"area": "midtown east", "name": "Madison and 44th, brick under stone arches", "at": [746, 1.7, 84, 305, 30]},
 {"area": "midtown east", "name": "Madison and 52nd, brick with stone belts", "at": [745, 1.7, -560, 300, 30]},
 {"area": "midtown east", "name": "Park at 47th, the stone block", "at": [920, 1.7, -85, 300, 28]},
+{"area": "lower east side", "name": "Rutgers Street, St Teresa", "at": [2078, 26, 4478, -128, -4]},
+{"area": "lower east side", "name": "Stanton Street synagogue", "at": [2156, 1.7, 3613, -5, 14]},
+{"area": "lower east side", "name": "Hester and Elizabeth, the Italian School", "at": [1386, 1.7, 4350, 215, 28]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
