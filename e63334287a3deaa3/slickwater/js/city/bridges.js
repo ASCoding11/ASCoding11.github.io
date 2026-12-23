@@ -44,13 +44,15 @@
   function beam(k, a, b, r, s) { k.tube([a, b], r, 4, s, { turn: PI / 4 }); }
 
   // the road itself: surface, edges, fascia and underside (always there); paint and lamps when you are near
-  function joined(W, q, off) { var p = W.p(q, off); return B.list.some(function (V) { if (V === W) return false; var n = 6, i, a, b, c; for (i = 0; i <= n; i++) { a = i / n * 12; for (c = 0; c < 2; c++) { b = V.at(c ? V.len - a : a); if (Math.abs(b.y - q.y) < 0.6 && q.y > 1 && Math.abs((p[0] - b.x) * b.tz - (p[2] - b.z) * b.tx) < V.hw - 0.2 && Math.abs((p[0] - b.x) * b.tx + (p[2] - b.z) * b.tz) < 2.2) return true; } } return false; }); }
+  // is this point of a deck's edge inside another deck at the same height? (the ramps round Grand Central part and meet)
+  function joined(W, q, off) { var p = W.p(q, off); return q.y > 1 && B.list.some(function (V) { if (V === W || V.d.style !== W.d.style) return false; for (var a = 0; a <= V.len; a += 2) { var b = V.at(a); if (Math.abs(b.y - q.y) < 0.8 && Math.abs((p[0] - b.x) * b.tz - (p[2] - b.z) * b.tx) < V.hw - 0.2 && Math.abs((p[0] - b.x) * b.tx + (p[2] - b.z) * b.tz) < 1.6) return true; } return false; }); }
   function road(k, W, o) {
     var h = W.hw, A = W.run(0, W.len, 9), w = o.wall || 0.85; k.sweep(A, [[-h, 0], [h, 0]], 'road'); k.sweep(A, [[h, 0], [h, -o.deep], [-h, -o.deep], [-h, 0]], o.edge); if (o.under) k.sweep(A, [[h - 1.2, -o.deep - 0.02], [-h + 1.2, -o.deep - 0.02]], o.under);
     // the parapets, left open where another deck joins
     [1, -1].forEach(function (m) {
       var R = [], s0 = 0, open = false, s, ends = W.len < 500 && W.d.style === 'park'; if (!ends) R.push([0, W.len]); else { for (s = 0; s <= W.len; s += 0.5) { var g = joined(W, W.at(s), m * (h - 0.15)); if (g && !open) { if (s - s0 > 0.6) R.push([s0, s]); open = true; } if (!g && open) { s0 = s; open = false; } } if (!open) R.push([s0, W.len]); }
-      R.forEach(function (r) { var P = [[m * h, 0], [m * h, w], [m * (h - 0.3), w], [m * (h - 0.32), 0]]; k.sweep(r[1] - r[0] > W.len - 0.1 ? A : W.run(r[0], r[1], 9), m > 0 ? P.reverse() : P, o.edge); });
+      R.forEach(function (r) { var P = [[m * h, 0], [m * h, w], [m * (h - 0.3), w], [m * (h - 0.32), 0]]; k.sweep(r[1] - r[0] > W.len - 0.1 ? A : W.run(r[0], r[1], 9), m > 0 ? P.reverse() : P, o.edge);
+        if (ends) for (var n = Math.max(1, Math.round((r[1] - r[0]) / 7)), i = 0; i < n; i++) { var a = W.at(r[0] + (r[1] - r[0]) * i / n), b = W.at(r[0] + (r[1] - r[0]) * (i + 1) / n), u = W.p(a, m * (h - 0.15)), v = W.p(b, m * (h - 0.15)); k.solids.push({ x: (u[0] + v[0]) / 2, z: (u[2] + v[2]) / 2, hx: 0.15, hz: Math.hypot(u[0] - v[0], u[2] - v[2]) / 2 + 0.05, y0: Math.min(a.y, b.y) - 0.4, y1: Math.max(a.y, b.y) + w, ramp: [a.y + w, b.y + w], yaw: Math.atan2(v[0] - u[0], v[2] - u[2]), mat: 'stone', kind: 'rail' }); } });
     });
   }
   function paint(k, W, s0, s1, o) {
@@ -95,7 +97,8 @@
       shell: function (k) {
         road(k, W, { deep: 1.7, edge: 'bbSteel', wall: 1.1 }); cables(k, W, H, back[0], back[1], off, 0.36, 'bbSteel', true); arcade(k, W, 60, back[0] - 6, 'bbStone', 15); arcade(k, W, back[1] + 6, W.len - 60, 'bbStone', 15);
         k.sweep(walk(w0, w1, 12), [[-2.3, 0], [2.3, 0], [2.3, -0.35], [-2.3, -0.35], [-2.3, 0]], 'planks'); var i, q;
-        for (i = 0; i < 124; i++) { var a = w0 + 5 + i * 10, b = Math.min(w1, a + 10), s0 = W.at(a), s1 = W.at(b), h0 = s0.y + wy(a), h1 = s1.y + wy(b); if (a >= w1) break; k.solids.push({ x: (s0.x + s1.x) / 2, z: (s0.z + s1.z) / 2, hx: 2.3, hz: (b - a) / 2 + 0.1, y0: Math.min(h0, h1) - 0.35, y1: Math.max(h0, h1), ramp: [h0, h1], yaw: s0.yaw, deck: true, mat: 'wood', kind: 'deck' }); }
+        for (i = 0; i < 126; i++) { var a = w0 + i * 10, b = Math.min(w1, a + 10), s0 = W.at(a), s1 = W.at(b), h0 = s0.y + wy(a), h1 = s1.y + wy(b); if (a >= w1) break; k.solids.push({ x: (s0.x + s1.x) / 2, z: (s0.z + s1.z) / 2, hx: 2.3, hz: (b - a) / 2 + 0.1, y0: Math.min(h0, h1) - 0.35, y1: Math.max(h0, h1), ramp: [h0, h1], yaw: s0.yaw, deck: true, mat: 'wood', kind: 'deck' });
+          if (T.every(function (t) { return Math.abs(t - (a + b) / 2) > 12.5; })) [-2.25, 2.25].forEach(function (o) { var u = W.p(s0, o), v = W.p(s1, o); k.solids.push({ x: (u[0] + v[0]) / 2, z: (u[2] + v[2]) / 2, hx: 0.08, hz: (b - a) / 2 + 0.1, y0: Math.min(h0, h1) - 0.35, y1: Math.max(h0, h1) + 1.1, ramp: [h0 + 1.1, h1 + 1.1], yaw: s0.yaw, mat: 'metal', see: true, kind: 'rail' }); }); }
         [back[0], back[1]].forEach(function (s) { q = W.at(s); k.at(q.x, q.z, q.yaw); k.box(0, 0, 29, 24, -0.2, q.y - 1.7, 'bbStone', { top: 'bbStoneP' }); k.at(); });
         T.forEach(function (s) {
           q = W.at(s); var y = q.y, f, wd = 21.2, dp = 7.6, r = y - 1.6; k.at(q.x, q.z, q.yaw); k.box(0, 0, 45, 19, -14, 1, 'bbStone', { top: 'bbStoneP' }); k.box(0, 0, 43.4, 16.8, 1, r, 'bbStone', { top: 'bbStoneP' }); k.cornice([-21.7, -8.4, 21.7, -8.4, 21.7, 8.4, -21.7, 8.4], r - 1.2, [[0, 0], [0.5, 0.3], [0.5, 1], [0, 1.2]], 'bbStoneP');
@@ -103,7 +106,9 @@
           var O = [0, 0, wd * 2, 0, wd * 2 - 0.8, hh, 0.8, hh]; k.face(-wd, dp, wd, dp, r, O, [hole(wd - 6.95), hole(wd + 6.95)], 'bbStone', { deep: dp * 2, noFoot: true }); k.face(wd, -dp, -wd, -dp, r, O, [hole(wd - 6.95), hole(wd + 6.95)], 'bbStone');
           [-1, 1].forEach(function (z) { [[-17, 3.2], [0, 1.9], [17, 3.2]].forEach(function (c) { k.box(c[0], z * (dp + 0.5), c[1] * 2 * 0.72, 1.0, r, TOP - 6.5, 'bbStone', { plain: true }); }); });
           var P = [-wd + 0.8, -dp, wd - 0.8, -dp, wd - 0.8, dp, -wd + 0.8, dp]; k.cornice(P, TOP - 6.6, [[0, 0], [1.1, 0.6], [1.2, 1.6], [0.2, 1.9], [0.2, 3], [1.5, 3.6], [1.8, 4.8], [1.2, 5.6], [1.2, 6.6], [-1, 6.6]], 'bbStoneP'); k.cap(L.grow(P, 1.2), TOP, 'bbStoneP'); k.flood = null; k.at(); flag(k, q.x, TOP, q.z, q.yaw);
-          [[-17, 4.75], [0, 1.65], [17, 4.75]].forEach(function (c) { solid(k, W, q, c[0], 0, c[1], 8.2, y - 2, TOP); }); solid(k, W, q, 0, 0, 21.2, 8, y + 34, TOP); solid(k, W, q, 0, 0, 7.4, 11.5, y + rise - 0.35, y + rise);
+          [[-17, 4.75], [0, 1.65], [17, 4.75]].forEach(function (c) { solid(k, W, q, c[0], 0, c[1], 8.2, y - 2, TOP); }); solid(k, W, q, 0, 0, 21.2, 8, y + 34, TOP); var e0 = W.at(s - 11.5).y + rise, e1 = W.at(s + 11.5).y + rise; k.solids.push({ x: q.x, z: q.z, hx: 7.4, hz: 11.5, y0: Math.min(e0, e1) - 0.35, y1: Math.max(e0, e1), ramp: [e0, e1], yaw: q.yaw, deck: true, mat: 'wood', kind: 'deck' });
+          [-1, 1].forEach(function (m) { var c = W.at(s + m * 11.4); [-1, 1].forEach(function (n) { k.solids.push({ x: c.x - c.tz * n * 4.85, z: c.z + c.tx * n * 4.85, hx: 2.55, hz: 0.08, y0: c.y + rise - 0.3, y1: c.y + rise + 1.1, yaw: c.yaw, mat: 'metal', see: true, kind: 'rail' }); solid(k, W, q, n * 7.35, m * 9.8, 0.08, 1.7, Math.min(e0, e1), Math.max(e0, e1) + 1.1);
+            [0.35, 0.7, 1.1].forEach(function (h) { beam(k, W.p(c, n * 2.3, rise + h), W.p(c, n * 7.4, rise + h), 0.045, 'bbSteel'); }); for (var i = 0; i < 4; i++) beam(k, W.p(c, n * (2.3 + i * 1.7), rise), W.p(c, n * (2.3 + i * 1.7), rise + 1.1), 0.05, 'bbSteel'); }); });
           var A = walk(s - 11.5, s + 11.5, 6); k.sweep(A, [[-7.4, 0.02], [7.4, 0.02], [7.4, -0.4], [-7.4, -0.4], [-7.4, 0.02]], 'planks');
         });
       }
@@ -224,6 +229,8 @@
   function build() {
     if (!RP.Roads || !RP.Roads.decks) return; var F = { brooklyn: brooklyn, manhattan: manhattan, williamsburg: williamsburg, queensboro: queensboro };
     RP.Roads.decks.forEach(function (d, i) { if (d.e == null) return; var W = new Way(d); if (!W.e || !W.e.Y) return; W.i = i; B.list.push(W); }); B.list.forEach(function (W) { (F[W.d.style] || viaduct)(W, W.i); });
+    // (collide.js rails run on through the places where the ramps meet: ours, with the gaps, stand there instead)
+    if (RP.Collide && RP.Collide.decks && RP.W) { var out = RP.Collide.decks.filter(function (b) { return b.kind === 'rail' && b.x > 800 && b.x < 980 && b.z > -110 && b.z < 410; }); RP.W.drop(out); RP.Collide.decks = RP.Collide.decks.filter(function (b) { return out.indexOf(b) < 0; }); }
     var P = B.list.filter(function (W) { return W.d.style === 'park' && W.len > 200; }); if (P.length === 2) parkTower(P[0].at(P[0].len / 2).x > 893 ? P[0] : P[1], P[0].at(P[0].len / 2).x > 893 ? P[1] : P[0]);
   }
   L.before = (L.before || []).concat(build);

@@ -303,14 +303,16 @@
       try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } o.tris = (k.X.length - n) / 3; o.on = true;
     });
     for (var key in G) { var g = G[key], m; if (!g.k.n) continue; m = mesh(g.k); m.name = 'landmarks ' + key; m.userData.seen = g.seen; L.shells.push(m); L.tris += g.k.X.length / 3; } L.shell = L.shells[0];
+    var Q = {}; L.cells = []; L.list.forEach(function (o) { (o.boxes || []).forEach(function (b) { var x = Math.floor(b.x / 128), z = Math.floor(b.z / 128), q = x + '_' + z; if (!Q[q]) L.cells.push(Q[q] = { x: x * 128 + 64, z: z * 128 + 64, b: [], in: null }); Q[q].b.push(b); }); });
   };
   var job = null;
   L.frame = function () {
     var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null;
     for (i = 0; i < L.shells.length; i++) { o = L.shells[i]; if (o.userData.seen < 1e8) { d = o.geometry.boundingSphere; o.visible = Math.hypot(d.center.x - f.x, d.center.z - f.z) - d.radius < o.userData.seen; } }
+    // what is solid, by squares of 128 m: in within 170 m, out beyond 260
+    if (RP.W && RP.W.boxes) for (i = 0; i < L.cells.length; i++) { o = L.cells[i]; d = Math.hypot(Math.max(0, Math.abs(o.x - f.x) - 64), Math.max(0, Math.abs(o.z - f.z) - 64)); if (d < 170 && !o.in) o.in = o.b.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); else if (d > 260 && o.in) { RP.W.drop(o.in); o.in = null; } }
     for (i = 0; i < L.list.length; i++) {
       o = L.list[i]; if (!o.on) continue; d = Math.hypot(o.x - f.x, o.z - f.z, Math.max(0, (f.y || 0) - (o.high || 60))); o.d = d;
-      if (o.boxes.length) { if (d < o.near + 60 && !o.in && RP.W && RP.W.boxes) { o.in = o.boxes.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); } else if (d > o.near + 160 && o.in) { RP.W.drop(o.in); o.in = null; } }
       if (d > o.near + 70 && o.mesh) { L.root.remove(o.mesh); o.mesh.geometry.dispose(); o.mesh = null; uNear.value[i] = 0; }
       if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
     }
