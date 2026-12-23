@@ -2574,5 +2574,60 @@
 185,
 10
 ]
+},
+{
+"area": "chelsea",
+"name": "The skate bowls and the carousel, Pier 62",
+"at": [
+-1262,
+10,
+1905,
+0,
+-15
+]
+},
+{
+"area": "chelsea",
+"name": "The old ships at Pier 66",
+"at": [
+-1460,
+16,
+1570,
+-10,
+-20
+]
+},
+{
+"area": "downtown",
+"name": "Pier 25: sand courts and mini golf",
+"at": [
+-140,
+26,
+4885,
+-5,
+-30
+]
+},
+{
+"area": "downtown",
+"name": "Pier 26, the tide deck",
+"at": [
+-300,
+9,
+4818,
+45,
+-20
+]
+},
+{
+"area": "downtown",
+"name": "The Elevated Acre",
+"at": [
+1262,
+12.2,
+6276,
+10,
+-4
+]
 }
 ]
