@@ -427,7 +427,7 @@
       if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
     }
     for (i = 0, e = far || L.now ? 99 : 2; i < thins.length && e; i++) if (thins[i].dirty) { compose(thins[i]); e--; }
-    if (!job && sq) job = { q: sq, k: new Kit(null, 0), n: 0 };
+    if (!job && sq && (!best || sd < 400)) job = { q: sq, k: new Kit(null, 0), n: 0 };   // (what you stand before comes before whole squares far away)
     if (!job && best) { job = { o: best, k: new Kit(best, best.i), n: 0, F: [].concat(best.detail) }; job.k.seed = 7 + best.j * 13; }
     if (job) { var t0 = performance.now(); do work(); while (job && (L.now || performance.now() - t0 < 1.5)); }
   };
