@@ -232,7 +232,7 @@
       const L = MO.level, P = MO.player; shells.length = 0; if (godByMe) { P.god = false; godByMe = false; }
       for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;
       ['Hale', 'Marsh'].forEach((n, i) => MO.squad.add(n, P.pos.x + 1.6 + i * 1.4, P.pos.z + 1.6));
-      scorch(false); st.blown = false; st.go = 0; st.failT = 0; st.cut = false; st.phase = 'set'; L.exit = { x: CS.foot.x, z: CS.foot.z };
+      scorch(false); st.blown = false; st.go = 0; st.failT = 0; st.cut = false; st.phase = st.up ? 'up' : 'set'; L.exit = { x: CS.foot.x, z: CS.foot.z };
       if (st.clockOn) st.clock = st.up ? 5 : Math.max(st.clock || 0, 90);      // back from a checkpoint with the fuse burning: a fair minimum
       setFloods(!!st.alarm); MO.hud.clock('');
     },
@@ -258,13 +258,17 @@
         if (st.clock <= 0) { const all = M.done >= 3; blast(M, st, all); if (!all) { st.failT = 1.6; }
           else { MO.hud.quiet(); M.say('Pvt. Hale', 'There she goes!', 3); st.phase = 'boom'; st.outT = 4.5; } } }
       // --- all three set and up on the coal stage: a checkpoint, and a moment to turn round and watch
-      if (M.done >= 3 && !st.up && !st.blown && P.alive && P.pos.y > CS.top - 0.3 && P.pos.x > CS.x0 - 1 && P.pos.z < CS.z1 + 1) { st.up = true; MO.hud.quiet(); st.clock = Math.min(st.clock, 5); M.checkpoint({ x: 57.6, y: CS.top, z: -40.4, yaw: Math.PI - 0.8 });
+      if (M.done >= 3 && !st.up && !st.blown && P.alive && P.pos.y > CS.top - 0.3 && P.pos.x > CS.x0 - 1 && P.pos.z < CS.z1 + 1) { st.up = true; st.phase = 'up'; MO.hud.quiet(); st.clock = Math.min(st.clock, 5); M.checkpoint({ x: 57.6, y: CS.top, z: -40.4, yaw: Math.PI - 0.8 });
         M.say(WHO, 'Heads down and look south. Any second now.', 3.5); }
       // --- the last wagon has gone: the lights are out, and the truck is at the other end of the yard
-      if (st.outT > 0) { st.outT -= dt; if (st.outT <= 0) { st.phase = 'out'; L.exit = { x: TRUCK.x + 3.9, z: TRUCK.z }; if (st.alarm) MO.hud.msg(MO.T('The floodlights are out')); toTheFire(M, st); M.objective(); MO.hud.quiet();
+      if (st.outT > 0) { st.outT -= dt; if (st.outT <= 0) { st.phase = 'out'; st.wait = 0; L.exit = { x: TRUCK.x + 3.9, z: TRUCK.z }; if (st.alarm) MO.hud.msg(MO.T('The floodlights are out')); toTheFire(M, st); M.objective(); MO.hud.quiet();
         M.say(WHO, 'They are all running to the fire, and it is dark. Stay low along the north wall and walk out past them. The truck is behind the engine shed.', 7); } }
       if (st.phase === 'out' && !st.seen && EN.alerted) { st.seen = true; EN.wave(3, 1, [{ x: -31, z: 27 }, { x: 27, z: 28 }]); MO.hud.wave(MO.T('Reinforcements')); M.say(WHO, 'They have seen you! More of them at the south wall. Get to that truck!', 4.5); }
       if (st.failT > 0) { st.failT -= dt; if (st.failT <= 0) M.fail('The fuse burned down before all three charges were set.'); }
+      // --- somebody who stays up there: a word after 40 s, and after 90 two of them are sent to look at the coal stage
+      if (st.phase === 'out' && !st.seen && P.alive && P.pos.y > CS.top - 1) { const w = st.wait || 0; st.wait = w + dt;
+        if (w < 40 && st.wait >= 40) M.say(WHO, 'We cannot stay up here. The truck will not wait all night.', 4);
+        if (w < 90 && st.wait >= 90) { EN.list.filter((q) => q.alive && !q.mg && q.state !== 'combat').sort((q, r) => Math.hypot(q.x - CS.foot.x, q.z - CS.foot.z) - Math.hypot(r.x - CS.foot.x, r.z - CS.foot.z)).slice(0, 2).forEach((q, i) => { q.state = 'alert'; q.path = null; q.aware = 0; q.seen.x = CS.foot.x - 1.5 - i; q.seen.z = CS.foot.z + (i ? 1.5 : -1.5); q.searchT = 60; }); M.say('Pvt. Hale', 'Two of them are coming this way.', 3.5); } }
       // --- the truck: reach it and it goes, the yard burning behind you
       if (st.phase === 'out' && P.alive && !st.go && Math.hypot(L.exit.x - P.pos.x, L.exit.z - P.pos.z) < 2.8) {
         st.go = 6.2; if (!P.god) { P.god = true; godByMe = true; } MO.hud.clock(''); M.say(DRV, 'In! Get in, go!', 2.5); }

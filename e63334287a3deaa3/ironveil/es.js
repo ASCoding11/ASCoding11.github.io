@@ -111,6 +111,7 @@
     'Heads down and look south. Any second now.': 'Agáchense y miren al sur. En cualquier momento.', 'The floodlights are out': 'Reflectores apagados',
     'They are all running to the fire, and it is dark. Stay low along the north wall and walk out past them. The truck is behind the engine shed.': 'Todos corren hacia el fuego, y está oscuro. Ve agachado junto al muro norte y pasa sin que te vean. El camión está detrás del depósito de locomotoras.',
     'They have seen you! More of them at the south wall. Get to that truck!': '¡Te han visto! Vienen más por el muro sur. ¡Llega a ese camión!',
+    'We cannot stay up here. The truck will not wait all night.': 'No podemos quedarnos aquí arriba. El camión no va a esperar toda la noche.', 'Two of them are coming this way.': 'Dos de ellos vienen hacia acá.',
     'Climb the coal stage by the north gate': 'Sube a la carbonera junto a la puerta norte', 'Coal stage': 'Carbonera',
     'There she goes!': '¡Ahí va!', 'In! Get in, go!': '¡Adentro! ¡Sube, vamos!', 'The fuse burned down before all three charges were set.': 'La mecha se consumió antes de que pusieras las tres cargas.',
     'You go back in from the gardens.': 'Vuelves a entrar desde los jardines.',
