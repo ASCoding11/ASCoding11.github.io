@@ -65,7 +65,8 @@ run({
       // broken after the checkpoint, then tried again from it: whole again, because that part is played again
       fresh(); garden(); Q.down(V.guards[3], {}); t.start('villa', RP.Run.cp); off(); fin(); o.redo = Q.has('villa', 'hands');
       // the alarm for real: a loud shot, then out of sight until they give up
-      fresh(); V.graceT = 0; RP.G.player.graceT = 0; garden(); const a = V.guards[3]; RP.Combat.noise(a.pos, 80, 'shot', V.player); t.step(40); o.up = RP.Alert.level; V.mission.reinforce = false; Q.at(-60, RP.W.ground(-60, 26, 60).y, 26); for (let i = 0; i < 400 && RP.Alert.level; i++) t.step(30); o.quiet = [RP.Alert.level, Math.round(V.time)]; o.notYet = Q.has('villa', 'lose'); fin(); o.lose = Q.has('villa', 'lose');
+      fresh(); V.graceT = 0; RP.G.player.graceT = 0; garden(); const a = V.guards[3]; RP.Combat.noise(a.pos, 80, 'shot', V.player); Q.until(() => RP.Alert.level > 0, 240);   // (the first to hear it needs a second or two to call it in)
+      o.up = RP.Alert.level; V.mission.reinforce = false; Q.at(-60, RP.W.ground(-60, 26, 60).y, 26); for (let i = 0; i < 400 && RP.Alert.level; i++) t.step(30); o.quiet = [RP.Alert.level, Math.round(V.time)]; o.notYet = Q.has('villa', 'lose'); fin(); o.lose = Q.has('villa', 'lose');
       // still ringing at the end: no. Never rung: no.
       fresh(); garden(); off(); RP.Alert.set(1); fin(); o.ringing = Q.has('villa', 'lose'); fresh(); garden(); off(); fin(); o.never = Q.has('villa', 'lose');
       // the alarm up at the checkpoint, and a retry that starts in the quiet: that is not losing them
@@ -85,7 +86,7 @@ run({
   async piazza(b) {
     const p = await open(b), r = await p.evaluate(() => {
       const t = window.__RP__, o = {}, V = RP.G, S = id => Q.has('piazza', id), calm = () => V.guards.forEach(g => { g.stagger = 1e9; g.fireCd = 1e9; g.nadeT = 1e9; }), W = RP.Weapons.DEFS;
-      const fresh = () => { RP.save.goals = undefined; Q.lines = []; t.start('piazza'); V.player.godT = 1e9; Q.at(0.5, 5.2, -4); t.step(3); calm(); }, wave = () => { V.guards.forEach(g => { if (g.alive) g.takeDamage(9999, {}); }); t.step(3); calm(); }, done = () => { V.guards.forEach(g => { g.alive = false; }); Q.end(); Q.at(30, 13.1, -20); t.step(260); return V.over; };
+      const fresh = () => { RP.save.goals = undefined; Q.lines = []; t.start('piazza'); V.player.godT = 1e9; Q.at(0.5, 5.2, -4); t.step(3); calm(); }, wave = () => { const n = V.mission.step; for (let i = 0; i < 4 && V.mission.step === n; i++) { V.guards.forEach(g => { if (g.alive) g.takeDamage(9999, {}); }); t.step(3); } calm(); }, done = () => { V.guards.forEach(g => { g.alive = false; }); Q.end(); Q.at(30, 13.1, -20); t.step(260); return V.over; };
       const gun = id => { RP.Player.equip(V.player, id, true); t.step(40); Q.tap('fire', 3); t.step(10); };
       fresh(); gun('corsa'); o.shots = V.player.shots; wave(); wave(); wave(); o.over = done(); o.pistol = S('pistol');
       fresh(); gun('corsa'); gun('tern'); gun('tern'); o.lost = Q.said('Goal lost: Fire'); wave(); o.cp = RP.Run.cp; t.start('piazza', RP.Run.cp); done(); o.mended = S('pistol');
