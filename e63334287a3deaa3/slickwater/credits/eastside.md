@@ -19,6 +19,8 @@
   I had put them; on 76 the scan shows none, and they are gone. 39 houses now have them where the scan has them (side, place, width, depth, height). A few by hand from the plan of the points: 157 E 32, 134 E 22, 34 E 47,
   319 E 24, 105 Lexington, 290 Third, 151 E 31. The finder misses about one in four, so some houses still lack a few. Low houses of the fifties and sixties: what stands out there is taken for a fire escape (judged by its depth).
   The kind of rail (glass, bars) is still a guess, and so is every balcony on what was built after 2017. Balconies set back INTO the wall don't show in this reading.
+- **Storeys of the bigger houses:** 444 were tried, about a quarter gave a clear reading; 46 houses got another storey height, street floor or number of window rows from it (some postwar houses had up to three rows too few).
+  Everywhere else the storeys are still worked out from the City's number of floors and the height of the roof.
 - **Storeys of the low houses** (`tools/city/fixes/eastside.json`): 347 ordinary houses on the avenues and side streets get the height of their ground floor and storeys as measured. The number of storeys follows the City's
   record, but for eight houses where every floor in the scan says otherwise. Brownstones and row houses on the side streets were left alone: their stoops are made for the old height.
 
