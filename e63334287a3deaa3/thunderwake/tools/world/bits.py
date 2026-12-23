@@ -73,7 +73,7 @@ def horn(tint=BONE, k=1.):
 def platter(r=.2, tint=OAK): return lathe([(0, 0), (r * .7, 0), (r, .025), (r * .96, .035), (r * .7, .015), (0, .012)], 14, TIMBER, tint)
 def loaf(): return lump(.12, 3, DAUB, paint(0x9a6a34), (1, .55, 1), 2)
 def cheese(): return cyl(.12, .09, seg=12, lay=LEATHER, tint=paint(0xc49a45), bev=.015)
-def ham(): return join([lathe([(0, 0), (.06, .02), (.11, .10), (.10, .20), (.05, .28), (.025, .30), (0, .30)], 10, LEATHER, paint(0x7a3420)), cyl(.018, .14, seg=6, lay=PAINT, tint=BONE).at(0, .28, 0)])
+def ham(): return join([lathe([(0, 0), (.06, .02), (.11, .10), (.10, .20), (.05, .28), (.025, .30), (0, .30)], 10, LEATHER, paint(0x5e3622)), cyl(.018, .14, seg=6, lay=PAINT, tint=BONE).at(0, .28, 0)])
 def fish(l=.34, tint=paint(0x8b949a)):
     x = np.linspace(-.5, .42, 8) * l; h = np.array([.07, .13, .16, .16, .13, .09, .05, .03]) * l; o = [loft([np.column_stack([np.full(8, a), oval(b * .42, b, 8)[:, ::-1]])[:, [0, 1, 2]] for a, b in zip(x, h)], PAINT, tint, sharp=180)]
     t = quad((.40 * l, .02 * l, 0), (.56 * l, .11 * l, 0), (.52 * l, 0, 0), (.56 * l, -.11 * l, 0), PAINT, tint, two=True); return join(o + [t])
