@@ -138,3 +138,8 @@ Agent 00X had moved on since its aiming was taken over. Only two differences wer
 - **Its touch help does not survive a real thumb, and Agent 00X should look at that.** Taken over as it was, a thumb that shakes and sees things 0.3 s late (`tests/thumb-check.js`) put about 16% of its aimed rounds on somebody, against 79% before, and won one fight of four in 20 s. Every tremble counted as "moving off", which shuts the help out for 0.6 s; Agent 00X's own check only moves cleanly. Here a thumb has moved off only when it has pulled 0.045 rad away within about a quarter of a second, counted from its last move toward the target (`leaving`, `_net` in `js/camera.js`). Eight fights each: aimed 60% on target and all won (the old, sticky help 71%, all won); from the hip 39% and six won (old 44%, six won).
 
 **A push through a wall** (`js/world.js`, `W.move`): when something solid loaded in on top of you, you were pushed out by its shortest side, even if that was the house wall behind it. Now by the nearest side with room to stand.
+
+## A controller
+
+- `tests/pad-check.js`: a made-up pad with real button numbers and an imprecise thumb (0.25 s late, shaking). 16 fights against two sentries, all won: 3.9 s and 59% on target aimed, 4.1 s and 56% from the hip.
+- A stick pushed half way crawled at 0.55 m/s and jumped to nearly 3 at eight tenths: the push was counted twice. Now one curve (`pace` in `js/player.js`): 1.05, 1.3, 1.7, 2.8, 3.9 m/s at 0.3, 0.45, 0.6, 0.8 and all the way. The same for the thumb's stick on a phone and while aiming or sneaking; keys are as they were. Agent 00X has the same double count.

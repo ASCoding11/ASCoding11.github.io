@@ -246,6 +246,8 @@
   }
 
   // ---- locomotion (walk, jog, sprint, stealth, strafing when aiming)
+  // how fast a stick pushed so far goes: a slow walk at a touch, a walk at half way, a jog at the edge, smoothly (keys are the edge, or the walk key)
+  function pace(mag, slow, fast) { if (mag <= 0.02) return 0; return RP.In.down('walk') ? slow : mag < 0.5 ? slow * (0.5 + mag) : slow + (fast - slow) * (mag - 0.5) * 2; }
   function stepMove(p, dt) {
     var I = In(), d = def(p), wish = wishDir(_v), mag = Math.min(1, wish.length());
     if (mag > 0.01) wish.divideScalar(Math.max(mag, 1e-3));
@@ -259,12 +261,12 @@
     if (p.sprinting) p.stamina = Math.max(0, p.stamina - dt / TU.stamina * (1 + heavy(p) * 0.1));
     else p.stamina = Math.min(1, p.stamina + dt / TU.stamina * TU.staminaRegen);
     var target;
-    if (p.stealth) target = (wantSprint ? TU.stealthJog : TU.stealthWalk) * (mag > 0.55 && !I.down('walk') ? 1 : 0.7);
-    else if (p.aiming) target = (I.down('walk') || mag < 0.55 ? TU.aimWalk : TU.aimJog);
-    else if (p.sprinting) target = TU.sprint;
-    else target = I.down('walk') || mag < 0.55 ? TU.walk : TU.jog;
+    if (p.stealth) { target = wantSprint ? TU.stealthJog : TU.stealthWalk; target = pace(mag, target * 0.7, target); }
+    else if (p.aiming) target = pace(mag, TU.aimWalk, TU.aimJog);
+    else if (p.sprinting) target = TU.sprint * Math.max(0.8, mag);
+    else target = pace(mag, TU.walk, TU.jog);
     if (p.esc) target = Math.min(target, 2.6);   // the stairs of a fire escape are steep and as wide as you are
-    target *= (d.weight || 1) * mag / (1 + heavy(p) * 0.028);
+    target *= (d.weight || 1) / (1 + heavy(p) * 0.028);
     if (p.grade > 0.7) target *= M.clamp(1.35 - p.grade * 0.5, 0.55, 1);   // a steep climb (cliff steps, a scramble up a bank) is slower
     if (p.melee && p.melee.def && !p.melee.def.push) target *= 0.35;
     if (p.reload && p.reload.heavy) target = Math.min(target, TU.walk);
