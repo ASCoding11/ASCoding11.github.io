@@ -4,12 +4,12 @@
   "items": [
     "A new Schools tab on the Leaderboards ranks every school by its players' miles, this week or all time.",
     "Sort by total miles or by the average per player, so small schools can compete too.",
-    "Pick your school in Your school at the top of the page to count for it."
+    "Pick your school to count for it. Other players can see your pick; one you made before this board opened stays private until you press Show my school."
   ],
   "es": {
     "Leaderboards: a new Schools board": "Tablas: una nueva tabla de escuelas",
     "A new Schools tab on the Leaderboards ranks every school by its players' miles, this week or all time.": "Una nueva pestaña Escuelas en las tablas ordena cada escuela por las millas de sus jugadores, esta semana o histórico.",
     "Sort by total miles or by the average per player, so small schools can compete too.": "Ordena por millas totales o por el promedio por jugador, así las escuelas chicas también pueden competir.",
-    "Pick your school in Your school at the top of the page to count for it.": "Elige tu escuela en Tu escuela, arriba de la página, para sumar para ella."
+    "Pick your school to count for it. Other players can see your pick; one you made before this board opened stays private until you press Show my school.": "Elige tu escuela para sumar para ella. Los demás jugadores pueden ver tu elección; si la elegiste antes de que se abriera esta tabla, sigue siendo privada hasta que pulses Mostrar mi escuela."
   }
 }
