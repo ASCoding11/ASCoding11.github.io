@@ -31,7 +31,7 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, L = RP.Landmarks = { list: [], by: {}, S: {}, tris: 0 };
-  var MAXN = 64;
+  var MAXN = 256;
 
   // ------------------------------------------------------------------ styles
   // bay fh: metres from bay to bay and floor to floor (walls are stretched a little so whole ones fit) · w h sill: the opening, and how
@@ -212,8 +212,8 @@
   L.Kit = Kit;
 
   // ------------------------------------------------------------------ the material
-  var VH = 'attribute vec4 aS; attribute vec4 aL; flat varying vec4 vS; varying vec4 vL; varying vec3 vNw; varying vec2 vUm; uniform float uNear[' + MAXN + ']; uniform float uFarP;';
-  var VP = 'if (mod(floor(aS.w * 0.5), 2.0) > 0.5 && uNear[int(aS.z + 0.5)] > 0.5) transformed = vec3(0.0, -50.0, 0.0);\n vS = aS; vL = vec4(aL.rgb, aL.a * 4.0); vNw = normal; vUm = uv;';
+  var VH = 'attribute vec4 aS; attribute vec4 aL; flat varying vec4 vS; varying vec4 vL; varying vec3 vNw; varying vec2 vUm; uniform vec4 uNear[' + (MAXN / 4) + ']; uniform float uFarP;';
+  var VP = 'if (mod(floor(aS.w * 0.5), 2.0) > 0.5 && uNear[int(aS.z + 0.5) / 4][int(aS.z + 0.5) % 4] > 0.5) transformed = vec3(0.0, -50.0, 0.0);\n vS = aS; vL = vec4(aL.rgb, aL.a * 4.0); vNw = normal; vUm = uv;';
   // (what lies beyond the camera's far plane is drawn all the same, squeezed into the last bit of depth)
   L.SQUEEZE = '{ float dz = gl_Position.w, d0 = uFarP * 0.8; if (dz > d0) { float a = (projectionMatrix[2][2] * -d0 + projectionMatrix[3][2]) / d0; gl_Position.z = dz * (a + (1.0 - a) * (1.0 - d0 / dz) * 0.998); } }';
   var FH = [
@@ -293,20 +293,26 @@
   function mesh(k, cast) { var m = new T.Mesh(k.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
   L.init = function () {
     table(); material(); L.root = new T.Group(); L.root.name = 'landmarks'; L.root.matrixAutoUpdate = false; R.scene.add(L.root);
-    var only = /[?&]lm=([^&]+)/.exec(location.search), k = new Kit(null, 0); only = only && only[1].split(',');
+    var only = /[?&]lm=([^&]+)/.exec(location.search), k = new Kit(null, 0); only = only && only[1].split(','); (L.before || []).forEach(function (f) { try { f(); } catch (e) { console.error('landmarks', e); } });
+    // one mesh for each part of town and each bridge, so what is behind you costs nothing (o.group, o.seen: metres from which it is left out)
+    var G = {}; L.shells = []; L.tris = 0; void k;
     L.list.forEach(function (o) {
       if (only && only.indexOf(o.id) < 0) return; (o.cut || []).forEach(function (c, j) { RP.City.cut('lm-' + o.id + j, c[0], c[1], c[2] || 2); });
+      var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { k: new Kit(null, 0), seen: 0 }), k = g.k; g.seen = Math.max(g.seen, o.seen || 1e9);
       var n = k.X.length; k.lm = o; k.i = o.i; k.solids = o.boxes = []; k.flood = null; k.at(); k.far(false); k.seed = 7 + o.i * 13;
       try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } o.tris = (k.X.length - n) / 3; o.on = true;
     });
-    L.tris = k.X.length / 3; if (k.n) { L.shell = mesh(k); L.shell.name = 'landmarks'; }
+    for (var key in G) { var g = G[key], m; if (!g.k.n) continue; m = mesh(g.k); m.name = 'landmarks ' + key; m.userData.seen = g.seen; L.shells.push(m); L.tris += g.k.X.length / 3; } L.shell = L.shells[0];
+    var Q = {}; L.cells = []; L.list.forEach(function (o) { (o.boxes || []).forEach(function (b) { var x = Math.floor(b.x / 128), z = Math.floor(b.z / 128), q = x + '_' + z; if (!Q[q]) L.cells.push(Q[q] = { x: x * 128 + 64, z: z * 128 + 64, b: [], in: null }); Q[q].b.push(b); }); });
   };
   var job = null;
   L.frame = function () {
     var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null;
+    for (i = 0; i < L.shells.length; i++) { o = L.shells[i]; if (o.userData.seen < 1e8) { d = o.geometry.boundingSphere; o.visible = Math.hypot(d.center.x - f.x, d.center.z - f.z) - d.radius < o.userData.seen; } }
+    // what is solid, by squares of 128 m: in within 170 m, out beyond 260
+    if (RP.W && RP.W.boxes) for (i = 0; i < L.cells.length; i++) { o = L.cells[i]; d = Math.hypot(Math.max(0, Math.abs(o.x - f.x) - 64), Math.max(0, Math.abs(o.z - f.z) - 64)); if (d < 170 && !o.in) o.in = o.b.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); else if (d > 260 && o.in) { RP.W.drop(o.in); o.in = null; } }
     for (i = 0; i < L.list.length; i++) {
       o = L.list[i]; if (!o.on) continue; d = Math.hypot(o.x - f.x, o.z - f.z, Math.max(0, (f.y || 0) - (o.high || 60))); o.d = d;
-      if (o.boxes.length) { if (d < o.near + 60 && !o.in && RP.W && RP.W.boxes) { o.in = o.boxes.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); } else if (d > o.near + 160 && o.in) { RP.W.drop(o.in); o.in = null; } }
       if (d > o.near + 70 && o.mesh) { L.root.remove(o.mesh); o.mesh.geometry.dispose(); o.mesh = null; uNear.value[i] = 0; }
       if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
     }

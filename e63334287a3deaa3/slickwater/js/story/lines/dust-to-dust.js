@@ -1,0 +1,216 @@
+/*
+ * 10. Dust to Dust: Walter went out with the rubbish. Then the tape, which is what the first half of the game has been about. How to write: the top of js/talk.js.
+ * crewfed / crewrobbed come from mission 6 (saved). After this mission [saved] tape is true, and the two of them talk to each other differently.
+ */
+RP.Talk.write('dust-to-dust', `
+== open story
+nell: Now, nobody shout. My nephew's tidied up.
+  > A ver, que nadie grite. Mi sobrino ordenó.
+jonah: That's nice of him.
+  > Qué amable.
+nell: He threw out the bottles, the old papers, and a coffee tin.
+  > Tiró las botellas, los periódicos viejos y una lata de café.
+[wait 1.4]
+mara: Which coffee tin?
+  > ¿Cuál lata de café?
+nell: ... The one with the seat belt on.
+  > ... La del cinturón de seguridad.
+[do go]
+
+== drive story
+fenn radio: Your truck does Houston Street, then across, then the barge at the Chelsea pier. Don't follow it. Cut it off.
+  > El camión pasa por Houston, luego cruza y luego va a la barcaza del muelle de Chelsea. No lo sigas. Córtale el paso.
+jonah: How long till the barge?
+  > ¿Cuánto falta para la barcaza?
+fenn radio: Less than it was when you asked.
+  > Menos que cuando preguntaste.
+[wait 1]
+mara: We lost him. We've had him six weeks and we've lost him.
+  > Lo perdimos. Lo tuvimos seis semanas y lo perdimos.
+jonah: He's not lost. He's in with the bottles. He'd like that.
+  > No está perdido. Está con las botellas. Eso le gustaría.
+
+== way1 chat
+mara: Who puts a seat belt on a tin?
+  > ¿Quién le pone cinturón a una lata?
+jonah: You did.
+  > Tú.
+mara: He was sliding about.
+  > Se resbalaba.
+
+== way2 chat
+jonah: We talk to him, you know. Me and Odell. When we're working on the car.
+  > Hablamos con él, ¿sabes? Odell y yo. Cuando arreglamos el carro.
+mara: What do you say?
+  > ¿Qué le dicen?
+jonah: Mostly "where did you put the ten-mil".
+  > Casi siempre: «¿dónde dejaste la llave del diez?».
+[wait 1]
+mara: Does he answer?
+  > ¿Y contesta?
+jonah: We've found it twice.
+  > La hemos encontrado dos veces.
+
+== crewfed story
+crew: It's the pie man! What've you lost?
+  > ¡Es el de los pays! ¿Qué se te perdió?
+jonah: Our dad!
+  > ¡Nuestro papá!
+crew: ... In a bag, or loose?
+  > ... ¿En bolsa o suelto?
+mara: In a tin!
+  > ¡En una lata!
+crew: We'll slow down! We can't stop, we've got a barge!
+  > ¡Le bajamos! ¡Parar no, que nos espera la barcaza!
+== crewrobbed story
+crew: YOU! You're not having it twice!
+  > ¡TÚ! ¡Dos veces no!
+jonah: I don't want the truck! I want the rubbish!
+  > ¡No quiero el camión! ¡Quiero la basura!
+crew: That's what's IN the truck!
+  > ¡Eso es lo que TRAE el camión!
+== crewplain story
+crew: You're robbing us? Of RUBBISH?
+  > ¿Nos están robando? ¿La BASURA?
+mara: Just one tin!
+  > ¡Solo una lata!
+crew: Which tin?
+  > ¿Cuál lata?
+jonah: You'd know it if you'd met him!
+  > ¡La reconocerías si lo hubieras conocido!
+
+== level bark any cool=15
+mara: Closer. Closer. Not that close.
+  > Más cerca. Más cerca. No tanto.
+== level~2
+mara: Hold it there. Like you've got soup on the roof.
+  > Mantenlo ahí. Como si trajeras sopa en el techo.
+== level~3
+mara: I'm standing on a car, Jonah. Be smooth.
+  > Estoy parada en un carro, Jonah. Con suavidad.
+
+== level~4
+mara: He's doing twenty. You're doing twenty-five. Do twenty.
+  > Él va a veinte. Tú vas a veinticinco. Ve a veinte.
+
+== leap story
+mara: If I fall off I'm haunting you.
+  > Si me caigo, te voy a espantar.
+jonah: Get in line!
+  > ¡Haz fila!
+[do leap]
+
+== tins1 story
+mara: There's forty tins in here. That thing comes down every fifteen seconds.
+  > Aquí hay cuarenta latas. Esa cosa baja cada quince segundos.
+jonah radio: His had a belt on! It'll have a mark!
+  > ¡La suya llevaba cinturón! ¡Ha de tener una marca!
+? 13
+- The shiny one -> wrongtin
+  > La brillante
+- The one that's heavy at the bottom -> wrongtin2
+  > La que pesa abajo
+- The one with a stripe worn in the paint -> righttin
+  > La que tiene una raya gastada en la pintura
+* Duck
+  > Agacharse
+
+== tins2 story
+? 13
+- The dented blue one -> wrongtin2
+  > La azul abollada
+- The faded one with a stripe across it -> righttin
+  > La descolorida con una raya cruzada
+- One that says "Best Dad" -> wrongtin3
+  > Una que dice «El mejor papá»
+* Duck
+  > Agacharse
+
+== wrongtin
+[do wrong]
+mara: Sardines.
+  > Sardinas.
+== wrongtin2
+[do wrong]
+mara: Paint. Oh, it's not even a good colour.
+  > Pintura. Ay, y ni siquiera es un color bonito.
+== wrongtin3
+[do wrong]
+mara: No. He'd never have bought that. That's how you know.
+  > No. Él nunca se lo habría comprado. Así se sabe.
+
+== righttin
+[do right]
+[wait 0.6]
+mara: Hello, Dad.
+  > Hola, papá.
+
+== bastion story
+stroud loud: Please be advised that the tin is now a Bastion matter.
+  > Se les informa que la lata ya es asunto de Bastion.
+jonah radio: How do they know about the tin?
+  > ¿Cómo saben de la lata?
+fenn radio: They heard you say it. Everybody heard you say it.
+  > Te oyeron decirlo. Todos te oyeron decirlo.
+
+== back story
+mara: Catch me!
+  > ¡Agárrame!
+jonah: I'm DRIVING!
+  > ¡Estoy MANEJANDO!
+mara: Then catch HIM!
+  > ¡Entonces agárralo a ÉL!
+
+== lostthem story
+jonah: Is he all right?
+  > ¿Está bien?
+mara: He's got a dent. And he rattles.
+  > Tiene una abolladura. Y suena.
+jonah: He didn't rattle before.
+  > Antes no sonaba.
+[wait 1]
+mara: There's a false bottom. In a coffee tin. Oh, you ridiculous man.
+  > Tiene doble fondo. Una lata de café. Ay, qué hombre tan ridículo.
+[wait 0.8]
+mara: It's a cassette.
+  > Es un casete.
+[wait 1.2]
+jonah: The car's got a player.
+  > El carro tiene casetera.
+
+== tape story
+walter tape: Is it... it's going. Right.
+  > ¿Está... ya está grabando. Bueno.
+[wait 1]
+walter tape: Mara. The night of the Harcourt job.
+  > Mara. La noche del trabajo de Harcourt.
+[wait 0.8]
+walter tape: I told the boy you were out. I said, she's out, go. I'd miscounted. I counted wrong.
+  > Le dije al muchacho que ya habías salido. Le dije: ya salió, vete. Conté mal. Me equivoqué.
+[wait 0.8]
+walter tape: He wanted to go back. I said, that's an order.
+  > Él quería regresar. Le dije: es una orden.
+[wait 1]
+walter tape: And after, I asked him to say it was him. You'd forgive a brother.
+  > Y luego le pedí que dijera que fue él. A un hermano lo perdonarías.
+walter tape: I didn't think you'd forgive me.
+  > No creí que me perdonaras a mí.
+[wait 1.8]
+walter tape: I'd have liked to say this with my face.
+  > Me habría gustado decirte esto con la cara.
+[wait 1]
+walter tape: That's all. How do you stop the... oh. It's the big one.
+  > Es todo. ¿Cómo se para esta...? Ah. Es el grande.
+[wait 5]
+mara: Six years.
+  > Seis años.
+jonah: He asked me not to.
+  > Me pidió que no te dijera.
+mara: You could have said.
+  > Podías habérmelo dicho.
+[wait 1]
+jonah: You could have asked.
+  > Podías haber preguntado.
+[wait 3]
+[do clock]
+`);
