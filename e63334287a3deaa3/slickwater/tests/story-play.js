@@ -9,7 +9,7 @@
  */
 const { chromium } = require('playwright'), path = require('path'), E = process.env, [id, from] = process.argv.slice(2), OUT = E.OUT || '/tmp/story_';
 async function run(b, at, max) {
-  let wrecked = false; const out = [], errs = [], c = await b.newContext({ viewport: { width: 960, height: 540 } }), p = await c.newPage(); if (E.ES) await p.addInitScript(() => localStorage.setItem('lang:v1', 'es')); p.on('pageerror', e => errs.push(e.stack.slice(0, 500))); p.on('console', m => { if (m.type() === 'error' && !/en\.json|404/.test(m.text())) errs.push(m.text().slice(0, 400)); });
+  let wrecked = false; const out = [], errs = [], c = await b.newContext({ viewport: { width: +(E.W || 960), height: +(E.H || 540) } }), p = await c.newPage(); if (E.ES) await p.addInitScript(() => localStorage.setItem('lang:v1', 'es')); p.on('pageerror', e => errs.push(e.stack.slice(0, 500))); p.on('console', m => { if (m.type() === 'error' && !/en\.json|404/.test(m.text())) errs.push(m.text().slice(0, 400)); });
   await p.goto(`http://localhost:${E.PORT || 8971}/e63334287a3deaa3/slickwater/?test&q=${E.Q || 'low'}`); await p.waitForFunction('window.__ready', null, { timeout: 400000 }); await p.addScriptTag({ path: path.join(__dirname, 'story-bot.js') });
   await p.evaluate(async ([id, at, pick, plan]) => {
     const R = __RP__, G = RP.G, K = RP.Story, T = RP.Talk; document.getElementById('fade').style.transition = 'none'; await R.start('new'); if (RP.Rooms) RP.Rooms.now = true; if (RP.Run.cur) RP.Run.quit(); const L = window.LOG = []; window.SAID = []; RP.on('waited', (who, key, t) => L.push('WAITED ' + t.toFixed(0) + ' s for ' + who + ' in ' + key)); RP.on('line', l => { if (l) SAID.push([Math.round(G.time - W.t0), l.name, l.text]); });
