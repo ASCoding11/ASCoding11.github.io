@@ -67,6 +67,7 @@ def ph(n):
     if 'arm' in p: A = np.asarray(p['arm'].convert('RGB').resize((N, N))).astype(float) / 255; ao, ro, me = A[..., 0], A[..., 1], A[..., 2]
     else: ao, ro, me = gr('AO', 1), gr('Rough', .7), gr('Metal', 0)
     c = np.asarray(p['Diffuse'].convert('RGB').resize((N, N), Image.LANCZOS)).astype(float) * (.4 + .6 * ao[..., None]); no = np.asarray(p['nor_gl'].convert('RGB').resize((N, N))).astype(float)
+    if n == 'paintbrick': c = c * .12 + c.mean(-1, keepdims=True) * .88   # (the photograph is of a blue wall: a cream one came out with teal joints)
     nr = np.dstack([no[..., 0], no[..., 1], ro * 255, 64 + np.round(me * 3) * 63]).clip(0, 255).astype(np.uint8); return n, Image.fromarray(c.clip(0, 255).astype(np.uint8)), Image.fromarray(nr, 'RGBA'), SIZE.get(n) or max(.2, info.get('dimensions', [2000])[0] / 1000)
 if __name__ == '__main__':
     want = sys.argv[2:]; T = os.path.join(HERE := os.path.dirname(os.path.abspath(__file__)), 'surfs.json'); tab = json.load(open(T)) if os.path.exists(T) else {}

@@ -190,10 +190,17 @@
     rooms: `
       rooms
       rooms/rob
+      rooms/lift
       rooms/garage
       rooms/diner
       rooms/deli
       rooms/jewel
+      rooms/bank
+      rooms/auction
+      rooms/precinct
+      rooms/loan
+      rooms/records
+      rooms/law
       es/rooms`,
 
     yards: `

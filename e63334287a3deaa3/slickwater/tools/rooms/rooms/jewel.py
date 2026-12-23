@@ -1,6 +1,6 @@
 """Pike's on 47th Street: a long shop of glass cases, a private room, a vault, and over them the workshop, which has its own door and stairs beside the
 shop, as they all do in that street. Ways in: the shop door, the big window, the upstairs door (its back door to the shop, or down through the boards)."""
-from kit import *; from stuff import *; from gems import *
+from kit import *; from stuff import *; from gems import *; from grand import *
 PI = math.pi; W0 = 3.2; H = 5.45; C = 4.2; UP = 3.0; TOP = 5.4; ZS = 12.0; ZB = 21.0; P0, P1 = 3.5, 5.7; WD = '#5a3420'; CRM = '#e6dcc4'; GRN = '#17382c'; BRICK = '#cfcabb'
 def make():
     R = Room('jewel', at=(475.935, -156.55, 0), props=['garage', 'home', 'food'], h=C, name="Pike's"); r = R.rng
@@ -76,7 +76,7 @@ def make():
     showcase(R, -2.88, 14.3, PI / 2, 2.2, 'bgb', 41, 'case.f', d=.58); showcase(R, 1.02, 14.7, -PI / 2, 1.9, 'brb', 42, 'case.g', d=.56); picture(R, pictures(3), -W0, 1.9, 14.3, 1.5, .9, PI / 2, frame='#8a6a2c', surf='brass', size=(250, 150), key='pic3')
     # ---- the vault: a round-cornered steel door with a wheel, boxes from floor to ceiling
     vd = -1.75 + 0; vc = (-1.75 - .55) / 2 - 0; vc = -1.15; vz = V + .2; S_ = '#9aa1a3'
-    with R.part('safe', (vc - .6, 0, V - .02), kind='door', w=1.2, h=2.15, side=-1, swing=-1.85, auto=False, lock=True, mat='metal'):
+    with R.part('safe', (vc - .6, 0, V - .02), kind='door', w=1.2, h=2.15, side=-1, swing=1.85, auto=False, lock=True, mat='metal', rate=.7):
         R.box(vc, .02, V - .02, 1.3, 2.2, .1, 'paint', '#8d989b', bevel=.02); [R.box(vc + a, b, V - .075, c_, d_, .02, 'steel', '#c9cfcf', bevel=.004) for a, b, c_, d_ in ((0, .1, 1.1, .05), (0, 2.05, 1.1, .05), (-.53, .1, .05, 2.0), (.53, .1, .05, 2.0))]; wallpic(R, sign(240, 60, '#1c2224', [('HOLLIS & SONS  No. 3', 'Oswald', '#d9b45a', .5, .55)]), vc, 1.86, V - .07, .34, .085, PI, off=.003, size=(120, 30)); R.box(vc, .1, V + .08, 1.1, 2.0, .16, 'paint', '#6f7a7d', bevel=.01); [R.tube([(vc + s * .5, y, V + .1), (vc + s * .62, y, V + .1)], .03, 'chrome', n=10) for s in (1,) for y in (.4, .8, 1.2, 1.6)]
         with R.frame(vc + .12, 1.12, V - .1, PI): R.tube([(.2 * math.cos(t), .2 * math.sin(t), .07) for t in [2 * PI * i / 20 for i in range(21)]], .014, 'chrome', n=6, caps=False); R.tube([(0, 0, 0), (0, 0, .09)], .04, 'chrome', n=12); [R.tube([(.2 * math.cos(t), .2 * math.sin(t), .07), (-.2 * math.cos(t), -.2 * math.sin(t), .07)], .01, 'chrome', n=5) for t in (.3, 1.35, 2.4)]
         for s in (.3, 1.9): R.box(vc - .57, s, V - .09, .1, .16, .06, 'steel', '#7e8587', bevel=.01)
@@ -125,16 +125,6 @@ def make():
         ('case.a', 2.3, 2.75, PI / 2, 'stand'), ('case.b', .3, 3.85, 0, 'stand'), ('case.c', -1.45, 5.55, -PI / 2, 'stand'), ('case.d', 2.3, 7.35, PI / 2, 'stand'), ('case.e', .3, 7.95, 0, 'stand'), ('case.f', -2.3, 13.0, -PI / 2, 'case'), ('case.g', .45, 15.6, PI / 2, 'case'), ('case.h', -1.25, 19.6, 0, 'stand'), ('street0', -4.5, -3, 0, 'street'), ('street1', 5.5, -3, 0, 'street')): R.point(n_, x, 0, z, q, kind=k)
     R.point('fuse', 2.95, 1.35, 11.0, PI / 2, kind='switch'); R.point('light', 3.06, 1.2, .5, PI, kind='switch'); R.point('workshop', hx + .9, UP, hz, -PI / 2, kind='far'); R.point('stairtop', 4.3, UP, 9.2, 0, kind='far')
     return R
-def desk_lamp(R, x, y, z, E): R.cyl(x, y, z, .075, .018, 'brass', n=14); R.tube([(x, y, z), (x, y + .3, z)], .008, 'brass', n=6); R.lathe([(.11, .26), (.1, .3), (.05, .345), (.012, .355)], x, y, z, 'enamel', '#1f6b4a', 16); R.lathe([(.108, .262), (.098, .3), (.05, .34)], x, y, z, 'paint', '#fff4dc', 16, inside=True, glow=2.5, lamp='A'); R.spot((x, y + .3, z), (0, -1, 0), E * .35, '#ffe2b0', 62, .5, .03)
-def mirror(R, x, y, z, yaw):
-    with R.frame(x, y, z, yaw): R.box(0, 0, 0, .16, .012, .1, 'brass', bevel=.004); R.tube([(0, 0, 0), (0, .1, 0)], .006, 'brass', n=6); R.box(0, .1, 0, .2, .26, .014, 'brass', bevel=.005); R.quad((-.088, .112, .0075), (.088, .112, .0075), (.088, .348, .0075), (-.088, .348, .0075), 'chrome', '#ffffff')
-def boxes(R, x, z, yaw, w, h, seed):   # a wall of deposit boxes
-    r = np.random.default_rng(seed)
-    with R.frame(x, 0, z, yaw):
-        R.box(0, .1, .12, w, h, .24, 'paint', '#6f787a', bevel=.004); n = 12; m = 9; u, v = (w - .04) / n, (h - .04) / m
-        for i in range(n):
-            for j in range(m): X = (i - (n - 1) / 2) * u; Y = .12 + j * v; R.box(X, Y + .006, .243, u - .012, v - .012, .012, 'paint', ('#b4bcbc', '#a7b0b0', '#bec5c4')[int(r.integers(3))], bevel=0, skip='nb'); R.box(X + u * .3, Y + v * .45, .25, .014, .014, .008, 'brass', bevel=0)
-        R.solid(0, 0, .12, w, h + .1, .26, 0, 'metal')
 def pigeon(R, x, z, yaw, w):   # a wall of small drawers with labels
     r = np.random.default_rng(9)
     with R.frame(x, 0, z, yaw):
