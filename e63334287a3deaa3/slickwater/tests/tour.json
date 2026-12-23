@@ -2541,5 +2541,38 @@
 28,
 8
 ]
+},
+{
+"area": "downtown",
+"name": "Brooklyn Bridge, the promenade begins",
+"at": [
+1052,
+1.7,
+5219,
+98,
+2
+]
+},
+{
+"area": "downtown",
+"name": "Brooklyn Bridge, between the roadways",
+"at": [
+1290,
+10.4,
+5287,
+108,
+3
+]
+},
+{
+"area": "downtown",
+"name": "Pearl Street, the arches of the bridge",
+"at": [
+1419,
+1.7,
+5270,
+185,
+10
+]
 }
 ]
