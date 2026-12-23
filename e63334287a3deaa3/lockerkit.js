@@ -38,6 +38,7 @@
  *                 thumbYaw, sway: { slot: radians } (swing to and fro by that much instead of turning right round) } or null for none
  *        THREE()  three.js, when the preview is first opened
  *        show(el), hide(el)   optional: how the game shows a full-screen panel (default: el.hidden)
+ *        wrap     true to let the tabs take two rows on a phone, for a game whose type is too wide for one (more than six always may)
  *        theme    CSS variables for the screen (see css(); mark: the "worn" colour, for a light panel where acc is too pale), es: { English: Spanish } for the game's own looks
  *   kit.worn()           { slot: number } for this player, only what they may wear right now
  *   kit.wire()           the same as a string, e.g. "s3f61" ('' when plain)
@@ -127,6 +128,7 @@
       '@media (max-width:640px) and (min-height:481px),(max-width:640px) and (orientation:portrait){.lk{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}.lk-card{height:100%;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);gap:10px;padding:12px}.lk-head h2{font-size:23px;flex:1}.lk-x{margin:0}.lk-tabs{order:3;flex:1 0 100%;flex-wrap:nowrap;gap:5px}.lk-tabs.lk-many{flex-wrap:wrap}.lk .lk-tabs button{flex:1 1 auto;padding:7px 6px;font-size:14px}.lk .lk-many button{flex-basis:22%}.lk-stage{flex:0 0 auto;height:clamp(64px,46vh - 160px,300px);min-height:0}.lk-info{min-height:112px;max-height:38vh;overflow:auto}.lk-grid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}}',
       '@media (max-width:410px) and (orientation:portrait){.lk-tabs{gap:4px}.lk .lk-tabs button{padding:7px 3px;font-size:13px}}',
       '@media (max-height:480px) and (orientation:landscape){.lk{padding-top:8px;padding-bottom:8px}.lk-card{height:100%;padding:8px 12px;gap:8px 14px;grid-template-columns:minmax(0,40%) minmax(0,1fr)}.lk-head h2{font-size:21px}.lk-left{gap:8px}.lk-info{min-height:0;max-height:62%;overflow:auto;gap:3px;font-size:14px}.lk-stage{min-height:70px}.lk-nm b{font-size:16px}.lk-tabs button{min-height:40px}.lk-b{min-height:40px;padding:7px 14px}.lk-grid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px}}',
+      '@media (max-height:480px) and (orientation:landscape){.lk .lk-many button{padding:7px 8px;font-size:14px}}',
       '@media (max-height:480px) and (max-width:620px) and (orientation:landscape){.lk-tabs button{padding:7px 9px;font-size:14px}.lk-head{gap:8px}.lk-x{padding:7px 10px}}'
     ].join('\n'); document.head.appendChild(st);
   }
@@ -237,7 +239,7 @@
       if (ui) return ui; css();
       var r = el('section', 'lk screen'); r.classList.toggle('screen', !!cfg.show); r.id = 'locker'; r.hidden = true; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', 'Locker');
       Object.keys(cfg.theme || {}).forEach(function (k) { r.style.setProperty('--lk-' + k, cfg.theme[k]); });
-      var card = el('div', 'lk-card'), head = el('div', 'lk-head'), tabs = el('div', cfg.slots.length > 6 ? 'lk-tabs lk-many' : 'lk-tabs'), x = el('button', 'lk-b lk-x', 'Done'), left = el('div', 'lk-left'), stage = el('div', 'lk-stage'), cv = el('canvas'), tg = el('div', 'lk-tag'), info = el('div', 'lk-info'), grid = el('div', 'lk-grid');
+      var card = el('div', 'lk-card'), head = el('div', 'lk-head'), tabs = el('div', cfg.slots.length > 6 || cfg.wrap ? 'lk-tabs lk-many' : 'lk-tabs'), x = el('button', 'lk-b lk-x', 'Done'), left = el('div', 'lk-left'), stage = el('div', 'lk-stage'), cv = el('canvas'), tg = el('div', 'lk-tag'), info = el('div', 'lk-info'), grid = el('div', 'lk-grid');
       x.id = 'lockerDone'; tabs.setAttribute('role', 'tablist'); info.setAttribute('aria-live', 'polite'); cv.setAttribute('aria-hidden', 'true'); grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', 'Looks');
       head.append(el('h2', '', 'Locker'), tabs, x); stage.append(cv, tg); left.append(stage, info); card.append(head, left, grid); r.appendChild(card); document.body.appendChild(r);
       cfg.slots.forEach(function (s) { var b = el('button', '', s.label); b.setAttribute('role', 'tab'); b.dataset.slot = s.id; b.onclick = function () { pick(s.id, worn()[s.id]); }; tabs.appendChild(b); });

@@ -10,8 +10,8 @@ const T = window.THREE, SW = window.SW = window.SW || {};
 
 // The first fifteen are drawn by the shader below; the rest come from canvases (SW.art).
 const LAY = SW.LAY = { paint: 0, board: 1, timber: 2, plaster: 3, damask: 4, stripe: 5, carpet: 6, velvet: 7, wool: 8, silk: 9, leather: 10, metal: 11, brick: 12, crackle: 13, rope: 14, paper: 15,
-  vell: 16, pir: 17, gully: 18, prom: 19, poster1: 20, poster2: 21, poster3: 22, moon: 23, forest: 24, desk: 25, dials: 26, motley: 27 };
-const ART = 16, NL = 28;
+  vell: 16, pir: 17, gully: 18, prom: 19, poster1: 20, poster2: 21, poster3: 22, moon: 23, forest: 24, desk: 25, dials: 26, motley: 27, own1: 28, own2: 29, own3: 30 };   // own1, own2: spare, for a look's wallpaper and television set (locker.js, through SW.repaint)
+const ART = 16, NL = 31;
 // how many times each picture repeats in a metre (the art ones are stretched to fit instead)
 SW.US = [0.8, 0.9, 1.6, 0.5, 1.45, 1.3, 1.25, 1.6, 5, 6, 3, 1.4, 0.95, 3.2, 9, 1.5];
 
@@ -91,6 +91,11 @@ SW.surfaces = function* (renderer, low) {
   }
   hr.dispose(); lean.dispose(); copy.dispose(); q.geometry.dispose();
   U.tS.value = t; U.uFine.value = low ? 0 : 1;
+  // draw one picture of the stack again: draw(g) on a 512 x 512 canvas (locker.js)
+  SW.repaint = (k, draw) => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d'); g.scale(n / 512, n / 512); draw(g); const tx = new T.CanvasTexture(cv), old = renderer.getRenderTarget(), tone = renderer.toneMapping, m = mk(COPY, { uniforms: { tH: { value: tx } } }), sc = new T.Scene(), pl = new T.Mesh(new T.PlaneGeometry(2, 2), m); tx.generateMipmaps = false; tx.minFilter = T.LinearFilter; sc.add(pl);
+    renderer.toneMapping = T.NoToneMapping; renderer.setRenderTarget(rt, k); renderer.render(sc, c); renderer.setRenderTarget(old); renderer.toneMapping = tone; tx.dispose(); m.dispose(); pl.geometry.dispose(); return cv;
+  };
 };
 
 // ---------------------------------------------------------------- the one material
@@ -102,7 +107,7 @@ const PF = 'precision highp sampler2DArray;float fa_=0.0;uniform sampler2DArray 
 const COL = `#include <color_fragment>
 La=floor(vM.w*255.0+0.5);s_=texture(tS,vec3(vUvS,La));c_=diffuseColor.rgb*diffuseColor.rgb;ro_=vM.x;me_=vM.y;
 if(La>15.5){vec3 q=s_.rgb;q=mix(q/12.92,pow((q+0.055)/1.055,vec3(2.4)),step(0.04045,q));c_*=q;
- if(La<19.5||La>26.5){vec4 k=texture(tS,vec3(vUvS*(La<19.5?1.7:2.6)+0.3,La<19.5?13.0:8.0));if(La<19.5){c_*=mix(1.0,0.35,k.a);ro_+=k.a*0.3+0.25*(1.0-dot(q,vec3(0.33)));}c_*=k.b*2.0;s_.rg=k.rg;fa_=1.0;}else{vec4 k=texture(tS,vec3(vUvS*1.3,15.0));c_*=k.b*2.0;s_.rg=k.rg;}}
+ if(La<19.5||(La>26.5&&La<27.5)){vec4 k=texture(tS,vec3(vUvS*(La<19.5?1.7:2.6)+0.3,La<19.5?13.0:8.0));if(La<19.5){c_*=mix(1.0,0.35,k.a);ro_+=k.a*0.3+0.25*(1.0-dot(q,vec3(0.33)));}c_*=k.b*2.0;s_.rg=k.rg;fa_=1.0;}else{vec4 k=texture(tS,vec3(vUvS*1.3,15.0));c_*=k.b*2.0;s_.rg=k.rg;}}
 else{float li=s_.b*2.0;vec3 b=c_;
  if(La<0.5||La>14.5)c_*=mix(vec3(0.93,0.95,1.0),vec3(1.07,1.0,0.92),s_.a);
  else if(La<1.5)c_*=mix(vec3(0.80,0.76,0.76),vec3(1.22,1.10,0.98),s_.a);
