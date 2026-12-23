@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.166', title: 'Boostball: training, a season and a tutorial', kind: 'feature',
+     cover: 'Training and seasons!', tags: ['Boostball'], items: [
+      'Training: 60 shots across striker, goalkeeper, aerial and wall drills, on three levels. Every try is fired the same way, reset is instant and your best score is kept.',
+      'Season: take your own club through a six-club league, then semi-finals and a final. The bots get better every round, and there are three leagues to win.',
+      'New to it? The tutorial teaches driving, boosting, flips, ball cam and your first aerial in seven quick steps, using your own controls.',
+      'Matches against bots now last five minutes (or pick two or three), and a tie waits for the ball to land before overtime kicks off.',
+      'Playing with a controller: it now works the menus, unpauses with Start, sends quick chats with the D-pad, and the scoreboard no longer gets stuck.',
+      'Runs lighter: cars and boost pads take far less work to draw, with the same look.']},
     {date: '2026-12-22', version: '2.165', title: 'Rimshot: play to 11, step-backs, fouls and a Street Tour', kind: 'feature',
      cover: 'New Street Tour mode', tags: ['Rimshot'], items: [
       'Play to 11, 15 or 21 instead of the clock, and win by two. 1s and 2s and Make it, take it are there if you want them.',
