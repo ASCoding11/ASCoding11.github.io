@@ -434,6 +434,7 @@
     B.box('concrete', 26, 1.0, 28, 36, 0.6, 12, 0, { col: C('#d4cdbf'), ao: 0.2, uvs: 3, collide: 'stone', kind: 'floor', cls: 'shell', topMat: 'paving' });     // quay
     W.addBox({ x: 26, z: 34.2, y0: -3, y1: 1.6, hx: 18, hz: 0.3, mat: 'stone' });   // quay edge (nothing to stand on beyond)
     B.box('concrete', 26, -3, 34.3, 36.4, 4.5, 0.6, 0, { col: C('#bdb5a6'), uvs: 3, cls: 'shell', ao: 0.4 });
+    B.box('concrete', 34.3, 1.0, 27.9, 5.9, 0.9, 1.5, 0, { col: C('#cbc4b6'), uvs: 3, collide: 'stone', kind: 'floor', cls: 'shell', topMat: 'paving' });   // the step from the quay up to the mole (0.6 m, so only a vault got you on, and a guard sent there found no way and walked into the sea)
     // a low sea wall with gaps (steps down to the sand) between the square and the beach (.95 m: high enough to take cover behind)
     [[-30, -17], [-13, -4], [4, 8]].forEach(function (s) { B.box('rubble', (s[0] + s[1]) / 2, 2.0, 22.3, s[1] - s[0], 1.55, 0.5, 0, { col: C('#d3c9b7'), uvs: 2, cls: 'shell', collide: 'stone', cover: true, kind: 'wall', topMat: 'stone' }); });
     [-15, -2].forEach(function (sx) { K.stair(sx, 22.2, 2.6, sx, 25.4, W.terrainH(sx, 26) + 0.05, 2.0, { base: 0.2 }); });
