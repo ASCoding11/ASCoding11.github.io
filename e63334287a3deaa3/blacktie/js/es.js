@@ -62,6 +62,7 @@
     'Through the second tunnel and down into the town': 'Pasa el segundo túnel y baja al pueblo', 'Follow the street down to the piazzetta': 'Sigue la calle hasta la plazoleta',
     'Get down to the pier': 'Baja hasta el muelle', 'The stair lane by the piazzetta leads to the church and the beach. The launch is at the gangway.': 'La callejuela con escalones junto a la plazoleta lleva a la iglesia y a la playa. La lancha está en la pasarela.',
     'Head out to sea': 'Sal a mar abierto', 'South, away from the coast': 'Al sur, lejos de la costa',
+    'That car is finished. Get out and take another.': 'Ese auto ya no anda. Baja y toma otro.',
     'We have left you another car on the road. The marker shows where.': 'Te dejamos otro auto en la ruta. El marcador indica dónde.',
     'He is on the coast road, heading east!': '¡Va por la ruta de la costa, hacia el este!', 'Second car, close up on him!': '¡Segundo auto, acérquense!', 'Run him off the road!': '¡Sáquenlo del camino!',
     // free roam
@@ -94,7 +95,11 @@
     'Find the three cases': 'Busca los tres maletines', 'In any order. The marker leads to the nearest.': 'En cualquier orden. El marcador te lleva al más cercano.', '{n} of 3': '{n} de 3', 'Leave on the launch': 'Vete en la lancha', 'It is at the pier': 'Está en el muelle',
 
     // ---------------- results and pause ----------------
-    'Mission complete': 'Misión completada', 'Mission failed': 'Misión fallida', 'Job done': 'Trabajo hecho', 'Job failed': 'Trabajo fallido', 'Yes': 'Sí', 'No': 'No',
+    'Mission complete': 'Misión completada', 'Mission failed': 'Misión fallida', 'Job done': 'Trabajo hecho', 'Job failed': 'Trabajo fallido', 'Car wrecked': 'Auto destrozado', 'Launch wrecked': 'Lancha destrozada',
+    'Hard knocks finish a car. Brake before the bends and leave room to pass.': 'Los golpes fuertes acaban con el auto. Frena antes de las curvas y deja espacio al adelantar.',
+    'The launch is your way out. Keep the shooting away from it.': 'La lancha es tu salida. Mantén los disparos lejos de ella.',
+    'Ease off near the rocks, the piers and the other boats.': 'Afloja cerca de las rocas, los muelles y los otros barcos.',
+    'Yes': 'Sí', 'No': 'No',
     'Play again': 'Jugar otra vez', 'Retry': 'Reintentar', 'Retry from checkpoint': 'Reintentar desde el punto de control', 'Next mission': 'Siguiente misión', 'Title': 'Inicio',
     'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart from checkpoint': 'Volver al punto de control', 'Quit to title': 'Salir al inicio', 'Checkpoint': 'Punto de control',
 
