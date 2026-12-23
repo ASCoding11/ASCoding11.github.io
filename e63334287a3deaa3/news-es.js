@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blitzline: quicker games with less waiting": "Blitzline: partidos más rápidos y con menos esperas",
+    "Blitzline": "Blitzline",
+    "A Standard game takes about half as long: less waiting between plays, and quarters of 2:30.": "Un partido Estándar dura más o menos la mitad: menos espera entre jugadas y cuartos de 2:30.",
+    "Press Space (or A on a gamepad), or tap the field, to skip ahead after a play, on field goals and between quarters.": "Pulsa la barra espaciadora (o A en el mando), o toca el campo, para saltarte la espera tras una jugada, en los goles de campo y entre cuartos.",
+    "Want the full match? Long still has six-minute quarters.": "¿Quieres el partido completo? El modo Largo sigue teniendo cuartos de seis minutos.",
     "Hunch: the leaderboard is back in reach": "Hunch: la clasificación vuelve a estar a mano",
     "Hunch": "Hunch",
     "Hunch's Leaderboard button was hidden behind the puzzle. It's now in your Statistics, which also open when you finish.": "El botón de la clasificación de Hunch estaba escondido detrás del puzle. Ahora está en tus Estadísticas, que también se abren al terminar.",

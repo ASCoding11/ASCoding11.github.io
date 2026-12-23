@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.168.6', title: 'Blitzline: quicker games with less waiting', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'A Standard game takes about half as long: less waiting between plays, and quarters of 2:30.',
+      'Press Space (or A on a gamepad), or tap the field, to skip ahead after a play, on field goals and between quarters.',
+      'Want the full match? Long still has six-minute quarters.']},
     {date: '2026-12-23', version: '2.168.5', title: 'Hunch: the leaderboard is back in reach', kind: 'fix',
      tags: ['Hunch'], items: [
       'Hunch\'s Leaderboard button was hidden behind the puzzle. It\'s now in your Statistics, which also open when you finish.']},
