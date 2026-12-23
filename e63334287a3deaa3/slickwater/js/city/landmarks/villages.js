@@ -18,7 +18,7 @@
   V.IRON.forEach(function (G, gi) {
     var cx = G[0][1], cz = G[0][2], fronts = function (k, q, near) { q[8].forEach(function (v, i) { if (i % 2) return; var o = front(q, v, i, gi); o.open = V.openShops; V.iron(k, o, near); }); };
     L.add('iron' + gi, { local: true, rows: G, x: cx, z: cz, near: 105, high: 20, cut: G.map(function (q) { return [q[1], q[2], 0.8]; }),
-      shell: function (k) { G.forEach(function (q) { k.at(); V.body(k, q[3], q[4], { fronts: q[8].filter(function (v, i) { return i % 2 === 0; }), top: q[9], par: 0.3 }); fronts(k, q, false); }); },
+      shell: function (k) { G.forEach(function (q) { k.at(); V.body(k, q[3], q[4], { fronts: q[8].filter(function (v, i) { return i % 2 === 0; }), top: q[9], par: 0.3 }); fronts(k, q, false); V.corner(k, q[3], q[8].filter(function (v, i) { return i % 2 === 0; }), { H: q[4], st: q[5], g: 5, h: 1.25, c: q[7] }); }); },
       detail: G.map(function (q) { return function (k) { fronts(k, q, true); }; }) });
   });
 

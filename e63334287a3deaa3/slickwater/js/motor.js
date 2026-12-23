@@ -28,10 +28,10 @@
   // ------------------------------------------------------------------ yours
   function start(v) {
     var k = M.kind(v), K = KIND[k], L = []; for (var i = 0; i < 4; i++) L.push(A.loop('eng.' + (K.as || k) + '.' + i, { gain: 0, bus: 'cars', lp: 3000, fade: 0.05 }));
-    me = { v: v, k: K, L: L, rpm: 0, want: 0, gear: 0, load: 0, cut: 0, was: v.v, road: A.loop('road', { gain: 0, bus: 'cars', lp: 900 }), air: A.loop('air', { gain: 0, bus: 'cars', lp: 2500 }), wet: A.loop('wet', { gain: 0, bus: 'cars' }), skid: A.loop('skid', { gain: 0, bus: 'cars', fade: 0.02 }), slip: 0 };
+    me = { v: v, k: K, L: L, rpm: 0, want: 0, gear: 0, load: 0, cut: 0, was: v.v, road: A.loop('road', { gain: 0, bus: 'cars', lp: 900 }), air: A.loop('air', { gain: 0, bus: 'cars', lp: 2500 }), wet: A.loop('wet', { gain: 0, bus: 'cars' }), setts: A.loop('setts', { gain: 0, bus: 'cars', lp: 3000 }), on: 0, look: 0, skid: A.loop('skid', { gain: 0, bus: 'cars', fade: 0.02 }), slip: 0 };
     if (!v.dead) A.play('eng.start', { bus: 'cars', gain: 0.4 }); me.hold = 0.45;
   }
-  function stop() { if (!me) return; me.L.concat(me.road, me.air, me.wet, me.skid).forEach(function (l) { if (l) l.stop(0.18); }); me = null; }
+  function stop() { if (!me) return; me.L.concat(me.road, me.air, me.wet, me.setts, me.skid).forEach(function (l) { if (l) l.stop(0.18); }); me = null; }
   function mine(v, dt) {
     if (me && me.v !== v) stop(); if (!v || v.ty.air) return; if (!me) start(v); var K = me.k, ty = v.ty, sp = Math.abs(v.v), u = sp / ty.top, G = K.gears, i, acc = (v.v - me.was) / Math.max(dt, 0.001); me.was = v.v;
     var thr = v.thr != null ? v.thr : RP.In && RP.In.move ? Math.abs(RP.In.move.y) * (RP.In.move.y * v.v < -0.5 ? 0 : 1) : acc > 0.5 ? 1 : 0; if (v.dead) thr = 0;
@@ -47,6 +47,7 @@
       var a = K.at[i], lo = K.at[i - 1], hi = K.at[i + 1], w = r <= a ? (lo ? Math.max(0, (r - lo) / (a - lo)) : 1) : hi ? Math.max(0, 1 - (r - a) / (hi - a)) : 1, l = me.L[i]; if (!l) continue; l.gain(Math.sin(w * Math.PI / 2) * g, 0.05); l.rate(Math.max(0.4, Math.min(2.5, r / a)), 0.04); l.lp(700 + 1500 * r / K.red + 5200 * me.load, 0.08);
     }
     var on = !v.air && !ty.water, wet = RP.Weather ? RP.Weather.wet || 0 : 0; if (me.road) { me.road.gain(on ? Math.min(0.5, u * 0.55) : 0, 0.12); me.road.rate(0.7 + u * 0.7); }
+    if ((me.look -= dt) < 0) { me.look = 0.12; me.on = !ty.water && A.stones(v.pos.x, v.pos.z) ? 1 : 0; } if (me.setts) { me.setts.gain(on && me.on ? Math.min(0.6, sp / 11) : 0, 0.06); me.setts.rate(Math.max(0.35, Math.min(2.4, sp / 8)), 0.08); }      // (Belgian block: slower than it feels)
     if (me.air) { me.air.gain(Math.min(0.55, u * u * (ty.open ? 0.75 : 0.4) + (ty.water ? u * 0.3 : 0)), 0.2); me.air.rate(0.7 + u * 0.6); } if (me.wet) me.wet.gain(ty.water ? (v.air ? 0.02 : 0.05 + u * 0.5) : on ? wet * Math.min(0.4, u * 0.8) : 0, 0.15);
     var s = v.screech ? Math.min(1, Math.abs(v.slip || 0) * 1.6 + 0.25) * (1 - wet * 0.65) : 0; me.slip += (s - me.slip) * Math.min(1, dt * 14); if (me.skid) { me.skid.gain(me.slip * 0.5, 0.03); me.skid.rate(0.88 + 0.16 * me.slip + 0.1 * u); }
   }
@@ -79,13 +80,14 @@
   }
   function pass(ear, evx, evz) {
     var L = closest(ear, _q), i, j, o, v; M.near = L.length;
-    for (i = others.length - 1; i >= 0; i--) { o = others[i]; if (L.indexOf(o.v) < 0) { o.eng.stop(0.2); if (o.tyre) o.tyre.stop(0.2); others.splice(i, 1); } }
+    for (i = others.length - 1; i >= 0; i--) { o = others[i]; if (L.indexOf(o.v) < 0) { o.eng.stop(0.2); if (o.tyre) o.tyre.stop(0.2); if (o.setts) o.setts.stop(0.2); others.splice(i, 1); } }
     for (i = 0; i < L.length; i++) {
       v = L[i]; o = null; for (j = 0; j < others.length; j++) if (others[j].v === v) { o = others[j]; break; }
       if (!o) { var k = M.kind(v), K = KIND[k]; o = { v: v, K: K, n: 0, was: v.v || 0, load: 0.3, eng: A.loop('eng.' + (K.as || k) + '.1', { pos: v.pos, gain: 0, bus: 'cars', ref: 4, roll: 1.15, lp: 2500, rev: 0.12, fade: 0.2 }), tyre: A.loop(v.ty && v.ty.water ? 'wet' : 'tyre', { pos: v.pos, gain: 0, bus: 'cars', ref: 3.5, roll: 1.2, fade: 0.2 }) }; if (!o.eng) return; others.push(o); }
       var sp = Math.abs(v.v || 0), u = sp / ((v.ty && v.ty.top) || 30), G = o.K.gears, q = 0; while (q < G.length - 1 && u > G[q] * 0.7) q++; var r = Math.max(o.K.idle, o.K.red * Math.min(1, u / G[q]) * 0.8), dx = v.pos.x - ear.x, dz = v.pos.z - ear.z, d = Math.hypot(dx, dz) || 1;
       o.load += (((v.v - o.was) * 10 > 0.6 ? 1 : 0.25) - o.load) * 0.25; o.was = v.v; var away = ((Math.sin(v.yaw || 0) * (v.v || 0) - evx) * dx + (Math.cos(v.yaw || 0) * (v.v || 0) - evz) * dz) / d, dop = 343 / Math.max(250, 343 + away);
       o.eng.at(v.pos.x, v.pos.y + 0.5, v.pos.z); o.eng.rate(Math.min(2.2, Math.max(0.42, r / o.K.at[1])) * dop, 0.12); o.eng.gain(o.K.g * (0.24 + 0.3 * o.load + 0.16 * u), 0.15); o.eng.lp(900 + 2600 * o.load, 0.2); if (o.tyre) { o.tyre.at(v.pos.x, v.pos.y, v.pos.z); o.tyre.gain(Math.min(1.3, sp / 13) * (1 + (RP.Weather && RP.Weather.wet || 0) * 0.5), 0.15); o.tyre.rate((0.8 + u * 0.5) * dop, 0.12); }
+      if (!(v.ty && v.ty.water)) { var st = d < 45 && sp > 0.8 && A.stones(v.pos.x, v.pos.z); if (st && !o.setts) o.setts = A.loop('setts', { pos: v.pos, gain: 0, bus: 'cars', ref: 3.5, roll: 1.15, fade: 0.15 }); if (o.setts) { if (!st) { o.setts.stop(0.2); o.setts = null; } else { o.setts.at(v.pos.x, v.pos.y, v.pos.z); o.setts.gain(Math.min(1.1, sp / 9), 0.12); o.setts.rate(Math.max(0.35, Math.min(2.2, sp / 8)) * dop, 0.12); } } }
       if (v.screech && !o.n) { A.play('skid', { pos: v.pos, gain: 0.5, bus: 'cars', ref: 6, len: 0.9 }); o.n = 12; } if (o.n) o.n--;
     }
     // sirens: heard from much further than engines, two at a time
@@ -98,7 +100,7 @@
     }
   }
   var _s = [null, null], ex = 0, ez = 0, has = false;
-  M.stop = function () { stop(); others.forEach(function (o) { o.eng.stop(0.1); if (o.tyre) o.tyre.stop(0.1); }); sirens.forEach(function (o) { o.l.stop(0.1); }); if (fly) { [fly.near, fly.far, fly.seat, fly.wind].forEach(function (l) { l && l.stop(0.2); }); fly = M.fly = null; } others = []; sirens = []; has = false; };
+  M.stop = function () { stop(); others.forEach(function (o) { o.eng.stop(0.1); if (o.tyre) o.tyre.stop(0.1); if (o.setts) o.setts.stop(0.1); }); sirens.forEach(function (o) { o.l.stop(0.1); }); if (fly) { [fly.near, fly.far, fly.seat, fly.wind].forEach(function (l) { l && l.stop(0.2); }); fly = M.fly = null; } others = []; sirens = []; has = false; };
   M.tick = function (ear, dt) {                          // every frame; the others ten times a second
     var p = RP.G && RP.G.player, v = p && (p.vehicle || (p.car && p.car.pos ? p.car : null)); if (!pack()) return; if (A.sfxBus.gain) A.sfxBus.gain.value = 0;      // (the old engine in vehicles.js plays into this one: silent once the real ones are here)
     mine(v, dt); rotor(ear, dt, v); tick += dt; if (tick < 0.1) return; var vx = has ? (ear.x - ex) / tick : 0, vz = has ? (ear.z - ez) / tick : 0; if (vx * vx + vz * vz > 6400) vx = vz = 0; ex = ear.x; ez = ear.z; has = true; tick = 0; pass(ear, vx, vz);

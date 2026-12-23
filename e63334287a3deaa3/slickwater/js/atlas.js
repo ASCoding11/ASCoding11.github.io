@@ -34,13 +34,14 @@
   function shape(L) { var p = new Path2D(); L.forEach(function (q) { q.forEach(function (a) { ring(p, a); p.closePath(); }); }); return p; }
   var job = null, hc = null;
   A.load = function () {
-    return job || (job = Promise.all([fetch('assets/map/map.json?v=3').then(function (r) { return r.json(); }), fetch('assets/map/more.json?v=3').then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (both) {
+    return job || (job = Promise.all([fetch('assets/map/map.json?v=3').then(function (r) { return r.json(); }), fetch('assets/map/more.json?v=7').then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (both) {
       var d = both[0], e = both[1], who = function (y, a, s) { return [y, e.arch[a], e.style[s]]; };
       D = d; var pr = document.createElement('canvas').getContext('2d'), own; hc = pr; D.man = shape([[d.man]]); own = d.land.filter(function (q) { return pr.isPointInPath(shape([q]), 0, 0); });
       D.across = shape(d.land); D.land = shape(own); D.lake = shape(d.lake); D.pier = shape(d.pier); D.green = shape(d.green); D.sport = shape(d.sport); D.parks.forEach(function (p) { p.p = shape(p.r); p.r = null; });
       D.sub = d.sub.map(function (q) { var p = new Path2D(); q[1].forEach(function (a) { ring(p, a); }); return [LINE[q[0]][0], p]; });
       var have = {}; d.places.forEach(function (q) { have[q[0]] = 1; A.places.push({ key: q[0], sort: q[1], en: [q[2], q[7]], es: [q[3] || q[2], q[8]], x: q[4], z: q[5], tier: q[6], by: e && e.facts[q[0]] ? who.apply(null, e.facts[q[0]]) : null }); });
       if (e) e.places.forEach(function (q) { if (!have[q[0]]) A.places.push({ key: q[0], sort: q[1], en: [q[2], q[7]], es: [q[3] || q[2], q[8]], x: q[4], z: q[5], tier: q[6], by: who(q[9], q[10], q[11]), at: q[12] }); });
+      if (e && e.at) A.places.forEach(function (q) { if (e.at[q.key]) q.at = e.at[q.key]; });   // (addresses.txt: the number everybody knows)
       for (var id in RP.PLACES) if (!have[id]) A.add({ key: id, sort: 'x', name: RP.PLACES[id].name, x: RP.PLACES[id].x, z: RP.PLACES[id].z, tier: 1 });
       if (RP.Boats) (RP.Boats.AT || []).forEach(function (b, i) { if (A.beyond(b[0], b[1])) return; A.add({ key: 'boat' + i, sort: 'z', name: 'Speedboat', line: 'Tied up with a knot anybody could undo.', x: b[0], z: b[1], tier: 1 }); });
       if (RP.Helis) (RP.Helis.AT || []).forEach(function (b, i) { if (A.beyond(b[0], b[1])) return; A.add({ key: 'heli' + i, sort: 'v', name: 'Helicopter', line: 'On its pad, with the doors unlocked. They trust the fence.', x: b[0], z: b[1], tier: 1 }); });
@@ -73,7 +74,7 @@
   // ---- and what each of them is: the City's table of lots (tools/map/more.py): street, number, year, floors, use
   var B = null, ljob = null;
   function unpackLots() {
-    return ljob || (ljob = unpack('assets/map/lots.bin?v=1').then(function (b) {
+    return ljob || (ljob = unpack('assets/map/lots.bin?v=2').then(function (b) {
       var v = new DataView(b), k = v.getUint32(0, true), n = v.getUint32(4, true), m = v.getUint32(8, true), u = new Uint8Array(b), o = 12 + k, i, last = 0, two = function (i) { return u[o + i] | u[o + n + i] << 8; };
       B = { S: JSON.parse(new TextDecoder().decode(u.subarray(12, o))), st: new Uint16Array(n), no: new Uint16Array(n), of: new Int32Array(m), first: new Int32Array(n).fill(-1) }; for (i = 0; i < n; i++) B.st[i] = two(i); o += n * 2; for (i = 0; i < n; i++) B.no[i] = two(i); o += n * 2;
       B.y = u.subarray(o, o + n); B.f = u.subarray(o + n, o + n * 2); B.u = u.subarray(o + n * 2, o + n * 3); o += n * 3; for (i = 0; i < m; i++) { last = (last + (u[o + i] | u[o + m + i] << 8)) & 65535; B.of[i] = last - 1; if (last && B.first[last - 1] < 0) B.first[last - 1] = i; } B.k = B.S.map(norm);
