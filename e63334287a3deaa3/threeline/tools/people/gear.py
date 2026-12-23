@@ -133,7 +133,11 @@ def cuff(g, s, d0, w, sw, off, jn='lowerarm_'):
     g.cloth(f, sw, n, 6, jn + s, (3, 1), False)
 def dez(g):
     n = g.j('neck_01')
-    for i, (y, r, o) in enumerate(((-.022, .034, .006), (.020, .031, .004), (.058, .025, .002))): p, q, a = g.loop(n + np.array([0, y, .012]), (.10 * (-1) ** i, 1, -.30), o, 34, ['neck_01', 'spine_03', 'Head'], .03); g.tube(p, r, 'magenta', 8, 12, 'neck_01' if i else 'spine_03', True)
+    p, q, a = g.loop(n + np.array([0, .012, .008]), (0, 1, .12), .0, 48, ['neck_01', 'spine_03', 'Head'], .04); c = p.mean(0); an = np.mod(np.arctan2(p[:, 0] - c[0], p[:, 2] - c[2]), 2 * np.pi); od = np.argsort(an); ang, rad = an[od], np.minimum(np.linalg.norm((p - c)[:, [0, 2]], axis=1)[od], .078)
+    def scarf(u, v):   # one wide scarf wound twice: soft folds that run a little downhill, low in front, standing at the nape
+        t = u * 2 * np.pi; r = np.interp(np.mod(t, 2 * np.pi), ang, rad, period=2 * np.pi); f = np.cos(t); w = .5 + .5 * np.sin(v * 15 + 1.3 * np.sin(t + .6) + .4 * np.sin(2 * t)); k = np.sin(min(1, v * 1.06) * np.pi) ** .6
+        y = .056 - .012 * f - v * (.120 + .030 * f); return c + np.array([np.sin(t) * (r + .010 + .046 * k + .014 * w * k), y - .012 * w * k, np.cos(t) * (r + .010 + .050 * k + .014 * w * k + .012 * v)])
+    g.cloth(scarf, 'magenta', 40, 16, 'neck_01', (8, 3))
     b = g.j('spine_03') + np.array([.03, -.10, -.175]); R = _to((0, 0, -1)); g.box(b, (.135, .165, .060), 'char', 'spine_03', R); g.box(b + np.array([0, .115, -.012]), (.138, .055, .062), 'magenta', 'spine_03', R)                                        # the courier's box
     g.band(g.j('spine_03') + np.array([0, -.06, 0]), (-.62, .78, .05), .038, 'char', .010, .006, 40); g.band(g.j('pelvis') + np.array([0, .10, 0]), (0, 1, .04), .035, 'char', .010, .006, 36)
     for s in 'lr': cuff(g, s, .03, .14, 'char', .001); cuff(g, s, .055, .022, 'magenta', .005)
@@ -155,7 +159,11 @@ def ada(g):
     def coat(u, v):   # open in front, to the shins
         t = .30 + u * (2 * np.pi - .60); r = np.interp(t, ang, rad, period=2 * np.pi) + .035 * v + .13 * v ** 1.3; f = 1 + .05 * v * np.sin(t * 9); return c + np.array([np.sin(t) * r * f, -.62 * v, np.cos(t) * r * f])
     g.cloth(coat, 'ink', 40, 10, blendj(g, 'pelvis', 'thigh', w[1], w[1] - .62), (6, 4)); g.band(w, (0, 1, 0), .05, 'leather2', .014, .006, 40)
-    g.band(g.j('neck_01') + np.array([0, -.012, .012]), (0, 1, -.42), .020, 'yellow', .012, .003, 34, 'spine_03', ['neck_01', 'spine_03'], 8)
+    # a tape measure hung round the neck: over the shoulders beside the neck, then down the front, laid on the cloth
+    for sx, l in ((1, .30), (-1, .24)):
+        n = g.j('neck_01'); P = []
+        for a in np.linspace(0, 1, 9): t = np.pi * (1 - a * .62); x = sx * np.sin(t) * .088; z = np.cos(t) * .085; m = np.hypot(g.V[:, 0] - n[0] - x, g.V[:, 2] - n[2] - z) < .022; m &= np.abs(g.V[:, 1] - n[1]) < .13; y = g.V[m, 1].max() if m.any() else n[1]; P.append(n + np.array([x, min(y - n[1], .055) + .009, z]))
+        g.tube(P, .008, 'yellow', 5, 8, 'spine_03')
     for sx, l in ((1, .34), (-1, .27)): q = g.j('spine_03') + np.array([sx * .062, .035, .128]); g.tube([q, q + np.array([sx * .012, -l * .5, .022]), q + np.array([sx * .010, -l, .002])], .009, 'yellow', 5, 5, 'spine_03')
     wr = g.j('hand_l') + unit(g.j('lowerarm_l') - g.j('hand_l')) * .05; d = unit(g.j('hand_l') - g.j('lowerarm_l')); g.ball(wr + np.array([.012, .030, .0]), (.026, .018, .026), 'red', 'lowerarm_l'); cuff(g, 'l', .035, .03, 'leather2', .006)
 def clipper(g):

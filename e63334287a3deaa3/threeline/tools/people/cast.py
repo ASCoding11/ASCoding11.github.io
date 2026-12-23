@@ -108,11 +108,11 @@ CAST = {
     'hembig': {'src': 'Professions/Sports_Male_01', 'patch': hem, 'skip': ['opacity'], 'scale': 1.22, 'size': {'body': 768, 'head': 384}, 'puff': {'spine': .05, 'upperarm': .05, 'lowerarm': .046, 'clavicle': .04, 'pelvis': .03, 'thigh': .034, 'calf': .03, 'neck': .03, 'hand': .012}},
     # families and friends
     'benny':  {'src': 'Professions/Construction_Male_02', 'skip': ['tools'], 'ops': {'body': [tint((70, 86, 62), 1, hue(190, 250, .3), .9), grime(.4, 8)], 'helmet': [tint((206, 194, 160), 1, None, .8)]}},
-    'jo':     {'src': 'Adults/Female_Adult_11'},
-    'win':    {'src': 'Adults/Male_Adult_12', 'ops': {'body': [tint((120, 86, 60), 1, both(box(0, .10, 1, .86), hue(190, 250, .15, .05)), .8)]}},
+    'jo':     {'src': 'Adults/Female_Adult_11', 'ops': {'head': [mul((.93, .90, 1.16))], 'body': [tint((92, 60, 66), 1, notskin2, .5), mul((.93, .90, 1.16), lambda a: 1 - notskin2(a))]}},
+    'win':    {'src': 'Adults/Male_Adult_12', 'ops': {'head': [tint((118, 114, 112), 1, lambda a: np.clip(ndimage.gaussian_filter(((_l(a) < 46) & (np.abs(a[..., 0] - a[..., 2]) < 30)).astype(np.float32), 14) * 1.5 - .25, 0, 1) * box(0, 0, 1, .46, 20)(a), .55), grime(.12, 9, (60, 40, 34))], 'body': [tint((120, 86, 60), 1, both(box(0, .10, 1, .86), hue(190, 250, .15, .05)), .8)]}},
     'mags':   {'src': 'Adults/Female_Adult_04'},
     'mum':    {'src': 'Professions/Medical_Female_02', 'ops': {'body': [blur(.0, .0, .0, .0) if False else (lambda a: a)]}},
-    'teo':    {'src': 'Children/Male_Child_01', 'scale': 1.0, 'ops': {'body': [heal(.38, .52, .62, .82), tint((206, 96, 62), 1, hue(185, 245, .4, .15), .9)]}},
+    'teo':    {'src': 'Children/Male_Child_01', 'scale': 1.0, 'ops': {'body': [heal(.38, .52, .62, .82), tint((66, 96, 138), 1, hue(185, 245, .4, .15), .9)]}},
     # people of the streets
     'pa': {'src': 'Adults/Male_Adult_13'}, 'pb': {'src': 'Adults/Female_Adult_05'}, 'pc': {'src': 'Adults/Male_Adult_10'}, 'pd': {'src': 'Children/Female_Child_02'}, 'pe': {'src': 'Professions/Business_Female_01'}, 'pf': {'src': 'Adults/Male_Adult_18'},
 }

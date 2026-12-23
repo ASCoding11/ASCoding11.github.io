@@ -3,7 +3,7 @@
 const fs=require('fs'),bot=fs.readFileSync(__dirname+'/fighter.js','utf8');
 const auto=`(function(){var n=0,V=THREE.Vector3,stage=-1,near=null,wait=0;window.Auto={log:[]};var f0=TL.Menu.fail;TL.Menu.fail=function(l){Auto.log.push('FAIL '+l+' '+TL.G.time.toFixed(1)+' '+JSON.stringify(TL.G.player.c.toArray().map(Math.round))+' tm '+(TL.Kit.timer&&TL.Kit.timer.t));f0(l);};var say0=TL.say;
 window.__bot=function(){n++;var P=TL.G.player,K=TL.Kit,In=TL.In;In.fake={};if(!P)return;if(K.i!==stage){stage=K.i;Auto.log.push(TL.G.time.toFixed(0)+'s stage '+stage);}
- if(TL.G.cine){Auto.cine=(Auto.cine||0)+1;In.fake={jump:n%10<3};return;}
+ if(TL.G.cine){Auto.cine=(Auto.cine||0)+1;if(!window.SCENES)In.fake={jump:n%10<3};return;}
  P.hp=Math.max(P.hp,35);
  var live=TL.G.foes.filter(f=>f.alive&&!f.ghost&&f.st!=='out');
  if(K.pulls.length&&K.pulls[0].who&&K.pulls[0].who!==P.who){if(n%40===0)TL.Team.swap(K.pulls[0].who);return;}if(K.pulls.length){var s=K.pulls[0],d=s.p.distanceTo(P.c);if(d>s.r*.6||n%400===0){var a=n*.7;P.place(s.p.x+Math.sin(a)*9,Math.max(TL.W.floor(s.p.x+Math.sin(a)*9,s.p.y+3,s.p.z+Math.cos(a)*9).y,s.p.y-9)+.1,s.p.z+Math.cos(a)*9,0);}var v=s.p.clone().sub(TL.R.camera.position);TL.Cam.yaw=Math.atan2(v.x,v.z);TL.Cam.pitch=Math.atan2(v.y,Math.hypot(v.x,v.z));TL.Cam.dirs();In.fake={pull:n%30<2};return;}
@@ -12,6 +12,9 @@ window.__bot=function(){n++;var P=TL.G.player,K=TL.Kit,In=TL.In;In.fake={};if(!P
  m=TL.Hud.marks.go;if(m){if(n%14===0){var p=m.p;if(Math.hypot(p.x-P.c.x,p.y-P.c.y,p.z-P.c.z)>2.5)P.b.place(p.x,p.y-.9,p.z,0);if(K.mv)0;}}
 };})();1`;
 const steps=[{do:bot+';'+auto}];if(process.env.CP)steps.push({do:`TL.Menu.play(${process.env.CH||1},${process.env.CP}).then(()=>1)`});
+if(process.env.SCENES){ // a picture of every line of every scene: SCENES=how many (from save point CP)
+ steps.push({do:"window.SCENES=1;window.__sc=null;window.__nl=function(){var c=TL.Cam.cine,k=TL.G.cine&&TL.talking&&TL.Hud.subT;if(k&&k!==__sc){__sc=k;return true;}return false;};var s0=TL.Hud.sub;TL.Hud.sub=function(a,b,c){TL.Hud.subT=a;s0(a,b,c);};1"});
+ for(let i=0;i<+process.env.SCENES;i++)steps.push({t:60,until:'__nl()'},{t:.7},{shot:'c'+String(i).padStart(2,'0')},{do:'TL.hush();0'});module.exports=steps;return;}
 const N=+(process.env.T||24);for(let i=0;i<N;i++){steps.push({t:10,until:'TL.Menu.at==="end"||TL.Menu.failing'});if(process.env.SHOTS)steps.push({shot:'s'+String(i).padStart(2,'0')});}
 steps.push({get:'({log:Auto.log,at:TL.Menu.at,fail:TL.Menu.failing,goal:TL.Hud.goalText,t:TL.G.time,hp:TL.G.player&&TL.G.player.hp,mode:TL.G.player.b.mode,c:TL.G.player.c.toArray(),go:TL.Hud.marks.go&&TL.Hud.marks.go.p,sp:TL.Kit.spots.map(s=>[s.id,s.p.toArray(),s.t]),foes:TL.G.foes.filter(f=>f.alive).map(f=>[f.name||f.kind,f.hp|0,f.st,f.pos?f.pos.toArray().map(Math.round):0,f.alive,!!f.rag,f.tag,f.o&&f.o.area&&[f.o.area.x0,f.o.area.x1,f.o.area.z0,f.o.area.z1,f.o.area.y].map(Math.round)])})'});
 module.exports=steps;

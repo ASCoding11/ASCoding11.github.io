@@ -195,7 +195,7 @@
       cloud: { cov: 0.36, soft: 0.34, scale: 1.6, k: 1, lit: [1.15, 1.08, 1.22], dark: [0.52, 0.50, 0.64] }, ceil: [330, 0.9], rain: 0, wet: 0.35, env: 1,
       look: { exp: 1.0, lift: 1.25, sat: 1.05, cool: [-0.004, 0.0, 0.026], warm: [1.03, 0.99, 0.98], con: 1.08, vig: 0.28, bloom: 0.10, glow: 1.1 } },
     // folded: streets overhead, the last light coming in along the open edge between them
-    fold: { beams: .6, sun: [-0.86, 0.20, 0.30], sunCol: '#ff9a78', sunI: 3.0, zenith: '#2a2450', horizon: '#ff9c80', ground: '#3a2c48', hemiSky: '#9a8fd0', hemiGround: '#8a6a86', hemiI: 1.35, fog: '#b07a92', fogD: 0.00165, fogH: 700, haze: 1.6, lit: .9, snow: 0,
+    fold: { beams: .6, sun: [-0.86, 0.20, 0.30], sunCol: '#ffc49a', sunI: 2.9, zenith: '#2a2f5c', horizon: '#f7b090', ground: '#3a3448', hemiSky: '#a6b0d8', hemiGround: '#8d8088', hemiI: 1.35, fog: '#b07a92', fogD: 0.00165, fogH: 700, haze: 1.6, lit: .9, snow: 0,
       cloud: { cov: 0.4, soft: 0.3, scale: 1.2, k: 1, lit: [1.5, 0.75, 0.70], dark: [0.20, 0.14, 0.30] }, ceil: [420, 0.9], rain: 0, wet: 0.4, env: 1,
       look: { exp: 1.18, lift: 1.3, sat: 1.12, cool: [-0.006, 0.0, 0.036], warm: [1.06, 0.98, 0.93], con: 1.08, vig: 0.32, bloom: 0.15, glow: 0.95 } },
     grey: { beams: 0, sun: [0.5, 0.6, 0.4], sunCol: '#fff4e2', sunI: 2.8, zenith: '#7f97ad', horizon: '#d6dde2', ground: '#7f7f7f', hemiSky: '#d0dcea', hemiGround: '#8a8a88', hemiI: 1.0, fog: '#cdd5da', fogD: 0.0012, fogH: 200, haze: 0.6, lit: 0, snow: 0,
