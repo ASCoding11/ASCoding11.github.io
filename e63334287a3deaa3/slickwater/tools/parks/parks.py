@@ -88,6 +88,8 @@ PARKS = {
   'teardrop2': dict(of=[400780940], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35),
   # ---- plazas and gardens between buildings
   'zuccotti': dict(of=[25026338], base='conc', pave='conc', trees=[['locust', 11]], edge=('kerb', 0.15), lamps=15, benches=0.3),
+  # the memorial (memorial.js builds its two pools; their walls and water are left out here)
+  'memorial': dict(of=[129835611], base='pale', pave='pale', trees=[['oak', 10.5]], fence=None, wall=None, edge=('kerb', 0.03), bed='ivy', houses=False, drop=[697619139, 697619140, 697722177, 697722180], **{'as': {697722178: 'none', 697722181: 'none'}}),
   'liberty': dict(of=[22926662], base='conc', pave='conc', trees=[['locust', 11]], edge=('kerb', 0.15), lamps=15, benches=0.3),
   'dag': dict(of=[6992452], base='dark', trees=[['locust', 12]], ring=7, ringIn=3, lamps=16, benches=0.3),
   'paley': dict(of=[264003876], base='conc', trees=[['locust', 11]], edge=('kerb', 0.15), noWater=True, pave='setts', benches=0, lamps=0),
