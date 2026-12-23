@@ -369,5 +369,13 @@
 {"area": "chelsea", "name": "The professors' houses on 20th Street", "at": [-668, 1.7, 1995, 40, 12]},
 {"area": "chelsea", "name": "The brick block on Sixth at 22nd", "at": [268, 1.7, 1775, 125, 14]},
 {"area": "chelsea", "name": "443 Broadway, balustrade and urns", "at": [882, 1.7, 4288, 275, 18]},
+{"area": "chelsea", "name": "The telegraph office, Fifth and 23rd", "at": [592, 1.7, 1750, 232, 16]},
+{"area": "chelsea", "name": "The piano maker's gold dome, Fifth and 22nd", "at": [592, 1.7, 1790, 205, 32]},
+{"area": "chelsea", "name": "The white dome, Fifth and 21st", "at": [560, 1.7, 1890, 125, 36]},
+{"area": "chelsea", "name": "The publisher's bookshop on Fifth", "at": [580, 1.7, 1885, 75, 20]},
+{"area": "chelsea", "name": "The Methodists' book house", "at": [592, 1.7, 1985, 220, 24]},
+{"area": "chelsea", "name": "The Goelets' arches, Broadway and 20th", "at": [700, 1.7, 1985, 130, 28]},
+{"area": "chelsea", "name": "The druggist's tower, Broadway and 18th", "at": [730, 1.7, 2142, 55, 32]},
+{"area": "chelsea", "name": "The humour magazine's building, Fifth and 16th", "at": [592, 1.7, 2296, 305, 28]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
