@@ -69,6 +69,5 @@ Mistakes already made:
 
 Midtown East's other towers (glass slabs, hotels, setback brick): `mideast-towers.json` says where they stand, `python3 -B tools/landmarks/tiers.py tools/landmarks/mideast-towers.json js/city/landmarks/mideast-towersdata.js` makes their outlines, and `js/city/landmarks/mideast-towers.js` has one line for each: its skin, colours, ground floor and top. To add one: a line in the json, one in `T` and its middle in `CUT`.
 
-More tools: `wallgaps.py` finds roof edges in the tiles with no wall under them (see its first lines). `mideastrows.py` makes `js/city/landmarks/mideast-rows.js`, the East Side's town houses, from three downloads; run it again when the tiles change, like `villages/rows.py`.
 
 More tools: `wallgaps.py` finds roof edges in the tiles with no wall under them (see its first lines). `mideastrows.py` makes `js/city/landmarks/mideast-rows.js`, the East Side's town houses, from three downloads; run it again when the tiles change, like `villages/rows.py`.
