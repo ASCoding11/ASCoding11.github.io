@@ -147,6 +147,17 @@ def poly(pts, y=0., lay=0, tint=(.5, .5, .5), up=1, wet=0, uvs=1.):
         for c in q: key = (round(c[0], 5), round(c[1], 5)); k.append(ids.setdefault(key, len(ids)))
         a, b, c = (V(*x[:2]) for x in q); cr = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); T.append(tuple(k) if (cr < 0) == (up > 0) else tuple(k[::-1]))
     v = np.array([(x, y, z) for x, z in ids]); return Mesh(v, np.tile([0, up, 0], (len(v), 1)), v[:, [0, 2]] / TILE[lay] * uvs, T, lay, tint, wet)
+PAVED = set()
+def gridpoly(pts, y=0., lay=0, tint=(.5, .5, .5), size=8., **k):
+    """A big flat polygon cut into squares, so its texture tiles stay in range and it can carry shade."""
+    import shapely; from shapely.geometry import Polygon, box as sb
+    p = Polygon(pts); x0, z0, x1, z1 = p.bounds; o = []
+    for i in range(int((x1 - x0) // size) + 1):
+        for j in range(int((z1 - z0) // size) + 1):
+            c = p.intersection(sb(x0 + i * size, z0 + j * size, x0 + (i + 1) * size, z0 + (j + 1) * size))
+            for g in getattr(c, 'geoms', [c]):
+                if g.geom_type == 'Polygon' and g.area > .02: o.append(poly(list(g.exterior.coords)[:-1], y, lay, tint, **k))
+    m = join(o); PAVED.update((round(a, 2), round(b, 2)) for a, _, b in m.v); return m
 def prism(pts, y0, y1, lay=0, tint=(.5, .5, .5), side=None, stint=None, caps=3, smoothA=30, uvs=1.):
     """Raise a polygon [(x, z), ...] from y0 to y1."""
     pts = [V(*p) for p in pts]; A = sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(pts, pts[1:] + pts[:1])); pts = pts if A > 0 else pts[::-1]; k = len(pts); out = []; sl = lay if side is None else side; m = TILE[sl]; P, N, UV, T = [], [], [], []; s = 0
@@ -229,7 +240,7 @@ class World:
     def lamp(s, x, y, z, col=(1, .66, .32), k=1., r=9., dir=None, half=None, **kw): s.lamps.append(dict(p=[round(x, 3), round(y, 3), round(z, 3)], col=list(col), k=k, r=r, **({'dir': dir, 'half': half} if dir else {}), **kw))
     def spot(s, name, x, z, yaw=0, y=0): s.spots[name] = [round(x, 2), round(y, 2), round(z, 2), round(yaw, 3)]
     def moving(s, name, pivot, *ms, yaw=0): d = s.dyn.setdefault(name, dict(p=list(pivot), yaw=yaw, ms=[])); d['ms'] += [m for m in ms if m is not None]; return d
-    def solidmesh(s): ms = [m for m, _, _ in s.parts] + [m.rot(rotY(d['yaw'])).at(*d['p']) for d in s.dyn.values() for m in d['ms']]; return join(ms)
+    def solidmesh(s): ms = [m for m, _, _ in s.parts] + [m.rot(rotY(d['yaw'])).at(*d['p']) for d in s.dyn.values() if not d.get('ghost') for m in d['ms']]; return join(ms)     # a ghost is a second look of a part, not there at the start
     def rec(s, name, M, ao, kind, **k):
         r = dict(name=name, n=len(M.v), kind=kind, at={}, **k)
         uv = M.uv - np.floor(M.uv.min(0)) if len(M.uv) else M.uv

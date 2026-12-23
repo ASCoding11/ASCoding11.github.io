@@ -115,3 +115,38 @@ def helmetball(k=1.):   # a diving helmet, scaled 1 = worn size
     return join(o).scale(k)
 def scatter(f, n, x0, x1, z0, z1, seed=0, yaw=True):
     g = np.random.default_rng(seed); return join([f(g).at(g.uniform(x0, x1), 0, g.uniform(z0, z1), g.uniform(0, 6.28) if yaw else 0) for _ in range(n)])
+def folded(P, c, lay=TIMBER, uv=None, dark=None):
+    """A sheet through a grid of points P[j, i], facing +normal of the grid, both sides drawn; dark = how deep in a fold each point is, 0..1."""
+    dy, dx = np.gradient(P, axis=0), np.gradient(P, axis=1); N = unit(np.cross(dx, dy)); ny, nx = P.shape[:2]; i = np.arange(ny * nx).reshape(ny, nx); a, b, c_, d = i[:-1, :-1].ravel(), i[:-1, 1:].ravel(), i[1:, 1:].ravel(), i[1:, :-1].ravel(); T = np.concatenate([np.column_stack([a, b, c_]), np.column_stack([a, c_, d])])
+    if uv is None: uv = np.stack(np.meshgrid(np.linspace(0, nx * .05, nx), np.linspace(0, ny * .08, ny)), -1)
+    col = np.outer(1. - .55 * (np.zeros(ny * nx) if dark is None else np.asarray(dark).ravel()), c); return Mesh(P.reshape(-1, 3), N.reshape(-1, 3), uv.reshape(-1, 2), T, lay, col)
+def netheap(g, r=.9, c=(.5, .5, .5), h=.42, floats=10, mark=None):
+    """Fishing net thrown down in a heap: folds that run out from the middle and over each other, a bunch trailing off, corks on the head rope."""
+    nu, na = 9, 45; u = np.linspace(.02, 1, nu)[:, None]; a = np.linspace(0, 2 * math.pi, na)[None]; p = g.uniform(0, 6, 6); R = r * (1 + .16 * np.sin(2 * a + p[0]) + .10 * np.sin(3 * a + p[1]) + .05 * np.sin(7 * a + p[2])); fold = .5 + .5 * np.cos(9 * a + 3.4 * u + 1.5 * np.sin(2 * a + 5 * u + p[3])); fine = .5 + .5 * np.cos(23 * a - 7 * u + 2 * np.sin(3 * a + p[4]))
+    H = h * (1 - u ** 2.4) * (1 + .22 * np.sin(2 * a + p[5]) * u) + (.10 * fold + .035 * fine) * (h / .42) * np.minimum(1, u * 4) * (1.05 - u ** 6); rr = u * R * (1 + .07 * (fold - .5) * u); P = np.stack([np.cos(a) * rr, H, np.sin(a) * rr], -1); o = [folded(P, c, TIMBER, np.stack(np.broadcast_arrays(a * r * .9, u * r * .8), -1), 1 - fold * .7 - fine * .3)]
+    for k in range(2):
+        t = g.uniform(0, 6); q = np.array([(math.cos(t + .5 * i / 7 * (1 if k else -1)) * r * (.55 + .16 * i), max(.07, h * .75 - .11 * i), math.sin(t + .5 * i / 7 * (1 if k else -1)) * r * (.55 + .16 * i)) for i in range(8)]); q[:, [0, 2]] += g.normal(size=(8, 2)) * .045; o.append(tube(q, np.array([.13, .14, .12, .11, .10, .09, .08, .05]) * r / .9, 7, TIMBER, np.array(c) * .82))
+    if mark: o = [m.damp(mark) for m in o]
+    t = np.linspace(0, 2 * math.pi * 1.35, 40) + p[0]; q = np.column_stack([np.cos(t) * r * (.52 + .30 * np.sin(1.7 * t)), np.zeros(40), np.sin(t) * r * (.52 + .30 * np.sin(1.7 * t + 1))]); d = np.hypot(q[:, 0], q[:, 2]) / r; q[:, 1] = h * (1 - np.minimum(1, d) ** 2.4) + .15; o.append(tube(q, .013, 4, TIMBER, tone(.75), caps=False))
+    for i in np.linspace(1, 38, floats).astype(int): d = unit(q[i + 1] - q[i - 1]); o.append(lathe([(.012, -.065), (.040, -.045), (.047, 0), (.040, .045), (.012, .065)], 7, PAINT, ORANGE if i % 3 else paint(0xd8cfae), sharp=80).rot(look(d) @ rotX(math.pi / 2)).at(*q[i]))
+    return join(o)
+def netmesh(P, c, w=.007):
+    """Hanging net: the cords themselves, in diamonds, along a grid of points P[j, i]."""
+    dy, dx = np.gradient(P, axis=0), np.gradient(P, axis=1); N = unit(np.cross(dx, dy)); ny, nx = P.shape[:2]; V_, N_, T = [], [], []
+    for j in range(ny - 1):
+        for i in range(nx - 1):
+            a, b = ((j, i), (j + 1, i + 1)) if (i + j) % 2 else ((j, i + 1), (j + 1, i)); p, q, n = P[a], P[b], N[a]; s = unit(np.cross(q - p, n)) * w / 2; k = len(V_); V_ += [p - s, p + s, q + s, q - s]; N_ += [n] * 4; T += [(k, k + 1, k + 2), (k, k + 2, k + 3), (k, k + 2, k + 1), (k, k + 3, k + 2)]
+    return Mesh(V_, N_, np.zeros((len(V_), 2)), T, PLASTER, c)
+def hung(w, h, seed=0, folds=6, out=.09, nx=33, ny=15, narrow=.9, hem=.12):
+    """The shape of something hung from a rail: top edge on y = 0, folds deeper toward the foot, an uneven hem."""
+    g = np.random.default_rng(seed); X = np.linspace(-1, 1, nx); Y = np.linspace(0, 1, ny)[:, None]; ph = g.uniform(0, 6, 3); H = h * (1 - hem * (.5 + .5 * np.sin(X * 5 + ph[1])))
+    return np.stack([X * w / 2 * (narrow + (1 - narrow) * Y), -Y * H - .05 * np.sin(np.linspace(0, math.pi * 3, nx)) ** 2 * (1 - Y), out * (.25 + .75 * Y) * np.sin(X * folds * math.pi + ph[0] + Y * .8) + .02 * np.sin(X * 17 + ph[2])], -1)
+def coat(c, L_=1.08, seed=0, hat=None, lay=PLASTER):
+    """A coat on its peg: shoulders, a collar, a row of buttons, two empty sleeves. Back at z = 0, the peg at y = 0."""
+    g = np.random.default_rng(seed); n = 25; a = np.linspace(0, 2 * math.pi, n); S = [(-.035, .050, .045, 0), (-.075, .095, .058, 0), (-.115, .160, .066, .0), (-.165, .212, .074, .02), (-.28, .205, .080, .04), (-.50, .196, .082, .09), (-.76, .222, .092, .15), (-L_, .262, .105, .20)]; ph = g.uniform(0, 6); P = []; K = []
+    for y, w, d, f in S: k = .5 + .5 * np.cos(a * 6 + ph + y * 1.2); P.append(np.column_stack([np.cos(a) * w * (1 + f * (k - .5)), np.full(n, y) - .03 * np.abs(np.cos(a)) * (y > -.2) + f * .06 * np.sin(a * 3 + ph), .012 + d * (1 + np.sin(a) * (1 + f * (k - .5)))])); K.append((1 - k) * f * 3.2)
+    o = [folded(np.array(P), c, lay, None, np.clip(np.array(K), 0, 1))]; c = np.asarray(c, float)
+    for s in (-1, 1): q = np.array([(.165, -.150, .085), (.225, -.24, .090), (.250, -.42, .095), (.262, -.60, .105), (.258, -.76, .125)]) * [s, 1, 1] + g.normal(size=(5, 3)) * .008; o.append(tube(q, np.array([.062, .064, .058, .055, .058]), 8, lay, c * .92))
+    o += [tube([(-.075, -.055, .055), (-.085, -.075, .095), (-.03, -.13, .150), (0, -.17, .158)], .020, 6, lay, c * .85), tube([(.075, -.055, .055), (.085, -.075, .095), (.03, -.13, .150), (0, -.17, .158)], .020, 6, lay, c * .85), tube([(0, 0, .0), (0, .012, .05), (0, .035, .065)], .010, 5, PAINT, BRASS)]; o += [lathe([(0, 0), (.013, .001), (.012, .008), (0, .009)], 7, PAINT, BRASS).rot(rotX(math.pi / 2)).at(.012, y, .160 + (.012 if y > -.4 else .02) * 1.) for y in (-.26, -.40, -.54, -.68)]
+    if hat is not None: o.append(lathe([(0, .010), (.095, .002), (.152, -.026), (.150, -.018), (.098, .015), (.088, .075), (.055, .115), (.0, .125)], 14, lay, hat, sharp=60).rot(rotX(.9)).at(0, .045, .085))
+    return join(o)
