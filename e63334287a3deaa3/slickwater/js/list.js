@@ -47,6 +47,7 @@
       city/props
       city/fronts
       city/park
+      city/medians
       city/streets
       city/shops
       city/parks
@@ -65,7 +66,8 @@
       city/parks/highline
       city/parks/central
       city/parks/memorial
-      city/parks/through`,
+      city/parks/through
+      city/parks/piers`,
 
     landmarks: `
       city/landmarks
@@ -110,11 +112,14 @@
       city/landmarks/chelsealofts
       city/landmarks/chelsea-lofts
       city/landmarks/chelsea-street city/landmarks/chelsea-corners
+      city/landmarks/chelsea-street
+      city/landmarks/chelsea-corners
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
       city/landmarks/downtownrows
       city/landmarks/downtownlofts
+      city/landmarks/downtownmarks
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -230,6 +235,7 @@
       story/lines/orders
       story/lines/races
       story/lines/sights
+      story/lines/bounties
       story/kit
       story/tower
       story/m01
@@ -254,6 +260,7 @@
       story/orders
       story/races
       story/sights
+      story/bounties
       es/story`,
 
     screens: `
@@ -267,6 +274,8 @@
       phone
       menu
       locker
+      mycars
+      credits
       here
       hints
       es/screens`,

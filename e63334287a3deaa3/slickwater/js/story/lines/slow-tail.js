@@ -144,7 +144,7 @@ fenn radio: So's the fire escape.
 fenn radio: Or the front door. If you're the front door type.
   > O la puerta principal. Si eres de los de la puerta principal.
 
-== more chat
+== more bark
 guard: What's going on down there? I'd just got the chopsticks working!
   > ¿Qué pasa allá abajo? ¡Ya les había agarrado el modo a los palillos!
 
