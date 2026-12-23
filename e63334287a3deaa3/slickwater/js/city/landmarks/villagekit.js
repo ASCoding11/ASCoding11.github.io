@@ -39,6 +39,7 @@
 
   V.body = function (k, P, H, o) {
     o = o || {}; P = L.wound(P); var n = P.length / 2, i, f = o.fronts || [];
+    if (k.hull && o.hull !== false) k.hull(P, -1, H);   // solid: a cut takes the plain building's walls out of the world too (hull: fidi.js)
     for (i = 0; i < n; i++) { if (f.indexOf(i) >= 0) continue; var j = (i + 1) % n, back = (o.rear || []).indexOf(i) >= 0; k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], 0, H, back ? o.rearS || 'vRear' : o.s || 'vParty', back ? { b: 4 } : null); }
     k.cap(P, H, o.roof || 'vTar'); if (o.par !== 0) k.parapet(P, H, o.par || 0.7, o.s || 'vParty', 0.3); (o.top || []).forEach(function (t) { k.box(t[0], t[1], t[2], t[3], H, H + t[4], t[6] || o.s || 'vParty', { yaw: t[5] || 0, plain: true, top: 'vTar' }); }); return P;
   };
