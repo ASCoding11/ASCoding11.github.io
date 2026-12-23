@@ -57,11 +57,30 @@
     return bend ? Math.max(d, 5) : d;
   }
   function order(l, dir) { return l.map(function (o, i) { return i; }).sort(function (a, b) { return (l[a] - l[b]) * dir; }); }   // left to right, as the driver sees them
+  // Here and there the sidewalk is wider, or the roadway further over, than the street's own numbers say: all its lanes move sideways together
+  // there, a little at a time, as far as the pavement allows. Every 3 m along the street; metres to add to a lane's place across it
+  var asideOf = new Map();
+  function plainEnd(n) { return n.e.filter(function (i) { return R().E[i].ok; }).length < 3; }
+  function shifts(e) {
+    var o = asideOf.get(e.i); if (o !== undefined) return o; var K = RP.City && RP.City.kind; o = null; if (!K || e.kind !== 'street' || e.Y) return null;
+    var lo = 1e9, hi = -1e9, all = e.f.concat(e.r), n = Math.max(2, Math.ceil(e.L / 3) + 1), i, d, any = false; all.forEach(function (q) { lo = Math.min(lo, q); hi = Math.max(hi, q); }); o = new Float32Array(n);
+    for (i = 0; i < n; i++) {
+      var s = e.L * i / (n - 1), mid = (lo + hi) / 2, a = 0, b = 0, k; R().at(e, s, mid, _p); k = K(_p.x, _p.z); if (k === 255) return null; if (k !== 0 && k !== 8) continue;
+      for (d = 0.5; d < 16; d += 0.5) { R().at(e, s, mid + d, _p); k = K(_p.x, _p.z); if (k !== 0 && k !== 8) break; b = d; } for (d = 0.5; d < 16; d += 0.5) { R().at(e, s, mid - d, _p); k = K(_p.x, _p.z); if (k !== 0 && k !== 8) break; a = d; }
+      var h = (hi - lo) / 2, nb = h + 1.1 - b, na = h + 1.1 - a; if (nb > 0 && na < 0) o[i] = -Math.min(nb, -na, 3); else if (na > 0 && nb < 0) o[i] = Math.min(na, -nb, 3); if (o[i]) any = true;
+    }
+    if (any) { var g = 0.13 * e.L / (n - 1); if (plainEnd(R().N[e.a])) o[0] = 0; if (plainEnd(R().N[e.b])) o[n - 1] = 0;
+      for (i = 1; i < n; i++) if (Math.abs(o[i]) < Math.abs(o[i - 1]) - g) o[i] = o[i - 1] - Math.sign(o[i - 1]) * g; for (i = n - 2; i >= 0; i--) if (Math.abs(o[i]) < Math.abs(o[i + 1]) - g) o[i] = o[i + 1] - Math.sign(o[i + 1]) * g;
+      if (plainEnd(R().N[e.a])) for (i = 0; i < n && Math.abs(o[i]) > i * g; i++) o[i] = Math.sign(o[i]) * i * g; if (plainEnd(R().N[e.b])) for (i = n - 1; i >= 0 && Math.abs(o[i]) > (n - 1 - i) * g; i--) o[i] = Math.sign(o[i]) * (n - 1 - i) * g; }
+    else o = null; asideOf.set(e.i, o); return o;
+  }
+  function aside(o, e, s) { if (!o) return 0; var f = M.clamp(s / e.L, 0, 1) * (o.length - 1), i = Math.min(o.length - 2, f | 0); return o[i] + (o[i + 1] - o[i]) * (f - i); }
+  X.lane = lane;   // (for tests)
   function lane(e, dir, n) {
     var k = e.i * 16 + (dir > 0 ? 0 : 8) + n, o = pieces.get(k); if (o) return o;
     var l = dir > 0 ? e.f : e.r, off = l[n], ta = trim(e, false), tb = trim(e, true); if (ta + tb > e.L - 1) { var q = Math.max(0.05, e.L - 1) / (ta + tb); ta *= q; tb *= q; }
-    var t0 = dir > 0 ? ta : tb, t1 = dir > 0 ? tb : ta, L = e.L - ta - tb, m = Math.max(2, Math.ceil(L / 3) + 1), P = [], Y = [], i, j;
-    for (i = 0; i < m; i++) { var s = t0 + L * i / (m - 1); R().at(e, dir > 0 ? s : e.L - s, off, _p); P.push(_p.x, _p.z); Y.push(_p.y); }
+    var t0 = dir > 0 ? ta : tb, t1 = dir > 0 ? tb : ta, L = e.L - ta - tb, m = Math.max(2, Math.ceil(L / 3) + 1), P = [], Y = [], i, j, sh = shifts(e);
+    for (i = 0; i < m; i++) { var s = t0 + L * i / (m - 1); if (dir < 0) s = e.L - s; R().at(e, s, off + aside(sh, e, s), _p); P.push(_p.x, _p.z); Y.push(_p.y); }
     if (e.S.length > 2) for (j = 0; j < 4; j++) { var x = P[0], z = P[1]; for (i = 1; i < m - 1; i++) { var nx = (x + P[i * 2] * 2 + P[i * 2 + 2]) / 4, nz = (z + P[i * 2 + 1] * 2 + P[i * 2 + 3]) / 4; x = P[i * 2]; z = P[i * 2 + 1]; P[i * 2] = nx; P[i * 2 + 1] = nz; } }
     o = make(P, 0, 0, e.Y ? function (t) { t *= m - 1; var a = Math.min(m - 2, Math.floor(t)); return Y[a] + (Y[a + 1] - Y[a]) * (t - a); } : null); speeds(o, e.v);
     o.kind = 0; o.e = e; o.dir = dir; o.n = n; o.off = off * dir; o.rank = order(l, dir).indexOf(n); o.of = l.length; o.node = R().N[dir > 0 ? e.b : e.a]; o.ctl = R().ends(e, dir); o.go = null;

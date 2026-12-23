@@ -71,6 +71,7 @@
   function from(o) { var F = G.focus, i, p; for (i = 0; i < 6; i++) { p = o.P[Math.floor(Math.random() * o.P.length)]; if (p && p.to.length && Math.hypot(p.x - F.x, p.z - F.z) < 95 && still(o, p)) return { x: p.x, z: p.z, yaw: Math.random() * 6.28, pose: 'idle', at: p }; } return null; }
   function stroll(m) {   // on to the next point, seldom back
     var s = m.spot, p = s.p.at, b = null, bs = -9, i; s.legs = (s.legs || 0) + 1; for (i = p.to.length - 1; i >= 0; i--) { var q = p.to[i]; if (!still(s.o, q)) continue; var w = Math.atan2(q.x - p.x, q.z - p.z), k = (s.w == null ? 0 : Math.cos(w - s.w)) + Math.random() * 0.7; if (k > bs) { bs = k; b = q; s.w2 = w; } }
+    if (b && !clear(p, b, s.o)) { p.to.splice(p.to.indexOf(b), 1); i = b.to.indexOf(p); if (i >= 0) b.to.splice(i, 1); if (p.to.length) { s.legs--; stroll(m); return; } b = null; }   // (something stands there by now)
     if (!b || s.legs > 14) { leave(m); return; } s.w = s.w2; s.p.at = b; RP.Peds.go(m, b.x + (Math.random() - 0.5) * 0.4, b.z + (Math.random() - 0.5) * 0.4, m.top * 0.95, function (k, there) { if (k.spot) { if (there) stroll(k); else { k.state = 'act'; k.until = 1e9; leave(k); } } });
   }
 
