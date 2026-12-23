@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Intro film: the narrator now speaks on iPhone": "Película de introducción: el narrador ya habla en iPhone",
+    "Pressing Sound in the intro film now starts the narrator's voice on iPhone and iPad, where it used to stay silent.": "Al pulsar Sound en la película de introducción, la voz del narrador ya suena en iPhone y iPad, donde antes se quedaba en silencio.",
+    "If your phone is on silent, switch that off to hear it.": "Si tu teléfono está en silencio, quítalo para oírla.",
+    "Explore: Princeton's buildings now show on more phones": "Explore: los edificios de Princeton ya se ven en más teléfonos",
+    "Explore": "Explore",
+    "3D": "3D",
+    "Some Android phones could leave the buildings out. They now draw the whole campus.": "Algunos teléfonos Android podían dejar fuera los edificios. Ahora dibujan todo el campus.",
     "Explore: walk around Princeton in 3D": "Explore: recorre Princeton en 3D",
     "Explore": "Explore",
     "3D": "3D",
