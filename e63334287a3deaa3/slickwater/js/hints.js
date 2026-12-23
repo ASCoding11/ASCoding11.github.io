@@ -49,7 +49,7 @@
     if (now) { if (left <= 0 || busy || S.done[now.id] || now.on && now.on !== (v ? 'car' : 'foot')) hide(6); return; }
     pause -= 0.25 * Hi.rate; for (i = 0; i < L.length; i++) {
       h = L[i]; if (S.done[h.id] || (S.n[h.id] || 0) >= 2 || h.on && h.on !== (v ? 'car' : 'foot') || touching() && !h.touch) continue;
-      if (!h.when(p, v)) { held[h.id] = 0; continue; } held[h.id] = (held[h.id] || 0) + 0.25 * Hi.rate; if (busy || pause > 0 || held[h.id] < h.wait) continue;
+      if (!h.when(p, v)) { held[h.id] = Math.min(0, (held[h.id] || 0) + 0.25 * Hi.rate); continue; } held[h.id] = (held[h.id] || 0) + 0.25 * Hi.rate; if (busy || pause > 0 || held[h.id] < h.wait) continue;
       now = h; Hi.cur = h.id; S.n[h.id] = (S.n[h.id] || 0) + 1; held[h.id] = -150; left = 9; draw(); el.classList.add('on'); return;
     }
   }
