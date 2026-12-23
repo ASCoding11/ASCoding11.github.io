@@ -1,0 +1,47 @@
+list: y_w_britspell
+# Name a word that British people spell differently (like COLOUR)
+
+[said]
+Colour
+Favourite
+Grey
+--- 3
+Theatre
+Centre
+Neighbour
+Flavour
+Honour
+Mum
+Realise
+--- 10
+Organise
+Travelling
+Cancelled
+Behaviour
+Humour
+Pyjamas
+Labour
+Doughnut
+Tyre
+Metre
+Litre
+Defence
+Cheque
+Catalogue
+Dialogue
+Apologise
+Aluminium
+Recognise
+Rumour
+Aeroplane
+--- 30
+
+[gem]
+Manoeuvre
+Moustache
+Plough
+Sceptical
+Encyclopaedia
+Kerb
+Paediatrician
+Sulphur

@@ -1,0 +1,53 @@
+list: y_lifen_officejobs
+# Name a job someone does in an office (like accountant)
+
+[said]
+Boss
+Accountant
+Secretary
+--- 3
+Manager
+CEO
+Receptionist
+Janitor
+Assistant
+HR
+Lawyer
+--- 10
+Clerk
+Intern
+Banker
+Salesman
+Supervisor
+Programmer
+IT
+Bookkeeper
+Editor
+Telemarketer
+Security guard
+Typist
+Marketing
+Engineer
+President
+Vice president
+Customer service representative
+Graphic designer
+Financial advisor
+Real estate agent
+--- 30
+
+[lure]
+Architect
+Office manager
+Insurance agent
+Journalist
+
+[gem]
+Actuary
+Auditor
+CFO
+Payroll clerk
+Mail room clerk
+Data analyst
+Copywriter
+Paralegal

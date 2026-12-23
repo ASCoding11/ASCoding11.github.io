@@ -1,0 +1,47 @@
+list: y_sc_drone
+# Name something a drone could do or carry
+
+[said]
+take pictures
+deliver packages
+deliver food
+--- 3
+fly
+video
+spy
+race
+light show
+deliver medicine
+look for lost people
+--- 10
+crash
+mail
+toy
+phone
+flashlight
+water
+follow you
+hover
+film movies
+watch animals
+flips
+spray crops
+flag
+check on crops
+book
+look at houses
+map land
+go up high
+drop things
+play tag
+--- 30
+
+[gem]
+plant trees
+blood for a hospital
+life preserver
+inspect power lines
+put out fires
+look inside a volcano
+herd sheep
+deliver a proposal ring

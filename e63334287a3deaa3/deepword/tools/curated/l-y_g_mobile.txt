@@ -1,0 +1,42 @@
+list: y_g_mobile
+# Name a game people play on a phone or tablet
+
+[said]
+Candy Crush Saga
+Subway Surfers
+Roblox
+--- 3
+Minecraft
+Among Us
+Clash of Clans
+Clash Royale
+Brawl Stars
+Angry Birds
+Temple Run
+--- 10
+Pokémon Go
+Fruit Ninja
+Geometry Dash
+Flappy Bird
+Wordle
+Hay Day
+2048
+Crossy Road
+Royal Match
+8 Ball Pool
+Monopoly Go!
+Jetpack Joyride
+Fortnite
+My Talking Tom
+Doodle Jump
+Hill Climb Racing
+Homescapes
+Solitaire
+GamePigeon
+
+[gem]
+Cut the Rope
+Snake
+Tiny Wings
+Neko Atsume
+Alto's Adventure

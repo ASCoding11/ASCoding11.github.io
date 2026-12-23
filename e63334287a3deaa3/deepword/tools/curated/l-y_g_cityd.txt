@@ -1,0 +1,47 @@
+list: y_g_cityd
+# Name a city that starts with D
+
+[said]
+Dallas
+Denver
+Detroit
+--- 3
+Dublin
+Dubai
+Delhi
+Des Moines
+Dayton
+Daytona Beach
+Durham
+--- 10
+Dakar
+Doha
+Damascus
+Dhaka
+Dusseldorf
+Duluth
+Dresden
+Dover
+Danbury
+Darwin
+Destin
+Durban
+Dearborn
+Decatur
+Dubrovnik
+Dortmund
+Davenport
+Da Nang
+Dijon
+Dundee
+--- 30
+
+[gem]
+Dushanbe
+Dodoma
+Djibouti
+Dunedin
+Dalian
+Daegu
+Dodge City
+Dnipro

@@ -55,6 +55,7 @@
     RP.Cam.reset(p);
     RP.Alert.reset(m.alert);
     m.setup(mm);
+    if (RP.Goals) RP.Goals.start(mm, was);
     if (was) { p.kills = was.kills; p.shots = was.shots; p.hits = was.hits; if (was.unseen != null) mm.unseen = was.unseen; }
     // cars and a launch to take (map data: RP.map.vehicles = [[type, x, z, yaw], ...]; a mission can add its own)
     ((RP.map && RP.map.vehicles) || [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, -Math.PI / 2], ['boat', 30, 52, Math.PI / 2]]).concat(m.vehicles || []).forEach(function (v) { RP.Vehicles.spawn(v[0], v[1], v[2], v[3], v[4]); });
@@ -86,7 +87,7 @@
     var s = mm.def.steps[mm.step]; if (!s) return;
     RP.HUD.objective(s.text, s.sub);
     G.objPos = s.at ? new T.Vector3(s.at.x, s.at.y || 0, s.at.z) : null;
-    if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, eased: RP.Locker ? RP.Locker.eased() : true }; Run.cpKit = { armour: G.player.armour, mods: {} }; for (var w in G.player.inv) if (G.player.inv[w].mods) Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods); if (mm.step > 0) RP.emit('toast', 'Checkpoint'); if (G.running) keep(); }
+    if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, eased: RP.Locker ? RP.Locker.eased() : true, goals: RP.Goals ? RP.Goals.keep() : null }; Run.cpKit = { armour: G.player.armour, mods: {} }; for (var w in G.player.inv) if (G.player.inv[w].mods) Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods); if (mm.step > 0) RP.emit('toast', 'Checkpoint'); if (G.running) keep(); }
     if (s.enter) s.enter(mm);
     if (mm.step > 0) RP.Audio.ui('objective');
   }
@@ -162,6 +163,7 @@
     $('resRows').innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + (r[1] === true ? 'Yes' : r[1] === false ? 'No' : r[1]) + '</b></div>'; }).join('');
     if (why) $('resRows').innerHTML = '<p class="tip">' + RP.t(why) + '</p>';
     else if (!won && !d.job && d.tips) { var tp = d.tips[Run.tip = ((Run.tip == null ? -1 : Run.tip) + 1) % d.tips.length]; $('resRows').innerHTML = '<p class="tip">' + RP.t(tp) + '</p>'; }
+    if (RP.Goals) RP.Goals.finished(won);
     if (RP.Locker) RP.Locker.finished(won, d, mm, !mm.from, $('resRows').parentNode);
     $('resRetry').textContent = won ? 'Play again' : (Run.cp ? 'Retry from checkpoint' : 'Retry');
     $('resRetry').onclick = function () { Run.start(mm.id, won ? 0 : (Run.cp || 0)); };
@@ -256,7 +258,7 @@
     mapFrom = from; G.paused = true; sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);
     showScreen('map'); unlockPointer(); RP.Map.open();
   }
-  function pauseText() { $('pObj').textContent = RP.again(RP.HUD.obj.text); $('pHint').textContent = RP.again(RP.HUD.obj.sub); }
+  function pauseText() { $('pObj').textContent = RP.again(RP.HUD.obj.text); $('pHint').textContent = RP.again(RP.HUD.obj.sub); if (RP.Goals) RP.Goals.paused(); }
   RP.on('wantPause', function () { pause(true); });
   // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
   document.addEventListener('backroom:lang', function () { offer(); listMissions(); if (G.running) pauseText(); });
@@ -268,9 +270,9 @@
       var m = RP.missions.list[id], rec = RP.save.done[id] || {};
       if (m.job) {
         if (!jobs) { jobs = true; html += '<h3 class="mhead">Jobs <span>Play them again for a better medal</span></h3>'; }
-        html += '<button class="mcard job" data-m="' + id + '"><span class="mnum">' + m.kind + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' + RP.Jobs.line(m, rec) + '</button>'; return;
+        html += '<button class="mcard job" data-m="' + id + '"><span class="mnum">' + m.kind + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' + RP.Goals.card(id) + RP.Jobs.line(m, rec) + '</button>'; return;
       }
-      html += '<button class="mcard" data-m="' + id + '"><span class="mnum">' + (m.free ? 'Open world' : RP.t('Mission {n}', { n: m.num })) + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' +
+      html += '<button class="mcard" data-m="' + id + '"><span class="mnum">' + (m.free ? 'Open world' : RP.t('Mission {n}', { n: m.num })) + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' + RP.Goals.card(id) +
         (rec.done ? '<span class="mdone">' + RP.t('Completed') + (rec.ghost ? ' · ' + RP.t('Ghost') : '') + (rec.best > 0 && rec.best < 1e9 ? ' · ' + RP.t('Best {v}', { v: mmss(rec.best) }) : '') + '</span>' : '') + '</button>';
     });
     list.innerHTML = html;
@@ -365,9 +367,8 @@
         var sdt = dt * G.scale;
         if (G.hitstop > 0) { G.hitstop -= dt; sdt *= 0.05; }
         acc += sdt; var n = 0;
-        while (acc >= STEP && n < 6) { keepPrev(); simStep(STEP); acc -= STEP; n++; }
+        while (acc >= STEP && n < 6) { keepPrev(); simStep(STEP); RP.In.clearEdges(); acc -= STEP; n++; }   // (a press is for one step only: a slow machine runs several a frame, and Sneak would go on and off again)
         if (n >= 6) acc = 0;
-        if (n > 0) RP.In.clearEdges();
         blend(acc / STEP);
         RP.Cam.update(dt, p);
         RP.Player.frame(p, sdt);
@@ -437,6 +438,7 @@
     RP.Combat.step(dt);
     RP.Rag.update(dt);
     RP.Alert.step(dt);
+    if (RP.Goals) RP.Goals.step(dt);
     stepMission(dt);
   }
   // frame-time readout (?fps) and the numbers the tests read

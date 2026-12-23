@@ -1,0 +1,45 @@
+list: y_sp_socdef
+# Name a soccer player who is, or was, a defender
+
+[said]
+Virgil van Dijk
+Sergio Ramos
+Gerard Piqué
+--- 3
+Marcelo
+Trent Alexander-Arnold
+Harry Maguire
+Thiago Silva
+Andrew Robertson
+Jordi Alba
+Alphonso Davies
+--- 10
+Antonio Rüdiger
+Rúben Dias
+William Saliba
+John Stones
+Kyle Walker
+Raphaël Varane
+Paolo Maldini
+Roberto Carlos
+Pepe
+João Cancelo
+Cristian Romero
+Pau Cubarsí
+Antonee Robinson
+David Alaba
+Kalidou Koulibaly
+Rio Ferdinand
+John Terry
+Carles Puyol
+Franz Beckenbauer
+Cafu
+--- 30
+
+[gem]
+Fabio Cannavaro
+Franco Baresi
+Bobby Moore
+Alexi Lalas
+Nemanja Vidić
+Philipp Lahm

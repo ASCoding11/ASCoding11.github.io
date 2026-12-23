@@ -1,0 +1,41 @@
+list: y_c_wizard
+# Name a wizard, witch or magic user from a story, movie, show or game
+
+[said]
+Harry Potter
+Gandalf
+Merlin
+--- 3
+Hermione Granger
+Albus Dumbledore
+Ron Weasley
+Elsa
+Voldemort
+Doctor Strange
+Severus Snape
+--- 10
+The Wizard of Oz
+Maleficent
+Elphaba
+Jafar
+Fairy Godmother
+Sabrina
+Glinda
+Wicked Witch of the West
+Ursula
+Saruman
+Scarlet Witch
+Hagrid
+Alex Russo
+Howl
+Loki
+Zatanna
+Minerva McGonagall
+Yen Sid
+
+[gem]
+Radagast
+Morgan le Fay
+Prospero
+Madam Mim
+Rincewind

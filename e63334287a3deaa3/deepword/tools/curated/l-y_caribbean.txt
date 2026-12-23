@@ -1,0 +1,38 @@
+list: y_caribbean
+# Name a food from the Caribbean or Jamaica
+
+[said]
+jerk chicken
+rice and peas
+plantains
+--- 3
+curry goat
+oxtail
+beef patty
+cuban sandwich
+mango
+coconut
+conch fritters
+--- 10
+coconut shrimp
+mofongo
+coco bread
+roti
+tostones
+ackee and saltfish
+banana
+pineapple
+jerk pork
+callaloo
+fried fish
+rum cake
+black beans
+empanadas
+lobster
+
+[gem]
+doubles
+pepperpot
+pikliz
+bammy
+cou cou and flying fish

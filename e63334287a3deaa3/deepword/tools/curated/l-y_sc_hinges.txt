@@ -1,0 +1,44 @@
+list: y_sc_hinges
+# Name something with a hinge or a door that opens
+
+[said]
+door
+car
+refrigerator
+--- 3
+cabinet
+oven
+laptop
+closet
+locker
+gate
+microwave
+--- 10
+box
+washing machine
+window
+garage
+toilet
+dishwasher
+book
+bus
+mailbox
+flip phone
+elevator
+school
+airplane
+treasure chest
+dollhouse
+piano
+suitcase
+barn
+
+[gem]
+advent calendar
+glasses
+TARDIS
+clam
+elbow
+doggy door
+cuckoo clock
+waffle iron

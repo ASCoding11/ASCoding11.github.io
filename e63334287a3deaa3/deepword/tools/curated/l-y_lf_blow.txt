@@ -1,0 +1,57 @@
+list: y_lf_blow
+# Name something people blow on, blow up or blow out
+
+[said]
+Balloon
+Bubbles
+Candle
+--- 3
+Birthday candles
+Nose
+Whistle
+Bubble gum
+Kiss
+Trumpet
+Horn
+--- 10
+Air
+Hot food
+Soup
+Flute
+Dandelion
+Party horn
+Bomb
+Hot chocolate
+Pool float
+Fire
+Air mattress
+Coffee
+Beach ball
+Tire
+Leaves
+Building
+Smoke rings
+Fuse
+Kazoo
+Tissue
+--- 30
+
+[lure]
+Hot pizza
+Saxophone
+Harmonica
+Tuba
+Hot cocoa
+Recorder
+Bouncy house
+Pinwheel
+
+[gem]
+Three Little Pigs' houses
+An old Nintendo cartridge
+Dice for luck
+A fogged-up window
+Raspberry on a baby's belly
+Blow dart
+Conch shell
+Eyelash for a wish

@@ -1,0 +1,43 @@
+list: y_scaly
+# Name an animal with scales
+
+[said]
+Snake
+Fish
+Lizard
+--- 3
+Crocodile
+Iguana
+Turtle
+Gecko
+Goldfish
+Komodo dragon
+Dinosaur
+--- 10
+Rattlesnake
+Bearded dragon
+Python
+Salmon
+Chameleon
+Cobra
+Koi
+Boa constrictor
+Shark
+Trout
+Anaconda
+Tuna
+Betta fish
+Bass
+Tortoise
+Armadillo
+Ball python
+
+[gem]
+Pangolin
+Skink
+Caiman
+Arapaima
+Tuatara
+Gila monster
+Butterfly
+Gar

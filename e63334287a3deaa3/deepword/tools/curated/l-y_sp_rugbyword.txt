@@ -1,0 +1,43 @@
+list: y_sp_rugbyword
+# Name a rugby word
+
+[said]
+scrum
+try
+tackle
+--- 3
+ball
+pass
+kick
+conversion
+ruck
+maul
+line out
+--- 10
+fly half
+scrum half
+prop
+penalty
+knock on
+fullback
+winger
+forward
+back
+six nations
+mouthguard
+flanker
+captain
+world cup
+referee
+team
+field
+sevens
+all blacks
+
+[gem]
+garryowen
+grubber kick
+jackal
+number eight
+haka
+sin bin

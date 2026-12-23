@@ -1,0 +1,40 @@
+list: y_g_timezone
+# Name a time zone (like Eastern Time)
+
+[said]
+Eastern Time
+Pacific Time
+Central Time
+--- 3
+Mountain Time
+Greenwich Mean Time
+Hawaii Time
+Alaska Time
+Atlantic Time
+Coordinated Universal Time
+Central European Time
+--- 10
+British Summer Time
+Japan Standard Time
+Indian Standard Time
+Australian Eastern Time
+Eastern European Time
+Newfoundland Time
+China Standard Time
+Moscow Time
+Western European Time
+New Zealand Time
+Arabia Standard Time
+Samoa Time
+Korea Standard Time
+Australian Central Time
+Australian Western Time
+Singapore Time
+
+[gem]
+Nepal Time
+Chamorro Time
+Zulu Time
+Chatham Time
+Lord Howe Time
+Azores Time

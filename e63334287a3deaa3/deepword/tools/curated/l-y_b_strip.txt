@@ -1,0 +1,41 @@
+list: y_b_strip
+# Name a comic strip from the newspaper
+
+[said]
+Garfield
+Peanuts
+Calvin and Hobbes
+--- 3
+Family Circus
+Dennis the Menace
+The Far Side
+Zits
+Blondie
+Beetle Bailey
+Pearls Before Swine
+--- 10
+Marmaduke
+Baby Blues
+Popeye
+Hägar the Horrible
+Foxtrot
+Mutts
+Big Nate
+For Better or For Worse
+Doonesbury
+Nancy
+Sally Forth
+B.C.
+Cathy
+The Wizard of Id
+Bizarro
+Pickles
+Heathcliff
+Get Fuzzy
+
+[gem]
+Ziggy
+Little Orphan Annie
+Bloom County
+Hi and Lois
+Rhymes with Orange

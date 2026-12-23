@@ -1,0 +1,42 @@
+list: y_p_canada
+# Name a famous person from Canada
+
+[said]
+Justin Bieber
+Ryan Reynolds
+Drake
+--- 3
+Jim Carrey
+Shawn Mendes
+Celine Dion
+Wayne Gretzky
+Tate McRae
+Avril Lavigne
+Keanu Reeves
+--- 10
+The Weeknd
+Ryan Gosling
+Seth Rogen
+Mike Myers
+Michael Bublé
+Finn Wolfhard
+Sidney Crosby
+Shania Twain
+Connor McDavid
+Rachel McAdams
+Simu Liu
+Alex Trebek
+Will Arnett
+Michael Cera
+John Candy
+Lilly Singh
+Neil Young
+William Shatner
+
+[gem]
+Terry Fox
+James Naismith
+Alexander Graham Bell
+Lucy Maud Montgomery
+Chris Hadfield
+Dan Aykroyd

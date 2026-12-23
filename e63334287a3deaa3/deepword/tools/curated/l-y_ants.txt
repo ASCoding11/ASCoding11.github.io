@@ -1,0 +1,38 @@
+list: y_ants
+# Name a kind of ant
+
+[said]
+Fire ant
+Carpenter ant
+Black ant
+--- 3
+Army ant
+Queen ant
+Bullet ant
+Worker ant
+Leafcutter ant
+Flying ant
+Sugar ant
+--- 10
+Soldier ant
+Harvester ant
+Weaver ant
+Pharaoh ant
+Garden ant
+Wood ant
+Crazy ant
+Honeypot ant
+Trap-jaw ant
+Little black ant
+Argentine ant
+Velvet ant
+Pavement ant
+Ghost ant
+
+[gem]
+Acrobat ant
+Bulldog ant
+Jack jumper ant
+Dracula ant
+Turtle ant
+Saharan silver ant

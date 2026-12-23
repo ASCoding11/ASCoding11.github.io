@@ -1,0 +1,36 @@
+list: y_g_la
+# Name a city or town in Louisiana
+
+[said]
+New Orleans
+Baton Rouge
+Shreveport
+--- 3
+Lafayette
+Lake Charles
+Monroe
+Metairie
+Alexandria
+Houma
+Slidell
+--- 10
+Bossier City
+Natchitoches
+Kenner
+Mandeville
+Hammond
+Gretna
+Ruston
+Covington
+New Iberia
+Thibodaux
+Opelousas
+Chalmette
+Gonzales
+Grambling
+
+[gem]
+Breaux Bridge
+St. Francisville
+Eunice
+Ponchatoula

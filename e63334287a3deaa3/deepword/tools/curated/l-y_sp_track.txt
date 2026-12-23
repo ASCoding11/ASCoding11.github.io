@@ -1,0 +1,47 @@
+list: y_sp_track
+# Name a car, motorcycle or bike race track
+
+[said]
+Daytona International Speedway
+Indianapolis Motor Speedway
+Talladega Superspeedway
+--- 3
+Monaco
+Silverstone
+Nürburgring
+Monza
+Charlotte Motor Speedway
+Le Mans
+Spa-Francorchamps
+--- 10
+Bristol Motor Speedway
+Suzuka
+Circuit of the Americas
+Laguna Seca
+Las Vegas Motor Speedway
+Watkins Glen
+Texas Motor Speedway
+Interlagos
+Darlington Raceway
+Martinsville Speedway
+Miami International Autodrome
+Atlanta Motor Speedway
+Pocono Raceway
+Dover Motor Speedway
+Michigan International Speedway
+Richmond Raceway
+Top Gear Test Track
+Road America
+Phoenix Raceway
+Eldora Speedway
+--- 30
+
+[gem]
+Brands Hatch
+Imola
+Road Atlanta
+Bathurst
+Bonneville Speedway
+Zandvoort
+Knoxville Raceway
+Lime Rock Park

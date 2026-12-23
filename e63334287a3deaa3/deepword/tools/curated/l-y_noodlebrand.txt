@@ -1,0 +1,47 @@
+list: y_noodlebrand
+# Name a brand of noodles, pasta, rice or soup
+
+[said]
+maruchan
+top ramen
+cup noodles
+--- 3
+barilla
+campbell's
+kraft
+progresso
+chef boyardee
+spaghettios
+velveeta
+--- 10
+buldak
+annie's
+uncle ben's
+minute rice
+rice-a-roni
+shin
+indomie
+knorr
+great value
+hamburger helper
+ronzoni
+lipton
+mueller's
+stouffer's
+easy mac
+banza
+pasta roni
+instant lunch
+nongshim
+prego
+--- 30
+
+[gem]
+sapporo ichiban
+san giorgio
+de cecco
+creamette
+mike's mighty good
+immi
+momofuku
+zatarain's

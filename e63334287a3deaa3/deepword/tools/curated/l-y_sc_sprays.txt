@@ -1,0 +1,47 @@
+list: y_sc_sprays
+# Name something that sprays, squirts or shoots out water or another liquid
+
+[said]
+hose
+water gun
+sprinkler
+--- 3
+shower
+spray bottle
+whale
+fire hydrant
+skunk
+faucet
+fire hose
+--- 10
+elephant
+water fountain
+spray paint
+windshield wipers
+octopus
+perfume
+volcano
+hair spray
+geyser
+ketchup bottle
+mustard bottle
+Windex
+bug spray
+sunscreen
+fire extinguisher
+dolphin
+llama
+dishwasher
+pressure washer
+water balloon
+--- 30
+
+[gem]
+splash pad
+clown's flower
+Febreze
+archerfish
+spitting cobra
+car wash
+bombardier beetle
+turkey baster

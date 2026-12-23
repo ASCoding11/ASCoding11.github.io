@@ -1,0 +1,56 @@
+list: y_lifen_m_us
+# Name a model of car made by an American company: Ford, Chevy, Dodge, Tesla and so on
+
+[said]
+Ford Mustang
+Ford F-150
+Chevy Camaro
+--- 3
+Chevy Corvette
+Dodge Charger
+Dodge Challenger
+Tesla Model 3
+Tesla Model Y
+Tesla Cybertruck
+Tesla Model S
+--- 10
+Tesla Model X
+Chevy Silverado
+Ford Explorer
+Chevy Malibu
+Ford Fusion
+Chevy Tahoe
+Chevy Impala
+Ford Focus
+Ford Escape
+Ford Bronco
+Chevy Suburban
+Dodge Ram
+Jeep Wrangler
+Ford Taurus
+Ford Ranger
+Ford Model T
+Chevy Equinox
+Dodge Durango
+Ford Expedition
+Chevy Cruze
+--- 30
+
+[lure]
+Dodge Demon
+Tesla Roadster
+Hellcat
+Chrysler 300
+Ford GT
+Jeep Grand Cherokee
+Chevy Spark
+
+[gem]
+Ford Pinto
+Ford Fiesta
+Ford Crown Victoria
+Chevy Volt
+Dodge Neon
+Chrysler PT Cruiser
+Chevy Bel Air
+Cadillac Escalade

@@ -1,0 +1,57 @@
+list: y_lf_partytheme
+# Name a theme for a party
+
+[said]
+Halloween
+Princess
+Superhero
+--- 3
+Birthday
+Hawaiian
+Pool party
+80s
+Unicorn
+Pirate
+Disney
+--- 10
+Barbie
+Christmas
+Dinosaur
+Star Wars
+Beach
+Harry Potter
+Spider-Man
+Space
+Under the sea
+Frozen
+Minecraft
+Mermaid
+Movie
+Sports
+Jungle
+Hollywood
+Mario
+Paw Patrol
+Rainbow
+Glow in the dark
+--- 30
+
+[lure]
+Ninja
+Tie-dye
+Fairy
+Camping
+90s
+Construction
+Carnival
+Emoji
+
+[gem]
+Murder mystery
+Masquerade
+Roaring twenties
+Toga party
+Tea party
+Ugly sweater party
+Pajama party
+Under the stars

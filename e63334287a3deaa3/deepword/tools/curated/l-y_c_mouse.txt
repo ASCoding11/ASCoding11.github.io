@@ -1,0 +1,40 @@
+list: y_c_mouse
+# Name a mouse, rabbit or bear from a story, cartoon, movie or game
+
+[said]
+Mickey Mouse
+Winnie the Pooh
+Bugs Bunny
+--- 3
+Minnie Mouse
+Jerry
+Peter Rabbit
+Stuart Little
+Easter Bunny
+Paddington
+Yogi Bear
+--- 10
+Baloo
+Freddy Fazbear
+Judy Hopps
+Lola Bunny
+White Rabbit
+Po
+Rabbit
+Thumper
+Baby Bear
+Care Bears
+Geronimo Stilton
+Fozzie Bear
+Smokey Bear
+Mama Bear
+Velveteen Rabbit
+Chuck E. Cheese
+
+[gem]
+Fievel Mousekewitz
+Corduroy
+Miffy
+Mighty Mouse
+Reepicheep
+Boo-Boo

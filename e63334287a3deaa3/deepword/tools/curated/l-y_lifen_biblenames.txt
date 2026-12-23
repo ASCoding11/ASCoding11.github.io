@@ -1,0 +1,55 @@
+list: y_lifen_biblenames
+# Name a first name from the Bible (like Noah)
+
+[said]
+Jesus
+Mary
+Noah
+--- 3
+Adam
+Eve
+Moses
+David
+John
+Paul
+Matthew
+--- 10
+Joseph
+Peter
+Luke
+Mark
+Abraham
+Daniel
+Elijah
+Samuel
+Isaac
+Jacob
+James
+Sarah
+Gabriel
+Solomon
+Jonah
+Esther
+Ruth
+Joshua
+Michael
+Isaiah
+--- 30
+
+[lure]
+Goliath
+Judas
+Delilah
+Samson
+Cain
+Job
+
+[gem]
+Bartholomew
+Mordecai
+Priscilla
+Methuselah
+Zechariah
+Lydia
+Obadiah
+Dorcas

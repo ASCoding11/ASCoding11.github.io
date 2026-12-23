@@ -1,0 +1,45 @@
+list: y_oilfat
+# Name a kind of cooking oil or fat
+
+[said]
+olive oil
+vegetable oil
+butter
+--- 3
+canola oil
+coconut oil
+avocado oil
+sunflower oil
+peanut oil
+lard
+bacon grease
+--- 10
+margarine
+corn oil
+sesame oil
+ghee
+extra virgin olive oil
+crisco
+soybean oil
+pam
+grapeseed oil
+palm oil
+safflower oil
+truffle oil
+beef tallow
+duck fat
+salted butter
+unsalted butter
+garlic butter
+chicken fat
+oil
+wesson
+--- 30
+
+[gem]
+schmaltz
+rice bran oil
+walnut oil
+suet
+mustard oil
+flaxseed oil

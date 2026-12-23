@@ -1,0 +1,35 @@
+list: y_n_chris
+# Name a famous person called Chris, Christopher or Christina
+
+[said]
+Chris Hemsworth
+Chris Evans
+Chris Pratt
+--- 3
+Christopher Columbus
+Chris Rock
+Chris Pine
+Christina Aguilera
+Chris Martin
+Christopher Walken
+Christopher Nolan
+--- 10
+Christina Ricci
+Kris Jenner
+Chris Paul
+Chris Stapleton
+Christopher Reeve
+Chris Bosh
+Christopher Lee
+Chris Farley
+Christina Applegate
+Christopher Lloyd
+Christina Hendricks
+Kris Kristofferson
+Chris Tucker
+
+[gem]
+Christopher Wren
+Christopher Plummer
+Chris Hadfield
+Christopher Marlowe

@@ -1,0 +1,45 @@
+list: y_potluck
+# Name something people bring to a potluck or tailgate
+
+[said]
+chips
+hot dogs
+burgers
+--- 3
+mac and cheese
+potato salad
+cookies
+salad
+chicken
+wings
+chili
+--- 10
+soda
+dip
+casserole
+pasta salad
+brownies
+beans
+coleslaw
+deviled eggs
+ribs
+pulled pork
+pizza
+water
+cake
+pie
+salsa
+meatballs
+fruit salad
+lasagna
+guacamole
+brats
+--- 30
+
+[gem]
+seven layer dip
+ambrosia salad
+funeral potatoes
+jello salad
+buffalo chicken dip
+cocktail wieners

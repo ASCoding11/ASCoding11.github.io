@@ -1,0 +1,45 @@
+list: y_cookoutfood
+# Name a food people bring to a cookout
+
+[said]
+hot dogs
+burgers
+chips
+--- 3
+watermelon
+ribs
+corn
+potato salad
+chicken
+mac and cheese
+soda
+--- 10
+baked beans
+coleslaw
+lemonade
+popsicles
+ice cream
+steak
+pie
+pasta salad
+cookies
+fruit
+buns
+salad
+pulled pork
+cake
+wings
+brownies
+sausage
+ketchup
+macaroni salad
+deviled eggs
+--- 30
+
+[gem]
+bomb pops
+flag cake
+brisket
+ambrosia
+pickles
+peach cobbler

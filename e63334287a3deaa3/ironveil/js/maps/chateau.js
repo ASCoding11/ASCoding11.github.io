@@ -591,7 +591,7 @@
       // --- seen in the park before you are inside: the alarm, and the huts turn out. The call reaches the men round you
       //     (30 m, as far as a man who spots you calls out), not the house: its men stay at their posts, so the fight in
       //     there is still room by room (a 60 m call from the breach used to bring the whole house out onto the lawn)
-      if (ph === 0 && !st.alarm && EN.onYou > 0) { st.alarm = 1; A.play('alarm', { x: 30, y: 6, z: 30, vol: 0.7 }); MO.hud.wave(MO.T('Reinforcements')); EN.shout(p.x, p.z, 30, p.x, p.z); EN.wave(2, 1, [G_HUT, G_W]);
+      if (ph === 0 && !st.alarm && EN.onYou > 0) { st.alarm = 1; A.play('alarm', { x: 30, y: 6, z: 30, vol: 0.7 }); EN.shout(p.x, p.z, 30, p.x, p.z); EN.fetch([G_HUT, G_W], () => EN.wave(2, 1, [G_HUT, G_W]));
         M.say(WHO, 'They have seen us! Never mind quiet now: into the house, fast.', 4); }
       // --- the lawn is held for you: past the first beat unseen, or three more of theirs down and nobody shooting, and you come back in
       //     at the breach (never among them) with those men still down and the alarm not raised a second time

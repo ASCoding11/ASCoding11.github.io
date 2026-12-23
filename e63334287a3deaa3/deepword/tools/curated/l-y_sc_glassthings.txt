@@ -1,0 +1,42 @@
+list: y_sc_glassthings
+# Name something made of glass
+
+[said]
+window
+cup
+mirror
+--- 3
+vase
+light bulb
+bottle
+phone screen
+jar
+table
+bowl
+--- 10
+TV screen
+fish tank
+door
+windshield
+marble
+plate
+snow globe
+beaker
+test tube
+magnifying glass
+lamp
+ornament
+wine glass
+stained glass window
+pitcher
+lens
+
+[gem]
+Louvre Pyramid
+Cinderella's slipper
+crystal ball
+hourglass
+fiber optic cable
+glass eye
+paperweight
+telescope lens

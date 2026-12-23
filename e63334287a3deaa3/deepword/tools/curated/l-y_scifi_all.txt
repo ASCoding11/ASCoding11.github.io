@@ -1,0 +1,44 @@
+list: y_scifi_all
+# Name a science-fiction movie, show or book
+
+[said]
+Star Wars
+Star Trek
+Stranger Things
+--- 3
+Back to the Future
+Avatar
+Doctor Who
+E.T.
+Transformers
+Dune
+Jurassic Park
+--- 10
+Interstellar
+Men in Black
+WALL-E
+The Mandalorian
+The Hunger Games
+Guardians of the Galaxy
+Ready Player One
+The Maze Runner
+Planet of the Apes
+Ender's Game
+Lost in Space
+Rick and Morty
+A Wrinkle in Time
+The Martian
+Godzilla
+The Hitchhiker's Guide to the Galaxy
+Tron
+Futurama
+Divergent
+Project Hail Mary
+--- 30
+
+[gem]
+Firefly
+Twenty Thousand Leagues Under the Seas
+Red Dwarf
+Foundation
+Thunderbirds

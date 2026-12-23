@@ -1,0 +1,47 @@
+list: y_choccover
+# Name something you could dip in melted chocolate
+
+[said]
+strawberries
+marshmallows
+pretzels
+--- 3
+bananas
+oreos
+cookies
+apples
+graham crackers
+pineapple
+grapes
+--- 10
+rice krispies treats
+brownies
+bread
+cake
+peanuts
+almonds
+chips
+blueberries
+raisins
+raspberries
+oranges
+cherries
+bacon
+ice cream
+pound cake
+ice cream bar
+donuts
+churros
+kiwi
+gummy bears
+--- 30
+
+[gem]
+biscotti
+macaroons
+candied orange peel
+angel food cake
+honeycomb
+ladyfingers
+crystallized ginger
+figs

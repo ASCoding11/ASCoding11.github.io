@@ -1,0 +1,47 @@
+list: y_sp_injury
+# Name an injury an athlete could get playing sports
+
+[said]
+broken leg
+broken arm
+sprained ankle
+--- 3
+concussion
+torn acl
+bruise
+broken ankle
+pulled muscle
+broken nose
+scraped knee
+--- 10
+dislocated shoulder
+broken finger
+broken wrist
+pulled hamstring
+torn achilles
+black eye
+shin splints
+cramp
+knee injury
+bloody nose
+tennis elbow
+broken rib
+torn meniscus
+stress fracture
+broken collarbone
+blister
+turf toe
+sunburn
+broken toe
+broken foot
+--- 30
+
+[gem]
+golfer's elbow
+jumper's knee
+cauliflower ear
+turf burn
+swimmer's ear
+runner's knee
+tommy john injury
+mallet finger

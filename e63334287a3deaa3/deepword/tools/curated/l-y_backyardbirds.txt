@@ -1,0 +1,41 @@
+list: y_backyardbirds
+# Name a bird you might see in someone's backyard
+
+[said]
+Robin
+Crow
+Blue jay
+--- 3
+Pigeon
+Sparrow
+Cardinal
+Hummingbird
+Woodpecker
+Finch
+Dove
+--- 10
+Owl
+Hawk
+Chickadee
+Goldfinch
+Duck
+Blackbird
+Bluebird
+Chicken
+Wren
+Goose
+Mockingbird
+Starling
+Turkey
+Magpie
+Swallow
+Nuthatch
+Oriole
+
+[gem]
+Yellow-bellied sapsucker
+Brown thrasher
+Indigo bunting
+Pine siskin
+Collared dove
+Tufted titmouse

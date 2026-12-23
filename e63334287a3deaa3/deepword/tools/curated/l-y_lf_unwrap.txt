@@ -1,0 +1,50 @@
+list: y_lf_unwrap
+# Name something you unwrap or take out of a wrapper
+
+[said]
+Candy
+Presents
+Gum
+--- 3
+Chocolate
+Cheese
+Burger
+Burrito
+Lollipop
+Hershey's Kiss
+Popsicle
+--- 10
+Sandwich
+Starburst
+Snickers
+Reese's
+Granola bar
+Toilet paper
+New phone
+Straw
+Taco
+Soap
+Kit Kat
+Butter
+Cough drop
+Jolly Rancher
+Ice cream bar
+Christmas presents
+New toy
+
+[lure]
+Laffy Taffy
+Bouquet
+Ice cream sandwich
+Mints
+Chocolate coins
+Cupcake
+Fruit roll-up
+Baby in a blanket
+
+[gem]
+The plastic off a new phone
+Corn on the cob
+Babybel
+Mummy
+Tamale

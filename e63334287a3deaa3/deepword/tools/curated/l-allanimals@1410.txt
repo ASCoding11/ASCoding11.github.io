@@ -1,0 +1,38 @@
+prompt: 1410 | Name an animal with a double L in its name
+
+[said]
+Gorilla
+Llama
+Alligator
+--- 3
+Armadillo
+Bull
+Caterpillar
+Bulldog
+Wallaby
+Bullfrog
+Gull
+--- 10
+Chinchilla
+Swallow
+Killer whale
+Collie
+Killer bee
+Hornbill
+Border collie
+Yellow jacket
+Pitbull
+Krill
+Shellfish
+Mallard
+Jellyfish
+Duck-billed platypus
+Bull shark
+Armadillo lizard
+Pill bug
+
+[gem]
+Killifish
+Bluegill
+Chuckwalla
+Razorbill

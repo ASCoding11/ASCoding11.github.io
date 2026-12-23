@@ -1,0 +1,46 @@
+list: y_sp_knicks
+# Name a player who has played for the New York Knicks
+
+[said]
+Jalen Brunson
+Carmelo Anthony
+Patrick Ewing
+--- 3
+Karl-Anthony Towns
+Josh Hart
+Julius Randle
+OG Anunoby
+RJ Barrett
+Mikal Bridges
+Jeremy Lin
+--- 10
+Donte DiVincenzo
+Derrick Rose
+Kristaps Porzingis
+Amar'e Stoudemire
+Immanuel Quickley
+Mitchell Robinson
+JR Smith
+Walt Frazier
+Willis Reed
+John Starks
+Allan Houston
+Miles McBride
+Isaiah Hartenstein
+Jason Kidd
+Kemba Walker
+Tyson Chandler
+Nate Robinson
+Obi Toppin
+Stephon Marbury
+Evan Fournier
+--- 30
+
+[gem]
+Earl Monroe
+Bernard King
+Phil Jackson
+Dave DeBusschere
+Bill Bradley
+Latrell Sprewell
+Charles Oakley

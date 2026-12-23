@@ -1,0 +1,42 @@
+list: y_c_water
+# Name a character who lives in or near the water
+
+[said]
+SpongeBob SquarePants
+Ariel
+Nemo
+--- 3
+Patrick Star
+Squidward
+Dory
+Aquaman
+Sebastian
+Marlin
+Ursula
+--- 10
+Flounder
+Mr. Krabs
+King Triton
+Poseidon
+Sandy Cheeks
+Plankton
+Baby Shark
+Moby Dick
+Moana
+Gary
+Captain Hook
+Percy Jackson
+Magikarp
+Gyarados
+Squirtle
+Tamatoa
+Loch Ness Monster
+Crush
+
+[gem]
+The Kraken
+Willy
+Rainbow Fish
+Ponyo
+Kwazii
+Tick-Tock the Crocodile

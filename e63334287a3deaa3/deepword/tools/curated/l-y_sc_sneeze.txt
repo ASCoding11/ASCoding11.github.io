@@ -1,0 +1,47 @@
+list: y_sc_sneeze
+# Name something that makes you sneeze, cough or cry
+
+[said]
+onions
+pepper
+dust
+--- 3
+pollen
+allergies
+cold
+cat
+flowers
+sad movie
+flu
+--- 10
+smoke
+perfume
+spicy food
+tickle
+pain
+grass
+dog
+feather
+sun
+breakup
+hot sauce
+death
+COVID
+tissue
+dirt
+getting hurt
+homework
+germs
+hay fever
+animal fur
+--- 30
+
+[gem]
+eyebrow plucking
+Bambi
+Marley & Me
+tear gas
+cutting horseradish
+wedding
+Old Yeller
+chlorine

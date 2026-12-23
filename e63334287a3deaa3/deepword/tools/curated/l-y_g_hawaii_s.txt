@@ -1,0 +1,46 @@
+list: y_g_hawaii_s
+# Name a place to visit in Hawaii (an island, beach, volcano or town)
+
+[said]
+Honolulu
+Maui
+Pearl Harbor
+--- 3
+Oahu
+Waikiki
+Kauai
+Big Island
+Diamond Head
+Kilauea
+Mauna Loa
+--- 10
+Mauna Kea
+Lanai
+Molokai
+Hana
+Hilo
+Kona
+Haleakala
+Volcanoes National Park
+North Shore
+Na Pali Coast
+USS Arizona Memorial
+Lahaina
+Hanauma Bay
+Polynesian Cultural Center
+Aulani
+Waimea Bay
+Dole Plantation
+Iolani Palace
+Banzai Pipeline
+Niihau
+--- 30
+
+[gem]
+Molokini
+Waipio Valley
+Papakolea
+Punaluu
+Kalaupapa
+Hanalei Bay
+Iao Valley

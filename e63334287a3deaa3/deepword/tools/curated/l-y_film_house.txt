@@ -1,0 +1,39 @@
+list: y_film_house
+# Name a movie with "house", "home" or another building in its title
+
+[said]
+Home Alone
+Monster House
+Hotel Transylvania
+--- 3
+Night at the Museum
+Charlie and the Chocolate Factory
+Home
+High School Musical
+Haunted Mansion
+School of Rock
+Spider-Man: Far From Home
+--- 10
+Howl's Moving Castle
+Spider-Man: No Way Home
+Home Alone 2: Lost in New York
+Big Momma's House
+The Grand Budapest Hotel
+Willy Wonka & the Chocolate Factory
+Sweet Home Alabama
+Daddy's Home
+Home on the Range
+White House Down
+Castle in the Sky
+Bridge to Terabithia
+The Little Shop of Horrors
+Hotel for Dogs
+Paul Blart: Mall Cop
+Miss Peregrine's Home for Peculiar Children
+Animal Farm
+
+[gem]
+The House with a Clock in Its Walls
+Mr. Blandings Builds His Dream House
+The Secret Garden
+The Shop Around the Corner

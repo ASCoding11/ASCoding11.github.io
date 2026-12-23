@@ -1,0 +1,45 @@
+list: y_tv_game
+# Name a game show
+
+[said]
+Jeopardy!
+Wheel of Fortune
+Family Feud
+--- 3
+The Price Is Right
+Who Wants to Be a Millionaire
+Deal or No Deal
+Are You Smarter than a 5th Grader?
+Let's Make a Deal
+Legends of the Hidden Temple
+Double Dare
+--- 10
+Minute to Win It
+Wipeout
+Beast Games
+Cash Cab
+The Floor
+American Ninja Warrior
+Password
+Hollywood Squares
+Match Game
+The Weakest Link
+Pyramid
+Name That Tune
+Press Your Luck
+The Wall
+Holey Moley
+Supermarket Sweep
+1 vs. 100
+Survivor
+Takeshi's Castle
+Beat Shazam
+--- 30
+
+[gem]
+The Crystal Maze
+Countdown
+Where in the World Is Carmen Sandiego?
+Win, Lose or Draw
+Concentration
+Fun House

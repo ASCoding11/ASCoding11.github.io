@@ -1,0 +1,40 @@
+list: y_sc_biologists
+# Name a famous biologist, naturalist or fossil hunter
+
+[said]
+Charles Darwin
+Jane Goodall
+Gregor Mendel
+--- 3
+Steve Irwin
+Louis Pasteur
+David Attenborough
+Rosalind Franklin
+James Watson
+Francis Crick
+Alexander Fleming
+--- 10
+Mary Anning
+Rachel Carson
+George Washington Carver
+Carl Linnaeus
+Dian Fossey
+Aristotle
+John James Audubon
+Alfred Russel Wallace
+Jean-Baptiste Lamarck
+Edward O. Wilson
+John Muir
+Robert Hooke
+Richard Dawkins
+Barbara McClintock
+Jacques Cousteau
+
+[gem]
+Beatrix Potter
+Jack Horner
+Maria Sibylla Merian
+Barnum Brown
+Birute Galdikas
+Roy Chapman Andrews
+Ernst Haeckel

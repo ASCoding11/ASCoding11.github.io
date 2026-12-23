@@ -1,0 +1,45 @@
+list: y_film_sport
+# Name a movie about sports
+
+[said]
+Space Jam
+Rocky
+The Karate Kid
+--- 3
+The Sandlot
+Remember the Titans
+The Blind Side
+Creed
+Cars
+Dodgeball: A True Underdog Story
+Cool Runnings
+--- 10
+The Mighty Ducks
+Miracle
+Happy Gilmore
+Air Bud
+The Longest Yard
+Field of Dreams
+Like Mike
+42
+Coach Carter
+Rudy
+Kicking & Screaming
+Moneyball
+A League of Their Own
+Friday Night Lights
+Bend It Like Beckham
+The Waterboy
+Hoosiers
+Goal!
+King Richard
+F1
+--- 30
+
+[gem]
+Eddie the Eagle
+Chariots of Fire
+Breaking Away
+Seabiscuit
+Whip It
+Soul Surfer

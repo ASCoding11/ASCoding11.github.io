@@ -1,0 +1,44 @@
+prompt: 2218 | Name a science word that starts with M
+
+[said]
+mitochondria
+molecule
+matter
+--- 3
+mass
+microscope
+metal
+magnet
+mixture
+mineral
+magnetism
+--- 10
+moon
+motion
+meteor
+mammal
+mitosis
+meiosis
+muscle
+Mars
+medicine
+magma
+microbiology
+Mercury
+mantle
+magnesium
+membrane
+mutation
+metamorphosis
+momentum
+meter
+Milky Way
+--- 30
+
+[gem]
+mesosphere
+metamorphic
+magnetosphere
+marsupial
+mycology
+mitral valve

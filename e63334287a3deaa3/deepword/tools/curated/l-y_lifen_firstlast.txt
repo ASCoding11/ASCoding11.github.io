@@ -1,0 +1,54 @@
+list: y_lifen_firstlast
+# Name a first name that is also a common last name (like James or Taylor)
+
+[said]
+James
+Taylor
+Thomas
+--- 3
+Jordan
+Parker
+Carter
+Mason
+Jackson
+Kelly
+Scott
+--- 10
+Logan
+Lee
+Ryan
+Morgan
+Cooper
+Henry
+Kennedy
+Tyler
+George
+Martin
+Harrison
+Lincoln
+Hunter
+Madison
+Riley
+Davis
+Bailey
+Wilson
+Alexander
+Tucker
+--- 30
+
+[lure]
+Grant
+Allen
+Harper
+Blake
+Nelson
+
+[gem]
+Quincy
+Percy
+Emerson
+Wallace
+Monroe
+Desmond
+Franklin
+Beckett

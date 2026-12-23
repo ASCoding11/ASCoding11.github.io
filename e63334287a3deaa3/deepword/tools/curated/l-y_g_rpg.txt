@@ -1,0 +1,41 @@
+list: y_g_rpg
+# Name a role-playing or adventure video game
+
+[said]
+Pokémon
+The Legend of Zelda
+Final Fantasy
+--- 3
+Undertale
+Final Fantasy VII
+The Legend of Zelda: Breath of the Wild
+The Legend of Zelda: Tears of the Kingdom
+Genshin Impact
+Dragon Quest
+Kingdom Hearts
+--- 10
+Stardew Valley
+Terraria
+World of Warcraft
+Deltarune
+Hogwarts Legacy
+Pokémon Scarlet
+Pokémon Sword
+Pokémon Violet
+Paper Mario
+Super Mario RPG
+Prodigy
+Wizard101
+Honkai: Star Rail
+Chrono Trigger
+Minecraft Dungeons
+Monster Hunter
+Fire Emblem
+
+[gem]
+EarthBound
+Ni no Kuni
+Adventure Quest
+Secret of Mana
+RuneScape
+Zork

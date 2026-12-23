@@ -117,6 +117,49 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.177.1', title: 'Phones: the Leaderboard strip stops covering menu buttons', kind: 'fix',
+     items: [
+      'In 37 games, the Leaderboard and Ranked strip sat on top of menu buttons on phones. It is now one small round button in the corner.',
+      'To switch between Ranked and Unranked on a phone, scroll to the end of the menu.']},
+    {date: '2026-12-23', version: '2.177', title: 'Explore: walk around the University of Chicago in 3D', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Walk around UChicago', href: '/explore/chicago/'}, items: [
+      'The second real place to explore: about 800 buildings and 4,700 trees, each where it really stands.',
+      '21 sights to find, from the gargoyles of Cobb Gate to Robie House and the spot of the first nuclear chain reaction.',
+      'Princeton looks better too: tree trunks and statues catch the light properly, and picking a sight on the map always shows its own story.']},
+    {date: '2026-12-23', version: '2.176', title: 'Deepword: a year of new questions', kind: 'feature',
+     cover: 'A year of questions', tags: ['Deepword'], items: [
+      '2,052 new questions, so no Daily Dive question comes back in all of 2027.',
+      'Most open questions take hundreds of right answers, and 746 of the new ones take 1,000 or more.',
+      'Special dates get up to three questions that fit the day. The rest are for everyone.']},
+    {date: '2026-12-23', version: '2.175.3', title: 'Intro film: a bigger, heavier tiger', kind: 'fix',
+     items: [
+      'The tiger in the intro film is rebuilt: a broad head, thick neck, deep chest and heavy paws.',
+      'It now runs larger than life and close to the camera at Nassau Hall, Blair Arch and the logo.',
+      'Press Replay intro on the home page to see it.']},
+    {date: '2026-12-23', version: '2.175.2', title: 'Intro film: the narrator now speaks on iPhone', kind: 'fix',
+     items: [
+      'Pressing Sound in the intro film now starts the narrator\'s voice on iPhone and iPad, where it used to stay silent.',
+      'If your phone is on silent, switch that off to hear it.']},
+    {date: '2026-12-23', version: '2.175.1', title: 'Explore: Princeton\'s buildings now show on more phones', kind: 'fix',
+     tags: ['Explore', '3D'], items: [
+      'Some Android phones could leave the buildings out. They now draw the whole campus.']},
+    {date: '2026-12-23', version: '2.175', title: 'Explore: walk around Princeton in 3D', kind: 'feature',
+     tags: ['Explore', '3D'], link: {text: 'Walk around Princeton', href: '/explore/princeton/'}, items: [
+      'Walk, run or fly around the real campus, with every building where it truly stands.',
+      'Find 18 sights, from the bronze tigers to Blair Arch, or let the tour fly you to them all.',
+      'Pick any hour and the season, then take a photo.']},
+    {date: '2026-12-23', version: '2.174', title: 'Intro film: a tiger, a phoenix and a narrator', kind: 'feature',
+     tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
+      'A phoenix now flies through the Chicago shots, and a tiger runs across Princeton and up through the arch.',
+      'At the end they both run into the ASCoding logo and it lights up, one half each.',
+      'The film is narrated: the lines show on screen, and the Sound button turns on a voice.',
+      'A new Replay intro button on the home page plays it again whenever you like.',
+      'The new cut plays once for everyone, even if you saw the first one.']},
+    {date: '2026-12-23', version: '2.173', title: 'Leaderboards: a new Schools board', kind: 'feature',
+     items: [
+      'A new Schools tab on the Leaderboards ranks every school by its players\' miles, this week or all time.',
+      'Sort by total miles or by the average per player, so small schools can compete too.',
+      'Pick your school to count for it. Other players can see your pick; one you made before this board opened stays private until you press Show my school.']},
     {date: '2026-12-23', version: '2.172', title: 'Sumo Duel: all six wrestlers redrawn', kind: 'feature',
      cover: 'Redrawn wrestlers', tags: ['Sumo Duel'], items: [
       'Both feet on the floor, real arms, and belts that wrap all the way round.',

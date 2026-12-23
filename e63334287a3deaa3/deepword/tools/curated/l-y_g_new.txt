@@ -1,0 +1,43 @@
+list: y_g_new
+# Name a video game that came out in the last ten years or so (since 2015)
+
+[said]
+Fortnite
+Among Us
+The Legend of Zelda: Breath of the Wild
+--- 3
+The Legend of Zelda: Tears of the Kingdom
+Animal Crossing: New Horizons
+Super Mario Odyssey
+Splatoon 3
+Rocket League
+Super Smash Bros. Ultimate
+Pokémon Scarlet
+--- 10
+Marvel's Spider-Man 2
+Hogwarts Legacy
+Fall Guys
+Pokémon Go
+Overwatch 2
+Genshin Impact
+Stardew Valley
+Undertale
+Marvel Rivals
+Brawl Stars
+Clash Royale
+Mario Kart World
+Cuphead
+Pokémon Sword
+Super Mario Bros. Wonder
+Sonic Frontiers
+Hollow Knight
+Donkey Kong Bananza
+Apex Legends
+
+[gem]
+Untitled Goose Game
+Celeste
+Unpacking
+Ring Fit Adventure
+It Takes Two
+Slime Rancher

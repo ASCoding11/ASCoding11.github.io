@@ -1,0 +1,46 @@
+list: y_g_calif_s
+# Name a place to visit in California
+
+[said]
+Disneyland
+Golden Gate Bridge
+Hollywood
+--- 3
+Hollywood Sign
+Los Angeles
+San Francisco
+Yosemite
+San Diego
+Alcatraz
+Universal Studios
+--- 10
+San Diego Zoo
+Santa Monica Pier
+Venice Beach
+Lake Tahoe
+Death Valley
+Malibu
+Redwood National Park
+Joshua Tree
+Big Sur
+Napa Valley
+SeaWorld
+Legoland
+Six Flags
+Sequoia National Park
+Hollywood Walk of Fame
+Santa Barbara
+Palm Springs
+Griffith Observatory
+Monterey Bay Aquarium
+Knott's Berry Farm
+--- 30
+
+[gem]
+Glass Beach
+Winchester Mystery House
+Salvation Mountain
+Bodie
+Hearst Castle
+McWay Falls
+Mono Lake

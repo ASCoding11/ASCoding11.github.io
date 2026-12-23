@@ -1,0 +1,35 @@
+prompt: 1417 | Name an animal with a size word in its name (like giant, great, little or pygmy)
+
+[said]
+Great white shark
+Giant panda
+Giant squid
+--- 3
+Giant tortoise
+Great Dane
+Great blue heron
+Great horned owl
+Giant anteater
+Pygmy hippo
+Miniature horse
+--- 10
+Pygmy goat
+Little brown bat
+Pygmy marmoset
+Dwarf hamster
+Giant otter
+Little blue heron
+Miniature schnauzer
+Giant clam
+Great egret
+Giant armadillo
+Pygmy owl
+Colossal squid
+Great Pyrenees
+
+[gem]
+Least weasel
+Goliath birdeater
+Dwarf mongoose
+Giant isopod
+Little auk

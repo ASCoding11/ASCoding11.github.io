@@ -1,0 +1,47 @@
+list: y_groupers
+# Name an animal that lives in a big group
+
+[said]
+Wolf
+Ant
+Bee
+--- 3
+Lion
+Sheep
+Penguin
+Elephant
+Cow
+Zebra
+Dolphin
+--- 10
+Monkey
+Fish
+Bird
+Meerkat
+Goose
+Horse
+Bison
+Hyena
+Deer
+Gorilla
+Wildebeest
+Goat
+Flamingo
+Orca
+Chicken
+Human
+Giraffe
+Pigeon
+Termite
+Wild dog
+--- 30
+
+[gem]
+Naked mole rat
+Prairie dog
+Starling
+Walrus
+Sardine
+Army ant
+Emperor penguin
+Musk ox

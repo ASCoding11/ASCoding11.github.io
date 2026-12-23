@@ -1,0 +1,52 @@
+list: y_lf_closet
+# Name something you'd find in a closet
+
+[said]
+Clothes
+Shoes
+Hangers
+--- 3
+Jacket
+Shirts
+Coat
+Pants
+Dress
+Hats
+Boxes
+--- 10
+Socks
+Skeleton
+Belt
+Toys
+Vacuum
+Purse
+Sweaters
+Ties
+Shelves
+Broom
+Towels
+Blankets
+Jeans
+Monster
+Light
+Umbrella
+Suitcase
+Boots
+Spider
+Shoe rack
+--- 30
+
+[lure]
+Ironing board
+Board games
+Jewelry
+Safe
+Hamper
+
+[gem]
+Mothballs
+Garment bag
+Shoe horn
+Secret passage to Narnia
+Cedar blocks
+Tie rack

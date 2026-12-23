@@ -1,0 +1,40 @@
+list: y_n_tom
+# Name a famous person called Tom, Thomas, Tim or Tony
+
+[said]
+Tom Holland
+Tom Hanks
+Tom Cruise
+--- 3
+Tom Brady
+Thomas Edison
+Thomas Jefferson
+Tom Hiddleston
+Tony Hawk
+Timothée Chalamet
+Tim McGraw
+--- 10
+Anthony Davis
+Tim Burton
+Tim Duncan
+Tom Hardy
+Tom Felton
+Tim Allen
+Anthony Edwards
+Tony Romo
+Tony Parker
+Tom Petty
+Tim Cook
+Tony Robbins
+Anthony Mackie
+Tony Bennett
+Tim Curry
+Tom Selleck
+Tommy Hilfiger
+Anthony Hopkins
+
+[gem]
+Thomas Gainsborough
+Tim Berners-Lee
+Tommy Lee Jones
+Thomas Hardy

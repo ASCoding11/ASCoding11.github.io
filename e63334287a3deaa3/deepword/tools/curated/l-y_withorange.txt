@@ -1,0 +1,38 @@
+list: y_withorange
+# Name a food or drink made with oranges, or orange flavored
+
+[said]
+orange juice
+orange chicken
+fanta
+--- 3
+creamsicle
+orange soda
+orange jello
+marmalade
+sunkist
+orange popsicle
+orange sherbet
+--- 10
+orange tic tacs
+orange starburst
+fruit salad
+tang
+orange slices
+orange cake
+orange gatorade
+orange crush
+orange smoothie
+orange skittles
+orange julius
+orange chocolate
+mimosa mocktail
+orange muffins
+orange cranberry sauce
+
+[gem]
+crepes suzette
+duck a l'orange
+terry's chocolate orange
+orangina
+mandarin orange salad

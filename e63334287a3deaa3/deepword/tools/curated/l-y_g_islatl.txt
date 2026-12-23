@@ -1,0 +1,46 @@
+list: y_g_islatl
+# Name an island a pirate ship could sail to in the Caribbean or the Atlantic
+
+[said]
+Tortuga
+Bahamas
+Jamaica
+--- 3
+Cuba
+Bermuda
+Barbados
+Haiti
+Puerto Rico
+Aruba
+Antigua
+--- 10
+Trinidad
+Dominican Republic
+Cayman Islands
+Virgin Islands
+St. Thomas
+Curacao
+Ireland
+Iceland
+Canary Islands
+St. Lucia
+Greenland
+Turks and Caicos
+Key West
+Azores
+Madeira
+Grenada
+Dominica
+Martinique
+St. Kitts
+Long Island
+--- 30
+
+[gem]
+New Providence
+Norman Island
+Oak Island
+Saint Helena
+Roatan
+Eleuthera
+Tristan da Cunha

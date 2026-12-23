@@ -126,7 +126,7 @@
     if (info && (info.explosion || (info.melee && info.force > 2) || info.car)) {
       g.actor._vel = new T.Vector3();
       RP.Rag.start(g.actor, info.dir.clone().multiplyScalar(info.force || 3).setY(info.explosion ? 3.5 : 1.2), info.point);
-      g.down = true; g.downT = 2.2 + Math.random(); g.cover = null; g.path = null;
+      g.down = true; g.downT = 2.2 + Math.random(); g.cover = null; g.path = null; RP.emit('guardFloored', g, info);
     } else if (amt > 28 || (info && info.melee && info.force > 1) || (info && info.region === 'leg' && amt > 18)) {
       g.stagger = info && info.melee ? 0.7 : 0.55; g.actor.playFull(info && info.melee ? 'stagger' : 'hit', { fade: 0.05, speed: info && info.melee ? 1.5 : 1 });
       g.burst = 0;

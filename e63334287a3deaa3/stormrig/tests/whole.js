@@ -1,0 +1,78 @@
+// Plays the game from chapter to chapter in one page, menus and all, and says how it went.
+//   python3 -m http.server 8000 (from the repo's root), then
+//   node whole.js <first chapter> <last> <low|medium|high> [skip scenes 0|1] [folder for the pictures]
+//   PHONE=1 plays on a phone's screen held sideways (PHONE=390x844: upright), with the touch buttons up
+//   KILL=1 knocks the player out three seconds after every new goal: does every one of them bring the player back?
+// 1 to 5 takes two or three minutes for about half an hour of play. It prints a line whenever the goal or the save point changes, STUCK
+// (and stops) when nothing has changed for a few minutes of play, and at each end card its text and what is held in memory: the texture
+// count should not climb from chapter to chapter.
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const [, , A = 1, Z = 5, Q = 'low', SKIP = 1, OUT = require('os').tmpdir()] = process.argv, ORIGIN = 'http://127.0.0.1:' + (process.env.PORT || 8000), t0 = Date.now();
+const PHONE = process.env.PHONE, [W, H] = PHONE ? (/x/.test(PHONE) ? PHONE : '844x390').split('x').map(Number) : [960, 540];
+const src = f => fs.readFileSync(path.join(__dirname, f), 'utf8'), say = (...a) => console.log(((Date.now() - t0) / 1000).toFixed(0) + 's', ...a);
+
+// in the page: time by hand, nothing drawn
+const clock = () => {
+  const R = SR.R, draw = R.draw; window.__downs = 0; SR.on('playerDown', () => window.__downs++);
+  const quiet = dt => { SR.emit('drawn', dt); R.flash.multiplyScalar(Math.exp(-dt * 9)); for (let i = R.bolts.length; i--;) if ((R.bolts[i].t += dt) > .9) R.bolts.splice(i, 1); };
+  window.__play = t => {
+    let i, n = t * 60 | 0; R.draw = quiet;
+    for (i = 0; i < n && !SR.Menu.at && SR.G.running; i++) { if (window.__bot) __bot(1 / 60); if (window.__kill) __kill(1 / 60); SR.In.update(1 / 60); SR.Main.tick(1 / 60); }
+    R.draw = draw; return i / 60;
+  };
+  window.__look = () => { R.draw = draw; SR.Main.tick(1 / 600); };
+};
+// one player for each chapter; on foot and in the Kettle the walker, in the bird the flyers
+const player = () => {
+  window.__bot = dt => {
+    const P = SR.G.player, id = SR.Menu.id, as = k => { window.Pil = __p[k]; return __b[k](dt); };
+    if (id === 'patrol') return as('patrol'); if (id >= 4) return as('ch' + id); if (id === 3 && !SR.Build.cur && P && P.kind === 'bird') return as('ch3');
+    Bot.pilot = id === 2 ? 0 : 1; Bot.war = Bot.march = id === 2; return __b.foot(dt);
+  };
+};
+const killer = () => {
+  const seen = {}; let t = 0, down = 0, told = 0, was = '';
+  window.__kill = dt => {
+    const G = SR.G, P = G.player, goal = SR.Hud.goalText, at = SR.Menu.id + ' | ' + goal; if (!P) return;
+    if (P.dead) { down += dt; if (down > 12 && !told) { told = 1; console.warn('STAYS DOWN: ' + at); } return; }
+    if (down > 0) { console.warn('up again after ' + down.toFixed(1) + ' s: ' + at + ', save point ' + SR.Menu.cp); down = told = 0; }
+    if (P.kind !== 'bird' && P.kind !== 'kettle' || G.cine || P.god || P.frozen || P.safe > 0 || !goal) return;
+    if (at !== was) { was = at; t = 0; } t += dt; if (t < 3 || seen[at]) return;
+    seen[at] = 1; P.hp = Math.min(P.hp, 5); P.hurt(500, { kind: 'blast', dir: new THREE.Vector3(0, 0, 1), at: P.cpos.clone(), force: 3, from: P.cpos.clone() });
+  };
+};
+const state = () => {
+  const G = SR.G, P = G.player, i = SR.R.renderer.info; if (window.gc && SR.Menu.at) gc();
+  return { at: SR.Menu.at, run: G.running, id: SR.Menu.id, t: Math.round(G.time || 0), goal: SR.Hud.goalText || '', cp: SR.save.cp, hp: P ? Math.round(P.hp || 0) : null, pos: P ? P.pos.toArray().map(Math.round).join(',') : '', scene: !!G.cine, downs: window.__downs, err: window.__sr && __sr.err,
+    memory: i.memory.geometries + ' geometries, ' + i.memory.textures + ' textures, ' + Math.round(performance.memory.usedJSHeapSize / 1e6) + ' MB' };
+};
+
+(async () => {
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--mute-audio', '--enable-precise-memory-info', '--js-flags=--expose-gc'] });
+  const save = { v: 1, ch: +A || 5, done: {}, best: { open: 1 }, livery: 0, cpc: 0, cp: 0 }; for (let i = 1; i < (+A || 6); i++) save.done[i] = { t: 600 };   // best.open: without the opening
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: !!PHONE, isMobile: !!PHONE, storageState: { cookies: [], origins: [{ origin: ORIGIN, localStorage: [{ name: 'stormrig:save', value: JSON.stringify(save) }] }] } }), page = await ctx.newPage(); let said = 0;
+  page.on('console', m => { if (m.type() !== 'log' && !/GL Driver Message|experimental SIMD|Failed to load resource/.test(m.text()) && said++ < 60) say('  ', m.text().slice(0, 500)); });
+  page.on('pageerror', e => { if (said++ < 60) say('ERROR', (e.stack || e.message).slice(0, 900)); });
+  page.on('response', r => { if (r.status() >= 400) say('MISSING', r.status(), r.url().slice(-90)); });
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  await page.goto(ORIGIN + '/e63334287a3deaa3/stormrig/?test&q=' + Q + '&ch=' + A + (PHONE ? '&touch' : ''), { waitUntil: 'load' });
+  const running = () => page.waitForFunction('window.SR && SR.G && SR.G.running && !SR.Menu.at || window.__sr && __sr.err', null, { timeout: 180000, polling: 100 }); await running();
+  await page.evaluate(clock); if (process.env.KILL) await page.evaluate(killer);
+  for (const f of ['bot.js', 'war.js']) await page.evaluate(src(f)); await page.evaluate('Bot.skip = ' + SKIP + '; window.__p = {}; window.__b = { foot: window.__bot }; 1'); await page.evaluate(src('pilots/ace.js'));
+  for (const k of ['ch3', 'ch4', 'ch5', 'patrol']) { await page.evaluate(src('pilots/' + k + '.js')); await page.evaluate(`Pil.skip = ${SKIP}; __p.${k} = window.Pil; __b.${k} = window.__bot; 1`); }
+  await page.evaluate(player); say('running');
+  const shot = async n => { await page.waitForTimeout(500); await page.screenshot({ path: path.join(OUT, 'stormrig-' + Q + '-' + n + '.png') }); };
+  let last = '', same = 0;
+  for (; ;) {
+    await page.evaluate('__play(5)'); const r = await page.evaluate(state), key = [r.id, r.goal, r.scene, r.at, r.cp].join('|');
+    if (r.err) { say('ERROR', r.err); break; }
+    if (key !== last) { say('chapter', r.id, 'at', r.t, 's, save point', r.cp + (r.scene ? ' [scene]' : ''), '|', r.goal || '-', '| hp', r.hp, 'at', r.pos, '| down', r.downs); last = key; same = 0; }
+    else if (++same > (r.id === 5 ? 60 : 42)) { say('STUCK', JSON.stringify(r)); await page.evaluate('__look()'); await shot('stuck'); process.exitCode = 1; break; }
+    if (r.at === 'end') {
+      say('END of', r.id, '|', await page.evaluate("document.getElementById('screens').innerText.replace(/\\n+/g, ' · ').slice(0, 300)"), '|', r.memory); await shot('end-' + r.id);
+      if (r.id === 'patrol' || +r.id >= +Z) break;
+      await page.evaluate("(function () { var l = [].slice.call(document.querySelectorAll('#screens button')); (l.find(function (b) { return /Next/.test(b.textContent); }) || l[0]).click(); })()"); await page.waitForTimeout(600); await running(); last = '';
+    } else if (r.at || !r.run) await running();   // gone cold: the chapter starts again from its save point by itself
+  }
+  await browser.close(); say('over');
+})().catch(e => { say('ERROR', e.stack || e.message); process.exit(1); });

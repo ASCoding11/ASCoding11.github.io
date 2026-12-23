@@ -1,0 +1,43 @@
+prompt: 1149 | Name a country that has a volcano
+
+[said]
+United States
+Italy
+Japan
+--- 3
+Iceland
+Indonesia
+Mexico
+Philippines
+Greece
+Chile
+Costa Rica
+--- 10
+Ecuador
+New Zealand
+Guatemala
+Tanzania
+Russia
+Peru
+China
+Colombia
+Kenya
+Turkey
+Ethiopia
+Nicaragua
+Spain
+El Salvador
+Argentina
+Canada
+India
+Australia
+Congo
+France
+--- 30
+
+[gem]
+Vanuatu
+Cape Verde
+Eritrea
+Comoros
+Tonga

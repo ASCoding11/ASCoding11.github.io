@@ -1,0 +1,39 @@
+list: y_g_kyin
+# Name a city or town in Kentucky or Indiana
+
+[said]
+Louisville
+Indianapolis
+Lexington
+--- 3
+Fort Wayne
+Frankfort
+Gary
+Bowling Green
+Bloomington
+South Bend
+Evansville
+--- 10
+Owensboro
+Lafayette
+West Lafayette
+Muncie
+Paducah
+Terre Haute
+Covington
+Carmel
+Hazard
+Notre Dame
+Speedway
+Harlan
+Florence
+Corbin
+Bardstown
+Fishers
+
+[gem]
+French Lick
+Santa Claus
+Berea
+Pikeville
+Monkey's Eyebrow

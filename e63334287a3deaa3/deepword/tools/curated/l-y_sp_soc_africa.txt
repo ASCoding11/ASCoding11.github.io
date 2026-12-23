@@ -1,0 +1,47 @@
+list: y_sp_soc_africa
+# Name a soccer player from an African country
+
+[said]
+Mohamed Salah
+Sadio Mané
+Didier Drogba
+--- 3
+Victor Osimhen
+Samuel Eto'o
+Riyad Mahrez
+Pierre-Emerick Aubameyang
+Yaya Touré
+André Onana
+Kalidou Koulibaly
+--- 10
+Hakim Ziyech
+Wilfried Zaha
+Sofyan Amrabat
+Nicolas Jackson
+Jay-Jay Okocha
+Yassine Bounou
+Alex Iwobi
+Mohammed Kudus
+Naby Keïta
+Wilfred Ndidi
+Édouard Mendy
+Sébastien Haller
+Brahim Díaz
+Idrissa Gueye
+George Weah
+Bryan Mbeumo
+Michael Essien
+Omar Marmoush
+Nicolas Pépé
+Iñaki Williams
+--- 30
+
+[gem]
+Roger Milla
+Asisat Oshoala
+Nwankwo Kanu
+Abedi Pele
+Asamoah Gyan
+El Hadji Diouf
+Kolo Touré
+Barbra Banda

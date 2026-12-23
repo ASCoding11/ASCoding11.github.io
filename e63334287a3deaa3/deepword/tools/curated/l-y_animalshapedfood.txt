@@ -1,0 +1,47 @@
+list: y_animalshapedfood
+# Name a food or drink that comes from an animal
+
+[said]
+milk
+eggs
+beef
+--- 3
+chicken
+cheese
+bacon
+pork
+honey
+ham
+butter
+--- 10
+yogurt
+fish
+turkey
+hamburger
+ice cream
+lamb
+sausage
+shrimp
+hot dog
+crab
+lobster
+ribs
+cream
+jerky
+wings
+duck
+chicken nuggets
+pepperoni
+cottage cheese
+tuna
+--- 30
+
+[gem]
+caviar
+ghee
+lard
+whey
+foie gras
+escargot
+collagen
+kopi luwak

@@ -1,0 +1,47 @@
+list: y_sp_wintergear
+# Name something you would use or wear for ice hockey, skiing or another winter sport
+
+[said]
+skates
+helmet
+gloves
+--- 3
+hockey stick
+skis
+puck
+goggles
+snowboard
+jacket
+ski poles
+--- 10
+boots
+hat
+pads
+snow pants
+jersey
+mask
+net
+scarf
+sled
+mouthguard
+socks
+shin guards
+mittens
+hand warmers
+goalie pads
+hockey tape
+thermal underwear
+neck warmer
+hockey gloves
+elbow pads
+--- 30
+
+[gem]
+curling stone
+curling broom
+blocker
+ski wax
+skate sharpener
+hockey pants
+bindings
+catching glove

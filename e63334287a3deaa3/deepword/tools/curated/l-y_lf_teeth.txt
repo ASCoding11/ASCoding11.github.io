@@ -1,0 +1,55 @@
+list: y_lf_teeth
+# Name something with teeth
+
+[said]
+Shark
+Person
+Dog
+--- 3
+Comb
+Saw
+Mouth
+Alligator
+Lion
+Cat
+Zipper
+--- 10
+Tiger
+Gears
+Baby
+Vampire
+Bear
+Wolf
+Monkey
+Chainsaw
+Snake
+Dinosaur
+Fork
+Horse
+Beaver
+Whale
+Rake
+Rabbit
+Fish
+Hippo
+Piranha
+Cow
+--- 30
+
+[lure]
+Jack-o'-lantern
+Hair clip
+Elephant
+Walrus
+Braces
+Tape dispenser
+
+[gem]
+Bear trap
+Sawfish
+Circular saw blade
+Zip tie
+Cog
+Dentures
+Jaws of an excavator
+Narwhal

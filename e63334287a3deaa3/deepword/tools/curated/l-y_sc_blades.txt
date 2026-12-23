@@ -1,0 +1,42 @@
+list: y_sc_blades
+# Name something with a blade, a fan or a propeller
+
+[said]
+helicopter
+fan
+airplane
+--- 3
+blender
+lawn mower
+knife
+ice skates
+boat
+sword
+scissors
+--- 10
+saw
+razor
+drone
+windmill
+food processor
+ax
+paper shredder
+pencil sharpener
+computer
+submarine
+hair dryer
+air conditioner
+vacuum
+garbage disposal
+box cutter
+pizza cutter
+hovercraft
+paper cutter
+
+[gem]
+Zamboni
+Cuisinart
+snow blower
+ice hockey skate
+beanie with a propeller
+Swiss Army knife

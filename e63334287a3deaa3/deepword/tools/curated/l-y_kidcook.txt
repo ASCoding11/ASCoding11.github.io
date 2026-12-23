@@ -1,0 +1,47 @@
+list: y_kidcook
+# Name something kids can learn to cook or make by themselves
+
+[said]
+mac and cheese
+eggs
+ramen
+--- 3
+grilled cheese
+toast
+pancakes
+cereal
+cookies
+sandwich
+quesadilla
+--- 10
+pizza
+brownies
+pasta
+popcorn
+hot dogs
+cake
+rice
+chicken nuggets
+smoothie
+waffles
+french toast
+salad
+tacos
+oatmeal
+hot chocolate
+lemonade
+bacon
+nachos
+hot pocket
+soup
+--- 30
+
+[gem]
+rice krispies treats
+english muffin pizza
+puppy chow
+mug cake
+dirt cups
+egg in a hole
+ants on a log
+fruit kabobs

@@ -1,0 +1,42 @@
+list: y_animalmovesnamed
+# Name a pose, an exercise, a dance or a sports move named after an animal
+
+[said]
+Downward dog
+Bear crawl
+Cobra
+--- 3
+Butterfly
+Crab walk
+Frog jump
+Chicken dance
+Cat-cow
+Doggy paddle
+Donkey kick
+--- 10
+Cow pose
+Frog stand
+Turkey trot
+Butterfly stretch
+Pigeon pose
+The worm
+Foxtrot
+Crane kick
+Eagle pose
+Bird dog
+Bunny hop
+Swan dive
+Snake
+Camel pose
+Duck walk
+Fish pose
+
+[gem]
+Upward dog
+Lizard pose
+Crane pose
+Inchworm
+Dolphin kick
+Funky chicken
+Spider crawl
+Scorpion

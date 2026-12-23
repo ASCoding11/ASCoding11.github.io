@@ -1,0 +1,47 @@
+list: y_sp_olymedal
+# Name someone who has won an Olympic or Paralympic medal
+
+[said]
+Simone Biles
+Michael Phelps
+Usain Bolt
+--- 3
+Katie Ledecky
+LeBron James
+Stephen Curry
+Kobe Bryant
+Michael Jordan
+Kevin Durant
+Serena Williams
+--- 10
+Venus Williams
+Suni Lee
+Shaun White
+Chloe Kim
+Noah Lyles
+Sha'Carri Richardson
+Gabby Douglas
+Aly Raisman
+Lindsey Vonn
+Mikaela Shiffrin
+Allyson Felix
+Muhammad Ali
+Jesse Owens
+Carl Lewis
+Rafael Nadal
+Novak Djokovic
+Roger Federer
+Lionel Messi
+Neymar
+Mia Hamm
+--- 30
+
+[gem]
+Yusuf Dikeç
+Jim Thorpe
+Wilma Rudolph
+Nadia Comăneci
+Mark Spitz
+Greg Louganis
+Neeraj Chopra
+Johnny Weissmuller

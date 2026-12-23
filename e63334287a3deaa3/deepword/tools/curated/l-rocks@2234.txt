@@ -1,0 +1,42 @@
+prompt: 2234 | Name a rock, mineral or crystal that ends in -ite
+
+[said]
+granite
+graphite
+pyrite
+--- 3
+calcite
+hematite
+malachite
+halite
+andesite
+magnetite
+bauxite
+--- 10
+dolomite
+diorite
+fluorite
+meteorite
+rhyolite
+anthracite
+quartzite
+stalactite
+stalagmite
+alexandrite
+tanzanite
+kyanite
+selenite
+labradorite
+azurite
+lignite
+tektite
+bentonite
+
+[gem]
+hackmanite
+vermiculite
+moldavite
+bismuthinite
+rhodochrosite
+cummingtonite
+celestite

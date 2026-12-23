@@ -1,0 +1,42 @@
+list: y_manes
+# Name an animal with a mane or a beard
+
+[said]
+Lion
+Horse
+Goat
+--- 3
+Zebra
+Pony
+Male lion
+Giraffe
+Donkey
+Wolf
+Dog
+--- 10
+Camel
+Buffalo
+Monkey
+Mule
+Hyena
+Bearded dragon
+Moose
+Wildebeest
+Llama
+Yak
+Orangutan
+Sheep
+Mustang
+Stallion
+Shetland pony
+Billy goat
+
+[gem]
+Maned wolf
+Lion's mane jellyfish
+Golden lion tamarin
+Markhor
+Emperor tamarin
+Gelada
+Okapi
+Lionhead rabbit

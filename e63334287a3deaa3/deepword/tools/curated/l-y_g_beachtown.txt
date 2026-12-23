@@ -1,0 +1,38 @@
+list: y_g_beachtown
+# Name a town or city with "Beach" in its name
+
+[said]
+Miami Beach
+Myrtle Beach
+Virginia Beach
+--- 3
+Long Beach
+Palm Beach
+Huntington Beach
+Daytona Beach
+Newport Beach
+West Palm Beach
+Laguna Beach
+--- 10
+Redondo Beach
+Manhattan Beach
+Hermosa Beach
+Panama City Beach
+Pompano Beach
+Boynton Beach
+Delray Beach
+Cocoa Beach
+Vero Beach
+Rehoboth Beach
+Pebble Beach
+Pismo Beach
+Ormond Beach
+Deerfield Beach
+Orange Beach
+
+[gem]
+Cannon Beach
+Wasaga Beach
+Flagler Beach
+Seal Beach
+Holden Beach

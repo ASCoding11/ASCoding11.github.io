@@ -1,0 +1,6 @@
+prompt: 1796 | Name a three-letter word with E in the middle (like PET)
+
+[gem]
+yew
+ken
+fez

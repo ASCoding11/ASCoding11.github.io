@@ -1,0 +1,45 @@
+list: y_p_marvelact
+# Name an actor who has been in a Marvel movie
+
+[said]
+Tom Holland
+Robert Downey Jr.
+Chris Evans
+--- 3
+Chris Hemsworth
+Zendaya
+Scarlett Johansson
+Mark Ruffalo
+Chris Pratt
+Ryan Reynolds
+Hugh Jackman
+--- 10
+Tobey Maguire
+Andrew Garfield
+Paul Rudd
+Chadwick Boseman
+Benedict Cumberbatch
+Elizabeth Olsen
+Samuel L. Jackson
+Brie Larson
+Jeremy Renner
+Tom Hiddleston
+Vin Diesel
+Zoe Saldaña
+Dave Bautista
+Bradley Cooper
+Josh Brolin
+Florence Pugh
+Pedro Pascal
+Michael B. Jordan
+Letitia Wright
+Sebastian Stan
+--- 30
+
+[gem]
+Jeff Goldblum
+Stan Lee
+Glenn Close
+Robert Redford
+Michelle Yeoh
+Michael Douglas

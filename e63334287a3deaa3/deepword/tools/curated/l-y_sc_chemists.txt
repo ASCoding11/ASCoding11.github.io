@@ -1,0 +1,40 @@
+list: y_sc_chemists
+# Name a chemist
+
+[said]
+Marie Curie
+Louis Pasteur
+Alfred Nobel
+--- 3
+Rosalind Franklin
+Dmitri Mendeleev
+George Washington Carver
+Antoine Lavoisier
+John Dalton
+Robert Boyle
+Linus Pauling
+--- 10
+Pierre Curie
+Niels Bohr
+Ernest Rutherford
+Michael Faraday
+Amedeo Avogadro
+Robert Bunsen
+Joseph Priestley
+Fritz Haber
+Jennifer Doudna
+Dorothy Hodgkin
+Humphry Davy
+Henry Cavendish
+Svante Arrhenius
+Gilbert Lewis
+Stephanie Kwolek
+
+[gem]
+Percy Julian
+Margaret Thatcher
+Glenn Seaborg
+Alice Ball
+John Pemberton
+Irene Joliot-Curie
+Roy Plunkett

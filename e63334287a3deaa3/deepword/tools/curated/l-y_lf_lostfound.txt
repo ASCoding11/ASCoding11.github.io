@@ -1,0 +1,57 @@
+list: y_lf_lostfound
+# Name something you'd find in a lost and found box
+
+[said]
+Jacket
+Keys
+Water bottle
+--- 3
+Phone
+Gloves
+Hat
+Clothes
+Shoes
+Sweater
+Toys
+--- 10
+Glasses
+Money
+Wallet
+Lunchbox
+Jewelry
+Umbrella
+Sunglasses
+Socks
+Backpack
+Purse
+Books
+Scarf
+Watch
+Pencil
+Earrings
+Ring
+AirPods
+Shirt
+Ball
+Notebook
+--- 30
+
+[lure]
+Charger
+Cane
+ID card
+Pants
+Calculator
+Thermos
+Hair tie
+Swim goggles
+
+[gem]
+A single mitten
+Retainer
+A prosthetic leg
+Tooth
+Crutches
+Library book
+Stuffed animal
+A permission slip

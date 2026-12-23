@@ -1,0 +1,47 @@
+list: y_sp_bayern
+# Name a player who has played for Bayern Munich
+
+[said]
+Harry Kane
+Robert Lewandowski
+Thomas Müller
+--- 3
+Manuel Neuer
+Jamal Musiala
+Arjen Robben
+Franck Ribéry
+Joshua Kimmich
+Alphonso Davies
+Leroy Sané
+--- 10
+Michael Olise
+Sadio Mané
+Philippe Coutinho
+Kingsley Coman
+Serge Gnabry
+Leon Goretzka
+Toni Kroos
+Matthijs de Ligt
+Philipp Lahm
+Bastian Schweinsteiger
+Franz Beckenbauer
+James Rodríguez
+Luis Díaz
+Gerd Müller
+Mario Götze
+Oliver Kahn
+Xabi Alonso
+Dayot Upamecano
+Miroslav Klose
+Eric Dier
+--- 30
+
+[gem]
+Karl-Heinz Rummenigge
+Lothar Matthäus
+Paul Breitner
+Giovane Élber
+Bixente Lizarazu
+Sepp Maier
+Claudio Pizarro
+Roque Santa Cruz

@@ -1,0 +1,42 @@
+list: y_p_strings
+# Name a famous violinist, cellist, opera singer or classical performer
+
+[said]
+Luciano Pavarotti
+Andrea Bocelli
+Yo-Yo Ma
+--- 3
+Lindsey Stirling
+Itzhak Perlman
+Maria Callas
+Niccolò Paganini
+Antonio Vivaldi
+Joshua Bell
+Hilary Hahn
+--- 10
+José Carreras
+Sheku Kanneh-Mason
+Enrico Caruso
+Sarah Brightman
+Katherine Jenkins
+André Rieu
+Vanessa-Mae
+Marian Anderson
+Jascha Heifetz
+Renée Fleming
+Jessye Norman
+David Garrett
+Jacqueline du Pré
+Joan Sutherland
+Kiri Te Kanawa
+Anna Netrebko
+Nigel Kennedy
+Beverly Sills
+Yehudi Menuhin
+
+[gem]
+Jenny Lind
+Leontyne Price
+Pablo Casals
+Joseph Bologne
+Mstislav Rostropovich

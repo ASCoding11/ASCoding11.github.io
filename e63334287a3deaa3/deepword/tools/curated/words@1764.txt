@@ -1,0 +1,6 @@
+prompt: 1764 | Name a word with WIN hiding inside it (like tWINkle)
+
+[gem]
+periwinkle
+swindler
+winsome

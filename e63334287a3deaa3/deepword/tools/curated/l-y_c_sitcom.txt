@@ -1,0 +1,45 @@
+list: y_c_sitcom
+# Name a character from a funny TV show with real actors (like Friends or The Office)
+
+[said]
+Michael Scott
+Dwight Schrute
+Joey Tribbiani
+--- 3
+Ross Geller
+Rachel Green
+Chandler Bing
+Monica Geller
+Phoebe Buffay
+Jim Halpert
+Pam Beesly
+--- 10
+Sheldon Cooper
+Leonard Hofstadter
+Steve Urkel
+Jake Peralta
+Ron Swanson
+Leslie Knope
+Phil Dunphy
+Cosmo Kramer
+Uncle Jesse
+Jerry Seinfeld
+George Costanza
+Carly Shay
+Sam Puckett
+Captain Holt
+Janine Teagues
+Uncle Phil
+Carlton Banks
+Jess Day
+Andy Dwyer
+Kevin Malone
+--- 30
+
+[gem]
+Lucy Ricardo
+Fonzie
+Creed Bratton
+Gunther
+Barney Fife
+Balki Bartokomous

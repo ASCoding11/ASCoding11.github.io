@@ -1,0 +1,47 @@
+list: y_sc_gadgets
+# Name an electronic gadget
+
+[said]
+phone
+laptop
+iPad
+--- 3
+computer
+TV
+calculator
+headphones
+watch
+Xbox
+PlayStation
+--- 10
+Nintendo Switch
+camera
+remote
+drone
+speaker
+Alexa
+radio
+charger
+robot
+Kindle
+keyboard
+mouse
+flashlight
+GPS
+microwave
+VR headset
+game controller
+Chromebook
+microphone
+Fitbit
+--- 30
+
+[gem]
+Tamagotchi
+Walkman
+laser pointer
+metal detector
+hoverboard
+pager
+stud finder
+AirTag

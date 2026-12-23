@@ -1,0 +1,43 @@
+list: y_h_greece
+# Name someone or something from ancient Greece
+
+[said]
+Zeus
+Athena
+Parthenon
+--- 3
+Socrates
+Plato
+Aristotle
+Olympics
+Poseidon
+Alexander the Great
+Hercules
+--- 10
+Trojan Horse
+Homer
+Hades
+Athens
+Sparta
+Apollo
+Aphrodite
+Achilles
+Medusa
+democracy
+Pythagoras
+Acropolis
+Archimedes
+Hippocrates
+Hermes
+Odysseus
+Mount Olympus
+column
+theater
+
+[gem]
+Leonidas
+Euclid
+Sophocles
+Herodotus
+Delphi
+hoplite

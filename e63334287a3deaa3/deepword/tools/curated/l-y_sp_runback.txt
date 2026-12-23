@@ -1,0 +1,43 @@
+list: y_sp_runback
+# Name an NFL running back
+
+[said]
+Saquon Barkley
+Derrick Henry
+Christian McCaffrey
+--- 3
+Barry Sanders
+Walter Payton
+Emmitt Smith
+Marshawn Lynch
+Josh Jacobs
+Ezekiel Elliott
+Nick Chubb
+--- 10
+Alvin Kamara
+Jonathan Taylor
+Austin Ekeler
+LaDainian Tomlinson
+Bijan Robinson
+Jahmyr Gibbs
+Dalvin Cook
+Aaron Jones
+Le'Veon Bell
+Jim Brown
+Bo Jackson
+Breece Hall
+Kyren Williams
+Todd Gurley
+James Cook
+Eric Dickerson
+Marshall Faulk
+David Montgomery
+De'Von Achane
+
+[gem]
+Gale Sayers
+Earl Campbell
+Franco Harris
+Red Grange
+Jerome Bettis
+Christian Okoye

@@ -1,0 +1,40 @@
+list: y_micerats
+# Name a kind of mouse or rat
+
+[said]
+House mouse
+Brown rat
+Field mouse
+--- 3
+Black rat
+White mouse
+Lab rat
+Kangaroo rat
+Mickey Mouse
+Naked mole rat
+Deer mouse
+--- 10
+Pack rat
+Computer mouse
+Gerbil
+City rat
+Hamster
+Jumping mouse
+Fancy rat
+Harvest mouse
+Fancy mouse
+Dumbo rat
+Roof rat
+Wood mouse
+Giant rat
+Muskrat
+
+[gem]
+Spiny mouse
+Grasshopper mouse
+Cane rat
+Dormouse
+Cloud rat
+Hopping mouse
+Long-eared jerboa
+Bosavi woolly rat

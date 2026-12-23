@@ -1,0 +1,44 @@
+list: y_g_slang
+# Name a word gamers use
+
+[said]
+GG
+noob
+lag
+--- 3
+pro
+respawn
+boss
+AFK
+level up
+skin
+XP
+--- 10
+glitch
+loot
+NPC
+combo
+easter egg
+nerf
+buff
+clutch
+win
+gamer
+controller
+speedrun
+grind
+EZ
+team
+OP
+high score
+lobby
+ping
+health
+--- 30
+
+[gem]
+DLC
+hitbox
+meta
+AoE
+proc

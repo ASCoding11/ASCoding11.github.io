@@ -1,0 +1,44 @@
+list: y_sp_party
+# Name a game to play at a birthday party
+
+[said]
+pin the tail on the donkey
+musical chairs
+hide and seek
+--- 3
+tag
+pinata
+bowling
+hot potato
+freeze dance
+limbo
+laser tag
+--- 10
+charades
+simon says
+truth or dare
+twister
+pass the parcel
+bobbing for apples
+duck duck goose
+scavenger hunt
+red light green light
+dodgeball
+balloon pop
+mini golf
+treasure hunt
+karaoke
+sack race
+bingo
+egg and spoon race
+telephone
+tug of war
+minute to win it
+--- 30
+
+[gem]
+sleeping lions
+mummy wrap
+the chocolate game
+wink murder
+sardines

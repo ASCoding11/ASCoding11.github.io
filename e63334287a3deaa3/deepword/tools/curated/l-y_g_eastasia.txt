@@ -1,0 +1,46 @@
+list: y_g_eastasia
+# Name a place in East Asia (China, Japan, Korea, Taiwan or Mongolia)
+
+[said]
+China
+Japan
+Tokyo
+--- 3
+Beijing
+South Korea
+Seoul
+Shanghai
+Hong Kong
+Taiwan
+Great Wall
+--- 10
+North Korea
+Mongolia
+Kyoto
+Osaka
+Mount Fuji
+Wuhan
+Forbidden City
+Taipei
+Pyongyang
+Busan
+Mount Everest
+Hiroshima
+Gobi Desert
+Macau
+Guangzhou
+Shenzhen
+Tibet
+Okinawa
+Hokkaido
+Yangtze River
+--- 30
+
+[gem]
+Ulaanbaatar
+Kinmen
+Zhangjiajie
+Hallasan
+Sapporo
+Lake Khovsgol
+Shirakawa-go

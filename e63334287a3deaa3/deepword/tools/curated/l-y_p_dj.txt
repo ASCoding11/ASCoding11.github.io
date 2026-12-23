@@ -1,0 +1,43 @@
+list: y_p_dj
+# Name a famous DJ or electronic music act
+
+[said]
+Marshmello
+Calvin Harris
+David Guetta
+--- 3
+DJ Khaled
+Daft Punk
+Skrillex
+Avicii
+Diplo
+The Chainsmokers
+Steve Aoki
+--- 10
+Zedd
+Kygo
+Tiësto
+Alan Walker
+Deadmau5
+Fatboy Slim
+Swedish House Mafia
+Martin Garrix
+DJ Snake
+Fred Again..
+Moby
+Major Lazer
+Paul Oakenfold
+DJ Jazzy Jeff
+Alesso
+Illenium
+Porter Robinson
+Armin van Buuren
+Afrojack
+
+[gem]
+Kraftwerk
+The Chemical Brothers
+Grandmaster Flash
+DJ Kool Herc
+Flume
+The Prodigy

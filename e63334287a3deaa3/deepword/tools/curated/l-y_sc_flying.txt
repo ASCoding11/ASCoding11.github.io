@@ -1,0 +1,47 @@
+list: y_sc_flying
+# Name something that flies or a kind of aircraft
+
+[said]
+airplane
+bird
+helicopter
+--- 3
+bat
+butterfly
+bee
+kite
+jet
+rocket
+drone
+--- 10
+eagle
+hot air balloon
+Superman
+fly
+blimp
+hawk
+paper airplane
+mosquito
+owl
+dragonfly
+time
+UFO
+spaceship
+dragon
+seagull
+glider
+Santa's sleigh
+balloon
+frisbee
+ladybug
+--- 30
+
+[gem]
+Wright Flyer
+Spirit of St. Louis
+Air Force One
+Hindenburg
+flying squirrel
+Snoopy's doghouse
+Goodyear Blimp
+magic carpet

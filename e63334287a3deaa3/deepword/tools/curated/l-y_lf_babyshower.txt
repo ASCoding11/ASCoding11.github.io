@@ -1,0 +1,57 @@
+list: y_lf_babyshower
+# Name something to bring to a baby shower
+
+[said]
+Diapers
+Baby clothes
+Bottles
+--- 3
+Toys
+Gift
+Wipes
+Blanket
+Crib
+Stroller
+Pacifier
+--- 10
+Food
+Onesies
+Car seat
+Teddy bear
+Cake
+Balloons
+Formula
+Bibs
+Money
+Baby shoes
+Books
+High chair
+Card
+Lotion
+Diaper bag
+Socks
+Baby food
+Rattle
+Booties
+Flowers
+--- 30
+
+[lure]
+Teether
+Mobile
+Baby bath
+Bouncer
+Playpen
+Burp cloths
+Baby carrier
+Crib sheets
+
+[gem]
+Diaper cake
+Baby monitor
+Swaddle blanket
+Diaper Genie
+Nose sucker
+Memory book
+Sippy cup
+Bath thermometer

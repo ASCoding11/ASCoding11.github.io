@@ -1,0 +1,47 @@
+list: y_rawfood
+# Name a food people eat raw
+
+[said]
+sushi
+carrots
+apples
+--- 3
+salad
+fruit
+vegetables
+strawberries
+fish
+cookie dough
+bananas
+--- 10
+celery
+grapes
+oranges
+tomatoes
+lettuce
+cucumber
+broccoli
+oysters
+onions
+nuts
+spinach
+blueberries
+bell peppers
+watermelon
+avocado
+peaches
+eggs
+pineapple
+tuna
+mango
+--- 30
+
+[gem]
+steak tartare
+ceviche
+poke
+carpaccio
+radishes
+jicama
+honey
+sugar snap peas

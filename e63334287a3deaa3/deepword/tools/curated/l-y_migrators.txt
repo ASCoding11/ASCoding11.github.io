@@ -1,0 +1,45 @@
+list: y_migrators
+# Name an animal that makes a long journey every year
+
+[said]
+Bird
+Goose
+Monarch butterfly
+--- 3
+Whale
+Salmon
+Duck
+Penguin
+Wildebeest
+Turtle
+Caribou
+--- 10
+Zebra
+Elephant
+Robin
+Hummingbird
+Swallow
+Arctic tern
+Crane
+Fish
+Swan
+Buffalo
+Shark
+Gray whale
+Deer
+Dragonfly
+Eel
+Bat
+Eagle
+Seal
+Stork
+
+[gem]
+Bar-tailed godwit
+Christmas Island red crab
+Leatherback turtle
+Painted lady
+European eel
+Globe skimmer
+Northern elephant seal
+Pronghorn

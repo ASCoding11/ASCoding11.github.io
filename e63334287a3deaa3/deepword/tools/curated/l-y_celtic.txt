@@ -1,0 +1,38 @@
+list: y_celtic
+# Name an Irish or Scottish food
+
+[said]
+potatoes
+irish stew
+haggis
+--- 3
+soda bread
+corned beef and cabbage
+shortbread
+lucky charms
+shepherd's pie
+fish and chips
+cabbage
+--- 10
+black pudding
+porridge
+colcannon
+scones
+scotch egg
+salmon
+mashed potatoes
+boxty
+lamb stew
+irish breakfast
+cullen skink
+deep fried mars bar
+bangers and mash
+tea
+oatcakes
+
+[gem]
+neeps and tatties
+dublin coddle
+cranachan
+arbroath smokie
+barmbrack

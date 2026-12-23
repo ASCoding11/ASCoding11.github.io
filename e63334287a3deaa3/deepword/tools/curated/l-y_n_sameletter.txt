@@ -1,0 +1,33 @@
+list: y_n_sameletter
+# Name an actor, singer or other star whose first and last names start with the same letter (like Marilyn Monroe)
+
+[said]
+Marilyn Monroe
+Ryan Reynolds
+Kim Kardashian
+--- 3
+Michael Moore
+Steven Spielberg
+Janet Jackson
+Justin Jefferson
+Lindsay Lohan
+Barry Bonds
+Ronald Reagan
+--- 10
+Robert Redford
+Danny DeVito
+Doris Day
+Sylvester Stallone
+Matthew McConaughey
+Greta Garbo
+Kevin Kline
+Jack Johnson
+Alan Alda
+Pablo Picasso
+
+[gem]
+Jane Jacobs
+Herbert Hoover
+Woodrow Wilson
+Walt Whitman
+Jackie Joyner-Kersee

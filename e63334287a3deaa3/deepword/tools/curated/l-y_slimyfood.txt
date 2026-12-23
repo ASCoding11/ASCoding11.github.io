@@ -1,0 +1,45 @@
+list: y_slimyfood
+# Name a slimy or slippery food
+
+[said]
+jello
+oysters
+okra
+--- 3
+noodles
+snails
+fish
+mushrooms
+eggs
+pudding
+octopus
+--- 10
+squid
+sushi
+eel
+seaweed
+spaghetti
+oatmeal
+shrimp
+banana
+peaches
+yogurt
+avocado
+salmon
+mango
+worms
+jelly
+tofu
+tomatoes
+liver
+clams
+raw chicken
+--- 30
+
+[gem]
+natto
+nopales
+sea cucumber
+aspic
+jellyfish
+aloe vera

@@ -1,0 +1,41 @@
+list: y_song_color
+# Name a song with a color in its title
+
+[said]
+Yellow
+Yellow Submarine
+Red
+--- 3
+Purple Rain
+Black and Yellow
+Back in Black
+Brown Eyed Girl
+Blue
+Golden
+Lavender Haze
+--- 10
+Golden Hour
+Blue Suede Shoes
+Paint It Black
+White Christmas
+Mr. Blue Sky
+Black or White
+Green Light
+Pink Pony Club
+Itsy Bitsy Teenie Weenie Yellow Polkadot Bikini
+Over the Rainbow
+Goodbye Yellow Brick Road
+Tie a Yellow Ribbon Round the Ole Oak Tree
+Blue Christmas
+Black Magic
+Rainbow Connection
+Pink
+Big Yellow Taxi
+Blue (Da Ba Dee)
+
+[gem]
+Lily the Pink
+Lady in Red
+Behind Blue Eyes
+Silver Bells
+Green Green Grass of Home

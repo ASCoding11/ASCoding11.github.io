@@ -1,0 +1,47 @@
+list: y_lotsofbabies
+# Name an animal that has a lot of babies at once
+
+[said]
+Dog
+Rabbit
+Cat
+--- 3
+Pig
+Mouse
+Rat
+Spider
+Fish
+Hamster
+Turtle
+--- 10
+Frog
+Ant
+Bee
+Chicken
+Duck
+Snake
+Wolf
+Opossum
+Goldfish
+Mosquito
+Fly
+Alligator
+Seahorse
+Octopus
+Fox
+Squirrel
+Raccoon
+Goose
+Cockroach
+Salmon
+--- 30
+
+[gem]
+Ocean sunfish
+Tenrec
+Cod
+Praying mantis
+Quail
+African wild dog
+Clownfish
+Toad

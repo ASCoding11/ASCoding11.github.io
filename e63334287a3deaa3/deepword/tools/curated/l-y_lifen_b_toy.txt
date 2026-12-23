@@ -1,0 +1,56 @@
+list: y_lifen_b_toy
+# Name a company that makes toys, or a brand of toy (like LEGO)
+
+[said]
+LEGO
+Barbie
+Hot Wheels
+--- 3
+Nerf
+Mattel
+Hasbro
+Fisher-Price
+Play-Doh
+My Little Pony
+Transformers
+--- 10
+American Girl
+Funko
+Squishmallows
+Monster High
+Beyblade
+Polly Pocket
+Melissa & Doug
+Mega Bloks
+Playmobil
+Pokemon
+L.O.L. Surprise!
+Bratz
+Build-A-Bear
+Beanie Babies
+Matchbox
+Nintendo
+Disney
+Crayola
+Tonka
+Power Wheels
+--- 30
+
+[lure]
+Toys R Us
+VTech
+LeapFrog
+Silly Putty
+Labubu
+Bakugan
+G.I. Joe
+
+[gem]
+K'NEX
+Tamagotchi
+Little Tikes
+Calico Critters
+Wham-O
+Milton Bradley
+Magna-Tiles
+Steiff
