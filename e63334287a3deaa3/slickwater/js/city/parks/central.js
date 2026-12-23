@@ -8,6 +8,13 @@
   var K = RP.Parks, TAU = Math.PI * 2, Y = 0.15, AX = 0.225, S1 = Math.sin(AX), C1 = Math.cos(AX), W = -Math.PI / 2, E = Math.PI / 2, N = Math.PI;
   // (the streets' own trees, lamps and benches keep out of these)
   if (RP.Park && RP.Park.OFF) RP.Park.OFF.push([264, -2042, 291, -2017], [174, -2226, 234, -2134], [100, -1604, 125, -1580], [250, -1444, 316, -1380]);
+  // Inside the wall the paths are asphalt (the City paves every park path with hexagons: right for a square, and for the pavement round the
+  // Park): the ground's own corners say what they are, 6 numbers each, the last one the kind times 256 (worker.js); 5 is a path, 7 plain asphalt
+  RP.City.on('tile', function (t) {
+    var x0 = -260, x1 = 569, z0 = -5255, z1 = -1154, g = t.ground && t.ground.geometry, A = g && g.attributes.aP, D = A && A.data && A.data.array, i, x, z; if (!D || A.data.stride !== 6 || t.x0 > x1 || t.x0 + 256 < x0 || t.z0 > z1 || t.z0 + 256 < z0) return;
+    for (i = 0; i < D.length; i += 6) if ((D[i + 3] >> 8 & 255) === 5) { x = D[i] / 64 + t.x0 + 128; z = D[i + 2] / 64 + t.z0 + 128; if (x > x0 && x < x1 && z > z0 && z < z1) D[i + 3] += 512; }
+    A.data.needsUpdate = true;
+  });
   function none(b) { return { b: b, g: [], l: [], t: [], e: [], p: {}, s: [], n: [], r: [] }; }
   function put(id, b, o) { K.add(id, Object.assign({ box: b, J: none(b) }, o)); }
   // from the axis' own measures (a across to the east, b downtown) to the world
