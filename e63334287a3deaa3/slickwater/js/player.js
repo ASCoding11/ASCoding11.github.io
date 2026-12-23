@@ -160,7 +160,7 @@
     if (I.pressed('stealth') && (p.state === 'move' || p.state === 'cover')) { p.stealth = !p.stealth; RP.emit('stealth', p.stealth); }
     if (I.pressed('prev') && !busy) equip(p, p.inv[p.prevW] ? p.prevW : 'fists');
     // ---- aim (hold); assisted lock-on handled in camera/aim
-    var wantAim = I.down('aim') && !p.wheelOpen && p.state !== 'roll' && p.state !== 'vault' && p.state !== 'climb' && p.state !== 'ragdoll' && p.state !== 'getup' && p.state !== 'takedown' && !p.swap;
+    var wantAim = I.down('aim') && !p.wheelOpen && p.state !== 'roll' && p.state !== 'vault' && p.state !== 'climb' && p.state !== 'ladder' && p.state !== 'ragdoll' && p.state !== 'getup' && p.state !== 'takedown' && !p.swap;
     if (d.melee) wantAim = wantAim && p.state === 'move';
     p.aiming = wantAim;
     p.aimW = M.approach(p.aimW, p.aiming ? 1 : 0, 1 / Math.max(0.08, d.aimTime || 0.15), dt);
@@ -181,6 +181,7 @@
       case 'ragdoll': stepRagdoll(p, dt); break;
       case 'drive': RP.Vehicles.stepDriver(p, dt); break;
       case 'swim': stepSwim(p, dt); break;
+      case 'ladder': RP.Escape.step(p, dt); break;
       case 'getup': if (p.st > 0.95) setState(p, 'move'); groundSnap(p, dt); break;
     }
     // ---- weapons, melee, throwing (any state that allows the upper body)
@@ -257,6 +258,7 @@
     else if (p.aiming) target = (I.down('walk') || mag < 0.55 ? TU.aimWalk : TU.aimJog);
     else if (p.sprinting) target = TU.sprint;
     else target = I.down('walk') || mag < 0.55 ? TU.walk : TU.jog;
+    if (p.esc) target = Math.min(target, 2.6);   // the stairs of a fire escape are steep and as wide as you are
     target *= (d.weight || 1) * mag / (1 + heavy(p) * 0.028);
     if (p.grade > 0.7) target *= M.clamp(1.35 - p.grade * 0.5, 0.55, 1);   // a steep climb (cliff steps, a scramble up a bank) is slower
     if (p.melee && p.melee.def && !p.melee.def.push) target *= 0.35;
@@ -267,7 +269,7 @@
     else if (mag > 0.05) {
       face = Math.atan2(wish.x, wish.z);
       if (p.sprinting) turnR = TU.sprintTurnRate;
-      if (p.speed < 0.6) turnR = 7;   // turning from standing: a quick step round
+      if (p.esc) turnR = 14; else if (p.speed < 0.6) turnR = 7;   // turning from standing: a quick step round
       // sharp turn at a sprint: momentum, lose speed
       if (p.sprinting && Math.abs(M.wrap(face - p.yaw)) > 1.75 && p.speed > 5) { p.speed *= TU.sharpTurnSlow; p.actor.move('stumble', { w: 0.35 }); }
     }
@@ -280,7 +282,8 @@
     p.speed = M.approach(p.speed, target, acc, dt);
     p.accel = (p.speed - prevSpeed) / dt;
     // move direction: forward when free, the wish direction when strafing
-    var dir = strafe && mag > 0.05 ? wish : fwdOf(p.yaw, _v2);
+    // (on a fire escape as well: there is no room there to walk a curve while turning)
+    var dir = (strafe || p.esc) && mag > 0.05 ? wish : fwdOf(p.yaw, _v2);
     if (strafe && mag <= 0.05) dir = p.lastDir || fwdOf(p.yaw, _v2);
     p.lastDir = (p.lastDir || new T.Vector3()).copy(dir);
     p.moveDir = Math.atan2(dir.x, dir.z) - p.yaw;
@@ -308,6 +311,7 @@
 
   // ---- jump / vault / climb decision
   function traverseOrJump(p, dir) {
+    if (RP.Escape && RP.Escape.grab(p, In().move.x || In().move.y ? dir : null)) return;   // a ladder in reach
     // reach further the faster you're going (running at a wall and pressing jump a stride away still vaults it)
     if (tryTraverse(p, dir, 0.95 + M.clamp(p.speed, 0, 6) * 0.22, p.state === 'swim' ? OUT : heavy(p) > 6 ? 0.95 : TU.climbMax)) return;
     // a plain jump, keeping momentum
@@ -353,6 +357,7 @@
     p.reload = null;
     RP.Audio.step('stone', p.pos, 1.4); RP.Audio.mech('holster', p.pos);
   }
+  P.traverse = startTraverse;
   function seg(u, a, b) { return M.smooth(M.clamp((u - a) / (b - a), 0, 1)); }
   function stepTraverse(p, dt) {
     var t = p.trav, u = Math.min(1, p.st / t.dur);
@@ -1056,6 +1061,10 @@
       return;
     }
     if (a.moveOf('swim')) a.endMove('swim');
+    if (p.state === 'ladder') {   // the body stands, hands and feet go to the rungs (escape.js)
+      a.setUpper(null, 0.2); a.weaponAim = 0; a.reloadU = -1; a.airborne = true; a.setIdle(null); a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
+      a.setAim(p.lad && p.lad.v < -0.2 ? -0.35 : 0.25, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.3); a.update(dt); RP.Escape.pose(p, a); return;
+    }
     if (p.state === 'drive' && p.vehicle) {
       // at the wheel: seated, hands on the wheel; a one-handed gun comes up over the door when aimed or fired
       var shooting = p.aiming || p.hipT > 0;
