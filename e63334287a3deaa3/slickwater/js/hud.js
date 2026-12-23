@@ -597,6 +597,7 @@
         carMark(g, ux, uy, isNaN(uy2) ? 0 : rot - uy2, dp);
       }
     }
+    const of = SW.officer; if (of && of.chasing) { g.beginPath(); g.arc(sx(of.x, of.z), sy(of.x, of.z), 4 * dp, 0, TAU); g.fillStyle = MC.danger; g.fill(); g.lineWidth = 1.5 * dp; g.strokeStyle = MC.paper; g.stroke(); }      // the one on foot
     const ob = SW.mission && SW.mission.objective;
     let off = false;
     if (hasXZ(ob)) {
@@ -802,6 +803,7 @@
     SW.on('respawn', () => { timers.health = 0; lastHealth = null; });
     SW.on('heat:change', (lvl, old) => { if (lvl > (old || 0) && !calm() && D.heat.animate) D.heat.animate([{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
     SW.on('heat:lost', () => SW.mission && SW.mission.active && SW.mission.hot ? H.toast(T('You lost them. It still counts as a hot run'), 5) : H.toast(T('You lost them'), 3));
+    SW.on('officer:quit', () => { if (SW.heat && SW.heat.level > 0) H.toast(T('The officer gave up'), 2.2); });
     SW.on('heat:spotted', () => { if (clock - lastSpotToast > 5) { lastSpotToast = clock; H.toast(T('Spotted by the Harbor Patrol'), 2.4); } });
     SW.on('mission:start', () => { closeResult(); toasts.forEach((t) => t.node.remove()); toasts.length = 0; });      // a new job: nothing left over from the last one
     SW.on('mission:start', (m) => H.banner((m && (m.title || m.id)) || T('New job'), m && m.giver ? T('Job from {who}', { who: m.giver }) : T('New job')));

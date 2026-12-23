@@ -132,6 +132,16 @@ Traffic gives way to a siren (`sirenR` and the rest in `TUNING.trafficAI`): cars
 direction, one waiting at the lights does not set out across it, and one bumped or blocked beside a chased player
 drives off. No car is taken away for it. `tests/esc.js` measures how often a scripted player gets away.
 
+**The officer on foot** (`js/officer.js`, `TUNING.officer`; a trial, heat 1 only). A patrol car with a clear view of a player
+on foot within `range` stops, and one officer gets out and runs after them: slower than the player's run, and tiring after
+`tireT`. No weapon, no tackle, nobody pulled out of a car: being within `reach` fills the CAUGHT bar, at only the `moving` share of its speed until the player stops. While they are out the
+empty car stands still, catches nobody and sees nothing (`u.out` in heat.js); the officer is its eyes. They give up when they
+have lost sight of the player and looked round the last place, when the player drives off, after `max` seconds or beyond `far`;
+then they walk back (or run, if the player drove off) and get in, or are put away once they and the car are both out of view.
+The way round things is a grid filled from `chunk.boxes`, `chunk.circles` and standing cars a few times a second, so anything
+added to the city's solids is gone round without a change here. None while `SW.heat.easy` is set, none at heat 2. One figure,
+made at load: one draw call and 3,000 triangles while in view. It goes through people in the crowd, and crosses roads.
+
 Patrol cars spawn out of view, on a road, and never in the camera's sight.
 `SW.heat.suppress(true)` stops crimes counting (missions use it for scripted moments).
 
@@ -517,6 +527,6 @@ the pay and `tests/finds-check.js` go through the rows.
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
 e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
-`mission`, `finds`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). `medals` holds the medal times and that a prize is paid once; `again` holds what replays pay, "Try again" and jobs left unfinished. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+`mission`, `finds`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). `medals` holds the medal times and that a prize is paid once; `officer` is the officer on foot. `again` holds what replays pay, "Try again" and jobs left unfinished. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
 drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
 after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.

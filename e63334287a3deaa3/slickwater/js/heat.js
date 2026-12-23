@@ -113,6 +113,7 @@
   for (let i = 0; i < MAXU; i++) U.push({ i: i, veh: null, role: 'chase', leave: false, sees: false, los: false, dist: 0, direct: false,
     lookT: 0, pathT: 0, path: new Int16Array(48), pdir: new Int8Array(48), pathN: 0, pathI: 0, gx: 0, gz: 0, goalNode: -1, vbase: 0,
     phase: 0, stuckT: 0, stuckN: 0, revT: 0, revSteer: 0, holdT: 0, holdSteer: 1, strayT: 0, restT: 0, pedT: 0, pedF: 1e9, pedR: 0, age: 0 });
+  U.forEach((u) => { u.out = false; u.braking = false; });      // officer.js: the officer is out of this car; it is stopping for them to get out
   H._units = U;                                   // for tests and debugging only
 
   let suppressed = false, sev = 0, outT = 0, coldT = 0, avx = 0, avz = 0, atX = 0, atZ = 0, hotT = 0, bustT = 0, spawnT = 0, roleT = 0, everSeen = false, knownVeh = null;
@@ -148,6 +149,7 @@
     const tv = Math.tan(cam.fov * Math.PI / 360) + TP.viewMargin, th = Math.tan(cam.fov * Math.PI / 360) * cam.aspect + TP.viewMargin, dd = Math.max(d, 0);
     return Math.abs(vx) <= dd * th + 4 && Math.abs(vy) <= dd * tv + 4;
   }
+  H._inView = inView;
   /* In view and not hidden behind a building from where the camera is. */
   function visible(x, z) { const cam = SW.R && SW.R.camera; return !!cam && inView(x, z) && C.sees(cam.position.x, cam.position.z, x, z); }
 
@@ -243,7 +245,7 @@
     const v = u.veh; if (!v) return;
     v.siren = false;
     if (remove && SW.vehicles && SW.vehicles.remove) SW.vehicles.remove(v);
-    u.veh = null; u.sees = false; u.los = false; u.direct = false; u.leave = false; syncUnits();
+    u.veh = null; u.sees = false; u.los = false; u.direct = false; u.leave = false; u.out = u.braking = false; syncUnits();
   }
   function removeAll() { for (let i = 0; i < MAXU; i++) release(U[i], true); }
 
@@ -474,6 +476,7 @@
     cornerA = brakeA;
     const dxp = pl.x - x, dzp = pl.z - z, dist = pl.ok ? Math.sqrt(dxp * dxp + dzp * dzp) : 1e9;
     u.dist = dist; u.age += dt; if (u.restT > 0) u.restT -= dt; c.handbrake = false;
+    if (u.out) { c.throttle = c.steer = 0; c.brake = 1; c.handbrake = true; u.stuckT = 0; u.pathT = 0; return; }      // nobody at the wheel
     if (u.revT > 0) {                                                   // backing out of a wedge
       u.revT -= dt; c.steer = u.revSteer;
       if (speed > 1.5) { c.throttle = 0; c.brake = 1; } else { c.throttle = -1; c.brake = 0; }
@@ -497,6 +500,7 @@
     }
     let hold = false, vdes;
     u.direct = chasing && u.los && dist < (u.direct ? TP.directOut : TP.directR);
+    if (u.direct && !pl.car && SW.officer && SW.officer.stop(u)) { c.throttle = c.steer = 0; c.brake = 1; c.handbrake = as < 9; u.stuckT = 0; return; }
     if (u.direct) { hold = directTarget(u, x, z, fx, fz, speed, dist, top); vdes = T.vmax; }
     else {
       u.pathT -= dt;
@@ -566,6 +570,8 @@
     if (!pl.car && pl.ok && !u.direct) {                                // never run the player down on foot
       const f = dxp * fx + dzp * fz, r = dxp * rx + dzp * rz; if (f > 0 && Math.abs(r) < 2) vdes = Math.min(vdes, Math.sqrt(2 * brakeA * Math.max(0, f - 4.5)));
     }
+    const of = SW.officer;                                              // nor the officer who is out of another car
+    if (of && of.state !== 'in') { const ox = of.x - x, oz = of.z - z, f = ox * fx + oz * fz, r = ox * rx + oz * rz; if (f > 0 && f < 30 && Math.abs(r) < 1.9) { vdes = Math.min(vdes, Math.sqrt(2 * brakeA * Math.max(0, f - 4))); steer += (r >= 0 ? -1 : 1) * 0.5; } }
     c.steer = SW.clamp(steer, -1, 1);
     if (spinRound) { c.steer = lx >= 0 ? 1 : -1; c.throttle = 0; c.brake = 0; c.handbrake = true; u.stuckT = 0; return; }
     // throttle and brake
@@ -607,8 +613,8 @@
           if (u.lookT <= 0) {
             u.lookT = TP.lookT;
             const p = u.veh.pos, d2 = SW.dist2(p.x, p.z, pl.x, pl.z);
-            u.los = d2 < 8100 && C.sees(p.x, p.z, pl.x, pl.z);
-            u.sees = u.los && d2 <= R * R;
+            if (u.out && SW.officer) u.los = u.sees = SW.officer.eyes(R);
+            else { u.los = d2 < 8100 && C.sees(p.x, p.z, pl.x, pl.z); u.sees = u.los && d2 <= R * R; }
           }
           if (u.sees) seen = true;
         }
@@ -635,9 +641,10 @@
       roleT -= dt; if (roleT <= 0) { roleT = TP.roleT; assignRoles(); }
       // getting caught
       let near = false;
-      for (let i = 0; i < MAXU; i++) { const u = U[i]; if (u.veh && !u.leave && SW.dist2(u.veh.pos.x, u.veh.pos.z, pl.x, pl.z) <= TP.bustR * TP.bustR) { near = true; break; } }
+      for (let i = 0; i < MAXU; i++) { const u = U[i]; if (u.veh && !u.leave && !u.out && SW.dist2(u.veh.pos.x, u.veh.pos.z, pl.x, pl.z) <= TP.bustR * TP.bustR) { near = true; break; } }
       const k = Math.min(1, dt / TP.slowT); avx += ((pl.x - atX) / dt - avx) * k; avz += ((pl.z - atZ) / dt - avz) * k; atX = pl.x; atZ = pl.z;      // from where they are, not their speed: pushing at a car is not moving
-      if (near && pl.speed < TH.bustSpeed) bustT += dt; else if (near && avx * avx + avz * avz < TH.bustSpeed * TH.bustSpeed) bustT += dt * TP.turnShare; else bustT = Math.max(0, bustT - dt * 1.5);
+      if (near && pl.speed < TH.bustSpeed) bustT += dt;
+      else if (SW.officer && SW.officer.holding) bustT += pl.speed < TH.bustSpeed ? dt : dt * SW.TUNING.officer.moving; else if (near && avx * avx + avz * avz < TH.bustSpeed * TH.bustSpeed) bustT += dt * TP.turnShare; else bustT = Math.max(0, bustT - dt * 1.5);
       const full = H.easy ? TP.easyBust : pl.car ? TH.bustTime : TP.bustFoot;
       H.bust = SW.sat(bustT / full);
       if (bustT >= full) { bustT = full; if (SW.game && SW.game.end) SW.game.end('caught'); }
@@ -647,7 +654,7 @@
       const u = U[i]; if (!u.veh) continue;
       u.veh.siren = !u.leave && H.level > 0;
       drive(u, dt);
-      if (!pl.ok) continue;
+      if (!pl.ok || u.out) continue;
       const far = u.leave ? u.dist > TP.despawnR : (u.dist > TP.strayR && !H.seen);
       if (!far) { u.strayT = 0; continue; }
       u.strayT += dt;

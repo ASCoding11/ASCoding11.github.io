@@ -67,6 +67,8 @@
     // ---------------- tips ----------------
     'Click the view to look around. W A S D to walk, Shift to run.': 'Haz clic en la vista para mirar. W A S D para caminar, Shift para correr.', 'Drag on the left to walk, on the right to look around.': 'Arrastra a la izquierda para caminar y a la derecha para mirar.',
     'Stand in the coral ring to start a job. On the map, jobs are coral diamonds.': 'Párate en el aro coral para empezar un trabajo. En el mapa son rombos coral.',
+    'The officer gave up': 'El agente se rindió',
+    'An officer is after you on foot. Keep running and they tire. Get out of their sight or into a car and they give up.': 'Un agente te persigue a pie. Sigue corriendo y se cansará. Si te pierde de vista o subes a un coche, se rinde.',
     'The Harbor Patrol is after you. Get out of the red ring on the map and stay out of sight.': 'La Patrulla del Puerto te busca. Sal del círculo rojo del mapa y que no te vean.', 'They lost sight of you. Stay hidden until the HEAT bar runs out.': 'Te perdieron de vista. Escóndete hasta que se vacíe la ALERTA.',
     'W to drive, S to brake and reverse, A and D to steer. Space is the handbrake.': 'W para avanzar, S para frenar y retroceder, A y D para girar. Espacio es el freno de mano.', 'Hold Gas to drive and steer with your left thumb. Brake also reverses.': 'Mantén Acelerar y gira con el pulgar izquierdo. Frenar también retrocede.',
     'This car is badly damaged and losing power. Take another one.': 'Este auto está muy dañado y pierde fuerza. Toma otro.', 'M opens the map of the whole city.': 'M abre el mapa de toda la ciudad.', 'The map button shows the whole city.': 'El botón del mapa muestra toda la ciudad.',

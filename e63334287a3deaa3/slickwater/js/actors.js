@@ -39,6 +39,7 @@
         S.add('skirt', (g) => { const N = 8, at = (i, t) => { const a = -1.1 + 2.2 * i / N; return [Math.sin(a) * (0.2 + 0.02 * t), 1.055 - 0.48 * t, Math.cos(a) * (0.146 + 0.06 * t)]; }; for (let j = 0; j < 3; j++) for (let i = 0; i < N; i++) { const a = at(i, j / 3), b = at(i + 1, j / 3), c = at(i + 1, (j + 1) / 3), d = at(i, (j + 1) / 3); g.tri(a, d, c, 'paper').tri(a, c, b, 'paper').tri(a, c, d, 'clothE').tri(a, b, c, 'clothE'); } }); } },
     guard:  { detail: 0, skin: 'skinB', hair: 'ink', build: { chest: 1.14, waist: 1.18 }, torch: true, c: { top: 'clothD', legs: 'ink', collar: 'clothE', sole: 'tyre' }, hat: { top: true, draw: (S) => S.cap('clothD', 'ink') }, draw(S) { uniform(S, 'ink', 'ink'); torch(S); } },
     patrol: { detail: 0, skin: 'skinA', hair: 'ink', build: { chest: 1.12, waist: 1.14 }, torch: true, c: { top: 'patrolBand', legs: 'ink', collar: 'patrol', sole: 'tyre' }, hat: { top: true, draw: (S) => S.cap('patrolBand', 'ink') }, draw(S) { uniform(S, 'ink', 'patrol'); S.band('sleeve', 1.2, 1.24, 'patrol'); S.shape('top', -1, [[-0.12, 1.24], [0.12, 1.24], [0.12, 1.3], [-0.12, 1.3]], 'patrol'); torch(S); } },
+    officer: { detail: 0, skin: 'skinC', hair: 'ink', build: { chest: 1.1, waist: 1.08 }, c: { top: 'patrolBand', legs: 'ink', collar: 'patrol', sole: 'tyre' }, hat: { top: true, draw: (S) => S.cap('patrolBand', 'ink') }, draw(S) { uniform(S, 'ink', 'patrol'); S.band('sleeve', 1.2, 1.24, 'patrol'); S.shape('top', -1, [[-0.12, 1.24], [0.12, 1.24], [0.12, 1.3], [-0.12, 1.3]], 'patrol'); } },
     dov:    { skin: 'skinB', hair: 'tyre', style: 'side', build: { shoulder: 1.0, chest: 1.0, waist: 1.0 }, c: { top: 'clothC', legs: 'clothB', collar: 'clothE', cuff: 'clothE' },
       draw(S) { for (let s = -1; s <= 1; s += 2) S.shape('top collar', 1, [[s * 0.07, 1.6], [s * 0.11, 1.6], [s * 0.12, 1.1], [s * 0.08, 1.1]], 'brick'); const z = S.z(0, 1.2, -1); S.add('chest', (g) => g.box(0, 1.0, z - 0.06, 0.3, 0.14, 1.4, 0.05, 'brick', 0.26, 0.12).box(0, 1.03, z - 0.14, 0.2, 0.04, 1.2, 0.02, '#8f4c36')); } },
     fenn:   { skin: 'skinA', hair: 'roof', build: { shoulder: 1.0, chest: 1.0, waist: 1.0 }, c: { top: 'carF', legs: 'clothF', collar: 'clothE', cuff: 'clothE' }, hat: { top: true, draw: (S) => S.cap('roof') }, draw(S) { S.shape('top', 1, [[-0.007, 1.6], [0.007, 1.6], [0.007, 0.8], [-0.007, 0.8]], 'clothF'); S.band('top', 0.8, 0.9, '#4a6890'); } }
@@ -189,7 +190,7 @@
     reset() { A.alarmed = false; A.notice = 0; A.setGate(true); hosts(true); },
     step(dt) {
       let n = 0;
-      for (let i = 0; i < A.list.length; i++) { const a = A.list[i]; if (a.guard) { stepGuard(a, dt); if (a.notice > n) n = a.notice; } else stepStander(a, dt); a.pos.x = a.x; a.pos.z = a.z; a.ph += a.v * dt * STEPS; }
+      for (let i = 0; i < A.list.length; i++) { const a = A.list[i]; if (a.guard) { stepGuard(a, dt); if (a.notice > n) n = a.notice; } else if (!a.own) stepStander(a, dt); a.pos.x = a.x; a.pos.z = a.z; a.ph += a.v * dt * STEPS; }
       A.notice = n; if ((hostT += dt) > 1) { hostT = 0; hosts(false); }
     },
     frame(dt) {
@@ -202,7 +203,8 @@
         if (!vis) continue;
         f.t += dt; const Q = SW.people.walk(f.P, a.ph, a.v, f.t);
         if (a.guard) { Q.ra = 0.25 + Q.ra * 0.15; Q.re = 1.0; Q.ro = 0.08; if (a.called) { Q.la = 2.5; Q.le = 0.5; Q.lo = 0.2; } else Q.ny += SW.clamp(SW.angDiff(a.yaw, a.look), -0.9, 0.9) * 0.9; }
-        f.g.position.set(a.x, 0.04, a.z); f.g.rotation.y = a.yaw; SW.people.stride(f, Q, a.ph, a.v, CYCLE, 1 - Math.exp(-14 * dt), dt);
+        if (a.pose) a.pose(Q, dt);
+        f.g.position.set(a.x, 0.04 + (a.dy || 0), a.z); f.g.rotation.y = a.yaw; SW.people.stride(f, Q, a.ph, a.v, CYCLE, 1 - Math.exp(-14 * dt), dt);
         if (a.cone && a.cone.visible && redo) drawCone(a);
       }
     }

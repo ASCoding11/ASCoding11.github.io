@@ -15,6 +15,8 @@
       keys: 'Stand in the coral ring to start a job. On the map, jobs are coral diamonds.', touch: 'Stand in the coral ring to start a job. On the map, jobs are coral diamonds.' },
     { id: 'heat', now: true, secs: 15, when: () => heat() > 0, until: () => heat() === 0,
       keys: 'The Harbor Patrol is after you. Get out of the red ring on the map and stay out of sight.', touch: 'The Harbor Patrol is after you. Get out of the red ring on the map and stay out of sight.' },
+    { id: 'officer', now: true, secs: 12, when: () => !!(SW.officer && SW.officer.chasing), until: () => !SW.officer.chasing,
+      keys: 'An officer is after you on foot. Keep running and they tire. Get out of their sight or into a car and they give up.', touch: 'An officer is after you on foot. Keep running and they tire. Get out of their sight or into a car and they give up.' },
     { id: 'search', now: true, secs: 10, when: () => heat() > 0 && SW.heat.state === 'search', until: () => heat() === 0,
       keys: 'They lost sight of you. Stay hidden until the HEAT bar runs out.', touch: 'They lost sight of you. Stay hidden until the HEAT bar runs out.' },
     { id: 'drive', secs: 10, when: inCar, until: () => !inCar(),

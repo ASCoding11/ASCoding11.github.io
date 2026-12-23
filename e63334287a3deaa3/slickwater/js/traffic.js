@@ -126,6 +126,7 @@
     obVeh = obN;
     const P = SW.player;
     if (P && P.pos && P.mode !== 'car') { const k = obN++; obX[k] = P.pos.x; obZ[k] = P.pos.z; obFx[k] = 0; obFz[k] = 1; obHl[k] = obHw[k] = 0.4; obSp[k] = 0; obRef[k] = P; }
+    const of = SW.officer; if (of && of.state !== 'in') { const k = obN++; obX[k] = of.x; obZ[k] = of.z; obFx[k] = 0; obFz[k] = 1; obHl[k] = obHw[k] = 0.4; obSp[k] = 0; obRef[k] = of; }
     const pl = SW.peds && SW.peds.list;
     if (pl) for (let i = 0; i < pl.length && obN < OB; i++) {
       const p = pl[i]; if (!p.pos) continue;

@@ -526,6 +526,7 @@
       play('horn', { x: mine || !p ? undefined : p.x, z: mine || !p ? undefined : p.z, pitch: ty ? ty.horn : 392, src: src || null, dur: 0.3, seq: src && src.hornSeq });
     });
     SW.on('player:enter', (veh) => { const p = posOf(veh); play('door', { x: p && p.x, z: p && p.z, vol: 0.9 }); });
+    SW.on('officer:out', (a) => play('door', { x: a.x, z: a.z, vol: 0.9, pitch: 0.95 }));
     SW.on('player:exit', (veh) => { const p = posOf(veh) || posOf(SW.player); play('door', { x: p && p.x, z: p && p.z, vol: 0.9, pitch: 0.95 }); });
     SW.on('step', (x, z, running) => { if (x && typeof x === 'object') { running = x.running; z = x.z; x = x.x; } play('step', { x: x, z: z, running: !!running }); });
     SW.on('heat:change', (lvl, old) => { if (fin(lvl) && fin(old) && lvl > old) play('heat-up'); });
