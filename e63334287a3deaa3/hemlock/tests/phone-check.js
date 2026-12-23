@@ -15,6 +15,8 @@
  *   book    on a computer every page of the logbook can be read to its end with the wheel and with the arrow keys, it says
  *           which keys, and the names of the four bars stay clear of the bars, in both languages
  *   climb   up a tree with forward held to the top and after: still in the branches; let go and pressed again, you walk off
+ *   stone   with your back to the tall stone in the middle, the Spire or a broken pillar, you still see yourself, and nothing solid is
+ *           drawn over you; a step away and it is as solid as ever
  *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  */
@@ -75,6 +77,13 @@ const PARTS = {
     const r = await p.evaluate(() => { const me = HK.Match.me, W = HK.World, T = (W.trees || []).filter(t => t.perchY).slice(0, 400), out = []; for (const t of [T[3], T[40], T[90], T[150]].filter(Boolean)) {
       const inp = Object.assign({}, me.inp, { mx: 0, mz: 1, yaw: 0, pitch: 0 }), go = (n, mz) => { for (let i = 0; i < n; i++) { inp.mz = mz; Object.assign(me.inp, inp); me.stamina = 100; me.step(1 / 60); } }; me.pos.set(t.x + t.r + 0.4, t.y, t.z); me.startClimb(t); let n = 0; while (me.climb && n++ < 60) go(10, 1); const up = me.onPlat; go(180, 1); const stay = me.onPlat && Math.abs(me.pos.y - t.perchY) < 0.4; go(5, 0); go(150, 1); out.push([up, stay, me.pos.y < t.perchY - 1]); me.climb = null; } return out; });
     ok(r.length >= 3 && r.every(q => q[0] && q[1] && q[2]), 'forward held to the top leaves you in the branches; pressed again, you walk off', r); await p.context().close();
+  },
+  async stone(b) {
+    const p = await page(b, 960, 540, false); await playing(p);
+    const put = (x, z, r, a) => p.evaluate(([x, z, r, a]) => { const me = HK.Match.me, R = r + 0.45, X = x + Math.sin(a) * R, Z = z + Math.cos(a) * R; me.pos.set(X, HK.World.h(X, Z) + (Math.hypot(X, Z) < 6.2 ? 0.6 : 0.05), Z); me.ppos.copy(me.pos); me.vel.set(0, 0, 0); __HK__.look(a, -0.12); }, [x, z, r, a]);
+    const spots = await p.evaluate(() => { const s = HK.World.landmarks.find(q => q.kind === 'spire'); return [['the middle stone', 0, 0, 1.05]].concat(s ? [['the Spire', s.x, s.z, 2.3]] : [], [1, 2, 4].map(i => ['pillar ' + (i + 1), HK.World.pillars[i].x, HK.World.pillars[i].z, 0.52])); });
+    for (const [n, x, z, r] of spots) { const bad = []; for (let i = 0; i < (r > 1 ? 8 : 3); i++) { await put(x, z, r, i / (r > 1 ? 8 : 3) * Math.PI * 2); await wait(p, 300); await p.waitForFunction(() => HK.World.seeing() > 0.9 && __HK__.cam().dist > 1.5, null, { timeout: 6000 }).catch(() => {}); const q = await p.evaluate(() => [__HK__.cam().dist, !!HK.Match.me.hidden, HK.World.seeing()]); if (q[0] < 1.5 || q[1] || q[2] < 0.9) bad.push([i].concat(q)); if (i === 1) await shot(p, 'stone-' + n.slice(-5)); } ok(!bad.length, 'your back to ' + n + ', all round it: you see yourself', bad); }
+    await put(0, 0, 9, 1); ok(await p.waitForFunction(() => HK.World.seeing() === 0, null, { timeout: 8000 }).then(() => true, () => false), 'away from it, it is solid'); await p.context().close();
   },
   async won(b) {
     const p = await page(b, 1366, 768, false); await playing(p); await p.evaluate(() => { HK.Match.zone.nextIn = 30; HK.UI.prompt('Pick up sword', 'E'); }); const at = () => p.evaluate(() => [document.getElementById('prompt').hidden, document.getElementById('zoneLine').textContent]); await wait(p, 300); const a = await at();
