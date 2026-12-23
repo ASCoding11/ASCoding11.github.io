@@ -88,13 +88,13 @@
     'walk': 'caminar', 'run': 'correr', 'look': 'mirar', 'map and pause': 'mapa y pausa',
     'Look for a sketchbook, an easel or hands on a picture.': 'Busca un cuaderno, un caballete o manos en un cuadro.',
     'Sketch it': 'Dibújalo', 'Paint it': 'Píntalo', 'Swap it': 'Cámbialo', 'Get it out': 'Sácalo', 'Out': 'Afuera', 'Stolen': 'Robado', 'It’s a fake!': '¡Es una copia!',
-    'Paint your copy': 'Pinta tu copia', 'Paint your copies': 'Pinta tus copias', 'Hold to sketch': 'Mantén para dibujar', 'Hold to swap in your fake': 'Mantén para poner tu copia', 'Somebody is looking at it': 'Alguien lo está mirando', 'Hold to leave with {n} of 3': 'Mantén para irte con {n} de 3', 'Hold to pick the lock': 'Mantén para forzar la cerradura', 'Hold to arrest': 'Mantén para arrestar',
+    'Paint your copy': 'Pinta tu copia', 'Paint your copies': 'Pinta tus copias', 'Hold to sketch': 'Mantén para dibujar', 'Hold to swap in your fake': 'Mantén para poner tu copia', 'Somebody is looking at it': 'Alguien lo está mirando', 'Hold to leave with {n} of 3': 'Mantén para irte con {n} de 3', 'Hold to pick the lock': 'Mantén para forzar la cerradura', 'Hold to arrest: {n}': 'Mantén para arrestar: {n}', 'Hold to arrest': 'Mantén para arrestar',
     'A guard is watching you': 'Un guardia te está mirando', 'Run!': '¡Corre!', 'They are looking for you': 'Te están buscando', 'Hidden in the crowd': 'Escondido entre la gente',
     'No running in here': 'Aquí no se corre', 'Staff only': 'Solo personal', 'Hands off the pictures': 'No toques los cuadros', 'No painting in here': 'Aquí no se pinta', 'What are you drawing?': '¿Qué dibujas?', 'Step away from that door': 'Aléjate de esa puerta', 'They know your face': 'Conocen tu cara', 'Get out of sight': 'Que no te vean', 'Stay close to the visitors': 'Quédate cerca de los visitantes',
     'Sketched. Now paint it in a quiet corner.': 'Listo el dibujo. Ahora píntalo en un rincón tranquilo.', 'Sketched. On to the next one, or paint this one now.': 'Listo el dibujo. Ve por el siguiente o pinta este ahora.', 'That will do. Now swap it.': 'Con eso basta. Ahora cámbialo.', 'That will do. Now the next one.': 'Con eso basta. Ahora el siguiente.', 'Got it. The fake is wet: don’t hang about.': 'Listo. La copia está fresca: no te demores.', 'That’s all three. Get out!': 'Ya están las tres. ¡Sal de ahí!', 'One picture is out of the building.': 'Ya hay un cuadro afuera.', 'Two pictures are out of the building.': 'Ya hay dos cuadros afuera.', 'The paint is running': 'La pintura está chorreando', 'A fake has been noticed!': '¡Descubrieron una copia!',
     'Give up this round?': '¿Dejar esta ronda?',
     'You lost them': 'Los perdiste', 'They arrested the wrong person!': '¡Arrestaron a la persona equivocada!', 'Locked in. Pick the lock.': 'Te encerraron. Fuerza la cerradura.', 'You are out. Walk, don’t run.': 'Estás libre. Camina, no corras.',
-    'Got one. The other is still in here.': 'Uno menos. El otro sigue aquí.', 'That was a visitor!': '¡Era un visitante!', 'A picture has left the building.': 'Un cuadro salió del edificio.', 'Radio: hands on a picture!': 'Radio: ¡alguien toca un cuadro!',
+    'Got one. The other is still in here.': 'Uno menos. El otro sigue aquí.', 'That was a visitor! Plenty of them carry a tube.': '¡Era un visitante! Muchos llevan un tubo.', 'That was a visitor!': '¡Era un visitante!', 'A picture has left the building.': 'Un cuadro salió del edificio.', 'Radio: hands on a picture!': 'Radio: ¡alguien toca un cuadro!',
     'Check this room': 'Revisa esta sala',
     'Radio, {room}: someone is painting.': 'Radio, {room}: alguien está pintando.', 'Radio, {room}: someone is drawing.': 'Radio, {room}: alguien está dibujando.',
     'Level': 'Nivel', 'Level {n}': 'Nivel {n}', 'locked': 'bloqueado', 'best {t}': 'mejor {t}', 'not won yet': 'sin ganar', 'Level {n} is open.': 'Se abrió el nivel {n}.', 'Next level': 'Siguiente nivel', 'Shuts': 'Cierra',
@@ -425,19 +425,20 @@
     function collar(dt) {
       job.pose = null; task = null; if (nabbed) { nabbed.t -= dt; if (nabbed.t <= 0) { if (nabbed.thief) rogues.lock(nabbed.thief); else crowd.back(nabbed.p); nabbed = null; } }
       if (busy > 0) { busy -= dt; job.pose = { anim: 'reach', yaw: grip ? Math.atan2(grip.x - pos.x, grip.z - pos.z) : nabbed ? Math.atan2(nabbed.p.x - pos.x, nabbed.p.z - pos.z) : null }; return; }
-      var p = suspect(); if (!p) { hold = null; return; } if (!hold || hold.p !== p) hold = { p: p, k: 0 }; hold.k = o.keys.act ? hold.k + dt / GRAB : 0; task = { icon: 'hand', label: 'Hold to arrest', k: hold.k }; if (hold.k < 1) return;
+      var p = suspect(); if (!p) { hold = null; return; } if (!hold || hold.p !== p) hold = { p: p, k: 0 }; hold.k = o.keys.act ? hold.k + dt / GRAB : 0; task = { icon: 'hand', label: LOOKS[p.id] ? 'Hold to arrest: {n}' : 'Hold to arrest', n: LOOKS[p.id] && L.t(LOOKS[p.id]), k: hold.k }; if (hold.k < 1) return;
       if (net) { hold = null; task = null; o.keys.act = false; busy = 1.1; grip = p; net.arrest(p); return; }
       var r = rogues.of(p), left; hold = null; task = null; o.keys.act = false; busy = 1.1; job.arrests--; crowd.take(p); p.flee = null; p.go = 0; p.pad = p.easel = false; p.yaw = Math.atan2(pos.x - p.x, pos.z - p.z); p.ctl.anim = 'caught'; nabbed = { p: p, t: 2.4, thief: r };
       if (r) { left = rogues.catch(r); WP.sound.play('got'); if (!left) { end('won', 2, { anim: 'reach', yaw: Math.atan2(p.x - pos.x, p.z - pos.z) }); hud(); return; } forget(); toast('Got one. The other is still in here.'); }
-      else { toast('That was a visitor!', true); WP.sound.play('oops'); crowd.panic(p.x, p.z, 15, p); rogues.scare(p.x, p.z, 15); }
+      else { toast(p.tube ? 'That was a visitor! Plenty of them carry a tube.' : 'That was a visitor!', true); WP.sound.play('oops'); crowd.panic(p.x, p.z, 15, p); rogues.scare(p.x, p.z, 15); }
       hud(); if (job.arrests < 1) end('lost', 2.2);
     }
-    function tellAll(w) { toast('Radio: hands on a picture!', true); WP.sound.play('found'); w.told = true; send(w.p.x + w.p.nx * 1.3, w.p.z + w.p.nz * 1.3, 1); hud(); }
+    function tellAll(w) { toast('Radio: hands on a picture!', true); WP.sound.play('found'); w.told = true; w.toldAt = job.time; send(w.p.x + w.p.nx * 1.3, w.p.z + w.p.nz * 1.3, 1); hud(); }
     // somebody has seen something: which room, on the radio and on the map for a while
     function tip(R, what) { job.tip = { room: R.id, x: R.cx, z: R.cz, till: job.time + 20 }; toast(what === 'paint' ? 'Radio, {room}: someone is painting.' : 'Radio, {room}: someone is drawing.', false, R.name); WP.sound.play('look'); }
     // ---- witnesses. A visitor who saw something waits for you to come by, for as long as they remember it: walk up and they tell you what
     // the person was wearing (three sorts of visitor, nineteen or so of each, so it is never one name). What you know stays on the card, top left
-    var LOOKS = { milo: 'Blue tee', dev: 'Red hoodie', sam: 'White tee' }, REMEMBER = 70, EARSHOT = 2.8;
+    // FRESH: how long a call or a witness's room counts as news. After that the card stops sending you there
+    var FRESH = 25; var LOOKS = { milo: 'Blue tee', dev: 'Red hoodie', sam: 'White tee' }, REMEMBER = 70, EARSHOT = 2.8;
     var SAYS = { swap: '\u201c{look}, hands on a painting in {room}.\u201d', sketch: '\u201c{look}, drawing in {room}.\u201d', paint: '\u201c{look}, painting in {room}.\u201d', back: '\u201c{look}, back at the same painting in {room}.\u201d' };
     function told(t, c) { return L.t(t).replace('{look}', L.t(LOOKS[c.id])).replace('{room}', L.t(c.room)); }
     function witness(p, id, what, R) {
@@ -490,7 +491,7 @@
       job.wanted.forEach(function (w) {
         var c = el('div', 'chip'), pic = el('span', 'pic'), mine = side === 'thief', bad = !!(w.fake && w.fake.noticed), s = STEPS[w.step];
         if (!w.thumb) w.thumb = thumb(w.id, 56, 56); c.setAttribute('role', 'img'); c.setAttribute('aria-label', title(w.id)); pic.appendChild(w.thumb); pic.appendChild(el('i', 'dry')); if (mine) { b = el('i', 'step'); b.appendChild(icon(s[0])); pic.appendChild(b); }
-        c.appendChild(pic); c.classList.toggle('got', w.step === 4); c.classList.toggle('hung', mine && w.step > 2); c.classList.toggle('bad', bad || (!mine && !!w.told)); row.appendChild(c); chips.push({ el: c, dry: pic.querySelector('.dry'), at: -1 });
+        c.appendChild(pic); c.classList.toggle(mine ? 'got' : 'lost', w.step === 4); c.classList.toggle('hung', mine && w.step > 2); c.classList.toggle('bad', bad || (!mine && !!w.told)); row.appendChild(c); chips.push({ el: c, dry: pic.querySelector('.dry'), at: -1 });
       });
       a = el('div', 'cuffs'); if (net) { a.classList.add('both'); pips(a, 'Thieves caught', net.caught(), net.need, 'nab'); } pips(a, 'Arrests left', job.arrests, ARRESTS, 'on'); row.appendChild(a); hudEl.appendChild(row); lead(false);
     }
@@ -506,7 +507,7 @@
     function lead(chase) {
       var thief = side === 'thief', touch = document.body.classList.contains('touch'), s = 5, w = null, key, t, sub, pic, k, to = null, call = null;
       if (job.pen) { s = 0; t = 'You are locked in'; sub = touch ? 'Hold the button at a cell door.' : 'Hold F at a cell door.'; pic = 'lock'; }
-      else if (!thief) { w = job.wanted.filter(function (q) { return q.told && q.step < 4; })[0] || null; call = !w && job.tip && job.tip.till > job.time ? job.tip : null; t = w ? 'Somebody is stealing this!' : call ? 'Check this room' : job.heard ? 'Look for' : 'Find the two thieves'; sub = w ? '' : call ? MAP.room[call.room].name : job.heard ? wearing() + (job.known.length > 1 ? '' : ' \u00b7 ' + L.t(job.heard.room)) : 'Watch for sketching, painting or hands on a painting.'; pic = 'hand';
+      else if (!thief) { w = job.wanted.filter(function (q) { return q.told && q.step < 4 && job.time - q.toldAt < FRESH; })[0] || null; call = !w && job.tip && job.tip.till > job.time ? job.tip : null; t = w ? 'Somebody is stealing this!' : call ? 'Check this room' : job.heard ? 'Look for' : 'Find the two thieves'; sub = w ? '' : call ? MAP.room[call.room].name : job.heard ? wearing() + (job.known.length > 1 || job.time - job.heard.heard > FRESH * 2 ? '' : ' \u00b7 ' + L.t(job.heard.room)) : 'Watch for sketching, painting or hands on a painting.'; pic = 'hand';
         if (net && !call && !job.heard) { t = net.lost() ? 'A painting is gone!' : net.thieves > 1 ? 'Find the thieves' : 'Find the thief'; if (net.lost()) { sub = 'Stop whoever is carrying it out.'; pic = 'out'; } } }
       else if (net && net.next() > 3) { s = 4; t = 'Nothing left to steal'; sub = 'Your friends are carrying the rest out.'; pic = 'out'; }
       else {
@@ -526,10 +527,12 @@
       guide.to(to);
     }
     var asks = [0, 1].map(function () { var b = el('i', 'badge ask', '\u2026'); b.setAttribute('data-noi18n', ''); $('badges').appendChild(b); return b; });
+    // the person the guard has by the collar: a hand over their head and a ring round their feet, so it is plain who it will be
+    var grab = el('i', 'badge grab'), foot = new T.Mesh(new T.RingGeometry(0.4, 0.52, 40), new T.MeshBasicMaterial({ color: 0xffc62e, transparent: true, depthWrite: false })); grab.appendChild(icon('hand')); $('badges').appendChild(grab); foot.rotation.x = -PI / 2; foot.renderOrder = 1.7; foot.visible = false; o.scene.add(foot);
     // a mark over somebody's head, or at the edge of the screen on their side
     var mark = { x: 0, y: 0 };
-    function pin(b, p, size) {
-      var cam = o.camera, x, y, off, a; V.set(p.x, 1.95, p.z).applyMatrix4(cam.matrixWorldInverse); off = V.z > -0.2; V.applyMatrix4(cam.projectionMatrix); x = V.x; y = -V.y; if (off) { x = -x; y = 1; }
+    function pin(b, p, size, up) {
+      var cam = o.camera, x, y, off, a; V.set(p.x, up || 1.95, p.z).applyMatrix4(cam.matrixWorldInverse); off = V.z > -0.2; V.applyMatrix4(cam.projectionMatrix); x = V.x; y = -V.y; if (off) { x = -x; y = 1; }
       off = off || Math.abs(x) > 0.94 || y < -0.9 || y > 0.9; if (off) { a = Math.max(Math.abs(x) / 0.9, Math.abs(y) / 0.62, 1e-6); x /= a; y /= a; }
       a = 24 * size; mark.x = (x + 1) * o.view.w / 2; mark.y = (y + 1) * o.view.h / 2; var wide = a, tall = a;
       if (b.classList.contains('tag')) { if (!b.__wide) b.__wide = b.offsetWidth / 2; wide = Math.max(a, b.__wide * size); tall = 14 * size; mark.x = clamp(mark.x, wide + 6, o.view.w - wide - 6); }        // a friend's name (js/online.js)
@@ -544,6 +547,7 @@
       for (i = 0; i < 2; i++) {                           // the visitors with something to tell; two the same way share one mark
         g = on && !thief && !job.card && job.clues[i]; b = asks[i]; if (b.__on !== !!g) { b.__on = !!g; b.classList.toggle('on', !!g); } if (!g) continue; pin(b, g.p, 0.85); if (!i) { x = mark.x; y = mark.y; } else { z = Math.abs(mark.x - x) < 40 && Math.abs(mark.y - y) < 40; if (b.__same !== z) { b.__same = z; b.classList.toggle('same', z); } }
       }
+      g = on && !thief && !job.card && !!hold && task && task.icon === 'hand' && hold.p; if (grab.__on !== !!g) { grab.__on = !!g; grab.classList.toggle('on', !!g); } foot.visible = !!g; if (g) { foot.position.set(g.x, 0.055, g.z); pin(grab, g, 0.9, (g.fig ? g.fig.height : 1.5) + 0.22); }
       for (i = 0; i < guards.length; i++) {
         g = guards[i]; b = badges[i]; if (g.mode === 'chase') chase = true; if (!best || g.sus > best.sus) best = g;
         z = thief && !g.p.gone && ((on && (g.mode === 'chase' || g.sus > 0.08 || (g.mode === 'search' && g.p.shown))) || g === job.by);
@@ -560,7 +564,7 @@
       if (x) { y = chase ? 1 : x === 'A guard is watching you' ? best.sus : heat / HEAT; pillB.style.transform = 'scaleX(' + y.toFixed(3) + ')'; }
       // the action: a key and a line on a computer, a round button on a phone
       var t = on ? task : null; if (!!t !== doEl.__on) { doEl.__on = !!t; doEl.classList.toggle('on', !!t); btn.classList.toggle('on', !!t); document.body.classList.toggle('doing', !!t); }
-      if (t) { say(doT, t.n ? t.label.replace('{n}', t.n) : t.label); doEl.classList.toggle('no', !!t.no); btn.classList.toggle('no', !!t.no); if (btn.__i !== t.icon) { btn.__i = t.icon; use.setAttribute('href', '#i-' + t.icon); } if (btn.__l !== t.label) { btn.__l = t.label; btn.setAttribute('aria-label', L.t(t.label).replace('{n}', t.n || '')); } x = Math.round(Math.min(1, t.k || 0) * 100); if (x !== doEl.__k) { doEl.__k = x; doB.style.transform = 'scaleX(' + x / 100 + ')'; btn.style.setProperty('--k', x); } }
+      if (t) { say(doT, t.n ? t.label.replace('{n}', t.n) : t.label); doEl.classList.toggle('no', !!t.no); btn.classList.toggle('no', !!t.no); if (btn.__i !== t.icon) { btn.__i = t.icon; use.setAttribute('href', '#i-' + t.icon); } if (btn.__l !== t.label + t.n) { btn.__l = t.label + t.n; btn.setAttribute('aria-label', L.t(t.label).replace('{n}', t.n || '')); } x = Math.round(Math.min(1, t.k || 0) * 100); if (x !== doEl.__k) { doEl.__k = x; doB.style.transform = 'scaleX(' + x / 100 + ')'; btn.style.setProperty('--k', x); } }
       if (net) net.tags(pin);
     }
 
@@ -624,7 +628,7 @@
     job.marks = function (g, X, Z, r) {
       if (job.state !== 'on') return; var P = MAP.PAL, q = job.tip;
       if (q && q.till > job.time) { g.fillStyle = 'rgba(181,70,63,.45)'; g.strokeStyle = '#b5463f'; g.lineWidth = r * 0.6; g.beginPath(); g.arc(X(q.x), Z(q.z), r * 3.4, 0, 2 * PI); g.fill(); g.stroke(); }
-      job.wanted.forEach(function (w) { var x = X(w.p.x + w.p.nx * 0.5), y = Z(w.p.z + w.p.nz * 0.5), s = r * 1.25, done = side === 'thief' ? w.step > 2 : w.step === 4; g.lineWidth = r * 0.45; g.strokeStyle = P.ink; g.fillStyle = done ? P.paper : (w.fake && w.fake.noticed) || w.told ? '#b5463f' : P.brassLight; g.beginPath(); g.rect(x - s, y - s, 2 * s, 2 * s); g.fill(); g.stroke(); if (done) { g.beginPath(); g.moveTo(x - s * 0.5, y); g.lineTo(x - s * 0.1, y + s * 0.45); g.lineTo(x + s * 0.55, y - s * 0.45); g.stroke(); } });
+      job.wanted.forEach(function (w) { var x = X(w.p.x + w.p.nx * 0.5), y = Z(w.p.z + w.p.nz * 0.5), s = r * 1.25, done = side === 'thief' ? w.step > 2 : w.step === 4; g.lineWidth = r * 0.45; g.strokeStyle = P.ink; g.fillStyle = done ? P.paper : (w.fake && w.fake.noticed) || w.told ? '#b5463f' : P.brassLight; g.beginPath(); g.rect(x - s, y - s, 2 * s, 2 * s); g.fill(); g.stroke(); if (done && side === 'guard') { g.strokeStyle = '#b5463f'; g.beginPath(); g.moveTo(x - s * 0.5, y - s * 0.5); g.lineTo(x + s * 0.5, y + s * 0.5); g.moveTo(x + s * 0.5, y - s * 0.5); g.lineTo(x - s * 0.5, y + s * 0.5); g.stroke(); } else if (done) { g.beginPath(); g.moveTo(x - s * 0.5, y); g.lineTo(x - s * 0.1, y + s * 0.45); g.lineTo(x + s * 0.55, y - s * 0.45); g.stroke(); } });
       if (net) net.marks(g, X, Z, r);
       if (got() || side === 'guard') OUT.forEach(function (q) { var x = X(q.x), y = Z(q.z), s = r * 1.5, d = q.room === 'yard' ? -1 : 1; g.fillStyle = P.brass; g.strokeStyle = P.ink; g.lineWidth = r * 0.4; g.beginPath(); g.moveTo(x - s, y - d * s * 0.6); g.lineTo(x + s, y - d * s * 0.6); g.lineTo(x, y + d * s); g.closePath(); g.fill(); g.stroke(); });
     };
