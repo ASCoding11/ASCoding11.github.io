@@ -46,6 +46,9 @@
   };
   // Called just before anything is built: whatever list a group comes from, its houses get these parts with their shell.
   (L.before = L.before || []).push(function () {
+    // a wing whose house somebody else makes now (lowereast.js, TAKE) goes with it
+    var all = [], gone = L.list.filter(function (o) { return (o.rows || []).some(function (r) { return r.wing; }); }); L.list.forEach(function (o) { (o.rows || []).forEach(function (r) { all.push(r); }); }); all = new Set(all);
+    gone.forEach(function (o) { for (var i = o.rows.length - 1; i >= 0; i--) if (o.rows[i].wing && !all.has(o.rows[i].wing)) { o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); } });
     L.list.forEach(function (o) {
       if (!o.rows || !o.shell || !o.rows.some(function (r) { return r.low && r.low.length + r.up.length; })) return; var f = o.shell;
       o.shell = function (k) { var v = f(k); k.at(); o.rows.forEach(function (r) { if (!r.low) return; r.low.forEach(function (w) { part(k, w[1], 0, w[0], 'vParty'); }); r.up.forEach(function (w) { part(k, w[1], r[4], w[0], 'vParty'); }); }); o.hit = k.solids; return v; };
