@@ -63,6 +63,7 @@ def plain(L, lo):
         r += [cm(c[0]), cm(c[1]), deg(*u) % 180, round(l * 10), round(w * 10)]
     return r
 g, h = plain(P['2470'], 1.2), plain(P['2480'], 1); to = os.path.join(HERE, '../../assets/streets/subway.json')
+out.append([-5152, 7826, 270, 60, 24, 0, next(n for n, w in enumerate(texts) if w.endswith('|Times Sq-42 St'))])   # Eighth Avenue and 40th, under the newspaper's tower: missing in the State's list, seen in the laser scan of 2017 (tools/photos/scan.py)
 json.dump({'t': texts, 'e': sum(out, []), 'g': g, 'h': h}, open(to, 'w'), separators=(',', ':'))
 print(dict(n), 'kinds', collections.Counter(o[5] for o in out), len(g) // 5, 'grates', len(h) // 5, 'hatches', os.path.getsize(to) // 1024, 'KB')
 print('longest', sorted(o[3] for o in out)[-8:], 'widths', np.percentile([o[4] for o in out], [5, 50, 90, 100]), 'texts', len(texts))

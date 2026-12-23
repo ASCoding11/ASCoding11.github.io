@@ -1,7 +1,8 @@
 """Which of the ordinary houses (plain.py) that the City's records call pale are brick red in the government's aerial photos (tools/photos/air.py) -> aircolours.json, which plain.py reads.
     python3 -B tools/landmarks/villages/aircolours.py <folder outside the repo for the pictures>        then run plain.py again (east and west)
 Tried on fronts south of 59th Street whose brick the landmarks commission's register names: of 27 fronts looking east that came out as clearly red (rg >= .012; several share a building) 26 are red or
-orange brick. The other way round it says nothing: red and pale houses alike come out pale, so no house is made pale by it. Fronts looking west in the 2019 flight: no better than chance, left out."""
+orange brick.
+That was too kind: of the 21 houses it changed that were later measured in eight flights (tools/looks), 13 are red, 3 brown and 5 tan or buff. So plain.py uses it only for houses which that measurement leaves out. The other way round it says nothing: red and pale houses alike come out pale, so no house is made pale by it. Fronts looking west in the 2019 flight: no better than chance, left out."""
 import collections, json, math, os, re, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); G = os.path.join(H, '..', '..', '..', ''); S = sys.argv[1]
 sys.path[:0] = [G + 'tools/photos', G + 'tools/landmarks']; import air

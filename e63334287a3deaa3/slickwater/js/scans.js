@@ -52,7 +52,10 @@
   // GLSL for a material that reads the scans: the arrays, and one constant per layer (SCAN_plaster, ...) with its number
   S.glsl = function () {
     return 'uniform highp sampler2DArray uSA;\n' + (S.uSB.value ? 'uniform highp sampler2DArray uSB;\n' : '') +
-      S.L.map(function (l, i) { return '#define SCAN_' + l[0] + ' ' + i + '.0'; }).join('\n') + '\n';
+      S.L.map(function (l, i) { return '#define SCAN_' + l[0] + ' ' + i + '.0'; }).join('\n') + '\n' +
+      // the soft stains of old walls (big: how much of the picture a pixel covers). Runs are thirty times as high as they are wide; read the usual
+      // way that made the card take a row of samples for each, a quarter of all that a wall costs. One is enough: they have no fine lines
+      'float stain(vec2 uv, float big){ return textureLod(uSA, vec3(uv, SCAN_stucco), log2(max(1.0, big * float(textureSize(uSA, 0).x)))).g * 1.62; }\n';
   };
   S.uSA = { value: null }; S.uSB = { value: null };
 
