@@ -232,9 +232,14 @@
     for (var i = 0; i < V.list.length; i++) { var e = V.list[i]; if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); e.pyaw = e.yaw; e.ppitch = e.pitch; e.proll = e.roll; } if (e.ppos.distanceToSquared(e.pos) > 9) { e.rpos.copy(e.pos); e.ryaw = e.yaw; e.rpitch = e.pitch; e.rroll = e.roll; } else { e.rpos.lerpVectors(e.ppos, e.pos, a); e.ryaw = e.pyaw + M.wrap(e.yaw - e.pyaw) * a; e.rpitch = e.ppitch + (e.pitch - e.ppitch) * a; e.rroll = e.proll + (e.roll - e.proll) * a; } }
   };
   var clock = 0, L0 = { head: 0, tail: 0, brake: 0, reverse: 0, left: 0, right: 0, inside: 0, sign: 0, red: 0, blue: 0 };
+  // how full a bus is: packed to the shops and offices and home again, a few sleepy people at night. Open-top buses go out in the day; decided once for each
+  function load(v) {
+    if (v.ride != null) return v.ride; var h = RP.Clock && RP.Clock.h != null ? RP.Clock.h : 13, n = C.loads(v.h.kind), r = (v.uid * 0.618) % 1, full = v.h.kind === 'topdeck' ? (h > 9 && h < 20 ? 0.6 : -0.1) : h > 7 && h < 9.7 || h > 16 && h < 19 ? 0.8 : h > 23 || h < 5.5 ? 0.08 : h > 21 ? 0.25 : 0.5;
+    return (v.ride = full < 0 ? -1 : M.clamp(Math.floor((full + (r - 0.5) * 0.55) * n), 0, n - 1));
+  }
   function lamps(v) {
     var o = L0, on = !v.dead && (v.driver || v.ctl || v.rail), dark = v.lights != null ? v.lights : RP.night > 0.25 || RP.Weather && RP.Weather.wet > 0.4 ? 1 : 0, bl = clock % 0.72 < 0.38 ? 1 : 0, q = v.ctl;
-    o.head = on && dark ? 1 : 0; o.tail = on ? (dark ? 1 : 0.02) : 0; o.brake = on && (q ? (q.brake > 0.05 || q.throttle < 0 && v.v > 0.7 || q.hand) : v.braking) || on && v.rail && v.braking ? 1 : 0; o.reverse = on && v.v < -0.4 && q && q.throttle < 0 ? 1 : 0; o.left = (v.ind === 1 || v.ind === 2) && bl ? 1 : 0; o.right = (v.ind === -1 || v.ind === 2) && bl ? 1 : 0; o.inside = on ? (dark && v.type === 'bus' ? 2 : 1) : 0; o.sign = on && !v.taken && !(v.driver && v.driver === RP.G.player) ? 1 : 0;
+    o.head = on && dark ? 1 : 0; o.tail = on ? (dark ? 1 : 0.02) : 0; o.brake = on && (q ? (q.brake > 0.05 || q.throttle < 0 && v.v > 0.7 || q.hand) : v.braking) || on && v.rail && v.braking ? 1 : 0; o.reverse = on && v.v < -0.4 && q && q.throttle < 0 ? 1 : 0; o.left = (v.ind === 1 || v.ind === 2) && bl ? 1 : 0; o.right = (v.ind === -1 || v.ind === 2) && bl ? 1 : 0; o.inside = on ? (dark && (v.type === 'bus' || v.type === 'topdeck') ? 2 : 1) : 0; o.sign = on && !v.taken && !(v.driver && v.driver === RP.G.player) ? 1 : 0;
     if ((v.siren || v.beacon) && !v.dead) { var f = (clock * 1.6 + v.uid * 0.37) % 1; o.red = f < 0.10 || f > 0.16 && f < 0.26 || f > 0.32 && f < 0.42 ? 1 : 0; f = (f + 0.5) % 1; o.blue = f < 0.10 || f > 0.16 && f < 0.26 || f > 0.32 && f < 0.42 ? 1 : 0; } else o.red = o.blue = 0; C.lamps(v.h, o);
   }
   // for whoever lights the night: every car with its headlamps on near a point, as [x, y, z of its nose, yaw, half its width] one after
@@ -260,7 +265,7 @@
       if (!v.h) { v.h = C.add(v.type, v.hex, v.num); if (!v.h) continue; C.dirt(v.h, v.dirt); C.broken(v.h, v.bits); }
       var l = v.driver && v.driver === p ? 0 : C.lodAt(d - Math.max(0, v.ty.len / 2 - 2.6), v.h.lvl);   // (a bus is as near as its nearest end)
       if (l > 3.5 && v.h.lvl > 3.5) continue; C.lod(v.h, l); if (l > 3.5) continue;
-      if (l < 2) C.wheels(v.h, v.steer, v.turn, v.lift); if (!v.asleep || v.drawn !== l) { C.put(v.h, P.x, P.y, P.z, v.ryaw == null ? v.yaw : v.ryaw, v.rpitch || 0, v.rroll || 0); v.drawn = v.asleep ? l : -1; } lamps(v); C.person(v.h, !v.driver && !v.dead && !v.empty && (v.ctl || v.rail) ? v.uid % 6 : -1); if (d < 160) shine(v, P, d);
+      if (l < 2) C.wheels(v.h, v.steer, v.turn, v.lift); if (!v.asleep || v.drawn !== l) { C.put(v.h, P.x, P.y, P.z, v.ryaw == null ? v.yaw : v.ryaw, v.rpitch || 0, v.rroll || 0); v.drawn = v.asleep ? l : -1; } lamps(v); C.person(v.h, !v.driver && !v.dead && !v.empty && (v.ctl || v.rail) ? v.uid % 6 : -1); if (C.loads(v.h.kind)) C.riders(v.h, v.traffic && !v.driver && !v.dead ? load(v) : -1); if (d < 160) shine(v, P, d);
       if (v.driver) { v.g.position.copy(P); v.g.rotation.set(v.rpitch || 0, v.ryaw == null ? v.yaw : v.ryaw, v.rroll || 0, 'YXZ'); v.g.userData.wheel.rotation.z = -M.clamp(v.steer * 1.6, -0.7, 0.7); v.g.updateMatrixWorld(true); }
     }
   };
