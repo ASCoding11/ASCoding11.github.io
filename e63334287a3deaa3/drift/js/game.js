@@ -30,11 +30,11 @@
   const mine = () => save.own[save.car], credits = () => { $('crN').textContent = F(save.cr); };
 
   /* ---------- the picture ---------- */
-  const cv = $('cv'), coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches, qual = () => save.set.q == null ? 1 : save.set.q; let R = null, W = null, smoke = null, marks = null, GAR = null, Q = qual();
+  const cv = $('cv'), coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches, LITE = 'drift:lite', qual = () => { if (save.set.q != null) return save.set.q; try { return localStorage.getItem(LITE) === '1' ? 0 : 1; } catch (e) { return 1; } }; let R = null, W = null, smoke = null, marks = null, GAR = null, Q = qual();
   try { R = new T.WebGLRenderer({ canvas: cv, antialias: Q > 0, powerPreference: 'high-performance' }); } catch (e) { $('loadT').textContent = X('This game needs 3D graphics, and this browser has them turned off.'); return; }
   R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.shadowMap.enabled = Q > 0; R.shadowMap.type = T.PCFSoftShadowMap;
-  const cam = new T.PerspectiveCamera(60, 1, 0.25, 1500); let vw = 1, vh = 1;
-  function size() { vw = innerWidth; vh = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio || 1, [1, 1.5, 2][Q])); R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.updateProjectionMatrix(); free = null; }
+  const cam = new T.PerspectiveCamera(60, 1, 0.25, 1500); let vw = 1, vh = 1, lo = 1;
+  function size() { vw = innerWidth; vh = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio || 1, [1, 1.5, 2][Q]) * lo); R.setSize(vw, vh, false); cam.aspect = vw / vh; cam.updateProjectionMatrix(); free = null; }
   addEventListener('resize', size);
 
   /* ---------- controls ---------- */
@@ -102,7 +102,12 @@
   let last = 0, hidden = 0;
   // a computer that can't keep up gets thinner smoke (down to a third), and gets it back when there is room again
   let thin = 1, avg = 1 / 60; function ease(dt) { if (!G || document.hidden) return; avg += (dt - avg) * Math.min(1, dt * 0.8); if (avg > 1 / 42) thin = Math.max(0.33, thin - dt * 0.12); else if (avg < 1 / 54) thin = Math.min(1, thin + dt * 0.04); }
-  function loop(now) { requestAnimationFrame(loop); const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; readPad(); if (!R || busy) return; ease(dt); if (G) tick(dt); else if (GAR) { GAR.update(dt, vw, vh, freeBox(), scr === 'gar' && gar.tab === 'look' && gar.wheel ? 'wheel' : 'body'); R.toneMappingExposure = 0.95; R.render(GAR.scene, GAR.cam); } }
+  // still slow after autores.js has dropped the resolution: turn Low graphics on here and now, and remember it for next time.
+  // Only when the player has never picked a graphics setting of their own
+  let slow = 0; function light(dt) { if (!G || document.hidden) return; const ar = window.AutoRes ? AutoRes.scale : 1; if (lo < 1 && ar < 1) { lo = 1; size(); } /* never both: half is as low as it goes */ slow = avg > 1 / 30 ? slow + dt : Math.max(0, slow - dt * 2); if (slow < 3) return; slow = 0;
+    if (Q === 0 || save.set.q != null) { if (avg > 1 / 20 && lo > 0.6 && ar === 1) { lo -= 0.2; size(); } return; } // autores.js skips frames slower than a quarter of a second, so the very slowest computers are looked after here
+    Q = 0; try { localStorage.setItem(LITE, '1'); } catch (e) { } W.sun.castShadow = false; size(); segs(); GAR = null; toast(X('Low graphics are on, to keep it smooth. Change it in Settings.'), 3500); }
+  function loop(now) { requestAnimationFrame(loop); const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; readPad(); if (!R || busy) return; ease(dt); light(dt); if (G) tick(dt); else if (GAR) { GAR.update(dt, vw, vh, freeBox(), scr === 'gar' && gar.tab === 'look' && gar.wheel ? 'wheel' : 'body'); R.toneMappingExposure = 0.95; R.render(GAR.scene, GAR.cam); } }
   const frameOnce = () => { if (G) tick(1 / 60); };
   function tick(dt) {
     const held = scr && !G.net; if (G.net) netRound(); if (!G) return; if (!held) {
@@ -136,14 +141,14 @@
   /* ---------- smoke and marks ---------- */
   function effects(dt) {
     const c = G.c, sh = Math.sin(c.h), ch = Math.cos(c.h), soft = G.soft, sp = c.sp, hw = G.view.wid * 0.42;
-    const col = CarLook.smokeRGB(G.smoke), bk = -sp.b, k = clamp(c.slideR * 0.45 + Math.max(0, c.spin) * 0.03, 0, 1.3) * smooth(1.5, 6, c.v + Math.abs(c.spin) * 0.6);
+    const col = CarLook.smokeRGB(G.smoke), bk = -sp.b, k = clamp(c.slideR * 0.45 + Math.max(0, c.spin) * 0.03, 0, 1.3) * smooth(1.5, 6, c.v + Math.abs(c.spin) * 0.6), show = 0.10 + 0.90 * smooth(0.14, 0.40, c.v > 2 ? Math.abs(c.slip) : 0); /* wheelspin in a straight line only smokes a little */
     for (const s of [1, -1]) { const x = c.x + sh * bk + ch * s * hw, z = c.z + ch * bk - sh * s * hw; marks.lay('me' + s, x, c.y + 0.02, z, ch, -sh, 0.115, c.off ? 0 : clamp(k * (soft > 0.8 ? 0.40 : soft ? 0.24 : 0.62), 0, 0.7)); if (c.slideF > 0.5) { const fx = c.x + sh * sp.a + ch * s * hw, fz = c.z + ch * sp.a - sh * s * hw; marks.lay('mf' + s, fx, c.y + 0.02, fz, ch, -sh, 0.1, clamp(c.slideF * 0.12, 0, 0.3)); } else marks.lay('mf' + s, 0, 0, 0, 0, 0, 0, 0); }
-    G.em = (G.em || 0) + dt * [34, 92, 140][Q] * k * thin; while (G.em > 1) { G.em--; const s = Math.random() < 0.5 ? 1 : -1; puff(c.x + sh * (bk - 0.35) + ch * s * hw, c.y, c.z + ch * (bk - 0.35) - sh * s * hw, c.vx, c.vz, col, k, c.off ? 2 : soft); }
+    G.em = (G.em || 0) + dt * [20, 70, 104][Q] * k * thin * show; while (G.em > 1) { G.em--; const s = Math.random() < 0.5 ? 1 : -1; puff(c.x + sh * (bk - 0.35) + ch * s * hw, c.y, c.z + ch * (bk - 0.35) - sh * s * hw, c.vx, c.vz, col, k, c.off ? 2 : soft); }
     if (c.blow && Math.random() < 0.6) { smoke.puff(c.x + sh * -2.1, c.y + 0.35, c.z + ch * -2.1, c.vx * 0.9, 0.2, c.vz * 0.9, { life: 0.12, a: 1.4, s0: 0.22, s1: 0.5, r: 2.6, g: 1.2, b: 0.4, k: 4 }); }
-    for (const o of G.cars.values()) { if (o.sl < 0.3) { marks.lay(o.id + 1, 0, 0, 0, 0, 0, 0, 0); marks.lay(o.id - 1, 0, 0, 0, 0, 0, 0, 0); marks.lay(o.id + '-1', 0, 0, 0, 0, 0, 0, 0); continue; } const s = o.s, a = Math.sin(s.h), b = Math.cos(s.h), kk = clamp(o.sl * 0.6, 0, 1), cr = s.h - (s.slip || 0), vx = Math.sin(cr) * s.v, vz = Math.cos(cr) * s.v, far = Math.hypot(s.x - c.x, s.z - c.z) > 90; if (far) continue; for (const q of [1, -1]) marks.lay(o.id + q, s.x - a * 1.25 + b * q * 0.75, s.y + 0.02, s.z - b * 1.25 - a * q * 0.75, b, -a, 0.11, 0.42 * kk * (soft ? 0.5 : 1)); o.em += dt * [10, 30, 54][Q] * kk * thin; const cl = CarLook.smokeRGB(o.smoke); while (o.em > 1) { o.em--; const q = Math.random() < 0.5 ? 1 : -1; puff(s.x - a * 1.25 + b * q * 0.75, s.y, s.z - b * 1.25 - a * q * 0.75, vx, vz, cl, kk, soft); } }
+    for (const o of G.cars.values()) { if (o.sl < 0.3) { marks.lay(o.id + 1, 0, 0, 0, 0, 0, 0, 0); marks.lay(o.id - 1, 0, 0, 0, 0, 0, 0, 0); marks.lay(o.id + '-1', 0, 0, 0, 0, 0, 0, 0); continue; } const s = o.s, a = Math.sin(s.h), b = Math.cos(s.h), kk = clamp(o.sl * 0.6, 0, 1), cr = s.h - (s.slip || 0), vx = Math.sin(cr) * s.v, vz = Math.cos(cr) * s.v, far = Math.hypot(s.x - c.x, s.z - c.z) > 90; if (far) continue; for (const q of [1, -1]) marks.lay(o.id + q, s.x - a * 1.25 + b * q * 0.75, s.y + 0.02, s.z - b * 1.25 - a * q * 0.75, b, -a, 0.11, 0.42 * kk * (soft ? 0.5 : 1)); o.em += dt * [6, 18, 30][Q] * kk * thin; const cl = CarLook.smokeRGB(o.smoke); while (o.em > 1) { o.em--; const q = Math.random() < 0.5 ? 1 : -1; puff(s.x - a * 1.25 + b * q * 0.75, s.y, s.z - b * 1.25 - a * q * 0.75, vx, vz, cl, kk, soft); } }
     smoke.update(dt); marks.update();
   }
-  function puff(x, y, z, vx, vz, c, k, soft) { const j = () => (Math.random() - 0.5) * 1.6; if (soft === 2) return smoke.puff(x, y + 0.15, z, vx * 0.35 + j(), 1.1, vz * 0.35 + j(), { gy: y, life: 0.7 + Math.random() * 0.4, a: 0.32, s0: 0.3, s1: 1.7, r: 0.42, g: 0.34, b: 0.22, gr: 1.5 }); const ice = soft > 0.8, wet = soft && !ice; smoke.puff(x, y + 0.18, z, vx * 0.30 + j(), 0.45 + Math.random() * 0.5, vz * 0.30 + j(), { gy: y, life: (wet ? 0.9 : ice ? 1.0 : 2.1) + Math.random() * (wet ? 0.5 : 1.3), a: (wet ? 0.45 : ice ? 0.55 : 0.80) * clamp(k + 0.25, 0, 1), s0: 0.32, s1: (wet ? 2.0 : ice ? 2.0 : 3.7) + k * 1.0, r: c[0], g: c[1], b: c[2], gr: ice ? 1.2 : -0.25 }); }
+  function puff(x, y, z, vx, vz, c, k, soft) { const j = () => (Math.random() - 0.5) * 1.6; if (soft === 2) return smoke.puff(x, y + 0.15, z, vx * 0.35 + j(), 1.1, vz * 0.35 + j(), { gy: y, life: 0.7 + Math.random() * 0.4, a: 0.32, s0: 0.3, s1: 1.7, r: 0.42, g: 0.34, b: 0.22, gr: 1.5 }); const ice = soft > 0.8, wet = soft && !ice; smoke.puff(x, y + 0.18, z, vx * 0.30 + j(), 0.45 + Math.random() * 0.5, vz * 0.30 + j(), { gy: y, life: (wet ? 0.9 : ice ? 1.0 : 2.1) + Math.random() * (wet ? 0.5 : 1.3), a: (wet ? 0.60 : ice ? 0.72 : 0.95) * clamp(k + 0.25, 0, 1), s0: 0.32, s1: (wet ? 2.0 : ice ? 2.0 : 3.5) + k * 0.8, r: c[0], g: c[1], b: c[2], gr: ice ? 1.2 : -0.25 }); }
 
   /* ---------- camera ---------- */
   const CP = new T.Vector3(), CL = new T.Vector3(), HO = { d: 0, nx: 0, nz: 0 }; let camD = 7;
@@ -162,7 +167,7 @@
   function draw(dt, held) {
     const c = G.c, u = clamp(G.acc / DT, 0, 1), d = held ? 0 : dt; wt += d; P.x = lerp(c.px, c.x, u); P.z = lerp(c.pz, c.z, u); P.y = lerp(c.py == null ? c.y : c.py, c.y, u); P.h = c.ph + wrap(c.h - c.ph) * u; P.pitch = c.pitch; P.roll = c.roll; P.st = c.st; P.slope = c.grade; P.w = c.w * c.sp.rw; P.v = c.vf; P.brk = c.brk > 0.1 || c.hb && G.phase === 'go'; P.night = W.night; P.bob = 0; G.view.set(P, d);
     for (const o of G.cars.values()) { o.s.v = o.s.vv == null ? o.s.v : o.s.vv; const v = o.s.v; o.s.v = v * Math.cos(o.s.slip || 0); o.view.set(o.s, d); o.s.v = v; }
-    camera(Math.max(d, 1e-4), P); FO.x = P.x; FO.y = P.y; FO.z = P.z; FO.h = P.h; FO.fx = Math.sin(G.cy); FO.fz = Math.cos(G.cy); W.update(wt, d, cam, FO); R.toneMappingExposure = W.L.exp; R.render(W.scene, cam); tags(); hud(dt);
+    camera(Math.max(d, 1e-4), P); FO.x = P.x; FO.y = P.y; FO.z = P.z; FO.h = P.h; FO.fx = Math.sin(G.cy); FO.fz = Math.cos(G.cy); W.update(wt, d, cam, FO); R.toneMappingExposure = smoke.U.expo.value = W.L.exp; R.render(W.scene, cam); tags(); hud(dt);
     if (held || G.phase === 'end' && G.shown) Snd.quiet(); else Snd.drive(c, c.off ? 1 : G.soft, G.loud);
   }
   function tags() { for (const o of G.cars.values()) { TV.set(o.s.x, o.s.y + 2.2, o.s.z); const d = TV.distanceTo(cam.position); TV.project(cam); o.view.g.visible = d > 4.6 || d > camD + 1; /* never let a car behind you fill the screen */ const on = TV.z < 1 && d < 85 && Math.abs(TV.x) < 1.1 && Math.abs(TV.y) < 1; if (on !== o.tagOn) { o.tagOn = on; o.tag.style.display = on ? '' : 'none'; } if (on) { o.tag.style.transform = `translate(${((TV.x + 1) * vw / 2).toFixed(1)}px,${((1 - TV.y) * vh / 2).toFixed(1)}px) translate(-50%,-100%)`; o.tag.style.opacity = clamp(1.4 - d / 60, 0.25, 1).toFixed(2); } } }
@@ -318,5 +323,5 @@
   /* ---------- go ---------- */
   document.body.classList.toggle('autogas', !!save.set.gas); Snd.set(save.set.vol, save.set.mute); size(); segs(); credits(); menu('home'); $('load').hidden = true; last = performance.now(); requestAnimationFrame(loop);
   { const h = /^#(df-[a-z0-9-]+)$/i.exec(location.hash); if (h) { show('net'); $('name').value = save.name; $('room').value = Net.cleanRoom(h[1]); note('You have an invite. Put your name in and join.'); const f = ui(() => online('battle', code())); $('nRoomB').textContent = 'Join the room'; $('nRoomF').hidden = true; } }
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.DBG = { get G() { return G; }, get W() { return W; }, R, cam, get save() { return save; }, store, drive, menu, show, finish: () => { G.t = G.dur; }, tick, get smoke() { return smoke; }, INP, get GAR() { return GAR; } };
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.DBG = { get G() { return G; }, get W() { return W; }, R, cam, get save() { return save; }, store, drive, menu, show, finish: () => { G.t = G.dur; }, tick, full: () => { thin = 1; avg = 1 / 60; slow = 0; }, get smoke() { return smoke; }, INP, get GAR() { return GAR; } };
 })();

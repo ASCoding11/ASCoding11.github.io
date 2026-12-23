@@ -52,6 +52,7 @@ html,body{margin:0;height:100%;background:var(--ink);color:var(--chalk);font-fam
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
+#netRank>div{justify-content:flex-start!important}
 #app{position:fixed;inset:0;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
 :focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
@@ -239,7 +240,7 @@ body.touch.learning #tRes{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}#pops b{animation:none}}
 :root{--kb-bg:var(--ink);--kb-fg:var(--chalk);--kb-muted:var(--dim);--kb-line:var(--line);--kb-accent:var(--cone);--kb-accent-ink:#1d0b03;--kb-warn:#ff8b80;--kb-border:0;--kb-radius:0;--kb-key-radius:2px;--kb-key-border:1px solid var(--line);--kb-key-bg:var(--ink3);--kb-font:var(--fb);--kb-font-display:var(--fd);--kb-font-key:var(--fb);--kb-title-size:32px;--kb-title:var(--chalk);--kb-backdrop:rgba(14,15,19,.7);--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
-<script src="/e63334287a3deaa3/stats.js" data-game="drift" defer></script>
+<script src="/e63334287a3deaa3/stats.js" data-game="drift" data-board-in="#netRank" defer></script>
 <script src="/e63334287a3deaa3/elo.js" data-game="drift" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
@@ -309,6 +310,7 @@ body.touch.learning #tRes{display:none}
     <label class="fld"><span>Play with friends: type a room code, or leave it empty to make one</span><span class="in"><b data-noi18n>df-</b><input id="room" maxlength="17" autocomplete="off" spellcheck="false" aria-label="Room code"></span></label>
     <div class="row"><button class="gh" id="nRoomB" type="button">Battle room</button><button class="gh" id="nRoomF" type="button">Relaxed room</button></div>
     <p class="note" id="netMsg" aria-live="polite" style="margin:12px 0 0"></p>
+    <div id="netRank"></div>
   </div></section>
 
   <section class="scr dlg" id="pause" hidden><div class="box sheet" role="dialog" aria-modal="true" aria-labelledby="pauseT">
