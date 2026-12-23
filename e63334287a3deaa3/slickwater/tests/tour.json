@@ -325,5 +325,14 @@
 {"area": "chelsea", "name": "Broadway in SoHo, looking downtown", "at": [888, 1.7, 4100, 184, 12]},
 {"area": "chelsea", "name": "Canal Street at Greene Street", "at": [700, 1.7, 4378, 70, 10]},
 {"area": "chelsea", "name": "A loading platform on Greene Street", "at": [738, 2, 3962, 300, 6]},
+{"area": "villages", "name": "St Joseph's, Sixth Avenue", "at": [274, 1.7, 3082, -70, 15]},
+{"area": "villages", "name": "The New School, West 12th Street", "at": [363, 1.7, 2620, -161, 23]},
+{"area": "villages", "name": "Engine 18, West 10th Street", "at": [154, 1.7, 2862, 149, 16]},
+{"area": "villages", "name": "Seventh Avenue South's slivers", "at": [4, 1.7, 2751, 97, 14]},
+{"area": "villages", "name": "The Magistrates' Court, Second Avenue", "at": [1460, 1.7, 3392, -155, 14]},
+{"area": "villages", "name": "The Tompkins Square library", "at": [2024, 1.7, 2788, 19, 17]},
+{"area": "villages", "name": "The Commodore, Second Avenue", "at": [1422, 1.7, 3065, -84, 15]},
+{"area": "villages", "name": "Olivet Memorial, East 2nd Street", "at": [1525, 1.7, 3392, -156, 16]},
+{"area": "villages", "name": "The bend of Commerce Street", "at": [-38, 1.7, 3381, 150, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
