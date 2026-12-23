@@ -264,8 +264,8 @@
   $('mini').addEventListener('click', function () { showMap(true); });
   $('mapClose').addEventListener('click', function () { showMap(false); });
   document.addEventListener('backroom:lang', function () { setRoom(here, true); setWork(shownWork, true); ART.repaint(); if (mapOpen) drawMap(); });
-  // signs are lettered on canvases, which do not wait for the web fonts: letter them again once both have arrived
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 20px "Baloo 2"'), document.fonts.load('600 20px Nunito'), document.fonts.load('800 20px Nunito')]).then(function () { ART.repaint(); }, function () {});
+  // signs are lettered on canvases, which do not wait for the web fonts: letter them again once both have arrived, unless they were here first (index.html)
+  if (!window.WP_LETTERS && document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 20px "Baloo 2"'), document.fonts.load('600 20px Nunito'), document.fonts.load('800 20px Nunito')]).then(function () { ART.repaint(); }, function () {});
 
   // ------------------------------------------------------------------ one step of the world
   // footsteps: yours, and those of any guard near enough to hear, from the side they are on

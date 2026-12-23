@@ -8,7 +8,7 @@
     'Next step': 'Siguiente paso', 'Buy now': 'Comprar ya', 'Menu: cars, dealer, contracts, awards, settings': 'Menú: autos, concesionario, contratos, premios, ajustes',
     'Someone slacking? Tap them or walk up to them.': '¿Alguien flojeando? Tócalo o acércate.', 'Someone slacking? Click them or walk up to them.': '¿Alguien flojeando? Haz clic o acércate.',
     'assistants +{p}%': 'ayudantes +{p}%', 'a {r}': 'un {r}', 'Need more people?': '¿Necesitas más gente?',
-    'Extra Hands: a free extra helper of every kind you have unlocked, at once.': 'Manos extra: un ayudante extra gratis de cada tipo que tengas desbloqueado, al instante.', '+1 free': '+1 gratis', '+{n} free': '+{n} gratis', 'You have +{n}.': 'Tienes +{n}.',
+    'Extra Hands: one more helper of every kind you have unlocked, right away.': 'Manos extra: un ayudante más de cada tipo que tengas desbloqueado, al instante.', '+1 more': '+1 más', '+{n} extra': '+{n} extra', 'You have +{n}.': 'Tienes +{n}.',
     'Idle Garage Tycoon: a 3D garage town': 'Idle Garage Tycoon: un pueblo con taller en 3D',
     'Back to the Back Room': 'Volver al Back Room', 'Back': 'Volver', 'Play': 'Jugar', 'Continue': 'Continuar',
     'Start with a rusty one-bay garage and one old hatchback. Build it into a hypercar empire.': 'Empieza con un taller oxidado de un puesto y un hatchback viejo. Conviértelo en un imperio de hiperdeportivos.',
