@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 10;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 11;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -166,12 +166,12 @@
     var low = RP.R.qname === 'low', N = low ? 1024 : 2048, t = new T.DataArrayTexture(null, N, N, 6); t.format = T.RedFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, RP.R.aniso || 1); t.unpackAlignment = 1; t.source.dataReady = false; t.needsUpdate = true;
     var r = RP.R.renderer, gl = r.getContext(), c = null, x, h = N / 8, S8 = [0, 1, 2, 3, 4, 5, 6, 7];
     function up(i, k, o, h) { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, k * h, i, N, h, 1, gl.RED, gl.UNSIGNED_BYTE, o); r.state.unbindTexture(); }
-    function rest() { return new Promise(function (ok) { setTimeout(ok, 0); }); }
+    var t0 = 0; function rest() { if (performance.now() - t0 < 6) return null; return new Promise(function (ok) { setTimeout(function () { t0 = performance.now(); ok(); }, 0); }); }   // (a wait costs a frame: only after 6 ms of work)
     function slow(i, B) { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = URL.createObjectURL(B); }).then(function (im) {   // (a browser that can't cut pictures up in the background)
       if (!c) { c = document.createElement('canvas'); c.width = N; c.height = h; x = c.getContext('2d', { willReadFrequently: true }); }
       return S8.reduce(function (p, k) { return p.then(function () { x.drawImage(im, 0, k * h, N, h, 0, 0, N, h); var d = x.getImageData(0, 0, N, h).data, b = new Uint8Array(N * h), j; for (j = 0; j < b.length; j++) b[j] = d[j * 4]; up(i, k, b, h); return rest(); }); }, Promise.resolve()).then(function () { URL.revokeObjectURL(im.src); }); }); }
     r.initTexture(t); var one = function (i) { return fetch('assets/tex/signs' + i + (low ? '.low' : '') + '.webp?v=' + VERSION).then(function (q) { if (!q.ok) throw new Error('signs' + i); return q.blob(); }).then(function (B) {   // decoded in the background, a quarter at a time (every wait costs a frame, so as few as will do)
-      var q = N / 4; return Promise.all([0, 1, 2, 3].map(function (k) { return createImageBitmap(B, 0, k * q, N, q, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); })).then(function (M) { return M.reduce(function (p, m, k) { return p.then(function () { up(i, k, m, q); m.close(); return k < 3 ? rest() : null; }); }, Promise.resolve()); }).catch(function () { return slow(i, B); });
+      var q = N / 4; return Promise.all([0, 1, 2, 3].map(function (k) { return createImageBitmap(B, 0, k * q, N, q, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); })).then(function (M) { t0 = performance.now(); return M.reduce(function (p, m, k) { return p.then(function () { up(i, k, m, q); m.close(); return k < 3 ? rest() : null; }); }, Promise.resolve()); }).catch(function () { return slow(i, B); });
     }); };
     return function (i) { return one(i).then(function () { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); U.tSigns.value = t; }); };   // (a sheet that isn't there yet is empty: plain boards)
   }
