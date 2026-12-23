@@ -14,6 +14,8 @@ const WAYS = {
   // round Belvedere Castle's front door (its wall must stop you), and over the rock under its terrace
   castle: [44, -2769.5, 1.57, 200, r => r.d < 5 && r.max < 0.5], vista: [63.5, -2786, 0.35, 420, r => r.max > 1.2 && r.d > 8],
   // the High Line's seats over Tenth Avenue: down the steps to the window, which must stop you
+  // the Spur: from the High Line into the passage; between the woods to the boat; along the bridge of trees; through the timber; down the stairs
+  spur1: [-944, 1188.5, 2.2, 900, r => r.d > 5 && r.end > 8.5, 9], spur2: [-930, 1179, 1.57, 1200, r => r.d > 50 && r.end > 8.5, 9], spur3: [-812, 1189, 1.614, 1500, r => r.d > 85 && r.end > 8.5, 9], spur4: [-718.4, 1186, Math.PI, 2100, r => r.max > 8.8 && r.d > 95 && r.end < 0.6, 9],
   window10: [-815.6, 2236.8, Math.PI, 260, r => r.d > 8 && r.d < 14 && r.end > 6.5 && r.end < 7.4, 9],
   // Union Square: from 14th Street up both flights to the general; and down among the lawns to the north without a step
   unionsteps: [826, 2444, Math.PI, 420, r => r.d > 20 && r.max > 1 && r.max < 1.4], unionpath: [818.5, 2406, -2.9, 400, r => r.d > 15 && r.end > 0.2 && r.max < 1.4],

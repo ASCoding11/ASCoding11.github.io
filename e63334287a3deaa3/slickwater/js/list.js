@@ -67,6 +67,7 @@
       city/parks/little
       city/parks/highline
       city/parks/railyard
+      city/parks/spur
       city/parks/central
       city/parks/zoo
       city/parks/reservoir
