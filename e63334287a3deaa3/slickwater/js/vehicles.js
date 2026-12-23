@@ -49,8 +49,8 @@
   // which recorded engine it has (js/motor.js)
   var ENGINE = { patrol: 'v8', patrolsuv: 'v8', sports: 'sport', muscle: 'v8', duchess: 'v8', pickup: 'v8', van: 'diesel', ambulance: 'diesel', foodtruck: 'diesel', boxtruck: 'diesel', armoured: 'diesel', bus: 'diesel', garbage: 'diesel', fire: 'diesel', motorbike: 'bike', ebike: 'bike' };
   V.type = function (kind) {
-    var t = V.TYPES[kind], K = C.kinds[kind], k; if (t) return t; if (!K) { var al = V.ALIAS[kind], bk = al ? (C.kinds[al.kind] ? al.kind : STAND[al.kind]) : STAND[kind], bt = bk && V.type(bk); if (!bt) return null; t = V.TYPES[kind] = {}; for (k in bt) t[k] = bt[k]; if (al) for (k in al) if (k !== 'kind') t[k] = al[k]; t.as = kind; return t; } t = V.TYPES[kind] = {}; for (k in H0) t[k] = H0[k]; var o = V.HANDLING[kind] || {}; for (k in o) t[k] = o[k];
-    t.kind = kind; t.engine = ENGINE[kind] || 'four'; t.name = K.name; t.len = K.L; t.wid = K.W; t.h = K.H; t.wheelR = K.R; t.wb = K.wb; t.track = K.track; t.oz = K.oz || 0; t.seat = K.seat || [0.37, 0.5, -0.12]; t.doorZ = t.seat[2] + 0.28; t.hp = 100; t.P = t.kw * 850 / t.kg;
+    var t = V.TYPES[kind], K = C.kinds[kind], k; if (t) return t; if (!K) { var al = V.ALIAS[kind], bk = al ? (C.kinds[al.kind] ? al.kind : STAND[al.kind]) : STAND[kind], bt = bk && V.type(bk); if (!bt) return null; t = V.TYPES[kind] = {}; for (k in bt) t[k] = bt[k]; if (al) for (k in al) if (k !== 'kind') t[k] = al[k]; t.as = kind; return t; } t = V.TYPES[kind] = {}; for (k in H0) t[k] = H0[k]; var li = V.ALIAS[kind], o = V.HANDLING[kind] || li && V.HANDLING[li.kind] || {}; for (k in o) t[k] = o[k]; if (li) for (k in li) if (k !== 'kind' && k !== 'hex') t[k] = li[k];   // (the story's own cars drive like the kind they're made from)
+    t.kind = kind; t.engine = ENGINE[kind] || V.ALIAS[kind] && ENGINE[V.ALIAS[kind].kind] || 'four'; t.name = K.name; t.len = K.L; t.wid = K.W; t.h = K.water ? 0.95 : K.H; t.water = K.water; t.wheelR = K.R; t.wb = K.wb; t.track = K.track; t.oz = K.oz || 0; t.seat = K.seat || [0.37, 0.5, -0.12]; t.doorZ = t.seat[2] + 0.28; t.hp = 100; t.P = t.kw * 850 / t.kg;
     t.cd = Math.max(0.0002, (t.P / t.top - 0.14) / (t.top * t.top)); t.kz2 = Math.pow(t.len * 0.285, 2); t.kx2 = Math.pow(t.wid * 0.36, 2); t.ky2 = Math.pow(t.len * 0.27, 2); t.k = Math.pow(2 * PI * t.hz, 2); t.d = 2 * t.damp * 2 * PI * t.hz;
     // circles that stand for the body when it bumps into things: four at the corners, two big ones at the ends, the sides between
     var r = Math.min(0.34, t.wid * 0.3), x = t.wid / 2 - r, z = t.len / 2 - r, R = t.wid / 2 - 0.02, B = t.ball = []; [z, -z].forEach(function (q) { B.push([x, q + t.oz, r], [-x, q + t.oz, r]); B.push([0, (Math.abs(q) + r - R) * (q > 0 ? 1 : -1) + t.oz, R]); });
@@ -61,7 +61,7 @@
   function hexOf(kind) { return C.colour(kind, Math.random()); }
   V.spawn = function (kind, x, z, yaw, hex, yNear, num) {
     var ty = V.type(kind); if (!ty) { console.error('no such vehicle: ' + kind); return null; } kind = ty.kind; hex = hex || ty.hex || hexOf(kind);
-    var y = W.ground(x, z, (yNear == null ? (W.terrainH ? W.terrainH(x, z) : 0) : yNear) + 1.2).y, g = new T.Group(), wh = new T.Object3D(); g.visible = false; g.userData.wheel = wh; var se = ty.seat; wh.position.set(se[0], se[1] + 0.32, se[2] + 0.42); wh.rotation.order = 'YXZ'; wh.rotation.x = -0.42; g.add(wh);
+    var y = ty.water ? W.water : W.ground(x, z, (yNear == null ? (W.terrainH ? W.terrainH(x, z) : 0) : yNear) + 1.2).y, g = new T.Group(), wh = new T.Object3D(); g.visible = false; g.userData.wheel = wh; var se = ty.seat; wh.position.set(se[0], se[1] + 0.32, se[2] + 0.42); wh.rotation.order = 'YXZ'; wh.rotation.x = -0.42; g.add(wh);
     var v = { type: kind, ty: ty, g: g, h: null, hex: hex, pos: new T.Vector3(x, y, z), yaw: yaw || 0, vx: 0, vz: 0, w: 0, v: 0, slip: 0, steer: 0, st: 0, vy: 0, pitch: 0, roll: 0, vp: 0, vr: 0, nf: G9 / 2, nr: G9 / 2, air: false, ctl: null, driver: null, hp: 100, dead: false, turn: Math.random() * 6, lift: new Float32Array(10), gnd: new Float32Array(4), gv: new Float32Array(4), load: 0, rpm: 0, gear: 1, cut: 0, screech: 0, ax: 0, ay: 0, tyres: [1, 1, 1, 1], bits: 0, still: 0, asleep: false, rail: false, siren: 0, ind: 0, lights: null, locked: false, dirt: 0.12 + Math.random() * 0.5, lamp: {}, uid: ++V.n };
     v.h = C.add(kind, hex, num); v.num = v.h ? v.h.num : num; if (v.h) C.dirt(v.h, v.dirt); g.position.copy(v.pos); g.rotation.set(0, v.yaw, 0, 'YXZ'); RP.R.scene.add(g); heights(v, true);
     v.box = W.addBox({ x: x, z: z, y0: y + 0.05, y1: y + ty.h, hx: ty.wid / 2, hz: ty.len / 2, yaw: v.yaw, mat: 'car', cover: true, kind: 'car', dyn: true }); v.box.veh = v; v.box.onHit = shot.bind(null, v); sync(v);
@@ -205,7 +205,7 @@
 
   // ------------------------------------------------------------------ the simulation
   function one(v, dt) {
-    if (v.hp < 34 || v.burning) ail(v, dt); if (v.rail) return;
+    if (v.hp < 34 || v.burning) ail(v, dt); if (v.rail) return; if (v.ty.water) { RP.Boats.sail(v, dt); bump(v, dt); RP.Boats.shore(v); sync(v); if (v.hit && !(v.driver && v.driver === RP.G.player)) v.hit = 0; return; }
     var idle = !v.driver && (!v.ctl || v.dead); if (v.asleep) { if (idle) return; v.asleep = false; }
     var sp = Math.hypot(v.vx, v.vz), n = sp * dt > 0.32 ? 2 : 1, h = dt / n; heights(v); for (var i = 0; i < n; i++) { drive(v, h); v.pos.x += v.vx * h; v.pos.z += v.vz * h; bump(v, h); } springs(v, dt); v.turn += (v.ctl && v.ctl.hand && sp > 1 ? 0 : v.v) * dt / v.ty.wheelR;
     v.softT = (v.softT || 0) - 1; if (v.softT < 0) { v.softT = 8; var m = sp > 2 && !v.air ? W.ground(v.pos.x, v.pos.z, v.pos.y + 0.5, 0.35).mat : 'stone'; v.soft = m === 'dirt' ? 0.74 : m === 'water' ? 0.6 : 1; }
@@ -237,7 +237,7 @@
   V.beams = function (x, z, r, out) { var n = 0, L = V.list; for (var i = 0; i < L.length && (n + 1) * 5 <= out.length; i++) { var v = L[i]; if (!v.h || !(v.h.l[0] > 0) || (v.bits & 96) === 96) continue; var P = v.rpos || v.pos, a = v.ryaw == null ? v.yaw : v.ryaw, f = v.ty.len / 2 + v.ty.oz, bx = P.x + Math.sin(a) * f, bz = P.z + Math.cos(a) * f; if (Math.abs(bx - x) > r || Math.abs(bz - z) > r) continue; out[n * 5] = bx; out[n * 5 + 1] = P.y + v.ty.h * 0.45; out[n * 5 + 2] = bz; out[n * 5 + 3] = a; out[n * 5 + 4] = v.ty.wid / 2; n++; } return n; };
   // what its lamps do to the street (night.js paints it): two pools of light in one beam, the glow of each lens, and the bar on a roof
   function shine(v, P, d) {
-    var N = RP.Night, l = v.h.l; if (!N || !N.glow) return; var bar = l[8] > 0 || l[9] > 0, night = RP.night > 0.2; if (!bar && (!night || !(l[0] > 0 || l[1] > 0.1))) return;
+    var N = RP.Night, l = v.h.l; if (!N || !N.glow || v.ty.water) return; var bar = l[8] > 0 || l[9] > 0, night = RP.night > 0.2; if (!bar && (!night || !(l[0] > 0 || l[1] > 0.1))) return;
     var t = v.ty, a = v.ryaw == null ? v.yaw : v.ryaw, s = Math.sin(a), c = Math.cos(a), f = t.len / 2 + t.oz, k = t.len / 2 - t.oz, K = v.h.K, w = t.two ? 0 : K.head ? K.head[0] : t.wid * 0.37, y = P.y + (K.head ? K.head[1] : 0.8), w2 = t.two ? 0 : K.tail ? K.tail[0] : w, y2 = P.y + (K.tail ? K.tail[1] : 0.85), b = v.bits, i, m, n = t.two ? 1 : 2;
     if (night) {
       if (l[0] > 0 && (b & 96) !== 96 && d < 70) N.beam(P.x + s * f, y, P.z + c * f, s, c, 32, 0.34, 3.0, 2.8, 2.45);
@@ -249,7 +249,8 @@
     var cam = RP.R.camera.position, p = RP.G.player; clock += sdt == null ? dt : sdt; if (!RP.blend) V.blend(RP.G.alpha == null ? 1 : RP.G.alpha);
     for (var i = 0; i < V.list.length; i++) {
       var v = V.list[i], P = v.rpos || v.pos, d = Math.hypot(P.x - cam.x, P.y - cam.y, P.z - cam.z); if (!v.h) { v.h = C.add(v.type, v.hex, v.num); if (!v.h) continue; C.dirt(v.h, v.dirt); C.broken(v.h, v.bits); }
-      var l = v.driver && v.driver === p ? 0 : C.lodAt(d, v.h.lvl); if (l > 3.5 && v.h.lvl > 3.5) continue; C.lod(v.h, l); if (l > 3.5) continue;
+      var l = v.driver && v.driver === p ? 0 : C.lodAt(d - Math.max(0, v.ty.len / 2 - 2.6), v.h.lvl);   // (a bus is as near as its nearest end)
+      if (l > 3.5 && v.h.lvl > 3.5) continue; C.lod(v.h, l); if (l > 3.5) continue;
       if (l < 2) C.wheels(v.h, v.steer, v.turn, v.lift); if (!v.asleep || v.drawn !== l) { C.put(v.h, P.x, P.y, P.z, v.ryaw == null ? v.yaw : v.ryaw, v.rpitch || 0, v.rroll || 0); v.drawn = v.asleep ? l : -1; } lamps(v); C.person(v.h, !v.driver && !v.dead && !v.empty && (v.ctl || v.rail) ? v.uid % 6 : -1); if (d < 160) shine(v, P, d);
       if (v.driver) { v.g.position.copy(P); v.g.rotation.set(v.rpitch || 0, v.ryaw == null ? v.yaw : v.ryaw, v.rroll || 0, 'YXZ'); v.g.userData.wheel.rotation.z = -M.clamp(v.steer * 1.6, -0.7, 0.7); v.g.updateMatrixWorld(true); }
     }
@@ -260,20 +261,21 @@
   function door(v, out, sd) { var c = Math.cos(v.yaw), s = Math.sin(v.yaw), lx = (v.ty.wid / 2 + 0.5) * (sd || 1), lz = v.ty.doorZ; return out.set(v.pos.x + lx * c + lz * s, v.pos.y, v.pos.z - lx * s + lz * c); }
   V.door = door;
   V.near = function (p) {
-    var best = null, bd = 2.3; for (var i = 0; i < V.list.length; i++) { var v = V.list[i]; if (v.driver || v.dead || Math.abs(v.v) > 3 || Math.abs(v.pos.y - p.pos.y) > 1.8 || Math.abs(v.pos.x - p.pos.x) + Math.abs(v.pos.z - p.pos.z) > 14) continue; W.toLocal(v.box, p.pos.x, p.pos.z, _l); var d = Math.min(door(v, _dp).distanceTo(p.pos), Math.hypot(Math.max(0, Math.abs(_l.x) - v.box.hx), Math.max(0, Math.abs(_l.z) - v.box.hz)) + 0.6); if (d < bd) { bd = d; best = v; } }
+    var best = null, bd = 2.3; for (var i = 0; i < V.list.length; i++) { var v = V.list[i]; if (v.driver || v.dead || Math.abs(v.v) > 3 || Math.abs(v.pos.y - p.pos.y) > (v.ty.water ? 2.6 : 1.8) || Math.abs(v.pos.x - p.pos.x) + Math.abs(v.pos.z - p.pos.z) > 14) continue; W.toLocal(v.box, p.pos.x, p.pos.z, _l); var d = Math.min(door(v, _dp).distanceTo(p.pos), Math.hypot(Math.max(0, Math.abs(_l.x) - v.box.hx), Math.max(0, Math.abs(_l.z) - v.box.hz)) + 0.6); if (d < bd) { bd = d; best = v; } }
     return best;
   };
   V.enter = function (p, v) {
     if (p.state !== 'move' || v.driver || p.st < 0.3) return false;   // (not on the frame you got out)
     if (v.owner && v.owner.eject) v.owner.eject(v, p); v.rail = false; v.asleep = false; v.still = 0; v.siren = 0; v.ind = 0;
-    v.driver = p; v.ctl = { throttle: 0, brake: 0, steer: 0, hand: 0 }; p.vehicle = v; RP.Player.setState(p, 'drive'); v.box.see = true;   // (sight goes through the glass to the driver; bullets still hit the bodywork)
+    if (p === RP.G.player) v.used = true; v.driver = p; v.ctl = { throttle: 0, brake: 0, steer: 0, hand: 0 }; p.vehicle = v; RP.Player.setState(p, 'drive'); v.box.see = true;   // (sight goes through the glass to the driver; bullets still hit the bodywork)
     p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = false; p.sprinting = false; var D = RP.Weapons && RP.Weapons.DEFS[p.cur];
     if (D && !(D.oneHand && !D.melee) && D.cat !== 'smg') RP.Player.equip(p, RP.Items.slotOf(p, 'pistol') || RP.Items.slotOf(p, 'smg') || 'fists', true);
     if (p.actor) p.actor.playFull('sitIdle', { fade: 0.2, loop: true, hold: true }); if (RP.Audio) RP.Audio.mech('close', p.pos); RP.emit('toast', v.ty.name); RP.emit('enter', v); return true;
   };
   V.exit = function (p, bail) {
     var v = p.vehicle; if (!v) return; var c = Math.cos(v.yaw), s = Math.sin(v.yaw), ok = false, t = v.ty, L = [[1, t.doorZ], [-1, t.doorZ], [0, -t.len / 2 - 0.7 + t.oz], [0, t.len / 2 + 0.7 + t.oz]];
-    for (var i = 0; i < 4 && !ok; i++) { var lx = L[i][0] * (t.wid / 2 + 0.5), lz = L[i][1], x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c, g = W.ground(x, z, v.pos.y + 1.2).y; if (Math.abs(g - v.pos.y) > 1.3) continue; v.box.off = true; var free = !W.blocked || !W.blocked(x, z, 0.33, g); v.box.off = false; if (free) { p.pos.set(x, g, z); ok = true; } }
+    for (var i = 0; i < 4 && !ok && !t.water; i++) { var lx = L[i][0] * (t.wid / 2 + 0.5), lz = L[i][1], x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c, g = W.ground(x, z, v.pos.y + 1.2).y; if (Math.abs(g - v.pos.y) > 1.3) continue; v.box.off = true; var free = !W.blocked || !W.blocked(x, z, 0.33, g); v.box.off = false; if (free) { p.pos.set(x, g, z); ok = true; } }
+    if (t.water && !(ok = RP.Boats.land(v, p.pos))) { p.pos.set(v.pos.x + (t.wid / 2 + 0.5) * c + t.seat[2] * s, W.water - 0.4, v.pos.z - (t.wid / 2 + 0.5) * s + t.seat[2] * c); ok = true; }   // (ashore if there is a quay beside it, else over the side)
     if (!ok) p.pos.set(v.pos.x, v.pos.y + t.h, v.pos.z);   // shut in on every side: out through the roof
     if (p.actor) p.actor.root.rotation.set(0, v.yaw, 0);
     v.driver = null; v.ctl = null; p.vehicle = null; p.yaw = v.yaw; v.box.see = false; if (p.actor) p.actor.stopFull(0.2); RP.Player.setState(p, 'move'); p.vel.set(v.vx, 0, v.vz); var sp = Math.hypot(v.vx, v.vz); if (bail && sp > 5.5 && RP.Player.tumble) RP.Player.tumble(p, p.vel.clone().multiplyScalar(0.6)); if (RP.Audio) RP.Audio.mech('close', p.pos); RP.emit('leave', v);

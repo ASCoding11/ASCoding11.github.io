@@ -16,6 +16,8 @@ node tools/cars/bake.mjs saloon --fast         # rough shade, 15 seconds, for tr
 | `body.mjs` | carves the body as a smooth solid, cuts doors, glass and lamps out along exact lines, builds the wheel arches |
 | `fit.mjs` | what is fixed to it: lamp innards, handles, mirrors, plates, wipers, the inside |
 | `wheels.mjs`, `parts.mjs`, `materials.mjs`, `kit.mjs` | wheels · small shapes and writing · the table of materials · the mathematics |
+| `kinds/story.mjs` | cars of the fleet in the story's colours (Bastion's truck and van, the cake van, the wedding car) |
+| `kinds/boats.mjs` | the sports boat: slices, no carving, y = 0 is the waterline (`water: true`); it moves by `js/boats.js` |
 | `fleet.mjs` | the list of kinds: a new file in `kinds/` goes in here |
 | `bake.mjs` | four levels of detail, the shade in every corner, and the files |
 
